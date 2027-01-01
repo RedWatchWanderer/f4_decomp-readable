@@ -75,11 +75,11 @@ class BGSDecalEmitter
 {
 public:
     void Update();
-    ~BGSDecalEmitter() { spParticle = 0; }
-    int iRemaining;
+    ~BGSDecalEmitter() { spParticleData = 0; }
+    int iDecalsToEmit;
     bool bFinished;
-    BGSImpactData* pImpactData;
-    NiPointer<BSTempEffectParticle> spParticle;
+    BGSImpactData* pDecalImpactData;
+    NiPointer<BSTempEffectParticle> spParticleData;
 };
 
 template <class T>
@@ -170,7 +170,7 @@ struct lambda_71b4343a3c6e1fc0801a7f26dcc8666e
             pEmitter->Update();
             if (pEmitter->bFinished)
             {
-                pEmitter->spParticle->pEmitter = 0;
+                pEmitter->spParticleData->pEmitter = 0;
                 delete pEmitter;
                 bRemove = true;
             }

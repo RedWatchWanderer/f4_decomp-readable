@@ -42,7 +42,7 @@ public:
     hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
     uint8_t m_cachedBindables[0x10];                       // +18
     bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanges;                               // +29
+    bool m_hasEnableChanged;                               // +29
 };
 // A node of a behavior graph.  src: modding community (Buffout 4 PDB)
 // The kinds of behavior nodes.  src: modding community (Havok headers)
@@ -141,18 +141,18 @@ struct Object2
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
-    __int64 m30; // +0x30
+    __int64 m_userData; // +0x30
     uint8_t pad38[0x18];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0xf];
     unsigned char m60; // +0x60
     uint8_t pad61[0x1f];
-    void* m80; // +0x80
-    int m88; // +0x88
-    unsigned int m8c; // +0x8c
-    void* m90; // +0x90
-    int m98; // +0x98
-    unsigned int m9c; // +0x9c
+    void* m_boneChainIndices_m_data; // +0x80
+    int m_boneChainIndices_m_size; // +0x88
+    unsigned int m_boneChainIndices_m_capacityAndFlags; // +0x8c
+    void* m_parentBoneIndices_m_data; // +0x90
+    int m_parentBoneIndices_m_size; // +0x98
+    unsigned int m_parentBoneIndices_m_capacityAndFlags; // +0x9c
 };
 
 extern unsigned char hkbModifier_vftable[];
@@ -164,16 +164,16 @@ void* hkbTwistModifier_ctor(Object2* apArg1, hkbTwistModifier* mod)
 {
     hkbNode_ctor(apArg1, mod);
     apArg1->m0 = hkbModifier_vftable;
-    apArg1->m50 = mod->m_enable_m_bool;
+    apArg1->m_enable = mod->m_enable_m_bool;
     apArg1->m0 = hkbTwistModifier_vftable;
-    (&apArg1->m8c)[0] = 0x80000000;
-    apArg1->m80 = 0;
-    (&apArg1->m88)[0] = 0;
-    apArg1->m90 = 0;
-    apArg1->m98 = 0;
-    apArg1->m9c = 0x80000000;
+    (&apArg1->m_boneChainIndices_m_capacityAndFlags)[0] = 0x80000000;
+    apArg1->m_boneChainIndices_m_data = 0;
+    (&apArg1->m_boneChainIndices_m_size)[0] = 0;
+    apArg1->m_parentBoneIndices_m_data = 0;
+    apArg1->m_parentBoneIndices_m_size = 0;
+    apArg1->m_parentBoneIndices_m_capacityAndFlags = 0x80000000;
     hkString_memCpy(&apArg1->m60, &mod->m60, 0 + 0x1b);
-    apArg1->m30 |= 1;
+    apArg1->m_userData |= 1;
     return apArg1;
 }
 }   // namespace ns_hkbTwistModifier_ctor_2
@@ -357,18 +357,18 @@ void hkbTwistModifier_predictiveModify(hkbTwistModifier* apArg1)
 struct RangeSource
 {
     char pad00[0x74];
-    uint16_t low;
-    uint16_t high;
+    uint16_t m_startBoneIndex;
+    uint16_t m_endBoneIndex;
 };
 
 void hkbTwistModifier_getBonesForChain(RangeSource* source, uint16_t* outLow, uint16_t* outHigh)
 {
-    *outLow = source->low;
-    *outHigh = source->high;
+    *outLow = source->m_startBoneIndex;
+    *outHigh = source->m_endBoneIndex;
     if ((int16_t)*outLow > (int16_t)*outHigh)
     {
-        *outLow = source->high;
-        *outHigh = source->low;
+        *outLow = source->m_endBoneIndex;
+        *outHigh = source->m_startBoneIndex;
     }
 }
 

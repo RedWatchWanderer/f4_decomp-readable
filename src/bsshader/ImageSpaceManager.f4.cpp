@@ -34,9 +34,9 @@ public:
 };
 template<class T> struct NiTPrimitiveArray {
     void* vtable;
-    T* data;
-    unsigned short capacity, end, count, growBy;
-    T operator[](unsigned index) const { return data[index]; }
+    T* m_pBase;
+    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
+    T operator[](unsigned index) const { return m_pBase[index]; }
 };
 class ImageSpaceManager {
     int ScissorRect[4];
@@ -147,12 +147,12 @@ struct ImageSpaceContext {
 };
 template <class T> struct NiTPrimitiveArray {
     void *vtable;
-    T *data;
-    unsigned short capacity, end, count, growBy;
-    T operator[](unsigned index) const { return data[index]; }
+    T *m_pBase;
+    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
+    T operator[](unsigned index) const { return m_pBase[index]; }
 };
 class ImageSpaceManager {
-    char managerState[0x10];
+    char ScissorRect[0x10];
     NiTPrimitiveArray<ImageSpaceEffect *> pEffectList;
     char renderState[0x18d];
     bool bSaveTarget;
@@ -209,21 +209,21 @@ void ImageSpaceManager::RenderEffectRange(int aiFirst, int aiLast, int aiSourceT
 
 // @f4 0x1427da240  bsshader/ImageSpaceManager.cpp:1140
 namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffect {
-extern __declspec(thread) unsigned etMemContextS;extern unsigned char BSGraphics_gRenderTargetManager_bUseDynamicResolutionViewportAsDefaultViewport;struct Tag{unsigned old;Tag(unsigned t):old(etMemContextS){etMemContextS=t;}~Tag(){etMemContextS=old;}};struct Texture{bool flag;void* data;__int64 field10;int field18;unsigned field1c,field20;bool field24;Texture():flag(false),data(0),field10(-1),field18(-1),field1c(0),field20(0),field24(false){}void ImageSpaceTexture_dtor();~Texture(){ImageSpaceTexture_dtor();}void ImageSpaceTexture_SetTextureRenderTarget(unsigned);};struct ImageSpaceEffect{virtual void v0();virtual void Render(void*,void*);void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;bool alternate;void ImageSpaceEffect_SetTexture(unsigned,Texture*,int);};struct ImageSpaceManager{void* field0;void* field8;void* field10;void* field18;void* field20;void* geometry;void* field30;void* alternateGeometry;void* forcedGeometry;bool force;void ImageSpaceManager_RenderEffect_ImageSpaceEffect(ImageSpaceEffect*,unsigned,unsigned,void*);};void ImageSpaceManager::ImageSpaceManager_RenderEffect_ImageSpaceEffect(ImageSpaceEffect* apEffect,unsigned aiSourceTarget,unsigned aiDestTarget,void* apParam){Tag tag(0x1f);Texture src;Texture dest;src.ImageSpaceTexture_SetTextureRenderTarget(aiSourceTarget);dest.ImageSpaceTexture_SetTextureRenderTarget(aiDestTarget);if(apEffect){apEffect->ImageSpaceEffect_SetTexture(0,&dest,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);apEffect->ImageSpaceEffect_SetTexture(1,&src,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);void** geom;if(force)geom=&forcedGeometry;else if(apEffect->alternate&&BSGraphics_gRenderTargetManager_bUseDynamicResolutionViewportAsDefaultViewport)geom=&alternateGeometry;else geom=&geometry;apEffect->Render(*geom,apParam);apEffect->ImageSpaceEffect_SetTexture(0,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);apEffect->ImageSpaceEffect_SetTexture(1,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);}}
+extern __declspec(thread) unsigned etMemContextS;extern unsigned char BSGraphics_gRenderTargetManager_bUseDynamicResolutionViewportAsDefaultViewport;struct Tag{unsigned old;Tag(unsigned t):old(etMemContextS){etMemContextS=t;}~Tag(){etMemContextS=old;}};struct Texture{bool bForceAniso;void* pTexture;__int64 field10;int iStencilBuffer;unsigned iFilterMode,iClampMode;bool AcquiredTarget;Texture():bForceAniso(false),pTexture(0),field10(-1),iStencilBuffer(-1),iFilterMode(0),iClampMode(0),AcquiredTarget(false){}void ImageSpaceTexture_dtor();~Texture(){ImageSpaceTexture_dtor();}void ImageSpaceTexture_SetTextureRenderTarget(unsigned);};struct ImageSpaceEffect{virtual void v0();virtual void Render(void*,void*);void* field8;void* field10;void* pEffectList_m_pBase;void* field20;void* field28;void* pEffectParamList_m_pBase;void* field38;void* field40;void* pTextures_m_pBase;void* field50;void* field58;void* pVSTextures_m_pBase;void* field68;void* field70;void* pEffectInputs_m_pBase;void* field80;void* field88;void* pEffectOutput_m_pBase;void* field98;void* fielda0;bool bUseDynamicResolution;void ImageSpaceEffect_SetTexture(unsigned,Texture*,int);};struct ImageSpaceManager{void* field0;void* field8;void* field10;void* pEffectList_m_pBase;void* field20;void* spScreenTriShape;void* spScreenTriShapeColors;void* spDynamicScreenTriShape;void* spPartialScreenTriShape;bool bEnablePartialRender;void ImageSpaceManager_RenderEffect_ImageSpaceEffect(ImageSpaceEffect*,unsigned,unsigned,void*);};void ImageSpaceManager::ImageSpaceManager_RenderEffect_ImageSpaceEffect(ImageSpaceEffect* apEffect,unsigned aiSourceTarget,unsigned aiDestTarget,void* apParam){Tag tag(0x1f);Texture src;Texture dest;src.ImageSpaceTexture_SetTextureRenderTarget(aiSourceTarget);dest.ImageSpaceTexture_SetTextureRenderTarget(aiDestTarget);if(apEffect){apEffect->ImageSpaceEffect_SetTexture(0,&dest,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);apEffect->ImageSpaceEffect_SetTexture(1,&src,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);void** geom;if(bEnablePartialRender)geom=&spPartialScreenTriShape;else if(apEffect->bUseDynamicResolution&&BSGraphics_gRenderTargetManager_bUseDynamicResolutionViewportAsDefaultViewport)geom=&spDynamicScreenTriShape;else geom=&spScreenTriShape;apEffect->Render(*geom,apParam);apEffect->ImageSpaceEffect_SetTexture(0,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);apEffect->ImageSpaceEffect_SetTexture(1,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);}}
 }   // namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffect
 
 // @f4 0x1427da3b0  bsshader/ImageSpaceManager.cpp:1277
 namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffect_2 {
-extern __declspec(thread) unsigned etMemContextS;extern unsigned char BSGraphics_gRenderTargetManager_bUseDynamicResolutionViewportAsDefaultViewport;struct Tag{unsigned old;Tag(unsigned t):old(etMemContextS){etMemContextS=t;}~Tag(){etMemContextS=old;}};struct ImageSpaceTexture{bool flag;void* data;__int64 field10;int field18;unsigned field1c,field20;bool field24;ImageSpaceTexture():flag(false),data(0),field10(-1),field18(-1),field1c(0),field20(0),field24(false){}void ImageSpaceTexture_dtor();~ImageSpaceTexture(){ImageSpaceTexture_dtor();}void ImageSpaceTexture_SetTextureRenderTarget(unsigned);void ImageSpaceTexture_SetTexture(void*);};struct ImageSpaceEffect{virtual void v0();virtual void Render(void*,class ImageSpaceEffectParam*);void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;bool alternate;void ImageSpaceEffect_SetTexture(unsigned,ImageSpaceTexture*,int);};struct ImageSpaceManager{void* field0;void* field8;void* field10;ImageSpaceEffect** effects;void* field20;void* geometry;void* field30;void* alternateGeometry;void* forcedGeometry;bool force;void RenderEffect(ImageSpaceEffect*,int,int,int,ImageSpaceEffectParam*);};// src: PC_PDB_2019 0x1427da3b0
-void ImageSpaceManager::RenderEffect(ImageSpaceEffect*apEffect,int aiSourceTarget,int aiSourceTarget2,int aiDestTarget,ImageSpaceEffectParam*apParam){Tag tag(0x1f);ImageSpaceTexture src;ImageSpaceTexture src2;ImageSpaceTexture dest;src.ImageSpaceTexture_SetTextureRenderTarget(aiSourceTarget);src2.ImageSpaceTexture_SetTextureRenderTarget(aiSourceTarget2);dest.ImageSpaceTexture_SetTextureRenderTarget(aiDestTarget);if(apEffect){apEffect->ImageSpaceEffect_SetTexture(0,&dest,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);apEffect->ImageSpaceEffect_SetTexture(1,&src,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);apEffect->ImageSpaceEffect_SetTexture(2,&src2,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);void**geom;if(force)geom=&forcedGeometry;else if(apEffect->alternate)geom=&alternateGeometry;else geom=&geometry;apEffect->Render(*geom,apParam);apEffect->ImageSpaceEffect_SetTexture(0,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);apEffect->ImageSpaceEffect_SetTexture(1,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);apEffect->ImageSpaceEffect_SetTexture(2,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);}}
+extern __declspec(thread) unsigned etMemContextS;extern unsigned char BSGraphics_gRenderTargetManager_bUseDynamicResolutionViewportAsDefaultViewport;struct Tag{unsigned old;Tag(unsigned t):old(etMemContextS){etMemContextS=t;}~Tag(){etMemContextS=old;}};struct ImageSpaceTexture{bool bForceAniso;void* pTexture;__int64 field10;int iStencilBuffer;unsigned iFilterMode,iClampMode;bool AcquiredTarget;ImageSpaceTexture():bForceAniso(false),pTexture(0),field10(-1),iStencilBuffer(-1),iFilterMode(0),iClampMode(0),AcquiredTarget(false){}void ImageSpaceTexture_dtor();~ImageSpaceTexture(){ImageSpaceTexture_dtor();}void ImageSpaceTexture_SetTextureRenderTarget(unsigned);void ImageSpaceTexture_SetTexture(void*);};struct ImageSpaceEffect{virtual void v0();virtual void Render(void*,class ImageSpaceEffectParam*);void* field8;void* field10;void* pEffectList_m_pBase;void* field20;void* field28;void* pEffectParamList_m_pBase;void* field38;void* field40;void* pTextures_m_pBase;void* field50;void* field58;void* pVSTextures_m_pBase;void* field68;void* field70;void* pEffectInputs_m_pBase;void* field80;void* field88;void* pEffectOutput_m_pBase;void* field98;void* fielda0;bool bUseDynamicResolution;void ImageSpaceEffect_SetTexture(unsigned,ImageSpaceTexture*,int);};struct ImageSpaceManager{void* field0;void* field8;void* field10;ImageSpaceEffect** pEffectList_m_pBase;void* field20;void* spScreenTriShape;void* spScreenTriShapeColors;void* spDynamicScreenTriShape;void* spPartialScreenTriShape;bool bEnablePartialRender;void RenderEffect(ImageSpaceEffect*,int,int,int,ImageSpaceEffectParam*);};// src: PC_PDB_2019 0x1427da3b0
+void ImageSpaceManager::RenderEffect(ImageSpaceEffect*apEffect,int aiSourceTarget,int aiSourceTarget2,int aiDestTarget,ImageSpaceEffectParam*apParam){Tag tag(0x1f);ImageSpaceTexture src;ImageSpaceTexture src2;ImageSpaceTexture dest;src.ImageSpaceTexture_SetTextureRenderTarget(aiSourceTarget);src2.ImageSpaceTexture_SetTextureRenderTarget(aiSourceTarget2);dest.ImageSpaceTexture_SetTextureRenderTarget(aiDestTarget);if(apEffect){apEffect->ImageSpaceEffect_SetTexture(0,&dest,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);apEffect->ImageSpaceEffect_SetTexture(1,&src,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);apEffect->ImageSpaceEffect_SetTexture(2,&src2,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);void**geom;if(bEnablePartialRender)geom=&spPartialScreenTriShape;else if(apEffect->bUseDynamicResolution)geom=&spDynamicScreenTriShape;else geom=&spScreenTriShape;apEffect->Render(*geom,apParam);apEffect->ImageSpaceEffect_SetTexture(0,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);apEffect->ImageSpaceEffect_SetTexture(1,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);apEffect->ImageSpaceEffect_SetTexture(2,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);}}
 }   // namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffect_2
 
 // @f4 0x1427da5c0  bsshader/ImageSpaceManager.cpp:1200
 namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum_NiTexture_2 {
 class ImageSpaceEffectParam;
 class NiTexture;
-extern __declspec(thread) unsigned etMemContextS;extern unsigned char BSGraphics_gRenderTargetManager_bUseDynamicResolutionViewportAsDefaultViewport;struct Tag{unsigned old;Tag(unsigned t):old(etMemContextS){etMemContextS=t;}~Tag(){etMemContextS=old;}};struct Texture{bool flag;void* data;__int64 field10;int field18;unsigned field1c,field20;bool field24;Texture():flag(false),data(0),field10(-1),field18(-1),field1c(0),field20(0),field24(false){}void ImageSpaceTexture_dtor();~Texture(){ImageSpaceTexture_dtor();}void ImageSpaceTexture_SetTextureRenderTarget(unsigned);void ImageSpaceTexture_SetTexture(void*);};struct ImageSpaceEffect{virtual void v0();virtual void Render(void*,void*);void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;bool alternate;void ImageSpaceEffect_SetTexture(unsigned,Texture*,int);};struct ImageSpaceManager{void* field0;void* field8;void* field10;ImageSpaceEffect** effects;void* field20;void* geometry;void* field30;void* alternateGeometry;void* forcedGeometry;bool force;void ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum_NiTexture_2(unsigned,void*,void*,unsigned,void*);};// src: PC_PDB_2019 0x1427da5c0
-void ImageSpaceManager::ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum_NiTexture_2(unsigned aiEffect,void* apSourceBuffer1,void* apSourceBuffer2,unsigned aiDestTarget,void* apParam){Tag tag(0x1f);ImageSpaceEffect* peffect=effects[aiEffect];Texture src1;Texture src2;Texture dest;src1.ImageSpaceTexture_SetTexture(apSourceBuffer1);src2.ImageSpaceTexture_SetTexture(apSourceBuffer2);dest.ImageSpaceTexture_SetTextureRenderTarget(aiDestTarget);if(peffect){peffect->ImageSpaceEffect_SetTexture(0,&dest,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);peffect->ImageSpaceEffect_SetTexture(1,&src1,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);peffect->ImageSpaceEffect_SetTexture(2,&src2,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);void** geom;if(force)geom=&forcedGeometry;else if(peffect->alternate&&BSGraphics_gRenderTargetManager_bUseDynamicResolutionViewportAsDefaultViewport)geom=&alternateGeometry;else geom=&geometry;peffect->Render(*geom,apParam);peffect->ImageSpaceEffect_SetTexture(0,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);peffect->ImageSpaceEffect_SetTexture(1,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);peffect->ImageSpaceEffect_SetTexture(2,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);}}
+extern __declspec(thread) unsigned etMemContextS;extern unsigned char BSGraphics_gRenderTargetManager_bUseDynamicResolutionViewportAsDefaultViewport;struct Tag{unsigned old;Tag(unsigned t):old(etMemContextS){etMemContextS=t;}~Tag(){etMemContextS=old;}};struct Texture{bool bForceAniso;void* pTexture;__int64 field10;int iStencilBuffer;unsigned iFilterMode,iClampMode;bool AcquiredTarget;Texture():bForceAniso(false),pTexture(0),field10(-1),iStencilBuffer(-1),iFilterMode(0),iClampMode(0),AcquiredTarget(false){}void ImageSpaceTexture_dtor();~Texture(){ImageSpaceTexture_dtor();}void ImageSpaceTexture_SetTextureRenderTarget(unsigned);void ImageSpaceTexture_SetTexture(void*);};struct ImageSpaceEffect{virtual void v0();virtual void Render(void*,void*);void* field8;void* field10;void* pEffectList_m_pBase;void* field20;void* field28;void* pEffectParamList_m_pBase;void* field38;void* field40;void* pTextures_m_pBase;void* field50;void* field58;void* pVSTextures_m_pBase;void* field68;void* field70;void* pEffectInputs_m_pBase;void* field80;void* field88;void* pEffectOutput_m_pBase;void* field98;void* fielda0;bool bUseDynamicResolution;void ImageSpaceEffect_SetTexture(unsigned,Texture*,int);};struct ImageSpaceManager{void* field0;void* field8;void* field10;ImageSpaceEffect** pEffectList_m_pBase;void* field20;void* spScreenTriShape;void* spScreenTriShapeColors;void* spDynamicScreenTriShape;void* spPartialScreenTriShape;bool bEnablePartialRender;void ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum_NiTexture_2(unsigned,void*,void*,unsigned,void*);};// src: PC_PDB_2019 0x1427da5c0
+void ImageSpaceManager::ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum_NiTexture_2(unsigned aiEffect,void* apSourceBuffer1,void* apSourceBuffer2,unsigned aiDestTarget,void* apParam){Tag tag(0x1f);ImageSpaceEffect* peffect=pEffectList_m_pBase[aiEffect];Texture src1;Texture src2;Texture dest;src1.ImageSpaceTexture_SetTexture(apSourceBuffer1);src2.ImageSpaceTexture_SetTexture(apSourceBuffer2);dest.ImageSpaceTexture_SetTextureRenderTarget(aiDestTarget);if(peffect){peffect->ImageSpaceEffect_SetTexture(0,&dest,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);peffect->ImageSpaceEffect_SetTexture(1,&src1,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);peffect->ImageSpaceEffect_SetTexture(2,&src2,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);void** geom;if(bEnablePartialRender)geom=&spPartialScreenTriShape;else if(peffect->bUseDynamicResolution&&BSGraphics_gRenderTargetManager_bUseDynamicResolutionViewportAsDefaultViewport)geom=&spDynamicScreenTriShape;else geom=&spScreenTriShape;peffect->Render(*geom,apParam);peffect->ImageSpaceEffect_SetTexture(0,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);peffect->ImageSpaceEffect_SetTexture(1,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);peffect->ImageSpaceEffect_SetTexture(2,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);}}
 }   // namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum_NiTexture_2
 
 // @f4 0x1427da780  bsshader/ImageSpaceManager.cpp:1240
@@ -233,12 +233,12 @@ class NiTexture;
 // src: FNV ImageSpaceTexture two-texture render lifecycle; target wrapper fields, geometry flags, TLS tag and Render ABI independently adapted.
 extern __declspec(thread) unsigned etMemContextS;extern bool BSGraphics_gRenderTargetManager_bUseDynamicResolutionViewportAsDefaultViewport;
 struct TagScope{unsigned old;TagScope(unsigned tag):old(etMemContextS){etMemContextS=tag;}~TagScope(){etMemContextS=old;}};
-struct Texture{bool active;void* texture;int index,field14,field18;unsigned field1c,field20;bool field24;Texture():active(false),texture(0),index(-1),field14(-1),field18(-1),field1c(0),field20(0),field24(false){}void ImageSpaceTexture_dtor();~Texture(){ImageSpaceTexture_dtor();}void ImageSpaceTexture_SetTexture(void*);void ImageSpaceTexture_SetTextureRenderTarget(unsigned);};
+struct Texture{bool bForceAniso;void* pTexture;int iRenderTarget,iDepthBuffer,iStencilBuffer;unsigned iFilterMode,iClampMode;bool AcquiredTarget;Texture():bForceAniso(false),pTexture(0),iRenderTarget(-1),iDepthBuffer(-1),iStencilBuffer(-1),iFilterMode(0),iClampMode(0),AcquiredTarget(false){}void ImageSpaceTexture_dtor();~Texture(){ImageSpaceTexture_dtor();}void ImageSpaceTexture_SetTexture(void*);void ImageSpaceTexture_SetTextureRenderTarget(unsigned);};
 struct ImageSpaceEffect{virtual void slot0();virtual void Render(void*,void*);
-void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;bool alternate;void ImageSpaceEffect_SetTexture(unsigned,Texture*,unsigned);};
+void* field8;void* field10;void* pEffectList_m_pBase;void* field20;void* field28;void* pEffectParamList_m_pBase;void* field38;void* field40;void* pTextures_m_pBase;void* field50;void* field58;void* pVSTextures_m_pBase;void* field68;void* field70;void* pEffectInputs_m_pBase;void* field80;void* field88;void* pEffectOutput_m_pBase;void* field98;void* fielda0;bool bUseDynamicResolution;void ImageSpaceEffect_SetTexture(unsigned,Texture*,unsigned);};
 struct ImageSpaceManager{
-void* field0;void* field8;void* field10;void* field18;void* field20;void* geometry;void* field30;void* specialGeometry;void* alternateGeometry;bool alternate;void ImageSpaceManager_RenderEffect_ImageSpaceEffect_NiTexture(ImageSpaceEffect*,void*,unsigned,void*);};
-void ImageSpaceManager::ImageSpaceManager_RenderEffect_ImageSpaceEffect_NiTexture(ImageSpaceEffect* apEffect,void* apSourceBuffer,unsigned aiDestTarget,void* apParam){TagScope tag(0x1f);Texture src;Texture dest;src.ImageSpaceTexture_SetTexture(apSourceBuffer);dest.ImageSpaceTexture_SetTextureRenderTarget(aiDestTarget);if(apEffect){apEffect->ImageSpaceEffect_SetTexture(0,&dest,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);apEffect->ImageSpaceEffect_SetTexture(1,&src,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);void** selected;if(alternate)selected=&alternateGeometry;else if(apEffect->alternate && BSGraphics_gRenderTargetManager_bUseDynamicResolutionViewportAsDefaultViewport)selected=&specialGeometry;else selected=&geometry;apEffect->Render(*selected,apParam);apEffect->ImageSpaceEffect_SetTexture(0,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);apEffect->ImageSpaceEffect_SetTexture(1,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);}}
+void* field0;void* field8;void* field10;void* pEffectList_m_pBase;void* field20;void* spScreenTriShape;void* spScreenTriShapeColors;void* spDynamicScreenTriShape;void* spPartialScreenTriShape;bool bEnablePartialRender;void ImageSpaceManager_RenderEffect_ImageSpaceEffect_NiTexture(ImageSpaceEffect*,void*,unsigned,void*);};
+void ImageSpaceManager::ImageSpaceManager_RenderEffect_ImageSpaceEffect_NiTexture(ImageSpaceEffect* apEffect,void* apSourceBuffer,unsigned aiDestTarget,void* apParam){TagScope tag(0x1f);Texture src;Texture dest;src.ImageSpaceTexture_SetTexture(apSourceBuffer);dest.ImageSpaceTexture_SetTextureRenderTarget(aiDestTarget);if(apEffect){apEffect->ImageSpaceEffect_SetTexture(0,&dest,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);apEffect->ImageSpaceEffect_SetTexture(1,&src,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);void** selected;if(bEnablePartialRender)selected=&spPartialScreenTriShape;else if(apEffect->bUseDynamicResolution && BSGraphics_gRenderTargetManager_bUseDynamicResolutionViewportAsDefaultViewport)selected=&spDynamicScreenTriShape;else selected=&spScreenTriShape;apEffect->Render(*selected,apParam);apEffect->ImageSpaceEffect_SetTexture(0,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);apEffect->ImageSpaceEffect_SetTexture(1,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);}}
 }   // namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffect_NiTexture
 
 // @f4 0x1427da9b0  bsshader/ImageSpaceManager.cpp:617
@@ -418,7 +418,7 @@ namespace BSResource
     struct TextureEntry
     {
         uint8_t pad_00[0x20];
-        NiPointer<NiRefObject> data;   // 0x20
+        NiPointer<NiRefObject> Data;   // 0x20
     };
     struct TextureHandle
     {
@@ -447,7 +447,7 @@ bool TextureEntryDB::BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_la
     {
         NiPointer<NiRefObject> data;
         arCreate(data);
-        arHandle.pEntry->data = data;
+        arHandle.pEntry->Data = data;
         BSResource::EntryDBBaseUtil::PostDemandEntryAction((BSResource::EntryBase*)arHandle.pEntry);
         bResult = true;
     }
@@ -1210,14 +1210,14 @@ public:
 class ImageSpaceEffect {
 public:
     virtual ~ImageSpaceEffect();
-    struct SubItem { uint8_t unk00[0xa8]; uint8_t flagA8; };
+    struct SubItem { uint8_t unk00[0xa8]; uint8_t bUseDynamicResolution; };
     uint8_t bIsActive;
     uint8_t unk121[0x0f];
-    SubItem** subItems;
+    SubItem** pEffectList_m_pBase;
     uint16_t pEffectList_m_usMaxSize;
-    uint16_t subItemCount;
+    uint16_t pEffectList_m_usSize;
     uint8_t unk13c[0x1c];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
+    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > pTextures;
     uint8_t unk170[0x50];
     uint8_t bUseDynamicResolution;
     uint8_t unk1c1[0x07];
@@ -1271,7 +1271,7 @@ public:
 // src: PC_PDB_2019 0x1427ee840
 BSImagespaceShaderGammaCorrectLUT::BSImagespaceShaderGammaCorrectLUT()
     : BSImagespaceShader("ISGammaLUT") {
-    textures.SetSize(3);
+    pTextures.SetSize(3);
     uint32_t needed = psParams.base.size + 2;
     name = "BSImagespaceShaderGammaCorrectLUT";
     fxName = "ISGamma";
@@ -1283,8 +1283,8 @@ BSImagespaceShaderGammaCorrectLUT::BSImagespaceShaderGammaCorrectLUT()
     ucMinTempRegisters = 4;
     uiVersion = 1;
     bIsActive = 1;
-    for (uint32_t i = 0; i < subItemCount; ++i) {
-        subItems[i]->flagA8 = 1;
+    for (uint32_t i = 0; i < pEffectList_m_usSize; ++i) {
+        pEffectList_m_pBase[i]->bUseDynamicResolution = 1;
     }
     BSImagespaceShader_Initialize(this);
 }
@@ -1874,11 +1874,11 @@ public:
     void SetSize(unsigned capacity);
 
 private:
-    T* data;
-    unsigned short capacity;
-    unsigned short firstFree;
-    unsigned short size;
-    unsigned short growBy;
+    T* m_pBase;
+    unsigned short m_usMaxSize;
+    unsigned short m_usSize;
+    unsigned short m_usESize;
+    unsigned short m_usGrowBy;
 };
 
 template <class T>
@@ -1950,12 +1950,12 @@ private:
         float red, green, blue, alpha;
 
         NiColorA(float r, float g, float b, float a) : red(r), green(g), blue(b), alpha(a) {}
-    } color;
+    } kColor;
 };
 
 // src: PC_PDB_2019 0x1427f2980
 BSImagespaceShaderHUDGlassCopy::BSImagespaceShaderHUDGlassCopy()
-    : BSImagespaceShader("ISHUDGlassCopy"), color(0.0f, 0.0f, 0.0f, 0.0f)
+    : BSImagespaceShader("ISHUDGlassCopy"), kColor(0.0f, 0.0f, 0.0f, 0.0f)
 {
     textures.SetSize(2);
     effectName = "BSImagespaceShaderHUDGlasslear";

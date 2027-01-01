@@ -135,15 +135,15 @@ public:
 }
 template<class T> class BSAutoQueuedResourceCollection {
 public:
-    T* handles;
-    QueuedFile* parent;
-    IO_TASK_PRIORITY priority;
+    T* spCollection;
+    QueuedFile* pParent;
+    IO_TASK_PRIORITY ePriority;
     BSAutoQueuedResourceCollection(QueuedFile* file, IO_TASK_PRIORITY p)
-        : handles(0), parent(file), priority(p) {}
+        : spCollection(0), pParent(file), ePriority(p) {}
     virtual ~BSAutoQueuedResourceCollection() {
-        if (handles) {
-            handles->QueueMe();
-            T* queued = handles;
+        if (spCollection) {
+            spCollection->QueueMe();
+            T* queued = spCollection;
             if (queued) {
                 long refs = _InterlockedDecrement(&queued->iRefCount);
                 if (!refs) delete queued;
@@ -151,19 +151,19 @@ public:
         }
     }
     T* operator->() {
-        if (!handles) {
-            T* fresh = new T(priority, parent);
-            if (fresh != handles) {
-                T* old = handles;
+        if (!spCollection) {
+            T* fresh = new T(ePriority, pParent);
+            if (fresh != spCollection) {
+                T* old = spCollection;
                 if (fresh) _InterlockedIncrement(&fresh->iRefCount);
-                handles = fresh;
+                spCollection = fresh;
                 if (old) {
                     long refs = _InterlockedDecrement(&old->iRefCount);
                     if (!refs) delete old;
                 }
             }
         }
-        return handles;
+        return spCollection;
     }
 };
 namespace TESModelDB {

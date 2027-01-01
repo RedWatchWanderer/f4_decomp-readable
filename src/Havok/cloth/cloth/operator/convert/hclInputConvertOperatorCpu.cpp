@@ -47,7 +47,7 @@ hclOperator* hclInputConvertOperator_ctor(hclOperator* self)
 namespace ns_hclInputConvertOperator_dtor {
 struct hkStringPtr
 {
-	char data[0x8];
+	char m_stringAndFlag[0x8];
 };
 
 struct hclInputConvertOperator
@@ -139,7 +139,7 @@ namespace ns_hclInputConvertOperator_executeCpu {
 extern unsigned long hkMonitorStream_m_instance;
 class hkMonitorStream {
     struct TimerCommand {
-        const char *m_command;
+        const char *m_commandAndMonitor;
         unsigned m_time0, m_time1;
     };
     hkPadSpu<char *> m_start, m_end, m_capacity, m_capacityMinus16;
@@ -151,7 +151,7 @@ class hkMonitorStream {
     void timer(const char *label) {
         if (m_end.val() < m_capacityMinus16.val()) {
             TimerCommand *command = reinterpret_cast<TimerCommand *>(m_end.val());
-            command->m_command = label;
+            command->m_commandAndMonitor = label;
             command->m_time0 = static_cast<unsigned>(__rdtsc());
             m_end = reinterpret_cast<char *>(command + 1);
         }

@@ -116,10 +116,10 @@ public:
         hkVector4f m_normal;         // 10
         float m_unk20;               // 20
         float m_distance;            // 24
-        hknpBodyId m_bodyId;         // 28
-        hkUint32 m_shapeKey;         // 2c
-        hkUint32 m_characterShapeKey;      // 30
-        hkUint32 m_collisionFilterInfo;    // 34
+        hknpBodyId m_bodyB;         // 28
+        hkUint32 m_shapeKeyB;         // 2c
+        hkUint32 m_shapeKeyA;      // 30
+        hkUint32 m_collisionFilterInfoB;    // 34
     };
 };
 
@@ -221,11 +221,11 @@ protected:
 
 public:
     hkUint8 m_unk08[0x260];
-    bhkICharOrientationController* pStepListener;   // 268  src: reasoned
+    bhkICharOrientationController* pOrientationCtrl;   // 268  src: reasoned
     hkUint8 m_unk270[0x90];
-    hkUint32 uiFlags;                          // 300  src: reasoned
+    hkUint32 iFlags;                          // 300  src: reasoned
     hkUint8 m_unk304[0x114];
-    float fStepNormalLimit;                    // 418  src: reasoned
+    float fMaxSlope;                    // 418  src: reasoned
     hkUint8 m_unk41c[0x34];
 };
 
@@ -252,10 +252,10 @@ unsigned int bhkCharRigidBodyController::filterContactPoint(hknpCharacterRigidBo
 
     hknpBSCharacterRigidBody* pCharRB = static_cast<hknpBSCharacterRigidBody*>(apCharacterRB);
     const bool otherBodyIsCharController = (rOtherBody.m_collisionFilterInfo & 0x7f) == 30;
-    const bool bSkipContactFilter = (uiFlags >> 17) & 1;
+    const bool bSkipContactFilter = (iFlags >> 17) & 1;
     if (!bSkipContactFilter && GetbhkWorld()->IsCharacterRegisteredForNextUpdate(*this))
     {
-        const bool bIgnoreCharacters = (uiFlags >> 27) & 1;
+        const bool bIgnoreCharacters = (iFlags >> 27) & 1;
         if (bIgnoreCharacters)
         {
             if (otherBodyIsCharController || (rOtherBody.m_collisionFilterInfo & 0x7f) == 33)
@@ -266,7 +266,7 @@ unsigned int bhkCharRigidBodyController::filterContactPoint(hknpCharacterRigidBo
             bhkCharacterController* potherCon = GetCharController(pworld, rOtherBody.m_id);
             if (potherCon)
             {
-                const bool bOtherIgnoresCharacters = (potherCon->uiFlags >> 27) & 1;
+                const bool bOtherIgnoresCharacters = (potherCon->iFlags >> 27) & 1;
                 if (bOtherIgnoresCharacters)
                     bkeepContact = false;
             }
@@ -280,20 +280,20 @@ unsigned int bhkCharRigidBodyController::filterContactPoint(hknpCharacterRigidBo
                 if (arContactInOut.m_otherBodyId.m_serialAndIndex != 0x7fffffff)
                     pCharRB->m_dynamicContacts.pushBack(arContactInOut);
             }
-            else if (fStepNormalLimit > arContactInOut.m_contactPoint.m_separatingNormal(2))
+            else if (fMaxSlope > arContactInOut.m_contactPoint.m_separatingNormal(2))
             {
                 hknpCharacterProxy::Contact proxyContact;
                 proxyContact.m_position = arContactInOut.m_contactPoint.m_position;
                 proxyContact.m_normal = arContactInOut.m_contactPoint.m_separatingNormal;
-                proxyContact.m_bodyId = arContactInOut.m_otherBodyId;
-                proxyContact.m_characterShapeKey = arContactInOut.m_characterShapeKey;
+                proxyContact.m_bodyB = arContactInOut.m_otherBodyId;
+                proxyContact.m_shapeKeyA = arContactInOut.m_characterShapeKey;
                 proxyContact.m_distance = arContactInOut.m_contactPoint.m_separatingNormal(3);
-                proxyContact.m_shapeKey = arContactInOut.m_otherBodyShapeKey;
-                proxyContact.m_collisionFilterInfo = rOtherBody.m_collisionFilterInfo;
+                proxyContact.m_shapeKeyB = arContactInOut.m_otherBodyShapeKey;
+                proxyContact.m_collisionFilterInfoB = rOtherBody.m_collisionFilterInfo;
                 if (IsStep(proxyContact))
                 {
                     pCharRB->m_stepContacts.pushBack(arContactInOut);
-                    pStepListener->AddToClosestSupportImpl(proxyContact);
+                    pOrientationCtrl->AddToClosestSupportImpl(proxyContact);
                     bkeepContact = false;
                 }
             }

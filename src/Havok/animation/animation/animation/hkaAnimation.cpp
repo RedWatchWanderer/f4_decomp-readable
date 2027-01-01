@@ -292,28 +292,28 @@ void hkArrayUtil_constructWithArray_hkaAnnotationTrack(unsigned __int64 apArg1, 
 // @f4 0x141a61920
 namespace ns_hkaAnnotationTrack_Annotation_ctor_hkaAnimation {
 struct Annotation;
-struct Object2;
+struct hkaAnnotationTrack_Annotation;
 
 struct Annotation
 {
     int m_time; // +0x0
     uint8_t pad4[0x4];
-    unsigned char m8; // +0x8
+    void* m_text; // +0x8
 };
 
-struct Object2
+struct hkaAnnotationTrack_Annotation
 {
-    int m0; // +0x0
+    int m_time; // +0x0
     uint8_t pad4[0x4];
-    unsigned char m8; // +0x8
+    void* m_text; // +0x8
 };
 
 void hkStringPtr_ctor_2(void*, void*);
 
-void* hkaAnnotationTrack_Annotation_ctor_hkaAnimation(Object2* apArg1, Annotation* apArg2)
+void* hkaAnnotationTrack_Annotation_ctor_hkaAnimation(hkaAnnotationTrack_Annotation* apArg1, Annotation* apArg2)
 {
-    apArg1->m0 = apArg2->m_time;
-    hkStringPtr_ctor_2(&apArg1->m8, &apArg2->m8);
+    apArg1->m_time = apArg2->m_time;
+    hkStringPtr_ctor_2(&apArg1->m_text, &apArg2->m_text);
     return apArg1;
 }
 }   // namespace ns_hkaAnnotationTrack_Annotation_ctor_hkaAnimation
@@ -379,28 +379,28 @@ void call(hkRefPtr* a, const hkRefPtr& b) {
 // @f4 0x141a61c60
 namespace ns_hkaAnnotationTrack_Annotation_operator_assign {
 struct Object;
-struct Object2;
+struct hkaAnnotationTrack_Annotation;
 
 struct Object
 {
-    int m0; // +0x0
+    int m_time; // +0x0
     uint8_t pad4[0x4];
-    unsigned char m8; // +0x8
+    void* m_text; // +0x8
 };
 
-struct Object2
+struct hkaAnnotationTrack_Annotation
 {
-    int m0; // +0x0
+    int m_time; // +0x0
     uint8_t pad4[0x4];
-    unsigned char m8; // +0x8
+    void* m_text; // +0x8
 };
 
 void hkStringPtr_operator_assign(void*, void*);
 
-void* hkaAnnotationTrack_Annotation_operator_assign(Object2* apArg1, Object* apArg2)
+void* hkaAnnotationTrack_Annotation_operator_assign(hkaAnnotationTrack_Annotation* apArg1, Object* apArg2)
 {
-    apArg1->m0 = apArg2->m0;
-    hkStringPtr_operator_assign(&apArg1->m8, &apArg2->m8);
+    apArg1->m_time = apArg2->m_time;
+    hkStringPtr_operator_assign(&apArg1->m_text, &apArg2->m_text);
     return apArg1;
 }
 }   // namespace ns_hkaAnnotationTrack_Annotation_operator_assign
@@ -444,15 +444,15 @@ struct HashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
 HashSlot* hkArrayBase_hkaAnnotationTrack_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         const int doubled = count * 2;

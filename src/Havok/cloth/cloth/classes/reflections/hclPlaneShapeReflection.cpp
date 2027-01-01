@@ -165,20 +165,20 @@ namespace ns_hclPlaneShape_getClosestPointVirtual {
 struct hclPlaneShape
 {
     uint8_t unknown000[0x20];
-    __m128 unknown020;
+    __m128 m_planeEquation;
 };
 
 void hclPlaneShape_getClosestPointVirtual(const hclPlaneShape* object, const __m128* localPos, void* particleRadius, void* particleIndex, float* pointOnSurface, float* normal, float* signedDistance)
 {
-    __m128 product = _mm_mul_ps(*localPos, object->unknown020);
-    __m128 unpacked = _mm_unpackhi_ps(product, object->unknown020);
+    __m128 product = _mm_mul_ps(*localPos, object->m_planeEquation);
+    __m128 unpacked = _mm_unpackhi_ps(product, object->m_planeEquation);
     __m128 partial = _mm_shuffle_ps(product, unpacked, 0xc4);
     __m128 swapped = _mm_shuffle_ps(partial, partial, 0x4e);
     __m128 pairSum = _mm_add_ps(swapped, partial);
     __m128 pairs = _mm_shuffle_ps(pairSum, pairSum, 0xb1);
     __m128 dot = _mm_add_ps(pairs, pairSum);
     _mm_store_ps(signedDistance, dot);
-    __m128 plane = object->unknown020;
+    __m128 plane = object->m_planeEquation;
     __m128 zero = _mm_setzero_ps();
     _mm_store_ps(normal, plane);
     __m128 negated = _mm_sub_ps(zero, _mm_load_ps(signedDistance));

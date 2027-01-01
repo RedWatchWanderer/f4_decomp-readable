@@ -12,15 +12,15 @@
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 
 struct CreationString {
-  char *text;
-  unsigned short length, capacity;
-  const char *c_str() const { return text ? text : ""; }
+  char *pString;
+  unsigned short sLen, sMaxLen;
+  const char *c_str() const { return pString ? pString : ""; }
 };
 
 struct CategoryIterator {
-  CreationString *current;
+  CreationString *pCurrent;
   ~CategoryIterator() {}
-  CategoryIterator(const CategoryIterator &other) : current(other.current) {}
+  CategoryIterator(const CategoryIterator &other) : pCurrent(other.pCurrent) {}
 };
 class Categories : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
@@ -35,10 +35,10 @@ public:
       if (count) {
         size_t left = count;
         do {
-          char *text = s->text;
+          char *text = s->pString;
           if (text) {
             MemoryManager::Instance().Deallocate(text, false);
-            s->text = 0;
+            s->pString = 0;
           }
         } while (++s, --left);
       }
@@ -67,7 +67,7 @@ template <size_t N> struct EditString : std::_Container_base0 {
 template <class T> class UniquePtr;
 class UgcPagedContentListResult;
 struct OptionalBool {
-  bool value, present;
+  bool m_data, m_hasData;
 };
 namespace _detail {
 class UgcFilterInfo {
@@ -77,48 +77,48 @@ protected:
   ~UgcFilterInfo();
 public:
   void AddCategory(const char *);
-  EditString<256> searchText;
+  EditString<256> m_searchText;
   struct CategoryList {
     EditString<64> *first, *inlineBegin;
     size_t capacity, count;
     EditString<64> inlineCategories[40];
-  } categories;
-  EditString<128> contentName, franchise;
-  EditString<10> platform;
-  EditString<128> product;
-  OptionalBool creationClubContent, studioMods;
+  } m_categories;
+  EditString<128> m_contentName, m_franchise;
+  EditString<10> m_platform;
+  EditString<128> m_product;
+  OptionalBool m_creationClubContent, m_creationClubStudioMods;
 };
 }
 struct AuthorStorage {
-  char *first, *last, *end;
-  __forceinline AuthorStorage() : first(0), last(0), end(0) {}
+  char *_Myfirst, *_Mylast, *_Myend;
+  __forceinline AuthorStorage() : _Myfirst(0), _Mylast(0), _Myend(0) {}
   __forceinline ~AuthorStorage() {
-    if (first) {
+    if (_Myfirst) {
       imp_Orphan_all_Container_base0_std_QEAAXXZ(this);
-      bnet_impl_detail_ToValue_ctor_helper(first);
-      first = 0;
-      last = 0;
-      end = 0;
+      bnet_impl_detail_ToValue_ctor_helper(_Myfirst);
+      _Myfirst = 0;
+      _Mylast = 0;
+      _Myend = 0;
     }
   }
 };
 struct AuthorName {
-  AuthorStorage storage;
-  size_t length;
-  char buffer[64];
+  AuthorStorage m_dynamicBuffer;
+  size_t m_length;
+  char m_buffer[64];
   __forceinline AuthorName() { clear(); }
   __forceinline void clear() {
-    length = 0;
-    buffer[0] = 0;
-    imp_Orphan_all_Container_base0_std_QEAAXXZ(&storage);
-    storage.last = storage.first;
+    m_length = 0;
+    m_buffer[0] = 0;
+    imp_Orphan_all_Container_base0_std_QEAAXXZ(&m_dynamicBuffer);
+    m_dynamicBuffer._Mylast = m_dynamicBuffer._Myfirst;
   }
 };
 struct BrowseParams : public _detail::UgcFilterInfo {
-  AuthorName author;
-  int sort, order, offset, limit;
+  AuthorName m_authorName;
+  int m_sort, m_order, m_page, m_resultCount;
   __forceinline BrowseParams(int s, int o, int start, int count)
-    : sort(s), order(o), offset(start), limit(count) {}
+    : m_sort(s), m_order(o), m_page(start), m_resultCount(count) {}
 };
 } // namespace bnet
 extern void bnet_impl_detail_FixedString_Append_char_128(void *, const char *);
@@ -139,20 +139,20 @@ class BSCreation;
 typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSCreation, BSTArrayHeapAllocator>&)> Completion;
 class BSSearchParams {
 public:
-  int offset, limit, searchOrder;
-  CreationString searchText, authorName;
+  int iPage, iCount, eSearchOrder;
+  CreationString sSearchText, sSearchAuthor;
 };
 class BSBNetAccountManager {
 public:
   char accountData[16];
-  void *service;
-  void *GetService() const { return service; }
+  void *upUser_m_ptr;
+  void *GetService() const { return upUser_m_ptr; }
   bool IsLoggedIn(bool) const;
 };
 class BSBethesdaPlatform {
 public:
   char initializationData[10];
-  bool initialized;
+  bool bInitialized;
 };
 struct Operation;
 extern void bnet_impl_Observer_Release(Operation *);
@@ -260,45 +260,45 @@ extern Operation bnet_Ugc_Browse(void *, const bnet::BrowseParams &,
 uint64_t BSCreationClubManager::SearchCreationsAsync(const BSSearchParams &arSearchParams,
                                                     Completion aCallback) {
   uint64_t uirequestId = uint64_t(-1);
-  if (pParent && pParent->initialized && pAccountManager &&
+  if (pParent && pParent->bInitialized && pAccountManager &&
       pAccountManager->IsLoggedIn(true)) {
-    int limit = arSearchParams.limit, offset = arSearchParams.offset, searchOrder = arSearchParams.searchOrder;
+    int limit = arSearchParams.iCount, offset = arSearchParams.iPage, searchOrder = arSearchParams.eSearchOrder;
     int order = BSPlatform_GetBDKSortOrder(searchOrder);
     int sort = BSPlatform_GetBDKSortType(searchOrder);
     bnet::BrowseParams browseInfo(sort, order, offset, limit);
     bnet::_detail::UgcFilterInfo &info = browseInfo;
     const char *platform = bnet_PlatformEnumToString(bnet_GetCurrentPlatform());
-    info.platform.clear();
-    bnet_impl_detail_FixedString_Append_char_10(&info.platform, platform);
+    info.m_platform.clear();
+    bnet_impl_detail_FixedString_Append_char_10(&info.m_platform, platform);
     const char *currency = BSPlatform_GetProductName();
-    info.product.clear();
-    bnet_impl_detail_FixedString_Append_char_128(&info.product, currency);
-    if (info.creationClubContent.present)
-      bnet_detail_Optional_bool_GetRefData_BSModsManager(&info.creationClubContent) = true;
+    info.m_product.clear();
+    bnet_impl_detail_FixedString_Append_char_128(&info.m_product, currency);
+    if (info.m_creationClubContent.m_hasData)
+      bnet_detail_Optional_bool_GetRefData_BSModsManager(&info.m_creationClubContent) = true;
     else {
-      info.creationClubContent.value = true;
-      info.creationClubContent.present = true;
+      info.m_creationClubContent.m_data = true;
+      info.m_creationClubContent.m_hasData = true;
     }
-    const char *text = arSearchParams.searchText.text;
+    const char *text = arSearchParams.sSearchText.pString;
     if (text && *text) {
-      info.searchText.clear();
-      bnet_impl_detail_FixedString_Append_char_256(&info.searchText, text);
+      info.m_searchText.clear();
+      bnet_impl_detail_FixedString_Append_char_256(&info.m_searchText, text);
     }
-    const char *author = arSearchParams.authorName.text;
+    const char *author = arSearchParams.sSearchAuthor.pString;
     if (author && *author) {
-      browseInfo.author.clear();
-      bnet_impl_detail_FixedString_Append_char_64(&browseInfo.author, author);
+      browseInfo.m_authorName.clear();
+      bnet_impl_detail_FixedString_Append_char_64(&browseInfo.m_authorName, author);
     }
     Categories categories;
     BSPlatform_BSSearchParams_GetCategories(&arSearchParams, &categories);
     {
       CategoryIterator it = categories.BSTArray_begin_MainMenu_ModManager();
-      if (it.current != categories.BSTArray_end_MainMenu_ModManager().current) {
-        CreationString *cursor = it.current;
+      if (it.pCurrent != categories.BSTArray_end_MainMenu_ModManager().pCurrent) {
+        CreationString *cursor = it.pCurrent;
         do {
           info.AddCategory(cursor->c_str());
           ++cursor;
-        } while (cursor != categories.BSTArray_end_MainMenu_ModManager().current);
+        } while (cursor != categories.BSTArray_end_MainMenu_ModManager().pCurrent);
       }
     }
     Operation asyncProxy = bnet_Ugc_Browse(pAccountManager->GetService(), browseInfo, SearchCallback(this));

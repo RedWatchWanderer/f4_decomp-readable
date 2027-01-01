@@ -50,8 +50,8 @@ struct hknpConstraintAtomSolver
 // src: PDB 1.10.155
 struct hknpSolverSumVelocity
 {
-    float m_linear[3];
-    float m_angular[3];
+    float m_linearVelocity[3];
+    float m_angularVelocity[3];
     float m_extra[2];
 };
 
@@ -1094,7 +1094,7 @@ struct hkp1dMotorSolverInfo
 {
 	hkFloat32 m_maxImpulsePerSubstep;
 	hkFloat32 m_minImpulsePerSubstep;
-	hkFloat32 m_motorVelocity;
+	hkFloat32 m_velocity;
 	hkFloat32 m_tau;
 	hkFloat32 m_damping;
 };
@@ -1204,7 +1204,7 @@ namespace hknpAtomSolverFunctions
 		hkSimdFloat32 motorTau;
 		motorTau.load<1>(&schema.m_motorSolverInfo.m_tau);
 		hkSimdFloat32 motorVelocity;
-		motorVelocity.load<1>(&schema.m_motorSolverInfo.m_motorVelocity);
+		motorVelocity.load<1>(&schema.m_motorSolverInfo.m_velocity);
 		hkSimdFloat32 customAngularRhs = motorVelocity * temp.m_frictionRhsFactor + schema.m_jac.getAngularRhsSr();
 		hkSimdFloat32 motorDamping;
 		motorDamping.load<1>(&schema.m_motorSolverInfo.m_damping);
@@ -1959,7 +1959,7 @@ struct hkp1dMotorSolverInfo
 {
 	hkFloat32 m_maxImpulsePerSubstep;
 	hkFloat32 m_minImpulsePerSubstep;
-	hkFloat32 m_motorVelocity;
+	hkFloat32 m_velocity;
 	hkFloat32 m_tau;
 	hkFloat32 m_damping;
 };
@@ -1967,12 +1967,12 @@ struct hkp1dMotorSolverInfo
 class hkp1Lin2AngJacobian
 {
 public:
-	hkVector4f m_linear;
+	hkVector4f m_linear0;
 	hkVector4f m_angular[2];
 
 	__forceinline const hkSimdFloat32 getRhsSr() const
 	{
-		return m_linear.getComponent<3>();
+		return m_linear0.getComponent<3>();
 	}
 
 	__forceinline const hkSimdFloat32 getEffMassSr() const
@@ -2040,9 +2040,9 @@ namespace hkSolver
 		linVelA.setSub(accA.m_linearVel, accA.m_sumLinearVel);
 		hkVector4f c = mA->getSumLinearVel();
 		c.sub(mB->getSumLinearVel());
-		c.mul(jac.m_linear);
+		c.mul(jac.m_linear0);
 		linVelA.sub(linVelB);
-		linVelA.mul(jac.m_linear);
+		linVelA.mul(jac.m_linear0);
 		vel4.add(linVelA);
 		hkVector4f b;
 		b.setMul(mB->getSumAngularVel(), jac.m_angular[1]);
@@ -2066,8 +2066,8 @@ namespace hkSolver
 		impulseA.mul(impulse);
 		hkVector4f impulseB = mB->m_invMasses;
 		impulseB.mul(impulse);
-		mA->m_linearVel.addMul(impulseA.getComponent<3>(), jac.m_linear);
-		mB->m_linearVel.subMul(impulseB.getComponent<3>(), jac.m_linear);
+		mA->m_linearVel.addMul(impulseA.getComponent<3>(), jac.m_linear0);
+		mB->m_linearVel.subMul(impulseB.getComponent<3>(), jac.m_linear0);
 		mA->m_angularVel.addMul(impulseA, jac.m_angular[0]);
 		mB->m_angularVel.addMul(impulseB, jac.m_angular[1]);
 	}
@@ -2087,7 +2087,7 @@ namespace hknpAtomSolverFunctions
 		hkSimdFloat32 motorTau;
 		motorTau.load<1>(&motorInfo.m_tau);
 		hkSimdFloat32 motorVelocity;
-		motorVelocity.load<1>(&motorInfo.m_motorVelocity);
+		motorVelocity.load<1>(&motorInfo.m_velocity);
 		hkSimdFloat32 customAngularRhs = motorVelocity * temp.m_frictionRhsFactor + schema.m_jac.getRhsSr();
 		hkSimdFloat32 motorDamping;
 		motorDamping.load<1>(&motorInfo.m_damping);
@@ -2161,7 +2161,7 @@ class hknpVelocityAccumulator {
 public:
     hkVector4f m_linearVel;
     hkVector4f m_angularVel;
-    hkVector4f m_invInertia;
+    hkVector4f m_invMasses;
 };
 }
 
@@ -2306,7 +2306,7 @@ void solveDeformableLinConstraint<hknpVelocityAccumulator>(const hkQTransform& c
     armB = vWorldArmB;
     hkSymmetricMatrix3f K;
     hkMatrix3f UA, UB;
-    computeInverseVirtualMass3D(rotA, rotB, armA, armB, mA->m_invInertia, mB->m_invInertia, K, UA, UB);
+    computeInverseVirtualMass3D(rotA, rotB, armA, armB, mA->m_invMasses, mB->m_invMasses, K, UA, UB);
 
     hkVector4f vLinError, vMaxLinImpulse;
     vLinError.setSub(vWorldArmB, vWorldArmA);
@@ -2337,14 +2337,14 @@ void solveDeformableLinConstraint<hknpVelocityAccumulator>(const hkQTransform& c
     impApplied.load<3, HK_IO_BYTE_ALIGNED>(&temps->m_impulseApplied);
     impApplied.add(vLinError);
     hkVector4f deltaA;
-    deltaA.setMul(mA->m_invInertia, vAngImpulseA);
+    deltaA.setMul(mA->m_invMasses, vAngImpulseA);
     hkVector4f deltaB;
-    deltaB.setMul(mB->m_invInertia, vAngImpulseB);
+    deltaB.setMul(mB->m_invMasses, vAngImpulseB);
     impApplied.store<3, HK_IO_BYTE_ALIGNED>(&temps->m_impulseApplied);
     mA->m_angularVel.add(deltaA);
     mB->m_angularVel.sub(deltaB);
-    mA->m_linearVel.addMul(vLinError, mA->m_invInertia.getComponent<3>());
-    mB->m_linearVel.subMul(vLinError, mB->m_invInertia.getComponent<3>());
+    mA->m_linearVel.addMul(vLinError, mA->m_invMasses.getComponent<3>());
+    mB->m_linearVel.subMul(vLinError, mB->m_invMasses.getComponent<3>());
 }
 
 }
@@ -2681,10 +2681,10 @@ struct __declspec(align(16)) Vec4
     float w;
 };
 
-struct __declspec(align(16)) Future
+struct __declspec(align(16)) hkQTransform
 {
-    Vec4 v0;
-    Vec4 v1;
+    Vec4 m_rotation;
+    Vec4 m_translation;
 };
 
 struct hknpStableAngularSchema3d
@@ -2700,19 +2700,19 @@ struct hknpStableAngularSchema3d
     Vec4 m_coreFromWorldB;
 };
 
-void hknpAtomSolverFunctions_getFuturePositions(void* context, void* argument, Vec4* first, Vec4* second, void* fifth, Vec4* sixth, Vec4* seventh, Future* out1, Future* out2);
+void hknpAtomSolverFunctions_getFuturePositions(void* context, void* argument, Vec4* first, Vec4* second, void* fifth, Vec4* sixth, Vec4* seventh, hkQTransform* out1, hkQTransform* out2);
 void hknpAtomSolverFunctions_solveQuatAngular3D_hknpVelocityAccumulator(Vec4* first, Vec4* second, void** third, void** fourth, Vec4* fifth, Vec4* sixth, void* seventh, void* eighth, void* ninth, Vec4* tenth);
 
 // Solve the stable angular 3D constraint atom.
 // src: PC_PDB_2019 0x1417a73b0
 void hknpAtomSolverFunctions_solveStableAngularConstraint3d(void* solverInfo, void* temp, hknpStableAngularSchema3d* schema, void* mA, void* mB, void* temps)
 {
-    Future coreToWorldA;
-    Future coreToWorldB;
+    hkQTransform coreToWorldA;
+    hkQTransform coreToWorldB;
     hknpAtomSolverFunctions_getFuturePositions(solverInfo, mA, &schema->m_worldComA, &schema->m_coreFromWorldA, mB, &schema->m_worldComB, &schema->m_coreFromWorldB, &coreToWorldA, &coreToWorldB);
 
-    Vec4 rotA = coreToWorldA.v0;
-    Vec4 rotB = coreToWorldB.v0;
+    Vec4 rotA = coreToWorldA.m_rotation;
+    Vec4 rotB = coreToWorldB.m_rotation;
 
     Vec4 impulseMultiplier;
     __m128 source = _mm_load_ps(&schema->m_worldComA.x);
@@ -2721,10 +2721,10 @@ void hknpAtomSolverFunctions_solveStableAngularConstraint3d(void* solverInfo, vo
     _mm_store_ps(&impulseMultiplier.x, wide);
     __m128 mixed = _mm_shuffle_ps(other, other, 0xaa);
     __m128 yBroadcast = _mm_shuffle_ps(other, other, 0x55);
-    _mm_store_ps(&coreToWorldB.v0.x, mixed);
-    _mm_store_ps(&coreToWorldA.v0.x, yBroadcast);
+    _mm_store_ps(&coreToWorldB.m_rotation.x, mixed);
+    _mm_store_ps(&coreToWorldA.m_rotation.x, yBroadcast);
 
-    hknpAtomSolverFunctions_solveQuatAngular3D_hknpVelocityAccumulator(&coreToWorldA.v0, &coreToWorldB.v0, &schema->unk10, &schema->unk20, &rotA, &rotB, mA, mB, temps, &impulseMultiplier);
+    hknpAtomSolverFunctions_solveQuatAngular3D_hknpVelocityAccumulator(&coreToWorldA.m_rotation, &coreToWorldB.m_rotation, &schema->unk10, &schema->unk20, &rotA, &rotB, mA, mB, temps, &impulseMultiplier);
 }
 }   // namespace ns_hknpAtomSolverFunctions_solveStableAngularConstraint3d
 
@@ -3189,9 +3189,9 @@ class hkCommand;
 struct hkBlockStreamBase {
     struct Block {
         uint64_t unk00;
-        uint64_t unk08;
-        uint64_t unk10;
-        uint64_t unk18;
+        uint64_t m_next;
+        uint64_t m_allocator;
+        uint64_t m_blockStream;
         uint8_t m_data[0xfe0];   // 20
     };
     class Writer {
@@ -3204,7 +3204,7 @@ struct hkBlockStreamBase {
         }
         void advance(int numBytes) {
             m_currentByteLocation += numBytes;
-            m_numElementsInCurrentBlock++;
+            m_currentBlockNumElems++;
         }
     protected:
         void* allocateAndAccessNewBlock();
@@ -3212,7 +3212,7 @@ struct hkBlockStreamBase {
         void* m_blockStream;               // 00
         Block* m_currentBlock;             // 08
         int m_currentByteLocation;         // 10
-        int m_numElementsInCurrentBlock;   // 14
+        int m_currentBlockNumElems;   // 14
     };
 };
 struct hkBlockStreamCommandWriter {
@@ -3680,13 +3680,13 @@ namespace ns_hkPadSpu_hknpSolverVelocity_val {
 // src: PC_PDB_2019 0x1417a90f0  hkPadSpu<hknpSolverSumVelocity const*>::val
 struct hkPadSpu
 {
-    void* ptr;                // 0x00
+    void* m_storage;                // 0x00
     void* val() const;
 };
 
 void* hkPadSpu::val() const
 {
-    return ptr;
+    return m_storage;
 }
 }   // namespace ns_hkPadSpu_hknpSolverVelocity_val
 
@@ -3695,13 +3695,13 @@ namespace ns_hkPadSpu_hknpSolverSumVelocity_val {
 // src: PC_PDB_2019 0x1417a9100  hkPadSpu<hknpSolverSumVelocity const*>::val
 struct hkPadSpu
 {
-    void* ptr;                // 0x00
+    void* m_storage;                // 0x00
     void* val() const;
 };
 
 void* hkPadSpu::val() const
 {
-    return ptr;
+    return m_storage;
 }
 }   // namespace ns_hkPadSpu_hknpSolverSumVelocity_val
 

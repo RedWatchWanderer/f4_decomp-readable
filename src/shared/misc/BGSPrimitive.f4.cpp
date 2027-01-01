@@ -237,8 +237,8 @@ class BSOcclusionShape : public NiObject
 public:
     NiPoint3 kCenter;            // name inferred from the constructor parameter
     NiMatrix3 kRotation;         // name inferred from the constructor parameter
-    unsigned int uiUnknown50;    // meaning unknown
-    bool bUnknown54;             // meaning unknown
+    unsigned int kCullResult;    // meaning unknown
+    bool bDirtyVertices;             // meaning unknown
 };
 
 class BSOcclusionPlane : public BSOcclusionShape
@@ -262,8 +262,8 @@ public:
     BSPortal(const NiPoint3& arCenter, const NiPoint2& arHalfExtents, const NiMatrix3& arRotation)
         : BSOcclusionPlane(arCenter, arHalfExtents, arRotation)
     {
-        bUnknown54 = true;
-        uiUnknown50 = 0;
+        bDirtyVertices = true;
+        kCullResult = 0;
         pMultiBoundRoom[1] = 0;
         pMultiBoundRoom[0] = 0;
         spSharedGeometry = 0;

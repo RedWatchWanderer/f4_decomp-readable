@@ -31,14 +31,14 @@ public:
     bool DoRead(uint8_t* value);
 
     uint64_t       unk00;
-    const uint8_t* cursor; // 0x08
+    const uint8_t* pPointer; // 0x08
 };
 
 // Virtual slot 10: reads one byte.
 bool PathingStreamMasterFileRead::DoRead(uint8_t* arRetBool)
 {
-    memcpy_s(arRetBool, 1, cursor, 1);
-    ++cursor;
+    memcpy_s(arRetBool, 1, pPointer, 1);
+    ++pPointer;
     return true;
 }
 }   // namespace ns_PathingStreamMasterFileRead_DoRead_bool
@@ -243,19 +243,19 @@ struct Type1_10;
 struct Object
 {
 	char pad00[0x10];
-	Type1_10* p10;
+	Type1_10* pFile;
 };
 
 struct Type1_10
 {
 	char pad00[0x2b0];
-	unsigned short u2b0;
+	unsigned short m_currentform_sFormVersion;
 };
 
 unsigned int PathingStreamMasterFileRead_GetStaticDataVersionNumber(Object* apThis)
 {
 
-	return apThis->p10->u2b0;
+	return apThis->pFile->m_currentform_sFormVersion;
 }
 
 // @f4 0x14077c330  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:160
@@ -326,14 +326,14 @@ public:
     bool MasterFilePathingStreamWriteToBuffer_DoWrite_ushort(uint16_t aShort);
 
     void* start;        // 0x00
-    char* cursor;       // 0x08
+    char* pPointer;       // 0x08
 };
 
 // Appends a 16-bit value at the cursor.
 bool BufferWriter::MasterFilePathingStreamWriteToBuffer_DoWrite_ushort(uint16_t aShort)
 {
-    memcpy_s(cursor, sizeof(aShort), &aShort, sizeof(aShort));
-    cursor += sizeof(aShort);
+    memcpy_s(pPointer, sizeof(aShort), &aShort, sizeof(aShort));
+    pPointer += sizeof(aShort);
     return true;
 }
 

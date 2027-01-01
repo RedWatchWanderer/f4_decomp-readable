@@ -14,7 +14,7 @@ struct NiBoolInterpolator
     unsigned int reserved;
     unsigned char m_bBoolValue;
     NiBoolData* m_spBoolData_m_pObject;
-    unsigned char unk14;
+    unsigned int m_uiLastIdx;
     bool __thiscall NiBoolInterpolator_Update_bool(float fValue, int iValue, unsigned char* pOut);
 };
 bool __thiscall NiBoolInterpolator::NiBoolInterpolator_Update_bool(float fTime, int pkInterpTarget, unsigned char* bValue)
@@ -59,7 +59,7 @@ bool __thiscall NiBoolInterpolator::NiBoolInterpolator_Update_bool(float fTime, 
 
         {
 
-            m_bBoolValue = ((unsigned char)NiBoolKey_GenInterp(fTime, pkKeys, eType, uiNumKeys, &unk14, ucSize) != 0);
+            m_bBoolValue = ((unsigned char)NiBoolKey_GenInterp(fTime, pkKeys, eType, uiNumKeys, &m_uiLastIdx, ucSize) != 0);
 
         }
 

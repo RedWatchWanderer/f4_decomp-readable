@@ -385,7 +385,7 @@ struct FontHandle {};
 class TextFormat {
 public:
     void* pAllocator;                    // 0
-    unsigned int refCount;               // 8
+    unsigned int RefCount;               // 8
     uint32_t pad0;                        // 12
     StringData FontList;                  // 16
     StringData Url;                       // 32

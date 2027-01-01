@@ -276,7 +276,7 @@ void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t align
 struct StripData;
 
 struct Handle {
-    uint64_t value;
+    uint64_t Ptr;
 };
 StripData* NiTriStripsData_ctor_NiPoint2_DataFlags(StripData* data, uint16_t count, Handle arg2, Handle arg3,
                                    uint64_t arg4, uint32_t arg5, uint16_t arg6, uint16_t arg7,
@@ -305,11 +305,11 @@ NiTriStrips* NiTriStrips_ctor_NiPoint2_DataFlags(NiTriStrips* self, uint16_t usV
 // @f4 0x141bd78c0  gamebryo/corelibs/nimain/NiTriStrips.cpp:63
 namespace ns_NiTriStrips_ctor_ushort_NiPoint2 {
 struct NiGeometryData_TptrAllocation_NiPoint3 { // src: reasoned
-    void* ptr;
+    void* Ptr;
 };
 
 struct NiGeometryData_TptrAllocation_NiPoint2 { // src: reasoned
-    void* ptr;
+    void* Ptr;
 };
 
 extern const unsigned char NiTriStrips_vftable[];
@@ -384,7 +384,7 @@ extern int MemoryManager_Instance_uiinitFence;       // its initialization state
 
 void MemoryManager_UpdateInitState(void* manager, int* state);
 
-struct Handle { void* p; };
+struct Handle { void* Ptr; };
 
 class NiTriStripsData_ctor_NiColorA_DataFlags_
 {

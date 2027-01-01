@@ -10,13 +10,13 @@
 
 // @f4 0x1413fab90  game/script/bindings/BGSTESObjectLIGHBindings.cpp:20
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 34 as "Light".  src: STRING "Light"
 void GameScript_BindTESObjectLIGHTypeToScript(Holder* holder)
 {
-    holder->sink->Report(34, "Light");
+    holder->pPtr->Report(34, "Light");
 }
 
 // @f4 0x142adba00  bsscript/bsscriptconstants.h:46

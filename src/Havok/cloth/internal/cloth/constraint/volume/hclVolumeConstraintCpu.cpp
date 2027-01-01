@@ -19,9 +19,9 @@ public:
     virtual ~hclConstraintSet() {}
 
 private:
-    uint32_t referenceCountAndFlags;
-    const char* name;
-    uint32_t constraintType;
+    uint32_t m_memSizeAndRefCount;
+    const char* m_name;
+    uint32_t m_type;
 };
 
 template <class T>
@@ -46,8 +46,8 @@ public:
     hclVolumeConstraint* hclVolumeConstraint_ctor();
 
 private:
-    ConstraintArray<VolumeParticle> particles;
-    ConstraintArray<VolumeTriangle> triangles;
+    ConstraintArray<VolumeParticle> m_frameDatas;
+    ConstraintArray<VolumeTriangle> m_applyDatas;
 };
 
 hclVolumeConstraint* hclVolumeConstraint::hclVolumeConstraint_ctor()
@@ -160,8 +160,8 @@ public:
     {
         if (m_end < m_capacity) {
             TimerCommand* timer = reinterpret_cast<TimerCommand*>(m_end);
-            timer->m_command = command;
-            timer->m_time = static_cast<unsigned int>(__rdtsc());
+            timer->m_commandAndMonitor = command;
+            timer->m_time0 = static_cast<unsigned int>(__rdtsc());
             m_end = reinterpret_cast<char*>(timer + 1);
         }
     }
@@ -169,8 +169,8 @@ public:
 private:
     struct TimerCommand
     {
-        const char* m_command;
-        unsigned int m_time;
+        const char* m_commandAndMonitor;
+        unsigned int m_time0;
         unsigned int m_time1;
     };
 
@@ -207,7 +207,7 @@ private:
         hkRefPtr<hkReferencedObject> m_data;
     };
 
-    unsigned char unknownSimClothData[8];
+    unsigned char m_simClothData[8];
     hkVector4f* m_particlePositions;
     unsigned char unknownParticleData[0x90];
     hkArray<ConstraintInstanceData, hkContainerHeapAllocator> m_constraintInstanceDatas;
@@ -344,7 +344,7 @@ struct hkReferencedObject
 // src: PDB 1.10.155 hkMemoryRouter
 struct hkMemoryRouter
 {
-    unsigned char stack[0x50];
+    unsigned char m_stack[0x50];
     hkMemoryAllocator* m_temp;
     hkMemoryAllocator* m_heap;
 };

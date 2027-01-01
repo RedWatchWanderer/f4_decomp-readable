@@ -71,10 +71,10 @@ public:
 class MiddleHighProcessData {
 public:
     char pad00[0x350];
-    IAnimationStanceData* pStanceDataProvider;   // 0x350
-    AnimationStanceDataArray StanceData;                // 0x358
-    float fStanceHeight[6][2];                          // 0x370
-    float fStanceBaseHeight;                            // 0x3a0
+    IAnimationStanceData* spStanceData;   // 0x350
+    AnimationStanceDataArray NodeLocationArray;                // 0x358
+    float fStanceHeightArray[6][2];                          // 0x370
+    float fHeadHeightOffset;                            // 0x3a0
 };
 
 class TESRace {
@@ -243,7 +243,7 @@ public:
 class AIProcess;
 
 struct EquippedItemHeightFunctor {
-    const Actor* const* ppActor;
+    const Actor* const* arFunctor;
 };
 
 void AIProcess_ForEachEquippedItem_lambda_88b1d2a3(AIProcess* apThis, unsigned char aucSlotCount, const EquippedItemHeightFunctor& arFunctor);
@@ -263,8 +263,8 @@ void AIProcess::GenerateStanceData(const Actor& arActor) {
     if (!pMiddleHigh) return;
     void* pGraph = arActor.Get3D(0);
     MiddleHighProcessData* pData = pMiddleHigh;
-    if (pData->pStanceDataProvider && pGraph) {
-        pData->pStanceDataProvider->GenerateNodeLocationDataArray(pGraph, pData->StanceData);
+    if (pData->spStanceData && pGraph) {
+        pData->spStanceData->GenerateNodeLocationDataArray(pGraph, pData->NodeLocationArray);
         const Actor* pActor = &arActor;
         EquippedItemHeightFunctor functor = {&pActor};
         AIProcess_ForEachEquippedItem_lambda_88b1d2a3(this, 43, functor);
@@ -278,7 +278,7 @@ void AIProcess::GenerateStanceData(const Actor& arActor) {
             fBase = 0.0f;
         }
         float fDefault = -1.0f;
-        pMiddleHigh->fStanceBaseHeight = fBase;
+        pMiddleHigh->fHeadHeightOffset = fBase;
         for (unsigned int uistance = 0; uistance < ACTOR_STANCE_COUNT; ++uistance) {
             for (unsigned int uiModifier = 0; uiModifier < ACTOR_STANCE_MODIFIER_COUNT; ++uiModifier) {
                 unsigned int uiKey = GetStanceKey((ACTOR_STANCE)uistance, (ACTOR_STANCE_MODIFIER)uiModifier);
@@ -286,25 +286,25 @@ void AIProcess::GenerateStanceData(const Actor& arActor) {
                 MiddleHighProcessData* pMH = pMiddleHigh;
                 const NiPoint3* pLocation = 0;
                 if (pMH) {
-                    unsigned int uiIndex = pMH->StanceData.find(uiKey);
-                    if (uiIndex < pMH->StanceData.size) {
-                        pLocation = &((AnimationStanceData*)pMH->StanceData.data)[uiIndex].LocationData.Location;
+                    unsigned int uiIndex = pMH->NodeLocationArray.find(uiKey);
+                    if (uiIndex < pMH->NodeLocationArray.size) {
+                        pLocation = &((AnimationStanceData*)pMH->NodeLocationArray.data)[uiIndex].LocationData.Location;
                     }
                 }
                 if (pLocation && (NiPoint3_ZERO.x != pLocation->x || NiPoint3_ZERO.y != pLocation->y ||
                                   NiPoint3_ZERO.z != pLocation->z)) {
-                    fValue = pMH->fStanceBaseHeight + pLocation->z;
+                    fValue = pMH->fHeadHeightOffset + pLocation->z;
                     if (fValue >= fHeight) fValue = fHeight;
                 } else {
                     fValue = fDefault;
                 }
-                pMH->fStanceHeight[uistance][uiModifier] = fValue;
+                pMH->fStanceHeightArray[uistance][uiModifier] = fValue;
             }
         }
     } else {
-        pData->StanceData.clear();
+        pData->NodeLocationArray.clear();
         AIProcess_ForEachEquippedWeapon_lambda_282d8ff6(this, ClearEquippedItemHeightFunctor());
-        float (*pHeight)[2] = pMiddleHigh->fStanceHeight;
+        float (*pHeight)[2] = pMiddleHigh->fStanceHeightArray;
         const size_t halfStanceCount = ACTOR_STANCE_COUNT / 2;
         memset(pHeight, 0, halfStanceCount * sizeof(*pHeight));
         memset(pHeight + halfStanceCount, 0, (ACTOR_STANCE_COUNT - halfStanceCount) * sizeof(*pHeight));
@@ -326,7 +326,7 @@ struct ActionSource;
 struct SceneObject
 {
     unsigned char objectState[0xa0];
-    NiPoint3 position;
+    NiPoint3 m_kWorld_m_Translate;
     unsigned char childState[0x7c];
     SceneObject** children;
     uint16_t childCapacity;
@@ -400,9 +400,9 @@ struct ActorState
 struct Actor : ActorHead, ActorState
 {
     unsigned char conditionState[0x198];
-    uint32_t conditionFlags;
+    uint32_t m_uFlags;
 
-    bool IsHighFlagSet() const { return (conditionFlags >> 31) & 1; }
+    bool IsHighFlagSet() const { return (m_uFlags >> 31) & 1; }
 };
 
 struct bhkCharacterController
@@ -414,14 +414,14 @@ struct bhkCharacterController
 struct MiddleHighProcessData
 {
     unsigned char baseState[0x3e0];
-    bhkCharacterController* runtime;
+    bhkCharacterController* spCharController;
     unsigned char actionState[0x48];
-    float knockTimer;
+    float fBleedoutTimer;
 };
 
 struct AIProcess
 {
-    MiddleLowProcessData* operations;
+    MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;
 
     void UpdateKnockState(Actor& arActor);
@@ -494,12 +494,12 @@ void AIProcess::UpdateKnockState(Actor& arActor)
                 {
                     const MiddleHighProcessData* current = pMiddleHigh;
 
-                    NiPoint3 movedir = {phead->position.x - child->position.x,
-                                   phead->position.y - child->position.y,
-                                   phead->position.z - child->position.z};
+                    NiPoint3 movedir = {phead->m_kWorld_m_Translate.x - child->m_kWorld_m_Translate.x,
+                                   phead->m_kWorld_m_Translate.y - child->m_kWorld_m_Translate.y,
+                                   phead->m_kWorld_m_Translate.z - child->m_kWorld_m_Translate.z};
                     bhkCharacterController* runtime = 0;
                     if (current)
-                        runtime = current->runtime;
+                        runtime = current->spCharController;
                     if (!(runtime->flags & 1))
                     {
                         const char* name = BSFixedString_QString(&FixedStrings_strBip01Spine);
@@ -540,15 +540,15 @@ void AIProcess::UpdateKnockState(Actor& arActor)
             const uint32_t blockedForm = pPlayer_2->blockedForm;
             uint32_t form;
             if (*TESObjectREFR_GetHandle(&arActor, &form) != blockedForm &&
-                (Actor_IsRagdollAtRest(&arActor) || !(pMiddleHigh->knockTimer > 0.0f)))
+                (Actor_IsRagdollAtRest(&arActor) || !(pMiddleHigh->fBleedoutTimer > 0.0f)))
             {
                 arActor.SetKnockState(8);
                 TaskQueueInterface_QueueGetUpFromKnock(TaskQueueInterface_pInstance, &arActor);
-                pMiddleHigh->knockTimer = 0.0f;
+                pMiddleHigh->fBleedoutTimer = 0.0f;
                 break;
             }
         }
-        pMiddleHigh->knockTimer -= appTimer_fDelta;
+        pMiddleHigh->fBleedoutTimer -= appTimer_fDelta;
         break;
 
     case 2:
@@ -569,7 +569,7 @@ void AIProcess::UpdateKnockState(Actor& arActor)
         }
 
         arActor.operations->resetAnimation(&arActor, 0);
-        pMiddleHigh->knockTimer = fExplosionKnockStateExplodeDownTime_uValue_str;
+        pMiddleHigh->fBleedoutTimer = fExplosionKnockStateExplodeDownTime_uValue_str;
         arActor.SetKnockState(knockState == 4 ? 3 : 1);
 
         BSFaceGenAnimationData* event = AIProcess_GetFaceAnimationData(this, &arActor);
@@ -583,20 +583,20 @@ void AIProcess::UpdateKnockState(Actor& arActor)
 
 // @f4 0x140e75800  game/ai/AIProcess_MiddleHigh.cpp:4868
 struct AIProcess_CalculateAndStoreWalkingFurnitureEntryInfo_Struct {
-    uint64_t unk00;
-    uint8_t* unk08;
+    uint64_t pMiddleLow;
+    uint8_t* pMiddleHigh;
 };
 
 extern "C" void AIProcess_CalculateAndStoreWalkingFurnitureEntryInfo(AIProcess_CalculateAndStoreWalkingFurnitureEntryInfo_Struct* self, float a, float b)
 {
-    uint8_t* p = self->unk08;
+    uint8_t* p = self->pMiddleHigh;
     if (b < a) {
         p[0x4B6] = 0;
-        p = self->unk08;
+        p = self->pMiddleHigh;
         *reinterpret_cast<float*>(p + 0x41C) = b;
     } else {
         p[0x4B6] = 1;
-        p = self->unk08;
+        p = self->pMiddleHigh;
         *reinterpret_cast<float*>(p + 0x41C) = a;
     }
 }
@@ -709,9 +709,9 @@ extern float fMovementBlockedTimer_uValue_str;
 struct Timing
 {
     uint8_t unk00[8];
-    void* link;
+    void* pPackage;
     uint8_t unk10[0x10];
-    float value;
+    float fPackageStartTime;
 };
 
 struct Parent
@@ -725,7 +725,7 @@ struct Child;
 struct Node
 {
     uint8_t unk00[8];
-    Parent* parent;
+    Parent* pMiddleHigh;
     uint8_t unk10[8];
     Timing timing;
 };
@@ -745,22 +745,22 @@ void AIProcess_ProcessMovementBlocked(Node* node, void* arg)
     bool refresh = true;
     if (Calendar_GetTimeScale(BSTSingletonSDMBase_pinstanceS_Calendar) > 0.0f)
     {
-        Parent* parent = node->parent;
+        Parent* parent = node->pMiddleHigh;
         float start;
         if (parent)
         {
-            Timing* timing = parent->timing.link ? &parent->timing : &node->timing;
-            start = timing->value;
+            Timing* timing = parent->timing.pPackage ? &parent->timing : &node->timing;
+            start = timing->fPackageStartTime;
         }
         else
-            start = node->timing.value;
+            start = node->timing.fPackageStartTime;
         float now = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
         refresh = fabsf(now - start) >= fMovementBlockedTimer_uValue_str;
     }
     if (refresh)
     {
         AIProcess_AddToProcedureIndexRunning(node, arg, 1);
-        if (node->timing.link)
-            TESPackage_SetIsCreated((Child*)node->timing.link, true);
+        if (node->timing.pPackage)
+            TESPackage_SetIsCreated((Child*)node->timing.pPackage, true);
     }
 }

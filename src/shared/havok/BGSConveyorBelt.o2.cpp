@@ -101,8 +101,8 @@ public:
 
 enum ConveyorResult { kReady, kNoWorld = 3, kAlreadySet };
 struct ConveyorVisitor {
-  BGSConveyorBelt::ConveyorBelt *belt;
-  ConveyorResult &result;
+  BGSConveyorBelt::ConveyorBelt *__this;
+  ConveyorResult &res;
 };
 
 // src: PC_PDB_2019 0x140057570
@@ -110,34 +110,34 @@ unsigned BGSConveyorBelt_lambda_fc2cdbda_operator_call(const ConveyorVisitor *se
   hknpBSWorld *world = bhkNPCollisionObject_AccessWorld(apColObj);
   if (world) {
     bool same;
-    if (!self->belt->spSurfVel) {
-      self->belt->spSurfVel.setAndDontIncrementRefCount(
+    if (!self->__this->spSurfVel) {
+      self->__this->spSurfVel.setAndDontIncrementRefCount(
           new hknpLinearSurfaceVelocity(hkVector4f::getConstant<HK_QUADREAL_0>(),
                                         hknpSurfaceVelocity::LOCAL, hknpLinearSurfaceVelocity::SIMPLE));
-      self->belt->spSurfVel->m_space = hknpSurfaceVelocity::WORLD;
-      const hkVector4f &sign = self->belt->Reverse ? hkVector4f::getConstant<HK_QUADREAL_MINUS1>()
+      self->__this->spSurfVel->m_space = hknpSurfaceVelocity::WORLD;
+      const hkVector4f &sign = self->__this->Reverse ? hkVector4f::getConstant<HK_QUADREAL_MINUS1>()
                                                    : hkVector4f::getConstant<HK_QUADREAL_1>();
       hkVector4f velocity = sign;
-      velocity.mul(self->belt->LinVelLS);
-      self->belt->spSurfVel->m_velocity = velocity;
+      velocity.mul(self->__this->LinVelLS);
+      self->__this->spSurfVel->m_velocity = velocity;
     }
     hknpMaterialLibrary *materials = world->getMaterialLibrary();
     const hknpMaterial &material = materials->m_entries[apColObj->GetBody()->m_materialId.m_value];
-    same = material.m_surfaceVelocity == self->belt->spSurfVel.val();
+    same = material.m_surfaceVelocity == self->__this->spSurfVel.val();
     if (!same) {
       hknpMaterial newMat(material);
-      newMat.m_surfaceVelocity = self->belt->spSurfVel.val();
+      newMat.m_surfaceVelocity = self->__this->spSurfVel.val();
       hknpMaterialId newMatId = world->accessMaterialLibrary()->addEntry(newMat);
       world->setBodyMaterial(apColObj->GetBodyId(), newMatId, hknpWorld::KEEP_CACHES);
     }
-    if (self->belt->On)
-      self->belt->SetSurfaceVelocity(*world, *apColObj, self->belt->spSurfVel.val());
+    if (self->__this->On)
+      self->__this->SetSurfaceVelocity(*world, *apColObj, self->__this->spSurfVel.val());
     else
-      self->belt->SetSurfaceVelocity(*world, *apColObj, 0);
-    self->result = same ? kAlreadySet : kReady;
+      self->__this->SetSurfaceVelocity(*world, *apColObj, 0);
+    self->res = same ? kAlreadySet : kReady;
     return BSVisit::Continue;
   }
-  self->result = kNoWorld;
+  self->res = kNoWorld;
   return BSVisit::Continue;
 }
 }   // namespace ns_BGSConveyorBelt_lambda_fc2cdbda_operator_call

@@ -299,7 +299,7 @@ class Actor
 {
 public:
     unsigned long long unk00;
-    unsigned long long unk08;
+    unsigned long long SourceFiles;
     unsigned long long unk10;
     unsigned long long unk18;
     BSHandleRefObject refObj;
@@ -421,11 +421,11 @@ class CombatController
 {
 public:
     Block64 blk00;
-    unsigned long long unk40;
-    unsigned long long unk48;
-    unsigned long long unk50;
-    unsigned long long unk58;
-    unsigned long long unk60;
+    unsigned long long pCombatGroup;
+    unsigned long long pCombatState;
+    unsigned long long pCombatInventory;
+    unsigned long long pCombatBlackboard;
+    unsigned long long pBehaviorController;
     ActorHandle hAttacker;
     unsigned int hTarget_iBits;
     Block64 blk70;
@@ -449,7 +449,7 @@ public:
     void DoInitialUpdate();
     void Update();
 
-    unsigned long long unk00;
+    unsigned long long UnreachableTargetArray_pBuffer;
     unsigned long long unk08;
     unsigned long long unk10;
     CombatController* pCombatController;
@@ -515,10 +515,10 @@ class TESFile;
 
 class TESForm : public BaseFormComponent {
 public:
-    TESFile** pSourceFiles;
+    TESFile** SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
-    uint16_t iInGameFormFlags;
+    uint16_t sInGameFormFlags;
     uint8_t cFormType;
 };
 
@@ -626,7 +626,7 @@ public:
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
@@ -784,7 +784,7 @@ public:
     uint64_t Map_pTerminator;
     uint64_t unk20;
     uint64_t Map_pTable;
-    uint64_t unk30;
+    uint64_t Lock;
     uint64_t unk38;
     uint64_t pCombatGroup;
     uint64_t pCombatState;
@@ -796,7 +796,7 @@ public:
     uint64_t unk70;
     uint64_t unk78;
     uint64_t pCurrentCombatStyle;
-    uint64_t unk88;
+    uint64_t UpdateTimer;
     uint64_t unk90;
     uint64_t AimControllerArray_pBuffer;
     uint64_t unka0;
@@ -810,25 +810,25 @@ public:
     uint64_t CombatAreaArray_pBuffer;
     uint64_t unke8;
     uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
+    uint64_t pActiveCombatArea;
+    uint64_t TargetSelectorArray_pBuffer;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
+    uint64_t spDefaultTargetSelector;
+    uint64_t pActiveTargetSelector;
+    uint64_t CombatObjectArray_pBuffer;
     uint64_t unk130;
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
     uint64_t unk150;
-    uint64_t unk158;
+    uint64_t BehaviorTreeMap_pTerminator;
     uint64_t unk160;
-    uint64_t unk168;
+    uint64_t BehaviorTreeMap_pTable;
     uint64_t unk170;
-    Actor* pAttacker;                   // +0x178
+    Actor* spCachedAttacker;                   // +0x178
 
-    CombatHandlePtrProxy<Actor> GetAttackerProxy() const { return CombatHandlePtrProxy<Actor>(pAttacker, hAttacker); }
+    CombatHandlePtrProxy<Actor> GetAttackerProxy() const { return CombatHandlePtrProxy<Actor>(spCachedAttacker, hAttacker); }
 };
 
 class CombatDialogueManager {
@@ -878,15 +878,15 @@ extern SettingT<GameSettingCollection> fCombatDialogueTauntMaxRetryTime;
 
 struct AITimer {
     float fStartTime;
-    float fTimer;
+    float fTargetTime;
 
     void Start(float afTimer)
     {
         fStartTime = AITimer_fTimer;
-        fTimer = afTimer;
+        fTargetTime = afTimer;
     }
     float GetElapsed() const { return AITimer_fTimer - fStartTime; }
-    bool IsExpired() const { return GetElapsed() >= fTimer; }
+    bool IsExpired() const { return GetElapsed() >= fTargetTime; }
 };
 
 // The storage of a BSTArray (allocator, then count).
@@ -1006,18 +1006,18 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -1050,12 +1050,12 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
@@ -1066,15 +1066,15 @@ struct ActorSource {
   ActorSource(Actor *ptr, const ActorHandle &h)
       : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.value) {
-      ActorManager::GetSmartPointer(source.handle, held);
-      actor = held.ptr;
+      ActorManager::GetSmartPointer(source.handle, spObject);
+      pObject = spObject.m_pObject;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -1144,12 +1144,12 @@ void CombatState::TargetChanged() {
   fTargetLastDetectedTimeStamp = AITimeStamp();
   fTargetVisibility = 1.0f;
   fTargetLastObstructedTimeStamp = AITimeStamp();
-  ActorRef sptarget(ActorSource(pCombatController->spCachedTarget, ActorHandle(pCombatController->hTarget)));
-  if (sptarget.actor) {
-    ActorRef spattacker(ActorSource(pCombatController->spCachedAttacker, ActorHandle(pCombatController->hAttacker)));
-    DetectionState *pdetectionState = Actor_RequestDetectionState(spattacker.actor, sptarget.actor, DETECTION_PRIORITY_NORMAL);
+  CombatHandlePtr_Actor sptarget(ActorSource(pCombatController->spCachedTarget, ActorHandle(pCombatController->hTarget)));
+  if (sptarget.pObject) {
+    CombatHandlePtr_Actor spattacker(ActorSource(pCombatController->spCachedAttacker, ActorHandle(pCombatController->hAttacker)));
+    DetectionState *pdetectionState = Actor_RequestDetectionState(spattacker.pObject, sptarget.pObject, DETECTION_PRIORITY_NORMAL);
     if (pdetectionState)
-      UpdateDetection(sptarget.actor, pdetectionState);
+      UpdateDetection(sptarget.pObject, pdetectionState);
   }
 }
 }   // namespace ns_CombatState_TargetChanged
@@ -1185,9 +1185,9 @@ extern float AITimer_fTimer;
 
 class AITimeStamp {
 public:
-    float GetElapsed() const { return AITimer_fTimer - fTime; }
+    float GetElapsed() const { return AITimer_fTimer - fTimeStamp; }
 
-    float fTime;
+    float fTimeStamp;
 };
 
 // A combat target: the cached pointer while it is set, otherwise the handle.
@@ -1217,12 +1217,12 @@ public:
 
 class CombatController {
 public:
-    CombatTargetRef GetTarget() const { return CombatTargetRef(pCachedTarget, hTarget); }
+    CombatTargetRef GetTarget() const { return CombatTargetRef(spCachedTarget, hTarget); }
 
     uint8_t pad00[0x6C];
     BSPointerHandle<Actor> hTarget;
     uint8_t pad70[0x110];
-    Actor* pCachedTarget;
+    Actor* spCachedTarget;
 };
 
 class CombatState {
@@ -1369,13 +1369,13 @@ class BGSWorldLocation
 public:
     BGSWorldLocation()
     {
-        Location.x = NiPoint3_ZERO.x;
-        Location.y = NiPoint3_ZERO.y;
-        Location.z = NiPoint3_ZERO.z;
+        Point.x = NiPoint3_ZERO.x;
+        Point.y = NiPoint3_ZERO.y;
+        Point.z = NiPoint3_ZERO.z;
         pSpace = 0;
     }
 
-    NiPoint3 Location;
+    NiPoint3 Point;
     TESForm* pSpace;
 };
 
@@ -1428,7 +1428,7 @@ bool CombatState::GetTargetLastDetectedLocation(NiPoint3& arLastDetectedLocation
         }
         else if (pCombatController->GetCombatGroup()->GetTargetLastDetectedLocation(sptarget.get(), lastDetectedWorldLoc, FLT_MAX))
         {
-            arLastDetectedLocation = lastDetectedWorldLoc.Location;
+            arLastDetectedLocation = lastDetectedWorldLoc.Point;
         }
         else
         {
@@ -1550,13 +1550,13 @@ class BGSWorldLocation
 public:
     BGSWorldLocation()
     {
-        Location.x = NiPoint3_ZERO.x;
-        Location.y = NiPoint3_ZERO.y;
-        Location.z = NiPoint3_ZERO.z;
+        Point.x = NiPoint3_ZERO.x;
+        Point.y = NiPoint3_ZERO.y;
+        Point.z = NiPoint3_ZERO.z;
         pSpace = 0;
     }
 
-    NiPoint3 Location;
+    NiPoint3 Point;
     TESForm* pSpace;
 };
 
@@ -1611,7 +1611,7 @@ bool CombatState::GetTargetLastKnownLocation(NiPoint3& arLastKnownLocation) cons
         }
         else if (pCombatController->GetCombatGroup()->GetTargetLastKnownLocation(sptarget.get(), lastKnownWorldLoc, FLT_MAX))
         {
-            arLastKnownLocation = lastKnownWorldLoc.Location;
+            arLastKnownLocation = lastKnownWorldLoc.Point;
         }
         else
         {
@@ -1671,10 +1671,10 @@ public:
 class TESFileArray;
 class TESForm : public BaseFormComponent {
 public:
-    TESFileArray* pSourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
-    uint16_t iInGameFormFlags;
+    uint16_t sInGameFormFlags;
     uint8_t cFormType;
 };
 
@@ -1865,7 +1865,7 @@ class CombatController {
 public:
     CombatGroup* GetCombatGroup() const { return pCombatGroup; }
     BSPointerHandle<Actor> GetTargetHandle() const { return hTarget; }
-    CombatHandlePtrProxy<Actor> GetTarget() const { return CombatHandlePtrProxy<Actor>(pCachedTarget, GetTargetHandle()); }
+    CombatHandlePtrProxy<Actor> GetTarget() const { return CombatHandlePtrProxy<Actor>(spCachedTarget, GetTargetHandle()); }
 
     uint64_t unk0;
     uint64_t unk8;
@@ -1873,7 +1873,7 @@ public:
     uint64_t Map_pTerminator;
     uint64_t unk20;
     uint64_t Map_pTable;
-    uint64_t unk30;
+    uint64_t Lock;
     uint64_t unk38;
     CombatGroup* pCombatGroup;    // +0x40
     uint64_t pCombatState;
@@ -1885,7 +1885,7 @@ public:
     uint64_t unk70;
     uint64_t unk78;
     uint64_t pCurrentCombatStyle;
-    uint64_t unk88;
+    uint64_t UpdateTimer;
     uint64_t unk90;
     uint64_t AimControllerArray_pBuffer;
     uint64_t unka0;
@@ -1916,7 +1916,7 @@ public:
     uint64_t BehaviorTreeMap_pTable;
     uint64_t unk170;
     uint64_t spCachedAttacker_m_pObject;
-    Actor* pCachedTarget;         // +0x180
+    Actor* spCachedTarget;         // +0x180
 };
 
 class CombatState {
@@ -2055,25 +2055,25 @@ public:
 
 struct AITimeStamp
 {
-    float fTime;
+    float fTimeStamp;
 
-    bool IsValid() const { return fTime > -FLT_MAX; }
-    bool operator>(AITimeStamp aRhs) const { return fTime > aRhs.fTime; }
+    bool IsValid() const { return fTimeStamp > -FLT_MAX; }
+    bool operator>(AITimeStamp aRhs) const { return fTimeStamp > aRhs.fTimeStamp; }
 };
 
 class CombatTarget
 {
 public:
     unsigned char pad00[0x18];
-    NiPoint3 lastDetectedLocation;
+    NiPoint3 LastKnownLocation_Point;
     unsigned char pad24[0x54];
-    NiPoint3 lastKnownLocation;
+    NiPoint3 LastAttackLocation_Point;
     unsigned char pad84[0x2c];
-    AITimeStamp lastDetectedTimeStamp;
-    AITimeStamp lastKnownTimeStamp;
+    AITimeStamp fLastKnownTimeStamp;
+    AITimeStamp fLastAttackTimeStamp;
 
-    AITimeStamp GetLastDetectedTimeStamp() const { return lastDetectedTimeStamp; }
-    AITimeStamp GetLastKnownTimeStamp() const { return lastKnownTimeStamp; }
+    AITimeStamp GetLastDetectedTimeStamp() const { return fLastKnownTimeStamp; }
+    AITimeStamp GetLastKnownTimeStamp() const { return fLastAttackTimeStamp; }
 };
 
 class CombatGroup
@@ -2129,8 +2129,8 @@ const NiPoint3& CombatState::GetTargetLocation() const
                 if (pcombatTarget->GetLastDetectedTimeStamp().IsValid() || pcombatTarget->GetLastKnownTimeStamp().IsValid())
                 {
                     if (pcombatTarget->GetLastDetectedTimeStamp() > pcombatTarget->GetLastKnownTimeStamp())
-                        return pcombatTarget->lastDetectedLocation;
-                    return pcombatTarget->lastKnownLocation;
+                        return pcombatTarget->LastKnownLocation_Point;
+                    return pcombatTarget->LastAttackLocation_Point;
                 }
             }
         }
@@ -2388,7 +2388,7 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 class CombatThreat : public NiRefObject
 {
 public:
-    unsigned int uiThreatID;
+    unsigned int iThreatID;
     unsigned int hThreatRef;
     unsigned char pad18[0x30];
     AITimeStamp fStartTimeStamp;
@@ -2509,37 +2509,37 @@ public:
     virtual void DeleteThis();
     void Release()
     {
-        long count = _InterlockedExchangeAdd(&refCount, -1) - 1;
+        long count = _InterlockedExchangeAdd(&m_uiRefCount, -1) - 1;
         if ((count & 0x3ff) == 0) DeleteThis();
     }
 private:
-    long refCount;
+    long m_uiRefCount;
 };
 class Actor;
 class TESObjectREFR
 {
 public:
     unsigned char formData[0x1a];
-    unsigned char formType;
+    unsigned char cFormType;
     unsigned char alignment[5];
     BSHandleRefObject handleRef;
     Actor* AsActor();
 };
 class Actor : public TESObjectREFR {};
-inline Actor* TESObjectREFR::AsActor() { return formType == 0x41 ? static_cast<Actor*>(this) : 0; }
+inline Actor* TESObjectREFR::AsActor() { return cFormType == 0x41 ? static_cast<Actor*>(this) : 0; }
 
-struct SmartPtr { TESObjectREFR* p; };
-extern bool ResolveHandle(const unsigned int*, SmartPtr&);
-struct ReferenceOwner
+struct NiPointer_TESObjectREFR { TESObjectREFR* m_pObject; };
+extern bool ResolveHandle(const unsigned int*, NiPointer_TESObjectREFR&);
+struct BSPointerHandleSmartPointer
 {
-    TESObjectREFR* p;
-    explicit ReferenceOwner(unsigned int handle)
+    TESObjectREFR* m_pObject;
+    explicit BSPointerHandleSmartPointer(unsigned int handle)
     {
-        SmartPtr out = { 0 };
+        NiPointer_TESObjectREFR out = { 0 };
         ResolveHandle(&handle, out);
-        p = out.p;
+        m_pObject = out.m_pObject;
     }
-    ~ReferenceOwner() { if (p) p->handleRef.Release(); }
+    ~BSPointerHandleSmartPointer() { if (m_pObject) m_pObject->handleRef.Release(); }
 };
 
 struct Threat
@@ -2555,22 +2555,22 @@ public:
 };
 struct CombatState
 {
-    unsigned char state[24];
-    CombatController* controller;
+    unsigned char UnreachableTargetArray[24];
+    CombatController* pCombatController;
 };
 
 struct ThreatVisitor
 {
-    CombatState* state;
+    CombatState* __this;
     int operator()(Threat* const& arspThreat) const;
 };
 
 // src: PC_PDB_2019 0x14108f640
 int ThreatVisitor::operator()(Threat* const& arspThreat) const
 {
-    ReferenceOwner spthreatOwner(arspThreat->owner);
-    Actor* actor = spthreatOwner.p ? spthreatOwner.p->AsActor() : 0;
-    if (actor && state->controller->IsActoraCombatTarget(actor)) state->controller->AttackedBy(actor);
+    BSPointerHandleSmartPointer spthreatOwner(arspThreat->owner);
+    Actor* actor = spthreatOwner.m_pObject ? spthreatOwner.m_pObject->AsActor() : 0;
+    if (actor && __this->pCombatController->IsActoraCombatTarget(actor)) __this->pCombatController->AttackedBy(actor);
     return 1;
 }
 }   // namespace ns_CombatState_lambda_821059b4_operator_call
@@ -2603,10 +2603,10 @@ struct ScopedSpinLock {
 };
 
 // One bucket of the hash table: key, value and the next entry of the chain.
-struct HashEntry {
-    uint32_t key;
-    void* value;
-    HashEntry* next;
+struct BSTScatterTableEntry {
+    uint32_t Key;
+    void* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 // A hash table keyed by a 32-bit value, guarded by a spin lock.
@@ -2616,31 +2616,31 @@ struct CombatEventSource {
     uint32_t Map_uiSize;
     uint32_t Map_uiFree;
     uint32_t Map_uiLastFree;
-    HashEntry* Map_pTerminator;
+    BSTScatterTableEntry* Map_pTerminator;
     uint64_t unk20;
-    HashEntry* Map_pTable;
-    BSSpinLock lock;
+    BSTScatterTableEntry* Map_pTable;
+    BSSpinLock Lock;
 
     bool GetAt(uint32_t key, void*& value)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
-        HashEntry* result = 0;
+        BSTScatterTableEntry* result = 0;
         if (Map_pTable) {
-            HashEntry* entry = &Map_pTable[hash & (Map_uiSize - 1)];
-            if (entry && entry->next) {
+            BSTScatterTableEntry* entry = &Map_pTable[hash & (Map_uiSize - 1)];
+            if (entry && entry->pNext) {
                 do {
-                    if (entry->key == key) {
+                    if (entry->Key == key) {
                         result = entry;
                         break;
                     }
-                    entry = entry->next;
+                    entry = entry->pNext;
                 } while (entry && entry != Map_pTerminator);
             }
         }
         bool found = result != 0;
         if (found) {
-            value = result->value;
+            value = result->Value;
         }
         return found;
     }
@@ -2649,7 +2649,7 @@ struct CombatEventSource {
 
 bool CombatEventSource::IsRegistered(void* arDelegate)
 {
-    ScopedSpinLock guard(&lock);
+    ScopedSpinLock guard(&Lock);
     uint32_t key = CombatEventT_CombatNewThreatEvent_uiEventID;
     bool result = false;
     void* value;
@@ -2688,10 +2688,10 @@ struct ScopedSpinLock {
 };
 
 // One bucket of the hash table: key, value and the next entry of the chain.
-struct HashEntry {
-    uint32_t key;
-    void* value;
-    HashEntry* next;
+struct BSTScatterTableEntry {
+    uint32_t Key;
+    void* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 // A hash table keyed by a 32-bit value, guarded by a spin lock.
@@ -2701,31 +2701,31 @@ struct CombatEventSource {
     uint32_t Map_uiSize;
     uint32_t Map_uiFree;
     uint32_t Map_uiLastFree;
-    HashEntry* Map_pTerminator;
+    BSTScatterTableEntry* Map_pTerminator;
     uint64_t unk20;
-    HashEntry* Map_pTable;
-    BSSpinLock lock;
+    BSTScatterTableEntry* Map_pTable;
+    BSSpinLock Lock;
 
     bool GetAt(uint32_t key, void*& value)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
-        HashEntry* result = 0;
+        BSTScatterTableEntry* result = 0;
         if (Map_pTable) {
-            HashEntry* entry = &Map_pTable[hash & (Map_uiSize - 1)];
-            if (entry && entry->next) {
+            BSTScatterTableEntry* entry = &Map_pTable[hash & (Map_uiSize - 1)];
+            if (entry && entry->pNext) {
                 do {
-                    if (entry->key == key) {
+                    if (entry->Key == key) {
                         result = entry;
                         break;
                     }
-                    entry = entry->next;
+                    entry = entry->pNext;
                 } while (entry && entry != Map_pTerminator);
             }
         }
         bool found = result != 0;
         if (found) {
-            value = result->value;
+            value = result->Value;
         }
         return found;
     }
@@ -2734,7 +2734,7 @@ struct CombatEventSource {
 
 bool CombatEventSource::IsRegistered(void* arDelegate)
 {
-    ScopedSpinLock guard(&lock);
+    ScopedSpinLock guard(&Lock);
     uint32_t key = CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;
     bool result = false;
     void* value;
@@ -2780,23 +2780,23 @@ public:
 
     unsigned int Allocate(unsigned int size) // src: reasoned name for reserving stack storage
     {
-        unsigned int newSize = used + ((size + 3) & ~3u);
+        unsigned int newSize = uiSize + ((size + 3) & ~3u);
         CheckBuffer(newSize);
-        unsigned int offset = used;
-        used = newSize;
+        unsigned int offset = uiSize;
+        uiSize = newSize;
         return offset;
     }
 
-    char* buffer; // src: reasoned names for the stack buffer and its bounds
-    unsigned int capacity;
-    unsigned int used;
+    char* pBuffer; // src: reasoned names for the stack buffer and its bounds
+    unsigned int uiBufferSize;
+    unsigned int uiSize;
 };
 
 // src: reasoned names for the blackboard's key-to-offset table
-struct BlackboardOffsetEntry {
-    const CombatBlackboardMemberBase* key;
-    unsigned int value;
-    BlackboardOffsetEntry* next;
+struct BSTScatterTableEntry_CombatBlackboardMemberBase_ptr_unsigned_int {
+    const CombatBlackboardMemberBase* Key;
+    unsigned int Value;
+    BSTScatterTableEntry_CombatBlackboardMemberBase_ptr_unsigned_int* pNext;
 };
 
 struct BlackboardOffsetTable {
@@ -2806,21 +2806,21 @@ struct BlackboardOffsetTable {
     unsigned int capacity;
     unsigned int freeCount;
     unsigned int freeIndex;
-    BlackboardOffsetEntry* sentinel;
+    BSTScatterTableEntry_CombatBlackboardMemberBase_ptr_unsigned_int* sentinel;
     void* allocator;
-    BlackboardOffsetEntry* entries;
+    BSTScatterTableEntry_CombatBlackboardMemberBase_ptr_unsigned_int* entries;
 
-    BlackboardOffsetEntry* FindEntry(unsigned int hash, const CombatBlackboardMemberBase* key) const
+    BSTScatterTableEntry_CombatBlackboardMemberBase_ptr_unsigned_int* FindEntry(unsigned int hash, const CombatBlackboardMemberBase* key) const
     {
-        BlackboardOffsetEntry* result = 0;
-        BlackboardOffsetEntry* entry = entries ? &entries[hash & (capacity - 1)] : 0;
-        if (entry && entry->next) {
+        BSTScatterTableEntry_CombatBlackboardMemberBase_ptr_unsigned_int* result = 0;
+        BSTScatterTableEntry_CombatBlackboardMemberBase_ptr_unsigned_int* entry = entries ? &entries[hash & (capacity - 1)] : 0;
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == key) {
+                if (entry->Key == key) {
                     result = entry;
                     break;
                 }
-                entry = entry->next;
+                entry = entry->pNext;
             } while (entry && entry != sentinel);
         }
         return result;
@@ -2830,17 +2830,17 @@ struct BlackboardOffsetTable {
     {
         unsigned int hash;
         BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(key), 0);
-        BlackboardOffsetEntry* entry = FindEntry(hash, key);
+        BSTScatterTableEntry_CombatBlackboardMemberBase_ptr_unsigned_int* entry = FindEntry(hash, key);
         bool found = entry != 0;
         if (found)
-            value = entry->value;
+            value = entry->Value;
         return found;
     }
 
     void Set(const CombatBlackboardMemberBase* const& key, const unsigned int& value);
 };
 
-bool BSTScatterTableKernel_SetAt_CombatBlackboardMemberBase_NoOpPreviousValueFunctor(BlackboardOffsetTable* table, BlackboardOffsetEntry* entries, unsigned int hash,
+bool BSTScatterTableKernel_SetAt_CombatBlackboardMemberBase_NoOpPreviousValueFunctor(BlackboardOffsetTable* table, BSTScatterTableEntry_CombatBlackboardMemberBase_ptr_unsigned_int* entries, unsigned int hash,
     const CombatBlackboardMemberBase* const& key, const unsigned int& value,
     BlackboardOffsetTable::NoOpPreviousValueFunctor& previous);
 void BSTScatterTableBase_Rehash_CombatBlackboardMemberBase_uint(BlackboardOffsetTable* table);
@@ -2904,10 +2904,10 @@ void CombatBlackboard::Set(const CombatBlackboardKey<ReferenceTime>& arKey, cons
             uioffset &= offsetMask;
 
         const unsigned int storedOffset = uioffset;
-        arKey.Construct(Stack.buffer + storedOffset);
+        arKey.Construct(Stack.pBuffer + storedOffset);
         Map.SetAt(&arKey, storedOffset);
     }
 
-    *reinterpret_cast<ReferenceTime*>(Stack.buffer + uioffset) = arData;
+    *reinterpret_cast<ReferenceTime*>(Stack.pBuffer + uioffset) = arData;
 }
 }   // namespace ns_CombatBlackboard_Set_BSTTuple_TESObjectREFR_AITimeStamp

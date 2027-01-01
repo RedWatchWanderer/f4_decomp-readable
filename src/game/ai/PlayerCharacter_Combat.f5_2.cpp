@@ -387,8 +387,8 @@ public:
     unsigned char padb60[0xf8];
     BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > autoAimActor;
     unsigned char padc5c[0xfc];
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hMagnetismActor;  // d58
-    NiPoint3 kMagnetismActorPos;  // d5c
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hLastMagnetismActor;  // d58
+    NiPoint3 MagnetismActorPos;  // d5c
     unsigned char padd68[0x98];
     unsigned char ucFlagsE00;  // e00
     unsigned char ucFlagsE01;  // e01
@@ -417,9 +417,9 @@ public:
     unsigned char pad000[0x14];
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hSpeaker;  // 14
     unsigned char pad018[0x14];
-    float fTimer2c;  // 2c
+    float fNotInMenuTimer;  // 2c
     unsigned char pad030[0x1c];
-    bool bFlag4c;  // 4c
+    bool bMenuOpen;  // 4c
 };
 
 class ViewCasterBase
@@ -931,7 +931,7 @@ NiPoint3 PlayerCharacter::UpdateMagnetism(const NiPoint3&, const NiPoint3& arAng
         if (ptarget)
         {
             MenuTopicManager* ptopicManager = BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
-            bool bdialogueMagnetism = ptopicManager->bFlag4c && ptopicManager->fTimer2c <= 0.0f &&
+            bool bdialogueMagnetism = ptopicManager->bMenuOpen && ptopicManager->fNotInMenuTimer <= 0.0f &&
                 ptarget->GetActorHandle() == BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >(ptopicManager->hSpeaker) &&
                 (pPlayer->ucFlagsE00 & 0x20);
             bool bsights = IsInSights() && !(ucFlagsE01 & 4);
@@ -1002,10 +1002,10 @@ NiPoint3 PlayerCharacter::UpdateMagnetism(const NiPoint3&, const NiPoint3& arAng
                 float fmove = fangle * ffalloffMult;
                 result.z += Clamp(fmove, -fmaxMove, fmaxMove);
 
-                if (hMagnetismActor == ptarget->GetActorHandle() && kMagnetismActorPos != NiPoint3_INFINITY_POINT3)
+                if (hLastMagnetismActor == ptarget->GetActorHandle() && MagnetismActorPos != NiPoint3_INFINITY_POINT3)
                 {
                     NiPoint3 currentTargetDir;
-                    NiPoint3 prevTargetDir = kMagnetismActorPos - targetFinder.AimingPos;
+                    NiPoint3 prevTargetDir = MagnetismActorPos - targetFinder.AimingPos;
                     AlignedPoint kcurrentDelta;
                     __declspec(align(16)) NiPoint3A aimingPos;
                     aimingPos = targetFinder.AimingPos;
@@ -1019,8 +1019,8 @@ NiPoint3 PlayerCharacter::UpdateMagnetism(const NiPoint3&, const NiPoint3& arAng
                 result.z -= fyawLimit * ffalloffMult * arAngleDeltaRad.z;
                 result.x -= fpitchLimit * ffalloffMult * arAngleDeltaRad.x;
             }
-            hMagnetismActor = ptarget->GetActorHandle();
-            kMagnetismActorPos = ptarget->data.Location;
+            hLastMagnetismActor = ptarget->GetActorHandle();
+            MagnetismActorPos = ptarget->data.Location;
         }
         else
         {
@@ -1029,8 +1029,8 @@ NiPoint3 PlayerCharacter::UpdateMagnetism(const NiPoint3&, const NiPoint3& arAng
                 result.z = -(fMagnetismObjHeadingMult.Float() * arAngleDeltaRad.z);
                 result.x = -(fMagnetismObjLookingMult.Float() * arAngleDeltaRad.x);
             }
-            hMagnetismActor = BSUntypedPointerHandle_21_5_hNull;
-            kMagnetismActorPos = NiPoint3_INFINITY_POINT3;
+            hLastMagnetismActor = BSUntypedPointerHandle_21_5_hNull;
+            MagnetismActorPos = NiPoint3_INFINITY_POINT3;
         }
     }
     return result;
@@ -1065,7 +1065,7 @@ public:
 class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData();
-  long refCount;
+  long uiRefCount;
 };
 class TESObjectWEAP : public TESBoundObject {
 public:
@@ -1086,8 +1086,8 @@ public:
 };
 template <class T> class BGSObjectInstanceT {
 public:
-  T *object;
-  TBO_InstanceData *instanceData;
+  T *pObject;
+  TBO_InstanceData *spInstanceData;
 };
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
@@ -1095,13 +1095,13 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
 
 namespace BGSInventoryListEvent {
 struct Event {
-  unsigned short changeType;
-  ObjectRefHandle owner;
-  void *objAffected;
-  unsigned count;
-  unsigned stackID;
+  unsigned short ChangeType;
+  ObjectRefHandle hOwner;
+  void *pObjAffected;
+  unsigned uiCount;
+  unsigned uiStackId;
   Event(unsigned short t, const ObjectRefHandle &h)
-      : changeType(t), owner(h), objAffected(0), count(0), stackID(0) {}
+      : ChangeType(t), hOwner(h), pObjAffected(0), uiCount(0), uiStackId(0) {}
 };
 }
 
@@ -1219,9 +1219,9 @@ extern PlayerCharacter *pPlayer_2;
 
 static __forceinline bool HasFlagImpl(unsigned flags, unsigned bit) { return ((flags >> bit) & 1) != 0; }
 static __forceinline bool WeaponBit3(const BGSObjectInstanceT<TESObjectWEAP> &w) {
-  return w.instanceData
-      ? HasFlagImpl(static_cast<TESObjectWEAP::InstanceData *>(w.instanceData)->uiFlags, 3)
-      : HasFlagImpl(w.object->WeaponData.uiFlags, 3);
+  return w.spInstanceData
+      ? HasFlagImpl(static_cast<TESObjectWEAP::InstanceData *>(w.spInstanceData)->uiFlags, 3)
+      : HasFlagImpl(w.pObject->WeaponData.uiFlags, 3);
 }
 
 // src: PC_PDB_2019 0x140efce90
@@ -1237,17 +1237,17 @@ unsigned PlayerCharacter::UseAmmo(const BGSObjectInstanceT<TESObjectWEAP> &arWea
     uiloadedAmmo = Actor_UseAmmo(this, arWeapon, aEquipIndex, auiShotCount);
     PlayerCharacter_ScopedInventoryChangeMessageContext_dtor(&scopedMessageContext);
   }
-  if (arWeapon.object && (unsigned char)(arWeapon.object->WeaponData.eType - 10) <= 1) {
+  if (arWeapon.pObject && (unsigned char)(arWeapon.pObject->WeaponData.eType - 10) <= 1) {
     if (uiloadedAmmo == 0)
-      pLastUsedThrownWeapon = arWeapon.object;
+      pLastUsedThrownWeapon = arWeapon.pObject;
     return uiloadedAmmo;
   }
   Actor_EquipAmmo(this, aEquipIndex);
   PlayerCharacter_SetCurrentAmmoCount(this, uiloadedAmmo, aEquipIndex);
-  if (arWeapon.object) {
-    TESAmmo *weaponAmmo = arWeapon.instanceData
-        ? static_cast<TESObjectWEAP::InstanceData *>(arWeapon.instanceData)->pAmmo
-        : arWeapon.object->WeaponData.pAmmo;
+  if (arWeapon.pObject) {
+    TESAmmo *weaponAmmo = arWeapon.spInstanceData
+        ? static_cast<TESObjectWEAP::InstanceData *>(arWeapon.spInstanceData)->pAmmo
+        : arWeapon.pObject->WeaponData.pAmmo;
     bool reloadsWithAmmoRef = TESAmmo_GetReloadsWithAmmoRef(weaponAmmo);
     if (reloadsWithAmmoRef) {
       ObjectRefHandle owner;
@@ -1261,9 +1261,9 @@ unsigned PlayerCharacter::UseAmmo(const BGSObjectInstanceT<TESObjectWEAP> &arWea
       BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::FillAmmo, pPlayer_2, &arWeapon, &ffillAmmoChance);
       float chance = ffillAmmoChance;
       if (BSRandom_Float0To1() <= chance) {
-        unsigned short count = arWeapon.instanceData
-            ? static_cast<TESObjectWEAP::InstanceData *>(arWeapon.instanceData)->usAmmoCapacity
-            : arWeapon.object->WeaponData.usAmmoCapacity;
+        unsigned short count = arWeapon.spInstanceData
+            ? static_cast<TESObjectWEAP::InstanceData *>(arWeapon.spInstanceData)->usAmmoCapacity
+            : arWeapon.pObject->WeaponData.usAmmoCapacity;
         ExtraDataListPtr extra = { 0 };
         TESObjectREFR_AddInventoryItem(this, ammo, extra, count, 0, 0, 0);
       }

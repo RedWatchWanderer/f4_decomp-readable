@@ -15,19 +15,19 @@ struct TrackCompressionParams;
 
 struct TrackCompressionParams
 {
-    int m0; // +0x0
-    int m4; // +0x4
-    int m8; // +0x8
-    int mc; // +0xc
+    int m_rotationTolerance; // +0x0
+    int m_translationTolerance; // +0x4
+    int m_scaleTolerance; // +0x8
+    int m_floatingTolerance; // +0xc
 };
 
 
 TrackCompressionParams* hkaQuantizedAnimation_TrackCompressionParams_ctor(TrackCompressionParams* apArg1)
 {
-    apArg1->mc = 0x38d1b717;
-    apArg1->m8 = 0x38d1b717;
-    apArg1->m4 = 0x38d1b717;
-    apArg1->m0 = 0x38d1b717;
+    apArg1->m_floatingTolerance = 0x38d1b717;
+    apArg1->m_scaleTolerance = 0x38d1b717;
+    apArg1->m_translationTolerance = 0x38d1b717;
+    apArg1->m_rotationTolerance = 0x38d1b717;
     return apArg1;
 }
 }   // namespace ns_hkaQuantizedAnimation_TrackCompressionParams_ctor
@@ -60,9 +60,9 @@ union CapacityAndFlags {
 };
 
 struct hkArray {
-    void* data;
-    unsigned int size;
-    CapacityAndFlags capacityAndFlags;
+    void* m_data;
+    unsigned int m_size;
+    CapacityAndFlags m_capacityAndFlags;
 };
 
 class hkaSkeleton;
@@ -77,15 +77,15 @@ struct hkaQuantizedAnimation {
 void hkaQuantizedAnimation_dtor(hkaQuantizedAnimation* object)
 {
     object->vftable = hkaQuantizedAnimation_vftable;
-    int capacityAndFlags = object->m_data.capacityAndFlags.read;
-    object->m_data.size = 0;
+    int capacityAndFlags = object->m_data.m_capacityAndFlags.read;
+    object->m_data.m_size = 0;
     if (capacityAndFlags >= 0)
     {
         unsigned int byteCount = (unsigned int)(capacityAndFlags & 0x3FFFFFFF);
-        hkContainerHeapAllocator_s_alloc.vtable->freeBlock(&hkContainerHeapAllocator_s_alloc, object->m_data.data, byteCount);
+        hkContainerHeapAllocator_s_alloc.vtable->freeBlock(&hkContainerHeapAllocator_s_alloc, object->m_data.m_data, byteCount);
     }
-    object->m_data.data = nullptr;
-    object->m_data.capacityAndFlags.write = (int)0x80000000u;
+    object->m_data.m_data = nullptr;
+    object->m_data.m_capacityAndFlags.write = (int)0x80000000u;
     hkaAnimation_dtor(object);
 }
 }   // namespace ns_hkaQuantizedAnimation_dtor
@@ -153,7 +153,7 @@ private:
     char m_base[0x38];
     unsigned char* m_data;
     unsigned int m_size;
-    unsigned int m_capacity;
+    unsigned int m_data_m_capacityAndFlags;
     unsigned int m_endian;
     void* m_skeleton;
 
@@ -317,24 +317,24 @@ struct hkaQuantizedAnimation
     uint8_t pad39[0xf];
     unsigned char m48; // +0x48
     uint8_t pad49[0x7];
-    unsigned char m50; // +0x50
+    void* m_skeleton; // +0x50
 };
 
 struct hkaQuantizedAnimationBuilder
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
-    void* m18; // +0x18
+    void* m_data; // +0x0
+    void* m_endian; // +0x8
+    void* m_skeleton; // +0x10
+    void* m_type; // +0x18
 };
 
 
 hkaQuantizedAnimationBuilder* hkaQuantizedAnimationBuilder_ctor(hkaQuantizedAnimationBuilder* apArg1, hkaQuantizedAnimation& anim)
 {
-    apArg1->m0 = &anim.m38;
-    apArg1->m8 = &anim.m48;
-    apArg1->m10 = &anim.m50;
-    apArg1->m18 = &anim.m10;
+    apArg1->m_data = &anim.m38;
+    apArg1->m_endian = &anim.m48;
+    apArg1->m_skeleton = &anim.m_skeleton;
+    apArg1->m_type = &anim.m10;
     return apArg1;
 }
 }   // namespace ns_hkaQuantizedAnimationBuilder_ctor
@@ -708,19 +708,19 @@ struct StaticRotation {
     uint64_t unk18;
 };
 
-struct SourceList {
-    StaticRotation* entries;
-    int count;
+struct hkArray_hkaQuantizedAnimationBuilder_StaticRotation {
+    StaticRotation* m_data;
+    int m_size;
 };
 
 void hkaQuantizedAnimationBuilder_quantizeQuaternion(void* out, StaticRotation* entry);
 void hkaQuantizedAnimationBuilder_appendData_ushort(void* writer, void* field);
 
-void hkaQuantizedAnimationBuilder_appendValues_StaticRotation(hkaQuantizedAnimationBuilder* writer, SourceList* list)
+void hkaQuantizedAnimationBuilder_appendValues_StaticRotation(hkaQuantizedAnimationBuilder* writer, hkArray_hkaQuantizedAnimationBuilder_StaticRotation* list)
 {
-    for (int i = 0; i < list->count; ++i) {
+    for (int i = 0; i < list->m_size; ++i) {
         uint8_t buffer[8];
-        hkaQuantizedAnimationBuilder_quantizeQuaternion(buffer, &list->entries[i]);
+        hkaQuantizedAnimationBuilder_quantizeQuaternion(buffer, &list->m_data[i]);
         hkaQuantizedAnimationBuilder_appendData_ushort(writer, buffer);
         hkaQuantizedAnimationBuilder_appendData_ushort(writer, buffer + 2);
         hkaQuantizedAnimationBuilder_appendData_ushort(writer, buffer + 4);
@@ -767,30 +767,30 @@ struct DynamicScalar
     char tail[0x10];
 };
 
-struct hkArrayDynamicScalar
+struct hkArray_hkaQuantizedAnimationBuilder_DynamicScalar
 {
-    DynamicScalar* data;
-    int count;
+    DynamicScalar* m_data;
+    int m_size;
 };
 
 struct hkaQuantizedAnimationBuilder
 {
-    void appendRangeSpans(const hkArrayDynamicScalar& data);
+    void appendRangeSpans(const hkArray_hkaQuantizedAnimationBuilder_DynamicScalar& data);
 };
 
 extern "C" void hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor(void* self, int align);
 extern "C" void hkaQuantizedAnimationBuilder_appendData_float(void* self, const float* value);
 
 // src: PC_PDB_2019 0x141faa480
-void hkaQuantizedAnimationBuilder::appendRangeSpans(const hkArrayDynamicScalar& data)
+void hkaQuantizedAnimationBuilder::appendRangeSpans(const hkArray_hkaQuantizedAnimationBuilder_DynamicScalar& data)
 {
     hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor(this, 4);
     float value = 0.000015259022f;
     __m128 first = _mm_load_ss(&value);
     __m128 scale = _mm_shuffle_ps(first, first, 0);
-    for (int i = 0; i < data.count; ++i)
+    for (int i = 0; i < data.m_size; ++i)
     {
-        const DynamicScalar& item = data.data[i];
+        const DynamicScalar& item = data.m_data[i];
         value = _mm_cvtss_f32(_mm_mul_ps(item.value, scale));
         hkaQuantizedAnimationBuilder_appendData_float(this, &value);
     }
@@ -845,9 +845,9 @@ struct DynamicRotation {
     uint16_t m_boneElement;
 };
 
-struct IndexList {
-    DynamicRotation* indices;
-    int count;
+struct hkArray_hkaQuantizedAnimationBuilder_DynamicRotation {
+    DynamicRotation* m_data;
+    int m_size;
 };
 
 struct hkQuaternionf {
@@ -859,10 +859,10 @@ struct Writer;
 void hkaQuantizedAnimationBuilder_quantizeQuaternion(void*,SourceEntry*);
 void hkaQuantizedAnimationBuilder_appendData_ushort(void*,void*);
 
-void hkaQuantizedAnimationBuilder_appendValues_DynamicRotation(Writer* writer, IndexList* list, const hkQuaternionf* base)
+void hkaQuantizedAnimationBuilder_appendValues_DynamicRotation(Writer* writer, hkArray_hkaQuantizedAnimationBuilder_DynamicRotation* list, const hkQuaternionf* base)
 {
-    for (int i = 0; i < list->count; ++i) {
-        uint16_t index = list->indices[i].m_trackElement;
+    for (int i = 0; i < list->m_size; ++i) {
+        uint16_t index = list->m_data[i].m_trackElement;
         uint8_t buffer[8];
         hkaQuantizedAnimationBuilder_quantizeQuaternion(buffer, (SourceEntry*)(&base[index]));
         hkaQuantizedAnimationBuilder_appendData_ushort(writer, buffer);
@@ -1554,26 +1554,26 @@ struct StaticRotation
     __m128 unk10;
 };
 
-struct EntryArray
+struct hkArrayBase_hkaQuantizedAnimationBuilder_StaticRotation
 {
-    StaticRotation* data;
-    int32_t size;
-    uint32_t sizeAndFlags;
+    StaticRotation* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayBase_hkaQuantizedAnimationBuilder_StaticRotation_pushBack(EntryArray* array, hkMemoryAllocator& alloc, const StaticRotation* t)
+void hkArrayBase_hkaQuantizedAnimationBuilder_StaticRotation_pushBack(hkArrayBase_hkaQuantizedAnimationBuilder_StaticRotation* array, hkMemoryAllocator& alloc, const StaticRotation* t)
 {
-    if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil::_reserveMore(alloc, array, 0x20);
 
-    StaticRotation* slot = array->data + array->size;
+    StaticRotation* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
         slot->unk00 = t->unk00;
         slot->unk10 = t->unk10;
     }
 
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticRotation_pushBack
 
@@ -1591,26 +1591,26 @@ struct StaticScalar
     __m128 unk10;
 };
 
-struct EntryArray
+struct hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar
 {
-    StaticScalar* data;
-    int32_t size;
-    uint32_t sizeAndFlags;
+    StaticScalar* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar_pushBack(EntryArray* array, hkMemoryAllocator& alloc, const StaticScalar* t)
+void hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar_pushBack(hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar* array, hkMemoryAllocator& alloc, const StaticScalar* t)
 {
-    if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil::_reserveMore(alloc, array, 0x20);
 
-    StaticScalar* slot = array->data + array->size;
+    StaticScalar* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
         slot->unk00 = t->unk00;
         slot->unk10 = t->unk10;
     }
 
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar_pushBack
 
@@ -1981,29 +1981,29 @@ struct StaticRotation
     __m128 unk10;
 };
 
-struct EntryArray
+struct hkArray_hkaQuantizedAnimationBuilder_StaticRotation
 {
-    StaticRotation* data;
-    int32_t size;
-    uint32_t capacity;
+    StaticRotation* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, void*, int);
 
-void hkArray_pushBack_StaticRotation(EntryArray* array, const StaticRotation* e)
+void hkArray_pushBack_StaticRotation(hkArray_hkaQuantizedAnimationBuilder_StaticRotation* array, const StaticRotation* e)
 {
-    if (array->size == (int32_t)(array->capacity & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
 
-    StaticRotation* slot = array->data + array->size;
+    StaticRotation* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
         slot->unk00 = e->unk00;
         slot->unk10 = e->unk10;
     }
 
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArray_pushBack_StaticRotation
 
@@ -2018,28 +2018,28 @@ struct StaticScalar
     __m128 unk10;
 };
 
-struct EntryArray
+struct hkArray_hkaQuantizedAnimationBuilder_StaticScalar
 {
-    StaticScalar* data;
-    int32_t size;
-    uint32_t capacity;
+    StaticScalar* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, void*, int);
 
-void hkArray_pushBack_StaticScalar(EntryArray* array, const StaticScalar* e)
+void hkArray_pushBack_StaticScalar(hkArray_hkaQuantizedAnimationBuilder_StaticScalar* array, const StaticScalar* e)
 {
-    if (array->size == (int32_t)(array->capacity & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
 
-    StaticScalar* slot = array->data + array->size;
+    StaticScalar* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
         slot->unk00 = e->unk00;
         slot->unk10 = e->unk10;
     }
 
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArray_pushBack_StaticScalar

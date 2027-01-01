@@ -91,25 +91,25 @@ public:
 // src: reasoned layout from this function: the movement parameters (limits at +0xA0, +0xA8, +0xC4)
 struct AnglePassParameters {
     uint8_t unk00[0xa0];
-    float limitX;    // A0
-    float unkA4;
-    float limitZ;    // A8
+    float Angle_x;    // A0
+    float Angle_y;
+    float Angle_z;    // A8
     uint8_t unkAC[0xc4 - 0xac];
-    float unkC4;     // C4
+    float fTimeDelta;     // C4
 };
 
 // src: reasoned layout from this function: the output angles (+0x10 and +0x18)
 struct AnglePassOutput {
     uint8_t unk00[0x10];
     float x;        // 10
-    float unk14;
+    float RotationSpeed_y;
     float z;        // 18
 };
 
 // src: reasoned layout: what the handler is given (the parameters, then the output)
 struct AnglePassContext {
-    AnglePassParameters* parameters;  // 00
-    AnglePassOutput* output;          // 08
+    AnglePassParameters* rUpdateData;  // 00
+    AnglePassOutput* rOutputDataSoFar;          // 08
 };
 
 float MovementUtils_ComputeRotationFromDelta(float value, float limit, float rate);  // limits one angle
@@ -127,8 +127,8 @@ void MovementHandlerAgentAnglePassThrough_UpdateSmallDelta(void* handler, AngleP
     AnglePassThroughView* view = reinterpret_cast<AnglePassThroughView*>(static_cast<char*>(handler) - 8);
     AnglePassPoint3 eulerAngles;
     view->owner->DoGetEulerAngles(eulerAngles);
-    arUpdateData->output->z = MovementUtils_ComputeRotationFromDelta(eulerAngles.z, arUpdateData->parameters->limitZ, arUpdateData->parameters->unkC4);
-    arUpdateData->output->x = MovementUtils_ComputeRotationFromDelta(eulerAngles.x, arUpdateData->parameters->limitX, arUpdateData->parameters->unkC4);
+    arUpdateData->rOutputDataSoFar->z = MovementUtils_ComputeRotationFromDelta(eulerAngles.z, arUpdateData->rUpdateData->Angle_z, arUpdateData->rUpdateData->fTimeDelta);
+    arUpdateData->rOutputDataSoFar->x = MovementUtils_ComputeRotationFromDelta(eulerAngles.x, arUpdateData->rUpdateData->Angle_x, arUpdateData->rUpdateData->fTimeDelta);
 }
 
 // @f4 0x1425480d0  bspathfinding/MovementHandlerAgentAnglePassThrough.cpp:75

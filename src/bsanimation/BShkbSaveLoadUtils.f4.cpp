@@ -169,7 +169,7 @@ public:
     {
     public:
         hkArray<StateMachineInfo> machineInfoA;
-        hkArray<int> unknown20;
+        hkArray<int> m_eventlessGlobalTransitionStateMachineIndices;
         hkPointerMap<hkbStateMachine*, int> machineIndexMap;
     };
 
@@ -598,17 +598,17 @@ class BSFixedString {
 public:
     BSFixedString(const char* text);
     ~BSFixedString();
-    const char* data;
+    const char* pData;
 };
 
 
 // A text read back from the save file into a local buffer.
-struct SaveText {
-    char buffer[260];
-    char* data;
+struct BSStaticStringT_260 {
+    char pMemberString[260];
+    char* pString;
     uint32_t length;
-    SaveText() : data(0), length(0) {}
-    const char* c_str() const { return data ? data : ""; }
+    BSStaticStringT_260() : pString(0), length(0) {}
+    const char* c_str() const { return pString ? pString : ""; }
 };
 
 // The name pointer of a setting; the low bit is a flag.
@@ -630,7 +630,7 @@ struct Tracks {
 };
 
 struct hkbGeneratorOutput {
-    Tracks* header;
+    Tracks* m_tracks;
 };
 
 class hkbBehaviorGraph;
@@ -641,7 +641,7 @@ struct hkbCharacter {
     uint64_t unk18;
     uint64_t m_userData;
     uint64_t unk28;
-    hkbGeneratorOutput* blocks;       // 30
+    hkbGeneratorOutput* m_generatorOutput;       // 30
     uint64_t m_name;
     uint64_t m_ragdollDriver;
     uint64_t m_ragdollInterface;
@@ -651,11 +651,11 @@ struct hkbCharacter {
     uint64_t m_dockingDriver;
     uint64_t m_aiControlDriver;
     uint64_t m_setup;
-    hkbBehaviorGraph* defaultTarget;    // 80
+    hkbBehaviorGraph* m_behaviorGraph;    // 80
 };
 
 struct hkbContext {
-    hkbCharacter* owner;    // 00
+    hkbCharacter* m_character;    // 00
     hkbBehaviorGraph* m_rootBehavior;           // 08
     hkbBehaviorGraph* m_behavior;         // 10
 };
@@ -941,7 +941,7 @@ struct MatrixItem : hkbNode {
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, const void* key, uint32_t seed);
-void BShkbUtils_CreateBehaviorPrependedName(void* saveData, hkStringPtr* name, SaveText* out);
+void BShkbUtils_CreateBehaviorPrependedName(void* saveData, hkStringPtr* name, BSStaticStringT_260* out);
 void hkbBehaviorGraph_requestUpdateActiveNodes(void* target, hkbContext* context, hkbNode* item, bool notify);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -1099,27 +1099,27 @@ struct SettingMap {
     bool GetColor(const BSFixedString& key, V& out)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_uint64(&hash, key.data, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, key.pData, 0);
         return BSTScatterTableKernel_GetAt_SavedDirectAtModifierData(entries, hash, &key, &out);
     }
 
     bool GetMatrix(const BSFixedString& key, V& out)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_uint64(&hash, key.data, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, key.pData, 0);
         return BSTScatterTableKernel_GetAt_SavedTweenerModifierData(entries, hash, &key, &out);
     }
 
     bool Get(const BSFixedString& key, V& out)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_uint64(&hash, key.data, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, key.pData, 0);
         SettingEntry<V>* found = 0;
         if (entries) {
             SettingEntry<V>* e = &entries[size_t(hash) & (capacity - 1)];
             if (e && e->next) {
                 do {
-                    if (e->key == key.data) {
+                    if (e->key == key.pData) {
                         found = e;
                         break;
                     }
@@ -1175,7 +1175,7 @@ bool SaveDataRestoreFunctor::SaveDataRestoreFunctor_operator_call(hkbContext* co
     uint32_t kind = item->m_type;
     void* saveData = context->m_behavior;
     if (kind == 0x4b) {
-        SaveText text;
+        BSStaticStringT_260 text;
         BShkbUtils_CreateBehaviorPrependedName(saveData, &item->m_name, &text);
         BSFixedString name(text.c_str());
         bool value;
@@ -1185,12 +1185,12 @@ bool SaveDataRestoreFunctor::SaveDataRestoreFunctor_operator_call(hkbContext* co
                 it->value = value;
                 void* target = context->m_rootBehavior;
                 if (!target)
-                    target = context->owner->defaultTarget;
+                    target = context->m_character->m_behaviorGraph;
                 hkbBehaviorGraph_requestUpdateActiveNodes(target, context, item, true);
             }
         }
     } else if (kind == 0x6a) {
-        SaveText text;
+        BSStaticStringT_260 text;
         BShkbUtils_CreateBehaviorPrependedName(saveData, &item->m_name, &text);
         BSFixedString name(text.c_str());
         SavedColor saved;
@@ -1207,27 +1207,27 @@ bool SaveDataRestoreFunctor::SaveDataRestoreFunctor_operator_call(hkbContext* co
             it->unk150 = saved.unk84;
         }
     } else if (kind == 0x73) {
-        SaveText text;
+        BSStaticStringT_260 text;
         BShkbUtils_CreateBehaviorPrependedName(saveData, &item->m_name, &text);
         BSFixedString name(text.c_str());
         float value;
         if (tables->floats->map.Get(name, value))
             static_cast<FloatItem*>(item)->value = value;
     } else if (kind == 0x74) {
-        SaveText text;
+        BSStaticStringT_260 text;
         BShkbUtils_CreateBehaviorPrependedName(saveData, &item->m_name, &text);
         BSFixedString name(text.c_str());
         SavedLists saved;
         ListItem* it = static_cast<ListItem*>(item);
         SettingTable<SavedLists>* lists = tables->lists;
         uint32_t hash;
-        BSCRC32_GenerateCRC_uint64(&hash, name.data, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, name.pData, 0);
         SettingEntry<SavedLists>* found = 0;
         if (lists->map.entries) {
             SettingEntry<SavedLists>* e = &lists->map.entries[size_t(hash) & (lists->map.capacity - 1)];
             if (e && e->next) {
                 do {
-                    if (e->key == name.data) {
+                    if (e->key == name.pData) {
                         found = e;
                         break;
                     }
@@ -1254,7 +1254,7 @@ bool SaveDataRestoreFunctor::SaveDataRestoreFunctor_operator_call(hkbContext* co
             }
         }
     } else if (kind == 0x76) {
-        SaveText text;
+        BSStaticStringT_260 text;
         BShkbUtils_CreateBehaviorPrependedName(saveData, &item->m_name, &text);
         BSFixedString name(text.c_str());
         uint8_t value;
@@ -1266,7 +1266,7 @@ bool SaveDataRestoreFunctor::SaveDataRestoreFunctor_operator_call(hkbContext* co
         if (tables->times->map.Get(name, value))
             static_cast<TimeItem*>(item)->value = value;
     } else if (kind == 0x7c) {
-        SaveText text;
+        BSStaticStringT_260 text;
         BShkbUtils_CreateBehaviorPrependedName(saveData, &item->m_name, &text);
         BSFixedString name(text.c_str());
         SavedMatrix saved;
@@ -1276,7 +1276,7 @@ bool SaveDataRestoreFunctor::SaveDataRestoreFunctor_operator_call(hkbContext* co
             memcpy_s(&currentTransform, sizeof(currentTransform), saved.block00, sizeof(currentTransform));
             Block48 second;
             memcpy_s(&second, sizeof(second), saved.block30, sizeof(second));
-            Tracks* header = context->owner->blocks->header;
+            Tracks* header = context->m_character->m_generatorOutput->m_tracks;
             Block48* dst = (Block48*)(header->blockOffset + (uint8_t*)header);
             dst->rows[0] = currentTransform.rows[0];
             dst->rows[1] = currentTransform.rows[1];
@@ -1288,7 +1288,7 @@ bool SaveDataRestoreFunctor::SaveDataRestoreFunctor_operator_call(hkbContext* co
             it->unkc0 = saved.unk64;
         }
     } else if (kind == 0x7f) {
-        SaveText text;
+        BSStaticStringT_260 text;
         BShkbUtils_CreateBehaviorPrependedName(saveData, &item->m_name, &text);
         BSFixedString name(text.c_str());
         uint16_t value;
@@ -1346,7 +1346,7 @@ public:
     float getDurationLocalTime() const;
 
     char pad08[0x28];
-    unsigned __int64 m_runtimeFlags;
+    unsigned __int64 m_userData;
     hkStringPtr m_name;
     char pad40[0x50];
     hkStringPtr m_animationName;
@@ -1429,12 +1429,12 @@ struct ClipSaveData : ClipSaveDataStorage {
     }
 };
 
-class ClipSaveMap {
+class BSTScrapHashMap_BSFixedString_BShkbUtils_ClipGeneratorSaveData {
 public:
     struct Entry {
-        BSFixedString key;
-        ClipSaveData value;
-        const Entry* next;
+        BSFixedString Key;
+        ClipSaveData Value;
+        const Entry* pNext;
     };
 
     __forceinline bool GetAt(const BSFixedString& key, ClipSaveData& value) const
@@ -1442,44 +1442,44 @@ public:
         unsigned int crc;
         BSCRC32::GenerateCRC(crc, reinterpret_cast<unsigned __int64>(key.pData), 0);
         const Entry* found = 0;
-        if (entries) {
-            const Entry* entry = &entries[static_cast<size_t>(capacity - 1) & crc];
-            if (entry && entry->next) {
+        if (pTable) {
+            const Entry* entry = &pTable[static_cast<size_t>(uiSize - 1) & crc];
+            if (entry && entry->pNext) {
                 do {
-                    if (entry->key.pData == key.pData) {
+                    if (entry->Key.pData == key.pData) {
                         found = entry;
                         break;
                     }
-                    entry = entry->next;
-                } while (entry && entry != sentinel);
+                    entry = entry->pNext;
+                } while (entry && entry != pTerminator);
             }
         }
         bool exists = found != 0;
         if (exists) {
-            value = found->value;
+            value = found->Value;
         }
         return exists;
     }
 
 private:
     char pad00[0x0c];
-    unsigned int capacity;
+    unsigned int uiSize;
     char pad10[8];
-    const Entry* sentinel;
+    const Entry* pTerminator;
     char pad20[8];
-    Entry* entries;
+    Entry* pTable;
 };
 
-struct BehaviorSaveData {
+struct BShkbUtils_DataToLoad {
     char pad00[8];
-    const ClipSaveMap* clips;
+    const BSTScrapHashMap_BSFixedString_BShkbUtils_ClipGeneratorSaveData* rClipData;
 };
 
 struct SaveDataRestoreFunctor {
     virtual bool operator()(const hkbContext& context, float, hkbClipGenerator& clip,
                             BShkbUtils::RecursionParameters& parameters);
 
-    const BehaviorSaveData* saveData;
+    const BShkbUtils_DataToLoad* rDataToLoadC;
 };
 
 // src: PC_PDB_2019 0x141733510
@@ -1491,12 +1491,12 @@ bool SaveDataRestoreFunctor::operator()(const hkbContext& context, float, hkbCli
     BSFixedString clipGenName(behaviorClipName.c_str());
     ClipSaveData clipSaveData;
 
-    if (saveData->clips->GetAt(clipGenName, clipSaveData)) {
+    if (rDataToLoadC->rClipData->GetAt(clipGenName, clipSaveData)) {
         float localTime = clipSaveData.localTime;
-        if (clip.m_runtimeFlags & 8) {
+        if (clip.m_userData & 8) {
             clip.m_animationName = clipSaveData.animationName.QString();
             if (IAnimationClipLoaderSingleton_pInstance && !IAnimationClipLoaderSingleton_pInstance->activateClip(context, clip)) {
-                clip.m_runtimeFlags |= 0x10;
+                clip.m_userData |= 0x10;
             } else {
                 clip.activate(context);
             }
@@ -1533,8 +1533,8 @@ public:
 template <class T1, class T2>
 struct BSTTuple
 {
-    T1 first;
-    T2 second;
+    T1 First;
+    T2 Second;
 };
 
 
@@ -1548,7 +1548,7 @@ private:
     void* Reserve();
 
     uint8_t unk00[0x38];
-    unsigned int uiSize;
+    unsigned int Size;
 };
 
 template <>
@@ -1557,7 +1557,7 @@ unsigned int BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapA
 {
     void* pSlot = Reserve();
     new (pSlot) BSTTuple<BSFixedString, float>(arElem);
-    return uiSize - 1;
+    return Size - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_BShkbSaveLoadUtils
 
@@ -1592,8 +1592,8 @@ struct SavedPoseMatchingGenData
 template <class T1, class T2>
 struct BSTTuple
 {
-    T1 first;
-    T2 second;
+    T1 First;
+    T2 Second;
 };
 
 
@@ -1607,7 +1607,7 @@ private:
     void* Reserve();
 
     uint8_t unk00[0x38];
-    unsigned int uiSize;
+    unsigned int Size;
 };
 
 template <>
@@ -1615,7 +1615,7 @@ unsigned int BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::ClipGeneratorSav
 {
     void* pSlot = Reserve();
     new (pSlot) BSTTuple<BSFixedString, BShkbUtils::ClipGeneratorSaveData>(arElem);
-    return uiSize - 1;
+    return Size - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_ClipGeneratorSaveData
 
@@ -1666,8 +1666,8 @@ struct SavedLookAtModifierData
 template <class T1, class T2>
 struct BSTTuple
 {
-    T1 first;
-    T2 second;
+    T1 First;
+    T2 Second;
 };
 
 
@@ -1681,7 +1681,7 @@ private:
     void* Reserve();
 
     uint8_t unk00[0x38];
-    unsigned int uiSize;
+    unsigned int Size;
 };
 
 template <>
@@ -1689,7 +1689,7 @@ unsigned int BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedLookAtModif
 {
     void* pSlot = Reserve();
     new (pSlot) BSTTuple<BSFixedString, BShkbUtils::SavedLookAtModifierData>(arElem);
-    return uiSize - 1;
+    return Size - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_SavedLookAtModifierData
 
@@ -1724,8 +1724,8 @@ struct SavedPoseMatchingGenData
 template <class T1, class T2>
 struct BSTTuple
 {
-    T1 first;
-    T2 second;
+    T1 First;
+    T2 Second;
 };
 
 
@@ -1739,7 +1739,7 @@ private:
     void* Reserve();
 
     uint8_t unk00[0x38];
-    unsigned int uiSize;
+    unsigned int Size;
 };
 
 template <>
@@ -1747,7 +1747,7 @@ unsigned int BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedPoseMatchin
 {
     void* pSlot = Reserve();
     new (pSlot) BSTTuple<BSFixedString, BShkbUtils::SavedPoseMatchingGenData>(arElem);
-    return uiSize - 1;
+    return Size - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_SavedPoseMatchingGenData
 

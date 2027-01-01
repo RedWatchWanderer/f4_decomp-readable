@@ -258,9 +258,9 @@ extern BSFixedString sOnMenuOpenCloseEventC;   // sOnMenuOpenCloseEvent
 // The event lambda's captures
 struct EventClosure
 {
-	BSScript::IVirtualMachine* pVM;
-	void* pCapture1;
-	void* pCapture2;
+	BSScript::IVirtualMachine* aVM;
+	void* arMenuName;
+	void* abOpening;
 
 	BSContainer::ForEachResult BGSGameScriptMenuEventHandler_lambda_5fa9d02a_operator_call(const ObjectPtr& apRegisteredObj) const;
 };
@@ -270,11 +270,11 @@ BSContainer::ForEachResult EventClosure::BGSGameScriptMenuEventHandler_lambda_5f
 {
 	if (apRegisteredObj.pPtr)
 	{
-		void* p1 = pCapture1; BSScript::IVirtualMachine* p0 = pVM; void* p2 = pCapture2;
+		void* p1 = arMenuName; BSScript::IVirtualMachine* p0 = aVM; void* p2 = abOpening;
 		ArgsClosure kArgs = { p1, p0, p2 };
 		ScrapFunction kFunc(kArgs, BSTThreadScrapSTLAllocator<void>());
 		BSTSmartPointer<BSScript::IStackCallbackFunctor> spCallback;
-		pVM->DispatchMethodCall(apRegisteredObj, sOnMenuOpenCloseEventC, kFunc, spCallback);
+		aVM->DispatchMethodCall(apRegisteredObj, sOnMenuOpenCloseEventC, kFunc, spCallback);
 	}
 	return BSContainer::Continue;
 }

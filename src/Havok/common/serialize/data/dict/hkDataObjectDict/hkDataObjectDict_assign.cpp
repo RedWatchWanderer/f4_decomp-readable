@@ -28,7 +28,7 @@ public:
     struct MemberAccess
     {
         MemberData* m_data;
-        int m_index;
+        int index;
     };
 
     MemberAccess _writeAccess(const _hkDataObject_MemberHandle* handle, hkTypeManager::SubType type);
@@ -48,5 +48,5 @@ void hkDataObjectDict::assign(const _hkDataObject_MemberHandle* handle, const ch
     MemberAccess mem;
     _writeAccess(handle, hkTypeManager::SUB_CSTRING);
     const char* newValue = value ? hkString_strDup(value) : 0;
-    m_memberData[mem.m_index].m_value = newValue;
+    m_memberData[mem.index].m_value = newValue;
 }

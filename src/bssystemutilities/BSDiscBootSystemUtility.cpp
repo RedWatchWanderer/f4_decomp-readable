@@ -81,15 +81,15 @@ public:
 
     virtual ~BSDiscBootSystemUtility();
     char path[0x80];
-    bool booted;
-    int32_t discIndex;
-    bool checked;
-    void* handle;
-    bool ready;
+    bool bMultilingual;
+    int32_t iParentalLevel;
+    bool bAllowDiscEjectChange;
+    void* pNotificationCallback;
+    bool bDiscBooted;
 };
 
 // src: modding community (Buffout 4 PDB)
-BSDiscBootSystemUtility::BSDiscBootSystemUtility() : booted(false), discIndex(-1), checked(false), handle(0), ready(false)
+BSDiscBootSystemUtility::BSDiscBootSystemUtility() : bMultilingual(false), iParentalLevel(-1), bAllowDiscEjectChange(false), pNotificationCallback(0), bDiscBooted(false)
 {
     path[0] = 0;
 }

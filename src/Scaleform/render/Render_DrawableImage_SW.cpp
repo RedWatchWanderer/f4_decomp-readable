@@ -58,15 +58,15 @@ extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_Point(TargetStruct* self)
 // @f4 0x1423fb4d0  Scaleform/render/render_types2d.h:368
 namespace ns_Scaleform_Render_Rect_long_ctor {
 // src: reasoned name. Combines two pairs of values into an output record.
-struct Pair { int first; int second; };
-struct Result { int a0; int a4; int b0; int b4; };
+struct Scaleform_Render_Point_long { int x; int y; };
+struct Scaleform_Render_Rect_long { int a0; int a4; int b0; int b4; };
 
-Result* Scaleform_Render_Rect_long_ctor(Result* out, Pair* tl, Pair* br)
+Scaleform_Render_Rect_long* Scaleform_Render_Rect_long_ctor(Scaleform_Render_Rect_long* out, Scaleform_Render_Point_long* tl, Scaleform_Render_Point_long* br)
 {
-    int bSecond = br->second;
-    int bFirst = br->first;
-    int aFirst = tl->first;
-    int aSecond = tl->second;
+    int bSecond = br->y;
+    int bFirst = br->x;
+    int aFirst = tl->x;
+    int aSecond = tl->y;
     out->a0 = aFirst;
     out->a4 = aSecond;
     out->b0 = bFirst;
@@ -78,23 +78,23 @@ Result* Scaleform_Render_Rect_long_ctor(Result* out, Pair* tl, Pair* br)
 // @f4 0x1423fb4f0  Scaleform/render/Render_Image.h:734
 namespace ns_Scaleform_Render_ImageSwizzlerContext_ctor {
 struct ImageSwizzlerContext {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    uint32_t unk18;
+    void* Swizzler;
+    void* pCurrentScanline;
+    void* pImage;
+    uint32_t CachedBlockY;
     uint32_t unk1c;
-    void* unk20;
-    void* unk28;
+    void* CachedBlockLine;
+    void* pPlane;
 };
 
 extern "C" ImageSwizzlerContext* Scaleform_Render_ImageSwizzlerContext_ctor(ImageSwizzlerContext* self, void* swizzler, void* d)
 {
-    self->unk00 = swizzler;
-    self->unk10 = d;
-    self->unk08 = nullptr;
-    self->unk18 = 0;
-    self->unk20 = nullptr;
-    self->unk28 = nullptr;
+    self->Swizzler = swizzler;
+    self->pImage = d;
+    self->pCurrentScanline = nullptr;
+    self->CachedBlockY = 0;
+    self->CachedBlockLine = nullptr;
+    self->pPlane = nullptr;
     void** vtable = *reinterpret_cast<void***>(swizzler);
     typedef void (*VFunc)(void*, ImageSwizzlerContext*);
     VFunc func = reinterpret_cast<VFunc>(vtable[1]);
@@ -121,38 +121,38 @@ float CosineInterpolator::Interpolate(float from, float to, float t) const
 
 // @f4 0x1423fb9e0  Scaleform/render/Render_DrawableImage_SW.cpp:51
 namespace ns_Scaleform_Render_DICommand_Clear_ExecuteSW {
-struct Ctx;
+struct Scaleform_Render_ImageSwizzlerContext;
 
 struct ImageSwizzler
 {
     virtual void v0();
-    virtual void Initialize(Ctx* ctx);
-    virtual void CacheScanline(Ctx* ctx, uint32_t row);
-    virtual void SetPixelInScanline(Ctx* ctx, uint32_t col, uint32_t value);
+    virtual void Initialize(Scaleform_Render_ImageSwizzlerContext* ctx);
+    virtual void CacheScanline(Scaleform_Render_ImageSwizzlerContext* ctx, uint32_t row);
+    virtual void SetPixelInScanline(Scaleform_Render_ImageSwizzlerContext* ctx, uint32_t col, uint32_t value);
 };
 
 struct ImagePlane
 {
-    uint32_t cols;                    // 0x00
-    uint32_t rows;                    // 0x04
+    uint32_t Width;                    // 0x00
+    uint32_t Height;                    // 0x04
 };
 
 struct ImageData
 {
     char pad00[0x10];
-    ImagePlane* dims;             // 0x10
+    ImagePlane* pPlanes;             // 0x10
 };
 
-struct Ctx
+struct Scaleform_Render_ImageSwizzlerContext
 {
-    ImageSwizzler* writer;         // 0x00
-    void* a;                          // 0x08
-    ImageData* grid;             // 0x10
-    uint32_t n;                       // 0x18
-    void* b;                          // 0x20
-    void* c;                          // 0x28
+    ImageSwizzler* Swizzler;         // 0x00
+    void* pCurrentScanline;                          // 0x08
+    ImageData* pImage;             // 0x10
+    uint32_t CachedBlockY;                       // 0x18
+    void* CachedBlockLine;                          // 0x20
+    void* pPlane;                          // 0x28
 
-    Ctx(ImageSwizzler* w, ImageData* g) throw() : writer(w), a(0), grid(g), n(0), b(0), c(0) {}
+    Scaleform_Render_ImageSwizzlerContext(ImageSwizzler* w, ImageData* g) throw() : Swizzler(w), pCurrentScanline(0), pImage(g), CachedBlockY(0), CachedBlockLine(0), pPlane(0) {}
 };
 
 struct TextureManager
@@ -258,14 +258,14 @@ struct DICommand_Clear
 void DICommand_Clear::Scaleform_Render_DICommand_Clear_ExecuteSW(DICommandContext* context, ImageData* dest)
 {
     ImageSwizzler* writer = context->source->GetTextureManager()->GetImageSwizzler();
-    Ctx dstSwiz(writer, dest);
+    Scaleform_Render_ImageSwizzlerContext dstSwiz(writer, dest);
     writer->Initialize(&dstSwiz);
     uint32_t v = FillColor;
-    for (uint32_t row = 0; row < dest->dims->rows; ++row)
+    for (uint32_t row = 0; row < dest->pPlanes->Height; ++row)
     {
-        dstSwiz.writer->CacheScanline(&dstSwiz, row);
-        for (uint32_t col = 0; col < dest->dims->cols; ++col)
-            dstSwiz.writer->SetPixelInScanline(&dstSwiz, col, v);
+        dstSwiz.Swizzler->CacheScanline(&dstSwiz, row);
+        for (uint32_t col = 0; col < dest->pPlanes->Width; ++col)
+            dstSwiz.Swizzler->SetPixelInScanline(&dstSwiz, col, v);
     }
 }
 }   // namespace ns_Scaleform_Render_DICommand_Clear_ExecuteSW
@@ -1470,30 +1470,30 @@ struct DIPixelProvider
     virtual void* WriteNextPixel(int);
 };
 
-struct StackObj20
+struct Scaleform_Render_ImageSwizzlerContext
 {
-    Object6* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
-    int m18; // +0x18
+    Object6* Swizzler; // +0x0
+    void* pCurrentScanline; // +0x8
+    void* pImage; // +0x10
+    int CachedBlockY; // +0x18
     uint8_t pad1c[0x4];
-    void* m20; // +0x20
-    void* m28; // +0x28
+    void* CachedBlockLine; // +0x20
+    void* pPlane; // +0x28
 };
 
 
 void Scaleform_Render_DICommand_GetPixels_ExecuteSW(DICommand_GetPixels* apArg1, DICommandContext* context, void* dest)
 {
-    StackObj20 mappedSwizzler;
+    Scaleform_Render_ImageSwizzlerContext mappedSwizzler;
     int tmp2;
     TextureManager* result = (TextureManager*)(context->m8->vf61(context, dest));
     ImageSwizzler* result2 = result->GetImageSwizzler();
-    mappedSwizzler.m10 = dest;
-    mappedSwizzler.m8 = 0;
-    mappedSwizzler.m18 = 0;
-    mappedSwizzler.m20 = 0;
-    mappedSwizzler.m28 = 0;
-    mappedSwizzler.m0 = (Object6*)result2;
+    mappedSwizzler.pImage = dest;
+    mappedSwizzler.pCurrentScanline = 0;
+    mappedSwizzler.CachedBlockY = 0;
+    mappedSwizzler.CachedBlockLine = 0;
+    mappedSwizzler.pPlane = 0;
+    mappedSwizzler.Swizzler = (Object6*)result2;
     result2->Initialize(&mappedSwizzler);
     unsigned __int64 value11 = (unsigned __int64)dest;
     int value12 = apArg1->SourceRect_y1;
@@ -1504,12 +1504,12 @@ void Scaleform_Render_DICommand_GetPixels_ExecuteSW(DICommand_GetPixels* apArg1,
         int cur2;
         do
         {
-            mappedSwizzler.m0->CacheScanline(&mappedSwizzler, cur);
+            mappedSwizzler.Swizzler->CacheScanline(&mappedSwizzler, cur);
             int value7 = apArg1->SourceRect_x1;
             cur2 = value7;
             while ((cur2) < apArg1->SourceRect_x2)
             {
-                mappedSwizzler.m0->GetPixelInScanline(&tmp2, &mappedSwizzler, cur2);
+                mappedSwizzler.Swizzler->GetPixelInScanline(&tmp2, &mappedSwizzler, cur2);
                 apArg1->Provider->WriteNextPixel(tmp2);
                 cur2 = cur2 + 1;
             }
@@ -1917,7 +1917,7 @@ class DICommand_HitTest
 {
 public:
     virtual ~DICommand_HitTest();
-    void*           pNextCmd;
+    void*           pImage;
     Ptr<Image>      SecondImage;
     Rect<SInt32>    SecondArea;
     Point<SInt32>   FirstPoint;
@@ -2863,18 +2863,18 @@ void DICommand_PixelDissolve::ExecuteSW(DICommandContext& context, ImageData& de
 
 // @f4 0x1423fec40  Scaleform/render/Render_DrawableImage_SW.cpp:1037
 namespace ns_Scaleform_Render_DICommand_SetPixel32_ExecuteSW {
-struct CallContext;
+struct Scaleform_Render_ImageSwizzlerContext;
 
 // The result object: the used slots are 0x08, 0x10, 0x18, 0x28 and 0x78.  src: reasoned name
 class ProviderResult
 {
 public:
     virtual void Unknown00();
-    virtual void Initialize(CallContext* pContext);                                 // 0x08
-    virtual void CacheScanline(CallContext* pContext, uint32_t uiValue);                  // 0x10
-    virtual void SetPixelInScanline(CallContext* pContext, uint32_t uiValue, uint32_t uiFlags);  // 0x18
+    virtual void Initialize(Scaleform_Render_ImageSwizzlerContext* pContext);                                 // 0x08
+    virtual void CacheScanline(Scaleform_Render_ImageSwizzlerContext* pContext, uint32_t uiValue);                  // 0x10
+    virtual void SetPixelInScanline(Scaleform_Render_ImageSwizzlerContext* pContext, uint32_t uiValue, uint32_t uiFlags);  // 0x18
     virtual void Unused04();                                                        // 0x20
-    virtual void GetPixelInScanline(uint32_t* pOut, CallContext* pContext, uint32_t uiValue);    // 0x28
+    virtual void GetPixelInScanline(uint32_t* pOut, Scaleform_Render_ImageSwizzlerContext* pContext, uint32_t uiValue);    // 0x28
     virtual void Unused06();
     virtual void Unused07();
     virtual void Unused08();
@@ -2963,14 +2963,14 @@ struct ProviderRequest
 };
 
 // The per-call context block the result's methods receive.  src: reasoned name
-struct CallContext
+struct Scaleform_Render_ImageSwizzlerContext
 {
-    ProviderResult* m_pObject;  // 0x00
-    void* m_pUnk08;             // 0x08
-    void* m_pArg;               // 0x10
-    uint32_t m_uiUnk18;         // 0x18
-    void* m_pUnk20;             // 0x20
-    void* m_pUnk28;             // 0x28
+    ProviderResult* Swizzler;  // 0x00
+    void* pCurrentScanline;             // 0x08
+    void* pImage;               // 0x10
+    uint32_t CachedBlockY;         // 0x18
+    void* CachedBlockLine;             // 0x20
+    void* pPlane;             // 0x28
 };
 
 // The object this initialiser fills in.  src: reasoned name
@@ -2991,47 +2991,47 @@ struct Holder
 // src: reasoned name
 void Holder::Init(ProviderRequest* pRequest, void* dest)
 {
-    CallContext imgSwiz;
-    imgSwiz.m_pObject = pRequest->m_pProvider->GetTextureManager()->GetImageSwizzler();
-    imgSwiz.m_pUnk08 = NULL;
-    imgSwiz.m_pArg = dest;
-    imgSwiz.m_uiUnk18 = 0;
-    imgSwiz.m_pUnk20 = NULL;
-    imgSwiz.m_pUnk28 = NULL;
+    Scaleform_Render_ImageSwizzlerContext imgSwiz;
+    imgSwiz.Swizzler = pRequest->m_pProvider->GetTextureManager()->GetImageSwizzler();
+    imgSwiz.pCurrentScanline = NULL;
+    imgSwiz.pImage = dest;
+    imgSwiz.CachedBlockY = 0;
+    imgSwiz.CachedBlockLine = NULL;
+    imgSwiz.pPlane = NULL;
 
-    imgSwiz.m_pObject->Initialize(&imgSwiz);
-    imgSwiz.m_pObject->CacheScanline(&imgSwiz, m_uiValue14);
+    imgSwiz.Swizzler->Initialize(&imgSwiz);
+    imgSwiz.Swizzler->CacheScanline(&imgSwiz, m_uiValue14);
 
     uint32_t c = m_uiValue18;
     if (!m_bFlag1C)
     {
         uint32_t uiOther;
-        imgSwiz.m_pObject->GetPixelInScanline(&uiOther, &imgSwiz, m_uiValue10);
+        imgSwiz.Swizzler->GetPixelInScanline(&uiOther, &imgSwiz, m_uiValue10);
         *(uint8_t*)((char*)&c + 3) = *(uint8_t*)((char*)&uiOther + 3);
     }
-    imgSwiz.m_pObject->SetPixelInScanline(&imgSwiz, m_uiValue10, c);
+    imgSwiz.Swizzler->SetPixelInScanline(&imgSwiz, m_uiValue10, c);
 }
 }   // namespace ns_Scaleform_Render_DICommand_SetPixel32_ExecuteSW
 
 // @f4 0x1423fed00  Scaleform/render/Render_DrawableImage_SW.cpp:1047
 namespace ns_Scaleform_Render_DICommand_SetPixels_ExecuteSW {
-struct PixelAccess;
+struct Scaleform_Render_ImageSwizzlerContext;
 
 // Writes pixels into a surface; every call gets the access state.
 struct ImageSwizzler {
     virtual void v00();
-    virtual void Initialize(PixelAccess* access);
-    virtual void CacheScanline(PixelAccess* access, int y);
-    virtual void SetPixelInScanline(PixelAccess* access, int x, uint32_t color);
+    virtual void Initialize(Scaleform_Render_ImageSwizzlerContext* access);
+    virtual void CacheScanline(Scaleform_Render_ImageSwizzlerContext* access, int y);
+    virtual void SetPixelInScanline(Scaleform_Render_ImageSwizzlerContext* access, int x, uint32_t color);
 };
 
-struct PixelAccess {
-    ImageSwizzler* writer;
-    void* data;
-    void* image;
-    int pitch;
-    void* row;
-    void* extra;
+struct Scaleform_Render_ImageSwizzlerContext {
+    ImageSwizzler* Swizzler;
+    void* pCurrentScanline;
+    void* pImage;
+    int CachedBlockY;
+    void* CachedBlockLine;
+    void* pPlane;
 };
 
 struct TextureManager {
@@ -3100,17 +3100,17 @@ struct DICommand_SetPixels {
 // flag is cleared when the source runs out before the rectangle is full and set otherwise.
 void Scaleform_Render_DICommand_SetPixels_ExecuteSW(DICommand_SetPixels* fill, DICommandContext* context, void* dest)
 {
-    PixelAccess imgSwiz;
-    imgSwiz.writer = context->image->GetTextureManager()->GetImageSwizzler();
-    imgSwiz.data = 0;
-    imgSwiz.image = dest;
-    imgSwiz.pitch = 0;
-    imgSwiz.row = 0;
-    imgSwiz.extra = 0;
-    imgSwiz.writer->Initialize(&imgSwiz);
+    Scaleform_Render_ImageSwizzlerContext imgSwiz;
+    imgSwiz.Swizzler = context->image->GetTextureManager()->GetImageSwizzler();
+    imgSwiz.pCurrentScanline = 0;
+    imgSwiz.pImage = dest;
+    imgSwiz.CachedBlockY = 0;
+    imgSwiz.CachedBlockLine = 0;
+    imgSwiz.pPlane = 0;
+    imgSwiz.Swizzler->Initialize(&imgSwiz);
     uint32_t index = 0;
     for (int y = fill->DestRect_y1; y < fill->DestRect_y2; ++y) {
-        imgSwiz.writer->CacheScanline(&imgSwiz, y);
+        imgSwiz.Swizzler->CacheScanline(&imgSwiz, y);
         for (int x = fill->DestRect_x1; x < fill->DestRect_x2; ++x) {
             if (index >= fill->Provider->GetLength()) {
                 if (fill->Result)
@@ -3118,7 +3118,7 @@ void Scaleform_Render_DICommand_SetPixels_ExecuteSW(DICommand_SetPixels* fill, D
                 return;
             }
             uint32_t color = fill->Provider->ReadNextPixel();
-            imgSwiz.writer->SetPixelInScanline(&imgSwiz, x, color);
+            imgSwiz.Swizzler->SetPixelInScanline(&imgSwiz, x, color);
             ++index;
         }
     }
@@ -3133,7 +3133,7 @@ class Type1_0;
 
 struct Object
 {
-	Type1_0* p0;
+	Type1_0* Swizzler;
 };
 
 class Type1_0
@@ -3150,7 +3150,7 @@ public:
 
 unsigned __int64 Scaleform_Render_ImageSwizzlerContext_GetPixelInScanline(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
 {
-	apThis->p0->GetPixelInScanline(auiArg1, apThis, (unsigned int)auiArg2);
+	apThis->Swizzler->GetPixelInScanline(auiArg1, apThis, (unsigned int)auiArg2);
 	return auiArg1;
 }
 
@@ -3237,14 +3237,14 @@ struct Pair
 {
     Pair(const Pair& other)
     {
-        uint32_t a = other.first;
-        uint32_t b = other.second;
-        first = a;
-        second = b;
+        uint32_t a = other.x;
+        uint32_t b = other.y;
+        x = a;
+        y = b;
     }
 
-    uint32_t first;    // 00
-    uint32_t second;   // 04
+    uint32_t x;    // 00
+    uint32_t y;   // 04
 };
 
 // src: Scaleform SDK (ArrayDataBase<T, Allocator, SizePolicy>)
@@ -3402,58 +3402,58 @@ void ArrayDataBase<Scaleform::Render::Point<long>, AllocatorGH<Scaleform::Render
 namespace ns_Scaleform_ArrayData_Resize_Point_long {
 extern "C" void Scaleform_ArrayDataBase_Reserve_Point_long(void* self, void* param_rdx, uint64_t param_r8);
 
-struct Scaleform_ArrayData_Resize_UserDataState_Struct
+struct Scaleform_ArrayData
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Data;
+    uint64_t Size;
+    uint64_t Policy;
 };
 
-extern "C" void Scaleform_ArrayData_Resize_Point(Scaleform_ArrayData_Resize_UserDataState_Struct* self, uint64_t newSize)
+extern "C" void Scaleform_ArrayData_Resize_Point(Scaleform_ArrayData* self, uint64_t newSize)
 {
-    if (newSize < self->unk08)
+    if (newSize < self->Size)
     {
-        if (newSize < (self->unk10 >> 1))
+        if (newSize < (self->Policy >> 1))
         {
             Scaleform_ArrayDataBase_Reserve_Point_long(self, self, newSize);
-            self->unk08 = newSize;
+            self->Size = newSize;
             return;
         }
     }
-    else if (newSize > self->unk10)
+    else if (newSize > self->Policy)
     {
         Scaleform_ArrayDataBase_Reserve_Point_long(self, self, newSize + (newSize >> 2));
-        self->unk08 = newSize;
+        self->Size = newSize;
         return;
     }
-    self->unk08 = newSize;
+    self->Size = newSize;
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_Point_long
 
 // @f4 0x1423ff5d0  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Point_long {
 extern "C" void Scaleform_ArrayDataBase_Reserve_Point_long(void* self, void* alloc, size_t cap);
-struct GArr {
-    void* data;
-    size_t size;
-    size_t cap;
+struct Scaleform_ArrayDataBase {
+    void* Data;
+    size_t Size;
+    size_t Policy;
     void Scaleform_ArrayDataBase_ResizeNoConstruct_Point(void* alloc, size_t newSize);
 };
-void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_Point(void* pheapAddr, size_t newSize) {
-    if (newSize < size) {
-        if (newSize >= (cap >> 1)) {
-            size = newSize;
+void Scaleform_ArrayDataBase::Scaleform_ArrayDataBase_ResizeNoConstruct_Point(void* pheapAddr, size_t newSize) {
+    if (newSize < Size) {
+        if (newSize >= (Policy >> 1)) {
+            Size = newSize;
             return;
         }
         Scaleform_ArrayDataBase_Reserve_Point_long(this, pheapAddr, newSize);
     } else {
-        if (newSize <= cap) {
-            size = newSize;
+        if (newSize <= Policy) {
+            Size = newSize;
             return;
         }
         Scaleform_ArrayDataBase_Reserve_Point_long(this, pheapAddr, newSize + (newSize >> 2));
     }
-    size = newSize;
+    Size = newSize;
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Point_long
 

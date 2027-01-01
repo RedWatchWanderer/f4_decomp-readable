@@ -46,11 +46,11 @@ struct Object4
     virtual void* blockAlloc(int);
 };
 
-struct StackObj40
+struct hkUtf8_WideFromUtf8
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_wide_m_data; // +0x0
+    int m_wide_m_size; // +0x8
+    int m_wide_m_capacityAndFlags; // +0xc
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -69,13 +69,13 @@ public:
 // src: PC_PDB_2019 0x141896eb0
 void* hkWin32StreamWriter::open(void* fname, int dwCreationDisposition)
 {
-    StackObj40 tmp;
+    hkUtf8_WideFromUtf8 tmp;
     Object* result = (Object*)(hkUtf8_WideFromUtf8_ctor(&tmp, fname));
     void* result2 = CreateFileW(result->m0, 0x40000000, 0 + 1, 0, dwCreationDisposition, 0x80, 0);
-    tmp.m8 = 0;
-    if (tmp.mc >= 0)
+    tmp.m_wide_m_size = 0;
+    if (tmp.m_wide_m_capacityAndFlags >= 0)
     {
-        ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(tmp.m0, (tmp.mc & 0x3fffffff) + (tmp.mc & 0x3fffffff));
+        ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(tmp.m_wide_m_data, (tmp.m_wide_m_capacityAndFlags & 0x3fffffff) + (tmp.m_wide_m_capacityAndFlags & 0x3fffffff));
     }
     if ((unsigned __int64)result2 != -1)
     {
@@ -100,17 +100,17 @@ struct hkWin32StreamWriter;
 struct hkWin32StreamWriter
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
+    void* m_handle; // +0x10
 };
 
 extern unsigned char hkWin32StreamWriter_vftable[];
 
 hkWin32StreamWriter* hkWin32StreamWriter_ctor(hkWin32StreamWriter* apArg1, void* handle)
 {
-    apArg1->m8 = 0xffff0001;
-    apArg1->m10 = handle;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
+    apArg1->m_handle = handle;
     apArg1->m0 = hkWin32StreamWriter_vftable;
     return apArg1;
 }
@@ -198,12 +198,12 @@ struct hkStreamWriter
 struct hkWin32StreamWriter
 {
     hkStreamWriter base;
-    void* handle;
+    void* m_handle;
 };
 
 void hkWin32StreamWriter_flush(hkWin32StreamWriter* writer)
 {
-    HANDLE fileHandle = (HANDLE)writer->handle;
+    HANDLE fileHandle = (HANDLE)writer->m_handle;
     if (fileHandle != INVALID_HANDLE_VALUE)
         FlushFileBuffers(fileHandle);
 }

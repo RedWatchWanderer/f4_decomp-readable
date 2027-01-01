@@ -60,9 +60,9 @@ public:
     void SetLights(uint8_t numLights, BSLight** lights);
 
     void* pCommandBuffer;
-    BSShader* shader;
-    BSShaderProperty* shaderProperty;
-    BSGeometry* geometry;
+    BSShader* pShader;
+    BSShaderProperty* pShaderProperty;
+    BSGeometry* pGeometry;
     BSInstanceGroupPass* pInstanceGroupPass;
     struct PassLinks
     {
@@ -72,27 +72,27 @@ public:
         void* unk18;
         void Clear() { pCommandBuffer = 0; unk08 = 0; unk10 = 0; unk18 = 0; }
     } links;
-    uint32_t technique;
+    uint32_t uiPassEnum;
     uint16_t unk4C;
     uint8_t ucLODMode;
     uint8_t bFirstPerson;
-    uint8_t numLights;
+    uint8_t ucNumLights;
 };
 
 // src: reasoned (initialises every field of the pass and returns it; BSRenderPass::SetLights is named in the symbol map)
 BSRenderPass::BSRenderPass(BSShader* apShader, BSShaderProperty* apShaderProperty, BSGeometry* apGeometry, uint32_t auiPassEnum, uint8_t ausNumLights, BSLight** appSceneLights)
 {
-    shader = apShader;
+    pShader = apShader;
     pCommandBuffer = 0;
     pInstanceGroupPass = 0;
-    shaderProperty = apShaderProperty;
-    geometry = apGeometry;
+    pShaderProperty = apShaderProperty;
+    pGeometry = apGeometry;
     links.Clear();
     unk4C = 0;
     ucLODMode = 3;
     bFirstPerson = 0;
-    numLights = ausNumLights;
-    technique = auiPassEnum;
+    ucNumLights = ausNumLights;
+    uiPassEnum = auiPassEnum;
     if (ausNumLights)
         SetLights(ausNumLights, appSceneLights);
 }
@@ -208,9 +208,9 @@ public:
     void SetLights(unsigned char numLights, BSLight** lights);
 
     char m_pad[0x30];
-    BSLight** m_SceneLights;    // +0x30
+    BSLight** ppSceneLights;    // +0x30
     char m_pad2[0x18];
-    unsigned char m_NumLights;  // +0x50
+    unsigned char ucNumLights;  // +0x50
 };
 
 // src: reasoned name (Skyrim/Fallout 4 BSRenderPass keeps its scene light list at this spot; the
@@ -218,10 +218,10 @@ public:
 // Reuses the light list when it is big enough, otherwise frees it and allocates one for numLights.
 void BSRenderPass::SetLights(unsigned char aucNumLights, BSLight** appSceneLights)
 {
-    BSLight** sceneLights = m_SceneLights;
-    if (sceneLights && aucNumLights > m_NumLights)
+    BSLight** sceneLights = ppSceneLights;
+    if (sceneLights && aucNumLights > ucNumLights)
     {
-        if (m_NumLights <= 4)
+        if (ucNumLights <= 4)
         {
             BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics(pLightArrayCacheAlloc, sceneLights);
         }
@@ -231,13 +231,13 @@ void BSRenderPass::SetLights(unsigned char aucNumLights, BSLight** appSceneLight
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, sceneLights, false);
         }
-        m_SceneLights = 0;
+        ppSceneLights = 0;
     }
-    if (!m_SceneLights && aucNumLights)
-        m_SceneLights = AllocateLightArray(aucNumLights);
-    m_NumLights = aucNumLights;
+    if (!ppSceneLights && aucNumLights)
+        ppSceneLights = AllocateLightArray(aucNumLights);
+    ucNumLights = aucNumLights;
     for (unsigned char i = 0; i < aucNumLights; ++i)
-        m_SceneLights[i] = appSceneLights[i];
+        ppSceneLights[i] = appSceneLights[i];
 }
 }   // namespace ns_BSRenderPass_SetLights
 
@@ -251,30 +251,30 @@ struct RenderState {
 
 struct RenderContext {
     uint64_t contextState[3];
-    RenderState* state;
+    RenderState* pGeometry;
 
     RenderResource* BSRenderPass_GetAlphaProperty() const;
 };
 
 RenderResource* RenderContext::BSRenderPass_GetAlphaProperty() const
 {
-    return state->resource;
+    return pGeometry->resource;
 }
 
 // @f4 0x14287d590  bsshader/BSRenderPass.cpp:255
 struct Node
 {
     uint8_t unknown000[0x38];
-    Node* next;
+    Node* pNext;
 };
 
 void BSRenderPass_SetNext(Node* object, Node* apPass)
 {
     if (apPass != nullptr)
     {
-        apPass->next = object->next;
+        apPass->pNext = object->pNext;
     }
-    object->next = apPass;
+    object->pNext = apPass;
 }
 
 // @f4 0x14287d5b0  bsshader/BSRenderPass.cpp:89
@@ -282,7 +282,7 @@ namespace ns_BSRenderPass_operator_new {
 extern __declspec(thread) uint32_t etMemContextS;
 struct Counter {
     char pad00[0x34];
-    volatile long count;  // 34
+    volatile long BatchModeEnableCount;  // 34
 };
 extern Counter* pRenderPassCacheAlloc;
 void BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_88_BSGraphics(Counter* counter);

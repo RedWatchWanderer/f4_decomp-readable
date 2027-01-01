@@ -122,10 +122,10 @@ bool BGSProcedureFlee_lambda_3917b636_operator_call(lambda_3917b636* key, layout
 namespace ns_BGSProcedureFlee_lambda_4b841932_operator_call {
 // A record whose top flag bits give its kind.
 struct Record {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 
@@ -138,10 +138,10 @@ bool BGSProcedureFlee_lambda_4b841932_operator_call(void* unused, Record** aHand
 {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -173,7 +173,7 @@ struct AIProcess
 struct Actor
 {
     uint8_t actorState[0x300];
-    AIProcess* process;
+    AIProcess* pCurrentProcess;
 
     uint32_t GetProcessLevel();
 };
@@ -220,7 +220,7 @@ void Procedure::BGSProcedureFlee_Process(BGSProcessContext& arContext)
 {
     BGSProcessParams* subject = arContext.rParams;
     Actor* ractor = subject->rProcessingActor;
-    AIProcess* pproc = ractor->process;
+    AIProcess* pproc = ractor->pCurrentProcess;
     if (pproc)
     {
         ProcedureFlag* setting = arguments.BGSProcedureBase_ParameterArray_GetParam_2(9, subject->package);
@@ -278,7 +278,7 @@ inline void BSFixedString::Assign( const char* text )
 struct ProcedureFactoryTable // src: reasoned
 {
     uint8_t headerBytes[0x1818];
-    void*   entries;
+    void*   pTable;
 };
 
 template <class Key, class Base, unsigned int Capacity>
@@ -329,7 +329,7 @@ void RegisterProcedureFleeFactory() // src: RTTI
         BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureFleeParamTypes.data, 0 );
         uint32_t hash = crc;
         bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureFleeParamTypes, &self, &existing ) )
+        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureFleeParamTypes, &self, &existing ) )
         {
             BSTScatterTableBase_Rehash_IProcedure( table );
         }
@@ -384,11 +384,11 @@ public:
 };
 template <class T> class BSTArrayIterator {
 public:
-  T *current;
+  T *pCurrent;
 };
 template <class T> class BSTArrayConstIterator {
 public:
-  const T *current;
+  const T *pCurrent;
 };
 class ObjectListIterInterface {
 public:
@@ -473,9 +473,9 @@ struct BGSProcessParams {
 };
 class BGSProcessContext {
 public:
-  BGSProcessParams *package;
-  BGSProcedureFleeExecState *state;
-  BGSPackageDataList &Data() const { return *package->PackageData; }
+  BGSProcessParams *rParams;
+  BGSProcedureFleeExecState *rExecState;
+  BGSPackageDataList &Data() const { return *rParams->PackageData; }
 };
 class BGSProcedureBase {
 public:
@@ -515,20 +515,20 @@ protected:
 
 // src: PC_PDB_2019 0x1406d3f00
 void BGSProcedureFlee::UpdateExecState(BGSProcessContext &arContext) const {
-  BGSProcedureFleeExecState *pState = arContext.state;
-  Actor &rProcessingActor = *arContext.package->rProcessingActor;
-  BGSPackageDataList &data = *arContext.package->PackageData;
+  BGSProcedureFleeExecState *pState = arContext.rExecState;
+  Actor &rProcessingActor = *arContext.rParams->rProcessingActor;
+  BGSPackageDataList &data = *arContext.rParams->PackageData;
   if (pState->AvoidRefsA.size == 0) {
     TargetData *pTarget =
         static_cast<TargetData *>(Parameters.BGSProcedureBase_ParameterArray_GetParam_2(0, data));
     if (pTarget) {
-      TargetContext targContext(rProcessingActor, arContext.package->package);
+      TargetContext targContext(rProcessingActor, arContext.rParams->package);
       ObjectListIterInterface *pList = pTarget->GetObjectList();
       if (pList) {
         BSTArrayIterator<ObjectListItem> iter = pList->Begin();
         BSTArrayConstIterator<ObjectListItem> end = pList->End();
-        for (; iter.current != end.current; ++iter.current)
-          pState->AddAvoidedRef(iter.current->GetTarget(targContext));
+        for (; iter.pCurrent != end.pCurrent; ++iter.pCurrent)
+          pState->AddAvoidedRef(iter.pCurrent->GetTarget(targContext));
       } else {
         pState->AddAvoidedRef(pTarget->GetTarget(targContext));
       }
@@ -885,7 +885,7 @@ class Actor : public RefrStub, public ActorState {
 public:
   bool IsInSittingSleepingState(bool abIncludeMount) throw();
   char actorData[0x1c8];
-  AIProcess *currentProcess;
+  AIProcess *pCurrentProcess;
 };
 
 class IAIWorldLocation {
@@ -920,7 +920,7 @@ public:
 class BGSProcedureFleeExecState : public IProcedureTreeExecState {
 public:
   void ProcessHigh(BGSProcessContext &arContext, bool abRideHorse) throw();
-  IAIWorldLocation *pFleeLocation;
+  IAIWorldLocation *pLocation;
   BGSProcedureTravelExecState *pTravelExecState;
 };
 
@@ -973,9 +973,9 @@ struct BGSProcessParams {
 };
 class BGSProcessContext {
 public:
-  BGSPackageDataList &GetDataList() const { return *pData->PackageData; }
-  BGSProcessParams *pData;
-  IProcedureTreeExecState *pExecState;
+  BGSPackageDataList &GetDataList() const { return *rParams->PackageData; }
+  BGSProcessParams *rParams;
+  IProcedureTreeExecState *rExecState;
 };
 
 class BGSProcedureBase {
@@ -996,14 +996,14 @@ protected:
 
 // src: PC_PDB_2019 0x1406d4220
 void BGSProcedureFlee::ProcessHigh(BGSProcessContext &arContext) const {
-  Actor *pactor = arContext.pData->rProcessingActor;
-  if (pactor->currentProcess) {
-    BGSProcedureFleeExecState *rexecState = static_cast<BGSProcedureFleeExecState *>(arContext.pExecState);
+  Actor *pactor = arContext.rParams->rProcessingActor;
+  if (pactor->pCurrentProcess) {
+    BGSProcedureFleeExecState *rexecState = static_cast<BGSProcedureFleeExecState *>(arContext.rExecState);
     UpdateExecState(arContext);
     unsigned int eSitSleepState = pactor->DoGetSitSleepState();
     if (pactor->IsInSittingSleepingState(false)) {
       pactor->InitiateGetUpPackage();
-    } else if (rexecState->pFleeLocation && rexecState->pFleeLocation->IsValid() && !rexecState->pFleeLocation->IsAt(pactor)) {
+    } else if (rexecState->pLocation && rexecState->pLocation->IsValid() && !rexecState->pLocation->IsAt(pactor)) {
       if (!rexecState->pTravelExecState) {
         IProcedureTreeExecState *pstate = 0;
         FactoryEntry *pentry = BSTSingletonImplicit_QInstance_IProcedureTreeExecState().Find(BGSTypedItem_TypeName_BGSProcedureTravelExecState);
@@ -1011,7 +1011,7 @@ void BGSProcedureFlee::ProcessHigh(BGSProcessContext &arContext) const {
           pstate = pentry->value->Create();
         BGSProcedureTravelExecState *ptravel = static_cast<BGSProcedureTravelExecState *>(pstate);
         rexecState->pTravelExecState = ptravel;
-        ptravel->Init(rexecState->pFleeLocation);
+        ptravel->Init(rexecState->pLocation);
       }
       if (rexecState->pTravelExecState) {
         BGSPackageDataBool *pparam = static_cast<BGSPackageDataBool *>(Params.BGSProcedureBase_ParameterArray_GetParam_2(6, arContext.GetDataList()));
@@ -1042,20 +1042,20 @@ public:
 };
 
 // One registry entry (24 bytes): its key, factory and chain link.
-struct D43F0Entry {
-    const void* key;            // 00
-    D43F0Factory* factory;      // 08
-    D43F0Entry* next;           // 10
+struct BSTScatterTableEntry {
+    const void* Key;            // 00
+    D43F0Factory* Value;      // 08
+    BSTScatterTableEntry* pNext;           // 10
 };
 
 // The procedure handler registry.
-struct D43F0Registry {
+struct BSTFactoryManager {
     char unk0000[0x0C];          // 0000
-    uint32_t capacity;           // 000C
+    uint32_t Factories_uiSize;           // 000C
     char unk0010[0x08];          // 0010
-    D43F0Entry* sentinel;        // 0018
+    BSTScatterTableEntry* Factories_pTerminator;        // 0018
     char unk0020[0x1800];        // 0020
-    D43F0Entry* entries;         // 1820
+    BSTScatterTableEntry* Factories_pTable;         // 1820
 };
 
 // A pooled type name.
@@ -1120,7 +1120,7 @@ extern D43F0Name BGSTypedItem_TypeName_BGSProcedureTravelExecState;  // the regi
 
 void BGSProcedureFlee_UpdateExecState(void* procedure, BGSProcessContext* context);                          // updates the procedure
 void BGSProcessContext_SetNodeSucceeded(BGSProcessContext* context);                                           // finishes the procedure
-D43F0Registry* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();                                                      // the handler registry
+BSTFactoryManager* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();                                                      // the handler registry
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, const void* key, uint32_t seed);               // hashes a key
 void BGSProcedureTravelExecState_Init(D43F0Object* object, IAIWorldLocation* target);                       // sets the object's target
 D43F0PackageData* BGSProcedureBase_ParameterArray_GetParam_2(void* data, uint32_t index, void* package);          // a package data entry, or NULL
@@ -1128,22 +1128,22 @@ void BGSProcedureTravelExecState_Process(D43F0Object* object, BGSProcessContext*
 void Actor_GetCurrentPathingRequest(Actor* actor, void* timer);                                       // updates the actor's timer
 
 // The registry entry filed under a key, or NULL.
-__forceinline D43F0Entry* D43F0Find(D43F0Registry* registry, const D43F0Name& key)
+__forceinline BSTScatterTableEntry* D43F0Find(BSTFactoryManager* registry, const D43F0Name& key)
 {
-    D43F0Entry* found = NULL;
+    BSTScatterTableEntry* found = NULL;
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, key.data, 0);
-    D43F0Entry* entries = registry->entries;
+    BSTScatterTableEntry* entries = registry->Factories_pTable;
     if (entries) {
-        D43F0Entry* entry = &entries[hash & (registry->capacity - 1)];
-        if (entry && entry->next) {
+        BSTScatterTableEntry* entry = &entries[hash & (registry->Factories_uiSize - 1)];
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == key.data) {
+                if (entry->Key == key.data) {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != registry->sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != registry->Factories_pTerminator);
         }
     }
     return found;
@@ -1153,9 +1153,9 @@ __forceinline D43F0Entry* D43F0Find(D43F0Registry* registry, const D43F0Name& ke
 __forceinline D43F0Object* D43F0Make(const D43F0Name& name)
 {
     D43F0Object* object = NULL;
-    D43F0Entry* entry = D43F0Find(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), name);
-    if (entry && entry->factory) {
-        object = entry->factory->Create();
+    BSTScatterTableEntry* entry = D43F0Find(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), name);
+    if (entry && entry->Value) {
+        object = entry->Value->Create();
     }
     return object;
 }
@@ -1238,9 +1238,9 @@ struct InitialPosition {
 // How far the flee attempt has got.  src: reasoned name
 struct FleeStatus {
     uint32_t flags;
-    bool finished;
+    bool bFaceFleeTarget;
 
-    inline FleeStatus() : flags(0x100), finished(false) {}
+    inline FleeStatus() : flags(0x100), bFaceFleeTarget(false) {}
 };
 
 // The execution state of the flee procedure.  src: RTTI (vtable)
@@ -1250,36 +1250,36 @@ class BSPathingRequest;
 class BGSProcedureFleeExecState {
 public:
     const void* dispatch;                 // 0x00
-    IAIWorldLocation* path;                           // 0x08
-    BGSProcedureTravelExecState* target;                         // 0x10
-    BSPathingRequest* controller;                     // 0x18
-    InitialPosition initialPosition;      // 0x20
-    float maximumDistance;                // 0x2C
-    float minimumDistance;                // 0x30
-    float searchDistance;                 // 0x34
-    float elapsedTime;                    // 0x38
-    uint32_t attemptCount;                // 0x3C
-    HandleArray candidates;               // 0x40
-    uint32_t threat;                      // 0x58
-    uint32_t destination;                 // 0x5C
+    IAIWorldLocation* pLocation;                           // 0x08
+    BGSProcedureTravelExecState* pTravelExecState;                         // 0x10
+    BSPathingRequest* spRequest;                     // 0x18
+    InitialPosition pFleePoint;      // 0x20
+    float fFleeDist;                // 0x2C
+    float fFleeDestinationRadius;                // 0x30
+    float fAvoidNodeRadius;                 // 0x34
+    float fDialogueTimer;                    // 0x38
+    uint32_t fMaxDistRemaining;                // 0x3C
+    HandleArray AvoidRefsA;               // 0x40
+    uint32_t hTeleportDoor;                      // 0x58
+    uint32_t hRefFleeTo;                 // 0x5C
     FleeStatus status;                    // 0x60
 };
 
 BGSProcedureFleeExecState* BGSProcedureFleeExecState_ctor(BGSProcedureFleeExecState* state)
 {
     state->dispatch = BGSProcedureFleeExecState_vftable;
-    state->path = 0;
-    state->target = 0;
-    state->controller = 0;
-    state->initialPosition.InitialPosition::InitialPosition();
-    state->maximumDistance = 512.0f;
-    state->minimumDistance = 256.0f;
-    state->searchDistance = 256.0f;
-    state->elapsedTime = 0.0f;
-    state->attemptCount = 0;
-    state->candidates.HandleArray::HandleArray(4);
-    state->threat = BSUntypedPointerHandle_21_5_hNull;
-    state->destination = BSUntypedPointerHandle_21_5_hNull;
+    state->pLocation = 0;
+    state->pTravelExecState = 0;
+    state->spRequest = 0;
+    state->pFleePoint.InitialPosition::InitialPosition();
+    state->fFleeDist = 512.0f;
+    state->fFleeDestinationRadius = 256.0f;
+    state->fAvoidNodeRadius = 256.0f;
+    state->fDialogueTimer = 0.0f;
+    state->fMaxDistRemaining = 0;
+    state->AvoidRefsA.HandleArray::HandleArray(4);
+    state->hTeleportDoor = BSUntypedPointerHandle_21_5_hNull;
+    state->hRefFleeTo = BSUntypedPointerHandle_21_5_hNull;
     state->status.FleeStatus::FleeStatus();
     return state;
 }
@@ -1507,7 +1507,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 // src: symbol map (BSPointerHandle<TESObjectREFR>)
 struct ObjectRefHandle
 {
-    uint32_t m_handle;
+    uint32_t iBits;
 };
 
 // src: symbol map (BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer)
@@ -1598,20 +1598,20 @@ struct NiPoint3
 template <class T>
 struct BSTSmartPointer
 {
-    BSTSmartPointer(const BSTSmartPointer& other) : m_pointer(other.m_pointer)
+    BSTSmartPointer(const BSTSmartPointer& other) : pPtr(other.pPtr)
     {
-        if (m_pointer)
-            _InterlockedIncrement(&m_pointer->m_refCount);
+        if (pPtr)
+            _InterlockedIncrement(&pPtr->m_refCount);
     }
 
     template <class U>
-    BSTSmartPointer(const BSTSmartPointer<U>& other) : m_pointer(other.m_pointer)
+    BSTSmartPointer(const BSTSmartPointer<U>& other) : pPtr(other.pPtr)
     {
-        if (m_pointer)
-            _InterlockedIncrement(&m_pointer->m_refCount);
+        if (pPtr)
+            _InterlockedIncrement(&pPtr->m_refCount);
     }
 
-    T* m_pointer;
+    T* pPtr;
 };
 
 // src: RTTI (BSPathingStreamWrite)
@@ -1768,7 +1768,7 @@ void BGSProcedureFleeExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, Cu
     stream.PathingStreamSaveGame_ctor(apSaveGameBuffer);
     BSTSmartPointer<BSPathingRequest> sprequest(spRequest);
     stream.Stream().DoWritePathingRequest(sprequest);
-    BSPathingRequest* request = sprequest.m_pointer;
+    BSPathingRequest* request = sprequest.pPtr;
     if (request && _InterlockedDecrement(&request->m_refCount) == 0)
         delete request;
     stream.PathingStreamSaveGame_dtor();
@@ -1955,23 +1955,23 @@ typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16, BSTS
 template <class T>
 struct BSTSmartPointer
 {
-    BSTSmartPointer() : m_pointer(0) {}
+    BSTSmartPointer() : pPtr(0) {}
 
     BSTSmartPointer& operator=(const BSTSmartPointer& other)
     {
-        T* pointer = other.m_pointer;
-        T* old = m_pointer;
+        T* pointer = other.pPtr;
+        T* old = pPtr;
         if (pointer != old) {
             if (pointer)
                 _InterlockedIncrement(&pointer->m_refCount);
-            m_pointer = pointer;
+            pPtr = pointer;
             if (old && _InterlockedDecrement(&old->m_refCount) == 0)
                 delete old;
         }
         return *this;
     }
 
-    T* m_pointer;
+    T* pPtr;
 };
 
 // src: RTTI (BSPathingStreamRead)
@@ -2141,7 +2141,7 @@ struct IAIWorldLocation {
 // An object with an optional part at +0x8.  src: reasoned name
 struct BGSProcedureFleeExecState {
     char unknown000[0x8];
-    IAIWorldLocation* part;
+    IAIWorldLocation* pLocation;
 
     void BGSProcedureFleeExecState_InitLoadGame(Arg* arg);
 };
@@ -2149,8 +2149,8 @@ struct BGSProcedureFleeExecState {
 // Forwards the argument to the part, if there is one.
 void BGSProcedureFleeExecState::BGSProcedureFleeExecState_InitLoadGame(Arg* apLoadGameBuffer)
 {
-    if (part)
-        part->InitLoadGame(apLoadGameBuffer);
+    if (pLocation)
+        pLocation->InitLoadGame(apLoadGameBuffer);
 }
 }   // namespace ns_BGSProcedureFleeExecState_InitLoadGame
 
@@ -2442,7 +2442,7 @@ void BGSProcedureFleeExecState::RemoveAvoidedRef(BSPointerHandle<TESObjectREFR, 
 namespace ns_BGSProcedureFleeExecState_SetRefFleeTo {
 // A 32-bit object handle.  src: reasoned name
 struct Handle {
-    uint32_t value;
+    uint32_t iBits;
 };
 
 
@@ -2503,20 +2503,20 @@ struct BSHandleRefObject {
     virtual ~BSHandleRefObject();
     virtual void DeleteThis();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 // src: RTTI for the class name. The intervening reference fields are provisional.
 class TESFileArray;
 struct TESObjectREFR {
-    bool IsDeleted() const { return (formFlags >> 5) & 1; }
-    bool IsExcluded() const { return (formFlags >> 14) & 1; }
-    bool IsInitiallyDisabled() const { return (formFlags >> 11) & 1; }
+    bool IsDeleted() const { return (iFormFlags >> 5) & 1; }
+    bool IsExcluded() const { return (iFormFlags >> 14) & 1; }
+    bool IsInitiallyDisabled() const { return (iFormFlags >> 11) & 1; }
 
     void* formVtable;
-    TESFileArray* formSource;
-    uint32_t formFlags;
-    uint32_t formID;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     uint64_t formMetadata;
     BSHandleRefObject handleRefObject;
     void* animationEventSink;
@@ -2526,17 +2526,17 @@ struct TESObjectREFR {
     uint64_t referenceState;
     void* baseObject;
     void* loadedData;
-    void* extraData;
+    void* pSinksA_pBuffer;
     void* extraDataLock;
     uint64_t transformState;
-    uint64_t rotationXY;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t rotationZAndPositionX;
     uint64_t positionYZ;
-    uint64_t referenceScaleAndFlags;
+    uint64_t pPendingUnregistersA_pBuffer;
     void* inventoryList;
     void* referenceLinks;
     void* referenceLock;
-    uint64_t referenceMetadata;
+    uint64_t pParentCell;
     uint64_t cellState;
     uint64_t locationState;
     uint64_t streamingState;
@@ -2556,7 +2556,7 @@ struct QueryPoint {
     float x;
     float y;
     float z;
-    TESObjectREFR* reference;
+    TESObjectREFR* pSpace;
 };
 
 // src: reasoned name for the spatial query operand. Its field names are provisional.
@@ -2628,11 +2628,11 @@ bool TrySetReferenceTarget(TESObjectREFR* reference, TESObjectREFR* aiFilterData
     } else {
         TESObjectREFR* previous = spstaticTeleportDoor_BGSProcedureFlee;
         if (previous != reference) {
-            _InterlockedIncrement(&reference->handleRefObject.refCount);
+            _InterlockedIncrement(&reference->handleRefObject.m_uiRefCount);
             spstaticTeleportDoor_BGSProcedureFlee = reference;
             if (previous) {
                 BSHandleRefObject* handle = &previous->handleRefObject;
-                if ((_InterlockedDecrement(&handle->refCount) & 0x3ff) == 0) {
+                if ((_InterlockedDecrement(&handle->m_uiRefCount) & 0x3ff) == 0) {
                     handle->DeleteThis();
                 }
             }
@@ -2651,7 +2651,7 @@ namespace ns_BGSProcedureFleeExecState_StartFleeDialogue {
 struct Owner
 {
     char pad[0x300];
-    void* target;               // 0x300
+    void* pCurrentProcess;               // 0x300
 };
 
 struct Settings
@@ -2680,7 +2680,7 @@ void AIProcess_ProcessGreet_DIALOGUE_TYPE(void* target, void* owner, int a, int 
 void BGSProcedureFleeExecState::StartFleeDialogue(Owner*** arContext)
 {
     Owner* ractor = **arContext;
-    void* pproc = ractor->target;
+    void* pproc = ractor->pCurrentProcess;
     if (pproc && fDialogueTimer <= 0.0f)
     {
         if (!PlayerCharacter_IsImportantConversationRunning(pPlayer_2) && !(pPlayer_2->flags & 0x10))
@@ -2721,11 +2721,11 @@ int BGSProcedureFlee_lambda_27db0b3f_operator_call(Target** slot)
 
 // @f4 0x1406d7580  shared/ai/BGSProcedureFlee.cpp:1059
 namespace ns_BGSProcedureFlee_lambda_a3b4bc66_operator_call {
-struct SmartPtr {
-    void* ptr;
+struct BSPointerHandleSmartPointer {
+    void* m_pObject;
 };
 
-bool ResolveHandle(const unsigned int* handle, SmartPtr& out);
+bool ResolveHandle(const unsigned int* handle, BSPointerHandleSmartPointer& out);
 
 struct RefCountBase {
     void** vtable;
@@ -2755,14 +2755,14 @@ struct TESForm : VTablePad<191> {
     bool IsDeleted() const { return (flags >> 0x5) & 1; }
 };
 
-struct FleeProcedure {
+struct BGSProcedureFleeExecState {
     uint64_t field00[12];
     uint16_t field60;
-    uint8_t flag62;
+    uint8_t bForgetDeadThreats;
 };
 
 struct FleeFleeLambda {
-    FleeProcedure* procedure;
+    BGSProcedureFleeExecState* __this;
 
     int BGSProcedureFlee_lambda_a3b4bc66_operator_call(const unsigned int* arIter, bool& abRemove);
 };
@@ -2770,14 +2770,14 @@ struct FleeFleeLambda {
 int FleeFleeLambda::BGSProcedureFlee_lambda_a3b4bc66_operator_call(const unsigned int* arIter, bool& abRemove)
 {
     int remove = 0;
-    SmartPtr spref;
-    spref.ptr = nullptr;
+    BSPointerHandleSmartPointer spref;
+    spref.m_pObject = nullptr;
 
     ResolveHandle(arIter, spref);
-    TESForm* form = static_cast<TESForm*>(spref.ptr);
+    TESForm* form = static_cast<TESForm*>(spref.m_pObject);
     if (!form || form->IsDisabled())
         remove = 1;
-    else if ((procedure->flag62 != 0 && form->ShouldRemove(false)) || form->IsDeleted())
+    else if ((__this->bForgetDeadThreats != 0 && form->ShouldRemove(false)) || form->IsDeleted())
         remove = 1;
     abRemove = *reinterpret_cast<bool*>(&remove);
 
@@ -2817,10 +2817,10 @@ struct Val {
     }
 };
 
-struct Entry {
-    const char* key;
-    Val* val;
-    Entry* next;
+struct BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr {
+    const char* Key;
+    Val* Value;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* pNext;
 };
 
 extern "C" {
@@ -2828,45 +2828,45 @@ extern "C" {
     void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, const char* key, uint32_t seed);
 }
 
-struct Table {
+struct BSTFactoryManager {
     uint8_t unk00[0x0c];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t sentinelIdx;
-    Entry* sentinel;
+    uint32_t Factories_uiSize;
+    uint32_t Factories_uiFree;
+    uint32_t Factories_uiLastFree;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTerminator;
     uint8_t unk20[0x1820 - 0x20];
-    Entry* entries;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTable;
 
-    Entry* Find(uint32_t h, const BSFixedString& key) {
-        Entry* res = 0;
-        if (entries) {
-            Entry* cur = &entries[h & (capacity - 1)];
-            if (cur && cur->next) {
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Find(uint32_t h, const BSFixedString& key) {
+        BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* res = 0;
+        if (Factories_pTable) {
+            BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* cur = &Factories_pTable[h & (Factories_uiSize - 1)];
+            if (cur && cur->pNext) {
                 do {
-                    if (cur->key == key.data) {
+                    if (cur->Key == key.data) {
                         res = cur;
                         break;
                     }
-                    cur = cur->next;
-                } while (cur && cur != sentinel);
+                    cur = cur->pNext;
+                } while (cur && cur != Factories_pTerminator);
             }
         }
         return res;
     }
 };
 
-extern "C" Table* BSTSingletonImplicit_QInstance_IProcedure();
+extern "C" BSTFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 
 // Looks up a named entry in the scatter table and destroys its bound object.
 // src: reasoned name
 void DestroyNamedEntry() {
-    Table* tbl = BSTSingletonImplicit_QInstance_IProcedure();
+    BSTFactoryManager* tbl = BSTSingletonImplicit_QInstance_IProcedure();
     const BSFixedString& k = BGSProcedureTyped_ProcedureTypeName_kProcedureFleeParamTypes;
     uint32_t h;
     BSCRC32_GenerateCRC_uint64(&h, k.data, 0);
-    Entry* found = tbl->Find(h, k);
-    if (found && found->val) {
-        Obj* obj = found->val->GetObj();
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* found = tbl->Find(h, k);
+    if (found && found->Value) {
+        Obj* obj = found->Value->GetObj();
         if (obj) {
             obj->Destroy();
         }
@@ -3241,7 +3241,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray  params;  // 08
+    ParameterArray  Parameters;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -3320,10 +3320,10 @@ namespace ns_NiPointer_BSPathingAvoidNodeArray_operator_assign_BGSProcedureFlee 
 extern "C" void BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(void* self);
 
 struct RefCounted {
-    uint64_t unk00;
+    uint64_t pBuffer;
     uint64_t unk08;
     uint64_t unk10;
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 extern "C" RefCounted** NiPointer_BSPathingAvoidNodeArray_operator_assign_BGSProcedureFlee(RefCounted** self, RefCounted** arPtr)
@@ -3332,7 +3332,7 @@ extern "C" RefCounted** NiPointer_BSPathingAvoidNodeArray_operator_assign_BGSPro
     RefCounted* current = *self;
     if (current != incoming) {
         if (incoming != nullptr) {
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->m_uiRefCount);
         }
         *self = incoming;
         if (current != nullptr) {
@@ -3459,36 +3459,36 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureFleeExecState(PolymorphicObj
 
 // @f4 0x1406d8270
 namespace ns_BSTArrayRefCounted_scalar_deleting_dtor_BSPathingAvoidNode {
-struct Object;
+struct BSTArrayRefCounted_BSPathingAvoidNode;
 
-struct Object
+struct BSTArrayRefCounted_BSPathingAvoidNode
 {
-    void* m0; // +0x0
+    void* pBuffer; // +0x0
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int iSize; // +0x10
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, Object*, int);
+void* MemoryManager_Deallocate(void*, BSTArrayRefCounted_BSPathingAvoidNode*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
-void* BSTArrayHeapAllocator_Deallocate(Object*);
-void* BSTArrayHeapAllocator_dtor(Object*);
+void* BSTArrayHeapAllocator_Deallocate(BSTArrayRefCounted_BSPathingAvoidNode*);
+void* BSTArrayHeapAllocator_dtor(BSTArrayRefCounted_BSPathingAvoidNode*);
 
-Object* BSTArrayRefCounted_scalar_deleting_dtor_BSPathingAvoidNode(Object* apArg1, int apArg2)
+BSTArrayRefCounted_BSPathingAvoidNode* BSTArrayRefCounted_scalar_deleting_dtor_BSPathingAvoidNode(BSTArrayRefCounted_BSPathingAvoidNode* apArg1, int apArg2)
 {
-    if (apArg1->m0 != 0)
+    if (apArg1->pBuffer != 0)
     {
         BSTArrayHeapAllocator_Deallocate(apArg1);
-        apArg1->m10 = 0;
-        if (apArg1->m0 != 0)
+        apArg1->iSize = 0;
+        if (apArg1->pBuffer != 0)
         {
             BSTArrayHeapAllocator_Deallocate(apArg1);
-            apArg1->m10 = 0;
+            apArg1->iSize = 0;
         }
     }
-    BSTArrayBase_dtor(&apArg1->m10);
+    BSTArrayBase_dtor(&apArg1->iSize);
     BSTArrayHeapAllocator_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
@@ -3647,22 +3647,22 @@ void BSTDerivedCreator_BGSProcedureFlee_IProcedure_Destroy(void*, IProcedure* ap
 // @f4 0x1406d8580  shared/ai/BGSProcedureFlee.h:100
 struct UnkObject {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pLocation;
+    uint64_t pTravelExecState;
+    uint64_t spRequest;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t AvoidRefsA_pBuffer;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint8_t unk60;
+    uint8_t bFleeSucceeded;
 };
 
 unsigned int BGSProcedureFleeExecState_GetFleeSucceeded(UnkObject* self) {
-    return self->unk60;
+    return self->bFleeSucceeded;
 }
 
 // @f4 0x1406d8590  bspathfinding/IMovementState.h:81
@@ -3709,12 +3709,12 @@ public:
     void AddRef();
 
     char pad00[0x18];
-    long m_refCount;   // +0x18
+    long m_uiRefCount;   // +0x18
 };
 
 void RefCountedObject::AddRef()
 {
-    _InterlockedIncrement(&m_refCount);
+    _InterlockedIncrement(&m_uiRefCount);
 }
 
 // @f4 0x1406d85d0  bspathfinding/IMovementQueryPathFollowing.h:50
@@ -3781,7 +3781,7 @@ void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureFleeParamTypes(u
 namespace ns_BGSProcedureFleeExecState_QRefFleeTo {
 struct ObjectHandle
 {
-    uint32_t value;
+    uint32_t iBits;
 };
 
 class IAIWorldLocation;
@@ -3986,24 +3986,24 @@ extern "C" void BSPathingRequest_SetCantOpenDoors(void* self, uint8_t abCantOpen
 struct ByteSetter
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pLocation;
+    uint64_t pTravelExecState;
+    uint64_t spRequest;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t AvoidRefsA_pBuffer;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint8_t value;   // 0x60
+    uint8_t bFleeSucceeded;   // 0x60
 };
 
 // Stores a byte into the object's field at 0x60.
 void BGSProcedureFleeExecState_SetFleeSucceeded(ByteSetter* target, uint8_t abflag)
 {
-    target->value = abflag;
+    target->bFleeSucceeded = abflag;
 }
 
 // @f4 0x1406d8720  bspathfinding/BSPathingGoal.h:130
@@ -4016,17 +4016,17 @@ public:
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint16_t unk38;
-    uint8_t flags3A;
+    uint64_t Location_pNavMesh;
+    uint64_t Location_pNavMeshes;
+    uint64_t Location_spCell;
+    uint16_t Location_usTriangle;
+    uint8_t Location_uiFlags;
 };
 
 // sets bit 1 of the flag byte at 0x3A
 void UnknownFlagsOwner::BSPathingGoal_SetLocationUnused()
 {
-    flags3A |= 2;
+    Location_uiFlags |= 2;
 }
 
 // @f4 0x1406d8730  shared/pathfinding/searches/PathingRequestFlee.h:63

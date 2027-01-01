@@ -18,20 +18,20 @@ struct Point {
 extern Point NiPoint3_ZERO;
 
 struct Value {
-    Point point;  // 00
-    int a;                  // 0c
-    int b;                  // 10
-    int c;                  // 14
+    Point m_kVelocity;  // 00
+    int m_fAge;                  // 0c
+    int m_fLifeSpan;                  // 10
+    int m_fLastUpdate;                  // 14
     int d;                  // 18
 };
 
 // src: reasoned; fills *result with the global point and four zeros and returns result. Name unknown.
 Value* NiParticleInfo_ctor(Value* result)
 {
-    result->point.x = NiPoint3_ZERO.x;
-    result->point.y = NiPoint3_ZERO.y;
-    result->point.z = NiPoint3_ZERO.z;
-    memset(&result->a, 0, 16);
+    result->m_kVelocity.x = NiPoint3_ZERO.x;
+    result->m_kVelocity.y = NiPoint3_ZERO.y;
+    result->m_kVelocity.z = NiPoint3_ZERO.z;
+    memset(&result->m_fAge, 0, 16);
     return result;
 }
 
@@ -49,7 +49,7 @@ struct NiParticleInfo {
 
 struct Writer {
     uint8_t unk00[8];
-    uint64_t unk08;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiStream {
@@ -70,27 +70,27 @@ extern "C" void NiParticleInfo_LoadBinary(NiParticleInfo* self, NiStream& kStrea
     Writer* w = kStream.m_pkIstr;
     void** vtbl = *reinterpret_cast<void***>(w);
     uint64_t r = reinterpret_cast<uint64_t(*)(Writer*, uint32_t*, uint32_t)>(vtbl[5])(w, &self->m_fAge, 4);
-    w->unk08 += r;
+    w->m_uiAbsoluteCurrentPos += r;
 
     w = kStream.m_pkIstr;
     vtbl = *reinterpret_cast<void***>(w);
     r = reinterpret_cast<uint64_t(*)(Writer*, uint32_t*, uint32_t)>(vtbl[5])(w, &self->m_fLifeSpan, 4);
-    w->unk08 += r;
+    w->m_uiAbsoluteCurrentPos += r;
 
     w = kStream.m_pkIstr;
     vtbl = *reinterpret_cast<void***>(w);
     r = reinterpret_cast<uint64_t(*)(Writer*, uint32_t*, uint32_t)>(vtbl[5])(w, &self->m_fLastUpdate, 4);
-    w->unk08 += r;
+    w->m_uiAbsoluteCurrentPos += r;
 
     w = kStream.m_pkIstr;
     vtbl = *reinterpret_cast<void***>(w);
     r = reinterpret_cast<uint64_t(*)(Writer*, uint16_t*, uint32_t)>(vtbl[5])(w, &self->m_usGeneration, 2);
-    w->unk08 += r;
+    w->m_uiAbsoluteCurrentPos += r;
 
     w = kStream.m_pkIstr;
     vtbl = *reinterpret_cast<void***>(w);
     r = reinterpret_cast<uint64_t(*)(Writer*, uint16_t*, uint32_t)>(vtbl[5])(w, &self->m_usCode, 2);
-    w->unk08 += r;
+    w->m_uiAbsoluteCurrentPos += r;
 }
 
 // @f4 0x141c7fd90  gamebryo/corelibs/niparticle/NiParticleInfo.cpp:48
@@ -134,28 +134,28 @@ public:
     uint64_t unk2a0, unk2a8, unk2b0, unk2b8;
     uint64_t unk2c0, unk2c8, unk2d0, unk2d8;
     uint64_t unk2e0, unk2e8, unk2f0, unk2f8;
-    uint64_t unk300, unk308, unk310, unk318;
-    uint64_t unk320, unk328, unk330, unk338;
-    uint64_t unk340, unk348, unk350, unk358;
-    uint64_t unk360, unk368, unk370, unk378;
-    uint64_t unk380, unk388, unk390, unk398;
-    NiBinaryStream* writer;
+    uint64_t unk300, unk308, m_pkSearchPath, unk318;
+    uint64_t m_kObjects_m_pBase, unk328, unk330, unk338;
+    uint64_t m_kObjectSizes_m_pBase, unk348, unk350, unk358;
+    uint64_t m_kTopObjects_m_pBase, unk368, unk370, unk378;
+    uint64_t m_kFixedStrings_m_pBase, unk388, unk390, m_pkIstr;
+    NiBinaryStream* m_pkOstr;
 };
 
 static inline void WriteBytes(Stream* stream, const void* buffer, uint32_t size)
 {
-    NiBinaryStream* writer = stream->writer;
+    NiBinaryStream* writer = stream->m_pkOstr;
     writer->m_uiAbsoluteCurrentPos += writer->Write(buffer, size);
 }
 
 struct Record {
     uint64_t unk00;
-    uint32_t unk08;
-    uint32_t first;
-    uint32_t second;
-    uint32_t third;
-    uint16_t fourth;
-    uint16_t fifth;
+    uint32_t m_kVelocity_z;
+    uint32_t m_fAge;
+    uint32_t m_fLifeSpan;
+    uint32_t m_fLastUpdate;
+    uint16_t m_usGeneration;
+    uint16_t m_usCode;
 };
 
 void NiPoint3_SaveBinary(Record* record, Stream* stream);
@@ -163,9 +163,9 @@ void NiPoint3_SaveBinary(Record* record, Stream* stream);
 void NiParticleInfo_SaveBinary(Record* record, Stream* kStream)
 {
     NiPoint3_SaveBinary(record, kStream);
-    WriteBytes(kStream, &record->first, 4);
-    WriteBytes(kStream, &record->second, 4);
-    WriteBytes(kStream, &record->third, 4);
-    WriteBytes(kStream, &record->fourth, 2);
-    WriteBytes(kStream, &record->fifth, 2);
+    WriteBytes(kStream, &record->m_fAge, 4);
+    WriteBytes(kStream, &record->m_fLifeSpan, 4);
+    WriteBytes(kStream, &record->m_fLastUpdate, 4);
+    WriteBytes(kStream, &record->m_usGeneration, 2);
+    WriteBytes(kStream, &record->m_usCode, 2);
 }

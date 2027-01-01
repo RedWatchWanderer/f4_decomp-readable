@@ -105,7 +105,7 @@ class DocView
 public:
     void SetSelection(UPInt startPos, UPInt endPos, bool highlight = true);
     char           pad0[0x10];
-    StyledText*    pStyledText;
+    StyledText*    pDocument;
     char           pad1[0xd8 - 0x18];
     EditorKitBase* pEditorKit;
     char           pad2[0x148 - 0xe0];
@@ -113,7 +113,7 @@ public:
     bool HasEditorKit() const { return pEditorKit != 0; }
     EditorKitBase* GetEditorKit() const { return pEditorKit; }
     bool IsMultiline() const { return (Flags & 0x4) != 0; }
-    UPInt GetLength() const { return pStyledText->GetLength(); }
+    UPInt GetLength() const { return pDocument->GetLength(); }
 };
 
 }
@@ -248,10 +248,10 @@ public:
     {
         return (GetEditorKit()) ? GetEditorKit()->IsReadOnly() : GetTextFieldDef()->IsReadOnly();
     }
-    bool IsNoAutoSelection() const { return (Flags2 & Flags_NoAutoSelection) != 0; }
-    bool DoesAlwaysShowSelection() const { return (Flags2 & Flags_AlwaysShowSelection) != 0; }
+    bool IsNoAutoSelection() const { return (Flags & Flags_NoAutoSelection) != 0; }
+    bool DoesAlwaysShowSelection() const { return (Flags & Flags_AlwaysShowSelection) != 0; }
     bool IsMultiline() const { return pDocument->IsMultiline(); }
-    void SetForceOneTimeAdvance(bool v = true) { (v) ? Flags2 |= Flags_ForceOneTimeAdvance : Flags2 &= (~Flags_ForceOneTimeAdvance); }
+    void SetForceOneTimeAdvance(bool v = true) { (v) ? Flags |= Flags_ForceOneTimeAdvance : Flags &= (~Flags_ForceOneTimeAdvance); }
     void SetDirtyFlag()
     {
         static_cast<Render::TreeText*>(GetRenderNode())->NotifyLayoutChanged();
@@ -260,7 +260,7 @@ public:
     TextFieldDef*          pDef;
     Render::Text::DocView* pDocument;
     char                   pad6[0xfc - 0xe8];
-    UInt32                 Flags2;
+    UInt32                 Flags;
     char                   pad7[0x128 - 0x100];
     unsigned               FocusedControllerIdx;
 };
@@ -1369,7 +1369,7 @@ template<class T>
 class ArrayStub
 {
 public:
-    T* pData;
+    T* Ranges_Data_Data;
     UPInt Size;
     UPInt Capacity;
     UPInt GetSize() const { return Size; }
@@ -1381,8 +1381,8 @@ class RangeDataArray
 public:
     ArrayStub<RangeData<T> > Ranges;
     UPInt Count() const { return Ranges.GetSize(); }
-    RangeData<T>& operator[](UPInt position) { return Ranges.pData[position]; }
-    const RangeData<T>& operator[](UPInt position) const { return Ranges.pData[position]; }
+    RangeData<T>& operator[](UPInt position) { return Ranges.Ranges_Data_Data[position]; }
+    const RangeData<T>& operator[](UPInt position) const { return Ranges.Ranges_Data_Data[position]; }
 };
 
 namespace Render {

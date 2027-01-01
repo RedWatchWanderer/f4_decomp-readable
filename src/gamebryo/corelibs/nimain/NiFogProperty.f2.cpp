@@ -8,6 +8,6 @@
 
 // @f4 0x141bd1f00  gamebryo/corelibs/nimain/NiFogProperty.cpp:96
 // Reference: saved FNV nifogproperty.cpp equality logic; target compares two three-float color values. No inherited volatile casts used.
-struct Color {float red,green,blue;bool operator==(const Color& other)const{return red==other.red && green==other.green && blue==other.blue;}};
-struct Object {void* field0;void* field8;void* field10;void* field18;void* field20;unsigned short flags,field2a;float depth;Color first,second;bool Enabled()const{return ((unsigned char)flags&1)!=0;}unsigned Function()const{return flags&6;}bool NiProperty_IsEqual(const Object*);bool NiFogProperty_IsEqual(const Object*);};
-bool Object::NiFogProperty_IsEqual(const Object* pkObject){if(NiProperty_IsEqual(pkObject) && pkObject->Enabled()==Enabled() && depth==pkObject->depth && pkObject->Function()==Function() && first==pkObject->first && second==pkObject->second)return true;return false;}
+struct Color {float r,g,b;bool operator==(const Color& other)const{return r==other.r && g==other.g && b==other.b;}};
+struct Object {void* field0;void* field8;void* m_kName;void* m_spControllers;void* pExtra;unsigned short m_uFlags,field2a;float m_fDepth;Color m_kNearColor,m_kFarColor;bool Enabled()const{return ((unsigned char)m_uFlags&1)!=0;}unsigned Function()const{return m_uFlags&6;}bool NiProperty_IsEqual(const Object*);bool NiFogProperty_IsEqual(const Object*);};
+bool Object::NiFogProperty_IsEqual(const Object* pkObject){if(NiProperty_IsEqual(pkObject) && pkObject->Enabled()==Enabled() && m_fDepth==pkObject->m_fDepth && pkObject->Function()==Function() && m_kNearColor==pkObject->m_kNearColor && m_kFarColor==pkObject->m_kFarColor)return true;return false;}

@@ -95,7 +95,7 @@ struct AlchemyItem {
     char pad188[0x8];                 // 0x188
     VftHolder description;            // 0x190
     char pad198[0x30];                // 0x198
-    BGSLocalizedString strAddictionNameStringData; // 0x1c8
+    BGSLocalizedString data_strAddictionName; // 0x1c8
     TESIcon messageIcon;        // 0x1d0
 };
 
@@ -118,7 +118,7 @@ void AlchemyItem_dtor(AlchemyItem* self)
     MagicItem_RemoveAllEffects(self);
     TESForm_ClearData(self);
     TESTexture_dtor(&self->messageIcon);
-    BSFixedStringCS_dtor(&self->strAddictionNameStringData);
+    BSFixedStringCS_dtor(&self->data_strAddictionName);
 
     self->description.vftable = (void*)BaseFormComponent_vftable;
     BGSCraftingUseSound_dtor(&self->craftingUseSound);
@@ -184,16 +184,16 @@ public:
     virtual void Unknown0();
 
     // Whether the form has already been through its post-load step.
-    bool IsInitialized() const { return (formFlags >> 3) & 1; }
+    bool IsInitialized() const { return (iFormFlags >> 3) & 1; }
 
     TESFile* GetFile(int index);
     static void AddCompileIndex(uint32_t& formID, TESFile* file);
 
-    TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
 class SpellItem : public TESForm {
@@ -256,9 +256,9 @@ public:
     uint64_t unk198;
     uint64_t unk1A0;
     uint64_t unk1A8;
-    SpellItem* addiction;
+    SpellItem* data_pAddictionItem;
     uint64_t unk1B8;
-    BGSSoundDescriptorForm* consumptionSound;
+    BGSSoundDescriptorForm* data_pConsumptionSound;
 };
 
 void MagicItem_InitItemImpl(AlchemyItem* item);
@@ -277,21 +277,21 @@ void AlchemyItem::InitItemImpl()
 
     uint32_t uitempID;
 
-    SpellItem* spell = addiction;
+    SpellItem* spell = data_pAddictionItem;
     uitempID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(spell));
     if (uitempID) {
         AddCompileIndex(uitempID, GetFile(-1));
         spell = dynamic_cast<SpellItem*>(TESForm_GetFormByNumericID(uitempID));
     }
-    addiction = spell;
+    data_pAddictionItem = spell;
 
-    BGSSoundDescriptorForm* sound = consumptionSound;
+    BGSSoundDescriptorForm* sound = data_pConsumptionSound;
     uitempID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sound));
     if (uitempID) {
         AddCompileIndex(uitempID, GetFile(-1));
         sound = BGSAudio_GetSoundDescriptor_uint(uitempID);
     }
-    consumptionSound = sound;
+    data_pConsumptionSound = sound;
 }
 }   // namespace ns_AlchemyItem_InitItemImpl
 
@@ -450,7 +450,7 @@ public:
   static void LoadDescriptionData(TESDescription *, TESFile *);
 };
 class BGSLocalizedString {
-  void *text;
+  void *StringData;
 
 public:
   void LoadChunk(TESFile &);
@@ -467,7 +467,7 @@ class AlchemyItem : public MagicItem,
                     public BGSCraftingUseSound,
                     public TESDescription {
   struct Data {
-    unsigned value, flags;
+    unsigned iCostOverride, iFlags;
     class SpellItem *pAddictionItem;
     float fAddictionChance;
     BGSSoundDescriptorForm *pConsumptionSound;
@@ -858,12 +858,12 @@ class ConcreteFormFactory {
 public:
     ConcreteFormFactory(const char* name);
     virtual ~ConcreteFormFactory();
-    const char* name;
+    const char* pName;
 };
 
 // src: RTTI for ConcreteFormFactory<AlchemyItem, 48>; registers the named form factory.
 template <>
-ConcreteFormFactory<AlchemyItem, 48>::ConcreteFormFactory(const char* name) : name(name)
+ConcreteFormFactory<AlchemyItem, 48>::ConcreteFormFactory(const char* name) : pName(name)
 {
     IFormFactory_RegisterFormFactory(48, this);
 }
@@ -936,7 +936,7 @@ class ConcreteFormFactory {
 public:
     ConcreteFormFactory(const char* name);
     virtual ~ConcreteFormFactory();
-    const char* name;
+    const char* pName;
 };
 
 // src: RTTI for ConcreteFormFactory<AlchemyItem, 48>; unregisters the form factory.
@@ -994,26 +994,26 @@ InternedStringStorage* BGSLocalizedString_operator_assign(InternedStringStorage*
 // @f4 0x14006a930  shared/magic/AlchemyItem.h:239
 namespace ns_AlchemyItem_Data_operator_assign {
 struct InternedStringStorage {
-    const char* text;
+    const char* StringData;
 };
-struct FormRecord {
-    uint32_t type;
-    uint32_t flags;
-    void* primaryObject;
-    uint32_t count;
-    void* secondaryObject;
-    InternedStringStorage name;
+struct AlchemyItem_Data {
+    uint32_t iCostOverride;
+    uint32_t iFlags;
+    void* pAddictionItem;
+    uint32_t fAddictionChance;
+    void* pConsumptionSound;
+    InternedStringStorage strAddictionName;
 };
 extern void BSFixedStringCS_operator_assign(InternedStringStorage* target, const InternedStringStorage* source);
 
-FormRecord* AlchemyItem_Data_operator_assign(FormRecord* target, const FormRecord* aCopy)
+AlchemyItem_Data* AlchemyItem_Data_operator_assign(AlchemyItem_Data* target, const AlchemyItem_Data* aCopy)
 {
-    target->type = aCopy->type;
-    target->flags = aCopy->flags;
-    target->primaryObject = aCopy->primaryObject;
-    target->count = aCopy->count;
-    target->secondaryObject = aCopy->secondaryObject;
-    BSFixedStringCS_operator_assign(&target->name, &aCopy->name);
+    target->iCostOverride = aCopy->iCostOverride;
+    target->iFlags = aCopy->iFlags;
+    target->pAddictionItem = aCopy->pAddictionItem;
+    target->fAddictionChance = aCopy->fAddictionChance;
+    target->pConsumptionSound = aCopy->pConsumptionSound;
+    BSFixedStringCS_operator_assign(&target->strAddictionName, &aCopy->strAddictionName);
     return target;
 }
 }   // namespace ns_AlchemyItem_Data_operator_assign
@@ -1352,12 +1352,12 @@ public:
     bool GetDangerous() const;
 
     unsigned char unknown000[0x10];
-    uint32_t formFlags;                  // src: CommonLibF4 TESForms.h
+    uint32_t iFormFlags;                  // src: CommonLibF4 TESForms.h
 };
 
 bool TESForm::GetDangerous() const
 {
-    return ((formFlags >> 17) & 1) ? true : false;
+    return ((iFormFlags >> 17) & 1) ? true : false;
 }
 }   // namespace ns_TESForm_GetDangerous
 
@@ -1555,13 +1555,13 @@ namespace ns_ConcreteFormFactory_AlchemyItem_48_GetFormName {
 struct Object
 {
     uint8_t unk00[0x8];
-    uint64_t value; // 0x08
+    uint64_t pName; // 0x08
 };
 
 // Returns the 64-bit field at offset 0x8.
 uint64_t ConcreteFormFactory_AlchemyItem_48_GetFormName(const Object* object)
 {
-    return object->value;
+    return object->pName;
 }
 }   // namespace ns_ConcreteFormFactory_AlchemyItem_48_GetFormName
 
@@ -1586,12 +1586,12 @@ public:
     bool GetKnown() const;
 
     unsigned char unknown000[0x10];
-    uint32_t formFlags;                  // src: CommonLibF4 TESForms.h
+    uint32_t iFormFlags;                  // src: CommonLibF4 TESForms.h
 };
 
 bool TESForm::GetKnown() const
 {
-    return ((formFlags >> 6) & 1) ? true : false;
+    return ((iFormFlags >> 6) & 1) ? true : false;
 }
 }   // namespace ns_TESForm_GetKnown
 
@@ -1623,12 +1623,12 @@ public:
     bool GetMustUpdate() const;
 
     unsigned char unknown000[0x10];
-    uint32_t formFlags;                  // src: CommonLibF4 TESForms.h
+    uint32_t iFormFlags;                  // src: CommonLibF4 TESForms.h
 };
 
 bool TESForm::GetMustUpdate() const
 {
-    return ((formFlags >> 8) & 1) ? true : false;
+    return ((iFormFlags >> 8) & 1) ? true : false;
 }
 }   // namespace ns_TESForm_GetMustUpdate
 
@@ -1649,13 +1649,13 @@ namespace ns_ConcreteObjectFormFactory_AlchemyItem_48_17_2_GetObjectName {
 struct Object
 {
     uint8_t unk00[0x8];
-    uint64_t value; // 0x08
+    uint64_t pName; // 0x08
 };
 
 // Returns the 64-bit field at offset 0x8.
 uint64_t ConcreteObjectFormFactory_AlchemyItem_48_17_2_GetObjectName(const Object* object)
 {
-    return object->value;
+    return object->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_AlchemyItem_48_17_2_GetObjectName
 
@@ -1668,11 +1668,11 @@ struct TESBoundObject {
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint8_t unk30;
+    unsigned char ObjectTemplate[0x20];
 };
 
 void* TESBoundObject_GetObjectTemplate(TESBoundObject* self) {
-    return &self->unk30;
+    return self->ObjectTemplate;
 }
 }   // namespace ns_TESBoundObject_GetObjectTemplate
 
@@ -1720,12 +1720,12 @@ public:
     bool GetObstacle() const;
 
     unsigned char unknown000[0x10];
-    uint32_t formFlags;                  // src: CommonLibF4 TESForms.h
+    uint32_t iFormFlags;                  // src: CommonLibF4 TESForms.h
 };
 
 bool TESForm::GetObstacle() const
 {
-    return ((formFlags >> 25) & 1) ? true : false;
+    return ((iFormFlags >> 25) & 1) ? true : false;
 }
 }   // namespace ns_TESForm_GetObstacle
 
@@ -1743,12 +1743,12 @@ public:
     bool GetOnLocalMap() const;
 
     unsigned char unknown000[0x10];
-    uint32_t formFlags;                  // src: CommonLibF4 TESForms.h
+    uint32_t iFormFlags;                  // src: CommonLibF4 TESForms.h
 };
 
 bool TESForm::GetOnLocalMap() const
 {
-    return ((formFlags >> 9) & 1) ? false : true;
+    return ((iFormFlags >> 9) & 1) ? false : true;
 }
 }   // namespace ns_TESForm_GetOnLocalMap
 
@@ -1767,12 +1767,12 @@ public:
     bool GetPlayable(const TBO_InstanceData* data) const;
 
     unsigned char unknown000[0x10];
-    uint32_t formFlags;                  // src: CommonLibF4 TESForms.h
+    uint32_t iFormFlags;                  // src: CommonLibF4 TESForms.h
 };
 
 bool TESForm::GetPlayable(const TBO_InstanceData* data) const
 {
-    return ((formFlags >> 2) & 1) ? false : true;
+    return ((iFormFlags >> 2) & 1) ? false : true;
 }
 }   // namespace ns_TESForm_GetPlayable
 
@@ -1790,11 +1790,11 @@ struct TESBoundObject {
     uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
-    uint8_t unk50;
+    unsigned char PreviewTransform[0x10];
 };
 
 void* TESBoundObject_GetPreviewTransform(TESBoundObject* self) {
-    return &self->unk50;
+    return self->PreviewTransform;
 }
 }   // namespace ns_TESBoundObject_GetPreviewTransform
 
@@ -1866,11 +1866,11 @@ int TESObject_IncRef()
 
 // @f4 0x14006af00  shared/magic/AlchemyItem.h:205
 struct HandleSlot {
-    int32_t index;
-    uint32_t count;
-    void* data;
-    uint32_t flags;
-    void* next;
+    int32_t iCostOverride;
+    uint32_t iFlags;
+    void* pAddictionItem;
+    uint32_t fAddictionChance;
+    void* pConsumptionSound;
 
     void Reset();
 };
@@ -1878,11 +1878,11 @@ struct HandleSlot {
 // src: reasoned name (returns the slot to its empty state)
 void HandleSlot::Reset()
 {
-    index = -1;
-    count = 0;
-    data = 0;
-    flags = 0;
-    next = 0;
+    iCostOverride = -1;
+    iFlags = 0;
+    pAddictionItem = 0;
+    fAddictionChance = 0;
+    pConsumptionSound = 0;
 }
 
 // @f4 0x14006af20  shared/magic/MagicItem.h:87
@@ -1940,14 +1940,14 @@ bool TESBoundObject_IsBoundObject()
 // @f4 0x14006af70  shared/magic/MagicItem.h:127
 struct S {
     char unk00[4];
-    uint32_t flags;
+    uint32_t iFlags;
 };
 
 bool MagicItem_Data_IsFlagSet(S* self, uint32_t aiFlag)
 {
     if (aiFlag >= 32)
         goto fail;
-    if ((self->flags & (1u << aiFlag)) == 0)
+    if ((self->iFlags & (1u << aiFlag)) == 0)
         goto fail;
     return true;
 fail:

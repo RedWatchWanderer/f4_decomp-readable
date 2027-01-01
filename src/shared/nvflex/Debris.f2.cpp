@@ -11,7 +11,7 @@ namespace NVFlex
 struct DebrisTemplate
 {
     uint8_t pad0[0x14];
-    float mWeight;
+    float frequency;
 };
 
 struct DebrisList
@@ -49,7 +49,7 @@ DebrisTemplate* GetDebris(const char* nifName, const BSFixedString& matName, con
     uint32_t i = 0;
     for (; i < count; ++i)
     {
-        r -= arr->mData[i]->mWeight;
+        r -= arr->mData[i]->frequency;
         if (r < 0.0f)
             break;
     }

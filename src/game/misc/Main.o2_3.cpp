@@ -251,15 +251,15 @@ struct BSSystemUtility {
     int MainThreadID;
 };
 
-struct Hook8_FUN {
+struct BSSaveDataSystemUtility {
     void* unk00;
-    void* unk08;
+    void* pSaveDataEventCallback;
 };
 
-struct Hook10_FUN {
+struct BSMsgDialogSystemUtility {
     void* unk00;
     void* unk08;
-    void* unk10;
+    void* pIdleCallback;
 };
 
 void Main_PickIniFile(char* path);
@@ -325,9 +325,9 @@ void BSFadeNode_AddMovingSoundCallback();
 void RegisterBethesdaSceneObjectFactories();
 void BSSearchPath_GetBSSearchPath();
 void SystemUtilityEventNotificationCallback();
-Hook8_FUN* BSSaveDataSystemUtility_QInstance();
+BSSaveDataSystemUtility* BSSaveDataSystemUtility_QInstance();
 void SystemUtilitySaveDataEventCallback();
-Hook10_FUN* BSMsgDialogSystemUtility_QInstance();
+BSMsgDialogSystemUtility* BSMsgDialogSystemUtility_QInstance();
 void BSSystemFileStreamer_Enable(bool a);
 void FileFinder_ctor(void* p, void* a, int b, int c);
 void FileFinder_AddPath(void* p, const char* s);
@@ -543,9 +543,9 @@ bool Main_StartUp()
     NiSearchPath_spSearchPathCreateCallback = BSSearchPath_GetBSSearchPath;
     BSSystemUtility_QInstance()->pEventNotificationCallback = SystemUtilityEventNotificationCallback;
     BSSystemUtility_QInstance();
-    BSSaveDataSystemUtility_QInstance()->unk08 = SystemUtilitySaveDataEventCallback;
+    BSSaveDataSystemUtility_QInstance()->pSaveDataEventCallback = SystemUtilitySaveDataEventCallback;
     BSSystemUtility_QInstance();
-    BSMsgDialogSystemUtility_QInstance()->unk10 = &SystemUtilityDialogIdleCallback;
+    BSMsgDialogSystemUtility_QInstance()->pIdleCallback = &SystemUtilityDialogIdleCallback;
 
     saved = etMemContextS;
     etMemContextS = 9;
@@ -718,10 +718,10 @@ class Main
 {
 public:
     char unk00[0x24];
-    bool bQuit;
-    bool bGameReset;
+    bool bQuitGame;
+    bool bResetGame;
     char unk26[0x30 - 0x26];
-    HWND hwnd;
+    HWND hWnd;
     void Run_WindowsMessageLoop();
     void OnIdle();
     void PerformGameReset();
@@ -741,7 +741,7 @@ void Main::Run()
     {
         BSSystemMonitor::StartTimer(BSSystemMonitor::TIMER_FRAME_DURATION);
         appMain->Run_WindowsMessageLoop();
-        HWND hActive = appMain->hwnd;
+        HWND hActive = appMain->hWnd;
         if (GetActiveWindow() != hActive
             && !(tes_2 && (tes_2->bFlagA || tes_2->bFlagB))
             && !spcameraPath && !bAlwaysActive_uValue_str)
@@ -764,9 +764,9 @@ void Main::Run()
             }
             appMain->OnIdle();
         }
-        if (appMain->bQuit)
+        if (appMain->bQuitGame)
             break;
-        if (appMain->bGameReset && Main_bGameDataLoaded)
+        if (appMain->bResetGame && Main_bGameDataLoaded)
             appMain->PerformGameReset();
         BSSystemMonitor::StopTimer(BSSystemMonitor::TIMER_FRAME_DURATION);
     } while (true);
@@ -1101,7 +1101,7 @@ struct Player
 {
     void**  vtbl;
     uint8_t unk08[0xb0];
-    TESObjectCELL*   parentCell;          // +0xb8
+    TESObjectCELL*   pParentCell;          // +0xb8
     uint8_t unkC0[0x10];
     float   position[3];         // +0xd0
 };
@@ -1113,19 +1113,19 @@ struct RenderCamera
     uint8_t  unk00[0x184];
     uint32_t viewport[4];        // +0x184
 };
-struct WorldRoot
+struct BSSceneGraph
 {
     void**        vtbl;
     uint8_t       unk08[0x138];
-    RenderCamera* camera;        // +0x140
+    RenderCamera* spCamera;        // +0x140
 };
-extern WorldRoot* Main_spWorldRoot;
+extern BSSceneGraph* Main_spWorldRoot;
 
 struct IOManager
 {
 
     uint8_t unk00[0x1430];
-    volatile long queuedTaskCount;             // +0x1430
+    volatile long uiQueuedCount;             // +0x1430
 };
 extern IOManager* pIOManager_2;
 
@@ -1265,7 +1265,7 @@ void TES_UpdateCurrentGridCell(TES* tes, float* pos, bool a, int b);
 void BSThreadStagesManager_SetThreadStage(int a);
 void BGSDecalManager_UpdateDecals(void* a);
 float PlayerCamera_GetAdjustedWorldFOV(void* a);
-void BSShaderUtil_SetCameraFOV_BSSceneGraph(WorldRoot* root, float a, int b, int c, bool d);
+void BSShaderUtil_SetCameraFOV_BSSceneGraph(BSSceneGraph* root, float a, int b, int c, bool d);
 void BSShaderManager_SetFOV(float a);
 bool JobListManager_CheckState(int a);
 bool Workshop_QEnabled();
@@ -1348,7 +1348,7 @@ void Main::OnIdle()
             }
             else
             {
-                TESObjectCELL* cell = pPlayer_2->parentCell;
+                TESObjectCELL* cell = pPlayer_2->pParentCell;
                 if (cell && cell != plastchecked && !(cell->cellFlags & 1))
                 {
                     if (!TESObjectCELL_HasLoadedCombinedObjects(cell) || (!BSPreCulledObjects_QTempDisabled() && !BSPrecomputedVisibility_MultiCellVisibilityData_IsCellVisibilityActive(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, cell->iFormID)))
@@ -1376,7 +1376,7 @@ void Main::OnIdle()
              && !(ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, ui->GetMenuOpen(InterfaceStrings_QMainMenu()))
              && !(ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, ui->GetMenuOpen(InterfaceStrings_QLoadingMenu()))))
         {
-            long queuedTasks = pIOManager_2->queuedTaskCount;
+            long queuedTasks = pIOManager_2->uiQueuedCount;
             if (queuedTasks == 0)
             {
                 if (bInMenuMode)
@@ -1397,7 +1397,7 @@ void Main::OnIdle()
 
     if (!bInMenuMode && !bFreezeTime)
     {
-        ((void (*)(WorldRoot*, float))Main_spWorldRoot->vtbl[69])(Main_spWorldRoot, appTimer_fDelta);
+        ((void (*)(BSSceneGraph*, float))Main_spWorldRoot->vtbl[69])(Main_spWorldRoot, appTimer_fDelta);
         Calendar_Update(BSTSingletonSDMBase_pinstanceS_Calendar, appTimer_fDelta);
         BGSImpactManager_CleanCollisionSoundHistory(BSTSingletonSDMBase_pinstanceS_BGSImpactManager, appTimer_uiLastTime);
     }
@@ -1468,7 +1468,7 @@ void Main::OnIdle()
         BGSDecalManager_UpdateDecals(BSTSingletonSDMBase_pinstanceS_BGSDecalManager);
     BSThreadStagesManager_SetThreadStage(2);
 
-    RenderCamera* camera = Main_spWorldRoot->camera;
+    RenderCamera* camera = Main_spWorldRoot->spCamera;
     camera->viewport[0] = BSShaderManager_kFramebufferViewport;
     camera->viewport[1] = BSShaderManager_kFramebufferViewport_m_right;
     camera->viewport[2] = BSShaderManager_kFramebufferViewport_m_top;
@@ -2759,15 +2759,15 @@ struct UnknownRecord
     int unk04;
     int unk08;
     int unk0c;
-    int unk10;
+    int sortedVisibleHighActorsA_iAllocSize;
     int unk14;
-    int unk18;
+    int sortedVisibleHighActorsA_iSize;
     int unk1c;
-    int unk20;
+    int uiLocalMapRenderDelay;
 };
 void Main_RequestDeferredLocalMapRender(UnknownRecord* record, int auiNbFrameDelay)
 {
-    record->unk20 = auiNbFrameDelay;
+    record->uiLocalMapRenderDelay = auiNbFrameDelay;
 }
 
 // @f4 0x140d3cbd0  game/misc/Main.cpp:9173
@@ -2981,16 +2981,16 @@ public:
 
 struct GridCell
 {
-    TESObjectCELL* cell;
+    TESObjectCELL* pCell;
 };
 
 
 struct TES
 {
     uint8_t pad00[0x18];
-    GridCellArray* gridCells;
+    GridCellArray* pGridCellA;
     uint8_t pad20[0x38];
-    TESObjectCELL* cell;
+    TESObjectCELL* pInteriorCell;
 };
 
 struct BGSDefaultObjectManager
@@ -3005,8 +3005,8 @@ struct PLAYER_TARGET_LOC
     void* pWorld;
     TESObjectCELL* pInterior;
     DoorTeleportData* pTransitionTel;
-    NiPoint3 pos18;
-    NiPoint3 pos24;
+    NiPoint3 Location;
+    NiPoint3 Angle;
     uint64_t pWalkThroughDoor;
     uint64_t pfnArrivalFunc;
     uint64_t iArrivalFuncData;
@@ -3070,11 +3070,11 @@ void Main_InitPlayerStart(TESObjectCELL* apStartCell)
     if (!startloc)
     {
         TES* tes = tes_2;
-        startloc = tes->cell;
+        startloc = tes->pInteriorCell;
         if (!startloc)
         {
             uint32_t index = uGridsToLoad_uValue_str >> 1;
-            startloc = GridCellArray_Get(tes->gridCells, index, index)->cell;
+            startloc = GridCellArray_Get(tes->pGridCellA, index, index)->pCell;
             if (!startloc)
                 goto interior;
         }
@@ -3098,12 +3098,12 @@ void Main_InitPlayerStart(TESObjectCELL* apStartCell)
         loc.iArrivalFuncData = 0;
         loc.hFurnitureRef_iBits = BSUntypedPointerHandle_21_5_hNull;
         loc.hFastTravelMarker_iBits = BSUntypedPointerHandle_21_5_hNull;
-        loc.pos24.x = rot.x;
-        loc.pos24.y = rot.y;
-        loc.pos24.z = rot.z;
-        loc.pos18.x = pos.x;
-        loc.pos18.y = pos.y;
-        loc.pos18.z = pos.z;
+        loc.Angle.x = rot.x;
+        loc.Angle.y = rot.y;
+        loc.Angle.z = rot.z;
+        loc.Location.x = pos.x;
+        loc.Location.y = pos.y;
+        loc.Location.z = pos.z;
 
         unsigned char flags = startloc->cCellState;
         if (flags & 1)
@@ -3259,12 +3259,12 @@ struct MessagePump {
     void InitTESThread_WaitFinished();
 
     uint8_t unk00[0x48];
-    volatile bool running;
+    volatile bool bThreadIsActive;
 };
 
 // Pumps window messages while the pump is running.
 void MessagePump::InitTESThread_WaitFinished() {
-    while (running) {
+    while (bThreadIsActive) {
         Sleep(0);
         MSG message;
         memset(&message, 0, sizeof(message));

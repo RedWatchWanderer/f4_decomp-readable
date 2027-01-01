@@ -28,8 +28,8 @@ extern "C" Scaleform_Ptr_Scaleform_Render_DrawableImage_ctor_Render_DrawableImag
 // @f4 0x1423f4790  Scaleform/render/Render_DrawableImage_Queue.h:88
 namespace ns_Scaleform_Render_DICommandContext_ctor {
 struct DICommandContext {
-    void* unk00;
-    void* unk08;
+    void* pR2D;
+    void* pHAL;
 };
 
 extern "C" DICommandContext* Scaleform_Render_DICommandContext_ctor(DICommandContext* self, void* rtQueue)
@@ -40,8 +40,8 @@ extern "C" DICommandContext* Scaleform_Render_DICommandContext_ctor(DICommandCon
         typedef void (*Fn)(void*, void*);
         Fn fn = reinterpret_cast<Fn>(vtable[2]);
         fn(rtQueue, i);
-        self->unk00 = reinterpret_cast<void*>(i[2]);
-        self->unk08 = reinterpret_cast<void*>(i[1]);
+        self->pR2D = reinterpret_cast<void*>(i[2]);
+        self->pHAL = reinterpret_cast<void*>(i[1]);
     }
     return self;
 }
@@ -254,7 +254,7 @@ private:
     {
     public:
         ExecuteCommand(DICommandQueue* queue) throw()
-            : ThreadCommand(Scaleform_Render_DICommandQueue_ExecuteCommand_vftable), pQueue(queue), CompletionEvent(false, false)
+            : ThreadCommand(Scaleform_Render_DICommandQueue_ExecuteCommand_vftable), pQueue(queue), ExecuteDone(false, false)
         {
         }
 
@@ -265,7 +265,7 @@ private:
 
     private:
         DICommandQueue* pQueue;
-        Event CompletionEvent;
+        Event ExecuteDone;
     };
 
     Mutex CommandSetMutex;
@@ -313,17 +313,17 @@ struct Event {
 
 struct ExecuteCommand {
     void* vtable;
-    volatile uint32_t refCount;
+    volatile uint32_t RefCount;
     uint32_t unk0c;
-    void* arg;
+    void* pQueue;
     Event sub;
 };
 
 ExecuteCommand* Scaleform_Render_DICommandQueue_ExecuteCommand_ctor(ExecuteCommand* self, void* queue)
 {
-    self->arg = queue;
+    self->pQueue = queue;
     self->vtable = &Scaleform_RefCountImplCore_vftable;
-    self->refCount = 1;
+    self->RefCount = 1;
     self->vtable = &Scaleform_Render_DICommandQueue_ExecuteCommand_vftable;
     Scaleform_Event_ctor(&self->sub, 0, 0);
     return self;
@@ -343,7 +343,7 @@ struct Event {
 struct ExecuteCommand {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+    uint64_t pQueue;  // 10
     Event part;  // 18
 
     void Scaleform_RefCountImplCore_dtor();
@@ -467,22 +467,22 @@ ExecuteCommand* Scaleform_Render_DICommandQueue_ExecuteCommand_scalar_deleting_d
 
 // @f4 0x1423f4c40  Scaleform/render/Render_DrawableImage_Queue.cpp:528
 struct Scaleform_Render_ExecuteCommandsRTSceneManagement_CloseScene_Struct {
-    void* unk00;
-    uint8_t unk08;
-    uint8_t unk09;
-    uint8_t unk0a;
+    void* hal;
+    uint8_t SceneHandled;
+    uint8_t WasInFrame;
+    uint8_t WasInScene;
 };
 
 extern "C" void Scaleform_Render_ExecuteCommandsRTSceneManagement_CloseScene(Scaleform_Render_ExecuteCommandsRTSceneManagement_CloseScene_Struct* self)
 {
-    if (self->unk08 != 0) {
-        if (self->unk09 == 0) {
-            void* obj = self->unk00;
+    if (self->SceneHandled != 0) {
+        if (self->WasInFrame == 0) {
+            void* obj = self->hal;
             void** vtable = *reinterpret_cast<void***>(obj);
             reinterpret_cast<void(*)(void*)>(vtable[6])(obj);
         }
-        if (self->unk0a != 0) {
-            void* obj = self->unk00;
+        if (self->WasInScene != 0) {
+            void* obj = self->hal;
             void** vtable = *reinterpret_cast<void***>(obj);
             reinterpret_cast<void(*)(void*)>(vtable[9])(obj);
         }
@@ -720,19 +720,19 @@ extern "C" void Scaleform_Event_ResetEvent(void* self);
 
 struct DICommandQueue {
     uint8_t unk00[0x68];
-    void* ptr68;
+    void* pRTCommandQueue;
     uint8_t unk70[0x28];
-    void* ptr98;
+    void* ExecuteCmd;
 };
 
 extern "C" void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(DICommandQueue* self)
 {
     Scaleform_RefCountImpl_AddRef(self);
-    Scaleform_RefCountImpl_AddRef(self->ptr98);
-    void* obj = self->ptr68;
-    void* arg = self->ptr98;
+    Scaleform_RefCountImpl_AddRef(self->ExecuteCmd);
+    void* obj = self->pRTCommandQueue;
+    void* arg = self->ExecuteCmd;
     reinterpret_cast<Scaleform::Render::ThreadCommandQueue*>(obj)->PushThreadCommand(reinterpret_cast<Scaleform::Render::ThreadCommand*>(arg));
-    void* p = self->ptr98;
+    void* p = self->ExecuteCmd;
     Scaleform_Event_Wait(reinterpret_cast<uint8_t*>(p) + 0x18, -1);
     Scaleform_Event_ResetEvent(reinterpret_cast<uint8_t*>(p) + 0x18);
 }
@@ -1816,18 +1816,18 @@ struct DIQueuePage {
     DIQueuePage* pPrev;
     DIQueuePage* pNext;
     uint8_t Buffer[BufferSize];
-    uint32_t DataSize;
+    uint32_t Offset;
 
     uint32_t GetFreeSize() const {
-        return BufferSize - DataSize;
+        return BufferSize - Offset;
     }
 
     void* Alloc(unsigned int size) {
         if (size > GetFreeSize()) {
             return nullptr;
         }
-        void* p = Buffer + DataSize;
-        DataSize += size;
+        void* p = Buffer + Offset;
+        Offset += size;
         return p;
     }
 };
@@ -1901,7 +1901,7 @@ struct DICommandQueue
     uint8_t padd1[0x7];
     Object3* md8;
     uint8_t pade0[0x4];
-    int me4;
+    int FreePageCount;
     void* allocPage();
 };
 
@@ -1984,7 +1984,7 @@ void* DICommandQueue::allocPage()
         value2->m8->m0 = value2->m0;
         (*(__int64*)&value2->m0) = -1;
         (*(__int64*)&value2->m8) = -1;
-        --me4;
+        --FreePageCount;
         value7 = (Object9*)value2;
     }
     else
@@ -2029,15 +2029,15 @@ struct Source {
 
 struct Owner {
     uint8_t unk00[0x10];
-    uint8_t buffer[0x1f0];
-    uint32_t bufferSize;
+    uint8_t Buffer[0x1f0];
+    uint32_t Offset;
 };
 
 Source* Scaleform_Render_DIQueuePage_destroyAndGetNext(Owner* owner, Source* source)
 {
     uint32_t size = source->GetSize();
     uint8_t* end = (uint8_t*)source + size;
-    uint8_t* limit = owner->buffer + owner->bufferSize;
+    uint8_t* limit = owner->Buffer + owner->Offset;
     uint8_t* result = end >= limit ? 0 : end;
     source->~Source();
     return (Source*)result;
@@ -2094,14 +2094,14 @@ struct RecordBuffer
 
 	uint64_t unk000;         // 000
 	uint64_t unk008;         // 008
-	char     data[0x1F0];    // 010
-	uint32_t used;           // 200
+	char     Buffer[0x1F0];    // 010
+	uint32_t Offset;           // 200
 };
 
 BufferRecord* RecordBuffer::Scaleform_Render_DIQueuePage_getNext(BufferRecord* a_record) const
 {
 	char* next = reinterpret_cast<char*>(a_record) + a_record->GetSize();
-	return next >= data + used ? 0 : reinterpret_cast<BufferRecord*>(next);
+	return next >= Buffer + Offset ? 0 : reinterpret_cast<BufferRecord*>(next);
 }
 
 // @f4 0x1423f6360  Scaleform/render/Render_DrawableImage_Queue.cpp:236

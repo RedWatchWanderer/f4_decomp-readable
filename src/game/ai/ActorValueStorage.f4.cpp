@@ -124,7 +124,7 @@ public:
     virtual ~ActorValueInfo();
 
     char cData08[0xc];
-    unsigned int uiFormID;   // 0x14
+    unsigned int iFormID;   // 0x14
 };
 
 // One stored actor value: the form id of its ActorValueInfo and the value.
@@ -140,19 +140,19 @@ class ActorValueStorage
 public:
     void RemoveBaseActorValue(const ActorValueInfo& arInfo);
 
-    BSTArray<ActorValueStorageEntry> BaseValues;       // 0x00
-    BSTArray<ActorValueStorageEntry> ModifiedValues;   // 0x18
-    BSReadWriteLock Lock;                              // 0x30
+    BSTArray<ActorValueStorageEntry> BaseValuesA;       // 0x00
+    BSTArray<ActorValueStorageEntry> ModifiersA;   // 0x18
+    BSReadWriteLock AVLock;                              // 0x30
 };
 
 // Removes the base value of the actor value.
 // src: PC_PDB_2019 0x140e25d20
 void ActorValueStorage::RemoveBaseActorValue(const ActorValueInfo& arInfo)
 {
-    BSAutoWriteLock kLock(&Lock);
-    BaseValues.ConditionalRemove([&](const ActorValueStorageEntry& arEntry, bool& rbRemove) -> BSContainer::ForEachResult
+    BSAutoWriteLock kLock(&AVLock);
+    BaseValuesA.ConditionalRemove([&](const ActorValueStorageEntry& arEntry, bool& rbRemove) -> BSContainer::ForEachResult
     {
-        rbRemove = arEntry.uiFormID == arInfo.uiFormID;
+        rbRemove = arEntry.uiFormID == arInfo.iFormID;
         return BSContainer::Continue;
     }, false);
 }
@@ -187,16 +187,16 @@ struct AutoMemContext {
     uint32_t prev;
 };
 
-struct Target : public BSTArrayHeapAllocator, public BSTArrayBase {
+struct ActorValueStorage : public BSTArrayHeapAllocator, public BSTArrayBase {
     uint8_t unk14[0x1c];
-    BSReadWriteLock lock;
+    BSReadWriteLock AVLock;
 
     void Fn();
 };
 
-void Target::Fn() {
+void ActorValueStorage::Fn() {
     AutoMemContext ctx(0x65);
-    AutoWriteLock guard(&lock);
+    AutoWriteLock guard(&AVLock);
     if (data) {
         Deallocate();
         size = 0;
@@ -223,7 +223,7 @@ public:
 class ActorValueInfo {
 public:
     char cPad[0x14];
-    uint32_t uiFormID;
+    uint32_t iFormID;
 };
 
 struct Modifiers {
@@ -234,8 +234,8 @@ struct Modifiers {
 
 template <class K, class V>
 struct BSTTuple {
-    BSTTuple(const K& k) : first(k) {}
-    K first;
+    BSTTuple(const K& k) : First(k) {}
+    K First;
     V second;
 };
 
@@ -271,14 +271,14 @@ Modifiers* ActorValueStorage::AddModifiers(const ActorValueInfo& arInfo)
     BSAutoWriteLock kLock(&AVLock);
     Modifiers* pResult = 0;
     for (BSTTuple<unsigned int, Modifiers>* p = ModifiersA.begin(), *e = ModifiersA.end(); p != e; ++p) {
-        if (p->first == arInfo.uiFormID) {
+        if (p->First == arInfo.iFormID) {
             pResult = &p->second;
             break;
         }
     }
     if (!pResult) {
         MemoryContextScope kScope(0x65);
-        BSTTuple<unsigned int, Modifiers> kitem(arInfo.uiFormID);
+        BSTTuple<unsigned int, Modifiers> kitem(arInfo.iFormID);
         BSTArray<BSTTuple<unsigned int, Modifiers>, BSTArrayHeapAllocator>& kArray = ModifiersA;
         uint32_t uiIndex = kArray.Add(kitem);
         pResult = &ModifiersA[uiIndex].second;
@@ -454,18 +454,18 @@ public:
 
 extern "C" void ActorValueStorage_ClearBaseValues(void* self);
 
-struct Target {
+struct ActorValueStorage {
     uint8_t unk00[0x18];
-    Arr arr;
-    BSReadWriteLock lock;
+    Arr ModifiersA;
+    BSReadWriteLock AVLock;
 
     void Fn();
 };
 
-void Target::Fn() {
+void ActorValueStorage::Fn() {
     AutoMemContext ctx(0x65);
-    AutoWriteLock guard(&lock);
-    arr.clear();
+    AutoWriteLock guard(&AVLock);
+    ModifiersA.clear();
     ActorValueStorage_ClearBaseValues(this);
 }
 }   // namespace ns_ActorValueStorage_ClearData

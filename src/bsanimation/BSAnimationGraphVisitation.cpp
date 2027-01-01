@@ -44,7 +44,7 @@ struct BehaviorGraph
 struct BShkbVisitor
 {
     const void* const* dispatch;
-    BehaviorGraph* graph;
+    BehaviorGraph* pCharacter;
 };
 
 extern const void* const BSAnimGraphVisit_BShkbVisitor_vftable[];
@@ -52,7 +52,7 @@ extern const void* const BSAnimGraphVisit_BShkbVisitor_vftable[];
 void BSAnimGraphVisit_BShkbVisitor_dtor(BShkbVisitor* visitor)
 {
     visitor->dispatch = BSAnimGraphVisit_BShkbVisitor_vftable;
-    BehaviorGraph* graph = visitor->graph;
+    BehaviorGraph* graph = visitor->pCharacter;
     if (graph)
         graph->Release();
 }
@@ -61,13 +61,13 @@ void BSAnimGraphVisit_BShkbVisitor_dtor(BShkbVisitor* visitor)
 // The part's value at +0x80.  src: reasoned name
 struct Part {
     char unknown000[0x80];
-    void* value;
+    void* m_behaviorGraph;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
 struct Owner {
     char unknown000[0x8];
-    Part* part;
+    Part* pCharacter;
 
     void* BSAnimGraphVisit_BShkbVisitor_GetRootBehaviorGraph() const;
 };
@@ -75,7 +75,7 @@ struct Owner {
 // The part's value, or null when there is no part.
 void* Owner::BSAnimGraphVisit_BShkbVisitor_GetRootBehaviorGraph() const
 {
-    return part ? part->value : 0;
+    return pCharacter ? pCharacter->m_behaviorGraph : 0;
 }
 
 // @f4 0x1416a56e0  bsanimation/BSAnimationGraphVisitation.cpp:66
@@ -85,15 +85,15 @@ struct HavokReferenceOwner {
     void SetReference(hkReferencedObject& replacement);
 
     void* unk00;
-    hkReferencedObject* object;
+    hkReferencedObject* pCharacter;
 };
 
 // src: reasoned name (drops the old object, then keeps a reference to the new one)
 void HavokReferenceOwner::SetReference(hkReferencedObject& replacement)
 {
-    if (object)
-        object->removeReference();
-    object = &replacement;
+    if (pCharacter)
+        pCharacter->removeReference();
+    pCharacter = &replacement;
     replacement.addReference();
 }
 
@@ -105,7 +105,7 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* stack, int bytes);
 
 struct hkLifoAllocator {
     uint64_t unk00[2];
-    int32_t m_maxAllocSize;
+    int32_t m_slabSize;
     uint32_t pad14;
     uint8_t* m_cur;
     uint8_t* m_end;
@@ -122,7 +122,7 @@ hkbNodeChildInfo* hkAllocateStack_hkbNodeChildInfo(int n) {
     int bytes = ((n * (int)sizeof(hkbNodeChildInfo)) + 0x7f) & ~0x7f;
     uint8_t* cur = mem->m_stack.m_cur;
     uint8_t* next = cur + bytes;
-    if (bytes <= mem->m_stack.m_maxAllocSize && next <= mem->m_stack.m_end) {
+    if (bytes <= mem->m_stack.m_slabSize && next <= mem->m_stack.m_end) {
         mem->m_stack.m_cur = next;
         return (hkbNodeChildInfo*)cur;
     }
@@ -135,12 +135,12 @@ namespace ns_hkDeallocateStack_hkbNodeChildInfo {
 // A per-thread LIFO allocator.  src: modding community (hkLifoAllocator)
 struct LifoAllocator {
     uint64_t unk00;
-    uint64_t unk08;
-    int32_t slabSize;
+    uint64_t m_impl;
+    int32_t m_slabSize;
     uint32_t unk14;
-    char* current;
-    uint64_t unk20;
-    void* firstNonLifoEnd;
+    char* m_cur;
+    uint64_t m_end;
+    void* m_firstNonLifoEnd;
 };
 
 extern DWORD hkMemoryRouter_s_memoryRouter;
@@ -151,8 +151,8 @@ void hkDeallocateStack_hkbNodeChildInfo(void* ptr, int32_t n) {
     int32_t size = (n * 24 + 127) & ~127;
     LifoAllocator* allocator = static_cast<LifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int32_t aligned = (size + 15) & ~15;
-    if (size <= allocator->slabSize && static_cast<char*>(ptr) + aligned == allocator->current && allocator->firstNonLifoEnd != ptr) {
-        allocator->current = static_cast<char*>(ptr);
+    if (size <= allocator->m_slabSize && static_cast<char*>(ptr) + aligned == allocator->m_cur && allocator->m_firstNonLifoEnd != ptr) {
+        allocator->m_cur = static_cast<char*>(ptr);
     } else {
         hkLifoAllocator_slowBlockFree(allocator, ptr, aligned);
     }
@@ -244,13 +244,13 @@ hkLocalArray<hkbNodeChildInfo>::hkLocalArray(int capacity)
 namespace ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_dtor {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hkbNodeChildInfo {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_dtor(hkArray48* self) {
+void hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_dtor(hkArray_hkbNodeChildInfo* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -393,13 +393,13 @@ void hkArray_ClearAndDeallocate(hkArray<hkArrayElement>* array, hkMemoryAllocato
 namespace ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_clearAndDeallocate {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hkbNodeChildInfo {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_clearAndDeallocate(hkArray48* self) {
+void hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_clearAndDeallocate(hkArray_hkbNodeChildInfo* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;

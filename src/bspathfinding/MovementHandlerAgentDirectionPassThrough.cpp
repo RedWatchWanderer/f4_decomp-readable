@@ -137,7 +137,7 @@ struct MovementHandlerAgentUpdateDataSmallDelta {
 class MovementAgent {
 public:
     virtual ~MovementAgent();
-    unsigned int uiUnknown08;
+    unsigned int uiRefCount;
     const IMovementState* pMovementState;
 };
 

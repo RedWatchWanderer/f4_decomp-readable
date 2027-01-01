@@ -59,16 +59,16 @@ inline void Reset(hkReferencedObject*& p){if(p)p->Drop();p=0;}
 struct Pool {virtual void v0();virtual void v1();virtual void Free(void*,unsigned);};struct TLS {void* fields[11];Pool* pool;};
 inline void PoolFree(void* p,unsigned bytes){((TLS*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->pool->Free(p,bytes);}
 struct RefArray {hkReferencedObject** data;int count,capacity;void Clear(){count=0;if(capacity>=0)hkContainerHeapAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*8);data=0;capacity=0x80000000u;}};
-struct Part{void* data;void hkStringPtr_dtor();};
-struct hclClothData{void** vtable;void* p8;Part part;RefArray a,b,c,d,e,f;void hclClothData_dtor();};
+struct Part{void* m_stringAndFlag;void hkStringPtr_dtor();};
+struct hclClothData{void** vtable;void* p8;Part m_name;RefArray m_simClothDatas,m_bufferDefinitions,m_transformSetDefinitions,m_operators,m_clothStateDatas,m_actions;void hclClothData_dtor();};
 void hclClothData::hclClothData_dtor(){vtable=hclClothData_vftable;
-for(int i=0;i<a.count;++i)a.data[i]->Drop();
-for(int i=0;i<d.count;++i)d.data[i]->Drop();
-for(int i=0;i<e.count;++i)e.data[i]->Drop();
-for(int i=0;i<f.count;++i)f.data[i]->Drop();
-for(int i=0;i<b.count;++i)b.data[i]->Drop();
-for(int i=0;i<c.count;++i)c.data[i]->Drop();
-f.Clear();e.Clear();d.Clear();c.Clear();b.Clear();a.Clear();part.hkStringPtr_dtor();vtable=hkBaseObject_vftable;}
+for(int i=0;i<m_simClothDatas.count;++i)m_simClothDatas.data[i]->Drop();
+for(int i=0;i<m_operators.count;++i)m_operators.data[i]->Drop();
+for(int i=0;i<m_clothStateDatas.count;++i)m_clothStateDatas.data[i]->Drop();
+for(int i=0;i<m_actions.count;++i)m_actions.data[i]->Drop();
+for(int i=0;i<m_bufferDefinitions.count;++i)m_bufferDefinitions.data[i]->Drop();
+for(int i=0;i<m_transformSetDefinitions.count;++i)m_transformSetDefinitions.data[i]->Drop();
+m_actions.Clear();m_clothStateDatas.Clear();m_operators.Clear();m_transformSetDefinitions.Clear();m_bufferDefinitions.Clear();m_simClothDatas.Clear();m_name.hkStringPtr_dtor();vtable=hkBaseObject_vftable;}
 }   // namespace ns_hclClothData_dtor
 
 // @f4 0x141e184d0  Havok/cloth/cloth/cloth/hclClothData.cpp:60
@@ -153,23 +153,23 @@ union CountWord
 struct hclAction
 {
     uint8_t   m_auGap00[0x08];
-    CountWord m_count;        // +0x08
+    CountWord m_memSizeAndRefCount;        // +0x08
 };
 
 // The append-only list at +0x68: data, element count and capacity with flags.
 // src: reasoned name
-struct ObjectList
+struct hkArray_hclAction_ptr
 {
-    void**   m_pData;         // +0x00
-    int32_t  m_iSize;         // +0x08
-    uint32_t m_uiCapacity;    // +0x0c
+    void**   m_data;         // +0x00
+    int32_t  m_size;         // +0x08
+    uint32_t m_capacityAndFlags;    // +0x0c
 };
 
 // The owning object.  src: reasoned name
 struct hclClothData
 {
     uint8_t    m_auGap00[0x68];
-    ObjectList m_actions;        // +0x68
+    hkArray_hclAction_ptr m_actions;        // +0x68
     void addAction(hclAction* pObject);
 };
 
@@ -195,14 +195,14 @@ static __forceinline void IncrementRef16(volatile long* pCounter)
 // src: reasoned name
 void hclClothData::addAction(hclAction* action)
 {
-    if (action->m_count.m_parts.m_sFlags != 0)
-        IncrementRef16(&action->m_count.m_iWord);
+    if (action->m_memSizeAndRefCount.m_parts.m_sFlags != 0)
+        IncrementRef16(&action->m_memSizeAndRefCount.m_iWord);
 
-    ObjectList* pList = &m_actions;
-    if (pList->m_iSize == (int32_t)(pList->m_uiCapacity & 0x3fffffff))
+    hkArray_hclAction_ptr* pList = &m_actions;
+    if (pList->m_size == (int32_t)(pList->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, pList, 8);
 
-    pList->m_pData[pList->m_iSize++] = action;
+    pList->m_data[pList->m_size++] = action;
 }
 }   // namespace ns_hclClothData_addAction
 
@@ -223,27 +223,27 @@ struct Row {
 // A record with a state word, a flag byte, a count and four 16-byte rows.
 // src: reasoned name
 struct Record {
-    uint32_t state;    // 0x00
-    uint8_t flag;      // 0x04
+    uint32_t m_initialState;    // 0x00
+    uint8_t m_setPose;      // 0x04
     uint8_t pad005[3];
-    uint32_t count;    // 0x08
-    Row row0;          // 0x10
-    Row row1;          // 0x20
-    Row row2;          // 0x30
-    Row row3;          // 0x40
+    uint32_t m_poseIndex;    // 0x08
+    Row m_transform_m_rotation_m_col0;          // 0x10
+    Row m_transform_m_rotation_m_col1;          // 0x20
+    Row m_transform_m_rotation_m_col2;          // 0x30
+    Row m_transform_m_translation;          // 0x40
 };
 
 // Initialises the record with its default rows.  src: reasoned name
 Record* hclClothData_InstanceOptions_ctor(Record* self)
 {
-    uint8_t& flag = self->flag;
-    self->state = 0;
+    uint8_t& flag = self->m_setPose;
+    self->m_initialState = 0;
     flag = 1;
-    self->count = 0;
-    self->row0 = *(const Row*)&g_vectorfConstants_29_m128_f32_0;
-    self->row1 = *(const Row*)&g_vectorfConstants_30_m128_f32_0;
-    self->row2 = *(const Row*)&g_vectorfConstants_31_m128_f32_0;
-    self->row3 = *(const Row*)&g_vectorfConstants_32_m128_f32_0;
+    self->m_poseIndex = 0;
+    self->m_transform_m_rotation_m_col0 = *(const Row*)&g_vectorfConstants_29_m128_f32_0;
+    self->m_transform_m_rotation_m_col1 = *(const Row*)&g_vectorfConstants_30_m128_f32_0;
+    self->m_transform_m_rotation_m_col2 = *(const Row*)&g_vectorfConstants_31_m128_f32_0;
+    self->m_transform_m_translation = *(const Row*)&g_vectorfConstants_32_m128_f32_0;
     return self;
 }
 

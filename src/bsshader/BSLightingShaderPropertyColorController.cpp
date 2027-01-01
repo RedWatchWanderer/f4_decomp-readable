@@ -167,7 +167,7 @@ struct NiStream {
 // A record with a 4-byte field at +0x50.  src: reasoned name
 struct BSLightingShaderPropertyColorController {
     char unknown000[0x50];
-    uint32_t value;
+    uint32_t uiType;
 
     void BSLightingShaderPropertyColorController_SaveBinary(NiStream& file);
 };
@@ -179,7 +179,7 @@ void BSLightingShaderPropertyColorController::BSLightingShaderPropertyColorContr
 {
     NiPoint3InterpController_SaveBinary(this, &kStream);
     NiBinaryStream* s = kStream.m_pkOstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(&value, 4);
+    s->m_uiAbsoluteCurrentPos += s->Read(&uiType, 4);
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_SaveBinary
 
@@ -289,10 +289,10 @@ public:
     BSLightingShaderPropertyColorController();
     virtual ~BSLightingShaderPropertyColorController();
 
-    uint32_t value;  // 50
+    uint32_t uiType;  // 50
 };
 
-BSLightingShaderPropertyColorController::BSLightingShaderPropertyColorController() : value(0)
+BSLightingShaderPropertyColorController::BSLightingShaderPropertyColorController() : uiType(0)
 {
 }
 
@@ -340,21 +340,21 @@ struct BSLightingShaderProperty
 
 struct NiUpdateData
 {
-    float time;
+    float fTime;
 };
 
 struct BSLightingShaderPropertyColorController
 {
     void* vtbl;
     uint8_t pad8[8];
-    uint16_t flags;             // +0x10
+    uint16_t m_uFlags;             // +0x10
     uint8_t pad12[0x1e];
-    float scaledTime;           // +0x30
+    float m_fScaledTime;           // +0x30
     uint8_t pad34[4];
-    BSLightingShaderProperty* target; // +0x38
+    BSLightingShaderProperty* m_pkTarget; // +0x38
     uint8_t pad40[8];
-    NiInterpolator* interp;     // +0x48
-    uint32_t variable;          // +0x50
+    NiInterpolator* m_spInterpolator;     // +0x48
+    uint32_t uiType;          // +0x50
 
     void Update(NiUpdateData& data);
 };
@@ -365,29 +365,29 @@ bool NiTimeController_DontDoUpdate(BSLightingShaderPropertyColorController* self
 
 void BSLightingShaderPropertyColorController::Update(NiUpdateData& UpdateData)
 {
-    if ((bool)((flags >> 5) & 1))
+    if ((bool)((m_uFlags >> 5) & 1))
     {
-        scaledTime = NiInterpController_INVALID_TIME;
+        m_fScaledTime = NiInterpController_INVALID_TIME;
     }
-    else if (NiTimeController_DontDoUpdate(this, UpdateData.time))
+    else if (NiTimeController_DontDoUpdate(this, UpdateData.fTime))
     {
-        if (!interp || !interp->vtbl->AlwaysUpdate(interp))
+        if (!m_spInterpolator || !m_spInterpolator->vtbl->AlwaysUpdate(m_spInterpolator))
             return;
     }
-    if (!interp)
+    if (!m_spInterpolator)
         return;
     NiColor col;
-    if (interp->vtbl->Update(interp, scaledTime, target, &col))
+    if (m_spInterpolator->vtbl->Update(m_spInterpolator, m_fScaledTime, m_pkTarget, &col))
     {
-        uint32_t var = variable;
+        uint32_t var = uiType;
         if (var == 1)
         {
-            *target->emitColor = col;
+            *m_pkTarget->emitColor = col;
         }
         else
         {
             uint32_t offset = BSLightingShaderPropertyColorController_uiOffsetTableA[var];
-            *(NiColor*)&target->material->bytes[offset] = col;
+            *(NiColor*)&m_pkTarget->material->bytes[offset] = col;
         }
     }
 }
@@ -450,17 +450,17 @@ struct LightingShaderProperty {
 
 struct BSLightingShaderPropertyColorController {
     char unknown0[0x38];
-    const LightingShaderProperty* property;
+    const LightingShaderProperty* m_pkTarget;
     char unknown1[0x10];
-    uint32_t colorIndex;
+    uint32_t uiType;
 
     void GetTargetPoint3Value(NiPoint3& color) const;
 };
 
 void BSLightingShaderPropertyColorController::GetTargetPoint3Value(NiPoint3& kValue) const
 {
-    const uint32_t offset = BSLightingShaderPropertyColorController_uiOffsetTableA[colorIndex];
-    const NiPoint3& source = *reinterpret_cast<const NiPoint3*>(property->material + offset);
+    const uint32_t offset = BSLightingShaderPropertyColorController_uiOffsetTableA[uiType];
+    const NiPoint3& source = *reinterpret_cast<const NiPoint3*>(m_pkTarget->material + offset);
     kValue.x = source.x;
     kValue.y = source.y;
     kValue.z = source.z;

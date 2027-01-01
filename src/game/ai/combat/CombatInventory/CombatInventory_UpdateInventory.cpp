@@ -320,7 +320,7 @@ public:
 // Stand-in: one entry of the item data map (0x20 bytes).
 struct CombatInventoryItemDataEntry
 {
-    BGSObjectInstance key;                      // 0x0
+    BGSObjectInstance Key;                      // 0x0
     void* pValue;                               // 0x10
     CombatInventoryItemDataEntry* pNext;        // 0x18
 };
@@ -335,16 +335,16 @@ public:
 
     void Clear()
     {
-        if (pEntryArray)
+        if (Map_pTable)
         {
-            CombatInventoryItemDataEntry* pEntry = pEntryArray;
-            for (uint32_t uiCount = uiCapacity; uiCount; ++pEntry)
+            CombatInventoryItemDataEntry* pEntry = Map_pTable;
+            for (uint32_t uiCount = Map_uiSize; uiCount; ++pEntry)
             {
                 --uiCount;
                 if (pEntry->pNext)
                 {
-                    BSTScatterTableKernel_NoOpFunctor_BGSObjectInstance_uint(pEntry->key, pEntry->pValue);
-                    TBO_InstanceData* pOld = pEntry->key.spInstanceData.pObject;
+                    BSTScatterTableKernel_NoOpFunctor_BGSObjectInstance_uint(pEntry->Key, pEntry->pValue);
+                    TBO_InstanceData* pOld = pEntry->Key.spInstanceData.pObject;
                     pEntry->pNext = 0;
                     if (pOld && !pOld->DecRef())
                         delete pOld;
@@ -353,20 +353,20 @@ public:
         }
         else
         {
-            uiCapacity = 0;
+            Map_uiSize = 0;
         }
-        uiFree = uiCapacity;
-        uiGood = uiCapacity;
+        uiFree = Map_uiSize;
+        Map_uiLastFree = Map_uiSize;
     }
 
     uint64_t unk00;                             // 0x0
     uint32_t unk08;                             // 0x8
-    uint32_t uiCapacity;                        // 0xc
+    uint32_t Map_uiSize;                        // 0xc
     uint32_t uiFree;                            // 0x10
-    uint32_t uiGood;                            // 0x14
-    void* pSentinel;                            // 0x18
+    uint32_t Map_uiLastFree;                            // 0x14
+    void* Map_pTerminator;                            // 0x18
     uint64_t unk20;                             // 0x20
-    CombatInventoryItemDataEntry* pEntryArray;  // 0x28
+    CombatInventoryItemDataEntry* Map_pTable;  // 0x28
 };
 
 // Stand-in: the combat controller (attacker handle and cached attacker).
@@ -379,7 +379,7 @@ public:
     uint64_t Map_pTerminator;             // 0x18
     uint64_t unk20;             // 0x20
     uint64_t Map_pTable;             // 0x28
-    uint64_t unk30;             // 0x30
+    uint64_t Lock;             // 0x30
     uint64_t unk38;             // 0x38
     uint64_t pCombatGroup;             // 0x40
     uint64_t pCombatState;             // 0x48
@@ -391,7 +391,7 @@ public:
     uint64_t unk70;             // 0x70
     uint64_t unk78;             // 0x78
     uint64_t pCurrentCombatStyle;             // 0x80
-    uint64_t unk88;             // 0x88
+    uint64_t UpdateTimer;             // 0x88
     uint64_t unk90;             // 0x90
     uint64_t AimControllerArray_pBuffer;             // 0x98
     uint64_t unka0;             // 0xa0
@@ -421,7 +421,7 @@ public:
     uint64_t unk160;            // 0x160
     uint64_t BehaviorTreeMap_pTable;            // 0x168
     uint64_t unk170;            // 0x170
-    Actor* pCachedAttacker;                                             // 0x178
+    Actor* spCachedAttacker;                                             // 0x178
 };
 
 template <class T, class M> class BSPointerHandleManagerInterface
@@ -448,7 +448,7 @@ public:
     template <class F> void ForEachStack(F& arFunctor);
 
     TESBoundObject* pObject;            // 0x0
-    Stack* pStackData;  // 0x8
+    Stack* spStackData;  // 0x8
 };
 
 template <> class BSTArrayIterator<BGSInventoryItem>
@@ -483,7 +483,7 @@ public:
 
 struct ContainerObject
 {
-    int32_t count;              // 0x0
+    int32_t i_count;              // 0x0
     TESBoundObject* pObj;       // 0x8
 };
 
@@ -491,8 +491,8 @@ struct ContainerObject
 struct TESContainer
 {
     uint64_t unk00;                     // 0x0
-    ContainerObject** pContainerObjects; // 0x8
-    uint32_t numContainerObjects;       // 0x10
+    ContainerObject** pContainerObjectsA; // 0x8
+    uint32_t uiNumContainerObjects;       // 0x10
 };
 
 // Stand-in: the scoped read lock.
@@ -573,10 +573,10 @@ struct CombatInventoryStackFunctor
 {
     bool operator()(Stack* apStack) const;
 
-    bool* pStop;
-    BGSInventoryItem* pItem;
-    BSTSet_BGSObjectInstance* pItemSet;
-    CombatInventory* const* ppInventory;
+    bool* bnullInstanceData;
+    BGSInventoryItem* arItem;
+    BSTSet_BGSObjectInstance* currentItemSet;
+    CombatInventory* const* __this;
 };
 
 // stand-in for the item update lambda (captures: the item set by reference, this)
@@ -675,19 +675,19 @@ struct ActorPointer
 {
     operator Actor*() const { return pActor; }
 
-    NiPointer<Actor> spActor;
+    NiPointer<Actor> spObject;
     Actor* pActor;
 };
 
 inline ActorPointer GetAttacker(const CombatController* apController)
 {
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hAttacker = apController->hAttacker;
-    CachedActor kAttacker(apController->pCachedAttacker, hAttacker);
+    CachedActor kAttacker(apController->spCachedAttacker, hAttacker);
     ActorPointer kResult;
     if (kAttacker.hActor.iBits)
     {
-        BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(kAttacker.hActor, kResult.spActor);
-        kResult.pActor = kResult.spActor;
+        BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(kAttacker.hActor, kResult.spObject);
+        kResult.pActor = kResult.spObject;
     }
     else
     {
@@ -759,15 +759,15 @@ void CombatInventory::UpdateInventory()
         if (pContainer)
         {
             BGSInventoryItem& kScratch = BGSInventoryItem::GetScratchItem();
-            for (uint32_t i = 0; i < pContainer->numContainerObjects; ++i)
+            for (uint32_t i = 0; i < pContainer->uiNumContainerObjects; ++i)
             {
-                ContainerObject* pObject = pContainer->pContainerObjects[i];
+                ContainerObject* pObject = pContainer->pContainerObjectsA[i];
                 if (pObject)
                 {
-                    uint32_t uiCount = pObject->count;
+                    uint32_t uiCount = pObject->i_count;
                     kScratch.pObject = pObject->pObj;
-                    if (kScratch.pStackData)
-                        kScratch.pStackData->uiCount = uiCount < 1 ? 1 : uiCount;
+                    if (kScratch.spStackData)
+                        kScratch.spStackData->uiCount = uiCount < 1 ? 1 : uiCount;
                     updateItemFunctor(kScratch);
                 }
             }

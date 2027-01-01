@@ -1755,7 +1755,7 @@ struct StrokeStyleType
     float Miter;
     unsigned int Color;
     void* pFill;
-    void* pImage;
+    void* pDashes;
     StrokeStyleType(const StrokeStyleType& other);
 };
 }
@@ -1803,9 +1803,9 @@ class DrawingContext
 {
 public:
     char pad00[0x38];
-    ShapeDataType* pShapes;    // +0x38
+    ShapeDataType* Shapes;    // +0x38
     char pad40[0x10];
-    Render::StrokeStyleType CurrentStroke; // +0x50
+    Render::StrokeStyleType mLineStyle; // +0x50
     unsigned int StrokeStyle;             // +0x78
     char pad7c[0xcc - 0x7c];
     unsigned char States;                 // +0xcc
@@ -1815,13 +1815,13 @@ protected:
 
 void DrawingContext::SetLineStyle(float lineWidth, unsigned int rgba, bool hinting, unsigned int scaling, unsigned int caps, unsigned int joins, float miterLimit)
 {
-    ShapeDataType* pshapes = pShapes;
-    CurrentStroke.Color = rgba;
-    CurrentStroke.Width = lineWidth;
-    CurrentStroke.Units = 0.05f;
-    CurrentStroke.Miter = miterLimit;
-    CurrentStroke.Flags = (hinting ? 1u : 0u) | scaling | caps | joins;
-    pshapes->StrokeStyles.PushBack(CurrentStroke);
+    ShapeDataType* pshapes = Shapes;
+    mLineStyle.Color = rgba;
+    mLineStyle.Width = lineWidth;
+    mLineStyle.Units = 0.05f;
+    mLineStyle.Miter = miterLimit;
+    mLineStyle.Flags = (hinting ? 1u : 0u) | scaling | caps | joins;
+    pshapes->StrokeStyles.PushBack(mLineStyle);
     StrokeStyle = (unsigned int)pshapes->StrokeStyles.GetSize();
     States |= 2;
 }

@@ -43,12 +43,12 @@ public:
     ~hkSemaphore();
 
 private:
-    void* m_handle;
+    void* m_semaphore;
 };
 
 hkSemaphore::~hkSemaphore()
 {
-    CloseHandle(m_handle);
+    CloseHandle(m_semaphore);
 }
 }   // namespace ns_hkSemaphore_dtor
 

@@ -199,16 +199,16 @@ public:
         uint32_t radius;
         uint32_t color;
         uint32_t flags;
-        float falloffExponent;
-        float fov;                        // +14
-        float nearDistance;               // +18
-        float flickerPeriod;
-        float flickerIntensityAmplitude;
-        float flickerMovementAmplitude;
-        float constant;                   // +28
-        float scalar;                     // +2C
-        float exponent;                   // +30
-        float godRaysNearClip;            // +34
+        float fFallOffExponent;
+        float fFOV;                        // +14
+        float fNearDistance;               // +18
+        float fFlickerPeriodRecip;
+        float fFlickerIntensityAmplitude;
+        float fFlickerMovementAmplitude;
+        float fAttenConstant;                   // +28
+        float fAttenScalar;                     // +2C
+        float fAttenExponent;                   // +30
+        float GodrayNearClipDistance;            // +34
     };
 
     OBJ_LIGH data;                // +148
@@ -228,13 +228,13 @@ TESObjectLIGH::TESObjectLIGH()
     formType = 0x22;
     pSound = 0;
     memset(&data, 0, sizeof(data));
-    data.nearDistance = 0.001f;
+    data.fNearDistance = 0.001f;
     fFade = 1.0f;
-    data.fov = 90.0f;
-    data.constant = 0.0f;
-    data.scalar = 1.0f;
-    data.exponent = 2.0f;
-    data.godRaysNearClip = 10.0f;
+    data.fFOV = 90.0f;
+    data.fAttenConstant = 0.0f;
+    data.fAttenScalar = 1.0f;
+    data.fAttenExponent = 2.0f;
+    data.GodrayNearClipDistance = 10.0f;
     pLensFlare = 0;
     pGodRays = 0;
 }
@@ -328,12 +328,12 @@ class NiCloningProcess
 public:
     NiCloningProcess(float afScale)
         : m_kCloneMap(&BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256), m_kProcessMap(&BSTScatterTableKernel_deadbeef_NiObject_bool_256),
-          m_eCopyType(NiObjectNET_ms_eCopyType), m_cAppendChar(NiObjectNET_ms_cAppendCharacter) { m_kScale.z = afScale; m_kScale.y = afScale; m_kScale.x = afScale; }
+          m_eCopyType(NiObjectNET_ms_eCopyType), m_cAppendChar(NiObjectNET_ms_cAppendCharacter) { Scale.z = afScale; Scale.y = afScale; Scale.x = afScale; }
     BSTHashMap_140320580<CloneMapTraits> m_kCloneMap;
     BSTHashMap_140320580<ProcessMapTraits> m_kProcessMap;
     uint32_t m_eCopyType;
     char m_cAppendChar;
-    NiPoint3 m_kScale;
+    NiPoint3 Scale;
 };
 
 class NiNode;
@@ -491,7 +491,7 @@ public:
     uint8_t unk008[0x68];
     BSFixedString cModel;
     uint8_t unk078[0xdc];
-    uint32_t uiFlags;
+    uint32_t data_flags;
     const BSFixedString& GetModelString() const { return cModel; }
 };
 
@@ -530,7 +530,7 @@ void TESObjectLIGH::Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& a
         if (apRequester && Workshop::IsWorkshopItem(*apRequester))
             bGen = Workshop::IsPowered(*apRequester);
         else
-            BGSOpenCloseForm::SetOpenState(apRequester, Bit_140320580(uiFlags, 5), true);
+            BGSOpenCloseForm::SetOpenState(apRequester, Bit_140320580(data_flags, 5), true);
         if (bGen)
             GenDynamic(apRequester, arsp3d, false, false, false, 0, 0.0f, false);
     }
@@ -648,8 +648,8 @@ struct TESModel : BaseFormComponent
     virtual const char* GetModel() { return nullptr; }  // slot 7, +0x38
 
     const char* cModel;         // BSFixedString
-    void* pTextures;
-    void* pMaterials;
+    void* pTexturesA;
+    void* pMaterialsA;
     void* pAddons;
     unsigned char uiNumTextures;
     unsigned char uiNumTexturesSRGB;

@@ -97,7 +97,7 @@ namespace CompactingStore {
 
 struct BlockHeader
 {
-    uint64_t uiSizeAndFlags;        // 0x00
+    uint64_t uiSize;        // 0x00
 };
 
 struct FreeBlock : BlockHeader
@@ -134,7 +134,7 @@ FreeBlock* Store::AddPages(uint64_t auiAmount)
 {
     FreeBlock* result = 0;
     BlockHeader* last = pLastBlock;
-    bool blastBlockIsFree = last && !(last->uiSizeAndFlags & 1);
+    bool blastBlockIsFree = last && !(last->uiSize & 1);
     char* allocEnd = (char*)pAllocEnd;
     char* start = blastBlockIsFree ? (char*)last : allocEnd;
     uint64_t limit = (uint64_t)pStoreBlockMin & 0xffff0000;
@@ -146,11 +146,11 @@ FreeBlock* Store::AddPages(uint64_t auiAmount)
         {
             BlockHeader* block = (BlockHeader*)start;
             if (blastBlockIsFree)
-                RemoveFreeBlock(block, block->uiSizeAndFlags);
+                RemoveFreeBlock(block, block->uiSize);
             else
                 pLastBlock = block;
             pAllocEnd = newEnd;
-            block->uiSizeAndFlags = (uint32_t)(newEnd - start);
+            block->uiSize = (uint32_t)(newEnd - start);
             result = (FreeBlock*)block;
             uiFree += size;
         }

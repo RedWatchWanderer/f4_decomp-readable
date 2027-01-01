@@ -291,33 +291,33 @@ struct BaseSub8 {
     }
 };
 
-struct FixedStr128Base {
-    void* ptr;
-    void* cur;
-    void* cap;
-    uint64_t len;
-    char buf[0x80];
+struct bnet__impl__detail_FixedString {
+    void* m_dynamicBuffer__Myfirst;
+    void* m_dynamicBuffer__Mylast;
+    void* m_dynamicBuffer__Myend;
+    uint64_t m_length;
+    char m_buffer[0x80];
 
-    FixedStr128Base() {
+    bnet__impl__detail_FixedString() {
         for (int i = 0; i < 0x20; ++i) {
             reinterpret_cast<uint8_t*>(this)[i] = 0;
         }
     }
-    ~FixedStr128Base() {
-        if (ptr) {
-            bnet_impl_detail_ToValue_ctor_helper(ptr);
-            ptr = 0;
-            cur = 0;
-            cap = 0;
+    ~bnet__impl__detail_FixedString() {
+        if (m_dynamicBuffer__Myfirst) {
+            bnet_impl_detail_ToValue_ctor_helper(m_dynamicBuffer__Myfirst);
+            m_dynamicBuffer__Myfirst = 0;
+            m_dynamicBuffer__Mylast = 0;
+            m_dynamicBuffer__Myend = 0;
         }
     }
 };
 
 struct FixedStr128 {
-    FixedStr128Base base;
+    bnet__impl__detail_FixedString base;
     FixedStr128(const char* s) : base() {
-        base.buf[0] = 0;
-        base.cur = base.ptr;
+        base.m_buffer[0] = 0;
+        base.m_dynamicBuffer__Mylast = base.m_dynamicBuffer__Myfirst;
         bnet_impl_detail_FixedString_Append_char_128(this, s);
     }
     ~FixedStr128() {}

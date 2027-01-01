@@ -61,10 +61,10 @@ private:
 class hclOperator
 {
 public:
-    hclOperator(hclOperatorType type) : m_referenceCountAndFlags(0xffff0001), m_name(0), m_type(type) {}
+    hclOperator(hclOperatorType type) : m_memSizeAndRefCount(0xffff0001), m_name(0), m_type(type) {}
     virtual void execute(void);
 protected:
-    hkUint32 m_referenceCountAndFlags;
+    hkUint32 m_memSizeAndRefCount;
     hkStringPtr m_name;
     hclOperatorType m_type;
 };
@@ -123,20 +123,20 @@ public:
     virtual void RegisterUsage(hclOperatorDependencies* deps) const;
 
     char unk08[0x30 - 0x08];
-    hkArray<uint16_t> m_indices;     // 30
+    hkArray<uint16_t> m_transformSubset;     // 30
     char unk40[0x44 - 0x40];
-    uint32_t m_bufferIndex;          // 44
-    char m_usage[0x10];              // 48
+    uint32_t m_transformSetIndex;          // 44
+    char m_objectSpaceDeformer_m_fourBlendEntries[0x10];              // 48
 };
 
 void hclObjectSpaceSkinOperator::RegisterUsage(hclOperatorDependencies* tracker) const
 {
-    int count = m_indices.m_size;
+    int count = m_transformSubset.m_size;
     if (count > 0) {
         for (int i = 0; i < count; i++)
-            hclTransformSetUsageTracker_flagTransformRead(tracker, m_bufferIndex, m_indices.m_data[i], hclTransformSetUsage::COMPONENT_TRANSFORM);
+            hclTransformSetUsageTracker_flagTransformRead(tracker, m_transformSetIndex, m_transformSubset.m_data[i], hclTransformSetUsage::COMPONENT_TRANSFORM);
     } else {
-        hclObjectSpaceDeformer_flagTransformsRead((void*)m_usage, tracker, m_bufferIndex);
+        hclObjectSpaceDeformer_flagTransformsRead((void*)m_objectSpaceDeformer_m_fourBlendEntries, tracker, m_transformSetIndex);
     }
 }
 }   // namespace ns_hclObjectSpaceSkinOperator_getTransformSetUsage

@@ -46,9 +46,9 @@ class BSNavmesh {
 public:
   virtual ~BSNavmesh() throw();
   virtual unsigned QNavmeshID() const;
-  volatile long refs;
+  volatile long uiRefCount;
   void Release() throw() {
-    if (!_InterlockedDecrement(&refs))
+    if (!_InterlockedDecrement(&uiRefCount))
       delete this;
   }
   NiPoint3 *Vertices;
@@ -77,10 +77,10 @@ struct BSFastNavmeshTriHandle {
   }
 };
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
-  NiPoint3 position;
+  NiPoint3 Location;
   BSFastNavmeshTriLocation() {}
   BSFastNavmeshTriLocation(const BSFastNavmeshTriHandle &h, const NiPoint3 &p)
-      : BSFastNavmeshTriHandle(h), position(p) {}
+      : BSFastNavmeshTriHandle(h), Location(p) {}
 };
 
 struct BSTSmartPointerIntrusiveRefCount {};
@@ -115,11 +115,11 @@ extern void BSPathingLocation_dtor(BSPathingLocation *) throw();
 class BSPathingLocation {
 public:
   NiPoint3 Location;
-  BSNavmeshInfo* mesh;
-  void *meshes;
-  BSPathingCell* cell;
-  unsigned short triangle;
-  unsigned char flags, client;
+  BSNavmeshInfo* pNavMesh;
+  void *pNavMeshes;
+  BSPathingCell* spCell;
+  unsigned short usTriangle;
+  unsigned char uiFlags, uiClientData;
   BSPathingLocation(const BSPathingLocation &s) throw() {
     BSPathingLocation_ctor_2(this, s);
   }
@@ -167,7 +167,7 @@ typedef BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator> LinkArray;
 class NavMeshSearchLOS {
 public:
   char search[288];
-  void *start;
+  void *pStartAStarNode;
   char searchState[64];
   RequestPtr spCurrentRequest;
   BSFastNavmeshTriLocation StartNode;
@@ -203,17 +203,17 @@ bool NavMeshSearchLOS::BuildNodePath(
   pFirstIgnoredGoal = 0;
   StartNode.mesh = arStartNode.mesh;
   StartNode.triangle = arStartNode.triangle;
-  StartNode.mesh->GetCenter(StartNode.triangle, StartNode.position);
+  StartNode.mesh->GetCenter(StartNode.triangle, StartNode.Location);
   float h =
-      bHasGoalNode ? (StartNode.position - GoalNode.position).length2D() : 0.0f;
+      bHasGoalNode ? (StartNode.Location - GoalNode.Location).length2D() : 0.0f;
   const BSFastNavmeshTriLocation &startNode = StartNode;
   void *node =
       AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_AddNode(this,
                     (startNode.mesh->QNavmeshID() << 16) |
                         static_cast<unsigned __int64>(startNode.triangle),
                     startNode, 0, h);
-  if (!start)
-    start = node;
+  if (!pStartAStarNode)
+    pStartAStarNode = node;
   MeshPtr spgoalNodeMesh;
   unsigned short usgoalNodeTri;
   bHasGoalNode = false;
@@ -223,7 +223,7 @@ bool NavMeshSearchLOS::BuildNodePath(
     bHasGoalNode = true;
     GoalNode.mesh = spgoalNodeMesh.ptr;
     GoalNode.triangle = usgoalNodeTri;
-    GoalNode.mesh->GetCenter(usgoalNodeTri, GoalNode.position);
+    GoalNode.mesh->GetCenter(usgoalNodeTri, GoalNode.Location);
   }
   int score = map->iMinScore + 1;
   cMinLOSScore = static_cast<signed char>(score < -1 ? score : -1);

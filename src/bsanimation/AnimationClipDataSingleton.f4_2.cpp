@@ -13,7 +13,7 @@ extern void BSFixedString_ctor_char(BSFixedString*, const char*);
 extern void BSTArrayBase_ctor(BSTArrayBase*);
 
 class BSFixedString {
-    const char* data;
+    const char* pData;
 public:
     explicit BSFixedString(const char* name) { BSFixedString_ctor_char(this, name); }
 };

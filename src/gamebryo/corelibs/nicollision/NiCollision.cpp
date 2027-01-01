@@ -34,21 +34,21 @@ void* NiCollisionConvert_ConvertToSphereBV_Fast(float fRadius, const NiPoint3& k
 // @f4 0x141bf32f0  gamebryo/corelibs/nicollision/nicollision.cpp:55
 namespace ns_NiCollisionConvert_ConvertToSphereBV_Safe {
 struct Point{float x,y,z;};
-struct Record {void* table;int x,y,z;float value;Record* NiSphereBV_ctor(float scale,const Point* point);};
+struct NiSphereBV {void* table;int x,y,z;float m_kSphere_m_fRadius;NiSphereBV* NiSphereBV_ctor(float scale,const Point* point);};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*,int*);
 extern const Point NiPoint3_ZERO;
-Record* NiCollisionConvert_ConvertToSphereBV_Safe(float fRadius,const int* kCenter)
+NiSphereBV* NiCollisionConvert_ConvertToSphereBV_Safe(float fRadius,const int* kCenter)
 {
     if(MemoryManager_Instance_uiinitFence!=2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
     void* memory=MemoryManager_Instance_cbuffer.Allocate(24,0,false);
-    Record* pkSphereBV;
+    NiSphereBV* pkSphereBV;
     if(memory)
-        pkSphereBV=static_cast<Record*>(memory)->NiSphereBV_ctor(1.0f,&NiPoint3_ZERO);
+        pkSphereBV=static_cast<NiSphereBV*>(memory)->NiSphereBV_ctor(1.0f,&NiPoint3_ZERO);
     else pkSphereBV=0;
-    pkSphereBV->value=fRadius;
+    pkSphereBV->m_kSphere_m_fRadius=fRadius;
     pkSphereBV->x=kCenter[0];pkSphereBV->y=kCenter[1];pkSphereBV->z=kCenter[2];
     return pkSphereBV;
 }

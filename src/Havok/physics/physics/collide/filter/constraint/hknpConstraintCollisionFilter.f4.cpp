@@ -805,15 +805,15 @@ private:
 };
 class hknpConstraint {
 public:
-    hknpBodyId m_bodyA;
-    hknpBodyId m_bodyB;
+    hknpBodyId m_bodyIdA;
+    hknpBodyId m_bodyIdB;
     unsigned char remainingFields[0x30];
 };
 
 class hknpConstraintManager {
 public:
-    unsigned char constraintStorageHeader[8];
-    hknpConstraint* m_constraints;
+    unsigned char m_world[8];
+    hknpConstraint* m_constraintBuffer;
     unsigned char remainingFields[0x20];
 };
 
@@ -827,7 +827,7 @@ public:
     const hknpConstraint& getConstraint(const hknpConstraintId& constraintId)
     {
         { hknpScopedReadAccess readAccess(m_threadSafetyCheck); }
-        return m_constraintManager.m_constraints[constraintId.value()];
+        return m_constraintManager.m_constraintBuffer[constraintId.value()];
     }
 };
 
@@ -849,6 +849,6 @@ void hknpConstraintCollisionFilter::onConstraintDisabledSignal(hknpWorld* world,
         hknpScopedReadAccess readAccess(world->m_threadSafetyCheck);
         constraint = &world->getConstraint(constraintId);
     }
-    enableCollisionsBetween(world, constraint->m_bodyA, constraint->m_bodyB);
+    enableCollisionsBetween(world, constraint->m_bodyIdA, constraint->m_bodyIdB);
 }
 }   // namespace ns_hknpConstraintCollisionFilter_onConstraintDisabledSignal

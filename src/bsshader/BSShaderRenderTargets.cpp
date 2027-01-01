@@ -19,55 +19,55 @@ int BSShaderRenderTargets_GetSAOZMipCount(void)
 namespace ns_BSShaderRenderTargets_Create {
 // Creates the renderer's colour, depth and cube render targets at start-up.
 
-struct ColorTarget {
-    unsigned width;
-    unsigned height;
-    unsigned format;
-    unsigned multiSample;
-    unsigned char copyable;
-    unsigned char unorderedAccess;
-    unsigned char mipGeneration;
-    unsigned char unk13;
-    int mipLevel;
-    unsigned parentTarget;
-    bool dynamicResolution;
-    ColorTarget(unsigned w, unsigned h, unsigned fmt, unsigned char a, unsigned char b, unsigned char c,
+struct BSGraphics_RenderTargetProperties {
+    unsigned uiWidth;
+    unsigned uiHeight;
+    unsigned eFormat;
+    unsigned uiMultiSample;
+    unsigned char bCopyable;
+    unsigned char bSupportUnorderedAccess;
+    unsigned char bAllowMipGeneration;
+    unsigned char bForceLinear;
+    int iMipLevel;
+    unsigned uiTextureTarget;
+    bool bEnableFastClear;
+    BSGraphics_RenderTargetProperties(unsigned w, unsigned h, unsigned fmt, unsigned char a, unsigned char b, unsigned char c,
                 unsigned char e, int mip, unsigned parent, bool dynamic)
-        : width(w), height(h), format(fmt), multiSample(0), copyable(a), unorderedAccess(b), mipGeneration(c),
-          unk13(e), mipLevel(mip), parentTarget(parent), dynamicResolution(dynamic) {}
+        : uiWidth(w), uiHeight(h), eFormat(fmt), uiMultiSample(0), bCopyable(a), bSupportUnorderedAccess(b), bAllowMipGeneration(c),
+          bForceLinear(e), iMipLevel(mip), uiTextureTarget(parent), bEnableFastClear(dynamic) {}
     void Create(unsigned slot, unsigned char mode = 1);
 };
 
-struct DepthTarget {
-    unsigned width;
-    unsigned height;
-    unsigned arraySize;
-    unsigned format;
-    unsigned multiSample;
-    unsigned char stencil;
-    unsigned char unk15;
-    unsigned char use16bit;
-    unsigned char unk17;
-    DepthTarget(unsigned w, unsigned h, unsigned fmt, unsigned char a, unsigned char b, unsigned char c,
+struct BSGraphics_DepthStencilTargetProperties {
+    unsigned uiWidth;
+    unsigned uiHeight;
+    unsigned uiArraySize;
+    unsigned uiMultiSample;
+    unsigned iAlias;
+    unsigned char bSampleable;
+    unsigned char bHTILE;
+    unsigned char Stencil;
+    unsigned char Use16BitsDepth;
+    BSGraphics_DepthStencilTargetProperties(unsigned w, unsigned h, unsigned fmt, unsigned char a, unsigned char b, unsigned char c,
                 unsigned char e)
-        : width(w), height(h), arraySize(1), format(fmt), multiSample(0), stencil(a), unk15(b), use16bit(c),
-          unk17(e) {}
+        : uiWidth(w), uiHeight(h), uiArraySize(1), uiMultiSample(fmt), iAlias(0), bSampleable(a), bHTILE(b), Stencil(c),
+          Use16BitsDepth(e) {}
     void Create(unsigned slot, unsigned char mode = 1);
 };
 
-struct CubeTarget {
-    unsigned width;
-    unsigned height;
-    unsigned format;
-    unsigned multiSample;
-    bool mipGeneration;
-    int unk14;
-    int unk18;
-    int unk1C;
-    unsigned unk20;
-    CubeTarget(unsigned w, unsigned h, unsigned fmt)
-        : width(w), height(h), format(fmt), multiSample(0), mipGeneration(false), unk14(-1), unk18(-1), unk1C(-1),
-          unk20(0) {}
+struct BSGraphics_CubeMapRenderTargetProperties {
+    unsigned uiWidth;
+    unsigned uiHeight;
+    unsigned eFormat;
+    unsigned uiMultiSample;
+    bool bSampleable;
+    int iAlias;
+    int i360Alias;
+    int i360Group;
+    unsigned i360TileHeight;
+    BSGraphics_CubeMapRenderTargetProperties(unsigned w, unsigned h, unsigned fmt)
+        : uiWidth(w), uiHeight(h), eFormat(fmt), uiMultiSample(0), bSampleable(false), iAlias(-1), i360Alias(-1), i360Group(-1),
+          i360TileHeight(0) {}
 };
 
 struct TargetManager;
@@ -79,41 +79,41 @@ extern unsigned SAVEGAME_SCREENSHOT_DIMS, SAVEGAME_SCREENSHOT_DIMS_y, SAVEGAME_S
 extern unsigned MAX_LENSFLARE_LIGHTS, uPipboyTargetWidth_uValue_str, uPipboyTargetHeight_uValue_str, iShadowMapResolution_uValue_str, BSShadowDirectionalLight_Compute_iDirShadowSplits_uValue_str;
 extern bool BSShaderManager_St_bDeferredRGBEmit, BSShaderManager_St_bDeferredRGBSpec, bComputeShaderDeferredTiledLighting_uValue_str, bNVGodraysEnable_uValue_str;
 void ImageSpaceTexture_ClearTexture(RenderSettings*);
-void BSGraphics_RenderTargetManager_CreateRenderTarget(TargetManager*, unsigned, const ColorTarget*, unsigned char);
-void BSGraphics_RenderTargetManager_CreateDepthStencilTarget(TargetManager*, unsigned, const DepthTarget*, unsigned char);
-void BSGraphics_RenderTargetManager_CreateCubeMapRenderTarget(TargetManager*, unsigned, const CubeTarget*, unsigned char);
+void BSGraphics_RenderTargetManager_CreateRenderTarget(TargetManager*, unsigned, const BSGraphics_RenderTargetProperties*, unsigned char);
+void BSGraphics_RenderTargetManager_CreateDepthStencilTarget(TargetManager*, unsigned, const BSGraphics_DepthStencilTargetProperties*, unsigned char);
+void BSGraphics_RenderTargetManager_CreateCubeMapRenderTarget(TargetManager*, unsigned, const BSGraphics_CubeMapRenderTargetProperties*, unsigned char);
 void NVGodrays_GetBufferProperties(unsigned*, unsigned*);
-inline void ColorTarget::Create(unsigned slot, unsigned char mode) { BSGraphics_RenderTargetManager_CreateRenderTarget(&BSGraphics_gRenderTargetManager, slot, this, mode); }
-inline void DepthTarget::Create(unsigned slot, unsigned char mode) { BSGraphics_RenderTargetManager_CreateDepthStencilTarget(&BSGraphics_gRenderTargetManager, slot, this, mode); }
+inline void BSGraphics_RenderTargetProperties::Create(unsigned slot, unsigned char mode) { BSGraphics_RenderTargetManager_CreateRenderTarget(&BSGraphics_gRenderTargetManager, slot, this, mode); }
+inline void BSGraphics_DepthStencilTargetProperties::Create(unsigned slot, unsigned char mode) { BSGraphics_RenderTargetManager_CreateDepthStencilTarget(&BSGraphics_gRenderTargetManager, slot, this, mode); }
 
 void BSShaderRenderTargets_Create() {
     ImageSpaceTexture_ClearTexture(&ImageSpaceEffectHDR_spAdaptedLight);
     unsigned width = BSGraphics_gState_uiBackBufferWidth;
     unsigned height = BSGraphics_gState_uiBackBufferHeight;
     {
-        ColorTarget t(width, height, 26, 0, 0, 0, 0, -1, 0, true);
+        BSGraphics_RenderTargetProperties t(width, height, 26, 0, 0, 0, 0, -1, 0, true);
         t.Create(14);
         t.Create(13, 0);
-        t.unorderedAccess = 1;
+        t.bSupportUnorderedAccess = 1;
         t.Create(2);
-        t.copyable = 0;
+        t.bCopyable = 0;
         t.Create(1);
-        t.dynamicResolution = false;
-        DepthTarget dsprop(width, height, 0, 1, 0, 1, 0);
+        t.bEnableFastClear = false;
+        BSGraphics_DepthStencilTargetProperties dsprop(width, height, 0, 1, 0, 1, 0);
         dsprop.Create(4, 0);
-        dsprop.unk15 = 1;
+        dsprop.bHTILE = 1;
         dsprop.Create(1);
     }
     {
-        ColorTarget t(width, height, 10, 0, 0, 0, 0, -1, 0, false);
+        BSGraphics_RenderTargetProperties t(width, height, 10, 0, 0, 0, 0, -1, 0, false);
         t.Create(84);
         t.Create(85);
     }
     {
-        ColorTarget t(width >> 1ull, height >> 1ull, 29, 0, 0, 0, 0, -1, 0, false);
-        ColorTarget prop3(width >> 1ull, height >> 1ull, 34, 0, 0, 0, 0, -1, 0, false);
-        ColorTarget prop4(width >> 1ull, height >> 1ull, 41, 0, 0, 0, 0, -1, 0, false);
-        DepthTarget dsprop(width >> 1ull, height >> 1ull, 0, 1, 0, 1, 0);
+        BSGraphics_RenderTargetProperties t(width >> 1ull, height >> 1ull, 29, 0, 0, 0, 0, -1, 0, false);
+        BSGraphics_RenderTargetProperties prop3(width >> 1ull, height >> 1ull, 34, 0, 0, 0, 0, -1, 0, false);
+        BSGraphics_RenderTargetProperties prop4(width >> 1ull, height >> 1ull, 41, 0, 0, 0, 0, -1, 0, false);
+        BSGraphics_DepthStencilTargetProperties dsprop(width >> 1ull, height >> 1ull, 0, 1, 0, 1, 0);
         t.Create(5);
         t.Create(6, 0);
         t.Create(7);
@@ -123,103 +123,103 @@ void BSShaderRenderTargets_Create() {
     }
     {
         bool bwideScreen = !((float)height / (float)width >= 0.75f);
-        ColorTarget t(bwideScreen ? SAVEGAME_SCREENSHOT_DIMS_WS : SAVEGAME_SCREENSHOT_DIMS, bwideScreen ? SAVEGAME_SCREENSHOT_DIMS_WS_y : SAVEGAME_SCREENSHOT_DIMS_y, 28, 0, 0, 0, 1, -1,
+        BSGraphics_RenderTargetProperties t(bwideScreen ? SAVEGAME_SCREENSHOT_DIMS_WS : SAVEGAME_SCREENSHOT_DIMS, bwideScreen ? SAVEGAME_SCREENSHOT_DIMS_WS_y : SAVEGAME_SCREENSHOT_DIMS_y, 28, 0, 0, 0, 1, -1,
                       0, false);
         t.Create(3);
     }
     {
-        ColorTarget t(128, 102, 87, 0, 0, 0, 1, -1, 0, false);
+        BSGraphics_RenderTargetProperties t(128, 102, 87, 0, 0, 0, 1, -1, 0, false);
         t.Create(99, 2);
     }
     {
-        ColorTarget t(width / 4, height / 4, 26, 0, 1, 0, 0, -1, 0, false);
+        BSGraphics_RenderTargetProperties t(width / 4, height / 4, 26, 0, 1, 0, 0, -1, 0, false);
         t.Create(68);
         t.Create(69);
     }
     {
-        ColorTarget t(width, height, 28, 0, 0, 0, 0, -1, 0, true);
+        BSGraphics_RenderTargetProperties t(width, height, 28, 0, 0, 0, 0, -1, 0, true);
         t.Create(15);
         t.Create(62);
         t.Create(63);
     }
     {
-        ColorTarget t(1024, 1024, 28, 0, 0, 0, 0, -1, 0, false);
+        BSGraphics_RenderTargetProperties t(1024, 1024, 28, 0, 0, 0, 0, -1, 0, false);
         t.Create(64);
     }
     {
-        ColorTarget t(width, height, 35, 0, 0, 0, 0, -1, 0, true);
+        BSGraphics_RenderTargetProperties t(width, height, 35, 0, 0, 0, 0, -1, 0, true);
         t.Create(27);
         t.Create(28, 0);
     }
     {
-        ColorTarget t(width, height, 29, 0, 0, 0, 0, -1, 0, true);
+        BSGraphics_RenderTargetProperties t(width, height, 29, 0, 0, 0, 0, -1, 0, true);
         t.Create(26);
         if (BSShaderManager_St_bDeferredRGBEmit)
             t.Create(31);
     }
     {
-        ColorTarget t(width, height, 28, 0, 0, 0, 0, -1, 0, true);
+        BSGraphics_RenderTargetProperties t(width, height, 28, 0, 0, 0, 0, -1, 0, true);
         t.Create(30);
-        t.dynamicResolution = false;
-        t.unorderedAccess = 1;
+        t.bEnableFastClear = false;
+        t.bSupportUnorderedAccess = 1;
         t.Create(37);
     }
     {
-        ColorTarget t(width, height, 28, 0, 0, 0, 0, -1, 0, false);
+        BSGraphics_RenderTargetProperties t(width, height, 28, 0, 0, 0, 0, -1, 0, false);
         t.Create(58);
         t.Create(59);
     }
     {
-        ColorTarget t(width / 2, height / 2, 28, 0, 1, 0, 0, -1, 0, false);
+        BSGraphics_RenderTargetProperties t(width / 2, height / 2, 28, 0, 1, 0, 0, -1, 0, false);
         t.Create(39);
     }
     {
-        ColorTarget t(width, height, 34, 0, 0, 0, 0, -1, 0, true);
+        BSGraphics_RenderTargetProperties t(width, height, 34, 0, 0, 0, 0, -1, 0, true);
         t.Create(32);
     }
     {
-        ColorTarget t(width, height, 28, 0, 0, 0, 0, -1, 0, true);
+        BSGraphics_RenderTargetProperties t(width, height, 28, 0, 0, 0, 0, -1, 0, true);
         t.Create(19);
     }
     {
-        ColorTarget t(width / 2, height / 2, 61, 0, 0, 0, 1, -1, 0, true);
+        BSGraphics_RenderTargetProperties t(width / 2, height / 2, 61, 0, 0, 0, 1, -1, 0, true);
         t.Create(20);
     }
     {
-        ColorTarget t(width / 2, height / 2, 35, 0, 0, 0, 0, -1, 0, true);
+        BSGraphics_RenderTargetProperties t(width / 2, height / 2, 35, 0, 0, 0, 0, -1, 0, true);
         t.Create(21, 0);
     }
     {
-        ColorTarget t(width, height, 29, 0, 0, 0, 0, -1, 0, true);
+        BSGraphics_RenderTargetProperties t(width, height, 29, 0, 0, 0, 0, -1, 0, true);
         t.Create(22, 0);
     }
     {
-        ColorTarget t(width / 2, height / 2, 29, 0, 0, 0, 0, -1, 0, true);
+        BSGraphics_RenderTargetProperties t(width / 2, height / 2, 29, 0, 0, 0, 0, -1, 0, true);
         t.Create(23, 0);
     }
     {
-        DepthTarget dsprop(width / 2, height / 2, 0, 1, 0, 1, 0);
+        BSGraphics_DepthStencilTargetProperties dsprop(width / 2, height / 2, 0, 1, 0, 1, 0);
         dsprop.Create(11, 0);
     }
     {
-        ColorTarget t(512, 512, 61, 0, 0, 0, 0, -1, 0, true);
+        BSGraphics_RenderTargetProperties t(512, 512, 61, 0, 0, 0, 0, -1, 0, true);
         t.Create(86, 0);
     }
     {
-        DepthTarget dsprop(512, 512, 0, 1, 0, 0, 1);
+        BSGraphics_DepthStencilTargetProperties dsprop(512, 512, 0, 1, 0, 0, 1);
         dsprop.Create(8);
     }
     {
-        ColorTarget t(width / 4, height / 4, 24, 0, 1, 0, 0, -1, 0, false);
+        BSGraphics_RenderTargetProperties t(width / 4, height / 4, 24, 0, 1, 0, 0, -1, 0, false);
         t.Create(24);
         t.Create(25);
     }
     {
-        ColorTarget t(width / 2, height / 2, 28, 0, 1, 0, 0, -1, 0, false);
+        BSGraphics_RenderTargetProperties t(width / 2, height / 2, 28, 0, 1, 0, 0, -1, 0, false);
         t.Create(38, 0);
     }
     {
-        ColorTarget t(width, height, 41, 0, 1, 1, 0, -1, 0, false);
+        BSGraphics_RenderTargetProperties t(width, height, 41, 0, 1, 1, 0, -1, 0, false);
         t.Create(40);
     }
     {
@@ -235,89 +235,89 @@ void BSShaderRenderTargets_Create() {
                 BSShaderRenderTargets_saoZMipCount = i;
                 break;
             }
-            ColorTarget t(currWidth, h, 41, 0, 1, 0, 0, -1, 0, false);
-            t.mipLevel = (int)i;
-            t.parentTarget = 40;
+            BSGraphics_RenderTargetProperties t(currWidth, h, 41, 0, 1, 0, 0, -1, 0, false);
+            t.iMipLevel = (int)i;
+            t.uiTextureTarget = 40;
             t.Create(41 + i);
         }
     }
     {
-        ColorTarget t(width, height, 28, 0, 1, 0, 0, -1, 0, false);
+        BSGraphics_RenderTargetProperties t(width, height, 28, 0, 1, 0, 0, -1, 0, false);
         t.Create(52);
     }
     {
-        ColorTarget t(width, height, 28, 0, 1, 0, 0, -1, 0, false);
+        BSGraphics_RenderTargetProperties t(width, height, 28, 0, 1, 0, 0, -1, 0, false);
         t.Create(53);
     }
     {
-        ColorTarget t(width, height, 28, 0, 1, 0, 0, -1, 0, false);
+        BSGraphics_RenderTargetProperties t(width, height, 28, 0, 1, 0, 0, -1, 0, false);
         t.Create(54);
     }
     {
-        ColorTarget t(width / 2, height / 2, 28, 0, 1, 0, 0, -1, 0, false);
+        BSGraphics_RenderTargetProperties t(width / 2, height / 2, 28, 0, 1, 0, 0, -1, 0, false);
         t.Create(55);
     }
     {
-        ColorTarget t(width / 2, height / 2, 28, 0, 1, 0, 0, -1, 0, false);
+        BSGraphics_RenderTargetProperties t(width / 2, height / 2, 28, 0, 1, 0, 0, -1, 0, false);
         t.Create(56);
     }
     {
-        ColorTarget t(width / 2, height / 2, 28, 0, 1, 0, 0, -1, 0, false);
+        BSGraphics_RenderTargetProperties t(width / 2, height / 2, 28, 0, 1, 0, 0, -1, 0, false);
         t.Create(57, 0);
     }
     {
-        ColorTarget t(MAX_LENSFLARE_LIGHTS, 1, 28, 0, 0, 0, 0, -1, 0, false);
+        BSGraphics_RenderTargetProperties t(MAX_LENSFLARE_LIGHTS, 1, 28, 0, 0, 0, 0, -1, 0, false);
         t.Create(65, 0);
     }
     {
-        ColorTarget t(uPipboyTargetWidth_uValue_str, uPipboyTargetHeight_uValue_str, 28, 0, 0, 0, 0, -1, 0, true);
+        BSGraphics_RenderTargetProperties t(uPipboyTargetWidth_uValue_str, uPipboyTargetHeight_uValue_str, 28, 0, 0, 0, 0, -1, 0, true);
         t.Create(60);
         t.Create(61);
     }
     {
-        DepthTarget dsprop(uPipboyTargetWidth_uValue_str, uPipboyTargetHeight_uValue_str, 0, 1, 0, 1, 1);
+        BSGraphics_DepthStencilTargetProperties dsprop(uPipboyTargetWidth_uValue_str, uPipboyTargetHeight_uValue_str, 0, 1, 0, 1, 1);
         dsprop.Create(3, 0);
     }
     {
-        ColorTarget t(1024, 1024, 28, 0, 0, 1, 0, -1, 0, true);
+        BSGraphics_RenderTargetProperties t(1024, 1024, 28, 0, 0, 1, 0, -1, 0, true);
         t.Create(16, 2);
         t.Create(17, 2);
         t.Create(18, 2);
     }
     {
-        ColorTarget t(width, height, 28, 0, 0, 0, 0, -1, 0, true);
+        BSGraphics_RenderTargetProperties t(width, height, 28, 0, 0, 0, 0, -1, 0, true);
         t.Create(29);
     }
     {
-        ColorTarget t(width, height, 26, 0, 0, 0, 0, -1, 0, true);
+        BSGraphics_RenderTargetProperties t(width, height, 26, 0, 0, 0, 0, -1, 0, true);
         t.Create(33);
         if (BSShaderManager_St_bDeferredRGBSpec)
             t.Create(34);
         if (bComputeShaderDeferredTiledLighting_uValue_str) {
-            t.unorderedAccess = 1;
-            t.dynamicResolution = false;
+            t.bSupportUnorderedAccess = 1;
+            t.bEnableFastClear = false;
             t.Create(35);
             if (BSShaderManager_St_bDeferredRGBSpec)
                 t.Create(36);
         }
     }
     {
-        DepthTarget dsprop(iShadowMapResolution_uValue_str, iShadowMapResolution_uValue_str, 0, 1, 1, 0, 1);
+        BSGraphics_DepthStencilTargetProperties dsprop(iShadowMapResolution_uValue_str, iShadowMapResolution_uValue_str, 0, 1, 1, 0, 1);
         dsprop.Create(5);
-        dsprop.arraySize = BSShadowDirectionalLight_Compute_iDirShadowSplits_uValue_str;
+        dsprop.uiArraySize = BSShadowDirectionalLight_Compute_iDirShadowSplits_uValue_str;
         dsprop.Create(6);
     }
     {
-        ColorTarget t(512, 512, 10, 0, 0, 0, 0, -1, 0, true);
+        BSGraphics_RenderTargetProperties t(512, 512, 10, 0, 0, 0, 0, -1, 0, true);
         t.Create(10);
         t.Create(11);
     }
     {
-        CubeTarget c(512, 512, 26);
+        BSGraphics_CubeMapRenderTargetProperties c(512, 512, 26);
         BSGraphics_RenderTargetManager_CreateCubeMapRenderTarget(&BSGraphics_gRenderTargetManager, 0, &c, BSGraphics::RenderTargetManager_TARGET_PERSISTENCY::TARGET_PERSISTENCY_ALWAYS);
     }
     {
-        DepthTarget dsprop(512, 512, 0, 1, 0, 1, 0);
+        BSGraphics_DepthStencilTargetProperties dsprop(512, 512, 0, 1, 0, 1, 0);
         dsprop.Create(7, 0);
     }
     for (unsigned itarget = 70; width > 1 || height > 1; ++itarget) {
@@ -333,7 +333,7 @@ void BSShaderRenderTargets_Create() {
             height = height / 4 + 1;
         if (height < 1)
             height = 1;
-        ColorTarget t(width, height, 26, 0, 1, 0, 0, -1, 0, false);
+        BSGraphics_RenderTargetProperties t(width, height, 26, 0, 1, 0, 0, -1, 0, false);
         if (itarget == 70 || (height == 1 && width == 1)) {
             t.Create(itarget);
             if (height == 1 && width == 1)
@@ -348,7 +348,7 @@ void BSShaderRenderTargets_Create() {
         unsigned godrays_downsample_steps;
         unsigned godrays_msaa_samples;
         NVGodrays_GetBufferProperties(&godrays_downsample_steps, &godrays_msaa_samples);
-        DepthTarget dsprop(1, 1, godrays_msaa_samples, 1, 0, 1, 0);
+        BSGraphics_DepthStencilTargetProperties dsprop(1, 1, godrays_msaa_samples, 1, 0, 1, 0);
         dsprop.Create(10);
     }
 }

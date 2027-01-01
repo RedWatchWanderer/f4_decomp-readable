@@ -10,7 +10,7 @@ class BSFixedString {
 public:
     BSFixedString(const char* string);
     ~BSFixedString();
-    const char* data;
+    const char* pData;
 };
 
 class BGShkPhonemeController;

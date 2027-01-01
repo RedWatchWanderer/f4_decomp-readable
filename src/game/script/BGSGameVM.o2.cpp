@@ -59,40 +59,40 @@ namespace ns_BSTObjectArena_RemoveHeadPage_ReadableStringTable {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* queue, void* page);
 
 struct Page {
-    uint8_t items[0x1010];
-    Page* next;
+    uint8_t cBuffer[0x1010];
+    Page* pNext;
 };
 
-struct ChunkQueue {
-    uint64_t unk00;
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    uint8_t* headPtr;
-    uint8_t* curItem;
-    uint32_t count;
+struct BSTObjectArena {
+    uint64_t pScrapHeap;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    uint8_t* pCurrAddPos;
+    uint8_t* pCurrHeadPos;
+    uint32_t Size;
 };
 
 // src: reasoned name
-void PopFrontPage(ChunkQueue* queue, bool abFreeMemory) {
-    Page* cur = queue->head;
-    Page* next = cur->next;
-    if (cur == queue->tail) {
-        queue->tailNext = &queue->head;
-        queue->headPtr = 0;
-        queue->curItem = 0;
-        queue->tail = 0;
+void PopFrontPage(BSTObjectArena* queue, bool abFreeMemory) {
+    Page* cur = queue->pHead;
+    Page* next = cur->pNext;
+    if (cur == queue->pCurr) {
+        queue->ppTail = &queue->pHead;
+        queue->pCurrAddPos = 0;
+        queue->pCurrHeadPos = 0;
+        queue->pCurr = 0;
     } else {
-        queue->curItem = next->items;
+        queue->pCurrHeadPos = next->cBuffer;
     }
     if (abFreeMemory) {
         BSTObjectArenaScrapAlloc_Deallocate(queue, cur);
     } else {
-        cur->next = queue->freeList;
-        queue->freeList = queue->head;
+        cur->pNext = queue->pAvail;
+        queue->pAvail = queue->pHead;
     }
-    queue->head = next;
+    queue->pHead = next;
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_ReadableStringTable
 
@@ -120,79 +120,79 @@ struct SlotBlock
 };
 
 // Grows in fixed blocks; freed blocks are kept on a list for reuse.
-struct SlotAllocator
+struct BSTObjectArena
 {
     uint8_t unk00[0x10];
-    SlotBlock** tailLink;    // 0x10
-    SlotBlock* current;      // 0x18
-    SlotBlock* freeBlocks;   // 0x20
-    uint64_t* cursor;        // 0x28
-    SlotBlock* firstBlock;   // 0x30
-    uint32_t count;          // 0x38
+    SlotBlock** ppTail;    // 0x10
+    SlotBlock* pCurr;      // 0x18
+    SlotBlock* pAvail;   // 0x20
+    uint64_t* pCurrAddPos;        // 0x28
+    SlotBlock* pCurrHeadPos;   // 0x30
+    uint32_t Size;          // 0x38
 
     uint64_t* BSTObjectArena_Reserve_Object();
 };
 
-SlotBlock* BSTObjectArenaScrapAlloc_Allocate(SlotAllocator* allocator, size_t size);
+SlotBlock* BSTObjectArenaScrapAlloc_Allocate(BSTObjectArena* allocator, size_t size);
 
 // Hands out the next slot, starting a new (reused or freshly allocated) block when the current one is full.
-uint64_t* SlotAllocator::BSTObjectArena_Reserve_Object()
+uint64_t* BSTObjectArena::BSTObjectArena_Reserve_Object()
 {
-    if (!current || cursor == current->slots + 32)
+    if (!pCurr || pCurrAddPos == pCurr->slots + 32)
     {
-        SlotBlock* block = freeBlocks;
+        SlotBlock* block = pAvail;
         if (block)
-            freeBlocks = block->next;
+            pAvail = block->next;
         else
             block = BSTObjectArenaScrapAlloc_Allocate(this, sizeof(SlotBlock));
         if (block)
         {
             block->next = 0;
-            *tailLink = block;
-            tailLink = &block->next;
+            *ppTail = block;
+            ppTail = &block->next;
         }
-        current = block;
-        cursor = block->slots;
-        if (!firstBlock)
-            firstBlock = block;
+        pCurr = block;
+        pCurrAddPos = block->slots;
+        if (!pCurrHeadPos)
+            pCurrHeadPos = block;
     }
-    uint64_t* slot = cursor;
-    ++count;
-    cursor = slot + 1;
+    uint64_t* slot = pCurrAddPos;
+    ++Size;
+    pCurrAddPos = slot + 1;
     return slot;
 }
 }   // namespace ns_BSTObjectArena_Reserve_Object
 
 // @f4 0x141383ab0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_BSTScatterTableHeapAllocator {
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSScript_ErrorLogger(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSScript_ErrorLogger(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSScript_ErrorLogger(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -204,7 +204,7 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_BSTScatterTa
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -283,21 +283,21 @@ struct BSAutoLock
     BSSpinLock* lock;
 };
 
-struct Data
+struct BSTScatterTable
 {
     uint32_t pad00;
-    uint32_t a;                 // 0x04
-    uint32_t b;                 // 0x08
-    uint32_t c;                 // 0x0c
-    uint64_t d;                 // 0x10
+    uint32_t uiSize;                 // 0x04
+    uint32_t uiFree;                 // 0x08
+    uint32_t uiLastFree;                 // 0x0c
+    uint64_t pTerminator;                 // 0x10
     uint64_t pad18;
-    uint64_t e;                 // 0x20
+    uint64_t pTable;                 // 0x20
 };
 
 struct Other
 {
     uint64_t pad00;
-    Data data;        // 0x08
+    BSTScatterTable data;        // 0x08
 };
 
 template <class T>
@@ -311,22 +311,22 @@ static inline void Swap(T& x, T& y)
 struct ScriptFoundCallback
 {
     uint64_t pad00;
-    BSSpinLock lock;            // 0x08
+    BSSpinLock kSetLock;            // 0x08
     char pad10[0x18 - 0x10];
-    Data data;        // 0x18
+    BSTScatterTable data;        // 0x18
 
     void ScriptFoundCallback_SwapScriptSet(Other* other);
 };
 
 void ScriptFoundCallback::ScriptFoundCallback_SwapScriptSet(Other* arkFoundScripts)
 {
-    BSAutoLock guard(&lock);
-    Data* o = arkFoundScripts ? &arkFoundScripts->data : 0;
-    Swap(data.a, o->a);
-    Swap(data.b, o->b);
-    Swap(data.c, o->c);
-    Swap(data.d, o->d);
-    Swap(data.e, o->e);
+    BSAutoLock guard(&kSetLock);
+    BSTScatterTable* o = arkFoundScripts ? &arkFoundScripts->data : 0;
+    Swap(data.uiSize, o->uiSize);
+    Swap(data.uiFree, o->uiFree);
+    Swap(data.uiLastFree, o->uiLastFree);
+    Swap(data.pTerminator, o->pTerminator);
+    Swap(data.pTable, o->pTable);
 }
 }   // namespace ns_ScriptFoundCallback_SwapScriptSet
 
@@ -599,7 +599,7 @@ struct Lambda6d02d13eFuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda6d02d13eFuncImpl() {}
 
-    void* callee;
+    void* _Callee;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -649,7 +649,7 @@ struct Lambdaf3f42e8eFuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambdaf3f42e8eFuncImpl() {}
 
-    void* callee;
+    void* _Callee;
     BSTThreadScrapSTLAllocator allocator;
 };
 

@@ -114,7 +114,7 @@ namespace ns_CombatViewController_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -126,11 +126,11 @@ bool CombatViewController_lambda_4b841932_operator_call(void* context, Entry** a
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -171,15 +171,15 @@ public:
     virtual void DeleteThis();
 
     char unknown10[0x10];
-    void* target;
-    int mode;
-    CombatZero unknown2C;
+    void* pCombatController;
+    int ePriority;
+    CombatZero Flags;
 };
 
 // src: RTTI
-CombatViewController::CombatViewController(void* target, int mode) : target(target), mode(mode)
+CombatViewController::CombatViewController(void* target, int mode) : pCombatController(target), ePriority(mode)
 {
-    CombatController_AddViewController(this->target, this);
+    CombatController_AddViewController(this->pCombatController, this);
 }
 }   // namespace ns_CombatViewController_ctor
 
@@ -211,18 +211,18 @@ struct PlacedObject
 {
     uint64_t unk00;
     uint64_t unk08;
-    NiPoint3 position;    // 0x10
-    uint64_t unk1c;
-    uint32_t unk24;
-    uint32_t dirtyFlags;  // 0x2c
+    NiPoint3 ViewLocation;    // 0x10
+    uint64_t pCombatController;
+    uint32_t ePriority;
+    uint32_t Flags;  // 0x2c
 };
 
 // Copies the new position into the object and marks it changed.
 void CombatViewController_SetView(PlacedObject* object, const NiPoint3* arViewLocation)
 {
-    NiPoint3* destination = &object->position;
+    NiPoint3* destination = &object->ViewLocation;
     *destination = *arViewLocation;
-    object->dirtyFlags |= 1;
+    object->Flags |= 1;
 }
 
 // @f4 0x1409bbeb0  game/ai/combat/CombatViewController.cpp:84
@@ -230,18 +230,18 @@ namespace ns_CombatViewController_ClearView {
 // ClearLowBit of the flag word at +0x2C.
 // src: reasoned name
 
-class FlagWordOwner
+class CombatViewController
 {
 public:
     void ClearLowBit();
 
     char pad00[0x2C];
-    unsigned int m_flags;   // +0x2C
+    unsigned int Flags;   // +0x2C
 };
 
-void FlagWordOwner::ClearLowBit()
+void CombatViewController::ClearLowBit()
 {
-    m_flags &= 0xfffffffe;
+    Flags &= 0xfffffffe;
 }
 }   // namespace ns_CombatViewController_ClearView
 
@@ -423,31 +423,31 @@ struct CombatZero {
 
 class CombatViewController : public NiRefObject {
 public:
-    CombatViewController(void* target, int mode) : target(target), mode(mode)
+    CombatViewController(void* target, int mode) : pCombatController(target), ePriority(mode)
     {
-        CombatController_AddViewController(this->target, this);
+        CombatController_AddViewController(this->pCombatController, this);
     }
 
     virtual void DeleteThis();
 
-    NiPoint3 position;
+    NiPoint3 ViewLocation;
     char unknown1C[4];
-    void* target;
-    int mode;
-    CombatZero unknown2C;
+    void* pCombatController;
+    int ePriority;
+    CombatZero Flags;
 };
 
 struct CombatGlanceState {
     CombatGlanceState()
     {
-        unknown30 = 0;
-        unknown34 = -3.402823466e+38f;
-        unknown38 = -3.402823466e+38f;
+        hRef = 0;
+        Timer_fStartTime = -3.402823466e+38f;
+        Timer_fTargetTime = -3.402823466e+38f;
     }
 
-    int unknown30;
-    float unknown34;
-    float unknown38;
+    int hRef;
+    float Timer_fStartTime;
+    float Timer_fTargetTime;
 };
 
 class CombatViewControllerGlance : public CombatViewController {
@@ -463,12 +463,12 @@ public:
 CombatViewControllerGlance::CombatViewControllerGlance(void* apCombatController, int aePriority, const NiPoint3* arLocation, float afStartTime, float afTime)
     : CombatViewController(apCombatController, aePriority)
 {
-    position = *arLocation;
+    ViewLocation = *arLocation;
     if (!(afTime > 0.0f)) {
         afTime = BSRandom_Float(fCombatViewGlanceTimeMin_uValue_str, fCombatViewGlanceTimeMax_uValue_str);
     }
-    state.unknown34 = AITimer_fTimer + afStartTime - afTime;
-    state.unknown38 = afTime;
+    state.Timer_fStartTime = AITimer_fTimer + afStartTime - afTime;
+    state.Timer_fTargetTime = afTime;
 }
 }   // namespace ns_CombatViewControllerGlance_ctor_NiPoint3
 
@@ -483,10 +483,10 @@ struct CombatViewControllerGlance
     char pad00[0x20];           // 0x00
     CombatController* owner;                // 0x20  pCombatController
     char pad28[4];              // 0x28
-    uint32_t flags;             // 0x2c  Flags.Flags
+    uint32_t Flags;             // 0x2c  Flags.Flags
     char pad30[4];              // 0x30
-    float started;              // 0x34  Timer.fStartTime
-    float duration;             // 0x38  Timer.fTargetTime
+    float Timer_fStartTime;              // 0x34  Timer.fStartTime
+    float Timer_fTargetTime;             // 0x38  Timer.fTargetTime
 
     void Update();  // src: PC_PDB_2019 0x1409bc560
 };
@@ -496,12 +496,12 @@ extern "C" void CombatViewControllerGlance_UpdateViewLocation(CombatViewControll
 
 void CombatViewControllerGlance::Update()
 {
-    float elapsed = AITimer_fTimer - started;
-    if ((static_cast<uint8_t>(flags) & 1) != 0)
+    float elapsed = AITimer_fTimer - Timer_fStartTime;
+    if ((static_cast<uint8_t>(Flags) & 1) != 0)
     {
-        if (elapsed >= duration)
+        if (elapsed >= Timer_fTargetTime)
         {
-            flags |= 2;
+            Flags |= 2;
             CombatController_RemoveCombatObject(owner, this);
         }
         else
@@ -509,16 +509,16 @@ void CombatViewControllerGlance::Update()
             CombatViewControllerGlance_UpdateViewLocation(this);
         }
     }
-    else if (elapsed >= duration)
+    else if (elapsed >= Timer_fTargetTime)
     {
         CombatViewControllerGlance_UpdateViewLocation(this);
-        flags |= 1;
-        float d = duration;
+        Flags |= 1;
+        float d = Timer_fTargetTime;
         std::atomic_signal_fence(std::memory_order_seq_cst);
         float now = AITimer_fTimer;
         std::atomic_signal_fence(std::memory_order_seq_cst);
-        duration = d;
-        started = now;
+        Timer_fTargetTime = d;
+        Timer_fStartTime = now;
     }
 }
 }   // namespace ns_CombatViewControllerGlance_Update
@@ -633,7 +633,7 @@ extern uint32_t CombatEventT_CombatPathStateChangeEvent_uiEventID;
 
 struct EventHandle
 {
-    void* data;
+    void* pPointer;
     void* extra;
 };
 
@@ -657,14 +657,14 @@ class CombatViewController : public NiRefObject_CombatObjectBase_dtor
 public:
     virtual ~CombatViewController() throw()
     {
-        if (owner)
-            CombatController_RemoveViewController(owner, this);
+        if (pCombatController)
+            CombatController_RemoveViewController(pCombatController, this);
     }
 
     char pad10[0x10];
-    CombatController* owner;              // 0x20
-    uint32_t type;
-    uint32_t state;
+    CombatController* pCombatController;              // 0x20
+    uint32_t ePriority;
+    uint32_t Flags;
 };
 
 class CombatViewControllerPath : public CombatViewController
@@ -672,11 +672,11 @@ class CombatViewControllerPath : public CombatViewController
 public:
     virtual ~CombatViewControllerPath() throw()
     {
-        if (owner)
+        if (pCombatController)
         {
             EventHandle handle;
             CombatPtr_ctor(&handle, this);
-            CombatEventSource_Unregister(owner, CombatEventT_CombatPathStateChangeEvent_uiEventID, &handle);
+            CombatEventSource_Unregister(pCombatController, CombatEventT_CombatPathStateChangeEvent_uiEventID, &handle);
         }
     }
 
@@ -742,7 +742,7 @@ struct LoadBuffer;
 
 struct SavedHandle
 {
-    uint32_t value;
+    uint32_t Flags;
 };
 
 
@@ -750,12 +750,12 @@ struct SavedHandle
 struct CombatViewControllerPath
 {
     uint8_t unk00[0x10];
-    Point3 position;     // 0x10
+    Point3 ViewLocation;     // 0x10
     uint8_t unk1c[0x4];
-    CombatController* cachedPath;    // 0x20
-    float progress;      // 0x28
-    SavedHandle target;  // 0x2c
-    AITimer path;      // 0x30
+    CombatController* pCombatController;    // 0x20
+    float ePriority;      // 0x28
+    SavedHandle Flags;  // 0x2c
+    AITimer Timer;      // 0x30
 
     void LoadGame(LoadBuffer* buffer);
 };
@@ -769,11 +769,11 @@ void AITimer_LoadGame(AITimer* path, LoadBuffer* buffer);
 void CombatViewControllerPath::LoadGame(LoadBuffer* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatObject(this, apLoadGameBuffer);
-    cachedPath = 0;
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &position, sizeof(Point3), 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &progress, 4, 4);
-    CombatFlagsT_int_LoadGame(&target, apLoadGameBuffer);
-    AITimer_LoadGame(&path, apLoadGameBuffer);
+    pCombatController = 0;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &ViewLocation, sizeof(Point3), 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &ePriority, 4, 4);
+    CombatFlagsT_int_LoadGame(&Flags, apLoadGameBuffer);
+    AITimer_LoadGame(&Timer, apLoadGameBuffer);
 }
 }   // namespace ns_CombatViewControllerPath_LoadGame
 
@@ -980,7 +980,7 @@ void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewC
 namespace ns_AutoRegisterCombatObject_CombatViewControllerGlance_ctor {
 struct Manager {
     char field_0000[0x3018];
-    void* table;
+    void* pTable;
 };
 
 struct Holder {
@@ -1015,7 +1015,7 @@ Registrant* AutoRegisterCombatObject_CombatViewControllerGlance_ctor(Registrant*
     Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->pTable, id, &key, &target, &extra)) {
         BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatViewControllerGlance_vftable;
@@ -1027,7 +1027,7 @@ Registrant* AutoRegisterCombatObject_CombatViewControllerGlance_ctor(Registrant*
 namespace ns_AutoRegisterCombatObject_CombatViewControllerPath_ctor {
 struct Manager {
     char field_0000[0x3018];
-    void* table;
+    void* pTable;
 };
 
 struct Holder {
@@ -1062,7 +1062,7 @@ Registrant* AutoRegisterCombatObject_CombatViewControllerPath_ctor(Registrant* o
     Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->pTable, id, &key, &target, &extra)) {
         BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatViewControllerPath_vftable;
@@ -1074,7 +1074,7 @@ Registrant* AutoRegisterCombatObject_CombatViewControllerPath_ctor(Registrant* o
 namespace ns_AutoRegisterCombatObject_CombatViewControllerStandard_ctor {
 struct Manager {
     char field_0000[0x3018];
-    void* table;
+    void* pTable;
 };
 
 struct Holder {
@@ -1109,7 +1109,7 @@ Registrant* AutoRegisterCombatObject_CombatViewControllerStandard_ctor(Registran
     Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->pTable, id, &key, &target, &extra)) {
         BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatViewControllerStandard_vftable;
@@ -1931,7 +1931,7 @@ struct CombatViewController
     void* camera;
     void* target;
     void* view;
-    CombatViewManager* manager;
+    CombatViewManager* pCombatController;
 };
 
 extern const void* CombatViewController_vftable[];
@@ -1946,8 +1946,8 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligne
 CombatViewController* CombatViewController_scalar_deleting_dtor(CombatViewController* controller, uint32_t flags)
 {
     controller->vtable = CombatViewController_vftable;
-    if (controller->manager)
-        CombatController_RemoveViewController(controller->manager, controller);
+    if (controller->pCombatController)
+        CombatController_RemoveViewController(controller->pCombatController, controller);
 
     CombatObjectBase_dtor(controller);
     if (flags & 1)
@@ -1966,7 +1966,7 @@ namespace ns_CombatViewControllerGlance_scalar_deleting_dtor {
 struct CombatViewController {
     void** vfptr;      // 0x00
     char pad0[0x18];
-    CombatController* child;       // 0x20
+    CombatController* pCombatController;       // 0x20
 };
 
 extern void* CombatViewController_vftable;
@@ -1983,8 +1983,8 @@ void MemoryManager_Deallocate(void* heap, void* block, unsigned int alignment);
 void* CombatViewController_DeleteThis(CombatViewController* self, unsigned int flags)
 {
     self->vfptr = &CombatViewController_vftable;
-    if (self->child != 0)
-        CombatController_RemoveViewController(self->child, self);
+    if (self->pCombatController != 0)
+        CombatController_RemoveViewController(self->pCombatController, self);
     CombatObjectBase_dtor(self);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -2005,7 +2005,7 @@ void MemoryManager_UpdateInitState(void* manager, int* state);
 
 struct EventHandle
 {
-    void* data;
+    void* pPointer;
     void* extra;
 };
 
@@ -2029,14 +2029,14 @@ class CombatViewController : public NiRefObject_CombatObjectBase_dtor
 public:
     virtual ~CombatViewController() throw()
     {
-        if (owner)
-            CombatController_RemoveViewController(owner, this);
+        if (pCombatController)
+            CombatController_RemoveViewController(pCombatController, this);
     }
 
     char pad10[0x10];
-    CombatController* owner;              // 0x20
-    uint32_t type;
-    uint32_t state;
+    CombatController* pCombatController;              // 0x20
+    uint32_t ePriority;
+    uint32_t Flags;
 };
 
 class CombatViewControllerPath : public CombatViewController
@@ -2051,11 +2051,11 @@ public:
 
     virtual ~CombatViewControllerPath() throw()
     {
-        if (owner)
+        if (pCombatController)
         {
             EventHandle handle;
             CombatPtr_ctor(&handle, this);
-            CombatEventSource_Unregister(owner, CombatEventT_CombatPathStateChangeEvent_uiEventID, &handle);
+            CombatEventSource_Unregister(pCombatController, CombatEventT_CombatPathStateChangeEvent_uiEventID, &handle);
         }
     }
 
@@ -2364,18 +2364,18 @@ namespace ns_CombatViewController_Disable {
 // SetSecondBit of the flag word at +0x2C.
 // src: reasoned name
 
-class FlagWordOwner
+class CombatViewController
 {
 public:
     void SetSecondBit();
 
     char pad00[0x2C];
-    unsigned int m_flags;   // +0x2C
+    unsigned int Flags;   // +0x2C
 };
 
-void FlagWordOwner::SetSecondBit()
+void CombatViewController::SetSecondBit()
 {
-    m_flags |= 2;
+    Flags |= 2;
 }
 }   // namespace ns_CombatViewController_Disable
 
@@ -2384,18 +2384,18 @@ namespace ns_CombatViewController_Enable {
 // ClearSecondBit of the flag word at +0x2C.
 // src: reasoned name
 
-class FlagWordOwner
+class CombatViewController
 {
 public:
     void ClearSecondBit();
 
     char pad00[0x2C];
-    unsigned int m_flags;   // +0x2C
+    unsigned int Flags;   // +0x2C
 };
 
-void FlagWordOwner::ClearSecondBit()
+void CombatViewController::ClearSecondBit()
 {
-    m_flags &= 0xfffffffd;
+    Flags &= 0xfffffffd;
 }
 }   // namespace ns_CombatViewController_Enable
 

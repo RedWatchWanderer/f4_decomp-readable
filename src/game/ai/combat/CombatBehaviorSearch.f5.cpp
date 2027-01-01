@@ -77,15 +77,15 @@ struct ActorSource {
   ActorHandleCopy handle;
   ActorSource(Actor *a, const ActorHandle &h) : direct(a), handle(a ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.iBits) {
-      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, held);
-      actor = held;
+      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, spObject);
+      pObject = spObject;
     } else
-      actor = source.direct;
+      pObject = source.direct;
   }
 };
 
@@ -123,9 +123,9 @@ public:
   struct BehaviorCursor {
     Stack *frames;
     unsigned index, depth;
-  } current;
+  } ContextPtr;
   char controllers[0x158 - 0x138];
-  BehaviorCursor GetCurrent() const { return current; }
+  BehaviorCursor GetCurrent() const { return ContextPtr; }
   unsigned Priority() const {
     BehaviorCursor cursor = GetCurrent();
     Stack *stack = cursor.frames;
@@ -157,7 +157,7 @@ public:
   float fTimeStamp;
   float fRadius;
   float Radius() const { return fRadius; }
-  unsigned uiFlags;
+  unsigned Flags;
 };
 
 class CombatRange {
@@ -247,7 +247,7 @@ extern BSPathingLocation *Pathing_MakePathingLocation_BGSWorldLocation(Pathing *
 extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
 struct FindTriangleForLocationTraversableFilter {
   void *vtable;
-  float minDeltaZ, maxDeltaZ;
+  float fMaxDistAbove, fMaxDistBelow;
   unsigned char ucTraversalFlags;
   FindTriangleForLocationTraversableFilter(unsigned char, float, float);
 };
@@ -280,10 +280,10 @@ extern void CombatBehaviorThread_SetFailed(CombatBehaviorThread *, bool);
 extern void CombatBehaviorThread_Ascend(CombatBehaviorThread *);
 extern float fCombatSearchLocationCoverDistanceMin_uValue_str, fCombatSearchLocationCoverDistanceMax_uValue_str, fCombatSearchLocationLOSDistance_uValue_str, fCombatSearchLocationFindPartnerDistance_uValue_str, fCombatSearchLocationInitialCheckTime_uValue_str, AITimer_fTimer;
 struct CombatPathingSearchPolicyStandard {
-  void *pState, *pRequest;
+  void *pSearch, *pRequest;
   bool bBackwardSearch, bLargeActor, bCanWalk, bCanSwim, bCanFloat;
   CombatPathingSearchPolicyStandard()
-      : pState(0), pRequest(0), bBackwardSearch(false), bLargeActor(false), bCanWalk(true),
+      : pSearch(0), pRequest(0), bBackwardSearch(false), bLargeActor(false), bCanWalk(true),
         bCanSwim(false), bCanFloat(false) {}
 };
 extern const float CombatPath_DEFAULT_RADIUS;
@@ -383,8 +383,8 @@ static inline CombatFlagsT<__int64> MakeParameters() {
 // src: PC_PDB_2019 0x1411971c0
 void CombatBehaviorSearchLocation::Enter() {
   CombatController *controller = CombatBehaviorController_pCurrentThread->pController->pCombatController;
-  ActorRef spattacker(ActorSource(controller->spCachedAttacker, ActorHandleCopy(controller->hAttacker)));
-  Actor *attacker = spattacker.actor;
+  CombatHandlePtr_Actor spattacker(ActorSource(controller->spCachedAttacker, ActorHandleCopy(controller->hAttacker)));
+  Actor *attacker = spattacker.pObject;
   CombatBehaviorThread *thread = CombatBehaviorController_pCurrentThread;
   CombatGroup *group = thread->pController->pCombatController->pCombatGroup;
   if (CombatGroup_FindSearchLocation(group, attacker, thread->Priority(), SearchLocation, -3.402823466e+38F,
@@ -633,7 +633,7 @@ struct FindTriangleForLocationTraversableFilter : public FindTriangleForLocation
 public:
     FindTriangleForLocationTraversableFilter(unsigned char aucTraversalFlags, float afMinZ, float afMaxZ);
     unsigned char ucTraversalFlags;
-    float fMinZ;
+    float fMaxDistBelow;
     float fMaxZ;
 };
 
@@ -823,14 +823,14 @@ public:
     uint8_t bGoalDistanceSet : 1;
     uint32_t unk084;
     uint32_t Goal_fZDelta;
-    float fGoalDistance;   // 0x8c
+    float Goal_fGoalRadius;   // 0x8c
     uint64_t unk090;
     uint64_t Restrictions_spAvoidNodeArray_m_pObject;
     uint64_t unk0a0;
     uint64_t unk0a8;
     uint64_t unk0b0;
     uint64_t unk0b8;
-    float fMinGoalDistance;   // 0xc0
+    float ActorAttributes_fRadius;   // 0xc0
 };
 
 class CombatPathingGoalPolicyInvestigateLocation
@@ -990,8 +990,8 @@ public:
 class CombatController
 {
 public:
-    CombatHandlePtrProxy<Actor> GetAttacker() const { return CombatHandlePtrProxy<Actor>(pCachedAttacker, hAttacker); }
-    CombatHandlePtrProxy<Actor> GetTarget() const { return CombatHandlePtrProxy<Actor>(pCachedTarget, hTarget); }
+    CombatHandlePtrProxy<Actor> GetAttacker() const { return CombatHandlePtrProxy<Actor>(spCachedAttacker, hAttacker); }
+    CombatHandlePtrProxy<Actor> GetTarget() const { return CombatHandlePtrProxy<Actor>(spCachedTarget, hTarget); }
 
     uint64_t unk000;
     uint64_t unk008;
@@ -999,7 +999,7 @@ public:
     uint64_t Map_pTerminator;
     uint64_t unk020;
     uint64_t Map_pTable;
-    uint64_t unk030;
+    uint64_t Lock;
     uint64_t unk038;
     CombatGroup* pCombatGroup;   // 0x40
     uint64_t pCombatState;
@@ -1011,7 +1011,7 @@ public:
     uint64_t unk070;
     uint64_t unk078;
     uint64_t pCurrentCombatStyle;
-    uint64_t unk088;
+    uint64_t UpdateTimer;
     uint64_t unk090;
     uint64_t AimControllerArray_pBuffer;
     uint64_t unk0a0;
@@ -1041,8 +1041,8 @@ public:
     uint64_t unk160;
     uint64_t BehaviorTreeMap_pTable;
     uint64_t unk170;
-    Actor* pCachedAttacker;   // 0x178
-    Actor* pCachedTarget;   // 0x180
+    Actor* spCachedAttacker;   // 0x178
+    Actor* spCachedTarget;   // 0x180
 };
 
 class CombatBehaviorController
@@ -1075,9 +1075,9 @@ class CombatBehaviorStack
 {
 public:
     CombatBehaviorStackFrame* GetFrames() { return bLocal ? kLocal : pHeap; }
-    template <class T> T* GetData(unsigned int auiFrame) { return reinterpret_cast<T*>(pDataBuffer + GetFrames()[auiFrame].uiDataOffset); }
+    template <class T> T* GetData(unsigned int auiFrame) { return reinterpret_cast<T*>(Stack_pBuffer + GetFrames()[auiFrame].uiDataOffset); }
 
-    char* pDataBuffer;   // 0x0
+    char* Stack_pBuffer;   // 0x0
     uint64_t unk008;
     unsigned int uiCapacity : 31;   // 0x10
     unsigned int bLocal : 1;
@@ -1095,9 +1095,9 @@ public:
     class ObjectPtr
     {
     public:
-        template <class T> T* Get() const { return pStack->GetData<T>(uiIndex); }
+        template <class T> T* Get() const { return pStack->GetData<T>(uiStackIndex); }
         CombatBehaviorStack* pStack;
-        unsigned int uiIndex;
+        unsigned int uiStackIndex;
     };
 
     void SetFailed(bool abFailed);
@@ -1257,10 +1257,10 @@ void CombatBehaviorSearchLocation::Update()
                                          (pathDestination.Location.x - SearchLocation.WorldLoc.Point.x) * (pathDestination.Location.x - SearchLocation.WorldLoc.Point.x);
                 if (pathDestination.Location == SearchPathingLocation.Location && fDistanceSquared < SearchLocation.fRadius * SearchLocation.fRadius)
                 {
-                    float fGoalDistance = Max(SearchLocation.fRadius - sqrtf(fDistanceSquared), pRequest->fMinGoalDistance);
+                    float fGoalDistance = Max(SearchLocation.fRadius - sqrtf(fDistanceSquared), pRequest->ActorAttributes_fRadius);
                     if (fGoalDistance <= 0.0f)
                         fGoalDistance = fMaxTimeStamp; // Q14: the upper bound read from the namespace constant
-                    float& rfGoal = pRequest->fGoalDistance; // Q14: the goal slot named for readability
+                    float& rfGoal = pRequest->Goal_fGoalRadius; // Q14: the goal slot named for readability
                     rfGoal = fGoalDistance;
                     pRequest->bUseGoalDistance = false;
                     pRequest->bGoalDistanceSet = true;

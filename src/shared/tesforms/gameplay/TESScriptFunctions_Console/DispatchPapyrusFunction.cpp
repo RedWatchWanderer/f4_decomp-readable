@@ -64,7 +64,7 @@ public:
 
 class Variable {
 public:
-    Variable() : varType(), varData(0) {}
+    Variable() : VarType(), uiValue(0) {}
     ~Variable() { Cleanup(); }
     void Cleanup();
 
@@ -74,8 +74,8 @@ private:
     void Assign(const Variable& src);
 
 public:
-    TypeInfo varType;
-    uint64_t varData;
+    TypeInfo VarType;
+    uint64_t uiValue;
 };
 
 class Object {

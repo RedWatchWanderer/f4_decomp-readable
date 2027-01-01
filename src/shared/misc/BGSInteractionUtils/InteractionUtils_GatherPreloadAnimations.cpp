@@ -494,7 +494,7 @@ public:
     virtual BGSModelMaterialSwap* GetAsModelMaterialSwap();
 
     BSFixedString cModel;
-    uint64_t unk010, unk018, unk020, unk028;
+    uint64_t pTexturesA, pMaterialsA, pAddonsA, unk028;
 };
 
 // src: PDB 1.10.155 (class, the base and the SetModel override)
@@ -509,22 +509,22 @@ public:
 class TESRace : public TESForm
 {
 public:
-    uint64_t unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058,
-        unk060, unk068, unk070, unk078, unk080, unk088, unk090, unk098,
-        unk0a0, unk0a8, unk0b0, unk0b8, unk0c0, unk0c8, unk0d0, unk0d8,
+    uint64_t unk020, strFullName, unk030, unk038, unk040, unk048, pSpellData, unk058,
+        pFormSkin, unk068, unk070, unk078, unk080, pKeywordsA, unk090, unk098,
+        spAttackDataMap, unk0a8, pProperties, unk0b8, unk0c0, unk0c8, unk0d0, unk0d8,
         unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118,
         unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158,
-        unk160, unk168, unk170, unk178, unk180, unk188, unk190, unk198,
+        unk160, unk168, unk170, unk178, Data_fHeight, unk188, unk190, unk198,
         unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8,
-        unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208, unk210, unk218,
-        unk220, unk228, unk230, unk238, unk240, unk248, unk250, unk258,
-        unk260, unk268, unk270, unk278, unk280, unk288, unk290, unk298,
+        unk1e0, unk1e8, unk1f0, unk1f8, unk200, Data_pOnCrippleExplosion, Data_pOnCrippleGenericDebris, Data_pOnCrippleImpactDataSet,
+        unk220, Data_pDismemberExplosion, Data_pDismemberGenericDebris, Data_pDismemberImpactDataSet, unk240, Data_pExplosion, Data_pExplosionGenericDebris, Data_pExplosionImpactDataSet,
+        unk260, Data_pSubsegmentExplosion, unk270, unk278, unk280, unk288, unk290, unk298,
         unk2a0, unk2a8, unk2b0, unk2b8, unk2c0, unk2c8, unk2d0, unk2d8,
         unk2e0;
     BGSBehaviorGraphModel pBehaviorGraph[2];
-    uint64_t unk348, unk350, unk358, unk360, unk368, unk370, unk378, unk380,
-        unk388, unk390, unk398, unk3a0, unk3a8, unk3b0, unk3b8, unk3c0,
-        unk3c8, unk3d0, unk3d8, unk3e0, unk3e8, unk3f0, unk3f8, unk400,
+    uint64_t unk348, unk350, unk358, unk360, unk368, unk370, pBodyPartData, SoundTagComponent,
+        unk388, AttachParents_pArray, unk398, cFormEditorID, pBloodImpactMaterial, pDismemberBlood, pMeatCapTextureSet, pMeatCollarTextureSet,
+        pCorpseOpenSound, pCorpseCloseSound, unk3d8, unk3e0, unk3e8, unk3f0, unk3f8, unk400,
         unk408, unk410, unk418, unk420, unk428, unk430, unk438, unk440,
         unk448, unk450, unk458, unk460, unk468, unk470, unk478, unk480,
         unk488, unk490, unk498, unk4a0, unk4a8, unk4b0, unk4b8, unk4c0,
@@ -532,11 +532,11 @@ public:
         unk508, unk510, unk518, unk520, unk528, unk530, unk538, unk540,
         unk548, unk550, unk558, unk560, unk568, unk570, unk578, unk580,
         unk588, unk590, unk598, unk5a0, unk5a8, unk5b0, unk5b8, unk5c0,
-        unk5c8, unk5d0, unk5d8, unk5e0, unk5e8, unk5f0, unk5f8, unk600,
-        unk608, unk610, unk618, unk620, unk628, unk630, unk638, unk640,
-        unk648, unk650, unk658, unk660, unk668, unk670, unk678, unk680,
-        unk688, unk690, unk698, unk6a0, unk6a8, unk6b0, unk6b8, unk6c0,
-        unk6c8, unk6d0;
+        unk5c8, unk5d0, EquipSlotArray_pBuffer, unk5e0, unk5e8, unk5f0, pUnarmedWeapon, pMorphRace,
+        pArmorParentRace, pDialogueQuest, SpeedOverrideA_pBuffer, unk620, unk628, pPhonemeTargetsA_pBuffer, unk638, unk640,
+        unk648, unk650, unk658, MorphSliders_pTerminator, unk668, MorphSliders_pTable, unk678, unk680,
+        unk688, unk690, unk698, unk6a0, unk6a8, unk6b0, unk6b8, HairColorLookupTexture_TextureName,
+        unk6c8, HairColorLookupTextureExt_TextureName;
 };
 
 // src: PDB 1.10.155 (class, the bases, the destructor, the default constructor, virtual slots 74 to 197 in the PDB's
@@ -693,9 +693,9 @@ public:
 
     static TESObjectREFR* pPlayerRefr;
 
-    uint64_t unk060, unk068, unk070, unk078, unk080, unk088, unk090, unk098,
-        unk0a0, unk0a8, unk0b0, unk0b8, unk0c0, unk0c8, unk0d0, unk0d8,
-        unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108;
+    uint64_t mLock, pSinksA_pBuffer, unk070, unk078, pPendingRegistersA_pBuffer, unk088, unk090, pPendingUnregistersA_pBuffer,
+        unk0a0, unk0a8, unk0b0, pParentCell, unk0c0, unk0c8, unk0d0, unk0d8,
+        data_pObjectReference, unk0e8, pLoadedData, pInventoryList, spExtraList, unk108;
 };
 
 // src: PDB 1.10.155 (class template, the constructor, the destructor, the conversion and the dereference)

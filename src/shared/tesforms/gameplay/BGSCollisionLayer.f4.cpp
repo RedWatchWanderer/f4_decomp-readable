@@ -93,10 +93,10 @@ public:
 
     bool IsInitialized() const { return ((iFormFlags >> 3) & 1) != 0; }
 
-    TESFileArray* pSourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
-    uint16_t sFormEditorIDFlags;
+    uint16_t sInGameFormFlags;
     uint8_t cFormType;
 };
 

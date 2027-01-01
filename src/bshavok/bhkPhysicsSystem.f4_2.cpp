@@ -317,7 +317,7 @@ struct hknpShapeScalingUtil
     struct ShapePair
     {
         hkRefPtr<const hknpShape> m_originalShape;
-        hkRefPtr<const hknpShape> m_scaledShape;
+        hkRefPtr<const hknpShape> m_newShape;
     };
 };
 
@@ -493,13 +493,13 @@ hknpPhysicsSystemData* ScaleSystem(hknpPhysicsSystemData& arNewSystemData, const
             scaledShape->m_userData = shape->m_userData;
             hknpShapeScalingUtil::ShapePair pair;
             pair.m_originalShape = shape;
-            pair.m_scaledShape.setAndDontIncrementRefCount(scaledShape);
+            pair.m_newShape.setAndDontIncrementRefCount(scaledShape);
             convertedShapeA.pushBack(pair);
-            arNewSystemData.m_bodyCinfos[i].m_shape = pair.m_scaledShape;
+            arNewSystemData.m_bodyCinfos[i].m_shape = pair.m_newShape;
             int referencedIndex = arNewSystemData.m_referencedObjects.indexOf(shape);
             if (referencedIndex != -1)
             {
-                arNewSystemData.m_referencedObjects[referencedIndex] = pair.m_scaledShape.val();
+                arNewSystemData.m_referencedObjects[referencedIndex] = pair.m_newShape.val();
             }
         }
     }

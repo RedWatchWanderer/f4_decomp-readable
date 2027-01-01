@@ -51,11 +51,11 @@ namespace BSStorageDefs {
     };
     struct StreamBuffer {
         unsigned char pad00[0x10];
-        unsigned char* pCurr;
+        unsigned char* pHead;
         template <class T>
         void Write(T aVal) {
-            *reinterpret_cast<T*>(pCurr) = aVal;
-            pCurr += sizeof(T);
+            *reinterpret_cast<T*>(pHead) = aVal;
+            pHead += sizeof(T);
         }
     };
 }
@@ -70,8 +70,8 @@ public:
     virtual BSStorageDefs::ErrorCode WriteBytes(unsigned __int64 auiBytes, const void* apData);
 
     unsigned char pad08[0x08];
-    BSStorageDefs::StreamBuffer* pStreamBuffer;
-    bool bBuffered;
+    BSStorageDefs::StreamBuffer* upStreamBuffer;
+    bool UseStreamBuffer;
 
 protected:
     BSStorageDefs::ErrorCode PrepareStreamBuffer(unsigned __int64 auiSize);
@@ -79,12 +79,12 @@ protected:
 public:
     template <class T>
     inline BSStorageDefs::ErrorCode Write(T aVal) {
-        if (bBuffered && pStreamBuffer) {
+        if (UseStreamBuffer && upStreamBuffer) {
             BSStorageDefs::ErrorCode err = PrepareStreamBuffer(sizeof(T));
             if (err != BSStorageDefs::kNone) {
                 return err;
             }
-            pStreamBuffer->Write(aVal);
+            upStreamBuffer->Write(aVal);
             return BSStorageDefs::kNone;
         }
         return WriteBytes(sizeof(T), &aVal);

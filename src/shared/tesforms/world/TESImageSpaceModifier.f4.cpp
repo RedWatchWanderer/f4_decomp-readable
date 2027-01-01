@@ -111,16 +111,16 @@ public:
     // The modifier's data record.  src: PC_PDB_2019 (struct name); size src: PC_PDB_2019 (field offsets); fields src:
     // reasoned
     struct ImageSpaceModifierData {
-        bool animatable;          // +00
+        bool bAnimatable;          // +00
         uint8_t pad01[3];
-        float duration;           // +04
+        float fDuration;           // +04
         uint8_t pad08[0xC0];      // +08
-        bool useTarget;           // +C8
+        bool bUseTargetForRadialBlur;           // +C8
         uint8_t padC9[3];
-        NiPoint2 radialBlurCenter; // +CC
+        NiPoint2 RadialBlurCenter; // +CC
         uint8_t padD4[0xC];       // +D4
-        bool dataE0;              // +E0
-        bool dataE1;              // +E1
+        bool bUseTargetForDepthOfField;              // +E0
+        bool ucDepthOfFieldMode;              // +E1
         uint8_t padE2[0x1A];      // +E2
     };
 
@@ -153,12 +153,12 @@ TESImageSpaceModifier::TESImageSpaceModifier()
     MemoryContextScope scope(0x1f);
     formType = 0x5d;
     memset(&Data, 0, sizeof(Data));
-    Data.animatable = false;
-    Data.duration = 1.0f;
-    Data.radialBlurCenter = NiPoint2(0.5f, 0.5f);
-    Data.useTarget = false;
-    Data.dataE0 = false;
-    Data.dataE1 = false;
+    Data.bAnimatable = false;
+    Data.fDuration = 1.0f;
+    Data.RadialBlurCenter = NiPoint2(0.5f, 0.5f);
+    Data.bUseTargetForRadialBlur = false;
+    Data.bUseTargetForDepthOfField = false;
+    Data.ucDepthOfFieldMode = false;
     if (this == &TESImageSpaceModifier_sDefault)
         SetTemporary();
 }
@@ -173,10 +173,10 @@ class TESFile
 {
 public:
     uint64_t unk000[86];
-    uint16_t version;            // +0x2b0
+    uint16_t m_currentform_sFormVersion;            // +0x2b0
     uint16_t m_currentform_sVCVersion;
     uint32_t m_currentchunkID;
-    uint32_t chunkSize;          // +0x2b8
+    uint32_t m_actualChunkSize;          // +0x2b8
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -203,7 +203,7 @@ public:
     public:
         AutoScrapBuffer(uint64_t size, uint64_t align);
         ~AutoScrapBuffer();
-        char* data;
+        char* pPtr;
     };
 };
 typedef MemoryManager::AutoScrapBuffer ScrapBuffer;
@@ -224,46 +224,46 @@ public:
     }
 };
 
-struct TexturePtr
+struct NiPointer_NiFloatInterpolator
 {
     void Set(NiRefObject* object)
     {
-        NiRefObject* old = ptr;
+        NiRefObject* old = m_pObject;
         if (old != object) {
             if (object)
                 _InterlockedIncrement(&object->refCount);
-            ptr = object;
+            m_pObject = object;
             if (old)
                 old->DecRefCount();
         }
     }
-    NiRefObject* ptr;
+    NiRefObject* m_pObject;
 };
 
 struct MaterialPtr
 {
     void Set(NiRefObject* object)
     {
-        NiRefObject* old = ptr;
+        NiRefObject* old = m_pObject;
         if (old != object) {
             if (object)
                 _InterlockedIncrement(&object->refCount);
-            ptr = object;
+            m_pObject = object;
             if (old)
                 old->DecRefCount();
         }
     }
-    NiRefObject* ptr;
+    NiRefObject* m_pObject;
 };
 
 struct TextureRef
 {
-    NiRefObject* ptr;
+    NiRefObject* m_pObject;
 };
 
 struct ColorRef
 {
-    NiRefObject* ptr;
+    NiRefObject* m_pObject;
 };
 
 struct NiColorA
@@ -301,43 +301,43 @@ class TESImageSpaceModifier : public FormPart
 public:
     virtual bool Load(TESFile* apFile);
 
-    uint8_t  flags;              // +0x20
+    uint8_t  Data_bAnimatable;              // +0x20
     uint8_t  unk21[7];
-    uint32_t slotIds[21][2];     // +0x28
-    uint32_t tintId;             // +0xd0  TNAM
-    uint32_t baseId;             // +0xd4  BNAM
-    uint32_t vId;                // +0xd8  VNAM
-    uint32_t rId;                // +0xdc  RNAM
-    uint32_t sId;                // +0xe0  SNAM
-    uint32_t uId;                // +0xe4  UNAM
+    uint32_t Data_ppuiKeySize[21][2];     // +0x28
+    uint32_t Data_uiTintColorKeySize;             // +0xd0  TNAM
+    uint32_t Data_uiBlurKeySize;             // +0xd4  BNAM
+    uint32_t Data_uiDoubleKeySize;                // +0xd8  VNAM
+    uint32_t Data_uiRadialBlurStrengthKeySize;                // +0xdc  RNAM
+    uint32_t Data_uiRadialBlurRampupKeySize;                // +0xe0  SNAM
+    uint32_t Data_uiRadialBlurStartKeySize;                // +0xe4  UNAM
     uint32_t unke8[3];
-    uint32_t wId;                // +0xf4  WNAM
-    uint32_t xId;                // +0xf8  XNAM
-    uint32_t yId;                // +0xfc  YNAM
+    uint32_t Data_uiDepthOfFieldStrengthKeySize;                // +0xf4  WNAM
+    uint32_t Data_uiDepthOfFieldDistanceKeySize;                // +0xf8  XNAM
+    uint32_t Data_uiDepthOfFieldRangeKeySize;                // +0xfc  YNAM
     uint32_t unk100;
-    uint32_t name1Id;            // +0x104
-    uint32_t name2Id;            // +0x108
-    uint32_t name3Id;            // +0x10c
-    uint32_t name4Id;            // +0x110
-    uint32_t name5Id;            // +0x114
-    uint32_t name6Id;            // +0x118
+    uint32_t Data_uiRadialBlurRampDownKeySize;            // +0x104
+    uint32_t Data_uiRadialBlurDownStartKeySize;            // +0x108
+    uint32_t Data_uiFadeColorKeySize;            // +0x10c
+    uint32_t Data_uiMotionBlurStrengthKeySize;            // +0x110
+    uint32_t Data_uiDepthOfFieldVignetteRadiusKeySize;            // +0x114
+    uint32_t Data_uiDepthOfFieldVignetteStrengthKeySize;            // +0x118
     uint32_t unk11c;
-    TexturePtr slots[21][2];     // +0x120
-    TexturePtr base;             // +0x270
-    TextureRef v;                // +0x278
-    ColorRef tint;               // +0x280
-    ColorRef name3;              // +0x288
-    TexturePtr r;                // +0x290
-    TextureRef s;                // +0x298
-    TextureRef u;                // +0x2a0
-    MaterialPtr name1;            // +0x2a8
-    TextureRef name2;            // +0x2b0
-    TextureRef w;                // +0x2b8
-    TextureRef x;                // +0x2c0
-    TextureRef y;                // +0x2c8
-    TextureRef name5;            // +0x2d0
-    MaterialPtr name6;            // +0x2d8
-    TextureRef name4;            // +0x2e0
+    NiPointer_NiFloatInterpolator ppInterpolator[21][2];     // +0x120
+    NiPointer_NiFloatInterpolator BlurInterpolator;             // +0x270
+    TextureRef DoubleInterpolator;                // +0x278
+    ColorRef TintColorInterpolator;               // +0x280
+    ColorRef FadeColorInterpolator;              // +0x288
+    NiPointer_NiFloatInterpolator RadialBlurStrengthInterpolator;                // +0x290
+    TextureRef RadialBlurRampupInterpolator;                // +0x298
+    TextureRef RadialBlurStartInterpolator;                // +0x2a0
+    MaterialPtr RadialBlurRampDownInterpolator;            // +0x2a8
+    TextureRef RadialBlurDownStartInterpolator;            // +0x2b0
+    TextureRef DepthOfFieldStrengthInterpolator;                // +0x2b8
+    TextureRef DepthOfFieldDistanceInterpolator;                // +0x2c0
+    TextureRef DepthOfFieldRangeInterpolator;                // +0x2c8
+    TextureRef DepthOfFieldVignetteRadiusInterpolator;            // +0x2d0
+    MaterialPtr DepthOfFieldVignetteStrengthInterpolator;            // +0x2d8
+    TextureRef MotionBlurStrengthInterpolator;            // +0x2e0
 };
 
 uint8_t TESFile_GetTESForm(TESFile* file);
@@ -369,25 +369,25 @@ bool TESImageSpaceModifier::Load(TESFile* apFile)
         {
             switch (chunk) {
             case 'MANB':
-                base.Set(LoadChunk(apFile, &baseId, flags, 0.0f));
+                BlurInterpolator.Set(LoadChunk(apFile, &Data_uiBlurKeySize, Data_bAnimatable, 0.0f));
                 break;
             case '5MAN':
-                NiPointer_NiFloatInterpolator_operator_assign(&name5, LoadChunk(apFile, &name5Id, flags, 0.0f));
+                NiPointer_NiFloatInterpolator_operator_assign(&DepthOfFieldVignetteRadiusInterpolator, LoadChunk(apFile, &Data_uiDepthOfFieldVignetteRadiusKeySize, Data_bAnimatable, 0.0f));
                 break;
             case '4MAN':
-                NiPointer_NiFloatInterpolator_operator_assign(&name4, LoadChunk(apFile, &name4Id, flags, 0.0f));
+                NiPointer_NiFloatInterpolator_operator_assign(&MotionBlurStrengthInterpolator, LoadChunk(apFile, &Data_uiMotionBlurStrengthKeySize, Data_bAnimatable, 0.0f));
                 break;
             case '3MAN':
-                NiPointer_NiColorInterpolator_operator_assign(&name3, LoadChunkColor(apFile, &name3Id, flags, NiColorA(1.0f, 1.0f, 1.0f, 0.0f)));
+                NiPointer_NiColorInterpolator_operator_assign(&FadeColorInterpolator, LoadChunkColor(apFile, &Data_uiFadeColorKeySize, Data_bAnimatable, NiColorA(1.0f, 1.0f, 1.0f, 0.0f)));
                 break;
             case '2MAN':
-                NiPointer_NiFloatInterpolator_operator_assign(&name2, LoadChunk(apFile, &name2Id, flags, 0.0f));
+                NiPointer_NiFloatInterpolator_operator_assign(&RadialBlurDownStartInterpolator, LoadChunk(apFile, &Data_uiRadialBlurDownStartKeySize, Data_bAnimatable, 0.0f));
                 break;
             case '1MAN':
-                name1.Set(LoadChunk(apFile, &name1Id, flags, 0.0f));
+                RadialBlurRampDownInterpolator.Set(LoadChunk(apFile, &Data_uiRadialBlurRampDownKeySize, Data_bAnimatable, 0.0f));
                 break;
             case '6MAN':
-                name6.Set(LoadChunk(apFile, &name6Id, flags, 0.0f));
+                DepthOfFieldVignetteStrengthInterpolator.Set(LoadChunk(apFile, &Data_uiDepthOfFieldVignetteStrengthKeySize, Data_bAnimatable, 0.0f));
                 break;
             case 'DNBO':
                 LoadBounds(apFile);
@@ -395,9 +395,9 @@ bool TESImageSpaceModifier::Load(TESFile* apFile)
             case 'DIDE':
                 {
                     AutoMemContext context(MEM_CONTEXT_FORMS, false, 0, 0);
-                    ScrapBuffer buffer(apFile->chunkSize, 8);
-                    char* text = buffer.data;
-                    TESFile_GetChunkData_uint(apFile, text, apFile->chunkSize);
+                    ScrapBuffer buffer(apFile->m_actualChunkSize, 8);
+                    char* text = buffer.pPtr;
+                    TESFile_GetChunkData_uint(apFile, text, apFile->m_actualChunkSize);
                     SetFormEditorID(text);
                 }
                 break;
@@ -405,31 +405,31 @@ bool TESImageSpaceModifier::Load(TESFile* apFile)
                 TESForm_LoadVMData(this, apFile);
                 break;
             case 'MAND':
-                TESFile_GetChunkData_uint(apFile, &flags, 0xfc);
+                TESFile_GetChunkData_uint(apFile, &Data_bAnimatable, 0xfc);
                 break;
             case 'MANR':
-                r.Set(LoadChunk(apFile, &rId, flags, 0.0f));
+                RadialBlurStrengthInterpolator.Set(LoadChunk(apFile, &Data_uiRadialBlurStrengthKeySize, Data_bAnimatable, 0.0f));
                 break;
             case 'MANV':
-                NiPointer_NiFloatInterpolator_operator_assign(&v, LoadChunk(apFile, &vId, flags, 0.0f));
+                NiPointer_NiFloatInterpolator_operator_assign(&DoubleInterpolator, LoadChunk(apFile, &Data_uiDoubleKeySize, Data_bAnimatable, 0.0f));
                 break;
             case 'MANS':
-                NiPointer_NiFloatInterpolator_operator_assign(&s, LoadChunk(apFile, &sId, flags, 0.0f));
+                NiPointer_NiFloatInterpolator_operator_assign(&RadialBlurRampupInterpolator, LoadChunk(apFile, &Data_uiRadialBlurRampupKeySize, Data_bAnimatable, 0.0f));
                 break;
             case 'MANU':
-                NiPointer_NiFloatInterpolator_operator_assign(&u, LoadChunk(apFile, &uId, flags, 0.0f));
+                NiPointer_NiFloatInterpolator_operator_assign(&RadialBlurStartInterpolator, LoadChunk(apFile, &Data_uiRadialBlurStartKeySize, Data_bAnimatable, 0.0f));
                 break;
             case 'MANT':
-                NiPointer_NiColorInterpolator_operator_assign(&tint, LoadChunkColor(apFile, &tintId, flags, NiColorA(1.0f, 1.0f, 1.0f, 0.0f)));
+                NiPointer_NiColorInterpolator_operator_assign(&TintColorInterpolator, LoadChunkColor(apFile, &Data_uiTintColorKeySize, Data_bAnimatable, NiColorA(1.0f, 1.0f, 1.0f, 0.0f)));
                 break;
             case 'MANW':
-                NiPointer_NiFloatInterpolator_operator_assign(&w, LoadChunk(apFile, &wId, flags, 0.0f));
+                NiPointer_NiFloatInterpolator_operator_assign(&DepthOfFieldStrengthInterpolator, LoadChunk(apFile, &Data_uiDepthOfFieldStrengthKeySize, Data_bAnimatable, 0.0f));
                 break;
             case 'MANX':
-                NiPointer_NiFloatInterpolator_operator_assign(&x, LoadChunk(apFile, &xId, flags, 0.0f));
+                NiPointer_NiFloatInterpolator_operator_assign(&DepthOfFieldDistanceInterpolator, LoadChunk(apFile, &Data_uiDepthOfFieldDistanceKeySize, Data_bAnimatable, 0.0f));
                 break;
             case 'MANY':
-                NiPointer_NiFloatInterpolator_operator_assign(&y, LoadChunk(apFile, &yId, flags, 0.0f));
+                NiPointer_NiFloatInterpolator_operator_assign(&DepthOfFieldRangeInterpolator, LoadChunk(apFile, &Data_uiDepthOfFieldRangeKeySize, Data_bAnimatable, 0.0f));
                 break;
             case 'NRTP':
                 LoadPattern(apFile);
@@ -438,7 +438,7 @@ bool TESImageSpaceModifier::Load(TESFile* apFile)
                 if ((uint32_t)(chunk - 0x44414900) <= 0xff) {
                     int32_t slot = chunk & 0x3f;
                     int32_t layer = (chunk >> 6) & 3;
-                    slots[slot][layer].Set(LoadChunk(apFile, &slotIds[slot][layer], flags, TESImageSpaceModifier_fOpDefault[layer]));
+                    ppInterpolator[slot][layer].Set(LoadChunk(apFile, &Data_ppuiKeySize[slot][layer], Data_bAnimatable, TESImageSpaceModifier_fOpDefault[layer]));
                 }
                 break;
             case 'ETBO':

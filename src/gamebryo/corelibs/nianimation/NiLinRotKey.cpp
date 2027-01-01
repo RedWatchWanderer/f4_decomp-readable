@@ -150,13 +150,13 @@ void NiQuaternion_ctor(float* object, float first, float second, float third, fl
 
 struct Object
 {
-    float unknown000;
+    float m_fTime;
     float unknown004;
 };
 
 Object* NiLinRotKey_ctor(Object* object)
 {
-    object->unknown000 = -1.0f;
+    object->m_fTime = -1.0f;
     NiQuaternion_ctor(&object->unknown004, 0.0f, 0.0f, 0.0f, 0.0f);
     return object;
 }

@@ -123,17 +123,17 @@ namespace hkSerializeUtil {
         ErrorDetails() : id(0) {}
     };
     struct LoadOptions {
-        int m_0;
-        void* m_8;
-        const hkTypeInfoRegistry* m_typeInfoRegistry;
-        LoadOptions() : m_0(0), m_8(0), m_typeInfoRegistry(0) {}
+        int m_storage;
+        void* m_classNameReg;
+        const hkTypeInfoRegistry* m_typeInfoReg;
+        LoadOptions() : m_storage(0), m_classNameReg(0), m_typeInfoReg(0) {}
     };
     hkResource* load(hkStreamReader* stream, ErrorDetails* details, LoadOptions options);
 }
 
 struct Obj {
     char pad[0x10];
-    hkArray<hkResource*> m_resources;
+    hkArray<hkResource*> m_loadedData;
 
     void* hkLoader_load_hkStreamReader_hkClass_hkTypeInfoRegistry(hkStreamReader* stream, const hkClass* expectedClass, const hkTypeInfoRegistry* reg);
 };
@@ -141,14 +141,14 @@ struct Obj {
 void* Obj::hkLoader_load_hkStreamReader_hkClass_hkTypeInfoRegistry(hkStreamReader* stream, const hkClass* expectedClass, const hkTypeInfoRegistry* reg) {
     hkSerializeUtil::ErrorDetails err;
     hkSerializeUtil::LoadOptions opts;
-    opts.m_typeInfoRegistry = reg;
+    opts.m_typeInfoReg = reg;
     hkResource* res = hkSerializeUtil::load(stream, &err, opts);
     if (!res) {
         return 0;
     }
     void* obj = res->getContentsPointer(expectedClass->getName(), reg);
     if (obj) {
-        m_resources.pushBack(res);
+        m_loadedData.pushBack(res);
     }
     return obj;
 }

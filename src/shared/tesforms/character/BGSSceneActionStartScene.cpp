@@ -140,15 +140,15 @@ class BGSSceneActionStartScene : public BGSSceneAction
 public:
     virtual void InitItem(BGSScene* scene);                       // slot 2
 
-    StartSceneDataArray m_scenes;   // 20
+    StartSceneDataArray ScenesA;   // 20
 };
 
 // src: RTTI (vtable slot 2 of BGSSceneActionStartScene)
 void BGSSceneActionStartScene::InitItem(BGSScene* apParentScene)
 {
     BGSSceneAction_InitItem(apParentScene);
-    for (uint32_t i = 0; i < m_scenes.size; ++i) {
-        StartSceneData* data = m_scenes.data_()[i];
+    for (uint32_t i = 0; i < ScenesA.size; ++i) {
+        StartSceneData* data = ScenesA.data_()[i];
         uint32_t iid = (uint32_t)(uintptr_t)data->m_scene;
         TESForm::AddCompileIndex(iid, apParentScene->GetFile(-1));
         if (iid) {
@@ -233,17 +233,17 @@ class BGSSceneActionStartScene
 {
 public:
     char pad0[0x38];
-    BGSScene* scene;        // 0x38
-    uint16_t value;         // 0x40
-    uint8_t flag;           // 0x42
+    BGSScene* pScene;        // 0x38
+    uint16_t usSceneStartPhase;         // 0x40
+    uint8_t bEndSceneSayGreeting;           // 0x42
     void BGSSceneActionStartScene_LoadGame(BGSScene* arg, BGSLoadFormBuffer* stream);
 };
 
 void BGSSceneActionStartScene::BGSSceneActionStartScene_LoadGame(BGSScene* apParentScene, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    scene = dynamic_cast<BGSScene*>(TESForm_GetFormByNumericID(ReadFormID(apLoadGameBuffer)));
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &value, 2, 2);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &flag, 1, 1);
+    pScene = dynamic_cast<BGSScene*>(TESForm_GetFormByNumericID(ReadFormID(apLoadGameBuffer)));
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &usSceneStartPhase, 2, 2);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bEndSceneSayGreeting, 1, 1);
     BGSSceneAction_LoadGame(this, apParentScene, apLoadGameBuffer);
 }
 }   // namespace ns_BGSSceneActionStartScene_LoadGame
@@ -253,7 +253,7 @@ struct ByteBufferWriter_1402c8df0 {
     void* vtable;
     char* data;
     uint32_t size;
-    uint32_t position;
+    uint32_t iBufferPosition;
 };
 
 struct Source_1402c8df0 {
@@ -261,12 +261,12 @@ struct Source_1402c8df0 {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t ScenesA_pBuffer;
     uint64_t unk28;
     uint64_t unk30;
-    void* unk38;
-    uint16_t unk40;
-    uint8_t unk42;
+    void* pScene;
+    uint16_t usSceneStartPhase;
+    uint8_t bEndSceneSayGreeting;
 };
 
 void BGSSaveGameBuffer_SaveFormID_TESForm(ByteBufferWriter_1402c8df0* buffer, void* value, int flags);
@@ -275,21 +275,21 @@ void BGSSceneAction_SaveGame(Source_1402c8df0* source, ByteBufferWriter_1402c8df
 
 void BGSSceneActionStartScene_SaveGame(Source_1402c8df0* source, ByteBufferWriter_1402c8df0* apSaveGameBuffer)
 {
-    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, source->unk38, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, source->pScene, 0);
 
-    uint32_t position = apSaveGameBuffer->position + 2;
-    uint16_t word = source->unk40;
+    uint32_t position = apSaveGameBuffer->iBufferPosition + 2;
+    uint16_t word = source->usSceneStartPhase;
     if (position > apSaveGameBuffer->size)
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, position);
-    *(uint16_t*)(apSaveGameBuffer->data + apSaveGameBuffer->position) = word;
-    apSaveGameBuffer->position = position;
+    *(uint16_t*)(apSaveGameBuffer->data + apSaveGameBuffer->iBufferPosition) = word;
+    apSaveGameBuffer->iBufferPosition = position;
 
-    uint8_t byte = source->unk42;
+    uint8_t byte = source->bEndSceneSayGreeting;
     ++position;
     if (position > apSaveGameBuffer->size)
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, position);
-    apSaveGameBuffer->data[apSaveGameBuffer->position] = byte;
-    apSaveGameBuffer->position = position;
+    apSaveGameBuffer->data[apSaveGameBuffer->iBufferPosition] = byte;
+    apSaveGameBuffer->iBufferPosition = position;
 
     BGSSceneAction_SaveGame(source, apSaveGameBuffer);
 }
@@ -683,14 +683,14 @@ struct STARTSCENEACTIONDATA
 	unsigned short usSceneStartPhase;
 	char pad0a[0x6];
 	unsigned __int64 pParentQuest;
-	Member18_Object k18;
+	Member18_Object SceneConditions;
 };
 
 void TESCondition_ctor(void*);
 
 STARTSCENEACTIONDATA* STARTSCENEACTIONDATA_ctor(STARTSCENEACTIONDATA* apThis, unsigned __int64 apParent)
 {
-	TESCondition_ctor(&apThis->k18);
+	TESCondition_ctor(&apThis->SceneConditions);
 	apThis->pParentQuest = apParent;
 	apThis->pScene = 0;
 	apThis->usSceneStartPhase = 0;
@@ -893,9 +893,9 @@ void STARTSCENEACTIONDATAPtrArray::Clear(bool abFreeMemory)
 // @f4 0x1402c97e0  bscore/BSTScatterTable.h:301
 struct HashTable {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t unk08;
-    TableEntry* sentinel;
+    TableEntry* pTerminator;
 
     TableEntry* BSTScatterTableKernel_GetAt_BGSScene_float_BSTScatterTableHeapAllocator(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
@@ -903,7 +903,7 @@ struct HashTable {
 TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSScene_float_BSTScatterTableHeapAllocator(TableEntry* table, uint32_t hash, const uint64_t& key) const {
     TableEntry* res = 0;
     if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+        TableEntry* entry = &table[hash & (uiSize - 1)];
         if (entry && entry->next) {
             uint64_t k = key;
             do {
@@ -912,7 +912,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSScene_float_BSTScatterTabl
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != sentinel);
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -922,47 +922,47 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSScene_float_BSTScatterTabl
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSScene_float_BSTScatterTableHeapAllocator {
 struct BGSScene;
 
-struct SceneEntry
+struct BSTScatterTableEntry_BGSScene_ptr_float
 {
-    BGSScene* key;
-    float value;
-    SceneEntry* next;
+    BGSScene* Key;
+    float Value;
+    BSTScatterTableEntry_BGSScene_ptr_float* pNext;
 };
 
-struct SceneTable
+struct BSTScatterTableBase
 {
     uint32_t pad00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad08[0x8];
-    SceneEntry* sentinel;
+    BSTScatterTableEntry_BGSScene_ptr_float* pTerminator;
     uint8_t pad18[0x8];
-    SceneEntry* entries;
+    BSTScatterTableEntry_BGSScene_ptr_float* pTable;
 };
 
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 // src: PC_PDB_2019 0x1402c9840
-bool BSTScatterTableBase_GetAtImpl_BGSScene_float(const SceneTable* table, BGSScene* const& aKey, float& aValue)
+bool BSTScatterTableBase_GetAtImpl_BGSScene_float(const BSTScatterTableBase* table, BGSScene* const& aKey, float& aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)aKey, 0);
-    SceneEntry* result = 0;
-    SceneEntry* buckets = table->entries;
+    BSTScatterTableEntry_BGSScene_ptr_float* result = 0;
+    BSTScatterTableEntry_BGSScene_ptr_float* buckets = table->pTable;
     if (buckets) {
-        SceneEntry* entry = &buckets[hash & (table->capacity - 1)];
-        if (entry && entry->next) {
+        BSTScatterTableEntry_BGSScene_ptr_float* entry = &buckets[hash & (table->uiSize - 1)];
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == aKey) {
+                if (entry->Key == aKey) {
                     result = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != table->sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != table->pTerminator);
         }
     }
     bool found = result != 0;
     if (found)
-        aValue = result->value;
+        aValue = result->Value;
     return found;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSScene_float_BSTScatterTableHeapAllocator

@@ -23,13 +23,13 @@ struct StackObj30
 
 struct StackObj20
 {
-    float m0; // +0x0
+    float fOffsetTime; // +0x0
     int m4; // +0x4
-    uint8_t m8;
-    uint8_t m8_hi; // +0x8
-    unsigned char ma; // +0xa
-    uint8_t mb;
-    uint8_t mb_hi; // +0xb
+    uint8_t bCheckModifiers;
+    uint8_t bInitiallyInactive; // +0x8
+    unsigned char bCheckAllMSGChildren; // +0xa
+    uint8_t bActivateWhileRecursing;
+    uint8_t bRestoring; // +0xb
 };
 
 extern unsigned char StateMachineSpeedInformationInitializationFunctor_vftable[];
@@ -47,11 +47,11 @@ void AnimationSpeedInformationUtils_SetupGraphForSpeedInformation(void* arSubGra
     StackObj30 tmp3;
     unsigned char context[96];
     tmp2.m4 = 0x1010100;
-    tmp2.m8 = 0x0; tmp2.m8_hi = 0x1;
-    tmp2.m0 = 0.0f;
+    tmp2.bCheckModifiers = 0x0; tmp2.bInitiallyInactive = 0x1;
+    tmp2.fOffsetTime = 0.0f;
     tmp3.m0 = StateMachineSpeedInformationInitializationFunctor_vftable;
-    tmp2.mb = 0x0; tmp2.mb_hi = 0x0;
-    tmp2.ma = 1;
+    tmp2.bActivateWhileRecursing = 0x0; tmp2.bRestoring = 0x0;
+    tmp2.bCheckAllMSGChildren = 1;
     tmp3.m8 = arAnimationSpeedInfo;
     hkbCharacter_ctor(tempCharacter, arAnimationSpeedInfo);
     hkbCharacter_setBehavior(tempCharacter, arSubGraphRoot);
@@ -67,7 +67,7 @@ class hkbNode
 {
 public:
     uint8_t pad00[0x30];
-    uint64_t m_flags;
+    uint64_t m_userData;
     uint8_t pad38[0xb];
     uint8_t m_type;
 };
@@ -121,7 +121,7 @@ void CleanUpSubgraphFromSpeedInformation(hkbBehaviorGraph& arSubGraphRoot)
     for (hkbNode* pcurr = BShkbUtils_GraphTraverser_Next(&traverser); pcurr; pcurr = BShkbUtils_GraphTraverser_Next(&traverser))
     {
         if (pcurr->m_type == HKB_NODE_TYPE_STATE_MACHINE)
-            pcurr->m_flags &= ~4ULL;
+            pcurr->m_userData &= ~4ULL;
     }
     BSTBTreePolicy_dtor_hkbNode(&traverser.visited);
     BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_dtor(&traverser.arena);
@@ -156,7 +156,7 @@ namespace ns_AnimationSpeedInformationUtils_lambda_a7136321_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -168,11 +168,11 @@ bool AnimationSpeedInformationUtils_lambda_a7136321_operator_call(void* context,
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

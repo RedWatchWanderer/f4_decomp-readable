@@ -115,16 +115,16 @@ class BSParabolicCullingProcess : public NiMemObject {
 public:
   BSParabolicCullingProcess(NiVisibleArray *apVisibleSet = 0);
   char pad0[0x18];
-  NiCamera *pCamera;
+  NiCamera *m_pkCamera;
   char pad1[0x11e - 0x20];
-  bool bFlag;
+  bool bIgnorePreprocess;
   char pad2[0x150 - 0x11f];
   BSPortalGraphEntry *pPortalGraphEntry;
   char tail[0x1e0 - 0x158];
 };
 
 struct NiRect {
-  unsigned left, right, top, bottom;
+  unsigned m_left, m_right, m_top, m_bottom;
 };
 
 struct ShadowMapData {
@@ -148,8 +148,8 @@ public:
   BSParabolicCullingProcess *pCullingProcess;
   char pad1[0x190 - 0x148];
   unsigned uiShadowMapCount;
-  ShadowMapData *pShadowMapData;
-  ShadowMapData &Map(unsigned i) { return pShadowMapData[i]; }
+  ShadowMapData *lShadowMapData_pBuffer;
+  ShadowMapData &Map(unsigned i) { return lShadowMapData_pBuffer[i]; }
 };
 
 class BSShadowParabolicLight : public BSShadowLight {
@@ -166,16 +166,16 @@ BSShadowParabolicLight::BSShadowParabolicLight(bool abOmni) {
   Map(0).spAccumulator = new BSShaderAccumulator(BRCM_NORMAL);
   Map(0).spAccumulator->eRenderMode = 0x11;
   unsigned size = BSShadowLight_uiPrimaryResolution;
-  Map(0).kShadowMapRect.left = 0;
-  Map(0).kShadowMapRect.right = size;
-  Map(0).kShadowMapRect.bottom = 0;
-  Map(0).kShadowMapRect.top = size;
+  Map(0).kShadowMapRect.m_left = 0;
+  Map(0).kShadowMapRect.m_right = size;
+  Map(0).kShadowMapRect.m_bottom = 0;
+  Map(0).kShadowMapRect.m_top = size;
   if (abOmni) {
     Map(0).bResolveRenderTarget = false;
-    Map(1).kShadowMapRect.left = 0;
-    Map(1).kShadowMapRect.right = size;
-    Map(1).kShadowMapRect.bottom = 0;
-    Map(1).kShadowMapRect.top = size;
+    Map(1).kShadowMapRect.m_left = 0;
+    Map(1).kShadowMapRect.m_right = size;
+    Map(1).kShadowMapRect.m_bottom = 0;
+    Map(1).kShadowMapRect.m_top = size;
     Map(0).iShadowMap = BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(&BSGraphics_gRenderTargetManager);
     Map(0).iShadowMapIndex = 0;
     Map(1).iShadowMap = BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(&BSGraphics_gRenderTargetManager);
@@ -193,9 +193,9 @@ BSShadowParabolicLight::BSShadowParabolicLight(bool abOmni) {
     float scale = 1.0f / (float)size;
     const NiRect &r = Map(i).kShadowMapRect;
     NiCamera::Rect port(0.0f, 0.0f, 0.0f, 0.0f);
-    port.right = r.right * scale;
-    port.bottom = r.bottom * scale;
-    port.top = r.top * scale;
+    port.right = r.m_right * scale;
+    port.bottom = r.m_bottom * scale;
+    port.top = r.m_top * scale;
     Map(i).spCamera->kPort = port;
   }
   NiFrustum kfrustum(false);
@@ -210,10 +210,10 @@ BSShadowParabolicLight::BSShadowParabolicLight(bool abOmni) {
   BSPortalGraphEntry *pPortal = new BSPortalGraphEntry;
   BSParabolicCullingProcess *pProcess = new BSParabolicCullingProcess(0);
   Map(0).pCullingProcess = pProcess;
-  Map(0).pCullingProcess->bFlag = true;
-  Map(0).pCullingProcess->pCamera = Map(0).spCamera.ptr;
+  Map(0).pCullingProcess->bIgnorePreprocess = true;
+  Map(0).pCullingProcess->m_pkCamera = Map(0).spCamera.ptr;
   Map(0).pCullingProcess->pPortalGraphEntry = pPortal;
-  Map(0).pCullingProcess->bFlag = true;
+  Map(0).pCullingProcess->bIgnorePreprocess = true;
   pCullingProcess = Map(0).pCullingProcess;
   if (abOmni) {
     Map(1).spCamera->SetViewFrustum(kfrustum);
@@ -288,8 +288,8 @@ public:
     unsigned char pad_0010[0xa8];
     struct LightData {
         unsigned char pad_0000[0x138];
-        float fRadius;
-    }* pLight;
+        float m_kSpec_r;
+    }* spLight;
     unsigned char pad_00c0[0x80];
     BSParabolicCullingProcess* pCullingProcess;
     unsigned char pad_0148[0x2b];
@@ -308,9 +308,9 @@ public:
 
     unsigned int uiShadowMapCount;
     unsigned char pad_0194[0x4];
-    BSTArray<ShadowMapData, BSTArrayHeapAllocator> aShadowMapData;
+    BSTArray<ShadowMapData, BSTArrayHeapAllocator> lShadowMapData;
     unsigned char pad_01b0[0x8];
-    BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> aObjects;
+    BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> kSceneAccumA;
     unsigned char pad_01d0[0x30];
 };
 
@@ -333,15 +333,15 @@ extern unsigned int S19_BSShadowParabolicLight;
 extern void __cdecl atexit_BSShadowParabolicLight_Accumulate_kpbculler();
 
 void BSShadowParabolicLight::Accumulate(BSCullingGroup*) {
-    aShadowMapData[0].spAccumulator->ClearDebugStats();
+    lShadowMapData[0].spAccumulator->ClearDebugStats();
     if (uiShadowMapCount > 1) {
-        aShadowMapData[1].spAccumulator->ClearDebugStats();
+        lShadowMapData[1].spAccumulator->ClearDebugStats();
     }
 
-    bool bHasObjects = aObjects.size != 0;
-    NiPointer<BSShaderAccumulator> spAccumulator = aShadowMapData[0].spAccumulator;
-    NiPointer<NiCamera> spCamera = aShadowMapData[0].spCamera;
-    NiPointer<BSShaderAccumulator> spBackAccumulator = (uiShadowMapCount == 2) ? aShadowMapData[1].spAccumulator : NiPointer<BSShaderAccumulator>(nullptr);
+    bool bHasObjects = kSceneAccumA.size != 0;
+    NiPointer<BSShaderAccumulator> spAccumulator = lShadowMapData[0].spAccumulator;
+    NiPointer<NiCamera> spCamera = lShadowMapData[0].spCamera;
+    NiPointer<BSShaderAccumulator> spBackAccumulator = (uiShadowMapCount == 2) ? lShadowMapData[1].spAccumulator : NiPointer<BSShaderAccumulator>(nullptr);
 
     pCullingProcess->SetAccumulator(spAccumulator);
     if (spBackAccumulator) {
@@ -355,7 +355,7 @@ void BSShadowParabolicLight::Accumulate(BSCullingGroup*) {
     }
 
     if (spAccumulator) {
-        kpbculler.SetCamera(spCamera, pLight->fRadius, false);
+        kpbculler.SetCamera(spCamera, spLight->m_kSpec_r, false);
         kpbculler.SetBackAccumulator(spBackAccumulator);
         kpbculler.SetAccumulator(spAccumulator);
         kpbculler.bIgnorePreprocess = true;
@@ -368,7 +368,7 @@ void BSShadowParabolicLight::Accumulate(BSCullingGroup*) {
     }
 
     if (bHasObjects) {
-        BSShaderUtil::AccumulateSceneArray(spCamera, aObjects, kpbculler, false);
+        BSShaderUtil::AccumulateSceneArray(spCamera, kSceneAccumA, kpbculler, false);
     } else if (BSShaderManager_St->pInner->pScene) {
         BSShaderUtil::AccumulateScene(spCamera, BSShaderManager_St->pInner->pScene, kpbculler, false);
     }

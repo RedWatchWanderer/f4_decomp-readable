@@ -12,11 +12,11 @@ struct BSGetTimeStepModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
-    __int64 m30; // +0x30
+    __int64 m_userData; // +0x30
     uint8_t pad38[0x18];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0x7];
-    int m58; // +0x58
+    int m_timeStep; // +0x58
 };
 
 extern unsigned char BSGetTimeStepModifier_vftable[];
@@ -25,9 +25,9 @@ void hkbNode_ctor_hkbNodeType(void*, int);
 void* BSGetTimeStepModifier_ctor(BSGetTimeStepModifier* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0x6f);
-    apArg1->m50 = 1;
-    (&apArg1->m30)[0] |= 2;
-    (&apArg1->m58)[0] = 0;
+    apArg1->m_enable = 1;
+    (&apArg1->m_userData)[0] |= 2;
+    (&apArg1->m_timeStep)[0] = 0;
     (&apArg1->m0)[0] = BSGetTimeStepModifier_vftable;
     return apArg1;
 }
@@ -163,9 +163,9 @@ struct BSGetTimeStepModifier
 struct Arg1
 {
 	char pad00[0x50];
-	unsigned char u50;
+	unsigned char m_enable;
 	char pad51[0x7];
-	unsigned int u58;
+	unsigned int m_timeStep;
 };
 
 extern void* hkbModifier_vftable[];
@@ -176,9 +176,9 @@ BSGetTimeStepModifier* BSGetTimeStepModifier_ctor_2(BSGetTimeStepModifier* apThi
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->m_enable = (unsigned char)mod->u50;
+	apThis->m_enable = (unsigned char)mod->m_enable;
 	apThis->pVtable = BSGetTimeStepModifier_vftable;
-	unsigned int u582 = mod->u58;
+	unsigned int u582 = mod->m_timeStep;
 	apThis->m_userData = apThis->m_userData | 2;
 	apThis->m_timeStep = u582;
 	return apThis;

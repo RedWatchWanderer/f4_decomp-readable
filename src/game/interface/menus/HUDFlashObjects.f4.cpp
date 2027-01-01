@@ -222,7 +222,7 @@ public:
     // src: PC_PDB_2019 (bound names)
     BSFixedStringCS(const char* text);
     ~BSFixedStringCS();
-    const char* data;
+    const char* pData;
 };
 class UsesBSGFXFunctionHandler {
 public:
@@ -319,50 +319,50 @@ class Value {
     };
 
     enum ValueType : unsigned { VT_Undefined = 0, VT_Boolean = 2, VT_Number = 5, VT_String = 6 };
-    ObjectInterface* objectInterface;
-    ValueType type;
+    ObjectInterface* pObjectInterface;
+    ValueType Type;
     union ValueUnion {
         const char* string;
         double number;
         bool boolean;
         void* object;
-    } data;
-    uint64_t dataAux;
+    } mValue;
+    uint64_t DataAux;
 
-    bool IsManagedValue() const { return (static_cast<unsigned char>(type >> 6) & 1) != 0; }
+    bool IsManagedValue() const { return (static_cast<unsigned char>(Type >> 6) & 1) != 0; }
 
 public:
-    Value() : objectInterface(nullptr), type(VT_Undefined) {}
+    Value() : pObjectInterface(nullptr), Type(VT_Undefined) {}
     void SetString(const char* text)
     {
         ReleaseManagedValue();
-        type = VT_String;
-        data.string = text;
+        Type = VT_String;
+        mValue.string = text;
     }
     void SetNumber(double number)
     {
         ReleaseManagedValue();
-        type = VT_Number;
-        data.number = number;
+        Type = VT_Number;
+        mValue.number = number;
     }
     void SetBoolean(bool boolean)
     {
         ReleaseManagedValue();
-        type = VT_Boolean;
-        data.boolean = boolean;
+        Type = VT_Boolean;
+        mValue.boolean = boolean;
     }
     ~Value()
     {
         ReleaseManagedValue();
-        type = VT_Undefined;
+        Type = VT_Undefined;
     }
 
 private:
     void ReleaseManagedValue()
     {
         if (IsManagedValue()) {
-            objectInterface->ObjectRelease(this, data.object);
-            objectInterface = nullptr;
+            pObjectInterface->ObjectRelease(this, mValue.object);
+            pObjectInterface = nullptr;
         }
     }
 };
@@ -433,7 +433,7 @@ template<class T> struct BSTOptional
     {
         if (rhs.hasValue)
         {
-            value = rhs.value;
+            AlignedBuffer = rhs.AlignedBuffer;
             hasValue = true;
         }
     }
@@ -442,7 +442,7 @@ template<class T> struct BSTOptional
         if (hasValue)
             hasValue = false;
     }
-    T value;
+    T AlignedBuffer;
     bool hasValue;
 };
 
@@ -467,21 +467,21 @@ template<class E> struct BSTValueEventSink : BSTEventSink<E>
     class BSTEventValueData
     {
     public:
-        BSTOptional<typename E::Value> data;
-        bool changed;
+        BSTOptional<typename E::Value> OptionalValue;
+        bool EventReceived;
     };
     BSTEventValueData CopyEventData(CopyEventDataAction action)
     {
-        BSAutoLock<BSSpinLock> guard(lock);
-        BSTEventValueData current(eventData);
+        BSAutoLock<BSSpinLock> guard(DataLock);
+        BSTEventValueData current(EventDataStruct);
         if (action & CLEAR_CHANGED)
-            eventData.changed = false;
+            EventDataStruct.EventReceived = false;
         if (action & CLEAR_DATA)
-            eventData.data.Reset();
+            EventDataStruct.OptionalValue.Reset();
         return current;
     }
-    BSTEventValueData eventData;   // field name is a guess
-    mutable BSSpinLock lock;
+    BSTEventValueData EventDataStruct;   // field name is a guess
+    mutable BSSpinLock DataLock;
 };
 
 class BSGFxObject
@@ -555,13 +555,13 @@ class FlashVaultBoyCondition : public HUDComponentBase
 void FlashVaultBoyCondition::UpdateDisplayObject()
 {
     BSTValueEventSink<ConditionBoyEvent>::BSTEventValueData conditionBoyEvent = ConditionBoy.CopyEventData(CLEAR_ALL);
-    if (conditionBoyEvent.changed)
+    if (conditionBoyEvent.EventReceived)
     {
-        if (conditionBoyEvent.data.hasValue)
+        if (conditionBoyEvent.OptionalValue.hasValue)
         {
-            ConditionBoy_mc.SetMemberUInt("BodyFlags", conditionBoyEvent.data.value.BodyFlags);
-            ConditionBoy_mc.SetMemberUInt("HeadFlags", conditionBoyEvent.data.value.HeadFlags);
-            if (conditionBoyEvent.data.value.BodyFlags == 0 && (conditionBoyEvent.data.value.HeadFlags & 0x10) == 0)
+            ConditionBoy_mc.SetMemberUInt("BodyFlags", conditionBoyEvent.OptionalValue.AlignedBuffer.BodyFlags);
+            ConditionBoy_mc.SetMemberUInt("HeadFlags", conditionBoyEvent.OptionalValue.AlignedBuffer.HeadFlags);
+            if (conditionBoyEvent.OptionalValue.AlignedBuffer.BodyFlags == 0 && (conditionBoyEvent.OptionalValue.AlignedBuffer.HeadFlags & 0x10) == 0)
             {
                 if (IsWidgetDisplayEnabled())
                     EnableWidgetDisplayMS(uVaultBoyConditionDisplayTime.uValue.u);

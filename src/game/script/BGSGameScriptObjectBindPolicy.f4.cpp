@@ -30,8 +30,8 @@
 namespace ns_GameScript_ObjectBindPolicy_InitScripts {
 // A 16-byte item that needs destruction.
 struct Entry {
-    void* unk00;
-    void* unk08;
+    void* pkChildScript;
+    void* pkParentScript;
 };
 
 void BSScript_MergedBoundScript_dtor(Entry* entry);
@@ -339,19 +339,19 @@ namespace GameScript
                 unsigned __int64& operator*() const { return *pItem; }
                 unsigned __int64* pItem;
             };
-            iterator begin() const { unsigned __int64* p = 0; if (uiSize) p = static_cast<unsigned __int64*>(kAlloc.data); return iterator(p); }
-            iterator end() const { return iterator(!uiSize ? 0 : static_cast<unsigned __int64*>(kAlloc.data) + uiSize); }
+            iterator begin() const { unsigned __int64* p = 0; if (iSize) p = static_cast<unsigned __int64*>(kAlloc.data); return iterator(p); }
+            iterator end() const { return iterator(!iSize ? 0 : static_cast<unsigned __int64*>(kAlloc.data) + iSize); }
 
             void clear()
             {
                 if (kAlloc.data) {
                     kAlloc.Deallocate();
-                    uiSize = 0;
+                    iSize = 0;
                 }
             }
 
             BSTArrayHeapAllocator kAlloc;
-            unsigned int uiSize;
+            unsigned int iSize;
         };
 
         void InitScripts(unsigned __int64 auiHandle);
@@ -460,10 +460,10 @@ public:
     void DropAllRunningData();
 
     uint8_t unk00[0x50];
-    BSSpinLock queueLock;           // +0x50
+    BSSpinLock kQueueLock;           // +0x50
     uint8_t unk58[0x10];
     QueueTable queuedObjects;       // +0x68
-    PendingArray pending; // +0x90
+    PendingArray kQueuedAliases; // +0x90
 };
 }
 
@@ -472,10 +472,10 @@ public:
 void GameScript::ObjectBindPolicy::DropAllRunningData()
 {
     MemoryContextScope context(0x16);
-    BSAutoLock<BSSpinLock> guard(queueLock);
+    BSAutoLock<BSSpinLock> guard(kQueueLock);
     ClearQueuedObjects kclearFunctor;
     queuedObjects.KillTable(kclearFunctor, true);
-    pending.Free();
+    kQueuedAliases.Free();
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_DropAllRunningData
 
@@ -502,22 +502,22 @@ struct IVMObjectBindInterface {
     virtual void HandleCObjectDeletion();
 };
 
-struct Entry {
-    void* key;
-    Entry* next;
+struct BSTScatterTableEntry {
+    void* Item;
+    BSTScatterTableEntry* pNext;
 };
 
 struct ObjectBindPolicy {
     uint8_t unk0[0x10];
-    IVMObjectBindInterface* p10;
+    IVMObjectBindInterface* pBindInterface;
     uint8_t unk18[0x50 - 0x18];
-    BSSpinLock lock;
+    BSSpinLock kQueueLock;
     uint8_t unk58[0xb4 - 0x58];
-    uint32_t capacity;
+    uint32_t kInitiallyLoadedObjects_uiSize;
     uint64_t unkB8;
-    Entry* sentinel;
+    BSTScatterTableEntry* kInitiallyLoadedObjects_pTerminator;
     uint64_t unkC8;
-    Entry* entries;
+    BSTScatterTableEntry* kInitiallyLoadedObjects_pTable;
     void HandleObjectDeletion(void* key);
 };
 
@@ -525,19 +525,19 @@ extern void BSCRC32_GenerateCRC_uint64(uint32_t* out, void* key, uint32_t seed);
 extern void BSScript_ObjectBindPolicy_ClearBoundInfo(ObjectBindPolicy* self, void* key);
 
 void ObjectBindPolicy::HandleObjectDeletion(void* auiCObjHandle) {
-    p10->HandleCObjectDeletion();
-    LockGuard guard(&lock);
+    pBindInterface->HandleCObjectDeletion();
+    LockGuard guard(&kQueueLock);
     uint32_t h;
     BSCRC32_GenerateCRC_uint64(&h, auiCObjHandle, 0);
-    if (entries) {
-        Entry* e = &entries[h & (capacity - 1)];
-        if (e && e->next) {
+    if (kInitiallyLoadedObjects_pTable) {
+        BSTScatterTableEntry* e = &kInitiallyLoadedObjects_pTable[h & (kInitiallyLoadedObjects_uiSize - 1)];
+        if (e && e->pNext) {
             do {
-                if (e->key == auiCObjHandle) {
+                if (e->Item == auiCObjHandle) {
                     return;
                 }
-                e = e->next;
-            } while (e && e != sentinel);
+                e = e->pNext;
+            } while (e && e != kInitiallyLoadedObjects_pTerminator);
         }
     }
     BSScript_ObjectBindPolicy_ClearBoundInfo(this, auiCObjHandle);
@@ -708,7 +708,7 @@ struct BSTScatterTableKernel {
 
     // Moves the removed entry's value out.
     struct AlwaysMatchExtractValueFunctor {
-        mapped_type* pValue;
+        mapped_type* pValueStore;
     };
 
     template <class F>
@@ -1001,8 +1001,8 @@ public:
 
     struct AlwaysMatchExtractValueFunctor
     {
-        AlwaysMatchExtractValueFunctor(value_type& arValue) : pValue(&arValue) {}
-        value_type* pValue;
+        AlwaysMatchExtractValueFunctor(value_type& arValue) : pValueStore(&arValue) {}
+        value_type* pValueStore;
     };
 
     template <class F>
@@ -1216,10 +1216,10 @@ protected:
 
 public:
     uint8_t unk08[0x48];
-    BSSpinLock queueLock;           // +0x50
+    BSSpinLock kQueueLock;           // +0x50
     uint8_t unk58[0x10];
     QueueTable queuedObjects;       // +0x68
-    PendingArray pending; // +0x90
+    PendingArray kQueuedAliases; // +0x90
 };
 }
 
@@ -1228,10 +1228,10 @@ public:
 void GameScript::ObjectBindPolicy::ClearAllBoundInfoImpl()
 {
     MemoryContextScope context(0x16);
-    BSAutoLock<BSSpinLock> guard(queueLock);
+    BSAutoLock<BSSpinLock> guard(kQueueLock);
     ClearQueuedObjects kclearFunctor;
     queuedObjects.KillTable(kclearFunctor, true);
-    pending.Free();
+    kQueuedAliases.Free();
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_ClearAllBoundInfoImpl
 
@@ -1239,7 +1239,7 @@ void GameScript::ObjectBindPolicy::ClearAllBoundInfoImpl()
 namespace ns_GameScript_ObjectBindPolicy_ConvertProperties_BSTSmartPointer {
 extern __declspec(thread) unsigned etMemContextS;
 class BSFixedString {
-  const char *data;
+  const char *pData;
 
 public:
   ~BSFixedString();
@@ -1302,9 +1302,9 @@ template <class T> void SwapField(T &l, T &r) {
 template <class K, class V> class BSTScrapHashMap {
 public:
   struct Entry {
-    K name;
-    V value;
-    Entry *next;
+    K Key;
+    V Value;
+    Entry *pNext;
   };
   size_t storageBase;
   unsigned tableState, capacity, freeCount, freeOffset;
@@ -1330,23 +1330,23 @@ struct ScriptVM {
 };
 namespace GameScript {
 struct ConvertPropertyFunctor {
-  unsigned __int64 target;
-  TypePtr type;
-  ScriptVM *vm;
-  void *policy;
-  PropertyMap *properties;
-  unsigned nonConverted;
-  bool constOnly;
+  unsigned __int64 hCObjHandle;
+  TypePtr pObjType;
+  ScriptVM *rVM;
+  void *pBindInterface;
+  PropertyMap *rTargetMap;
+  unsigned uiNonConvertedProperties;
+  bool bConstOnly;
   ConvertPropertyFunctor(unsigned __int64 ref, const TypePtr &t, ScriptVM *v,
                          void *p, PropertyMap &map, bool c)
-      : target(ref), type(t), vm(v), policy(p), properties(&map),
-        nonConverted(0), constOnly(c) {}
+      : hCObjHandle(ref), pObjType(t), rVM(v), pBindInterface(p), rTargetMap(&map),
+        uiNonConvertedProperties(0), bConstOnly(c) {}
 };
 extern int GameScript_ConvertPropertyFunctor_operator_call(ConvertPropertyFunctor *, const BSFixedString &,
                          const void *);
 class ObjectBindPolicy {
-  ScriptVM *vm;
-  void *policy;
+  ScriptVM *pVM;
+  void *pBindInterface;
 
 protected:
   virtual void ConvertProperties(unsigned __int64,
@@ -1367,10 +1367,10 @@ void ObjectBindPolicy::ConvertProperties(
   MemoryContext context(etMemContextS);
   {
     TypePtr pobjType;
-    if (vm->ops->GetType(vm, akBoundScript.ptr->typeName, pobjType) &&
+    if (pVM->ops->GetType(pVM, akBoundScript.ptr->typeName, pobjType) &&
         pobjType.ptr) {
       PropertyMap tempProperties(akBoundScript.ptr->countAndFlags >> 3);
-      ConvertPropertyFunctor kfunctor(auiCObjTarget, pobjType, vm, policy,
+      ConvertPropertyFunctor kfunctor(auiCObjTarget, pobjType, pVM, pBindInterface,
                                       tempProperties, abConstOnly);
       const BSScript::BoundScript *script = akBoundScript.ptr;
       unsigned count = script->countAndFlags >> 3;
@@ -1380,14 +1380,14 @@ void ObjectBindPolicy::ConvertProperties(
         result = GameScript_ConvertPropertyFunctor_operator_call(&kfunctor, prop.name, prop.simpleValue);
       }
       tempProperties.Swap(arkProperties);
-      aruiNonConvertedProperties = kfunctor.nonConverted;
+      aruiNonConvertedProperties = kfunctor.uiNonConvertedProperties;
     } else {
       PropertyMap::Entry *p = arkProperties.entries;
       if (p) {
         for (unsigned n = arkProperties.capacity; n--; ++p)
-          if (p->next) {
-            BSTScatterTableKernel_NoOpFunctor_Variable(p->name, p->value);
-            p->next = 0;
+          if (p->pNext) {
+            BSTScatterTableKernel_NoOpFunctor_Variable(p->Key, p->Value);
+            p->pNext = 0;
             p->~Entry();
           }
         arkProperties.allocator->Deallocate(arkProperties.entries);
@@ -1431,14 +1431,14 @@ template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer()
     {
-        T* pOld = pObject;
+        T* pOld = pPtr;
         if (pOld && _InterlockedDecrement(&pOld->uiRefCount) == 0)
             delete pOld;
     }
-    T* pObject;
+    T* pPtr;
 };
 
 namespace BSScript
@@ -1453,7 +1453,7 @@ namespace BSScript
         static void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
 
         volatile long uiRefCount;   // 00
-        BSFixedString sClassName;   // 08
+        BSFixedString sType;   // 08
     };
 
     class ObjectBindPolicy
@@ -1737,14 +1737,14 @@ template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer()
     {
-        T* pOld = pObject;
+        T* pOld = pPtr;
         if (pOld && _InterlockedDecrement(&pOld->uiRefCount) == 0)
             delete pOld;
     }
-    T* pObject;
+    T* pPtr;
 };
 
 namespace BSScript
@@ -1759,7 +1759,7 @@ namespace BSScript
         static void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
 
         volatile long uiRefCount;   // 00
-        BSFixedString sClassName;   // 08
+        BSFixedString sType;   // 08
     };
 
     class ObjectBindPolicy
@@ -1916,14 +1916,14 @@ template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer()
     {
-        T* pOld = pObject;
+        T* pOld = pPtr;
         if (pOld && _InterlockedDecrement(&pOld->uiRefCount) == 0)
             delete pOld;
     }
-    T* pObject;
+    T* pPtr;
 };
 
 namespace BSScript
@@ -1938,7 +1938,7 @@ namespace BSScript
         static void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
 
         volatile long uiRefCount;   // 00
-        BSFixedString sClassName;   // 08
+        BSFixedString sType;   // 08
     };
 
     class ObjectBindPolicy
@@ -2393,14 +2393,14 @@ template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer()
     {
-        T* pOld = pObject;
+        T* pOld = pPtr;
         if (pOld && _InterlockedDecrement(&pOld->uiRefCount) == 0)
             delete pOld;
     }
-    T* pObject;
+    T* pPtr;
 };
 
 namespace BSScript
@@ -2415,7 +2415,7 @@ namespace BSScript
         static void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
 
         volatile long uiRefCount;   // 00
-        BSFixedString sClassName;   // 08
+        BSFixedString sType;   // 08
     };
 
     class ObjectBindPolicy
@@ -2589,15 +2589,15 @@ namespace BSScript
     class PropertyTypeInfo
     {
     public:
-        BSFixedString parentObjName;
-        BSFixedString propertyName;
-        TypeInfo type;
-        unsigned int permissions;
-        SmartPtr<IFunction> getFunction;
-        SmartPtr<IFunction> setFunction;
-        unsigned int autoVarIndex;
-        unsigned int userFlags;
-        BSFixedString docString;
+        BSFixedString sParentObjName;
+        BSFixedString sPropertyName;
+        TypeInfo kType;
+        unsigned int ePermissions;
+        SmartPtr<IFunction> kGetFunction;
+        SmartPtr<IFunction> kSetFunction;
+        unsigned int uiAutoVarIndex;
+        unsigned int uiUserFlags;
+        BSFixedString sDocString;
     };
 
     class ObjectTypeInfo : public IComplexType
@@ -2613,10 +2613,10 @@ namespace BSScript
     class Variable
     {
     public:
-        Variable() : value(0) { varType = 0u; }
+        Variable() : uiValue(0) { VarType = 0u; }
         ~Variable() { Cleanup(); }
-        TypeInfo varType;
-        unsigned __int64 value;
+        TypeInfo VarType;
+        unsigned __int64 uiValue;
     private:
         void Cleanup();
     };
@@ -2827,27 +2827,27 @@ namespace
         if ((*(const unsigned int*)&aValue & 0xffff0000) != 0x30000)
         {
             BSScript::PropertyTypeInfo propType = mpTypeInfo->GetProperty(asPropName, true);
-            if (propType.type.GetRawType() == 0)
+            if (propType.kType.GetRawType() == 0)
             {
                 BSScript::SmartPtr<BSScript::ObjectTypeInfo> pParent = mpTypeInfo->parentTypeInfo;
-                while (pParent && propType.type.GetRawType() == 0)
+                while (pParent && propType.kType.GetRawType() == 0)
                 {
                     propType = pParent->GetProperty(asPropName, true);
                     pParent = pParent->GetParent();
                 }
             }
 
-            if (mbConstOnly && (propType.autoVarIndex == 0xffffffffu || !mpTypeInfo->GetVariableIsConst(propType.autoVarIndex, true)))
+            if (mbConstOnly && (propType.uiAutoVarIndex == 0xffffffffu || !mpTypeInfo->GetVariableIsConst(propType.uiAutoVarIndex, true)))
             {
                 ++mCount;
             }
             else
             {
                 AutoMemContextScope memScope;
-                if (propType.type.GetRawType() != 0)
+                if (propType.kType.GetRawType() != 0)
                 {
                     BSScript::Variable newVar;
-                    if (ConvertSimpleValueToVar(aValue, BSScript::TypeInfo(propType.type), asPropName, "Property", newVar))
+                    if (ConvertSimpleValueToVar(aValue, BSScript::TypeInfo(propType.kType), asPropName, "Property", newVar))
                     {
                         BSScript::VariableTable& table = mpObject->variables;
                         uint32_t crc;
@@ -2924,9 +2924,9 @@ class Variable
 public:
     Variable()
     {
-        typeInfo.type = 0;
-        typeInfo.rawType = 0;
-        value = 0;
+        VarType.type = 0;
+        VarType.rawType = 0;
+        uiValue = 0;
     }
 
     ~Variable()
@@ -2943,14 +2943,14 @@ public:
 private:
     void Cleanup();
     void Assign(const Variable& other);
-    TypeInfo typeInfo;
-    uint64_t value;
+    TypeInfo VarType;
+    uint64_t uiValue;
 };
 
 struct Array
 {
-    uint64_t unknown00, unknown08, unknown10;
-    Variable* data;
+    uint64_t unknown00, ElementType, ElementsLock;
+    Variable* ElementsA_pBuffer;
 };
 }
 
@@ -2959,27 +2959,27 @@ bool GameScript_ConvertPropertyFunctor_ConvertSimpleValueToVar(void* context, vo
 
 struct PropertyArrayBinding
 {
-    const BSScript::TypeInfo* arrayType;
-    bool* success;
-    void* context;
-    void* property;
-    BSScript::Array** array;
-    uint32_t* index;
+    const BSScript::TypeInfo* aDestType;
+    bool* bretVal;
+    void* __this;
+    void* asPropName;
+    BSScript::Array** pnewArray;
+    uint32_t* uicurDest;
 };
 
 // src: reasoned name; converts and stores an element of a Papyrus property array
 int BindPropertyArrayElement(PropertyArrayBinding* binding, void* aElementValue)
 {
-    const BSScript::TypeInfo* arrayType = binding->arrayType;
+    const BSScript::TypeInfo* arrayType = binding->aDestType;
     BSScript::Variable newVar;
     BSScript::TypeInfo elementTypeInfo = *arrayType;
     elementTypeInfo.SetScalar();
-    *binding->success = GameScript_ConvertPropertyFunctor_ConvertSimpleValueToVar(binding->context, aElementValue, elementTypeInfo, binding->property,
+    *binding->bretVal = GameScript_ConvertPropertyFunctor_ConvertSimpleValueToVar(binding->__this, aElementValue, elementTypeInfo, binding->asPropName,
                                       "Element of array in property", newVar);
-    if (*binding->success)
-        (*binding->array)->data[*binding->index] = newVar;
-    ++*binding->index;
-    return *binding->success ? 1 : 0;
+    if (*binding->bretVal)
+        (*binding->pnewArray)->ElementsA_pBuffer[*binding->uicurDest] = newVar;
+    ++*binding->uicurDest;
+    return *binding->bretVal ? 1 : 0;
 }
 }   // namespace ns_BGSGameScriptObjectBindPolicy_lambda_db77b269_operator_call
 
@@ -2995,7 +2995,7 @@ public:
     void BSFixedString_ctor();
     const char* QString() const;
 
-    void* data;
+    void* pData;
 };
 
 int FormatTextBuffer(char* buffer, unsigned __int64 size, const char* format, ...);
@@ -3086,17 +3086,17 @@ public:
 
 struct BindTarget
 {
-    void* type;                    // 00
-    NamedObject* script;           // 08
-    IVirtualMachine* provider;    // 10
+    void* hCObjHandle;                    // 00
+    NamedObject* pObjType;           // 08
+    IVirtualMachine* rVM;    // 10
 };
 
 struct StructBindError
 {
-    BindTarget* target;            // 00
-    const char** kind;             // 08
-    BSFixedString* propertyName;   // 10
-    NamedObject** structType;      // 18
+    BindTarget* __this;            // 00
+    const char** asElementErrorName;             // 08
+    BSFixedString* asPropName;   // 10
+    NamedObject** pstructType;      // 18
 
     void BGSGameScriptObjectBindPolicy_lambda_cf21a741_operator_call(BSFixedString& message) const;
 };
@@ -3105,11 +3105,11 @@ struct StructBindError
 void StructBindError::BGSGameScriptObjectBindPolicy_lambda_cf21a741_operator_call(BSFixedString& arsError) const
 {
     BSFixedString sobjAttachedToString;
-    target->provider->GetObjectHandlePolicy()->GetTypeName(target->type, sobjAttachedToString);
+    __this->rVM->GetObjectHandlePolicy()->GetTypeName(__this->hCObjHandle, sobjAttachedToString);
     char smsg[512];
     FormatTextBuffer(smsg, sizeof(smsg), "%s %s on script %s attached to %s cannot be bound because a struct of type %s could not be created",
-        *kind, propertyName->QString(), target->script->name.QString(), sobjAttachedToString.QString(),
-        (*structType)->name.QString());
+        *asElementErrorName, asPropName->QString(), __this->pObjType->name.QString(), sobjAttachedToString.QString(),
+        (*pstructType)->name.QString());
     arsError = smsg;
 }
 }   // namespace ns_BGSGameScriptObjectBindPolicy_lambda_cf21a741_operator_call
@@ -3130,7 +3130,7 @@ public:
     BSFixedString& operator=(const char* str);
 
 private:
-    void* m_data;
+    void* pData;
 };
 
 // The engine's printf-style message builder.
@@ -3225,18 +3225,18 @@ struct IObjectHandlePolicy {
 
 // The script object the lambda walks.
 struct ScriptObject {
-    void* attachedTo;        // +0x00  what the form is attached to
-    NamedObject* name;       // +0x08  its name
-    IVirtualMachine* owner;      // +0x10  the object that knows the attached form
+    void* hCObjHandle;        // +0x00  what the form is attached to
+    NamedObject* pObjType;       // +0x08  its name
+    IVirtualMachine* rVM;      // +0x10  the object that knows the attached form
 };
 
 // The lambda's captured state.
 struct BindState {
-    ScriptObject** script;         // +0x00
-    const char** messageArg;       // +0x08
-    BSFixedString* subjectName;    // +0x10
-    BSFixedString* targetName;     // +0x18
-    NamedObject** objectName;      // +0x20
+    ScriptObject** __this;         // +0x00
+    const char** asElementErrorName;       // +0x08
+    BSFixedString* asPropName;    // +0x10
+    BSFixedString* asElementName;     // +0x18
+    NamedObject** pstructType;      // +0x20
 };
 
 void BGSGameScriptObjectBindPolicy_lambda_9ca7a24b_operator_call(BindState* state, BSFixedString* arsError)
@@ -3244,16 +3244,16 @@ void BGSGameScriptObjectBindPolicy_lambda_9ca7a24b_operator_call(BindState* stat
     BSFixedString sobjAttachedToString;
     char smsg[0x200];
 
-    IObjectHandlePolicy* form = (*state->script)->owner->GetObjectHandlePolicy();
-    form->ConvertHandleToString((*state->script)->attachedTo, &sobjAttachedToString);
+    IObjectHandlePolicy* form = (*state->__this)->rVM->GetObjectHandlePolicy();
+    form->ConvertHandleToString((*state->__this)->hCObjHandle, &sobjAttachedToString);
 
     FormatTextBuffer(smsg, sizeof(smsg), "warning: %s %s on script %s attached to %s has a value for variable %s on struct %s, but the struct no longer contains that variable. Skipping.",
-                     *state->messageArg,
-                     state->subjectName->QString(),
-                     (*state->script)->name->name.QString(),
+                     *state->asElementErrorName,
+                     state->asPropName->QString(),
+                     (*state->__this)->pObjType->name.QString(),
                      sobjAttachedToString.QString(),
-                     state->targetName->QString(),
-                     (*state->objectName)->name.QString());
+                     state->asElementName->QString(),
+                     (*state->pstructType)->name.QString());
 
     *arsError = smsg;
 }
@@ -3281,10 +3281,10 @@ struct FixedLengthMemoryManagementPol_512
     char buffer[512];
 };
 
-struct BSStringT_512 : FixedLengthMemoryManagementPol_512
+struct BSStaticStringT_512 : FixedLengthMemoryManagementPol_512
 {
-    BSStringT_512() : pString(0), sLen(0), sMaxLen(0) {}
-    ~BSStringT_512() { pString = 0; }
+    BSStaticStringT_512() : pString(0), sLen(0), sMaxLen(0) {}
+    ~BSStaticStringT_512() { pString = 0; }
     const char* c_str() const { return pString ? pString : ""; }
 
     char* pString;
@@ -3292,7 +3292,7 @@ struct BSStringT_512 : FixedLengthMemoryManagementPol_512
     uint16_t sMaxLen;
 };
 
-int BSStringT_char_512_FixedLengthMemoryManagementPol_SPrintF(BSStringT_512* apString, const char* apFormat, ...);   // BSStringT<char,512,...>::SPrintF
+int BSStringT_char_512_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_512* apString, const char* apFormat, ...);   // BSStringT<char,512,...>::SPrintF
 
 class IObjectHandlePolicy
 {
@@ -3317,9 +3317,9 @@ public:
 
 struct BindErrorLambda
 {
-    IObjectHandlePolicy& rPolicy;
-    uint64_t& rHandle;
-    const BSFixedString& rScriptName;
+    IObjectHandlePolicy& rhandlePolicy;
+    uint64_t& auiObject;
+    const BSFixedString& sscriptType;
 
     void BGSGameScriptObjectBindPolicy_lambda_ed07b502_operator_call(BSFixedString& arsError) const;
 };
@@ -3328,9 +3328,9 @@ struct BindErrorLambda
 void BindErrorLambda::BGSGameScriptObjectBindPolicy_lambda_ed07b502_operator_call(BSFixedString& arsError) const
 {
     BSFixedString sobjName;
-    rPolicy.ConvertHandleToString(rHandle, sobjName);
-    BSStringT_512 smsg;
-    BSStringT_char_512_FixedLengthMemoryManagementPol_SPrintF(&smsg, "Unable to bind script %s to %s because their base types do not match", rScriptName.QString(), sobjName.QString());
+    rhandlePolicy.ConvertHandleToString(auiObject, sobjName);
+    BSStaticStringT_512 smsg;
+    BSStringT_char_512_FixedLengthMemoryManagementPol_SPrintF(&smsg, "Unable to bind script %s to %s because their base types do not match", sscriptType.QString(), sobjName.QString());
     arsError = smsg.c_str();
 }
 }   // namespace ns_BGSGameScriptObjectBindPolicy_lambda_ed07b502_operator_call
@@ -3512,10 +3512,10 @@ public:
 class Variable
 {
 public:
-	Variable(const TypeInfo& arType) : kType(arType), uiValue(0) {}
+	Variable(const TypeInfo& arType) : VarType(arType), uiValue(0) {}
 	void FromStruct(const BSTSmartPointer<Struct, BSTSmartPointerIntrusiveRefCount>& aspStruct);
 
-	TypeInfo kType;
+	TypeInfo VarType;
 	uint64_t uiValue;
 };
 
@@ -3680,8 +3680,8 @@ public:
     BSPointerHandle<TESObjectREFR> GetOriginalReferenceHandle() const throw();
 
     void* pVTable;
-    BaseExtraList kExtraData;    // 0x08
-    BSReadWriteLock kExtraRWLock;   // 0x20
+    BaseExtraList ExtraData;    // 0x08
+    BSReadWriteLock ExtraRWLock;   // 0x20
 };
 
 class TESBoundObject;
@@ -3724,21 +3724,21 @@ namespace GameScript
         {
             ExtraDataList* pExtra = arStack.pExtra;
             {
-                BSAutoWriteLock kLock(&pExtra->kExtraRWLock);
-                pExtra->kExtraData.RemoveExtra(EXTRA_UNIQUE_ID);   // the unique ID
+                BSAutoWriteLock kLock(&pExtra->ExtraRWLock);
+                pExtra->ExtraData.RemoveExtra(EXTRA_UNIQUE_ID);   // the unique ID
             }
             bool bHasOriginal;
             {
-                BSAutoReadLock kLock(&pExtra->kExtraRWLock);
-                bHasOriginal = pExtra->kExtraData.HasExtra(EXTRA_REFERENCE_HANDLE);   // the original reference
+                BSAutoReadLock kLock(&pExtra->ExtraRWLock);
+                bHasOriginal = pExtra->ExtraData.HasExtra(EXTRA_REFERENCE_HANDLE);   // the original reference
             }
             if (bHasOriginal)
             {
                 NiPointer<TESObjectREFR> sprefr = GetSmartPointer(pExtra->GetOriginalReferenceHandle());
                 if (ShouldRemoveOriginal(sprefr))
                 {
-                    BSAutoWriteLock kLock(&pExtra->kExtraRWLock);
-                    pExtra->kExtraData.RemoveExtra(EXTRA_REFERENCE_HANDLE);
+                    BSAutoWriteLock kLock(&pExtra->ExtraRWLock);
+                    pExtra->ExtraData.RemoveExtra(EXTRA_REFERENCE_HANDLE);
                 }
             }
         }

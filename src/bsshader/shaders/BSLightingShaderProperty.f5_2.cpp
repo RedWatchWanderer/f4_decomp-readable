@@ -116,17 +116,17 @@ class NiTexture;
 class BSEffectShaderData {
 public:
     unsigned char effectData[0x20];
-    NiTexture* spEnvironmentTexture;
+    NiTexture* spBlockOutTexture;
     unsigned char colorData[0x74 - 0x28];
-    unsigned int uiBlendMode;
+    unsigned int eDestBlend;
     unsigned char clampData[0x7d - 0x78];
-    bool bFalloff;
-    bool bFalloffColor;
-    bool bGrayscaleToPaletteAlpha;
-    bool bSoft;
-    bool bNoAlphaTest;
-    bool bGrayscaleToPaletteColor;
-    bool bAlphaBlend;
+    bool bGrayscaleToColor;
+    bool bGrayscaleToAlpha;
+    bool bIgnoreTextureAlpha;
+    bool bBaseTextureProjectedUVs;
+    bool bIgnoreBaseGeomTexAlpha;
+    bool bLighting;
+    bool bAlpha;
 };
 
 class BSGeometry : public NiAVObject {
@@ -231,7 +231,7 @@ public:
     unsigned char eAccumulationHint;
     unsigned char ucExtraParam;
     unsigned char ucLODMode;
-    bool b1stPerson;
+    bool bFirstPerson;
     unsigned char ucNumLights;
 };
 
@@ -241,7 +241,7 @@ public:
     NiCamera* m_pkCamera;
     unsigned char sortData[0xb0 - 0x18];
     bool b1stPerson;
-    bool bDepthPrePass;
+    bool bZPrePass;
 };
 
 class BSShaderProperty : public NiRefObject {
@@ -544,14 +544,14 @@ BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses(
                 if (!(flags & FlagMask(BSSP_MODEL_SPACE_NORMALS))) depth |= 0x18;
                 depth |= 0x1000;
                 if (apGeom->IsBSMergeInstancedTriShape()) depth |= 0xa00000;
-                pass->b1stPerson = true;
+                pass->bFirstPerson = true;
                 pass = passes->Replace(pass, BSUtilityShader_pInstance, this, apGeom, depth);
                 pass->SetLights(0, 0);
                 next = pass->pNext;
                 pass->eAccumulationHint = 6;
-                pass->b1stPerson = true;
+                pass->bFirstPerson = true;
             } else if (apAccumulator->b1stPerson)
-                pass->b1stPerson = true;
+                pass->bFirstPerson = true;
 
             unsigned int technique = 0x2002;
             if (!(flags & FlagMask(BSSP_MODEL_SPACE_NORMALS))) technique = 0x1a;
@@ -584,7 +584,7 @@ BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses(
             if (useTreeTechnique) technique |= 0x80;
             if ((flags & FlagMask(BSSP_GREYSCALE_TO_PALETTE_COLOR)) && !(flags & FlagMask(BSSP_FACE)) && !(flags & FlagMask(BSSP_SKIN_TINT)))
                 technique |= 0x4000000;
-            if (pEffectData && pEffectData->spEnvironmentTexture) technique |= 0x1000000;
+            if (pEffectData && pEffectData->spBlockOutTexture) technique |= 0x1000000;
             if (apGeom->ucType == 15)
                 technique |= 0x10000140;
             else if (apGeom->IsBSMergeInstancedTriShape())
@@ -618,7 +618,7 @@ BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses(
             }
             bool merged = (technique & 0x10000000) && (technique & 0x8000000);
             unsigned int excluded = 0x23480684 | (merged ? 0 : 0x10000000);
-            if (pass->eAccumulationHint != 3 && !(technique & excluded) && apAccumulator->bDepthPrePass) {
+            if (pass->eAccumulationHint != 3 && !(technique & excluded) && apAccumulator->bZPrePass) {
                 unsigned int triangles;
                 BSMergeInstancedTriShape* pMergeInstancedShape = apGeom->IsBSMergeInstancedTriShape();
                 if (pMergeInstancedShape)
@@ -655,15 +655,15 @@ BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses(
             if (flags & FlagMask(BSSP_VERTEX_COLORS)) technique = 0x205;
             if (flags & FlagMask(BSSP_SKINNED)) technique |= 2;
             if (!(flags & FlagMask(BSSP_MODEL_SPACE_NORMALS))) technique |= 0x800000;
-            if (effect->bFalloff) technique |= 0x2000;
-            if (effect->bFalloffColor) technique |= 0x4000;
-            if (effect->bGrayscaleToPaletteAlpha) technique |= 0x8000;
-            if (effect->bSoft) technique |= 0x800;
-            if (!effect->bNoAlphaTest && alpha && alpha->GetAlphaTesting()) technique |= 0x20000;
-            if (effect->bGrayscaleToPaletteColor) technique |= 0x400;
-            if (!effect->uiBlendMode) technique |= 0x20;
+            if (effect->bGrayscaleToColor) technique |= 0x2000;
+            if (effect->bGrayscaleToAlpha) technique |= 0x4000;
+            if (effect->bIgnoreTextureAlpha) technique |= 0x8000;
+            if (effect->bBaseTextureProjectedUVs) technique |= 0x800;
+            if (!effect->bIgnoreBaseGeomTexAlpha && alpha && alpha->GetAlphaTesting()) technique |= 0x20000;
+            if (effect->bLighting) technique |= 0x400;
+            if (!effect->eDestBlend) technique |= 0x20;
             pass = passes->Replace(next, BSEffectShader_pInstance, this, apGeom, technique);
-            pass->eAccumulationHint = fade < 1.0f || effect->bAlphaBlend ? 1 : 0;
+            pass->eAccumulationHint = fade < 1.0f || effect->bAlpha ? 1 : 0;
             pass->ucLODMode = lod;
             pass->SetLights(0, 0);
             next = pass->pNext;
@@ -784,16 +784,16 @@ class NiTexture;
 class BSEffectShaderData {
 public:
     unsigned char effectData[0x20];
-    NiTexture* spEnvironmentTexture;
+    NiTexture* spBlockOutTexture;
     unsigned char colorData[0x74 - 0x28];
-    unsigned int uiBlendMode;
+    unsigned int eDestBlend;
     unsigned char clampData[0x7d - 0x78];
-    bool bFalloff;
-    bool bFalloffColor;
-    bool bGrayscaleToPaletteAlpha;
-    bool bSoft;
-    bool bNoAlphaTest;
-    bool bGrayscaleToPaletteColor;
+    bool bGrayscaleToColor;
+    bool bGrayscaleToAlpha;
+    bool bIgnoreTextureAlpha;
+    bool bBaseTextureProjectedUVs;
+    bool bIgnoreBaseGeomTexAlpha;
+    bool bLighting;
 };
 
 class BSGeometry : public NiAVObject {
@@ -821,7 +821,7 @@ public:
     unsigned char eAccumulationHint;
     unsigned char ucExtraParam;
     unsigned char ucLODMode;
-    unsigned char ucPad;
+    unsigned char bFirstPerson;
     unsigned char ucNumLights;
 };
 
@@ -1206,25 +1206,25 @@ void BSLightingShaderProperty::GetRenderPasses_Forward(BSGeometry* apGeom, unsig
                     uimembraneTechnique |= 2;
                 if (!(ulLocalFlags & FlagMask(BSSP_MODEL_SPACE_NORMALS)))
                     uimembraneTechnique |= 0x800000;
-                if (pEffect->bFalloff)
+                if (pEffect->bGrayscaleToColor)
                     uimembraneTechnique |= 0x2000;
-                if (pEffect->bFalloffColor)
+                if (pEffect->bGrayscaleToAlpha)
                     uimembraneTechnique |= 0x4000;
-                if (pEffect->bGrayscaleToPaletteAlpha)
+                if (pEffect->bIgnoreTextureAlpha)
                     uimembraneTechnique |= 0x8000;
-                if (pEffect->bSoft)
+                if (pEffect->bBaseTextureProjectedUVs)
                     uimembraneTechnique |= 0x800;
-                if (!pEffect->bNoAlphaTest && pAlpha && pAlpha->GetAlphaTesting())
+                if (!pEffect->bIgnoreBaseGeomTexAlpha && pAlpha && pAlpha->GetAlphaTesting())
                     uimembraneTechnique |= 0x20000;
-                if (pEffect->bGrayscaleToPaletteColor)
+                if (pEffect->bLighting)
                     uimembraneTechnique |= 0x400;
-                if (pEffect->uiBlendMode == 0)
+                if (pEffect->eDestBlend == 0)
                     uimembraneTechnique |= 0x20;
                 pPass = pForwardPasses->Replace(pNext, BSEffectShader_pInstance, this, apGeom, uimembraneTechnique);
                 pNext = pPass->pNext;
                 pPass->eAccumulationHint = fFade < 1.0f ? 1 : 3;
                 pPass->SetLights(0, 0);
-                if (pEffect->spEnvironmentTexture) {
+                if (pEffect->spBlockOutTexture) {
                     for (BSRenderPass* pCurrent = pForwardPasses->pPassList; pCurrent; pCurrent = pCurrent->pNext) {
                         switch (pCurrent->eAccumulationHint) {
                         case 0:

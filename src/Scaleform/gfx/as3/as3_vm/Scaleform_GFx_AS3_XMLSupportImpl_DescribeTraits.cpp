@@ -529,7 +529,7 @@ public:
   ASString CreateConstString(const char* pstr) { return ASString(CreateConstStringNode(pstr, strlen(pstr), 0)); }
   ASString CreateString(const char* pstr, UPInt length) { return ASString(CreateStringNode(pstr, length)); }
 private:
-  UPInt unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
+  UPInt unk00, unk08, StringSet, pHeap, pFreeStringNodes, pStringNodePages, pFreeTextBuffers, pTextBufferPages;
   ASStringNode EmptyStringNode;
   ASStringNode NullStringNode;
 };
@@ -773,7 +773,7 @@ public:
 private:
   UInt32 Flags;
   SInt32 RetTypeInd;
-  SInt32 NameInd;
+  SInt32 MethodBodyInfoInd;
   ArrayLH<UInt32, 338, ArrayDefaultPolicy> ParamTypes;
   ArrayLH<ValueDetail*, 338, ArrayDefaultPolicy> OptionalParams;
 };
@@ -813,7 +813,7 @@ private:
 class ConstPool
 {
 public:
-  const Multiname& GetMultiname(UPInt ind) const { return ConstMultiname[ind]; }
+  const Multiname& GetMultiname(UPInt ind) const { return const_multiname[ind]; }
 private:
   UInt32 DoubleCount;
   const UByte* Doubles;
@@ -822,8 +822,8 @@ private:
   ArrayLH<UPInt, 339, ArrayDefaultPolicy> ConstStr;
   ArrayLH<UPInt, 339, ArrayDefaultPolicy> ConstNamespace;
   ArrayLH<UPInt, 339, ArrayDefaultPolicy> ConstNsSet;
-  ArrayLH<Multiname, 339, ArrayDefaultPolicy> ConstMultiname;
-  UPInt AnyNs00, AnyNs08, AnyNs10;
+  ArrayLH<Multiname, 339, ArrayDefaultPolicy> const_multiname;
+  UPInt AnyNs00, any_namespace_NameURI_pStr, any_namespace_NameURI_Size;
 };
 
 class MethodTable
@@ -1068,7 +1068,7 @@ public:
   inline VM& GetVM() const;
 private:
   SPtr<Traits> pTraits;
-  UPInt unk30, unk38;
+  UPInt DynAttrs, pUserDataHolder;
 };
 
 inline void Value::AddRefObject() const
@@ -1220,8 +1220,8 @@ public:
 private:
   VM& VMRef;
   SPtr<VMAppDomain> AppDomain;
-  UPInt unk38, unk40, unk48, unk50, unk58, unk60;
-  UPInt unk68, unk70, unk78, unk80, unk88, unk90;
+  UPInt IntNamespaces, IntNamespaceSets_Data_Data, IntNamespaceSets_Data_Size, IntNamespaceSets_Data_Policy, IntStrings_Data_Data, IntStrings_Data_Size;
+  UPInt IntStrings_Data_Policy, ActivationTraitsCache, LoadedClasses_Data_Data, LoadedClasses_Data_Size, LoadedClasses_Data_Policy, ASStringNodeSet;
 };
 
 class VMAbcFile : public VMFile
@@ -1507,7 +1507,7 @@ private:
   SPtr<Object> pConstructor;
   SPtr<const Traits> pParent;
   VTable* pVTable;
-  UPInt unkA0, unkA8, unkB0, unkB8, unkC0;
+  UPInt unkA0, InitScope_Data_Data, InitScope_Data_Size, InitScope_Data_Policy, InitScope_Data_pHeap;
 };
 
 namespace InstanceTraits

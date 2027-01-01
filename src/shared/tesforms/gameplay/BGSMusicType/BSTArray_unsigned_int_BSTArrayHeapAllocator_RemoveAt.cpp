@@ -6,11 +6,11 @@ template <class T>
 class BSTArrayIterator
 {
 public:
-    BSTArrayIterator(T* item) : ptr(item) {}
-    BSTArrayIterator(const BSTArrayIterator& other) : ptr(other.ptr) {}
+    BSTArrayIterator(T* item) : pCurrent(item) {}
+    BSTArrayIterator(const BSTArrayIterator& other) : pCurrent(other.pCurrent) {}
     ~BSTArrayIterator() {}
 
-    T* ptr;
+    T* pCurrent;
 };
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
@@ -38,7 +38,7 @@ public:
         }
     }
 
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.pCurrent - static_cast<T*>(this->data)); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
 };

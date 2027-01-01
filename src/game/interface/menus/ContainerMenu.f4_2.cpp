@@ -130,9 +130,9 @@ public:
     template <class F>
     void ForEachEntry(const F& functor) const
     {
-        InventoryUserUIInterfaceEntry* it = entryCount == 0 ? 0 : entries;
-        InventoryUserUIInterfaceEntry* last = entryCount == 0 ? 0 : entries + entryCount;
-        for (; it != last && !listChanged; ++it) {
+        InventoryUserUIInterfaceEntry* it = StackedEntriesA_iSize == 0 ? 0 : StackedEntriesA_pBuffer;
+        InventoryUserUIInterfaceEntry* last = StackedEntriesA_iSize == 0 ? 0 : StackedEntriesA_pBuffer + StackedEntriesA_iSize;
+        for (; it != last && !bEntriesInvalid; ++it) {
             if (functor(*it) == BSContainer::kStop) {
                 break;
             }
@@ -140,12 +140,12 @@ public:
     }
 
     uint8_t pad00[0x60];
-    InventoryUserUIInterfaceEntry* entries;   // +60
-    uint32_t entryCapacity;
+    InventoryUserUIInterfaceEntry* StackedEntriesA_pBuffer;   // +60
+    uint32_t StackedEntriesA_iAllocSize;
     uint32_t pad6C;
-    uint32_t entryCount;                      // +70
+    uint32_t StackedEntriesA_iSize;                      // +70
     uint32_t pad74;
-    bool listChanged;                         // +78
+    bool bEntriesInvalid;                         // +78
     uint8_t pad79[7];
 };
 
@@ -344,18 +344,18 @@ public:
 };
 
 struct InventoryUserUIInterfaceEntry {
-    InventoryInterface::Handle invHandle;
-    BSTSmallArray<uint32_t, 2> stackIndex;
+    InventoryInterface::Handle hInvHandle;
+    BSTSmallArray<uint32_t, 2> usStackIndexA;
 };
 
 class BSScrapArrayAllocator {
 public:
-    BSScrapArrayAllocator() : pScrapHeap(0), data(0), capacity(0) {}
+    BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {}
     void Deallocate();
 
     ScrapHeap* pScrapHeap;
-    void* data;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 struct BSTArrayBasePart : BSTArrayBase {
@@ -368,7 +368,7 @@ class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBasePart {
 public:
     ~BSScrapArray()
     {
-        T* pItems = (T*)this->data;
+        T* pItems = (T*)this->pBuffer;
         if (pItems) {
             const uint32_t n = size;
             for (uint32_t i = 0; i < n; ++i)
@@ -378,18 +378,18 @@ public:
         }
     }
 
-    T* begin() { T* p = (T*)this->data; return !size ? 0 : p; }
-    T* end() { return !size ? 0 : (T*)this->data + size; }
+    T* begin() { T* p = (T*)this->pBuffer; return !size ? 0 : p; }
+    T* end() { return !size ? 0 : (T*)this->pBuffer + size; }
 };
 
 extern bool InventoryUpdateData_bSuppressInventoryUpdateMessages;
 
 struct ItemListPart {
-    InventoryUserUIInterfaceEntry* pData;
+    InventoryUserUIInterfaceEntry* StackedEntriesA_pBuffer;
     uint64_t uiCapacity;
-    uint32_t uiSize;
+    uint32_t StackedEntriesA_iSize;
     uint32_t unk14;
-    bool bStop;
+    bool bEntriesInvalid;
 };
 
 class ContainerMenu;
@@ -397,13 +397,13 @@ class ContainerMenu;
 struct StoreAllMiscCollect {
     int ContainerMenu_lambda_418c70d6_operator_call(const InventoryUserUIInterfaceEntry& arEntry);
 
-    BSScrapArray<InventoryUserUIInterfaceEntry>* pTempInv;
+    BSScrapArray<InventoryUserUIInterfaceEntry>* tempInv;
 };
 
 struct StoreAllMiscTransfer {
     int ContainerMenu_lambda_93da2d36_operator_call(InventoryUserUIInterfaceEntry& arEntry);
 
-    ContainerMenu* pMenu;
+    ContainerMenu* __this;
 };
 
 class ContainerMenuBase {
@@ -461,10 +461,10 @@ void ContainerMenu::StoreAllMiscItems()
     BSScrapArray<InventoryUserUIInterfaceEntry> tempInv;
     {
         StoreAllMiscCollect collect = { &tempInv };
-        InventoryUserUIInterfaceEntry* it = !playerItems.uiSize ? 0 : playerItems.pData;
-        InventoryUserUIInterfaceEntry* itEnd = !playerItems.uiSize ? 0 : playerItems.pData + playerItems.uiSize;
+        InventoryUserUIInterfaceEntry* it = !playerItems.StackedEntriesA_iSize ? 0 : playerItems.StackedEntriesA_pBuffer;
+        InventoryUserUIInterfaceEntry* itEnd = !playerItems.StackedEntriesA_iSize ? 0 : playerItems.StackedEntriesA_pBuffer + playerItems.StackedEntriesA_iSize;
         for (; it != itEnd; ++it) {
-            if (playerItems.bStop || !collect.ContainerMenu_lambda_418c70d6_operator_call(*it))
+            if (playerItems.bEntriesInvalid || !collect.ContainerMenu_lambda_418c70d6_operator_call(*it))
                 break;
         }
     }
@@ -525,9 +525,9 @@ struct EntryList
 struct InventoryUserUIInterfaceEntry
 {
     Handle name;
-    EntryList list;
+    EntryList usStackIndexA;
 
-    InventoryUserUIInterfaceEntry(const InventoryUserUIInterfaceEntry& other) : name(other.name), list(other.list) {}
+    InventoryUserUIInterfaceEntry(const InventoryUserUIInterfaceEntry& other) : name(other.name), usStackIndexA(other.usStackIndexA) {}
 };
 
 struct NamedEntryArray
@@ -585,7 +585,7 @@ class Handle {
 public:
     Handle(const Handle& aruiCopy) { InventoryInterface_Handle_ctor_BGSInventoryInterface(this, aruiCopy); }
 
-    uint32_t uiHandle;
+    uint32_t uiID;
 };
 
 }
@@ -601,26 +601,26 @@ struct Unknown_Allocator {
 };
 
 // A BSTSmallArray<unsigned short, 4>.  src: PC_PDB_2019 BSTSmallArray<unsigned short,4>
-class Unknown_SmallArray {
+class BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8 {
 public:
-    Unknown_SmallArray(const Unknown_SmallArray& aRHS)
+    BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8(const BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8& aRHS)
     {
-        allocator.capacity = 0x80000000;
+        ExtendedBuffer.capacity = 0x80000000;
         BSTArrayBase_ctor(&base);
         aRHS.BSTArray_CopyTo_ushort_8(*this);
     }
 
     // BSTArray<unsigned short,BSTSmallArrayHeapAllocator<8> >::CopyTo  src: f4decomp_symbols.json
-    bool BSTArray_CopyTo_ushort_8(Unknown_SmallArray& arCopy) const;
+    bool BSTArray_CopyTo_ushort_8(BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8& arCopy) const;
 
-    Unknown_Allocator allocator;
+    Unknown_Allocator ExtendedBuffer;
     BSTArrayBase base;
 };
 
 // An inventory item shown by a menu and its stack indices.  src: PC_PDB_2019 InventoryUserUIInterfaceEntry
 struct InventoryUserUIInterfaceEntry {
     InventoryInterface::Handle hInvHandle;
-    Unknown_SmallArray usStackIndexA;
+    BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8 usStackIndexA;
 };
 
 static_assert(sizeof(InventoryUserUIInterfaceEntry) == 32, "InventoryUserUIInterfaceEntry");
@@ -661,12 +661,12 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 class BSScrapArrayAllocator
 {
 public:
-    void* GetBuffer() const { return pData; }
+    void* GetBuffer() const { return pBuffer; }
     void Deallocate();
 
     ScrapHeap* pScrapHeap;       // 00
-    void* pData;            // 08
-    unsigned int uiCapacity;// 10
+    void* pBuffer;            // 08
+    unsigned int uiAllocSize;// 10
 };
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)

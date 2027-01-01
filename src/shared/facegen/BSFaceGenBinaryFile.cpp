@@ -56,10 +56,10 @@ namespace ns_BSFaceGenBinaryFile_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -69,10 +69,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BSFaceGenBinaryFile_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -148,7 +148,7 @@ public:
     virtual unsigned __int64 GetPosition() const;
     virtual void GetBufferInfo(void* apBufferInfo);
     virtual unsigned __int64 DoRead(void* apData, unsigned __int64 auiSize);
-    unsigned __int64 bytesTransferred;
+    unsigned __int64 m_uiAbsoluteCurrentPos;
     bool Read(void* apData, unsigned int auiSize, unsigned int auiNum)
     {
         unsigned int uiBytes = auiSize * auiNum;
@@ -164,7 +164,7 @@ public:
                 uiRead = DoRead(apData, uiBytes);
                 break;
         }
-        bytesTransferred += uiRead;
+        m_uiAbsoluteCurrentPos += uiRead;
         return uiBytes == (unsigned int)uiRead;
     }
 };
@@ -193,15 +193,15 @@ bool BSResourceFaceGenBinaryFile::read(void* apData, unsigned int auiSize, unsig
 
 // @f4 0x14066a2a0  shared/facegen/BSFaceGenBinaryFile.cpp:187
 namespace ns_BSResourceFaceGenBinaryFile_readHeader {
-struct Str
+struct std_basic_string_char
 {
-    char buf[16];
-    uint64_t size;
-    uint64_t cap;
+    char _Bx[16];
+    uint64_t _Mysize;
+    uint64_t _Myres;
 };
 
-void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(Str* dst, const void* src, uint64_t off, uint64_t count);
-void futSetLastError(int code, Str* s);
+void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(std_basic_string_char* dst, const void* src, uint64_t off, uint64_t count);
+void futSetLastError(int code, std_basic_string_char* s);
 
 class BSResourceNiBinaryStream;
 class BSResourceFaceGenBinaryFile
@@ -220,20 +220,20 @@ public:
     virtual void Fail();
 
     char fileName[0x50 - 0x8];   // 0x08
-    BSResourceNiBinaryStream* handle;       // 0x50
+    BSResourceNiBinaryStream* pStream;       // 0x50
 };
 
 bool BSResourceFaceGenBinaryFile::readHeader(void* apData, uint32_t auiSize, uint32_t auiNum)
 {
-    if (handle)
+    if (pStream)
     {
         bool bresult = Read(apData, 1, auiSize * auiNum);
         if (!bresult)
         {
-            Str s;
-            s.cap = 0xf;
-            s.size = 0;
-            s.buf[0] = bresult;
+            std_basic_string_char s;
+            s._Myres = 0xf;
+            s._Mysize = 0;
+            s._Bx[0] = bresult;
             std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(&s, fileName, 0, (uint64_t)-1);
             futSetLastError(FUTERR_FILE_CORRUPT, &s);
             Fail();
@@ -286,41 +286,41 @@ void BSResourceFaceGenBinaryFile_close(uint64_t self)
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStream;              // 0x50
 };
 
 // True while the attached resource is live.
 bool BSResourceFaceGenBinaryFile_valid(Attached12ed* self)
 {
-    return self->attached != NULL;
+    return self->pStream != NULL;
 }
 
 // @f4 0x14066a3a0  shared/facegen/BSFaceGenBinaryFile.cpp:230
 struct InnerData
 {
     uint8_t unk00[0x8];
-    int32_t value;
+    int32_t uiTotalSize;
 };
 
 struct OuterData
 {
     uint8_t unk00[0x10];
-    InnerData* inner;
+    InnerData* spStream;
 };
 
 struct TargetStruct
 {
     uint8_t unk00[0x50];
-    OuterData* outer;
+    OuterData* pStream;
 };
 
 extern "C" int32_t BSResourceFaceGenBinaryFile_GetFileSize(TargetStruct* self)
 {
-    if (self->outer != nullptr)
+    if (self->pStream != nullptr)
     {
-        if (self->outer->inner != nullptr)
+        if (self->pStream->spStream != nullptr)
         {
-            return self->outer->inner->value;
+            return self->pStream->spStream->uiTotalSize;
         }
     }
 
@@ -355,10 +355,10 @@ namespace ns_BSFaceGenBinaryFile_lambda_c1c98d0b_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -368,10 +368,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BSFaceGenBinaryFile_lambda_c1c98d0b_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -397,11 +397,11 @@ bool BSFaceGenBinaryFile_lambda_c1c98d0b_helper_func_cdecl(ManagedObject* const&
 
 // @f4 0x14066a520  VC/string:188
 namespace ns_std_operator_eq_char {
-struct basic_string_char { char pad00[0x10]; unsigned __int64 _Mysize; };   // the members used here
+struct std_basic_string_char { char pad00[0x10]; unsigned __int64 _Mysize; };   // the members used here
 
 extern uint32_t std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-bool std_operator_eq_char(basic_string_char* _Left,char *_Right)
+bool std_operator_eq_char(std_basic_string_char* _Left,char *_Right)
 {
   int uint;
   int64_t value2;
@@ -420,21 +420,21 @@ bool std_operator_eq_char(basic_string_char* _Left,char *_Right)
 // @f4 0x14066a570  VC/string:218
 namespace ns_std_operator_ne {
 // A std::string-like value (VS2012 layout: buffer, then size at 0x10).
-struct String
+struct std_basic_string_char
 {
     bool std_operator_ne(const char* text) const; // operator!=
 
-    char   buffer[0x10]; // 0x00
-    size_t size;         // 0x10
-    size_t capacity;     // 0x18
+    char   _Bx[0x10]; // 0x00
+    size_t _Mysize;         // 0x10
+    size_t _Myres;     // 0x18
 };
 
-int std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64(const String* string, size_t offset, size_t count, const char* text, size_t length); // compare
+int std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64(const std_basic_string_char* string, size_t offset, size_t count, const char* text, size_t length); // compare
 
-bool String::std_operator_ne(const char* _Right) const
+bool std_basic_string_char::std_operator_ne(const char* _Right) const
 {
     size_t length = *_Right == 0 ? 0 : strlen(_Right);
-    return std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64(this, 0, size, _Right, length) != 0;
+    return std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64(this, 0, _Mysize, _Right, length) != 0;
 }
 }   // namespace ns_std_operator_ne
 
@@ -483,7 +483,7 @@ char* std_Uninitialized_move_char_char_std_Wrap_alloc_std_allocator_char(const c
 
 // @f4 0x14066a8b0  VC/xstring:733
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_BSFaceGenBinaryFile {
-struct StringStorage
+struct std_basic_string_char
 {
     enum { InlineCapacity = 15 };
     union
@@ -491,17 +491,17 @@ struct StringStorage
         char inlineText[InlineCapacity + 1];
         char* heapText;
     };
-    size_t length;
-    size_t capacity;
+    size_t _Mysize;
+    size_t _Myres;
 };
 
-StringStorage& std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(StringStorage* destination, const StringStorage& source,
+std_basic_string_char& std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(std_basic_string_char* destination, const std_basic_string_char& source,
                             size_t offset, size_t count);
 
-StringStorage* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_BSFaceGenBinaryFile(StringStorage* destination, const StringStorage& _Right)
+std_basic_string_char* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_BSFaceGenBinaryFile(std_basic_string_char* destination, const std_basic_string_char& _Right)
 {
-    destination->capacity = StringStorage::InlineCapacity;
-    destination->length = 0;
+    destination->_Myres = std_basic_string_char::InlineCapacity;
+    destination->_Mysize = 0;
     destination->inlineText[0] = '\0';
     std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(destination, _Right, 0, static_cast<size_t>(-1));
     return destination;
@@ -514,9 +514,9 @@ struct ByteVector
     ByteVector* std_vector_char_std_allocator_char_ctor_BSFaceGenBinaryFile(const ByteVector* other);
     bool std_vector_char_std_allocator_char_Buy(uint64_t count) throw();
 
-    char* first;        // 0x00
-    char* last;         // 0x08
-    char* end;          // 0x10
+    char* _Myfirst;        // 0x00
+    char* _Mylast;         // 0x08
+    char* _Myend;          // 0x10
 };
 
 struct ConstIterator
@@ -537,12 +537,12 @@ static char* UninitializedCopy(ConstIterator src, ConstIterator srcEnd, char* de
 
 ByteVector* ByteVector::std_vector_char_std_allocator_char_ctor_BSFaceGenBinaryFile(const ByteVector* other)
 {
-    first = 0;
-    last = 0;
-    end = 0;
-    if (std_vector_char_std_allocator_char_Buy(other->last - other->first))
+    _Myfirst = 0;
+    _Mylast = 0;
+    _Myend = 0;
+    if (std_vector_char_std_allocator_char_Buy(other->_Mylast - other->_Myfirst))
     {
-        last = UninitializedCopy(ConstIterator(other->first), ConstIterator(other->last), first);
+        _Mylast = UninitializedCopy(ConstIterator(other->_Myfirst), ConstIterator(other->_Mylast), _Myfirst);
     }
     return this;
 }
@@ -580,26 +580,26 @@ struct _Container_base0 {
 };
 }
 
-struct VectorHolder : public std::_Container_base0 {
-    void* first;
-    void* last;
-    void* end;
+struct std_vector_char : public std::_Container_base0 {
+    void* _Myfirst;
+    void* _Mylast;
+    void* _Myend;
 
     void std_vector_char_std_allocator_char_dtor_BSFaceGenBinaryFile();
 };
 
-void VectorHolder::std_vector_char_std_allocator_char_dtor_BSFaceGenBinaryFile()
+void std_vector_char::std_vector_char_std_allocator_char_dtor_BSFaceGenBinaryFile()
 {
-    if (first)
+    if (_Myfirst)
     {
         _Orphan_all();
-        void* block = first;
+        void* block = _Myfirst;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(block, false);
-        first = 0;
-        last = 0;
-        end = 0;
+        _Myfirst = 0;
+        _Mylast = 0;
+        _Myend = 0;
     }
 }
 }   // namespace ns_std_vector_char_std_allocator_char_dtor_BSFaceGenBinaryFile
@@ -613,38 +613,38 @@ class BSResourceNiBinaryStream;
 struct BSResourceFaceGenBinaryFile {
     void* vtable;
     uint8_t unk08[0x48];
-    BSResourceNiBinaryStream* ptr50;
+    BSResourceNiBinaryStream* pStream;
 };
 
 extern "C" void BSResourceFaceGenBinaryFile_dtor(BSResourceFaceGenBinaryFile* self)
 {
     self->vtable = &BSResourceFaceGenBinaryFile_vftable;
-    void* p = self->ptr50;
+    void* p = self->pStream;
     if (p != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(p);
         typedef void (*Fn)(void*, int);
         reinterpret_cast<Fn>(vtbl[0])(p, 1);
     }
-    self->ptr50 = nullptr;
+    self->pStream = nullptr;
     FutBinaryFileC_dtor(self);
 }
 }   // namespace ns_BSResourceFaceGenBinaryFile_dtor
 
 // @f4 0x14066aa40  facegen/binaryFile.hpp:55
 namespace ns_FutBinaryFileC_dtor {
-struct FutBinaryFileC_dtor_String {
+struct std_basic_string_char {
     union {
         char buffer[16];
         char* pointer;
     };
-    uint64_t size;
-    uint64_t capacity;
+    uint64_t _Mysize;
+    uint64_t _Myres;
 };
 
 struct FutBinaryFileC {
     void** vtable;
-    FutBinaryFileC_dtor_String m_fname;
-    FutBinaryFileC_dtor_String fileId;
+    std_basic_string_char m_fname;
+    std_basic_string_char fileId;
 };
 
 void FutBinaryFileC_close(FutBinaryFileC* object);
@@ -660,25 +660,25 @@ void FutBinaryFileC_dtor(FutBinaryFileC* object)
 {
     object->vtable = FutBinaryFileC_vftable;
     FutBinaryFileC_close(object);
-    if (object->fileId.capacity >= 0x10) {
+    if (object->fileId._Myres >= 0x10) {
         char* heap = object->fileId.pointer;
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, heap, 0);
     }
-    object->fileId.capacity = 0xf;
-    object->fileId.size = 0;
+    object->fileId._Myres = 0xf;
+    object->fileId._Mysize = 0;
     object->fileId.buffer[0] = 0;
-    if (object->m_fname.capacity >= 0x10) {
+    if (object->m_fname._Myres >= 0x10) {
         char* heap = object->m_fname.pointer;
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, heap, 0);
     }
-    object->m_fname.capacity = 0xf;
-    object->m_fname.size = 0;
+    object->m_fname._Myres = 0xf;
+    object->m_fname._Mysize = 0;
     object->m_fname.buffer[0] = 0;
 }
 }   // namespace ns_FutBinaryFileC_dtor
@@ -723,17 +723,17 @@ struct BSResourceFaceGenBinaryFile {
     void* fileId__Mysize;
     void* fileId__Myres;
     _iobuf* fptr;
-    BSResourceNiBinaryStream* resource;
+    BSResourceNiBinaryStream* pStream;
 
     BSResourceFaceGenBinaryFile(int flags);
 };
 
 // src: RTTI vtable and type descriptor for BSResourceFaceGenBinaryFile in the executable
 BSResourceFaceGenBinaryFile::BSResourceFaceGenBinaryFile(int flags) {
-    if (resource) {
-        delete resource;
+    if (pStream) {
+        delete pStream;
     }
-    resource = nullptr;
+    pStream = nullptr;
     FutBinaryFileC_dtor(this);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -803,11 +803,11 @@ bool BSFaceGenUtils_Read(NiBinaryStream& object, void* source, uint32_t size, ui
 
 // @f4 0x14066ad50  VC/vector:1459
 namespace ns_std_vector_char_std_allocator_char_Buy {
-struct Object
+struct std_vector_char
 {
-    void* begin;
-    void* end;
-    void* endCap;
+    void* _Myfirst;
+    void* _Mylast;
+    void* _Myend;
 };
 
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -821,11 +821,11 @@ namespace std {
     __declspec(dllimport, noreturn) void _Xbad_alloc();
 }
 
-bool std_vector_char_std_allocator_char_Buy(Object* vector, size_t _Capacity)
+bool std_vector_char_std_allocator_char_Buy(std_vector_char* vector, size_t _Capacity)
 {
-    vector->begin = 0;
-    vector->end = 0;
-    vector->endCap = 0;
+    vector->_Myfirst = 0;
+    vector->_Mylast = 0;
+    vector->_Myend = 0;
 
     if (_Capacity == 0)
         return false;
@@ -839,9 +839,9 @@ bool std_vector_char_std_allocator_char_Buy(Object* vector, size_t _Capacity)
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Capacity, 0, false);
     if (memory != 0)
     {
-        vector->begin = memory;
-        vector->end = memory;
-        vector->endCap = (char*)memory + _Capacity;
+        vector->_Myfirst = memory;
+        vector->_Mylast = memory;
+        vector->_Myend = (char*)memory + _Capacity;
         return true;
     }
 
@@ -908,26 +908,26 @@ extern "C" void* imp_Orphan_all_Container_base0_std_QEAAXXZ;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Container {
-    void* data;
-    void* unk08;
-    void* unk10;
+struct std_vector_char {
+    void* _Myfirst;
+    void* _Mylast;
+    void* _Myend;
 };
 
-extern "C" void std_vector_char_std_allocator_char_Tidy_BSFaceGenBinaryFile(Container* self)
+extern "C" void std_vector_char_std_allocator_char_Tidy_BSFaceGenBinaryFile(std_vector_char* self)
 {
-    if (self->data == nullptr) {
+    if (self->_Myfirst == nullptr) {
         return;
     }
     ((void(*)(void*))imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
-    void* ptr = self->data;
+    void* ptr = self->_Myfirst;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
-    self->data = nullptr;
-    self->unk08 = nullptr;
-    self->unk10 = nullptr;
+    self->_Myfirst = nullptr;
+    self->_Mylast = nullptr;
+    self->_Myend = nullptr;
 }
 }   // namespace ns_std_vector_char_std_allocator_char_Tidy_BSFaceGenBinaryFile
 
@@ -952,20 +952,20 @@ namespace std
 }
 
 // A vector laid out as the runtime's vector: first, last, end of storage.
-struct Vector : std::_Container_base0
+struct std_vector_char : std::_Container_base0
 {
-	void** m_first;  // 00
-	void** m_last;   // 08
-	void** m_end;    // 10
+	void** _Myfirst;  // 00
+	void** _Mylast;   // 08
+	void** _Myend;    // 10
 
 	void std_vector_char_std_allocator_char_clear();
 };
 
 // Empties the vector the way the runtime's vector::clear does: orphans the iterators, then last = first.
-void Vector::std_vector_char_std_allocator_char_clear()
+void std_vector_char::std_vector_char_std_allocator_char_clear()
 {
 	_Orphan_all();
-	m_last = m_first;
+	_Mylast = _Myfirst;
 }
 }   // namespace ns_std_vector_char_std_allocator_char_clear
 
@@ -978,7 +978,7 @@ extern "C" void std_basic_string_char_std_char_traits_char_std_allocator_char_co
 // The object holding the target field.  src: reasoned name
 struct Self {
     uint8_t m_pad00[0x10];
-    void* m_pField10;   // +0x10
+    void* _Mysize;   // +0x10
 };
 
 // Forwards the string with its length.  src: reasoned name
@@ -991,7 +991,7 @@ void std_basic_string_char_std_char_traits_char_std_allocator_char_compare_BSFac
     else
         uLength = strlen(_Ptr);
 
-    std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64(self, 0, self->m_pField10, _Ptr, uLength);
+    std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64(self, 0, self->_Mysize, _Ptr, uLength);
 }
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_compare_BSFaceGenBinaryFile
 
@@ -1013,9 +1013,9 @@ namespace std
     public:
         int compare(size_t off, size_t n0, const _Elem* ptr, size_t count) const;
     private:
-        char buffer[16];
-        size_t size;
-        size_t capacity;
+        char _Bx[16];
+        size_t _Mysize;
+        size_t _Myres;
     };
 }
 
@@ -1023,14 +1023,14 @@ namespace std
 int std::basic_string<char, std::char_traits<char>, std::allocator<char> >::compare(
     size_t _Off, size_t _N0, const char* _Ptr, size_t _Count) const
 {
-    size_t mysize = this->size;
+    size_t mysize = this->_Mysize;
     if (mysize < _Off)
         std::_Xout_of_range("invalid string position");
 
     if (mysize - _Off < _N0)
         _N0 = mysize - _Off;
 
-    const char* data = this->capacity < 16 ? this->buffer : *reinterpret_cast<char* const*>(this->buffer);
+    const char* data = this->_Myres < 16 ? this->_Bx : *reinterpret_cast<char* const*>(this->_Bx);
     size_t n = _N0 < _Count ? _N0 : _Count;
 
     size_t ans = n == 0 ? 0 : memcmp_2(data + _Off, _Ptr, n);
@@ -1049,30 +1049,30 @@ namespace std {
 }
 
 // A one-pointer iterator, as returned by vector::erase.
-struct Iter { char* p; };
+struct Iter { char* _Ptr; };
 
 // The two live pointers of the byte vector: first element and one-past-the-last.
-struct ByteVec : std::_Container_base0 {
-    char* first;
-    char* last;
+struct std_vector_char : std::_Container_base0 {
+    char* _Myfirst;
+    char* _Mylast;
 };
 
 // src: reasoned name; this is the release-mode std::vector<char>::erase(first, last)
 // body: erase everything, else copy the tail down over the hole, and hand the
 // returned iterator back through ret.
-Iter* std_vector_char_std_allocator_char_erase(ByteVec* v, Iter* ret, Iter _First_arg, Iter _Last_arg)
+Iter* std_vector_char_std_allocator_char_erase(std_vector_char* v, Iter* ret, Iter _First_arg, Iter _Last_arg)
 {
-    char* f = _First_arg.p;
-    char* l = _Last_arg.p;
-    if (f == v->first && l == v->last) {
+    char* f = _First_arg._Ptr;
+    char* l = _Last_arg._Ptr;
+    if (f == v->_Myfirst && l == v->_Mylast) {
         v->_Orphan_all();
-        v->last = v->first;
+        v->_Mylast = v->_Myfirst;
     } else if (f != l) {
-        size_t count = (size_t)(v->last - l);
+        size_t count = (size_t)(v->_Mylast - l);
         memmove(f, l, count);
-        v->last = f + count;
+        v->_Mylast = f + count;
     }
-    ret->p = _First_arg.p;
+    ret->_Ptr = _First_arg._Ptr;
     return ret;
 }
 }   // namespace ns_std_vector_char_std_allocator_char_erase

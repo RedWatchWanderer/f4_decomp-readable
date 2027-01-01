@@ -345,7 +345,7 @@ struct hknpBodyIdBaseDiscriminant;
 class hknpMotion
 {
 public:
-    hkVector4f m_centerOfMass;               // 00
+    hkVector4f m_centerOfMassAndMassFactor;               // 00
     hkUint8 m_pad10[0x28 - 0x10];
     hknpBodyId m_firstAttachedBodyId;        // 28
     hkUint8 m_pad2c[0x40 - 0x2c];
@@ -407,7 +407,7 @@ class bhkWorld
 {
 public:
     hkUint8 pad00[0x60];
-    hknpBSWorld* pWorld;   // 60
+    hknpBSWorld* spWorldNP;   // 60
 };
 
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
@@ -444,7 +444,7 @@ public:
         {
             if (apWorld)
             {
-                pWorld = apWorld->pWorld;
+                pWorld = apWorld->spWorldNP;
                 if (pWorld)
                     Mark();
             }
@@ -550,14 +550,14 @@ BSVisit::BSVisitControl ApplyExplosionVelocityFunctor::TEShavokUtilities_lambda_
         bhkWorld* pWorld = apColObj->spSystem->accessBhkWorld();
         if (pWorld)
         {
-            hknpBSWorld* phkWorld = pWorld->pWorld;
+            hknpBSWorld* phkWorld = pWorld->spWorldNP;
             if (phkWorld)
             {
                 const hknpBody& body = phkWorld->getBody(apColObj->GetBodyId());
                 const hknpMotion& motion = phkWorld->getMotion(body.m_motionId);
                 if (motion.m_firstAttachedBodyId == body.m_id)
                 {
-                    hkVector4f vel = motion.m_centerOfMass;
+                    hkVector4f vel = motion.m_centerOfMassAndMassFactor;
                     vel.sub(kCenter);
                     vel.normalize<3, HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
                     vel.mul(hkSimdFloat32(fMult));
@@ -733,7 +733,7 @@ struct hknpCollisionQueryContext
     hknpCollisionQueryContext();
     __forceinline ~hknpCollisionQueryContext()
     {
-        if (m_flag == 0)
+        if (m_externallyAllocatedTriangles == 0)
         {
             m_queryTriangle->removeReference();
             m_targetTriangle->removeReference();
@@ -743,20 +743,20 @@ struct hknpCollisionQueryContext
     hknpShapeTagCodec* m_pad8;
     hkReferencedObject *m_queryTriangle;
     hkReferencedObject *m_targetTriangle;
-    int m_flag;
+    int m_externallyAllocatedTriangles;
 };
 
 
 class CFilter
 {
   public:
-    CFilter() : m_filter(0) {}
-    unsigned m_filter;
+    CFilter() : uiFilter(0) {}
+    unsigned uiFilter;
 };
 struct hknpBodyId
 {
-    hknpBodyId() : m_serialAndIndex(0x7fffffff) {}
-    unsigned m_serialAndIndex;
+    hknpBodyId() : m_value(0x7fffffff) {}
+    unsigned m_value;
 };
 class bhkNPCollisionObject
 {
@@ -764,9 +764,9 @@ class bhkNPCollisionObject
     CFilter GetCollisionFilterInfo() const;
     hknpBodyId GetBodyId() const;
     char pad[0x10];
-    NiAVObject* m_sceneObject;
+    NiAVObject* m_pkSceneObject;
     char pad2[0x8];
-    bhkPhysicsSystem *m_system;
+    bhkPhysicsSystem *spSystem;
 };
 
 extern const hknpBody *bhkNPCollisionObject_GetBody(const bhkNPCollisionObject *self);
@@ -826,7 +826,7 @@ static __forceinline void getClosestPoints(hknpCollisionQueryContext *ctx, const
 
 static __forceinline void FindClosestPoint(const lambda_f5df66dfe4da355a45664a0b453908c5 *self, bhkNPCollisionObject *apColObj)
 {
-    if (apColObj->GetBodyId().m_serialAndIndex != 0x7fffffff)
+    if (apColObj->GetBodyId().m_value != 0x7fffffff)
     {
         const hknpBody *body = bhkNPCollisionObject_GetBody(apColObj);
         if (body)
@@ -835,7 +835,7 @@ static __forceinline void FindClosestPoint(const lambda_f5df66dfe4da355a45664a0b
             if (targetShape)
             {
                 hknpClosestHitCollector collector;
-                const hknpBSWorld *world = bhkPhysicsSystem_getWorld(apColObj->m_system);
+                const hknpBSWorld *world = bhkPhysicsSystem_getWorld(apColObj->spSystem);
                 hknpClosestPointsQuery query(self->pShape, self->fBest);
                 hknpCollisionQueryContext queryContext;
                 queryContext.m_dispatcher = world->m_collisionQueryDispatcher;
@@ -843,7 +843,7 @@ static __forceinline void FindClosestPoint(const lambda_f5df66dfe4da355a45664a0b
                 if (collector.m_hasHit && !(collector.m_hit.m_fraction >= self->fBest))
                 {
                     self->fBest = collector.m_hit.m_fraction;
-                    self->pBest = apColObj->m_sceneObject;
+                    self->pBest = apColObj->m_pkSceneObject;
                 }
             }
         }
@@ -854,10 +854,10 @@ static __forceinline void FindClosestPoint(const lambda_f5df66dfe4da355a45664a0b
 int lambda_f5df66dfe4da355a45664a0b453908c5::operator()(bhkNPCollisionObject *apColObj) const
 {
     CFilter ifilter = apColObj->GetCollisionFilterInfo();
-    unsigned type = ifilter.m_filter & 0x7f;
+    unsigned type = ifilter.uiFilter & 0x7f;
     if (type == 8 || type - 0x20 <= 1)
     {
-        unsigned layer = (ifilter.m_filter >> 8) & 0x1f;
+        unsigned layer = (ifilter.uiFilter >> 8) & 0x1f;
         bool ok;
         switch (layer)
         {
@@ -1418,8 +1418,8 @@ public:
     int get(int index) const { return (m_storage[index >> 5] >> (index & 0x1f)) & 1; }
 
     unsigned int* m_storage;
-    int m_storageSize;
-    int m_storageCapacity;
+    int m_storage_m_words_m_size;
+    int m_storage_m_words_m_capacityAndFlags;
     int m_numBits;
 };
 

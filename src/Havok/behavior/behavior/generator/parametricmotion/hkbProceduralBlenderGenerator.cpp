@@ -24,7 +24,7 @@ struct hkbProceduralBlenderGenerator
     uint8_t pad8[0x48];
     unsigned char m50; // +0x50
     int8_t pad51[0x27];
-    void* m78; // +0x78
+    void* m_syncInfo; // +0x78
     uint8_t pad80[8];
     void* m_blender; // +0x88
 };
@@ -39,7 +39,7 @@ void* hkbProceduralBlenderGenerator_ctor_hkbNodeType(hkbProceduralBlenderGenerat
     hkbNode_ctor_hkbNodeType(apArg1);
     apArg1->m0 = hkbGenerator_vftable;
     hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
-    apArg1->m78 = 0;
+    apArg1->m_syncInfo = 0;
     apArg1->m0 = hkbProceduralBlenderGenerator_vftable;
     (&apArg1->m_blender)[0] = 0;
     return apArg1;
@@ -54,7 +54,7 @@ struct hkbProceduralBlenderGenerator
 {
     void* m0; // +0x0
     uint8_t pad8[0x80];
-    void* m88; // +0x88
+    void* m_blender; // +0x88
 };
 
 extern unsigned char hkbProceduralBlenderGenerator_vftable[];
@@ -84,11 +84,11 @@ void hkbProceduralBlenderGenerator_dtor(hkbProceduralBlenderGenerator* apArg1)
 {
     apArg1->m0 = hkbProceduralBlenderGenerator_vftable;
     hkbProceduralBlenderGenerator_cleanup(apArg1);
-    if (apArg1->m88 != 0)
+    if (apArg1->m_blender != 0)
     {
-        HkRemoveReference(apArg1->m88);
+        HkRemoveReference(apArg1->m_blender);
     }
-    apArg1->m88 = 0;
+    apArg1->m_blender = 0;
     hkbGenerator_dtor(apArg1);
 }
 }   // namespace ns_hkbProceduralBlenderGenerator_dtor
@@ -130,15 +130,15 @@ struct hkbProceduralBlenderGenerator
     uint8_t pad8[0x48];
     unsigned char m50; // +0x50
     uint8_t pad51[0x27];
-    void* m78; // +0x78
+    void* m_syncInfo; // +0x78
     uint8_t pad80[0x8];
-    void* m88; // +0x88
+    void* m_blender; // +0x88
 };
 
 struct Object2
 {
     uint8_t pad0[0x88];
-    void* m88; // +0x88
+    void* m_blender; // +0x88
 };
 
 extern unsigned char hkbGenerator_vftable[];
@@ -167,12 +167,12 @@ void* hkbProceduralBlenderGenerator_ctor(hkbProceduralBlenderGenerator* apArg1, 
     apArg1->m0 = hkbGenerator_vftable;
     hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
     apArg1->m0 = hkbProceduralBlenderGenerator_vftable;
-    apArg1->m78 = 0;
-    if (other->m88 != 0)
+    apArg1->m_syncInfo = 0;
+    if (other->m_blender != 0)
     {
-        HkAddReference(other->m88);
+        HkAddReference(other->m_blender);
     }
-    apArg1->m88 = other->m88;
+    apArg1->m_blender = other->m_blender;
     return apArg1;
 }
 }   // namespace ns_hkbProceduralBlenderGenerator_ctor
@@ -430,14 +430,14 @@ void memCpy(void* destination, const void* value, int count);
 struct hkbGeneratorSyncInfo {
     char m_pad00[0x80];
     void* m_data80;
-    unsigned int m_value88;
-    char m_value8c;
-    char m_value8d;
+    unsigned int m_playbackSpeed;
+    char m_numSyncPoints;
+    char m_isCyclic;
     char m_value8e;
-    char m_value8f;
+    char m_isAdditive;
     char m_pad90[0x10];
-    int m_valuea0;
-    unsigned int m_valuea4;
+    int m_activeInterval_m_fraction;
+    unsigned int m_nativePlaybackSpeed;
     hkbGeneratorSyncInfo() throw();
 };
 
@@ -458,7 +458,7 @@ public:
 class hkbCharacter {
 public:
     char m_pad00[0x80];
-    hkbBehaviorGraph* m_rootBehavior;
+    hkbBehaviorGraph* m_behaviorGraph;
 };
 
 class hkbContext {
@@ -484,7 +484,7 @@ void hkbProceduralBlenderGenerator::updateSync(hkbContext const& context)
     if (m_blender != 0) {
         hkbBehaviorGraph* behaviorGraph = context.m_rootBehavior;
         if (behaviorGraph == 0)
-            behaviorGraph = context.m_character->m_rootBehavior;
+            behaviorGraph = context.m_character->m_behaviorGraph;
         hkbNode* node = behaviorGraph->getNodeClone(m_blender);
         hkbGeneratorSyncInfo* source = node->m_syncInfo;
         struct Sync { hkbGeneratorSyncInfo* p; } sync = { m_syncInfo };
@@ -502,11 +502,11 @@ void hkbProceduralBlenderGenerator::updateSync(hkbContext const& context)
             m_syncInfo = memory ? new (memory) hkbGeneratorSyncInfo() : 0;
         }
         hkbGeneratorSyncInfo* info = m_syncInfo;
-        info->m_value8c = 0;
+        info->m_numSyncPoints = 0;
         info->m_data80 = 0;
-        info->m_value88 = 0x3f800000;
-        info->m_valuea4 = 0x3f800000;
-        info->m_valuea0 = 0xbf800000;
+        info->m_playbackSpeed = 0x3f800000;
+        info->m_nativePlaybackSpeed = 0x3f800000;
+        info->m_activeInterval_m_fraction = 0xbf800000;
     }
 }
 }   // namespace ns_hkbProceduralBlenderGenerator_updateSync

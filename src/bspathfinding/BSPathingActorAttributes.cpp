@@ -40,7 +40,7 @@ struct BSPathingActorAttributes {
     float fHeight;
     float fFloatHeight;
     uint32_t unk0c;
-    BSPathingLockData* attachment;
+    BSPathingLockData* spLockData;
     uint32_t uiData;
     bool ucTraversalFlags;
 };
@@ -52,10 +52,10 @@ void BSPathingActorAttributes::BSPathingActorAttributes_Write(BSPathingStreamWri
     arStream.WriteFloat(fFloatHeight);
     arStream.WriteUInt32(uiData);
     arStream.WriteBool(ucTraversalFlags);
-    if (attachment) {
-        uint32_t type = attachment->GetType();
+    if (spLockData) {
+        uint32_t type = spLockData->GetType();
         arStream.WriteUInt32(type);
-        attachment->Save(&arStream);
+        spLockData->Save(&arStream);
     } else {
         arStream.WriteUInt32(0);
     }

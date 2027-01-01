@@ -82,7 +82,7 @@ class BSMultiStreamInstanceTriShape : public BSInstanceTriShape {
 public:
   struct GroupHeader {
     char bounds[0x1c];
-    unsigned uiNumInstances, uiInstanceSize;
+    unsigned uiInstanceCount, uiFloatsPerInstance;
   };
   void AddGroupQueued(const GroupHeader &, unsigned short *,
                       BSTArray<unsigned> &);
@@ -161,7 +161,7 @@ bool BGSGrassManager::AddCellGrassFromBuffer(TESObjectCELL &arCell) {
         unsigned short *instances =
             reinterpret_cast<unsigned short *>(buffer.cursor);
         buffer.cursor +=
-            gh.uiNumInstances * gh.uiInstanceSize * sizeof(unsigned short);
+            gh.uiInstanceCount * gh.uiFloatsPerInstance * sizeof(unsigned short);
         BSMultiStreamInstanceTriShape *multi =
             static_cast<BSMultiStreamInstanceTriShape *>(shape);
         if (BSMultiStreamInstanceTriShape_bQueuedGroupAttach)

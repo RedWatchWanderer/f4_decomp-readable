@@ -33,8 +33,8 @@ public:
     unsigned char pad00[16];
 
     struct RootDesc {
-        const RefCountBaseGC<Stat>* pHead;
-        unsigned int Count;
+        const RefCountBaseGC<Stat>* pRootHead;
+        unsigned int nRoots;
         unsigned int pad0c;
     };
 
@@ -55,7 +55,7 @@ void RefCountCollector<Stat>::RemoveFromRoots(const RefCountBaseGC<Stat>* root) 
     if (root->pPrevRoot)
         root->pPrevRoot->pNextRoot = root->pNextRoot;
     else
-        desc.pHead = root->pNextRoot;
+        desc.pRootHead = root->pNextRoot;
 
     if (root->pNextRoot)
         root->pNextRoot->pPrevRoot = root->pPrevRoot;
@@ -63,7 +63,7 @@ void RefCountCollector<Stat>::RemoveFromRoots(const RefCountBaseGC<Stat>* root) 
     root->RefCount &= 0x7fffffff;
     root->pNextRoot = NULL;
     root->pPrevRoot = NULL;
-    desc.Count--;
+    desc.nRoots--;
 }
 
 template void RefCountCollector<328>::RemoveFromRoots(const RefCountBaseGC<328>*);

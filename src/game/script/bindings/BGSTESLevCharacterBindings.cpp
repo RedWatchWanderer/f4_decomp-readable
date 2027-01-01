@@ -118,7 +118,7 @@ struct TESLevCharacter {
 
 struct TESForm {
     unsigned char field_00[0x1a];
-    unsigned char formType;
+    unsigned char cFormType;
 };
 
 struct ICachedErrorMessage {
@@ -142,7 +142,7 @@ extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 void GameScript_mem_LeveledActor_AddForm(IVirtualMachine* apVM, unsigned int auiStackID, TESLevCharacter* apSelf, TESForm* arg1, uint16_t arg2)
 {
     if (arg1 != 0) {
-        if (apSelf->leveledList.GetCanContainFormsOfType(arg1->formType)) {
+        if (apSelf->leveledList.GetCanContainFormsOfType(arg1->cFormType)) {
             TESLeveledList_AddScriptAddedLeveledObject(&apSelf->leveledList, apSelf, arg2, 1, arg1);
         } else {
             GameScript_LogFormError_TESForm(arg1, "Cannot add invalid form to leveled actor", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
@@ -162,13 +162,13 @@ void GameScript_mem_LeveledActor_AddForm(IVirtualMachine* apVM, unsigned int aui
 
 // @f4 0x1413f2330  game/script/bindings/BGSTESLevCharacterBindings.cpp:43
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 46 as "LeveledActor".  src: STRING "LeveledActor"
 void GameScript_BindTESLevCharacterTypeToScript(Holder* holder)
 {
-    holder->sink->Report(46, "LeveledActor");
+    holder->pPtr->Report(46, "LeveledActor");
 }
 
 // @f4 0x1413f24c0  game/script/bindings/BGSTESLevCharacterBindings.cpp:53
@@ -214,7 +214,7 @@ struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
-	TypeInfo kReturn;
+	TypeInfo kRetType;
 	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
@@ -227,7 +227,7 @@ NativeFunction* BSScript_NativeFunction0_TESLevCharacter_void_ctor(NativeFunctio
 	apThis->vptr = BSScript_NativeFunction0_TESLevCharacter_void_vftable;
 	{
 		ContextScope kScope(0x12);
-		apThis->kReturn = TypeInfo(0);
+		apThis->kRetType = TypeInfo(0);
 	}
 	return apThis;
 }
@@ -295,10 +295,10 @@ public:
 
     union D
     {
-        D() : complexTypeInfo(0) {}
+        D() : uData(0) {}
 
         uint32_t rawType;
-        void* complexTypeInfo;
+        void* uData;
     } data;
 };
 
@@ -309,25 +309,25 @@ void BSScript_Variable_Cleanup(Variable* variable);                          // 
 class Variable
 {
 public:
-    Variable() : varType(0) { value.p = 0; }
-    Variable(const Variable& source) : varType(0) { value.p = 0; BSScript_Variable_Assign(this, &source); }
+    Variable() : VarType(0) { uiValue.p = 0; }
+    Variable(const Variable& source) : VarType(0) { uiValue.p = 0; BSScript_Variable_Assign(this, &source); }
     ~Variable() { BSScript_Variable_Cleanup(this); }
 
     void Swap(Variable& other)
     {
-        TypeInfo type = varType;
-        varType = other.varType;
-        other.varType = type;
-        void* p = value.p;
-        value.p = other.value.p;
-        other.value.p = p;
+        TypeInfo type = VarType;
+        VarType = other.VarType;
+        other.VarType = type;
+        void* p = uiValue.p;
+        uiValue.p = other.uiValue.p;
+        other.uiValue.p = p;
     }
 
-    TypeInfo varType;
+    TypeInfo VarType;
     union
     {
         void* p;
-    } value;
+    } uiValue;
 };
 
 extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;   // guard bit of the empty value
@@ -382,10 +382,10 @@ public:
 
     union D
     {
-        D() : complexTypeInfo(0) {}
+        D() : uData(0) {}
 
         uint32_t rawType;
-        void* complexTypeInfo;
+        void* uData;
     } data;
 };
 
@@ -396,25 +396,25 @@ void BSScript_Variable_Cleanup(Variable* variable);                          // 
 class Variable
 {
 public:
-    Variable() : varType(0) { value.p = 0; }
-    Variable(const Variable& source) : varType(0) { value.p = 0; BSScript_Variable_Assign(this, &source); }
+    Variable() : VarType(0) { uiValue.p = 0; }
+    Variable(const Variable& source) : VarType(0) { uiValue.p = 0; BSScript_Variable_Assign(this, &source); }
     ~Variable() { BSScript_Variable_Cleanup(this); }
 
     void Swap(Variable& other)
     {
-        TypeInfo type = varType;
-        varType = other.varType;
-        other.varType = type;
-        void* p = value.p;
-        value.p = other.value.p;
-        other.value.p = p;
+        TypeInfo type = VarType;
+        VarType = other.VarType;
+        other.VarType = type;
+        void* p = uiValue.p;
+        uiValue.p = other.uiValue.p;
+        other.uiValue.p = p;
     }
 
-    TypeInfo varType;
+    TypeInfo VarType;
     union
     {
         void* p;
-    } value;
+    } uiValue;
 };
 
 extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;   // guard bit of the empty value
@@ -498,12 +498,12 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    BSFile* handle;
+    BSFile* pStub;
 };
 
 bool TESFile::BSScript_NativeFunction0_TESLevCharacter_void_HasStub()
 {
-    return handle != 0;
+    return pStub != 0;
 }
 }   // namespace ns_BSScript_NativeFunction0_TESLevCharacter_void_HasStub
 
@@ -517,12 +517,12 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    BSFile* handle;
+    BSFile* pStub;
 };
 
 bool TESFile::BSScript_NativeFunction2_HasStub_TESLevCharacter()
 {
-    return handle != 0;
+    return pStub != 0;
 }
 }   // namespace ns_BSScript_NativeFunction2_HasStub_TESLevCharacter
 
@@ -551,14 +551,14 @@ class Stack;
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
+    Stack* rkParent;
+    StackFrame* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
+    uint32_t uiIP;
+    uint64_t kSelf_VarType;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 // A native Papyrus function with 0 arguments.  src: RTTI (BSScript::NativeFunction0<Base, R>)
@@ -572,15 +572,15 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    Callback callback;
+    uint64_t sDocString;
+    Callback pStub;
 };
 
 }  // namespace BSScript
@@ -596,8 +596,8 @@ template <class Base, class R>
 bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                    Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_TESLevCharacter(arSelf, callback, arVM, auiStackID, arRetVal);
+    BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_TESLevCharacter(arSelf, pStub, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<TESLevCharacter, void>::MarshallAndDispatch(
@@ -618,7 +618,7 @@ class Stack;
 
 class Variable {
 public:
-    uint64_t type;
+    uint64_t VarType;
     union {
         int32_t i;
         uint32_t u;
@@ -626,20 +626,20 @@ public:
         bool b;
         void* p;
         uint64_t raw;
-    } value;
+    } uiValue;
 };
 
 class StackFrame {
 public:
-    Stack* parent;
-    void* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
+    Stack* rkParent;
+    void* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
     void* instructions;
     uint32_t instructionCount;
     uint32_t ip;
-    uint64_t extra;
-    uint32_t size;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 } // namespace BSScript
@@ -653,7 +653,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESLevCharacter(BSScript::Var
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->uiValue.i < 0 ? 0 : v->uiValue.i) : 0;
 }
 
 namespace BSScript {
@@ -665,7 +665,7 @@ public:
     bool MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result, const StackFrame& frame) const;
 
     uint64_t vtable_placeholder[9];
-    void* callback;
+    void* pStub;
 };
 
 } // namespace BSScript
@@ -678,10 +678,10 @@ bool BSScript::NativeFunction2<TESLevCharacter, void, TESForm*, unsigned int>::M
     BSScript::Variable& arRetVal,
     const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    TESForm* p1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint), arVM) : nullptr;
-    uint32_t p2 = 1 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, uipageHint)) : 0u;
-    return BSScript_NativeFunction2_StubHandler_CallStub_TESLevCharacter(arSelf, callback, p1, p2, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    TESForm* p1 = 0 < arStackFrame.uiSize ? BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint), arVM) : nullptr;
+    uint32_t p2 = 1 < arStackFrame.uiSize ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 1, uipageHint)) : 0u;
+    return BSScript_NativeFunction2_StubHandler_CallStub_TESLevCharacter(arSelf, pStub, p1, p2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_TESLevCharacter
 

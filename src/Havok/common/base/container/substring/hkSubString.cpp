@@ -23,8 +23,8 @@ void hkSubString_operator_assign(hkSubString* argument1,int64_t rhs)
 
 // @f4 0x1419416f0  Havok/common/base/container/substring/hkSubString.cpp:55
 struct CharRange {
-    char* begin;
-    char* end;
+    char* m_start;
+    char* m_end;
 };
 
 void hkString_strNcpy(char* dest, const char* src, int length);
@@ -32,27 +32,27 @@ int hkString_atoi(char* buffer, int base);
 
 int hkSubString_getInt(CharRange* range)
 {
-    int length = (int)range->end - (int)range->begin;
+    int length = (int)range->m_end - (int)range->m_start;
     if (length > 0x14)
         return 0;
 
     char buffer[0x20];
-    hkString_strNcpy(buffer, range->begin, length);
-    buffer[range->end - range->begin] = 0;
+    hkString_strNcpy(buffer, range->m_start, length);
+    buffer[range->m_end - range->m_start] = 0;
     return hkString_atoi(buffer, 10);
 }
 
 // @f4 0x1419417d0  Havok/common/base/container/substring/hkSubString.cpp:41
 struct StringRange
 {
-    const uint8_t* begin;
-    const uint8_t* end;
+    const uint8_t* m_start;
+    const uint8_t* m_end;
 };
 
 bool* hkSubString_operator_eq_char(StringRange* range, bool* result, const uint8_t* rhs)
 {
-    const uint8_t* current = range->begin;
-    const uint8_t* last = range->end;
+    const uint8_t* current = range->m_start;
+    const uint8_t* last = range->m_end;
     while (current < last)
     {
         uint8_t c = *rhs;

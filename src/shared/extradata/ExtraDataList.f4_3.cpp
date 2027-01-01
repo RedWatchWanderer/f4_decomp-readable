@@ -79,7 +79,7 @@ extern unsigned int BSUntypedPointerHandle_21_5_hNull;  // the null reference ha
 class BSExtraData {
 public:
     BSExtraData() : pNext(nullptr) {}
-    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), ucType(aeType) {}
+    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
     static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
@@ -87,7 +87,7 @@ public:
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 
@@ -172,7 +172,7 @@ class BSMultiBound : public NiRefObject {};
 // src: PC_PDB_2019 (class name)
 class BSExtraData {
 public:
-    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), ucType(aeType) {}
+    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
     static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
@@ -180,7 +180,7 @@ public:
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 // ExtraDataList::GetByType (bound in the shared symbol map)
@@ -274,7 +274,7 @@ public:
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 // src: PC_PDB_2019 (class name and constructor).  Reasoned field.
@@ -360,7 +360,7 @@ class BSPortal : public NiRefObject {};
 // src: PC_PDB_2019 (class name)
 class BSExtraData {
 public:
-    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), ucType(aeType) {}
+    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
     static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
@@ -368,7 +368,7 @@ public:
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 // ExtraDataList::GetByType (bound in the shared symbol map)
@@ -478,7 +478,7 @@ extern unsigned int BSUntypedPointerHandle_21_5_hNull;  // the null reference ha
 class BSExtraData {
 public:
     BSExtraData() : pNext(nullptr) {}
-    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), ucType(aeType) {}
+    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
     static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
@@ -486,7 +486,7 @@ public:
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 

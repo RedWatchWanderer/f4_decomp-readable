@@ -126,15 +126,15 @@ struct ActorSource {
   ActorSource(Actor *ptr, const ActorHandle &h)
       : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.value) {
-      ActorManager::GetSmartPointer(source.handle, held);
-      actor = held.ptr;
+      ActorManager::GetSmartPointer(source.handle, spObject);
+      pObject = spObject.ptr;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -207,12 +207,12 @@ CombatBehaviorContextChargingMovement::CombatBehaviorContextChargingMovement()
     : hMoveTarget(), hDynamicObjectThatTargetIsNear(), fTimeInCloseProximityToTarget(0.0f),
       fTimeNearTargetWithoutHitting(0.0f), bKeepTryingToFlipThrow(false) {
   CombatController *controller = CombatBehaviorController_pCurrentThread->pController->pCombatController;
-  ActorRef spattacker(ActorSource(controller->spCachedAttacker,
+  CombatHandlePtr_Actor spattacker(ActorSource(controller->spCachedAttacker,
                                   ActorHandle(controller->hAttacker)));
-  if (spattacker.actor) {
-    bhkCharacterController *pController = spattacker.actor->GetCharController();
+  if (spattacker.pObject) {
+    bhkCharacterController *pController = spattacker.pObject->GetCharController();
     if (pController)
-      pController->methods->SetPositionPointer(pController, spattacker.actor->pCurrentProcess, true);
+      pController->methods->SetPositionPointer(pController, spattacker.pObject->pCurrentProcess, true);
   }
 }
 }   // namespace ns_CombatBehaviorContextChargingMovement_ctor
@@ -588,17 +588,17 @@ public:
     {
         if (arProxy.hHandle.uiHandle)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
-    NiPointer<T> spPointer;  // +00
-    T* pPointer;             // +08
+    NiPointer<T> spObject;  // +00
+    T* pObject;             // +08
 };
 
 // The heap block of a BSTArray that keeps up to N bytes of elements inside the array object.
@@ -747,8 +747,8 @@ class CombatBehaviorStack
 {
 public:
     char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
+    unsigned uiBufferSize;  // name inferred from buffer growth
+    unsigned uiSize;  // name inferred from stack allocation
 };
 
 template <class T, class U>
@@ -770,7 +770,7 @@ public:
     struct ObjectPtr
     {
         CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackPosition;   // name inferred
+        unsigned int uiStackIndex;   // name inferred
     };
     enum STATUS : int;
     enum STATE : int;
@@ -862,11 +862,11 @@ public:
 CombatBehaviorContextChargingMovement::~CombatBehaviorContextChargingMovement()
 {
     CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
-    if (spattacker.pPointer)
+    if (spattacker.pObject)
     {
-        bhkCharacterController* controller = spattacker.pPointer->GetCharController();
+        bhkCharacterController* controller = spattacker.pObject->GetCharController();
         if (controller)
-            controller->SendEventOnNonSupportContactsImpl(*spattacker.pPointer, false);
+            controller->SendEventOnNonSupportContactsImpl(*spattacker.pObject, false);
     }
 }
 }   // namespace ns_CombatBehaviorContextChargingMovement_dtor
@@ -1074,12 +1074,12 @@ public:
     uint64_t uiUnknown00;  // meaning unknown
     uint64_t uiUnknown08;  // meaning unknown
     uint64_t uiUnknown10;  // meaning unknown
-    uint64_t uiUnknown18;  // meaning unknown
+    uint64_t Map_pTerminator;  // meaning unknown
     uint64_t uiUnknown20;  // meaning unknown
-    uint64_t uiUnknown28;  // meaning unknown
-    uint64_t uiUnknown30;  // meaning unknown
+    uint64_t Map_pTable;  // meaning unknown
+    uint64_t Stack_pBuffer;  // meaning unknown
     uint64_t uiUnknown38;  // meaning unknown
-    uint64_t uiUnknown40;  // meaning unknown
+    uint64_t Lock;  // meaning unknown
     unsigned int uiFlags;  // +48 name guessed
 
     // Name guessed (the behavior tree binds a const member of this shape).
@@ -1118,36 +1118,36 @@ public:
     BSPointerHandle<Actor> hLastTarget;             // +70
     unsigned int eCurrentStance;                    // +74
     unsigned int eDesiredStance;                    // +78
-    uint64_t uiUnknown80;                           // pCurrentCombatStyle, unused here
-    uint64_t uiUnknown88;                           // UpdateTimer, unused here
+    uint64_t pCurrentCombatStyle;                           // pCurrentCombatStyle, unused here
+    uint64_t UpdateTimer;                           // UpdateTimer, unused here
     uint64_t uiUnknown90;                           // fLowMovementDelta, unused here
-    uint64_t uiUnknown98;                           // AimControllerArray, unused here
+    uint64_t AimControllerArray_pBuffer;                           // AimControllerArray, unused here
     uint64_t uiUnknownA0;                           // unused here
     uint64_t uiUnknownA8;                           // unused here
-    uint64_t uiUnknownB0;                           // pActiveAimController, unused here
-    uint64_t uiUnknownB8;                           // pCurrentAimController, unused here
-    uint64_t uiUnknownC0;                           // ViewControllerArray, unused here
+    uint64_t pActiveAimController;                           // pActiveAimController, unused here
+    uint64_t pCurrentAimController;                           // pCurrentAimController, unused here
+    uint64_t ViewControllerArray_pBuffer;                           // ViewControllerArray, unused here
     uint64_t uiUnknownC8;                           // unused here
     uint64_t uiUnknownD0;                           // unused here
-    uint64_t uiUnknownD8;                           // pActiveViewController, unused here
-    uint64_t uiUnknownE0;                           // CombatAreaArray, unused here
+    uint64_t pActiveViewController;                           // pActiveViewController, unused here
+    uint64_t CombatAreaArray_pBuffer;                           // CombatAreaArray, unused here
     uint64_t uiUnknownE8;                           // unused here
     uint64_t uiUnknownF0;                           // unused here
-    uint64_t uiUnknownF8;                           // pActiveCombatArea, unused here
-    uint64_t uiUnknown100;                          // TargetSelectorArray, unused here
+    uint64_t pActiveCombatArea;                           // pActiveCombatArea, unused here
+    uint64_t TargetSelectorArray_pBuffer;                          // TargetSelectorArray, unused here
     uint64_t uiUnknown108;                          // unused here
     uint64_t uiUnknown110;                          // unused here
-    uint64_t uiUnknown118;                          // spDefaultTargetSelector, unused here
-    uint64_t uiUnknown120;                          // pActiveTargetSelector, unused here
-    uint64_t uiUnknown128;                          // CombatObjectArray, unused here
+    uint64_t spDefaultTargetSelector;                          // spDefaultTargetSelector, unused here
+    uint64_t pActiveTargetSelector;                          // pActiveTargetSelector, unused here
+    uint64_t CombatObjectArray_pBuffer;                          // CombatObjectArray, unused here
     uint64_t uiUnknown130;                          // unused here
     uint64_t uiUnknown138;                          // unused here
     uint64_t uiUnknown140;                          // BehaviorTreeMap, unused here
     uint64_t uiUnknown148;                          // unused here
     uint64_t uiUnknown150;                          // unused here
-    uint64_t uiUnknown158;                          // unused here
+    uint64_t BehaviorTreeMap_pTerminator;                          // unused here
     uint64_t uiUnknown160;                          // unused here
-    uint64_t uiUnknown168;                          // unused here
+    uint64_t BehaviorTreeMap_pTable;                          // unused here
     unsigned int uiCacheCount;                      // +170
     NiPointer<Actor> spCachedAttacker;              // +178
 };
@@ -1161,13 +1161,13 @@ public:
     uint64_t uiUnknown00;                  // ResourceMap, unused here
     uint64_t uiUnknown08;                  // unused here
     uint64_t uiUnknown10;                  // unused here
-    uint64_t uiUnknown18;                  // unused here
+    uint64_t ResourceMap_pTerminator;                  // unused here
     uint64_t uiUnknown20;                  // unused here
-    uint64_t uiUnknown28;                  // unused here
-    uint64_t uiUnknown30;                  // ThreadArray, unused here
+    uint64_t ResourceMap_pTable;                  // unused here
+    uint64_t ThreadArray_pBuffer;                  // ThreadArray, unused here
     uint64_t uiUnknown38;                  // unused here
     uint64_t uiUnknown40;                  // unused here
-    uint64_t uiUnknown48;                  // CurrentThreadStack, unused here
+    uint64_t CurrentThreadStack_pBuffer;                  // CurrentThreadStack, unused here
     uint64_t uiUnknown50;                  // unused here
     uint64_t uiUnknown58;                  // unused here
     CombatBehaviorThread* pDefaultThread;  // +60
@@ -1178,7 +1178,7 @@ public:
 class CombatBehaviorThread
 {
 public:
-    uint64_t uiUnknown00;   // Stack, unused here
+    uint64_t Stack_pBuffer;   // Stack, unused here
     uint64_t uiUnknown08;   // unused here
     uint64_t uiUnknown10;   // StackFrameArray (a small array of 16 entries), unused here
     uint64_t uiUnknown18;   // unused here
@@ -1215,10 +1215,10 @@ public:
     uint64_t uiUnknown110;  // unused here
     uint64_t uiUnknown118;  // unused here
     unsigned int uiStackPosition;  // +120
-    uint64_t uiUnknown128;  // ContextPtr, unused here
+    uint64_t ContextPtr_pThread;  // ContextPtr, unused here
     uint64_t uiUnknown130;  // unused here
-    uint64_t uiUnknown138;  // pCurrentNode, unused here
-    uint64_t uiUnknown140;  // pPreviousNode, unused here
+    uint64_t pCurrentNode;  // pCurrentNode, unused here
+    uint64_t pPreviousNode;  // pPreviousNode, unused here
     unsigned int eStatus;   // +148
     unsigned int eState;    // +14C
     unsigned int Flags;     // +150
@@ -1727,12 +1727,12 @@ public:
     uint64_t uiUnknown00;  // meaning unknown
     uint64_t uiUnknown08;  // meaning unknown
     uint64_t uiUnknown10;  // meaning unknown
-    uint64_t uiUnknown18;  // meaning unknown
+    uint64_t Map_pTerminator;  // meaning unknown
     uint64_t uiUnknown20;  // meaning unknown
-    uint64_t uiUnknown28;  // meaning unknown
-    uint64_t uiUnknown30;  // meaning unknown
+    uint64_t Map_pTable;  // meaning unknown
+    uint64_t Stack_pBuffer;  // meaning unknown
     uint64_t uiUnknown38;  // meaning unknown
-    uint64_t uiUnknown40;  // meaning unknown
+    uint64_t Lock;  // meaning unknown
     uint32_t uiFlags;      // +48 name is a guess
 };
 

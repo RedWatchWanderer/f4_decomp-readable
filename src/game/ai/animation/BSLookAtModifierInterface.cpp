@@ -84,15 +84,15 @@ extern "C" bool Actor_GetLookAt(void* self);
 extern "C" float* Actor_GetLookAtLocation(void* self);
 
 struct Cls_b {
-    void* unk00;
-    void* unk08;
+    void* m_character;
+    void* m_rootBehavior;
 };
 
 struct Cls_c {
     uint8_t unk00[0x1a];
-    uint8_t unk1a;
+    uint8_t cFormType;
     uint8_t unk1b[0x300 - 0x1b];
-    void* unk300;
+    void* pCurrentProcess;
     uint8_t unk308[0x380 - 0x308];
     void* unk380;
 };
@@ -100,9 +100,9 @@ struct Cls_c {
 extern "C" void BSLookAtModifierInterface_GetTargetInfoImpl(Cls_c* self, Cls_b* b, layout::hkBool* outFlag, float* outVec)
 {
     outFlag->m_bool = 0;
-    void* prootBehavior = b->unk08;
+    void* prootBehavior = b->m_rootBehavior;
     if (prootBehavior == nullptr) {
-        prootBehavior = b->unk00;
+        prootBehavior = b->m_character;
         prootBehavior = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(prootBehavior) + 0x80);
         if (prootBehavior == nullptr) {
             return;
@@ -117,10 +117,10 @@ extern "C" void BSLookAtModifierInterface_GetTargetInfoImpl(Cls_c* self, Cls_b* 
         return;
     }
     Cls_c* c = static_cast<Cls_c*>(rbx);
-    if (c->unk1a != 0x41) {
+    if (c->cFormType != 0x41) {
         return;
     }
-    if (c->unk300 == nullptr) {
+    if (c->pCurrentProcess == nullptr) {
         return;
     }
     bool r = Actor_GetLookAt(c);

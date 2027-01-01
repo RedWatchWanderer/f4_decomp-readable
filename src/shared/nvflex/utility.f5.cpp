@@ -98,7 +98,7 @@ class hknpCompressedMeshShape : public hknpShape
     uint8_t unknown030_[0x30];
 
   public:
-    hknpCompressedMeshShapeData* dataAt060;
+    hknpCompressedMeshShapeData* m_data;
     uint8_t unknown068_[0x38];
 };
 
@@ -160,8 +160,8 @@ class BSCRC32
 
 struct BSTScatterEntry
 {
-    NiPoint3 key;
-    unsigned int index;
+    NiPoint3 Key;
+    unsigned int Value;
     BSTScatterEntry *next;
 };
 extern BSTScatterEntry BSTScatterTableKernel_deadbeef_NiPoint3_uint; // the scatter table's sentinel entry
@@ -217,7 +217,7 @@ template <typename TMapKey, typename TMapValue, typename TMapTable> class BSTHas
                     {
                         BSTScatterEntry *entry =
                             reinterpret_cast<BSTScatterEntry *>(nextAddress - offsetof(BSTScatterEntry, next));
-                        BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint(&entry->key, &entry->index);
+                        BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint(&entry->Key, &entry->Value);
                         *link = 0;
                     }
                     nextAddress += sizeof(BSTScatterEntry);
@@ -243,7 +243,7 @@ template <typename TMapKey, typename TMapValue, typename TMapTable> class BSTHas
                 BSTScatterEntry *sentinel = table.sentinel;
                 do
                 {
-                    if (entry->key.x == key.x && entry->key.y == key.y && entry->key.z == key.z)
+                    if (entry->Key.x == key.x && entry->Key.y == key.y && entry->Key.z == key.z)
                     {
                         result = entry;
                         break;
@@ -587,7 +587,7 @@ void NVFlex::convertCompressedMeshShape(NVFlex::CollisionGeometryCache *cache, c
                             else
                             {
                                 if (BSTScatterEntry *foundEntry = vertexToIndexMap.Find(hashVert))
-                                    triVerts[i] = foundEntry->index;
+                                    triVerts[i] = foundEntry->Value;
                             }
                         }
                         unsigned int faceAdded;
@@ -896,17 +896,17 @@ struct ShapeDispatch
     void *methods[6];
     void (*getBounds)(const hknpShape *, const hkTransformf *, Bounds *);
 };
-struct RelativeVertices
+struct hkRelArray_hkcdVertex
 {
-    uint16_t count, offset;
+    uint16_t m_size, m_offset;
     // Offsets are in bytes relative to this header. Each vertex occupies 16 bytes.
     const __m128 &operator[](ptrdiff_t i) const
     {
-        return *reinterpret_cast<const __m128 *>(reinterpret_cast<const char *>(this) + (offset + i * sizeof(__m128)));
+        return *reinterpret_cast<const __m128 *>(reinterpret_cast<const char *>(this) + (m_offset + i * sizeof(__m128)));
     }
     const __m128 *Data() const
     {
-        return reinterpret_cast<const __m128 *>(reinterpret_cast<const char *>(this) + offset);
+        return reinterpret_cast<const __m128 *>(reinterpret_cast<const char *>(this) + m_offset);
     }
 };
 class hknpShape
@@ -915,16 +915,16 @@ class hknpShape
     ShapeDispatch *ops;
     uintptr_t references;
     uint32_t type;
-    float radius;
-    uintptr_t userData;
-    hkRefCountedProperties* properties;
+    float m_convexRadius;
+    uintptr_t m_userData;
+    hkRefCountedProperties* m_properties;
     uintptr_t padding;
 };
 
 class __declspec(align(16)) hknpConvexShape : public hknpShape
 {
   public:
-    RelativeVertices vertices;
+    hkRelArray_hkcdVertex m_vertices;
 };
 static_assert(sizeof(hknpConvexShape) == 64, "Convex shape layout");
 struct hkGeometry : hkReferencedObject
@@ -1075,15 +1075,15 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *vertices_p, Tria
     Bounds aabb;
     const hknpConvexShape *shape = &s;
     const hkTransformf *transform = &trans;
-    const RelativeVertices &source = shape->vertices;
-    const int count = s.vertices.count;
+    const hkRelArray_hkcdVertex &source = shape->m_vertices;
+    const int count = s.m_vertices.m_size;
     if (count >= 4)
     {
         const __m128 signMask =
             _mm_castsi128_ps(_mm_shuffle_epi32(_mm_insert_epi16(_mm_setzero_si128(), 0x8000, 1), 0));
         __m128 lo = g_vectorfConstants[HK_QUADREAL_MAX], hi = _mm_xor_ps(lo, signMask);
         const __m128 *points = source.Data();
-        for (int remaining = source.count; remaining > 0; remaining -= 4)
+        for (int remaining = source.m_size; remaining > 0; remaining -= 4)
         {
             const hkRotationf rotation = hkRotationf::getIdentity();
             const __m128 first = points[0], second = points[1], third = points[2], fourth = points[3];
@@ -1107,7 +1107,7 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *vertices_p, Tria
         Point lower_np(FLT_MAX, FLT_MAX, FLT_MAX), upper_np(-FLT_MAX, -FLT_MAX, -FLT_MAX);
         Point &low = lower_p ? *lower_p : lower_np;
         Point &high = upper_p ? *upper_p : upper_np;
-        if (shape->radius == 0 && smallest >= 1.0e-7f)
+        if (shape->m_convexRadius == 0 && smallest >= 1.0e-7f)
             goto simpleShape;
         if (largest < smallest * 42.0f)
         {
@@ -1162,11 +1162,11 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *vertices_p, Tria
         }
 
         {
-            float radius = shape->radius * scale;
+            float radius = shape->m_convexRadius * scale;
             hkStridedVertices vertData;
             hkArray<hkVector4f> planes;
-            vertData.m_vertices = s.vertices.Data();
-            vertData.m_numVertices = source.count;
+            vertData.m_vertices = s.m_vertices.Data();
+            vertData.m_numVertices = source.m_size;
             vertData.m_striding = sizeof(hkVector4f);
             hkGeometry outGeom;
             hkGeometryUtility::createConvexGeometry(vertData, outGeom, planes);
@@ -1190,7 +1190,7 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *vertices_p, Tria
                 // Broadcast the saved normal's X component to test the -2 sentinel.
                 if (_mm_cvtss_f32(_mm_shuffle_ps(faceNormal, faceNormal, 0)) == -2.0f)
                     faceNormal = normal;
-                float rounding = shape->radius;
+                float rounding = shape->m_convexRadius;
                 hkVector4f expansion;
                 expansion.set(rounding, rounding, rounding, 0.0f);
                 // Scale the working normal in place, keeping the saved unit normal intact.
@@ -1522,12 +1522,12 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *vertices_p, Tria
 
 // @f4 0x14027d810  bscore/BSTScatterTable.h:438
 struct ScatterEntry {
-    NiPoint3 key;
-    uint32_t value;
-    ScatterEntry* next;
+    NiPoint3 Key;
+    uint32_t Value;
+    ScatterEntry* pNext;
 
     ScatterEntry(const NiPoint3& newKey, const uint32_t& newValue, ScatterEntry* nextEntry)
-        : key(newKey), value(newValue), next(nextEntry) {}
+        : Key(newKey), Value(newValue), pNext(nextEntry) {}
 };
 
 struct ScatterTable;
@@ -1548,19 +1548,19 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const NiPoint3* k
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[hash & (capacity - 1)];
-        if (!entry->next) {
+        if (!entry->pNext) {
             new (entry) ScatterEntry(*key, *value, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key.x == key->x && cur->key.y == key->y && cur->key.z == key->z) {
-                    cur->value = *value;
+                if (cur->Key.x == key->x && cur->Key.y == key->y && cur->Key.z == key->z) {
+                    cur->Value = *value;
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
 
             if (!result) {
@@ -1570,14 +1570,14 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const NiPoint3* k
                     BSCRC32_GenerateCRC(&existingHash, entry, 0xc, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, *value, entry->next);
-                        entry->next = freeEntry;
+                        new (freeEntry) ScatterEntry(*key, *value, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
+                        home->pNext = freeEntry;
                         new (entry) ScatterEntry(*key, *value, sentinel);
                     }
                     result = true;

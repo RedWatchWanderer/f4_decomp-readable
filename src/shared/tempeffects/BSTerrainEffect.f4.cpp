@@ -254,23 +254,23 @@ struct TerrainArray {
 class BSTerrainEffect : public BSTempEffect, public BSTEventSink<PositionPlayerEvent> {
 public:
     BSTerrainEffect();
-    NiQuaternion kColor;            // 38
-    NiPoint3 kPosition;       // 48
+    NiQuaternion Orientation;            // 38
+    NiPoint3 Position;       // 48
     uint32_t pad54;
-    TerrainArray kArrayA;     // 58
-    TerrainArray kArrayB;     // 70
-    NiNode* p88;
+    TerrainArray TerrainAdjustmentsA;     // 58
+    TerrainArray DynamicAdjustmentsA;     // 70
+    NiNode* spModel;
     void* p90;
     void* p98;
-    bhkWorld* pa0;
-    uint32_t uia8;
-    NiAVObject* pb0;
+    bhkWorld* spPhysWorld;
+    uint32_t uiPhysGroup;
+    NiAVObject* spFollowNode;
 };
 
 // src: PC_PDB_2019 0x14073acb0
 BSTerrainEffect::BSTerrainEffect()
-    : BSTempEffect(0, 0.0f), kColor(NiQuaternion_ZERO), kPosition(NiPoint3_INFINITY_POINT3),
-      p88(0), p90(0), p98(0), pa0(0), uia8(0), pb0(0) {
+    : BSTempEffect(0, 0.0f), Orientation(NiQuaternion_ZERO), Position(NiPoint3_INFINITY_POINT3),
+      spModel(0), p90(0), p98(0), spPhysWorld(0), uiPhysGroup(0), spFollowNode(0) {
     pPlayer_2->PositionPlayerEventSource.RegisterSink(this);
 }
 }   // namespace ns_BSTerrainEffect_ctor
@@ -547,22 +547,22 @@ public:
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    BSTArray<BoneAdjustment, BSTArrayHeapAllocator> unk58;
-    BSTArray<BoneAdjustment, BSTArrayHeapAllocator> unk70;
-    NiPointer<NiAVObject> model;    // 88  src: reasoned name
+    BSTArray<BoneAdjustment, BSTArrayHeapAllocator> TerrainAdjustmentsA;
+    BSTArray<BoneAdjustment, BSTArrayHeapAllocator> DynamicAdjustmentsA;
+    NiPointer<NiAVObject> spModel;    // 88  src: reasoned name
     uint64_t unk90;
     uint64_t unk98;
-    NiPointer<NiAVObject> unkA0;
+    NiPointer<NiAVObject> spPhysWorld;
     uint64_t unkA8;
-    NiPointer<NiAVObject> unkB0;
+    NiPointer<NiAVObject> spFollowNode;
 };
 
 // src: PC_PDB_2019 0x14073adb0
 BSTerrainEffect::~BSTerrainEffect()
 {
     pPlayer_2->positionPlayerEventSource.UnregisterSink(this);
-    TaskQueueInterface_pInstance->QueueHavokRemove(model);
-    TaskQueueInterface_pInstance->QueueNodeDetach(model);
+    TaskQueueInterface_pInstance->QueueHavokRemove(spModel);
+    TaskQueueInterface_pInstance->QueueNodeDetach(spModel);
 }
 }   // namespace ns_BSTerrainEffect_dtor
 
@@ -1047,10 +1047,10 @@ namespace ns_BSTerrainEffect_LoadGame {
 class BGSLoadGameBuffer{public:void LoadDataEndian(void*,unsigned,unsigned);void LoadFormID(unsigned*);void LoadStringA(char*);};void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(BGSLoadGameBuffer*,unsigned*);
 TESForm*TESForm_GetFormByNumericID(unsigned);
 class NiAVObject{public:virtual void slot0();virtual void DeleteThis();long refs;};template<class T>class NiPointer{public:T*p;void Assign(T*value){T*old=p;if(old!=value){if(value)_InterlockedIncrement(&value->refs);p=value;if(old&&_InterlockedDecrement(&old->refs)==0)old->DeleteThis();}}};
-class BSFixedString{public:const char*data;BSFixedString(const char*);~BSFixedString();};NiAVObject*BSUtilities_GetObjectByName(NiNode*,const BSFixedString&,bool,bool);
+class BSFixedString{public:const char*pData;BSFixedString(const char*);~BSFixedString();};NiAVObject*BSUtilities_GetObjectByName(NiNode*,const BSFixedString&,bool,bool);
 struct ArrayStorage:BSTArrayHeapAllocator,BSTArrayBase{};
 class BSTempEffect{public:virtual void LoadGame(BGSLoadGameBuffer*);void*f8;void*f10;TESObjectCELL*pCell;void*f20;void*f28;};
-class BSTerrainEffect:public BSTempEffect{public:void*eventSink;struct Quaternion{float x,y,z,w;}Orientation;struct Point{float x,y,z;}Position;unsigned field54;ArrayStorage TerrainAdjustmentsA,DynamicAdjustmentsA;NiPointer<NiNode>spModel;struct ID{unsigned a,b,c;}ModelID;unsigned hTarget;void*spPhysWorld;unsigned uiPhysGroup,fieldac;NiPointer<NiAVObject>spFollowNode;virtual void LoadGame(BGSLoadGameBuffer*);bool InitializeModel(bool);void BeginEffect();void SetFollowNode(NiAVObject*);};
+class BSTerrainEffect:public BSTempEffect{public:void*eventSink;struct Quaternion{float m_fW,m_fX,m_fY,m_fZ;}Orientation;struct Point{float x,y,z;}Position;unsigned field54;ArrayStorage TerrainAdjustmentsA,DynamicAdjustmentsA;NiPointer<NiNode>spModel;struct ID{unsigned uiFile,uiExt,uiDir;}ModelID;unsigned hTarget;void*spPhysWorld;unsigned uiPhysGroup,fieldac;NiPointer<NiAVObject>spFollowNode;virtual void LoadGame(BGSLoadGameBuffer*);bool InitializeModel(bool);void BeginEffect();void SetFollowNode(NiAVObject*);};
 void BSTerrainEffect::LoadGame(BGSLoadGameBuffer*apLoadGameBuffer){BSTempEffect::LoadGame(apLoadGameBuffer);apLoadGameBuffer->LoadDataEndian(&Orientation,16,4);apLoadGameBuffer->LoadDataEndian(&Position,12,4);apLoadGameBuffer->LoadDataEndian(&ModelID,12,1);char followNodeName[260];apLoadGameBuffer->LoadStringA(followNodeName);BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer,&hTarget);unsigned id=0;apLoadGameBuffer->LoadFormID(&id);TESObjectCELL*cell=dynamic_cast<TESObjectCELL*>(TESForm_GetFormByNumericID(id));apLoadGameBuffer->LoadDataEndian(&uiPhysGroup,4,4);pCell=cell;if(InitializeModel(false)){BeginEffect();NiNode*model=spModel.p;spFollowNode.Assign(BSUtilities_GetObjectByName(model,BSFixedString(followNodeName),true,true));SetFollowNode(spFollowNode.p);}}
 }   // namespace ns_BSTerrainEffect_LoadGame
 
@@ -1062,7 +1062,7 @@ public:
   virtual const void *GetRTTI() const;
   NiObject *Clone(NiCloningProcess &);
 };
-struct ModelEntry;
+struct BSResource_Entry;
 class NiAVObject : public NiObject {
 public:
 };
@@ -1075,51 +1075,51 @@ struct ID : FileID {
   unsigned uiDir;
 };
 struct Stream;
-struct ModelEntry {
+struct BSResource_Entry {
   ID NameID;
   volatile unsigned Ctrl;
   Stream *pStream;
-  ModelEntry *pNext;
+  BSResource_Entry *pNext;
   NiPointer<NiNode> Data;
   unsigned UserFlags;
 };
 struct ModelQueue {
-  unsigned lock;
-  ModelEntry *head;
-  ModelEntry **tail;
+  unsigned Lock;
+  BSResource_Entry *pHead;
+  BSResource_Entry **ppTail;
 };
 extern void BSResource_EntryQueue_Push_NiNode(void *, void *);
 struct ReleaseQueue {
   ModelQueue buckets[512];
   volatile unsigned step;
-  void PushAbsolute(ModelEntry *entry, unsigned n) {
+  void PushAbsolute(BSResource_Entry *entry, unsigned n) {
     BSResource_EntryQueue_Push_NiNode(&buckets[n % 512], entry);
   }
-  void Push(ModelEntry *entry, unsigned delay) {
+  void Push(BSResource_Entry *entry, unsigned delay) {
     PushAbsolute(entry, step + delay);
   }
 };
-struct ModelHandle;
-struct ModelArgs;
+struct BSResource_RHandleType;
+struct BSModelDB_DBTraits_ArgsType;
 struct ModelDBUtil {
   char base[0x80];
   struct EntryCache {
     char state[0x80];
-    static void BSResource_REntryCache_NoOpFunctor_NiNode(const ModelEntry &);
-    ModelEntry *BSResource_REntryCache_Acquire_NiNode_BSModelDB(const ID &, void (&)(const ModelEntry &));
+    static void BSResource_REntryCache_NoOpFunctor_NiNode(const BSResource_Entry &);
+    BSResource_Entry *BSResource_REntryCache_Acquire_NiNode_BSModelDB(const ID &, void (&)(const BSResource_Entry &));
   } ECache;
   char EStreamer[0x88500];
-  __forceinline int DemandEntry(const char *, ModelEntry *, ModelHandle &,
-                                const ModelArgs &, bool);
-  __forceinline int Demand(const char *, const ID &, ModelHandle &,
-                           const ModelArgs &, bool);
+  __forceinline int DemandEntry(const char *, BSResource_Entry *, BSResource_RHandleType &,
+                                const BSModelDB_DBTraits_ArgsType &, bool);
+  __forceinline int Demand(const char *, const ID &, BSResource_RHandleType &,
+                           const BSModelDB_DBTraits_ArgsType &, bool);
 };
 struct IEntryDB {
   char interfaces[0x100];
 };
 struct ModelDatabase : IEntryDB, ModelDBUtil {
-  __forceinline int Demand(const ID &id, ModelHandle &arResult,
-                           bool abCreateIfNotExist, const ModelArgs &args) {
+  __forceinline int Demand(const ID &id, BSResource_RHandleType &arResult,
+                           bool abCreateIfNotExist, const BSModelDB_DBTraits_ArgsType &args) {
     return ModelDBUtil::Demand(0, id, arResult, args, abCreateIfNotExist);
   }
   ReleaseQueue queue;
@@ -1127,12 +1127,12 @@ struct ModelDatabase : IEntryDB, ModelDBUtil {
 extern ModelDatabase *BSTSingletonSDMBase_pinstanceS_BSModelDB;
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void *);
 
-struct ModelHandle {
-  ModelEntry *pEntry;
-  ModelHandle() : pEntry(0) {}
-  ModelHandle &operator=(ModelEntry *entry) {
+struct BSResource_RHandleType {
+  BSResource_Entry *pEntry;
+  BSResource_RHandleType() : pEntry(0) {}
+  BSResource_RHandleType &operator=(BSResource_Entry *entry) {
     if (entry != pEntry) {
-      ModelEntry *previous = pEntry;
+      BSResource_Entry *previous = pEntry;
       pEntry = entry;
       if (previous) {
         ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1142,8 +1142,8 @@ struct ModelHandle {
     }
     return *this;
   }
-  ~ModelHandle() {
-    ModelEntry *current = pEntry;
+  ~BSResource_RHandleType() {
+    BSResource_Entry *current = pEntry;
     if (current) {
       ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
       if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(current))
@@ -1152,12 +1152,12 @@ struct ModelHandle {
   }
 };
 enum ENUM_LOD_MULT : int;
-struct ModelArgs {
+struct BSModelDB_DBTraits_ArgsType {
   ENUM_LOD_MULT eLODFadeMult;
   unsigned uiLoadLevel;
   bool bPrepareAfterLoad : 1, bFaceGenModel : 1, bUseErrorMarker : 1,
       bPerformProcess : 1, bCreateFadeNode : 1, bLoadTextures : 1;
-  ModelArgs(ENUM_LOD_MULT mult = static_cast<ENUM_LOD_MULT>(0))
+  BSModelDB_DBTraits_ArgsType(ENUM_LOD_MULT mult = static_cast<ENUM_LOD_MULT>(0))
       : eLODFadeMult(mult), uiLoadLevel(0) {
     bPrepareAfterLoad = 1;
     bFaceGenModel = 0;
@@ -1167,7 +1167,7 @@ struct ModelArgs {
     bLoadTextures = 1;
   }
 };
-extern int BSModelDB_Demand_BSResource(const char *, ModelHandle &, const ModelArgs &);
+extern int BSModelDB_Demand_BSResource(const char *, BSResource_RHandleType &, const BSModelDB_DBTraits_ArgsType &);
 
 extern const unsigned char BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256[];
 extern const unsigned char BSTScatterTableKernel_deadbeef_NiObject_bool_256[];
@@ -1214,7 +1214,7 @@ public:
 };
 
 struct ResourceInfo;
-struct StreamHandle;
+struct BSTSmartPointer_BSResource_Stream;
 enum ResourceError : int;
 enum SeekMode : int;
 struct Stream {
@@ -1223,7 +1223,7 @@ struct Stream {
   virtual void DoClose() = 0;
   virtual unsigned __int64 DoGetKey() const;
   virtual ResourceError DoGetInfo(ResourceInfo &);
-  virtual void DoClone(StreamHandle &) const = 0;
+  virtual void DoClone(BSTSmartPointer_BSResource_Stream &) const = 0;
   virtual ResourceError DoRead(void *, unsigned __int64,
                                unsigned __int64 &) const = 0;
   virtual ResourceError DoReadAt(void *, unsigned __int64, unsigned __int64,
@@ -1244,45 +1244,45 @@ struct Stream {
   virtual ResourceError DoPrefetchAll(unsigned) const;
   virtual bool DoGetName(BSFixedString &) const;
   unsigned uiTotalSize;
-  volatile long flags;
+  volatile long uiFlags;
   unsigned DecRef() {
-    long observed = flags;
+    long observed = uiFlags;
     long previous, next;
     do {
       previous = observed;
       next = previous - 0x1000;
-      observed = _InterlockedCompareExchange(&flags, next, previous);
+      observed = _InterlockedCompareExchange(&uiFlags, next, previous);
     } while (observed != previous);
     return static_cast<unsigned>(next) >> 12;
   }
 };
-struct StreamHandle {
-  Stream *ptr;
-  StreamHandle() : ptr(0) {}
-  ~StreamHandle() {
-    Stream *old = ptr;
+struct BSTSmartPointer_BSResource_Stream {
+  Stream *pPtr;
+  BSTSmartPointer_BSResource_Stream() : pPtr(0) {}
+  ~BSTSmartPointer_BSResource_Stream() {
+    Stream *old = pPtr;
     if (old && old->DecRef() == 0)
       delete old;
   }
 };
 extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void *);
-struct Reader {
-  void *cursor;
-  ~Reader() { BSResource_SDirectory2_HandlePolicy_ReleaseReader(cursor); }
+struct BSTSmartPointer {
+  void *pPtr;
+  ~BSTSmartPointer() { BSResource_SDirectory2_HandlePolicy_ReleaseReader(pPtr); }
 };
-extern ModelEntry *BSResource_REntryCache_AcquireIfExist_NiNode(void *, const ID &);
-extern Reader BSResource_SDirectory2_GetReader();
+extern BSResource_Entry *BSResource_REntryCache_AcquireIfExist_NiNode(void *, const ID &);
+extern BSTSmartPointer BSResource_SDirectory2_GetReader();
 extern bool BSResource_SDirectory2_Exists(void *, const ID &);
-extern ModelEntry *BSResource_REntryCache_Acquire_lambda_d0f260b9(void *, const ID &, Reader **);
+extern BSResource_Entry *BSResource_REntryCache_Acquire_lambda_d0f260b9(void *, const ID &, BSTSmartPointer **);
 enum RequestAction { NoAction, Create };
-extern int BSResource_EntryDBBaseUtil_DemandEntryAction(ModelDBUtil *, const char *, ModelEntry *,
-                         StreamHandle &, RequestAction &, bool);
+extern int BSResource_EntryDBBaseUtil_DemandEntryAction(ModelDBUtil *, const char *, BSResource_Entry *,
+                         BSTSmartPointer_BSResource_Stream &, RequestAction &, bool);
 extern void BSFixedString_ctor(BSFixedString *);
 extern void BSFixedString_dtor(BSFixedString *);
 extern const char *BSFixedString_QString(const BSFixedString *);
-extern void BSModelDB_DBTraits_Create(StreamHandle &, const char *, const ModelArgs &,
+extern void BSModelDB_DBTraits_Create(BSTSmartPointer_BSResource_Stream &, const char *, const BSModelDB_DBTraits_ArgsType &,
                           NiPointer<NiNode> &, unsigned &);
-extern void BSResource_EntryDBBaseUtil_PostDemandEntryAction(ModelEntry *);
+extern void BSResource_EntryDBBaseUtil_PostDemandEntryAction(BSResource_Entry *);
 class ScopedFixedString : public BSFixedString {
 public:
   ScopedFixedString() { BSFixedString_ctor(this); }
@@ -1292,7 +1292,7 @@ template <class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {};
 struct BoneAdjustment;
 typedef BSTArray<BoneAdjustment> AdjustmentArray;
 struct EffectBoneFunctor {
-  AdjustmentArray &terrain, &dynamic;
+  AdjustmentArray &rTerrainAdjustmentsA, &rDynamicAdjustmentsA;
 };
 extern int BSVisit_TraverseScenegraphGeometries_EffectBoneFunctor(NiAVObject *, EffectBoneFunctor &);
 class BSTerrainEffect {
@@ -1305,11 +1305,11 @@ class BSTerrainEffect {
   bool InitializeModel(const char *apModelName);
 };
 
-inline int ModelDBUtil::DemandEntry(const char *apNameText, ModelEntry *entry,
-                                    ModelHandle &modelHandle,
-                                    const ModelArgs &args,
+inline int ModelDBUtil::DemandEntry(const char *apNameText, BSResource_Entry *entry,
+                                    BSResource_RHandleType &modelHandle,
+                                    const BSModelDB_DBTraits_ArgsType &args,
                                     bool abSearchIfNoStream) {
-  StreamHandle stream;
+  BSTSmartPointer_BSResource_Stream stream;
   RequestAction action = NoAction;
   int result = BSResource_EntryDBBaseUtil_DemandEntryAction(this, apNameText, entry, stream, action,
                              abSearchIfNoStream);
@@ -1318,7 +1318,7 @@ inline int ModelDBUtil::DemandEntry(const char *apNameText, ModelEntry *entry,
     const char *name = apNameText;
     ScopedFixedString streamName;
 
-    if ((!name || !*name) && stream.ptr->DoGetName(streamName))
+    if ((!name || !*name) && stream.pPtr->DoGetName(streamName))
       name = BSFixedString_QString(&streamName);
     BSModelDB_DBTraits_Create(stream, name, args, entry->Data, entry->UserFlags);
     BSResource_EntryDBBaseUtil_PostDemandEntryAction(entry);
@@ -1327,18 +1327,18 @@ inline int ModelDBUtil::DemandEntry(const char *apNameText, ModelEntry *entry,
   return result;
 }
 inline int ModelDBUtil::Demand(const char *apNameText, const ID &id,
-                               ModelHandle &modelHandle, const ModelArgs &args,
+                               BSResource_RHandleType &modelHandle, const BSModelDB_DBTraits_ArgsType &args,
                                bool abSearchIfNoStream) {
   int error = 1;
-  ModelEntry *entry;
+  BSResource_Entry *entry;
   if (abSearchIfNoStream)
     entry = ECache.BSResource_REntryCache_Acquire_NiNode_BSModelDB(id, EntryCache::BSResource_REntryCache_NoOpFunctor_NiNode);
   else {
     entry = BSResource_REntryCache_AcquireIfExist_NiNode(&ECache, id);
     if (!entry) {
-      Reader reader = BSResource_SDirectory2_GetReader();
-      if (BSResource_SDirectory2_Exists(reader.cursor, id)) {
-        Reader *source = &reader;
+      BSTSmartPointer reader = BSResource_SDirectory2_GetReader();
+      if (BSResource_SDirectory2_Exists(reader.pPtr, id)) {
+        BSTSmartPointer *source = &reader;
         entry = BSResource_REntryCache_Acquire_lambda_d0f260b9(&ECache, id, &source);
       }
     }
@@ -1356,12 +1356,12 @@ inline int ModelDBUtil::Demand(const char *apNameText, const ID &id,
 bool BSTerrainEffect::InitializeModel(const char *apModelName) {
   bool success = false;
   NiPointer<NiNode> model;
-  ModelHandle modelHandle;
+  BSResource_RHandleType modelHandle;
   int error;
   if (apModelName)
-    error = BSModelDB_Demand_BSResource(apModelName, modelHandle, ModelArgs());
+    error = BSModelDB_Demand_BSResource(apModelName, modelHandle, BSModelDB_DBTraits_ArgsType());
   else
-    error = BSTSingletonSDMBase_pinstanceS_BSModelDB->Demand(ModelID, modelHandle, false, ModelArgs());
+    error = BSTSingletonSDMBase_pinstanceS_BSModelDB->Demand(ModelID, modelHandle, false, BSModelDB_DBTraits_ArgsType());
   const ID &id = modelHandle.pEntry->NameID;
   ModelID.uiDir = id.uiDir;
   unsigned __int64 fileID =

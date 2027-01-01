@@ -7,7 +7,7 @@ class BSFixedString {
 public:
     BSFixedString(const BSFixedString& other);
 
-    void* data;
+    void* pData;
 };
 
 struct NamedEntry {

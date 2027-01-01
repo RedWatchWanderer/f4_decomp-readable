@@ -223,13 +223,13 @@ struct BGSShaderParticleGeometryData
 struct Sky
 {
     uint8_t sceneState[0x31c];
-    float searchRadius;
-    float searchHeight;
+    float fWindSpeed;
+    float fWindAngle;
 };
 
-struct Selection
+struct NiPointer_BSGeometry
 {
-    void* object;
+    void* m_pObject;
 };
 
 struct SelectionListener;
@@ -249,9 +249,9 @@ extern float fPrecipWindMult_uValue_str;
 extern SelectionListener* Main_spWeatherRoot;
 
 Sky* Sky_GetInstance();
-void BGSShaderParticleGeometryData_CreateShaderGeometry(BGSShaderParticleGeometryData* source, float radius, float height, Selection* selection);
+void BGSShaderParticleGeometryData_CreateShaderGeometry(BGSShaderParticleGeometryData* source, float radius, float height, NiPointer_BSGeometry* selection);
 
-void Precipitation_CreatePrecip(Selection* arGeom, BGSShaderParticleGeometryData* arData, float* arfCubeSize, float* arfParticleDensity)
+void Precipitation_CreatePrecip(NiPointer_BSGeometry* arGeom, BGSShaderParticleGeometryData* arData, float* arfCubeSize, float* arfParticleDensity)
 {
     const Weather* weather = arData->Data_pBuffer;
     *arfCubeSize = static_cast<float>(weather->transitionDuration);
@@ -260,11 +260,11 @@ void Precipitation_CreatePrecip(Selection* arGeom, BGSShaderParticleGeometryData
     if (transitionScale == 0.0f)
         *arfParticleDensity = 1.0f;
 
-    float height = Sky_GetInstance()->searchHeight;
-    BGSShaderParticleGeometryData_CreateShaderGeometry(arData, fPrecipWindMult_uValue_str * Sky_GetInstance()->searchRadius, height, arGeom);
+    float height = Sky_GetInstance()->fWindAngle;
+    BGSShaderParticleGeometryData_CreateShaderGeometry(arData, fPrecipWindMult_uValue_str * Sky_GetInstance()->fWindSpeed, height, arGeom);
     SelectionListener* listener = Main_spWeatherRoot;
     if (listener)
-        listener->dispatch->notifySelection(listener, arGeom->object, true);
+        listener->dispatch->notifySelection(listener, arGeom->m_pObject, true);
 }
 }   // namespace ns_Precipitation_CreatePrecip
 
@@ -283,7 +283,7 @@ public:
 
     char cData000[0x31C];
     float fWindSpeed;       // 0x31C
-    float fWindDirection;   // 0x320
+    float fWindAngle;   // 0x320
 };
 
 // src: PC_PDB_2019 (BGSShaderParticleGeometryData, 80 bytes: Data, a BSTArray<SETTING_VALUE>, at 0x20)
@@ -317,7 +317,7 @@ void Precipitation::UpdateRainOcclusionData(const BGSShaderParticleGeometryData*
     gravityVelocity.y = 0.0f;
     gravityVelocity.z = -apData->pData[0].f;
     __declspec(align(16)) NiPoint3A windVelocity;
-    BGSShaderParticleGeometryData::GetWindVector(fWindSpeed, pSky->fWindDirection, windVelocity);
+    BGSShaderParticleGeometryData::GetWindVector(fWindSpeed, pSky->fWindAngle, windVelocity);
     const __m128 kSum = _mm_add_ps(_mm_load_ps(&windVelocity.x), _mm_load_ps(&gravityVelocity.x));
     __declspec(align(16)) NiPoint3A kRainDirection;
     _mm_store_ps(&kRainDirection.x, kSum);

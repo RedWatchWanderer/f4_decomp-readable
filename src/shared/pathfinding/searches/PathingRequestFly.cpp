@@ -149,13 +149,13 @@ struct Arg1;
 struct PathingRequestFly
 {
 	char pad00[0x140];
-	unsigned int u140;
+	unsigned int hRef;
 	char pad144[0x4];
-	unsigned __int64 u148;
-	unsigned int u150;
-	unsigned int u154;
-	unsigned int u158;
-	unsigned char u15c;
+	unsigned __int64 pIdle;
+	unsigned int fIdleTargetSpeed;
+	unsigned int fHeightOffsetMin;
+	unsigned int fHeightOffsetMax;
+	unsigned char bUseHeightOffset;
 };
 
 struct Arg1
@@ -174,12 +174,12 @@ void BSPathingRequest_CopyTo();
 
 void PathingRequestFly_CopyTo(const PathingRequestFly* apThis, Arg1* apDest)
 {
-	apDest->u140 = apThis->u140;
-	apDest->u148 = apThis->u148;
-	apDest->u150 = apThis->u150;
-	apDest->u15c = (unsigned char)apThis->u15c;
-	apDest->u154 = apThis->u154;
-	apDest->u158 = apThis->u158;
+	apDest->u140 = apThis->hRef;
+	apDest->u148 = apThis->pIdle;
+	apDest->u150 = apThis->fIdleTargetSpeed;
+	apDest->u15c = (unsigned char)apThis->bUseHeightOffset;
+	apDest->u154 = apThis->fHeightOffsetMin;
+	apDest->u158 = apThis->fHeightOffsetMax;
 	BSPathingRequest_CopyTo();
 }
 }   // namespace ns_PathingRequestFly_CopyTo
@@ -500,7 +500,7 @@ extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingReque
 
 struct FactoryManager {
     uint8_t field_0[0x618];
-    void* registry;
+    void* pTable;
 };
 
 struct FactoryInstance {
@@ -527,7 +527,7 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFly(Factory* 
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->pTable, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestFly;
@@ -684,7 +684,7 @@ struct Result1
 {
 	void** pVtable;
 	char pad08[0xb2];
-	unsigned short uba;
+	unsigned short SearchParameters_uiFlags;
 	char padbc[0x84];
 	unsigned int u140;
 	char pad144[0x4];
@@ -716,7 +716,7 @@ Result1* BSTDerivedCreator_PathingRequestFly_BSPathingRequest_Create()
 	r1->u150 = 0;
 	r1->u158 = 0;
 	r1->u15c = 0;
-	r1->uba = r1->uba | 0x240;
+	r1->SearchParameters_uiFlags = r1->SearchParameters_uiFlags | 0x240;
 	return r1;
 	}
 	return r1;
@@ -759,7 +759,7 @@ PathingRequestFly* PathingRequestFly::QRef() { return (PathingRequestFly*)(this 
 // An object with 16-bit flags at +0xba.  src: reasoned name
 struct Flags {
     char unknown000[0xba];
-    uint16_t bits;
+    uint16_t SearchParameters_uiFlags;
 
     void BSPathingRequest_SetMustQueue(bool abRH);
 };
@@ -768,9 +768,9 @@ struct Flags {
 void Flags::BSPathingRequest_SetMustQueue(bool abRH)
 {
     if (abRH)
-        bits |= 0x40;
+        SearchParameters_uiFlags |= 0x40;
     else
-        bits &= ~0x40;
+        SearchParameters_uiFlags &= ~0x40;
 }
 
 // @f4 0x140792fd0  bspathfinding/BSPathingRequest.h:113

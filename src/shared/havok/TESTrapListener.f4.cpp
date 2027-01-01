@@ -87,7 +87,7 @@ public:
     char pad09[0x13];
     BSPointerHandle<TESObjectREFR> hRef; // +0x1c
     char pad20[0x20];
-    unsigned int uiMaterial;             // +0x40
+    unsigned int eMaterialAtHit;             // +0x40
 };
 
 class TrapTargetEntry : public TargetEntry
@@ -106,7 +106,7 @@ void TrapTargetEntry::DataSetupFinished(ZoneEntry* apZone, bool abIsNewlyAdded)
             hkVector4f trapVel; trapVel.setZero();
             hkVector4f trapLoc; trapLoc.setZero();
             const bool bFlagCopy = bFlag;
-            const unsigned int uiMaterialCopy = uiMaterial;
+            const unsigned int uiMaterialCopy = eMaterialAtHit;
             TESObjectREFR_Events::SendTrapHit(TESTrapHitEvent::kHit, GetRef(apZone->hRef), spref, trapVel, trapLoc, uiMaterialCopy, bFlagCopy, hknpMotionPropertiesId::kInvalid);
         }
     }
@@ -189,7 +189,7 @@ public:
     unsigned int isValid() const { return m_flags & (IS_STATIC | IS_DYNAMIC); }
 
     float m_rotation[3][4];                     // 00
-    float m_position[4];                        // 30
+    float m_transform_m_translation[4];                        // 30
     uint32_t m_flags;                           // 40
     uint32_t m_collisionFilterInfo;             // 44
     const hknpShape* m_shape;                        // 48
@@ -252,40 +252,40 @@ public:
 
     uint32_t m_memSizeAndRefCount;              // 08
     hknpBodyManager m_bodyManager;              // 10
-    uint64_t unk030, unk038, unk040, unk048, unk050, unk058;   // 30
-    uint64_t unk060, unk068, unk070, unk078, unk080, unk088;   // 60
-    uint64_t unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8;   // 90
-    uint64_t unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8;   // c0
-    uint64_t unk0f0, unk0f8, unk100, unk108, unk110, unk118;   // f0
-    uint64_t unk120, unk128, unk130, unk138, unk140, unk148;   // 120
-    uint64_t unk150, unk158, unk160, unk168, unk170, unk178;   // 150
+    uint64_t unk030, m_bodyManager_m_previousAabbs_m_data, unk040, m_bodyManager_m_bodyNames_m_data, unk050, m_bodyManager_m_propertyMap_m_elem;   // 30
+    uint64_t unk060, unk068, unk070, m_bodyManager_m_activeBodyIds_m_data, unk080, m_bodyManager_m_bodyIdToCellIndexMap_m_data;   // 60
+    uint64_t unk090, m_bodyManager_m_scheduledBodyChanges_m_data, unk0a0, m_bodyManager_m_scheduledBodyChangeIndices_m_data, unk0b0, m_bodyManager_m_bodiesToAddAsActive_m_data;   // 90
+    uint64_t unk0c0, m_bodyManager_m_bodiesToAddAsInactive_m_data, unk0d0, m_motionManager_m_bodyManager, m_motionManager_m_motions_m_data, unk0e8;   // c0
+    uint64_t unk0f0, unk0f8, unk100, m_motionManager_m_activeMotionGrid_m_data, unk110, unk118;   // f0
+    uint64_t m_constraintManager_m_world, m_constraintManager_m_constraintBuffer, unk130, unk138, unk140, unk148;   // 120
+    uint64_t m_modifierManager, m_persistentStreamAllocator, m_stepLocalStreamAllocator, m_simulation, m_spaceSplitter, m_broadPhase;   // 150
     uint64_t unk180, unk188, unk190, unk198, unk1a0, unk1a8;   // 180
     uint64_t unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8;   // 1b0
-    uint64_t unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208;   // 1e0
-    uint64_t unk210, unk218, unk220, unk228, unk230, unk238;   // 210
+    uint64_t unk1e0, unk1e8, m_collisionCacheManager, m_collisionDispatcher, m_collisionQueryDispatcher, unk208;   // 1e0
+    uint64_t m_lastFrameContactData_m_allocator, unk218, m_lastFrameContactData_m_blockStreamPpu, unk228, m_lastFrameContactData_m_blocks_m_data, unk238;   // 210
     uint64_t unk240, unk248, unk250, unk258, unk260, unk268;   // 240
     uint64_t unk270, unk278, unk280, unk288, unk290, unk298;   // 270
     uint64_t unk2a0, unk2a8, unk2b0, unk2b8, unk2c0, unk2c8;   // 2a0
     uint64_t unk2d0, unk2d8, unk2e0, unk2e8, unk2f0, unk2f8;   // 2d0
-    uint64_t unk300, unk308, unk310, unk318, unk320, unk328;   // 300
+    uint64_t unk300, unk308, unk310, m_contactSolver, m_constraintAtomSolver, unk328;   // 300
     uint64_t unk330, unk338, unk340, unk348, unk350, unk358;   // 330
     uint64_t unk360, unk368, unk370, unk378, unk380, unk388;   // 360
     uint64_t unk390, unk398, unk3a0, unk3a8, unk3b0, unk3b8;   // 390
     uint64_t unk3c0, unk3c8, unk3d0, unk3d8, unk3e0, unk3e8;   // 3c0
     uint64_t unk3f0, unk3f8, unk400, unk408, unk410, unk418;   // 3f0
     uint64_t unk420, unk428, unk430, unk438, unk440, unk448;   // 420
-    uint64_t unk450, unk458, unk460, unk468, unk470, unk478;   // 450
-    uint64_t unk480, unk488, unk490, unk498, unk4a0, unk4a8;   // 480
-    uint64_t unk4b0, unk4b8, unk4c0, unk4c8, unk4d0, unk4d8;   // 4b0
-    uint64_t unk4e0, unk4e8, unk4f0, unk4f8, unk500, unk508;   // 4e0
-    uint64_t unk510, unk518, unk520, unk528, unk530, unk538;   // 510
-    uint64_t unk540, unk548, unk550, unk558, unk560, unk568;   // 540
-    uint64_t unk570, unk578, unk580, unk588, unk590, unk598;   // 570
-    uint64_t unk5a0, unk5a8, unk5b0, unk5b8, unk5c0, unk5c8;   // 5a0
-    uint64_t unk5d0, unk5d8, unk5e0, unk5e8, unk5f0, unk5f8;   // 5d0
-    uint64_t unk600, unk608, unk610, unk618, unk620, unk628;   // 600
-    uint64_t unk630, unk638, unk640, unk648, unk650, unk658;   // 630
-    uint64_t unk660, unk668, unk670, unk678, unk680, unk688;   // 660
+    uint64_t unk450, unk458, unk460, unk468, unk470, m_solverVelocities_m_data;   // 450
+    uint64_t unk480, m_solverSumVelocities_m_data, unk490, unk498, m_deactivationManager, unk4a8;   // 480
+    uint64_t m_signals_m_worldDestroyed, m_signals_m_worldShifted, m_signals_m_bodyBufferFull, m_signals_m_bodyBufferChanged, m_signals_m_bodyCreated, m_signals_m_bodyAdded;   // 4b0
+    uint64_t m_signals_m_bodyRemoved, m_signals_m_bodyDestroyed, m_signals_m_motionBufferFull, m_signals_m_motionBufferChanged, m_signals_m_motionCreated, m_signals_m_motionDestroyed;   // 4e0
+    uint64_t m_signals_m_staticBodyMoved, m_signals_m_bodySwitchStaticDynamic, m_signals_m_bodyAttached, m_signals_m_bodyDetached, m_signals_m_bodyShapeChanged, m_signals_m_bodyChanged;   // 510
+    uint64_t m_signals_m_constraintBufferFull, m_signals_m_constraintBufferChanged, m_signals_m_constraintCreated, m_signals_m_constraintDestroyed, m_signals_m_constraintEnabled, m_signals_m_constraintDisabled;   // 540
+    uint64_t m_signals_m_immediateConstraintAdded, m_signals_m_preCollide, m_signals_m_postCollide, m_signals_m_preSolve, m_signals_m_postSolve, m_commandDispatcher;   // 570
+    uint64_t m_traceDispatcher, m_userData, unk5b0, unk5b8, m_defaultModifierSet, m_materialLibrary;   // 5a0
+    uint64_t m_motionPropertiesLibrary, m_qualityLibrary, m_dirtyMaterials_m_storage_m_words_m_data, unk5e8, unk5f0, m_dirtyQualities_m_storage_m_words_m_data;   // 5d0
+    uint64_t unk600, unk608, m_shapeManager_m_mutableShapeInfos_m_data, unk618, m_shapeManager_m_freeMutableShapeInfos_m_data, unk628;   // 600
+    uint64_t unk630, m_shapeTagCodec, m_nullShapeTagCodec, m_eventDispatcher, m_internalPhysicsCommandDispatcher, unk658;   // 630
+    uint64_t m_postCollideTask, m_postSolveTask, unk670, m_simulationContext, m_actionManager, unk688;   // 660
     hknpThreadSafetyCheck m_threadSafetyCheck;  // 690
 };
 
@@ -525,31 +525,31 @@ public:
     }
 };
 
-struct TrapInfo {
+struct ActiveTriggers_TrapTriggerInfo {
     typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Handle;
 
-    TrapInfo(const Handle& handle) : trigger(handle), time(BSPrecisionTimer::GetTimer())
+    ActiveTriggers_TrapTriggerInfo(const Handle& handle) : hTriggerRef(handle), kTriggerEventTimer(BSPrecisionTimer::GetTimer())
     {
-        time = BSPrecisionTimer::GetTimer();
+        kTriggerEventTimer = BSPrecisionTimer::GetTimer();
     }
 
-    Handle trigger;
-    Handle reference;
-    BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4> > bodies;
-    __int64 time;
+    Handle hTriggerRef;
+    Handle hHitRef;
+    BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4> > HitBodiesA;
+    __int64 kTriggerEventTimer;
 };
 
 struct TrapInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
     class iterator {
     public:
-        iterator(TrapInfo* ap) : p(ap) {}
-        TrapInfo& operator*() const { return *p; }
+        iterator(ActiveTriggers_TrapTriggerInfo* ap) : p(ap) {}
+        ActiveTriggers_TrapTriggerInfo& operator*() const { return *p; }
         iterator& operator++() { ++p; return *this; }
         bool operator!=(const iterator& o) const { return p != o.p; }
-        TrapInfo* p;
+        ActiveTriggers_TrapTriggerInfo* p;
     };
-    iterator begin() { return iterator(size == 0 ? 0 : (TrapInfo*)data); }
-    iterator end() { return iterator(size == 0 ? 0 : (TrapInfo*)data + size); }
+    iterator begin() { return iterator(size == 0 ? 0 : (ActiveTriggers_TrapTriggerInfo*)data); }
+    iterator end() { return iterator(size == 0 ? 0 : (ActiveTriggers_TrapTriggerInfo*)data + size); }
 };
 
 extern TrapInfoArray ActiveTriggers_ActiveTriggersA;
@@ -560,12 +560,12 @@ namespace ActiveTriggers {
 unsigned int GetNumRefsInTrigger(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTrigger)
 {
     unsigned int count = 0;
-    TrapInfo temp(ahTrigger);
+    ActiveTriggers_TrapTriggerInfo temp(ahTrigger);
     TrapInfoArray::iterator pIter = ActiveTriggers_ActiveTriggersA.begin();
     TrapInfoArray::iterator pEnd = ActiveTriggers_ActiveTriggersA.end();
     for (; pIter != pEnd; ++pIter) {
-        TrapInfo curInfo = *pIter;
-        if (curInfo.trigger == temp.trigger)
+        ActiveTriggers_TrapTriggerInfo curInfo = *pIter;
+        if (curInfo.hTriggerRef == temp.hTriggerRef)
             ++count;
     }
     return count;
@@ -627,11 +627,11 @@ public:
     const void* const* keywordFormBaseVtable;
     const void* const* actorValueOwnerVtable;
     // BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
-    BSSpinLock actorValueSourceLock;
-    Unknown_Array<void*> actorValueSinks;
-    Unknown_Array<void*> actorValuePendingRegisters;
-    Unknown_Array<void*> actorValuePendingUnregisters;
-    int8_t actorValueNotifying;
+    BSSpinLock mLock;
+    Unknown_Array<void*> pSinksA;
+    Unknown_Array<void*> pPendingRegistersA;
+    Unknown_Array<void*> pPendingUnregistersA;
+    int8_t cNotifying;
     TESObjectCELL* pParentCell;
     OBJ_REFR data;
     LOADED_REF_DATA* pLoadedData;
@@ -1128,10 +1128,10 @@ public:
     virtual ~bhkWorld();
 
     uint32_t m_uiRefCount;                      // 08
-    uint64_t unk10, unk18, unk20, unk28;        // 10
-    uint64_t unk30, unk38, unk40, unk48;        // 30
+    uint64_t spTaskQueue, StepListenerA_pBuffer, unk20, unk28;        // 10
+    uint64_t spBehaviorInterface, CharProxyManagerLock, CharRigidBodyManagerLock, StepListenerALock;        // 30
     uint64_t unk50, unk58;                      // 50
-    hknpBSWorld* m_pWorld;                      // 60
+    hknpBSWorld* spWorldNP;                      // 60
 };
 
 // src: PC_PDB_2019 0x140641380 (TESTrapListener base at 10; the world it listens to at 08)
@@ -1199,7 +1199,7 @@ bool TESTrapListener::contactPointRemovedCallback(const hknpCollisionResult& arC
     bool bres = false;
 
     // The trap owns the hit body; the target is the body that touched it.
-    const hknpBSWorld& rWorld = *m_pWorld->m_pWorld;
+    const hknpBSWorld& rWorld = *m_pWorld->spWorldNP;
     TESObjectREFR* ptrapRef = TESHavokUtilities::FindBodyIdRef(rWorld, arCollision.m_hitBodyInfo.m_bodyId);
     TESObjectREFR* pTarget = TESHavokUtilities::FindBodyIdRef(rWorld, arCollision.m_queryBodyInfo.m_bodyId);
     if (ptrapRef && pTarget && pTarget->AsActor()) {
@@ -1238,9 +1238,9 @@ class Actor;
 struct hknpBodyId
 {
     hknpBodyId() {}
-    explicit hknpBodyId(uint32_t id) : value(id) {}
-    bool operator==(const hknpBodyId& other) const { return value == other.value; }
-    uint32_t value;
+    explicit hknpBodyId(uint32_t id) : m_value(id) {}
+    bool operator==(const hknpBodyId& other) const { return m_value == other.m_value; }
+    uint32_t m_value;
 };
 
 template <class THandleObject, class THandleType>
@@ -1263,7 +1263,7 @@ public:
 
     void* vtable;
     uint64_t unk08;
-    NiAVObject* pSceneObject;
+    NiAVObject* m_pkSceneObject;
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -1307,9 +1307,9 @@ public:
 
 struct BSPrecisionTimeStamp
 {
-    BSPrecisionTimeStamp() : iTime(BSPrecisionTimer::GetTimer()) {}
-    void Reset() { iTime = BSPrecisionTimer::GetTimer(); }
-    __int64 iTime;
+    BSPrecisionTimeStamp() : iTimeStamp(BSPrecisionTimer::GetTimer()) {}
+    void Reset() { iTimeStamp = BSPrecisionTimer::GetTimer(); }
+    __int64 iTimeStamp;
 };
 
 class BSTSmallArrayHeapAllocatorCore
@@ -1419,7 +1419,7 @@ class BSTObjectArena : public TArenaAllocator
 {
 public:
     BSTObjectArena()
-        : unknown008(0), unknown010(&unknown008), unknown018(0), unknown030(0), unknown038(0)
+        : pHead(0), ppTail(&pHead), pCurr(0), pCurrHeadPos(0), Size(0)
     {
         unknown020.lanes = _mm_setzero_si128();
     }
@@ -1433,12 +1433,12 @@ public:
     };
 
 
-    uint64_t unknown008;
-    void* unknown010;
-    uint64_t unknown018;
+    uint64_t pHead;
+    void* ppTail;
+    uint64_t pCurr;
     ChunkRange unknown020;
-    uint64_t unknown030;
-    uint32_t unknown038;
+    uint64_t pCurrHeadPos;
+    uint32_t Size;
     uint32_t unknown03c;
 };
 
@@ -1496,19 +1496,19 @@ struct hknpBodyInfo
     void clear()
     {
         m_bodyId = hknpBodyId(0x7fffffff);
-        m_materialId = 0xffff;
+        m_shapeMaterialId = 0xffff;
         m_shapeKey = 0xffffffff;
-        m_collisionFilterInfo = 0;
-        m_userData = 0;
+        m_shapeCollisionFilterInfo = 0;
+        m_shapeUserData = 0;
     }
 
 
     hknpBodyId m_bodyId;
-    uint16_t m_materialId;
+    uint16_t m_shapeMaterialId;
     uint16_t m_pad06;
     uint32_t m_shapeKey;
-    uint32_t m_collisionFilterInfo;
-    uint64_t m_userData;
+    uint32_t m_shapeCollisionFilterInfo;
+    uint64_t m_shapeUserData;
 };
 
 struct hknpCollisionResultStandIn
@@ -1554,24 +1554,24 @@ class hknpBSSpecificBodiesCollector : public hknpClosestHitCollector
 {
 public:
     hknpBSSpecificBodiesCollector(BSTObjectArena<const hknpBody*, BSTObjectArenaScrapAlloc, 32>* bodies)
-        : m_pBodies(bodies)
+        : rBodyA(bodies)
     {
         m_hints = 1;
     }
     virtual void addHit(const hknpCollisionResult& result);
     virtual bool hasHit() const;
 
-    BSTObjectArena<const hknpBody*, BSTObjectArenaScrapAlloc, 32>* m_pBodies;
+    BSTObjectArena<const hknpBody*, BSTObjectArenaScrapAlloc, 32>* rBodyA;
 };
 
 }
 
 struct __declspec(align(16)) SpecificBodiesVisitor
 {
-    SpecificBodiesVisitor(hknpBSSpecificBodiesCollector* collector, Actor* actor) : collector(collector), actor(actor) {}
+    SpecificBodiesVisitor(hknpBSSpecificBodiesCollector* collector, Actor* actor) : collector(collector), pactor(actor) {}
 
     hknpBSSpecificBodiesCollector* collector;
-    Actor* actor;
+    Actor* pactor;
 };
 
 typedef BSTObjectArena<const hknpBody*, BSTObjectArenaScrapAlloc, 32> BodyArena;
@@ -1594,7 +1594,7 @@ void BodyLeftTrigger(const hknpBody& arExitBody, NiPointer<TESObjectREFR>& arspT
     TESObjectREFR* exitRef = 0;
     bhkNPCollisionObject* collisionObject = bhkNPCollisionObject::Getbhk(arExitBody);
     if (collisionObject)
-        exitRef = TESObjectREFR::FindReferenceFor3D(collisionObject->pSceneObject);
+        exitRef = TESObjectREFR::FindReferenceFor3D(collisionObject->m_pkSceneObject);
 
     if (exitRef)
     {
@@ -1613,7 +1613,7 @@ void BodyLeftTrigger(const hknpBody& arExitBody, NiPointer<TESObjectREFR>& arspT
                     {
                         BodyArena bodyA;
                         bhkUtilFunctions_GatherBodies(actor->Get3D(false), bodyA);
-                        if (bodyA.unknown038 != 0)
+                        if (bodyA.Size != 0)
                         {
                             hknpBSSpecificBodiesCollector collector(&bodyA);
                             BSVisit_TraverseScenegraphNPCollision_lambda_aa2890f4(arspTriggerRef->GetFullyLoaded3D(), SpecificBodiesVisitor(&collector, actor));
@@ -1703,7 +1703,7 @@ void BodyLeftTrigger(const hknpBody& arBody, NiPointer<TESObjectREFR>& arspTrigg
 
 struct BodyLeftFunctor
 {
-    const hknpBody* pBody;
+    const hknpBody* rbody;
 
     int operator()(BSPointerHandle<TESObjectREFR>& ahTrigger) const;
 };
@@ -1713,7 +1713,7 @@ int BodyLeftFunctor::operator()(BSPointerHandle<TESObjectREFR>& ahTrigger) const
 {
     NiPointer<TESObjectREFR> spTrigger;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahTrigger, spTrigger);
-    ActiveTriggers::BodyLeftTrigger(*pBody, spTrigger);
+    ActiveTriggers::BodyLeftTrigger(*rbody, spTrigger);
     return 1;
 }
 }   // namespace ns_TESTrapListener_lambda_fcd86065_operator_call

@@ -360,39 +360,39 @@ inline void ReleaseStorage(void* memory)
 
 struct OwnedBuffer;
 
-struct BufferArray
+struct BSTArray_char_ptr
 {
-    OwnedBuffer** buffers;
+    OwnedBuffer** pBuffer;
     size_t storageCapacity;
-    uint32_t count;
+    uint32_t iSize;
 
     OwnedBuffer** Begin() const
     {
-        return count == 0 ? 0 : buffers;
+        return iSize == 0 ? 0 : pBuffer;
     }
 
     OwnedBuffer** End() const
     {
-        return count == 0 ? 0 : buffers + count;
+        return iSize == 0 ? 0 : pBuffer + iSize;
     }
 
     void ClearArrayOfArrays_char_BSTArrayHeapAllocator(bool releaseArray);
 };
 
-void BSTArrayHeapAllocator_Deallocate(BufferArray* array);
+void BSTArrayHeapAllocator_Deallocate(BSTArray_char_ptr* array);
 
-void BufferArray::ClearArrayOfArrays_char_BSTArrayHeapAllocator(bool abFreeMemory)
+void BSTArray_char_ptr::ClearArrayOfArrays_char_BSTArrayHeapAllocator(bool abFreeMemory)
 {
     OwnedBuffer** cursor = Begin();
     OwnedBuffer** end = End();
     for (; cursor != end; ++cursor)
         ReleaseStorage(*cursor);
 
-    if (buffers)
+    if (pBuffer)
     {
         if (abFreeMemory)
             BSTArrayHeapAllocator_Deallocate(this);
-        count = 0;
+        iSize = 0;
     }
 }
 }   // namespace ns_ClearArrayOfArrays_char_BSTArrayHeapAllocator

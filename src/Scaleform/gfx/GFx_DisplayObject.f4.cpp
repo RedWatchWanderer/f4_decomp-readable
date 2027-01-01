@@ -1615,7 +1615,7 @@ class DisplayObjectBase {
         float FocalLength;
         float ProjectionParameters[2];
         Render::Point<float> ProjectionCenter;
-        __declspec(align(16)) float ViewMatrix[3][4];
+        __declspec(align(16)) float ViewMatrix3D[3][4];
         PerspectiveDataType();
         void* operator new(size_t size, const void* heapAddress, unsigned statId)
         {

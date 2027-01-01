@@ -59,8 +59,8 @@ namespace nsHUDTypes
 // src: reasoned names for the completed quest notification strings
 struct HUDNotificationDisplayData
 {
-    BSFixedStringCS title;
-    BSFixedStringCS description;
+    BSFixedStringCS PrefixText;
+    BSFixedStringCS MessageText;
 };
 
 // src: RTTI and the event source SetValue signatures
@@ -144,27 +144,27 @@ private:
 class ManualCountdownTimer
 {
 public:
-    void Stop() { running = false; }
+    void Stop() { IsActive = false; }
     void Start()
     {
-        remaining = 0.0f;
-        running = true;
+        TimeRemaining = 0.0f;
+        IsActive = true;
     }
     void Start(unsigned int milliseconds);
-    bool IsRunning() const { return running; }
-    bool IsCountingDown() const { return running && remaining > 0.0f; }
-    bool IsDone() const { return running && 0.0f == remaining; }
+    bool IsRunning() const { return IsActive; }
+    bool IsCountingDown() const { return IsActive && TimeRemaining > 0.0f; }
+    bool IsDone() const { return IsActive && 0.0f == TimeRemaining; }
     void Update(float elapsed)
     {
-        remaining -= elapsed;
-        if (!(remaining >= 0.0f))
-            remaining = 0.0f;
+        TimeRemaining -= elapsed;
+        if (!(TimeRemaining >= 0.0f))
+            TimeRemaining = 0.0f;
     }
 
 private:
-    float remaining;
-    float duration;
-    bool running;
+    float TimeRemaining;
+    float CountdownDuration;
+    bool IsActive;
 };
 
 // src: INI setting symbols
@@ -176,9 +176,9 @@ extern float appTimer_fRealTimeDelta;
 
 inline void ManualCountdownTimer::Start(unsigned int milliseconds)
 {
-    running = true;
-    remaining = static_cast<float>(milliseconds) * 0.001f;
-    duration = remaining;
+    IsActive = true;
+    TimeRemaining = static_cast<float>(milliseconds) * 0.001f;
+    CountdownDuration = TimeRemaining;
 }
 
 // src: reasoned name for the quest vignette asset. Only the accessed field is mapped.
@@ -292,8 +292,8 @@ void HUDNotificationsModel::UpdateQuestVignette_QuestCompleted()
             if (IsExperienceMeterReadyToShowSyncedXP(xpChange))
             {
                 HUDNotificationDisplayData newData;
-                newData.description = notifications.Elements()->description;
-                newData.title = notifications.Elements()->title;
+                newData.MessageText = notifications.Elements()->description;
+                newData.PrefixText = notifications.Elements()->title;
                 CurrentNotification.SetValue(newData);
                 CurrentQuestVaultBoy.SetValue(notifications.Elements()->quest->vaultBoySwfName);
                 UIUtils::PlayMenuSound(BSFixedString_QString(&notifications.Elements()->sound));
@@ -373,38 +373,38 @@ public:
 };
 
 struct ManualCountdownTimer {
-    float fTimeLeft;
-    float fDuration;
-    bool bRunning;
+    float TimeRemaining;
+    float CountdownDuration;
+    bool IsActive;
 
-    bool IsRunning() const { return bRunning; }
-    bool IsCountingDown() const { return bRunning && fTimeLeft > 0.0f; }
-    bool IsFinished() const { return bRunning && fTimeLeft == 0.0f; }
+    bool IsRunning() const { return IsActive; }
+    bool IsCountingDown() const { return IsActive && TimeRemaining > 0.0f; }
+    bool IsFinished() const { return IsActive && TimeRemaining == 0.0f; }
 
     void Start(uint32_t aMilliseconds) {
-        bRunning = true;
+        IsActive = true;
         float fSeconds = static_cast<float>(aMilliseconds) * 0.001f;
-        fTimeLeft = fSeconds;
-        fDuration = fSeconds;
+        TimeRemaining = fSeconds;
+        CountdownDuration = fSeconds;
     }
 
     void Stop() {
-        bRunning = false;
+        IsActive = false;
     }
 
     void ForceExpire() {
-        fTimeLeft = 0.0f;
-        bRunning = true;
+        TimeRemaining = 0.0f;
+        IsActive = true;
     }
 
     uint32_t GetElapsedMS() const {
-        return static_cast<uint32_t>((fDuration - fTimeLeft) * 1000.0f);
+        return static_cast<uint32_t>((CountdownDuration - TimeRemaining) * 1000.0f);
     }
 
     void Update(float afDelta) {
-        fTimeLeft -= afDelta;
-        if (fTimeLeft < 0.0f) {
-            fTimeLeft = 0.0f;
+        TimeRemaining -= afDelta;
+        if (TimeRemaining < 0.0f) {
+            TimeRemaining = 0.0f;
         }
     }
 };
@@ -437,9 +437,9 @@ private:
     BSTArray<nsHUDTypes::NotificationInfo, BSTArrayHeapAllocator> NotificationsA;
     BSSpinLock NotificationsArrayLock;
     uint64_t tutorial00;
-    uint64_t tutorial08;
+    uint64_t TutorialText_OptionalValue_AlignedBuffer;
     uint64_t tutorial10;
-    uint64_t tutorial18;
+    uint64_t TutorialText_DataLock;
     BSTValueEventSource<HUDObjectiveDisplayEvent> CurrentObjective;
     BSTValueEventSource<HUDQuestVaultBoySwfName> CurrentQuestVaultBoy;
     BSTValueEventSource<HUDNotificationDisplayEvent> CurrentNotification;
@@ -498,33 +498,33 @@ extern SettingT<INISettingCollection> uXPCooldownTimer,
 void UIUtils_PlayMenuSound_char(const char *) throw();
 
 struct ManualCountdownTimer {
-  float remaining, duration;
-  bool active;
+  float TimeRemaining, CountdownDuration;
+  bool IsActive;
   void Start(unsigned ms) {
-    active = true;
-    duration = remaining = ms * .001f;
+    IsActive = true;
+    CountdownDuration = TimeRemaining = ms * .001f;
   }
   void Update() {
-    remaining -= appTimer_fRealTimeDelta;
-    if (remaining < 0)
-      remaining = 0;
+    TimeRemaining -= appTimer_fRealTimeDelta;
+    if (TimeRemaining < 0)
+      TimeRemaining = 0;
   }
-  bool Done() const { return active && remaining == 0; }
-  bool Running() const { return active && remaining > 0; }
+  bool Done() const { return IsActive && TimeRemaining == 0; }
+  bool Running() const { return IsActive && TimeRemaining > 0; }
 };
 struct CountdownTimer {
-  unsigned __int64 start, end;
-  bool active;
+  unsigned __int64 StartTime, EndTime;
+  bool IsActive;
   void Start(unsigned ms) {
-    start = appTimer_uiLastTime;
-    end = appTimer_uiLastTime + ms;
-    active = true;
+    StartTime = appTimer_uiLastTime;
+    EndTime = appTimer_uiLastTime + ms;
+    IsActive = true;
   }
 };
 
 struct XPChangeData {
   unsigned change[3];
-  bool showAnimation;
+  bool SyncedXP;
 };
 struct ExperienceModelData {
   XPChangeData ChangeData;
@@ -535,9 +535,9 @@ struct ExperienceMeterDisplayData;
 void ExperienceMeterDisplayData_ctor(ExperienceMeterDisplayData *, unsigned, float, bool,
                    bool) throw();
 struct ExperienceMeterDisplayData {
-  unsigned points;
+  unsigned XPAmount;
   float progress;
-  bool levelUp, showAnimation;
+  bool ShowLevelUp, SyncedXP;
   ExperienceMeterDisplayData(unsigned p, float f, bool level, bool show) {
     ExperienceMeterDisplayData_ctor(this, p, f, level, show);
   }
@@ -563,17 +563,17 @@ void BSTValueEventSource_ExperienceMeterDisplayEvent_SetValueIfDifferent(Experie
                    const ExperienceMeterDisplayData &) throw();
 float ExperienceModelData_ConvertProgressToExperience(ExperienceModelData *, float) throw();
 
-struct ExperienceArena {
+struct BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32 {
   void *storage[5];
-  ExperienceModelData *first;
-  unsigned count;
+  ExperienceModelData *pCurrHeadPos;
+  unsigned Size;
 };
 class HUDNotificationsModel {
   void *sinks[3];
   HUDModes QuestUpdateModes, ExperienceMeterModes, TutorialTextModes,
       MessagesModes;
   unsigned char notificationSourcesAndTimers[312];
-  ExperienceArena ExperienceUpdatesA;
+  BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32 ExperienceUpdatesA;
   BSSpinLock ExperienceArenaLock;
   ExperienceSource ExperienceDisplayData;
   BSTOptional<XPChangeData> CurrentSyncedXP;
@@ -598,19 +598,19 @@ void HUDNotificationsModel::UpdateExperienceMeter() {
   BSAutoLock<BSSpinLock> guard(ExperienceArenaLock);
   if (!ExperienceMeterModes.bCanBeVisible)
     return;
-  if (ExperienceDisplayTimer.active) {
+  if (ExperienceDisplayTimer.IsActive) {
     ExperienceDisplayTimer.Update();
     if (ExperienceDisplayTimer.Done() && !CurrentSyncedXP.hasValue) {
-      ExperienceDisplayTimer.active = false;
+      ExperienceDisplayTimer.IsActive = false;
       BSTValueEventSource_ExperienceMeterDisplayEvent_ClearValueIfHasValue(&ExperienceDisplayData);
       ExperienceDisplayCooldownTimer.Start(uXPCooldownTimer.uValue.u);
     }
-  } else if (ExperienceDisplayCooldownTimer.active) {
+  } else if (ExperienceDisplayCooldownTimer.IsActive) {
     ExperienceDisplayCooldownTimer.Update();
     if (ExperienceDisplayCooldownTimer.Done())
-      ExperienceDisplayCooldownTimer.active = false;
-  } else if (ExperienceUpdatesA.count) {
-    ExperienceModelData *update = ExperienceUpdatesA.first;
+      ExperienceDisplayCooldownTimer.IsActive = false;
+  } else if (ExperienceUpdatesA.Size) {
+    ExperienceModelData *update = ExperienceUpdatesA.pCurrHeadPos;
     if (HUDNotificationsModel_CanDisplayXPChange(this, update)) {
       if (BSTValueEventSource_ExperienceMeterDisplayEvent_QHasValue(&ExperienceDisplayData)) {
         float previous = ExperienceDisplayData.OptionalValue.value.progress;
@@ -622,7 +622,7 @@ void HUDNotificationsModel::UpdateExperienceMeter() {
             static_cast<unsigned>(RoundPoints(ExperienceModelData_ConvertProgressToExperience(update, next)));
         ExperienceMeterDisplayData newData(points, next,
                                            previous < 1 && next >= 1,
-                                           update->ChangeData.showAnimation);
+                                           update->ChangeData.SyncedXP);
         BSTValueEventSource_ExperienceMeterDisplayEvent_SetValueIfDifferent(&ExperienceDisplayData, newData);
         if (next == update->FinalLevelProgress)
           HUDNotificationsModel_OnExperienceRollupComplete(this);
@@ -632,7 +632,7 @@ void HUDNotificationsModel::UpdateExperienceMeter() {
               uDelayBeforePlayingXPSoundMS.uValue.u);
         ExperienceMeterDisplayData newData(0, update->InitialLevelProgress,
                                            false,
-                                           update->ChangeData.showAnimation);
+                                           update->ChangeData.SyncedXP);
         BSTValueEventSource_ExperienceMeterDisplayEvent_SetValueIfDifferent(&ExperienceDisplayData, newData);
       }
     }
@@ -640,7 +640,7 @@ void HUDNotificationsModel::UpdateExperienceMeter() {
   if (ExperienceDisplayData.HasValue() && ExperienceSoundDelayTimer.Running()) {
     ExperienceSoundDelayTimer.Update();
     if (ExperienceSoundDelayTimer.Done()) {
-      ExperienceSoundDelayTimer.active = false;
+      ExperienceSoundDelayTimer.IsActive = false;
       UIUtils_PlayMenuSound_char("UIExperienceUp");
       ExperienceSoundCooldownTimer.Start(uXPSoundCooldownTimer.uValue.u);
     }
@@ -655,13 +655,13 @@ class HUDNotificationsModel {
 
 public:
     uint8_t unk000[0x224];
-    bool active;            // +0x224
+    bool ExperienceDisplayData_OptionalValue_hasValue;            // +0x224
     uint8_t unk225[3];
-    mutable BSSpinLock lock;   // +0x228
+    mutable BSSpinLock ExperienceDisplayData_DataLock;   // +0x228
     uint8_t unk230[0x25c - 0x230];
-    float timer;            // +0x25c
+    float ExperienceDisplayCooldownTimer_TimeRemaining;            // +0x25c
     uint8_t unk260[4];
-    bool timed;             // +0x264
+    bool ExperienceDisplayCooldownTimer_IsActive;             // +0x264
 };
 
 // src: PC_PDB_2019 0x140a66e30
@@ -670,10 +670,10 @@ bool HUDNotificationsModel::IsShowingXP() const
 {
     bool active;
     {
-        BSAutoLock<BSSpinLock> guard(lock);
-        active = this->active;
+        BSAutoLock<BSSpinLock> guard(ExperienceDisplayData_DataLock);
+        active = this->ExperienceDisplayData_OptionalValue_hasValue;
     }
-    return active || (timed && timer > 0.0f);
+    return active || (ExperienceDisplayCooldownTimer_IsActive && ExperienceDisplayCooldownTimer_TimeRemaining > 0.0f);
 }
 }   // namespace ns_HUDNotificationsModel_IsShowingXP
 
@@ -692,21 +692,21 @@ struct LockGuard {
 
 struct Obj {
     uint8_t unk00[0x1f8];
-    void* ptr1f8;
-    uint32_t count200;
+    void* ExperienceUpdatesA_pCurrHeadPos;
+    uint32_t ExperienceUpdatesA_Size;
     uint32_t unk204;
-    BSSpinLock lock;
+    BSSpinLock ExperienceArenaLock;
     uint8_t unk210[0x34];
-    float val244;
+    float ExperienceDisplayTimer_TimeRemaining;
     uint8_t unk248[4];
-    uint8_t flag24c;
+    uint8_t ExperienceDisplayTimer_IsActive;
 };
 
 extern "C" bool XPChangeData_operator_eq(void* p, void* arg);
 
 bool HUDNotificationsModel_IsExperienceMeterDoneShowingSyncedXP(Obj* self, void* arg) {
-    LockGuard guard(&self->lock);
-    if (self->flag24c && self->val244 == 0.0f && (!self->count200 || !XPChangeData_operator_eq(self->ptr1f8, arg))) {
+    LockGuard guard(&self->ExperienceArenaLock);
+    if (self->ExperienceDisplayTimer_IsActive && self->ExperienceDisplayTimer_TimeRemaining == 0.0f && (!self->ExperienceUpdatesA_Size || !XPChangeData_operator_eq(self->ExperienceUpdatesA_pCurrHeadPos, arg))) {
         return true;
     }
     return false;

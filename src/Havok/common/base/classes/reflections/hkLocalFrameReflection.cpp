@@ -88,7 +88,7 @@ class hkStringPtr
 public:
 	hkStringPtr(hkFinishLoadedObjectFlag flag);
 
-	void* m_pString;   // +0
+	void* m_stringAndFlag;   // +0
 };
 
 class hkLocalFrameGroup
@@ -236,7 +236,7 @@ struct hkLocalFrameGroup
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    void* m_name; // +0x10
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -244,7 +244,7 @@ void hkStringPtr_dtor(void*);
 
 void* hkLocalFrameGroup_dtor(hkLocalFrameGroup* apArg1)
 {
-    hkStringPtr_dtor(&apArg1->m10);
+    hkStringPtr_dtor(&apArg1->m_name);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

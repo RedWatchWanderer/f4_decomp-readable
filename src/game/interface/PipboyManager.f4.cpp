@@ -218,8 +218,8 @@ class PlayerCharacter : public TESObjectREFR, public MagicTarget {};
 extern PlayerCharacter* pPlayer_2;
 
 struct UpdatePipboyGeometry {
-    bool& invisible;
-    bool& hasStealthScreen;
+    bool& isInvisible;
+    bool& stealthSurfaceFound;
 };
 
 extern "C" int BSVisit_TraverseScenegraphGeometries_lambda_500049ae(NiAVObject* object, const UpdatePipboyGeometry& update);
@@ -314,7 +314,7 @@ public:
     uint8_t m_1c8[8];
     uint8_t bPipboyActive_OptionalValue_AlignedBuffer;
     uint8_t unk2[3];
-    BSSpinLock m_1d4;
+    BSSpinLock bPipboyActive_DataLock;
 };
 
 // src: PC_PDB_2019 0x140c20e80
@@ -322,7 +322,7 @@ void PipboyManager::ClosedownPipboy() {
     TLSAutoTag tag(0x42);
     uint8_t active;
     {
-        BSAutoLock<BSSpinLock> guard(m_1d4);
+        BSAutoLock<BSSpinLock> guard(bPipboyActive_DataLock);
         active = bPipboyActive_OptionalValue_AlignedBuffer;
     }
     if (active) {
@@ -438,14 +438,14 @@ struct BSAnimationGraphManager
     uint64_t unkB0;
     uint64_t VariableCache_rLock;
     uint64_t VariableCache_spGraphToCacheFor;
-    BSSpinLock graphsLock;                          // C8
+    BSSpinLock slUpdateLock;                          // C8
     void ForEachAnimationGraph(PipboyListeningFunctor* request);
 };
 
 void BSAnimationGraphManager::ForEachAnimationGraph(PipboyListeningFunctor* arFunctor)
 {
     ScopedMemoryContext context(0x73);
-    BSAutoLock<BSSpinLock> guard(graphsLock);
+    BSAutoLock<BSSpinLock> guard(slUpdateLock);
 
     for (uint32_t i = 0; i < graphs.size; ++i) {
         AnimationGraph* graph = static_cast<AnimationGraph**>(graphsAllocator.QBuffer())[i];
@@ -467,15 +467,15 @@ namespace ns_BSTValueEventSource_IsPipboyActiveEvent_ClearValue {
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct Owner {
+struct BSTValueEventSource_IsPipboyActiveEvent {
     uint64_t unk00;
-    uint8_t unk08;
-    bool pending;
+    uint8_t OptionalValue_AlignedBuffer;
+    bool OptionalValue_hasValue;
     uint16_t unk0A;
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
-void BSTValueEventSource_IsPipboyActiveEvent_BroadcastEvent(Owner* self);
+void BSTValueEventSource_IsPipboyActiveEvent_BroadcastEvent(BSTValueEventSource_IsPipboyActiveEvent* self);
 
 struct Locker {
     Locker(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
@@ -496,11 +496,11 @@ struct Locker {
     BSSpinLock* lock;
 };
 
-void BSTValueEventSource_IsPipboyActiveEvent_ClearValue(Owner* self)
+void BSTValueEventSource_IsPipboyActiveEvent_ClearValue(BSTValueEventSource_IsPipboyActiveEvent* self)
 {
-    Locker locker(&self->lock);
-    if (self->pending) {
-        self->pending = false;
+    Locker locker(&self->DataLock);
+    if (self->OptionalValue_hasValue) {
+        self->OptionalValue_hasValue = false;
     }
     BSTValueEventSource_IsPipboyActiveEvent_BroadcastEvent(self);
 }
@@ -565,17 +565,17 @@ int BSTValueEventSource_IsPipboyActiveEvent_ProcessEvent(ValueSource* self, Valu
 
 // @f4 0x140c23040  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_IsPipboyActiveEvent_SetValueIfDifferent {
-struct LockedValue
+struct BSTValueEventSource_IsPipboyActiveEvent
 {
     char field_0[8];
-    uint8_t value;
+    uint8_t OptionalValue_AlignedBuffer;
     uint8_t hasValue;
     char field_a[2];
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t flags);
-void BSTValueEventSource_IsPipboyActiveEvent_BroadcastEvent(LockedValue* object);
+void BSTValueEventSource_IsPipboyActiveEvent_BroadcastEvent(BSTValueEventSource_IsPipboyActiveEvent* object);
 
 struct SpinLockGuard
 {
@@ -593,19 +593,19 @@ struct SpinLockGuard
     }
 };
 
-inline bool Matches(const LockedValue* object, uint8_t hasValue, uint8_t newValue)
+inline bool Matches(const BSTValueEventSource_IsPipboyActiveEvent* object, uint8_t hasValue, uint8_t newValue)
 {
-    return hasValue != 0 && object->value == newValue ? 1 : 0;
+    return hasValue != 0 && object->OptionalValue_AlignedBuffer == newValue ? 1 : 0;
 }
 
 // Sets a cached byte under its lock; returns whether the value changed.
-bool BSTValueEventSource_IsPipboyActiveEvent_SetValueIfDifferent(LockedValue* object, const uint8_t* arValue)
+bool BSTValueEventSource_IsPipboyActiveEvent_SetValueIfDifferent(BSTValueEventSource_IsPipboyActiveEvent* object, const uint8_t* arValue)
 {
-    SpinLockGuard guard(&object->lock);
+    SpinLockGuard guard(&object->DataLock);
     uint8_t hadValue = object->hasValue;
     bool changed = !Matches(object, hadValue, *arValue);
     if (changed) {
-        object->value = *arValue;
+        object->OptionalValue_AlignedBuffer = *arValue;
         if (!hadValue)
             object->hasValue = 1;
         BSTValueEventSource_IsPipboyActiveEvent_BroadcastEvent(object);

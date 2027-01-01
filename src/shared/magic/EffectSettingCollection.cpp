@@ -36,9 +36,9 @@ struct EffectSetting {
   FullNameComponent displayName;
 };
 template <class T> struct BSSimpleList {
-  T item;
-  BSSimpleList *next;
-  BSSimpleList(T entry = 0) : item(entry), next(0) {}
+  T m_item;
+  BSSimpleList *m_pkNext;
+  BSSimpleList(T entry = 0) : m_item(entry), m_pkNext(0) {}
   static void *operator new(size_t size) throw() {
     if (MemoryManager_Instance_uiinitFence != 2)
       MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -47,13 +47,13 @@ template <class T> struct BSSimpleList {
   void addHead(const T &value) {
     if (!value)
       return;
-    if (item) {
-      BSSimpleList *node = new BSSimpleList(item);
-      node->next = next;
-      next = node;
-      item = value;
+    if (m_item) {
+      BSSimpleList *node = new BSSimpleList(m_item);
+      node->m_pkNext = m_pkNext;
+      m_pkNext = node;
+      m_item = value;
     } else {
-      item = value;
+      m_item = value;
     }
   }
 };
@@ -65,8 +65,8 @@ bool EffectSetting_FilterCompare(EffectSetting *, const EffectFilter *, bool, un
 RecordList *EffectSettingCollection_GetEffectSettings(const EffectFilter *apFilter, bool abAnyFlags,
                           unsigned aiFlagsNotSet, bool abSortByEffectName) {
   RecordList *presult = new RecordList;
-  for (RecordList *source = &EffectSettingCollection_Instance; source; source = source->next) {
-    EffectSetting *peffect = source->item;
+  for (RecordList *source = &EffectSettingCollection_Instance; source; source = source->m_pkNext) {
+    EffectSetting *peffect = source->m_item;
     if (!peffect)
       break;
     if (apFilter && !EffectSetting_FilterCompare(peffect, apFilter, abAnyFlags, aiFlagsNotSet))
@@ -76,25 +76,25 @@ RecordList *EffectSettingCollection_GetEffectSettings(const EffectFilter *apFilt
       RecordList *node = presult;
       RecordList *previous = 0;
       while (node && !inserted) {
-        if (!node->item) {
-          node->item = peffect;
+        if (!node->m_item) {
+          node->m_item = peffect;
           inserted = true;
         } else if (strcmp(peffect->displayName.name(),
-                          node->item->displayName.name()) <= 0) {
+                          node->m_item->displayName.name()) <= 0) {
           if (!previous) {
             presult->addHead(peffect);
           } else {
             RecordList *added = new RecordList(peffect);
-            previous->next = added;
-            added->next = node;
+            previous->m_pkNext = added;
+            added->m_pkNext = node;
           }
           inserted = true;
-        } else if (!node->next) {
-          node->next = new RecordList(peffect);
+        } else if (!node->m_pkNext) {
+          node->m_pkNext = new RecordList(peffect);
           inserted = true;
         }
         previous = node;
-        node = node->next;
+        node = node->m_pkNext;
       }
     } else {
       presult->addHead(peffect);
@@ -424,24 +424,24 @@ void EffectSettingCollection::RemoveEffect(EffectSetting*apSetting){if(apSetting
 // @f4 0x140072b20  shared/magic/EffectSettingCollection.cpp:81
 namespace ns_EffectSettingCollection_ClearKnownEffects {
 // A node of a global singly linked list: the element pointer, then the next node.
-struct ListNode {
-    void* item;
-    ListNode* next;
+struct BSSimpleList_EffectSetting_ptr {
+    void* m_item;
+    BSSimpleList_EffectSetting_ptr* m_pkNext;
 };
 
-extern ListNode EffectSettingCollection_Instance;
+extern BSSimpleList_EffectSetting_ptr EffectSettingCollection_Instance;
 
 void TESForm_SetKnownFlag(void* item, int32_t mode);
 
 void EffectSettingCollection_ClearKnownEffects(void)
 {
-    ListNode* pnode = &EffectSettingCollection_Instance;
+    BSSimpleList_EffectSetting_ptr* pnode = &EffectSettingCollection_Instance;
     do {
-        if (pnode->item == 0) {
+        if (pnode->m_item == 0) {
             break;
         }
-        TESForm_SetKnownFlag(pnode->item, 0);
-        pnode = pnode->next;
+        TESForm_SetKnownFlag(pnode->m_item, 0);
+        pnode = pnode->m_pkNext;
     } while (pnode != 0);
 }
 }   // namespace ns_EffectSettingCollection_ClearKnownEffects
@@ -484,21 +484,21 @@ public:
     virtual void ReservedSlot21() = 0;
     virtual void Process() = 0;
 };
-struct RegisteredObjectNode {
-    EffectSetting* object;
-    RegisteredObjectNode* next;
+struct BSSimpleList_EffectSetting_ptr {
+    EffectSetting* m_item;
+    BSSimpleList_EffectSetting_ptr* m_pkNext;
 };
-extern RegisteredObjectNode EffectSettingCollection_Instance;
+extern BSSimpleList_EffectSetting_ptr EffectSettingCollection_Instance;
 
 // src: reasoned name; visits the registered objects until the end of the list or an empty entry.
 void ProcessRegisteredObjects()
 {
-    RegisteredObjectNode* pnode = &EffectSettingCollection_Instance;
+    BSSimpleList_EffectSetting_ptr* pnode = &EffectSettingCollection_Instance;
     do {
-        if (!pnode->object)
+        if (!pnode->m_item)
             break;
-        pnode->object->Process();
-        pnode = pnode->next;
+        pnode->m_item->Process();
+        pnode = pnode->m_pkNext;
     } while (pnode);
 }
 }   // namespace ns_EffectSettingCollection_InitItems
@@ -507,26 +507,26 @@ void ProcessRegisteredObjects()
 namespace ns_EffectSettingCollection_CreateDefaultEffects {
 
 // src: reasoned name (the form the effect strings describe)
-struct Effect;
+struct EffectSetting;
 
-typedef void (*EffectInitFn)(Effect *self, uint32_t formId, bool flag);
-typedef void (*EffectSetEditorIdFn)(Effect *self, const char *editorId);
+typedef void (*EffectInitFn)(EffectSetting *self, uint32_t formId, bool flag);
+typedef void (*EffectSetEditorIdFn)(EffectSetting *self, const char *editorId);
 
-struct Effect {
+struct EffectSetting {
     void **vtbl;               // 0x00
     uint8_t unk08[0x68];
-    int32_t unk70;             // 0x70
-    int32_t unk74;             // 0x74
+    int32_t data_iFlags;             // 0x70
+    int32_t data_fBaseCost;             // 0x74
     uint8_t unk78[0x8];
-    void *unk80;               // 0x80
-    void *unk88;               // 0x88
+    void *data_pAssociatedSkill;               // 0x80
+    void *data_pResistVariable;               // 0x88
     uint8_t unk90[0x3c];
-    int32_t unkCC;             // 0xcc
+    int32_t data_fSecondaryAVWeight;             // 0xcc
     uint8_t unkD0[0x8];
-    void *unkD8;               // 0xd8
+    void *data_pPrimaryAV;               // 0xd8
     uint8_t unkE0[0x10];
     int64_t unkF0;             // 0xf0
-    void *unkF8;               // 0xf8
+    void *data_pSecondaryAV;               // 0xf8
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -537,9 +537,9 @@ extern void *pUsageMonitorEffectSetting;
 void *TESForm_GetFormByNumericID(uint32_t formId);
 void MemoryManager_UpdateInitState(void *lock, void *state);
 void *EffectSetting_ctor(void *object);
-void EffectSetting_SetEffectName(Effect *effect, const char *name);
-void EffectSetting_SetEffectArchetype(Effect *effect, int32_t value);
-void TESDataHandler_AddFormToDataHandler(void *manager, Effect *effect);
+void EffectSetting_SetEffectName(EffectSetting *effect, const char *name);
+void EffectSetting_SetEffectArchetype(EffectSetting *effect, int32_t value);
+void TESDataHandler_AddFormToDataHandler(void *manager, EffectSetting *effect);
 
 // Builds the "Usage Monitor Effect" form (editor id "UMON", form id 0x14b)
 // and publishes it through the global effect pointer.
@@ -552,21 +552,21 @@ void EffectSettingCollection_CreateDefaultEffects(void)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void *storage = MemoryManager_Instance_cbuffer.Allocate(0x1b0, 0, false);
-    Effect *effect;
+    EffectSetting *effect;
     if (storage != 0)
-        effect = (Effect *)EffectSetting_ctor(storage);
+        effect = (EffectSetting *)EffectSetting_ctor(storage);
     else
         effect = 0;
     reinterpret_cast<TESForm*>(effect)->SetFormID(0x14b, true);
     reinterpret_cast<TESForm*>(effect)->SetFormEditorID("UMON");
-    effect->unk70 = 2;
+    effect->data_iFlags = 2;
     EffectSetting_SetEffectName(effect, "Usage Monitor Effect");
-    effect->unk74 = 0;
-    effect->unkD8 = 0;
-    effect->unkF8 = 0;
-    effect->unkCC = 0;
-    effect->unk80 = 0;
-    effect->unk88 = 0;
+    effect->data_fBaseCost = 0;
+    effect->data_pPrimaryAV = 0;
+    effect->data_pSecondaryAV = 0;
+    effect->data_fSecondaryAVWeight = 0;
+    effect->data_pAssociatedSkill = 0;
+    effect->data_pResistVariable = 0;
     EffectSetting_SetEffectArchetype(effect, EffectArchetypes::SCRIPT);
     effect->unkF0 = 1;
     TESDataHandler_AddFormToDataHandler(BSTSingletonSDMBase_pinstanceS_TESDataHandler, effect);
@@ -764,40 +764,40 @@ void MemoryManager_UpdateInitState(void* heap, void* initState);
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 
 // Singly linked list whose first node is stored inline in the list.
-struct ListNode
+struct BSSimpleList_EffectSetting_ptr
 {
-    void* item;
-    ListNode* next;
+    void* m_item;
+    BSSimpleList_EffectSetting_ptr* m_pkNext;
 };
 
-typedef void (*NodeDeleter)(ListNode* node, void* context);
+typedef void (*NodeDeleter)(BSSimpleList_EffectSetting_ptr* node, void* context);
 
-void BSSimpleList_EffectSetting_RemoveAll(ListNode* node, int flags);
+void BSSimpleList_EffectSetting_RemoveAll(BSSimpleList_EffectSetting_ptr* node, int flags);
 
 // Removes the first node holding *item; the removed node goes to deleter, or is freed when there is none.
-void BSSimpleList_EffectSetting_Remove(ListNode* list, void* const* item, NodeDeleter apDeallocateFn, void* apArg)
+void BSSimpleList_EffectSetting_Remove(BSSimpleList_EffectSetting_ptr* list, void* const* item, NodeDeleter apDeallocateFn, void* apArg)
 {
     void* value = *item;
     if (!value)
         return;
-    ListNode* second = list->next;
-    if (!second && !list->item)
+    BSSimpleList_EffectSetting_ptr* second = list->m_pkNext;
+    if (!second && !list->m_item)
         return;
-    ListNode* prev = list;
-    ListNode* pkFirst = list;
+    BSSimpleList_EffectSetting_ptr* prev = list;
+    BSSimpleList_EffectSetting_ptr* pkFirst = list;
     do {
-        if (pkFirst->item == value)
+        if (pkFirst->m_item == value)
             break;
         prev = pkFirst;
-        pkFirst = pkFirst->next;
+        pkFirst = pkFirst->m_pkNext;
     } while (pkFirst);
     if (!pkFirst)
         return;
     if (pkFirst == list) {
         if (second) {
-            list->next = second->next;
-            list->item = second->item;
-            second->next = 0;
+            list->m_pkNext = second->m_pkNext;
+            list->m_item = second->m_item;
+            second->m_pkNext = 0;
             if (apDeallocateFn)
                 apDeallocateFn(second, apArg);
             else
@@ -808,11 +808,11 @@ void BSSimpleList_EffectSetting_Remove(ListNode* list, void* const* item, NodeDe
                 MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, second, false);
             }
         } else {
-            list->item = 0;
+            list->m_item = 0;
         }
     } else {
-        prev->next = pkFirst->next;
-        pkFirst->next = 0;
+        prev->m_pkNext = pkFirst->m_pkNext;
+        pkFirst->m_pkNext = 0;
         if (apDeallocateFn)
             apDeallocateFn(pkFirst, apArg);
         else

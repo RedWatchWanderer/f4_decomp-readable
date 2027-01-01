@@ -20,8 +20,8 @@ public:
 };
 class BGSPackageDataLocation : public IPackageDataAIWorldLocationHandle {
 public:
-  BSFixedString name;
-  PackageLocation *location;
+  BSFixedString NameAndFlags;
+  PackageLocation *Pointer;
   BGSPackageDataLocation();
   ~BGSPackageDataLocation();
 };
@@ -41,12 +41,12 @@ inline BGSPackageDataLocation::BGSPackageDataLocation() {
 inline BGSPackageDataLocation::~BGSPackageDataLocation() {
   worldLocationMethods = BGSPackageDataPointerTemplate_vftable;
   packageMethods = BGSPackageDataPointerTemplate_vftable_2;
-  delete location;
-  name.pData =
-      reinterpret_cast<BSStringPool::Entry *>(size_t(name.pData) & ~size_t(3));
+  delete Pointer;
+  NameAndFlags.pData =
+      reinterpret_cast<BSStringPool::Entry *>(size_t(NameAndFlags.pData) & ~size_t(3));
   worldLocationMethods = BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IAIWorldLocationHandle;
   packageMethods = BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IPackageData;
-  BSFixedString_dtor(&name);
+  BSFixedString_dtor(&NameAndFlags);
 }
 
 class TESObjectCELL : public TESForm {};
@@ -305,7 +305,7 @@ bool HandleDetection(ActorKnowledge *apKnowledge) {
         continueDetection = false;
       } else if (CheckShouldWarnToLeave(spowner, sptarget)) {
         BGSPackageDataLocation whileWithinCell;
-        SetLocObject(whileWithinCell.location, sptarget->pParentCell);
+        SetLocObject(whileWithinCell.Pointer, sptarget->pParentCell);
         InitiateWarnToLeavePackage(spowner, sptarget, &whileWithinCell);
         continueDetection = false;
       } else if (CheckShouldCallTrespassAlarm(spowner, sptarget)) {

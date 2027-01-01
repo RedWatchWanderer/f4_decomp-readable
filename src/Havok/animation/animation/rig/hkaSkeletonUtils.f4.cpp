@@ -223,7 +223,7 @@ template <class T>
 class hkLocalArray : public hkArray<T>
 {
 public:
-    explicit __forceinline hkLocalArray(int capacity) : m_localCapacity(capacity)
+    explicit __forceinline hkLocalArray(int capacity) : m_initialCapacity(capacity)
     {
         this->m_data = capacity ? hkAllocateStack<T>(capacity) : 0;
         this->m_capacityAndFlags = capacity | this->DONT_DEALLOCATE_FLAG;
@@ -235,12 +235,12 @@ public:
         if (m_localMemory == this->begin()) {
             this->clear();
         }
-        hkDeallocateStack(m_localMemory, m_localCapacity);
+        hkDeallocateStack(m_localMemory, m_initialCapacity);
     }
 
 private:
     T* m_localMemory;
-    int m_localCapacity;
+    int m_initialCapacity;
 };
 
 class hkaSkeletonUtils

@@ -90,7 +90,7 @@ class FlagHolder
 public:
     unsigned long long unk00;
     unsigned long long unk08;
-    unsigned char flag;
+    unsigned char bStaticPath;
 };
 
 // The second argument: a virtual object with the setter in slot 10 (0x50).
@@ -113,7 +113,7 @@ public:
 // src: reasoned name (forwards the holder's flag to the target's virtual setter).
 void MovementMessageSetStaticPath_Write(FlagHolder* self, VirtualTarget* arStream)
 {
-    arStream->DoWrite(self->flag);
+    arStream->DoWrite(self->bStaticPath);
 }
 
 // @f4 0x142538600  bspathfinding/MovementMessageSetStaticPath.cpp:80
@@ -270,7 +270,7 @@ extern const uint8_t AutoRegisterPathing_vftable_MovementMessageSetStaticPath;
 
 struct FactoryManager {
     uint8_t field_0[0x618];
-    void* registry;
+    void* pTable;
 };
 
 struct FactoryInstance {
@@ -297,7 +297,7 @@ Factory* AutoRegisterPathing_ctor_MovementMessageSetStaticPath(Factory* factory,
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->pTable, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_MovementMessage(manager);
     }
     factory->vtable = &AutoRegisterPathing_vftable_MovementMessageSetStaticPath;

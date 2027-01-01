@@ -128,7 +128,7 @@ public:
     uint64_t unk100;
     uint64_t unk108;
     uint64_t iLastUpdateTime;
-    uint32_t id;  // 118 // src: reasoned name
+    uint32_t SourceFormID;  // 118 // src: reasoned name
 };
 
 // src: PC_PDB_2019 (class name)
@@ -137,15 +137,15 @@ public:
     // src: PC_PDB_2019 0x140766570
     void PrintDebugText(DEBUGTEXT_LOCATION location, IDebugText* text);
 
-    BSNavmeshObstacleData* obstacle;  // 00 NiPointer<BSNavmeshObstacleData>
-    OBSTACLE_TASK_TYPE type;          // 08
+    BSNavmeshObstacleData* spObstacle;  // 00 NiPointer<BSNavmeshObstacleData>
+    OBSTACLE_TASK_TYPE eType;          // 08
 };
 
 // src: PC_PDB_2019 0x140766570
 void ObstacleTaskNavMeshOperation::PrintDebugText(DEBUGTEXT_LOCATION aLoc, IDebugText* apText)
 {
     const char* format;
-    switch (type) {
+    switch (eType) {
     case OBSTACLE_TASK_ADD_OBSTACLE:
         format = "\tAdd Obstacle %08x";
         break;
@@ -167,7 +167,7 @@ void ObstacleTaskNavMeshOperation::PrintDebugText(DEBUGTEXT_LOCATION aLoc, IDebu
     default:
         return;
     }
-    apText->Printf(aLoc, 1, format, obstacle->id);
+    apText->Printf(aLoc, 1, format, spObstacle->SourceFormID);
 }
 }   // namespace ns_ObstacleTaskNavMeshOperation_PrintDebugText
 
@@ -181,7 +181,7 @@ struct BSNavmesh
 
 struct Child
 {
-    uint64_t unk00;
+    uint64_t pBuffer;
     uint64_t unk08;
 };
 
@@ -271,26 +271,26 @@ void ObstacleTaskData::SortOperations()
 struct RefCountedObject {
     virtual ~RefCountedObject();
 
-    long refCount;
+    long uiRefCount;
 };
 
 struct RefHolderSource {
     uint64_t field00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    RefCountedObject* object;
+    uint64_t pNext;
+    uint64_t pOwner;
+    uint64_t pInfo;
+    RefCountedObject* spSrcMesh;
 };
 
 bool ObstacleTaskData_GetSrcNavMesh(RefHolderSource* source, RefCountedObject** target)
 {
-    RefCountedObject* incoming = source->object;
+    RefCountedObject* incoming = source->spSrcMesh;
     if (incoming != 0) {
         RefCountedObject* previous = *target;
         if (incoming != previous) {
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->uiRefCount);
             *target = incoming;
-            if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
+            if (previous != 0 && _InterlockedDecrement(&previous->uiRefCount) == 0)
                 delete previous;
         }
         return true;
@@ -302,33 +302,33 @@ bool ObstacleTaskData_GetSrcNavMesh(RefHolderSource* source, RefCountedObject** 
 struct RefObject
 {
     virtual ~RefObject();
-    long refCount;
+    long uiRefCount;
 };
 
 struct Slot
 {
-    RefObject* pointer;
+    RefObject* pPtr;
 };
 
 struct Holder
 {
     uint8_t unknown000[0x28];
-    RefObject* pointer;
+    RefObject* spNewNavMesh;
 };
 
 bool ObstacleTaskData_GetNewNavMesh(Holder* object, Slot* slot)
 {
-    RefObject* next = object->pointer;
+    RefObject* next = object->spNewNavMesh;
     if (next != NULL)
     {
-        RefObject* previous = slot->pointer;
+        RefObject* previous = slot->pPtr;
         if (next != previous)
         {
-            _InterlockedIncrement(&next->refCount);
-            slot->pointer = next;
+            _InterlockedIncrement(&next->uiRefCount);
+            slot->pPtr = next;
             if (previous != NULL)
             {
-                if (_InterlockedDecrement(&previous->refCount) == 0)
+                if (_InterlockedDecrement(&previous->uiRefCount) == 0)
                     delete previous;
             }
         }
@@ -790,7 +790,7 @@ public:
 // second virtual) and one at +0x10 (deleted through its first virtual, the deleting destructor).
 struct ObstacleTaskNavMeshOperation
 {
-	NiPointer<NiRefObject>      m_first;   // 0
+	NiPointer<NiRefObject>      spObstacle;   // 0
 	uint64_t unk8;  // 8
 	NiPointer<BSNavmesh> m_second;  // 10
 
@@ -801,7 +801,7 @@ struct ObstacleTaskNavMeshOperation
 void ObstacleTaskNavMeshOperation::ObstacleTaskNavMeshOperation_dtor()
 {
 	m_second.Release();
-	m_first.Release();
+	spObstacle.Release();
 }
 }   // namespace ns_ObstacleTaskNavMeshOperation_dtor
 
@@ -814,24 +814,24 @@ struct BSNavmesh {
 };
 
 // NiPointer / BSTSmartPointer.
-struct SmartPointer {
-    BSNavmesh* object;
+struct BSTSmartPointer_BSNavmesh {
+    BSNavmesh* pPtr;
 
-    SmartPointer* BSTSmartPointer_operator_assign_NavMeshObstacleTask(const SmartPointer& other);
+    BSTSmartPointer_BSNavmesh* BSTSmartPointer_operator_assign_NavMeshObstacleTask(const BSTSmartPointer_BSNavmesh& other);
 };
 
 // operator=: take a reference to the other pointer's object and release the old one.
-SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_NavMeshObstacleTask(const SmartPointer& aRhs)
+BSTSmartPointer_BSNavmesh* BSTSmartPointer_BSNavmesh::BSTSmartPointer_operator_assign_NavMeshObstacleTask(const BSTSmartPointer_BSNavmesh& aRhs)
 {
-    BSNavmesh* newObject = aRhs.object;
-    BSNavmesh* oldObject = object;
+    BSNavmesh* newObject = aRhs.pPtr;
+    BSNavmesh* oldObject = pPtr;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
         {
             _InterlockedIncrement(&newObject->uiRefCount);
         }
-        object = newObject;
+        pPtr = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
             delete oldObject;
@@ -1058,28 +1058,28 @@ struct Object
     long refCount;
 };
 
-struct RefPairEntry
+struct ObstacleTaskNavMeshOperation
 {
-    Object* second;
+    Object* spObstacle;
     uint64_t unk08;
-    Object* first;
+    Object* spNavMesh;
 };
 
-struct RefPairArray
+struct BSTArray_ObstacleTaskNavMeshOperation
 {
-    RefPairEntry* entries;
+    ObstacleTaskNavMeshOperation* pBuffer;
 };
 
-void BSTArray_DestructItems_ObstacleTaskNavMeshOperation(RefPairArray* array, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_DestructItems_ObstacleTaskNavMeshOperation(BSTArray_ObstacleTaskNavMeshOperation* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    RefPairEntry* entry = &array->entries[aiStartIndex];
+    ObstacleTaskNavMeshOperation* entry = &array->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        Object* first = entry->first;
+        Object* first = entry->spNavMesh;
         if (first != 0 && _InterlockedDecrement(&first->refCount) == 0)
             first->unk00(1);
 
-        Object* second = entry->second;
+        Object* second = entry->spObstacle;
         if (second != 0 && _InterlockedDecrement(&second->refCount) == 0)
             second->unk08();
 
@@ -1110,7 +1110,7 @@ namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_Remove 
 class BSNavmesh {
 public:
     virtual ~BSNavmesh() throw();
-    long refCount;
+    long uiRefCount;
 };
 
 class ObstacleTaskNavMeshOperation {
@@ -1122,7 +1122,7 @@ public:
 
     ~ObstacleTaskNavMeshOperation() throw() {
         BSNavmesh* mesh = spNavMesh;
-        if (mesh && _InterlockedDecrement(&mesh->refCount) == 0)
+        if (mesh && _InterlockedDecrement(&mesh->uiRefCount) == 0)
             delete mesh;
         BSNavmeshObstacleData* obstacle = spObstacle;
         if (obstacle)
@@ -1164,17 +1164,17 @@ struct Entry
     uint8_t unknown000[0x18];
 };
 
-struct Container
+struct BSTArray_ObstacleTaskNavMeshOperation
 {
-    Entry* entries;
+    Entry* pBuffer;
 };
 
 void BSTArrayInternal_SwapElements(const Entry* first, const Entry* second, uint8_t* result, uint32_t size);
 
-void BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_Swap(Container* object, uint32_t aiIndex1, uint32_t aiIndex2)
+void BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_Swap(BSTArray_ObstacleTaskNavMeshOperation* object, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     uint8_t result[0x18];
-    BSTArrayInternal_SwapElements(&object->entries[aiIndex1], &object->entries[aiIndex2], result, 0x18);
+    BSTArrayInternal_SwapElements(&object->pBuffer[aiIndex1], &object->pBuffer[aiIndex2], result, 0x18);
 }
 }   // namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_Swap
 

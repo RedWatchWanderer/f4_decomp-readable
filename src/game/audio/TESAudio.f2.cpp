@@ -191,14 +191,14 @@ namespace TESAudio {
 namespace {
 struct RepeaterData {
   volatile long refCount;
-  BSSoundHandle soundHandle;
-  TESSound *sound;
-  float delay;
+  BSSoundHandle CurrSound;
+  TESSound *rSoundBase;
+  float Countdown;
   RepeaterData(TESSound *marker, float interval) throw()
-      : refCount(0), sound(marker), delay(interval) {}
+      : refCount(0), rSoundBase(marker), Countdown(interval) {}
   ~RepeaterData() throw() {
-    if (soundHandle.iSoundID != ~0u)
-      soundHandle.FadeOutAndRelease(500);
+    if (CurrSound.iSoundID != ~0u)
+      CurrSound.FadeOutAndRelease(500);
   }
   static void *operator new(size_t size) throw() { return operator_new(size); }
   static void operator delete(void *p) throw() {
@@ -211,20 +211,20 @@ using namespace TESAudio;
 extern void *BSTSmartPointer_operator_assign_TESAudio_2(void *,
                            void *) throw(); // Q14: no unwind from this call
 struct RepeaterPtr {
-  RepeaterData *ptr;
-  RepeaterPtr() throw() : ptr(0) {}
+  RepeaterData *pPtr;
+  RepeaterPtr() throw() : pPtr(0) {}
   ~RepeaterPtr() throw() {
-    if (ptr && _InterlockedDecrement(&ptr->refCount) == 0) {
-      RepeaterData *data = ptr;
+    if (pPtr && _InterlockedDecrement(&pPtr->refCount) == 0) {
+      RepeaterData *data = pPtr;
       data->~RepeaterData();
       RepeaterData::operator delete(data);
     }
   }
 };
 struct RepeaterEntry {
-  unsigned key;
-  RepeaterData *value;
-  RepeaterEntry *next;
+  unsigned Key;
+  RepeaterData *Value;
+  RepeaterEntry *pNext;
 };
 struct RepeaterTable {
   unsigned flags, capacity, freeCount, lastFree;
@@ -235,13 +235,13 @@ struct RepeaterTable {
     RepeaterEntry *found = 0;
     if (entries) {
       RepeaterEntry *e = &entries[hash & (capacity - 1)];
-      if (e && e->next) {
+      if (e && e->pNext) {
         do {
-          if (e->key == key) {
+          if (e->Key == key) {
             found = e;
             break;
           }
-          e = e->next;
+          e = e->pNext;
         } while (e && e != sentinel);
       }
     }
@@ -251,7 +251,7 @@ struct RepeaterTable {
     RepeaterEntry *entry = Find(hash, key);
     bool valid = entry != 0;
     if (valid)
-      data = entry->value;
+      data = entry->Value;
     return valid;
   }
 };
@@ -276,7 +276,7 @@ void RegisterRepeaterRef(TESObjectREFR &arMarkerRef) {
     RepeaterData *value = data;
     if (value) {
       _InterlockedIncrement(&value->refCount);
-      spdata.ptr = value;
+      spdata.pPtr = value;
       return;
     }
   }
@@ -441,8 +441,8 @@ struct lambda_b8533e123c19b201f44378bca55b9501
 {
 	BSContainer::ForEachResult operator()(TESForm* apForm) const;
 
-	BGSSoundCategorySnapshot*& rpSnapshot;
-	const float& rfTime;
+	BGSSoundCategorySnapshot*& psnapForCalcs;
+	const float& ftransitionMSecs;
 };
 
 // src: PC_PDB_2019 0x140c915e0
@@ -452,13 +452,13 @@ BSContainer::ForEachResult lambda_b8533e123c19b201f44378bca55b9501::operator()(T
 	if (!bDeleted)
 	{
 		BGSSoundCategory* pcat = static_cast<BGSSoundCategory*>(apForm);
-		float fdesiredMult = rpSnapshot ? rpSnapshot->GetCategoryMult(pcat) : 1.0f;
+		float fdesiredMult = psnapForCalcs ? psnapForCalcs->GetCategoryMult(pcat) : 1.0f;
 		if (static_cast<BGSSoundCategory*>(apForm)->fCurrentMult != fdesiredMult)
 		{
 			TESAudio::SnapTransitionData newData;
 			// __restrict (project rules allow it): tells cl the newData stores cannot alias the captured time,
 			// so the post-RA scheduler hoists the fTarget store above subss/divss like the game.
-			const float* __restrict pfTime = &rfTime;
+			const float* __restrict pfTime = &ftransitionMSecs;
 			newData.fStep = (fdesiredMult - static_cast<BGSSoundCategory*>(apForm)->fCurrentMult) / *pfTime;
 			newData.fTarget = fdesiredMult;
 			lambda_b8533e12_operator_call_data.SetAt(pcat, newData, static_cast<BGSSoundCategory*>(apForm));
@@ -470,13 +470,13 @@ BSContainer::ForEachResult lambda_b8533e123c19b201f44378bca55b9501::operator()(T
 
 // @f4 0x140c91bd0  game/audio/TESAudio.cpp:2272
 namespace ns_TESAudio_lambda_b8ce1088_operator_call {
-struct AudioRefPoint {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 };
 
-struct AudioObject {
+struct TESObjectREFR {
     void** vtbl;
     char pad08[0xc8];
     float x;
@@ -490,26 +490,26 @@ extern "C" float TESAudio_lambda_804b1305_operator_call(void* context, AudioShap
 
 class AudioFunctor {
 public:
-    void* context;
-    const AudioRefPoint* refPoint;
-    const float* limit;
+    void* getSceneDistSq;
+    const NiPoint3* rlistnrPos;
+    const float* sceneHighlightRadSq;
 
-    bool operator()(AudioObject* obj) const;
+    bool operator()(TESObjectREFR* obj) const;
 };
 
 // src: PC_PDB_2019 0x140c91bd0
-bool AudioFunctor::operator()(AudioObject* obj) const
+bool AudioFunctor::operator()(TESObjectREFR* obj) const
 {
     float entryDistSq;
-    AudioShape* pscene = (AudioShape*)((void* (__fastcall*)(AudioObject*))obj->vtbl[0x5c])(obj);
+    AudioShape* pscene = (AudioShape*)((void* (__fastcall*)(TESObjectREFR*))obj->vtbl[0x5c])(obj);
     if (pscene) {
-        entryDistSq = TESAudio_lambda_804b1305_operator_call(context, pscene);
+        entryDistSq = TESAudio_lambda_804b1305_operator_call(getSceneDistSq, pscene);
     }
     else {
         __m128 delta;
-        delta.m128_f32[0] = refPoint->x - obj->x;
-        delta.m128_f32[1] = refPoint->y - obj->y;
-        delta.m128_f32[2] = refPoint->z - obj->z;
+        delta.m128_f32[0] = rlistnrPos->x - obj->x;
+        delta.m128_f32[1] = rlistnrPos->y - obj->y;
+        delta.m128_f32[2] = rlistnrPos->z - obj->z;
         __m128 squared = _mm_mul_ps(delta, delta);
         __m128 shuffled = _mm_shuffle_ps(squared, squared, 0x99);
         squared = _mm_add_ss(squared, shuffled);
@@ -517,6 +517,6 @@ bool AudioFunctor::operator()(AudioObject* obj) const
         squared = _mm_add_ss(squared, shuffled);
         entryDistSq = _mm_cvtss_f32(_mm_shuffle_ps(squared, squared, 0));
     }
-    return entryDistSq <= *limit;
+    return entryDistSq <= *sceneHighlightRadSq;
 }
 }   // namespace ns_TESAudio_lambda_b8ce1088_operator_call

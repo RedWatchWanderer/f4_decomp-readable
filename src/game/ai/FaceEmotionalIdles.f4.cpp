@@ -173,17 +173,17 @@ struct BSTSmartPointerIntrusiveRefCount {
 template <class T, class RefCountPolicy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : object(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer()
     {
-        if (object) {
-            RefCountPolicy::Release(object);
+        if (pPtr) {
+            RefCountPolicy::Release(pPtr);
         }
     }
 
-    T* operator->() const { return object; }
+    T* operator->() const { return pPtr; }
 
-    T* object;
+    T* pPtr;
 };
 
 namespace BSResource {

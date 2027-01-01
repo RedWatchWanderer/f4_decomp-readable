@@ -22,12 +22,12 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* apArray, const BSTArrayBase::IAll
 class BSScrapArrayAllocator
 {
 public:
-    BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiBufferSize(0) {}
+    BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {}
     void Deallocate();
 
     ScrapHeap* pScrapHeap;
     void* pBuffer;
-    uint32_t uiBufferSize;
+    uint32_t uiAllocSize;
 };
 
 // src: PC_PDB_2019 (BSTArray)
@@ -165,7 +165,7 @@ public:
 // The list visitor that collects every bound object of a form list.
 struct CollectBoundObjects
 {
-    BSScrapArray<TESBoundObject*>* pBoundObjects;
+    BSScrapArray<TESBoundObject*>* boundObjects;
 };
 
 void BGSListForm_ForEachInList_lambda_0f6520bf(BGSListForm* apList, CollectBoundObjects& arFunctor);
@@ -287,7 +287,7 @@ TESObjectREFR* st_Game_FindClosestReferenceOfAnyTypeInList(BSScript::IVirtualMac
     {
         BSScrapArray<TESBoundObject*> boundObjects(arg1->QSizeOfArray());
         CollectBoundObjects collector;
-        collector.pBoundObjects = &boundObjects;
+        collector.boundObjects = &boundObjects;
         BGSListForm_ForEachInList_lambda_0f6520bf(arg1, collector);
         if (boundObjects.size != 0)
         {
@@ -321,12 +321,12 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* apArray, const BSTArrayBase::IAll
 class BSScrapArrayAllocator
 {
 public:
-    BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiBufferSize(0) {}
+    BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {}
     void Deallocate();
 
     ScrapHeap* pScrapHeap;
     void* pBuffer;
-    uint32_t uiBufferSize;
+    uint32_t uiAllocSize;
 };
 
 // src: PC_PDB_2019 (BSTArray)
@@ -464,7 +464,7 @@ public:
 // The list visitor that collects every bound object of a form list.
 struct CollectBoundObjects
 {
-    BSScrapArray<TESBoundObject*>* pBoundObjects;
+    BSScrapArray<TESBoundObject*>* boundObjects;
 };
 
 void BGSListForm_ForEachInList_lambda_81d0e461(BGSListForm* apList, CollectBoundObjects& arFunctor);
@@ -586,7 +586,7 @@ TESObjectREFR* st_Game_FindRandomReferenceOfAnyTypeInList(BSScript::IVirtualMach
     {
         BSScrapArray<TESBoundObject*> boundObjects(arg1->QSizeOfArray());
         CollectBoundObjects collector;
-        collector.pBoundObjects = &boundObjects;
+        collector.boundObjects = &boundObjects;
         BGSListForm_ForEachInList_lambda_81d0e461(arg1, collector);
         if (boundObjects.size != 0)
         {

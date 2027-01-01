@@ -131,9 +131,9 @@ namespace Scaleform
     class Ptr
     {
     public:
-        T* operator->() const { return m_pObject; }
+        T* operator->() const { return pObject; }
 
-        T* m_pObject;
+        T* pObject;
     };
 
     class MemoryHeap

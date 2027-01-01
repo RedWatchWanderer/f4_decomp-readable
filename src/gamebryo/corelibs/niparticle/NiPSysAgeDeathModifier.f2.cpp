@@ -58,11 +58,11 @@ public:
     virtual void VirtualFunction41();
     virtual void RemoveParticle(unsigned short usParticle);   // slot 42
 
-    unsigned short GetNumParticles() const { return m_usActiveVertices; }
+    unsigned short GetNumParticles() const { return m_usActive; }
     NiParticleInfo* GetParticleInfo() const { return m_pkParticleInfo; }
 
     uint8_t unk08[0x14 - 0x08];
-    unsigned short m_usActiveVertices;
+    unsigned short m_usActive;
     uint8_t unk16[0x90 - 0x16];
     NiParticleInfo* m_pkParticleInfo;
 };

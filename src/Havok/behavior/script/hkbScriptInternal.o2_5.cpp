@@ -29,21 +29,21 @@ struct Debugger;
 struct Debugger
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
-    int m10; // +0x10
-    unsigned int m14; // +0x14
-    void* m18; // +0x18
+    void* m_entryPC; // +0x8
+    int m_runMode; // +0x10
+    unsigned int m_targetCallstackLevel; // +0x14
+    void* m_targetState; // +0x18
     unsigned char m20; // +0x20
     uint8_t pad21[0xff];
-    void* m120; // +0x120
-    void* m128; // +0x128
-    void* m130; // +0x130
+    void* m_allocatorFunction; // +0x120
+    void* m_allocatorUserData; // +0x128
+    void* m_allocated; // +0x130
     unsigned char m138; // +0x138
     uint8_t pad139[0x40f];
-    void* m548; // +0x548
-    void* m550; // +0x550
-    void* m558; // +0x558
-    int m560; // +0x560
+    void* m_head; // +0x548
+    void* m_profilerState; // +0x550
+    void* m_lastTime; // +0x558
+    int m_ToggleProfile; // +0x560
     void Init(void* apArg2, void* apArg3);
 };
 
@@ -52,17 +52,17 @@ void memset_2(void*, int, int);
 
 void Debugger::Init(void* allocator, void* allocatorUserData)
 {
-    m120 = allocator;
-    m128 = allocatorUserData;
-    m14 = 0xffffffff;
-    m548 = 0;
-    m18 = 0;
-    m558 = 0;
-    m130 = 0;
-    m10 = 0;
-    m560 = 0;
-    m8 = 0;
-    m550 = 0;
+    m_allocatorFunction = allocator;
+    m_allocatorUserData = allocatorUserData;
+    m_targetCallstackLevel = 0xffffffff;
+    m_head = 0;
+    m_targetState = 0;
+    m_lastTime = 0;
+    m_allocated = 0;
+    m_runMode = 0;
+    m_ToggleProfile = 0;
+    m_entryPC = 0;
+    m_profilerState = 0;
     hkbInternal_hks_BreakpointList_Init(&m138, this, allocatorUserData);
     memset_2(&m20, 0, 0x100);
 }
@@ -73,14 +73,14 @@ namespace ns_hkbInternal_hks_Debugger_UnRegister {
 struct DebugInstance
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_activeState;
+    uint64_t m_mainState;
+    uint64_t m_owner;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t stored_Hook_return_addr;
     uint64_t unk38;
-    DebugInstance* next;
+    DebugInstance* m_next;
 };
 
 struct Debugger
@@ -89,44 +89,44 @@ struct Debugger
     virtual void unk08();
 
     uint64_t unk08_data[0x548 / 8 - 1];
-    DebugInstance* head;
+    DebugInstance* m_head;
 };
 
 struct lua_State
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+    uint64_t m_flags;
+    uint64_t m_next;
+    void* m_global;
 };
 
-struct Target
+struct hkbInternal_hks_DebugInstance
 {
     uint64_t unk00;
-    uint64_t unk08;
-    lua_State* unk10;
+    uint64_t m_activeState;
+    lua_State* m_mainState;
 };
 
 void hkbInternal_hks_DebugInstance_dtor(DebugInstance* node);
 void hkbInternal_hks_Debugger_Allocate(void*,void*,void*,int);
 
-void hkbInternal_hks_Debugger_UnRegister(Debugger* owner, Target* instance)
+void hkbInternal_hks_Debugger_UnRegister(Debugger* owner, hkbInternal_hks_DebugInstance* instance)
 {
     owner->unk08();
 
-    DebugInstance** link = &owner->head;
+    DebugInstance** link = &owner->m_head;
     DebugInstance* node = *link;
     while (node != 0) {
         if (node == (DebugInstance*)instance) {
-            *link = node->next;
-            void* inner = instance->unk10;
+            *link = node->m_next;
+            void* inner = instance->m_mainState;
             void* slot = *(void**)((uint8_t*)inner + 0x10);
             *(uint64_t*)((uint8_t*)slot + 0x498) = 0;
             hkbInternal_hks_DebugInstance_dtor(node);
             hkbInternal_hks_Debugger_Allocate(owner, node, (void*)0x508, 0);
             return;
         }
-        link = &node->next;
-        node = node->next;
+        link = &node->m_next;
+        node = node->m_next;
     }
 }
 }   // namespace ns_hkbInternal_hks_Debugger_UnRegister
@@ -139,22 +139,22 @@ struct Breakpoint;
 struct Debugger
 {
     uint8_t pad0[0x138];
-    unsigned char m138; // +0x138
+    unsigned char m_breakpoints[0x410]; // +0x138
     void AddBreakpoint(Breakpoint* apArg2);
 };
 
 struct Breakpoint
 {
     uint8_t pad0[0x428];
-    int m428; // +0x428
+    int m_bpState; // +0x428
 };
 
 void hkbInternal_hks_BreakpointList_Add(void*, void*);
 
 void Debugger::AddBreakpoint(Breakpoint* bp)
 {
-    hkbInternal_hks_BreakpointList_Add(&m138, bp);
-    bp->m428 = 2;
+    hkbInternal_hks_BreakpointList_Add(m_breakpoints, bp);
+    bp->m_bpState = 2;
 }
 }   // namespace ns_hkbInternal_hks_Debugger_AddBreakpoint
 
@@ -184,7 +184,7 @@ struct Debugger;
 struct Debugger
 {
     uint8_t pad0[0x138];
-    unsigned char m138; // +0x138
+    unsigned char m_breakpoints[0x410]; // +0x138
     void RemoveAllBreakpoints();
 };
 
@@ -192,7 +192,7 @@ void hkbInternal_hks_BreakpointList_DeleteAll(void*);
 
 void Debugger::RemoveAllBreakpoints()
 {
-    hkbInternal_hks_BreakpointList_DeleteAll(&m138);
+    hkbInternal_hks_BreakpointList_DeleteAll(m_breakpoints);
 }
 }   // namespace ns_hkbInternal_hks_Debugger_RemoveAllBreakpoints
 
@@ -367,17 +367,17 @@ namespace hkbInternal { namespace hks {
 struct Debugger
 {
     uint8_t unknown000[0x120];
-    void* (*unknown120)(void*, void*, uint64_t, uint64_t);
-    void* unknown128;
-    uint64_t unknown130;
+    void* (*m_allocatorFunction)(void*, void*, uint64_t, uint64_t);
+    void* m_allocatorUserData;
+    uint64_t m_allocated;
 };
 
 }}
 
 void* hkbInternal_hks_Debugger_Allocate(hkbInternal::hks::Debugger* object, void* ptr, uint64_t oSize, uint64_t nSize)
 {
-    object->unknown130 += nSize - oSize;
-    return object->unknown120(object->unknown128, ptr, oSize, nSize);
+    object->m_allocated += nSize - oSize;
+    return object->m_allocatorFunction(object->m_allocatorUserData, ptr, oSize, nSize);
 }
 }   // namespace ns_hkbInternal_hks_Debugger_Allocate
 
@@ -519,7 +519,7 @@ public:
     ptrdiff_t getLevel() const { return m_current - m_records; }
 
     ActivationRecord* m_records;   // 0x00
-    ActivationRecord* m_last;      // 0x08
+    ActivationRecord* m_lastrecord;      // 0x08
     ActivationRecord* m_current;   // 0x10
 };
 }
@@ -670,7 +670,7 @@ public:
     ptrdiff_t getLevel() const { return m_current - m_records; }
 
     ActivationRecord* m_records;   // 0x00
-    ActivationRecord* m_last;      // 0x08
+    ActivationRecord* m_lastrecord;      // 0x08
     ActivationRecord* m_current;   // 0x10
 };
 }
@@ -782,7 +782,7 @@ struct hksInstruction {
 struct HksObject {
 	unsigned int t;
 	unsigned int reserved;
-	unsigned __int64 value;
+	unsigned __int64 v;
 };
 
 namespace hks {
@@ -1002,7 +1002,7 @@ public:
     int getLevel() const { return (int)(m_current - m_records); }
 
     ActivationRecord* m_records;   // 0x00
-    ActivationRecord* m_last;      // 0x08
+    ActivationRecord* m_lastrecord;      // 0x08
     ActivationRecord* m_current;   // 0x10
 };
 }
@@ -1214,10 +1214,10 @@ struct LuaStackObject;
 
 struct LuaObject
 {
-    void* m0; // +0x0
+    void* m_state; // +0x0
     unsigned char m8; // +0x8
     uint8_t pad9[0xf];
-    void* m18; // +0x18
+    void* m_next; // +0x18
 };
 
 struct LuaStackObject
@@ -1231,8 +1231,8 @@ void hkbInternal_hks_obj_getstack(void*, int, void*);
 
 void* hkbInternal_LuaPlus_LuaObject_ctor_LuaStackObject(LuaObject* apArg1, LuaStackObject* src)
 {
-    apArg1->m0 = 0;
-    apArg1->m18 = 0;
+    apArg1->m_state = 0;
+    apArg1->m_next = 0;
     hkbInternal_LuaPlus_LuaObject_AddToLinkedList(apArg1, src->m_state);
     hkbInternal_hks_obj_getstack(src->m_state, src->m_stackIndex, &apArg1->m8);
     return apArg1;
@@ -1245,10 +1245,10 @@ struct LuaObject;
 
 struct LuaObject
 {
-    void* m0; // +0x0
+    void* m_state; // +0x0
     unsigned char m8; // +0x8
     uint8_t pad9[0xf];
-    void* m18; // +0x18
+    void* m_next; // +0x18
 };
 
 void hkbInternal_LuaPlus_LuaObject_AddToLinkedList(LuaObject*, void*, int);
@@ -1256,8 +1256,8 @@ void hkbInternal_hks_obj_getstack(void*, int, void*);
 
 LuaObject* hkbInternal_LuaPlus_LuaObject_ctor_int(LuaObject* apArg1, void* state, int stackindex)
 {
-    apArg1->m0 = 0;
-    apArg1->m18 = 0;
+    apArg1->m_state = 0;
+    apArg1->m_next = 0;
     hkbInternal_LuaPlus_LuaObject_AddToLinkedList(apArg1, state, stackindex);
     hkbInternal_hks_obj_getstack(state, stackindex, &apArg1->m8);
     return apArg1;
@@ -1297,7 +1297,7 @@ namespace ns_hkbInternal_LuaPlus_LuaObject_operator_assign {
 namespace hkbInternal {
 struct HksObject {
     uint64_t a;
-    uint64_t b;
+    uint64_t v;
 };
 namespace LuaPlus {
 class LuaState;
@@ -1490,13 +1490,13 @@ struct LuaObject;
 struct LuaObject
 {
     void Insert(void* obj);
-    void* m0; // +0x0
+    void* m_state; // +0x0
 };
 
-struct StackObj20
+struct hkbInternal_LuaPlus_LuaStackObject
 {
-    void* m0; // +0x0
-    unsigned int m8; // +0x8
+    void* m_state; // +0x0
+    unsigned int m_stackIndex; // +0x8
 };
 
 void* hkbInternal_LuaPlus_LuaObject_ctor_LuaStackObject(void*, void*);
@@ -1508,15 +1508,15 @@ void* hkbInternal_LuaPlus_LuaFunction_void_operator_call_hkbScriptInternal_2(voi
 // src: PC_PDB_2019 0x141a15f80
 void LuaObject::Insert(void* obj)
 {
-    StackObj20 tmp;
+    hkbInternal_LuaPlus_LuaStackObject tmp;
     unsigned char tmp2[40];
     unsigned char table_table[40];
     unsigned char table_insert[40];
     unsigned char table_insert_func[40];
     unsigned char tmp6[48];
-    void* value = this->m0;
-    tmp.m8 = 0xffffd8ee;
-    tmp.m0 = value;
+    void* value = this->m_state;
+    tmp.m_stackIndex = 0xffffd8ee;
+    tmp.m_state = value;
     hkbInternal_LuaPlus_LuaObject_ctor_LuaStackObject(tmp2, &tmp);
     hkbInternal_LuaPlus_LuaObject_operator_index_char(tmp2, table_table, "table");
     hkbInternal_LuaPlus_LuaObject_dtor(tmp2);
@@ -1533,22 +1533,22 @@ void LuaObject::Insert(void* obj)
 
 // @f4 0x141a18000  Havok/script/vm/platform/memory/hks_dlmalloc.cpp:1644
 namespace ns_hkbInternal_hks_dlmalloc_segment_holding {
-struct RangeNode {
-    uint64_t start;
-    uint64_t length;
-    RangeNode* next;
+struct hkbInternal_hks_dlmalloc_malloc_segment {
+    uint64_t base;
+    uint64_t size;
+    hkbInternal_hks_dlmalloc_malloc_segment* next;
 };
 
 struct malloc_state {
     char pad00[0x370];
-    RangeNode root;
+    hkbInternal_hks_dlmalloc_malloc_segment root;
 };
 
 void hkbInternal_hks_dlmalloc_segment_holding(malloc_state* m, uint64_t addr)
 {
-    RangeNode* node = &m->root;
+    hkbInternal_hks_dlmalloc_malloc_segment* node = &m->root;
     for (;;) {
-        if (addr >= node->start && addr < node->start + node->length)
+        if (addr >= node->base && addr < node->base + node->size)
             return;
         node = node->next;
         if (node == 0)
@@ -1568,20 +1568,20 @@ struct malloc_state
 
 struct malloc_segment
 {
-    uint64_t start;
-    uint64_t length;
+    uint64_t base;
+    uint64_t size;
 };
 
 int hkbInternal_hks_dlmalloc_has_segment_link(malloc_state* m, malloc_segment* ss)
 {
-    uint64_t start = ss->start;
+    uint64_t start = ss->base;
     malloc_state* current = (malloc_state*)((char*)m + 0x370);
 
     for (;;)
     {
         if ((uint64_t)current >= start)
         {
-            uint64_t end = ss->length + start;
+            uint64_t end = ss->size + start;
             if ((uint64_t)current < end)
                 return 1;
         }
@@ -1707,13 +1707,13 @@ namespace ns_hkbInternal_hks_dlmalloc_mmap_resize {
 extern uint64_t mparams_granularity;
 
 struct Block {
-    uint64_t unk00;
-    uint64_t field08;
+    uint64_t prev_foot;
+    uint64_t head;
 };
 
 Block* hkbInternal_hks_dlmalloc_mmap_resize(Block* m, Block* oldp, uint64_t nb)
 {
-    uint64_t blockAddr = oldp->field08 & ~(uint64_t)7;
+    uint64_t blockAddr = oldp->head & ~(uint64_t)7;
     uint64_t alignedPtr = nb & ~(uint64_t)7;
 
     if (alignedPtr < 0x100)
@@ -1733,12 +1733,12 @@ namespace ns_hkbInternal_hks_dlmalloc_init_top {
 struct malloc_state
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t dvsize;
+    uint64_t topsize;
+    uint64_t least_addr;
+    uint64_t dv;
+    uint64_t top;
+    uint64_t trim_check;
 };
 
 extern uint64_t mparams_trim_threshold;
@@ -1754,13 +1754,13 @@ void hkbInternal_hks_dlmalloc_init_top(malloc_state* m, uint64_t p, uint64_t psi
     p += align;
     psize -= align;
 
-    m->unk28 = p;
-    m->unk10 = psize;
+    m->top = p;
+    m->topsize = psize;
 
     *(uint64_t*)(p + 8) = psize | 1;
     uint64_t marker = mparams_trim_threshold;
     *(uint64_t*)(p + psize + 8) = 0x48;
-    m->unk30 = marker;
+    m->trim_check = marker;
 }
 }   // namespace ns_hkbInternal_hks_dlmalloc_init_top
 
@@ -2647,45 +2647,45 @@ struct HksGlobal;
 
 struct BytecodeReader
 {
-    void* m0;
-    void* m8;
-    void* m10;
+    void* m_state;
+    void* m_next;
+    void* m_reader_m_owner;
     uint8_t pad18[0x50];
-    int m68;
+    int m_ccallDepth;
     uint8_t pad6c[0xc];
-    void* m78;
-    void* m80;
-    unsigned char m88;
+    void* m_method;
+    void* m_compilerSettings;
+    unsigned char m_formatVersion;
     uint8_t pad89[0x3];
-    int m8c;
+    int m_prototypesDataPlace;
 };
 
 struct lua_State
 {
     uint8_t pad0[0x10];
-    HksGlobal* m10;
+    HksGlobal* m_global;
 };
 
 struct HksGlobal
 {
     uint8_t pad0[0x158];
-    void* m158;
+    void* m_collector_m_bytecodeReader;
 };
 
 void hkbInternal_hks_BytecodeReader_Reader_ctor(void*, void*, void*, void*, void*, void*);
 
 void* hkbInternal_hks_BytecodeReader_ctor(BytecodeReader* apArg1, lua_State* s, void* reader, void* readerData, void* lastFetchedData, void* lastFetchedSize, void* compilerSettings)
 {
-    apArg1->m0 = s;
-    hkbInternal_hks_BytecodeReader_Reader_ctor(&apArg1->m10, s, reader, readerData, lastFetchedData, lastFetchedSize);
-    apArg1->m68 = 0;
-    apArg1->m80 = compilerSettings;
-    apArg1->m78 = 0;
-    apArg1->m88 = 0;
-    apArg1->m8c = 0;
-    apArg1->m8 = s->m10->m158;
-    s->m10->m158 = apArg1;
-    apArg1->m10 = apArg1;
+    apArg1->m_state = s;
+    hkbInternal_hks_BytecodeReader_Reader_ctor(&apArg1->m_reader_m_owner, s, reader, readerData, lastFetchedData, lastFetchedSize);
+    apArg1->m_ccallDepth = 0;
+    apArg1->m_compilerSettings = compilerSettings;
+    apArg1->m_method = 0;
+    apArg1->m_formatVersion = 0;
+    apArg1->m_prototypesDataPlace = 0;
+    apArg1->m_next = s->m_global->m_collector_m_bytecodeReader;
+    s->m_global->m_collector_m_bytecodeReader = apArg1;
+    apArg1->m_reader_m_owner = apArg1;
     return apArg1;
 }
 }   // namespace ns_hkbInternal_hks_BytecodeReader_ctor
@@ -2758,7 +2758,7 @@ namespace hkbInternal
 struct HksObject
 {
     int t;
-    void* value;
+    void* v;
 };
 struct lua_State
 {
@@ -2800,7 +2800,7 @@ struct HashTable
 struct HksCompilerSettings
 {
     char options[24];
-    unsigned sharingMode;
+    unsigned m_bytecodeSharingFormat;
 };
 struct BytecodeHeader
 {
@@ -2823,8 +2823,8 @@ class BytecodeReader
       protected:
         template <int width> int readBytes(char*, size_t);
         char input[0x34];
-        int swapEndian;
-        int sizeTSize;
+        int m_endianSwap;
+        int m_sizeTSize;
         char bufferState[0x1c];
         __forceinline int checkInt(int ok, int& value, int expected)
         {
@@ -2843,14 +2843,14 @@ class BytecodeReader
         }
     };
     lua_State* m_state;
-    void* m_input;
+    void* m_next;
     Reader m_reader;
-    unsigned m_depth;
-    const char* m_name;
-    Method* m_function;
-    HksCompilerSettings* m_settings;
-    char m_format;
-    int m_storagePlace;
+    unsigned m_ccallDepth;
+    const char* m_chunkName;
+    Method* m_method;
+    HksCompilerSettings* m_compilerSettings;
+    char m_formatVersion;
+    int m_prototypesDataPlace;
     int readFunction(Method*, InternString*);
     int updateStructBytecodes(Method*);
 };
@@ -2859,18 +2859,18 @@ class BytecodeReader
 int BytecodeReader::readBytecode(const char* chunkName)
 {
     hksi_lua_createtable(m_state, 0, 0);
-    m_storagePlace = int(m_state->m_apistack.top - m_state->m_apistack.base);
-    m_name = chunkName == HKS_DUMP_SIGNATURE ? "binary string" : chunkName;
+    m_prototypesDataPlace = int(m_state->m_apistack.top - m_state->m_apistack.base);
+    m_chunkName = chunkName == HKS_DUMP_SIGNATURE ? "binary string" : chunkName;
     BytecodeHeader headerBuffer;
     int ok = m_reader.readBytes<1>(reinterpret_cast<char*>(&headerBuffer), sizeof(headerBuffer));
     if (ok)
     {
         ok = !memcmp(headerBuffer.signature, HKS_DUMP_SIGNATURE, 4) && headerBuffer.version == 0x51;
-        m_format = headerBuffer.format;
-        ok = ok && m_format == 14;
-        m_reader.swapEndian = headerBuffer.endian != 1;
+        m_formatVersion = headerBuffer.format;
+        ok = ok && m_formatVersion == 14;
+        m_reader.m_endianSwap = headerBuffer.endian != 1;
         ok = ok && headerBuffer.intSize == 4 && (headerBuffer.sizeTSize == 4 || headerBuffer.sizeTSize == 8);
-        m_reader.sizeTSize = headerBuffer.sizeTSize;
+        m_reader.m_sizeTSize = headerBuffer.sizeTSize;
         ok = ok && headerBuffer.instructionSize == 4 && headerBuffer.numberSize == 4 && !headerBuffer.integral;
         if (ok)
         {
@@ -2879,7 +2879,7 @@ int BytecodeReader::readBytecode(const char* chunkName)
                 pushCompatibilityErrorString(m_state, headerBuffer.compatibility);
                 return 0;
             }
-            if (m_settings->sharingMode == 2)
+            if (m_compilerSettings->m_bytecodeSharingFormat == 2)
             {
                 if (headerBuffer.shared != 1)
                 {
@@ -2887,14 +2887,14 @@ int BytecodeReader::readBytecode(const char* chunkName)
                     return 0;
                 }
             }
-            else if (m_settings->sharingMode <= 1)
+            else if (m_compilerSettings->m_bytecodeSharingFormat <= 1)
             {
                 if (headerBuffer.shared)
                 {
                     hksi_lua_pushlstring(m_state, "Attempting to load ref bytecode in non-referenced mode.", 55);
                     return 0;
                 }
-                if (m_settings->sharingMode == 1 && m_reader.swapEndian)
+                if (m_compilerSettings->m_bytecodeSharingFormat == 1 && m_reader.m_endianSwap)
                 {
                     hksi_lua_pushlstring(m_state, "Attempting to load inplace bytecode dumped with wrong endianess.", 64);
                     return 0;
@@ -2923,14 +2923,14 @@ int BytecodeReader::readBytecode(const char* chunkName)
     }
     else
     {
-        m_function = static_cast<Method*>(getMemoryNoSweep(m_state, sizeof(Method), ALLOC_METHOD));
-        memset(m_function->body, 0, sizeof(m_function->body));
-        ok = readFunction(m_function, 0) && StructProto::undumpPrototypes(m_state, m_storagePlace, this);
-        const HashTable* table = static_cast<const HashTable*>(hksi_lua_topointer(m_state, m_storagePlace));
+        m_method = static_cast<Method*>(getMemoryNoSweep(m_state, sizeof(Method), ALLOC_METHOD));
+        memset(m_method->body, 0, sizeof(m_method->body));
+        ok = readFunction(m_method, 0) && StructProto::undumpPrototypes(m_state, m_prototypesDataPlace, this);
+        const HashTable* table = static_cast<const HashTable*>(hksi_lua_topointer(m_state, m_prototypesDataPlace));
         if (table->lastIndex + 1)
         {
-            if (m_settings->sharingMode == 0)
-                ok = ok && updateStructBytecodes(m_function);
+            if (m_compilerSettings->m_bytecodeSharingFormat == 0)
+                ok = ok && updateStructBytecodes(m_method);
             else
             {
                 hksi_lua_pushlstring(m_state, "Attempt to load code that uses Structures in shared bytecode mode is not supported.", 83);
@@ -2949,22 +2949,22 @@ int BytecodeReader::readBytecode(const char* chunkName)
 // shared headers. Only the slot this getter reads is meaningful here.
 class Unk {
 public:
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
+    void* m_state;
+    void* m_next;
+    void* m_reader_m_owner;
+    void* m_reader_m_state;
     void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
+    void* m_reader_m_readerData;
+    void* m_reader_m_bytesRemaining;
+    void* m_reader_m_bufferPos;
     void* unk40;
     void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
+    void* m_reader_m_stringbuffer;
+    void* m_reader_m_stringbuffersize;
+    void* m_reader_m_offset;
     void* unk68;
-    void* unk70;
-    void* unk78;
+    void* m_chunkName;
+    void* m_method;
 
     void* hkbInternal_hks_BytecodeReader_getReadMethod();
 };
@@ -2972,7 +2972,7 @@ public:
 // Returns the pointer stored at offset 0x78.
 void* Unk::hkbInternal_hks_BytecodeReader_getReadMethod()
 {
-    return unk78;
+    return m_method;
 }
 
 // @f4 0x141a1a330  Havok/script/vm/virtualmachine/compiler/BytecodeReader.cpp:501
@@ -2982,7 +2982,7 @@ namespace hkbInternal {
 struct lua_State;
 struct HksCompilerSettings {
   char config[24];
-  int sharing;
+  int m_bytecodeSharingFormat;
 };
 namespace hks {
 class InternString;
@@ -3057,9 +3057,9 @@ int BytecodeReader::readFunction(Method *fun, InternString *parent_name) {
     success = success && hkbInternal_hks_BytecodeReader_Reader_readInt(&m_reader, tempVal);
     fun->num_params = static_cast<unsigned char>(tempVal);
     success = success && m_reader.readByte(fun->m_flags);
-    if (m_compilerSettings->sharing == 1)
+    if (m_compilerSettings->m_bytecodeSharingFormat == 1)
       fun->m_flags |= 8;
-    else if (m_compilerSettings->sharing == 2)
+    else if (m_compilerSettings->m_bytecodeSharingFormat == 2)
       fun->m_flags |= 24;
     success = success && hkbInternal_hks_BytecodeReader_Reader_readInt(&m_reader, tempVal);
     fun->m_numRegisters = static_cast<unsigned short>(tempVal);
@@ -3071,7 +3071,7 @@ int BytecodeReader::readFunction(Method *fun, InternString *parent_name) {
   }
   fun->instructions.data = 0;
   if (success && fun->instructions.size) {
-    if (m_compilerSettings->sharing == 0) {
+    if (m_compilerSettings->m_bytecodeSharingFormat == 0) {
       fun->instructions.data = static_cast<unsigned *>(getMemoryNoHeader(
           m_state, size_t(fun->instructions.size) * sizeof(unsigned),
           InstructionAllocation));
@@ -3082,7 +3082,7 @@ int BytecodeReader::readFunction(Method *fun, InternString *parent_name) {
                                 const_cast<unsigned *>(fun->instructions.data)),
                             size_t(fun->instructions.size) * sizeof(unsigned),
                             sizeof(unsigned)) != 0;
-    } else if (m_compilerSettings->sharing == 1) {
+    } else if (m_compilerSettings->m_bytecodeSharingFormat == 1) {
       m_reader.readAlignmentBytes();
       const unsigned *inBytecode =
           static_cast<unsigned *>(m_reader.getNextReadPos());
@@ -3092,7 +3092,7 @@ int BytecodeReader::readFunction(Method *fun, InternString *parent_name) {
       if (success)
         fun->instructions.data = inBytecode;
       success = success && fun->instructions.data;
-    } else if (m_compilerSettings->sharing == 2) {
+    } else if (m_compilerSettings->m_bytecodeSharingFormat == 2) {
       size_t lsz = 0;
       success = success && m_reader.readSize(lsz) != 0;
       if (success)
@@ -3137,9 +3137,9 @@ struct BytecodeReader;
 
 struct BytecodeReader
 {
-    void* m0; // +0x0
+    void* m_state; // +0x0
     uint8_t pad8[0x68];
-    void* m70; // +0x70
+    void* m_chunkName; // +0x70
     void signalError(void* apArg2);
 };
 
@@ -3147,7 +3147,7 @@ void hkbInternal_hksi_lua_pushfstring(void*, const char*, void*, void*);
 
 void BytecodeReader::signalError(void* msg)
 {
-    hkbInternal_hksi_lua_pushfstring(m0, "%s: %s in precompiled chunk", m70, msg);
+    hkbInternal_hksi_lua_pushfstring(m_state, "%s: %s in precompiled chunk", m_chunkName, msg);
 }
 }   // namespace ns_hkbInternal_hks_BytecodeReader_signalError
 
@@ -3158,7 +3158,7 @@ namespace hkbInternal {
 struct lua_State;
 struct HksCompilerSettings {
   char config[24];
-  int sharing;
+  int m_bytecodeSharingFormat;
   unsigned m_enableIntLiterals;
 };
 namespace hks {
@@ -3769,14 +3769,14 @@ void hkbInternal_hks_BytecodeReader_Reader_readUint64(void* apArg1, void* apArg2
 namespace ns_hkbInternal_hks_BytecodeReader_Reader_readSize {
 struct Reader
 {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_owner;
+    uint64_t m_state;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_readerData;
+    uint64_t m_bytesRemaining;
+    uint64_t m_bufferPos;
     uint64_t unk30;
-    uint32_t size;
+    uint32_t m_sizeTSize;
     uint32_t readSize(uint64_t* output);
 };
 
@@ -3784,7 +3784,7 @@ uint32_t hkbInternal_hks_BytecodeReader_Reader_readVars(Reader* state, void* val
 
 uint32_t Reader::readSize(uint64_t* destination)
 {
-    uint32_t size = this->size;
+    uint32_t size = this->m_sizeTSize;
 
     if (size == 4)
     {
@@ -3897,9 +3897,9 @@ struct Reader;
 struct Reader
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
-    void* m28; // +0x28
-    int m30; // +0x30
+    void* m_bytesRemaining; // +0x20
+    void* m_bufferPos; // +0x28
+    int m_streamState; // +0x30
     void* getNextReadPos();
 };
 
@@ -3908,17 +3908,17 @@ void hkbInternal_hks_BytecodeReader_Reader_signalError(Reader*, const char*);
 
 void* Reader::getNextReadPos()
 {
-    if (m20 > 0)
+    if (m_bytesRemaining > 0)
     {
-        return m28;
+        return m_bufferPos;
     }
     hkbInternal_hks_BytecodeReader_Reader_getMore(this);
-    if (m30 == 1)
+    if (m_streamState == 1)
     {
         hkbInternal_hks_BytecodeReader_Reader_signalError(this, "unexpected end");
         return 0;
     }
-    return m28;
+    return m_bufferPos;
 }
 }   // namespace ns_hkbInternal_hks_BytecodeReader_Reader_getNextReadPos
 
@@ -4297,7 +4297,7 @@ struct ChunkHeader {
 };
 struct HksGlobal {
     char m_pad[0x1c4];
-    unsigned int m_tableVersion;
+    unsigned int m_tableVersionInitializer;
 };
 struct Metatable;
 }
@@ -4359,8 +4359,8 @@ HashTable* HashTable::Create(lua_State* s, unsigned int arraySize, unsigned int 
     HashTable* __restrict t = (HashTable*)allocations[0];
     memset(&t->m_meta, 0, 0x38);
 
-    s->m_global->m_tableVersion += 2;
-    t->m_version = s->m_global->m_tableVersion << 4;
+    s->m_global->m_tableVersionInitializer += 2;
+    t->m_version = s->m_global->m_tableVersionInitializer << 4;
     t->m_mask = nodeCount - 1;
 
     void* hashAllocation = allocations[1];
@@ -4556,7 +4556,7 @@ namespace hkbInternal
         public:
             void writeBarrier(GenericChunkHeader const* chunk, HksObject const* obj);
             unsigned char m_unused[0x60];
-            int m_state;  // 0x60
+            int m_phase;  // 0x60
         };
 
         struct HksGlobal
@@ -4596,7 +4596,7 @@ namespace hkbInternal
             static void writeBarrierFor(lua_State* s, HashTable* table, HksObject const* obj)
             {
                 GarbageCollector& gc = s->m_global->m_gc;
-                if (gc.m_state == 1)
+                if (gc.m_phase == 1)
                     gc.writeBarrier(table, obj);
             }
 
@@ -4660,13 +4660,13 @@ namespace hkbInternal
 namespace ns_hkbInternal_hks_HashTable_insertInteger {
 struct HksObject {
     uint64_t first;
-    uint64_t second;
+    uint64_t v;
 };
 
 struct HashTable {
     uint8_t unk00[0x28];
-    HksObject* entries;
-    uint32_t count;
+    HksObject* m_arrayPart;
+    uint32_t m_arraySize;
 };
 
 struct Message {
@@ -4678,7 +4678,7 @@ struct Message {
 
 struct GarbageCollector {
     uint8_t unk00[0x60];
-    uint32_t flag;
+    uint32_t m_phase;
 };
 
 struct HksGlobal {
@@ -4688,7 +4688,7 @@ struct HksGlobal {
 
 struct lua_State {
     uint8_t unk00[0x10];
-    HksGlobal* parent;
+    HksGlobal* m_global;
 };
 
 void hkbInternal_hks_HashTable_insert(HashTable* state, lua_State* context, Message* message);
@@ -4698,9 +4698,9 @@ void hkbInternal_hks_HashTable_insertInteger(HashTable* state, lua_State* s, int
 {
     uint32_t index = (uint32_t)(key - 1);
 
-    if (index < state->count)
+    if (index < state->m_arraySize)
     {
-        state->entries[index] = *value;
+        state->m_arrayPart[index] = *value;
     }
     else
     {
@@ -4710,8 +4710,8 @@ void hkbInternal_hks_HashTable_insertInteger(HashTable* state, lua_State* s, int
         hkbInternal_hks_HashTable_insert(state, s, &k);
     }
 
-    GarbageCollector* sub = &s->parent->sub;
-    if (sub->flag == 1)
+    GarbageCollector* sub = &s->m_global->sub;
+    if (sub->m_phase == 1)
         hkbInternal_hks_GarbageCollector_writeBarrier(sub, state, value);
 }
 }   // namespace ns_hkbInternal_hks_HashTable_insertInteger
@@ -4723,7 +4723,7 @@ struct HksObject {
         uint64_t m0;
         uint32_t m0lo;
     };
-    uint64_t m8;
+    uint64_t v;
 };
 
 struct Node {
@@ -4748,17 +4748,17 @@ HksObject* hkbInternal_hks_HashTable_getValue(HashTable* apThis, HksObject* resu
         return result;
     }
     if (type == 3) {
-        hkbInternal_hks_HashTable_getByNumber(apThis, result, *(float*)&key->m8);
+        hkbInternal_hks_HashTable_getByNumber(apThis, result, *(float*)&key->v);
         return result;
     }
     Node* node = hkbInternal_hks_HashTable_findKeyPosition(apThis, key);
     if (node != 0) {
         result->m0 = node->m10;
-        result->m8 = node->m18;
+        result->v = node->m18;
         return result;
     }
     result->m0 = hkbInternal_hks_NilValue;
-    result->m8 = hkbInternal_hks_NilValue_v_cClosure;
+    result->v = hkbInternal_hks_NilValue_v_cClosure;
     return result;
 }
 }   // namespace ns_hkbInternal_hks_HashTable_getValue
@@ -4792,7 +4792,7 @@ class GarbageCollector
 public:
     void writeBarrier(const GenericChunkHeader* object, const HksObject* value);
     char pad[0x60];
-    int m_gcState; // +0x60
+    int m_phase; // +0x60
 };
 
 struct HksGlobal
@@ -4813,7 +4813,7 @@ namespace hks {
 struct HashTable : public ChunkHeader
 {
     char pad10[0x18];
-    HksObject* m_array;         // +0x28
+    HksObject* m_arrayPart;         // +0x28
     unsigned int m_arraySize;   // +0x30
     void setArraySize(lua_State* s, unsigned int size);
     void arrayInserts(lua_State* s, unsigned int from, unsigned int to, HksObject* src);
@@ -4825,9 +4825,9 @@ void HashTable::arrayInserts(lua_State* s, unsigned int from, unsigned int to, H
         setArraySize(s, to + 1);
     for (unsigned int i = 0; i < to - from + 1; ++i, ++src)
     {
-        m_array[from - 1 + i] = *src;
+        m_arrayPart[from - 1 + i] = *src;
         GarbageCollector& gc = s->m_global->m_collector;
-        if (gc.m_gcState == 1)
+        if (gc.m_phase == 1)
             gc.writeBarrier(this, src);
     }
 }
@@ -4843,7 +4843,7 @@ struct HksObject {
 
 struct Node {
     uint8_t pad[0x10];
-    HksObject val;
+    HksObject m_value;
 };
 
 struct HashTable {
@@ -4889,7 +4889,7 @@ unsigned int HashTable::contiguousArraySize() const
     unsigned int lower = arraySize;
     unsigned int upper = arraySize + 1;
     const Node* node = hkbInternal_hks_HashTable_findKeyIntegerPosition(this, (int)upper);
-    while (node != 0 && !isNil(&node->val)) {
+    while (node != 0 && !isNil(&node->m_value)) {
         lower = upper;
         upper += upper;
         if (upper > 0x7fffffff) {
@@ -4914,7 +4914,7 @@ unsigned int HashTable::contiguousArraySize() const
     while (upper - lower > 1) {
         unsigned int mid = (upper + lower) >> 1;
         const Node* mnode = hkbInternal_hks_HashTable_findKeyIntegerPosition(this, (int)mid);
-        if (mnode != 0 && !isNil(&mnode->val)) {
+        if (mnode != 0 && !isNil(&mnode->m_value)) {
             lower = mid;
         } else {
             upper = mid;
@@ -5440,24 +5440,24 @@ struct CompilerStateInterface
 
 struct CompilerLexer
 {
-    uint64_t unk00;
+    uint64_t m_state;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_currentBuffer_m_buffer;
+    uint64_t m_currentBuffer_m_bufferSize;
+    uint64_t m_currentBuffer_m_dataLen;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_reader_m_userData;
+    uint64_t m_reader_m_bytesRemaining;
+    uint64_t m_reader_m_bufferPos;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
-    CompilerStateInterface* unk88;
+    uint64_t m_sourceName;
+    CompilerStateInterface* m_compilerState;
     bool advanceAndSave();
 };
 
@@ -5472,7 +5472,7 @@ bool CompilerLexer::advanceAndSave()
     {
         ErrorInfo info;
         info.status = status;
-        unk88->signalError("lexical element too long", &info);
+        m_compilerState->signalError("lexical element too long", &info);
     }
     return flag;
 }
@@ -5487,11 +5487,11 @@ struct Stream {
 };
 
 struct CompilerLexer {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_state;
+    uint64_t m_currentBuffer_m_state;
+    uint64_t m_currentBuffer_m_buffer;
+    uint64_t m_currentBuffer_m_bufferSize;
+    uint64_t m_currentBuffer_m_dataLen;
     Stream stream;
     int skipStringSeparator(uint8_t expected);
 };
@@ -5599,8 +5599,8 @@ namespace hks
         void setDataLen(size_t len);
 
         lua_State* m_state;     // 00
-        char* m_data;           // 08
-        size_t m_capacity;      // 10
+        char* m_buffer;           // 08
+        size_t m_bufferSize;      // 10
         size_t m_dataLen;       // 18
     };
 
@@ -5714,8 +5714,8 @@ public:
 private:
     lua_State* m_state;
     char* m_buffer;
-    size_t m_length;
-    size_t m_capacity;
+    size_t m_bufferSize;
+    size_t m_dataLen;
 };
 
 // src: reasoned layout from the reader callback signature and lexer member sizes
@@ -5902,19 +5902,19 @@ public:
 };
 int stringToNumber(const char *, size_t, float &);
 class CompilerLexer {
-  void *state;
-  HksCharacterBuffer buffer;
+  void *m_state;
+  HksCharacterBuffer m_currentBuffer;
   CompilerReader reader;
-  ErrorHandler *handler;
-  char decimalPoint;
+  ErrorHandler *m_compilerState;
+  char m_localeDecPoint;
 
 protected:
   char advanceAndSave();
   int bufferLiteralType();
   void error(const char *message, TokenType kind) {
     // Drop the trailing terminator before reporting the token.
-    buffer.pop();
-    handler->signalError(message, CompilerToken(kind));
+    m_currentBuffer.pop();
+    m_compilerState->signalError(message, CompilerToken(kind));
   }
   bool nextIs(char a, char b) const {
     if (!reader.hasMore())
@@ -5927,7 +5927,7 @@ protected:
   CompilerToken readNumeral(char);
 };
 CompilerToken CompilerLexer::readNumeral(char first) {
-  buffer.push(first);
+  m_currentBuffer.push(first);
   while (reader.hasMore() &&
          (isdigit(static_cast<unsigned char>(reader.peekNext())) ||
           reader.peekNext() == '.'))
@@ -5941,20 +5941,20 @@ CompilerToken CompilerLexer::readNumeral(char first) {
          (isalnum(static_cast<unsigned char>(reader.peekNext())) ||
           reader.peekNext() == '_'))
     advanceAndSave();
-  buffer.push(0);
-  buffer.replaceChar('.', decimalPoint);
+  m_currentBuffer.push(0);
+  m_currentBuffer.replaceChar('.', m_localeDecPoint);
   TokenType kind = static_cast<TokenType>(bufferLiteralType());
   if (kind == Number) {
     float value;
-    if (!stringToNumber(buffer.getBuffer(), buffer.hkbInternal_hks_HksCharacterBuffer_getDataLen() - 1,
+    if (!stringToNumber(m_currentBuffer.getBuffer(), m_currentBuffer.hkbInternal_hks_HksCharacterBuffer_getDataLen() - 1,
                         value)) {
       const lconv *locale = localeconv();
-      char oldPoint = decimalPoint;
-      decimalPoint = locale ? *locale->decimal_point : '.';
-      buffer.replaceChar(oldPoint, decimalPoint);
-      if (!stringToNumber(buffer.getBuffer(), buffer.hkbInternal_hks_HksCharacterBuffer_getDataLen() - 1,
+      char oldPoint = m_localeDecPoint;
+      m_localeDecPoint = locale ? *locale->decimal_point : '.';
+      m_currentBuffer.replaceChar(oldPoint, m_localeDecPoint);
+      if (!stringToNumber(m_currentBuffer.getBuffer(), m_currentBuffer.hkbInternal_hks_HksCharacterBuffer_getDataLen() - 1,
                           value)) {
-        buffer.replaceChar(decimalPoint, '.');
+        m_currentBuffer.replaceChar(m_localeDecPoint, '.');
         error("malformed number", kind);
         return CompilerToken(Error);
       }
@@ -5962,9 +5962,9 @@ CompilerToken CompilerLexer::readNumeral(char first) {
     return CompilerToken(kind, value);
   } else {
     char *end;
-    const char *digits = buffer.getBuffer() + 2;
+    const char *digits = m_currentBuffer.getBuffer() + 2;
     unsigned __int64 value = _strtoui64(digits, &end, 16);
-    if (end == digits || digits + (buffer.hkbInternal_hks_HksCharacterBuffer_getDataLen() - 5) != end)
+    if (end == digits || digits + (m_currentBuffer.hkbInternal_hks_HksCharacterBuffer_getDataLen() - 5) != end)
       error("malformed int literal", kind);
     if (kind == Int64Literal) {
       return CompilerToken(Int64Literal, value);
@@ -5998,11 +5998,11 @@ namespace ns_hkbInternal_hks_CompilerLexer_bufferLiteralType {
 extern int (*imp_tolower)(int);
 
 struct HksCharacterBuffer {
-    uint64_t unk00;
+    uint64_t m_state;
 };
 
 struct CompilerLexer {
-    uint64_t unk00;
+    uint64_t m_state;
     HksCharacterBuffer text;
     int bufferLiteralType() const;
 };
@@ -6033,23 +6033,23 @@ int CompilerLexer::bufferLiteralType() const
 
 // @f4 0x141a1fe20  Havok/script/vm/virtualmachine/compiler/CompilerLexer.cpp:520
 namespace ns_hkbInternal_hks_CompilerLexer_readBOM {
-struct Object
+struct hkbInternal_hks_CompilerLexer
 {
     uint8_t pad0[0x28];
-    uint8_t m28;
+    unsigned char m_reader[0x30];
 };
 
-struct Object2
+struct hkbInternal_hks_CompilerToken
 {
-    int m0;
+    int m_id;
 };
 
 extern "C" uint8_t hkbInternal_hks_CompilerReader_getNext(void*);
 extern "C" uint8_t hkbInternal_hks_CompilerReader_peekNext(void*);
 
-extern "C" void* hkbInternal_hks_CompilerLexer_readBOM(Object* lexer, Object2* token)
+extern "C" void* hkbInternal_hks_CompilerLexer_readBOM(hkbInternal_hks_CompilerLexer* lexer, hkbInternal_hks_CompilerToken* token)
 {
-    uint8_t c = hkbInternal_hks_CompilerReader_getNext(&lexer->m28);
+    uint8_t c = hkbInternal_hks_CompilerReader_getNext(lexer->m_reader);
     if (c != 0xef)
     {
         if (c != 0xfe)
@@ -6058,13 +6058,13 @@ extern "C" void* hkbInternal_hks_CompilerLexer_readBOM(Object* lexer, Object2* t
             {
                 if (c == 0)
                 {
-                    if (hkbInternal_hks_CompilerReader_getNext(&lexer->m28) == 0)
+                    if (hkbInternal_hks_CompilerReader_getNext(lexer->m_reader) == 0)
                     {
-                        if (hkbInternal_hks_CompilerReader_getNext(&lexer->m28) == 0xfe)
+                        if (hkbInternal_hks_CompilerReader_getNext(lexer->m_reader) == 0xfe)
                         {
-                            if (hkbInternal_hks_CompilerReader_getNext(&lexer->m28) == 0xff)
+                            if (hkbInternal_hks_CompilerReader_getNext(lexer->m_reader) == 0xff)
                             {
-                                (&token->m0)[0] = 0x40002a;
+                                (&token->m_id)[0] = 0x40002a;
                                 return token;
                             }
                         }
@@ -6073,26 +6073,26 @@ extern "C" void* hkbInternal_hks_CompilerLexer_readBOM(Object* lexer, Object2* t
             }
             else
             {
-                if (hkbInternal_hks_CompilerReader_getNext(&lexer->m28) == 0xfe)
+                if (hkbInternal_hks_CompilerReader_getNext(lexer->m_reader) == 0xfe)
                 {
-                    (&token->m0)[0] = 0x400027;
+                    (&token->m_id)[0] = 0x400027;
                     return token;
                 }
             }
         }
         else
         {
-            if (hkbInternal_hks_CompilerReader_getNext(&lexer->m28) == 0xff)
+            if (hkbInternal_hks_CompilerReader_getNext(lexer->m_reader) == 0xff)
             {
-                if (hkbInternal_hks_CompilerReader_peekNext(&lexer->m28) != 0)
+                if (hkbInternal_hks_CompilerReader_peekNext(lexer->m_reader) != 0)
                 {
-                    (&token->m0)[0] = 0x400028;
+                    (&token->m_id)[0] = 0x400028;
                     return token;
                 }
-                hkbInternal_hks_CompilerReader_getNext(&lexer->m28);
-                if (hkbInternal_hks_CompilerReader_peekNext(&lexer->m28) == 0)
+                hkbInternal_hks_CompilerReader_getNext(lexer->m_reader);
+                if (hkbInternal_hks_CompilerReader_peekNext(lexer->m_reader) == 0)
                 {
-                    (&token->m0)[0] = 0x400029;
+                    (&token->m_id)[0] = 0x400029;
                     return token;
                 }
             }
@@ -6100,16 +6100,16 @@ extern "C" void* hkbInternal_hks_CompilerLexer_readBOM(Object* lexer, Object2* t
     }
     else
     {
-        if (hkbInternal_hks_CompilerReader_getNext(&lexer->m28) == 0xbb)
+        if (hkbInternal_hks_CompilerReader_getNext(lexer->m_reader) == 0xbb)
         {
-            if (hkbInternal_hks_CompilerReader_getNext(&lexer->m28) == 0xbf)
+            if (hkbInternal_hks_CompilerReader_getNext(lexer->m_reader) == 0xbf)
             {
-                (&token->m0)[0] = 0x400026;
+                (&token->m_id)[0] = 0x400026;
                 return token;
             }
         }
     }
-    (&token->m0)[0] = 0x400025;
+    (&token->m_id)[0] = 0x400025;
     return token;
 }
 }   // namespace ns_hkbInternal_hks_CompilerLexer_readBOM
@@ -6373,7 +6373,7 @@ struct CompilerParseAcceptor;
 struct Parser
 {
     uint8_t pad0[0x20];
-    CompilerParseAcceptor* m20; // +0x20
+    CompilerParseAcceptor* m_acceptor; // +0x20
     void parseConditional();
 };
 
@@ -6520,9 +6520,9 @@ void hkbInternal_hks_Parser_parseExpression(void*);
 
 void Parser::parseConditional()
 {
-    m20->onConditionalStart();
+    m_acceptor->onConditionalStart();
     hkbInternal_hks_Parser_parseExpression(this);
-    m20->onConditionalEnd();
+    m_acceptor->onConditionalEnd();
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseConditional
 
@@ -6534,7 +6534,7 @@ struct CompilerParseAcceptor;
 struct Parser
 {
     uint8_t pad0[0x20];
-    CompilerParseAcceptor* m20; // +0x20
+    CompilerParseAcceptor* m_acceptor; // +0x20
     void parseBlock();
 };
 
@@ -6551,9 +6551,9 @@ void hkbInternal_hks_Parser_parseChunk(void*);
 
 void Parser::parseBlock()
 {
-    m20->onEnterBlock(0);
+    m_acceptor->onEnterBlock(0);
     hkbInternal_hks_Parser_parseChunk(this);
-    m20->onLeaveBlock();
+    m_acceptor->onLeaveBlock();
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseBlock
 
@@ -6574,10 +6574,10 @@ struct Node
 struct Parser
 {
     void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    Node* node;
+    void* m_state;
+    void* m_compilerState;
+    void* m_lexer;
+    Node* m_acceptor;
     void parseIfTestThen();
 };
 
@@ -6588,13 +6588,13 @@ void hkbInternal_hks_Parser_parseBlock(void* self);
 
 void Parser::parseIfTestThen()
 {
-    node->onIfBranch();
-    hkbInternal_hks_CompilerLexer_readToken(unk18);
+    m_acceptor->onIfBranch();
+    hkbInternal_hks_CompilerLexer_readToken(m_lexer);
     hkbInternal_hks_Parser_parseConditional(this);
     hkbInternal_hks_Parser_checkExpectedToken(this, 0x400012);
-    node->onIfThenStart();
+    m_acceptor->onIfThenStart();
     hkbInternal_hks_Parser_parseBlock(this);
-    node->onIfThenEnd();
+    m_acceptor->onIfThenEnd();
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseIfTestThen
 
@@ -6602,7 +6602,7 @@ void Parser::parseIfTestThen()
 namespace ns_hkbInternal_hks_Parser_parseIf {
 namespace hkbInternal { namespace hks {
 
-struct CompilerToken { uint32_t type; };
+struct CompilerToken { uint32_t m_id; };
 
 class CompilerLexer
 {
@@ -6639,7 +6639,7 @@ protected:
     void parseBlock();
     void parseIfTestThen();
     void checkExectedClosing(int a, int b, unsigned int line);
-    void* m_pad; lua_State* m_state_;
+    void* m_pad; lua_State* m_state;
     CompilerStateInterface* m_compilerState;
     CompilerLexer* m_lexer;
     CompilerParseAcceptor* m_acceptor;
@@ -6654,12 +6654,12 @@ void hkbInternal::hks::Parser::parseIf(unsigned int firstLine)
 {
     m_acceptor->onIfStart();
     parseIfTestThen();
-    while (hkbInternal_hks_CompilerLexer_getCurrentToken(m_lexer)->type == 0x400005)
+    while (hkbInternal_hks_CompilerLexer_getCurrentToken(m_lexer)->m_id == 0x400005)
     {
         m_acceptor->onElseifStart();
         parseIfTestThen();
     }
-    if (hkbInternal_hks_CompilerLexer_getCurrentToken(m_lexer)->type == 0x400004)
+    if (hkbInternal_hks_CompilerLexer_getCurrentToken(m_lexer)->m_id == 0x400004)
     {
         m_acceptor->onElseStart();
         m_lexer->readToken();
@@ -6682,7 +6682,7 @@ struct CompilerParseAcceptor;
 struct Parser
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* m_lexer; // +0x18
     CompilerParseAcceptor* m_acceptor; // +0x20
     void parseWhile(unsigned int apArg2);
 };
@@ -6719,7 +6719,7 @@ void hkbInternal_hks_Parser_checkExectedClosing(void*, int, int, int);
 void Parser::parseWhile(unsigned int firstLine)
 {
     m_acceptor->vf13(firstLine);
-    hkbInternal_hks_CompilerLexer_readToken(m18);
+    hkbInternal_hks_CompilerLexer_readToken(m_lexer);
     m_acceptor->onWhileConditionStart();
     hkbInternal_hks_Parser_parseConditional(this);
     m_acceptor->onWhileConditionEnd();
@@ -6740,7 +6740,7 @@ struct CompilerParseAcceptor;
 struct Parser
 {
     uint8_t pad0[0x20];
-    CompilerParseAcceptor* m20; // +0x20
+    CompilerParseAcceptor* m_acceptor; // +0x20
     void parseForBody();
 };
 
@@ -6777,11 +6777,11 @@ void hkbInternal_hks_Parser_checkExpectedToken(void*, int);
 
 void Parser::parseForBody()
 {
-    m20->onForBody();
+    m_acceptor->onForBody();
     hkbInternal_hks_Parser_checkExpectedToken(this, 0x400003);
-    m20->onForBodyStart();
+    m_acceptor->onForBodyStart();
     hkbInternal_hks_Parser_parseBlock(this);
-    m20->onForBodyEnd();
+    m_acceptor->onForBodyEnd();
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseForBody
 
@@ -6791,7 +6791,7 @@ namespace ns_hkbInternal_hks_Parser_parseForNumeric {
 namespace hkbInternal {
 namespace hks {
 struct InternString;
-struct Token { int type; int pad; void* value; };
+struct Token { int m_id; int pad; void* value; };
 class CompilerLexer { public: void readToken(); };
 }
 }
@@ -6968,7 +6968,7 @@ void Parser::parseForNumeric(InternString* firstIterator, InternString* firstIte
     parseSingleExpression();
     m_acceptor->onForNumericLimitValueEnd();
     CompilerLexer* lx = m_lexer;
-    if (hkbInternal_hks_CompilerLexer_getCurrentToken(lx)->type == 0x2c) {
+    if (hkbInternal_hks_CompilerLexer_getCurrentToken(lx)->m_id == 0x2c) {
         lx->readToken();
         m_acceptor->onForNumericStepValueStart();
         parseSingleExpression();
@@ -7089,7 +7089,7 @@ namespace ns_hkbInternal_hks_Parser_parseFor {
 namespace hkbInternal {
 namespace hks {
 class InternString;
-struct Token { int type; int pad; void* value; };
+struct Token { int m_id; int pad; void* value; };
 class CompilerLexer { public: void readToken(); unsigned int getLineNumber() const; };
 }
 }
@@ -7174,13 +7174,13 @@ void Parser::parseFor(unsigned int firstLine)
     this->m_lexer->readToken();
     Wlx wlx = { this->m_lexer };
     InternString* ty = 0;
-    if (hkbInternal_hks_CompilerLexer_getCurrentToken(wlx.p)->type == 0x3a) {
+    if (hkbInternal_hks_CompilerLexer_getCurrentToken(wlx.p)->m_id == 0x3a) {
         wlx.p->readToken();
         checkCurrentToken(0x400022);
         ty = (InternString*)hkbInternal_hks_CompilerLexer_getCurrentToken(this->m_lexer)->value;
         hkbInternal_hks_CompilerLexer_readToken(this->m_lexer);
     }
-    int t = hkbInternal_hks_CompilerLexer_getCurrentToken(this->m_lexer)->type;
+    int t = hkbInternal_hks_CompilerLexer_getCurrentToken(this->m_lexer)->m_id;
     switch (t) {
     case 0x2c:
         break;
@@ -7210,8 +7210,8 @@ struct CompilerParseAcceptor;
 struct Parser
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
-    CompilerParseAcceptor* m20; // +0x20
+    void* m_lexer; // +0x18
+    CompilerParseAcceptor* m_acceptor; // +0x20
     void parseRepeat(unsigned int apArg2);
 };
 
@@ -7273,16 +7273,16 @@ void hkbInternal_hks_Parser_checkExectedClosing(void*, int, int, int);
 
 void Parser::parseRepeat(unsigned int lineNumber)
 {
-    m20->vf41(lineNumber);
-    hkbInternal_hks_CompilerLexer_readToken(m18);
-    m20->onRepeatBodyStart();
+    m_acceptor->vf41(lineNumber);
+    hkbInternal_hks_CompilerLexer_readToken(m_lexer);
+    m_acceptor->onRepeatBodyStart();
     hkbInternal_hks_Parser_parseChunk(this);
-    m20->onRepeatBodyEnd();
+    m_acceptor->onRepeatBodyEnd();
     hkbInternal_hks_Parser_checkExectedClosing(this, 0x400010, 0x400010 + 4, lineNumber);
-    m20->onRepeatConditionalStart();
+    m_acceptor->onRepeatConditionalStart();
     hkbInternal_hks_Parser_parseConditional(this);
-    m20->onRepeatConditionalEnd();
-    m20->onRepeatEnd();
+    m_acceptor->onRepeatConditionalEnd();
+    m_acceptor->onRepeatEnd();
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseRepeat
 
@@ -8150,7 +8150,7 @@ struct CompilerParseAcceptor;
 struct Parser
 {
     uint8_t pad0[0x20];
-    CompilerParseAcceptor* m20; // +0x20
+    CompilerParseAcceptor* m_acceptor; // +0x20
     void parseBreak();
 };
 
@@ -8234,7 +8234,7 @@ struct CompilerParseAcceptor
 
 void Parser::parseBreak()
 {
-    m20->onBreak();
+    m_acceptor->onBreak();
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseBreak
 
@@ -8257,8 +8257,8 @@ struct CompilerParseAcceptor
 struct Parser
 {
     uint8_t unk00[0x18];
-    void* unk18;
-    CompilerParseAcceptor* unk20;
+    void* m_lexer;
+    CompilerParseAcceptor* m_acceptor;
     void parseStructConstructor();
 };
 
@@ -8269,18 +8269,18 @@ void hkbInternal_hks_Parser_parseConstructor(Parser* self);
 
 void Parser::parseStructConstructor()
 {
-    hkbInternal_hks_CompilerLexer_readToken(unk18);
+    hkbInternal_hks_CompilerLexer_readToken(m_lexer);
     hkbInternal_hks_Parser_checkCurrentToken((Self*)this, 0x400022);
 
-    CompilerParseAcceptor* obj = unk20;
+    CompilerParseAcceptor* obj = m_acceptor;
     Vtbl* vtbl = obj->vtbl;
-    void* arg = *(void**)((uint8_t*)hkbInternal_hks_CompilerLexer_getCurrentToken(unk18) + 8);
+    void* arg = *(void**)((uint8_t*)hkbInternal_hks_CompilerLexer_getCurrentToken(m_lexer) + 8);
     vtbl->unk480(obj, arg);
 
-    hkbInternal_hks_CompilerLexer_readToken(unk18);
+    hkbInternal_hks_CompilerLexer_readToken(m_lexer);
     hkbInternal_hks_Parser_parseConstructor(this);
 
-    CompilerParseAcceptor* obj2 = unk20;
+    CompilerParseAcceptor* obj2 = m_acceptor;
     Vtbl* vtbl2 = obj2->vtbl;
     vtbl2->unk488(obj2);
 }
@@ -8312,7 +8312,7 @@ struct InternString {
 };
 
 struct Token {
-    int m_type;
+    int m_id;
     uint32_t pad4;
     InternString* m_string;
 };
@@ -8332,7 +8332,7 @@ public:
     void readToken();
 
     bool testNext(int token) {
-        if (hkbInternal_hks_CompilerLexer_getCurrentToken(this)->m_type == token) {
+        if (hkbInternal_hks_CompilerLexer_getCurrentToken(this)->m_id == token) {
             readToken();
             return true;
         }
@@ -8520,7 +8520,7 @@ void hkbInternal::hks::Parser::parseDefstruct() {
     m_lexer->readToken();
 
     int seenField = 0;
-    while (hkbInternal_hks_CompilerLexer_getCurrentToken(m_lexer)->m_type != TK_END) {
+    while (hkbInternal_hks_CompilerLexer_getCurrentToken(m_lexer)->m_id != TK_END) {
         checkCurrentToken(TK_NAME);
         InternString* name = hkbInternal_hks_CompilerLexer_getCurrentToken(m_lexer)->m_string;
         m_lexer->readToken();
@@ -8557,20 +8557,20 @@ void hkbInternal::hks::Parser::parseDefstruct() {
 // @f4 0x141a210c0  Havok/script/vm/virtualmachine/compiler/compilerparser.cpp:643
 namespace ns_hkbInternal_hks_Parser_parsePrefixExpression {
 struct Parser;
-struct Object2;
+struct hkbInternal_hks_CompilerToken;
 struct CompilerParseAcceptor;
 
 struct Parser
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
-    CompilerParseAcceptor* m20; // +0x20
+    void* m_lexer; // +0x18
+    CompilerParseAcceptor* m_acceptor; // +0x20
     void parsePrefixExpression();
 };
 
-struct Object2
+struct hkbInternal_hks_CompilerToken
 {
-    int m0; // +0x0
+    int m_id; // +0x0
     uint8_t pad4[0x4];
     void* m8; // +0x8
 };
@@ -8656,31 +8656,31 @@ struct CompilerParseAcceptor
 };
 
 void hkbInternal_hks_CompilerLexer_readToken(void*);
-Object2* hkbInternal_hks_CompilerLexer_getCurrentToken(void*);
-int hkbInternal_hks_CompilerLexer_getLineNumber(void*, Object2*);
+hkbInternal_hks_CompilerToken* hkbInternal_hks_CompilerLexer_getCurrentToken(void*);
+int hkbInternal_hks_CompilerLexer_getLineNumber(void*, hkbInternal_hks_CompilerToken*);
 void hkbInternal_hks_Parser_signalError(void*, const char*);
 void hkbInternal_hks_Parser_parseExpression(void*);
 void hkbInternal_hks_Parser_checkExectedClosing(void*, int, int, int);
 
 void Parser::parsePrefixExpression()
 {
-    Object2* result = hkbInternal_hks_CompilerLexer_getCurrentToken(m18);
-    if (result->m0 != 0x28)
+    hkbInternal_hks_CompilerToken* result = hkbInternal_hks_CompilerLexer_getCurrentToken(m_lexer);
+    if (result->m_id != 0x28)
     {
-        if (result->m0 != 0x400022)
+        if (result->m_id != 0x400022)
         {
             hkbInternal_hks_Parser_signalError(this, "unexpected symbol");
             return;
         }
-        m20->onPrefixIdent(result->m8);
-        hkbInternal_hks_CompilerLexer_readToken(m18);
+        m_acceptor->onPrefixIdent(result->m8);
+        hkbInternal_hks_CompilerLexer_readToken(m_lexer);
         return;
     }
-    int result3 = hkbInternal_hks_CompilerLexer_getLineNumber(m18, result);
-    hkbInternal_hks_CompilerLexer_readToken(m18);
-    m20->onPrefixSubExpressionStart();
+    int result3 = hkbInternal_hks_CompilerLexer_getLineNumber(m_lexer, result);
+    hkbInternal_hks_CompilerLexer_readToken(m_lexer);
+    m_acceptor->onPrefixSubExpressionStart();
     hkbInternal_hks_Parser_parseExpression(this);
-    m20->onPrefixSubExpressionEnd();
+    m_acceptor->onPrefixSubExpressionEnd();
     hkbInternal_hks_Parser_checkExectedClosing(this, 0x28, 0x28 + 1, result3);
 }
 }   // namespace ns_hkbInternal_hks_Parser_parsePrefixExpression
@@ -8697,8 +8697,8 @@ struct Vtbl
 struct Parser
 {
     uint8_t unk00[0x18];
-    void* unk18;
-    void* unk20;
+    void* m_lexer;
+    void* m_acceptor;
     void parseField();
 };
 
@@ -8708,19 +8708,19 @@ void hkbInternal_hks_Parser_checkCurrentToken(Parser* self, int flags);
 
 void Parser::parseField()
 {
-    void* handle = unk20;
+    void* handle = m_acceptor;
     (*(Vtbl**)handle)->unk260(handle);
 
-    hkbInternal_hks_CompilerLexer_readToken(unk18);
+    hkbInternal_hks_CompilerLexer_readToken(m_lexer);
 
     hkbInternal_hks_Parser_checkCurrentToken(this, 0x400022);
 
-    void* handle2 = unk20;
+    void* handle2 = m_acceptor;
     Vtbl* vtbl = *(Vtbl**)handle2;
-    void* result = hkbInternal_hks_CompilerLexer_getCurrentToken(unk18);
+    void* result = hkbInternal_hks_CompilerLexer_getCurrentToken(m_lexer);
     vtbl->unk268(handle2, *(void**)((uint8_t*)result + 8));
 
-    hkbInternal_hks_CompilerLexer_readToken(unk18);
+    hkbInternal_hks_CompilerLexer_readToken(m_lexer);
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseField
 
@@ -8732,7 +8732,7 @@ struct CompilerParseAcceptor;
 struct Parser
 {
     uint8_t pad0[0x18];
-    void* m18;
+    void* m_lexer;
     CompilerParseAcceptor* m_acceptor;
     void parseIndex();
 };
@@ -8829,8 +8829,8 @@ extern "C" void hkbInternal_hks_Parser_checkExectedClosing(void*, int, int, int)
 void Parser::parseIndex()
 {
     Parser* __restrict parser = this;
-    unsigned int lineNumber = hkbInternal_hks_CompilerLexer_getLineNumber((&parser->m18)[0]);
-    hkbInternal_hks_CompilerLexer_readToken(parser->m18);
+    unsigned int lineNumber = hkbInternal_hks_CompilerLexer_getLineNumber((&parser->m_lexer)[0]);
+    hkbInternal_hks_CompilerLexer_readToken(parser->m_lexer);
     parser->m_acceptor->onIndexStart();
     hkbInternal_hks_Parser_parseExpression(parser);
     parser->m_acceptor->onIndexEnd();
@@ -8844,8 +8844,8 @@ namespace ns_hkbInternal_hks_Parser_parseFunctionArguments {
 namespace hkbInternal {
 namespace hks {
 class InternString;
-struct Token { int type; int pad; void* value; };
-class CompilerLexer { public: void readToken(); unsigned int getLineNumber() const; char pad[0x5c]; unsigned int m_prevLine; };
+struct Token { int m_id; int pad; void* value; };
+class CompilerLexer { public: void readToken(); unsigned int getLineNumber() const; char pad[0x5c]; unsigned int m_lastLineNumber; };
 }
 }
 extern "C" hkbInternal::hks::Token* hkbInternal_hks_CompilerLexer_getCurrentToken(hkbInternal::hks::CompilerLexer* lexer);
@@ -8966,13 +8966,13 @@ void Parser::parseFunctionArguments()
     m_acceptor->onFunctionArgumentsStart();
     CompilerLexer* lx = m_lexer;
     Token* t = hkbInternal_hks_CompilerLexer_getCurrentToken(lx);
-    int type = t->type;
+    int type = t->m_id;
     switch (type) {
     case 0x28:
-        if (lx->getLineNumber() != lx->m_prevLine)
+        if (lx->getLineNumber() != lx->m_lastLineNumber)
             signalError("ambiguous syntax (function call x new statement)");
         m_lexer->readToken();
-        if (hkbInternal_hks_CompilerLexer_getCurrentToken(m_lexer)->type == 0x29) {
+        if (hkbInternal_hks_CompilerLexer_getCurrentToken(m_lexer)->m_id == 0x29) {
             m_acceptor->onFunctionArgumentsEmpty();
         } else {
             m_acceptor->onFunctionArgumentsListStart();
@@ -9144,9 +9144,9 @@ struct CompilerParseAcceptor {
 
 struct Parser {
     uint8_t unk00[0x18];
-    TokenStream* token;
-    CompilerParseAcceptor* state;
-    uint32_t varCount;
+    TokenStream* m_lexer;
+    CompilerParseAcceptor* m_acceptor;
+    uint32_t m_numLevels;
     void parseAssignment(uint32_t count);
 };
 void* hkbInternal_hks_CompilerLexer_getCurrentToken(void*);
@@ -9158,23 +9158,23 @@ int hkbInternal_hks_Parser_parseExpressionList(Parser* parser);
 
 void Parser::parseAssignment(uint32_t numVarsSoFar)
 {
-    state->unk3d0();
-    if (reinterpret_cast<Token*>(hkbInternal_hks_CompilerLexer_getCurrentToken(token))->type == 0x2c) {
-        hkbInternal_hks_CompilerLexer_readToken(token);
-        state->onAssignmentNextStart();
+    m_acceptor->unk3d0();
+    if (reinterpret_cast<Token*>(hkbInternal_hks_CompilerLexer_getCurrentToken(m_lexer))->type == 0x2c) {
+        hkbInternal_hks_CompilerLexer_readToken(m_lexer);
+        m_acceptor->onAssignmentNextStart();
         Local isExpressionCallIgnored;
         hkbInternal_hks_Parser_parsePrimaryExpression(this, &isExpressionCallIgnored);
-        if (varCount + numVarsSoFar > 0x80)
+        if (m_numLevels + numVarsSoFar > 0x80)
             hkbInternal_hks_Parser_signalError(this, "too many variables in an assignment");
-        state->onAssignmentNextEnd();
+        m_acceptor->onAssignmentNextEnd();
         parseAssignment(numVarsSoFar + 1);
     } else {
-        state->onAssignmentBodyStart();
+        m_acceptor->onAssignmentBodyStart();
         hkbInternal_hks_Parser_checkExpectedToken(this, 0x3d);
         int value = hkbInternal_hks_Parser_parseExpressionList(this);
-        state->onAssignmentBodyEnd(value);
+        m_acceptor->onAssignmentBodyEnd(value);
     }
-    state->onAssignmentEnd(numVarsSoFar);
+    m_acceptor->onAssignmentEnd(numVarsSoFar);
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseAssignment
 
@@ -9733,7 +9733,7 @@ struct CompilerParseAcceptor;
 struct Parser
 {
     uint8_t pad0[0x20];
-    CompilerParseAcceptor* m20; // +0x20
+    CompilerParseAcceptor* m_acceptor; // +0x20
     void parseListField();
 };
 
@@ -9840,9 +9840,9 @@ void hkbInternal_hks_Parser_parseExpression(void*);
 
 void Parser::parseListField()
 {
-    m20->onConstructorListFieldStart();
+    m_acceptor->onConstructorListFieldStart();
     hkbInternal_hks_Parser_parseExpression(this);
-    m20->onConstructorListFieldEnd();
+    m_acceptor->onConstructorListFieldEnd();
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseListField
 
@@ -9958,10 +9958,10 @@ struct Message {
 
 struct Parser {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* other;
-    CompilerParseAcceptor* interface;
+    uint64_t m_state;
+    uint64_t m_compilerState;
+    void* m_lexer;
+    CompilerParseAcceptor* m_acceptor;
     void* result;
     void parseRecordField();
 };
@@ -9974,20 +9974,20 @@ void hkbInternal_hks_Parser_parseExpression(Parser* context);
 
 void Parser::parseRecordField()
 {
-    interface->onRecordFieldStart();
+    m_acceptor->onRecordFieldStart();
 
-    Message* message = (Message*)hkbInternal_hks_CompilerLexer_getCurrentToken(other);
+    Message* message = (Message*)hkbInternal_hks_CompilerLexer_getCurrentToken(m_lexer);
     if (message->type == 0x400022) {
-        interface->onRecordFieldIdent(message->data);
-        hkbInternal_hks_CompilerLexer_readToken(other);
+        m_acceptor->onRecordFieldIdent(message->data);
+        hkbInternal_hks_CompilerLexer_readToken(m_lexer);
     } else {
         hkbInternal_hks_Parser_parseIndex(this);
     }
 
     hkbInternal_hks_Parser_checkExpectedToken(this, 0x3d);
-    interface->onRecordFieldAssignment();
+    m_acceptor->onRecordFieldAssignment();
     hkbInternal_hks_Parser_parseExpression(this);
-    interface->onRecordFieldEnd();
+    m_acceptor->onRecordFieldEnd();
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseRecordField
 
@@ -10154,7 +10154,7 @@ namespace ns_hkbInternal_hks_Parser_parseSubexpression {
 namespace hkbInternal {
 namespace hks {
 class InternString;
-class CompilerToken { public: int type; int pad; void* value; };
+class CompilerToken { public: int m_id; int pad; void* value; };
 class CompilerLexer { public: void readToken(); };
 }
 }
@@ -10338,7 +10338,7 @@ struct CompilerParseAcceptor;
 struct Parser
 {
     uint8_t pad0[0x20];
-    CompilerParseAcceptor* m20; // +0x20
+    CompilerParseAcceptor* m_acceptor; // +0x20
     void parseExpression();
 };
 
@@ -10451,9 +10451,9 @@ void hkbInternal_hks_Parser_parseSubexpression(void*, int);
 
 void Parser::parseExpression()
 {
-    m20->onExpressionStart();
+    m_acceptor->onExpressionStart();
     hkbInternal_hks_Parser_parseSubexpression(this, 0);
-    m20->onExpressionEnd();
+    m_acceptor->onExpressionEnd();
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseExpression
 
@@ -10464,7 +10464,7 @@ namespace ns_hkbInternal_hks_Parser_parseSingleExpression {
 
 struct Parser {
     char pad00[0x20];
-    void* object;
+    void* m_acceptor;
     void parseSingleExpression();
 };
 
@@ -10478,11 +10478,11 @@ extern void hkbInternal_hks_Parser_parseExpression(void* self);
 
 void Parser::parseSingleExpression()
 {
-    void* object = this->object;
+    void* object = this->m_acceptor;
     Vtable* vt = *(Vtable**)object;
     vt->fn368(object);
     hkbInternal_hks_Parser_parseExpression(this);
-    object = this->object;
+    object = this->m_acceptor;
     vt = *(Vtable**)object;
     vt->fn370(object);
 }
@@ -10568,7 +10568,7 @@ namespace ns_hkbInternal_hks_Parser_isFollowBlock {
 // src: PC_PDB_2019 0x141a21f40
 struct Token
 {
-    int token;
+    int m_id;
 };
 
 struct CompilerLexer
@@ -10585,7 +10585,7 @@ struct Parser
 
 int Parser::hkbInternal_hks_Parser_isFollowBlock() const
 {
-    switch (m_lexer->hkbInternal_hks_CompilerLexer_getCurrentToken()->token)
+    switch (m_lexer->hkbInternal_hks_CompilerLexer_getCurrentToken()->m_id)
     {
     case 0x400004:
     case 0x400005:
@@ -10646,7 +10646,7 @@ struct Object2;
 struct Parser
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* m_lexer; // +0x18
     void checkCurrentToken(int apArg2);
 };
 
@@ -10660,7 +10660,7 @@ void hkbInternal_hks_Parser_signalTokenExpectedError(void*, int);
 
 void Parser::checkCurrentToken(int expected)
 {
-    if ((hkbInternal_hks_CompilerLexer_getCurrentToken(m18, expected))->m0 != expected)
+    if ((hkbInternal_hks_CompilerLexer_getCurrentToken(m_lexer, expected))->m0 != expected)
     {
         hkbInternal_hks_Parser_signalTokenExpectedError(this, expected);
     }
@@ -10824,16 +10824,16 @@ void Parser::enterLevel()
 // @f4 0x141a221e0  Havok/script/vm/virtualmachine/compiler/compilerparser.cpp:1264
 namespace ns_hkbInternal_hks_Parser_leaveLevel {
 // src: PC_PDB_2019 0x141a221e0  void hkbInternal::hks::Parser::leaveLevel()
-struct hkbInternal_hks_Parser_leaveLevel
+struct hkbInternal_hks_Parser
 {
     uint8_t pad0[0x28];   // 0x00
-    int value;                // 0x28
+    int m_numLevels;                // 0x28
     void dec();
 };
 
-void hkbInternal_hks_Parser_leaveLevel::dec()
+void hkbInternal_hks_Parser::dec()
 {
-    --value;
+    --m_numLevels;
 }
 }   // namespace ns_hkbInternal_hks_Parser_leaveLevel
 
@@ -10844,7 +10844,7 @@ namespace hks {class CodeGenerator;class HksGlobal;class InternString;class Meth
 struct lua_State {uint64_t chunkHeader[2];hks::HksGlobal* m_global;};
 struct HksCompilerSettings {int m_emitStructCode;const char** m_stripNames;int m_emitGlobalMemoization,_m_isHksGlobalMemoTestingMode,m_bytecodeSharingFormat,m_enableIntLiterals;void* m_debugMap;};
 namespace hks {
-class HksGlobal {public:unsigned char globalState[0x150];CodeGenerator* m_codeGenerator;};
+class HksGlobal {public:unsigned char globalState[0x150];CodeGenerator* m_collector_m_compiler;};
 class CompilerStateInterface;
 class __declspec(novtable) CompilerParseAcceptor {public:virtual ~CompilerParseAcceptor();};
 class BinOperatorEnum {};class UnOperatorEnum {};
@@ -10889,8 +10889,8 @@ public:
 };
 // src: PC_PDB_2019 0x141a221f0
 CodeGenerator::CodeGenerator(lua_State* s,CompilerStateInterface* stateInterface,const HksCompilerSettings& settings):m_state(s),m_stateInterface(stateInterface),m_settings(settings),m_tableConstructors(m_state),m_functionNameStack(m_state),m_fungenStack(m_state),m_parseResult(0),m_mkStructProto(0) {
-    m_next=s->m_global->m_codeGenerator;
-    s->m_global->m_codeGenerator=this;
+    m_next=s->m_global->m_collector_m_compiler;
+    s->m_global->m_collector_m_compiler=this;
 }
 }}
 }   // namespace ns_hkbInternal_hks_CodeGenerator_ctor
@@ -10900,22 +10900,22 @@ namespace ns_hkbInternal_hks_CodeGenerator_dtor {
 struct CodeGenerator;
 struct lua_State;
 struct HksGlobal;
-struct Object4;
+struct hkbInternal_hks_HksDynamicVector_Node;
 struct Object5;
-struct Object6;
+struct hkbInternal_lua_State;
 
 struct CodeGenerator
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    lua_State* m10; // +0x10
-    void* m18; // +0x18
+    lua_State* m_state; // +0x10
+    void* m_next; // +0x18
     uint8_t pad20[0x30];
     unsigned char m50; // +0x50
     uint8_t pad51[0x487];
-    Object6* m4d8; // +0x4d8
+    hkbInternal_lua_State* m_functionNameStack_m_state; // +0x4d8
     uint8_t pad4e0[0x58];
-    Object4* m538; // +0x538
+    hkbInternal_hks_HksDynamicVector_Node* m_functionNameStack_m_firstNode; // +0x538
     uint8_t pad540[0x20];
     unsigned char m560; // +0x560
 };
@@ -10923,19 +10923,19 @@ struct CodeGenerator
 struct lua_State
 {
     uint8_t pad0[0x10];
-    HksGlobal* m10; // +0x10
+    HksGlobal* m_global; // +0x10
 };
 
 struct HksGlobal
 {
     uint8_t pad0[0x150];
-    void* m150; // +0x150
+    void* m_collector_m_compiler; // +0x150
 };
 
-struct Object4
+struct hkbInternal_hks_HksDynamicVector_Node
 {
     uint8_t pad0[0x48];
-    void* m48; // +0x48
+    void* m_nextNode; // +0x48
 };
 
 struct Object5
@@ -10944,10 +10944,10 @@ struct Object5
     void* m48; // +0x48
 };
 
-struct Object6
+struct hkbInternal_lua_State
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* m_global; // +0x10
 };
 
 extern unsigned char hkbInternal_hks_CompilerParseAcceptor_vftable[];
@@ -10959,18 +10959,18 @@ void hkbInternal_hks_HksDynamicDestructVector_dtor_FunctionGenerationState_4(voi
 void* hkbInternal_hks_CodeGenerator_dtor(CodeGenerator* apArg1)
 {
     apArg1->m0 = hkbInternal_hks_CodeGenerator_vftable;
-    void* value = apArg1->m10->m10;
-    apArg1->m10->m10->m150 = apArg1->m18;
+    void* value = apArg1->m_state->m_global;
+    apArg1->m_state->m_global->m_collector_m_compiler = apArg1->m_next;
     hkbInternal_hks_HksDynamicDestructVector_dtor_FunctionGenerationState_4(&apArg1->m560, value);
-    if (apArg1->m538->m48 != 0)
+    if (apArg1->m_functionNameStack_m_firstNode->m_nextNode != 0)
     {
-        void* value3 = apArg1->m538->m48;
+        void* value3 = apArg1->m_functionNameStack_m_firstNode->m_nextNode;
         Object5* cur = (Object5*)value3;
         void* value5;
         do
         {
             value5 = cur->m48;
-            hkbInternal_hks_MemoryManager_release(apArg1->m4d8->m10, cur, 0x21 + 0x37, hkbInternal::hks::Alloc_Dynamic_Buffer);
+            hkbInternal_hks_MemoryManager_release(apArg1->m_functionNameStack_m_state->m_global, cur, 0x21 + 0x37, hkbInternal::hks::Alloc_Dynamic_Buffer);
             cur = (Object5*)value5;
         } while (cur != 0);
     }
@@ -11057,14 +11057,14 @@ namespace ns_hkbInternal_hks_CodeGenerator_onParseStart {
 struct CodeGenerator;
 struct lua_State;
 struct HksGlobal;
-struct Object4;
+struct hkbInternal_hks_CodeGenerator_FunctionGenerationState;
 
 struct CodeGenerator
 {
     uint8_t pad0[0x10];
-    lua_State* m10; // +0x10
+    lua_State* m_state; // +0x10
     uint8_t pad18[0x24];
-    int m3c; // +0x3c
+    int m_settings__m_isHksGlobalMemoTestingMode; // +0x3c
     uint8_t pad40[0x520];
     unsigned char m560; // +0x560
 };
@@ -11072,41 +11072,41 @@ struct CodeGenerator
 struct lua_State
 {
     uint8_t pad0[0x10];
-    HksGlobal* m10; // +0x10
+    HksGlobal* m_global; // +0x10
 };
 
 struct HksGlobal
 {
     uint8_t pad0[0x1a8];
-    unsigned char m1a8; // +0x1a8
+    unsigned char m_stringTable[0x18]; // +0x1a8
 };
 
-struct Object4
+struct hkbInternal_hks_CodeGenerator_FunctionGenerationState
 {
     uint8_t pad0[0xf58];
-    unsigned char mf58; // +0xf58
+    unsigned char m_flags; // +0xf58
 };
 
 void* hkbInternal_hks_StringTable_internPinned(void*, void*, const char*, int);
 void hkbInternal_hks_CodeGenerator_FunctionGenerationState_ctor(void*, void*, CodeGenerator*, void*);
-void hkbInternal_hks_CodeGenerator_FunctionGenerationState_pushConstantsHash(Object4*);
-Object4* hkbInternal_hks_CodeGenerator_getTopFun(CodeGenerator*);
+void hkbInternal_hks_CodeGenerator_FunctionGenerationState_pushConstantsHash(hkbInternal_hks_CodeGenerator_FunctionGenerationState*);
+hkbInternal_hks_CodeGenerator_FunctionGenerationState* hkbInternal_hks_CodeGenerator_getTopFun(CodeGenerator*);
 void hkbInternal_hks_CodeGenerator_appendCodeABC(CodeGenerator*, int, int, int, int);
 void* hkbInternal_hks_HksDynamicVector_increment_FunctionGenerationState_4(void*);
 
 void hkbInternal_hks_CodeGenerator_onParseStart(CodeGenerator* apArg1)
 {
-    void* result = hkbInternal_hks_StringTable_internPinned(&apArg1->m10->m10->m1a8, apArg1->m10, "(main chunk)", 0xc);
+    void* result = hkbInternal_hks_StringTable_internPinned(apArg1->m_state->m_global->m_stringTable, apArg1->m_state, "(main chunk)", 0xc);
     void* result2 = hkbInternal_hks_HksDynamicVector_increment_FunctionGenerationState_4(&apArg1->m560);
     if (result2 != 0)
     {
-        hkbInternal_hks_CodeGenerator_FunctionGenerationState_ctor(result2, apArg1->m10, apArg1, result);
+        hkbInternal_hks_CodeGenerator_FunctionGenerationState_ctor(result2, apArg1->m_state, apArg1, result);
     }
-    Object4* result4 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    result4->mf58 = 2;
-    Object4* result5 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    hkbInternal_hks_CodeGenerator_FunctionGenerationState* result4 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    result4->m_flags = 2;
+    hkbInternal_hks_CodeGenerator_FunctionGenerationState* result5 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     hkbInternal_hks_CodeGenerator_FunctionGenerationState_pushConstantsHash(result5);
-    if (apArg1->m3c != 0)
+    if (apArg1->m_settings__m_isHksGlobalMemoTestingMode != 0)
     {
         hkbInternal_hks_CodeGenerator_appendCodeABC(apArg1, 1 + 8, 0, 1, 0);
     }
@@ -11202,29 +11202,29 @@ void CodeGenerator::hkbInternal_hks_CodeGenerator_onIfBranch()
 
 // @f4 0x141a226f0  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:1594
 namespace ns_hkbInternal_hks_CodeGenerator_onIfThenStart {
-struct Object;
-struct Object2;
+struct hkbInternal_hks_CodeGenerator_FunctionGenerationState;
+struct hkbInternal_hks_CodeGenerator_LoopState;
 
-struct Object
+struct hkbInternal_hks_CodeGenerator_FunctionGenerationState
 {
     uint8_t pad0[0x1798];
-    Object2* m1798; // +0x1798
+    hkbInternal_hks_CodeGenerator_LoopState* m_loopStack_m_bufferCurrentPlace; // +0x1798
 };
 
-struct Object2
+struct hkbInternal_hks_CodeGenerator_LoopState
 {
     uint8_t pad0[0x8];
     int m8; // +0x8
     uint8_t padc[0x8];
-    int m14; // +0x14
+    int m_conditionalFalseJump; // +0x14
 };
 
-Object* hkbInternal_hks_CodeGenerator_getTopFun(void*);
+hkbInternal_hks_CodeGenerator_FunctionGenerationState* hkbInternal_hks_CodeGenerator_getTopFun(void*);
 
 void hkbInternal_hks_CodeGenerator_onIfThenStart(void* apArg1)
 {
-    Object2* value = hkbInternal_hks_CodeGenerator_getTopFun(apArg1)->m1798;
-    hkbInternal_hks_CodeGenerator_getTopFun(apArg1)->m1798->m8 = value->m14;
+    hkbInternal_hks_CodeGenerator_LoopState* value = hkbInternal_hks_CodeGenerator_getTopFun(apArg1)->m_loopStack_m_bufferCurrentPlace;
+    hkbInternal_hks_CodeGenerator_getTopFun(apArg1)->m_loopStack_m_bufferCurrentPlace->m8 = value->m_conditionalFalseJump;
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onIfThenStart
 
@@ -11242,23 +11242,23 @@ void CodeGenerator::hkbInternal_hks_CodeGenerator_onIfThenEnd()
 
 // @f4 0x141a22740  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:1583
 namespace ns_hkbInternal_hks_CodeGenerator_onIfStart {
-struct Object;
-struct Object2;
+struct hkbInternal_hks_CodeGenerator_FunctionGenerationState;
+struct hkbInternal_hks_CodeGenerator_LoopState;
 struct Object3;
 
-struct Object
+struct hkbInternal_hks_CodeGenerator_FunctionGenerationState
 {
     uint8_t pad0[0x1708];
     unsigned char m1708; // +0x1708
     uint8_t pad1709[0x8f];
-    Object3* m1798; // +0x1798
+    Object3* m_loopStack_m_bufferCurrentPlace; // +0x1798
 };
 
-struct Object2
+struct hkbInternal_hks_CodeGenerator_LoopState
 {
-    int m0; // +0x0
+    int m_kind; // +0x0
     uint8_t pad4[0x10];
-    unsigned int m14; // +0x14
+    unsigned int m_conditionalFalseJump; // +0x14
 };
 
 struct Object3
@@ -11267,20 +11267,20 @@ struct Object3
     unsigned int m4; // +0x4
 };
 
-Object* hkbInternal_hks_CodeGenerator_getTopFun(void*);
-Object2* hkbInternal_hks_HksDynamicVector_increment_LoopState(void*);
+hkbInternal_hks_CodeGenerator_FunctionGenerationState* hkbInternal_hks_CodeGenerator_getTopFun(void*);
+hkbInternal_hks_CodeGenerator_LoopState* hkbInternal_hks_HksDynamicVector_increment_LoopState(void*);
 
-Object* hkbInternal_hks_CodeGenerator_onIfStart(void* apArg1)
+hkbInternal_hks_CodeGenerator_FunctionGenerationState* hkbInternal_hks_CodeGenerator_onIfStart(void* apArg1)
 {
-    Object* result = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    Object2* result2 = hkbInternal_hks_HksDynamicVector_increment_LoopState(&result->m1708);
+    hkbInternal_hks_CodeGenerator_FunctionGenerationState* result = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    hkbInternal_hks_CodeGenerator_LoopState* result2 = hkbInternal_hks_HksDynamicVector_increment_LoopState(&result->m1708);
     if (result2 != 0)
     {
-        result2->m0 = 3;
-        result2->m14 = 0xffffffff;
+        result2->m_kind = 3;
+        result2->m_conditionalFalseJump = 0xffffffff;
     }
-    Object* result3 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    result3->m1798->m4 = 0xffffffff;
+    hkbInternal_hks_CodeGenerator_FunctionGenerationState* result3 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    result3->m_loopStack_m_bufferCurrentPlace->m4 = 0xffffffff;
     return result3;
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onIfStart
@@ -11353,15 +11353,15 @@ void hkbInternal_hks_CodeGenerator_onElseStart(void* self)
 
 // @f4 0x141a22850  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:1617
 namespace ns_hkbInternal_hks_CodeGenerator_onElseEnd {
-struct Object;
+struct hkbInternal_hks_CodeGenerator_FunctionGenerationState;
 struct Object2;
 
-struct Object
+struct hkbInternal_hks_CodeGenerator_FunctionGenerationState
 {
     uint8_t pad0[0x1708];
     unsigned char m1708; // +0x1708
     uint8_t pad1709[0x8f];
-    Object2* m1798; // +0x1798
+    Object2* m_loopStack_m_bufferCurrentPlace; // +0x1798
 };
 
 struct Object2
@@ -11370,28 +11370,28 @@ struct Object2
     int m4; // +0x4
 };
 
-Object* hkbInternal_hks_CodeGenerator_getTopFun(void*);
+hkbInternal_hks_CodeGenerator_FunctionGenerationState* hkbInternal_hks_CodeGenerator_getTopFun(void*);
 void hkbInternal_hks_CodeGenerator_patchJumpsToHere(void*, int);
 void hkbInternal_hks_HksDynamicVector_decrement_LoopState(void*);
 
 void hkbInternal_hks_CodeGenerator_onElseEnd(void* apArg1)
 {
-    hkbInternal_hks_CodeGenerator_patchJumpsToHere(apArg1, hkbInternal_hks_CodeGenerator_getTopFun(apArg1)->m1798->m4);
+    hkbInternal_hks_CodeGenerator_patchJumpsToHere(apArg1, hkbInternal_hks_CodeGenerator_getTopFun(apArg1)->m_loopStack_m_bufferCurrentPlace->m4);
     hkbInternal_hks_HksDynamicVector_decrement_LoopState(&hkbInternal_hks_CodeGenerator_getTopFun(apArg1)->m1708);
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onElseEnd
 
 // @f4 0x141a22890  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:1623
 namespace ns_hkbInternal_hks_CodeGenerator_onIfEnd {
-struct Object;
+struct hkbInternal_hks_CodeGenerator_FunctionGenerationState;
 struct Object2;
 
-struct Object
+struct hkbInternal_hks_CodeGenerator_FunctionGenerationState
 {
     uint8_t pad0[0x1708];
     unsigned char m1708; // +0x1708
     uint8_t pad1709[0x8f];
-    Object2* m1798; // +0x1798
+    Object2* m_loopStack_m_bufferCurrentPlace; // +0x1798
 };
 
 struct Object2
@@ -11401,20 +11401,20 @@ struct Object2
     int m8; // +0x8
 };
 
-Object* hkbInternal_hks_CodeGenerator_getTopFun(void*);
+hkbInternal_hks_CodeGenerator_FunctionGenerationState* hkbInternal_hks_CodeGenerator_getTopFun(void*);
 void* hkbInternal_hks_CodeGenerator_concatJumpLists(void*, void*, int);
 void* hkbInternal_hks_CodeGenerator_patchJumpsToHere(void*, int);
 void hkbInternal_hks_HksDynamicVector_decrement_LoopState(void*);
 
 void hkbInternal_hks_CodeGenerator_onIfEnd(void* apArg1)
 {
-    Object* result = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    Object2* value2 = result->m1798;
-    Object* result2 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    hkbInternal_hks_CodeGenerator_concatJumpLists(apArg1, &result2->m1798->m4, value2->m8);
-    Object* result4 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    hkbInternal_hks_CodeGenerator_patchJumpsToHere(apArg1, result4->m1798->m4);
-    Object* result6 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    hkbInternal_hks_CodeGenerator_FunctionGenerationState* result = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    Object2* value2 = result->m_loopStack_m_bufferCurrentPlace;
+    hkbInternal_hks_CodeGenerator_FunctionGenerationState* result2 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    hkbInternal_hks_CodeGenerator_concatJumpLists(apArg1, &result2->m_loopStack_m_bufferCurrentPlace->m4, value2->m8);
+    hkbInternal_hks_CodeGenerator_FunctionGenerationState* result4 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    hkbInternal_hks_CodeGenerator_patchJumpsToHere(apArg1, result4->m_loopStack_m_bufferCurrentPlace->m4);
+    hkbInternal_hks_CodeGenerator_FunctionGenerationState* result6 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     hkbInternal_hks_HksDynamicVector_decrement_LoopState(&result6->m1708);
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onIfEnd
@@ -11422,7 +11422,7 @@ void hkbInternal_hks_CodeGenerator_onIfEnd(void* apArg1)
 // @f4 0x141a22910  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:1549
 namespace ns_hkbInternal_hks_CodeGenerator_onWhileStart {
 struct Object;
-struct Object2;
+struct hkbInternal_hks_CodeGenerator_LoopState;
 
 struct Object
 {
@@ -11430,24 +11430,24 @@ struct Object
     unsigned char m1708; // +0x1708
 };
 
-struct Object2
+struct hkbInternal_hks_CodeGenerator_LoopState
 {
-    int m0; // +0x0
+    int m_kind; // +0x0
     uint8_t pad4[0x10];
-    unsigned int m14; // +0x14
+    unsigned int m_conditionalFalseJump; // +0x14
 };
 
 Object* hkbInternal_hks_CodeGenerator_getTopFun();
-Object2* hkbInternal_hks_HksDynamicVector_increment_LoopState(void*);
+hkbInternal_hks_CodeGenerator_LoopState* hkbInternal_hks_HksDynamicVector_increment_LoopState(void*);
 
-Object2* hkbInternal_hks_CodeGenerator_onWhileStart()
+hkbInternal_hks_CodeGenerator_LoopState* hkbInternal_hks_CodeGenerator_onWhileStart()
 {
     Object* result = hkbInternal_hks_CodeGenerator_getTopFun();
-    Object2* result2 = hkbInternal_hks_HksDynamicVector_increment_LoopState(&result->m1708);
+    hkbInternal_hks_CodeGenerator_LoopState* result2 = hkbInternal_hks_HksDynamicVector_increment_LoopState(&result->m1708);
     if (result2 != 0)
     {
-        result2->m0 = 1;
-        result2->m14 = 0xffffffff;
+        result2->m_kind = 1;
+        result2->m_conditionalFalseJump = 0xffffffff;
     }
     return result2;
 }
@@ -11455,24 +11455,24 @@ Object2* hkbInternal_hks_CodeGenerator_onWhileStart()
 
 // @f4 0x141a22950  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:1576
 namespace ns_hkbInternal_hks_CodeGenerator_onWhileEnd {
-struct Object;
-struct Object2;
+struct hkbInternal_hks_CodeGenerator_FunctionGenerationState;
+struct hkbInternal_hks_CodeGenerator_LoopState;
 
-struct Object
+struct hkbInternal_hks_CodeGenerator_FunctionGenerationState
 {
     uint8_t pad0[0x1708];
     unsigned char m1708; // +0x1708
     uint8_t pad1709[0x8f];
-    Object2* m1798; // +0x1798
+    hkbInternal_hks_CodeGenerator_LoopState* m_loopStack_m_bufferCurrentPlace; // +0x1798
 };
 
-struct Object2
+struct hkbInternal_hks_CodeGenerator_LoopState
 {
     uint8_t pad0[0x14];
-    int m14; // +0x14
+    int m_conditionalFalseJump; // +0x14
 };
 
-Object* hkbInternal_hks_CodeGenerator_getTopFun(void*);
+hkbInternal_hks_CodeGenerator_FunctionGenerationState* hkbInternal_hks_CodeGenerator_getTopFun(void*);
 void hkbInternal_hks_CodeGenerator_leaveBlock(void*);
 void hkbInternal_hks_CodeGenerator_patchJumpsToHere(void*, int);
 void hkbInternal_hks_HksDynamicVector_decrement_LoopState(void*);
@@ -11480,7 +11480,7 @@ void hkbInternal_hks_HksDynamicVector_decrement_LoopState(void*);
 void hkbInternal_hks_CodeGenerator_onWhileEnd(void* apArg1)
 {
     hkbInternal_hks_CodeGenerator_leaveBlock(apArg1);
-    hkbInternal_hks_CodeGenerator_patchJumpsToHere(apArg1, hkbInternal_hks_CodeGenerator_getTopFun(apArg1)->m1798->m14);
+    hkbInternal_hks_CodeGenerator_patchJumpsToHere(apArg1, hkbInternal_hks_CodeGenerator_getTopFun(apArg1)->m_loopStack_m_bufferCurrentPlace->m_conditionalFalseJump);
     hkbInternal_hks_HksDynamicVector_decrement_LoopState(&hkbInternal_hks_CodeGenerator_getTopFun(apArg1)->m1708);
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onWhileEnd
@@ -11490,7 +11490,7 @@ namespace ns_hkbInternal_hks_CodeGenerator_onWhileConditionStart {
 struct Target;
 
 struct Stats {
-    int32_t unk00;
+    int32_t m_kind;
     int32_t value4;
     int32_t value8;
 };
@@ -11509,7 +11509,7 @@ struct CompilerStateInterface {
 
 struct CodeGenerator {
     uint8_t unk00[0x20];
-    CompilerStateInterface* subObject;
+    CompilerStateInterface* m_stateInterface;
 };
 Target* hkbInternal_hks_CodeGenerator_getTopFun(Target*);
 int32_t hkbInternal_hks_CodeGenerator_emitCurrentLabel(CodeGenerator* self);
@@ -11519,7 +11519,7 @@ void hkbInternal_hks_CodeGenerator_onWhileConditionStart(CodeGenerator* self)
     Stats* stats = reinterpret_cast<GlobalState*>(hkbInternal_hks_CodeGenerator_getTopFun(reinterpret_cast<Target*>(self)))->stats;
     stats->value8 = hkbInternal_hks_CodeGenerator_emitCurrentLabel(self);
     stats = reinterpret_cast<GlobalState*>(hkbInternal_hks_CodeGenerator_getTopFun(reinterpret_cast<Target*>(self)))->stats;
-    stats->value4 = self->subObject->getCurrentLine();
+    stats->value4 = self->m_stateInterface->getCurrentLine();
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onWhileConditionStart
 
@@ -12018,15 +12018,15 @@ int hkbInternal_hks_CodeGenerator_onForNumericStepValueEnd()
 
 // @f4 0x141a22e50  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:1483
 namespace ns_hkbInternal_hks_CodeGenerator_onForNumericDefaultStep {
-struct Object;
+struct hkbInternal_hks_CodeGenerator_FunctionGenerationState;
 struct Object2;
 
-struct Object
+struct hkbInternal_hks_CodeGenerator_FunctionGenerationState
 {
     uint8_t pad0[0xc44];
-    int mc44; // +0xc44
+    int m_firstFreeReg; // +0xc44
     uint8_t padc48[0xb50];
-    Object2* m1798; // +0x1798
+    Object2* m_loopStack_m_bufferCurrentPlace; // +0x1798
 };
 
 struct Object2
@@ -12035,19 +12035,19 @@ struct Object2
     unsigned short me; // +0xe
 };
 
-Object* hkbInternal_hks_CodeGenerator_getTopFun(void*);
+hkbInternal_hks_CodeGenerator_FunctionGenerationState* hkbInternal_hks_CodeGenerator_getTopFun(void*);
 void hkbInternal_hks_CodeGenerator_appendCodeABx(void*, int, int, int);
 int hkbInternal_hks_CodeGenerator_resolveConstant_float(void*, float);
 void hkbInternal_hks_CodeGenerator_growStack(void*, int);
 
-Object* hkbInternal_hks_CodeGenerator_onForNumericDefaultStep(void* apArg1)
+hkbInternal_hks_CodeGenerator_FunctionGenerationState* hkbInternal_hks_CodeGenerator_onForNumericDefaultStep(void* apArg1)
 {
     int result = hkbInternal_hks_CodeGenerator_resolveConstant_float(apArg1, 1.0f);
-    Object* result2 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    hkbInternal_hks_CodeGenerator_appendCodeABx(apArg1, hkbInternal::hks::HKS_OPCODE_LOADK, result2->mc44, result);
+    hkbInternal_hks_CodeGenerator_FunctionGenerationState* result2 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    hkbInternal_hks_CodeGenerator_appendCodeABx(apArg1, hkbInternal::hks::HKS_OPCODE_LOADK, result2->m_firstFreeReg, result);
     hkbInternal_hks_CodeGenerator_growStack(apArg1, 1);
-    Object* result5 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    result5->m1798->me = 1;
+    hkbInternal_hks_CodeGenerator_FunctionGenerationState* result5 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    result5->m_loopStack_m_bufferCurrentPlace->me = 1;
     return result5;
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onForNumericDefaultStep
@@ -12261,22 +12261,22 @@ void hkbInternal_hks_CodeGenerator_onForListIterator(void* self, void* name)
 // @f4 0x141a23070  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:1415
 namespace ns_hkbInternal_hks_CodeGenerator_onForListIterSourceStart {
 struct CodeGenerator;
-struct Object2;
+struct hkbInternal_hks_CodeGenerator_FunctionGenerationState;
 struct CompilerStateInterface;
 struct Object4;
 
 struct CodeGenerator
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* m_state; // +0x10
     uint8_t pad18[0x8];
-    CompilerStateInterface* m20; // +0x20
+    CompilerStateInterface* m_stateInterface; // +0x20
 };
 
-struct Object2
+struct hkbInternal_hks_CodeGenerator_FunctionGenerationState
 {
     uint8_t pad0[0x1798];
-    Object4* m1798; // +0x1798
+    Object4* m_loopStack_m_bufferCurrentPlace; // +0x1798
     uint8_t pad17a0[0x20];
     unsigned char m17c0; // +0x17c0
 };
@@ -12296,24 +12296,24 @@ struct Object4
 };
 
 void* hkbInternal_hks_CodeGenerator_getExpStack(void*);
-Object2* hkbInternal_hks_CodeGenerator_getTopFun(void*);
+hkbInternal_hks_CodeGenerator_FunctionGenerationState* hkbInternal_hks_CodeGenerator_getTopFun(void*);
 void hkbInternal_hks_CodeGenerator_FunctionGenerationState_ExpListEntry_ctor(void*, void*);
 void hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(void*);
 void* hkbInternal_hks_HksDynamicVector_increment_ExpListEntry(void*);
 
 void hkbInternal_hks_CodeGenerator_onForListIterSourceStart(CodeGenerator* apArg1)
 {
-    Object2* result = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    Object4* value2 = result->m1798;
-    int result2 = apArg1->m20->getCurrentLine();
+    hkbInternal_hks_CodeGenerator_FunctionGenerationState* result = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    Object4* value2 = result->m_loopStack_m_bufferCurrentPlace;
+    int result2 = apArg1->m_stateInterface->getCurrentLine();
     value2->m4 = result2;
     void* result3 = hkbInternal_hks_CodeGenerator_getExpStack(apArg1);
     hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(result3);
-    Object2* result5 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    hkbInternal_hks_CodeGenerator_FunctionGenerationState* result5 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     void* result6 = hkbInternal_hks_HksDynamicVector_increment_ExpListEntry(&result5->m17c0);
     if (result6 != 0)
     {
-        hkbInternal_hks_CodeGenerator_FunctionGenerationState_ExpListEntry_ctor(result6, apArg1->m10);
+        hkbInternal_hks_CodeGenerator_FunctionGenerationState_ExpListEntry_ctor(result6, apArg1->m_state);
     }
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onForListIterSourceStart
@@ -12361,23 +12361,23 @@ void hkbInternal_hks_CodeGenerator_onForListIterSourceEnd(void* self, unsigned i
 
 // @f4 0x141a23160  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:1320
 namespace ns_hkbInternal_hks_CodeGenerator_onRepeatStart {
-struct Object;
-struct Object2;
+struct hkbInternal_hks_CodeGenerator_FunctionGenerationState;
+struct hkbInternal_hks_CodeGenerator_LoopState;
 struct Object3;
 
-struct Object
+struct hkbInternal_hks_CodeGenerator_FunctionGenerationState
 {
     uint8_t pad0[0x1708];
     unsigned char m1708; // +0x1708
     uint8_t pad1709[0x8f];
-    Object3* m1798; // +0x1798
+    Object3* m_loopStack_m_bufferCurrentPlace; // +0x1798
 };
 
-struct Object2
+struct hkbInternal_hks_CodeGenerator_LoopState
 {
-    int m0; // +0x0
+    int m_kind; // +0x0
     uint8_t pad4[0x10];
-    unsigned int m14; // +0x14
+    unsigned int m_conditionalFalseJump; // +0x14
 };
 
 struct Object3
@@ -12386,22 +12386,22 @@ struct Object3
     int m4; // +0x4
 };
 
-Object* hkbInternal_hks_CodeGenerator_getTopFun(void*);
+hkbInternal_hks_CodeGenerator_FunctionGenerationState* hkbInternal_hks_CodeGenerator_getTopFun(void*);
 void hkbInternal_hks_CodeGenerator_enterBlock(void*, int);
 int hkbInternal_hks_CodeGenerator_emitCurrentLabel(void*);
-Object2* hkbInternal_hks_HksDynamicVector_increment_LoopState(void*);
+hkbInternal_hks_CodeGenerator_LoopState* hkbInternal_hks_HksDynamicVector_increment_LoopState(void*);
 
 void hkbInternal_hks_CodeGenerator_onRepeatStart(void* apArg1)
 {
-    Object* result = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    Object2* result2 = hkbInternal_hks_HksDynamicVector_increment_LoopState(&result->m1708);
+    hkbInternal_hks_CodeGenerator_FunctionGenerationState* result = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    hkbInternal_hks_CodeGenerator_LoopState* result2 = hkbInternal_hks_HksDynamicVector_increment_LoopState(&result->m1708);
     if (result2 != 0)
     {
-        result2->m0 = 2;
-        result2->m14 = 0xffffffff;
+        result2->m_kind = 2;
+        result2->m_conditionalFalseJump = 0xffffffff;
     }
-    Object* result3 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    Object3* value4 = result3->m1798;
+    hkbInternal_hks_CodeGenerator_FunctionGenerationState* result3 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    Object3* value4 = result3->m_loopStack_m_bufferCurrentPlace;
     int result4 = hkbInternal_hks_CodeGenerator_emitCurrentLabel(apArg1);
     value4->m4 = result4;
     hkbInternal_hks_CodeGenerator_enterBlock(apArg1, 1);
@@ -12700,7 +12700,7 @@ struct Object2;
 struct CodeGenerator
 {
     uint8_t pad0[0x4d8];
-    unsigned char m4d8; // +0x4d8
+    unsigned char m_functionNameStack[0x88]; // +0x4d8
 };
 
 struct Object2
@@ -12715,7 +12715,7 @@ Object2* hkbInternal_hks_HksDynamicVector_increment_NamePart(void*, void*);
 
 void hkbInternal_hks_CodeGenerator_onFunctionFirstName(CodeGenerator* apArg1, void* name)
 {
-    Object2* result = hkbInternal_hks_HksDynamicVector_increment_NamePart(&apArg1->m4d8, name);
+    Object2* result = hkbInternal_hks_HksDynamicVector_increment_NamePart(apArg1->m_functionNameStack, name);
     if (result != 0)
     {
         result->m0 = name;
@@ -12767,7 +12767,7 @@ struct Object2;
 struct CodeGenerator
 {
     uint8_t pad0[0x4d8];
-    unsigned char m4d8; // +0x4d8
+    unsigned char m_functionNameStack[0x88]; // +0x4d8
 };
 
 struct Object2
@@ -12782,7 +12782,7 @@ Object2* hkbInternal_hks_HksDynamicVector_increment_NamePart(void*, void*);
 
 void hkbInternal_hks_CodeGenerator_onFunctionNeedsSelf(CodeGenerator* apArg1, void* name)
 {
-    Object2* result = hkbInternal_hks_HksDynamicVector_increment_NamePart(&apArg1->m4d8, name);
+    Object2* result = hkbInternal_hks_HksDynamicVector_increment_NamePart(apArg1->m_functionNameStack, name);
     if (result != 0)
     {
         result->m0 = name;
@@ -12795,22 +12795,22 @@ void hkbInternal_hks_CodeGenerator_onFunctionNeedsSelf(CodeGenerator* apArg1, vo
 
 // @f4 0x141a234c0  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:881
 namespace ns_hkbInternal_hks_CodeGenerator_onFunctionArglistStart {
-struct Object;
+struct hkbInternal_hks_CodeGenerator_FunctionGenerationState;
 
-struct Object
+struct hkbInternal_hks_CodeGenerator_FunctionGenerationState
 {
     uint8_t pad0[0xf58];
-    unsigned char mf58; // +0xf58
+    unsigned char m_flags; // +0xf58
     uint8_t padf59[0x7];
-    int mf60; // +0xf60
+    int m_numParams; // +0xf60
 };
 
-Object* hkbInternal_hks_CodeGenerator_getTopFun(void*);
+hkbInternal_hks_CodeGenerator_FunctionGenerationState* hkbInternal_hks_CodeGenerator_getTopFun(void*);
 
 void hkbInternal_hks_CodeGenerator_onFunctionArglistStart(void* apArg1)
 {
-    hkbInternal_hks_CodeGenerator_getTopFun(apArg1)->mf58 = 0;
-    hkbInternal_hks_CodeGenerator_getTopFun(apArg1)->mf60 = 0;
+    hkbInternal_hks_CodeGenerator_getTopFun(apArg1)->m_flags = 0;
+    hkbInternal_hks_CodeGenerator_getTopFun(apArg1)->m_numParams = 0;
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onFunctionArglistStart
 
@@ -12939,16 +12939,16 @@ struct TypeInfo {
 
 struct TypeList {
     uint8_t pad00[0x180];
-    TypeInfo* begin;
-    TypeList* next;
+    TypeInfo* m_buffer;
+    TypeList* m_nextNode;
 };
 
 struct FunctionGenerationState {
     uint8_t pad00[0x1110];
-    TypeList* typeList;
+    TypeList* m_localVarsTyping_m_firstNode;
     uint8_t pad1118[8];
-    TypeInfo* endMarker;
-    TypeInfo* end;
+    TypeInfo* m_localVarsTyping_m_bufferCurrentPlace;
+    TypeInfo* m_localVarsTyping_m_bufferNextPlace;
 };
 
 enum Opcode {
@@ -12961,7 +12961,7 @@ public:
 
 private:
     uint8_t pad08[0x34];
-    int field3C;
+    int m_settings__m_isHksGlobalMemoTestingMode;
 };
 
 extern "C" FunctionGenerationState* hkbInternal_hks_CodeGenerator_getTopFun(const CodeGenerator_a236c0* obj) throw();
@@ -12973,19 +12973,19 @@ void CodeGenerator_a236c0::onFunctionBodyStart()
 {
     uint32_t index = 0;
     FunctionGenerationState* state = hkbInternal_hks_CodeGenerator_getTopFun(this);
-    if (state->endMarker) {
-        TypeList* list = state->typeList;
-        TypeInfo* current = list->begin;
+    if (state->m_localVarsTyping_m_bufferCurrentPlace) {
+        TypeList* list = state->m_localVarsTyping_m_firstNode;
+        TypeInfo* current = list->m_buffer;
         if (current) {
             do {
                 hkbInternal_hks_CodeGenerator_emitTypeCheck(this, current, index);
                 ++index;
-                TypeInfo* blockBegin = list->begin;
+                TypeInfo* blockBegin = list->m_buffer;
                 TypeInfo* blockEnd = blockBegin + 0x168 / 0x18;
                 if (current == blockEnd) {
-                    list = list->next;
+                    list = list->m_nextNode;
                     if (list)
-                        current = list->begin;
+                        current = list->m_buffer;
                     else {
                         current = 0;
                         list = 0;
@@ -12993,10 +12993,10 @@ void CodeGenerator_a236c0::onFunctionBodyStart()
                 } else {
                     current += 1;
                 }
-            } while (current != state->end && current);
+            } while (current != state->m_localVarsTyping_m_bufferNextPlace && current);
         }
     }
-    if (field3C)
+    if (m_settings__m_isHksGlobalMemoTestingMode)
         hkbInternal_hks_CodeGenerator_appendCodeABC(this, OPCODE_141A236C0_9, 0, 1, 0);
 }
 
@@ -13008,12 +13008,12 @@ void CodeGenerator_a236c0::onFunctionBodyStart()
 namespace ns_hkbInternal_hks_CodeGenerator_onFunctionBodyEnd {
 struct CodeGenerator;
 struct CompilerStateInterface;
-struct Object3;
+struct hkbInternal_hks_CodeGenerator_FunctionGenerationState;
 
 struct CodeGenerator
 {
     uint8_t pad0[0x20];
-    CompilerStateInterface* m20; // +0x20
+    CompilerStateInterface* m_stateInterface; // +0x20
 };
 
 struct CompilerStateInterface
@@ -13024,19 +13024,19 @@ struct CompilerStateInterface
     virtual int getCurrentLine();
 };
 
-struct Object3
+struct hkbInternal_hks_CodeGenerator_FunctionGenerationState
 {
     uint8_t pad0[0xf64];
-    int mf64; // +0xf64
+    int m_lastLineDefined; // +0xf64
 };
 
-Object3* hkbInternal_hks_CodeGenerator_getTopFun(void*);
+hkbInternal_hks_CodeGenerator_FunctionGenerationState* hkbInternal_hks_CodeGenerator_getTopFun(void*);
 
-Object3* hkbInternal_hks_CodeGenerator_onFunctionBodyEnd(CodeGenerator* apArg1)
+hkbInternal_hks_CodeGenerator_FunctionGenerationState* hkbInternal_hks_CodeGenerator_onFunctionBodyEnd(CodeGenerator* apArg1)
 {
-    int result = apArg1->m20->getCurrentLine();
-    Object3* result2 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    result2->mf64 = result;
+    int result = apArg1->m_stateInterface->getCurrentLine();
+    hkbInternal_hks_CodeGenerator_FunctionGenerationState* result2 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    result2->m_lastLineDefined = result;
     return result2;
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onFunctionBodyEnd
@@ -13063,15 +13063,15 @@ namespace ns_hkbInternal_hks_CodeGenerator_onLocalFunctionName {
 
 struct CodeGenerator;
 struct Object2;
-struct Object3;
-struct Object4;
+struct hkbInternal_hks_CodeGenerator_ExpDescription;
+struct hkbInternal_hks_CodeGenerator_FunctionGenerationState;
 struct Object5;
 
 struct CodeGenerator
 {
     void onLocalFunctionName(void* name);
     uint8_t pad0[0x4d8];
-    unsigned char m4d8; // +0x4d8
+    unsigned char m_functionNameStack[0x88]; // +0x4d8
 };
 
 struct Object2
@@ -13080,24 +13080,24 @@ struct Object2
     int m8; // +0x8
 };
 
-struct Object3
+struct hkbInternal_hks_CodeGenerator_ExpDescription
 {
-    int m0; // +0x0
+    int m_kind; // +0x0
     uint8_t pad4[0x4];
     int m8; // +0x8
     uint8_t padc[0x2c];
     __int64 m38; // +0x38
     unsigned char m40; // +0x40
     uint8_t pad41[0x1f];
-    int m60; // +0x60
+    int m_inferredType; // +0x60
     uint8_t pad64[0x4];
-    void* m68; // +0x68
+    void* m_inferredProto; // +0x68
 };
 
-struct Object4
+struct hkbInternal_hks_CodeGenerator_FunctionGenerationState
 {
     uint8_t pad0[0xc44];
-    int mc44; // +0xc44
+    int m_firstFreeReg; // +0xc44
 };
 
 struct Object5
@@ -13108,17 +13108,17 @@ struct Object5
 };
 
 void* hkbInternal_hks_CodeGenerator_getExpStack(void*);
-Object4* hkbInternal_hks_CodeGenerator_getTopFun(void*);
+hkbInternal_hks_CodeGenerator_FunctionGenerationState* hkbInternal_hks_CodeGenerator_getTopFun(void*);
 void* hkbInternal_hks_CodeGenerator_updateBlockVars(void*, int);
 void* hkbInternal_hks_CodeGenerator_createLocalVariable_InternString(void*, void*, int, int, __int64);
 void* hkbInternal_hks_CodeGenerator_growStack(void*, int);
 Object2* hkbInternal_hks_HksDynamicVector_increment_NamePart(void*, void*);
-Object3* hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(void*);
+hkbInternal_hks_CodeGenerator_ExpDescription* hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(void*);
 
 // src: PC_PDB_2019 0x141a23800
 void CodeGenerator::onLocalFunctionName(void* name)
 {
-    Object2* result = (Object2*)(hkbInternal_hks_HksDynamicVector_increment_NamePart(&this->m4d8, name));
+    Object2* result = (Object2*)(hkbInternal_hks_HksDynamicVector_increment_NamePart(this->m_functionNameStack, name));
     if (result != 0)
     {
         result->m0 = name;
@@ -13126,18 +13126,18 @@ void CodeGenerator::onLocalFunctionName(void* name)
     }
     hkbInternal_hks_CodeGenerator_createLocalVariable_InternString(this, name, 0, hkbInternal::TIFUNCTION, 0);
     void* result3 = hkbInternal_hks_CodeGenerator_getExpStack(this);
-    Object3* result4 = hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(result3);
+    hkbInternal_hks_CodeGenerator_ExpDescription* result4 = hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(result3);
     if (result4 != 0)
     {
-        Object4* result5 = hkbInternal_hks_CodeGenerator_getTopFun(this);
-        int value6 = result5->mc44;
-        result4->m0 = 6;
+        hkbInternal_hks_CodeGenerator_FunctionGenerationState* result5 = hkbInternal_hks_CodeGenerator_getTopFun(this);
+        int value6 = result5->m_firstFreeReg;
+        result4->m_kind = 6;
         result4->m38 = -1;
         Object5* sub = (Object5*)&result4->m40;
         sub->m10 = &result4->m40;
         sub->m18 = ((uint8_t*)sub - 1);
-        result4->m60 = 9;
-        result4->m68 = 0;
+        result4->m_inferredType = 9;
+        result4->m_inferredProto = 0;
         result4->m8 = value6;
     }
     hkbInternal_hks_CodeGenerator_growStack(this, 1);
@@ -13285,28 +13285,28 @@ void hkbInternal_hks_CodeGenerator_onLocalDefStart(uint64_t self)
 // @f4 0x141a23a50  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:1241
 namespace ns_hkbInternal_hks_CodeGenerator_onLocalDefEnd {
 struct CodeGenerator;
-struct Object2;
+struct hkbInternal_hks_CodeGenerator_FunctionGenerationState;
 
 struct CodeGenerator
 {
     uint8_t pad0[0x7dec];
-    int m7dec; // +0x7dec
+    int m_assignmentNumExpressions; // +0x7dec
 };
 
-struct Object2
+struct hkbInternal_hks_CodeGenerator_FunctionGenerationState
 {
     uint8_t pad0[0x17b0];
-    int m17b0; // +0x17b0
+    int m_localsLHSCount; // +0x17b0
     uint8_t pad17b4[0xc];
     unsigned char m17c0; // +0x17c0
     uint8_t pad17c1[0x58f];
-    void* m1d50; // +0x1d50
+    void* m_expListStack_m_bufferCurrentPlace; // +0x1d50
     uint8_t pad1d58[0x10];
-    unsigned char m1d68; // +0x1d68
+    unsigned char m_assignmentLHSTypes[0xa8]; // +0x1d68
 };
 
 void* hkbInternal_hks_CodeGenerator_getExpStack(void*);
-Object2* hkbInternal_hks_CodeGenerator_getTopFun(void*);
+hkbInternal_hks_CodeGenerator_FunctionGenerationState* hkbInternal_hks_CodeGenerator_getTopFun(void*);
 void hkbInternal_hks_CodeGenerator_updateBlockVars(void*, int);
 void hkbInternal_hks_CodeGenerator_fixExpressionForAssignment(void*, int, int);
 void hkbInternal_hks_CodeGenerator_FunctionGenerationState_ExpListEntry_dtor(void*);
@@ -13316,18 +13316,18 @@ void hkbInternal_hks_HksDynamicVector_reset(void*);
 
 void hkbInternal_hks_CodeGenerator_onLocalDefEnd(CodeGenerator* apArg1)
 {
-    Object2* result = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    hkbInternal_hks_CodeGenerator_fixExpressionForAssignment(apArg1, result->m17b0, apArg1->m7dec);
-    Object2* result3 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    hkbInternal_hks_CodeGenerator_updateBlockVars(apArg1, result3->m17b0);
+    hkbInternal_hks_CodeGenerator_FunctionGenerationState* result = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    hkbInternal_hks_CodeGenerator_fixExpressionForAssignment(apArg1, result->m_localsLHSCount, apArg1->m_assignmentNumExpressions);
+    hkbInternal_hks_CodeGenerator_FunctionGenerationState* result3 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    hkbInternal_hks_CodeGenerator_updateBlockVars(apArg1, result3->m_localsLHSCount);
     void* result5 = hkbInternal_hks_CodeGenerator_getExpStack(apArg1);
     hkbInternal_hks_HksDynamicVector_decrement_ExpDescription(result5);
-    Object2* result7 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    hkbInternal_hks_HksDynamicVector_reset(&result7->m1d68);
-    if (apArg1->m7dec != 0)
+    hkbInternal_hks_CodeGenerator_FunctionGenerationState* result7 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    hkbInternal_hks_HksDynamicVector_reset(result7->m_assignmentLHSTypes);
+    if (apArg1->m_assignmentNumExpressions != 0)
     {
-        Object2* result9 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-        void* value10 = result9->m1d50;
+        hkbInternal_hks_CodeGenerator_FunctionGenerationState* result9 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+        void* value10 = result9->m_expListStack_m_bufferCurrentPlace;
         hkbInternal_hks_HksDynamicVector_decrement_ExpListEntry(&result9->m17c0);
         hkbInternal_hks_CodeGenerator_FunctionGenerationState_ExpListEntry_dtor(value10);
         return;
@@ -13435,11 +13435,11 @@ protected:
         class TypeInfo
         {
         public:
-            TypeInfo(HksObjectType type) throw() : m_type(type), m_proto(0), m_flag(0) {}
+            TypeInfo(HksObjectType type) throw() : m_type(type), m_proto(0), m_isStaticType(0) {}
             HksObjectType m_type;
             int pad04;
             const StructProto* m_proto;
-            int m_flag;
+            int m_isStaticType;
             int pad14;
         };
 
@@ -13467,20 +13467,20 @@ void CodeGenerator::onLocalDefined(InternString* name)
 // @f4 0x141a23d30  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:1230
 namespace ns_hkbInternal_hks_CodeGenerator_onLocalDefAssignmentEnd {
 namespace hkbInternal { namespace hks {
-class CodeGenerator { public: unsigned int unmodeledState[8057]; unsigned int numExpressions; virtual void onLocalDefAssignmentEnd(unsigned int numExpressions); };
+class CodeGenerator { public: unsigned int unmodeledState[8057]; unsigned int m_assignmentNumExpressions; virtual void onLocalDefAssignmentEnd(unsigned int numExpressions); };
 // src: PC_PDB_2019 0x141a23d30
-void CodeGenerator::onLocalDefAssignmentEnd(unsigned int count) { numExpressions = count; }
+void CodeGenerator::onLocalDefAssignmentEnd(unsigned int count) { m_assignmentNumExpressions = count; }
 } }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onLocalDefAssignmentEnd
 
 // @f4 0x141a23d40  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:1235
 namespace ns_hkbInternal_hks_CodeGenerator_onLocalDefNoAssignment {
-struct Object;
+struct hkbInternal_hks_CodeGenerator_ExpDescription;
 struct CodeGenerator;
 
-struct Object
+struct hkbInternal_hks_CodeGenerator_ExpDescription
 {
-    int m0; // +0x0
+    int m_kind; // +0x0
 };
 
 struct CodeGenerator
@@ -13489,11 +13489,11 @@ struct CodeGenerator
     int m_assignmentNumExpressions; // +0x7dec
 };
 
-Object* hkbInternal_hks_CodeGenerator_getTopExp(void*);
+hkbInternal_hks_CodeGenerator_ExpDescription* hkbInternal_hks_CodeGenerator_getTopExp(void*);
 
 void hkbInternal_hks_CodeGenerator_onLocalDefNoAssignment(CodeGenerator* apArg1)
 {
-    hkbInternal_hks_CodeGenerator_getTopExp(apArg1)->m0 = 0;
+    hkbInternal_hks_CodeGenerator_getTopExp(apArg1)->m_kind = 0;
     apArg1->m_assignmentNumExpressions = 0;
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onLocalDefNoAssignment

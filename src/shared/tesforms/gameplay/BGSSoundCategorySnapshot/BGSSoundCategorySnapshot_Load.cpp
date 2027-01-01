@@ -108,8 +108,8 @@ class BGSSoundCategorySnapshot : public TESForm {
 
 public:
   struct CategoryMapTESFileHelper {
-    unsigned formID;
-    float multiplier;
+    unsigned uiCategoryFormID;
+    float fMultiplier;
   };
   virtual bool Load(TESFile *);
 };
@@ -145,8 +145,8 @@ bool BGSSoundCategorySnapshot::Load(TESFile *apFile) {
       CategoryMapTESFileHelper helper = {0, 1.0f};
       TESFile_GetChunkDataStructStream_BGSSoundCategorySnapshot(apFile, helper);
       CategoryMultM.table.SetAt(reinterpret_cast<BGSSoundCategory *>(
-                                    static_cast<size_t>(helper.formID)),
-                                helper.multiplier);
+                                    static_cast<size_t>(helper.uiCategoryFormID)),
+                                helper.fMultiplier);
       break;
     }
     case 'MANP': {

@@ -65,12 +65,12 @@ public:
     // Reads raw bytes and advances the position.
     void ReadBytes(void* buffer, uint32_t size)
     {
-        NiBinaryStream* in = input;
+        NiBinaryStream* in = m_pkIstr;
         in->m_uiAbsoluteCurrentPos += in->Read(buffer, size);
     }
 
     uint8_t                unk000[0x398];
-    NiBinaryStream* input; // 0x398
+    NiBinaryStream* m_pkIstr; // 0x398
 };
 
 struct NiVectorExtraData
@@ -127,36 +127,36 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
 struct PairStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    PairBinaryStream* m_pkIstr;   // 398
+    PairBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    PairBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->DoWrite(&value, sizeof(T));
+    PairBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVNiVectorExtraData@@); the fields this function streams
 struct NiVectorExtraDataStreamView {
     void* vtable;
     void* unk08;
-    void* unk10;
+    void* m_kName;
     uint32_t value18;  // 18
     uint32_t value1C;  // 1C
     uint32_t value20;  // 20
@@ -206,7 +206,7 @@ extern "C" NiVectorExtraData* NiVectorExtraData_ctor_float(NiVectorExtraData* se
 // @f4 0x141bd81a0  gamebryo/corelibs/nimain/NiVectorExtraData.cpp:33
 namespace ns_NiVectorExtraData_ctor_NiPoint3 {
 struct NiVectorExtraData;
-struct Arg1;
+struct NiPoint3;
 
 struct NiVectorExtraData
 {
@@ -218,23 +218,23 @@ struct NiVectorExtraData
 	unsigned int u24;
 };
 
-struct Arg1
+struct NiPoint3
 {
-	float f0;
-	float f4;
-	float f8;
+	float x;
+	float y;
+	float z;
 };
 
 extern void* NiVectorExtraData_vftable[];
 void NiExtraData_ctor();
 
-NiVectorExtraData* NiVectorExtraData_ctor_NiPoint3(NiVectorExtraData* apThis, Arg1* kVector)
+NiVectorExtraData* NiVectorExtraData_ctor_NiPoint3(NiVectorExtraData* apThis, NiPoint3* kVector)
 {
 	NiExtraData_ctor();
 	apThis->pVtable = NiVectorExtraData_vftable;
-	float v0 = kVector->f0;
-	float v1 = kVector->f4;
-	float v2 = kVector->f8;
+	float v0 = kVector->x;
+	float v1 = kVector->y;
+	float v2 = kVector->z;
 	apThis->u24 = 0;
 	apThis->f18 = v0;
 	apThis->f1c = v1;

@@ -12,7 +12,7 @@ class ActorValueInfo
 {
 public:
     char pad[0x170];
-    int eType; // +0x170
+    int eAVType; // +0x170
 };
 
 class ActorValueOwner
@@ -36,7 +36,7 @@ class EffectSetting
 {
 public:
     char pad[0x80];
-    ActorValueInfo* pActorValue; // +0x80
+    ActorValueInfo* data_pAssociatedSkill; // +0x80
 };
 
 class MagicFormulas
@@ -69,18 +69,18 @@ class AccumulatingValueModifierEffect : public ValueModifierEffect
 public:
     AccumulatingValueModifierEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
     virtual ~AccumulatingValueModifierEffect();
-    float fAccumulated;   // +0xa8
-    float fMaxMagnitude;  // +0xac
-    float fTimer;         // +0xb0
+    float fAccumulatedMagnitude;   // +0xa8
+    float fMaximumMagnitude;  // +0xac
+    float fHoldTimer;         // +0xb0
 };
 
 AccumulatingValueModifierEffect::AccumulatingValueModifierEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
-    : ValueModifierEffect(apCaster, apSpell, apEffect), fAccumulated(0.0f), fTimer(0.0f)
+    : ValueModifierEffect(apCaster, apSpell, apEffect), fAccumulatedMagnitude(0.0f), fHoldTimer(0.0f)
 {
-    fMaxMagnitude = apEffect->GetMagnitude();
-    ActorValueInfo* pskillInfo = QEffectSetting()->pActorValue;
-    float fCurrent = (apCaster && pskillInfo && pskillInfo->eType == 2) ? apCaster->kActorValueOwner.GetActorValue(*pskillInfo) : 0.0f;
-    fMagnitude = MagicFormulas::CalcAccumulatingModifierEffectRate(*pActorValue, fMaxMagnitude, fCurrent);
+    fMaximumMagnitude = apEffect->GetMagnitude();
+    ActorValueInfo* pskillInfo = QEffectSetting()->data_pAssociatedSkill;
+    float fCurrent = (apCaster && pskillInfo && pskillInfo->eAVType == 2) ? apCaster->kActorValueOwner.GetActorValue(*pskillInfo) : 0.0f;
+    fMagnitude = MagicFormulas::CalcAccumulatingModifierEffectRate(*pActorValue, fMaximumMagnitude, fCurrent);
 }
 }   // namespace ns_AccumulatingValueModifierEffect_ctor
 
@@ -188,22 +188,22 @@ template <class T, class RefCountPolicy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer(T* apObject) : pObject(apObject)
+    BSTSmartPointer(T* apObject) : pPtr(apObject)
     {
-        if (pObject)
+        if (pPtr)
         {
-            pObject->IncRef();
+            pPtr->IncRef();
         }
     }
     ~BSTSmartPointer()
     {
-        if (pObject && pObject->DecRef() == 0)
+        if (pPtr && pPtr->DecRef() == 0)
         {
-            pObject->DeleteThis(1);
+            pPtr->DeleteThis(1);
         }
     }
 
-    T* pObject;
+    T* pPtr;
 };
 
 class TESFileArray;
@@ -392,25 +392,25 @@ ActorValue& BSTSingletonImplicit_ActorValue_QInstance();
 // Finds whether another effect still holds the same actor value.
 struct FinishActiveEffectVisitor
 {
-    FinishActiveEffectVisitor(ActiveEffect* apEffect) : spEffect(apEffect), bFoundOther(false) {}
+    FinishActiveEffectVisitor(ActiveEffect* apEffect) : spEndingEffect(apEffect), bFound(false) {}
 
-    BSTSmartPointer<ActiveEffect> spEffect;   // 00
-    bool bFoundOther;                         // 08
+    BSTSmartPointer<ActiveEffect> spEndingEffect;   // 00
+    bool bFound;                         // 08
 };
 
 BSContainer::ForEachResult BSTArray_ForEach_FinishActiveEffectVisitor(ActiveEffectArray* apArray, FinishActiveEffectVisitor& arVisitor);
 
 // Finds the largest maximum ward magnitude among the target's other accumulating ward effects.
-struct MaxWardMagnitudeVisitor
+struct FindMaxMagnitudeVisitor
 {
-    MaxWardMagnitudeVisitor(ActiveEffect* apEffect, float afStart) : spEffect(apEffect), fMaxMagnitude(afStart) {}
+    FindMaxMagnitudeVisitor(ActiveEffect* apEffect, float afStart) : spIgnoreEffect(apEffect), fMaxMagnitude(afStart) {}
 
     BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect>& arEffect)
     {
-        ActiveEffect* pOther = arEffect.pObject;
-        if (pOther && pOther != spEffect.pObject && pOther->QEffectSetting()->GetArchetype() == 0x20)
+        ActiveEffect* pOther = arEffect.pPtr;
+        if (pOther && pOther != spIgnoreEffect.pPtr && pOther->QEffectSetting()->GetArchetype() == 0x20)
         {
-            AccumulatingValueModifierEffect* pAccumulating = static_cast<AccumulatingValueModifierEffect*>(arEffect.pObject);
+            AccumulatingValueModifierEffect* pAccumulating = static_cast<AccumulatingValueModifierEffect*>(arEffect.pPtr);
             if (pAccumulating->actorValue == BSTSingletonImplicit_ActorValue_QInstance().pWardPower &&
                 pAccumulating->fMaximumMagnitude > fMaxMagnitude)
             {
@@ -420,7 +420,7 @@ struct MaxWardMagnitudeVisitor
         return BSContainer::kContinue;
     }
 
-    BSTSmartPointer<ActiveEffect> spEffect;   // 00
+    BSTSmartPointer<ActiveEffect> spIgnoreEffect;   // 00
     float fMaxMagnitude;                      // 08
 };
 
@@ -441,7 +441,7 @@ void AccumulatingValueModifierEffect::Finish()
                 ++pList->cIterating;
                 BSTArray_ForEach_FinishActiveEffectVisitor(&pList->Effects, visitor);
                 --pList->cIterating;
-                bFoundOther = visitor.bFoundOther;
+                bFoundOther = visitor.bFound;
             }
             if (!bFoundOther)
             {
@@ -454,7 +454,7 @@ void AccumulatingValueModifierEffect::Finish()
 
             if (actorValue == BSTSingletonImplicit_ActorValue_QInstance().pWardPower)
             {
-                MaxWardMagnitudeVisitor visitor2(this, -1.0f);
+                FindMaxMagnitudeVisitor visitor2(this, -1.0f);
                 ActiveEffectList* pWardList = pTarget->GetActiveEffectList();
                 if (pWardList)
                 {

@@ -145,10 +145,10 @@ class TESFile
 {
 public:
     uint64_t unk000[86];
-    uint16_t version;            // +0x2b0
+    uint16_t m_currentform_sFormVersion;            // +0x2b0
     uint16_t m_currentform_sVCVersion;
     uint32_t m_currentchunkID;
-    uint32_t chunkSize;          // +0x2b8
+    uint32_t m_actualChunkSize;          // +0x2b8
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -175,7 +175,7 @@ public:
     public:
         AutoScrapBuffer(uint64_t size, uint64_t align);
         ~AutoScrapBuffer();
-        char* data;
+        char* pPtr;
     };
 };
 
@@ -183,7 +183,7 @@ class BSFixedString
 {
 public:
     BSFixedString& operator=(const char* text);
-    void* data;
+    void* pData;
 };
 
 class TESBoundObject
@@ -298,11 +298,11 @@ public:
     virtual bool Load(TESFile* apFile);
 
     uint64_t unkd8;
-    uint64_t pickupSound;        // +0xe0
-    uint64_t putdownSound;       // +0xe8
-    BSFixedString text;          // +0xf0
+    uint64_t pPickupSound;        // +0xe0
+    uint64_t pPutdownSound;       // +0xe8
+    BSFixedString ProgramFile;          // +0xf0
     uint64_t data;               // +0xf8
-    int8_t   type;               // +0x100
+    int8_t   cType;               // +0x100
 };
 
 class TESForm
@@ -342,9 +342,9 @@ bool BGSNote::Load(TESFile* apFile)
         case 0x44494445:
             {
                 AutoMemContext editorContext(MEM_CONTEXT_FORMS, false, 0, 0);
-                MemoryManager::AutoScrapBuffer buffer(apFile->chunkSize, 8);
-                char* text = buffer.data;
-                TESFile_GetChunkData_uint(apFile, text, apFile->chunkSize);
+                MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize, 8);
+                char* text = buffer.pPtr;
+                TESFile_GetChunkData_uint(apFile, text, apFile->m_actualChunkSize);
                 SetFormEditorID(text);
             }
             break;
@@ -355,18 +355,18 @@ bool BGSNote::Load(TESFile* apFile)
             {
                 uint32_t uipickupTemp = 0;
                 TESFile_GetChunkData_uint(apFile, &uipickupTemp, 4);
-                pickupSound = uipickupTemp;
+                pPickupSound = uipickupTemp;
             }
             break;
         case 0x4d414e5a:
             {
                 uint32_t uiputdownTemp = 0;
                 TESFile_GetChunkData_uint(apFile, &uiputdownTemp, 4);
-                putdownSound = uiputdownTemp;
+                pPutdownSound = uiputdownTemp;
             }
             break;
         case 0x41544144:
-            if (apFile->version >= 0x41) {
+            if (apFile->m_currentform_sFormVersion >= 0x41) {
                 TESForm_LoadData(this, apFile, 0, 0);
                 break;
             }
@@ -383,12 +383,12 @@ bool BGSNote::Load(TESFile* apFile)
             TESFullName_LoadFullNameChunk(this, apFile);
             break;
         case 0x4d414e53:
-            switch (type) {
+            switch (cType) {
             case 0:
                 {
                     uint32_t itempint = 0;
                     TESFile_GetChunkData_uint(apFile, &itempint, 4);
-                    if (type == 0)
+                    if (cType == 0)
                         data = itempint;
                 }
                 break;
@@ -404,10 +404,10 @@ bool BGSNote::Load(TESFile* apFile)
             }
             break;
         case 0x4d414e50:
-            if (type == 2) {
+            if (cType == 2) {
                 char cfile[0x104];
                 TESFile_GetChunkData_uint(apFile, cfile, 0x104);
-                text = cfile;
+                ProgramFile = cfile;
             }
             break;
         case 0x4e4f4349:

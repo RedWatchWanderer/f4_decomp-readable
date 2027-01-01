@@ -746,10 +746,10 @@ namespace CombatMathUtilities {
 class Capsule;
 class Sphere {
 public:
-  unsigned short type;
-  unsigned char category, flags;
-  NiPoint3 center;
-  float radius;
+  unsigned short usID;
+  unsigned char ucType, Flags;
+  NiPoint3 Segment_Start;
+  float Segment_Vector_x;
 };
 
 extern NiPoint3 CalculateSupport(const Capsule& arCapsule, const NiPoint3& arDirection);
@@ -757,7 +757,7 @@ extern NiPoint3 CalculateSupport(const Capsule& arCapsule, const NiPoint3& arDir
 inline NiPoint3 CalculateSupport(const Sphere& arSphere, const NiPoint3& arDirection) {
   NiPoint3 unit(arDirection);
   unit.Unitize();
-  return arSphere.center + unit * arSphere.radius;
+  return arSphere.Segment_Start + unit * arSphere.Segment_Vector_x;
 }
 
 template<class A, class B>
@@ -951,10 +951,10 @@ namespace CombatMathUtilities {
 class Cone;
 class Sphere {
 public:
-  unsigned short type;
-  unsigned char category, flags;
-  NiPoint3 center;
-  float radius;
+  unsigned short usID;
+  unsigned char ucType, Flags;
+  NiPoint3 Segment_Start;
+  float Segment_Vector_x;
 };
 
 extern NiPoint3 CalculateSupport(const Cone& arCone, const NiPoint3& arDirection);
@@ -962,7 +962,7 @@ extern NiPoint3 CalculateSupport(const Cone& arCone, const NiPoint3& arDirection
 inline NiPoint3 CalculateSupport(const Sphere& arSphere, const NiPoint3& arDirection) {
   NiPoint3 unit(arDirection);
   unit.Unitize();
-  return arSphere.center + unit * arSphere.radius;
+  return arSphere.Segment_Start + unit * arSphere.Segment_Vector_x;
 }
 
 template<class A, class B>
@@ -1167,7 +1167,7 @@ public:
 
 class Point : public ShapeT<Point> {
 public:
-    NiPoint3 Position;
+    NiPoint3 m_Point;
 };
 
 class Sphere : public ShapeT<Sphere> {
@@ -1228,7 +1228,7 @@ NiPoint3 CalculateSupport(const Cone& arCone, const NiPoint3& arDirection);
 NiPoint3 CalculateSupport(const HalfSpace& arHalfSpace, const NiPoint3& arDirection);
 
 __forceinline NiPoint3 CalculateSupport(const SweptShape<Point>& arSweptShape, const NiPoint3& arDirection) {
-    NiPoint3 pt = arSweptShape.mShape.Position;
+    NiPoint3 pt = arSweptShape.mShape.m_Point;
     if (arSweptShape.Translation.Dot(arDirection) > 0.0f) {
         pt += arSweptShape.Translation;
     }
@@ -1268,7 +1268,7 @@ NiPoint3 CalculateSupport<
     const Point& arShape1,
     const SweptShape<SweptShape<Sphere> >& arShape2,
     const NiPoint3& arDirection) {
-    NiPoint3 support1 = arShape1.Position;
+    NiPoint3 support1 = arShape1.m_Point;
     NiPoint3 support2 = CalculateSupport(arShape2, -arDirection);
     return support1 - support2;
 }
@@ -1324,17 +1324,17 @@ public:
 namespace CombatMathUtilities {
 class Sphere {
 public:
-  unsigned short type;
-  unsigned char category, flags;
-  NiPoint3 center;
-  float radius;
+  unsigned short usID;
+  unsigned char ucType, Flags;
+  NiPoint3 Center;
+  float fRadius;
 };
 
 
 inline NiPoint3 CalculateSupport(const Sphere& arSphere, const NiPoint3& arDirection) {
   NiPoint3 unit(arDirection);
   unit.Unitize();
-  return arSphere.center + unit * arSphere.radius;
+  return arSphere.Center + unit * arSphere.fRadius;
 }
 
 template<class A, class B>
@@ -1427,7 +1427,7 @@ public:
   unsigned int shapeType;
   struct LineSegment {
     NiPoint3 start, direction;
-    float lengthSquared;
+    float mShape_Segment_Vector_y;
     const NiPoint3 &Start() const { return start; }
     NiPoint3 End() const { return start + direction; }
   } segment;
@@ -1586,23 +1586,23 @@ namespace CombatMathUtilities {
 class AABB {
 public:
   unsigned shapeType;
-  NiPoint3 minimum, maximum;
+  NiPoint3 Min, Max;
   NiPoint3 Support(const NiPoint3 &dir) const {
-    return NiPoint3(dir.x > 0 ? maximum.x : minimum.x,
-                    dir.y > 0 ? maximum.y : minimum.y,
-                    dir.z > 0 ? maximum.z : minimum.z);
+    return NiPoint3(dir.x > 0 ? Max.x : Min.x,
+                    dir.y > 0 ? Max.y : Min.y,
+                    dir.z > 0 ? Max.z : Min.z);
   }
 };
 class Capsule {
 public:
   unsigned int shapeType;
   struct LineSegment {
-    NiPoint3 start, direction;
-    float lengthSquared;
+    NiPoint3 start, Vector;
+    float fSquaredLength;
     const NiPoint3 &Start() const { return start; }
-    NiPoint3 End() const { return start + direction; }
-  } segment;
-  float radius;
+    NiPoint3 End() const { return start + Vector; }
+  } Segment;
+  float fRadius;
 };
 } // namespace CombatMathUtilities
 
@@ -1664,9 +1664,9 @@ namespace CombatMathUtilities {
 static __forceinline NiPoint3 Support(const Capsule &c, const NiPoint3 &d) {
   NiPoint3 unit(d);
   unit.Unitize();
-  return (unit.dot(c.segment.direction) > 0.0f ? c.segment.End()
-                                               : c.segment.Start()) +
-         unit * c.radius;
+  return (unit.dot(c.Segment.Vector) > 0.0f ? c.Segment.End()
+                                               : c.Segment.Start()) +
+         unit * c.fRadius;
 }
 
 template <class A, class B>
@@ -1789,12 +1789,12 @@ class Capsule {
 public:
   unsigned int shapeType;
   struct LineSegment {
-    NiPoint3 start, direction;
-    float lengthSquared;
+    NiPoint3 start, Vector;
+    float fSquaredLength;
     const NiPoint3 &Start() const { return start; }
-    NiPoint3 End() const { return direction + start; }
-  } segment;
-  float radius;
+    NiPoint3 End() const { return Vector + start; }
+  } Segment;
+  float fRadius;
 };
 } // namespace CombatMathUtilities
 
@@ -1856,9 +1856,9 @@ namespace CombatMathUtilities {
 static __forceinline NiPoint3 Support(const Capsule &c, const NiPoint3 &d) {
   NiPoint3 unit(d);
   unit.Unitize();
-  return (unit.dot(c.segment.direction) > 0.0f ? c.segment.End()
-                                               : c.segment.Start()) +
-         unit * c.radius;
+  return (unit.dot(c.Segment.Vector) > 0.0f ? c.Segment.End()
+                                               : c.Segment.Start()) +
+         unit * c.fRadius;
 }
 
 NiPoint3 CalculateSupport(const Capsule &, const NiPoint3 &) throw();
@@ -1978,12 +1978,12 @@ class Capsule {
 public:
   unsigned int shapeType;
   struct LineSegment {
-    NiPoint3 start, direction;
-    float lengthSquared;
+    NiPoint3 start, Vector;
+    float fSquaredLength;
     const NiPoint3 &Start() const { return start; }
-    NiPoint3 End() const { return start + direction; }
-  } segment;
-  float radius;
+    NiPoint3 End() const { return start + Vector; }
+  } Segment;
+  float fRadius;
 };
 } // namespace CombatMathUtilities
 
@@ -2045,8 +2045,8 @@ namespace CombatMathUtilities {
 static __forceinline NiPoint3 Support(const Capsule &c, const NiPoint3 &d) {
   NiPoint3 unit = CopyPoint(d);
   UnitizeC(unit);
-  const NiPoint3 &kAxis = c.segment.direction;
-  return (Dot(unit, kAxis) > 0.0f ? c.segment.start + c.segment.direction : NiPoint3(c.segment.start.x, c.segment.start.y, c.segment.start.z)) + unit * c.radius;
+  const NiPoint3 &kAxis = c.Segment.Vector;
+  return (Dot(unit, kAxis) > 0.0f ? c.Segment.start + c.Segment.Vector : NiPoint3(c.Segment.start.x, c.Segment.start.y, c.Segment.start.z)) + unit * c.fRadius;
 }
 
 extern NiPoint3 CalculateSupport(const Capsule &, const SweptShape<Point> &, const NiPoint3 &) throw();
@@ -2143,24 +2143,24 @@ namespace CombatMathUtilities {
 class AABB {
 public:
   unsigned type;
-  NiPoint3 minimum, maximum;
+  NiPoint3 Segment_Start, Segment_Vector;
 };
 inline NiPoint3 CalculateSupport(const AABB &box, const NiPoint3 &d) {
-  return NiPoint3(d.x > 0 ? box.maximum.x : box.minimum.x,
-                  d.y > 0 ? box.maximum.y : box.minimum.y,
-                  d.z > 0 ? box.maximum.z : box.minimum.z);
+  return NiPoint3(d.x > 0 ? box.Segment_Vector.x : box.Segment_Start.x,
+                  d.y > 0 ? box.Segment_Vector.y : box.Segment_Start.y,
+                  d.z > 0 ? box.Segment_Vector.z : box.Segment_Start.z);
 }
 
 class Capsule {
 public:
   unsigned int shapeType;
   struct LineSegment {
-    NiPoint3 start, direction;
-    float lengthSquared;
+    NiPoint3 start, Vector;
+    float fSquaredLength;
     const NiPoint3 &Start() const { return start; }
-    NiPoint3 End() const { return start + direction; }
-  } segment;
-  float radius;
+    NiPoint3 End() const { return start + Vector; }
+  } Segment;
+  float fRadius;
 };
 } // namespace CombatMathUtilities
 
@@ -2222,10 +2222,10 @@ namespace CombatMathUtilities {
 static __forceinline NiPoint3 Support(const Capsule &c, const NiPoint3 &d) {
   NiPoint3 unit(d);
   unit.Unitize();
-  float projection = unit.dot(c.segment.direction);
-  return (projection > 0.0f ? c.segment.End()
-                                               : c.segment.Start()) +
-         unit * c.radius;
+  float projection = unit.dot(c.Segment.Vector);
+  return (projection > 0.0f ? c.Segment.End()
+                                               : c.Segment.Start()) +
+         unit * c.fRadius;
 }
 
 NiPoint3 CalculateSupport(const Capsule &, const NiPoint3 &) throw();
@@ -2352,12 +2352,12 @@ class Capsule {
 public:
   unsigned int shapeType;
   struct LineSegment {
-    NiPoint3 start, direction;
-    float lengthSquared;
+    NiPoint3 start, Vector;
+    float fSquaredLength;
     const NiPoint3 &Start() const { return start; }
-    NiPoint3 End() const { return start + direction; }
-  } segment;
-  float radius;
+    NiPoint3 End() const { return start + Vector; }
+  } Segment;
+  float fRadius;
 };
 } // namespace CombatMathUtilities
 
@@ -2419,9 +2419,9 @@ namespace CombatMathUtilities {
 static __forceinline NiPoint3 Support(const Capsule &c, const NiPoint3 &d) {
   NiPoint3 unit(d);
   unit.Unitize();
-  return (unit.dot(c.segment.direction) > 0.0f ? c.segment.End()
-                                               : c.segment.Start()) +
-         unit * c.radius;
+  return (unit.dot(c.Segment.Vector) > 0.0f ? c.Segment.End()
+                                               : c.Segment.Start()) +
+         unit * c.fRadius;
 }
 
 NiPoint3 CalculateSupport(const Capsule &, const NiPoint3 &) throw();
@@ -2549,12 +2549,12 @@ class Capsule {
 public:
   unsigned int shapeType;
   struct LineSegment {
-    NiPoint3 start, direction;
-    float lengthSquared;
+    NiPoint3 start, Vector;
+    float fSquaredLength;
     const NiPoint3 &Start() const { return start; }
-    NiPoint3 End() const { return start + direction; }
-  } segment;
-  float radius;
+    NiPoint3 End() const { return start + Vector; }
+  } Segment;
+  float fRadius;
 };
 } // namespace CombatMathUtilities
 
@@ -2616,9 +2616,9 @@ namespace CombatMathUtilities {
 static __forceinline NiPoint3 Support(const Capsule &c, const NiPoint3 &d) {
   NiPoint3 unit(d);
   unit.Unitize();
-  return (unit.dot(c.segment.direction) > 0.0f ? c.segment.End()
-                                               : c.segment.Start()) +
-         unit * c.radius;
+  return (unit.dot(c.Segment.Vector) > 0.0f ? c.Segment.End()
+                                               : c.Segment.Start()) +
+         unit * c.fRadius;
 }
 
 NiPoint3 CalculateSupport(const Capsule &, const NiPoint3 &) throw();
@@ -2774,12 +2774,12 @@ class Capsule {
 public:
   unsigned int shapeType;
   struct LineSegment {
-    NiPoint3 start, direction;
-    float lengthSquared;
+    NiPoint3 start, Vector;
+    float fSquaredLength;
     const NiPoint3 &Start() const { return start; }
-    NiPoint3 End() const { return start + direction; }
-  } segment;
-  float radius;
+    NiPoint3 End() const { return start + Vector; }
+  } Segment;
+  float fRadius;
 };
 } // namespace CombatMathUtilities
 
@@ -2841,9 +2841,9 @@ namespace CombatMathUtilities {
 static __forceinline NiPoint3 Support(const Capsule &c, const NiPoint3 &d) {
   NiPoint3 unit(d);
   unit.Unitize();
-  return (unit.dot(c.segment.direction) > 0.0f ? c.segment.End()
-                                               : c.segment.Start()) +
-         unit * c.radius;
+  return (unit.dot(c.Segment.Vector) > 0.0f ? c.Segment.End()
+                                               : c.Segment.Start()) +
+         unit * c.fRadius;
 }
 
 NiPoint3 CalculateSupport(const Capsule &, const NiPoint3 &) throw();
@@ -2971,12 +2971,12 @@ class Capsule {
 public:
   unsigned int shapeType;
   struct LineSegment {
-    NiPoint3 start, direction;
-    float lengthSquared;
+    NiPoint3 start, Vector;
+    float fSquaredLength;
     const NiPoint3 &Start() const { return start; }
-    NiPoint3 End() const { return start + direction; }
-  } segment;
-  float radius;
+    NiPoint3 End() const { return start + Vector; }
+  } Segment;
+  float fRadius;
 };
 } // namespace CombatMathUtilities
 
@@ -3038,9 +3038,9 @@ namespace CombatMathUtilities {
 static __forceinline NiPoint3 Support(const Capsule &c, const NiPoint3 &d) {
   NiPoint3 unit(d);
   unit.Unitize();
-  return (unit.dot(c.segment.direction) > 0.0f ? c.segment.End()
-                                               : c.segment.Start()) +
-         unit * c.radius;
+  return (unit.dot(c.Segment.Vector) > 0.0f ? c.Segment.End()
+                                               : c.Segment.Start()) +
+         unit * c.fRadius;
 }
 
 NiPoint3 CalculateSupport(const Capsule &, const NiPoint3 &) throw();
@@ -3196,12 +3196,12 @@ class Capsule {
 public:
   unsigned int shapeType;
   struct LineSegment {
-    NiPoint3 start, direction;
-    float lengthSquared;
+    NiPoint3 start, Vector;
+    float fSquaredLength;
     const NiPoint3 &Start() const { return start; }
-    NiPoint3 End() const { return direction + start; }
-  } segment;
-  float radius;
+    NiPoint3 End() const { return Vector + start; }
+  } Segment;
+  float fRadius;
 };
 } // namespace CombatMathUtilities
 
@@ -3263,9 +3263,9 @@ namespace CombatMathUtilities {
 static __forceinline NiPoint3 Support(const Capsule &c, const NiPoint3 &d) {
   NiPoint3 unit(d);
   unit.Unitize();
-  return (unit.dot(c.segment.direction) > 0.0f ? c.segment.End()
-                                               : c.segment.Start()) +
-         unit * c.radius;
+  return (unit.dot(c.Segment.Vector) > 0.0f ? c.Segment.End()
+                                               : c.Segment.Start()) +
+         unit * c.fRadius;
 }
 
 NiPoint3 CalculateSupport(const Capsule &, const NiPoint3 &) throw();
@@ -3333,31 +3333,31 @@ struct ShapeData {
   ShapeData() : type(0), category(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), flags(0) {}
 };
 struct LineSegment {
-  NiPoint3 start, direction;
-  float lengthSquared;
+  NiPoint3 Start, Vector;
+  float fSquaredLength;
   LineSegment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : Start(from), Vector(to - from), fSquaredLength(Vector.LengthSquared()) {}
 };
 class Sphere {
 public:
   ShapeData shape;
-  NiPoint3 center;
-  float radius;
+  NiPoint3 Center;
+  float fRadius;
 };
 class Capsule {
 public:
   ShapeData shape;
-  LineSegment axis;
-  float radius;
+  LineSegment Segment;
+  float fRadius;
   Capsule(const Sphere& sphere, const NiPoint3& displacement)
-      : axis(sphere.center, sphere.center + displacement), radius(sphere.radius) {}
+      : Segment(sphere.Center, sphere.Center + displacement), fRadius(sphere.fRadius) {}
 
 };
 template<class T> class SweptShape {
 public:
   ShapeData shape;
-  T baseShape;
-  NiPoint3 sweep;
+  T mShape;
+  NiPoint3 Translation;
 };
 template<class A, class B> class CalculateDistanceDispatcher2 {
 public:
@@ -3370,10 +3370,10 @@ template<>
 float CalculateDistanceDispatcher2<SweptShape<Capsule>, Sphere>::CalculateDistance(
     const SweptShape<Capsule>& arShape1, const Sphere& arShape2)
 {
-    Capsule capsule(arShape2, -arShape1.sweep);
-    float radius = capsule.radius;
-    float distanceSquared = CalculateDistanceSquared(arShape1.baseShape.axis, capsule.axis);
-    radius += arShape1.baseShape.radius;
+    Capsule capsule(arShape2, -arShape1.Translation);
+    float radius = capsule.fRadius;
+    float distanceSquared = CalculateDistanceSquared(arShape1.mShape.Segment, capsule.Segment);
+    radius += arShape1.mShape.fRadius;
     if (!(distanceSquared > radius * radius))
         return 0.0f;
     return sqrtf(distanceSquared) - radius;
@@ -3412,16 +3412,16 @@ struct ShapeData {
   ShapeData() : type(0), category(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), flags(0) {}
 };
 struct LineSegment {
-  NiPoint3 start, direction;
-  float lengthSquared;
+  NiPoint3 Start, Vector;
+  float fSquaredLength;
   LineSegment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : Start(from), Vector(to - from), fSquaredLength(Vector.LengthSquared()) {}
 };
 class Sphere {
 public:
   ShapeData shape;
-  NiPoint3 center;
-  float radius;
+  NiPoint3 Center;
+  float fRadius;
 };
 class Capsule {
 public:
@@ -3429,19 +3429,19 @@ public:
   LineSegment axis;
   float radius;
   Capsule(const Sphere& sphere, const NiPoint3& displacement)
-      : axis(sphere.center, sphere.center + displacement), radius(sphere.radius) {}
+      : axis(sphere.Center, sphere.Center + displacement), radius(sphere.fRadius) {}
 
 };
 template<class T> class SweptShape {
 public:
   ShapeData shape;
-  T baseShape;
-  NiPoint3 sweep;
+  T mShape;
+  NiPoint3 Translation;
 };
 class Point {
 public:
     ShapeData shape;
-    NiPoint3 position;
+    NiPoint3 m_Point;
 };
 template<class A, class B> class CalculateDistanceDispatcher2 {
 public:
@@ -3454,9 +3454,9 @@ template<>
 float CalculateDistanceDispatcher2<SweptShape<Point>, Sphere>::CalculateDistance(
     const SweptShape<Point>& arShape1, const Sphere& arShape2)
 {
-    Capsule capsule(arShape2, -arShape1.sweep);
+    Capsule capsule(arShape2, -arShape1.Translation);
     const float radius = capsule.radius;
-    const float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule.axis, arShape1.baseShape.position);
+    const float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule.axis, arShape1.mShape.m_Point);
     if (!(distanceSquared > radius * radius))
         return 0.0f;
     return static_cast<float>(sqrt(static_cast<double>(distanceSquared))) - radius;
@@ -3495,16 +3495,16 @@ struct ShapeData {
   ShapeData() : type(0), category(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), flags(0) {}
 };
 struct LineSegment {
-  NiPoint3 start, direction;
-  float lengthSquared;
+  NiPoint3 Start, Vector;
+  float fSquaredLength;
   LineSegment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : Start(from), Vector(to - from), fSquaredLength(Vector.LengthSquared()) {}
 };
 class Sphere {
 public:
   ShapeData shape;
-  NiPoint3 center;
-  float radius;
+  NiPoint3 Center;
+  float fRadius;
 };
 class Capsule {
 public:
@@ -3512,14 +3512,14 @@ public:
   LineSegment axis;
   float radius;
   Capsule(const Sphere& sphere, const NiPoint3& displacement)
-      : axis(sphere.center, sphere.center + displacement), radius(sphere.radius) {}
+      : axis(sphere.Center, sphere.Center + displacement), radius(sphere.fRadius) {}
 
 };
 template<class T> class SweptShape {
 public:
   ShapeData shape;
-  T baseShape;
-  NiPoint3 sweep;
+  T mShape;
+  NiPoint3 Translation;
 };
 template<class A, class B> class CalculateDistanceDispatcher2 {
 public:
@@ -3532,10 +3532,10 @@ template<>
 float CalculateDistanceDispatcher2<SweptShape<Sphere>, Sphere>::CalculateDistance(
     const SweptShape<Sphere>& arShape1, const Sphere& arShape2)
 {
-    Capsule capsule(arShape2, -arShape1.sweep);
+    Capsule capsule(arShape2, -arShape1.Translation);
     float radius = capsule.radius;
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule.axis, arShape1.baseShape.center);
-    radius += arShape1.baseShape.radius;
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule.axis, arShape1.mShape.Center);
+    radius += arShape1.mShape.fRadius;
     if (!(distanceSquared > radius * radius))
         return 0.0f;
     return sqrtf(distanceSquared) - radius;
@@ -3757,31 +3757,31 @@ struct ShapeData {
   ShapeData() : type(0), category(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), flags(0) {}
 };
 struct LineSegment {
-  NiPoint3 start, direction;
-  float lengthSquared;
+  NiPoint3 Start, Vector;
+  float fSquaredLength;
   LineSegment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : Start(from), Vector(to - from), fSquaredLength(Vector.LengthSquared()) {}
 };
 class Sphere {
 public:
   ShapeData shape;
-  NiPoint3 center;
-  float radius;
+  NiPoint3 Center;
+  float fRadius;
 };
 class Capsule {
 public:
   ShapeData shape;
-  LineSegment axis;
-  float radius;
+  LineSegment Segment;
+  float fRadius;
   Capsule(const Sphere& sphere, const NiPoint3& displacement)
-      : axis(sphere.center, sphere.center + displacement), radius(sphere.radius) {}
+      : Segment(sphere.Center, sphere.Center + displacement), fRadius(sphere.fRadius) {}
 
 };
 template<class T> class SweptShape {
 public:
   ShapeData shape;
-  T baseShape;
-  NiPoint3 sweep;
+  T mShape;
+  NiPoint3 Translation;
 };
 template<class A, class B> class CalculateDistanceDispatcher2 {
 public:
@@ -3794,10 +3794,10 @@ template<>
 float CalculateDistanceDispatcher2<Sphere, SweptShape<Capsule> >::CalculateDistance(
     const Sphere& arShape1, const SweptShape<Capsule>& arShape2)
 {
-    Capsule capsule(arShape1, -arShape2.sweep);
-    float radius = capsule.radius;
-    float distanceSquared = CalculateDistanceSquared(capsule.axis, arShape2.baseShape.axis);
-    radius += arShape2.baseShape.radius;
+    Capsule capsule(arShape1, -arShape2.Translation);
+    float radius = capsule.fRadius;
+    float distanceSquared = CalculateDistanceSquared(capsule.Segment, arShape2.mShape.Segment);
+    radius += arShape2.mShape.fRadius;
     if (!(distanceSquared > radius * radius))
         return 0.0f;
     return sqrtf(distanceSquared) - radius;
@@ -3836,16 +3836,16 @@ struct ShapeData {
   ShapeData() : type(0), category(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), flags(0) {}
 };
 struct LineSegment {
-  NiPoint3 start, direction;
-  float lengthSquared;
+  NiPoint3 Start, Vector;
+  float fSquaredLength;
   LineSegment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : Start(from), Vector(to - from), fSquaredLength(Vector.LengthSquared()) {}
 };
 class Sphere {
 public:
   ShapeData shape;
-  NiPoint3 center;
-  float radius;
+  NiPoint3 Center;
+  float fRadius;
 };
 class Capsule {
 public:
@@ -3853,19 +3853,19 @@ public:
   LineSegment axis;
   float radius;
   Capsule(const Sphere& sphere, const NiPoint3& displacement)
-      : axis(sphere.center, sphere.center + displacement), radius(sphere.radius) {}
+      : axis(sphere.Center, sphere.Center + displacement), radius(sphere.fRadius) {}
 
 };
 template<class T> class SweptShape {
 public:
   ShapeData shape;
-  T baseShape;
-  NiPoint3 sweep;
+  T mShape;
+  NiPoint3 Translation;
 };
 class Point {
 public:
     ShapeData shape;
-    NiPoint3 position;
+    NiPoint3 m_Point;
 };
 template<class A, class B> class CalculateDistanceDispatcher2 {
 public:
@@ -3878,9 +3878,9 @@ template<>
 float CalculateDistanceDispatcher2<Sphere, SweptShape<Point> >::CalculateDistance(
     const Sphere& arShape1, const SweptShape<Point>& arShape2)
 {
-    Capsule capsule(arShape1, -arShape2.sweep);
+    Capsule capsule(arShape1, -arShape2.Translation);
     const float radius = capsule.radius;
-    const float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule.axis, arShape2.baseShape.position);
+    const float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule.axis, arShape2.mShape.m_Point);
     if (!(distanceSquared > radius * radius))
         return 0.0f;
     return static_cast<float>(sqrt(static_cast<double>(distanceSquared))) - radius;
@@ -3919,16 +3919,16 @@ struct ShapeData {
   ShapeData() : type(0), category(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), flags(0) {}
 };
 struct LineSegment {
-  NiPoint3 start, direction;
-  float lengthSquared;
+  NiPoint3 Start, Vector;
+  float fSquaredLength;
   LineSegment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : Start(from), Vector(to - from), fSquaredLength(Vector.LengthSquared()) {}
 };
 class Sphere {
 public:
   ShapeData shape;
-  NiPoint3 center;
-  float radius;
+  NiPoint3 Center;
+  float fRadius;
 };
 class Capsule {
 public:
@@ -3936,14 +3936,14 @@ public:
   LineSegment axis;
   float radius;
   Capsule(const Sphere& sphere, const NiPoint3& displacement)
-      : axis(sphere.center, sphere.center + displacement), radius(sphere.radius) {}
+      : axis(sphere.Center, sphere.Center + displacement), radius(sphere.fRadius) {}
 
 };
 template<class T> class SweptShape {
 public:
   ShapeData shape;
-  T baseShape;
-  NiPoint3 sweep;
+  T mShape;
+  NiPoint3 Translation;
 };
 template<class A, class B> class CalculateDistanceDispatcher2 {
 public:
@@ -3956,10 +3956,10 @@ template<>
 float CalculateDistanceDispatcher2<Sphere, SweptShape<Sphere> >::CalculateDistance(
     const Sphere& arShape1, const SweptShape<Sphere>& arShape2)
 {
-    Capsule capsule(arShape1, -arShape2.sweep);
+    Capsule capsule(arShape1, -arShape2.Translation);
     float radius = capsule.radius;
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule.axis, arShape2.baseShape.center);
-    radius += arShape2.baseShape.radius;
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule.axis, arShape2.mShape.Center);
+    radius += arShape2.mShape.fRadius;
     if (!(distanceSquared > radius * radius))
         return 0.0f;
     return sqrtf(distanceSquared) - radius;
@@ -3971,16 +3971,16 @@ float CalculateDistanceDispatcher2<Sphere, SweptShape<Sphere> >::CalculateDistan
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_AABB {
 struct Sphere {
     uint32_t type;
-    float center[3];
-    float radius;
+    float Center[3];
+    float fRadius;
 };
 
 extern float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* bound, const float* point);
 
 float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_AABB(const Sphere* arShape1, const void* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arShape2, arShape1->center);
-    float radius = arShape1->radius;
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arShape2, arShape1->Center);
+    float radius = arShape1->fRadius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
     }
@@ -3992,7 +3992,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_Box {
 struct Sphere {
     uint32_t type;
-    float center[3];
+    float Center[3];
     float fRadius;
 };
 
@@ -4000,7 +4000,7 @@ extern float CombatMathUtilities_CalculateDistanceSquared_Box(const void* bound,
 
 float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_Box(const Sphere* arShape1, const void* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(arShape2, arShape1->center);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(arShape2, arShape1->Center);
     float radius = arShape1->fRadius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
@@ -4027,7 +4027,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_Cone {
 struct Sphere {
     uint32_t type;
-    float center[3];
+    float Center[3];
     float fRadius;
 };
 
@@ -4035,7 +4035,7 @@ extern float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* bound
 
 float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_Cone(const Sphere* arShape1, const void* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(arShape2, arShape1->center);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(arShape2, arShape1->Center);
     float radius = arShape1->fRadius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
@@ -4075,16 +4075,16 @@ struct ShapeData {
   ShapeData() : type(0), category(static_cast<unsigned char>(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType)), flags(0) {}
 };
 struct LineSegment {
-  NiPoint3 start, direction;
-  float lengthSquared;
+  NiPoint3 Start, Vector;
+  float fSquaredLength;
   LineSegment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : Start(from), Vector(to - from), fSquaredLength(Vector.LengthSquared()) {}
 };
 class Sphere {
 public:
   ShapeData shape;
-  NiPoint3 center;
-  float radius;
+  NiPoint3 Center;
+  float fRadius;
 };
 class Capsule {
 public:
@@ -4092,14 +4092,14 @@ public:
   LineSegment axis;
   float radius;
   Capsule(const Sphere& sphere, const NiPoint3& displacement)
-      : axis(sphere.center, sphere.center + displacement), radius(sphere.radius) {}
+      : axis(sphere.Center, sphere.Center + displacement), radius(sphere.fRadius) {}
 
 };
 template<class T> class SweptShape {
 public:
   ShapeData shape;
-  T baseShape;
-  NiPoint3 sweep;
+  T mShape;
+  NiPoint3 Translation;
 };
 template<class A, class B> class CalculateDistanceDispatcher3 {
 public:
@@ -4114,8 +4114,8 @@ float CalculateDistanceDispatcher3<SweptShape<Sphere>, SweptShape<Sphere> >::Cal
     const SweptShape<Sphere>& arShape1, const SweptShape<Sphere>& arShape2)
 {
     Capsule capsules[2] = {
-        Capsule(arShape2.baseShape, arShape2.sweep),
-        Capsule(arShape1.baseShape, arShape1.sweep)
+        Capsule(arShape2.mShape, arShape2.Translation),
+        Capsule(arShape1.mShape, arShape1.Translation)
     };
     const Capsule& second = capsules[0];
     const Capsule& first = capsules[1];
@@ -4138,21 +4138,21 @@ float CombatMathUtilities_CalculateDistanceSquared_LineSegment(const float* ray,
 }
 
 // A capsule query: start point, radius, and end point.
-struct CapsuleQuery {
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_Sphere {
     uint64_t header;
-    float startX;
-    float startY;
-    float startZ;
-    float radius;
-    float endX;
-    float endY;
-    float endZ;
+    float mShape_Center_x;
+    float mShape_Center_y;
+    float mShape_Center_z;
+    float mShape_fRadius;
+    float Translation_x;
+    float Translation_y;
+    float Translation_z;
 };
 
 struct Capsule {
     float header;
-    float values[7];
-    float radius;
+    float Segment[7];
+    float fRadius;
 };
 
 struct QueryData {
@@ -4167,21 +4167,21 @@ struct QueryData {
 
 // Swept capsule against a shape: returns the penetration depth past the
 // combined radii, or zero when the shapes do not reach each other.
-float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Capsule_3(const CapsuleQuery* arShape1, const Capsule* arShape2)
+float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Capsule_3(const CombatMathUtilities_SweptShape_CombatMathUtilities_Sphere* arShape1, const Capsule* arShape2)
 {
     QueryData query;
     query.flags = 0;
     query.mode = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
     query.reserved = 0;
 
-    float x = arShape1->startX;
-    float y = arShape1->startY;
-    float z = arShape1->startZ;
+    float x = arShape1->mShape_Center_x;
+    float y = arShape1->mShape_Center_y;
+    float z = arShape1->mShape_Center_z;
 
-    float dx = (x + arShape1->endX) - x;
-    float dy = (y + arShape1->endY) - y;
-    float dz = (z + arShape1->endZ) - z;
-    float radius = arShape1->radius;
+    float dx = (x + arShape1->Translation_x) - x;
+    float dy = (y + arShape1->Translation_y) - y;
+    float dz = (z + arShape1->Translation_z) - z;
+    float radius = arShape1->mShape_fRadius;
 
     query.origin[0] = x;
     query.origin[1] = y;
@@ -4192,8 +4192,8 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSh
     query.directionLengthSquared = dy * dy + dx * dx + dz * dz;
     query.radius = radius;
 
-    float distance = CombatMathUtilities_CalculateDistanceSquared_LineSegment(query.origin, arShape2->values);
-    float combined = radius + arShape2->radius;
+    float distance = CombatMathUtilities_CalculateDistanceSquared_LineSegment(query.origin, arShape2->Segment);
+    float combined = radius + arShape2->fRadius;
     if (distance <= combined * combined)
         return 0.0f;
     return sqrtf(distance) - combined;
@@ -4231,16 +4231,16 @@ struct ShapeData {
   ShapeData() : type(0), category(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), flags(0) {}
 };
 struct LineSegment {
-  NiPoint3 start, direction;
-  float lengthSquared;
+  NiPoint3 Start, Vector;
+  float fSquaredLength;
   LineSegment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : Start(from), Vector(to - from), fSquaredLength(Vector.LengthSquared()) {}
 };
 class Sphere {
 public:
   ShapeData shape;
-  NiPoint3 center;
-  float radius;
+  NiPoint3 Center;
+  float fRadius;
 };
 class Capsule {
 public:
@@ -4248,19 +4248,19 @@ public:
   LineSegment axis;
   float radius;
   Capsule(const Sphere& sphere, const NiPoint3& displacement)
-      : axis(sphere.center, sphere.center + displacement), radius(sphere.radius) {}
+      : axis(sphere.Center, sphere.Center + displacement), radius(sphere.fRadius) {}
 
 };
 template<class T> class SweptShape {
 public:
   ShapeData shape;
-  T baseShape;
-  NiPoint3 sweep;
+  T mShape;
+  NiPoint3 Translation;
 };
 class Point {
 public:
     ShapeData shape;
-    NiPoint3 position;
+    NiPoint3 m_Point;
 };
 template<class A, class B> class CalculateDistanceDispatcher3 {
 public:
@@ -4273,9 +4273,9 @@ template<>
 float CalculateDistanceDispatcher3<SweptShape<Sphere>, Point >::CalculateDistance(
     const SweptShape<Sphere>& arShape1, const Point& arShape2)
 {
-    Capsule capsule(arShape1.baseShape, arShape1.sweep);
+    Capsule capsule(arShape1.mShape, arShape1.Translation);
     float radius = capsule.radius;
-    float distanceSquared = CalculateDistanceSquared(capsule.axis, arShape2.position);
+    float distanceSquared = CalculateDistanceSquared(capsule.axis, arShape2.m_Point);
     if (!(distanceSquared > radius * radius))
         return 0.0f;
     return static_cast<float>(sqrt(static_cast<double>(distanceSquared))) - radius;
@@ -4371,17 +4371,17 @@ struct NiPoint3
 };
 
 // A line segment: start, direction (end - start) and the direction's squared length.
-struct SegmentShape
+struct CombatMathUtilities_LineSegment
 {
-	NiPoint3 m_start;
-	NiPoint3 m_direction;
-	float m_lengthSquared;
+	NiPoint3 Start;
+	NiPoint3 Vector;
+	float fSquaredLength;
 
-	SegmentShape(const NiPoint3& a_start, const NiPoint3& a_end)
+	CombatMathUtilities_LineSegment(const NiPoint3& a_start, const NiPoint3& a_end)
 	{
-		m_direction = a_end - a_start;
-		m_lengthSquared = m_direction.SqrLength();
-		m_start = a_start;
+		Vector = a_end - a_start;
+		fSquaredLength = Vector.SqrLength();
+		Start = a_start;
 	}
 };
 
@@ -4400,7 +4400,7 @@ struct ShapeHeader
 // A capsule built on the stack: the header, the segment and the radius.
 struct CapsuleShape : ShapeHeader
 {
-	SegmentShape m_segment;
+	CombatMathUtilities_LineSegment m_segment;
 	float m_radius;
 
 	CapsuleShape(const NiPoint3& a_start, const NiPoint3& a_end, float a_radius) :
@@ -4409,15 +4409,15 @@ struct CapsuleShape : ShapeHeader
 	}
 };
 
-float CombatMathUtilities_CalculateDistanceSquared_LineSegment(const NiPoint3* a_point, const SegmentShape* a_segment);
+float CombatMathUtilities_CalculateDistanceSquared_LineSegment(const NiPoint3* a_point, const CombatMathUtilities_LineSegment* a_segment);
 
 // The capsule given as input: start at +8, radius at +0x14, the vector to the end at +0x18.
-struct CapsuleInput
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_Sphere
 {
 	void* m_unk00;
-	NiPoint3 m_start;
-	float m_radius;
-	NiPoint3 m_toEnd;
+	NiPoint3 mShape_Center;
+	float mShape_fRadius;
+	NiPoint3 Translation;
 };
 
 // A sphere: centre at +4, radius at +0x20.
@@ -4425,23 +4425,23 @@ struct Capsule
 {
 	int m_unk00;
 	NiPoint3 m_centre;
-	float m_unk10;
-	float m_unk14;
-	float m_unk18;
-	float m_unk1C;
-	float m_radius;
+	float Segment_Vector_x;
+	float Segment_Vector_y;
+	float Segment_Vector_z;
+	float Segment_fSquaredLength;
+	float fRadius;
 
-	float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Capsule_SweptShape(const CapsuleInput* a_capsule);
+	float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Capsule_SweptShape(const CombatMathUtilities_SweptShape_CombatMathUtilities_Sphere* a_capsule);
 };
 
 // The distance between the surfaces of this sphere and a capsule; 0 when they touch or overlap.
-float Capsule::CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Capsule_SweptShape(const CapsuleInput* arShape2)
+float Capsule::CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Capsule_SweptShape(const CombatMathUtilities_SweptShape_CombatMathUtilities_Sphere* arShape2)
 {
-	float capsuleRadius = arShape2->m_radius;
-	NiPoint3 start = arShape2->m_start;
-	CapsuleShape capsule(start, start + arShape2->m_toEnd, capsuleRadius);
+	float capsuleRadius = arShape2->mShape_fRadius;
+	NiPoint3 start = arShape2->mShape_Center;
+	CapsuleShape capsule(start, start + arShape2->Translation, capsuleRadius);
 	float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_LineSegment(&m_centre, &capsule.m_segment);
-	float radius = capsuleRadius + m_radius;
+	float radius = capsuleRadius + fRadius;
 	if (distanceSquared <= radius * radius)
 		return 0.0f;
 	return sqrtf(distanceSquared) - radius;
@@ -4532,16 +4532,16 @@ struct ShapeData {
   ShapeData() : type(0), category(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), flags(0) {}
 };
 struct LineSegment {
-  NiPoint3 start, direction;
-  float lengthSquared;
+  NiPoint3 Start, Vector;
+  float fSquaredLength;
   LineSegment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : Start(from), Vector(to - from), fSquaredLength(Vector.LengthSquared()) {}
 };
 class Sphere {
 public:
   ShapeData shape;
-  NiPoint3 center;
-  float radius;
+  NiPoint3 Center;
+  float fRadius;
 };
 class Capsule {
 public:
@@ -4549,19 +4549,19 @@ public:
   LineSegment axis;
   float radius;
   Capsule(const Sphere& sphere, const NiPoint3& displacement)
-      : axis(sphere.center, sphere.center + displacement), radius(sphere.radius) {}
+      : axis(sphere.Center, sphere.Center + displacement), radius(sphere.fRadius) {}
 
 };
 template<class T> class SweptShape {
 public:
   ShapeData shape;
-  T baseShape;
-  NiPoint3 sweep;
+  T mShape;
+  NiPoint3 Translation;
 };
 class Point {
 public:
     ShapeData shape;
-    NiPoint3 position;
+    NiPoint3 m_Point;
 };
 template<class A, class B> class CalculateDistanceDispatcher3 {
 public:
@@ -4574,9 +4574,9 @@ template<>
 float CalculateDistanceDispatcher3<Point, SweptShape<Sphere> >::CalculateDistance(
     const Point& arShape1, const SweptShape<Sphere>& arShape2)
 {
-    Capsule capsule(arShape2.baseShape, arShape2.sweep);
+    Capsule capsule(arShape2.mShape, arShape2.Translation);
     float radius = capsule.radius;
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule.axis, arShape1.position);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule.axis, arShape1.m_Point);
     if (!(distanceSquared > radius * radius))
         return 0.0f;
     return static_cast<float>(sqrt(static_cast<double>(distanceSquared))) - radius;
@@ -4632,7 +4632,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Point_C
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_AABB {
 struct Sphere {
     uint32_t type;
-    float center[3];
+    float Center[3];
     float fRadius;
 };
 
@@ -4640,7 +4640,7 @@ extern float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const vo
 
 float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_AABB(const Sphere* arShape1, const void* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arShape2, arShape1->center);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arShape2, arShape1->Center);
     float radius = arShape1->fRadius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
@@ -4653,7 +4653,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_Box {
 struct Sphere {
     uint32_t type;
-    float center[3];
+    float Center[3];
     float fRadius;
 };
 
@@ -4661,7 +4661,7 @@ extern float CombatMathUtilities_CalculateDistanceSquared_Box(const void* bound,
 
 float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_Box(const Sphere* arShape1, const void* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(arShape2, arShape1->center);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(arShape2, arShape1->Center);
     float radius = arShape1->fRadius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
@@ -4688,7 +4688,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_Cone {
 struct Sphere {
     uint32_t type;
-    float center[3];
+    float Center[3];
     float fRadius;
 };
 
@@ -4696,7 +4696,7 @@ extern float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* bound
 
 float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_Cone(const Sphere* arShape1, const void* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(arShape2, arShape1->center);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(arShape2, arShape1->Center);
     float radius = arShape1->fRadius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
@@ -4851,9 +4851,9 @@ namespace CombatMathUtilities {
 class Shape
 {
 public:
-    uint16_t identifier;
-    uint8_t type;    // index into the table of shape functions
-    int8_t flags;
+    uint16_t usID;
+    uint8_t ucType;    // index into the table of shape functions
+    int8_t Flags;
 };
 
 class HalfSpace : public Shape
@@ -4946,9 +4946,9 @@ namespace CombatMathUtilities {
 class Shape
 {
 public:
-    uint16_t identifier;
-    uint8_t type;    // index into the table of shape functions
-    int8_t flags;
+    uint16_t usID;
+    uint8_t ucType;    // index into the table of shape functions
+    int8_t Flags;
 };
 
 class Point : public Shape
@@ -4998,9 +4998,9 @@ namespace CombatMathUtilities {
 class Shape
 {
 public:
-    uint16_t identifier;
-    uint8_t type;    // index into the table of shape functions
-    int8_t flags;
+    uint16_t usID;
+    uint8_t ucType;    // index into the table of shape functions
+    int8_t Flags;
 };
 
 class Sphere : public Shape
@@ -5121,9 +5121,9 @@ namespace CombatMathUtilities {
 class Shape
 {
 public:
-    uint16_t identifier;
-    uint8_t type;    // index into the table of shape functions
-    int8_t flags;
+    uint16_t usID;
+    uint8_t ucType;    // index into the table of shape functions
+    int8_t Flags;
 };
 
 class Sphere : public Shape
@@ -5172,9 +5172,9 @@ namespace CombatMathUtilities {
 class Shape
 {
 public:
-    uint16_t identifier;
-    uint8_t type;    // index into the table of shape functions
-    int8_t flags;
+    uint16_t usID;
+    uint8_t ucType;    // index into the table of shape functions
+    int8_t Flags;
 };
 
 class Sphere : public Shape
@@ -5264,7 +5264,7 @@ float CombatMathUtilities_CalculateDistance_Point_Cone(PointShape* arPoint, cons
 namespace ns_CombatMathUtilities_CalculateDistance_Sphere_AABB {
 struct Sphere {
     uint32_t type;
-    float center[3];
+    float Center[3];
     float fRadius;
 };
 
@@ -5272,7 +5272,7 @@ extern float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const vo
 
 float CombatMathUtilities_CalculateDistance_Sphere_AABB(const Sphere* arSphere, const void* arAABB)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arAABB, arSphere->center);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arAABB, arSphere->Center);
     float radius = arSphere->fRadius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
@@ -5285,7 +5285,7 @@ float CombatMathUtilities_CalculateDistance_Sphere_AABB(const Sphere* arSphere, 
 namespace ns_CombatMathUtilities_CalculateDistance_Sphere_Box {
 struct Sphere {
     uint32_t type;
-    float center[3];
+    float Center[3];
     float fRadius;
 };
 
@@ -5293,7 +5293,7 @@ extern float CombatMathUtilities_CalculateDistanceSquared_Box(const void* bound,
 
 float CombatMathUtilities_CalculateDistance_Sphere_Box(const Sphere* arSphere, const void* arBox)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(arBox, arSphere->center);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(arBox, arSphere->Center);
     float radius = arSphere->fRadius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
@@ -5320,7 +5320,7 @@ float CombatMathUtilities_CalculateDistance_Sphere_Capsule(SphereShape* arSphere
 namespace ns_CombatMathUtilities_CalculateDistance_Sphere_Cone {
 struct Sphere {
     uint32_t type;
-    float center[3];
+    float Center[3];
     float fRadius;
 };
 
@@ -5328,7 +5328,7 @@ extern float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* bound
 
 float CombatMathUtilities_CalculateDistance_Sphere_Cone(const Sphere* arSphere, const void* arCone)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(arCone, arSphere->center);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(arCone, arSphere->Center);
     float radius = arSphere->fRadius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
@@ -5345,9 +5345,9 @@ namespace CombatMathUtilities {
 class Shape
 {
 public:
-    uint16_t identifier;
-    uint8_t type;    // index into the table of shape functions
-    int8_t flags;
+    uint16_t usID;
+    uint8_t ucType;    // index into the table of shape functions
+    int8_t Flags;
 };
 
 class AABB : public Shape
@@ -5392,9 +5392,9 @@ namespace CombatMathUtilities {
 class Shape
 {
 public:
-    uint16_t identifier;
-    uint8_t type;    // index into the table of shape functions
-    int8_t flags;
+    uint16_t usID;
+    uint8_t ucType;    // index into the table of shape functions
+    int8_t Flags;
 };
 
 class HalfSpace : public Shape
@@ -5468,9 +5468,9 @@ namespace CombatMathUtilities {
 class Shape
 {
 public:
-    uint16_t identifier;
-    uint8_t type;    // index into the table of shape functions
-    int8_t flags;
+    uint16_t usID;
+    uint8_t ucType;    // index into the table of shape functions
+    int8_t Flags;
 };
 
 class Point : public Shape
@@ -5515,9 +5515,9 @@ namespace CombatMathUtilities {
 class Shape
 {
 public:
-    uint16_t identifier;
-    uint8_t type;    // index into the table of shape functions
-    int8_t flags;
+    uint16_t usID;
+    uint8_t ucType;    // index into the table of shape functions
+    int8_t Flags;
 };
 
 class Point : public Shape
@@ -5561,9 +5561,9 @@ namespace CombatMathUtilities {
 class Shape
 {
 public:
-    uint16_t identifier;
-    uint8_t type;    // index into the table of shape functions
-    int8_t flags;
+    uint16_t usID;
+    uint8_t ucType;    // index into the table of shape functions
+    int8_t Flags;
 };
 
 class Sphere : public Shape

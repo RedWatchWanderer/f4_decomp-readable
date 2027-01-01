@@ -53,8 +53,8 @@ public:
         StateInfo(hkFinishLoadedObjectFlag flag) : hkbBindable(flag), m_name(flag) {}
         virtual ~StateInfo();
         uint64_t m_listeners[2];      // 30
-        uint64_t m_enterNotify;       // 40
-        uint64_t m_exitNotify;        // 48
+        uint64_t m_enterNotifyEvents;       // 40
+        uint64_t m_exitNotifyEvents;        // 48
         uint64_t m_transitions;       // 50
         uint64_t m_generator;         // 58
         hkStringPtr m_name;           // 60

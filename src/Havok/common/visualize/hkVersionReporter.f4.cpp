@@ -30,15 +30,15 @@ extern "C" AllocLike hkContainerHeapAllocator_s_alloc;
 
 typedef void (__fastcall *FreeFn)(void* self, void* p, int nbytes);
 
-struct hkByteArray
+struct hkArray_char
 {
     hkUint8* m_data;
     int m_size;
     int m_capacityAndFlags;
 
-    hkByteArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
+    hkArray_char() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
-    ~hkByteArray()
+    ~hkArray_char()
     {
         int cap = m_capacityAndFlags;
         m_size = 0;
@@ -54,22 +54,22 @@ struct hkByteArray
     int getSize() const { return m_size; }
 };
 
-struct hkStringBufLocal
+struct hkStringBuf
 {
     char* m_data;
     int m_size;
     int m_capacityAndFlags;
-    char m_inline[128];
+    char m_string_m_storage[128];
 
-    hkStringBufLocal()
+    hkStringBuf()
     {
-        m_data = m_inline;
+        m_data = m_string_m_storage;
         m_capacityAndFlags = 0x80000080;
         m_size = 1;
-        m_inline[0] = 0;
+        m_string_m_storage[0] = 0;
     }
 
-    ~hkStringBufLocal()
+    ~hkStringBuf()
     {
         int cap = m_capacityAndFlags;
         m_size = 0;
@@ -93,7 +93,7 @@ extern "C" void hkOArchive_write16u(void* self, unsigned short v);
 extern "C" void hkOArchive_write32(void* self, unsigned int v);
 extern "C" int  hkOArchive_writeRaw(void* self, const void* p, int len);
 extern "C" void hkDisplaySerializeOStream_ctor_hkStreamWriter(void* self, hkStreamWriter* w);
-extern "C" void hkDisplaySerializeOStream_ctor_hkArray(void* self, hkByteArray* buf);
+extern "C" void hkDisplaySerializeOStream_ctor_hkArray(void* self, hkArray_char* buf);
 
 extern "C" int hkVersionReporter_m_protocolVersion;
 extern "C" int hkVersionReporter_m_protocolMinimumCompatible;
@@ -106,7 +106,7 @@ struct hkDisplaySerializeOStream
 
 LocalResult hkVersionReporter_sendVersionInformation(hkStreamWriter* connection)
 {
-    hkByteArray rawData;
+    hkArray_char rawData;
     hkDisplaySerializeOStream commandStream;
     hkDisplaySerializeOStream_ctor_hkArray(&commandStream, &rawData);
 
@@ -119,7 +119,7 @@ LocalResult hkVersionReporter_sendVersionInformation(hkStreamWriter* connection)
     hkOArchive_write16u(&commandStream, (unsigned short)platformLen);
     hkOArchive_writeRaw(&commandStream, "PC_64", platformLen);
 
-    hkStringBufLocal compilerInfo;
+    hkStringBuf compilerInfo;
     hkStringBuf_printf(&compilerInfo, "%s:%i", "MSVC", 1700);
     int compilerLen = compilerInfo.getLength();
     if (compilerLen > 0xffff) compilerLen = 0xffff;

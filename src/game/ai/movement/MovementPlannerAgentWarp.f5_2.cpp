@@ -53,13 +53,13 @@ class NiCamera;
 extern const void* FindTriangleForLocationFilter_vftable[];
 extern const void* FindTriangleForLocationFilterCheckDeltaZ_vftable[];
 struct FindTriangleForLocationTraversableFilter : FindTriangleForLocationFilter {
-    float fHeight, fDelta;
-    unsigned char uiTraversalFlags;
+    float fMaxDistAbove, fMaxDistBelow;
+    unsigned char ucTraversalFlags;
     ~FindTriangleForLocationTraversableFilter() { vtable = FindTriangleForLocationFilter_vftable; }
 };
 struct FindTriangleForLocationFilterCheckDeltaZ : FindTriangleForLocationFilter {
-    float fZ;
-    float fDelta;
+    float fMaxDistAbove;
+    float fMaxDistBelow;
 };
 extern void FindTriangleForLocationTraversableFilter_ctor(FindTriangleForLocationTraversableFilter* self, unsigned char aFlags, float a, float b);
 
@@ -182,8 +182,8 @@ extern void BSActorPathingMessage_ctor_BSPathManager(BSActorPathingMessage* self
 extern void BSActorPathingMessage_dtor(BSActorPathingMessage* self);
 class BSActorPathingMessage {
 public:
-    int eType;
-    BSPathingRequest* requestData;
+    int msgType;
+    BSPathingRequest* spRequest;
     BSPathingSolution* pSolution;
     BSActorPathingMessage() { BSActorPathingMessage_ctor_BSPathManager(this); }
     ~BSActorPathingMessage() { BSActorPathingMessage_dtor(this); }
@@ -234,7 +234,7 @@ extern bool bWarpOnConsecutiveFailuresSC_uValue_str;
 extern float fWarpPathOffsetSC_uValue_str, fWarpMaxTimeSC_uValue_str;
 
 struct MovementPlannerUpdateDataSmallDelta {
-    float fDelta;
+    float fTimeDelta;
 };
 class MovementPlannerAgentReturnDataSmallDelta;
 
@@ -293,15 +293,15 @@ void MovementPlannerAgentWarp::UpdateSmallDelta(const MovementPlannerUpdateDataS
                 StateQueries(*pActor).GetPathingLocation(&actorLoc);
                 FindTriangleForLocationTraversableFilter filter;
                 FindTriangleForLocationTraversableFilter_ctor(&filter, Actor_GetTraversalFlags(pActor), 0.0f, 64.0f);
-                bool bwarp = forwardMsg.eType == 0;
+                bool bwarp = forwardMsg.msgType == 0;
                 bool bcentered = false;
                 if (!bwarp && !(BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(&actorLoc, filter) && BSPathingLocation_HasNavMeshData(&actorLoc))) {
                     bwarp = true;
                     BSPathingLocation_SetLocationAndCell(&actorLoc, Actor_GetLocationOnActor(pActor), BSPathingLocation_GetCell(&actorLoc));
                     FindTriangleForLocationFilterCheckDeltaZ ignoreZFilter;
                     ignoreZFilter.vtable = FindTriangleForLocationFilterCheckDeltaZ_vftable;
-                    ignoreZFilter.fZ = 0.0f;
-                    ignoreZFilter.fDelta = FLT_MAX;
+                    ignoreZFilter.fMaxDistAbove = 0.0f;
+                    ignoreZFilter.fMaxDistBelow = FLT_MAX;
                     if (BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(&actorLoc, ignoreZFilter) && BSPathingLocation_HasNavMeshData(&actorLoc)) {
                         unsigned short tri;
                         RefPtr<BSNavmesh> navmesh;
@@ -318,8 +318,8 @@ void MovementPlannerAgentWarp::UpdateSmallDelta(const MovementPlannerUpdateDataS
                 }
                 SolutionPtr spSolution(backwardMsg.pSolution);
                 if (bwarp) {
-                    if (backwardMsg.eType != 0 && spSolution->CurrentPathingNodes.size < 2) {
-                        if (BSPathingSolution_GetFirstLoadedVirtualNode(forwardMsg.pSolution) && forwardMsg.eType == 0 && forwardMsg.pSolution->CurrentPathingNodes.size > 1)
+                    if (backwardMsg.msgType != 0 && spSolution->CurrentPathingNodes.size < 2) {
+                        if (BSPathingSolution_GetFirstLoadedVirtualNode(forwardMsg.pSolution) && forwardMsg.msgType == 0 && forwardMsg.pSolution->CurrentPathingNodes.size > 1)
                             spSolution = forwardMsg.pSolution;
                     }
                     BSPathingSolution* forwardSolution = forwardMsg.pSolution;
@@ -380,7 +380,7 @@ void MovementPlannerAgentWarp::UpdateSmallDelta(const MovementPlannerUpdateDataS
         NiCamera_ScreenSpaceBoundBoundNoClip(Main_WorldRootCamera(), warpToBound, screenSpaceBoundMin, screenSpaceBoundMax, 0.00001f);
         bool boffscreen = !(screenSpaceBoundMin.x < 1.0f && screenSpaceBoundMin.y < 1.0f && screenSpaceBoundMin.z < 1.0f &&
                             screenSpaceBoundMax.x > -1.0f && screenSpaceBoundMax.y > -1.0f && screenSpaceBoundMax.y > 0.0f);
-        fWarpTimer -= arUpdateData.fDelta;
+        fWarpTimer -= arUpdateData.fTimeDelta;
         if (((pActor->nVisFlags & 7) != 7 && boffscreen) || !(fWarpTimer > 0.0f)) {
             NiPoint3 actorEuler;
             StateQueries(*pActor).GetAngle(&actorEuler);
@@ -397,7 +397,7 @@ void MovementPlannerAgentWarp::UpdateSmallDelta(const MovementPlannerUpdateDataS
     }
     case PAUSED_WAITING_TO_WARP:
         if (fWarpTimer > 0.0f)
-            fWarpTimer -= arUpdateData.fDelta;
+            fWarpTimer -= arUpdateData.fTimeDelta;
         break;
     }
 }

@@ -50,10 +50,10 @@ struct SceneData
 {
     uintptr_t unk00;
     uintptr_t unk08;
-    uintptr_t unk10;
-    uintptr_t unk18;
-    uintptr_t unk20;
-    uintptr_t unk28;
+    uintptr_t m_kName;
+    uintptr_t m_spControllers;
+    uintptr_t pExtra;
+    uintptr_t m_pkParent;
     uintptr_t unk30;
     uintptr_t unk38;
     uintptr_t unk40;
@@ -67,9 +67,9 @@ struct SceneData
 
 struct OBBContext
 {
-    int unk00;
-    int unk04;
-    int unk08;
+    int m_center_x;
+    int m_center_y;
+    int m_center_z;
     int unk0c;
     int unk10;
     int unk14;
@@ -82,9 +82,9 @@ struct OBBContext
     int unk30;
     int unk34;
     int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
+    int m_wCenter_x;
+    int m_wCenter_y;
+    int m_wCenter_z;
     int unk48;
     int unk4c;
     int unk50;
@@ -110,9 +110,9 @@ struct OBBNode
     virtual bool CompareTreeRecursive(OBBNode* other, SceneData* a2, SceneData* a3, int depthA, int depthB, int idA, int idB);
 
     OBBContext context;
-    OBBNode* leftChild;
-    OBBNode* rightChild;
-    int cachedId;
+    OBBNode* m_pLeft;
+    OBBNode* m_pRight;
+    int m_uiChangeStamp;
 };
 
 // Recursively compares this node's context with another node's, refreshing cached ids, and descends into child nodes up to the given depths.
@@ -123,16 +123,16 @@ bool OBBNode::CompareTreeRecursive(OBBNode* pTestNode, SceneData* pkObj0, SceneD
     if (!pTestNode)
         return false;
 
-    if (uiChangeStamp0 != this->cachedId)
+    if (uiChangeStamp0 != this->m_uiChangeStamp)
     {
         this->context.NiOBBox_Transform(&pkObj0->unk70);
-        this->cachedId = uiChangeStamp0;
+        this->m_uiChangeStamp = uiChangeStamp0;
     }
 
-    if (uiChangeStamp1 != pTestNode->cachedId)
+    if (uiChangeStamp1 != pTestNode->m_uiChangeStamp)
     {
         pTestNode->context.NiOBBox_Transform(&pkObj1->unk70);
-        pTestNode->cachedId = uiChangeStamp1;
+        pTestNode->m_uiChangeStamp = uiChangeStamp1;
     }
 
     if (!this->context.NiOBBox_TestIntersection(&pTestNode->context))
@@ -146,34 +146,34 @@ bool OBBNode::CompareTreeRecursive(OBBNode* pTestNode, SceneData* pkObj0, SceneD
         if (pTestNode->IsLeaf())
             return true;
 
-        if ((!pTestNode->leftChild && !pTestNode->rightChild))
+        if ((!pTestNode->m_pLeft && !pTestNode->m_pRight))
             return true;
 
-        return this->CompareTreeRecursive(pTestNode->leftChild, pkObj0, pkObj1, iMaxDepth, iTestMaxDepth - 1, uiChangeStamp0, uiChangeStamp1) ||
-               this->CompareTreeRecursive(pTestNode->rightChild, pkObj0, pkObj1, iMaxDepth, iTestMaxDepth - 1, uiChangeStamp0, uiChangeStamp1);
+        return this->CompareTreeRecursive(pTestNode->m_pLeft, pkObj0, pkObj1, iMaxDepth, iTestMaxDepth - 1, uiChangeStamp0, uiChangeStamp1) ||
+               this->CompareTreeRecursive(pTestNode->m_pRight, pkObj0, pkObj1, iMaxDepth, iTestMaxDepth - 1, uiChangeStamp0, uiChangeStamp1);
     }
 
     if (pTestNode->IsLeaf())
     {
-        if (!this->leftChild || !this->rightChild)
+        if (!this->m_pLeft || !this->m_pRight)
             return true;
 
-        return this->leftChild->CompareTreeRecursive(pTestNode, pkObj0, pkObj1, iMaxDepth - 1, iTestMaxDepth, uiChangeStamp0, uiChangeStamp1) ||
-               this->rightChild->CompareTreeRecursive(pTestNode, pkObj0, pkObj1, iMaxDepth - 1, iTestMaxDepth, uiChangeStamp0, uiChangeStamp1);
+        return this->m_pLeft->CompareTreeRecursive(pTestNode, pkObj0, pkObj1, iMaxDepth - 1, iTestMaxDepth, uiChangeStamp0, uiChangeStamp1) ||
+               this->m_pRight->CompareTreeRecursive(pTestNode, pkObj0, pkObj1, iMaxDepth - 1, iTestMaxDepth, uiChangeStamp0, uiChangeStamp1);
     }
 
-    if (!this->leftChild || !this->rightChild)
+    if (!this->m_pLeft || !this->m_pRight)
         return true;
 
     int iMDm1 = iMaxDepth - 1;
     int iTMDm1 = iTestMaxDepth - 1;
-    return this->leftChild->CompareTreeRecursive(pTestNode->leftChild, pkObj0, pkObj1, iMDm1, iTMDm1, uiChangeStamp0,
+    return this->m_pLeft->CompareTreeRecursive(pTestNode->m_pLeft, pkObj0, pkObj1, iMDm1, iTMDm1, uiChangeStamp0,
                                               uiChangeStamp1) ||
-           this->leftChild->CompareTreeRecursive(pTestNode->rightChild, pkObj0, pkObj1, iMDm1, iTMDm1, uiChangeStamp0,
+           this->m_pLeft->CompareTreeRecursive(pTestNode->m_pRight, pkObj0, pkObj1, iMDm1, iTMDm1, uiChangeStamp0,
                                               uiChangeStamp1) ||
-           this->rightChild->CompareTreeRecursive(pTestNode->leftChild, pkObj0, pkObj1, iMDm1, iTMDm1, uiChangeStamp0,
+           this->m_pRight->CompareTreeRecursive(pTestNode->m_pLeft, pkObj0, pkObj1, iMDm1, iTMDm1, uiChangeStamp0,
                                               uiChangeStamp1) ||
-           this->rightChild->CompareTreeRecursive(pTestNode->rightChild, pkObj0, pkObj1, iMDm1, iTMDm1, uiChangeStamp0,
+           this->m_pRight->CompareTreeRecursive(pTestNode->m_pRight, pkObj0, pkObj1, iMDm1, iTMDm1, uiChangeStamp0,
                                               uiChangeStamp1);
 }
 
@@ -311,9 +311,9 @@ struct ChildTest
 struct RayNode
 {
     void* unk00;
-    QueryContext context;
-    int unk08;
-    int unk0c;
+    QueryContext m_box_m_center_x;
+    int m_box_m_center_y;
+    int m_box_m_center_z;
     int unk10;
     int unk14;
     int unk18;
@@ -326,9 +326,9 @@ struct RayNode
     int unk34;
     int unk38;
     int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
+    int m_box_m_wCenter_x;
+    int m_box_m_wCenter_y;
+    int m_box_m_wCenter_z;
     int unk4c;
     int unk50;
     int unk54;
@@ -342,36 +342,36 @@ struct RayNode
     int unk74;
     int unk78;
     int unk7c;
-    ChildTest* m_0x80;
-    ChildTest* m_0x84;
-    int m_0x88;
+    ChildTest* m_pLeft;
+    ChildTest* m_pRight;
+    int m_uiChangeStamp;
     int NiOBBNode_FindIntersections(void* a1, void* a2, void* a3, void* a4, void* a5, int a6);
 };
 int RayNode::NiOBBNode_FindIntersections(void* origin, void* dir, void* pick, void* bIntersects, void* pObj, int uiChangeStamp)
 
 {
 
-    if (uiChangeStamp != m_0x88)
+    if (uiChangeStamp != m_uiChangeStamp)
 
     {
 
-        context.NiOBBox_Transform((char*)pObj + 0x70);
+        m_box_m_center_x.NiOBBox_Transform((char*)pObj + 0x70);
 
-        m_0x88 = uiChangeStamp;
+        m_uiChangeStamp = uiChangeStamp;
 
     }
 
-    if (!context.NiOBBox_TestIntersection_NiPoint3(origin, dir))
+    if (!m_box_m_center_x.NiOBBox_TestIntersection_NiPoint3(origin, dir))
 
         return 0;
 
     int ret;
 
-    if (m_0x80 != 0)
+    if (m_pLeft != 0)
 
     {
 
-        ret = m_0x80->FindIntersections(origin, dir, pick, bIntersects, pObj, uiChangeStamp);
+        ret = m_pLeft->FindIntersections(origin, dir, pick, bIntersects, pObj, uiChangeStamp);
 
         if (ret >= 1)
 
@@ -379,11 +379,11 @@ int RayNode::NiOBBNode_FindIntersections(void* origin, void* dir, void* pick, vo
 
     }
 
-    if (m_0x84 != 0)
+    if (m_pRight != 0)
 
     {
 
-        ret = m_0x84->FindIntersections(origin, dir, pick, bIntersects, pObj, uiChangeStamp);
+        ret = m_pRight->FindIntersections(origin, dir, pick, bIntersects, pObj, uiChangeStamp);
 
         if (ret >= 1)
 
@@ -400,7 +400,7 @@ namespace ns_NiOBBNode_CreateRecursive {
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
 struct Leaf_NiOBBLeaf_ctor;
 struct NiOBBNode{
-void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;NiOBBNode* left;NiOBBNode* right;void* field98;
+void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* m_box_m_pRoot;NiOBBNode* m_pLeft;NiOBBNode* m_pRight;void* field98;
 NiOBBNode() throw();static void* operator new(size_t size) throw(){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.Allocate(size,0,false);}
 void NiOBBNode_ComputeOBB(void*,const unsigned short*,const NiPoint3*,float*,NiPoint3*,int,int,int*);
 void NiOBBNode_DivideTriangles(NiPoint3*,int,int,int*,int*,int*,int*);
@@ -409,10 +409,10 @@ void NiOBBNode_CreateRecursive(NiOBBRoot*,const unsigned short*,const NiPoint3*,
 struct Leaf_NiOBBLeaf_ctor:NiOBBNode{void* fielda0;void* fielda8;void* fieldb0;Leaf_NiOBBLeaf_ctor(void*,const unsigned short*,const NiPoint3*,const NiPoint3*,unsigned short) throw();};
 void NiOBBNode::NiOBBNode_CreateRecursive(NiOBBRoot* pRoot,const unsigned short* pTriList,const NiPoint3* pVertex,const NiPoint3* pWVertex,float* pArea,NiPoint3* pCentroid,int start,int i1,int* pISplit,int* pOSplit,int iBinSize){
 NiOBBNode_ComputeOBB(pRoot,pTriList,pVertex,pArea,pCentroid,start,i1,pISplit);
-if(i1-start<iBinSize){left=0;right=0;return;}
+if(i1-start<iBinSize){m_pLeft=0;m_pRight=0;return;}
 int split,next;{int middle=0,j1=0;NiOBBNode_DivideTriangles(pCentroid,start,i1,pISplit,&middle,&j1,pOSplit);split=middle;next=j1;}
-if(start<split){NiOBBNode* child=new NiOBBNode;left=child;child->NiOBBNode_CreateRecursive(pRoot,pTriList,pVertex,pWVertex,pArea,pCentroid,start,split,pOSplit,pISplit,iBinSize);}else if(start==split){left=new Leaf_NiOBBLeaf_ctor(pRoot,pTriList,pVertex,pWVertex,(unsigned short)pOSplit[start]);}
-if(next<i1){NiOBBNode* child=new NiOBBNode;right=child;child->NiOBBNode_CreateRecursive(pRoot,pTriList,pVertex,pWVertex,pArea,pCentroid,next,i1,pOSplit,pISplit,iBinSize);}else if(next==i1){right=new Leaf_NiOBBLeaf_ctor(pRoot,pTriList,pVertex,pWVertex,(unsigned short)pOSplit[i1]);}
+if(start<split){NiOBBNode* child=new NiOBBNode;m_pLeft=child;child->NiOBBNode_CreateRecursive(pRoot,pTriList,pVertex,pWVertex,pArea,pCentroid,start,split,pOSplit,pISplit,iBinSize);}else if(start==split){m_pLeft=new Leaf_NiOBBLeaf_ctor(pRoot,pTriList,pVertex,pWVertex,(unsigned short)pOSplit[start]);}
+if(next<i1){NiOBBNode* child=new NiOBBNode;m_pRight=child;child->NiOBBNode_CreateRecursive(pRoot,pTriList,pVertex,pWVertex,pArea,pCentroid,next,i1,pOSplit,pISplit,iBinSize);}else if(next==i1){m_pRight=new Leaf_NiOBBLeaf_ctor(pRoot,pTriList,pVertex,pWVertex,(unsigned short)pOSplit[i1]);}
 }
 }   // namespace ns_NiOBBNode_CreateRecursive
 
@@ -780,10 +780,10 @@ bool NiOBBNode_IsLeaf(const NiOBBNode*)
 // @f4 0x141c05400  gamebryo/corelibs/nicollision/NiOBBNode.inl:54
 struct Obj {
     char m_pad[0x98];
-    int m_value;
+    int m_uiChangeStamp;
 };
 
-void NiOBBNode_SetChangeStamp(Obj* self, int uiChangeStamp) { self->m_value = uiChangeStamp; }
+void NiOBBNode_SetChangeStamp(Obj* self, int uiChangeStamp) { self->m_uiChangeStamp = uiChangeStamp; }
 
 // @f4 0x141c05410  gamebryo/corelibs/nicollision/NiOBBox.inl:61
 // mov qword ptr [rcx + 0x78], rdx. // src: reasoned name

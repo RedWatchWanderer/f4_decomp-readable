@@ -46,9 +46,9 @@ class hknpSimulationThreadContext
 {
 public:
     char pad0[0x3a0];
-    hkSecondaryCommandDispatcher* m_commandDispatcher;
+    hkSecondaryCommandDispatcher* m_commandWriter;
 
-    void execCommand(const hkCommand& command) const { m_commandDispatcher->exec(command); }
+    void execCommand(const hkCommand& command) const { m_commandWriter->exec(command); }
 };
 
 
@@ -159,9 +159,9 @@ class hknpSimulationThreadContext
 {
 public:
     char pad0[0x3a0];
-    hkSecondaryCommandDispatcher* m_commandDispatcher;
+    hkSecondaryCommandDispatcher* m_commandWriter;
 
-    void execCommand(const hkCommand& command) const { m_commandDispatcher->exec(command); }
+    void execCommand(const hkCommand& command) const { m_commandWriter->exec(command); }
 };
 
 
@@ -290,9 +290,9 @@ class hknpSimulationThreadContext
 {
 public:
     char pad0[0x3a0];
-    hkSecondaryCommandDispatcher* m_commandDispatcher;
+    hkSecondaryCommandDispatcher* m_commandWriter;
 
-    void execCommand(const hkCommand& command) const { m_commandDispatcher->exec(command); }
+    void execCommand(const hkCommand& command) const { m_commandWriter->exec(command); }
 };
 
 

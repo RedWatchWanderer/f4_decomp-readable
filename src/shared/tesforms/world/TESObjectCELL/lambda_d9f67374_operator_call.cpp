@@ -200,8 +200,8 @@ public:
 class bhkNPCollisionObject : public NiCollisionObject {
 public:
     unsigned collisionFlags;
-    NiPointer<bhkPhysicsSystem> system;
-    unsigned bodyIndex;
+    NiPointer<bhkPhysicsSystem> spSystem;
+    unsigned uiSystemBodyIdx;
     bhkNPCollisionObject(unsigned index, bhkPhysicsSystem& physics);
     static void* operator new(size_t bytes) throw() { return MemoryManager::Instance().Allocate(bytes, 0, false); }
     static void operator delete(void* memory) throw() { MemoryManager::Instance().Deallocate(memory, false); }
@@ -210,20 +210,20 @@ public:
 class NiTimeController;
 class NiObjectNET : public NiObject {
 public:
-    BSFixedString name;
-    NiTimeController* extraData;
+    BSFixedString m_kName;
+    NiTimeController* m_spControllers;
     BSSimpleList<void*> controllers;
     void SetName(BSFixedString&& newName) { NiObjectNET_SetName_2(this, newName); }
     void SetName(const BSFixedString& newName) { NiObjectNET_SetName(this, newName); }
 };
 class NiCamera;
 struct NiUpdateData {
-    float time;
-    NiCamera* camera;
-    unsigned uflags;
-    unsigned ufade;
+    float fTime;
+    NiCamera* pCamera;
+    unsigned Flags;
+    unsigned RenderObjects;
     unsigned flags;
-    NiUpdateData() : time(0.0f), camera(0), uflags(0), ufade(0), flags(0) {}
+    NiUpdateData() : fTime(0.0f), pCamera(0), Flags(0), RenderObjects(0), flags(0) {}
 };
 extern "C" void NiAVObject_Update(NiAVObject*, NiUpdateData&);
 class NiAVObject : public NiObjectNET {
@@ -246,25 +246,25 @@ public:
     virtual void OnVisible();
     virtual void OnCameraVisible();
     virtual void PurgeRendererData();
-    NiTransform local, world, previousWorld;
+    NiTransform m_kLocal, m_kWorld, previousWorld;
     NiNode* parent;
     void* userData;
-    NiPointer<NiCollisionObject> collision;
+    NiPointer<NiCollisionObject> m_spCollisionObject;
     uint64_t flags;
     NiPoint3 boundCenter;
     float boundRadius;
     bool HasAlwaysDrawFlag() const { return ((flags >> 12) & 1) != 0; }
     void Update(NiUpdateData& data) { NiAVObject_Update(this, data); }
     void SetCollision(NiCollisionObject* object) {
-        collision = object;
+        m_spCollisionObject = object;
         // Q14: the member is read back once into a local; this spelling was chosen among equivalent ones.
-        NiCollisionObject* current = collision;
+        NiCollisionObject* current = m_spCollisionObject;
         if (current && current->target != this) current->SetSceneObject(this);
     }
     void SetLocalTransform(const NiTransform& source) {
-        local.m_Translate = source.m_Translate;
-        local.m_Rotate = source.m_Rotate;
-        local.m_fScale = fabsf(source.m_fScale);
+        m_kLocal.m_Translate = source.m_Translate;
+        m_kLocal.m_Rotate = source.m_Rotate;
+        m_kLocal.m_fScale = fabsf(source.m_fScale);
     }
 };
 
@@ -298,8 +298,8 @@ public:
 };
 class BSTriShape : public BSGeometry {
 public:
-    unsigned triangleCount;
-    unsigned GetTriangleCount() const { return triangleCount; }
+    unsigned TriangleCount;
+    unsigned GetTriangleCount() const { return TriangleCount; }
 };
 
 class BSLeafAnimNode;
@@ -309,7 +309,7 @@ struct BSMeshCombiner {
         unsigned firstTriangle, numTriangles;
     };
     struct DescEntry {
-        void* material;
+        void* uldesc;
         BSCoreArray::BSTArray<ShapeEntry> shapes[3];
         uint64_t vertexDesc;
         uint32_t totalVertices, totalTriangles;
@@ -381,10 +381,10 @@ namespace hkTrait {
 }
 class hknpPhysicsSystemData : public hkReferencedObject {
 public:
-    hkArray<class hknpMaterial> materials;
-    hkArray<class hknpMotionProperties> motionProperties;
-    hkArray<hknpMotionCinfo> motions;
-    hkArray<hknpBodyCinfo> bodies;
+    hkArray<class hknpMaterial> m_materials;
+    hkArray<class hknpMotionProperties> m_motionProperties;
+    hkArray<hknpMotionCinfo> m_motionCinfos;
+    hkArray<hknpBodyCinfo> m_bodyCinfos;
 };
 class bhkPhysicsSystem : public NiObject {
 public:
@@ -412,14 +412,14 @@ static inline void ToHavokTransform(const NiTransform& world, hkTransformf& conv
 typedef BSTObjectArena<bhkNPCollisionObject*, BSTObjectArenaScrapAlloc, 64> CollisionArena;
 extern "C" void BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_64_dtor(CollisionArena*);
 template<> inline BSTObjectArena<bhkNPCollisionObject*, BSTObjectArenaScrapAlloc, 64>::~BSTObjectArena() { BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_64_dtor(this); }
-struct CollisionVisitor { bool& combine; CollisionArena& objects; void* context; };
+struct CollisionVisitor { bool& combine; CollisionArena& combineColObjA; void* defaultPhysicsStaticMaterial; };
 extern "C" VisitControl TESObjectCELL_lambda_afb79482_operator_call(const CollisionVisitor&, bhkNPCollisionObject*);
 extern "C" VisitControl BSVisit_TraverseScenegraphNPCollision_lambda_afb79482(NiAVObject*, const CollisionVisitor&);
 // Q14: first level of BSVisit::TraverseScenegraphNPCollision<lambda>, inlined in the game; deeper levels call its copy.
 static inline VisitControl VisitCollision(NiAVObject* source, const CollisionVisitor& visit) {
     VisitControl result = VisitContinue;
     if (source) {
-        NiCollisionObject* object = source->collision;
+        NiCollisionObject* object = source->m_spCollisionObject;
         if (object && object->AsNPCollisionObject()) result = TESObjectCELL_lambda_afb79482_operator_call(visit, static_cast<bhkNPCollisionObject*>(object));
         if (result != VisitSkipChildren) {
             if (NiNode* node = source->AsNode()) {
@@ -696,11 +696,11 @@ struct LOADED_CELL_DATA {
     uint64_t unk178;
     BSReadWriteLock kWaterLock;                                             // 180
     BGSCombinedCellGeometryDB::Handle hCombinedGeometry;                    // 188
-    NiPointer<QueuedFile> spCombinedGeometryFile;                           // 190
+    NiPointer<QueuedFile> spCombinedGeometryTask;                           // 190
     uint64_t unk198;
     uint64_t ActivatingRefs_m_pkNext;
     BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > WaterRefs;   // 1A8
-    BSPortalGraph* pPortalGraph;                                            // 1B8
+    BSPortalGraph* spPortalGraph;                                            // 1B8
 };
 class TESFullName : public BaseFormComponent {
 public:
@@ -738,7 +738,7 @@ public:
     unsigned short usVisCalcDate;           // EC
     unsigned short usPreCombineDate;        // EE
     BSPortalGraph* GetPortalGraph() const {
-        if (pLoadedData && pLoadedData->pPortalGraph) return pLoadedData->pPortalGraph;
+        if (pLoadedData && pLoadedData->spPortalGraph) return pLoadedData->spPortalGraph;
         if (!(sCellFlags & 1) && pWorldSpace) return pWorldSpace->GetPortalGraph();
         return 0;
     }
@@ -774,16 +774,16 @@ public:
     int operator()(unsigned auiKey, MeshBuildData& arData, NiNode* apAttach) const;
 };
 struct ChildVisitor {
-    const lambda_d9f67374fabd858d6f53c7d65ae3d1a3* build;
+    const lambda_d9f67374fabd858d6f53c7d65ae3d1a3* __this;
     const unsigned& key;
     unsigned& child;
     const NiPointer<BSFadeNode>& root;
     NiNode* const& attach;
     ChildVisitor(const lambda_d9f67374fabd858d6f53c7d65ae3d1a3* owner, const unsigned& meshKey,
                  unsigned& childIndex, const NiPointer<BSFadeNode>& topRoot, NiNode* const& attachment)
-        : build(owner), key(meshKey), child(childIndex), root(topRoot), attach(attachment) {}
+        : __this(owner), key(meshKey), child(childIndex), root(topRoot), attach(attachment) {}
 };
-struct BSXFlags : NiObject { BSFixedString name; unsigned flags; };
+struct BSXFlags : NiObject { BSFixedString m_kName; unsigned flags; };
 struct CreateCollisionFlags {};
 extern "C" int BSsprintf_char_uint64(char*, size_t, const char*, ...);
 extern "C" BSXFlags* NiObjectNET_GetOrCreateExtraData_lambda_d3d174a3(NiAVObject*, const BSFixedString&, const CreateCollisionFlags&);
@@ -834,9 +834,9 @@ int lambda_d9f67374fabd858d6f53c7d65ae3d1a3::operator()(unsigned auiKey, MeshBui
                 for (auto it = combineColObjA.begin(), stop = combineColObjA.end(); it != stop; ++it) {
                     bhkNPCollisionObject* object = *it;
                     hknpBodyCinfo* body = bodyInfos.New();
-                    *body = bhkPhysicsSystem_GetBodyCinfo(object->system, object->bodyIndex);
+                    *body = bhkPhysicsSystem_GetBodyCinfo(object->spSystem, object->uiSystemBodyIdx);
                     hkTransformf bodyTransfWS;
-                    ToHavokTransform(object->target->world, bodyTransfWS);
+                    ToHavokTransform(object->target->m_kWorld, bodyTransfWS);
                     body->position = bodyTransfWS.getTranslation();
                     body->orientation.set(bodyTransfWS.getRotation());
                     body->shape->addReference();
@@ -848,25 +848,25 @@ int lambda_d9f67374fabd858d6f53c7d65ae3d1a3::operator()(unsigned auiKey, MeshBui
                     // Q14: the object kept for its data and the object to attach are both taken from the iterator.
                     bhkNPCollisionObject* object = *it;
                     bhkNPCollisionObject* collision = *it;
-                    if (object->system && object->system->GetNumMotionCinfo()) {
-                        bhkPhysicsSystem* poldSystem = object->system;
+                    if (object->spSystem && object->spSystem->GetNumMotionCinfo()) {
+                        bhkPhysicsSystem* poldSystem = object->spSystem;
                         bhkPhysicsSystem* pnewSystem;
                         if (!oldDynamicNewStaticSystemMap.lookup(poldSystem, pnewSystem)) {
                             unsigned count = bhkPhysicsSystem_GetNumBodies(poldSystem);
                             BSTArray<unsigned, BSScrapArrayAllocator> bodyIdxA(count);
                             for (unsigned i = 0; i < count; ++i) bodyIdxA[i] = i;
-                            pnewSystem = object->system->CloneSubset(bodyIdxA);
-                            for (unsigned i = 0; i < count; ++i) pnewSystem->AccessSystemData()->bodies.begin()[i].motionId = 0x7fffffff;
-                            pnewSystem->AccessSystemData()->motions.clear();
+                            pnewSystem = object->spSystem->CloneSubset(bodyIdxA);
+                            for (unsigned i = 0; i < count; ++i) pnewSystem->AccessSystemData()->m_bodyCinfos.begin()[i].motionId = 0x7fffffff;
+                            pnewSystem->AccessSystemData()->m_motionCinfos.clear();
                             oldDynamicNewStaticSystemMap.insert(poldSystem, pnewSystem);
                         }
-                        collision = new bhkNPCollisionObject(object->bodyIndex, *pnewSystem);
+                        collision = new bhkNPCollisionObject(object->uiSystemBodyIdx, *pnewSystem);
                     }
                     NiAVObject* owner = object->target;
                     NiPointer<NiNode> child = new NiNode(0);
-                    child->SetName(owner->name);
+                    child->SetName(owner->m_kName);
                     child->SetCollision(collision);
-                    child->SetLocalTransform(owner->world);
+                    child->SetLocalTransform(owner->m_kWorld);
                     physicsRoot->AttachChild(child, true);
                     owner->SetCollision(0);
                     ++attached;

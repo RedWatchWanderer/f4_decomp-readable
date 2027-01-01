@@ -154,7 +154,7 @@ public:
 class Variable {
 public:
     bool ReadVariable(const BSStorage& arStorage, const IVMSaveLoadInterface& aSaveLoadInterface, IVirtualMachine& arVM, bool& arbDataValid);
-    unsigned __int64 uiType;
+    unsigned __int64 VarType;
     unsigned __int64 uiValue;
 };
 
@@ -163,7 +163,7 @@ class StackFrame {
     friend class Stack;
 public:
     char pad00[8];
-    StackFrame* pParent;
+    StackFrame* pPreviousFrame;
 
 private:
     bool LoadFrame(const BSStorage& arStorage, IVMSaveLoadInterface& aSaveLoadInterface, IVirtualMachine& arVM, const BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount>& arStack, unsigned int auiIndex, bool& arbDataValid);

@@ -340,10 +340,10 @@ struct RealStackMatchVisit
 struct EntryStackFilterVisit
 {
     EntryStackFilterVisit(const InventoryUserUIInterfaceEntry* apEnt, unsigned int& auiOur, unsigned int& auiItem, const RealStackMatchVisit& arFunc)
-        : pEntry(apEnt), uiOurStackID(auiOur), uiItemStackID(auiItem), arFunctor(arFunc) {}
-    const InventoryUserUIInterfaceEntry* pEntry;
-    unsigned int& uiOurStackID;
-    unsigned int& uiItemStackID;
+        : __this(apEnt), uiourStackID(auiOur), uiitemStackID(auiItem), arFunctor(arFunc) {}
+    const InventoryUserUIInterfaceEntry* __this;
+    unsigned int& uiourStackID;
+    unsigned int& uiitemStackID;
     const RealStackMatchVisit& arFunctor;
 };
 
@@ -765,7 +765,7 @@ struct BarterStackTransferVisit
         NiPointer<TESObjectREFR>& aspDrop,
         ExtraAliasInstanceArray*& apAlias)
         : pitem(apItem), pbarterData(apBarterData), isTentative(abTentative), clampedAmount(auiClamped),
-          itotalCount(aiTotal), abFromContainer(abFromCont), pMenu(apMenu), realOwnerIsPlayer(abRealOwner),
+          itotalCount(aiTotal), abFromContainer(abFromCont), __this(apMenu), realOwnerIsPlayer(abRealOwner),
           pobj(apObj), updatedTentativePlayerItems(abUpdPlayer), updatedTentativeContainerItems(abUpdCont),
           spdroppedItem(aspDrop), paliasextra(apAlias) {}
     const BGSInventoryItem*& pitem;
@@ -774,7 +774,7 @@ struct BarterStackTransferVisit
     unsigned int& clampedAmount;
     int& itotalCount;
     bool& abFromContainer;
-    BarterMenu* pMenu;
+    BarterMenu* __this;
     bool& realOwnerIsPlayer;
     TESBoundObject*& pobj;
     bool& updatedTentativePlayerItems;

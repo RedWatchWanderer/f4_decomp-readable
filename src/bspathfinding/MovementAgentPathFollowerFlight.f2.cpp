@@ -199,8 +199,8 @@ public:
     // src: PC_PDB_2019 (MovementAgentPathFollowerFlight::StateData)
     struct StateData
     {
-        unsigned int eState;      // 00
-        unsigned int uiFlags;     // 04
+        unsigned int ePathFollowerState;      // 00
+        unsigned int fCurveDistanceTraveled;     // 04
     };
 
     virtual void SetNewPath(const BSTSmartPointer<BSPathingRequest>& aspRequest,
@@ -236,8 +236,8 @@ void MovementAgentPathFollowerFlight::SetNewPath(const BSTSmartPointer<BSPathing
 
     fSolutionDistanceTraveled = 0.0f;
     uiCurPathNodeIndex = 0;
-    State.eState = 1;
-    State.uiFlags = 0;
+    State.ePathFollowerState = 1;
+    State.fCurveDistanceTraveled = 0;
     fApproximateSolutionDistance = 0.0f;
 
     if (spRequest && spPath)
@@ -446,11 +446,11 @@ struct FlightPath {
     FlightArray<FlightPathNode> nodes;
 };
 struct CurveSample { NiPoint3 point; float parameter; };
-struct FlightCurve {
-    FlightArray<NiPoint3> controlPoints;
-    FlightArray<CurveSample> samples;
+struct BSBezierCurve {
+    FlightArray<NiPoint3> PointsA;
+    FlightArray<CurveSample> SamplesA;
 };
-void BSBezierCurve_GetPositionAtDistance(const FlightCurve*, float, NiPoint3&);
+void BSBezierCurve_GetPositionAtDistance(const BSBezierCurve*, float, NiPoint3&);
 
 struct MovementAgentPathFollowerFlight {
     uint8_t agentState[0x14];
@@ -459,7 +459,7 @@ struct MovementAgentPathFollowerFlight {
     FlightPath* path;
     uint64_t unknown28;
     uint32_t endNode, currentNode;
-    FlightCurve curve;
+    BSBezierCurve curve;
     uint32_t FindLastCloserNode() const;
 };
 
@@ -468,7 +468,7 @@ struct MovementAgentPathFollowerFlight {
 uint32_t MovementAgentPathFollowerFlight::FindLastCloserNode() const
 {
     uint32_t result = currentNode;
-    if (path && path->nodes.size > 0 && curve.samples.size > 0) {
+    if (path && path->nodes.size > 0 && curve.SamplesA.size > 0) {
         NiPoint3 curvePos;
         BSBezierCurve_GetPositionAtDistance(&curve, parameter, curvePos);
         const float startDistance = path->nodes[result].position.HorizontalDistance(curvePos);
@@ -490,11 +490,11 @@ public:
 
 struct Target {
     uint8_t unk00[0x83];
-    uint8_t stateFlags;
+    uint8_t Goal_Location_uiClientData;
     uint8_t unk84[0xc];
-    float weight;
+    float Goal_fNormalizedSpeedAtGoal;
     uint8_t unk94[0x6c];
-    Timer* timer;
+    Timer* spDefaultParameters;
 };
 
 class Gauge {
@@ -514,13 +514,13 @@ public:
 struct Controller {
     uint64_t unk00;
     uint64_t unk08;
-    void* clock;
+    void* pMovementState;
     uint8_t unk18[0x28];
     Gauge gauge;
     uint64_t unk48;
-    uint32_t state;
+    uint32_t State_ePathFollowerState;
     uint8_t unk54[4];
-    Target* target;
+    Target* spRequest;
     uint8_t unk60[0x60];
     uint8_t queue[8];
 };
@@ -533,21 +533,21 @@ extern const float fFlightPathFaceTargetDistScaleC_uValue_str;
 // True when the target is locked or idle and either the controller is in state 2 or 3,
 // or its gauge reads below the scaled elapsed time.
 bool MovementAgentPathFollowerFlight_GetApproachingFaceGoal(Controller* controller) {
-    bool locked = controller->target && (controller->target->stateFlags & 0xc) == 4;
-    bool idle = controller->target && controller->target->weight == 0.0f && BSPathingFaceTarget_HasFaceTarget(controller->queue);
+    bool locked = controller->spRequest && (controller->spRequest->Goal_Location_uiClientData & 0xc) == 4;
+    bool idle = controller->spRequest && controller->spRequest->Goal_fNormalizedSpeedAtGoal == 0.0f && BSPathingFaceTarget_HasFaceTarget(controller->queue);
     if (!locked && !idle) {
         return false;
     }
     float elapsed;
-    if (controller->target && controller->target->timer) {
-        void* clock = controller->clock;
-        elapsed = IMovementState_DenormalizeSpeed(clock, controller->target->timer->GetMaxSpeed());
+    if (controller->spRequest && controller->spRequest->spDefaultParameters) {
+        void* clock = controller->pMovementState;
+        elapsed = IMovementState_DenormalizeSpeed(clock, controller->spRequest->spDefaultParameters->GetMaxSpeed());
     } else {
-        elapsed = IMovementState_GetMaxSpeed(controller->clock);
+        elapsed = IMovementState_GetMaxSpeed(controller->pMovementState);
     }
     float limit = fFlightPathFaceTargetDistScaleC_uValue_str * elapsed;
     float fdistToGoal = 0.0f;
-    if (controller->state - 2 <= 1 || (controller->gauge.GetDistanceToCurrentGoal(&fdistToGoal) && fdistToGoal < limit)) {
+    if (controller->State_ePathFollowerState - 2 <= 1 || (controller->gauge.GetDistanceToCurrentGoal(&fdistToGoal) && fdistToGoal < limit)) {
         return true;
     }
     return false;

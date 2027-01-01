@@ -31,14 +31,14 @@ unsigned __int64 RoundUpByMask(unsigned __int64 value, unsigned __int64 mask)
 // @f4 0x14241cd00  Scaleform/kernel/heapmh/HeapMH_FreeBin.h:93
 struct Record
 {
-    unsigned __int64 field00;
-    unsigned __int64 taggedValue;
+    unsigned __int64 Prev;
+    unsigned __int64 Next;
 };
 
 // src: reasoned - removes the low four tag bits from the stored value.
 unsigned __int64 GetValueWithoutLowTags(const Record* record)
 {
-    return record->taggedValue & ~15ULL;
+    return record->Next & ~15ULL;
 }
 
 // @f4 0x14241cd10  Scaleform/kernel/heapmh/HeapMH_FreeBin.h:92
@@ -595,14 +595,14 @@ struct Table
 {
     void Scaleform_HeapMH_ListBinMH_Reset();
 
-    uint64_t header;            // 0x00
-    char data[0x200];           // 0x08
+    uint64_t Mask;            // 0x00
+    char Roots[0x200];           // 0x08
 };
 
 void Table::Scaleform_HeapMH_ListBinMH_Reset()
 {
-    header = 0;
-    memset(data, 0, sizeof(data));
+    Mask = 0;
+    memset(Roots, 0, sizeof(Roots));
 }
 
 // @f4 0x14241d330  Scaleform/kernel/heapmh/HeapMH_FreeBin.h:66
@@ -646,13 +646,13 @@ struct Object;
 struct Object
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
+	unsigned __int64 Next;
 };
 
 void Scaleform_HeapMH_BinNodeMH_SetNext(Object* apThis, unsigned __int64 auiArg1)
 {
-	apThis->u8 = apThis->u8 & 0xf;
-	apThis->u8 = apThis->u8 | auiArg1;
+	apThis->Next = apThis->Next & 0xf;
+	apThis->Next = apThis->Next | auiArg1;
 }
 
 // @f4 0x14241d380  Scaleform/kernel/heapmh/HeapMH_FreeBin.h:95

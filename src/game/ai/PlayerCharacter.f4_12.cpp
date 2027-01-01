@@ -99,7 +99,7 @@ public:
     NiNode* AsNode() { return MethodsOf<SceneMethods>(this).AsNode(this); }
     void SetAppCulled(bool hidden) { MethodsOf<SceneMethods>(this).SetAppCulled(this, hidden); }
     void AttachProperty(NiAlphaProperty* property) { MethodsOf<SceneMethods>(this).AttachProperty(this, property); }
-    NiTransform local;
+    NiTransform m_kLocal;
     char sceneData[0xb0];
 };
 class NiNode : public NiAVObject {
@@ -110,7 +110,7 @@ public:
     struct ChildArray {
         void *vtable;
         NiPointer<NiAVObject>* data;
-        unsigned short capacity, size, used, growBy;
+        unsigned short m_usMaxSize, size, m_usESize, m_usGrowBy;
     } m_kChildren;
     unsigned DirtyState;
     float fMeshLODFadeAmount;
@@ -265,7 +265,7 @@ void UpdateGrenadeTrajectory() {
             NiAVObject *child;
             for (unsigned i = 0; parent->GetChild(i, child); ++i) {
                 if (child) {
-                    child->local.m_Translate = params.EndPos;
+                    child->m_kLocal.m_Translate = params.EndPos;
                 }
             }
             parent->AttachChild(node, true);

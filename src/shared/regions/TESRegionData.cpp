@@ -9,13 +9,13 @@
 // @f4 0x14028c480  shared/regions/TESRegionData.cpp:24
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 // src: RTTI
-struct TESRegionData { virtual ~TESRegionData(); unsigned char m8; unsigned char m9; unsigned char ma; TESRegionData(); };
+struct TESRegionData { virtual ~TESRegionData(); unsigned char bOverride; unsigned char bIgnore; unsigned char cPriority; TESRegionData(); };
 // src: RTTI
-TESRegionData::TESRegionData() : m8(0), m9(0), ma(50) {}
+TESRegionData::TESRegionData() : bOverride(0), bIgnore(0), cPriority(50) {}
 
 // @f4 0x14028c4a0  shared/regions/TESRegionData.cpp:33
 namespace ns_TESRegionData_ctor_2 {
-extern void* TESRegionData_vftable[];struct TESRegionData{void* vtable;bool overrideValue,hasRegion;unsigned char priority;TESRegionData* TESRegionData_ctor_2(const TESRegionData&);};TESRegionData* TESRegionData::TESRegionData_ctor_2(const TESRegionData& aData){vtable=TESRegionData_vftable;overrideValue=aData.overrideValue;priority=aData.priority;hasRegion=aData.hasRegion;return this;}
+extern void* TESRegionData_vftable[];struct TESRegionData{void* vtable;bool bOverride,bIgnore;unsigned char cPriority;TESRegionData* TESRegionData_ctor_2(const TESRegionData&);};TESRegionData* TESRegionData::TESRegionData_ctor_2(const TESRegionData& aData){vtable=TESRegionData_vftable;bOverride=aData.bOverride;cPriority=aData.cPriority;bIgnore=aData.bIgnore;return this;}
 }   // namespace ns_TESRegionData_ctor_2
 
 // @f4 0x14028c4d0  shared/regions/TESRegionData.cpp:42
@@ -46,8 +46,8 @@ namespace ns_TESRegionData_LoadRegionData {
 struct REGION_DATA_BASE
 {
     uint32_t iDataTypeID;
-    uint8_t flags;
-    uint8_t priority;
+    uint8_t bOverride;
+    uint8_t cPriority;
 };
 
 // Private stand-in until include/ has the type.
@@ -58,18 +58,18 @@ public:
     virtual ~TESRegionData();
     bool LoadRegionData(REGION_DATA_BASE* header);
 
-    uint8_t flags;
+    uint8_t bOverride;
     unsigned char unknown009[0x1];
-    uint8_t priority;
+    uint8_t cPriority;
 };
 
 bool TESRegionData::LoadRegionData(REGION_DATA_BASE* apData)
 {
     if (!apData)
         return false;
-    flags = apData->flags;
-    if (apData->priority <= 100)
-        priority = apData->priority;
+    bOverride = apData->bOverride;
+    if (apData->cPriority <= 100)
+        cPriority = apData->cPriority;
     return true;
 }
 }   // namespace ns_TESRegionData_LoadRegionData
@@ -79,7 +79,7 @@ struct Record
 {
     unsigned __int64 field00;
     unsigned short field08;
-    unsigned char value;
+    unsigned char cPriority;
 };
 
 // src: reasoned - stores a percentage up to one hundred and returns whether it was accepted.
@@ -87,7 +87,7 @@ bool SetPercentageIfValid(Record* record, unsigned char acPriority)
 {
     bool blegit = acPriority <= 100;
     if (blegit)
-        record->value = acPriority;
+        record->cPriority = acPriority;
     return blegit;
 }
 
@@ -128,8 +128,8 @@ void TESRegionData_Initialize()
 // Stand-in for the owner class until include/ defines it.
 struct Owner {
     uint8_t unknown0[8];
-    bool value;
+    bool bOverride;
 };
 
 // Stores the incoming value into the object's field.
-void TESRegionData_SetOverride(Owner* p, bool abNewOverride) { p->value = abNewOverride; }
+void TESRegionData_SetOverride(Owner* p, bool abNewOverride) { p->bOverride = abNewOverride; }

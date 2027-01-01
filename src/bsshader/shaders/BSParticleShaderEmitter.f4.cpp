@@ -13,15 +13,15 @@ namespace ns_BSTArray_ConstructItems_BSParticleShaderGeometryEmitter {
 
 template<class T>
 struct NiPointer {
-    T* pointer;
-    NiPointer(const NiPointer& other) : pointer(other.pointer) {
-        T* object = other.pointer;
+    T* m_pObject;
+    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject) {
+        T* object = other.m_pObject;
         if (object)
             object->IncRefCount();
-        pointer = object;
+        m_pObject = object;
     }
     ~NiPointer() {
-        T* object = pointer;
+        T* object = m_pObject;
         if (object)
             object->DecRefCount();
     }
@@ -34,8 +34,8 @@ public:
     BSFlattenedBoneRef(const BSFlattenedBoneRef& other)
         : spBaseObj(other.spBaseObj), iBone(other.iBone)
     {
-        if (spBaseObj.pointer)
-            spBaseObj.pointer->IncRefCount();
+        if (spBaseObj.m_pObject)
+            spBaseObj.m_pObject->IncRefCount();
     }
 };
 
@@ -73,8 +73,8 @@ struct ArrayAllocatorStorage
 {
 	void BSTArrayHeapAllocator_ctor();  // construct
 
-	void*    data;      // 00
-	uint32_t capacity;  // 08
+	void*    pBuffer;      // 00
+	uint32_t iAllocSize;  // 08
 	uint32_t pad0C;     // 0C
 };
 
@@ -88,13 +88,13 @@ struct ArraySizeStorage
 
 struct ListEntry
 {
-	ListEntry() : owner(0)
+	ListEntry() : geom(0)
 	{
 		items.BSTArrayHeapAllocator_ctor();
 		itemCount.BSTArrayBase_ctor();
 	}
 
-	void*                 owner;      // 00
+	void*                 geom;      // 00
 	ArrayAllocatorStorage items;      // 08
 	ArraySizeStorage      itemCount;  // 18
 };
@@ -103,12 +103,12 @@ struct EntryArray
 {
 	void BSTArray_ConstructDefaultItems_BSParticleShaderGeometryEmitter(uint32_t a_start, uint32_t a_count);
 
-	ListEntry* data;  // 00
+	ListEntry* pBuffer;  // 00
 };
 
 void EntryArray::BSTArray_ConstructDefaultItems_BSParticleShaderGeometryEmitter(uint32_t a_start, uint32_t a_count)
 {
-	ListEntry* entry = data + a_start;
+	ListEntry* entry = pBuffer + a_start;
 	for (uint32_t i = 0; i < a_count; ++i, ++entry)
 		new (entry) ListEntry();
 }
@@ -133,11 +133,11 @@ public:
 
     void SetSize(unsigned int maxSize);
 
-    T* base;               // +08
-    uint16_t maxSize;      // +10
-    uint16_t size;         // +12 (one past the last used slot)
-    uint16_t emptyCount;   // +14 (used slots)
-    uint16_t growBy;       // +16
+    T* m_pBase;               // +08
+    uint16_t m_usMaxSize;      // +10
+    uint16_t m_usSize;         // +12 (one past the last used slot)
+    uint16_t m_usESize;   // +14 (used slots)
+    uint16_t m_usGrowBy;       // +16
 };
 
 // Changes the capacity: items past the new size are released, the rest are moved to a new block.
@@ -146,30 +146,30 @@ template <>
 void NiTArray<NiPointer<NiNode>, NiTNewInterface<NiPointer<NiNode> > >::SetSize(unsigned int newSize)
 {
     uint16_t newMax = static_cast<uint16_t>(newSize);
-    if (newMax == maxSize) {
+    if (newMax == m_usMaxSize) {
         return;
     }
-    if (newMax < size) {
-        for (uint16_t i = newMax; i < size; i++) {
-            if (base[i] != NiPointer<NiNode>(0)) {
-                base[i] = NiPointer<NiNode>(0);
-                emptyCount--;
+    if (newMax < m_usSize) {
+        for (uint16_t i = newMax; i < m_usSize; i++) {
+            if (m_pBase[i] != NiPointer<NiNode>(0)) {
+                m_pBase[i] = NiPointer<NiNode>(0);
+                m_usESize--;
             }
         }
-        size = newMax;
+        m_usSize = newMax;
     }
-    NiPointer<NiNode>* saved = base;
-    maxSize = newMax;
+    NiPointer<NiNode>* saved = m_pBase;
+    m_usMaxSize = newMax;
     if (newMax) {
-        base = NiTNewInterface<NiPointer<NiNode> >::Allocate(maxSize);
-        for (uint16_t i = 0; i < size; i++) {
-            base[i] = saved[i];
+        m_pBase = NiTNewInterface<NiPointer<NiNode> >::Allocate(m_usMaxSize);
+        for (uint16_t i = 0; i < m_usSize; i++) {
+            m_pBase[i] = saved[i];
         }
-        for (uint16_t i = size; i < maxSize; i++) {
-            base[i] = NiPointer<NiNode>(0);
+        for (uint16_t i = m_usSize; i < m_usMaxSize; i++) {
+            m_pBase[i] = NiPointer<NiNode>(0);
         }
     } else {
-        base = 0;
+        m_pBase = 0;
     }
     NiTNewInterface<NiPointer<NiNode> >::Deallocate(saved);
 }

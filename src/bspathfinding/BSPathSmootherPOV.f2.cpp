@@ -74,7 +74,7 @@ struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
 struct BSPathSmootherPOV;
 struct BSPathSmootherPOVNode {
   const BSPathSmootherPOV *pPOV;
-  int eSide;
+  int eDir;
 };
 struct BSPathSmootherPOVLink {
   AngleSinCos ExitAngle, EntryAngle;
@@ -96,8 +96,8 @@ public:
   float fCost, fHeuristic;
 };
 template <class N, class L> struct CopyConstructNodeHelper {
-  void *pPool;
-  const N *pNode;
+  void *rHeap;
+  const N *rNodeData;
 };
 template <class N, class L> class AStarQueue {
 public:
@@ -735,107 +735,107 @@ int CompareDirectionsByAngle(const NiPoint2& arFirstArc, const NiPoint2& arSecon
 
 // @f4 0x1424d4c30  bspathfinding/astarsearch.h:521
 namespace ns_AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_BuildPathStep {
-struct Node {
-    float f00;
-    float f04;
+struct AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink {
+    float fCost;
+    float fHeuristic;
     uint8_t pad08[0x78];
-    Node* parent;
-    Node** prev;
-    Node* next;
+    AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink* pParentAStarNode;
+    AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink** ppPrevNode;
+    AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink* pNextNode;
 };
 
-struct SmallArray {
+struct BSTSmallArray {
     uint32_t capacityFlags;
     uint32_t pad04;
     union {
-        Node** heapData;
-        Node* inlineData[12];
+        AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink** heapData;
+        AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink* inlineData[12];
     };
-    uint32_t size;
+    uint32_t iSize;
 
-    Node** Data() {
+    AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink** Data() {
         return (capacityFlags & 0x80000000u) ? inlineData : heapData;
     }
     void Clear() {
         if (Data()) {
-            size = 0;
+            iSize = 0;
         }
     }
 };
 
-struct SearchCtx {
+struct AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12 {
     virtual void V0() = 0;
-    virtual void GetNeighbors(Node* n, SmallArray* out) = 0;
-    virtual bool IsGoal(Node* n) = 0;
+    virtual void GetNeighbors(AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink* n, BSTSmallArray* out) = 0;
+    virtual bool IsGoal(AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink* n) = 0;
 
     uint8_t pad08[0x60];
     uint8_t bucketState68[8];
-    Node* buckets[20];
-    Node* bestNode;
-    Node* curNode;
+    AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink* SearchQueue_Buckets[20];
+    AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink* pBestNodeSoFar;
+    AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink* pLastSearchedNode;
     uint8_t pad120[0x18];
-    SmallArray arr;
+    BSTSmallArray ConnectedNodes;
 
     bool AdvanceSearch();
 };
 
-extern "C" void AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_AddNode(void* ctx, Node* n);
+extern "C" void AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_AddNode(void* ctx, AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink* n);
 
 // Advances one search step over neighbors and selects the next open node.
 // src: reasoned name
-bool SearchCtx::AdvanceSearch() {
-    if (IsGoal(curNode)) {
-        bestNode = curNode;
-        curNode = 0;
+bool AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12::AdvanceSearch() {
+    if (IsGoal(pLastSearchedNode)) {
+        pBestNodeSoFar = pLastSearchedNode;
+        pLastSearchedNode = 0;
         return true;
     }
-    arr.Clear();
-    GetNeighbors(curNode, &arr);
-    for (uint32_t i = 0; i < arr.size; ++i) {
-        Node* n = arr.Data()[i];
-        float f0 = n->f00;
-        float f1 = n->f04;
-        if (n->prev) {
-            *n->prev = n->next;
+    ConnectedNodes.Clear();
+    GetNeighbors(pLastSearchedNode, &ConnectedNodes);
+    for (uint32_t i = 0; i < ConnectedNodes.iSize; ++i) {
+        AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink* n = ConnectedNodes.Data()[i];
+        float f0 = n->fCost;
+        float f1 = n->fHeuristic;
+        if (n->ppPrevNode) {
+            *n->ppPrevNode = n->pNextNode;
         }
-        if (n->next) {
-            n->next->prev = n->prev;
+        if (n->pNextNode) {
+            n->pNextNode->ppPrevNode = n->ppPrevNode;
         }
-        n->prev = 0;
-        n->next = 0;
-        Node* cur = curNode;
-        if (cur->f00 > f0) {
-            n->f00 = cur->f00;
+        n->ppPrevNode = 0;
+        n->pNextNode = 0;
+        AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink* cur = pLastSearchedNode;
+        if (cur->fCost > f0) {
+            n->fCost = cur->fCost;
         }
-        cur = curNode;
-        if (cur->parent == n) {
-            curNode = 0;
+        cur = pLastSearchedNode;
+        if (cur->pParentAStarNode == n) {
+            pLastSearchedNode = 0;
             break;
         }
-        n->parent = cur;
+        n->pParentAStarNode = cur;
         AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_AddNode(bucketState68, n);
-        if (f1 < bestNode->f04) {
-            bestNode = n;
+        if (f1 < pBestNodeSoFar->fHeuristic) {
+            pBestNodeSoFar = n;
         }
     }
-    Node* next = 0;
+    AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink* next = 0;
     uint32_t i = 0;
-    Node** b = buckets;
+    AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink** b = SearchQueue_Buckets;
     for (; i < 20; ++i, ++b) {
         if (*b) {
             next = *b;
-            if (next->next) {
-                next->next->prev = b;
-                *b = (*b)->next;
+            if (next->pNextNode) {
+                next->pNextNode->ppPrevNode = b;
+                *b = (*b)->pNextNode;
             } else {
                 *b = 0;
             }
-            next->prev = 0;
-            next->next = 0;
+            next->ppPrevNode = 0;
+            next->pNextNode = 0;
             break;
         }
     }
-    curNode = next;
+    pLastSearchedNode = next;
     return false;
 }
 }   // namespace ns_AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_BuildPathStep

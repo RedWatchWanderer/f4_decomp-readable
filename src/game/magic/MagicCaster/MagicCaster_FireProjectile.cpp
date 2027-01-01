@@ -12,7 +12,7 @@ class bhkPickData;
 class EffectItem {
 public:
     char pad00[0x10];
-    EffectSetting* effectSetting; // +0x10
+    EffectSetting* pEffectSetting; // +0x10
 
     int GetArea() const;
 };
@@ -81,7 +81,7 @@ bool MagicCaster::FireProjectile(EffectItem* apEffect, const NiPoint3& arOrigin,
     EffectSetting* setting;
     return apEffect &&
            (!apPickData || TestProjectilePlacement(*apEffect, *apPickData)) &&
-           ((setting = apEffect->effectSetting),
+           ((setting = apEffect->pEffectSetting),
             FireProjectile(
                 setting->GetProjectile(IsDualCasting()),
                 pcasterREFR,

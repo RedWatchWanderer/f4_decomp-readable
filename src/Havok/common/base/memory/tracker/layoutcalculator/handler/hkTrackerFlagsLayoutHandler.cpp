@@ -16,7 +16,7 @@ class hkTrackerLayoutCalculator;
 struct hkTrackerTypeInfo
 {
     uint8_t m_unused00[0x28];              // 0x00
-    const hkTrackerTypeTreeNode* m_pType;  // 0x28
+    const hkTrackerTypeTreeNode* m_next;  // 0x28
 };
 
 // One node of the tracker type tree.
@@ -24,7 +24,7 @@ class hkTrackerTypeTreeNode
 {
 public:
     uint8_t m_unused00[0x20];   // 0x00
-    hkTrackerTypeInfo* m_pInfo; // 0x20
+    hkTrackerTypeInfo* m_contains; // 0x20
 };
 
 // Computes the size of one tracker node's type.
@@ -43,6 +43,6 @@ public:
 // src: PC_PDB_2019 0x141ac6260
 uint64_t hkTrackerFlagsLayoutHandler::getSize(const hkTrackerTypeTreeNode* curType, hkTrackerLayoutCalculator* layoutCalc) const
 {
-    const hkTrackerTypeTreeNode* const pType = curType->m_pInfo->m_pType;
+    const hkTrackerTypeTreeNode* const pType = curType->m_contains->m_next;
     return layoutCalc->calcTypeSize(pType);
 }

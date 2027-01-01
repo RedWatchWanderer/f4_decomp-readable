@@ -329,7 +329,7 @@ struct hknpManifoldProcessedEvent : public hknpBinaryBodyEvent
     unsigned char unk18[8];
     hknpManifoldCollisionCache* m_manifoldCache;    // 0x20
     unsigned char unk28[8];
-    int m_numContactPoints;                // 0x30
+    int m_manifold_m_numPoints;                // 0x30
 
     // src: PC_PDB_2019 0x141739b30
     void getManifold(const hknpWorld& world, hkcdManifold4& manifold) const;
@@ -421,7 +421,7 @@ void hknpCharacterRigidBody::onCollisionDetected(const hknpEventHandlerInput& in
     const hknpManifoldCollisionCache* cache = event.m_manifoldCache;
     if (!(cache->m_jacobianOffset + cache->m_contactJacobianBlock))
         return;
-    int numContacts = event.m_numContactPoints;
+    int numContacts = event.m_manifold_m_numPoints;
     if (numContacts == -1)
         numContacts = hknpContactJacobianUtil_getNumContactPoints(::hknpContactSolverType::STREAM, event.getJacobian());
     if (!numContacts)
@@ -570,14 +570,14 @@ struct VectorHolder
 	void* unk00;
 	void* unk08;
 	void* unk10;
-	void* unk18;
-	void* unk20;
-	void* unk28;
+	void* m_shape;
+	void* m_world;
+	void* m_listener;
 	void* unk30;
 	void* unk38;
 	void* unk40;
 	void* unk48;
-	__m128 m_vector;  // 50
+	__m128 m_acceleration;  // 50
 
 	void hknpCharacterRigidBody_setLinearAccelerationToMassModifier(const __m128& a_vector);
 };
@@ -585,7 +585,7 @@ struct VectorHolder
 // Sets the vector.
 void VectorHolder::hknpCharacterRigidBody_setLinearAccelerationToMassModifier(const __m128& a_vector)
 {
-	m_vector = a_vector;
+	m_acceleration = a_vector;
 }
 
 // @f4 0x141a721f0  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:741
@@ -653,7 +653,7 @@ public:
     hkVector4f m_centerOfMassAndMassFactor;
     hkQuaternionf m_orientation;
     // inertia, cage and solver fields, not used here
-    uint64_t uiUnknown20, uiUnknown28, uiUnknown30, uiUnknown38;
+    uint64_t m_inverseInertia, uiUnknown28, uiUnknown30, uiUnknown38;
     hkVector4f m_linearVelocity;
     hkVector4f m_angularVelocity;           // local space
     hkVector4f m_previousStepLinearVelocity;
@@ -1921,18 +1921,18 @@ public:
 struct hknpMaterial;
 struct hknpMotionId
 {
-    operator int() const { return m_id; }
-    int m_id;
+    operator int() const { return m_value; }
+    int m_value;
 };
 struct hknpBodyId
 {
-    operator int() const { return m_id; }
-    int m_id;
+    operator int() const { return m_value; }
+    int m_value;
 };
 struct hknpMaterialId
 {
-    operator int() const { return m_id; }
-    uint16_t m_id;
+    operator int() const { return m_value; }
+    uint16_t m_value;
 };
 
 // Private stand-in from the recorded layout (size 0x38).
@@ -2000,7 +2000,7 @@ struct hknpMaterial
 };
 
 // src: Havok 2014.1.0 SDK, Common/Base/Container/FreeListArray/hkFreeListArray.h
-struct hknpMaterialEntries
+struct hkFreeListArray
 {
     const hknpMaterial& operator[](int index) const { return m_elements[index]; }
 
@@ -2013,7 +2013,7 @@ class hknpMaterialLibrary
 {
 public:
     uint8_t unknown000[0x28];
-    hknpMaterialEntries m_entries;
+    hkFreeListArray m_entries;
 };
 
 // Private stand-in: calcSurfaceVelocity sits in slot 4 (byte offset 0x20) of the recorded
@@ -2654,23 +2654,23 @@ template SignalType::Slot* SignalType::hkSignal2_subscribe_hknpSolverData_hknpCh
 
 // @f4 0x141a73a40  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hknpCharacterRigidBody {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hknpCharacterRigidBody_ContactPointInfo {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_dtor_hknpCharacterRigidBody(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkArray_dtor_hknpCharacterRigidBody(hkArray_hknpCharacterRigidBody_ContactPointInfo* array) {
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 64);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 64);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_dtor_hknpCharacterRigidBody
 
@@ -3245,21 +3245,21 @@ struct hkMemoryAllocator
     virtual void bufAlloc();
     virtual void bufFree(void*, int);
 };
-struct Array
+struct hkArrayBase_hknpCharacterRigidBody_ContactPointInfo
 {
-    ContactPointInfo* data;
-    int count;
-    int capacity;
+    ContactPointInfo* m_data;
+    int m_size;
+    int m_capacityAndFlags;
     void hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clearAndDeallocate(hkMemoryAllocator& alloc)
+void hkArrayBase_hknpCharacterRigidBody_ContactPointInfo::hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
-    count = 0;
-    if ((capacity & 0x80000000) == 0)
-        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(ContactPointInfo));
-    data = 0;
-    capacity = 0x80000000;
+    m_size = 0;
+    if ((m_capacityAndFlags & 0x80000000) == 0)
+        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(ContactPointInfo));
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clearAndDeallocate
 
@@ -3296,14 +3296,14 @@ void hkArrayUtil_reserveMore(hkMemoryAllocator* a_allocator, void* a_array, int 
 
 // A 64-byte item of four SIMD vectors (a 4x4 matrix or transform).
 struct ContactPointInfo {
-    __m128 m_col0;
-    __m128 m_col1;
+    __m128 m_contactPoint_m_position;
+    __m128 m_contactPoint_m_separatingNormal;
     __m128 m_col2;
     __m128 m_col3;
 };
 
 // Havok's dynamic array base with the allocator passed in.
-struct Matrix4Array {
+struct hkArrayBase_hknpCharacterRigidBody_ContactPointInfo {
     enum { CAPACITY_MASK = 0x3FFFFFFF };
 
     int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
@@ -3316,7 +3316,7 @@ struct Matrix4Array {
 };
 
 // Appends a copy of a_item, growing the storage through the allocator first when the array is full.
-void Matrix4Array::hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_pushBack(hkMemoryAllocator& alloc, const ContactPointInfo& t)
+void hkArrayBase_hknpCharacterRigidBody_ContactPointInfo::hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_pushBack(hkMemoryAllocator& alloc, const ContactPointInfo& t)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(&alloc, this, sizeof(ContactPointInfo));
@@ -3329,13 +3329,13 @@ void Matrix4Array::hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_pushBack(
 namespace ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_reserve {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 
-struct hkArray16 {
+struct hkArrayBase_hknpCharacterRigidBody_ContactPointInfo {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-int32_t* hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_reserve(hkArray16* self, int32_t* res, void* alloc, int n) {
+int32_t* hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_reserve(hkArrayBase_hknpCharacterRigidBody_ContactPointInfo* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = cap + cap;
@@ -3423,16 +3423,16 @@ void Object::hkSignal2_MemberSlot_call_hknpSolverData_hknpCharacterRigidBody()
 namespace ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clear {
 // hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clear: sets the 32-bit value at +0x08 to zero.
 // src: reasoned (name unknown)
-struct Object {
-    uint64_t unk00;  // 00
-    uint32_t value;  // 08
+struct hkArrayBase_hknpCharacterRigidBody_ContactPointInfo {
+    uint64_t m_data;  // 00
+    uint32_t m_size;  // 08
 
     void hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clear();
 };
 
-void Object::hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clear()
+void hkArrayBase_hknpCharacterRigidBody_ContactPointInfo::hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clear()
 {
-    value = 0;
+    m_size = 0;
 }
 }   // namespace ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clear
 
@@ -3452,26 +3452,26 @@ struct hkMemoryAllocator {
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
 // Array of 64-byte elements; the top bit of the capacity marks storage it does not own.
-struct LocalArray {
-    void* data;
-    uint32_t size;
-    uint32_t capacity;
+struct hkArray_hknpCharacterRigidBody_ContactPointInfo {
+    void* m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 
     void FreeBuffer() {
-        if (!(capacity & 0x80000000)) {
-            reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(data, (capacity & 0x3fffffff) * 64);
+        if (!(m_capacityAndFlags & 0x80000000)) {
+            reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * 64);
         }
-        data = 0;
-        capacity = 0x80000000;
+        m_data = 0;
+        m_capacityAndFlags = 0x80000000;
     }
 
     void hkArray_clearAndDeallocate_hknpCharacterRigidBody();
 };
 
 // Empties the array and releases its buffer when it owns one.
-void LocalArray::hkArray_clearAndDeallocate_hknpCharacterRigidBody()
+void hkArray_hknpCharacterRigidBody_ContactPointInfo::hkArray_clearAndDeallocate_hknpCharacterRigidBody()
 {
-    size = 0;
+    m_size = 0;
     FreeBuffer();
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hknpCharacterRigidBody
@@ -3481,8 +3481,8 @@ namespace ns_hkArray_hkSurfaceConstraintInfo_hkContainerHeapAllocator_expandOne 
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserveMore(const void** alloc, void* arr, int elemSize);
 struct hkSurfaceConstraintInfo { uint64_t d[8]; };
-struct hkArray16 { hkSurfaceConstraintInfo* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-hkSurfaceConstraintInfo* hkArray_hkSurfaceConstraintInfo_hkContainerHeapAllocator_expandOne(hkArray16* self) {
+struct hkArray_hkSurfaceConstraintInfo { hkSurfaceConstraintInfo* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
+hkSurfaceConstraintInfo* hkArray_hkSurfaceConstraintInfo_hkContainerHeapAllocator_expandOne(hkArray_hkSurfaceConstraintInfo* self) {
     if (self->m_size == (self->m_capacityAndFlags & 0x3fffffff)) {
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, self, (int)sizeof(hkSurfaceConstraintInfo));
     }
@@ -3596,45 +3596,45 @@ extern "C" void hknpPaddedManifold_0_initCommon(Blk* self)
 // @f4 0x141a743b0  Havok/physics/physics/collide/event/hknpCollideEvents.inl:39
 struct Record {
     char unk00[0x24];
-    unsigned int flags;  // 24
+    unsigned int m_collisionFlags;  // 24
 };
 
 struct View {
     char unk00[0x20];
-    Record* record;  // 20
+    Record* m_manifoldCache;  // 20
 };
 
 // src: reasoned; the record flag bit 21 (0x200000). Name unknown.
 unsigned int hknpManifoldProcessedEvent_involvesTriggerMaterial(const View* view)
 {
-    return view->record->flags & 0x200000;
+    return view->m_manifoldCache->m_collisionFlags & 0x200000;
 }
 
 // @f4 0x141a743c0  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.inl:14
 namespace ns_hknpCharacterRigidBody_isActive {
-struct Object;
-struct Object2;
+struct hknpCharacterRigidBody;
+struct hknpWorld;
 struct Object3;
-struct Object4;
+struct hknpDeactivationManager;
 struct Object5;
-struct Object6;
+struct hkBool;
 
-struct Object
+struct hknpCharacterRigidBody
 {
     uint8_t pad0[0x10];
-    int m10; // +0x10
+    int m_bodyId; // +0x10
     uint8_t pad14[0xc];
-    Object2* m20; // +0x20
+    hknpWorld* m_world; // +0x20
 };
 
-struct Object2
+struct hknpWorld
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* m_bodyManager_m_bodies_m_data; // +0x20
     uint8_t pad28[0x478];
-    Object4* m4a0; // +0x4a0
+    hknpDeactivationManager* m_deactivationManager; // +0x4a0
     uint8_t pad4a8[0x1e8];
-    unsigned char m690; // +0x690
+    unsigned char m_threadSafetyCheck[0x38]; // +0x690
 };
 
 struct Object3
@@ -3645,10 +3645,10 @@ struct Object3
     int m78; // +0x78
 };
 
-struct Object4
+struct hknpDeactivationManager
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* m_deactivatedIslands_m_data; // +0x18
 };
 
 struct Object5
@@ -3657,34 +3657,34 @@ struct Object5
     unsigned char m59; // +0x59
 };
 
-struct Object6
+struct hkBool
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 void hknpThreadSafetyCheck_acquireReadAccess(void*, void*);
 void hknpThreadSafetyCheck_releaseReadAccess(void*);
 
-void* hknpCharacterRigidBody_isActive(Object* apArg1, Object6* apArg2)
+void* hknpCharacterRigidBody_isActive(hknpCharacterRigidBody* apArg1, hkBool* apArg2)
 {
-    Object2* value = apArg1->m20;
-    __int64 value2 = (__int64)apArg1->m10;
-    hknpThreadSafetyCheck_acquireReadAccess(&apArg1->m20->m690, apArg2);
-    Object3* value3 = (Object3*)((uint8_t*)value->m20 + (value2 * 144));
-    hknpThreadSafetyCheck_releaseReadAccess(&value->m690);
+    hknpWorld* value = apArg1->m_world;
+    __int64 value2 = (__int64)apArg1->m_bodyId;
+    hknpThreadSafetyCheck_acquireReadAccess(apArg1->m_world->m_threadSafetyCheck, apArg2);
+    Object3* value3 = (Object3*)((uint8_t*)value->m_bodyManager_m_bodies_m_data + (value2 * 144));
+    hknpThreadSafetyCheck_releaseReadAccess(value->m_threadSafetyCheck);
     if ((value3->m40 & 8) == 0)
     {
-        Object5* sub = (Object5*)((void**)apArg1->m20->m4a0->m18)[(__int64)value3->m78];
+        Object5* sub = (Object5*)((void**)apArg1->m_world->m_deactivationManager->m_deactivatedIslands_m_data)[(__int64)value3->m78];
         if (sub->m59 != 0)
         {
-            apArg2->m0 = 1;
+            apArg2->m_bool = 1;
             return apArg2;
         }
-        apArg2->m0 = 0;
+        apArg2->m_bool = 0;
     }
     else
     {
-        apArg2->m0 = 1;
+        apArg2->m_bool = 1;
     }
     return apArg2;
 }
@@ -3753,24 +3753,24 @@ struct ContactPointInfo
     __m128 columns[4];
 };
 
-struct MatrixArray
+struct hkArray_hknpCharacterRigidBody_ContactPointInfo
 {
-    ContactPointInfo* entries;
-    int32_t count;
-    int32_t capacityAndFlags;
+    ContactPointInfo* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 extern HeapAllocator hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserveMore(HeapAllocator* allocator, MatrixArray* array, uint32_t elementSize);
+void hkArrayUtil_reserveMore(HeapAllocator* allocator, hkArray_hknpCharacterRigidBody_ContactPointInfo* array, uint32_t elementSize);
 
-void hkArray_pushBack_hknpCharacterRigidBody(MatrixArray* array, const ContactPointInfo& e)
+void hkArray_pushBack_hknpCharacterRigidBody(hkArray_hknpCharacterRigidBody_ContactPointInfo* array, const ContactPointInfo& e)
 {
-    if (array->count == (array->capacityAndFlags & 0x3fffffff))
+    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
     {
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, sizeof(ContactPointInfo));
     }
-    new (array->entries + array->count) ContactPointInfo(e);
-    ++array->count;
+    new (array->m_data + array->m_size) ContactPointInfo(e);
+    ++array->m_size;
 }
 }   // namespace ns_hkArray_pushBack_hknpCharacterRigidBody
 
@@ -3778,8 +3778,8 @@ void hkArray_pushBack_hknpCharacterRigidBody(MatrixArray* array, const ContactPo
 namespace ns_hkArray_reserve_hknpCharacterRigidBody {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
-struct hkArray32 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArray_reserve_hknpCharacterRigidBody(hkArray32* self, int32_t* res, int size) {
+struct hkArray_hknpCharacterRigidBody_ContactPointInfo { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
+int32_t* hkArray_reserve_hknpCharacterRigidBody(hkArray_hknpCharacterRigidBody_ContactPointInfo* self, int32_t* res, int size) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
     if (cap < size) {
         int cap2 = cap + cap;

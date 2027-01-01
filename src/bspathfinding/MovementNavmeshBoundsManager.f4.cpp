@@ -22,16 +22,16 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer(const BSTSmartPointer& a_other) : ptr(a_other.ptr)
+    BSTSmartPointer(const BSTSmartPointer& a_other) : pPtr(a_other.pPtr)
     {
-        if (a_other.ptr) {
-            _InterlockedIncrement(&a_other.ptr->refCount);
+        if (a_other.pPtr) {
+            _InterlockedIncrement(&a_other.pPtr->refCount);
         }
     }
     void* operator new(size_t, void* a_where) { return a_where; }
     void operator delete(void*, void*) {}
 
-    T* ptr;
+    T* pPtr;
 };
 
 typedef BSTSmartPointer<NavmeshBoundsBuildObstacleOperation, BSTSmartPointerIntrusiveRefCount> OperationPtr;
@@ -56,17 +56,17 @@ public:
 
 
     uint32_t unk00;
-    BSSpinLock lock;            // +0x04
+    BSSpinLock Lock;            // +0x04
     uint32_t unk0c;
-    PtrArray items;   // +0x10
+    PtrArray spBuildObstacleQueriesA;   // +0x10
 };
 
 // src: PC_PDB_2019 0x142531df0
 // Appends a new reference to the obstacle operation, under the lock; always true.
 bool MovementNavmeshBoundsManager::AddOperation(OperationPtr& aspObstacleQuery)
 {
-    BSAutoLock<BSSpinLock> guard(lock);
-    items.Push(aspObstacleQuery);
+    BSAutoLock<BSSpinLock> guard(Lock);
+    spBuildObstacleQueriesA.Push(aspObstacleQuery);
     return true;
 }
 }   // namespace ns_MovementNavmeshBoundsManager_AddOperation
@@ -106,7 +106,7 @@ void BSTArray_Remove_NavmeshBoundsBuildObstacleOperation(void* array, uint32_t i
 
 struct MovementNavmeshBoundsManager {
     uint32_t unk00;
-    BSSpinLock lock;
+    BSSpinLock Lock;
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
     void Update();
@@ -135,7 +135,7 @@ void MovementNavmeshBoundsManager::Update()
     AllocationContextScope context;
     (&etMemContextS)[0] = 0x47;
     uint32_t index = 0u;
-    BSAutoLock<BSSpinLock> autoLock(lock);
+    BSAutoLock<BSSpinLock> autoLock(Lock);
 
     while (base.size != 0u)
     {

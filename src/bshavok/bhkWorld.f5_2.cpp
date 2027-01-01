@@ -57,16 +57,16 @@ struct hkMonitorStream {
 
 struct hkTaskGraph {
     hkTaskGraph()
-        : m_nodes(0), m_numNodes(0), m_nodesCapacityAndFlags(0x80000000), m_deps(0), m_numDeps(0), m_depsCapacityAndFlags(0x80000000)
+        : m_tasks_m_data(0), m_tasks_m_size(0), m_tasks_m_capacityAndFlags(0x80000000), m_dependencies_m_data(0), m_dependencies_m_size(0), m_dependencies_m_capacityAndFlags(0x80000000)
     {
     }
     ~hkTaskGraph();
-    void* m_nodes;
-    int m_numNodes;
-    int m_nodesCapacityAndFlags;
-    void* m_deps;
-    int m_numDeps;
-    int m_depsCapacityAndFlags;
+    void* m_tasks_m_data;
+    int m_tasks_m_size;
+    int m_tasks_m_capacityAndFlags;
+    void* m_dependencies_m_data;
+    int m_dependencies_m_size;
+    int m_dependencies_m_capacityAndFlags;
 };
 
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock* self);  // BSReadWriteLock::LockForWrite
@@ -223,7 +223,7 @@ public:
 class hknpBSWorld {
 public:
     char worldState[0x6d8];
-    BSReadWriteLock worldLock;  // 0x6d8
+    BSReadWriteLock WorldLock;  // 0x6d8
 };
 
 namespace BSJobs {
@@ -274,7 +274,7 @@ public:
         if (!bhkAutoWorldMark_UseEmptyMarks) {
             pWorld = apWorld->spWorldNP;
             if (pWorld)
-                BSReadWriteLock_LockForWrite(&pWorld->worldLock);
+                BSReadWriteLock_LockForWrite(&pWorld->WorldLock);
         } else {
             pWorld = 0;
             eMode = None;
@@ -284,9 +284,9 @@ public:
     {
         if (pWorld) {
             if (eMode == Read)
-                BSReadWriteLock_UnlockRead(&pWorld->worldLock);
+                BSReadWriteLock_UnlockRead(&pWorld->WorldLock);
             else
-                BSReadWriteLock_UnlockWrite(&pWorld->worldLock);
+                BSReadWriteLock_UnlockWrite(&pWorld->WorldLock);
         }
     }
 
@@ -296,10 +296,10 @@ private:
 };
 
 struct StepInput {
-    float fDeltaTime;        // 0x00
-    void* pStepAllocator;    // 0x08
-    unsigned uiNumThreads;   // 0x10
-    unsigned uiFlags;        // 0x14
+    float m_deltaTime;        // 0x00
+    void* m_stepLocalStreamAllocator;    // 0x08
+    unsigned m_numCpuThreads;   // 0x10
+    unsigned m_numSpuThreads;        // 0x14
 };
 
 // The step lambdas' closures (captures in capture order) and the StepHelper instances they are passed to.
@@ -310,16 +310,16 @@ struct BeforeAnyStep {
     BeforeAnyStep() {}  // a capture-less closure is not initialized (no byte store in the listing)
 };
 struct CollideStep {
-    hknpBSWorld* pWorld;
-    StepInput* pStepInput;
-    hknpSolverData** ppCollideData;
+    hknpBSWorld* pnpWorld;
+    StepInput* stepInput;
+    hknpSolverData** pcollideData;
 };
 struct BetweenCollideAndSolveStep {
     BetweenCollideAndSolveStep() {}  // a capture-less closure is not initialized (no byte store in the listing)
 };
 struct SolveStep {
-    hknpBSWorld* pWorld;
-    hknpSolverData** ppCollideData;
+    hknpBSWorld* pnpWorld;
+    hknpSolverData** pcollideData;
 };
 struct AfterAnyStep {
     AfterAnyStep() {}  // a capture-less closure is not initialized (no byte store in the listing)
@@ -396,10 +396,10 @@ bool bhkWorld::Update(unsigned auiUpdateFlags)
         TheadLocalColObjDeferredReleaseA.SetSize(numThreads + 1);
 
         StepInput stepInput;
-        stepInput.fDeltaTime = fDelta;
-        stepInput.pStepAllocator = pStepLocalAlloc;
-        stepInput.uiFlags = 0;
-        stepInput.uiNumThreads = numThreads + 1;
+        stepInput.m_deltaTime = fDelta;
+        stepInput.m_stepLocalStreamAllocator = pStepLocalAlloc;
+        stepInput.m_numSpuThreads = 0;
+        stepInput.m_numCpuThreads = numThreads + 1;
         hkTaskGraph taskGraph;
         BSJobs::JobList* pJobList = BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem->pJobList;
         {

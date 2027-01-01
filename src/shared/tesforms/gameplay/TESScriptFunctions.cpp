@@ -123,10 +123,10 @@ namespace ns_TESScriptFunctions_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -136,10 +136,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool TESScriptFunctions_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -154,16 +154,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int TESScriptFunctions_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -187,8 +187,8 @@ public:
 };
 
 struct Callback {
-    bool*              result;   // 00
-    Checker* checker;  // 08
+    bool*              bres;   // 00
+    Checker* __this;  // 08
 
     uint32_t TESScriptFunctions_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
@@ -196,7 +196,7 @@ struct Callback {
 uint32_t Callback::TESScriptFunctions_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
-        *result &= checker->Unk04(a_item);
+        *bres &= __this->Unk04(a_item);
     }
     return 1;
 }
@@ -306,45 +306,45 @@ inline Heap *getHeap() {
     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
   return &MemoryManager_Instance_cbuffer;
 }
-struct ScriptString {
-  char *data;
-  unsigned short length, capacity;
+struct BSStringT_char_1 {
+  char *pString;
+  unsigned short sLen, sMaxLen;
   void assign(const char *text) {
     size_t characters = strlen(text);
     size_t required = characters + 1;
-    char *oldData = data;
-    if (required > capacity) {
-      size_t bytes = smaller<size_t>(required, size_t(-1) / sizeof(*data));
-      data = static_cast<char *>(MemoryManager_Allocate(getHeap(), bytes, 0, false));
-      size_t allocated = data ? bytes : 0;
-      capacity = static_cast<unsigned short>(
+    char *oldData = pString;
+    if (required > sMaxLen) {
+      size_t bytes = smaller<size_t>(required, size_t(-1) / sizeof(*pString));
+      pString = static_cast<char *>(MemoryManager_Allocate(getHeap(), bytes, 0, false));
+      size_t allocated = pString ? bytes : 0;
+      sMaxLen = static_cast<unsigned short>(
           allocated <= USHRT_MAX ? allocated : USHRT_MAX);
-      required = smaller<size_t>(required, capacity);
+      required = smaller<size_t>(required, sMaxLen);
     }
     if (required <= characters)
       characters = required - 1;
-    if (data) {
-      if (capacity >= 1) {
-        size_t available = smaller<size_t>(characters, capacity);
-        if (text + characters > data && data + available > text)
-          memmove_s(data, available, text, characters);
+    if (pString) {
+      if (sMaxLen >= 1) {
+        size_t available = smaller<size_t>(characters, sMaxLen);
+        if (text + characters > pString && pString + available > text)
+          memmove_s(pString, available, text, characters);
         else
-          memcpy_s(data, available, text, characters);
-        data[characters] = 0;
-        length = static_cast<unsigned short>(
+          memcpy_s(pString, available, text, characters);
+        pString[characters] = 0;
+        sLen = static_cast<unsigned short>(
             characters <= USHRT_MAX ? characters : USHRT_MAX);
       } else {
-        length = 0;
+        sLen = 0;
       }
-      if (oldData != data && oldData)
+      if (oldData != pString && oldData)
         MemoryManager_Deallocate(getHeap(), oldData, false);
     }
   }
   void BSStringT_char_1_DynamicMemoryManagementPol_Set(const char *text, size_t length);
 };
 struct ScriptParameter {
-  const char *name;
-  unsigned type, optional;
+  const char *pParamName;
+  unsigned eParamType, optional;
 };
 struct Reference;
 extern bool Script_ParseParameters(const ScriptParameter *, const char *, unsigned *,
@@ -354,7 +354,7 @@ extern const char *sOk_uValue_str;
 
 bool Script_BuildMessageBoxButtonsFromParameters(const ScriptParameter *, const char *apCompiledParams, Reference *apRefObject,
                    Reference *apContainer, Script *apScript, ScriptLocals *apScriptLocals,
-                   double *, unsigned &auiOffset, ScriptString *aButtons) {
+                   double *, unsigned &auiOffset, BSStringT_char_1 *aButtons) {
   short sButtonCount = *reinterpret_cast<const short *>(apCompiledParams + auiOffset);
   auiOffset += sizeof(sButtonCount);
   for (short n = 0; n < sButtonCount; ++n) {
@@ -490,20 +490,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetDistanceConditionFunction(void* found, void* extra, void* context);
@@ -554,20 +554,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetWithinActivateDistanceConditionFunction(void* found, void* extra, void* context);
@@ -969,7 +969,7 @@ class TESObjectREFR {
 public:
     virtual ~TESObjectREFR();
 
-    bool IsDisabled() const { return (m_formFlags >> 11) & 1; }
+    bool IsDisabled() const { return (iFormFlags >> 11) & 1; }
 
     TESObjectREFR* GetActionRef();     // the reference that activates this one by default
     bool GetAction(uint32_t flag);  // whether an activation flag is set
@@ -979,7 +979,7 @@ public:
         bool fromPrefab, bool looping);  // activates the reference
 
     uint8_t pad08[0x10 - 0x08];
-    uint32_t m_formFlags;               // 10 (bit 11: disabled)
+    uint32_t iFormFlags;               // 10 (bit 11: disabled)
 };
 
 extern TESObjectREFR* pPlayer_2;                // the player
@@ -1325,20 +1325,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetActorValueConditionFunction(void* found, void* extra, void* context);
@@ -1365,20 +1365,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetActorValuePercentConditionFunction(void* found, void* extra, void* context);
@@ -1405,20 +1405,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetPermanentActorValueConditionFunction(void* found, void* extra, void* context);
@@ -1445,20 +1445,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetBaseActorValueConditionFunction(void* found, void* extra, void* context);
@@ -1606,13 +1606,13 @@ public:
     virtual void GetFormEditorIDLength();
     virtual const char* GetFormEditorID();          // 1d0
 
-    bool IsEnumeration() const { return (m_avFlags >> 2) & 1; }
-    bool IsScriptLocked() const { return (m_avFlags >> 3) & 1; }
+    bool IsEnumeration() const { return (uFlags >> 2) & 1; }
+    bool IsScriptLocked() const { return (uFlags >> 3) & 1; }
 
     uint8_t pad08[0x16c - 0x08];
-    uint32_t m_avFlags;                 // 16c (bit 2: takes one of a fixed set of whole values, bit 3: not for scripts)
+    uint32_t uFlags;                 // 16c (bit 2: takes one of a fixed set of whole values, bit 3: not for scripts)
     uint8_t pad170[0x178 - 0x170];
-    uint32_t m_numEnumValues;           // 178
+    uint32_t uiEnumCount;           // 178
 };
 
 // stand-in: ActorValueOwner
@@ -1663,7 +1663,7 @@ bool Cmd_RestoreValue_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
 // @f4 0x1404f16b0  shared/tesforms/gameplay/TESScriptFunctions.cpp:2362
 namespace ns_Script_GetGameSettingFunction {
 struct SettingLookup {
-  Setting **result;
+  Setting **rValueStore;
 };
 struct SettingTable;
 struct SettingIndex {
@@ -1764,16 +1764,16 @@ public:
         uint32_t u;
         float f;
         char* s;
-    } value;          // 08
-    const char* name; // 10
+    } uValue;          // 08
+    const char* pKey; // 10
 };
 
 // Collects the setting a lookup finds.
-struct SettingFinder
+struct BSTBTreePolicy_ExtractValueFunctor
 {
-    explicit SettingFinder(Setting** a_result) : result(a_result) {}
+    explicit BSTBTreePolicy_ExtractValueFunctor(Setting** a_result) : rValueStore(a_result) {}
 
-    Setting** result;
+    Setting** rValueStore;
 };
 
 class SettingMap;
@@ -1798,7 +1798,7 @@ bool Script_ParseParameters(void* paramInfo, void* scriptData, uint32_t* opcodeO
 void SettingT_GameSettingCollection_InitCollection();
 BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
 void BSFixedString_dtor(BSFixedString* string);
-void BSTBTreePolicy_Search_Setting(SettingMap* map, BSFixedString* key, SettingFinder& finder);
+void BSTBTreePolicy_Search_Setting(SettingMap* map, BSFixedString* key, BSTBTreePolicy_ExtractValueFunctor& finder);
 int Setting_DataType(const char* name);
 void SettingHandlerMap_SettingUpdated(Setting* setting);
 void Setting_operator_assign_char(Setting* setting, const char* text);
@@ -1812,7 +1812,7 @@ inline Setting* GetGameSetting(const char* settingName)
     Setting* setting = 0;
     BSFixedString name;
     BSFixedString* key = BSFixedString_ctor_char(&name, settingName);
-    SettingFinder finder(&setting);
+    BSTBTreePolicy_ExtractValueFunctor finder(&setting);
     if (collection->settings)
         BSTBTreePolicy_Search_Setting(collection->settings, key, finder);
     BSFixedString_dtor(&name);
@@ -1837,47 +1837,47 @@ bool Script_SetGameSettingFunction(void* apParameters, void* apCompiledParams, T
         return true;
     }
 
-    switch (Setting_DataType(setting->name)) {
+    switch (Setting_DataType(setting->pKey)) {
     case Setting::kType_Int:
-        setting->value.i = atoi(settingValue);
+        setting->uValue.i = atoi(settingValue);
         SettingHandlerMap_SettingUpdated(setting);
         if (Script_m_bSystemOutput)
-            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GameSetting %s >> %i", setting->name, setting->value.i);
+            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GameSetting %s >> %i", setting->pKey, setting->uValue.i);
         return true;
     case Setting::kType_UInt:
-        setting->value.u = atoi(settingValue);
+        setting->uValue.u = atoi(settingValue);
         SettingHandlerMap_SettingUpdated(setting);
         if (Script_m_bSystemOutput)
-            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GameSetting %s >> %u", setting->name, setting->value.u);
+            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GameSetting %s >> %u", setting->pKey, setting->uValue.u);
         return true;
     case Setting::kType_Float:
-        setting->value.f = (float)atof(settingValue);
+        setting->uValue.f = (float)atof(settingValue);
         SettingHandlerMap_SettingUpdated(setting);
         if (Script_m_bSystemOutput)
-            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GameSetting %s >> %.2f", setting->name, setting->value.f);
+            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GameSetting %s >> %.2f", setting->pKey, setting->uValue.f);
         return true;
     case Setting::kType_String:
         Setting_operator_assign_char(setting, settingValue);
         if (Script_m_bSystemOutput)
-            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GameSetting %s >> '%s'", setting->name, setting->value.s);
+            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GameSetting %s >> '%s'", setting->pKey, setting->uValue.s);
         return true;
     case Setting::kType_RGB:
-        setting->value.u = strtoul(settingValue, 0, 16) << 8;
+        setting->uValue.u = strtoul(settingValue, 0, 16) << 8;
         SettingHandlerMap_SettingUpdated(setting);
         if (Script_m_bSystemOutput)
-            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GameSetting %s >> %06x", setting->name, setting->value.u >> 8);
+            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GameSetting %s >> %06x", setting->pKey, setting->uValue.u >> 8);
         return true;
     case Setting::kType_RGBA:
-        setting->value.u = strtoul(settingValue, 0, 16);
+        setting->uValue.u = strtoul(settingValue, 0, 16);
         SettingHandlerMap_SettingUpdated(setting);
         if (Script_m_bSystemOutput)
-            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GameSetting %s >> %08x", setting->name, setting->value.u);
+            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GameSetting %s >> %08x", setting->pKey, setting->uValue.u);
         return true;
     case Setting_SETTING_TYPE::ST_BINARY:
-        setting->value.b = atoi(settingValue) != 0;
+        setting->uValue.b = atoi(settingValue) != 0;
         SettingHandlerMap_SettingUpdated(setting);
         if (Script_m_bSystemOutput)
-            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GameSetting %s >> %i", setting->name, setting->value.i);
+            ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GameSetting %s >> %i", setting->pKey, setting->uValue.i);
         return true;
     default:
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GameSetting %s >> UNKNOWN TYPE", settingName);
@@ -1899,8 +1899,8 @@ struct Setting {
         float number;
         const char* string;
         uint32_t color;
-    } value;
-    const char* name;
+    } uValue;
+    const char* pKey;
 };
 
 bool Script_ParseParameters(const ScriptParameter*, const void*, uint32_t*, TESObjectREFR*,
@@ -1934,29 +1934,29 @@ bool GetINISetting(const ScriptParameter* apParameters, const void* apCompiledPa
         return true;
     }
 
-    switch (Setting_DataType(setting->name)) {
+    switch (Setting_DataType(setting->pKey)) {
     case Setting::Integer:
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "INISetting %s >> %i", settingName, setting->value.integer);
-        *afReturnValue = static_cast<float>(setting->value.integer);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "INISetting %s >> %i", settingName, setting->uValue.integer);
+        *afReturnValue = static_cast<float>(setting->uValue.integer);
         break;
     case Setting::Float:
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "INISetting %s >> %.2f", settingName, setting->value.number);
-        *afReturnValue = setting->value.number;
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "INISetting %s >> %.2f", settingName, setting->uValue.number);
+        *afReturnValue = setting->uValue.number;
         break;
     case Setting::String:
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "INISetting %s >> '%s'", settingName, setting->value.string);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "INISetting %s >> '%s'", settingName, setting->uValue.string);
         break;
     case Setting_SETTING_TYPE::ST_BINARY:
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "INISetting %s >> %i", settingName, setting->value.boolean ? 1 : 0);
-        *afReturnValue = static_cast<float>(setting->value.boolean);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "INISetting %s >> %i", settingName, setting->uValue.boolean ? 1 : 0);
+        *afReturnValue = static_cast<float>(setting->uValue.boolean);
         break;
     case Setting::RGB:
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "INISetting %s >> %06x", settingName, setting->value.color >> 8);
-        *afReturnValue = static_cast<float>(setting->value.color >> 8);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "INISetting %s >> %06x", settingName, setting->uValue.color >> 8);
+        *afReturnValue = static_cast<float>(setting->uValue.color >> 8);
         break;
     case Setting::RGBA:
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "INISetting %s >> %08x", settingName, setting->value.color);
-        *afReturnValue = static_cast<float>(setting->value.color);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "INISetting %s >> %08x", settingName, setting->uValue.color);
+        *afReturnValue = static_cast<float>(setting->uValue.color);
         break;
     default:
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "INISetting %s >> UNKNOWN TYPE", settingName);
@@ -1977,15 +1977,15 @@ class TBO_InstanceData {
 public:
     virtual ~TBO_InstanceData();
 
-    volatile long m_refCount;           // 08
+    volatile long uiRefCount;           // 08
 };
 
 // stand-in: BGSObjectInstance (an object with its instance data)
 struct BGSObjectInstance {
     void BGSObjectInstance_ctor_TESForm(TESForm* object, TBO_InstanceData* data);    // the constructor
 
-    TESForm* m_object;                  // 00
-    TBO_InstanceData* m_instanceData;   // 08
+    TESForm* pObject;                  // 00
+    TBO_InstanceData* spInstanceData;   // 08
 };
 
 // stand-in: HitData (what a hit did)
@@ -1994,9 +1994,9 @@ struct HitData {
     void HitData_dtor();               // the destructor
 
     uint8_t pad00[0xc4];
-    uint32_t m_flags;                   // c4
+    uint32_t uiFlags;                   // c4
     uint8_t padc8[0xd0 - 0xc8];
-    uint32_t m_dealtDamage;             // d0
+    uint32_t eDamageLimb;             // d0
     uint8_t padd4[0xe0 - 0xd4];
 };
 
@@ -2354,12 +2354,12 @@ bool Cmd_KillActor_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
                 HitData hitData;
                 hitData.HitData_ctor();
                 pActor->m_actorValueOwner.ModActorValue(2, value, pActor->m_actorValueOwner.GetActorValue(value));
-                hitData.m_flags |= 0x80;
-                hitData.m_dealtDamage = 0;
+                hitData.uiFlags |= 0x80;
+                hitData.eDamageLimb = 0;
                 pActor->DismemberLimbs(hitData, source, BGSBodyPartDefs::CAUSE_OF_DEATH_EXPLOSION, false, false, false);
                 hitData.HitData_dtor();
-                TBO_InstanceData* instanceData = source.m_instanceData;
-                if (instanceData && _InterlockedDecrement(&instanceData->m_refCount) == 0)
+                TBO_InstanceData* instanceData = source.spInstanceData;
+                if (instanceData && _InterlockedDecrement(&instanceData->uiRefCount) == 0)
                     delete instanceData;
             }
         }
@@ -2730,16 +2730,16 @@ public:
     virtual void SetActorStartingPosition();
     virtual void SetLifeState(uint32_t state);     // 828
 
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
     TESWorldSpace* GetWorldSpace();     // the reference's worldspace
     void MoveRefToNewSpace(TESObjectCELL* cell, TESWorldSpace* worldSpace);    // sets the reference's cell
     void SetLocationOnReference(const NiPoint3* position);  // moves the reference
     void MoveToEditorLocation(void* arg1, void* arg2);    // moves the reference to its editor location
 
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
     uint8_t pad1b[0xb8 - 0x1b];
-    TESObjectCELL* m_parentCell;        // b8
+    TESObjectCELL* pParentCell;        // b8
     uint8_t padc0[0xd0 - 0xc0];
     NiPoint3 m_position;                // d0
 };
@@ -2790,7 +2790,7 @@ bool Cmd_ResetReference_Execute(const SCRIPT_PARAMETER* apParameters, const char
                     return true;
                 }
                 actor->SetPosition(&ptargRef->m_position, true);
-                TESObjectCELL* cell = ptargRef->m_parentCell;
+                TESObjectCELL* cell = ptargRef->pParentCell;
                 actor->MoveRefToNewSpace(cell, ptargRef->GetWorldSpace());
                 actor->Resurrect(true, true);
                 return true;
@@ -2805,7 +2805,7 @@ bool Cmd_ResetReference_Execute(const SCRIPT_PARAMETER* apParameters, const char
             thisObj->SetLocationOnReference(&ptargRef->m_position);
         else
             thisObj->MoveToEditorLocation(0, 0);
-        TESObjectCELL* cell = thisObj->m_parentCell;
+        TESObjectCELL* cell = thisObj->pParentCell;
         if (cell) {
             if (thisObj->vf460() && !tes_2->IsCellLoaded(cell, false)) {
                 thisObj->Set3D(false, true);
@@ -2846,13 +2846,13 @@ public:
     virtual void GetFormEditorIDLength();
     virtual const char* GetFormEditorID();          // 1d0
 
-    bool IsEnumeration() const { return (m_avFlags >> 2) & 1; }
-    bool IsScriptLocked() const { return (m_avFlags >> 3) & 1; }
+    bool IsEnumeration() const { return (uFlags >> 2) & 1; }
+    bool IsScriptLocked() const { return (uFlags >> 3) & 1; }
 
     uint8_t pad08[0x16c - 0x08];
-    uint32_t m_avFlags;                 // 16c (bit 2: takes one of a fixed set of whole values, bit 3: not for scripts)
+    uint32_t uFlags;                 // 16c (bit 2: takes one of a fixed set of whole values, bit 3: not for scripts)
     uint8_t pad170[0x178 - 0x170];
-    uint32_t m_numEnumValues;           // 178
+    uint32_t uiEnumCount;           // 178
 };
 
 // stand-in: ActorValueOwner
@@ -3075,7 +3075,7 @@ namespace ns_Script_RotateFunction {
 class NiAVObject {
 public:
     uint8_t pad00[0x30];
-    NiMatrix3 m_localRotate;            // 30
+    NiMatrix3 m_kLocal_m_Rotate;            // 30
 };
 
 // stand-in: TESObjectREFR (virtuals up to the 3D getter)
@@ -3162,7 +3162,7 @@ bool Cmd_Rotate_Execute(const SCRIPT_PARAMETER* apParameters, const char* apComp
             case 'Y': apRefObject->SetAngleOnReferenceY(fAngle); break;
             case 'Z': apRefObject->SetAngleOnReferenceZ(fAngle); break;
             }
-            obj3D->m_localRotate = apRefObject->GetOrientation();
+            obj3D->m_kLocal_m_Rotate = apRefObject->GetOrientation();
         }
     }
     return true;
@@ -3453,7 +3453,7 @@ public:
 	uint64_t unk048;  // 048
 	uint64_t unk050;  // 050
 	uint64_t unk058;  // 058
-	uint64_t unk060;  // 060
+	uint64_t mLock;  // 060
 	uint64_t pSinksA_pBuffer;  // 068
 	uint64_t unk070;  // 070
 	uint64_t unk078;  // 078
@@ -3637,7 +3637,7 @@ public:
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    NiPoint3 translate60;
+    NiPoint3 m_kLocal_m_Translate;
 };
 
 struct NiUpdateData {
@@ -3802,7 +3802,7 @@ public:
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
@@ -3857,7 +3857,7 @@ void Script_SetPosBase(TESObjectREFR* apRefObject, char acAxis, float afValue)
 
         NiAVObject* node = apRefObject->Get3D();
         if (node) {
-            node->translate60 = pos;
+            node->m_kLocal_m_Translate = pos;
             bhkNPCollisionObject_ResetSim(node, true);
             NiUpdateData UpdateData;
             UpdateData.fTime = 0.0f;
@@ -3876,12 +3876,12 @@ namespace ns_Script_SetAngleBase {
 
 // Parameters of a scene graph update.
 struct NiUpdateData {
-    NiUpdateData() : fTime(0.0f), pCamera(0), pCuller(0), uiFlags(0) {}
+    NiUpdateData() : fTime(0.0f), pCamera(0), pCuller(0), FadeNodeDepth(0) {}
 
     float fTime;
     NiCamera* pCamera;
     void* pCuller;
-    uint32_t uiFlags;
+    uint32_t FadeNodeDepth;
 };
 
 class NiAVObject {
@@ -3889,7 +3889,7 @@ public:
     void NiAVObject_Update(NiUpdateData& arData);  // Update
 
     uint8_t objectData[0x30];
-    NiMatrix3 localRotate;
+    NiMatrix3 m_kLocal_m_Rotate;
 };
 
 class bhkNPCollisionObject {
@@ -3944,7 +3944,7 @@ void Script::SetAngleBase(TESObjectREFR* apRefObject, char acAxis, float afValue
     NiAVObject* obj3D = apRefObject->Get3D();
     if (obj3D) {
         NiMatrix3 rot;
-        obj3D->localRotate = apRefObject->GetOrientation(rot);
+        obj3D->m_kLocal_m_Rotate = apRefObject->GetOrientation(rot);
         bhkNPCollisionObject::ResetSim(obj3D, true);
         NiUpdateData UpdateData;
         obj3D->NiAVObject_Update(UpdateData);
@@ -4000,12 +4000,12 @@ extern "C" void SetRBMass();
 
 // The parameter block passed to the callback.  src: reasoned name
 struct Params {
-    uint64_t m_uField00;   // +0x00
-    uint32_t m_uField08;   // +0x08
+    uint64_t pWorld;   // +0x00
+    uint32_t eAction;   // +0x08
     uint8_t m_pad00c[4];
     float m_fField10;      // +0x10
     uint8_t m_pad014[0x24];
-    uint8_t m_ucField38;   // +0x38
+    uint8_t bRecurse;   // +0x38
 };
 
 // Applies the effect through the callback.  src: reasoned name
@@ -4013,9 +4013,9 @@ void Script_SetRigidBodyMassBase(Effect* self, float value)
 {
     Params params;
     params.m_fField10 = value;
-    params.m_uField00 = 0;
-    params.m_uField08 = 0xb;
-    params.m_ucField38 = 1;
+    params.pWorld = 0;
+    params.eAction = 0xb;
+    params.bRecurse = 1;
 
     void* result = self->m_pVTable->GetResult(self, value);
     bhkWorld_DoObjects(result, &params, SetRBMass);
@@ -4081,7 +4081,7 @@ public:
   BSFixedString(const char *apString) throw();
   ~BSFixedString() throw();
   const char *QString() const throw();
-  const char *pString;
+  const char *pData;
 };
 
 class NiControllerSequence {
@@ -4097,20 +4097,20 @@ public:
     methods->Deactivate(this, fEaseOutTime, bTransition);
   }
   char pad08[8];
-  BSFixedString name;
+  BSFixedString m_kName;
   char pad18[0x54];
-  float fOffset;
+  float m_fOffset;
 };
 
 class NiControllerManager {
 public:
   static NiControllerManager *GetNiControllerManager(const NiObjectNET *apObject) throw();
   char pad00[0x10];
-  unsigned short usFlags;
+  unsigned short m_uFlags;
   char pad12[0x3e];
-  NiControllerSequence **ppSequences;
-  unsigned short usSequenceCapacity;
-  unsigned short usSequenceCount;
+  NiControllerSequence **m_kSequenceArray_m_pBase;
+  unsigned short m_kSequenceArray_m_usMaxSize;
+  unsigned short m_kSequenceArray_m_usSize;
 };
 extern NiControllerSequence *NiControllerManager_GetSequenceByName(NiControllerManager *self,
                                            const BSFixedString &kName) throw();
@@ -4167,17 +4167,17 @@ bool Script::PlayGroupFunction(const SCRIPT_PARAMETER *apParameters,
           NiControllerSequence *pseq =
               NiControllerManager_GetSequenceByName(pmanager, BSFixedString(animGroupInfo[eAnimGroup]));
           if (pseq) {
-            for (unsigned int i = 0; i < pmanager->usSequenceCount; ++i) {
-              NiControllerSequence *pOther = pmanager->ppSequences[i];
-              if (_stricmp(pOther->name.QString(), animGroupInfo[0]))
+            for (unsigned int i = 0; i < pmanager->m_kSequenceArray_m_usSize; ++i) {
+              NiControllerSequence *pOther = pmanager->m_kSequenceArray_m_pBase[i];
+              if (_stricmp(pOther->m_kName.QString(), animGroupInfo[0]))
                 pOther->Deactivate(0.0f, false);
             }
             if (iFlags)
               pseq->Activate(0, true, 1.0f, iFlags * 0.1f, 0, false);
             else
               pseq->Activate(0, false, 1.0f, 0.0f, 0, false);
-            pseq->fOffset = -FLT_MAX;
-            pmanager->usFlags |= 8;
+            pseq->m_fOffset = -FLT_MAX;
+            pmanager->m_uFlags |= 8;
           }
         }
       }
@@ -4471,14 +4471,14 @@ public:
     void* GetCrimeTrackingFaction();
     void SetPlayerResistingArrest(bool arg1, void* arg2);
 
-    bool IsFlag30() const { return (m_flags2d0 >> 30) & 1; }
+    bool IsFlag30() const { return (m_uFlags >> 30) & 1; }
 
     uint8_t pad08[0x2d0 - 0x08];
-    uint32_t m_flags2d0;                // 2d0
+    uint32_t m_uFlags;                // 2d0
     uint8_t pad2d4[0x300 - 0x2d4];
-    AIProcess* m_currentProcess;        // 300
+    AIProcess* pCurrentProcess;        // 300
     uint8_t pad308[0x328 - 0x308];
-    CombatController* m_combatController;   // 328
+    CombatController* pCombatController;   // 328
 };
 
 // stand-in: PlayerCharacter
@@ -4508,8 +4508,8 @@ bool Cmd_StartCombat_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
         return false;
     if (apRefObject && apRefObject != TESObjectREFR_pPlayerRefr) {
         Actor* pAttacker = dynamic_cast<Actor*>(apRefObject);
-        if (pAttacker && !pAttacker->IsDead(false) && pTarget && !pTarget->IsDead(false) && pAttacker->m_currentProcess
-            && pTarget->m_currentProcess) {
+        if (pAttacker && !pAttacker->IsDead(false) && pTarget && !pTarget->IsDead(false) && pAttacker->pCurrentProcess
+            && pTarget->pCurrentProcess) {
             if (pAttacker->IsinDialogue() && pTarget != pPlayer_2)
                 return true;
             if (pTarget == pPlayer_2 && pPlayer_2->IsSleepingorResting()) {
@@ -4519,30 +4519,30 @@ bool Cmd_StartCombat_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
             bool bagressor = false;
             if (!pAttacker->IsFlag30()) {
                 bagressor = true;
-                if (pAttacker->m_currentProcess)
-                    pAttacker->m_currentProcess->SetIsAggressor(bagressor);
+                if (pAttacker->pCurrentProcess)
+                    pAttacker->pCurrentProcess->SetIsAggressor(bagressor);
             }
             if (!pAttacker->IsInCombatantFaction() && !bagressor)
                 pAttacker->SetPlayerResistingArrest(true, pAttacker->GetCrimeTrackingFaction());
-            if (!pAttacker->m_combatController || !pAttacker->m_combatController->IsActoraCombatTarget(pTarget)) {
-                if (pAttacker->m_currentProcess) {
-                    pAttacker->m_currentProcess->EnterCombat(pAttacker, pTarget, 0);
-                    if (pAttacker->m_combatController)
-                        pAttacker->m_combatController->SetInactive(false);
+            if (!pAttacker->pCombatController || !pAttacker->pCombatController->IsActoraCombatTarget(pTarget)) {
+                if (pAttacker->pCurrentProcess) {
+                    pAttacker->pCurrentProcess->EnterCombat(pAttacker, pTarget, 0);
+                    if (pAttacker->pCombatController)
+                        pAttacker->pCombatController->SetInactive(false);
                 }
             }
-            if (pAttacker->m_combatController) {
+            if (pAttacker->pCombatController) {
                 if (uiflags) {
                     CombatPackage* package = 0;
                     void* memory = AllocateDefaultAlignedBytes(sizeof(CombatPackage));
                     if (memory)
-                        package = ((CombatPackage*)memory)->CombatTargetSelectorPreferred_ctor(pAttacker->m_combatController, pTarget, CombatTargetSelector_PRIORITY::LOW);
-                    pAttacker->m_combatController->SetDefaultTargetSelector(package);
+                        package = ((CombatPackage*)memory)->CombatTargetSelectorPreferred_ctor(pAttacker->pCombatController, pTarget, CombatTargetSelector_PRIORITY::LOW);
+                    pAttacker->pCombatController->SetDefaultTargetSelector(package);
                 }
-                if (pAttacker->m_currentProcess->GetCurrentPackageSpell()) {
+                if (pAttacker->pCurrentProcess->GetCurrentPackageSpell()) {
                     ActorPackageHandler* handler = pAttacker->GetMagicCaster(4);
                     if (handler)
-                        handler->MagicCaster_CastSpell(pAttacker->m_currentProcess->GetCurrentPackageSpell(), pAttacker, 0);
+                        handler->MagicCaster_CastSpell(pAttacker->pCurrentProcess->GetCurrentPackageSpell(), pAttacker, 0);
                 }
             }
         }
@@ -4558,7 +4558,7 @@ class Actor;
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
     virtual ~TESObjectREFR();
     virtual void GetFormComponentType();
     virtual void InitializeDataComponent();
@@ -4818,13 +4818,13 @@ public:
     virtual void StopCombat();               // 800: stops the actor's combat
 
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: CombatController (what runs an actor's combat)
 struct CombatController {
     uint8_t pad00[0x189];
-    bool m_stopRequested;               // 189
+    bool bStopCombat;               // 189
 };
 
 class ExtraDataList;
@@ -4856,7 +4856,7 @@ bool Cmd_StopCombat_Execute(const SCRIPT_PARAMETER* apParameters, const char* ap
         Actor* pActor = apRefObject->AsActor();
         if (pActor) {
             if (pActor->m_combatController)
-                pActor->m_combatController->m_stopRequested = true;
+                pActor->m_combatController->bStopCombat = true;
             else if (pActor == TESObjectREFR_pPlayerRefr)
                 pActor->StopCombat();
             pActor->m_extraList->RemovePlayerCrimeListExtra(pActor);
@@ -5209,20 +5209,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetLOSConditionFunction(void* found, void* extra, void* context);
@@ -5327,7 +5327,7 @@ public:
 };
 
 
-class BSString
+class BSStringT_char_1
 {
 public:
     char*          pString;
@@ -5341,7 +5341,7 @@ namespace SendHUDMessage
     void ShowHUDMessage(char const* apText, char const* apUnused, bool abFlag1, bool abFlag2);
 }
 
-int FormatBSString(BSString* apString, char const* apFormat, ...);
+int FormatBSString(BSStringT_char_1* apString, char const* apFormat, ...);
 
 bool Script::AddSpellFunction(SCRIPT_PARAMETER const* apParameters, char const* apCompiledParams,
                               TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
@@ -5367,7 +5367,7 @@ bool Script::AddSpellFunction(SCRIPT_PARAMETER const* apParameters, char const* 
                                 pActor->GetBaseFullName());
                 if (pActor == pPlayer_2)
                 {
-                    BSString xstring;
+                    BSStringT_char_1 xstring;
                     xstring.pString = 0;
                     xstring.sLen = 0;
                     xstring.sMaxLen = 0;
@@ -5544,12 +5544,12 @@ public:
     virtual void AdjustItemWeight(); virtual void AddObjecttoContainer(); virtual void GetLookingAtLocation();
     virtual MagicCaster* GetMagicCaster(uint32_t source);    // 3e0
 
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
     uint8_t pad1b[0xb8 - 0x1b];
-    TESObjectCELL* m_parentCell;        // b8
+    TESObjectCELL* pParentCell;        // b8
 };
 
 // stand-in: Actor
@@ -5586,7 +5586,7 @@ bool Cmd_Cast_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompil
                 pcasterActor->SetSelectedSpell(icastingSource, pspell);
                 MagicCaster* pcaster = pcasterActor->GetMagicCaster(icastingSource);
                 if (pcaster) {
-                    TESObjectCELL* cell = apRefObject->m_parentCell;
+                    TESObjectCELL* cell = apRefObject->pParentCell;
                     if (cell && tes_2->TES_IsCellLoaded(cell, true) && tes_2->TES_IsCellLoaded(cell, false)) {
                         pcaster->MagicCaster_InterruptCast(false);
                         pcaster->CastSpellImmediate(pspell, false, ptarget, 1.0f, false, 0.0f, 0);
@@ -5944,13 +5944,13 @@ namespace ns_Script_PlaySoundFunction {
 
 // stand-in: BSSoundHandle
 struct BSSoundHandle {
-    BSSoundHandle() : m_soundID(0xffffffff), m_assumeSuccess(false), m_state(0) {}
+    BSSoundHandle() : iSoundID(0xffffffff), bAssumeSuccess(false), eState(0) {}
 
     bool Play();                   // plays the sound
 
-    uint32_t m_soundID;                 // 00
-    bool m_assumeSuccess;               // 04
-    uint8_t m_state;                    // 05
+    uint32_t iSoundID;                 // 00
+    bool bAssumeSuccess;               // 04
+    uint8_t eState;                    // 05
 };
 
 // stand-in: BSAudioManager
@@ -5993,7 +5993,7 @@ public:
     virtual ~TESForm();
 
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
     uint8_t pad1b[0x20 - 0x1b];
 };
 
@@ -6044,14 +6044,14 @@ public:
 
 // stand-in: BSSoundHandle
 struct BSSoundHandle {
-    BSSoundHandle() : m_soundID(0xffffffff), m_assumeSuccess(false), m_state(0) {}
+    BSSoundHandle() : iSoundID(0xffffffff), bAssumeSuccess(false), eState(0) {}
 
     bool SetObjectToFollow(NiAVObject* node);   // makes the sound follow a node
     bool Play();                   // plays the sound
 
-    uint32_t m_soundID;                 // 00
-    bool m_assumeSuccess;               // 04
-    uint8_t m_state;                    // 05
+    uint32_t iSoundID;                 // 00
+    bool bAssumeSuccess;               // 04
+    uint8_t eState;                    // 05
 };
 
 // stand-in: BSAudioManager
@@ -6073,7 +6073,7 @@ bool Cmd_PlaySound3D_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
 {
     TESForm* psoundForm = 0;
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &psoundForm)) {
-        if (apRefObject && apRefObject->Get3D() && psoundForm && psoundForm->m_formType == 0x84) {
+        if (apRefObject && apRefObject->Get3D() && psoundForm && psoundForm->cFormType == 0x84) {
             BSSoundHandle hsound;
             const float fdistance = BSAudioManager_QInstance()->GetListenerDistance(&apRefObject->m_position);
             BSAudioManager_QInstance()->GetSoundHandle(&hsound, (BGSSoundDescriptorForm*)psoundForm, fdistance, 0x11, 0);
@@ -6327,11 +6327,11 @@ public:
 
     void DecRefHandle()
     {
-        if ((_InterlockedDecrement(&m_refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 
-    volatile long m_refCount;           // 08
+    volatile long m_uiRefCount;           // 08
 };
 
 // stand-in: TESObjectREFR
@@ -6339,10 +6339,10 @@ class TESObjectREFR {
 public:
     virtual ~TESObjectREFR();
 
-    bool IsDisabled() const { return (m_flags >> 11) & 1; }
+    bool IsDisabled() const { return (iFormFlags >> 11) & 1; }
 
     uint8_t pad08[0x10 - 0x08];
-    uint32_t m_flags;                   // 10
+    uint32_t iFormFlags;                   // 10
     uint8_t pad14[0x20 - 0x14];
     BSHandleRefObject m_handleRefObject;    // 20
 };
@@ -6355,7 +6355,7 @@ class Actor : public TESObjectREFR {
 class ScriptLocals {
 public:
     uint8_t pad00[0x08];
-    uint8_t m_flags;                    // 08
+    uint8_t m_cFlags;                    // 08
 };
 
 // stand-in: ProcessLists (the actors in each process level)
@@ -6388,7 +6388,7 @@ bool Cmd_DisableAllActors_Execute(const SCRIPT_PARAMETER* apParameters, const ch
             if (actor) {
                 if (actor != self && !actor->IsDisabled()) {
                     Script_AddPendingDisabledReference(actor, false);
-                    apScriptLocals->m_flags |= 1;
+                    apScriptLocals->m_cFlags |= 1;
                 }
                 actor->m_handleRefObject.DecRefHandle();
             }
@@ -6406,14 +6406,14 @@ class TESForm {
 public:
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: TESObjectREFR (only the base object is used here)
 class TESObjectREFR : public TESForm {
 public:
     uint8_t pad20[0xe0 - 0x20];
-    TESForm* m_baseObject;              // e0
+    TESForm* data_pObjectReference;              // e0
 };
 
 // stand-in: an entry of the form type table (indexed by form type)
@@ -6445,7 +6445,7 @@ bool Cmd_GetIsFormType_Execute(const SCRIPT_PARAMETER* apParameters, const char*
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, input))
         return false;
 
-    if (!strcmp(formEnumString_0_pFormString[apRefObject->m_baseObject->m_formType].m_name, input))
+    if (!strcmp(formEnumString_0_pFormString[apRefObject->data_pObjectReference->cFormType].m_name, input))
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Get Is Form Type >> %0.2f", afReturnValue);
@@ -6848,12 +6848,12 @@ public:
     virtual void vf458();
     virtual NiObject* Get3D();     // 460
 
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
     uint8_t pad1b[0xe0 - 0x1b];
-    TESNPC* m_baseForm;                 // e0
+    TESNPC* data_pObjectReference;                 // e0
 };
 
 // stand-in: Actor
@@ -6885,7 +6885,7 @@ bool Cmd_SexChange_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
     if (apRefObject && apRefObject->AsActor())
         pactor = (Actor*)apRefObject;
     if (pactor && pactor->GetSex() != isex) {
-        TESNPC* pnpc = pactor->m_baseForm;
+        TESNPC* pnpc = pactor->data_pObjectReference;
         SEX newSex = SEX_MALE;
         NiObject* loaded = pactor->Get3D();
         if (loaded)
@@ -7020,20 +7020,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_SameFactionConditionFunction(void* found, void* extra, void* context);
@@ -7061,10 +7061,10 @@ struct ConditionState;
 
 struct ConditionContext
 {
-    ObjectReference* subject;
+    ObjectReference* pActionRef;
     void* parameters[11];
-    uint32_t flags;
-    bool swapSubjectAndTarget;
+    uint32_t uiExtraFormCount;
+    bool bOutDispFailure;
 };
 
 ConditionContext* ConditionCheckParams_ctor_TESObjectREFR(ConditionContext* context, ObjectReference* subject);
@@ -7096,20 +7096,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_SameSexConditionFunction(void* found, void* extra, void* context);
@@ -7184,20 +7184,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetDetectedConditionFunction(void* found, void* extra, void* context);
@@ -7252,20 +7252,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetItemCountConditionFunction(void* found, void* extra, void* context);
@@ -7318,20 +7318,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetKeywordItemCountConditionFunction(void* found, void* extra, void* context);
@@ -7358,20 +7358,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_WornApparelHasKeywordCountConditionFunction(void* found, void* extra, void* context);
@@ -7454,20 +7454,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_IsCurrentFurnitureRefConditionFunction(void* found, void* extra, void* context);
@@ -7495,20 +7495,20 @@ struct SCRIPT_PARAMETER;
 // Request block filled in place by ConditionCheckParams_ctor_TESObjectREFR (source pointer, then cleared state).
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_IsCurrentFurnitureObjConditionFunction(void* found, void* extra, void* context);
@@ -7535,20 +7535,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_CurrentFurnitureHasKeywordConditionFunction(void* found, void* extra, void* context);
@@ -7622,20 +7622,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetQuestRunningConditionFunction(void* found, void* extra, void* context);
@@ -7662,20 +7662,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetQuestCompletedConditionFunction(void* found, void* extra, void* context);
@@ -7728,10 +7728,10 @@ namespace ns_Script_SetNoBleedoutRecoveryFunction {
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
@@ -7864,20 +7864,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetStageConditionFunction(void* found, void* extra, void* context);
@@ -7924,18 +7924,18 @@ bool Cmd_GetStageDone_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
 // @f4 0x1404f8830  shared/tesforms/gameplay/TESScriptFunctions.cpp:6223
 namespace ns_Script_StartQuestFunction {
 struct Localm10;
-struct Type1_0;
+struct TESQuest;
 struct Localm18;
 
 struct Localm10
 {
-	Type1_0* p0;
+	TESQuest* p0;
 };
 
-struct Type1_0
+struct TESQuest
 {
 	char pad00[0xf8];
-	unsigned int uf8;
+	unsigned int uiEventID;
 };
 
 struct Localm18
@@ -7944,7 +7944,7 @@ struct Localm18
 };
 
 unsigned char Script_ParseParameters(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, void*);
-unsigned __int64 TESQuest_EnsureQuestStarted(Type1_0*, void*, unsigned char);
+unsigned __int64 TESQuest_EnsureQuestStarted(TESQuest*, void*, unsigned char);
 
 unsigned char Script_StartQuestFunction(unsigned __int64 apParameters, unsigned __int64 apCompiledParams, unsigned __int64 apRefObject, unsigned __int64 apContainer, unsigned __int64 apScript, unsigned __int64 apScriptLocals, void*, unsigned __int64 auiOffset)
 {
@@ -7956,14 +7956,14 @@ unsigned char Script_StartQuestFunction(unsigned __int64 apParameters, unsigned 
 	{
 	return (unsigned char)parseParameters;
 	}
-	Type1_0* v0 = pquest.p0;
+	TESQuest* v0 = pquest.p0;
 	unsigned __int64 v2;
 	v2 = parseParameters;
 	if (v0)
 	{
 	unsigned __int64 v1;
 	v1 = parseParameters;
-	if (v0->uf8 == 0xffffffff)
+	if (v0->uiEventID == 0xffffffff)
 	{
 	bthrowaway.u0 = 0;
 	unsigned __int64 ensureQuestStarted = TESQuest_EnsureQuestStarted(v0, &bthrowaway, 1);
@@ -8035,7 +8035,7 @@ public:
     char pad00[0xf4];
     uint8_t ucFlags;      // +0xf4, bit 0: start game enabled
     char padf5[3];
-    int32_t iInstanceID;  // +0xf8
+    int32_t uiEventID;  // +0xf8
 };
 
 namespace REFREventCallbacks
@@ -8056,14 +8056,14 @@ template <class T, class R = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer()
     {
-        T* p = pObject;
+        T* p = pPtr;
         if (p && _InterlockedDecrement((long*)&p->lRefCount) == 0)
             delete p;
     }
-    T* pObject;
+    T* pPtr;
 };
 
 // the std::_Func_base of a BSTThreadScrapFunction<void(BSFixedString&)>
@@ -8180,7 +8180,7 @@ bool Script::SetStageFunction(const SCRIPT_PARAMETER* apParameters, const char* 
     int stageIndex = 0;
     if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pquest, &stageIndex))
         return false;
-    if (!pquest || (pquest->ucFlags & 1) || pquest->iInstanceID == -1)
+    if (!pquest || (pquest->ucFlags & 1) || pquest->uiEventID == -1)
     {
         if (!Main_bGameSystemsShouldUpdate)
         {
@@ -8205,9 +8205,9 @@ class TESGlobal : public TESForm
 public:
     float GetValue() const { return fValue; }
 
-    char* pFormEditorID;          // 0x20 (BSStringT::pData)
-    uint16_t sFormEditorIDLen;    // 0x28
-    uint16_t sFormEditorIDMaxLen; // 0x2a
+    char* cFormEditorID_pString;          // 0x20 (BSStringT::pData)
+    uint16_t cFormEditorID_sLen;    // 0x28
+    uint16_t cFormEditorID_sMaxLen; // 0x2a
     uint32_t pad2C;               // 0x2c
     float fValue;                 // 0x30
 };
@@ -8220,7 +8220,7 @@ public:
     bool UpdateCurrentInstanceGlobal(TESGlobal* apGlobal);
     unsigned int GetCurrentInstanceID() const { return uiCurrentInstanceID; }
 
-    unsigned int uiLastVisitorID;                                      // 0x20 (BGSStoryManagerTreeForm)
+    unsigned int iLastVisitorID;                                      // 0x20 (BGSStoryManagerTreeForm)
     unsigned int pad24;                                                // 0x24
     void* pFullNameVftable;                                            // 0x28 (TESFullName / BaseFormComponent)
     BSFixedString cFullName;                                           // 0x30 (TESFullName)
@@ -8424,20 +8424,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetIsCurrentWeatherConditionFunction(void* found, void* extra, void* context);
@@ -8492,20 +8492,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetShouldAttackConditionFunction(void* found, void* extra, void* context);
@@ -8532,20 +8532,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetShouldHelpConditionFunction(void* found, void* extra, void* context);
@@ -8601,20 +8601,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetInCellConditionFunction(void* found, void* extra, void* context);
@@ -8669,20 +8669,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetInWorldspaceConditionFunction(void* found, void* extra, void* context);
@@ -8745,20 +8745,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetInSameCellConditionFunction(void* found, void* extra, void* context);
@@ -8834,20 +8834,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetIsRaceConditionFunction(void* found, void* extra, void* context);
@@ -8932,20 +8932,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetInFactionConditionFunction(void* found, void* extra, void* context);
@@ -9016,20 +9016,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetIsUsedItemConditionFunction(void* found, void* extra, void* context);
@@ -9078,20 +9078,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_IsInListConditionFunction(void* found, void* extra, void* context);
@@ -9118,20 +9118,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetIsRefConditionFunction(void* found, void* extra, void* context);
@@ -9158,20 +9158,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetFactionRankConditionFunction(void* found, void* extra, void* context);
@@ -9357,20 +9357,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetGlobalValueConditionFunction(void* found, void* extra, void* context);
@@ -9456,20 +9456,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetDeadCountConditionFunction(void* found, void* extra, void* context);
@@ -9496,7 +9496,7 @@ namespace ns_Script_AddMarkerToMap {
 struct ObjectRefHandle {
     ObjectRefHandle();
 
-    uint32_t m_handle;
+    uint32_t iBits;
 };
 
 // stand-in: TESObjectREFR (virtuals up to AddChange)
@@ -9855,11 +9855,11 @@ public:
     virtual void SetCombatGroup();
     virtual void CheckValidTarget();
     virtual bool InitiateDialogue(TESObjectREFR* other, void* first, void* second);  // 7A8
-    TESFileArray* SourceFiles_pArray;
-    uint32_t formFlags;    // 10
-    uint32_t formID;       // 14
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;    // 10
+    uint32_t iFormID;       // 14
     uint16_t sInGameFormFlags;
-    uint8_t formType;      // 1A
+    uint8_t cFormType;      // 1A
     uint8_t unk01B;
     uint32_t unk01C;
     void* unk020;
@@ -9890,7 +9890,7 @@ public:
     void* unk0E8;
     LOADED_REF_DATA* pLoadedData;
     BGSInventoryList* pInventoryList;
-    ExtraDataList* spExtraList_pPtr;
+    ExtraDataList* spExtraList;
     void* unk108;
     void* unk110;
     void* pPostUpdateDispelList;
@@ -10231,7 +10231,7 @@ bool Script_StartConversation(void* apParameters, void* apCompiledParams, TESObj
     bool bMove = false;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &ptarget, &ptopic, &pLocationSpeaker, &pLocationTarget, &bHeadTrack, &bMove))
         return false;
-    if (apRefObject && ptarget && !(bool)((apRefObject->formFlags >> 11) & 1) && !(bool)((ptarget->formFlags >> 11) & 1)) {
+    if (apRefObject && ptarget && !(bool)((apRefObject->iFormFlags >> 11) & 1) && !(bool)((ptarget->iFormFlags >> 11) & 1)) {
         PackageLocation tempFirstLoc;
         PackageLocation tempSecondLoc;
         PackageLocation* firstState = 0;
@@ -10246,11 +10246,11 @@ bool Script_StartConversation(void* apParameters, void* apCompiledParams, TESObj
             secondState = &tempSecondLoc;
             PackageLocation_SetLocReference(&tempSecondLoc, pLocationTarget);
         }
-        TESObjectREFR* actor = apRefObject->formType == 0x41 ? apRefObject : 0;
+        TESObjectREFR* actor = apRefObject->cFormType == 0x41 ? apRefObject : 0;
         TESObjectREFR* other = 0;
-        if (ptarget && ptarget->formType == 0x41)
+        if (ptarget && ptarget->cFormType == 0x41)
             other = ptarget;
-        if (actor && other && !(bool)((actor->formFlags >> 11) & 1) && !(bool)((other->formFlags >> 11) & 1) &&
+        if (actor && other && !(bool)((actor->iFormFlags >> 11) & 1) && !(bool)((other->iFormFlags >> 11) & 1) &&
             actor->actorState.GetLifeState() != 7) {
             PlayerCharacter* player = pPlayer_2;
             if (actor == player) {
@@ -10278,7 +10278,7 @@ namespace ns_Script_AddTopicFunction {
 // stand-in: TESTopic (only the data pointer is used here)
 struct TESTopic {
     uint8_t pad00[0x38];
-    BGSDialogueBranch* m_data;                  // 38
+    BGSDialogueBranch* pOwnerBranch;                  // 38
 };
 
 bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
@@ -10292,7 +10292,7 @@ bool Cmd_AddTopic_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCo
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &ptopic))
         return false;
     if (ptopic)
-        ptopic->m_data->uiFlags |= 1;
+        ptopic->pOwnerBranch->uiFlags |= 1;
     return true;
 }
 }   // namespace ns_Script_AddTopicFunction
@@ -10559,9 +10559,9 @@ public:
   char actorData[0x130 - sizeof(TESObjectREFR)];
   unsigned int actorState;
   char processState[0x300 - 0x134];
-  AIProcess *currentProcess;
+  AIProcess *pCurrentProcess;
   char voiceState[0x38c - 0x308];
-  float voiceTimer;
+  float fVoiceTimer;
 };
 class PlayerCharacter : public Actor {};
 class AIProcess {
@@ -10571,23 +10571,23 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
+  T *m_pObject;
   explicit NiPointer(const ObjectHandle &h) throw();
-  NiPointer() throw() : ptr(0) {}
-  NiPointer(const NiPointer &o) throw() : ptr(o.ptr) {
-    if (ptr)
-      ptr->IncRefCount();
+  NiPointer() throw() : m_pObject(0) {}
+  NiPointer(const NiPointer &o) throw() : m_pObject(o.m_pObject) {
+    if (m_pObject)
+      m_pObject->IncRefCount();
   }
   ~NiPointer() throw() {
-    if (ptr)
-      ptr->DecRefCount();
+    if (m_pObject)
+      m_pObject->DecRefCount();
   }
   void Set(T *value) throw() {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         value->IncRefCount();
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->DecRefCount();
     }
@@ -10616,13 +10616,13 @@ public:
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) ||
           ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) !=
+          (static_cast<unsigned>(spSmartPointerOut.m_pObject->refCount) >> 11) !=
               index) {
         aHandle.handle = 0;
         spSmartPointerOut.Set(0);
       }
     }
-    return spSmartPointerOut.ptr != 0;
+    return spSmartPointerOut.m_pObject != 0;
   }
 
   static bool GetSmartPointer(
@@ -10637,12 +10637,12 @@ public:
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) ||
           ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) !=
+          (static_cast<unsigned>(spSmartPointerOut.m_pObject->refCount) >> 11) !=
               index) {
         spSmartPointerOut.Set(0);
       }
     }
-    return spSmartPointerOut.ptr != 0;
+    return spSmartPointerOut.m_pObject != 0;
   }
 };
 
@@ -10663,12 +10663,12 @@ public:
   BSTArrayHeapAllocator responseBuffer;
   BSTArrayBase responses;
   TESTopicInfo *pInfo;
-  TESTopic *topic;
-  TESQuest* speakerData;
-  TESObjectREFR* response;
-  int responseIndex;
+  TESTopic *pTopic;
+  TESQuest* pQuest;
+  TESObjectREFR* pSpeaker;
+  int CurrentResponse;
   unsigned short flags;
-  bool state;
+  bool bSubtitle;
 };
 class BSSoundHandle {
 public:
@@ -10742,7 +10742,7 @@ typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
 
 template <>
 inline NiPointer<TESObjectREFR>::NiPointer(const ObjectHandle &h) throw()
-    : ptr(0) {
+    : m_pObject(0) {
   RefrHandles::GetSmartPointer(h, *this);
 }
 static inline ObjectHandle HandleFor(TESObjectREFR *ref) throw() {
@@ -10771,18 +10771,18 @@ bool Script::SayFunction(const SCRIPT_PARAMETER *apParameters,
   Actor *pactor = dynamic_cast<Actor *>(apRefObject);
   if (ptopic) {
     if (pactor) {
-      if (pactor->currentProcess && !pactor->IsDead(true)) {
-        pactor->voiceTimer = -1.0f;
-        AIProcess_ClearLipAnim(pactor->currentProcess, pactor);
-        AIProcess_ClearDialogTarget(pactor->currentProcess);
+      if (pactor->pCurrentProcess && !pactor->IsDead(true)) {
+        pactor->fVoiceTimer = -1.0f;
+        AIProcess_ClearLipAnim(pactor->pCurrentProcess, pactor);
+        AIProcess_ClearDialogTarget(pactor->pCurrentProcess);
         if (Actor_GetCurrentProcessType(pactor) == PROCESS_TYPE_HIGH) {
           NiPointer<TESObjectREFR> spcurrentScriptTarget(
-              pactor->currentProcess->GetCurrentHeadTrackTarget(
+              pactor->pCurrentProcess->GetCurrentHeadTrackTarget(
                   AIProcess::ScriptTarget));
-          AIProcess_ClearScriptHeadTrackTarget(pactor->currentProcess, pactor);
-          AIProcess_SetActionHeadTrackTarget(pactor->currentProcess, pactor,
-                        spcurrentScriptTarget.ptr);
-          AIProcess_ClearGreetingInfoData(pactor->currentProcess);
+          AIProcess_ClearScriptHeadTrackTarget(pactor->pCurrentProcess, pactor);
+          AIProcess_SetActionHeadTrackTarget(pactor->pCurrentProcess, pactor,
+                        spcurrentScriptTarget.m_pObject);
+          AIProcess_ClearGreetingInfoData(pactor->pCurrentProcess);
         } else if (iPCHead) {
           BSSoundHandle aSoundHand;
           Actor_VoiceSoundFunctionEx(pactor, aSoundHand, ptopic, pactor, output, alwaysPlay,
@@ -10794,7 +10794,7 @@ bool Script::SayFunction(const SCRIPT_PARAMETER *apParameters,
         if (!PlayerCharacter_IsSleepingorResting(pPlayer_2) && !Actor_GetProcessLevel(pactor) &&
             !(Actor_GetEssential(pactor, true) &&
               ((pactor->actorState >> 17) & 15) == 7)) {
-          AIProcess_ProcessGreet_TESTopic(pactor->currentProcess, pactor, ptopic, 0, subtitle,
+          AIProcess_ProcessGreet_TESTopic(pactor->pCurrentProcess, pactor, ptopic, 0, subtitle,
                         false, true, true);
         } else {
           DialogueItem voice;
@@ -10804,14 +10804,14 @@ bool Script::SayFunction(const SCRIPT_PARAMETER *apParameters,
             DialogueItem_RunResult(&voice, TIRS_END, false);
           }
         }
-      } else if (pactor->currentProcess)
-        AIProcess_SetDoingSayTo(pactor->currentProcess, false);
+      } else if (pactor->pCurrentProcess)
+        AIProcess_SetDoingSayTo(pactor->pCurrentProcess, false);
     } else if (apRefObject && pNpc) {
       BGSSoundOutput *selected = output;
       ObjectHandle htempactor = TESObjectREFR::CreateReference(0x41, false);
       NiPointer<TESObjectREFR> sptempactor;
       RefrHandles::GetSmartPointer(htempactor, sptempactor);
-      Actor *temp = static_cast<Actor *>(sptempactor.ptr);
+      Actor *temp = static_cast<Actor *>(sptempactor.m_pObject);
       TESForm_SetTemporary(temp);
       temp->SetBaseObject(pNpc);
       TESObjectREFR_SetLocationOnReference(temp, apRefObject->location);
@@ -10906,7 +10906,7 @@ struct Actor;
 
 struct TESForm {
     uint8_t headerBytes[0x1A];
-    uint8_t formType;
+    uint8_t cFormType;
     uint8_t tailBytes[0x05];
 };
 
@@ -10916,16 +10916,16 @@ struct TESObjectREFR : public TESForm {
 
 struct Actor : public TESObjectREFR {
     uint8_t actorDataBeforeFlags[0x2D0 - sizeof(TESObjectREFR)];
-    uint32_t actorFlags;
+    uint32_t m_uFlags;
     uint8_t actorDataBeforeProcess[0x300 - 0x2D4];
     AIProcess* currentProcess;
 
     bool IsFlag30Set() const {
-        return ((actorFlags >> 30) & 1) != 0;
+        return ((m_uFlags >> 30) & 1) != 0;
     }
 
     static Actor* FromRef(TESObjectREFR* ref) {
-        return (ref->formType == 0x41) ? static_cast<Actor*>(ref) : nullptr;
+        return (ref->cFormType == 0x41) ? static_cast<Actor*>(ref) : nullptr;
     }
 };
 
@@ -10948,7 +10948,7 @@ public:
 };
 
 struct ObjectRefHandle {
-    uint32_t handle;
+    uint32_t iBits;
 };
 
 extern "C" bool Script_ParseParameters(const ScriptParam* paramInfo,
@@ -11127,7 +11127,7 @@ class Actor;
 struct ObjectRefHandle {
     ObjectRefHandle();
 
-    uint32_t m_handle;
+    uint32_t iBits;
 };
 
 // stand-in: TESObjectREFR (polymorphic, RTTI name used by dynamic_cast)
@@ -11167,9 +11167,9 @@ public:
     void SetLookAtTarget(const NiPoint3& position, float a2, float a3, float a4);  // turns the head toward a point
 
     uint8_t pade0[0x100 - 0xe0];
-    ExtraDataList* m_lookController;  // 100
+    ExtraDataList* spExtraList;  // 100
     uint8_t pad108[0x300 - 0x108];
-    AIProcess* m_currentProcess;        // 300
+    AIProcess* pCurrentProcess;        // 300
 };
 
 bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
@@ -11185,14 +11185,14 @@ bool Cmd_Look_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompil
         return false;
     if (apRefObject && pTarget) {
         Actor* pActor = dynamic_cast<Actor*>(apRefObject);
-        if (pActor && pActor->m_currentProcess) {
+        if (pActor && pActor->pCurrentProcess) {
             if (iFaceTarget == 0) {
-                pActor->m_currentProcess->SetScriptHeadTrackTarget(pActor, pTarget);
-                ExtraDataList* look = pActor->m_lookController;
+                pActor->pCurrentProcess->SetScriptHeadTrackTarget(pActor, pTarget);
+                ExtraDataList* look = pActor->spExtraList;
                 look->ExtraDataList_SetHeadTrackTargetExtra(pTarget->GetHandle());
             } else {
                 pActor->SetLookAtTarget(pTarget->m_position, FLT_MIN, 1.0f, 1.0f);
-                AIProcess* process = pActor->m_currentProcess;
+                AIProcess* process = pActor->pCurrentProcess;
                 process->AIProcess_SetPathLookAtTarget(BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_GetHandle(pTarget));
                 pTarget->SetTargeted(true);
             }
@@ -12145,7 +12145,7 @@ struct Localm88;
 
 struct Member10_Localm88
 {
-	char data[0x8];
+	char pActionRef[0x8];
 };
 
 struct Localm88
@@ -12240,7 +12240,7 @@ struct IdleManager;
 
 struct Actor {
     uint8_t unk000[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
     uint8_t unk01B[0x2e5];
     IdleManager* idleManager;
 };
@@ -12256,7 +12256,7 @@ bool Script_PlayIdleFunction(void* apParameters, void* apCompiledParams, Actor* 
                    void* auiOffset)
 {
     Actor* actor = nullptr;
-    if (target && target->formType == 0x41)
+    if (target && target->cFormType == 0x41)
         actor = target;
     void* pOptRef = nullptr;
     if (actor && actor->idleManager) {
@@ -12432,7 +12432,7 @@ struct Localm88;
 
 struct Member10_Localm88
 {
-	char data[0x8];
+	char pActionRef[0x8];
 };
 
 struct Localm88
@@ -12612,7 +12612,7 @@ namespace ns_Script_LockFunction {
 struct REFR_LOCK {
     void SetLocked(bool locked);    // locks or unlocks
 
-    int8_t m_baseLevel;                 // 00
+    int8_t cBaseLevel;                 // 00
 };
 
 // stand-in: TESObjectREFR
@@ -12671,7 +12671,7 @@ bool Cmd_Lock_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompil
         pLock = thisObj->AddLock();
     if (pLock) {
         if (level)
-            pLock->m_baseLevel = (int8_t)level;
+            pLock->cBaseLevel = (int8_t)level;
         pLock->SetLocked(true);
         thisObj->AddLockChange();
         if (iLockAsOwner > 0) {
@@ -13220,7 +13220,7 @@ struct Localm88;
 
 struct Member10_Localm88
 {
-	char data[0x8];
+	char pActionRef[0x8];
 };
 
 struct Localm88
@@ -13378,10 +13378,10 @@ class Actor : public TESObjectREFR {
 public:
     void SetCombatStyle(TESCombatStyle* style);  // sets the combat style of the actor
     void ReDressIfNeeded(bool arg);       // refreshes the combat controller
-    bool IsInCombat() const { return ((m_flags2d0 >> 26) & 1) != 0; }
+    bool IsInCombat() const { return ((m_uFlags >> 26) & 1) != 0; }
 
     uint8_t pad008[0x2d0 - 0x08];
-    uint32_t m_flags2d0;                // 2d0
+    uint32_t m_uFlags;                // 2d0
 };
 
 bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
@@ -13585,20 +13585,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetEquippedConditionFunction(void* found, void* extra, void* context);
@@ -13625,7 +13625,7 @@ public:
     virtual ~TESObjectREFR();
 
     uint8_t unk008[0xF8];
-    ExtraDataList*   extraList; // 0x100
+    ExtraDataList*   spExtraList; // 0x100
     uint8_t unk108[0x8];
 };
 
@@ -13633,13 +13633,13 @@ class Actor : public TESObjectREFR
 {
 public:
     uint8_t unk110[0x1F0];
-    AIProcess*   currentProcess; // 0x300
+    AIProcess*   pCurrentProcess; // 0x300
 };
 
 struct TESPackage
 {
     uint8_t unk00[0x24];
-    uint8_t procedureType; // 0x24
+    uint8_t PackData_cPackType; // 0x24
 };
 
 bool        Script_ParseParameters(const void* paramInfo, const void* scriptData, uint32_t* opcodeOffsetPtr,
@@ -13662,13 +13662,13 @@ bool Cmd_Wait_Execute(const void* apParameters, const void* apCompiledParams, TE
     Actor* pActor = dynamic_cast<Actor*>(apRefObject);
     if (pActor && pPackage)
     {
-        if (Actor_GetPackageSetAsPcurrent(pActor) == pPackage || ExtraDataList_GetPackageExtra(pActor->extraList) == pPackage)
+        if (Actor_GetPackageSetAsPcurrent(pActor) == pPackage || ExtraDataList_GetPackageExtra(pActor->spExtraList) == pPackage)
         {
-            uint8_t type = pPackage->procedureType;
+            uint8_t type = pPackage->PackData_cPackType;
             if (type == 2)
             {
                 TESPackage_SetWaiting(pPackage, true);
-                AIProcess_SetProcedureIndexRunning(pActor->currentProcess, 2);
+                AIProcess_SetProcedureIndexRunning(pActor->pCurrentProcess, 2);
             }
             else if (type == 7 || type == 1)
             {
@@ -13812,7 +13812,7 @@ struct Localm88;
 
 struct Member10_Localm88
 {
-	char data[0x8];
+	char pActionRef[0x8];
 };
 
 struct Localm88
@@ -13893,7 +13893,7 @@ struct Localm88;
 
 struct Member10_Localm88
 {
-	char data[0x8];
+	char pActionRef[0x8];
 };
 
 struct Localm88
@@ -13955,7 +13955,7 @@ struct Localm88;
 
 struct Member10_Localm88
 {
-	char data[0x8];
+	char pActionRef[0x8];
 };
 
 struct Localm88
@@ -14137,7 +14137,7 @@ public:
     TESObjectREFR* GetActionRef();     // the reference's action reference
 
     uint8_t pad00[0x14];
-    uint32_t m_formID;                  // 14
+    uint32_t iFormID;                  // 14
 };
 
 void Script_PutNumericIDInFloat(uint32_t& formID, float& result);   // stores a form ID as a script reference result
@@ -14153,7 +14153,7 @@ bool Cmd_GetActionRef_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
     result = 0;
     uint32_t formID = 0;
     if (apRefObject && apRefObject->GetActionRef()) {
-        formID = apRefObject->GetActionRef()->m_formID;
+        formID = apRefObject->GetActionRef()->iFormID;
         Script_PutNumericIDInFloat(formID, result);
     }
     if (Script_m_bSystemOutput)
@@ -14170,23 +14170,23 @@ struct ScriptContext;
 struct ScriptExecutionState;
 struct ScriptLog;
 
-struct FormHeader
+struct TESForm
 {
     void* dispatch;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t loadFlags;
-    uint8_t type;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
 struct TESObjectREFR
 {
-    FormHeader form;
+    TESForm form;
 
-    const FormHeader* BaseForm() const
+    const TESForm* BaseForm() const
     {
-        return *reinterpret_cast<const FormHeader* const*>(
+        return *reinterpret_cast<const TESForm* const*>(
             reinterpret_cast<const unsigned char*>(this) + 0xe0);
     }
 };
@@ -14206,9 +14206,9 @@ bool Script_GetSelfFunction(const ScriptParameters* apParameters, ScriptBytecode
 {
     *result = 0;
     uint32_t formId = 0;
-    if (apRefObject && (TESObjectREFR_GetRefPersists(apRefObject) || !TESContainer_ContainerCanHoldType(apRefObject->BaseForm()->type)))
+    if (apRefObject && (TESObjectREFR_GetRefPersists(apRefObject) || !TESContainer_ContainerCanHoldType(apRefObject->BaseForm()->cFormType)))
     {
-        formId = apRefObject->form.formId;
+        formId = apRefObject->form.iFormID;
         Script_PutNumericIDInFloat(&formId, result);
     }
 
@@ -14268,7 +14268,7 @@ public:
     virtual ~TESObjectREFR();
 
     uint8_t pad08[0x14 - 0x08];
-    uint32_t m_formID;                  // 14
+    uint32_t iFormID;                  // 14
     uint8_t pad18[0x20 - 0x18];
     BSHandleRefObject m_handleRefObject;    // 20
 };
@@ -14309,7 +14309,7 @@ bool Cmd_GetCombatTarget_Execute(const SCRIPT_PARAMETER* apParameters, const cha
         ActorHandle handle = pActor->m_combatTarget;
         Actor* target = LookupActor(handle);
         if (target) {
-            formID = target->m_formID;
+            formID = target->iFormID;
             Script_PutNumericIDInFloat(formID, result);
             target->m_handleRefObject.DecRefHandle();
         }
@@ -14333,13 +14333,13 @@ public:
     virtual ~TESObjectREFR();
 
     uint8_t unk08[0xc];
-    uint32_t formID;
+    uint32_t iFormID;
     uint8_t unk18[0x8];
     struct HandleRef {
         virtual ~HandleRef();
         virtual void DeleteThis();
 
-        volatile long refCount;
+        volatile long m_uiRefCount;
     } handleRef;
 };
 
@@ -14361,10 +14361,10 @@ bool Script_GetPackageTargetFunction(void* apParameters, void* apCompiledParams,
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(targetHandle, &sptarget);
         TESObjectREFR* target = sptarget;
         if (target) {
-            formID = target->formID;
+            formID = target->iFormID;
             Script_PutNumericIDInFloat(&formID, result);
             TESObjectREFR::HandleRef* handleRef = &target->handleRef;
-            if ((_InterlockedDecrement(&handleRef->refCount) & 0x3ff) == 0)
+            if ((_InterlockedDecrement(&handleRef->m_uiRefCount) & 0x3ff) == 0)
                 handleRef->DeleteThis();
         }
     }
@@ -14379,10 +14379,10 @@ namespace ns_Script_GetParentRefFunction {
 class Script;
 
 // stand-in: ObjectRefHandle (returned by value)
-struct ObjectRefHandle {
-    ObjectRefHandle(const ObjectRefHandle& other);
+struct BSPointerHandle_TESObjectREFR {
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& other);
 
-    uint32_t m_handle;                  // 00
+    uint32_t iBits;                  // 00
 };
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
@@ -14403,7 +14403,7 @@ public:
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    ObjectRefHandle GetEnableStateParent();    // the handle of the enable state parent
+    BSPointerHandle_TESObjectREFR GetEnableStateParent();    // the handle of the enable state parent
 
     uint8_t pad00[0x14];
     uint32_t m_formID;                  // 14
@@ -14411,10 +14411,10 @@ public:
     BSHandleRefObject m_handleRefObject;    // 20
 };
 
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ObjectRefHandle& handle, TESObjectREFR*& ref);  // looks up a reference by handle (adds a reference)
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle_TESObjectREFR& handle, TESObjectREFR*& ref);  // looks up a reference by handle (adds a reference)
 
 // looks up the reference a handle stands for; the caller releases it
-inline TESObjectREFR* LookupReference(const ObjectRefHandle& handle)
+inline TESObjectREFR* LookupReference(const BSPointerHandle_TESObjectREFR& handle)
 {
     TESObjectREFR* ref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, ref);
@@ -14433,7 +14433,7 @@ bool Cmd_GetParentRef_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
 {
     result = 0;
     uint32_t formID = 0;
-    if (apRefObject && apRefObject->GetEnableStateParent().m_handle != 0) {
+    if (apRefObject && apRefObject->GetEnableStateParent().iBits != 0) {
         TESObjectREFR* parent = LookupReference(apRefObject->GetEnableStateParent());
         if (parent) {
             formID = parent->m_formID;
@@ -14480,7 +14480,7 @@ public:
     TESObjectREFR* GetLinkedRef(BGSKeyword* keyword);
 
     uint8_t pad00[0x14];
-    uint32_t m_formID;                  // 14
+    uint32_t iFormID;                  // 14
 };
 
 void Script_PutNumericIDInFloat(uint32_t& formID, float& result);   // stores a form ID as a script reference result
@@ -14504,7 +14504,7 @@ bool Cmd_GetLinkedRef_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
     if (apRefObject) {
         TESObjectREFR* plinked = apRefObject->GetLinkedRef(pKeyword);
         if (plinked) {
-            formID = plinked->m_formID;
+            formID = plinked->iFormID;
             Script_PutNumericIDInFloat(formID, result);
         }
     }
@@ -14718,20 +14718,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_HasMagicEffectConditionFunction(void* found, void* extra, void* context);
@@ -14758,20 +14758,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_IsSpellTargetConditionFunction(void* found, void* extra, void* context);
@@ -14798,20 +14798,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetSpellUsageNumberConditionFunction(void* found, void* extra, void* context);
@@ -15055,7 +15055,7 @@ public:
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x100 - 0x08];
-    ExtraDataList* m_extraList;         // 100
+    ExtraDataList* spExtraList;         // 100
 };
 
 bool RemoveSavedAnimationExtraData(ExtraDataList* list);
@@ -15082,7 +15082,7 @@ bool Cmd_SetOpenState_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
             eventName = "Close";
         }
         apRefObject->SetLastFinishedSequence(eventName);
-        RemoveSavedAnimationExtraData(apRefObject->m_extraList);
+        RemoveSavedAnimationExtraData(apRefObject->spExtraList);
     }
     return true;
 }
@@ -15148,22 +15148,22 @@ public:
     virtual ~TESBoundObject();
 };
 class BGSTalkingActivator : public TESBoundObject {};
-struct ObjectReference
+struct TESObjectREFR
 {
     uint8_t formHeader[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
     uint8_t referenceState[0xc5];
-    TESBoundObject* baseObject;
+    TESBoundObject* data_pObjectReference;
 };
 struct Actor;
 
-extern ObjectReference* pPlayer_2;
-bool Script_ParseParameters(const ParameterInfo*, const void*, uint32_t*, ObjectReference*, ObjectReference*, Script*, ScriptEventList*, uint32_t*);
+extern TESObjectREFR* pPlayer_2;
+bool Script_ParseParameters(const ParameterInfo*, const void*, uint32_t*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptEventList*, uint32_t*);
 Actor* BGSTalkingActivator_GetTempRef(BGSTalkingActivator* activator);
 void BarterMenu_OpenBarterMenu(Actor* actor);
 
 bool Script_ShowBarterMenu(const ParameterInfo* apParameters, const void* apCompiledParams,
-                   ObjectReference* subject, ObjectReference* apContainer,
+                   TESObjectREFR* subject, TESObjectREFR* apContainer,
                    Script* apScript, ScriptEventList* apScriptLocals, double*,
                    unsigned int& auiOffset)
 {
@@ -15171,10 +15171,10 @@ bool Script_ShowBarterMenu(const ParameterInfo* apParameters, const void* apComp
     Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, subject, apContainer, apScript, apScriptLocals, &argument);
     if (subject && subject != pPlayer_2)
     {
-        Actor* actor = subject->formType == 0x41 ? reinterpret_cast<Actor*>(subject) : 0;
+        Actor* actor = subject->cFormType == 0x41 ? reinterpret_cast<Actor*>(subject) : 0;
         if (!actor)
         {
-            BGSTalkingActivator* ptalkActi = dynamic_cast<BGSTalkingActivator*>(subject->baseObject);
+            BGSTalkingActivator* ptalkActi = dynamic_cast<BGSTalkingActivator*>(subject->data_pObjectReference);
             if (ptalkActi)
                 actor = BGSTalkingActivator_GetTempRef(ptalkActi);
         }
@@ -15239,13 +15239,13 @@ bool Script_GetPersuasionNumberConditionFunction(void* object, int first, int se
 
 // Stand-in for the local aggregate built by the first call.  src: layout inferred from the callee's field stores
 struct LocalRecord {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
@@ -15548,7 +15548,7 @@ class TBO_InstanceData {
 public:
     virtual ~TBO_InstanceData();
 
-    volatile long refCount;  // 08
+    volatile long uiRefCount;  // 08
 };
 
 // An object together with its instance data, holding a reference on the data.
@@ -15556,20 +15556,20 @@ class BGSObjectInstance {
 public:
     BGSObjectInstance* BGSObjectInstance_ctor_TESForm(TESForm* object, TBO_InstanceData* instanceData);  // constructor
 
-    TESForm* object;                  // 00
-    TBO_InstanceData* instanceData;   // 08
+    TESForm* pObject;                  // 00
+    TBO_InstanceData* spInstanceData;   // 08
 };
 
 // A heap-allocated text buffer.
-struct UnequipItemString {
-    char* data;        // 00
+struct BSStringT_char_1 {
+    char* pString;        // 00
     uint32_t sizes;    // 08
 };
 
 // Drops one reference on instance data (as an exchange-add), deleting it with the last one.
 inline void UnequipItemRelease(TBO_InstanceData* data)
 {
-    if (data && _InterlockedExchangeAdd(&data->refCount, -1) - 1 == 0) {
+    if (data && _InterlockedExchangeAdd(&data->uiRefCount, -1) - 1 == 0) {
         delete data;
     }
 }
@@ -15581,7 +15581,7 @@ bool ActorEquipManager_UnequipObject(ActorEquipManager* manager, Actor* actor, B
                    BGSEquipSlot* slot, uint32_t stackID, bool queue, bool preventEquip, bool playSounds, bool applyNow,
                    void* replacedSlot);
 const char* TESFullName_GetFullName_TESForm(TESForm* item);                                     // the item's display name
-void BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(UnequipItemString* text, const char* format, ...);         // formats into the buffer
+void BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(BSStringT_char_1* text, const char* format, ...);         // formats into the buffer
 void SendHUDMessage_ShowHUDMessage(const char* text, const char* sound, bool unk1, bool unk2);  // shows a HUD message
 void PlayerCharacter_UpdatePlayer3d(PlayerCharacter* player);                                  // refreshes the player's inventory menus
 
@@ -15610,16 +15610,16 @@ bool Cmd_UnequipItem_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
             if (TESObjectREFR_WearingObject(apRefObject, object, &uiequippedStackIdx)) {
                 reinterpret_cast<TESObjectREFRVirtuals114*>(apRefObject)->PrepareItemChange(object, NULL);
                 BGSEquipSlot* pslot = Actor_GetMagicEquipSlot(pactor, uihand);
-                UnequipItemString msg;
+                BSStringT_char_1 msg;
                 BGSObjectInstance instance;
                 instance.BGSObjectInstance_ctor_TESForm(object, NULL);
                 ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, pactor, &instance, 1, pslot, 0xFFFFFFFF, true, preventEquip, true, false, NULL);
-                UnequipItemRelease(instance.instanceData);
+                UnequipItemRelease(instance.spInstanceData);
                 if (pactor == TESObjectREFR_pPlayerRefr && !iHideMessageFlag) {
-                    msg.data = NULL;
+                    msg.pString = NULL;
                     msg.sizes = 0;
                     BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&msg, "%s %s.", TESFullName_GetFullName_TESForm(pItem), sUnequipItemOnPlayer_uValue_str);
-                    char* message = msg.data;
+                    char* message = msg.pString;
                     SendHUDMessage_ShowHUDMessage(message ? message : "", NULL, true, true);
                     PlayerCharacter_UpdatePlayer3d(pPlayer_2);
                     if (message) {
@@ -15831,7 +15831,7 @@ public:
     uint8_t pad08[0x130 - 0x08];
     uint32_t m_boolBits;                // 130 (bits 17-20: life state)
     uint8_t pad134[0x300 - 0x134];
-    AIProcess* m_currentProcess;        // 300
+    AIProcess* pCurrentProcess;        // 300
 };
 
 bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
@@ -15849,15 +15849,15 @@ bool Cmd_SetUnconscious_Execute(const SCRIPT_PARAMETER* apParameters, const char
         if (pactor) {
             if (iCount) {
                 pactor->StopCombatAlarm();
-                if (pactor->GetLifeState() != 3 && pactor->m_currentProcess)
-                    pactor->m_currentProcess->SetCurrentProcessIdle(0);
+                if (pactor->GetLifeState() != 3 && pactor->pCurrentProcess)
+                    pactor->pCurrentProcess->SetCurrentProcessIdle(0);
                 pactor->SetUnconscious(true);
                 pactor->Actor_ClearPath();
-                if (pactor->m_currentProcess)
-                    pactor->m_currentProcess->SetIdleTimer(-1.0f);
+                if (pactor->pCurrentProcess)
+                    pactor->pCurrentProcess->SetIdleTimer(-1.0f);
             } else {
-                if (pactor->GetLifeState() == 3 && pactor->m_currentProcess)
-                    pactor->m_currentProcess->SetCurrentProcessIdle(0);
+                if (pactor->GetLifeState() == 3 && pactor->pCurrentProcess)
+                    pactor->pCurrentProcess->SetCurrentProcessIdle(0);
                 pactor->SetUnconscious(false);
             }
         }
@@ -16291,9 +16291,9 @@ void* field2e8;
 void* pEditorLocForm;
 void* pEditorLocation;
 };
-class Actor:public TESObjectREFR {public:void* process;};extern TESObjectREFR* pPlayer_2;
+class Actor:public TESObjectREFR {public:void* pCurrentProcess;};extern TESObjectREFR* pPlayer_2;
 extern bool Script_ParseParameters(void*,void*,unsigned*,TESObjectREFR*,void*,void*,void*,...);
-bool Script_ForceFleeFunction(void* apParameters,void* apCompiledParams,TESObjectREFR* apRefObject,void* apContainer,void* apScript,void* apScriptLocals,double* afReturnValue,unsigned* auiOffset){void* pref=0;void* pcell=0;if(!Script_ParseParameters(apParameters,apCompiledParams,auiOffset,apRefObject,apContainer,apScript,apScriptLocals,&pcell,&pref))return false;if(apRefObject!=pPlayer_2 && apRefObject){Actor* pactor=dynamic_cast<Actor*>(apRefObject);if(pactor && pactor->process && !pactor->Blocked())pactor->Operation(0,0,0,true,pcell,pref,-1.0f,-1.0f);}return true;}
+bool Script_ForceFleeFunction(void* apParameters,void* apCompiledParams,TESObjectREFR* apRefObject,void* apContainer,void* apScript,void* apScriptLocals,double* afReturnValue,unsigned* auiOffset){void* pref=0;void* pcell=0;if(!Script_ParseParameters(apParameters,apCompiledParams,auiOffset,apRefObject,apContainer,apScript,apScriptLocals,&pcell,&pref))return false;if(apRefObject!=pPlayer_2 && apRefObject){Actor* pactor=dynamic_cast<Actor*>(apRefObject);if(pactor && pactor->pCurrentProcess && !pactor->Blocked())pactor->Operation(0,0,0,true,pcell,pref,-1.0f,-1.0f);}return true;}
 }   // namespace ns_Script_ForceFleeFunction
 
 // @f4 0x1405013a0  shared/tesforms/gameplay/TESScriptFunctions.cpp:12087
@@ -17069,7 +17069,7 @@ struct GlobalDefaults {
 struct TargetObject {
     void** vtable;
     char pad[0xf8];
-    void* field100;
+    void* spExtraList;
 };
 
 extern "C" bool Script_SetOwnershipFunction(void* apParameters, void* apCompiledParams, TargetObject* apRefObject, void* apContainer,
@@ -17084,7 +17084,7 @@ extern "C" bool Script_SetOwnershipFunction(void* apParameters, void* apCompiled
         result = ((GlobalDefaults*)pPlayer_2)->fallback;
 
     if (apRefObject) {
-        ExtraDataList_SetOwnership(apRefObject->field100, result, nullptr);
+        ExtraDataList_SetOwnership(apRefObject->spExtraList, result, nullptr);
         void (__fastcall* fn)(TargetObject*, uint32_t) =
             (void (__fastcall*)(TargetObject*, uint32_t))apRefObject->vtable[13];
         fn(apRefObject, 0x40);
@@ -17162,7 +17162,7 @@ public:
     const char* TESObjectREFR_GetBaseFullName();        // the editor name
 
     uint8_t pad08[0x14 - 0x08];
-    uint32_t m_formID;                  // 14
+    uint32_t iFormID;                  // 14
 };
 
 // stand-in: ExtraDataList (the extra data of a reference)
@@ -17175,7 +17175,7 @@ public:
 class TESObjectREFR {
 public:
     uint8_t pad00[0x100];
-    ExtraDataList* m_extraList;         // 100
+    ExtraDataList* spExtraList;         // 100
 };
 
 // stand-in: the console log
@@ -17191,11 +17191,11 @@ bool Cmd_IsActorRefOwner_Execute(const SCRIPT_PARAMETER* apParameters, const cha
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     afReturnValue = 0;
-    TESForm* owner = apRefObject->m_extraList->GetOwnerAsRef();
+    TESForm* owner = apRefObject->spExtraList->GetOwnerAsRef();
     if (owner) {
         afReturnValue = 1.0f;
         const char* name = owner->GetFormEditorIDLength() ? owner->GetFormEditorID() : owner->TESObjectREFR_GetBaseFullName();
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("%s (%08x) is the owner.", name, owner->m_formID);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("%s (%08x) is the owner.", name, owner->iFormID);
     } else {
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Not owned by a ref.");
     }
@@ -17537,7 +17537,7 @@ public:
     virtual void AddChange(uint32_t changeFlags);   // 68
 
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
@@ -17563,13 +17563,13 @@ class BGSTalkingActivator : public BGSTalkingActivatorBase, public TESFullName {
 // stand-in: TESObjectREFR (only the form type and the base object are used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
     uint8_t pad1B[0xe0 - 0x1b];
-    TESForm* m_baseObject;              // e0
+    TESForm* data_pObjectReference;              // e0
 };
 
 // stand-in: Actor
@@ -17597,8 +17597,8 @@ bool Cmd_SetActorFullName_Execute(const SCRIPT_PARAMETER* apParameters, const ch
                 pactor->GetActorBase()->AddChange(0x20);
                 return true;
             }
-            TESForm* base = thisObj->m_baseObject;
-            if (base->m_formType == 0x1c) {
+            TESForm* base = thisObj->data_pObjectReference;
+            if (base->cFormType == 0x1c) {
                 ((BGSTalkingActivator*)base)->SetFullName(pmessage->GetFullName());
                 base->AddChange(4);
             }
@@ -17704,7 +17704,7 @@ struct Localm88;
 
 struct Member10_Localm88
 {
-	char data[0x8];
+	char pActionRef[0x8];
 };
 
 struct Localm88
@@ -17748,7 +17748,7 @@ public:
 class Actor : public TESObjectREFR {
 public:
     uint8_t pad08[0x300 - 0x08];
-    AIProcess* m_currentProcess;        // 300
+    AIProcess* pCurrentProcess;        // 300
 };
 
 
@@ -17767,8 +17767,8 @@ bool Cmd_SetPackDuration_Execute(const SCRIPT_PARAMETER* apParameters, const cha
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &fvalue))
         return false;
     if (pActor) {
-        if (pActor->m_currentProcess)
-            pActor->m_currentProcess->SetPackageEndTimerValue(fvalue);
+        if (pActor->pCurrentProcess)
+            pActor->pCurrentProcess->SetPackageEndTimerValue(fvalue);
         if (Script_m_bSystemOutput)
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Package duration is set to  %.02f ", fvalue);
     }
@@ -18389,7 +18389,7 @@ public:
     unsigned int iFormID;
     unsigned char unk18;
     unsigned char unk19;
-    unsigned char formType;
+    unsigned char cFormType;
     char pad1B[0x300 - 0x1B];
     AIProcess* currentProcess;
 };
@@ -18415,7 +18415,7 @@ bool Script_SetActorAlpha(void* apParameters, void* apCompiledParams, Actor* apR
     if (!apRefObject) {
         apRefObject = pPlayer_2;
     }
-    Actor* actor = apRefObject->formType == 0x41 ? apRefObject : 0;
+    Actor* actor = apRefObject->cFormType == 0x41 ? apRefObject : 0;
     if (actor && apRefObject->currentProcess) {
         float lower = 0.0f;
         if (fpercent >= 0.0f) {
@@ -18631,15 +18631,15 @@ public:
 };
 
 // An animation sequence (only its state is used: nonzero while it plays).
-struct NiControllerSequenceState {
+struct NiControllerSequence {
     uint8_t pad00[0x68];  // 00
-    int32_t state;        // 68
+    int32_t m_eState;        // 68
 };
 
 // The controller manager's sequence list (+0x50) and its count (+0x5A).
 struct NiControllerManager {
     uint8_t pad00[0x50];                     // 00
-    NiControllerSequenceState** m_kSequenceArray_m_pBase;   // 50
+    NiControllerSequence** m_kSequenceArray_m_pBase;   // 50
     uint16_t m_kSequenceArray_m_usMaxSize;                          // 58
     uint16_t m_kSequenceArray_m_usSize;                          // 5A
 };
@@ -18647,7 +18647,7 @@ struct NiControllerManager {
 extern const char* animGroupInfo[];  // the animation group names, indexed by group
 
 NiControllerManager* NiControllerManager_GetNiControllerManager(void* node);                            // the node's controller manager
-NiControllerSequenceState* NiControllerManager_GetSequenceByName(NiControllerManager* manager, void* name);  // a sequence by name
+NiControllerSequence* NiControllerManager_GetSequenceByName(NiControllerManager* manager, void* name);  // a sequence by name
 void* BSFixedString_ctor_char(void* string, const char* text);                                // makes a string from text; returns it
 void BSFixedString_dtor(void* string);                                                   // destroys the string
 
@@ -18670,16 +18670,16 @@ bool Cmd_IsAnimPlaying_Execute(const SCRIPT_PARAMETER* apParameters, const char*
         if (manager) {
             if (eAnimGroup == ANIM_GROUP_NONE) {
                 for (uint32_t i = 0; i < manager->m_kSequenceArray_m_usSize; ++i) {
-                    NiControllerSequenceState* sequence = manager->m_kSequenceArray_m_pBase[i];
-                    if (sequence && sequence->state != 0) {
+                    NiControllerSequence* sequence = manager->m_kSequenceArray_m_pBase[i];
+                    if (sequence && sequence->m_eState != 0) {
                         afReturnValue = 1.0f;
                     }
                 }
             } else {
                 void* name;
-                NiControllerSequenceState* sequence = NiControllerManager_GetSequenceByName(manager, BSFixedString_ctor_char(&name, animGroupInfo[eAnimGroup]));
+                NiControllerSequence* sequence = NiControllerManager_GetSequenceByName(manager, BSFixedString_ctor_char(&name, animGroupInfo[eAnimGroup]));
                 BSFixedString_dtor(&name);
-                if (sequence && sequence->state != 0) {
+                if (sequence && sequence->m_eState != 0) {
                     afReturnValue = 1.0f;
                 }
             }
@@ -18774,11 +18774,11 @@ public:
 // stand-in: Actor
 class Actor : public TESObjectREFR {
 public:
-    bool IsAIProcessing() const { return (m_boolFlags >> 1) & 1; }
+    bool IsAIProcessing() const { return (m_uFlags >> 1) & 1; }
     void SetProcessMe(bool processing, bool arg2);    // turns the actor's AI processing on or off
 
     uint8_t pad08[0x2d0 - 0x08];
-    uint32_t m_boolFlags;               // 2d0
+    uint32_t m_uFlags;               // 2d0
 };
 
 

@@ -377,12 +377,12 @@ namespace hkaNURBS {
 
 // @f4 0x141fc6b90  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1252
 struct Knots {
-    float* data;
+    float* m_data;
 };
 
 bool* hkaNURBS_IsUnique(bool* out, int index, const Knots* knots, int count)
 {
-    if (index != count && knots->data[index] == knots->data[index + 1]) {
+    if (index != count && knots->m_data[index] == knots->m_data[index + 1]) {
         *out = false;
         return out;
     }
@@ -426,18 +426,18 @@ struct HkArray {
     }
 };
 
-struct WeightedPairs {
-    HkArray<float> weights;
-    HkArray<int32_t> first;
-    HkArray<int32_t> second;
+struct hkaSparseLSQMatrix_float {
+    HkArray<float> val;
+    HkArray<int32_t> row;
+    HkArray<int32_t> col;
 };
 
 // Appends the pair with its weight; zero weights are skipped.
-void hkaSparseLSQMatrix_float_Set(WeightedPairs* pairs, int32_t i, int32_t j, float v) {
+void hkaSparseLSQMatrix_float_Set(hkaSparseLSQMatrix_float* pairs, int32_t i, int32_t j, float v) {
     if (v != 0.0f) {
-        pairs->first.PushBack(i);
-        pairs->second.PushBack(j);
-        pairs->weights.PushBack(v);
+        pairs->row.PushBack(i);
+        pairs->col.PushBack(j);
+        pairs->val.PushBack(v);
     }
 }
 }   // namespace ns_hkaSparseLSQMatrix_float_Set

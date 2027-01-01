@@ -43,16 +43,16 @@ struct hknpClosestPointsQuery
 
 struct hknpShapeScaling
 {
-    hkPadSpu<hkReal> m_convexRadius;
-    hkBool32 m_isScaled;
-    hkBool32 m_isFlipped;
-    hkVector4f m_scale;
-    hkVector4f m_offset;
+    hkPadSpu<hkReal> m_shapeConvexRadius;
+    hkBool32 m_shapeIsScaled;
+    hkBool32 m_shapeScaleMode;
+    hkVector4f m_shapeScale;
+    hkVector4f m_shapeScaleOffset;
 
     hknpShapeScaling(const hknpShapeScaling& other)
-        : m_isScaled(other.m_isScaled), m_isFlipped(other.m_isFlipped), m_scale(other.m_scale), m_offset(other.m_offset)
+        : m_shapeIsScaled(other.m_shapeIsScaled), m_shapeScaleMode(other.m_shapeScaleMode), m_shapeScale(other.m_shapeScale), m_shapeScaleOffset(other.m_shapeScaleOffset)
     {
-        m_convexRadius = other.m_convexRadius;
+        m_shapeConvexRadius = other.m_shapeConvexRadius;
     }
 };
 
@@ -110,7 +110,7 @@ public:
         hkUint32 m_time1;
     };
 
-    bool memoryAvailable() const { return m_end < m_capacityMinusPadding; }
+    bool memoryAvailable() const { return m_end < m_capacityMinus16; }
     TimerCommand* getEnd() const { return m_end; }
     void setEnd(TimerCommand* end) { m_end = end; }
 
@@ -129,7 +129,7 @@ private:
     TimerCommand* m_start;
     TimerCommand* m_end;
     TimerCommand* m_capacity;
-    TimerCommand* m_capacityMinusPadding;
+    TimerCommand* m_capacityMinus16;
 };
 
 
@@ -198,9 +198,9 @@ void hknpShapeQueryInterface::getClosestPoints(hknpCollisionQueryContext* queryC
     monitor->addTimerCommand("TtGetClosestPoints");
 
     hknpShapeQueryInfo queryShapeInfoWithConvexRadius(queryShapeInfo);
-    queryShapeInfoWithConvexRadius.m_shapeScaling.m_convexRadius = query.m_shape->getConvexRadius();
+    queryShapeInfoWithConvexRadius.m_shapeScaling.m_shapeConvexRadius = query.m_shape->getConvexRadius();
     hknpShapeQueryInfo targetShapeInfoWithConvexRadius(targetShapeInfo);
-    targetShapeInfoWithConvexRadius.m_shapeScaling.m_convexRadius = targetShape.getConvexRadius();
+    targetShapeInfoWithConvexRadius.m_shapeScaling.m_shapeConvexRadius = targetShape.getConvexRadius();
 
     const hkTransformf& queryToWorld = *queryShapeInfo.m_shapeToWorld;
     const hkTransformf& targetToWorld = *targetShapeInfo.m_shapeToWorld;
@@ -244,7 +244,7 @@ public:
 // src: reasoned
 struct hknpMaterialId
 {
-	unsigned short uiUnknown00; // meaning unknown
+	unsigned short m_value; // meaning unknown
 };
 
 // src: PC_PDB_2019 0x140828ed0
@@ -252,7 +252,7 @@ struct hknpQueryFilterData
 {
 	hknpQueryFilterData()
 	{
-		m_materialId.uiUnknown00 = 0xffff;
+		m_materialId.m_value = 0xffff;
 		m_collisionFilterInfo = 0;
 		m_userData = 0;
 	}

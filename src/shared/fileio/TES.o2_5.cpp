@@ -80,24 +80,24 @@ PointerScrapArray* BSScrapArray_NiPointer_TESObjectREFR_ctor_uint(PointerScrapAr
 // @f4 0x140105350  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_NiPointer_TESObjectREFR_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSScrapArray_NiPointer_TESObjectREFR {
 public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
+    void* pScrapHeap;          // +0x00
+    void* pBuffer;          // +0x08
+    uint32_t uiAllocSize;       // +0x10
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSScrapArray_NiPointer_TESObjectREFR_ctor();
+    BSScrapArray_NiPointer_TESObjectREFR* BSScrapArray_NiPointer_TESObjectREFR_ctor();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSScrapArray_NiPointer_TESObjectREFR_ctor()
+BSScrapArray_NiPointer_TESObjectREFR* BSScrapArray_NiPointer_TESObjectREFR::BSScrapArray_NiPointer_TESObjectREFR_ctor()
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&f18);
     return this;
 }
@@ -140,16 +140,16 @@ struct ScrapReferenceArray;
 
 extern const AllocatorFunctorVTable BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 
-struct ScrapReferenceStorage
+struct BSTArray_TESObjectCELL_ptr_BSScrapArrayAllocator
 {
-    ScrapHeap* heap;
-    TESObjectREFR** entries;
-    uint32_t capacity;
+    ScrapHeap* pScrapHeap;
+    TESObjectREFR** pBuffer;
+    uint32_t uiAllocSize;
 };
 
 struct ScrapReferenceArray
 {
-    ScrapReferenceStorage storage;
+    BSTArray_TESObjectCELL_ptr_BSScrapArrayAllocator storage;
     uint32_t size;
 };
 
@@ -165,9 +165,9 @@ bool BSTArrayBase_InitialReserve(uint32_t* size, AllocatorFunctor* allocator,
 
 ScrapReferenceArray* BSTArray_TESObjectCELL_BSScrapArrayAllocator_ctor_uint(ScrapReferenceArray* array, uint32_t aiReserveSize)
 {
-    array->storage.heap = 0;
-    array->storage.entries = 0;
-    array->storage.capacity = 0;
+    array->storage.pScrapHeap = 0;
+    array->storage.pBuffer = 0;
+    array->storage.uiAllocSize = 0;
     BSTArrayBase_ctor(&array->size);
 
     AllocatorFunctor allocator = { &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, array };
@@ -260,24 +260,24 @@ ArrayStorage<BSScrapArrayAllocator>* BSTArray_NiPointer_TESObjectREFR_BSScrapArr
 // @f4 0x140105510  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator {
 public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
+    void* pScrapHeap;          // +0x00
+    void* pBuffer;          // +0x08
+    uint32_t uiAllocSize;       // +0x10
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_ctor();
+    BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator* BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_ctor();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_ctor()
+BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator* BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator::BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_ctor()
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&f18);
     return this;
 }
@@ -316,26 +316,26 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_CellAttachDetachEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
 // Initialize the event lock, its three sink lists and the notification state.
-EventSourceState* BSTEventSource_CellAttachDetachEvent_ctor(EventSourceState* source)
+BSTEventSource_CellAttachDetachEvent* BSTEventSource_CellAttachDetachEvent_ctor(BSTEventSource_CellAttachDetachEvent* source)
 {
     source->Initialize();
     return source;
@@ -376,26 +376,26 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_LoadingStatusChanged_Event {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
 // Initialize the event lock, its three sink lists and the notification state.
-EventSourceState* BSTEventSource_LoadingStatusChanged_Event_ctor(EventSourceState* source)
+BSTEventSource_LoadingStatusChanged_Event* BSTEventSource_LoadingStatusChanged_Event_ctor(BSTEventSource_LoadingStatusChanged_Event* source)
 {
     source->Initialize();
     return source;
@@ -413,7 +413,7 @@ struct Object
 	void** pVtable;
 	float f8;
 	char pad0c[0x4];
-	unsigned __int64 u10;
+	unsigned __int64 pKey;
 };
 
 class Type
@@ -431,7 +431,7 @@ void SettingT_INIPrefSettingCollection_InitCollection();
 
 Object* SettingT_INIPrefSettingCollection_ctor_float(Object* apThis, unsigned __int64 apID, float afValue)
 {
-	apThis->u10 = apID;
+	apThis->pKey = apID;
 	apThis->f8 = afValue;
 	apThis->pVtable = SettingT_INIPrefSettingCollection_vftable;
 	unsigned int v0 = etMemContextS;
@@ -461,14 +461,14 @@ struct Setting {
     void* vtbl;
     uint32_t name;
     uint32_t pad0c;
-    void* defVal;
+    void* pKey;
 
     // src: reasoned name
     Setting(void* a2, uint32_t a3);
 };
 
 Setting::Setting(void* a2, uint32_t a3)
-    : defVal(a2), name(a3), vtbl(SettingT_INISettingCollection_vftable)
+    : pKey(a2), name(a3), vtbl(SettingT_INISettingCollection_vftable)
 {
     uint32_t saved = etMemContextS;
     etMemContextS = 0x63;
@@ -585,18 +585,18 @@ union EventLockState {
 };
 
 struct CellAttachDetachEventSourceSingleton {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
+    EventLockState Source_mLock;
+    EventSinkList Source_pSinksA;
+    EventSinkList Source_pPendingRegistersA;
+    EventSinkList Source_pPendingUnregistersA;
     int8_t Source_cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
+        Source_mLock.Reset();
+        Source_pSinksA.Initialize();
+        Source_pPendingRegistersA.Initialize();
+        Source_pPendingUnregistersA.Initialize();
         Source_cNotifying = 0;
     }
 };

@@ -520,9 +520,9 @@ class ObjectTypeInfo {
 public:
     virtual void* DeleteThis(uint32_t flags);  // slot 0
 
-    long refCount;     // +0x08
+    long uiRefCount;     // +0x08
     uint32_t unk0C;
-    void* name;        // +0x10
+    void* sName;        // +0x10
 };
 
 // Script object: its type information at +8.
@@ -627,11 +627,11 @@ struct TypeInfoPtr {
     explicit TypeInfoPtr(ObjectTypeInfo* source) : object(0) {
         if (source) {
             object = source;
-            _InterlockedIncrement(&object->refCount);
+            _InterlockedIncrement(&object->uiRefCount);
         }
     }
     ~TypeInfoPtr() {
-        if (object && _InterlockedDecrement(&object->refCount) == 0)
+        if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
             object->DeleteThis(1);
     }
 };
@@ -647,7 +647,7 @@ void PapyrusDebug::DumpEventRegistrations(IVirtualMachine* apVM, uint32_t auiSta
     if (arg1) {
         TypeInfoPtr type(arg1->pType);
         EventRegistrationLog* log = BSTSingletonSDMBase_pinstanceS_GameVM;
-        log->GameVM_DumpEventRegistrationsToLog(BSScript_Object_GetHandle(arg1), &type.object->name);
+        log->GameVM_DumpEventRegistrationsToLog(BSScript_Object_GetHandle(arg1), &type.object->sName);
     } else {
         CachedStringMessage error;
         BSScript_ICachedErrorMessage_ctor(&error);
@@ -758,7 +758,7 @@ public:
     void ForHighProcessArray(const lambda_92bab009aa1b143c341c5697f980fff6& arFunctor) const;   // ForHighProcessArray<lambda>
 
     char cPad00[0x30];
-    bool bEnableDetection;   // 0x30  src: reasoned name
+    bool bRunDetection;   // 0x30  src: reasoned name
 };
 
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;   // ProcessLists::pinstanceS
@@ -772,7 +772,7 @@ void st_Debug_EnableDetection(BSScript::IVirtualMachine* apVM, unsigned int auiS
 {
     // Q14: the singleton is read once into a local (a second read of the global reloads it after the store).
     ProcessLists* pProcessLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-    pProcessLists->bEnableDetection = arg1;
+    pProcessLists->bRunDetection = arg1;
     if (!arg1)
     {
         DetectionStateClearer clearDetectionState;
@@ -799,17 +799,17 @@ public:
 template <class T> class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer()
     {
-        T* pOld = pObject;
+        T* pOld = pPtr;
         if (pOld && _InterlockedDecrement((long*)&pOld->uiRefCount) == 0)
             delete pOld;
     }
-    T* operator->() const { return pObject; }
-    operator bool() const { return pObject != 0; }
+    T* operator->() const { return pPtr; }
+    operator bool() const { return pPtr != 0; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 namespace BSScript
@@ -1559,7 +1559,7 @@ void ProcessLists::ForHighProcessArray<lambda_92bab009aa1b143c341c5697f980fff6>(
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_52 {
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     ~BSFixedString();
 };
 
@@ -1668,7 +1668,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_59_uint {
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     ~BSFixedString();
 };
 
@@ -1777,7 +1777,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_128 {
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     ~BSFixedString();
 };
 
@@ -1886,7 +1886,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_32cb6b89 {
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     ~BSFixedString();
 };
 
@@ -1995,7 +1995,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_68a6c319 {
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     ~BSFixedString();
 };
 
@@ -2131,8 +2131,8 @@ public:
 
 template <class T1, class T2>
 struct BSTTuple {
-    T1 first;
-    T2 second;
+    T1 First;
+    T2 Second;
 };
 
 struct BSAutoMemContext {
@@ -2279,7 +2279,7 @@ public:
         BSAutoMemContext kMemCtx(0x12);
         Internal::VDescTable* pTable = &kDescTable;
         kRetType = GetRawType<RetT>::Get(apVM);
-        pTable->pEntries[0].second = GetRawType<Arg0>::Get(apVM);
+        pTable->pEntries[0].Second = GetRawType<Arg0>::Get(apVM);
     }
 
     virtual ~NativeFunction1();
@@ -2334,8 +2334,8 @@ public:
 
 template <class T1, class T2>
 struct BSTTuple {
-    T1 first;
-    T2 second;
+    T1 First;
+    T2 Second;
 };
 
 struct BSAutoMemContext {
@@ -2483,7 +2483,7 @@ public:
         BSAutoMemContext kMemCtx(0x12);
         Internal::VDescTable* pTable = &kDescTable;
         kRetType = GetRawType<RetT>::Get(apVM);
-        pTable->pEntries[0].second = GetRawType<Arg0>::Get(apVM);
+        pTable->pEntries[0].Second = GetRawType<Arg0>::Get(apVM);
     }
 
     virtual ~NativeFunction1();
@@ -2538,8 +2538,8 @@ public:
 
 template <class T1, class T2>
 struct BSTTuple {
-    T1 first;
-    T2 second;
+    T1 First;
+    T2 Second;
 };
 
 struct BSAutoMemContext {
@@ -2687,7 +2687,7 @@ public:
         BSAutoMemContext kMemCtx(0x12);
         Internal::VDescTable* pTable = &kDescTable;
         kRetType = GetRawType<RetT>::Get(apVM);
-        pTable->pEntries[0].second = GetRawType<Arg0>::Get(apVM);
+        pTable->pEntries[0].Second = GetRawType<Arg0>::Get(apVM);
     }
 
     virtual ~NativeFunction1();
@@ -2736,8 +2736,8 @@ public:
 
 template <class T1, class T2>
 struct BSTTuple {
-    T1 first;
-    T2 second;
+    T1 First;
+    T2 Second;
 };
 
 struct BSAutoMemContext {
@@ -2885,8 +2885,8 @@ public:
         BSAutoMemContext kMemCtx(0x12);
         Internal::VDescTable* pTable = &kDescTable;
         kRetType = GetRawType<RetT>::Get(apVM);
-        pTable->pEntries[0].second = GetRawType<Arg0>::Get(apVM);
-        pTable->pEntries[1].second = GetRawType<Arg1>::Get(apVM);
+        pTable->pEntries[0].Second = GetRawType<Arg0>::Get(apVM);
+        pTable->pEntries[1].Second = GetRawType<Arg1>::Get(apVM);
     }
 
     virtual ~NativeFunction2();
@@ -3210,8 +3210,8 @@ class AliasDumpFunctor
 public:
     BSContainer::ForEachResult operator()(const BGSBaseAlias* apAlias);
 
-    TESQuest* pQuest;
-    BSLog* pLog;
+    TESQuest* rkParent;
+    BSLog* rkLog;
 };
 
 // src: PC_PDB_2019 0x1413bce00
@@ -3222,7 +3222,7 @@ BSContainer::ForEachResult AliasDumpFunctor::operator()(const BGSBaseAlias* apAl
         char saliasBuffer[1024];
         if (apAlias->QType() == BGSRefAlias_Type || apAlias->QType() == BGSRefAlias_CollType)
         {
-            NiPointer<TESObjectREFR> hobj = LookupRefByHandle(pQuest->GetAliasedRef(apAlias->uiAliasID));
+            NiPointer<TESObjectREFR> hobj = LookupRefByHandle(rkParent->GetAliasedRef(apAlias->uiAliasID));
             if (hobj)
                 FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "REF '%s' -> '%s' (%08X)", (const char*)apAlias->AliasName, hobj->GetFullName(), hobj->GetFormID());
             else
@@ -3230,13 +3230,13 @@ BSContainer::ForEachResult AliasDumpFunctor::operator()(const BGSBaseAlias* apAl
         }
         else if (apAlias->QType() == BGSLocAlias_Type)
         {
-            BGSLocation* pLocation = pQuest->GetAliasedLoc(apAlias->uiAliasID);
+            BGSLocation* pLocation = rkParent->GetAliasedLoc(apAlias->uiAliasID);
             if (pLocation)
                 FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "LOC '%s' -> '%s' (%08X)", (const char*)apAlias->AliasName, pLocation->GetFullName(), pLocation->GetFormID());
             else
                 FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "LOC '%s' -> NONE", (const char*)apAlias->AliasName);
         }
-        pLog->WriteEntry(saliasBuffer, false);
+        rkLog->WriteEntry(saliasBuffer, false);
     }
     return BSContainer::Continue;
 }
@@ -3428,21 +3428,21 @@ template <class T> class BSTSmartPointer
 public:
     BSTSmartPointer& operator=(T* apObject)
     {
-        T* pOld = pObject;
+        T* pOld = pPtr;
         if (apObject != pOld)
         {
             if (apObject)
                 _InterlockedIncrement((long*)&apObject->uiRefCount);
-            pObject = apObject;
+            pPtr = apObject;
             if (pOld && _InterlockedDecrement((long*)&pOld->uiRefCount) == 0)
                 delete pOld;
         }
         return *this;
     }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
+    operator T*() const { return pPtr; }
+    T* operator->() const { return pPtr; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 // BSPrecisionTimer::fFrequencyMS.  src: PC_PDB_2019 (static member)
@@ -3511,10 +3511,10 @@ public:
 class TESObjectCELL
 {
 public:
-    bool IsInterior() const { return (cCellFlags & 1) != 0; }
+    bool IsInterior() const { return (sCellFlags & 1) != 0; }
 
     char pad00[0x40];
-    unsigned short cCellFlags;
+    unsigned short sCellFlags;
 };
 
 // src: PC_PDB_2019 (TESForm)
@@ -3846,18 +3846,18 @@ template <class T> class BSTSmartPointer
 public:
     void Reset()
     {
-        T* pOld = pObject;
+        T* pOld = pPtr;
         if (pOld)
         {
-            pObject = 0;
+            pPtr = 0;
             if (_InterlockedDecrement((long*)&pOld->uiRefCount) == 0)
                 delete pOld;
         }
     }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
+    operator T*() const { return pPtr; }
+    T* operator->() const { return pPtr; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 // src: PC_PDB_2019 (BSPrecisionTimer)
@@ -3878,7 +3878,7 @@ struct BGSActorCellEvent
         kLeave = 1
     };
 
-    unsigned int uiActorID;
+    unsigned int hActor;
     unsigned int uiCellID;
     CELL_EVENT_TYPE eType;
 };
@@ -3906,7 +3906,7 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const BGSActorCellEvent& arEvt, BSTEventSource<BGSActorCellEvent>* apSrc);
 
     __int64 iStartTime;
-    void* pUnknown10;
+    void* Timer_iTargetTime;
     BSTSmartPointer<BSScript::IVirtualMachine> spVM;
     unsigned int uiStackID;
     bool bMoving;

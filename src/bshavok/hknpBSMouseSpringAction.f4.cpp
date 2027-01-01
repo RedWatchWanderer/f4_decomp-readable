@@ -30,10 +30,10 @@ struct hknpReadAccessScope
 
 struct hknpBodyId
 {
-    int m_serialAndIndex;
+    int m_value;
 
-    __forceinline bool isValid() const { return m_serialAndIndex != 0x7fffffff; }
-    __forceinline int value() const { return m_serialAndIndex; }
+    __forceinline bool isValid() const { return m_value != 0x7fffffff; }
+    __forceinline int value() const { return m_value; }
 };
 
 struct hknpCollisionFlags
@@ -95,40 +95,40 @@ public:
     };
 
     hkUint8 m_pad0[0x20];
-    hknpBody* m_bodies;
-    int m_bodiesSize;
-    int m_bodiesCapacityAndFlags;
+    hknpBody* m_bodyManager_m_bodies_m_data;
+    int m_bodyManager_m_bodies_m_size;
+    int m_bodyManager_m_bodies_m_capacityAndFlags;
     hkUint8 m_pad30[0xb0];
-    hknpMotion* m_motions;
+    hknpMotion* m_motionManager_m_motions_m_data;
     hkUint8 m_padE8[0x5a8];
     hknpThreadSafetyCheck m_threadSafetyCheck;
 
     __forceinline hkBool32 isBodyValid(hknpBodyId id) const
     {
         hknpReadAccessScope access(const_cast<hknpThreadSafetyCheck*>(&m_threadSafetyCheck));
-        const hkBool32 valid = id.isValid() && (hkUint32)id.value() < (hkUint32)(m_bodiesCapacityAndFlags & 0x3fffffff) &&
-                               m_bodies[id.value()].isValid();
+        const hkBool32 valid = id.isValid() && (hkUint32)id.value() < (hkUint32)(m_bodyManager_m_bodies_m_capacityAndFlags & 0x3fffffff) &&
+                               m_bodyManager_m_bodies_m_data[id.value()].isValid();
         return valid;
     }
 
     __forceinline hkBool32 isBodyAdded(hknpBodyId id) const
     {
         hknpReadAccessScope access(const_cast<hknpThreadSafetyCheck*>(&m_threadSafetyCheck));
-        const hkBool32 added = isBodyValid(id) && m_bodies[id.value()].isAddedToWorld();
+        const hkBool32 added = isBodyValid(id) && m_bodyManager_m_bodies_m_data[id.value()].isAddedToWorld();
         return added;
     }
 
     __forceinline const hknpBody& getBody(hknpBodyId id) const
     {
         hknpReadAccessScope access(const_cast<hknpThreadSafetyCheck*>(&m_threadSafetyCheck));
-        const hknpBody& body = m_bodies[id.value()];
+        const hknpBody& body = m_bodyManager_m_bodies_m_data[id.value()];
         return body;
     }
 
     __forceinline const hknpMotion& getMotion(int motionId) const
     {
         hknpReadAccessScope access(const_cast<hknpThreadSafetyCheck*>(&m_threadSafetyCheck));
-        const hknpMotion& motion = m_motions[motionId];
+        const hknpMotion& motion = m_motionManager_m_motions_m_data[motionId];
         return motion;
     }
 
@@ -177,7 +177,7 @@ class hknpBSMouseSpringAction : public hkReferencedObject  // src: PC_PDB_2019 0
 {
 public:
     hkUlong m_userData;
-    hknpBodyId m_body;
+    hknpBodyId m_bodyId;
     hkTransformf m_grabOffsetTransf;
     hkRotationf m_goalRotation;
     hkVector4f m_worldPosition;
@@ -195,12 +195,12 @@ protected:
 
 void hknpBSMouseSpringAction::applyAction(hknpWorld* apWorld, float aDeltaTime, bool aCacheDiff)  // src: PC_PDB_2019 0x141dc2100
 {
-    if (!m_body.isValid() || !apWorld->isBodyAdded(m_body))
+    if (!m_bodyId.isValid() || !apWorld->isBodyAdded(m_bodyId))
         return;
 
     BSWorldReadLock lock(apWorld);
 
-    const hknpBody& body = apWorld->getBody(m_body);
+    const hknpBody& body = apWorld->getBody(m_bodyId);
 
     const hkSimdFloat32 deltaTime = hkSimdFloat32::convert(_mm_set1_ps(aDeltaTime));
     hkSimdFloat32 invDeltaTime;
@@ -218,7 +218,7 @@ void hknpBSMouseSpringAction::applyAction(hknpWorld* apWorld, float aDeltaTime, 
         rot.normalize();
 
         hkVector4f linVel;
-        apWorld->computeHardKeyFrame(m_body, m_worldPosition, rot, aDeltaTime, linVel, goalAngVel);
+        apWorld->computeHardKeyFrame(m_bodyId, m_worldPosition, rot, aDeltaTime, linVel, goalAngVel);
     }
 
     if (body.m_flags & 8 || !diff.allEqual<3>(m_previousDiff, hkSimdFloat32::getConstant<HK_QUADREAL_INV_255>()) ||
@@ -236,7 +236,7 @@ void hknpBSMouseSpringAction::applyAction(hknpWorld* apWorld, float aDeltaTime, 
         linearVelocity.setMul(motion.m_linearVelocity, objectDamping);
         motion.getAngularVelocity(angularVelocity);
         angularVelocity.mul(objectDamping);
-        apWorld->setBodyVelocity(m_body, linearVelocity, angularVelocity);
+        apWorld->setBodyVelocity(m_bodyId, linearVelocity, angularVelocity);
 
         motion.getPointVelocity(rbPos, relVel);
 
@@ -247,7 +247,7 @@ void hknpBSMouseSpringAction::applyAction(hknpWorld* apWorld, float aDeltaTime, 
         impulse._setRotatedDir(effMassMatrix, springForce);
         impulse.setNeg<4>(impulse);
 
-        apWorld->setBodyAngularVelocity(m_body, goalAngVel);
+        apWorld->setBodyAngularVelocity(m_bodyId, goalAngVel);
 
         const hkSimdFloat32 impulseLengthSquared = impulse.lengthSquared<3>();
         hkSimdFloat32 mass;
@@ -257,10 +257,10 @@ void hknpBSMouseSpringAction::applyAction(hknpWorld* apWorld, float aDeltaTime, 
         {
             impulse.mul(impulseLengthSquared.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>() * maxImpulse);
         }
-        apWorld->applyBodyLinearImpulse(m_body, impulse);
+        apWorld->applyBodyLinearImpulse(m_bodyId, impulse);
 
         if (m_collisionFlags.m_storage)
-            apWorld->enableBodyFlags(m_body, m_collisionFlags, hknpWorld::KEEP_COLLISION_CACHES);
+            apWorld->enableBodyFlags(m_bodyId, m_collisionFlags, hknpWorld::KEEP_COLLISION_CACHES);
 
         if (aCacheDiff)
             m_previousDiff = diff;

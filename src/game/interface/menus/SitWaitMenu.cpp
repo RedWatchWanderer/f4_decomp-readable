@@ -44,7 +44,7 @@ namespace ns_SitWaitMenu_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -56,11 +56,11 @@ bool SitWaitMenu_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -163,17 +163,17 @@ struct InputLayer;
 struct UIMessage
 {
     uint64_t unk00;
-    FixedString menu;  // 0x08
-    uint32_t type;     // 0x10
+    FixedString Menu;  // 0x08
+    uint32_t eType;     // 0x10
 };
 
 // The menu waiting/sitting screen.
 struct SitWaitMenu
 {
     uint8_t unk00[0x61];
-    bool sitting;        // 0x61
+    bool bMenuCanBeVisible;        // 0x61
     uint8_t unk62[0x6];
-    uint32_t menuFlags;  // 0x68
+    uint32_t eInputContext;  // 0x68
 
     uint32_t ProcessMessage(UIMessage& message);
 };
@@ -188,19 +188,19 @@ void ControlMap_SetInputContext(InputLayer* layer, uint32_t context, bool enable
 // Handles a menu message: on update for this menu, refreshes the sitting state and the input context when it changed.
 uint32_t SitWaitMenu::ProcessMessage(UIMessage& arMessage)
 {
-    if (arMessage.type != 0)
+    if (arMessage.eType != 0)
     {
-        if (sitting)
+        if (bMenuCanBeVisible)
             return IMenu_ProcessMessage(this, &arMessage);
     }
-    else if (arMessage.menu.data == InterfaceStrings_QSitWaitMenu()->data)
+    else if (arMessage.Menu.data == InterfaceStrings_QSitWaitMenu()->data)
     {
-        bool wasSitting = sitting;
+        bool wasSitting = bMenuCanBeVisible;
         SitWaitMenu_UpdateSitWaitVisibility(this);
-        if (wasSitting != sitting)
+        if (wasSitting != bMenuCanBeVisible)
         {
-            ControlMap_SetInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_SITWAIT, sitting);
-            menuFlags = sitting ? 0x12 : 0x22;
+            ControlMap_SetInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_SITWAIT, bMenuCanBeVisible);
+            eInputContext = bMenuCanBeVisible ? 0x12 : 0x22;
         }
     }
     return UIMR_PASS_ON;
@@ -245,7 +245,7 @@ void SleepWaitMenu_ToggleOpenSleepWaitMenu(uint32_t* handle, bool immediate);
 
 struct SitWaitMenu {
     char unknown[0x61];
-    bool menuReady;
+    bool bMenuCanBeVisible;
 
     void Call(const Params& event);
 };
@@ -262,7 +262,7 @@ void SitWaitMenu::Call(const Params& event)
         return;
     }
     SitWaitMenu_UpdateSitWaitVisibility(this);
-    if (menuReady) {
+    if (bMenuCanBeVisible) {
         MenuResourceManager* manager = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         UIMessageQueue_AddMessage(manager, InterfaceStrings_QSitWaitMenu(), UIMT_HIDE);
         uint32_t handle = SitWaitMenu_hFurnitureRef;
@@ -308,13 +308,13 @@ public:
 class PipboyManager
 {
 public:
-    uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038;
-    uint64_t unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;
+    uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, spDebugModeGeom;
+    uint64_t unk040, unk048, unk050, unk058, unk060, unk068, _3DModelManager_LoadedModelsA_pBuffer, unk078;
     uint64_t unk080, unk088, unk090, unk098, unk0A0, unk0A8, unk0B0, unk0B8;
-    uint64_t unk0C0, unk0C8, unk0D0, unk0D8, unk0E0, unk0E8, unk0F0, unk0F8;
-    uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
-    uint64_t unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178;
-    uint64_t unk180, unk188, unk190, unk198, unk1A0, unk1A8, unk1B0, unk1B8;
+    uint64_t unk0C0, unk0C8, unk0D0, unk0D8, _3DModelManager_PreviousInput, _3DModelManager_spLoadTask, _3DModelManager_pTempRef, _3DModelManager_spOriginalExtra;
+    uint64_t _3DModelManager_str3DRendererName, _3DModelManager_QueuedDisplayItem_pObject, _3DModelManager_QueuedDisplayItem_spStackData, unk118, _3DModelManager_pItemBase, unk128, unk130, unk138;
+    uint64_t unk140, _3DModelManager_DisableRendererUsers_pTerminator, unk150, _3DModelManager_DisableRendererUsers_pTable, unk160, unk168, unk170, unk178;
+    uint64_t pHolotapeToLoad, pTerminalToLoad, strMenuToOpen, strOpenAnimEvent, strCloseAnimEvent, unk1A8, pItemAnimOnClose, unk1B8;
     uint32_t InspectRequestStack;
     uint16_t unk1C4;
     bool bPipboyOpening;
@@ -463,7 +463,7 @@ namespace ns_SitWaitMenu_lambda_943e8778_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -475,11 +475,11 @@ bool SitWaitMenu_lambda_943e8778_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -506,10 +506,10 @@ bool SitWaitMenu_lambda_943e8778_helper_func_cdecl(ManagedObject* const& object)
 // @f4 0x1412b07b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SitWaitMenu_lambda_b71f9a50_operator_call {
 struct RefTarget {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -519,10 +519,10 @@ bool SitWaitMenu_lambda_b71f9a50_operator_call(void* unused, RefTarget** aHandle
 {
     RefTarget* target = *aHandle;
     char* owner = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = target->flags & 0x70000000;
+    uint32_t kind = target->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(owner + 0x100, target);
-        target->flags;
+        target->Ctrl;
     }
     return true;
 }

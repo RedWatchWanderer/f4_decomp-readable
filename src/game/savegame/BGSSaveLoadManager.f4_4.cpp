@@ -13,7 +13,7 @@
 class BSSaveDataSystemUtility {
 public:
     char systemState[0x250];
-    unsigned activeOperation;
+    unsigned eCurrentOperation;
     static BSSaveDataSystemUtility& QInstance();
 };
 
@@ -57,7 +57,7 @@ private:
 class Main {
 public:
     char runtimeState[0x25];
-    bool quitToMainMenu;
+    bool bResetGame;
     void RequestQuitGame();
     static void ProcessWindowsMessages();
 };
@@ -112,7 +112,7 @@ static __forceinline void runLoadJob(bool ignoreMissingContent)
 void BGSSaveLoadManager::UpdateQueuedTasks()
 {
     if (!uiQueuedTasks || TES_bLoadingMenuOpen ||
-        BSSaveDataSystemUtility::QInstance().activeOperation ||
+        BSSaveDataSystemUtility::QInstance().eCurrentOperation ||
         !BSSaveDataSystemUtility_GetCanSave(&BSSaveDataSystemUtility::QInstance()))
         return;
     if (SaveOperationDelayCounter) {
@@ -127,7 +127,7 @@ void BGSSaveLoadManager::UpdateQueuedTasks()
         Quicksave();
     if (uiQueuedTasks & 0x4000) {
         SaveOnExit();
-        appMain->quitToMainMenu = true;
+        appMain->bResetGame = true;
     }
     if (uiQueuedTasks & 0x10000) {
         SaveOnExit();
@@ -144,7 +144,7 @@ void BGSSaveLoadManager::UpdateQueuedTasks()
         SaveGame(0, -1, 0, true);
     if ((uiQueuedTasks & 4) && !LoadMostRecentSaveGame()) {
         Main_bGameSystemsShouldUpdate = false;
-        appMain->quitToMainMenu = true;
+        appMain->bResetGame = true;
     }
     if (uiQueuedTasks & 8) {
         if (uiQueuedTasks & 0x2000)

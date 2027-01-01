@@ -60,7 +60,7 @@ extern const NiPoint2 NiPoint2_ZERO; // NiPoint2::ZERO
 class NiAVObject : public NiRefObject {
 public:
   char objectData[0x70 - 0x10];
-  float m_kWorldRotate[12];   // 0x70
+  float m_kWorld_m_Rotate[12];   // 0x70
   NiPoint3 m_kWorldTranslate; // 0xa0
 };
 class NiNode : public NiAVObject {};
@@ -230,7 +230,7 @@ class bhkCollisionQueryRequest {
 public:
   bhkCollisionQueryRequest(const hknpRayCastQuery &arQuery, unsigned char aeType);
   char requestData[0x38];
-  hkRefPtr<hkReferencedObject> spUserData; // 0x38
+  hkRefPtr<hkReferencedObject> spShape; // 0x38
   char requestTail[0x10];
 };
 namespace bhkCollisionQuery {
@@ -298,7 +298,7 @@ public:
     AimModel *pModel;
   };
   char modelData[0x88];
-  Actor *pActor; // 0x88
+  Actor *rActor; // 0x88
 };
 
 static __forceinline void NormalizeAngle(float &arfAngle) {
@@ -321,8 +321,8 @@ public:
     void Initialize();
     bool operator()(const ActorHandle &ahActor);
 
-    BSTSmallArray<Target, 4> Targets;          // 0x00
-    __declspec(align(16)) NiPoint3A AimOrigin; // 0x70
+    BSTSmallArray<Target, 4> Actors;          // 0x00
+    __declspec(align(16)) NiPoint3A AimingPos; // 0x70
     char collectorTail[0xd0 - 0x80];
   };
 
@@ -337,15 +337,15 @@ public:
 
 // src: PC_PDB_2019 0x140843de0
 void AimModelPlayerComponent::Update(float afDeltaSec) {
-  Actor *actor = pModel->pActor;
+  Actor *actor = pModel->rActor;
   bool inIronSights = actor->nGunState == GUN_SIGHTED || actor->nGunState == GUN_FIRE_SIGHTED;
   if (!bPrevInIronSights && inIronSights) {
     ActorTargetCollector &collector = TargetCollector;
     collector.Initialize();
     BSTSingletonSDMBase_pinstanceS_ProcessLists->ForEachHighActor(collector);
-    if (!TargetCollector.Targets.QEmpty()) {
-      for (unsigned i = 0; i < collector.Targets.QSize(); ++i) {
-        ActorTargetCollector::Target &target = collector.Targets[i];
+    if (!TargetCollector.Actors.QEmpty()) {
+      for (unsigned i = 0; i < collector.Actors.QSize(); ++i) {
+        ActorTargetCollector::Target &target = collector.Actors[i];
         AIProcess *pprocess = target.spActor->pCurrentProcess;
         NiPointer<NiAVObject> sptorso(pprocess ? AIProcess_GetHeadNode(pprocess) : 0);
         __declspec(align(16)) NiPoint3A raycastTo;
@@ -357,7 +357,7 @@ void AimModelPlayerComponent::Update(float afDeltaSec) {
           raycastTo = targetActor->data.Location;
           raycastTo.z += fpercent * Actor_GetHeight(targetActor);
         }
-        hknpRayCastQuery query(ToHavok(TargetCollector.AimOrigin), ToHavok(raycastTo));
+        hknpRayCastQuery query(ToHavok(TargetCollector.AimingPos), ToHavok(raycastTo));
         CFilter filter;
         query.m_filterData.m_collisionFilterInfo = (Actor_GetCollisionFilter(pPlayer_2, &filter)->group << 16) | 0x29;
         bhkCollisionQueryRequest req(query, 1);
@@ -365,11 +365,11 @@ void AimModelPlayerComponent::Update(float afDeltaSec) {
       }
     }
   }
-  if (!TargetCollector.Targets.QEmpty()) {
+  if (!TargetCollector.Actors.QEmpty()) {
     TESObjectCELL *pcell = pPlayer_2->pParentCell;
     bhkWorld *pworld = pcell ? pcell->GetbhkWorld() : 0;
-    for (unsigned i = 0; i < TargetCollector.Targets.QSize(); ++i) {
-      ActorTargetCollector::Target &target = TargetCollector.Targets[i];
+    for (unsigned i = 0; i < TargetCollector.Actors.QSize(); ++i) {
+      ActorTargetCollector::Target &target = TargetCollector.Actors[i];
       if (target.hRaycast.ullData != ~0ULL) {
         bhkCollisionQueryResult result;
         bhkCollisionQuery::ResultsState state = bhkCollisionQuery::GetResults(target.hRaycast, result, 0);
@@ -391,14 +391,14 @@ void AimModelPlayerComponent::Update(float afDeltaSec) {
       }
     }
     bool allDone = true;
-    for (unsigned i = 0; i < TargetCollector.Targets.QSize(); ++i)
-      allDone = allDone && TargetCollector.Targets[i].bRaycastDone;
+    for (unsigned i = 0; i < TargetCollector.Actors.QSize(); ++i)
+      allDone = allDone && TargetCollector.Actors[i].bRaycastDone;
     if (allDone) {
-      for (unsigned i = 0; allDone && !spSnapTarget && i < TargetCollector.Targets.QSize(); ++i) {
-        if (!TargetCollector.Targets[i].bBlocked)
-          spSnapTarget = TargetCollector.Targets[i].spActor;
+      for (unsigned i = 0; allDone && !spSnapTarget && i < TargetCollector.Actors.QSize(); ++i) {
+        if (!TargetCollector.Actors[i].bBlocked)
+          spSnapTarget = TargetCollector.Actors[i].spActor;
       }
-      TargetCollector.Targets.Clear();
+      TargetCollector.Actors.Clear();
     }
   }
   if (spSnapTarget) {

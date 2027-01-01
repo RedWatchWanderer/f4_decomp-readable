@@ -39,20 +39,20 @@ static __forceinline void AssignDefault(NiPointer<NiTexture>& slot, const NiPoin
 
 
 struct TextureEntry {
-  unsigned file, ext, dir;
-  BSTAtomicValue<volatile unsigned> ctrl;
-  void *stream;
-  TextureEntry *next;
-  NiTexture *data;
+  unsigned NameID_uiFile, NameID_uiExt, NameID_uiDir;
+  BSTAtomicValue<volatile unsigned> Ctrl;
+  void *pStream;
+  TextureEntry *pNext;
+  NiTexture *Data;
 };
 
 struct TextureHandle {
-  TextureEntry *entry;
+  TextureEntry *pEntry;
   bool IsReady() const {
-    unsigned s = entry->ctrl.value & 0x70000000;
+    unsigned s = pEntry->Ctrl.value & 0x70000000;
     return s == 0x30000000 || s == 0x40000000;
   }
-  NiTexture *Get() const { return entry->data; }
+  NiTexture *Get() const { return pEntry->Data; }
 };
 
 // The output parameter receives the address of the selected texture handle.
@@ -108,7 +108,7 @@ public:
   void Update();
   __forceinline void SetTex(TextureHandle &h, unsigned i) {
     NiTexture *t = 0;
-    if (h.entry && h.IsReady())
+    if (h.pEntry && h.IsReady())
       t = h.Get();
     if (t)
       AssignTexture(spWaterMaterial->NormalMap(i), t);

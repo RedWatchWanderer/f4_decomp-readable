@@ -87,9 +87,9 @@ struct hkVector4f
 struct hknpMotion
 {
     uint8_t unknown000[0x10];
-    hkVector4f angular;
+    hkVector4f m_orientation;
     uint8_t unknown020[0x30];
-    hkVector4f angular2;
+    hkVector4f m_angularVelocity;
     void getAngularVelocity(hkVector4f& result) const;
 };
 
@@ -97,8 +97,8 @@ extern "C" const __m128 g_vectorfConstants_18_m128_f32_0;
 
 void hknpMotion::getAngularVelocity(hkVector4f& angularVelWorldOut) const
 {
-    __m128 angular = this->angular.value;
-    __m128 inertia = angular2.value;
+    __m128 angular = this->m_orientation.value;
+    __m128 inertia = m_angularVelocity.value;
 
     __m128 inertiaCross = inertia;
     __m128 angularCross = angular;
@@ -361,9 +361,9 @@ public:
     void reduceKineticEnergy(const hkSimdFloat32& energyToRemove);
 
 private:
-    hkVector4f m_centerOfMass;
+    hkVector4f m_centerOfMassAndMassFactor;
     hkQuaternionf m_orientation;
-    hkHalf m_inverseInertiaAndMass[4];
+    hkHalf m_inverseInertia[4];
     char m_motionProperties[0x18];
     hkVector4f m_linearVelocity;
     hkVector4f m_angularVelocity;
@@ -373,7 +373,7 @@ private:
 void hknpMotion::reduceKineticEnergy(const hkSimdFloat32& energy)
 {
     hkVector4f inverseInertiaAndMass, inertiaAndMass, angularMomentum;
-    inverseInertiaAndMass.load<4>(m_inverseInertiaAndMass);
+    inverseInertiaAndMass.load<4>(m_inverseInertia);
     inertiaAndMass.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_HIGH>(inverseInertiaAndMass);
     angularMomentum.setMul(m_angularVelocity, inertiaAndMass);
 

@@ -33,7 +33,7 @@ public:
 struct hkbBehaviorGraphData
 {
     char pad00[0x28];
-    int m_numVariables;                             // 0x28
+    int m_variableInfos_m_size;                             // 0x28
     char pad2c[0x60 - 0x2c];
     hkbVariableValueSet* m_variableInitialValues;   // 0x60
 };
@@ -52,7 +52,7 @@ public:
 // src: PC_PDB_2019 0x14173cc00
 void hkbBehaviorGraph::initVariablesBeforeActivate()
 {
-    if (m_data && m_data->m_numVariables > 0 && !m_variableValueSet)
+    if (m_data && m_data->m_variableInfos_m_size > 0 && !m_variableValueSet)
     {
         void* mem = hkMemoryRouter::getInstance().heap().blockAlloc(sizeof(hkbVariableValueSet));
         hkbVariableValueSet* set = mem ? new (mem) hkbVariableValueSet() : 0;

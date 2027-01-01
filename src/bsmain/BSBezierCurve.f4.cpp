@@ -34,10 +34,10 @@ extern const NiPoint3 NiPoint3_ZERO;
 class NiUpdateData {
 public:
   NiUpdateData()
-      : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
-  float time;
-  NiCamera* camera;
-  unsigned flags, renderObjects, fadeNodeDepth;
+      : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
+  float fTime;
+  NiCamera* pCamera;
+  unsigned Flags, RenderObjects, FadeNodeDepth;
 };
 class NiAVObject {
 public:
@@ -46,7 +46,7 @@ public:
 class NiNode : public NiAVObject {};
 template <class T> class NiPointer {
 public:
-  T *ptr;
+  T *m_pObject;
 };
 class BSGeometryConstructor {
   char TriShapeConstructor[40], LinesConstructor[40];
@@ -95,7 +95,7 @@ void BSBezierCurve::GenerateDebugGeometry(NiPointer<NiNode> &arspNode,
                                           float afControlPointGeometryRadius,
                                           unsigned auiNumDisplaySamples,
                                           float afSampleGeometryRadius) const {
-  BSGeometryConstructor geomConstructor(arspNode.ptr);
+  BSGeometryConstructor geomConstructor(arspNode.m_pObject);
   for (unsigned i = 0; i < PointsA.size; ++i)
     geomConstructor.AddSphere(afControlPointGeometryRadius, PointsA[i],
                               NiColorA(1, 0, 1, 1), NiMatrix3_IDENTITY, 0);
@@ -106,6 +106,6 @@ void BSBezierCurve::GenerateDebugGeometry(NiPointer<NiNode> &arspNode,
   }
   geomConstructor.Flush();
   NiUpdateData updateData;
-  arspNode.ptr->Update(updateData);
+  arspNode.m_pObject->Update(updateData);
 }
 }   // namespace ns_BSBezierCurve_GenerateDebugGeometry

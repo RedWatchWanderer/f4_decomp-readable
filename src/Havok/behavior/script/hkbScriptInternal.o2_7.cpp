@@ -796,18 +796,18 @@ extern "C" void hkbInternal_hks_CompilerFunc(hkbInternal::lua_State* s, void* ar
 namespace hkbInternal { namespace hks {
 struct CompilerArgs
 {
-    const HksCompilerSettings* options;
-    const char* (*reader)(lua_State*, void*, unsigned __int64*);
-    void* data;
-    const char* chunkName;
+    const HksCompilerSettings* m_options;
+    const char* (*m_reader)(lua_State*, void*, unsigned __int64*);
+    void* m_readerData;
+    const char* m_chunkName;
 };
 int Compiler(lua_State* s, const HksCompilerSettings& options, const char* (*reader)(lua_State*, void*, unsigned __int64*), void* data, const char* chunkName)
 {
     CompilerArgs pd;
-    pd.options = &options;
-    pd.reader = reader;
-    pd.data = data;
-    pd.chunkName = chunkName;
+    pd.m_options = &options;
+    pd.m_reader = reader;
+    pd.m_readerData = data;
+    pd.m_chunkName = chunkName;
     if (!s->m_global->m_stringTable.pushPinnedStack(s))
     {
         s->m_apistack.push(s->m_global->m_staticStringCache.m_objects[21]);
@@ -823,20 +823,20 @@ int Compiler(lua_State* s, const HksCompilerSettings& options, const char* (*rea
 // @f4 0x141a1e5b0  Havok/script/vm/virtualmachine/compiler/hksbuffer.cpp:21
 namespace ns_hkbInternal_hks_HksCharacterBuffer_ctor {
 struct HksCharacterBuffer {
-    void* begin;
-    void* current;
-    void* end;
-    void* unk18;
+    void* m_state;
+    void* m_buffer;
+    void* m_bufferSize;
+    void* m_dataLen;
 };
 
 void* hkbInternal_hks_getMemoryNoHeader(void* begin, void* end, uint32_t size);
 
 HksCharacterBuffer* hkbInternal_hks_HksCharacterBuffer_ctor(HksCharacterBuffer* self, void* s, void* initSize)
 {
-    self->begin = s;
-    self->unk18 = 0;
-    self->end = initSize;
-    self->current = hkbInternal_hks_getMemoryNoHeader(s, initSize, hkbInternal::hks::Alloc_CharacterBuffer);
+    self->m_state = s;
+    self->m_dataLen = 0;
+    self->m_bufferSize = initSize;
+    self->m_buffer = hkbInternal_hks_getMemoryNoHeader(s, initSize, hkbInternal::hks::Alloc_CharacterBuffer);
     return self;
 }
 }   // namespace ns_hkbInternal_hks_HksCharacterBuffer_ctor
@@ -848,9 +848,9 @@ struct lua_State;
 
 struct HksCharacterBuffer
 {
-    lua_State* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    lua_State* m_state; // +0x0
+    void* m_buffer; // +0x8
+    void* m_bufferSize; // +0x10
 };
 
 struct lua_State
@@ -863,9 +863,9 @@ void hkbInternal_hks_MemoryManager_release(void*, void*, void*, int);
 
 int hkbInternal_hks_HksCharacterBuffer_dtor(HksCharacterBuffer* apArg1)
 {
-    hkbInternal_hks_MemoryManager_release(apArg1->m0->m_global, apArg1->m8, apArg1->m10, hkbInternal::hks::Alloc_CharacterBuffer);
-    apArg1->m10 = 0;
-    apArg1->m8 = 0;
+    hkbInternal_hks_MemoryManager_release(apArg1->m_state->m_global, apArg1->m_buffer, apArg1->m_bufferSize, hkbInternal::hks::Alloc_CharacterBuffer);
+    apArg1->m_bufferSize = 0;
+    apArg1->m_buffer = 0;
     return 0;
 }
 }   // namespace ns_hkbInternal_hks_HksCharacterBuffer_dtor
@@ -877,14 +877,14 @@ struct HksCharacterBuffer;
 struct HksCharacterBuffer
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* m_dataLen; // +0x18
     void reset();
 };
 
 
 void HksCharacterBuffer::reset()
 {
-    m18 = 0;
+    m_dataLen = 0;
 }
 }   // namespace ns_hkbInternal_hks_HksCharacterBuffer_reset
 
@@ -895,29 +895,29 @@ extern "C" void hkbInternal_hks_MemoryManager_release(void* manager, void* buffe
 
 struct HksCharacterBuffer
 {
-    void* luaState;
-    char* data;
-    uint64_t capacity;
-    uint64_t size;
+    void* m_state;
+    char* m_buffer;
+    uint64_t m_bufferSize;
+    uint64_t m_dataLen;
     int push(char ch);
 };
 
 int HksCharacterBuffer::push(char c)
 {
-    if (size >= capacity)
+    if (m_dataLen >= m_bufferSize)
     {
-        uint64_t newCapacity = capacity + capacity;
-        char* newData = (char*)hkbInternal_hks_getMemoryNoHeader(luaState, newCapacity, hkbInternal::hks::Alloc_CharacterBuffer);
+        uint64_t newCapacity = m_bufferSize + m_bufferSize;
+        char* newData = (char*)hkbInternal_hks_getMemoryNoHeader(m_state, newCapacity, hkbInternal::hks::Alloc_CharacterBuffer);
         if (!newData)
             return 0;
-        memcpy(newData, data, capacity);
-        void** luaWords = (void**)luaState;
-        hkbInternal_hks_MemoryManager_release(luaWords[2], data, capacity, hkbInternal::hks::Alloc_CharacterBuffer);
-        data = newData;
-        capacity = newCapacity;
+        memcpy(newData, m_buffer, m_bufferSize);
+        void** luaWords = (void**)m_state;
+        hkbInternal_hks_MemoryManager_release(luaWords[2], m_buffer, m_bufferSize, hkbInternal::hks::Alloc_CharacterBuffer);
+        m_buffer = newData;
+        m_bufferSize = newCapacity;
     }
-    data[size] = c;
-    ++size;
+    m_buffer[m_dataLen] = c;
+    ++m_dataLen;
     return 1;
 }
 }   // namespace ns_hkbInternal_hks_HksCharacterBuffer_push
@@ -961,12 +961,12 @@ public:
     virtual ~ConcreteFormFactory();
     virtual void *hkbInternal_hks_HksCharacterBuffer_getBuffer();
 
-    void *form;
+    void *m_buffer;
 };
 
 void *ConcreteFormFactory<EnchantmentItem, 24>::hkbInternal_hks_HksCharacterBuffer_getBuffer()
 {
-    return form;
+    return m_buffer;
 }
 }   // namespace ns_hkbInternal_hks_HksCharacterBuffer_getBuffer
 
@@ -976,15 +976,15 @@ namespace ns_hkbInternal_hks_HksCharacterBuffer_getDataLen {
 // bnet::HttpResponseInfo>, virtual slot 3): returns the pointer held at offset 0x18.
 class HksCharacterBuffer {
 public:
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
+    void* m_state;
+    void* m_buffer;
+    void* m_bufferSize;
+    void* m_dataLen;
     void* hkbInternal_hks_HksCharacterBuffer_getDataLen();
 };
 
 void* HksCharacterBuffer::hkbInternal_hks_HksCharacterBuffer_getDataLen() {
-    return unk18;
+    return m_dataLen;
 }
 }   // namespace ns_hkbInternal_hks_HksCharacterBuffer_getDataLen
 
@@ -994,34 +994,34 @@ class RefPtrHandle {
 public:
     void hkbInternal_hks_HksCharacterBuffer_setDataLen(void* object);
 
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
+    void* m_state;
+    void* m_buffer;
+    void* m_bufferSize;
+    void* m_dataLen;
 };
 
 // Stores the object pointer without taking a reference.
 void RefPtrHandle::hkbInternal_hks_HksCharacterBuffer_setDataLen(void* object) {
-    unk18 = object;
+    m_dataLen = object;
 }
 
 // @f4 0x141a1e740  Havok/script/vm/virtualmachine/compiler/hksbuffer.cpp:82
 struct ByteBuffer {
-    uint64_t unk00;
-    uint8_t* data;
-    uint64_t unk10;
-    uint64_t size;
+    uint64_t m_state;
+    uint8_t* m_buffer;
+    uint64_t m_bufferSize;
+    uint64_t m_dataLen;
 };
 
 void hkbInternal_hks_HksCharacterBuffer_replaceChar(ByteBuffer* buffer, uint8_t from, uint8_t to)
 {
     uint64_t i = 0;
-    if (buffer->size > 0) {
+    if (buffer->m_dataLen > 0) {
         do {
-            if (buffer->data[i] == from)
-                buffer->data[i] = to;
+            if (buffer->m_buffer[i] == from)
+                buffer->m_buffer[i] = to;
             ++i;
-        } while (i < buffer->size);
+        } while (i < buffer->m_dataLen);
     }
 }
 
@@ -1098,29 +1098,29 @@ struct LocalReader;
 
 struct CompilerReader
 {
-    uint64_t unk00;
+    uint64_t m_state;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t remaining;
-    uint64_t cursor;
-    uint32_t unk28;
-    uint8_t current;
-    uint8_t previous;
+    uint64_t m_userData;
+    uint64_t m_bytesRemaining;
+    uint64_t m_bufferPos;
+    uint32_t m_streamState;
+    uint8_t m_currentByte;
+    uint8_t m_lastByte;
     void skipNext();
 };
 void hkbInternal_hks_CompilerReader_advance(LocalReader*);
 
 void CompilerReader::skipNext()
 {
-    ++cursor;
-    if (--remaining == 0)
+    ++m_bufferPos;
+    if (--m_bytesRemaining == 0)
     {
         hkbInternal_hks_CompilerReader_advance(reinterpret_cast<LocalReader*>(this));
     }
     else
     {
-        previous = current;
-        current = *(uint8_t*)cursor;
+        m_lastByte = m_currentByte;
+        m_currentByte = *(uint8_t*)m_bufferPos;
     }
 }
 }   // namespace ns_hkbInternal_hks_CompilerReader_skipNext
@@ -1133,7 +1133,7 @@ struct Object2;
 struct CompilerReader
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    Object2* m_bufferPos; // +0x20
     int peekNext();
 };
 
@@ -1145,7 +1145,7 @@ struct Object2
 
 int CompilerReader::peekNext()
 {
-    return m20->m0;
+    return m_bufferPos->m0;
 }
 }   // namespace ns_hkbInternal_hks_CompilerReader_peekNext
 
@@ -1156,14 +1156,14 @@ struct CompilerReader;
 struct CompilerReader
 {
     uint8_t pad0[0x28];
-    int m28; // +0x28
+    int m_streamState; // +0x28
     bool hasMore();
 };
 
 
 bool CompilerReader::hasMore()
 {
-    return (m28 == 0);
+    return (m_streamState == 0);
 }
 }   // namespace ns_hkbInternal_hks_CompilerReader_hasMore
 
@@ -1239,7 +1239,7 @@ namespace hks {
 class CompilerToken
 {
 public:
-    int m_type;
+    int m_id;
     int m_pad;
     void* m_data;
     void toString(char* outBuffer, unsigned __int64 outBufferLen) const;
@@ -1247,17 +1247,17 @@ public:
 
 void CompilerToken::toString(char* outBuffer, unsigned __int64 outBufferLen) const
 {
-    if (m_type < 0x400001)
+    if (m_id < 0x400001)
     {
-        unsigned char c = (unsigned char)m_type;
+        unsigned char c = (unsigned char)m_id;
         if (iscntrl(c))
-            hkss_stringPrint(outBuffer, outBufferLen, "char(%u)", m_type);
+            hkss_stringPrint(outBuffer, outBufferLen, "char(%u)", m_id);
         else
             hkss_stringPrint(outBuffer, outBufferLen, "%c", (char)c);
     }
     else
     {
-        hkss_stringCopy(outBuffer, outBufferLen, hkbInternal_hks_CompilerLexer_c_tokenNames[m_type - 0x400001]);
+        hkss_stringCopy(outBuffer, outBufferLen, hkbInternal_hks_CompilerLexer_c_tokenNames[m_id - 0x400001]);
     }
 }
 
@@ -1429,7 +1429,7 @@ uint64_t * hkbInternal_hks_CompilerLexer_ctor(uint64_t *self,uint64_t s,uint64_t
 // @f4 0x141a1ec80  Havok/script/vm/virtualmachine/compiler/CompilerLexer.cpp:337
 namespace ns_hkbInternal_hks_CompilerLexer_readToken {
 // src: PC_PDB_2019 0x141a1ec80
-struct CompilerToken { int type; int pad; unsigned long long value; };
+struct CompilerToken { int m_id; int pad; unsigned long long value; };
 struct CompilerLexer {
   char pad0[0x58]; unsigned int m_lineNumber; unsigned int m_lastLineNumber;
   CompilerToken m_curToken; CompilerToken m_nextToken;
@@ -1439,9 +1439,9 @@ CompilerToken* hkbInternal_hks_CompilerLexer_getToken(CompilerLexer* lexer, Comp
 void CompilerLexer::readToken()
 {
   m_lastLineNumber = m_lineNumber;
-  if (m_nextToken.type != 0x400024) {
+  if (m_nextToken.m_id != 0x400024) {
     CompilerToken empty;
-    empty.type = 0x400024;
+    empty.m_id = 0x400024;
     m_curToken = m_nextToken;
     m_nextToken = empty;
   } else {
@@ -1455,12 +1455,12 @@ void CompilerLexer::readToken()
 struct Obj
 {
     char pad[96];
-    char f;
+    unsigned char m_curToken[0x10];
 };
 
 void* hkbInternal_hks_CompilerLexer_getCurrentToken(Obj* p)
 {
-    return &p->f;
+    return p->m_curToken;
 }
 
 // @f4 0x141a1ed00  Havok/script/vm/virtualmachine/compiler/CompilerLexer.cpp:1010
@@ -1470,14 +1470,14 @@ struct CompilerLexer;
 struct CompilerLexer
 {
     uint8_t pad0[0x80];
-    void* m80; // +0x80
+    void* m_sourceName; // +0x80
     void* getSourceName();
 };
 
 
 void* CompilerLexer::getSourceName()
 {
-    return m80;
+    return m_sourceName;
 }
 }   // namespace ns_hkbInternal_hks_CompilerLexer_getSourceName
 
@@ -1486,13 +1486,13 @@ void* CompilerLexer::getSourceName()
 struct hkbInternal_hks_CompilerLexer_getLineNumber
 {
     uint8_t pad0[0x58];   // 0x00
-    int value;                // 0x58
+    int m_lineNumber;                // 0x58
     int get() const;
 };
 
 int hkbInternal_hks_CompilerLexer_getLineNumber::get() const
 {
-    return value;
+    return m_lineNumber;
 }
 
 // @f4 0x141a1ed20  Havok/script/vm/virtualmachine/compiler/CompilerLexer.cpp:1020
@@ -1500,7 +1500,7 @@ namespace ns_hkbInternal_hks_CompilerLexer_getCurrentTokBuffer {
 // An object whose second word is handed out by address.
 struct CompilerLexer
 {
-    uint64_t unk00; // 000
+    uint64_t m_state; // 000
     uint64_t unk08; // 008
     uint64_t* getCurrentTokBuffer();
 };
@@ -1546,7 +1546,7 @@ struct CompilerToken {
 
 struct CompilerLexer {
     uint8_t unk00[0x70];
-    CompilerToken pair;
+    CompilerToken m_nextToken;
     CompilerToken* peekNextToken();
 };
 
@@ -1556,10 +1556,10 @@ CompilerToken* CompilerLexer::peekNextToken()
 {
     CompilerToken local;
     CompilerToken* result = hkbInternal_hks_CompilerLexer_getToken(this, &local);
-    uint64_t* dst = &pair.first;
+    uint64_t* dst = &m_nextToken.first;
     dst[0] = result->first;
     dst[1] = result->second;
-    return &pair;
+    return &m_nextToken;
 }
 }   // namespace ns_hkbInternal_hks_CompilerLexer_peekNextToken
 

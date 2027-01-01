@@ -92,7 +92,7 @@ public:
 // src: PC_PDB_2019 (WorkbenchData)
 struct WorkbenchData
 {
-    signed char eType;   // the bench type this function switches on
+    signed char cType;   // the bench type this function switches on
 };
 
 // src: reasoned names (bench types, from what each case asks of the player)
@@ -134,7 +134,7 @@ bool UIUtils::HasRequiredInventoryForCraftingMenu(TESObjectREFR* apFurniture)
     if (apFurniture && apFurniture->IsFurniture() &&
         static_cast<TESFurniture*>(apFurniture->data.pObjectReference)->IsWorkbench(apFurniture))
     {
-        switch (static_cast<TESFurniture*>(apFurniture->data.pObjectReference)->WBData.eType)
+        switch (static_cast<TESFurniture*>(apFurniture->data.pObjectReference)->WBData.cType)
         {
         case 1:
         case 3:

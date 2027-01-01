@@ -133,8 +133,8 @@ struct BSCylinderConstructor {
     float fTopRadius;
     float fBottomRadius;
     float fHeight;
-    uint32_t u14;
-    uint8_t b18;
+    uint32_t uiSlices;
+    uint8_t bTube;
 };
 
 extern "C" void BSGeometryConstructor_AddCylinder(BSGeometryConstructor* self, float afRadius, float afHeight, void* arCenter, void* arColor, void* arOrientation)
@@ -144,8 +144,8 @@ extern "C" void BSGeometryConstructor_AddCylinder(BSGeometryConstructor* self, f
     cylinderConstructor.fTopRadius = afRadius;
     cylinderConstructor.fBottomRadius = afRadius;
     cylinderConstructor.fHeight = afHeight;
-    cylinderConstructor.u14 = 0x24;
-    cylinderConstructor.b18 = 0;
+    cylinderConstructor.uiSlices = 0x24;
+    cylinderConstructor.bTube = 0;
     BSGeometryConstructor_AddShape(self, &cylinderConstructor, arCenter, arColor, arOrientation);
     BSShapeConstructor_dtor(&cylinderConstructor);
 }
@@ -253,27 +253,27 @@ struct ShapeTransform;
 struct ShapeColor;
 struct ShapeMaterial;
 
-struct CapsuleMeshBuilder
+struct BSCapsuleConstructor
 {
     const void* vtable;
-    float radius;
-    float length;
-    uint32_t segments;
+    float fRadius;
+    float fHeight;
+    uint32_t uiSlices;
 };
 
 extern const void* BSCapsuleConstructor_vftable[];
-void BSGeometryConstructor_AddShape(ShapeMesh* mesh, CapsuleMeshBuilder* builder,
+void BSGeometryConstructor_AddShape(ShapeMesh* mesh, BSCapsuleConstructor* builder,
     const ShapeTransform* transform, const ShapeColor* color, const ShapeMaterial* material);
-void BSShapeConstructor_dtor(CapsuleMeshBuilder* builder);
+void BSShapeConstructor_dtor(BSCapsuleConstructor* builder);
 
 void BSGeometryConstructor_AddCapsule(ShapeMesh* mesh, float afRadius, float afHeight,
     const ShapeTransform* arCenter, const ShapeColor* arColor, const ShapeMaterial* arOrientation)
 {
-    CapsuleMeshBuilder capsuleConstructor;
-    capsuleConstructor.radius = afRadius;
-    capsuleConstructor.length = afHeight;
+    BSCapsuleConstructor capsuleConstructor;
+    capsuleConstructor.fRadius = afRadius;
+    capsuleConstructor.fHeight = afHeight;
     capsuleConstructor.vtable = BSCapsuleConstructor_vftable;
-    capsuleConstructor.segments = 36;
+    capsuleConstructor.uiSlices = 36;
     BSGeometryConstructor_AddShape(mesh, &capsuleConstructor, arCenter, arColor, arOrientation);
     BSShapeConstructor_dtor(&capsuleConstructor);
 }
@@ -311,38 +311,38 @@ extern "C" void BSGeometryConstructor_AddWireCapsule(BSCapsuleConstructor* self,
 
 // @f4 0x141ce28e0  bsmain/BSGeometryConstructor.cpp:195
 namespace ns_BSGeometryConstructor_AddBox {
-struct Arg1;
-struct Localm28;
+struct NiPoint3;
+struct BSBoxConstructor;
 
-struct Arg1
+struct NiPoint3
 {
-	float f0;
-	float f4;
-	float f8;
+	float x;
+	float y;
+	float z;
 };
 
-struct Localm28
+struct BSBoxConstructor
 {
 	void** pVtable;
-	float f8;
-	float fc;
-	float f10;
+	float Extents_x;
+	float Extents_y;
+	float Extents_z;
 };
 
 extern void* BSBoxConstructor_vftable[];
 void BSGeometryConstructor_AddShape(float, void*, unsigned __int64, unsigned __int64, unsigned __int64);
 void BSShapeConstructor_dtor(void*);
 
-void BSGeometryConstructor_AddBox(void*, Arg1* arExtents, unsigned __int64 arCenter, unsigned __int64 arColor, unsigned __int64 arOrientation)
+void BSGeometryConstructor_AddBox(void*, NiPoint3* arExtents, unsigned __int64 arCenter, unsigned __int64 arColor, unsigned __int64 arOrientation)
 {
-	Localm28 boxConstructor;
-	float v0 = arExtents->f0;
-	float v1 = arExtents->f4;
+	BSBoxConstructor boxConstructor;
+	float v0 = arExtents->x;
+	float v1 = arExtents->y;
 	boxConstructor.pVtable = BSBoxConstructor_vftable;
-	boxConstructor.f8 = v0;
-	float v2 = arExtents->f8;
-	boxConstructor.fc = v1;
-	boxConstructor.f10 = v2;
+	boxConstructor.Extents_x = v0;
+	float v2 = arExtents->z;
+	boxConstructor.Extents_y = v1;
+	boxConstructor.Extents_z = v2;
 	BSGeometryConstructor_AddShape(v2, &boxConstructor, arCenter, arColor, arOrientation);
 	BSShapeConstructor_dtor(&boxConstructor);
 }
@@ -387,22 +387,22 @@ struct NiPoint3
 
 struct Object2
 {
-    float m0; // +0x0
-    float m4; // +0x4
-    float m8; // +0x8
+    float x; // +0x0
+    float y; // +0x4
+    float z; // +0x8
 };
 
-struct StackObj30
+struct BSOrientedBoxConstructor
 {
     void* m0; // +0x0
-    float m8; // +0x8
-    float mc; // +0xc
-    float m10; // +0x10
-    float m14; // +0x14
-    float m18; // +0x18
-    float m1c; // +0x1c
-    float m20; // +0x20
-    float m24; // +0x24
+    float LeftVertex_x; // +0x8
+    float LeftVertex_y; // +0xc
+    float LeftVertex_z; // +0x10
+    float RightVertex_x; // +0x14
+    float RightVertex_y; // +0x18
+    float RightVertex_z; // +0x1c
+    float fDepth; // +0x20
+    float fHeight; // +0x24
 };
 
 extern unsigned char BSOrientedBoxConstructor_vftable[];
@@ -412,21 +412,21 @@ void BSShapeConstructor_dtor(void*);
 
 void BSGeometryConstructor_AddOrientedBox(void* __restrict apArg1, const NiPoint3& arLeftVertex, Object2* __restrict arRightVertex, float afDepth, float afHeight, void* arColor, void* arOrientation)
 {
-    StackObj30 orientedBoxConstructor;
+    BSOrientedBoxConstructor orientedBoxConstructor;
     float value = arLeftVertex.x;
     float value2 = arLeftVertex.y;
     orientedBoxConstructor.m0 = BSOrientedBoxConstructor_vftable;
-    orientedBoxConstructor.m8 = value;
+    orientedBoxConstructor.LeftVertex_x = value;
     float value3 = arLeftVertex.z;
-    orientedBoxConstructor.mc = value2;
-    float value4 = arRightVertex->m0;
-    orientedBoxConstructor.m10 = value3;
-    orientedBoxConstructor.m14 = value4;
-    orientedBoxConstructor.m18 = arRightVertex->m4;
-    float value5 = arRightVertex->m8;
-    orientedBoxConstructor.m24 = afHeight;
-    orientedBoxConstructor.m20 = afDepth;
-    orientedBoxConstructor.m1c = value5;
+    orientedBoxConstructor.LeftVertex_y = value2;
+    float value4 = arRightVertex->x;
+    orientedBoxConstructor.LeftVertex_z = value3;
+    orientedBoxConstructor.RightVertex_x = value4;
+    orientedBoxConstructor.RightVertex_y = arRightVertex->y;
+    float value5 = arRightVertex->z;
+    orientedBoxConstructor.fHeight = afHeight;
+    orientedBoxConstructor.fDepth = afDepth;
+    orientedBoxConstructor.RightVertex_z = value5;
     BSGeometryConstructor_AddShape(afHeight, &orientedBoxConstructor, NiPoint3_ZERO, arColor, arOrientation);
     BSShapeConstructor_dtor(&orientedBoxConstructor);
 }
@@ -444,10 +444,10 @@ struct NiPoint3 {
 
 class BSArrowConstructor : public BSShapeConstructor {
 public:
-    BSArrowConstructor(float w, const NiPoint3& d) : delta(d) { width = w; }
+    BSArrowConstructor(float w, const NiPoint3& d) : Vector(d) { fSize = w; }
     virtual void CreateTriangleData() {}
-    float width;
-    NiPoint3 delta;
+    float fSize;
+    NiPoint3 Vector;
 };
 
 struct BSGeometryConstructor {
@@ -470,7 +470,7 @@ struct BSArrowConstructor
 {
     virtual void unknown000();
     float fSize;
-    Vector3 unknown00c;
+    Vector3 Vector;
 };
 
 void BSGeometryConstructor_AddShape(uint64_t object, BSArrowConstructor* arrow, uint64_t target, uint64_t firstInfo, uint64_t secondInfo);
@@ -480,7 +480,7 @@ void BSGeometryConstructor_AddArrow_2(uint64_t object, float afSize, const Vecto
 {
     BSArrowConstructor arrowConstructor;
     arrowConstructor.fSize = afSize;
-    arrowConstructor.unknown00c = *arVector;
+    arrowConstructor.Vector = *arVector;
     BSGeometryConstructor_AddShape(object, &arrowConstructor, arStart, arColor, arOrientation);
     BSShapeConstructor_dtor(&arrowConstructor);
 }
@@ -492,7 +492,7 @@ struct BSArrowConstructor
 {
     virtual void unknown000();
     float fSize;
-    Vector3 unknown00c;
+    Vector3 Vector;
 };
 
 void BSGeometryConstructor_AddWireShape(uint64_t object, BSArrowConstructor* arrow, uint64_t target, uint64_t firstInfo, uint64_t secondInfo);
@@ -502,7 +502,7 @@ void BSGeometryConstructor_AddWireArrow(uint64_t object, float afSize, const Vec
 {
     BSArrowConstructor arrowConstructor;
     arrowConstructor.fSize = afSize;
-    arrowConstructor.unknown00c = *arVector;
+    arrowConstructor.Vector = *arVector;
     BSGeometryConstructor_AddWireShape(object, &arrowConstructor, arStart, arColor, arOrientation);
     BSShapeConstructor_dtor(&arrowConstructor);
 }
@@ -589,10 +589,10 @@ class BSGeometryConstructor;
 class BSDiskConstructor {
 public:
     virtual void describe();
-    float x;
-    float y;
-    float z;
-    int count;
+    float fRadius;
+    float fStartAngle;
+    float fEndAngle;
+    int uiSlices;
 };
 
 extern "C" void BSGeometryConstructor_AddShape(void* ctx, BSDiskConstructor* obj, uint64_t arg5, uint64_t arg6, uint64_t arg7);
@@ -602,10 +602,10 @@ extern "C" void BSShapeConstructor_dtor(BSDiskConstructor* obj);
 void BSGeometryConstructor_AddDisk(BSGeometryConstructor* ctx, float afRadius, float afStartAngle, float afEndAngle, uint64_t arCenter, uint64_t arColor, uint64_t arOrientation)
 {
     BSDiskConstructor diskConstructor;
-    diskConstructor.x = afRadius;
-    diskConstructor.y = afStartAngle;
-    diskConstructor.z = afEndAngle;
-    diskConstructor.count = 0x24;
+    diskConstructor.fRadius = afRadius;
+    diskConstructor.fStartAngle = afStartAngle;
+    diskConstructor.fEndAngle = afEndAngle;
+    diskConstructor.uiSlices = 0x24;
     BSGeometryConstructor_AddShape(ctx, &diskConstructor, arCenter, arColor, arOrientation);
     BSShapeConstructor_dtor(&diskConstructor);
 }
@@ -754,7 +754,7 @@ public:
 class BSGeometryConstructor
 {
 public:
-    unsigned char m_aucTriShape[0x28];       // BSNiTriShapeConstructor
+    unsigned char TriShapeConstructor[0x28];       // BSNiTriShapeConstructor
     BSNiLinesConstructor LinesConstructor;   // +0x28
     unsigned char m_aucTail[0x28];           // ends at 0x58 = 88
 
@@ -815,7 +815,7 @@ struct NiPoint3
 
 struct BSGeometryConstructor
 {
-    unsigned char stateBeforeLines[0x28];
+    unsigned char TriShapeConstructor[0x28];
     BSNiLinesConstructor LinesConstructor;
     void AddLine(const NiPoint3& start, const NiPoint3& end, const NiColorA& startColor, const NiColorA& endColor);
 };
@@ -864,10 +864,10 @@ void BSGeometryConstructor::Flush()
 
 // @f4 0x141ce3e30  bsmain/BSGeometryConstructor.cpp:482
 struct Cls {
-    RefCounted* unk00;
+    RefCounted* TriShapeConstructor_spParentNode;
     uint8_t unk08[0x40];
-    RefCounted* unk48;
-    RefCounted* unk50;
+    RefCounted* LinesConstructor_spParentNode;
+    RefCounted* spParentNode;
 };
 
 static inline void DecRef(RefCounted* ptr)
@@ -879,30 +879,30 @@ static inline void DecRef(RefCounted* ptr)
 
 extern "C" void BSGeometryConstructor_SetParentNode(Cls* self, RefCounted* apParent)
 {
-    RefCounted* old = self->unk00;
+    RefCounted* old = self->TriShapeConstructor_spParentNode;
     if (old != apParent) {
         if (apParent != nullptr) {
             _InterlockedIncrement(&apParent->refCount);
         }
-        self->unk00 = apParent;
+        self->TriShapeConstructor_spParentNode = apParent;
         DecRef(old);
     }
 
-    RefCounted* old48 = self->unk48;
+    RefCounted* old48 = self->LinesConstructor_spParentNode;
     if (old48 != apParent) {
         if (apParent != nullptr) {
             _InterlockedIncrement(&apParent->refCount);
         }
-        self->unk48 = apParent;
+        self->LinesConstructor_spParentNode = apParent;
         DecRef(old48);
     }
 
-    RefCounted* old50 = self->unk50;
+    RefCounted* old50 = self->spParentNode;
     if (old50 != apParent) {
         if (apParent != nullptr) {
             _InterlockedIncrement(&apParent->refCount);
         }
-        self->unk50 = apParent;
+        self->spParentNode = apParent;
         DecRef(old50);
     }
 }
@@ -953,17 +953,17 @@ namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_ctor {
 // Zeroes the three plain fields and constructs the embedded array.
 // src: reasoned name (list constructor)
 
-struct PointerListB {
-    void* unk00;                      // 0x00
+struct BSTArray_NiColorA_BSScrapArrayAllocator {
+    void* pScrapHeap;                      // 0x00
     BSTArrayHeapAllocator allocator;  // 0x08 data, 0x10 capacity
     BSTArrayBase base;                // 0x18 size
 };
 
 void* BSTArrayBase_ctor(BSTArrayBase* base);
 
-PointerListB* BSTArray_NiColorA_BSScrapArrayAllocator_ctor(PointerListB* self)
+BSTArray_NiColorA_BSScrapArrayAllocator* BSTArray_NiColorA_BSScrapArrayAllocator_ctor(BSTArray_NiColorA_BSScrapArrayAllocator* self)
 {
-    self->unk00 = 0;
+    self->pScrapHeap = 0;
     self->allocator.data = 0;
     self->allocator.capacity = 0;
     BSTArrayBase_ctor(&self->base);
@@ -973,23 +973,23 @@ PointerListB* BSTArray_NiColorA_BSScrapArrayAllocator_ctor(PointerListB* self)
 
 // @f4 0x141ce4850
 namespace ns_BSScrapArray_NiColorA_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSScrapArray_NiColorA {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSScrapArray_NiColorA_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSScrapArray_NiColorA* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSScrapArray_NiColorA_dtor()
+void BSScrapArray_NiColorA::BSScrapArray_NiColorA_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -999,23 +999,23 @@ void AllocatorArray::BSScrapArray_NiColorA_dtor()
 
 // @f4 0x141ce4890  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_NiColorA_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_NiColorA_BSScrapArrayAllocator_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_NiColorA_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_NiColorA_BSScrapArrayAllocator_dtor()
+void BSTArray_NiColorA_BSScrapArrayAllocator::BSTArray_NiColorA_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -1360,34 +1360,34 @@ extern "C" void BSShapeConstructor_dtor(void* self);
 
 struct SphereConstructor {
     void* vtable;
-    float radius;
-    uint32_t unk0c;
+    float fRadius;
+    uint32_t uiIterations;
 };
 
-struct List {
-    uint64_t unk00;
-    void* data;
+struct BSScrapArray_NiPoint3 {
+    uint64_t pScrapHeap;
+    void* pBuffer;
     uint64_t unk10;
-    uint32_t count;
+    uint32_t iSize;
 };
 
-extern "C" bool BSSupportedShapeConstructor_CreateTriangleData(void* self, List* arVertexArray)
+extern "C" bool BSSupportedShapeConstructor_CreateTriangleData(void* self, BSScrapArray_NiPoint3* arVertexArray)
 {
     SphereConstructor sphereConstructor;
     sphereConstructor.vtable = &BSSphereConstructor_vftable;
-    sphereConstructor.radius = 1.0f;
-    sphereConstructor.unk0c = 3;
+    sphereConstructor.fRadius = 1.0f;
+    sphereConstructor.uiIterations = 3;
     BSSphereConstructor_CreateTriangleData(&sphereConstructor);
 
     uint32_t i = 0;
-    if (arVertexArray->count > 0) {
+    if (arVertexArray->iSize > 0) {
         do {
-            uint8_t* base = reinterpret_cast<uint8_t*>(arVertexArray->data);
+            uint8_t* base = reinterpret_cast<uint8_t*>(arVertexArray->pBuffer);
             void* item = base + static_cast<uint64_t>(i) * 12;
             void* target = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 8);
             BSRoundedConeSupportFunctor_operator_call(target, item);
             ++i;
-        } while (i < arVertexArray->count);
+        } while (i < arVertexArray->iSize);
     }
 
     BSShapeConstructor_dtor(&sphereConstructor);
@@ -1404,34 +1404,34 @@ extern "C" void BSShapeConstructor_dtor(void* self);
 
 struct SphereConstructor {
     void* vtable;
-    float radius;
-    uint32_t unk0c;
+    float fRadius;
+    uint32_t uiIterations;
 };
 
-struct List {
-    uint64_t unk00;
-    void* data;
+struct BSScrapArray_NiPoint3 {
+    uint64_t pScrapHeap;
+    void* pBuffer;
     uint64_t unk10;
-    uint32_t count;
+    uint32_t iSize;
 };
 
-extern "C" bool BSSupportedShapeConstructor_BSRoundedConeSupportFunctor_CreateWireData(void* self, List* arVertexArray)
+extern "C" bool BSSupportedShapeConstructor_BSRoundedConeSupportFunctor_CreateWireData(void* self, BSScrapArray_NiPoint3* arVertexArray)
 {
     SphereConstructor sphereConstructor;
     sphereConstructor.vtable = &BSSphereConstructor_vftable;
-    sphereConstructor.radius = 1.0f;
-    sphereConstructor.unk0c = 3;
+    sphereConstructor.fRadius = 1.0f;
+    sphereConstructor.uiIterations = 3;
     BSShapeConstructor_CreateWireData(&sphereConstructor);
 
     uint32_t i = 0;
-    if (arVertexArray->count > 0) {
+    if (arVertexArray->iSize > 0) {
         do {
-            uint8_t* base = reinterpret_cast<uint8_t*>(arVertexArray->data);
+            uint8_t* base = reinterpret_cast<uint8_t*>(arVertexArray->pBuffer);
             void* item = base + static_cast<uint64_t>(i) * 12;
             void* target = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 8);
             BSRoundedConeSupportFunctor_operator_call(target, item);
             ++i;
-        } while (i < arVertexArray->count);
+        } while (i < arVertexArray->iSize);
     }
 
     BSShapeConstructor_dtor(&sphereConstructor);
@@ -1452,14 +1452,14 @@ struct Elem_141ce5000 {
 };
 
 struct Arr_141ce5000 {
-    void* pHeap;
-    Elem_141ce5000* pData;
-    uint32_t uiCapacity;
+    void* pScrapHeap;
+    Elem_141ce5000* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t pad14;
-    uint32_t uiSize;
+    uint32_t iSize;
 
     __forceinline void ConstructRange(uint32_t start, uint32_t count) {
-        Elem_141ce5000* p = pData + start;
+        Elem_141ce5000* p = pBuffer + start;
         for (uint32_t i = 0; i < count; ++i) {
             new (p) Elem_141ce5000();
             ++p;
@@ -1474,27 +1474,27 @@ struct Arr_141ce5000 {
 bool Arr_141ce5000::SetSize(uint32_t auiNewSize) {
     bool bResult = true;
     if (auiNewSize == 0) {
-        if (pData) {
-            uiSize = 0;
+        if (pBuffer) {
+            iSize = 0;
         }
-    } else if (auiNewSize == uiSize) {
+    } else if (auiNewSize == iSize) {
         bResult = true;
     } else {
-        if (auiNewSize > uiCapacity) {
-            if (uiCapacity == 0) {
+        if (auiNewSize > uiAllocSize) {
+            if (uiAllocSize == 0) {
                 bResult = BSScrapArrayAllocator_Allocate(this, auiNewSize, sizeof(Elem_141ce5000));
             } else {
-                bResult = BSScrapArrayAllocator_Reallocate(this, auiNewSize, uiSize, 0, 0, sizeof(Elem_141ce5000));
+                bResult = BSScrapArrayAllocator_Reallocate(this, auiNewSize, iSize, 0, 0, sizeof(Elem_141ce5000));
             }
             if (bResult) {
-                ConstructRange(uiSize, auiNewSize - uiSize);
+                ConstructRange(iSize, auiNewSize - iSize);
             }
-        } else if (auiNewSize >= uiSize) {
-            ConstructRange(uiSize, auiNewSize - uiSize);
+        } else if (auiNewSize >= iSize) {
+            ConstructRange(iSize, auiNewSize - iSize);
         }
     }
     if (bResult) {
-        uiSize = auiNewSize;
+        iSize = auiNewSize;
     }
     return bResult;
 }

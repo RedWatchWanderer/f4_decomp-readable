@@ -690,18 +690,18 @@ class Actor : public TESObjectREFR {};
 extern Actor *TESObjectREFR_pPlayerRefr;
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    if (ptr)
-      ptr->DecRefCount();
+    if (m_pObject)
+      m_pObject->DecRefCount();
   }
   void Set(T *value) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->iRefCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->DecRefCount();
     }
@@ -728,13 +728,13 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->iRefCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->iRefCount) >> 11) != index) {
         handle.value = 0;
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
@@ -760,9 +760,9 @@ bool FleePackage::ShouldShutDown() {
     RefManager::GetSmartPointer(*static_cast<RefHandle *>(AvoidRefsA.data),
                                 spref);
     if (bCombatMode) {
-      if (spref.ptr) {
+      if (spref.m_pObject) {
         Actor *actor =
-            spref.ptr->cFormType == 0x41 ? static_cast<Actor *>(spref.ptr) : 0;
+            spref.m_pObject->cFormType == 0x41 ? static_cast<Actor *>(spref.m_pObject) : 0;
         shutDown =
             actor == TESObjectREFR_pPlayerRefr &&
             !(*reinterpret_cast<ActorMethods **>(actor))->IsInCombat(actor);
@@ -771,7 +771,7 @@ bool FleePackage::ShouldShutDown() {
     } else {
       NiPointer<TESObjectREFR> spfleeTo;
       RefManager::GetSmartPointer(hRefFleeTo, spfleeTo);
-      shutDown = spref.ptr == spfleeTo.ptr;
+      shutDown = spref.m_pObject == spfleeTo.m_pObject;
     }
   }
   return shutDown;
@@ -780,7 +780,7 @@ bool FleePackage::ShouldShutDown() {
 
 // @f4 0x140f54f10  game/ai/custompackages/FleePackage.cpp:442
 struct Reference_FleePackage_EvaluateReferenceforTeleportDoor;
-struct Link_TESObjectREFR_GetLock { void* vtable; Reference_FleePackage_EvaluateReferenceforTeleportDoor* destination; unsigned char flags; };
+struct Link_TESObjectREFR_GetLock { void* vtable; Reference_FleePackage_EvaluateReferenceforTeleportDoor* pKey; unsigned char cFlags; };
 struct RefCount_FleePackage_EvaluateReferenceforTeleportDoor { virtual void slot0(); virtual void Destroy(); long count; void Release() { if(!(_InterlockedDecrement(&count)&0x3ff)) Destroy(); } };
 struct Reference_FleePackage_EvaluateReferenceforTeleportDoor {
     char unknown00[16]; unsigned flags; char unknown14[12]; RefCount_FleePackage_EvaluateReferenceforTeleportDoor ref; char unknown30[176]; void* base;
@@ -815,8 +815,8 @@ bool FleePackage_EvaluateReferenceforTeleportDoor(Reference_FleePackage_Evaluate
     float playerDistance=reference->TESObjectREFR_GetDistanceSqFromReference(pcombatActor_FleePackage,0,0,true);
     if(playerDistance>limit*limit || playerDistance>distance) {
         Link_TESObjectREFR_GetLock* link=reference->TESObjectREFR_GetLock();
-        if(link && (link->flags&1) && !reference->TESObjectREFR_IsAnOwner(other,true,0)) {
-            Reference_FleePackage_EvaluateReferenceforTeleportDoor* destination=link->destination;
+        if(link && (link->cFlags&1) && !reference->TESObjectREFR_IsAnOwner(other,true,0)) {
+            Reference_FleePackage_EvaluateReferenceforTeleportDoor* destination=link->pKey;
             if(!destination) return false;
             if(!other->Actor_HasObjects(destination,POTYPE_NONE,1,0,&status)) return false;
         }

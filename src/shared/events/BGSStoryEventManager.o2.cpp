@@ -58,9 +58,9 @@ class BGSStoryEventManager {
 public:
     BGSStoryEventManager();
 
-    BSTArray events;
-    BSTHashMap<&BSTScatterTableKernel_deadbeef> eventIndex;
-    BSTArray registered;
+    BSTArray RegisteredEventArray;
+    BSTHashMap<&BSTScatterTableKernel_deadbeef> RegisteredEventIDMap;
+    BSTArray EventArray;
     BSReadWriteLock lock;
 };
 

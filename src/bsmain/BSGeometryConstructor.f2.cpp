@@ -70,10 +70,10 @@ class BSCapsuleConstructor : public BSShapeConstructor
 public:
     float fRadius;
     float fHeight;
-    unsigned int uiSegments;
+    unsigned int uiSlices;
 
     BSCapsuleConstructor(float afRadius, float afHeight, unsigned int auiSegments)
-        : fRadius(afRadius), fHeight(afHeight), uiSegments(auiSegments) {}
+        : fRadius(afRadius), fHeight(afHeight), uiSlices(auiSegments) {}
 };
 
 class BSGeometryConstructor

@@ -174,8 +174,8 @@ void SaveBinary(BSPSysLODModifier* object, NiStream& kStream)
 
 // @f4 0x1428c7f90  bsshader/BSPSysLODModifier.cpp:57
 // Target: BSPSysLODModifier_Update (170 bytes)
-struct R { char pad[0x108]; unsigned __int64 flags; char pad2[0x1b8 - 0x110]; float value; };
-struct Q { char pad[0x48]; R* r; };
+struct R { char pad[0x108]; unsigned __int64 m_uFlags; char pad2[0x1b8 - 0x110]; float fCurrentShaderLODLevel; };
+struct Q { char pad[0x48]; R* pFadeNode; };
 struct P { char pad[0x138]; Q* q; char pad2[0x188 - 0x140]; float cur; float prev; float other; };
 struct Obj { char pad[0x20]; P* p; char pad2[0x30 - 0x28]; float lo; float hi; float b; float a; };
 
@@ -184,11 +184,11 @@ bool BSPSysLODModifier_Update(Obj* self)
     P* p = self->p;
     Q* pprop = p->q;
     if (pprop) {
-        R* pfn = pprop->r;
+        R* pfn = pprop->pFadeNode;
         float fsizescale = 1.0f;
         float femitscale = 1.0f;
-        if (!(bool)((pfn->flags >> 15) & 1) && pfn->value > self->lo) {
-            float v = pfn->value;
+        if (!(bool)((pfn->m_uFlags >> 15) & 1) && pfn->fCurrentShaderLODLevel > self->lo) {
+            float v = pfn->fCurrentShaderLODLevel;
             if (v > self->hi) {
                 femitscale = self->b;
                 fsizescale = self->a;
@@ -292,15 +292,15 @@ struct NiParticleSystem_SetLODEmitScale_Object
     void NiParticleSystem_SetLODEmitScale(float afScale);
 
     uint8_t unk000[0x188];
-    NiParticleSystem_SetLODEmitScale_Value current;  // 0x188
-    NiParticleSystem_SetLODEmitScale_Value previous; // 0x18c
+    NiParticleSystem_SetLODEmitScale_Value fLODEmitScale;  // 0x188
+    NiParticleSystem_SetLODEmitScale_Value fLODLastEmitScale; // 0x18c
 };
 
 void NiParticleSystem_SetLODEmitScale_Object::NiParticleSystem_SetLODEmitScale(float afScale)
 {
-    NiParticleSystem_SetLODEmitScale_Value old = current;
-    current.value = afScale;
-    previous = old;
+    NiParticleSystem_SetLODEmitScale_Value old = fLODEmitScale;
+    fLODEmitScale.value = afScale;
+    fLODLastEmitScale = old;
 }
 
 // @f4 0x1428c8140  gamebryo/corelibs/niparticle/NiParticleSystem.h:106

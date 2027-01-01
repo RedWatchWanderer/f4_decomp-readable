@@ -17,27 +17,27 @@ public:
 class ResourceBinding;
 
 struct ResourceBindData {
-    ResourceBindData() : resource(nullptr), binding(nullptr) {}
-    ResourceBindData(const ResourceBindData& other) : resource(nullptr) { *this = other; }
+    ResourceBindData() : pResource(nullptr), pBinding(nullptr) {}
+    ResourceBindData(const ResourceBindData& other) : pResource(nullptr) { *this = other; }
     ~ResourceBindData()
     {
-        if (resource)
-            resource->Release();
+        if (pResource)
+            pResource->Release();
     }
 
     ResourceBindData& operator=(const ResourceBindData& other)
     {
-        if (other.resource)
-            other.resource->AddRef();
-        if (resource)
-            resource->Release();
-        resource = other.resource;
-        binding = other.binding;
+        if (other.pResource)
+            other.pResource->AddRef();
+        if (pResource)
+            pResource->Release();
+        pResource = other.pResource;
+        pBinding = other.pBinding;
         return *this;
     }
 
-    Resource* resource;
-    ResourceBinding* binding;
+    Resource* pResource;
+    ResourceBinding* pBinding;
 };
 
 class ResourceBinding {
@@ -54,17 +54,17 @@ private:
         CRITICAL_SECTION& lock;
     };
 
-    void* owner;
-    volatile unsigned int resourceCount;
-    const ResourceBindData* volatile data;
-    mutable CRITICAL_SECTION lock;
+    void* pHeap;
+    volatile unsigned int ResourceCount;
+    const ResourceBindData* volatile pResources;
+    mutable CRITICAL_SECTION ResourceLock;
 };
 
 // src: PC_PDB_2019 0x1421ecf10
 void ResourceBinding::GetResourceData_Locked(ResourceBindData* pdata, unsigned int index) const
 {
-    LockGuard guard(lock);
-    *pdata = index < resourceCount ? data[index] : ResourceBindData();
+    LockGuard guard(ResourceLock);
+    *pdata = index < ResourceCount ? pResources[index] : ResourceBindData();
 }
 
 }

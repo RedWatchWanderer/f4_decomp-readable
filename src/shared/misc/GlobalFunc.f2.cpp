@@ -60,21 +60,21 @@ void ConfigureFadeNodeRange(BSFadeNode& arFadeNode, float afCellWidthMultiplier,
 // @f4 0x1401cfdf0  shared/misc/GlobalFunc.cpp:578
 struct Vector4
 {
-    float x;
-    float y;
-    float z;
-    float w;
+    float r;
+    float g;
+    float b;
+    float a;
 };
 
 struct SourceData
 {
     void* vtable;
-    void* owner;
-    const void* type;
-    void* context;
-    void* payload;
-    uint32_t flags;
-    Vector4 value;
+    void* pNodeFilterFunction;
+    const void* spBaseTexture;
+    void* spPaletteTexture;
+    void* spBlockOutTexture;
+    uint32_t eTextureClampMode;
+    Vector4 FillColor;
 };
 
 struct SourceObject;
@@ -88,7 +88,7 @@ struct SourceObject
 {
     const SourceObjectVTable* vtable;
     uint64_t objectState[9];
-    const SourceData* data;
+    const SourceData* pEffectData;
 };
 
 struct ValueRequest
@@ -99,7 +99,7 @@ struct ValueRequest
 
 struct ValueOutput
 {
-    Vector4* value;
+    Vector4* arColor;
 };
 
 extern const void* BSGraphics_gState_pDefaultTextureWhite_m_pObject;
@@ -109,24 +109,24 @@ int32_t GlobalFunc_lambda_f103ab6d_operator_call(ValueOutput* output, const Valu
     SourceObject* pshaderprop = request.source;
     if (pshaderprop && pshaderprop->vtable->HasValue(pshaderprop))
     {
-        const SourceData* data = pshaderprop->data;
-        if (data && data->type == BSGraphics_gState_pDefaultTextureWhite_m_pObject)
+        const SourceData* data = pshaderprop->pEffectData;
+        if (data && data->spBaseTexture == BSGraphics_gState_pDefaultTextureWhite_m_pObject)
         {
-            Vector4* value = output->value;
-            value->x = data->value.x;
-            value->y = data->value.y;
-            value->z = data->value.z;
-            value->w = data->value.w;
+            Vector4* value = output->arColor;
+            value->r = data->FillColor.r;
+            value->g = data->FillColor.g;
+            value->b = data->FillColor.b;
+            value->a = data->FillColor.a;
         }
     }
-    return output->value->w > 0.0f;
+    return output->arColor->a > 0.0f;
 }
 
 // @f4 0x1401d1f10  gamebryo/corelibs/nimain/NiBound.inl:73
 class NiPlane {
 public:
-    NiPoint3 normal;
-    float constant;
+    NiPoint3 m_kNormal;
+    float m_fConstant;
 };
 
 enum PlaneSide { Intersecting, Positive, Negative };
@@ -134,15 +134,15 @@ enum PlaneSide { Intersecting, Positive, Negative };
 class NiBound {
 public:
     PlaneSide WhichSide(const NiPlane& kPlane) const;
-    NiPoint3 center;
+    NiPoint3 m_kCenter;
     float radius;
 };
 
 // src: NiBound and NiPlane layouts, signed center distance and sphere radius.
 PlaneSide NiBound::WhichSide(const NiPlane& kPlane) const
 {
-    float fDistance = kPlane.normal.x * center.x + kPlane.normal.y * center.y
-                   + kPlane.normal.z * center.z - kPlane.constant;
+    float fDistance = kPlane.m_kNormal.x * m_kCenter.x + kPlane.m_kNormal.y * m_kCenter.y
+                   + kPlane.m_kNormal.z * m_kCenter.z - kPlane.m_fConstant;
     if (fDistance <= -radius)
         return Negative;
     return fDistance >= radius ? Positive : Intersecting;

@@ -332,7 +332,7 @@ public:
 
     char cRefObjectData[0x10];                                                              // NiRefObject base
     CombatBehaviorController* pController;                                                  // 0x10
-    char cResourceID[8];                                                                    // 0x18 BSFixedString
+    char ResourceID[8];                                                                    // 0x18 BSFixedString
     CombatBehaviorThread* pOwner;                                                           // 0x20
     BSTArray<CombatBehaviorThread*> InterruptedThreadStack;                                 // 0x28
     BSTArray<BSTTuple<unsigned int, CombatBehaviorThread*> > ThreadArray;                   // 0x40
@@ -367,25 +367,25 @@ struct Node
     bool CombatBehaviorThread_CheckParent(Node* other);
 
     char unk000[0x160];
-    void* key;   // 160
+    void* pParentThread;   // 160
 };
 
 struct StackEntry
 {
-    uint32_t id;      // 00
+    uint32_t First;      // 00
     uint32_t unk04;   // 04
-    void* data;       // 08
+    void* Second;       // 08
 };
 
 struct EntryStack
 {
-    bool empty() const { return size == 0; }
-    const StackEntry& back() const { return data[size - 1]; }
+    bool empty() const { return iSize == 0; }
+    const StackEntry& back() const { return pBuffer[iSize - 1]; }
 
-    StackEntry* data;   // 00
-    uint32_t capacity;           // 08
+    StackEntry* pBuffer;   // 00
+    uint32_t iAllocSize;           // 08
     uint32_t unk0c;              // 0c
-    uint32_t size;               // 10
+    uint32_t iSize;               // 10
 };
 
 struct Selector
@@ -394,20 +394,20 @@ struct Selector
     bool CombatBehaviorResource_AcquireResource(void* key, uint32_t index, bool flag);
 
     char unk00[0x20];
-    Node* best;           // 20
+    Node* pOwner;           // 20
     char unk28[0x40 - 0x28];
-    EntryStack stack;     // 40
+    EntryStack ThreadArray;     // 40
 };
 
 bool Selector::Offer(Node* node)
 {
-    if (stack.empty() || stack.back().id < 0xffffffff) {
-        if (CombatBehaviorResource_AcquireResource(node->key, 0xffffffff, true)) {
-            if (!best || !node->CombatBehaviorThread_CheckParent(best))
-                best = node;
+    if (ThreadArray.empty() || ThreadArray.back().First < 0xffffffff) {
+        if (CombatBehaviorResource_AcquireResource(node->pParentThread, 0xffffffff, true)) {
+            if (!pOwner || !node->CombatBehaviorThread_CheckParent(pOwner))
+                pOwner = node;
         }
     }
-    return best == node;
+    return pOwner == node;
 }
 
 // @f4 0x1410c5c20  game/ai/combat/CombatBehaviorResource.cpp:108
@@ -415,7 +415,7 @@ bool Selector::Offer(Node* node)
 struct Actor
 {
     uint8_t unk000[0x160];
-    void*   process; // 0x160
+    void*   pParentThread; // 0x160
 };
 
 // src: reasoned
@@ -433,7 +433,7 @@ void Watcher::CombatBehaviorResource_ForceReleaseResource(Actor* apThread)
 {
     if (actor == apThread)
     {
-        CombatBehaviorResource_ReleaseResource(apThread->process);
+        CombatBehaviorResource_ReleaseResource(apThread->pParentThread);
     }
 }
 
@@ -487,7 +487,7 @@ struct CombatBehaviorResource
     uint32_t InterruptedThreadStack_iAllocSize;
     uint32_t allocatorFlags;
     uint32_t InterruptedThreadStack_iSize;
-    PendingRequests pending;
+    PendingRequests ThreadArray;
 
     bool CombatBehaviorResource_ResetResource(ScriptRequest* request);
 };
@@ -496,7 +496,7 @@ void CombatBehaviorResource_ClearOwner(CombatBehaviorResource* queue, ScriptThre
 
 bool CombatBehaviorResource::CombatBehaviorResource_ResetResource(ScriptRequest* apThread)
 {
-    pending.Push(apThread);
+    ThreadArray.Push(apThread);
     bool wasIdle = InterruptedThreadStack_iSize == 0;
     CombatBehaviorResource_ClearOwner(this, pOwner);
     return wasIdle;
@@ -597,7 +597,7 @@ public:
 
     char cRefObjectData[0x10];                                                              // NiRefObject base
     CombatBehaviorController* pController;                                                  // 0x10
-    char cResourceID[8];                                                                    // 0x18 BSFixedString
+    char ResourceID[8];                                                                    // 0x18 BSFixedString
     CombatBehaviorThread* pOwner;                                                           // 0x20
     BSTArray<CombatBehaviorThread*> InterruptedThreadStack;                                 // 0x28
     BSTArray<BSTTuple<unsigned int, CombatBehaviorThread*> > ThreadArray;                   // 0x40
@@ -706,8 +706,8 @@ struct CombatBehaviorResource
 {
     char pad0[0x20];
     void* pOwner;                                  // 0x20
-    Arr_CombatBehaviorResource_ClearOwner<void*> stack;                 // 0x28 (data,cap,size at 0x38)
-    Arr_CombatBehaviorResource_ClearOwner<Entry_CombatBehaviorResource_ClearOwner> entries; // 0x40
+    Arr_CombatBehaviorResource_ClearOwner<void*> InterruptedThreadStack;                 // 0x28 (data,cap,size at 0x38)
+    Arr_CombatBehaviorResource_ClearOwner<Entry_CombatBehaviorResource_ClearOwner> ThreadArray; // 0x40
 
     void CombatBehaviorResource_ClearOwner(CombatBehaviorThread* item);
 };
@@ -717,16 +717,16 @@ void CombatBehaviorResource::CombatBehaviorResource_ClearOwner(CombatBehaviorThr
     if (apThread == pOwner)
     {
         pOwner = 0;
-        if (!entries.empty())
+        if (!ThreadArray.empty())
         {
-            void* pnewThread = entries.back().second;
-            if (!stack.empty())
+            void* pnewThread = ThreadArray.back().second;
+            if (!InterruptedThreadStack.empty())
             {
-                pOwner = stack.back();
+                pOwner = InterruptedThreadStack.back();
                 CombatBehaviorThread_Unsuspend(pOwner);
                 if (!CombatBehaviorThread_CheckRelated(pOwner, pnewThread))
                     CombatBehaviorThread_Abort(pOwner);
-                --stack.size;
+                --InterruptedThreadStack.size;
             }
             else
             {
@@ -1102,7 +1102,7 @@ public:
 
     // src: reasoned name for the flag set while waiting for a resource
     enum { WaitingForResource = 1 };
-    unsigned int flags;
+    unsigned int Flags;
 };
 
 
@@ -1141,7 +1141,7 @@ void CombatBehaviorAcquireResource::Enter()
     }
     if (!Flags.IsSet(QueueRequest) &&
         (!Flags.IsSet(RequireOtherOwner) || spResource->GetOwner() == thread)) {
-        thread->flags |= CombatBehaviorThread::WaitingForResource;
+        thread->Flags |= CombatBehaviorThread::WaitingForResource;
     } else {
         CombatBehaviorThread* failedThread = CombatBehaviorController_pCurrentThread;
         failedThread->SetFailed(true);
@@ -1204,7 +1204,7 @@ public:
     // ObjectPtr member names inferred from context access.
     struct ObjectPtr {
         CombatBehaviorThread* pThread;
-        unsigned uiStackPosition;
+        unsigned uiStackIndex;
     };
     enum STATUS { kFailed = 1, kStatus2 = 2 }; // names inferred
     enum STATE : int;
@@ -1581,7 +1581,7 @@ struct CombatBehaviorResource
 
 struct CombatBehaviorChangeResourcePriority
 {
-    CombatBehaviorResource* owner;     // 0x00
+    CombatBehaviorResource* spResource;     // 0x00
     uint32_t uiPriority;           // 0x08
     uint32_t uiPreviousPriority;           // 0x0c
 
@@ -1590,7 +1590,7 @@ struct CombatBehaviorChangeResourcePriority
 
 void CombatBehaviorChangeResourcePriority::CombatBehaviorChangeResourcePriority_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(owner->name), 0);
+    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(spResource->name), 0);
     uint32_t a = uiPriority;
     uint32_t newSize = apSaveGameBuffer->iBufferPosition + 4;
     if (newSize > apSaveGameBuffer->iBufferSize)
@@ -1929,31 +1929,31 @@ unsigned int FindFirstGreaterEqualSorted<KnowledgeTuple, KnowledgeFunctor, BSTAr
 namespace ns_RemoveFirstEqual_CombatBehaviorThread {
 struct Entry {
     uint64_t a;
-    uint64_t b;
+    uint64_t Second;
 };
 
-struct Arr {
-    Entry* data;
-    uint32_t capacity;
+struct BSTArray_BSTTuple_unsigned_int_CombatBehaviorThread {
+    Entry* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk0C;
     BSTArrayBase base;
 };
 
-bool RemoveFirstEqual_CombatBehaviorThread(Arr* arArray, const uint64_t* arValue) {
+bool RemoveFirstEqual_CombatBehaviorThread(BSTArray_BSTTuple_unsigned_int_CombatBehaviorThread* arArray, const uint64_t* arValue) {
     uint32_t size = arArray->base.size;
     int32_t idx = -1;
     for (uint32_t i = 0; i < size && idx == -1; ++i) {
-        if (*arValue == arArray->data[i].b) {
+        if (*arValue == arArray->pBuffer[i].Second) {
             idx = (int32_t)i;
         }
     }
     if (idx != -1) {
         if (arArray->base.size == 1) {
-            if (arArray->data) {
+            if (arArray->pBuffer) {
                 arArray->base.size = 0;
             }
         } else {
-            arArray->base.MoveItems(arArray->data, (uint32_t)idx, (uint32_t)idx + 1, arArray->base.size - (uint32_t)idx - 1, sizeof(Entry));
+            arArray->base.MoveItems(arArray->pBuffer, (uint32_t)idx, (uint32_t)idx + 1, arArray->base.size - (uint32_t)idx - 1, sizeof(Entry));
             arArray->base.size--;
         }
     }
@@ -2107,11 +2107,11 @@ void BSTTupleUintCombatBehaviorThreadArray::Clear(bool abFreeMemory)
 
 // @f4 0x1410c73d0  bscore/BSTArray.inl:745
 namespace ns_BSTArray_Insert_CombatBehaviorThread {
-struct Item16
+struct BSTTuple_unsigned_int_CombatBehaviorThread_ptr
 {
-    uint32_t unk00;
+    uint32_t First;
     uint32_t unk04;
-    uint64_t unk08;
+    uint64_t Second;
 };
 
 struct HeapPointerArray : BSTArrayHeapAllocator
@@ -2122,18 +2122,18 @@ struct HeapPointerArray : BSTArrayHeapAllocator
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void** items,
                    uint32_t capacity, uint32_t position, uint32_t itemSize);
 
-bool BSTArray_Insert_CombatBehaviorThread(HeapPointerArray* array, uint32_t aiIndex, const Item16* aValue)
+bool BSTArray_Insert_CombatBehaviorThread(HeapPointerArray* array, uint32_t aiIndex, const BSTTuple_unsigned_int_CombatBehaviorThread_ptr* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     bool inserted = BSTArrayBase_InsertUninitialized(&array->count, allocator, static_cast<void**>(array->data),
-                                  array->capacity, aiIndex, sizeof(Item16));
+                                  array->capacity, aiIndex, sizeof(BSTTuple_unsigned_int_CombatBehaviorThread_ptr));
     if (inserted)
     {
-        Item16* slot = static_cast<Item16*>(array->data) + aiIndex;
+        BSTTuple_unsigned_int_CombatBehaviorThread_ptr* slot = static_cast<BSTTuple_unsigned_int_CombatBehaviorThread_ptr*>(array->data) + aiIndex;
         if (slot != 0)
         {
-            slot->unk00 = aValue->unk00;
-            slot->unk08 = aValue->unk08;
+            slot->First = aValue->First;
+            slot->Second = aValue->Second;
         }
     }
     return inserted;

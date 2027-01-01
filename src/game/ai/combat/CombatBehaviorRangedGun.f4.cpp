@@ -68,10 +68,10 @@ class TESForm
 public:
     virtual ~TESForm();
 
-    TESFileArray* pSourceFiles;               // +08
+    TESFileArray* SourceFiles;               // +08
     unsigned int iFormFlags;          // +10
     unsigned int iFormID;             // +14
-    unsigned short usInGameFormFlags; // +18
+    unsigned short sInGameFormFlags; // +18
     unsigned char cFormType;          // +1A
 };
 
@@ -474,7 +474,7 @@ class BGSObjectInstanceT
 {
 public:
     T* pObject;
-    typename T::InstanceData* pInstanceData;
+    typename T::InstanceData* spInstanceData;
 };
 
 
@@ -501,7 +501,7 @@ bool CombatBehaviorContextGun::CheckAmmo() const
     CombatController* controller = CombatBehaviorController_pCurrentThread->pController->pCombatController;
     CombatHandlePtr<Actor> spattacker(CombatHandlePtrProxy<Actor>(
         controller->pCachedAttacker, controller->hAttacker));
-    TESAmmo* ammo = Weapon.pInstanceData ? Weapon.pInstanceData->pAmmo : Weapon.pObject->Data.pAmmo;
+    TESAmmo* ammo = Weapon.spInstanceData ? Weapon.spInstanceData->pAmmo : Weapon.pObject->Data.pAmmo;
     return !ammo || spattacker.pObject->GetCurrentAmmoCount(EquipIndex) != 0;
 }
 }   // namespace ns_CombatBehaviorContextGun_CheckAmmo
@@ -573,19 +573,19 @@ class CombatHandlePtr {
 public:
     CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy) {
         if (arProxy.hHandle.m_uiHandle) {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPtr);
-            pPtr = spPtr;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         } else {
-            pPtr = arProxy.pPtr;
+            pObject = arProxy.pPtr;
         }
     }
 
-    operator T*() const { return pPtr; }
-    T* operator->() const { return pPtr; }
-    T& operator*() const { return *pPtr; }
+    operator T*() const { return pObject; }
+    T* operator->() const { return pObject; }
+    T& operator*() const { return *pObject; }
 
-    NiPointer<T> spPtr;
-    T* pPtr;
+    NiPointer<T> spObject;
+    T* pObject;
 };
 
 
@@ -914,17 +914,17 @@ public:
 	BSPointerHandle<Actor> hAttacker;   // 68
 	BSPointerHandle<Actor> hTarget;     // 6C
 	uint8_t pad70[0x178 - 0x70];
-	Actor* pCachedAttacker;             // 178
-	Actor* pCachedTarget;               // 180
+	Actor* spCachedAttacker;             // 178
+	Actor* spCachedTarget;               // 180
 
 	CombatHandlePtrProxy<Actor> GetAttacker() const
 	{
-		return CombatHandlePtrProxy<Actor>(pCachedAttacker, hAttacker);
+		return CombatHandlePtrProxy<Actor>(spCachedAttacker, hAttacker);
 	}
 
 	CombatHandlePtrProxy<Actor> GetTarget() const
 	{
-		return CombatHandlePtrProxy<Actor>(pCachedTarget, hTarget);
+		return CombatHandlePtrProxy<Actor>(spCachedTarget, hTarget);
 	}
 };
 
@@ -1098,19 +1098,19 @@ struct ActorPtrOrHandle
 template <class T>
 struct ActorSmartPtr
 {
-	NiPointer<T> spPointer;
-	T* pPointer;
+	NiPointer<T> spObject;
+	T* pObject;
 	ActorSmartPtr(const ActorPtrOrHandle<T>& ar)
 	{
 		if (ar.hHandle)
 		{
-			BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ar.hHandle, spPointer);
-			pPointer = spPointer;
+			BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ar.hHandle, spObject);
+			pObject = spObject;
 		}
 		else
-			pPointer = ar.pPointer;
+			pObject = ar.pPointer;
 	}
-	operator T*() const { return pPointer; }
+	operator T*() const { return pObject; }
 };
 
 struct CombatController
@@ -1118,12 +1118,12 @@ struct CombatController
 	uint8_t pad00[0x68];
 	BSPointerHandle<Actor> hAttacker;
 	uint8_t pad6c[0x178 - 0x6c];
-	Actor* pCachedAttacker;
+	Actor* spCachedAttacker;
 
 	ActorPtrOrHandle<Actor> GetAttacker() const
 	{
 		BSPointerHandle<Actor> h(hAttacker);
-		return ActorPtrOrHandle<Actor>(pCachedAttacker, pCachedAttacker ? BSUntypedPointerHandle_21_5_hNull : h.hUntyped);
+		return ActorPtrOrHandle<Actor>(spCachedAttacker, spCachedAttacker ? BSUntypedPointerHandle_21_5_hNull : h.hUntyped);
 	}
 };
 
@@ -1271,19 +1271,19 @@ struct ActorPtrOrHandle
 template <class T>
 struct ActorSmartPtr
 {
-	NiPointer<T> spPointer;
-	T* pPointer;
+	NiPointer<T> spObject;
+	T* pObject;
 	ActorSmartPtr(const ActorPtrOrHandle<T>& ar)
 	{
 		if (ar.hHandle)
 		{
-			BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ar.hHandle, spPointer);
-			pPointer = spPointer;
+			BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ar.hHandle, spObject);
+			pObject = spObject;
 		}
 		else
-			pPointer = ar.pPointer;
+			pObject = ar.pPointer;
 	}
-	operator T*() const { return pPointer; }
+	operator T*() const { return pObject; }
 };
 
 struct CombatController
@@ -1291,12 +1291,12 @@ struct CombatController
 	uint8_t pad00[0x68];
 	BSPointerHandle<Actor> hAttacker;
 	uint8_t pad6c[0x178 - 0x6c];
-	Actor* pCachedAttacker;
+	Actor* spCachedAttacker;
 
 	ActorPtrOrHandle<Actor> GetAttacker() const
 	{
 		BSPointerHandle<Actor> h(hAttacker);
-		return ActorPtrOrHandle<Actor>(pCachedAttacker, pCachedAttacker ? BSUntypedPointerHandle_21_5_hNull : h.hUntyped);
+		return ActorPtrOrHandle<Actor>(spCachedAttacker, spCachedAttacker ? BSUntypedPointerHandle_21_5_hNull : h.hUntyped);
 	}
 };
 
@@ -1472,7 +1472,7 @@ public:
 class AITimeStamp
 {
 public:
-	float fTime;
+	float fTimeStamp;
 };
 
 extern float AITimer_fTimer;   // the current AI time
@@ -1483,9 +1483,9 @@ class CombatState
 {
 public:
 	uint8_t pad00[0x21];
-	bool bTargetUnreachable21;
+	bool bTargetLost;
 	uint8_t pad22[0x48 - 0x22];
-	AITimeStamp kTimeStamp48;
+	AITimeStamp fTargetLastSeenTimeStamp;
 };
 
 struct CombatController
@@ -1497,19 +1497,19 @@ struct CombatController
 	BSPointerHandle<Actor> hAttacker;
 	BSPointerHandle<Actor> hTarget;
 	uint8_t pad70[0x178 - 0x70];
-	Actor* pCachedAttacker;
-	Actor* pCachedTarget;
+	Actor* spCachedAttacker;
+	Actor* spCachedTarget;
 
 	ActorPtrOrHandle<Actor> GetTarget() const
 	{
 		BSPointerHandle<Actor> h(hTarget);
-		return ActorPtrOrHandle<Actor>(pCachedTarget, pCachedTarget ? BSUntypedPointerHandle_21_5_hNull : h.hUntyped);
+		return ActorPtrOrHandle<Actor>(spCachedTarget, spCachedTarget ? BSUntypedPointerHandle_21_5_hNull : h.hUntyped);
 	}
 
 	ActorPtrOrHandle<Actor> GetAttacker() const
 	{
 		BSPointerHandle<Actor> h(hAttacker);
-		return ActorPtrOrHandle<Actor>(pCachedAttacker, pCachedAttacker ? BSUntypedPointerHandle_21_5_hNull : h.hUntyped);
+		return ActorPtrOrHandle<Actor>(spCachedAttacker, spCachedAttacker ? BSUntypedPointerHandle_21_5_hNull : h.hUntyped);
 	}
 };
 
@@ -1553,7 +1553,7 @@ float CombatBehaviorContextGun::CalcSuppressiveFireTime() const
 	CombatController* pController = CombatBehaviorController_pCurrentThread->pTree->pController;
 	CombatState* pcombatState = pController->pCombatState;
 	float fTime;
-	if (pcombatState->bTargetUnreachable21)
+	if (pcombatState->bTargetLost)
 	{
 		float fDelay = fCombatRangedGunSuppressiveFireLastAttackedTime_uValue_str;
 		Actor* pTarget = ActorSmartPtr<Actor>(pController->GetTarget());
@@ -1562,8 +1562,8 @@ float CombatBehaviorContextGun::CalcSuppressiveFireTime() const
 	}
 	else
 		fTime = 0.0f;
-	AITimeStamp kStamp = pcombatState->kTimeStamp48;
-	float fRemaining = fCombatRangedGunSuppressiveFireLastSeenTime_uValue_str - (AITimer_fTimer - kStamp.fTime);
+	AITimeStamp kStamp = pcombatState->fTargetLastSeenTimeStamp;
+	float fRemaining = fCombatRangedGunSuppressiveFireLastSeenTime_uValue_str - (AITimer_fTimer - kStamp.fTimeStamp);
 	if (!(fRemaining > fTime))
 		fRemaining = fTime;
 	return fRemaining > 0.0f ? fRemaining : 0.0f;
@@ -1667,19 +1667,19 @@ struct ActorPtrOrHandle
 template <class T>
 struct ActorSmartPtr
 {
-	NiPointer<T> spPointer;
-	T* pPointer;
+	NiPointer<T> spObject;
+	T* pObject;
 	ActorSmartPtr(const ActorPtrOrHandle<T>& ar)
 	{
 		if (ar.hHandle)
 		{
-			BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ar.hHandle, spPointer);
-			pPointer = spPointer;
+			BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ar.hHandle, spObject);
+			pObject = spObject;
 		}
 		else
-			pPointer = ar.pPointer;
+			pObject = ar.pPointer;
 	}
-	operator T*() const { return pPointer; }
+	operator T*() const { return pObject; }
 };
 
 struct CombatController
@@ -1687,12 +1687,12 @@ struct CombatController
 	uint8_t pad00[0x68];
 	BSPointerHandle<Actor> hAttacker;
 	uint8_t pad6c[0x178 - 0x6c];
-	Actor* pCachedAttacker;
+	Actor* spCachedAttacker;
 
 	ActorPtrOrHandle<Actor> GetAttacker() const
 	{
 		BSPointerHandle<Actor> h(hAttacker);
-		return ActorPtrOrHandle<Actor>(pCachedAttacker, pCachedAttacker ? BSUntypedPointerHandle_21_5_hNull : h.hUntyped);
+		return ActorPtrOrHandle<Actor>(spCachedAttacker, spCachedAttacker ? BSUntypedPointerHandle_21_5_hNull : h.hUntyped);
 	}
 };
 
@@ -1780,7 +1780,7 @@ extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 class Actor : public TESObjectREFR
 {
 public:
-    uint64_t m_unk110, m_unk118, m_unk120, m_unk128;
+    uint64_t m_unk110, pPostUpdateDispelList, m_unk120, m_unk128;
     uint32_t m_unk130;
     uint32_t m_uiWeaponStateFlags;
 };
@@ -1872,64 +1872,64 @@ struct CombatHandlePtrProxy
 class CombatHandlePtr
 {
 public:
-    NiPointer<Actor> m_spActor;
-    Actor* m_pActor;
+    NiPointer<Actor> spObject;
+    Actor* pObject;
 
     CombatHandlePtr(const CombatHandlePtrProxy& arProxy)
-        : m_spActor(0)
+        : spObject(0)
     {
         if (arProxy.m_hActor)
         {
-            BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(arProxy.m_hActor, m_spActor);
-            m_pActor = m_spActor.m_pObject;
+            BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(arProxy.m_hActor, spObject);
+            pObject = spObject.m_pObject;
         }
         else
         {
-            m_pActor = arProxy.m_pCached;
+            pObject = arProxy.m_pCached;
         }
     }
 
-    Actor* const& GetPtr() const { return m_pActor; }
+    Actor* const& GetPtr() const { return pObject; }
 };
 
 class CombatController
 {
 public:
-    uint64_t m_unk00, m_unk08, m_unk10, m_unk18;
-    uint64_t m_unk20, m_unk28, m_unk30, m_unk38;
-    uint64_t m_unk40, m_unk48, m_unk50, m_unk58, m_unk60;
-    ActorHandle m_hAttacker;
-    uint32_t m_unk6c;
-    uint64_t m_unk70, m_unk78, m_unk80, m_unk88;
-    uint64_t m_unk90, m_unk98, m_unkA0, m_unkA8;
-    uint64_t m_unkB0, m_unkB8, m_unkC0, m_unkC8;
-    uint64_t m_unkD0, m_unkD8, m_unkE0, m_unkE8;
-    uint64_t m_unkF0, m_unkF8, m_unk100, m_unk108;
-    uint64_t m_unk110, m_unk118, m_unk120, m_unk128;
+    uint64_t m_unk00, m_unk08, m_unk10, Map_pTerminator;
+    uint64_t m_unk20, Map_pTable, Lock, m_unk38;
+    uint64_t pCombatGroup, pCombatState, pCombatInventory, pCombatBlackboard, pBehaviorController;
+    ActorHandle hAttacker;
+    uint32_t hTarget;
+    uint64_t m_unk70, m_unk78, pCurrentCombatStyle, UpdateTimer;
+    uint64_t m_unk90, AimControllerArray_pBuffer, m_unkA0, m_unkA8;
+    uint64_t pActiveAimController, pCurrentAimController, ViewControllerArray_pBuffer, m_unkC8;
+    uint64_t m_unkD0, pActiveViewController, CombatAreaArray_pBuffer, m_unkE8;
+    uint64_t m_unkF0, pActiveCombatArea, TargetSelectorArray_pBuffer, m_unk108;
+    uint64_t m_unk110, spDefaultTargetSelector, pActiveTargetSelector, CombatObjectArray_pBuffer;
     uint64_t m_unk130, m_unk138, m_unk140, m_unk148;
-    uint64_t m_unk150, m_unk158, m_unk160, m_unk168, m_unk170;
-    Actor* m_pCachedAttacker;
+    uint64_t m_unk150, BehaviorTreeMap_pTerminator, m_unk160, BehaviorTreeMap_pTable, m_unk170;
+    Actor* spCachedAttacker;
 
-    ActorHandle GetAttackerHandle() const { return m_hAttacker; }
+    ActorHandle GetAttackerHandle() const { return hAttacker; }
     CombatHandlePtrProxy GetAttacker() const
     {
-        return CombatHandlePtrProxy(m_pCachedAttacker, GetAttackerHandle());
+        return CombatHandlePtrProxy(spCachedAttacker, GetAttackerHandle());
     }
 };
 
 class CombatBehaviorController
 {
 public:
-    uint64_t m_unk00, m_unk08, m_unk10, m_unk18;
-    uint64_t m_unk20, m_unk28, m_unk30, m_unk38;
-    uint64_t m_unk40, m_unk48, m_unk50, m_unk58, m_unk60;
-    CombatController* m_pCombatController;
+    uint64_t m_unk00, m_unk08, m_unk10, ResourceMap_pTerminator;
+    uint64_t m_unk20, ResourceMap_pTable, ThreadArray_pBuffer, m_unk38;
+    uint64_t m_unk40, CurrentThreadStack_pBuffer, m_unk50, m_unk58, pDefaultThread;
+    CombatController* pCombatController;
 };
 
 class CombatBehaviorThread
 {
 public:
-    uint64_t m_unk00, m_unk08, m_unk10, m_unk18;
+    uint64_t Stack_pBuffer, m_unk08, m_unk10, m_unk18;
     uint64_t m_unk20, m_unk28, m_unk30, m_unk38;
     uint64_t m_unk40, m_unk48, m_unk50, m_unk58;
     uint64_t m_unk60, m_unk68, m_unk70, m_unk78;
@@ -1938,9 +1938,9 @@ public:
     uint64_t m_unkC0, m_unkC8, m_unkD0, m_unkD8;
     uint64_t m_unkE0, m_unkE8, m_unkF0, m_unkF8;
     uint64_t m_unk100, m_unk108, m_unk110, m_unk118;
-    uint64_t m_unk120, m_unk128, m_unk130, m_unk138;
-    uint64_t m_unk140, m_unk148, m_unk150;
-    CombatBehaviorController* m_pController;
+    uint64_t m_unk120, ContextPtr_pThread, m_unk130, pCurrentNode;
+    uint64_t pPreviousNode, m_unk148, m_unk150;
+    CombatBehaviorController* pController;
 
     bool GetInitialUpdate() const;
     void Ascend();
@@ -1957,7 +1957,7 @@ public:
 // src: PC_PDB_2019 0x140891790
 void CombatBehaviorGunReload::Update()
 {
-    CombatHandlePtr spattacker(CombatBehaviorController_pCurrentThread->m_pController->m_pCombatController->GetAttacker());
+    CombatHandlePtr spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
 
     if (!CombatBehaviorController_pCurrentThread->GetInitialUpdate())
     {
@@ -1979,7 +1979,7 @@ struct BSFixedString {
 
 struct Node {
     char header[8];
-    char name[8];
+    char Name[8];
 };
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
@@ -1994,7 +1994,7 @@ void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextGun(voi
     Node* pnode = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextGun(arCondition, true);
     char pname[260];
     FormatTextBuffer(pname, 260, "ConditionalNode - %s", apName);
-    BSFixedString_operator_assign_2(pnode->name, BSFixedString(pname));
+    BSFixedString_operator_assign_2(pnode->Name, BSFixedString(pname));
     CombatBehaviorTreeNode_AddChild(pnode, apNode);
     CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
@@ -2036,8 +2036,8 @@ extern const void* const CombatBehaviorTreeConditionalNode_vftable_CombatBehavio
 // The chance: an expression that calls a float function of a reference, given the attacker.
 struct AttackerFunctionChanceExpression
 {
-	float (*m_function)(Actor*);         // 00
-	CombatBehaviorAttacker m_attacker;  // 08
+	float (*Value_Function)(Actor*);         // 00
+	CombatBehaviorAttacker Value_Data1;  // 08
 };
 
 // The condition: a bool function of one float, called with the chance.
@@ -2053,7 +2053,7 @@ bool RandomBoolChance(float a_chance);
 struct CombatBehaviorTreeNode
 {
 	const void* const* m_vtable;  // 00
-	BSFixedString m_name;         // 08
+	BSFixedString Name;         // 08
 	CombatBehaviorTreeNode* pParent;                  // 10
 	void* pChildArray;                  // 18
 	void* unk20;                  // 20
@@ -2071,7 +2071,7 @@ struct TreeBuilder;
 // The value returned: what CombatBehaviorTree_AddNode makes of the node's name and the builder.
 struct TreeNodeResult
 {
-	void* m_first;   // 00
+	void* NodeArray_pBuffer;   // 00
 	void* m_second;  // 08
 
 	TreeNodeResult(const TreeNodeResult& a_other);
@@ -2107,7 +2107,7 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc1(const char* 
 
 	char pname[260];
 	FormatTextBuffer(pname, 260, "RandomNode - %s", apName);
-	node->m_name.BSFixedString_operator_assign_2(BSFixedString(pname));
+	node->Name.BSFixedString_operator_assign_2(BSFixedString(pname));
 	CombatBehaviorTreeNode_AddChild(node, apNode);
 	return CombatBehaviorTree_AddNode(apName, apNode);
 }
@@ -2133,7 +2133,7 @@ template <class Base>
 class CombatStaticBlackboardMemberArray {
 public:
     uint8_t unk00[0x18];
-    uint32_t uiSize;   // 0x18
+    uint32_t uiMemberSize;   // 0x18
 };
 
 typedef CombatBehaviorStaticBlackboardBase<class CombatBehaviorContextGun, CombatBehaviorContextBase> CombatBehaviorContextGunBase;
@@ -2193,7 +2193,7 @@ public:
 template <class T>
 CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate()
 {
-    uint32_t uiNewSize = ((((BSTSingletonImplicit_QInstance_CombatBehaviorContextGun()->uiSize + 3) & ~3u) + sizeof(T)) & ~3u) + uiSize;
+    uint32_t uiNewSize = ((((BSTSingletonImplicit_QInstance_CombatBehaviorContextGun()->uiMemberSize + 3) & ~3u) + sizeof(T)) & ~3u) + uiSize;
     CheckBuffer(uiNewSize);
     uint32_t uiPosition = uiSize;
     uiSize = uiNewSize;
@@ -2238,8 +2238,8 @@ struct BufferPosition
 
 struct CommandBuffer
 {
-    uint8_t* data;
-    uint32_t capacity;
+    uint8_t* pBuffer;
+    uint32_t uiBufferSize;
     uint32_t size;
 
     void CombatBehaviorStack_CheckBuffer(uint32_t required);
@@ -2254,7 +2254,7 @@ BufferPosition CommandBuffer::CombatBehaviorStack_Allocate_CombatBehaviorGunRelo
     CombatBehaviorStack_CheckBuffer(newSize);
     BufferPosition position(this, size);
     size = newSize;
-    new (data + position.offset) QueuedEntry();
+    new (pBuffer + position.offset) QueuedEntry();
     return position;
 }
 
@@ -2692,12 +2692,12 @@ public:
     {
     public:
         ObjectPtr(CombatBehaviorThread* apThread, unsigned int auiStackFrame)
-            : pThread(apThread), uiStackFrame(auiStackFrame)
+            : pThread(apThread), uiStackIndex(auiStackFrame)
         {
         }
 
         CombatBehaviorThread* pThread;
-        unsigned int uiStackFrame;
+        unsigned int uiStackIndex;
     };
 
     enum STATUS { kStopTraversal = 1 };
@@ -2761,12 +2761,12 @@ public:
     class ObjectPtr
     {
     public:
-        ObjectPtr(CombatBehaviorStack* apStack, uint32_t auiOffset) : pStack(apStack), uiOffset(auiOffset) {}
+        ObjectPtr(CombatBehaviorStack* apStack, uint32_t auiOffset) : pStack(apStack), uiPosition(auiOffset) {}
 
-        template <class T> T* Get() const { return pStack ? (T*)(pStack->pDataBuffer + uiOffset) : 0; }
+        template <class T> T* Get() const { return pStack ? (T*)(pStack->pDataBuffer + uiPosition) : 0; }
 
         CombatBehaviorStack* pStack;
-        uint32_t uiOffset;
+        uint32_t uiPosition;
     };
 
     void CheckBuffer(uint32_t auiSize);
@@ -2779,7 +2779,7 @@ public:
         CheckBuffer(uiNewSize);
         ObjectPtr kResult(this, uiSize);
         uiSize = uiNewSize;
-        new (pDataBuffer + kResult.uiOffset) T();
+        new (pDataBuffer + kResult.uiPosition) T();
         return kResult;
     }
 
@@ -2799,10 +2799,10 @@ public:
 };
 
 // BSTSmallArray<BSTTuple<const CombatBehaviorTreeNode*, unsigned int>, 16>
-struct CombatBehaviorStackFrameArray
+struct BSTSmallArray_BSTTuple_CombatBehaviorTreeNode_unsigned_int_16
 {
     uint8_t pad00[0x108];
-    uint32_t uiSize;
+    uint32_t iSize;
     uint32_t pad10c;
 };
 
@@ -2812,14 +2812,14 @@ public:
     class ObjectPtr
     {
     public:
-        ObjectPtr(CombatBehaviorStack* apStack, uint32_t auiIndex) : pStack(apStack), uiIndex(auiIndex) {}
+        ObjectPtr(CombatBehaviorStack* apStack, uint32_t auiIndex) : pThread(apStack), uiStackIndex(auiIndex) {}
 
-        CombatBehaviorStack* pStack;
-        uint32_t uiIndex;
+        CombatBehaviorStack* pThread;
+        uint32_t uiStackIndex;
     };
 
     CombatBehaviorStack Stack;
-    CombatBehaviorStackFrameArray StackFrameArray;
+    BSTSmallArray_BSTTuple_CombatBehaviorTreeNode_unsigned_int_16 StackFrameArray;
     uint32_t uiStackPosition;
     uint32_t pad124;
     ObjectPtr ContextPtr; // +0x128
@@ -2870,7 +2870,7 @@ public:
 struct SingletonArray
 {
     uint8_t pad00[0x18];
-    uint32_t uiSize;
+    uint32_t uiMemberSize;
 };
 
 SingletonArray* GetSingletonArray();
@@ -2911,7 +2911,7 @@ class CombatBehaviorContextGun : public CombatStaticBlackboard<CombatBehaviorSta
 public:
     CombatBehaviorContextGun() : pCurrentAimController(0) {}
 
-    static uint32_t GetStackSize() { return ((GetSingletonArray()->uiSize + 3) & ~3u) + sizeof(CombatBehaviorContextGun); }
+    static uint32_t GetStackSize() { return ((GetSingletonArray()->uiMemberSize + 3) & ~3u) + sizeof(CombatBehaviorContextGun); }
 
     void LoadGame(BGSLoadFormBuffer* apBuffer);
 
@@ -2944,7 +2944,7 @@ void CombatBehaviorTreeCreateContextNode<T>::LoadGame(CombatBehaviorThread* apTh
     CombatBehaviorStack::ObjectPtr kObject = apThread->Stack.Allocate<T>();
     kObject.Get<T>()->LoadGame(apLoadGameBuffer);
     apThread->Stack.Push(apThread->ContextPtr);
-    apThread->ContextPtr = CombatBehaviorThread::ObjectPtr(&apThread->Stack, apThread->StackFrameArray.uiSize - 1);
+    apThread->ContextPtr = CombatBehaviorThread::ObjectPtr(&apThread->Stack, apThread->StackFrameArray.iSize - 1);
 }
 
 // src: PC_PDB_2019 0x140898720
@@ -3058,9 +3058,9 @@ public:
 class CombatBehaviorThread
 {
 public:
-    CombatBehaviorStack kStack;
+    CombatBehaviorStack Stack;
     uint8_t unk10[0x110];
-    uint32_t uiCurrent;
+    uint32_t uiStackPosition;
 };
 
 class LocalCombatBehaviorTreeNodeObjectBase
@@ -3072,8 +3072,8 @@ public:
 // Pushes a fresh node object onto the thread stack, then restores its target and position from the save.
 void LocalCombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunReloadBehindCover(CombatBehaviorThread* apThread, LocalBGSLoadGameBuffer* apLoadGameBuffer)
 {
-    new (apThread->kStack.Allocate(sizeof(LocalCombatBehaviorGunReloadBehindCover))) LocalCombatBehaviorGunReloadBehindCover;
-    LocalCombatBehaviorGunReloadBehindCover* pData = reinterpret_cast<LocalCombatBehaviorGunReloadBehindCover*>(apThread->kStack.pBuffer + apThread->uiCurrent);
+    new (apThread->Stack.Allocate(sizeof(LocalCombatBehaviorGunReloadBehindCover))) LocalCombatBehaviorGunReloadBehindCover;
+    LocalCombatBehaviorGunReloadBehindCover* pData = reinterpret_cast<LocalCombatBehaviorGunReloadBehindCover*>(apThread->Stack.pBuffer + apThread->uiStackPosition);
     pData->spTarget = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &pData->kPosition, sizeof(NiPoint3), sizeof(float));
 }

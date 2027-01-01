@@ -33,9 +33,9 @@ public:
 };
 class Actor : public TESObjectREFR {};
 template<class T> struct NiPointer {
-    T* ptr;
-    explicit NiPointer(T* actor) : ptr(actor) {}
-    ~NiPointer() { if (ptr) ptr->handleRef.DecRefCount(); }
+    T* m_pObject;
+    explicit NiPointer(T* actor) : m_pObject(actor) {}
+    ~NiPointer() { if (m_pObject) m_pObject->handleRef.DecRefCount(); }
 };
 struct ActorHandle {
     unsigned int value;
@@ -79,7 +79,7 @@ int EscortActorPackageData::GetNumEscortedActorsOfType(Actor* apEscorter, TESBou
         node = node->m_pkNext;
         ActorHandle hactor(currentHandle);
         NiPointer<Actor> spActor(Resolve(hactor));
-        if (spActor.ptr && (spActor.ptr->IsDeleted() || !Actor_IsFollowing_2(spActor.ptr, apEscorter))) {
+        if (spActor.m_pObject && (spActor.m_pObject->IsDeleted() || !Actor_IsFollowing_2(spActor.m_pObject, apEscorter))) {
             if (hactor.value) {
                 ActorList* next = head->m_pkNext;
                 if (next || head->m_item.value) {
@@ -112,7 +112,7 @@ int EscortActorPackageData::GetNumEscortedActorsOfType(Actor* apEscorter, TESBou
     int iCount = 0;
     for (node = head; node; node = node->m_pkNext) {
         NiPointer<Actor> spactor(Resolve(static_cast<const ActorHandle&>(node->m_item)));
-        if (spactor.ptr && TESObjectREFR_GetIsOfType(spactor.ptr, apType))
+        if (spactor.m_pObject && TESObjectREFR_GetIsOfType(spactor.m_pObject, apType))
             ++iCount;
     }
     return iCount;

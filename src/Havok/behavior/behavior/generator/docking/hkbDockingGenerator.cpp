@@ -74,7 +74,7 @@ __forceinline void construct(ChildInfo* p, int n) {
     }
 }
 
-struct ChildInfoArray {
+struct hkArray_hkbNodeChildInfo {
     ChildInfo* m_data;
     int m_size;
     int m_capacityAndFlags;
@@ -93,7 +93,7 @@ struct ChildInfoArray {
 };
 
 struct ChildrenInfo {
-    ChildInfoArray* m_childInfos;
+    hkArray_hkbNodeChildInfo* m_childInfos;
 };
 
 class hkbGenerator;
@@ -123,27 +123,27 @@ struct GeneratorData
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_userData;
+    uint64_t m_name;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_syncInfo;
     uint64_t unk80;
     uint64_t unk88;
     float position[3];
     float unk9c;
-    float rotation[4];
+    float m_rotationOffset[4];
     uint64_t unkB0;
-    void* childGenerator;
+    void* m_child;
 };
 
 void hkStringPtr_operator_assign_char(void* context, const char* message);
@@ -157,12 +157,12 @@ bool hkbDockingGenerator_isValid(GeneratorData* data, void* unused, void* contex
         return false;
     }
 
-    if (!hkQuaternionf_isOk(data->rotation, 0.001f)) {
+    if (!hkQuaternionf_isOk(data->m_rotationOffset, 0.001f)) {
         hkStringPtr_operator_assign_char(context, "The model space offset rotation is invalid");
         return false;
     }
 
-    if (data->childGenerator == 0) {
+    if (data->m_child == 0) {
         hkStringPtr_operator_assign_char(context, "There needs to be a child generator");
         return false;
     }
@@ -208,7 +208,7 @@ public:
     static void operator delete(void*, size_t) {}
 
     char pad00[0x8e];
-    bool m_isSyncing;       // 0x8e
+    bool m_isMirrored;       // 0x8e
     char pad8f[0x19];
 };
 
@@ -275,7 +275,7 @@ void hkbDockingGenerator::updateSync(const hkbContext& context)
         m_syncInfo = new hkbGeneratorSyncInfo();
     hkbGeneratorSyncInfo* dest = m_syncInfo;
     hkString_memCpy(dest, source, 0xa8);
-    dest->m_isSyncing = false;
+    dest->m_isMirrored = false;
 }
 }   // namespace ns_hkbDockingGenerator_updateSync
 
@@ -333,7 +333,7 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0xb8];
-    void* mb8; // +0xb8
+    void* m_child; // +0xb8
 };
 
 void hkbGenerator_dtor(void*);
@@ -359,11 +359,11 @@ static inline void HkRemoveReference(void* p)
 
 void hkbDockingGenerator_dtor(Object* apArg1)
 {
-    if (apArg1->mb8 != 0)
+    if (apArg1->m_child != 0)
     {
-        HkRemoveReference(apArg1->mb8);
+        HkRemoveReference(apArg1->m_child);
     }
-    apArg1->mb8 = 0;
+    apArg1->m_child = 0;
     hkbGenerator_dtor(apArg1);
 }
 

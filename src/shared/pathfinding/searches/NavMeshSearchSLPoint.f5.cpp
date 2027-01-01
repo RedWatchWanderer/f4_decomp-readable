@@ -65,20 +65,20 @@ class BSNavmesh {
     virtual ~BSNavmesh();
     virtual unsigned GetID() const;
     char pad08[8];
-    const Vertex *pVertices;
+    const Vertex *Vertices_pBuffer;
     char pad18[16];
-    const Triangle *pTriangles;
+    const Triangle *Triangles_pBuffer;
 };
 struct BSFastNavmeshTriHandle {
     BSNavmesh *mesh;
     unsigned short triangle;
 };
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
-    NiPoint3 position;
+    NiPoint3 Location;
     BSFastNavmeshTriLocation &operator=(const BSFastNavmeshTriLocation &rhs) {
         mesh = rhs.mesh;
         triangle = rhs.triangle;
-        position.Copy(rhs.position);
+        Location.Copy(rhs.Location);
         return *this;
     }
     unsigned __int64 Key() const { return (mesh->GetID() << 16) | triangle; }
@@ -114,7 +114,7 @@ template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BST
 class BSPathingLockData {
   public:
     virtual ~BSPathingLockData();
-    long refCount;
+    long uiRefCount;
 };
 
 class BSTSmallArrayHeapAllocatorCore {
@@ -145,7 +145,7 @@ struct NavmeshSearchDoorFilter {
     bool IgnoreLocks;
     ~NavmeshSearchDoorFilter() {
         BSPathingLockData *p = spActorLockData;
-        if (p && !_InterlockedDecrement(&p->refCount))
+        if (p && !_InterlockedDecrement(&p->uiRefCount))
             delete p;
     }
 };
@@ -226,7 +226,7 @@ class NavMeshSearchSLPoint : public BSNavmeshSearch {
 
 // src: PC_PDB_2019 0x14078d480
 bool NavMeshSearchSLPoint::FindStraightLinePath(BSFastNavmeshTriLocation &arStartNode, BSFastNavmeshTriLocation &arGoalNode) {
-    NiPoint3 diff = arGoalNode.position - arStartNode.position;
+    NiPoint3 diff = arGoalNode.Location - arStartNode.Location;
     float dist2 = diff.y * diff.y + diff.x * diff.x + diff.z * diff.z;
     float maxDist = rCurrentRequest.fMaxDistance;
     float minDist = rCurrentRequest.fMinDistance;
@@ -237,13 +237,13 @@ bool NavMeshSearchSLPoint::FindStraightLinePath(BSFastNavmeshTriLocation &arStar
             GoalNode = arGoalNode;
             diff.x *= inv; diff.y *= inv; diff.z *= inv;
             diff.x *= maxDist; diff.y *= maxDist; diff.z *= maxDist;
-            GoalLocation = GoalNode.position - diff;
+            GoalLocation = GoalNode.Location - diff;
             return true;
         }
     } else if (dist2 > minDist * minDist) {
         StartNode = arStartNode;
         GoalNode = arGoalNode;
-        GoalLocation.Copy(arStartNode.position);
+        GoalLocation.Copy(arStartNode.Location);
         return true;
     }
     BSScrapArray<BSFastNavmeshTriLocation> nodes(0x20, 0x20);

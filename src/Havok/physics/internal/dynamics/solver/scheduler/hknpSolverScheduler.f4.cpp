@@ -140,16 +140,16 @@ struct hknpSolverSchedulerTaskData
 	hknpSolverSchedulerTaskData() {}
 
 	hknpSolverSchedulerTaskData(ProcessType processType, unsigned char grid, unsigned char gridEntryIndex, unsigned char cellA, unsigned char cellB)
-		: m_processType(processType), m_gridIndex(grid), m_linkIndex(gridEntryIndex), m_cellA(cellA), m_cellB(cellB), m_flags(0)
+		: m_processType(processType), m_grid(grid), m_gridEntryIndex(gridEntryIndex), m_cellA(cellA), m_cellB(cellB), m_launchAB(0)
 	{
 	}
 
 	hkEnum<ProcessType, unsigned char> m_processType;
-	unsigned char m_gridIndex;
-	unsigned char m_linkIndex;
+	unsigned char m_grid;
+	unsigned char m_gridEntryIndex;
 	unsigned char m_cellA;
 	unsigned char m_cellB;
-	unsigned char m_flags;
+	unsigned char m_launchAB;
 	unsigned char m_gap6;
 	unsigned char m_gap7;
 };
@@ -316,11 +316,11 @@ namespace
 
 	struct JacGridPrioritySorter
 	{
-		const hknpCsJacGridSchedulerInfo* m_jacGridInfos;
+		const hknpCsJacGridSchedulerInfo* m_gridInfos;
 
 		bool operator()(unsigned char a, unsigned char b) const
 		{
-			return m_jacGridInfos[a].getPriority() < m_jacGridInfos[b].getPriority();
+			return m_gridInfos[a].getPriority() < m_gridInfos[b].getPriority();
 		}
 	};
 }
@@ -332,7 +332,7 @@ struct hknpSolverUtil
 	static inline void sortJacGrids(hkArray<unsigned char, hkContainerHeapAllocator>& sortedJacGridIndices, const hknpCsJacGridSchedulerInfo* jacGridInfos)
 	{
 		JacGridPrioritySorter sorter;
-		sorter.m_jacGridInfos = jacGridInfos;
+		sorter.m_gridInfos = jacGridInfos;
 		if (sortedJacGridIndices.getSize() > 1)
 		{
 			hkAlgorithm_quickSortRecursive_unsigned_char_JacGridPrioritySorter_hknpSolverScheduler(sortedJacGridIndices.begin(), 0, sortedJacGridIndices.getSize() - 1, sorter);
@@ -453,11 +453,11 @@ void hknpSolverScheduler::addSolverTasks(hkArray<hkHandle<unsigned short, 65535,
 			hknpSolverSchedulerTask* task = &tasks[lastTaskUsingCell.value()];
 			if (task->m_data.m_cellA == cellIndex)
 			{
-				task->m_data.m_flags |= 1;
+				task->m_data.m_launchAB |= 1;
 			}
 			if (task->m_data.m_cellB == cellIndex && task->m_data.m_cellA != task->m_data.m_cellB)
 			{
-				task->m_data.m_flags |= 2;
+				task->m_data.m_launchAB |= 2;
 			}
 		}
 		else if ((*motionGrid)[cellIndex].m_numElements > 0)

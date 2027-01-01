@@ -28,7 +28,7 @@ public:
     virtual void HasIDCode();
     virtual BSFixedString* QUserEvent() const;
     unsigned int eDevice;
-    int iDeviceID;
+    int _DeviceID;
     unsigned int eEventType;
     InputEvent* pNext;
     unsigned int uiTimeCode;

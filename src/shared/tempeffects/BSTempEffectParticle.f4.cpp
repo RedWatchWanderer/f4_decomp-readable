@@ -67,8 +67,8 @@ template <> inline NiPointer<BGSParticleObjectCloneTask>::~NiPointer() {
 }
 struct ReleaseQueue {
   unsigned __int64 lock;
-  EntryBase *head;
-  EntryBase **tail;
+  EntryBase *pHead;
+  EntryBase **ppTail;
 };
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void *apEntry);
 extern void BSResource_EntryQueue_Push_NiNode(void *self, void *apEntry);
@@ -153,7 +153,7 @@ class NiControllerSequence
 public:
     bool Activate(char acPriority, bool abStartOver, float afWeight, float afEaseInTime, NiControllerSequence* apTimeSyncSeq, bool abTransition);
     char pad[0x4c];
-    float fEndKeyTime; // +0x4c
+    float m_fEndKeyTime; // +0x4c
 };
 
 class NiControllerManager
@@ -183,8 +183,8 @@ void BSTempEffectParticle::PlaySequence(const char* apcSequenceName)
             if (pSequence)
             {
                 pSequence->Activate(0, false, 1.0f, 0.0f, NULL, false);
-                if (pSequence->fEndKeyTime > fLifetime)
-                    fLifetime = pSequence->fEndKeyTime;
+                if (pSequence->m_fEndKeyTime > fLifetime)
+                    fLifetime = pSequence->m_fEndKeyTime;
             }
         }
     }
@@ -201,7 +201,7 @@ namespace ns_BSResource_Replicate_NiNode {
 struct LocalEntry
 {
     uint8_t pad00[0xC];
-    long iRefCount;
+    long Ctrl;
 };
 
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(LocalEntry* apEntry) throw();
@@ -242,7 +242,7 @@ public:
     RHandle() : pEntry(0) {}
     RHandle(LocalEntry* apEntry)
     {
-        _InterlockedIncrement(&apEntry->iRefCount);
+        _InterlockedIncrement(&apEntry->Ctrl);
         pEntry = apEntry;
     }
     ~RHandle()

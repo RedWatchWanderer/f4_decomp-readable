@@ -128,14 +128,14 @@ typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 struct BGSAnimSoundEvent
 {
     // Member names inferred from the event construction.
-    __int64 uiHolderID;
+    __int64 uiHolderIDC;
     BSFixedString Tag;
     BSFixedString uiUnknown10; // meaning unknown
-    BSFixedString Payload;
+    BSFixedString SoundName;
     ObjectRefHandle hOwner;
 
     BGSAnimSoundEvent(ObjectRefHandle owner, const BSAnimationGraphEvent& event)
-        : uiHolderID(owner.uiHandle), Tag(event.TagC), Payload(event.PayloadC), hOwner(owner) {}
+        : uiHolderIDC(owner.uiHandle), Tag(event.TagC), SoundName(event.PayloadC), hOwner(owner) {}
 };
 enum BSEventNotifyControl { kContinue };
 namespace BGSAnimSoundStateManager

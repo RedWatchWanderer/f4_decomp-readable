@@ -19,18 +19,18 @@ void BSPathingSolution_dtor(void* block);
 
 
 struct SharedBlockRef {
-    BSPathingSolution* block;
+    BSPathingSolution* pPtr;
 
     SharedBlockRef(const SharedBlockRef& other)
     {
-        block = other.block;
-        if (block != 0)
-            _InterlockedIncrement(reinterpret_cast<long*>(&block->uiRefCount));
+        pPtr = other.pPtr;
+        if (pPtr != 0)
+            _InterlockedIncrement(reinterpret_cast<long*>(&pPtr->uiRefCount));
     }
 
     ~SharedBlockRef()
     {
-        BSPathingSolution* held = block;
+        BSPathingSolution* held = pPtr;
         if (held != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             BSPathingSolution_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2)

@@ -50,12 +50,12 @@ public:
   void *m_cstMetric;
   hkGeometry *m_geometry;
   struct MeshList {
-    void *first, *last;
-    int count;
+    void *m_allocator, *m_used;
+    int m_numUsed;
   };
   struct IndexedMesh {
     void *vtable, *allocator;
-    MeshList vertices, triangles;
+    MeshList m_vertices, m_triangles;
     char edgeMapAndSets[80];
   } m_topology;
   struct VertexInfo;
@@ -100,13 +100,13 @@ void hkgpCgo::optimize(const hkgpCgo::Config &config, hkGeometry &geometry,
     first = false;
     while (cgo.getBestEdge() &&
            cgo.getBestEdge()->m_error < config.m_maxDistance &&
-           cgo.m_topology.vertices.count > config.m_maxVertices) {
+           cgo.m_topology.m_vertices.m_numUsed > config.m_maxVertices) {
       float previous = cgo.getBestEdge()->m_error;
       while (cgo.getBestEdge() &&
              cgo.getBestEdge()->m_error < config.m_maxDistance &&
-             cgo.m_topology.vertices.count > config.m_maxVertices) {
+             cgo.m_topology.m_vertices.m_numUsed > config.m_maxVertices) {
         if (progress && !progress->step(cgo, cgo.getBestEdge()->m_error,
-                                        cgo.m_topology.vertices.count,
+                                        cgo.m_topology.m_vertices.m_numUsed,
                                         cgo.m_triangles.getSize()))
           break;
         cgo.collapseEdge(cgo.getBestEdge());

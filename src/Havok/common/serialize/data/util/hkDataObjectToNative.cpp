@@ -51,8 +51,8 @@ public:
 class hkDataObjectToNative
 {
 public:
-    const hkClassNameRegistry* classReg;
-    uint32_t allocatedOnHeap;
+    const hkClassNameRegistry* m_classReg;
+    uint32_t m_allocatedOnHeap;
     uint8_t unknown00c[0x4];
 
     const hkClass* findClassOf(const hkDataObject& obj);
@@ -62,7 +62,7 @@ const hkClass* hkDataObjectToNative_findClassOf(hkDataObjectToNative* object, co
 {
     const hkClass* dataClass = obj.m_impl->getClass();
     const char* className = dataClass->getName();
-    return object->classReg->getClassByName(className);
+    return object->m_classReg->getClassByName(className);
 }
 }   // namespace ns_hkDataObjectToNative_findClassOf
 
@@ -656,7 +656,7 @@ class hkLifoAllocator
 {
 public:
     void* m_unknown00;
-    void* m_unknown08;
+    void* m_impl;
     int m_slabSize;
     char m_pad14[4];
     char* m_cur;
@@ -1286,27 +1286,27 @@ hkVector4f& hkArrayBase_hkDataObjectToNative_Alloc_expandOne(hkArrayBase* array,
 namespace ns_hkArrayBase_hkDataObjectToNative_PointerInfo_expandOne {
 struct PointerInfo
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_handle_p0;
+    uint64_t m_handle_p1;
+    uint64_t m_addr;
     uint64_t unk18;
 };
 
-struct EntryArray
+struct hkArrayBase_hkDataObjectToNative_PointerInfo
 {
-    PointerInfo* data;
-    int32_t size;
-    uint32_t flags;
+    PointerInfo* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserveMore(void* lock, EntryArray* array, uint32_t itemSize);
+void hkArrayUtil_reserveMore(void* lock, hkArrayBase_hkDataObjectToNative_PointerInfo* array, uint32_t itemSize);
 
-PointerInfo* hkArrayBase_hkDataObjectToNative_PointerInfo_expandOne(EntryArray* array, void* alloc)
+PointerInfo* hkArrayBase_hkDataObjectToNative_PointerInfo_expandOne(hkArrayBase_hkDataObjectToNative_PointerInfo* array, void* alloc)
 {
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, array, 0x20);
 
-    return array->data + array->size++;
+    return array->m_data + array->m_size++;
 }
 }   // namespace ns_hkArrayBase_hkDataObjectToNative_PointerInfo_expandOne
 
@@ -1316,23 +1316,23 @@ struct EntryArray;
 
 struct Alloc
 {
-    void* unk00;
-    uint32_t unk08;
+    void* m_addr;
+    uint32_t m_size;
     uint32_t unk0c;
 };
 
-struct LocalEntryArray
+struct hkArray_hkDataObjectToNative_Alloc_hkContainerTempAllocator
 {
-    Alloc* data;
-    int32_t size;
-    uint32_t flags;
+    Alloc* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 struct CopyInfoOut
 {
-    uint64_t unk00;
+    uint64_t pointersOut_m_data;
     uint64_t unk08;
-    LocalEntryArray array;
+    hkArray_hkDataObjectToNative_Alloc_hkContainerTempAllocator array;
     void addAlloc(void* ptr, int value);
 };
 
@@ -1341,15 +1341,15 @@ void hkArrayUtil_reserveMore(void*, EntryArray*, uint32_t);
 
 void CopyInfoOut::addAlloc(void* p, int value)
 {
-    LocalEntryArray* array = &this->array;
+    hkArray_hkDataObjectToNative_Alloc_hkContainerTempAllocator* array = &this->array;
 
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, reinterpret_cast<EntryArray*>(array), 0x10);
 
-    Alloc* entry = array->data + array->size;
-    array->size++;
-    entry->unk00 = p;
-    entry->unk08 = value;
+    Alloc* entry = array->m_data + array->m_size;
+    array->m_size++;
+    entry->m_addr = p;
+    entry->m_size = value;
 }
 }   // namespace ns_hkDataObjectToNative_CopyInfoOut_addAlloc
 
@@ -1455,10 +1455,10 @@ struct hkDataObject
 
 struct PointerInfo
 {
-    hkDataObject_Handle var;
-    void* addr;
-    hkBool isVariant;
-    hkBool isOwning;
+    hkDataObject_Handle m_handle;
+    void* m_addr;
+    hkBool m_isVariant;
+    hkBool m_isOwning;
 };
 
 struct CopyInfoOut
@@ -1481,10 +1481,10 @@ void CopyInfoOut::addVariant(const hkDataObject& obj, hkVariant* addr, unsigned 
             hkArrayUtil_reserveMore(hkContainerTempAllocator_s_alloc, (Object*)this, 0x20);
         }
         PointerInfo& info = m_data[m_size++];
-        info.var = res;
-        info.addr = addr;
-        info.isOwning = (isOwning != 0);
-        info.isVariant = true;
+        info.m_handle = res;
+        info.m_addr = addr;
+        info.m_isOwning = (isOwning != 0);
+        info.m_isVariant = true;
     }
 }
 }   // namespace ns_hkDataObjectToNative_CopyInfoOut_addVariant
@@ -1535,22 +1535,22 @@ struct PointerInfo
     uint64_t unk18;
 };
 
-struct LocalEntryArray
+struct hkArray
 {
-    PointerInfo* data;
-    int32_t size;
-    uint32_t flags;
+    PointerInfo* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint8_t hkContainerTempAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,EntryArray*,uint32_t);
 
-PointerInfo* hkArray_expandOne_hkDataObjectToNative(LocalEntryArray* array)
+PointerInfo* hkArray_expandOne_hkDataObjectToNative(hkArray* array)
 {
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, (EntryArray*)array, 0x20);
 
-    return array->data + array->size++;
+    return array->m_data + array->m_size++;
 }
 }   // namespace ns_hkArray_expandOne_hkDataObjectToNative
 

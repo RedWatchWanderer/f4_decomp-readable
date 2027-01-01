@@ -222,17 +222,17 @@ typedef BSTHashMap<BSFixedString, NiPoint3, BSTDefaultScatterTable> BoneScaleMap
 class BSFlattenedBoneRef
 {
 public:
-    BSFlattenedBoneRef() : uiIndex(0xffffffff) {}
+    BSFlattenedBoneRef() : iBone(0xffffffff) {}
 
-    NiPointer<NiRefObject> spTree;
-    unsigned int uiIndex;
+    NiPointer<NiRefObject> spBaseObj;
+    unsigned int iBone;
 };
 
 struct FlattenedBone
 {
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
-    uint64_t unk60, unk68, unk70, unk78, unk80, unk88;
-    BSFixedString kName;
+    uint64_t unk60, unk68, unk70, unk78, unk80, spGBNode;
+    BSFixedString Name;
     uint64_t unk98;
 };
 
@@ -241,13 +241,13 @@ class BSFlattenedBoneTree
 public:
     static bool GetBoneByName(NiAVObject* apTree, const BSFixedString& arName, BSFlattenedBoneRef& arRef);
 
-    uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058;
+    uint64_t unk000, unk008, m_kName, m_spControllers, pExtra, m_pkParent, unk030, unk038, unk040, unk048, unk050, unk058;
     uint64_t unk060, unk068, unk070, unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8;
-    uint64_t unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118;
-    uint64_t unk120, unk128, unk130, unk138;
-    unsigned int uiNumBones;
+    uint64_t unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, m_spCollisionObject, m_uFlags, uiUserData, unk118;
+    uint64_t unk120, m_kChildren_m_pBase, unk130, unk138;
+    unsigned int iBoneCount;
     unsigned int iExpandedBoneCount;
-    FlattenedBone* pBones;
+    FlattenedBone* pBoneA;
 };
 
 class BSUtilities
@@ -267,21 +267,21 @@ class TESNPC;
 // Q14: the closure of the bone-scale lambda (its call is out of line in the game)
 struct GetBoneScalesFn
 {
-    const NiPoint3** ppweight;
-    float* pdelta;
-    NiPoint3* pscales;
-    TESRace** pprace;
-    const TESNPC* pthis;
+    const NiPoint3** pweight;
+    float* delta;
+    NiPoint3* scales;
+    TESRace** prace;
+    const TESNPC* __this;
 };
 void TESNPC_lambda_ded00be0_operator_call(GetBoneScalesFn* apFn, const BSFixedString& arName, BGSCharacterMorph::BoneBaseScales* apBase);
 
 // Q14: the closure of the scene-graph lambda
 struct ScaleBonesFn
 {
-    BSTHashMap<BSFixedString, BGSCharacterMorph::BoneBaseScales*, BSTDefaultScatterTable>** ppboneBaseScales;
-    GetBoneScalesFn* pfnGetBoneScales;
-    NiPoint3* pscales;
-    BoneScaleMap** pparpMap;
+    BSTHashMap<BSFixedString, BGSCharacterMorph::BoneBaseScales*, BSTDefaultScatterTable>** pboneBaseScales;
+    GetBoneScalesFn* fnGetBoneScales;
+    NiPoint3* scales;
+    BoneScaleMap** arpMap;
 };
 void BSVisit_TraverseScenegraphNodes_lambda_7ea81543(NiAVObject* apRoot, ScaleBonesFn& arFn);
 
@@ -291,14 +291,14 @@ public:
     SEX GetSex();
     void FillBoneScaleMap(NiAVObject* apRoot, BoneScaleMap*& arpMap, const NiPoint3* apWeight) const;
 
-    uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058;
-    uint64_t unk060, unk068, unk070, unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8;
-    uint64_t unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118;
-    uint64_t unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178;
-    uint64_t unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0;
+    uint64_t unk000, SourceFiles, unk010, unk018, unk020, unk028, unk030, ObjectTemplate_ItemA_pBuffer, unk040, unk048, unk050, PreviewTransform_pTransform;
+    uint64_t SoundTagComponent, unk068, unk070, unk078, unk080, pDeathItem, pVoiceType, pBaseTemplateForm, ppTemplateFormA, pLegendChance, pLegendTemplate, FactionsA_pBuffer;
+    uint64_t unk0c0, unk0c8, unk0d0, pContainerObjectsA, unk0e0, unk0e8, pSpellData, unk0f8, unk100, unk108, AIPackList_listPackages_m_item, AIPackList_listPackages_m_pkNext;
+    uint64_t unk120, strFullName, unk130, unk138, pData, unk148, pFormSkin, unk158, unk160, pKeywordsA, unk170, unk178;
+    uint64_t spAttackDataMap, unk188, pPerksA, unk198, unk1a0, pProperties, unk1b0;
     TESRace* pFormRace;
-    uint64_t unk1c0, unk1c8, unk1d0, unk1d8, unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208, unk210, unk218;
-    uint64_t unk220, unk228, unk230, unk238, unk240, unk248, unk250, unk258, unk260, unk268, unk270;
+    uint64_t unk1c0, pSpectatorOverRidePackList, pObserveCorpseOverRidePackList, pGuardWarnOverRidePackList, pEnterCombatOverRidePackList, pFollowerCommandPackList, pElevatorOverRidePackList, unk1f8, pForcedType, unk208, pTerminal, unk218;
+    uint64_t unk220, AttachParents_pArray, unk230, data, pCl, pHeadRelatedData, pGiftFilter, pCombatStyle, unk260, pOriginalRace, pFaceNPC;
     NiPoint3 MorphWeight;
 };
 
@@ -340,12 +340,12 @@ void TESNPC::FillBoneScaleMap(NiAVObject* apRoot, BoneScaleMap*& arpMap, const N
         return;
 
     BSFlattenedBoneTree* pflattenedNode = BSUtilities::GetFlattenedBoneTree(apRoot);
-    if (pflattenedNode && pflattenedNode->uiNumBones)
+    if (pflattenedNode && pflattenedNode->iBoneCount)
     {
         // Q14: a signed index compared unsigned (the bone offset is strength-reduced)
-        for (int i = 0; (unsigned int)i < pflattenedNode->uiNumBones; ++i)
+        for (int i = 0; (unsigned int)i < pflattenedNode->iBoneCount; ++i)
         {
-            const BSFixedString& boneName = pflattenedNode->pBones[i].kName;
+            const BSFixedString& boneName = pflattenedNode->pBoneA[i].Name;
             const char* pName = boneName.QString();
             if (!pName)
                 continue;
@@ -467,41 +467,41 @@ namespace BGSCharacterTint
 class PlayerCharacter
 {
 public:
-    uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058;
-    uint64_t unk060, unk068, unk070, unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8;
-    uint64_t unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118;
+    uint64_t unk000, SourceFiles, unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058;
+    uint64_t unk060, unk068, unk070, unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, pParentCell;
+    uint64_t unk0c0, unk0c8, unk0d0, unk0d8, data_pObjectReference, unk0e8, pLoadedData, pInventoryList, spExtraList, unk108, unk110, pPostUpdateDispelList;
     uint64_t unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178;
     uint64_t unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8;
     uint64_t unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238;
     uint64_t unk240, unk248, unk250, unk258, unk260, unk268, unk270, unk278, unk280, unk288, unk290, unk298;
-    uint64_t unk2a0, unk2a8, unk2b0, unk2b8, unk2c0, unk2c8, unk2d0, unk2d8, unk2e0, unk2e8, unk2f0, unk2f8;
-    uint64_t unk300, unk308, unk310, unk318, unk320, unk328, unk330, unk338, unk340, unk348, unk350, unk358;
-    uint64_t unk360, unk368, unk370, unk378, unk380, unk388, unk390, unk398, unk3a0, unk3a8, unk3b0, unk3b8;
-    uint64_t unk3c0, unk3c8, unk3d0, unk3d8, unk3e0, unk3e8, unk3f0, unk3f8, unk400, unk408, unk410, unk418;
-    uint64_t unk420, unk428, unk430, unk438, unk440, unk448, unk450, unk458, unk460, unk468, unk470, unk478;
+    uint64_t unk2a0, unk2a8, unk2b0, unk2b8, unk2c0, unk2c8, unk2d0, unk2d8, unk2e0, unk2e8, pEditorLocForm, pEditorLocation;
+    uint64_t pCurrentProcess, pActorMover, pSpeakingAnimArchType, spMovementController, pInitialPackage, pCombatController, pVendorFaction, AVStorage_BaseValuesA_pBuffer, unk340, unk348, AVStorage_ModifiersA_pBuffer, unk358;
+    uint64_t unk360, AVStorage_AVLock, pExclusiveBranch, unk378, unk380, unk388, unk390, unk398, unk3a0, unk3a8, unk3b0, unk3b8;
+    uint64_t unk3c0, unk3c8, unk3d0, unk3d8, unk3e0, unk3e8, unk3f0, unk3f8, unk400, pCastPowerItems, pSelectedPower, pRace;
+    uint64_t pPerks, spBiped, unk430, unk438, unk440, unk448, unk450, unk458, unk460, unk468, unk470, unk478;
     uint64_t unk480, unk488, unk490, unk498, unk4a0, unk4a8, unk4b0, unk4b8, unk4c0, unk4c8, unk4d0, unk4d8;
     uint64_t unk4e0, unk4e8, unk4f0, unk4f8, unk500, unk508, unk510, unk518, unk520, unk528, unk530, unk538;
     uint64_t unk540, unk548, unk550, unk558, unk560, unk568, unk570, unk578, unk580, unk588, unk590, unk598;
     uint64_t unk5a0, unk5a8, unk5b0, unk5b8, unk5c0, unk5c8, unk5d0, unk5d8, unk5e0, unk5e8, unk5f0, unk5f8;
-    uint64_t unk600, unk608, unk610, unk618, unk620, unk628, unk630, unk638, unk640, unk648, unk650, unk658;
-    uint64_t unk660, unk668, unk670, unk678, unk680, unk688, unk690, unk698, unk6a0, unk6a8, unk6b0, unk6b8;
-    uint64_t unk6c0, unk6c8, unk6d0, unk6d8, unk6e0, unk6e8, unk6f0, unk6f8, unk700, unk708, unk710, unk718;
-    uint64_t unk720, unk728, unk730, unk738, unk740, unk748, unk750, unk758, unk760, unk768, unk770, unk778;
-    uint64_t unk780, unk788, unk790, unk798, unk7a0, unk7a8, unk7b0, unk7b8, unk7c0, unk7c8, unk7d0, unk7d8;
-    uint64_t unk7e0, unk7e8, unk7f0, unk7f8, unk800, unk808, unk810, unk818, unk820, unk828, unk830, unk838;
-    uint64_t unk840, unk848, unk850, unk858, unk860, unk868, unk870, unk878, unk880, unk888, unk890, unk898;
-    uint64_t unk8a0, unk8a8, unk8b0, unk8b8, unk8c0, unk8c8, unk8d0, unk8d8, unk8e0, unk8e8, unk8f0, unk8f8;
-    uint64_t unk900, unk908, unk910, unk918, unk920, unk928, unk930, unk938, unk940, unk948, unk950, unk958;
-    uint64_t unk960, unk968, unk970, unk978, unk980, unk988, unk990, unk998, unk9a0, unk9a8, unk9b0, unk9b8;
-    uint64_t unk9c0, unk9c8, unk9d0, unk9d8, unk9e0, unk9e8, unk9f0, unk9f8, unka00, unka08, unka10, unka18;
-    uint64_t unka20, unka28, unka30, unka38, unka40, unka48, unka50, unka58, unka60, unka68, unka70, unka78;
+    uint64_t unk600, unk608, unk610, unk618, unk620, ActorToDisplayOnHUDLock, QuestTargetLock, unk638, unk640, unk648, CrimeGoldMap_pTerminator, unk658;
+    uint64_t CrimeGoldMap_pTable, unk668, unk670, unk678, StolenItemValueMap_pTerminator, unk688, StolenItemValueMap_pTable, unk698, unk6a0, unk6a8, unk6b0, unk6b8;
+    uint64_t unk6c0, unk6c8, unk6d0, unk6d8, FactionOwnerFriendsMap_pTerminator, unk6e8, FactionOwnerFriendsMap_pTable, unk6f8, unk700, unk708, unk710, unk718;
+    uint64_t unk720, unk728, unk730, CurrentMapMarkers_pBuffer, unk740, unk748, VelocityArray_pBuffer, unk758, unk760, RunesCast_pBuffer, unk770, unk778;
+    uint64_t pAnimationImageSpaceModifierA_pBuffer, unk788, unk790, pAnimationImageSpaceInstanceA_pBuffer, unk7a0, unk7a8, PlayerLights_pBuffer, unk7b8, unk7c0, listQuestLog_m_item, listQuestLog_m_pkNext, listObjectives_pBuffer;
+    uint64_t unk7e0, unk7e8, unk7f0, unk7f8, unk800, QuestTargets_pTerminator, unk810, QuestTargets_pTable, unk820, unk828, unk830, CurrentSayOnceInfosMap_pTerminator;
+    uint64_t unk840, CurrentSayOnceInfosMap_pTable, unk850, unk858, unk860, CurrentSpeechRepeatMap_pTerminator, unk870, CurrentSpeechRepeatMap_pTable, unk880, DroppedRefList_m_pkNext, unk890, unk898;
+    uint64_t RandomDoorSpaceMap_m_ppkHashTable, unk8a8, pCachedWorldspace, unk8b8, unk8c0, unk8c8, unk8d0, unk8d8, unk8e0, kQueuedTargetLoc_pWorld, kQueuedTargetLoc_pInterior, kQueuedTargetLoc_pTransitionTel;
+    uint64_t unk900, unk908, unk910, kQueuedTargetLoc_pWalkThroughDoor, kQueuedTargetLoc_pfnArrivalFunc, kQueuedTargetLoc_iArrivalFuncData, unk930, unk938, unk940, QueuedFlightLoc_pWorld, QueuedFlightLoc_pInterior, QueuedFlightLoc_pTransitionTel;
+    uint64_t unk960, unk968, unk970, QueuedFlightLoc_pWalkThroughDoor, QueuedFlightLoc_pfnArrivalFunc, QueuedFlightLoc_iArrivalFuncData, unk990, unk998, unk9a0, unk9a8, unk9b0, unk9b8;
+    uint64_t pFlightMountPathingSolution, pFlightMountPreloadCell, MagicFailureSound, RumorTopicInfoList_pBuffer, unk9e0, unk9e8, unk9f0, pClosestConversation, pAIConversationRunning, unka08, unka10, unka18;
+    uint64_t spIronsightsDOFInstance, pCurrentPrisonFaction, unka30, spAutoAimDebugSphere, pCurrHolotape, soundHand, unka50, unka58, unka60, unka68, unka70, unka78;
     uint64_t unka80, unka88, unka90, unka98, unkaa0, unkaa8, unkab0, unkab8, unkac0, unkac8, unkad0, unkad8;
-    uint64_t unkae0, unkae8, unkaf0, unkaf8, unkb00, unkb08, unkb10, unkb18, unkb20, unkb28, unkb30, unkb38;
-    uint64_t unkb40, unkb48, unkb50, unkb58, unkb60, unkb68, unkb70, unkb78, unkb80, unkb88, unkb90, unkb98;
-    uint64_t unkba0, unkba8, unkbb0, unkbb8, unkbc0, unkbc8, unkbd0, unkbd8, unkbe0, unkbe8, unkbf0, unkbf8;
-    uint64_t unkc00, unkc08, unkc10, unkc18, unkc20, unkc28, unkc30, unkc38, unkc40, unkc48, unkc50, unkc58;
-    uint64_t unkc60, unkc68, unkc70, unkc78, unkc80, unkc88, unkc90, unkc98, unkca0, unkca8, unkcb0, unkcb8;
-    uint64_t unkcc0, unkcc8, unkcd0, unkcd8, unkce0, unkce8, unkcf0, unkcf8;
+    uint64_t unkae0, unkae8, unkaf0, unkaf8, unkb00, unkb08, unkb10, unkb18, unkb20, PlayerCurrentCommandType_OptionalValue, PlayerCurrentCommandType_DataLock, GrabSpringA_pBuffer;
+    uint64_t unkb40, unkb48, unkb50, unkb58, unkb60, unkb68, sp1stPersonBipedAnim, sp1stPerson3D, p1stPersonTorso, p1stPersonEye, unkb90, unkb98;
+    uint64_t unkba0, unkba8, unkbb0, unkbb8, unkbc0, pPlayerMarkerPath, unkbd0, pDefaultClass, unkbe0, unkbe8, unkbf0, unkbf8;
+    uint64_t pPendingPoison, iLastPlayingTimeUpdate, iTotalPlayingTime, unkc18, pLastKnownGoodLocation, sp1stPersonLight, sp3rdPersonLight, spPipboyLight, spNiPipboyLight, unkc48, unkc50, hAutoAimActor_OptionalValue;
+    uint64_t hAutoAimActor_DataLock, unkc68, spTargeted3D, pCombatGroup, ActorsToDisplayOnTheHUDArray_pBuffer, unkc88, unkc90, LastOneHandItemArray_pBuffer, unkca0, unkca8, unkcb0, unkcb8;
+    uint64_t unkcc0, pCurrentLocation, unkcd0, unkcd8, unkce0, unkce8, unkcf0, pResistArrestCrime;
     BGSCharacterTint::Entries* pTintingData;
     uint64_t pComplexion;
     TESRace* pCharGenRace;
@@ -514,7 +514,7 @@ class BGSAttackDataForm : public BaseFormComponent
 public:
     void SetAttackDataMap(BGSAttackDataMap* apMap);
 
-    BGSAttackDataMap* pAttackDataMap;
+    BGSAttackDataMap* spAttackDataMap;
 };
 
 
@@ -523,38 +523,38 @@ class TESRace : public TESForm
 public:
     struct FaceRelatedData
     {
-        const BGSCharacterTint::Template::Groups* pTintGroups;
-        uint64_t unk08;
-        uint64_t unk10;
-        uint64_t unk18;
-        uint64_t unk20;
-        uint64_t unk28;
+        const BGSCharacterTint::Template::Groups* pTintingTemplate;
+        uint64_t pFaceDetailsTextureSetsA;
+        uint64_t pDefaultFaceDetailsTextureSet;
+        uint64_t pPresetNPCsA;
+        uint64_t pAvailableHairColorsA;
+        uint64_t pDefaultHairColor;
         BSTArray<BGSHeadPart*, BSTArrayHeapAllocator>* pHeadPartsA;
     };
 
-    bool GetFlag(unsigned int auiBit) const { return ((uiRaceFlags >> auiBit) & 1) != 0; }
+    bool GetFlag(unsigned int auiBit) const { return ((Data_iFlags >> auiBit) & 1) != 0; }
 
-    uint64_t unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;
-    uint64_t unk080, unk088, unk090;
+    uint64_t unk020, strFullName, unk030, unk038, unk040, unk048, pSpellData, unk058, pFormSkin, unk068, unk070, unk078;
+    uint64_t unk080, pKeywordsA, unk090;
     BGSAttackDataForm AttackDataForm;
-    uint64_t unk0a8, unk0b0, unk0b8, unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100;
+    uint64_t unk0a8, pProperties, unk0b8, unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100;
     uint64_t unk108, unk110, unk118, unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160;
-    uint64_t unk168, unk170, unk178, unk180, unk188, unk190, unk198;
-    unsigned int uiRaceFlags;
+    uint64_t unk168, unk170, unk178, Data_fHeight, unk188, unk190, unk198;
+    unsigned int Data_iFlags;
     unsigned int Data_fAccelerate;
     uint64_t unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8, unk1e0, unk1e8, unk1f0, unk1f8, unk200;
-    uint64_t unk208, unk210, unk218, unk220, unk228, unk230, unk238, unk240, unk248, unk250, unk258, unk260;
-    uint64_t unk268, unk270, unk278, unk280, unk288, unk290, unk298, unk2a0, unk2a8, unk2b0, unk2b8, unk2c0;
+    uint64_t Data_pOnCrippleExplosion, Data_pOnCrippleGenericDebris, Data_pOnCrippleImpactDataSet, unk220, Data_pDismemberExplosion, Data_pDismemberGenericDebris, Data_pDismemberImpactDataSet, unk240, Data_pExplosion, Data_pExplosionGenericDebris, Data_pExplosionImpactDataSet, unk260;
+    uint64_t Data_pSubsegmentExplosion, unk270, unk278, unk280, unk288, unk290, unk298, unk2a0, unk2a8, unk2b0, unk2b8, unk2c0;
     uint64_t unk2c8, unk2d0, unk2d8, unk2e0, unk2e8, unk2f0, unk2f8, unk300, unk308, unk310, unk318, unk320;
-    uint64_t unk328, unk330, unk338, unk340, unk348, unk350, unk358, unk360, unk368, unk370, unk378, unk380;
-    uint64_t unk388, unk390, unk398, unk3a0, unk3a8, unk3b0, unk3b8, unk3c0, unk3c8, unk3d0, unk3d8, unk3e0;
+    uint64_t unk328, unk330, unk338, unk340, unk348, unk350, unk358, unk360, unk368, unk370, pBodyPartData, SoundTagComponent;
+    uint64_t unk388, AttachParents_pArray, unk398, cFormEditorID, pBloodImpactMaterial, pDismemberBlood, pMeatCapTextureSet, pMeatCollarTextureSet, pCorpseOpenSound, pCorpseCloseSound, unk3d8, unk3e0;
     uint64_t unk3e8, unk3f0, unk3f8, unk400, unk408, unk410, unk418, unk420, unk428, unk430, unk438, unk440;
     uint64_t unk448, unk450, unk458, unk460, unk468, unk470, unk478, unk480, unk488, unk490, unk498, unk4a0;
     uint64_t unk4a8, unk4b0, unk4b8, unk4c0, unk4c8, unk4d0, unk4d8, unk4e0, unk4e8, unk4f0, unk4f8, unk500;
     uint64_t unk508, unk510, unk518, unk520, unk528, unk530, unk538, unk540, unk548, unk550, unk558, unk560;
     uint64_t unk568, unk570, unk578, unk580, unk588, unk590, unk598, unk5a0, unk5a8, unk5b0, unk5b8, unk5c0;
-    uint64_t unk5c8, unk5d0, unk5d8, unk5e0, unk5e8, unk5f0, unk5f8, unk600, unk608, unk610, unk618, unk620;
-    uint64_t unk628, unk630, unk638, unk640, unk648, unk650, unk658, unk660, unk668, unk670, unk678, unk680;
+    uint64_t unk5c8, unk5d0, EquipSlotArray_pBuffer, unk5e0, unk5e8, unk5f0, pUnarmedWeapon, pMorphRace, pArmorParentRace, pDialogueQuest, SpeedOverrideA_pBuffer, unk620;
+    uint64_t unk628, pPhonemeTargetsA_pBuffer, unk638, unk640, unk648, unk650, unk658, MorphSliders_pTerminator, unk668, MorphSliders_pTable, unk678, unk680;
     uint64_t unk688, unk690;
     FaceRelatedData* pFaceRelatedData[2];
 };
@@ -604,13 +604,13 @@ public:
     template<class F> void ForEachHeadPart(const F& arFunctor) const;
     static void SetAlternateHeadPartList(const TESNPC* apNPC, BGSHeadPart** apParts, unsigned int auiCount);
 
-    uint64_t unk1c0, unk1c8, unk1d0, unk1d8, unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208, unk210, unk218;
-    uint64_t unk220, unk228, unk230, unk238, unk240, unk248, unk250, unk258, unk260;
+    uint64_t unk1c0, pSpectatorOverRidePackList, pObserveCorpseOverRidePackList, pGuardWarnOverRidePackList, pEnterCombatOverRidePackList, pFollowerCommandPackList, pElevatorOverRidePackList, unk1f8, pForcedType, unk208, pTerminal, unk218;
+    uint64_t unk220, AttachParents_pArray, unk230, data, pCl, pHeadRelatedData, pGiftFilter, pCombatStyle, unk260;
     TESRace* pOriginalRace;
     TESNPC* pFaceNPC;
-    float fMorphWeightX;
-    float fMorphWeightY;
-    float fMorphWeightZ;
+    float MorphWeight_x;
+    float MorphWeight_y;
+    float MorphWeight_z;
     float fHeight;
     float fHeightMax;
 };
@@ -640,12 +640,12 @@ bool TESNPC::SwitchRace(TESRace* apRace)
     if (pPlayer && bIsPlayer && pPlayer->pTintingData->size)
     {
         TESRace::FaceRelatedData* pFaceData = pcurrentRace->pFaceRelatedData[GetSex()];
-        if (pFaceData && pFaceData->pTintGroups)
+        if (pFaceData && pFaceData->pTintingTemplate)
         {
             NiColorA newBody;
             // Q14: the tint entries through a named local (register choice)
             BGSCharacterTint::Entries* pEntries = pPlayer->pTintingData;
-            CalculateBodyTintColor(newBody, pEntries->GetFirstEntryForSlot(pFaceData->pTintGroups, BGSCharacterTint::ENTRY_SLOT_SKIN_TONE), true, false);
+            CalculateBodyTintColor(newBody, pEntries->GetFirstEntryForSlot(pFaceData->pTintingTemplate, BGSCharacterTint::ENTRY_SLOT_SKIN_TONE), true, false);
         }
     }
 
@@ -730,7 +730,7 @@ bool TESNPC::SwitchRace(TESRace* apRace)
         fHeight = 1.0f;
     if (fHeightMax == 0.0f)
         fHeightMax = 1.0f;
-    AttackDataForm.SetAttackDataMap(pFormRace->AttackDataForm.pAttackDataMap);
+    AttackDataForm.SetAttackDataMap(pFormRace->AttackDataForm.spAttackDataMap);
     return true;
 }
 }   // namespace ns_TESNPC_SwitchRace
@@ -1163,8 +1163,8 @@ class NiUpdateData {
   public:
     float fTime;
     NiCamera* pCamera;
-    unsigned flags, renderObjects, fadeNodeDepth;
-    NiUpdateData() : fTime(0.0f), pCamera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
+    unsigned Flags, RenderObjects, FadeNodeDepth;
+    NiUpdateData() : fTime(0.0f), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 };
 class TESNPC {
   private:

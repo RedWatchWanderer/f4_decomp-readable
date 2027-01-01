@@ -584,14 +584,14 @@ struct AutoScrapBuffer
     void* pPtr;
 };
 
-struct StreamPtr
+struct BSTSmartPointer_BSResource_Stream
 {
     Stream* pPtr;
 };
 
 void MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer* buffer, uint64_t size, uint64_t alignment);
 void MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer* buffer);
-uint32_t BSResource_GetOrCreateStream(const char* filename, StreamPtr* out, bool flag, void* location);
+uint32_t BSResource_GetOrCreateStream(const char* filename, BSTSmartPointer_BSResource_Stream* out, bool flag, void* location);
 void BSStringUtilities_Split_BSFixedString_BSTArrayHeapAllocator(char* buffer, const char* delimiters, void* outArray, bool flag);
 
 static inline void AddRef(long* flags)
@@ -623,7 +623,7 @@ void ReadInCCList()
         CCFileNamesA_iSize = 0;
     }
 
-    StreamPtr spstream;
+    BSTSmartPointer_BSResource_Stream spstream;
     spstream.pPtr = nullptr;
     if (BSResource_GetOrCreateStream(pCCListFilename, &spstream, false, nullptr) == BSResource::EC_NONE)
     {

@@ -20,16 +20,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int BGSReverbParameters_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -50,15 +50,15 @@ struct Checker {
 
 // A callback's captured state: where the combined answer goes, and the checker.  src: reasoned name
 struct CheckAll {
-    bool* result;
-    Checker* checker;
+    bool* bres;
+    Checker* __this;
 };
 
 // Folds the checker's answer for the item into the result; always continues.
 int BGSReverbParameters_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* item)
 {
     if (item)
-        *state->result &= state->checker->Check(item);
+        *state->bres &= state->__this->Check(item);
     return 1;
 }
 
@@ -92,17 +92,17 @@ namespace ns_BGSReverbParameters_InitializeData {
 // Private stand-ins until include/ has the types; fields after CommonLibF4 TESForms.h.
 struct ReverbParams
 {
-    uint16_t decayTime;
-    uint16_t hfReference;
-    int8_t roomFilter;
-    int8_t roomHFFilter;
-    int8_t reflections;
-    int8_t reverb;
-    int8_t decayHFRatio;
-    int8_t reflectionDelay;
-    int8_t reverbDelay;
-    int8_t diffusionPct;
-    int8_t densityPct;
+    uint16_t usDecayTime;
+    uint16_t usHFReference;
+    int8_t cRoomFilter;
+    int8_t cRoomHFFilter;
+    int8_t cReflections;
+    int8_t cReverb;
+    int8_t ucDecayHFRatio;
+    int8_t ucReflectionDelay;
+    int8_t ucReverbDelay;
+    int8_t ucDiffusionPct;
+    int8_t ucDensityPct;
 };
 
 // src: RTTI (BGSReverbParameters)
@@ -112,25 +112,25 @@ public:
     void InitializeData();
 
     unsigned char unknown000[0x28];
-    ReverbParams data;
+    ReverbParams Data;
     unsigned char unknown036[0x2];
-    uint32_t reverbClass;
+    uint32_t uiReverbClass;
 };
 
 void BGSReverbParameters::InitializeData()
 {
-    data.decayTime = 1250;
-    data.hfReference = 800;
-    data.roomFilter = 100;
-    data.roomHFFilter = 100;
-    data.reflections = 0;
-    data.reverb = 0;
-    data.decayHFRatio = 100;
-    data.reflectionDelay = 0;
-    data.reverbDelay = 0;
-    data.diffusionPct = 100;
-    data.densityPct = 100;
-    reverbClass = 0;
+    Data.usDecayTime = 1250;
+    Data.usHFReference = 800;
+    Data.cRoomFilter = 100;
+    Data.cRoomHFFilter = 100;
+    Data.cReflections = 0;
+    Data.cReverb = 0;
+    Data.ucDecayHFRatio = 100;
+    Data.ucReflectionDelay = 0;
+    Data.ucReverbDelay = 0;
+    Data.ucDiffusionPct = 100;
+    Data.ucDensityPct = 100;
+    uiReverbClass = 0;
 }
 }   // namespace ns_BGSReverbParameters_InitializeData
 
@@ -162,9 +162,9 @@ public:
     bool TESFile_GetChunkData_uint(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -267,10 +267,10 @@ public:
     uint8_t pad18[0x20 - 0x18];
 };
 
-struct ReverbData
+struct BGSReverbParameters_ReverbParams
 {
-    uint16_t m_decayTime;       // 28
-    uint16_t m_hfReference;     // 2a
+    uint16_t usDecayTime;       // 28
+    uint16_t usHFReference;     // 2a
     uint8_t m_values[0xe - 0x4];
 };
 
@@ -280,9 +280,9 @@ public:
     bool Load(TESFile* file);
 
     uint8_t pad20[0x28 - 0x20];
-    ReverbData m_data;          // 28
+    BGSReverbParameters_ReverbParams m_data;          // 28
     uint8_t pad36[0x38 - 0x36];
-    uint32_t m_reverbClass;     // 38
+    uint32_t uiReverbClass;     // 38
 };
 
 // src: RTTI (BGSReverbParameters vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
@@ -300,9 +300,9 @@ bool BGSReverbParameters::Load(TESFile* apFile)
             case CHUNK_EDID: {
                 FormTypeScope scope(0x62);
                 ScrapBuffer buffer;
-                buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+                buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
                 char* editorID = buffer.m_data;
-                apFile->TESFile_GetChunkData_uint(editorID, apFile->m_chunkSize);
+                apFile->TESFile_GetChunkData_uint(editorID, apFile->m_actualChunkSize);
                 SetFormEditorID(editorID);
                 buffer.MemoryManager_AutoScrapBuffer_dtor();
                 scope.Restore();
@@ -321,17 +321,17 @@ bool BGSReverbParameters::Load(TESFile* apFile)
             }
             case CHUNK_DATA:
                 result = apFile->TESFile_GetChunkData_uint(&m_data, sizeof(m_data));
-                if (m_data.m_decayTime > 20000)
-                    m_data.m_decayTime = 20000;
-                else if (m_data.m_decayTime < 100)
-                    m_data.m_decayTime = 100;
-                if (m_data.m_hfReference > 20000)
-                    m_data.m_hfReference = 20000;
-                else if (m_data.m_hfReference < 20)
-                    m_data.m_hfReference = 20;
+                if (m_data.usDecayTime > 20000)
+                    m_data.usDecayTime = 20000;
+                else if (m_data.usDecayTime < 100)
+                    m_data.usDecayTime = 100;
+                if (m_data.usHFReference > 20000)
+                    m_data.usHFReference = 20000;
+                else if (m_data.usHFReference < 20)
+                    m_data.usHFReference = 20;
                 break;
             case CHUNK_ANAM:
-                apFile->TESFile_GetChunkData_uint(&m_reverbClass, sizeof(m_reverbClass));
+                apFile->TESFile_GetChunkData_uint(&uiReverbClass, sizeof(uiReverbClass));
                 break;
             case CHUNK_STCP:
                 LoadSoundTagComponent(apFile);
@@ -353,12 +353,12 @@ bool BGSReverbParameters::Load(TESFile* apFile)
 namespace ns_BGSReverbParameters_InitItemImpl {
 struct BGSReverbParameters {
     uint8_t unk00[0x10];
-    uint32_t flags;
+    uint32_t iFormFlags;
     uint8_t unk14[0x24];
-    uint32_t counter;
+    uint32_t uiReverbClass;
 
     // Flag bit 3.
-    bool HasFlag3() const { return (flags >> 3) & 1; }
+    bool HasFlag3() const { return (iFormFlags >> 3) & 1; }
 };
 
 extern uint32_t uiReverbClassCount_uValue_str;
@@ -370,8 +370,8 @@ void BGSReverbParameters_InitItemImpl(BGSReverbParameters* object)
 {
     if (object->HasFlag3())
         return;
-    if (object->counter >= uiReverbClassCount_uValue_str)
-        object->counter = 0;
+    if (object->uiReverbClass >= uiReverbClassCount_uValue_str)
+        object->uiReverbClass = 0;
     TESForm_SetInitialized(object, true);
 }
 }   // namespace ns_BGSReverbParameters_InitItemImpl
@@ -382,59 +382,59 @@ struct Object;
 
 struct Arg1
 {
-	unsigned short u0;
-	unsigned short u2;
-	unsigned char u4;
-	unsigned char u5;
-	unsigned char u6;
-	unsigned char u7;
-	unsigned char u8;
-	unsigned char u9;
+	unsigned short usDecayTime;
+	unsigned short usHFReference;
+	unsigned char cRoomFilter;
+	unsigned char cRoomHFFilter;
+	unsigned char cReflections;
+	unsigned char cReverb;
+	unsigned char ucDecayHFRatio;
+	unsigned char ucReflectionDelay;
 	char pad0a[0x1];
-	unsigned char ub;
-	unsigned char uc;
+	unsigned char ucDiffusionPct;
+	unsigned char ucDensityPct;
 };
 
 struct Object
 {
-	unsigned short u0;
-	unsigned short u2;
-	unsigned char u4;
-	unsigned char u5;
-	unsigned char u6;
-	unsigned char u7;
-	unsigned char u8;
-	unsigned char u9;
-	unsigned char ua;
-	unsigned char ub;
-	unsigned char uc;
+	unsigned short usDecayTime;
+	unsigned short usHFReference;
+	unsigned char cRoomFilter;
+	unsigned char cRoomHFFilter;
+	unsigned char cReflections;
+	unsigned char cReverb;
+	unsigned char ucDecayHFRatio;
+	unsigned char ucReflectionDelay;
+	unsigned char ucReverbDelay;
+	unsigned char ucDiffusionPct;
+	unsigned char ucDensityPct;
 };
 
 unsigned char BGSReverbParameters_ReverbParams_operator_eq(Object* apThis, Arg1* arOther)
 {
-	if (apThis->u0 == (unsigned short)arOther->u0)
+	if (apThis->usDecayTime == (unsigned short)arOther->usDecayTime)
 	{
-	if (apThis->u2 == (unsigned short)arOther->u2)
+	if (apThis->usHFReference == (unsigned short)arOther->usHFReference)
 	{
-	if (apThis->u4 == (unsigned char)arOther->u4)
+	if (apThis->cRoomFilter == (unsigned char)arOther->cRoomFilter)
 	{
-	if (apThis->u5 == (unsigned char)arOther->u5)
+	if (apThis->cRoomHFFilter == (unsigned char)arOther->cRoomHFFilter)
 	{
-	if (apThis->u6 == (unsigned char)arOther->u6)
+	if (apThis->cReflections == (unsigned char)arOther->cReflections)
 	{
-	unsigned char v0 = arOther->u7;
-	if (apThis->u7 == (unsigned char)v0)
+	unsigned char v0 = arOther->cReverb;
+	if (apThis->cReverb == (unsigned char)v0)
 	{
-	if (apThis->u8 == (unsigned char)arOther->u8)
+	if (apThis->ucDecayHFRatio == (unsigned char)arOther->ucDecayHFRatio)
 	{
-	if (apThis->u9 == (unsigned char)arOther->u9)
+	if (apThis->ucReflectionDelay == (unsigned char)arOther->ucReflectionDelay)
 	{
-	if (apThis->ua == (signed char)((unsigned char)v0))
+	if (apThis->ucReverbDelay == (signed char)((unsigned char)v0))
 	{
-	if (apThis->ub == (unsigned char)arOther->ub)
+	if (apThis->ucDiffusionPct == (unsigned char)arOther->ucDiffusionPct)
 	{
-	unsigned char v1 = arOther->uc;
-	if (apThis->uc == (unsigned char)v1)
+	unsigned char v1 = arOther->ucDensityPct;
+	if (apThis->ucDensityPct == (unsigned char)v1)
 	{
 	return 1;
 	}
@@ -915,7 +915,7 @@ struct BGSReverbParameters
     unsigned int Data_28;         // 0x28
     unsigned int Data_2c;         // 0x2c
     unsigned int Data_30;         // 0x30
-    unsigned char Data_34;        // 0x34
+    unsigned char Data_ucDensityPct;        // 0x34
     char pad_35;                  // 0x35
     char pad_36;                  // 0x36
     char pad_37;                  // 0x37
@@ -941,7 +941,7 @@ BGSReverbParameters* ConcreteFormFactory_BGSReverbParameters_138_Create(void* ap
         pForm->vftable_20 = &BGSReverbParameters_vftable_BSIReverbType;
         pForm->Data_2c = 0x6464;
         pForm->Data_30 = 0x64000064;
-        pForm->Data_34 = 0x64;
+        pForm->Data_ucDensityPct = 0x64;
         pForm->uiReverbClass = 0;
         return pForm;
     }
@@ -963,13 +963,13 @@ ENUM_FORM_ID GetBGSReverbParametersFactoryFormID(const IFormFactory*)
 
 // @f4 0x1404bcf60  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSReverbParameters_138_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSReverbParameters_138 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSReverbParameters_138_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSReverbParameters_138_GetFormName(ConcreteFormFactory_BGSReverbParameters_138* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSReverbParameters_138_GetFormName
 
@@ -987,13 +987,13 @@ OBJECT_CATEGORY_TYPE GetBGSReverbParametersFactoryObjectCategory(const IFormFact
 
 // @f4 0x1404bcf80  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSReverbParameters_138_102_8_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSReverbParameters_138_102_8 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSReverbParameters_138_102_8_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSReverbParameters_138_102_8_GetObjectName(ConcreteObjectFormFactory_BGSReverbParameters_138_102_8* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSReverbParameters_138_102_8_GetObjectName
 

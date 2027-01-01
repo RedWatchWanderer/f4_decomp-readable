@@ -76,13 +76,13 @@ public:
                              hkAabb *) const;
 };
 extern const __m128 hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64;
-struct MeshDecoder {
+struct hkcdStaticMeshTree_Decoder {
   __m128 m_sharedParms[2], m_packedParms[2];
   const hknpCompressedMeshShapeTree *m_mesh;
   const void *m_section, *m_primitives, *m_packedVertices, *m_sharedVertices,
       *m_sharedVerticesIndex, *m_primitiveDataRuns;
   int m_firstSharedIndex, m_sectionIndex, m_nodeSectionIndex;
-  MeshDecoder() {
+  hkcdStaticMeshTree_Decoder() {
     m_sharedParms[0] = _mm_setzero_ps();
     m_sharedParms[1] = _mm_setzero_ps();
     m_packedParms[0] = _mm_setzero_ps();
@@ -109,7 +109,7 @@ struct MeshDecoder {
 class hknpCompressedMeshShapeInternals {
 public:
   template <class T> struct AabbOverlaps : hkcdSimdTree::LeafCollector {
-    MeshDecoder m_decoder;
+    hkcdStaticMeshTree_Decoder m_decoder;
     int m_bitsShift;
     void *m_mask;
     hknpCollisionQueryContext *m_queryContext;
@@ -316,13 +316,13 @@ public:
 };
 
 extern const __m128 hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64;
-struct MeshDecoder {
+struct hkcdStaticMeshTree_Decoder {
   __m128 m_sharedParms[2], m_packedParms[2];
   const hknpCompressedMeshShapeTree *m_mesh;
   const void *m_section, *m_primitives, *m_packedVertices, *m_sharedVertices,
       *m_sharedVerticesIndex, *m_primitiveDataRuns;
   int m_firstSharedIndex, m_sectionIndex, m_nodeSectionIndex;
-  MeshDecoder() {
+  hkcdStaticMeshTree_Decoder() {
     m_sharedParms[0] = _mm_setzero_ps();
     m_sharedParms[1] = _mm_setzero_ps();
     m_packedParms[0] = _mm_setzero_ps();
@@ -350,7 +350,7 @@ struct MeshDecoder {
 class hknpCompressedMeshShapeInternals {
 public:
   struct BaseUnaryQuery {
-    MeshDecoder m_decoder;
+    hkcdStaticMeshTree_Decoder m_decoder;
     int m_bitsShift;
     const hknpShapeKeyMask *m_mask;
   };
@@ -539,21 +539,21 @@ namespace hknpCompressedMeshShapeInternals
 
         // @f4-second-body 0x1415d6290
         inline GeometryProvider(const hknpCompressedMeshShapeCinfo& cInfo)
-            : uiUnknown00(&cInfo)
+            : m_cInfo(&cInfo)
         {
-            uiUnknown08.setSize(uiUnknown00->getNumConvexShapes(), 0);
+            m_primitiveCaches.setSize(m_cInfo->getNumConvexShapes(), 0);
         }
 
         __forceinline ~GeometryProvider()
         {
-            for (int i = 0; i < uiUnknown08.getSize(); ++i)
+            for (int i = 0; i < m_primitiveCaches.getSize(); ++i)
             {
-                delete uiUnknown08[i];
+                delete m_primitiveCaches[i];
             }
         }
 
-        const hknpCompressedMeshShapeCinfo* uiUnknown00; // meaning unknown
-        hkArray<PrimitiveCache*> uiUnknown08; // meaning unknown
+        const hknpCompressedMeshShapeCinfo* m_cInfo; // meaning unknown
+        hkArray<PrimitiveCache*> m_primitiveCaches; // meaning unknown
     };
 }
 
@@ -570,47 +570,47 @@ struct hkcdStaticMeshTreeBase
     struct BuildConfig
     {
         __forceinline BuildConfig()
-            : uiUnknown00(false)
-            , uiUnknown01(true)
-            , uiUnknown02(false)
-            , uiUnknown03(false)
-            , uiUnknown04(false)
-            , uiUnknown08(0)
-            , uiUnknown0C(0)
-            , uiUnknown10(1)
-            , uiUnknown14(0)
-            , uiUnknown18(true)
-            , uiUnknown1C(0.0f)
+            : m_globalOptimizations(false)
+            , m_compactData(true)
+            , m_forceConvexQuads(false)
+            , m_preserveVertexOrder(false)
+            , m_vertexHasFlags(false)
+            , m_balanceThreshold(0)
+            , m_vrp(0)
+            , m_pbd(1)
+            , m_verbosity(0)
+            , m_weldVertices(true)
+            , m_weldTolerance(0.0f)
             , uiUnknown20(0.0f)
-            , uiUnknown24(0.0f)
-            , uiUnknown28(3.40282e+38f)
+            , m_degenerateTolerance(0.0f)
+            , m_maxCompressionError(3.40282e+38f)
         {
         }
 
-        hkBool uiUnknown00; // meaning unknown
-        hkBool uiUnknown01; // meaning unknown
-        hkBool uiUnknown02; // meaning unknown
-        hkBool uiUnknown03; // meaning unknown
-        hkBool uiUnknown04; // meaning unknown
-        hkUint32 uiUnknown08; // meaning unknown
-        hkUint32 uiUnknown0C; // meaning unknown
-        hkUint32 uiUnknown10; // meaning unknown
-        hkUint32 uiUnknown14; // meaning unknown
-        hkBool uiUnknown18; // meaning unknown
-        hkReal uiUnknown1C; // meaning unknown
+        hkBool m_globalOptimizations; // meaning unknown
+        hkBool m_compactData; // meaning unknown
+        hkBool m_forceConvexQuads; // meaning unknown
+        hkBool m_preserveVertexOrder; // meaning unknown
+        hkBool m_vertexHasFlags; // meaning unknown
+        hkUint32 m_balanceThreshold; // meaning unknown
+        hkUint32 m_vrp; // meaning unknown
+        hkUint32 m_pbd; // meaning unknown
+        hkUint32 m_verbosity; // meaning unknown
+        hkBool m_weldVertices; // meaning unknown
+        hkReal m_weldTolerance; // meaning unknown
         hkReal uiUnknown20; // meaning unknown
-        hkReal uiUnknown24; // meaning unknown
-        hkReal uiUnknown28; // meaning unknown
+        hkReal m_degenerateTolerance; // meaning unknown
+        hkReal m_maxCompressionError; // meaning unknown
     };
 
     struct BuildMapping
     {
-        hkArray<hkUint32> uiUnknown00; // meaning unknown
-        hkArray<hkUint32> uiUnknown10; // meaning unknown
-        hkArray<hkUint8> uiUnknown20; // meaning unknown
+        hkArray<hkUint32> m_triangleIndexToKey; // meaning unknown
+        hkArray<hkUint32> m_customIndexToKey; // meaning unknown
+        hkArray<hkUint8> m_triangleVertexRotations; // meaning unknown
     };
 
-    hkArray<hkcdStaticTree::Codec3Axis5> uiUnknown00; // meaning unknown
+    hkArray<hkcdStaticTree::Codec3Axis5> m_nodes; // meaning unknown
     hkAabb m_domain;
     int m_numPrimitiveKeys;
     int m_bitsPerKey;
@@ -657,10 +657,10 @@ struct hknpCompressedMeshShapeData : public hkReferencedObject
 {
     hknpCompressedMeshShapeData();
 
-    __forceinline hknpCompressedMeshShapeTree& getMesh() { return uiUnknown10; }
+    __forceinline hknpCompressedMeshShapeTree& getMesh() { return m_meshTree; }
 
-    hknpCompressedMeshShapeTree uiUnknown10; // meaning unknown
-    hkcdSimdTree uiUnknownB0; // meaning unknown
+    hknpCompressedMeshShapeTree m_meshTree; // meaning unknown
+    hkcdSimdTree m_simdTree; // meaning unknown
 };
 
 class hknpCompressedMeshShape : public hknpCompositeShape
@@ -683,8 +683,8 @@ void hknpCompressedMeshShape::buildInternalData(const hknpCompressedMeshShapeCin
 
         hkcdStaticMeshTreeBase::BuildConfig config;
         config.uiUnknown20 = m_convexRadius;
-        config.uiUnknown24 = cInfo.m_triangleDegeneracyTolerance;
-        config.uiUnknown03 = cInfo.m_preserveVertexOrder;
+        config.m_degenerateTolerance = cInfo.m_triangleDegeneracyTolerance;
+        config.m_preserveVertexOrder = cInfo.m_preserveVertexOrder;
         m_data->getMesh().build(config, geometryProvider, mapping);
 
         m_numShapeKeyBits = static_cast<hkUint8>(m_data->getMesh().m_bitsPerKey);
@@ -693,22 +693,22 @@ void hknpCompressedMeshShape::buildInternalData(const hknpCompressedMeshShapeCin
     hkArray<hkUint32>* map = cInfo.m_triangleIndexToShapeKeyMap;
     if (map)
     {
-        map->setSize(mapping.uiUnknown00.getSize());
-        for (int i = 0; i < mapping.uiUnknown00.getSize(); i++)
+        map->setSize(mapping.m_triangleIndexToKey.getSize());
+        for (int i = 0; i < mapping.m_triangleIndexToKey.getSize(); i++)
         {
-            (*map)[i] = (mapping.uiUnknown00[i] << (sizeof(hkUint32) * 8 - m_numShapeKeyBits))
+            (*map)[i] = (mapping.m_triangleIndexToKey[i] << (sizeof(hkUint32) * 8 - m_numShapeKeyBits))
                 | (0xffffffff >> m_numShapeKeyBits);
         }
     }
 
     if (cInfo.m_triangleIndexToVertexOrderMap)
     {
-        const int numTriangles = mapping.uiUnknown20.getSize();
+        const int numTriangles = mapping.m_triangleVertexRotations.getSize();
         cInfo.m_triangleIndexToVertexOrderMap->clear();
         cInfo.m_triangleIndexToVertexOrderMap->setSize(numTriangles, 0);
         for (int i = 0; i < numTriangles; ++i)
         {
-            (*cInfo.m_triangleIndexToVertexOrderMap)[i] = mapping.uiUnknown20[i];
+            (*cInfo.m_triangleIndexToVertexOrderMap)[i] = mapping.m_triangleVertexRotations[i];
         }
     }
 }
@@ -788,7 +788,7 @@ struct hkcdStaticMeshTreeBase
 {
     struct CodecParameters
     {
-        hkVector4f m_offset;
+        hkVector4f m_origin;
         hkVector4f m_scale;
     };
 
@@ -883,8 +883,8 @@ struct hkcdStaticMeshTreeBase
     };
 
     hkArray<hkVector4f> m_nodes;
-    hkVector4f m_domainMin;
-    hkVector4f m_domainMax;
+    hkVector4f m_domain_m_min;
+    hkVector4f m_domain_m_max;
     int m_numPrimitiveKeys;
     int m_bitsPerKey;
     hkUint32 m_maxKeyValue;
@@ -930,7 +930,7 @@ __forceinline void unpackVertex(const T* p, const hkcdStaticMeshTreeBase::CodecP
         r.convertS32ToF32(f);
         hkVector4f g;
         g.setMul(f, parms.m_scale);
-        out.setAdd(g, parms.m_offset);
+        out.setAdd(g, parms.m_origin);
     }
     else
     {
@@ -954,7 +954,7 @@ __forceinline void unpackVertex(const T* p, const hkcdStaticMeshTreeBase::CodecP
         hkVector4f f;
         r.convertS32ToF32(f);
         out.setMul(f, parms.m_scale);
-        out.add(parms.m_offset);
+        out.add(parms.m_origin);
     }
 }
 
@@ -965,9 +965,9 @@ struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase
     {
         __forceinline Decoder()
         {
-            m_sharedParms.m_offset.setZero();
+            m_sharedParms.m_origin.setZero();
             m_sharedParms.m_scale.setZero();
-            m_packedParms.m_offset.setZero();
+            m_packedParms.m_origin.setZero();
             m_packedParms.m_scale.setZero();
         }
         __forceinline void init(const hkcdStaticMeshTree* mesh)
@@ -982,8 +982,8 @@ struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase
             m_sectionIndex = -1;
             m_nodeSectionIndex = -1;
             m_mesh = mesh;
-            m_sharedParms.m_scale.setSub(mesh->m_domainMax, mesh->m_domainMin);
-            m_sharedParms.m_offset = mesh->m_domainMin;
+            m_sharedParms.m_scale.setSub(mesh->m_domain_m_max, mesh->m_domain_m_min);
+            m_sharedParms.m_origin = mesh->m_domain_m_min;
             m_sharedParms.m_scale.mul(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64);
         }
         __forceinline void loadSection(int index)
@@ -997,7 +997,7 @@ struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase
             m_primitiveDataRuns = m_mesh->m_primitiveDataRuns.begin() + section.m_dataRuns.getOffset();
             m_firstSharedIndex = section.m_sharedVertices.getCount();
             m_primitives = m_mesh->m_primitives.begin() + section.m_primitives.getOffset();
-            m_packedParms.m_offset.template load<4, HK_IO_NATIVE_ALIGNED>(section.m_codecParms);
+            m_packedParms.m_origin.template load<4, HK_IO_NATIVE_ALIGNED>(section.m_codecParms);
             m_packedParms.m_scale.template load<3, HK_IO_NATIVE_ALIGNED>(section.m_codecParms + 3);
             m_packedParms.m_scale.zeroComponent<3>();
             m_sharedVerticesIndex -= section.m_sharedVertices.getCount();
@@ -1338,7 +1338,7 @@ struct hknpShapeQueryInfo {
 };
 struct hknpCompressedMeshShapeTree {
   void *m_nodes;
-  int m_numNodes, m_nodeCapacity;
+  int m_nodes_m_size, m_nodes_m_capacityAndFlags;
   hkAabb m_domain;
   int m_numPrimitiveKeys, m_bitsPerKey;
 };
@@ -7068,22 +7068,22 @@ public:
 		int iSize = (numBytes + 0x7F) & ~0x7F;
 		hkLifoAllocator* pAlloc = (hkLifoAllocator*)__imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
 		int iSize16 = (iSize + 0xF) & ~0xF;
-		if (iSize <= pAlloc->m_iBlockSize
-			&& (char*)p + iSize16 == pAlloc->m_pCur
-			&& pAlloc->m_pBlockStart != p)
+		if (iSize <= pAlloc->m_slabSize
+			&& (char*)p + iSize16 == pAlloc->m_cur
+			&& pAlloc->m_firstNonLifoEnd != p)
 		{
-			pAlloc->m_pCur = (char*)p;
+			pAlloc->m_cur = (char*)p;
 			return;
 		}
 		pAlloc->slowBlockFree(p, iSize16);
 	}
 
 	char m_pad0[0x10];
-	int m_iBlockSize;
+	int m_slabSize;
 	char m_pad1[4];
-	char* m_pCur;
+	char* m_cur;
 	char m_pad2[8];
-	void* m_pBlockStart;
+	void* m_firstNonLifoEnd;
 
 protected:
 	void slowBlockFree(void* p, int numBytes);
@@ -7099,15 +7099,15 @@ template <typename T>
 class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>
 {
 public:
-	T* m_pLocal;
-	int m_iLocalSize;
+	T* m_localMemory;
+	int m_initialCapacity;
 
 	~hkLocalArray()
 	{
-		if (m_pLocal == this->m_data)
+		if (m_localMemory == this->m_data)
 			this->m_size = 0;
 
-		hkLifoAllocator::hkDeallocateStack(m_pLocal, m_iLocalSize * (int)sizeof(T));
+		hkLifoAllocator::hkDeallocateStack(m_localMemory, m_initialCapacity * (int)sizeof(T));
 	}
 };
 

@@ -85,18 +85,18 @@ namespace Json {
 class Value {
 public:
     enum ValueType { nullValue = 0, objectValue = 7 };
-    uint64_t value;
+    uint64_t value_;
     ValueType type : 8;
     unsigned int allocated : 1;
     uint32_t padC;
-    uint64_t comments;
-    uint64_t start;
-    uint64_t limit;
+    uint64_t comments_;
+    uint64_t start_;
+    uint64_t limit_;
 
     class ObjectValues { public: ObjectValues(); ~ObjectValues(); };
-    Value(ValueType type = nullValue) : type(type), allocated(0), comments(0), start(0), limit(0) {
+    Value(ValueType type = nullValue) : type(type), allocated(0), comments_(0), start_(0), limit_(0) {
         if (type == objectValue)
-            value = reinterpret_cast<uint64_t>(new ObjectValues());
+            value_ = reinterpret_cast<uint64_t>(new ObjectValues());
     }
     Value(const Value& other);
     ~Value();
@@ -130,7 +130,7 @@ struct std_basic_string_char_std_char_traits_char_std_allocator_char_reserve_Str
     uint64_t unk00;
     uint64_t unk08;
     uint64_t length;
-    uint64_t capacity;
+    uint64_t _Myres;
 };
 
 extern "C" void std_basic_string_char_std_char_traits_char_std_allocator_char_reserve(std_basic_string_char_std_char_traits_char_std_allocator_char_reserve_Struct* self, uint64_t index)
@@ -139,7 +139,7 @@ extern "C" void std_basic_string_char_std_char_traits_char_std_allocator_char_re
     if (length > index) {
         return;
     }
-    if (self->capacity == index) {
+    if (self->_Myres == index) {
         return;
     }
     if (!std_basic_string_char_std_char_traits_char_std_allocator_char_Grow(self, index, 1)) {
@@ -147,7 +147,7 @@ extern "C" void std_basic_string_char_std_char_traits_char_std_allocator_char_re
     }
     self->length = length;
     uint8_t* data;
-    if (self->capacity < 0x10) {
+    if (self->_Myres < 0x10) {
         data = reinterpret_cast<uint8_t*>(self);
     } else {
         data = *reinterpret_cast<uint8_t**>(self);
@@ -166,18 +166,18 @@ struct Element_14149e8d0 {
 };
 
 // src: reasoned (std::vector layout) of 32-byte elements
-struct Vector_14149e8d0 {
-    Element_14149e8d0* first;  // 00
-    Element_14149e8d0* last;   // 08
-    Element_14149e8d0* end;    // 10
+struct std_vector {
+    Element_14149e8d0* _Myfirst;  // 00
+    Element_14149e8d0* _Mylast;   // 08
+    Element_14149e8d0* _Myend;    // 10
 };
 
-void std_vector_Reallocate_basic_string(Vector_14149e8d0* v, unsigned long long count);
+void std_vector_Reallocate_basic_string(std_vector* v, unsigned long long count);
 
 // src: a string in the executable ("vector<T> too long"): std::vector::reserve for 32-byte elements. Name unknown.
-void std_vector_reserve_basic_string(Vector_14149e8d0* v, unsigned long long _Count)
+void std_vector_reserve_basic_string(std_vector* v, unsigned long long _Count)
 {
-    if ((unsigned long long)(v->end - v->first) < _Count) {
+    if ((unsigned long long)(v->_Myend - v->_Myfirst) < _Count) {
         if (_Count > 0x7ffffffffffffff) {
             std::_Xlength_error("vector<T> too long");
         }
@@ -572,7 +572,7 @@ public:
     return *found;
   }
 private:
-  char opaque_[0x8];
+  char value_[0x8];
   signed char type_;
   char opaque2_[0x1f];
 };

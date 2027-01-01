@@ -6,7 +6,7 @@ class BSFixedString {
 public:
     BSFixedString() throw();
     BSFixedString(const char* aText) throw();
-    const char* text;
+    const char* pData;
 };
 
 class StringHolder {
@@ -73,15 +73,15 @@ void ExamineConfirmMenu::HandleEvent(const ButtonEvent* apEvent)
         atexit(&atexit_UserEvents_QAccept_AcceptStr);
     }
 
-    if (menu->QUserEvent()->text == UserEvents_QAccept_AcceptStr.text)
+    if (menu->QUserEvent()->text == UserEvents_QAccept_AcceptStr.pData)
         goto accepted;
 
     const BSFixedString& active = UserEvents::QActivate();
-    if (menu->compareValue == active.text)
+    if (menu->compareValue == active.pData)
         goto accepted;
 
     const BSFixedString& cancel = UserEvents::QCancel();
-    if (menu->QUserEvent()->text != cancel.text)
+    if (menu->QUserEvent()->text != cancel.pData)
         return;
 
     UIUtils::PlayMenuSound("UIMenuCancel");

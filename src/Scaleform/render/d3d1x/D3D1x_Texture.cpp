@@ -14,42 +14,42 @@
 
 // @f4 0x142142490  Scaleform/kernel/sf_array.h:430
 namespace ns_Scaleform_ArrayBase_ctor_ID3D11Resource {
-struct Object;
+struct Scaleform_ArrayBase;
 
-struct Object
+struct Scaleform_ArrayBase
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* Data_Data; // +0x0
+    void* Data_Size; // +0x8
+    void* Data_Policy; // +0x10
 };
 
 
-Object* Scaleform_ArrayBase_ctor_ID3D11Resource(Object* apArg1)
+Scaleform_ArrayBase* Scaleform_ArrayBase_ctor_ID3D11Resource(Scaleform_ArrayBase* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->Data_Data = 0;
+    apArg1->Data_Size = 0;
+    apArg1->Data_Policy = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayBase_ctor_ID3D11Resource
 
 // @f4 0x1421424b0  Scaleform/kernel/sf_array.h:430
 namespace ns_Scaleform_ArrayBase_ctor_ID3D11View {
-struct Object;
+struct Scaleform_ArrayBase;
 
-struct Object
+struct Scaleform_ArrayBase
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* Data_Data; // +0x0
+    void* Data_Size; // +0x8
+    void* Data_Policy; // +0x10
 };
 
 
-Object* Scaleform_ArrayBase_ctor_ID3D11View(Object* apArg1)
+Scaleform_ArrayBase* Scaleform_ArrayBase_ctor_ID3D11View(Scaleform_ArrayBase* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->Data_Data = 0;
+    apArg1->Data_Size = 0;
+    apArg1->Data_Policy = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayBase_ctor_ID3D11View
@@ -60,139 +60,139 @@ struct Object;
 
 struct Object
 {
-    void* m0; // +0x0
+    void* Capacity; // +0x0
 };
 
 
 Object* Scaleform_ArrayConstPolicy_8_8_0_ctor(Object* apArg1)
 {
-    apArg1->m0 = 0;
+    apArg1->Capacity = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayConstPolicy_8_8_0_ctor
 
 // @f4 0x1421424e0  Scaleform/kernel/sf_array.h:219
 namespace ns_Scaleform_ArrayData_ctor_ID3D11Resource {
-struct Object;
+struct Scaleform_ArrayData;
 
-struct Object
+struct Scaleform_ArrayData
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* Data; // +0x0
+    void* Size; // +0x8
+    void* Policy; // +0x10
 };
 
 
-Object* Scaleform_ArrayData_ctor_ID3D11Resource(Object* apArg1)
+Scaleform_ArrayData* Scaleform_ArrayData_ctor_ID3D11Resource(Scaleform_ArrayData* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->Data = 0;
+    apArg1->Size = 0;
+    apArg1->Policy = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayData_ctor_ID3D11Resource
 
 // @f4 0x142142500  Scaleform/kernel/sf_array.h:219
 namespace ns_Scaleform_ArrayData_ctor_ID3D11View {
-struct Object;
+struct Scaleform_ArrayData;
 
-struct Object
+struct Scaleform_ArrayData
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* Data; // +0x0
+    void* Size; // +0x8
+    void* Policy; // +0x10
 };
 
 
-Object* Scaleform_ArrayData_ctor_ID3D11View(Object* apArg1)
+Scaleform_ArrayData* Scaleform_ArrayData_ctor_ID3D11View(Scaleform_ArrayData* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->Data = 0;
+    apArg1->Size = 0;
+    apArg1->Policy = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayData_ctor_ID3D11View
 
 // @f4 0x142142520  Scaleform/kernel/sf_array.h:88
 namespace ns_Scaleform_ArrayDataBase_ctor_ID3D11Resource {
-struct Object;
+struct Scaleform_ArrayDataBase;
 
-struct Object
+struct Scaleform_ArrayDataBase
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* Data; // +0x0
+    void* Size; // +0x8
+    void* Policy; // +0x10
 };
 
 
-Object* Scaleform_ArrayDataBase_ctor_ID3D11Resource(Object* apArg1)
+Scaleform_ArrayDataBase* Scaleform_ArrayDataBase_ctor_ID3D11Resource(Scaleform_ArrayDataBase* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->Data = 0;
+    apArg1->Size = 0;
+    apArg1->Policy = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ctor_ID3D11Resource
 
 // @f4 0x142142540  Scaleform/kernel/sf_array.h:88
 namespace ns_Scaleform_ArrayDataBase_ctor_ID3D11View {
-struct Object;
+struct Scaleform_ArrayDataBase;
 
-struct Object
+struct Scaleform_ArrayDataBase
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* Data; // +0x0
+    void* Size; // +0x8
+    void* Policy; // +0x10
 };
 
 
-Object* Scaleform_ArrayDataBase_ctor_ID3D11View(Object* apArg1)
+Scaleform_ArrayDataBase* Scaleform_ArrayDataBase_ctor_ID3D11View(Scaleform_ArrayDataBase* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->Data = 0;
+    apArg1->Size = 0;
+    apArg1->Policy = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ctor_ID3D11View
 
 // @f4 0x142142560  Scaleform/kernel/sf_array.h:873
 namespace ns_Scaleform_ArrayLH_ctor_ID3D11Resource {
-struct Object;
+struct Scaleform_ArrayLH;
 
-struct Object
+struct Scaleform_ArrayLH
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* Data_Data; // +0x0
+    void* Data_Size; // +0x8
+    void* Data_Policy; // +0x10
 };
 
 
-Object* Scaleform_ArrayLH_ctor_ID3D11Resource(Object* apArg1)
+Scaleform_ArrayLH* Scaleform_ArrayLH_ctor_ID3D11Resource(Scaleform_ArrayLH* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->Data_Data = 0;
+    apArg1->Data_Size = 0;
+    apArg1->Data_Policy = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayLH_ctor_ID3D11Resource
 
 // @f4 0x142142580  Scaleform/kernel/sf_array.h:873
 namespace ns_Scaleform_ArrayLH_ID3D11View_72_Scaleform_ArrayConstPolicy_8_8_0_ctor {
-struct Object;
+struct Scaleform_ArrayLH;
 
-struct Object
+struct Scaleform_ArrayLH
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* Data_Data; // +0x0
+    void* Data_Size; // +0x8
+    void* Data_Policy; // +0x10
 };
 
 
-Object* Scaleform_ArrayLH_ID3D11View_72_Scaleform_ArrayConstPolicy_8_8_0_ctor(Object* apArg1)
+Scaleform_ArrayLH* Scaleform_ArrayLH_ID3D11View_72_Scaleform_ArrayConstPolicy_8_8_0_ctor(Scaleform_ArrayLH* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->Data_Data = 0;
+    apArg1->Data_Size = 0;
+    apArg1->Data_Policy = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayLH_ID3D11View_72_Scaleform_ArrayConstPolicy_8_8_0_ctor
@@ -245,26 +245,26 @@ Scaleform::Ptr<ID3D11DeviceContext>::Ptr(ID3D11DeviceContext* pobj) {
 // @f4 0x142142670  Scaleform/render/d3d1x/D3D1x_Texture.cpp:437
 namespace ns_Scaleform_Render_D3D1x_DepthStencilSurface_ctor {
 struct DepthStencilSurface;
-struct Object2;
+struct Scaleform_Render_Size_unsigned_long;
 
 struct DepthStencilSurface
 {
     void* volatile m0; // +0x0
-    int m8; // +0x8
+    int RefCount; // +0x8
     uint8_t padc[0x14]; // +0xc
     void* pManagerLocks; // +0x20
-    int m28; // +0x28
-    int m2c; // +0x2c
-    int m30; // +0x30
+    int State; // +0x28
+    int Size_Width; // +0x2c
+    int Size_Height; // +0x30
     uint8_t pad34[0x4]; // +0x34
     void* pDepthStencilSurface; // +0x38
     void* pDepthStencilSurfaceView; // +0x40
 };
 
-struct Object2
+struct Scaleform_Render_Size_unsigned_long
 {
-    int m0; // +0x0
-    int m4; // +0x4
+    int Width; // +0x0
+    int Height; // +0x4
 };
 
 extern "C" unsigned char Scaleform_RefCountImplCore_vftable[];
@@ -272,20 +272,20 @@ extern "C" unsigned char Scaleform_Render_DepthStencilSurface_vftable[];
 extern "C" unsigned char Scaleform_Render_D3D1x_DepthStencilSurface_vftable[];
 extern "C" void Scaleform_RefCountImpl_AddRef(void*, void*);
 
-DepthStencilSurface* Scaleform_Render_D3D1x_DepthStencilSurface_ctor(DepthStencilSurface* apArg1, void* pmanagerLocks, Object2* size)
+DepthStencilSurface* Scaleform_Render_D3D1x_DepthStencilSurface_ctor(DepthStencilSurface* apArg1, void* pmanagerLocks, Scaleform_Render_Size_unsigned_long* size)
 {
     apArg1->m0 = Scaleform_RefCountImplCore_vftable;
     apArg1->m0 = Scaleform_Render_DepthStencilSurface_vftable;
-    apArg1->m8 = 1;
+    apArg1->RefCount = 1;
     if (pmanagerLocks != 0)
     {
         Scaleform_RefCountImpl_AddRef(pmanagerLocks, pmanagerLocks);
     }
     apArg1->pManagerLocks = pmanagerLocks;
-    apArg1->m28 = 0;
-    int value = size->m4;
-    apArg1->m2c = size->m0;
-    (&apArg1->m30)[0] = value;
+    apArg1->State = 0;
+    int value = size->Height;
+    apArg1->Size_Width = size->Width;
+    (&apArg1->Size_Height)[0] = value;
     apArg1->pDepthStencilSurface = 0;
     apArg1->pDepthStencilSurfaceView = 0;
     apArg1->m0 = Scaleform_Render_D3D1x_DepthStencilSurface_vftable;
@@ -299,16 +299,16 @@ struct Texture;
 struct ID3D11Texture2D;
 struct Object3;
 struct HWTextureDesc;
-struct Object5;
+struct Scaleform_Render_Size_unsigned_long;
 
 struct Texture
 {
     void* m0;
     uint8_t pad8[0x38];
-    unsigned char m40;
+    unsigned char TextureFlags;
     uint8_t pad41[0x17];
     HWTextureDesc* m58;
-    uint8_t m60;
+    unsigned char Texture0[0x20];
 };
 
 struct ID3D11Texture2D
@@ -332,33 +332,33 @@ struct HWTextureDesc
     void* m18;
 };
 
-struct Object5
+struct Scaleform_Render_Size_unsigned_long
 {
-    int m0;
-    int m4;
+    int Width;
+    int Height;
 };
 
 extern "C" unsigned char Scaleform_Render_D3D1x_Texture_vftable[];
 extern "C" void Scaleform_Render_Texture_BGS_OnTextureConstructed(void*, const char*);
 extern "C" void Scaleform_Render_Texture_ctor(void*, void*, void*, uint32_t, unsigned short, void*, __int64);
 
-void* Scaleform_Render_D3D1x_Texture_ctor(Texture* apArg1, void* __restrict pmanagerLocks, ID3D11Texture2D* ptexture, Object5* size, void* image)
+void* Scaleform_Render_D3D1x_Texture_ctor(Texture* apArg1, void* __restrict pmanagerLocks, ID3D11Texture2D* ptexture, Scaleform_Render_Size_unsigned_long* size, void* image)
 {
     Scaleform_Render_Texture_ctor(apArg1, pmanagerLocks, size, 0, 0, image, 0);
     apArg1->m0 = Scaleform_Render_D3D1x_Texture_vftable;
     Scaleform_Render_Texture_BGS_OnTextureConstructed(apArg1, "Texture CTOR (user alloc)");
-    apArg1->m40 |= 4;
+    apArg1->TextureFlags |= 4;
     ptexture->AddRef();
     unsigned char* hoist0;
-    hoist0 = &apArg1->m60;
+    hoist0 = apArg1->Texture0;
     apArg1->m58 = (HWTextureDesc*)hoist0;
     Object3* sub;
     sub = (Object3*)hoist0;
     (&sub->m8)[0] = ptexture;
     apArg1->m58->m10 = 0;
     auto t1 = apArg1->m58;
-    int value3 = size->m4;
-    apArg1->m58->m0 = size->m0;
+    int value3 = size->Height;
+    apArg1->m58->m0 = size->Width;
     (t1)->m4 = value3;
     (&apArg1->m58->m18)[0] = 0;
     return apArg1;
@@ -377,8 +377,8 @@ struct DepthStencilSurface
     uint8_t pad8[0x18];
     void* pManagerLocks; // +0x20
     uint8_t pad28[0x10];
-    ID3D11Texture2D* m38; // +0x38
-    ID3D11DepthStencilView* m40; // +0x40
+    ID3D11Texture2D* pDepthStencilSurface; // +0x38
+    ID3D11DepthStencilView* pDepthStencilSurfaceView; // +0x40
 };
 
 struct ID3D11Texture2D
@@ -402,13 +402,13 @@ void Scaleform_RefCountImpl_Release(void*);
 void Scaleform_Render_D3D1x_DepthStencilSurface_dtor(DepthStencilSurface* apArg1)
 {
     apArg1->m0 = Scaleform_Render_D3D1x_DepthStencilSurface_vftable;
-    if (apArg1->m38 != 0)
+    if (apArg1->pDepthStencilSurface != 0)
     {
-        apArg1->m38->Release();
+        apArg1->pDepthStencilSurface->Release();
     }
-    if (apArg1->m40 != 0)
+    if (apArg1->pDepthStencilSurfaceView != 0)
     {
-        apArg1->m40->Release();
+        apArg1->pDepthStencilSurfaceView->Release();
     }
     if (apArg1->pManagerLocks != 0)
     {
@@ -624,7 +624,7 @@ struct Texture
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
-    void* m20; // +0x20
+    void* pManagerLocks; // +0x20
 };
 
 extern unsigned char Scaleform_Render_Texture_vftable[];
@@ -634,9 +634,9 @@ void Scaleform_RefCountImpl_Release(void*);
 void Scaleform_Render_Texture_dtor(Texture* apArg1)
 {
     apArg1->m0 = Scaleform_Render_Texture_vftable;
-    if (apArg1->m20 != 0)
+    if (apArg1->pManagerLocks != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m20);
+        Scaleform_RefCountImpl_Release(apArg1->pManagerLocks);
     }
     Scaleform_RefCountImplCore_dtor(apArg1);
 }
@@ -655,17 +655,17 @@ struct TextureManager
     uint8_t pad8[0x8];
     void* m10;
     uint8_t pad18[0x30];
-    TextureManagerLocks* m48;
+    TextureManagerLocks* pLocks;
     uint8_t pad50[0x70];
     void* mc0;
     uint8_t padc8[0x10];
     unsigned char md8;
     uint8_t padd9[0x17];
-    Palette* mf0;
+    Palette* MappedTexture0_Data_pPalette;
     uint8_t padf8[0xa0];
-    void* m198;
+    void* D3DTextureKillList_Data_Data;
     uint8_t pad1a0[0x10];
-    void* m1b0;
+    void* D3DTexViewKillList_Data_Data;
 
     void Scaleform_Render_D3D1x_TextureManager_dtor();
 };
@@ -673,7 +673,7 @@ struct TextureManager
 struct TextureManagerLocks
 {
     uint8_t pad0[0x10];
-    void* m10;
+    void* pManager;
     uint8_t pad18[0x28];
     unsigned char m40;
 };
@@ -714,19 +714,19 @@ void TextureManager::Scaleform_Render_D3D1x_TextureManager_dtor()
 {
     m0 = Scaleform_Render_D3D1x_TextureManager_vftable_RefCountBase;
     m10 = Scaleform_Render_D3D1x_TextureManager_vftable_ImageUpdateSync;
-    TextureManagerLocks* value = m48;
+    TextureManagerLocks* value = pLocks;
     Scaleform_Mutex_DoLock(&value->m40);
     Scaleform_Render_D3D1x_TextureManager_Reset(this);
-    m48->m10 = 0;
+    pLocks->pManager = 0;
     Scaleform_Mutex_Unlock(&value->m40);
-    Scaleform_Memory_pGlobalHeap->Free(m1b0);
-    Scaleform_Memory_pGlobalHeap->Free(m198);
+    Scaleform_Memory_pGlobalHeap->Free(D3DTexViewKillList_Data_Data);
+    Scaleform_Memory_pGlobalHeap->Free(D3DTextureKillList_Data_Data);
     mc0 = Scaleform_Render_MappedTextureBase_vftable;
     Scaleform_Render_ImageData_freePlanes(&md8);
-    if (mf0 != 0)
+    if (MappedTexture0_Data_pPalette != 0)
     {
-        void* value8 = mf0;
-        if (_InterlockedDecrement((long*)&mf0->RefCount) == 0)
+        void* value8 = MappedTexture0_Data_pPalette;
+        if (_InterlockedDecrement((long*)&MappedTexture0_Data_pPalette->RefCount) == 0)
         {
             Scaleform_Memory_pGlobalHeap->Free(value8);
         }
@@ -818,8 +818,8 @@ struct DepthStencilSurface
     uint8_t pad8[0x18];
     void* pManagerLocks; // +0x20
     uint8_t pad28[0x10];
-    ID3D11Texture2D* m38; // +0x38
-    ID3D11DepthStencilView* m40; // +0x40
+    ID3D11Texture2D* pDepthStencilSurface; // +0x38
+    ID3D11DepthStencilView* pDepthStencilSurfaceView; // +0x40
 };
 
 struct ID3D11Texture2D
@@ -861,13 +861,13 @@ void Scaleform_RefCountImpl_Release(void*);
 void* Scaleform_Render_D3D1x_DepthStencilSurface_scalar_deleting_dtor(DepthStencilSurface* apArg1, int apArg2)
 {
     apArg1->m0 = Scaleform_Render_D3D1x_DepthStencilSurface_vftable;
-    if (apArg1->m38 != 0)
+    if (apArg1->pDepthStencilSurface != 0)
     {
-        apArg1->m38->Release(apArg2);
+        apArg1->pDepthStencilSurface->Release(apArg2);
     }
-    if (apArg1->m40 != 0)
+    if (apArg1->pDepthStencilSurfaceView != 0)
     {
-        apArg1->m40->Release();
+        apArg1->pDepthStencilSurfaceView->Release();
     }
     if (apArg1->pManagerLocks != 0)
     {
@@ -890,7 +890,7 @@ struct MemoryHeap;
 struct DepthStencilSurface
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* pManagerLocks; // +0x20
 };
 
 struct MemoryHeap
@@ -916,9 +916,9 @@ void Scaleform_RefCountImpl_Release(void*, int);
 
 void* Scaleform_Render_DepthStencilSurface_scalar_deleting_dtor(DepthStencilSurface* apArg1, int apArg2)
 {
-    if (apArg1->m20 != 0)
+    if (apArg1->pManagerLocks != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m20, apArg2);
+        Scaleform_RefCountImpl_Release(apArg1->pManagerLocks, apArg2);
     }
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
@@ -973,7 +973,7 @@ struct Texture
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
-    void* m20; // +0x20
+    void* pManagerLocks; // +0x20
 };
 
 struct MemoryHeap
@@ -1001,9 +1001,9 @@ void Scaleform_RefCountImpl_Release(void*, int);
 void* Scaleform_Render_Texture_scalar_deleting_dtor(Texture* apArg1, int apArg2)
 {
     apArg1->m0 = Scaleform_Render_Texture_vftable;
-    if (apArg1->m20 != 0)
+    if (apArg1->pManagerLocks != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m20, apArg2);
+        Scaleform_RefCountImpl_Release(apArg1->pManagerLocks, apArg2);
     }
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
@@ -1726,7 +1726,7 @@ struct MemoryHeap;
 struct TextureManager
 {
     uint8_t pad0[0x48];
-    void* m48; // +0x48
+    void* pLocks; // +0x48
     uint8_t pad50[0x60];
     void* mb0; // +0xb0
 };
@@ -1770,7 +1770,7 @@ int32_t Scaleform_Render_D3D1x_TextureManager_CreateDepthStencilSurface(TextureM
     value3 = result;
     if (result)
     {
-        value3 = (Scaleform_Render_D3D1x_DepthStencilSurface_ctor(result, apArg1->m48, size));
+        value3 = (Scaleform_Render_D3D1x_DepthStencilSurface_ctor(result, apArg1->pLocks, size));
     }
     return Scaleform_Render_TextureManager_postCreateDepthStencilSurface(apArg1, value3);
 }
@@ -1932,13 +1932,13 @@ struct Word28Holder
     uint64_t unk08; // 008
     uint64_t unk10; // 010
     uint64_t unk18; // 018
-    uint64_t unk20; // 020
-    uint64_t unk28; // 028
+    uint64_t pManagerLocks; // 020
+    uint64_t pImage; // 028
 };
 
 uint64_t Scaleform_Render_D3D1x_Texture_GetImage(Word28Holder* object)
 {
-    return object->unk28;
+    return object->pImage;
 }
 
 // @f4 0x142143b20  Scaleform/render/Render_Image.h:1864
@@ -2022,20 +2022,20 @@ struct TextureManagerLocks;
 struct Texture
 {
     uint8_t pad0[0x20];
-    TextureManagerLocks* m20; // +0x20
+    TextureManagerLocks* pManagerLocks; // +0x20
     void* GetManager();
 };
 
 struct TextureManagerLocks
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* pManager; // +0x10
 };
 
 
 void* Texture::GetManager()
 {
-    return m20->m10;
+    return pManagerLocks->pManager;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_Texture_GetManager
 
@@ -2089,19 +2089,19 @@ struct Mapping;
 struct TextureFormat
 {
     uint8_t pad0[0x8];
-    Mapping* m8; // +0x8
+    Mapping* pMapping; // +0x8
 };
 
 struct Mapping
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* CopyFunc; // +0x10
 };
 
 
 void* Scaleform_Render_D3D1x_TextureFormat_GetScanlineCopyFn(TextureFormat* apArg1)
 {
-    return apArg1->m8->m10;
+    return apArg1->pMapping->CopyFunc;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_TextureFormat_GetScanlineCopyFn
 
@@ -2113,19 +2113,19 @@ struct Mapping;
 struct TextureFormat
 {
     uint8_t pad0[0x8];
-    Mapping* m8; // +0x8
+    Mapping* pMapping; // +0x8
 };
 
 struct Mapping
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* UncopyFunc; // +0x18
 };
 
 
 void* Scaleform_Render_D3D1x_TextureFormat_GetScanlineUncopyFn(TextureFormat* apArg1)
 {
-    return apArg1->m8->m18;
+    return apArg1->pMapping->UncopyFunc;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_TextureFormat_GetScanlineUncopyFn
 
@@ -2156,12 +2156,12 @@ public:
     virtual ~ConcreteFormFactory();
     virtual void *Scaleform_ArrayBase_GetSize_ID3D11Resource();
 
-    void *form;
+    void *Data_Size;
 };
 
 void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_ID3D11Resource()
 {
-    return form;
+    return Data_Size;
 }
 }   // namespace ns_Scaleform_ArrayBase_GetSize_ID3D11Resource
 
@@ -2179,38 +2179,38 @@ public:
     virtual ~ConcreteFormFactory();
     virtual void *Scaleform_ArrayBase_GetSize_ID3D11View();
 
-    void *form;
+    void *Data_Size;
 };
 
 void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_ID3D11View()
 {
-    return form;
+    return Data_Size;
 }
 }   // namespace ns_Scaleform_ArrayBase_GetSize_ID3D11View
 
 // @f4 0x142143c10  Scaleform/render/Render_Image.h:1019
 namespace ns_Scaleform_Render_DepthStencilSurface_GetSize {
-struct Object;
-struct Object2;
+struct Scaleform_Render_DepthStencilSurface;
+struct Scaleform_Render_Size_unsigned_long;
 
-struct Object
+struct Scaleform_Render_DepthStencilSurface
 {
     uint8_t pad0[0x2c];
-    int m2c; // +0x2c
-    int m30; // +0x30
+    int Size_Width; // +0x2c
+    int Size_Height; // +0x30
 };
 
-struct Object2
+struct Scaleform_Render_Size_unsigned_long
 {
-    int m0; // +0x0
-    int m4; // +0x4
+    int Width; // +0x0
+    int Height; // +0x4
 };
 
 
-Object2* Scaleform_Render_DepthStencilSurface_GetSize(Object* apArg1, Object2* apArg2)
+Scaleform_Render_Size_unsigned_long* Scaleform_Render_DepthStencilSurface_GetSize(Scaleform_Render_DepthStencilSurface* apArg1, Scaleform_Render_Size_unsigned_long* apArg2)
 {
-    apArg2->m0 = apArg1->m2c;
-    apArg2->m4 = apArg1->m30;
+    apArg2->Width = apArg1->Size_Width;
+    apArg2->Height = apArg1->Size_Height;
     return apArg2;
 }
 }   // namespace ns_Scaleform_Render_DepthStencilSurface_GetSize
@@ -2236,7 +2236,7 @@ public:
 
 private:
     unsigned char reserved[0x50];
-    Scaleform::Render::D3D1x::TextureFormat const* pTextureFormat;
+    Scaleform::Render::D3D1x::TextureFormat const* pFormat;
 };
 
 } // namespace D3D1x
@@ -2247,7 +2247,7 @@ private:
 Scaleform::Render::D3D1x::TextureFormat const*
 Scaleform::Render::D3D1x::Texture::GetTextureFormat() const
 {
-    return pTextureFormat;
+    return pFormat;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_Texture_GetTextureFormat
 
@@ -2266,12 +2266,12 @@ struct DepthStencilSurface
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    TextureManagerLocks* unk20;
+    TextureManagerLocks* pManagerLocks;
 };
 
 void* Scaleform_Render_DepthStencilSurface_GetTextureManager(DepthStencilSurface* obj)
 {
-    TextureManagerLocks* inner = obj->unk20;
+    TextureManagerLocks* inner = obj->pManagerLocks;
     if (inner != 0)
         return inner->unk10;
     return inner;
@@ -2392,7 +2392,7 @@ void Texture::GetUVGenMatrix(Matrix2x4<float>* mat) const
 
 // @f4 0x142143d20  Scaleform/render/Render_Image.h:886
 namespace ns_Scaleform_Render_Texture_GetUVGenMatrix {
-struct Mat
+struct Scaleform_Render_Matrix2x4_float
 {
     float M[2][4];
 };
@@ -2400,13 +2400,13 @@ struct Mat
 class Texture
 {
 public:
-    virtual void Scaleform_Render_Texture_GetUVGenMatrix(Mat* mat) const;
+    virtual void Scaleform_Render_Texture_GetUVGenMatrix(Scaleform_Render_Matrix2x4_float* mat) const;
     char unk08[0x28];
     unsigned long Width;
     unsigned long Height;
 };
 
-void Texture::Scaleform_Render_Texture_GetUVGenMatrix(Mat* mat) const
+void Texture::Scaleform_Render_Texture_GetUVGenMatrix(Scaleform_Render_Matrix2x4_float* mat) const
 {
     float sx = 1.0f / (float)Width;
     float sy = 1.0f / (float)Height;
@@ -2425,8 +2425,8 @@ void Texture::Scaleform_Render_Texture_GetUVGenMatrix(Mat* mat) const
 namespace ns_Scaleform_Render_Texture_ImageLost {
 class ImageBase;
 struct TextureManagerLocks { char pad00[0x18]; layout::Lock ImageLock; };   // the members used here
-struct Ptr_TextureManagerLocks { TextureManagerLocks* pObject; };   // the members used here
-struct Texture { char pad00[0x20]; Ptr_TextureManagerLocks pManagerLocks; ImageBase* pImage; };   // the members used here
+struct Scaleform_Ptr_Scaleform_Render_TextureManagerLocks { TextureManagerLocks* pObject; };   // the members used here
+struct Texture { char pad00[0x20]; Scaleform_Ptr_Scaleform_Render_TextureManagerLocks pManagerLocks; ImageBase* pImage; };   // the members used here
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);

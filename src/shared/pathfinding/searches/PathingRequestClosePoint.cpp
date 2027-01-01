@@ -100,32 +100,32 @@ extern "C" void* PathingRequestClosePoint_vftable;
 
 struct Cls {
     uint8_t unk00[0x140];
-    void* unk140;
+    void* spValidGoalFunc;
     uint8_t unk148[0x30];
-    uint32_t unk178;
-    uint32_t unk17c;
-    uint8_t unk180;
-    uint8_t unk181;
-    uint8_t unk182;
-    uint8_t unk183;
+    uint32_t fMinDistance;
+    uint32_t fMaxDistance;
+    uint8_t bPreferredTrisOnly;
+    uint8_t NonPreferredTrisOnly;
+    uint8_t bStochastic;
+    uint8_t bSucceeded;
 };
 
 extern "C" Cls* PathingRequestClosePoint_ctor_2(Cls* self, Cls* other)
 {
     PathingRequest_ctor_2(self, other);
     *reinterpret_cast<void**>(self) = &PathingRequestClosePoint_vftable;
-    self->unk140 = other->unk140;
-    void* rax = other->unk140;
+    self->spValidGoalFunc = other->spValidGoalFunc;
+    void* rax = other->spValidGoalFunc;
     if (rax != nullptr) {
         _InterlockedIncrement(&reinterpret_cast<RefCounted*>(rax)->refCount);
     }
     BSPathingLocation_ctor_2(&self->unk148, &other->unk148);
-    self->unk178 = other->unk178;
-    self->unk17c = other->unk17c;
-    self->unk180 = other->unk180;
-    self->unk181 = other->unk181;
-    self->unk182 = other->unk182;
-    self->unk183 = other->unk183;
+    self->fMinDistance = other->fMinDistance;
+    self->fMaxDistance = other->fMaxDistance;
+    self->bPreferredTrisOnly = other->bPreferredTrisOnly;
+    self->NonPreferredTrisOnly = other->NonPreferredTrisOnly;
+    self->bStochastic = other->bStochastic;
+    self->bSucceeded = other->bSucceeded;
     return self;
 }
 
@@ -141,13 +141,13 @@ public:
 template <class T>
 struct NiPointer {
     __forceinline NiPointer& operator=(const NiPointer& rhs) {
-        T* other = rhs.object;
-        T* old = object;
+        T* other = rhs.pPtr;
+        T* old = pPtr;
         if (other != old) {
             if (other) {
                 _InterlockedIncrement(&other->refCount);
             }
-            object = other;
+            pPtr = other;
             if (old && !_InterlockedDecrement(&old->refCount)) {
                 delete old;
             }
@@ -155,7 +155,7 @@ struct NiPointer {
         return *this;
     }
 
-    T* object;
+    T* pPtr;
 };
 
 struct AnimState {
@@ -174,39 +174,39 @@ struct GraphData : GraphBase {
     void PathingRequestClosePoint_CopyTo(GraphData* target);
 
     __forceinline void SetFirst(bool value) {
-        first = value;
+        bPreferredTrisOnly = value;
         if (value) {
-            second = false;
+            NonPreferredTrisOnly = false;
         }
     }
     __forceinline void SetSecond(bool value) {
-        second = value;
+        NonPreferredTrisOnly = value;
         if (value) {
-            first = false;
+            bPreferredTrisOnly = false;
         }
     }
 
     NiPointer<NiRefObject> graph;
-    AnimState state;
-    uint32_t value178;
-    uint32_t value17c;
-    bool first;
-    bool second;
-    bool flag182;
-    bool flag183;
+    AnimState MinDistLoc;
+    uint32_t fMinDistance;
+    uint32_t fMaxDistance;
+    bool bPreferredTrisOnly;
+    bool NonPreferredTrisOnly;
+    bool bStochastic;
+    bool bSucceeded;
 };
 
 // Copies this graph's data into another.
 void GraphData::PathingRequestClosePoint_CopyTo(GraphData* target) {
     BSPathingRequest_CopyTo(target);
     target->graph = graph;
-    target->state.BSPathingLocation_operator_assign(state);
-    target->value178 = value178;
-    target->value17c = value17c;
-    target->SetFirst(first);
-    target->SetSecond(second);
-    target->flag182 = flag182;
-    target->flag183 = flag183;
+    target->MinDistLoc.BSPathingLocation_operator_assign(MinDistLoc);
+    target->fMinDistance = fMinDistance;
+    target->fMaxDistance = fMaxDistance;
+    target->SetFirst(bPreferredTrisOnly);
+    target->SetSecond(NonPreferredTrisOnly);
+    target->bStochastic = bStochastic;
+    target->bSucceeded = bSucceeded;
 }
 
 // @f4 0x14078e7e0  shared/pathfinding/searches/PathingRequestClosePoint.cpp:138
@@ -411,13 +411,13 @@ struct Member183_Object
 struct Object
 {
 	char pad00[0x140];
-	Type2_140* p140;
-	Member148_Object k148;
-	Member178_Object k178;
-	Member17c_Object k17c;
-	Member180_Object k180;
-	Member181_Object k181;
-	Member182_Object k182;
+	Type2_140* spValidGoalFunc;
+	Member148_Object MinDistLoc;
+	Member178_Object fMinDistance;
+	Member17c_Object fMaxDistance;
+	Member180_Object bPreferredTrisOnly;
+	Member181_Object NonPreferredTrisOnly;
+	Member182_Object bStochastic;
 	Member183_Object k183;
 };
 
@@ -426,7 +426,7 @@ class Type2_140
 
 public:
 	virtual ~Type2_140();
-	volatile long u8;
+	volatile long uiRefCount;
 };
 
 void PathingRequest_Read();
@@ -435,21 +435,21 @@ void BSPathingLocation_Read(void*, Arg1*);
 void PathingRequestClosePoint_Read(Object* apThis, Arg1* apArg1)
 {
 	PathingRequest_Read();
-	Type2_140* p1402 = apThis->p140;
+	Type2_140* p1402 = apThis->spValidGoalFunc;
 	if (p1402)
 	{
-	apThis->p140 = 0;
-	if (!_InterlockedDecrement(&p1402->u8))
+	apThis->spValidGoalFunc = 0;
+	if (!_InterlockedDecrement(&p1402->uiRefCount))
 	{
 	delete p1402;
 	}
 	}
-	apArg1->V1(&apThis->k178);
-	apArg1->V1(&apThis->k17c);
-	apArg1->V10(&apThis->k180);
-	apArg1->V10(&apThis->k181);
-	BSPathingLocation_Read(&apThis->k148, apArg1);
-	apArg1->V10(&apThis->k182);
+	apArg1->V1(&apThis->fMinDistance);
+	apArg1->V1(&apThis->fMaxDistance);
+	apArg1->V10(&apThis->bPreferredTrisOnly);
+	apArg1->V10(&apThis->NonPreferredTrisOnly);
+	BSPathingLocation_Read(&apThis->MinDistLoc, apArg1);
+	apArg1->V10(&apThis->bStochastic);
 	apArg1->V10(&apThis->k183);
 }
 
@@ -564,7 +564,7 @@ extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingReque
 
 struct FactoryManager {
     uint8_t field_0[0x618];
-    void* registry;
+    void* pTable;
 };
 
 struct FactoryInstance {
@@ -591,7 +591,7 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosePoint(Fa
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->pTable, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestClosePoint;
@@ -608,24 +608,24 @@ struct IValidateGoalFunctor {
 };
 
 // NiPointer / BSTSmartPointer.
-struct SmartPointer {
-    IValidateGoalFunctor* object;
+struct BSTSmartPointer_IValidateGoalFunctor {
+    IValidateGoalFunctor* pPtr;
 
-    SmartPointer* BSTSmartPointer_operator_assign_PathingRequestClosePoint(const SmartPointer& other);
+    BSTSmartPointer_IValidateGoalFunctor* BSTSmartPointer_operator_assign_PathingRequestClosePoint(const BSTSmartPointer_IValidateGoalFunctor& other);
 };
 
 // operator=: take a reference to the other pointer's object and release the old one.
-SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_PathingRequestClosePoint(const SmartPointer& aRhs)
+BSTSmartPointer_IValidateGoalFunctor* BSTSmartPointer_IValidateGoalFunctor::BSTSmartPointer_operator_assign_PathingRequestClosePoint(const BSTSmartPointer_IValidateGoalFunctor& aRhs)
 {
-    IValidateGoalFunctor* newObject = aRhs.object;
-    IValidateGoalFunctor* oldObject = object;
+    IValidateGoalFunctor* newObject = aRhs.pPtr;
+    IValidateGoalFunctor* oldObject = pPtr;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
         {
             _InterlockedIncrement(&newObject->uiRefCount);
         }
-        object = newObject;
+        pPtr = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
             delete oldObject;
@@ -638,7 +638,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_PathingRequestCloseP
 // @f4 0x14078ec10  bssystem/BSTSmartPointer.h:175
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
-    RefObject* object;
+    RefObject* pPtr;
 
     RefPtr* BSTSmartPointer_operator_assign_PathingRequestClosePoint_2(RefObject* other);
 };
@@ -646,11 +646,11 @@ struct RefPtr {
 // Takes a reference to the new object and releases the old one.
 RefPtr* RefPtr::BSTSmartPointer_operator_assign_PathingRequestClosePoint_2(RefObject* other)
 {
-    RefObject* old = object;
+    RefObject* old = pPtr;
     if (other != old) {
         if (other)
             _InterlockedIncrement(&other->refCount);
-        object = other;
+        pPtr = other;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             delete old;
     }

@@ -51,14 +51,14 @@ namespace ns_BGSAttackDataForm_ctor {
 struct BGSAttackDataForm
 {
 	void** pVtable;
-	volatile unsigned __int64 u8;
+	volatile unsigned __int64 spAttackDataMap;
 };
 extern void* BGSAttackDataForm_vftable[];
 
 BGSAttackDataForm* BGSAttackDataForm_ctor(BGSAttackDataForm* apThis)
 {
 	apThis->pVtable = BGSAttackDataForm_vftable;
-	apThis->u8 = 0;
+	apThis->spAttackDataMap = 0;
 	return apThis;
 }
 }   // namespace ns_BGSAttackDataForm_ctor
@@ -112,12 +112,12 @@ public:
 
     void ClearDataComponent();
 
-    NiPointer<BGSAttackDataMap> attackDataMap;
+    NiPointer<BGSAttackDataMap> spAttackDataMap;
 };
 
 void BGSAttackDataForm::ClearDataComponent()
 {
-    attackDataMap = 0;
+    spAttackDataMap = 0;
 }
 }   // namespace ns_BGSAttackDataForm_ClearDataComponent
 
@@ -233,7 +233,7 @@ namespace ns_BGSAttackDataForm_SetAttackDataMap {
 struct BGSAttackDataMap {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 // An object holding a counted pointer at +0x8.  src: reasoned name
@@ -250,9 +250,9 @@ void BGSAttackDataForm::BGSAttackDataForm_SetAttackDataMap(BGSAttackDataMap* apA
     BGSAttackDataMap* old = spAttackDataMap;
     if (old != apAttackDataMap) {
         if (apAttackDataMap)
-            _InterlockedIncrement(&apAttackDataMap->refCount);
+            _InterlockedIncrement(&apAttackDataMap->m_uiRefCount);
         spAttackDataMap = apAttackDataMap;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
+        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
             old->DeleteThis();
     }
 }
@@ -342,8 +342,8 @@ namespace ns_BGSAttackDataForm_lambda_f6c4be98_helper_func_cdecl {
 struct Asset
 {
     void* vtable;
-    uint32_t resourceMetadata;
-    volatile uint32_t referenceState;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 struct AssetRegistry;
@@ -358,11 +358,11 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(AssetRegistry** registry, 
 
 inline void NotifyChangedAsset(Asset* asset, AssetManager* manager)
 {
-    const uint32_t kind = asset->referenceState & 0x70000000u;
+    const uint32_t kind = asset->Ctrl & 0x70000000u;
     if (kind == 0x10000000u || kind == 0x20000000u)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&manager->registry, asset);
-        (void)asset->referenceState;
+        (void)asset->Ctrl;
     }
 }
 
@@ -397,26 +397,26 @@ OwnedRef** NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm(OwnedRef
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm_2(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -445,7 +445,7 @@ struct BGSAttackDataMap {
     virtual ~BGSAttackDataMap();
     virtual void DeleteThis();
 
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 // src: RTTI
@@ -459,12 +459,12 @@ class BGSAttackDataForm : public BaseFormComponent {
 public:
     virtual ~BGSAttackDataForm() throw()
     {
-        BGSAttackDataMap* map = attackDataMap;
-        if (map && _InterlockedDecrement(&map->refCount) == 0)
+        BGSAttackDataMap* map = spAttackDataMap;
+        if (map && _InterlockedDecrement(&map->m_uiRefCount) == 0)
             map->DeleteThis();
     }
 
-    BGSAttackDataMap* attackDataMap;
+    BGSAttackDataMap* spAttackDataMap;
 };
 
 // Deleting destructor: drops the attack data map and frees the component when asked to.

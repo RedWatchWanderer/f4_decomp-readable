@@ -45,14 +45,14 @@ class hkbGenerator : public hkbNode
 public:
     hkbGenerator(hkbNodeType eType) : hkbNode(eType)
     {
-        m_pSomething78 = NULL;
+        m_syncInfo = NULL;
         m_uFlags |= 1;
     }
 
     virtual ~hkbGenerator() {}
 
-    hkbGeneratorPartitionInfo m_PartitionInfo;   // 0x50
-    hkbGeneratorSyncInfo* m_pSomething78;                        // 0x78
+    hkbGeneratorPartitionInfo m_partitionInfo;   // 0x50
+    hkbGeneratorSyncInfo* m_syncInfo;                        // 0x78
     char m_pad080[0x10];                         // 0x80
 };
 
@@ -136,15 +136,15 @@ class Allocator;
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
-struct HashTable {
+struct hkArray_hkbNodeChildInfo {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 struct ChildrenInfo {
-    HashTable* m_childInfos;
+    hkArray_hkbNodeChildInfo* m_childInfos;
 };
 
 struct BSRetargetBodyBlend {
@@ -182,14 +182,14 @@ struct BSRetargetBodyBlend {
     hkbGenerator* m_pTargetGenerator;
 };
 
-void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
+void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArray_hkbNodeChildInfo* table, int capacity, int mode);
 void* AddChildInfo(ChildrenInfo* container, void* value);
 
 void* BSRetargetBodyBlend_getChildren(BSRetargetBodyBlend* state, void* aFlags, ChildrenInfo* arChildrenInfo)
 {
     int capacity = state->getMaxNumChildren();
-    HashTable* table = arChildrenInfo->m_childInfos;
-    int count = table->count & 0x3FFFFFFF;
+    hkArray_hkbNodeChildInfo* table = arChildrenInfo->m_childInfos;
+    int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         int doubled = count * 2;
@@ -285,9 +285,9 @@ struct BSRetargetBodyBlend
 struct Arg1
 {
 	char pad00[0x90];
-	unsigned __int64 u90;
+	unsigned __int64 m_pDefaultGenerator;
 	char pad98[0x8];
-	unsigned __int64 ua0;
+	unsigned __int64 m_pTargetGenerator;
 };
 
 extern void* hkbGenerator_vftable[];
@@ -302,8 +302,8 @@ BSRetargetBodyBlend* BSRetargetBodyBlend_ctor(BSRetargetBodyBlend* apThis, Arg1*
 	hkbGeneratorPartitionInfo_ctor(&apThis->m_partitionInfo);
 	apThis->pVtable = BSRetargetBodyBlend_vftable;
 	apThis->m_syncInfo = 0;
-	apThis->m_pDefaultGenerator = arToCopy->u90;
-	unsigned __int64 ua02 = arToCopy->ua0;
+	apThis->m_pDefaultGenerator = arToCopy->m_pDefaultGenerator;
+	unsigned __int64 ua02 = arToCopy->m_pTargetGenerator;
 	apThis->m_userData = apThis->m_userData | 1;
 	apThis->m_pTargetGenerator = ua02;
 	return apThis;
@@ -441,8 +441,8 @@ void* DeleteBSRetargetBodyBlend(void* object, uint32_t flags) {
 namespace ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_reserve {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
-struct hkArray32 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_reserve(hkArray32* self, int32_t* res, int size) {
+struct hkArray_hkbNodeChildInfo { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
+int32_t* hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_reserve(hkArray_hkbNodeChildInfo* self, int32_t* res, int size) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
     if (cap < size) {
         int cap2 = cap + cap;

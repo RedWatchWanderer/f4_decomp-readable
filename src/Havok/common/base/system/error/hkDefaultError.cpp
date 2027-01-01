@@ -28,26 +28,26 @@ public:
     uint8_t pad0C[0x4];
 };
 
-struct Map
+struct hkPointerMap_int_int
 {
-    Map() : unk00(0), unk08(0), unk0C((uint32_t)0xffffffff)
+    hkPointerMap_int_int() : m_map_m_elem(0), m_map_m_numElems(0), m_map_m_hashMod((uint32_t)0xffffffff)
     // init
     {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_map_m_elem;   // 00
+    uint32_t m_map_m_numElems;   // 08
+    uint32_t m_map_m_hashMod;   // 0C
 };
 
-struct Arr
+struct hkArray_int
 {
-    Arr() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000)
+    hkArray_int() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000)
     // init
     {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
 struct Msg
@@ -71,8 +71,8 @@ public:
         m_minimumMessageLevel.unk00 = 0;
     }
 
-    Map m_disabledAssertIds;   // 10 hkPointerMap<int,int,hkContainerHeapAllocator>
-    Arr m_sectionIds;   // 20 hkArray<int,hkContainerHeapAllocator>
+    hkPointerMap_int_int m_disabledAssertIds;   // 10 hkPointerMap<int,int,hkContainerHeapAllocator>
+    hkArray_int m_sectionIds;   // 20 hkArray<int,hkContainerHeapAllocator>
     function* m_errorFunction;   // 30
     void* m_errorObject;   // 38
     Msg m_minimumMessageLevel;   // 40 hkError::Message
@@ -163,13 +163,13 @@ void hkDefaultError_enableAll(hkDefaultError* apArg1)
 struct hkDefaultError_setMinimumMessageLevel
 {
     uint8_t pad0[0x40];   // 0x00
-    int value;                // 0x40
+    int m_minimumMessageLevel;                // 0x40
     void set(int v);
 };
 
 void hkDefaultError_setMinimumMessageLevel::set(int v)
 {
-    value = v;
+    m_minimumMessageLevel = v;
 }
 
 // @f4 0x1419972e0  Havok/common/base/system/error/hkDefaultError.cpp:59
@@ -177,19 +177,19 @@ void hkDefaultError_setMinimumMessageLevel::set(int v)
 struct hkDefaultError_getMinimumMessageLevel
 {
     uint8_t pad0[0x40];   // 0x00
-    int value;                // 0x40
+    int m_minimumMessageLevel;                // 0x40
     int get() const;
 };
 
 int hkDefaultError_getMinimumMessageLevel::get() const
 {
-    return value;
+    return m_minimumMessageLevel;
 }
 
 // @f4 0x1419972f0  Havok/common/base/system/error/hkDefaultError.cpp:117
 namespace ns_hkDefaultError_message {
 
-struct hkArrayInt
+struct hkArray_int
 {
     int getSize() const { return m_size; }
     int& back() { return m_data[m_size - 1]; }
@@ -234,7 +234,7 @@ public:
     virtual void showMessage(const char* what, int id, const char* description, const char* file, int line, hkBool stackTrace);
 
     char m_disabledAssertIds[16];       // 0x10
-    hkArrayInt m_sectionIds;            // 0x20
+    hkArray_int m_sectionIds;            // 0x20
 };
 
 // src: PC_PDB_2019 0x1419972f0
@@ -272,10 +272,10 @@ int hkDefaultError::message(Message msg, int id, const char* description, const 
 
 // @f4 0x1419973e0  Havok/common/base/system/error/hkDefaultError.cpp:162
 namespace ns_hkDefaultError_sectionBegin {
-struct IntArray {
-    int32_t* data;
-    uint32_t unk08;
-    uint32_t unk0c;
+struct hkArray_int {
+    int32_t* m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 struct hkDefaultError {
@@ -287,22 +287,22 @@ struct hkDefaultError {
     uint32_t unk14;
     uint32_t m_disabledAssertIds_m_map_m_numElems;
     uint32_t m_disabledAssertIds_m_map_m_hashMod;
-    IntArray m_sectionIds;
+    hkArray_int m_sectionIds;
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
-void hkArrayUtil_reserveMore(void* lockBase, IntArray* array, uint32_t allocatorTag);
+void hkArrayUtil_reserveMore(void* lockBase, hkArray_int* array, uint32_t allocatorTag);
 
 void hkDefaultError_sectionBegin(hkDefaultError* owner, int32_t id)
 {
-    IntArray* array = &owner->m_sectionIds;
+    hkArray_int* array = &owner->m_sectionIds;
 
-    if (array->unk08 == (array->unk0c & 0x3fffffff))
+    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 4);
 
-    array->data[(int64_t)(int32_t)array->unk08] = id;
-    array->unk08++;
+    array->m_data[(int64_t)(int32_t)array->m_size] = id;
+    array->m_size++;
 }
 }   // namespace ns_hkDefaultError_sectionBegin
 
@@ -311,13 +311,13 @@ void hkDefaultError_sectionBegin(hkDefaultError* owner, int32_t id)
 struct hkDefaultError_sectionEnd
 {
     uint8_t pad0[0x28];   // 0x00
-    int value;                // 0x28
+    int m_sectionIds_m_size;                // 0x28
     void dec();
 };
 
 void hkDefaultError_sectionEnd::dec()
 {
-    --value;
+    --m_sectionIds_m_size;
 }
 
 // @f4 0x1419975a0

@@ -150,7 +150,7 @@ public:
     // src: reasoned name (the actor this controller fights for)
     CombatHandlePtrProxy<Actor> GetAttacker() const
     {
-        return CombatHandlePtr<Actor>(pAttacker, hAttacker);
+        return CombatHandlePtr<Actor>(spCachedAttacker, hAttacker);
     }
 
     uint64_t unk0;                      // 0
@@ -159,7 +159,7 @@ public:
     uint64_t Map_pTerminator;                     // 18
     uint64_t unk20;                     // 20
     uint64_t Map_pTable;                     // 28
-    uint64_t unk30;                     // 30
+    uint64_t Lock;                     // 30
     uint64_t unk38;                     // 38
     uint64_t pCombatGroup;                     // 40
     uint64_t pCombatState;                     // 48
@@ -171,7 +171,7 @@ public:
     uint64_t unk70;                     // 70
     uint64_t unk78;                     // 78
     uint64_t pCurrentCombatStyle;                     // 80
-    uint64_t unk88;                     // 88
+    uint64_t UpdateTimer;                     // 88
     uint64_t unk90;                     // 90
     uint64_t AimControllerArray_pBuffer;                     // 98
     uint64_t unka0;                     // a0
@@ -201,7 +201,7 @@ public:
     uint64_t unk160;                    // 160
     uint64_t BehaviorTreeMap_pTable;                    // 168
     uint64_t unk170;                    // 170
-    Actor* pAttacker;                   // 178
+    Actor* spCachedAttacker;                   // 178
 };
 
 class CombatPathingRequest;
@@ -256,7 +256,7 @@ public:
     uint64_t unk8;                      // 08
     CombatController* pCombatController;    // 10
     uint64_t pOwner;                     // 18
-    uint64_t unk20;                     // 20
+    uint64_t UpdateTimer;                     // 20
     uint64_t unk28;                     // 28
 };
 
@@ -306,7 +306,7 @@ public:
     TESFileContainer SourceFiles;               // +08
     unsigned int iFormFlags;          // +10
     unsigned int iFormID;             // +14
-    unsigned short usInGameFormFlags; // +18
+    unsigned short sInGameFormFlags; // +18
     unsigned char cFormType;          // +1A
 };
 
@@ -565,11 +565,11 @@ class CombatArea : public NiRefObject
 {
 public:
     CombatController* pCombatController;  // name inferred
-    TESForm* pForm;                       // name inferred
-    AITimer Timer;                        // name inferred
-    unsigned uiUnknown28;       // meaning unknown
-    unsigned char uiUnknown2C;  // meaning unknown
-    unsigned char uiUnknown2D;  // meaning unknown
+    TESForm* pOwner;                       // name inferred
+    AITimer UpdateTimer;                        // name inferred
+    unsigned ePriority;       // meaning unknown
+    unsigned char bEnabled;  // meaning unknown
+    unsigned char bActive;  // meaning unknown
 };
 
 namespace CombatMathUtilities
@@ -618,7 +618,7 @@ public:
     TESFileContainer SourceFiles;               // +08
     unsigned int iFormFlags;          // +10
     unsigned int iFormID;             // +14
-    unsigned short usInGameFormFlags; // +18
+    unsigned short sInGameFormFlags; // +18
     unsigned char cFormType;          // +1A
 };
 
@@ -878,11 +878,11 @@ class CombatArea : public NiRefObject
 {
 public:
     CombatController* pCombatController;  // name inferred
-    TESForm* pForm;                       // name inferred
-    AITimer Timer;                        // name inferred
-    unsigned uiUnknown28;       // meaning unknown
-    unsigned char uiUnknown2C;  // meaning unknown
-    unsigned char uiUnknown2D;  // meaning unknown
+    TESForm* pOwner;                       // name inferred
+    AITimer UpdateTimer;                        // name inferred
+    unsigned ePriority;       // meaning unknown
+    unsigned char bEnabled;  // meaning unknown
+    unsigned char bActive;  // meaning unknown
 };
 
 namespace CombatMathUtilities
@@ -1334,7 +1334,7 @@ public:
     // src: reasoned name (the actor this controller fights for)
     CombatHandlePtrProxy<Actor> GetAttacker() const
     {
-        return CombatHandlePtr<Actor>(pAttacker, hAttacker);
+        return CombatHandlePtr<Actor>(spCachedAttacker, hAttacker);
     }
 
     uint64_t unk0;                      // 0
@@ -1343,7 +1343,7 @@ public:
     uint64_t Map_pTerminator;                     // 18
     uint64_t unk20;                     // 20
     uint64_t Map_pTable;                     // 28
-    uint64_t unk30;                     // 30
+    uint64_t Lock;                     // 30
     uint64_t unk38;                     // 38
     uint64_t pCombatGroup;                     // 40
     uint64_t pCombatState;                     // 48
@@ -1355,7 +1355,7 @@ public:
     uint64_t unk70;                     // 70
     uint64_t unk78;                     // 78
     uint64_t pCurrentCombatStyle;                     // 80
-    uint64_t unk88;                     // 88
+    uint64_t UpdateTimer;                     // 88
     uint64_t unk90;                     // 90
     uint64_t AimControllerArray_pBuffer;                     // 98
     uint64_t unka0;                     // a0
@@ -1385,7 +1385,7 @@ public:
     uint64_t unk160;                    // 160
     uint64_t BehaviorTreeMap_pTable;                    // 168
     uint64_t unk170;                    // 170
-    Actor* pAttacker;                   // 178
+    Actor* spCachedAttacker;                   // 178
 };
 
 // src: reasoned name (the current time of the AI clock)
@@ -1399,12 +1399,12 @@ public:
     // src: reasoned name (starts the timer now for the given time)
     void Start(float afTime)
     {
-        fStart = AITimer_fTimer;
-        fTarget = afTime;
+        fStartTime = AITimer_fTimer;
+        fTargetTime = afTime;
     }
 
-    float fStart;                       // 00
-    float fTarget;                      // 04
+    float fStartTime;                       // 00
+    float fTargetTime;                      // 04
 };
 
 // src: PC_PDB_2019 (CombatArea)
@@ -1499,8 +1499,8 @@ class TESWorldSpace;
 class BGSWorldLocation
 {
 public:
-	NiPoint3 Location;          // 00
-	TESWorldSpace* pWorldSpace; // 10
+	NiPoint3 Point;          // 00
+	TESWorldSpace* pSpace; // 10
 };
 
 class TESObjectREFR : public TESForm
@@ -1618,9 +1618,9 @@ public:
 class AITimeStamp
 {
 public:
-	bool IsSet() const { return fTime > -FLT_MAX; }  // name guessed
+	bool IsSet() const { return fTimeStamp > -FLT_MAX; }  // name guessed
 
-	float fTime;  // 00
+	float fTimeStamp;  // 00
 };
 
 extern float AITimer_fTimer;  // the current AI time
@@ -1630,40 +1630,40 @@ class AITimer
 {
 public:
 	float GetElapsedTime() const { return AITimer_fTimer - fStartTime; }
-	bool IsStarted() const { return fDuration > -FLT_MAX; }
-	bool IsExpired() const { return GetElapsedTime() >= fDuration; }
+	bool IsStarted() const { return fTargetTime > -FLT_MAX; }
+	bool IsExpired() const { return GetElapsedTime() >= fTargetTime; }
 	void Start(float afDuration)
 	{
 		fStartTime = AITimer_fTimer;
-		fDuration = afDuration;
+		fTargetTime = afDuration;
 	}
 	void Reset()
 	{
 		fStartTime = -FLT_MAX;
-		fDuration = -FLT_MAX;
+		fTargetTime = -FLT_MAX;
 	}
 
 	float fStartTime;  // 00
-	float fDuration;   // 04
+	float fTargetTime;   // 04
 };
 
 class CombatState
 {
 public:
 	float GetUnreachableTargetDistance(Actor* apTarget) const;
-	AITimeStamp GetUnknownTimeStamp() const { return UnknownTimeStamp; }  // name guessed
+	AITimeStamp GetUnknownTimeStamp() const { return fLastAttackedTimeStamp; }  // name guessed
 
 	uint8_t pad00[0x27];
-	bool bUnknown27;               // 27 name guessed
+	bool bTarget360LOS;               // 27 name guessed
 	uint8_t pad28[0x5c - 0x28];
-	AITimeStamp UnknownTimeStamp;  // 5C name guessed
+	AITimeStamp fLastAttackedTimeStamp;  // 5C name guessed
 };
 
 class CombatInventory
 {
 public:
 	uint8_t pad00[0x1cc];
-	float fUnknown1CC;  // 1CC name guessed (a range)
+	float fMaximumOffensiveRange;  // 1CC name guessed (a range)
 };
 
 class CombatController
@@ -1671,12 +1671,12 @@ class CombatController
 public:
 	CombatHandlePtrProxy<Actor> GetAttacker() const
 	{
-		return CombatHandlePtrProxy<Actor>(pCachedAttacker, hAttacker);
+		return CombatHandlePtrProxy<Actor>(spCachedAttacker, hAttacker);
 	}
 
 	CombatHandlePtrProxy<Actor> GetTarget() const
 	{
-		return CombatHandlePtrProxy<Actor>(pCachedTarget, hTarget);
+		return CombatHandlePtrProxy<Actor>(spCachedTarget, hTarget);
 	}
 
 	CombatState* GetCombatState() const { return pCombatState; }
@@ -1688,8 +1688,8 @@ public:
 	BSPointerHandle<Actor> hAttacker;   // 68
 	BSPointerHandle<Actor> hTarget;     // 6C
 	uint8_t pad70[0x178 - 0x70];
-	Actor* pCachedAttacker;             // 178
-	Actor* pCachedTarget;               // 180
+	Actor* spCachedAttacker;             // 178
+	Actor* spCachedTarget;               // 180
 };
 
 // CombatUtilities::CalculateAttackRange (its decorated name is not in the symbol map)
@@ -1731,10 +1731,10 @@ public:
 	uint64_t uiUnknown08;
 	CombatController* pCombatController;  // 10
 	uint8_t pad18[0xe8 - 0x18];
-	Area* pAreas;                         // E8
+	Area* HoldAreaArray_pBuffer;                         // E8
 	uint8_t padF0[0x100 - 0xf0];
-	AITimer InvalidateTimer;              // 100 name guessed
-	uint32_t iActiveArea;                 // 108
+	AITimer InvalidateAreaTimer;              // 100 name guessed
+	uint32_t iActiveAreaIndex;                 // 108
 };
 
 // src: PC_PDB_2019 0x140ffd4e0
@@ -1743,42 +1743,42 @@ bool CombatAreaHoldPosition::CheckActiveAreaValid()
 	bool bValid = true;
 	CombatHandlePtr<Actor> spattacker(pCombatController->GetAttacker());
 	CombatHandlePtr<Actor> sptarget(pCombatController->GetTarget());
-	if (pAreas[iActiveArea].eArea != kHoldArea2 && pCombatController->pCombatInventory->fUnknown1CC < fCombatRangedDistance_uValue_str
+	if (HoldAreaArray_pBuffer[iActiveAreaIndex].eArea != kHoldArea2 && pCombatController->pCombatInventory->fMaximumOffensiveRange < fCombatRangedDistance_uValue_str
 		&& (!IsLocationInArea(sptarget.pObject->GetWorldLocation(), 0.0f)
 			|| pCombatController->GetCombatState()->GetUnreachableTargetDistance(0) > 0.0f)
-		&& CombatUtilities_CalculateAttackRange(sptarget.pObject, 0) > fCombatAreaHoldPositionAttackRangeBufferDistance_uValue_str + pCombatController->pCombatInventory->fUnknown1CC)
+		&& CombatUtilities_CalculateAttackRange(sptarget.pObject, 0) > fCombatAreaHoldPositionAttackRangeBufferDistance_uValue_str + pCombatController->pCombatInventory->fMaximumOffensiveRange)
 	{
 		bValid = false;
 	}
-	else if (pAreas[iActiveArea].eArea == kHoldArea2)
+	else if (HoldAreaArray_pBuffer[iActiveAreaIndex].eArea == kHoldArea2)
 	{
-		if (pCombatController->pCombatState->GetUnknownTimeStamp().IsSet() || pCombatController->pCombatState->bUnknown27)
+		if (pCombatController->pCombatState->GetUnknownTimeStamp().IsSet() || pCombatController->pCombatState->bTarget360LOS)
 			bValid = false;
 	}
-	else if (pAreas[iActiveArea].eArea == kHoldArea1)
+	else if (HoldAreaArray_pBuffer[iActiveAreaIndex].eArea == kHoldArea1)
 	{
 		float fTime = CalculateInvalidateAreaTime();
 		if (fTime >= 0.0f)
 		{
-			if (!InvalidateTimer.IsStarted())
+			if (!InvalidateAreaTimer.IsStarted())
 			{
-				InvalidateTimer.Start(fTime);
+				InvalidateAreaTimer.Start(fTime);
 			}
 			else
 			{
-				if (!(fTime >= InvalidateTimer.fDuration))
+				if (!(fTime >= InvalidateAreaTimer.fTargetTime))
 				{
-					float fMinimum = InvalidateTimer.GetElapsedTime() + fCombatAreaHoldPreferredPositionInvalidateBufferTime_uValue_str;
+					float fMinimum = InvalidateAreaTimer.GetElapsedTime() + fCombatAreaHoldPreferredPositionInvalidateBufferTime_uValue_str;
 					fTime = fTime > fMinimum ? fTime : fMinimum;
-					fTime = fTime >= InvalidateTimer.fDuration ? InvalidateTimer.fDuration : fTime;
+					fTime = fTime >= InvalidateAreaTimer.fTargetTime ? InvalidateAreaTimer.fTargetTime : fTime;
 				}
-				InvalidateTimer.fDuration = fTime;
-				bValid = !InvalidateTimer.IsExpired();
+				InvalidateAreaTimer.fTargetTime = fTime;
+				bValid = !InvalidateAreaTimer.IsExpired();
 			}
 		}
-		else if (!(-FLT_MAX >= InvalidateTimer.fDuration))
+		else if (!(-FLT_MAX >= InvalidateAreaTimer.fTargetTime))
 		{
-			InvalidateTimer.Reset();
+			InvalidateAreaTimer.Reset();
 		}
 	}
 	return bValid;
@@ -1788,7 +1788,7 @@ bool CombatAreaHoldPosition::CheckActiveAreaValid()
 // @f4 0x140ffd850  game/ai/combat/CombatArea.cpp:664
 namespace ns_CombatAreaHoldPosition_InvalidateActiveArea {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-struct ReferenceHandle {
+struct BSPointerHandle_TESObjectREFR {
   BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> handle;
 };
 template <class T> class NiPointer {
@@ -1848,15 +1848,15 @@ struct ActorSource {
     handle.iBits = (actor ? BSUntypedPointerHandle_21_5_hNull : ref).iBits;
   }
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.iBits) {
-      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, held);
-      actor = held;
+      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, spObject);
+      pObject = spObject;
     } else
-      actor = source.direct;
+      pObject = source.direct;
   }
 };
 extern void BSCRC32_GenerateCRC_2(unsigned &, unsigned, unsigned);
@@ -1866,31 +1866,31 @@ inline size_t Hash(const unsigned &key) {
   return hash;
 }
 struct HandleEntry {
-  ReferenceHandle key;
+  BSPointerHandle_TESObjectREFR key;
   HandleEntry *next;
 };
 struct HandleStorage {
   typedef HandleEntry Entry;
-  void Add(const ReferenceHandle &);
+  void Add(const BSPointerHandle_TESObjectREFR &);
   unsigned flags, capacity, freeCount, lastFree;
   Entry *sentinel;
   void *allocator;
   Entry *entries;
 };
 struct HandleSet : HandlePolicy, HandleStorage {
-  __forceinline void Insert(const ReferenceHandle &k) { Add(k); }
+  __forceinline void Insert(const BSPointerHandle_TESObjectREFR &k) { Add(k); }
 };
 // Rehash receives the storage base immediately after the policy.
 extern void BSTScatterTableBase_Rehash_PipboyMapData(HandleStorage *self);
 
 static __forceinline bool InsertHandle(HandleStorage &table, HandleEntry *cells, size_t hash,
-                                       const ReferenceHandle &key) {
+                                       const BSPointerHandle_TESObjectREFR &key) {
   if (!cells)
     return false;
   HandleEntry *home = cells + (hash & (table.capacity - 1));
   if (!home->next) {
     HandleEntry *next = table.sentinel;
-    new (&home->key) ReferenceHandle(key);
+    new (&home->key) BSPointerHandle_TESObjectREFR(key);
     home->next = next;
     --table.freeCount;
     return true;
@@ -1916,7 +1916,7 @@ static __forceinline bool InsertHandle(HandleStorage &table, HandleEntry *cells,
   HandleEntry *prev = cells + (Hash(home->key.handle.iBits) & (table.capacity - 1));
   if (home == prev) {
     HandleEntry *next = home->next;
-    new (&slot->key) ReferenceHandle(key);
+    new (&slot->key) BSPointerHandle_TESObjectREFR(key);
     slot->next = next;
     home->next = slot;
   } else {
@@ -1925,13 +1925,13 @@ static __forceinline bool InsertHandle(HandleStorage &table, HandleEntry *cells,
     memcpy_s(slot, sizeof(HandleEntry), home, sizeof(HandleEntry));
     prev->next = slot;
     HandleEntry *next = table.sentinel;
-    new (&home->key) ReferenceHandle(key);
+    new (&home->key) BSPointerHandle_TESObjectREFR(key);
     home->next = next;
   }
   return true;
 }
 
-__forceinline void HandleStorage::Add(const ReferenceHandle &key) {
+__forceinline void HandleStorage::Add(const BSPointerHandle_TESObjectREFR &key) {
   size_t hash = Hash(key.handle.iBits);
   while (!InsertHandle(*this, entries, hash, key))
     BSTScatterTableBase_Rehash_PipboyMapData(this);
@@ -1970,7 +1970,7 @@ class CombatHoldPositionAreaInvalidatedEvent;
 class CombatController {
 public:
   template <class Event> void NotifyGroupMembers(const Event &, Actor *);
-  char eventSource[48];
+  char Map[48];
   BSSpinLock Lock;
   char eventState[8];
   CombatGroup *pCombatGroup;
@@ -1981,10 +1981,10 @@ public:
 };
 class CombatHoldPositionAreaInvalidatedEvent {
 public:
-  CombatHoldPositionAreaInvalidatedEvent(Actor *actor, const ReferenceHandle &ref, unsigned area)
+  CombatHoldPositionAreaInvalidatedEvent(Actor *actor, const BSPointerHandle_TESObjectREFR &ref, unsigned area)
       : attacker(actor), hRef(ref), type(area) {}
   Actor *attacker;
-  ReferenceHandle hRef;
+  BSPointerHandle_TESObjectREFR hRef;
   unsigned type;
 };
 class CombatAreaHoldPosition {
@@ -1992,7 +1992,7 @@ public:
   struct Area {
     char Shape[160];
     void *pSpace;
-    ReferenceHandle hRef;
+    BSPointerHandle_TESObjectREFR hRef;
   };
   struct HoldArea {
     unsigned type;
@@ -2024,16 +2024,16 @@ inline void CombatController::NotifyGroupMembers(const Event &event, Actor *igno
 }
 // src: PC_PDB_2019 0x140ffd850
 void CombatAreaHoldPosition::InvalidateActiveArea() {
-  ReferenceHandle hinvalidateAreaRef(ActiveArea().area.hRef);
+  BSPointerHandle_TESObjectREFR hinvalidateAreaRef(ActiveArea().area.hRef);
   const unsigned type = ActiveArea().type;
   SetActiveArea(iActiveAreaIndex - 1);
   if (!type)
     return;
 
   ActorHandle hAttacker(pCombatController->hAttacker);
-  ActorRef spattacker(ActorSource(pCombatController->spCachedAttacker, hAttacker));
-  CombatHoldPositionAreaInvalidatedEvent event(spattacker.actor, hinvalidateAreaRef, type);
-  pCombatController->NotifyGroupMembers(event, spattacker.actor);
+  CombatHandlePtr_Actor spattacker(ActorSource(pCombatController->spCachedAttacker, hAttacker));
+  CombatHoldPositionAreaInvalidatedEvent event(spattacker.pObject, hinvalidateAreaRef, type);
+  pCombatController->NotifyGroupMembers(event, spattacker.pObject);
   if (type == 2) {
     CombatBlackboard *blackboard = pCombatController->pCombatGroup->pCombatBlackboard;
     ScopedWrite guard(blackboard->Lock);
@@ -2072,18 +2072,18 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -2116,12 +2116,12 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
@@ -2132,15 +2132,15 @@ struct ActorSource {
   ActorSource(Actor *ptr, const ActorHandle &h)
       : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.value) {
-      ActorManager::GetSmartPointer(source.handle, held);
-      actor = held.ptr;
+      ActorManager::GetSmartPointer(source.handle, spObject);
+      pObject = spObject.m_pObject;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -2182,7 +2182,7 @@ public:
   CombatState *pCombatState;
   CombatInventory *pCombatInventory;
   class CombatBlackboard *pCombatBlackboard;
-  CombatBehaviorController* behavior;
+  CombatBehaviorController* pBehaviorController;
   unsigned hAttacker, hTarget;
   char actorState[0x108];
   Actor *spCachedAttacker, *spCachedTarget;
@@ -2238,13 +2238,13 @@ protected:
 float CombatAreaHoldPosition::CalculateInvalidateAreaTime() {
   float result = -FLT_MAX;
   CombatController *controller = GetController();
-  ActorRef spattacker(ActorSource(controller->spCachedAttacker,
+  CombatHandlePtr_Actor spattacker(ActorSource(controller->spCachedAttacker,
                                   ActorHandle(controller->hAttacker)));
-  Actor *attacker = spattacker.actor;
+  Actor *attacker = spattacker.pObject;
   controller = GetController();
-  ActorRef sptarget(ActorSource(controller->spCachedTarget,
+  CombatHandlePtr_Actor sptarget(ActorSource(controller->spCachedTarget,
                                 ActorHandle(controller->hTarget)));
-  Actor *target = sptarget.actor;
+  Actor *target = sptarget.pObject;
   if (GetGroup()->GetTargetHostile(target)) {
     float distance = CalculateDistance(target->position);
     float range =
@@ -2733,35 +2733,35 @@ inline uint32_t HashKey(const uint32_t& key)
 
 class Value;
 
-class ScatterTable
+class BSTDefaultScatterTable
 {
 public:
     struct Entry
     {
-        uint32_t key;
+        uint32_t Key;
         uint8_t unknown004[4];
         Value* value;
-        Entry* next;
+        Entry* pNext;
     };
 
     bool GetAt(const uint32_t& key, Value*& value)
     {
         uint32_t hash = HashKey(key);
         Entry* found = 0;
-        if (entries)
+        if (pTable)
         {
-            Entry* entry = &entries[hash & (capacity - 1)];
-            if (entry && entry->next)
+            Entry* entry = &pTable[hash & (uiSize - 1)];
+            if (entry && entry->pNext)
             {
                 do
                 {
-                    if (entry->key == key)
+                    if (entry->Key == key)
                     {
                         found = entry;
                         break;
                     }
-                    entry = entry->next;
-                } while (entry && entry != sentinel);
+                    entry = entry->pNext;
+                } while (entry && entry != pTerminator);
             }
         }
         bool result = found != 0;
@@ -2771,11 +2771,11 @@ public:
     }
 
     uint8_t unknown000[4];
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t unknown008[8];
-    Entry* sentinel;
+    Entry* pTerminator;
     uint8_t unknown018[8];
-    Entry* entries;
+    Entry* pTable;
 };
 
 class Argument;
@@ -2789,13 +2789,13 @@ struct CombatEventSource
     bool CombatEventSource_IsRegistered_CombatHoldPositionAreaInvalidatedEvent(Argument* argument);
 
     uint8_t unknown000[8];
-    ScatterTable table;
-    BSSpinLock lock;
+    BSTDefaultScatterTable table;
+    BSSpinLock Lock;
 };
 
 bool CombatEventSource::CombatEventSource_IsRegistered_CombatHoldPositionAreaInvalidatedEvent(Argument* arDelegate)
 {
-    AutoLock guard(lock);
+    AutoLock guard(Lock);
     bool result = false;
     uint32_t key = CombatEventT_CombatHoldPositionAreaInvalidatedEvent_uiEventID;
     Value* value;

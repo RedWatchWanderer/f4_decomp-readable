@@ -125,10 +125,10 @@ extern "C" void* BSTArrayHeapAllocator_ctor(void* p);
 extern "C" void* BSTArrayBase_ctor(void* p);
 
 // A handle slot; starts out empty.  src: reasoned name
-struct HandleSlot
+struct BSPointerHandle_Actor
 {
-    uint32_t value;   // 0x00
-    HandleSlot() : value(0) {}
+    uint32_t iBits;   // 0x00
+    BSPointerHandle_Actor() : iBits(0) {}
 };
 
 // One array of the package: the allocator block followed by the element count.
@@ -152,9 +152,9 @@ struct PatrolActorPackageData
     void* vtable;        // 0x00
     uint32_t eState;    // 0x08
     uint32_t pad0c;      // 0x0c
-    HandleSlot handle;   // 0x10
+    BSPointerHandle_Actor hActor;   // 0x10
     uint32_t pad14;      // 0x14
-    PackageArray array;  // 0x18
+    PackageArray References;  // 0x18
 
     PatrolActorPackageData();
 };
@@ -164,7 +164,7 @@ PatrolActorPackageData::PatrolActorPackageData()
     : vtable(PatrolActorPackageData_vftable)
 {
     this->eState = ::PatrolActorPackageData::PATROL_STATE_INIT;
-    this->handle.value = BSUntypedPointerHandle_21_5_hNull;
+    this->hActor.iBits = BSUntypedPointerHandle_21_5_hNull;
 }
 }   // namespace ns_PatrolActorPackageData_ctor
 
@@ -229,9 +229,9 @@ struct Actor
     uint8_t unkd0;
 };
 
-struct Holder
+struct BSPointerHandle_TESObjectREFR
 {
-    uint32_t value;
+    uint32_t iBits;
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -242,7 +242,7 @@ uint8_t PatrolActorPackageData_SetCurrentReference(PatrolActorPackageData* state
 void PatrolActorPackageData_StartAtNearestPoint(PatrolActorPackageData* state, uint8_t* detail, uint8_t flag1, uint8_t flag3);
 
 uint8_t PatrolActorPackageData_Init(PatrolActorPackageData* state, Actor* apActor,
-                      Holder* ahInitialRef, bool abRepeatable, bool abStartAtNearestPoint, bool abWaitForOccupiedPoints)
+                      BSPointerHandle_TESObjectREFR* ahInitialRef, bool abRepeatable, bool abStartAtNearestPoint, bool abWaitForOccupiedPoints)
 {
     uint32_t local;
     uint32_t handle;
@@ -259,7 +259,7 @@ uint8_t PatrolActorPackageData_Init(PatrolActorPackageData* state, Actor* apActo
     state->iCurrentReference = 0;
     state->iLoopAroundIndex = 0;
 
-    local = ahInitialRef->value;
+    local = ahInitialRef->iBits;
     uint8_t bvalid = PatrolActorPackageData_BuildReferenceArray(state, &local, abRepeatable);
     PatrolActorPackageData_SetCurrentReference(state, 0, abWaitForOccupiedPoints);
     if (bvalid && abStartAtNearestPoint)
@@ -271,7 +271,7 @@ uint8_t PatrolActorPackageData_Init(PatrolActorPackageData* state, Actor* apActo
 // @f4 0x140f57860  game/ai/custompackages/PatrolPackage.cpp:183
 namespace ns_PatrolActorPackageData_QHasPatrolPoints {
 struct PatrolActorPackageData {
-    void* f00; void* f08; void* f10; void* f18; void* f20;
+    void* f00; void* f08; void* f10; void* References_pBuffer; void* f20;
     int References_iSize;
     bool QHasPatrolPoints();
 };
@@ -335,7 +335,7 @@ public:
 
 private:
     uint8_t pad00[0x18];
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* pReferences;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* References_pBuffer;
     uint8_t pad20[8];
     unsigned int iSize;
     uint8_t pad2c[4];
@@ -386,7 +386,7 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PatrolActorPackag
         }
     }
 
-    return index < iSize ? pReferences[index] : BSUntypedPointerHandle_21_5_hNull;
+    return index < iSize ? References_pBuffer[index] : BSUntypedPointerHandle_21_5_hNull;
 }
 }   // namespace ns_PatrolActorPackageData_GetFutureReference
 
@@ -583,7 +583,7 @@ struct PatrolActorPackageData {
     uint32_t eState;      // 0x08
     int32_t fCurrentTimeAtReference;       // 0x0c
     uint8_t pad10[8];      // 0x10
-    void* items;           // 0x18
+    void* References_pBuffer;           // 0x18
     uint8_t pad20[0x10];   // 0x20
     int32_t iLoopAroundIndex;       // 0x30
     uint8_t bCircularArray;       // 0x34
@@ -607,13 +607,13 @@ void PatrolActorPackageData_LoadGame(PatrolActorPackageData* self, ActorPackageL
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->iLoopAroundIndex, 4, 4);
 
     uint32_t count = (uint32_t)BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-    BSTArray_SetSize_BGSProcedureStayAway(&self->items, count);
+    BSTArray_SetSize_BGSProcedureStayAway(&self->References_pBuffer, count);
 
     if (count != 0) {
         uint64_t offset = 0;
         uint64_t remaining = count;
         do {
-            BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, (uint8_t*)self->items + offset);
+            BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, (uint8_t*)self->References_pBuffer + offset);
             offset += 4;
         } while (--remaining != 0);
     }
@@ -841,18 +841,18 @@ extern void TESObjectREFR_SetTargeted(TESObjectREFR *self, bool abVal) throw();
 
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() throw() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() throw() : m_pObject(0) {}
   ~NiPointer() throw() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) throw() {
-    if (ptr != value) {
-      T *old = ptr;
+    if (m_pObject != value) {
+      T *old = m_pObject;
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -878,13 +878,13 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         handle.value = 0;
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
@@ -946,20 +946,20 @@ bool PatrolActorPackageData::BuildReferenceArray(RefHandle ahCurrentReference,
                                                  bool abRepeatable) {
   NiPointer<TESObjectREFR> spcurrentReference;
   RefManager::GetSmartPointer(ahCurrentReference, spcurrentReference);
-  if (!spcurrentReference.ptr)
+  if (!spcurrentReference.m_pObject)
     return false;
   bCircularArray = false;
   References.Clear();
   for (;;) {
-    TESObjectREFR_SetTargeted(spcurrentReference.ptr, true);
-    References.Push(spcurrentReference.ptr->GetHandle());
-    spcurrentReference = spcurrentReference.ptr->GetLinkedRef(0);
-    if (!spcurrentReference.ptr)
+    TESObjectREFR_SetTargeted(spcurrentReference.m_pObject, true);
+    References.Push(spcurrentReference.m_pObject->GetHandle());
+    spcurrentReference = spcurrentReference.m_pObject->GetLinkedRef(0);
+    if (!spcurrentReference.m_pObject)
       break;
-    unsigned index = References.Find(spcurrentReference.ptr->GetHandle());
+    unsigned index = References.Find(spcurrentReference.m_pObject->GetHandle());
     if (index != ~0u) {
       if (!abRepeatable)
-        References.Add(spcurrentReference.ptr->GetHandle());
+        References.Add(spcurrentReference.m_pObject->GetHandle());
       else {
         bCircularArray = true;
         iLoopAroundIndex = index;
@@ -992,7 +992,7 @@ public:
   char objectData[0xa0];
   NiPoint3 position;
   char referenceData[0x24];
-  ExtraDataList *extra;
+  ExtraDataList *spExtraList;
 };
 struct ObjectPtr {
   TESObjectREFR *ptr;
@@ -1032,9 +1032,9 @@ struct PatrolActorPackageData {
   float fCurrentTimeAtReference;
   unsigned hActor;
   unsigned *References;  // BSTArray data
-  unsigned uiReferencesCapacity;
+  unsigned References_iAllocSize;
   unsigned uiReferencesPad;
-  unsigned uiReferencesSize;
+  unsigned References_iSize;
   unsigned uiReferencesPad2;
   unsigned iLoopAroundIndex;
   bool bCircularArray, bPatrolDirection;
@@ -1054,10 +1054,10 @@ void PatrolActorPackageData::StartAtNearestPoint(const NiPoint3 &aActorPos,
   BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(hActor, spactor);
   if (!spactor.ptr)
     return;
-  int iCount = uiReferencesSize;
+  int iCount = References_iSize;
   TESForm *pActorSpace = TESObjectREFR_GetSpace(spactor.ptr);
   unsigned hRef =
-      *(uiReferencesSize ? &References[iCurrentReference] : &BSUntypedPointerHandle_21_5_hNull);
+      *(References_iSize ? &References[iCurrentReference] : &BSUntypedPointerHandle_21_5_hNull);
   ObjectPtr spsegmentEndRef;
   BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(hRef, spsegmentEndRef);
   if (spsegmentEndRef.ptr) {
@@ -1072,12 +1072,12 @@ void PatrolActorPackageData::StartAtNearestPoint(const NiPoint3 &aActorPos,
       TESObjectREFR *previous = spsegmentEndRef.ptr;
       unsigned iNext = iCurrentReference;
       if (bPatrolDirection) {
-        if (++iNext == uiReferencesSize) {
+        if (++iNext == References_iSize) {
           if (abRepeatable) {
             if (bCircularArray)
               iNext = iLoopAroundIndex;
             else {
-              iNext = uiReferencesSize == 1 ? 0 : iNext - 2;
+              iNext = References_iSize == 1 ? 0 : iNext - 2;
               bPatrolDirection = false;
             }
           } else
@@ -1086,7 +1086,7 @@ void PatrolActorPackageData::StartAtNearestPoint(const NiPoint3 &aActorPos,
       } else if (--iNext == ~0u) {
         if (abRepeatable) {
           if (!bCircularArray) {
-            iNext = uiReferencesSize == 1 ? 0 : 1;
+            iNext = References_iSize == 1 ? 0 : 1;
             bPatrolDirection = true;
           }
         } else
@@ -1094,14 +1094,14 @@ void PatrolActorPackageData::StartAtNearestPoint(const NiPoint3 &aActorPos,
       }
       iCurrentReference = iNext;
       unsigned nextHandle =
-          *(uiReferencesSize ? &References[iCurrentReference] : &BSUntypedPointerHandle_21_5_hNull);
+          *(References_iSize ? &References[iCurrentReference] : &BSUntypedPointerHandle_21_5_hNull);
       ObjectPtr spnewRef;
       BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(nextHandle, spnewRef);
-      ExtraDataList *extra = spnewRef.ptr ? spnewRef.ptr->extra : 0;
+      ExtraDataList *extra = spnewRef.ptr ? spnewRef.ptr->spExtraList : 0;
       if (!spnewRef.ptr || ExtraDataList_GetPatrolRefCanBeUsedBy(extra, spactor.ptr)) {
         {
           unsigned selected =
-              *(uiReferencesSize ? &References[iCurrentReference] : &BSUntypedPointerHandle_21_5_hNull);
+              *(References_iSize ? &References[iCurrentReference] : &BSUntypedPointerHandle_21_5_hNull);
           ObjectPtr replacement;
           BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(selected, replacement);
           spsegmentEndRef = replacement;
@@ -1190,7 +1190,7 @@ namespace ns_PatrolPackage_lambda_11577cf9_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1202,11 +1202,11 @@ bool PatrolPackage_lambda_11577cf9_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

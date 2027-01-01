@@ -9,8 +9,8 @@
 // @f4 0x141bc4ce0  gamebryo/corelibs/nimain/NiCullingProcess.cpp:159
 namespace ns_NiCullingProcess_DoCulling {
 struct NiPlane {
-    NiPoint3 normal;
-    float constant;
+    NiPoint3 m_kNormal;
+    float m_fConstant;
 };
 
 struct NiBound {
@@ -24,14 +24,14 @@ struct NiBound {
 class NiCullingProcess;
 
 struct NiFrustumPlanes {
-    const NiPlane& GetPlane(uint32_t index) const { return planes[index]; }
-    uint32_t GetActivePlanes() const { return activePlanes; }
-    void SetActivePlanes(uint32_t planesMask) { activePlanes = planesMask; }
-    bool IsPlaneActive(uint32_t index) const { return (activePlanes & (1 << index)) != 0; }
-    void DisablePlane(uint32_t index) { activePlanes &= ~(1 << index); }
+    const NiPlane& GetPlane(uint32_t index) const { return m_akCullingPlanes[index]; }
+    uint32_t GetActivePlanes() const { return m_uiActivePlanes; }
+    void SetActivePlanes(uint32_t planesMask) { m_uiActivePlanes = planesMask; }
+    bool IsPlaneActive(uint32_t index) const { return (m_uiActivePlanes & (1 << index)) != 0; }
+    void DisablePlane(uint32_t index) { m_uiActivePlanes &= ~(1 << index); }
 
-    NiPlane planes[6];
-    uint32_t activePlanes;
+    NiPlane m_akCullingPlanes[6];
+    uint32_t m_uiActivePlanes;
 };
 
 class NiAVObject {
@@ -127,7 +127,7 @@ void NiCullingProcess::DoCulling(NiAVObject* apObject) {
     for (i = 0; i < 6; ++i) {
         if (frustumPlanes.IsPlaneActive(i)) {
             const NiPlane& plane = frustumPlanes.GetPlane(i);
-            float distance = plane.normal.x * bound.center.x + plane.normal.y * bound.center.y + plane.normal.z * bound.center.z - plane.constant;
+            float distance = plane.m_kNormal.x * bound.center.x + plane.m_kNormal.y * bound.center.y + plane.m_kNormal.z * bound.center.z - plane.m_fConstant;
             if (distance <= -bound.radius)
                 break;
             if (distance >= bound.radius)

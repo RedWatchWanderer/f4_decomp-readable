@@ -903,13 +903,13 @@ public:
 class hknpBSWorld : public hknpWorld {
 public:
     // src: reasoned name (0x141d6d8d0 where not inlined)
-    void MarkForRead() { worldLock.LockForRead(); }
+    void MarkForRead() { WorldLock.LockForRead(); }
     // src: reasoned name (0x141d6d890 where not inlined)
-    void MarkForWrite() { worldLock.LockForWrite(); }
+    void MarkForWrite() { WorldLock.LockForWrite(); }
     // src: reasoned name (0x141d6d8f0 where not inlined)
-    void UnmarkForRead() { worldLock.UnlockRead(); }
+    void UnmarkForRead() { WorldLock.UnlockRead(); }
     // src: reasoned name (0x141d6d8b0 where not inlined)
-    void UnmarkForWrite() { worldLock.UnlockWrite(); }
+    void UnmarkForWrite() { WorldLock.UnlockWrite(); }
 
     uint64_t unk6A0;
     uint64_t m_threadSafetyCheck_m_criticalSection_m_section_OwningThread;
@@ -918,7 +918,7 @@ public:
     uint64_t unk6C0;
     uint64_t unk6C8;
     uint64_t m_userData;
-    BSReadWriteLock worldLock;  // src: reasoned name
+    BSReadWriteLock WorldLock;  // src: reasoned name
 };
 
 // Set while the current thread must not take world marks.
@@ -1026,24 +1026,24 @@ public:
     Slot* subscribe(TListener* apListener, TFunc aFunc, const char* apName);
 
 private:
-    void* m_data;
+    void* m_slots;
 };
 
 class hknpWorld
 {
 public:
     uint8_t unk_000[0x4d8];
-    hkSignal2<hknpWorld*, hknpBodyId> bodyAddedSignal;
-    hkSignal2<hknpWorld*, hknpBodyId> bodyRemovedSignal;
+    hkSignal2<hknpWorld*, hknpBodyId> m_signals_m_bodyAdded;
+    hkSignal2<hknpWorld*, hknpBodyId> m_signals_m_bodyRemoved;
     uint8_t unk_4e8[0x1f0];
-    BSReadWriteLock lock;
+    BSReadWriteLock WorldLock;
 };
 
 class bhkTrapListener
 {
 public:
     uint8_t unk_00[8];
-    bhkWorld* world;
+    bhkWorld* pWorld;
 
     void onBodyAddedSignal(hknpWorld* apWorld, hknpBodyId aBodyId);
     void onBodyRemovedSignal(hknpWorld* apWorld, hknpBodyId aBodyId);
@@ -1053,9 +1053,9 @@ class bhkWorld
 {
 public:
     uint8_t unk_000[0x60];
-    hknpWorld* world;
+    hknpWorld* spWorldNP;
     uint8_t unk_068[0xf8];
-    bhkTrapListener* trapListener;
+    bhkTrapListener* pTrapListener;
 
     void AddTrapListener(bhkTrapListener* apListener);
 };
@@ -1069,7 +1069,7 @@ struct ScopedWorldWriteLock
     {
         if (!bhkAutoWorldMark_UseEmptyMarks)
         {
-            target->lock.LockForWrite();
+            target->WorldLock.LockForWrite();
         }
         else
         {
@@ -1083,9 +1083,9 @@ struct ScopedWorldWriteLock
         if (target)
         {
             if (mode == 0)
-                target->lock.UnlockRead();
+                target->WorldLock.UnlockRead();
             else
-                target->lock.UnlockWrite();
+                target->WorldLock.UnlockWrite();
         }
     }
 };
@@ -1093,16 +1093,16 @@ struct ScopedWorldWriteLock
 // src: PC_PDB_2019 0x141d6e910
 void bhkWorld::AddTrapListener(bhkTrapListener* apListener)
 {
-    if (this->world)
+    if (this->spWorldNP)
     {
-        ScopedWorldWriteLock lock(this->world);
-        this->world->bodyAddedSignal.subscribe(apListener, &bhkTrapListener::onBodyAddedSignal, "bhkTrapListener");
-        this->world->bodyRemovedSignal.subscribe(apListener, &bhkTrapListener::onBodyRemovedSignal, "bhkTrapListener");
+        ScopedWorldWriteLock lock(this->spWorldNP);
+        this->spWorldNP->m_signals_m_bodyAdded.subscribe(apListener, &bhkTrapListener::onBodyAddedSignal, "bhkTrapListener");
+        this->spWorldNP->m_signals_m_bodyRemoved.subscribe(apListener, &bhkTrapListener::onBodyRemovedSignal, "bhkTrapListener");
     }
 
-    this->trapListener = apListener;
+    this->pTrapListener = apListener;
     if (apListener)
-        apListener->world = this;
+        apListener->pWorld = this;
 }
 }   // namespace ns_bhkWorld_AddTrapListener
 
@@ -1162,7 +1162,7 @@ class hclClothInstance : public hkReferencedObject {
 public:
     char instanceState[0x30];
     hkArray<BSClothUtils::BSTransformSet *> m_transformSets;
-    char actions[16];
+    char m_actions[16];
 };
 class hclConstraintStiffnessModelUtil {
 public:
@@ -1473,8 +1473,8 @@ namespace ns_bhkWorld_PickObject {
 
 class hknpBodyId {
 public:
-  unsigned m_serialAndIndex;
-  hknpBodyId() : m_serialAndIndex(0x7fffffffu) {}
+  unsigned m_value;
+  hknpBodyId() : m_value(0x7fffffffu) {}
 };
 typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdDiscriminant>
     hknpMaterialId;
@@ -1743,7 +1743,7 @@ public:
     static BSXFlags* Find(NiObjectNET* apObject);
 
     char pad[0x18];
-    int iFlags;
+    int m_iValue;
 };
 
 
@@ -1864,12 +1864,12 @@ public:
         Page* pPage;
     };
 
-    BSTObjectArena() : pHead(0), ppTail(&pHead), pTail(0), pFree(0), pEnd(0), pBegin(0), uiSize(0) {}
+    BSTObjectArena() : pHead(0), ppTail(&pHead), pTail(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
     ~BSTObjectArena();
 
     __forceinline iterator end() const
     {
-        T* p = pEnd;
+        T* p = pCurrAddPos;
         if (pTail && p >= pTail->aItems + N && pTail->pNext)
             p = pTail->pNext->aItems;
         return iterator(p, 0);
@@ -1877,17 +1877,17 @@ public:
 
     __forceinline iterator begin() const
     {
-        return pBegin == pEnd ? end() : iterator(pHead ? pBegin : 0, pHead);
+        return pCurrHeadPos == pCurrAddPos ? end() : iterator(pHead ? pCurrHeadPos : 0, pHead);
     }
 
 private:
     Page* pHead;
     Page** ppTail;
     Page* pTail;
-    Page* pFree;
-    T* pEnd;
-    T* pBegin;
-    unsigned int uiSize;
+    Page* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    unsigned int Size;
 };
 
 typedef BSTObjectArena<bhkNPCollisionObject*, BSTObjectArenaScrapAlloc, 32> CollisionObjectArena;
@@ -1895,10 +1895,10 @@ typedef BSTObjectArena<bhkNPCollisionObject*, BSTObjectArenaScrapAlloc, 32> Coll
 struct MoveControllerVisitor
 {
     CollisionObjectArena& colObjA;
-    bhkWorld* pWorld;
+    bhkWorld* __this;
     unsigned int& objectGroup;
     bool& firstColObject;
-    NiAVObject*& pRoot;
+    NiAVObject*& apRoot;
 };
 
 extern "C" int BSVisit_TraverseScenegraphNPCollision_lambda_298d2b16(NiAVObject* apRoot, const MoveControllerVisitor& arVisitor);
@@ -1910,7 +1910,7 @@ bool bhkWorld::AddObjectsAndMoveController(NiAVObject* apObject, NiAVObject* apR
     if (apObject && apRoot)
     {
         BSXFlags* pFlags = BSXFlags::Find(apRoot);
-        const int iAdd = pFlags ? pFlags->iFlags & 2 : 0;
+        const int iAdd = pFlags ? pFlags->m_iValue & 2 : 0;
         if (iAdd)
         {
             bhkWorldWriteLocker worldLock(spWorldNP);
@@ -1937,10 +1937,10 @@ extern bool bhkWorld_bInitGroupDuringAdd;
 class CFilter {
 public:
   ~CFilter() {}
-  unsigned int GetSystemGroup() const { return filter >> 16; }
-  unsigned int GetLayer() const { return filter & 0x7f; }
-  void SetSystemGroup(unsigned int auiGroup) { filter = (auiGroup << 16) | (filter & 0xffff); }
-  unsigned int filter;
+  unsigned int GetSystemGroup() const { return uiFilter >> 16; }
+  unsigned int GetLayer() const { return uiFilter & 0x7f; }
+  void SetSystemGroup(unsigned int auiGroup) { uiFilter = (auiGroup << 16) | (uiFilter & 0xffff); }
+  unsigned int uiFilter;
 };
 
 class bhkCollisionFilter {
@@ -2083,13 +2083,13 @@ public:
   virtual void RemoveFromWorld();
   virtual bool SetCollisionFilterInfo(CFilter aFilterInfo);
   CFilter GetCollisionFilterInfo() const;
-  unsigned int uiRefCount;
+  unsigned int m_uiRefCount;
   char pad0c[0x18 - 0x0c];
-  NiTFlags<unsigned short, bhkNPCollisionObject> flags;
+  NiTFlags<unsigned short, bhkNPCollisionObject> m_uFlags;
   void SetKeyframed(bool abKeyframed) {
-    flags.SetBit(4, abKeyframed);
+    m_uFlags.SetBit(4, abKeyframed);
     if (abKeyframed)
-      flags.SetBit(8, true);
+      m_uFlags.SetBit(8, true);
   }
 };
 
@@ -2305,7 +2305,7 @@ class hknpBSWorld : public hknpWorld
 {
 public:
     char unk00[0x6d8];
-    BSReadWriteLock worldLock;   // 6d8
+    BSReadWriteLock WorldLock;   // 6d8
 };
 
 // Scoped lock on a Havok world; does nothing while the thread is inside the world's step.
@@ -2320,9 +2320,9 @@ struct hknpBSWorldLock
             if (world)
             {
                 if (mode == kRead)
-                    world->worldLock.LockForRead();
+                    world->WorldLock.LockForRead();
                 else
-                    world->worldLock.LockForWrite();
+                    world->WorldLock.LockForWrite();
             }
         }
         else
@@ -2336,9 +2336,9 @@ struct hknpBSWorldLock
         if (world)
         {
             if (mode == kRead)
-                world->worldLock.UnlockRead();
+                world->WorldLock.UnlockRead();
             else
-                world->worldLock.UnlockWrite();
+                world->WorldLock.UnlockWrite();
         }
     }
 
@@ -2352,19 +2352,19 @@ public:
     void AddPhysicsSystem(hknpPhysicsSystem& system, bool activate);
 
     char unk00[0x60];
-    hknpBSWorld* pWorld;   // 60
+    hknpBSWorld* spWorldNP;   // 60
     char unk68[0x15c - 0x68];
-    hknpWorld::AdditionMode additionMode;   // 15c
+    hknpWorld::AdditionMode eAdditionMode;   // 15c
 };
 
 // src: symbol map (?AddPhysicsSystem@bhkWorld@@QEAAXAEAVhknpPhysicsSystem@@_N@Z)
 void bhkWorld::AddPhysicsSystem(hknpPhysicsSystem& arPhysicsSystem, bool aStartActive)
 {
-    hknpBSWorldLock lock(pWorld, hknpBSWorldLock::kWrite);
+    hknpBSWorldLock lock(spWorldNP, hknpBSWorldLock::kWrite);
     if (!aStartActive)
-        arPhysicsSystem.addToWorld(additionMode, hknpWorld::ADD_AS_ACTIVE, hknpActivationMode::KEEP_DEACTIVATED);
+        arPhysicsSystem.addToWorld(eAdditionMode, hknpWorld::ADD_AS_ACTIVE, hknpActivationMode::KEEP_DEACTIVATED);
     else
-        arPhysicsSystem.addToWorld(additionMode, 0, hknpActivationMode::ACTIVATE);
+        arPhysicsSystem.addToWorld(eAdditionMode, 0, hknpActivationMode::ACTIVATE);
 }
 }   // namespace ns_bhkWorld_AddPhysicsSystem
 
@@ -2544,9 +2544,9 @@ public:
   const hclSimClothData::OverridableSimulationInfo &getSimulationInfo() const;
   const hclSimClothData *m_simClothData;
   hkArray<hkVector4f> m_particlePositions;
-  hkArray<hkVector4f> m_previousPositions;
+  hkArray<hkVector4f> m_particlePositionsPrevious;
   char simulationState[0x120 - 0x38];
-  hkTransformf m_worldFromModel;
+  hkTransformf m_previousTransferWorldFromModel;
 };
 class hclClothState {
 public:
@@ -2573,7 +2573,7 @@ public:
   const hclClothData *m_clothData;
   int m_currentState;
   hkArray<hclSimClothInstance *> m_simClothInstances;
-  hkArray<void *> m_bufferSets;
+  hkArray<void *> m_buffers;
   hkArray<hclTransformSet *> m_transformSets;
 };
 class hclOperatorExecutionData {
@@ -2581,7 +2581,7 @@ public:
   void *m_userData;
   hclWorld *m_world;
   hclClothInstance *m_clothInstance;
-  void *m_buffer;
+  void *m_runtimeBuffer;
 };
 class hclOperatorDispatcher {
 public:
@@ -2682,7 +2682,7 @@ void SolveClothJob(void *apData) {
                                      **itEnd = clothInstance->m_simClothInstances.end();
                  it != itEnd; ++it) {
               hclSimClothInstance *simCloth = *it;
-              simCloth->m_previousPositions = simCloth->m_particlePositions;
+              simCloth->m_particlePositionsPrevious = simCloth->m_particlePositions;
               hclCharacterUtils::resetPreviousTransferMotionTransform(
                   clothInstance, simCloth);
             }
@@ -2704,7 +2704,7 @@ void SolveClothJob(void *apData) {
                                            .m_transformIndex](0, 0));
                 hkQsTransformf previousWorldFromModel;
                 hkQsTransformf_setFromTransform_hkTransformf(&previousWorldFromModel,
-                              simCloth->m_worldFromModel);
+                              simCloth->m_previousTransferWorldFromModel);
                 hclCharacterUtils::transferMotionPrevBufferOnly(
                     simCloth, previousWorldFromModel, currentWorldFromModel,
                     1.0f, 1.0f);
@@ -2719,9 +2719,9 @@ void SolveClothJob(void *apData) {
       }
     }
     if (data.executionData.m_world->_reusingBuffers()) {
-      data.executionData.m_buffer =
+      data.executionData.m_runtimeBuffer =
           data.executionData.m_world->_getNextAvailableBuffer();
-      if (!data.executionData.m_buffer)
+      if (!data.executionData.m_runtimeBuffer)
         continue;
     }
     hkUint64 startTicks = hkStopwatch_getTickCounter();

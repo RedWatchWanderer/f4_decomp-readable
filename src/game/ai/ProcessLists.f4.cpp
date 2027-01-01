@@ -335,9 +335,9 @@ public:
     uint64_t waterSetUnk90;                                                                  // 0x90
     uint64_t waterSetUnk98;                                                                  // 0x98
     uint64_t waterSetUnkA0;                                                                  // 0xa0
-    uint64_t waterSetUnkA8;                                                                  // 0xa8
+    uint64_t WaterSet_pTerminator;                                                                  // 0xa8
     uint64_t waterSetUnkB0;                                                                  // 0xb0
-    uint64_t waterSetUnkB8;                                                                  // 0xb8
+    uint64_t WaterSet_pTable;                                                                  // 0xb8
     BSSpinLock kSpinLock;                                                                    // 0xc0
     TESWorldSpace* pWorldSpace;                                                              // 0xc8
     LOADED_CELL_DATA* pLoadedData;                                                           // 0xd0
@@ -385,7 +385,7 @@ public:
     template <class Func>
     BSContainer::ForEachResult ForEachReference(const Func& func)
     {
-        BSAutoLock<BSSpinLock> guard(spinLock);
+        BSAutoLock<BSSpinLock> guard(kSpinLock);
         BSContainer::ForEachResult result = BSContainer::kContinue;
         for (int32_t i = static_cast<int32_t>(referenceCount.size) - 1; i >= 0 && result == BSContainer::kContinue; --i) {
             NiPointer<TESObjectREFR>* refs = static_cast<NiPointer<TESObjectREFR>*>(references.data);
@@ -400,8 +400,8 @@ public:
     uint64_t unk18;
     uint64_t unk20;
     uint64_t strFullName_StringData_pData;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t GrassCreateLock;
+    uint64_t GrassTaskLock;
     uint64_t unk40;
     uint64_t spExtraList_pPtr;
     uint64_t pCellDataInterior;
@@ -418,7 +418,7 @@ public:
     uint64_t WaterSet_pTerminator;
     uint64_t unkB0;
     uint64_t WaterSet_pTable;
-    BSSpinLock spinLock;                  // src: reasoned name
+    BSSpinLock kSpinLock;                  // src: reasoned name
 };
 
 // Resets the animation pose of each actor of a cell.  src: reasoned name
@@ -464,15 +464,15 @@ public:
     uint64_t GlobalTempEffectA_pBuffer;
     uint64_t unk100;
     uint64_t unk108;
-    uint64_t unk110;
+    uint64_t GlobalEffectsLock;
     uint64_t MagicEffectA_pBuffer;
     uint64_t unk120;
     uint64_t unk128;
-    uint64_t unk130;
+    uint64_t MagicEffectsLock;
     uint64_t InterfaceEffectA_pBuffer;
     uint64_t unk140;
     uint64_t unk148;
-    uint64_t unk150;
+    uint64_t InterfaceEffectsLock;
     uint64_t ReferenceMuzzleFlashList_m_item;
     uint64_t ReferenceMuzzleFlashList_m_pkNext;
     uint64_t TempShouldMoveArray_pBuffer;
@@ -487,7 +487,7 @@ public:
     uint64_t InitPackageLocationsQueue_pBuffer;
     uint64_t unk1B8;
     uint64_t unk1C0;
-    uint64_t unk1C8;
+    uint64_t PackageLocationsQueueLock;
     uint64_t InitAnimPositionQueue_pBuffer;
     uint64_t unk1D8;
     uint64_t unk1E0;
@@ -499,7 +499,7 @@ public:
     uint32_t iCurrentMiddleLowActor;
     uint16_t unk214;
     uint8_t bRunAnimations;
-    bool processingAnimationPose;         // src: reasoned name
+    bool bUpdateActorsInPlayerCell;         // src: reasoned name
 };
 
 // src: PC_PDB_2019 0x140f03ba0
@@ -507,7 +507,7 @@ void ProcessLists::ProcessActorsAnimationPose(TESObjectCELL* apCell)
 {
     ActorAnimationPose_ProcessActorsAnimationPoseFunctor_operator_call procActorAnimPoseFunct;
     apCell->ForEachReference(procActorAnimPoseFunct);
-    processingAnimationPose = false;
+    bUpdateActorsInPlayerCell = false;
 }
 }   // namespace ns_ProcessLists_ProcessActorsAnimationPose
 
@@ -703,7 +703,7 @@ public:
         Page* pPage;
     };
 
-    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pAddPos(0), pHeadPos(0), uiSize(0) {}
+    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pAddPos(0), pCurrHeadPos(0), Size(0) {}
     ~BSTObjectArena();
 
     iterator end()
@@ -715,7 +715,7 @@ public:
     }
     iterator begin()
     {
-        return pHeadPos == pAddPos ? end() : iterator(pHead ? pHeadPos : 0, pHead);
+        return pCurrHeadPos == pAddPos ? end() : iterator(pHead ? pCurrHeadPos : 0, pHead);
     }
 
     Page* pHead;
@@ -723,8 +723,8 @@ public:
     Page* pCurr;
     Page* pAvail;
     T* pAddPos;
-    T* pHeadPos;
-    unsigned int uiSize;
+    T* pCurrHeadPos;
+    unsigned int Size;
 };
 
 // The thread's memory context.
@@ -762,7 +762,7 @@ BSContainer::ForEachResult ProcessLists_lambda_af77669a_operator_call(const lamb
 // The test run on each queued reference.  src: PC_PDB_2019 (lambda in ChangeProcessLevelTempList)
 struct lambda_af77669a1150b59012f88097e8934466
 {
-    ProcessLists* pThis;
+    ProcessLists* __this;
     RefHandleArena* pRefsToDeferDeleteA;
 
     BSContainer::ForEachResult operator()(BSPointerHandle<TESObjectREFR>& ahItem, bool& abShouldDelete) const
@@ -876,18 +876,18 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -914,13 +914,13 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         handle.value = 0;
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
   static bool
   GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> const &handle,
@@ -931,12 +931,12 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefManager;
@@ -955,15 +955,15 @@ template <class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
 class TESPackage {
 public:
     char packageData[0x24];
-    unsigned char packType;
+    unsigned char PackData_cPackType;
 };
 
 class Actor : public TESObjectREFR {
 public:
     char referenceData[0x2d0 - 0x30];
-    unsigned actorFlags;
+    unsigned m_uFlags;
     char actorData[0x300 - 0x2d4];
-    AIProcess *currentProcess;
+    AIProcess *pCurrentProcess;
     RefHandle GetCurrentPackageTarget();
 };
 inline Actor *TESObjectREFR::AsActor() {
@@ -993,21 +993,21 @@ void ProcessLists::UpdateFollowerTempList() {
     for (RefHandle hactor : TempShouldMoveArray) {
         NiPointer<TESObjectREFR> spactor;
         RefManager::GetSmartPointer(hactor, spactor);
-        if (!spactor.ptr)
+        if (!spactor.m_pObject)
             continue;
-        Actor *actor = spactor.ptr->AsActor();
-        if (!actor || IsBitSet(actor->actorFlags, 9) || IsBitSet(actor->flags, 21) ||
-            !IsBitSet(actor->actorFlags, 1) || !actor->currentProcess ||
-            !AIProcess_GetPackageThatIsRunning_2(actor->currentProcess))
+        Actor *actor = spactor.m_pObject->AsActor();
+        if (!actor || IsBitSet(actor->m_uFlags, 9) || IsBitSet(actor->flags, 21) ||
+            !IsBitSet(actor->m_uFlags, 1) || !actor->pCurrentProcess ||
+            !AIProcess_GetPackageThatIsRunning_2(actor->pCurrentProcess))
             continue;
         ResolvedRef sptarget(actor->GetCurrentPackageTarget());
-        TESPackage *ppack = AIProcess_GetPackageThatIsRunning_2(actor->currentProcess);
-        if (sptarget.ptr && ppack) {
-            if (ppack->packType == 2) {
-                if (sptarget.ptr->AsActor())
-                    AIProcess_CreateFollowforEscort(actor->currentProcess, actor, ppack);
-            } else if (sptarget.ptr != pPlayer_2) {
-                if (Actor *follower = sptarget.ptr->AsActor())
+        TESPackage *ppack = AIProcess_GetPackageThatIsRunning_2(actor->pCurrentProcess);
+        if (sptarget.m_pObject && ppack) {
+            if (ppack->PackData_cPackType == 2) {
+                if (sptarget.m_pObject->AsActor())
+                    AIProcess_CreateFollowforEscort(actor->pCurrentProcess, actor, ppack);
+            } else if (sptarget.m_pObject != pPlayer_2) {
+                if (Actor *follower = sptarget.m_pObject->AsActor())
                     Actor_AddFollower(actor, follower, TESPackage_GetPackageRadiusActorToRefTarget(ppack, follower, false));
             }
         }
@@ -1120,7 +1120,7 @@ public:
 class Actor : public TESObjectREFR {
 public:
     char actorData[0x300 - 0x108];
-    AIProcess *currentProcess;
+    AIProcess *pCurrentProcess;
 };
 class PlayerCharacter : public Actor {
 public:
@@ -1240,8 +1240,8 @@ void ProcessLists::UpdateProcessLists() {
                     if (info.hActor.value == hPlayer_2) continue;
                     NiPointer<Actor> sptarget;
                     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(info.hActor, sptarget);
-                    if (sptarget.ptr && sptarget.ptr->currentProcess && Actor_GetCurrentProcessType(sptarget.ptr) != PROCESS_TYPE_HIGH) {
-                        AIProcess *process = sptarget.ptr->currentProcess;
+                    if (sptarget.ptr && sptarget.ptr->pCurrentProcess && Actor_GetCurrentProcessType(sptarget.ptr) != PROCESS_TYPE_HIGH) {
+                        AIProcess *process = sptarget.ptr->pCurrentProcess;
                         AIProcess_SetLastTimeProcessed(process, Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar) - 1.0f, true);
                     }
                 }
@@ -1940,13 +1940,13 @@ struct ProcessLists {
     void ProcessLists_ProcessInitAnimPositionQueue();
 
     uint8_t unk00[0x1c8];
-    BSSpinLock lock;
+    BSSpinLock PackageLocationsQueueLock;
     PendingQueue queue;
 };
 
 // Clears the pending queue under the lock.
 void ProcessLists::ProcessLists_ProcessInitAnimPositionQueue() {
-    LockGuard guard(&lock);
+    LockGuard guard(&PackageLocationsQueueLock);
     void* item;
     queue.BSTArray_ConditionalRemove_lambda_2cd66446(&item, true);
 }
@@ -2130,18 +2130,18 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -2174,13 +2174,13 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         handle.value = 0;
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> RefManager;
@@ -2238,7 +2238,7 @@ void ProcessLists::CalculateAliveActorList() {
     for (ActorHandle hactor : HighActorHandleArray) {
         NiPointer<Actor> spactor;
         RefManager::GetSmartPointer(hactor, spactor);
-        Actor* actor = spactor.ptr;
+        Actor* actor = spactor.m_pObject;
         if (actor && !actor->IsDead(false) && hactor.value) {
             ActorHandle item = hactor;
             if (AliveActorList.m_item.value) {
@@ -2492,11 +2492,11 @@ public:
 
     static TESForm* GetFormByNumericID(uint32_t auiFormID);
 
-    TESFileArray* pSourceFiles;        // 08
-    uint32_t uiFormFlags;      // 10
+    TESFileArray* SourceFiles;        // 08
+    uint32_t iFormFlags;      // 10
     uint32_t uiFormID;         // 14
-    uint16_t usInGameFlags;    // 18
-    uint8_t ucFormType;        // 1A
+    uint16_t sInGameFormFlags;    // 18
+    uint8_t cFormType;        // 1A
     uint8_t pad1B[5];
 };
 
@@ -2575,14 +2575,14 @@ public:
     void GetActorTargetinganObject(uint32_t aId, TESObjectREFR* apTarget, BSScrapArray<BSPointerHandle<Actor> >& arOutArray);
 
     char pad00[0xA0];
-    ActorHandleArray* allProcesses[4];  // A0
+    ActorHandleArray* AllProcessArrays[4];  // A0
 };
 
 // src: PC_PDB_2019 0x140f069f0
 void ProcessLists::GetActorTargetinganObject(uint32_t aId, TESObjectREFR* apTarget, BSScrapArray<BSPointerHandle<Actor> >& arOutArray)
 {
     TESObjectREFR* pref = static_cast<TESObjectREFR*>(TESForm::GetFormByNumericID(aId));
-    for (ActorHandleArray* pList : allProcesses) {
+    for (ActorHandleArray* pList : AllProcessArrays) {
         if (pList) {
             for (BSPointerHandle<Actor> hactor : *pList) {
                 NiPointer<Actor> spactor;
@@ -2883,7 +2883,7 @@ public:
     bool CheckforNewPackage(Actor* apActor, bool abFlag);
 
     char data00[0x20];
-    TESPackage* pCurrentPackage;
+    TESPackage* CurrentPackage_pPackage;
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -2927,7 +2927,7 @@ void ProcessLists::NullOutActorsPackage(TESPackage* apPackage)
                     AIProcess* pProcess = spactor->pCurrentProcess;
                     if (pProcess) {
                         TESPackage* pRunning = AIProcess_GetPackageThatIsRunning_2(pProcess);
-                        TESPackage* pCurrent = pProcess->pCurrentPackage;
+                        TESPackage* pCurrent = pProcess->CurrentPackage_pPackage;
                         if (pRunning != pCurrent) {
                             int iLevel = Actor_GetProcessLevel(spactor);
                             if ((iLevel == 0 || iLevel == 1) && pRunning == apPackage)
@@ -3035,7 +3035,7 @@ public:
 	virtual ~MobIterOperator();
 	virtual void Operate(Actor* apActor);
 
-	int iProcessLevel;
+	int eType;
 };
 
 class ProcessLists {
@@ -3047,11 +3047,11 @@ public:
 };
 
 static_assert(offsetof(ProcessLists, AllProcessArrays) == 0xa0, "AllProcessArrays");
-static_assert(offsetof(MobIterOperator, iProcessLevel) == 0x8, "iProcessLevel");
+static_assert(offsetof(MobIterOperator, eType) == 0x8, "iProcessLevel");
 
 void ProcessLists::IterateMobs(MobIterOperator& arIterOp)
 {
-	BSTArray<unsigned int>& arr = *AllProcessArrays[arIterOp.iProcessLevel];
+	BSTArray<unsigned int>& arr = *AllProcessArrays[arIterOp.eType];
 	for (unsigned int& bits : arr) {
 		BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hactor;
 		hactor.m_bits = bits;
@@ -3213,7 +3213,7 @@ public:
     void RemoveActorKnowList(BSPointerHandle<Actor> ahActor) throw();
 
     uint64_t unk00;
-    BSPointerHandle<Actor> hVictim;   // +0x08
+    BSPointerHandle<Actor> hCrimetarget;   // +0x08
     BSPointerHandle<Actor> hCriminal; // +0x0c
 };
 
@@ -3292,7 +3292,7 @@ void ProcessLists::NullOutActorInCrimeList(TESObjectREFR* apRef)
                 NiPointer<Actor> spcriminal;
                 BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(pcrime->hCriminal, spcriminal);
                 NiPointer<Actor> spvictim;
-                BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(pcrime->hVictim, spvictim);
+                BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(pcrime->hCrimetarget, spvictim);
                 if (spcriminal == apRef || spvictim == apRef) {
                     if (pprev) {
                         Remove(pprev, pcrime);
@@ -4354,7 +4354,7 @@ public:
     virtual ~TESForm();
     unsigned char unknown008[8];
     unsigned int iFormFlags;
-    unsigned int unknown014[1];
+    unsigned int iFormID[1];
     unsigned short sInGameFormFlags;
     unsigned char cFormType;
     unsigned char unknown01b[5];
@@ -4473,12 +4473,12 @@ public:
     // the extra data of one type, looked up under the list's read lock
     BSExtraData* GetByType(unsigned char type)
     {
-        BSAutoReadLock locker(readWriteLock);
-        return extraDataList.GetExtraData(type);
+        BSAutoReadLock locker(ExtraRWLock);
+        return ExtraData.GetExtraData(type);
     }
     unsigned char unknown000[8];
-    BaseExtraList extraDataList;
-    BSReadWriteLock readWriteLock;
+    BaseExtraList ExtraData;
+    BSReadWriteLock ExtraRWLock;
 };
 
 class CombatController
@@ -4518,8 +4518,8 @@ public:
     void SetPackageLocation(const PackageLocation* location);
     unsigned char unknown000[0x40];
     // Q14: Inline accessor returning pTarget; preserves the live-range pressure of the caller.
-    PackageTarget* GetPackageTarget() const { return pTarget; }
-    PackageTarget* pTarget;
+    PackageTarget* GetPackageTarget() const { return pPackTarg; }
+    PackageTarget* pPackTarg;
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -6807,8 +6807,8 @@ public:
 class Crime {
 public:
     uint8_t crimeState[8];
-    BSPointerHandle<TESObjectREFR> item;
-    BSPointerHandle<Actor> criminal;
+    BSPointerHandle<TESObjectREFR> hCrimetarget;
+    BSPointerHandle<Actor> hCriminal;
 };
 
 namespace PackageNS {
@@ -6833,10 +6833,10 @@ Crime* ProcessLists::GetCrimeinGlobalCrimeList(Actor* apCriminal, TESObjectREFR*
             Crime* crime = node->m_item;
             node = node->m_pkNext;
             if (crime) {
-                const BSPointerHandle<Actor> criminalHandle = crime->criminal;
+                const BSPointerHandle<Actor> criminalHandle = crime->hCriminal;
                 NiPointer<Actor> spcriminal;
                 BSPointerHandleManagerInterface<Actor>::GetSmartPointer(criminalHandle, spcriminal);
-                const BSPointerHandle<TESObjectREFR> itemHandle = crime->item;
+                const BSPointerHandle<TESObjectREFR> itemHandle = crime->hCrimetarget;
                 NiPointer<TESObjectREFR> spcrimeRef;
                 BSPointerHandleManagerInterface<TESObjectREFR>::GetSmartPointer(itemHandle, spcrimeRef);
                 if (spcriminal.get() == apCriminal && spcrimeRef.get() == apVictim)
@@ -7819,18 +7819,18 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -7857,13 +7857,13 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         handle.value = 0;
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> RefManager;
@@ -7930,8 +7930,8 @@ void ProcessLists::RunActorUpdates(float afTimeDelta, bool abOnlyPackages) {
       for (auto hactor : HighActorHandleArray) {
         NiPointer<Actor> spactor;
         RefManager::GetSmartPointer(hactor, spactor);
-        if (spactor.ptr)
-          ProcessLists_RunActorUpdate(this, spactor.ptr, abOnlyPackages, afTimeDelta);
+        if (spactor.m_pObject)
+          ProcessLists_RunActorUpdate(this, spactor.m_pObject, abOnlyPackages, afTimeDelta);
       }
     }
     AIProcessUtils_ClearWanderStarted();
@@ -8003,33 +8003,33 @@ public:
     };
 
     BSTObjectArena()
-        : pHead(0), ppTail(&pHead), pTail(0), pFree(0), pEnd(0), pBegin(0), uiSize(0)
+        : pHead(0), ppTail(&pHead), pTail(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0)
     {}
     ~BSTObjectArena();
 
     __forceinline iterator begin() const
     {
-        return pBegin == pEnd ? end() : iterator(pHead ? pBegin : 0, pHead);
+        return pCurrHeadPos == pCurrAddPos ? end() : iterator(pHead ? pCurrHeadPos : 0, pHead);
     }
 
     __forceinline iterator end() const
     {
-        T* p = pEnd;
+        T* p = pCurrAddPos;
         if (pTail && p >= pTail->items + N && pTail->pNext)
             p = pTail->pNext->items;
         return iterator(p, 0);
     }
 
-    bool empty() const { return uiSize == 0; }
+    bool empty() const { return Size == 0; }
 
 private:
     Page* pHead;
     Page** ppTail;
     Page* pTail;
-    Page* pFree;
-    T* pEnd;
-    T* pBegin;
-    unsigned int uiSize;
+    Page* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    unsigned int Size;
 };
 
 namespace BSJobs
@@ -8084,9 +8084,9 @@ typedef BSTObjectArena<BSPointerHandle<Actor>, BSTObjectArenaScrapAlloc, 32> Act
 
 struct ActorJobAdder
 {
-    ProcessLists* pLists;
-    BSJobs::JobList& rProcessJobs;
-    BSJobs::JobList& rSGUpdateJobs;
+    ProcessLists* __this;
+    BSJobs::JobList& arProcessJobList;
+    BSJobs::JobList& arSGUpdateJobList;
 };
 
 struct GatherDependentActors
@@ -8284,16 +8284,16 @@ public:
 
 template <class T> class BSTSmartPointer {
 public:
-  BSTSmartPointer() : pPointer(0) {}
+  BSTSmartPointer() : pPtr(0) {}
   ~BSTSmartPointer() {
-    T *pObject = pPointer;
+    T *pObject = pPtr;
     if (pObject) {
       if (_InterlockedDecrement(&pObject->uiRefCount) == 0)
         delete pObject;
     }
   }
-  T *operator->() const { return pPointer; }
-  T *pPointer;
+  T *operator->() const { return pPtr; }
+  T *pPtr;
 };
 
 class Actor;
@@ -8329,7 +8329,7 @@ public:
 class bhkWorld {
 public:
   char worldData[0x148];
-  hclBSWorld *pClothWorld;
+  hclBSWorld *spClothWorld;
 };
 
 
@@ -8357,7 +8357,7 @@ public:
 class TESForm {
 public:
   ActorVirtuals *pVirtuals;
-  char formData[8];
+  char SourceFiles[8];
   unsigned iFormFlags;
   char formData2[0xc];
 };
@@ -8365,7 +8365,7 @@ class Actor : public TESForm, public BSHandleRefObject {
 public:
   char refData[0xb8 - 0x30];
   TESObjectCELL *pParentCell;
-  char angle[0x10];
+  char data_Angle[0x10];
   NiPoint3 location;
   char refData2[0x10a - 0xdc];
   unsigned char eModelState;
@@ -8462,7 +8462,7 @@ struct ClothRefVisitor {
   BSScrapArray<BSTTuple<Actor *, float> > *pActorAndDistSqrA;
 };
 struct ClothRefVisitorCall {
-  const ClothRefVisitor *pFunctor;
+  const ClothRefVisitor *arFunctor;
 };
 extern void BSTScatterTableBase_ForEachImpl_lambda_d8eb4181(const RefHandleTable *self, const ClothRefVisitorCall &arFunctor);
 struct RefHandleTable {
@@ -8525,7 +8525,7 @@ void ProcessLists::RunActorPrePhysicsUpdates(BSJobs::JobList &arJobList) {
         if (spragdollPenUtil->bNeedsInit)
         {
           int igroup = spactor->GetCollisionFilter().GetSystemGroup();
-          bhkRagdollPenetrationUtil *putil = spragdollPenUtil.pPointer;
+          bhkRagdollPenetrationUtil *putil = spragdollPenUtil.pPtr;
           putil->Initialize(spactor->Get3D(), igroup);
         }
 
@@ -8568,7 +8568,7 @@ void ProcessLists::RunActorPrePhysicsUpdates(BSJobs::JobList &arJobList) {
     if (pcell) {
       bhkWorld *pphysicsWorld = TESObjectCELL_GetbhkWorld(pcell);
       if (pphysicsWorld)
-        pclothWorld = pphysicsWorld->pClothWorld;
+        pclothWorld = pphysicsWorld->spClothWorld;
     }
     const BSTArray<BSClothExtraData *> *pclothCache = pplayerProcess->GetClothExtraDataCache(*pPlayer_2);
     if (pclothCache) {
@@ -8721,7 +8721,7 @@ public:
     void* keywordFormBase;                  // 50  IKeywordFormBase
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
+    uint64_t mLock;                         // 60
     uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
@@ -8733,7 +8733,7 @@ public:
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
     // src: modding-community layout (the parent cell, then a 16-byte rotation and a 16-byte position)
-    TESObjectCELL* parentCell;                       // b8
+    TESObjectCELL* pParentCell;                       // b8
     uint64_t unkc0;                         // c0
     uint64_t unkc8;                         // c8
     uint64_t unkd0;                         // d0
@@ -9182,7 +9182,7 @@ public:
     void* keywordFormBase;                  // 50  IKeywordFormBase
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
+    uint64_t mLock;                         // 60
     uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
@@ -9195,8 +9195,8 @@ public:
     uint64_t unkb0;                         // b0
     // src: PC_PDB_2019 (pParentCell at b8, then the OBJ_REFR data: rotation at c0, position at d0, base object at e0)
     TESObjectCELL* pParentCell;                      // b8
-    float fRotationX, fRotationY, fRotationZ, fRotationW;   // c0
-    float fPositionX, fPositionY, fPositionZ, fPositionW;   // d0
+    float data_Angle_x, data_Angle_y, data_Angle_z, fRotationW;   // c0
+    float data_Location_x, data_Location_y, data_Location_z, fPositionW;   // d0
     TESBoundObject* pObjectReference;       // e0
 };
 
@@ -9370,10 +9370,10 @@ public:
 
 private:
     unsigned char actorLists[0xf8];
-    TempEffectArray tempEffects;
-    BSSpinLock tempEffectsLock;
-    TempEffectArray secondaryTempEffects;
-    BSSpinLock secondaryTempEffectsLock;
+    TempEffectArray GlobalTempEffectA;
+    BSSpinLock GlobalEffectsLock;
+    TempEffectArray MagicEffectA;
+    BSSpinLock MagicEffectsLock;
 };
 
 inline void ShrinkTempEffects(TempEffectArray& effects)
@@ -9395,14 +9395,14 @@ void ProcessLists::RemoveTempEffectsForCell(const TESObjectCELL* apCell)
 {
     BSTSingletonSDMBase_pinstanceS_BGSDecalManager->RemoveAllDecalsFromCell(apCell);
     const TESObjectCELL* const removeTest = apCell;
-    BSAutoLock<BSSpinLock> lock(tempEffectsLock);
-    BSTArray_ConditionalRemove_lambda_d8d3e44b(&tempEffects, CellEffectPredicate(removeTest), true);
-    ShrinkTempEffects(tempEffects);
+    BSAutoLock<BSSpinLock> lock(GlobalEffectsLock);
+    BSTArray_ConditionalRemove_lambda_d8d3e44b(&GlobalTempEffectA, CellEffectPredicate(removeTest), true);
+    ShrinkTempEffects(GlobalTempEffectA);
 
-    TransferTempEffectsLock(lock, BSAutoLock<BSSpinLock>(secondaryTempEffectsLock));
+    TransferTempEffectsLock(lock, BSAutoLock<BSSpinLock>(MagicEffectsLock));
 
-    BSTArray_ConditionalRemove_lambda_d8d3e44b(&secondaryTempEffects, CellEffectPredicate(removeTest), true);
-    ShrinkTempEffects(secondaryTempEffects);
+    BSTArray_ConditionalRemove_lambda_d8d3e44b(&MagicEffectA, CellEffectPredicate(removeTest), true);
+    ShrinkTempEffects(MagicEffectA);
 }
 }   // namespace ns_ProcessLists_RemoveTempEffectsForCell
 
@@ -9459,16 +9459,16 @@ public:
 
 
     uint8_t unk000[0x138];
-    PointerArray interfaceTempEffects;   // +0x138
-    BSSpinLock tempEffectsLock;        // +0x150
+    PointerArray InterfaceEffectA;   // +0x138
+    BSSpinLock InterfaceEffectsLock;        // +0x150
 };
 
 // src: PC_PDB_2019 0x140f0dfa0
 // Releases every interface temporary effect and frees the list, under its lock.
 void ProcessLists::KillInterfaceTempEffects()
 {
-    BSAutoLock<BSSpinLock> guard(tempEffectsLock);
-    interfaceTempEffects.Free();
+    BSAutoLock<BSSpinLock> guard(InterfaceEffectsLock);
+    InterfaceEffectA.Free();
 }
 }   // namespace ns_ProcessLists_KillInterfaceTempEffects
 
@@ -9544,15 +9544,15 @@ public:
 
 private:
     uint8_t processLists[0x118];
-    BSTArray<NiPointer<BSTempEffect> > tempEffects;
-    BSSpinLock tempEffectsLock;
+    BSTArray<NiPointer<BSTempEffect> > MagicEffectA;
+    BSSpinLock MagicEffectsLock;
 };
 
 // src: PC_PDB_2019 0x140f0e060
 void ProcessLists::FinishShaderEffect(TESObjectREFR* apEffectTarget, TESEffectShader* apShader) {
-    BSAutoLock<BSSpinLock> lock(tempEffectsLock);
-    auto&& entry = tempEffects.begin();
-    const auto end = tempEffects.end();
+    BSAutoLock<BSSpinLock> lock(MagicEffectsLock);
+    auto&& entry = MagicEffectA.begin();
+    const auto end = MagicEffectA.end();
     for (; entry != end; ++entry) {
         if ((*entry).get() && (*entry).get()->GetRTTI() == &ShaderReferenceEffect_ms_RTTI) {
             ShaderReferenceEffect* effect = static_cast<ShaderReferenceEffect*>((*entry).get());
@@ -9976,7 +9976,7 @@ public:
     void* keywordFormBase;                  // 50  IKeywordFormBase
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
+    uint64_t mLock;                         // 60
     uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
@@ -9988,7 +9988,7 @@ public:
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
     // src: modding-community layout (the parent cell, then a 16-byte rotation and a 16-byte position)
-    TESObjectCELL* parentCell;              // b8
+    TESObjectCELL* pParentCell;              // b8
     uint64_t unkc0;                         // c0
     uint64_t unkc8;                         // c8
     uint64_t unkd0;                         // d0
@@ -10634,18 +10634,18 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -10671,7 +10671,7 @@ typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 class AIProcess {
 public:
   char processData[0x48];
-  float fLastUpdateHour;
+  float fHourLastProcessed;
 };
 struct ActorMethods {
   void *before[254];
@@ -10685,7 +10685,7 @@ public:
 class Actor : public TESObjectREFR {
 public:
   char actorData[0x300 - 0xc0];
-  AIProcess *currentProcess;
+  AIProcess *pCurrentProcess;
 };
 inline bool IsBitSet(unsigned flags, unsigned bit) {
   return ((flags >> bit) & 1) != 0;
@@ -10716,13 +10716,13 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         handle.value = 0;
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
@@ -10740,14 +10740,14 @@ void ProcessLists::ProcessHighActorsForFastTravel() {
     if (hactor.value != hPlayer_2) {
       NiPointer<Actor> spactor;
       ActorManager::GetSmartPointer(hactor, spactor);
-      Actor *actor = spactor.ptr;
+      Actor *actor = spactor.m_pObject;
       if (actor) {
         if (!IsBitSet(actor->flags, 21) &&
             (actor->parentCell || TESObjectREFR_GetWorldSpace(actor)) &&
-            actor->currentProcess && !IsBitSet(actor->flags, 5) &&
+            actor->pCurrentProcess && !IsBitSet(actor->flags, 5) &&
             !IsBitSet(actor->flags, 11) &&
             !(*reinterpret_cast<ActorMethods **>(actor))->slot254(actor)) {
-          float fLast = actor->currentProcess->fLastUpdateHour;
+          float fLast = actor->pCurrentProcess->fHourLastProcessed;
           float fHour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
           float fDelta = fHour - fLast;
           if (!(fHour >= fLast))
@@ -11210,7 +11210,7 @@ public:
     virtual void UnknownVirtual5F0();
     virtual void UnknownVirtual5F8();
 
-    TESFileArray* pSourceFiles;      // +0x08 TESFileContainer
+    TESFileArray* SourceFiles;      // +0x08 TESFileContainer
     unsigned int iFormFlags; // +0x10
     unsigned int iFormID;    // +0x14
     uint16_t sInGameFormFlags;  // +0x18
@@ -11242,9 +11242,9 @@ public:
     uint64_t uiUnknown30;   // meaning unknown
     uint64_t uiUnknown38;   // meaning unknown
     uint64_t uiUnknown40;   // meaning unknown
-    uint32_t uiUnknown48;   // meaning unknown
-    short sDetectionLevel;     // +0x4c, name is a guess
-    short sAltDetectionLevel;  // +0x4e, name is a guess
+    uint32_t fDetectionRunTimeStamp;   // meaning unknown
+    short DetectionLevel_sVisualLevel;     // +0x4c, name is a guess
+    short DetectionLevel_sSoundLevel;  // +0x4e, name is a guess
     unsigned int uiFlags;      // +0x50, name is a guess
 };
 
@@ -11350,7 +11350,7 @@ int ProcessLists::RequestHighestDetectionLevelAgainstActor(Actor* apActor, unsig
                 DetectionState* pState = pActor->RequestDetectionState(apActor, kDetectionPriorityHighest);
                 if (pState)
                 {
-                    iLevel = pState->sDetectionLevel > pState->sAltDetectionLevel ? pState->sDetectionLevel : pState->sAltDetectionLevel;
+                    iLevel = pState->DetectionLevel_sVisualLevel > pState->DetectionLevel_sSoundLevel ? pState->DetectionLevel_sVisualLevel : pState->DetectionLevel_sSoundLevel;
                     const bool bLOS = (pState->uiFlags >> 3) & 1;
                     if (bLOS)
                         ++aruiLOSCount;
@@ -11367,8 +11367,8 @@ int ProcessLists::RequestHighestDetectionLevelAgainstActor(Actor* apActor, unsig
     if (iLevel < 0 && sphighactor.m_pObject)
     {
         DetectionState* pState = sphighactor.m_pObject->RequestDetectionState(apActor, kDetectionPriorityHighest);
-        int iDetection = pState->sDetectionLevel;
-        int iAltDetection = pState->sAltDetectionLevel;
+        int iDetection = pState->DetectionLevel_sVisualLevel;
+        int iAltDetection = pState->DetectionLevel_sSoundLevel;
         if (iAltDetection > iDetection && fSneakSoundBaseValue.uValue.f >= static_cast<float>(iAltDetection))
             iHighestLevel = iDetection;
     }
@@ -12034,7 +12034,7 @@ struct OBJ_REFR
 {
     NiPoint3A Angle;                    // +0x00 guess
     NiPoint3A Location;                 // +0x10 guess
-    TESBoundObject* pBaseObject;        // +0x20 guess
+    TESBoundObject* pObjectReference;        // +0x20 guess
 };
 
 class TESObjectREFR : public TESForm,
@@ -12300,17 +12300,17 @@ public:
     void AddActorToInitAnimPositionQueue(BSPointerHandle<Actor> actor);
 private:
     char beforeQueue[0x1c8];
-    BSSpinLock initAnimPositionLock;
-    BSTArray<BSPointerHandle<Actor> > initAnimPositionQueue;
+    BSSpinLock PackageLocationsQueueLock;
+    BSTArray<BSPointerHandle<Actor> > InitAnimPositionQueue;
 };
 
 // src: PC_PDB_2019 0x140f10ef0
 void ProcessLists::AddActorToInitAnimPositionQueue(BSPointerHandle<Actor> ahActor)
 {
-    BSAutoLock<BSSpinLock> lock(initAnimPositionLock);
-    if (initAnimPositionQueue.Find(ahActor) == UINT32_MAX) {
+    BSAutoLock<BSSpinLock> lock(PackageLocationsQueueLock);
+    if (InitAnimPositionQueue.Find(ahActor) == UINT32_MAX) {
         MemoryContextScope context(kAnimationQueueMemory);
-        initAnimPositionQueue.PushBack(ahActor);
+        InitAnimPositionQueue.PushBack(ahActor);
     }
 }
 }   // namespace ns_ProcessLists_AddActorToInitAnimPositionQueue
@@ -12345,7 +12345,7 @@ struct ReferenceArray
 struct ProcessLists
 {
     uint8_t unk00[0x1c8];
-    BSSpinLock lock;
+    BSSpinLock PackageLocationsQueueLock;
     uint8_t unk1d0[0x18];
     ReferenceArray SyncPositionQueue;
     void AddToSyncQueue(const ReferenceHandle& handle);
@@ -12370,7 +12370,7 @@ void BSTArray_Add_SyncQueueObj(ReferenceArray* array, const ReferenceHandle& han
 
 void ProcessLists::AddToSyncQueue(const ReferenceHandle& arspQueueObj)
 {
-    BSAutoLock<BSSpinLock> guard(lock);
+    BSAutoLock<BSSpinLock> guard(PackageLocationsQueueLock);
 
     AllocationContext scope;
     scope.Enter(0x70);
@@ -12408,16 +12408,16 @@ enum EffectVisitResult { kStop, kContinue };
 struct FindBipedAnimHitEffectFunctor {
     void SetTarget(ObjectRefHandle target, BGSArtObject* artObject)
     {
-        effectType = kUnspecifiedEffect;
-        subject = target;
-        art = artObject;
-        effect = 0;
+        uiEffectID = kUnspecifiedEffect;
+        hActor = target;
+        pArtObj = artObject;
+        pResult = 0;
     }
 
-    TEMP_EFFECT_TYPE effectType;
-    ObjectRefHandle subject;
-    BGSArtObject* art;
-    BSTempEffect* effect;
+    TEMP_EFFECT_TYPE uiEffectID;
+    ObjectRefHandle hActor;
+    BGSArtObject* pArtObj;
+    BSTempEffect* pResult;
 };
 
 EffectVisitResult BSTArray_ForEach_NiPointer_BSTempEffect_FindTempEffectFunctor_ProcessLists_2(BSTArray<NiPointer<BSTempEffect> >& effects, FindBipedAnimHitEffectFunctor& finder);
@@ -12442,7 +12442,7 @@ BSTempEffect* ProcessLists::FindBipedAnimHitEffect(ObjectRefHandle ahActor, BGSA
         BSAutoLock<BSSpinLock> visitGuard(MagicEffectsLock);
         BSTArray_ForEach_NiPointer_BSTempEffect_FindTempEffectFunctor_ProcessLists_2(MagicEffectA, functor);
     }
-    return functor.effect;
+    return functor.pResult;
 }
 }   // namespace ns_ProcessLists_FindBipedAnimHitEffect
 
@@ -12918,8 +12918,8 @@ public:
     Perks* pPerks;
     BSTSmartPointer<BipedAnim> spBiped;
     unsigned int AddingToOrRemovingFromScene;
-    unsigned int uiPerkArrayLockWriter;
-    unsigned int uiPerkArrayLockCount;
+    unsigned int PerkArrayLock_uiWriterThread;
+    unsigned int PerkArrayLock_uiLock;
     unsigned int uiFlags;
     unsigned int uiMoreFlags;
     Modifiers HealthModifiers;
@@ -13367,7 +13367,7 @@ public:
     char pad08[8];
     unsigned iFormFlags;
     unsigned iFormID;
-    unsigned short usInGameFormFlags;
+    unsigned short sInGameFormFlags;
     unsigned char ucFormType;
     char pad1b[5];
     bool IsDeleted() const { return (iFormFlags >> 5) & 1; }
@@ -13385,7 +13385,7 @@ class TESObjectCELL {
 public:
     void RemoveReference(TESObjectREFR *apRef);
     char pad[0x44];
-    unsigned char cellState;
+    unsigned char cCellState;
 };
 
 class ExtraDataList {
@@ -13422,7 +13422,7 @@ class AIProcess {
 public:
     struct Package {
         char pad[0x24];
-        unsigned char ucType;
+        unsigned char PackData_cPackType;
     };
     bool IsAFollower() const;
     void SetFollower(bool abFlag);
@@ -13541,8 +13541,8 @@ extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
 
 // captures of the lambda, in order
 struct CleanupClosure {
-    ProcessLists *pProcessLists;
-    BSTObjectArena<ObjectHandle, BSTObjectArenaScrapAlloc, 32> *pDeleteList;
+    ProcessLists *__this;
+    BSTObjectArena<ObjectHandle, BSTObjectArenaScrapAlloc, 32> *refsToDeferDeleteA;
 };
 
 namespace BSContainer {
@@ -13559,7 +13559,7 @@ BSContainer::ForEachResult ProcessLists_lambda_af77669a_operator_call(const Clea
     if (!pActor) {
         abRemove = true;
     } else if (!pActor->IsIgnored() && pActor->eModelState != MODEL_STATE_QUEUED_UNLOAD &&
-               !(pActor->pParentCell && pActor->pParentCell->cellState == 2)) {
+               !(pActor->pParentCell && pActor->pParentCell->cCellState == 2)) {
         if (pActor->IsDead(false) && !pActor->GetEssential(true) && pActor->GetRefRespawns() &&
             !tes_2->IsCellLoaded(pActor->pParentCell, false) &&
             pActor->ShouldReset(BSTSingletonSDMBase_pinstanceS_Calendar->GetHoursPassed(), false)) {
@@ -13587,7 +13587,7 @@ BSContainer::ForEachResult ProcessLists_lambda_af77669a_operator_call(const Clea
             }
         } else if (pActor->IsDisabled()) {
             if (pActor->pCurrentProcess)
-                self->pProcessLists->RemoveReference(pActor->GetActorHandle(), pActor->GetCurrentProcessType());
+                self->__this->RemoveReference(pActor->GetActorHandle(), pActor->GetCurrentProcessType());
             pActor->DeleteCurrentProcess();
             abRemove = true;
             pActor->m_uFlags.SetBit(0x200, false);
@@ -13597,19 +13597,19 @@ BSContainer::ForEachResult ProcessLists_lambda_af77669a_operator_call(const Clea
             pActor->m_uFlags.SetBit(0x200, false);
             if (pActor->IsDeleted() && !pActor->GetFile(-1) && !TESObjectREFR_GetRefPersists(pActor)) {
                 if (pActor->pCurrentProcess)
-                    self->pProcessLists->RemoveReference(pActor->GetActorHandle(), pActor->GetCurrentProcessType());
-                self->pDeleteList->Add(pActor->GetHandle());
+                    self->__this->RemoveReference(pActor->GetActorHandle(), pActor->GetCurrentProcessType());
+                self->refsToDeferDeleteA->Add(pActor->GetHandle());
             } else if (pActor->IsDeleted() || pActor->IsDisabled()) {
                 if (pActor->pCurrentProcess) {
                     pActor->MovetoLow(false);
-                    self->pProcessLists->RemoveReference(pActor->GetActorHandle(), pActor->GetCurrentProcessType());
+                    self->__this->RemoveReference(pActor->GetActorHandle(), pActor->GetCurrentProcessType());
                     pActor->DeleteCurrentProcess();
                 }
             } else if (pActor->pCurrentProcess && pActor->pCurrentProcess->IsAFollower()) {
                 if (!(pActor->pCurrentProcess->pPackage &&
-                      static_cast<unsigned char>(pActor->pCurrentProcess->pPackage->ucType - 1) <= 1)) {
+                      static_cast<unsigned char>(pActor->pCurrentProcess->pPackage->PackData_cPackType - 1) <= 1)) {
                     pActor->pCurrentProcess->SetFollower(false);
-                    self->pProcessLists->AddReference(pActor->GetActorHandle(),
+                    self->__this->AddReference(pActor->GetActorHandle(),
                                                       static_cast<PROCESS_TYPE>(Actor_GetProcessLevel(pActor)));
                 }
             } else {
@@ -13618,7 +13618,7 @@ BSContainer::ForEachResult ProcessLists_lambda_af77669a_operator_call(const Clea
                 if (bDeleteMeOut) {
                     if (pActor->pParentCell)
                         pActor->pParentCell->RemoveReference(pActor);
-                    self->pDeleteList->Add(pActor->GetHandle());
+                    self->refsToDeferDeleteA->Add(pActor->GetHandle());
                 } else if (pActor->iFormFlags & 0x20000) {
                     pActor->SetNeedToChangeProcess(false);
                 }
@@ -13662,7 +13662,7 @@ struct NiPointer {
 };
 
 struct Closure {
-    void* pOwner;
+    void* arFunctor;
 };
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t& ahRef, TESObjectREFR*& aspOut);
@@ -13674,7 +13674,7 @@ int ProcessLists_lambda_f4f4805a_operator_call(Closure* apThis, int, const uint3
     NiPointer<TESObjectREFR> spref;
     spref.m_pObject = raw;
     if (spref.m_pObject) {
-        return ProcessLists_lambda_8375d86d_operator_call(apThis->pOwner, spref.m_pObject);
+        return ProcessLists_lambda_8375d86d_operator_call(apThis->arFunctor, spref.m_pObject);
     }
     return BSContainer::Continue;
 }
@@ -13711,7 +13711,7 @@ struct NiPointer {
 };
 
 struct Closure {
-    void* pOwner;
+    void* arFunctor;
 };
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t& ahRef, TESObjectREFR*& aspOut);
@@ -13723,7 +13723,7 @@ int ProcessLists_lambda_d8eb4181_operator_call(Closure* apThis, int, const uint3
     NiPointer<TESObjectREFR> spref;
     spref.m_pObject = raw;
     if (spref.m_pObject) {
-        return ProcessLists_lambda_918b3694_operator_call(apThis->pOwner, spref.m_pObject);
+        return ProcessLists_lambda_918b3694_operator_call(apThis->arFunctor, spref.m_pObject);
     }
     return BSContainer::Continue;
 }
@@ -14949,20 +14949,20 @@ struct GetActorsFilter {
 namespace {
 template<class Allocator>
 struct GetActorsbyPtrFunctorFilter {
-  CollectedActors<Allocator>& output;
-  const GetActorsFilter& predicate;
+  CollectedActors<Allocator>& rRetArray;
+  const GetActorsFilter& rFilter;
 };
 }
 struct ProcessLists {
   char processTimersAndFlags[0x40];
-  ActorHandles highActors;
+  ActorHandles HighActorHandleArray;
   template<class Visitor> void GetActorsWithinRangeOfPoint(const NiPoint3& arCenter, float afRadius, Visitor& aVisitor) const;
 };
 template<>
 // src: PC_PDB_2019 0x140f172f0
 void ProcessLists::GetActorsWithinRangeOfPoint(const NiPoint3& arCenter, float afRadius,
                       GetActorsbyPtrFunctorFilter<BSScrapArrayAllocator>& aVisitor) const {
-  for (ActorHandle hactor : highActors) {
+  for (ActorHandle hactor : HighActorHandleArray) {
     Actor* spotherActor = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(hactor, spotherActor);
     Actor* current = spotherActor;
@@ -14970,8 +14970,8 @@ void ProcessLists::GetActorsWithinRangeOfPoint(const NiPoint3& arCenter, float a
       const NiPoint3A delta = current->position - NiPoint3A(arCenter);
       const float xSquared = delta.x * delta.x;
       float distance = xSquared + delta.y * delta.y + delta.z * delta.z;
-      if (!(distance >= afRadius * afRadius) && aVisitor.predicate.IsValid(current)) {
-        ActorPtr* slot = aVisitor.output.appendSlot();
+      if (!(distance >= afRadius * afRadius) && aVisitor.rFilter.IsValid(current)) {
+        ActorPtr* slot = aVisitor.rRetArray.appendSlot();
         if (slot) {
           new (slot) ActorPtr(current);
           current = spotherActor;
@@ -14985,8 +14985,8 @@ void ProcessLists::GetActorsWithinRangeOfPoint(const NiPoint3& arCenter, float a
   float distance = (player->position - NiPoint3A(arCenter)).lengthSquared();
   if (!(distance >= afRadius * afRadius)) {
     ActorPtr selected(player);
-    if (aVisitor.predicate.IsValid(selected.ptr)) {
-      ActorPtr* slot = aVisitor.output.appendSlot();
+    if (aVisitor.rFilter.IsValid(selected.ptr)) {
+      ActorPtr* slot = aVisitor.rRetArray.appendSlot();
       if (slot) {
         new (slot) ActorPtr(selected.ptr);
         slot->ptr = selected.ptr;
@@ -15087,12 +15087,12 @@ class ProcessLists {
     ActorHandles HighActorHandleArray;
 };
 namespace { struct GetClosestActorPtrFunctor {
-    NiPointer<Actor> &result;
-    float bestDistance;
+    NiPointer<Actor> &rOutPtr;
+    float fClosestActorDistSqr;
     void consider(Actor *const &actor, float distance) throw() {
-        if (!(distance >= bestDistance)) {
-            bestDistance = distance;
-            result.Set(actor);
+        if (!(distance >= fClosestActorDistSqr)) {
+            fClosestActorDistSqr = distance;
+            rOutPtr.Set(actor);
         }
     }
 };

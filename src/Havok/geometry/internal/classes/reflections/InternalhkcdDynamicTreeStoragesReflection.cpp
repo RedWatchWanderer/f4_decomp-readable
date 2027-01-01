@@ -1244,16 +1244,16 @@ hkArr* target(hkArr* self, uint32_t flags) {
 
 // @f4 0x141a835e0
 namespace ns_hkcdDynamicTree_DefaultDynamicStorage_scalar_deleting_dtor_CodecRawUint {
-struct Object;
+struct hkcdDynamicTree_DefaultDynamicStorage;
 struct hkMemoryAllocator;
 struct Object3;
 struct Object4;
 
-struct Object
+struct hkcdDynamicTree_DefaultDynamicStorage
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_nodes_m_data; // +0x0
+    int m_nodes_m_size; // +0x8
+    int m_nodes_m_capacityAndFlags; // +0xc
 };
 
 struct hkMemoryAllocator
@@ -1275,23 +1275,23 @@ struct Object4
 {
     virtual void vf0();
     virtual void blockAlloc();
-    virtual void blockFree(Object*, int);
+    virtual void blockFree(hkcdDynamicTree_DefaultDynamicStorage*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 extern "C" __declspec(dllimport) Object3* __stdcall TlsGetValue(int);
 
-Object* hkcdDynamicTree_DefaultDynamicStorage_scalar_deleting_dtor(Object* apArg1, int apArg2)
+hkcdDynamicTree_DefaultDynamicStorage* hkcdDynamicTree_DefaultDynamicStorage_scalar_deleting_dtor(hkcdDynamicTree_DefaultDynamicStorage* apArg1, int apArg2)
 {
-    int value = apArg1->mc;
-    apArg1->m8 = 0;
+    int value = apArg1->m_nodes_m_capacityAndFlags;
+    apArg1->m_nodes_m_size = 0;
     if (value >= 0)
     {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m0, ((value & 0x3fffffff) + (value & 0x3fffffff) * 2) * 0x10);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_nodes_m_data, ((value & 0x3fffffff) + (value & 0x3fffffff) * 2) * 0x10);
     }
-    apArg1->m0 = 0;
-    apArg1->mc = 0x80000000;
+    apArg1->m_nodes_m_data = 0;
+    apArg1->m_nodes_m_capacityAndFlags = 0x80000000;
     if ((apArg2 & 1) != 0)
     {
         Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -1518,9 +1518,9 @@ struct Object4;
 
 struct DynamicStorage32
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_nodes_m_data; // +0x0
+    int m_nodes_m_size; // +0x8
+    int m_nodes_m_capacityAndFlags; // +0xc
 };
 
 struct hkMemoryAllocator
@@ -1552,14 +1552,14 @@ extern "C" __declspec(dllimport) Object3* __stdcall TlsGetValue(int);
 // src: PC_PDB_2019 0x141a83960 (hkcdDynamicTree::DynamicStorage32 scalar deleting destructor)
 DynamicStorage32* DynamicStorage32_ScalarDeletingDestructor(DynamicStorage32* self, int flags)
 {
-    int value = self->mc;
-    self->m8 = 0;
+    int value = self->m_nodes_m_capacityAndFlags;
+    self->m_nodes_m_size = 0;
     if (value >= 0)
     {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->m0, ((value & 0x3fffffff) + (value & 0x3fffffff) * 2) * 0x10);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->m_nodes_m_data, ((value & 0x3fffffff) + (value & 0x3fffffff) * 2) * 0x10);
     }
-    self->m0 = 0;
-    self->mc = 0x80000000;
+    self->m_nodes_m_data = 0;
+    self->m_nodes_m_capacityAndFlags = 0x80000000;
     if ((flags & 1) != 0)
     {
         Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);

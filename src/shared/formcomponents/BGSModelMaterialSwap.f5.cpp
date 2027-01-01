@@ -13,7 +13,7 @@ extern BSFixedString &BSFixedString_operator_shl(BSFixedString *self, const char
 
 class BSFixedString {
 public:
-  const char *entry;
+  const char *pData;
   BSFixedString() { BSFixedString_ctor(this); }
   BSFixedString(const char *apString) { BSFixedString_ctor_char(this, apString); }
   ~BSFixedString() { BSFixedString_dtor(this); }
@@ -23,7 +23,7 @@ public:
     return BSFixedString_operator_shl(this, apString);
   }
   bool operator!=(const BSFixedString &other) const {
-    return entry != other.entry;
+    return pData != other.pData;
   }
 };
 
@@ -53,13 +53,13 @@ public:
 class NiAVObject : public NiObject {
 public:
   unsigned char sceneState[0x100];
-  unsigned __int64 flags;
-  bool IsFlagged() const { return ((flags >> 23) & 1) != 0; }
+  unsigned __int64 m_uFlags;
+  bool IsFlagged() const { return ((m_uFlags >> 23) & 1) != 0; }
 };
 
 struct BSShaderMaterial {
   unsigned char state[0x30];
-  int uses;
+  int uiUniqueCode;
 };
 struct BSEffectShaderMaterial : BSShaderMaterial {
   unsigned char effectState[0x50];
@@ -98,9 +98,9 @@ public:
 };
 
 struct ID {
-  unsigned first;
-  unsigned second;
-  unsigned third;
+  unsigned uiFile;
+  unsigned uiExt;
+  unsigned uiDir;
 };
 class BSTextureSet {
 public:
@@ -114,9 +114,9 @@ inline bool BSTextureSet::GetTextureFileID(int aiType, ID &arResult) const {
 class BSShaderData {
 public:
   unsigned char dataState[0x148];
-  unsigned char flag;
+  unsigned char bParallax;
   unsigned char moreState[0x87];
-  BSTextureSet *textureSet;
+  BSTextureSet *spTextureSet;
 };
 extern void BSShaderData_ApplyMaterialData(BSShaderData *self, BSGeometry *apTarget, bool abSwap);
 
@@ -157,10 +157,10 @@ struct MaterialDB {
 extern MaterialDB *BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(MaterialEntry *apEntry);
 struct MaterialHandle {
-  MaterialEntry *entry;
-  MaterialHandle() : entry(0) {}
+  MaterialEntry *pEntry;
+  MaterialHandle() : pEntry(0) {}
   ~MaterialHandle() {
-    MaterialEntry *e = entry;
+    MaterialEntry *e = pEntry;
     if (e) {
       MaterialDB *db = BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
       if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(e))
@@ -215,11 +215,11 @@ public:
 extern IRendererResourceManager *IRendererResourceManager_pInstance;
 
 struct lambda_c3b424f439fe39a17dbd1b48dabfcd62 {
-  float *colorRemap;
-  BGSMaterialSwap *const *swap;
-  QueuedHandles *const *handles;
-  NiAVObject *const *root;
-  float *defaultRemap;
+  float *afColorRemappingIndexOverride;
+  BGSMaterialSwap *const *apSwap;
+  QueuedHandles *const *apRequestOnlyTask;
+  NiAVObject *const *ap3D;
+  float *afBaseColorRemappingIndex;
   int operator()(BSGeometry *apGeom) const;
 };
 
@@ -234,10 +234,10 @@ int lambda_c3b424f439fe39a17dbd1b48dabfcd62::operator()(
   BSEffectShaderProperty *effect =
       isEffect ? static_cast<BSEffectShaderProperty *>(prop) : 0;
   if (lighting || effect) {
-    float fRemap = *colorRemap;
+    float fRemap = *afColorRemappingIndexOverride;
     bool bApplied = false;
     if (prop->name.QLength()) {
-      if (*swap) {
+      if (*apSwap) {
         const char *base = BSstristr_BGSModelMaterialSwap(prop->name.QString(), "data\\materials\\");
         if (base) {
           base += 15;
@@ -253,7 +253,7 @@ int lambda_c3b424f439fe39a17dbd1b48dabfcd62::operator()(
           BSFixedString cswap(base);
           BSFixedString cswapMatName;
           char cfileBuf[260];
-          if (*swap && (*swap)->GetSwapMaterial(cswap, cswapMatName) &&
+          if (*apSwap && (*apSwap)->GetSwapMaterial(cswap, cswapMatName) &&
               cswap != cswapMatName && cswapMatName.QLength()) {
             BSsprintf_char_uint64(cfileBuf, 260, "data\\materials\\%s",
                           cswapMatName.QString());
@@ -262,21 +262,21 @@ int lambda_c3b424f439fe39a17dbd1b48dabfcd62::operator()(
           if (ctest.QLength()) {
             MaterialHandle mathandle;
             if (BSMaterialDB_Demand_BSResource(ctest.QString(), &mathandle, false) == 0 &&
-                mathandle.entry->data) {
-              BSShaderData *data = mathandle.entry->data;
-              if (*handles) {
+                mathandle.pEntry->data) {
+              BSShaderData *data = mathandle.pEntry->data;
+              if (*apRequestOnlyTask) {
                 for (unsigned i = 0; i < 10; ++i) {
                   ID id;
-                  id.first = 0;
-                  id.second = 0;
-                  id.third = 0;
-                  if (data->textureSet->GetTextureFileID(i, id)) {
+                  id.uiFile = 0;
+                  id.uiExt = 0;
+                  id.uiDir = 0;
+                  if (data->spTextureSet->GetTextureFileID(i, id)) {
                     bool bSRGB = false;
                     if (i == 0 || i == 3 || i == 4)
                       bSRGB = true;
-                    if (i == 3 && data->flag)
+                    if (i == 3 && data->bParallax)
                       bSRGB = false;
-                    (*handles)->AddRequest(id, true, false, 0, false, bSRGB,
+                    (*apRequestOnlyTask)->AddRequest(id, true, false, 0, false, bSRGB,
                                            true);
                   }
                 }
@@ -289,20 +289,20 @@ int lambda_c3b424f439fe39a17dbd1b48dabfcd62::operator()(
             }
           }
           if (fRemap == FLT_MAX)
-            fRemap = BGSMaterialSwap_GetColorRemappingIndex(*swap, cswap);
+            fRemap = BGSMaterialSwap_GetColorRemappingIndex(*apSwap, cswap);
         }
       }
       if (!bApplied) {
-        NiAVObject *node = *root;
-        if (!node->IsFlagged() && node->IsFadeNode() && !*handles)
+        NiAVObject *node = *ap3D;
+        if (!node->IsFlagged() && node->IsFadeNode() && !*apRequestOnlyTask)
           IRendererResourceManager_pInstance->ApplyMaterials(apGeom);
       }
     }
-    if (!*handles) {
+    if (!*apRequestOnlyTask) {
       if (fRemap == FLT_MAX)
-        fRemap = *defaultRemap;
+        fRemap = *afBaseColorRemappingIndex;
       if (fRemap < FLT_MAX) {
-        if (prop->material->uses == 0)
+        if (prop->material->uiUniqueCode == 0)
           prop->SetMaterial(prop->material, true);
         if (effect) {
           if (effect->material)

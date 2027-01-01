@@ -14,17 +14,17 @@
 // @f4 0x141edf850  Havok/behavior/behavior/modifier/handik/hkbHandIkControlsModifier.cpp:33
 namespace ns_hkbHandIkControlsModifier_deactivate {
 class hkbHandIkControlsModifier {
-    struct Hand { char controls[48]; hkReferencedObject* target; char handState[56]; };
+    struct Hand { char controls[48]; hkReferencedObject* m_controlData_m_targetHandle; char handState[56]; };
     char modifierState[0x50];
-    Hand* hands; int count;
+    Hand* m_hands_m_data; int m_hands_m_size;
 public:
     virtual void deactivate(const hkbContext&);
 };
 void hkbHandIkControlsModifier::deactivate(const hkbContext&) {
-    for (int i=0; i<count; ++i) {
-        if (hands[i].target) {
-            hands[i].target->removeReference();
-            hands[i].target=0;
+    for (int i=0; i<m_hands_m_size; ++i) {
+        if (m_hands_m_data[i].m_controlData_m_targetHandle) {
+            m_hands_m_data[i].m_controlData_m_targetHandle->removeReference();
+            m_hands_m_data[i].m_controlData_m_targetHandle=0;
         }
     }
 }
@@ -100,25 +100,25 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct Buffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
+struct hkArray_hkbHandIkControlsModifier_Hand {
+    void* m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 
-void hkArray_hkbHandIkControlsModifier_Hand_hkContainerHeapAllocator_dtor(Buffer* buffer)
+void hkArray_hkbHandIkControlsModifier_Hand_hkContainerHeapAllocator_dtor(hkArray_hkbHandIkControlsModifier_Hand* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->field08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 0x70;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_hkbHandIkControlsModifier_Hand_hkContainerHeapAllocator_dtor
 
@@ -338,15 +338,15 @@ struct HashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
 HashSlot* hkArrayBase_hkbHandIkControlsModifier_Hand_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         const int doubled = count * 2;
@@ -377,25 +377,25 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct Buffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
+struct hkArray_hkbHandIkControlsModifier_Hand {
+    void* m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 
-void hkArray_clearAndDeallocate_hkbHandIkControlsModifier(Buffer* buffer)
+void hkArray_clearAndDeallocate_hkbHandIkControlsModifier(hkArray_hkbHandIkControlsModifier_Hand* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->field08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 0x70;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkbHandIkControlsModifier
 

@@ -857,41 +857,41 @@ uint32_t SpellItem_GetNoDualCastModifications(SpellItem* self)
 struct StatefulObject
 {
 	void* unk00;
-	void* unk08;
+	void* SourceFiles;
 	void* unk10;
 	void* unk18;
 	void* unk20;
 	void* unk28;
 	void* unk30;
-	void* unk38;
+	void* ObjectTemplate_ItemA_pBuffer;
 	void* unk40;
 	void* unk48;
 	void* unk50;
-	void* unk58;
+	void* PreviewTransform_pTransform;
 	void* unk60;
 	void* unk68;
-	void* unk70;
+	void* strFullName;
 	void* unk78;
 	void* unk80;
-	void* unk88;
+	void* pKeywordsA;
 	void* unk90;
-	void* unk98;
+	void* listOfEffects_pBuffer;
 	void* unkA0;
 	void* unkA8;
 	void* unkB0;
-	void* unkB8;
+	void* pAVEffectSetting;
 	void* unkC0;
-	void* unkC8;
+	void* spPreloadedItem;
 	void* unkD0;
-	void* unkD8;
+	void* pEquipSlot;
 	void* unkE0;
-	void* unkE8;
+	void* pMenuDispObject;
 	void* unkF0;
 	void* unkF8;
 	void* unk100;
 	void* unk108;
 	void* unk110;
-	int m_state;
+	int data_eCastingType;
 
 	void MagicItem_SetCastingType();
 	void SpellItem_SetCastingType(int a_state);
@@ -900,7 +900,7 @@ struct StatefulObject
 // Sets the state, then lets the object react to it.
 void StatefulObject::SpellItem_SetCastingType(int a_state)
 {
-	m_state = a_state;
+	data_eCastingType = a_state;
 	MagicItem_SetCastingType();
 }
 
@@ -1220,7 +1220,7 @@ public:
 };
 
 // SpellItem::Data : MagicItem::Data // src: PDB 1.10.155
-struct SpellItemData : MagicItem::Data
+struct SpellItem_Data : MagicItem::Data
 {
     MagicSystem::SpellType eSpellType;      // 0x08
     char _pad0C[0x1C];
@@ -1231,7 +1231,7 @@ class SpellItem : public MagicItem
 {
 public:
     char _pad0[0x100];
-    SpellItemData data;                     // 0x108
+    SpellItem_Data data;                     // 0x108
 
     virtual bool GetSkillUsageData(MagicItem::SkillUsageData& arData) const;  // src: PC_PDB_2019 0x14007d890
 };
@@ -1283,39 +1283,39 @@ class EffectItem
 public:
     uint64_t m_unk00;
     uint64_t m_unk08;
-    EffectSetting* m_pSetting;   // +0x10
+    EffectSetting* pEffectSetting;   // +0x10
 };
 
 class EffectSetting
 {
 public:
     uint64_t m_unk00;
-    uint64_t m_unk08;
+    uint64_t SourceFiles;
     uint64_t m_unk10;
     uint64_t m_unk18;
     uint64_t m_unk20;
-    uint64_t m_unk28;
+    uint64_t strFullName;
     uint64_t m_unk30;
-    uint64_t m_unk38;
+    uint64_t pMenuDispObject;
     uint64_t m_unk40;
     uint64_t m_unk48;
-    uint64_t m_unk50;
+    uint64_t pKeywordsA;
     uint64_t m_unk58;
-    uint64_t m_unk60;
-    uint64_t m_unk68;
+    uint64_t pFilterValidationFunction;
+    uint64_t pFilterValidationItem;
     uint8_t m_unk70;
     uint8_t m_unk71;
     uint8_t m_unk72;
     uint8_t m_uiFlags73;          // +0x73
-    uint32_t m_unk74;
-    uint64_t m_unk78;
-    uint64_t m_unk80;
-    uint64_t m_unk88;
+    uint32_t data_fBaseCost;
+    uint64_t data_pAssociatedForm;
+    uint64_t data_pAssociatedSkill;
+    uint64_t data_pResistVariable;
     uint64_t m_unk90;
-    uint64_t m_unk98;
+    uint64_t data_pLight;
     uint64_t m_unkA0;
-    uint64_t m_unkA8;
-    uint64_t m_unkB0;
+    uint64_t data_pEffectShader;
+    uint64_t data_pEnchantEffect;
     uint64_t m_unkB8;
     float data_fSpellmakingChargeTime;                  // +0xc0
 };
@@ -1407,54 +1407,54 @@ public:
     float GetChargeTime() const;
 
     const SpellItemVTable* m_pVTable;   // +0x00
-    uint64_t m_unk08;
+    uint64_t SourceFiles;
     uint64_t m_unk10;
     uint64_t m_unk18;
     uint64_t m_unk20;
     uint64_t m_unk28;
     uint64_t m_unk30;
-    uint64_t m_unk38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t m_unk40;
     uint64_t m_unk48;
     uint64_t m_unk50;
-    uint64_t m_unk58;
-    uint64_t m_unk60;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
     uint64_t m_unk68;
-    uint64_t m_unk70;
+    uint64_t strFullName;
     uint64_t m_unk78;
     uint64_t m_unk80;
-    uint64_t m_unk88;
+    uint64_t pKeywordsA;
     uint64_t m_unk90;
-    EffectItem** m_pEffects;      // +0x98
+    EffectItem** listOfEffects_pBuffer;      // +0x98
     uint64_t m_unkA0;             // +0xa0
-    uint32_t m_uiEffectCount;     // +0xa8
+    uint32_t listOfEffects_iSize;     // +0xa8
     uint32_t m_unkAC;             // +0xac
     uint64_t m_unkB0;
-    uint64_t m_unkB8;
+    uint64_t pAVEffectSetting;
     uint64_t m_unkC0;
-    uint64_t m_unkC8;
+    uint64_t spPreloadedItem;
     uint64_t m_unkD0;
-    uint64_t m_unkD8;
+    uint64_t pEquipSlot;
     uint64_t m_unkE0;
-    uint64_t m_unkE8;
+    uint64_t pMenuDispObject;
     uint64_t m_unkF0;
     uint64_t m_unkF8;
     uint64_t m_unk100;
     uint64_t m_unk108;
-    uint32_t m_unk110;            // +0x110
-    float m_fChargeTime;          // +0x114
+    uint32_t data_eSpellType;            // +0x110
+    float data_fChargeTime;          // +0x114
 };
 
 // src: PC_PDB_2019 0x14007d990
 float SpellItem::GetChargeTime() const
 {
-    float chargeTime = m_fChargeTime;
+    float chargeTime = data_fChargeTime;
     if (m_pVTable->m_pfn260(this))
     {
         float maxMagnitude = 0.0f;
-        for (uint32_t i = 0; i < m_uiEffectCount; ++i)
+        for (uint32_t i = 0; i < listOfEffects_iSize; ++i)
         {
-            EffectSetting* pSetting = m_pEffects[i]->m_pSetting;
+            EffectSetting* pSetting = listOfEffects_pBuffer[i]->pEffectSetting;
             if (!(pSetting->m_uiFlags73 & 1))
             {
                 if (pSetting->data_fSpellmakingChargeTime > maxMagnitude)
@@ -1470,10 +1470,10 @@ float SpellItem::GetChargeTime() const
 // @f4 0x14007dae0  shared/magic/SpellItem.cpp:321
 struct Obj {
     char m_pad_0x0[0x124];
-    float m_value;
+    float data_fRange;
 };
 
-float SpellItem_GetRange(Obj* self) { return self->m_value; }
+float SpellItem_GetRange(Obj* self) { return self->data_fRange; }
 
 // @f4 0x14007daf0  shared/magic/SpellItem.cpp:326
 struct VT { char pad[0x38]; void* (*fn)(void*, uint32_t); };
@@ -1530,7 +1530,7 @@ public:
     virtual void* GetEquipType();
     virtual void SetEquipTypeID(unsigned int auiEquipType);
 
-    BGSEquipSlot* equipType; // 0x08
+    BGSEquipSlot* pEquipSlot; // 0x08
 };
 
 class BGSMenuDisplayObject
@@ -1538,7 +1538,7 @@ class BGSMenuDisplayObject
 public:
     virtual ~BGSMenuDisplayObject();
 
-    TESForm* menuDisplayObject; // 0x08
+    TESForm* pMenuDispObject; // 0x08
 };
 
 class TESDescription
@@ -1556,31 +1556,31 @@ protected:
     virtual void LoadMagicItemChunk(TESFile* apFile, CHUNK_ID apChunkID);
 
 public:
-    unsigned long long unk008; // 0x008
+    unsigned long long SourceFiles; // 0x008
     unsigned long long unk010; // 0x010
     unsigned long long unk018; // 0x018
     unsigned long long unk020; // 0x020
     unsigned long long unk028; // 0x028
     unsigned long long unk030; // 0x030
-    unsigned long long unk038; // 0x038
+    unsigned long long ObjectTemplate_ItemA_pBuffer; // 0x038
     unsigned long long unk040; // 0x040
     unsigned long long unk048; // 0x048
     unsigned long long unk050; // 0x050
-    unsigned long long unk058; // 0x058
-    unsigned long long unk060; // 0x060
+    unsigned long long PreviewTransform_pTransform; // 0x058
+    unsigned long long SoundTagComponent; // 0x060
     unsigned long long unk068; // 0x068
-    unsigned long long unk070; // 0x070
+    unsigned long long strFullName; // 0x070
     unsigned long long unk078; // 0x078
     unsigned long long unk080; // 0x080
-    unsigned long long unk088; // 0x088
+    unsigned long long pKeywordsA; // 0x088
     unsigned long long unk090; // 0x090
-    unsigned long long unk098; // 0x098
+    unsigned long long listOfEffects_pBuffer; // 0x098
     unsigned long long unk0A0; // 0x0A0
     unsigned long long unk0A8; // 0x0A8
     unsigned long long unk0B0; // 0x0B0
-    unsigned long long unk0B8; // 0x0B8
+    unsigned long long pAVEffectSetting; // 0x0B8
     unsigned long long unk0C0; // 0x0C0
-    unsigned long long unk0C8; // 0x0C8
+    unsigned long long spPreloadedItem; // 0x0C8
     BGSEquipType equipType;                 // 0x0D0
     BGSMenuDisplayObject menuDisplayObject; // 0x0E0
     TESDescription description;             // 0x0F0
@@ -1607,7 +1607,7 @@ void SpellItem::LoadMagicItemChunk(TESFile* apFile, CHUNK_ID apChunkID)
         {
             unsigned int uitempint = 0;
             apFile->GetChunkData(&uitempint, sizeof(uitempint));
-            menuDisplayObject.menuDisplayObject =
+            menuDisplayObject.pMenuDispObject =
                 reinterpret_cast<TESForm*>(static_cast<uintptr_t>(uitempint));
         }
         break;
@@ -1617,61 +1617,61 @@ void SpellItem::LoadMagicItemChunk(TESFile* apFile, CHUNK_ID apChunkID)
 
 // @f4 0x14007dc00  shared/magic/SpellItem.cpp:123
 namespace ns_SpellItem_LoadChunkDataPostProcess {
-struct SpellItem { char pad[0x128]; void* field; };
-struct TESFile { char pad[0x2b0]; uint16_t code; };
+struct SpellItem { char pad[0x128]; void* data_pCastingPerk; };
+struct TESFile { char pad[0x2b0]; uint16_t m_currentform_sFormVersion; };
 
 void SpellItem_LoadChunkDataPostProcess(SpellItem* a, TESFile* apFile)
 {
-    if (apFile->code < 0x22) a->field = 0;
+    if (apFile->m_currentform_sFormVersion < 0x22) a->data_pCastingPerk = 0;
 }
 }   // namespace ns_SpellItem_LoadChunkDataPostProcess
 
 // @f4 0x14007dc20  shared/magic/SpellItem.cpp:133
 struct SDC20 {
     char pad0[0x1a];
-    unsigned char tag;
+    unsigned char cFormType;
     char pad1[0xed];
-    int f108, f10c, f110, f114, f118, f11c, f120, f124;
-    void* p128;
+    int data_iCostOverride, data_iFlags, data_eSpellType, data_fChargeTime, data_eCastingType, data_eDelivery, data_fCastDuration, data_fRange;
+    void* data_pCastingPerk;
 };
 
 void SpellItem_CopyMagicItemData(SDC20* dst, SDC20* src)
 {
     if (!src) return;
-    if (src->tag != dst->tag) return;
-    dst->f108 = src->f108;
-    dst->f10c = src->f10c;
-    dst->f110 = src->f110;
-    dst->f118 = src->f118;
-    dst->f114 = src->f114;
-    dst->f11c = src->f11c;
-    dst->f120 = src->f120;
-    dst->f124 = src->f124;
-    dst->p128 = src->p128;
+    if (src->cFormType != dst->cFormType) return;
+    dst->data_iCostOverride = src->data_iCostOverride;
+    dst->data_iFlags = src->data_iFlags;
+    dst->data_eSpellType = src->data_eSpellType;
+    dst->data_eCastingType = src->data_eCastingType;
+    dst->data_fChargeTime = src->data_fChargeTime;
+    dst->data_eDelivery = src->data_eDelivery;
+    dst->data_fCastDuration = src->data_fCastDuration;
+    dst->data_fRange = src->data_fRange;
+    dst->data_pCastingPerk = src->data_pCastingPerk;
 }
 
 // @f4 0x14007dcb0  shared/magic/SpellItem.cpp:342
 namespace ns_SpellItem_Data_LoadFrom {
 namespace packed_record {
 struct Reader {
-    uintptr_t unknown00;
+    uintptr_t BufferA;
     uintptr_t unknown08;
-    const uint8_t* cursor;
+    const uint8_t* pLoc;
 
     void ReadWord(void* value) {
         uint8_t* output = static_cast<uint8_t*>(value);
         for (unsigned i = 0; i < sizeof(uint32_t); ++i) {
-            *output++ = *cursor;
-            ++cursor;
+            *output++ = *pLoc;
+            ++pLoc;
         }
     }
 };
 
 struct Record {
-    uint32_t first;
-    uint32_t second;
+    uint32_t iCostOverride;
+    uint32_t iFlags;
     uint32_t words[6];
-    uint64_t last;
+    uint64_t pCastingPerk;
 };
 }
 
@@ -1689,9 +1689,9 @@ void ReadWidenedRecord(packed_record::Record* output, packed_record::Reader* arS
     arStreamer->ReadWord(&output->words[4]);
     arStreamer->ReadWord(&output->words[5]);
     arStreamer->ReadWord(&uicastingPerk);
-    output->first = first;
-    output->second = uiflags;
-    output->last = uicastingPerk;
+    output->iCostOverride = first;
+    output->iFlags = uiflags;
+    output->pCastingPerk = uicastingPerk;
 }
 }   // namespace ns_SpellItem_Data_LoadFrom
 
@@ -1930,12 +1930,12 @@ class ConcreteFormFactory {
 public:
     ConcreteFormFactory(const char* name);
     virtual ~ConcreteFormFactory();
-    const char* name;
+    const char* pName;
 };
 
 // src: RTTI for ConcreteFormFactory<SpellItem, 25>; registers the named form factory.
 template <>
-ConcreteFormFactory<SpellItem, 25>::ConcreteFormFactory(const char* name) : name(name)
+ConcreteFormFactory<SpellItem, 25>::ConcreteFormFactory(const char* name) : pName(name)
 {
     IFormFactory_RegisterFormFactory(25, this);
 }
@@ -1982,7 +1982,7 @@ class ConcreteFormFactory {
 public:
     ConcreteFormFactory(const char* name);
     virtual ~ConcreteFormFactory();
-    const char* name;
+    const char* pName;
 };
 
 // src: RTTI for ConcreteFormFactory<SpellItem, 25>; unregisters the form factory.
@@ -2169,35 +2169,35 @@ SpellItem* ConcreteFormFactory<SpellItem, static_cast<ENUM_FORM_ID>(25)>::Create
 namespace ns_SpellItem_GetCastingType {
 struct SpellItem {
     long long unk00;
-    long long unk08;
+    long long SourceFiles;
     long long unk10;
     long long unk18;
     long long unk20;
     long long unk28;
     long long unk30;
-    long long unk38;
+    long long ObjectTemplate_ItemA_pBuffer;
     long long unk40;
     long long unk48;
     long long unk50;
-    long long unk58;
-    long long unk60;
+    long long PreviewTransform_pTransform;
+    long long SoundTagComponent;
     long long unk68;
-    long long unk70;
+    long long strFullName;
     long long unk78;
     long long unk80;
-    long long unk88;
+    long long pKeywordsA;
     long long unk90;
-    long long unk98;
+    long long listOfEffects_pBuffer;
     long long unka0;
     long long unka8;
     long long unkb0;
-    long long unkb8;
+    long long pAVEffectSetting;
     long long unkc0;
-    long long unkc8;
+    long long spPreloadedItem;
     long long unkd0;
-    long long unkd8;
+    long long pEquipSlot;
     long long unke0;
-    long long unke8;
+    long long pMenuDispObject;
     long long unkf0;
     long long unkf8;
     long long unk100;
@@ -2227,12 +2227,12 @@ ENUM_FORM_ID GetSpellItemFactoryFormID(const IFormFactory*)
 // @f4 0x14007e810  shared/formcomponents/TESForm.h:215
 struct ValueBox {
     void* unk00;   // 0x00
-    void* value;   // 0x08
+    void* pName;   // 0x08
 };
 
 void* ConcreteFormFactory_SpellItem_25_GetFormName(ValueBox* self)
 {
-    return self->value;
+    return self->pName;
 }
 
 // @f4 0x14007e820  shared/formcomponents/TESForm.h:235
@@ -2249,13 +2249,13 @@ OBJECT_CATEGORY_TYPE GetSpellItemFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x14007e830  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_SpellItem_25_15_2_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_SpellItem_25_15_2 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_SpellItem_25_15_2_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_SpellItem_25_15_2_GetObjectName(ConcreteObjectFormFactory_SpellItem_25_15_2* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_SpellItem_25_15_2_GetObjectName
 
@@ -2386,14 +2386,14 @@ struct FloatValueAt1c {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint32_t unk18;
-    float value1c;
+    uint32_t fCastDuration;
+    float fRange;
 };
 
 // Returns the float at offset 0x1c.
 float SpellItem_Data_QRange(FloatValueAt1c* self)
 {
-    return self->value1c;
+    return self->fRange;
 }
 
 // @f4 0x14007e8d0  shared/magic/SpellItem.h:272
@@ -2472,18 +2472,18 @@ void Data::SetCastingType(int aeCastingType)
 // A node a visitor walks over.
 struct VisitNode
 {
-    int unk00;                       // 0x00
-    int unk04;                       // 0x04
-    int unk08;                       // 0x08
-    int unk0c;                       // 0x0c
-    int unk10;                       // 0x10
-    int index;                       // 0x14
+    int iCostOverride;                       // 0x00
+    int iFlags;                       // 0x04
+    int eSpellType;                       // 0x08
+    int fChargeTime;                       // 0x0c
+    int eCastingType;                       // 0x10
+    int eDelivery;                       // 0x14
 };
 
 // Records the index the walk reached.
 void SpellItem_Data_SetDelivery(VisitNode* node, int aeDelivery)
 {
-    node->index = aeDelivery;
+    node->eDelivery = aeDelivery;
 }
 
 // @f4 0x1429a5c50  bscore/bscoremath.h:47

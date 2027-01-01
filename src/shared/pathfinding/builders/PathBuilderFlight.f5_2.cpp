@@ -122,14 +122,14 @@ extern Vec3 NiPoint3_ZERO;
 namespace PathBuilderFlight {
 class ActionInfo {
 public:
-    ActionInfo() : pIdle(0), vOffset(NiPoint3_ZERO), fDist(0), fRatio(0) {}
+    ActionInfo() : pIdle(0), Translation(NiPoint3_ZERO), fDuration(0), fAverageSpeed(0) {}
 
     void* pIdle;       // 00
-    Vec3 vOffset;      // 08
+    Vec3 Translation;      // 08
     NiPoint3 vOut;     // 14
-    float fOut;        // 20
-    float fDist;       // 24
-    float fRatio;      // 28
+    float Rotation_m_fZ;        // 20
+    float fDuration;       // 24
+    float fAverageSpeed;      // 28
 };
 
 void CollectActionInfo(DEFAULT_OBJECT aeAction, NiPointer<TESObjectREFR>& arspRef, BSScrapArray<PathBuilderFlight::ActionInfo>& arActionInfoA, TESObjectREFR* apTargetRef);
@@ -155,9 +155,9 @@ void PathBuilderFlight::CollectActionInfo(DEFAULT_OBJECT aeAction, NiPointer<TES
     for (uint32_t i = 0; i < actionIdlesA.size; ++i) {
         ActionInfo info;
         info.pIdle = actionIdlesA[i].pIdle;
-        ScaleByMeasurement(arspRef->GetScale(), &actionIdlesA[i], &info.vOffset, &info.vOut, &info.fDist);
-        if (info.fDist > 0.0f)
-            info.fRatio = sqrtf(info.vOffset.x * info.vOffset.x + info.vOffset.y * info.vOffset.y) / info.fDist;
+        ScaleByMeasurement(arspRef->GetScale(), &actionIdlesA[i], &info.Translation, &info.vOut, &info.fDuration);
+        if (info.fDuration > 0.0f)
+            info.fAverageSpeed = sqrtf(info.Translation.x * info.Translation.x + info.Translation.y * info.Translation.y) / info.fDuration;
         arActionInfoA.Add(info);
     }
 }

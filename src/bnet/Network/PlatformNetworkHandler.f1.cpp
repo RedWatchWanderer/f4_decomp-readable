@@ -20,9 +20,9 @@ struct WsaData {
 };
 
 struct FixedString {
-    char dynamicBuffer;
-    unsigned __int64 length;
-    char buffer[256];
+    char m_dynamicBuffer;
+    unsigned __int64 m_length;
+    char m_buffer[256];
 };
 
 struct BNetErrorResult {
@@ -48,8 +48,8 @@ bool* bnet_Network_PlatformNetworkHandler_ctor(bool* result, NetConfig* config, 
         if (status != 0) {
             BNetErrorResult error;
             error.error = bnet_WindowsToSDKError_GetWSAError(status);
-            error.message.length = 0;
-            error.message.buffer[0] = 0;
+            error.message.m_length = 0;
+            error.message.m_buffer[0] = 0;
             unsigned __int64 length = bnet_impl_StringUtil_CodePointLength_char("Could not start WSA");
             bnet_impl_detail_FixedString_Append_char_256_0_uint64(&error.message, "Could not start WSA", length);
             bnet_OnInternalError_operator_call(onInternalError, &error);

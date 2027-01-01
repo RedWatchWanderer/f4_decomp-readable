@@ -185,12 +185,12 @@ public:
             m_collisionFilterInfo = 0;
             m_userData = 0;
             m_aabb.setEmpty();
-            m_filter = 0;
+            m_collisionFilter = 0;
             m_bodies = 0;
         }
 
         hkAabb16 m_aabb;
-        const hknpCollisionFilter* m_filter;
+        const hknpCollisionFilter* m_collisionFilter;
         hkUint16 m_materialId;
         hkUint32 m_collisionFilterInfo;
         hkUint64 m_userData;
@@ -225,7 +225,7 @@ public:
 class hknpMotion
 {
 public:
-    hkVector4f m_centerOfMass;
+    hkVector4f m_centerOfMassAndMassFactor;
     hkQuaternionf m_orientation;
     char m_pad20[0x60];
 };
@@ -277,7 +277,7 @@ protected:
     // @f4-second-body 0x1414b98c0
     __forceinline void setScheduledBodyFlags(hknpBodyId bodyId, ScheduledBodyFlags flags)
     {
-        int32_t& changeIndex = m_bodyIdToScheduledBodyChange[bodyId.value()];
+        int32_t& changeIndex = m_scheduledBodyChangeIndices[bodyId.value()];
         ScheduledBodyChange* change;
         if (changeIndex != 0x7fffffff)
         {
@@ -295,13 +295,13 @@ protected:
 
 public:
     hknpWorld* m_world;
-    hknpMotionManager* m_unk08;
+    hknpMotionManager* m_motionManager;
     hkArray<hknpBody> m_bodies;                           // 0x10
     char m_pad20[0x8];
     hkArray<hkAabb16> m_previousAabbs;                    // 0x28
     char m_pad38[0x50];
     hkArray<ScheduledBodyChange> m_scheduledBodyChanges;  // 0x88
-    hkArray<int> m_bodyIdToScheduledBodyChange;           // 0x98
+    hkArray<int> m_scheduledBodyChangeIndices;           // 0x98
     char m_pada8[0x20];
 };
 
@@ -388,7 +388,7 @@ public:
     char m_pad1f0[0x4a0 - 0x1f0];
     hknpDeactivationManager* m_deactivationManager;         // 0x4a0
     char m_pad4a8[0x510 - 0x4a8];
-    hkSignal2<hknpWorld*, hknpBodyId> m_staticBodyMovedSignal;   // 0x510 (m_signals) src: reasoned name
+    hkSignal2<hknpWorld*, hknpBodyId> m_signals_m_staticBodyMoved;   // 0x510 (m_signals) src: reasoned name
     char m_pad518[0x690 - 0x518];
     mutable hknpThreadSafetyCheck m_threadSafetyCheck;      // 0x690 (checked from const accessors too)
 };
@@ -416,8 +416,8 @@ void hknpWorld::updateMotionAndAttachedBodiesAfterModifyingTransform(hknpBodyId 
 
         if (pivot == PIVOT_BODY_POSITION)
         {
-            hkVector4f comMoved; comMoved.setSub(newCom, motion.m_centerOfMass);
-            motion.m_centerOfMass.setXYZ(newCom);
+            hkVector4f comMoved; comMoved.setSub(newCom, motion.m_centerOfMassAndMassFactor);
+            motion.m_centerOfMassAndMassFactor.setXYZ(newCom);
             comMovedDistance = comMoved.length<3>();
         }
 
@@ -443,7 +443,7 @@ void hknpWorld::updateMotionAndAttachedBodiesAfterModifyingTransform(hknpBodyId 
     {
         hkAabb aabb;
         body.syncStaticMotionToBodyTransform();
-        m_staticBodyMovedSignal.fire(this, bodyId);
+        m_signals_m_staticBodyMoved.fire(this, bodyId);
         if (body.isAddedToWorld())
         {
             body.m_maxTimDistance = 0xffff;

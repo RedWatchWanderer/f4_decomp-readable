@@ -312,7 +312,7 @@ struct Object;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct bnet__impl__detail_FixedString;
 
 struct Object
 {
@@ -388,16 +388,16 @@ struct Object4
     unsigned char m20;
 };
 
-struct Object5
+struct bnet__impl__detail_FixedString
 {
     void* m0;
-    void* m8;
+    void* m_dynamicBuffer__Mylast;
     uint8_t pad10[0x8];
-    void* m18;
+    void* m_length;
     unsigned char m20;
 };
 
-extern "C" void* bnet_impl_detail_FixedString_Append_64_uint64(Object5*, void*, void*);
+extern "C" void* bnet_impl_detail_FixedString_Append_64_uint64(bnet__impl__detail_FixedString*, void*, void*);
 extern "C" void* bnet_impl_detail_FixedString_Append_40_uint64(void*, void*, void*);
 extern "C" void* bnet_SessionExternalAccountInfo_operator_assign(void*, void*);
 extern "C" void* bnet_impl_detail_FixedString_Append_2000_uint64(Object*, void*, void*);
@@ -414,7 +414,7 @@ void* bnet_SessionAuthResult_operator_assign(Object* apArg1, Object2* apArg2)
     Object4* sub2;
     void* value9;
     void* result4;
-    Object5* sub3;
+    bnet__impl__detail_FixedString* sub3;
     void* value12;
     void* value13;
     void* result5;
@@ -470,10 +470,10 @@ L_b0:
         value9 = &apArg2->m9a0;
     }
     result4 = bnet_impl_detail_FixedString_Append_40_uint64(sub2, value9, apArg2->m998);
-    sub3 = (Object5*)&apArg1->m9c8;
-    sub3->m18 = 0;
+    sub3 = (bnet__impl__detail_FixedString*)&apArg1->m9c8;
+    sub3->m_length = 0;
     sub3->m20 = 0;
-    (&sub3->m8)[0] = (&sub3->m0)[0];
+    (&sub3->m_dynamicBuffer__Mylast)[0] = (&sub3->m0)[0];
     value12 = apArg2->m9c8;
     value13 = apArg2->m9e0;
     if (apArg2->m9d8 == value12)

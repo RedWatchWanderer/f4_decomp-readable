@@ -41,12 +41,12 @@ struct ConditionCheckParams {
 };
 
 struct RefPtr {
-    TESObjectREFR* p;
+    TESObjectREFR* m_pObject;
     explicit RefPtr(const unsigned int* handle);
     ~RefPtr()
     {
-        BSHandleRefObject* reference = p;
-        if (p && (_InterlockedDecrement(&reference->refCount) & 0x3ff) == 0)
+        BSHandleRefObject* reference = m_pObject;
+        if (m_pObject && (_InterlockedDecrement(&reference->refCount) & 0x3ff) == 0)
             reference->DeleteThis();
     }
 };
@@ -54,7 +54,7 @@ struct RefPtr {
 bool AIProcess_GetGreetingFlag(AIProcess* process);
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const unsigned int* handle, RefPtr& out);
 
-RefPtr::RefPtr(const unsigned int* handle) : p(0) { BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, *this); }
+RefPtr::RefPtr(const unsigned int* handle) : m_pObject(0) { BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, *this); }
 
 static Actor* CastActor(TESObjectREFR* reference)
 {
@@ -81,7 +81,7 @@ bool Script::IsGreetingPlayerConditionFunction(ConditionCheckParams& arData, voi
         {
             TESObjectREFR* player;
             if (AIProcess_GetGreetingFlag(actor->process) &&
-                (player = pPlayer_2, RefPtr(&(handle = actor->targetHandle)).p == player))
+                (player = pPlayer_2, RefPtr(&(handle = actor->targetHandle)).m_pObject == player))
                 afReturnValue = 1.0f;
         }
     }

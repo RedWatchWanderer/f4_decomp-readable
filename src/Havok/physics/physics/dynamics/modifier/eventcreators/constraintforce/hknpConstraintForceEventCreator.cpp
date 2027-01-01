@@ -21,11 +21,11 @@ struct hkBlockStreamCommandWriter
 
 struct Object
 {
-    uint16_t type;
+    uint16_t m_sizePaddedTo16;
     uint16_t unk02;
-    uint16_t unk04;
+    uint16_t m_secondaryType;
     uint16_t unk06;
-    uint32_t value;
+    uint32_t m_constraintId;
 };
 
 class hknpWorld;
@@ -37,8 +37,8 @@ void hknpConstraintForceEventCreator_postConstraintExport(void* unused, hknpSimu
     hkBlockStreamCommandWriter* target = tl->m_commandWriter;
     Object event;
     event.unk02 = 0x0300;
-    event.unk04 = 0x0015;
-    event.type = 0x10;
-    event.value = *input;
+    event.m_secondaryType = 0x0015;
+    event.m_sizePaddedTo16 = 0x10;
+    event.m_constraintId = *input;
     target->exec(&event);
 }

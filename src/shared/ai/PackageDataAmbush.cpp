@@ -266,11 +266,11 @@ public:
 class TESAmbushPackageData : public TESPackageData
 {
 public:
-    ~TESAmbushPackageData() throw() { delete data; }
+    ~TESAmbushPackageData() throw() { delete pAmbushLocation; }
 
     TESAmbushPackageData* TESAmbushPackageData_scalar_deleting_dtor(uint32_t flags);
 
-    PackageLocation* data;  // 0x08
+    PackageLocation* pAmbushLocation;  // 0x08
 };
 
 // Deleting destructor: destroys the object and frees it when asked to.

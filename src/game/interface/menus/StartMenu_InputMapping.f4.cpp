@@ -26,10 +26,10 @@ extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 // Sent when the control mappings change.  src: PC_PDB_2019 (class name)
 class ControlsRemappedEvent {
 public:
-    explicit ControlsRemappedEvent(bool remapped) : unk00(remapped), unk01(remapped) {}
+    explicit ControlsRemappedEvent(bool remapped) : OptionalValue_AlignedBuffer(remapped), OptionalValue_hasValue(remapped) {}
 
-    bool unk00;
-    bool unk01;
+    bool OptionalValue_AlignedBuffer;
+    bool OptionalValue_hasValue;
 };
 
 // src: PC_PDB_2019 (class name)
@@ -84,13 +84,13 @@ namespace GFx {
 
         bool Invoke(const char* name, Value* result = 0)
         {
-            return objectInterface->Invoke(data, result, name, 0, 0, (type & 0x8F) == 0x0A);
+            return pObjectInterface->Invoke(mValue, result, name, 0, 0, (Type & 0x8F) == 0x0A);
         }
 
-        ObjectInterface* objectInterface;
-        uint32_t type;
-        void* data;
-        uint64_t unk18;
+        ObjectInterface* pObjectInterface;
+        uint32_t Type;
+        void* mValue;
+        uint64_t DataAux;
     };
 }
 }
@@ -106,69 +106,69 @@ public:
     uint64_t unk10;
     uint64_t unk18;
     // The menu's movie clip object.  src: reasoned name
-    Scaleform::GFx::Value menuObj;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    Scaleform::GFx::Value MenuObj;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t ShaderFXObjectsA_pBuffer;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pFilterHolder;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unkA0;
     uint64_t unkA8;
-    uint64_t unkB0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkB8;
     uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    uint64_t unk160;
-    uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
-    uint64_t unk180;
-    uint64_t unk188;
-    uint64_t unk190;
-    uint64_t unk198;
-    uint64_t unk1A0;
-    uint64_t unk1A8;
-    uint64_t unk1B0;
-    uint64_t unk1B8;
-    uint64_t unk1C0;
-    uint64_t unk1C8;
-    uint64_t unk1D0;
-    uint64_t unk1D8;
-    uint64_t unk1E0;
-    uint64_t unk1E8;
-    uint64_t unk1F0;
-    uint64_t unk1F8;
-    uint64_t unk200;
+    uint64_t pMainPanel;
+    uint64_t pVersionText;
+    uint64_t pMainPanelBackground;
+    uint64_t pLoadPanelBackground;
+    uint64_t pLoadPanelBrackets;
+    uint64_t pLoadPanelList;
+    uint64_t pLoadPanelPlayerInfo;
+    uint64_t pConfirmText;
+    uint64_t pLevelText;
+    uint64_t pPlaytimeText;
+    uint64_t pLocationText;
+    uint64_t pLevelMeter;
+    uint64_t pModsLoadedText;
+    uint64_t pSettingsCategoryList;
+    uint64_t pSettingsList;
+    uint64_t pDLCList;
+    uint64_t pLoadingIcon;
+    uint64_t pColorReference;
+    uint64_t pSplashScreenText;
+    uint64_t pControlsPanel;
+    uint64_t pHelpPanelBackground;
+    uint64_t pHelpListBackground;
+    uint64_t pGamerTagPanel;
+    uint64_t pGamerTagText;
+    uint64_t pGamerTagIcon;
+    uint64_t pBethesdaLogo;
+    uint64_t pCharacterSelectList;
+    uint64_t pRemapPrompt;
+    uint64_t pSettingGuideText;
+    uint64_t pBlackBackground;
+    uint64_t pModManager;
+    uint64_t pDLCImageSizer;
+    uint64_t pDLCPanelBrackets;
+    uint64_t pLoginObj;
+    uint64_t pMotD;
+    uint64_t CurrentDisplayDifficultyLevel;
+    uint64_t SaveLoadPanelObj_pObjectInterface;
     uint64_t unk208;
-    uint64_t unk210;
-    uint64_t unk218;
-    uint8_t unk220;
-    bool unk221;
+    uint64_t SaveLoadPanelObj_mValue;
+    uint64_t SaveLoadPanelObj_DataAux;
+    uint8_t GameDataReady;
+    bool bControlsChanged;
 };
 
 // src: PC_PDB_2019 0x140bbf8e0
@@ -181,8 +181,8 @@ void StartMenuBase::SaveControls()
         BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ControlsRemappedEvent) BSTGlobalEvent::EventSource<ControlsRemappedEvent>(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMEventSource);
     }
     BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent->source.Notify(event);
-    menuObj.Invoke("onSettingsSaved");
-    unk221 = false;
+    MenuObj.Invoke("onSettingsSaved");
+    bControlsChanged = false;
 }
 }   // namespace ns_StartMenuBase_SaveControls
 

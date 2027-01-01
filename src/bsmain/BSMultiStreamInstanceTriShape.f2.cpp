@@ -37,8 +37,8 @@ struct NiPoint3 {
 };
 
 struct NiPlane {
-    NiPoint3 normal;
-    float constant;
+    NiPoint3 m_kNormal;
+    float m_fConstant;
 };
 
 struct NiFrustumPlanesExtra {
@@ -47,35 +47,35 @@ struct NiFrustumPlanesExtra {
 };
 
 struct NiFrustumPlanes {
-    NiPlane cullingPlanes[6];
-    uint32_t activePlanes;
+    NiPlane m_akCullingPlanes[6];
+    uint32_t m_uiActivePlanes;
     uint32_t m_uiBasePlaneStates;
-    NiFrustumPlanesExtra field_68;
+    NiFrustumPlanesExtra m_Pad;
 };
 
 struct NiMatrix3 {
-    float entry[3][4];
+    float m_pEntry[3][4];
 };
 
 struct NiTransform {
-    NiMatrix3 rotate;
-    NiPoint3 translate;
-    float scale;
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
 };
 
 struct NiCamera {
     uint8_t field_00[0x70];
-    NiTransform world;
+    NiTransform m_kWorld;
 };
 
 struct NiCullingProcess {
     uint8_t field_00[0x18];
-    NiCamera* camera;
+    NiCamera* m_pkCamera;
     uint8_t field_20[0x1c];
-    NiFrustumPlanes planes;
+    NiFrustumPlanes m_kPlanes;
 };
 
-struct BSMultiStreamInstance {
+struct BSMultiStreamInstanceTriShape_InstanceGroup {
     virtual void vfunc_00();
     virtual void DeleteThis();
     virtual void GetRTTI();
@@ -123,8 +123,8 @@ struct BSMultiStreamInstance {
     virtual bool IsVisible(NiFrustumPlanes& planes);
 
     uint8_t field_08[0x48];
-    bool visible;
-    bool culled;
+    bool bVisible;
+    bool bHidden;
 };
 
 struct BSMultiStreamInstanceTriShape {
@@ -132,7 +132,7 @@ struct BSMultiStreamInstanceTriShape {
     BSTArrayHeapAllocator instanceAllocator;
     BSTArrayBase instanceArray;
     uint8_t field_184[0xc];
-    float viewDistance;
+    float fMaxFar;
 };
 
 NiPlane* NiPlane_ctor_NiPoint3(NiPlane* plane, const NiPoint3& normal, const NiPoint3& point);
@@ -142,30 +142,30 @@ void BSGeometry_OnVisible(BSMultiStreamInstanceTriShape* shape, NiCullingProcess
 // set, and reports the shape as visible when any instance passed.
 void BSMultiStreamInstanceTriShape_OnVisible(BSMultiStreamInstanceTriShape* shape, NiCullingProcess& arCuller)
 {
-    NiFrustumPlanes planes = arCuller.planes;
-    float viewDistance = shape->viewDistance;
+    NiFrustumPlanes planes = arCuller.m_kPlanes;
+    float viewDistance = shape->fMaxFar;
     if (viewDistance != 0.0f) {
-        const NiTransform& xform = arCuller.camera->world;
-        NiPoint3 direction(xform.rotate.entry[0][0], xform.rotate.entry[0][1], xform.rotate.entry[0][2]);
+        const NiTransform& xform = arCuller.m_pkCamera->m_kWorld;
+        NiPoint3 direction(xform.m_Rotate.m_pEntry[0][0], xform.m_Rotate.m_pEntry[0][1], xform.m_Rotate.m_pEntry[0][2]);
         NiPoint3 pt = direction * viewDistance;
-        pt += xform.translate;
+        pt += xform.m_Translate;
         NiPoint3 normal = -direction;
         NiPlane farPlane;
-        planes.cullingPlanes[1] = *NiPlane_ctor_NiPoint3(&farPlane, normal, pt);
+        planes.m_akCullingPlanes[1] = *NiPlane_ctor_NiPoint3(&farPlane, normal, pt);
     }
 
     uint32_t uinumVisible = 0;
     for (uint32_t i = 0; i < shape->instanceArray.size; ++i) {
-        BSMultiStreamInstance* pgroup = static_cast<BSMultiStreamInstance**>(shape->instanceAllocator.data)[i];
+        BSMultiStreamInstanceTriShape_InstanceGroup* pgroup = static_cast<BSMultiStreamInstanceTriShape_InstanceGroup**>(shape->instanceAllocator.data)[i];
         if (pgroup) {
-            if (!pgroup->culled) {
-                uint32_t activePlanes = planes.activePlanes;
+            if (!pgroup->bHidden) {
+                uint32_t activePlanes = planes.m_uiActivePlanes;
                 bool bvisible = pgroup->IsVisible(planes);
-                pgroup->visible = bvisible;
-                planes.activePlanes = activePlanes;
+                pgroup->bVisible = bvisible;
+                planes.m_uiActivePlanes = activePlanes;
                 uinumVisible += bvisible;
             } else {
-                pgroup->visible = false;
+                pgroup->bVisible = false;
             }
         }
     }

@@ -67,12 +67,12 @@ struct BSTSmartPointerIntrusiveRefCount {
 template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : p(0) {}
-    ~BSTSmartPointer() { RefManager<T>::Release(p); }
+    BSTSmartPointer() : pPtr(0) {}
+    ~BSTSmartPointer() { RefManager<T>::Release(pPtr); }
 
-    T* get() const { return p; }
-    T* operator->() const { return p; }
-    T* p;
+    T* get() const { return pPtr; }
+    T* operator->() const { return pPtr; }
+    T* pPtr;
 };
 
 namespace BSScript {

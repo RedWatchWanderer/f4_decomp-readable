@@ -118,7 +118,7 @@ public:
     virtual BSMultiBoundShape* MakeMultiBoundShape(const NiPoint3& akAngle) const = 0;
 
     unsigned int eType;  // src: reasoned
-    NiPoint3 kRadii;     // src: reasoned
+    NiPoint3 Radii;     // src: reasoned
 };
 
 class BGSPrimitiveBox : public BGSPrimitive
@@ -140,12 +140,12 @@ BSMultiBoundShape* BGSPrimitiveBox::MakeMultiBoundShape(const NiPoint3& akAngle)
         bRotated = true;
     if (bRotated)
     {
-        BSMultiBoundOBB* pOBB = new BSMultiBoundOBB(NiPoint3_ZERO, kRadii, NiMatrix3_IDENTITY);
+        BSMultiBoundOBB* pOBB = new BSMultiBoundOBB(NiPoint3_ZERO, Radii, NiMatrix3_IDENTITY);
         NiMatrix3 mat;
         mat.FromEulerAnglesXYZ(akAngle.x, akAngle.y, akAngle.z);
         pOBB->kAxis = mat;
         return pOBB;
     }
-    return new BSMultiBoundAABB(NiPoint3_ZERO, kRadii);
+    return new BSMultiBoundAABB(NiPoint3_ZERO, Radii);
 }
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

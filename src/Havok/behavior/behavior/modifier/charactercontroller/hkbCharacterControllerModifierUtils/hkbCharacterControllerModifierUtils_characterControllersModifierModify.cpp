@@ -39,13 +39,13 @@ enum
 // The character controller track's data (0x40): every field is a real, as the generator output stores them
 struct hkbCharacterControllerControlData
 {
-    hkVector4f m_desiredVelocity;       // 0x00
+    hkVector4f m_initialVelocity;       // 0x00
     hkReal m_verticalGain;              // 0x10
     hkReal m_horizontalCatchUpGain;     // 0x14
     hkReal m_maxVerticalSeparation;     // 0x18
     hkReal m_maxHorizontalSeparation;   // 0x1c
     hkReal m_motionMode;                // 0x20
-    hkReal m_initialVelocityAdded;      // 0x24
+    hkReal m_setInitialVelocity;      // 0x24
     hkReal m_initialVelocityCoordinates;   // 0x28
     hkReal m_forceDownwardMomentum;     // 0x2c
     hkReal m_applyGravity;              // 0x30
@@ -110,14 +110,14 @@ void hkbCharacterControllerModifierUtils::characterControllersModifierModify(hkb
         && !(inOut.m_tracks->m_trackHeaders[TRACK_CHARACTER_CONTROLLER_CONTROL_DATA].m_flags & TRACK_FLAG_INVALID))
     {
         hkbCharacterControllerControlData controlData;
-        controlData.m_initialVelocityAdded = 0.0f;
+        controlData.m_setInitialVelocity = 0.0f;
         controlData.m_verticalGain = mod.m_controlData.m_verticalGain;
         controlData.m_horizontalCatchUpGain = mod.m_controlData.m_horizontalCatchUpGain;
         controlData.m_maxHorizontalSeparation = mod.m_controlData.m_maxHorizontalSeparation;
         controlData.m_maxVerticalSeparation = mod.m_controlData.m_maxVerticalSeparation;
         controlData.m_motionMode = hkReal(mod.m_motionMode);
         controlData.m_initialVelocityCoordinates = hkReal(mod.m_initialVelocityCoordinates);
-        controlData.m_desiredVelocity = mod.m_initialVelocity;
+        controlData.m_initialVelocity = mod.m_initialVelocity;
         controlData.m_forceDownwardMomentum = hkReal(mod.m_forceDownwardMomentum);
         controlData.m_applyGravity = hkReal(mod.m_applyGravity);
 
@@ -125,7 +125,7 @@ void hkbCharacterControllerModifierUtils::characterControllersModifierModify(hkb
             && !mod.m_isInitialVelocityAdded)
         {
             mod.m_isInitialVelocityAdded = true;
-            controlData.m_initialVelocityAdded = 1.0f;
+            controlData.m_setInitialVelocity = 1.0f;
         }
 
         hkbGeneratorOutput::Tracks* tracks = inOut.m_tracks;

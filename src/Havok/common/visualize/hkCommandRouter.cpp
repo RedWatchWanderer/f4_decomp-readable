@@ -99,11 +99,11 @@ struct hkReplayStreamReader
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* m_stream; // +0x10
     uint8_t pad18[0x8];
-    void* m20; // +0x20
-    int m28; // +0x28
-    int m2c; // +0x2c
+    void* m_buf_m_data; // +0x20
+    int m_buf_m_size; // +0x28
+    int m_buf_m_capacityAndFlags; // +0x2c
 };
 
 struct hkMemoryAllocator
@@ -141,15 +141,15 @@ static inline void HkRemoveReference(void* p)
 void* hkReplayStreamReader_dtor(hkReplayStreamReader* apArg1)
 {
     apArg1->m0 = hkReplayStreamReader_vftable;
-    HkRemoveReference(apArg1->m10);
-    int value = apArg1->m2c;
-    apArg1->m28 = 0;
+    HkRemoveReference(apArg1->m_stream);
+    int value = apArg1->m_buf_m_capacityAndFlags;
+    apArg1->m_buf_m_size = 0;
     if (value >= 0)
     {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m20, value & 0x3fffffff);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_buf_m_data, value & 0x3fffffff);
     }
-    apArg1->m20 = 0;
-    apArg1->m2c = 0x80000000;
+    apArg1->m_buf_m_data = 0;
+    apArg1->m_buf_m_capacityAndFlags = 0x80000000;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -241,7 +241,7 @@ public:
     struct Pair
     {
         size_t key;                 // 0x00
-        V value;                    // 0x08
+        V val;                    // 0x08
     };
 
     Dummy* getNext(Dummy* i, K key) const;
@@ -273,38 +273,38 @@ Dummy* hkPointerMultiMap<unsigned char, hkProcess*>::getNext(Dummy* i, unsigned 
 
 // @f4 0x141a91eb0  Havok/common/base/container/pointermultimap/hkpointermultimap.h:126
 namespace ns_hkPointerMultiMap_unsigned_char_hkProcess_hasKey {
-struct Object;
-struct Object2;
+struct hkPointerMultiMap_unsigned_char_hkProcess_ptr;
+struct hkBool;
 
-struct Object
+struct hkPointerMultiMap_unsigned_char_hkProcess_ptr
 {
     uint8_t pad0[0xc];
-    int mc; // +0xc
+    int m_map_m_hashMod; // +0xc
 };
 
-struct Object2
+struct hkBool
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 int hkMultiMap_findKey_hkMultiMapOperations(void*, int, unsigned char);
 
-void* hkPointerMultiMap_unsigned_char_hkProcess_hasKey(Object* apArg1, Object2* apArg2, unsigned char key)
+void* hkPointerMultiMap_unsigned_char_hkProcess_hasKey(hkPointerMultiMap_unsigned_char_hkProcess_ptr* apArg1, hkBool* apArg2, unsigned char key)
 {
-    apArg2->m0 = (hkMultiMap_findKey_hkMultiMapOperations(apArg1, key, key) <= apArg1->mc);
+    apArg2->m_bool = (hkMultiMap_findKey_hkMultiMapOperations(apArg1, key, key) <= apArg1->m_map_m_hashMod);
     return apArg2;
 }
 }   // namespace ns_hkPointerMultiMap_unsigned_char_hkProcess_hasKey
 
 // @f4 0x141a91ef0  Havok/common/visualize/hkCommandRouter.cpp:67
 namespace ns_hkReplayStreamReader_isOk {
-struct Object;
+struct hkReplayStreamReader;
 struct hkStreamReader;
 
-struct Object
+struct hkReplayStreamReader
 {
     uint8_t pad0[0x10];
-    hkStreamReader* m10; // +0x10
+    hkStreamReader* m_stream; // +0x10
 };
 
 struct hkStreamReader
@@ -317,9 +317,9 @@ struct hkStreamReader
 };
 
 
-void* hkReplayStreamReader_isOk(Object* apArg1, void* apArg2)
+void* hkReplayStreamReader_isOk(hkReplayStreamReader* apArg1, void* apArg2)
 {
-    apArg1->m10->isOk(apArg2);
+    apArg1->m_stream->isOk(apArg2);
     return apArg2;
 }
 }   // namespace ns_hkReplayStreamReader_isOk

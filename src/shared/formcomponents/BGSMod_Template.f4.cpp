@@ -341,7 +341,7 @@ struct OBJ_REFR
     uint64_t unk08;          // 0x08
     uint64_t unk10;          // 0x10
     uint64_t unk18;          // 0x18
-    TESBoundObject* pObject; // 0x20
+    TESBoundObject* pObjectReference; // 0x20
     uint64_t unk28;          // 0x28
 };
 
@@ -374,7 +374,7 @@ public:
     uint64_t unk48;             // 0x48
     uint64_t unk50;             // 0x50
     uint64_t unk58;             // 0x58
-    uint64_t unk60;             // 0x60
+    uint64_t mLock;             // 0x60
     uint64_t pSinksA_pBuffer;             // 0x68
     uint64_t unk70;             // 0x70
     uint64_t unk78;             // 0x78
@@ -433,7 +433,7 @@ bool BGSMod::Template::Items::CreateInstanceDataForReference(TESObjectREFR* apRe
 
         if (apRef)
         {
-            TESBoundObject* pObject = apRef->data.pObject;
+            TESBoundObject* pObject = apRef->data.pObjectReference;
             if (pObject)
             {
                 bCreated = CreateInstanceDataForObjectAndExtra(*pObject, *apRef->spExtraList, apInstanceFilter, abUseDefault);
@@ -759,12 +759,12 @@ public:
     void SetFullName(char* value);
 
     uint8_t pad00[0x8];
-    BGSLocalizedString bGSLocalizedString;
+    BGSLocalizedString strFullName;
 };
 
 // Forwards to the bGSLocalizedString in memory context 98.  src: modding community (Buffout 4 PDB)
 void TESFullName::SetFullName(char* value)
 {
     MemoryContextScope context(98);
-    bGSLocalizedString.SetString(value);
+    strFullName.SetString(value);
 }

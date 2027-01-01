@@ -72,14 +72,14 @@ struct MaskResponder14b5 {
 
 struct FlagHolder14b5 {
     unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int FirstPersonState_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
+        MaskResponder14b5* responder = self->__this;
         unsigned char* flags = self->flags;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
@@ -104,8 +104,8 @@ public:
 };
 
 struct Callback {
-    bool*              result;   // 00
-    Checker* checker;  // 08
+    bool*              bres;   // 00
+    Checker* __this;  // 08
 
     uint32_t FirstPersonState_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
@@ -113,7 +113,7 @@ struct Callback {
 uint32_t Callback::FirstPersonState_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
-        *result &= checker->Unk04(a_item);
+        *bres &= __this->Unk04(a_item);
     }
     return 1;
 }
@@ -166,28 +166,28 @@ extern float NiPoint3_ZERO_z;
 void PlayerCamera_RestoreCollidedActorFade(CameraEffects* effects);
 void PlayerCharacter_Show1stPerson(PlayerCharacter* player, bool enabled);
 
-struct FreeCameraState
+struct FirstPersonState
 {
     uint8_t cameraBase[0x28];
-    Point3 position;
-    Point3 rotation;
+    Point3 LastPosition;
+    Point3 LastFrameSpringVelocity;
     uint8_t movementState[0x3c];
-    float speedScale;
-    bool moving;
-    bool locked;
+    float DampeningWeight;
+    bool bCameraOverride;
+    bool bCameraPitchOverride;
 
     void FirstPersonState_Begin();
 };
 
-void FreeCameraState::FirstPersonState_Begin()
+void FirstPersonState::FirstPersonState_Begin()
 {
     PlayerCamera_RestoreCollidedActorFade(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
     PlayerCharacter_Show1stPerson(pPlayer_2, true);
-    locked = false;
-    memcpy(&position, &pPlayer_2->position, sizeof(position));
+    bCameraPitchOverride = false;
+    memcpy(&LastPosition, &pPlayer_2->position, sizeof(LastPosition));
 
-    rotation.Set(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
-    speedScale = 1.0f;
+    LastFrameSpringVelocity.Set(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
+    DampeningWeight = 1.0f;
 }
 }   // namespace ns_FirstPersonState_Begin
 
@@ -212,10 +212,10 @@ void FirstPersonState_End(FirstPersonState* apThis)
 // @f4 0x141243ad0  game/ai/camera/FirstPersonState.cpp:305
 // src: modding community (NiQuaternion: four floats)
 struct CameraQuaternion {
-    float w;
-    float x;
-    float y;
-    float z;
+    float m_fW;
+    float m_fX;
+    float m_fY;
+    float m_fZ;
 };
 
 // src: modding community (NiMatrix3: three rows of three floats)
@@ -235,32 +235,32 @@ void NiQuaternion_FromRotation(CameraQuaternion* rotation, const CameraMatrix3* 
 // src: reasoned layout from this function: the first-person node (its rotation at +0x70)
 struct FirstPersonNode {
     uint8_t unk00[0x70];
-    uint8_t rotation[0x30];
+    uint8_t m_kWorld_m_Rotate[0x30];
 };
 
 // src: RTTI (.?AVFirstPersonState@@, a TESCameraState); fields from this function
 struct FirstPersonStateRotationView {
     uint8_t unk00[0x50];
-    FirstPersonNode* node;   // 50
+    FirstPersonNode* p1stPersonCameraObj;   // 50
     uint8_t unk58[8];
-    float unk60;             // 60 (added to the first angle)
-    float unk64;             // 64 (added to the second angle)
+    float fSittingRotation;             // 60 (added to the first angle)
+    float fSittingPitch;             // 64 (added to the second angle)
 };
 
 // src: RTTI (slot 12 of FirstPersonState's vtable); the function's name is not known. Gives the node's rotation with
 // the state's two angle offsets added, or the identity rotation without a node.
 void FirstPersonState_GetRotation(FirstPersonStateRotationView* state, CameraQuaternion* arRotation)
 {
-    if (state->node) {
+    if (state->p1stPersonCameraObj) {
         float x;
         float y;
         float froll;
         y = 0.0f;
         froll = 0.0f;
         x = 0.0f;
-        NiMatrix3_ToEulerAnglesZXY(state->node->rotation, &x, &y, &froll);
-        x += state->unk60;
-        y += state->unk64;
+        NiMatrix3_ToEulerAnglesZXY(state->p1stPersonCameraObj->m_kWorld_m_Rotate, &x, &y, &froll);
+        x += state->fSittingRotation;
+        y += state->fSittingPitch;
         CameraMatrix3 matrix;
         NiMatrix3_FromEulerAnglesZXY(&matrix, x, y, froll);
         NiQuaternion_FromRotation(arRotation, &matrix);
@@ -334,13 +334,13 @@ public:
     uint64_t              unk38;         // 38
     uint64_t              unk40;         // 40
     uint64_t              unk48;         // 48
-    NiAVObject* cameraNode;    // 50
+    NiAVObject* p1stPersonCameraObj;    // 50
 };
 
 void FirstPersonState::GetTranslation(NiPoint3& arTranslation) const
 {
-    if (cameraNode) {
-        arTranslation = cameraNode->m_kWorld_m_Translate;
+    if (p1stPersonCameraObj) {
+        arTranslation = p1stPersonCameraObj->m_kWorld_m_Translate;
         NiPoint3 offset;
         GetGeometryOffset(offset);
         arTranslation -= offset;
@@ -409,7 +409,7 @@ class NiObjectNET : public NiObject
 public:
     BSFixedString m_kName;   // 0x10
     NiTimeController* m_spControllers;   // 0x18
-    NiExtraDataContainer* m_spExtraData;     // 0x20
+    NiExtraDataContainer* pExtra;     // 0x20
 };
 
 // src: PC_PDB_2019 (NiMatrix3: three rows of four floats)
@@ -425,7 +425,7 @@ public:
 class NiMatrix3
 {
 public:
-    NiPoint4 m_aRows[3];
+    NiPoint4 m_pEntry[3];
 };
 
 // src: PC_PDB_2019 (NiTransform: rotation, translation, scale)
@@ -526,12 +526,12 @@ void FirstPersonState::Init3D(NiAVObject& ar3DRoot, NiAVObject* apCameraParent)
 }   // namespace ns_FirstPersonState_Init3D
 
 // @f4 0x141243de0  game/ai/camera/FirstPersonState.cpp:493
-struct Record { unsigned char unknown[0x50]; void* first; void* last; };
+struct Record { unsigned char unknown[0x50]; void* p1stPersonCameraObj; void* p1stPersonFOVControl; };
 
 void FirstPersonState_Clear3D(Record* self)
 {
-    self->first = 0;
-    self->last = 0;
+    self->p1stPersonCameraObj = 0;
+    self->p1stPersonFOVControl = 0;
 }
 
 // @f4 0x141243e00  game/ai/camera/FirstPersonState.cpp:501
@@ -599,80 +599,80 @@ extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
 struct Src {
     uint8_t unk00[0x60];
-    float f60;
-    float f64;
-    float f68;
-    float f6c;
+    float fSittingRotation;
+    float fSittingPitch;
+    float fCurrPitchOffsetMult;
+    float fPrevPitchOffsetMult;
     uint8_t unk70[0x10];
-    uint8_t b80;
-    uint8_t b81;
-    uint8_t b82;
+    uint8_t bCameraOverride;
+    uint8_t bCameraPitchOverride;
+    uint8_t bIsOffsettingPitch;
 };
 
 struct Dst {
     uint8_t unk00[8];
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
 extern "C" void FirstPersonState_SaveGame(Src* src, Dst* apSaveGameBuffer)
 {
-    uint32_t idx = apSaveGameBuffer->size + 4;
-    float f = src->f60;
-    if (idx > apSaveGameBuffer->capacity) {
+    uint32_t idx = apSaveGameBuffer->iBufferPosition + 4;
+    float f = src->fSittingRotation;
+    if (idx > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *reinterpret_cast<float*>(apSaveGameBuffer->data + apSaveGameBuffer->size) = f;
-    apSaveGameBuffer->size = idx;
+    *reinterpret_cast<float*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = f;
+    apSaveGameBuffer->iBufferPosition = idx;
 
     idx += 4;
-    f = src->f64;
-    if (idx > apSaveGameBuffer->capacity) {
+    f = src->fSittingPitch;
+    if (idx > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *reinterpret_cast<float*>(apSaveGameBuffer->data + apSaveGameBuffer->size) = f;
-    apSaveGameBuffer->size = idx;
+    *reinterpret_cast<float*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = f;
+    apSaveGameBuffer->iBufferPosition = idx;
 
     idx += 4;
-    f = src->f68;
-    if (idx > apSaveGameBuffer->capacity) {
+    f = src->fCurrPitchOffsetMult;
+    if (idx > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *reinterpret_cast<float*>(apSaveGameBuffer->data + apSaveGameBuffer->size) = f;
-    apSaveGameBuffer->size = idx;
+    *reinterpret_cast<float*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = f;
+    apSaveGameBuffer->iBufferPosition = idx;
 
     idx += 4;
-    f = src->f6c;
-    if (idx > apSaveGameBuffer->capacity) {
+    f = src->fPrevPitchOffsetMult;
+    if (idx > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *reinterpret_cast<float*>(apSaveGameBuffer->data + apSaveGameBuffer->size) = f;
-    apSaveGameBuffer->size = idx;
+    *reinterpret_cast<float*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = f;
+    apSaveGameBuffer->iBufferPosition = idx;
 
-    uint8_t b0 = src->b80;
+    uint8_t b0 = src->bCameraOverride;
     idx += 1;
-    if (idx > apSaveGameBuffer->capacity) {
+    if (idx > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *(apSaveGameBuffer->data + apSaveGameBuffer->size) = b0;
-    apSaveGameBuffer->size = idx;
+    *(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = b0;
+    apSaveGameBuffer->iBufferPosition = idx;
 
-    uint8_t b1 = src->b81;
+    uint8_t b1 = src->bCameraPitchOverride;
     idx += 1;
-    if (idx > apSaveGameBuffer->capacity) {
+    if (idx > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *(apSaveGameBuffer->data + apSaveGameBuffer->size) = b1;
-    apSaveGameBuffer->size = idx;
+    *(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = b1;
+    apSaveGameBuffer->iBufferPosition = idx;
 
-    uint8_t b2 = src->b82;
+    uint8_t b2 = src->bIsOffsettingPitch;
     idx += 1;
-    if (idx > apSaveGameBuffer->capacity) {
+    if (idx > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *(apSaveGameBuffer->data + apSaveGameBuffer->size) = b2;
-    apSaveGameBuffer->size = idx;
+    *(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = b2;
+    apSaveGameBuffer->iBufferPosition = idx;
 }
 
 // @f4 0x141244330  game/ai/camera/FirstPersonState.cpp:585
@@ -682,27 +682,27 @@ void BGSLoadGameBuffer_LoadDataEndian(FirstPersonStateLoadBuffer* buffer, void* 
 // src: RTTI (.?AVFirstPersonState@@, a camera state); fields from this function
 struct FirstPersonStateLoadView {
     uint8_t unk00[0x60];
-    uint32_t unk60;    // 60
-    uint32_t unk64;    // 64
-    uint32_t unk68;    // 68
-    uint32_t unk6C;    // 6C
+    uint32_t fSittingRotation;    // 60
+    uint32_t fSittingPitch;    // 64
+    uint32_t fCurrPitchOffsetMult;    // 68
+    uint32_t fPrevPitchOffsetMult;    // 6C
     uint8_t unk70[0x10];
-    uint8_t unk80;     // 80
-    uint8_t unk81;     // 81
-    uint8_t unk82;     // 82
+    uint8_t bCameraOverride;     // 80
+    uint8_t bCameraPitchOverride;     // 81
+    uint8_t bIsOffsettingPitch;     // 82
 };
 
 // src: RTTI (slot 15 of FirstPersonState's vtable); the function's name is not known. Reads the 4-byte fields at
 // +0x60 to +0x6C and the bytes at +0x80, +0x81 and +0x82.
 void FirstPersonState_LoadGame(FirstPersonStateLoadView* state, FirstPersonStateLoadBuffer* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->unk60, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->unk64, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->unk68, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->unk6C, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->unk80, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->unk81, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->unk82, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->fSittingRotation, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->fSittingPitch, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->fCurrPitchOffsetMult, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->fPrevPitchOffsetMult, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->bCameraOverride, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->bCameraPitchOverride, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->bIsOffsettingPitch, 1, 1);
 }
 
 // @f4 0x1412443f0  game/ai/camera/FirstPersonState.cpp:597
@@ -740,39 +740,39 @@ public:
     uint64_t              unk10;         // 10
     uint64_t              rCamera;         // 18
     uint64_t              unk20;         // 20
-    NiPoint3              lastPosition;  // 28
-    NiPoint3              offset;        // 34
+    NiPoint3              LastPosition;  // 28
+    NiPoint3              LastFrameSpringVelocity;        // 34
     uint64_t              unk40;         // 40
     uint64_t              unk48;         // 48
-    LocalNiAVObject* cameraNode;    // 50
+    LocalNiAVObject* p1stPersonCameraObj;    // 50
     uint64_t              p1stPersonFOVControl;         // 58
     uint64_t              unk60;         // 60
-    float                 scale68;       // 68
-    float                 scale6C;       // 6C
+    float                 fCurrPitchOffsetMult;       // 68
+    float                 fPrevPitchOffsetMult;       // 6C
     uint32_t              fCurrentPitchOffset;         // 70
     uint32_t              fTargetPitchOffset;         // 74
     uint32_t              fIronSightsAnim;         // 78
-    float                 scale7C;       // 7C
-    bool                  flag80;        // 80
-    bool                  flag81;        // 81
-    bool                  flag82;        // 82
+    float                 DampeningWeight;       // 7C
+    bool                  bCameraOverride;        // 80
+    bool                  bCameraPitchOverride;        // 81
+    bool                  bIsOffsettingPitch;        // 82
 };
 
 void FirstPersonState::Revert(BGSLoadFormBuffer* a_buffer)
 {
-    scale68 = 1.0f;
-    scale6C = 1.0f;
+    fCurrPitchOffsetMult = 1.0f;
+    fPrevPitchOffsetMult = 1.0f;
     fCurrentPitchOffset = 0;
     unk60 = 0;
     fTargetPitchOffset = 0;
-    CopyPoint(offset, NiPoint3_ZERO);
-    scale7C = 1.0f;
-    lastPosition.x = 3.402823466e+38f;
-    lastPosition.y = 3.402823466e+38f;
-    lastPosition.z = 3.402823466e+38f;
-    flag80 = false;
-    flag81 = false;
-    flag82 = true;
+    CopyPoint(LastFrameSpringVelocity, NiPoint3_ZERO);
+    DampeningWeight = 1.0f;
+    LastPosition.x = 3.402823466e+38f;
+    LastPosition.y = 3.402823466e+38f;
+    LastPosition.z = 3.402823466e+38f;
+    bCameraOverride = false;
+    bCameraPitchOverride = false;
+    bIsOffsettingPitch = true;
 }
 }   // namespace ns_FirstPersonState_Revert
 
@@ -800,13 +800,13 @@ public:
 
 class NiMatrix3 {
 public:
-    float entry[3][4];
+    float m_pEntry[3][4];
 };
 
 class NiAVObject {
 public:
     char object[0x70];
-    NiMatrix3 worldRotate;
+    NiMatrix3 m_kWorld_m_Rotate;
 };
 
 class BGSAimModel {
@@ -837,13 +837,13 @@ template <class T>
 class BGSObjectInstanceT {
 public:
     ~BGSObjectInstanceT() {
-        typename T::InstanceData* data = instanceData;
+        typename T::InstanceData* data = spInstanceData;
         if (data && _InterlockedDecrement(&data->refCount) == 0)
             delete data;
     }
 
-    T* object;
-    typename T::InstanceData* instanceData;
+    T* pObject;
+    typename T::InstanceData* spInstanceData;
 };
 
 
@@ -877,9 +877,9 @@ public:
 
 private:
     char cameraState[0x50];
-    NiAVObject* cameraNode;
+    NiAVObject* p1stPersonCameraObj;
     char firstPersonData[0x20];
-    float pitchOffsetMult;
+    float fIronSightsAnim;
 };
 
 // src: PC_PDB_2019 0x141244460
@@ -887,16 +887,16 @@ void FirstPersonState::GetGeometryOffset(NiPoint3& arOffset) const {
     arOffset = NiPoint3_ZERO;
     if (pPlayer_2->IsWeaponDrawn()) {
         const BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
-        if (weapon.object && cameraNode) {
-            const BGSAimModel* aimModel = weapon.instanceData ? weapon.instanceData->aimModel : weapon.object->aimModel;
+        if (weapon.pObject && p1stPersonCameraObj) {
+            const BGSAimModel* aimModel = weapon.spInstanceData ? weapon.spInstanceData->aimModel : weapon.pObject->aimModel;
             if (aimModel) {
                 NiPoint3A rotated;
                 const NiPoint3& point = aimModel->geometryOffset;
-                const NiMatrix3& rotate = cameraNode->worldRotate;
-                rotated.x = point.x * rotate.entry[0][0] + point.y * rotate.entry[1][0] + point.z * rotate.entry[2][0];
-                rotated.y = point.x * rotate.entry[0][1] + point.y * rotate.entry[1][1] + point.z * rotate.entry[2][1];
-                rotated.z = point.x * rotate.entry[0][2] + point.y * rotate.entry[1][2] + point.z * rotate.entry[2][2];
-                const __m128 scaled = _mm_mul_ps(_mm_set1_ps(-pitchOffsetMult), _mm_load_ps(rotated.data));
+                const NiMatrix3& rotate = p1stPersonCameraObj->m_kWorld_m_Rotate;
+                rotated.x = point.x * rotate.m_pEntry[0][0] + point.y * rotate.m_pEntry[1][0] + point.z * rotate.m_pEntry[2][0];
+                rotated.y = point.x * rotate.m_pEntry[0][1] + point.y * rotate.m_pEntry[1][1] + point.z * rotate.m_pEntry[2][1];
+                rotated.z = point.x * rotate.m_pEntry[0][2] + point.y * rotate.m_pEntry[1][2] + point.z * rotate.m_pEntry[2][2];
+                const __m128 scaled = _mm_mul_ps(_mm_set1_ps(-fIronSightsAnim), _mm_load_ps(rotated.data));
                 arOffset.x = scaled.m128_f32[0];
                 arOffset.y = scaled.m128_f32[1];
                 arOffset.z = scaled.m128_f32[2];
@@ -947,10 +947,10 @@ class TESCamera {
 public:
     virtual ~TESCamera();
 
-    uint64_t uiUnk08;   // 0x8
+    uint64_t RotationInput;   // 0x8
     uint64_t uiUnk10;   // 0x10
     uint64_t uiUnk18;   // 0x18
-    uint64_t uiUnk20;   // 0x20
+    uint64_t spCameraRoot;   // 0x20
     BSTSmartPointer<TESCameraState> spCurrentState;   // 0x28
 };
 

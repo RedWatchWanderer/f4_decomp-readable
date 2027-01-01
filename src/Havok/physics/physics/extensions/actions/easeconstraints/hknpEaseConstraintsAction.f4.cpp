@@ -1604,7 +1604,7 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct hknpBodyId
 {
-    unsigned int m_serialAndIndex;
+    unsigned int m_value;
 };
 
 template <class T>
@@ -1745,7 +1745,7 @@ public:
     void* hknpArrayAction_scalar_deleting_dtor(unsigned int auiFlags);
 
     uint8_t unk10[0x18 - 0x10];
-    hkArray<Element, hkContainerHeapAllocator> m_array;
+    hkArray<Element, hkContainerHeapAllocator> m_bodyIds;
 };
 
 // The compiler-generated scalar deleting destructor, written out under the placeholder name.

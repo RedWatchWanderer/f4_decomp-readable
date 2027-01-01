@@ -641,7 +641,7 @@ namespace Scaleform
                 Value* pRetVal;          // 0x00
                 Movie* pMovie;           // 0x08
                 Value* pThis;            // 0x10
-                Value* pArgsWithThis;    // 0x18
+                Value* pArgsWithThisRef;    // 0x18
                 Value* pArgs;            // 0x20
                 unsigned int ArgCount;   // 0x28
                 void* pUserData;         // 0x30
@@ -800,7 +800,7 @@ struct ConsoleCommand {
 class ConsoleLog {
 public:
     uint8_t pad00[0x18];
-    bool bField18;
+    bool bUseConsoleOverlay;
     void PrintLine(const char* apFormat, ...);
 };
 
@@ -849,7 +849,7 @@ void Console::ExecuteCommand(const char* apCommand) {
 
     UI* pUI = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     ConsoleLog* pLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-    pLog->bField18 = !pUI->GetMenuOpen(InterfaceStrings::QConsole());
+    pLog->bUseConsoleOverlay = !pUI->GetMenuOpen(InterfaceStrings::QConsole());
     BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(apCommand);
 
     char processedCommand[1024];
@@ -886,7 +886,7 @@ void Console::ExecuteCommand(const char* apCommand) {
         }
     }
 
-    BSTSingletonSDMBase_pinstanceS_ConsoleLog->bField18 = false;
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->bUseConsoleOverlay = false;
 }
 }   // namespace ns_Console_ExecuteCommand
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -1002,14 +1002,14 @@ public:
     float anglePadding;
     NiPoint3 location;
     float locationPadding;
-    TESForm* baseObject;
+    TESForm* data_pObjectReference;
     unsigned char referenceDataPadding[8];
-    LOADED_REF_DATA* loadedData;
-    BGSInventoryList* inventoryList;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
     BSTSmartPointer<ExtraDataList> spExtraList;
-    unsigned short refScale;
-    unsigned char modelState;
-    bool predestroyed;
+    unsigned short usRefScale;
+    unsigned char eModelState;
+    bool bPredestroyed;
 };
 
 struct ActorState {
@@ -1049,22 +1049,22 @@ struct REFR_LOCK {
     unsigned char cFlags;
     unsigned int uiNumTries;
 };
-struct RefHandle {
-    unsigned int value;
+struct BSPointerHandle_TESObjectREFR {
+    unsigned int iBits;
 };
 struct DoorTeleportData {
     TESObjectCELL* pTransitionCell;
-    RefHandle hLinkedDoor;
+    BSPointerHandle_TESObjectREFR hLinkedDoor;
 };
 template<class T> class NiPointer {
 public:
     T* m_pObject;
 };
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const RefHandle*, NiPointer<TESObjectREFR>&);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle_TESObjectREFR*, NiPointer<TESObjectREFR>&);
 
 struct ResolvedReference {
     TESObjectREFR* object;
-    ResolvedReference(const RefHandle* handle, NiPointer<TESObjectREFR>& resolved)
+    ResolvedReference(const BSPointerHandle_TESObjectREFR* handle, NiPointer<TESObjectREFR>& resolved)
     {
         resolved.m_pObject = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, resolved);
@@ -1077,10 +1077,10 @@ struct ResolvedReference {
     }
 };
 
-class BSString {
+class BSStringT_char_1 {
 public:
-    BSString() : pString(0), sLen(0), sMaxLen(0) {}
-    ~BSString()
+    BSStringT_char_1() : pString(0), sLen(0), sMaxLen(0) {}
+    ~BSStringT_char_1()
     {
         char* buffer = pString;
         if (buffer)
@@ -1092,15 +1092,15 @@ public:
     unsigned short sMaxLen;
 };
 struct PromotionDisplay {
-    bool& first;
-    BSString& text;
+    bool& bfirst;
+    BSStringT_char_1& xMessage;
 };
 
 extern "C" {
-    bool BSStringT_char_1_DynamicMemoryManagementPol_Set(BSString*, const char*, unsigned int);
+    bool BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT_char_1*, const char*, unsigned int);
     BSExtraData* TESObjectREFR_GetExtraData(TESObjectREFR*, unsigned char);
-    BSString& BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(BSString*, const char*);
-    int BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(BSString*, const char*, ...);
+    BSStringT_char_1& BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(BSStringT_char_1*, const char*);
+    int BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(BSStringT_char_1*, const char*, ...);
     BSExtraData* BaseExtraList_GetExtraData(const BaseExtraList*, unsigned char);
     BSExtraData* ExtraDataList_GetPersistentCell(const ExtraDataList*);
     int REFR_LOCK_GetLockLevel(const REFR_LOCK*, const TESObjectREFR*);
@@ -1114,7 +1114,7 @@ extern "C" {
     int TESObjectREFR_GetValue(const TESObjectREFR*);
     DoorTeleportData* TESObjectREFR_GetTeleport(const TESObjectREFR*);
     REFR_LOCK* TESObjectREFR_GetLock(const TESObjectREFR*);
-    const RefHandle* AIProcess_GetCurrentFurniture(const AIProcess*, RefHandle*);
+    const BSPointerHandle_TESObjectREFR* AIProcess_GetCurrentFurniture(const AIProcess*, BSPointerHandle_TESObjectREFR*);
     unsigned int AIProcess_GetFurnitureIndex(const AIProcess*);
     bool PlayerCharacter_IsFriendAnOwner(const PlayerCharacter*, const TESForm*, int);
     bool BSTArray_TESForm_BSTArrayHeapAllocator_ForEach_lambda_02321fea(const PromotedRefOwners*, const PromotionDisplay&);
@@ -1138,7 +1138,7 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
     DebugText::Instance(true)->DeleteAllDebugText();
 
     if (aspREFR.m_pObject) {
-        BSString xMessage;
+        BSStringT_char_1 xMessage;
         DebugText::Instance(true)->Print("", x, static_cast<float>(top), 2, -1, -1.0f, 0, 0);
 
         if (DebugText_bFullHelp) {
@@ -1147,7 +1147,7 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
             NiPointer<TESObjectREFR> splinkedDoor;
             const Actor* actor = Actor::FromReference(aspREFR.m_pObject);
             if (actor && actor->pCurrentProcess) {
-                RefHandle handle;
+                BSPointerHandle_TESObjectREFR handle;
                 ResolvedReference furniture(AIProcess_GetCurrentFurniture(actor->pCurrentProcess, &handle), spfurn);
                 if (furniture.object) {
                     const unsigned int formID = furniture.object->iFormID;
@@ -1195,11 +1195,11 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
 
             const Actor* seated = static_cast<const Actor*>(aspREFR.m_pObject);
             if (Actor::FromReference(aspREFR.m_pObject) && seated->movementState.GetSitSleepState()) {
-                RefHandle current;
-                if (AIProcess_GetCurrentFurniture(seated->pCurrentProcess, &current)->value == 0) {
+                BSPointerHandle_TESObjectREFR current;
+                if (AIProcess_GetCurrentFurniture(seated->pCurrentProcess, &current)->iBits == 0) {
                     BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&xMessage, "Furniture 'UNKNOWN' (UNKNOWN) index %u", AIProcess_GetFurnitureIndex(seated->pCurrentProcess));
                 } else {
-                    RefHandle handle;
+                    BSPointerHandle_TESObjectREFR handle;
                     ResolvedReference furniture(AIProcess_GetCurrentFurniture(seated->pCurrentProcess, &handle), spfur);
                     if (furniture.object) {
                         const unsigned int formID = furniture.object->iFormID;
@@ -1235,7 +1235,7 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
             if (TESObjectREFR_GetTeleport(aspREFR.m_pObject)) {
                 DoorTeleportData* teleport = TESObjectREFR_GetTeleport(aspREFR.m_pObject);
                 TESObjectCELL* cell = DoorTeleportData_GetTeleportCell(teleport);
-                RefHandle handle = teleport->hLinkedDoor;
+                BSPointerHandle_TESObjectREFR handle = teleport->hLinkedDoor;
                 ResolvedReference door(&handle, splinkedDoor);
                 const char* cellName = "Unknown";
                 const char* doorName = cellName;
@@ -2400,11 +2400,11 @@ unsigned int RemoveAllEqual_TESObjectREFR(BSTArray<BSPointerHandle<TESObjectREFR
 namespace ns_BSStringUtilities_SplitString_BSScrapArrayAllocator {
 class NiAVObject;
 
-struct SplitString
+struct BSStringT_char_1
 {
-    char* data;
-    uint16_t first;
-    uint16_t second;
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 };
 
 struct StringArray : BSScrapArrayAllocator, BSTArrayBase
@@ -2438,7 +2438,7 @@ void BSStringUtilities_SplitString_BSScrapArrayAllocator(char* apString, const c
     char* buffer = static_cast<char*>(buff.pPtr);
     strcpy_s(buffer, size, apString);
 
-    SplitString* elem = static_cast<SplitString*>(arSplitStrings.data);
+    BSStringT_char_1* elem = static_cast<BSStringT_char_1*>(arSplitStrings.data);
     if (elem != 0)
     {
         uint32_t count = arSplitStrings.size;
@@ -2448,13 +2448,13 @@ void BSStringUtilities_SplitString_BSScrapArrayAllocator(char* apString, const c
             char* zero = 0;
             do
             {
-                char* p = elem->data;
+                char* p = elem->pString;
                 if (p != 0)
                 {
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, 0);
-                    elem->data = zero;
+                    elem->pString = zero;
                 }
                 ++elem;
                 --remaining;
@@ -2476,10 +2476,10 @@ void BSStringUtilities_SplitString_BSScrapArrayAllocator(char* apString, const c
             if (abAllowEmptyFields || *buffer != 0)
             {
                 int zero = 0;
-                SplitString value;
-                value.data = reinterpret_cast<char*>(static_cast<intptr_t>(zero));
-                value.first = static_cast<uint16_t>(zero);
-                value.second = static_cast<uint16_t>(zero);
+                BSStringT_char_1 value;
+                value.pString = reinterpret_cast<char*>(static_cast<intptr_t>(zero));
+                value.sLen = static_cast<uint16_t>(zero);
+                value.sMaxLen = static_cast<uint16_t>(zero);
                 BSStringT_char_1_DynamicMemoryManagementPol_Set(&value, buffer, 0);
 
                 ArrayFunctor functor;
@@ -2489,27 +2489,27 @@ void BSStringUtilities_SplitString_BSScrapArrayAllocator(char* apString, const c
                     static_cast<int>(arSplitStrings.capacity), zero + 0x10));
                 functor.vtable = &BSTArrayBase_IAllocatorFunctor_vftable;
 
-                SplitString* result = static_cast<SplitString*>(arSplitStrings.data) + index;
+                BSStringT_char_1* result = static_cast<BSStringT_char_1*>(arSplitStrings.data) + index;
                 if (result != 0)
                 {
-                    result->first = value.first;
-                    uint16_t second = value.second;
-                    value.first = 0;
-                    value.second = 0;
-                    result->second = second;
-                    char* data = value.data;
-                    value.data = 0;
-                    result->data = data;
+                    result->sLen = value.sLen;
+                    uint16_t second = value.sMaxLen;
+                    value.sLen = 0;
+                    value.sMaxLen = 0;
+                    result->sMaxLen = second;
+                    char* data = value.pString;
+                    value.pString = 0;
+                    result->pString = data;
                 }
                 else
                 {
-                    char* data = value.data;
+                    char* data = value.pString;
                     if (data != 0)
                     {
                         if (MemoryManager_Instance_uiinitFence != 2)
                             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, data, 0);
-                        value.data = 0;
+                        value.pString = 0;
                     }
                 }
             }
@@ -2521,10 +2521,10 @@ void BSStringUtilities_SplitString_BSScrapArrayAllocator(char* apString, const c
 
     if (abAllowEmptyFields || *buffer != 0)
     {
-        SplitString value;
-        value.data = 0;
-        value.first = 0;
-        value.second = 0;
+        BSStringT_char_1 value;
+        value.pString = 0;
+        value.sLen = 0;
+        value.sMaxLen = 0;
         BSStringT_char_1_DynamicMemoryManagementPol_Set(&value, buffer, 0);
 
         ArrayFunctor functor;
@@ -2533,27 +2533,27 @@ void BSStringUtilities_SplitString_BSScrapArrayAllocator(char* apString, const c
         uint32_t index = static_cast<uint32_t>(BSTArrayBase_AddUninitialized(&arSplitStrings.size, &functor,
             static_cast<int>(arSplitStrings.capacity), 0x10));
 
-        SplitString* result = static_cast<SplitString*>(arSplitStrings.data) + index;
+        BSStringT_char_1* result = static_cast<BSStringT_char_1*>(arSplitStrings.data) + index;
         if (result != 0)
         {
-            result->first = value.first;
-            uint16_t second = value.second;
-            value.first = 0;
-            value.second = 0;
-            result->second = second;
-            char* data = value.data;
-            value.data = 0;
-            result->data = data;
+            result->sLen = value.sLen;
+            uint16_t second = value.sMaxLen;
+            value.sLen = 0;
+            value.sMaxLen = 0;
+            result->sMaxLen = second;
+            char* data = value.pString;
+            value.pString = 0;
+            result->pString = data;
         }
         else
         {
-            char* data = value.data;
+            char* data = value.pString;
             if (data != 0)
             {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, data, 0);
-                value.data = 0;
+                value.pString = 0;
             }
         }
     }
@@ -2783,7 +2783,7 @@ extern TESQuest* Console_pScopeQuest;
 class Script : public TESForm {
     unsigned char scriptState[0x58];
 public:
-    TESQuest* parentQuest;
+    TESQuest* pParentQuest;
     unsigned char runtimeState[0x20];
     Script() { Script_ctor(this); }
 };
@@ -2794,8 +2794,8 @@ struct ConsoleCommand {
     ConsoleCommand() {
         command.SetTemporary();
         result.SetTemporary();
-        command.parentQuest = Console_pScopeQuest;
-        result.parentQuest = Console_pScopeQuest;
+        command.pParentQuest = Console_pScopeQuest;
+        result.pParentQuest = Console_pScopeQuest;
     }
 };
 

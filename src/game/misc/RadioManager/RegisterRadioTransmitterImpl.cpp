@@ -98,13 +98,13 @@ static const float kInvalidFreq = 0.0f;
 struct RADIO_DATA {
     RADIO_DATA()
     {
-        fFrequency = kInvalidFreq;
+        fRadioStation = kInvalidFreq;
         fMinWeakSignalRange = kInvalidFreq;
         fMaxWeakSignalRange = 0;
         bIgnoreDistanceCheck = false;
     }
 
-    float fFrequency;
+    float fRadioStation;
     float fMinWeakSignalRange;
     uint32_t fMaxWeakSignalRange;
     bool bIgnoreDistanceCheck;
@@ -606,15 +606,15 @@ struct TransmitterData {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t pFlags;
-    uint64_t unk18;
+    uint64_t SceneMap_pTerminator;
     uint64_t unk20;
     float fMinRange;
     float fMaxRange;
-    ObjectRefHandle hTransRef;
-    ObjectRefHandle hSourceRef;
-    float fFrequency;
-    uint16_t usRefCount;
-    bool bDetected;
+    ObjectRefHandle hRef;
+    ObjectRefHandle hRepeaterSource;
+    float fFreq;
+    uint16_t usRegCount;
+    bool bPlayerDetected;
 };
 
 struct ReceiverData {
@@ -622,14 +622,14 @@ struct ReceiverData {
     void ReceiverData_SetTunedFreq(float afFrequency);
 
     BSTHashMap<ObjectRefHandle, RangeInfo*, BSTDefaultScatterTable> RangeMap;
-    uint64_t unk30;
+    uint64_t hStatic;
     uint64_t unk38;
-    uint64_t unk40;
-    float fTunedFrequency;
-    float fFrequency;
+    uint64_t pOutputModel;
+    float fTunedFreq;
+    float fCurrFreq;
     uint64_t unk50;
-    uint32_t unk58;
-    bool bActive;
+    uint32_t fFreqStatic;
+    bool bEnabled;
 };
 
 
@@ -642,8 +642,8 @@ struct ReceiverUpdateFunctor {
     {
         (void)key;
         ReceiverData* preceiver = value;
-        if (preceiver->bActive) {
-            float fdelta = preceiver->fFrequency - ffreq;
+        if (preceiver->bEnabled) {
+            float fdelta = preceiver->fCurrFreq - ffreq;
             float fdistance;
             // Q14: the arms of the tests below are equal; the split is kept for register allocation
             if ((__int64)preceiver < 0) {
@@ -654,26 +654,26 @@ struct ReceiverUpdateFunctor {
             if (fdistance <= BGSAudio::QDefaultSpeedOfSound()) {
                 if ((__int64)preceiver < 0) {
                     float fcurrent;
-                    if (preceiver->fTunedFrequency == kInvalidFreq) {
+                    if (preceiver->fTunedFreq == kInvalidFreq) {
                         if ((int)hRepeat.handle < 0) {
-                            if (preceiver->bActive) {
+                            if (preceiver->bEnabled) {
                                 fcurrent = FLT_MAX;
                             } else {
                                 fcurrent = FLT_MAX;
                             }
                         } else {
-                            if (preceiver->bActive) {
+                            if (preceiver->bEnabled) {
                                 fcurrent = FLT_MAX;
                             } else {
                                 fcurrent = FLT_MAX;
                             }
                         }
                     } else {
-                        fcurrent = fabsf(preceiver->fFrequency - preceiver->fTunedFrequency);
+                        fcurrent = fabsf(preceiver->fCurrFreq - preceiver->fTunedFreq);
                     }
                     if (fdistance < fcurrent) {
                         if ((int)hRepeat.handle < 0) {
-                            if (preceiver->bActive) {
+                            if (preceiver->bEnabled) {
                                 if (preceiver->ReceiverData_UpdateRangeInfo(hNewTrans, *pRadioData, hRepeat, 0).bInRange)
                                     preceiver->ReceiverData_SetTunedFreq(ffreq);
                             } else {
@@ -687,10 +687,10 @@ struct ReceiverUpdateFunctor {
                     }
                 } else {
                     float fcurrent;
-                    if (preceiver->fTunedFrequency == kInvalidFreq) {
+                    if (preceiver->fTunedFreq == kInvalidFreq) {
                         fcurrent = FLT_MAX;
                     } else {
-                        fcurrent = fabsf(preceiver->fFrequency - preceiver->fTunedFrequency);
+                        fcurrent = fabsf(preceiver->fCurrFreq - preceiver->fTunedFreq);
                     }
                     if (fdistance < fcurrent) {
                         if ((int)hRepeat.handle < 0) {
@@ -734,7 +734,7 @@ void RegisterRadioTransmitterImpl(TESObjectREFR& arTransmitterRef, unsigned int 
         return;
     if (apTransmitterToRepeat && !apTransmitterToRepeat->spExtraList.pPtr->HasType(0x64))
         return;
-    if (!(radioData.fFrequency > 0.0f))
+    if (!(radioData.fRadioStation > 0.0f))
         return;
 
     ObjectRefHandle hnewTransRef = arTransmitterRef.GetHandle();
@@ -754,27 +754,27 @@ void RegisterRadioTransmitterImpl(TESObjectREFR& arTransmitterRef, unsigned int 
             return;
     }
 
-    const float ffrequency = radioData.fFrequency;
+    const float ffrequency = radioData.fRadioStation;
     TransmitterData* pnewTransData = 0;
     TransmitterMap_2.GetAt(hnewTransRef, pnewTransData);
     if (pnewTransData) {
-        if (pnewTransData->hSourceRef.handle && pnewTransData->hSourceRef != hrepeatRef) {
+        if (pnewTransData->hRepeaterSource.handle && pnewTransData->hRepeaterSource != hrepeatRef) {
             RepeaterData* poldRepeaterData;
-            if (RepeaterMap_2.GetAt(pnewTransData->hSourceRef, poldRepeaterData))
+            if (RepeaterMap_2.GetAt(pnewTransData->hRepeaterSource, poldRepeaterData))
                 poldRepeaterData->kTransmitters.RemoveAt(hnewTransRef);
         }
     } else {
         pnewTransData = TransmitterDataCache.StaticObjectCache_TransmitterData_64_Acquire();
-        pnewTransData->hTransRef = hnewTransRef;
-        pnewTransData->fFrequency = ffrequency;
+        pnewTransData->hRef = hnewTransRef;
+        pnewTransData->fFreq = ffrequency;
         TransmitterMap_2.SetAtTransmitter(hnewTransRef, pnewTransData);
     }
-    pnewTransData->hSourceRef = hrepeatRef;
+    pnewTransData->hRepeaterSource = hrepeatRef;
     // Q14: equal arms, kept for register allocation
     if ((int)hrepeatRef.handle < 0)
-        pnewTransData->usRefCount = apTransmitterToRepeat ? 1 : pnewTransData->usRefCount + 1;
+        pnewTransData->usRegCount = apTransmitterToRepeat ? 1 : pnewTransData->usRegCount + 1;
     else
-        pnewTransData->usRefCount = apTransmitterToRepeat ? 1 : pnewTransData->usRefCount + 1;
+        pnewTransData->usRegCount = apTransmitterToRepeat ? 1 : pnewTransData->usRegCount + 1;
 
     RepeaterData* prepeaterData;
     if (RepeaterMap_2.Lookup(hnewTransRef, prepeaterData)) {

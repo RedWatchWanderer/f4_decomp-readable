@@ -210,7 +210,7 @@ public:
     uint64_t unkC8;
     hkbTransitionEffect* m_currentTransitionEffect;  // src: reasoned name
     const hkbStateMachine* m_parentStateMachine;                // src: reasoned name
-    const hkbBehaviorGraph* m_patchedBindingsGraph;  // src: reasoned name
+    const hkbBehaviorGraph* m_referenceBehavior;  // src: reasoned name
 };
 
 // src: PC_PDB_2019 0x141eee7d0
@@ -222,8 +222,8 @@ void hkbManualSelectorTransitionEffect::activate(const hkbContext& context)
     m_eventMode = m_currentTransitionEffect->m_eventMode;
     m_defaultEventMode = context.getCharacter()->getProjectData()->m_defaultEventMode;
 
-    if (m_patchedBindingsGraph != 0 && m_currentTransitionEffect->m_variableBindingSet != 0) {
-        m_currentTransitionEffect->computePatchedBindings(context, *m_patchedBindingsGraph);
+    if (m_referenceBehavior != 0 && m_currentTransitionEffect->m_variableBindingSet != 0) {
+        m_currentTransitionEffect->computePatchedBindings(context, *m_referenceBehavior);
     }
 
     m_currentTransitionEffect->m_fromGenerator = m_fromGenerator;
@@ -409,24 +409,24 @@ extern "C" void hkStringPtr_operator_assign_char(void* self, const char* str);
 // src: modding community
 struct Validator {
     uint8_t pad[0xa8];
-    void** effects;
+    void** m_transitionEffects_m_data;
     int count;
     uint8_t pad2[4];
-    uint8_t max;
+    uint8_t m_selectedIndex;
 };
 
 bool Validate(Validator* self, void* dummy, void* out) {
     int n = self->count;
     int64_t i = 0;
     if (n > 0) {
-        void** p = self->effects;
+        void** p = self->m_transitionEffects_m_data;
         while (i < n) {
             if (!*p) { hkStringPtr_operator_assign_char(out, "All Transition Effects must be assigned."); return false; }
             ++p; ++i;
         }
     }
     if (n == 0) { hkStringPtr_operator_assign_char(out, "You must have at least one Transition Effect."); return false; }
-    if ((int)self->max >= n) { hkStringPtr_operator_assign_char(out, "The selection Id is outside the available Transition Effects."); return false; }
+    if ((int)self->m_selectedIndex >= n) { hkStringPtr_operator_assign_char(out, "The selection Id is outside the available Transition Effects."); return false; }
     return true;
 }
 
@@ -564,15 +564,15 @@ class hkbManualSelectorTransitionEffect : public hkbTransitionEffect
 public:
     virtual bool isDone();
 
-    void* m_pTransitionEffects;                   // 0xa8, hkArray of the effects to choose from
-    int m_numTransitionEffects;                   // 0xb0
-    int m_transitionEffectsCapacity;              // 0xb4
+    void* m_transitionEffects_m_data;                   // 0xa8, hkArray of the effects to choose from
+    int m_transitionEffects_m_size;                   // 0xb0
+    int m_transitionEffects_m_capacityAndFlags;              // 0xb4
     unsigned char m_selectedIndex;                // 0xb8
-    hkbCustomIdSelector* m_pIndexSelector;                       // 0xc0, hkRefPtr to the selector
+    hkbCustomIdSelector* m_indexSelector;                       // 0xc0, hkRefPtr to the selector
     unsigned char m_currentTransitionEffectIndex; // 0xc8
     hkbTransitionEffect* m_currentTransitionEffect;  // 0xd0
-    const hkbStateMachine* m_pParentStateMachine;            // 0xd8
-    const hkbBehaviorGraph* m_pReferenceBehavior;             // 0xe0
+    const hkbStateMachine* m_parentStateMachine;            // 0xd8
+    const hkbBehaviorGraph* m_referenceBehavior;             // 0xe0
 };
 
 // The effect is done once the effect it handed the work to is done; while no effect has been
@@ -929,13 +929,13 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_size; // +0x8
 };
 
 
 void hkArrayBase_hkbTransitionEffect_clear(Object* apArg1)
 {
-    apArg1->m8 = 0;
+    apArg1->m_size = 0;
 }
 
 // @f4 0x141eef210  Havok/common/base/container/array/hkarray.h:343

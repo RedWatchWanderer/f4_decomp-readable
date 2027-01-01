@@ -82,8 +82,8 @@ struct StringNodeRef {
   }
 };
 struct DisplayObjectMember {
-  StringNodeRef name;
-  FlashValue value;
+  StringNodeRef Key;
+  FlashValue mValue;
 };
 
 struct __declspec(align(16)) DisplayInfo {
@@ -102,18 +102,18 @@ public:
   BSGFxDisplayObject *pParentDisplayObject;
   unsigned __int64 InitialState;
   struct DisplayObjectInit {
-    DisplayInfo InitDisplayInfo;
+    DisplayInfo initDisplayInfo;
     BSFixedStringCS symbolName, instanceName;
     int depth;
-    DisplayObjectMember *data;
-    size_t size, capacity;
+    DisplayObjectMember *initArgs_Data_Data;
+    size_t initArgs_Data_Size, initArgs_Data_Policy;
     DisplayObjectInit();
     __forceinline ~DisplayObjectInit() throw() {
-      DisplayObjectMember *member = data + size - 1;
-      for (size_t i = size; i; --i, --member)
+      DisplayObjectMember *member = initArgs_Data_Data + initArgs_Data_Size - 1;
+      for (size_t i = initArgs_Data_Size; i; --i, --member)
         member->~DisplayObjectMember();
-      if (data)
-        HeapFree(data);
+      if (initArgs_Data_Data)
+        HeapFree(initArgs_Data_Data);
     }
   };
   virtual ~BSGFxDisplayObject();
@@ -147,7 +147,7 @@ public:
       allocator.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
       new (static_cast<BSGFxShaderFXTarget **>(data) + index) BSGFxShaderFXTarget *(target);
     }
-  } targets;
+  } ShaderFXObjectsA;
   unsigned colors[2];
   BSGFxShaderFXTarget(const FlashValue &);
   BSGFxShaderFXTarget(BSGFxDisplayObject &, const DisplayObjectInit &);
@@ -211,18 +211,18 @@ HUDActiveEffectsDisplay::HUDActiveEffectsDisplay(const FlashValue &arFlashObject
       bInPowerArmorMode(false) {
   BSGFxDisplayObject::DisplayObjectInit SubObjectsInit;
   SubObjectsInit.symbolName = ClipFlashClass;
-  SubObjectsInit.InitDisplayInfo.SetAlpha(100.0);
-  SubObjectsInit.InitDisplayInfo.SetVisible(false);
-  SubObjectsInit.InitDisplayInfo.SetX(0.0);
-  SubObjectsInit.InitDisplayInfo.SetY(0.0);
+  SubObjectsInit.initDisplayInfo.SetAlpha(100.0);
+  SubObjectsInit.initDisplayInfo.SetVisible(false);
+  SubObjectsInit.initDisplayInfo.SetX(0.0);
+  SubObjectsInit.initDisplayInfo.SetY(0.0);
   float y = 0.0f;
   for (unsigned int i = 0; i < MaxNumClips; ++i) {
     y -= ClipHeight;
-    SubObjectsInit.InitDisplayInfo.SetX(y);
+    SubObjectsInit.initDisplayInfo.SetX(y);
     ActiveEffectClipsA.push_back(new BSGFxShaderFXTarget(ClipHolderInternal_mc, SubObjectsInit));
     BSGFxShaderFXTarget *pClip = ActiveEffectClipsA.back();
     BSGFxDisplayObjectScopedUpdate(*pClip).ScaleToHeight(ClipHeight);
-    targets.AddTarget(pClip);
+    ShaderFXObjectsA.AddTarget(pClip);
     y -= ClipSpacer;
   }
 }
@@ -307,7 +307,7 @@ public:
     uint64_t unk30;
     uint64_t unk38;
     uint64_t pParentDisplayObject;
-    uint64_t unk48;
+    uint64_t InitialState;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
@@ -373,7 +373,7 @@ public:
         bool hasValue;
     };
 
-    OptionalValue value;
+    OptionalValue EventDataStruct_OptionalValue;
 };
 
 struct ValueEventSourceStandIn
@@ -497,7 +497,7 @@ public:
         uint8_t acStorage[sizeof(T)];
         uint64_t uiAlign;
     };
-    bool bHasValue;
+    bool hasValue;
 
     T& Value() { return *reinterpret_cast<T*>(acStorage); }
     const T& Value() const { return *reinterpret_cast<const T*>(acStorage); }
@@ -508,15 +508,15 @@ template <>
 BSTOptional<PlayerActiveEffectIcons>& BSTOptional<PlayerActiveEffectIcons>::operator=(const BSTOptional& arRHS)
 {
     if (&arRHS != this) {
-        if (arRHS.bHasValue) {
-            if (bHasValue) {
+        if (arRHS.hasValue) {
+            if (hasValue) {
                 Value() = arRHS.Value();
             } else {
                 ::new (acStorage) PlayerActiveEffectIcons(arRHS.Value());
-                bHasValue = true;
+                hasValue = true;
             }
-        } else if (bHasValue) {
-            bHasValue = false;
+        } else if (hasValue) {
+            hasValue = false;
         }
     }
     return *this;
@@ -623,21 +623,21 @@ class BSTOptional {
 public:
     BSTOptional& operator=(const BSTOptional& rhs) {
         if (&rhs != this) {
-            if (rhs.bHasValue) {
-                if (bHasValue) {
+            if (rhs.hasValue) {
+                if (hasValue) {
                     value = rhs.value;
                 } else {
                     ::new (&value) T(rhs.value);
-                    bHasValue = true;
+                    hasValue = true;
                 }
-            } else if (bHasValue) {
-                bHasValue = false;
+            } else if (hasValue) {
+                hasValue = false;
             }
         }
         return *this;
     }
     T value;          // 00
-    bool bHasValue;   // 20
+    bool hasValue;   // 20
 };
 template <class Evt>
 class BSTValueEventSink {
@@ -646,19 +646,19 @@ public:
 private:
     void OnEventReceived(const BSTOptional<PlayerActiveEffectIcons>& arRHS);
 public:
-    BSTOptional<PlayerActiveEffectIcons> optValue;   // 08
-    bool bChanged;                                   // 30
+    BSTOptional<PlayerActiveEffectIcons> EventDataStruct_OptionalValue;   // 08
+    bool EventDataStruct_EventReceived;                                   // 30
     uint8_t unk31;
     uint16_t unk32;
     uint32_t unk34;
-    BSSpinLock kLock;                                // 38
+    BSSpinLock DataLock;                                // 38
 };
 
 // src: PC_PDB_2019 0x140a09490
 template <>
 void BSTValueEventSink<PlayerActiveEffectIconsEvent>::OnEventReceived(const BSTOptional<PlayerActiveEffectIcons>& arRHS) {
-    BSAutoLock<BSSpinLock> kLocker(kLock);
-    optValue = arRHS;
-    bChanged = true;
+    BSAutoLock<BSSpinLock> kLocker(DataLock);
+    EventDataStruct_OptionalValue = arRHS;
+    EventDataStruct_EventReceived = true;
 }
 }   // namespace ns_BSTValueEventSink_PlayerActiveEffectIconsEvent_OnEventReceived

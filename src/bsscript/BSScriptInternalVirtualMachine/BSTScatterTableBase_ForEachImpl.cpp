@@ -47,18 +47,18 @@ class BSTScatterTableBase {
 public:
     typedef typename Traits::EntryType Entry;
     char pad0[4];
-    unsigned int size;
+    unsigned int uiSize;
     char pad1[0x18];
-    Entry* table;
+    Entry* pTable;
 
     template <class F>
     __forceinline void ForEachImpl(F const& aFunctor) const
     {
         Entry* p = 0;
         Entry* end1 = 0;
-        if (table) {
-            p = table;
-            end1 = table + size;
+        if (pTable) {
+            p = pTable;
+            end1 = pTable + uiSize;
             bool done = false;
             do {
                 if (p >= end1) { done = true; break; }
@@ -66,7 +66,7 @@ public:
                 p += 1;
             } while (!done);
         }
-        Entry* end2 = table ? table + size : 0;
+        Entry* end2 = pTable ? pTable + uiSize : 0;
         if (p != end2) {
             do {
                 aFunctor(p->key, p->value);
@@ -120,9 +120,9 @@ void BSTScatterTableBase_ForEachImpl_lambda_53908e77(TargetTable const* self, Du
 {
     TargetTable::Entry* p = 0;
     TargetTable::Entry* end1 = 0;
-    if (self->table) {
-        p = self->table;
-        end1 = self->table + self->size;
+    if (self->pTable) {
+        p = self->pTable;
+        end1 = self->pTable + self->uiSize;
         bool done = false;
         do {
             if (p >= end1) { done = true; break; }
@@ -130,7 +130,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_53908e77(TargetTable const* self, Du
             p += 1;
         } while (!done);
     }
-    TargetTable::Entry* end2 = self->table ? self->table + self->size : 0;
+    TargetTable::Entry* end2 = self->pTable ? self->pTable + self->uiSize : 0;
     if (p != end2) {
         do {
             aFunctor(p->key, p->value);

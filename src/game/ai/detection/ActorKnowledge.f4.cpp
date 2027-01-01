@@ -41,21 +41,21 @@ public:
     unsigned char pad_000c[4];
 };
 
-struct ActorHandle {
+struct BSPointerHandle_Actor {
     unsigned int iBits;
-    ActorHandle() : iBits(0) {}
+    BSPointerHandle_Actor() : iBits(0) {}
 };
 
 template <class T>
 struct NiPointer {
-    T* ptr;
-    NiPointer() : ptr(0) {}
+    T* m_pObject;
+    NiPointer() : m_pObject(0) {}
 };
 
 struct BSSpinLock {
-    uint32_t owningThread;
-    volatile uint32_t lockCount;
-    BSSpinLock() : owningThread(0), lockCount(0) {}
+    uint32_t OwningThread;
+    volatile uint32_t uiLockCount;
+    BSSpinLock() : OwningThread(0), uiLockCount(0) {}
 };
 
 enum FIGHT_REACTION {
@@ -72,8 +72,8 @@ public:
     ActorKnowledge();
     virtual ~ActorKnowledge();
 
-    ActorHandle hOwner;
-    ActorHandle hTarget;
+    BSPointerHandle_Actor hOwner;
+    BSPointerHandle_Actor hTarget;
     FIGHT_REACTION eFactionFightReaction;
     AITimeStamp fShouldAttackTargetTimeStamp;
     float fDamagePerSecond;
@@ -166,13 +166,13 @@ class Actor
 {
 public:
     char cUnk00[0x28];
-    unsigned int uiRefCount;   // +0x28: BSHandleRefObject's count, the handle index above its low ten bits
+    unsigned int m_uiRefCount;   // +0x28: BSHandleRefObject's count, the handle index above its low ten bits
 };
 
 // A handle for an object: the null handle for an object that is being destroyed (no references left).
 inline BSPointerHandle<Actor> MakeActorHandle(Actor* apActor)
 {
-    if (apActor && !(apActor->uiRefCount & 0x3FF))
+    if (apActor && !(apActor->m_uiRefCount & 0x3FF))
         return BSUntypedPointerHandle_21_5_hNull;
     return BSPointerHandleManagerInterface<Actor, HandleManager>::CreateHandle(apActor);
 }
@@ -185,28 +185,28 @@ class ActorKnowledge : public NiRefObject
 public:
     ActorKnowledge(Actor* apActor, Actor* apTarget);
 
-    BSPointerHandle<Actor> hActor;          // +0x10
+    BSPointerHandle<Actor> hOwner;          // +0x10
     BSPointerHandle<Actor> hTarget;         // +0x14
-    unsigned int uiUnk18;
-    float fUnk1C;
-    float fUnk20;
-    DetectionState* pUnk28;
-    BSTArray<ActorKnowledgeEntry*, BSTArrayHeapAllocator> kEntries;   // +0x30
-    unsigned int uiUnk48;
-    float fUnk4C;
-    InitializedSpinLock kLock;              // +0x50
+    unsigned int eFactionFightReaction;
+    float fShouldAttackTargetTimeStamp;
+    float fDamagePerSecond;
+    DetectionState* spDetectionState;
+    BSTArray<ActorKnowledgeEntry*, BSTArrayHeapAllocator> ListenerArray;   // +0x30
+    unsigned int iFlags;
+    float fDetectionQueuedTimeStamp;
+    InitializedSpinLock Lock;              // +0x50
 };
 
 // src: PC_PDB_2019 0x140f5d2b0
 ActorKnowledge::ActorKnowledge(Actor* apOwner, Actor* apTarget) :
-    uiUnk18(4),
-    fUnk1C(-FLT_MAX),
-    fUnk20(-FLT_MAX),
-    pUnk28(0),
-    uiUnk48(0),
-    fUnk4C(-FLT_MAX)
+    eFactionFightReaction(4),
+    fShouldAttackTargetTimeStamp(-FLT_MAX),
+    fDamagePerSecond(-FLT_MAX),
+    spDetectionState(0),
+    iFlags(0),
+    fDetectionQueuedTimeStamp(-FLT_MAX)
 {
-    hActor = MakeActorHandle(apOwner);
+    hOwner = MakeActorHandle(apOwner);
     hTarget = MakeActorHandle(apTarget);
 }
 }   // namespace ns_ActorKnowledge_ctor_Actor
@@ -520,7 +520,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
 class AITimeStamp {
 public:
   void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
-  float fTime;
+  float fTimeStamp;
 };
 
 class DetectionState {
@@ -629,17 +629,17 @@ struct Array
 struct ActorKnowledge
 {
     uint8_t unk00[0x30];
-    Array items;
+    Array ListenerArray;
     uint8_t unk48[0x50 - 0x48];
-    BSSpinLock lock;
+    BSSpinLock Lock;
 
     void ActorKnowledge_ForceAddDetectionListener(RefObject* object);
 };
 
 void ActorKnowledge::ActorKnowledge_ForceAddDetectionListener(RefObject* apListener)
 {
-    AutoLock guard(&lock);
-    items.push_back(apListener);
+    AutoLock guard(&Lock);
+    ListenerArray.push_back(apListener);
 }
 }   // namespace ns_ActorKnowledge_ForceAddDetectionListener
 

@@ -14,7 +14,7 @@ class PlayerCharacter;
 class BGSInventoryItem {
 public:
     TESBoundObject* pObject;
-    class Stack* pStack;
+    class Stack* spStackData;
     bool IsEquipped(unsigned int index) const throw(); // Q14: The inventory read introduces no exception frame.
     unsigned int SumStackCounts() const throw(); // Q14: The inventory read introduces no exception frame.
 };
@@ -87,7 +87,7 @@ void TESObjectREFR_AddInventoryItem(TESObjectREFR*, TESBoundObject*, const Extra
 class TBO_InstanceData {
 public:
     virtual ~TBO_InstanceData();
-    long refCount;
+    long uiRefCount;
 };
 
 // src: PC_PDB_2019, BGSObjectInstance constructor and equip manager signature.
@@ -96,12 +96,12 @@ public:
     BGSObjectInstance(TESForm*, TBO_InstanceData*);
     ~BGSObjectInstance()
     {
-        TBO_InstanceData* data = instanceData;
-        if (data && _InterlockedDecrement(&data->refCount) == 0)
+        TBO_InstanceData* data = spInstanceData;
+        if (data && _InterlockedDecrement(&data->uiRefCount) == 0)
             delete data;
     }
-    TESForm* object;
-    TBO_InstanceData* instanceData;
+    TESForm* pObject;
+    TBO_InstanceData* spInstanceData;
 };
 
 // src: PC_PDB_2019, EquipObject.
@@ -132,12 +132,12 @@ public:
 template <class Char, int Size, class MemoryPolicy>
 class BSStringT {
 public:
-    BSStringT() : text(0), length(0), capacity(0) {}
+    BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
     int SPrintF(const Char*, ...) throw(); // Q14: Formatting introduces no exception frame.
 
-    Char* text;
-    unsigned short length;
-    unsigned short capacity;
+    Char* pString;
+    unsigned short sLen;
+    unsigned short sMaxLen;
 };
 
 namespace SendHUDMessage {
@@ -224,7 +224,7 @@ bool Script::EquipItemFunction(const SCRIPT_PARAMETER* apParameters, const char*
                     BSStringT<char, -1, DynamicMemoryManagementPol> pstring;
                     const char* fullName = TESFullName::GetFullName(reinterpret_cast<TESForm*>(pItem));
                     pstring.SPrintF("%s %s", fullName, sEquipItemOnPlayer.uValue.str);
-                    char* const message = pstring.text;
+                    char* const message = pstring.pString;
                     SendHUDMessage::ShowHUDMessage(message ? message : "", 0, true, true);
                     pPlayer_2->UpdatePlayer3d();
                     if (message) {

@@ -112,14 +112,14 @@ class TESQuest;
 struct STARTSCENEACTIONDATA {
   STARTSCENEACTIONDATA() {
     pScene = 0;
-    usStartPhase = 0;
-    pUnk10 = 0;
+    usSceneStartPhase = 0;
+    pParentQuest = 0;
   }
   static void *operator new(size_t aSize) { return MemoryManager::Allocate(aSize); }
   BGSScene *pScene;
-  unsigned short usStartPhase;
-  TESQuest* pUnk10;
-  TESCondition StartSceneConditions;
+  unsigned short usSceneStartPhase;
+  TESQuest* pParentQuest;
+  TESCondition SceneConditions;
 };
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -183,11 +183,11 @@ bool BGSSceneActionStartScene::Load(TESFile *apFile) {
     case CHUNK_INTT:
     case CHUNK_ACTV:
       if (pdata)
-        bResult = apFile->GetChunkData(&pdata->usStartPhase, 2);
+        bResult = apFile->GetChunkData(&pdata->usSceneStartPhase, 2);
       break;
     case CHUNK_CITC:
       if (pdata)
-        pdata->StartSceneConditions.LoadCompact(apFile);
+        pdata->SceneConditions.LoadCompact(apFile);
       break;
     case CHUNK_HTID:
       bEndSceneSayGreeting = true;
@@ -639,7 +639,7 @@ public:
     void RunEndScript(BGSScene* apScene, unsigned int auiPhaseIndex);
 
     char pad00[0x10];
-    unsigned short usFlags;
+    unsigned short iPhaseFlags;
 };
 
 extern TESObjectREFR* pPlayer_2;
@@ -742,7 +742,7 @@ void BGSSceneActionStartScene::StartAction(BGSScene* apParentScene)
     if (phaseIndex < apParentScene->PhasesA.size)
     {
         BGSScenePhase* phase = apParentScene->PhasesA[phaseIndex];
-        if (phase && !static_cast<bool>((phase->usFlags >> 1) & 1))
+        if (phase && !static_cast<bool>((phase->iPhaseFlags >> 1) & 1))
             phase->RunEndScript(apParentScene, phaseIndex);
     }
 

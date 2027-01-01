@@ -30,9 +30,9 @@ class CombatGroupMergedEvent
 {
 public:
     CombatGroupMergedEvent(CombatGroup* newGroup, CombatGroup* oldGroup)
-        : pNewGroup(newGroup), pOldGroup(oldGroup) {}
-    CombatGroup* pNewGroup;
-    CombatGroup* pOldGroup;
+        : rNewGroup(newGroup), rMergingGroup(oldGroup) {}
+    CombatGroup* rNewGroup;
+    CombatGroup* rMergingGroup;
 };
 
 class CombatEventSource
@@ -107,14 +107,14 @@ public:
     CombatHandlePtr(const ActorHandle& handle)
     {
         ActorHandle copy = handle;
-        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(copy, owner);
-        pointer = owner;
+        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(copy, spObject);
+        pObject = spObject;
     }
-    operator T*() const { return pointer; }
-    T* operator->() const { return pointer; }
+    operator T*() const { return pObject; }
+    T* operator->() const { return pObject; }
 private:
-    NiPointer<T> owner;
-    T* pointer;
+    NiPointer<T> spObject;
+    T* pObject;
 };
 
 

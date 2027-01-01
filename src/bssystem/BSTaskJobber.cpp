@@ -20,7 +20,7 @@ namespace ns_BSTaskJobber_Task_ctor {
 // Reference: saved FNV four-word reset constructor; target named vtable and16-byte zeroed payload independently verified.
 // src: original RTTI ??_7Task@BSTaskJobber@@6B@. Explicit ABI storage view.
 extern const unsigned char BSTaskJobber_Task_vftable[];
-struct Fields {void* first;void* second;};
+struct Fields {void* pNext;void* pOwner;};
 namespace BSTaskJobber {
 struct Task {const void* vtable;Fields fields;Task* BSTaskJobber_Task_ctor();};
 Task* Task::BSTaskJobber_Task_ctor(){vtable=BSTaskJobber_Task_vftable;memset(&fields,0,sizeof(fields));return this;}
@@ -50,15 +50,15 @@ void* BSTaskJobber_YieldTask(void* owner, void* task);
 
 struct Task {
     void* unk00;   // 00
-    void* unk08;   // 08
-    void* owner;   // 10
+    void* pNext;   // 08
+    void* pOwner;   // 10
     void* TaskYield();
 };
 
 // src: reasoned; BSTaskJobber_YieldTask on the task owner with the task. Name unknown.
 void* Task::TaskYield()
 {
-    return BSTaskJobber_YieldTask(owner, this);
+    return BSTaskJobber_YieldTask(pOwner, this);
 }
 }   // namespace ns_BSTaskJobber_Task_TaskYield
 
@@ -206,28 +206,28 @@ struct Task {
 // The lock owner.  src: reasoned name
 struct BSTaskJobber {
     uint8_t m_pad000[0x30];
-    Task* m_pField30;    // +0x30
+    Task* ppYieldingTaskTail;    // +0x30
     uint8_t m_pad038[0x10];
-    volatile long m_lLock48; // +0x48
+    volatile long kListProtect; // +0x48
     bool AttachTask(Task* node);
 };
 
 // Pushes the node under the spin lock.  src: reasoned name
 bool BSTaskJobber::AttachTask(Task* apTask)
 {
-    bool acquired = _InterlockedCompareExchange(&m_lLock48, 1, 0) == 0;
+    bool acquired = _InterlockedCompareExchange(&kListProtect, 1, 0) == 0;
     if (acquired) {
         _mm_mfence();
 
         apTask->m_pField10 = this;
         apTask->m_pField8 = 0;
 
-        Task* pOld = m_pField30;
+        Task* pOld = ppYieldingTaskTail;
         pOld->m_pField0 = apTask;
-        m_pField30 = (Task*)((char*)apTask + 8);
+        ppYieldingTaskTail = (Task*)((char*)apTask + 8);
 
         _mm_mfence();
-        _InterlockedExchange(&m_lLock48, 0);
+        _InterlockedExchange(&kListProtect, 0);
     }
 
     return acquired;
@@ -238,9 +238,9 @@ bool BSTaskJobber::AttachTask(Task* apTask)
 namespace ns_BSTaskJobber_ForceProcess {
 struct BSNonReentrantSpinLock
 {
-    volatile long lLock;
-    bool TryLock() { bool ok = _InterlockedCompareExchange(&lLock, 1, 0) == 0; if (ok) _mm_mfence(); return ok; }
-    void Unlock() { _mm_mfence(); _InterlockedExchange(&lLock, 0); }
+    volatile long uiLock;
+    bool TryLock() { bool ok = _InterlockedCompareExchange(&uiLock, 1, 0) == 0; if (ok) _mm_mfence(); return ok; }
+    void Unlock() { _mm_mfence(); _InterlockedExchange(&uiLock, 0); }
 };
 
 struct BSPrecisionTimer { static long long GetTimer(); };
@@ -347,23 +347,23 @@ struct SpinWait {
 
 class BSNonReentrantSpinLock {
 public:
-    volatile long lLock;
+    volatile long uiLock;
     void Lock();
     void Acquire() {
         SpinWait kSpin;
-        while (_InterlockedCompareExchange(&lLock, 1, 0) != 0)
+        while (_InterlockedCompareExchange(&uiLock, 1, 0) != 0)
             kSpin.Wait();
         _mm_mfence();
     }
     bool TryLock() {
-        bool bLocked = _InterlockedCompareExchange(&lLock, 1, 0) == 0;
+        bool bLocked = _InterlockedCompareExchange(&uiLock, 1, 0) == 0;
         if (bLocked)
             _mm_mfence();
         return bLocked;
     }
     void Unlock() {
         _mm_mfence();
-        _InterlockedExchange(&lLock, 0);
+        _InterlockedExchange(&uiLock, 0);
     }
 };
 
@@ -470,16 +470,16 @@ struct BSTaskJobber
     uint64_t unk00;
     void* unk08;
     void* unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t* unk30;
-    uint32_t unk38;
-    uint32_t unk3c;
+    uint64_t pJobListAddingHeads;
+    uint64_t ppJobListAddingTails;
+    uint64_t pYieldingTaskHead;
+    uint64_t* ppYieldingTaskTail;
+    uint32_t uiMaxJobs;
+    uint32_t uiWhichJoblistAdding;
     uint32_t unk40;
     uint32_t unk44;
-    uint32_t lock2;
-    uint32_t lock1;
+    uint32_t kListProtect;
+    uint32_t kAddProtect;
     void Reset();
 };
 
@@ -507,7 +507,7 @@ static inline void Unlock(uint32_t* lock, uint32_t zero)
 
 void BSTaskJobber::Reset()
 {
-    uint32_t* firstLock = &lock1;
+    uint32_t* firstLock = &kAddProtect;
     Lock(firstLock, 1, 0);
 
     if (BSJobs_JobList_IsSubmitted(unk08))
@@ -516,15 +516,15 @@ void BSTaskJobber::Reset()
     if (BSJobs_JobList_IsSubmitted(unk10))
         BSJobs_JobList_Wait(unk10);
 
-    unk3c = 0;
+    uiWhichJoblistAdding = 0;
     unk40 = 0;
     unk44 = 0;
 
-    uint32_t* secondLock = &lock2;
+    uint32_t* secondLock = &kListProtect;
     Lock(secondLock, 1, 0);
 
-    unk30 = &unk28;
-    unk28 = 0;
+    ppYieldingTaskTail = &pYieldingTaskHead;
+    pYieldingTaskHead = 0;
 
     Unlock(secondLock, 0);
     Unlock(firstLock, 0);
@@ -563,10 +563,10 @@ public:
     class Task;
 
     uint8_t pad00[0x08];
-    BSJobs::JobList* jobLists[2];
+    BSJobs::JobList* pJobListA[2];
     uint8_t pad18[0x24];
-    uint32_t activeListIndex;
-    uint32_t listCounts[2];
+    uint32_t uiWhichJoblistAdding;
+    uint32_t uiAddedCount[2];
 
 private:
     bool AddTaskJob(Task* apTask);
@@ -576,22 +576,22 @@ private:
 };
 
 struct TaskJobberLambda {
-    BSTaskJobber* jobber;
+    BSTaskJobber* __this;
 };
 
 // src: PC_PDB_2019 0x141b61340
 bool BSTaskJobber_lambda_224d95ed_operator_call(const TaskJobberLambda* self, BSTaskJobber::Task* apTask) {
-    bool bresult = self->jobber->AddTaskJob(apTask);
+    bool bresult = self->__this->AddTaskJob(apTask);
     if (!bresult) {
-        BSTaskJobber* jobber = self->jobber;
-        uint32_t idx = jobber->activeListIndex;
-        if (jobber->listCounts[idx] != 0) {
-            jobber->jobLists[idx]->Submit(0, false);
-            jobber->activeListIndex ^= 1;
-            jobber->listCounts[jobber->activeListIndex] = 0;
+        BSTaskJobber* jobber = self->__this;
+        uint32_t idx = jobber->uiWhichJoblistAdding;
+        if (jobber->uiAddedCount[idx] != 0) {
+            jobber->pJobListA[idx]->Submit(0, false);
+            jobber->uiWhichJoblistAdding ^= 1;
+            jobber->uiAddedCount[jobber->uiWhichJoblistAdding] = 0;
         }
-        if (self->jobber->GetJobListAvailable()) {
-            return self->jobber->AddTaskJob(apTask);
+        if (self->__this->GetJobListAvailable()) {
+            return self->__this->AddTaskJob(apTask);
         }
     }
     return bresult;
@@ -606,7 +606,7 @@ struct BSTaskJobber
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* m18; // +0x18
+    void* pJobListAddingHeads; // +0x18
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -617,7 +617,7 @@ void* MemoryManager_UpdateInitState(void*, void*);
 
 BSTaskJobber* BSTaskJobber_scalar_deleting_dtor(BSTaskJobber* apArg1, int apArg2)
 {
-    void* value = apArg1->m18;
+    void* value = apArg1->pJobListAddingHeads;
     apArg1->m0 = BSTaskJobber_vftable;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -758,10 +758,10 @@ extern "C" bool BSJobs_JobList_TryWait(void* ptr);
 
 struct BSTaskJobber {
     void* pad0;
-    void* slots[2];
+    void* pJobListA[2];
     uint8_t unk18[0x24];
     uint32_t uiWhichJoblistAdding;
-    uint32_t unk40[2];
+    uint32_t uiAddedCount[2];
 };
 
 extern "C" bool BSTaskJobber_GetJobListAvailable(BSTaskJobber* self)
@@ -769,15 +769,15 @@ extern "C" bool BSTaskJobber_GetJobListAvailable(BSTaskJobber* self)
     uint32_t uiwhich = self->uiWhichJoblistAdding;
     BSTaskJobber* rbx = self;
     void** rsi = &self->pad0 + uiwhich;
-    if (BSJobs_JobList_IsSubmitted(self->slots[uiwhich])) {
+    if (BSJobs_JobList_IsSubmitted(self->pJobListA[uiwhich])) {
         if (!BSJobs_JobList_TryWait(rsi[1])) {
             uiwhich ^= 1;
-            if (BSJobs_JobList_IsSubmitted(rbx->slots[uiwhich])) {
-                if (!BSJobs_JobList_TryWait(rbx->slots[uiwhich])) {
+            if (BSJobs_JobList_IsSubmitted(rbx->pJobListA[uiwhich])) {
+                if (!BSJobs_JobList_TryWait(rbx->pJobListA[uiwhich])) {
                     return false;
                 }
             }
-            rbx->unk40[uiwhich] = 0;
+            rbx->uiAddedCount[uiwhich] = 0;
             rbx->uiWhichJoblistAdding = uiwhich;
         }
     }

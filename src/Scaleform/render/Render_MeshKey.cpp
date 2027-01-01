@@ -34,19 +34,19 @@ __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_4294967295_0_0_0() {
 struct CountedRecord
 {
 	CountedRecord() :
-		first(0),
-		second(0),
+		pKeySet(0),
+		pMesh(0),
 		count(0),
-		refCount(1)
+		UseCount(1)
 	{
 	}
 
 	uint64_t unk00;     // 00
 	uint64_t unk08;     // 08
-	void* first;        // 10
-	void* second;       // 18
+	void* pKeySet;        // 10
+	void* pMesh;       // 18
 	uint32_t count;     // 20
-	uint32_t refCount;  // 24
+	uint32_t UseCount;  // 24
 };
 
 CountedRecord* Scaleform_Construct_Scaleform_Render_MeshKey(void* a_memory)
@@ -137,18 +137,18 @@ struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 
 // A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Ptr_Scaleform_Render_MeshKeyManager {
+    Object* pObject;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_MeshKeyManager_ctor(Object* other);
+    Scaleform_Ptr_Scaleform_Render_MeshKeyManager* Scaleform_Ptr_Scaleform_Render_MeshKeyManager_ctor(Object* other);
 };
 
 // Takes a reference to the new object.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_MeshKeyManager_ctor(Object* pobj)
+Scaleform_Ptr_Scaleform_Render_MeshKeyManager* Scaleform_Ptr_Scaleform_Render_MeshKeyManager::Scaleform_Ptr_Scaleform_Render_MeshKeyManager_ctor(Object* pobj)
 {
     if (pobj)
         Scaleform_RefCountImpl_AddRef(pobj);
-    object = pobj;
+    pObject = pobj;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_MeshKeyManager_ctor
@@ -162,8 +162,8 @@ struct MeshKeySet
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* m18; // +0x18
-    void* m20; // +0x20
+    void* pManager; // +0x18
+    void* pDelegate; // +0x20
     unsigned char m28; // +0x28
 };
 
@@ -183,8 +183,8 @@ void* Scaleform_Render_MeshKeySet_ctor(MeshKeySet* apArg1, void* manager, void* 
     {
         Scaleform_RefCountImpl_AddRef(manager, manager, provider);
     }
-    (&apArg1->m18)[0] = manager;
-    apArg1->m20 = provider;
+    (&apArg1->pManager)[0] = manager;
+    apArg1->pDelegate = provider;
     Object2* sub = (Object2*)&apArg1->m28;
     sub->m0 = &apArg1->m28;
     sub->m8 = sub;
@@ -222,7 +222,7 @@ struct MeshKeySet
 {
 	char* p0;
 	char pad08[0x10];
-	unsigned __int64 u18;
+	unsigned __int64 pManager;
 };
 
 class MemoryHeap
@@ -254,7 +254,7 @@ MeshKeySet* Scaleform_Render_MeshKeySet_scalar_deleting_dtor(MeshKeySet* apThis,
 {
 	apThis->p0 = Scaleform_Render_MeshKeySet_vftable;
 	Scaleform_Render_MeshKeySet_DestroyAllKeys();
-	unsigned __int64 u182 = apThis->u18;
+	unsigned __int64 u182 = apThis->pManager;
 	if (u182)
 	{
 	Scaleform_RefCountImpl_Release(u182);
@@ -403,18 +403,18 @@ public:
     virtual void Release();  // 10
 };
 
-struct Object {
-    MeshProvider* object;  // 00
+struct Scaleform_Ptr_Scaleform_Render_MeshProvider {
+    MeshProvider* pObject;  // 00
 
     void Scaleform_Ptr_Scaleform_Render_MeshProvider_Clear();
 };
 
-void Object::Scaleform_Ptr_Scaleform_Render_MeshProvider_Clear()
+void Scaleform_Ptr_Scaleform_Render_MeshProvider::Scaleform_Ptr_Scaleform_Render_MeshProvider_Clear()
 {
-    if (object) {
-        object->Release();
+    if (pObject) {
+        pObject->Release();
     }
-    object = 0;
+    pObject = 0;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_MeshProvider_Clear
 
@@ -543,7 +543,7 @@ struct Result0;
 struct Result0
 {
 	char pad00[0x24];
-	unsigned int u24;
+	unsigned int UseCount;
 };
 
 Result0* Scaleform_Render_MeshKeySet_findMatchingKey(unsigned __int64, unsigned int, unsigned int, unsigned __int64, unsigned __int64);
@@ -555,7 +555,7 @@ void Scaleform_Render_MeshKeyManager_CreateMatchingKey(void*, unsigned __int64 a
 	Result0* v0 = findMatchingKey;
 	if (v0)
 	{
-	++v0->u24;
+	++v0->UseCount;
 	return;
 	}
 	Scaleform_Render_MeshKeySet_CreateKey(auiArg1, auiArg4, (unsigned int)auiArg3);
@@ -880,7 +880,7 @@ class MeshBase : public RefCountVImpl
 {
 public:
     char pad08[0x58 - 8];
-    GpuBuffer* pBuffer;           // 0x58
+    GpuBuffer* pProvider;           // 0x58
 };
 
 class MeshKey
@@ -918,9 +918,9 @@ void MeshKeySet::DestroyKey(MeshKey* key)
     MeshBase* mesh = key->pMesh;
     if (mesh)
     {
-        if (mesh->pBuffer)
-            mesh->pBuffer->Release();
-        mesh->pBuffer = 0;
+        if (mesh->pProvider)
+            mesh->pProvider->Release();
+        mesh->pProvider = 0;
         if (key->pMesh)
             key->pMesh->Scaleform_RefCountImpl_Release();
         key->pMesh = 0;
@@ -1138,8 +1138,8 @@ struct MeshKeySet
 	void* m_00;                  // 00
 	void* m_08;                  // 08
 	void* m_10;                  // 10
-	void* m_18;                  // 18
-	MeshProvider_KeySupport* m_shared;  // 20
+	void* pManager;                  // 18
+	MeshProvider_KeySupport* pDelegate;  // 20
 
 	void Scaleform_Render_MeshKeySet_GetFillData(void* a_first, void* a_second, void* a_third, void* a_fourth);
 };
@@ -1147,7 +1147,7 @@ struct MeshKeySet
 // Forwards to slot 11 of the shared part's interface.
 void MeshKeySet::Scaleform_Render_MeshKeySet_GetFillData(void* data, void* layer, void* fillIndex, void* meshGenFlags)
 {
-	m_shared->m_interface.Slot11(data, layer, fillIndex, meshGenFlags);
+	pDelegate->m_interface.Slot11(data, layer, fillIndex, meshGenFlags);
 }
 }   // namespace ns_Scaleform_Render_MeshKeySet_GetFillData
 
@@ -1309,8 +1309,8 @@ struct MeshKeySet
 	void* m_00;                  // 00
 	void* m_08;                  // 08
 	void* m_10;                  // 10
-	void* m_18;                  // 18
-	MeshProvider_KeySupport* m_shared;  // 20
+	void* pManager;                  // 18
+	MeshProvider_KeySupport* pDelegate;  // 20
 
 	void Scaleform_Render_MeshKeySet_GetLayerCount();
 };
@@ -1318,7 +1318,7 @@ struct MeshKeySet
 // Forwards to slot 9 of the shared part's interface.
 void MeshKeySet::Scaleform_Render_MeshKeySet_GetLayerCount()
 {
-	m_shared->m_interface.GetLayerCount();
+	pDelegate->m_interface.GetLayerCount();
 }
 }   // namespace ns_Scaleform_Render_MeshKeySet_GetLayerCount
 
@@ -1411,7 +1411,7 @@ namespace Scaleform
 
             void* unknown10;
             MeshKeyManager* pManager;            // +0x18
-            MeshProvider_KeySupport* pProvider;  // +0x20
+            MeshProvider_KeySupport* pDelegate;  // +0x20
             void* keysPrev;                      // +0x28: the list of this set's keys
             void* keysNext;
         };
@@ -1423,7 +1423,7 @@ namespace Scaleform
 bool Scaleform::Render::MeshKeySet::HitTestShape(const Scaleform::Matrix2x4F& m, float x, float y, float morphRatio,
                                                  StrokeGenerator* gen, const ToleranceParams* tol) const
 {
-    return pProvider->HitTestShape(m, x, y, morphRatio, gen, tol);
+    return pDelegate->HitTestShape(m, x, y, morphRatio, gen, tol);
 }
 }   // namespace ns_Scaleform_Render_MeshKeySet_HitTestShape
 
@@ -1463,13 +1463,13 @@ struct MeshKeySet
     bool Scaleform_Render_MeshKeySet_IsValid() const;
 
     uint8_t unk00[0x20];
-    void* value; // 0x20
+    void* pDelegate; // 0x20
 };
 
 // Compares the field with zero.
 bool MeshKeySet::Scaleform_Render_MeshKeySet_IsValid() const
 {
-    return value != NULL;
+    return pDelegate != NULL;
 }
 }   // namespace ns_Scaleform_Render_MeshKeySet_IsValid
 
@@ -1710,26 +1710,26 @@ struct Vtbl {
 struct MeshKey {
     uint64_t unk00;
     uint64_t unk08;
-    void* unk10;
-    void* unk18;
-    uint16_t unk20;
-    uint16_t unk22;
-    uint32_t unk24;
+    void* pKeySet;
+    void* pMesh;
+    uint16_t Size;
+    uint16_t Flags;
+    uint32_t UseCount;
 };
 
 extern "C" void Scaleform_Render_MeshKey_Release(MeshKey* self)
 {
-    if (--self->unk24 != 0) {
+    if (--self->UseCount != 0) {
         return;
     }
-    void* p = self->unk18;
+    void* p = self->pMesh;
     if (p != nullptr) {
         Vtbl* vtbl = *reinterpret_cast<Vtbl**>(p);
-        if (!vtbl->unk08(p) && (self->unk22 & 0x110) == 0) {
+        if (!vtbl->unk08(p) && (self->Flags & 0x110) == 0) {
             return;
         }
     }
-    Scaleform_Render_MeshKeySet_DestroyKey(self->unk10, self);
+    Scaleform_Render_MeshKeySet_DestroyKey(self->pKeySet, self);
 }
 }   // namespace ns_Scaleform_Render_MeshKey_Release
 

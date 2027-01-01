@@ -97,9 +97,9 @@ namespace BSModelDB {
     struct DBTraits {
         // How a model is loaded.  src: PC_PDB_2019 (class name); layout src: reasoned
         struct ArgsType {
-            ArgsType() : uiLODFadeMult(0), uiLoadLevel(0), bPrepareAfterLoad(true), bFaceGenModel(false),
+            ArgsType() : eLODFadeMult(0), uiLoadLevel(0), bPrepareAfterLoad(true), bFaceGenModel(false),
                          bPostProcess(true), bLoadTextures(true), bUseErrorMarker(true), bAllowBlocking(true) {}
-            uint32_t uiLODFadeMult;
+            uint32_t eLODFadeMult;
             uint32_t uiLoadLevel;
             bool bPrepareAfterLoad : 1;
             bool bFaceGenModel : 1;

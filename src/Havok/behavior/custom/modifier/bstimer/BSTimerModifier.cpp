@@ -190,10 +190,10 @@ class hkbNode;
 class hkbEvent
 {
 public:
-    uint32_t id;                      // 0x00
+    uint32_t m_id;                      // 0x00
     char pad04[4];
-    hkbEventPayload* payload;                    // 0x08
-    void* sender;                     // 0x10
+    hkbEventPayload* m_payload;                    // 0x08
+    void* m_sender;                     // 0x10
 };
 
 class hkbModifier
@@ -219,9 +219,9 @@ public:
 
     float m_alarmTimeSeconds;             // 0x58
     char pad5c[4];
-    uint32_t m_alarmEventId;              // 0x60
+    uint32_t m_alarmEvent_m_id;              // 0x60
     char pad64[4];
-    hkbEventPayload* m_alarmEventPayload;            // 0x68
+    hkbEventPayload* m_alarmEvent_m_payload;            // 0x68
     uint8_t m_resetAlarm;                 // 0x70
     char pad71[3];
     float m_secondsElapsed;               // 0x74
@@ -233,18 +233,18 @@ void BSTimerModifier::update(const hkbContext& context, float timestep)
     float newTime = m_secondsElapsed + timestep;
     if (m_secondsElapsed <= m_alarmTimeSeconds && !(m_alarmTimeSeconds >= newTime))
     {
-        if (m_alarmEventId != 0xffffffff)
+        if (m_alarmEvent_m_id != 0xffffffff)
         {
             hkbSymbolIdMap* listener = context.m_behavior->m_eventIdMap;
             hkbEventQueue* queue = context.m_eventQueue;
             if (!queue)
                 queue = context.m_character->m_eventQueue;
             hkbEvent event;
-            event.id = m_alarmEventId;
-            event.payload = m_alarmEventPayload;
-            event.sender = this;
+            event.m_id = m_alarmEvent_m_id;
+            event.m_payload = m_alarmEvent_m_payload;
+            event.m_sender = this;
             if (listener)
-                event.id = listener->GetId();
+                event.m_id = listener->GetId();
             queue->enqueue(event);
         }
         if (m_resetAlarm)
@@ -283,16 +283,16 @@ struct BSTimerModifier
 struct Object2
 {
     uint8_t pad0[0x50];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0x7];
-    int m58; // +0x58
+    int m_alarmTimeSeconds; // +0x58
     uint8_t pad5c[0x4];
-    int m60; // +0x60
+    int m_alarmEvent_m_id; // +0x60
     uint8_t pad64[0x4];
-    void* m68; // +0x68
-    unsigned char m70; // +0x70
+    void* m_alarmEvent_m_payload; // +0x68
+    unsigned char m_resetAlarm; // +0x70
     uint8_t pad71[0x3];
-    int m74; // +0x74
+    int m_secondsElapsed; // +0x74
 };
 
 extern unsigned char hkbModifier_vftable[];
@@ -338,17 +338,17 @@ BSTimerModifier::BSTimerModifier(Object2* mod)
 {
     hkbNode_ctor(this, mod);
     this->m0 = hkbModifier_vftable;
-    this->m_enable_m_bool = mod->m50;
+    this->m_enable_m_bool = mod->m_enable;
     this->m0 = BSTimerModifier_vftable;
-    this->m_alarmTimeSeconds = mod->m58;
-    int value = mod->m60;
+    this->m_alarmTimeSeconds = mod->m_alarmTimeSeconds;
+    int value = mod->m_alarmEvent_m_id;
     this->m_alarmEvent_m_payload = 0;
     this->m_alarmEvent_m_id = value;
-    void* value3 = mod->m68;
-    if (mod->m68 != 0)
+    void* value3 = mod->m_alarmEvent_m_payload;
+    if (mod->m_alarmEvent_m_payload != 0)
     {
-        void* value2 = mod->m68;
-        HkAddReference(mod->m68);
+        void* value2 = mod->m_alarmEvent_m_payload;
+        HkAddReference(mod->m_alarmEvent_m_payload);
         value3 = value2;
     }
     if (this->m_alarmEvent_m_payload != 0)
@@ -356,8 +356,8 @@ BSTimerModifier::BSTimerModifier(Object2* mod)
         HkRemoveReference(this->m_alarmEvent_m_payload);
     }
     this->m_alarmEvent_m_payload = value3;
-    this->m_resetAlarm_m_bool = mod->m70;
-    int value4 = mod->m74;
+    this->m_resetAlarm_m_bool = mod->m_resetAlarm;
+    int value4 = mod->m_secondsElapsed;
     this->m_userData |= 2;
     this->m_secondsElapsed = value4;
 }

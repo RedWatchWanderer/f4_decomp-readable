@@ -292,7 +292,7 @@ public:
 
     void* hkbHandIkControlsModifier_scalar_deleting_dtor(unsigned int auiFlags);
 
-    hkArray<Element_58, hkContainerHeapAllocator> m_array58;
+    hkArray<Element_58, hkContainerHeapAllocator> m_hands;
 };
 
 // The compiler-generated vector deleting destructor, written out under the placeholder name.

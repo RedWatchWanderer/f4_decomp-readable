@@ -30,7 +30,7 @@ struct TrianglePoint {
 };
 
 struct BarycentricWeights {
-    float a, b, c;
+    float x, y, z;
 };
 
 extern unsigned S2_ChargenUtils;  // initialized
@@ -97,12 +97,12 @@ bool ComputeEquilateralTriangleWeights(BarycentricWeights &arkOutWeight, const T
     }
     const float first = (fdot11 * fdot02 - fdot01 * fdot12) * finvDenom;
     const float second = (fdot00 * fdot12 - fdot01 * fdot02) * finvDenom;
-    arkOutWeight.a = first;
-    arkOutWeight.b = second;
-    arkOutWeight.c = 1.0f - first - second;
-    return arkOutWeight.a >= -0.0001f && arkOutWeight.a <= 1.0001f &&
-           arkOutWeight.b >= -0.0001f && arkOutWeight.b <= 1.0001f &&
-           arkOutWeight.c >= -0.0001f && arkOutWeight.c <= 1.0001f;
+    arkOutWeight.x = first;
+    arkOutWeight.y = second;
+    arkOutWeight.z = 1.0f - first - second;
+    return arkOutWeight.x >= -0.0001f && arkOutWeight.x <= 1.0001f &&
+           arkOutWeight.y >= -0.0001f && arkOutWeight.y <= 1.0001f &&
+           arkOutWeight.z >= -0.0001f && arkOutWeight.z <= 1.0001f;
 }
 
 // @f4 0x140cad1b0  game/misc/ChargenUtils.cpp:289
@@ -357,10 +357,10 @@ public:
     float GetMorphSliderValue(unsigned int auiSliderID) const;
     void SetMorphSliderValue(unsigned int auiSliderID, float afValue);
     // src: reasoned name (the race from the NPC's race form component)
-    TESRace* GetRace() const { return pRace; }
+    TESRace* GetRace() const { return pFormRace; }
 
     uint8_t pad_020[0x1b8 - 0x20];   // the actor-base components before TESRaceForm's race
-    TESRace* pRace;                   // 0x1b8
+    TESRace* pFormRace;                   // 0x1b8
 };
 
 namespace BGSCharacterMorph
@@ -551,7 +551,7 @@ private:
     }
 
     char characterData[0x60];
-    const TESNPC* npc;
+    const TESNPC* pTargetNPC;
     char regionData[0x290];
     FacialMorphPresetTable facialMorphPresets;
 };
@@ -568,7 +568,7 @@ float BGSChargenUtils::GetFacialMorphPresetValue(unsigned int auiRegionID, unsig
             const unsigned int count = presets->size;
             for (unsigned int index = 0; index < count; ++index) {
                 const unsigned int sliderID = (*presets)[index].sliderID;
-                value = npc->GetMorphSliderValue(sliderID);
+                value = pTargetNPC->GetMorphSliderValue(sliderID);
                 if (value != 0.0f) {
                     aruiActivePresetIndex = index;
                     break;
@@ -1093,17 +1093,17 @@ public:
 };
 
 struct CompareMapFunctor {
-    const BSTHashMap<uint32_t, float>& otherMap;
-    bool& bEqual;
+    const BSTHashMap<uint32_t, float>& arHashMapComp;
+    bool& bsame;
 };
 
 // src: PC_PDB_2019 0x140cb2910
 int ChargenUtils_lambda_a826d946_operator_call(const CompareMapFunctor* self, const uint32_t& CurKey, const float& CurValue)
 {
     float otherValue;
-    if (!self->otherMap.GetAt(CurKey, otherValue) || otherValue != CurValue)
-        self->bEqual = false;
-    return self->bEqual != false;
+    if (!self->arHashMapComp.GetAt(CurKey, otherValue) || otherValue != CurValue)
+        self->bsame = false;
+    return self->bsame != false;
 }
 }   // namespace ns_ChargenUtils_lambda_a826d946_operator_call
 

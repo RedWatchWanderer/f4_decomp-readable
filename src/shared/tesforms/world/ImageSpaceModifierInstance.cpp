@@ -160,19 +160,19 @@ ImageSpaceModifierInstanceForm::ImageSpaceModifierInstanceForm(TESImageSpaceModi
 struct ImageSpaceModifierInstanceForm_IsExpired_Object
 {
     uint8_t unk00[0x20];
-    float unk20;
-    void* unk28;
+    float fAge;
+    void* pImageSpaceMod;
 };
 
 extern "C" void TESImageSpaceModifier_IsExpired(void* rcx, float xmm1);
 
 extern "C" void ImageSpaceModifierInstanceForm_IsExpired(ImageSpaceModifierInstanceForm_IsExpired_Object* rcx)
 {
-    void* obj = rcx->unk28;
+    void* obj = rcx->pImageSpaceMod;
 
     if (obj != nullptr)
     {
-        float val = rcx->unk20;
+        float val = rcx->fAge;
         TESImageSpaceModifier_IsExpired(obj, val);
     }
 }
@@ -226,49 +226,49 @@ struct Object6;
 struct Object
 {
     uint8_t pad0[0x10];
-    int m10; // +0x10
+    int fStrength; // +0x10
     uint8_t pad14[0x4];
-    Object4* m18; // +0x18
-    int m20; // +0x20
+    Object4* spTarget; // +0x18
+    int fAge; // +0x20
     uint8_t pad24[0x4];
-    Object2* m28; // +0x28
-    void* m30; // +0x30
-    int m38; // +0x38
+    Object2* pImageSpaceMod; // +0x28
+    void* pLastImageSpaceMod; // +0x30
+    int fLastStrength; // +0x38
     uint8_t pad3c[0x4];
-    Object5* m40; // +0x40
-    float m48; // +0x48
+    Object5* spLastTarget; // +0x40
+    float fTransitionTime; // +0x48
 };
 
 struct Object2
 {
     uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
+    unsigned char Data_bAnimatable; // +0x20
 };
 
 struct Object3
 {
     uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
+    unsigned char Data_bAnimatable; // +0x20
 };
 
 struct Object4
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object5
 {
     virtual void vf0();
     virtual void* vf1(Object3*);
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object6
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 unsigned char ImageSpaceModifierInstanceForm_StartTransition(Object* apArg1, Object3* apArg2, float apArg3, float apArg4, Object6* apArg5)
@@ -282,9 +282,9 @@ unsigned char ImageSpaceModifierInstanceForm_StartTransition(Object* apArg1, Obj
     Object4* value7;
     void* value6;
     void* result2;
-    if (apArg1->m28 == 0 || apArg1->m28->m20 == 0)
+    if (apArg1->pImageSpaceMod == 0 || apArg1->pImageSpaceMod->Data_bAnimatable == 0)
     {
-        if (!(apArg2 != 0 && apArg2->m20 != 0))
+        if (!(apArg2 != 0 && apArg2->Data_bAnimatable != 0))
         {
             goto L_41;
         }
@@ -292,47 +292,47 @@ unsigned char ImageSpaceModifierInstanceForm_StartTransition(Object* apArg1, Obj
     value9 = 0;
     goto L_c3;
     L_41: ;
-    apArg1->m30 = apArg1->m28;
-    apArg1->m38 = apArg1->m10;
-    if ((void*)apArg1->m40 != apArg1->m18)
+    apArg1->pLastImageSpaceMod = apArg1->pImageSpaceMod;
+    apArg1->fLastStrength = apArg1->fStrength;
+    if ((void*)apArg1->spLastTarget != apArg1->spTarget)
     {
-        value3 = apArg1->m18;
-        value4 = apArg1->m40;
-        if (apArg1->m18 != 0)
+        value3 = apArg1->spTarget;
+        value4 = apArg1->spLastTarget;
+        if (apArg1->spTarget != 0)
         {
-            value = apArg1->m18;
-            value2 = apArg1->m40;
-            _InterlockedIncrement((long*)&apArg1->m18->m8);
+            value = apArg1->spTarget;
+            value2 = apArg1->spLastTarget;
+            _InterlockedIncrement((long*)&apArg1->spTarget->m_uiRefCount);
             value3 = value;
             value4 = (Object5*)value2;
         }
-        apArg1->m40 = (Object5*)value3;
+        apArg1->spLastTarget = (Object5*)value3;
         if (value4 != 0)
         {
-            long count0 = _InterlockedDecrement((long*)&value4->m8);
+            long count0 = _InterlockedDecrement((long*)&value4->m_uiRefCount);
             if (count0 == 0)
             {
                 result = value4->vf1(apArg2);
             }
         }
     }
-    apArg1->m48 = apArg3;
-    (*(float*)&apArg1->m10) = apArg4;
-    apArg1->m20 = 0;
-    (&apArg1->m28)[0] = (Object2*)apArg2;
-    if ((void*)apArg1->m18 != apArg5)
+    apArg1->fTransitionTime = apArg3;
+    (*(float*)&apArg1->fStrength) = apArg4;
+    apArg1->fAge = 0;
+    (&apArg1->pImageSpaceMod)[0] = (Object2*)apArg2;
+    if ((void*)apArg1->spTarget != apArg5)
     {
-        value7 = apArg1->m18;
+        value7 = apArg1->spTarget;
         if (apArg5 != 0)
         {
-            value6 = apArg1->m18;
-            _InterlockedIncrement((long*)&apArg5->m8);
+            value6 = apArg1->spTarget;
+            _InterlockedIncrement((long*)&apArg5->m_uiRefCount);
             value7 = (Object4*)value6;
         }
-        apArg1->m18 = (Object4*)apArg5;
+        apArg1->spTarget = (Object4*)apArg5;
         if (value7 != 0)
         {
-            if (_InterlockedDecrement((long*)&value7->m8) == 0)
+            if (_InterlockedDecrement((long*)&value7->m_uiRefCount) == 0)
             {
                 result2 = value7->vf1();
             }
@@ -866,9 +866,9 @@ extern void ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound(const void* ap
 struct NiAVObject
 {
     void* vftable;
-    volatile long refCount;
+    volatile long m_uiRefCount;
     char pad00[0xa4];
-    NiBound worldBound;
+    NiBound m_kWorldBound;
 };
 
 
@@ -887,14 +887,14 @@ struct ImageSpaceModData
 struct ImageSpaceModifierInstanceDOF
 {
     void* vftable;
-    volatile long refCount;
+    volatile long m_uiRefCount;
     char pad0c[4];
-    float strength;
-    NiAVObject* target;
+    float fStrength;
+    NiAVObject* spTarget;
     unsigned __int64 unused;
-    float duration;
+    float fDuration;
     char pad2c[4];
-    ImageSpaceModData data;
+    ImageSpaceModData kData;
 };
 
 ImageSpaceModifierInstanceDOF* ImageSpaceModifierInstanceDOF_ctor(ImageSpaceModifierInstanceDOF* apThis, float afStrength, int aMode,
@@ -903,18 +903,18 @@ ImageSpaceModifierInstanceDOF* ImageSpaceModifierInstanceDOF_ctor(ImageSpaceModi
 {
     NiObject_ctor(apThis);
     apThis->vftable = ImageSpaceModifierInstance_vftable;
-    apThis->strength = afStrength;
-    apThis->target = apTarget;
+    apThis->fStrength = afStrength;
+    apThis->spTarget = apTarget;
     if (apTarget)
-        _InterlockedIncrement(&apTarget->refCount);
+        _InterlockedIncrement(&apTarget->m_uiRefCount);
     memset(&apThis->unused, 0, sizeof(apThis->unused));
-    apThis->duration = afDuration;
+    apThis->fDuration = afDuration;
     apThis->vftable = ImageSpaceModifierInstanceDOF_vftable;
-    memset(&apThis->data, 0, sizeof(apThis->data));
+    memset(&apThis->kData, 0, sizeof(apThis->kData));
 
     NiPoint2 kparams;
     if (apTarget)
-        ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound(&apTarget->worldBound, &kparams.x);
+        ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound(&apTarget->m_kWorldBound, &kparams.x);
     else {
         NiPoint2 params;
         params.x = afDistance;
@@ -922,12 +922,12 @@ ImageSpaceModifierInstanceDOF* ImageSpaceModifierInstanceDOF_ctor(ImageSpaceModi
         kparams = params;
     }
 
-    apThis->data.strength = afStrength;
-    apThis->data.mode = static_cast<float>(aMode);
-    apThis->data.focusDistance = kparams.x;
-    apThis->data.focusRange = kparams.y;
-    apThis->data.vignetteRadius = afVignetteRadius;
-    apThis->data.vignetteStrength = afVignetteStrength;
+    apThis->kData.strength = afStrength;
+    apThis->kData.mode = static_cast<float>(aMode);
+    apThis->kData.focusDistance = kparams.x;
+    apThis->kData.focusRange = kparams.y;
+    apThis->kData.vignetteRadius = afVignetteRadius;
+    apThis->kData.vignetteStrength = afVignetteStrength;
     return apThis;
 }
 }   // namespace ns_ImageSpaceModifierInstanceDOF_ctor
@@ -942,7 +942,7 @@ class ImageSpaceModifierInstanceDOF
 public:
     void* vtable;
     uint64_t unk08;
-    float strength;
+    float fStrength;
     uint8_t unk14[0x54];
     float distance;
     float range;
@@ -955,7 +955,7 @@ public:
 void ImageSpaceModifierInstanceDOF::PrintInfo(char* apBuffer)
 {
     FormatTextBuffer(apBuffer, 0x800, "  DOF  Distance: %f  Range: %f  Str: %f  Vignette Radius: %f  Vignette Strength %f, ",
-        distance, range, strength, vignetteRadius, vignetteStrength);
+        distance, range, fStrength, vignetteRadius, vignetteStrength);
 }
 }   // namespace ns_ImageSpaceModifierInstanceDOF_PrintInfo
 
@@ -980,9 +980,9 @@ struct __declspec(novtable) NiObject : HeapAllocated {
   NiObject() throw() { NiObject_ctor(this); }
   virtual ~NiObject();
   virtual void DeleteThis() throw();
-  long refCount;
+  long m_uiRefCount;
   void release() throw() {
-    if (!_InterlockedDecrement(&refCount))
+    if (!_InterlockedDecrement(&m_uiRefCount))
       DeleteThis();
   }
 };
@@ -1021,10 +1021,10 @@ class ImageSpaceModifierInstanceDOF : public TimedModifier {
 public:
   virtual ~ImageSpaceModifierInstanceDOF();
   virtual void DeleteThis() throw();
-  ImageSpaceModData params;
+  ImageSpaceModData kData;
   ImageSpaceModifierInstanceDOF(float power, float seconds) throw()
       : TimedModifier(power, seconds) {
-    memset(&params, 0, sizeof(params));
+    memset(&kData, 0, sizeof(kData));
   }
 };
 struct ModifierList : HeapAllocated {
@@ -1037,7 +1037,7 @@ struct ModifierList : HeapAllocated {
     return p;
   }
   ModifierList(ImageSpaceModifierInstanceDOF *value) throw() : item(value) {
-    _InterlockedIncrement(&value->refCount);
+    _InterlockedIncrement(&value->m_uiRefCount);
     item = value;
     next = 0;
   }
@@ -1064,18 +1064,18 @@ ImageSpaceModifierInstanceDOF *ImageSpaceModifierInstanceDOF_Trigger(float afDis
   ImageSpaceModifierInstanceDOF *result =
       new ImageSpaceModifierInstanceDOF(afStrength, afDuration);
   if (result) {
-    result->params.mode = float(aMode);
-    result->params.strength = afStrength;
-    result->params.focus.set(Point2(afDistance, afRange));
-    result->params.nearRange = afVignetteRadius;
-    result->params.farRange = afVignetteStrength;
-    _InterlockedIncrement(&result->refCount);
+    result->kData.mode = float(aMode);
+    result->kData.strength = afStrength;
+    result->kData.focus.set(Point2(afDistance, afRange));
+    result->kData.nearRange = afVignetteRadius;
+    result->kData.farRange = afVignetteStrength;
+    _InterlockedIncrement(&result->m_uiRefCount);
     ModifierList *tail = &tes_2->modifiers;
     tail = tail->last();
     if (tail->item)
       tail->next = new ModifierList(result);
     else {
-      _InterlockedIncrement(&result->refCount);
+      _InterlockedIncrement(&result->m_uiRefCount);
       tail->item = result;
     }
     result->release();
@@ -1462,26 +1462,26 @@ uint64_t ImageSpaceModifierInstance_dtor(ImageSpaceModifierInstance* self)
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_ImageSpaceModifierInstance_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -1495,16 +1495,16 @@ namespace ns_ImageSpaceModifierFinder_operator_call {
 extern "C" bool operator_eq_BSFixedString_char(void* a, void* b);
 
 struct Cls {
-    void* unk00;
-    void* unk08;
+    void* pReturnModifier;
+    void* rISModifierToFind;
 };
 
 extern "C" int ImageSpaceModifierFinder_operator_call(Cls* self, void* apModifierToCompare)
 {
     if (apModifierToCompare != nullptr) {
         void* result = (void *)((TESForm *)apModifierToCompare)->GetFormEditorID();
-        if (operator_eq_BSFixedString_char(self->unk08, result)) {
-            self->unk00 = apModifierToCompare;
+        if (operator_eq_BSFixedString_char(self->rISModifierToFind, result)) {
+            self->pReturnModifier = apModifierToCompare;
             return BSContainer::Stop;
         }
     }
@@ -1655,63 +1655,63 @@ struct ImageSpaceModifierInstance
     void AddRef() { _InterlockedIncrement(&m_uiRefCount); }
 };
 
-struct ObjectPointer
+struct NiPointer_ImageSpaceModifierInstance
 {
-    ImageSpaceModifierInstance* object;
+    ImageSpaceModifierInstance* m_pObject;
 
-    explicit ObjectPointer(ImageSpaceModifierInstance& source) : object(&source)
+    explicit NiPointer_ImageSpaceModifierInstance(ImageSpaceModifierInstance& source) : m_pObject(&source)
     {
         source.AddRef();
-        object = &source;
+        m_pObject = &source;
     }
 
-    explicit ObjectPointer(const ObjectPointer& source) : object(source.object)
+    explicit NiPointer_ImageSpaceModifierInstance(const NiPointer_ImageSpaceModifierInstance& source) : m_pObject(source.m_pObject)
     {
-        ImageSpaceModifierInstance* incoming = source.object;
+        ImageSpaceModifierInstance* incoming = source.m_pObject;
         if (incoming)
             incoming->AddRef();
-        object = incoming;
+        m_pObject = incoming;
     }
 };
 
-struct ObjectNode
+struct BSSimpleList_NiPointer_ImageSpaceModifierInstance
 {
-    ObjectPointer value;
-    ObjectNode* next;
+    NiPointer_ImageSpaceModifierInstance m_item;
+    BSSimpleList_NiPointer_ImageSpaceModifierInstance* m_pkNext;
 
-    explicit ObjectNode(const ObjectPointer& source) : value(source), next(0) {}
+    explicit BSSimpleList_NiPointer_ImageSpaceModifierInstance(const NiPointer_ImageSpaceModifierInstance& source) : m_item(source), m_pkNext(0) {}
 };
 
-typedef ObjectNode* (*NodeFactory)(ObjectPointer* value, void* context);
+typedef BSSimpleList_NiPointer_ImageSpaceModifierInstance* (*NodeFactory)(NiPointer_ImageSpaceModifierInstance* value, void* context);
 
-void BSSimpleList_NiPointer_ImageSpaceModifierInstance_AddTail(ObjectNode* head, const ObjectPointer& item, NodeFactory apAllocateFn, void* apArg)
+void BSSimpleList_NiPointer_ImageSpaceModifierInstance_AddTail(BSSimpleList_NiPointer_ImageSpaceModifierInstance* head, const NiPointer_ImageSpaceModifierInstance& item, NodeFactory apAllocateFn, void* apArg)
 {
-    ImageSpaceModifierInstance* object = item.object;
+    ImageSpaceModifierInstance* object = item.m_pObject;
     if (object)
     {
-        ObjectNode* pkCur = head;
-        while (pkCur->next)
-            pkCur = pkCur->next;
+        BSSimpleList_NiPointer_ImageSpaceModifierInstance* pkCur = head;
+        while (pkCur->m_pkNext)
+            pkCur = pkCur->m_pkNext;
 
-        if (pkCur->value.object)
+        if (pkCur->m_item.m_pObject)
         {
             if (apAllocateFn)
             {
-                ObjectPointer retained(*object);
-                pkCur->next = apAllocateFn(&retained, apArg);
+                NiPointer_ImageSpaceModifierInstance retained(*object);
+                pkCur->m_pkNext = apAllocateFn(&retained, apArg);
             }
             else
             {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ObjectNode), 0, false);
-                pkCur->next = storage ? new (storage) ObjectNode(item) : 0;
+                void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSSimpleList_NiPointer_ImageSpaceModifierInstance), 0, false);
+                pkCur->m_pkNext = storage ? new (storage) BSSimpleList_NiPointer_ImageSpaceModifierInstance(item) : 0;
             }
         }
         else
         {
             object->AddRef();
-            pkCur->value.object = object;
+            pkCur->m_item.m_pObject = object;
         }
     }
 }
@@ -1773,18 +1773,18 @@ struct Record
 {
     unsigned int unk00;
     unsigned int unk04;
-    unsigned int unk08;
+    unsigned int m_uiRefCount;
     unsigned int unk0c;
-    unsigned int unk10;
+    unsigned int fStrength;
     unsigned int unk14;
     unsigned int unk18;
     unsigned int unk1c;
-    unsigned int unk20;
-    unsigned int unk24;
+    unsigned int fAge;
+    unsigned int uiFlags;
 };
 bool ImageSpaceModifierInstance_QFlagSet(const Record* record, unsigned int aeFlag)
 {
-    return (record->unk24 & aeFlag) != 0;
+    return (record->uiFlags & aeFlag) != 0;
 }
 
 // @f4 0x1403986c0  bscore/BSSimpleList.inl:125

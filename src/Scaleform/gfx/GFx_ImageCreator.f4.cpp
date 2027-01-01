@@ -21,7 +21,7 @@ public:
 
 class ImageCreator : public Scaleform::RefCountImplCore {
 public:
-    int unk10;
+    int SType;
     TextureManager* pTextureManager;
     ImageCreator(TextureManager* textureManager);
 };
@@ -29,7 +29,7 @@ public:
 // src: PC_PDB_2019 0x1422fcc10
 ImageCreator::ImageCreator(TextureManager* textureManager)
 {
-    unk10 = 14;
+    SType = 14;
     *(void***)this = Scaleform_GFx_ImageCreator_vftable;
     if (textureManager)
         Scaleform_RefCountImpl_AddRef(textureManager);

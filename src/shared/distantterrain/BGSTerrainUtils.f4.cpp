@@ -19,7 +19,7 @@ public:
     BSIStream(const char* name, BSResource::Location* loc, bool flag);
     virtual ~BSIStream();
     BSIOStreamTraits traits;
-    bool valid;
+    bool bValid;
 };
 
 struct BGSTerrainSettings
@@ -46,7 +46,7 @@ BGSTerrainSettings BGSTerrainUtils::ReadSettingsFile(const char* apWorldName)
     BSsprintf(pfilename, 260, "LODSettings\\%s.LOD", apWorldName);
     BGSTerrainSettings settings;
     BSIStream stream(pfilename, 0, false);
-    if (stream.valid)
+    if (stream.bValid)
     {
         stream.traits.Read(&settings.sMinX, 2);
         stream.traits.Read(&settings.sMinY, 2);

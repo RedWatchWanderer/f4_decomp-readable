@@ -260,7 +260,7 @@ class BSFixedString
 public:
     BSFixedString& operator=(const char* string) throw();
 
-    const char* data;
+    const char* pData;
 };
 
 struct Reader

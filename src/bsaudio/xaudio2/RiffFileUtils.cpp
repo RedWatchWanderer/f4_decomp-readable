@@ -15,8 +15,8 @@ struct RiffHeader {            // the 12-byte RIFF file header
     unsigned int uiFormType;   // 'WAVE' or 'XWMA'
 };
 struct RiffChunkHeader {
-    unsigned int uiId;
-    unsigned int uiSize;
+    unsigned int fccChunkId;
+    unsigned int dwDataSize;
 };
 struct XAudio2CompatibleFormat {
     unsigned short wFormatTag;
@@ -61,7 +61,7 @@ void RiffFile::ScanRiff(void* apRawBuffer, unsigned int auiBufferSize, unsigned 
             RiffChunkHeader* pHeader = (RiffChunkHeader*)((unsigned char*)apRawBuffer + uicurrIndex);
             uicurrIndex += sizeof(RiffChunkHeader);
             bOk = ParseChunk_RiffChunkHeader_uchar(*pHeader, (unsigned char*)apRawBuffer + uicurrIndex, auiBufferSize - uicurrIndex, uicurrIndex + auiFileOffset, arResults);
-            uicurrIndex += pHeader->uiSize;
+            uicurrIndex += pHeader->dwDataSize;
         }
     }
     aruiBytesParsed = uicurrIndex;

@@ -141,7 +141,7 @@ class TESForm
 public:
   virtual ~TESForm();
   unsigned int GetFormID() const { return iFormID; }
-  uint64_t pSourceFiles;
+  uint64_t SourceFiles;
   unsigned int iFormFlags;
   unsigned int iFormID;
   unsigned short sInGameFormFlags;
@@ -343,26 +343,26 @@ public:
   {
   public:
     ResultsCollector(MagicTarget* apTarget, Actor* apCaster, MagicItem* apSpell)
-      : pTarget(apTarget), pCaster(apCaster), pSpell(apSpell), usTotal(0), usResisted(0) {}
+      : pTarget(apTarget), pCaster(apCaster), pSpell(apSpell), usImmunities(0), usNonTrivials(0) {}
     ~ResultsCollector() { ReportResults(); }
     void ReportResults();
     MagicTarget* pTarget;
     Actor* pCaster;
     MagicItem* pSpell;
-    unsigned short usTotal;
-    unsigned short usResisted;
+    unsigned short usImmunities;
+    unsigned short usNonTrivials;
   };
   struct AddTargetData
   {
     AddTargetData(Actor* apCaster, int aeCastingSource, MagicItem* apSpell, EffectItem* apEffect, TESBoundObject* apSource, float afMagnitude, const NiPoint3& arLocation, ResultsCollector* apResultsCollector)
-      : pCaster(apCaster), pSpell(apSpell), pEffect(apEffect), pSource(apSource), pResultsCollector(apResultsCollector), kExplosionLocation(arLocation), fMagnitude(afMagnitude), eCastingSource(aeCastingSource), bAreaTarget(false), bDualCast(false) {}
+      : pCaster(apCaster), pSpell(apSpell), pEffectItem(apEffect), pSource(apSource), pResultsCollector(apResultsCollector), ExplosionLocation(arLocation), fMagnitude(afMagnitude), eCastingSource(aeCastingSource), bAreaTarget(false), bDualCast(false) {}
     Actor* pCaster;
     MagicItem* pSpell;
-    EffectItem* pEffect;
+    EffectItem* pEffectItem;
     TESBoundObject* pSource;
     IPostCreationModification* pCallback;
     ResultsCollector* pResultsCollector;
-    NiPoint3 kExplosionLocation;
+    NiPoint3 ExplosionLocation;
     float fMagnitude;
     int eCastingSource;
     bool bAreaTarget;
@@ -600,7 +600,7 @@ public:
   uint64_t unk118;
   uint64_t unk120;
   uint64_t unk128;
-  float fUnk130;
+  float Data_fVerticalOffsetMult;
 };
 class EffectSetting
 {
@@ -816,17 +816,17 @@ class MagicItemDataCollector : public MagicItemTraversalFunctor
 {
 public:
   MagicItemDataCollector(MagicItem& arItem);
-  EffectItem* GetExplosionEffect() const { return pExplosionEffect; }
+  EffectItem* GetExplosionEffect() const { return pLargestAreaEffect; }
   virtual ~MagicItemDataCollector() {}
   virtual int operator()(EffectItem* apEffect);
   uint64_t result;
   HeapArray<EffectItem*> ProjectileEffects;
-  EffectItem* pControllingEffect;
+  EffectItem* pCostliestEffect;
   uint64_t unk030;
-  EffectItem* pExplosionEffect;
-  float fExplosionArea;
+  EffectItem* pLargestAreaEffect;
+  float fHighestArea;
   unsigned int pad044;
-  bool bLargeActor;
+  bool bSummonsExtraLargeCreature;
 };
 template<class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
@@ -916,9 +916,9 @@ public:
 struct FindTriangleForLocationFilterCheckDeltaZ : public FindTriangleForLocationFilter
 {
 public:
-  FindTriangleForLocationFilterCheckDeltaZ() : fMaxDeltaZUp(3.402823466e+38f), fMaxDeltaZDown(3.402823466e+38f) {}
-  float fMaxDeltaZUp;
-  float fMaxDeltaZDown;
+  FindTriangleForLocationFilterCheckDeltaZ() : fMaxDistAbove(3.402823466e+38f), fMaxDistBelow(3.402823466e+38f) {}
+  float fMaxDistAbove;
+  float fMaxDistBelow;
 };
 struct AvoidNode
 {
@@ -927,10 +927,10 @@ struct AvoidNode
 class BSPathingAvoidNodeArray
 {
 public:
-  BSPathingAvoidNodeArray() : uiUnk18(0) {}
+  BSPathingAvoidNodeArray() : m_uiRefCount(0) {}
   ~BSPathingAvoidNodeArray() { AvoidNodes.Clear(); }
   HeapArray<AvoidNode> AvoidNodes;
-  unsigned int uiUnk18;
+  unsigned int m_uiRefCount;
 };
 class ProcessLists
 {
@@ -949,17 +949,17 @@ public:
   uint64_t unk028;
   uint64_t unk030;
   uint64_t unk038;
-  BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> >* pHighActorHandles;
-  unsigned int uiHighActorCapacity;
+  BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> >* HighActorHandleArray_pBuffer;
+  unsigned int HighActorHandleArray_iAllocSize;
   unsigned int pad04c;
-  unsigned int uiHighActorCount;
+  unsigned int HighActorHandleArray_iSize;
 };
 class ActorTargetCheck : public ProcessLists::GetActorsFilter
 {
 public:
-  ActorTargetCheck(const NiPoint3& arLocation, Actor* apCaster, bool abIgnoreLOS) : pLocation(&arLocation), pCaster(apCaster), bIgnoreLOS(abIgnoreLOS) {}
+  ActorTargetCheck(const NiPoint3& arLocation, Actor* apCaster, bool abIgnoreLOS) : rExplosionLocation(&arLocation), pCaster(apCaster), bIgnoreLOS(abIgnoreLOS) {}
   virtual bool operator()(Actor* apActor);
-  const NiPoint3* pLocation;
+  const NiPoint3* rExplosionLocation;
   Actor* pCaster;
   bool bIgnoreLOS;
 };
@@ -1183,14 +1183,14 @@ public:
     }
   };
   bhkPickData()
-    : pCastWorld(0), uiCustomCollideLayers(0), pCollector(0), eCollectorType(3),
-     bIncrementPickTime(true), bAllowFailedPicks(true), bPickFailed(false)
+    : spCastWorld(0), CustomCollideLayers(0), pnpCollector(0), eCollectorType(3),
+     IncrementPickTime(true), AllowFailedPicks(true), bPickFailed(false)
   {
   }
   ~bhkPickData()
   {
-    if (pCastWorld && pCastWorld->usRefs)
-      pCastWorld->Release();
+    if (spCastWorld && spCastWorld->usRefs)
+      spCastWorld->Release();
   }
   bool HasHit() const;
   void SetFilter(const CFilter& arFilter) { npCastQuery.m_filterData.m_collisionFilterInfo = arFilter.GetFilter(); }
@@ -1198,12 +1198,12 @@ public:
   const hkVector4f& GetHitPosition() const { return npResult.m_position; }
   hknpRayCastQuery npCastQuery;
   hknpCollisionResult npResult;
-  CastWorld* pCastWorld;
-  uint64_t uiCustomCollideLayers;
-  uint64_t pCollector;
+  CastWorld* spCastWorld;
+  uint64_t CustomCollideLayers;
+  uint64_t pnpCollector;
   int eCollectorType;
-  bool bIncrementPickTime;
-  bool bAllowFailedPicks;
+  bool IncrementPickTime;
+  bool AllowFailedPicks;
   bool bPickFailed;
 };
 class TESObjectCELL
@@ -1225,46 +1225,46 @@ public:
   {
   public:
     PostCreationCallback(MagicCaster& arCaster, bool abLoadCast, EffectItem* apEffect, EffectItem* apControllingEffect, float afEffectivenessMult, bool abAdjustOnlyHostile, bool abSummon, const NiPoint3& arLocation, Projectile* apProjectile)
-      : pCaster(&arCaster), pEffect(apEffect), pControllingEffect(apControllingEffect), pProjectile(apProjectile), fEffectivenessMult(afEffectivenessMult), pLocation(&arLocation), bLoadCast(abLoadCast), bAdjustOnlyHostileEffectiveness(abAdjustOnlyHostile), bSummon(abSummon), bUnk43(false), bUnk44(false)
+      : rCaster(&arCaster), pEffectItem(apEffect), pDominantEffect(apControllingEffect), pProjectile(apProjectile), fEffectivenessMult(afEffectivenessMult), rLocation(&arLocation), bLoadCast(abLoadCast), bAdjustOnlyHostileEffectiveness(abAdjustOnlyHostile), bTargetLocationEffectAppliedToCaster(abSummon), bProjectileCollision(false), bDualCasting(false)
     {
-      pCasterActor = pCaster->GetCasterAsActor();
+      pActorCaster = rCaster->GetCasterAsActor();
     }
-    MagicCaster* pCaster;
-    EffectItem* pEffect;
-    EffectItem* pControllingEffect;
-    Actor* pCasterActor;
+    MagicCaster* rCaster;
+    EffectItem* pEffectItem;
+    EffectItem* pDominantEffect;
+    Actor* pActorCaster;
     Projectile* pProjectile;
     float fEffectivenessMult;
-    const NiPoint3* pLocation;
+    const NiPoint3* rLocation;
     bool bLoadCast;
     bool bAdjustOnlyHostileEffectiveness;
-    bool bSummon;
-    bool bUnk43;
-    bool bUnk44;
+    bool bTargetLocationEffectAppliedToCaster;
+    bool bProjectileCollision;
+    bool bDualCasting;
   };
   class FindTargetsInAreaFunctor
   {
   public:
     FindTargetsInAreaFunctor(MagicCaster* apCaster, MagicTarget* apIgnoredTarget, EffectItem* apEffect, EffectItem* apControllingEffect, MagicItem* apSpell, TESBoundObject* apSource, float afEffectivenessMult, const NiPoint3& arLocation, Projectile* apProjectile, bool abLoadCast, bool abAdjustOnlyHostile, bool abSummon, bool abIgnoreDistance)
-      : pCaster(apCaster), pIgnoredTarget(apIgnoredTarget), pEffect(apEffect), pControllingEffect(apControllingEffect), pSpell(apSpell), pSource(apSource), fEffectivenessMult(afEffectivenessMult), pLocation(&arLocation), pProjectile(apProjectile), uiTargetCount(0), bLoadCast(abLoadCast), bAdjustOnlyHostileEffectiveness(abAdjustOnlyHostile), bSummon(abSummon), bIgnoreDistance(abIgnoreDistance), bUnk60(false) {}
+      : rCaster(apCaster), pTarget(apIgnoredTarget), pEffectItem(apEffect), pDominantEffect(apControllingEffect), pSpell(apSpell), pSource(apSource), fEffectivenessMult(afEffectivenessMult), rLocation(&arLocation), pProjectile(apProjectile), uiTargetCount(0), bLoadCast(abLoadCast), bAdjustOnlyHostileEffectiveness(abAdjustOnlyHostile), bTargetLocationEffectAppliedToCaster(abSummon), bSkipAreaCheck(abIgnoreDistance), bProjectileCollision(false) {}
     BSContainer::ForEachResult operator()(TESObjectREFR* apRef);
-    MagicCaster* pCaster;
-    MagicTarget* pIgnoredTarget;
-    EffectItem* pEffect;
-    EffectItem* pControllingEffect;
+    MagicCaster* rCaster;
+    MagicTarget* pTarget;
+    EffectItem* pEffectItem;
+    EffectItem* pDominantEffect;
     MagicItem* pSpell;
     TESBoundObject* pSource;
-    Actor* pCasterActor;
+    Actor* pActorCaster;
     float fEffectivenessMult;
-    const NiPoint3* pLocation;
-    float fAreaSquared;
+    const NiPoint3* rLocation;
+    float fAreaSq;
     Projectile* pProjectile;
     unsigned int uiTargetCount;
     bool bLoadCast;
     bool bAdjustOnlyHostileEffectiveness;
-    bool bSummon;
-    bool bIgnoreDistance;
-    bool bUnk60;
+    bool bTargetLocationEffectAppliedToCaster;
+    bool bSkipAreaCheck;
+    bool bProjectileCollision;
   };
   virtual ~MagicCaster();
   virtual void caster_vfunc_01();
@@ -1344,7 +1344,7 @@ bool MagicCaster::FindTargets(float afEffectivenessMult, unsigned int& aruiTarge
     pexplosionCell = pcasterRef->pParentCell;
   MagicItemDataCollector dc(*pspell);
   pspell->Traverse(dc);
-  EffectItem* pcontrollingEffect = dc.pControllingEffect;
+  EffectItem* pcontrollingEffect = dc.pCostliestEffect;
   TESObjectREFR* ptarget = 0;
   BSScrapArray<NiPointer<TESObjectREFR> > SecondaryTargetsA(4);
   bool bsummon = false;
@@ -1362,7 +1362,7 @@ bool MagicCaster::FindTargets(float afEffectivenessMult, unsigned int& aruiTarge
         TESObjectREFR* psourceRef = spdesiredTarget;
         if (pcasterActor)
           psourceRef = pcasterRef;
-        if (dc.pExplosionEffect && dc.pExplosionEffect->pEffectSetting->pExplosion && psourceRef)
+        if (dc.pLargestAreaEffect && dc.pLargestAreaEffect->pEffectSetting->pExplosion && psourceRef)
         {
           TESObjectCELL* pcell = psourceRef->pParentCell;
           explosionLocation.x = psourceRef->kLocation.x;
@@ -1374,7 +1374,7 @@ bool MagicCaster::FindTargets(float afEffectivenessMult, unsigned int& aruiTarge
             pheightActor = (spdesiredTarget->cFormType == ACHR_ID) ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spdesiredTarget)) : 0;
           if (pheightActor)
           {
-            float fmult = dc.pExplosionEffect->pEffectSetting->pExplosion->fUnk130;
+            float fmult = dc.pLargestAreaEffect->pEffectSetting->pExplosion->Data_fVerticalOffsetMult;
             explosionLocation.z += pheightActor->GetHeight() * fmult;
           }
         }
@@ -1437,7 +1437,7 @@ bool MagicCaster::FindTargets(float afEffectivenessMult, unsigned int& aruiTarge
     }
     if (pcasterActor && pcontrollingEffect && pcontrollingEffect->GetEffectSetting()->GetAreaUsesNavmesh())
     {
-      bool blargeActor = dc.bLargeActor;
+      bool blargeActor = dc.bSummonsExtraLargeCreature;
       float factorRadius = blargeActor ? fMagicTargetLocationExtraLargeActorRadius_uValue_str : fMagicTargetLocationNormalActorRadius_uValue_str;
       NiPoint3 navmeshLocation = explosionLocation;
       BSPathingLocation explosionPathingLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(explosionLocation, pexplosionCell);
@@ -1451,8 +1451,8 @@ bool MagicCaster::FindTargets(float afEffectivenessMult, unsigned int& aruiTarge
         Pathing::AddAvoidNodesForActorFunctor addAvoidNodes(avoidNodeArray, *pcasterActor, fsearchRadius);
         ProcessLists* pprocessLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
         bool bcontinue = true;
-        for (unsigned int i = 0; i < pprocessLists->uiHighActorCount && bcontinue; ++i)
-          bcontinue = addAvoidNodes(pprocessLists->pHighActorHandles[i]);
+        for (unsigned int i = 0; i < pprocessLists->HighActorHandleArray_iSize && bcontinue; ++i)
+          bcontinue = addAvoidNodes(pprocessLists->HighActorHandleArray_pBuffer[i]);
         BSPathingLocation outLoc;
         NavMeshSearchFitSphere fitSphere;
         if (fitSphere.FindClosestLocationForSphere(navmeshPathingLoc, fsearchRadius, factorRadius, outLoc, &avoidNodeArray, 3, true))
@@ -1474,13 +1474,13 @@ bool MagicCaster::FindTargets(float afEffectivenessMult, unsigned int& aruiTarge
   }
   if (bresult)
   {
-    if (dc.pExplosionEffect)
+    if (dc.pLargestAreaEffect)
     {
       if (dc.GetExplosionEffect()->GetCastingType() != 2 && dc.GetExplosionEffect()->GetEffectSetting()->eArchetype != 0x23)
       {
         if (!dc.GetExplosionEffect()->GetEffectSetting()->DoesExplosionHandleMagicFindTargets())
         {
-          float farea = dc.fExplosionArea;
+          float farea = dc.fHighestArea;
           bool bignoreLOS = pspell->IgnoreLOS();
           if (farea != 0.0f)
           {
@@ -1488,7 +1488,7 @@ bool MagicCaster::FindTargets(float afEffectivenessMult, unsigned int& aruiTarge
             BSTSingletonSDMBase_pinstanceS_ProcessLists->GetActorsWithinRangeOfPointFilter(explosionLocation, farea, SecondaryTargetsA, ActorTargetCheck(explosionLocation, GetCasterAsActor(), bignoreLOS));
           }
         }
-        DoExplosion(explosionLocation, pexplosionCell, pspell, dc.pExplosionEffect, SecondaryTargetsA);
+        DoExplosion(explosionLocation, pexplosionCell, pspell, dc.pLargestAreaEffect, SecondaryTargetsA);
       }
     }
     aruiTargetCount = 0;
@@ -1508,8 +1508,8 @@ bool MagicCaster::FindTargets(float afEffectivenessMult, unsigned int& aruiTarge
             float funitsPerFoot = fMagicUnitsPerFoot_uValue_str;
             FindTargetsInAreaFunctor visitor(this, 0, peffect, pcontrollingEffect, pspell, apSource, afEffectivenessMult, explosionLocation, 0, abLoadCast, abAdjustOnlyHostileEffectiveness, bsummon, false);
             float fareaUnits = peffect->GetArea() * funitsPerFoot;
-            visitor.fAreaSquared = fareaUnits * fareaUnits;
-            visitor.pCasterActor = GetCasterAsActor();
+            visitor.fAreaSq = fareaUnits * fareaUnits;
+            visitor.pActorCaster = GetCasterAsActor();
             SecondaryTargetsA.ForEach(visitor);
             aruiTargetCount = visitor.uiTargetCount;
           }
@@ -1553,23 +1553,23 @@ BSContainer::ForEachResult MagicCaster::FindTargetsInAreaFunctor::operator()(TES
 {
   NiPointer<Actor> spactor((apRef->cFormType == 0x41) ? static_cast<Actor*>(apRef) : 0);
   MagicTarget* pmagicTarget = apRef->GetMagicTarget();
-  bool bisCaster = spactor && spactor == pCasterActor;
-  if (pmagicTarget && !bisCaster && pmagicTarget != pIgnoredTarget && (!spactor || (spactor->Get3D() && !spactor->GetGhost())))
+  bool bisCaster = spactor && spactor == pActorCaster;
+  if (pmagicTarget && !bisCaster && pmagicTarget != pTarget && (!spactor || (spactor->Get3D() && !spactor->GetGhost())))
   {
-    if (bIgnoreDistance || apRef->GetDistanceSqFromPoint(*pLocation) <= fAreaSquared)
+    if (bSkipAreaCheck || apRef->GetDistanceSqFromPoint(*rLocation) <= fAreaSq)
     {
-      float feffectMagnitude = pEffect->GetMagnitude();
-      float fmagnitude = pCaster->fMagnitudeOverride == 0.0f ? feffectMagnitude : pCaster->fMagnitudeOverride;
-      PostCreationCallback callback(*pCaster, bLoadCast, pEffect, pControllingEffect, fEffectivenessMult, bAdjustOnlyHostileEffectiveness, bSummon, *pLocation, pProjectile);
-      MagicTarget::AddTargetData data(pCasterActor, pCaster->GetCastingSource(), pSpell, pEffect, pSource, fmagnitude, NiPoint3::ZERO, 0);
+      float feffectMagnitude = pEffectItem->GetMagnitude();
+      float fmagnitude = rCaster->fMagnitudeOverride == 0.0f ? feffectMagnitude : rCaster->fMagnitudeOverride;
+      PostCreationCallback callback(*rCaster, bLoadCast, pEffectItem, pDominantEffect, fEffectivenessMult, bAdjustOnlyHostileEffectiveness, bTargetLocationEffectAppliedToCaster, *rLocation, pProjectile);
+      MagicTarget::AddTargetData data(pActorCaster, rCaster->GetCastingSource(), pSpell, pEffectItem, pSource, fmagnitude, NiPoint3::ZERO, 0);
       data.bAreaTarget = true;
       data.pCallback = &callback;
-      data.kExplosionLocation = *pLocation;
-      data.bDualCast = pCaster->GetIsDualCasting();
+      data.ExplosionLocation = *rLocation;
+      data.bDualCast = rCaster->GetIsDualCasting();
       if (pmagicTarget->AddTarget(data))
         ++uiTargetCount;
-      if (pEffect->GetArea() > 0 && pCaster->CheckWillKill(apRef, pSpell) && spactor)
-        pCaster->ExplodeActor(spactor, spactor->kLocation, pEffect);
+      if (pEffectItem->GetArea() > 0 && rCaster->CheckWillKill(apRef, pSpell) && spactor)
+        rCaster->ExplodeActor(spactor, spactor->kLocation, pEffectItem);
     }
   }
   return BSContainer::CONTINUE;

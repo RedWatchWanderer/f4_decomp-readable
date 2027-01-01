@@ -220,17 +220,17 @@ int32_t Find_BSTValueRequestEvent_HUDSubtitleDisplayEvent_ArrayEqualFunctor(BSTP
 
 // @f4 0x140ad5ee0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_HUDSubtitleDisplayEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDSubtitleDisplayEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDSubtitleDisplayEvent(BSTArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -258,17 +258,17 @@ int32_t Find_HUDSubtitleDisplayEvent_ArrayEqualFunctor(BSTPointerArray* arArray,
 
 // @f4 0x140ad5f80  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HUDSubtitleDisplayEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_HUDSubtitleDisplayEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_HUDSubtitleDisplayEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_HUDSubtitleDisplayEvent(BSTArray_BSTEventSink_HUDSubtitleDisplayEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -688,18 +688,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140AD66A0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140AD66A0();
+    BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140AD66A0::LockedLists140AD66A0() : flag(false)
+BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent::BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent_ctor
@@ -731,18 +731,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140AD6710 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_HUDSubtitleDisplayEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140AD6710();
+    BSTEventSource_HUDSubtitleDisplayEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140AD6710::LockedLists140AD6710() : flag(false)
+BSTEventSource_HUDSubtitleDisplayEvent::BSTEventSource_HUDSubtitleDisplayEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_HUDSubtitleDisplayEvent_ctor
@@ -750,23 +750,23 @@ LockedLists140AD6710::LockedLists140AD6710() : flag(false)
 // @f4 0x140ad6780  bscore/BSTOptional.h:142
 namespace ns_BSTOptional_HUDSubtitleDisplayData_ctor_HUDSubtitleText {
 // src: reasoned name. An optional pair of strings: both strings and whether there are any (+0x10).
-struct OptionalStringPairCopy {
+struct BSTOptional_HUDSubtitleDisplayData {
     void* first;   // 00
     void* second;  // 08
-    bool present;  // 10
+    bool hasValue;  // 10
 };
 
 void BSFixedStringCS_ctor_2(void* string, const void* other);  // copies one string
 
 // src: reasoned name (one instance of an optional's copy constructor, written out as a free function). Copies both
 // strings when the other has a value; returns the copy.
-OptionalStringPairCopy* BSTOptional_HUDSubtitleDisplayData_ctor_HUDSubtitleText(OptionalStringPairCopy* optional, const OptionalStringPairCopy* arRHS)
+BSTOptional_HUDSubtitleDisplayData* BSTOptional_HUDSubtitleDisplayData_ctor_HUDSubtitleText(BSTOptional_HUDSubtitleDisplayData* optional, const BSTOptional_HUDSubtitleDisplayData* arRHS)
 {
-    optional->present = false;
-    if (arRHS->present) {
+    optional->hasValue = false;
+    if (arRHS->hasValue) {
         BSFixedStringCS_ctor_2(&optional->first, &arRHS->first);
         BSFixedStringCS_ctor_2(&optional->second, &arRHS->second);
-        optional->present = true;
+        optional->hasValue = true;
     }
     return optional;
 }
@@ -789,12 +789,12 @@ public: // members
     BSTValueEventSink_HUDSubtitleDisplayEvent();
 
     SinkVtableSlot vtable;
-    uint8_t value[16];
+    uint8_t EventDataStruct_OptionalValue_AlignedBuffer[16];
     SinkFlag hasValue;
     uint8_t pad19[7];
-    SinkFlag pending;
+    SinkFlag EventDataStruct_EventReceived;
     uint8_t pad21[7];
-    SinkLock lock;
+    SinkLock DataLock;
 };
 
 // the value event source and the value request source this sink registers with, created on first use
@@ -839,10 +839,10 @@ public:
 // A value that may be unset.  src: reasoned name
 template <class T>
 struct OptionalValue {
-    T value;
+    T AlignedBuffer;
     bool hasValue;
 
-    OptionalValue(const T& v) : hasValue(false) { value = v; hasValue = true; }
+    OptionalValue(const T& v) : hasValue(false) { AlignedBuffer = v; hasValue = true; }
 };
 
 // A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
@@ -878,7 +878,7 @@ public:
     virtual void Notify();
 
     OptionalValue<T> current;
-    SourceLock lock;
+    SourceLock DataLock;
 };
 
 void BSTValueEventSource_ShowingLongSubtitleEvent_BroadcastEvent(BSTValueEventSource<ShowingLongSubtitleEvent>* source);
@@ -906,10 +906,10 @@ public:
 // A value that may be unset.  src: reasoned name
 template <class T>
 struct OptionalValue {
-    T value;
+    T AlignedBuffer;
     bool hasValue;
 
-    OptionalValue(const T& v) : hasValue(false) { value = v; hasValue = true; }
+    OptionalValue(const T& v) : hasValue(false) { AlignedBuffer = v; hasValue = true; }
 };
 
 // A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
@@ -945,7 +945,7 @@ public:
     virtual void Notify();
 
     OptionalValue<T> current;
-    SourceLock lock;
+    SourceLock DataLock;
 };
 
 void BSTValueEventSource_ShowingWideSubtitleEvent_BroadcastEvent(BSTValueEventSource<ShowingWideSubtitleEvent>* source);
@@ -965,27 +965,27 @@ BSTValueEventSource<ShowingWideSubtitleEvent>::BSTValueEventSource(const Showing
 // @f4 0x140ad6bd0
 namespace ns_BSTValueEventSink_BSTEventValueData_ctor_HUDSubtitleDisplayEvent {
 // src: reasoned name. An optional pair of strings (flag at +0x10) followed by a byte at +0x18.
-struct OptionalStringPairWithByte {
+struct BSTValueEventSink_HUDSubtitleDisplayEvent_BSTEventValueData {
     void* first;      // 00
     void* second;     // 08
-    bool present;     // 10
+    bool OptionalValue_hasValue;     // 10
     char unk11[7];    // 11
-    uint8_t trailing; // 18
+    uint8_t EventReceived; // 18
 };
 
 void BSFixedStringCS_ctor_2(void* string, const void* other);  // copies one string
 
 // src: reasoned name (one instance of a copy constructor, written out as a free function). Copies both strings when
 // the other has a value, then the trailing byte; returns the copy.
-OptionalStringPairWithByte* BSTValueEventSink_BSTEventValueData_ctor_HUDSubtitleDisplayEvent(OptionalStringPairWithByte* optional, const OptionalStringPairWithByte* other)
+BSTValueEventSink_HUDSubtitleDisplayEvent_BSTEventValueData* BSTValueEventSink_BSTEventValueData_ctor_HUDSubtitleDisplayEvent(BSTValueEventSink_HUDSubtitleDisplayEvent_BSTEventValueData* optional, const BSTValueEventSink_HUDSubtitleDisplayEvent_BSTEventValueData* other)
 {
-    optional->present = false;
-    if (other->present) {
+    optional->OptionalValue_hasValue = false;
+    if (other->OptionalValue_hasValue) {
         BSFixedStringCS_ctor_2(&optional->first, &other->first);
         BSFixedStringCS_ctor_2(&optional->second, &other->second);
-        optional->present = true;
+        optional->OptionalValue_hasValue = true;
     }
-    optional->trailing = other->trailing;
+    optional->EventReceived = other->EventReceived;
     return optional;
 }
 }   // namespace ns_BSTValueEventSink_BSTEventValueData_ctor_HUDSubtitleDisplayEvent
@@ -1060,20 +1060,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent_dtor(Object* object) {
+void BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent_dtor(BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1083,7 +1083,7 @@ void BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent_dtor(Object* ob
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1093,7 +1093,7 @@ void BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent_dtor(Object* ob
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1111,20 +1111,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_HUDSubtitleDisplayEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_HUDSubtitleDisplayEvent_dtor(Object* object) {
+void BSTEventSource_HUDSubtitleDisplayEvent_dtor(BSTEventSource_HUDSubtitleDisplayEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1134,7 +1134,7 @@ void BSTEventSource_HUDSubtitleDisplayEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1144,7 +1144,7 @@ void BSTEventSource_HUDSubtitleDisplayEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1214,9 +1214,9 @@ public:
     ~BSTValueEventSource();
     uint32_t ProcessEvent(const BSTValueRequestEvent<Event>& event, BSTEventSource<BSTValueRequestEvent<Event>>* source);
 
-    OptionalSourceValue<Event> value;  // 08
+    OptionalSourceValue<Event> OptionalValue;  // 08
     char pad0A[2];                     // 0A
-    BSSpinLock lock;                   // 0C
+    BSSpinLock DataLock;                   // 0C
 };
 
 extern BSTValueEventSourceSingleton<BSTValueRequestEvent<ShowingLongSubtitleEvent>>* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingLongSubtitleEvent;  // where requests come from
@@ -1232,8 +1232,8 @@ __forceinline BSTValueEventSource<ShowingLongSubtitleEvent>::~BSTValueEventSourc
         BSTEventSource_UnregisterSink_ShowingLongSubtitleEvent(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingLongSubtitleEvent->eventSource, this);
     }
     {
-        BSAutoSpinLock locker(&lock);
-        value.Reset();
+        BSAutoSpinLock locker(&DataLock);
+        OptionalValue.Reset();
         BSTValueEventSource_ShowingLongSubtitleEvent_BroadcastEvent(this);
     }
 }
@@ -1288,9 +1288,9 @@ public:
     ~BSTValueEventSource();
     uint32_t ProcessEvent(const BSTValueRequestEvent<Event>& event, BSTEventSource<BSTValueRequestEvent<Event>>* source);
 
-    OptionalSourceValue<Event> value;  // 08
+    OptionalSourceValue<Event> OptionalValue;  // 08
     char pad0A[2];                     // 0A
-    BSSpinLock lock;                   // 0C
+    BSSpinLock DataLock;                   // 0C
 };
 
 extern BSTValueEventSourceSingleton<BSTValueRequestEvent<ShowingWideSubtitleEvent>>* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent;  // where requests come from
@@ -1306,8 +1306,8 @@ __forceinline BSTValueEventSource<ShowingWideSubtitleEvent>::~BSTValueEventSourc
         BSTEventSource_UnregisterSink_ShowingWideSubtitleEvent(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent->eventSource, this);
     }
     {
-        BSAutoSpinLock locker(&lock);
-        value.Reset();
+        BSAutoSpinLock locker(&DataLock);
+        OptionalValue.Reset();
         BSTValueEventSource_ShowingWideSubtitleEvent_BroadcastEvent(this);
     }
 }
@@ -1414,30 +1414,30 @@ void BSFixedStringCS_ctor_2(void* string, const void* other);  // BSFixedString'
 void BSFixedStringCS_dtor(void* string);                     // BSFixedString's destructor
 
 // src: reasoned name. An optional pair of strings: the value and whether there is one.
-struct OptionalStringPair {
-    PooledStringPair value;  // 00
-    bool present;            // 10
+struct BSTOptional_HUDSubtitleDisplayData {
+    PooledStringPair AlignedBuffer;  // 00
+    bool hasValue;            // 10
 };
 
 // src: reasoned name (the copy assignment of an optional two-string event value, one instance of the template).
 // Copies or constructs both strings from the other value, or destroys them (second first) when the other is
 // empty; returns this.
-OptionalStringPair* BSTOptional_HUDSubtitleDisplayData_operator_assign(OptionalStringPair* self, const OptionalStringPair* arRHS)
+BSTOptional_HUDSubtitleDisplayData* BSTOptional_HUDSubtitleDisplayData_operator_assign(BSTOptional_HUDSubtitleDisplayData* self, const BSTOptional_HUDSubtitleDisplayData* arRHS)
 {
     if (arRHS != self) {
-        if (arRHS->present) {
-            if (self->present) {
-                BSFixedStringCS_operator_assign(&self->value.first, &arRHS->value.first);
-                BSFixedStringCS_operator_assign(&self->value.second, &arRHS->value.second);
+        if (arRHS->hasValue) {
+            if (self->hasValue) {
+                BSFixedStringCS_operator_assign(&self->AlignedBuffer.first, &arRHS->AlignedBuffer.first);
+                BSFixedStringCS_operator_assign(&self->AlignedBuffer.second, &arRHS->AlignedBuffer.second);
             } else {
-                BSFixedStringCS_ctor_2(&self->value.first, &arRHS->value.first);
-                BSFixedStringCS_ctor_2(&self->value.second, &arRHS->value.second);
-                self->present = true;
+                BSFixedStringCS_ctor_2(&self->AlignedBuffer.first, &arRHS->AlignedBuffer.first);
+                BSFixedStringCS_ctor_2(&self->AlignedBuffer.second, &arRHS->AlignedBuffer.second);
+                self->hasValue = true;
             }
-        } else if (self->present) {
-            BSFixedStringCS_dtor(&self->value.second);
-            BSFixedStringCS_dtor(&self->value.first);
-            self->present = false;
+        } else if (self->hasValue) {
+            BSFixedStringCS_dtor(&self->AlignedBuffer.second);
+            BSFixedStringCS_dtor(&self->AlignedBuffer.first);
+            self->hasValue = false;
         }
     }
     return self;
@@ -1667,12 +1667,12 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 struct HUDSubtitleDisplayData {
     int unk00;
     int unk04;
-    int unk08;
+    void* SubtitleText;
 };
 
 HUDSubtitleDisplayData* HUDSubtitleDisplayData_scalar_deleting_dtor(HUDSubtitleDisplayData* self, int flags)
 {
-    BSFixedStringCS_dtor(&self->unk08);
+    BSFixedStringCS_dtor(&self->SubtitleText);
     BSFixedStringCS_dtor(self);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1790,8 +1790,8 @@ uint32_t BSTEventSinkHUDSubtitleDisplayEventPtrArray::AddUninitialized()
 
 // @f4 0x140ad7970  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_ShowingLongSubtitleEvent_BroadcastEvent {
-struct Request {
-    uint8_t value;
+struct ShowingLongSubtitleEvent {
+    uint8_t OptionalValue_AlignedBuffer;
     uint8_t hasValue;
 };
 
@@ -1804,12 +1804,12 @@ struct Manager {
     Registry registry;
 };
 
-struct LockedObject {
+struct BSTValueEventSource_ShowingLongSubtitleEvent {
     char field_00[8];
-    uint8_t value;
+    uint8_t OptionalValue_AlignedBuffer;
     uint8_t hasValue;
     char field_0a[2];
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
 extern Manager* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingLongSubtitleEvent;
@@ -1818,7 +1818,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStat
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 Manager* BSTGlobalEvent_EventSource_ShowingLongSubtitleEvent_ctor(void* table, char* name);
-void BSTEventSource_ShowingLongSubtitleEvent_Notify(Registry* registry, Request* request);
+void BSTEventSource_ShowingLongSubtitleEvent_Notify(Registry* registry, ShowingLongSubtitleEvent* request);
 
 inline void Release(BSSpinLock* lock)
 {
@@ -1828,19 +1828,19 @@ inline void Release(BSSpinLock* lock)
 }
 
 // Sends a request carrying the object's value, if it has one, to the shared manager while holding the lock.
-void BSTValueEventSource_ShowingLongSubtitleEvent_BroadcastEvent(LockedObject* object)
+void BSTValueEventSource_ShowingLongSubtitleEvent_BroadcastEvent(BSTValueEventSource_ShowingLongSubtitleEvent* object)
 {
-    BSSpinLock* lock = &object->lock;
+    BSSpinLock* lock = &object->DataLock;
     BSSpinLock_Lock(lock, 0);
     if (object->hasValue) {
-        Request request;
-        request.value = object->value;
+        ShowingLongSubtitleEvent request;
+        request.OptionalValue_AlignedBuffer = object->OptionalValue_AlignedBuffer;
         request.hasValue = 1;
         if (!BSTSingletonSDMBase_pinstanceS_EventSource_ShowingLongSubtitleEvent)
             BSTSingletonSDMBase_pinstanceS_EventSource_ShowingLongSubtitleEvent = BSTGlobalEvent_EventSource_ShowingLongSubtitleEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingLongSubtitleEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
         BSTEventSource_ShowingLongSubtitleEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_ShowingLongSubtitleEvent->registry, &request);
     } else {
-        Request request;
+        ShowingLongSubtitleEvent request;
         request.hasValue = 0;
         if (!BSTSingletonSDMBase_pinstanceS_EventSource_ShowingLongSubtitleEvent)
             BSTSingletonSDMBase_pinstanceS_EventSource_ShowingLongSubtitleEvent = BSTGlobalEvent_EventSource_ShowingLongSubtitleEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingLongSubtitleEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
@@ -1864,7 +1864,7 @@ struct ShowingWideSubtitleEvent {
 };
 
 // BSTValueEventSource<ShowingWideSubtitleEvent>  // src: PDB 1.10.155
-struct ShowingWideSubtitleEventSource {
+struct BSTValueEventSource_ShowingWideSubtitleEvent {
     void* vftable;                        // +0x00
     BSTOptionalBool OptionalValue;        // +0x08
     BSSpinLock DataLock;                  // +0x0C
@@ -1879,7 +1879,7 @@ unsigned __int64 BSTGlobalEvent_EventSource_ShowingWideSubtitleEvent_ctor(unsign
 void BSTEventSource_ShowingWideSubtitleEvent_Notify(unsigned __int64 source, const ShowingWideSubtitleEvent* event); // BSTEventSource::Notify
 
 // BSTValueEventSource<ShowingWideSubtitleEvent>::BroadcastEvent  // src: PDB 1.10.155
-void BSTValueEventSource_ShowingWideSubtitleEvent_BroadcastEvent(ShowingWideSubtitleEventSource* source)
+void BSTValueEventSource_ShowingWideSubtitleEvent_BroadcastEvent(BSTValueEventSource_ShowingWideSubtitleEvent* source)
 {
     BSSpinLock* lock = &source->DataLock;
     BSSpinLock_Lock(lock, false);
@@ -2004,23 +2004,23 @@ public:
 
 // src: reasoned name. A BSTValueEventSource<Event> seen as its fields: a 0x1-byte held value, its flag at
 // +0x9 and the lock at +0xc.
-struct ValueSourceFieldsF9LC {
+struct BSTValueEventSource_ShowingLongSubtitleEvent {
     void* vtable;            // 00
-    char value[0x1];        // 08
-    bool present;            // 9
+    char OptionalValue_AlignedBuffer[0x1];        // 08
+    bool OptionalValue_hasValue;            // 9
     char pada[0x2];     // a
-    BSSpinLock lock;         // c
+    BSSpinLock DataLock;         // c
 };
 
-void BSTValueEventSource_ShowingLongSubtitleEvent_BroadcastEvent(ValueSourceFieldsF9LC* source) throw();  // sends the (now empty) value to the sinks
+void BSTValueEventSource_ShowingLongSubtitleEvent_BroadcastEvent(BSTValueEventSource_ShowingLongSubtitleEvent* source) throw();  // sends the (now empty) value to the sinks
 
 // src: reasoned name (one instance of the BSTValueEventSource<Event> template; which event is not recorded where
 // it can be read). Under the lock, forgets the held value and tells the sinks.
-void BSTValueEventSource_ShowingLongSubtitleEvent_ClearValue(ValueSourceFieldsF9LC* source)
+void BSTValueEventSource_ShowingLongSubtitleEvent_ClearValue(BSTValueEventSource_ShowingLongSubtitleEvent* source)
 {
-    BSAutoSpinLock locker(&source->lock);
-    if (source->present) {
-        source->present = false;
+    BSAutoSpinLock locker(&source->DataLock);
+    if (source->OptionalValue_hasValue) {
+        source->OptionalValue_hasValue = false;
     }
     BSTValueEventSource_ShowingLongSubtitleEvent_BroadcastEvent(source);
 }
@@ -2054,23 +2054,23 @@ public:
 
 // src: reasoned name. A BSTValueEventSource<Event> seen as its fields: a 0x1-byte held value, its flag at
 // +0x9 and the lock at +0xc.
-struct ValueSourceFieldsF9LC {
+struct BSTValueEventSource_ShowingWideSubtitleEvent {
     void* vtable;            // 00
-    char value[0x1];        // 08
-    bool present;            // 9
+    char OptionalValue_AlignedBuffer[0x1];        // 08
+    bool OptionalValue_hasValue;            // 9
     char pada[0x2];     // a
-    BSSpinLock lock;         // c
+    BSSpinLock DataLock;         // c
 };
 
-void BSTValueEventSource_ShowingWideSubtitleEvent_BroadcastEvent(ValueSourceFieldsF9LC* source) throw();  // sends the (now empty) value to the sinks
+void BSTValueEventSource_ShowingWideSubtitleEvent_BroadcastEvent(BSTValueEventSource_ShowingWideSubtitleEvent* source) throw();  // sends the (now empty) value to the sinks
 
 // src: reasoned name (one instance of the BSTValueEventSource<Event> template; which event is not recorded where
 // it can be read). Under the lock, forgets the held value and tells the sinks.
-void BSTValueEventSource_ShowingWideSubtitleEvent_ClearValue(ValueSourceFieldsF9LC* source)
+void BSTValueEventSource_ShowingWideSubtitleEvent_ClearValue(BSTValueEventSource_ShowingWideSubtitleEvent* source)
 {
-    BSAutoSpinLock locker(&source->lock);
-    if (source->present) {
-        source->present = false;
+    BSAutoSpinLock locker(&source->DataLock);
+    if (source->OptionalValue_hasValue) {
+        source->OptionalValue_hasValue = false;
     }
     BSTValueEventSource_ShowingWideSubtitleEvent_BroadcastEvent(source);
 }
@@ -2108,21 +2108,21 @@ struct PooledStringValue {
 };
 
 // src: reasoned name. An optional value made of two BSFixedStrings, and whether there is one.
-struct OptionalPooledStringPair10 {
+struct BSTOptional_HUDSubtitleDisplayData {
     PooledStringValue first;   // 00
     PooledStringValue second;  // 08
-    bool present;              // 10
+    bool hasValue;              // 10
 };
 
 void BSFixedStringCS_dtor(PooledStringValue* string);  // BSFixedString's destructor
 
 // src: reasoned name (one instance of an optional's destructor, written out as a free function). Releases both
 // strings (last first) and marks the optional empty.
-void BSTOptional_HUDSubtitleDisplayData_DestructValue(OptionalPooledStringPair10* optional)
+void BSTOptional_HUDSubtitleDisplayData_DestructValue(BSTOptional_HUDSubtitleDisplayData* optional)
 {
     BSFixedStringCS_dtor(&optional->second);
     BSFixedStringCS_dtor(&optional->first);
-    optional->present = false;
+    optional->hasValue = false;
 }
 }   // namespace ns_BSTOptional_HUDSubtitleDisplayData_DestructValue
 
@@ -2348,59 +2348,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent::BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent_Notify
 
@@ -2490,59 +2490,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_ShowingLongSubtitleEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ShowingLongSubtitleEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_ShowingLongSubtitleEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_ShowingLongSubtitleEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_ShowingLongSubtitleEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ShowingLongSubtitleEvent::BSTEventSource_ShowingLongSubtitleEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_ShowingLongSubtitleEvent_Notify
 
@@ -2632,59 +2632,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_ShowingWideSubtitleEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ShowingWideSubtitleEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_ShowingWideSubtitleEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_ShowingWideSubtitleEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_ShowingWideSubtitleEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ShowingWideSubtitleEvent::BSTEventSource_ShowingWideSubtitleEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_ShowingWideSubtitleEvent_Notify
 
@@ -2716,23 +2716,23 @@ public:
 
 // src: reasoned name. A value-event sink or source with a 0x18-byte optional value at +8, a flag at +0x20 and its
 // lock at +0x28, seen as its fields.
-struct LockedValueFields18 {
+struct BSTValueEventSink_HUDSubtitleDisplayEvent {
     void* vtable;      // 00
-    char value[0x18];  // 08  the optional value (its flag is part of it)
-    bool changed;      // 20
+    char EventDataStruct_OptionalValue[0x18];  // 08  the optional value (its flag is part of it)
+    bool EventDataStruct_EventReceived;      // 20
     char pad21[7];     // 21
-    BSSpinLock lock;   // 28
+    BSSpinLock DataLock;   // 28
 };
 
 void BSTOptional_HUDSubtitleDisplayData_operator_assign(void* value, const void* event) throw();  // assigns the optional value from the event
 
 // src: reasoned name (one instance of the BSTValueEventSink<Event> template; which event is not recorded where it
 // can be read). Under the lock, stores the value sent and marks it changed.
-void BSTValueEventSink_HUDSubtitleDisplayEvent_OnEventReceived(LockedValueFields18* sink, const void* arRHS)
+void BSTValueEventSink_HUDSubtitleDisplayEvent_OnEventReceived(BSTValueEventSink_HUDSubtitleDisplayEvent* sink, const void* arRHS)
 {
-    BSAutoSpinLock locker(&sink->lock);
-    BSTOptional_HUDSubtitleDisplayData_operator_assign(sink->value, arRHS);
-    sink->changed = true;
+    BSAutoSpinLock locker(&sink->DataLock);
+    BSTOptional_HUDSubtitleDisplayData_operator_assign(sink->EventDataStruct_OptionalValue, arRHS);
+    sink->EventDataStruct_EventReceived = true;
 }
 }   // namespace ns_BSTValueEventSink_HUDSubtitleDisplayEvent_OnEventReceived
 
@@ -3053,38 +3053,38 @@ struct PointerArray
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct RegistrationLists
+struct BSTEventSource_BSTValueRequestEvent_ShowingLongSubtitleEvent
 {
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
+	BSSpinLock mLock;
+	PointerArray pSinksA;
+	PointerArray pPendingRegistersA;
+	PointerArray pPendingUnregistersA;
+	uint8_t cNotifying;
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_RegisterSink_ShowingLongSubtitleEvent(RegistrationLists* lists, void* pSink)
+void BSTEventSource_RegisterSink_ShowingLongSubtitleEvent(BSTEventSource_BSTValueRequestEvent_ShowingLongSubtitleEvent* lists, void* pSink)
 {
 	if (!pSink)
 		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(pSink);
+	BSSpinLock_Lock(&lists->mLock, 0);
+	if (lists->cNotifying > 0)
+		lists->pPendingRegistersA.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(pSink);
-	uint32_t index = lists->pending.Find(pSink);
+		lists->pSinksA.AddUnique(pSink);
+	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
 	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	uint32_t count = lists->lock.lockCount;
+		lists->pPendingUnregistersA.RemoveAt(index);
+	uint32_t count = lists->mLock.lockCount;
 	if (count - 1 == 0)
 	{
-		lists->lock.owningThread = 0;
+		lists->mLock.owningThread = 0;
 		_mm_mfence();
-		_InterlockedCompareExchange((long*)&lists->lock.lockCount, 0, count);
+		_InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, count);
 	}
 	else
 	{
-		_InterlockedDecrement((long*)&lists->lock.lockCount);
+		_InterlockedDecrement((long*)&lists->mLock.lockCount);
 	}
 }
 }   // namespace ns_BSTEventSource_RegisterSink_ShowingLongSubtitleEvent
@@ -3133,38 +3133,38 @@ struct PointerArray
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct RegistrationLists
+struct BSTEventSource_BSTValueRequestEvent_ShowingWideSubtitleEvent
 {
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
+	BSSpinLock mLock;
+	PointerArray pSinksA;
+	PointerArray pPendingRegistersA;
+	PointerArray pPendingUnregistersA;
+	uint8_t cNotifying;
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_RegisterSink_ShowingWideSubtitleEvent(RegistrationLists* lists, void* pSink)
+void BSTEventSource_RegisterSink_ShowingWideSubtitleEvent(BSTEventSource_BSTValueRequestEvent_ShowingWideSubtitleEvent* lists, void* pSink)
 {
 	if (!pSink)
 		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(pSink);
+	BSSpinLock_Lock(&lists->mLock, 0);
+	if (lists->cNotifying > 0)
+		lists->pPendingRegistersA.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(pSink);
-	uint32_t index = lists->pending.Find(pSink);
+		lists->pSinksA.AddUnique(pSink);
+	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
 	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	uint32_t count = lists->lock.lockCount;
+		lists->pPendingUnregistersA.RemoveAt(index);
+	uint32_t count = lists->mLock.lockCount;
 	if (count - 1 == 0)
 	{
-		lists->lock.owningThread = 0;
+		lists->mLock.owningThread = 0;
 		_mm_mfence();
-		_InterlockedCompareExchange((long*)&lists->lock.lockCount, 0, count);
+		_InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, count);
 	}
 	else
 	{
-		_InterlockedDecrement((long*)&lists->lock.lockCount);
+		_InterlockedDecrement((long*)&lists->mLock.lockCount);
 	}
 }
 }   // namespace ns_BSTEventSource_RegisterSink_ShowingWideSubtitleEvent
@@ -3213,38 +3213,38 @@ struct PointerArray
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct RegistrationLists
+struct BSTEventSource_HUDSubtitleDisplayEvent
 {
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
+	BSSpinLock mLock;
+	PointerArray pSinksA;
+	PointerArray pPendingRegistersA;
+	PointerArray pPendingUnregistersA;
+	uint8_t cNotifying;
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_HUDSubtitleDisplayEvent_RegisterSink(RegistrationLists* lists, void* pSink)
+void BSTEventSource_HUDSubtitleDisplayEvent_RegisterSink(BSTEventSource_HUDSubtitleDisplayEvent* lists, void* pSink)
 {
 	if (!pSink)
 		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(pSink);
+	BSSpinLock_Lock(&lists->mLock, 0);
+	if (lists->cNotifying > 0)
+		lists->pPendingRegistersA.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(pSink);
-	uint32_t index = lists->pending.Find(pSink);
+		lists->pSinksA.AddUnique(pSink);
+	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
 	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	uint32_t count = lists->lock.lockCount;
+		lists->pPendingUnregistersA.RemoveAt(index);
+	uint32_t count = lists->mLock.lockCount;
 	if (count - 1 == 0)
 	{
-		lists->lock.owningThread = 0;
+		lists->mLock.owningThread = 0;
 		_mm_mfence();
-		_InterlockedCompareExchange((long*)&lists->lock.lockCount, 0, count);
+		_InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, count);
 	}
 	else
 	{
-		_InterlockedDecrement((long*)&lists->lock.lockCount);
+		_InterlockedDecrement((long*)&lists->mLock.lockCount);
 	}
 }
 }   // namespace ns_BSTEventSource_HUDSubtitleDisplayEvent_RegisterSink
@@ -3316,32 +3316,32 @@ namespace ns_BSGFxObject_ToGFxValue {
 extern "C" void __fastcall Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(void* p, void* dst, uint64_t f10);
 
 struct Tail {
-    uint64_t f10;
-    uint64_t f18;
+    uint64_t mValue;
+    uint64_t DataAux;
 };
 
-struct Obj {
-    void* ptr;
-    uint32_t flags;
+struct Scaleform_GFx_Value {
+    void* pObjectInterface;
+    uint32_t Type;
     uint32_t pad0c;
     Tail tail;
 
     bool IsOwned() const {
-        return (flags >> 6) & 1;
+        return (Type >> 6) & 1;
     }
 
     // src: reasoned name
-    Obj(const Obj& o);
+    Scaleform_GFx_Value(const Scaleform_GFx_Value& o);
 };
 
-Obj::Obj(const Obj& arValue) {
-    ptr = 0;
-    flags = arValue.flags;
+Scaleform_GFx_Value::Scaleform_GFx_Value(const Scaleform_GFx_Value& arValue) {
+    pObjectInterface = 0;
+    Type = arValue.Type;
     tail = arValue.tail;
     if (arValue.IsOwned()) {
-        void* p = arValue.ptr;
-        uint64_t a3 = tail.f10;
-        ptr = p;
+        void* p = arValue.pObjectInterface;
+        uint64_t a3 = tail.mValue;
+        pObjectInterface = p;
         Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(p, this, a3);
     }
 }
@@ -3412,11 +3412,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -3427,25 +3427,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTValueRequestEvent_ShowingLongSubtitleEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTValueRequestEvent_ShowingLongSubtitleEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_ShowingLongSubtitleEvent
 
@@ -3514,11 +3514,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -3529,25 +3529,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTValueRequestEvent_ShowingWideSubtitleEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTValueRequestEvent_ShowingWideSubtitleEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_ShowingWideSubtitleEvent
 
@@ -3616,11 +3616,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -3631,25 +3631,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTEventSink_HUDSubtitleDisplayEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_HUDSubtitleDisplayEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_HUDSubtitleDisplayEvent_UnregisterSink
 

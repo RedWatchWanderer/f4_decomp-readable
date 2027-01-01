@@ -85,7 +85,7 @@ class bhkCharacterController
 {
 public:
     char pad0[0x300];
-    unsigned int uiFlags;      // 0x300
+    unsigned int iFlags;      // 0x300
     char pad1[0x30];
     float fPitchAngle;         // 0x334
     float fRollAngle;          // 0x338
@@ -103,7 +103,7 @@ class bhkQuadOrientationController
 
 void bhkQuadOrientationController::CalculatePitchAndRollImpl(bhkCharacterController& arCharCon)
 {
-    unsigned int flags = arCharCon.uiFlags;
+    unsigned int flags = arCharCon.iFlags;
     unsigned char pitchFlag = (unsigned char)(flags >> 25);
     bool bCharConStatic = ((flags >> 17) & 1) != 0;
 
@@ -121,7 +121,7 @@ void bhkQuadOrientationController::CalculatePitchAndRollImpl(bhkCharacterControl
             arCharCon.fPitchAngle = fPitchAngle - fPitchAngle * arCharCon.fPitchMult;
     }
 
-    unsigned char rollFlag = (unsigned char)(arCharCon.uiFlags >> 26);
+    unsigned char rollFlag = (unsigned char)(arCharCon.iFlags >> 26);
     if ((rollFlag & 1) != 0)
     {
         float fMult = arCharCon.fPitchMult;

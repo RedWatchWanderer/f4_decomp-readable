@@ -321,7 +321,7 @@ public:
     T* m_pBase;                    // 0x8
     unsigned short m_usMaxSize;    // 0x10
     unsigned short m_usSize;       // 0x12
-    unsigned short m_usFilledSize; // 0x14
+    unsigned short m_usESize; // 0x14
     unsigned short m_usGrowBy;     // 0x16
 };
 
@@ -333,19 +333,19 @@ void NiTArray<T, A>::SetAt(unsigned int uiIndex, const T& element)
     {
         m_usSize = (unsigned short)(uiIndex + 1);
         if (element.m_pObject != empty.m_pObject)
-            m_usFilledSize++;
+            m_usESize++;
     }
     else
     {
         if (element.m_pObject != empty.m_pObject)
         {
             if (m_pBase[uiIndex].m_pObject == empty.m_pObject)
-                m_usFilledSize++;
+                m_usESize++;
         }
         else
         {
             if (m_pBase[uiIndex].m_pObject != empty.m_pObject)
-                m_usFilledSize--;
+                m_usESize--;
         }
     }
     m_pBase[uiIndex] = element;
@@ -372,7 +372,7 @@ public:
     unsigned int m_uiRefCount;
     unsigned int unk0c;
     unsigned int unk10;
-    unsigned short m_usActiveVertices; // 0x14
+    unsigned short m_usActive; // 0x14
     unsigned short unk16;
     void* unk18;
     void* unk20;
@@ -418,7 +418,7 @@ public:
 // src: PC_PDB_2019 0x141c66b30
 void NiMeshPSysData::RemoveParticle(unsigned short usParticle)
 {
-    unsigned short usLast = m_usActiveVertices - 1;
+    unsigned short usLast = m_usActive - 1;
     unsigned short usGen = m_pkParticleInfo[usParticle].m_usGeneration;
     NiPSysData::RemoveParticle(usParticle);
 
@@ -515,7 +515,7 @@ public:
     virtual void D36(); virtual void D37(); virtual void D38(); virtual void D39();
     char pad08[0x0a];
     unsigned short m_usVertices;        // 12
-    unsigned short m_usActiveVertices;  // 14 (named by use)
+    unsigned short m_usActive;  // 14 (named by use)
     char pad16[0xb0 - 0x16];
 };
 
@@ -530,12 +530,12 @@ public:
 void NiMeshPSysData::SetActiveVertexCount(unsigned short usActive)
 {
     NiPointer<NiAVObject> spremoved;
-    for (unsigned short i = usActive; i < m_usActiveVertices; i++)
+    for (unsigned short i = usActive; i < m_usActive; i++)
     {
         m_spParticleMeshes.m_pObject->DetachChildAt(i, spremoved);
         NiObjectGarbage::Add(spremoved);
     }
-    m_usActiveVertices = usActive <= m_usVertices ? usActive : m_usVertices;
+    m_usActive = usActive <= m_usVertices ? usActive : m_usVertices;
 }
 }   // namespace ns_NiMeshPSysData_SetActiveVertexCount
 
@@ -574,23 +574,23 @@ public:
     unsigned long long unk18;
     unsigned long long unk20;
     unsigned long long unk28;
-    unsigned long long unk30;
-    unsigned long long unk38;
-    unsigned long long unk40;
-    unsigned long long unk48;
-    unsigned long long unk50;
-    unsigned long long unk58;
-    unsigned long long unk60;
-    unsigned long long unk68;
-    unsigned long long unk70;
+    unsigned long long m_pkRotations;
+    unsigned long long pPositions;
+    unsigned long long pColors;
+    unsigned long long m_pfRadii;
+    unsigned long long m_pfSizes;
+    unsigned long long m_pfRotationAngles;
+    unsigned long long m_pkRotationAxes;
+    unsigned long long m_pkSubTextureOffsets;
+    unsigned long long m_pucTextureIndices;
     unsigned long long unk78;
     unsigned long long unk80;
     unsigned long long unk88;
-    unsigned long long unk90;
-    unsigned long long unk98;
+    unsigned long long m_pkParticleInfo;
+    unsigned long long m_pfRotationSpeeds;
     unsigned long long unka0;
     unsigned long long unka8;
-    unsigned long long unkb0;
+    unsigned long long m_spParticleMeshes;
     unsigned long long unkb8;
     NiTPrimitiveArray<NiAVObjectArray*> m_kPools;
 };

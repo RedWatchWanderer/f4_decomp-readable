@@ -50,25 +50,25 @@ struct LocalHashTable;
 struct HashSlot;
 struct HashTable;
 
-struct HashSlotCopy
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct HashTableCopy
+struct hkArray_hknpBodyId_hkContainerTempAllocator
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint32_t hkContainerTempAllocator_s_alloc;
 void hkArrayUtil_reserve(LocalHashSlot*, void*, LocalHashTable*, int, int);
 
-HashSlotCopy* hkArray_hknpBodyId_hkContainerTempAllocator_reserve(HashTableCopy* table, HashSlotCopy* slot, int size)
+hkResult* hkArray_hknpBodyId_hkContainerTempAllocator_reserve(hkArray_hknpBodyId_hkContainerTempAllocator* table, hkResult* slot, int size)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < size)
     {
         const int doubled = count * 2;
@@ -78,7 +78,7 @@ HashSlotCopy* hkArray_hknpBodyId_hkContainerTempAllocator_reserve(HashTableCopy*
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -407,8 +407,8 @@ static __forceinline hkSimdFloat32 hkcdAabbAabbDistanceSquared(const hkVector4f&
 }
 
 class ClosestPointVisitor {
-    char m_traversalHeader[0x10];
-    hkVector4f m_center, m_halfExtents;
+    char m_queryStartPoint[0x10];
+    hkVector4f m_posInWorldSpace, m_halfExtentInWorldSpace;
     hkSimdFloat32 m_maxDistSquared;
     char m_traversalState[0x1e0];
     hknpCollisionQueryContext m_queryContext;
@@ -430,7 +430,7 @@ void ClosestPointVisitor::visit(const BroadPhaseTree::LeafData& leafData) {
         const hkAabb16& packed = leafData.m_aabbs[i];
         hkAabb box;
         m_intSpaceUtil->restoreAabb(packed, box);
-        if (!hkcdAabbAabbDistanceSquared(m_center, m_halfExtents, box).isLessEqual(m_maxDistSquared))
+        if (!hkcdAabbAabbDistanceSquared(m_posInWorldSpace, m_halfExtentInWorldSpace, box).isLessEqual(m_maxDistSquared))
             continue;
         const unsigned targetBodyId = packed.m_key | (unsigned(packed.m_key1) << 16);
         const hknpBody& body = m_bodies[targetBodyId];

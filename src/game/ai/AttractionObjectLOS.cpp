@@ -170,15 +170,15 @@ public:
     void Clear();
 
     uint8_t unk00[0x14];
-    uint32_t count;
-    uint32_t count18;
-    uint32_t count1c;
+    uint32_t CachedAttractionObjectLOSMap_uiSize;
+    uint32_t CachedAttractionObjectLOSMap_uiFree;
+    uint32_t CachedAttractionObjectLOSMap_uiLastFree;
     uint8_t unk20[0x10];
     TargetEntry* entries;
     BSTArrayHeapAllocator items;
-    uint32_t itemCount;
+    uint32_t QueuedCachedAttractionObjectLOSArray_iSize;
     uint32_t unk4c;
-    BSSpinLock lock;
+    BSSpinLock AttractionObjectLOSQueueLock;
 };
 
 extern "C" void BSTScatterTableKernel_NoOpFunctor_AttractionObjectLOSUtils(TargetEntry* entry, NiRefObject** ref);
@@ -194,12 +194,12 @@ static inline void ReleaseRef(NiRefObject* ref)
 
 void AttractionObjectLOSManager::Clear()
 {
-    this->lock.Lock();
+    this->AttractionObjectLOSQueueLock.Lock();
 
     NiRefObject** items = static_cast<NiRefObject**>(this->items.data);
     if (items)
     {
-        uint32_t count = this->itemCount;
+        uint32_t count = this->QueuedCachedAttractionObjectLOSArray_iSize;
         if (count)
         {
             for (uint64_t index = count; index != 0; --index)
@@ -209,9 +209,9 @@ void AttractionObjectLOSManager::Clear()
             }
         }
         this->items.Deallocate();
-        this->itemCount = 0;
+        this->QueuedCachedAttractionObjectLOSArray_iSize = 0;
     }
-    this->lock.Unlock();
+    this->AttractionObjectLOSQueueLock.Unlock();
 
     uint32_t threadId = GetCurrentThreadId();
     if (AttractMapLock == threadId)
@@ -240,7 +240,7 @@ void AttractionObjectLOSManager::Clear()
     TargetEntry* entry = this->entries;
     if (entry)
     {
-        uint32_t count = this->count;
+        uint32_t count = this->CachedAttractionObjectLOSMap_uiSize;
         while (count)
         {
             --count;
@@ -256,10 +256,10 @@ void AttractionObjectLOSManager::Clear()
     }
     else
     {
-        this->count = 0;
+        this->CachedAttractionObjectLOSMap_uiSize = 0;
     }
-    this->count18 = this->count;
-    this->count1c = this->count;
+    this->CachedAttractionObjectLOSMap_uiFree = this->CachedAttractionObjectLOSMap_uiSize;
+    this->CachedAttractionObjectLOSMap_uiLastFree = this->CachedAttractionObjectLOSMap_uiSize;
 
     uint32_t lockCount = AttractMapLock_uiLockCount;
     uint32_t remaining = lockCount - 1;
@@ -403,13 +403,13 @@ struct NiPtr {
 
 };
 
-struct ScatterEntry {
-    uint64_t key;
-    NiPtr value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry {
+    uint64_t Key;
+    NiPtr Value;
+    BSTScatterTableEntry* pNext;
 
-    __forceinline ~ScatterEntry() {
-        next = 0;
+    __forceinline ~BSTScatterTableEntry() {
+        pNext = 0;
     }
 };
 
@@ -418,36 +418,36 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
 
-    bool ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, AlwaysMatch* pred);
+    bool ConditionalRemoveAt(BSTScatterTableEntry* entries, uint32_t hash, const uint64_t* key, AlwaysMatch* pred);
 };
 
 // src: PC_PDB_2019 0x140835d60
-bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashValue, const uint64_t* arKey, AlwaysMatch* arFunctor) {
+bool ScatterTable::ConditionalRemoveAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* arKey, AlwaysMatch* arFunctor) {
     bool removed = false;
     if (apTable) {
-        ScatterEntry* cur = &apTable[auiHashValue & (capacity - 1)];
-        if (cur->next) {
-            ScatterEntry* prev = 0;
+        BSTScatterTableEntry* cur = &apTable[auiHashValue & (capacity - 1)];
+        if (cur->pNext) {
+            BSTScatterTableEntry* prev = 0;
             do {
-                if (cur->key == *arKey) {
-                    ScatterEntry* next = cur->next;
+                if (cur->Key == *arKey) {
+                    BSTScatterTableEntry* next = cur->pNext;
                     removed = true;
                     if (next == sentinel) {
                         if (prev) {
-                            prev->next = sentinel;
+                            prev->pNext = sentinel;
                         }
-                        cur->~ScatterEntry();
+                        cur->~BSTScatterTableEntry();
                     } else {
-                        cur->~ScatterEntry();
-                        memcpy_s(cur, sizeof(ScatterEntry), next, sizeof(ScatterEntry));
-                        next->next = 0;
+                        cur->~BSTScatterTableEntry();
+                        memcpy_s(cur, sizeof(BSTScatterTableEntry), next, sizeof(BSTScatterTableEntry));
+                        next->pNext = 0;
                     }
                     ++freeCount;
                 } else {
                     prev = cur;
-                    cur = cur->next;
+                    cur = cur->pNext;
                 }
             } while (!removed && cur != sentinel);
         }
@@ -463,67 +463,67 @@ struct NiRefObject
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct RefPtr
+struct NiPointer_AttractionObjectLOSUtils_CacheEntry
 {
-    NiRefObject* object;
+    NiRefObject* m_pObject;
 
-    RefPtr& operator=(NiRefObject* rhs)
+    NiPointer_AttractionObjectLOSUtils_CacheEntry& operator=(NiRefObject* rhs)
     {
-        NiRefObject* old = object;
+        NiRefObject* old = m_pObject;
         if (old != rhs)
         {
             if (rhs)
-                _InterlockedIncrement(&rhs->refCount);
-            object = rhs;
-            if (old && _InterlockedDecrement(&old->refCount) == 0)
+                _InterlockedIncrement(&rhs->m_uiRefCount);
+            m_pObject = rhs;
+            if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
                 old->DeleteThis();
         }
         return *this;
     }
 };
 
-struct HashEntry
+struct BSTScatterTableEntry
 {
-    unsigned __int64 key;
-    NiRefObject* value;
-    HashEntry* next;
+    unsigned __int64 Key;
+    NiRefObject* Value;
+    BSTScatterTableEntry* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     unsigned int pad0;
-    unsigned int capacity;
+    unsigned int uiSize;
     unsigned __int64 free;
-    HashEntry* eol;
+    BSTScatterTableEntry* pTerminator;
 
-    bool Get(HashEntry* entries, unsigned int hash, const unsigned __int64* key, RefPtr& out);
+    bool Get(BSTScatterTableEntry* entries, unsigned int hash, const unsigned __int64* key, NiPointer_AttractionObjectLOSUtils_CacheEntry& out);
 };
 
-bool HashTable::Get(HashEntry* apTable, unsigned int auiHashValue, const unsigned __int64* aKey, RefPtr& aValue)
+bool BSTScatterTableKernel::Get(BSTScatterTableEntry* apTable, unsigned int auiHashValue, const unsigned __int64* aKey, NiPointer_AttractionObjectLOSUtils_CacheEntry& aValue)
 {
-    HashEntry* found = 0;
+    BSTScatterTableEntry* found = 0;
     if (apTable)
     {
-        HashEntry* entry = &apTable[auiHashValue & (capacity - 1)];
-        if (entry && entry->next)
+        BSTScatterTableEntry* entry = &apTable[auiHashValue & (uiSize - 1)];
+        if (entry && entry->pNext)
         {
             do
             {
-                if (entry->key == *aKey)
+                if (entry->Key == *aKey)
                 {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != eol);
+                entry = entry->pNext;
+            } while (entry && entry != pTerminator);
         }
     }
     bool result = found != 0;
     if (result)
-        aValue = found->value;
+        aValue = found->Value;
     return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS
@@ -551,33 +551,33 @@ public:
 
 	long DecRefCount()
 	{
-		long count = _InterlockedDecrement(&m_refCount);
+		long count = _InterlockedDecrement(&m_uiRefCount);
 		if (count == 0)
 			DeleteThis();
 		return count;
 	}
 
-	volatile long m_refCount;  // 08
+	volatile long m_uiRefCount;  // 08
 };
 
 // A counted pointer that releases its object when destroyed.
-struct RefPointer
+struct NiPointer_AttractionObjectLOSUtils_CacheEntry
 {
-	NiRefObject* m_object;
+	NiRefObject* m_pObject;
 
-	~RefPointer()
+	~NiPointer_AttractionObjectLOSUtils_CacheEntry()
 	{
-		if (m_object)
-			m_object->DecRefCount();
+		if (m_pObject)
+			m_pObject->DecRefCount();
 	}
 };
 
 // One entry of the hash map: key, counted value, next entry in its chain (null when the slot is free).
-struct HashMapEntry
+struct BSTScatterTableEntry
 {
-	void* m_key;                        // 00
-	RefPointer m_value;       // 08
-	HashMapEntry* m_next;     // 10
+	void* Key;                        // 00
+	NiPointer_AttractionObjectLOSUtils_CacheEntry Value;       // 08
+	BSTScatterTableEntry* pNext;     // 10
 };
 
 // A hash map of counted values whose entries come from the memory manager.
@@ -589,33 +589,33 @@ struct HashMap
 	uint32_t m_good;                    // 0C
 	const void* m_sentinel;             // 10
 	void* m_allocator;                  // 18
-	HashMapEntry* m_entries;  // 20
+	BSTScatterTableEntry* m_entries;  // 20
 
-	void BSTScatterTableBase_KillTable_AttractionObjectLOSUtils(void (*a_visit)(HashMapEntry*, RefPointer*), bool a_freeEntries);
+	void BSTScatterTableBase_KillTable_AttractionObjectLOSUtils(void (*a_visit)(BSTScatterTableEntry*, NiPointer_AttractionObjectLOSUtils_CacheEntry*), bool a_freeEntries);
 };
 
 // Empties the map: every used entry is handed to a_visit, unlinked and its value released; with a_freeEntries the
 // entry array goes back to the memory manager and the capacity becomes zero. The free and good counts are reset.
-void HashMap::BSTScatterTableBase_KillTable_AttractionObjectLOSUtils(void (*aFunctor)(HashMapEntry*, RefPointer*), bool abFreeMemory)
+void HashMap::BSTScatterTableBase_KillTable_AttractionObjectLOSUtils(void (*aFunctor)(BSTScatterTableEntry*, NiPointer_AttractionObjectLOSUtils_CacheEntry*), bool abFreeMemory)
 {
 	if (m_entries)
 	{
-		HashMapEntry* pentry = m_entries;
+		BSTScatterTableEntry* pentry = m_entries;
 		for (uint32_t uisize = m_capacity; uisize; ++pentry)
 		{
 			--uisize;
-			if (pentry->m_next)
+			if (pentry->pNext)
 			{
-				aFunctor(pentry, &pentry->m_value);
-				NiRefObject* object = pentry->m_value.m_object;
-				pentry->m_next = 0;
+				aFunctor(pentry, &pentry->Value);
+				NiRefObject* object = pentry->Value.m_pObject;
+				pentry->pNext = 0;
 				if (object)
 					object->DecRefCount();
 			}
 		}
 		if (abFreeMemory)
 		{
-			HashMapEntry* entries = m_entries;
+			BSTScatterTableEntry* entries = m_entries;
 			GetMemoryManager().Deallocate(entries, false);
 			m_capacity = 0;
 			m_entries = 0;
@@ -631,17 +631,17 @@ void HashMap::BSTScatterTableBase_KillTable_AttractionObjectLOSUtils(void (*aFun
 // @f4 0x140836030  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS {
 
-struct NiPtr {
-    NiRefObj* ptr;
+struct NiPointer_AttractionObjectLOSUtils_CacheEntry {
+    NiRefObj* m_pObject;
 
-    __forceinline NiPtr& operator=(const NiPtr& other) {
-        NiRefObj* old = ptr;
-        NiRefObj* p = other.ptr;
+    __forceinline NiPointer_AttractionObjectLOSUtils_CacheEntry& operator=(const NiPointer_AttractionObjectLOSUtils_CacheEntry& other) {
+        NiRefObj* old = m_pObject;
+        NiRefObj* p = other.m_pObject;
         if (old != p) {
             if (p) {
                 _InterlockedIncrement(&p->refCount);
             }
-            ptr = p;
+            m_pObject = p;
             if (old && _InterlockedDecrement(&old->refCount) == 0) {
                 old->DeleteThis();
             }
@@ -649,26 +649,26 @@ struct NiPtr {
         return *this;
     }
 
-    NiPtr(const NiPtr& other) : ptr(other.ptr) {
-        NiRefObj* p = other.ptr;
+    NiPointer_AttractionObjectLOSUtils_CacheEntry(const NiPointer_AttractionObjectLOSUtils_CacheEntry& other) : m_pObject(other.m_pObject) {
+        NiRefObj* p = other.m_pObject;
         if (p) {
             _InterlockedIncrement(&p->refCount);
         }
-        ptr = p;
+        m_pObject = p;
     }
 };
 
-struct ScatterEntry {
-    uint64_t key;
-    NiPtr value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry {
+    uint64_t Key;
+    NiPointer_AttractionObjectLOSUtils_CacheEntry Value;
+    BSTScatterTableEntry* pNext;
 
-    ScatterEntry(const uint64_t& newKey, const NiPtr& newValue, ScatterEntry* nextEntry)
-        : key(newKey), value(newValue), next(nextEntry) {}
+    BSTScatterTableEntry(const uint64_t& newKey, const NiPointer_AttractionObjectLOSUtils_CacheEntry& newValue, BSTScatterTableEntry* nextEntry)
+        : Key(newKey), Value(newValue), pNext(nextEntry) {}
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_AttractionObjectLOSUtils(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_AttractionObjectLOSUtils(ScatterTable* table, BSTScatterTableEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct ScatterTable {
@@ -676,47 +676,47 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
 
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const NiPtr* value);
+    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const uint64_t* key, const NiPointer_AttractionObjectLOSUtils_CacheEntry* value);
 };
 
 // src: PC_PDB_2019 0x140836030
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const NiPtr* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const NiPointer_AttractionObjectLOSUtils_CacheEntry* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
+            new (entry) BSTScatterTableEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry* cur = entry;
             do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
+                if (cur->Key == *aKey) {
+                    cur->Value = *aValue;
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_AttractionObjectLOSUtils(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_AttractionObjectLOSUtils(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
+                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                        new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
-                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
+                        home->pNext = freeEntry;
+                        new (entry) BSTScatterTableEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -761,12 +761,12 @@ Obj* BSTArray_ctor_AttractionObjectLOSUtils(Obj* self)
 
 // @f4 0x140836580  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_AttractionObjectLOSUtils {
-struct Elem { RefBase* obj; };
+struct NiPointer_AttractionObjectLOSUtils_CacheEntry { RefBase* m_pObject; };
 
-struct ScrapArr {
-    Elem* data;
+struct BSTArray_NiPointer_AttractionObjectLOSUtils_CacheEntry {
+    NiPointer_AttractionObjectLOSUtils_CacheEntry* pBuffer;
     uint64_t cap;
-    uint32_t size;
+    uint32_t iSize;
 
     void BSTArrayHeapAllocator_Deallocate();
     void BSTArrayHeapAllocator_dtor();
@@ -776,23 +776,23 @@ struct ScrapArr {
 void BSTArrayBase_dtor(uint32_t* pSize);
 
 // src: reasoned name (clear refcounted scrap array and release allocator)
-void ScrapArr::BSTArray_dtor_AttractionObjectLOSUtils() {
-    Elem* p = data;
+void BSTArray_NiPointer_AttractionObjectLOSUtils_CacheEntry::BSTArray_dtor_AttractionObjectLOSUtils() {
+    NiPointer_AttractionObjectLOSUtils_CacheEntry* p = pBuffer;
     if (p) {
-        if (size) {
-            size_t i = size;
+        if (iSize) {
+            size_t i = iSize;
             do {
-                if (p->obj) {
-                    p->obj->DecRefCount();
+                if (p->m_pObject) {
+                    p->m_pObject->DecRefCount();
                 }
                 ++p;
                 --i;
             } while (i);
         }
         BSTArrayHeapAllocator_Deallocate();
-        size = 0;
+        iSize = 0;
     }
-    BSTArrayBase_dtor(&size);
+    BSTArrayBase_dtor(&iSize);
     BSTArrayHeapAllocator_dtor();
 }
 }   // namespace ns_BSTArray_dtor_AttractionObjectLOSUtils
@@ -824,24 +824,24 @@ struct Entry
     void BSTScatterTableKernel_NoOpFunctor_AttractionObjectLOSUtils(NiRefObject** ref) throw();
 };
 
-struct Table
+struct BSTScatterTableBase
 {
     uint32_t unk00;
-    uint32_t count;              // 0x04
-    uint32_t unk08;              // 0x08
-    uint32_t unk0c;              // 0x0c
+    uint32_t uiSize;              // 0x04
+    uint32_t uiFree;              // 0x08
+    uint32_t uiLastFree;              // 0x0c
     char pad10[0x10];
-    Entry* entries;    // 0x20
+    Entry* pTable;    // 0x20
 
     void BSTScatterTableBase_dtor_AttractionObjectLOSUtils() throw();
 };
 
-void Table::BSTScatterTableBase_dtor_AttractionObjectLOSUtils() throw()
+void BSTScatterTableBase::BSTScatterTableBase_dtor_AttractionObjectLOSUtils() throw()
 {
-    Entry* entry = entries;
+    Entry* entry = pTable;
     if (entry)
     {
-        for (uint32_t remaining = count; remaining; )
+        for (uint32_t remaining = uiSize; remaining; )
         {
             --remaining;
             if (entry->handle)
@@ -854,20 +854,20 @@ void Table::BSTScatterTableBase_dtor_AttractionObjectLOSUtils() throw()
             }
             ++entry;
         }
-        void* block = entries;
+        void* block = pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(block, false);
-        count = 0;
-        unk08 = 0;
-        entries = 0;
-        unk0c = 0;
+        uiSize = 0;
+        uiFree = 0;
+        pTable = 0;
+        uiLastFree = 0;
     }
     else
     {
-        count = 0;
-        unk08 = 0;
-        unk0c = 0;
+        uiSize = 0;
+        uiFree = 0;
+        uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_AttractionObjectLOSUtils
@@ -897,25 +897,25 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long refCount;  // 08
+    long m_uiRefCount;  // 08
 };
 
 // src: modding community (NiPointer: one counted reference)
 struct NiPointer {
-    NiRefObject* object;
+    NiRefObject* m_pObject;
 };
 
 // src: reasoned name (NiPointer<T>::operator=(T*), one instance of the template). Takes a reference to other,
 // stores it and drops the old reference, deleting the old object when it was the last.
 NiPointer* NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_2(NiPointer* self, NiRefObject* apObject)
 {
-    NiRefObject* ptmp = self->object;
+    NiRefObject* ptmp = self->m_pObject;
     if (ptmp != apObject) {
         if (apObject) {
-            _InterlockedIncrement(&apObject->refCount);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->object = apObject;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0) {
+        self->m_pObject = apObject;
+        if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
             ptmp->DeleteThis();
         }
     }
@@ -958,12 +958,12 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long refCount;  // 08
+    long m_uiRefCount;  // 08
 };
 
 // src: modding community (NiPointer: one counted reference)
 struct NiPointer {
-    NiRefObject* object;
+    NiRefObject* m_pObject;
 };
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -976,8 +976,8 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 // the engine heap when bit 0 of flags is set.
 NiPointer* NiPointer_AttractionObjectLOSUtils_CacheEntry_scalar_deleting_dtor(NiPointer* holder, uint32_t flags)
 {
-    NiRefObject* object = holder->object;
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
+    NiRefObject* object = holder->m_pObject;
+    if (object && _InterlockedDecrement(&object->m_uiRefCount) == 0) {
         object->DeleteThis();
     }
     if (flags & 1) {
@@ -1044,32 +1044,32 @@ void* BSTScatterTableHeapAllocator_Allocate_AttractionObjectLOSUtils(ArrayAlloca
 
 // @f4 0x140836a40  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_AttractionObjectLOSUtils {
-struct Elem8 {
-    RefBase* obj;
+struct NiPointer_AttractionObjectLOSUtils_CacheEntry {
+    RefBase* m_pObject;
 };
 struct Elem16 {
     RefBase* obj;
     uint64_t unk08;
 };
 
-struct ScrapArr {
-    Elem8* data;
+struct BSTArray_NiPointer_AttractionObjectLOSUtils_CacheEntry {
+    NiPointer_AttractionObjectLOSUtils_CacheEntry* pBuffer;
     uint64_t cap;
-    uint32_t size;
+    uint32_t iSize;
 
     void BSTArrayHeapAllocator_Deallocate();
     void BSTArray_Clear_AttractionObjectLOSUtils(bool freeMem);
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_Clear_AttractionObjectLOSUtils(bool abFreeMemory) {
-    Elem8* p = data;
+void BSTArray_NiPointer_AttractionObjectLOSUtils_CacheEntry::BSTArray_Clear_AttractionObjectLOSUtils(bool abFreeMemory) {
+    NiPointer_AttractionObjectLOSUtils_CacheEntry* p = pBuffer;
     if (p) {
-        if (size) {
-            size_t i = size;
+        if (iSize) {
+            size_t i = iSize;
             do {
-                if (p->obj) {
-                    p->obj->DecRefCount();
+                if (p->m_pObject) {
+                    p->m_pObject->DecRefCount();
                 }
                 ++p;
                 --i;
@@ -1078,7 +1078,7 @@ void ScrapArr::BSTArray_Clear_AttractionObjectLOSUtils(bool abFreeMemory) {
         if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
-        size = 0;
+        iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_Clear_AttractionObjectLOSUtils
@@ -1109,32 +1109,32 @@ public:
     virtual ~CountedSlotObject();
     virtual void DeleteThis();
 
-    long refCount;  // 08
+    long m_uiRefCount;  // 08
 };
 
 // src: reasoned name. A slot holding a counted reference; destroying it releases the reference.
 struct CountedSlot {
     ~CountedSlot()
     {
-        CountedSlotObject* held = object;
-        if (held && _InterlockedDecrement(&held->refCount) == 0) {
+        CountedSlotObject* held = m_pObject;
+        if (held && _InterlockedDecrement(&held->m_uiRefCount) == 0) {
             held->DeleteThis();
         }
     }
 
-    CountedSlotObject* object;  // 00
+    CountedSlotObject* m_pObject;  // 00
 };
 
 // src: reasoned name. An array of counted references whose block is at +0.
 struct CountedSlotArray {
-    CountedSlot* data;  // 00
+    CountedSlot* pBuffer;  // 00
 };
 
 // src: reasoned name (one instance of a BSTArray template: destroys count items from the index on, each one
 // releasing its reference).
 void BSTArray_DestructItems_AttractionObjectLOSUtils(CountedSlotArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    CountedSlot* ploc = array->data + aiStartIndex;
+    CountedSlot* ploc = array->pBuffer + aiStartIndex;
     if (aiCount) {
         uint64_t i = aiCount;
         do {
@@ -1179,19 +1179,19 @@ bool BSTHashMapBase_GetAt_AttractionObjectLOSUtils(TableOwner* owner, void* cons
 
 // @f4 0x140836c30  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2 {
-struct HashTable {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    TableEntry* sentinel;
+    TableEntry* pTerminator;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
+TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
+        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
         if (entry && entry->next) {
             uint64_t k = aKey;
             do {
@@ -1200,7 +1200,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != sentinel);
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -1238,17 +1238,17 @@ void Table::BSTScatterTableBase_GetAtImpl_AttractionObjectLOSUtils(void* const& 
 // @f4 0x140836d00  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<unsigned___int64, NiPointer<AttractionObjectLOSUtils::CacheEntry>>: one slot of the hash table.
 struct UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry {
-    uint64_t key;
-    void* value;
-    UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry* next;
+    uint64_t Key;
+    void* Value;
+    UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry* pNext;
 };
 
 // BSTScatterTableKernel for keys unsigned___int64 and values NiPointer<AttractionObjectLOSUtils::CacheEntry>: the counts of a hash table.
 struct UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntryKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
     UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry* GetNewEntry(UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry* apTable);
@@ -1258,15 +1258,15 @@ struct UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntryKernel {
 UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry* UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntryKernel::GetNewEntry(UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry* apTable)
 {
     UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -1280,17 +1280,17 @@ namespace ns_BSTArray_Insert_AttractionObjectLOSUtils {
 struct CacheEntry
 {
 	virtual ~CacheEntry();
-	long refCount;
+	long m_uiRefCount;
 };
-struct CachePtr
+struct NiPointer_AttractionObjectLOSUtils_CacheEntry
 {
-	CacheEntry* ptr;
-	CachePtr(const CachePtr& a_rhs) : ptr(a_rhs.ptr)  // copies, then takes a reference
+	CacheEntry* m_pObject;
+	NiPointer_AttractionObjectLOSUtils_CacheEntry(const NiPointer_AttractionObjectLOSUtils_CacheEntry& a_rhs) : m_pObject(a_rhs.m_pObject)  // copies, then takes a reference
 	{
-		CacheEntry* p = a_rhs.ptr;
+		CacheEntry* p = a_rhs.m_pObject;
 		if (p)
-			_InterlockedIncrement(&p->refCount);
-		ptr = p;
+			_InterlockedIncrement(&p->m_uiRefCount);
+		m_pObject = p;
 	}
 };
 class CacheArray : public BSTArrayHeapAllocator
@@ -1302,13 +1302,13 @@ public:
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* items,
                    uint32_t capacity, uint32_t position, uint32_t itemSize);
 
-bool BSTArray_Insert_AttractionObjectLOSUtils(CacheArray* array, uint32_t aiIndex, const CachePtr& aValue)
+bool BSTArray_Insert_AttractionObjectLOSUtils(CacheArray* array, uint32_t aiIndex, const NiPointer_AttractionObjectLOSUtils_CacheEntry& aValue)
 {
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
 	bool inserted = BSTArrayBase_InsertUninitialized(&array->base, allocator, array->data, array->capacity, aiIndex, 8);
 	if (inserted)
 	{
-		new (static_cast<CachePtr*>(array->data) + aiIndex) CachePtr(aValue);
+		new (static_cast<NiPointer_AttractionObjectLOSUtils_CacheEntry*>(array->data) + aiIndex) NiPointer_AttractionObjectLOSUtils_CacheEntry(aValue);
 	}
 	return inserted;
 }
@@ -1571,22 +1571,22 @@ class Ref {
 public:
     virtual void Unk00();
     virtual void DeleteThis();  // slot 1
-    volatile long refCount;     // 08
+    volatile long m_uiRefCount;     // 08
 };
 struct Stack {
-    Ref** items;  // 00
+    Ref** pBuffer;  // 00
     char pad08[8];
-    uint32_t count;         // 10
+    uint32_t iSize;         // 10
 };
 
 // Pops the top reference, releasing it.
 void BSTArray_RemoveLast_AttractionObjectLOSUtils(Stack* stack)
 {
-    Ref* top = stack->items[stack->count - 1];
-    if (top && _InterlockedDecrement(&top->refCount) == 0) {
+    Ref* top = stack->pBuffer[stack->iSize - 1];
+    if (top && _InterlockedDecrement(&top->m_uiRefCount) == 0) {
         top->DeleteThis();
     }
-    --stack->count;
+    --stack->iSize;
 }
 
 // @f4 0x140837130  bscore/BSTScatterTable.h:370
@@ -1596,9 +1596,9 @@ class BSTScatterTable {
 public:
     // src: modding community
     struct Entry {
-        uint64_t key;
-        uint64_t value;
-        Entry* next;
+        uint64_t Key;
+        uint64_t Value;
+        Entry* pNext;
     };
 
     uint32_t tableFlags;
@@ -1622,27 +1622,27 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_N
     bool result = false;
     if (entries) {
         Entry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->next) {
+        if (!phead->pNext) {
             memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
-            phead->next = sentinel;
+            phead->pNext = sentinel;
             --freeCount;
         } else {
             Entry* pentry = BSTScatterTableKernel_GetNewEntry_AttractionObjectLOSUtils(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+            BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
             Entry* pcoll = &entries[existingHash & (capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(Entry), apEntry, sizeof(Entry));
-                pentry->next = phead->next;
-                phead->next = pentry;
+                pentry->pNext = phead->pNext;
+                phead->pNext = pentry;
             } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
+                while (pcoll->pNext != phead) {
+                    pcoll = pcoll->pNext;
                 }
                 memcpy_s(pentry, sizeof(Entry), phead, sizeof(Entry));
-                pcoll->next = pentry;
+                pcoll->pNext = pentry;
                 memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
-                phead->next = sentinel;
+                phead->pNext = sentinel;
             }
         }
         result = true;

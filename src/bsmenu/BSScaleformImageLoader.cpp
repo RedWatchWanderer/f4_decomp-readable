@@ -38,17 +38,17 @@ public:
 }
 
 
-struct BSTHashMap_unsigned_int_BSScaleformImageLoader_T_3852
+struct BSTHashMap
 {
-    BSTHashMap_unsigned_int_BSScaleformImageLoader_T_3852(void* aunk18) : unk0C(0), unk10(0), unk14(0), unk18(aunk18), unk28(0) {}
+    BSTHashMap(void* aunk18) : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(aunk18), pTable(0) {}
 
     uint8_t pad00[0xc];
-    uint32_t unk0C;   // 0C
-    uint32_t unk10;   // 10
-    uint32_t unk14;   // 14
-    void* unk18;   // 18
+    uint32_t uiSize;   // 0C
+    uint32_t uiFree;   // 10
+    uint32_t uiLastFree;   // 14
+    void* pTerminator;   // 18
     uint8_t pad20[0x8];
-    uint64_t unk28;   // 28
+    uint64_t pTable;   // 28
 };
 
 class BSScaleformImageLoader : public Scaleform::GFx::ImageCreator
@@ -56,7 +56,7 @@ class BSScaleformImageLoader : public Scaleform::GFx::ImageCreator
 public:
     BSScaleformImageLoader(Scaleform::Render::TextureManager*);
 
-    BSTHashMap_unsigned_int_BSScaleformImageLoader_T_3852 TextureDataMap;   // 20 BSTHashMap<unsigned int,BSScaleformImageLoader::TextureEntry,BSTDefaultScatterTable>
+    BSTHashMap TextureDataMap;   // 20 BSTHashMap<unsigned int,BSScaleformImageLoader::TextureEntry,BSTDefaultScatterTable>
 };
 
 BSScaleformImageLoader::BSScaleformImageLoader(Scaleform::Render::TextureManager* apTextureManager)
@@ -166,7 +166,7 @@ class NiTexture : public NiObjectNET
 {
 public:
     BSFixedString fileName; // src: modding community
-    BSGraphics::Texture* rendererTexture; // src: modding community
+    BSGraphics::Texture* pRendererTexture; // src: modding community
 };
 
 
@@ -283,7 +283,7 @@ public:
     virtual ~ImageCreator();
 
 protected:
-    unsigned int refCount;
+    unsigned int RefCount;
     void* heap;
     Render::TextureManager* pTextureManager;
 };
@@ -415,24 +415,24 @@ public:
     class TextureEntry
     {
     public:
-        TextureEntry() : pTexture(0), pGamebryoTexture(0), refCount(0) {}
+        TextureEntry() : spScaleformTexture(0), pGamebryoTexture(0), uiUseCount(0) {}
 
         void AcquireFrom(const TextureEntry& other)
         {
-            if (other.pTexture)
-                other.pTexture->AddRef();
+            if (other.spScaleformTexture)
+                other.spScaleformTexture->AddRef();
             NiTexture* gamebryoTexture = other.pGamebryoTexture;
-            Scaleform::Render::Texture* scaleformTexture = other.pTexture;
+            Scaleform::Render::Texture* scaleformTexture = other.spScaleformTexture;
             pGamebryoTexture = gamebryoTexture;
-            const unsigned int registrationCount = other.refCount;
-            pTexture = scaleformTexture;
-            refCount = registrationCount;
+            const unsigned int registrationCount = other.uiUseCount;
+            spScaleformTexture = scaleformTexture;
+            uiUseCount = registrationCount;
         }
 
         // src: reasoned names for the stored textures and registration count
-        Scaleform::Render::Texture* pTexture;
+        Scaleform::Render::Texture* spScaleformTexture;
         NiTexture* pGamebryoTexture;
-        unsigned int refCount;
+        unsigned int uiUseCount;
     };
 
 private:
@@ -456,8 +456,8 @@ bool BSScaleformImageLoader::AddTexture(BSScaleformExternalTexture& arTexture)
         if (TextureDataMap.GetAt(uicrc, textureData))
         {
             added = true;
-            ++textureData.refCount;
-            texture = textureData.pTexture;
+            ++textureData.uiUseCount;
+            texture = textureData.spScaleformTexture;
         }
         else
         {
@@ -466,7 +466,7 @@ bool BSScaleformImageLoader::AddTexture(BSScaleformExternalTexture& arTexture)
             ID3D11Texture2D* pscaleformBaseTex = 0;
             if (arTexture.QGamebryoTexture())
             {
-                BSGraphics::Texture* rendererTexture = arTexture.QGamebryoTexture()->rendererTexture;
+                BSGraphics::Texture* rendererTexture = arTexture.QGamebryoTexture()->pRendererTexture;
                 if (rendererTexture)
                     pscaleformBaseTex = BSGraphics_gRenderer.GetScaleformTextureType(rendererTexture);
             }
@@ -482,7 +482,7 @@ bool BSScaleformImageLoader::AddTexture(BSScaleformExternalTexture& arTexture)
             if (pscaleformBaseTex)
             {
                 if (arTexture.QGamebryoTexture())
-                    BSGraphics_gRenderer.GetTextureDimensions(arTexture.QGamebryoTexture()->rendererTexture, uitexWidth, uitexHeight);
+                    BSGraphics_gRenderer.GetTextureDimensions(arTexture.QGamebryoTexture()->pRendererTexture, uitexWidth, uitexHeight);
 
                 Scaleform::Render::Size<unsigned long> size(uitexWidth, uitexHeight);
                 Scaleform::Render::Texture* createdTexture = static_cast<Scaleform::Render::D3D1x::TextureManager*>(pTextureManager)->CreateTexture(pscaleformBaseTex, size, 0);
@@ -496,9 +496,9 @@ bool BSScaleformImageLoader::AddTexture(BSScaleformExternalTexture& arTexture)
                 if (texture)
                     texture->AddRef();
             }
-            textureData.pTexture = texture;
+            textureData.spScaleformTexture = texture;
             textureData.pGamebryoTexture = arTexture.QGamebryoTexture();
-            textureData.refCount = 1;
+            textureData.uiUseCount = 1;
             if (texture)
                 texture->Release();
         }
@@ -506,8 +506,8 @@ bool BSScaleformImageLoader::AddTexture(BSScaleformExternalTexture& arTexture)
         if (texture)
         {
             TextureDataMap.SetAt(uicrc, textureData);
-            if (textureData.pTexture)
-                textureData.pTexture->Release();
+            if (textureData.spScaleformTexture)
+                textureData.spScaleformTexture->Release();
             added = true;
         }
     }
@@ -521,11 +521,11 @@ void __fastcall Scaleform_RefCountImpl_Release(void*);
 }
 
 struct RmVal {
-    void* valPtr;
+    void* spScaleformTexture;
     uint8_t valTail[16];
     ~RmVal() {
-        if (valPtr) {
-            Scaleform_RefCountImpl_Release(valPtr);
+        if (spScaleformTexture) {
+            Scaleform_RefCountImpl_Release(spScaleformTexture);
         }
     }
 };
@@ -533,9 +533,9 @@ struct RmEntry {
     uint32_t key;
     uint32_t pad04;
     RmVal val;
-    RmEntry* next;
+    RmEntry* pNext;
     __forceinline void DestroyEntry() {
-        next = 0;
+        pNext = 0;
         val.~RmVal();
     }
 };
@@ -543,7 +543,7 @@ struct RmEntry {
 struct RmScatterTable {
     uint32_t pad00;
     uint32_t capacity;
-    uint32_t freeCount;
+    uint32_t uiFree;
     uint32_t pad0C;
     RmEntry* sentinel;
 
@@ -556,27 +556,27 @@ bool RmScatterTable::ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const 
     bool bresult = false;
     if (entries) {
         RmEntry* cur = &entries[hash & (capacity - 1)];
-        if (cur->next) {
+        if (cur->pNext) {
             uint32_t k = key;
             RmEntry* prev = 0;
             do {
                 if (cur->key == k) {
                     bresult = true;
-                    RmEntry* next = cur->next;
+                    RmEntry* next = cur->pNext;
                     if (next == sentinel) {
                         if (prev) {
-                            prev->next = sentinel;
+                            prev->pNext = sentinel;
                         }
                         cur->DestroyEntry();
                     } else {
                         cur->DestroyEntry();
                         memcpy_s(cur, sizeof(RmEntry), next, sizeof(RmEntry));
-                        next->next = 0;
+                        next->pNext = 0;
                     }
-                    ++freeCount;
+                    ++uiFree;
                 } else {
                     prev = cur;
-                    cur = cur->next;
+                    cur = cur->pNext;
                 }
             } while (!bresult && cur != sentinel);
         }
@@ -691,22 +691,22 @@ bool BSTScatterTableKernel<TextureTraits>::GetAt<BSScaleformImageLoader::Texture
 
 // @f4 0x1422e6160  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSScaleformImageLoader {
-struct Entry {
-    unsigned int key;       // +0
-    void* value;            // +8
+struct BSTScatterTableEntry {
+    unsigned int Key;       // +0
+    void* Value_spScaleformTexture;            // +8
     uint64_t reserved10;    // +0x10
     uint64_t reserved18;    // +0x18
-    void* link;             // +0x20
+    void* pNext;             // +0x20
 };
 
-struct Table {
+struct BSTScatterTableBase {
     unsigned int reserved0; // +0
-    unsigned int count;     // +4
-    unsigned int field8;    // +8
-    unsigned int fieldC;    // +0xc
+    unsigned int uiSize;     // +4
+    unsigned int uiFree;    // +8
+    unsigned int uiLastFree;    // +0xc
     uint64_t reserved10;    // +0x10
     uint64_t reserved18;    // +0x18
-    Entry* table;           // +0x20
+    BSTScatterTableEntry* pTable;           // +0x20
 };
 
 extern char MemoryManager_Instance_cbuffer;
@@ -717,41 +717,41 @@ extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* a, void* b, bool c);
 
 // src: PC_PDB_2019 0x1422e6160
-void BSTScatterTableBase_KillTable_BSScaleformImageLoader(Table* self, void (*aFunctor)(unsigned int&, void*&), unsigned char abFreeMemory)
+void BSTScatterTableBase_KillTable_BSScaleformImageLoader(BSTScatterTableBase* self, void (*aFunctor)(unsigned int&, void*&), unsigned char abFreeMemory)
 {
-    Entry* p = self->table;
+    BSTScatterTableEntry* p = self->pTable;
     unsigned int zero = 0;
     unsigned char doFree = abFreeMemory;
     if (p) {
-        unsigned int uisize = self->count;
+        unsigned int uisize = self->uiSize;
         if (uisize) {
             do {
                 --uisize;
-                if (p->link) {
-                    aFunctor(p->key, p->value);
-                    void** pl = &p->link;
-                    void** pv = &p->value;
+                if (p->pNext) {
+                    aFunctor(p->Key, p->Value_spScaleformTexture);
+                    void** pl = &p->pNext;
+                    void** pv = &p->Value_spScaleformTexture;
                     *pl = 0;
                     if (*pv)
                         Scaleform_RefCountImpl_Release(*pv);
                 }
-                p = (Entry*)((char*)p + 0x28);
+                p = (BSTScatterTableEntry*)((char*)p + 0x28);
             } while (uisize);
         }
         if (doFree) {
-            Entry* table = self->table;
+            BSTScatterTableEntry* table = self->pTable;
             if (*(unsigned int*)&MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, table, false);
-            self->count = zero;
-            self->table = 0;
+            self->uiSize = zero;
+            self->pTable = 0;
         }
     } else {
-        self->count = zero;
+        self->uiSize = zero;
     }
-    unsigned int v = self->count;
-    self->field8 = v;
-    self->fieldC = v;
+    unsigned int v = self->uiSize;
+    self->uiFree = v;
+    self->uiLastFree = v;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSScaleformImageLoader
 
@@ -762,39 +762,39 @@ void Scaleform_RefCountImpl_AddRef(void* obj);
 void Scaleform_RefCountImpl_Release(void* obj);
 }
 struct TextureEntry {
-    void* obj;
-    uint64_t b;
-    uint32_t c;
+    void* spScaleformTexture;
+    uint64_t pGamebryoTexture;
+    uint32_t uiUseCount;
     __forceinline void InitFrom(const TextureEntry& o) {
-        if (o.obj) { Scaleform_RefCountImpl_AddRef(o.obj); }
-        obj = o.obj;
-        b = o.b;
-        c = o.c;
+        if (o.spScaleformTexture) { Scaleform_RefCountImpl_AddRef(o.spScaleformTexture); }
+        spScaleformTexture = o.spScaleformTexture;
+        pGamebryoTexture = o.pGamebryoTexture;
+        uiUseCount = o.uiUseCount;
     }
     __forceinline void Assign(const TextureEntry& o) {
-        if (o.obj) { Scaleform_RefCountImpl_AddRef(o.obj); }
-        if (obj) { Scaleform_RefCountImpl_Release(obj); }
-        obj = o.obj;
-        b = o.b;
-        c = o.c;
+        if (o.spScaleformTexture) { Scaleform_RefCountImpl_AddRef(o.spScaleformTexture); }
+        if (spScaleformTexture) { Scaleform_RefCountImpl_Release(spScaleformTexture); }
+        spScaleformTexture = o.spScaleformTexture;
+        pGamebryoTexture = o.pGamebryoTexture;
+        uiUseCount = o.uiUseCount;
     }
 };
-struct ScatterEntry;
+struct BSTScatterTableEntry;
 struct ScatterTable;
 
 extern "C" {
-void BSTScatterTableKernel_ConstructEntry_BSScaleformImageLoader(ScatterEntry* dst, ScatterEntry* next, const uint32_t* key, const TextureEntry* value);
+void BSTScatterTableKernel_ConstructEntry_BSScaleformImageLoader(BSTScatterTableEntry* dst, BSTScatterTableEntry* next, const uint32_t* key, const TextureEntry* value);
 }
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSScaleformImageLoader(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSScaleformImageLoader(ScatterTable* table, BSTScatterTableEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-struct ScatterEntry {
-    uint32_t key;
-    TextureEntry value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry {
+    uint32_t Key;
+    TextureEntry Value;
+    BSTScatterTableEntry* pNext;
 
-    __forceinline ScatterEntry(ScatterEntry* nextEntry, const uint32_t& newKey, const TextureEntry& newValue) {
-        key = newKey; value.InitFrom(newValue); next = nextEntry;
+    __forceinline BSTScatterTableEntry(BSTScatterTableEntry* nextEntry, const uint32_t& newKey, const TextureEntry& newValue) {
+        Key = newKey; Value.InitFrom(newValue); pNext = nextEntry;
     }
 };
 
@@ -803,45 +803,45 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
 
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const TextureEntry* value);
+    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const uint32_t* key, const TextureEntry* value);
 };
 
 // src: PC_PDB_2019 0x1422e6240
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const TextureEntry* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const TextureEntry* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(sentinel, *aKey, *aValue);
+        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
+            new (entry) BSTScatterTableEntry(sentinel, *aKey, *aValue);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry* cur = entry;
             do {
-                if (cur->key == *aKey) {
-                    cur->value.Assign(*aValue);
+                if (cur->Key == *aKey) {
+                    cur->Value.Assign(*aValue);
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSScaleformImageLoader(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSScaleformImageLoader(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
+                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_BSScaleformImageLoader(freeEntry, entry->next, aKey, aValue);
-                        entry->next = freeEntry;
+                        BSTScatterTableKernel_ConstructEntry_BSScaleformImageLoader(freeEntry, entry->pNext, aKey, aValue);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
+                        home->pNext = freeEntry;
                         BSTScatterTableKernel_ConstructEntry_BSScaleformImageLoader(entry, sentinel, aKey, aValue);
                     }
                     result = true;
@@ -855,12 +855,12 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
 
 // @f4 0x1422e63e0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSScaleformImageLoader_TextureEntry_BSTScatterTableKernel {
-struct Context {
+struct BSTScatterTableBase {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pTerminator;
     uint64_t unk18;
-    void* unk20;
+    void* pTable;
 };
 
 struct Request {
@@ -868,16 +868,16 @@ struct Request {
 };
 
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t value, uint32_t flags);
-bool BSTScatterTableKernel_SetAt_BSScaleformImageLoader_TextureEntry_NoOpPreviousValueFunctor(Context* context, void* table, uint32_t hash, Request* request, void* extra1, void* extra2);
-void BSTScatterTableBase_Rehash_BSScaleformImageLoader(Context* context);
+bool BSTScatterTableKernel_SetAt_BSScaleformImageLoader_TextureEntry_NoOpPreviousValueFunctor(BSTScatterTableBase* context, void* table, uint32_t hash, Request* request, void* extra1, void* extra2);
+void BSTScatterTableBase_Rehash_BSScaleformImageLoader(BSTScatterTableBase* context);
 
-void BSTScatterTableBase_SetAtImpl_uint_BSScaleformImageLoader_TextureEntry_BSTScatterTableKernel(Context* context, Request* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_uint_BSScaleformImageLoader_TextureEntry_BSTScatterTableKernel(BSTScatterTableBase* context, Request* aKey, void* aValue, void* arPreviousValue)
 {
     uint32_t scratch;
     BSCRC32_GenerateCRC_2(&scratch, aKey->unk00, 0);
     uint32_t hash = scratch;
 
-    while (!BSTScatterTableKernel_SetAt_BSScaleformImageLoader_TextureEntry_NoOpPreviousValueFunctor(context, context->unk20, hash, aKey, aValue, arPreviousValue))
+    while (!BSTScatterTableKernel_SetAt_BSScaleformImageLoader_TextureEntry_NoOpPreviousValueFunctor(context, context->pTable, hash, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_BSScaleformImageLoader(context);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSScaleformImageLoader_TextureEntry_BSTScatterTableKernel
@@ -885,7 +885,7 @@ void BSTScatterTableBase_SetAtImpl_uint_BSScaleformImageLoader_TextureEntry_BSTS
 // @f4 0x1422e6510  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSScaleformImageLoader {
 struct Object;
-struct Object2;
+struct BSTScatterTableDefaultKVStorage;
 struct TextureEntry;
 
 struct Object
@@ -893,13 +893,13 @@ struct Object
     int m0; // +0x0
 };
 
-struct Object2
+struct BSTScatterTableDefaultKVStorage
 {
-    int m0; // +0x0
+    int Key; // +0x0
     uint8_t pad4[0x4];
-    void* m8; // +0x8
-    void* m10; // +0x10
-    int m18; // +0x18
+    void* Value_spScaleformTexture; // +0x8
+    void* Value_pGamebryoTexture; // +0x10
+    int Value_uiUseCount; // +0x18
 };
 
 struct TextureEntry
@@ -911,16 +911,16 @@ struct TextureEntry
 
 void Scaleform_RefCountImpl_AddRef(void*, Object*, TextureEntry*);
 
-void* BSTScatterTableDefaultKVStorage_ctor_BSScaleformImageLoader(Object2* apArg1, Object* aKey, TextureEntry* aValue)
+void* BSTScatterTableDefaultKVStorage_ctor_BSScaleformImageLoader(BSTScatterTableDefaultKVStorage* apArg1, Object* aKey, TextureEntry* aValue)
 {
-    apArg1->m0 = aKey->m0;
+    apArg1->Key = aKey->m0;
     if (aValue->spScaleformTexture != 0)
     {
         Scaleform_RefCountImpl_AddRef(aValue->spScaleformTexture, aKey, aValue);
     }
-    apArg1->m8 = aValue->spScaleformTexture;
-    apArg1->m10 = aValue->pGamebryoTexture;
-    apArg1->m18 = aValue->uiUseCount;
+    apArg1->Value_spScaleformTexture = aValue->spScaleformTexture;
+    apArg1->Value_pGamebryoTexture = aValue->pGamebryoTexture;
+    apArg1->Value_uiUseCount = aValue->uiUseCount;
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSScaleformImageLoader
@@ -1025,33 +1025,33 @@ template Ptr<Render::Texture>::Ptr(const Ptr<Render::Texture>& src);
 // @f4 0x1422e6640
 namespace ns_BSScaleformImageLoader_TextureEntry_ctor {
 struct TextureEntry;
-struct Object2;
+struct BSScaleformImageLoader_TextureEntry;
 
 struct TextureEntry
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    int m10; // +0x10
+    void* spScaleformTexture; // +0x0
+    void* pGamebryoTexture; // +0x8
+    int uiUseCount; // +0x10
 };
 
-struct Object2
+struct BSScaleformImageLoader_TextureEntry
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    int m10; // +0x10
+    void* spScaleformTexture; // +0x0
+    void* pGamebryoTexture; // +0x8
+    int uiUseCount; // +0x10
 };
 
 void Scaleform_RefCountImpl_AddRef(void*, TextureEntry*);
 
-void* BSScaleformImageLoader_TextureEntry_ctor(Object2* apArg1, TextureEntry* apArg2)
+void* BSScaleformImageLoader_TextureEntry_ctor(BSScaleformImageLoader_TextureEntry* apArg1, TextureEntry* apArg2)
 {
-    if (apArg2->m0 != 0)
+    if (apArg2->spScaleformTexture != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2->m0, apArg2);
+        Scaleform_RefCountImpl_AddRef(apArg2->spScaleformTexture, apArg2);
     }
-    apArg1->m0 = apArg2->m0;
-    apArg1->m8 = apArg2->m8;
-    apArg1->m10 = apArg2->m10;
+    apArg1->spScaleformTexture = apArg2->spScaleformTexture;
+    apArg1->pGamebryoTexture = apArg2->pGamebryoTexture;
+    apArg1->uiUseCount = apArg2->uiUseCount;
     return apArg1;
 }
 }   // namespace ns_BSScaleformImageLoader_TextureEntry_ctor
@@ -1170,113 +1170,113 @@ BSTScatterTableBase<TextureEntryTraits>::~BSTScatterTableBase()
 
 // @f4 0x1422e67f0  Scaleform/src/kernel/SF_RefCount.h:447
 namespace ns_Scaleform_Ptr_Scaleform_Render_Texture_operator_assign_BSScaleformImageLoader {
-struct Object;
+struct Scaleform_Ptr_Scaleform_Render_Texture;
 struct Object2;
 
-struct Object
+struct Scaleform_Ptr_Scaleform_Render_Texture
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
-void Scaleform_RefCountImpl_AddRef(void*, Object*);
+void Scaleform_RefCountImpl_AddRef(void*, Scaleform_Ptr_Scaleform_Render_Texture*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_Render_Texture_operator_assign_BSScaleformImageLoader(Object2* apArg1, Object* src)
+void* Scaleform_Ptr_Scaleform_Render_Texture_operator_assign_BSScaleformImageLoader(Object2* apArg1, Scaleform_Ptr_Scaleform_Render_Texture* src)
 {
-    if (src->m0 != 0)
+    if (src->pObject != 0)
     {
-        Scaleform_RefCountImpl_AddRef(src->m0, src);
+        Scaleform_RefCountImpl_AddRef(src->pObject, src);
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->pObject != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m0);
+        Scaleform_RefCountImpl_Release(apArg1->pObject);
     }
-    apArg1->m0 = src->m0;
+    apArg1->pObject = src->pObject;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Texture_operator_assign_BSScaleformImageLoader
 
 // @f4 0x1422e6830  Scaleform/src/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_Texture_operator_assign_BSScaleformImageLoader_2 {
-struct Object;
+struct Scaleform_Ptr_Scaleform_Render_Texture;
 
-struct Object
+struct Scaleform_Ptr_Scaleform_Render_Texture
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_Render_Texture_operator_assign_BSScaleformImageLoader_2(Object* apArg1, void* psrc)
+void* Scaleform_Ptr_Scaleform_Render_Texture_operator_assign_BSScaleformImageLoader_2(Scaleform_Ptr_Scaleform_Render_Texture* apArg1, void* psrc)
 {
     if (psrc != 0)
     {
         Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->pObject != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m0);
+        Scaleform_RefCountImpl_Release(apArg1->pObject);
     }
-    apArg1->m0 = psrc;
+    apArg1->pObject = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Texture_operator_assign_BSScaleformImageLoader_2
 
 // @f4 0x1422e6880
 namespace ns_BSScaleformImageLoader_TextureEntry_operator_assign {
-struct Object;
+struct BSScaleformImageLoader_TextureEntry;
 struct Object2;
 
-struct Object
+struct BSScaleformImageLoader_TextureEntry
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    int m10; // +0x10
+    void* spScaleformTexture; // +0x0
+    void* pGamebryoTexture; // +0x8
+    int uiUseCount; // +0x10
 };
 
 struct Object2
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    int m10; // +0x10
+    void* spScaleformTexture; // +0x0
+    void* pGamebryoTexture; // +0x8
+    int uiUseCount; // +0x10
 };
 
-void Scaleform_RefCountImpl_AddRef(void*, Object*);
+void Scaleform_RefCountImpl_AddRef(void*, BSScaleformImageLoader_TextureEntry*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* BSScaleformImageLoader_TextureEntry_operator_assign(Object2* apArg1, Object* apArg2)
+void* BSScaleformImageLoader_TextureEntry_operator_assign(Object2* apArg1, BSScaleformImageLoader_TextureEntry* apArg2)
 {
-    if (apArg2->m0 != 0)
+    if (apArg2->spScaleformTexture != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2->m0, apArg2);
+        Scaleform_RefCountImpl_AddRef(apArg2->spScaleformTexture, apArg2);
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->spScaleformTexture != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m0);
+        Scaleform_RefCountImpl_Release(apArg1->spScaleformTexture);
     }
-    apArg1->m0 = apArg2->m0;
-    apArg1->m8 = apArg2->m8;
-    apArg1->m10 = apArg2->m10;
+    apArg1->spScaleformTexture = apArg2->spScaleformTexture;
+    apArg1->pGamebryoTexture = apArg2->pGamebryoTexture;
+    apArg1->uiUseCount = apArg2->uiUseCount;
     return apArg1;
 }
 }   // namespace ns_BSScaleformImageLoader_TextureEntry_operator_assign
 
 // @f4 0x1422e68e0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSScaleformImageLoader {
-struct Object;
+struct BSTScatterTableEntry;
 
-struct Object
+struct BSTScatterTableEntry
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* Value_spScaleformTexture; // +0x8
     uint8_t pad10[0x10];
-    void* m20; // +0x20
+    void* pNext; // +0x20
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1285,12 +1285,12 @@ void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void Scaleform_RefCountImpl_Release(void*, int);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BSScaleformImageLoader(Object* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSScaleformImageLoader(BSTScatterTableEntry* apArg1, int apArg2)
 {
-    apArg1->m20 = 0;
-    if (apArg1->m8 != 0)
+    apArg1->pNext = 0;
+    if (apArg1->Value_spScaleformTexture != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m8, apArg2);
+        Scaleform_RefCountImpl_Release(apArg1->Value_spScaleformTexture, apArg2);
     }
     if ((apArg2 & 1) != 0)
     {
@@ -1383,30 +1383,30 @@ struct RefCounted;
 
 struct TextureEntry
 {
-    RefCounted* pTexture;
-    void* pData;
-    volatile uint32_t uiFlags;
+    RefCounted* spScaleformTexture;
+    void* pGamebryoTexture;
+    volatile uint32_t uiUseCount;
 };
 
-struct Entry
+struct BSTScatterTableEntry
 {
     uint32_t Key;
     TextureEntry Value;
-    Entry* volatile pNext;
+    BSTScatterTableEntry* volatile pNext;
 };
 
 void Scaleform_RefCountImpl_AddRef(RefCounted*);
 
-void BSTScatterTableKernel_ConstructEntry_BSScaleformImageLoader(Entry* apEntry, Entry* apNext, const uint32_t& aKey, const TextureEntry& aValue)
+void BSTScatterTableKernel_ConstructEntry_BSScaleformImageLoader(BSTScatterTableEntry* apEntry, BSTScatterTableEntry* apNext, const uint32_t& aKey, const TextureEntry& aValue)
 {
     if (apEntry == 0)
         return;
     apEntry->Key = aKey;
-    if (aValue.pTexture != 0)
-        Scaleform_RefCountImpl_AddRef(aValue.pTexture);
-    apEntry->Value.pTexture = aValue.pTexture;
-    apEntry->Value.pData = aValue.pData;
-    apEntry->Value.uiFlags = aValue.uiFlags;
+    if (aValue.spScaleformTexture != 0)
+        Scaleform_RefCountImpl_AddRef(aValue.spScaleformTexture);
+    apEntry->Value.spScaleformTexture = aValue.spScaleformTexture;
+    apEntry->Value.pGamebryoTexture = aValue.pGamebryoTexture;
+    apEntry->Value.uiUseCount = aValue.uiUseCount;
     apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSScaleformImageLoader
@@ -1436,7 +1436,7 @@ namespace BSCRC32 { void GenerateCRC(unsigned int& result, unsigned int data, un
 namespace BSScaleformImageLoader { struct TextureEntry; }
 
 // BSTScatterTableKernel<...>
-struct Kernel
+struct BSTDefaultScatterTable
 {
     char pad[0x20];
     void* pTable;
@@ -1446,13 +1446,13 @@ struct Kernel
 struct HashMap
 {
     void* vtable;
-    Kernel kernel;
+    BSTDefaultScatterTable kernel;
     bool BSTHashMapBase_GetAt_BSScaleformImageLoader(const unsigned int& aKey, BSScaleformImageLoader::TextureEntry& aValue) const;
 };
 
 bool HashMap::BSTHashMapBase_GetAt_BSScaleformImageLoader(const unsigned int& aKey, BSScaleformImageLoader::TextureEntry& aValue) const
 {
-    const Kernel& k = kernel;
+    const BSTDefaultScatterTable& k = kernel;
     unsigned int hash;
     BSCRC32::GenerateCRC(hash, aKey, 0);
     return k.BSTScatterTableKernel_GetAt_BSScaleformImageLoader(k.pTable, hash, aKey, aValue);
@@ -1495,10 +1495,10 @@ public:
 	const Entry* GetAt(const Entry* apTable, unsigned int aHashValue, const K& aKey) const;
 
 	uint32_t pad00;
-	uint32_t uiCapacity;    // 04
+	uint32_t uiSize;    // 04
 	uint32_t uiFree;        // 08
 	uint32_t uiLastFree;    // 0C
-	Entry* pSentinel;       // 10
+	Entry* pTerminator;       // 10
 };
 
 typedef BSTScatterTableTraits<unsigned int, BSScaleformImageLoader::TextureEntry, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSScaleformImageLoader::TextureEntry, BSTScatterTableDefaultKVStorage> >, 8> TexTraits;
@@ -1509,7 +1509,7 @@ const BSTScatterTableKernel<TexTraits>::Entry* BSTScatterTableKernel<TexTraits>:
 {
 	const Entry* pResult = 0;
 	if (apTable) {
-		const Entry* pEntry = apTable + ((uiCapacity - 1) & aHashValue);
+		const Entry* pEntry = apTable + ((uiSize - 1) & aHashValue);
 		if (pEntry && pEntry->next) {
 			do {
 				if (pEntry->key == aKey) {
@@ -1517,7 +1517,7 @@ const BSTScatterTableKernel<TexTraits>::Entry* BSTScatterTableKernel<TexTraits>:
 					break;
 				}
 				pEntry = pEntry->next;
-			} while (pEntry && pEntry != pSentinel);
+			} while (pEntry && pEntry != pTerminator);
 		}
 	}
 	return pResult;
@@ -1552,37 +1552,37 @@ int BGSActionData::Scaleform_GFx_ImageCreator_GetBindKey() {
 
 // @f4 0x1422e6bf0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSScaleformImageLoader {
-class ScatterTable
+class BSTScatterTableKernel
 {
 public:
     struct Entry
     {
         unsigned char unknown000[0x20];
-        Entry* next;
+        Entry* pNext;
     };
 
     Entry* BSTScatterTableKernel_GetNewEntry_BSScaleformImageLoader(Entry* entries);
 
     unsigned char unknown000[4];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeIndex;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
 };
 
-ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BSScaleformImageLoader(Entry* apTable)
+BSTScatterTableKernel::Entry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_BSScaleformImageLoader(Entry* apTable)
 {
     Entry* presult = 0;
-    if (freeCount != 0)
+    if (uiFree != 0)
     {
-        uint32_t mask = capacity - 1;
+        uint32_t mask = uiSize - 1;
         do
         {
-            freeIndex = (freeIndex - 1) & mask;
-            Entry* pentry = &apTable[freeIndex];
-            if (pentry->next == 0)
+            uiLastFree = (uiLastFree - 1) & mask;
+            Entry* pentry = &apTable[uiLastFree];
+            if (pentry->pNext == 0)
                 presult = pentry;
         } while (presult == 0);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -1668,12 +1668,12 @@ void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bo
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 
-struct Entry_BSTScatterTableBase_Rehash_BSScaleformImageLoader
+struct BSTScatterTableEntry
 {
-    unsigned int key;
+    unsigned int Key;
     unsigned int pad04;
-    void* value[3];
-    Entry_BSTScatterTableBase_Rehash_BSScaleformImageLoader* next;
+    void* Value[3];
+    BSTScatterTableEntry* pNext;
 };
 
 struct Table_BSTScatterTableBase_Rehash_BSScaleformImageLoader
@@ -1684,20 +1684,20 @@ struct Table_BSTScatterTableBase_Rehash_BSScaleformImageLoader
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_BSScaleformImageLoader* entries;
+    BSTScatterTableEntry* entries;
 };
 
-void BSTScatterTableKernel_SetAt_BSScaleformImageLoader_TextureEntry_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_BSScaleformImageLoader* table, Entry_BSTScatterTableBase_Rehash_BSScaleformImageLoader* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_BSScaleformImageLoader* source);
+void BSTScatterTableKernel_SetAt_BSScaleformImageLoader_TextureEntry_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_BSScaleformImageLoader* table, BSTScatterTableEntry* entries, unsigned int hash, BSTScatterTableEntry* source);
 
 void BSTScatterTableBase_Rehash_BSScaleformImageLoader(Table_BSTScatterTableBase_Rehash_BSScaleformImageLoader* table)
 {
     unsigned int uioldsize = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_BSScaleformImageLoader* poldTable = table->entries;
+    BSTScatterTableEntry* poldTable = table->entries;
     unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_BSScaleformImageLoader* entries = (Entry_BSTScatterTableBase_Rehash_BSScaleformImageLoader*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_BSScaleformImageLoader), 0, false);
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -1707,21 +1707,21 @@ void BSTScatterTableBase_Rehash_BSScaleformImageLoader(Table_BSTScatterTableBase
     {
         for (unsigned int n = newCapacity; n; --n)
         {
-            entries->next = 0;
+            entries->pNext = 0;
             ++entries;
         }
     }
 
     if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_BSScaleformImageLoader* pentry = poldTable;
+        BSTScatterTableEntry* pentry = poldTable;
         while (uioldsize)
         {
             --uioldsize;
-            if (pentry->next)
+            if (pentry->pNext)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSCRC32_GenerateCRC_2(&hash, pentry->Key, 0);
                 BSTScatterTableKernel_SetAt_BSScaleformImageLoader_TextureEntry_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
             }
             ++pentry;
@@ -1777,36 +1777,36 @@ uintptr_t BSTScatterTableKernel_Remove_BSScaleformImageLoader(void* self, void* 
 // @f4 0x1422e6ec0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_BSScaleformImageLoader {
 struct TableEntry;
-struct KeyTable {
+struct BSTScatterTableBase {
     unsigned char state[0x20];
-    TableEntry* entries;
+    TableEntry* pTable;
 
     bool BSTScatterTableBase_RemoveImpl_BSScaleformImageLoader(const uint32_t& key);
 };
 
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BSScaleformImageLoader(KeyTable* table, TableEntry* entries, uint32_t hash,
+bool BSTScatterTableKernel_ConditionalRemoveAt_BSScaleformImageLoader(BSTScatterTableBase* table, TableEntry* entries, uint32_t hash,
                    const uint32_t& key, bool* removed);
 
-bool KeyTable::BSTScatterTableBase_RemoveImpl_BSScaleformImageLoader(const uint32_t& aKey)
+bool BSTScatterTableBase::BSTScatterTableBase_RemoveImpl_BSScaleformImageLoader(const uint32_t& aKey)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, aKey, 0);
     bool removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSScaleformImageLoader(this, entries, hash, aKey, &removed);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSScaleformImageLoader(this, pTable, hash, aKey, &removed);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BSScaleformImageLoader
 
 // @f4 0x1422e6f20  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSScaleformImageLoader_TextureEntry_BSTScatterTableHeapAllocator {
-struct ScatterEntry {
-    uint32_t key;
+struct BSTScatterTableEntry {
+    uint32_t Key;
     uint8_t valueBytes[0x1c];
-    ScatterEntry* next;
+    BSTScatterTableEntry* pNext;
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSScaleformImageLoader(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSScaleformImageLoader(ScatterTable* table, BSTScatterTableEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 struct ScatterTable {
@@ -1814,37 +1814,37 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
 
     // src: reasoned name (insert pre-packed scatter table entry without growing)
-    bool InsertEntry(ScatterEntry* entries, uint32_t hash, const ScatterEntry* entry);
+    bool InsertEntry(BSTScatterTableEntry* entries, uint32_t hash, const BSTScatterTableEntry* entry);
 };
 
-bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry) {
+bool ScatterTable::InsertEntry(BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry) {
     bool result = false;
     if (entries) {
-        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-            phead->next = sentinel;
+        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            memcpy_s(phead, sizeof(BSTScatterTableEntry), apEntry, sizeof(BSTScatterTableEntry));
+            phead->pNext = sentinel;
             --freeCount;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSScaleformImageLoader(this, entries);
+            BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSScaleformImageLoader(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_2(&existingHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+            BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
+            BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
             if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
+                memcpy_s(pentry, sizeof(BSTScatterTableEntry), apEntry, sizeof(BSTScatterTableEntry));
+                pentry->pNext = phead->pNext;
+                phead->pNext = pentry;
             } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
+                while (pcoll->pNext != phead) {
+                    pcoll = pcoll->pNext;
                 }
-                memcpy_s(pentry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                phead->next = sentinel;
+                memcpy_s(pentry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
+                pcoll->pNext = pentry;
+                memcpy_s(phead, sizeof(BSTScatterTableEntry), apEntry, sizeof(BSTScatterTableEntry));
+                phead->pNext = sentinel;
             }
         }
         result = true;
@@ -1880,11 +1880,11 @@ namespace ns_BSTScatterTableDefaultKVStorage_SetValue_BSScaleformImageLoader {
 extern "C" void Scaleform_RefCountImpl_AddRef(void* p);
 extern "C" void Scaleform_RefCountImpl_Release(void* p);
 
-struct Cls {
+struct BSTScatterTableDefaultKVStorage {
     uint8_t unk00[8];
-    void* ptr08;
-    void* ptr10;
-    uint32_t val18;
+    void* Value_spScaleformTexture;
+    void* Value_pGamebryoTexture;
+    uint32_t Value_uiUseCount;
 };
 
 struct TextureEntry {
@@ -1893,19 +1893,19 @@ struct TextureEntry {
     uint32_t uiUseCount;
 };
 
-extern "C" void BSTScatterTableDefaultKVStorage_SetValue_BSScaleformImageLoader(Cls* self, TextureEntry* aValue)
+extern "C" void BSTScatterTableDefaultKVStorage_SetValue_BSScaleformImageLoader(BSTScatterTableDefaultKVStorage* self, TextureEntry* aValue)
 {
     void* p = aValue->spScaleformTexture;
     if (p != nullptr) {
         Scaleform_RefCountImpl_AddRef(p);
     }
-    void* q = self->ptr08;
+    void* q = self->Value_spScaleformTexture;
     if (q != nullptr) {
         Scaleform_RefCountImpl_Release(q);
     }
-    self->ptr08 = aValue->spScaleformTexture;
-    self->ptr10 = aValue->pGamebryoTexture;
-    self->val18 = aValue->uiUseCount;
+    self->Value_spScaleformTexture = aValue->spScaleformTexture;
+    self->Value_pGamebryoTexture = aValue->pGamebryoTexture;
+    self->Value_uiUseCount = aValue->uiUseCount;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_BSScaleformImageLoader
 
@@ -1914,11 +1914,11 @@ namespace ns_BSTScatterTableEntry_SetValue_BSScaleformImageLoader {
 extern "C" void Scaleform_RefCountImpl_AddRef(void* p);
 extern "C" void Scaleform_RefCountImpl_Release(void* p);
 
-struct Cls {
+struct BSTScatterTableEntry {
     uint8_t unk00[8];
-    void* ptr08;
-    void* ptr10;
-    uint32_t val18;
+    void* Value_spScaleformTexture;
+    void* Value_pGamebryoTexture;
+    uint32_t Value_uiUseCount;
 };
 
 struct TextureEntry {
@@ -1927,18 +1927,18 @@ struct TextureEntry {
     uint32_t uiUseCount;
 };
 
-extern "C" void BSTScatterTableEntry_SetValue_BSScaleformImageLoader(Cls* self, TextureEntry* aValue)
+extern "C" void BSTScatterTableEntry_SetValue_BSScaleformImageLoader(BSTScatterTableEntry* self, TextureEntry* aValue)
 {
     void* p = aValue->spScaleformTexture;
     if (p != nullptr) {
         Scaleform_RefCountImpl_AddRef(p);
     }
-    void* q = self->ptr08;
+    void* q = self->Value_spScaleformTexture;
     if (q != nullptr) {
         Scaleform_RefCountImpl_Release(q);
     }
-    self->ptr08 = aValue->spScaleformTexture;
-    self->ptr10 = aValue->pGamebryoTexture;
-    self->val18 = aValue->uiUseCount;
+    self->Value_spScaleformTexture = aValue->spScaleformTexture;
+    self->Value_pGamebryoTexture = aValue->pGamebryoTexture;
+    self->Value_uiUseCount = aValue->uiUseCount;
 }
 }   // namespace ns_BSTScatterTableEntry_SetValue_BSScaleformImageLoader

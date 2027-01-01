@@ -61,10 +61,10 @@ public:
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCount> class BSTSmartPointer {
 public:
-    T* operator->() const { return m_ptr; }
+    T* operator->() const { return pPtr; }
 
 private:
-    T* m_ptr;
+    T* pPtr;
 };
 typedef BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> TextureStreamPtr;
 
@@ -86,17 +86,17 @@ struct DBTraits {
 
 class DBTraits::ArgsType {
 public:
-    unsigned int GetLoadLevel() const { return loadLevel; }
-    bool IsDefaultFormat() const { return defaultFormat; }
-    bool IsStreamable() const { return streamable; }
-    bool IsDeferredLoadingAllowed() const { return allowDeferredLoading; }
+    unsigned int GetLoadLevel() const { return uiLoadLevel; }
+    bool IsDefaultFormat() const { return bIsDDX; }
+    bool IsStreamable() const { return bIsSRGB; }
+    bool IsDeferredLoadingAllowed() const { return AllowDegrade; }
 
 private:
-    unsigned int loadLevel;
+    unsigned int uiLoadLevel;
     uint16_t loadOptions;
-    bool defaultFormat;
-    bool streamable;
-    bool allowDeferredLoading;
+    bool bIsDDX;
+    bool bIsSRGB;
+    bool AllowDegrade;
 };
 
 // src: PC_PDB_2019 0x141c95ac0
@@ -1526,9 +1526,9 @@ struct ChunkDesc {
 };
 
 template <class Header> struct NativeDesc : TextureDescHeader {
-    Header header;
-    ChunkDesc chunks[4];
-    BSFixedString name;
+    Header Info;
+    ChunkDesc ChunkA[4];
+    BSFixedString StreamName;
 
     NativeDesc() : TextureDescHeader(0)
     {
@@ -1706,7 +1706,7 @@ public:
 template <class T, class AllocT>
 class BSTArray : public AllocT {
 public:
-    uint32_t uiSize;
+    uint32_t iSize;
     uint32_t Add(T&& arVal);
 };
 
@@ -1729,8 +1729,8 @@ public:
     uint8_t unk00[0x78];
     uint32_t uiBusyCount;
     uint8_t unk7C[0x0c];
-    BSTArray<HandleEntry, BSTSmallArrayHeapAllocator<48> > aEntries;
-    int32_t iFirstBusy;
+    BSTArray<HandleEntry, BSTSmallArrayHeapAllocator<48> > HandlesA;
+    int32_t BusyList;
 
     void Add(BSResource::TargetHandle&& amHandle, bool abBusy, BSFixedString&& amName);
 };
@@ -1743,11 +1743,11 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 2>::
     if (!amHandle.pEntry) {
         return;
     }
-    uint32_t uiIdx = aEntries.Add(HandleEntry(static_cast<BSResource::TargetHandle&&>(amHandle), static_cast<BSFixedString&&>(amName)));
+    uint32_t uiIdx = HandlesA.Add(HandleEntry(static_cast<BSResource::TargetHandle&&>(amHandle), static_cast<BSFixedString&&>(amName)));
     if (abBusy) {
         ++uiBusyCount;
-        static_cast<HandleEntry*>(aEntries.GetData())[uiIdx].iNextBusy = iFirstBusy;
-        iFirstBusy = static_cast<int32_t>(uiIdx);
+        static_cast<HandleEntry*>(HandlesA.GetData())[uiIdx].iNextBusy = BusyList;
+        BusyList = static_cast<int32_t>(uiIdx);
     }
 }
 }   // namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BSTextureDB_DBTraits_2_Add
@@ -1770,10 +1770,10 @@ template <class DBTraitsT, class EntryDBT>
 struct EntryDBTraits {
     struct CArgs {
         uint64_t unk00;
-        bool unk08;
+        bool UserArgs_AllowDegrade;
         uint8_t unk09[7];
-        BSFixedString name;
-        __forceinline CArgs() : unk00(0), unk08(true) {}
+        BSFixedString NameText;
+        __forceinline CArgs() : unk00(0), UserArgs_AllowDegrade(true) {}
     };
 };
 
@@ -1808,11 +1808,11 @@ public:
 
 template <class EntryT, unsigned int N>
 struct EntryBucketQueue {
-    EntryQueue<EntryT> buckets[N];
+    EntryQueue<EntryT> Buckets[N];
     volatile uint32_t uiStep;
     __forceinline void Push(EntryT* pEntry) {
         uint32_t s = uiStep + (N - 1U);
-        buckets[static_cast<size_t>(s) & (N - 1U)].Push(pEntry);
+        Buckets[static_cast<size_t>(s) & (N - 1U)].Push(pEntry);
     }
 };
 
@@ -1851,17 +1851,17 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
-    uint64_t uiKey;
+    uint64_t KeyHigh;
     uint64_t pad08;
     StreamRequest* pLeft;
     StreamRequest* pRight;
     uint64_t pad20;
-    uintptr_t uParent;
-    StreamRequest** ppSlot;
+    uintptr_t ParentAndBlack;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 };
 
@@ -1903,13 +1903,13 @@ struct BSFixedString {
 };
 
 struct CArgs {
-    uint32_t f0;
-    uint8_t b4;
-    uint8_t b5;
-    uint8_t b6;
-    uint8_t b7;
-    uint8_t b8;
-    BSFixedString str;
+    uint32_t UserArgs_uiLoadLevel;
+    uint8_t UserArgs_bIsCubeMap;
+    uint8_t UserArgs_bReplicateCubeMap;
+    uint8_t UserArgs_bIsDDX;
+    uint8_t UserArgs_bIsSRGB;
+    uint8_t UserArgs_AllowDegrade;
+    BSFixedString NameText;
 };
 
 } // namespace BSResource
@@ -1931,12 +1931,12 @@ struct Streamer {
     uint8_t pad00[0x4000];
     StreamRequest aRequests[1];
     uint8_t padMid[0x183c0];
-    CArgs aArgs[1024];
-    LightLock kLock;
+    CArgs CArgsA[1024];
+    LightLock SchedProtect;
     uint8_t padLock[0x8c];
-    StreamRequest* pBestNode;
-    StreamRequest* volatile pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pLowest;
+    StreamRequest* volatile pTombstone;
+    uint32_t TableActive;
 
     Entry* PopBestRequest(CArgs* apArgs);
 };
@@ -1950,13 +1950,13 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
     BSResource_Streamer_ConsumeToSchedule_NiTexture(this, &pdead);
     do {
         {
-            AutoLightLock guard(kLock);
+            AutoLightLock guard(SchedProtect);
             StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_NiTexture(this, &pdead);
             if (pReq) {
                 pResult = pReq->pEntry;
-                *arArgsResult = aArgs[(uint32_t)(pReq - aRequests)];
+                *arArgsResult = CArgsA[(uint32_t)(pReq - aRequests)];
                 pReq->pEntry = 0;
-                if (pReq == pBestNode) {
+                if (pReq == pLowest) {
                     StreamRequest* right = pReq->pRight;
                     StreamRequest* cur = pReq;
                     StreamRequest* next = 0;
@@ -1966,24 +1966,24 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
                             next = next->pLeft;
                         }
                     } else {
-                        StreamRequest* parent = (StreamRequest*)(cur->uParent & ~uintptr_t(1));
+                        StreamRequest* parent = (StreamRequest*)(cur->ParentAndBlack & ~uintptr_t(1));
                         while (parent && !next) {
                             if (parent->pLeft == cur) {
                                 next = parent;
                             } else {
                                 cur = parent;
-                                parent = (StreamRequest*)(parent->uParent & ~uintptr_t(1));
+                                parent = (StreamRequest*)(parent->ParentAndBlack & ~uintptr_t(1));
                             }
                         }
                     }
-                    pBestNode = next;
+                    pLowest = next;
                 }
                 BSTIntrusiveRBTree_Remove_NiTexture(pReq);
-                StreamRequest** ppSlot = pReq->ppSlot;
-                *ppSlot = pSentinel;
+                StreamRequest** ppSlot = pReq->ppTableSlot;
+                *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppSlot = 0;
-                --uiActiveCount;
+                pReq->ppTableSlot = 0;
+                --TableActive;
                 pdead = pReq;
                 pReq->pRight = oldHead;
             }
@@ -2008,26 +2008,26 @@ class BSFixedString
 public:
     ~BSFixedString();
 
-    void* data;
+    void* pData;
 };
 
 void BSFixedString_ctor(BSFixedString* string);   // empty-string constructor (placeholder until shared)
 
-struct SearchState
+struct BSResource_EntryDBTraits_CArgs
 {
-    SearchState() : current(NULL), first(true) { BSFixedString_ctor(&name); }
+    BSResource_EntryDBTraits_CArgs() : current(NULL), UserArgs_AllowDegrade(true) { BSFixedString_ctor(&NameText); }
 
     void* current;         // 00
-    bool first;            // 08
-    BSFixedString name;    // 10
+    bool UserArgs_AllowDegrade;            // 08
+    BSFixedString NameText;    // 10
 };
 
-void* BSResource_Streamer_PopRequestIfSameOrBetter_NiTexture(void* list, uint32_t id, SearchState* state);
+void* BSResource_Streamer_PopRequestIfSameOrBetter_NiTexture(void* list, uint32_t id, BSResource_EntryDBTraits_CArgs* state);
 
 class Owner
 {
 public:
-    bool BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB(void* entry, SearchState* state, bool flag);
+    bool BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB(void* entry, BSResource_EntryDBTraits_CArgs* state, bool flag);
     bool BSResource_EntryDBBase_PopIfSameOrBetter_BSTextureDB(uint32_t id, bool flag);
 
     char pad[0x100];
@@ -2036,7 +2036,7 @@ public:
 
 bool Owner::BSResource_EntryDBBase_PopIfSameOrBetter_BSTextureDB(uint32_t aPriority, bool abSkipIfBusy)
 {
-    SearchState cargs;
+    BSResource_EntryDBTraits_CArgs cargs;
     void* pentry = BSResource_Streamer_PopRequestIfSameOrBetter_NiTexture(list, aPriority, &cargs);
     bool found = pentry != NULL;
     if (found && !BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB(pentry, &cargs, abSkipIfBusy))

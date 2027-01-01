@@ -33,10 +33,10 @@ public:
 
 private:
     const void* vtable;
-    PinnedArrayAllocator* allocator;
+    PinnedArrayAllocator* m_pvBuffer;
 };
 
 void PinnedArrayAllocatorFunctor::NiObjectGroup_dtor()
 {
-    NiFree_NiMemoryDefines(allocator);
+    NiFree_NiMemoryDefines(m_pvBuffer);
 }

@@ -346,7 +346,7 @@ struct Object;
 
 struct Object
 {
-    void* m0; // +0x0
+    void* m_pntr; // +0x0
 };
 
 static inline void HkAddReference(void* p)
@@ -389,11 +389,11 @@ void hkRefPtr_hkLocalFrame_operator_assign_hknpBody(Object* apArg1, void* apArg2
     {
         HkAddReference(apArg2);
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->m_pntr != 0)
     {
-        HkRemoveReference(apArg1->m0);
+        HkRemoveReference(apArg1->m_pntr);
     }
-    apArg1->m0 = apArg2;
+    apArg1->m_pntr = apArg2;
 }
 
 // @f4 0x1414db3c0  Havok/common/base/math/qtransform/hkQTransformf.inl:166
@@ -513,8 +513,8 @@ void hkQTransformf::_setInverse(const hkQTransformf& qt)
 namespace ns_hkQTransformf_set {
 // hkTransformf: 3x4 rotation matrix (48 B) followed by a 16-byte translation vector.
 struct hkTransformf {
-    float rotation[12];   // +0x00 .. +0x2f
-    __m128 translation;   // +0x30
+    float m_rotation[12];   // +0x00 .. +0x2f
+    __m128 m_translation;   // +0x30
 };
 
 
@@ -524,7 +524,7 @@ extern void hkQuaternionf_set(hkQTransformf* self, const hkTransformf* otherTran
 void hkQTransformf_set(hkQTransformf* self, const hkTransformf& otherTransform)
 {
     hkQuaternionf_set(self, &otherTransform);
-    self->m_translation = otherTransform.translation;
+    self->m_translation = otherTransform.m_translation;
 }
 }   // namespace ns_hkQTransformf_set
 

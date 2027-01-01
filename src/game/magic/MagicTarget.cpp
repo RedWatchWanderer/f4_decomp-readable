@@ -116,10 +116,10 @@ public:
 class EffectItem
 {
 public:
-    float magnitude;
-    int area;
-    int duration;
-    EffectSetting* baseEffect;
+    float data_fMagnitude;
+    int data_iArea;
+    int data_iDuration;
+    EffectSetting* pEffectSetting;
 };
 
 namespace ActiveEffectFactory
@@ -137,8 +137,8 @@ extern "C" CheckTargetFunction CheckTargetFunctionsA[];
 // src: PC_PDB_2019 0x140c6ac00
 bool CheckTargetOverride(EffectItem* apEffectItem, CheckTargetArgs& arArgs)
 {
-    const bool allowed = apEffectItem && (!CheckTargetFunctionsA[apEffectItem->baseEffect->GetArchetype()] ||
-                                    CheckTargetFunctionsA[apEffectItem->baseEffect->GetArchetype()](arArgs));
+    const bool allowed = apEffectItem && (!CheckTargetFunctionsA[apEffectItem->pEffectSetting->GetArchetype()] ||
+                                    CheckTargetFunctionsA[apEffectItem->pEffectSetting->GetArchetype()](arArgs));
     if (!allowed && !arArgs.FailureReason())
         arArgs.FailureReason() = 1;
     return allowed;
@@ -224,7 +224,7 @@ namespace ns_ActiveEffectList_Load {
 struct ActiveEffect
 {
     virtual void Destroy(uint32_t flags);
-    volatile long refCount;     // 0x08
+    volatile long uiRefCount;     // 0x08
 };
 
 struct Src;
@@ -253,9 +253,9 @@ void ActiveEffectList::Load(Src* apLoadGameBuffer)
         if (newObj != old)
         {
             if (newObj)
-                _InterlockedIncrement(&newObj->refCount);
+                _InterlockedIncrement(&newObj->uiRefCount);
             *slot = newObj;
-            if (old && _InterlockedDecrement(&old->refCount) == 0)
+            if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
                 old->Destroy(1);
         }
     }
@@ -435,10 +435,10 @@ public:
 class EffectItem
 {
 public:
-    float magnitude;
-    int area;
-    int duration;
-    EffectSetting* baseEffect;
+    float data_fMagnitude;
+    int data_iArea;
+    int data_iDuration;
+    EffectSetting* pEffectSetting;
 };
 
 class MagicCaster;
@@ -452,8 +452,8 @@ extern "C" CheckCastFunction CheckCastFunctionsA[];
 // src: PC_PDB_2019 0x140c6b0c0
 bool CheckCast(MagicCaster* apCaster, MagicItem* apSpell, EffectItem* apEffectItem, unsigned int& auiReason)
 {
-    return apEffectItem && (!CheckCastFunctionsA[apEffectItem->baseEffect->GetArchetype()] ||
-                      CheckCastFunctionsA[apEffectItem->baseEffect->GetArchetype()](apCaster, apSpell, apEffectItem, auiReason));
+    return apEffectItem && (!CheckCastFunctionsA[apEffectItem->pEffectSetting->GetArchetype()] ||
+                      CheckCastFunctionsA[apEffectItem->pEffectSetting->GetArchetype()](apCaster, apSpell, apEffectItem, auiReason));
 }
 }
 }   // namespace ns_ActiveEffectFactory_CheckCast
@@ -478,7 +478,7 @@ namespace ActiveEffectFactory {
 class EffectSetting {
 public:
     char pad0[0xd0];
-    int index;
+    int data_eArchetype;
 };
 
 class EffectItem {
@@ -518,7 +518,7 @@ ActiveEffect* ActiveEffectFactory::Activate(Actor* apCaster, MagicSystem::Castin
     EffectSetting* psetting = apEffectItem ? apEffectItem->pEffectSetting : 0;
     ActiveEffect* result = 0;
     if (psetting) {
-        InstantiateFn pfunction = (InstantiateFn)InstantiateFunctionsA[psetting->index];
+        InstantiateFn pfunction = (InstantiateFn)InstantiateFunctionsA[psetting->data_eArchetype];
         if (pfunction) {
             result = pfunction(apCaster, apSpell, apEffectItem);
         } else {
@@ -584,14 +584,14 @@ public:
 
     virtual ~MagicTarget() throw();
 
-    ModificationNode* postCreationModifications;   // 08
+    ModificationNode* pPostUpdateDispelList;   // 08
 };
 
 MagicTarget::~MagicTarget() throw()
 {
-    while (postCreationModifications) {
-        ModificationNode* node = postCreationModifications;
-        postCreationModifications = postCreationModifications->next;
+    while (pPostUpdateDispelList) {
+        ModificationNode* node = pPostUpdateDispelList;
+        pPostUpdateDispelList = pPostUpdateDispelList->next;
         delete node;
     }
 }
@@ -702,15 +702,15 @@ void MagicTarget::Dispel(TESBoundObject* apEnchantmentSource, bool abNow)
 // @f4 0x140c6b370  game/magic/MagicTarget.cpp:1108
 namespace ns_MagicTarget_Dispel_CastingSource {
 class ActiveEffect;
-struct EffectSlot {
-  ActiveEffect *operator->() const { return ptr; }
-  ActiveEffect *ptr;
-  operator ActiveEffect *() const { return ptr; }
+struct BSTSmartPointer_ActiveEffect {
+  ActiveEffect *operator->() const { return pPtr; }
+  ActiveEffect *pPtr;
+  operator ActiveEffect *() const { return pPtr; }
 };
 
 struct EffectIterator {
-  EffectSlot *current;
-  EffectIterator(EffectSlot *p) : current(p) {}
+  BSTSmartPointer_ActiveEffect *current;
+  EffectIterator(BSTSmartPointer_ActiveEffect *p) : current(p) {}
   EffectIterator(const EffectIterator &rhs) : current(rhs.current) {}
   EffectIterator &operator++() {
     ++current;
@@ -719,26 +719,26 @@ struct EffectIterator {
   bool operator!=(const EffectIterator &rhs) const {
     return current != rhs.current;
   }
-  EffectSlot &operator*() const { return *current; }
+  BSTSmartPointer_ActiveEffect &operator*() const { return *current; }
 };
 namespace BSContainer {
 enum ForEachResult { Stop, Continue };
 }
 struct EffectArray : BSTArrayHeapAllocator, BSTArrayBase {
   EffectIterator begin() const {
-    EffectSlot *p;
+    BSTSmartPointer_ActiveEffect *p;
     if (!size)
       p = 0;
     else
-      p = static_cast<EffectSlot *>(data);
+      p = static_cast<BSTSmartPointer_ActiveEffect *>(data);
     return EffectIterator(p);
   }
   EffectIterator end() const {
-    EffectSlot *p;
+    BSTSmartPointer_ActiveEffect *p;
     if (!size)
       p = 0;
     else
-      p = static_cast<EffectSlot *>(data) + size;
+      p = static_cast<BSTSmartPointer_ActiveEffect *>(data) + size;
     return EffectIterator(p);
   }
   template <class F> BSContainer::ForEachResult ForEach(F &visitor) {
@@ -796,7 +796,7 @@ public:
       list->ForEach(visit);
     }
   }
-  void QueueSpellDispel(const MagicItem *, ActorHandle, const EffectSlot &);
+  void QueueSpellDispel(const MagicItem *, ActorHandle, const BSTSmartPointer_ActiveEffect &);
   struct DispelFromBoundObject;
   struct SpellDispelData;
   SpellDispelData *pPostUpdateDispelList;
@@ -831,7 +831,7 @@ struct MagicTarget::DispelFromBoundObject {
   const EffectItem *pEffectItem;
   MagicTarget *pTarget;
   MagicSystem::CastingSource eOnlyThisSource;
-  BSContainer::ForEachResult operator()(const EffectSlot &entry) {
+  BSContainer::ForEachResult operator()(const BSTSmartPointer_ActiveEffect &entry) {
 
     if (entry && !entry->hasFlag(18) && entry->pSpell == pSpell &&
         (hCaster == BSUntypedPointerHandle_21_5_hNull || entry->hCaster == hCaster) &&
@@ -887,12 +887,12 @@ public:
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 struct DispelMatchFunctor {
-	const MagicItem** ppSpell;
-	ActorHandle* pCaster;
-	ActiveEffect** ppActiveEffect;
-	unsigned char* pContinue;
-	MagicTarget* pTarget;
-	bool* pResult;
+	const MagicItem** apSpell;
+	ActorHandle* ahCaster;
+	ActiveEffect** apActiveEffect;
+	unsigned char* bcontinue;
+	MagicTarget* __this;
+	bool* bdispelled;
 };
 
 int MagicTarget_lambda_05ee6a9e_operator_call(DispelMatchFunctor* apFunctor, ActiveEffect** apEntry);
@@ -944,12 +944,12 @@ bool MagicTarget::Dispel(const MagicItem* apSpell, ActorHandle ahCaster, ActiveE
 	unsigned char bcontinue = 1;
 
 	DispelMatchFunctor functor;
-	functor.ppSpell = &apSpell;
-	functor.pCaster = &ahCaster;
-	functor.ppActiveEffect = &apActiveEffect;
-	functor.pContinue = &bcontinue;
-	functor.pTarget = this;
-	functor.pResult = &bdispelled;
+	functor.apSpell = &apSpell;
+	functor.ahCaster = &ahCaster;
+	functor.apActiveEffect = &apActiveEffect;
+	functor.bcontinue = &bcontinue;
+	functor.__this = this;
+	functor.bdispelled = &bdispelled;
 
 	ActiveEffectList* pList = GetActiveEffectList();
 	if (pList) {
@@ -976,10 +976,10 @@ class Actor;
 class EffectItem;
 class MagicItem;
 struct ArgumentRefs {
-    void** second;
-    void** third;
-    void** first;
-    void** fourth;
+    void** apSpell;
+    void** apCaster;
+    void** apEffect;
+    void** abFirstOnly;
 };
 
 struct ScopedTarget {
@@ -1006,10 +1006,10 @@ public:
 // Forwards the four arguments by reference to the current target.
 void MagicTarget::MagicTarget_Dispel_EffectItem(void* apEffect, void* apSpell, void* apCaster, void* abFirstOnly) {
     ArgumentRefs arguments;
-    arguments.second = &apSpell;
-    arguments.third = &apCaster;
-    arguments.first = &apEffect;
-    arguments.fourth = &abFirstOnly;
+    arguments.apSpell = &apSpell;
+    arguments.apCaster = &apCaster;
+    arguments.apEffect = &apEffect;
+    arguments.abFirstOnly = &abFirstOnly;
     ScopedTarget* target = GetTarget();
     if (target) {
         ++target->depth;
@@ -1377,10 +1377,10 @@ public:
         return ((uiFlags >> 18) & 1) != 0;
     }
 
-    uint64_t unknown08, unknown10, unknown18, unknown20, unknown28;
-    uint64_t unknown30, unknown38, unknown40;
+    uint64_t unknown08, unknown10, HitEffectController_pEffect, unknown20, unknown28;
+    uint64_t PersistentSound, unknown38, spSourceNode;
     MagicItem* pSpell;
-    uint64_t unknown50, unknown58, unknown60, unknown68, unknown70;
+    uint64_t pEffect, pTarget, pSource, pHitEffects, pDisplacementSpell;
     uint64_t unknown78;
     uint32_t fMagnitude;
     uint32_t uiFlags;
@@ -1628,11 +1628,11 @@ public:
     void ForEachActiveEffect(const F& arFunctor)
     {
         ++ucIterating;
-        kEffects.ForEach(arFunctor);
+        DataA.ForEach(arFunctor);
         --ucIterating;
     }
 
-    BSTArray<BSTSmartPointer<ActiveEffect> > kEffects;
+    BSTArray<BSTSmartPointer<ActiveEffect> > DataA;
     unsigned char ucIterating;
 };
 
@@ -1970,10 +1970,10 @@ class ActiveEffect : public BSIntrusiveRefCounted
 {
 public:
     virtual ~ActiveEffect();
-    ActiveEffectReferenceEffectController hitEffectController;
-    BSSoundHandle persistentSound;
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > caster;
-    NiNode* sourceNode;
+    ActiveEffectReferenceEffectController HitEffectController;
+    BSSoundHandle PersistentSound;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hCaster;
+    NiNode* spSourceNode;
     MagicItem* pSpell;
     EffectItem* pEffect;
     MagicTarget* pTarget;
@@ -2005,9 +2005,9 @@ public:
 // src: reasoned from the enchantment callback's captures
 struct EnchantmentVisitor
 {
-    MagicTarget* target;
-    bool* found;
-    TESBoundObject** source;
+    MagicTarget* __this;
+    bool* bfound;
+    TESBoundObject** apEnchantmentSource;
 };
 
 void MagicTarget_lambda_8cf0d581_operator_call(const EnchantmentVisitor* visitor, EnchantmentItem* enchantment);
@@ -2129,8 +2129,8 @@ bool MagicTarget::HasEffect(const EffectSetting* apSetting)
 // @f4 0x140c6be60  game/magic/MagicTarget.cpp:487
 namespace ns_MagicTarget_HasHostileEffect {
 struct CapturedQueryArgument {
-  bool *result;
-  void **argument;
+  bool *bhasHostileEffect;
+  void **apCaster;
 };
 extern void BSTArray_ForEach_lambda_777eb10d(void *processor,
                           const CapturedQueryArgument *capture);
@@ -2467,15 +2467,15 @@ struct ActiveEffect {
     virtual void OnAdd(MagicTarget* apTarget);
 };
 
-struct LocalActiveEffectList {
-    ActiveEffect** pData;
-    unsigned int uiCapacity;
+struct ActiveEffectList {
+    ActiveEffect** DataA_pBuffer;
+    unsigned int DataA_iAllocSize;
     unsigned int uiPad;
-    unsigned int uiSize;
+    unsigned int DataA_iSize;
 };
 
-struct ActiveEffectPtr {
-    ActiveEffect* p;
+struct BSTSmartPointer_ActiveEffect {
+    ActiveEffect* pPtr;
 };
 
 struct MagicTarget {
@@ -2486,32 +2486,32 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual LocalActiveEffectList* GetActiveEffectList();
+    virtual ActiveEffectList* GetActiveEffectList();
     virtual void CheckResistance();
     virtual void OnEffectAdded(ActiveEffect* apEffect);
-    void HandleAddActiveEffect(ActiveEffectPtr& arspEffect);
+    void HandleAddActiveEffect(BSTSmartPointer_ActiveEffect& arspEffect);
 };
 
 // ActiveEffectList::Insert
-extern void ActiveEffectList_Insert(LocalActiveEffectList* apList, ActiveEffect& arEffect);
+extern void ActiveEffectList_Insert(ActiveEffectList* apList, ActiveEffect& arEffect);
 
-void MagicTarget::HandleAddActiveEffect(ActiveEffectPtr& arspEffect) {
-    if (arspEffect.p) {
-        arspEffect.p->OnAdd(this);
-        LocalActiveEffectList* pList = GetActiveEffectList();
+void MagicTarget::HandleAddActiveEffect(BSTSmartPointer_ActiveEffect& arspEffect) {
+    if (arspEffect.pPtr) {
+        arspEffect.pPtr->OnAdd(this);
+        ActiveEffectList* pList = GetActiveEffectList();
         if (pList) {
-            ActiveEffect* pEffect = arspEffect.p;
+            ActiveEffect* pEffect = arspEffect.pPtr;
             unsigned int uiIndex = 0xFFFFFFFF;
-            for (unsigned int i = 0; i < pList->uiSize && uiIndex == 0xFFFFFFFF; ++i) {
-                if (pList->pData[i] == pEffect) {
+            for (unsigned int i = 0; i < pList->DataA_iSize && uiIndex == 0xFFFFFFFF; ++i) {
+                if (pList->DataA_pBuffer[i] == pEffect) {
                     uiIndex = i;
                 }
             }
-            if (!(uiIndex < pList->uiSize)) {
+            if (!(uiIndex < pList->DataA_iSize)) {
                 ActiveEffectList_Insert(pList, *pEffect);
             }
         }
-        OnEffectAdded(arspEffect.p);
+        OnEffectAdded(arspEffect.pPtr);
     }
 }
 }   // namespace ns_MagicTarget_HandleAddActiveEffect
@@ -2551,7 +2551,7 @@ public:
 };
 
 // Intrusive smart pointer holding the raw effect pointer.  src: PDB 1.10.155
-struct ActiveEffectSmartPointer
+struct BSTSmartPointer_ActiveEffect
 {
     ActiveEffect* pPtr;
 };
@@ -2560,7 +2560,7 @@ struct ActiveEffectSmartPointer
 void ActiveEffectList_Remove(ActiveEffectList* apList, ActiveEffect* apEffect);
 
 // MagicTarget::HandleRemoveActiveEffect  src: PDB 1.10.155
-void MagicTarget_HandleRemoveActiveEffect(MagicTarget* apTarget, const ActiveEffectSmartPointer* arspEffect)
+void MagicTarget_HandleRemoveActiveEffect(MagicTarget* apTarget, const BSTSmartPointer_ActiveEffect* arspEffect)
 {
     ActiveEffect* pEffect = arspEffect->pPtr;
     if (pEffect != nullptr)
@@ -2589,23 +2589,23 @@ struct Cls_b {
     void* vtable;
 };
 
-struct Cls_c {
+struct ActiveEffect {
     uint8_t unk00[0x58];
-    void* unk58;
+    void* pTarget;
     uint8_t unk60[0x24];
-    uint32_t unk84;
+    uint32_t uiFlags;
 };
 
 extern "C" void MagicTarget_HandleTransferEffect(MagicTarget* self, Cls_b** arspEffect, Cls_b* arNewTarget)
 {
     void* plistFrom = reinterpret_cast< ::MagicTarget*>(self)->GetActiveEffectList();
     void* plistTo = reinterpret_cast< ::MagicTarget*>(arNewTarget)->GetActiveEffectList();
-    Cls_c* peffectToTransfer = *reinterpret_cast<Cls_c**>(arspEffect);
+    ActiveEffect* peffectToTransfer = *reinterpret_cast<ActiveEffect**>(arspEffect);
     if (plistFrom != nullptr && plistTo != nullptr && peffectToTransfer != nullptr) {
-        peffectToTransfer->unk84 &= 0xbfffffffU;
+        peffectToTransfer->uiFlags &= 0xbfffffffU;
         ActiveEffectList_Insert(plistTo, peffectToTransfer);
         ActiveEffectList_Remove(plistFrom, peffectToTransfer);
-        peffectToTransfer->unk58 = arNewTarget;
+        peffectToTransfer->pTarget = arNewTarget;
     }
 }
 }   // namespace ns_MagicTarget_HandleTransferEffect
@@ -2878,7 +2878,7 @@ public:
     unsigned int GetHostileFlag() const;
 
     unsigned char unk_008[0x8];
-    EffectSetting* effectSetting;
+    EffectSetting* pEffectSetting;
 };
 
 namespace ActiveEffectFactory
@@ -2886,9 +2886,9 @@ namespace ActiveEffectFactory
 struct CheckTargetArgs
 {
     EffectItem* item;
-    TESObjectREFR* target;
+    TESObjectREFR* pCaster;
     unsigned char unk_010[0x18];
-    unsigned char unk_028;
+    unsigned char bDualCast;
 };
 
 bool CheckTargetOverride(EffectItem* item, CheckTargetArgs& args);
@@ -2898,11 +2898,11 @@ float GetAdjustedNonnegativeAmount(const void* effect, void* target);
 
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;  // PlayerCharacter::Singleton
 
-struct AddTargetCounter
+struct MagicTarget_ResultsCollector
 {
     unsigned char unk_000[0x18];
-    unsigned short unk_018;
-    unsigned short unk_01A;
+    unsigned short usImmunities;
+    unsigned short usNonTrivials;
 };
 
 class MagicTarget
@@ -2911,9 +2911,9 @@ public:
     struct AddTargetData
     {
         unsigned char unk_000[0x10];
-        Effect* effect;
+        Effect* pEffectItem;
         unsigned char unk_018[0x10];
-        AddTargetCounter* counter;
+        MagicTarget_ResultsCollector* pResultsCollector;
 
         bool CheckAddEffect(ActiveEffectFactory::CheckTargetArgs& args, float magnitude);
     };
@@ -2924,46 +2924,46 @@ bool MagicTarget::AddTargetData::CheckAddEffect(ActiveEffectFactory::CheckTarget
     TESObjectREFR* ptargetREFR = arArgs.item->GetTargetStatsObject();
     bool bresistanceCheck = afResistance > 0.0f;
 
-    if (arArgs.target)
+    if (arArgs.pCaster)
     {
-        if (arArgs.unk_028)
-            arArgs.target->flags |= 0x40000000;
+        if (arArgs.bDualCast)
+            arArgs.pCaster->flags |= 0x40000000;
         else
-            arArgs.target->flags &= 0xBFFFFFFF;
+            arArgs.pCaster->flags &= 0xBFFFFFFF;
     }
 
-    bool bconditionCheck = !this->effect->effectSetting->Conditions_pHead
-        || this->effect->effectSetting->CheckConditions(ptargetREFR, arArgs.target);
+    bool bconditionCheck = !this->pEffectItem->pEffectSetting->Conditions_pHead
+        || this->pEffectItem->pEffectSetting->CheckConditions(ptargetREFR, arArgs.pCaster);
 
-    if (arArgs.target)
-        arArgs.target->flags &= 0xBFFFFFFF;
+    if (arArgs.pCaster)
+        arArgs.pCaster->flags &= 0xBFFFFFFF;
 
-    if (this->counter)
+    if (this->pResultsCollector)
     {
-        if (GetAdjustedNonnegativeAmount(this->effect, arArgs.target) > 0.0f)
+        if (GetAdjustedNonnegativeAmount(this->pEffectItem, arArgs.pCaster) > 0.0f)
         {
             if (!bconditionCheck && ptargetREFR != TESObjectREFR_pPlayerRefr)
             {
-                ++this->counter->unk_018;
+                ++this->pResultsCollector->usImmunities;
             }
             else if (!bresistanceCheck)
             {
-                Effect* effect = this->effect;
-                EffectSetting* setting = effect->effectSetting;
+                Effect* effect = this->pEffectItem;
+                EffectSetting* setting = effect->pEffectSetting;
 
                 if (setting->GetResistanceVariable())
-                    ++this->counter->unk_018;
+                    ++this->pResultsCollector->usImmunities;
             }
 
-            ++this->counter->unk_01A;
+            ++this->pResultsCollector->usNonTrivials;
         }
     }
 
     if (bresistanceCheck)
     {
-        if (!arArgs.item->IsInvulnerable() || !(unsigned char)this->effect->GetHostileFlag())
+        if (!arArgs.item->IsInvulnerable() || !(unsigned char)this->pEffectItem->GetHostileFlag())
         {
-            if (bconditionCheck && ActiveEffectFactory::CheckTargetOverride(this->effect, arArgs))
+            if (bconditionCheck && ActiveEffectFactory::CheckTargetOverride(this->pEffectItem, arArgs))
                 return true;
         }
     }
@@ -3500,8 +3500,8 @@ class MagicTarget {
 public:
   struct AddTargetData {
     Actor *pCaster;
-    MagicItem *pMagicItem;
-    EffectItem *pEffect;
+    MagicItem *pSpell;
+    EffectItem *pEffectItem;
   };
   struct SpellDispelData;
   virtual ~MagicTarget();
@@ -3527,15 +3527,15 @@ private:
 
 // src: PC_PDB_2019 0x140c6c5e0
 bool MagicTarget::AddTarget(AddTargetData &arData) {
-  EffectSetting *setting = arData.pEffect->pEffectSetting;
+  EffectSetting *setting = arData.pEffectItem->pEffectSetting;
   if ((!setting || setting->eDelivery != MagicSystem::kSelf) &&
-      !arData.pMagicItem->IgnoreResistance() &&
-      !arData.pMagicItem->GetNoAbsorb() &&
-      CheckAbsorb(arData.pCaster, arData.pMagicItem, arData.pEffect))
+      !arData.pSpell->IgnoreResistance() &&
+      !arData.pSpell->GetNoAbsorb() &&
+      CheckAbsorb(arData.pCaster, arData.pSpell, arData.pEffectItem))
     return false;
   TESObjectREFR *ptargetRefr = GetTargetStatsObject();
   if (ptargetRefr) {
-    EffectSetting *peffect = arData.pEffect->pEffectSetting;
+    EffectSetting *peffect = arData.pEffectItem->pEffectSetting;
     BSPointerHandleSmartPointer<TESObjectREFR> htarget(ptargetRefr->GetHandle());
     BSPointerHandleSmartPointer<TESObjectREFR> hcaster(
         arData.pCaster ? arData.pCaster->GetHandle()
@@ -3545,15 +3545,15 @@ bool MagicTarget::AddTarget(AddTargetData &arData) {
   }
   bool badded = CheckAddEffect(arData);
   if (badded && arData.pCaster &&
-      arData.pMagicItem->GetCastingType() == MagicSystem::kFireAndForget) {
+      arData.pSpell->GetCastingType() == MagicSystem::kFireAndForget) {
     MagicItem::SkillUsageData skillData;
-    skillData.pEffect = arData.pEffect;
+    skillData.pEffect = arData.pEffectItem;
     skillData.pSkill = 0;
     skillData.fMagnitude = 0.0f;
     skillData.bCustom = false;
-    if (arData.pMagicItem->GetSkillUsageData(skillData) && !skillData.bCustom)
+    if (arData.pSpell->GetSkillUsageData(skillData) && !skillData.bCustom)
       arData.pCaster->UseSkill(skillData.pSkill, skillData.fMagnitude,
-                               arData.pMagicItem);
+                               arData.pSpell);
   }
   return badded;
 }
@@ -3765,7 +3765,7 @@ public:
     struct Data
     {
         int32_t iCostOverride;
-        uint32_t uiFlags;
+        uint32_t iFlags;
         MagicItem* pAddictionItem;
     };
 
@@ -3792,8 +3792,8 @@ class ActiveEffect
 public:
     virtual ~ActiveEffect();
 
-    uint64_t unknown08, unknown10, unknown18, unknown20, unknown28;
-    uint64_t unknown30, unknown38, unknown40;
+    uint64_t unknown08, unknown10, HitEffectController_pEffect, unknown20, unknown28;
+    uint64_t PersistentSound, unknown38, spSourceNode;
     MagicItem* pSpell;
 };
 
@@ -3890,8 +3890,8 @@ class ActiveEffect
 public:
     virtual ~ActiveEffect();
 
-    uint64_t unknown08, unknown10, unknown18, unknown20, unknown28;
-    uint64_t unknown30, unknown38, unknown40;
+    uint64_t unknown08, unknown10, HitEffectController_pEffect, unknown20, unknown28;
+    uint64_t PersistentSound, unknown38, spSourceNode;
     MagicItem* pSpell;
     EffectItem* pEffect;
 };
@@ -3929,9 +3929,9 @@ struct Local8
 
 struct Localm28
 {
-	void* p0;
-	void* p8;
-	void* p10;
+	void* aeID;
+	void* abIncludeInactiveSpells;
+	void* pfound;
 };
 
 class MagicTarget
@@ -3963,9 +3963,9 @@ unsigned __int64 MagicTarget::FindEffect(unsigned int aeID, bool abIncludeInacti
 	Localm28 kLocalm28;
 	Local8 pfound;
 	pfound.u0 = 0;
-	kLocalm28.p0 = &aeID;
-	kLocalm28.p8 = &abIncludeInactiveSpells;
-	kLocalm28.p10 = &pfound;
+	kLocalm28.aeID = &aeID;
+	kLocalm28.abIncludeInactiveSpells = &abIncludeInactiveSpells;
+	kLocalm28.pfound = &pfound;
 	Result0* r0 = GetActiveEffectList();
 	if (r0)
 	{
@@ -4273,9 +4273,9 @@ class BSPointerHandle
 {
 public:
 	BSPointerHandle() {}
-	BSPointerHandle(const BSPointerHandle& arHandle) : Handle(arHandle.Handle) {}
+	BSPointerHandle(const BSPointerHandle& arHandle) : iBits(arHandle.iBits) {}
 
-	HANDLE Handle;
+	HANDLE iBits;
 };
 
 class TESObjectREFR
@@ -4467,10 +4467,10 @@ struct RefPointer {
 };
 
 struct SpellDispelData {
-    void* key;
-    uint32_t value;
-    RefPointer object;
-    SpellDispelData* next;
+    void* pSpell;
+    uint32_t hCaster;
+    RefPointer spActiveEffect;
+    SpellDispelData* pNext;
 };
 
 struct MagicTarget {
@@ -4490,19 +4490,19 @@ void MagicTarget::MagicTarget_QueueSpellDispel(void* apSpell, const uint32_t& ah
     SpellDispelData* entry;
     if (memory) {
         entry = static_cast<SpellDispelData*>(memory);
-        entry->key = 0;
-        entry->value = 0;
-        entry->object.object = 0;
-        entry->next = 0;
+        entry->pSpell = 0;
+        entry->hCaster = 0;
+        entry->spActiveEffect.object = 0;
+        entry->pNext = 0;
     } else {
         entry = 0;
     }
-    entry->key = apSpell;
-    entry->value = ahCaster;
-    entry->object = arspEffect;
+    entry->pSpell = apSpell;
+    entry->hCaster = ahCaster;
+    entry->spActiveEffect = arspEffect;
     SpellDispelData* previous = pPostUpdateDispelList;
     pPostUpdateDispelList = entry;
-    entry->next = previous;
+    entry->pNext = previous;
     etMemContextS = saved.value;
 }
 }   // namespace ns_MagicTarget_QueueSpellDispel
@@ -4548,13 +4548,13 @@ class ActiveEffect
 {
 public:
     virtual ~ActiveEffect();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct ActiveEffectPtr
+struct BSTSmartPointer_ActiveEffect
 {
-    ActiveEffect* p;
-    ~ActiveEffectPtr() { ActiveEffect* q = p; if (q && _InterlockedDecrement(&q->refCount) == 0) delete q; }
+    ActiveEffect* pPtr;
+    ~BSTSmartPointer_ActiveEffect() { ActiveEffect* q = pPtr; if (q && _InterlockedDecrement(&q->uiRefCount) == 0) delete q; }
 };
 
 class MagicTarget
@@ -4564,7 +4564,7 @@ public:
     {
         const MagicItem* pSpell;
         BSPointerHandle<Actor> hCaster;
-        ActiveEffectPtr spEffect;
+        BSTSmartPointer_ActiveEffect spActiveEffect;
         SpellDispelData* pNext;
         static __forceinline void operator delete(void* p) { MemoryManager::GetSingleton().Deallocate(p, false); }
     };
@@ -4585,7 +4585,7 @@ void MagicTarget::DispelQueuedSpells()
         pPostUpdateDispelList = pPostUpdateDispelList->pNext;
         if (pData)
         {
-            Dispel(pData->pSpell, pData->hCaster, pData->spEffect.p);
+            Dispel(pData->pSpell, pData->hCaster, pData->spActiveEffect.pPtr);
             delete pData;
         }
     }
@@ -4707,9 +4707,9 @@ namespace ns_MagicTarget_lambda_02bc31ec_operator_call {
 extern "C" layout::EffectSetting* ActiveEffect_QEffectSetting(void* ptr);
 
 struct Cls {
-    void* unk00;
-    uint8_t* unk08;
-    void** unk10;
+    void* aeID;
+    uint8_t* abIncludeInactiveSpells;
+    void** pfound;
 };
 
 extern "C" bool MagicTarget_lambda_02bc31ec_operator_call(Cls* self, layout::BSTSmartPointer_ActiveEffect* arspActiveEffect)
@@ -4717,10 +4717,10 @@ extern "C" bool MagicTarget_lambda_02bc31ec_operator_call(Cls* self, layout::BST
     void* rcx = arspActiveEffect->pPtr;
     if (rcx != nullptr) {
         layout::EffectSetting* rax = ActiveEffect_QEffectSetting(rcx);
-        void* r8 = self->unk00;
+        void* r8 = self->aeID;
         int r9d = *static_cast<int*>(r8);
         if (rax->data.eArchetype == r9d) {
-            uint8_t* rax2 = self->unk08;
+            uint8_t* rax2 = self->abIncludeInactiveSpells;
             if (*rax2 != 0) {
                 goto store;
             }
@@ -4732,13 +4732,13 @@ extern "C" bool MagicTarget_lambda_02bc31ec_operator_call(Cls* self, layout::BST
                 goto done;
             }
         store:
-            void** rcx2 = self->unk10;
+            void** rcx2 = self->pfound;
             void* rax4 = arspActiveEffect->pPtr;
             *rcx2 = rax4;
         }
     }
 done:
-    void** rcx3 = self->unk10;
+    void** rcx3 = self->pfound;
     return *rcx3 == nullptr;
 }
 }   // namespace ns_MagicTarget_lambda_02bc31ec_operator_call
@@ -4750,8 +4750,8 @@ class TESBoundObject;
 
 struct ActiveEffect
 {
-    uint64_t unknown00, unknown08, unknown10, unknown18, unknown20, unknown28;
-    uint64_t unknown30, unknown38, unknown40;
+    uint64_t unknown00, unknown08, unknown10, HitEffectController_pEffect, unknown20, unknown28;
+    uint64_t PersistentSound, unknown38, spSourceNode;
     MagicItem* pSpell;
     EffectItem* pEffect;
     MagicTarget* pTarget;
@@ -4807,18 +4807,18 @@ public:
 
 struct ActiveEffectSearch
 {
-    MagicTarget* target;
-    bool* found;
-    TESBoundObject* const* source;
+    MagicTarget* __this;
+    bool* bfound;
+    TESBoundObject* const* apEnchantmentSource;
 };
 
 int MagicTarget_lambda_8cf0d581_operator_call(const ActiveEffectSearch* search, MagicItem* apEnch)
 {
     if (apEnch)
     {
-        bool* found = search->found;
-        TESBoundObject* const* source = search->source;
-        ActiveEffectList* list = search->target->GetActiveEffectList();
+        bool* found = search->bfound;
+        TESBoundObject* const* source = search->apEnchantmentSource;
+        ActiveEffectList* list = search->__this->GetActiveEffectList();
         if (list)
         {
             ++list->traversalCount;
@@ -4831,7 +4831,7 @@ int MagicTarget_lambda_8cf0d581_operator_call(const ActiveEffectSearch* search, 
             --list->traversalCount;
         }
     }
-    return *search->found ? 0 : 1;
+    return *search->bfound ? 0 : 1;
 }
 }   // namespace ns_MagicTarget_lambda_8cf0d581_operator_call
 
@@ -4844,14 +4844,14 @@ struct Visitor
 {
     int MagicTarget_lambda_1b8a4bc1_operator_call(const layout::BSTSmartPointer_ActiveEffect* item);
 
-    bool*  found;  // 0x00
-    void** target; // 0x08
+    bool*  bfound;  // 0x00
+    void** apSetting; // 0x08
 };
 
 int Visitor::MagicTarget_lambda_1b8a4bc1_operator_call(const layout::BSTSmartPointer_ActiveEffect* arspActiveEffect)
 {
-    *found = arspActiveEffect->pPtr && ActiveEffect_QEffectSetting(arspActiveEffect->pPtr) == *target;
-    return *found == false;
+    *bfound = arspActiveEffect->pPtr && ActiveEffect_QEffectSetting(arspActiveEffect->pPtr) == *apSetting;
+    return *bfound == false;
 }
 }   // namespace ns_MagicTarget_lambda_1b8a4bc1_operator_call
 
@@ -4872,26 +4872,26 @@ public:
     bool IsCaster(class Actor const* actor) const;
 
     unsigned char unknown000[0x50];
-    EffectItem* effect;
+    EffectItem* pEffect;
 };
 
-struct Item
+struct BSTSmartPointer_ActiveEffect
 {
-    ActiveEffect* active;
+    ActiveEffect* pPtr;
 };
 
 struct Output
 {
-    bool* flag;
-    Actor** actor;
+    bool* bhasHostileEffect;
+    Actor** apCaster;
 };
 
-int MagicTarget_lambda_777eb10d_operator_call(Output* object, Item* arspActiveEffect)
+int MagicTarget_lambda_777eb10d_operator_call(Output* object, BSTSmartPointer_ActiveEffect* arspActiveEffect)
 {
-    *object->flag = arspActiveEffect->active
-        && (uint8_t)arspActiveEffect->active->effect->GetHostileFlag()
-        && arspActiveEffect->active->IsCaster(*object->actor);
-    return *object->flag == false;
+    *object->bhasHostileEffect = arspActiveEffect->pPtr
+        && (uint8_t)arspActiveEffect->pPtr->pEffect->GetHostileFlag()
+        && arspActiveEffect->pPtr->IsCaster(*object->apCaster);
+    return *object->bhasHostileEffect == false;
 }
 }   // namespace ns_MagicTarget_lambda_777eb10d_operator_call
 
@@ -4901,8 +4901,8 @@ extern "C" void* ActiveEffect_QEffectSetting(void* self);
 extern "C" float ActiveEffect_GetMagnitude(void* self);
 
 struct Cls {
-    void** unk00;
-    float* unk08;
+    void** apSetting;
+    float* fmag;
 };
 
 extern "C" int MagicTarget_lambda_46f3ff28_operator_call(Cls* self, layout::BSTSmartPointer_ActiveEffect* arspActiveEffect)
@@ -4910,10 +4910,10 @@ extern "C" int MagicTarget_lambda_46f3ff28_operator_call(Cls* self, layout::BSTS
     void* p = arspActiveEffect->pPtr;
     if (p != nullptr) {
         void* r = ActiveEffect_QEffectSetting(p);
-        void** table = self->unk00;
+        void** table = self->apSetting;
         if (r == *table) {
             float v = ActiveEffect_GetMagnitude(arspActiveEffect->pPtr);
-            *self->unk08 = v;
+            *self->fmag = v;
             return BSContainer::Stop;
         }
     }
@@ -4950,20 +4950,20 @@ uint32_t MagicTarget_lambda_0269be6f_operator_call(lambda_0269be6f* self, layout
 // @f4 0x140c6e4f0  game/magic/MagicTarget.cpp:614
 namespace ns_CalcEffectiveMagnitude {
 // The effect state the scalars are taken from.  src: reasoned name
-struct EffectState {
+struct EffectSetting {
     uint8_t m_pad00[0x70];      // 0x00
-    uint32_t m_uFlags70;        // 0x70
+    uint32_t data_iFlags;        // 0x70
     uint8_t m_pad74[0x2c];      // 0x74
-    float m_fPitch;             // 0xa0
+    float data_fTaperWeight;             // 0xa0
     uint8_t m_padA4[0x20];      // 0xa4
-    float m_fRangeMax;          // 0xc4
-    float m_fRangeMin;          // 0xc8
+    float data_fTaperCurve;          // 0xc4
+    float data_fTaperDuration;          // 0xc8
 };
 
 // The object that owns the effect state.  src: reasoned name
-struct EffectOwner {
+struct EffectItem {
     uint8_t m_pad00[0x10];      // 0x00
-    EffectState* m_pState;      // 0x10
+    EffectSetting* pEffectSetting;      // 0x10
 };
 
 // Returns the number of live instances of the effect.  src: traced callee
@@ -4974,21 +4974,21 @@ extern "C" void MagicFormulas_CalcActiveEffectMagnitude(float first, float secon
                               float fourth, float fifth);
 
 // Re-applies the effect with the state's current parameters.  src: reasoned name
-float CalcEffectiveMagnitude(EffectOwner* apEffectItem)
+float CalcEffectiveMagnitude(EffectItem* apEffectItem)
 {
     // Each parameter is read from the state as it is muted, so the muted flag
     // word is consulted again for every value.
-    EffectState* state1 = apEffectItem->m_pState;
-    float rangeMax = (state1->m_uFlags70 & 0x600) == 0 ? state1->m_fRangeMax : 0.0f;
+    EffectSetting* state1 = apEffectItem->pEffectSetting;
+    float rangeMax = (state1->data_iFlags & 0x600) == 0 ? state1->data_fTaperCurve : 0.0f;
 
-    EffectState* state2 = apEffectItem->m_pState;
-    float pitch = (state2->m_uFlags70 & 0x600) == 0 ? state2->m_fPitch : 0.0f;
+    EffectSetting* state2 = apEffectItem->pEffectSetting;
+    float pitch = (state2->data_iFlags & 0x600) == 0 ? state2->data_fTaperWeight : 0.0f;
 
-    EffectState* state3 = apEffectItem->m_pState;
-    float rangeMin = (state3->m_uFlags70 & 0x600) == 0 ? state3->m_fRangeMin : 0.0f;
+    EffectSetting* state3 = apEffectItem->pEffectSetting;
+    float rangeMin = (state3->data_iFlags & 0x600) == 0 ? state3->data_fTaperDuration : 0.0f;
 
-    EffectState* state4 = apEffectItem->m_pState;
-    float offset = (state4->m_uFlags70 & 0x600) == 0 ? state4->m_fRangeMin : 0.0f;
+    EffectSetting* state4 = apEffectItem->pEffectSetting;
+    float offset = (state4->data_iFlags & 0x600) == 0 ? state4->data_fTaperDuration : 0.0f;
 
     int32_t count = EffectItem_GetDuration(apEffectItem);
     MagicFormulas_CalcActiveEffectMagnitude(0.0f, (float)count + offset, rangeMin, pitch, rangeMax);
@@ -5274,9 +5274,9 @@ template <class T>
 class BSTSmartPointer
 {
 public:
-    T* get() const { return _ptr; }
+    T* get() const { return pPtr; }
 
-    T* _ptr;   // 0x00
+    T* pPtr;   // 0x00
 };
 
 // Result of a for-each visitor
@@ -5333,8 +5333,8 @@ extern PlayerCharacter* pPlayer_2;
 class Visitor
 {
 public:
-    float* unk00;   // 0x00
-    BSTArray<ActiveEffect*>* visited;   // 0x08
+    float* afSecondsElapsed;   // 0x00
+    BSTArray<ActiveEffect*>* removeeffectA;   // 0x08
 };
 
 // The visitor of a for-each over the active effects: updates every effect that should be updated; when flag 31
@@ -5349,7 +5349,7 @@ ForEachResult MagicTarget_lambda_52cab948_operator_call(Visitor* apVisitor, cons
         const bool bFlag31 = (bool)((peffect->uiFlags >> 0x1f) & 1);
         if (peffect->ShouldUpdate())
         {
-            peffect->UpdateEffect(*apVisitor->unk00);
+            peffect->UpdateEffect(*apVisitor->afSecondsElapsed);
         }
         if (!bFlag31 && (bool)((peffect->uiFlags >> 0x12) & 1))
         {
@@ -5373,7 +5373,7 @@ ForEachResult MagicTarget_lambda_52cab948_operator_call(Visitor* apVisitor, cons
         }
         if ((bool)((peffect->uiFlags >> 0x1f) & 1) && !(bool)((peffect->uiFlags >> 0x1e) & 1))
         {
-            apVisitor->visited->Add(peffect);
+            apVisitor->removeeffectA->Add(peffect);
         }
     }
     return VisitContinue;
@@ -5405,7 +5405,7 @@ public:
         return (static_cast<uint8_t>(uiFlags >> auiBit) & 1) != 0;
     }
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30;
+    uint64_t unk00, unk08, unk10, HitEffectController_pEffect, unk20, unk28, PersistentSound;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hCaster;
     uint32_t unk3C;
     uint64_t spSourceNode_m_pObject;
@@ -5413,7 +5413,7 @@ public:
     EffectItem* pEffect;
     uint64_t pTarget;
     TESBoundObject* pSource;
-    uint64_t unk68, unk70, unk78;
+    uint64_t pHitEffects, pDisplacementSpell, unk78;
     uint32_t fMagnitude;
     uint32_t uiFlags;
 };
@@ -5430,7 +5430,7 @@ struct DispelEffectFunctor;
 
 class MagicTarget {
 public:
-    uint64_t unk00, unk08;
+    uint64_t unk00, pPostUpdateDispelList;
     uint8_t ucFlags;
 
 private:
@@ -5444,10 +5444,10 @@ private:
 struct DispelEffectFunctor {
     MagicItem* const* ppSpell;
     const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >* phCaster;
-    ActiveEffect* const* ppMatchEffect;
-    bool* pbStop;
-    MagicTarget* pTarget;
-    bool* pbDispelled;
+    ActiveEffect* const* apActiveEffect;
+    bool* bcontinue;
+    MagicTarget* __this;
+    bool* bdispelled;
 
     unsigned int operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& arspActiveEffect) const;
 };
@@ -5462,28 +5462,28 @@ unsigned int DispelEffectFunctor::operator()(
             uint32_t uiCaster = phCaster->m_uiHandle;
             if (uiCaster == BSUntypedPointerHandle_21_5_hNull || peffect->hCaster.m_uiHandle == uiCaster) {
                 int bMatches = 1;
-                if (*ppMatchEffect) {
-                    bMatches = ((*ppMatchEffect)->pSource == peffect->pSource);
+                if (*apActiveEffect) {
+                    bMatches = ((*apActiveEffect)->pSource == peffect->pSource);
                 }
                 if (bMatches) {
                     bool bdispel = true;
-                    if (*ppMatchEffect) {
-                        bdispel = !peffect->pEffect->Compare((*ppMatchEffect)->pEffect);
-                        *pbStop = !bdispel;
+                    if (*apActiveEffect) {
+                        bdispel = !peffect->pEffect->Compare((*apActiveEffect)->pEffect);
+                        *bcontinue = !bdispel;
                     }
                     if (bdispel) {
-                        if (pTarget->ucFlags & 1) {
-                            pTarget->QueueSpellDispel(*ppSpell, *phCaster, arspActiveEffect);
+                        if (__this->ucFlags & 1) {
+                            __this->QueueSpellDispel(*ppSpell, *phCaster, arspActiveEffect);
                         } else {
                             peffect->Dispel(true);
                         }
-                        *pbDispelled = true;
+                        *bdispelled = true;
                     }
                 }
             }
         }
     }
-    return *pbStop ? 1 : 0;
+    return *bcontinue ? 1 : 0;
 }
 }   // namespace ns_MagicTarget_lambda_05ee6a9e_operator_call
 
@@ -5491,19 +5491,19 @@ unsigned int DispelEffectFunctor::operator()(
 namespace ns_MagicTarget_lambda_592734d0_operator_call {
 struct Entry {
     char pad[0x48];
-    void* ownerKey;
-    void* categoryKey;
+    void* pSpell;
+    void* pEffect;
     char pad2[0x84 - 0x58];
-    uint32_t flags;
+    uint32_t uiFlags;
 
-    bool IsHidden() const { return ((flags >> 18) & 1) != 0; }
+    bool IsHidden() const { return ((uiFlags >> 18) & 1) != 0; }
 };
 
 struct Filter {
-    void** ownerKey;
-    void** requiredTag;
-    void** categoryKey;
-    bool* keepGoing;
+    void** apSpell;
+    void** apCaster;
+    void** apEffect;
+    bool* abFirstOnly;
 };
 
 bool ActiveEffect_IsCaster(Entry* entry, void* tag);
@@ -5512,12 +5512,12 @@ void ActiveEffect_Dispel(Entry* entry, bool value);
 int MagicTarget_lambda_592734d0_operator_call(Filter* filter, Entry** arspActiveEffect)
 {
     Entry* peffect = *arspActiveEffect;
-    if (peffect && !peffect->IsHidden() && peffect->ownerKey == *filter->ownerKey) {
-        void* tag = *filter->requiredTag;
+    if (peffect && !peffect->IsHidden() && peffect->pSpell == *filter->apSpell) {
+        void* tag = *filter->apCaster;
         if (!tag || ActiveEffect_IsCaster(peffect, tag)) {
-            if (peffect->categoryKey == *filter->categoryKey) {
+            if (peffect->pEffect == *filter->apEffect) {
                 ActiveEffect_Dispel(peffect, true);
-                if (*filter->keepGoing) {
+                if (*filter->abFirstOnly) {
                     return BSContainer::Stop;
                 }
             }
@@ -5687,9 +5687,9 @@ template <class T>
 class BSTSmartPointer
 {
 public:
-    T* get() const { return _ptr; }
+    T* get() const { return pPtr; }
 
-    T* _ptr;   // 0x00
+    T* pPtr;   // 0x00
 };
 
 // Result of a for-each visitor
@@ -5703,7 +5703,7 @@ enum ForEachResult
 class Visitor
 {
 public:
-    int* unk00;   // 0x00
+    int* aeSpellType;   // 0x00
 };
 
 // The visitor of a for-each over the active effects: dispels every effect that may be dispelled and whose
@@ -5716,7 +5716,7 @@ ForEachResult MagicTarget_lambda_603a3462_operator_call(Visitor* apVisitor, cons
         MagicItem* pArchetype = peffect->GetMagicEffect();
         MagicItem* pMatch = (pArchetype->GetSpellType() == 7) ? peffect->GetMagicEffect() : 0;
         const bool bpoisonPotion = pMatch ? pMatch->IsPoison() : false;
-        const int iValue = *apVisitor->unk00;
+        const int iValue = *apVisitor->aeSpellType;
         if (peffect->GetMagicEffect()->GetSpellType() == iValue || (bpoisonPotion && iValue == 5))
         {
             peffect->Dispel(true);
@@ -5733,9 +5733,9 @@ struct Owner;
 struct Item
 {
     uint8_t unk00[0x84];
-    uint32_t flags;
+    uint32_t uiFlags;
 
-    bool IsFlag18() const { return (flags >> 18) & 1; }
+    bool IsFlag18() const { return (uiFlags >> 18) & 1; }
     bool ActiveEffect_IsCaster(Filter* filter);
     Owner* ActiveEffect_QEffectSetting();
     void ActiveEffect_Dispel(bool enable);
@@ -5749,9 +5749,9 @@ struct ItemList
 // Visitor: items of the captured owner that pass the optional filter are enabled and collected.
 struct CollectMatchingItems
 {
-    Filter** filter;
-    Owner** owner;
-    ItemList* results;
+    Filter** apCaster;
+    Owner** apSetting;
+    ItemList* __this;
 
     int MagicTarget_lambda_aeb720c5_operator_call(Item* const& entry);
 };
@@ -5759,11 +5759,11 @@ struct CollectMatchingItems
 int CollectMatchingItems::MagicTarget_lambda_aeb720c5_operator_call(Item* const& arspActiveEffect)
 {
     Item* peffect = arspActiveEffect;
-    bool bcasterCheck = !*filter || peffect->ActiveEffect_IsCaster(*filter);
-    if (peffect && !peffect->IsFlag18() && peffect->ActiveEffect_QEffectSetting() == *owner && bcasterCheck)
+    bool bcasterCheck = !*apCaster || peffect->ActiveEffect_IsCaster(*apCaster);
+    if (peffect && !peffect->IsFlag18() && peffect->ActiveEffect_QEffectSetting() == *apSetting && bcasterCheck)
     {
         peffect->ActiveEffect_Dispel(true);
-        results->MagicTarget_QueueRemoveEffect(peffect);
+        __this->MagicTarget_QueueRemoveEffect(peffect);
     }
     return BSContainer::Continue;
 }
@@ -5827,15 +5827,15 @@ struct EffectSetting
 // object and the target that owns the effect list.
 struct DispelContext
 {
-    ActiveEffect* pEffectToCheck;      // +0x00
-    void* pArchetypeCheck;             // +0x08
-    MagicTarget* pTarget;              // +0x10
+    ActiveEffect* apCaster;      // +0x00
+    void* aeID;             // +0x08
+    MagicTarget* __this;              // +0x10
 };
 
 // src: reasoned - dispels an active effect whose archetype matches the captured effect.
 int MagicTarget_lambda_f184e560_operator_call(DispelContext* ctx, ActiveEffect** arspActiveEffect)
 {
-    ActiveEffect* pCheckEffect = ctx->pEffectToCheck;
+    ActiveEffect* pCheckEffect = ctx->apCaster;
     ActiveEffect* peffect = *arspActiveEffect;
     void* pVtable = *(void**)pCheckEffect;
 
@@ -5844,10 +5844,10 @@ int MagicTarget_lambda_f184e560_operator_call(DispelContext* ctx, ActiveEffect**
     if (peffect != nullptr && ((unsigned char)((unsigned int)peffect->uiFlags >> 0x12) & 1) == 0)
     {
         EffectSetting* pSetting = ActiveEffect_QEffectSetting(peffect);
-        if (pSetting->eArchetype == *(const int*)ctx->pArchetypeCheck && bcasterCheck)
+        if (pSetting->eArchetype == *(const int*)ctx->aeID && bcasterCheck)
         {
             ActiveEffect_Dispel(peffect, true);
-            MagicTarget_QueueRemoveEffect(ctx->pTarget, *peffect);
+            MagicTarget_QueueRemoveEffect(ctx->__this, *peffect);
         }
     }
     return BSContainer::Continue;
@@ -6052,13 +6052,13 @@ bool GetEffectsDispel(MagicItem const& arSpell)
 namespace ns_MagicTarget_lambda_871b7014_operator_call {
 struct Item {
     char pad0[0x48];
-    void* owner;            // 0x48
-    void* key;              // 0x50
+    void* pSpell;            // 0x48
+    void* pEffect;              // 0x50
     char pad58[0x20];
-    uint32_t state;         // 0x78
+    uint32_t fElapsedSeconds;         // 0x78
     char pad7c[8];
-    uint32_t flags;         // 0x84
-    bool IsFlagged() const { return (flags >> 18) & 1; }
+    uint32_t uiFlags;         // 0x84
+    bool IsFlagged() const { return (uiFlags >> 18) & 1; }
 };
 
 struct Ref {
@@ -6070,10 +6070,10 @@ bool ActiveEffect_IsCaster(Item* item, Ref* ref);
 bool EffectItem_Compare(void* a, void* b);
 
 struct Closure {
-    void** owner;               // 0x00
-    Ref** first;      // 0x08
-    Ref** second;     // 0x10
-    bool* found;                // 0x18
+    void** apSpell;               // 0x00
+    Ref** apCaster;      // 0x08
+    Ref** apActiveEffect;     // 0x10
+    bool* bresult;                // 0x18
 
     int MagicTarget_lambda_871b7014_operator_call(Item** item);
 };
@@ -6081,20 +6081,20 @@ struct Closure {
 int Closure::MagicTarget_lambda_871b7014_operator_call(Item** arspActiveEffect)
 {
     Item* peffect = *arspActiveEffect;
-    if (peffect && !peffect->IsFlagged() && peffect->owner == *owner) {
-        Ref* a = *first;
+    if (peffect && !peffect->IsFlagged() && peffect->pSpell == *apSpell) {
+        Ref* a = *apCaster;
         if (!a || ActiveEffect_IsCaster(peffect, a)) {
-            Ref* b = *second;
+            Ref* b = *apActiveEffect;
             int differs = 1;
             if (b)
-                differs = EffectItem_Compare(peffect->key, b->key) == 0;
+                differs = EffectItem_Compare(peffect->pEffect, b->key) == 0;
             if (differs) {
-                peffect->state = 0;
-                *found = true;
+                peffect->fElapsedSeconds = 0;
+                *bresult = true;
             }
         }
     }
-    return !*found;
+    return !*bresult;
 }
 }   // namespace ns_MagicTarget_lambda_871b7014_operator_call
 
@@ -6122,16 +6122,16 @@ struct Visitor
 {
     int MagicTarget_lambda_d76a7a8e_operator_call(ActiveEffect** target);
 
-    void** owner; // 0x00
-    void** value; // 0x08
+    void** apDisplacedSpell; // 0x00
+    void** apDisplacementSpell; // 0x08
 };
 
 int Visitor::MagicTarget_lambda_d76a7a8e_operator_call(ActiveEffect** arspActiveEffect)
 {
     ActiveEffect* peffect = *arspActiveEffect;
-    if (peffect && peffect->pSpell == *owner)
+    if (peffect && peffect->pSpell == *apDisplacedSpell)
     {
-        peffect->pDisplacementSpell = *value;
+        peffect->pDisplacementSpell = *apDisplacementSpell;
         peffect->EvaluateActiveStatus(0.0f, true);
     }
     return BSContainer::Continue;
@@ -6148,20 +6148,20 @@ public:
     virtual void EvaluateActiveStatus(float value, bool flag);
 };
 
-struct Handle
+struct BSTSmartPointer_ActiveEffect
 {
-    ActiveEffect* target;
+    ActiveEffect* pPtr;
 };
 
 class Owner
 {
 public:
-    int MagicTarget_lambda_7d23c849_operator_call(Handle* handle);
+    int MagicTarget_lambda_7d23c849_operator_call(BSTSmartPointer_ActiveEffect* handle);
 };
 
-int Owner::MagicTarget_lambda_7d23c849_operator_call(Handle* arspActiveEffect)
+int Owner::MagicTarget_lambda_7d23c849_operator_call(BSTSmartPointer_ActiveEffect* arspActiveEffect)
 {
-    ActiveEffect* target = arspActiveEffect->target;
+    ActiveEffect* target = arspActiveEffect->pPtr;
     if (target)
         target->EvaluateActiveStatus(0.0f, true);
     return BSContainer::Continue;
@@ -6170,17 +6170,17 @@ int Owner::MagicTarget_lambda_7d23c849_operator_call(Handle* arspActiveEffect)
 
 // @f4 0x140c6ef30  game/magic/MagicTarget.cpp:1594
 namespace ns_MagicTarget_lambda_7d23c849_helper_func_cdecl {
-struct Object;
+struct BSTSmartPointer_ActiveEffect;
 
-struct Object
+struct BSTSmartPointer_ActiveEffect
 {
-	ActiveEffect* p0;
+	ActiveEffect* pPtr;
 };
 
 
-unsigned int MagicTarget_lambda_7d23c849_helper_func_cdecl(Object* arspActiveEffect)
+unsigned int MagicTarget_lambda_7d23c849_helper_func_cdecl(BSTSmartPointer_ActiveEffect* arspActiveEffect)
 {
-	ActiveEffect* v0 = arspActiveEffect->p0;
+	ActiveEffect* v0 = arspActiveEffect->pPtr;
 	if (v0)
 	{
 	v0->EvaluateActiveStatus(0.0f, 1);
@@ -6244,7 +6244,7 @@ struct Result
 
 struct Collector
 {
-    Result* result;
+    Result* takingDamage;
 
     int MagicTarget_lambda_b810f9f5_operator_call(ActiveEffect** pobj);
 };
@@ -6253,8 +6253,8 @@ int Collector::MagicTarget_lambda_b810f9f5_operator_call(ActiveEffect** arspEffe
 {
     ActiveEffect* obj = *arspEffect;
     int found = (obj && obj->IsActive() && obj->IsCausingHealthDamage()) ? 1 : 0;
-    result->value = (uint8_t)found;
-    return result->value == 0;
+    takingDamage->value = (uint8_t)found;
+    return takingDamage->value == 0;
 }
 }   // namespace ns_MagicTarget_lambda_b810f9f5_operator_call
 
@@ -6268,19 +6268,19 @@ struct TargetObject
     virtual bool IsCausingRadDamage();
 
     uint8_t pad08[0x7C];
-    uint32_t flags;
+    uint32_t uiFlags;
 };
 
 struct ResultHolder
 {
-    bool* found;
+    bool* takingDamage;
 };
 
 uint32_t MagicTarget_lambda_f674adc1_operator_call(ResultHolder* holder, TargetObject** arspEffect)
 {
     TargetObject* obj = *arspEffect;
-    *holder->found = (obj && (static_cast<uint8_t>(~static_cast<uint8_t>(obj->flags >> 15)) & 1) != 0 && obj->IsCausingRadDamage());
-    return *holder->found ? 0 : 1;
+    *holder->takingDamage = (obj && (static_cast<uint8_t>(~static_cast<uint8_t>(obj->uiFlags >> 15)) & 1) != 0 && obj->IsCausingRadDamage());
+    return *holder->takingDamage ? 0 : 1;
 }
 
 // @f4 0x140c6f100  game/magic/MagicTarget.cpp:1760
@@ -6317,10 +6317,10 @@ class EffectItem;
 class TESBoundObject;
 struct ActiveEffect {
     uint8_t unk00[0x48];
-    MagicItem* a;
-    EffectItem* b;
-    MagicTarget* source;
-    TESBoundObject* c;
+    MagicItem* pSpell;
+    EffectItem* pEffect;
+    MagicTarget* pTarget;
+    TESBoundObject* pSource;
 };
 
 struct EffectOwner;
@@ -6331,16 +6331,16 @@ void ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModification(ActiveEff
 struct EffectRefresher {
     uint32_t MagicTarget_lambda_4204faf8_operator_call(ActiveEffect** effect);
 
-    void* target;
+    void* arAffectedAV;
 };
 
 // Re-evaluates the effect when it belongs to the target; always continues.
 uint32_t EffectRefresher::MagicTarget_lambda_4204faf8_operator_call(ActiveEffect** arspEffect) {
-    if (*arspEffect && ActiveEffect_QEffectSetting(*arspEffect) && EffectSetting_GetResistanceVariable(ActiveEffect_QEffectSetting(*arspEffect)) == target) {
+    if (*arspEffect && ActiveEffect_QEffectSetting(*arspEffect) && EffectSetting_GetResistanceVariable(ActiveEffect_QEffectSetting(*arspEffect)) == arAffectedAV) {
         ActiveEffect* active = *arspEffect;
-        MagicTarget* source = active->source;
+        MagicTarget* source = active->pTarget;
         if (source) {
-            ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModification(active, source->CheckResistance(active->a, active->b, active->c), 0, 0);
+            ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModification(active, source->CheckResistance(active->pSpell, active->pEffect, active->pSource), 0, 0);
         }
     }
     return BSContainer::Continue;
@@ -6490,7 +6490,7 @@ namespace ns_MagicTarget_lambda_6fa0dd5e_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -6502,11 +6502,11 @@ bool MagicTarget_lambda_6fa0dd5e_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -6716,17 +6716,17 @@ int32_t Find_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_Array
 
 // @f4 0x140c6f860  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_BSTArray {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_BSTArray(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_BSTArray(BSTArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -7306,17 +7306,17 @@ void TESObjectREFR::ActiveEffectList_ForEach_lambda_05ee6a9e()
 
 // @f4 0x140c6fe10  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_1b8a4bc1 {
-struct Object;
+struct BSTArray;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
+struct BSTArray
 {
-    void* m0;
+    void* pBuffer;
     uint8_t pad8[0x8];
-    int m10;
+    int iSize;
 };
 
 struct Object2
@@ -7326,8 +7326,8 @@ struct Object2
 
 struct Object3
 {
-    Object5* m0;
-    Object4* m8;
+    Object5* bfound;
+    Object4* apSetting;
 };
 
 struct Object4
@@ -7342,25 +7342,25 @@ struct Object5
 
 extern "C" void* ActiveEffect_QEffectSetting(void* obj);
 
-int BSTArray_ForEach_lambda_1b8a4bc1(Object* apArg1, Object3* functor)
+int BSTArray_ForEach_lambda_1b8a4bc1(BSTArray* apArg1, Object3* functor)
 {
     void* value;
-    if (apArg1->m10 == 0)
+    if (apArg1->iSize == 0)
     {
         value = 0;
     }
     else
     {
-        value = apArg1->m0;
+        value = apArg1->pBuffer;
     }
     void* value2;
-    if (apArg1->m10 == 0)
+    if (apArg1->iSize == 0)
     {
         value2 = 0;
     }
     else
     {
-        value2 = (uint8_t*)apArg1->m0 + ((unsigned __int64)(unsigned int)apArg1->m10) * 8;
+        value2 = (uint8_t*)apArg1->pBuffer + ((unsigned __int64)(unsigned int)apArg1->iSize) * 8;
     }
     int result = 1;
     if (value != value2)
@@ -7369,7 +7369,7 @@ int BSTArray_ForEach_lambda_1b8a4bc1(Object* apArg1, Object3* functor)
         do
         {
             int value5;
-            if (cur->m0 != 0 && ActiveEffect_QEffectSetting(cur->m0) == functor->m8->m0)
+            if (cur->m0 != 0 && ActiveEffect_QEffectSetting(cur->m0) == functor->apSetting->m0)
             {
                 value5 = 1;
             }
@@ -7377,8 +7377,8 @@ int BSTArray_ForEach_lambda_1b8a4bc1(Object* apArg1, Object3* functor)
             {
                 value5 = 0;
             }
-            functor->m0->m0 = (unsigned char)value5;
-            result = (functor->m0->m0 == 0);
+            functor->bfound->m0 = (unsigned char)value5;
+            result = (functor->bfound->m0 == 0);
             if (result != 1)
             {
                 break;
@@ -7422,8 +7422,8 @@ class ActiveEffect
 public:
     virtual ~ActiveEffect();
 
-    uint64_t unknown08, unknown10, unknown18, unknown20, unknown28;
-    uint64_t unknown30, unknown38, unknown40;
+    uint64_t unknown08, unknown10, HitEffectController_pEffect, unknown20, unknown28;
+    uint64_t PersistentSound, unknown38, spSourceNode;
     MagicItem* pSpell;
     EffectItem* pEffect;
 };
@@ -7523,13 +7523,13 @@ struct ActiveEffect
 
 struct DispelVisitor
 {
-    const EffectSetting* const* setting;
-    const bool* force;
+    const EffectSetting* const* apEnchantmentSource;
+    const bool* abNow;
 
     void Visit(ActiveEffect* effect) const
     {
-        if (effect && !effect->IsDispelled() && effect->setting == *setting)
-            effect->Dispel(*force);
+        if (effect && !effect->IsDispelled() && effect->setting == *apEnchantmentSource)
+            effect->Dispel(*abNow);
     }
 };
 
@@ -7708,8 +7708,8 @@ struct ItemList
 
 struct Query
 {
-    const uint64_t* key;        // 0x00
-    float* out;                 // 0x08
+    const uint64_t* apSetting;        // 0x00
+    float* fmag;                 // 0x08
 };
 
 // Finds the first object whose key matches and writes its value out; returns false when found.
@@ -7723,9 +7723,9 @@ int ItemList::BSTArray_ForEach_lambda_46f3ff28(Query* functor)
         if (*it)
         {
             uint64_t k = ActiveEffect_QEffectSetting(*it);
-            if (k == *functor->key)
+            if (k == *functor->apSetting)
             {
-                *functor->out = ActiveEffect_GetMagnitude(*it);
+                *functor->fmag = ActiveEffect_GetMagnitude(*it);
                 result = 0;
                 break;
             }
@@ -8243,8 +8243,8 @@ class ActiveEffect
 public:
     virtual ~ActiveEffect();
 
-    uint64_t unknown08, unknown10, unknown18, unknown20, unknown28;
-    uint64_t unknown30, unknown38, unknown40;
+    uint64_t unknown08, unknown10, HitEffectController_pEffect, unknown20, unknown28;
+    uint64_t PersistentSound, unknown38, spSourceNode;
     MagicItem* pSpell;
     EffectItem* pEffect;
     MagicTarget* pTarget;
@@ -8349,25 +8349,25 @@ struct ActiveEffect {
 };
 
 struct Lambda {
-    bool* pResult;
+    bool* takingDamage;
 };
 
-struct Array {
-    ActiveEffect** data;
-    uint32_t cap;
+struct BSTArray {
+    ActiveEffect** pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad;
-    uint32_t size;
+    uint32_t iSize;
 };
 
-int BSTArray_ForEach_lambda_b810f9f5(Array* arr, const Lambda* functor)
+int BSTArray_ForEach_lambda_b810f9f5(BSTArray* arr, const Lambda* functor)
 {
-    ActiveEffect** it = arr->size == 0 ? 0 : arr->data;
-    ActiveEffect** e = arr->size == 0 ? 0 : arr->data + arr->size;
+    ActiveEffect** it = arr->iSize == 0 ? 0 : arr->pBuffer;
+    ActiveEffect** e = arr->iSize == 0 ? 0 : arr->pBuffer + arr->iSize;
     int r = 1;
     for (; it != e; ++it) {
         ActiveEffect* fx = *it;
-        *functor->pResult = fx && ((uint8_t)~(uint8_t)(fx->flags >> 15) & 1 ? fx->IsCausingHealthDamage() : false);
-        r = *functor->pResult == false;
+        *functor->takingDamage = fx && ((uint8_t)~(uint8_t)(fx->flags >> 15) & 1 ? fx->IsCausingHealthDamage() : false);
+        r = *functor->takingDamage == false;
         if (r != 1) break;
     }
     return r;
@@ -8593,36 +8593,36 @@ void TESObjectREFR::ActiveEffectList_ForEach_lambda_d76a7a8e()
 namespace ns_BSTArray_ForEach_lambda_eaaee81e {
 struct lambda_eaaee81e { bool* abDeleting; };   // the members used here
 
-struct Node
+struct ActiveEffect
 {
     char pad00[0x84];
-    uint32_t flags;             // 0x84
+    uint32_t uiFlags;             // 0x84
 };
 
-void ActiveEffect_Dispel(Node* node, uint8_t flag);
+void ActiveEffect_Dispel(ActiveEffect* node, uint8_t flag);
 
-struct NodeList
+struct BSTArray
 {
-    Node** data;      // 0x00
-    uint32_t capacity;          // 0x08
+    ActiveEffect** pBuffer;      // 0x00
+    uint32_t iAllocSize;          // 0x08
     uint32_t pad0c;
-    uint32_t size;              // 0x10
+    uint32_t iSize;              // 0x10
 
-    Node** begin() { return size == 0 ? 0 : data; }
-    Node** end() { return size == 0 ? 0 : data + size; }
+    ActiveEffect** begin() { return iSize == 0 ? 0 : pBuffer; }
+    ActiveEffect** end() { return iSize == 0 ? 0 : pBuffer + iSize; }
 };
 
-int BSTArray_ForEach_lambda_eaaee81e(NodeList* list, const lambda_eaaee81e* functor)
+int BSTArray_ForEach_lambda_eaaee81e(BSTArray* list, const lambda_eaaee81e* functor)
 {
-    Node** it = list->begin();
-    Node** last = list->end();
+    ActiveEffect** it = list->begin();
+    ActiveEffect** last = list->end();
     for (; it != last; ++it)
     {
-        Node* node = *it;
+        ActiveEffect* node = *it;
         if (node)
         {
             if (*reinterpret_cast<char*>(functor->abDeleting))
-                node->flags |= 0x80000000;
+                node->uiFlags |= 0x80000000;
             ActiveEffect_Dispel(node, 1);
         }
     }
@@ -8748,29 +8748,29 @@ struct ActiveEffect {
     unsigned int uiFlags;
 };
 
-struct EffectPtr {
-    ActiveEffect* pEffect;
+struct BSTSmartPointer_ActiveEffect {
+    ActiveEffect* pPtr;
 };
 
 struct EffectFunctor {
-    bool* pbResult;
+    bool* takingDamage;
 };
 
 struct EffectArray {
-    EffectPtr* pData;
+    BSTSmartPointer_ActiveEffect* pData;
     unsigned int uiCapacity;
     unsigned int uiPad;
     unsigned int uiSize;
 };
 
 int BSTArray_ForEach_lambda_f674adc1(EffectArray* self, const EffectFunctor& functor) {
-    EffectPtr* pIter = self->uiSize == 0 ? 0 : self->pData;
-    EffectPtr* pEnd = self->uiSize == 0 ? 0 : self->pData + self->uiSize;
+    BSTSmartPointer_ActiveEffect* pIter = self->uiSize == 0 ? 0 : self->pData;
+    BSTSmartPointer_ActiveEffect* pEnd = self->uiSize == 0 ? 0 : self->pData + self->uiSize;
     int iResult = 1;
     for (; pIter != pEnd; ++pIter) {
-        ActiveEffect* pEffect = pIter->pEffect;
-        *functor.pbResult = pEffect && ((unsigned char)~(pEffect->uiFlags >> 15) & 1) && pEffect->IsCausingRadDamage();
-        iResult = *functor.pbResult ? 0 : 1;
+        ActiveEffect* pEffect = pIter->pPtr;
+        *functor.takingDamage = pEffect && ((unsigned char)~(pEffect->uiFlags >> 15) & 1) && pEffect->IsCausingRadDamage();
+        iResult = *functor.takingDamage ? 0 : 1;
         if (iResult != 1)
             break;
     }
@@ -8802,7 +8802,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_lambda_f674adc1()
 
 // @f4 0x140c70d30  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_fcde67ea {
-struct Object;
+struct BSTArray;
 struct Object2;
 struct Object3;
 struct Object4;
@@ -8810,11 +8810,11 @@ struct Object5;
 struct Object6;
 struct Object7;
 
-struct Object
+struct BSTArray
 {
-    void* data;
+    void* pBuffer;
     uint8_t pad8[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 struct Object2
@@ -8824,9 +8824,9 @@ struct Object2
 
 struct Object3
 {
-    Object6* m0;
-    Object4* m8;
-    Object5* m10;
+    Object6* apSpell;
+    Object4* apLastEffect;
+    Object5* bislast;
 };
 
 struct Object4
@@ -8855,23 +8855,23 @@ struct Object7
 
 extern "C" bool EffectItem_IsUsageMonitorEffect(void* obj);
 
-int BSTArray_ForEach_lambda_fcde67ea(Object* arr, Object3* functor)
+int BSTArray_ForEach_lambda_fcde67ea(BSTArray* arr, Object3* functor)
 {
 
     Object2* it;
     Object2* end;
-    Object* array = arr;
-    if (!(((uint32_t)(arr->count)) != 0)) {
+    BSTArray* array = arr;
+    if (!(((uint32_t)(arr->iSize)) != 0)) {
         it = nullptr;
     } else {
-        it = (Object2*)array->data;
+        it = (Object2*)array->pBuffer;
     }
-    if (!(((uint32_t)(arr->count)) != 0)) {
+    if (!(((uint32_t)(arr->iSize)) != 0)) {
         end = nullptr;
     }
     else
     {
-        end = (Object2*)((uint8_t*)array->data + (uint64_t)((uint32_t)(arr->count)) * 8);
+        end = (Object2*)((uint8_t*)array->pBuffer + (uint64_t)((uint32_t)(arr->iSize)) * 8);
     }
     int result = 1;
     if (it != end)
@@ -8881,7 +8881,7 @@ int BSTArray_ForEach_lambda_fcde67ea(Object* arr, Object3* functor)
             Object7* effect = (Object7*)it->ptr;
             if (effect != nullptr)
             {
-                if (effect->m48 == functor->m0->m0)
+                if (effect->m48 == functor->apSpell->m0)
                 {
                     uint8_t bit = (uint8_t)(effect->m84 >> 15);
                     bit = ~bit;
@@ -8890,15 +8890,15 @@ int BSTArray_ForEach_lambda_fcde67ea(Object* arr, Object3* functor)
                         void* hoist0 = effect->m50;
                         if (!EffectItem_IsUsageMonitorEffect(hoist0))
                         {
-                            if (it->ptr != functor->m8->m0)
+                            if (it->ptr != functor->apLastEffect->m0)
                             {
-                                functor->m10->flag = 0;
+                                functor->bislast->flag = 0;
                             }
                         }
                     }
                 }
             }
-            result = functor->m10->flag != 0;
+            result = functor->bislast->flag != 0;
             if (result != 1)
                 break;
             it = (Object2*)((uint8_t*)it + 8);
@@ -8945,7 +8945,7 @@ struct ActiveEffect {
 
 // src: PDB 1.10.155
 struct DispelEffectFunctor {
-    bool remove;
+    bool bDispelImmediately;
 };
 
 // src: BSTArray.h (shared allocator and count types)
@@ -8969,7 +8969,7 @@ int BSTArray_ForEach_DispelEffectFunctor(EffectArray* array, DispelEffectFunctor
         ActiveEffect* effect = *it;
         MagicItem* spell = effect ? effect->GetSpell() : 0;
         if (spell && GetEffectsDispel(spell))
-            ActiveEffect_Dispel(*it, functor.remove);
+            ActiveEffect_Dispel(*it, functor.bDispelImmediately);
     }
     return BSContainer::Continue;
 }
@@ -9206,22 +9206,22 @@ class BSTSmartPointer
 public:
     BSTSmartPointer& operator=(const BSTSmartPointer& arOther)
     {
-        T* pNew = arOther.pObject;
-        T* pOld = pObject;
+        T* pNew = arOther.pPtr;
+        T* pOld = pPtr;
         if (pNew != pOld) {
             if (pNew)
                 RefCountPolicy::Acquire(pNew);
-            pObject = pNew;
+            pPtr = pNew;
             if (pOld)
                 RefCountPolicy::Release(pOld);
         }
         return *this;
     }
-    T* get() const { return pObject; }
-    T* operator->() const { return pObject; }
-    operator bool() const { return pObject != 0; }
+    T* get() const { return pPtr; }
+    T* operator->() const { return pPtr; }
+    operator bool() const { return pPtr != 0; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 class FindActiveEffectByIDFunctor
@@ -9883,7 +9883,7 @@ struct ScanEntry
 struct SpellEffectGatherFunctor
 {
     uint8_t unk00[0x18];
-    void* owner;  // 18
+    void* pSpell;  // 18
 
     void BSTArray_Add_ActiveEffect(ScanEntry** entry);
 };
@@ -9911,7 +9911,7 @@ int BSTArray_ForEach_SpellEffectGatherFunctor(ScanEntryArray* entries, SpellEffe
 {
     for (ScanEntry*& entry : *entries)
     {
-        if (entry && entry->owner == functor->owner && !(entry->flags & 1))
+        if (entry && entry->owner == functor->pSpell && !(entry->flags & 1))
             functor->BSTArray_Add_ActiveEffect(&entry);
     }
     return BSContainer::Continue;
@@ -9943,9 +9943,9 @@ void TESObjectREFR::ActiveEffectList_ForEach_StartSpellHelpers_SpellEffectGather
 // @f4 0x140c71460  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_MagicTarget_DispelFromBoundObject {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -9958,19 +9958,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_MagicTarget(Node* node, Arg* arg);
+void BSTArray_ForEach_MagicTarget(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_MagicTarget(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_MagicTarget_DispelFromBoundObject
@@ -9978,9 +9978,9 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 // @f4 0x140c714a0  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_HasSameUsageEffect {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -9993,19 +9993,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_HasSameUsageEffect(Node* node, Arg* arg);
+void BSTArray_ForEach_HasSameUsageEffect(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_HasSameUsageEffect(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_HasSameUsageEffect
@@ -10013,9 +10013,9 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 // @f4 0x140c714e0  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_ResetElapsedTimeMatchingEffects {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -10028,19 +10028,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_ResetElapsedTimeMatchingEffects(Node* node, Arg* arg);
+void BSTArray_ForEach_ResetElapsedTimeMatchingEffects(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_ResetElapsedTimeMatchingEffects(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_ResetElapsedTimeMatchingEffects
@@ -10048,9 +10048,9 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 // @f4 0x140c71520  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_0269be6f {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -10063,19 +10063,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_lambda_0269be6f(Node* node, Arg* arg);
+void BSTArray_ForEach_lambda_0269be6f(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_0269be6f(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_0269be6f
@@ -10083,9 +10083,9 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 // @f4 0x140c71560  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_02bc31ec {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -10098,19 +10098,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_lambda_02bc31ec(Node* node, Arg* arg);
+void BSTArray_ForEach_lambda_02bc31ec(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_02bc31ec(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_02bc31ec
@@ -10118,9 +10118,9 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 // @f4 0x140c715a0  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_05ee6a9e {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -10133,19 +10133,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_lambda_05ee6a9e(Node* node, Arg* arg);
+void BSTArray_ForEach_lambda_05ee6a9e(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_05ee6a9e(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_05ee6a9e
@@ -10153,9 +10153,9 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 // @f4 0x140c715e0  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_1b8a4bc1 {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -10168,19 +10168,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_lambda_1b8a4bc1(Node* node, Arg* arg);
+void BSTArray_ForEach_lambda_1b8a4bc1(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_1b8a4bc1(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_1b8a4bc1
@@ -10188,9 +10188,9 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 // @f4 0x140c71620  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_31314e80 {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -10203,19 +10203,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_lambda_31314e80(Node* node, Arg* arg);
+void BSTArray_ForEach_lambda_31314e80(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_31314e80(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_31314e80
@@ -10223,9 +10223,9 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 // @f4 0x140c71660  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_3cfa351a {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -10238,19 +10238,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_lambda_3cfa351a(Node* node, Arg* arg);
+void BSTArray_ForEach_lambda_3cfa351a(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_3cfa351a(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_3cfa351a
@@ -10258,9 +10258,9 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 // @f4 0x140c716a0  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_4204faf8 {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -10273,29 +10273,29 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_lambda_4204faf8(Node* node, Arg* arg);
+void BSTArray_ForEach_lambda_4204faf8(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_4204faf8(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_4204faf8
 
 // @f4 0x140c716e0  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_46f3ff28 {
-struct Target
+struct ActiveEffectList
 {
     char pad00[0x18];
-    uint8_t depth;              // 0x18
+    uint8_t ucIterating;              // 0x18
 };
 
 class MagicTarget
@@ -10308,22 +10308,22 @@ public:
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Target* GetTarget();   // 0x38
+    virtual ActiveEffectList* GetTarget();   // 0x38
 public:
     void ForEachActiveEffect(void* argument);
 };
 
-void BSTArray_ForEach_lambda_46f3ff28(Target* target, void* argument);
+void BSTArray_ForEach_lambda_46f3ff28(ActiveEffectList* target, void* argument);
 
 // Runs BSTArray_ForEach_lambda_46f3ff28 on the source's target with its nesting depth raised for the duration of the call.
 void MagicTarget::ForEachActiveEffect(void* arFunc)
 {
-    Target* plist = GetTarget();
+    ActiveEffectList* plist = GetTarget();
     if (plist)
     {
-        ++plist->depth;
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_46f3ff28(plist, arFunc);
-        --plist->depth;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_46f3ff28
@@ -10332,14 +10332,14 @@ void MagicTarget::ForEachActiveEffect(void* arFunc)
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_52cab948 {
 // The object returned by the virtual lookup: a pointer-bearing record with a
 // one-byte use count at offset 0x18.  src: disassembly / vtable layout
-struct GuardRecord {
-    void* entries;
+struct ActiveEffectList {
+    void* DataA_pBuffer;
     void* end;
     void* storage;
-    uint8_t useCount;   // +0x18
+    uint8_t ucIterating;   // +0x18
 };
 
-void BSTArray_ForEach_lambda_52cab948(GuardRecord* record, void* arg);
+void BSTArray_ForEach_lambda_52cab948(ActiveEffectList* record, void* arg);
 
 // An interface whose 8th virtual method (slot at vtable +0x38) performs the
 // lookup.  src: vtable slot from the indirect call
@@ -10351,17 +10351,17 @@ struct MagicTarget {
     virtual void* IsInvulnerable() = 0;
     virtual void* InvalidateCommandedActorEffect() = 0;
     virtual void* CanAddActiveEffect() = 0;
-    virtual GuardRecord* findRecord(void* arg) = 0;  // +0x38
+    virtual ActiveEffectList* findRecord(void* arg) = 0;  // +0x38
     void ForEachActiveEffect(void* arg);
 };
 
 void MagicTarget::ForEachActiveEffect(void* arFunc)
 {
-    GuardRecord* plist = findRecord(arFunc);
+    ActiveEffectList* plist = findRecord(arFunc);
     if (plist) {
-        ++plist->useCount;
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_52cab948(plist, arFunc);
-        --plist->useCount;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_52cab948
@@ -10369,9 +10369,9 @@ void MagicTarget::ForEachActiveEffect(void* arFunc)
 // @f4 0x140c71760  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_592734d0 {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -10384,19 +10384,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_lambda_592734d0(Node* node, Arg* arg);
+void BSTArray_ForEach_lambda_592734d0(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_592734d0(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_592734d0
@@ -10405,34 +10405,34 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_603a3462 {
 // The object a query returns: a byte-nesting counter at +0x18.
 // src: reasoned name (call site; byte at +0x18)
-struct ScriptTarget {
+struct ActiveEffectList {
     uint8_t pad00[0x18];  // 0x00
-    uint8_t nesting;      // 0x18
+    uint8_t ucIterating;      // 0x18
 };
 
 // The querying object's vtable; the query entry is at +0x38.
 // src: reasoned name (call site)
 struct ScriptQueryVtbl {
     uint8_t pad00[0x38];                                              // 0x00
-    ScriptTarget* (__fastcall* query)(void* self, void* argument);     // 0x38
+    ActiveEffectList* (__fastcall* query)(void* self, void* argument);     // 0x38
 };
 
 struct ScriptQuery {
     ScriptQueryVtbl* vtbl;  // 0x00
 };
 
-extern "C" void BSTArray_ForEach_lambda_603a3462(ScriptTarget* target, void* argument);
+extern "C" void BSTArray_ForEach_lambda_603a3462(ActiveEffectList* target, void* argument);
 
 // Runs the query and, when it returns a target, brackets the follow-up call
 // with the target's nesting counter.  src: reasoned name (call site; see
 // BSTArray_ForEach_lambda_603a3462)
 void ScriptQuery_Invoke(ScriptQuery* self, void* arFunc)
 {
-    ScriptTarget* plist = self->vtbl->query(self, arFunc);
+    ActiveEffectList* plist = self->vtbl->query(self, arFunc);
     if (plist) {
-        ++plist->nesting;
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_603a3462(plist, arFunc);
-        --plist->nesting;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_603a3462
@@ -10440,9 +10440,9 @@ void ScriptQuery_Invoke(ScriptQuery* self, void* arFunc)
 // @f4 0x140c717e0  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_777eb10d {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -10455,19 +10455,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_lambda_777eb10d(Node* node, Arg* arg);
+void BSTArray_ForEach_lambda_777eb10d(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_777eb10d(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_777eb10d
@@ -10541,9 +10541,9 @@ void MagicTarget::ForEachActiveEffect()
 // @f4 0x140c71890  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_871b7014 {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -10556,19 +10556,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_lambda_871b7014(Node* node, Arg* arg);
+void BSTArray_ForEach_lambda_871b7014(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_871b7014(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_871b7014
@@ -10604,9 +10604,9 @@ void MagicTarget::ForEachActiveEffect(void* arFunc)
 // @f4 0x140c71900  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_aeb720c5 {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -10619,19 +10619,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_lambda_aeb720c5(Node* node, Arg* arg);
+void BSTArray_ForEach_lambda_aeb720c5(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_aeb720c5(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_aeb720c5
@@ -10639,9 +10639,9 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 // @f4 0x140c71940  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_b6c43b3c {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -10654,19 +10654,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_lambda_b6c43b3c(Node* node, Arg* arg);
+void BSTArray_ForEach_lambda_b6c43b3c(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_b6c43b3c(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_b6c43b3c
@@ -10674,9 +10674,9 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 // @f4 0x140c71980  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_b810f9f5 {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -10689,19 +10689,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_lambda_b810f9f5(Node* node, Arg* arg);
+void BSTArray_ForEach_lambda_b810f9f5(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_b810f9f5(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_b810f9f5
@@ -10709,9 +10709,9 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 // @f4 0x140c719c0  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_cadb6cdd {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -10724,19 +10724,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_lambda_cadb6cdd(Node* node, Arg* arg);
+void BSTArray_ForEach_lambda_cadb6cdd(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_cadb6cdd(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_cadb6cdd
@@ -10744,9 +10744,9 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 // @f4 0x140c71a00  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_d76a7a8e {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -10759,19 +10759,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_lambda_d76a7a8e(Node* node, Arg* arg);
+void BSTArray_ForEach_lambda_d76a7a8e(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_d76a7a8e(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_d76a7a8e
@@ -10779,9 +10779,9 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 // @f4 0x140c71a40  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_eaaee81e {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -10794,19 +10794,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_lambda_eaaee81e(Node* node, Arg* arg);
+void BSTArray_ForEach_lambda_eaaee81e(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_eaaee81e(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_eaaee81e
@@ -10814,9 +10814,9 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 // @f4 0x140c71a80  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_f184e560 {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -10829,19 +10829,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_lambda_f184e560(Node* node, Arg* arg);
+void BSTArray_ForEach_lambda_f184e560(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_f184e560(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_f184e560
@@ -10849,9 +10849,9 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 // @f4 0x140c71ac0  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_f674adc1 {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -10864,19 +10864,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_lambda_f674adc1(Node* node, Arg* arg);
+void BSTArray_ForEach_lambda_f674adc1(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_f674adc1(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_f674adc1
@@ -10884,9 +10884,9 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 // @f4 0x140c71b00  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_fcde67ea {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -10899,19 +10899,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_lambda_fcde67ea(Node* node, Arg* arg);
+void BSTArray_ForEach_lambda_fcde67ea(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_fcde67ea(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_fcde67ea
@@ -10919,9 +10919,9 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 // @f4 0x140c71b40  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_DispelEffectFunctor {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -10934,19 +10934,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_DispelEffectFunctor(Node* node, Arg* arg);
+void BSTArray_ForEach_DispelEffectFunctor(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_DispelEffectFunctor(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_DispelEffectFunctor
@@ -10954,9 +10954,9 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 // @f4 0x140c71b80  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_DoneEffectGatherFunctor {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -10969,19 +10969,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_DoneEffectGatherFunctor(Node* node, Arg* arg);
+void BSTArray_ForEach_DoneEffectGatherFunctor(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_DoneEffectGatherFunctor(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_DoneEffectGatherFunctor
@@ -10989,9 +10989,9 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 // @f4 0x140c71bc0  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_FindActiveEffectByIDFunctor {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -11004,19 +11004,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_FindActiveEffectByIDFunctor(Node* node, Arg* arg);
+void BSTArray_ForEach_FindActiveEffectByIDFunctor(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_FindActiveEffectByIDFunctor(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_FindActiveEffectByIDFunctor
@@ -11024,9 +11024,9 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 // @f4 0x140c71c00  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_FindEffectKeywordOnTargetFunctor {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -11039,19 +11039,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_FindEffectKeywordOnTargetFunctor(Node* node, Arg* arg);
+void BSTArray_ForEach_FindEffectKeywordOnTargetFunctor(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_FindEffectKeywordOnTargetFunctor(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_FindEffectKeywordOnTargetFunctor
@@ -11107,9 +11107,9 @@ void MagicTarget::ForEachActiveEffect(IsSpellTargetFunctor& arFunc)
 // @f4 0x140c71c80  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_IsSpellTypeTargetFunctor {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -11122,19 +11122,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_IsSpellTypeTargetFunctor(Node* node, Arg* arg);
+void BSTArray_ForEach_IsSpellTypeTargetFunctor(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_IsSpellTypeTargetFunctor(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_IsSpellTypeTargetFunctor
@@ -11142,9 +11142,9 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 // @f4 0x140c71cc0  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_KeywordDispelFunctor {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -11157,19 +11157,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_KeywordDispelFunctor(Node* node, Arg* arg);
+void BSTArray_ForEach_KeywordDispelFunctor(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_KeywordDispelFunctor(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_KeywordDispelFunctor
@@ -11177,9 +11177,9 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 // @f4 0x140c71d00  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_SpellEffectGatherFunctor {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -11192,19 +11192,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_SpellEffectGatherFunctor(Node* node, Arg* arg);
+void BSTArray_ForEach_SpellEffectGatherFunctor(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_SpellEffectGatherFunctor(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_SpellEffectGatherFunctor
@@ -11503,23 +11503,23 @@ SpellEffectGatherFunctor* StartSpellHelpers_SpellEffectGatherFunctor_ctor(SpellE
 
 // @f4 0x140c722c0
 namespace ns_BSScrapArray_ActiveEffect_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSScrapArray_ActiveEffect_ptr {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSScrapArray_ActiveEffect_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSScrapArray_ActiveEffect_ptr* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSScrapArray_ActiveEffect_dtor()
+void BSScrapArray_ActiveEffect_ptr::BSScrapArray_ActiveEffect_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -11529,23 +11529,23 @@ void AllocatorArray::BSScrapArray_ActiveEffect_dtor()
 
 // @f4 0x140c722f0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_ActiveEffect_BSScrapArrayAllocator_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_ActiveEffect_ptr_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_ActiveEffect_BSScrapArrayAllocator_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_ActiveEffect_ptr_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_ActiveEffect_BSScrapArrayAllocator_dtor()
+void BSTArray_ActiveEffect_ptr_BSScrapArrayAllocator::BSTArray_ActiveEffect_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -11602,24 +11602,24 @@ struct ActiveEffect {
 };
 
 // NiPointer / BSTSmartPointer.
-struct SmartPointer {
-    ActiveEffect* object;
+struct BSTSmartPointer_ActiveEffect {
+    ActiveEffect* pPtr;
 
-    SmartPointer* BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget(const SmartPointer& other);
+    BSTSmartPointer_ActiveEffect* BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget(const BSTSmartPointer_ActiveEffect& other);
 };
 
 // operator=: take a reference to the other pointer's object and release the old one.
-SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget(const SmartPointer& aRhs)
+BSTSmartPointer_ActiveEffect* BSTSmartPointer_ActiveEffect::BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget(const BSTSmartPointer_ActiveEffect& aRhs)
 {
-    ActiveEffect* newObject = aRhs.object;
-    ActiveEffect* oldObject = object;
+    ActiveEffect* newObject = aRhs.pPtr;
+    ActiveEffect* oldObject = pPtr;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
         {
             _InterlockedIncrement(&newObject->uiRefCount);
         }
-        object = newObject;
+        pPtr = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
             delete oldObject;
@@ -11632,7 +11632,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_ActiveEffect_BSTSmar
 // @f4 0x140c724d0  bssystem/BSTSmartPointer.h:175
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
-    RefObject* object;
+    RefObject* pPtr;
 
     RefPtr* BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget_2(RefObject* other);
 };
@@ -11640,11 +11640,11 @@ struct RefPtr {
 // Takes a reference to the new object and releases the old one.
 RefPtr* RefPtr::BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget_2(RefObject* other)
 {
-    RefObject* old = object;
+    RefObject* old = pPtr;
     if (other != old) {
         if (other)
             _InterlockedIncrement(&other->refCount);
-        object = other;
+        pPtr = other;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             delete old;
     }
@@ -11653,21 +11653,21 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntr
 
 // @f4 0x140c72580  game/magic/MagicTarget.cpp:1359
 namespace ns_DispelEffectFunctor_operator_call {
-struct Object;
-struct Object2;
+struct BSTSmartPointer_ActiveEffect;
+struct ActiveEffect;
 struct DispelEffectFunctor;
 
-struct Object
+struct BSTSmartPointer_ActiveEffect
 {
-    Object2* m0; // +0x0
+    ActiveEffect* pPtr; // +0x0
 };
 
-struct Object2
+struct ActiveEffect
 {
     uint8_t pad0[0x48];
-    void* m48; // +0x48
+    void* pSpell; // +0x48
 
-    void* QEffectSetting() const { return m48; }
+    void* QEffectSetting() const { return pSpell; }
 };
 
 struct DispelEffectFunctor
@@ -11676,14 +11676,14 @@ struct DispelEffectFunctor
 };
 
 void ActiveEffect_Dispel(void*, int);
-unsigned char GetEffectsDispel(void*, Object*);
+unsigned char GetEffectsDispel(void*, BSTSmartPointer_ActiveEffect*);
 
-int DispelEffectFunctor_operator_call(DispelEffectFunctor* apThis, Object* arspEffect)
+int DispelEffectFunctor_operator_call(DispelEffectFunctor* apThis, BSTSmartPointer_ActiveEffect* arspEffect)
 {
-    void* pspell = arspEffect->m0 ? arspEffect->m0->QEffectSetting() : 0;
+    void* pspell = arspEffect->pPtr ? arspEffect->pPtr->QEffectSetting() : 0;
     if (pspell != 0 && (GetEffectsDispel(pspell, arspEffect)) != 0)
     {
-        ActiveEffect_Dispel(arspEffect->m0, apThis->bDispelImmediately);
+        ActiveEffect_Dispel(arspEffect->pPtr, apThis->bDispelImmediately);
     }
     return BSContainer::Continue;
 }
@@ -11722,8 +11722,8 @@ struct ActiveEffect {
     EffectSetting* effect;
 };
 
-struct ActiveEffectPtr {
-    ActiveEffect* ptr;
+struct BSTSmartPointer_ActiveEffect {
+    ActiveEffect* pPtr;
 };
 
 enum ForEachResult {
@@ -11755,18 +11755,18 @@ struct FindEffectFunctor {
     }
 };
 
-struct LocalFindEffectKeywordOnTargetFunctor : FindEffectFunctor {
+struct FindEffectKeywordOnTargetFunctor : FindEffectFunctor {
     MagicItem* pSpell;
-    ForEachResult FindEffectKeywordOnTargetFunctor_operator_call(ActiveEffectPtr& arspEffect);
+    ForEachResult FindEffectKeywordOnTargetFunctor_operator_call(BSTSmartPointer_ActiveEffect& arspEffect);
 };
 
-ForEachResult LocalFindEffectKeywordOnTargetFunctor::FindEffectKeywordOnTargetFunctor_operator_call(ActiveEffectPtr& arspEffect)
+ForEachResult FindEffectKeywordOnTargetFunctor::FindEffectKeywordOnTargetFunctor_operator_call(BSTSmartPointer_ActiveEffect& arspEffect)
 {
     ForEachResult result = kContinue;
-    if (arspEffect.ptr) {
-        result = Visit(arspEffect.ptr->effect);
+    if (arspEffect.pPtr) {
+        result = Visit(arspEffect.pPtr->effect);
         if (result == kStop) {
-            pSpell = arspEffect.ptr->spell;
+            pSpell = arspEffect.pPtr->spell;
         }
     }
     return result;
@@ -11826,10 +11826,10 @@ private:
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy> class BSTSmartPointer {
 public:
-    T* get() const { return pointer; }
+    T* get() const { return pPtr; }
 
 private:
-    T* pointer;
+    T* pPtr;
 };
 
 class IsSpellTargetFunctor {
@@ -11837,8 +11837,8 @@ public:
     BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& activeEffect);
 
 private:
-    const MagicItem* spell;
-    bool found;
+    const MagicItem* pCheckSpell;
+    bool bFound;
 };
 
 // src: PC_PDB_2019 0x140c726c0
@@ -11846,8 +11846,8 @@ BSContainer::ForEachResult IsSpellTargetFunctor::operator()(
     const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& arspEffect)
 {
     const ActiveEffect* effect = arspEffect.get();
-    found = effect && effect->GetMagicItem() == spell && !effect->GetEffect()->MatchesReferenceEffectSetting();
-    return found ? BSContainer::kStop : BSContainer::kContinue;
+    bFound = effect && effect->GetMagicItem() == pCheckSpell && !effect->GetEffect()->MatchesReferenceEffectSetting();
+    return bFound ? BSContainer::kStop : BSContainer::kContinue;
 }
 }   // namespace ns_IsSpellTargetFunctor_operator_call
 
@@ -12023,23 +12023,23 @@ namespace ns_KeywordDispelFunctor_operator_call_BSTSmartPointer {
 extern "C" void* ActiveEffect_QEffectSetting(void* self);
 extern "C" void ActiveEffect_Dispel(void* self, bool flag);
 
-struct Cls {
-    void* unk00;
-    void* unk08;
+struct KeywordDispelFunctor {
+    void* spThisEffect;
+    void* pCurrentKeyword;
 };
 
-extern "C" int KeywordDispelFunctor_operator_call_BSTSmartPointer(Cls* self, layout::BSTSmartPointer_ActiveEffect* arspActiveEffect)
+extern "C" int KeywordDispelFunctor_operator_call_BSTSmartPointer(KeywordDispelFunctor* self, layout::BSTSmartPointer_ActiveEffect* arspActiveEffect)
 {
     ActiveEffect* rcx = arspActiveEffect->pPtr;
     if (rcx != nullptr) {
-        void* rax = self->unk00;
+        void* rax = self->spThisEffect;
         void* r8 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x48);
         if (rcx->pSpell != r8) {
             void* rax2 = ActiveEffect_QEffectSetting(rcx);
             if (rax2 != nullptr) {
                 void* rcx2 = arspActiveEffect->pPtr;
                 void* rax3 = ActiveEffect_QEffectSetting(rcx2);
-                void* rdx = self->unk08;
+                void* rdx = self->pCurrentKeyword;
                 void* rax4 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax3) + 0x48);
                 bool al = reinterpret_cast<bool(*)(void*, void*, int)>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax4) + 8))(reinterpret_cast<uint8_t*>(rax3) + 0x48, rdx, 0);
                 if (al) {
@@ -12115,29 +12115,29 @@ public:
     void ResetMagnitude(float afMagnitude, Actor* apActor, T* apMod);
 
     uint64_t GetSpell() const { return pSpell; }
-    EffectItem* GetEffect() const { return pItem; }
-    bool IsFlag18() const { return (flags >> 18) & 1; }
+    EffectItem* GetEffect() const { return pEffect; }
+    bool IsFlag18() const { return (uiFlags >> 18) & 1; }
 
     char pad08[0x40];
     uint64_t pSpell;                   // 0x48
-    EffectItem* pItem;                  // 0x50
+    EffectItem* pEffect;                  // 0x50
     char pad58[8];
     uint64_t pSource;                   // 0x60
     char pad68[0x84 - 0x68];
-    uint32_t flags;                     // 0x84
+    uint32_t uiFlags;                     // 0x84
     char pad88[8];
     uint32_t eCastingSource;                   // 0x90
 };
 
-struct ResetContext
+struct MagicTarget_AddTargetData
 {
     Actor* pCaster;                     // 0x00
-    uint64_t field08;                   // 0x08
-    EffectItem* pItem;                  // 0x10
-    uint64_t field18;                   // 0x18
-    MagicTarget::IPostCreationModification* pMod;   // 0x20
+    uint64_t pSpell;                   // 0x08
+    EffectItem* pEffectItem;                  // 0x10
+    uint64_t pSource;                   // 0x18
+    MagicTarget::IPostCreationModification* pCallback;   // 0x20
     char pad28[0x18];
-    uint32_t field40;                   // 0x40
+    uint32_t eCastingSource;                   // 0x40
 };
 
 template <class T>
@@ -12154,30 +12154,30 @@ struct ResetElapsedTimeMatchingEffects
 {
     int ResetElapsedTimeMatchingEffects_operator_call(const BSTSmartPointer<ActiveEffect>& arspEffect);
 
-    ResetContext* pContext;             // 0x00
-    float fElapsed;                     // 0x08
-    bool bReset;                        // 0x0c
+    MagicTarget_AddTargetData* rData;             // 0x00
+    float fResistance;                     // 0x08
+    bool bResetOne;                        // 0x0c
 };
 
 // src: PC_PDB_2019 0x140c72860
 int ResetElapsedTimeMatchingEffects::ResetElapsedTimeMatchingEffects_operator_call(const BSTSmartPointer<ActiveEffect>& arspEffect)
 {
     ActiveEffect* effect = arspEffect.get();
-    if (effect && !effect->IsFlag18() && effect->pSpell == pContext->field08)
+    if (effect && !effect->IsFlag18() && effect->pSpell == rData->pSpell)
     {
         if (arspEffect->CheckSlot20())
         {
-            if (pContext->field40 != arspEffect->eCastingSource || pContext->field18 != arspEffect->pSource)
+            if (rData->eCastingSource != arspEffect->eCastingSource || rData->pSource != arspEffect->pSource)
                 return BSContainer::Continue;
         }
-        if (pContext->pCaster && !arspEffect->IsCaster(pContext->pCaster))
+        if (rData->pCaster && !arspEffect->IsCaster(rData->pCaster))
             return BSContainer::Continue;
-        if (!pContext->pItem->Compare(arspEffect->GetEffect()))
+        if (!rData->pEffectItem->Compare(arspEffect->GetEffect()))
         {
             arspEffect->Restart();
-            bReset = true;
+            bResetOne = true;
             if (arspEffect->QEffectSetting()->IsFlagSet5())
-                arspEffect->ResetMagnitude(fElapsed, pContext->pCaster, pContext->pMod);
+                arspEffect->ResetMagnitude(fResistance, rData->pCaster, rData->pCallback);
         }
     }
     return BSContainer::Continue;
@@ -12218,17 +12218,17 @@ extern char MemoryManager_Instance_cbuffer[];
 
 struct ActiveEffect {
     void** vtable;
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct Holder {
-    ActiveEffect* object;
+struct BSTSmartPointer_ActiveEffect {
+    ActiveEffect* pPtr;
 };
 
-extern "C" Holder* BSTSmartPointer_scalar_deleting_dtor_ActiveEffect(Holder* self, int flag) {
-    ActiveEffect* obj = self->object;
+extern "C" BSTSmartPointer_ActiveEffect* BSTSmartPointer_scalar_deleting_dtor_ActiveEffect(BSTSmartPointer_ActiveEffect* self, int flag) {
+    ActiveEffect* obj = self->pPtr;
     if (obj) {
-        if (_InterlockedDecrement(&obj->refCount) == 0) {
+        if (_InterlockedDecrement(&obj->uiRefCount) == 0) {
             delete (::ActiveEffect *)obj;
         }
     }
@@ -12316,7 +12316,7 @@ extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct ActiveEffect {
     void** vtable;
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 struct SpellDispelData {
@@ -12328,7 +12328,7 @@ extern "C" SpellDispelData* MagicTarget_SpellDispelData_scalar_deleting_dtor(Spe
 {
     ActiveEffect* ref = self->spActiveEffect;
     if (ref != nullptr) {
-        if (_InterlockedDecrement(&ref->refCount) == 0) {
+        if (_InterlockedDecrement(&ref->uiRefCount) == 0) {
             ref->vtable[0];
             delete reinterpret_cast< ::ActiveEffect*>(ref);
         }
@@ -12379,7 +12379,7 @@ uint32_t BSTArray_ActiveEffect_BSScrapArrayAllocator_Add(ScrapPointerArray* arra
 namespace ns_BSTArray_Add_ActiveEffect {
 struct Counted {
     uint64_t field_00;
-    uint32_t refCount;
+    uint32_t uiRefCount;
 };
 
 struct CountedArray {
@@ -12395,7 +12395,7 @@ uint32_t BSTArray_Add_ActiveEffect(CountedArray* array, Counted** aValue) {
         if (slot) {
             *slot = *aValue;
             if (*aValue) {
-                _InterlockedIncrement(reinterpret_cast<long*>(&(*aValue)->refCount));
+                _InterlockedIncrement(reinterpret_cast<long*>(&(*aValue)->uiRefCount));
             }
         }
     }
@@ -12615,32 +12615,32 @@ struct ActiveEffect
     long uiRefCount;
 };
 
-struct ActiveEffectPtr
+struct BSTSmartPointer_ActiveEffect
 {
-    ActiveEffectPtr(const ActiveEffectPtr& rhs)
+    BSTSmartPointer_ActiveEffect(const BSTSmartPointer_ActiveEffect& rhs)
     {
-        ptr = rhs.ptr;
-        ActiveEffect* p = rhs.ptr;
+        pPtr = rhs.pPtr;
+        ActiveEffect* p = rhs.pPtr;
         if (p)
             _InterlockedIncrement(&p->uiRefCount);
     }
 
-    ActiveEffect* ptr;
+    ActiveEffect* pPtr;
 };
 
 struct ActiveEffectArray
 {
-    bool BSTArray_Insert_ActiveEffect(uint32_t aiIndex, const ActiveEffectPtr& aValue);
+    bool BSTArray_Insert_ActiveEffect(uint32_t aiIndex, const BSTSmartPointer_ActiveEffect& aValue);
 
     BSTArrayHeapAllocator alloc;
     BSTArrayBase base;
 };
 
-bool ActiveEffectArray::BSTArray_Insert_ActiveEffect(uint32_t aiIndex, const ActiveEffectPtr& aValue)
+bool ActiveEffectArray::BSTArray_Insert_ActiveEffect(uint32_t aiIndex, const BSTSmartPointer_ActiveEffect& aValue)
 {
-    bool inserted = BSTArrayBase_InsertUninitialized(&base, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&alloc), alloc.data, alloc.capacity, aiIndex, sizeof(ActiveEffectPtr));
+    bool inserted = BSTArrayBase_InsertUninitialized(&base, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&alloc), alloc.data, alloc.capacity, aiIndex, sizeof(BSTSmartPointer_ActiveEffect));
     if (inserted)
-        new (&((ActiveEffectPtr*)alloc.data)[aiIndex]) ActiveEffectPtr(aValue);
+        new (&((BSTSmartPointer_ActiveEffect*)alloc.data)[aiIndex]) BSTSmartPointer_ActiveEffect(aValue);
     return inserted;
 }
 }   // namespace ns_BSTArray_Insert_ActiveEffect
@@ -12682,18 +12682,18 @@ uint32_t EnchantmentItem_IsExtendDuration(char* self)
 
 // @f4 0x140c72f00  game/magic/MagicTarget.h:79
 struct ActiveEffectList_IsInList_Struct {
-    uint64_t* data;
-    uint32_t unk08;
+    uint64_t* DataA_pBuffer;
+    uint32_t DataA_iAllocSize;
     uint32_t unk0c;
-    uint32_t count;
+    uint32_t DataA_iSize;
 };
 
 extern "C" bool ActiveEffectList_IsInList(ActiveEffectList_IsInList_Struct* self, uint64_t value)
 {
-    uint32_t count = self->count;
+    uint32_t count = self->DataA_iSize;
     uint32_t index = 0xFFFFFFFF;
     for (uint32_t i = 0; i < count && index == 0xFFFFFFFF; ++i) {
-        if (self->data[i] == value) {
+        if (self->DataA_pBuffer[i] == value) {
             index = i;
         }
     }
@@ -12742,9 +12742,9 @@ struct ActiveEffect {
     uint32_t uiRefCount;
 };
 
-struct RefArray {
-    ActiveEffect** data;
-    uint32_t capacity;
+struct BSTArray {
+    ActiveEffect** pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad_0c;
     BSTArrayBase base;
 };
@@ -12756,10 +12756,10 @@ static inline void Release(ActiveEffect* object)
 }
 
 // Removes a run of reference-counted elements from an array, releasing them.
-void BSTArray_Remove_ActiveEffect(RefArray* array, uint32_t aiIndex, uint32_t aiHowMany)
+void BSTArray_Remove_ActiveEffect(BSTArray* array, uint32_t aiIndex, uint32_t aiHowMany)
 {
     if (aiHowMany == array->base.size) {
-        ActiveEffect** item = array->data;
+        ActiveEffect** item = array->pBuffer;
         if (item) {
             if (array->base.size != 0) {
                 for (uint64_t remaining = array->base.size; remaining != 0; ++item, --remaining)
@@ -12768,12 +12768,12 @@ void BSTArray_Remove_ActiveEffect(RefArray* array, uint32_t aiIndex, uint32_t ai
             array->base.size = 0;
         }
     } else {
-        ActiveEffect** item = array->data + aiIndex;
+        ActiveEffect** item = array->pBuffer + aiIndex;
         if (aiHowMany != 0) {
             for (uint64_t remaining = aiHowMany; remaining != 0; ++item, --remaining)
                 Release(*item);
         }
-        array->base.MoveItems(array->data, aiIndex, aiIndex + aiHowMany, array->base.size - aiIndex - aiHowMany, 8);
+        array->base.MoveItems(array->pBuffer, aiIndex, aiIndex + aiHowMany, array->base.size - aiIndex - aiHowMany, 8);
         array->base.size -= aiHowMany;
     }
 }
@@ -12798,11 +12798,11 @@ template <class T>
 class BSTArrayIterator
 {
 public:
-    BSTArrayIterator(T* item) : ptr(item) {}
-    BSTArrayIterator(const BSTArrayIterator& other) : ptr(other.ptr) {}
+    BSTArrayIterator(T* item) : pCurrent(item) {}
+    BSTArrayIterator(const BSTArrayIterator& other) : pCurrent(other.pCurrent) {}
     ~BSTArrayIterator() {}
 
-    T* ptr;
+    T* pCurrent;
 };
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
@@ -12813,7 +12813,7 @@ public:
     // src: PC_PDB_2019
     void Remove(uint32_t index, uint32_t count);
 
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.pCurrent - static_cast<T*>(this->data)); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
 };
@@ -12838,17 +12838,17 @@ namespace ns_BSTArray_RemoveFast_BSTSmartPointer_ActiveEffect_BSTSmartPointerInt
 
 struct Item
 {
-    uint64_t ptr;
+    uint64_t pPtr;
 };
 
-class Iterator
+class BSTArrayIterator
 {
 public:
-    Iterator() : pItem(0) {}
-    Iterator(Item* apItem) : pItem(apItem) {}
-    Iterator(const Iterator& arOther) : pItem(arOther.pItem) {}
+    BSTArrayIterator() : pCurrent(0) {}
+    BSTArrayIterator(Item* apItem) : pCurrent(apItem) {}
+    BSTArrayIterator(const BSTArrayIterator& arOther) : pCurrent(arOther.pCurrent) {}
 
-    Item* pItem;
+    Item* pCurrent;
 };
 
 class Array
@@ -12856,20 +12856,20 @@ class Array
 public:
     bool empty() const { return uiSize == 0; }
 
-    unsigned int IndexOf(Iterator aWhere)
+    unsigned int IndexOf(BSTArrayIterator aWhere)
     {
-        return static_cast<unsigned int>(aWhere.pItem - pData);
+        return static_cast<unsigned int>(aWhere.pCurrent - pData);
     }
 
-    Iterator At(unsigned int auiIndex)
+    BSTArrayIterator At(unsigned int auiIndex)
     {
         if (empty())
-            return Iterator();
-        return Iterator(pData + auiIndex);
+            return BSTArrayIterator();
+        return BSTArrayIterator(pData + auiIndex);
     }
 
     void BSTArray_RemoveFast_BSTSmartPointer_ActiveEffect(unsigned int auiIndex, unsigned int auiHowMany);
-    Iterator BSTArray_RemoveFast_ActiveEffect_BSTArrayIterator(Iterator aWhere);
+    BSTArrayIterator BSTArray_RemoveFast_ActiveEffect_BSTArrayIterator(BSTArrayIterator aWhere);
 
     Item* pData;   // 00
     uint32_t uiCapacity;     // 08
@@ -12877,7 +12877,7 @@ public:
     uint32_t uiSize;         // 10
 };
 
-Iterator Array::BSTArray_RemoveFast_ActiveEffect_BSTArrayIterator(Iterator aWhere)
+BSTArrayIterator Array::BSTArray_RemoveFast_ActiveEffect_BSTArrayIterator(BSTArrayIterator aWhere)
 {
     unsigned int uiIndex = IndexOf(aWhere);
     BSTArray_RemoveFast_BSTSmartPointer_ActiveEffect(uiIndex, 1);
@@ -12887,27 +12887,27 @@ Iterator Array::BSTArray_RemoveFast_ActiveEffect_BSTArrayIterator(Iterator aWher
 
 // @f4 0x140c73210  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_uint {
-struct Ref {
+struct ActiveEffect {
     void* vtbl;
-    volatile long refCount;
+    volatile long uiRefCount;
     void Delete(int d) {
         typedef void (__fastcall *Fn)(void*, int);
         (*(Fn**)this)[0](this, d);
     }
 };
 
-struct Ptr {
-    Ref* p;
-    ~Ptr() {
-        Ref* r = p;
-        if (r && _InterlockedDecrement(&r->refCount) == 0) {
+struct BSTSmartPointer_ActiveEffect {
+    ActiveEffect* pPtr;
+    ~BSTSmartPointer_ActiveEffect() {
+        ActiveEffect* r = pPtr;
+        if (r && _InterlockedDecrement(&r->uiRefCount) == 0) {
             r->Delete(1);
         }
     }
 };
 
 struct Arr {
-    Ptr* data;
+    BSTSmartPointer_ActiveEffect* data;
     uint32_t pad08;
     uint32_t cap;
     uint32_t size;
@@ -12922,11 +12922,11 @@ void __fastcall Arr::RemoveRange(uint32_t aiIndex, uint32_t aiHowMany) {
     if (tail < aiHowMany) {
         moveCnt = tail;
     }
-    Ptr* p = &data[aiIndex];
+    BSTSmartPointer_ActiveEffect* p = &data[aiIndex];
     if (aiHowMany) {
         uint64_t i = aiHowMany;
         do {
-            p->~Ptr();
+            p->~BSTSmartPointer_ActiveEffect();
             ++p;
             --i;
         } while (i);

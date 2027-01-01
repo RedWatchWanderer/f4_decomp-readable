@@ -48,13 +48,13 @@ struct hkBool
     uint8_t pad01[0x7];
 };
 
-struct hkArray_int_hkContainerHeapAllocator
+struct hkArray_int
 {
-    hkArray_int_hkContainerHeapAllocator() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_int() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
 struct hkRefPtr_hkbModifier
@@ -78,7 +78,7 @@ public:
     hkbStateDependentModifier();
 
     hkBool m_applyModifierDuringTransition;   // 58 hkBool
-    hkArray_int_hkContainerHeapAllocator m_stateIds;   // 60 hkArray<int,hkContainerHeapAllocator>
+    hkArray_int m_stateIds;   // 60 hkArray<int,hkContainerHeapAllocator>
     hkRefPtr_hkbModifier m_modifier;   // 70 hkRefPtr<hkbModifier>
     hkBool_78 m_isActive;   // 78 hkBool
     hkbStateMachine* m_stateMachine;   // 80
@@ -274,14 +274,14 @@ public:
     virtual void modify(const hkbContext& context, hkbGeneratorOutput& output);
 
     unsigned char m_reserved00[0x68];
-    hkbModifier*  m_pModifier;                        // +0x70
-    bool          m_bEnabled;                         // +0x78
+    hkbModifier*  m_modifier;                        // +0x70
+    bool          m_isActive;                         // +0x78
 };
 
 void hkbStateDependentModifier::modify(const hkbContext& context, hkbGeneratorOutput& inOut)
 {
-    if (m_bEnabled && m_pModifier)
-        hkbModifierUtils::modify(context, *m_pModifier, inOut, 0.0f);
+    if (m_isActive && m_modifier)
+        hkbModifierUtils::modify(context, *m_modifier, inOut, 0.0f);
 }
 }   // namespace ns_hkbStateDependentModifier_modify
 
@@ -339,15 +339,15 @@ void hkbStateDependentModifier::setModifier(hkbModifier* modifier)
 namespace ns_hkbStateDependentModifier_addStateId {
 struct LocalIntArray;
 
-struct IntArray {
-    int32_t* data;
-    uint32_t unk08;
-    uint32_t unk0c;
+struct hkArray_int {
+    int32_t* m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 struct hkbStateDependentModifier {
     uint8_t unk00[0x60];
-    IntArray m_stateIds;
+    hkArray_int m_stateIds;
     void addStateId(int32_t value);
 };
 
@@ -356,13 +356,13 @@ void hkArrayUtil_reserveMore(void*,LocalIntArray*,uint32_t);
 
 void hkbStateDependentModifier::addStateId(int32_t stateId)
 {
-    IntArray* array = &m_stateIds;
+    hkArray_int* array = &m_stateIds;
 
-    if (array->unk08 == (array->unk0c & 0x3fffffff))
+    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (LocalIntArray*)array, 4);
 
-    array->data[(int64_t)(int32_t)array->unk08] = stateId;
-    array->unk08++;
+    array->m_data[(int64_t)(int32_t)array->m_size] = stateId;
+    array->m_size++;
 }
 }   // namespace ns_hkbStateDependentModifier_addStateId
 

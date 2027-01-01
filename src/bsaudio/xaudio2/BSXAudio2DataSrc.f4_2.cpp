@@ -95,10 +95,10 @@ class BSXAudio2DataSrc : public BSAudioDataSrc<BSXAudio2DataSrc>
 public:
     struct XAud2SoundBuffer
     {
-        XAud2SoundBuffer() : uiSize(0), pData(0) {}
+        XAud2SoundBuffer() : uiSize(0), pbBuffer(0) {}
 
         unsigned int uiSize;
-        void* pData;
+        void* pbBuffer;
     };
 
     enum AsyncOpenState
@@ -229,7 +229,7 @@ struct RiffMetaData {
 
 struct PacketAlignedBuffer {
     char head[0x10];
-    void* pBuffer;
+    void* pPacketBuffer;
     char rest[0x28 - 0x18];
 };
 
@@ -237,7 +237,7 @@ class BSXAudio2DataSrc : public BSAudioDataSrc<BSXAudio2DataSrc> {
 public:
     struct XAud2SoundBuffer {
         unsigned uiSize;
-        void* pData;
+        void* pbBuffer;
     };
     virtual ~BSXAudio2DataSrc();
 
@@ -260,7 +260,7 @@ BSXAudio2DataSrc::~BSXAudio2DataSrc()
     if (pSharedCount)
         _InterlockedDecrement(pSharedCount);
     else
-        MemFree(AsyncBuffer.pBuffer ? AsyncBuffer.pBuffer : LeadBuff.pData);
+        MemFree(AsyncBuffer.pPacketBuffer ? AsyncBuffer.pPacketBuffer : LeadBuff.pbBuffer);
     MemFree(pDPDSArray);
 }
 }   // namespace ns_BSXAudio2DataSrc_dtor

@@ -283,11 +283,11 @@ struct TlsGuard {
 
 struct Pool {
     uint64_t f00;
-    uint8_t* f08;
-    uint8_t* f10;
-    uint8_t* f18;
-    uint64_t f20;
-    BSSpinLock lock;
+    uint8_t* pBase;
+    uint8_t* pCurr;
+    uint8_t* pEnd;
+    uint64_t pLastBlock;
+    BSSpinLock Lock;
 
     Pool* Init();
 };
@@ -296,22 +296,22 @@ struct Pool {
 // src: reasoned name
 Pool* Pool::Init() {
     BSTSingletonSDMBase_pinstanceS_BufferDesc = this;
-    f08 = 0;
-    f10 = 0;
-    f20 = 0;
-    lock.owningThread = 0;
-    lock.lockCount = 0;
-    (void)lock;
+    pBase = 0;
+    pCurr = 0;
+    pLastBlock = 0;
+    Lock.owningThread = 0;
+    Lock.lockCount = 0;
+    (void)Lock;
 
     TlsGuard guard(9);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     uint8_t* mem = static_cast<uint8_t*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1800000, 0x80, true));
-    f08 = mem;
+    pBase = mem;
     if (mem) {
-        f10 = mem;
-        f18 = mem + 0x1800000;
+        pCurr = mem;
+        pEnd = mem + 0x1800000;
     }
     return this;
 }

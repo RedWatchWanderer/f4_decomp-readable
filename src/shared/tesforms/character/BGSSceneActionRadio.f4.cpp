@@ -140,14 +140,14 @@ public:
     TESTopic* pTopic;           // 18
     uint64_t pItem;             // 20
     uint64_t pExclusiveBranch;             // 28
-    uint64_t unk30;             // 30
+    uint64_t SoundHandle;             // 30
     uint64_t pSoundOutput;             // 38
     uint64_t pCategory;             // 40
     uint64_t unk48;             // 48
     uint8_t bVoicePaused;              // 50
-    bool bDone;                 // 51
+    bool bVoiceDone;                 // 51
     uint16_t unk52;             // 52
-    unsigned int uiSoundID;     // 54
+    unsigned int SoundID;     // 54
 };
 
 // src: PC_PDB_2019 (RadioManager)
@@ -220,8 +220,8 @@ void BGSSceneActionRadio::EndAction(BGSScene* apParentScene)
         Actor* pActor = spref->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
         if (psayextra) {
             // The reference is saying this action's line: mark it done and stop the scene's radio sounds.
-            if (psayextra->pTopic == pCurrentTopic && uiSoundID == psayextra->uiSoundID) {
-                psayextra->bDone = true;
+            if (psayextra->pTopic == pCurrentTopic && uiSoundID == psayextra->SoundID) {
+                psayextra->bVoiceDone = true;
                 RadioManager::StopSceneSounds(apParentScene->iFormID);
             }
         } else if (pActor && pActor->pCurrentProcess && pActor->pCurrentProcess->GetSpeakingTopic() == pCurrentTopic) {

@@ -25,11 +25,11 @@ struct SysAllocPaged {
 
 struct SysAllocWrapper {
     char reserved0[0x140];
-    SysAllocPaged* pAllocator;        // +0x140
+    SysAllocPaged* pSrcAlloc;        // +0x140
     char reserved1[8];
-    unsigned __int64 granularity;     // +0x150
+    unsigned __int64 SysGranularity;     // +0x150
     unsigned __int64 alignment;       // +0x158
-    unsigned __int64 allocatedBytes;  // +0x160
+    unsigned __int64 UsedSpace;  // +0x160
 };
 
 struct Starter {
@@ -41,7 +41,7 @@ struct Bookkeeper {
 };
 
 struct LockSafe {
-    char section[40];
+    char mLock[40];
 };
 
 class ScopedLock {
@@ -66,10 +66,10 @@ private:
 void* HeapRoot::AllocSysDirect(unsigned __int64 size)
 {
     ScopedLock guard(&RootLock);
-    const unsigned __int64 gran = AllocWrapper.granularity;
+    const unsigned __int64 gran = AllocWrapper.SysGranularity;
     const unsigned __int64 bytes = (size + gran - 1) / gran * gran;
-    AllocWrapper.allocatedBytes += bytes;
-    void* const p = AllocWrapper.pAllocator->Alloc(bytes, AllocWrapper.alignment);
+    AllocWrapper.UsedSpace += bytes;
+    void* const p = AllocWrapper.pSrcAlloc->Alloc(bytes, AllocWrapper.alignment);
     return p;
 }
 

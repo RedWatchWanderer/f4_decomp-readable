@@ -11,19 +11,19 @@
 struct Target {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    void* unk38;
+    uint64_t m_pGenerator;
+    void* m_spBoneWeight;
 };
 
 extern "C" void BSBoneSwitchGeneratorBoneData_collectBindables(Target* self, void** obj)
 {
     reinterpret_cast<hkbBindableCollector*>(obj)->collectBindable(reinterpret_cast<hkbBindable*>(self));
 
-    void* sub = self->unk38;
+    void* sub = self->m_spBoneWeight;
     if (sub != nullptr) {
         void** subVtable = reinterpret_cast<void**>(*reinterpret_cast<void**>(sub));
         typedef void (*Func20)(void*, void*);
@@ -186,14 +186,14 @@ public:
     void* BSBoneSwitchGeneratorBoneData_scalar_deleting_dtor(uint32_t flags);
 
     char pad10[0x38 - 0x10];
-    hkbBoneWeightArray* member;     // 0x38
+    hkbBoneWeightArray* m_spBoneWeight;     // 0x38
 };
 
 void* BSBoneSwitchGeneratorBoneData::BSBoneSwitchGeneratorBoneData_scalar_deleting_dtor(uint32_t flags)
 {
-    if (member)
-        member->Release();
-    member = 0;
+    if (m_spBoneWeight)
+        m_spBoneWeight->Release();
+    m_spBoneWeight = 0;
     this->Base_hkbBindable_dtor::~Base_hkbBindable_dtor();
     if (flags & 1)
         operator delete(this, 0x40);

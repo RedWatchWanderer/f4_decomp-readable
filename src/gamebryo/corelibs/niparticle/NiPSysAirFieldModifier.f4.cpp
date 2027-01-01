@@ -48,16 +48,16 @@ public:
     void SetDirection(const NiPoint3& direction);
 
 private:
-    NiPoint3 m_lastPosition;
-    float m_lastTime;
-    NiPoint3 m_direction;
-    NiPoint3 m_unitDirection;
-    float m_airFriction;
-    float m_inheritedVelocity;
-    bool m_inheritRotation;
-    bool m_componentOnly;
-    bool m_enableSpread;
-    float m_spread;
+    NiPoint3 m_kLastFieldPosition;
+    float m_fLastUpdateTime;
+    NiPoint3 m_kDirection;
+    NiPoint3 m_kUnitDirection;
+    float m_fAirFriction;
+    float m_fInheritVelocity;
+    bool m_bInheritRotation;
+    bool m_bComponentOnly;
+    bool m_bEnableSpread;
+    float m_fSpread;
 };
 
 static inline float ClampUnit(float value, float upperBound)
@@ -75,14 +75,14 @@ NiPSysAirFieldModifier::NiPSysAirFieldModifier(const char* pcName, NiAVObject* p
                                              float fAirFriction, float fInheritVelocity, bool bInheritRotation,
                                              bool bComponentOnly, bool bEnableSpread, float fSpread)
     : NiPSysFieldModifier(pcName, pkFieldObj, fMagnitude, fAttenuation, bUseMaxDistance, fMaxDistance),
-      m_inheritRotation(bInheritRotation), m_componentOnly(bComponentOnly), m_enableSpread(bEnableSpread)
+      m_bInheritRotation(bInheritRotation), m_bComponentOnly(bComponentOnly), m_bEnableSpread(bEnableSpread)
 {
     SetDirection(kDirection);
     const float upperBound = 1.0f;
-    m_airFriction = ClampUnit(fAirFriction, upperBound);
-    m_inheritedVelocity = ClampUnit(fInheritVelocity, upperBound);
-    m_spread = ClampUnit(fSpread, upperBound);
-    m_lastPosition = NiPSysAirFieldModifier_m_ckUninitializePosition;
-    m_lastTime = FLT_MAX;
+    m_fAirFriction = ClampUnit(fAirFriction, upperBound);
+    m_fInheritVelocity = ClampUnit(fInheritVelocity, upperBound);
+    m_fSpread = ClampUnit(fSpread, upperBound);
+    m_kLastFieldPosition = NiPSysAirFieldModifier_m_ckUninitializePosition;
+    m_fLastUpdateTime = FLT_MAX;
 }
 }   // namespace ns_NiPSysAirFieldModifier_ctor_char

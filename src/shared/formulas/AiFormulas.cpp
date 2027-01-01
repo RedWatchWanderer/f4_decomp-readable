@@ -36,10 +36,10 @@ class TBO_InstanceData
 {
 public:
     virtual ~TBO_InstanceData();
-    long DecRef() { return _InterlockedDecrement(&refCount); }
+    long DecRef() { return _InterlockedDecrement(&uiRefCount); }
 
 private:
-    long refCount;
+    long uiRefCount;
 };
 
 class BGSObjectInstance
@@ -48,14 +48,14 @@ public:
     BGSObjectInstance(TESForm* object, TBO_InstanceData* data);
     ~BGSObjectInstance()
     {
-        TBO_InstanceData* data = instanceData;
+        TBO_InstanceData* data = spInstanceData;
         if (data && data->DecRef() == 0)
             delete data;
     }
 
 private:
-    TESForm* object;
-    TBO_InstanceData* instanceData;
+    TESForm* pObject;
+    TBO_InstanceData* spInstanceData;
 };
 
 class BGSEntryPoint
@@ -261,18 +261,18 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() throw() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) throw() {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         value->IncRefCount();
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -298,13 +298,13 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (out.ptr->m_uiRefCount >> 11) != index) {
+          (out.m_pObject->m_uiRefCount >> 11) != index) {
 
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 
@@ -380,14 +380,14 @@ float AiFormulas::GetFollowRadiusFudgeForMultipleFollowers(
           NiPointer<Actor> spfollower;
           BSPointerHandleManagerInterface<
               Actor, HandleManager>::GetSmartPointer(info.hActor, spfollower);
-          if (spfollower.ptr) {
+          if (spfollower.m_pObject) {
             FollowerDist &dist = followerDists[used];
-            dist.pActor = spfollower.ptr;
+            dist.pActor = spfollower.m_pObject;
             dist.fActualDistSqr =
-                (apFollowTarget->Location - spfollower.ptr->Location)
+                (apFollowTarget->Location - spfollower.m_pObject->Location)
                     .SqrLength();
             dist.fPackDesiredDist = info.fIntendedFollowDistance;
-            dist.fActorRadius = spfollower.ptr->GetRadius();
+            dist.fActorRadius = spfollower.m_pObject->GetRadius();
             ++used;
           } else
             --count;

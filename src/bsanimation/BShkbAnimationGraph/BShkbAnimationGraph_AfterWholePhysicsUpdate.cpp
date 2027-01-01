@@ -81,7 +81,7 @@ class hkbRagdollDriver
 {
 public:
     char pad00[0x1E];
-    bool m_flag1E;  // 0x1E
+    bool m_wroteTransformToCharacter;  // 0x1E
 };
 
 struct hkbCharacter
@@ -110,8 +110,8 @@ struct BShkbAutoScrapTracks
 {
     BShkbAutoScrapTracks(const hkbCharacter& arCharacter, const hkbBehaviorGraph& arGraph, void* apWorkingMemory) { BShkbAutoScrapTracks_ctor(this, arCharacter, arGraph, apWorkingMemory); }
 
-    hkbGeneratorOutput::Tracks* pTracks;  // 0x0
-    bool bInWorkingMemory;                // 0x8
+    hkbGeneratorOutput::Tracks* pScrapTracks;  // 0x0
+    bool bBorrowedMemory;                // 0x8
 };
 void SetNumData(hkbGeneratorOutput& arOutput, unsigned int auiNumData, const hkaSkeleton& arSkeleton);  // SetNumData
 void hkbGeneratorOutputUtils_copyGeneratorOutput(const hkbGeneratorOutput& arFrom, hkbGeneratorOutput& arTo);   // hkbGeneratorOutputUtils::copyGeneratorOutput
@@ -150,10 +150,10 @@ public:
     char pad248[0x378 - 0x1C8 - sizeof(hkbCharacter)];
     hkbBehaviorGraph* sphkbBehaviorGraph;       // 0x378
     char pad380[0x390 - 0x380];
-    hkbGeneratorOutput* pGeneratorOutput;       // 0x390
-    hkbGeneratorOutput* pLastGeneratorOutput;   // 0x398
+    hkbGeneratorOutput* pOutput;       // 0x390
+    hkbGeneratorOutput* pLastOutput;   // 0x398
     char pad3A0[0x3AC - 0x3A0];
-    float fBlendWeight;                         // 0x3AC
+    float fCurrentOutputWeight;                         // 0x3AC
     char pad3B0[0x3B8 - 0x3B0];
     bhkWorld* pPhysicsWorld;                    // 0x3B8
 
@@ -164,24 +164,24 @@ public:
 void BShkbAnimationGraph::AfterWholePhysicsUpdate(void* apWorkingMemory, DeferredMove* apDeferredMove)
 {
     const hkQsTransformf* pWorldFromModel = 0;
-    if (pGeneratorOutput && IsTrackOn(*pGeneratorOutput, TRACK_POSE) && CharacterInstance.m_setup && CharacterInstance.m_setup->m_animationSkeleton)
+    if (pOutput && IsTrackOn(*pOutput, TRACK_POSE) && CharacterInstance.m_setup && CharacterInstance.m_setup->m_animationSkeleton)
     {
-        unsigned short usNumBones = GetNumPoseLocal(*pGeneratorOutput);
+        unsigned short usNumBones = GetNumPoseLocal(*pOutput);
         if (pPhysicsWorld)
         {
             const BShkbAutoScrapTracks tracks(CharacterInstance, *sphkbBehaviorGraph, apWorkingMemory);
             hkbGeneratorOutput temp;
-            temp.m_tracks = tracks.pTracks;
+            temp.m_tracks = tracks.pScrapTracks;
             temp.m_deleteTracks = false;
             SetNumData(temp, usNumBones, *CharacterInstance.m_setup->m_animationSkeleton);
 
-            if (pLastGeneratorOutput && IsTrackOn(*pLastGeneratorOutput, TRACK_POSE))
+            if (pLastOutput && IsTrackOn(*pLastOutput, TRACK_POSE))
             {
-                usNumBones = BShkbAnimationGraph_BlendPoses(this, fBlendWeight, temp, 0xFFFF);
+                usNumBones = BShkbAnimationGraph_BlendPoses(this, fCurrentOutputWeight, temp, 0xFFFF);
             }
             else if (usNumBones)
             {
-                hkbGeneratorOutputUtils_copyGeneratorOutput(*pGeneratorOutput, temp);
+                hkbGeneratorOutputUtils_copyGeneratorOutput(*pOutput, temp);
             }
             else
             {
@@ -206,14 +206,14 @@ void BShkbAnimationGraph::AfterWholePhysicsUpdate(void* apWorkingMemory, Deferre
             else
             {
                 BShkbAnimationGraph_MoveCharacter(this, curTransf);
-                CharacterInstance.m_ragdollDriver->m_flag1E = false;
+                CharacterInstance.m_ragdollDriver->m_wroteTransformToCharacter = false;
             }
             hkbContext_dtor(&context);
 
             if (temp.m_deleteTracks)
                 hkDeallocate<char>(reinterpret_cast<char*>(temp.m_tracks));
-            if (!tracks.bInWorkingMemory)
-                GetMemoryManager().GetThreadScrapHeap()->Deallocate(tracks.pTracks);
+            if (!tracks.bBorrowedMemory)
+                GetMemoryManager().GetThreadScrapHeap()->Deallocate(tracks.pScrapTracks);
         }
         else
         {

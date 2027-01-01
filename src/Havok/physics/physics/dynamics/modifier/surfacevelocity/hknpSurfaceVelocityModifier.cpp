@@ -65,40 +65,40 @@ namespace ns_computeSurfaceVelocity {
 class hknpMaterial
 {
 public:
-    hkStringPtr name;
-    hkUint32 isExclusive;
-    hkUint32 flags;
-    hkUint8 triggerType;
-    hkUFloat8 triggerManifoldTolerance;
-    hkHalf dynamicFriction;
-    hkHalf staticFriction;
-    hkHalf restitution;
-    hkUint8 frictionCombinePolicy;
-    hkUint8 restitutionCombinePolicy;
-    hkHalf weldingTolerance;
-    float maxContactImpulse;
-    float fractionOfClippedImpulseToApply;
-    hkUint8 massChangerCategory;
-    hkHalf massChangerHeavyObjectFactor;
-    hkHalf softContactForceFactor;
-    hkHalf softContactDampFactor;
-    hkUFloat8 softContactSeperationVelocity;
-    hkRefPtr<hknpSurfaceVelocity> surfaceVelocity;
+    hkStringPtr m_name;
+    hkUint32 m_isExclusive;
+    hkUint32 m_flags;
+    hkUint8 m_triggerType;
+    hkUFloat8 m_triggerManifoldTolerance;
+    hkHalf m_dynamicFriction;
+    hkHalf m_staticFriction;
+    hkHalf m_restitution;
+    hkUint8 m_frictionCombinePolicy;
+    hkUint8 m_restitutionCombinePolicy;
+    hkHalf m_weldingTolerance;
+    float m_maxContactImpulse;
+    float m_fractionOfClippedImpulseToApply;
+    hkUint8 m_massChangerCategory;
+    hkHalf m_massChangerHeavyObjectFactor;
+    hkHalf m_softContactForceFactor;
+    hkHalf m_softContactDampFactor;
+    hkUFloat8 m_softContactSeperationVelocity;
+    hkRefPtr<hknpSurfaceVelocity> m_surfaceVelocity;
 };
 
 class hknpBody
 {
 public:
-    hkTransformf transform;
+    hkTransformf m_transform;
 };
 
 struct hknpCdBodyBase
 {
-    const hknpBody* body;
-    const hknpBodyQuality* uiUnknown08; // meaning unknown
-    const hknpMotion* motion;
-    const hknpShape* uiUnknown18; // meaning unknown
-    const hknpMaterial* material;
+    const hknpBody* m_body;
+    const hknpBodyQuality* m_quality; // meaning unknown
+    const hknpMotion* m_motion;
+    const hknpShape* m_rootShape; // meaning unknown
+    const hknpMaterial* m_material;
 };
 
 struct hkcdManifold4
@@ -123,16 +123,16 @@ void computeSurfaceVelocity(const hknpSimulationThreadContext& tl, const hknpSol
     pivot.mul(hkVector4f::getConstant(hkVectorConstant(HK_QUADREAL_INV_0 + manifold.numPoints)));
     linVel4.setZero();
     angVel4.setZero();
-    if (nullptr !=(cdBodyB.material->surfaceVelocity))
+    if (nullptr !=(cdBodyB.m_material->m_surfaceVelocity))
     {
-        cdBodyB.material->surfaceVelocity->calcSurfaceVelocity(pivot, manifold.normal, cdBodyB.body->transform, & linVel4, & angVel4);
+        cdBodyB.m_material->m_surfaceVelocity->calcSurfaceVelocity(pivot, manifold.normal, cdBodyB.m_body->m_transform, & linVel4, & angVel4);
         linVel4.setNeg < 4 >(linVel4);
         angVel4.setNeg < 4 >(angVel4);
     }
-    if (cdBodyA.material->surfaceVelocity)
+    if (cdBodyA.m_material->m_surfaceVelocity)
     {
         hkVector4f l, a;
-        cdBodyA.material->surfaceVelocity->calcSurfaceVelocity(pivot, manifold.normal, cdBodyA.body->transform, & l, & a);
+        cdBodyA.m_material->m_surfaceVelocity->calcSurfaceVelocity(pivot, manifold.normal, cdBodyA.m_body->m_transform, & l, & a);
         linVel4.add(l);
         hkVector4f tv = angVel4;
         angVel4 = a;

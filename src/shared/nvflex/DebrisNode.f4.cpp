@@ -25,20 +25,20 @@ public:
 	BSFixedString(const char*);
 	~BSFixedString();
 
-	void* data;
+	void* pData;
 };
 
 struct DebrisNode
 {
 	void** pVtable;
 	char pad08[0x138];
-	DebrisInstanceManager* p140;
+	DebrisInstanceManager* m_instanceManager;
 };
 
 struct DebrisInstanceManager
 {
 	char pad00[0x8];
-	volatile long u8;
+	volatile long m_uiRefCount;
 };
 
 extern DebrisInstanceManager* BSTSingletonSDMBase_pinstanceS_NVFlex;
@@ -51,10 +51,10 @@ DebrisNode* NVFlex_DebrisNode_ctor(DebrisNode* apThis)
 	BSNiNode_ctor();
 	apThis->pVtable = NVFlex_DebrisNode_vftable;
 	DebrisInstanceManager* v0 = BSTSingletonSDMBase_pinstanceS_NVFlex;
-	apThis->p140 = v0;
+	apThis->m_instanceManager = v0;
 	if (v0)
 	{
-	_InterlockedIncrement(&v0->u8);
+	_InterlockedIncrement(&v0->m_uiRefCount);
 	}
 	NiObjectNET_SetName_2(apThis, BSFixedString("FLEX"));
 	return apThis;

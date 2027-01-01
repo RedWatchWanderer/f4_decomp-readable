@@ -111,10 +111,10 @@ public:
     virtual void ResolveAddedParticles();  // slot 45
 
     char pad08[0x14 - 0x08];
-    unsigned short m_usActiveVertices;  // 0x14
+    unsigned short m_usActive;  // 0x14
     char pad16[0x38 - 0x16];
-    NiPoint3* m_pkVertex;   // 0x38
-    NiColorA* m_pkColor;    // 0x40
+    NiPoint3* pPositions;   // 0x38
+    NiColorA* pColors;    // 0x40
 };
 
 class NiPSysModifier {
@@ -231,8 +231,8 @@ void NiParticleSystem::Do_UpdateSystem(float fTime)
     m_kWorldBound.m_kCenter = NiPoint3_ZERO;
     m_kWorldBound.m_iRadiusAsInt = 0;
 
-    void* pkVertex = pkData->m_pkVertex;
-    void* pkColor = pkData->m_pkColor;
+    void* pkVertex = pkData->pPositions;
+    void* pkColor = pkData->pColors;
     while (kIter && bContinue) {
         NiPSysModifier* const& pkModifier = kIter->m_element;
         kIter = kIter->m_pkNext;
@@ -251,7 +251,7 @@ void NiParticleSystem::Do_UpdateSystem(float fTime)
         }
     }
 
-    NiParticles::RecordParticleUpdate(pkData->m_usActiveVertices);
+    NiParticles::RecordParticleUpdate(pkData->m_usActive);
 }
 }   // namespace ns_NiParticleSystem_Do_UpdateSystem
 #pragma pop_macro("NI_INFINITY")
@@ -316,7 +316,7 @@ class NiObjectNET : public NiObject
 public:
     BSFixedString m_kName;
     NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* m_pkExtraData;
+    NiExtraDataContainer* pExtra;
 };
 
 

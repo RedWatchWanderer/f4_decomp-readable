@@ -41,9 +41,9 @@ public:
     public:
         AutoScrapBuffer(unsigned long long size, unsigned long long alignment);
         ~AutoScrapBuffer();
-        void* Get() const { return pBuffer; }
+        void* Get() const { return pPtr; }
     private:
-        void* pBuffer;
+        void* pPtr;
     };
 };
 
@@ -269,9 +269,9 @@ enum IO_TASK_PRIORITY {
 namespace BSResource {
     // src: PC_PDB_2019 (class name)
     struct ID {
-        uint32_t file;
-        uint32_t ext;
-        uint32_t dir;
+        uint32_t uiFile;
+        uint32_t uiExt;
+        uint32_t uiDir;
     };
 }
 
@@ -289,12 +289,12 @@ class BSTSmartPointer {
 public:
     BSTSmartPointer& operator=(T* object)
     {
-        T* oldObject = pObject;
+        T* oldObject = pPtr;
         if (object != oldObject) {
             if (object) {
                 RefManager::Acquire(object);
             }
-            pObject = object;
+            pPtr = object;
             if (oldObject) {
                 RefManager::Release(oldObject);
             }
@@ -302,10 +302,10 @@ public:
         return *this;
     }
 
-    T* operator->() const { return pObject; }
-    bool operator!() const { return pObject == 0; }
+    T* operator->() const { return pPtr; }
+    bool operator!() const { return pPtr == 0; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 namespace BSTextureDB {
@@ -369,13 +369,13 @@ public:
     // src: PC_PDB_2019 0x1400eb450
     const BSTSmartPointer<T, BSTSmartPointerGamebryoRefCount>& operator->()
     {
-        if (!spQueue) {
-            spQueue = new T(ePriority, pParent);
+        if (!spCollection) {
+            spCollection = new T(ePriority, pParent);
         }
-        return spQueue;
+        return spCollection;
     }
 
-    BSTSmartPointer<T, BSTSmartPointerGamebryoRefCount> spQueue;
+    BSTSmartPointer<T, BSTSmartPointerGamebryoRefCount> spCollection;
     QueuedFile* pParent;
     IO_TASK_PRIORITY ePriority;
 };
@@ -387,23 +387,23 @@ public:
 
     uint64_t unk00;
     uint64_t cModel_pData;
-    BSResource::ID* pTextures;
+    BSResource::ID* pTexturesA;
     uint64_t pMaterialsA;
     uint64_t pAddonsA;
-    uint8_t ucNumTextures;
-    uint8_t ucNumSRGBTextures;
+    uint8_t uiNumTextures;
+    uint8_t uiNumTexturesSRGB;
 };
 
 // src: PC_PDB_2019 0x140160c40
 void TESModel::QueueTextures(BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles>& arQueuedTask, uint32_t auiLoadLevel) const
 {
-    if (ucNumTextures) {
-        uint32_t uiFirstSRGB = ucNumTextures - ucNumSRGBTextures;
+    if (uiNumTextures) {
+        uint32_t uiFirstSRGB = uiNumTextures - uiNumTexturesSRGB;
         for (uint32_t i = 0; i < uiFirstSRGB; ++i) {
-            arQueuedTask->AddRequest(pTextures[i], true, false, auiLoadLevel, false, false, true);
+            arQueuedTask->AddRequest(pTexturesA[i], true, false, auiLoadLevel, false, false, true);
         }
-        for (uint32_t i = uiFirstSRGB; i < ucNumTextures; ++i) {
-            arQueuedTask->AddRequest(pTextures[i], true, false, auiLoadLevel, false, true, true);
+        for (uint32_t i = uiFirstSRGB; i < uiNumTextures; ++i) {
+            arQueuedTask->AddRequest(pTexturesA[i], true, false, auiLoadLevel, false, true, true);
         }
     }
 }

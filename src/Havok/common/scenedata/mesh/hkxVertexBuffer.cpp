@@ -354,15 +354,15 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_vectorData_m_size; // +0x8
     uint8_t padc[0xc];
-    int m18; // +0x18
+    int m_floatData_m_size; // +0x18
     uint8_t pad1c[0xc];
-    int m28; // +0x28
+    int m_uint32Data_m_size; // +0x28
     uint8_t pad2c[0xc];
-    int m38; // +0x38
+    int m_uint16Data_m_size; // +0x38
     uint8_t pad3c[0xc];
-    int m48; // +0x48
+    int m_uint8Data_m_size; // +0x48
     uint8_t pad4c[0x4];
     void* m50; // +0x50
     void* m58; // +0x58
@@ -372,11 +372,11 @@ struct Object
 
 int hkxVertexBuffer_VertexData_clear(Object* apArg1)
 {
-    apArg1->m8 = 0;
-    apArg1->m18 = 0;
-    apArg1->m28 = 0;
-    apArg1->m38 = 0;
-    apArg1->m48 = 0;
+    apArg1->m_vectorData_m_size = 0;
+    apArg1->m_floatData_m_size = 0;
+    apArg1->m_uint32Data_m_size = 0;
+    apArg1->m_uint16Data_m_size = 0;
+    apArg1->m_uint8Data_m_size = 0;
     apArg1->m50 = 0;
     apArg1->m58 = 0;
     apArg1->m60 = 0;
@@ -504,16 +504,16 @@ struct HashTable;
 
 struct Table
 {
-    uint16_t* data;
-    int size;
-    uint32_t count;
+    uint16_t* m_data;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(LocalHashSlot*,void*,HashTable*,int,int);
 
 uint16_t* hkArrayBase_unsigned_short_expandBy(Table* table, void* key, int delta)
 {
-    const int index = table->size;
-    const int count = table->count & 0x3FFFFFFF;
+    const int index = table->m_size;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     int needed = index + delta;
 
     if (count < needed)
@@ -525,8 +525,8 @@ uint16_t* hkArrayBase_unsigned_short_expandBy(Table* table, void* key, int delta
         hkArrayUtil_reserve((LocalHashSlot*)&slot, key, (HashTable*)table, needed, 2);
     }
 
-    uint16_t* data = table->data;
-    table->size += delta;
+    uint16_t* data = table->m_data;
+    table->m_size += delta;
     return data + index;
 }
 
@@ -537,21 +537,21 @@ class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
 struct hkElemStub { char bytes[2]; };
-struct hkArrayStub {
-    hkElemStub *data; int size; int capacityAndFlags;
+struct hkArray_unsigned_short {
+    hkElemStub *m_data; int m_size; int m_capacityAndFlags;
     hkElemStub *hkArray_unsigned_short_hkContainerHeapAllocator_expandBy(int n);
 };
-hkElemStub *hkArrayStub::hkArray_unsigned_short_hkContainerHeapAllocator_expandBy(int n)
+hkElemStub *hkArray_unsigned_short::hkArray_unsigned_short_hkContainerHeapAllocator_expandBy(int n)
 {
-    int oldSize = size;
+    int oldSize = m_size;
     int newSize = oldSize + n;
-    int cap = capacityAndFlags & 0x3fffffff;
+    int cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < newSize) {
         int want = cap * 2;
         hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, newSize < want ? want : newSize, 2);
     }
-    hkElemStub *p = data + oldSize;
-    size += n;
+    hkElemStub *p = m_data + oldSize;
+    m_size += n;
     return p;
 }
 }   // namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_expandBy

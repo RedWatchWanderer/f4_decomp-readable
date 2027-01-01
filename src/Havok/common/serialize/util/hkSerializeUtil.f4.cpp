@@ -76,8 +76,8 @@ struct ErrorDetails {
     }
 };
 struct LoadOptions {
-    int flags;
-    bool hasFlag(unsigned bit) const { return (static_cast<unsigned>(flags) >> bit) & 1; }
+    int m_storage;
+    bool hasFlag(unsigned bit) const { return (static_cast<unsigned>(m_storage) >> bit) & 1; }
     const hkClassNameRegistry *m_classNameReg;
     const hkTypeInfoRegistry *m_typeInfoReg;
 };
@@ -692,9 +692,9 @@ struct hkVersionPatchManager {
     hkMapBase<hkUint64, hkUint64> m_map;
 };
 
-struct hkTagfileError {
-    int m_code;
-    hkStringPtr m_message;
+struct hkSerializeUtil_ErrorDetails {
+    int id;
+    hkStringPtr defaultMessage;
 };
 
 extern "C" {
@@ -705,7 +705,7 @@ extern "C" {
 
 int checkVersionedClasses(
     const hkDataWorld* world,
-    hkTagfileError* errorOut,
+    hkSerializeUtil_ErrorDetails* errorOut,
     const hkVersionPatchManager* versionManager,
     const hkClassNameRegistry* classReg)
 {
@@ -725,9 +725,9 @@ int checkVersionedClasses(
                 } else {
                     sb.printf("Unable to version data of class %s, version 0x%p\n%s", name, (hkInt64)version, versioningFailedBoilerPlate);
                 }
-                if (errorOut->m_code == 0) {
-                    errorOut->m_code = 4;
-                    errorOut->m_message = sb.cString();
+                if (errorOut->id == 0) {
+                    errorOut->id = 4;
+                    errorOut->defaultMessage = sb.cString();
                 }
                 return 0;
             }
@@ -782,27 +782,27 @@ public:
 
 class hkDefaultClassWrapper : public hkVersionPatchManager::ClassWrapper {
 public:
-    hkRefPtr<const hkClassNameRegistry> m_reg;
+    hkRefPtr<const hkClassNameRegistry> m_nameReg;
     hkDefaultClassWrapper(const hkClassNameRegistry* reg);
 };
 
-struct hkSerializeErrorDetails {
-    int m_id;
+struct hkSerializeUtil_ErrorDetails {
+    int id;
     int m_pad;
-    hkStringPtr m_defaultMessage;
+    hkStringPtr defaultMessage;
 };
 
 extern const char versioningFailedBoilerPlate[];
 extern const hkVersionPatchManager* hkSingleton_hkVersionPatchManager_s_instance;
-extern int checkTagfileWorld(hkDataWorld* world, hkSerializeErrorDetails* err, const hkVersionPatchManager* vpm, const hkClassNameRegistry* reg);
+extern int checkTagfileWorld(hkDataWorld* world, hkSerializeUtil_ErrorDetails* err, const hkVersionPatchManager* vpm, const hkClassNameRegistry* reg);
 
-hkResult loadBinaryTagfile(hkStreamReader* streamIn, hkDataWorld& world, hkSerializeErrorDetails* errorOut, const hkClassNameRegistry* classReg) {
+hkResult loadBinaryTagfile(hkStreamReader* streamIn, hkDataWorld& world, hkSerializeUtil_ErrorDetails* errorOut, const hkClassNameRegistry* classReg) {
     hkBinaryTagfileReader reader;
     hkDataObject obj = reader.load(streamIn, world);
     if (!obj.m_impl) {
-        if (errorOut && errorOut->m_id == 0) {
-            errorOut->m_id = 4;
-            errorOut->m_defaultMessage = versioningFailedBoilerPlate;
+        if (errorOut && errorOut->id == 0) {
+            errorOut->id = 4;
+            errorOut->defaultMessage = versioningFailedBoilerPlate;
         }
         return HK_FAILURE;
     }
@@ -814,9 +814,9 @@ hkResult loadBinaryTagfile(hkStreamReader* streamIn, hkDataWorld& world, hkSeria
     hkDefaultClassWrapper wrapper(classReg);
     hkResult res = hkSingleton_hkVersionPatchManager_s_instance->applyPatches(world, &wrapper);
     if (res != HK_SUCCESS) {
-        if (errorOut && errorOut->m_id == 0) {
-            errorOut->m_id = 4;
-            errorOut->m_defaultMessage = versioningFailedBoilerPlate;
+        if (errorOut && errorOut->id == 0) {
+            errorOut->id = 4;
+            errorOut->defaultMessage = versioningFailedBoilerPlate;
         }
         return HK_FAILURE;
     }
@@ -870,27 +870,27 @@ public:
 
 class hkDefaultClassWrapper : public hkVersionPatchManager::ClassWrapper {
 public:
-    hkRefPtr<const hkClassNameRegistry> m_reg;
+    hkRefPtr<const hkClassNameRegistry> m_nameReg;
     hkDefaultClassWrapper(const hkClassNameRegistry* reg);
 };
 
-struct hkSerializeErrorDetails {
-    int m_id;
+struct hkSerializeUtil_ErrorDetails {
+    int id;
     int m_pad;
-    hkStringPtr m_defaultMessage;
+    hkStringPtr defaultMessage;
 };
 
 extern const char versioningFailedBoilerPlate[];
 extern const hkVersionPatchManager* hkSingleton_hkVersionPatchManager_s_instance;
-extern int checkTagfileWorld(hkDataWorld* world, hkSerializeErrorDetails* err, const hkVersionPatchManager* vpm, const hkClassNameRegistry* reg);
+extern int checkTagfileWorld(hkDataWorld* world, hkSerializeUtil_ErrorDetails* err, const hkVersionPatchManager* vpm, const hkClassNameRegistry* reg);
 
-hkResult loadXmlTagfile(hkStreamReader* streamIn, hkDataWorld& world, hkSerializeErrorDetails* errorOut, const hkClassNameRegistry* classReg) {
+hkResult loadXmlTagfile(hkStreamReader* streamIn, hkDataWorld& world, hkSerializeUtil_ErrorDetails* errorOut, const hkClassNameRegistry* classReg) {
     hkXmlTagfileReader reader;
     hkDataObject obj = reader.load(streamIn, world);
     if (!obj.m_impl) {
-        if (errorOut && errorOut->m_id == 0) {
-            errorOut->m_id = 4;
-            errorOut->m_defaultMessage = versioningFailedBoilerPlate;
+        if (errorOut && errorOut->id == 0) {
+            errorOut->id = 4;
+            errorOut->defaultMessage = versioningFailedBoilerPlate;
         }
         return HK_FAILURE;
     }
@@ -901,9 +901,9 @@ hkResult loadXmlTagfile(hkStreamReader* streamIn, hkDataWorld& world, hkSerializ
 
     hkDefaultClassWrapper wrapper(classReg);
     if (hkSingleton_hkVersionPatchManager_s_instance->applyPatches(world, &wrapper) != HK_SUCCESS) {
-        if (errorOut && errorOut->m_id == 0) {
-            errorOut->m_id = 4;
-            errorOut->m_defaultMessage = versioningFailedBoilerPlate;
+        if (errorOut && errorOut->id == 0) {
+            errorOut->id = 4;
+            errorOut->defaultMessage = versioningFailedBoilerPlate;
         }
         return HK_FAILURE;
     }
@@ -935,7 +935,7 @@ struct ErrorDetails {
     }
 };
 struct LoadOptions {
-    unsigned flags;
+    unsigned m_storage;
     const hkClassNameRegistry* m_classNameReg;
     const hkTypeInfoRegistry* m_typeInfoReg;
 };
@@ -986,7 +986,7 @@ hkResource* loadPackfile(hkStreamReader* streamIn, const FormatDetails& details,
                 streamIn->read(buffer.begin() + dataStart, dataSize);
                 if (classSignaturesUpToDate(buffer.begin(), hkSerializeUtil_LoadOptions_getClassNameRegistry(&options)))
                     return hkNativePackfileUtils_load(buffer.begin(), buffer.getSize(), typeReg);
-                if (options.flags & 1) {
+                if (options.m_storage & 1) {
                     if (errorOut) errorOut->setErrorIfUnset(4, "Class signatures not up to date.");
                     return 0;
                 }
@@ -1093,7 +1093,7 @@ namespace hkSerializeUtil {
 struct FormatDetails;
 struct ErrorDetails;
 struct LoadOptions {
-  unsigned flags;
+  unsigned m_storage;
   const hkClassNameRegistry *m_classNameReg;
   const hkTypeInfoRegistry *m_typeInfoReg;
 };

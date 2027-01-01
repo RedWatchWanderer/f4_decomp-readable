@@ -89,7 +89,7 @@ public:
     short Bounds[4];
     short Ax, Ay, Cx, Cy;
     unsigned NumEdges, EdgeIdx;
-    int State;
+    int EdgePos;
 
     GlyphPathIterator(const T& data) : Data(data) {}
     void ReadBounds(unsigned pos);

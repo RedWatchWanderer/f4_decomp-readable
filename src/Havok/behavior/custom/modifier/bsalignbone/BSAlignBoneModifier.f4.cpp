@@ -139,7 +139,7 @@ public:
     uint8_t m_context_m_storage;                    // 0x58
     uint16_t m_boneIndex;                   // 0x5a
     char pad5c[4];
-    hkStringPtr member;    // 0x60
+    hkStringPtr m_targetName;    // 0x60
     uint8_t m_rotation_m_bool;
     uint8_t m_translation_m_bool;
     uint8_t m_mirrored_m_bool;
@@ -149,19 +149,19 @@ public:
     uint8_t m_debugVisuals_m_bool;
     uint8_t m_debugMode_m_bool;
     char pad72[0x80 - 0x72];
-    __m128 v80;
-    __m128 v90;
+    __m128 m_debugTargetLocation;
+    __m128 m_debugTargetRotation;
     uint8_t m_hasTarget_m_bool;
     char pada1[0xb0 - 0xa1];
-    __m128 vb0;
-    __m128 vc0;
-    __m128 vd0;
+    __m128 m_targetMS_m_translation;
+    __m128 m_targetMS_m_rotation;
+    __m128 m_targetMS_m_scale;
 };
 
 BSAlignBoneModifier::BSAlignBoneModifier(const BSAlignBoneModifier& mod)
-    : hkbModifier(mod), m_context_m_storage(mod.m_context_m_storage), m_boneIndex(mod.m_boneIndex), member(mod.member), m_rotation_m_bool(mod.m_rotation_m_bool), m_translation_m_bool(mod.m_translation_m_bool),
-      m_mirrored_m_bool(mod.m_mirrored_m_bool), m_weaponBoneIndex(mod.m_weaponBoneIndex), m_weaponMirroredBoneIndex(mod.m_weaponMirroredBoneIndex), m_debugVisuals_m_bool(mod.m_debugVisuals_m_bool), m_debugMode_m_bool(mod.m_debugMode_m_bool), v80(mod.v80), v90(mod.v90),
-      m_hasTarget_m_bool(mod.m_hasTarget_m_bool), vb0(mod.vb0), vc0(mod.vc0), vd0(mod.vd0)
+    : hkbModifier(mod), m_context_m_storage(mod.m_context_m_storage), m_boneIndex(mod.m_boneIndex), m_targetName(mod.m_targetName), m_rotation_m_bool(mod.m_rotation_m_bool), m_translation_m_bool(mod.m_translation_m_bool),
+      m_mirrored_m_bool(mod.m_mirrored_m_bool), m_weaponBoneIndex(mod.m_weaponBoneIndex), m_weaponMirroredBoneIndex(mod.m_weaponMirroredBoneIndex), m_debugVisuals_m_bool(mod.m_debugVisuals_m_bool), m_debugMode_m_bool(mod.m_debugMode_m_bool), m_debugTargetLocation(mod.m_debugTargetLocation), m_debugTargetRotation(mod.m_debugTargetRotation),
+      m_hasTarget_m_bool(mod.m_hasTarget_m_bool), m_targetMS_m_translation(mod.m_targetMS_m_translation), m_targetMS_m_rotation(mod.m_targetMS_m_rotation), m_targetMS_m_scale(mod.m_targetMS_m_scale)
 {
 }
 }   // namespace ns_BSAlignBoneModifier_ctor_2

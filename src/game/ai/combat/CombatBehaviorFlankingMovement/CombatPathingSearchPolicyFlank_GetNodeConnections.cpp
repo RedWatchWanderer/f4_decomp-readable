@@ -402,7 +402,7 @@ public:
     }
 
     // Q14: stand-in for the scatter table's bucket of a hash
-    NodeMapEntry* GetEntryAt(unsigned int auiHash) const { return pTable ? &pTable[auiHash & (uiCapacity - 1)] : 0; }
+    NodeMapEntry* GetEntryAt(unsigned int auiHash) const { return pTable ? &pTable[auiHash & (uiSize - 1)] : 0; }
 
     // Q14: stand-in for the scatter table lookup (bucket walk to the sentinel)
     bool Find(unsigned int auiKey, const NodeMapEntry*& arpFound) const
@@ -420,17 +420,17 @@ public:
                     break;
                 }
                 pEntry = pEntry->pNext;
-            } while (pEntry && pEntry != pSentinel);
+            } while (pEntry && pEntry != pTerminator);
         }
         return arpFound != 0;
     }
 
     struct TableTraits {} traits;
     struct HashPolicy {} hashPolicy;
-    uint32_t uiCapacity;        // 0x04
+    uint32_t uiSize;        // 0x04
     uint32_t uiFree;            // 0x08
     uint32_t uiLastFree;        // 0x0c
-    NodeMapEntry* pSentinel;    // 0x10
+    NodeMapEntry* pTerminator;    // 0x10
     struct HeapAllocator {} allocator;
     NodeMapEntry* pTable;       // 0x20
 };

@@ -13,8 +13,8 @@ struct AllocHeader;
 
 struct hkbGeneratorOutput
 {
-    void* ptr;
-    uint8_t flag;
+    void* m_tracks;
+    uint8_t m_deleteTracks;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -25,8 +25,8 @@ void hkbGeneratorOutputUtils_initTracks(uint32_t handle, int count, const uint32
 
 hkbGeneratorOutput* hkbGeneratorOutput_ctor(hkbGeneratorOutput* handle)
 {
-    handle->ptr = 0;
-    handle->flag = 1;
+    handle->m_tracks = 0;
+    handle->m_deleteTracks = 1;
 
     uint32_t trackInfos[3];
     trackInfos[0] = 0x300001;
@@ -39,7 +39,7 @@ hkbGeneratorOutput* hkbGeneratorOutput_ctor(hkbGeneratorOutput* handle)
     void* context = *(void**)((uint8_t*)tls + 0x58);
     void* result = hkMemoryRouter_easyAlloc(context, id & 0xfffffff0);
 
-    handle->ptr = result;
+    handle->m_tracks = result;
     hkbGeneratorOutputUtils_initTracks(id, 2, trackInfos, result);
 
     return handle;

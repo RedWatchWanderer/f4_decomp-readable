@@ -90,8 +90,8 @@ struct BGSExplosionData {
         ProjectileVector = NiPoint3_ZERO;
         fProjectileSpread = 0;
         uiProjectileCount = 0;
-        fPlacedObjectAutoFadeDelay = 0;
-        uiStagger = 0;
+        fPlacedObjectFadeDelay = 0;
+        eStaggerMagnitude = 0;
     }
     TESObjectLIGH* pLight;                  // 00
     BGSSoundDescriptorForm* pSound1;        // 08
@@ -110,8 +110,8 @@ struct BGSExplosionData {
     float fVerticalOffsetMult;              // 58
     uint32_t uiFlags;                       // 5c
     uint32_t eSoundLevel;                   // 60
-    float fPlacedObjectAutoFadeDelay;       // 64
-    uint32_t uiStagger;                     // 68
+    float fPlacedObjectFadeDelay;       // 64
+    uint32_t eStaggerMagnitude;                     // 68
 };
 
 class BGSExplosion : public TESBoundObject, public TESFullName, public TESModel, public TESEnchantableForm, public BGSPreloadable, public TESImageSpaceModifiableForm {
@@ -135,7 +135,7 @@ class NiNode;
 class NiAVObject;
 struct NiCloningProcess;
 class TESObjectREFR;
-struct ModelArgs;
+struct BSModelDB_DBTraits_ArgsType;
 template<class T> class NiPointer;
 
 extern unsigned char BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256[];
@@ -148,7 +148,7 @@ extern "C" void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_2
 extern "C" void BSTScatterTableBase_dtor_NiObject_bool_256(void* table);
 extern "C" void TESBoundObject_Clone3D_bool(void* self, TESObjectREFR* requester, NiPointer<NiAVObject>& result, bool deep);
 extern "C" NiAVObject* NiObject_Clone_NiCloningProcess(NiAVObject* obj, NiCloningProcess& process);
-extern "C" int BSModelDB_Demand(const char* path, NiPointer<NiNode>& node, const ModelArgs& args);
+extern "C" int BSModelDB_Demand(const char* path, NiPointer<NiNode>& node, const BSModelDB_DBTraits_ArgsType& args);
 
 template<class T> class NiPointer
 {
@@ -225,38 +225,38 @@ struct CloneMap
 
 struct NiCloningProcess
 {
-    CloneMap cloneMap;
-    CloneMap processMap;
-    unsigned int copyType;
-    char appendChar;
+    CloneMap m_kCloneMap;
+    CloneMap m_kProcessMap;
+    unsigned int m_eCopyType;
+    char m_cAppendChar;
     char gap[3];
-    float scaleX;
-    float scaleY;
-    float scaleZ;
+    float Scale_x;
+    float Scale_y;
+    float Scale_z;
 
     NiCloningProcess()
     {
-        cloneMap.table.size = 0;
-        cloneMap.table.freeSlots = 0;
-        cloneMap.table.terminator = BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
-        cloneMap.table.lastFree = 0;
-        processMap.table.terminator = BSTScatterTableKernel_deadbeef_NiObject_bool_256;
-        cloneMap.table.table = nullptr;
-        copyType = NiObjectNET_ms_eCopyType;
-        processMap.table.size = 0;
-        processMap.table.freeSlots = 0;
-        processMap.table.lastFree = 0;
-        processMap.table.table = nullptr;
-        scaleZ = 1.0f;
-        appendChar = (char)NiObjectNET_ms_cAppendCharacter;
-        scaleY = 1.0f;
-        scaleX = 1.0f;
+        m_kCloneMap.table.size = 0;
+        m_kCloneMap.table.freeSlots = 0;
+        m_kCloneMap.table.terminator = BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
+        m_kCloneMap.table.lastFree = 0;
+        m_kProcessMap.table.terminator = BSTScatterTableKernel_deadbeef_NiObject_bool_256;
+        m_kCloneMap.table.table = nullptr;
+        m_eCopyType = NiObjectNET_ms_eCopyType;
+        m_kProcessMap.table.size = 0;
+        m_kProcessMap.table.freeSlots = 0;
+        m_kProcessMap.table.lastFree = 0;
+        m_kProcessMap.table.table = nullptr;
+        Scale_z = 1.0f;
+        m_cAppendChar = (char)NiObjectNET_ms_cAppendCharacter;
+        Scale_y = 1.0f;
+        Scale_x = 1.0f;
     }
 
     ~NiCloningProcess()
     {
-        BSTScatterTableBase_dtor_NiObject_bool_256(&processMap.table);
-        BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(&cloneMap.table);
+        BSTScatterTableBase_dtor_NiObject_bool_256(&m_kProcessMap.table);
+        BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(&m_kCloneMap.table);
     }
 };
 
@@ -286,7 +286,7 @@ public:
     virtual void Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& arsp3d, bool aDeepCopy);
 };
 
-struct ModelArgs
+struct BSModelDB_DBTraits_ArgsType
 {
     unsigned int eLODFadeMult;
     unsigned int uiLoadLevel;
@@ -312,7 +312,7 @@ void BGSExplosion::Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& ar
         const char* modelPath = ((WaterExplosionHolder*)pWaterExplosion)->model.GetModel();
         NiPointer<NiNode> sploadedArt;
 
-        ModelArgs arArgs;
+        BSModelDB_DBTraits_ArgsType arArgs;
         arArgs.eLODFadeMult = LOD_MULT_NONE;
         arArgs.uiLoadLevel = 0;
         arArgs.bPrepareAfterLoad = 1;

@@ -10,13 +10,13 @@
 
 // @f4 0x1413fab50  game/script/bindings/BGSTESObjectCONTBindings.cpp:20
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 31 as "Container".  src: STRING "Container"
 void GameScript_BindTESObjectCONTTypeToScript(Holder* holder)
 {
-    holder->sink->Report(31, "Container");
+    holder->pPtr->Report(31, "Container");
 }
 
 // @f4 0x142adb820  bsscript/bsscriptconstants.h:46

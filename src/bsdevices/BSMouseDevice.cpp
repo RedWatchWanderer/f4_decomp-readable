@@ -22,20 +22,20 @@ struct BSMouseDevice {
     volatile int64_t f08;
     uint8_t pad10[0xc];
     uint32_t DeviceButtons_uiSize;
-    int32_t f1c_hi;
+    int32_t DeviceButtons_uiFree;
     uint32_t DeviceButtons_uiLastFree;
-    void* volatile f28;
+    void* volatile DeviceButtons_pTerminator;
     uint8_t pad30[8];
     uint64_t DeviceButtons_pTable;
     uint8_t pad40[12];
     int32_t ButtonNameIDMap_uiSize;
-    int32_t f4c_hi;
+    int32_t ButtonNameIDMap_uiFree;
     uint16_t f54;
     uint16_t f54_hi;
     void* ButtonNameIDMap_pTerminator;
     uint8_t pad60[8];
     int64_t ButtonNameIDMap_pTable;
-    BSMouseDevice& operator=(const BSMouseDevice& rhs_) { vtbl = rhs_.vtbl; f08 = rhs_.f08; DeviceButtons_uiSize = rhs_.DeviceButtons_uiSize; f1c_hi = rhs_.f1c_hi; DeviceButtons_uiLastFree = rhs_.DeviceButtons_uiLastFree; f28 = rhs_.f28; DeviceButtons_pTable = rhs_.DeviceButtons_pTable; ButtonNameIDMap_uiSize = rhs_.ButtonNameIDMap_uiSize; f4c_hi = rhs_.f4c_hi; f54 = rhs_.f54; f54_hi = rhs_.f54_hi; ButtonNameIDMap_pTerminator = rhs_.ButtonNameIDMap_pTerminator; ButtonNameIDMap_pTable = rhs_.ButtonNameIDMap_pTable; memcpy(pad10, rhs_.pad10, sizeof(pad10)); memcpy(pad30, rhs_.pad30, sizeof(pad30)); memcpy(pad40, rhs_.pad40, sizeof(pad40)); memcpy(pad60, rhs_.pad60, sizeof(pad60)); return *this; }
+    BSMouseDevice& operator=(const BSMouseDevice& rhs_) { vtbl = rhs_.vtbl; f08 = rhs_.f08; DeviceButtons_uiSize = rhs_.DeviceButtons_uiSize; DeviceButtons_uiFree = rhs_.DeviceButtons_uiFree; DeviceButtons_uiLastFree = rhs_.DeviceButtons_uiLastFree; DeviceButtons_pTerminator = rhs_.DeviceButtons_pTerminator; DeviceButtons_pTable = rhs_.DeviceButtons_pTable; ButtonNameIDMap_uiSize = rhs_.ButtonNameIDMap_uiSize; ButtonNameIDMap_uiFree = rhs_.ButtonNameIDMap_uiFree; f54 = rhs_.f54; f54_hi = rhs_.f54_hi; ButtonNameIDMap_pTerminator = rhs_.ButtonNameIDMap_pTerminator; ButtonNameIDMap_pTable = rhs_.ButtonNameIDMap_pTable; memcpy(pad10, rhs_.pad10, sizeof(pad10)); memcpy(pad30, rhs_.pad30, sizeof(pad30)); memcpy(pad40, rhs_.pad40, sizeof(pad40)); memcpy(pad60, rhs_.pad60, sizeof(pad60)); return *this; }
 };
 
 BSMouseDevice* BSMouseDevice_ctor(BSMouseDevice* __restrict self)
@@ -46,7 +46,7 @@ BSMouseDevice* BSMouseDevice_ctor(BSMouseDevice* __restrict self)
 
       ((uint64_t*)&self->DeviceButtons_uiSize)[0] = 0;
       (&self->f08)[0] = 0x1;
-      (&self->f28)[0] = &BSTScatterTableKernel_deadbeef_BSInputDevice;
+      (&self->DeviceButtons_pTerminator)[0] = &BSTScatterTableKernel_deadbeef_BSInputDevice;
       (&self->DeviceButtons_uiLastFree)[0] = 0;
       (&self->DeviceButtons_pTable)[0] = 0;
       (&self->ButtonNameIDMap_pTerminator)[0] = &BSTScatterTableKernel_deadbeef_BSFixedStringCS_uint;

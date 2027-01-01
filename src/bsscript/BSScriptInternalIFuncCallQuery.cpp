@@ -25,7 +25,7 @@ public:
     static const BSFixedString& QEmptyString();
 
 private:
-    const char* data;
+    const char* pData;
 };
 
 // src: PC_PDB_2019, BSStorage layout
@@ -152,7 +152,7 @@ namespace BSScript
     class Variable
     {
     public:
-        Variable() : type(), value() {}
+        Variable() : VarType(), uiValue() {}
         void Destroy() { Cleanup(); }
 
         bool WriteVariable(BSStorage& storage, const IVMSaveLoadInterface& saveLoadInterface) const;
@@ -161,15 +161,15 @@ namespace BSScript
         // src: reasoned name, the type can be represented by an enum or a type pointer
         union Type
         {
-            Type() : objectType(0) { rawType = 0; }
-            const void* objectType;
+            Type() : uData(0) { rawType = 0; }
+            const void* uData;
             uint32_t rawType;
         };
 
         void Cleanup();
 
-        Type type;
-        uint64_t value;
+        Type VarType;
+        uint64_t uiValue;
     };
 
     // src: reasoned name, script object type with an interned name
@@ -240,20 +240,20 @@ template <class T>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : pointer(0) {}
+    BSTSmartPointer() : pPtr(0) {}
 
     void Release()
     {
-        T* object = pointer;
+        T* object = pPtr;
         if (object && _InterlockedDecrement(&object->refCount) == 0)
             delete object;
     }
 
-    operator bool() const { return pointer != 0; }
-    T* operator->() const { return pointer; }
+    operator bool() const { return pPtr != 0; }
+    T* operator->() const { return pPtr; }
 
 private:
-    T* pointer;
+    T* pPtr;
 };
 
 // src: PC_PDB_2019 0x142794870

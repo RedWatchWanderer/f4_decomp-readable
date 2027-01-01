@@ -104,10 +104,10 @@ bool BGSProcedureHover_lambda_3917b636_operator_call(lambda_3917b636* key, layou
 namespace ns_BGSProcedureHover_lambda_4b841932_operator_call {
 // A record whose top flag bits give its kind.
 struct Record {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 
@@ -121,10 +121,10 @@ bool BGSProcedureHover_lambda_4b841932_operator_call(void* unused, Record** aHan
 {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -248,11 +248,11 @@ public:
 
 template <class T> class BSTSmartPointer {
 public:
-    T *pObject;
+    T *pPtr;
     void reset() {
-        T *pOld = pObject;
+        T *pOld = pPtr;
         if (pOld) {
-            pObject = 0;
+            pPtr = 0;
             if (_InterlockedDecrement(&pOld->uiRefCount) == 0)
                 delete pOld;
         }
@@ -283,16 +283,16 @@ struct BGSProcessParams {
 };
 class BGSProcessContext {
 public:
-    BGSProcessParams *package;
-    BGSProcedureHoverExecState *state;
-    BGSPackageDataList &Data() const { return *package->PackageData; }
+    BGSProcessParams *rParams;
+    BGSProcedureHoverExecState *rExecState;
+    BGSPackageDataList &Data() const { return *rParams->PackageData; }
 };
 
 class BGSVisitProceduresInitActorLocation {
 public:
     char pad[0x1f];
-    bool bStop;
-    bool bResult;
+    bool bLookingForSafePos;
+    bool bAllowMovingToSafePos;
 };
 
 class BGSProcedureBase {
@@ -329,15 +329,15 @@ public:
 
 // src: PC_PDB_2019 0x1406e5200
 void BGSProcedureHover::InitActorLocation(BGSProcessContext &arContext, BGSVisitProceduresInitActorLocation &arVisitor) const {
-    if (arVisitor.bStop) {
-        arVisitor.bResult = false;
+    if (arVisitor.bLookingForSafePos) {
+        arVisitor.bAllowMovingToSafePos = false;
         return;
     }
-    BGSProcedureHoverExecState *rexecState = arContext.state;
+    BGSProcedureHoverExecState *rexecState = arContext.rExecState;
     if (!rexecState->pLocation || !rexecState->pLocation->IsValid())
         InitExecState(arContext);
     if (rexecState->pLocation && rexecState->pLocation->IsValid()) {
-        Actor *ractor = arContext.package->rProcessingActor;
+        Actor *ractor = arContext.rParams->rProcessingActor;
         const IAIWorldLocation *loc = rexecState->pLocation;
         NiPoint3 elevatedPos = loc->GetLocation();
         elevatedPos.z += GetFloat(arContext, 1, 0.0f);
@@ -523,7 +523,7 @@ inline void BSFixedString::Assign( const char* text )
 struct ProcedureFactoryTable // src: reasoned
 {
     uint8_t headerBytes[0x1818];
-    void*   entries;
+    void*   pTable;
 };
 
 template <class Key, class Base, unsigned int Capacity>
@@ -574,7 +574,7 @@ void RegisterProcedureHoverFactory() // src: RTTI
         BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes.data, 0 );
         uint32_t hash = crc;
         bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes, &self, &existing ) )
+        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes, &self, &existing ) )
         {
             BSTScatterTableBase_Rehash_IProcedure( table );
         }
@@ -609,7 +609,7 @@ BGSProcedureHoverExecState* BGSProcedureHoverExecState_ctor(BGSProcedureHoverExe
 namespace ns_BGSProcedureHoverExecState_dtor {
 struct PathingRequest {
     virtual ~PathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
     int pad;
 };
 
@@ -619,7 +619,7 @@ struct IProcedureTreeExecState {
 
 struct BGSProcedureHoverExecState : IProcedureTreeExecState {
     char pad[8];
-    PathingRequest* ref;
+    PathingRequest* spPathRequest;
 
     void BGSProcedureHoverExecState_RecycleChildren() throw();
     virtual ~BGSProcedureHoverExecState() throw();
@@ -627,8 +627,8 @@ struct BGSProcedureHoverExecState : IProcedureTreeExecState {
 
 BGSProcedureHoverExecState::~BGSProcedureHoverExecState() throw() {
     BGSProcedureHoverExecState_RecycleChildren();
-    PathingRequest* r = ref;
-    if (r && _InterlockedDecrement((long*)&r->refCount) == 0)
+    PathingRequest* r = spPathRequest;
+    if (r && _InterlockedDecrement((long*)&r->uiRefCount) == 0)
         delete r;
 }
 }   // namespace ns_BGSProcedureHoverExecState_dtor
@@ -769,7 +769,7 @@ template <class T, class RefCountPolicy>
 class BSTSmartPointer
 {
 public:
-    T* pObject; // src: reasoned name for the stored pointer
+    T* pPtr; // src: reasoned name for the stored pointer
 };
 
 // src: PC_PDB_2019 0x1406e6070
@@ -797,7 +797,7 @@ void BGSProcedureHoverExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, C
         pTargetLocation->SaveGame(apSaveGameBuffer);
     }
 
-    const bool bHasRequest = spPathRequest.pObject != 0;
+    const bool bHasRequest = spPathRequest.pPtr != 0;
     bHasPathingRequest = bHasRequest;
 
     unsigned int uiEnd = apSaveGameBuffer->uiPosition + sizeof(bHasRequest);
@@ -934,15 +934,15 @@ struct BSTSmartPointer
 {
     void reset()
     {
-        T* pointer = m_pointer;
+        T* pointer = pPtr;
         if (pointer) {
-            m_pointer = 0;
+            pPtr = 0;
             if (_InterlockedDecrement(&pointer->m_refCount) == 0)
                 delete pointer;
         }
     }
 
-    T* m_pointer;
+    T* pPtr;
 };
 
 
@@ -1029,14 +1029,14 @@ struct Actor
 {
     unsigned char referenceState[0x128];
     unsigned char animationState[0x1d8];
-    ActorProcess* process;
+    ActorProcess* pCurrentProcess;
 
     void UpdateActorSpeed();
 };
 
 void Actor::UpdateActorSpeed()
 {
-    ActorProcess* pproc = process;
+    ActorProcess* pproc = pCurrentProcess;
     if (pproc)
     {
         ActorPackage* pactorPackC = AIProcess_GetActorPackageThatIsRunning(pproc);
@@ -1346,7 +1346,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray  params;  // 08
+    ParameterArray  Parameters;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };

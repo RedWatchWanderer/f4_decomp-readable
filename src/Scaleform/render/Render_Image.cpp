@@ -26,42 +26,42 @@ int Scaleform_Alg_Max_unsigned_long(int apArg1, int apArg2)
 
 // @f4 0x142137440  Scaleform/kernel/sf_array.h:430
 namespace ns_Scaleform_ArrayBase_ctor_TextureFormat {
-struct Object;
+struct Scaleform_ArrayBase;
 
-struct Object
+struct Scaleform_ArrayBase
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* Data_Data; // +0x0
+    void* Data_Size; // +0x8
+    void* Data_Policy; // +0x10
 };
 
 
-Object* Scaleform_ArrayBase_ctor_TextureFormat(Object* apArg1)
+Scaleform_ArrayBase* Scaleform_ArrayBase_ctor_TextureFormat(Scaleform_ArrayBase* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->Data_Data = 0;
+    apArg1->Data_Size = 0;
+    apArg1->Data_Policy = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayBase_ctor_TextureFormat
 
 // @f4 0x142137460  Scaleform/kernel/sf_array.h:430
 namespace ns_Scaleform_ArrayBase_ctor_uint64_4 {
-struct Object;
+struct Scaleform_ArrayBase;
 
-struct Object
+struct Scaleform_ArrayBase
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* Data_Data; // +0x0
+    void* Data_Size; // +0x8
+    void* Data_Policy; // +0x10
 };
 
 
-Object* Scaleform_ArrayBase_ctor_uint64_4(Object* apArg1)
+Scaleform_ArrayBase* Scaleform_ArrayBase_ctor_uint64_4(Scaleform_ArrayBase* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->Data_Data = 0;
+    apArg1->Data_Size = 0;
+    apArg1->Data_Policy = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayBase_ctor_uint64_4
@@ -72,139 +72,139 @@ struct Object;
 
 struct Object
 {
-    void* m0; // +0x0
+    void* Capacity; // +0x0
 };
 
 
 Object* Scaleform_ArrayConstPolicy_4_4_0_ctor(Object* apArg1)
 {
-    apArg1->m0 = 0;
+    apArg1->Capacity = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayConstPolicy_4_4_0_ctor
 
 // @f4 0x142137490  Scaleform/kernel/sf_array.h:219
 namespace ns_Scaleform_ArrayData_ctor_TextureFormat {
-struct Object;
+struct Scaleform_ArrayData;
 
-struct Object
+struct Scaleform_ArrayData
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* Data; // +0x0
+    void* Size; // +0x8
+    void* Policy; // +0x10
 };
 
 
-Object* Scaleform_ArrayData_ctor_TextureFormat(Object* apArg1)
+Scaleform_ArrayData* Scaleform_ArrayData_ctor_TextureFormat(Scaleform_ArrayData* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->Data = 0;
+    apArg1->Size = 0;
+    apArg1->Policy = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayData_ctor_TextureFormat
 
 // @f4 0x1421374b0  Scaleform/kernel/sf_array.h:219
 namespace ns_Scaleform_ArrayData_ctor_uint64_4 {
-struct Object;
+struct Scaleform_ArrayData;
 
-struct Object
+struct Scaleform_ArrayData
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* Data; // +0x0
+    void* Size; // +0x8
+    void* Policy; // +0x10
 };
 
 
-Object* Scaleform_ArrayData_ctor_uint64_4(Object* apArg1)
+Scaleform_ArrayData* Scaleform_ArrayData_ctor_uint64_4(Scaleform_ArrayData* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->Data = 0;
+    apArg1->Size = 0;
+    apArg1->Policy = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayData_ctor_uint64_4
 
 // @f4 0x1421374d0  Scaleform/kernel/sf_array.h:88
 namespace ns_Scaleform_ArrayDataBase_ctor_TextureFormat {
-struct Object;
+struct Scaleform_ArrayDataBase;
 
-struct Object
+struct Scaleform_ArrayDataBase
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* Data; // +0x0
+    void* Size; // +0x8
+    void* Policy; // +0x10
 };
 
 
-Object* Scaleform_ArrayDataBase_ctor_TextureFormat(Object* apArg1)
+Scaleform_ArrayDataBase* Scaleform_ArrayDataBase_ctor_TextureFormat(Scaleform_ArrayDataBase* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->Data = 0;
+    apArg1->Size = 0;
+    apArg1->Policy = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ctor_TextureFormat
 
 // @f4 0x1421374f0  Scaleform/kernel/sf_array.h:88
 namespace ns_Scaleform_ArrayDataBase_ctor_uint64 {
-struct Object;
+struct Scaleform_ArrayDataBase;
 
-struct Object
+struct Scaleform_ArrayDataBase
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* Data; // +0x0
+    void* Size; // +0x8
+    void* Policy; // +0x10
 };
 
 
-Object* Scaleform_ArrayDataBase_ctor_uint64(Object* apArg1)
+Scaleform_ArrayDataBase* Scaleform_ArrayDataBase_ctor_uint64(Scaleform_ArrayDataBase* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->Data = 0;
+    apArg1->Size = 0;
+    apArg1->Policy = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ctor_uint64
 
 // @f4 0x142137510  Scaleform/kernel/sf_array.h:873
 namespace ns_Scaleform_ArrayLH_ctor_TextureFormat {
-struct Object;
+struct Scaleform_ArrayLH_Scaleform_Render_TextureFormat_ptr_2;
 
-struct Object
+struct Scaleform_ArrayLH_Scaleform_Render_TextureFormat_ptr_2
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* Data_Data; // +0x0
+    void* Data_Size; // +0x8
+    void* Data_Policy; // +0x10
 };
 
 
-Object* Scaleform_ArrayLH_ctor_TextureFormat(Object* apArg1)
+Scaleform_ArrayLH_Scaleform_Render_TextureFormat_ptr_2* Scaleform_ArrayLH_ctor_TextureFormat(Scaleform_ArrayLH_Scaleform_Render_TextureFormat_ptr_2* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->Data_Data = 0;
+    apArg1->Data_Size = 0;
+    apArg1->Data_Policy = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayLH_ctor_TextureFormat
 
 // @f4 0x142137530  Scaleform/kernel/sf_array.h:873
 namespace ns_Scaleform_ArrayLH_ctor_uint64 {
-struct Object;
+struct Scaleform_ArrayLH;
 
-struct Object
+struct Scaleform_ArrayLH
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* Data_Data; // +0x0
+    void* Data_Size; // +0x8
+    void* Data_Policy; // +0x10
 };
 
 
-Object* Scaleform_ArrayLH_ctor_uint64(Object* apArg1)
+Scaleform_ArrayLH* Scaleform_ArrayLH_ctor_uint64(Scaleform_ArrayLH* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->Data_Data = 0;
+    apArg1->Data_Size = 0;
+    apArg1->Data_Policy = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayLH_ctor_uint64
@@ -331,19 +331,19 @@ extern const void* const Scaleform_RefCountImplCore_vftable[];
 struct TextureManagerLocks
 {
     const void* const* vtable;
-    volatile uint32_t refCount;
+    volatile uint32_t RefCount;
     uint32_t unk0C;
-    void* unk10;
+    void* pManager;
     uint64_t ImageLock_cs_DebugInfo;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t ImageLock_cs_OwningThread;
+    uint64_t ImageLock_cs_LockSemaphore;
+    uint64_t ImageLock_cs_SpinCount;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t TextureMutex_pHandlers;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t TextureMutex_pImpl;
     uint64_t TextureInitWC;
 };
 
@@ -353,9 +353,9 @@ void Scaleform_WaitCondition_ctor(void* object);
 
 void* Scaleform_Render_TextureManagerLocks_ctor(TextureManagerLocks* object, void* pmanager)
 {
-    object->unk10 = pmanager;
+    object->pManager = pmanager;
     object->vtable = Scaleform_RefCountImplCore_vftable;
-    object->refCount = 1;
+    object->RefCount = 1;
     object->vtable = &Scaleform_Render_TextureManagerLocks_vftable;
     Scaleform_Lock_ctor(&object->ImageLock_cs_DebugInfo, 0);
     Scaleform_Mutex_ctor(&object->unk40, 1, 0);
@@ -443,13 +443,13 @@ extern void Scaleform_RefCountImpl_Release(void* ptr);
 
 struct ImageUpdateQueue {
     void** Queue_Data_Data;
-    uint64_t count;
+    uint64_t Queue_Data_Size;
 };
 
 void Scaleform_Render_ImageUpdateQueue_dtor(ImageUpdateQueue* array)
 {
     uint32_t i = 0;
-    if (array->count > 0) {
+    if (array->Queue_Data_Size > 0) {
         do {
             uintptr_t value = (uintptr_t)array->Queue_Data_Data[i];
             if (value & 1) {
@@ -460,7 +460,7 @@ void Scaleform_Render_ImageUpdateQueue_dtor(ImageUpdateQueue* array)
                 Scaleform_RefCountImpl_Release((void*)value);
             }
             ++i;
-        } while ((uint64_t)i < array->count);
+        } while ((uint64_t)i < array->Queue_Data_Size);
     }
     void** vtable = *(void***)Scaleform_Memory_pGlobalHeap;
     void (*freeFn)(void*, void*) = *(void (**)(void*, void*))((uint8_t*)vtable + 0x60);
@@ -487,9 +487,9 @@ struct MemoryHeap
     virtual void Free(void* ptr) = 0;
 };
 
-struct RefCounter
+struct Scaleform_Render_Palette
 {
-    long refCount;
+    long RefCount;
 };
 
 struct Texture
@@ -509,14 +509,14 @@ struct RawImage
 {
     const void* const* vtable;
     uint64_t unk08;
-    Texture* binding;
-    uint64_t unk18;
-    void* unk20;
+    Texture* pTexture;
+    uint64_t pUpdateSync;
+    void* pInverseMatrix;
     uint64_t unk28;
-    uint8_t flags;
-    void* data;
-    RefCounter* counter;
-    uint8_t inlineData[0x20];
+    uint8_t Data_Flags;
+    void* Data_pPlanes;
+    Scaleform_Render_Palette* Data_pPalette;
+    uint8_t Data_Plane0[0x20];
 };
 
 extern const void* const Scaleform_Render_RawImage_vftable[];
@@ -533,31 +533,31 @@ RawImage* Scaleform_Render_RawImage_dtor(RawImage* object)
     object->vtable = Scaleform_Render_RawImage_vftable;
     Scaleform_Render_RawImage_freeData(object);
 
-    uint8_t flags = object->flags;
+    uint8_t flags = object->Data_Flags;
     if (flags & 2) {
-        void* oldData = object->data;
-        object->flags = flags & 0xFD;
+        void* oldData = object->Data_pPlanes;
+        object->Data_Flags = flags & 0xFD;
         Scaleform_Memory_pGlobalHeap->Free(oldData);
     }
 
-    object->data = &object->inlineData;
+    object->Data_pPlanes = &object->Data_Plane0;
 
-    RefCounter* counter = (&object->counter)[0];
+    Scaleform_Render_Palette* counter = (&object->Data_pPalette)[0];
     if (counter != 0) {
-        if (_InterlockedDecrement(&counter->refCount) == 0)
+        if (_InterlockedDecrement(&counter->RefCount) == 0)
             Scaleform_Memory_pGlobalHeap->Free(counter);
     }
 
     Texture* previous = 0;
     object->vtable = Scaleform_Render_Image_vftable;
-    previous = (Texture*)_InterlockedExchangePointer(reinterpret_cast<void**>(&object->binding), previous);
+    previous = (Texture*)_InterlockedExchangePointer(reinterpret_cast<void**>(&object->pTexture), previous);
 
     if (previous != 0) {
         previous->unk40();
         Scaleform_RefCountImpl_Release(previous);
     }
 
-    void* extra = object->unk20;
+    void* extra = object->pInverseMatrix;
     if (extra != 0)
         Scaleform_Memory_pGlobalHeap->Free(extra);
 
@@ -617,7 +617,7 @@ void Scaleform_RefCountImplCore_dtor(void* obj);
 struct TextureManagerLocks {
     void* vtable;
     uint8_t unk08[0x60];
-    void* unk68;
+    void* TextureInitWC;
 };
 
 void Scaleform_Render_TextureManagerLocks_dtor(TextureManagerLocks* object)
@@ -713,7 +713,7 @@ namespace ns_Scaleform_Ptr_Scaleform_Render_Palette_operator_assign_Render_Image
 struct LocalObject;
 
 struct RefObject {
-    long refCount;
+    long RefCount;
 };
 
 struct MemoryHeap {
@@ -737,10 +737,10 @@ extern LocalObject* Scaleform_Memory_pGlobalHeap;
 RefObject** Scaleform_Ptr_Scaleform_Render_Palette_operator_assign_Render_Image(RefObject** slot, RefObject* psrc)
 {
     if (psrc != 0)
-        _InterlockedExchangeAdd(&psrc->refCount, 1);
+        _InterlockedExchangeAdd(&psrc->RefCount, 1);
 
     RefObject* old = *slot;
-    if (old != 0 && _InterlockedDecrement(&old->refCount) == 0)
+    if (old != 0 && _InterlockedDecrement(&old->RefCount) == 0)
         (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(old);
 
     *slot = psrc;
@@ -756,15 +756,15 @@ struct RefTarget {
 };
 
 struct RefHolder {
-    RefTarget* target;
+    RefTarget* pObject;
 };
 
 RefHolder* Scaleform_Ptr_Scaleform_Render_RawImage_operator_assign_Render_Image(RefHolder* holder, RefTarget* value)
 {
-    RefTarget* current = holder->target;
+    RefTarget* current = holder->pObject;
     if (current)
         current->Release();
-    holder->target = value;
+    holder->pObject = value;
     return holder;
 }
 
@@ -1359,10 +1359,10 @@ class Palette
 {
 public:
     uint8_t unknown000[4];
-    uint16_t unknown004;
-    uint8_t unknown006;
+    uint16_t ColorCount;
+    uint8_t HasAlphaFlag;
     uint8_t unknown007;
-    uint32_t unknown008[1];
+    uint32_t Colors[1];
 
     bool Scaleform_Render_Palette_operator_eq(const Palette& other) const;
 };
@@ -1373,9 +1373,9 @@ public:
 
 bool Scaleform::Render::Palette::Scaleform_Render_Palette_operator_eq(const Palette& other) const
 {
-    if (unknown004 == other.unknown004 &&
-        unknown006 == other.unknown006 &&
-        memcmp_2(unknown008, other.unknown008, unknown004 * sizeof(uint32_t)) == 0)
+    if (ColorCount == other.ColorCount &&
+        HasAlphaFlag == other.HasAlphaFlag &&
+        memcmp_2(Colors, other.Colors, ColorCount * sizeof(uint32_t)) == 0)
         return true;
     return false;
 }
@@ -1391,14 +1391,14 @@ class Palette
 {
 public:
     int RefCount;
-    unsigned short NumColors;
-    bool HasAlpha;
+    unsigned short ColorCount;
+    bool HasAlphaFlag;
     unsigned int Colors[1];
 
     bool operator==(const Palette& other) const
     {
-        return NumColors == other.NumColors && HasAlpha == other.HasAlpha &&
-               memcmp(Colors, other.Colors, NumColors * sizeof(unsigned int)) == 0;
+        return ColorCount == other.ColorCount && HasAlphaFlag == other.HasAlphaFlag &&
+               memcmp(Colors, other.Colors, ColorCount * sizeof(unsigned int)) == 0;
     }
     bool operator!=(const Palette& other) const;
 };
@@ -1619,7 +1619,7 @@ struct MemoryHeap;
 struct ImageUpdate
 {
     uint8_t pad0[0x10];
-    RefCountVImpl* m10; // +0x10
+    RefCountVImpl* pImage; // +0x10
 };
 
 struct RefCountVImpl
@@ -1651,9 +1651,9 @@ void Scaleform_RefCountImplCore_dtor(void*);
 
 void* Scaleform_Render_ImageUpdate_scalar_deleting_dtor(ImageUpdate* apArg1, int apArg2)
 {
-    if (apArg1->m10 != 0)
+    if (apArg1->pImage != 0)
     {
-        apArg1->m10->vf2(apArg2);
+        apArg1->pImage->vf2(apArg2);
     }
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
@@ -1918,9 +1918,9 @@ struct Image_138c80
 
 struct ImageUpdateQueueData
 {
-    void* data;
-    uint64_t size;
-    uint64_t capacity;
+    void* Queue_Data_Data;
+    uint64_t Queue_Data_Size;
+    uint64_t Queue_Data_Policy;
 };
 
 struct ImageUpdateQueue
@@ -1939,24 +1939,24 @@ namespace Render {
 
 void ImageUpdateQueue::Add(Image_138c80* pimage)
 {
-    uint64_t oldSize = Queue.size;
+    uint64_t oldSize = Queue.Queue_Data_Size;
     uint64_t newSize = oldSize + 1;
     uint64_t value = reinterpret_cast<uint64_t>(pimage) | 1;
 
     if (newSize < oldSize) {
-        uint64_t halfCapacity = Queue.capacity >> 1;
+        uint64_t halfCapacity = Queue.Queue_Data_Policy >> 1;
         if (newSize < halfCapacity) {
             Scaleform_ArrayDataBase_Reserve_72_4(&Queue, this, newSize);
         }
     }
     else {
-        if (newSize > Queue.capacity) {
+        if (newSize > Queue.Queue_Data_Policy) {
             Scaleform_ArrayDataBase_Reserve_72_4(&Queue, this, newSize + (newSize >> 2));
         }
     }
 
-    uint64_t* entry = reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(Queue.data) + newSize * 8 - 8);
-    Queue.size = newSize;
+    uint64_t* entry = reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(Queue.Queue_Data_Data) + newSize * 8 - 8);
+    Queue.Queue_Data_Size = newSize;
     if (entry)
         *entry = value;
 
@@ -1970,9 +1970,9 @@ void ImageUpdateQueue::Add(Image_138c80* pimage)
 // @f4 0x142138d10  Scaleform/render/Render_Image.cpp:1506
 namespace ns_Scaleform_Render_ImageUpdateQueue_Add_ImageUpdate {
 struct ImageUpdateQueue {
-    void** data;
-    uint64_t size;
-    uint64_t capacity;
+    void** Queue_Data_Data;
+    uint64_t Queue_Data_Size;
+    uint64_t Queue_Data_Policy;
     void* Add(void* item);
 };
 
@@ -1981,18 +1981,18 @@ void* Scaleform_RefCountImpl_AddRef(void* item);
 
 void* ImageUpdateQueue::Add(void* pupdate)
 {
-    uint64_t size = this->size;
+    uint64_t size = this->Queue_Data_Size;
     uint64_t newSize = size + 1;
 
     if (newSize < size) {
-        if (newSize < capacity / 2)
+        if (newSize < Queue_Data_Policy / 2)
             Scaleform_ArrayDataBase_Reserve_72_4(this, this, newSize);
-    } else if (newSize > capacity) {
+    } else if (newSize > Queue_Data_Policy) {
         Scaleform_ArrayDataBase_Reserve_72_4(this, this, newSize + newSize / 4);
     }
 
-    void** data = this->data;
-    this->size = newSize;
+    void** data = this->Queue_Data_Data;
+    this->Queue_Data_Size = newSize;
     void** slot = data + newSize - 1;
     if (slot)
         *slot = pupdate;
@@ -2021,7 +2021,7 @@ class TextureManager
 {
 public:
     char pad[0x40];
-    TextureManagerPart* pPart40;
+    TextureManagerPart* pTextureCache;
 };
 
 class TextureManagerLocks
@@ -2051,7 +2051,7 @@ void Texture::ApplyTexture(unsigned int stage, const ImageFillMode& fillMode)
 {
     if (State == State_Lost)
         V1();
-    TextureManagerPart* part = GetManager()->pPart40;
+    TextureManagerPart* part = GetManager()->pTextureCache;
     if (part)
         part->V5(this);
 }
@@ -2098,7 +2098,7 @@ struct TextureManager : FieldBase
     virtual void unknown030();
     virtual void unknown038();
     virtual void ProcessQueues();
-    Child* child;
+    Child* pTextureCache;
 };
 
 }
@@ -2107,7 +2107,7 @@ struct TextureManager : FieldBase
 void Scaleform_Render_TextureManager_BeginFrame(Scaleform::Render::TextureManager* object)
 {
     object->ProcessQueues();
-    Scaleform::Render::Child* child = object->child;
+    Scaleform::Render::Child* child = object->pTextureCache;
     if (child != NULL)
         child->BeginFrame();
 }
@@ -2134,8 +2134,8 @@ class ImageSwizzler;
 struct ImagePlane
 {
     unsigned char* pReserved00;   // 0x00
-    __int64        Stride;        // 0x08
-    unsigned char* pReserved10;   // 0x10
+    __int64        Pitch;        // 0x08
+    unsigned char* DataSize;   // 0x10
     unsigned char* pData;         // 0x18
 };
 
@@ -2148,7 +2148,7 @@ public:
 
 struct ImageSwizzlerContext
 {
-    ImageSwizzler*  pSwizzler;         // 0x00
+    ImageSwizzler*  Swizzler;         // 0x00
     unsigned char*  pCurrentScanline;  // 0x08
     ImageData*      pImage;            // 0x10
     unsigned int    CachedBlockY;      // 0x18
@@ -2165,7 +2165,7 @@ public:
 void ImageSwizzler::CacheScanline(ImageSwizzlerContext& ctx, unsigned int y)
 {
     const ImagePlane* pPlane = ctx.pImage->pPlanes;
-    ctx.pCurrentScanline = pPlane->pData + pPlane->Stride * y;
+    ctx.pCurrentScanline = pPlane->pData + pPlane->Pitch * y;
 }
 
 } // namespace Render
@@ -2191,29 +2191,29 @@ struct MemoryHeap
     virtual void Free(void* pointer);
 };
 
-struct Object
+struct Scaleform_ArrayBase
 {
-    void* pointer;
-    uint64_t unknown008;
-    uint64_t unknown010;
+    void* Data_Data;
+    uint64_t Data_Size;
+    uint64_t Data_Policy;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayBase_Clear_TextureFormat(Object* object)
+void Scaleform_ArrayBase_Clear_TextureFormat(Scaleform_ArrayBase* object)
 {
-    if (object->unknown008 <= 0ull || (object->unknown010 & ~1ull) <= 0ull)
+    if (object->Data_Size <= 0ull || (object->Data_Policy & ~1ull) <= 0ull)
     {
-        object->unknown008 = 0ull;
+        object->Data_Size = 0ull;
         return;
     }
-    if (object->pointer != NULL)
+    if (object->Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
-        object->pointer = NULL;
+        Scaleform_Memory_pGlobalHeap->Free(object->Data_Data);
+        object->Data_Data = NULL;
     }
-    object->unknown010 = 0ull;
-    object->unknown008 = 0ull;
+    object->Data_Policy = 0ull;
+    object->Data_Size = 0ull;
 }
 }   // namespace ns_Scaleform_ArrayBase_Clear_TextureFormat
 
@@ -2240,21 +2240,21 @@ struct MemoryHeap
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-struct Object
+struct Scaleform_ArrayBase
 {
-    void* data;
-    uint64_t count;
-    uint64_t capacity;
+    void* Data_Data;
+    uint64_t Data_Size;
+    uint64_t Data_Policy;
 };
 
-void Scaleform_ArrayBase_Clear_uint64_72(Object* object)
+void Scaleform_ArrayBase_Clear_uint64_72(Scaleform_ArrayBase* object)
 {
-    if (object->count <= 0ull || (object->capacity & ~1ull) <= 0ull)
+    if (object->Data_Size <= 0ull || (object->Data_Policy & ~1ull) <= 0ull)
     {
-        object->count = 0ull;
+        object->Data_Size = 0ull;
         return;
     }
-    void* pointer = object->data;
+    void* pointer = object->Data_Data;
     void* result;
     if (pointer != NULL)
     {
@@ -2265,18 +2265,18 @@ void Scaleform_ArrayBase_Clear_uint64_72(Object* object)
         uint32_t policy = 0x48u;
         result = Scaleform_Memory_pGlobalHeap->unknown070(object, 0x20u, &policy);
     }
-    object->data = result;
-    object->capacity = 4ull;
-    object->count = 0ull;
+    object->Data_Data = result;
+    object->Data_Policy = 4ull;
+    object->Data_Size = 0ull;
 }
 }   // namespace ns_Scaleform_ArrayBase_Clear_uint64_4
 
 // @f4 0x142138f80  Scaleform/kernel/SF_RefCount.h:521
 namespace ns_Scaleform_Ptr_Scaleform_Render_Palette_Clear {
 
-struct Owner
+struct Scaleform_Ptr_Scaleform_Render_Palette
 {
-    RefCountedBlock* block;
+    RefCountedBlock* pObject;
 };
 
 struct MemoryHeap
@@ -2298,12 +2298,12 @@ struct MemoryHeap
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_Ptr_Scaleform_Render_Palette_Clear(Owner* owner)
+void Scaleform_Ptr_Scaleform_Render_Palette_Clear(Scaleform_Ptr_Scaleform_Render_Palette* owner)
 {
-    RefCountedBlock* block = owner->block;
+    RefCountedBlock* block = owner->pObject;
     if (block != 0 && _InterlockedDecrement(&block->refCount) == 0)
         Scaleform_Memory_pGlobalHeap->Free(block);
-    owner->block = 0;
+    owner->pObject = 0;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Palette_Clear
 
@@ -2317,13 +2317,13 @@ struct Object4;
 struct ImageData
 {
     void* m0; // +0x0
-    unsigned char m8; // +0x8
-    unsigned char m9; // +0x9
-    unsigned short ma; // +0xa
+    unsigned char Flags; // +0x8
+    unsigned char LevelCount; // +0x9
+    unsigned short RawPlaneCount; // +0xa
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    Palette* m18; // +0x18
-    unsigned char m20; // +0x20
+    void* pPlanes; // +0x10
+    Palette* pPalette; // +0x18
+    unsigned char Plane0[0x20]; // +0x20
     void Clear();
 };
 
@@ -2346,7 +2346,7 @@ struct MemoryHeap
 
 struct Palette
 {
-    int m0; // +0x0
+    int RefCount; // +0x0
 };
 
 struct Object4
@@ -2362,27 +2362,27 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void ImageData::Clear()
 {
-    if ((m8 & 2) != 0)
+    if ((Flags & 2) != 0)
     {
-        void* value = m10;
-        m8 = m8 & 0xfd;
+        void* value = pPlanes;
+        Flags = Flags & 0xfd;
         Scaleform_Memory_pGlobalHeap->Free(value);
     }
-    m8 &= -5;
+    Flags &= -5;
     m0 = 0;
-    m9 = 0;
-    m10 = &m20;
-    (&ma)[0] = 1;
-    if (m18 != 0)
+    LevelCount = 0;
+    pPlanes = Plane0;
+    (&RawPlaneCount)[0] = 1;
+    if (pPalette != 0)
     {
-        void* value3 = m18;
-        if (_InterlockedDecrement((long*)&m18->m0) == 0)
+        void* value3 = pPalette;
+        if (_InterlockedDecrement((long*)&pPalette->RefCount) == 0)
         {
             Scaleform_Memory_pGlobalHeap->Free(value3);
         }
     }
-    m18 = 0;
-    Object4* sub = (Object4*)&m20;
+    pPalette = 0;
+    Object4* sub = (Object4*)Plane0;
     sub->m0 = 0;
     sub->m8 = 0;
     sub->m10 = 0;
@@ -2829,7 +2829,7 @@ struct TextureManager
         virtual void unknown000();
         virtual void unknown008();
         virtual void EndFrame();
-    }* callback;
+    }* pTextureCache;
 };
 
 }
@@ -2837,7 +2837,7 @@ struct TextureManager
 
 void Scaleform_Render_TextureManager_EndFrame(Scaleform::Render::TextureManager* object)
 {
-    Scaleform::Render::TextureManager::Callback* callback = object->callback;
+    Scaleform::Render::TextureManager::Callback* callback = object->pTextureCache;
     if (callback != NULL)
         callback->EndFrame();
 }
@@ -3113,7 +3113,7 @@ struct ImageData;
 
 struct ImageData
 {
-    int m0; // +0x0
+    int Format; // +0x0
     void GetBitsPerPixel();
 };
 
@@ -3121,7 +3121,7 @@ void Scaleform_Render_ImageData_GetFormatBitsPerPixel(int, int);
 
 void ImageData::GetBitsPerPixel()
 {
-    Scaleform_Render_ImageData_GetFormatBitsPerPixel(m0, 0);
+    Scaleform_Render_ImageData_GetFormatBitsPerPixel(Format, 0);
 }
 }   // namespace ns_Scaleform_Render_ImageData_GetBitsPerPixel
 
@@ -3151,8 +3151,8 @@ public:
     virtual unsigned __int64 GetBytes(int* memRegion) const;
 
     char pad08[0x28];
-    unsigned long ImgSizeW;     // 0x30
-    unsigned long ImgSizeH;     // 0x34
+    unsigned long ImgSize_Width;     // 0x30
+    unsigned long ImgSize_Height;     // 0x34
 };
 
 // src: PC_PDB_2019 0x14213a060
@@ -3160,8 +3160,8 @@ unsigned __int64 Texture::GetBytes(int* memRegion) const
 {
     if (memRegion)
         *memRegion = 1;
-    unsigned long w = ImgSizeW;
-    unsigned long h = ImgSizeH;
+    unsigned long w = ImgSize_Width;
+    unsigned long h = ImgSize_Height;
     ImageFormat fmt = GetFormat();
     unsigned int base = fmt & 0xfff;
     if (base == 0x32)
@@ -3180,13 +3180,13 @@ namespace ns_Scaleform_Render_RawImage_GetFormat {
 struct RawImage
 {
     char pad[40];
-    int f;
+    int Data_Format;
     int Scaleform_Render_RawImage_GetFormat();
 };
 
 int RawImage::Scaleform_Render_RawImage_GetFormat()
 {
-    return f;
+    return Data_Format;
 }
 }   // namespace ns_Scaleform_Render_RawImage_GetFormat
 
@@ -3198,7 +3198,7 @@ struct Image;
 struct SubImage
 {
     uint8_t pad0[0x28];
-    Image* m28; // +0x28
+    Image* pImage; // +0x28
 };
 
 struct Image
@@ -3213,7 +3213,7 @@ struct Image
 
 void Scaleform_Render_SubImage_GetFormat(SubImage* apArg1)
 {
-    apArg1->m28->GetFormat();
+    apArg1->pImage->GetFormat();
 }
 }   // namespace ns_Scaleform_Render_SubImage_GetFormat
 
@@ -3222,13 +3222,13 @@ namespace ns_Scaleform_Render_TextureImage_GetFormat {
 struct TextureImage
 {
     char pad[40];
-    int f;
+    int Format;
     int Scaleform_Render_TextureImage_GetFormat();
 };
 
 int TextureImage::Scaleform_Render_TextureImage_GetFormat()
 {
-    return f;
+    return Format;
 }
 }   // namespace ns_Scaleform_Render_TextureImage_GetFormat
 
@@ -3453,20 +3453,20 @@ struct ImagePlane;
 struct ImageData
 {
     uint8_t pad0[0x10];
-    ImagePlane* m10; // +0x10
+    ImagePlane* pPlanes; // +0x10
     int GetHeight();
 };
 
 struct ImagePlane
 {
     uint8_t pad0[0x4];
-    int m4; // +0x4
+    int Height; // +0x4
 };
 
 
 int ImageData::GetHeight()
 {
-    return m10->m4;
+    return pPlanes->Height;
 }
 }   // namespace ns_Scaleform_Render_ImageData_GetHeight
 
@@ -3632,16 +3632,16 @@ struct Image
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    Transform* transform;
+    uint64_t pTexture;
+    uint64_t pUpdateSync;
+    Transform* pInverseMatrix;
 };
 
 void Scaleform_Render_Matrix2x4_float_Invert(Transform* out);
 
 void Scaleform_Render_Image_GetMatrix(Image* node, Transform* mat)
 {
-    Transform* transform = node->transform;
+    Transform* transform = node->pInverseMatrix;
     if (transform != 0)
     {
         *mat = *transform;
@@ -3669,7 +3669,7 @@ struct Object3;
 struct Image
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    Object2* pInverseMatrix; // +0x20
 };
 
 struct Object2
@@ -3699,10 +3699,10 @@ struct Object3
 
 bool Scaleform_Render_Image_GetMatrixInverse(Image* apArg1, Object3* mat)
 {
-    if (apArg1->m20 != 0)
+    if (apArg1->pInverseMatrix != 0)
     {
-        Object2* value = apArg1->m20;
-        mat->m0 = apArg1->m20->m0;
+        Object2* value = apArg1->pInverseMatrix;
+        mat->m0 = apArg1->pInverseMatrix->m0;
         mat->m4 = value->m4;
         mat->m8 = value->m8;
         mat->mc = value->mc;
@@ -3711,7 +3711,7 @@ bool Scaleform_Render_Image_GetMatrixInverse(Image* apArg1, Object3* mat)
         mat->m18 = value->m18;
         mat->m1c = value->m1c;
     }
-    return (apArg1->m20 != 0);
+    return (apArg1->pInverseMatrix != 0);
 }
 }   // namespace ns_Scaleform_Render_Image_GetMatrixInverse
 
@@ -4242,8 +4242,8 @@ public:
     unsigned int GetMipmapCount() const;
 
     uint8_t unknown000[0x3c];
-    uint8_t mipmapCount;
-    uint8_t unknown03d;
+    uint8_t MipLevels;
+    uint8_t TextureCount;
     uint8_t flags;
 };
 
@@ -4251,7 +4251,7 @@ unsigned int Texture::GetMipmapCount() const
 {
     if (flags & 2)
         return 1;
-    return mipmapCount;
+    return MipLevels;
 }
 
 } }
@@ -4447,21 +4447,21 @@ enum ImageFormat {
 };
 
 struct ImagePlane {
-    uint32_t unknown000;
-    uint32_t unknown004;
-    uint64_t unknown008;
-    uint64_t unknown010;
-    uint64_t unknown018;
+    uint32_t Width;
+    uint32_t Height;
+    uint64_t Pitch;
+    uint64_t DataSize;
+    uint64_t pData;
 
     void GetMipLevel(ImageFormat format, unsigned int level, ImagePlane* outPlane, unsigned int index) const;
 };
 
 struct ImageData {
-    ImageFormat format;
+    ImageFormat Format;
     uint8_t unknown004[0x6];
-    uint16_t count;
+    uint16_t RawPlaneCount;
     uint8_t unknown00c[0x4];
-    ImagePlane* planes;
+    ImagePlane* pPlanes;
 };
 
 }
@@ -4469,17 +4469,17 @@ struct ImageData {
 
 void Scaleform_Render_ImageData_GetPlane(const Scaleform::Render::ImageData* image, unsigned int index, Scaleform::Render::ImagePlane* pplane)
 {
-    if (index < image->count) {
-        const Scaleform::Render::ImagePlane* source = &image->planes[index];
-        pplane->unknown000 = source->unknown000;
-        pplane->unknown004 = source->unknown004;
-        pplane->unknown008 = source->unknown008;
-        pplane->unknown010 = source->unknown010;
-        pplane->unknown018 = source->unknown018;
+    if (index < image->RawPlaneCount) {
+        const Scaleform::Render::ImagePlane* source = &image->pPlanes[index];
+        pplane->Width = source->Width;
+        pplane->Height = source->Height;
+        pplane->Pitch = source->Pitch;
+        pplane->DataSize = source->DataSize;
+        pplane->pData = source->pData;
     } else {
-        unsigned int level = index / image->count;
-        unsigned int planeIndex = index % image->count;
-        image->planes[planeIndex].GetMipLevel(image->format, level, pplane, planeIndex);
+        unsigned int level = index / image->RawPlaneCount;
+        unsigned int planeIndex = index % image->RawPlaneCount;
+        image->pPlanes[planeIndex].GetMipLevel(image->Format, level, pplane, planeIndex);
     }
 }
 }   // namespace ns_Scaleform_Render_ImageData_GetPlane
@@ -4488,20 +4488,20 @@ void Scaleform_Render_ImageData_GetPlane(const Scaleform::Render::ImageData* ima
 struct Dims
 {
     uint64_t unk00;
-    uint8_t flags;
-    uint8_t count;
-    uint16_t size;
+    uint8_t Flags;
+    uint8_t LevelCount;
+    uint16_t RawPlaneCount;
 };
 
 int Scaleform_Render_ImageData_GetPlaneCount(const Dims* dims)
 {
     int count;
-    if ((dims->flags & 1) != 0)
-        count = dims->count;
+    if ((dims->Flags & 1) != 0)
+        count = dims->LevelCount;
     else
         count = 1;
 
-    int size = dims->size;
+    int size = dims->RawPlaneCount;
     return size * count;
 }
 
@@ -4511,13 +4511,13 @@ struct ImageData
 {
     uint64_t unk00;
     uint64_t unk08;
-    void* entries;
+    void* pPlanes;
     void* GetPlaneRef(uint32_t index);
 };
 
 void* ImageData::GetPlaneRef(uint32_t plane)
 {
-    return (uint8_t*)entries + (uint64_t)plane * 32;
+    return (uint8_t*)pPlanes + (uint64_t)plane * 32;
 }
 }   // namespace ns_Scaleform_Render_ImageData_GetPlaneRef
 
@@ -4527,45 +4527,45 @@ struct ImageData
 {
     uint64_t unk00;
     uint64_t unk08;
-    void* entries;
+    void* pPlanes;
     void* GetPlaneRef(uint32_t index);
 };
 
 void* ImageData::GetPlaneRef(uint32_t plane)
 {
-    return (uint8_t*)entries + (uint64_t)plane * 32;
+    return (uint8_t*)pPlanes + (uint64_t)plane * 32;
 }
 }   // namespace ns_Scaleform_Render_ImageData_GetPlaneRef_2
 
 // @f4 0x14213ada0  Scaleform/kernel/SF_RefCount.h:530
 namespace ns_Scaleform_Ptr_Scaleform_Render_Palette_GetPtr {
-struct Obj
+struct Scaleform_Ptr_Scaleform_Render_Palette
 {
-    void* f;
+    void* pObject;
     void* Scaleform_Ptr_Scaleform_Render_Palette_GetPtr();
 };
 
-void* Obj::Scaleform_Ptr_Scaleform_Render_Palette_GetPtr()
+void* Scaleform_Ptr_Scaleform_Render_Palette::Scaleform_Ptr_Scaleform_Render_Palette_GetPtr()
 {
-    return f;
+    return pObject;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Palette_GetPtr
 
 // @f4 0x14213adb0  Scaleform/render/Render_Image.h:1774
 namespace ns_Scaleform_Render_SubImage_GetRect {
-struct Object;
-struct Object2;
+struct Scaleform_Render_SubImage;
+struct Scaleform_Render_Rect_unsigned_long;
 
-struct Object
+struct Scaleform_Render_SubImage
 {
     uint8_t pad0[0x30];
-    int m30; // +0x30
-    int m34; // +0x34
-    int m38; // +0x38
-    int m3c; // +0x3c
+    int SubRect_x1; // +0x30
+    int SubRect_y1; // +0x34
+    int SubRect_x2; // +0x38
+    int SubRect_y2; // +0x3c
 };
 
-struct Object2
+struct Scaleform_Render_Rect_unsigned_long
 {
     int m0; // +0x0
     int m4; // +0x4
@@ -4574,12 +4574,12 @@ struct Object2
 };
 
 
-Object2* Scaleform_Render_SubImage_GetRect(Object* apArg1, Object2* apArg2)
+Scaleform_Render_Rect_unsigned_long* Scaleform_Render_SubImage_GetRect(Scaleform_Render_SubImage* apArg1, Scaleform_Render_Rect_unsigned_long* apArg2)
 {
-    apArg2->m0 = apArg1->m30;
-    apArg2->m4 = apArg1->m34;
-    apArg2->m8 = apArg1->m38;
-    apArg2->mc = apArg1->m3c;
+    apArg2->m0 = apArg1->SubRect_x1;
+    apArg2->m4 = apArg1->SubRect_y1;
+    apArg2->m8 = apArg1->SubRect_x2;
+    apArg2->mc = apArg1->SubRect_y2;
     return apArg2;
 }
 }   // namespace ns_Scaleform_Render_SubImage_GetRect
@@ -4638,14 +4638,14 @@ int64_t Scaleform_Render_ImageData_GetScanline(layout::Render_ImageData* self,ui
 namespace ns_Scaleform_Render_ImagePlane_GetScanline {
 struct ImagePlane {
     uint64_t unk00;
-    uint64_t stride;
-    uint64_t unk10;
-    uint8_t* base;
+    uint64_t Pitch;
+    uint64_t DataSize;
+    uint8_t* pData;
     uint8_t* GetScanline(uint32_t index);
 };
 
 uint8_t* ImagePlane::GetScanline(uint32_t y) {
-    return base + stride * y;
+    return pData + Pitch * y;
 }
 }   // namespace ns_Scaleform_Render_ImagePlane_GetScanline
 
@@ -4663,12 +4663,12 @@ public:
     virtual ~ConcreteFormFactory();
     virtual void *Scaleform_ArrayBase_GetSize_TextureFormat();
 
-    void *form;
+    void *Data_Size;
 };
 
 void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_TextureFormat()
 {
-    return form;
+    return Data_Size;
 }
 }   // namespace ns_Scaleform_ArrayBase_GetSize_TextureFormat
 
@@ -4686,12 +4686,12 @@ public:
     virtual ~ConcreteFormFactory();
     virtual void *Scaleform_ArrayBase_GetSize_uint64();
 
-    void *form;
+    void *Data_Size;
 };
 
 void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_uint64()
 {
-    return form;
+    return Data_Size;
 }
 }   // namespace ns_Scaleform_ArrayBase_GetSize_uint64
 
@@ -4713,107 +4713,107 @@ Scaleform_Render_Rect_unsigned_long_GetSize_Point& Scaleform_Render_Rect_unsigne
 
 // @f4 0x14213ae60  Scaleform/render/Render_Image.h:665
 namespace ns_Scaleform_Render_ImageData_GetSize {
-struct Object;
-struct Object2;
-struct Object3;
+struct Scaleform_Render_ImageData;
+struct Scaleform_Render_ImagePlane;
+struct Scaleform_Render_Size_unsigned_long;
 
-struct Object
+struct Scaleform_Render_ImageData
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    Scaleform_Render_ImagePlane* pPlanes; // +0x10
 };
 
-struct Object2
+struct Scaleform_Render_ImagePlane
 {
-    int m0; // +0x0
-    int m4; // +0x4
+    int Width; // +0x0
+    int Height; // +0x4
 };
 
-struct Object3
+struct Scaleform_Render_Size_unsigned_long
 {
-    int m0; // +0x0
-    int m4; // +0x4
+    int Width; // +0x0
+    int Height; // +0x4
 };
 
 
-Object3* Scaleform_Render_ImageData_GetSize(Object* apArg1, Object3* apArg2)
+Scaleform_Render_Size_unsigned_long* Scaleform_Render_ImageData_GetSize(Scaleform_Render_ImageData* apArg1, Scaleform_Render_Size_unsigned_long* apArg2)
 {
-    Object2* value = apArg1->m10;
-    apArg2->m0 = apArg1->m10->m0;
-    apArg2->m4 = value->m4;
+    Scaleform_Render_ImagePlane* value = apArg1->pPlanes;
+    apArg2->Width = apArg1->pPlanes->Width;
+    apArg2->Height = value->Height;
     return apArg2;
 }
 }   // namespace ns_Scaleform_Render_ImageData_GetSize
 
 // @f4 0x14213ae80  Scaleform/render/Render_Image.h:322
 namespace ns_Scaleform_Render_ImagePlane_GetSize {
-struct Object;
-struct Object2;
+struct Scaleform_Render_ImagePlane;
+struct Scaleform_Render_Size_unsigned_long;
 
-struct Object
+struct Scaleform_Render_ImagePlane
 {
-    int m0; // +0x0
-    int m4; // +0x4
+    int Width; // +0x0
+    int Height; // +0x4
 };
 
-struct Object2
+struct Scaleform_Render_Size_unsigned_long
 {
-    int m0; // +0x0
-    int m4; // +0x4
+    int Width; // +0x0
+    int Height; // +0x4
 };
 
 
-Object2* Scaleform_Render_ImagePlane_GetSize(Object* apArg1, Object2* apArg2)
+Scaleform_Render_Size_unsigned_long* Scaleform_Render_ImagePlane_GetSize(Scaleform_Render_ImagePlane* apArg1, Scaleform_Render_Size_unsigned_long* apArg2)
 {
-    apArg2->m0 = apArg1->m0;
-    apArg2->m4 = apArg1->m4;
+    apArg2->Width = apArg1->Width;
+    apArg2->Height = apArg1->Height;
     return apArg2;
 }
 }   // namespace ns_Scaleform_Render_ImagePlane_GetSize
 
 // @f4 0x14213ae90  Scaleform/render/Render_Image.h:1680
 namespace ns_Scaleform_Render_RawImage_GetSize {
-struct Object;
-struct Object2;
-struct Object3;
+struct Scaleform_Render_RawImage;
+struct Scaleform_Render_ImagePlane;
+struct Scaleform_Render_Size_unsigned_long;
 
-struct Object
+struct Scaleform_Render_RawImage
 {
     uint8_t pad0[0x38];
-    Object2* m38; // +0x38
+    Scaleform_Render_ImagePlane* Data_pPlanes; // +0x38
 };
 
-struct Object2
+struct Scaleform_Render_ImagePlane
 {
-    int m0; // +0x0
-    int m4; // +0x4
+    int Width; // +0x0
+    int Height; // +0x4
 };
 
-struct Object3
+struct Scaleform_Render_Size_unsigned_long
 {
-    int m0; // +0x0
-    int m4; // +0x4
+    int Width; // +0x0
+    int Height; // +0x4
 };
 
 
-Object3* Scaleform_Render_RawImage_GetSize(Object* apArg1, Object3* apArg2)
+Scaleform_Render_Size_unsigned_long* Scaleform_Render_RawImage_GetSize(Scaleform_Render_RawImage* apArg1, Scaleform_Render_Size_unsigned_long* apArg2)
 {
-    Object2* value = apArg1->m38;
-    apArg2->m0 = apArg1->m38->m0;
-    apArg2->m4 = value->m4;
+    Scaleform_Render_ImagePlane* value = apArg1->Data_pPlanes;
+    apArg2->Width = apArg1->Data_pPlanes->Width;
+    apArg2->Height = value->Height;
     return apArg2;
 }
 }   // namespace ns_Scaleform_Render_RawImage_GetSize
 
 // @f4 0x14213aeb0  Scaleform/render/Render_Image.h:1772
 namespace ns_Scaleform_Render_SubImage_GetSize {
-struct Object;
+struct Scaleform_Render_SubImage;
 struct Image;
 
-struct Object
+struct Scaleform_Render_SubImage
 {
     uint8_t pad0[0x28];
-    Image* m28; // +0x28
+    Image* pImage; // +0x28
 };
 
 struct Image
@@ -4827,36 +4827,36 @@ struct Image
 };
 
 
-void* Scaleform_Render_SubImage_GetSize(Object* apArg1, void* apArg2)
+void* Scaleform_Render_SubImage_GetSize(Scaleform_Render_SubImage* apArg1, void* apArg2)
 {
-    apArg1->m28->GetSize(apArg2);
+    apArg1->pImage->GetSize(apArg2);
     return apArg2;
 }
 }   // namespace ns_Scaleform_Render_SubImage_GetSize
 
 // @f4 0x14213aee0  Scaleform/render/Render_Image.h:1731
 namespace ns_Scaleform_Render_TextureImage_GetSize {
-struct Object;
-struct Object2;
+struct Scaleform_Render_TextureImage;
+struct Scaleform_Render_Size_unsigned_long;
 
-struct Object
+struct Scaleform_Render_TextureImage
 {
     uint8_t pad0[0x2c];
-    int m2c; // +0x2c
-    int m30; // +0x30
+    int Size_Width; // +0x2c
+    int Size_Height; // +0x30
 };
 
-struct Object2
+struct Scaleform_Render_Size_unsigned_long
 {
-    int m0; // +0x0
-    int m4; // +0x4
+    int Width; // +0x0
+    int Height; // +0x4
 };
 
 
-Object2* Scaleform_Render_TextureImage_GetSize(Object* apArg1, Object2* apArg2)
+Scaleform_Render_Size_unsigned_long* Scaleform_Render_TextureImage_GetSize(Scaleform_Render_TextureImage* apArg1, Scaleform_Render_Size_unsigned_long* apArg2)
 {
-    apArg2->m0 = apArg1->m2c;
-    apArg2->m4 = apArg1->m30;
+    apArg2->Width = apArg1->Size_Width;
+    apArg2->Height = apArg1->Size_Height;
     return apArg2;
 }
 }   // namespace ns_Scaleform_Render_TextureImage_GetSize
@@ -4909,14 +4909,14 @@ namespace Render
     struct TextureManagerLocks
     {
         const void* dispatch;
-        long refCount;
+        long RefCount;
         TextureManager* pManager;
     };
 
     struct Texture
     {
         const void* dispatch;
-        long refCount;
+        long RefCount;
         Texture* pPrev;
         Texture* pNext;
         TextureManagerLocks* pManagerLocks;
@@ -5040,9 +5040,9 @@ private:
     void* unk10;
     void* unk18;
     void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
+    void* ServiceCommandInstance_pManager;
+    void* RenderThreadId;
+    void* pRTCommandQueue;
     TextureCache* pTextureCache;
 };
 
@@ -5069,13 +5069,13 @@ struct Texture
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    TextureManagerLocks* unk20;
+    TextureManagerLocks* pManagerLocks;
     void* GetTextureManager();
 };
 
 void* Texture::GetTextureManager()
 {
-    TextureManagerLocks* inner = unk20;
+    TextureManagerLocks* inner = pManagerLocks;
     if (inner != 0)
         return inner->pManager;
     return inner;
@@ -5087,12 +5087,12 @@ namespace ns_Scaleform_Render_RawImage_GetUse {
 struct RawImage
 {
     char pad[44];
-    int f;
+    int Data_Use;
 };
 
 int Scaleform_Render_RawImage_GetUse(RawImage* p)
 {
-    return p->f;
+    return p->Data_Use;
 }
 }   // namespace ns_Scaleform_Render_RawImage_GetUse
 
@@ -5202,13 +5202,13 @@ namespace ns_Scaleform_Render_Palette_HasAlpha {
 struct Palette
 {
     char pad[6];
-    unsigned char f;
+    unsigned char HasAlphaFlag;
     unsigned char Scaleform_Render_Palette_HasAlpha();
 };
 
 unsigned char Palette::Scaleform_Render_Palette_HasAlpha()
 {
-    return f;
+    return HasAlphaFlag;
 }
 }   // namespace ns_Scaleform_Render_Palette_HasAlpha
 
@@ -5298,23 +5298,23 @@ namespace Scaleform
 // @f4 0x14213b3d0  Scaleform/render/Render_Image.cpp:88
 struct Size2D
 {
-    uint32_t width;
-    uint32_t height;
+    uint32_t Width;
+    uint32_t Height;
 };
 
 Size2D* Scaleform_Render_ImageSize_NextMipSize(Size2D* out, Size2D* in)
 {
-    uint32_t width = in->width >> 1;
+    uint32_t width = in->Width >> 1;
     if (width < 1)
         width = 1;
-    uint32_t height = in->height >> 1;
+    uint32_t height = in->Height >> 1;
     if (height < 1)
         height = 1;
 
-    in->width = width;
-    out->width = width;
-    in->height = height;
-    out->height = height;
+    in->Width = width;
+    out->Width = width;
+    in->Height = height;
+    out->Height = height;
 
     return out;
 }
@@ -5322,31 +5322,31 @@ Size2D* Scaleform_Render_ImageSize_NextMipSize(Size2D* out, Size2D* in)
 // @f4 0x14213b400  Scaleform/render/Render_Image.cpp:80
 struct SizePair
 {
-    uint32_t width;
-    uint32_t height;
+    uint32_t Width;
+    uint32_t Height;
 };
 
 SizePair* Scaleform_Render_ImageSize_RoundUpPow2(SizePair* result, const SizePair* source)
 {
-    result->width = 1;
-    result->height = 1;
+    result->Width = 1;
+    result->Height = 1;
 
-    uint32_t w = source->width;
+    uint32_t w = source->Width;
     if (w > 1)
     {
         uint32_t pow = 1;
         while (pow < w)
             pow += pow;
-        result->width = pow;
+        result->Width = pow;
     }
 
-    uint32_t h = source->height;
+    uint32_t h = source->Height;
     if (h > 1)
     {
         uint32_t pow = 1;
         while (pow < h)
             pow += pow;
-        result->height = pow;
+        result->Height = pow;
     }
 
     return result;
@@ -5359,29 +5359,29 @@ struct ImagePlane;
 
 struct ImageData
 {
-    int m0; // +0x0
+    int Format; // +0x0
     uint8_t pad4[0x4];
-    unsigned char m8; // +0x8
-    unsigned char m9; // +0x9
-    unsigned short ma; // +0xa
+    unsigned char Flags; // +0x8
+    unsigned char LevelCount; // +0x9
+    unsigned short RawPlaneCount; // +0xa
     uint8_t padc[0x4];
-    void* m10; // +0x10
+    void* pPlanes; // +0x10
     uint8_t pad18[0x8];
-    int m20; // +0x20
-    int m24; // +0x24
-    void* m28; // +0x28
-    void* m30; // +0x30
-    void* m38; // +0x38
+    int Plane0_Width; // +0x20
+    int Plane0_Height; // +0x24
+    void* Plane0_Pitch; // +0x28
+    void* Plane0_DataSize; // +0x30
+    void* Plane0_pData; // +0x38
     void Initialize(int apArg2, unsigned int apArg3, ImagePlane* apArg4, unsigned int apArg5, bool apArg6);
 };
 
 struct ImagePlane
 {
-    int m0; // +0x0
-    int m4; // +0x4
-    void* m8; // +0x8
-    void* m10; // +0x10
-    void* m18; // +0x18
+    int Width; // +0x0
+    int Height; // +0x4
+    void* Pitch; // +0x8
+    void* DataSize; // +0x10
+    void* pData; // +0x18
 };
 
 void Scaleform_Render_ImageData_Clear(void*, int, int, void*);
@@ -5389,21 +5389,21 @@ void Scaleform_Render_ImageData_Clear(void*, int, int, void*);
 void ImageData::Initialize(int format, unsigned int mipLevels, ImagePlane* pplanes, unsigned int planeCount, bool separateMipmaps)
 {
     Scaleform_Render_ImageData_Clear(this, format, mipLevels, pplanes);
-    m0 = format;
-    m9 = mipLevels;
-    ma = planeCount;
-    m10 = pplanes;
+    Format = format;
+    LevelCount = mipLevels;
+    RawPlaneCount = planeCount;
+    pPlanes = pplanes;
     if (separateMipmaps != 0)
     {
-        m8 |= 1;
+        Flags |= 1;
     }
     if (pplanes != 0 && planeCount == 1)
     {
-        m20 = pplanes->m0;
-        m24 = pplanes->m4;
-        m28 = pplanes->m8;
-        m30 = pplanes->m10;
-        m38 = pplanes->m18;
+        Plane0_Width = pplanes->Width;
+        Plane0_Height = pplanes->Height;
+        Plane0_Pitch = pplanes->Pitch;
+        Plane0_DataSize = pplanes->DataSize;
+        Plane0_pData = pplanes->pData;
     }
 }
 }   // namespace ns_Scaleform_Render_ImageData_Initialize_ImagePlane
@@ -5531,31 +5531,31 @@ struct TextureCache
     virtual void TextureCreation(Texture* object) = 0;
 };
 
-struct Unknown010
+struct Scaleform_Render_TextureManager
 {
     uint8_t unknown000[0x40];
-    TextureCache* unknown040;
+    TextureCache* pTextureCache;
 };
 
-struct Unknown020
+struct Scaleform_Render_TextureManagerLocks
 {
     uint8_t unknown000[0x10];
-    Unknown010* unknown010;
+    Scaleform_Render_TextureManager* pManager;
 };
 
 struct Texture
 {
     uint8_t unknown000[0x20];
-    Unknown020* unknown020;
+    Scaleform_Render_TextureManagerLocks* pManagerLocks;
     uint8_t unknown028[0x10];
-    uint32_t unknown038;
+    uint32_t State;
 };
 
 bool Scaleform_Render_Texture_Initialize(Texture* object)
 {
-    Unknown010* owner = object->unknown020 != NULL ? object->unknown020->unknown010 : NULL;
-    TextureCache* iface = owner->unknown040;
-    if (object->unknown038 == 2 && iface != NULL)
+    Scaleform_Render_TextureManager* owner = object->pManagerLocks != NULL ? object->pManagerLocks->pManager : NULL;
+    TextureCache* iface = owner->pTextureCache;
+    if (object->State == 2 && iface != NULL)
     {
         iface->TextureCreation(object);
     }
@@ -5586,7 +5586,7 @@ struct TextureManager
 {
     void* vtable;
     uint8_t unk08[0x38];
-    void* unk40;
+    void* pTextureCache;
 };
 
 struct OuterVTable
@@ -5619,7 +5619,7 @@ uint8_t Scaleform_Render_ImageSource_IsDecodeOnlyImageCompatible(ImageSource* ou
         InnerSubVTable* sub = *(InnerSubVTable**)inner;
         int value = outer->vtable->unk20(outer);
         int result = sub->unk18(args->pManager, value);
-        if (((~result) & args->Use & 0xc0) == 0 && (result & 0x100) != 0 && args->pManager->unk40 == 0)
+        if (((~result) & args->Use & 0xc0) == 0 && (result & 0x100) != 0 && args->pManager->pTextureCache == 0)
             return false;
     }
     return (args->Use & 0xc0) == 0;
@@ -5795,19 +5795,19 @@ struct ImageData;
 
 struct ImagePlane
 {
-    uint32_t field00;
-    uint32_t field04;
-    uint64_t field08;
-    uint64_t field10;
-    uint64_t field18;
+    uint32_t Width;
+    uint32_t Height;
+    uint64_t Pitch;
+    uint64_t DataSize;
+    uint64_t pData;
 };
 
 struct MappedTextureBase
 {
     uint8_t unk00[0x22];
-    uint16_t kind;
+    uint16_t Data_RawPlaneCount;
     uint8_t unk24[4];
-    ImagePlane* payload;
+    ImagePlane* Data_pPlanes;
 };
 
 struct TextureManager
@@ -5853,25 +5853,25 @@ struct Texture
     virtual uint32_t GetImageFormat() = 0;
 
     uint8_t unk08[0x18];
-    TextureManagerLocks* provider;
+    TextureManagerLocks* pManagerLocks;
     uint8_t unk28[0x14];
-    uint8_t count;
-    uint16_t code;
+    uint8_t MipLevels;
+    uint16_t Use;
     uint8_t unk40[0x08];
-    MappedTextureBase* detail;
+    MappedTextureBase* pMap;
 };
 
 struct ImageData
 {
-    uint32_t status;
-    uint32_t code;
-    uint8_t flags;
-    uint8_t count;
-    uint16_t kind;
+    uint32_t Format;
+    uint32_t Use;
+    uint8_t Flags;
+    uint8_t LevelCount;
+    uint16_t RawPlaneCount;
     uint8_t unk0c[4];
-    ImagePlane* payloadPtr;
+    ImagePlane* pPlanes;
     uint8_t unk18[8];
-    ImagePlane data;
+    ImagePlane Plane0;
 };
 
 void Scaleform_Render_ImageData_Clear(ImageData* object);
@@ -5880,11 +5880,11 @@ bool Scaleform_Render_Texture_Map(Texture* source, ImageData* pdata, uint32_t mi
 {
     uint32_t value = levelCount;
     if (levelCount == 0)
-        value = (uint32_t)source->count - mipLevel;
+        value = (uint32_t)source->MipLevels - mipLevel;
 
     TextureManager* resolver;
-    if (source->provider)
-        resolver = source->provider->pManager;
+    if (source->pManagerLocks)
+        resolver = source->pManagerLocks->pManager;
     else
         resolver = 0;
 
@@ -5892,29 +5892,29 @@ bool Scaleform_Render_Texture_Map(Texture* source, ImageData* pdata, uint32_t mi
     if (!result)
         return false;
 
-    MappedTextureBase* detail = source->detail;
-    ImagePlane* payload = detail->payload;
-    uint32_t kind = detail->kind;
+    MappedTextureBase* detail = source->pMap;
+    ImagePlane* payload = detail->Data_pPlanes;
+    uint32_t kind = detail->Data_RawPlaneCount;
     uint32_t status = source->GetImageFormat();
 
     Scaleform_Render_ImageData_Clear(pdata);
 
-    pdata->flags |= 1;
-    pdata->status = status;
-    pdata->count = (uint8_t)value;
-    pdata->payloadPtr = payload;
-    pdata->kind = (uint16_t)kind;
+    pdata->Flags |= 1;
+    pdata->Format = status;
+    pdata->LevelCount = (uint8_t)value;
+    pdata->pPlanes = payload;
+    pdata->RawPlaneCount = (uint16_t)kind;
 
     if (payload && kind == 1)
     {
-        pdata->data.field00 = payload->field00;
-        pdata->data.field04 = payload->field04;
-        pdata->data.field08 = payload->field08;
-        pdata->data.field10 = payload->field10;
-        pdata->data.field18 = payload->field18;
+        pdata->Plane0.Width = payload->Width;
+        pdata->Plane0.Height = payload->Height;
+        pdata->Plane0.Pitch = payload->Pitch;
+        pdata->Plane0.DataSize = payload->DataSize;
+        pdata->Plane0.pData = payload->pData;
     }
 
-    pdata->code = source->code;
+    pdata->Use = source->Use;
     return true;
 }
 }   // namespace ns_Scaleform_Render_Texture_Map
@@ -6120,7 +6120,7 @@ struct TextureManager
     virtual void processTextureKillList();
     virtual void processInitTextures();
     uint8_t pad8[0x40];
-    TextureManagerLocks* m48; // +0x48
+    TextureManagerLocks* pLocks; // +0x48
     unsigned char m50; // +0x50
 };
 
@@ -6136,8 +6136,8 @@ void Scaleform_Render_ImageUpdateQueue_ProcessUpdates(void*, TextureManager*);
 
 void Scaleform_Render_TextureManager_ProcessQueues(TextureManager* apArg1)
 {
-    TextureManagerLocks* value = apArg1->m48;
-    Scaleform_Mutex_DoLock(&apArg1->m48->m40);
+    TextureManagerLocks* value = apArg1->pLocks;
+    Scaleform_Mutex_DoLock(&apArg1->pLocks->m40);
     apArg1->processTextureKillList();
     apArg1->processInitTextures();
     Scaleform_Render_ImageUpdateQueue_ProcessUpdates(&apArg1->m50, apArg1);
@@ -6963,7 +6963,7 @@ struct RawImage;
 struct RawImage
 {
     uint8_t pad0[0x28];
-    unsigned char m28; // +0x28
+    unsigned char Data[0x40]; // +0x28
     void SetImageData(void* apArg2);
 };
 
@@ -6973,7 +6973,7 @@ void Scaleform_Render_RawImage_freeData(void*, void*);
 void RawImage::SetImageData(void* pdata)
 {
     Scaleform_Render_RawImage_freeData(this, pdata);
-    Scaleform_Render_ImageData_operator_assign(&m28, pdata);
+    Scaleform_Render_ImageData_operator_assign(Data, pdata);
 }
 }   // namespace ns_Scaleform_Render_RawImage_SetImageData
 
@@ -7025,8 +7025,8 @@ public:
     virtual void SetMatrix(const Matrix2x4<float>& mat, MemoryHeap* heap);
 
     void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
+    void* pTexture;
+    void* pUpdateSync;
     Matrix2x4<float>* pInverseMatrix;
 };
 }
@@ -7266,8 +7266,8 @@ void Scaleform_Render_ImageData_SetPlane(layout::Render_ImageData* self,uint32_t
 // The pair of counts carried by the source record.
 struct BSCountPair
 {
-   unsigned int m_uiCount;      // 0x00
-   unsigned int m_uiCapacity;   // 0x04
+   unsigned int Width;      // 0x00
+   unsigned int Height;   // 0x04
 };
 
 // A counted block with a back link. Detaching it clears the link and copies
@@ -7281,8 +7281,8 @@ struct BSCountedLink
 
 void Scaleform_Render_Rect_unsigned_long_SetRect(BSCountedLink* dst, const BSCountPair* src)
 {
-   unsigned int capacity = src->m_uiCapacity;
-   unsigned int count = src->m_uiCount;
+   unsigned int capacity = src->Height;
+   unsigned int count = src->Width;
    const unsigned int* pCount = &count;
    const unsigned int* pCapacity = &capacity;
 
@@ -7369,12 +7369,12 @@ void Scaleform_AtomicValueBase_int_Store_Release(int* target, int value)
 namespace ns_Scaleform_AtomicValueBase_Scaleform_Render_Texture_Store_Release {
 struct Obj
 {
-    __int64 f;
+    __int64 Value;
 };
 
 void Scaleform_AtomicValueBase_Scaleform_Render_Texture_Store_Release(Obj* p, __int64 val)
 {
-    p->f = val;
+    p->Value = val;
 }
 }   // namespace ns_Scaleform_AtomicValueBase_Scaleform_Render_Texture_Store_Release
 
@@ -7486,17 +7486,17 @@ enum ImageFormat : uint32_t
 template<class T>
 class AtomicPtr
 {
-    T* pValue;
+    T* Value;
 
 public:
-    AtomicPtr() : pValue(0) { }
-    explicit AtomicPtr(T* pvalue) : pValue(pvalue) { }
+    AtomicPtr() : Value(0) { }
+    explicit AtomicPtr(T* pvalue) : Value(pvalue) { }
 
     T* Exchange_NoSync(T* pvalue)
     {
         union PtrBits { T* ptr; int64_t bits; } old, next;
         next.ptr = pvalue;
-        old.bits = _InterlockedExchange64((int64_t*)&pValue, next.bits);
+        old.bits = _InterlockedExchange64((int64_t*)&Value, next.bits);
         return old.ptr;
     }
 };
@@ -7562,8 +7562,8 @@ public:
 class TextureImage : public Image
 {
     ImageFormat Format;
-    int         SizeWidth;
-    int         SizeHeight;
+    int         Size_Width;
+    int         Size_Height;
     uint32_t    Use;
 
 public:
@@ -7626,7 +7626,7 @@ public:
 struct ScaleformImageData
 {
     void* m_pPixels;       // 0x00
-    unsigned char m_flags; // 0x08
+    unsigned char Flags; // 0x08
 };
 
 class ScaleformRawImage : public ScaleformImage
@@ -7638,7 +7638,7 @@ public:
 // src: PC_PDB_2019 0x14213c9c0
 bool Scaleform_Render_RawImage_Unmap(ScaleformRawImage* apImage)
 {
-    apImage->Data.m_flags &= ~0x10;
+    apImage->Data.Flags &= ~0x10;
     return true;
 }
 
@@ -7693,20 +7693,20 @@ struct Texture
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    TextureManagerLocks* inner20;
-    uint64_t unk28;
-    uint64_t unk30;
+    TextureManagerLocks* pManagerLocks;
+    uint64_t pImage;
+    uint64_t ImgSize;
     uint64_t unk38;
     uint64_t unk40;
-    void* active48;
+    void* pMap;
 };
 
 bool Scaleform_Render_Texture_Unmap(Texture* handler)
 {
-    if (handler->active48 == 0)
+    if (handler->pMap == 0)
         return false;
 
-    TextureManagerLocks* inner = handler->inner20;
+    TextureManagerLocks* inner = handler->pManagerLocks;
     TextureManager* dispatcher;
     if (inner != 0)
         dispatcher = inner->pManager;
@@ -8212,25 +8212,25 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 struct ImageData
 {
     uint8_t unknown000[8];
-    uint8_t flags;
+    uint8_t Flags;
     uint8_t unknown009[7];
-    void* planes;
+    void* pPlanes;
     void freePlanes();
 };
 
 void ImageData::freePlanes()
 {
-    uint8_t value = flags;
+    uint8_t value = Flags;
     if ((value & 2) != 0)
     {
-        void* planes = this->planes;
-        flags = value & 0xfd;
+        void* planes = this->pPlanes;
+        Flags = value & 0xfd;
         Scaleform_Memory_pGlobalHeap->Free(planes);
-        this->planes = &unknown000[0x20];
+        this->pPlanes = &unknown000[0x20];
     }
     else
     {
-        this->planes = &unknown000[0x20];
+        this->pPlanes = &unknown000[0x20];
     }
 }
 }   // namespace ns_Scaleform_Render_ImageData_freePlanes
@@ -8243,22 +8243,22 @@ struct Item {
 
 struct ItemList {
     uint8_t unk00[0x68];
-    Item** items;
-    uint64_t count;
+    Item** TextureFormats_Data_Data;
+    uint64_t TextureFormats_Data_Size;
 };
 
 Item* Scaleform_Render_TextureManager_getTextureFormat(ItemList* list, int id)
 {
     uint32_t index = 0;
-    if (list->count > index)
+    if (list->TextureFormats_Data_Size > index)
     {
         do
         {
-            Item* item = list->items[index];
+            Item* item = list->TextureFormats_Data_Data[index];
             if (item != 0 && item->GetImageFormat() == id)
-                return list->items[index];
+                return list->TextureFormats_Data_Data[index];
             ++index;
-        } while (index < list->count);
+        } while (index < list->TextureFormats_Data_Size);
     }
     return 0;
 }
@@ -8483,10 +8483,10 @@ class AtomicPtr
 public:
     T* Exchange(T* pvalue)
     {
-        return reinterpret_cast<T*>(_InterlockedExchangePointer((VoidPtrVolatilePtr)&pObject, pvalue));
+        return reinterpret_cast<T*>(_InterlockedExchangePointer((VoidPtrVolatilePtr)&Value, pvalue));
     }
 
-    T* pObject;
+    T* Value;
 };
 
 namespace Render {

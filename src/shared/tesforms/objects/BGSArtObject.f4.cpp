@@ -30,14 +30,14 @@ extern "C" {
 
 struct Model {
     uint8_t pad00[0x30];
-    uint64_t f30;
-    float f38;
+    uint64_t pSwapForm;
+    float fColorRemappingIndex;
     uint32_t pad3C;
 };
 
 struct File {
     uint8_t pad00[0x2b8];
-    uint32_t chunkSize;
+    uint32_t m_actualChunkSize;
 };
 
 struct TlsGuard {
@@ -47,7 +47,7 @@ struct TlsGuard {
 };
 
 struct Buf {
-    void* p;
+    void* pPtr;
     Buf(uint32_t sz) { MemoryManager_AutoScrapBuffer_ctor_uint64(this, sz, 8); }
     ~Buf() { MemoryManager_AutoScrapBuffer_dtor(this); }
 };
@@ -124,7 +124,7 @@ struct Form {
     virtual void* __fastcall Call220() { return 0; }
     uint8_t pad08[128];
     Model modl;
-    uint32_t fC8;
+    uint32_t data;
 
     // src: reasoned name
     bool __fastcall Load(File* file);
@@ -147,14 +147,14 @@ bool __fastcall Form::Load(File* file) {
             float v = 0.0f;
             TESFile_GetChunkData_uint(file, &v, 4);
             Model* m = this ? &modl : 0;
-            m->f38 = v;
+            m->fColorRemappingIndex = v;
             break;
         }
         case 0x44494445: {
             TlsGuard guard(0x62);
-            Buf buf(file->chunkSize);
-            void* p = buf.p;
-            TESFile_GetChunkData_uint(file, p, file->chunkSize);
+            Buf buf(file->m_actualChunkSize);
+            void* p = buf.pPtr;
+            TESFile_GetChunkData_uint(file, p, file->m_actualChunkSize);
             Call1D8(p);
             break;
         }
@@ -178,11 +178,11 @@ bool __fastcall Form::Load(File* file) {
             uint32_t v = 0;
             TESFile_GetChunkData_uint(file, &v, 4);
             Model* m = this ? &modl : 0;
-            m->f30 = v;
+            m->pSwapForm = v;
             break;
         }
         case 0x4d414e44:
-            TESFile_GetChunkData_uint(file, &fC8, 4);
+            TESFile_GetChunkData_uint(file, &data, 4);
             break;
         case 0x5a49534b:
             BGSKeywordForm_Load((uint8_t*)this + 0x68, file);
@@ -254,7 +254,7 @@ public:
     BGSArtObjectCloneTask(void* param);
     int BusyList;
     void* pArtObject;
-    unsigned long long mC0;
+    unsigned long long spClone;
     unsigned int uiFlags;
 };
 
@@ -263,7 +263,7 @@ BGSArtObjectCloneTask::BGSArtObjectCloneTask(void* apArtObject)
           IO_TASK_PRIORITY_DEFAULT, 0, true),
       BusyList(-1),
       pArtObject(apArtObject),
-      mC0(0),
+      spClone(0),
       uiFlags(0)
 {
 }
@@ -678,7 +678,7 @@ struct MoveHandle {
 };
 
 struct BSFixedStringMove {
-    const char* s;
+    const char* pData;
     __forceinline BSFixedStringMove(BSFixedStringMove&& o) { BSFixedString_ctor_3(this, &o); }
 };
 
@@ -830,7 +830,7 @@ public:
 template <class T, class AllocT>
 class BSTArray : public AllocT {
 public:
-    uint32_t uiSize;
+    uint32_t iSize;
     void Clear(bool abDeallocate);
 };
 typedef BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry TargetHE;
@@ -839,7 +839,7 @@ typedef BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>:
 template <>
 void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<24> >::Clear(bool abFreeMemory) {
     if (GetData()) {
-        uint32_t uiCount = uiSize;
+        uint32_t uiCount = iSize;
         TargetHE* pData = static_cast<TargetHE*>(GetData());
         for (uint32_t i = 0; i < uiCount; ++i) {
             pData[i].~TargetHE();
@@ -847,7 +847,7 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<24> >::Clear(bool abFreeMemor
         if (abFreeMemory) {
             Deallocate();
         }
-        uiSize = 0;
+        iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_Clear_BSModelDB_1
@@ -867,8 +867,8 @@ namespace BSResource {
 }
 struct ReleaseQueue {
     unsigned __int64 lock;
-    BSResource::EntryBase* head;
-    BSResource::EntryBase** tail;
+    BSResource::EntryBase* pHead;
+    BSResource::EntryBase** ppTail;
 };
 void BSResource_EntryQueue_Push_NiNode(ReleaseQueue* queue, BSResource::EntryBase* entry);
 struct ReleaseState {

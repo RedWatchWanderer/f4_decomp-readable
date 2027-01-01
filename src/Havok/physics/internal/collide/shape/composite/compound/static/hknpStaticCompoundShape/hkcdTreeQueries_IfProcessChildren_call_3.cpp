@@ -11,12 +11,12 @@ struct hknpStaticCompoundShapeKeyMask
 {
     virtual ~hknpStaticCompoundShapeKeyMask();
     const hknpStaticCompoundShape* m_shape;
-    hkArray<const void*, hkContainerHeapAllocator> m_childMasks;
-    hkArray<unsigned int, hkContainerHeapAllocator> m_enabledInstances;
+    hkArray<const void*, hkContainerHeapAllocator> m_instanceMasks;
+    hkArray<unsigned int, hkContainerHeapAllocator> m_filter;
 
     bool isInstanceEnabled(int instanceIndex) const
     {
-        return ((m_enabledInstances[instanceIndex / 32] >> (instanceIndex % 32)) & 1u) != 0;
+        return ((m_filter[instanceIndex / 32] >> (instanceIndex % 32)) & 1u) != 0;
     }
 };
 

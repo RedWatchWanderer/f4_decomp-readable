@@ -68,10 +68,10 @@ template <class T> struct PipboyScalar : PipboyValue {
 
 class PipboyObject : public PipboyValue {
 public:
-  PropertyIndex<PipboyValue *> fields;
+  PropertyIndex<PipboyValue *> MemberMap;
   template <class T> T *get(const BSFixedString &name) const {
     PipboyValue *property = 0;
-    fields.find(name, property);
+    MemberMap.find(name, property);
     return static_cast<T *>(property);
   }
 };

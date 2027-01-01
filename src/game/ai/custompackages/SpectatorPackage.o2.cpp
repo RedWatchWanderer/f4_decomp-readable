@@ -14,7 +14,7 @@ public:
     virtual ~BSHandleRefObject();
     virtual void DeleteThis() throw();
 
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 
@@ -22,7 +22,7 @@ class Actor
 {
 public:
     char pad00[0x1a];
-    uint8_t baseType;
+    uint8_t cFormType;
     char pad1b[5];
     BSHandleRefObject refObject;
     char pad30[0x2d0];
@@ -36,31 +36,31 @@ public:
     void ClearActionHeadTrackTarget(Actor* apActor, bool abSkipDelay);
 };
 
-struct ActorHandle
+struct BSPointerHandle_Actor
 {
-    uint32_t index;
+    uint32_t iBits;
 };
 
-struct NiPointerActor
+struct BSPointerHandleSmartPointer
 {
-    Actor* object;
+    Actor* m_pObject;
 };
 
-__declspec(noalias) bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const ActorHandle& handle, NiPointerActor& out) throw();
+__declspec(noalias) bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const BSPointerHandle_Actor& handle, BSPointerHandleSmartPointer& out) throw();
 
 struct SpectatorThreatInfo
 {
     uint32_t pad0;
-    ActorHandle hActor;
+    BSPointerHandle_Actor hTarget;
     char pad08[0x18];
 };
 
-struct SpectatorThreatArray
+struct BSTArray_SpectatorThreatInfo
 {
-    SpectatorThreatInfo* data;
-    uint32_t capacity;
+    SpectatorThreatInfo* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad10;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 
@@ -70,37 +70,37 @@ public:
     void LookAtCombatants(Actor* apActor, bool bflag);
 
     char pad_c8[0xf0 - 0xc8];
-    SpectatorThreatArray ThreatInfoList;
+    BSTArray_SpectatorThreatInfo ThreatInfoList;
 };
 
 // src: PC_PDB_2019 0x140f59c70
 void SpectatorPackage::LookAtCombatants(Actor* apActor, bool bflag)
 {
-    NiPointerActor sptarget;
+    BSPointerHandleSmartPointer sptarget;
     Actor* target = 0;
     Actor* valid = 0;
-    if (bflag && ThreatInfoList.size > 0)
+    if (bflag && ThreatInfoList.iSize > 0)
     {
-        ActorHandle handle;
-        handle.index = ThreatInfoList.data[0].hActor.index;
-        sptarget.object = valid;
+        BSPointerHandle_Actor handle;
+        handle.iBits = ThreatInfoList.pBuffer[0].hTarget.iBits;
+        sptarget.m_pObject = valid;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(handle, sptarget);
-        target = sptarget.object;
+        target = sptarget.m_pObject;
         valid = target;
         if (valid)
         {
-            valid = target->baseType == 0x41 ? target : 0;
+            valid = target->cFormType == 0x41 ? target : 0;
             if (valid)
             {
                 apActor->pCurrentProcess->SetActionHeadTrackTarget(apActor, (TESObjectREFR*)valid);
                 BSHandleRefObject* ref = &target->refObject;
-                long oldRef = _InterlockedExchangeAdd(&ref->refCount, -1);
+                long oldRef = _InterlockedExchangeAdd(&ref->m_uiRefCount, -1);
                 if (((oldRef - 1) & 0x3ff) == 0)
                     ref->DeleteThis();
                 return;
             }
             BSHandleRefObject* ref = &target->refObject;
-            long oldRef = _InterlockedExchangeAdd(&ref->refCount, -1);
+            long oldRef = _InterlockedExchangeAdd(&ref->m_uiRefCount, -1);
             if (((oldRef - 1) & 0x3ff) == 0)
                 ref->DeleteThis();
         }

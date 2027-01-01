@@ -254,17 +254,17 @@ struct SmallArrayAllocator {
 
 void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
 
-struct SmallArray {
+struct BSTArray_float_BSTSmallArrayHeapAllocator_12 {
     void BSTArray_float_BSTSmallArrayHeapAllocator_12_dtor();
 
-    SmallArrayAllocator allocator;  // 00
+    SmallArrayAllocator ExtendedBuffer;  // 00
     BSTArrayBase              base;       // 18
 };
 
-void SmallArray::BSTArray_float_BSTSmallArrayHeapAllocator_12_dtor()
+void BSTArray_float_BSTSmallArrayHeapAllocator_12::BSTArray_float_BSTSmallArrayHeapAllocator_12_dtor()
 {
-    if (allocator.Data()) {
-        allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+    if (ExtendedBuffer.Data()) {
+        ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
         base.size = 0;
     }
     BSTArrayBase_dtor(&base);
@@ -292,17 +292,17 @@ struct SmallArrayAllocator {
 
 void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
 
-struct SmallArray {
+struct BSTSmallArray_float_3 {
     void BSTSmallArray_float_3_dtor();
 
-    SmallArrayAllocator allocator;  // 00
+    SmallArrayAllocator ExtendedBuffer;  // 00
     BSTArrayBase              base;       // 18
 };
 
-void SmallArray::BSTSmallArray_float_3_dtor()
+void BSTSmallArray_float_3::BSTSmallArray_float_3_dtor()
 {
-    if (allocator.Data()) {
-        allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+    if (ExtendedBuffer.Data()) {
+        ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
         base.size = 0;
     }
     BSTArrayBase_dtor(&base);
@@ -420,13 +420,13 @@ uint32_t AppendInlineEntryOfSize4(uint8_t* fields) {
 
 // @f4 0x141b12730  bscore/BSTArray.h:838
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12_Allocate {
-struct Obj {
+struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12 {
     char m_pad_0x0[0x8];
-    void* m_value;
+    void* pAllocator;
 };
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 12); }
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12_Allocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 12); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12_Allocate
 
 // @f4 0x141b12740  bscore/BSTSmallArray.inl:36
@@ -456,18 +456,18 @@ struct SmallArrayAllocator {
     uint64_t buffer10;  // 10
 };
 
-struct SmallArray {
+struct BSTArray_float_BSTSmallArrayHeapAllocator_12 {
     void BSTArray_float_BSTSmallArrayHeapAllocator_12_Clear(bool a_freeMemory);
 
-    SmallArrayAllocator allocator;  // 00
+    SmallArrayAllocator ExtendedBuffer;  // 00
     BSTArrayBase              base;       // 18
 };
 
-void SmallArray::BSTArray_float_BSTSmallArrayHeapAllocator_12_Clear(bool abFreeMemory)
+void BSTArray_float_BSTSmallArrayHeapAllocator_12::BSTArray_float_BSTSmallArrayHeapAllocator_12_Clear(bool abFreeMemory)
 {
-    if (allocator.Data()) {
+    if (ExtendedBuffer.Data()) {
         if (abFreeMemory) {
-            allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
         }
         base.size = 0;
     }
@@ -479,19 +479,19 @@ namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12_Deallocate {
 class PinnedArrayAllocator;
 void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
 
-class PinnedArrayAllocatorFunctor
+class BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12
 {
 public:
     void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12_Deallocate();
 
 private:
     const void* vtable;
-    PinnedArrayAllocator* allocator;
+    PinnedArrayAllocator* pAllocator;
 };
 
-void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12_Deallocate()
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12_Deallocate()
 {
-    BSTSmallArrayHeapAllocatorCore_Deallocate(allocator);
+    BSTSmallArrayHeapAllocatorCore_Deallocate(pAllocator);
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12_Deallocate
 

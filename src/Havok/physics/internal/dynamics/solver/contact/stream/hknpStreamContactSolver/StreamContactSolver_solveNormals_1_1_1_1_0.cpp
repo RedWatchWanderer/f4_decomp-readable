@@ -53,7 +53,7 @@ namespace StreamContactSolver
 	struct ImpulseClipper
 	{
 		hkSimdReal maxImpulseThreshold;
-		hkSimdReal maxImpulseToApply;
+		hkSimdReal maxImpulseToAppply;
 		hkReal sumUnclipped;
 		hkReal sumClipped;
 		hkUint32 wasClipped;
@@ -121,7 +121,7 @@ namespace StreamContactSolver
         {
             clipper.wasClipped |= impulse.isGreater(clipper.maxImpulseThreshold);
             hkSimdReal applied;
-            applied.setSelect(impulse.greater(clipper.maxImpulseThreshold), clipper.maxImpulseToApply, impulse);
+            applied.setSelect(impulse.greater(clipper.maxImpulseThreshold), clipper.maxImpulseToAppply, impulse);
             hkSimdReal sums[2];
             sums[0].load<1>(&clipper.sumUnclipped);
             sums[1].load<1>(&clipper.sumClipped);

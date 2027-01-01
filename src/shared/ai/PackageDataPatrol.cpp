@@ -13,9 +13,9 @@
 // @f4 0x1407238d0  shared/ai/PackageDataPatrol.cpp:35
 namespace ns_TESPatrolPackageData_ctor_PackageDataPatrol {
 // src: RTTI
-struct TESPatrolPackageData { virtual ~TESPatrolPackageData(); unsigned char m8; unsigned char m9; TESPatrolPackageData(); };
+struct TESPatrolPackageData { virtual ~TESPatrolPackageData(); unsigned char bRepeatable; unsigned char bStartAtNearestPoint; TESPatrolPackageData(); };
 // src: RTTI
-TESPatrolPackageData::TESPatrolPackageData() : m8(1), m9(0) {}
+TESPatrolPackageData::TESPatrolPackageData() : bRepeatable(1), bStartAtNearestPoint(0) {}
 }   // namespace ns_TESPatrolPackageData_ctor_PackageDataPatrol
 
 // @f4 0x1407238f0  shared/ai/PackageDataPatrol.cpp:43
@@ -118,32 +118,32 @@ void TESPatrolPackageData::InitItem()
 // A growable byte buffer.
 struct ByteBuffer {
     uint64_t unk00;
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
 void BGSSaveGameBuffer_ExpandBuffer(ByteBuffer* buffer, uint32_t capacity);
 
 inline void WriteByte(ByteBuffer* buffer, uint8_t value) {
-    uint32_t newSize = buffer->size + 1;
-    if (newSize > buffer->capacity) {
+    uint32_t newSize = buffer->iBufferPosition + 1;
+    if (newSize > buffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(buffer, newSize);
     }
-    buffer->data[buffer->size] = value;
-    buffer->size = newSize;
+    buffer->Buffer[buffer->iBufferPosition] = value;
+    buffer->iBufferPosition = newSize;
 }
 
 struct BytePair {
     uint64_t unk00;
-    uint8_t first;
-    uint8_t second;
+    uint8_t bRepeatable;
+    uint8_t bStartAtNearestPoint;
 };
 
 // Appends both bytes to the buffer.
 void TESPatrolPackageData_SaveGame(const BytePair* pair, ByteBuffer* apSaveGameBuffer) {
-    WriteByte(apSaveGameBuffer, pair->first);
-    WriteByte(apSaveGameBuffer, pair->second);
+    WriteByte(apSaveGameBuffer, pair->bRepeatable);
+    WriteByte(apSaveGameBuffer, pair->bStartAtNearestPoint);
 }
 
 // @f4 0x140723a70  shared/ai/PackageDataPatrol.cpp:136
@@ -189,14 +189,14 @@ struct PatrolRefData;
 struct PatrolRefData
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char OnPatrol[0x18]; // +0x8
 };
 
 void PackageEventAction_dtor(void*);
 
 void PatrolRefData_dtor(PatrolRefData* apArg1)
 {
-    PackageEventAction_dtor(&apArg1->m8);
+    PackageEventAction_dtor(apArg1->OnPatrol);
 }
 }   // namespace ns_PatrolRefData_dtor
 
@@ -209,15 +209,15 @@ struct Inner
 
 struct Pair
 {
-    uint32_t value;                 // 0x00
+    uint32_t fTimeAtRef;                 // 0x00
     char pad04[4];
-    Inner inner;          // 0x08
+    Inner OnPatrol_pIdle;          // 0x08
 };
 
 Pair* PatrolRefData_ctor_REF_PATROL_DATA(Pair* self, const uint32_t* aData) throw()
 {
-    self->value = *aData;
-    self->inner.PackageEventAction_ctor();
+    self->fTimeAtRef = *aData;
+    self->OnPatrol_pIdle.PackageEventAction_ctor();
     return self;
 }
 
@@ -229,9 +229,9 @@ struct PatrolRefData;
 
 struct Arg1
 {
-	unsigned int u0;
+	unsigned int fTimeAtRef;
 	char pad04[0x4];
-	PackageEventAction k8;
+	PackageEventAction OnPatrol;
 };
 
 struct PatrolRefData
@@ -246,8 +246,8 @@ void PackageEventAction_Copy(void*, void*);
 
 void PatrolRefData::Copy(Arg1* apCopy)
 {
-	fTimeAtRef = apCopy->u0;
-	PackageEventAction_Copy(&k8, &apCopy->k8);
+	fTimeAtRef = apCopy->fTimeAtRef;
+	PackageEventAction_Copy(&k8, &apCopy->OnPatrol);
 }
 }   // namespace ns_PatrolRefData_Copy
 

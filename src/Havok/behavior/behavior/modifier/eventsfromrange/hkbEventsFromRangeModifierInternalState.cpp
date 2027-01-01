@@ -48,7 +48,7 @@ public:
 class hkbEventsFromRangeModifier : public hkReferencedObject {
 public:
     char pad[0x68 - sizeof(hkReferencedObject)];
-    hkArray<hkBool> m_wasActive;
+    hkArray<hkBool> m_wasActiveInPreviousFrame;
     virtual void getInternalState(hkReferencedObject& internalStateOut) const;
 };
 
@@ -56,7 +56,7 @@ public:
 void hkbEventsFromRangeModifier::getInternalState(hkReferencedObject& internalStateOut) const
 {
     hkbEventsFromRangeModifierInternalState& state = static_cast<hkbEventsFromRangeModifierInternalState&>(internalStateOut);
-    state.m_wasActive = m_wasActive;
+    state.m_wasActive = m_wasActiveInPreviousFrame;
 }
 }   // namespace ns_hkbEventsFromRangeModifier_getInternalState
 

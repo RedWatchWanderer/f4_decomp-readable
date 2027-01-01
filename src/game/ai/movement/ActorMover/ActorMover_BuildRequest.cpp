@@ -22,7 +22,7 @@ public:
     NiPoint3 Location;
     const BSNavmeshInfo* pNavMesh;
     const void* pNavMeshes;
-    BSPathingCell* pCell;
+    BSPathingCell* spCell;
     unsigned short usTriangle;
     unsigned char uiFlags;
     unsigned char uiClientData;

@@ -259,9 +259,9 @@ public:
 class CombatBehaviorStack
 {
 public:
-    char* pUnknown00;  // meaning unknown
-    unsigned uiUnknown08;  // meaning unknown
-    unsigned uiUnknown0C;  // meaning unknown
+    char* pBuffer;  // meaning unknown
+    unsigned uiBufferSize;  // meaning unknown
+    unsigned uiSize;  // meaning unknown
 };
 
 template <class T, class U>
@@ -283,8 +283,8 @@ class CombatBehaviorThread
 public:
     struct ObjectPtr
     {
-        CombatBehaviorThread* pUnknown00;  // meaning unknown
-        unsigned int uiUnknown08;  // meaning unknown
+        CombatBehaviorThread* pThread;  // meaning unknown
+        unsigned int uiStackIndex;  // meaning unknown
     };
     enum STATUS : int;
     enum STATE : int;
@@ -399,17 +399,17 @@ public:
     {
         if (arProxy.hUnknown08.iBits)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hUnknown08, spUnknown00);
-            pUnknown08 = spUnknown00.m_pObject;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hUnknown08, spObject);
+            pObject = spObject.m_pObject;
         }
         else
         {
-            pUnknown08 = arProxy.pUnknown00;
+            pObject = arProxy.pUnknown00;
         }
     }
 
-    NiPointer<T> spUnknown00;  // meaning unknown
-    T* pUnknown08;  // meaning unknown
+    NiPointer<T> spObject;  // meaning unknown
+    T* pObject;  // meaning unknown
 };
 
 class CombatBehaviorAction;
@@ -440,15 +440,15 @@ void CombatBehaviorBowAttack::Update()
                                                                 pAttackerController->hAttacker));
     const CombatBehaviorThread::ObjectPtr& rContextPtr = CombatBehaviorController_pCurrentThread->ContextPtr;
     const BSTSmallArray<BSTTuple<const CombatBehaviorTreeNode*, unsigned>, 16>& rFrames =
-        rContextPtr.pUnknown00->StackFrameArray;
+        rContextPtr.pThread->StackFrameArray;
     const BSTTuple<const CombatBehaviorTreeNode*, unsigned>* const pFrames =
         (rFrames.uiUnknown00 & 0x80000000)
         ? reinterpret_cast<const BSTTuple<const CombatBehaviorTreeNode*, unsigned>*>(rFrames.cUnknown08)
         : static_cast<const BSTTuple<const CombatBehaviorTreeNode*, unsigned>*>(rFrames.pUnknown08);
     CombatBehaviorContextBow* const pcontext = reinterpret_cast<CombatBehaviorContextBow*>(
-        rContextPtr.pUnknown00->Stack.pUnknown00 + pFrames[rContextPtr.uiUnknown08].second);
+        rContextPtr.pThread->Stack.pBuffer + pFrames[rContextPtr.uiStackIndex].second);
     const BGSEquipIndex kEquipIndex = pcontext->EquipIndex;
-    const ATTACK_STATE_ENUM eState = spattacker.pUnknown08->GetAttackState(kEquipIndex);
+    const ATTACK_STATE_ENUM eState = spattacker.pObject->GetAttackState(kEquipIndex);
 
     if (eState == ATTACK_STATE_NONE || eState == ATTACK_STATE_BOW_NEXT_ATTACK)
     {
@@ -497,7 +497,7 @@ void CombatBehaviorBowAttack::Update()
         CombatHandlePtr<Actor> sptarget(CombatHandlePtrProxy<Actor>(pTargetController->spCachedTarget.m_pObject,
                                                                   pTargetController->hTarget));
         const float fHoldTime = CombatAIFormulas::CalcRangedBowAttackHoldTime(
-            spattacker.pUnknown08, sptarget.pUnknown08);
+            spattacker.pObject, sptarget.pObject);
         HoldBowTimer.fStartTime = AITimer_fTimer;
         HoldBowTimer.fTargetTime = fHoldTime;
         const AITimeStamp kNow = { AITimer_fTimer };

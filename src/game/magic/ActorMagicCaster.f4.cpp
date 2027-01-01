@@ -116,16 +116,16 @@ class __declspec(align(16)) bhkPickData {
 public:
     bhkPickData();
     ~bhkPickData() {
-        if (shape) {
-            shape->removeReference();
+        if (spCastWorld) {
+            spCastWorld->removeReference();
         }
     }
     bool HasHit() const;
 
     unsigned char queryAndHit[0xC0];
-    hkReferencedObject* shape;
+    hkReferencedObject* spCastWorld;
     unsigned char collectorsAndFlags[0x16];
-    bool invalidPlacement;
+    bool bPickFailed;
 };
 
 extern "C" void BSTArrayBase_dtor(BSTArrayBase*);
@@ -178,15 +178,15 @@ public:
 };
 
 struct BSAnimationUpdateData {
-    float deltaTime;
-    void* updateContext;
-    void* visitor;
+    float fDeltaTime;
+    void* pOptionalEyePosition;
+    void* pUpdateFunctor;
     bool updateBounds;
     bool isVisible;
-    bool forceUpdate;
-    bool updateAnimation;
-    bool updateTransforms;
-    bool updateAttachments;
+    bool bForceUpdate;
+    bool bCanInterpolate;
+    bool bVisible;
+    bool bEnableFootIK;
 };
 
 class IAnimationGraphManagerHolder {
@@ -233,17 +233,17 @@ private:
     enum CastingFlagBit { kSkipResourceUse = 1 };
 
     bool SkipsResourceUse() const {
-        return (static_cast<uint8_t>(flags >> kSkipResourceUse) & 1) != 0;
+        return (static_cast<uint8_t>(uiFlags >> kSkipResourceUse) & 1) != 0;
     }
 
     unsigned char eventSinkAndCastingNodes[0x58];
-    Actor* actor;
+    Actor* pCasterActor;
     unsigned char castingArtState[0x20];
-    void* castingArt;
-    void* castingLight;
-    float consumedCharge;
-    MagicSystem::CastingSource castingSource;
-    uint32_t flags;
+    void* pWaitingForCastingArt;
+    void* pWeaponEnchantmentController;
+    float fCostCharged;
+    MagicSystem::CastingSource eCastingSource;
+    uint32_t uiFlags;
 };
 
 struct PlacementSources {
@@ -269,8 +269,8 @@ extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 void ActorMagicCaster::Update(float afDelta) {
     CheckAttachCastingArt();
     MagicItem* pcurrentSpell = currentSpell;
-    if (pcurrentSpell && actor) {
-        bool isPlayer = actor == TESObjectREFR_pPlayerRefr;
+    if (pcurrentSpell && pCasterActor) {
+        bool isPlayer = pCasterActor == TESObjectREFR_pPlayerRefr;
         if (pcurrentSpell->GetCastingType() == MagicSystem::kConcentration && state == kCasting) {
             if (pcurrentSpell->GetDelivery() == MagicSystem::kAimed) {
                 if (!(projectileTimer - afDelta > 0.0f) && isPlayer) {
@@ -280,46 +280,46 @@ void ActorMagicCaster::Update(float afDelta) {
                 MagicItem::SkillUsageData use = { 0, 0, 0.0f, false };
                 if (pcurrentSpell->GetSkillUsageData(use) && !use.customSkillUse) {
                     use.magnitude *= afDelta;
-                    actor->UseSkill(use.skill, use.magnitude, 0);
+                    pCasterActor->UseSkill(use.skill, use.magnitude, 0);
                 }
             }
         }
 
-        const ActorValueInfo* resource = MagicUtilities::GetAssociatedResource(pcurrentSpell, castingSource);
+        const ActorValueInfo* resource = MagicUtilities::GetAssociatedResource(pcurrentSpell, eCastingSource);
         if (resource && (!isPlayer || !PlayerCharacter::IsGodMode()) && !SkipsResourceUse()) {
-            const bool usesResourceWhileCasting = MagicUtilities::UsesResourceWhileCasting(pcurrentSpell, castingSource);
+            const bool usesResourceWhileCasting = MagicUtilities::UsesResourceWhileCasting(pcurrentSpell, eCastingSource);
             float drain = 0.0f;
             if (usesResourceWhileCasting && state == kCasting) {
                 drain = GetCurrentSpellCost() * afDelta;
-                const float available = actor->actorValues.GetActorValue(*resource);
+                const float available = pCasterActor->actorValues.GetActorValue(*resource);
                 if (drain >= available) {
                     drain = available;
                 }
-            } else if (MagicUtilities::UsesResourceWhileCharging(pcurrentSpell, castingSource) && state == kCharging) {
+            } else if (MagicUtilities::UsesResourceWhileCharging(pcurrentSpell, eCastingSource) && state == kCharging) {
                 const float cost = GetCurrentSpellCost();
                 drain = cost * afDelta;
                 if (!usesResourceWhileCasting) {
                     drain /= pcurrentSpell->GetChargeTime();
                 }
-                consumedCharge += drain;
-                if (!usesResourceWhileCasting && consumedCharge > cost) {
-                    const float excess = consumedCharge - cost;
-                    consumedCharge -= excess;
+                fCostCharged += drain;
+                if (!usesResourceWhileCasting && fCostCharged > cost) {
+                    const float excess = fCostCharged - cost;
+                    fCostCharged -= excess;
                     drain -= excess;
                 }
-                const float available = actor->actorValues.GetActorValue(*resource);
-                if (cost - consumedCharge > available) {
+                const float available = pCasterActor->actorValues.GetActorValue(*resource);
+                if (cost - fCostCharged > available) {
                     InterruptCast(false);
                     drain = 0.0f;
                 }
             }
             if (drain > 0.0f) {
-                actor->actorValues.ModActorValue(ActorValueOwner::kDamage, *resource, -drain);
+                pCasterActor->actorValues.ModActorValue(ActorValueOwner::kDamage, *resource, -drain);
             }
         }
 
         if (isPlayer) {
-            const MagicSystem::CastingSource source = castingSource;
+            const MagicSystem::CastingSource source = eCastingSource;
             if (reticuleController.count && reticuleController.data()[0] == source &&
                 GetTickCount64() >= reticuleController_uiNextUpdate) {
                 reticuleController_uiNextUpdate = GetTickCount64() + 200;
@@ -329,7 +329,7 @@ void ActorMagicCaster::Update(float afDelta) {
                 FindPickTarget(targetLocation, &ptargetCell, pickData);
                 MagicItemDataCollector dc(*pcurrentSpell);
                 dc.GatherPlacementEffects(*pcurrentSpell);
-                bool canPlace = !pickData.invalidPlacement && pickData.HasHit();
+                bool canPlace = !pickData.bPickFailed && pickData.HasHit();
                 for (uint32_t i = 0; canPlace && i < dc.placementEffects.size; ++i) {
                     canPlace = TestProjectilePlacement(*dc.placementEffects[i], pickData);
                 }
@@ -337,7 +337,7 @@ void ActorMagicCaster::Update(float afDelta) {
         }
     }
 
-    if (!castingArt) {
+    if (!pWaitingForCastingArt) {
         BSAnimationUpdateData updateData = { afDelta, 0, 0, false, false, false, true, true, true };
         UpdateAnimationGraphManager(updateData);
     }

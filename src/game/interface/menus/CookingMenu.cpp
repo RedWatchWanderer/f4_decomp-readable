@@ -283,7 +283,7 @@ namespace ns_CookingMenu_RevertToInventoryItem {
 // src: reasoned layout from this function: the menu's recipe list (a counter at +0x20, a selection at +0x18)
 struct Stack {
     uint8_t unk00[0x18];
-    uint8_t selection[8];  // 18
+    uint8_t spExtra[8];  // 18
     uint32_t uiCount;        // 20
 };
 
@@ -365,7 +365,7 @@ void CookingMenu_RevertToInventoryItem(CookingMenu* menu)
         menu->ModdedInventoryItem_spStackData->uiCount = 0;
     }
     if (menu->ModdedInventoryItem_spStackData) {
-        BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPointerIntrusiveRefCount_TESDataHandler_2(menu->ModdedInventoryItem_spStackData->selection, entry);
+        BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPointerIntrusiveRefCount_TESDataHandler_2(menu->ModdedInventoryItem_spStackData->spExtra, entry);
     }
     menu->bSelectedValidRecipe = false;
     Inventory3DManager_UnloadInventoryItem(menu->itemList);
@@ -656,7 +656,7 @@ typedef struct {
 class CookingMenu {
 public:
     char pad_0000[0x2f8];
-    void* pUnk2F8;
+    void* spWorkbenchRef;
     char pad_0300[0x510];
     RecipesArray recipes;
 };
@@ -666,7 +666,7 @@ class RecipeFormPredicate {
 public:
     int operator()(TESForm* apForm) const;
 
-    CookingMenu* pMenu;
+    CookingMenu* __this;
 };
 
 int RecipeFormPredicate::operator()(TESForm* apForm) const
@@ -674,8 +674,8 @@ int RecipeFormPredicate::operator()(TESForm* apForm) const
     if (apForm->iUnk080 == 0)
         return true;
 
-    if (this->pMenu->pUnk2F8) {
-        FilterHolder* pHolder = (FilterHolder*)this->pMenu->pUnk2F8;
+    if (this->__this->spWorkbenchRef) {
+        FilterHolder* pHolder = (FilterHolder*)this->__this->spWorkbenchRef;
         if (!pHolder->filter.Accepts(apForm->pUnk068, 0))
             return true;
     }
@@ -692,7 +692,7 @@ int RecipeFormPredicate::operator()(TESForm* apForm) const
     if (!pName || !pName[0])
         return true;
 
-    RecipesArray* pRecipes = &this->pMenu->recipes;
+    RecipesArray* pRecipes = &this->__this->recipes;
     unsigned int capacity = pRecipes->alloc.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&pRecipes->alloc);
     unsigned int idx = pRecipes->base.AddUninitialized(functor, capacity, sizeof(TESForm*));
@@ -748,12 +748,12 @@ const char* TESFullName_GetFullName_TESForm(NameSource* source);
 
 struct Named {
     uint8_t pad00[0x60];
-    NameSource* source;   // 0x60
+    NameSource* pCreatedItem;   // 0x60
 };
 
 inline const char* NameOf(const Named* item)
 {
-    return item ? TESFullName_GetFullName_TESForm(item->source) : 0;
+    return item ? TESFullName_GetFullName_TESForm(item->pCreatedItem) : 0;
 }
 
 struct NameCompare {
@@ -776,14 +776,14 @@ int NameCompare::CookingMenu_lambda_67c4a64c_operator_call(const Named* a, const
 struct CookingMenuEntry
 {
 	char pad00[0x60];
-	TESForm* pForm;
+	TESForm* pCreatedItem;
 };
 
 // src: PC_PDB_2019 0x140b11ec0 (Game/Interface/Menus/CookingMenu.cpp); sorts recipes by display name
 int CookingMenu_lambda_67c4a64c_helper_func_cdecl(const CookingMenuEntry* apObj1, const CookingMenuEntry* apObj2)
 {
-	const char* pName1 = apObj1 ? TESFullName::GetFullName(apObj1->pForm) : 0;
-	const char* pName2 = apObj2 ? TESFullName::GetFullName(apObj2->pForm) : 0;
+	const char* pName1 = apObj1 ? TESFullName::GetFullName(apObj1->pCreatedItem) : 0;
+	const char* pName2 = apObj2 ? TESFullName::GetFullName(apObj2->pCreatedItem) : 0;
 	return (pName1 && pName2) ? _stricmp(pName1, pName2) : 0;
 }
 
@@ -849,32 +849,32 @@ struct ValueEntry
 };
 
 // The sorted item: its form, and its entries at 0x18.
-struct SortedItem
+struct WorkbenchMenuBase_ModChoiceData
 {
     TESForm* pForm;                    // 0x00
     char cData08[0x18 - 0x08];
-    BSTArray<ValueEntry> kEntries;     // 0x18
+    BSTArray<ValueEntry> RequiredPerksA;     // 0x18
 };
 
 class lambda_139aa64f2301610636e3611088f8e106
 {
 public:
-    int operator()(const SortedItem& arObj1, const SortedItem& arObj2) const;
+    int operator()(const WorkbenchMenuBase_ModChoiceData& arObj1, const WorkbenchMenuBase_ModChoiceData& arObj2) const;
 };
 
 // The lambda in CookingMenu.cpp that orders the entries by their highest value, then by name.
 // src: PC_PDB_2019 0x140b12070
-int lambda_139aa64f2301610636e3611088f8e106::operator()(const SortedItem& arObj1, const SortedItem& arObj2) const
+int lambda_139aa64f2301610636e3611088f8e106::operator()(const WorkbenchMenuBase_ModChoiceData& arObj1, const WorkbenchMenuBase_ModChoiceData& arObj2) const
 {
     int iResult = 0;
     unsigned int uiLeft = 0;
     unsigned int uiRight = 0;
-    for (BSTArray<ValueEntry>::const_iterator it = arObj1.kEntries.begin(), itEnd = arObj1.kEntries.end(); it != itEnd; ++it)
+    for (BSTArray<ValueEntry>::const_iterator it = arObj1.RequiredPerksA.begin(), itEnd = arObj1.RequiredPerksA.end(); it != itEnd; ++it)
     {
         const unsigned int uiValue = it->uiValue;
         uiLeft = uiLeft > uiValue ? uiLeft : uiValue;
     }
-    for (BSTArray<ValueEntry>::const_iterator it = arObj2.kEntries.begin(), itEnd = arObj2.kEntries.end(); it != itEnd; ++it)
+    for (BSTArray<ValueEntry>::const_iterator it = arObj2.RequiredPerksA.begin(), itEnd = arObj2.RequiredPerksA.end(); it != itEnd; ++it)
     {
         const unsigned int uiValue = it->uiValue;
         uiRight = uiRight > uiValue ? uiRight : uiValue;
@@ -961,7 +961,7 @@ namespace ns_CookingMenu_lambda_86aa905d_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -973,11 +973,11 @@ bool CookingMenu_lambda_86aa905d_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1008,7 +1008,7 @@ namespace ns_CookingMenu_lambda_2cedf3b0_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1020,11 +1020,11 @@ bool CookingMenu_lambda_2cedf3b0_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1495,17 +1495,17 @@ int32_t Find_TutorialEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const
 
 // @f4 0x140b133b0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TutorialEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_TutorialEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_TutorialEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_TutorialEvent(BSTArray_BSTEventSink_TutorialEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -1521,17 +1521,17 @@ struct PairKey
     uint64_t second;
 };
 
-struct PairArray
+struct BSTArray_BSTTuple_NiAVObject_BGSKeyword
 {
-    PairKey* data;
+    PairKey* pBuffer;
     uint64_t unk08;
-    uint32_t size;
+    uint32_t iSize;
 };
 
-uint32_t Find_BSTTuple_NiAVObject_BGSKeyword_ArrayEqualFunctor(PairArray* arArray, const PairKey* arValue, uint32_t aiStartIndex)
+uint32_t Find_BSTTuple_NiAVObject_BGSKeyword_ArrayEqualFunctor(BSTArray_BSTTuple_NiAVObject_BGSKeyword* arArray, const PairKey* arValue, uint32_t aiStartIndex)
 {
     uint32_t found = UINT32_MAX;
-    uint32_t size = arArray->size;
+    uint32_t size = arArray->iSize;
     uint32_t index = aiStartIndex;
 
     if (aiStartIndex < size)
@@ -1542,7 +1542,7 @@ uint32_t Find_BSTTuple_NiAVObject_BGSKeyword_ArrayEqualFunctor(PairArray* arArra
             if (found != UINT32_MAX)
                 break;
 
-            PairKey* data = arArray->data;
+            PairKey* data = arArray->pBuffer;
             if (data[index].first == arValue->first && data[index].second == arValue->second)
                 found = index;
 
@@ -1557,24 +1557,24 @@ uint32_t Find_BSTTuple_NiAVObject_BGSKeyword_ArrayEqualFunctor(PairArray* arArra
 
 // @f4 0x140b13450  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTTuple_NiAVObject_BGSKeyword_BSTArray {
-struct PairKey {
-    void* first;
-    void* second;
+struct BSTTuple_NiAVObject_ptr_BGSKeyword_ptr {
+    void* First;
+    void* Second;
 };
 
-struct PairArray {
-    PairKey* items;
-    uint32_t unk08;
+struct BSTArray_BSTTuple_NiAVObject_BGSKeyword {
+    BSTTuple_NiAVObject_ptr_BGSKeyword_ptr* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk0c;
-    uint32_t size;
+    uint32_t iSize;
 };
 
-uint32_t Find_BSTTuple_NiAVObject_BGSKeyword_BSTArray(PairArray* arArray, const PairKey* arValue)
+uint32_t Find_BSTTuple_NiAVObject_BGSKeyword_BSTArray(BSTArray_BSTTuple_NiAVObject_BGSKeyword* arArray, const BSTTuple_NiAVObject_ptr_BGSKeyword_ptr* arValue)
 {
     uint32_t found = UINT32_MAX;
-    for (uint32_t index = 0; index < arArray->size && found == UINT32_MAX; ++index)
+    for (uint32_t index = 0; index < arArray->iSize && found == UINT32_MAX; ++index)
     {
-        if (arArray->items[index].first == arValue->first && arArray->items[index].second == arValue->second)
+        if (arArray->pBuffer[index].First == arValue->First && arArray->pBuffer[index].Second == arValue->Second)
             found = index;
     }
     return found;
@@ -1584,26 +1584,26 @@ uint32_t Find_BSTTuple_NiAVObject_BGSKeyword_BSTArray(PairArray* arArray, const 
 // @f4 0x140b134a0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_a56343be {
 struct Pair {
-    uint64_t a;
-    uint64_t b;
+    uint64_t First;
+    uint64_t Second;
 };
 
-struct PairArray {
-    Pair* items;
+struct BSTArray_BSTTuple_NiAVObject_BGSKeyword {
+    Pair* pBuffer;
     uint32_t pad8;
     uint32_t padc;
-    uint32_t count;
+    uint32_t iSize;
 };
 
 int CookingMenu_lambda_a56343be_operator_call(void* self, Pair* p);
 
-int BSTArray_ForEach_lambda_a56343be(PairArray* arr, void* functor)
+int BSTArray_ForEach_lambda_a56343be(BSTArray_BSTTuple_NiAVObject_BGSKeyword* arr, void* functor)
 {
     Pair* end = nullptr;
     Pair* it = nullptr;
-    if (arr->count != 0) {
-        it = arr->items;
-        end = it + arr->count;
+    if (arr->iSize != 0) {
+        it = arr->pBuffer;
+        end = it + arr->iSize;
     }
     int result = 1;
     while (it != end) {
@@ -1634,16 +1634,16 @@ class ElementArray
 public:
     uint32_t BSTArray_ForEach_lambda_df302c8a(Visitor* visitor);
 
-    Element* data;
+    Element* pBuffer;
     uint8_t unknown008[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 uint32_t ElementArray::BSTArray_ForEach_lambda_df302c8a(Visitor* visitor)
 {
     uint32_t result = 1;
-    Element* begin = count == 0 ? 0 : data;
-    Element* end = count == 0 ? 0 : data + count;
+    Element* begin = iSize == 0 ? 0 : pBuffer;
+    Element* end = iSize == 0 ? 0 : pBuffer + iSize;
     for (Element* element = begin; element != end; ++element)
     {
         result = visitor->CookingMenu_lambda_df302c8a_operator_call(element);
@@ -1696,7 +1696,7 @@ class TESForm;
 typedef unsigned short BGSTypedKeywordValue;
 
 // The typed keyword array being enumerated.  src: PC_PDB_2019 0x140b13720
-struct BGSTypedKeywordValueArray9 {
+struct BGSTypedKeywordValueArray_9 {
     const BGSTypedKeywordValue* pArray;
     uint32_t uiSize;
 
@@ -1720,16 +1720,16 @@ struct CookingMenu {
 
 // The enumeration callback and its captured target.  src: PC_PDB_2019 0x140b13720
 struct lambda_c5bc5cb9f6b409596c335538c40e21a3 {
-    CookingMenu** target;
+    CookingMenu** __this;
 };
 
 // src: PC_PDB_2019 0x140b13720
-void BGSTypedKeywordValueArray9::ForEachKeyword(const lambda_c5bc5cb9f6b409596c335538c40e21a3& aFunc) const {
-    const BGSTypedKeywordValueArray9* self = this;
+void BGSTypedKeywordValueArray_9::ForEachKeyword(const lambda_c5bc5cb9f6b409596c335538c40e21a3& aFunc) const {
+    const BGSTypedKeywordValueArray_9* self = this;
     for (uint32_t i = 0; i < self->uiSize; ++i) {
         BGSKeyword* keyword = BGSKeyword::GetTypedKeywordByIndex(static_cast<BGSKeyword::KeywordType>(::BGSKeyword::RecipeFilter), self->pArray[i]);
 
-        KeywordArray* array = &(*aFunc.target)->SlotObjects;
+        KeywordArray* array = &(*aFunc.__this)->SlotObjects;
         void* baseVtable = BSTArrayBase_IAllocatorFunctor_vftable;
         uint32_t count = array->size;
         uint32_t found = static_cast<uint32_t>(-1);
@@ -2129,21 +2129,21 @@ struct Functor {
     void* m_allocator;
 };
 
-struct Array {
-    uint8_t* m_o00;
-    uint32_t m_o08;
+struct BSTArray_WorkbenchMenuBase_ModChoiceData {
+    uint8_t* pBuffer;
+    uint32_t iAllocSize;
     uint32_t m_o0c;
     uint8_t m_o10[8];
 };
 
-uint32_t BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Add(Array* a_this, const void* aValue) {
+uint32_t BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Add(BSTArray_WorkbenchMenuBase_ModChoiceData* a_this, const void* aValue) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_allocator = a_this;
-    uint32_t iindex = BSTArrayBase_AddUninitialized(a_this->m_o10, &functor, a_this->m_o08, 0x38);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(a_this->m_o10, &functor, a_this->iAllocSize, 0x38);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (iindex != 0xFFFFFFFF) {
-        uint8_t* elem = a_this->m_o00 + (static_cast<uint64_t>(iindex) * 0x38);
+        uint8_t* elem = a_this->pBuffer + (static_cast<uint64_t>(iindex) * 0x38);
         if (elem) {
             WorkbenchMenuBase_ModChoiceData_ctor(elem, aValue);
         }
@@ -2293,23 +2293,23 @@ extern "C" void WorkbenchMenuBase_ModChoiceData_dtor(void*);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void*);
 struct Elem {
     uint64_t v0;
-    uint64_t v1;
-    uint64_t v2;
-    uint64_t v3;
+    uint64_t pRecipe;
+    uint64_t pRequiredItems;
+    uint64_t RequiredPerksA_pBuffer;
     uint64_t v4;
     uint64_t v5;
     uint64_t v6;
 };
-struct Arr {
-    Elem* data;
-    uint32_t cap;
+struct BSTArray_WorkbenchMenuBase_ModChoiceData {
+    Elem* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk14;
-    uint32_t size;
+    uint32_t iSize;
 };
-void BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Clear(Arr* arr, bool abFreeMemory) {
-    Elem* p = arr->data;
+void BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Clear(BSTArray_WorkbenchMenuBase_ModChoiceData* arr, bool abFreeMemory) {
+    Elem* p = arr->pBuffer;
     if (p) {
-        uint32_t n = arr->size;
+        uint32_t n = arr->iSize;
         if (n) {
             uint64_t cnt = n;
             do {
@@ -2321,7 +2321,7 @@ void BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Clear(Arr* a
         if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate(arr);
         }
-        arr->size = 0;
+        arr->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Clear
@@ -2491,59 +2491,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_TutorialEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_TutorialEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_TutorialEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_TutorialEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TutorialEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_TutorialEvent::BSTEventSource_TutorialEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_TutorialEvent_Notify
 
@@ -2621,16 +2621,16 @@ struct Record16 {
     uint8_t unknown000[0x10];
 };
 
-struct RecordArray {
-    Record16* elements;
+struct BSTArray_BSTTuple_NiAVObject_BGSKeyword {
+    Record16* pBuffer;
 };
 
 void BSTArrayInternal_SwapElements(Record16* first, Record16* second, Record16* result, uint64_t size);
 
-void BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Swap(RecordArray* object, uint32_t aiIndex1, uint32_t aiIndex2)
+void BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Swap(BSTArray_BSTTuple_NiAVObject_BGSKeyword* object, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     Record16 result;
-    BSTArrayInternal_SwapElements(object->elements + aiIndex1, object->elements + aiIndex2, &result, sizeof(Record16));
+    BSTArrayInternal_SwapElements(object->pBuffer + aiIndex1, object->pBuffer + aiIndex2, &result, sizeof(Record16));
 }
 }   // namespace ns_BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Swap
 
@@ -2638,14 +2638,14 @@ void BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Swap(RecordAr
 namespace ns_BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Swap {
 extern "C" void BSTArrayInternal_SwapElements(void* a, void* b, void* temp, uint32_t size);
 
-struct Container
+struct BSTArray_WorkbenchMenuBase_ModChoiceData
 {
-    void* m_pData;   // 0x00
+    void* pBuffer;   // 0x00
 };
 
-void BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Swap(Container* self, uint32_t aiIndex1, uint32_t aiIndex2)
+void BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Swap(BSTArray_WorkbenchMenuBase_ModChoiceData* self, uint32_t aiIndex1, uint32_t aiIndex2)
 {
-    char* base = (char*)self->m_pData;
+    char* base = (char*)self->pBuffer;
     uint8_t buffer[0x38];
     BSTArrayInternal_SwapElements(base + 0x38 * (int64_t)aiIndex1, base + 0x38 * (int64_t)aiIndex2, buffer, 0x38);
 }

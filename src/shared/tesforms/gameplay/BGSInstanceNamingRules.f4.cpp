@@ -185,8 +185,8 @@ public:
     void LoadSoundTagComponent(TESFile* apFile);
 
     uint64_t SourceFiles_pArray;
-    uint32_t formFlags;
-    uint32_t formID;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     uint16_t sInGameFormFlags;
     uint8_t cFormType;
 };
@@ -350,15 +350,15 @@ extern "C" __declspec(dllimport) int __stdcall DeleteFileA(const char *lpFileNam
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy> class BSTSmartPointer {
 public:
-  T *ptr;
-  BSTSmartPointer() : ptr(0) {}
+  T *pPtr;
+  BSTSmartPointer() : pPtr(0) {}
   ~BSTSmartPointer() {
-    T *current = ptr;
+    T *current = pPtr;
     if (current)
       current->release();
   }
-  T *operator->() const { return ptr; }
-  operator bool() const { return ptr != 0; }
+  T *operator->() const { return pPtr; }
+  operator bool() const { return pPtr != 0; }
 };
 
 namespace BSResource {
@@ -368,27 +368,27 @@ public:
   virtual unsigned DoOpen();
   virtual void DoClose();
   long uiTotalSize;
-  long flags;
+  long uiFlags;
   unsigned Open() {
     long previous;
     do {
-      previous = flags;
-    } while (_InterlockedCompareExchange(&flags, previous | 8, previous) != previous);
+      previous = uiFlags;
+    } while (_InterlockedCompareExchange(&uiFlags, previous | 8, previous) != previous);
     return DoOpen();
   }
   void Close() {
     long previous;
     do {
-      previous = flags;
-    } while (_InterlockedCompareExchange(&flags, previous & ~14, previous) != previous);
+      previous = uiFlags;
+    } while (_InterlockedCompareExchange(&uiFlags, previous & ~14, previous) != previous);
     DoClose();
   }
   void release() {
-    long value = flags, next, previous;
+    long value = uiFlags, next, previous;
     do {
       previous = value;
       next = previous - 0x1000;
-      value = _InterlockedCompareExchange(&flags, next, previous);
+      value = _InterlockedCompareExchange(&uiFlags, next, previous);
     } while (value != previous);
     if (!(next & 0xfffff000))
       delete this;
@@ -401,7 +401,7 @@ extern int BSResource_GetOrCreateStream(const char *apNameText, BSResource::Stre
 
 class BGSInstanceNamingRules;
 struct ExportVisitor {
-  BSResource::StreamPtr *pStream;
+  BSResource::StreamPtr *spStream;
 };
 extern int BGSInstanceNamingRules_lambda_24a47a5a_operator_call(ExportVisitor *self, const BGSInstanceNamingRules *apRules);
 
@@ -674,8 +674,8 @@ struct BGSLocalizedString {
 struct BGSKeywordForm {
     void* formComponentVtable;
     void* keywordBaseVtable;
-    BGSKeyword** keywords;
-    unsigned numKeywords;
+    BGSKeyword** pKeywordsA;
+    unsigned uiNumKeywords;
 };
 
 extern void BGSLocalizedString_ctor(BGSLocalizedString*);
@@ -745,8 +745,8 @@ public:
 class __declspec(novtable) BGSKeywordForm : public BaseFormComponent {
 public:
     void* keywordBaseVtable;
-    BGSKeyword** keywords;
-    unsigned numKeywords;
+    BGSKeyword** pKeywordsA;
+    unsigned uiNumKeywords;
 };
 
 extern void BSFixedStringCS_ctor_2(BGSLocalizedString*, const BGSLocalizedString*);

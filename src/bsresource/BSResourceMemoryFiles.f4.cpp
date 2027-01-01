@@ -115,14 +115,14 @@ public:
         unsigned int uiHash = typename TTraits::HashPolicy()(arKey);
         typename Kernel::NoOpPreviousValueFunctor kNoOp;
         bool bInserted;
-        while (!(bInserted = Kernel::SetAt(pEntries, uiHash, arKey, arValue, kNoOp))) {
+        while (!(bInserted = Kernel::SetAt(pTable, uiHash, arKey, arValue, kNoOp))) {
             Rehash();
         }
         return bInserted;
     }
 
     uint8_t cPad00[0x20];
-    EntryType* pEntries; // 0x20
+    EntryType* pTable; // 0x20
 
 private:
     void Rehash();
@@ -201,7 +201,7 @@ public:
 
     uint8_t cPad00[0x18];
     MemoryFileTable kTable; // 0x18
-    BSReadWriteLock kLock;  // 0x40
+    BSReadWriteLock MapProtect;  // 0x40
 };
 
 // src: PC_PDB_2019 0x141b8d010
@@ -220,7 +220,7 @@ bool MemoryFileLocation::Install(
         uint64_t uiread = 0;
         if (arspSource->DoSeek(0, 0, uiread) == 0 && (arspSource->uiFlags & 1) == 0 &&
             arspSource->DoRead(pBuffer->GetData(), uiTotalSize, uiread) == 0) {
-            BSAutoWriteLock kLockGuard(kLock);
+            BSAutoWriteLock kLockGuard(MapProtect);
             bRet = kTable.SetAt(arID, spbuffer);
         }
         if (pBuffer && pBuffer->DecRef() == 0) {
@@ -309,14 +309,14 @@ template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer()
     {
-        if (pObject)
-            RefManager::Release(pObject);
+        if (pPtr)
+            RefManager::Release(pPtr);
     }
 
-    T* pObject;
+    T* pPtr;
 };
 
 struct BufferMapEntry;
@@ -328,7 +328,7 @@ public:
     // Moves the removed entry's value into the smart pointer it was given.
     struct AlwaysMatchExtractValueFunctor
     {
-        BSTSmartPointer<BSResource::MemoryFileBuffer>* pValue;
+        BSTSmartPointer<BSResource::MemoryFileBuffer>* pValueStore;
     };
 
     bool BSTScatterTableKernel_ConditionalRemoveAt_MemoryFileBuffer(BufferMapEntry* apEntries, unsigned int auiHash, const BSResource::ID& arKey,
@@ -518,7 +518,7 @@ namespace BSResource
         MemoryFileStream(MemoryFileBuffer* apBuffer)
             : Stream(apBuffer->uiSize)
             , spBuffer(apBuffer)
-            , uiPosition(0)
+            , uiFilePos(0)
         {
         }
 
@@ -528,7 +528,7 @@ namespace BSResource
         }
 
         BSTSmartPointer<MemoryFileBuffer, BSTSmartPointerIntrusiveRefCount> spBuffer;
-        uint64_t uiPosition;
+        uint64_t uiFilePos;
     };
 
     class Location

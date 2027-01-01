@@ -97,16 +97,16 @@ private:
 void BSTArrayHeapAllocator_ctor(void* apAllocator) throw();
 void BSTArrayBase_ctor(void* apBase) throw();
 
-class LocalMagicCaster;
+class MagicCaster;
 
 // The virtual function table of MagicCaster.
-extern void (*MagicCaster_vftable[])(LocalMagicCaster* apCaster) throw();
+extern void (*MagicCaster_vftable[])(MagicCaster* apCaster) throw();
 
 // Holds the virtual function table pointer, set before the members are built.
 struct MagicCasterBase {
     MagicCasterBase() { pVirtuals = MagicCaster_vftable; }
 
-    void (**pVirtuals)(LocalMagicCaster* apCaster) throw();
+    void (**pVirtuals)(MagicCaster* apCaster) throw();
 };
 
 struct SoundArrayAllocator {
@@ -134,9 +134,9 @@ struct ObjectRefHandle {
 
 class MagicItem;
 
-class LocalMagicCaster : public MagicCasterBase {
+class MagicCaster : public MagicCasterBase {
 public:
-    LocalMagicCaster();
+    MagicCaster();
 
     void ClearCurrentSpell() throw() {
         pCurrentSpell = 0;
@@ -158,7 +158,7 @@ public:
     float fProjectileTimer;
 };
 
-LocalMagicCaster::LocalMagicCaster() : eState(0), fMagnitudeOverride(0.0f), fNextTargetUpdate(0.0f), fProjectileTimer(0.0f) {
+MagicCaster::MagicCaster() : eState(0), fMagnitudeOverride(0.0f), fNextTargetUpdate(0.0f), fProjectileTimer(0.0f) {
     ScopedMemoryContext memoryContext(0x5c);
     ClearCurrentSpell();
     fCurrentSpellCost = 1.0f;
@@ -246,9 +246,9 @@ struct QuickReleaseParameters {
   MagicItem *pSpell;
   TESObjectREFR *pTarget;
   void *pSource;
-  void *pWeapon;
-  unsigned int uiCount;
-  bool bLoadCast;
+  void *pSuccessCallback;
+  unsigned int SuccessCallbackPayload;
+  bool LoadCast;
 };
 }
 class TESObjectREFR : public TESForm {
@@ -473,9 +473,9 @@ bool MagicCaster::CastSpell(MagicItem *apSpell, TESObjectREFR *apDesiredTarget,
       params.pSpell = castPermanentMagic.pSpell;
       params.pTarget = castPermanentMagic.pTarget;
       params.pSource = castPermanentMagic.pSource;
-      params.uiCount = 0;
-      params.bLoadCast = castPermanentMagic.bLoadCast;
-      params.pWeapon = 0;
+      params.SuccessCallbackPayload = 0;
+      params.LoadCast = castPermanentMagic.bLoadCast;
+      params.pSuccessCallback = 0;
       pcaster->QuickRelease(params);
     }
     castPermanentMagic.bCast = true;
@@ -632,8 +632,8 @@ struct QuickReleaseParameters
     MagicItem* pSpell;          // 00
     TESObjectREFR* pTarget;     // 08
     void* pSource;              // 10
-    void* pData;                // 18
-    uint32_t uiFlags;           // 20
+    void* pSuccessCallback;                // 18
+    uint32_t SuccessCallbackPayload;           // 20
     bool bLoadCast : 1;         // 24
     bool bNoHitEffect : 1;
     bool bNoProjectile : 1;
@@ -702,8 +702,8 @@ void MagicCaster::MagicCaster_CastAbility(MagicItem* apSpell, bool abLoadCast)
                 params.pSpell = apSpell;
                 params.pTarget = 0;
                 params.pSource = 0;
-                params.uiFlags = 0;
-                params.pData = 0;
+                params.SuccessCallbackPayload = 0;
+                params.pSuccessCallback = 0;
                 params.bLoadCast = flags.bLoadCast;
                 params.bNoHitEffect = flags.bNoHitEffect;
                 params.bNoProjectile = flags.bNoProjectile;
@@ -851,8 +851,8 @@ struct QuickReleaseParameters
     MagicItem* pSpell;          // 00
     TESObjectREFR* pTarget;     // 08
     void* pSource;              // 10
-    void* pData;                // 18
-    uint32_t uiFlags;           // 20
+    void* pSuccessCallback;                // 18
+    uint32_t SuccessCallbackPayload;           // 20
     bool bLoadCast : 1;         // 24
     bool bNoHitEffect : 1;
     bool bNoProjectile : 1;
@@ -921,8 +921,8 @@ void MagicCaster::MagicCaster_CastAddiction(MagicItem* apSpell, bool abLoadCast)
                 params.pSpell = apSpell;
                 params.pTarget = 0;
                 params.pSource = 0;
-                params.uiFlags = 0;
-                params.pData = 0;
+                params.SuccessCallbackPayload = 0;
+                params.pSuccessCallback = 0;
                 params.bLoadCast = flags.bLoadCast;
                 params.bNoHitEffect = flags.bNoHitEffect;
                 params.bNoProjectile = flags.bNoProjectile;
@@ -980,11 +980,11 @@ public:
 
     char pad08[0x20];
     MagicItem* pCurrentSpell;
-    unsigned int uiState;
+    unsigned int eState;
     float fCastingTimer;
-    float fPowerMult;
+    float fCurrentSpellCost;
     float fMagnitudeOverride;
-    unsigned int uiFlags40;
+    unsigned int fNextTargetUpdate;
 };
 
 // src: PC_PDB_2019 0x140c63390
@@ -998,11 +998,11 @@ void MagicCaster::CastSpellImmediate(MagicItem* apSpell, bool abLoadCast, TESObj
         ResetCastValues();
     else
     {
-        uiFlags40 = 0;
+        fNextTargetUpdate = 0;
         fCastingTimer = 0.0f;
-        fPowerMult = 1.0f;
+        fCurrentSpellCost = 1.0f;
     }
-    uiState = 0;
+    eState = 0;
     PrepareSpell(apSpell);
     fMagnitudeOverride = afMagnitudeOverride;
     unsigned int& uitargetCount = reinterpret_cast<unsigned int&>(afMagnitudeOverride);
@@ -1228,12 +1228,12 @@ struct MagicCaster
 
 struct QuickReleaseParameters
 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    uint32_t unk20;
-    bool unk24;
+    void* pSpell;
+    void* pTarget;
+    void* pSource;
+    void* pSuccessCallback;
+    uint32_t SuccessCallbackPayload;
+    bool LoadCast;
 };
 
 struct VTableObject
@@ -1250,11 +1250,11 @@ typedef void (__fastcall* CompletionFn)(void* target, void* provider, uint32_t a
 
 void MagicCaster_ProcessQuickRelease(MagicCaster* self, QuickReleaseParameters* params)
 {
-    if (params->unk00 == 0)
+    if (params->pSpell == 0)
         return;
 
     uint32_t zero = 0;
-    void* spell = params->unk00;
+    void* spell = params->pSpell;
     self->pCurrentSpell = spell;
     if (spell != 0)
         ((SelfCallFn)self->unk00[0x15])(self);
@@ -1265,14 +1265,14 @@ void MagicCaster_ProcessQuickRelease(MagicCaster* self, QuickReleaseParameters* 
     }
     self->eState = zero;
     ((SelfCallArgFn)self->unk00[0x11])(self, spell);
-    MagicCaster_SetDesiredTarget(self, params->unk08);
+    MagicCaster_SetDesiredTarget(self, params->pTarget);
 
-    void* provider = params->unk08;
-    if (MagicItem_IsPermanent(params->unk00))
+    void* provider = params->pTarget;
+    if (MagicItem_IsPermanent(params->pSpell))
     {
         if (provider == 0)
         {
-            VTableObject* targetObject = (VTableObject*)params->unk00;
+            VTableObject* targetObject = (VTableObject*)params->pSpell;
             if (((TargetCheckFn)targetObject->unk00[0x6b])(targetObject) != 0)
                 goto failure;
             provider = ((SelfFetchFn)self->unk00[0xc])(self);
@@ -1283,10 +1283,10 @@ void MagicCaster_ProcessQuickRelease(MagicCaster* self, QuickReleaseParameters* 
         void* pmagicTarget = ((ProviderGetFn)providerObject->unk00[0x7d])(providerObject);
         if (pmagicTarget == 0)
             goto failure;
-        if (MagicTarget_IsSpellTarget(pmagicTarget, params->unk00))
+        if (MagicTarget_IsSpellTarget(pmagicTarget, params->pSpell))
             goto failure;
-        bool flag = params->unk24;
-        void* data = params->unk10;
+        bool flag = params->LoadCast;
+        void* data = params->pSource;
         float scale = 1.0f;
         int state = (int)zero;
         if (MagicCaster_FindTargets_uint(self, scale, &state, data, flag, zero != 0))
@@ -1295,14 +1295,14 @@ void MagicCaster_ProcessQuickRelease(MagicCaster* self, QuickReleaseParameters* 
     }
     else
     {
-        if (!MagicCaster_ReleaseCast(self, params->unk10, 0))
+        if (!MagicCaster_ReleaseCast(self, params->pSource, 0))
             goto exit;
     }
 accepted:
     {
-        CompletionFn completion = (CompletionFn)params->unk18;
+        CompletionFn completion = (CompletionFn)params->pSuccessCallback;
         if (completion != 0)
-            completion(params->unk00, provider, params->unk20);
+            completion(params->pSpell, provider, params->SuccessCallbackPayload);
     }
     goto exit;
 failure:
@@ -1427,7 +1427,7 @@ struct PackedTransform {
 };
 struct BGSExplosionData {
   char effectsAndProjectile[0x44];
-  float force;
+  float fForce;
 };
 class BGSExplosion {
 public:
@@ -1436,7 +1436,7 @@ public:
 class EffectSetting {
 public:
   char effectState[0xe8];
-  BGSExplosion *explosion;
+  BGSExplosion *data_pExplosion;
 };
 class EffectItem {
 public:
@@ -1483,8 +1483,8 @@ void MagicCaster::ExplodeActor(Actor *apTargetActor, NiPoint3 aSourceLoc, Effect
   NiPoint3 target(apTargetActor->data.Location);
   target.z += height * 0.75f;
   float power;
-  if (apDominantEffect && apDominantEffect->pEffectSetting && apDominantEffect->pEffectSetting->explosion)
-    power = apDominantEffect->pEffectSetting->explosion->GetData()->force;
+  if (apDominantEffect && apDominantEffect->pEffectSetting && apDominantEffect->pEffectSetting->data_pExplosion)
+    power = apDominantEffect->pEffectSetting->data_pExplosion->GetData()->fForce;
   else
     power = 0.0f;
   if (power > fMagicExplosionPowerMax.uValue.f)
@@ -2611,7 +2611,7 @@ public:
 	bool Release(bool abFadeOut);
 	void SetObjectToFollow(NiAVObject* apObject);
 
-	uint32_t uiHandle;   // +0
+	uint32_t iSoundID;   // +0
 	uint32_t uiFlags;    // +4
 };
 
@@ -3147,18 +3147,18 @@ class EffectSetting
 {
 public:
     char pad000[0xE0];
-    BGSProjectile* projectileBase;  // E0
+    BGSProjectile* data_pProjectileBase;  // E0
     char pad0E8[0xF4 - 0xE8];
-    int32_t delivery;  // F4
+    int32_t data_eDelivery;  // F4
 };
 
 class EffectItem
 {
 public:
-    float magnitude;               // 00
-    uint32_t area;                 // 04
-    uint32_t duration;             // 08
-    EffectSetting* effectSetting;  // 10
+    float data_fMagnitude;               // 00
+    uint32_t data_iArea;                 // 04
+    uint32_t data_iDuration;             // 08
+    EffectSetting* pEffectSetting;  // 10
 };
 
 class bhkPickData
@@ -3167,9 +3167,9 @@ public:
     bool HasHit() const;
 
     char pad000[0xAC];
-    uint32_t collisionFilterInfo;  // AC
+    uint32_t npResult_m_hitBodyInfo_m_shapeCollisionFilterInfo;  // AC
     char pad0B0[0xDE - 0xB0];
-    bool ignoreHit;  // DE
+    bool bPickFailed;  // DE
 };
 
 class MagicCaster
@@ -3181,12 +3181,12 @@ protected:
 // src: PC_PDB_2019 0x140c67c60
 bool MagicCaster::TestProjectilePlacement(const EffectItem& arEffect, const bhkPickData& arPickData)
 {
-    const EffectSetting* setting = arEffect.effectSetting;
-    if (setting->delivery == 4 && setting->projectileBase) {
-        if (arPickData.ignoreHit || !arPickData.HasHit()) {
+    const EffectSetting* setting = arEffect.pEffectSetting;
+    if (setting->data_eDelivery == 4 && setting->data_pProjectileBase) {
+        if (arPickData.bPickFailed || !arPickData.HasHit()) {
             return false;
         }
-        int32_t layer = arPickData.collisionFilterInfo & 0x7F;
+        int32_t layer = arPickData.npResult_m_hitBodyInfo_m_shapeCollisionFilterInfo & 0x7F;
         switch (layer) {
         case 17:
         case 13:
@@ -4025,17 +4025,17 @@ int MagicCaster_lambda_5de3dc32_operator_call(TypeMatcher* matcher, Form** arEqu
 extern "C" bool Projectile_FindMatchingProjectileFunctor_operator_call(void* a, void* b, void* c);
 
 struct Cls {
-    void** data;
+    void** pBuffer;
     uint64_t unk08;
-    uint32_t count;
+    uint32_t iSize;
 };
 
 extern "C" uint32_t Find_FindMatchingProjectileFunctor(Cls* self, void* key, uint32_t start, void* value)
 {
-    uint32_t isize = self->count;
+    uint32_t isize = self->iSize;
     uint32_t idx = 0xFFFFFFFF;
     for (uint32_t i = start; i < isize && idx == 0xFFFFFFFF; ++i) {
-        if (Projectile_FindMatchingProjectileFunctor_operator_call(value, &self->data[i], key)) {
+        if (Projectile_FindMatchingProjectileFunctor_operator_call(value, &self->pBuffer[i], key)) {
             idx = i;
         }
     }
@@ -4054,16 +4054,16 @@ public:
 class ItemArray
 {
 public:
-    bool empty() const { return count == 0; }
-    Item** begin() const { return empty() ? 0 : data; }
-    Item** end() const { return empty() ? 0 : data + count; }
+    bool empty() const { return iSize == 0; }
+    Item** begin() const { return empty() ? 0 : pBuffer; }
+    Item** end() const { return empty() ? 0 : pBuffer + iSize; }
 
     uint32_t BSTArray_ForEach_MagicCaster(ItemVisitor* visitor);
 
     uint8_t unknown000[0x8];
-    Item** data;
+    Item** pBuffer;
     uint8_t unknown010[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 uint32_t ItemArray::BSTArray_ForEach_MagicCaster(ItemVisitor* visitor)
@@ -4128,9 +4128,9 @@ void TESObjectREFR::ActiveEffectList_ForEach_lambda_6aec5a6b()
 // @f4 0x140c695d0  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_6aec5a6b {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -4143,35 +4143,35 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_lambda_6aec5a6b(Node* node, Arg* arg);
+void BSTArray_ForEach_lambda_6aec5a6b(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_6aec5a6b(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_6aec5a6b
 
 // @f4 0x140c69610  shared/magic/EffectSetting.h:192
 struct EffectSetting_ForEachCastingSound_PrepareSoundFunctor_Struct {
-    void* unk00;
-    void* unk08;
+    void* rCaster;
+    void* pSpell;
 };
 
 extern "C" void EffectSetting_ForEachCastingSound_PrepareSoundFunctor(EffectSetting_ForEachCastingSound_PrepareSoundFunctor_Struct* functor)
 {
     int32_t eid = MagicSystem::ESSID_DRAWSHEATHE_LPM;
     do {
-        void* obj = functor->unk00;
-        void* arg = functor->unk08;
+        void* obj = functor->rCaster;
+        void* arg = functor->pSpell;
         void** vtable = *reinterpret_cast<void***>(obj);
         typedef void (*Func)(void*, int32_t, void*);
         Func func = reinterpret_cast<Func>(vtable[0x1C]);
@@ -4244,11 +4244,11 @@ extern "C" {
 }
 
 struct TargetObject {
-    void* unk_field_0;
+    void* m_pObject;
 };
 
 TargetObject* BSPointerHandleSmartPointer_ctor_MagicCaster(TargetObject* self, void* unk_arg1) {
-    self->unk_field_0 = nullptr;
+    self->m_pObject = nullptr;
     BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_MagicCaster(unk_arg1, self);
     return self;
 }

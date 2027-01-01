@@ -191,14 +191,14 @@ struct MaskResponder14b5 {
 
 struct FlagHolder14b5 {
     unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int AppPCH_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
+        MaskResponder14b5* responder = self->__this;
         unsigned char* flags = self->flags;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
@@ -220,15 +220,15 @@ struct Checker {
 
 // A callback's captured state: where the combined answer goes, and the checker.  src: reasoned name
 struct CheckAll {
-    bool* result;
-    Checker* checker;
+    bool* bres;
+    Checker* __this;
 };
 
 // Folds the checker's answer for the item into the result; always continues.
 int AppPCH_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* item)
 {
     if (item)
-        *state->result &= state->checker->Check(item);
+        *state->bres &= state->__this->Check(item);
     return 1;
 }
 

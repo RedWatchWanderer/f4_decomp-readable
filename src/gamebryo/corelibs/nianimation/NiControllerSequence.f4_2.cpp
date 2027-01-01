@@ -79,11 +79,11 @@ public:
 
 class BSStreamHeader {
 public:
-    unsigned int m_uiVersion;
-    char m_acAuthor[64];
-    char m_acProcessScript[64];
-    char m_acExportScript[64];
-    char m_acMaxFilePath[260];
+    unsigned int uiVersion;
+    char pAuthor[64];
+    char pProcessScript[64];
+    char pExportScript[64];
+    char pMaxFilePath[260];
 };
 
 class NiObjectGroup;
@@ -246,9 +246,9 @@ void NiControllerSequence::LoadBinary(NiStream& kStream)
     kStream.ReadLinkID();
     kStream.LoadFixedString(m_kAccumRootName);
     m_spDeprecatedStringPalette = 0;
-    if (kStream.m_BSStreamHeader.m_uiVersion >= 22 && kStream.m_BSStreamHeader.m_uiVersion <= 28)
+    if (kStream.m_BSStreamHeader.uiVersion >= 22 && kStream.m_BSStreamHeader.uiVersion <= 28)
         kStream.ReadLinkID();
-    if (kStream.m_BSStreamHeader.m_uiVersion > 28) {
+    if (kStream.m_BSStreamHeader.uiVersion > 28) {
         NiStreamLoadBinary(kStream, usNumNotes);
         if (usNumNotes)
             spAnimNotesA = new NiPointer<BSAnimNote>[usNumNotes];

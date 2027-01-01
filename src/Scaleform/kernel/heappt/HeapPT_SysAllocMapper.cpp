@@ -261,8 +261,8 @@ struct Object
 struct SysAllocMapper
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t minAlignment;
+    uint64_t pMapper;
+    uint64_t PageSize;
     uint8_t unk18[0x30];
     Object entries[1];
 };
@@ -272,8 +272,8 @@ void Scaleform_SysAllocMapper_releaseSegment(SysAllocMapper* table, uint64_t ind
 
 bool Scaleform_SysAllocMapper_Free(SysAllocMapper* table, void* ptr, uint64_t size, uint64_t alignment)
 {
-    if (alignment < table->minAlignment)
-        alignment = table->minAlignment;
+    if (alignment < table->PageSize)
+        alignment = table->PageSize;
 
     uint64_t rounded = (size - 1 + alignment) & ~(alignment - 1);
     uint64_t index = Scaleform_SysAllocMapper_freeMem(table, ptr, rounded, alignment);
@@ -294,13 +294,13 @@ struct SysAllocMapper
     uint8_t pad0[0x38];
     void* m38; // +0x38
     uint8_t pad40[0x2f8];
-    void* m338; // +0x338
+    void* NumSegments; // +0x338
 };
 
 
 void* Scaleform_SysAllocMapper_GetBase(SysAllocMapper* apArg1)
 {
-    if (apArg1->m338 != 0)
+    if (apArg1->NumSegments != 0)
     {
         return apArg1->m38;
     }
@@ -335,45 +335,45 @@ unsigned __int64 Scaleform::SysAllocMapper::GetUsedSpace() const {
 struct Source
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t value10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t value28;
+    uint64_t pMapper;
+    uint64_t PageSize;
+    uint64_t PageShift;
+    uint64_t SegmSize;
+    uint64_t Granularity;
 };
 
 struct Dest
 {
-    uint64_t value00;
-    uint64_t zero08;
-    uint64_t value10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint8_t flag28;
+    uint64_t MinAlign;
+    uint64_t MaxAlign;
+    uint64_t Granularity;
+    uint64_t SysDirectThreshold;
+    uint64_t MaxHeapGranularity;
+    uint8_t HasRealloc;
 };
 
 void Scaleform_SysAllocMapper_GetInfo(Source* source, Dest* dest)
 {
-    dest->value00 = source->value10;
-    dest->zero08 = 0;
-    uint64_t value = source->value28;
+    dest->MinAlign = source->PageSize;
+    dest->MaxAlign = 0;
+    uint64_t value = source->Granularity;
     if (value <= 0x1000)
         value = 0;
-    dest->flag28 = 1;
-    dest->value10 = value;
+    dest->HasRealloc = 1;
+    dest->Granularity = value;
 }
 
 // @f4 0x1422ef440  Scaleform/kernel/heappt/HeapPT_SysAllocMapper.h:74
 struct Obj
 {
     char pad[48];
-    __int64 f;
+    __int64 Footprint;
     __int64 Scaleform_SysAllocMapper_GetUsedSpace();
 };
 
 __int64 Obj::Scaleform_SysAllocMapper_GetUsedSpace()
 {
-    return f;
+    return Footprint;
 }
 
 // @f4 0x1422ef450  Scaleform/kernel/heappt/heappt_bitset1.h:42
@@ -925,10 +925,10 @@ void* SysAllocMapper::allocMem(UPInt pos, UPInt size, UPInt alignment)
 namespace ns_Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper_2 {
 struct SysAllocMapper {
     uint8_t unk00[0x338];
-    uint64_t count;
-    uint64_t skipIndex;
+    uint64_t NumSegments;
+    uint64_t LastSegment;
     uint8_t unk348[0x8];
-    uint64_t unk350;
+    uint64_t LastUsed;
     void* allocMem(void* size, void* alignment);
 };
 
@@ -936,23 +936,23 @@ void* Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper(SysAllocMapper* co
 
 void*SysAllocMapper::allocMem(void* size, void* alignment)
 {
-    uint64_t skip = skipIndex;
+    uint64_t skip = LastSegment;
     if (skip != (uint64_t)-1)
     {
         void* result = Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper(this, skip, size, alignment);
         if (result != 0)
             return result;
-        unk350 = 0;
+        LastUsed = 0;
     }
 
-    for (uint64_t i = 0; i < count; ++i)
+    for (uint64_t i = 0; i < NumSegments; ++i)
     {
-        if (i == skipIndex)
+        if (i == LastSegment)
             continue;
         void* result = Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper(this, i, size, alignment);
         if (result != 0)
             return result;
-        unk350 = 0;
+        LastUsed = 0;
     }
 
     return 0;
@@ -1096,9 +1096,9 @@ struct SysAllocMapper
 
     struct Segment
     {
-        unsigned char* base;
-        unsigned __int64 bits;
-        unsigned __int64 used;
+        unsigned char* Memory;
+        unsigned __int64 Size;
+        unsigned __int64 PageCount;
     } Segments[32];
 
     unsigned __int64 NumSegments;
@@ -1123,15 +1123,15 @@ unsigned __int64 Scaleform::SysAllocMapper::freeMem(void* ptr, unsigned __int64 
     pMapper->UnmapPages((unsigned char*)ptr, size);
 
     unsigned __int64 pageSize = PageSize;
-    unsigned __int64 base = (unsigned __int64)seg->base;
-    unsigned __int64 bits = seg->bits;
+    unsigned __int64 base = (unsigned __int64)seg->Memory;
+    unsigned __int64 bits = seg->Size;
     unsigned __int64 count = size >> PageShift;
-    unsigned __int64 index = ((const unsigned char*)ptr - seg->base) >> PageShift;
+    unsigned __int64 index = ((const unsigned char*)ptr - seg->Memory) >> PageShift;
 
     unsigned __int64 mask = (((bits + pageSize * 8 - 1) >> (PageShift + 3)) + pageSize - 1) & ~(pageSize - 1);
 
     Scaleform::HeapPT::BitSet1::SetFree((unsigned long*)(bits + base - mask), index, count);
-    seg->used -= count;
+    seg->PageCount -= count;
     Footprint -= count << PageShift;
     return segment;
 }

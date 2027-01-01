@@ -76,10 +76,10 @@ namespace ns_TESActorBase_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -89,10 +89,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool TESActorBase_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -142,7 +142,7 @@ struct TESActorBase_IsAutoCalc_Form
     bool TESActorBase_IsAutoCalc() const;
 
     uint8_t  unk00[0x1a];
-    uint8_t  formType; // 0x1a
+    uint8_t  cFormType; // 0x1a
     uint8_t  unk1B[0x55];
     uint32_t unk70Low : 4; // 0x70
     uint32_t flag4 : 1;
@@ -152,7 +152,7 @@ struct TESActorBase_IsAutoCalc_Form
 
 bool TESActorBase_IsAutoCalc_Form::TESActorBase_IsAutoCalc() const
 {
-    if (formType == 0x2D && IsFlag4())
+    if (cFormType == 0x2D && IsFlag4())
         return true;
     return false;
 }
@@ -187,19 +187,19 @@ namespace ns_TESActorBase_GetActorValue {
 struct ActorValueInfo;
 
 // The actor value singletons (ActorValue global lists).
-struct ActorValues {
+struct ActorValue {
     char pad000[0x10];
-    ActorValueInfo* value10;   // 010
+    ActorValueInfo* pAGGRESSION;   // 010
     char pad018[0x28];
-    ActorValueInfo* value40;   // 040
+    ActorValueInfo* pASSISTANCE;   // 040
     char pad048[0x50];
-    ActorValueInfo* value98;   // 098
+    ActorValueInfo* pCONFIDENCE;   // 098
     char pad0a0[0xb8];
-    ActorValueInfo* value158;  // 158
+    ActorValueInfo* pMORALITY;  // 158
     char pad160[0x1b0];
-    ActorValueInfo* value310;  // 310
+    ActorValueInfo* pENERGY;  // 310
 };
-ActorValues* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 // TESActorBaseData queries (take the TESActorBaseData base at -0x38).
 bool TESAIForm_GetAggression(void* actorData);
@@ -223,23 +223,23 @@ struct TESActorBase {
 // src: RTTI - TESActorBase, virtual function slot 1 (ActorValueOwner): the base value of an actor value.
 float TESActorBase::TESActorBase_GetActorValue(ActorValueInfo* arInfo)
 {
-    if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->value10)
+    if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->pAGGRESSION)
     {
         return static_cast<float>(TESAIForm_GetAggression(ActorData()));
     }
-    if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->value40)
+    if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->pASSISTANCE)
     {
         return static_cast<float>(TESAIForm_GetAssistance(ActorData()));
     }
-    if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->value98)
+    if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->pCONFIDENCE)
     {
         return static_cast<float>(TESAIForm_GetConfidence(ActorData()));
     }
-    if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->value310)
+    if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->pENERGY)
     {
         return static_cast<float>(TESAIForm_GetEnergy(ActorData()));
     }
-    if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->value158)
+    if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->pMORALITY)
     {
         uint32_t flags = *reinterpret_cast<uint32_t*>(ActorData() + 8);
         return static_cast<float>(static_cast<uint8_t>((flags >> 13) & 3));
@@ -277,10 +277,10 @@ class SpellItem;
 
 class BGSChangeFlags {
 public:
-    BGSChangeFlags() : uiChangeFlags(0) {}
-    explicit BGSChangeFlags(uint32_t auiFlags) : uiChangeFlags(auiFlags) {}
+    BGSChangeFlags() : iFlags(0) {}
+    explicit BGSChangeFlags(uint32_t auiFlags) : iFlags(auiFlags) {}
 
-    uint32_t uiChangeFlags;
+    uint32_t iFlags;
 };
 
 
@@ -674,9 +674,9 @@ extern __declspec(thread) uint32_t etMemContextS;
 struct SourceFile
 {
     char pad00[0x40];
-    uint32_t flags;
+    uint32_t iChangeFlags;
 
-    bool HasExtraData() const { return ((flags >> 5) & 1) != 0; }
+    bool HasExtraData() const { return ((iChangeFlags >> 5) & 1) != 0; }
 };
 
 struct LoadedForm
@@ -685,7 +685,7 @@ struct LoadedForm
     char component68[0x80];
     char componentE8[0x10];
     char componentF8[0x30];
-    char extraData128[8];
+    char strFullName[8];
 };
 
 void TESForm_LoadGame(LoadedForm* form, SourceFile* file);
@@ -707,7 +707,7 @@ void TESActorBase_LoadGame(LoadedForm* form, SourceFile* file)
         BGSLoadGameBuffer_LoadStringA_char(file, pfullname);
         uint32_t savedContext = etMemContextS;
         etMemContextS = 0x62;
-        BGSLocalizedString_SetString(form->extraData128, pfullname);
+        BGSLocalizedString_SetString(form->strFullName, pfullname);
         etMemContextS = savedContext;
     }
 }
@@ -738,7 +738,7 @@ void AIProcess_Set3DUpdateFlag(void* target, bool reset);
 class TESActorBase;
 struct Reset3DMobIterator {
     void* vtable;
-    int32_t phase;
+    int32_t eType;
     void* owner;
     bool reset;
 };
@@ -756,12 +756,12 @@ void TESActorBase_Reset3DForLoadedActors(TESActorBase* owner, bool acResetFlags)
 
     Reset3DMobIterator iterator;
     iterator.vtable = &Reset3DMobIterator_vftable;
-    iterator.phase = 0;
+    iterator.eType = 0;
     iterator.owner = owner;
     iterator.reset = acResetFlags;
 
     ProcessLists_IterateMobs(BSTSingletonSDMBase_pinstanceS_ProcessLists, &iterator);
-    iterator.phase = 1;
+    iterator.eType = 1;
     ProcessLists_IterateMobs(BSTSingletonSDMBase_pinstanceS_ProcessLists, &iterator);
 
     if (Actor_GetActorBase(pPlayer_2) == owner) {
@@ -854,10 +854,10 @@ namespace ns_TESActorBase_lambda_b317bde4_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -867,10 +867,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool TESActorBase_lambda_b317bde4_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -1008,113 +1008,113 @@ void* ActorValue_QASSISTANCE() { return *(void**)((char*)BSTSingletonImplicit_Ac
 namespace ns_ActorValue_QENERGY {
 // ActorValue_QENERGY: the pointer at +0x310 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
-    uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
-    uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
-    uint64_t unk1E0;  // 1E0
-    uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
-    uint64_t unk240;  // 240
-    uint64_t unk248;  // 248
-    uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
-    uint64_t unk270;  // 270
-    uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
-    uint64_t unk2C0;  // 2C0
-    uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
-    uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
-    uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
-    void*    value;  // 310
+struct ActorValue {
+    uint64_t pABSORB_CHANCE;  // 00
+    uint64_t pACTION_POINTS;  // 08
+    uint64_t pAGGRESSION;  // 10
+    uint64_t pAGILITY;  // 18
+    uint64_t pAIM_STABILITY;  // 20
+    uint64_t pALCHEMY;  // 28
+    uint64_t pANIMATION_MULT;  // 30
+    uint64_t pARMOR_PERKS;  // 38
+    uint64_t pASSISTANCE;  // 40
+    uint64_t pATTACK_DAMAGE_MULT;  // 48
+    uint64_t pBLINDNESS;  // 50
+    uint64_t pBLOCK;  // 58
+    uint64_t pBLOODY_MESS;  // 60
+    uint64_t pBOW_SPEED_BONUS;  // 68
+    uint64_t pBOW_STAGGER_BONUS;  // 70
+    uint64_t pBRAIN_CONDITION;  // 78
+    uint64_t pCARRY_WEIGHT;  // 80
+    uint64_t pCHARISMA;  // 88
+    uint64_t pCOMBAT_HEALTH_REGEN_MULT;  // 90
+    uint64_t pCONFIDENCE;  // 98
+    uint64_t pCRITICAL_CHANCE;  // A0
+    uint64_t pDAMAGE_RESISTANCE;  // A8
+    uint64_t pDEAFNESS;  // B0
+    uint64_t pENCHANTING;  // B8
+    uint64_t pENDURANCE;  // C0
+    uint64_t pENDURANCE_CONDITION;  // C8
+    uint64_t pEXPERIENCE;  // D0
+    uint64_t pHEALTH;  // D8
+    uint64_t pHEAL_RATE_MULT;  // E0
+    uint64_t pIDLE_CHATTER_TIME_MIN;  // E8
+    uint64_t pIDLE_CHATTER_TIME_MAX;  // F0
+    uint64_t pIGNORE_CRIPPLED_LIMBS;  // F8
+    uint64_t pINTELLIGENCE;  // 100
+    uint64_t pINVISIBILITY;  // 108
+    uint64_t pKARMA;  // 110
+    uint64_t pLEFT_ATTACK_CONDITION;  // 118
+    uint64_t pLEFT_ITEM_CHARGE;  // 120
+    uint64_t pLEFT_MOBILITY_CONDITION;  // 128
+    uint64_t pLEFT_WEAPON_SPEED_MULT;  // 130
+    uint64_t pLOCKPICKING;  // 138
+    uint64_t pLUCK;  // 140
+    uint64_t pMASS;  // 148
+    uint64_t pMELEE_DAMAGE;  // 150
+    uint64_t pMORALITY;  // 158
+    uint64_t pMOVEMENT_NOISE_MULT;  // 160
+    uint64_t pNIGHT_EYE_BONUS;  // 168
+    uint64_t pPERCEPTION;  // 170
+    uint64_t pPERCEPTION_CONDITION;  // 178
+    uint64_t pPICKPOCKET;  // 180
+    uint64_t pPOISON_RESISTANCE;  // 188
+    uint64_t pPOWER_ARMOR_BATTERY;  // 190
+    uint64_t pPOWER_ARMOR_HEAD_CONDITION;  // 198
+    uint64_t pPOWER_ARMOR_TORSO_CONDITION;  // 1A0
+    uint64_t pPOWER_ARMOR_LEFT_ARM_CONDITION;  // 1A8
+    uint64_t pPOWER_ARMOR_RIGHT_ARM_CONDITION;  // 1B0
+    uint64_t pPOWER_ARMOR_LEFT_LEG_CONDITION;  // 1B8
+    uint64_t pPOWER_ARMOR_RIGHT_LEG_CONDITION;  // 1C0
+    uint64_t pRAD_HEALTH_MAX;  // 1C8
+    uint64_t pRADS;  // 1D0
+    uint64_t pFATIGUE_AP_MAX;  // 1D8
+    uint64_t pFATIGUE;  // 1E0
+    uint64_t pREFLECT_DAMAGE;  // 1E8
+    uint64_t pRESTORE_CONDITION_RATE;  // 1F0
+    uint64_t pRIGHT_ATTACK_CONDITION;  // 1F8
+    uint64_t pRIGHT_ITEM_CHARGE;  // 200
+    uint64_t pRIGHT_MOBILITY_CONDITION;  // 208
+    uint64_t pROTATION_SPEED_CONDITION;  // 210
+    uint64_t pSHIELD_PERKS;  // 218
+    uint64_t pSHOUT_RECOVERY_MULT;  // 220
+    uint64_t pSNEAK;  // 228
+    uint64_t pSPEECHCRAFT;  // 230
+    uint64_t pSPEED_MULT;  // 238
+    uint64_t pSTAMINA;  // 240
+    uint64_t pSTRENGTH;  // 248
+    uint64_t pSUSPICIOUS;  // 250
+    uint64_t pTELEKINESIS;  // 258
+    uint64_t pUNARMED_DAMAGE;  // 260
+    uint64_t pVANS_PERK;  // 268
+    uint64_t pWARD_POWER;  // 270
+    uint64_t pWAITING_FOR_PLAYER;  // 278
+    uint64_t pWATER_BREATHING;  // 280
+    uint64_t pWATER_WALKING;  // 288
+    uint64_t pWEAPON_SPEED_MULT;  // 290
+    uint64_t pWEAP_RELOAD_SPEED_MULT;  // 298
+    uint64_t pRESTORE_HEALTH_RATE;  // 2A0
+    uint64_t pRESTORE_AP_RATE;  // 2A8
+    uint64_t pAP_RATE_MULT;  // 2B0
+    uint64_t pRESTORE_RADS_RATE;  // 2B8
+    uint64_t pRADS_RATE_MULT;  // 2C0
+    uint64_t pRESTORE_FATIGUE_RATE;  // 2C8
+    uint64_t pFATIGUE_RATE_MULT;  // 2D0
+    uint64_t pCONDITION_RATE_MULT;  // 2D8
+    uint64_t pFIRE_RESISTANCE;  // 2E0
+    uint64_t pELECTRICAL_RESISTANCE;  // 2E8
+    uint64_t pFROST_RESISTANCE;  // 2F0
+    uint64_t pMAGIC_RESISTANCE;  // 2F8
+    uint64_t pRAD_INGESTION_RESISTANCE;  // 300
+    uint64_t pRAD_EXPOSURE_RESISTANCE;  // 308
+    void*    pENERGY;  // 310
 };
 
-Inner* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* ActorValue_QENERGY()
 {
-    return BSTSingletonImplicit_ActorValue_QInstance()->value;
+    return BSTSingletonImplicit_ActorValue_QInstance()->pENERGY;
 }
 }   // namespace ns_ActorValue_QENERGY
 

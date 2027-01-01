@@ -224,12 +224,12 @@ struct BSTSmartPointerIntrusiveRefCount {
 template <class T, template <class> class Policy>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : pObject(0) {}
-    ~BSTSmartPointer() { Policy<T>::Release(pObject); }
+    BSTSmartPointer() : pPtr(0) {}
+    ~BSTSmartPointer() { Policy<T>::Release(pPtr); }
 
-    T* operator->() const { return pObject; }
+    T* operator->() const { return pPtr; }
 
-    T* pObject;
+    T* pPtr;
 
 private:
     BSTSmartPointer(const BSTSmartPointer& arRhs);
@@ -481,8 +481,8 @@ void BGSProcedurePatrol::InitExecState(BGSProcessContext& arContext) const
 
     BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spcurrentPath;
     Actor_GetCurrentPathingRequest(&rActor, spcurrentPath);
-    rExecState.bPathThroughMarker = spcurrentPath.pObject != 0
-        && spcurrentPath.pObject->Goal.fNormalizedSpeedAtGoal > 0.0f;
+    rExecState.bPathThroughMarker = spcurrentPath.pPtr != 0
+        && spcurrentPath.pPtr->Goal.fNormalizedSpeedAtGoal > 0.0f;
 
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hfirstPointRef = pTarget->GetRefOrContainer(targContext);
     NiPointer<TESObjectREFR> spfirstPointRef;
@@ -627,23 +627,23 @@ public:
 class BSPathingRequest {
 public:
     virtual ~BSPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
     BSPathingStart Start;
     BSPathingGoal Goal;
-    __forceinline void AddRef() { _InterlockedIncrement(&refCount); }
-    __forceinline void Release() { if (!_InterlockedDecrement(&refCount)) delete this; }
+    __forceinline void AddRef() { _InterlockedIncrement(&uiRefCount); }
+    __forceinline void Release() { if (!_InterlockedDecrement(&uiRefCount)) delete this; }
 };
 class PathingRequest : public BSPathingRequest {};
 class BSPathingSolution;
 extern void BSPathingSolution_dtor(BSPathingSolution *);
 class BSPathingSolution {
 public:
-    volatile long refCount;
+    volatile long uiRefCount;
     bool IsValid() const;
     bool FindTangentOnPath(float, NiPoint3 &) const;
-    __forceinline void AddRef() { _InterlockedIncrement(&refCount); }
+    __forceinline void AddRef() { _InterlockedIncrement(&uiRefCount); }
     __forceinline void Release() {
-        if (!_InterlockedDecrement(&refCount)) {
+        if (!_InterlockedDecrement(&uiRefCount)) {
             BSPathingSolution_dtor(this);
             MemoryManager::Instance().Deallocate(this, false);
         }
@@ -684,9 +684,9 @@ public:
 };
 class BSActorPathingMessageQueue {
 public:
-    volatile long refCount;
+    volatile long uiRefCount;
     bool TryPop(BSActorPathingMessage &);
-    __forceinline void Release() { if (!_InterlockedDecrement(&refCount)) BSActorPathingMessageQueue_scalar_deleting_dtor(this, 1); }
+    __forceinline void Release() { if (!_InterlockedDecrement(&uiRefCount)) BSActorPathingMessageQueue_scalar_deleting_dtor(this, 1); }
 };
 class BSPathManager;
 extern BSPathManager BSPathManager_QInstance_instance;

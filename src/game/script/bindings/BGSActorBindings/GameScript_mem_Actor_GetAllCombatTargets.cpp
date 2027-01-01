@@ -72,15 +72,15 @@ public:
     void ChangeType(const TypeInfo& arType)
     {
         Variable kOld;
-        kOld.kType.uiData = kType.uiData;
-        kType.uiData = arType.uiData;
+        kOld.VarType.uiData = VarType.uiData;
+        VarType.uiData = arType.uiData;
         kOld.uiValue = uiValue;
         uiValue = 0;
     }
 private:
     void Cleanup();
 public:
-    TypeInfo kType;            // +0x00
+    TypeInfo VarType;            // +0x00
     unsigned __int64 uiValue;  // +0x08
 };
 
@@ -97,7 +97,7 @@ public:
 class CombatGroup;
 struct TargetsLambda
 {
-    BSScrapArray<Actor*>* pTargets;
+    BSScrapArray<Actor*>* targets;
 };
 
 class CombatGroup
@@ -105,7 +105,7 @@ class CombatGroup
 public:
     void ForEachTargetT(const TargetsLambda& arFunctor, bool abFlag); // CombatGroup::ForEachTargetT<lambda const>
     char pad00[0x18];
-    uint32_t uiTargetCount; // +0x18
+    uint32_t TargetArray_iSize; // +0x18
 };
 
 class Actor
@@ -363,7 +363,7 @@ BSScript::ArrayWrapper<Actor*> mem_Actor_GetAllCombatTargets(BSScript::IVirtualM
     CombatGroup* pGroup = apSelf->GetCombatGroup();
     if (pGroup)
     {
-        BSScrapArray<Actor*> targets(pGroup->uiTargetCount);
+        BSScrapArray<Actor*> targets(pGroup->TargetArray_iSize);
         TargetsLambda kFunctor = { &targets };
         pGroup->ForEachTargetT(kFunctor, false);
         kResult.ReplaceArray(targets, *apVM);

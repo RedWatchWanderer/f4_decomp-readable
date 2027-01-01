@@ -283,7 +283,7 @@ inline void BSFixedString::Assign( const char* text )
 struct PackageDataFactoryTable // src: reasoned
 {
     uint8_t headerBytes[0x1818];
-    void*   entries;
+    void*   pTable;
 };
 
 template <class Key, class Base, unsigned int Capacity>
@@ -334,7 +334,7 @@ void RegisterPackageDataTopicFactory() // src: RTTI
         BSCRC32_GenerateCRC_uint64( &crc, BGSPackageDataTopic_Type.data, 0 );
         uint32_t hash = crc;
         bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData( table, table->entries, hash, &BGSPackageDataTopic_Type, &self, &existing ) )
+        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData( table, table->pTable, hash, &BGSPackageDataTopic_Type, &self, &existing ) )
         {
             BSTScatterTableBase_Rehash_IPackageData( table );
         }
@@ -391,10 +391,10 @@ namespace ns_BGSPackageDataTopic_lambda_36f35599_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -404,10 +404,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BGSPackageDataTopic_lambda_36f35599_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -518,7 +518,7 @@ union Payload8 {
 // The package data base: vtable first, then the eight-byte payload.  src: reasoned name
 struct PackageDataBase {
     void* vtable;    // 0x00
-    Payload8 payload;  // 0x08
+    Payload8 NameAndFlags;  // 0x08
     char field10[1]; // 0x10
 };
 
@@ -526,9 +526,9 @@ struct PackageDataBase {
 PackageDataBase* PackageDataTopic_Init(PackageDataBase* self)
 {
     *(void**)self = BGSNamedPackageData_IPackageData_vftable;
-    self->payload.value = 1;
+    self->NameAndFlags.value = 1;
 
-    char* payload = self->payload.bytes;
+    char* payload = self->NameAndFlags.bytes;
     if (payload != NULL)
         BSFixedString_ctor(payload);
 
@@ -676,13 +676,13 @@ struct BGSPackageDataTopic
 {
     void* m_pVtable;      // 0x00
     uint64_t NameAndFlags;  // 0x08
-    uint8_t m_auBase10[0x8];  // 0x10
+    uint8_t Data[0x8];  // 0x10
 };
 
 // src: reasoned name — the deleting destructor for the package data.
 void* BGSPackageDataTopic_scalar_deleting_dtor(BGSPackageDataTopic* self, uint32_t flags)
 {
-    BGSTopicSubtypeUnion_dtor(self->m_auBase10);
+    BGSTopicSubtypeUnion_dtor(self->Data);
 
     self->NameAndFlags &= ~(uint64_t)3;
     void* string = &self->NameAndFlags;
@@ -713,7 +713,7 @@ extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigne
 class BSFixedString;
 extern void BSFixedString_ctor(BSFixedString*) throw();
 class BSFixedString {
-    const char* data;
+    const char* pData;
 public:
     BSFixedString() { BSFixedString_ctor(this); }
 };
@@ -728,7 +728,7 @@ public:
 class BGSTopicSubtypeUnion;
 extern void BGSTopicSubtypeUnion_ctor(BGSTopicSubtypeUnion*) throw();
 class BGSTopicSubtypeUnion {
-    int mode;
+    int eMode;
     union { unsigned generalTopicSubtype; unsigned specificTopicID; };
 public:
     BGSTopicSubtypeUnion() { BGSTopicSubtypeUnion_ctor(this); }

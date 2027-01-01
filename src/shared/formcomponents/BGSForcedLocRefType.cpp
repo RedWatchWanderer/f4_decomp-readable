@@ -44,7 +44,7 @@ namespace ns_BGSForcedLocRefType_InitComponent {
 extern "C" uint64_t TESForm_GetFile(void*, int32_t);
 extern "C" void TESForm_AddCompileIndex(uint32_t*, uint64_t);
 extern "C" TESForm* TESForm_GetFormByNumericID(uint32_t);
-struct BGSForcedLocRefType { char pad[8]; void* f8; };
+struct BGSForcedLocRefType { char pad[8]; void* pForcedType; };
 void BGSForcedLocRefType_InitComponent(BGSForcedLocRefType* self, void* apForm)
 {
     uint32_t v = *(uint32_t*)((uint8_t*)self + 8);
@@ -53,7 +53,7 @@ void BGSForcedLocRefType_InitComponent(BGSForcedLocRefType* self, void* apForm)
     uint64_t a = TESForm_GetFile(apForm, -1);
     TESForm_AddCompileIndex(&v, a);
     TESForm* f = TESForm_GetFormByNumericID(v);
-    self->f8 = dynamic_cast<BGSLocationRefType*>(f);
+    self->pForcedType = dynamic_cast<BGSLocationRefType*>(f);
 }
 }   // namespace ns_BGSForcedLocRefType_InitComponent
 

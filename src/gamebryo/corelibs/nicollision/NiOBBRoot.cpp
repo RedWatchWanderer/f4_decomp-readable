@@ -176,16 +176,16 @@ public:
     virtual bool TestCollision(NiOBBRoot* pTestRoot, void* pThisObj, void* pOtherObj, uint32_t iMaxDepth, uint32_t iTestMaxDepth);
 
     void* unk08;          // 08
-    NiOBBNode* root;      // 10
+    NiOBBNode* m_pTree;      // 10
     char unk18[0x70 - 0x18];
-    uint32_t timeStamp;   // 70
+    uint32_t m_uiChangeStamp;   // 70
 };
 
 bool NiOBBRoot::TestCollision(NiOBBRoot* pTestRoot, void* pThisObj, void* pOtherObj, uint32_t iMaxDepth, uint32_t iTestMaxDepth)
 {
     if (this == pTestRoot || !pTestRoot)
         return false;
-    return root->TestCollision(pTestRoot->root, pThisObj, pOtherObj, iMaxDepth, iTestMaxDepth, timeStamp, pTestRoot->timeStamp);
+    return m_pTree->TestCollision(pTestRoot->m_pTree, pThisObj, pOtherObj, iMaxDepth, iTestMaxDepth, m_uiChangeStamp, pTestRoot->m_uiChangeStamp);
 }
 
 // @f4 0x141bf3c50  gamebryo/corelibs/nicollision/NiOBBRoot.cpp:76
@@ -263,5 +263,5 @@ namespace ns_NiOBBRoot_scalar_deleting_dtor {
 // src: FNV NiOBBRoot ownership reference; target vtable and child offset.
 extern const unsigned char NiOBBRoot_vftable[];
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);struct NiOBBNode{virtual ~NiOBBNode();};
-struct NiOBBRoot{const void* vptr;void* field8;NiOBBNode* child;NiOBBRoot* NiOBBRoot_scalar_deleting_dtor(unsigned);};NiOBBRoot* NiOBBRoot::NiOBBRoot_scalar_deleting_dtor(unsigned flags){vptr=NiOBBRoot_vftable;if(child)delete child;if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
+struct NiOBBRoot{const void* vptr;void* field8;NiOBBNode* m_pTree;NiOBBRoot* NiOBBRoot_scalar_deleting_dtor(unsigned);};NiOBBRoot* NiOBBRoot::NiOBBRoot_scalar_deleting_dtor(unsigned flags){vptr=NiOBBRoot_vftable;if(m_pTree)delete m_pTree;if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
 }   // namespace ns_NiOBBRoot_scalar_deleting_dtor

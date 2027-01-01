@@ -47,7 +47,7 @@ class TESForm
 public:
     virtual ~TESForm();
 
-    TESFileArray* pSourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;

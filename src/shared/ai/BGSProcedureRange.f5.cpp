@@ -403,9 +403,9 @@ extern float AITimer_fTimer;   // the AI clock's current time
 
 class AITimeStamp {
 public:
-    void SetFromNow(float afDelay) { fTime = AITimer_fTimer + afDelay; }
+    void SetFromNow(float afDelay) { fTimeStamp = AITimer_fTimer + afDelay; }
 
-    float fTime;
+    float fTimeStamp;
 };
 
 // src: PC_PDB_2019 (name). Members reasoned from 0x140019a80: the group, the row spacing relative to the follower
@@ -594,7 +594,7 @@ void RangeLeaderInfo::Regroup(BSPointerHandle<Actor> ahLeader)
             const float fNow = AITimer_fTimer;
             pInfo->fNormalizedSideOffset = 1.0f;
             pInfo->fAbsoluteRowSpacing = 0.0f;
-            pInfo->fExpiration.fTime = fNow + 2.0f;
+            pInfo->fExpiration.fTimeStamp = fNow + 2.0f;
         }
     }
 }
@@ -845,16 +845,16 @@ struct BSTScatterTableKernel
         unsigned int uiHash;
         BSCRC32::GenerateCRC(uiHash, arKey.m_handle.m_handle, 0);
         AlwaysMatchFunctor functor;
-        return ConditionalRemoveAt(pEntries, uiHash, arKey, functor);
+        return ConditionalRemoveAt(pTable, uiHash, arKey, functor);
     }
 
     uint32_t unk00;             // 00
     uint32_t uiSize;            // 04
     uint32_t uiFree;            // 08
-    uint32_t uiCapacity;        // 0c
-    void* pEntriesEnd;          // 10
+    uint32_t uiLastFree;        // 0c
+    void* pTerminator;          // 10
     uint64_t unk18;             // 18
-    entry_type* pEntries;       // 20
+    entry_type* pTable;       // 20
 };
 
 typedef BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor>, RangeFollowerInfo*,
@@ -867,7 +867,7 @@ typedef BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor>, Rang
 class RangeFollowerInfo
 {
 public:
-    float fExpireTime;          // 00
+    float fExpiration;          // 00
 };
 
 // src: PC_PDB_2019 (BGSRangeFormationsSingleton)
@@ -913,9 +913,9 @@ inline MemoryManager& GetHeapManager()
 // src: reasoned name (the captures: the singleton, a flag that drops every follower, a flag set once one is dropped)
 struct lambda_53988c36a183fc66f0cb842d2b07498d
 {
-    BGSRangeFormationsSingleton* pThis;     // 00
-    bool& bClearAll;                        // 08
-    bool& bRemovedAny;                      // 10
+    BGSRangeFormationsSingleton* __this;     // 00
+    bool& bremoveLeader;                        // 08
+    bool& bremovedAny;                      // 10
 
     BSContainer::ForEachResult operator()(BSPointerHandle<Actor>& ahfollower, bool& abremoveFollower) const;
 };
@@ -928,19 +928,19 @@ BSContainer::ForEachResult lambda_53988c36a183fc66f0cb842d2b07498d::operator()(
     // Q14: the lookup goes through an inline helper that returns the pointer; filling a plain pointer here and
     // handing it to the holder loads the pointer right after the lookup instead of after QFollowerInfo.
     BSScopedHandleRef<Actor> spfollower(LookupActorByHandle(ahfollower));
-    RangeFollowerInfo* pfollowerInfo = pThis->QFollowerInfo(ahfollower);
+    RangeFollowerInfo* pfollowerInfo = __this->QFollowerInfo(ahfollower);
 
     // A follower leaves when all are dropped, when it or its info is gone, when it is disabled or deleted, or
     // when its time is up.
-    abremoveFollower = bClearAll || !spfollower || !pfollowerInfo || spfollower->IsDisabled() || spfollower->IsDeleted()
-        || pfollowerInfo->fExpireTime - AITimer_fTimer <= 0.0f;
+    abremoveFollower = bremoveLeader || !spfollower || !pfollowerInfo || spfollower->IsDisabled() || spfollower->IsDeleted()
+        || pfollowerInfo->fExpiration - AITimer_fTimer <= 0.0f;
 
     if (abremoveFollower)
     {
         // Free its info and take it out of the table.
         GetHeapManager().Deallocate(pfollowerInfo, false);
-        pThis->followerInfoMap.Remove(ahfollower);
-        bRemovedAny = true;
+        __this->followerInfoMap.Remove(ahfollower);
+        bremovedAny = true;
     }
     // Go on with the next follower.
     return BSContainer::kContinue;

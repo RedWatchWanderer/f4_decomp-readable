@@ -173,17 +173,17 @@ public:
 class CombatGroupArray {
 public:
   virtual ~CombatGroupArray();
-  CombatGroup **entries;
-  unsigned short capacity, size, count, growBy;
+  CombatGroup **m_pBase;
+  unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
   // SetSize receives the array as its first argument and the new capacity as its second.
   void NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_SetSize(unsigned);
   void SetAt(unsigned index, CombatGroup *group) {
-    if (index >= capacity) NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_SetSize(index + growBy);
-    if (index >= size) {
-      size = static_cast<unsigned short>(index + 1);
-      ++count;
-    } else if (!entries[index]) ++count;
-    entries[index] = group;
+    if (index >= m_usMaxSize) NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_SetSize(index + m_usGrowBy);
+    if (index >= m_usSize) {
+      m_usSize = static_cast<unsigned short>(index + 1);
+      ++m_usESize;
+    } else if (!m_pBase[index]) ++m_usESize;
+    m_pBase[index] = group;
   }
 };
 // Rehash receives the actor map kernel at the start of its storage policy.
@@ -272,8 +272,8 @@ extern CombatPositionMap *BSTSingletonSDMBase_pinstanceS_CombatPositionMap;
 extern void AITimeStamp_LoadGame(AITimeStamp*, BGSLoadGameBuffer*);
 extern void AITimer_LoadGame(AITimer*, BGSLoadGameBuffer*);
 struct BSMusicEvent {
-  BSIMusicType *type; unsigned event; const char *name;
-  BSMusicEvent(BSIMusicType *music, unsigned kind, const char *label) : type(music), event(kind), name(label) {}
+  BSIMusicType *pMusicType; unsigned eMsgType; const char *pDebugMessage;
+  BSMusicEvent(BSIMusicType *music, unsigned kind, const char *label) : pMusicType(music), eMsgType(kind), pDebugMessage(label) {}
 };
 
 class CombatManager : public BSTSingletonSDM<CombatManager, BSTSingletonSDMOpStaticBuffer> {

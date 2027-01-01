@@ -90,11 +90,11 @@ void hkVtableClassRegistry::merge(const hkVtableClassRegistry& mergeFrom)
 
 // @f4 0x1417fb330  Havok/common/base/reflection/registry/hkVtableClassRegistry.cpp:68
 namespace ns_hkVtableClassRegistrycreate {
-struct hkMapInit {
+struct hkPointerMap_void_ptr_hkClass_ptr {
     void* m_elem;
     int m_numElems;
     int m_hashMod;
-    hkMapInit() : m_elem(0), m_numElems(0), m_hashMod(-1) {}
+    hkPointerMap_void_ptr_hkClass_ptr() : m_elem(0), m_numElems(0), m_hashMod(-1) {}
 };
 
 class hkVtableClassRegistry : public hkReferencedObject {
@@ -102,7 +102,7 @@ public:
     hkVtableClassRegistry() : m_map() {}
     virtual ~hkVtableClassRegistry() {}
 
-    hkMapInit m_map;
+    hkPointerMap_void_ptr_hkClass_ptr m_map;
 };
 
 hkVtableClassRegistry* hkVtableClassRegistrycreate() {

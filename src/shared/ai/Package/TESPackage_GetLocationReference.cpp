@@ -79,21 +79,21 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 struct SmartPtr;
 bool ResolveHandle(const unsigned *, SmartPtr &) throw();
 struct SmartPtr {
-  TESObjectREFR *p;
-  SmartPtr(const unsigned *ahHandle) : p(0) {
+  TESObjectREFR *m_pObject;
+  SmartPtr(const unsigned *ahHandle) : m_pObject(0) {
     ResolveHandle(ahHandle, *this);
   }
-  SmartPtr() : p(0) {}
+  SmartPtr() : m_pObject(0) {}
   ~SmartPtr() throw() {
-    if (p)
-      p->ReleaseHandleRef();
+    if (m_pObject)
+      m_pObject->ReleaseHandleRef();
   }
   void Set(TESObjectREFR *value) {
-    TESObjectREFR *old = p;
+    TESObjectREFR *old = m_pObject;
     if (old != value) {
       if (value)
         value->IncRefCount();
-      p = value;
+      m_pObject = value;
       if (old)
         old->ReleaseHandleRef();
     }
@@ -108,11 +108,11 @@ inline bool ResolveHandle(const unsigned *ahHandle,
     HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
     out.Set(static_cast<TESObjectREFR *>(entry.object));
     if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-        (out.p->m_uiRefCount >> 11) != index)
+        (out.m_pObject->m_uiRefCount >> 11) != index)
       out.Set(0);
   } else
     out.Set(0);
-  return out.p != 0;
+  return out.m_pObject != 0;
 }
 
 class TESPackage : public TESForm {
@@ -149,7 +149,7 @@ TESObjectREFR *TESPackage::GetLocationReference(Actor *apActor) {
           AIProcess_GetPackageThatIsRunning_2(apActor->pCurrentProcess) == this) {
         SmartPtr spref(
             apActor->pCurrentProcess->GetGenericLocation().Raw());
-        result = spref.p;
+        result = spref.m_pObject;
         if (!result)
           result = apActor;
       }
@@ -165,7 +165,7 @@ TESObjectREFR *TESPackage::GetLocationReference(Actor *apActor) {
           if (ploc) {
             RefHandle marker = ploc->hWorldLocMarker;
             ResolveHandle(&marker.handle, spref);
-            result = spref.p;
+            result = spref.m_pObject;
           }
         } else if (pLoc->GetLocType() == collectionAlias) {
           ResolveHandle(
@@ -174,11 +174,11 @@ TESObjectREFR *TESPackage::GetLocationReference(Actor *apActor) {
                                           pLoc->uiRefCollectionIndex)
                   .Raw(),
               spref);
-          result = spref.p;
+          result = spref.m_pObject;
         } else if (pLoc->GetLocType() == referenceAlias) {
           ResolveHandle(pquest->GetAliasedRef(pLoc->uiAliasID).Raw(),
                                   spref);
-          result = spref.p;
+          result = spref.m_pObject;
         }
       }
 

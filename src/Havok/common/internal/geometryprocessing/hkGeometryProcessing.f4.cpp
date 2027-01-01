@@ -2174,11 +2174,11 @@ struct HashedEdgeValue
 {
     int m_a;
     int m_b;
-    int m_vertex;
+    int m_c;
 
-    HashedEdgeValue() : m_a(-1), m_b(-1), m_vertex(-1) {}
+    HashedEdgeValue() : m_a(-1), m_b(-1), m_c(-1) {}
 
-    HashedEdgeValue(int a, int b) : m_a(hkMath::min2(a, b)), m_b(hkMath::max2(a, b)), m_vertex(-1) {}
+    HashedEdgeValue(int a, int b) : m_a(hkMath::min2(a, b)), m_b(hkMath::max2(a, b)), m_c(-1) {}
 
     bool operator==(const HashedEdgeValue& other) const { return other.m_a == m_a && other.m_b == m_b; }
 
@@ -2193,12 +2193,12 @@ public:
     class HashTable
     {
     public:
-        explicit __forceinline HashTable(int numBuckets) : m_numEntries(0) { setBucketsCount(numBuckets); }
+        explicit __forceinline HashTable(int numBuckets) : m_numItems(0) { setBucketsCount(numBuckets); }
 
         __forceinline void setBucketsCount(int numBuckets)
         {
             m_buckets.clear();
-            m_numEntries = 0;
+            m_numItems = 0;
             m_buckets.setSize(numBuckets);
             for (int i = 0; i < numBuckets; ++i) {
                 m_buckets[i].clear();
@@ -2220,7 +2220,7 @@ public:
 
         __forceinline T* insert(int hash, const T& value)
         {
-            ++m_numEntries;
+            ++m_numItems;
             hkArray<T, Allocator>& bucket = m_buckets[unsigned(hash) % m_buckets.getSize()];
             bucket.expandOne() = value;
             return &bucket.back();
@@ -2228,7 +2228,7 @@ public:
 
     private:
         hkArray<hkArray<T, Allocator>, Allocator> m_buckets;
-        int m_numEntries;
+        int m_numItems;
     };
 
     static void subdivideGeometry(hkGeometry& geometry);
@@ -2252,14 +2252,14 @@ void hkGeometryProcessing::subdivideGeometry(hkGeometry& geometry)
             const int hash = ev.getHash();
             HashedEdgeValue* edge = edgeVertexHash.find(hash, ev);
             if (!edge) {
-                ev.m_vertex = geometry.m_vertices.getSize();
+                ev.m_c = geometry.m_vertices.getSize();
                 hkVector4 midpoint;
                 midpoint.setInterpolate(geometry.m_vertices[ev.m_a], geometry.m_vertices[ev.m_b],
                                         hkSimdReal::convert(g_vectorfConstants_18_m128_f32_0));
                 geometry.m_vertices.pushBack(midpoint);
                 edge = edgeVertexHash.insert(hash, ev);
             }
-            nv[previous] = edge->m_vertex;
+            nv[previous] = edge->m_c;
         }
         children[0].set(ov[0], nv[0], nv[2], triangle.m_material);
         children[1].set(ov[1], nv[1], nv[0], triangle.m_material);
@@ -2486,22 +2486,22 @@ public:
 		int iSize = (numBytes + 0x7F) & ~0x7F;
 		hkLifoAllocator* pAlloc = (hkLifoAllocator*)__imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
 		int iSize16 = (iSize + 0xF) & ~0xF;
-		if (iSize <= pAlloc->m_iBlockSize
-			&& (char*)p + iSize16 == pAlloc->m_pCur
-			&& pAlloc->m_pBlockStart != p)
+		if (iSize <= pAlloc->m_slabSize
+			&& (char*)p + iSize16 == pAlloc->m_cur
+			&& pAlloc->m_firstNonLifoEnd != p)
 		{
-			pAlloc->m_pCur = (char*)p;
+			pAlloc->m_cur = (char*)p;
 			return;
 		}
 		pAlloc->slowBlockFree(p, iSize16);
 	}
 
 	char m_pad0[0x10];
-	int m_iBlockSize;
+	int m_slabSize;
 	char m_pad1[4];
-	char* m_pCur;
+	char* m_cur;
 	char m_pad2[8];
-	void* m_pBlockStart;
+	void* m_firstNonLifoEnd;
 
 protected:
 	void slowBlockFree(void* p, int numBytes);
@@ -2517,15 +2517,15 @@ template <typename T>
 class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>
 {
 public:
-	T* m_pLocal;
-	int m_iLocalSize;
+	T* m_localMemory;
+	int m_initialCapacity;
 
 	~hkLocalArray()
 	{
-		if (m_pLocal == this->m_data)
+		if (m_localMemory == this->m_data)
 			this->m_size = 0;
 
-		hkLifoAllocator::free(m_pLocal, m_iLocalSize * (int)sizeof(T));
+		hkLifoAllocator::free(m_localMemory, m_initialCapacity * (int)sizeof(T));
 	}
 };
 
@@ -2550,22 +2550,22 @@ public:
 		int iSize = (numBytes + 0x7F) & ~0x7F;
 		hkLifoAllocator* pAlloc = (hkLifoAllocator*)__imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
 		int iSize16 = (iSize + 0xF) & ~0xF;
-		if (iSize <= pAlloc->m_iBlockSize
-			&& (char*)p + iSize16 == pAlloc->m_pCur
-			&& pAlloc->m_pBlockStart != p)
+		if (iSize <= pAlloc->m_slabSize
+			&& (char*)p + iSize16 == pAlloc->m_cur
+			&& pAlloc->m_firstNonLifoEnd != p)
 		{
-			pAlloc->m_pCur = (char*)p;
+			pAlloc->m_cur = (char*)p;
 			return;
 		}
 		pAlloc->slowBlockFree(p, iSize16);
 	}
 
 	char m_pad0[0x10];
-	int m_iBlockSize;
+	int m_slabSize;
 	char m_pad1[4];
-	char* m_pCur;
+	char* m_cur;
 	char m_pad2[8];
-	void* m_pBlockStart;
+	void* m_firstNonLifoEnd;
 
 protected:
 	void slowBlockFree(void* p, int numBytes);
@@ -2581,15 +2581,15 @@ template <typename T>
 class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>
 {
 public:
-	T* m_pLocal;
-	int m_iLocalSize;
+	T* m_localMemory;
+	int m_initialCapacity;
 
 	~hkLocalArray()
 	{
-		if (m_pLocal == this->m_data)
+		if (m_localMemory == this->m_data)
 			this->m_size = 0;
 
-		hkLifoAllocator::free(m_pLocal, m_iLocalSize * (int)sizeof(T));
+		hkLifoAllocator::free(m_localMemory, m_initialCapacity * (int)sizeof(T));
 	}
 };
 

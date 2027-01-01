@@ -206,7 +206,7 @@ public:
     uint64_t unk048;
     uint64_t unk050;
     uint64_t unk058;
-    uint64_t unk060;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk070;
     uint64_t unk078;
@@ -415,7 +415,7 @@ public:
 struct hknpBodyId
 {
     hknpBodyId() {}
-    unsigned int m_serialAndIndex;
+    unsigned int m_value;
 };
 
 struct hknpCollisionFlags
@@ -532,7 +532,7 @@ public:
     bool GetCenterOfMassInWorld(hkVector4& arCenterOfMass) const;
     bool IsCompoundBody() const;
 
-    NiAVObject* pSceneObject;  // 10
+    NiAVObject* m_pkSceneObject;  // 10
 };
 
 class bhkCharacterController
@@ -584,7 +584,7 @@ public:
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    hknpRayCastQueryResult kResult;  // 60
+    hknpRayCastQueryResult npResult;  // 60
     uint64_t spCastWorld_m_pntr;
     uint64_t CustomCollideLayers;
     uint64_t pnpCollector;
@@ -603,9 +603,9 @@ public:
     uint64_t unk20;
     uint64_t unk28;
     uint64_t spBehaviorInterface_m_pntr;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
+    uint64_t CharProxyManagerLock;
+    uint64_t CharRigidBodyManagerLock;
+    uint64_t StepListenerALock;
     uint64_t unk50;
     uint64_t unk58;
     hknpBSWorld* spWorldNP;  // 60
@@ -625,7 +625,7 @@ public:
     uint64_t unk00;
     uint64_t unk08;
     uint64_t m_kName_pData;
-    unsigned int iFlags;  // 18
+    unsigned int m_iValue;  // 18
 };
 
 class TESCamera
@@ -672,10 +672,10 @@ public:
 
 struct PickRefStateChangedEvent
 {
-    PickRefStateChangedEvent(bool abFirst, bool abSecond) : bFirst(abFirst), bSecond(abSecond) {}
+    PickRefStateChangedEvent(bool abFirst, bool abSecond) : OptionalValue_AlignedBuffer(abFirst), OptionalValue_hasValue(abSecond) {}
 
-    bool bFirst;
-    bool bSecond;
+    bool OptionalValue_AlignedBuffer;
+    bool OptionalValue_hasValue;
 };
 
 class BSTGlobalEventStandIn
@@ -782,8 +782,8 @@ public:
     uint64_t unk610;
     uint64_t unk618;
     uint64_t unk620;
-    uint64_t unk628;
-    uint64_t unk630;
+    uint64_t ActorToDisplayOnHUDLock;
+    uint64_t QuestTargetLock;
     uint64_t unk638;
     uint64_t unk640;
     uint64_t unk648;
@@ -899,7 +899,7 @@ public:
     uint64_t unk9b8;
     uint64_t pFlightMountPathingSolution;
     uint64_t pFlightMountPreloadCell;
-    uint64_t unk9d0;
+    uint64_t MagicFailureSound;
     uint64_t RumorTopicInfoList_pBuffer;
     uint64_t unk9e0;
     uint64_t unk9e8;
@@ -914,7 +914,7 @@ public:
     uint64_t unka30;
     uint64_t spAutoAimDebugSphere_m_pObject;
     uint64_t pCurrHolotape;
-    uint64_t unka48;
+    uint64_t soundHand;
     uint64_t unka50;
     uint64_t unka58;
     uint64_t unka60;
@@ -942,8 +942,8 @@ public:
     uint64_t unkb10;
     uint64_t unkb18;
     uint64_t unkb20;
-    uint64_t unkb28;
-    uint64_t unkb30;
+    uint64_t PlayerCurrentCommandType_OptionalValue;
+    uint64_t PlayerCurrentCommandType_DataLock;
     BSTArray<hkRefPtr<hknpBSMouseSpringAction>, BSTArrayHeapAllocator> GrabSpringA;  // b38
     NiPoint3 GrabUserRotation;  // b50
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hGrabbedObject;  // b5c
@@ -979,8 +979,8 @@ public:
     uint64_t spNiPipboyLight_m_pObject;
     uint64_t unkc48;
     uint64_t unkc50;
-    uint64_t unkc58;
-    uint64_t unkc60;
+    uint64_t hAutoAimActor_OptionalValue;
+    uint64_t hAutoAimActor_DataLock;
     uint64_t unkc68;
     uint64_t spTargeted3D_m_pObject;
     uint64_t pCombatGroup;
@@ -1314,7 +1314,7 @@ bool PlayerCharacter::CreateMouseSpring(TESObjectREFR* apObject, GrabbingType ae
         {
             BSXFlags* pflags = BSXFlags::Find(proot);
             // Q14: the ragdoll flag read into a local
-            unsigned int uiragdollFlag = pflags ? (pflags->iFlags & 8) : 0;
+            unsigned int uiragdollFlag = pflags ? (pflags->m_iValue & 8) : 0;
             const bool bragdoll = uiragdollFlag || pactor;
             if (GrabSpringA.size == 0)
             {
@@ -1356,9 +1356,9 @@ bool PlayerCharacter::CreateMouseSpring(TESObjectREFR* apObject, GrabbingType ae
                     if (pworld->PickObject(pd))
                     {
                         hknpBodyId hitBodyId;
-                        hitBodyId.m_serialAndIndex = pd.kResult.m_hitBodyInfo.m_bodyId;
+                        hitBodyId.m_value = pd.npResult.m_hitBodyInfo.m_bodyId;
                         bhkNPCollisionObject* phit = bhkNPCollisionObject::Getbhk(pworldNP, hitBodyId);
-                        NiPointer<TESObjectREFR> sphitRef = TESObjectREFR::FindReferenceFor3D(phit ? phit->pSceneObject : 0);
+                        NiPointer<TESObjectREFR> sphitRef = TESObjectREFR::FindReferenceFor3D(phit ? phit->m_pkSceneObject : 0);
                         if (pbody && sphitRef == apObject)
                         {
                             if (!bragdoll)
@@ -1366,7 +1366,7 @@ bool PlayerCharacter::CreateMouseSpring(TESObjectREFR* apObject, GrabbingType ae
                             pcollisionObject = phit;
                             bpicked = true;
                             springCinfo.m_bodyId = pcollisionObject->GetBodyId();
-                            fGrabDistance = pd.GetHitFraction(pd.kResult) * fGrabDistance;
+                            fGrabDistance = pd.GetHitFraction(pd.npResult) * fGrabDistance;
                             {
                                 NiPoint3 kScaled(dir.x * fGrabDistance, dir.y * fGrabDistance, dir.z * fGrabDistance);
                                 NI2HK(point + kScaled, springCinfo.m_bodyTransform.getTranslation());

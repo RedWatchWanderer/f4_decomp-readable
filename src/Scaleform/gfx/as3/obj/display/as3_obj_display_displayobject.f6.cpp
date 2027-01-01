@@ -780,16 +780,16 @@ public:
     void* pUnknown10;
     void* pUnknown18;
     void* pUnknown20;
-    void* pUnknown28;
-    void* pUnknown30;
-    void* pUnknown38;
-    void* pUnknown40;
-    void* pUnknown48;
-    void* pUnknown50;
-    void* pUnknown58;
-    void* pUnknown60;
+    void* FirstOwnSlotNum;
+    void* Parent;
+    void* VArray_Data_Data;
+    void* VArray_Data_Size;
+    void* VArray_Data_Policy;
+    void* Set;
+    void* FirstOwnSlotInd;
+    void* FixedValueSlotNumber;
     void* pUnknown68;
-    void* pUnknown70;
+    void* Flags;
     void* pUnknown78;
     VM*   pVM;             // 0x80
 };
@@ -807,8 +807,8 @@ public:
     void*   pPrev;       // 0x18
     unsigned int RefCount; // 0x20
     Traits* pTraits;     // 0x28
-    void*   pUnknown30;  // 0x30
-    void*   pUnknown38;  // 0x38
+    void*   DynAttrs;  // 0x30
+    void*   pUserDataHolder;  // 0x38
 
     VM& GetVM() const { return *pTraits->pVM; }
 };

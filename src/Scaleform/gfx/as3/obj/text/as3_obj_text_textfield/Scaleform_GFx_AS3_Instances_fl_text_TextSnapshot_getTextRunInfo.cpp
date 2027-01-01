@@ -31,10 +31,10 @@ public:
         uint64_t unk58;
     };
 
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t StaticTextCharRefs_Data_Data;
+    uint64_t StaticTextCharRefs_Data_Size;
+    uint64_t StaticTextCharRefs_Data_Policy;
+    uint64_t SnapshotString;
     uint64_t unk20;
 
     void Visit(GlyphVisitor* pvisitor, size_t startPos, size_t endPos) const;
@@ -115,23 +115,23 @@ public:
         uint64_t unk10;
         uint64_t unk18;
         uint64_t unk20;
-        uint64_t unk28;
-        uint64_t unk30;
-        uint64_t unk38;
-        uint64_t unk40;
-        uint64_t unk48;
-        uint64_t unk50;
-        uint64_t unk58;
-        uint64_t unk60;
+        uint64_t FirstOwnSlotNum;
+        uint64_t Parent;
+        uint64_t VArray_Data_Data;
+        uint64_t VArray_Data_Size;
+        uint64_t VArray_Data_Policy;
+        uint64_t Set;
+        uint64_t FirstOwnSlotInd;
+        uint64_t FixedValueSlotNumber;
         uint64_t unk68;
-        uint64_t unk70;
+        uint64_t Flags;
         uint64_t unk78;
         VM* pVM;
     };
 
     TraitsHolder* pTraits;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t DynAttrs;
+    uint64_t pUserDataHolder;
 };
 
 class Array : public Object {};
@@ -159,7 +159,7 @@ class TextSnapshotGlyphVisitor : public StaticTextSnapshotData::GlyphVisitor {
 public:
     uint64_t unk60;
     VM* pVM;
-    Instances::fl::Array* pArr;
+    Instances::fl::Array* pArray;
 
     TextSnapshotGlyphVisitor(VM& vm, Instances::fl::Array* arr) {
         pVtable = &Scaleform_GFx_AS3_TextSnapshotGlyphVisitor_vftable;
@@ -167,7 +167,7 @@ public:
         kRow1 = xmm_00000000000000003f80000000000000;
         kZero = _mm_setzero_ps();
         pVM = &vm;
-        pArr = arr;
+        pArray = arr;
     }
 
     ~TextSnapshotGlyphVisitor() {

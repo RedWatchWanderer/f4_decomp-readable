@@ -170,7 +170,7 @@ namespace ns_FirstPersonState_GetInitialPitchOffsetMult {
 class NiAVObject {
 public:
     uint8_t pad00[0x70];
-    NiMatrix3 rotate;
+    NiMatrix3 m_kWorld_m_Rotate;
 };
 
 class IAnimationGraphManagerHolder {
@@ -226,7 +226,7 @@ float FirstPersonState::GetInitialPitchOffsetMult() {
 
     float funused;
     float fpitch;
-    p1stPersonCameraObj->rotate.ToEulerAnglesZXY(funused, fpitch, funused);
+    p1stPersonCameraObj->m_kWorld_m_Rotate.ToEulerAnglesZXY(funused, fpitch, funused);
 
     fpitch += pPlayer_2->GetLooking();
     float mult;
@@ -266,8 +266,8 @@ protected:
 
 private:
     unsigned char cameraStateData[0x68];
-    float fPitchOffsetMult;
-    float fLastPitchOffsetMult;
+    float fCurrPitchOffsetMult;
+    float fPrevPitchOffsetMult;
 };
 
 // src: PC_PDB_2019 0x141244940
@@ -278,9 +278,9 @@ void FirstPersonState::CalculatePitchOffsetMult(float afTarget) {
     if (!(fframeDelta >= FLT_EPSILON))
         return;
 
-    const float current = fPitchOffsetMult;
-    const float velocity = (current - fLastPitchOffsetMult) / fframeDelta;
-    fLastPitchOffsetMult = current;
+    const float current = fCurrPitchOffsetMult;
+    const float velocity = (current - fPrevPitchOffsetMult) / fframeDelta;
+    fPrevPitchOffsetMult = current;
 
     float acceleration;
     float maxSpeed;
@@ -291,13 +291,13 @@ void FirstPersonState::CalculatePitchOffsetMult(float afTarget) {
         acceleration = f1stPitchOffsetMultOnAccel_G.uValue.f;
         maxSpeed = f1stPitchOffsetMultOnMaxSpeed_G.uValue.f;
     }
-    fPitchOffsetMult = MovementUtils::QuadraticSmoothing(current, velocity, afTarget, 0.0f, fframeDelta, acceleration,
+    fCurrPitchOffsetMult = MovementUtils::QuadraticSmoothing(current, velocity, afTarget, 0.0f, fframeDelta, acceleration,
                                                         maxSpeed, afTarget * 0.01f, maxSpeed * 0.01f);
     const float minimum = f1stPitchOffsetTarget_G.uValue.f * 0.99f;
-    if (fPitchOffsetMult > 1.01f)
-        fPitchOffsetMult = 1.01f;
-    else if (!(fPitchOffsetMult >= minimum))
-        fPitchOffsetMult = minimum;
+    if (fCurrPitchOffsetMult > 1.01f)
+        fCurrPitchOffsetMult = 1.01f;
+    else if (!(fCurrPitchOffsetMult >= minimum))
+        fCurrPitchOffsetMult = minimum;
 }
 }   // namespace ns_FirstPersonState_CalculatePitchOffsetMult
 

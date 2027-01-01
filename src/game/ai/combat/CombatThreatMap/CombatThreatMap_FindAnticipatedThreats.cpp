@@ -316,24 +316,24 @@ namespace CombatMathUtilities
     {
     public:
         SweptShape()
-            : usFlags0(0), ucType0(CombatMathUtilities_ShapeT_uiShapeType_Capsule), ucPad3(0), usFlags4(0), ucType4(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), ucPad7(0), uiData20(0), uiData24(0)
+            : usID(0), ucType(CombatMathUtilities_ShapeT_uiShapeType_Capsule), Flags(0), mShape_usID(0), mShape_ucType(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), mShape_Flags(0), mShape_Segment_fSquaredLength(0), mShape_fRadius(0)
         {
-            kStart = NiPoint3_ZERO;
-            kEnd = NiPoint3_ZERO;
-            kMovement = NiPoint3_ZERO;
+            mShape_Segment_Start = NiPoint3_ZERO;
+            mShape_Segment_Vector = NiPoint3_ZERO;
+            Translation = NiPoint3_ZERO;
         }
 
-        unsigned short usFlags0;   // 0x00
-        unsigned char ucType0;     // 0x02
-        unsigned char ucPad3;      // 0x03
-        unsigned short usFlags4;   // 0x04
-        unsigned char ucType4;     // 0x06
-        unsigned char ucPad7;      // 0x07
-        NiPoint3 kStart;           // 0x08
-        NiPoint3 kEnd;             // 0x14
-        unsigned int uiData20;     // 0x20
-        unsigned int uiData24;     // 0x24
-        NiPoint3 kMovement;        // 0x28
+        unsigned short usID;   // 0x00
+        unsigned char ucType;     // 0x02
+        unsigned char Flags;      // 0x03
+        unsigned short mShape_usID;   // 0x04
+        unsigned char mShape_ucType;     // 0x06
+        unsigned char mShape_Flags;      // 0x07
+        NiPoint3 mShape_Segment_Start;           // 0x08
+        NiPoint3 mShape_Segment_Vector;             // 0x14
+        unsigned int mShape_Segment_fSquaredLength;     // 0x20
+        unsigned int mShape_fRadius;     // 0x24
+        NiPoint3 Translation;        // 0x28
     };
 
     void CreateMovingCapsule(Actor* apActor, const NiPoint3& arMovement, SweptShape<Capsule>& arShape);
@@ -478,7 +478,7 @@ public:
 
     char cData00[0x10];
     BSTHashMap<unsigned int, NiPointer<CombatThreat> > kThreats;   // 0x10
-    mutable BSReadWriteLock kLock;   // 0x38
+    mutable BSReadWriteLock Lock;   // 0x38
 };
 
 // src: PC_PDB_2019 0x1410a86e0
@@ -499,7 +499,7 @@ float CombatThreatMap::FindAnticipatedThreats(Actor* apActor, float afStartTime,
         const float factorHeading = apActor->GetEyeHeading();
         lambda_9c04280e47993e33d810220192b6c744 kCollect = { apIgnoreThreat, apActor, afStartTime, afEndTime, factorHeading, movingActorCapsule, arThreatArray };
         {
-            BSAutoReadLock kAutoLock(&kLock);
+            BSAutoReadLock kAutoLock(&Lock);
             kThreats.ForEach(kCollect);
         }
         for (unsigned int i = 0; i < arThreatArray.size(); ++i)

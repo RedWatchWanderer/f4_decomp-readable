@@ -109,14 +109,14 @@ public:
 // The edge handles (names: PC_PDB_2019; layouts from the bytes; reasoned field names).
 struct BSFastNavmeshTriHandle {
     BSFastNavmeshTriHandle() {}
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& arHandle) : pNavmesh(arHandle.pNavmesh), usTriangle(arHandle.usTriangle) {}
-    BSFastNavmeshTriHandle& operator=(const BSFastNavmeshTriHandle& arHandle) { pNavmesh = arHandle.pNavmesh; usTriangle = arHandle.usTriangle; return *this; }
-    BSNavmesh* pNavmesh;               // 0x00
+    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& arHandle) : pNavMesh(arHandle.pNavMesh), usTriangle(arHandle.usTriangle) {}
+    BSFastNavmeshTriHandle& operator=(const BSFastNavmeshTriHandle& arHandle) { pNavMesh = arHandle.pNavMesh; usTriangle = arHandle.usTriangle; return *this; }
+    BSNavmesh* pNavMesh;               // 0x00
     unsigned short usTriangle;         // 0x08
 };
 
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-    int iEdge;                         // 0x10
+    int iEdgeIndex;                         // 0x10
 };
 
 struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
@@ -136,7 +136,7 @@ public:
 
     bool operator()(const BSFastNavmeshEdgeLocation& arLocation, const BSFastNavmeshEdgeHandle& arMatchingEdge, EDGE_EXTRA_INFO_TYPE aeType) {
         BSFastNavmeshEdgeLocation kLocation(arLocation);
-        arLocation.pNavmesh->ComputeTriangleZForLocation(arLocation.usTriangle, arLocation.Location, kLocation.Location.z);
+        arLocation.pNavMesh->ComputeTriangleZForLocation(arLocation.usTriangle, arLocation.Location, kLocation.Location.z);
         Intersections.Add(kLocation);
         return true;
     }
@@ -166,15 +166,15 @@ public:
 template <class FIND_MATCHING_EDGE, class TRAVERSE>
 bool BSNavmeshRaycast::Cast(FIND_MATCHING_EDGE& arFindMatchingEdgeFunctor, TRAVERSE& arTraverseFunctor, BSFastNavmeshEdgeLocation& arOutLocation)
 {
-    bool bres = rStartLocation.pNavmesh != 0;
+    bool bres = rStartLocation.pNavMesh != 0;
     if (bres) {
         NiPoint3 rayStart = rStartLocation.Location;
         NiPoint3 rayEnd = rGoalLocation;
         BSFastNavmeshEdgeLocation hcurrentEdge = rStartLocation;
         unsigned int uiSteps = 0;
         do {
-            hcurrentEdge.iEdge = hcurrentEdge.pNavmesh->FindExitEdge(hcurrentEdge.usTriangle, rayStart, rayEnd, hcurrentEdge.Location);
-            if (hcurrentEdge.iEdge == -1)
+            hcurrentEdge.iEdgeIndex = hcurrentEdge.pNavMesh->FindExitEdge(hcurrentEdge.usTriangle, rayStart, rayEnd, hcurrentEdge.Location);
+            if (hcurrentEdge.iEdgeIndex == -1)
                 break;
             bres = ++uiSteps < 1000;
             if (!bres)
@@ -191,7 +191,7 @@ bool BSNavmeshRaycast::Cast(FIND_MATCHING_EDGE& arFindMatchingEdgeFunctor, TRAVE
             if (eType != EDGE_EXTRA_INFO_TYPE_NONE) {
                 NiPoint3 edgeVert0;
                 NiPoint3 edgeVert1;
-                bres = hmatchingEdge.pNavmesh->GetEdgeVertices(hmatchingEdge.usTriangle, hmatchingEdge.iEdge, &edgeVert0, &edgeVert1);
+                bres = hmatchingEdge.pNavMesh->GetEdgeVertices(hmatchingEdge.usTriangle, hmatchingEdge.iEdgeIndex, &edgeVert0, &edgeVert1);
                 if (!bres)
                     break;
                 float fsegmentParameter = 0.5f;
@@ -203,20 +203,20 @@ bool BSNavmeshRaycast::Cast(FIND_MATCHING_EDGE& arFindMatchingEdgeFunctor, TRAVE
                 const NiPoint3 kEdge = edgeVert1 - edgeVert0;
                 rayStart = edgeVert0 + kEdge * fsegmentParameter;
                 NiPoint3 kCenter;
-                hmatchingEdge.pNavmesh->GetTriangleCenter(hmatchingEdge.usTriangle, kCenter);
+                hmatchingEdge.pNavMesh->GetTriangleCenter(hmatchingEdge.usTriangle, kCenter);
                 rayStart = rayStart + (kCenter - rayStart) * BSNavmeshRaycast_fEpsilonSC;
                 const NiPoint3 kToEnd = rayEnd - rayStart;
                 if (!(kToEnd.y * kEdge.x - kToEnd.x * kEdge.y > 0.0f))
                     rayEnd = rayStart;
             }
             static_cast<BSFastNavmeshEdgeHandle&>(hcurrentEdge) = hmatchingEdge;
-        } while (hcurrentEdge.iEdge != -1);
+        } while (hcurrentEdge.iEdgeIndex != -1);
 
         arOutLocation = hcurrentEdge;
         if (bres) {
-            arOutLocation.iEdge = -1;
+            arOutLocation.iEdgeIndex = -1;
             float ftriZ = rayEnd.z;
-            arOutLocation.pNavmesh->ComputeTriangleZForLocation(arOutLocation.usTriangle, rayEnd, ftriZ);
+            arOutLocation.pNavMesh->ComputeTriangleZForLocation(arOutLocation.usTriangle, rayEnd, ftriZ);
             arOutLocation.Location.x = rayEnd.x;
             arOutLocation.Location.y = rayEnd.y;
             arOutLocation.Location.z = ftriZ;

@@ -72,27 +72,27 @@ extern char GameScript_WaitEventHandler_vftable_TESWaitStopEvent[];
 struct IVirtualMachine
 {
     virtual ~IVirtualMachine();
-    long refCount;
+    long uiRefCount;
 };
 
 struct BSTSmartPointer
 {
-    IVirtualMachine* ptr;
+    IVirtualMachine* pPtr;
 
     BSTSmartPointer& operator=(const BSTSmartPointer& rhs)
     {
-        IVirtualMachine* old = ptr;
-        IVirtualMachine* neu = rhs.ptr;
+        IVirtualMachine* old = pPtr;
+        IVirtualMachine* neu = rhs.pPtr;
         if (neu != old)
         {
             if (neu)
             {
-                _InterlockedIncrement(&neu->refCount);
+                _InterlockedIncrement(&neu->uiRefCount);
             }
-            ptr = neu;
+            pPtr = neu;
             if (old)
             {
-                if (_InterlockedDecrement(&old->refCount) == 0)
+                if (_InterlockedDecrement(&old->uiRefCount) == 0)
                 {
                     delete old;
                 }
@@ -108,7 +108,7 @@ struct WaitEventHandler
     void* vt8;
     void* pad;
     BSTSmartPointer spVM;
-    uint8_t eventManager[0x20];
+    uint8_t EventManager[0x20];
 };
 
 void* GameScript_WaitEventHandler_ctor(WaitEventHandler* self)
@@ -118,7 +118,7 @@ void* GameScript_WaitEventHandler_ctor(WaitEventHandler* self)
 
     self->vt0 = GameScript_WaitEventHandler_vftable_TESWaitStartEvent;
     (&self->vt8)[0] = GameScript_WaitEventHandler_vftable_TESWaitStopEvent;
-    self->spVM.ptr = 0;
+    self->spVM.pPtr = 0;
     GameScript_Internal_BroadcastEventManager_ctor((uint8_t*)self + 0x20);
     self->spVM = *(BSTSmartPointer*)((uint8_t*)BSTSingletonSDMBase_pinstanceS_GameVM + 0xb0);
     return self;
@@ -216,7 +216,7 @@ struct WaitEventHandler;
 struct WaitEventHandler
 {
     uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
+    unsigned char EventManager[0x20]; // +0x20
     void DropAllRunningData();
 };
 
@@ -224,7 +224,7 @@ void GameScript_Internal_BroadcastEventManager_DropAllRunningData(void*);
 
 void WaitEventHandler::DropAllRunningData()
 {
-    GameScript_Internal_BroadcastEventManager_DropAllRunningData(&m20);
+    GameScript_Internal_BroadcastEventManager_DropAllRunningData(EventManager);
 }
 }   // namespace ns_GameScript_WaitEventHandler_DropAllRunningData
 
@@ -351,25 +351,25 @@ class BSFixedString
 public:
     BSFixedString& operator=(const char* string);
 
-    const char* data;
+    const char* pData;
 };
 
-struct LocalString
+struct BSStaticStringT_1024
 {
-    char buffer[0x400];         // 0x000
-    char* text;                 // 0x400
+    char pMemberString[0x400];         // 0x000
+    char* pString;                 // 0x400
     uint32_t length;            // 0x408
 
-    LocalString() : text(0), length(0) {}
-    const char* c_str() const { return text ? text : ""; }
+    BSStaticStringT_1024() : pString(0), length(0) {}
+    const char* c_str() const { return pString ? pString : ""; }
 };
 
-void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(LocalString* string, const char* format, ...);
+void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_1024* string, const char* format, ...);
 
 // Builds "<prefix>Wait Events:" (src: STRING "%sWait Events:") into the fixed string.
 void BGSGameScriptWaitEventHandler_lambda_231741e1_operator_call(const lambda_231741e1* prefix, BSFixedString* arMessage)
 {
-    LocalString buffer;
+    BSStaticStringT_1024 buffer;
     BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sWait Events:", prefix->apLinePrefix);
     *arMessage = buffer.c_str();
 }
@@ -513,16 +513,16 @@ void BSFixedString_ctor(void* object);
 
 struct CachedErrorMessageImpl {
     void* vtable;
-    void* lambda;
-    void* cachedMessage;
+    void* Functor;
+    void* sCachedValue;
 };
 
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_231741e1_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = aFunctor;
+    object->Functor = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_231741e1_vftable;
-    BSFixedString_ctor(&object->cachedMessage);
+    BSFixedString_ctor(&object->sCachedValue);
     return object;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_231741e1_ctor
@@ -532,7 +532,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_231741e1_dtor {
 
 struct Holder {
     char unknown000[0x10];
-    BSFixedString member;
+    BSFixedString sCachedValue;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_231741e1_dtor();
 };
@@ -543,7 +543,7 @@ void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 // Tears down the member, then the object itself.
 void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_231741e1_dtor()
 {
-    BSFixedString_dtor(&member);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_231741e1_dtor
@@ -559,8 +559,8 @@ void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_231741e1 {
     const void* const* vtable;
-    void* capture;
-    void* message;
+    void* Functor;
+    void* sCachedValue;
 
     CachedErrorMessageImpl_231741e1* ScalarDeletingDestructor(uint32_t flags);
 };
@@ -571,7 +571,7 @@ void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageImpl_231741e1* error); 
 // src: RTTI BSScript::Internal::CachedErrorMessageImpl<lambda>, virtual slot 0 (scalar deleting destructor)
 CachedErrorMessageImpl_231741e1* CachedErrorMessageImpl_231741e1::ScalarDeletingDestructor(uint32_t flags)
 {
-    BSFixedString_dtor(&message);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -720,8 +720,8 @@ class CachedWaitEventsMessage : public ICachedErrorMessage
 public:
     virtual void GetErrorMsg(BSFixedString& arMessage) const;
 
-    WaitEventsMessageFunctor functor;     // 08 lambda
-    mutable BSFixedString sCachedMessage;   // 10
+    WaitEventsMessageFunctor Functor;     // 08 lambda
+    mutable BSFixedString sCachedValue;   // 10
 };
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;          // guard of the shared empty string
@@ -736,10 +736,10 @@ void CachedWaitEventsMessage::GetErrorMsg(BSFixedString& arMessage) const
         new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    if (sCachedMessage == BSFixedString_QEmptyString_empty) {
-        functor(sCachedMessage);
+    if (sCachedValue == BSFixedString_QEmptyString_empty) {
+        Functor(sCachedValue);
     }
-    arMessage = sCachedMessage;
+    arMessage = sCachedValue;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_231741e1_GetErrorMsg
 
@@ -771,8 +771,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_arEvt;
+    void* _Callee__Object___this;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -788,8 +788,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_4c3a9600_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_4c3a9600;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
     }
     return copy;
 }
@@ -823,8 +823,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_arEvt;
+    void* _Callee__Object___this;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -840,8 +840,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_4d6e63e2_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_4d6e63e2;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
     }
     return copy;
 }
@@ -884,7 +884,7 @@ struct Lambda4c3a9600FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda4c3a9600FuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object_arEvt;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -934,7 +934,7 @@ struct Lambda4d6e63e2FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda4d6e63e2FuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object_arEvt;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -1059,8 +1059,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_arEvt;
+    void* _Callee__Object___this;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -1076,8 +1076,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_4c3a9600_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_4c3a9600;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
     }
     return copy;
 }
@@ -1111,8 +1111,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_arEvt;
+    void* _Callee__Object___this;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -1128,8 +1128,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_4d6e63e2_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_4d6e63e2;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
     }
     return copy;
 }

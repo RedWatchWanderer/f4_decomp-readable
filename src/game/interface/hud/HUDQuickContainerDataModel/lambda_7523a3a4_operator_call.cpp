@@ -69,24 +69,24 @@ struct CachedCalculation
 
 struct FormTypeCalculation
 {
-	int iValue;
-	bool bHasValue;
-	RefCalculation* pRefCalc;
+	int AlignedBuffer;
+	bool hasValue;
+	RefCalculation* Functor;
 
 	int& operator()()
 	{
-		if (!bHasValue)
+		if (!hasValue)
 		{
-			int result = BSTCachedCalculation_lambda_511d3e05_operator_call(pRefCalc)->data.pObjectReference->cFormType;
-			if (bHasValue)
-				iValue = result;
+			int result = BSTCachedCalculation_lambda_511d3e05_operator_call(Functor)->data.pObjectReference->cFormType;
+			if (hasValue)
+				AlignedBuffer = result;
 			else
 			{
-				new (&iValue) int(result);
-				bHasValue = true;
+				new (&AlignedBuffer) int(result);
+				hasValue = true;
 			}
 		}
-		return iValue;
+		return AlignedBuffer;
 	}
 };
 
@@ -117,8 +117,8 @@ inline Actor* AsActor(TESObjectREFR* ref)
 
 struct QuickContainerCanOpen
 {
-	FormTypeCalculation* pFormType;
-	RefCalculation* pRef;
+	FormTypeCalculation* etype;
+	RefCalculation* sppickRef;
 
 	bool HUDQuickContainerDataModel_lambda_7523a3a4_operator_call();
 };
@@ -127,14 +127,14 @@ struct QuickContainerCanOpen
 bool QuickContainerCanOpen::HUDQuickContainerDataModel_lambda_7523a3a4_operator_call()
 {
 	bool bCanOpen = true;
-	switch ((*pFormType)())
+	switch ((*etype)())
 	{
 	case 0x1f:
-		bCanOpen = RefIsLocked(BSTCachedCalculation_lambda_511d3e05_operator_call(pRef)) == false;
+		bCanOpen = RefIsLocked(BSTCachedCalculation_lambda_511d3e05_operator_call(sppickRef)) == false;
 		break;
 	case 0x2d:
 	{
-		TESObjectREFR* ref = BSTCachedCalculation_lambda_511d3e05_operator_call(pRef);
+		TESObjectREFR* ref = BSTCachedCalculation_lambda_511d3e05_operator_call(sppickRef);
 		Actor* pactor = AsActor(ref);
 		BGSKeyword* pdisableTradeKeyword = CompanionDisableMenuTradeDO_SC_pForm;
 		auto hasKeywordFunc = [&]() -> bool

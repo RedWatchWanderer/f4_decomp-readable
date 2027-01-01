@@ -350,8 +350,8 @@ public:
 	FT* m_data;
 	int m_size;
 	int m_capacityAndFlags;
-	int m_numRows;
-	int m_numColumns;
+	int m_m;
+	int m_n;
 };
 
 template <typename FT>

@@ -322,7 +322,7 @@ public:
 
 struct hknpCompoundShapeAabbOverlapsProcessInstanceData
 {
-    hkAabb m_aabb;
+    hkAabb m_transformedAabb;
     hknpCollisionQueryContext* m_queryContext;
     const hknpAabbQuery* m_query;
     const hknpShapeQueryInfo* m_queryShapeInfo;
@@ -382,16 +382,16 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         {
             hkTransformf inverse;
             instanceValue.getFullTransformInverse(inverse);
-            hkAabbUtil::calcAabb(inverse, output->m_aabb, hkSimdFloat32::getConstant<HK_QUADREAL_0>(), localQuery.m_aabb);
+            hkAabbUtil::calcAabb(inverse, output->m_transformedAabb, hkSimdFloat32::getConstant<HK_QUADREAL_0>(), localQuery.m_aabb);
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, localQuery.m_aabb);
+            transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_transformedAabb, localQuery.m_aabb);
         }
         else
         {
-            localQuery.m_aabb.m_min.setSub(output->m_aabb.m_min, instanceValue.getTransform().getTranslation());
-            localQuery.m_aabb.m_max.setSub(output->m_aabb.m_max, instanceValue.getTransform().getTranslation());
+            localQuery.m_aabb.m_min.setSub(output->m_transformedAabb.m_min, instanceValue.getTransform().getTranslation());
+            localQuery.m_aabb.m_max.setSub(output->m_transformedAabb.m_max, instanceValue.getTransform().getTranslation());
         }
 
         hknpShapeQueryInfo childInfo(*output->m_targetShapeInfo);
@@ -421,7 +421,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             {
                 dist.mul(instanceValue.m_scale.horizontalMin<3>());
             }
-            nmp = output->m_aabb;
+            nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
         nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);

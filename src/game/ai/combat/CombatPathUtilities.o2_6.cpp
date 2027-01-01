@@ -16,29 +16,29 @@
 
 // @f4 0x14123abd0  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath(Obj* obj)
+void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -53,29 +53,29 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathReques
 
 // @f4 0x14123ac00  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathUtilities {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathUtilities(Obj* obj)
+void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathUtilities(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -111,20 +111,20 @@ struct Object {
     uint64_t       unk08;  // 08
     uint64_t       unk10;  // 10
     uint64_t       unk18;  // 18
-    uint64_t       unk20;  // 20
-    uint64_t       unk28;  // 28
-    uint64_t       unk30;  // 30
+    uint64_t       RetryTimer;  // 20
+    uint64_t       WaitTimer;  // 28
+    uint64_t       spPathController;  // 30
     uint64_t       unk38;  // 38
-    uint64_t       unk40;  // 40
-    uint64_t       unk48;  // 48
-    uint64_t       unk50;  // 50
-    uint64_t       unk58;  // 58
-    uint64_t       unk60;  // 60
-    uint64_t       unk68;  // 68
+    uint64_t       spPath;  // 40
+    uint64_t       spMeetPartnerPath;  // 48
+    uint64_t       spPartnerPath;  // 50
+    uint64_t       spPartnerFollowPath;  // 58
+    uint64_t       spMovementRequest;  // 60
+    uint64_t       PartnerArray_pBuffer;  // 68
     uint64_t       unk70;  // 70
     uint64_t       unk78;  // 78
     uint64_t       unk80;  // 80
-    uint64_t       unk88;  // 88
+    uint64_t       UpdateTimer;  // 88
     uint64_t       unk90;  // 90
     Part part;   // 98
 };
@@ -198,29 +198,29 @@ void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestFlight_Com
 
 // @f4 0x14123ad20  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestFlight {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestFlight(Obj* obj)
+void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestFlight(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -262,29 +262,29 @@ void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestFlight_Com
 
 // @f4 0x14123ada0  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestFlyingAttack {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestFlyingAttack(Obj* obj)
+void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestFlyingAttack(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -299,29 +299,29 @@ void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestFlyingAtta
 
 // @f4 0x14123add0  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone(Obj* obj)
+void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -336,29 +336,29 @@ void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestHover_Comb
 
 // @f4 0x14123ae00  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestLanding {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestLanding(Obj* obj)
+void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestLanding(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -373,29 +373,29 @@ void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestLanding(Ob
 
 // @f4 0x14123ae30  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestMultiGoal {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestMultiGoal(Obj* obj)
+void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestMultiGoal(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -437,29 +437,29 @@ void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestMultiGoal_
 
 // @f4 0x14123aeb0  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation(Obj* obj)
+void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -474,29 +474,29 @@ void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestOrbit_Comb
 
 // @f4 0x14123aee0  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestRotatePath {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestRotatePath(Obj* obj)
+void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestRotatePath(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -538,29 +538,29 @@ void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestStandard_C
 
 // @f4 0x14123af60  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestStandard {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestStandard(Obj* obj)
+void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestStandard(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -602,29 +602,29 @@ void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestStandard_C
 
 // @f4 0x14123afe0  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestStraightPath {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestStraightPath(Obj* obj)
+void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestStraightPath(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -639,29 +639,29 @@ void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestStraightPa
 
 // @f4 0x14123b010  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(Obj* obj)
+void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -761,29 +761,29 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestFlight_CombatPath
 
 // @f4 0x14123b130  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation(Obj* obj)
+void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -825,29 +825,29 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestFlight_CombatPath
 
 // @f4 0x14123b1b0  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestFlyingAttack(Obj* obj)
+void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestFlyingAttack(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -862,29 +862,29 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestFlyingAttack(Obj*
 
 // @f4 0x14123b1e0  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestHover_CombatPathDestinationNone {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestHover(Obj* obj)
+void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestHover(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -899,29 +899,29 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestHover(Obj* obj)
 
 // @f4 0x14123b210  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestLanding(Obj* obj)
+void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestLanding(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -936,29 +936,29 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestLanding(Obj* obj)
 
 // @f4 0x14123b240  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations(Obj* obj)
+void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -1000,29 +1000,29 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestMultiGoal_CombatP
 
 // @f4 0x14123b2c0  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestOrbit(Obj* obj)
+void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestOrbit(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -1037,29 +1037,29 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestOrbit(Obj* obj)
 
 // @f4 0x14123b2f0  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestRotatePath(Obj* obj)
+void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestRotatePath(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -1101,29 +1101,29 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestStandard_CombatPa
 
 // @f4 0x14123b370  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestStandard(Obj* obj)
+void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestStandard(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -1157,29 +1157,29 @@ void UpdateCombatPathRequestState(void* path) {
 
 // @f4 0x14123b3f0  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestStraightPath(Obj* obj)
+void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestStraightPath(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -1194,29 +1194,29 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestStraightPath(Obj*
 
 // @f4 0x14123b420  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(Obj* obj)
+void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:

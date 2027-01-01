@@ -663,8 +663,8 @@ class hkpJacobian1dLinearLimitsSchema
 {
 public:
     hkp1Lin2AngJacobian m_jac;             // 0x00
-    hkReal m_min;                          // 0x30
-    hkReal m_max;                          // 0x34
+    hkReal m_minRhs;                          // 0x30
+    hkReal m_maxRhs;                          // 0x34
     hkReal m_pad38;                        // 0x38
     hkReal m_pad3c;                        // 0x3c
 };
@@ -703,8 +703,8 @@ extern "C" void hk1dLinearLimitBuildJacobian(const hkp1dLinearLimitInfo& info, c
     const hkReal maxVal = hkSimdFloat32::fromFloat(info.m_max.ref()).getReal(); // Q14: load via hkSimdFloat32::fromFloat().getReal() so mulss keeps min/max as destination operands without extra movaps
     const hkReal minVal = hkSimdFloat32::fromFloat(info.m_min.ref()).getReal();
     const hkReal x = reinterpret_cast<hkReal*>(sc)[0] + 1.192092896e-07f; // Q14: schema type-tag bias read scheduled before m_max store
-    sc->m_min = minVal * negRhs;
-    sc->m_max = maxVal * negRhs;
+    sc->m_minRhs = minVal * negRhs;
+    sc->m_maxRhs = maxVal * negRhs;
     reinterpret_cast<hkReal*>(sc)[0] = x;
     *reinterpret_cast<hkUint8*>(sc) = 8;
     out.m_jacobianSchemas = reinterpret_cast<hkpJacobianSchema*>(sc + 1);

@@ -306,7 +306,7 @@ struct ShaderBufferLayout {
 
 struct ConstantGroup {
     GpuBuffer* pBuffer;
-    float* constants;
+    float* pData;
 };
 
 struct MappedResource {
@@ -366,7 +366,7 @@ static inline void MapBuffer(ConstantGroup* slot)
     if (slot->pBuffer) {
         MappedResource mapped;
         BSGraphics_pContext->Map(slot->pBuffer, mapped);
-        slot->constants = static_cast<float*>(mapped.data);
+        slot->pData = static_cast<float*>(mapped.data);
     }
 }
 
@@ -403,7 +403,7 @@ void BSImagespaceShader::SetupGeometry(uint32_t)
 
     uint8_t index = BSShader_pCurrentVertexShader->GetVertexParameterIndex(0);
     if (index != UINT8_MAX) {
-        float* offset = vertexSlot->constants + index;
+        float* offset = vertexSlot->pData + index;
         offset[0] = 0.0f;
         offset[1] = 0.0f;
         offset[2] = halfTexelX;
@@ -412,12 +412,12 @@ void BSImagespaceShader::SetupGeometry(uint32_t)
     for (uint32_t i = 1; i < RenderField<uint32_t>(this, 0x1f0); ++i) {
         uint8_t vertexIndex = BSShader_pCurrentVertexShader->GetVertexParameterIndex(i);
         if (vertexIndex != UINT8_MAX)
-            StoreConstant(pCurrentParam->GetVertexConstants()[static_cast<int32_t>(i) - 1], vertexSlot->constants + vertexIndex);
+            StoreConstant(pCurrentParam->GetVertexConstants()[static_cast<int32_t>(i) - 1], vertexSlot->pData + vertexIndex);
     }
     for (int32_t i = 0; static_cast<uint32_t>(i) < RenderField<uint32_t>(this, 0x208); ++i) {
         uint8_t pixelIndex = BSShader_pCurrentPixelShader->GetParameterIndex(i);
         if (pixelIndex != UINT8_MAX)
-            StoreConstant(pCurrentParam->GetPixelConstants()[i], pixelSlot->constants + pixelIndex);
+            StoreConstant(pCurrentParam->GetPixelConstants()[i], pixelSlot->pData + pixelIndex);
     }
 
     BSGraphics_CheckCurrentThread();
@@ -488,15 +488,15 @@ namespace BSGraphics
     class ConstantGroup
     {
     public:
-        ID3D11Buffer* buffer;
-        float* data;
+        ID3D11Buffer* pBuffer;
+        float* pData;
     };
 
     class ComputeShader
     {
     public:
         std::aligned_storage<0x68, 8>::type shaderState;
-        uint8_t constantOffsets[32];  // src: reasoned name for the constant register lookup.
+        uint8_t ConstantTable[32];  // src: reasoned name for the constant register lookup.
     };
 
     enum ConstantGroupLevel
@@ -578,12 +578,12 @@ void BSImagespaceShader::SetupComputeShaderResources(bool aUpdateConstantBuffers
             size_t sourceOffset = 0;
             do
             {
-                uint8_t offset = BSShader_pCurrentComputeShader->constantOffsets[index];
+                uint8_t offset = BSShader_pCurrentComputeShader->ConstantTable[index];
                 if (offset != UINT8_MAX)
                 {
                     const uint8_t* constants =
                         reinterpret_cast<const uint8_t*>(pCurrentParam->pixelConstants);
-                    float* destination = pcomputeGroup->data + offset;
+                    float* destination = pcomputeGroup->pData + offset;
                     const ImageSpaceConstant& source =
                         *reinterpret_cast<const ImageSpaceConstant*>(constants + sourceOffset);
                     destination[0] = source.values[0];
@@ -598,11 +598,11 @@ void BSImagespaceShader::SetupComputeShaderResources(bool aUpdateConstantBuffers
         }
 
         BSGraphics::CheckCurrentThread();
-        if (pcomputeGroup->buffer)
-            BSGraphics_pContext->Unmap(pcomputeGroup->buffer, 0);
+        if (pcomputeGroup->pBuffer)
+            BSGraphics_pContext->Unmap(pcomputeGroup->pBuffer, 0);
 
         BSGraphics::CheckCurrentThread();
-        BSGraphics_pContext->CSSetConstantBuffers(BSGraphics::kGeometry, 1, &pcomputeGroup->buffer);
+        BSGraphics_pContext->CSSetConstantBuffers(BSGraphics::kGeometry, 1, &pcomputeGroup->pBuffer);
     }
 
     for (; textureIndex < TextureNamesA.size; ++textureIndex)

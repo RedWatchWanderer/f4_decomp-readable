@@ -352,38 +352,38 @@ public:
     TESRace* pArmorParentRace;
 };
 
-struct RaceArray {
-    TESRace** data;
-    uint32_t capacity;
+struct BSTArray_TESRace_ptr {
+    TESRace** pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad0c;
-    uint32_t size;
+    uint32_t iSize;
     uint32_t pad14;
 };
 
 class TESObjectARMA {
 public:
     unsigned char pad00[0x28];
-    TESRace* pRace;
+    TESRace* pFormRace;
     unsigned char pad30[0x1c0];
-    RaceArray AdditionalRaces;
+    BSTArray_TESRace_ptr AdditionalRaces;
     bool UseModel(TESRace* apRace);
 };
 
 // src: PC_PDB_2019 0x14032eb00
 bool TESObjectARMA::UseModel(TESRace* apRace)
 {
-    if (pRace == apRace)
+    if (pFormRace == apRace)
         return true;
 
     uint32_t index = 0;
-    if (AdditionalRaces.size != 0) {
-        TESRace** race = AdditionalRaces.data;
+    if (AdditionalRaces.iSize != 0) {
+        TESRace** race = AdditionalRaces.pBuffer;
         do {
             if (*race == apRace)
                 return true;
             ++index;
             ++race;
-        } while (index < AdditionalRaces.size);
+        } while (index < AdditionalRaces.iSize);
     }
 
     bool result = false;
@@ -400,11 +400,11 @@ class TESFileArray;
 class TESForm {
 public:
   virtual void InitItemImpl();
-  TESFileArray* sourceFiles;
-  unsigned formFlags, formID;
-  unsigned short changeFlags;
-  unsigned char formType;
-  bool initialized() const { return ((formFlags >> 3) & 1) != 0; }
+  TESFileArray* SourceFiles;
+  unsigned iFormFlags, iFormID;
+  unsigned short sInGameFormFlags;
+  unsigned char cFormType;
+  bool initialized() const { return ((iFormFlags >> 3) & 1) != 0; }
   TESFile *GetFile(int);
   static void AddCompileIndex(unsigned &, TESFile *);
 };
@@ -477,7 +477,7 @@ void TESObjectARMA::InitItemImpl() {
         reinterpret_cast<uintptr_t>(AdditionalRaces.items()[i]));
     AddCompileIndex(uitempint, GetFile(-1));
     TESForm *race = TESForm_GetFormByNumericID(uitempint);
-    if (race && race->formType == 0x11)
+    if (race && race->cFormType == 0x11)
       AdditionalRaces.items()[i] = static_cast<TESRace *>(race);
     else
       AdditionalRaces.removeAt(i--);
@@ -487,7 +487,7 @@ void TESObjectARMA::InitItemImpl() {
         static_cast<unsigned>(reinterpret_cast<uintptr_t>(pFootstepSet));
     AddCompileIndex(itmpID, GetFile(-1));
     TESForm *set = TESForm_GetFormByNumericID(itmpID);
-    if (set && set->formType == 0x73)
+    if (set && set->cFormType == 0x73)
       pFootstepSet = static_cast<BGSFootstepSet *>(set);
   }
   {
@@ -508,7 +508,7 @@ enum SEX { MALE, FEMALE };
 class BSFixedString {
 public:
     unsigned int QLength() const throw();
-    const char *pString;
+    const char *pData;
 };
 
 class TESFileArray;
@@ -527,7 +527,7 @@ class BGSTextureSet;
 class TESModel {
 public:
     virtual ~TESModel() throw();
-    BSFixedString model;
+    BSFixedString cModel;
     char modelData[0x38 - 0x10];
 };
 
@@ -674,10 +674,10 @@ public:
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
 public:
-    T *operator->() const throw() { return pObject; }
-    T *get() const throw() { return pObject; }
-    bool operator==(const BSTSmartPointer &arRhs) const throw() { return pObject == arRhs.pObject; }
-    T *pObject;
+    T *operator->() const throw() { return pPtr; }
+    T *get() const throw() { return pPtr; }
+    bool operator==(const BSTSmartPointer &arRhs) const throw() { return pPtr == arRhs.pPtr; }
+    T *pPtr;
 };
 
 class PlayerCharacter {
@@ -864,16 +864,16 @@ public:
 void TESObjectARMA::AddToBiped(const BGSObjectInstanceT<TESObjectARMO> &arArmor, const BSTSmartPointer<BipedAnim> &aspBiped, SEX aeSex) {
     bool bFirstPerson = aspBiped == pPlayer_2->GetBiped(true);
     if (aeSex == FEMALE) {
-        if (bFirstPerson && !bipedModel1stPerson[FEMALE].model.QLength()) {
-            if (bipedModel1stPerson[MALE].model.QLength())
+        if (bFirstPerson && !bipedModel1stPerson[FEMALE].cModel.QLength()) {
+            if (bipedModel1stPerson[MALE].cModel.QLength())
                 aeSex = MALE;
             else
                 bFirstPerson = false;
         }
-        if (!bFirstPerson && !bipedModel[FEMALE].model.QLength())
+        if (!bFirstPerson && !bipedModel[FEMALE].cModel.QLength())
             aeSex = MALE;
     }
-    if (bFirstPerson && aeSex == MALE && !bipedModel1stPerson[MALE].model.QLength())
+    if (bFirstPerson && aeSex == MALE && !bipedModel1stPerson[MALE].cModel.QLength())
         bFirstPerson = false;
 
     bool bFacebones = false;
@@ -886,7 +886,7 @@ void TESObjectARMA::AddToBiped(const BGSObjectInstanceT<TESObjectARMO> &arArmor,
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hrequester, sprequester);
             if (sprequester) {
                 if (sprequester->AsActor())
-                    bFacebones = static_cast<Actor *>(sprequester.m_pObject)->GetFlag5() && bipedModelFacebones[aeSex].model.QLength();
+                    bFacebones = static_cast<Actor *>(sprequester.m_pObject)->GetFlag5() && bipedModelFacebones[aeSex].cModel.QLength();
             }
         }
         if (bFacebones)
@@ -996,17 +996,17 @@ uint32_t BSFixedString_QLength(const BSFixedString*);
 
 struct TESObjectARMA {
     uint8_t formData[0x150];
-    TESModel models[2];
+    TESModel bipedModel1stPerson[2];
 
     TESModel* TESObjectARMA_GetBipedTESModel1stPerson(int32_t index);
 };
 
 TESModel* TESObjectARMA::TESObjectARMA_GetBipedTESModel1stPerson(int32_t aSex)
 {
-    if (aSex == SEX_FEMALE && !BSFixedString_QLength(&models[1].cModel)) {
+    if (aSex == SEX_FEMALE && !BSFixedString_QLength(&bipedModel1stPerson[1].cModel)) {
         aSex = SEX_MALE;
     }
-    return &models[aSex];
+    return &bipedModel1stPerson[aSex];
 }
 }   // namespace ns_TESObjectARMA_GetBipedTESModel1stPerson
 
@@ -1120,12 +1120,12 @@ void TESObjectARMA::SetBipedModel(int aeSex, void* apModelName)
 namespace ns_TESObjectARMA_UpdateBipedFacebonesModel {
 // 260-character formatting buffer. FormatFixedString260 writes the formatted
 // text into it and leaves the resulting character pointer in "text".
-class FixedStringBuffer260
+class BSStaticStringT_260
 {
 public:
-    FixedStringBuffer260() : text(0), length(0) {}
-    char buffer[260];   // +0x000
-    char* text;         // +0x108
+    BSStaticStringT_260() : pString(0), length(0) {}
+    char pMemberString[260];   // +0x000
+    char* pString;         // +0x108
     uint32_t length;    // +0x110
 };
 
@@ -1150,7 +1150,7 @@ public:
     static void GetChargenModelName(char* buffer, unsigned int size, const char* model, bool unk);
 };
 
-int FormatFixedString260(FixedStringBuffer260* out, const char* format, ...);
+int FormatFixedString260(BSStaticStringT_260* out, const char* format, ...);
 
 extern BSResource::IEntryDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1167,7 +1167,7 @@ public:
     virtual void Unk_30();
     virtual const char* GetModelName();
     uint8_t unk_08[0x24];
-    uint8_t flags;      // +0x2c
+    uint8_t cFlags;      // +0x2c
     uint8_t unk_2d[0x13];
 };
 
@@ -1191,28 +1191,28 @@ class TESObjectARMA
 {
 public:
     uint8_t unk_00[0x50];
-    TESModel models[2];       // +0x50
-    BGSModelMaterialSwap swaps[2];    // +0xd0
+    TESModel bipedModel[2];       // +0x50
+    BGSModelMaterialSwap bipedModelFacebones[2];    // +0xd0
 public:
     void UpdateBipedFacebonesModel(int index, bool useChargen);
 };
 
 void TESObjectARMA::UpdateBipedFacebonesModel(int aSex, bool aSearchResources)
 {
-    TESModel* model = &models[aSex];
+    TESModel* model = &bipedModel[aSex];
     const char* pmodelName = model->GetModelName();
     if (!pmodelName || !*pmodelName)
         return;
 
     char faceBonesFile[260] = {0};
-    bool exists = model->flags & 1;
+    bool exists = model->cFlags & 1;
     if (aSearchResources)
     {
-        FixedStringBuffer260 fullFaceBonesPath;
+        BSStaticStringT_260 fullFaceBonesPath;
         if (faceBonesFile[0] == 0)
             TESNPC::GetChargenModelName(faceBonesFile, 260, pmodelName, false);
         FormatFixedString260(&fullFaceBonesPath, "Meshes\\%s", faceBonesFile);
-        const char* pathText = fullFaceBonesPath.text;
+        const char* pathText = fullFaceBonesPath.pString;
         if (pathText == 0) pathText = "";
         BSResource::IEntryDB* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         exists = db->ExistsIn(BSResource::ID(pathText));
@@ -1222,13 +1222,13 @@ void TESObjectARMA::UpdateBipedFacebonesModel(int aSex, bool aSearchResources)
     {
         if (!faceBonesFile[0])
             TESNPC::GetChargenModelName(faceBonesFile, 260, pmodelName, false);
-        swaps[aSex].SetModelName(faceBonesFile);
-        model->flags |= 1;
+        bipedModelFacebones[aSex].SetModelName(faceBonesFile);
+        model->cFlags |= 1;
     }
     else
     {
-        swaps[aSex].SetModelName("");
-        model->flags &= ~1;
+        bipedModelFacebones[aSex].SetModelName("");
+        model->cFlags &= ~1;
     }
 }
 }   // namespace ns_TESObjectARMA_UpdateBipedFacebonesModel
@@ -1414,9 +1414,9 @@ struct BGSModelMaterialSwap {
 
 struct TESObjectARMA {
     char pad0[0x42];
-    uint8_t counts[2];
+    uint8_t data_cModelRange[2];
     char pad1[0x50 - 0x44];
-    BGSModelMaterialSwap slots[2];
+    BGSModelMaterialSwap bipedModel[2];
 
     void TESObjectARMA_UpdateRangeValues();
 };
@@ -1426,7 +1426,7 @@ void TESObjectARMA::TESObjectARMA_UpdateRangeValues()
     for (int n = 0; n < 2; ++n) {
         int idx = n & 1;
         uint8_t cvalue = 0;
-        const char* pfilename = slots[idx].GetModel();
+        const char* pfilename = bipedModel[idx].GetModel();
         if (pfilename && *pfilename) {
             size_t len = strlen(pfilename);
             if (pfilename[len - 6] == '_') {
@@ -1440,7 +1440,7 @@ void TESObjectARMA::TESObjectARMA_UpdateRangeValues()
                 }
             }
         }
-        counts[idx] = cvalue;
+        data_cModelRange[idx] = cvalue;
     }
 }
 }   // namespace ns_TESObjectARMA_UpdateRangeValues
@@ -1689,19 +1689,19 @@ namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_NiPoint3_ctor {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 
-struct Result {
-    BSFixedString str;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
+struct BSTScatterTableDefaultKVStorage_BSFixedString_NiPoint3 {
+    BSFixedString Key;
+    uint32_t Value_x;
+    uint32_t Value_y;
+    uint32_t Value_z;
 };
 
-extern "C" Result* BSTScatterTableDefaultKVStorage_BSFixedString_NiPoint3_ctor(Result* self, const void* aKey, const uint32_t* aValue)
+extern "C" BSTScatterTableDefaultKVStorage_BSFixedString_NiPoint3* BSTScatterTableDefaultKVStorage_BSFixedString_NiPoint3_ctor(BSTScatterTableDefaultKVStorage_BSFixedString_NiPoint3* self, const void* aKey, const uint32_t* aValue)
 {
-    BSFixedString_ctor_2(&self->str, aKey);
-    self->unk08 = aValue[0];
-    self->unk0c = aValue[1];
-    self->unk10 = aValue[2];
+    BSFixedString_ctor_2(&self->Key, aKey);
+    self->Value_x = aValue[0];
+    self->Value_y = aValue[1];
+    self->Value_z = aValue[2];
     return self;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_NiPoint3_ctor
@@ -1713,20 +1713,20 @@ namespace ns_BSTScatterTableEntry_ctor_NiPoint3 {
 extern BSFixedString* BSFixedString_ctor_2(BSFixedString* self, const char* text);
 
 // src: reasoned
-struct NamedPointEntry {
+struct BSTScatterTableEntry_BSFixedString_NiPoint3 {
     BSFixedString name;
-    NiPoint3 position;
-    void* owner;
+    NiPoint3 Value;
+    void* pNext;
 };
 
 // src: reasoned
-NamedPointEntry* BSTScatterTableEntry_ctor_NiPoint3(NamedPointEntry* self,
+BSTScatterTableEntry_BSFixedString_NiPoint3* BSTScatterTableEntry_ctor_NiPoint3(BSTScatterTableEntry_BSFixedString_NiPoint3* self,
                                void* apNext,
                                const char* aKey,
                                const NiPoint3* aValue) {
     BSFixedString_ctor_2(&self->name, aKey);
-    self->position = *aValue;
-    self->owner = apNext;
+    self->Value = *aValue;
+    self->pNext = apNext;
     return self;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_NiPoint3
@@ -2033,40 +2033,40 @@ ENUM_FORM_ID GetTESObjectARMAFactoryFormID(const IFormFactory*)
 
 // @f4 0x1403305b0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESObjectARMA_105_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_TESObjectARMA_105 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_TESObjectARMA_105_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_TESObjectARMA_105_GetFormName(ConcreteFormFactory_TESObjectARMA_105* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectARMA_105_GetFormName
 
 // @f4 0x1403305c0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_NiPoint3 {
-struct Entry {
-    uint64_t u0, u8, u10;
-    Entry* next;
+struct BSTScatterTableEntry_BSFixedString_NiPoint3 {
+    uint64_t Key, u8, u10;
+    BSTScatterTableEntry_BSFixedString_NiPoint3* pNext;
 };
-struct Table {
+struct BSTScatterTableKernel {
     uint32_t u0;
-    uint32_t cap;
-    uint32_t freeCount;
-    uint32_t cursor;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
 };
-Entry* BSTScatterTableKernel_GetNewEntry_BSFixedString_NiPoint3(Table* t, Entry* apTable) {
-    Entry* presult = 0;
-    if (t->freeCount) {
-        uint32_t mask = t->cap - 1;
+BSTScatterTableEntry_BSFixedString_NiPoint3* BSTScatterTableKernel_GetNewEntry_BSFixedString_NiPoint3(BSTScatterTableKernel* t, BSTScatterTableEntry_BSFixedString_NiPoint3* apTable) {
+    BSTScatterTableEntry_BSFixedString_NiPoint3* presult = 0;
+    if (t->uiFree) {
+        uint32_t mask = t->uiSize - 1;
         do {
-            t->cursor = (t->cursor - 1) & mask;
-            Entry* pentry = &apTable[t->cursor];
-            if (!pentry->next) {
+            t->uiLastFree = (t->uiLastFree - 1) & mask;
+            BSTScatterTableEntry_BSFixedString_NiPoint3* pentry = &apTable[t->uiLastFree];
+            if (!pentry->pNext) {
                 presult = pentry;
             }
         } while (!presult);
-        t->freeCount--;
+        t->uiFree--;
     }
     return presult;
 }
@@ -2086,13 +2086,13 @@ OBJECT_CATEGORY_TYPE GetTESObjectARMAFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x140330620  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESObjectARMA_105_57_1_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_TESObjectARMA_105_57_1 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_TESObjectARMA_105_57_1_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_TESObjectARMA_105_57_1_GetObjectName(ConcreteObjectFormFactory_TESObjectARMA_105_57_1* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectARMA_105_57_1_GetObjectName
 
@@ -2112,12 +2112,12 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_TESObjectARMA_105_57_1_GetObjec
 struct TargetStruct
 {
     uint32_t unk00;
-    uint32_t unk04;
+    uint32_t uiSize;
 };
 
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_NiPoint3(TargetStruct* self, uint64_t apTable, uint32_t auiHashValue)
 {
-    uint32_t val = self->unk04;
+    uint32_t val = self->uiSize;
     val -= 1;
     uint64_t result = static_cast<uint64_t>(val & auiHashValue);
     result <<= 5;
@@ -2136,10 +2136,10 @@ unsigned int BSTScatterTableKernel_HashToIndex_NiPoint3(unsigned int* ring, unsi
 // @f4 0x140330670  bscore/BSTScatterTable.h:701
 struct Entry20
 {
-	void* pA;
+	void* Key;
 	void* pB;
 	void* pC;
-	void* pD;
+	void* pNext;
 };
 
 void BSTScatterTableKernel_InitializeTable_NiPoint3(char* apThis, Entry20* apTable)
@@ -2147,7 +2147,7 @@ void BSTScatterTableKernel_InitializeTable_NiPoint3(char* apThis, Entry20* apTab
 	if (!apTable)
 		return;
 	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
-		apTable->pD = 0;
+		apTable->pNext = 0;
 }
 
 // @f4 0x140330690  bscore/BSTArray.inl:1478
@@ -2241,67 +2241,67 @@ void BSTArray_TESRace_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t f
 
 // @f4 0x140330860  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_BSTScatterTableHeapAllocator {
-struct SetEntry
+struct BSTScatterTableEntry_BSFixedString_NiPoint3
 {
-    uint64_t key;
+    uint64_t Key;
     uint64_t data[2];
-    SetEntry* next;
+    BSTScatterTableEntry_BSFixedString_NiPoint3* pNext;
 };
 
-struct SetTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    SetEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_BSFixedString_NiPoint3* pTerminator;
 };
 
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
+inline BSTScatterTableEntry_BSFixedString_NiPoint3* GetFreeEntry(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedString_NiPoint3* entries)
 {
-    SetEntry* result = 0;
-    if (table->freeCount) {
+    BSTScatterTableEntry_BSFixedString_NiPoint3* result = 0;
+    if (table->uiFree) {
         do {
-            table->freeCursor = (table->freeCursor - 1) & (table->capacity - 1);
-            SetEntry* entry = &entries[table->freeCursor];
-            if (!entry->next) {
+            table->uiLastFree = (table->uiLastFree - 1) & (table->uiSize - 1);
+            BSTScatterTableEntry_BSFixedString_NiPoint3* entry = &entries[table->uiLastFree];
+            if (!entry->pNext) {
                 result = entry;
             }
         } while (!result);
-        --table->freeCount;
+        --table->uiFree;
     }
     return result;
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedString_NiPoint3* entries, uint32_t auiHashValue, const BSTScatterTableEntry_BSFixedString_NiPoint3* apEntry)
 {
     if (entries) {
-    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!phead->next) {
+    BSTScatterTableEntry_BSFixedString_NiPoint3* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (!phead->pNext) {
         memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->next = table->chainEnd;
-        --table->freeCount;
+        phead->pNext = table->pTerminator;
+        --table->uiFree;
         return true;
     }
-    SetEntry* freeEntry = GetFreeEntry(table, entries);
+    BSTScatterTableEntry_BSFixedString_NiPoint3* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
+    BSTScatterTableEntry_BSFixedString_NiPoint3* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
     if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = phead->next;
-        phead->next = freeEntry;
+        freeEntry->pNext = phead->pNext;
+        phead->pNext = freeEntry;
     } else {
-        while (pcoll->next != phead) {
-            pcoll = pcoll->next;
+        while (pcoll->pNext != phead) {
+            pcoll = pcoll->pNext;
         }
         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-        pcoll->next = freeEntry;
+        pcoll->pNext = freeEntry;
         memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->next = table->chainEnd;
+        phead->pNext = table->pTerminator;
     }
     return true;
     }

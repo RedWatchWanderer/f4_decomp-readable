@@ -295,26 +295,26 @@ bool PointSet::BSTScatterTableKernel_GetAt_NiPoint3_NoOpPreviousValueFunctor(Poi
 // @f4 0x14027f400  gamebryo/corelibs/nimain/NiQuaternion.inl:231
 struct Quat
 {
-    float x, y, z, w;
+    float m_fW, m_fX, m_fY, m_fZ;
 };
 
 void NiQuaternion_Normalize(Quat* q)
 {
-    float len = sqrtf(q->x * q->x + q->y * q->y + q->z * q->z + q->w * q->w);
+    float len = sqrtf(q->m_fW * q->m_fW + q->m_fX * q->m_fX + q->m_fY * q->m_fY + q->m_fZ * q->m_fZ);
     float inv = 1.0f / len;
-    q->x = q->x * inv;
-    q->y = q->y * inv;
-    q->z = q->z * inv;
-    q->w = q->w * inv;
+    q->m_fW = q->m_fW * inv;
+    q->m_fX = q->m_fX * inv;
+    q->m_fY = q->m_fY * inv;
+    q->m_fZ = q->m_fZ * inv;
 }
 
 // @f4 0x14027f540  bscore/BSTScatterTable.h:1138
 extern "C" void BSCRC32_GenerateCRC(uint32_t* hash, const void* key, uint64_t length, uint32_t seed);
 
 struct BSTScatterTableEntry_NiPoint3_uint {
-    NiPoint3 key;
+    NiPoint3 Key;
     uint8_t pad0C[4];
-    BSTScatterTableEntry_NiPoint3_uint* next;
+    BSTScatterTableEntry_NiPoint3_uint* pNext;
 };
 
 struct BSTScatterTableBase_NiPoint3_uint {
@@ -336,13 +336,13 @@ bool BSTScatterTableBase_NiPoint3_uint::QContainsKeyImpl(const NiPoint3& aKey) c
     BSTScatterTableEntry_NiPoint3_uint* result = 0;
     if (pTable) {
         BSTScatterTableEntry_NiPoint3_uint* entry = &pTable[hash & (capacity - 1)];
-        if (entry && entry->next) {
+        if (entry && entry->pNext) {
             do {
-                if (entry->key.x == aKey.x && entry->key.y == aKey.y && entry->key.z == aKey.z) {
+                if (entry->Key.x == aKey.x && entry->Key.y == aKey.y && entry->Key.z == aKey.z) {
                     result = entry;
                     break;
                 }
-                entry = entry->next;
+                entry = entry->pNext;
             } while (entry && entry != sentinel);
         }
     }

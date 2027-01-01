@@ -19,7 +19,7 @@ class GrenadeProjectile;
 
 struct bhkWorld {
     unsigned char sceneData[0x60];
-    hknpBSWorld* world;
+    hknpBSWorld* spWorldNP;
 };
 
 class BSHandleRefObject {
@@ -44,32 +44,32 @@ struct TESObjectREFR {
     NiPoint3 position;
 };
 
-struct ObjectHandle {
-    unsigned value;
+struct BSPointerHandle_TESObjectREFR {
+    unsigned iBits;
 
-    bool IsSet() const { return value != 0; }
+    bool IsSet() const { return iBits != 0; }
 };
 
 class TargetReference {
 public:
-    explicit TargetReference(ObjectHandle handle);
+    explicit TargetReference(BSPointerHandle_TESObjectREFR handle);
 
-    TESObjectREFR* get() const { return pointer; }
+    TESObjectREFR* get() const { return m_pObject; }
 
 private:
-    TESObjectREFR* pointer;
+    TESObjectREFR* m_pObject;
 };
 
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ObjectHandle&, TargetReference&);
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle_TESObjectREFR&, TargetReference&);
 
-inline TargetReference::TargetReference(ObjectHandle handle) : pointer(0)
+inline TargetReference::TargetReference(BSPointerHandle_TESObjectREFR handle) : m_pObject(0)
 {
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, *this);
 }
 
-struct ProjectileDefinition {
+struct BGSProjectile {
     unsigned char projectileSettings[0x128];
-    float temporaryLifetime;
+    float Data_fLifetime;
 };
 
 struct LOADED_REF_DATA {
@@ -97,32 +97,32 @@ public:
 
 private:
     const GrenadeVTable* dispatch;
-    TESFileArray* formMetadata;
-    unsigned formFlags;
-    unsigned formId;
+    TESFileArray* SourceFiles;
+    unsigned iFormFlags;
+    unsigned iFormID;
     unsigned char referenceData[0xa0];
-    TESObjectCELL* parentCell;
-    unsigned char referenceVisuals[0x30];
-    LOADED_REF_DATA* collision;
+    TESObjectCELL* pParentCell;
+    unsigned char data[0x30];
+    LOADED_REF_DATA* pLoadedData;
     unsigned char projectileState[0xb4];
-    ObjectHandle target;
+    BSPointerHandle_TESObjectREFR hDesiredTarget;
     unsigned char launchState[0x74];
-    float elapsedTime;
+    float fAge;
     unsigned char collisionState[0x38];
     uint64_t projectileFlags : 32;
     unsigned char decalState[0x10];
-    bool collisionGroupReset;
+    bool bCollisionGroupReset;
 
     bool HasActiveCollision() const
     {
-        if (!collision)
+        if (!pLoadedData)
             return false;
-        return collision->IsActive();
+        return pLoadedData->IsActive();
     }
 
     bool IsDeleted() const
     {
-        return (static_cast<uint8_t>(formFlags >> 5) & 1) == 1;
+        return (static_cast<uint8_t>(iFormFlags >> 5) & 1) == 1;
     }
 
     bool FollowsTarget() const
@@ -155,7 +155,7 @@ void hknpBSWorld_markForWrite(hknpBSWorld*);
 void hknpBSWorld_unmarkForRead(hknpBSWorld*);
 void hknpBSWorld_unmarkForWrite(hknpBSWorld*);
 bool bhkWorld_SetCollisionGroup(NiAVObject*, unsigned, bool, bool);
-ProjectileDefinition* Projectile_GetProjectileBase(const GrenadeProjectile*);
+BGSProjectile* Projectile_GetProjectileBase(const GrenadeProjectile*);
 bool TESDataHandler_IsFormIDCreated(TESDataHandler*, unsigned);
 void Projectile_Kill(GrenadeProjectile*);
 void Projectile_UpdateInInventory(GrenadeProjectile*);
@@ -173,7 +173,7 @@ struct WorldLock {
     {
         mode = requestedMode;
         if (!bhkAutoWorldMark_UseEmptyMarks) {
-            world = wrapper ? wrapper->world : 0;
+            world = wrapper ? wrapper->spWorldNP : 0;
             if (world)
                 hknpBSWorld_markForWrite(world);
         } else {
@@ -199,27 +199,27 @@ void GrenadeProjectile::UpdateImpl(float afDelta)
     if (IsDeleted())
         return;
 
-    if (!collisionGroupReset && !(elapsedTime <= 1.0f)
+    if (!bCollisionGroupReset && !(fAge <= 1.0f)
         && HasActiveCollision()) {
-        bhkWorld* world = parentCell ? TESObjectCELL_GetbhkWorld(parentCell) : 0;
+        bhkWorld* world = pParentCell ? TESObjectCELL_GetbhkWorld(pParentCell) : 0;
         WorldLock lock;
         lock.Enter(world, WorldLock::kWrite);
         unsigned group = BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->NextGroup();
         NiAVObject* root = dispatch->Get3D(this);
         bhkWorld_SetCollisionGroup(root, group, true, false);
-        collisionGroupReset = true;
+        bCollisionGroupReset = true;
         lock.Leave();
     }
 
-    float lifetime = Projectile_GetProjectileBase(this)->temporaryLifetime != 0.0f
-        ? Projectile_GetProjectileBase(this)->temporaryLifetime
+    float lifetime = Projectile_GetProjectileBase(this)->Data_fLifetime != 0.0f
+        ? Projectile_GetProjectileBase(this)->Data_fLifetime
         : dispatch->IsPersistent(this) ? fMineAgeMax_uValue_str : fGrenadeAgeMax_uValue_str;
-    if (lifetime != 0.0f && lifetime < elapsedTime && TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, formId))
+    if (lifetime != 0.0f && lifetime < fAge && TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, iFormID))
         Projectile_Kill(this);
 
-    if (FollowsTarget() && target.IsSet()) {
+    if (FollowsTarget() && hDesiredTarget.IsSet()) {
         Projectile_UpdateInInventory(this);
-        TargetReference sptarget(target);
+        TargetReference sptarget(hDesiredTarget);
         TESObjectREFR* reference = sptarget.get();
         if (reference) {
             TESObjectREFR_SetLocationOnReference(this, reference->position);
@@ -239,13 +239,13 @@ void GrenadeProjectile::UpdateImpl(float afDelta)
 // @f4 0x140fb9580  game/ai/combat/GrenadeProjectile.cpp:450
 namespace ns_GrenadeProjectile_ReportHavokDeactivation {
 // src: reasoned layout from this function: the projectile's data (flags at +0xC0, bit 2; a float at +0xE0)
-struct GrenadeProjectileData {
+struct BGSProjectile {
     uint8_t unk00[0xc0];
-    uint32_t flags;    // C0
+    uint32_t Data_iFlags;    // C0
     uint8_t unkC4[0x1c];
-    float unkE0;       // E0
+    float Data_fExplosionProximity;       // E0
 
-    bool TestFlag(uint32_t bit) const throw() { return (flags >> bit) & 1; }
+    bool TestFlag(uint32_t bit) const throw() { return (Data_iFlags >> bit) & 1; }
 };
 
 class NiAVObject;
@@ -400,7 +400,7 @@ public:
     TESObjectREFR* spDroppedRefr;   // 178
 };
 
-GrenadeProjectileData* Projectile_GetProjectileBase(GrenadeProjectile* grenade);                       // the projectile's data
+BGSProjectile* Projectile_GetProjectileBase(GrenadeProjectile* grenade);                       // the projectile's data
 void bhkWorld_SetMotion(NiAVObject* node, uint32_t a, bool b, void* c, bool d);                    // updates the node
 void Projectile_DropRef(GrenadeProjectile* grenade);                                         // a step when +0x178 is set
 void Projectile_Kill(GrenadeProjectile* grenade);                                         // the next step
@@ -409,7 +409,7 @@ void Projectile_Kill(GrenadeProjectile* grenade);                               
 // the data has bit 2 and a positive +0xE0, then runs the two steps when +0x178 is set.
 void GrenadeProjectile_ReportHavokDeactivation(GrenadeProjectile* grenade)
 {
-    if (Projectile_GetProjectileBase(grenade)->TestFlag(2) && 0.0f < Projectile_GetProjectileBase(grenade)->unkE0) {
+    if (Projectile_GetProjectileBase(grenade)->TestFlag(2) && 0.0f < Projectile_GetProjectileBase(grenade)->Data_fExplosionProximity) {
         bhkWorld_SetMotion(grenade->Get3D(), hknpMotionPropertiesId::PRESET_STATIC, true, 0, true);
     }
     if (grenade->spDroppedRefr) {

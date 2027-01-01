@@ -70,20 +70,20 @@ class hkVariableTweakingHelper {
 public:
     ~hkVariableTweakingHelper();
 
-    hkObjArray<hkTweakEntry16> m_boolVars;
-    hkObjArray<hkTweakEntry16> m_intVars;
-    hkObjArray<hkTweakEntry16> m_realVars;
-    hkObjArray<hkTweakEntry32> m_vecVars;
-    hkReferencedObject* m_tweaker;
-    hkPodArray<uint32_t> m_boolActions;
-    hkPodArray<uint32_t> m_intActions;
-    hkPodArray<uint32_t> m_realActions;
-    hkPodArray<uint32_t> m_vecActions;
+    hkObjArray<hkTweakEntry16> m_boolVariableInfo;
+    hkObjArray<hkTweakEntry16> m_intVariableInfo;
+    hkObjArray<hkTweakEntry16> m_realVariableInfo;
+    hkObjArray<hkTweakEntry32> m_vector4VariableInfo;
+    hkReferencedObject* m_behavior;
+    hkPodArray<uint32_t> m_boolIndices;
+    hkPodArray<uint32_t> m_intIndices;
+    hkPodArray<uint32_t> m_realIndices;
+    hkPodArray<uint32_t> m_vector4Indices;
 };
 
 // src: PC_PDB_2019 0x141f553f0
 hkVariableTweakingHelper::~hkVariableTweakingHelper() {
-    m_tweaker->removeReference();
+    m_behavior->removeReference();
 }
 }   // namespace ns_hkVariableTweakingHelper_dtor
 

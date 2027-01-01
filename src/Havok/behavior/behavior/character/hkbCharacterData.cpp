@@ -105,25 +105,25 @@ void hkbCharacterData::setMirroredSkeletonInfo(hkbMirroredSkeletonInfo* mirrored
 struct Inner
 {
     uint8_t unk00[0x28];
-    int value;
+    int m_boneAttachmentNames_m_size;
 };
 
 struct Outer
 {
     uint8_t unk00[0xb0];
-    Inner* inner;
+    Inner* m_stringData;
     uint8_t unk_b8[0x10];
-    int limit;
+    int m_boneAttachmentBoneIndices_m_size;
 };
 
 int hkbCharacterData_getNumBoneAttachments(Outer* outer)
 {
-    Inner* inner = outer->inner;
+    Inner* inner = outer->m_stringData;
     if (inner != 0)
     {
-        int result = outer->limit;
-        if (inner->value < result)
-            result = inner->value;
+        int result = outer->m_boneAttachmentBoneIndices_m_size;
+        if (inner->m_boneAttachmentNames_m_size < result)
+            result = inner->m_boneAttachmentNames_m_size;
         return result;
     }
     return 0;
@@ -139,15 +139,15 @@ class hkbCharacterData {
 public:
   virtual ~hkbCharacterData();
   char pad0[0x18];
-  hkStringPtr m_name;               // 0x20
+  hkStringPtr m_characterControllerSetup_m_rigidBodySetup_m_shapeSetup_m_fileName;               // 0x20
   char pad1[0xe4 - 0x28];
-  uint16_t m_memSizeAndFlags;       // 0xe4
+  uint16_t m_numHands;       // 0xe4
   hkbCharacterData(hkFinishLoadedObjectFlag flag);
 };
 hkbCharacterData::hkbCharacterData(hkFinishLoadedObjectFlag flag)
 {
-  hkStringPtr_ctor_hkFinishLoadedObjectFlag(&m_name, flag);
-  if (flag.m_finishing) m_memSizeAndFlags = 2;
+  hkStringPtr_ctor_hkFinishLoadedObjectFlag(&m_characterControllerSetup_m_rigidBodySetup_m_shapeSetup_m_fileName, flag);
+  if (flag.m_finishing) m_numHands = 2;
 }
 }   // namespace ns_hkbCharacterData_ctor_hkFinishLoadedObjectFlag
 
@@ -530,12 +530,12 @@ public:
     unsigned short m_memSizeAndFlags;
 };
 
-class CharacterStringDataPtr {
+class hkRefPtr_hkbCharacterStringData {
 public:
     hkbCharacterStringData* m_pntr;
 };
 
-void hkRefPtr_hkbCharacterStringData_operator_assign(CharacterStringDataPtr* self, hkbCharacterStringData* e) {
+void hkRefPtr_hkbCharacterStringData_operator_assign(hkRefPtr_hkbCharacterStringData* self, hkbCharacterStringData* e) {
     if (e && e->m_memSizeAndFlags != 0) {
         unsigned int* refCount = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(e) + 8);
         unsigned int oldValue;

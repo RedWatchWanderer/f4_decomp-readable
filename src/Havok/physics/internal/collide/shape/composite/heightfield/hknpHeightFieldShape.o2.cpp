@@ -462,7 +462,7 @@ public:
     virtual int buildSurfaceGeometry(const void* config, void* geometry) const;
     virtual void checkConsistency() const;
 
-    int m_refCount;
+    int m_memSizeAndRefCount;
     int unknown00c;
     unsigned short m_flags;
     unsigned char m_numShapeKeyBits;
@@ -1225,20 +1225,20 @@ template <int Mode, int Cache> struct QuadTreeWalker {
     __forceinline QuadTreeWalkerStackElement *getNextLeafAabb(const hkAabb &queryAabb, hkAabb *nmp);
     QuadTreeWalkerStackElement m_stack[48];
     int m_stackSize;
-    const hknpHeightFieldShape *m_shape;
+    const hknpHeightFieldShape *m_hfShape;
     struct QuadInfo {
         hkVector4f m_heights;
         hkUint16 m_shapeTag;
         hkBool32 m_flip;
     } m_quad;
     struct QuadCollector {
-        const hknpHeightFieldShape *shape;
+        const hknpHeightFieldShape *m_obj;
         QuadInfo quad;
         inline const QuadInfo &get(int x, int z) {
-            shape->getQuadInfoAt(x, z, &quad.m_heights, &quad.m_shapeTag, &quad.m_flip);
+            m_obj->getQuadInfoAt(x, z, &quad.m_heights, &quad.m_shapeTag, &quad.m_flip);
             return quad;
         }
-    } m_collector;
+    } m_eval;
 };
 
 template <>
@@ -1247,9 +1247,9 @@ __forceinline QuadTreeWalkerStackElement *QuadTreeWalker<0, 0>::getNextLeafAabb(
     while (m_stackSize) {
         const QuadTreeWalkerStackElement &node = (m_stack + m_stackSize)[-1];
         if (!node.m_level) {
-            if (node.m_x < m_shape->m_intSizeX && node.m_z < m_shape->m_intSizeZ) {
+            if (node.m_x < m_hfShape->m_intSizeX && node.m_z < m_hfShape->m_intSizeZ) {
                 const QuadTreeWalkerStackElement &leaf = (m_stack + m_stackSize)[-1];
-                const QuadInfo &quad = m_collector.get(leaf.m_x, leaf.m_z);
+                const QuadInfo &quad = m_eval.get(leaf.m_x, leaf.m_z);
                 m_quad = quad;
                 return &m_stack[--m_stackSize];
             }
@@ -1260,8 +1260,8 @@ __forceinline QuadTreeWalkerStackElement *QuadTreeWalker<0, 0>::getNextLeafAabb(
         minY.setBroadcast<1>(m_stack[m_stackSize - 1].m_aabb.m_min);
         maxY.setBroadcast<1>(m_stack[m_stackSize - 1].m_aabb.m_max);
         const QuadTreeWalkerStackElement &current = (m_stack + m_stackSize)[-1];
-        if (current.m_level - 1 >= m_shape->m_minMaxTreeCoarseness)
-            m_shape->getMinMax(current.m_level - 1, current.m_x, current.m_z, &minY, &maxY);
+        if (current.m_level - 1 >= m_hfShape->m_minMaxTreeCoarseness)
+            m_hfShape->getMinMax(current.m_level - 1, current.m_x, current.m_z, &minY, &maxY);
         const QuadTreeWalkerStackElement &parent = (m_stack + m_stackSize)[-1];
         hknpHeightFieldShapeUtils::descendQuadTreeWithAabb<0>(
             m_stack, m_stackSize, m_stack[m_stackSize - 1].m_aabb, minY, maxY, parent.m_x, parent.m_z,
@@ -1489,27 +1489,27 @@ template <int Mode, int Cache> struct QuadTreeWalker {
   QuadTreeWalker(const hknpHeightFieldShape *__restrict shape, const hkVector4f &posA, const hkVector4f &posB);
   QuadTreeWalkerStackElement m_stack[48];
   int m_stackSize;
-  const hknpHeightFieldShape *m_shape;
+  const hknpHeightFieldShape *m_hfShape;
   struct QuadInfo {
     hkVector4f m_heights;
     hkUint16 m_shapeTag;
     hkBool32 m_flip;
   } m_quad;
   struct QuadCollector {
-    const hknpHeightFieldShape *shape;
+    const hknpHeightFieldShape *m_obj;
     QuadInfo quad;
     inline void get(int x, int z) {
-      shape->getQuadInfoAt(x, z, &quad.m_heights, &quad.m_shapeTag, &quad.m_flip);
+      m_obj->getQuadInfoAt(x, z, &quad.m_heights, &quad.m_shapeTag, &quad.m_flip);
     }
-  } m_collector;
+  } m_eval;
   enum NodeType { Outside, Internal, Leaf };
   __forceinline NodeType classify(const QuadTreeWalkerStackElement &node) {
     if (node.m_level == 0) {
-      if (node.m_x < m_shape->m_intSizeX && node.m_z < m_shape->m_intSizeZ) {
-        m_collector.get(node.m_x, node.m_z);
-        m_quad.m_heights = m_collector.quad.m_heights;
-        m_quad.m_shapeTag = m_collector.quad.m_shapeTag;
-        m_quad.m_flip = m_collector.quad.m_flip;
+      if (node.m_x < m_hfShape->m_intSizeX && node.m_z < m_hfShape->m_intSizeZ) {
+        m_eval.get(node.m_x, node.m_z);
+        m_quad.m_heights = m_eval.quad.m_heights;
+        m_quad.m_shapeTag = m_eval.quad.m_shapeTag;
+        m_quad.m_flip = m_eval.quad.m_flip;
         return Leaf;
       } else {
         return Outside;
@@ -1563,8 +1563,8 @@ template <int Mode, int Cache> struct QuadTreeWalker {
         hkVector4f maxY, minY;
         minY.setBroadcast<1>(m_stack[m_stackSize - 1].m_aabb.m_min);
         maxY.setBroadcast<1>(m_stack[m_stackSize - 1].m_aabb.m_max);
-        if (node.m_level - 1 >= m_shape->m_minMaxTreeCoarseness)
-          m_shape->getMinMax(node.m_level - 1, m_stack[static_cast<ptrdiff_t>(m_stackSize) - 1].m_x,
+        if (node.m_level - 1 >= m_hfShape->m_minMaxTreeCoarseness)
+          m_hfShape->getMinMax(node.m_level - 1, m_stack[static_cast<ptrdiff_t>(m_stackSize) - 1].m_x,
                              m_stack[static_cast<ptrdiff_t>(m_stackSize) - 1].m_z, &minY, &maxY);
         const QuadTreeWalkerStackElement &parent = (m_stack + m_stackSize)[-1];
         hknpHeightFieldShapeUtils::descendQuadTreeWithClosestPoint<Mode>(
@@ -1646,8 +1646,8 @@ public:
     virtual void getQuadInfoAt(int x, int z, hkVector4* heightOut, hknpShapeTag* shapeTagOut, hkBool32* triangleFlipOut) const;
     virtual void getCoarseMinMax(int level, int x, int z, hkVector4* minOut, hkVector4* maxOut) const;
 
-    hkVector4 m_aabbMin;
-    hkVector4 m_aabbMax;
+    hkVector4 m_aabb_m_min;
+    hkVector4 m_aabb_m_max;
     hkVector4 m_floatToIntScale;
     hkVector4 m_intToFloatScale;
     int m_intSizeX;
@@ -1666,7 +1666,7 @@ namespace hknpHeightFieldShapeUtils
         int m_level;
         int m_x;
         int m_z;
-        hkReal m_minDistSq;
+        hkReal m_minSquaredDist;
     };
 }
 
@@ -1687,7 +1687,7 @@ namespace hknpHeightFieldShapeUtils
             {
                 const int index = distances[i].getInt16W();
                 QuadTreeWalkerStackElement& e = stack[stackSize++];
-                d.store<1, HK_IO_NATIVE_ALIGNED>(&e.m_minDistSq);
+                d.store<1, HK_IO_NATIVE_ALIGNED>(&e.m_minSquaredDist);
                 e.m_level = level;
 
                 const int offsetX = ((index + 1) >> 1) & 1;
@@ -1785,13 +1785,13 @@ namespace
     {
         void getQuadInfoAt(int x, int z)
         {
-            m_shape->getQuadInfoAt(x, z, &m_quadHeights, &m_quadShapeTag, &m_quadTriangleFlip);
+            m_obj->getQuadInfoAt(x, z, &m_heights, &m_shapeTag, &m_triangleFlip);
         }
 
-        const hknpHeightFieldShape* m_shape;
-        hkVector4 m_quadHeights;
-        hknpShapeTag m_quadShapeTag;
-        hkBool32 m_quadTriangleFlip;
+        const hknpHeightFieldShape* m_obj;
+        hkVector4 m_heights;
+        hknpShapeTag m_shapeTag;
+        hkBool32 m_triangleFlip;
     };
 
     template <int A, int B>
@@ -1819,12 +1819,12 @@ namespace
             level = hkAddByteOffsetConst(m_stack, offset)->m_level;
             if (level == 0)
             {
-                if (hkAddByteOffsetConst(m_stack, offset)->m_x < m_shape->m_intSizeX && hkAddByteOffsetConst(m_stack, offset)->m_z < m_shape->m_intSizeZ)
+                if (hkAddByteOffsetConst(m_stack, offset)->m_x < m_hfShape->m_intSizeX && hkAddByteOffsetConst(m_stack, offset)->m_z < m_hfShape->m_intSizeZ)
                 {
-                    m_evaluator.getQuadInfoAt(hkAddByteOffsetConst(m_stack, offset)->m_x, hkAddByteOffsetConst(m_stack, offset)->m_z);
-                    m_quadHeights = m_evaluator.m_quadHeights;
-                    m_quadShapeTag = m_evaluator.m_quadShapeTag;
-                    m_quadTriangleFlip = m_evaluator.m_quadTriangleFlip;
+                    m_eval.getQuadInfoAt(hkAddByteOffsetConst(m_stack, offset)->m_x, hkAddByteOffsetConst(m_stack, offset)->m_z);
+                    m_cornerLeafHeights = m_eval.m_heights;
+                    m_shapeTag = m_eval.m_shapeTag;
+                    m_triangleFlip = m_eval.m_triangleFlip;
                     return 2;
                 }
                 return 0;
@@ -1834,9 +1834,9 @@ namespace
 
         void calcNextMinMax(int level, hkLong offset, hkVector4& minY, hkVector4& maxY)
         {
-            if (level >= m_shape->m_minMaxTreeCoarseness)
+            if (level >= m_hfShape->m_minMaxTreeCoarseness)
             {
-                m_shape->getCoarseMinMax(level, hkAddByteOffsetConst(m_stack, offset)->m_x, hkAddByteOffsetConst(m_stack, offset)->m_z, &minY, &maxY);
+                m_hfShape->getCoarseMinMax(level, hkAddByteOffsetConst(m_stack, offset)->m_x, hkAddByteOffsetConst(m_stack, offset)->m_z, &minY, &maxY);
             }
         }
 
@@ -1861,8 +1861,8 @@ namespace
                     scaledAabb.m_max = top().m_aabb.m_max;
                     if (nodeEval == 2)
                     {
-                        scaledAabb.m_min.setComponent<1>(m_quadHeights.horizontalMin<4>());
-                        scaledAabb.m_max.setComponent<1>(m_quadHeights.horizontalMax<4>());
+                        scaledAabb.m_min.setComponent<1>(m_cornerLeafHeights.horizontalMin<4>());
+                        scaledAabb.m_max.setComponent<1>(m_cornerLeafHeights.horizontalMax<4>());
                     }
                     scaledAabb.m_min.mul(intToFloatScale);
                     scaledAabb.m_max.mul(intToFloatScale);
@@ -1913,11 +1913,11 @@ namespace
 
         Element m_stack[48];
         int m_stackSize;
-        const hknpHeightFieldShape* m_shape;
-        hkVector4 m_quadHeights;
-        hknpShapeTag m_quadShapeTag;
-        hkBool32 m_quadTriangleFlip;
-        QuadEvaluator m_evaluator;
+        const hknpHeightFieldShape* m_hfShape;
+        hkVector4 m_cornerLeafHeights;
+        hknpShapeTag m_shapeTag;
+        hkBool32 m_triangleFlip;
+        QuadEvaluator m_eval;
     };
 }
 
@@ -2018,7 +2018,7 @@ public:
     hkUint8 m_dispatchType;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    hkUint64 m_unk20;
+    hkUint64 m_properties;
     hkUint64 m_unk28;
     hkUint64 m_unk30;
     hkUint64 m_unk38;
@@ -2039,8 +2039,8 @@ public:
         return (z << (m_numBitsX + 1)) + (x << 1) + triangleIndex;
     }
 
-    hkVector4 m_aabbMin;
-    hkVector4 m_aabbMax;
+    hkVector4 m_aabb_m_min;
+    hkVector4 m_aabb_m_max;
     hkVector4 m_floatToIntScale;
     hkVector4 m_intToFloatScale;
     int m_intSizeX;
@@ -2147,7 +2147,7 @@ namespace hknpHeightFieldShapeUtils
         int m_level;
         int m_x;
         int m_z;
-        hkReal m_minDistSq;
+        hkReal m_minSquaredDist;
     };
 
     __forceinline void setSelect(hkVector4f& out, const hkVector4fComparison& c, const hkVector4f& t, const hkVector4f& f)
@@ -2247,13 +2247,13 @@ namespace
     {
         __forceinline void getQuadInfoAt(int x, int z)
         {
-            m_shape->getQuadInfoAt(x, z, &m_quadHeights, &m_quadShapeTag, &m_quadTriangleFlip);
+            m_obj->getQuadInfoAt(x, z, &m_heights, &m_shapeTag, &m_triangleFlip);
         }
 
-        const hknpHeightFieldShape* m_shape;
-        hkVector4 m_quadHeights;
-        hknpShapeTag m_quadShapeTag;
-        hkBool32 m_quadTriangleFlip;
+        const hknpHeightFieldShape* m_obj;
+        hkVector4 m_heights;
+        hknpShapeTag m_shapeTag;
+        hkBool32 m_triangleFlip;
     };
 
     template <int A, int B>
@@ -2268,19 +2268,19 @@ namespace
 
         __forceinline void calcNextMinMax(int level, int x, int z, hkVector4& minY, hkVector4& maxY)
         {
-            if (level >= m_shape->m_minMaxTreeCoarseness)
+            if (level >= m_hfShape->m_minMaxTreeCoarseness)
             {
-                m_shape->getCoarseMinMax(level, x, z, &minY, &maxY);
+                m_hfShape->getCoarseMinMax(level, x, z, &minY, &maxY);
             }
         }
 
         // Q14: stand-in walker step (evaluate the leaf on top and pop it)
         __forceinline Element* evalTop()
         {
-            m_evaluator.getQuadInfoAt(top().m_x, top().m_z);
-            m_quadHeights = m_evaluator.m_quadHeights;
-            m_quadShapeTag = m_evaluator.m_quadShapeTag;
-            m_quadTriangleFlip = m_evaluator.m_quadTriangleFlip;
+            m_eval.getQuadInfoAt(top().m_x, top().m_z);
+            m_cornerLeafHeights = m_eval.m_heights;
+            m_shapeTag = m_eval.m_shapeTag;
+            m_triangleFlip = m_eval.m_triangleFlip;
             m_stackSize--;
             return &m_stack[m_stackSize];
         }
@@ -2292,7 +2292,7 @@ namespace
             {
                 if (top().m_level == 0)
                 {
-                    if (top().m_x < m_shape->m_intSizeX && top().m_z < m_shape->m_intSizeZ)
+                    if (top().m_x < m_hfShape->m_intSizeX && top().m_z < m_hfShape->m_intSizeZ)
                     {
                         return evalTop();
                     }
@@ -2312,11 +2312,11 @@ namespace
 
         Element m_stack[48];
         int m_stackSize;
-        const hknpHeightFieldShape* m_shape;
-        hkVector4 m_quadHeights;
-        hknpShapeTag m_quadShapeTag;
-        hkBool32 m_quadTriangleFlip;
-        QuadEvaluator m_evaluator;
+        const hknpHeightFieldShape* m_hfShape;
+        hkVector4 m_cornerLeafHeights;
+        hknpShapeTag m_shapeTag;
+        hkBool32 m_triangleFlip;
+        QuadEvaluator m_eval;
     };
 }
 
@@ -2366,7 +2366,7 @@ public:
     virtual void addHit(const hknpCollisionResult& hit) = 0;
 
     hkUint32 m_hints;
-    hkSimdReal m_earlyOutHitFraction;
+    hkSimdReal m_earlyOutThreshold;
 };
 
 // Q14: hit report without filter data (no shape tag codec)
@@ -2424,9 +2424,9 @@ void hknpHeightFieldShape_queryAabb<hknpCollisionQueryCollector, 0>(const hknpCo
             const hknpShapeTagCodec* shapeTagCodec = queryContext.m_shapeTagCodec;
             hknpQueryFilterData targetChildShapeFilterData0 = targetShapeFilterData;
             hknpQueryFilterData targetChildShapeFilterData1 = targetShapeFilterData;
-            shapeTagCodec->decode(quadTreeWalker.m_quadShapeTag, 5, targetShapeInfo.m_body, targetShapeInfo.m_rootShape,
+            shapeTagCodec->decode(quadTreeWalker.m_shapeTag, 5, targetShapeInfo.m_body, targetShapeInfo.m_rootShape,
                 targetShape, targetShapeKey0, nullptr, &targetChildShapeFilterData0);
-            shapeTagCodec->decode(quadTreeWalker.m_quadShapeTag, 5, targetShapeInfo.m_body, targetShapeInfo.m_rootShape,
+            shapeTagCodec->decode(quadTreeWalker.m_shapeTag, 5, targetShapeInfo.m_body, targetShapeInfo.m_rootShape,
                 targetShape, targetShapeKey1, nullptr, &targetChildShapeFilterData1);
 
             if (query.m_filter)
@@ -2956,7 +2956,7 @@ namespace
             const hknpHeightFieldShapeUtils::QuadTreeWalkerStackElement& t = top();
             if (t.m_level == 0)
             {
-                if (t.m_x < m_shape->m_intSizeX && t.m_z < m_shape->m_intSizeZ)
+                if (t.m_x < m_hfShape->m_intSizeX && t.m_z < m_hfShape->m_intSizeZ)
                 {
                     return EVAL_LEAF;
                 }
@@ -2972,9 +2972,9 @@ namespace
             maxOut->setBroadcast<1>(t.m_aabb.m_max);
             const hknpHeightFieldShapeUtils::QuadTreeWalkerStackElement& t2 = top();
             const int nextLevel = t2.m_level - 1;
-            if (nextLevel >= m_shape->m_minMaxTreeCoarseness)
+            if (nextLevel >= m_hfShape->m_minMaxTreeCoarseness)
             {
-                m_shape->getCoarseMinMax(nextLevel, t2.m_x, t2.m_z, minOut, maxOut);
+                m_hfShape->getCoarseMinMax(nextLevel, t2.m_x, t2.m_z, minOut, maxOut);
             }
         }
 
@@ -3023,7 +3023,7 @@ namespace
 
         hknpHeightFieldShapeUtils::QuadTreeWalkerStackElement m_stack[48];
         int m_stackSize;
-        const hknpHeightFieldShape* m_shape;
+        const hknpHeightFieldShape* m_hfShape;
         hknpHeightFieldShapeUtils::TriangleEvaluator<hknpHeightFieldShape, hknpHeightFieldShapeUtils::NoCacheT> m_triEval;
     };
 }

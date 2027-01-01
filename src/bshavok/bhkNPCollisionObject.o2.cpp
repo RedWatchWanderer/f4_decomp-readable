@@ -37,15 +37,15 @@ void* bhkNPCollisionObject_Getbhk_hknpBody(Obj* arBody) { return arBody->m_value
 // @f4 0x141d7f280  bshavok/bhkNPCollisionObject.cpp:648
 namespace ns_bhkNPCollisionObject_Getbhk_hknpBSWorld {
 class bhkNPCollisionObject;
-struct hknpBodyId { unsigned int value; };
+struct hknpBodyId { unsigned int m_value; };
 struct ReadAccess { hknpThreadSafetyCheck& check; ReadAccess(hknpThreadSafetyCheck& c):check(c){check.acquireReadAccess();} ~ReadAccess(){check.releaseReadAccess();} };
 struct hknpBody {  unsigned __int64 field00; unsigned __int64 field08; unsigned __int64 field10; unsigned __int64 field18; unsigned __int64 field20; unsigned __int64 field28; unsigned __int64 field30; unsigned __int64 field38; unsigned __int64 field40; unsigned __int64 field48; unsigned __int64 field50; unsigned __int64 field58; unsigned __int64 field60; unsigned __int64 field68; unsigned __int64 field70; unsigned __int64 field78; unsigned __int64 field80; bhkNPCollisionObject* userData; };
-class hknpWorld { public:  unsigned __int64 field00; unsigned __int64 field08; unsigned __int64 field10; unsigned __int64 field18; hknpBody* bodies;  unsigned __int64 field028; unsigned __int64 field030; unsigned __int64 field038; unsigned __int64 field040; unsigned __int64 field048; unsigned __int64 field050; unsigned __int64 field058; unsigned __int64 field060; unsigned __int64 field068; unsigned __int64 field070; unsigned __int64 field078; unsigned __int64 field080; unsigned __int64 field088; unsigned __int64 field090; unsigned __int64 field098; unsigned __int64 field0a0; unsigned __int64 field0a8; unsigned __int64 field0b0; unsigned __int64 field0b8; unsigned __int64 field0c0; unsigned __int64 field0c8; unsigned __int64 field0d0; unsigned __int64 field0d8; unsigned __int64 field0e0; unsigned __int64 field0e8; unsigned __int64 field0f0; unsigned __int64 field0f8; unsigned __int64 field100; unsigned __int64 field108; unsigned __int64 field110; unsigned __int64 field118; unsigned __int64 field120; unsigned __int64 field128; unsigned __int64 field130; unsigned __int64 field138; unsigned __int64 field140; unsigned __int64 field148; unsigned __int64 field150; unsigned __int64 field158; unsigned __int64 field160; unsigned __int64 field168; unsigned __int64 field170; unsigned __int64 field178; unsigned __int64 field180; unsigned __int64 field188; unsigned __int64 field190; unsigned __int64 field198; unsigned __int64 field1a0; unsigned __int64 field1a8; unsigned __int64 field1b0; unsigned __int64 field1b8; unsigned __int64 field1c0; unsigned __int64 field1c8; unsigned __int64 field1d0; unsigned __int64 field1d8; unsigned __int64 field1e0; unsigned __int64 field1e8; unsigned __int64 field1f0; unsigned __int64 field1f8; unsigned __int64 field200; unsigned __int64 field208; unsigned __int64 field210; unsigned __int64 field218; unsigned __int64 field220; unsigned __int64 field228; unsigned __int64 field230; unsigned __int64 field238; unsigned __int64 field240; unsigned __int64 field248; unsigned __int64 field250; unsigned __int64 field258; unsigned __int64 field260; unsigned __int64 field268; unsigned __int64 field270; unsigned __int64 field278; unsigned __int64 field280; unsigned __int64 field288; unsigned __int64 field290; unsigned __int64 field298; unsigned __int64 field2a0; unsigned __int64 field2a8; unsigned __int64 field2b0; unsigned __int64 field2b8; unsigned __int64 field2c0; unsigned __int64 field2c8; unsigned __int64 field2d0; unsigned __int64 field2d8; unsigned __int64 field2e0; unsigned __int64 field2e8; unsigned __int64 field2f0; unsigned __int64 field2f8; unsigned __int64 field300; unsigned __int64 field308; unsigned __int64 field310; unsigned __int64 field318; unsigned __int64 field320; unsigned __int64 field328; unsigned __int64 field330; unsigned __int64 field338; unsigned __int64 field340; unsigned __int64 field348; unsigned __int64 field350; unsigned __int64 field358; unsigned __int64 field360; unsigned __int64 field368; unsigned __int64 field370; unsigned __int64 field378; unsigned __int64 field380; unsigned __int64 field388; unsigned __int64 field390; unsigned __int64 field398; unsigned __int64 field3a0; unsigned __int64 field3a8; unsigned __int64 field3b0; unsigned __int64 field3b8; unsigned __int64 field3c0; unsigned __int64 field3c8; unsigned __int64 field3d0; unsigned __int64 field3d8; unsigned __int64 field3e0; unsigned __int64 field3e8; unsigned __int64 field3f0; unsigned __int64 field3f8; unsigned __int64 field400; unsigned __int64 field408; unsigned __int64 field410; unsigned __int64 field418; unsigned __int64 field420; unsigned __int64 field428; unsigned __int64 field430; unsigned __int64 field438; unsigned __int64 field440; unsigned __int64 field448; unsigned __int64 field450; unsigned __int64 field458; unsigned __int64 field460; unsigned __int64 field468; unsigned __int64 field470; unsigned __int64 field478; unsigned __int64 field480; unsigned __int64 field488; unsigned __int64 field490; unsigned __int64 field498; unsigned __int64 field4a0; unsigned __int64 field4a8; unsigned __int64 field4b0; unsigned __int64 field4b8; unsigned __int64 field4c0; unsigned __int64 field4c8; unsigned __int64 field4d0; unsigned __int64 field4d8; unsigned __int64 field4e0; unsigned __int64 field4e8; unsigned __int64 field4f0; unsigned __int64 field4f8; unsigned __int64 field500; unsigned __int64 field508; unsigned __int64 field510; unsigned __int64 field518; unsigned __int64 field520; unsigned __int64 field528; unsigned __int64 field530; unsigned __int64 field538; unsigned __int64 field540; unsigned __int64 field548; unsigned __int64 field550; unsigned __int64 field558; unsigned __int64 field560; unsigned __int64 field568; unsigned __int64 field570; unsigned __int64 field578; unsigned __int64 field580; unsigned __int64 field588; unsigned __int64 field590; unsigned __int64 field598; unsigned __int64 field5a0; unsigned __int64 field5a8; unsigned __int64 field5b0; unsigned __int64 field5b8; unsigned __int64 field5c0; unsigned __int64 field5c8; unsigned __int64 field5d0; unsigned __int64 field5d8; unsigned __int64 field5e0; unsigned __int64 field5e8; unsigned __int64 field5f0; unsigned __int64 field5f8; unsigned __int64 field600; unsigned __int64 field608; unsigned __int64 field610; unsigned __int64 field618; unsigned __int64 field620; unsigned __int64 field628; unsigned __int64 field630; unsigned __int64 field638; unsigned __int64 field640; unsigned __int64 field648; unsigned __int64 field650; unsigned __int64 field658; unsigned __int64 field660; unsigned __int64 field668; unsigned __int64 field670; unsigned __int64 field678; unsigned __int64 field680; unsigned __int64 field688; mutable hknpThreadSafetyCheck threadSafety; const hknpBody& getBody(hknpBodyId id) const { ReadAccess access(threadSafety); return bodies[static_cast<int>(id.value)]; } };
+class hknpWorld { public:  unsigned __int64 field00; unsigned __int64 field08; unsigned __int64 field10; unsigned __int64 field18; hknpBody* bodies;  unsigned __int64 field028; unsigned __int64 field030; unsigned __int64 field038; unsigned __int64 field040; unsigned __int64 field048; unsigned __int64 field050; unsigned __int64 field058; unsigned __int64 field060; unsigned __int64 field068; unsigned __int64 field070; unsigned __int64 field078; unsigned __int64 field080; unsigned __int64 field088; unsigned __int64 field090; unsigned __int64 field098; unsigned __int64 field0a0; unsigned __int64 field0a8; unsigned __int64 field0b0; unsigned __int64 field0b8; unsigned __int64 field0c0; unsigned __int64 field0c8; unsigned __int64 field0d0; unsigned __int64 field0d8; unsigned __int64 field0e0; unsigned __int64 field0e8; unsigned __int64 field0f0; unsigned __int64 field0f8; unsigned __int64 field100; unsigned __int64 field108; unsigned __int64 field110; unsigned __int64 field118; unsigned __int64 field120; unsigned __int64 field128; unsigned __int64 field130; unsigned __int64 field138; unsigned __int64 field140; unsigned __int64 field148; unsigned __int64 field150; unsigned __int64 field158; unsigned __int64 field160; unsigned __int64 field168; unsigned __int64 field170; unsigned __int64 field178; unsigned __int64 field180; unsigned __int64 field188; unsigned __int64 field190; unsigned __int64 field198; unsigned __int64 field1a0; unsigned __int64 field1a8; unsigned __int64 field1b0; unsigned __int64 field1b8; unsigned __int64 field1c0; unsigned __int64 field1c8; unsigned __int64 field1d0; unsigned __int64 field1d8; unsigned __int64 field1e0; unsigned __int64 field1e8; unsigned __int64 field1f0; unsigned __int64 field1f8; unsigned __int64 field200; unsigned __int64 field208; unsigned __int64 field210; unsigned __int64 field218; unsigned __int64 field220; unsigned __int64 field228; unsigned __int64 field230; unsigned __int64 field238; unsigned __int64 field240; unsigned __int64 field248; unsigned __int64 field250; unsigned __int64 field258; unsigned __int64 field260; unsigned __int64 field268; unsigned __int64 field270; unsigned __int64 field278; unsigned __int64 field280; unsigned __int64 field288; unsigned __int64 field290; unsigned __int64 field298; unsigned __int64 field2a0; unsigned __int64 field2a8; unsigned __int64 field2b0; unsigned __int64 field2b8; unsigned __int64 field2c0; unsigned __int64 field2c8; unsigned __int64 field2d0; unsigned __int64 field2d8; unsigned __int64 field2e0; unsigned __int64 field2e8; unsigned __int64 field2f0; unsigned __int64 field2f8; unsigned __int64 field300; unsigned __int64 field308; unsigned __int64 field310; unsigned __int64 field318; unsigned __int64 field320; unsigned __int64 field328; unsigned __int64 field330; unsigned __int64 field338; unsigned __int64 field340; unsigned __int64 field348; unsigned __int64 field350; unsigned __int64 field358; unsigned __int64 field360; unsigned __int64 field368; unsigned __int64 field370; unsigned __int64 field378; unsigned __int64 field380; unsigned __int64 field388; unsigned __int64 field390; unsigned __int64 field398; unsigned __int64 field3a0; unsigned __int64 field3a8; unsigned __int64 field3b0; unsigned __int64 field3b8; unsigned __int64 field3c0; unsigned __int64 field3c8; unsigned __int64 field3d0; unsigned __int64 field3d8; unsigned __int64 field3e0; unsigned __int64 field3e8; unsigned __int64 field3f0; unsigned __int64 field3f8; unsigned __int64 field400; unsigned __int64 field408; unsigned __int64 field410; unsigned __int64 field418; unsigned __int64 field420; unsigned __int64 field428; unsigned __int64 field430; unsigned __int64 field438; unsigned __int64 field440; unsigned __int64 field448; unsigned __int64 field450; unsigned __int64 field458; unsigned __int64 field460; unsigned __int64 field468; unsigned __int64 field470; unsigned __int64 field478; unsigned __int64 field480; unsigned __int64 field488; unsigned __int64 field490; unsigned __int64 field498; unsigned __int64 field4a0; unsigned __int64 field4a8; unsigned __int64 field4b0; unsigned __int64 field4b8; unsigned __int64 field4c0; unsigned __int64 field4c8; unsigned __int64 field4d0; unsigned __int64 field4d8; unsigned __int64 field4e0; unsigned __int64 field4e8; unsigned __int64 field4f0; unsigned __int64 field4f8; unsigned __int64 field500; unsigned __int64 field508; unsigned __int64 field510; unsigned __int64 field518; unsigned __int64 field520; unsigned __int64 field528; unsigned __int64 field530; unsigned __int64 field538; unsigned __int64 field540; unsigned __int64 field548; unsigned __int64 field550; unsigned __int64 field558; unsigned __int64 field560; unsigned __int64 field568; unsigned __int64 field570; unsigned __int64 field578; unsigned __int64 field580; unsigned __int64 field588; unsigned __int64 field590; unsigned __int64 field598; unsigned __int64 field5a0; unsigned __int64 field5a8; unsigned __int64 field5b0; unsigned __int64 field5b8; unsigned __int64 field5c0; unsigned __int64 field5c8; unsigned __int64 field5d0; unsigned __int64 field5d8; unsigned __int64 field5e0; unsigned __int64 field5e8; unsigned __int64 field5f0; unsigned __int64 field5f8; unsigned __int64 field600; unsigned __int64 field608; unsigned __int64 field610; unsigned __int64 field618; unsigned __int64 field620; unsigned __int64 field628; unsigned __int64 field630; unsigned __int64 field638; unsigned __int64 field640; unsigned __int64 field648; unsigned __int64 field650; unsigned __int64 field658; unsigned __int64 field660; unsigned __int64 field668; unsigned __int64 field670; unsigned __int64 field678; unsigned __int64 field680; unsigned __int64 field688; mutable hknpThreadSafetyCheck threadSafety; const hknpBody& getBody(hknpBodyId id) const { ReadAccess access(threadSafety); return bodies[static_cast<int>(id.m_value)]; } };
 class hknpBSWorld:public hknpWorld {};
 class bhkNPCollisionObject { public: static bhkNPCollisionObject* Getbhk(const hknpBSWorld* apWorld,const hknpBodyId& aBodyId); };
 // src: PC_PDB_2019 0x141d7f280
 bhkNPCollisionObject* bhkNPCollisionObject::Getbhk(const hknpBSWorld* apWorld,const hknpBodyId& aBodyId) {
- if(!apWorld || aBodyId.value==0x7fffffff) return 0; return apWorld->getBody(aBodyId).userData;
+ if(!apWorld || aBodyId.m_value==0x7fffffff) return 0; return apWorld->getBody(aBodyId).userData;
 }
 }   // namespace ns_bhkNPCollisionObject_Getbhk_hknpBSWorld
 
@@ -120,7 +120,7 @@ void* bhkNPCollisionObject_Getbhk_bhkWorld(const bhkWorld* apWorld, const layout
 struct bhkNPCollisionObject_GetbhkNPCollisionObject_Object
 {
     uint8_t unk00[0x100];
-    void* unk_100;
+    void* m_spCollisionObject;
 };
 
 struct bhkNPCollisionObject_GetbhkNPCollisionObject_Target
@@ -134,7 +134,7 @@ extern "C" void* bhkNPCollisionObject_GetbhkNPCollisionObject(bhkNPCollisionObje
 {
     if (apObj != nullptr)
     {
-        void* target = apObj->unk_100;
+        void* target = apObj->m_spCollisionObject;
         if (target != nullptr)
         {
             bhkNPCollisionObject_GetbhkNPCollisionObject_Target* targetObj = (bhkNPCollisionObject_GetbhkNPCollisionObject_Target*)target;
@@ -356,10 +356,10 @@ struct hknpBodyId
     enum { INVALID_VALUE = 0x7fffffff };
 
     hknpBodyId() {}
-    explicit hknpBodyId(uint32_t aValue) : m_serialAndIndex(aValue) {}
-    bool isValid() const { return m_serialAndIndex != INVALID_VALUE; }
+    explicit hknpBodyId(uint32_t aValue) : m_value(aValue) {}
+    bool isValid() const { return m_value != INVALID_VALUE; }
 
-    uint32_t m_serialAndIndex;
+    uint32_t m_value;
 };
 
 
@@ -381,7 +381,7 @@ public:
     const hknpBody& getBody(hknpBodyId aBodyId) const
     {
         hknpReadAccessScope scope(m_threadSafetyCheck);
-        return m_bodies[(int)aBodyId.m_serialAndIndex];
+        return m_bodies[(int)aBodyId.m_value];
     }
 
     char m_pad[0x20];
@@ -430,10 +430,10 @@ struct hknpBodyId
     enum { INVALID_VALUE = 0x7fffffff };
 
     hknpBodyId() {}
-    explicit hknpBodyId(uint32_t aValue) : m_serialAndIndex(aValue) {}
-    bool isValid() const { return m_serialAndIndex != INVALID_VALUE; }
+    explicit hknpBodyId(uint32_t aValue) : m_value(aValue) {}
+    bool isValid() const { return m_value != INVALID_VALUE; }
 
-    uint32_t m_serialAndIndex;
+    uint32_t m_value;
 };
 
 // src: Havok (thread safety check of a world, read access bracket)
@@ -464,7 +464,7 @@ public:
     hknpBody& getBody(hknpBodyId aBodyId)
     {
         hknpWriteAccessScope scope(m_threadSafetyCheck);
-        return const_cast<hknpBody&>(m_bodies[(int)aBodyId.m_serialAndIndex]);
+        return const_cast<hknpBody&>(m_bodies[(int)aBodyId.m_value]);
     }
 
     char m_pad[0x20];
@@ -504,26 +504,26 @@ hknpBody* bhkNPCollisionObject::AccessBody() const
 
 // @f4 0x141d7f7c0  bshavok/bhkNPCollisionObject.cpp:544
 namespace ns_bhkNPCollisionObject_GetBodyId {
-struct IndexedSource
+struct bhkNPCollisionObject
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_pkSceneObject;
     uint64_t unk18;
-    void* source;
-    uint32_t sourceKey;
+    void* spSystem;
+    uint32_t uiSystemBodyIdx;
 };
 
 uint32_t* bhkPhysicsSystem_GetBodyId(void* source, uint32_t* outValue, uint32_t key);
 
-uint32_t* bhkNPCollisionObject_GetBodyId(IndexedSource* self, uint32_t* result)
+uint32_t* bhkNPCollisionObject_GetBodyId(bhkNPCollisionObject* self, uint32_t* result)
 {
     uint32_t localValue;
     uint32_t* found;
 
-    if (self->source != 0)
+    if (self->spSystem != 0)
     {
-        found = bhkPhysicsSystem_GetBodyId(self->source, &localValue, self->sourceKey);
+        found = bhkPhysicsSystem_GetBodyId(self->spSystem, &localValue, self->uiSystemBodyIdx);
     }
     else
     {
@@ -642,7 +642,7 @@ int bhkNPCollisionObject::bhkNPCollisionObject_AccessWorld()
 // @f4 0x141d7f8a0  bshavok/bhkNPCollisionObject.cpp:662
 namespace ns_bhkNPCollisionObject_GetLinearVelocity {
 struct bhkNPCollisionObject;
-struct Object2;
+struct hknpBodyId;
 struct Object3;
 struct hkVector4f;
 
@@ -654,9 +654,9 @@ struct bhkNPCollisionObject
     bool GetLinearVelocity(hkVector4f& apArg2);
 };
 
-struct Object2
+struct hknpBodyId
 {
-    int m0;
+    int m_value;
 };
 
 struct Object3
@@ -666,11 +666,11 @@ struct Object3
 
 struct hkVector4f
 {
-    __m128 m0;
+    __m128 m_quad;
 };
 
 Object3* hknpWorld_getBodyLinearVelocity(void*, int);
-Object2* bhkPhysicsSystem_GetBodyId(void*, void*, int);
+hknpBodyId* bhkPhysicsSystem_GetBodyId(void*, void*, int);
 void* bhkPhysicsSystem_getWorld(void*);
 
 bool bhkNPCollisionObject::GetLinearVelocity(hkVector4f& arLinVel)
@@ -679,21 +679,21 @@ bool bhkNPCollisionObject::GetLinearVelocity(hkVector4f& arLinVel)
     void* result = bhkPhysicsSystem_getWorld(spSystem);
     if (result != 0)
     {
-        Object2* value4;
+        hknpBodyId* value4;
         if (spSystem != 0)
         {
-            Object2* result2 = (Object2*)(bhkPhysicsSystem_GetBodyId(spSystem, &tmp, uiSystemBodyIdx));
+            hknpBodyId* result2 = (hknpBodyId*)(bhkPhysicsSystem_GetBodyId(spSystem, &tmp, uiSystemBodyIdx));
             value4 = result2;
         }
         else
         {
             tmp = 0x7fffffff;
-            value4 = (Object2*)&tmp;
+            value4 = (hknpBodyId*)&tmp;
         }
-        int value5 = value4->m0;
+        int value5 = value4->m_value;
         void* result3 = bhkPhysicsSystem_getWorld(spSystem);
         Object3* result4 = (Object3*)(hknpWorld_getBodyLinearVelocity(result3, value5));
-        arLinVel.m0 = result4->m0;
+        arLinVel.m_quad = result4->m0;
         return true;
     }
     return false;
@@ -715,22 +715,22 @@ extern "C" void* bhkPhysicsSystem_accessWorld(void* context);
 extern "C" void hknpBSWorld_setBodyLinearVelocity(void* object, int value, void* callback);
 
 // The context: the object at 0x20 and a flag at 0x28.  src: reasoned name
-struct LookupContext {
+struct bhkNPCollisionObject {
     char pad00[0x20];
-    void* object;     // 0x20
-    uint32_t flags;   // 0x28
+    void* spSystem;     // 0x20
+    uint32_t uiSystemBodyIdx;   // 0x28
 };
 
 // Applies the context's limit to its object when the context is available.  src: reasoned name
-bool ApplyContextLimit(LookupContext* self, void* arLinVel)
+bool ApplyContextLimit(bhkNPCollisionObject* self, void* arLinVel)
 {
-    if (bhkPhysicsSystem_getWorld(self->object) != NULL)
+    if (bhkPhysicsSystem_getWorld(self->spSystem) != NULL)
     {
         int value;
         int* valuePtr;
-        if (self->object != NULL)
+        if (self->spSystem != NULL)
         {
-            valuePtr = bhkPhysicsSystem_GetBodyId(self->object, &value, self->flags);
+            valuePtr = bhkPhysicsSystem_GetBodyId(self->spSystem, &value, self->uiSystemBodyIdx);
         }
         else
         {
@@ -739,7 +739,7 @@ bool ApplyContextLimit(LookupContext* self, void* arLinVel)
         }
 
         int limit = *valuePtr;
-        void* object = bhkPhysicsSystem_accessWorld(self->object);
+        void* object = bhkPhysicsSystem_accessWorld(self->spSystem);
         hknpBSWorld_setBodyLinearVelocity(object, limit, arLinVel);
         return true;
     }
@@ -752,9 +752,9 @@ bool ApplyContextLimit(LookupContext* self, void* arLinVel)
 // The number of a body in a physics world; 0x7FFFFFFF means no body.
 struct BodyId {
     BodyId() {}
-    explicit BodyId(uint32_t number) : value(number) {}
+    explicit BodyId(uint32_t number) : m_value(number) {}
 
-    uint32_t value;
+    uint32_t m_value;
 };
 
 struct PhysicsWorld {
@@ -770,22 +770,22 @@ struct BodyHolder {
     bool bhkNPCollisionObject_GetAngularVelocity(void* arAngVel);
 
     // The id of the held body, or the invalid id when there is no system.
-    BodyId GetBodyId() const { return system ? system->bhkPhysicsSystem_GetBodyId(bodyIndex) : BodyId(0x7FFFFFFF); }
+    BodyId GetBodyId() const { return spSystem ? spSystem->bhkPhysicsSystem_GetBodyId(uiSystemBodyIdx) : BodyId(0x7FFFFFFF); }
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_pkSceneObject;
     uint64_t unk18;
-    PhysicsSystem* system;
-    uint32_t bodyIndex;
+    PhysicsSystem* spSystem;
+    uint32_t uiSystemBodyIdx;
 };
 
 // Applies the argument to the held body in its world. Returns false when the system is not in a world.
 bool BodyHolder::bhkNPCollisionObject_GetAngularVelocity(void* arAngVel)
 {
-    if (system->bhkPhysicsSystem_getWorld()) {
+    if (spSystem->bhkPhysicsSystem_getWorld()) {
         BodyId body = GetBodyId();
-        system->bhkPhysicsSystem_getWorld()->hknpWorld_getBodyAngularVelocity(body, arAngVel);
+        spSystem->bhkPhysicsSystem_getWorld()->hknpWorld_getBodyAngularVelocity(body, arAngVel);
         return true;
     }
     return false;
@@ -832,12 +832,12 @@ namespace ns_bhkNPCollisionObject_GetVelocity {
 // bhkNPCollisionObject_GetVelocity: when the node resolves to a target, dispatches to it with the node's id (or
 // the invalid id 0x7FFFFFFF without a node) and the two arguments.
 
-struct DispatchID
+struct hknpBodyId
 {
-    DispatchID() {}
-    explicit DispatchID(unsigned int a_value) : value(a_value) {}
+    hknpBodyId() {}
+    explicit hknpBodyId(unsigned int a_value) : m_value(a_value) {}
 
-    unsigned int value;
+    unsigned int m_value;
 };
 
 struct DispatchTarget
@@ -848,7 +848,7 @@ struct DispatchTarget
 struct bhkPhysicsSystem
 {
     DispatchTarget* bhkPhysicsSystem_getWorld();
-    DispatchID bhkPhysicsSystem_GetBodyId(unsigned int a_index);
+    hknpBodyId bhkPhysicsSystem_GetBodyId(unsigned int a_index);
 };
 
 DispatchTarget* bhkPhysicsSystem_getWorld(bhkPhysicsSystem* a_node);
@@ -858,15 +858,15 @@ struct bhkNPCollisionObject
     bool bhkNPCollisionObject_GetVelocity(void* a_arg1, void* a_arg2);
 
     unsigned char pad00[0x20];
-    bhkPhysicsSystem* node;
-    unsigned int index;
+    bhkPhysicsSystem* spSystem;
+    unsigned int uiSystemBodyIdx;
 };
 
 bool bhkNPCollisionObject::bhkNPCollisionObject_GetVelocity(void* arLinVel, void* arAngVel)
 {
-    if (bhkPhysicsSystem_getWorld(node)) {
-        DispatchID id = node ? node->bhkPhysicsSystem_GetBodyId(index) : DispatchID(0x7fffffff);
-        bhkPhysicsSystem_getWorld(node)->hknpWorld_getBodyVelocity(id.value, arLinVel, arAngVel);
+    if (bhkPhysicsSystem_getWorld(spSystem)) {
+        hknpBodyId id = spSystem ? spSystem->bhkPhysicsSystem_GetBodyId(uiSystemBodyIdx) : hknpBodyId(0x7fffffff);
+        bhkPhysicsSystem_getWorld(spSystem)->hknpWorld_getBodyVelocity(id.m_value, arLinVel, arAngVel);
         return true;
     }
     return false;
@@ -875,17 +875,17 @@ bool bhkNPCollisionObject::bhkNPCollisionObject_GetVelocity(void* arLinVel, void
 
 // @f4 0x141d7fb80  bshavok/bhkNPCollisionObject.cpp:724
 namespace ns_bhkNPCollisionObject_SetVelocity {
-struct ObjectID
+struct hknpBodyId
 {
-    uint32_t value;
+    uint32_t m_value;
 
-    ObjectID() : value(0x7FFFFFFF) {}
-    ObjectID(const ObjectID& other) : value(other.value) {}
+    hknpBodyId() : m_value(0x7FFFFFFF) {}
+    hknpBodyId(const hknpBodyId& other) : m_value(other.m_value) {}
 };
 
 struct bhkPhysicsSystem
 {
-    ObjectID bhkPhysicsSystem_GetBodyId(uint32_t key);
+    hknpBodyId bhkPhysicsSystem_GetBodyId(uint32_t key);
 };
 
 struct Target;
@@ -909,7 +909,7 @@ bool bhkNPCollisionObject::SetVelocity(void* arLinVel, void* arAngVel)
 {
     if (bhkPhysicsSystem_getWorld(spSystem))
     {
-        uint32_t id = (spSystem ? spSystem->bhkPhysicsSystem_GetBodyId(uiSystemBodyIdx) : ObjectID()).value;
+        uint32_t id = (spSystem ? spSystem->bhkPhysicsSystem_GetBodyId(uiSystemBodyIdx) : hknpBodyId()).m_value;
         hknpBSWorld_setBodyVelocity(bhkPhysicsSystem_accessWorld(spSystem), id, arLinVel, arAngVel);
         return true;
     }
@@ -921,10 +921,10 @@ bool bhkNPCollisionObject::SetVelocity(void* arLinVel, void* arAngVel)
 namespace ns_bhkNPCollisionObject_GetPreviousLinearVelocity {
 struct hknpBodyId
 {
-    int m_serialAndIndex;
+    int m_value;
 
     hknpBodyId()
-        : m_serialAndIndex(0x7fffffff)
+        : m_value(0x7fffffff)
     {
     }
 };
@@ -993,7 +993,7 @@ struct hknpMotion
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    hkVector4f m_previousLinearVelocity;
+    hkVector4f m_previousStepLinearVelocity;
     uint64_t unk70;
     uint64_t unk78;
 };
@@ -1004,7 +1004,7 @@ public:
     const hknpBody& getBody(hknpBodyId aId) const
     {
         hknpReadLock lock(&m_threadSafetyCheck);
-        return m_bodies[aId.m_serialAndIndex];
+        return m_bodies[aId.m_value];
     }
 
     const hknpMotion& getMotion(hknpMotionId aMotionId) const
@@ -1051,7 +1051,7 @@ bool bhkNPCollisionObject::GetPreviousLinearVelocity(hkVector4f& arLinVel) const
         hknpBodyId bodyId = spSystem ? spSystem->bhkPhysicsSystem_GetBodyId(uiSystemBodyIdx) : hknpBodyId();
         const hknpBody& body = spSystem->bhkPhysicsSystem_getWorld()->getBody(bodyId);
         const hknpMotion& motion = spSystem->bhkPhysicsSystem_getWorld()->getMotion(body.m_motionId);
-        arLinVel = motion.m_previousLinearVelocity;
+        arLinVel = motion.m_previousStepLinearVelocity;
         return true;
     }
     return false;
@@ -1158,7 +1158,7 @@ bool bhkNPCollisionObject::GetPreviousAngularVelocity(hkVector4f& arAngVel) cons
 // @f4 0x141d7fe00  bshavok/bhkNPCollisionObject.cpp:786
 namespace ns_bhkNPCollisionObject_ApplyLinearImpulse {
 struct bhkNPCollisionObject;
-struct Object2;
+struct hknpBodyId;
 
 class bhkPhysicsSystem;
 struct bhkNPCollisionObject
@@ -1169,13 +1169,13 @@ struct bhkNPCollisionObject
     bool ApplyLinearImpulse(void* apArg2);
 };
 
-struct Object2
+struct hknpBodyId
 {
-    int m0;
+    int m_value;
 };
 
 void hknpBSWorld_applyBodyLinearImpulse(void*, int, void*);
-Object2* bhkPhysicsSystem_GetBodyId(void*, void*, int);
+hknpBodyId* bhkPhysicsSystem_GetBodyId(void*, void*, int);
 void* bhkPhysicsSystem_accessWorld(void*);
 void* bhkPhysicsSystem_getWorld(void*);
 
@@ -1185,18 +1185,18 @@ bool bhkNPCollisionObject::ApplyLinearImpulse(void* arLinImpl)
     void* result = bhkPhysicsSystem_getWorld(spSystem);
     if (result != 0)
     {
-        Object2* value4;
+        hknpBodyId* value4;
         if (spSystem != 0)
         {
-            Object2* result2 = (Object2*)(bhkPhysicsSystem_GetBodyId(spSystem, &tmp, uiSystemBodyIdx));
+            hknpBodyId* result2 = (hknpBodyId*)(bhkPhysicsSystem_GetBodyId(spSystem, &tmp, uiSystemBodyIdx));
             value4 = result2;
         }
         else
         {
             tmp = 0x7fffffff;
-            value4 = (Object2*)&tmp;
+            value4 = (hknpBodyId*)&tmp;
         }
-        int value5 = value4->m0;
+        int value5 = value4->m_value;
         void* result3 = bhkPhysicsSystem_accessWorld(spSystem);
         hknpBSWorld_applyBodyLinearImpulse(result3, value5, arLinImpl);
         return true;
@@ -1230,18 +1230,18 @@ public:
     bool ApplyAngularImpulse(const hkVector4f& impulse);
     hknpBodyId GetBodyId() const
     {
-        return system ? system->GetBodyId(bodyIndex) : hknpBodyId();
+        return spSystem ? spSystem->GetBodyId(uiSystemBodyIdx) : hknpBodyId();
     }
 private:
-    NiPointer<bhkPhysicsSystem> system;
-    unsigned int bodyIndex;
+    NiPointer<bhkPhysicsSystem> spSystem;
+    unsigned int uiSystemBodyIdx;
 };
 
 // src: PC_PDB_2019 0x141d7fe90
 bool bhkNPCollisionObject::ApplyAngularImpulse(const hkVector4f& arAngImpl)
 {
-    if (system->getWorld()) {
-        system->accessWorld()->applyBodyAngularImpulse(GetBodyId(), arAngImpl);
+    if (spSystem->getWorld()) {
+        spSystem->accessWorld()->applyBodyAngularImpulse(GetBodyId(), arAngImpl);
         return true;
     }
     return false;
@@ -1250,17 +1250,17 @@ bool bhkNPCollisionObject::ApplyAngularImpulse(const hkVector4f& arAngImpl)
 
 // @f4 0x141d7ff20  bshavok/bhkNPCollisionObject.cpp:811
 namespace ns_bhkNPCollisionObject_ApplyPointImpulseAt {
-struct ObjectID
+struct hknpBodyId
 {
-    uint32_t value;
+    uint32_t m_value;
 
-    ObjectID() : value(0x7FFFFFFF) {}
-    ObjectID(const ObjectID& other) : value(other.value) {}
+    hknpBodyId() : m_value(0x7FFFFFFF) {}
+    hknpBodyId(const hknpBodyId& other) : m_value(other.m_value) {}
 };
 
 struct bhkPhysicsSystem
 {
-    ObjectID bhkPhysicsSystem_GetBodyId(uint32_t key);
+    hknpBodyId bhkPhysicsSystem_GetBodyId(uint32_t key);
 };
 
 struct Target;
@@ -1284,7 +1284,7 @@ bool bhkNPCollisionObject::ApplyPointImpulseAt(void* arImpulse, void* arPoint)
 {
     if (bhkPhysicsSystem_getWorld(spSystem))
     {
-        uint32_t id = (spSystem ? spSystem->bhkPhysicsSystem_GetBodyId(uiSystemBodyIdx) : ObjectID()).value;
+        uint32_t id = (spSystem ? spSystem->bhkPhysicsSystem_GetBodyId(uiSystemBodyIdx) : hknpBodyId()).m_value;
         hknpBSWorld_applyBodyImpulseAt(bhkPhysicsSystem_accessWorld(spSystem), id, arImpulse, arPoint);
         return true;
     }

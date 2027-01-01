@@ -96,9 +96,9 @@ public:
     virtual size_t DoRead(void* buffer, size_t bytes);
 
     virtual size_t DoWrite(const void* buffer, size_t bytes);
-    template<class T> void Write(const T& value) { absoluteCurrentPos += DoWrite(&value, sizeof(T)); }
-    template<class T> void WriteArray(const T* values, unsigned int count) { absoluteCurrentPos += DoWrite(values, count * static_cast<unsigned int>(sizeof(T))); }
-    size_t absoluteCurrentPos;
+    template<class T> void Write(const T& value) { m_uiAbsoluteCurrentPos += DoWrite(&value, sizeof(T)); }
+    template<class T> void WriteArray(const T* values, unsigned int count) { m_uiAbsoluteCurrentPos += DoWrite(values, count * static_cast<unsigned int>(sizeof(T))); }
+    size_t m_uiAbsoluteCurrentPos;
 };
 
 class NiStream

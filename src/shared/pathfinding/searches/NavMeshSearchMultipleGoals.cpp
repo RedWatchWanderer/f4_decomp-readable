@@ -49,17 +49,17 @@ NavMeshSearchMultipleGoals::NavMeshSearchMultipleGoals() throw()
 // The lookup key.  src: reasoned name
 struct Key {
     uint8_t m_pad000[0x40];
-    uint64_t m_uField40;   // +0x40
+    uint64_t iKey;   // +0x40
 };
 
 // The search state.  src: RTTI (NavMeshSearchMultipleGoals)
 struct Self {
     uint8_t m_pad000[0x1c0];
-    uint32_t* m_pField1c0;   // +0x1c0
+    uint32_t* GoalNodeKeys_pBuffer;   // +0x1c0
     uint8_t m_pad1c8[8];
-    uint32_t m_uField1d0;    // +0x1d0
+    uint32_t GoalNodeKeys_iSize;    // +0x1d0
     uint8_t m_pad1d4[4];
-    uint32_t m_uField1d8;    // +0x1d8
+    uint32_t iFirstGoalNodeFound;    // +0x1d8
 };
 
 // Finds the key in the id array and records its index.  src: reasoned name
@@ -67,14 +67,14 @@ bool NavMeshSearchMultipleGoals_IsGoalNode(Self* self, Key* apNode)
 {
     bool found = false;
 
-    for (uint32_t i = 0; i < self->m_uField1d0; i++)
+    for (uint32_t i = 0; i < self->GoalNodeKeys_iSize; i++)
     {
         if (found)
             break;
 
-        if (apNode->m_uField40 == self->m_pField1c0[i])
+        if (apNode->iKey == self->GoalNodeKeys_pBuffer[i])
         {
-            self->m_uField1d8 = i;
+            self->iFirstGoalNodeFound = i;
             found = true;
         }
     }
@@ -113,7 +113,7 @@ struct ScrapArr {
 struct LocalNavMeshSearchMultipleGoals {
     const void* vftable;
     uint8_t pad08[0x1b0];
-    ScrapArr arr;
+    ScrapArr GoalNodeKeys;
 
     void* ScalarDtor(uint32_t flags);
 };
@@ -122,7 +122,7 @@ struct LocalNavMeshSearchMultipleGoals {
 // src: PC_PDB_2019 0x14078d320
 void* LocalNavMeshSearchMultipleGoals::ScalarDtor(uint32_t flags) {
     vftable = NavMeshSearchMultipleGoals_vftable;
-    arr.~ScrapArr();
+    GoalNodeKeys.~ScrapArr();
     BSNavmeshSearch_dtor(this);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {

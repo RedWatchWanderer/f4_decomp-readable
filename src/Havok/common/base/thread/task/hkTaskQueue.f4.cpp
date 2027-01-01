@@ -21,7 +21,7 @@ public:
     hkSemaphore(int initialCount = 0, int maxCount = 1000, int spinCount = 0);
     ~hkSemaphore();
 private:
-    void* m_platformSemaphore;
+    void* m_semaphore;
 };
 
 class _RTL_CRITICAL_SECTION_DEBUG;
@@ -31,11 +31,11 @@ public:
     hkCriticalSection(int spinCount);
     ~hkCriticalSection();
 private:
-    _RTL_CRITICAL_SECTION_DEBUG* m_ownerThread;        // +0x00
-    int   m_lockCount;          // +0x08
-    int   m_recursionCount;     // +0x0c
-    void* m_semaphore;          // +0x10
-    void* m_event;              // +0x18
+    _RTL_CRITICAL_SECTION_DEBUG* m_section_DebugInfo;        // +0x00
+    int   m_section_LockCount;          // +0x08
+    int   m_section_RecursionCount;     // +0x0c
+    void* m_section_OwningThread;          // +0x10
+    void* m_section_LockSemaphore;              // +0x18
     int   m_spinCount;          // +0x20
     int   m_pad;                // +0x24
 };
@@ -58,20 +58,20 @@ private:
     hkMinHeapArray m_heap;      // +0x00
 };
 
-class hkGraphInfoArray
+class hkFreeListArray
 {
 public:
-    hkGraphInfoArray()
-        : m_data(0), m_size(0), m_capacityAndFlags(0x80000000), m_freeList(-1) {}
+    hkFreeListArray()
+        : m_data(0), m_size(0), m_capacityAndFlags(0x80000000), m_firstFree(-1) {}
 private:
     void* m_data;               // +0x00
     int   m_size;               // +0x08
     int   m_capacityAndFlags;   // +0x0c
-    int   m_freeList;           // +0x10
+    int   m_firstFree;           // +0x10
     int   m_pad;                // +0x14
 };
 
-extern "C" void hkFreeListArray_grow_hkTaskQueue(hkGraphInfoArray* self, int capacity);
+extern "C" void hkFreeListArray_grow_hkTaskQueue(hkFreeListArray* self, int capacity);
 
 class hkTaskQueue : public hkReferencedObject
 {
@@ -83,7 +83,7 @@ public:
     hkTaskQueue(int spinCount);
 
 private:
-    hkGraphInfoArray  m_graphInfos;                  // +0x10
+    hkFreeListArray  m_graphInfos;                  // +0x10
     hkSemaphore       m_graphSignals[8];             // +0x28
     hkMinHeap         m_queue;                       // +0x68
     hkMinHeap         m_queueSpu;                    // +0x78
@@ -262,7 +262,7 @@ public:
 
     struct GraphInfo
     {
-        // Free slots keep the next free index in their first word and are flagged in unk4c.
+        // Free slots keep the next free index in their first word and are flagged in m_isEmpty.
         struct FreeListArrayOperations
         {
             static int getNext(const GraphInfo& info) { return *reinterpret_cast<const int*>(&info); }
@@ -270,18 +270,18 @@ public:
             static void setEmpty(GraphInfo& info, int next)
             {
                 *reinterpret_cast<int*>(&info) = next;
-                info.unk4c = true;
+                info.m_isEmpty = true;
             }
         };
 
-        GraphInfo() : m_numTasks(0), unk48(3), unk4c(false), unk50(0) {}
+        GraphInfo() : m_numTasks(0), m_ownerWaitingMode(3), m_isEmpty(false), m_ownerThreadId(0) {}
 
         hkTaskScheduler m_scheduler;
         int m_numTasks;
         hkUint8 m_priority;
-        int unk48;  // 3 while the graph is not running
-        hkBool unk4c;
-        int unk50;
+        int m_ownerWaitingMode;  // 3 while the graph is not running
+        hkBool m_isEmpty;
+        int m_ownerThreadId;
     };
 
     class EmptyTask : public hkTask

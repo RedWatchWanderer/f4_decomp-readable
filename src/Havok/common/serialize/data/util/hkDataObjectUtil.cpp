@@ -74,7 +74,7 @@ public:
 	Type* makeTuple(Type* type, int size);
 
 	uint8_t unk00[0x10];
-	Type* m_homogeneousClass;  // 10
+	Type* m_homogenousClass;  // 10
 	Type* m_builtInTypes[8];   // 18
 };
 
@@ -111,11 +111,11 @@ hkTypeManager::Type* hkDataObjectUtil::getBasicType(hkTypeManager& typeManager, 
 	case 5:
 		if (typeName)
 			return typeManager.makePointer(typeManager.addClass(typeName));
-		return typeManager.makePointer(typeManager.m_homogeneousClass);
+		return typeManager.makePointer(typeManager.m_homogenousClass);
 	case 6:
 		return typeManager.addClass(typeName);
 	case 7:
-		return typeManager.makePointer(typeManager.m_homogeneousClass);
+		return typeManager.makePointer(typeManager.m_homogenousClass);
 	default:
 		return 0;
 	}
@@ -301,18 +301,18 @@ extern char hkContainerHeapAllocator_s_alloc;
 
 void hkMapBase_reserve_hkDataObject_Handle_hkMapOperations_hkDataObjectUtil(void* self, const char* name, uint32_t length);
 
-struct State
+struct hkMap
 {
-    void* unk00;
-    uint32_t unk08;
-    uint32_t unk0C;
+    void* m_elem;
+    uint32_t m_numElems;
+    uint32_t m_hashMod;
 };
 
-State* hkMap_ctor_hkDataObjectUtil(State* self, uint32_t nelem)
+hkMap* hkMap_ctor_hkDataObjectUtil(hkMap* self, uint32_t nelem)
 {
-    self->unk0C = 0xffffffff;
-    self->unk00 = 0;
-    self->unk08 = 0;
+    self->m_hashMod = 0xffffffff;
+    self->m_elem = 0;
+    self->m_numElems = 0;
 
     if (nelem != 0)
         hkMapBase_reserve_hkDataObject_Handle_hkMapOperations_hkDataObjectUtil(self, &hkContainerHeapAllocator_s_alloc, nelem);
@@ -327,18 +327,18 @@ extern char hkContainerHeapAllocator_s_alloc;
 
 void hkMapBase_reserve_hkDataObject_Handle_hkMapOperations_hkDataObjectUtil_2(void* self, const char* name, uint32_t length);
 
-struct State
+struct hkMap
 {
-    void* unk00;
-    uint32_t unk08;
-    uint32_t unk0C;
+    void* m_elem;
+    uint32_t m_numElems;
+    uint32_t m_hashMod;
 };
 
-State* hkMap_ctor_hkDataObjectUtil_2(State* self, uint32_t nelem)
+hkMap* hkMap_ctor_hkDataObjectUtil_2(hkMap* self, uint32_t nelem)
 {
-    self->unk0C = 0xffffffff;
-    self->unk00 = 0;
-    self->unk08 = 0;
+    self->m_hashMod = 0xffffffff;
+    self->m_elem = 0;
+    self->m_numElems = 0;
 
     if (nelem != 0)
         hkMapBase_reserve_hkDataObject_Handle_hkMapOperations_hkDataObjectUtil_2(self, &hkContainerHeapAllocator_s_alloc, nelem);
@@ -362,18 +362,18 @@ extern char hkContainerHeapAllocator_s_alloc;
 
 void hkMapBase_reserve_Copier(void* self, const char* name, uint32_t length);
 
-struct State
+struct hkMap
 {
-    void* unk00;
-    uint32_t unk08;
-    uint32_t unk0C;
+    void* m_elem;
+    uint32_t m_numElems;
+    uint32_t m_hashMod;
 };
 
-State* hkMap_ctor_Copier(State* self, uint32_t nelem)
+hkMap* hkMap_ctor_Copier(hkMap* self, uint32_t nelem)
 {
-    self->unk0C = 0xffffffff;
-    self->unk00 = 0;
-    self->unk08 = 0;
+    self->m_hashMod = 0xffffffff;
+    self->m_elem = 0;
+    self->m_numElems = 0;
 
     if (nelem != 0)
         hkMapBase_reserve_Copier(self, &hkContainerHeapAllocator_s_alloc, nelem);
@@ -664,27 +664,27 @@ extern char hkContainerHeapAllocator_s_alloc;
 
 void hkMapBase_clearAndDeallocate_int(void* object, hkMemoryAllocator* allocator);
 
-struct Object {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-    uint8_t blockFree[16];
+struct hkSerializeMultiMap {
+    void* m_valueChain_m_data;
+    uint32_t m_valueChain_m_size;
+    int32_t m_valueChain_m_capacityAndFlags;
+    uint8_t m_indexMap[16];
 };
 
-void hkSerializeMultiMap_dtor_hkDataObject_Handle(Object* buffer)
+void hkSerializeMultiMap_dtor_hkDataObject_Handle(hkSerializeMultiMap* buffer)
 {
     hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-    hkMapBase_clearAndDeallocate_int(&buffer->blockFree, allocator);
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    hkMapBase_clearAndDeallocate_int(&buffer->m_indexMap, allocator);
+    int32_t count = buffer->m_valueChain_m_capacityAndFlags;
+    buffer->m_valueChain_m_size = 0;
     if (count >= 0)
     {
         uint32_t masked = static_cast<uint32_t>(count) & 0x3fffffffu;
         uint32_t scaled = masked + (masked << 1);
-        allocator->bufFree(buffer->data, scaled << 3);
+        allocator->bufFree(buffer->m_valueChain_m_data, scaled << 3);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_valueChain_m_data = 0;
+    buffer->m_valueChain_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkSerializeMultiMap_dtor_hkDataObject_Handle
 
@@ -707,49 +707,49 @@ struct CountCell {
     int32_t value;
 };
 
-struct TailPart {
-    void* data;
-    uint32_t unk;
-    int32_t count;
+struct hkArray_hkDataObjectToNative_Alloc_hkContainerTempAllocator {
+    void* m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
-struct HeadPart {
-    void* data;
-    uint32_t unk;
-    int32_t count;
+struct hkArray {
+    void* m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 struct CopyInfoOut {
-    HeadPart head;
-    TailPart tail;
+    hkArray head;
+    hkArray_hkDataObjectToNative_Alloc_hkContainerTempAllocator tail;
 };
 
 void hkDataObjectToNative_CopyInfoOut_dtor(CopyInfoOut* buffer)
 {
-    TailPart* tail = &buffer->tail;
-    int32_t count2 = tail->count;
-    tail->unk = 0;
+    hkArray_hkDataObjectToNative_Alloc_hkContainerTempAllocator* tail = &buffer->tail;
+    int32_t count2 = tail->m_capacityAndFlags;
+    tail->m_size = 0;
     if (count2 >= 0)
     {
         uint32_t bytes2 = static_cast<uint32_t>(count2 & 0x3fffffff) * 16;
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerTempAllocator_s_alloc);
-        allocator->bufFree(tail->data, bytes2);
+        allocator->bufFree(tail->m_data, bytes2);
     }
-    tail->data = 0;
-    tail->count = static_cast<int32_t>(0x80000000u);
+    tail->m_data = 0;
+    tail->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 
-    HeadPart* head = &buffer->head;
-    int32_t count1 = head->count;
-    head->unk = 0;
+    hkArray* head = &buffer->head;
+    int32_t count1 = head->m_capacityAndFlags;
+    head->m_size = 0;
     if (count1 >= 0)
     {
         uint32_t bytes1 = static_cast<uint32_t>(count1 & 0x3fffffff) * 32;
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerTempAllocator_s_alloc);
-        allocator->bufFree(head->data, bytes1);
+        allocator->bufFree(head->m_data, bytes1);
     }
-    CountCell* countCell = reinterpret_cast<CountCell*>(&head->count);
+    CountCell* countCell = reinterpret_cast<CountCell*>(&head->m_capacityAndFlags);
     countCell->value = static_cast<int32_t>(0x80000000u);
-    head->data = 0;
+    head->m_data = 0;
 }
 }   // namespace ns_hkDataObjectToNative_CopyInfoOut_dtor
 
@@ -1102,32 +1102,32 @@ template struct hkArrayBase<Elem>;
 namespace ns_hkArrayBase_expandOne_hkDataObject_Handle {
 struct PointerArray;
 
-struct Object
+struct hkSerializeMultiMap_Value
 {
-    uint64_t unk00;
+    uint64_t value_m_addr;
     uint64_t unk08;
-    uint32_t unk10;
+    uint32_t next;
     uint32_t unk14;
 };
 
-struct Table
+struct hkArrayBase
 {
-    Object* entries;
-    int32_t size;
-    uint32_t capacityBits;
+    hkSerializeMultiMap_Value* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserveMore(void*,PointerArray*,uint32_t);
 
-Object* hkArrayBase_expandOne_hkDataObject_Handle(Table* table, void* alloc)
+hkSerializeMultiMap_Value* hkArrayBase_expandOne_hkDataObject_Handle(hkArrayBase* table, void* alloc)
 {
-    if (table->size == (int32_t)(table->capacityBits & 0x3fffffff))
+    if (table->m_size == (int32_t)(table->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, (PointerArray*)table, 0x18);
 
-    Object* slot = &table->entries[table->size];
+    hkSerializeMultiMap_Value* slot = &table->m_data[table->m_size];
     if (slot != 0)
-        slot->unk10 = 0xffffffff;
+        slot->next = 0xffffffff;
 
-    return &table->entries[table->size++];
+    return &table->m_data[table->m_size++];
 }
 }   // namespace ns_hkArrayBase_expandOne_hkDataObject_Handle
 
@@ -1142,27 +1142,27 @@ void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elem
 
 struct Chunk
 {
-    uint64_t first;
+    uint64_t pointer;
     uint64_t second;
 };
 
-struct hkArray
+struct hkArrayBase_hkPackfileData_Chunk
 {
-    Chunk* data;
-    int32_t size;
-    uint32_t capacityAndFlags;
+    Chunk* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayBase_hkPackfileData_Chunk_pushBack(hkArray* array, hkMemoryAllocator& alloc, const Chunk* t)
+void hkArrayBase_hkPackfileData_Chunk_pushBack(hkArrayBase_hkPackfileData_Chunk* array, hkMemoryAllocator& alloc, const Chunk* t)
 {
-    if (array->size == (int32_t)(array->capacityAndFlags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, array, sizeof(Chunk));
 
-    Chunk* slot = array->data + array->size;
+    Chunk* slot = array->m_data + array->m_size;
     if (slot != 0)
         *slot = *t;
 
-    array->size++;
+    array->m_size++;
 }
 }   // namespace ns_hkArrayBase_hkPackfileData_Chunk_pushBack
 
@@ -1171,42 +1171,42 @@ namespace ns_hkArrayBase_hkDataObject_Handle_pushBack {
 struct PointerArray;
 
 
-struct TwoQwordEntryArray
+struct hkArrayBase_hkDataObject_Handle
 {
-    hkDataObject_Handle* data;
-    int32_t size;
-    uint32_t capacityBits;
+    hkDataObject_Handle* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserveMore(void*,PointerArray*,uint32_t);
 
-void hkArrayBase_hkDataObject_Handle_pushBack(TwoQwordEntryArray* array, void* alloc, const hkDataObject_Handle* t)
+void hkArrayBase_hkDataObject_Handle_pushBack(hkArrayBase_hkDataObject_Handle* array, void* alloc, const hkDataObject_Handle* t)
 {
-    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, (PointerArray*)array, 0x10);
 
-    hkDataObject_Handle* slot = array->data + array->size;
+    hkDataObject_Handle* slot = array->m_data + array->m_size;
     if (slot != 0)
         *slot = *t;
 
-    array->size++;
+    array->m_size++;
 }
 }   // namespace ns_hkArrayBase_hkDataObject_Handle_pushBack
 
 // @f4 0x1417dd000  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkDataObjectToNative_PointerInfo_reserve {
-struct HashTable
+struct hkArrayBase_hkDataObjectToNative_PointerInfo
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
+void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArrayBase_hkDataObjectToNative_PointerInfo* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkDataObjectToNative_PointerInfo_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
+HashSlot* hkArrayBase_hkDataObjectToNative_PointerInfo_reserve(hkArrayBase_hkDataObjectToNative_PointerInfo* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -1225,7 +1225,7 @@ HashSlot* hkArrayBase_hkDataObjectToNative_PointerInfo_reserve(HashTable* table,
 // @f4 0x1417dd050  Havok/common/serialize/data/util/hkDataObjectUtil.cpp:329
 namespace ns_Copier_abortDeepCopy {
 struct Object;
-struct Object2;
+struct hkVariant;
 
 struct Object
 {
@@ -1237,32 +1237,32 @@ struct Object
     unsigned char m38; // +0x38
 };
 
-struct Object2
+struct hkVariant
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* m_object; // +0x0
+    void* m_class; // +0x8
 };
 
 void hkMapBase_clear_Copier(void*);
 void hkSerializeMultiMap_clear_hkDataObject_Handle(void*, void*);
 
-void* Copier_abortDeepCopy(Object* apArg1, Object2* apArg2)
+void* Copier_abortDeepCopy(Object* apArg1, hkVariant* apArg2)
 {
     hkSerializeMultiMap_clear_hkDataObject_Handle(&apArg1->m10, apArg2);
     apArg1->m8 = 0;
     hkMapBase_clear_Copier(&apArg1->m38);
-    apArg2->m0 = 0;
-    apArg2->m8 = 0;
+    apArg2->m_object = 0;
+    apArg2->m_class = 0;
     return apArg2;
 }
 }   // namespace ns_Copier_abortDeepCopy
 
 // @f4 0x1417dd0a0  Havok/common/serialize/packfile/hkPackfileData.h:69
 namespace ns_hkPackfileData_addAllocation {
-struct PointerArray {
-    uint64_t* data;
-    uint32_t count;
-    uint32_t capacityBits;
+struct hkArray_void_ptr {
+    uint64_t* m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 struct hkPackfileData {
@@ -1277,23 +1277,23 @@ struct hkPackfileData {
     uint64_t unk40;
     uint64_t m_packfileClassRegistry;
     uint64_t unk50;
-    PointerArray m_memory;
+    hkArray_void_ptr m_memory;
     void addAllocation(uint64_t value);
 };
 
 extern char hkContainerHeapAllocator_s_alloc;
 
-void hkArrayUtil_reserveMore(void* lockBase, PointerArray* array, uint32_t allocatorTag);
+void hkArrayUtil_reserveMore(void* lockBase, hkArray_void_ptr* array, uint32_t allocatorTag);
 
 void hkPackfileData::addAllocation(uint64_t p)
 {
-    PointerArray* array = &m_memory;
+    hkArray_void_ptr* array = &m_memory;
 
-    if (array->count == (array->capacityBits & 0x3fffffff))
+    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 8);
 
-    array->data[(int64_t)(int32_t)array->count] = p;
-    array->count++;
+    array->m_data[(int64_t)(int32_t)array->m_size] = p;
+    array->m_size++;
 }
 }   // namespace ns_hkPackfileData_addAllocation
 
@@ -1411,9 +1411,9 @@ int64_t * hkDataObject_Value_asArray(hkDataObject_Value* argument1,int64_t *argu
 // @f4 0x1417dd200  Havok/common/base/container/pointermap/hkMap.cxx:56
 namespace ns_hkMapBase_clear_int {
 struct Pair;
-struct hkMapBase_hkDataObject_Handle { Pair* m_elem; int m_numElems; int m_hashMod; };   // the members used here
+struct hkMapBase { Pair* m_elem; int m_numElems; int m_hashMod; };   // the members used here
 
-void hkMapBase_clear_int(hkMapBase_hkDataObject_Handle* self)
+void hkMapBase_clear_int(hkMapBase* self)
 {
   int value1;
   int64_t index;
@@ -1437,9 +1437,9 @@ void hkMapBase_clear_int(hkMapBase_hkDataObject_Handle* self)
 // @f4 0x1417dd230  Havok/common/base/container/pointermap/hkMap.cxx:56
 namespace ns_hkMapBase_clear_hkDataObject_Handle_hkMapOperations {
 struct Pair;
-struct hkMapBase_hkDataObject_Handle { Pair* m_elem; int m_numElems; int m_hashMod; };   // the members used here
+struct hkMapBase { Pair* m_elem; int m_numElems; int m_hashMod; };   // the members used here
 
-void hkMapBase_clear_hkDataObject_Handle_hkMapOperations(hkMapBase_hkDataObject_Handle* self)
+void hkMapBase_clear_hkDataObject_Handle_hkMapOperations(hkMapBase* self)
 {
   int value1;
   int64_t index;
@@ -1463,9 +1463,9 @@ void hkMapBase_clear_hkDataObject_Handle_hkMapOperations(hkMapBase_hkDataObject_
 // @f4 0x1417dd260  Havok/common/base/container/pointermap/hkMap.cxx:56
 namespace ns_hkMapBase_clear_Copier {
 struct Pair;
-struct hkMapBase_hkDataObject_Handle { Pair* m_elem; int m_numElems; int m_hashMod; };   // the members used here
+struct hkMapBase { Pair* m_elem; int m_numElems; int m_hashMod; };   // the members used here
 
-void hkMapBase_clear_Copier(hkMapBase_hkDataObject_Handle* self)
+void hkMapBase_clear_Copier(hkMapBase* self)
 {
   int value1;
   int64_t index;
@@ -1488,25 +1488,25 @@ void hkMapBase_clear_Copier(hkMapBase_hkDataObject_Handle* self)
 
 // @f4 0x1417dd290  Havok/common/serialize/util/hkserializemultimap.inl:68
 namespace ns_hkSerializeMultiMap_clear_hkDataObject_Handle {
-struct Object;
+struct hkSerializeMultiMap;
 
-struct Object
+struct hkSerializeMultiMap
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_valueChain_m_size; // +0x8
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
     uint8_t pad11[0xf];
-    unsigned int m20; // +0x20
+    unsigned int m_freeChainStart; // +0x20
 };
 
 void hkMapBase_clear_int(void*);
 
-void hkSerializeMultiMap_clear_hkDataObject_Handle(Object* apArg1)
+void hkSerializeMultiMap_clear_hkDataObject_Handle(hkSerializeMultiMap* apArg1)
 {
-    apArg1->m8 = 0;
+    apArg1->m_valueChain_m_size = 0;
     hkMapBase_clear_int(&apArg1->m10);
-    apArg1->m20 = 0xffffffff;
+    apArg1->m_freeChainStart = 0xffffffff;
 }
 }   // namespace ns_hkSerializeMultiMap_clear_hkDataObject_Handle
 
@@ -1708,37 +1708,37 @@ struct hkMemoryAllocator {
     virtual void blockFree(void* data, uint32_t size);
 };
 
-struct Buffer {
-    void* data;
-    uint32_t flags;
-    int count;
+struct hkMapBase {
+    void* m_elem;
+    uint32_t m_numElems;
+    int m_hashMod;
 };
 
-void hkMapBase_clear_hkDataObject_Handle_hkMapOperations(Buffer* buffer);
+void hkMapBase_clear_hkDataObject_Handle_hkMapOperations(hkMapBase* buffer);
 
-void hkMapBase_clearAndDeallocate_hkDataObject_Handle_hkMapOperations(Buffer* buffer, hkMemoryAllocator* alloc)
+void hkMapBase_clearAndDeallocate_hkDataObject_Handle_hkMapOperations(hkMapBase* buffer, hkMemoryAllocator* alloc)
 {
     hkMapBase_clear_hkDataObject_Handle_hkMapOperations(buffer);
 
-    if ((buffer->flags & 0x80000000) == 0) {
-        uint32_t elementCount = (uint32_t)buffer->count;
+    if ((buffer->m_numElems & 0x80000000) == 0) {
+        uint32_t elementCount = (uint32_t)buffer->m_hashMod;
         ++elementCount;
-        alloc->blockFree(buffer->data, elementCount << 5);
+        alloc->blockFree(buffer->m_elem, elementCount << 5);
     }
 
-    buffer->count = -1;
-    buffer->data = 0;
-    buffer->flags = 0;
+    buffer->m_hashMod = -1;
+    buffer->m_elem = 0;
+    buffer->m_numElems = 0;
 }
 }   // namespace ns_hkMapBase_clearAndDeallocate_hkDataObject_Handle_hkMapOperations
 
 // @f4 0x1417dd4f0  Havok/common/base/container/pointermap/hkMap.cxx:67
 namespace ns_hkMapBase_clearAndDeallocate_Copier {
-struct BuilderState
+struct hkMapBase
 {
-    void* buffer;
-    uint32_t flags;
-    int32_t count;
+    void* m_elem;
+    uint32_t m_numElems;
+    int32_t m_hashMod;
 };
 
 struct hkMemoryAllocator
@@ -1748,21 +1748,21 @@ struct hkMemoryAllocator
     virtual void blockFree(void* buffer, uint32_t bytes) = 0;
 };
 
-void hkMapBase_clear_Copier(BuilderState* state, hkMemoryAllocator* sink);
+void hkMapBase_clear_Copier(hkMapBase* state, hkMemoryAllocator* sink);
 
-void hkMapBase_clearAndDeallocate_Copier(BuilderState* state, hkMemoryAllocator* alloc)
+void hkMapBase_clearAndDeallocate_Copier(hkMapBase* state, hkMemoryAllocator* alloc)
 {
     hkMapBase_clear_Copier(state, alloc);
 
-    if (!(state->flags & 0x80000000))
+    if (!(state->m_numElems & 0x80000000))
     {
-        uint32_t bytes = ((uint32_t)state->count + 1) * 40u;
-        alloc->blockFree(state->buffer, bytes);
+        uint32_t bytes = ((uint32_t)state->m_hashMod + 1) * 40u;
+        alloc->blockFree(state->m_elem, bytes);
     }
 
-    state->count = -1;
-    state->buffer = 0;
-    state->flags = 0;
+    state->m_hashMod = -1;
+    state->m_elem = 0;
+    state->m_numElems = 0;
 }
 }   // namespace ns_hkMapBase_clearAndDeallocate_Copier
 
@@ -1770,33 +1770,33 @@ void hkMapBase_clearAndDeallocate_Copier(BuilderState* state, hkMemoryAllocator*
 namespace ns_hkArray_expandOne_hkDataObject_Handle {
 struct PointerArray;
 
-struct Object {
-    uint64_t unk00;
+struct hkSerializeMultiMap_Value {
+    uint64_t value_m_addr;
     uint64_t unk08;
-    uint32_t unk10;
+    uint32_t next;
     uint32_t unk14;
 };
 
-struct EntryArray {
-    Object* items;
-    int32_t size;
-    uint32_t sizeAndFlags;
+struct hkArray {
+    hkSerializeMultiMap_Value* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,PointerArray*,uint32_t);
 
-Object* hkArray_expandOne_hkDataObject_Handle(EntryArray* array)
+hkSerializeMultiMap_Value* hkArray_expandOne_hkDataObject_Handle(hkArray* array)
 {
-    if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (PointerArray*)array, 0x18);
 
-    Object* slot = &array->items[array->size];
+    hkSerializeMultiMap_Value* slot = &array->m_data[array->m_size];
     if (slot != 0)
-        slot->unk10 = 0xffffffff;
+        slot->next = 0xffffffff;
 
-    Object* result = &array->items[array->size];
-    ++array->size;
+    hkSerializeMultiMap_Value* result = &array->m_data[array->m_size];
+    ++array->m_size;
     return result;
 }
 }   // namespace ns_hkArray_expandOne_hkDataObject_Handle
@@ -1953,10 +1953,10 @@ struct Slot {
     uint64_t unk20;
 };
 
-struct HashTable {
-    Slot* slots;
-    uint32_t unk08;
-    int32_t mask;
+struct hkMapBase {
+    Slot* m_elem;
+    uint32_t m_numElems;
+    int32_t m_hashMod;
 };
 
 struct Key {
@@ -1964,12 +1964,12 @@ struct Key {
     uint64_t key1;
 };
 
-int64_t hkMapBase_findKey_Copier(HashTable* table, const Key* key)
+int64_t hkMapBase_findKey_Copier(hkMapBase* table, const Key* key)
 {
-    int32_t mask = table->mask;
+    int32_t mask = table->m_hashMod;
     if (mask > 0) {
         uint64_t first = key->key0;
-        Slot* slots = table->slots;
+        Slot* slots = table->m_elem;
         uint32_t index = (uint32_t)(first >> 4) * 0x9E3779B1u & (uint32_t)mask;
         while (slots[index].key0 != (uint64_t)-1) {
             Slot* slot = &slots[index];
@@ -2327,7 +2327,7 @@ template <class K, class V, class Map>
 class hkSerializeMultiMap {
 public:
     struct Value {
-        K key;
+        K value_m_addr;
         V value;
         int next;
 
@@ -2493,9 +2493,9 @@ template hkDataObject_Handle hkMapBase<hkDataObject_Handle, hkDataObject_Handle,
 // @f4 0x1417de350  Havok/common/base/container/pointermap/hkMap.h:125
 struct QueryContext
 {
-    uint64_t unk00;
-    uint32_t unk08;
-    int32_t limit;
+    uint64_t m_elem;
+    uint32_t m_numElems;
+    int32_t m_hashMod;
 };
 
 extern "C" int hkMapBase_findKey_hkDataObject_Handle_hkMapOperations(QueryContext* context, void* data);
@@ -2504,7 +2504,7 @@ bool* hkMapBase_hasKey_hkDataObject_Handle(QueryContext* context, bool* output, 
 {
     __m128 scratch = _mm_loadu_ps((const float*)data);
     int value = hkMapBase_findKey_hkDataObject_Handle_hkMapOperations(context, &scratch);
-    *output = value <= context->limit;
+    *output = value <= context->m_hashMod;
     return output;
 }
 
@@ -2515,24 +2515,24 @@ struct Slot {
     uint8_t unk08[0x18];
 };
 
-struct Table {
-    Slot* slots;
-    uint32_t unk08;
-    uint32_t unk0c;
+struct hkMapBase {
+    Slot* m_elem;
+    uint32_t m_numElems;
+    uint32_t m_hashMod;
 };
 
-void hkMapBase_init_hkDataObjectUtil(Table* table, Slot* ptr, uint32_t sizeInBytes)
+void hkMapBase_init_hkDataObjectUtil(hkMapBase* table, Slot* ptr, uint32_t sizeInBytes)
 {
     uint32_t count = sizeInBytes >> 5;
-    table->slots = ptr;
-    table->unk08 = 0x80000000;
+    table->m_elem = ptr;
+    table->m_numElems = 0x80000000;
     uint64_t remaining = count;
-    table->unk0c = count - 1;
+    table->m_hashMod = count - 1;
     if ((int32_t)count > 0)
     {
         uint64_t index = 0;
         do {
-            table->slots[index].unk00 = ~0ull;
+            table->m_elem[index].unk00 = ~0ull;
             ++index;
             --remaining;
         } while (remaining != 0);
@@ -2680,7 +2680,7 @@ public:
     struct Pair
     {
         K key;
-        V value;
+        V val;
     };
     unsigned int insert(hkMemoryAllocator& alloc, K key, V val);
 
@@ -2715,7 +2715,7 @@ unsigned int hkMapBase<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Ha
     }
     m_numElems += isNew;
     m_elem[i].key = key;
-    m_elem[i].value = val;
+    m_elem[i].val = val;
     return isNew;
 }
 }   // namespace ns_hkMapBase_insert_int
@@ -2732,7 +2732,7 @@ public:
     struct Pair
     {
         K key;
-        V value;
+        V val;
     };
     unsigned int insert(hkMemoryAllocator& alloc, K key, V val);
 
@@ -2767,7 +2767,7 @@ unsigned int hkMapBase<hkDataObject_Handle, hkDataObject_Handle, hkMapOperations
     }
     m_numElems += isNew;
     m_elem[i].key = key;
-    m_elem[i].value = val;
+    m_elem[i].val = val;
     return isNew;
 }
 }   // namespace ns_hkMapBase_insert_hkDataObject_Handle_hkMapOperations
@@ -3466,56 +3466,56 @@ struct Chunk
     uint64_t unknown008;
 };
 
-struct Array
+struct hkArray_hkPackfileData_Chunk
 {
-    Chunk* entries;
-    int32_t count;
-    int32_t capacityAndFlags;
+    Chunk* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-void hkArrayUtil_reserveMore(unsigned char* allocator, Array* array, int entrySize);
+void hkArrayUtil_reserveMore(unsigned char* allocator, hkArray_hkPackfileData_Chunk* array, int entrySize);
 
-void hkArray_hkPackfileData_Chunk_hkContainerHeapAllocator_pushBack(Array* array, const Chunk* e)
+void hkArray_hkPackfileData_Chunk_hkContainerHeapAllocator_pushBack(hkArray_hkPackfileData_Chunk* array, const Chunk* e)
 {
-    if (array->count == (array->capacityAndFlags & 0x3fffffff))
+    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(Chunk));
-    Chunk* entry = array->entries + array->count;
+    Chunk* entry = array->m_data + array->m_size;
     if (entry != nullptr)
     {
         entry->pointer = e->pointer;
         entry->unknown008 = e->unknown008;
     }
-    array->count++;
+    array->m_size++;
 }
 }   // namespace ns_hkArray_hkPackfileData_Chunk_hkContainerHeapAllocator_pushBack
 
 // @f4 0x1417ded60  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkDataObject_Handle_hkContainerHeapAllocator_pushBack {
 
-struct Array
+struct hkArray_hkDataObject_Handle
 {
-    hkDataObject_Handle* entries;
-    int32_t count;
-    int32_t capacityAndFlags;
+    hkDataObject_Handle* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-void hkArrayUtil_reserveMore(unsigned char* allocator, Array* array, int entrySize);
+void hkArrayUtil_reserveMore(unsigned char* allocator, hkArray_hkDataObject_Handle* array, int entrySize);
 
-void hkArray_hkDataObject_Handle_hkContainerHeapAllocator_pushBack(Array* array, const hkDataObject_Handle* e)
+void hkArray_hkDataObject_Handle_hkContainerHeapAllocator_pushBack(hkArray_hkDataObject_Handle* array, const hkDataObject_Handle* e)
 {
-    if (array->count == (array->capacityAndFlags & 0x3fffffff))
+    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(hkDataObject_Handle));
-    hkDataObject_Handle* entry = array->entries + array->count;
+    hkDataObject_Handle* entry = array->m_data + array->m_size;
     if (entry != nullptr)
     {
         entry->p0 = e->p0;
         entry->p1 = e->p1;
     }
-    array->count++;
+    array->m_size++;
 }
 }   // namespace ns_hkArray_hkDataObject_Handle_hkContainerHeapAllocator_pushBack
 
@@ -3951,7 +3951,7 @@ struct hkResult
 {
     enum Result { RESULT_SUCCESS = 0, RESULT_FAILURE = 1 };
 
-    int m_result;
+    int m_enum;
 };
 
 struct hkDataObject_Handle
@@ -4472,7 +4472,7 @@ struct hkPackfileData {
             uint16_t strong;
             uint16_t weak;
         };
-    } refCount;
+    } m_memSizeAndRefCount;
     uint8_t unk0c[0x44];
     uint32_t m_destructorsEnabled;
     uint8_t unk54[0x0c];
@@ -4488,10 +4488,10 @@ struct hkVariant {
 
 struct Copier {
     uint8_t unk00[0x68];
-    const hkClassNameRegistry* classReg;
-    hkPackfileData* trackedData;
-    uint32_t allocatedOnHeap;
-    uint32_t destroyOnCopy;
+    const hkClassNameRegistry* m_classReg;
+    hkPackfileData* m_trackedData;
+    uint32_t m_allocatedOnHeap;
+    uint32_t m_destroyOnCopy;
 };
 
 struct ObjectResource;
@@ -4514,10 +4514,10 @@ static inline void ReleaseRef(hkPackfileData* object)
 {
     uint32_t newValue;
     for (;;) {
-        uint32_t oldValue = object->refCount.value;
+        uint32_t oldValue = object->m_memSizeAndRefCount.value;
         uint32_t diff = (oldValue - 1) ^ oldValue;
         newValue = (diff & 0xffffu) ^ oldValue;
-        if (_InterlockedCompareExchange((long*)&object->refCount.value, (long)newValue, (long)oldValue) == (long)oldValue)
+        if (_InterlockedCompareExchange((long*)&object->m_memSizeAndRefCount.value, (long)newValue, (long)oldValue) == (long)oldValue)
             break;
     }
     if ((newValue & 0xffffu) == 0)
@@ -4530,21 +4530,21 @@ ObjectResource* Copier_toObject(Copier* copier, const void* obj, const hkTypeInf
     void* memory = AllocateMemory(0xa8);
     hkPackfileData* data = memory ? hkPackfileData_ctor(memory, 0) : 0;
 
-    hkPackfileData* oldData = copier->trackedData;
-    if (oldData != 0 && oldData != data && oldData->refCount.weak != 0)
+    hkPackfileData* oldData = copier->m_trackedData;
+    if (oldData != 0 && oldData != data && oldData->m_memSizeAndRefCount.weak != 0)
         ReleaseRef(oldData);
 
-    copier->trackedData = data;
+    copier->m_trackedData = data;
 
     hkVariant ret;
     Copier_deepCopyToNative(copier, &ret, obj);
 
     if (ret.m_object == 0) {
-        copier->trackedData->m_destructorsEnabled = 0;
-        hkPackfileData* old = copier->trackedData;
-        if (old != 0 && old->refCount.weak != 0)
+        copier->m_trackedData->m_destructorsEnabled = 0;
+        hkPackfileData* old = copier->m_trackedData;
+        if (old != 0 && old->m_memSizeAndRefCount.weak != 0)
             ReleaseRef(old);
-        copier->trackedData = 0;
+        copier->m_trackedData = 0;
         return 0;
     }
 
@@ -4554,18 +4554,18 @@ ObjectResource* Copier_toObject(Copier* copier, const void* obj, const hkTypeInf
     void* resourceMemory = AllocateMemory(0x30);
     ObjectResource* resource = resourceMemory ? hkObjectResource_ctor(resourceMemory, &ret) : 0;
 
-    hkObjectResource_setClassNameRegistry(resource, copier->classReg);
+    hkObjectResource_setClassNameRegistry(resource, copier->m_classReg);
     hkObjectResource_setTypeInfoRegistry(resource, typeReg);
 
-    hkPackfileData* tracked = copier->trackedData;
+    hkPackfileData* tracked = copier->m_trackedData;
     tracked->m_destructorsEnabled = 0;
     tracked->m_memory_m_size = 0;
     tracked->m_chunks_m_size = 0;
-    oldData = copier->trackedData;
-    if (oldData != 0 && oldData->refCount.weak != 0)
+    oldData = copier->m_trackedData;
+    if (oldData != 0 && oldData->m_memSizeAndRefCount.weak != 0)
         ReleaseRef(oldData);
 
-    copier->trackedData = 0;
+    copier->m_trackedData = 0;
     return resource;
 }
 }   // namespace ns_Copier_toObject

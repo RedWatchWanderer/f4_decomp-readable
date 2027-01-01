@@ -122,9 +122,9 @@ public:
 	RefHandle GetHandle();
 	void SetLinkedRef(TESObjectREFR* apRef, BGSKeyword* apKeyword);
 
-	uint64_t unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;
-	uint64_t unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8, unk0c0, unk0c8;
-	uint64_t unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8;
+	uint64_t unk030, unk038, unk040, unk048, unk050, unk058, mLock, pSinksA_pBuffer, unk070, unk078;
+	uint64_t pPendingRegistersA_pBuffer, unk088, unk090, pPendingUnregistersA_pBuffer, unk0a0, unk0a8, unk0b0, pParentCell, unk0c0, unk0c8;
+	uint64_t unk0d0, unk0d8, data_pObjectReference, unk0e8, pLoadedData, pInventoryList;
 	ExtraDataList* spExtraList;   // 0x100
 	uint64_t unk108;
 };
@@ -505,7 +505,7 @@ public:
 	unsigned int uiNumTargets;
 	unsigned short usIndex;
 	unsigned char bInitialized;
-	unsigned char eState;   // 0x1f
+	unsigned char cState;   // 0x1f
 };
 
 class BGSStoryEvent
@@ -523,7 +523,7 @@ public:
 	BGSQuestInstanceText();
 	void LoadGame(BGSLoadFormBuffer* apBuffer);
 
-	uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
+	uint64_t unk00, StringDataA_pBuffer, unk10, unk18, ValueDataA_pBuffer, unk28, unk30, unk38;
 };
 
 
@@ -537,27 +537,27 @@ public:
 	BGSQuestObjective* GetObjective(unsigned int auiIndex);
 	void StartUp();
 
-	uint64_t unk020, unk028, unk030;
+	uint64_t unk020, unk028, strFullName;
 	BSTArray<BGSQuestInstanceText*, BSTArrayHeapAllocator> InstanceDataA;   // 0x38
 	unsigned int uiCurrentInstanceID;   // 0x50
-	uint64_t unk058, unk060, unk068;
+	uint64_t FileOffsetA_pBuffer, unk060, unk068;
 	BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator> pAliasesA;   // 0x70
 	BSTHashMap<unsigned int, BGSLocation*, BSTDefaultScatterTable> pAliasedLocMap;   // 0x88
 	BSTArray<BSTSmallArray<RefHandle, 1>, BSTArrayHeapAllocator> hAliasedHandlesA;   // 0xb8
 	BSReadWriteLock AliasAccessLock;   // 0xd0
-	uint64_t unk0d8, unk0e0, unk0e8;
+	uint64_t pNonDormantLocation, pQuestCompleteXPGlobal, cSWFFile;
 	QUEST_DATA data;   // 0xf0
 	unsigned int uiEventID;   // 0xf8
 	BSTArray<TESQuestStage*, BSTArrayHeapAllocator> m_listStages;   // 0x100
 	BSTArray<BGSQuestObjective*, BSTArrayHeapAllocator> m_listObjectives;   // 0x118
-	uint64_t unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178, unk180, unk188;
-	uint64_t unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8, unk1e0, unk1e8;
+	uint64_t unk130, StageTable_pTableA, unk140, unk148, unk150, ObjectiveTable_pTableA, unk160, unk168, unk170, AliasesTable_pTableA, unk180, unk188;
+	uint64_t objConditions, StoryManagerConditions, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8, unk1e0, unk1e8;
 	uint64_t unk1f0, unk1f8, unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238, unk240, unk248;
-	uint64_t unk250, unk258, unk260, unk268, unk270, unk278, unk280, unk288, unk290, unk298, unk2a0, unk2a8;
+	uint64_t unk250, unk258, unk260, unk268, unk270, unk278, unk280, unk288, ScenesA_pBuffer, unk298, unk2a0, pTextGlobalA;
 	unsigned int uiTotalRefsAliased;   // 0x2b0
 	unsigned short usCurrentStage;     // 0x2b4
 	bool bAlreadyRun;                  // 0x2b6
-	uint64_t unk2b8, unk2c0;
+	uint64_t cFormEditorID_pString, unk2c0;
 	const BGSStoryEvent* pStartEventData;   // 0x2c8
 	uint64_t spPromoteTask;   // 0x2d0
 	BSTArray<RefHandle, BSTArrayHeapAllocator> PromotedRefsArray;   // 0x2d8
@@ -622,7 +622,7 @@ void TESQuest::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 			apLoadGameBuffer->LoadData(estate);
 			BGSQuestObjective* pobjective = GetObjective(iindex);
 			if (pobjective)
-				pobjective->eState = static_cast<unsigned char>(estate);
+				pobjective->cState = static_cast<unsigned char>(estate);
 		}
 	}
 

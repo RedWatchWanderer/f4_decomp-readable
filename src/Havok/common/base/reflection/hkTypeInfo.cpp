@@ -11,14 +11,14 @@ namespace ns_hkTypeInfo_cleanupLoadedObject {
 struct hkTypeInfo
 {
     uint8_t unknown000[0x18];
-    void (*cleanupFunction)(void*);
+    void (*m_cleanupLoadedObjectFunction)(void*);
 
     void cleanupLoadedObject(void* object) const;
 };
 
 void hkTypeInfo::cleanupLoadedObject(void* ptr) const
 {
-    void (*callback)(void*) = cleanupFunction;
+    void (*callback)(void*) = m_cleanupLoadedObjectFunction;
     if (callback != NULL)
         callback(ptr);
 }
@@ -28,12 +28,12 @@ void hkTypeInfo::cleanupLoadedObject(void* ptr) const
 struct CallbackHolder
 {
     uint8_t unknown000[0x10];
-    void (*callback)(void*, uint32_t);
+    void (*m_finishLoadedObjectFunction)(void*, uint32_t);
 };
 
 void hkTypeInfo_finishLoadedObject(CallbackHolder* holder, void* context, uint32_t value)
 {
-    void (*callback)(void*, uint32_t) = holder->callback;
+    void (*callback)(void*, uint32_t) = holder->m_finishLoadedObjectFunction;
     if (callback != NULL)
         callback(context, value);
 }

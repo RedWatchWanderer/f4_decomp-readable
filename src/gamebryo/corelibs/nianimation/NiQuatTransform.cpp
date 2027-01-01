@@ -281,21 +281,21 @@ struct NiPoint3 {
   }
 };
 struct NiMatrix3 {
-  __m128 rows[3];
+  __m128 m_pEntry[3];
   void rotate(const NiPoint3 &point, __m128 &out) const {
-    out.m128_f32[0] = point.x * rows[0].m128_f32[0] +
-                      point.y * rows[1].m128_f32[0] +
-                      point.z * rows[2].m128_f32[0];
-    out.m128_f32[1] = point.x * rows[0].m128_f32[1] +
-                      point.y * rows[1].m128_f32[1] +
-                      point.z * rows[2].m128_f32[1];
-    out.m128_f32[2] = point.x * rows[0].m128_f32[2] +
-                      point.y * rows[1].m128_f32[2] +
-                      point.z * rows[2].m128_f32[2];
+    out.m128_f32[0] = point.x * m_pEntry[0].m128_f32[0] +
+                      point.y * m_pEntry[1].m128_f32[0] +
+                      point.z * m_pEntry[2].m128_f32[0];
+    out.m128_f32[1] = point.x * m_pEntry[0].m128_f32[1] +
+                      point.y * m_pEntry[1].m128_f32[1] +
+                      point.z * m_pEntry[2].m128_f32[1];
+    out.m128_f32[2] = point.x * m_pEntry[0].m128_f32[2] +
+                      point.y * m_pEntry[1].m128_f32[2] +
+                      point.z * m_pEntry[2].m128_f32[2];
   }
 };
 struct NiQuaternion {
-  float w, x, y, z;
+  float m_fW, m_fX, m_fY, m_fZ;
   NiQuaternion &NiQuaternion_operator_mul_assign(const NiQuaternion &);
   void ToRotation(NiMatrix3 &) const;
 };
@@ -303,13 +303,13 @@ extern const NiPoint3 NiQuatTransform_INVALID_TRANSLATE;
 extern const NiQuaternion NiQuatTransform_INVALID_ROTATE;
 extern const NiMatrix3 NiMatrix3_IDENTITY;
 struct NiQuatTransform {
-  NiPoint3 translation;
-  NiQuaternion rotation;
-  float scale;
+  NiPoint3 m_kTranslate;
+  NiQuaternion m_kRotate;
+  float m_fScale;
   NiQuatTransform() {
-    translation = NiQuatTransform_INVALID_TRANSLATE;
-    rotation = NiQuatTransform_INVALID_ROTATE;
-    scale = -FLT_MAX;
+    m_kTranslate = NiQuatTransform_INVALID_TRANSLATE;
+    m_kRotate = NiQuatTransform_INVALID_ROTATE;
+    m_fScale = -FLT_MAX;
   }
   NiQuatTransform HierApply(const NiQuatTransform &) const;
 };
@@ -317,36 +317,36 @@ NiQuatTransform
 NiQuatTransform::HierApply(const NiQuatTransform &kTransform) const {
   NiQuatTransform result;
   float factor = 1.0f;
-  if (scale != -FLT_MAX && kTransform.scale != -FLT_MAX) {
-    factor = scale * kTransform.scale;
-    result.scale = factor;
+  if (m_fScale != -FLT_MAX && kTransform.m_fScale != -FLT_MAX) {
+    factor = m_fScale * kTransform.m_fScale;
+    result.m_fScale = factor;
   } else
-    result.scale = -FLT_MAX;
+    result.m_fScale = -FLT_MAX;
 
   NiMatrix3 kRotate = NiMatrix3_IDENTITY;
-  if (rotation.x != -FLT_MAX && kTransform.rotation.x != -FLT_MAX) {
-    NiQuaternion product = rotation;
-    NiQuaternion q = product.NiQuaternion_operator_mul_assign(kTransform.rotation);
-    float inverse = 1.0f / sqrtf(q.x * q.x + q.w * q.w + q.y * q.y + q.z * q.z);
-    result.rotation.w = q.w * inverse;
-    result.rotation.x = q.x * inverse;
-    result.rotation.y = q.y * inverse;
-    result.rotation.z = q.z * inverse;
-    rotation.ToRotation(kRotate);
+  if (m_kRotate.m_fX != -FLT_MAX && kTransform.m_kRotate.m_fX != -FLT_MAX) {
+    NiQuaternion product = m_kRotate;
+    NiQuaternion q = product.NiQuaternion_operator_mul_assign(kTransform.m_kRotate);
+    float inverse = 1.0f / sqrtf(q.m_fX * q.m_fX + q.m_fW * q.m_fW + q.m_fY * q.m_fY + q.m_fZ * q.m_fZ);
+    result.m_kRotate.m_fW = q.m_fW * inverse;
+    result.m_kRotate.m_fX = q.m_fX * inverse;
+    result.m_kRotate.m_fY = q.m_fY * inverse;
+    result.m_kRotate.m_fZ = q.m_fZ * inverse;
+    m_kRotate.ToRotation(kRotate);
   } else
-    result.rotation.x = -FLT_MAX;
+    result.m_kRotate.m_fX = -FLT_MAX;
 
-  if (translation.x != -FLT_MAX && kTransform.translation.x != -FLT_MAX) {
+  if (m_kTranslate.x != -FLT_MAX && kTransform.m_kTranslate.x != -FLT_MAX) {
     __m128 rotated;
-    kRotate.rotate(kTransform.translation, rotated);
+    kRotate.rotate(kTransform.m_kTranslate, rotated);
     __m128 scaled =
         _mm_mul_ps(_mm_load_ps(rotated.m128_f32), _mm_set1_ps(factor));
-    NiPoint3 translated = {translation.x + scaled.m128_f32[0],
-                           translation.y + scaled.m128_f32[1],
-                           translation.z + scaled.m128_f32[2]};
-    result.translation = translated;
+    NiPoint3 translated = {m_kTranslate.x + scaled.m128_f32[0],
+                           m_kTranslate.y + scaled.m128_f32[1],
+                           m_kTranslate.z + scaled.m128_f32[2]};
+    result.m_kTranslate = translated;
   } else
-    result.translation.x = -FLT_MAX;
+    result.m_kTranslate.x = -FLT_MAX;
   return result;
 }
 }   // namespace ns_NiQuatTransform_HierApply

@@ -32,9 +32,9 @@ struct GridSettings
     bool releaseSharedCells;
 };
 
-struct ArraySize
+struct BSTArrayBase
 {
-    uint32_t count;
+    uint32_t iSize;
 };
 
 struct GridEntries
@@ -42,19 +42,19 @@ struct GridEntries
     void* entries;
     uint32_t capacity;
     uint32_t allocatorFlags;
-    ArraySize size;
+    BSTArrayBase size;
 };
 
 struct GridCellArray
 {
     const void* dispatch;
-    uint32_t width;
-    uint32_t height;
+    uint32_t iCenterX;
+    uint32_t iCenterY;
     uint64_t gridOrigin;
-    GridCell** cells;
+    GridCell** pGridCellA;
     void* cellState;
-    GridEntries activeEntries;
-    GridEntries pendingEntries;
+    GridEntries QueuedAttachA;
+    GridEntries QueuedDetachA;
 };
 
 extern const void* GridCellArray_vftable[];
@@ -68,7 +68,7 @@ void TESObjectCELL_KillStatics();
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 void BSTArrayHeapAllocator_Deallocate(GridEntries* entries);
-void BSTArrayBase_dtor(ArraySize* size);
+void BSTArrayBase_dtor(BSTArrayBase* size);
 void BSTArrayHeapAllocator_dtor(GridEntries* entries);
 
 inline void DestroyEntries(GridEntries& entries)
@@ -76,7 +76,7 @@ inline void DestroyEntries(GridEntries& entries)
     if (entries.entries)
     {
         BSTArrayHeapAllocator_Deallocate(&entries);
-        entries.size.count = 0;
+        entries.size.iSize = 0;
     }
     BSTArrayBase_dtor(&entries.size);
     BSTArrayHeapAllocator_dtor(&entries);
@@ -89,13 +89,13 @@ void GridCellArray_dtor(GridCellArray* grid)
     if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->releaseSharedCells)
         TESObjectCELL_KillStatics();
 
-    GridCell** cells = grid->cells;
+    GridCell** cells = grid->pGridCellA;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, cells, false);
 
-    DestroyEntries(grid->pendingEntries);
-    DestroyEntries(grid->activeEntries);
+    DestroyEntries(grid->QueuedDetachA);
+    DestroyEntries(grid->QueuedAttachA);
     return GridArray_dtor(grid);
 }
 }   // namespace ns_GridCellArray_dtor
@@ -107,18 +107,18 @@ class TESObjectCELL;
 struct GridCellArray
 {
     virtual ~GridCellArray();
-    int32_t centerX;
-    int32_t centerY;
-    uint32_t length;
-    TESObjectCELL** cells;
+    int32_t iCenterX;
+    int32_t iCenterY;
+    uint32_t iDimension;
+    TESObjectCELL** pGridCellA;
 
     TESObjectCELL** GridCellArray_Get(uint32_t x, uint32_t y) const;
 };
 
 TESObjectCELL** GridCellArray::GridCellArray_Get(uint32_t aiX, uint32_t aiY) const
 {
-    if (aiX < length && aiY < length)
-        return &cells[aiX * length + aiY];
+    if (aiX < iDimension && aiY < iDimension)
+        return &pGridCellA[aiX * iDimension + aiY];
     return nullptr;
 }
 }   // namespace ns_GridCellArray_Get
@@ -167,17 +167,17 @@ struct Self
     virtual void V6();
 
     uint8_t  m_auGap08[8];
-    uint32_t m_uWidth10;
+    uint32_t iDimension;
     uint8_t  m_auGap14[4];
-    void**   m_pData18;
+    void**   pGridCellA;
 };
 
 void GridCellArray_Set_TESObjectCELL(Self* self, uint32_t aiX, uint32_t aiY, void* apCell)
 {
     if (apCell)
     {
-        void** p = (aiX < self->m_uWidth10 && aiY < self->m_uWidth10)
-                 ? &self->m_pData18[aiX * self->m_uWidth10 + aiY]
+        void** p = (aiX < self->iDimension && aiY < self->iDimension)
+                 ? &self->pGridCellA[aiX * self->iDimension + aiY]
                  : NULL;
         *p = apCell;
     }
@@ -191,17 +191,17 @@ void GridCellArray_Set_TESObjectCELL(Self* self, uint32_t aiX, uint32_t aiY, voi
 namespace ns_GridCellArray_GetAttached {
 struct TESObjectCELL {
     uint8_t pad00[0x44];
-    uint8_t cellState;
+    uint8_t cCellState;
 };
 
 struct CellGrid {
-    uint32_t length;
-    TESObjectCELL** cells;
+    uint32_t iDimension;
+    TESObjectCELL** pGridCellA;
 
     TESObjectCELL** GetSlot(uint32_t x, uint32_t y)
     {
-        if (x < length && y < length) {
-            return &cells[y + length * x];
+        if (x < iDimension && y < iDimension) {
+            return &pGridCellA[y + iDimension * x];
         }
         return 0;
     }
@@ -217,7 +217,7 @@ bool GridCellArray::GetAttached(uint32_t aiX, uint32_t aiY)
 {
     TESObjectCELL* cell = *grid.GetSlot(aiX, aiY);
     if (cell != 0) {
-        return cell->cellState == 8;
+        return cell->cCellState == 8;
     }
     return false;
 }
@@ -227,27 +227,27 @@ bool GridCellArray::GetAttached(uint32_t aiX, uint32_t aiY)
 struct Cell_1401d2df0
 {
     char pad00[0x44];
-    uint8_t state;              // 0x44
+    uint8_t cCellState;              // 0x44
 };
 
 struct Grid_1401d2df0
 {
     char pad00[0x10];
-    uint32_t dimension;         // 0x10
+    uint32_t iDimension;         // 0x10
     char pad14[4];
-    Cell_1401d2df0** cells;     // 0x18
+    Cell_1401d2df0** pGridCellA;     // 0x18
 
     bool GridCellArray_HasAllCellsLoaded();
 };
 
 bool Grid_1401d2df0::GridCellArray_HasAllCellsLoaded()
 {
-    uint32_t uicount = dimension * dimension;
+    uint32_t uicount = iDimension * iDimension;
     bool ready = true;
     for (uint32_t i = 0; i < uicount && ready; ++i)
     {
-        Cell_1401d2df0* cell = cells[i];
-        if (!cell || cell->state != 4)
+        Cell_1401d2df0* cell = pGridCellA[i];
+        if (!cell || cell->cCellState != 4)
             ready = false;
     }
     return ready;
@@ -336,8 +336,8 @@ struct GridPosition {
 
 struct GridMover {
     uint8_t unk00[0x58];
-    GridPosition position;
-    bool moving;
+    GridPosition WorldCenter;
+    bool bLandAttached;
 };
 
 bool GridArray_SetCenter(GridMover* mover, int32_t cellX, int32_t cellY);
@@ -346,11 +346,11 @@ void TESObjectCELL_MoveExteriorWorld(GridPosition* position);
 // Moves to the given cell (4096 units per cell); false when the cell did not change.
 bool GridCellArray_SetCenter(GridMover* mover, int32_t aiX, int32_t aiY) {
     if (GridArray_SetCenter(mover, aiX, aiY)) {
-        mover->position.x = static_cast<float>(aiX << 12);
-        mover->position.y = static_cast<float>(aiY << 12);
-        mover->position.z = 0.0f;
-        TESObjectCELL_MoveExteriorWorld(&mover->position);
-        mover->moving = false;
+        mover->WorldCenter.x = static_cast<float>(aiX << 12);
+        mover->WorldCenter.y = static_cast<float>(aiY << 12);
+        mover->WorldCenter.z = 0.0f;
+        TESObjectCELL_MoveExteriorWorld(&mover->WorldCenter);
+        mover->bLandAttached = false;
         return true;
     }
     return false;
@@ -1041,25 +1041,25 @@ uint32_t AddUnique_GridCellArray_QueuedAttach_BSTArrayHeapAllocator(KeyedArray* 
 // @f4 0x1401d4080  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_GridCellArray_QueuedDetach_BSTArrayHeapAllocator {
 // Keyed slot: the key and its value.
-struct KeyedSlot
+struct GridCellArray_QueuedDetach
 {
-    void* key;
+    void* pCell;
     void* value;  // 0x08
 };
 
 // Array of keyed slots.
-struct KeyedSlotArray
+struct BSTArray_GridCellArray_QueuedDetach
 {
-    KeyedSlot* data;
+    GridCellArray_QueuedDetach* pBuffer;
     uint64_t capacity;  // 0x08
-    uint32_t size;      // 0x10
+    uint32_t iSize;      // 0x10
 
     int Find(void* const& key) const
     {
         int index = -1;
-        for (uint32_t i = 0; i < size && index == -1; ++i)
+        for (uint32_t i = 0; i < iSize && index == -1; ++i)
         {
-            if (data[i].key == key)
+            if (pBuffer[i].pCell == key)
                 index = i;
         }
         return index;
@@ -1068,10 +1068,10 @@ struct KeyedSlotArray
     int AddUnique_GridCellArray_QueuedDetach_BSTArrayHeapAllocator(void* const& key);
 };
 
-int BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Add(KeyedSlotArray* slots, void* const& key);
+int BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Add(BSTArray_GridCellArray_QueuedDetach* slots, void* const& key);
 
 // Index of the slot with the key, adding one when there is none.
-int KeyedSlotArray::AddUnique_GridCellArray_QueuedDetach_BSTArrayHeapAllocator(void* const& arValue)
+int BSTArray_GridCellArray_QueuedDetach::AddUnique_GridCellArray_QueuedDetach_BSTArrayHeapAllocator(void* const& arValue)
 {
     int index = Find(arValue);
     if (index == -1)
@@ -1082,28 +1082,28 @@ int KeyedSlotArray::AddUnique_GridCellArray_QueuedDetach_BSTArrayHeapAllocator(v
 
 // @f4 0x1401d4140  bscore/bstarrayalg.h:197
 namespace ns_Find_QueuedAttach_TESObjectCELL {
-struct SearchEntry
+struct GridCellArray_QueuedAttach
 {
-    void* value;
+    void* pCell;
     uint8_t unknown008[0x8];
 };
 
-struct SearchArray
+struct BSTArray_GridCellArray_QueuedAttach
 {
-    SearchEntry* entries;
+    GridCellArray_QueuedAttach* pBuffer;
     uint8_t unknown008[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
-int Find_QueuedAttach_TESObjectCELL(SearchArray* arArray, SearchValue* arValue, uint32_t aiStartIndex)
+int Find_QueuedAttach_TESObjectCELL(BSTArray_GridCellArray_QueuedAttach* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     int result = -1;
     for (; aiStartIndex < count; ++aiStartIndex)
     {
         if (result != -1)
             break;
-        if (arArray->entries[aiStartIndex].value == arValue->value)
+        if (arArray->pBuffer[aiStartIndex].pCell == arValue->value)
             result = (int)aiStartIndex;
     }
     return result;
@@ -1141,26 +1141,26 @@ uint32_t Find_GridCellArray_QueuedAttach_ArrayEqualFunctor(const KeyArray* array
 
 // @f4 0x1401d41e0  bscore/bstarrayalg.h:220
 namespace ns_Find_GridCellArray_QueuedAttach_BSTArray {
-struct Entry
+struct GridCellArray_QueuedAttach
 {
-    void* value;
+    void* pCell;
     uint8_t unknown008[0x8];
 };
 
-struct SearchArray
+struct BSTArray_GridCellArray_QueuedAttach
 {
-    Entry* entries;
+    GridCellArray_QueuedAttach* pBuffer;
     uint8_t unknown008[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
-int Find_GridCellArray_QueuedAttach_BSTArray(SearchArray* arArray, SearchValue* arValue)
+int Find_GridCellArray_QueuedAttach_BSTArray(BSTArray_GridCellArray_QueuedAttach* arArray, SearchValue* arValue)
 {
     int found = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = 0; i < count && found == -1; ++i)
     {
-        if (arArray->entries[i].value == arValue->value)
+        if (arArray->pBuffer[i].pCell == arValue->value)
             found = (int)i;
     }
     return found;
@@ -1169,15 +1169,15 @@ int Find_GridCellArray_QueuedAttach_BSTArray(SearchArray* arArray, SearchValue* 
 
 // @f4 0x1401d4230  bscore/bstarrayalg.h:197
 namespace ns_Find_GridCellArray_QueuedDetach_ArrayEqualFunctor {
-struct KeyedEntry
+struct GridCellArray_QueuedDetach
 {
-    const void* key;
+    const void* pCell;
     void* value;
 };
 
 struct KeyedArray
 {
-    const KeyedEntry* entries;
+    const GridCellArray_QueuedDetach* entries;
     uint32_t capacity;
     uint32_t growth;
     uint32_t count;
@@ -1189,7 +1189,7 @@ uint32_t Find_GridCellArray_QueuedDetach_ArrayEqualFunctor(const KeyedArray* arA
     const uint32_t count = arArray->count;
     for (uint32_t index = aiStartIndex; index < count && found == UINT32_MAX; ++index)
     {
-        if (arArray->entries[index].key == arValue)
+        if (arArray->entries[index].pCell == arValue)
         {
             found = index;
         }

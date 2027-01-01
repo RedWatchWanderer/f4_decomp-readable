@@ -65,7 +65,7 @@ class NiLight : public NiAVObject {
     NiColor m_kSpec;
     float m_fDimmer;
     NiPoint3A m_kWorldPosition;
-    uint64_t lightingState;
+    uint64_t m_pvRendererData;
 };
 
 class NiPointLight : public NiLight {
@@ -92,14 +92,14 @@ public:
 private:
     void CopyMembers(NiSpotLight* clone, NiCloningProcess& process) {
         NiPointLight::CopyMembers(clone, process);
-        clone->m_kWorldDirection = m_kWorldDirection;
-        clone->m_fSpotAngle = m_fSpotAngle;
+        clone->m_kWorldDir = m_kWorldDir;
+        clone->m_fOuterSpotAngle = m_fOuterSpotAngle;
         clone->m_fInnerSpotAngle = m_fInnerSpotAngle;
         clone->m_fSpotExponent = m_fSpotExponent;
     }
 
-    NiPoint3 m_kWorldDirection;
-    float m_fSpotAngle;
+    NiPoint3 m_kWorldDir;
+    float m_fOuterSpotAngle;
     float m_fInnerSpotAngle;
     float m_fSpotExponent;
 };

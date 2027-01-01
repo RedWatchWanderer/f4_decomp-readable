@@ -306,7 +306,7 @@ class hknpConstraintManager
 {
 public:
     unsigned char m_pad_0000[0x20];         // +0x00
-    unsigned int m_numConstraints;          // +0x20
+    unsigned int m_numAllocatedConstraints;          // +0x20
 };
 
 class hknpWorld
@@ -338,6 +338,6 @@ unsigned int hknpWorld::getNumConstraints() const
 {
     ReadAccess kAccess(m_threadSafetyCheck);
 
-    return m_constraintManager.m_numConstraints;
+    return m_constraintManager.m_numAllocatedConstraints;
 }
 }   // namespace ns_hknpWorld_getNumConstraints

@@ -172,7 +172,7 @@ void hkbnpRagdollPoweredConstraintController::updateJointMotors(
 
 // @f4 0x1419c10c0  Havok/physics/physics/dynamics/world/hknpWorld.inl:355
 namespace ns_hknpWorld_isConstraintEnabled {
-struct hknpConstraintId
+struct hkHandle_unsigned_int_2147483647_hknpConstraintIdDiscriminant
 {
     unsigned int m_value;
 };
@@ -188,7 +188,7 @@ class hknpConstraintManager
 {
 public:
     unsigned char m_padding00_08[0x08];
-    hknpConstraint* m_constraints;
+    hknpConstraint* m_constraintBuffer;
 };
 
 
@@ -216,11 +216,11 @@ public:
     unsigned char m_padding128_690[0x690 - 0x120 - sizeof(hknpConstraintManager)];
     mutable hknpThreadSafetyCheck m_threadSafetyCheck;
 
-    bool isConstraintEnabled(hknpConstraintId constraintId) const;
+    bool isConstraintEnabled(hkHandle_unsigned_int_2147483647_hknpConstraintIdDiscriminant constraintId) const;
 };
 
 // src: PC_PDB_2019 0x1419c10c0
-bool hknpWorld::isConstraintEnabled(hknpConstraintId constraintId) const
+bool hknpWorld::isConstraintEnabled(hkHandle_unsigned_int_2147483647_hknpConstraintIdDiscriminant constraintId) const
 {
     bool enabled;
     const hknpConstraint* constraint;
@@ -231,7 +231,7 @@ bool hknpWorld::isConstraintEnabled(hknpConstraintId constraintId) const
             {
                 hknpReadAccessGuard guard3(m_threadSafetyCheck);
             }
-            constraint = &m_constraintManager.m_constraints[constraintId.m_value];
+            constraint = &m_constraintManager.m_constraintBuffer[constraintId.m_value];
         }
         enabled = !((constraint->m_flags >> 2) & 1);
     }

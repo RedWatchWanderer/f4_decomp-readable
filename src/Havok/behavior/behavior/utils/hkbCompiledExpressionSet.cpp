@@ -662,12 +662,12 @@ public:
     void getVariables(hkPointerMap<int, bool, hkContainerHeapAllocator>& variables) const;
     char pad[0x10];
     Token* m_rpn;    // 0x10
-    int m_rpnSize;   // 0x18
+    int m_rpn_m_size;   // 0x18
 };
 
 void hkbCompiledExpressionSet::getVariables(hkPointerMap<int, bool, hkContainerHeapAllocator>& variables) const
 {
-    const int numTokens = m_rpnSize;
+    const int numTokens = m_rpn_m_size;
     for (int i = 0; i < numTokens; i++)
     {
         if (m_rpn[i].m_type == hkbCompiledExpressionSet_Token_TokenType::TOKEN_TYPE_VARIABLE_INDEX)
@@ -1339,42 +1339,42 @@ void hkAlgorithm_swap_float(float* a, float* b)
 
 // @f4 0x141a65a70  Havok/common/base/container/array/hkarray.h:308
 namespace ns_hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_ctor {
-struct Object;
+struct hkArray_hkbCompiledExpressionSet_Token;
 
-struct Object
+struct hkArray_hkbCompiledExpressionSet_Token
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    unsigned int m_capacityAndFlags; // +0xc
 };
 
 
-Object* hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_ctor(Object* apArg1)
+hkArray_hkbCompiledExpressionSet_Token* hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_ctor(hkArray_hkbCompiledExpressionSet_Token* apArg1)
 {
-    apArg1->mc = 0x80000000;
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
+    apArg1->m_capacityAndFlags = 0x80000000;
+    apArg1->m_data = 0;
+    apArg1->m_size = 0;
     return apArg1;
 }
 }   // namespace ns_hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_ctor
 
 // @f4 0x141a65a90  Havok/common/base/container/array/hkarray.inl:114
 namespace ns_hkArrayBase_hkbCompiledExpressionSet_Token_ctor {
-struct Object;
+struct hkArrayBase_hkbCompiledExpressionSet_Token;
 
-struct Object
+struct hkArrayBase_hkbCompiledExpressionSet_Token
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    unsigned int m_capacityAndFlags; // +0xc
 };
 
 
-Object* hkArrayBase_hkbCompiledExpressionSet_Token_ctor(Object* apArg1)
+hkArrayBase_hkbCompiledExpressionSet_Token* hkArrayBase_hkbCompiledExpressionSet_Token_ctor(hkArrayBase_hkbCompiledExpressionSet_Token* apArg1)
 {
-    apArg1->mc = 0x80000000;
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
+    apArg1->m_capacityAndFlags = 0x80000000;
+    apArg1->m_data = 0;
+    apArg1->m_size = 0;
     return apArg1;
 }
 }   // namespace ns_hkArrayBase_hkbCompiledExpressionSet_Token_ctor
@@ -1410,12 +1410,12 @@ struct Token {
 };
 }
 
-struct hkEnumStorage {
+struct hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char {
     signed char m_storage;
 };
 
 // src: PC_PDB_2019 0x141a65ac0
-hkEnumStorage* hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char_ctor(hkEnumStorage* p, hkbCompiledExpressionSet::Token::TokenType e)
+hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char* hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char_ctor(hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char* p, hkbCompiledExpressionSet::Token::TokenType e)
 {
     p->m_storage = static_cast<signed char>(e);
     return p;
@@ -1427,11 +1427,11 @@ namespace ns_hkbCompiledExpressionSet_Token_ctor {
 // src: PC_PDB_2019 0x141a65ad0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-struct hkEnum_enum_hkbCompiledExpressionSet_Token_Token_db57
+struct hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char
 {
-    hkEnum_enum_hkbCompiledExpressionSet_Token_Token_db57() : unk00(0) {}
+    hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char() : m_storage(0) {}
 
-    uint8_t unk00;   // 00
+    uint8_t m_storage;   // 00
 };
 
 struct hkEnum_enum_hkbCompiledExpressionSet_Token_Opera_654a
@@ -1449,7 +1449,7 @@ public:
     Token();
 
     float m_data;   // 00
-    hkEnum_enum_hkbCompiledExpressionSet_Token_Token_db57 m_type;   // 04 hkEnum<enum hkbCompiledExpressionSet::Token::TokenType,signed char>
+    hkEnum_hkbCompiledExpressionSet_Token_TokenType_signed_char m_type;   // 04 hkEnum<enum hkbCompiledExpressionSet::Token::TokenType,signed char>
     hkEnum_enum_hkbCompiledExpressionSet_Token_Opera_654a m_operator;   // 05 hkEnum<enum hkbCompiledExpressionSet::Token::Operator,signed char>
 };
 }
@@ -1486,19 +1486,19 @@ public:
     static void operator delete(void*, void*) {}
     hkBaseObject() {}
 };
-struct hkArrayRaw { void* data; int size; int capAndFlags; };
+struct hkArrayRaw { void* m_data; int m_size; int m_capacityAndFlags; };
 struct hkbCompiledExpressionSet {
-    void* vt; int ref; int pad;
+    void* vt; int m_memSizeAndRefCount; int pad;
     hkArrayRaw m_rpn;
     hkArrayRaw m_expressionToRpnIndex;
 };
 static void hkArrayClear(hkArrayRaw& a, int elemSize)
 {
-    a.size = 0;
-    if (a.capAndFlags >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a.data, (a.capAndFlags & 0x3fffffff) * elemSize);
-    a.data = 0;
-    a.capAndFlags = 0x80000000;
+    a.m_size = 0;
+    if (a.m_capacityAndFlags >= 0)
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a.m_data, (a.m_capacityAndFlags & 0x3fffffff) * elemSize);
+    a.m_data = 0;
+    a.m_capacityAndFlags = 0x80000000;
 }
 void hkbCompiledExpressionSet_dtor(hkbCompiledExpressionSet* self)
 {
@@ -1582,23 +1582,23 @@ void hkArrayBase_hkbCompiledExpressionSet_Token_clearAndDeallocate(ValueBuffer* 
 
 // @f4 0x141a65db0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbCompiledExpressionSet_Token_pushBack {
-struct PtrArray {
-    void** items;
-    int32_t size;
-    uint32_t sizeAndFlags;
+struct hkArrayBase_hkbCompiledExpressionSet_Token {
+    void** m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserveMore(void* lock, PtrArray* array, int32_t itemSize);
+void hkArrayUtil_reserveMore(void* lock, hkArrayBase_hkbCompiledExpressionSet_Token* array, int32_t itemSize);
 
-void hkArrayBase_hkbCompiledExpressionSet_Token_pushBack(PtrArray* array, void* alloc, void** t)
+void hkArrayBase_hkbCompiledExpressionSet_Token_pushBack(hkArrayBase_hkbCompiledExpressionSet_Token* array, void* alloc, void** t)
 {
-    if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, array, 8);
 
-    void** slot = &array->items[array->size];
+    void** slot = &array->m_data[array->m_size];
     if (slot != 0)
         *slot = *t;
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArrayBase_hkbCompiledExpressionSet_Token_pushBack
 
@@ -1691,7 +1691,7 @@ struct HashTable;
 
 struct LocalHashSlot
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
 struct LocalHashTable
@@ -1715,7 +1715,7 @@ LocalHashSlot* hkArrayBase_hkbCompiledExpressionSet_Token_reserve(LocalHashTable
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -1881,24 +1881,24 @@ namespace ns_hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_pus
 class Allocator;
 struct PtrArray;
 
-struct EntryArray {
-    uint64_t* items;
-    int32_t size;
-    uint32_t sizeAndFlags;
+struct hkArray_hkbCompiledExpressionSet_Token {
+    uint64_t* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,PtrArray*,int32_t);
 
-void hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_pushBack(EntryArray* array, const uint64_t* e)
+void hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_pushBack(hkArray_hkbCompiledExpressionSet_Token* array, const uint64_t* e)
 {
-    if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (PtrArray*)array, 8);
 
-    uint64_t* slot = &array->items[array->size];
+    uint64_t* slot = &array->m_data[array->m_size];
     if (slot != 0)
         *slot = *e;
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_pushBack
 

@@ -20,14 +20,14 @@ extern const float real_3c23d70a;
 extern "C" void flexSetFence();
 extern "C" void flexWaitFence();
 struct FlexExtSmoothTimeStepper {
-  float times[128];
-  int count;
-  float maximum;
+  float mData[128];
+  int mCount;
+  float mMaxDt;
   float Pull() const;
   void Push(float dt) {
-    int slot = count % 128;
-    times[slot] = dt < maximum ? dt : maximum;
-    ++count;
+    int slot = mCount % 128;
+    mData[slot] = dt < mMaxDt ? dt : mMaxDt;
+    ++mCount;
   }
 };
 class NiPoint3 {
@@ -105,7 +105,7 @@ public:
 // src: PC_PDB_2019 0x14026c370
 void Simulation::step(float dt, bool smoothReset) {
   if (smoothReset)
-    timeStepper.count = 0;
+    timeStepper.mCount = 0;
   timeStepper.Push(dt);
   float simDt = timeStepper.Pull();
   bool bInterpolated = true;
@@ -367,13 +367,13 @@ bool WithinTolerance(const float* pfA, const float* pfB, float fEps)
 // The update data this function passes zeroed; the field names are ours.
 struct NiUpdateData
 {
-    NiUpdateData() : fTime(0.0f), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
+    NiUpdateData() : fTime(0.0f), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 
     float fTime;
     NiCamera* pCamera;
-    uint32_t uiFlags;
-    uint32_t uiRenderObjects;
-    uint32_t uiFadeNodeDepth;
+    uint32_t Flags;
+    uint32_t RenderObjects;
+    uint32_t FadeNodeDepth;
 };
 
 // Only the point at 0x700 is used here; the holder's name is ours.

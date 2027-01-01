@@ -41,23 +41,23 @@ struct AudioVec3 {
 struct NullListenerState {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t posX;
-    uint32_t posY;
-    uint32_t posZ;
-    uint32_t dirX;
-    uint32_t dirY;
-    uint32_t dirZ;
+    uint32_t ListenerPosition_z;
+    uint32_t FrontOrientation_x;
+    uint32_t FrontOrientation_y;
+    uint32_t FrontOrientation_z;
+    uint32_t TopOrientation_x;
+    uint32_t TopOrientation_y;
+    uint32_t TopOrientation_z;
 };
 
 void BSNullImplAudioListener_SetOrientation(NullListenerState* self, const AudioVec3* aFront, const AudioVec3* aTop)
 {
-    self->dirX = aTop->x;
-    self->dirY = aTop->y;
-    self->dirZ = aTop->z;
-    self->posX = aFront->x;
-    self->posY = aFront->y;
-    self->posZ = aFront->z;
+    self->TopOrientation_x = aTop->x;
+    self->TopOrientation_y = aTop->y;
+    self->TopOrientation_z = aTop->z;
+    self->FrontOrientation_x = aFront->x;
+    self->FrontOrientation_y = aFront->y;
+    self->FrontOrientation_z = aFront->z;
 }
 
 // @f4 0x141af5090  bsaudio/BSAudioListener.h:48
@@ -86,23 +86,23 @@ public:
     BSAudioListener();
     virtual ~BSAudioListener();
 
-    Field<float> unk08;   // 08
-    Field<float> unk0c;   // 0c
-    Field<float> unk10;   // 10
-    Field<float> unk14;   // 14
-    Field<float> unk18;   // 18
-    Field<float> unk1c;   // 1c
-    Field<float> unk20;   // 20
-    Field<float> unk24;   // 24
-    Field<float> unk28;   // 28
-    Field<float> unk2c;   // 2c
-    Field<float> unk30;   // 30
-    Field<float> unk34;   // 34
-    Field<uint64_t> unk38;   // 38
-    Field<uint32_t> unk40;   // 40
+    Field<float> ListenerPosition_x;   // 08
+    Field<float> ListenerPosition_y;   // 0c
+    Field<float> ListenerPosition_z;   // 10
+    Field<float> FrontOrientation_x;   // 14
+    Field<float> FrontOrientation_y;   // 18
+    Field<float> FrontOrientation_z;   // 1c
+    Field<float> TopOrientation_x;   // 20
+    Field<float> TopOrientation_y;   // 24
+    Field<float> TopOrientation_z;   // 28
+    Field<float> vVelocity_x;   // 2c
+    Field<float> vVelocity_y;   // 30
+    Field<float> vVelocity_z;   // 34
+    Field<uint64_t> uiTimeLastUpdated;   // 38
+    Field<uint32_t> fVelocity;   // 40
 };
 
-BSAudioListener::BSAudioListener() : unk08(NiPoint3_ZERO), unk0c(NiPoint3_ZERO_y), unk10(NiPoint3_ZERO_z), unk14(NiPoint3_UNIT_X), unk18(NiPoint3_UNIT_X_y), unk1c(NiPoint3_UNIT_X_z), unk20(NiPoint3_UNIT_Z), unk24(NiPoint3_UNIT_Z_y), unk28(NiPoint3_UNIT_Z_z), unk2c(NiPoint3_ZERO), unk30(NiPoint3_ZERO_y), unk34(NiPoint3_ZERO_z), unk38(0), unk40(0)
+BSAudioListener::BSAudioListener() : ListenerPosition_x(NiPoint3_ZERO), ListenerPosition_y(NiPoint3_ZERO_y), ListenerPosition_z(NiPoint3_ZERO_z), FrontOrientation_x(NiPoint3_UNIT_X), FrontOrientation_y(NiPoint3_UNIT_X_y), FrontOrientation_z(NiPoint3_UNIT_X_z), TopOrientation_x(NiPoint3_UNIT_Z), TopOrientation_y(NiPoint3_UNIT_Z_y), TopOrientation_z(NiPoint3_UNIT_Z_z), vVelocity_x(NiPoint3_ZERO), vVelocity_y(NiPoint3_ZERO_y), vVelocity_z(NiPoint3_ZERO_z), uiTimeLastUpdated(0), fVelocity(0)
 {
 }
 }   // namespace ns_BSAudioListener_ctor

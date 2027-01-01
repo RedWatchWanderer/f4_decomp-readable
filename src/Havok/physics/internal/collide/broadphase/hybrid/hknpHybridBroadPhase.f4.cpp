@@ -2223,7 +2223,7 @@ public:
     hkBool m_isTreeDirty[8];   // 0x58
     int m_numLayers;   // 0x60
     hkArray<int, hkContainerHeapAllocator> m_collideTreePairs;   // 0x68
-    hkUint8 unknown078[0x18];   // m_dirtyBodies (hkBitField)
+    hkUint8 m_dirtyBodies[0x18];   // m_dirtyBodies (hkBitField)
     hkUint32 m_minDirtyBodiesBit;   // 0x90
     hkUint32 m_maxDirtyBodiesBit;   // 0x94
     hknpHybridBroadPhaseTaskContext* m_taskContext;   // 0x98
@@ -2804,7 +2804,7 @@ public:
     uint8_t unknown068[4];
     unsigned int m_broadPhaseId;
     hknpMaterialId m_materialId;
-    uint8_t unknown072;
+    uint8_t m_qualityId;
     unsigned char m_timAngle;
     unsigned short m_maxTimDistance;
     unsigned short m_maxContactDistance;
@@ -4786,7 +4786,7 @@ template<class Key, class Index, class Volume> class hknpHybridAabbTree {
     class NodeManager {
       public:
         hkArray<Node> m_nodes;
-        hkArray<Index> m_freeNodes;
+        hkArray<Index> m_freeList;
         Node *newNode(Index &newNodeIdx);
         __forceinline Node &getNode(int index) { return m_nodes[index]; }
     } m_nodeManager;
@@ -4799,10 +4799,10 @@ template<class Key, class Index, class Volume> class hknpHybridAabbTree {
 
 typedef hknpHybridAabbTree<unsigned, unsigned, hkAabb16> Tree;
 
-struct ObjectSet {
-    __declspec(align(16)) hkAabb16 centerSpace;
-    int startIdx, numObjects;
-    unsigned nodeIdx;
+struct OptimizeStruct {
+    __declspec(align(16)) hkAabb16 m_centerSpace;
+    int m_leafStartIdx, m_numLeaves;
+    unsigned m_internalNodeIdx;
 };
 
 class hknpHybridBroadPhaseUtils {
@@ -4898,56 +4898,56 @@ static __forceinline void splitInto2(hknpHybridAabbTree<unsigned, unsigned, hkAa
 // src: PC_PDB_2019 0x141793100
 void hknpHybridBroadPhaseUtils::buildInternal(Tree *tree, unsigned rootIdx, hkAabb16 &rootSpace,
                                               hknpBody *bodies, hknpBodyId *ids, int numObjects) {
-    hkInplaceArrayAligned16<ObjectSet, 64, hkContainerTempAllocator> leafStack;
+    hkInplaceArrayAligned16<OptimizeStruct, 64, hkContainerTempAllocator> leafStack;
     {
-        hkInplaceArrayAligned16<ObjectSet, 64, hkContainerTempAllocator> stack;
-        ObjectSet *root = stack.expandByUnchecked(1);
+        hkInplaceArrayAligned16<OptimizeStruct, 64, hkContainerTempAllocator> stack;
+        OptimizeStruct *root = stack.expandByUnchecked(1);
         const __m128 bounds = _mm_load_ps(reinterpret_cast<const float *>(rootSpace.m_min));
-        _mm_store_si128(reinterpret_cast<__m128i *>(&root->centerSpace), _mm_castps_si128(bounds));
-        root->startIdx = 0;
-        root->numObjects = numObjects;
-        root->nodeIdx = rootIdx;
+        _mm_store_si128(reinterpret_cast<__m128i *>(&root->m_centerSpace), _mm_castps_si128(bounds));
+        root->m_leafStartIdx = 0;
+        root->m_numLeaves = numObjects;
+        root->m_internalNodeIdx = rootIdx;
 
         do {
-            ObjectSet os = stack.back();
+            OptimizeStruct os = stack.back();
             stack.popBack();
-            if (os.numObjects < tree->m_numObjPerLeaf) {
+            if (os.m_numLeaves < tree->m_numObjPerLeaf) {
                 leafStack.pushBack(os);
                 continue;
             }
 
-            ObjectSet childOs[2];
+            OptimizeStruct childOs[2];
             __declspec(align(16)) hkAabb16 childCSpace[2];
             int numChildren[2];
-            splitInto2(tree, os.centerSpace, bodies, ids, os.startIdx, os.numObjects,
+            splitInto2(tree, os.m_centerSpace, bodies, ids, os.m_leafStartIdx, os.m_numLeaves,
                        childCSpace[0], childCSpace[1], numChildren[0], numChildren[1]);
 
             unsigned leftIdx, rightIdx;
             tree->m_nodeManager.newNode(leftIdx);
-            childOs[0].nodeIdx = leftIdx;
-            childOs[0].numObjects = numChildren[0];
-            tree->m_nodeManager.getNode(os.nodeIdx).setChild(0, childOs[0].nodeIdx);
-            childOs[0].centerSpace = childCSpace[0];
-            childOs[0].startIdx = os.startIdx;
+            childOs[0].m_internalNodeIdx = leftIdx;
+            childOs[0].m_numLeaves = numChildren[0];
+            tree->m_nodeManager.getNode(os.m_internalNodeIdx).setChild(0, childOs[0].m_internalNodeIdx);
+            childOs[0].m_centerSpace = childCSpace[0];
+            childOs[0].m_leafStartIdx = os.m_leafStartIdx;
             tree->m_nodeManager.newNode(rightIdx);
-            childOs[1].centerSpace = childCSpace[1];
-            childOs[1].startIdx = os.startIdx + numChildren[0];
-            childOs[1].nodeIdx = rightIdx;
-            tree->m_nodeManager.getNode(os.nodeIdx).setChild(1, childOs[1].nodeIdx);
-            childOs[1].numObjects = numChildren[1];
-            if (childOs[1].numObjects < tree->m_numObjPerLeaf)
+            childOs[1].m_centerSpace = childCSpace[1];
+            childOs[1].m_leafStartIdx = os.m_leafStartIdx + numChildren[0];
+            childOs[1].m_internalNodeIdx = rightIdx;
+            tree->m_nodeManager.getNode(os.m_internalNodeIdx).setChild(1, childOs[1].m_internalNodeIdx);
+            childOs[1].m_numLeaves = numChildren[1];
+            if (childOs[1].m_numLeaves < tree->m_numObjPerLeaf)
                 leafStack.pushBack(childOs[1]);
             else
                 stack.pushBack(childOs[1]);
-            if (childOs[0].numObjects < tree->m_numObjPerLeaf)
+            if (childOs[0].m_numLeaves < tree->m_numObjPerLeaf)
                 leafStack.pushBack(childOs[0]);
             else
                 stack.pushBack(childOs[0]);
         } while (!stack.isEmpty());
     }
     for (int istack = 0; istack < leafStack.getSize(); ++istack) {
-        const ObjectSet &os = leafStack[istack];
-        buildLeaf(tree, os.nodeIdx, bodies, ids + os.startIdx, os.numObjects);
+        const OptimizeStruct &os = leafStack[istack];
+        buildLeaf(tree, os.m_internalNodeIdx, bodies, ids + os.m_leafStartIdx, os.m_numLeaves);
     }
 }
 }   // namespace ns_hknpHybridBroadPhaseUtils_buildInternal
@@ -5191,7 +5191,7 @@ public:
     unsigned char m_timAngle;   // 0x73
     unsigned short m_maxTimDistance;   // 0x74
     unsigned short m_maxContactDistance;   // 0x76
-    unsigned int m_indexIntoActiveList;   // 0x78
+    unsigned int m_indexIntoActiveListOrDeactivatedIslandId;   // 0x78
     unsigned short m_radiusOfComCenteredBoundingSphere;   // 0x7c
     unsigned char m_spuFlags;   // 0x7e
     unsigned char m_shapeSizeDiv16;   // 0x7f
@@ -6751,7 +6751,7 @@ public:
     unsigned char m_timAngle;   // 0x73
     unsigned short m_maxTimDistance;   // 0x74
     unsigned short m_maxContactDistance;   // 0x76
-    unsigned int m_indexIntoActiveList;   // 0x78
+    unsigned int m_indexIntoActiveListOrDeactivatedIslandId;   // 0x78
     unsigned short m_radiusOfComCenteredBoundingSphere;   // 0x7c
     unsigned char m_spuFlags;   // 0x7e
     unsigned char m_shapeSizeDiv16;   // 0x7f
@@ -8041,10 +8041,10 @@ class hknpBody
 {
 public:
     hkTransformf m_transform;
-    uint8_t getNumberOfSupportVertices[4];
+    uint8_t m_flags[4];
     hkPadSpu<unsigned int> m_collisionFilterInfo;
     const hknpShape* m_shape;
-    uint8_t getSupportingVertex[0x10];
+    uint8_t m_aabb[0x10];
     hknpBodyId m_id;
     uint8_t unknown064[0xc];
     hknpMaterialId m_materialId;
@@ -8115,7 +8115,7 @@ struct hknpCollisionQuery
 // src: PDB 1.10.155 (the point query: its members)
 struct hknpPointQuery : hknpCollisionQuery
 {
-    hkVector4f m_position;
+    hkVector4f m_point;
     hkPadSpu<float> m_maxDistance;
 };
 
@@ -8249,7 +8249,7 @@ namespace
                 const hkAabb16& aabb16 = leafData.m_aabbs[aabbIndex];
 
                 hkAabb aabb = m_intSpaceUtil.restoreAabb(aabb16);
-                if (hkcdPointAaabbDistanceSquared(m_query.m_position, aabb).isGreater(m_maxDistSquared))
+                if (hkcdPointAaabbDistanceSquared(m_query.m_point, aabb).isGreater(m_maxDistSquared))
                 {
                     continue;
                 }
@@ -8405,7 +8405,7 @@ public:
     }
 
     void* vtable;
-    void* m_jobQueue;
+    void* m_impl;
     int m_slabSize;
     void* m_cur;
     void* m_end;
@@ -8487,7 +8487,7 @@ public:
     {
     public:
         int unk00;
-        int unk04;
+        int m_userData;
     };
 };
 
@@ -8695,7 +8695,7 @@ public:
     }
 
     void* vtable;
-    void* m_jobQueue;
+    void* m_impl;
     int m_slabSize;
     void* m_cur;
     void* m_end;
@@ -9273,11 +9273,11 @@ static __forceinline hkBool32 hkcdIntersectRayAabb(const hkcdRay &ray, const hkA
 
 namespace {
 struct ShapeCastVisitor {
-    hkVector4f m_start, m_direction, m_halfExtents;
+    hkVector4f m_queryStartPoint, m_direction, m_halfExtentInTreeSpace;
     hkSimdFloat32 m_hitFraction;
     hknpInplaceTriangleShape m_queryTriangle, m_targetTriangle;
     hknpCollisionQueryContext m_queryContext;
-    hknpShapeCastQuery m_query;
+    hknpShapeCastQuery m_localQuery;
     const hkcdRay &m_rayInTreeSpace;
     const hknpBody *m_bodies;
     hknpCollisionQueryCollector *m_collector, *m_startCollector;
@@ -9288,16 +9288,16 @@ struct ShapeCastVisitor {
                                    const hknpShapeCastQuery &query, const hkTransformf &queryToWorld,
                                    const hknpBody *bodies, const hknpWorld &world,
                                    hknpCollisionQueryCollector *collector, hknpCollisionQueryCollector *startCollector)
-        : m_halfExtents(halfExtent), m_queryTriangle(0.0f), m_targetTriangle(0.0f),
+        : m_halfExtentInTreeSpace(halfExtent), m_queryTriangle(0.0f), m_targetTriangle(0.0f),
           m_queryContext(m_queryTriangle.getTriangle(), m_targetTriangle.getTriangle()),
-          m_query(query), m_rayInTreeSpace(ray), m_bodies(bodies),
+          m_localQuery(query), m_rayInTreeSpace(ray), m_bodies(bodies),
           m_collector(collector), m_startCollector(startCollector) {
         m_queryContext.m_dispatcher = world.m_collisionQueryDispatcher;
         m_queryContext.m_shapeTagCodec = world.m_shapeTagCodec;
         m_queryShapeInfo.m_body = query.m_body;
         m_queryShapeInfo.m_rootShape = query.m_shape;
         m_queryShapeInfo.m_shapeToWorld = &queryToWorld;
-        m_start = query.m_ray.m_origin;
+        m_queryStartPoint = query.m_ray.m_origin;
         m_direction = query.m_ray.m_direction;
     }
     ~ShapeCastVisitor();
@@ -9312,27 +9312,27 @@ __forceinline void ShapeCastVisitor::visit(const BroadPhaseTree::LeafData &leafD
         const hkAabb16 &box = leafData.m_aabbs[i];
         hkAabb bounds;
         convertIntToFloatAabbIntSpace(box, bounds);
-        bounds.m_min.sub(m_halfExtents);
-        bounds.m_max.add(m_halfExtents);
+        bounds.m_min.sub(m_halfExtentInTreeSpace);
+        bounds.m_max.add(m_halfExtentInTreeSpace);
         hkSimdFloat32 fraction;
         if (!hkcdIntersectRayAabb(m_rayInTreeSpace, bounds, m_collector->m_earlyOutThreshold, fraction))
             continue;
         const hknpBody &body = m_bodies[(unsigned(box.m_key1) << 16) | box.m_key];
-        const hknpBody *queryBody = m_query.m_body;
+        const hknpBody *queryBody = m_localQuery.m_body;
         if (queryBody && body.m_id == queryBody->m_id)
             continue;
-        if (m_query.m_filter) {
-            if (queryBody && !m_query.m_filter->isCollisionEnabled(hknpCollisionQueryType::CAST_SHAPE,
+        if (m_localQuery.m_filter) {
+            if (queryBody && !m_localQuery.m_filter->isCollisionEnabled(hknpCollisionQueryType::CAST_SHAPE,
                                                                         queryBody->m_id, body.m_id))
                 continue;
-            if (!m_query.m_filter->isCollisionEnabled(hknpCollisionQueryType::CAST_SHAPE,
-                                                      m_query.m_filterData, body))
+            if (!m_localQuery.m_filter->isCollisionEnabled(hknpCollisionQueryType::CAST_SHAPE,
+                                                      m_localQuery.m_filterData, body))
                 continue;
         }
         hkVector4f origin, direction;
-        origin._setTransformedInversePos(body.m_transform, m_start);
+        origin._setTransformedInversePos(body.m_transform, m_queryStartPoint);
         direction._setRotatedInverseDir(body.m_transform.getRotation(), m_direction);
-        hknpShapeCastQuery::setOriginDirection(m_query.m_ray, origin, direction, m_hitFraction);
+        hknpShapeCastQuery::setOriginDirection(m_localQuery.m_ray, origin, direction, m_hitFraction);
         const hknpShape *shape = body.m_shape;
         targetFilter.setFromBody(body);
         m_queryContext.m_shapeTagCodec->overrideInitialFilterData(hknpCollisionQueryType::CAST_SHAPE, &body,
@@ -9341,7 +9341,7 @@ __forceinline void ShapeCastVisitor::visit(const BroadPhaseTree::LeafData &leafD
         targetInfo.m_rootShape = shape;
         targetInfo.m_shapeToWorld = &body.m_transform;
         targetInfo.m_shapeConvexRadius = shape->m_convexRadius;
-        hknpShapeQueryInterface::castShape(&m_queryContext, m_query, m_queryShapeInfo, *shape, targetFilter,
+        hknpShapeQueryInterface::castShape(&m_queryContext, m_localQuery, m_queryShapeInfo, *shape, targetFilter,
                                            targetInfo, m_collector, m_startCollector);
         m_hitFraction = m_collector->m_earlyOutThreshold;
     }
@@ -9433,7 +9433,7 @@ struct hknpBodyId {
     unsigned serialAndIndex;
 };
 struct HybridNode {
-    unsigned short bounds[8];
+    unsigned short m_volume[8];
     int leaf;
     unsigned links[3];
 };
@@ -9445,15 +9445,15 @@ struct HybridLeaf {
     unsigned header[3];
     PackedBodyBounds bounds[31];
 };
-struct HybridTree {
-    HybridNode *nodes;
+struct hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16 {
+    HybridNode *m_nodeManager_m_nodes_m_data;
     char nodeStorage[24];
-    unsigned root;
-    int leafCount;
+    unsigned m_rootNodeIdx;
+    int m_numLeaves;
     char state[8];
-    hkArray<HybridLeaf, hkContainerHeapAllocator> leaves;
-    char leafStorage[16];
-    int objectsPerLeaf;
+    hkArray<HybridLeaf, hkContainerHeapAllocator> m_leafDatas;
+    char m_freeLeafDataIdx[16];
+    int m_numObjPerLeaf;
 };
 
 template <class T> class hkLocalArray : public hkArray<T, hkContainerHeapAllocator> {
@@ -9477,7 +9477,7 @@ extern void hknpHybridBroadPhaseUtils_build(void *, hknpBody *, hknpBodyId *, in
 
 class hknpHybridBroadPhaseInternals {
     char base[16];
-    HybridTree *layers[256];
+    hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16 *layers[256];
 
   public:
     void fullRebuild(hknpBody *bodies, unsigned char layerIndex);
@@ -9485,19 +9485,19 @@ class hknpHybridBroadPhaseInternals {
 
 // src: PC_PDB_2019 0x14179c6f0
 void hknpHybridBroadPhaseInternals::fullRebuild(hknpBody *bodies, unsigned char layerIndex) {
-    HybridTree *tree = layers[layerIndex];
-    hkLocalArray<unsigned> leafIndices(tree->leafCount);
-    hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_collectLeaves(tree->root, tree, &leafIndices);
-    hkLocalArray<hknpBodyId> bodyIndices(tree->objectsPerLeaf * leafIndices.getSize());
+    hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16 *tree = layers[layerIndex];
+    hkLocalArray<unsigned> leafIndices(tree->m_numLeaves);
+    hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_collectLeaves(tree->m_rootNodeIdx, tree, &leafIndices);
+    hkLocalArray<hknpBodyId> bodyIndices(tree->m_numObjPerLeaf * leafIndices.getSize());
     for (int i = 0; i < leafIndices.getSize(); ++i) {
-        unsigned iLeaf = tree->nodes[static_cast<int>(leafIndices[i])].leaf;
+        unsigned iLeaf = tree->m_nodeManager_m_nodes_m_data[static_cast<int>(leafIndices[i])].leaf;
         int ib = 0;
-        if (tree->leaves[static_cast<int>(iLeaf)].count <= 0) continue;
+        if (tree->m_leafDatas[static_cast<int>(iLeaf)].count <= 0) continue;
         do {
-            const PackedBodyBounds &bounds = tree->leaves[iLeaf].bounds[ib];
+            const PackedBodyBounds &bounds = tree->m_leafDatas[iLeaf].bounds[ib];
             hknpBodyId bIdx = {(unsigned(bounds.max[3]) << 16) | bounds.min[3]};
             bodyIndices.pushBackUnchecked(bIdx);
-        } while (++ib < tree->leaves[iLeaf].count);
+        } while (++ib < tree->m_leafDatas[iLeaf].count);
     }
     hknpHybridBroadPhaseUtils_build(tree, bodies, bodyIndices.begin(), bodyIndices.getSize());
 }
@@ -9550,7 +9550,7 @@ template <class Index, class Data, class Bounds> class hknpHybridAabbTree {
     };
     struct NodeManager {
         hkArray<Node> m_nodes;
-        hkArray<Index> m_freeNodes;
+        hkArray<Index> m_freeList;
     } m_nodeManager;
     Index m_rootNodeIdx;
     int m_numLeaves, m_numObjects;
@@ -9756,8 +9756,8 @@ static __forceinline hkSimdFloat32 hkcdAabbAabbDistanceSquared(const hkVector4f&
 }
 
 class ClosestPointVisitor {
-    char m_traversalHeader[0x10];
-    hkVector4f m_center, m_halfExtents;
+    char m_queryStartPoint[0x10];
+    hkVector4f m_posInWorldSpace, m_halfExtentInWorldSpace;
     hkSimdFloat32 m_maxDistSquared;
     hknpInplaceTriangleShape m_queryTriangle, m_targetTriangle;
     hknpCollisionQueryContext m_queryContext;
@@ -9772,7 +9772,7 @@ class ClosestPointVisitor {
                         const hknpClosestPointsQuery &query, const hkTransformf &queryShapeTransform,
                         const hknpBody *bodies, const hknpWorld &world, const hkIntSpaceUtil &intSpaceUtil,
                         hknpCollisionQueryCollector *collector)
-        : m_center(center), m_halfExtents(halfExtents), m_queryTriangle(0.0f), m_targetTriangle(0.0f),
+        : m_posInWorldSpace(center), m_halfExtentInWorldSpace(halfExtents), m_queryTriangle(0.0f), m_targetTriangle(0.0f),
           m_queryContext(m_queryTriangle.getTriangle(), m_targetTriangle.getTriangle()), m_query(&query), m_bodies(bodies), m_collector(collector) {
         m_intSpaceUtil = &intSpaceUtil;
         m_queryContext.m_dispatcher = world.m_collisionQueryDispatcher;
@@ -9794,7 +9794,7 @@ __forceinline void ClosestPointVisitor::visit(const BroadPhaseTree::LeafData& le
         const hkAabb16& packed = leafData.m_aabbs[i];
         hkAabb box;
         m_intSpaceUtil->restoreAabb(packed, box);
-        if (!hkcdAabbAabbDistanceSquared(m_center, m_halfExtents, box).isLessEqual(m_maxDistSquared))
+        if (!hkcdAabbAabbDistanceSquared(m_posInWorldSpace, m_halfExtentInWorldSpace, box).isLessEqual(m_maxDistSquared))
             continue;
         const unsigned targetBodyId = packed.m_key | (unsigned(packed.m_key1) << 16);
         const hknpBody& body = m_bodies[targetBodyId];
@@ -9936,7 +9936,7 @@ class hknpHybridAabbTree {
 public:
     struct Node { Bounds m_volume; int m_children[2]; int m_totalNumberOfLeafs; int m_parent; };
     struct LeafData { int m_numAabbs; unsigned m_age; unsigned m_reserved[2]; Bounds m_aabbs[31]; };
-    struct NodeManager { hkArray<Node> m_nodes; hkArray<Index> m_freeNodes; } m_nodeManager;
+    struct NodeManager { hkArray<Node> m_nodes; hkArray<Index> m_freeList; } m_nodeManager;
     Index m_rootNodeIdx;
     int m_numLeaves, m_numObjects;
     hkArray<LeafData> m_leafDatas;

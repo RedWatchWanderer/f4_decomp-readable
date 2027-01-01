@@ -1056,9 +1056,9 @@ public:
     unsigned char cPackType;      // 24
     unsigned char cInterruptOverrideType;   // 25
     unsigned short usPreferredSpeed;   // 26
-    uint64_t unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
-    uint64_t unk80, unk88, unk90, unk98, unka0, unka8, unkb0, unkb8;
-    unsigned int eProcedureType;  // c0
+    uint64_t unk28, pPackData, pPackLoc, pPackTarg, pIdleCollection, unk50, unk58, packConditions, pCombatStyle, pOwnerQuest, OnBegin_pIdle;
+    uint64_t unk80, unk88, OnEnd_pIdle, unk98, unka0, OnChange_pIdle, unkb0, unkb8;
+    unsigned int ePROCEDURE_TYPE;  // c0
     unsigned int uiRefCount;
 };
 
@@ -1069,7 +1069,7 @@ public:
     void Update(Actor* apActor);
     bool IsActorWithinThreatArea(Actor& arActor) const;
 
-    uint64_t unkc8, unkd0, unkd8, unke0, unke8, unkf0, unkf8, unk100, unk108;
+    uint64_t iLastPathRequestTime, unkd0, unkd8, unke0, unke8, ThreatInfoList_pBuffer, unkf8, unk100, spDebugGeometry;
 };
 
 class TESBoundObject : public TESForm
@@ -1123,7 +1123,7 @@ template <class T> inline bool TestBit(T aFlags, unsigned int auiBit)
 // Q14: the procedures that keep an actor from watching a fight
 inline bool IsSpectatorBlockingProcedure(const TESPackage* apPackage)
 {
-    return apPackage && (apPackage->eProcedureType == PACKAGE_PROCEDURE_TYPE_14 || apPackage->eProcedureType == PACKAGE_PROCEDURE_TYPE_17 || apPackage->eProcedureType == PACKAGE_PROCEDURE_TYPE_30);
+    return apPackage && (apPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_TYPE_14 || apPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_TYPE_17 || apPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_TYPE_30);
 }
 
 // src: PC_PDB_2019 0x140d95240

@@ -520,8 +520,8 @@ namespace BSScript
         {
             bool ReadStack(const BSStorage& akStorage, const IVMSaveLoadInterface& akSaveLoad, IVirtualMachine& akVM, bool& arbValid);
 
-            BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> spStack;                   // 00
-            BSTSmartPointer<IFuncCallQuery, BSTSmartPointerIntrusiveRefCount> spFuncCallQuery;  // 08
+            BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> pStack;                   // 00
+            BSTSmartPointer<IFuncCallQuery, BSTSmartPointerIntrusiveRefCount> pFuncCallQuery;  // 08
         };
 
         // src: PC_PDB_2019 0x142730a50
@@ -530,13 +530,13 @@ namespace BSScript
         {
             unsigned int uiStackID = 0;
             bool bResult = akStorage.Read(uiStackID) == BSStorageDefs::NONE;
-            arbValid = akSaveLoad.GetStackByID(uiStackID, spStack) && spStack.pPtr && arbValid;
+            arbValid = akSaveLoad.GetStackByID(uiStackID, pStack) && pStack.pPtr && arbValid;
             bool bHasQuery = false;
             bResult = bResult && akStorage.Read(bHasQuery) == BSStorageDefs::NONE;
             if (bResult && bHasQuery)
-                bResult = IFuncCallQuery::ReadQuery(akStorage, akSaveLoad, akVM, arbValid, spFuncCallQuery);
+                bResult = IFuncCallQuery::ReadQuery(akStorage, akSaveLoad, akVM, arbValid, pFuncCallQuery);
             else
-                spFuncCallQuery.Reset();
+                pFuncCallQuery.Reset();
             return bResult;
         }
 
@@ -612,8 +612,8 @@ namespace BSScript
                 {
                     PostCachedErrorToLogger(CachedErrorMessageImpl<const char*>("Failed to read suspended stack from save game"), ErrorLogger::ERR_ERROR);
                     arbDataValid = false;
-                    if (ksuspendedStack.spStack.pPtr)
-                        kinvalidStacks.Add(ksuspendedStack.spStack->QStackID());
+                    if (ksuspendedStack.pStack.pPtr)
+                        kinvalidStacks.Add(ksuspendedStack.pStack->QStackID());
                 }
             }
 

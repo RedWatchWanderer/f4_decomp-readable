@@ -6,13 +6,13 @@
 
 // @f4 0x1414467d0  game/script/bindings/BGSTESObjectSTATBindings.cpp:20
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 36 as "Static".  src: STRING "Static"
 void GameScript_BindTESObjectSTATTypeToScript(Holder* holder)
 {
-    holder->sink->Report(36, "Static");
+    holder->pPtr->Report(36, "Static");
 }
 
 // @f4 0x142adc440  bsscript/bsscriptconstants.h:46

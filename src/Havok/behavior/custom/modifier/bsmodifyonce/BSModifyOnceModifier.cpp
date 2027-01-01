@@ -18,13 +18,13 @@ class hkbModifier;
 struct BSModifyOnceModifier {
     void* m_pVTable;          // +0x00
     uint8_t m_pad08[0x28];
-    uint64_t m_uFlags30;      // +0x30
+    uint64_t m_userData;      // +0x30
     uint8_t m_pad38[0x18];
-    uint8_t m_ucField50;      // +0x50
+    uint8_t m_enable;      // +0x50
     uint8_t m_pad51[0x0f];
-    hkbModifier* m_pField60;         // +0x60
+    hkbModifier* m_pOnActivateModifier;         // +0x60
     uint8_t m_pad68[0x08];
-    hkbModifier* m_pField70;         // +0x70
+    hkbModifier* m_pOnDeactivateModifier;         // +0x70
 };
 
 // Initialises the modifier.  src: RTTI (BSModifyOnceModifier)
@@ -32,13 +32,13 @@ BSModifyOnceModifier* BSModifyOnceModifier_ctor(BSModifyOnceModifier* self)
 {
     hkbNode_ctor_hkbNodeType(self, 0x75);
 
-    uint8_t* pucField50 = &self->m_ucField50;
+    uint8_t* pucField50 = &self->m_enable;
     *pucField50 = 1;
 
     self->m_pVTable = BSModifyOnceModifier_vftable;
-    self->m_pField60 = 0;
-    self->m_pField70 = 0;
-    self->m_uFlags30 |= 3;
+    self->m_pOnActivateModifier = 0;
+    self->m_pOnDeactivateModifier = 0;
+    self->m_userData |= 3;
     return self;
 }
 }   // namespace ns_BSModifyOnceModifier_ctor
@@ -108,9 +108,9 @@ struct hkbModifier {
 struct BSModifyOnceModifier {
     void** vtable;      // +0x00
     char pad08[0x58];
-    hkbModifier* first;   // +0x60
+    hkbModifier* m_pOnActivateModifier;   // +0x60
     char pad68[0x08];
-    hkbModifier* second;  // +0x70
+    hkbModifier* m_pOnDeactivateModifier;  // +0x70
 };
 
 // BSModifyOnceModifier vtable.  src: RTTI
@@ -124,11 +124,11 @@ void BSModifyOnceModifier_dtor(BSModifyOnceModifier* self)
 {
     *(void**)self = BSModifyOnceModifier_vftable;
 
-    hkbModifier* object = self->first;
+    hkbModifier* object = self->m_pOnActivateModifier;
     if (object != NULL && object->m_cloneState == 2)
         delete (hkBaseObject *)object;
 
-    object = self->second;
+    object = self->m_pOnDeactivateModifier;
     if (object != NULL && object->m_cloneState == 2)
         delete (hkBaseObject *)object;
 
@@ -467,17 +467,17 @@ extern "C" void hkStringPtr_operator_assign_char(void* self, const char* message
 
 struct BSModifyOnceModifier_isValid_Struct {
     uint8_t unk00[0x60];
-    void* activateModifier;
+    void* m_pOnActivateModifier;
     uint8_t unk68[0x8];
-    void* deactivateModifier;
+    void* m_pOnDeactivateModifier;
 };
 
 extern "C" bool BSModifyOnceModifier_isValid(BSModifyOnceModifier_isValid_Struct* self, void* unused, void* logTarget)
 {
-    if (self->activateModifier == nullptr && self->deactivateModifier == nullptr) {
+    if (self->m_pOnActivateModifier == nullptr && self->m_pOnDeactivateModifier == nullptr) {
         hkStringPtr_operator_assign_char(logTarget, "Need to provide a activate or deactivate modifier");
     }
-    if (self->activateModifier == nullptr && self->deactivateModifier == nullptr) {
+    if (self->m_pOnActivateModifier == nullptr && self->m_pOnDeactivateModifier == nullptr) {
         return false;
     }
     return true;
@@ -513,7 +513,7 @@ public:
     hkArray<hkbNodeChildInfo> &m_childInfos;
   };
   char m_nodePad[0x32];
-  char m_enable;
+  char m_cloneState;
   char m_modPad[0x1d];
 };
 class hkbModifier : public hkbNode {};
@@ -527,7 +527,7 @@ public:
 
 // src: PC_PDB_2019 0x141f6f830
 void BSModifyOnceModifier::getChildren(int flags, ChildrenInfo &childrenInfo) {
-  if (m_enable == 2 || (flags & 1)) {
+  if (m_cloneState == 2 || (flags & 1)) {
     childrenInfo.m_childInfos.setSize(0);
     return;
   }
@@ -561,11 +561,11 @@ struct BSModifyOnceModifier
 struct Arg1
 {
 	char pad00[0x50];
-	unsigned char u50;
+	unsigned char m_enable;
 	char pad51[0xf];
-	hkbModifier* p60;
+	hkbModifier* m_pOnActivateModifier;
 	char pad68[0x8];
-	hkbNode* p70;
+	hkbNode* m_pOnDeactivateModifier;
 };
 
 class hkbModifier
@@ -620,9 +620,9 @@ BSModifyOnceModifier* BSModifyOnceModifier_ctor_hkbBehaviorGraph(BSModifyOnceMod
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->m_enable = (unsigned char)arToCopy->u50;
+	apThis->m_enable = (unsigned char)arToCopy->m_enable;
 	apThis->pVtable = BSModifyOnceModifier_vftable;
-	hkbModifier* p602 = arToCopy->p60;
+	hkbModifier* p602 = arToCopy->m_pOnActivateModifier;
 	unsigned __int64 v1;
 	if (p602)
 	{
@@ -634,7 +634,7 @@ BSModifyOnceModifier* BSModifyOnceModifier_ctor_hkbBehaviorGraph(BSModifyOnceMod
 	v1 = 0;
 	}
 	apThis->m_pOnActivateModifier = v1;
-	hkbNode* p702 = arToCopy->p70;
+	hkbNode* p702 = arToCopy->m_pOnDeactivateModifier;
 	unsigned __int64 v3;
 	v3 = 0;
 	if (p702)

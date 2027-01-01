@@ -26,7 +26,7 @@ struct MemoryHeap {
 };
 
 struct Context {
-    MemoryHeap* allocator;
+    MemoryHeap* pHeap;
     void CreateEntry(void** source);
 };
 
@@ -35,7 +35,7 @@ void Scaleform_Render_ContextImpl_Context_createEntryHelper(Context* holder, voi
 
 void Context::CreateEntry(void** source)
 {
-    void* object = allocator->PointerInHeap(0xa0, 0);
+    void* object = pHeap->PointerInHeap(0xa0, 0);
     if (object)
     {
         void* value = *source;
@@ -47,12 +47,12 @@ void Context::CreateEntry(void** source)
 
 // @f4 0x1421dfc70  Scaleform/render/Render_Context.h:962
 namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeShape_NonlocalCloneArg {
-struct Object;
+struct Scaleform_Render_ContextImpl_NonlocalCloneArg;
 struct Object2;
 
-struct Object
+struct Scaleform_Render_ContextImpl_NonlocalCloneArg
 {
-    void* m0; // +0x0
+    void* pC; // +0x0
 };
 
 struct Object2
@@ -63,10 +63,10 @@ struct Object2
 extern unsigned char Scaleform_Render_ContextImpl_ContextData_ImplMixin_vftable_TreeShape[];
 void Scaleform_Render_TreeNode_NodeData_ctor_NonlocalCloneArg(void*, void*);
 
-void* Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeShape_NonlocalCloneArg(Object2* apArg1, Object* src)
+void* Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeShape_NonlocalCloneArg(Object2* apArg1, Scaleform_Render_ContextImpl_NonlocalCloneArg* src)
 {
     void* tmp;
-    tmp = src->m0;
+    tmp = src->pC;
     Scaleform_Render_TreeNode_NodeData_ctor_NonlocalCloneArg(apArg1, &tmp);
     apArg1->m0 = Scaleform_Render_ContextImpl_ContextData_ImplMixin_vftable_TreeShape;
     return apArg1;
@@ -187,7 +187,7 @@ extern char Scaleform_RefCountImplCore_vftable;
 extern char Scaleform_Render_Scale9GridData_vftable;
 
 struct Rect { uint32_t x1; float y1, x2, y2; };
-struct Matrix2x4 { float m[8]; };
+struct Matrix2x4 { float M[8]; };
 struct Base {
     void* volatile vptr;
     volatile uint32_t refCount;
@@ -224,9 +224,9 @@ Scale9GridData* Scaleform_Render_Scale9GridData_ctor(Scale9GridData* self, const
 
     copyRect(&self->S9Rect, &that.S9Rect, &self->S9Rect.x1);
     copyRect(&self->Bounds, &that.Bounds, &self->Bounds.x1);
-    for (int i = 0; i < 8; ++i) self->ShapeMtx.m[i] = that.ShapeMtx.m[i];
-    for (int i = 0; i < 8; ++i) self->Scale9Mtx.m[i] = that.Scale9Mtx.m[i];
-    for (int i = 0; i < 8; ++i) self->ViewMtx.m[i] = that.ViewMtx.m[i];
+    for (int i = 0; i < 8; ++i) self->ShapeMtx.M[i] = that.ShapeMtx.M[i];
+    for (int i = 0; i < 8; ++i) self->Scale9Mtx.M[i] = that.Scale9Mtx.M[i];
+    for (int i = 0; i < 8; ++i) self->ViewMtx.M[i] = that.ViewMtx.M[i];
     return self;
 }
 }   // namespace ns_Scaleform_Render_Scale9GridData_ctor_Render_TreeShape
@@ -265,7 +265,7 @@ namespace Scaleform
 // @f4 0x1421dff20  Scaleform/render/Render_TreeCacheNode.h:140
 namespace ns_Scaleform_Render_TransformArgs_ctor_Matrix2x4 {
 struct TransformArgs;
-struct Object2;
+struct Scaleform_Render_TransformArgs;
 struct Object3;
 
 struct TransformArgs
@@ -301,15 +301,15 @@ struct TransformArgs
     void* md8; // +0xd8
 };
 
-struct Object2
+struct Scaleform_Render_TransformArgs
 {
-    int m0; // +0x0
-    float m4; // +0x4
-    float m8; // +0x8
-    float mc; // +0xc
+    int CullRect_x1; // +0x0
+    float CullRect_y1; // +0x4
+    float CullRect_x2; // +0x8
+    float CullRect_y2; // +0xc
     uint8_t pad10[0x30];
-    void* m40; // +0x40
-    void* m48; // +0x48
+    void* viewState; // +0x40
+    void* projState; // +0x48
     int m50; // +0x50
     int m54; // +0x54
     int m58; // +0x58
@@ -326,7 +326,7 @@ struct Object2
     int m84; // +0x84
     int m88; // +0x88
     int m8c; // +0x8c
-    unsigned char m90; // +0x90
+    unsigned char bRecomputeViewProj; // +0x90
     uint8_t pad91[0xf];
     int ma0; // +0xa0
     int ma4; // +0xa4
@@ -356,16 +356,16 @@ struct Object3
 
 
 // src: PC_PDB_2019 0x1421dff20
-Object2* Scaleform_Render_TransformArgs_ctor(Object2* apArg1, TransformArgs* copy, Object3* mat)
+Scaleform_Render_TransformArgs* Scaleform_Render_TransformArgs_ctor(Scaleform_Render_TransformArgs* apArg1, TransformArgs* copy, Object3* mat)
 {
     int32_t value = copy->CullRect_x1;
     float value2 = copy->CullRect_y2;
     float value4 = copy->CullRect_x2;
     float value3 = copy->CullRect_y1;
-    apArg1->m0 = value;
-    apArg1->m4 = value3;
-    apArg1->m8 = value4;
-    apArg1->mc = value2;
+    apArg1->CullRect_x1 = value;
+    apArg1->CullRect_y1 = value3;
+    apArg1->CullRect_x2 = value4;
+    apArg1->CullRect_y2 = value2;
     apArg1->ma0 = mat->m0;
     apArg1->ma4 = mat->m4;
     apArg1->ma8 = mat->m8;
@@ -378,9 +378,9 @@ Object2* Scaleform_Render_TransformArgs_ctor(Object2* apArg1, TransformArgs* cop
     apArg1->mc8 = copy->mc8;
     apArg1->md0 = copy->md0;
     apArg1->md8 = copy->md8;
-    apArg1->m40 = copy->viewState;
-    apArg1->m48 = copy->projState;
-    apArg1->m90 = copy->bRecomputeViewProj;
+    apArg1->viewState = copy->viewState;
+    apArg1->projState = copy->projState;
+    apArg1->bRecomputeViewProj = copy->bRecomputeViewProj;
     apArg1->m50 = copy->m50;
     apArg1->m54 = copy->m54;
     apArg1->m58 = copy->m58;
@@ -511,18 +511,18 @@ extern "C" char Scaleform_Render_TreeCacheShapeLayer_vftable[];
 struct TreeNode;
 struct SortKey
 {
-    void* m_first;
+    void* pImpl;
 };
 
 struct TreeCacheShapeLayer
 {
     void* m_vptr;
     char m_pad[0xb0];
-    void* m_b8;
-    void* m_c0;
-    char m_c8;
+    void* pMeshKey;
+    void* pGradient;
+    char ComplexShape;
     char m_pad2[3];
-    unsigned int m_cc;
+    unsigned int Layer;
 };
 
 // src: PC_PDB_2019 0x1421e00d0
@@ -531,10 +531,10 @@ TreeCacheShapeLayer* Scaleform_Render_TreeCacheShapeLayer_ctor(TreeCacheShapeLay
 {
     Scaleform_Render_TreeCacheMeshBase_ctor(self, node, key, prenderer2D, flags);
     self->m_vptr = &Scaleform_Render_TreeCacheShapeLayer_vftable;
-    self->m_b8 = 0;
-    self->m_c0 = 0;
-    self->m_c8 = (*(int*)((char*)key->m_first + 8) == 2);
-    self->m_cc = drawLayer;
+    self->pMeshKey = 0;
+    self->pGradient = 0;
+    self->ComplexShape = (*(int*)((char*)key->pImpl + 8) == 2);
+    self->Layer = drawLayer;
     return self;
 }
 }   // namespace ns_Scaleform_Render_TreeCacheShapeLayer_ctor
@@ -628,7 +628,7 @@ struct TreeCacheShapeLayer
     void* m0; // +0x0
     uint8_t pad8[0xb0];
     void* pMeshKey; // +0xb8
-    RefCountVImpl* mc0; // +0xc0
+    RefCountVImpl* pGradient; // +0xc0
 };
 
 struct RefCountVImpl
@@ -645,9 +645,9 @@ void Scaleform_Render_MeshKey_Release(void*);
 void Scaleform_Render_TreeCacheShapeLayer_dtor(TreeCacheShapeLayer* apArg1)
 {
     apArg1->m0 = Scaleform_Render_TreeCacheShapeLayer_vftable;
-    if (apArg1->mc0 != 0)
+    if (apArg1->pGradient != 0)
     {
-        apArg1->mc0->Release();
+        apArg1->pGradient->Release();
     }
     if (apArg1->pMeshKey != 0)
     {
@@ -692,27 +692,27 @@ void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_68_operator_new(void*
 
 // @f4 0x1421e02d0  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_Scale9GridData_operator_assign {
-struct Object;
+struct Scaleform_Ptr_Scaleform_Render_Scale9GridData;
 
-struct Object
+struct Scaleform_Ptr_Scaleform_Render_Scale9GridData
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_Render_Scale9GridData_operator_assign(Object* apArg1, void* psrc)
+void* Scaleform_Ptr_Scaleform_Render_Scale9GridData_operator_assign(Scaleform_Ptr_Scaleform_Render_Scale9GridData* apArg1, void* psrc)
 {
     if (psrc != 0)
     {
         Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->pObject != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m0);
+        Scaleform_RefCountImpl_Release(apArg1->pObject);
     }
-    apArg1->m0 = psrc;
+    apArg1->pObject = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Scale9GridData_operator_assign
@@ -785,33 +785,33 @@ template const Ptr<Render::MeshKey>& Ptr<Render::MeshKey>::operator=(Render::Mes
 
 // @f4 0x1421e0390  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_MeshKey_operator_assign_Render_TreeShape_2 {
-struct RefCounted
+struct Scaleform_Render_MeshKey
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pKeySet;
+    uint64_t pMesh;
     uint32_t unk20;
-    uint32_t refCount;
+    uint32_t UseCount;
 };
 
-struct Holder
+struct Scaleform_Ptr_Scaleform_Render_MeshKey
 {
-    RefCounted* target;
+    Scaleform_Render_MeshKey* pObject;
 };
 
-void Scaleform_Render_MeshKey_Release(RefCounted* object);
+void Scaleform_Render_MeshKey_Release(Scaleform_Render_MeshKey* object);
 
-Holder* Scaleform_Ptr_Scaleform_Render_MeshKey_operator_assign(Holder* holder, RefCounted* psrc)
+Scaleform_Ptr_Scaleform_Render_MeshKey* Scaleform_Ptr_Scaleform_Render_MeshKey_operator_assign(Scaleform_Ptr_Scaleform_Render_MeshKey* holder, Scaleform_Render_MeshKey* psrc)
 {
     if (psrc != 0)
-        ++psrc->refCount;
+        ++psrc->UseCount;
 
-    RefCounted* current = holder->target;
+    Scaleform_Render_MeshKey* current = holder->pObject;
     if (current != 0)
         Scaleform_Render_MeshKey_Release(current);
 
-    holder->target = psrc;
+    holder->pObject = psrc;
     return holder;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_MeshKey_operator_assign_Render_TreeShape_2
@@ -820,13 +820,13 @@ Holder* Scaleform_Ptr_Scaleform_Render_MeshKey_operator_assign(Holder* holder, R
 namespace ns_Scaleform_Render_SortKey_operator_assign {
 struct Object;
 struct SortKeyInterface;
-struct Object3;
+struct Scaleform_Render_SortKey;
 struct Object4;
 
 struct Object
 {
-    SortKeyInterface* m0; // +0x0
-    void* m8; // +0x8
+    SortKeyInterface* pImpl; // +0x0
+    void* Data; // +0x8
 };
 
 struct SortKeyInterface
@@ -835,10 +835,10 @@ struct SortKeyInterface
     virtual void AddRef(void*);
 };
 
-struct Object3
+struct Scaleform_Render_SortKey
 {
-    Object4* m0; // +0x0
-    void* m8; // +0x8
+    Object4* pImpl; // +0x0
+    void* Data; // +0x8
 };
 
 struct Object4
@@ -849,12 +849,12 @@ struct Object4
 };
 
 
-void* Scaleform_Render_SortKey_operator_assign(Object3* apArg1, Object* src)
+void* Scaleform_Render_SortKey_operator_assign(Scaleform_Render_SortKey* apArg1, Object* src)
 {
-    src->m0->AddRef(src->m8);
-    apArg1->m0->Release(apArg1->m8);
-    apArg1->m0 = (Object4*)src->m0;
-    apArg1->m8 = src->m8;
+    src->pImpl->AddRef(src->Data);
+    apArg1->pImpl->Release(apArg1->Data);
+    apArg1->pImpl = (Object4*)src->pImpl;
+    apArg1->Data = src->Data;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_SortKey_operator_assign
@@ -974,8 +974,8 @@ struct TreeCacheShapeLayer
 {
     void* m0; // +0x0
     uint8_t pad8[0xb0];
-    void* mb8; // +0xb8
-    RefCountVImpl* mc0; // +0xc0
+    void* pMeshKey; // +0xb8
+    RefCountVImpl* pGradient; // +0xc0
 };
 
 struct RefCountVImpl
@@ -1010,13 +1010,13 @@ void Scaleform_Render_MeshKey_Release(void*);
 void* Scaleform_Render_TreeCacheShapeLayer_scalar_deleting_dtor(TreeCacheShapeLayer* apArg1, int apArg2)
 {
     apArg1->m0 = Scaleform_Render_TreeCacheShapeLayer_vftable;
-    if (apArg1->mc0 != 0)
+    if (apArg1->pGradient != 0)
     {
-        apArg1->mc0->vf2(apArg2);
+        apArg1->pGradient->vf2(apArg2);
     }
-    if (apArg1->mb8 != 0)
+    if (apArg1->pMeshKey != 0)
     {
-        Scaleform_Render_MeshKey_Release(apArg1->mb8);
+        Scaleform_Render_MeshKey_Release(apArg1->pMeshKey);
     }
     Scaleform_Render_TreeCacheMeshBase_dtor(apArg1);
     if ((apArg2 & 1) != 0)
@@ -1029,43 +1029,43 @@ void* Scaleform_Render_TreeCacheShapeLayer_scalar_deleting_dtor(TreeCacheShapeLa
 
 // @f4 0x1421e0650  Scaleform/kernel/SF_RefCount.h:521
 namespace ns_Scaleform_Ptr_Scaleform_Render_Bundle_Clear {
-struct Object;
+struct Scaleform_Ptr_Scaleform_Render_Bundle;
 
-struct Object
+struct Scaleform_Ptr_Scaleform_Render_Bundle
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_RefCountNTSImpl_Release(void*);
 
-void Scaleform_Ptr_Scaleform_Render_Bundle_Clear(Object* apArg1)
+void Scaleform_Ptr_Scaleform_Render_Bundle_Clear(Scaleform_Ptr_Scaleform_Render_Bundle* apArg1)
 {
-    if (apArg1->m0 != 0)
+    if (apArg1->pObject != 0)
     {
-        Scaleform_RefCountNTSImpl_Release(apArg1->m0);
+        Scaleform_RefCountNTSImpl_Release(apArg1->pObject);
     }
-    apArg1->m0 = 0;
+    apArg1->pObject = 0;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Bundle_Clear
 
 // @f4 0x1421e0680  Scaleform/kernel/SF_RefCount.h:521
 namespace ns_Scaleform_Ptr_Scaleform_Render_MeshKey_Clear {
-struct Object;
+struct Scaleform_Ptr_Scaleform_Render_MeshKey;
 
-struct Object
+struct Scaleform_Ptr_Scaleform_Render_MeshKey
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_Render_MeshKey_Release(void*);
 
-void Scaleform_Ptr_Scaleform_Render_MeshKey_Clear(Object* apArg1)
+void Scaleform_Ptr_Scaleform_Render_MeshKey_Clear(Scaleform_Ptr_Scaleform_Render_MeshKey* apArg1)
 {
-    if (apArg1->m0 != 0)
+    if (apArg1->pObject != 0)
     {
-        Scaleform_Render_MeshKey_Release(apArg1->m0);
+        Scaleform_Render_MeshKey_Release(apArg1->pObject);
     }
-    apArg1->m0 = 0;
+    apArg1->pObject = 0;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_MeshKey_Clear
 
@@ -1106,13 +1106,13 @@ struct HeapSlotOwner {
 
 struct TreeCacheShape {
     uint8_t unk00[0x20];
-    void* block;
+    void* pNode;
     float GetMorphRatio();
 };
 
 float TreeCacheShape::GetMorphRatio()
 {
-    uintptr_t address = (uintptr_t)block;
+    uintptr_t address = (uintptr_t)pNode;
     HeapRegion* region = (HeapRegion*)(address & 0xfffffffffffff000ULL);
     int64_t offset = (int64_t)(address - (uintptr_t)region - 0x38);
     int64_t index = offset / 56;
@@ -1142,17 +1142,17 @@ struct HeapSlotOwner {
 
 struct TreeCacheShapeLayer {
     uint8_t unk00[0x20];
-    void* block;
+    void* pNode;
     uint8_t unk28[0x8];
-    TreeCacheShapeLayer* parent;
+    TreeCacheShapeLayer* pParent;
     float GetMorphRatio();
 };
 
 float TreeCacheShapeLayer::GetMorphRatio()
 {
-    void* block = this->block;
+    void* block = this->pNode;
     if (block == 0)
-        block = parent->block;
+        block = pParent->pNode;
 
     uintptr_t address = (uintptr_t)block;
     HeapRegion* region = (HeapRegion*)(address & 0xfffffffffffff000ULL);
@@ -1223,7 +1223,7 @@ public:
     char unk1D;
     char unk1E;
     char unk1F;
-    void * unk20;
+    void * pNode;
 
     void * Scaleform_Render_TreeCacheNode_GetNode();
 };
@@ -1231,7 +1231,7 @@ public:
 // Scaleform_Render_TreeCacheNode_GetNode: returns the pointer stored at offset 0x20 of the object.
 void * TreeCacheNode::Scaleform_Render_TreeCacheNode_GetNode()
 {
-    return this->unk20;
+    return this->pNode;
 }
 }   // namespace ns_Scaleform_Render_TreeCacheNode_GetNode
 
@@ -1274,7 +1274,7 @@ public:
     char unk1D;
     char unk1E;
     char unk1F;
-    void * unk20;
+    void * pNode;
 
     void * Scaleform_Render_TreeCacheRoot_GetNode();
 };
@@ -1282,7 +1282,7 @@ public:
 // Scaleform_Render_TreeCacheRoot_GetNode: returns the pointer stored at offset 0x20 of the object.
 void * TreeCacheRoot::Scaleform_Render_TreeCacheRoot_GetNode()
 {
-    return this->unk20;
+    return this->pNode;
 }
 }   // namespace ns_Scaleform_Render_TreeCacheRoot_GetNode
 
@@ -1325,7 +1325,7 @@ public:
     char unk1D;
     char unk1E;
     char unk1F;
-    void * unk20;
+    void * pNode;
 
     void * Scaleform_Render_TreeCacheShape_GetNode();
 };
@@ -1333,7 +1333,7 @@ public:
 // Scaleform_Render_TreeCacheShape_GetNode: returns the pointer stored at offset 0x20 of the object.
 void * TreeCacheShape::Scaleform_Render_TreeCacheShape_GetNode()
 {
-    return this->unk20;
+    return this->pNode;
 }
 }   // namespace ns_Scaleform_Render_TreeCacheShape_GetNode
 
@@ -1378,13 +1378,13 @@ struct TargetObject {
     void* field00;
     void* field08;
     void* field10;
-    void* field18;
-    void* field20;
-    void* field28;
-    void* field30;
+    void* pRoot;
+    void* pNode;
+    void* pRenderer2D;
+    void* pParent;
 };
 
-void* Scaleform_Render_TreeCacheNode_GetParent(TargetObject* self) { return self->field30; }
+void* Scaleform_Render_TreeCacheNode_GetParent(TargetObject* self) { return self->pParent; }
 
 // @f4 0x1421e1160  Scaleform/render/Renderer2DImpl.h:113
 namespace ns_Scaleform_Render_Renderer2DImpl_GetPrimitiveFillManager {
@@ -1406,43 +1406,43 @@ void* Renderer2DImpl::GetPrimitiveFillManager()
 
 // @f4 0x1421e1170  Scaleform/kernel/SF_RefCount.h:530
 namespace ns_Scaleform_Ptr_Scaleform_Render_Bundle_GetPtr {
-struct Obj
+struct Scaleform_Ptr_Scaleform_Render_Bundle
 {
-    void* f;
+    void* pObject;
     void* Scaleform_Ptr_Scaleform_Render_Bundle_GetPtr();
 };
 
-void* Obj::Scaleform_Ptr_Scaleform_Render_Bundle_GetPtr()
+void* Scaleform_Ptr_Scaleform_Render_Bundle::Scaleform_Ptr_Scaleform_Render_Bundle_GetPtr()
 {
-    return f;
+    return pObject;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Bundle_GetPtr
 
 // @f4 0x1421e1180  Scaleform/kernel/SF_RefCount.h:530
 namespace ns_Scaleform_Ptr_Scaleform_Render_MeshBase_GetPtr {
-struct Obj
+struct Scaleform_Ptr_Scaleform_Render_MeshBase
 {
-    void* f;
+    void* pObject;
     void* Scaleform_Ptr_Scaleform_Render_MeshBase_GetPtr();
 };
 
-void* Obj::Scaleform_Ptr_Scaleform_Render_MeshBase_GetPtr()
+void* Scaleform_Ptr_Scaleform_Render_MeshBase::Scaleform_Ptr_Scaleform_Render_MeshBase_GetPtr()
 {
-    return f;
+    return pObject;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_MeshBase_GetPtr
 
 // @f4 0x1421e1190  Scaleform/kernel/SF_RefCount.h:530
 namespace ns_Scaleform_Ptr_Scaleform_Render_PrimitiveFill_GetPtr {
-struct Obj
+struct Scaleform_Ptr_Scaleform_Render_PrimitiveFill
 {
-    void* f;
+    void* pObject;
     void* Scaleform_Ptr_Scaleform_Render_PrimitiveFill_GetPtr();
 };
 
-void* Obj::Scaleform_Ptr_Scaleform_Render_PrimitiveFill_GetPtr()
+void* Scaleform_Ptr_Scaleform_Render_PrimitiveFill::Scaleform_Ptr_Scaleform_Render_PrimitiveFill_GetPtr()
 {
-    return f;
+    return pObject;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_PrimitiveFill_GetPtr
 
@@ -1609,7 +1609,7 @@ public:
 protected:
     TreeCacheRoot* pRoot;
     TreeNode* pNode;
-    void* pRenderer;
+    void* pRenderer2D;
     TreeCacheNode* pParent;
     char CacheState[0x12];
     unsigned short Flags;
@@ -1708,14 +1708,14 @@ struct TreeCacheNode
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint16_t unk48;
-    uint16_t flags;
+    uint64_t pRoot;
+    uint64_t pNode;
+    uint64_t pRenderer2D;
+    uint64_t pParent;
+    uint64_t Effects;
+    uint64_t pMask;
+    uint16_t Depth;
+    uint16_t Flags;
 };
 
 struct TreeCacheShapeLayer
@@ -1731,10 +1731,10 @@ struct TreeCacheShapeLayer
 
     uint64_t unk08Data;
     uint64_t unk10Data;
-    void* ptr18;
-    void* ptr20;
-    uint64_t unk28Data;
-    TreeCacheNode* other;
+    void* pRoot;
+    void* pNode;
+    uint64_t pRenderer2D;
+    TreeCacheNode* pParent;
 };
 
 void Scaleform_Render_TreeCacheRoot_AddToUpdate(void* target, TreeCacheShapeLayer* obj, uint32_t value);
@@ -1744,8 +1744,8 @@ void Scaleform_Render_TreeCacheShapeLayer_HandleChanges(TreeCacheShapeLayer* obj
 {
     if (changeBits & 0x20)
     {
-        TreeCacheNode* other = obj->other;
-        uintptr_t raw = reinterpret_cast<uintptr_t>(obj->ptr20);
+        TreeCacheNode* other = obj->pParent;
+        uintptr_t raw = reinterpret_cast<uintptr_t>(obj->pNode);
         uintptr_t pageAddr = raw & ~static_cast<uintptr_t>(0xfff);
         uint64_t delta = raw - pageAddr - 0x38;
         uint32_t index = static_cast<uint32_t>(static_cast<int64_t>(delta) / 56);
@@ -1756,7 +1756,7 @@ void Scaleform_Render_TreeCacheShapeLayer_HandleChanges(TreeCacheShapeLayer* obj
 
         if (other != 0)
         {
-            fallback = other->flags & 0xc;
+            fallback = other->Flags & 0xc;
             if (fallback == 0xc)
             {
                 value = fallback;
@@ -1784,7 +1784,7 @@ void Scaleform_Render_TreeCacheShapeLayer_HandleChanges(TreeCacheShapeLayer* obj
 
     if (changeBits & 0x10)
     {
-        void* target = obj->ptr18;
+        void* target = obj->pRoot;
         if (target != 0)
         {
             Scaleform_Render_TreeCacheRoot_AddToUpdate(target, obj, 1);
@@ -1801,7 +1801,7 @@ struct TreeCacheMeshBase;
 struct TreeCacheMeshBase
 {
     uint8_t pad0[0xa0];
-    unsigned char ma0; // +0xa0
+    unsigned char SorterShapeNode_Removed; // +0xa0
 };
 
 void Scaleform_Render_TreeCacheNode_HandleRemoveNode(void*);
@@ -1809,7 +1809,7 @@ void Scaleform_Render_TreeCacheNode_HandleRemoveNode(void*);
 void Scaleform_Render_TreeCacheMeshBase_HandleRemoveNode(TreeCacheMeshBase* apArg1)
 {
     Scaleform_Render_TreeCacheNode_HandleRemoveNode(apArg1);
-    apArg1->ma0 = 1;
+    apArg1->SorterShapeNode_Removed = 1;
 }
 }   // namespace ns_Scaleform_Render_TreeCacheMeshBase_HandleRemoveNode
 
@@ -1846,18 +1846,18 @@ struct TreeCacheShapeLayer;
 struct TreeCacheShapeLayer
 {
     uint8_t pad0[0xb8];
-    void* mb8; // +0xb8
+    void* pMeshKey; // +0xb8
 };
 
 void Scaleform_Render_MeshKey_Release(void*);
 
 void Scaleform_Render_TreeCacheShapeLayer_RemoveMesh(TreeCacheShapeLayer* apArg1)
 {
-    if (apArg1->mb8 != 0)
+    if (apArg1->pMeshKey != 0)
     {
-        Scaleform_Render_MeshKey_Release(apArg1->mb8);
+        Scaleform_Render_MeshKey_Release(apArg1->pMeshKey);
     }
-    apArg1->mb8 = 0;
+    apArg1->pMeshKey = 0;
 }
 }   // namespace ns_Scaleform_Render_TreeCacheShapeLayer_RemoveMesh
 
@@ -2124,7 +2124,7 @@ public:
     public:
         virtual ~EntryData();
 
-        uint16_t Unknown08;
+        uint16_t Type;
         uint16_t Flags; // src: reasoned from the node data flag test
         uint32_t Unknown0C;
     };
@@ -2159,13 +2159,13 @@ public:
     // Unknown fields are named by their offsets pending layout identification.
     uint64_t Unknown08;
     uint64_t Unknown10;
-    uint64_t Unknown18;
-    uint64_t Unknown20;
-    uint64_t Unknown28;
+    uint64_t pRoot;
+    uint64_t pNode;
+    uint64_t pRenderer2D;
     TreeCacheNode* pParent; // src: reasoned from inheritance of the cached flags
-    uint64_t Unknown38;
-    uint64_t Unknown40;
-    uint16_t Unknown48;
+    uint64_t Effects;
+    uint64_t pMask;
+    uint16_t Depth;
     uint16_t Flags; // src: reasoned from the sort key update
 };
 
@@ -2698,14 +2698,14 @@ void Scaleform_Render_TreeCacheShapeLayer_updateSortKey(void* self);
 
 struct TreeCacheShapeLayer {
     uint8_t pad0[0x4a];
-    uint16_t flags;
+    uint16_t Flags;
 };
 
 void Scaleform_Render_TreeCacheShapeLayer_propagateMaskFlag(TreeCacheShapeLayer* self, uint32_t partOfMask) {
-    uint32_t oldFlags = self->flags;
+    uint32_t oldFlags = self->Flags;
     uint32_t newFlags = (oldFlags & 0xffffffbf) | partOfMask;
     if (newFlags != oldFlags) {
-        self->flags = (uint16_t)newFlags;
+        self->Flags = (uint16_t)newFlags;
         Scaleform_Render_TreeCacheShapeLayer_updateSortKey(self);
     }
 }

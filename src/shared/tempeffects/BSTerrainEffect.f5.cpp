@@ -38,14 +38,14 @@ public:
 };
 
 class NiMatrix3 { public: float entry[3][3]; };
-class NiQuaternion { public: void ToRotation(NiMatrix3& m) const; float w, x, y, z; };
+class NiQuaternion { public: void ToRotation(NiMatrix3& m) const; float m_fW, x, y, z; };
 
 struct NiUpdateData {
-    NiUpdateData() : fTime(0.0f), pCamera(0), pUnk(0), uiFlags(0) {}
+    NiUpdateData() : fTime(0.0f), pCamera(0), pUnk(0), FadeNodeDepth(0) {}
     float fTime;
     NiCamera* pCamera;
     void* pUnk;
-    unsigned int uiFlags;
+    unsigned int FadeNodeDepth;
 };
 
 class NiObjectNET : public NiRefObject { };
@@ -106,9 +106,9 @@ public:
 struct PositionPlayerEvent;
 
 struct InstallPhysHandlerFunctor {
-    InstallPhysHandlerFunctor(bhkWorld* w, unsigned int uiGroup) : spWorld(w), uiGroup(uiGroup) { spWorld.m_pObject = w; }
+    InstallPhysHandlerFunctor(bhkWorld* w, unsigned int uiGroup) : spWorld(w), uiPhysWorldCollisionGroup(uiGroup) { spWorld.m_pObject = w; }
     NiPointer<bhkWorld> spWorld;
-    unsigned int uiGroup;
+    unsigned int uiPhysWorldCollisionGroup;
 };
 bool BSVisit_TraverseScenegraphGeometries_InstallPhysHandlerFunctor(NiAVObject* pObject, InstallPhysHandlerFunctor& kFunctor);
 

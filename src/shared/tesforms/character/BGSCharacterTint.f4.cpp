@@ -77,9 +77,9 @@ struct PositionMap {
 };
 
 struct PositionFinder {
-  Entry **ppEntry;
-  PositionMap *pMap;
-  unsigned *pCursor;
+  Entry **pentry;
+  PositionMap *positionInTemplateMap;
+  unsigned *uicursor;
 };
 }
 
@@ -88,7 +88,7 @@ extern void BSTArray_ForEach_lambda_0fa61855(const BGSCharacterTint::Template::G
 
 namespace {
 struct PositionSorter {
-  BGSCharacterTint::PositionMap *pMap;
+  BGSCharacterTint::PositionMap *positionInTemplateMap;
 };
 }
 
@@ -183,7 +183,7 @@ public:
     virtual ~Entry();
     char pad08[0x10];
     EntrySlot eSlot;
-    const uint16_t usIDLink;
+    const uint16_t usUniqueID;
     int8_t cFlags;
 
     EntryType GetType() const
@@ -222,13 +222,13 @@ public:
 
 class MaskEntry : public Entry {
 public:
-    MaskEntry(const Template::Entry& arTemplate) : Entry(arTemplate.usIDLink) {}
+    MaskEntry(const Template::Entry& arTemplate) : Entry(arTemplate.usUniqueID) {}
     virtual ~MaskEntry();
 };
 
 class PaletteEntry : public Entry {
 public:
-    PaletteEntry(const Template::Entry& arTemplate) : Entry(arTemplate.usIDLink), uiColor(0xffffffff), usColorID(0xffff) {}
+    PaletteEntry(const Template::Entry& arTemplate) : Entry(arTemplate.usUniqueID), uiColor(0xffffffff), usColorID(0xffff) {}
     virtual ~PaletteEntry();
     virtual void SetFromTemplateDefault(const Template::Entry& arTemplate);
 
@@ -238,7 +238,7 @@ public:
 
 class TextureSetEntry : public Entry {
 public:
-    TextureSetEntry(const Template::Entry& arTemplate) : Entry(arTemplate.usIDLink) {}
+    TextureSetEntry(const Template::Entry& arTemplate) : Entry(arTemplate.usUniqueID) {}
     virtual ~TextureSetEntry();
 };
 
@@ -458,7 +458,7 @@ struct FindEntryFunctor
 
 struct GroupForEachFunctor
 {
-    FindEntryFunctor* pInner;
+    FindEntryFunctor* t;
 };
 
 void BSTArray_ForEach_lambda_e19177ee(void* apGroups, const GroupForEachFunctor& aFunctor);

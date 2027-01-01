@@ -107,7 +107,7 @@ struct Member1c_Object
 struct Object
 {
 	char pad00[0x10];
-	Member10_Object k10;
+	Member10_Object m_InTan;
 	Member1c_Object k1c;
 };
 
@@ -117,7 +117,7 @@ void NiPoint3_LoadBinary(void*, unsigned __int64);
 void NiBezPosKey_LoadBinary(Object* apThis, unsigned __int64 stream)
 {
 	NiPosKey_LoadBinary();
-	NiPoint3_LoadBinary(&apThis->k10, stream);
+	NiPoint3_LoadBinary(&apThis->m_InTan, stream);
 	NiPoint3_LoadBinary(&apThis->k1c, stream);
 }
 

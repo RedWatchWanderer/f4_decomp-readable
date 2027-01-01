@@ -40,9 +40,9 @@ struct Handler {
 };
 
 struct Context {
-    uint8_t buffer[0x100];
-    int32_t count;
-    Handler* handler;
+    uint8_t m_leaves[0x100];
+    int32_t m_numLeaves;
+    Handler* m_collector;
 };
 
 extern "C" void hkcdSimdTree_aabbOverlapsNearMiss_hkcdSimdTreeUtils_LeafCollectorQuery(void* first, void* second, void* buffer, void* fourth, uint32_t value);
@@ -50,12 +50,12 @@ extern "C" void hkcdSimdTree_aabbOverlapsNearMiss_hkcdSimdTreeUtils_LeafCollecto
 void hkcdSimdTree_aabbOverlapsNearMiss_OutOfLine(void* first, void* aabb, Handler* collector, void* nmp, uint32_t root)
 {
     Context query;
-    query.handler = collector;
-    query.count = 0;
-    hkcdSimdTree_aabbOverlapsNearMiss_hkcdSimdTreeUtils_LeafCollectorQuery(first, aabb, query.buffer, nmp, root);
-    int32_t count = query.count;
+    query.m_collector = collector;
+    query.m_numLeaves = 0;
+    hkcdSimdTree_aabbOverlapsNearMiss_hkcdSimdTreeUtils_LeafCollectorQuery(first, aabb, query.m_leaves, nmp, root);
+    int32_t count = query.m_numLeaves;
     if (count > 0)
-        query.handler->unk08(query.buffer, count);
+        query.m_collector->unk08(query.m_leaves, count);
 }
 
 // @f4 0x14184bef0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:413
@@ -96,7 +96,7 @@ void hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_TransposedAa
 namespace ns_hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_hkAabb {
 struct hkVector4f
 {
-    __m128 v;
+    __m128 m_quad;
 };
 
 struct hkAabb
@@ -140,8 +140,8 @@ void hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_TransposedAa
 void hkcdSimdTree::aabbOverlaps(const hkAabb& aabb, hkcdSimdTreeUtils::LeafCollectorQuery& query, unsigned int root) const
 {
     TransposedAabb aabbT;
-    __m128 min = aabb.m_min.v;
-    __m128 max = aabb.m_max.v;
+    __m128 min = aabb.m_min.m_quad;
+    __m128 max = aabb.m_max.m_quad;
 
     aabbT.m_x0 = _mm_shuffle_ps(min, min, 0x00);
     aabbT.m_y0 = _mm_shuffle_ps(min, min, 0x55);
@@ -569,14 +569,14 @@ namespace hkcdSimdTreeUtils
 
 // @f4 0x14184fef0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:705
 namespace ns_hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_1 {
-struct Object;
+struct hkcdSimdTreeUtils_PairwiseQueryWrapper;
 struct BufferedQuery;
 struct PairCollector;
 
-struct Object
+struct hkcdSimdTreeUtils_PairwiseQueryWrapper
 {
     uint8_t pad0[0x10];
-    BufferedQuery* m10; // +0x10
+    BufferedQuery* m_query; // +0x10
 };
 
 struct BufferedQuery
@@ -584,8 +584,8 @@ struct BufferedQuery
     uint8_t pad0[0x400];
     unsigned char m400; // +0x400
     uint8_t pad401[0x3ff];
-    PairCollector* m800; // +0x800
-    int m808; // +0x808
+    PairCollector* m_collector; // +0x800
+    int m_size; // +0x808
 };
 
 struct PairCollector
@@ -595,14 +595,14 @@ struct PairCollector
 };
 
 
-void hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_1(Object* query)
+void hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_1(hkcdSimdTreeUtils_PairwiseQueryWrapper* query)
 {
-    void* value2 = query->m10;
-    if (query->m10->m808 >= 0xc0)
+    void* value2 = query->m_query;
+    if (query->m_query->m_size >= 0xc0)
     {
-        BufferedQuery* value = query->m10;
-        query->m10->m800->addPairs(query->m10, &query->m10->m400, query->m10->m808);
-        value->m808 = 0;
+        BufferedQuery* value = query->m_query;
+        query->m_query->m_collector->addPairs(query->m_query, &query->m_query->m400, query->m_query->m_size);
+        value->m_size = 0;
         value2 = value;
     }
 }
@@ -610,14 +610,14 @@ void hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_1(Object* query)
 
 // @f4 0x14184ff40  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:705
 namespace ns_hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_0 {
-struct Object;
+struct hkcdSimdTreeUtils_PairwiseQueryWrapper;
 struct BufferedQuery;
 struct PairCollector;
 
-struct Object
+struct hkcdSimdTreeUtils_PairwiseQueryWrapper
 {
     uint8_t pad0[0x10];
-    BufferedQuery* m10; // +0x10
+    BufferedQuery* m_query; // +0x10
 };
 
 struct BufferedQuery
@@ -625,8 +625,8 @@ struct BufferedQuery
     uint8_t pad0[0x400];
     unsigned char m400; // +0x400
     uint8_t pad401[0x3ff];
-    PairCollector* m800; // +0x800
-    int m808; // +0x808
+    PairCollector* m_collector; // +0x800
+    int m_size; // +0x808
 };
 
 struct PairCollector
@@ -636,14 +636,14 @@ struct PairCollector
 };
 
 
-void hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_0(Object* query)
+void hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_0(hkcdSimdTreeUtils_PairwiseQueryWrapper* query)
 {
-    void* value2 = query->m10;
-    if (query->m10->m808 >= 0xc0)
+    void* value2 = query->m_query;
+    if (query->m_query->m_size >= 0xc0)
     {
-        BufferedQuery* value = query->m10;
-        query->m10->m800->addPairs(query->m10, &query->m10->m400, query->m10->m808);
-        value->m808 = 0;
+        BufferedQuery* value = query->m_query;
+        query->m_query->m_collector->addPairs(query->m_query, &query->m_query->m400, query->m_query->m_size);
+        value->m_size = 0;
         value2 = value;
     }
 }
@@ -690,25 +690,25 @@ namespace hkcdSimdTreeUtils
         hkUint32 m_a[256];
         hkUint32 m_b[256];
         Collector* m_collector;
-        int m_count;
+        int m_size;
 
         __forceinline void addLeaves(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
         {
-            leavesA.storeNotAligned<4>(m_a + m_count);
-            leavesB.storeNotAligned<4>(m_b + m_count);
-            m_count += count;
-            if (m_count >= 192)
+            leavesA.storeNotAligned<4>(m_a + m_size);
+            leavesB.storeNotAligned<4>(m_b + m_size);
+            m_size += count;
+            if (m_size >= 192)
             {
-                m_collector->process(m_a, m_b, m_count);
-                m_count = 0;
+                m_collector->process(m_a, m_b, m_size);
+                m_size = 0;
             }
         }
 
         __forceinline void addLeavesNoFlush(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
         {
-            leavesA.storeNotAligned<4>(m_a + m_count);
-            leavesB.storeNotAligned<4>(m_b + m_count);
-            m_count += count;
+            leavesA.storeNotAligned<4>(m_a + m_size);
+            leavesB.storeNotAligned<4>(m_b + m_size);
+            m_size += count;
         }
     };
 
@@ -923,25 +923,25 @@ namespace hkcdSimdTreeUtils
         hkUint32 m_a[256];
         hkUint32 m_b[256];
         Collector* m_collector;
-        int m_count;
+        int m_size;
 
         __forceinline void addLeaves(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
         {
-            leavesA.storeNotAligned<4>(m_a + m_count);
-            leavesB.storeNotAligned<4>(m_b + m_count);
-            m_count += count;
-            if (m_count >= 192)
+            leavesA.storeNotAligned<4>(m_a + m_size);
+            leavesB.storeNotAligned<4>(m_b + m_size);
+            m_size += count;
+            if (m_size >= 192)
             {
-                m_collector->process(m_a, m_b, m_count);
-                m_count = 0;
+                m_collector->process(m_a, m_b, m_size);
+                m_size = 0;
             }
         }
 
         __forceinline void addLeavesNoFlush(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
         {
-            leavesA.storeNotAligned<4>(m_a + m_count);
-            leavesB.storeNotAligned<4>(m_b + m_count);
-            m_count += count;
+            leavesA.storeNotAligned<4>(m_a + m_size);
+            leavesB.storeNotAligned<4>(m_b + m_size);
+            m_size += count;
         }
     };
 
@@ -1156,25 +1156,25 @@ namespace hkcdSimdTreeUtils
         hkUint32 m_a[256];
         hkUint32 m_b[256];
         Collector* m_collector;
-        int m_count;
+        int m_size;
 
         __forceinline void addLeaves(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
         {
-            leavesA.storeNotAligned<4>(m_a + m_count);
-            leavesB.storeNotAligned<4>(m_b + m_count);
-            m_count += count;
-            if (m_count >= 192)
+            leavesA.storeNotAligned<4>(m_a + m_size);
+            leavesB.storeNotAligned<4>(m_b + m_size);
+            m_size += count;
+            if (m_size >= 192)
             {
-                m_collector->process(m_a, m_b, m_count);
-                m_count = 0;
+                m_collector->process(m_a, m_b, m_size);
+                m_size = 0;
             }
         }
 
         __forceinline void addLeavesNoFlush(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
         {
-            leavesA.storeNotAligned<4>(m_a + m_count);
-            leavesB.storeNotAligned<4>(m_b + m_count);
-            m_count += count;
+            leavesA.storeNotAligned<4>(m_a + m_size);
+            leavesB.storeNotAligned<4>(m_b + m_size);
+            m_size += count;
         }
     };
 
@@ -1389,25 +1389,25 @@ namespace hkcdSimdTreeUtils
         hkUint32 m_a[256];
         hkUint32 m_b[256];
         Collector* m_collector;
-        int m_count;
+        int m_size;
 
         __forceinline void addLeaves(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
         {
-            leavesA.storeNotAligned<4>(m_a + m_count);
-            leavesB.storeNotAligned<4>(m_b + m_count);
-            m_count += count;
-            if (m_count >= 192)
+            leavesA.storeNotAligned<4>(m_a + m_size);
+            leavesB.storeNotAligned<4>(m_b + m_size);
+            m_size += count;
+            if (m_size >= 192)
             {
-                m_collector->process(m_a, m_b, m_count);
-                m_count = 0;
+                m_collector->process(m_a, m_b, m_size);
+                m_size = 0;
             }
         }
 
         __forceinline void addLeavesNoFlush(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
         {
-            leavesA.storeNotAligned<4>(m_a + m_count);
-            leavesB.storeNotAligned<4>(m_b + m_count);
-            m_count += count;
+            leavesA.storeNotAligned<4>(m_a + m_size);
+            leavesB.storeNotAligned<4>(m_b + m_size);
+            m_size += count;
         }
     };
 
@@ -1621,25 +1621,25 @@ namespace hkcdSimdTreeUtils
         hkUint32 m_a[256];
         hkUint32 m_b[256];
         Collector* m_collector;
-        int m_count;
+        int m_size;
 
         __forceinline void addLeaves(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
         {
-            leavesA.storeNotAligned<4>(m_a + m_count);
-            leavesB.storeNotAligned<4>(m_b + m_count);
-            m_count += count;
-            if (m_count >= 192)
+            leavesA.storeNotAligned<4>(m_a + m_size);
+            leavesB.storeNotAligned<4>(m_b + m_size);
+            m_size += count;
+            if (m_size >= 192)
             {
-                m_collector->process(m_a, m_b, m_count);
-                m_count = 0;
+                m_collector->process(m_a, m_b, m_size);
+                m_size = 0;
             }
         }
 
         __forceinline void addLeavesNoFlush(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
         {
-            leavesA.storeNotAligned<4>(m_a + m_count);
-            leavesB.storeNotAligned<4>(m_b + m_count);
-            m_count += count;
+            leavesA.storeNotAligned<4>(m_a + m_size);
+            leavesB.storeNotAligned<4>(m_b + m_size);
+            m_size += count;
         }
     };
 
@@ -1816,25 +1816,25 @@ namespace hkcdSimdTreeUtils
         hkUint32 m_a[256];
         hkUint32 m_b[256];
         Collector* m_collector;
-        int m_count;
+        int m_size;
 
         __forceinline void addLeaves(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
         {
-            leavesA.storeNotAligned<4>(m_a + m_count);
-            leavesB.storeNotAligned<4>(m_b + m_count);
-            m_count += count;
-            if (m_count >= 192)
+            leavesA.storeNotAligned<4>(m_a + m_size);
+            leavesB.storeNotAligned<4>(m_b + m_size);
+            m_size += count;
+            if (m_size >= 192)
             {
-                m_collector->process(m_a, m_b, m_count);
-                m_count = 0;
+                m_collector->process(m_a, m_b, m_size);
+                m_size = 0;
             }
         }
 
         __forceinline void addLeavesNoFlush(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
         {
-            leavesA.storeNotAligned<4>(m_a + m_count);
-            leavesB.storeNotAligned<4>(m_b + m_count);
-            m_count += count;
+            leavesA.storeNotAligned<4>(m_a + m_size);
+            leavesB.storeNotAligned<4>(m_b + m_size);
+            m_size += count;
         }
     };
 
@@ -2011,25 +2011,25 @@ namespace hkcdSimdTreeUtils
         hkUint32 m_a[256];
         hkUint32 m_b[256];
         Collector* m_collector;
-        int m_count;
+        int m_size;
 
         __forceinline void addLeaves(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
         {
-            leavesA.storeNotAligned<4>(m_a + m_count);
-            leavesB.storeNotAligned<4>(m_b + m_count);
-            m_count += count;
-            if (m_count >= 192)
+            leavesA.storeNotAligned<4>(m_a + m_size);
+            leavesB.storeNotAligned<4>(m_b + m_size);
+            m_size += count;
+            if (m_size >= 192)
             {
-                m_collector->process(m_a, m_b, m_count);
-                m_count = 0;
+                m_collector->process(m_a, m_b, m_size);
+                m_size = 0;
             }
         }
 
         __forceinline void addLeavesNoFlush(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
         {
-            leavesA.storeNotAligned<4>(m_a + m_count);
-            leavesB.storeNotAligned<4>(m_b + m_count);
-            m_count += count;
+            leavesA.storeNotAligned<4>(m_a + m_size);
+            leavesB.storeNotAligned<4>(m_b + m_size);
+            m_size += count;
         }
     };
 
@@ -2206,25 +2206,25 @@ namespace hkcdSimdTreeUtils
         hkUint32 m_a[256];
         hkUint32 m_b[256];
         Collector* m_collector;
-        int m_count;
+        int m_size;
 
         __forceinline void addLeaves(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
         {
-            leavesA.storeNotAligned<4>(m_a + m_count);
-            leavesB.storeNotAligned<4>(m_b + m_count);
-            m_count += count;
-            if (m_count >= 192)
+            leavesA.storeNotAligned<4>(m_a + m_size);
+            leavesB.storeNotAligned<4>(m_b + m_size);
+            m_size += count;
+            if (m_size >= 192)
             {
-                m_collector->process(m_a, m_b, m_count);
-                m_count = 0;
+                m_collector->process(m_a, m_b, m_size);
+                m_size = 0;
             }
         }
 
         __forceinline void addLeavesNoFlush(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
         {
-            leavesA.storeNotAligned<4>(m_a + m_count);
-            leavesB.storeNotAligned<4>(m_b + m_count);
-            m_count += count;
+            leavesA.storeNotAligned<4>(m_a + m_size);
+            leavesB.storeNotAligned<4>(m_b + m_size);
+            m_size += count;
         }
     };
 
@@ -2400,17 +2400,17 @@ namespace hkcdSimdTreeUtils
         hkUint32 m_a[256];
         hkUint32 m_b[256];
         Collector* m_collector;
-        int m_count;
+        int m_size;
 
         __forceinline void addLeaves(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
         {
-            leavesA.storeNotAligned<4>(m_a + m_count);
-            leavesB.storeNotAligned<4>(m_b + m_count);
-            m_count += count;
-            if (m_count >= 192)
+            leavesA.storeNotAligned<4>(m_a + m_size);
+            leavesB.storeNotAligned<4>(m_b + m_size);
+            m_size += count;
+            if (m_size >= 192)
             {
-                m_collector->process(m_a, m_b, m_count);
-                m_count = 0;
+                m_collector->process(m_a, m_b, m_size);
+                m_size = 0;
             }
         }
     };
@@ -2543,17 +2543,17 @@ namespace hkcdSimdTreeUtils
         hkUint32 m_a[256];
         hkUint32 m_b[256];
         Collector* m_collector;
-        int m_count;
+        int m_size;
 
         __forceinline void addLeaves(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
         {
-            leavesA.storeNotAligned<4>(m_a + m_count);
-            leavesB.storeNotAligned<4>(m_b + m_count);
-            m_count += count;
-            if (m_count >= 192)
+            leavesA.storeNotAligned<4>(m_a + m_size);
+            leavesB.storeNotAligned<4>(m_b + m_size);
+            m_size += count;
+            if (m_size >= 192)
             {
-                m_collector->process(m_a, m_b, m_count);
-                m_count = 0;
+                m_collector->process(m_a, m_b, m_size);
+                m_size = 0;
             }
         }
     };
@@ -2686,17 +2686,17 @@ namespace hkcdSimdTreeUtils
         hkUint32 m_a[256];
         hkUint32 m_b[256];
         Collector* m_collector;
-        int m_count;
+        int m_size;
 
         __forceinline void addLeaves(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
         {
-            leavesA.storeNotAligned<4>(m_a + m_count);
-            leavesB.storeNotAligned<4>(m_b + m_count);
-            m_count += count;
-            if (m_count >= 192)
+            leavesA.storeNotAligned<4>(m_a + m_size);
+            leavesB.storeNotAligned<4>(m_b + m_size);
+            m_size += count;
+            if (m_size >= 192)
             {
-                m_collector->process(m_a, m_b, m_count);
-                m_count = 0;
+                m_collector->process(m_a, m_b, m_size);
+                m_size = 0;
             }
         }
     };
@@ -2829,17 +2829,17 @@ namespace hkcdSimdTreeUtils
         hkUint32 m_a[256];
         hkUint32 m_b[256];
         Collector* m_collector;
-        int m_count;
+        int m_size;
 
         __forceinline void addLeaves(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
         {
-            leavesA.storeNotAligned<4>(m_a + m_count);
-            leavesB.storeNotAligned<4>(m_b + m_count);
-            m_count += count;
-            if (m_count >= 192)
+            leavesA.storeNotAligned<4>(m_a + m_size);
+            leavesB.storeNotAligned<4>(m_b + m_size);
+            m_size += count;
+            if (m_size >= 192)
             {
-                m_collector->process(m_a, m_b, m_count);
-                m_count = 0;
+                m_collector->process(m_a, m_b, m_size);
+                m_size = 0;
             }
         }
     };
@@ -3040,14 +3040,14 @@ void BufferedQuery::flush()
 
 // @f4 0x14186efe0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:145
 namespace ns_hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_1 {
-struct Object;
+struct hkcdSimdTreeUtils_PairwiseQueryWrapper;
 struct BufferedQuery;
 struct PairCollector;
 
-struct Object
+struct hkcdSimdTreeUtils_PairwiseQueryWrapper
 {
     uint8_t pad0[0x10];
-    BufferedQuery* m10; // +0x10
+    BufferedQuery* m_query; // +0x10
 };
 
 struct BufferedQuery
@@ -3066,13 +3066,13 @@ struct PairCollector
 };
 
 
-void hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_1(Object* apArg1)
+void hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_1(hkcdSimdTreeUtils_PairwiseQueryWrapper* apArg1)
 {
-    void* value2 = apArg1->m10;
-    if (apArg1->m10->m_size >= 0xc0)
+    void* value2 = apArg1->m_query;
+    if (apArg1->m_query->m_size >= 0xc0)
     {
-        BufferedQuery* value = apArg1->m10;
-        apArg1->m10->m_collector->addPairs(apArg1->m10, &apArg1->m10->m400, apArg1->m10->m_size);
+        BufferedQuery* value = apArg1->m_query;
+        apArg1->m_query->m_collector->addPairs(apArg1->m_query, &apArg1->m_query->m400, apArg1->m_query->m_size);
         value->m_size = 0;
         value2 = value;
     }
@@ -3081,14 +3081,14 @@ void hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_1(Object* apArg1)
 
 // @f4 0x14186f030  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:145
 namespace ns_hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_0 {
-struct Object;
+struct hkcdSimdTreeUtils_PairwiseQueryWrapper;
 struct BufferedQuery;
 struct PairCollector;
 
-struct Object
+struct hkcdSimdTreeUtils_PairwiseQueryWrapper
 {
     uint8_t pad0[0x10];
-    BufferedQuery* m10; // +0x10
+    BufferedQuery* m_query; // +0x10
 };
 
 struct BufferedQuery
@@ -3107,13 +3107,13 @@ struct PairCollector
 };
 
 
-void hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_0(Object* apArg1)
+void hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_0(hkcdSimdTreeUtils_PairwiseQueryWrapper* apArg1)
 {
-    void* value2 = apArg1->m10;
-    if (apArg1->m10->m_size >= 0xc0)
+    void* value2 = apArg1->m_query;
+    if (apArg1->m_query->m_size >= 0xc0)
     {
-        BufferedQuery* value = apArg1->m10;
-        apArg1->m10->m_collector->addPairs(apArg1->m10, &apArg1->m10->m400, apArg1->m10->m_size);
+        BufferedQuery* value = apArg1->m_query;
+        apArg1->m_query->m_collector->addPairs(apArg1->m_query, &apArg1->m_query->m400, apArg1->m_query->m_size);
         value->m_size = 0;
         value2 = value;
     }
@@ -3125,8 +3125,8 @@ struct BufferOwner
 {
     uint8_t unk00[0x400];
     uint8_t buffer[0x400];
-    void* iface;
-    int32_t count;
+    void* m_collector;
+    int32_t m_size;
 };
 
 struct BufferInterface
@@ -3137,11 +3137,11 @@ struct BufferInterface
 
 void hkcdSimdTreeUtils_BufferedQuery_flushIfNeeded(BufferOwner* owner)
 {
-    int32_t count = owner->count;
+    int32_t count = owner->m_size;
     if (count >= 0xc0)
     {
-        BufferInterface* iface = (BufferInterface*)owner->iface;
+        BufferInterface* iface = (BufferInterface*)owner->m_collector;
         iface->addPairs(owner, owner->buffer, count);
-        owner->count = 0;
+        owner->m_size = 0;
     }
 }

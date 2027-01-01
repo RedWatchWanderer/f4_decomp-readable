@@ -89,7 +89,7 @@ public:
     // src: PC_PDB_2019 (bound names)
     const char* QString() const;
     BSFixedString& operator=(const BSFixedString& other);
-    const char* data;
+    const char* pData;
 };
 
 // The colours of the HUD.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
@@ -876,7 +876,7 @@ public:
     virtual void Call(const Scaleform::GFx::FunctionHandler::Params& params);
 
     uint8_t pad08[0x38];
-    Scaleform::GFx::Movie* uiMovie;   // +40
+    Scaleform::GFx::Movie* pUIMovie;   // +40
 };
 
 // Handles a call from the HUD's movie: the button text for a control, and menu sounds.
@@ -889,7 +889,7 @@ void HUDMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
             BSFixedStringCS arg1(params.pArgs[0].GetString());
             BSString arg2;
             UIUtils::GetButtonHTMLFromUserEvent(arg1, arg2, 14);
-            UIUtils::CreateManagedString(*uiMovie, params.pRetVal, arg2.c_str());
+            UIUtils::CreateManagedString(*pUIMovie, params.pRetVal, arg2.c_str());
         }
         break;
     case 1:
@@ -946,8 +946,8 @@ extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDReini
 class HUDModeType
 {
 public:
-    const char* name;
-    bool operator!=(const HUDModeType& rhs) const { return name != rhs.name; }
+    const char* ModeString;
+    bool operator!=(const HUDModeType& rhs) const { return ModeString != rhs.ModeString; }
 };
 
 namespace HUDMode
@@ -975,7 +975,7 @@ namespace Interface3D
     {
     public:
         uint8_t pad0[0x48];
-        float m_f48;
+        float OpacityAlpha;
         static Renderer* GetByName(const BSFixedString& arName);
     };
 }
@@ -1062,12 +1062,12 @@ public:
     uint8_t pad58[0xd8];
     uint32_t m_flags130; // +0x130
     uint8_t pad134[0x1cc];
-    AIProcess* m_process; // +0x300
+    AIProcess* pCurrentProcess; // +0x300
     uint8_t pad308[0xaf0];
     uint32_t m_df8; // +0xdf8
     uint32_t m_dfc; // +0xdfc
 
-    __forceinline AIProcess* GetProcess() const { return m_process; }
+    __forceinline AIProcess* GetProcess() const { return pCurrentProcess; }
     bool GetMount(NiPointer<Actor>& arOut) const;
 };
 
@@ -1093,10 +1093,10 @@ template <class T, class Alloc = BSTArrayHeapAllocator>
 class BSTArray
 {
 public:
-    void* data;
-    uint32_t cap;
+    void* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad;
-    uint32_t size;
+    uint32_t iSize;
     uint32_t Add(const T& arVal);
 };
 
@@ -1104,7 +1104,7 @@ class HUDMenu
 {
 public:
     uint8_t pad0[0x48];
-    BSFixedString m_unk48; // +0x48
+    BSFixedString CustomRendererName; // +0x48
     uint8_t pad50[0x1b0];
     BSTArray<HUDModeType, BSTArrayHeapAllocator> HUDModesA; // +0x200
 
@@ -1135,9 +1135,9 @@ void HUDMenu::InitializeHUD()
     PickRefStateChangedEvent ev1 = { true, true };
     GetPickRefSource()->source.Notify(ev1);
 
-    Interface3D::Renderer* pRenderer = Interface3D::Renderer::GetByName(m_unk48);
+    Interface3D::Renderer* pRenderer = Interface3D::Renderer::GetByName(CustomRendererName);
     if (pRenderer)
-        pRenderer->m_f48 = fHUDOpacity_uValue_str;
+        pRenderer->OpacityAlpha = fHUDOpacity_uValue_str;
 
     SetHUDColor();
     GetUI()->UpdateControllerType();
@@ -1196,8 +1196,8 @@ struct AutoMemContext
 struct HUDModeEvent {};
 struct RequestHUDModesEvent
 {
-    void* menu;
-    RequestHUDModesEvent(void* m) : menu(m) {}
+    void* pMenu;
+    RequestHUDModesEvent(void* m) : pMenu(m) {}
 };
 
 namespace Scaleform
@@ -1207,7 +1207,7 @@ namespace Scaleform
         class Value
         {
         public:
-            uint64_t unk00;
+            uint64_t pObjectInterface;
             uint64_t unk08;
         };
 
@@ -2294,8 +2294,8 @@ namespace BSModelDB
     {
         struct ArgsType
         {
-            uint32_t uiLODFadeMult;
-            uint32_t uiFade;
+            uint32_t eLODFadeMult;
+            uint32_t uiLoadLevel;
             uint8_t bBit0 : 1;
             uint8_t bBit1 : 1;
             uint8_t bBit2 : 1;
@@ -2305,8 +2305,8 @@ namespace BSModelDB
             uint8_t bBit67 : 2;
 
             ArgsType()
-                : uiLODFadeMult(0)
-                , uiFade(0)
+                : eLODFadeMult(0)
+                , uiLoadLevel(0)
                 , bBit0(1)
                 , bBit1(0)
                 , bBit2(1)
@@ -2772,19 +2772,19 @@ struct NameEntry {
     uint64_t second;
 };
 
-struct NameChunk {
-    NameEntry entries[8];
-    NameChunk* next;
+struct BSTObjectArena_Page {
+    NameEntry cBuffer[8];
+    BSTObjectArena_Page* pNext;
 };
 
-struct NameSet {
-    NameChunk* head;
-    uint64_t field118;
-    uint64_t field120;
-    uint64_t field128;
-    uint64_t field130;
-    NameEntry* cursor;
-    uint32_t count;
+struct BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8 {
+    BSTObjectArena_Page* pHead;
+    uint64_t ppTail;
+    uint64_t pCurr;
+    uint64_t pAvail;
+    uint64_t pCurrAddPos;
+    NameEntry* pCurrHeadPos;
+    uint32_t Size;
 };
 
 struct AddRecord {
@@ -2799,7 +2799,7 @@ extern uint32_t uLocationTextThrottleTimeMS_uValue_str;
 
 const char* BSFixedStringCS_QString(void* text);
 BSFixedString* ThrottleMessageData_ctor_uint(AddRecord* out, BSFixedString* name, uint32_t flags);
-void BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8_Add(NameSet* set, BSFixedString* name);
+void BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8_Add(BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8* set, BSFixedString* name);
 void FlashLocationText_ShowLocationText(void* self, const char* text);
 
 bool HUDLocationText_ProcessHUDMessage(uint8_t* self, uint8_t* event)
@@ -2809,11 +2809,11 @@ bool HUDLocationText_ProcessHUDMessage(uint8_t* self, uint8_t* event)
         BSFixedString name(BSFixedStringCS_QString(text));
         bool matched = *(void* *)&((fields::HUDLocationText *)self)->MostRecentLocationText_pData == name.data;
         if (!matched) {
-            NameSet* set = (NameSet*)(self + 0x110);
-            NameChunk* chunk = set->head;
-            NameEntry* cur = set->cursor;
-            NameEntry* end = chunk->entries + 8;
-            uint32_t n = set->count;
+            BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8* set = (BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8*)(self + 0x110);
+            BSTObjectArena_Page* chunk = set->pHead;
+            NameEntry* cur = set->pCurrHeadPos;
+            NameEntry* end = chunk->cBuffer + 8;
+            uint32_t n = set->Size;
             int notFound = 1;
             if (n) {
                 do {
@@ -2825,10 +2825,10 @@ bool HUDLocationText_ProcessHUDMessage(uint8_t* self, uint8_t* event)
                     notFound = matched ? 0 : 1;
                     ++cur;
                     if (cur >= end) {
-                        chunk = chunk->next;
+                        chunk = chunk->pNext;
                         if (chunk) {
-                            cur = chunk->entries;
-                            end = chunk->entries + 8;
+                            cur = chunk->cBuffer;
+                            end = chunk->cBuffer + 8;
                         }
                     }
                 } while (n);
@@ -2907,11 +2907,11 @@ public:
 
 	uint8_t  unk110[0x8];                                 // 0x110  the last DirectionalHitIndicatorResultEvent
 	HUDDirectionalHitIndicatorDataArray m_indicatorData;  // 0x118
-	bool     m_bIndicatorsChanged;                        // 0x130
+	bool     CurrentDirectionalHitIndicatorResultEvent_EventDataStruct_OptionalValue_hasValue;                        // 0x130
 	uint32_t unk134;                                      // 0x134
-	bool     m_bShowIndicators;                           // 0x138
+	bool     CurrentDirectionalHitIndicatorResultEvent_EventDataStruct_EventReceived;                           // 0x138
 	uint32_t unk13C;                                      // 0x13C
-	BSSpinLock m_lock;                                    // 0x140
+	BSSpinLock CurrentDirectionalHitIndicatorResultEvent_DataLock;                                    // 0x140
 };
 
 static_assert(sizeof(HUDComponentBase) == 0xF8, "HUDComponentBase layout");
@@ -2923,32 +2923,32 @@ void HUDComponentBase_DisableWidgetDisplay(HUDComponentBase* component);   // hi
 
 // The hit data one update carries: the array itself, whether it was copied out at all, and the
 // indicator flag the update consumed.
-struct DirectionalHitUpdate {
+struct BSTValueEventSink_BSTEventValueData {
 	HUDDirectionalHitIndicatorDataArray data;   // 0x00
-	bool bHaveData;                             // 0x18
-	__declspec(align(8)) bool bShow;            // 0x20
+	bool OptionalValue_hasValue;                             // 0x18
+	__declspec(align(8)) bool EventReceived;            // 0x20
 };
 
 // src: PC_PDB_2019 0x14127cc30
 void DirectionalHitIndicators::UpdateDisplayObject()
 {
-	DirectionalHitUpdate currentData;
+	BSTValueEventSink_BSTEventValueData currentData;
 
 	{
-		BSAutoLock<BSSpinLock> lock(m_lock);
+		BSAutoLock<BSSpinLock> lock(CurrentDirectionalHitIndicatorResultEvent_DataLock);
 
-		currentData.bHaveData = false;
-		if (m_bIndicatorsChanged) {
+		currentData.OptionalValue_hasValue = false;
+		if (CurrentDirectionalHitIndicatorResultEvent_EventDataStruct_OptionalValue_hasValue) {
 			new (&currentData.data) HUDDirectionalHitIndicatorDataArray(m_indicatorData);
-			currentData.bHaveData = true;
+			currentData.OptionalValue_hasValue = true;
 		}
 
-		currentData.bShow = m_bShowIndicators;
-		m_bShowIndicators = false;
+		currentData.EventReceived = CurrentDirectionalHitIndicatorResultEvent_EventDataStruct_EventReceived;
+		CurrentDirectionalHitIndicatorResultEvent_EventDataStruct_EventReceived = false;
 	}
 
-	if (currentData.bShow) {
-		if (currentData.bHaveData) {
+	if (currentData.EventReceived) {
+		if (currentData.OptionalValue_hasValue) {
 			HUDComponentBase_EnableWidgetDisplay(this);
 			ProcessActiveDirectionalHits(currentData.data);
 		} else {
@@ -2958,7 +2958,7 @@ void DirectionalHitIndicators::UpdateDisplayObject()
 
 	HUDComponentBase::UpdateDisplayObject();
 
-	if (currentData.bHaveData) {
+	if (currentData.OptionalValue_hasValue) {
 		if (currentData.data.data) {
 			currentData.data.Deallocate();
 			currentData.data.size = 0;
@@ -2997,23 +2997,23 @@ template<class Allocator> struct WidgetArray : Allocator, BSTArrayBase {
     void* back() { return data()[size-1]; }
 };
 class HUDMenu {
-    char menuState[112]; WidgetArray<BSTArrayHeapAllocator> components; HUDDisplayRoot* root;
-    char hudState[96]; WidgetArray<BSTSmallArrayHeapAllocator<256> > objects;
+    char menuState[112]; WidgetArray<BSTArrayHeapAllocator> ShaderFXObjectsA; HUDDisplayRoot* pFilterHolder;
+    char hudState[96]; WidgetArray<BSTSmallArrayHeapAllocator<256> > HUDObjectsA;
     template<class T> void AddHUDObject(const char*);
 };
 // src: PC_PDB_2019 0x14127e120
 template<> void HUDMenu::AddHUDObject<DirectionalHitIndicators>(const char* member) {
-    const Scaleform::GFx::Value& parent = root->value;
+    const Scaleform::GFx::Value& parent = pFilterHolder->value;
     {
         std::unique_ptr<HUDComponentBase> widget(new DirectionalHitIndicators(parent,member));
-        unsigned index = objects.append(objects.capacity & 0x7fffffffu);
-        void** slot = objects.data() + index;
+        unsigned index = HUDObjectsA.append(HUDObjectsA.capacity & 0x7fffffffu);
+        void** slot = HUDObjectsA.data() + index;
         if (slot) new(slot) std::unique_ptr<HUDComponentBase>(std::move(widget));
     }
-    void* last = objects.back();
-    unsigned index = components.append(components.capacity);
+    void* last = HUDObjectsA.back();
+    unsigned index = ShaderFXObjectsA.append(ShaderFXObjectsA.capacity);
     if (index != ~0u) {
-        void** slot = static_cast<void**>(components.data) + index;
+        void** slot = static_cast<void**>(ShaderFXObjectsA.data) + index;
         if (slot) *slot = last;
     }
 }
@@ -3047,23 +3047,23 @@ template<class Allocator> struct WidgetArray : Allocator, BSTArrayBase {
     void* back() { return data()[size-1]; }
 };
 class HUDMenu {
-    char menuState[112]; WidgetArray<BSTArrayHeapAllocator> components; HUDDisplayRoot* root;
-    char hudState[96]; WidgetArray<BSTSmallArrayHeapAllocator<256> > objects;
+    char menuState[112]; WidgetArray<BSTArrayHeapAllocator> ShaderFXObjectsA; HUDDisplayRoot* pFilterHolder;
+    char hudState[96]; WidgetArray<BSTSmallArrayHeapAllocator<256> > HUDObjectsA;
     template<class T> void AddHUDObject(const char*);
 };
 // src: PC_PDB_2019 0x14127e2a0
 template<> void HUDMenu::AddHUDObject<ExplosiveIndicators>(const char* member) {
-    const Scaleform::GFx::Value& parent = root->value;
+    const Scaleform::GFx::Value& parent = pFilterHolder->value;
     {
         std::unique_ptr<HUDComponentBase> widget(new ExplosiveIndicators(parent,member));
-        unsigned index = objects.append(objects.capacity & 0x7fffffffu);
-        void** slot = objects.data() + index;
+        unsigned index = HUDObjectsA.append(HUDObjectsA.capacity & 0x7fffffffu);
+        void** slot = HUDObjectsA.data() + index;
         if (slot) new(slot) std::unique_ptr<HUDComponentBase>(std::move(widget));
     }
-    void* last = objects.back();
-    unsigned index = components.append(components.capacity);
+    void* last = HUDObjectsA.back();
+    unsigned index = ShaderFXObjectsA.append(ShaderFXObjectsA.capacity);
     if (index != ~0u) {
-        void** slot = static_cast<void**>(components.data) + index;
+        void** slot = static_cast<void**>(ShaderFXObjectsA.data) + index;
         if (slot) *slot = last;
     }
 }
@@ -3099,23 +3099,23 @@ template<class Allocator> struct WidgetArray : Allocator, BSTArrayBase {
     void* back() { return data()[size-1]; }
 };
 class HUDMenu {
-    char menuState[112]; WidgetArray<BSTArrayHeapAllocator> components; HUDDisplayRoot* root;
-    char hudState[96]; WidgetArray<BSTSmallArrayHeapAllocator<256> > objects;
+    char menuState[112]; WidgetArray<BSTArrayHeapAllocator> ShaderFXObjectsA; HUDDisplayRoot* pFilterHolder;
+    char hudState[96]; WidgetArray<BSTSmallArrayHeapAllocator<256> > HUDObjectsA;
     template<class T> void AddHUDObject(const char*);
 };
 // src: PC_PDB_2019 0x14127f780
 template<> void HUDMenu::AddHUDObject<HUDLocationText>(const char* member) {
-    const Scaleform::GFx::Value& parent = root->value;
+    const Scaleform::GFx::Value& parent = pFilterHolder->value;
     {
         std::unique_ptr<HUDComponentBase> widget(new HUDLocationText(parent,member));
-        unsigned index = objects.append(objects.capacity & 0x7fffffffu);
-        void** slot = objects.data() + index;
+        unsigned index = HUDObjectsA.append(HUDObjectsA.capacity & 0x7fffffffu);
+        void** slot = HUDObjectsA.data() + index;
         if (slot) new(slot) std::unique_ptr<HUDComponentBase>(std::move(widget));
     }
-    void* last = objects.back();
-    unsigned index = components.append(components.capacity);
+    void* last = HUDObjectsA.back();
+    unsigned index = ShaderFXObjectsA.append(ShaderFXObjectsA.capacity);
     if (index != ~0u) {
-        void** slot = static_cast<void**>(components.data) + index;
+        void** slot = static_cast<void**>(ShaderFXObjectsA.data) + index;
         if (slot) *slot = last;
     }
 }
@@ -3266,15 +3266,15 @@ class GameMenuBase : public IMenu {
 class HUDMenu : public GameMenuBase, public BSTEventSink<UserEventEnabledEvent>, public BSTEventSink<RequestHUDModesEvent> {
     template <class T> void AddHUDObject(const char* name);
 
-    BSTArray<std::unique_ptr<HUDComponentBase>, BSTSmallArrayHeapAllocator<256> > hudObjects;
+    BSTArray<std::unique_ptr<HUDComponentBase>, BSTSmallArrayHeapAllocator<256> > HUDObjectsA;
 };
 
 // src: PC_PDB_2019 0x1412806d0
 template <> void HUDMenu::AddHUDObject<HUDStealthMeter>(const char* name)
 {
     const Scaleform::GFx::Value& parent = filterHolder->GetDisplayObject();
-    hudObjects.PushBack(std::unique_ptr<HUDComponentBase>(new HUDStealthMeter(parent, name)));
-    shaderFXTargets.PushBack(hudObjects.Back().get());
+    HUDObjectsA.PushBack(std::unique_ptr<HUDComponentBase>(new HUDStealthMeter(parent, name)));
+    shaderFXTargets.PushBack(HUDObjectsA.Back().get());
 }
 }   // namespace ns_HUDMenu_AddHUDObject_HUDStealthMeter
 
@@ -3570,8 +3570,8 @@ public:
 
     ~BSTValueEventSink();
 
-    BSTEventValueData eventData;
-    BSSpinLock dataLock;
+    BSTEventValueData EventDataStruct;
+    BSSpinLock DataLock;
 };
 
 // Stops listening to the global source; the held value goes with the object.  src: modding community (Buffout 4 PDB)
@@ -3666,8 +3666,8 @@ public:
 
     ~BSTValueEventSink();
 
-    BSTEventValueData eventData;
-    BSSpinLock dataLock;
+    BSTEventValueData EventDataStruct;
+    BSSpinLock DataLock;
 };
 
 // Stops listening to the global source; the held value goes with the object.  src: modding community (Buffout 4 PDB)
@@ -3685,28 +3685,28 @@ namespace ns_BSTValueEventSink_DirectionalHitIndicatorResultEvent_CopyEventData 
 template <class T>
 class BSTOptional {
 public:
-    BSTOptional() : bHasValue(false) {}
-    BSTOptional(const BSTOptional& arOther) : bHasValue(false)
+    BSTOptional() : hasValue(false) {}
+    BSTOptional(const BSTOptional& arOther) : hasValue(false)
     {
-        if (arOther.bHasValue) {
-            new (acStorage) T(arOther.Get());
-            bHasValue = true;
+        if (arOther.hasValue) {
+            new (AlignedBuffer) T(arOther.Get());
+            hasValue = true;
         }
     }
     ~BSTOptional() { Reset(); }
 
-    const T& Get() const { return *reinterpret_cast<const T*>(acStorage); }
-    T& Get() { return *reinterpret_cast<T*>(acStorage); }
+    const T& Get() const { return *reinterpret_cast<const T*>(AlignedBuffer); }
+    T& Get() { return *reinterpret_cast<T*>(AlignedBuffer); }
     void Reset()
     {
-        if (bHasValue) {
+        if (hasValue) {
             Get().~T();
-            bHasValue = false;
+            hasValue = false;
         }
     }
 
-    typename std::aligned_storage<sizeof(T), std::alignment_of<T>::value>::type acStorage[1];
-    bool bHasValue;
+    typename std::aligned_storage<sizeof(T), std::alignment_of<T>::value>::type AlignedBuffer[1];
+    bool hasValue;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* apBase);
@@ -3745,28 +3745,28 @@ class BSTValueEventSink : public BSTEventSink<Event> {
 public:
     class BSTEventValueData {
     public:
-        BSTEventValueData(const BSTOptional<Event>& arEvent, bool abChanged) : optEvent(arEvent), bChanged(abChanged) {}
+        BSTEventValueData(const BSTOptional<Event>& arEvent, bool abChanged) : OptionalValue(arEvent), EventReceived(abChanged) {}
 
-        BSTOptional<Event> optEvent;
-        bool bChanged;
+        BSTOptional<Event> OptionalValue;
+        bool EventReceived;
     };
 
     BSTEventValueData CopyEventData(CopyEventDataAction aeAction);
 
-    BSTEventValueData kEventData;
-    BSSpinLock kLock;
+    BSTEventValueData EventDataStruct;
+    BSSpinLock DataLock;
 };
 
 // src: shared symbols (mangled name)
 template <>
 BSTValueEventSink<DirectionalHitIndicatorResultEvent>::BSTEventValueData BSTValueEventSink<DirectionalHitIndicatorResultEvent>::CopyEventData(CopyEventDataAction eActionFlag)
 {
-    BSAutoLock<BSSpinLock> kAutoLock(kLock);
-    BSTEventValueData kData(kEventData);
+    BSAutoLock<BSSpinLock> kAutoLock(DataLock);
+    BSTEventValueData kData(EventDataStruct);
     if (0 != (eActionFlag & kCopyEventData_ClearChanged))
-        kEventData.bChanged = false;
+        EventDataStruct.EventReceived = false;
     if (0 != (eActionFlag & kCopyEventData_ClearEvent))
-        kEventData.optEvent.Reset();
+        EventDataStruct.OptionalValue.Reset();
     return kData;
 }
 }   // namespace ns_BSTValueEventSink_DirectionalHitIndicatorResultEvent_CopyEventData
@@ -3776,28 +3776,28 @@ namespace ns_BSTValueEventSink_ExplosiveIndicatorResultEvent_CopyEventData {
 template <class T>
 class BSTOptional {
 public:
-    BSTOptional() : bHasValue(false) {}
-    BSTOptional(const BSTOptional& arOther) : bHasValue(false)
+    BSTOptional() : hasValue(false) {}
+    BSTOptional(const BSTOptional& arOther) : hasValue(false)
     {
-        if (arOther.bHasValue) {
-            new (acStorage) T(arOther.Get());
-            bHasValue = true;
+        if (arOther.hasValue) {
+            new (AlignedBuffer) T(arOther.Get());
+            hasValue = true;
         }
     }
     ~BSTOptional() { Reset(); }
 
-    const T& Get() const { return *reinterpret_cast<const T*>(acStorage); }
-    T& Get() { return *reinterpret_cast<T*>(acStorage); }
+    const T& Get() const { return *reinterpret_cast<const T*>(AlignedBuffer); }
+    T& Get() { return *reinterpret_cast<T*>(AlignedBuffer); }
     void Reset()
     {
-        if (bHasValue) {
+        if (hasValue) {
             Get().~T();
-            bHasValue = false;
+            hasValue = false;
         }
     }
 
-    typename std::aligned_storage<sizeof(T), std::alignment_of<T>::value>::type acStorage[1];
-    bool bHasValue;
+    typename std::aligned_storage<sizeof(T), std::alignment_of<T>::value>::type AlignedBuffer[1];
+    bool hasValue;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* apBase);
@@ -3833,28 +3833,28 @@ class BSTValueEventSink : public BSTEventSink<Event> {
 public:
     class BSTEventValueData {
     public:
-        BSTEventValueData(const BSTOptional<Event>& arEvent, bool abChanged) : optEvent(arEvent), bChanged(abChanged) {}
+        BSTEventValueData(const BSTOptional<Event>& arEvent, bool abChanged) : OptionalValue(arEvent), EventReceived(abChanged) {}
 
-        BSTOptional<Event> optEvent;
-        bool bChanged;
+        BSTOptional<Event> OptionalValue;
+        bool EventReceived;
     };
 
     BSTEventValueData CopyEventData(CopyEventDataAction aeAction);
 
-    BSTEventValueData kEventData;
-    BSSpinLock kLock;
+    BSTEventValueData EventDataStruct;
+    BSSpinLock DataLock;
 };
 
 // src: shared symbols (mangled name)
 template <>
 BSTValueEventSink<ExplosiveIndicatorResultEvent>::BSTEventValueData BSTValueEventSink<ExplosiveIndicatorResultEvent>::CopyEventData(CopyEventDataAction eActionFlag)
 {
-    BSAutoLock<BSSpinLock> kAutoLock(kLock);
-    BSTEventValueData kData(kEventData);
+    BSAutoLock<BSSpinLock> kAutoLock(DataLock);
+    BSTEventValueData kData(EventDataStruct);
     if (0 != (eActionFlag & kCopyEventData_ClearChanged))
-        kEventData.bChanged = false;
+        EventDataStruct.EventReceived = false;
     if (0 != (eActionFlag & kCopyEventData_ClearEvent))
-        kEventData.optEvent.Reset();
+        EventDataStruct.OptionalValue.Reset();
     return kData;
 }
 }   // namespace ns_BSTValueEventSink_ExplosiveIndicatorResultEvent_CopyEventData
@@ -3960,7 +3960,7 @@ struct BSTOptional {
     // BSTOptional<HUDDirectionalHitIndicatorDataArray>::operator=  // src: modding community (Buffout 4 PDB)
     BSTOptional& BSTOptional_HUDDirectionalHitIndicatorDataArray_operator_assign(BSTOptional& other);
 
-    T value;
+    T AlignedBuffer;
     bool hasValue;
 };
 
@@ -3981,25 +3981,25 @@ class BSTValueEventSink {
 public:
     // The latest value and whether an event came in since it was last read.  src: modding community (Buffout 4 PDB)
     struct BSTEventValueData {
-        BSTOptional<typename BSTValueEventValue<Event>::Type> optionalValue;
-        bool eventReceived;
+        BSTOptional<typename BSTValueEventValue<Event>::Type> OptionalValue;
+        bool EventReceived;
     };
 
     virtual ~BSTValueEventSink();
 
     void OnEventReceived(BSTOptional<typename BSTValueEventValue<Event>::Type>& value);
 
-    BSTEventValueData eventData;
-    BSSpinLock dataLock;
+    BSTEventValueData EventDataStruct;
+    BSSpinLock DataLock;
 };
 
 // Keeps the value that came with an event and notes that one came.  src: modding community (Buffout 4 PDB)
 template <>
 void BSTValueEventSink<DirectionalHitIndicatorResultEvent>::OnEventReceived(BSTOptional<HUDDirectionalHitIndicatorDataArray>& arRHS)
 {
-    BSAutoLock locker(dataLock);
-    eventData.optionalValue = arRHS;
-    eventData.eventReceived = true;
+    BSAutoLock locker(DataLock);
+    EventDataStruct.OptionalValue = arRHS;
+    EventDataStruct.EventReceived = true;
 }
 }   // namespace ns_BSTValueEventSink_DirectionalHitIndicatorResultEvent_OnEventReceived
 
@@ -4034,21 +4034,21 @@ struct BSAutoLock {
 struct PendingSet;
 void BSTOptional_HUDExplosiveIndicatorDataArray_operator_assign(PendingSet* set, void* item);
 
-struct PendingQueue {
+struct BSTValueEventSink_ExplosiveIndicatorResultEvent {
     void BSTValueEventSink_ExplosiveIndicatorResultEvent_OnEventReceived(void* item);
 
     uint64_t unk00;
-    uint8_t pending[0x20];
-    bool dirty;
+    uint8_t EventDataStruct_OptionalValue[0x20];
+    bool EventDataStruct_EventReceived;
     uint8_t unk29[7];
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
 // Queues the item under the lock and marks the queue dirty.
-void PendingQueue::BSTValueEventSink_ExplosiveIndicatorResultEvent_OnEventReceived(void* arRHS) {
-    BSAutoLock guard(&lock);
-    BSTOptional_HUDExplosiveIndicatorDataArray_operator_assign(reinterpret_cast<PendingSet*>(pending), arRHS);
-    dirty = true;
+void BSTValueEventSink_ExplosiveIndicatorResultEvent::BSTValueEventSink_ExplosiveIndicatorResultEvent_OnEventReceived(void* arRHS) {
+    BSAutoLock guard(&DataLock);
+    BSTOptional_HUDExplosiveIndicatorDataArray_operator_assign(reinterpret_cast<PendingSet*>(EventDataStruct_OptionalValue), arRHS);
+    EventDataStruct_EventReceived = true;
 }
 }   // namespace ns_BSTValueEventSink_ExplosiveIndicatorResultEvent_OnEventReceived
 

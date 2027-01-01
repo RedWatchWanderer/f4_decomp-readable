@@ -15,39 +15,39 @@ public:
 };
 template<class Allocator> class BSBitField : public Allocator {
     union { unsigned* heap; unsigned local; };
-    unsigned words;
+    unsigned uiArraySize;
 public:
     static void* operator new(size_t bytes) {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         return MemoryManager_Instance_cbuffer.Allocate(bytes, 0, false);
     }
-    explicit BSBitField(unsigned bits) : heap(0), words((bits + 31) / 32) {
-        if (words > 1) {
-            Allocate(words);
+    explicit BSBitField(unsigned bits) : heap(0), uiArraySize((bits + 31) / 32) {
+        if (uiArraySize > 1) {
+            Allocate(uiArraySize);
             heap = allocation;
         }
     }
     void BSBitField_BSBitFieldHeapAllocator_scalar_deleting_dtor(unsigned flags);
-    unsigned* Data() { return words > 1 ? heap : &local; }
+    unsigned* Data() { return uiArraySize > 1 ? heap : &local; }
 };
 class TESFile {
 public:
     char fileState[0x2b8];
-    unsigned chunkSize;
+    unsigned m_actualChunkSize;
     bool GetChunkData(void*, unsigned);
 };
 class BGSTerrainVisibilityData {
-    BSBitField<BSBitFieldHeapAllocator>* field;
+    BSBitField<BSBitFieldHeapAllocator>* pVisData;
 public:
     void Load(TESFile*);
 };
 void BGSTerrainVisibilityData::Load(TESFile* apFile) {
     if (apFile) {
-        unsigned uibytesize = apFile->chunkSize;
+        unsigned uibytesize = apFile->m_actualChunkSize;
         if (uibytesize) {
-            if (field) field->BSBitField_BSBitFieldHeapAllocator_scalar_deleting_dtor(1);
-            field = new BSBitField<BSBitFieldHeapAllocator>(uibytesize * 8);
-            apFile->GetChunkData(field->Data(), uibytesize / 4 * 4);
+            if (pVisData) pVisData->BSBitField_BSBitFieldHeapAllocator_scalar_deleting_dtor(1);
+            pVisData = new BSBitField<BSBitFieldHeapAllocator>(uibytesize * 8);
+            apFile->GetChunkData(pVisData->Data(), uibytesize / 4 * 4);
         }
     }
 }

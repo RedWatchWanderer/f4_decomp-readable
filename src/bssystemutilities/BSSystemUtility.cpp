@@ -20,9 +20,9 @@ struct CallbackVtbl
     void (*DeleteThis)(void* impl, bool local);
 };
 
-struct StoredCallback
+struct std_function_void_void
 {
-    unsigned char opaque[0x18];
+    unsigned char _Space[0x18];
     void* _Impl;
 };
 
@@ -33,12 +33,12 @@ public:
     virtual ~BSSystemUtility();
 
     char pad08[0xc0 - 0x8];
-    StoredCallback callback;      // 0xc0
+    std_function_void_void NoUserWarningDialog;      // 0xc0
 };
 
 BSSystemUtility::~BSSystemUtility()
 {
-    StoredCallback* cb = &callback;
+    std_function_void_void* cb = &NoUserWarningDialog;
     void* impl = cb->_Impl;
     if (impl != nullptr)
     {
@@ -84,9 +84,9 @@ struct BSSystemUtility {
     void Destroy();
     void Initialize(const char*, const char*, unsigned int, bool, bool, const void*, const void*);
 
-    char titleName[128];
-    const void* networkId;
-    const void* networkSignature;
+    char cTitle[128];
+    const void* pTitleNetworkId;
+    const void* pTitleNetworkSignature;
 };
 
 // src: PC_PDB_2019 0x14292c4d0
@@ -97,13 +97,13 @@ void BSSystemUtility::Initialize(const char* apcTitle, const char* apcDefaultTit
     Destroy();
     if (apcTitle) {
         size_t uilen = strlen(apcTitle);
-        const size_t maxLength = sizeof(titleName) - 1;
+        const size_t maxLength = sizeof(cTitle) - 1;
         uilen = uilen > maxLength ? maxLength : uilen;
-        strncpy_s(titleName, uilen + 1, apcTitle, uilen);
+        strncpy_s(cTitle, uilen + 1, apcTitle, uilen);
     }
 
-    networkId = apTitleNetworkId;
-    networkSignature = apTitleNetworkSignature;
+    pTitleNetworkId = apTitleNetworkId;
+    pTitleNetworkSignature = apTitleNetworkSignature;
     BSSysInfoSystemUtility_Initialize(&BSSysInfoSystemUtility_QInstance());
     BSGameDataSystemUtility_Initialize(&BSGameDataSystemUtility_QInstance());
     BSDiscBootSystemUtility_QInstance().Initialize(apcDefaultTitleID, auiDefaultParentalLevel, abAllowDiscEjectChange);
@@ -164,7 +164,7 @@ public:
 
     void BSSystemUtility_Destroy();
 
-    uint8_t block[0x80];            // 0x08
+    uint8_t cTitle[0x80];            // 0x08
     char pad88[0x98 - 0x88];
     uint64_t pEventNotificationCallback;                   // 0x98
     uint64_t pFocusNotificationCallback;                   // 0xa0
@@ -185,7 +185,7 @@ void BSSystemUtility::BSSystemUtility_Destroy()
     BSSystemUtilitiesStrings_QInstance()->Reset();
     BSGameDataSystemUtility_Destroy(BSGameDataSystemUtility_QInstance());
     BSCacheDriveSystemUtility_Destroy(BSCacheDriveSystemUtility_QInstance());
-    memset(block, 0, sizeof(block));
+    memset(cTitle, 0, sizeof(cTitle));
     bLostFocus = 0;
     eRegion = SYSUTIL_REGION_UNKNOWN;
     pEventNotificationCallback = 0;
@@ -702,19 +702,19 @@ void BSSystemUtility::ResumeDeferredSignOut()
 // The object whose mode changes.  src: reasoned name
 struct ModeOwner {
     uint8_t m_pad00[0xa0];
-    void (*m_callback)(uint32_t mode);  // +0xa0
+    void (*pFocusNotificationCallback)(uint32_t mode);  // +0xa0
     uint8_t m_padA8[0x14];
-    uint8_t m_modeBC;                   // +0xbc
+    uint8_t bLostFocus;                   // +0xbc
 };
 
 // Notifies the owner when the mode changes, then records the new mode.
 // src: reasoned name
 void SetMode(ModeOwner* self, uint8_t abLostFocus)
 {
-    if (abLostFocus != self->m_modeBC && self->m_callback != 0)
-        self->m_callback(abLostFocus);
+    if (abLostFocus != self->bLostFocus && self->pFocusNotificationCallback != 0)
+        self->pFocusNotificationCallback(abLostFocus);
 
-    self->m_modeBC = abLostFocus;
+    self->bLostFocus = abLostFocus;
 }
 
 // @f4 0x14292c830  bssystemutilities/BSSystemUtility.cpp:115

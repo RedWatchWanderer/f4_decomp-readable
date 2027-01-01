@@ -161,11 +161,11 @@ struct NiPoint4 {
   }
 };
 struct NiMatrix3 {
-  NiPoint4 row[3];
+  NiPoint4 m_pEntry[3];
   NiMatrix3(const NiMatrix3 &p) {
-    row[0] = p.row[0];
-    row[1] = p.row[1];
-    row[2] = p.row[2];
+    m_pEntry[0] = p.m_pEntry[0];
+    m_pEntry[1] = p.m_pEntry[1];
+    m_pEntry[2] = p.m_pEntry[2];
   }
 };
 extern NiMatrix3 NiMatrix3_IDENTITY;
@@ -187,13 +187,13 @@ class NiNode {
 public:
   virtual ~NiNode();
   virtual void DeleteThis();
-  long refCount;
+  long m_uiRefCount;
   void DecRefCount() {
-    unsigned newRefCount = _InterlockedDecrement(&refCount);
+    unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
     if (newRefCount == 0)
       DeleteThis();
   }
-  void IncRefCount() { _InterlockedIncrement(&refCount); }
+  void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
   char state[0x140 - 12];
   NiNode(unsigned children);
   static void *operator new(size_t n) {
@@ -212,15 +212,15 @@ public:
   BSISoundDescriptor sound;
 };
 class BGSReverbParameters : public SoundForm, public BSISoundOutputModel {};
-struct NiNodePtr {
-  NiNode *ptr;
-  NiNodePtr() : ptr(0) {}
+struct NiPointer_NiNode {
+  NiNode *m_pObject;
+  NiPointer_NiNode() : m_pObject(0) {}
   void operator=(NiNode *p) {
-    NiNode *old = ptr;
+    NiNode *old = m_pObject;
     if (old != p) {
       if (p)
         p->IncRefCount();
-      ptr = p;
+      m_pObject = p;
       if (old)
         old->DecRefCount();
     }
@@ -237,7 +237,7 @@ public:
   NiControllerSequence *pPickIntroAnim, *pPickBendAnim, *pPickBreakAnim,
       *pCurrPickAnim, *pCurrLockAnim;
   void *hLockModel, *hPickModel;
-  NiNodePtr spLockRoot;
+  NiPointer_NiNode spLockRoot;
   float fCurrPickAnimElapsedSecs, fCurrLockAnimElapsedSecs, fPickAngle,
       fLockAngle, fLockDamagePickAngle, fPickBreakSecs;
   BSSoundHandle hPickTensionSound;
@@ -469,8 +469,8 @@ class NiColor {
 struct NiUpdateData {
     float fTime;
     NiCamera* pCamera;
-    unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
-    NiUpdateData() : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
+    unsigned Flags, RenderObjects, FadeNodeDepth;
+    NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 };
 
 struct NiNode {
@@ -487,9 +487,9 @@ struct NiNode {
     }
 };
 
-struct ModelEntry {
+struct BSResource_Entry {
     char entryState[0x20];
-    NiNode *pRoot;
+    NiNode *Data;
 };
 
 struct NiControllerSequence {
@@ -505,33 +505,33 @@ class NiControllerManager {
   public:
     char controllerState[0x60];
     struct ActiveSequences {
-        NiControllerSequence **array;
-        unsigned capacity, size;
+        NiControllerSequence **m_pBase;
+        unsigned m_uiAlloced, m_uiUsed;
     } m_kActiveSequences;
     void DeactivateAll(float easeOutTime) {
-        for (unsigned i = 0; i < m_kActiveSequences.size; ++i) {
-            NiControllerSequence *seq = m_kActiveSequences.array[i];
+        for (unsigned i = 0; i < m_kActiveSequences.m_uiUsed; ++i) {
+            NiControllerSequence *seq = m_kActiveSequences.m_pBase[i];
             seq->methods->Deactivate(seq, easeOutTime, false);
         }
     }
 };
 
 // Both load settings are cleared together before the six option bits are set.
-struct ModelArgs {
-    int iLODFadeMult;
+struct BSModelDB_DBTraits_ArgsType {
+    int eLODFadeMult;
     struct LoadLevel {
         unsigned value;
-    } loadLevel;
+    } uiLoadLevel;
     unsigned char prepareAfterLoad : 1, faceGenModel : 1, useErrorMarker : 1, performProcess : 1,
         createFadeNode : 1, loadTextures : 1;
-    ModelArgs()
-        : iLODFadeMult(0), loadLevel(), prepareAfterLoad(1), faceGenModel(0), useErrorMarker(1),
+    BSModelDB_DBTraits_ArgsType()
+        : eLODFadeMult(0), uiLoadLevel(), prepareAfterLoad(1), faceGenModel(0), useErrorMarker(1),
           performProcess(1), createFadeNode(1), loadTextures(1) {}
 };
 
-struct ModelHandle {
-    ModelEntry *pEntry;
-    NiNode *Get() const { return pEntry->pRoot; }
+struct BSResource_RHandleType {
+    BSResource_Entry *pEntry;
+    NiNode *Get() const { return pEntry->Data; }
 };
 
 class TESBoundObject;
@@ -564,8 +564,8 @@ class LockpickingMenu : public GameMenuBase {
     NiControllerSequence *pCurrPickAnim;
     NiControllerSequence *pCurrLockAnim;
     // Each resource handle supplies an entry pointer. The root follows its entry header.
-    ModelHandle hLockModel;
-    ModelHandle hPickModel;
+    BSResource_RHandleType hLockModel;
+    BSResource_RHandleType hPickModel;
     // Both attachments borrow the root without changing its reference count.
     NiNode *spLockRoot;
     float fCurrPickAnimElapsedSecs, fCurrLockAnimElapsedSecs, fPickAngle, fLockAngle;
@@ -585,7 +585,7 @@ extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QIn
 extern TESObjectREFR *pPlayer_2;
 extern unsigned TESObjectREFR_GetInventoryObjectCount(const TESObjectREFR *, const TESBoundObject *);
 // Demand takes the handle and the options by address. Its error code is unused.
-extern int BSModelDB_Demand_BSResource(const char *, ModelHandle &, const ModelArgs &);
+extern int BSModelDB_Demand_BSResource(const char *, BSResource_RHandleType &, const BSModelDB_DBTraits_ArgsType &);
 extern void AppResourceCaching_Pause();
 extern unsigned BSGraphics_gState_uiBackBufferWidth, BSGraphics_gState_uiBackBufferHeight;
 extern float fLockpickMenuLightPosX_uValue_str, fLockpickMenuLightPosY_uValue_str, fLockpickMenuLightPosZ_uValue_str, fLockpickMenuLightDiffuseX_uValue_str, fLockpickMenuLightDiffuseY_uValue_str, fLockpickMenuLightDiffuseZ_uValue_str,
@@ -615,7 +615,7 @@ void LockpickingMenu::Init3DElements() {
     if (bModelsInit)
         return;
     TESBoundObject *key = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().skeletonKey;
-    ModelArgs dbArgs;
+    BSModelDB_DBTraits_ArgsType dbArgs;
     const char *path = key && TESObjectREFR_GetInventoryObjectCount(pPlayer_2, key)
                            ? "Interface/Lockpicking/LockPickSkeletonKey01.nif"
                            : "Interface/Lockpicking/LockPick01.nif";
@@ -812,7 +812,7 @@ class TESBoundObject : public TESForm
 struct REFR_LOCK
 {
     char pad00[0x8];
-    TESBoundObject* key;  // 08
+    TESBoundObject* pKey;  // 08
 };
 
 class BSIntrusiveRefCounted
@@ -926,8 +926,8 @@ class BGSPickLockEvent
 public:
     BGSPickLockEvent(TESObjectREFR* apActor, TESObjectREFR* apTarget, bool abCrime);
 
-    uint32_t uiActorHandle;
-    uint32_t uiTargetHandle;
+    uint32_t hActor;
+    uint32_t hLockObject;
     bool bCrime;
 };
 
@@ -1010,7 +1010,7 @@ protected:
     void OnLockOpen();
 
     char pad00[0x1B5];
-    bool bCrimeChecked;  // 1B5
+    bool bCrimeDetected;  // 1B5
 };
 
 // src: PC_PDB_2019 0x14129d910
@@ -1022,13 +1022,13 @@ void LockpickingMenu::OnLockOpen()
     PlayerCharacter::GetSingleton()->RewardExperience(GamePlayFormulas::GetLockXPReward(LockpickingMenu_eLockLevel_S), false, 0, 0);
     LockpickingMenu_pLockTarget_S->AddLockChange();
     LocksPicked_QEventSource()->Notify(LocksPicked::Event());
-    if (!bCrimeChecked) {
+    if (!bCrimeDetected) {
         CheckForLockpickingCrime();
     }
     BGSPickLockEvent pickLockEvent(PlayerCharacter::GetSingleton(), LockpickingMenu_pLockTarget_S, LockpickingMenu_pLockTarget_S->IsCrimeToActivate());
     BGSStoryEventManager::QInstance().AddEvent(pickLockEvent);
     TESObjectREFR_UnLock(LockpickingMenu_pLockTarget_S);
-    TESBoundObject* pKey = LockpickingMenu_pLockTarget_S->GetLock()->key;
+    TESBoundObject* pKey = LockpickingMenu_pLockTarget_S->GetLock()->pKey;
     if (pKey) {
         float fkeyChance = 0.0f;
         BGSObjectInstance lockInstance(LockpickingMenu_pLockTarget_S, 0);

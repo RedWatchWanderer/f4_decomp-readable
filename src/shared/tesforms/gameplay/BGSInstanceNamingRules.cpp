@@ -274,14 +274,14 @@ public:
     virtual void ClearData();
 
     char pad[0x18];
-    uint32_t count;                     // 0x20
+    uint32_t eType;                     // 0x20
     char pad2[4];
-    NamingArray arrays[10];   // 0x28
+    NamingArray pRuleSetA[10];   // 0x28
 };
 
 void BGSInstanceNamingRules::ClearData()
 {
-    count = 0;
+    eType = 0;
     uint32_t i = 0;
     bool done = false;
     while (!done)
@@ -292,7 +292,7 @@ void BGSInstanceNamingRules::ClearData()
         }
         else
         {
-            NamingArray* array = &arrays[i];
+            NamingArray* array = &pRuleSetA[i];
             NamingElem* element = (NamingElem*)array->data;
             if (element)
             {
@@ -326,7 +326,7 @@ bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunct
 // The localized text of a rule.  src: PC_PDB_2019 BGSLocalizedString
 class Unknown_Name {
 public:
-    void* unk00;
+    void* StringData;
 };
 
 // src: f4decomp_symbols.json (BSFixedStringCS::operator=)
@@ -349,8 +349,8 @@ public:
 };
 
 // One naming rule.  src: PC_PDB_2019 BGSInstanceNamingRules::RuleData
-struct Unknown_Rule {
-    Unknown_Rule& operator=(const Unknown_Rule& source)
+struct BGSInstanceNamingRules_RuleData {
+    BGSInstanceNamingRules_RuleData& operator=(const BGSInstanceNamingRules_RuleData& source)
     {
         BSFixedStringCS_operator_assign(&strText, &source.strText);
         KeywordList.Unk30(&source.KeywordList);
@@ -374,38 +374,38 @@ struct Unknown_Rule {
 // A BSTArray<BGSInstanceNamingRules::RuleData>.  src: PC_PDB_2019 BGSInstanceNamingRules::RuleSet
 class RuleSet {
 public:
-    Unknown_Rule& At(uint32_t index) { return static_cast<Unknown_Rule*>(unk00.data)[index]; }
+    BGSInstanceNamingRules_RuleData& At(uint32_t index) { return static_cast<BGSInstanceNamingRules_RuleData*>(unk00.data)[index]; }
 
-    Unknown_Rule* begin()
+    BGSInstanceNamingRules_RuleData* begin()
     {
-        Unknown_Rule* first;
+        BGSInstanceNamingRules_RuleData* first;
         if (unk10.size == 0) {
             first = nullptr;
         } else {
-            first = static_cast<Unknown_Rule*>(unk00.data);
+            first = static_cast<BGSInstanceNamingRules_RuleData*>(unk00.data);
         }
         return first;
     }
-    Unknown_Rule* end()
+    BGSInstanceNamingRules_RuleData* end()
     {
-        Unknown_Rule* last;
+        BGSInstanceNamingRules_RuleData* last;
         if (unk10.size == 0) {
             last = nullptr;
         } else {
-            last = static_cast<Unknown_Rule*>(unk00.data) + unk10.size;
+            last = static_cast<BGSInstanceNamingRules_RuleData*>(unk00.data) + unk10.size;
         }
         return last;
     }
 
     void BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_SetSize(uint32_t count);
-    void BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Add(const Unknown_Rule* entry);
+    void BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Add(const BGSInstanceNamingRules_RuleData* entry);
 
     // Copies the rules into dest.
     bool CopyTo(RuleSet* dest)
     {
         if (dest->unk10.size >= unk10.size) {
             uint32_t index = 0;
-            for (Unknown_Rule* it = begin(), *last = end(); it != last; ++it) {
+            for (BGSInstanceNamingRules_RuleData* it = begin(), *last = end(); it != last; ++it) {
                 dest->At(index++) = *it;
             }
             dest->BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_SetSize(unk10.size);
@@ -415,7 +415,7 @@ public:
             Unknown_Functor functor;
             functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             functor.allocator = &dest->unk00;
-            bool ok = BSTArrayBase_SetAllocSize(&dest->unk10, reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), dest->unk00.capacity, unk10.size, sizeof(Unknown_Rule));
+            bool ok = BSTArrayBase_SetAllocSize(&dest->unk10, reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), dest->unk00.capacity, unk10.size, sizeof(BGSInstanceNamingRules_RuleData));
             functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
             if (!ok) {
                 return false;
@@ -423,7 +423,7 @@ public:
         }
         uint32_t index = 0;
         uint32_t destCount = dest->unk10.size;
-        for (Unknown_Rule* it = begin(), *last = end(); it != last; ++it) {
+        for (BGSInstanceNamingRules_RuleData* it = begin(), *last = end(); it != last; ++it) {
             if (index < destCount) {
                 dest->At(index++) = *it;
             } else {
@@ -453,11 +453,11 @@ public:
 
     void CopyAllComponents(TESForm* apCopy);
 
-    TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
 // src: PC_PDB_2019 BGSInstanceNamingRules
@@ -475,7 +475,7 @@ void BGSInstanceNamingRules::Copy(TESForm* apCopy)
 {
     ClearData();
     CopyAllComponents(apCopy);
-    if (apCopy && apCopy->formType == 0x93) {
+    if (apCopy && apCopy->cFormType == 0x93) {
         BGSInstanceNamingRules* source = static_cast<BGSInstanceNamingRules*>(apCopy);
         eType = source->eType;
         for (uint32_t i = 0; i < 10; ++i) {
@@ -493,9 +493,9 @@ struct RuleData
 {
     char pad00[0x08];
     char member08[0x20];    // 0x08
-    uint32_t field28;       // 0x28
+    uint32_t fCompareVal;       // 0x28
     uint32_t field2c;       // 0x2c
-    uint8_t field30;        // 0x30
+    uint8_t bRevert;        // 0x30
 };
 
 void BGSLocalizedString_ctor(void* self) throw();
@@ -506,8 +506,8 @@ RuleData* BGSInstanceNamingRules_RuleData_ctor(RuleData* self)
     BGSLocalizedString_ctor(self);
     BGSKeywordForm_ctor(self->member08);
     self->field2c = 0x271000ff;
-    self->field30 = 0;
-    self->field28 = 0;
+    self->bRevert = 0;
+    self->fCompareVal = 0;
     return self;
 }
 }   // namespace ns_BGSInstanceNamingRules_RuleData_ctor
@@ -520,10 +520,10 @@ struct RuleData;
 struct RuleData
 {
 	char pad00[0x8];
-	BGSKeywordForm k8;
-	unsigned int u28;
+	BGSKeywordForm KeywordList;
+	unsigned int fCompareVal;
 	unsigned int u2c;
-	unsigned char u30;
+	unsigned char bRevert;
 };
 
 void BGSLocalizedString_ctor();
@@ -533,10 +533,10 @@ void BGSLocalizedString_LoadChunk(RuleData*, unsigned __int64);
 RuleData* BGSInstanceNamingRules_RuleData_ctor_TESFile(RuleData* apThis, unsigned __int64 arFile)
 {
 	BGSLocalizedString_ctor();
-	BGSKeywordForm_ctor(&apThis->k8);
+	BGSKeywordForm_ctor(&apThis->KeywordList);
 	apThis->u2c = 0x271000ff;
-	apThis->u30 = 0;
-	apThis->u28 = 0;
+	apThis->bRevert = 0;
+	apThis->fCompareVal = 0;
 	BGSLocalizedString_LoadChunk(apThis, arFile);
 	return apThis;
 }
@@ -586,29 +586,29 @@ public:
 };
 
 // src: reasoned
-struct Record
+struct BGSInstanceNamingRules_RuleData
 {
-    Record& operator=(const Record& other);
+    BGSInstanceNamingRules_RuleData& operator=(const BGSInstanceNamingRules_RuleData& other);
 
-    uint8_t        name[8]; // 0x00
-    BGSKeywordForm part;    // 0x08
-    uint32_t       value;   // 0x28
-    bool           flag2C;  // 0x2C
-    bool           flag2D;  // 0x2D
-    uint16_t       unk2E;   // 0x2E
-    bool           flag30;  // 0x30
+    uint8_t        strText[8]; // 0x00
+    BGSKeywordForm KeywordList;    // 0x08
+    uint32_t       fCompareVal;   // 0x28
+    bool           ucPropertyBridgeArrayIndex;  // 0x2C
+    bool           ucOperator;  // 0x2D
+    uint16_t       usIndex;   // 0x2E
+    bool           bRevert;  // 0x30
 };
 
 // Assignment.
-Record& Record::operator=(const Record& arCopy)
+BGSInstanceNamingRules_RuleData& BGSInstanceNamingRules_RuleData::operator=(const BGSInstanceNamingRules_RuleData& arCopy)
 {
-    BSFixedStringCS_operator_assign(name, arCopy.name);
-    part.Assign(&arCopy.part);
-    value = arCopy.value;
-    flag2C = arCopy.flag2C;
-    flag2D = arCopy.flag2D;
-    unk2E = arCopy.unk2E;
-    flag30 = arCopy.flag30;
+    BSFixedStringCS_operator_assign(strText, arCopy.strText);
+    KeywordList.Assign(&arCopy.KeywordList);
+    fCompareVal = arCopy.fCompareVal;
+    ucPropertyBridgeArrayIndex = arCopy.ucPropertyBridgeArrayIndex;
+    ucOperator = arCopy.ucOperator;
+    usIndex = arCopy.usIndex;
+    bRevert = arCopy.bRevert;
     return *this;
 }
 }   // namespace ns_BGSInstanceNamingRules_RuleData_operator_assign
@@ -631,19 +631,19 @@ struct RuleSet : BSTArrayHeapAllocator, BSTArrayBase
 
 struct StackObj30
 {
-    bool* m0;
-    void** m8;
-    TBO_InstanceData** m10;
-    const BGSInstanceNamingRules* m18;
-    const TESBoundObject* m20;
-    void* m28;
-    bool* m30;
+    bool* bok;
+    void** pkeywordForm;
+    TBO_InstanceData** apInstanceData;
+    const BGSInstanceNamingRules* __this;
+    const TESBoundObject* arObj;
+    void* arOut;
+    bool* bvalidName;
 };
 
 struct BGSInstanceNamingRules
 {
     uint8_t pad0[0x20];
-    int m20;
+    int eType;
     uint8_t pad24[0x4];
     RuleSet pRuleSetA[10];
 
@@ -656,7 +656,7 @@ int BGSInstanceNamingRules_lambda_95f940ff_operator_call(void*, void*);
 bool BGSInstanceNamingRules::GenerateName(const TESBoundObject& arObj, TBO_InstanceData* apInstanceData, void* arOut) const
 {
     bool bvalidName = false;
-    if (apInstanceData == 0 || arObj.cFormType != m20)
+    if (apInstanceData == 0 || arObj.cFormType != eType)
     {
         return false;
     }
@@ -675,13 +675,13 @@ bool BGSInstanceNamingRules::GenerateName(const TESBoundObject& arObj, TBO_Insta
     {
         bool bok = false;
         StackObj30 tmp4;
-        tmp4.m0 = &bok;
-        tmp4.m8 = &pkeywordForm;
-        tmp4.m10 = &apInstanceData;
-        tmp4.m18 = this;
-        tmp4.m20 = &arObj;
-        tmp4.m28 = arOut;
-        tmp4.m30 = &bvalidName;
+        tmp4.bok = &bok;
+        tmp4.pkeywordForm = &pkeywordForm;
+        tmp4.apInstanceData = &apInstanceData;
+        tmp4.__this = this;
+        tmp4.arObj = &arObj;
+        tmp4.arOut = arOut;
+        tmp4.bvalidName = &bvalidName;
 
         const RuleSet& rules = pRuleSetA[i];
         void* begin = rules.size == 0 ? 0 : rules.data;
@@ -1020,13 +1020,13 @@ public:
     void InitLoadGame(BGSLoadFormBuffer* buffer);
 
     uint8_t pad000[0x118];  // src: reasoned (the merged rules start at +0x118)
-    PointerArray<BGSInstanceNamingRules> mergeRules;
+    PointerArray<BGSInstanceNamingRules> MergeSourceA;
 };
 
 // Merges in every rules object of the list.
 void BGSInstanceNamingRules::InitLoadGame(BGSLoadFormBuffer*)
 {
-    for (BGSInstanceNamingRules* rules : mergeRules) {
+    for (BGSInstanceNamingRules* rules : MergeSourceA) {
         if (rules) {
             BGSInstanceNamingRules_MergeWith(*rules);
         }
@@ -1079,27 +1079,27 @@ struct Entry
     uint8_t InitializeDataComponent[0x28];
 };
 
-struct ItemArray
+struct BGSInstanceNamingRules_RuleSet
 {
-    Entry* entries;
+    Entry* pBuffer;
     uint8_t GetFormComponentType[8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 class Processor
 {
 public:
-    uint32_t BGSInstanceNamingRules_lambda_bc039cda_operator_call(ItemArray* array);
-    void* source;
+    uint32_t BGSInstanceNamingRules_lambda_bc039cda_operator_call(BGSInstanceNamingRules_RuleSet* array);
+    void* __this;
 };
 
-uint32_t Processor::BGSInstanceNamingRules_lambda_bc039cda_operator_call(ItemArray* arRuleSet)
+uint32_t Processor::BGSInstanceNamingRules_lambda_bc039cda_operator_call(BGSInstanceNamingRules_RuleSet* arRuleSet)
 {
-    Entry* begin = arRuleSet->count == 0 ? 0 : arRuleSet->entries;
-    Entry* end = arRuleSet->count == 0 ? 0 : arRuleSet->entries + arRuleSet->count;
+    Entry* begin = arRuleSet->iSize == 0 ? 0 : arRuleSet->pBuffer;
+    Entry* end = arRuleSet->iSize == 0 ? 0 : arRuleSet->pBuffer + arRuleSet->iSize;
     for (Entry* entry = begin; entry != end; ++entry)
     {
-        entry->element.InitComponent(source);
+        entry->element.InitComponent(__this);
     }
     return BSContainer::Continue;
 }
@@ -1132,13 +1132,13 @@ struct Node
 
 struct Source
 {
-    Node* node;               // 0x00
+    Node* __this;               // 0x00
 };
 
 // Forwards the source value to the holder's handler.
 extern "C" int32_t BGSInstanceNamingRules_lambda_76c3c6ee_operator_call(Source* source, Holder* arRuleData)
 {
-    arRuleData->handler.InitComponent(source->node->value);
+    arRuleData->handler.InitComponent(source->__this->value);
     return BSContainer::Continue;
 }
 }   // namespace ns_BGSInstanceNamingRules_lambda_76c3c6ee_operator_call
@@ -1248,18 +1248,18 @@ struct Holder
 
 struct Object
 {
-    uint8_t* result;
-    Holder* holder;
-    void** argument;
+    uint8_t* bok;
+    Holder* pkeywordForm;
+    void** apInstanceData;
 };
 
 bool BGSInstanceNamingRules_lambda_ce548e73_operator_call(Object* object, void* apKeyword)
 {
-    Holder* holder = object->holder;
+    Holder* holder = object->pkeywordForm;
     VirtualTarget* target = holder->target;
-    bool succeeded = target->object.GetFormComponentType(apKeyword, *object->argument);
-    *object->result = succeeded;
-    return *object->result != 0;
+    bool succeeded = target->object.GetFormComponentType(apKeyword, *object->apInstanceData);
+    *object->bok = succeeded;
+    return *object->bok != 0;
 }
 }   // namespace ns_BGSInstanceNamingRules_lambda_ce548e73_operator_call
 
@@ -1276,14 +1276,14 @@ struct BGSKeywordForm {
     uint8_t unk08Fields[0x18];
 };
 
-struct Entry {
-    void* ref;
-    BGSKeywordForm payload;
-    uint32_t unk28;
-    uint8_t unk2c;
-    uint8_t unk2d;
-    uint16_t key;
-    uint8_t flag;
+struct BGSInstanceNamingRules_RuleData {
+    void* strText;
+    BGSKeywordForm KeywordList;
+    uint32_t fCompareVal;
+    uint8_t ucPropertyBridgeArrayIndex;
+    uint8_t ucOperator;
+    uint16_t usIndex;
+    uint8_t bRevert;
 };
 
 class Table : public BSTArrayHeapAllocator {
@@ -1297,41 +1297,41 @@ struct Container {
 };
 
 struct Owner {
-    Container* container;
-    uint32_t* tableIndex;
+    Container* __this;
+    uint32_t* uiruleset;
 };
 
 extern "C" void BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Insert(Table* table, uint32_t index);
 extern "C" void BSFixedStringCS_operator_assign(void** dest, void** source);
 
 // src: PC_PDB_2019 0x1402d3ad0
-int BGSInstanceNamingRules_lambda_586ec1f8_operator_call(Owner* owner, Entry* arSourceData)
+int BGSInstanceNamingRules_lambda_586ec1f8_operator_call(Owner* owner, BGSInstanceNamingRules_RuleData* arSourceData)
 {
-    uint16_t key = arSourceData->key;
+    uint16_t key = arSourceData->usIndex;
     uint32_t index = 0;
-    Table* table = &owner->container->tables[*owner->tableIndex];
+    Table* table = &owner->__this->tables[*owner->uiruleset];
     uint32_t count = table->base.size;
     for (; index < count; ++index) {
-        if (((Entry*)table->data)[index].key > key)
+        if (((BGSInstanceNamingRules_RuleData*)table->data)[index].usIndex > key)
             break;
     }
     BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Insert(table, index);
-    ((Entry*)table->data)[index].key = key;
+    ((BGSInstanceNamingRules_RuleData*)table->data)[index].usIndex = key;
 
-    uint32_t tableNumber = *owner->tableIndex;
-    Table* current = &owner->container->tables[tableNumber];
+    uint32_t tableNumber = *owner->uiruleset;
+    Table* current = &owner->__this->tables[tableNumber];
     uint64_t scaled = (uint64_t)tableNumber * 3;
-    if (index < *(uint32_t*)((uint8_t*)owner->container + scaled * 8 + 0x38)) {
-        Entry* slot = (Entry*)(*(uintptr_t*)((uint8_t*)owner->container + scaled * 8 + 0x28) + (uintptr_t)index * 0x38);
-        BSFixedStringCS_operator_assign(&slot->ref, &arSourceData->ref);
-        slot->payload.CopyComponent(&arSourceData->payload);
-        slot->unk28 = arSourceData->unk28;
-        slot->unk2c = arSourceData->unk2c;
-        slot->unk2d = arSourceData->unk2d;
-        slot->key = arSourceData->key;
-        slot->flag = arSourceData->flag;
-        Table* last = &owner->container->tables[*owner->tableIndex];
-        ((Entry*)last->data)[index].flag = 1;
+    if (index < *(uint32_t*)((uint8_t*)owner->__this + scaled * 8 + 0x38)) {
+        BGSInstanceNamingRules_RuleData* slot = (BGSInstanceNamingRules_RuleData*)(*(uintptr_t*)((uint8_t*)owner->__this + scaled * 8 + 0x28) + (uintptr_t)index * 0x38);
+        BSFixedStringCS_operator_assign(&slot->strText, &arSourceData->strText);
+        slot->KeywordList.CopyComponent(&arSourceData->KeywordList);
+        slot->fCompareVal = arSourceData->fCompareVal;
+        slot->ucPropertyBridgeArrayIndex = arSourceData->ucPropertyBridgeArrayIndex;
+        slot->ucOperator = arSourceData->ucOperator;
+        slot->usIndex = arSourceData->usIndex;
+        slot->bRevert = arSourceData->bRevert;
+        Table* last = &owner->__this->tables[*owner->uiruleset];
+        ((BGSInstanceNamingRules_RuleData*)last->data)[index].bRevert = 1;
     }
     return BSContainer::Continue;
 }
@@ -1347,7 +1347,7 @@ void BGSInstanceNamingRules_MergeWith(BGSInstanceNamingRules* apTarget, const BG
 // src: PDB 1.10.155 (lambda_aa119120cd2552c89cbe341dd0beed52)
 struct lambda_aa119120cd2552c89cbe341dd0beed52
 {
-	BGSInstanceNamingRules* pTarget;
+	BGSInstanceNamingRules* __this;
 
 	__int64 operator()(const BGSInstanceNamingRules* apSource) const;
 };
@@ -1356,7 +1356,7 @@ struct lambda_aa119120cd2552c89cbe341dd0beed52
 __int64 lambda_aa119120cd2552c89cbe341dd0beed52::operator()(const BGSInstanceNamingRules* apMergeSource) const
 {
 	if (apMergeSource != nullptr)
-		BGSInstanceNamingRules_MergeWith(pTarget, apMergeSource);
+		BGSInstanceNamingRules_MergeWith(__this, apMergeSource);
 	return 1;
 }
 }   // namespace ns_BGSInstanceNamingRules_lambda_aa119120_operator_call
@@ -1506,9 +1506,9 @@ struct TESForm
 // The state handed to each per-rule visitor.  src: reasoned
 struct RulePieceVisit
 {
-    BGSInstanceNamingRules** ppInr;      // 0x00
-    unsigned int* puiCurrentPiece;       // 0x08
-    void* __vftable;                     // 0x10
+    BGSInstanceNamingRules** pInr;      // 0x00
+    unsigned int* uiCurrentPiece;       // 0x08
+    void* spStream;                     // 0x10
 };
 
 // <lambda_eec7ad35124284c478f03556ad053f99>::operator()  // src: PDB 1.10.155
@@ -1523,9 +1523,9 @@ int BGSInstanceNamingRules_lambda_24a47a5a_operator_call(TESForm* apForm, BGSIns
         do
         {
             RulePieceVisit visit;
-            visit.ppInr = &pInr;
-            visit.puiCurrentPiece = &uiCurrentPiece;
-            visit.__vftable = apForm->__vftable;
+            visit.pInr = &pInr;
+            visit.uiCurrentPiece = &uiCurrentPiece;
+            visit.spStream = apForm->__vftable;
 
             RuleSet& rules = pInr->pRuleSetA[uiCurrentPiece];
             RuleData* pBuffer;
@@ -1588,7 +1588,7 @@ const char* GetTextAfterLocalizationId(const detail::BSFixedString<char, true>& 
 
 struct ScrapBuffer
 {
-    char* data;
+    char* pPtr;
 };
 
 void MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, uint64_t size, uint32_t alignment);
@@ -1649,34 +1649,34 @@ public:
     uint32_t uiFlags;                                 // +0x0C
 };
 
-struct OutFile
+struct BSTSmartPointer_BSResource_Stream
 {
-    Stream* stream;
+    Stream* pPtr;
 };
 
 struct LineContext
 {
-    NamedObject** object;
-    uint32_t*     id;
-    OutFile*      file;
+    NamedObject** pInr;
+    uint32_t*     uiCurrentPiece;
+    BSTSmartPointer_BSResource_Stream*      spStream;
 };
 
 struct RecordSub
 {
     void*     vtable;
     void*     owner;
-    void**    entries;
-    uint32_t  entryCount;
+    void**    pKeywordsA;
+    uint32_t  uiNumKeywords;
 };
 
-struct Record
+struct BGSInstanceNamingRules_RuleData
 {
-    detail::BSFixedString<char, true> text;   // +0x00
-    RecordSub sub;                            // +0x08
-    float     value;                          // +0x28
-    uint8_t   entryIndex;                     // +0x2C
-    uint8_t   kindIndex;                      // +0x2D
-    uint16_t  number;                         // +0x2E
+    detail::BSFixedString<char, true> strText;   // +0x00
+    RecordSub KeywordList;                            // +0x08
+    float     fCompareVal;                          // +0x28
+    uint8_t   ucPropertyBridgeArrayIndex;                     // +0x2C
+    uint8_t   ucOperator;                      // +0x2D
+    uint16_t  usIndex;                         // +0x2E
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -1709,36 +1709,36 @@ static inline char* FormatValue(float number)
     return text.data;
 }
 
-int BGSInstanceNamingRules_lambda_eec7ad35_operator_call(LineContext* context, Record* record)
+int BGSInstanceNamingRules_lambda_eec7ad35_operator_call(LineContext* context, BGSInstanceNamingRules_RuleData* record)
 {
     uint64_t uibytesWritten;
     ScrapBuffer buff;
     char priorityAsString[8];
     MemoryManager_AutoScrapBuffer_ctor_uint64(&buff, 0x200, 8);
-    BGSInstanceNamingRulesUtils_pCurrentTarget = buff.data;
+    BGSInstanceNamingRulesUtils_pCurrentTarget = buff.pPtr;
 
-    uint8_t kind = (*context->object)->kind;
+    uint8_t kind = (*context->pInr)->kind;
     AddText(TESDataHandler_GetFormName(BSTSingletonSDMBase_pinstanceS_TESDataHandler, kind), 0);
-    uint64_t length = (*context->object)->GetNameLength();
-    AddField((*context->object)->GetName(), length);
+    uint64_t length = (*context->pInr)->GetNameLength();
+    AddField((*context->pInr)->GetName(), length);
 
     char idText[4] = { 0 };
-    FormatTextBuffer(idText, 4, "%u", *context->id);
+    FormatTextBuffer(idText, 4, "%u", *context->uiCurrentPiece);
     AddField(idText, 0);
 
-    _itoa(record->number, priorityAsString, 10);
+    _itoa(record->usIndex, priorityAsString, 10);
     AddField(priorityAsString, 0);
 
-    AddField(GetTextAfterLocalizationId(record->text), 0);
+    AddField(GetTextAfterLocalizationId(record->strText), 0);
 
-    IFormFactory* owner = IFormFactory_GetFormFactory((*context->object)->kind);
+    IFormFactory* owner = IFormFactory_GetFormFactory((*context->pInr)->kind);
     BridgeI* list;
     uint32_t index;
-    if (owner && (list = owner->GetPropertyBridge()) != 0 && (index = record->entryIndex) < list->GetPropertyCount())
+    if (owner && (list = owner->GetPropertyBridge()) != 0 && (index = record->ucPropertyBridgeArrayIndex) < list->GetPropertyCount())
     {
         AddField(list->GetViewablePropertyName(index), 0);
-        AddField(BGSInstanceNamingRulesUtils_OperatorTextA[record->kindIndex], 0);
-        char* data = FormatValue(record->value);
+        AddField(BGSInstanceNamingRulesUtils_OperatorTextA[record->ucOperator], 0);
+        char* data = FormatValue(record->fCompareVal);
         AddField(data ? data : "", 0);
         if (data)
         {
@@ -1755,13 +1755,13 @@ int BGSInstanceNamingRules_lambda_eec7ad35_operator_call(LineContext* context, R
     }
 
     bool extra;
-    BGSKeywordForm_ForEachKeyword_lambda_58078e5e(&record->sub, &extra);
+    BGSKeywordForm_ForEachKeyword_lambda_58078e5e(&record->KeywordList, &extra);
 
     uibytesWritten = 0;
-    Stream* stream = context->file->stream;
+    Stream* stream = context->spStream->pPtr;
     if (stream->uiFlags & 1)
-        stream->Write(buff.data, BGSInstanceNamingRulesUtils_pCurrentTarget - buff.data, &uibytesWritten);
-    stream = context->file->stream;
+        stream->Write(buff.pPtr, BGSInstanceNamingRulesUtils_pCurrentTarget - buff.pPtr, &uibytesWritten);
+    stream = context->spStream->pPtr;
     if (stream->uiFlags & 1)
         stream->Write("\r\n", 2, &uibytesWritten);
 
@@ -2063,16 +2063,16 @@ bool BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>::CopyTo<B
 namespace ns_BSTArray_ForEach_lambda_586ec1f8 {
 struct ClipEntry
 {
-    uint64_t clipHandle;
+    uint64_t strText;
     void* controllerVtable;
     uint64_t controllerState;
-    uint64_t controllerFlags;
+    uint64_t KeywordList_pKeywordsA;
     uint64_t controllerData;
-    uint32_t clipFlags;
-    bool looping;
-    bool enabled;
-    uint16_t priority;
-    bool inserted;
+    uint32_t fCompareVal;
+    bool ucPropertyBridgeArrayIndex;
+    bool ucOperator;
+    uint16_t usIndex;
+    bool bRevert;
 };
 
 struct ClipArray
@@ -2112,7 +2112,7 @@ int BSTArray_ForEach_lambda_586ec1f8(const ClipArray& clips, ClipCollector* func
 struct Event;
 struct EventHandle
 {
-    Event** event;
+    Event** __this;
 };
 
 struct EventGroup
@@ -2133,7 +2133,7 @@ struct EventGroup
 
 struct EventGroupEntry
 {
-    uint64_t groupId;
+    uint64_t strText;
     EventGroup group;
 };
 
@@ -2141,7 +2141,7 @@ struct EventGroups
 {
     EventGroupEntry* entries;
     void* allocator;
-    uint32_t count;
+    uint32_t iSize;
 
     EventGroupEntry* GetIterator(uint32_t index, uint32_t length)
     {
@@ -2158,12 +2158,12 @@ struct EventGroups
 
 uint32_t EventGroups::BSTArray_ForEach_lambda_76c3c6ee(const EventHandle& event)
 {
-    const uint32_t length = count;
+    const uint32_t length = iSize;
     EventGroupEntry* begin = GetIterator(0, length);
     EventGroupEntry* end = GetIterator(length, length);
     for (; begin != end; ++begin)
     {
-        begin->group.Visit(*event.event);
+        begin->group.Visit(*event.__this);
     }
     return BSContainer::Continue;
 }
@@ -2181,21 +2181,21 @@ public:
     uint32_t BGSInstanceNamingRules_lambda_95f940ff_operator_call(Element* element);
 };
 
-class ElementArray
+class BSTArray_BGSInstanceNamingRules_RuleData
 {
 public:
     uint32_t BSTArray_ForEach_lambda_95f940ff(Visitor* visitor);
 
-    Element* data;
+    Element* pBuffer;
     uint8_t unknown008[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
-uint32_t ElementArray::BSTArray_ForEach_lambda_95f940ff(Visitor* functor)
+uint32_t BSTArray_BGSInstanceNamingRules_RuleData::BSTArray_ForEach_lambda_95f940ff(Visitor* functor)
 {
     uint32_t result = 1;
-    Element* begin = count == 0 ? 0 : data;
-    Element* end = count == 0 ? 0 : data + count;
+    Element* begin = iSize == 0 ? 0 : pBuffer;
+    Element* end = iSize == 0 ? 0 : pBuffer + iSize;
     for (Element* element = begin; element != end; ++element)
     {
         result = functor->BGSInstanceNamingRules_lambda_95f940ff_operator_call(element);
@@ -2249,21 +2249,21 @@ public:
     uint32_t BGSInstanceNamingRules_lambda_eec7ad35_operator_call(Element* element);
 };
 
-class ElementArray
+class BSTArray_BGSInstanceNamingRules_RuleData
 {
 public:
     uint32_t BSTArray_ForEach_lambda_eec7ad35(Visitor* visitor);
 
-    Element* data;
+    Element* pBuffer;
     uint8_t unknown008[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
-uint32_t ElementArray::BSTArray_ForEach_lambda_eec7ad35(Visitor* functor)
+uint32_t BSTArray_BGSInstanceNamingRules_RuleData::BSTArray_ForEach_lambda_eec7ad35(Visitor* functor)
 {
     uint32_t result = 1;
-    Element* begin = count == 0 ? 0 : data;
-    Element* end = count == 0 ? 0 : data + count;
+    Element* begin = iSize == 0 ? 0 : pBuffer;
+    Element* end = iSize == 0 ? 0 : pBuffer + iSize;
     for (Element* element = begin; element != end; ++element)
     {
         result = functor->BGSInstanceNamingRules_lambda_eec7ad35_operator_call(element);
@@ -2434,8 +2434,8 @@ struct Context {
     virtual void* unk30();
     virtual void* GetDefaultKeyword();
     uint64_t field08;
-    void** elements;
-    uint32_t count;
+    void** pKeywordsA;
+    uint32_t uiNumKeywords;
 };
 
 struct Matcher {
@@ -2449,39 +2449,39 @@ struct MatcherHolder {
 };
 
 struct CallbackState {
-    bool* flag;
-    MatcherHolder** matcher;
-    void** arg;
+    bool* bok;
+    MatcherHolder** pkeywordForm;
+    void** apInstanceData;
 };
 
 void BGSKeywordForm_ForEachKeyword_lambda_ce548e73(Context* context, CallbackState* arFunc)
 {
-    for (uint32_t i = 0; i < context->count; ++i)
+    for (uint32_t i = 0; i < context->uiNumKeywords; ++i)
     {
-        void* element = context->elements[i];
-        *arFunc->flag = (*arFunc->matcher)->iface.unk08(element, *arFunc->arg);
-        if (!*arFunc->flag)
-            i = context->count;
+        void* element = context->pKeywordsA[i];
+        *arFunc->bok = (*arFunc->pkeywordForm)->iface.unk08(element, *arFunc->apInstanceData);
+        if (!*arFunc->bok)
+            i = context->uiNumKeywords;
     }
 
     void* pdef = context->GetDefaultKeyword();
     if (pdef != 0)
-        *arFunc->flag = (*arFunc->matcher)->iface.unk08(pdef, *arFunc->arg);
+        *arFunc->bok = (*arFunc->pkeywordForm)->iface.unk08(pdef, *arFunc->apInstanceData);
 }
 
 // @f4 0x1402d5090  shared/tesforms/gameplay/BGSInstanceNamingRules.h:133
 namespace ns_BGSInstanceNamingRules_ForEachRuleSet_lambda_d40a7e52 {
 struct InternedName
 {
-    const char* text;
+    const char* pData;
 };
 
 struct KeywordComponent
 {
     void* componentFunctions;
     void* keywordFunctions;
-    void** keywords;
-    uint32_t keywordCount;
+    void** pKeywordsA;
+    uint32_t uiNumKeywords;
 };
 
 struct KeywordEntry
@@ -2509,7 +2509,7 @@ struct BGSInstanceNamingRules
     uint32_t iFormID;
     uint64_t unknown18;
     uint64_t unknown20;
-    RuleSet groups[10];
+    RuleSet pRuleSetA[10];
 
     bool GetGroup(uint32_t index, RuleSet*& group)
     {
@@ -2517,7 +2517,7 @@ struct BGSInstanceNamingRules
         {
             return false;
         }
-        group = &groups[index];
+        group = &pRuleSetA[index];
         return true;
     }
     void ForEachRuleSet();
@@ -2666,7 +2666,7 @@ void BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_dtor(Arr* self)
 
 // @f4 0x1402d5320  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_dtor {
-struct BSTArray_RuleData { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+struct BSTArray_BGSInstanceNamingRules_RuleData { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
 
 void BGSKeywordForm_dtor(uint64_t);
 void BSFixedStringCS_dtor(uint64_t);
@@ -2674,7 +2674,7 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_dtor(BSTArray_RuleData* self)
+void BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_dtor(BSTArray_BGSInstanceNamingRules_RuleData* self)
 
 {
   int64_t value1;
@@ -2797,20 +2797,20 @@ struct RawArray
     }
 };
 
-class Container_BGSInstanceNamingRules_dtor : public TESForm_dtor_
+class BGSInstanceNamingRules : public TESForm_dtor_
 {
 public:
-    ~Container_BGSInstanceNamingRules_dtor() throw();
+    ~BGSInstanceNamingRules() throw();
 
-    ItemArray lists[10];  // 0x28
-    RawArray tail;        // 0x118
+    ItemArray pRuleSetA[10];  // 0x28
+    RawArray MergeSourceA;        // 0x118
 };
 
-Container_BGSInstanceNamingRules_dtor::~Container_BGSInstanceNamingRules_dtor() throw()
+BGSInstanceNamingRules::~BGSInstanceNamingRules() throw()
 {
-    tail.Destroy();
+    MergeSourceA.Destroy();
     int i = 10;
-    ItemArray* p = lists + i;
+    ItemArray* p = pRuleSetA + i;
     while (--i >= 0)
     {
         --p;
@@ -2828,7 +2828,7 @@ void BGSKeywordForm_dtor(void* member);
 
 // A named entry: the name, then its data.
 struct RuleData {
-    FixedString name;  // 00
+    FixedString strText;  // 00
     char data[8];               // 08
 
     void BGSInstanceNamingRules_RuleData_dtor();
@@ -2838,7 +2838,7 @@ struct RuleData {
 void RuleData::BGSInstanceNamingRules_RuleData_dtor()
 {
     BGSKeywordForm_dtor(data);
-    BSFixedStringCS_dtor(&name);
+    BSFixedStringCS_dtor(&strText);
 }
 }   // namespace ns_BGSInstanceNamingRules_RuleData_dtor
 
@@ -3099,14 +3099,14 @@ extern void BGSLocalizedString_ctor(BGSLocalizedString*) throw();
 extern void BGSKeywordForm_ctor(BGSKeywordForm*) throw();
 
 class BGSLocalizedString {
-    const char* text;
+    const char* StringData;
 public:
     BGSLocalizedString() { BGSLocalizedString_ctor(this); }
 };
 class BGSKeywordForm {
     void* interfaces[2];
-    void** keywords;
-    unsigned numKeywords;
+    void** pKeywordsA;
+    unsigned uiNumKeywords;
 public:
     BGSKeywordForm() { BGSKeywordForm_ctor(this); }
 };
@@ -3193,14 +3193,14 @@ struct Element
     uint8_t member[0x30];
 };
 
-struct ElementOwner
+struct BSTArray_BGSInstanceNamingRules_RuleData
 {
-    Element* elements;
+    Element* pBuffer;
 };
 
-void BSTArray_DestructItems_BGSInstanceNamingRules(ElementOwner* owner, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_DestructItems_BGSInstanceNamingRules(BSTArray_BGSInstanceNamingRules_RuleData* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element* element = &owner->elements[aiStartIndex];
+    Element* element = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         BGSKeywordForm_dtor(&element->member);
@@ -3227,13 +3227,13 @@ namespace ns_ConcreteFormFactory_BGSInstanceNamingRules_147_GetFormName {
 struct Object
 {
     uint8_t unk00[0x8];
-    uint64_t value; // 0x08
+    uint64_t pName; // 0x08
 };
 
 // Returns the 64-bit field at offset 0x8.
 uint64_t ConcreteFormFactory_BGSInstanceNamingRules_147_GetFormName(const Object* object)
 {
-    return object->value;
+    return object->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSInstanceNamingRules_147_GetFormName
 
@@ -3262,11 +3262,11 @@ OBJECT_CATEGORY_TYPE GetBGSInstanceNamingRulesFactoryObjectCategory(const IFormF
 // @f4 0x1402d5bb0  shared/formcomponents/TESForm.h:233
 struct UnkObject {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
 void* ConcreteObjectFormFactory_BGSInstanceNamingRules_147_114_4_GetObjectName(UnkObject* self) {
-    return self->unk08;
+    return self->pName;
 }
 
 // @f4 0x1402d5bc0  shared/formcomponents/TESForm.h:234
@@ -3324,19 +3324,19 @@ struct Element {
 };
 
 struct ArrayBase {
-    uint32_t size;
+    uint32_t iSize;
 };
 
-struct Container {
-    Element* data;
-    uint32_t capacity;
+struct BSTArray_BGSInstanceNamingRules_RuleData {
+    Element* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk0c;
     ArrayBase array;
 };
 
 struct Functor {
     void* vtable;
-    Container* allocator;
+    BSTArray_BGSInstanceNamingRules_RuleData* allocator;
 };
 
 extern uint8_t BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -3344,16 +3344,16 @@ extern "C" bool BSTArrayBase_InsertUninitialized(ArrayBase* array, Functor* func
 extern "C" void BGSLocalizedString_ctor(Element* element);
 extern "C" void BGSKeywordForm_ctor(uint64_t* object);
 
-bool BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Insert(Container* container, uint32_t aiIndex)
+bool BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Insert(BSTArray_BGSInstanceNamingRules_RuleData* container, uint32_t aiIndex)
 {
     Functor functor;
     functor.vtable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = container;
 
-    bool result = BSTArrayBase_InsertUninitialized(&container->array, &functor, container->data, container->capacity, aiIndex, 0x38);
+    bool result = BSTArrayBase_InsertUninitialized(&container->array, &functor, container->pBuffer, container->iAllocSize, aiIndex, 0x38);
     if (result)
     {
-        Element* element = &container->data[aiIndex];
+        Element* element = &container->pBuffer[aiIndex];
         if (element != 0)
         {
             BGSLocalizedString_ctor(element);
@@ -3423,26 +3423,26 @@ public:
 
 struct Element
 {
-    Name_BSFixedStringCS_dtor name;        // 0x00
+    Name_BSFixedStringCS_dtor strText;        // 0x00
     Sub_BGSKeywordForm_dtor sub;          // 0x08
 };
 
-class ElementArray
+class BSTArray_BGSInstanceNamingRules_RuleData
 {
 public:
-    Element* data;        // 0x00
-    uint32_t capacity;              // 0x08
+    Element* pBuffer;        // 0x00
+    uint32_t iAllocSize;              // 0x08
     uint32_t pad0c;
     BSTArrayBase base;              // 0x10
 
     void BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Remove(uint32_t index, uint32_t count);
 };
 
-void ElementArray::BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Remove(uint32_t aiIndex, uint32_t aiHowMany)
+void BSTArray_BGSInstanceNamingRules_RuleData::BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Remove(uint32_t aiIndex, uint32_t aiHowMany)
 {
     if (aiHowMany == base.size)
     {
-        Element* it = data;
+        Element* it = pBuffer;
         if (it)
         {
             if (base.size)
@@ -3459,7 +3459,7 @@ void ElementArray::BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocato
         }
         return;
     }
-    Element* it = data + aiIndex;
+    Element* it = pBuffer + aiIndex;
     if (aiHowMany)
     {
         uint64_t i = aiHowMany;
@@ -3470,7 +3470,7 @@ void ElementArray::BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocato
             --i;
         } while (i != 0);
     }
-    base.MoveItems(data, aiIndex, aiIndex + aiHowMany, base.size - aiIndex - aiHowMany, 0x38);
+    base.MoveItems(pBuffer, aiIndex, aiIndex + aiHowMany, base.size - aiIndex - aiHowMany, 0x38);
     base.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Remove
@@ -3484,24 +3484,24 @@ struct Element
 };
 
 // A compact array of elements.
-struct Array
+struct BSTArray_BGSInstanceNamingRules_RuleData
 {
-    Element* data;            // 0x00
+    Element* pBuffer;            // 0x00
     unsigned char pad08[8];
-    uint32_t count;           // 0x10
+    uint32_t iSize;           // 0x10
 };
 
-extern "C" void BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Remove(Array* self, uint32_t index, uint32_t count);
+extern "C" void BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Remove(BSTArray_BGSInstanceNamingRules_RuleData* self, uint32_t index, uint32_t count);
 
 // Removes the element at the found position and returns the following slot.
-extern "C" Element** BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_RemoveAt(Array* self, Element** out, Element** aWhere)
+extern "C" Element** BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_RemoveAt(BSTArray_BGSInstanceNamingRules_RuleData* self, Element** out, Element** aWhere)
 {
-    uint32_t index = (uint32_t)(*aWhere - self->data);
+    uint32_t index = (uint32_t)(*aWhere - self->pBuffer);
     BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Remove(self, index, 1);
-    if (self->count == 0)
+    if (self->iSize == 0)
         *out = 0;
     else
-        *out = self->data + index;
+        *out = self->pBuffer + index;
     return out;
 }
 }   // namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_RemoveAt
@@ -3553,28 +3553,28 @@ public:
 
 struct Element
 {
-    Name_BSFixedStringCS_dtor name;        // 0x00
+    Name_BSFixedStringCS_dtor strText;        // 0x00
     Sub_BGSKeywordForm_dtor sub;          // 0x08
 };
 
-class ElementArray
+class BSTArray_BGSInstanceNamingRules_RuleData
 {
 public:
-    Element* data;        // 0x00
-    uint32_t capacity;              // 0x08
+    Element* pBuffer;        // 0x00
+    uint32_t iAllocSize;              // 0x08
     uint32_t pad0c;
     BSTArrayBase base;              // 0x10
 
     void BSTArray_RemoveFast_BGSInstanceNamingRules_RuleData_uint(uint32_t index, uint32_t count);
 };
 
-void ElementArray::BSTArray_RemoveFast_BGSInstanceNamingRules_RuleData_uint(uint32_t aiIndex, uint32_t aiHowMany)
+void BSTArray_BGSInstanceNamingRules_RuleData::BSTArray_RemoveFast_BGSInstanceNamingRules_RuleData_uint(uint32_t aiIndex, uint32_t aiHowMany)
 {
     uint32_t tail = base.size - aiIndex - aiHowMany;
     uint32_t moveCount = aiHowMany;
     if (tail < aiHowMany)
         moveCount = tail;
-    Element* it = data + aiIndex;
+    Element* it = pBuffer + aiIndex;
     if (aiHowMany)
     {
         uint64_t i = aiHowMany;
@@ -3585,7 +3585,7 @@ void ElementArray::BSTArray_RemoveFast_BGSInstanceNamingRules_RuleData_uint(uint
             --i;
         } while (i != 0);
     }
-    base.MoveItems(data, aiIndex, base.size - moveCount, moveCount, 0x38);
+    base.MoveItems(pBuffer, aiIndex, base.size - moveCount, moveCount, 0x38);
     base.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSInstanceNamingRules_RuleData_uint

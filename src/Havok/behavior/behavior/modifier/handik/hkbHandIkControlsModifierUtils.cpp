@@ -14,7 +14,7 @@ public:
   };
   struct Tracks {
     int m_numBytes, m_numTracks;
-    char masterAlignment[8];
+    char m_masterHeader_m_unused[8];
     TrackHeader m_trackHeaders[1];
   } *m_tracks;
   unsigned int validBit(int id) const {

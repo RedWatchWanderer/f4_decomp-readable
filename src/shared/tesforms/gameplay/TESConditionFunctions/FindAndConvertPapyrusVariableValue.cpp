@@ -23,9 +23,9 @@ namespace BSScript
     class ObjectTypeInfo : public IComplexType
     {
     public:
-        const BSFixedString& GetName() const { return Name; }
+        const BSFixedString& GetName() const { return sName; }
 
-        BSFixedString Name;
+        BSFixedString sName;
     };
 
     class Variable;
@@ -55,7 +55,7 @@ namespace BSScript
         {
             VarType.uData = 0;
             *reinterpret_cast<unsigned int*>(&VarType.uData) = 0;
-            Data.pPointer = 0;
+            uiValue.pPointer = 0;
         }
         void Cleanup() { BSScript_Variable_Cleanup(this); }
 
@@ -76,13 +76,13 @@ namespace BSScript
                 return uiRaw;
             return GetComplexType()->GetRawType() + (IsArray() ? 10 : 0);
         }
-        int GetSInt() const { return BSScript_TypeInfo_GetRawType(&VarType) == kRawInt ? Data.iInt : 0; }
-        float GetFloat() const { return BSScript_TypeInfo_GetRawType(&VarType) == kRawFloat ? Data.fFloat : 0.0f; }
+        int GetSInt() const { return BSScript_TypeInfo_GetRawType(&VarType) == kRawInt ? uiValue.iInt : 0; }
+        float GetFloat() const { return BSScript_TypeInfo_GetRawType(&VarType) == kRawFloat ? uiValue.fFloat : 0.0f; }
         bool GetBool() const
         {
             bool bValue = false;
             if (BSScript_TypeInfo_GetRawType(&VarType) == kRawBool)
-                bValue = Data.pPointer != 0;
+                bValue = uiValue.pPointer != 0;
             return bValue;
         }
 
@@ -92,7 +92,7 @@ namespace BSScript
             int iInt;
             float fFloat;
             void* pPointer;
-        } Data;
+        } uiValue;
     };
 }
 

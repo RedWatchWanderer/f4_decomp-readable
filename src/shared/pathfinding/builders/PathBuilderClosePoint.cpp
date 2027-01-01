@@ -29,11 +29,11 @@ struct Object2
     float m8;
 };
 
-struct StackObj20
+struct NiPoint3
 {
-    float m0;
-    float m4;
-    float m8;
+    float x;
+    float y;
+    float z;
 };
 
 struct StackObj30
@@ -53,7 +53,7 @@ int BSTArray_Add_BSPathingNode(Object* aP0, void* aP1, Object2* apArg1, Tag)
 {
     StackObj30 tmp;
     unsigned char tmp2[48];
-    StackObj20 tmp3;
+    NiPoint3 tmp3;
     int value = aP0->m8;
     tmp.m8 = aP0;
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -63,10 +63,10 @@ int BSTArray_Add_BSPathingNode(Object* aP0, void* aP1, Object2* apArg1, Tag)
     if (iindex != -1)
     {
         float value3 = apArg1->m4;
-        tmp3.m0 = apArg1->m0;
+        tmp3.x = apArg1->m0;
         float value4 = apArg1->m8;
-        tmp3.m4 = value3;
-        tmp3.m8 = value4;
+        tmp3.y = value3;
+        tmp3.z = value4;
         void* result2 = BSPathingLocation_ctor_2(tmp2, aP1);
         uint64_t idx = iindex;
         void* target = (uint8_t*)aP0->m0 + idx * 72;
@@ -87,13 +87,13 @@ namespace ns_BSTArray_ConstructItems_BSPathingNode_BSPathingLocation {
 extern "C" void BSPathingNode_ctor_BSPathingLocation_NiPoint3(void* self, void* a, void* b);
 extern "C" void BSPathingLocation_dtor(void* self);
 
-struct Cls {
-    void* data;
+struct BSTArray_BSPathingNode {
+    void* pBuffer;
 };
 
-extern "C" void BSTArray_ConstructItems_BSPathingNode_BSPathingLocation(Cls* self, uint32_t aiStartIndex, uint32_t aiCount, void* aP0, void* aP1)
+extern "C" void BSTArray_ConstructItems_BSPathingNode_BSPathingLocation(BSTArray_BSPathingNode* self, uint32_t aiStartIndex, uint32_t aiCount, void* aP0, void* aP1)
 {
-    uint8_t* rbx = static_cast<uint8_t*>(self->data) + static_cast<uint64_t>(aiStartIndex) * 0x48;
+    uint8_t* rbx = static_cast<uint8_t*>(self->pBuffer) + static_cast<uint64_t>(aiStartIndex) * 0x48;
     if (aiCount != 0) {
         uint64_t edi = aiCount;
         do {
@@ -170,23 +170,23 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestClosePoi
 
 // @f4 0x140799330  bspathfinding/BSPathingSolution.h:417
 namespace ns_BSPathingSolution_AddPathingNode {
-struct PositionVector {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 };
 
 struct PositionedEntryValue {
-    float unknown00;
-    float unknown04;
-    float unknown08;
+    float Location_x;
+    float Location_y;
+    float Location_z;
     float unknown0c;
-    void* unknown10;
-    void* unknown18;
-    void* reference;
-    uint16_t unknown28;
-    uint8_t unknown2a;
-    uint8_t unknown2b;
+    void* pNavMesh;
+    void* pNavMeshes;
+    void* spCell;
+    uint16_t usTriangle;
+    uint8_t uiFlags;
+    uint8_t uiClientData;
 };
 
 struct PositionedEntryArray {
@@ -197,13 +197,13 @@ struct PositionedEntryArray {
 class PositionedEntryOwner;
 
 PositionedEntryValue* BSPathingLocation_ctor_2(PositionedEntryValue* destination, const PositionedEntryValue* source);
-uint32_t BSTArray_Add_BSPathingNode(PositionedEntryArray* entries, PositionedEntryValue* value, const PositionVector* position);
+uint32_t BSTArray_Add_BSPathingNode(PositionedEntryArray* entries, PositionedEntryValue* value, const NiPoint3* position);
 
 // src: reasoned name from copying the value and appending it with its position.
 uint32_t AddPositionedEntry(PositionedEntryOwner* owner, const PositionedEntryValue* arLocation,
-                            const PositionVector& arTangent)
+                            const NiPoint3& arTangent)
 {
-    PositionVector coordinates;
+    NiPoint3 coordinates;
     coordinates.x = arTangent.x;
     coordinates.y = arTangent.y;
     coordinates.z = arTangent.z;
@@ -244,24 +244,24 @@ struct PathingRequest
 {
     virtual ~PathingRequest();
     virtual int GetType() const throw();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 struct PathingRequestClosePoint : PathingRequest
 {
 };
 
-struct PathBuilderClosePointPath;
-void BSPathingSolution_dtor(PathBuilderClosePointPath* path) throw();
+struct BSPathingSolution;
+void BSPathingSolution_dtor(BSPathingSolution* path) throw();
 
-struct PathBuilderClosePointPath
+struct BSPathingSolution
 {
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct PathingRequestPtr
+struct BSTSmartPointer_BSPathingRequest
 {
-    PathingRequest* ptr;
+    PathingRequest* pPtr;
 };
 
 struct ClosePointRequestPtr
@@ -270,24 +270,24 @@ struct ClosePointRequestPtr
     ClosePointRequestPtr(PathingRequestClosePoint* request) : ptr(request)
     {
         if (ptr)
-            _InterlockedIncrement((long*)&ptr->refCount);
+            _InterlockedIncrement((long*)&ptr->uiRefCount);
     }
     ~ClosePointRequestPtr()
     {
         PathingRequestClosePoint* request = ptr;
-        if (request && _InterlockedDecrement((long*)&request->refCount) == 0)
+        if (request && _InterlockedDecrement((long*)&request->uiRefCount) == 0)
             delete request;
     }
 };
 
-struct ClosePointPathPtr
+struct BSTSmartPointer_BSPathingSolution
 {
-    PathBuilderClosePointPath* ptr;
-    ClosePointPathPtr(const ClosePointPathPtr& other);
-    ~ClosePointPathPtr()
+    BSPathingSolution* pPtr;
+    BSTSmartPointer_BSPathingSolution(const BSTSmartPointer_BSPathingSolution& other);
+    ~BSTSmartPointer_BSPathingSolution()
     {
-        PathBuilderClosePointPath* path = ptr;
-        if (path && _InterlockedDecrement((long*)&path->refCount) == 0) {
+        BSPathingSolution* path = pPtr;
+        if (path && _InterlockedDecrement((long*)&path->uiRefCount) == 0) {
             BSPathingSolution_dtor(path);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -297,21 +297,21 @@ struct ClosePointPathPtr
 };
 
 int PathingRequestClosePoint_GetClassType() throw();
-bool PathBuilderClosePointPath_BuildPath(void* builders, const ClosePointRequestPtr& request, ClosePointPathPtr& path) throw();
+bool PathBuilderClosePointPath_BuildPath(void* builders, const ClosePointRequestPtr& request, BSTSmartPointer_BSPathingSolution& path) throw();
 
 struct ClosePointPathBuilderFactory
 {
     void* vtable;
     char builders;
-    bool BuildPath(const PathingRequestPtr& request, ClosePointPathPtr path) throw();
+    bool BuildPath(const BSTSmartPointer_BSPathingRequest& request, BSTSmartPointer_BSPathingSolution path) throw();
 };
 
 // src: reasoned name; owner RTTI AutoRegisterPathBuilderFactory<PathingRequestClosePoint, PathBuilderClosePointPath>, slot 1
-bool ClosePointPathBuilderFactory::BuildPath(const PathingRequestPtr& request, ClosePointPathPtr aspRetSolution) throw()
+bool ClosePointPathBuilderFactory::BuildPath(const BSTSmartPointer_BSPathingRequest& request, BSTSmartPointer_BSPathingSolution aspRetSolution) throw()
 {
     bool result;
-    if (request.ptr && request.ptr->GetType() == PathingRequestClosePoint_GetClassType())
-        result = PathBuilderClosePointPath_BuildPath(&builders, ClosePointRequestPtr(static_cast<PathingRequestClosePoint*>(request.ptr)), aspRetSolution);
+    if (request.pPtr && request.pPtr->GetType() == PathingRequestClosePoint_GetClassType())
+        result = PathBuilderClosePointPath_BuildPath(&builders, ClosePointRequestPtr(static_cast<PathingRequestClosePoint*>(request.pPtr)), aspRetSolution);
     else
         result = false;
     return result;

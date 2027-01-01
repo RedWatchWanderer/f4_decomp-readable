@@ -47,9 +47,9 @@ public:
 
 struct IdleResultMovementData : public IdleMovementData
 {
-    IdleResultMovementData() : uiFlags(0) {}
-    BSFixedString strIdle;
-    unsigned int uiFlags;
+    IdleResultMovementData() : IdleFormID(0) {}
+    BSFixedString DynamicAnimationFilename;
+    unsigned int IdleFormID;
 };
 
 class MovementCorrection
@@ -288,11 +288,11 @@ template <class T>
 class BSScrapArray
 {
 public:
-    T* pData;
+    T* pScrapHeap;
     unsigned int uiCapacity;
     unsigned int uiSize;
     void* pAllocator;
-    unsigned int uiPad;
+    unsigned int iSize;
 };
 
 namespace AnimationSystemUtils
@@ -310,7 +310,7 @@ public:
     virtual void VirtualSlot03();
     virtual void VirtualSlot04();
     virtual bool DoIt();
-    Actor* pSource;
+    Actor* spRef;
     char cData[0x50];
 };
 
@@ -341,7 +341,7 @@ bool CombatAnimation::ExecuteTween(float afDirection) throw()
     bool bResult = false;
     IdleResultMovementData animData;
     MovementCorrection correction;
-    Actor* pActor = ActionData.pSource;
+    Actor* pActor = ActionData.spRef;
     float fDelta = GetAngleDelta(pActor->GetHeading() + GetDirection(), afDirection);
     float fEndTime = LoadClipData() ? AnimationSystemUtils::GetAnimationEndTime(ClipData) : 0.0f;
     float fAngle = fmodf(fabsf(fDelta), DEG_360_CombatAnimation);
@@ -353,12 +353,12 @@ bool CombatAnimation::ExecuteTween(float afDirection) throw()
     animData.fCorrectionDuration = fTime;
     animData.fDuration = fTime;
     correction.SetupCorrectionFixedDelta(animData, NiPoint3_ZERO, NiPoint3(0.0f, 0.0f, fDelta));
-    IMovementSetTweener* psetTweener = ActionData.pSource->QMovementControllerNPC()->GetInterface(&IMovementSetTweener_TypeString);
+    IMovementSetTweener* psetTweener = ActionData.spRef->QMovementControllerNPC()->GetInterface(&IMovementSetTweener_TypeString);
     if (psetTweener && psetTweener->SetCorrection(correction))
     {
         bResult = ActionData.DoIt();
         if (!bResult)
-            ActionData.pSource->ClearTweenerData();
+            ActionData.spRef->ClearTweenerData();
     }
     return bResult;
 }
@@ -367,7 +367,7 @@ bool CombatAnimation::ExecuteTween(float afDirection) throw()
 // @f4 0x140ff9f50  game/ai/combat/CombatAnimation.cpp:315
 struct ScaledObject {
     uint8_t pad00[8];
-    void* sceneNode;
+    void* ActionData_spRef;
     uint8_t pad10[0x50];
     uint8_t transform[1];
 };
@@ -380,7 +380,7 @@ float CombatAnimation_GetDistance(ScaledObject* self)
 {
     Vector3 offset;
     if (CombatAnimation_LoadClipData(self) && AnimationSystemUtils_GetAnimationTranslation(self->transform, &offset)) {
-        float scale = TESObjectREFR_GetScale(self->sceneNode);
+        float scale = TESObjectREFR_GetScale(self->ActionData_spRef);
         float y = offset.y * scale;
         float x = offset.x * scale;
         float z = offset.z * scale;
@@ -404,14 +404,14 @@ public:
     float GetZAngleFromVector() const;
 };
 inline NiPoint3 operator*(const float& scale, const NiPoint3& v) { return NiPoint3(v.x * scale, v.y * scale, v.z * scale); }
-template<class T> class BSScrapArray { void* data; size_t allocator[3]; };
+template<class T> class BSScrapArray { void* pScrapHeap; size_t allocator[3]; };
 namespace AnimationSystemUtils {
 struct UtilsClipData;
 bool GetAnimationTranslation(const BSScrapArray<UtilsClipData>&, NiPoint3&);
 }
 class CombatAnimation {
     void* actionType;
-    TESObjectREFR* source;
+    TESObjectREFR* ActionData_spRef;
     char actionState[0x50];
     BSScrapArray<AnimationSystemUtils::UtilsClipData> ClipData;
 protected:
@@ -424,7 +424,7 @@ float CombatAnimation::GetDirection() {
     if (LoadClipData()) {
         NiPoint3 translation;
         if (AnimationSystemUtils::GetAnimationTranslation(ClipData, translation)) {
-            translation = source->GetScale() * translation;
+            translation = ActionData_spRef->GetScale() * translation;
             if (translation.x != 0 || translation.y != 0)
                 return translation.GetZAngleFromVector();
         }
@@ -445,7 +445,7 @@ bool GetAnimationTranslation(const BSScrapArray<UtilsClipData>& clipData, NiPoin
 
 struct TESActionData {
   char pad0[8];
-  TESObjectREFR* pRef;
+  TESObjectREFR* spRef;
 };
 
 float GetAngleDelta(float angle, float target);
@@ -473,7 +473,7 @@ bool CombatAnimation::CheckAnimation(float afMinDistance, float afMaxDistance, f
   NiPoint3 translation;
   if (!AnimationSystemUtils::GetAnimationTranslation(ClipData, translation))
     return false;
-  float fScale = ActionData.pRef->GetScale();
+  float fScale = ActionData.spRef->GetScale();
   translation.x *= fScale;
   translation.y *= fScale;
   translation.z *= fScale;

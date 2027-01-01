@@ -97,16 +97,16 @@ public:
 
 struct NativeFunctionBase {
     const NativeDispatch* dispatch;
-    unsigned references;
-    const char* functionName;
-    const char* objectName;
-    const char* stateName;
-    ParameterType result;
-    ParameterList parameters;
-    bool isStatic;
+    unsigned uiRefCount;
+    const char* sName;
+    const char* sObjName;
+    const char* sStateName;
+    ParameterType kRetType;
+    ParameterList kDescTable;
+    bool bStatic;
     unsigned char executionFlags[2];
-    unsigned userFlags;
-    const char* documentation;
+    unsigned uiUserFlags;
+    const char* sDocString;
     static void* operator new(size_t size) throw() {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -128,7 +128,7 @@ public:
         dispatch = &table;
         callback = cb;
         MemoryContext context(ScriptTypes);
-        result = ParameterType(ScriptType<Result>::id);
+        kRetType = ParameterType(ScriptType<Result>::id);
         context.restore();
     }
 };
@@ -142,8 +142,8 @@ public:
         dispatch = &table;
         callback = cb;
         MemoryContext context(ScriptTypes);
-        result = ParameterType(ScriptType<Result>::id);
-        parameters.entries[0].type = ParameterType(ScriptType<Arg>::id);
+        kRetType = ParameterType(ScriptType<Result>::id);
+        kDescTable.entries[0].type = ParameterType(ScriptType<Arg>::id);
         context.restore();
     }
 };
@@ -167,11 +167,11 @@ void GameScript_BindIngredientItemToScript(PapyrusVM** apVM)
 
 // @f4 0x1413cf020  game/script/bindings/BGSIngredientItemBindings.cpp:29
 namespace ns_GameScript_BindIngredientItemToScript_mem_Ingredient_IsHostile_Ingredient_IsHostile {
-struct Record { unsigned char unknown[0xb0]; int count; };
+struct IngredientItem { unsigned char unknown[0xb0]; int iHostileCount; };
 
-bool GameScript_BindIngredientItemToScript_mem_Ingredient_IsHostile_Ingredient_IsHostile(void*, void*, const Record* apSelf)
+bool GameScript_BindIngredientItemToScript_mem_Ingredient_IsHostile_Ingredient_IsHostile(void*, void*, const IngredientItem* apSelf)
 {
-    return apSelf->count > 0;
+    return apSelf->iHostileCount > 0;
 }
 }   // namespace ns_GameScript_BindIngredientItemToScript_mem_Ingredient_IsHostile_Ingredient_IsHostile
 
@@ -392,7 +392,7 @@ struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
-	TypeInfo kReturn;
+	TypeInfo kRetType;
 	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
@@ -405,7 +405,7 @@ NativeFunction* BSScript_NativeFunction0_IngredientItem_void_ctor(NativeFunction
 	apThis->vptr = BSScript_NativeFunction0_IngredientItem_void_vftable;
 	{
 		ContextScope kScope(0x12);
-		apThis->kReturn = TypeInfo(0);
+		apThis->kRetType = TypeInfo(0);
 	}
 	return apThis;
 }
@@ -441,7 +441,7 @@ struct ScopedTag {
 struct Function {
     void* vtable;
     char field_08[0x20];
-    TypeInfo returnType;
+    TypeInfo kRetType;
     char field_30[0x20];
     void* callback;
 };
@@ -454,7 +454,7 @@ Function* BSScript_NativeFunction0_IngredientItem_bool_ctor(Function* object, vo
     TypeInfo code;
     code.fields.type = 5;
     ScopedTag scope(5);
-    object->returnType = code;
+    object->kRetType = code;
     return object;
 }
 }   // namespace ns_BSScript_NativeFunction0_IngredientItem_bool_ctor
@@ -489,7 +489,7 @@ struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
-	TypeInfo kReturn;
+	TypeInfo kRetType;
 	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
@@ -502,7 +502,7 @@ NativeFunction* BSScript_NativeFunction1_IngredientItem_void_unsigned_int_ctor(N
 	apThis->vptr = BSScript_NativeFunction1_IngredientItem_void_unsigned_int_vftable;
 	{
 		ContextScope kScope(0x12);
-		apThis->kReturn = TypeInfo(0);
+		apThis->kRetType = TypeInfo(0);
 		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(3);
 	}
@@ -774,19 +774,19 @@ struct TypeInfo
 };
 
 // A script variable: a type word and a value word. Releases its contents when it goes out of scope.
-struct VariableCopy
+struct BSScript_Variable
 {
 	enum { kRawTypeBool = 5 };
 
 	// Builds a boolean variable.
-	explicit VariableCopy(int abValue)
+	explicit BSScript_Variable(int abValue)
 	{
 		uiValue = 0;
 		VarType = TypeInfo(kRawTypeBool);
 		SetBool(static_cast<uint8_t>(abValue));
 	}
 
-	~VariableCopy() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+	~BSScript_Variable() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
 
 	// Stores a boolean when the variable has the boolean type.
 	void SetBool(uint8_t abValue)
@@ -796,7 +796,7 @@ struct VariableCopy
 	}
 
 	// Takes over the other variable's contents by exchanging them with its own.
-	VariableCopy& operator=(VariableCopy&& arOther)
+	BSScript_Variable& operator=(BSScript_Variable&& arOther)
 	{
 		std::swap(arOther.VarType, VarType);
 		std::swap(arOther.uiValue, uiValue);
@@ -816,13 +816,13 @@ Actor* BSScript_TypeTraits_IngredientItem_ExtractFromVariable(const LocalVariabl
 // Resolves the bound object, calls the native stub on it and stores the boolean result in arRetValue.
 // Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction0_StubHandler_CallStub_IngredientItem_bool(LocalVariable& arSelf, bool (*apStub)(IVirtualMachine*, unsigned int, Actor*),
-	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, VariableCopy& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Actor* pSelf = BSScript_TypeTraits_IngredientItem_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine*>(apVM));
 	bool bSuccess = false;
 	if (pSelf) {
 		bSuccess = true;
-		VariableCopy kResult(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf));
+		BSScript_Variable kResult(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -868,60 +868,60 @@ void* UnpackScriptForm(const void* akVar) {
 // @f4 0x1413cfa80  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_IngredientItem_unsigned_int_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction0_IngredientItem_unsigned_int {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction0_IngredientItem_unsigned_int_HasStub(Attached12ed* self)
+bool BSScript_NativeFunction0_IngredientItem_unsigned_int_HasStub(BSScript_NativeFunction0_IngredientItem_unsigned_int* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction0_IngredientItem_unsigned_int_HasStub
 
 // @f4 0x1413cfa90  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_IngredientItem_void_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction0_IngredientItem {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction0_IngredientItem_void_HasStub(Attached12ed* self)
+bool BSScript_NativeFunction0_IngredientItem_void_HasStub(BSScript_NativeFunction0_IngredientItem* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction0_IngredientItem_void_HasStub
 
 // @f4 0x1413cfaa0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_IngredientItem_bool_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction0_IngredientItem_bool {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction0_IngredientItem_bool_HasStub(Attached12ed* self)
+bool BSScript_NativeFunction0_IngredientItem_bool_HasStub(BSScript_NativeFunction0_IngredientItem_bool* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction0_IngredientItem_bool_HasStub
 
 // @f4 0x1413cfab0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_IngredientItem_void_unsigned_int_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction1_IngredientItem_void_unsigned_int {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction1_IngredientItem_void_unsigned_int_HasStub(Attached12ed* self)
+bool BSScript_NativeFunction1_IngredientItem_void_unsigned_int_HasStub(BSScript_NativeFunction1_IngredientItem_void_unsigned_int* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction1_IngredientItem_void_unsigned_int_HasStub
 
@@ -950,14 +950,14 @@ class Stack;
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
+    Stack* rkParent;
+    StackFrame* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
+    uint32_t uiIP;
+    uint64_t kSelf_VarType;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 // A native Papyrus function with 0 arguments.  src: RTTI (BSScript::NativeFunction0<Base, R>)
@@ -971,15 +971,15 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    Callback callback;
+    uint64_t sDocString;
+    Callback pStub;
 };
 
 }  // namespace BSScript
@@ -995,8 +995,8 @@ template <class Base, class R>
 bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                    Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_IngredientItem_0_BGSIngredientItemBindings(arSelf, callback, arVM, auiStackID, arRetVal);
+    BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_IngredientItem_0_BGSIngredientItemBindings(arSelf, pStub, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<IngredientItem, unsigned int>::MarshallAndDispatch(
@@ -1016,33 +1016,33 @@ typedef void (*IngredientCallback)(VirtualMachine*, uint32_t, IngredientItem*);
 
 struct StackFrame
 {
-    ScriptStack* stack;
+    ScriptStack* rkParent;
 };
 
 uint32_t BSScript_Stack_GetPageForFrame(ScriptStack* stack, const StackFrame* frame);
 bool BSScript_NativeFunction0_StubHandler_CallStub_IngredientItem_0_BGSIngredientItemBindings_2(const ScriptValue* base, IngredientCallback callback,
                   VirtualMachine* vm, uint32_t stackId, ScriptValue& result);
 
-struct IngredientNativeFunction
+struct BSScript_NativeFunction0_IngredientItem
 {
     void* vtable;
     const char* functionName;
-    const char* className;
-    const char* stateName;
-    uint64_t returnType;
+    const char* sName;
+    const char* sObjName;
+    uint64_t sStateName;
     uint64_t parameterInfo[5];
-    IngredientCallback callback;
+    IngredientCallback pStub;
 
     bool BSScript_NativeFunction0_IngredientItem_void_MarshallAndDispatch(const ScriptValue* base, VirtualMachine* vm, uint32_t stackId,
                       ScriptValue& result, const StackFrame& frame);
 };
 
-bool IngredientNativeFunction::BSScript_NativeFunction0_IngredientItem_void_MarshallAndDispatch(const ScriptValue* arSelf, VirtualMachine* arVM,
+bool BSScript_NativeFunction0_IngredientItem::BSScript_NativeFunction0_IngredientItem_void_MarshallAndDispatch(const ScriptValue* arSelf, VirtualMachine* arVM,
                                            uint32_t auiStackID, ScriptValue& arRetVal,
                                            const StackFrame& arStackFrame)
 {
-    BSScript_Stack_GetPageForFrame(arStackFrame.stack, &arStackFrame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_IngredientItem_0_BGSIngredientItemBindings_2(arSelf, callback, arVM, auiStackID, arRetVal);
+    BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_IngredientItem_0_BGSIngredientItemBindings_2(arSelf, pStub, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction0_IngredientItem_void_MarshallAndDispatch
 
@@ -1058,14 +1058,14 @@ class Stack;
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
+    Stack* rkParent;
+    StackFrame* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
+    uint32_t uiIP;
+    uint64_t kSelf_VarType;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 // A native Papyrus function with 0 arguments.  src: RTTI (BSScript::NativeFunction0<Base, R>)
@@ -1079,15 +1079,15 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    Callback callback;
+    uint64_t sDocString;
+    Callback pStub;
 };
 
 }  // namespace BSScript
@@ -1103,8 +1103,8 @@ template <class Base, class R>
 bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                    Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_IngredientItem_bool(arSelf, callback, arVM, auiStackID, arRetVal);
+    BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_IngredientItem_bool(arSelf, pStub, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<IngredientItem, bool>::MarshallAndDispatch(
@@ -1133,18 +1133,18 @@ struct StackFrame {
     uint32_t uiSize;
 };
 
-struct IngredientNative {
+struct BSScript_NativeFunction1_IngredientItem_void_unsigned_int {
     void* vtable;
     void* field08;
-    void* field10;
-    void* field18;
-    void* field20;
-    void* field28;
-    void* field30;
+    void* sName;
+    void* sObjName;
+    void* sStateName;
+    void* kRetType;
+    void* kDescTable_pEntries;
     void* field38;
     void* field40;
-    void* field48;
-    void* function;
+    void* sDocString;
+    void* pStub;
 };
 
 extern uint32_t BSScript_Stack_GetPageForFrame(ScriptVM* vm, StackFrame* stack);
@@ -1167,10 +1167,10 @@ static int32_t GetCount(StackFrame* stack)
     return 0;
 }
 
-void BSScript_NativeFunction1_MarshallAndDispatch_IngredientItem(IngredientNative* self, void* arSelf, void* arVM, uint32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
+void BSScript_NativeFunction1_MarshallAndDispatch_IngredientItem(BSScript_NativeFunction1_IngredientItem_void_unsigned_int* self, void* arSelf, void* arVM, uint32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
     int32_t p1 = GetCount(arStackFrame);
-    BSScript_NativeFunction1_StubHandler_CallStub_IngredientItem(arSelf, self->function, p1, arVM, auiStackID, arRetVal);
+    BSScript_NativeFunction1_StubHandler_CallStub_IngredientItem(arSelf, self->pStub, p1, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_IngredientItem
 

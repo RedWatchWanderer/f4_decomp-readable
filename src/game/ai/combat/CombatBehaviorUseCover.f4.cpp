@@ -80,10 +80,10 @@ template <unsigned int ID_BITS, unsigned int COUNT_BITS>
 class BSUntypedPointerHandle
 {
 public:
-    uint32_t uiHandle;
+    uint32_t iBits;
 
-    BSUntypedPointerHandle() : uiHandle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : uiHandle(arOther.uiHandle) {}
+    BSUntypedPointerHandle() : iBits(0) {}
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iBits(arOther.iBits) {}
 };
 
 template <class T, class HandleManagerT>
@@ -119,7 +119,7 @@ class BSPointerHandleManagerInterface
 public:
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arSmartPointer)
     {
-        uint32_t uiBits = arHandle.hHandle.uiHandle;
+        uint32_t uiBits = arHandle.hHandle.iBits;
         if (uiBits == 0)
         {
             arSmartPointer = 0;
@@ -156,20 +156,20 @@ class AITimer
 {
 public:
     float fStartTime;
-    float fWaitTime;
+    float fTargetTime;
 
     AITimer() {}
-    AITimer(float afWaitTime) : fStartTime(AITimer_fTimer), fWaitTime(afWaitTime) {}
+    AITimer(float afWaitTime) : fStartTime(AITimer_fTimer), fTargetTime(afWaitTime) {}
 
     bool IsElapsed() const
     {
-        return (AITimer_fTimer - fStartTime) >= fWaitTime;
+        return (AITimer_fTimer - fStartTime) >= fTargetTime;
     }
 
     void Start(float afWaitTime)
     {
         fStartTime = AITimer_fTimer;
-        fWaitTime = afWaitTime;
+        fTargetTime = afWaitTime;
     }
 };
 
@@ -213,16 +213,16 @@ struct CombatHandlePtrProxy
 class CombatHandlePtr
 {
 public:
-    NiPointer<Actor> spActor;
+    NiPointer<Actor> spObject;
     Actor* pActor;
 
     CombatHandlePtr(CombatHandlePtrProxy aProxy)
     {
-        spActor.pObject = 0;
-        if (aProxy.hHandle.hHandle.uiHandle != 0)
+        spObject.pObject = 0;
+        if (aProxy.hHandle.hHandle.iBits != 0)
         {
-            BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(aProxy.hHandle, spActor);
-            pActor = spActor.pObject;
+            BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(aProxy.hHandle, spObject);
+            pActor = spObject.pObject;
         }
         else
         {
@@ -238,9 +238,9 @@ public:
 struct CombatState
 {
     uint8_t pad00[0x21];
-    bool bIsDyingOrDead;
+    bool bTargetLost;
     uint8_t pad22[0x05];
-    bool bInCover;
+    bool bTarget360LOS;
 };
 
 struct CombatAimController
@@ -253,21 +253,21 @@ class CombatController
 {
 public:
     uint8_t pad00[0x48];
-    CombatState* pState;
+    CombatState* pCombatState;
     uint8_t pad50[0x08];
-    CombatBlackboard* pBlackboard;
+    CombatBlackboard* pCombatBlackboard;
     uint8_t pad60[0x08];
-    ActorHandle hAttackerHandle;
+    ActorHandle hAttacker;
     uint8_t pad6C[0x44];
-    CombatAimController* pCoverSettings;
+    CombatAimController* pActiveAimController;
     uint8_t padB8[0xC0];
-    Actor* pCachedAttacker;
+    Actor* spCachedAttacker;
 
-    ActorHandle GetAttackerHandle() const { return hAttackerHandle; }
+    ActorHandle GetAttackerHandle() const { return hAttacker; }
 
     CombatHandlePtrProxy GetAttacker() const
     {
-        return CombatHandlePtrProxy(pCachedAttacker, GetAttackerHandle());
+        return CombatHandlePtrProxy(spCachedAttacker, GetAttackerHandle());
     }
 };
 
@@ -323,12 +323,12 @@ public:
 void CombatBehaviorContextCover::Enter()
 {
     CombatController* pcombatController = GetController();
-    if (!pcombatController->pState->bIsDyingOrDead &&
-        pcombatController->pBlackboard->GetValue(CoverSearchFailedTimerKey).IsElapsed())
+    if (!pcombatController->pCombatState->bTargetLost &&
+        pcombatController->pCombatBlackboard->GetValue(CoverSearchFailedTimerKey).IsElapsed())
     {
         CombatHandlePtr spattacker(GetAttacker());
-        if (pcombatController->pCoverSettings &&
-            (pcombatController->pCoverSettings->Flags & 0xC) == 0xC &&
+        if (pcombatController->pActiveAimController &&
+            (pcombatController->pActiveAimController->Flags & 0xC) == 0xC &&
             spattacker->CanUseCover())
         {
             UpdateTimer.Start(fCombatCoverUpdateTime_uValue_str);
@@ -336,7 +336,7 @@ void CombatBehaviorContextCover::Enter()
             if (pCover)
             {
                 NiPointer<CombatCoverLocation> spCover(pCover);
-                if (pcombatController->pState->bInCover && CheckCoverLocation(pCover))
+                if (pcombatController->pCombatState->bTarget360LOS && CheckCoverLocation(pCover))
                 {
                     EnteredCoverLocation(spCover);
                 }
@@ -344,7 +344,7 @@ void CombatBehaviorContextCover::Enter()
         }
         else
         {
-            pcombatController->pBlackboard->Set(CoverSearchFailedTimerKey, AITimer(fCombatCoverSearchFailedDelayMin_uValue_str));
+            pcombatController->pCombatBlackboard->Set(CoverSearchFailedTimerKey, AITimer(fCombatCoverSearchFailedDelayMin_uValue_str));
             Fail();
         }
     }
@@ -512,20 +512,20 @@ public:
     {
         if (arProxy.hHandle.uiHandle)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
-    operator T*() const { return pPointer; }
-    T* operator->() const { return pPointer; }
+    operator T*() const { return pObject; }
+    T* operator->() const { return pObject; }
 
-    NiPointer<T> spPointer;  // +00
-    T* pPointer;             // +08
+    NiPointer<T> spObject;  // +00
+    T* pObject;             // +08
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -718,8 +718,8 @@ class CombatBehaviorStack
 {
 public:
     char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
+    unsigned uiBufferSize;  // name inferred from buffer growth
+    unsigned uiSize;  // name inferred from stack allocation
 };
 
 template <class T, class U>
@@ -742,7 +742,7 @@ public:
     struct ObjectPtr
     {
         CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackPosition;   // name inferred
+        unsigned int uiStackIndex;   // name inferred
     };
     enum STATUS : int;
     enum STATE : int;
@@ -866,18 +866,18 @@ public:
 class Actor : public TESObjectREFR {};
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -909,12 +909,12 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
@@ -925,15 +925,15 @@ struct ActorSource {
   ActorSource(Actor *ptr, ActorHandle h)
       : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.value) {
-      ActorManager::GetSmartPointer(source.handle, held);
-      actor = held.ptr;
+      ActorManager::GetSmartPointer(source.handle, spObject);
+      pObject = spObject.m_pObject;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -987,12 +987,12 @@ bool CombatBehaviorContextCover::CheckCoverLocation(
   bool result = true;
   if (apCoverLocation) {
     CombatController *c = CurrentController();
-    ActorRef spattacker(ActorSource(c->spCachedAttacker, c->hAttacker));
+    CombatHandlePtr_Actor spattacker(ActorSource(c->spCachedAttacker, c->hAttacker));
     c = CurrentController();
-    ActorRef sptarget(ActorSource(c->spCachedTarget, c->hTarget));
+    CombatHandlePtr_Actor sptarget(ActorSource(c->spCachedTarget, c->hTarget));
     CombatRange coverRange = {0, 0};
-    CombatAIFormulas_CalcActiveCoverRanges(spattacker.actor, sptarget.actor->location, coverRange);
-    result = CombatCoverActorUtilities_CheckCoverLocation(spattacker.actor, apCoverLocation, coverRange);
+    CombatAIFormulas_CalcActiveCoverRanges(spattacker.pObject, sptarget.pObject->location, coverRange);
+    result = CombatCoverActorUtilities_CheckCoverLocation(spattacker.pObject, apCoverLocation, coverRange);
   }
   return result;
 }

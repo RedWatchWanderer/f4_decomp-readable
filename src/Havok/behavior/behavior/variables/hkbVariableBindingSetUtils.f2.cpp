@@ -188,18 +188,18 @@ namespace ns_hkbVariableBindingSetUtils_copyVariableToMemberInternal_bool {
 // Private stand-ins (Q5 flag): hkbVariableValue, hkbVariableBounds, hkbSyncVariableSetup and the binding (only the
 // fields the listing touches, at the listing's offsets).
 struct hkbVariableValue {
-	int m_word;
-	template <typename T> T get() const { return static_cast<T>(m_word); }
-	template <typename T> void set(T v) { m_word = static_cast<int>(v); }
+	int m_value;
+	template <typename T> T get() const { return static_cast<T>(m_value); }
+	template <typename T> void set(T v) { m_value = static_cast<int>(v); }
 };
 struct hkbVariableBounds { hkbVariableValue m_min; hkbVariableValue m_max; };
 struct hkbSyncVariableSetup {
 	char pad[0x30];
-	hkbVariableBounds* m_bounds;
+	hkbVariableBounds* m_variableBounds;
 	char pad1[0x40 - 0x38];
-	int m_boundsSize;
+	int m_numMinMaxVariableValues;
 };
-struct hkbVariableBindingSetBinding {
+struct hkbVariableBindingSet_Binding {
 	char pad[0x22];
 	unsigned char m_memberType;
 };
@@ -212,8 +212,8 @@ struct hkbVariableBindingSetUtils {
 	{
 		if (reverse) {
 			VariableType memberValue = static_cast<VariableType>(*memberDataPtr);
-			if (s.m_bounds && variableIndex < s.m_boundsSize) {
-				const hkbVariableBounds& bounds = s.m_bounds[variableIndex];
+			if (s.m_variableBounds && variableIndex < s.m_numMinMaxVariableValues) {
+				const hkbVariableBounds& bounds = s.m_variableBounds[variableIndex];
 				memberValue = hkMath::clamp(memberValue, bounds.m_min.get<VariableType>(), bounds.m_max.get<VariableType>());
 			}
 			value.set<VariableType>(memberValue);
@@ -235,12 +235,12 @@ struct hkbVariableBindingSetUtils {
 		return (oldValue != *memberDataPtr);
 	}
 	template <typename VariableType>
-	static bool copyVariableToMemberInternal(hkbSyncVariableSetup& syncVariableSetup, const hkbVariableBindingSetBinding& b, hkbVariableValue& value, int variableIndex, void* memberDataPtr, const bool reverse);
+	static bool copyVariableToMemberInternal(hkbSyncVariableSetup& syncVariableSetup, const hkbVariableBindingSet_Binding& b, hkbVariableValue& value, int variableIndex, void* memberDataPtr, const bool reverse);
 };
 
 // src: PC_PDB_2019 0x1418d22d0 (no pdb.json in the folder: name and template argument read from the listing and the sibling 0x1418d1c70)
 template <>
-bool hkbVariableBindingSetUtils::copyVariableToMemberInternal<bool>(hkbSyncVariableSetup& syncVariableSetup, const hkbVariableBindingSetBinding& b, hkbVariableValue& value, int variableIndex, void* memberDataPtr, const bool reverse)
+bool hkbVariableBindingSetUtils::copyVariableToMemberInternal<bool>(hkbSyncVariableSetup& syncVariableSetup, const hkbVariableBindingSet_Binding& b, hkbVariableValue& value, int variableIndex, void* memberDataPtr, const bool reverse)
 {
 	switch (b.m_memberType) {
 	case TYPE_BOOL:

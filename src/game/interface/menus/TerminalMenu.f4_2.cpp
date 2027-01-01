@@ -270,7 +270,7 @@ public:
     BSFixedString(const char* text);
     ~BSFixedString();
 private:
-    void* m_data;
+    void* pData;
 };
 
 class BSUIMessageData
@@ -285,18 +285,18 @@ public:
 struct TerminalMenu
 {
     char reserved0[0x1e0];
-    int  state;   // +0x1e0
+    int  HistoryA_iSize;   // +0x1e0
     char reserved1[0x5c];
-    unsigned int mode;   // +0x240
+    unsigned int eMode;   // +0x240
     void UpdateBackButtonText();
 };
 
 void TerminalMenu::UpdateBackButtonText()
 {
     bool value;
-    unsigned int mode = this->mode;
+    unsigned int mode = this->eMode;
     if (mode < 4 || mode > 5)
-        value = state != 0;
+        value = HistoryA_iSize != 0;
     else
         value = true;
 
@@ -477,8 +477,8 @@ public:
     void ActivateList(bool active);
 
     uint8_t pad000[0x20];  // src: reasoned (the menu object starts at +0x20)
-    Scaleform::GFx::Value menuObj;
-    Scaleform::GFx::Movie* uiMovie;  // src: reasoned (+0x40)
+    Scaleform::GFx::Value MenuObj;
+    Scaleform::GFx::Movie* pUIMovie;  // src: reasoned (+0x40)
     uint8_t pad048[0x118];  // src: reasoned (the list object starts at +0x160)
     BSGFxObject list;
 };
@@ -626,7 +626,7 @@ public:
     void SetDisplayMode(Mode mode);
 
     uint8_t pad000[0x20];  // src: reasoned (the menu object starts at +0x20)
-    Scaleform::GFx::Value menuObj;
+    Scaleform::GFx::Value MenuObj;
 };
 
 // Tells the movie which display mode to use (only modes 1 and 3 are passed on).  src: modding community (Buffout 4 PDB)
@@ -637,7 +637,7 @@ void TerminalMenu::SetDisplayMode(Mode aeMode)
     case MODE_1:
     case MODE_3:
         param.SetBoolean(aeMode == MODE_1);
-        menuObj.Invoke("SetDisplayMode", 0, &param, 1);
+        MenuObj.Invoke("SetDisplayMode", 0, &param, 1);
         break;
     }
 }
@@ -813,8 +813,8 @@ public:
     void SetDisplayText(const char* text);
 
     uint8_t pad000[0x20];  // src: reasoned (the menu object starts at +0x20)
-    Scaleform::GFx::Value menuObj;
-    Scaleform::GFx::Movie* uiMovie;  // src: reasoned (+0x40)
+    Scaleform::GFx::Value MenuObj;
+    Scaleform::GFx::Movie* pUIMovie;  // src: reasoned (+0x40)
     uint8_t pad048[0x118];  // src: reasoned (the list object starts at +0x160)
     BSGFxObject list;
 };
@@ -824,8 +824,8 @@ void TerminalMenu::SetDisplayText(const char* apText)
 {
     if (apText) {
         Scaleform::GFx::Value text;
-        UIUtils::CreateManagedString(*uiMovie, &text, apText);
-        menuObj.SetMember("displayText", text);
+        UIUtils::CreateManagedString(*pUIMovie, &text, apText);
+        MenuObj.SetMember("displayText", text);
     }
     SetElementVisibility(ELEMENT_DISPLAY_TEXT, apText != 0);
 }
@@ -834,7 +834,7 @@ void TerminalMenu::SetDisplayText(const char* apText)
 // @f4 0x140bc9fe0  game/interface/menus/TerminalMenu.cpp:2376
 namespace ns_TerminalMenu_SetDisplayImage {
 class BSFixedString {
-  const char *pString;
+  const char *pData;
 
 public:
   unsigned int QLength() const;
@@ -875,7 +875,7 @@ public:
     void *pData;
     const char *pString;
   };
-  unsigned __int64 dataAux;
+  unsigned __int64 DataAux;
   Value() : pObjectInterface(0), Type(0) {}
   ~Value() {
     if (IsManagedValue())
@@ -911,7 +911,7 @@ class TerminalMenu {
 public:
   enum Element { ELEMENT_DISPLAY_IMAGE = 5 };
   char base[0x20];
-  Value menuObj;
+  Value MenuObj;
   char rest[0x220 - 0x40];
   BSScaleformExternalTexture DisplayImage;
 
@@ -940,7 +940,7 @@ void TerminalMenu::SetDisplayImage(const BSFixedString &arstrFilePath) {
     if (bLoaded) {
       Value param;
       param.SetString(DisplayImage.GetTextureName());
-      menuObj.Invoke("LoadDisplayImage", &param, 1);
+      MenuObj.Invoke("LoadDisplayImage", &param, 1);
     }
   }
   SetElementVisibility(ELEMENT_DISPLAY_IMAGE, bLoaded);
@@ -1097,7 +1097,7 @@ public:
     void PushResponseLog(const char* text, bool fromPlayer);
 
     uint8_t pad000[0x20];  // src: reasoned (the menu object starts at +0x20)
-    Scaleform::GFx::Value menuObj;
+    Scaleform::GFx::Value MenuObj;
 };
 
 // Adds a line to the terminal's response log.
@@ -1106,7 +1106,7 @@ void TerminalMenu::PushResponseLog(const char* text, bool fromPlayer)
     Scaleform::GFx::Value args[2];
     args[0].SetString(text);
     args[1].SetBoolean(fromPlayer);
-    menuObj.Invoke("PushResponseLog", 0, args, 2);
+    MenuObj.Invoke("PushResponseLog", 0, args, 2);
 }
 
 // @f4 0x140bca390  game/interface/menus/TerminalMenu.cpp:2439
@@ -1216,14 +1216,14 @@ public:
     bool IsTextAnimating();
 
     uint8_t pad000[0x20];  // src: reasoned (the menu object starts at +0x20)
-    Scaleform::GFx::Value menuObj;
+    Scaleform::GFx::Value MenuObj;
 };
 
 // Whether the terminal's text is still being typed out.  src: modding community (Buffout 4 PDB)
 bool TerminalMenu::IsTextAnimating()
 {
     Scaleform::GFx::Value gfxIsTextAnimating;
-    menuObj.Invoke("IsTextAnimating", &gfxIsTextAnimating, 0, 0);
+    MenuObj.Invoke("IsTextAnimating", &gfxIsTextAnimating, 0, 0);
     return gfxIsTextAnimating.GetBool();
 }
 }   // namespace ns_TerminalMenu_IsTextAnimating
@@ -1494,7 +1494,7 @@ namespace MemoryManager
 class AutoScrapBuffer
 {
 public:
-    char* pBuffer;
+    char* pPtr;
 
     AutoScrapBuffer(size_t aSize, size_t aAlignment);
     ~AutoScrapBuffer() throw();
@@ -1513,7 +1513,7 @@ void TerminalMenuUtils::StripCarriageReturns(BSStringT<char, -1, DynamicMemoryMa
     unsigned int length = arString.sLen == 0xFFFF ? (unsigned int)strlen(arString.pString) : arString.sLen;
     MemoryManager::AutoScrapBuffer buf((size_t)length + 1, 8);
     const char* source = arString.pString ? arString.pString : "";
-    char* dest = buf.pBuffer;
+    char* dest = buf.pPtr;
     if (source)
     {
         const char* p = source;
@@ -1525,7 +1525,7 @@ void TerminalMenuUtils::StripCarriageReturns(BSStringT<char, -1, DynamicMemoryMa
         }
     }
     *dest = '\0';
-    arString.Set(buf.pBuffer, 0);
+    arString.Set(buf.pPtr, 0);
 }
 }   // namespace ns_TerminalMenuUtils_StripCarriageReturns
 
@@ -1672,7 +1672,7 @@ public:
 
     virtual ~TESObjectREFR();
     uint8_t pad08[0xf0];
-    BGSInventoryList* inventoryList;  // +F8
+    BGSInventoryList* pInventoryList;  // +F8
     uint8_t pad100[0x940];
     BGSNote* currentHolotape;         // +A40  (on the player)  src: reasoned
 };
@@ -1705,8 +1705,8 @@ struct FindHolotapeFunctor {
 // The lambda that checks each object of a base container, written as a class named after its type (lambda types
 // cannot be named).  src: PC_PDB_2019 (class name)
 struct _lambda_8ca1b96e2a1cb43473b02f641bed68ba_ {
-    BGSInventoryItem& scratchItem;
-    FindHolotapeFunctor& findHolotape;
+    BGSInventoryItem& ritem;
+    FindHolotapeFunctor& arFunctor;
 };
 
 // The menus' terminal helpers.  src: PC_PDB_2019 (namespace name)
@@ -1724,7 +1724,7 @@ BGSNote* TerminalMenuUtils::GetCurrentHolotape(BSPointerHandle<TESObjectREFR>& a
     BGSNote* pterminalHolotape = 0;
     if (TerminalMenuUtils_spTerminalRef) {
         FindHolotapeFunctor findHolotape = { pterminalHolotape, arusCurrentHolotapeRefID, aruiCurrentHolotapeBaseID, arhHolotapeOriginalRef };
-        BGSInventoryList* inventory = TerminalMenuUtils_spTerminalRef->inventoryList;
+        BGSInventoryList* inventory = TerminalMenuUtils_spTerminalRef->pInventoryList;
         if (inventory) {
             BSAutoReadLock lock(&inventory->rwLock);
             inventory->data.ForEach(findHolotape);
@@ -2047,8 +2047,8 @@ template <class T, class Alloc, unsigned N>
 class BSTObjectArena : public Alloc {
 public:
     struct Page {
-        T items[N];
-        Page *next;
+        T cBuffer[N];
+        Page *pNext;
     };
     struct iterator {
         T *cur;
@@ -2059,87 +2059,87 @@ public:
         T &operator*() const { return *cur; }
         void operator++() {
             ++cur;
-            if (cur >= page->items + N) {
-                page = page->next;
+            if (cur >= page->cBuffer + N) {
+                page = page->pNext;
                 if (page)
-                    cur = page->items;
+                    cur = page->cBuffer;
             }
         }
     };
 
-    BSTObjectArena() : head(0), tailNext(&head), tail(0), freePages(0), pEnd(0), pBegin(0), size(0) {}
+    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
     ~BSTObjectArena();
 
     void PopPage() {
-        Page *n = head->next;
-        if (head == tail) {
-            pEnd = 0;
-            pBegin = 0;
-            tailNext = &head;
-            tail = 0;
+        Page *n = pHead->pNext;
+        if (pHead == pCurr) {
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
         } else {
-            pBegin = n->items;
+            pCurrHeadPos = n->cBuffer;
         }
-        head->next = freePages;
-        freePages = head;
-        head = n;
+        pHead->pNext = pAvail;
+        pAvail = pHead;
+        pHead = n;
     }
     T *EndCursor() {
-        T *e = pEnd;
-        if (tail && e >= tail->items + N) {
-            Page *n = tail->next;
+        T *e = pCurrAddPos;
+        if (pCurr && e >= pCurr->cBuffer + N) {
+            Page *n = pCurr->pNext;
             if (n)
-                e = n->items;
+                e = n->cBuffer;
         }
         return e;
     }
     iterator end() { return iterator(EndCursor(), 0); }
-    iterator begin() { return pBegin == pEnd ? iterator(EndCursor(), 0) : iterator(head ? pBegin : 0, head); }
+    iterator begin() { return pCurrHeadPos == pCurrAddPos ? iterator(EndCursor(), 0) : iterator(pHead ? pCurrHeadPos : 0, pHead); }
     __forceinline void Clear() {
-        for (; size; --size) {
-            pBegin->~T();
-            ++pBegin;
-            if (pBegin >= head->items + N)
+        for (; Size; --Size) {
+            pCurrHeadPos->~T();
+            ++pCurrHeadPos;
+            if (pCurrHeadPos >= pHead->cBuffer + N)
                 PopPage();
         }
-        while (head)
+        while (pHead)
             PopPage();
-        tailNext = &head;
-        tail = 0;
-        pEnd = 0;
-        pBegin = 0;
+        ppTail = &pHead;
+        pCurr = 0;
+        pCurrAddPos = 0;
+        pCurrHeadPos = 0;
     }
     __forceinline void Push(const T &arValue) {
-        if (!tail || pEnd == tail->items + N) {
-            Page *p = freePages;
+        if (!pCurr || pCurrAddPos == pCurr->cBuffer + N) {
+            Page *p = pAvail;
             if (p)
-                freePages = p->next;
+                pAvail = p->pNext;
             else
                 p = static_cast<Page *>(this->Allocate(sizeof(Page)));
             if (p) {
-                p->next = 0;
-                *tailNext = p;
-                tailNext = &p->next;
-                tail = p;
+                p->pNext = 0;
+                *ppTail = p;
+                ppTail = &p->pNext;
+                pCurr = p;
             } else {
-                tail = 0;
+                pCurr = 0;
             }
-            pEnd = reinterpret_cast<T *>(tail);
-            if (!pBegin)
-                pBegin = pEnd;
+            pCurrAddPos = reinterpret_cast<T *>(pCurr);
+            if (!pCurrHeadPos)
+                pCurrHeadPos = pCurrAddPos;
         }
-        ++size;
-        T *slot = pEnd++;
+        ++Size;
+        T *slot = pCurrAddPos++;
         new (slot) T(arValue);
     }
 
-    Page *head;
-    Page **tailNext;
-    Page *tail;
-    Page *freePages;
-    T *pEnd;
-    T *pBegin;
-    unsigned size;
+    Page *pHead;
+    Page **ppTail;
+    Page *pCurr;
+    Page *pAvail;
+    T *pCurrAddPos;
+    T *pCurrHeadPos;
+    unsigned Size;
 };
 
 extern const void *BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -2238,7 +2238,7 @@ void HackingGame::ChooseGameWords() {
     bool bDone = false;
     while (!bDone) {
         unsigned __int64 uiEndTime = GetTickCount64() + 100;
-        while (chosenWords.size != uiWordCount && GetTickCount64() < uiEndTime) {
+        while (chosenWords.Size != uiWordCount && GetTickCount64() < uiEndTime) {
             chosenWords.Clear();
             WordBucket &bucket = HackingGame_AllWordsMap[uiBucket];
             for (unsigned i = 0; i < bucket.DataA.size; ++i) {
@@ -2251,7 +2251,7 @@ void HackingGame::ChooseGameWords() {
                     *ppB = pTemp;
                 }
             }
-            for (unsigned i = 0; chosenWords.size < uiWordCount && i < HackingGame_AllWordsMap[uiBucket].DataA.size; ++i) {
+            for (unsigned i = 0; chosenWords.Size < uiWordCount && i < HackingGame_AllWordsMap[uiBucket].DataA.size; ++i) {
                 unsigned char uctally[8];
                 memset(uctally, 0, sizeof(uctally));
                 bool bAdd = true;
@@ -2260,7 +2260,7 @@ void HackingGame::ChooseGameWords() {
                     unsigned uiMatches = CountMatches(HackingGame_AllWordsMap[uiBucket].DataA[i].QString(), pChosen);
                     if (uiMatches == HackingGame_uiWordSize) {
                         bAdd = false;
-                    } else if (chosenWords.size < uiWordCount - 1) {
+                    } else if (chosenWords.Size < uiWordCount - 1) {
                         if (uiMatches == 0 && BSRandom::UnsignedInt(10) >= uiAttempts)
                             bAdd = false;
                         else
@@ -2277,7 +2277,7 @@ void HackingGame::ChooseGameWords() {
                 }
             }
         }
-        if (chosenWords.size == uiWordCount) {
+        if (chosenWords.Size == uiWordCount) {
             bDone = true;
         } else if (++uiAttempts == 10) {
             uiAttempts = 0;
@@ -2314,14 +2314,14 @@ namespace ns_HackingGame_ParseDictionaryFile {
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <class T, template <class> class Policy> class BSTSmartPointer {
 public:
-  T *ptr;
-  BSTSmartPointer() : ptr(0) {}
+  T *pPtr;
+  BSTSmartPointer() : pPtr(0) {}
   ~BSTSmartPointer() {
-    T *current = ptr;
+    T *current = pPtr;
     if (current)
       current->release();
   }
-  T *get() const { return ptr; }
+  T *get() const { return pPtr; }
   operator bool() const { return get() != 0; }
   T *operator->() const { return get(); }
 };
@@ -2535,7 +2535,7 @@ void ParseDictionaryFile() {
 namespace ns_HackingGame_Update {
 class BSFixedString {
 public:
-  const char *entry;
+  const char *pData;
   BSFixedString(const char *);
   BSFixedString(const BSFixedString &);
   ~BSFixedString();
@@ -2543,9 +2543,9 @@ public:
 class TerminalMenu;
 class TutorialEvent {
 public:
-  BSFixedString name;
-  BGSMessage* data;
-  TutorialEvent(const BSFixedString &n) : name(n), data(0) {}
+  BSFixedString EventName;
+  BGSMessage* pAssocMsg;
+  TutorialEvent(const BSFixedString &n) : EventName(n), pAssocMsg(0) {}
 };
 enum UI_MESSAGE_TYPE { HideMenu = 3 };
 class UIMessageQueue {
@@ -2808,9 +2808,9 @@ public:
 };
 class TutorialEvent {
 public:
-  BSFixedString name;
-  BGSMessage* data;
-  TutorialEvent(const BSFixedString &n) : name(n), data(0) {}
+  BSFixedString EventName;
+  BGSMessage* pAssocMsg;
+  TutorialEvent(const BSFixedString &n) : EventName(n), pAssocMsg(0) {}
 };
 template <class T> class BSTEventSource {
 public:
@@ -2827,8 +2827,8 @@ extern unsigned int BGSStoryEventManager_AddEvent(BGSStoryEventManager *self, un
 struct BGSHackTerminal;
 extern void BGSHackTerminal_ctor(BGSHackTerminal *self, TESObjectREFR *apTerminal, unsigned int auiSuccess);
 struct BGSHackTerminal {
-  uint32_t hTerminal;
-  unsigned int uiSuccess;
+  uint32_t hComputer;
+  unsigned int iSuccess;
   BGSHackTerminal(TESObjectREFR *apTerminal, unsigned int auiSuccess) { BGSHackTerminal_ctor(this, apTerminal, auiSuccess); }
 };
 extern unsigned int BGSHackTerminal_uiIndex;
@@ -3193,9 +3193,9 @@ class BGSTerminal {
 public:
     class MenuItem {
     public:
-        detail::BSFixedString<char, true> itemText;
+        detail::BSFixedString<char, true> ItemText;
         char pad08[0x10];
-        TESCondition conditions;
+        TESCondition Conditions;
     };
 };
 
@@ -3213,9 +3213,9 @@ public:
     };
 
     char pad000[0x40];
-    Scaleform::GFx::Movie* uiMovie;
+    Scaleform::GFx::Movie* pUIMovie;
     char pad048[0x158];
-    BSTArray<ListItem, BSTArrayHeapAllocator> listItems;
+    BSTArray<ListItem, BSTArrayHeapAllocator> MenuItemList;
 };
 
 namespace BSContainer {
@@ -3240,16 +3240,16 @@ static void CopyWithoutCarriageReturns(char* out, const char* in) {
 struct TerminalMenuItemAdder {
     BSContainer::ForEachResult TerminalMenu_lambda_592d46bb_operator_call(const BGSTerminal::MenuItem& item) const;
 
-    TerminalMenu* menu;
-    Scaleform::GFx::Value* itemArray;
-    const BGSTerminal** terminal;
+    TerminalMenu* __this;
+    Scaleform::GFx::Value* entryList;
+    const BGSTerminal** psourceTerminal;
 };
 
 BSContainer::ForEachResult TerminalMenuItemAdder::TerminalMenu_lambda_592d46bb_operator_call(const BGSTerminal::MenuItem& item) const {
-    if (item.conditions.IsTrue(TerminalMenuUtils_spTerminalRef, pPlayer_2)) {
+    if (item.Conditions.IsTrue(TerminalMenuUtils_spTerminalRef, pPlayer_2)) {
         Scaleform::GFx::Value obj;
-        menu->uiMovie->CreateObject(&obj, nullptr, nullptr, 0);
-        BSString itemtext(GetTextAfterLocalizationId(item.itemText));
+        __this->pUIMovie->CreateObject(&obj, nullptr, nullptr, 0);
+        BSString itemtext(GetTextAfterLocalizationId(item.ItemText));
         {
             MemoryManager::AutoScrapBuffer buffer(itemtext.GetLength() + sizeof(char), 8);
             CopyWithoutCarriageReturns(buffer.GetPtr(), itemtext.c_str());
@@ -3264,8 +3264,8 @@ BSContainer::ForEachResult TerminalMenuItemAdder::TerminalMenu_lambda_592d46bb_o
         FormatBSString(&itemtext, "[%s]", itemtext.c_str());
         obj.SetMember("fullText", Scaleform::GFx::Value(itemtext.c_str()));
         obj.SetMember("text", Scaleform::GFx::Value(""));
-        itemArray->PushBack(obj);
-        menu->listItems.Add<const BGSTerminal::MenuItem&, const BGSTerminal*>(item, *terminal);
+        entryList->PushBack(obj);
+        __this->MenuItemList.Add<const BGSTerminal::MenuItem&, const BGSTerminal*>(item, *psourceTerminal);
     }
     return BSContainer::kContinue;
 }
@@ -3284,10 +3284,10 @@ public:
 };
 
 // One entry of a string heap: a name ordered by its priority.  src: reasoned name
-struct Unknown_Entry {
-    BSFixedStringCS name;
-    int32_t priority;
-    bool flag;
+struct HackingGame_WordMapping {
+    BSFixedStringCS strWord;
+    int32_t uiPosition;
+    bool bRemoved;
 };
 
 // A binary max-heap of entries, ordered by priority.  src: reasoned name
@@ -3295,7 +3295,7 @@ class Unknown_Heap {
 public:
     void ArrayBuildHeap_HackingGame(uint32_t index, uint32_t count);
 
-    Unknown_Entry* entries;
+    HackingGame_WordMapping* entries;
 };
 
 // Moves the entry at index down the heap until neither child has a higher priority.
@@ -3303,12 +3303,12 @@ void Unknown_Heap::ArrayBuildHeap_HackingGame(uint32_t auiStart, uint32_t auiEnd
 {
     uint32_t hole = auiStart;
     uint32_t child = auiStart * 2 + 1;
-    Unknown_Entry start(entries[auiStart]);
+    HackingGame_WordMapping start(entries[auiStart]);
     while (child < auiEnd) {
-        if (child + 1 < auiEnd && entries[child].priority - entries[child + 1].priority < 0) {
+        if (child + 1 < auiEnd && entries[child].uiPosition - entries[child + 1].uiPosition < 0) {
             ++child;
         }
-        if (entries[child].priority - start.priority < 0) {
+        if (entries[child].uiPosition - start.uiPosition < 0) {
             break;
         }
         entries[hole] = entries[child];
@@ -3366,7 +3366,7 @@ class TESBoundObject
 public:
     virtual void unknown000();
     uint8_t unknown008[0x12];
-    uint8_t ucFormType;
+    uint8_t cFormType;
 };
 
 class BGSNote : public TESBoundObject
@@ -3436,7 +3436,7 @@ class GetCurrentHolotapeLambda
 public:
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem) const
     {
-        if (arItem.pObject && arItem.pObject->ucFormType == 0x32)
+        if (arItem.pObject && arItem.pObject->cFormType == 0x32)
         {
             pterminalHolotape = static_cast<BGSNote*>(arItem.pObject);
             arItem.spStackData->QExtra().GetUniqueID(arusCurrentHolotapeRefID, aruiCurrentHolotapeBaseID);
@@ -3484,8 +3484,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -3522,8 +3522,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_8ca1b96e(manager, &pair);
         }
     }
@@ -3542,8 +3542,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -3580,8 +3580,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_4ef44d26(manager, &pair);
         }
     }
@@ -3594,9 +3594,9 @@ struct HoldLock;
 struct HoldNode;
 struct HoldArgs
 {
-    void*     owner;
-    HoldNode* node;
-    uint8_t*  flag;
+    void*     arFunc;
+    HoldNode* __this;
+    uint8_t*  abWarn;
 };
 
 void BSReadWriteLock_LockForRead(HoldLock* lock);
@@ -3622,7 +3622,7 @@ struct ExtraDataList
     uint8_t unk00[8];
     uint8_t pool;
     uint8_t unk09[0x17];
-    uint8_t lock;
+    unsigned char ExtraRWLock[0x8];
 
     void ExtraDataList_ForEachLinkedRef_lambda_8a3e806b(void* arg);
 };
@@ -3631,16 +3631,16 @@ void ExtraDataList::ExtraDataList_ForEachLinkedRef_lambda_8a3e806b(void* arFunc)
 {
     HoldNode* pextra;
     {
-        HoldGuard guard(reinterpret_cast<HoldLock*>(&lock));
+        HoldGuard guard(reinterpret_cast<HoldLock*>(ExtraRWLock));
         pextra = BaseExtraList_GetExtraData(&pool, EXTRA_LINKED_REF);
     }
     if (pextra)
     {
         uint8_t flag = 1;
         HoldArgs args;
-        args.owner = arFunc;
-        args.node = pextra;
-        args.flag = &flag;
+        args.arFunc = arFunc;
+        args.__this = pextra;
+        args.abWarn = &flag;
         BSTArray_ForEach_lambda_9adff059(&pextra->body, &args);
     }
 }

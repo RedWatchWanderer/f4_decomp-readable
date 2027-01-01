@@ -36,8 +36,8 @@ struct Mid : public Base {
 };
 
 struct LocalOp : public Mid {
-    Arr a1;
-    Arr a2;
+    Arr m_localPs;
+    Arr m_localUnpackedPs;
 
     // Constructs mesh operator with identifier, empty arrays, and operator name.
     // src: reasoned name
@@ -62,9 +62,9 @@ public:
 
 // A heap block of 256-byte items; the top bit of capacity marks storage that must not be freed.
 struct HeapArray {
-    void* items;            // 0x00
-    uint32_t size;          // 0x08
-    uint32_t capacity;      // 0x0c
+    void* m_data;            // 0x00
+    uint32_t m_size;          // 0x08
+    uint32_t m_capacityAndFlags;      // 0x0c
 };
 
 struct hclBoneSpaceMeshMeshDeformPOperator {
@@ -86,12 +86,12 @@ static inline hkMemoryAllocator* Allocator()
 
 static inline void Release(HeapArray* array)
 {
-    uint32_t capacity = array->capacity;
-    array->size = 0;
+    uint32_t capacity = array->m_capacityAndFlags;
+    array->m_size = 0;
     if ((int)capacity >= 0)
-        Allocator()->bufFree(array->items, (capacity & 0x3fffffff) * 256);
-    array->items = 0;
-    array->capacity = 0x80000000;
+        Allocator()->bufFree(array->m_data, (capacity & 0x3fffffff) * 256);
+    array->m_data = 0;
+    array->m_capacityAndFlags = 0x80000000;
 }
 
 void hclBoneSpaceMeshMeshDeformPOperator_dtor(hclBoneSpaceMeshMeshDeformPOperator* self)
@@ -138,8 +138,8 @@ void hclBoneSpaceDeformer_flagVerticesWritten(hclBoneSpaceDeformer* deformer, hc
 struct hclBoneSpaceMeshMeshDeformPOperator
 {
     uint8_t header[0x20];
-    uint32_t inputBufferIndex;   // 0x20
-    uint32_t outputBufferIndex;  // 0x24
+    uint32_t m_inputBufferIdx;   // 0x20
+    uint32_t m_outputBufferIdx;  // 0x24
     uint8_t pad28[0x18];
     hclBoneSpaceDeformer boneSpaceDeformer;  // 0x40
 
@@ -149,9 +149,9 @@ struct hclBoneSpaceMeshMeshDeformPOperator
 // Records which buffers the operator reads and writes.
 void hclBoneSpaceMeshMeshDeformPOperator::getBufferUsage(hclBufferUsageRecorder* tracker)
 {
-    hclBufferUsageTracker_flagTrianglesRead(tracker, inputBufferIndex);
-    hclBufferUsageTracker_flagAllVerticesRead(tracker, inputBufferIndex, 0);
-    hclBoneSpaceDeformer_flagVerticesWritten(&boneSpaceDeformer, tracker, outputBufferIndex, 0);
+    hclBufferUsageTracker_flagTrianglesRead(tracker, m_inputBufferIdx);
+    hclBufferUsageTracker_flagAllVerticesRead(tracker, m_inputBufferIdx, 0);
+    hclBoneSpaceDeformer_flagVerticesWritten(&boneSpaceDeformer, tracker, m_outputBufferIdx, 0);
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformPOperator_getBufferUsage
 

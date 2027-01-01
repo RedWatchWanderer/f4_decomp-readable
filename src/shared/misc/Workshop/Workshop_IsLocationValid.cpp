@@ -100,7 +100,7 @@ class TESWorldSpace;
 class TES {
 public:
   char worldData[0x58];
-  TESObjectCELL *interiorCell;
+  TESObjectCELL *pInteriorCell;
 };
 
 class hknpShape;
@@ -119,7 +119,7 @@ public:
 class __declspec(align(16)) bhkPickData {
 public:
   char castState[0xa8];
-  unsigned hitShapeKey;
+  unsigned npResult_m_hitBodyInfo_m_shapeKey;
   char hitState[0x1c];
   hkUlong CustomCollideLayers;
   char collectorState[16];
@@ -231,7 +231,7 @@ struct WorldReadLock {
 };
 
 static __forceinline unsigned GetPlacementMaterial(const NiPoint3 &pos) {
-  TESObjectCELL *ground = tes_2->interiorCell;
+  TESObjectCELL *ground = tes_2->pInteriorCell;
   bool interior = ground != 0;
   if (!interior) {
     TESDataHandler *handler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -255,7 +255,7 @@ static __forceinline unsigned GetPlacementMaterial(const NiPoint3 &pos) {
       bhkPickData pd(filter, kfrom, kto);
       pd.CustomCollideLayers = 0x2220e;
       if (TES_Pick(tes_2, pd) && bhkPickData_HasHit(&pd)) {
-        material = bhkUtilFunctions_GetMaterialForShape(bhkPickData_GetBody(&pd)->m_shape, pd.hitShapeKey);
+        material = bhkUtilFunctions_GetMaterialForShape(bhkPickData_GetBody(&pd)->m_shape, pd.npResult_m_hitBodyInfo_m_shapeKey);
         hitWithoutMaterial = !material;
       }
     }

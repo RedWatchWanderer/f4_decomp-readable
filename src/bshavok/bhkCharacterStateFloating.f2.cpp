@@ -63,11 +63,11 @@ public:
   char stateData[0x60];
 };
 struct hknpCharacterSurfaceInfo {
-  bool isSurfaceDynamic;
-  unsigned char supportedState;
-  float surfaceDistanceExcess;
-  hkVector4f surfaceNormal;
-  hkVector4f surfaceVelocity;
+  bool m_isSurfaceDynamic;
+  unsigned char m_supportedState;
+  float m_surfaceDistanceExcess;
+  hkVector4f m_surfaceNormal;
+  hkVector4f m_surfaceVelocity;
 };
 
 
@@ -124,7 +124,7 @@ void bhkCharacterStateFloating::Update(bhkCharacterController &arInput) {
                                   arInput.Direction.getComponent(0).getReal(),
                                   arInput.Direction.getComponent(2).getReal(), 0.0f);
     muInput.m_maxVelocityDelta = 100000.0f;
-    muInput.m_surfaceVelocity = arInput.SurfaceInfo.surfaceVelocity;
+    muInput.m_surfaceVelocity = arInput.SurfaceInfo.m_surfaceVelocity;
     hknpCharacterMovementUtil::calculateMovement(muInput, arInput.OutVelocity);
     arInput.ApplyVelocityMod();
     if (arInput.eWantState != hknpCharacterState::HK_CHARACTER_MAX_STATE_ID)

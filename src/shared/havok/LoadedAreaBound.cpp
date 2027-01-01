@@ -66,10 +66,10 @@ namespace ns_LoadedAreaBound_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -79,10 +79,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool LoadedAreaBound_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -122,18 +122,18 @@ public:
     virtual ~LoadedAreaBound();
 
 private:
-    __m128 m_bound;
-    __m128 m_negatedBound;
-    TESObjectCELL* m_unk30;
-    hknpBSWorld* m_unk38;
-    uint8_t m_unk40;
+    __m128 LoadedBounds_m_min;
+    __m128 LoadedBounds_m_max;
+    TESObjectCELL* pCurrentCell;
+    hknpBSWorld* pWorld;
+    uint8_t bRecomputeBounds;
 };
 
 // src: PDB 1.10.155
 LoadedAreaBound::LoadedAreaBound()
-    : m_unk30(0)
-    , m_unk38(0)
-    , m_unk40(0)
+    : pCurrentCell(0)
+    , pWorld(0)
+    , bRecomputeBounds(0)
 {
     LoadedAreaBound_pBoundCollisionsAS = 0;
     LoadedAreaBound_pBoundCollisionsAS_1 = 0;
@@ -142,13 +142,13 @@ LoadedAreaBound::LoadedAreaBound()
     LoadedAreaBound_pBoundCollisionsAS_4 = 0;
     LoadedAreaBound_pBoundCollisionsAS_5 = 0;
 
-    m_bound = g_vectorfConstants_33_m128_f32_0;
+    LoadedBounds_m_min = g_vectorfConstants_33_m128_f32_0;
 
     __m128i sign = _mm_setzero_si128();
     sign = _mm_insert_epi16(sign, 0x8000, 1);
     __m128 mask = _mm_castsi128_ps(_mm_shuffle_epi32(sign, 0));
 
-    m_negatedBound = _mm_xor_ps(m_bound, mask);
+    LoadedBounds_m_max = _mm_xor_ps(LoadedBounds_m_min, mask);
 }
 }   // namespace ns_LoadedAreaBound_ctor
 
@@ -256,7 +256,7 @@ struct LocalHknpConvexShape : hkReferencedObject
 {
 };
 
-struct LocalBuildConfig
+struct hknpConvexShape_BuildConfig
 {
     char pad00[0xc];
     bool m_buildFaces;
@@ -265,9 +265,9 @@ struct LocalBuildConfig
 };
 
 // hknpConvexShape::BuildConfig constructor
-LocalBuildConfig* hknpConvexShape_BuildConfig_ctor(LocalBuildConfig* config) throw();
+hknpConvexShape_BuildConfig* hknpConvexShape_BuildConfig_ctor(hknpConvexShape_BuildConfig* config) throw();
 // hknpConvexShape::createFromHalfExtents
-LocalHknpConvexShape* hknpConvexShape_createFromHalfExtents(const hkVector4f& halfExtents, float radius, const LocalBuildConfig& config) throw();
+LocalHknpConvexShape* hknpConvexShape_createFromHalfExtents(const hkVector4f& halfExtents, float radius, const hknpConvexShape_BuildConfig& config) throw();
 
 struct hkRefPtr
 {
@@ -292,7 +292,7 @@ struct LocalLoadedAreaBound
 void LocalLoadedAreaBound::LoadedAreaBound_InitSDM()
 {
     MemContextScope scope(0x32);
-    LocalBuildConfig shapeBuildConfig;
+    hknpConvexShape_BuildConfig shapeBuildConfig;
     hknpConvexShape_BuildConfig_ctor(&shapeBuildConfig);
     shapeBuildConfig.m_buildFaces = true;
     shapeBuildConfig.m_buildMassProperties = false;
@@ -305,14 +305,14 @@ namespace ns_LoadedAreaBound_CheckForDynamicBodiesOutsideBound {
 class hknpBSWorld;
 struct bhkWorld {
     char pad0[0x60];
-    hknpBSWorld* target;
+    hknpBSWorld* spWorldNP;
 };
 
 struct LoadedAreaBound {
     char pad0[0x10];
-    char payload[0x20];
-    void* sourceKey;
-    void* target;
+    char LoadedBounds[0x20];
+    void* pCurrentCell;
+    void* pWorld;
     void CheckForDynamicBodiesOutsideBound();
 };
 
@@ -323,12 +323,12 @@ void LoadedAreaBound_WarpBodiesNotOverlappingBound(LoadedAreaBound* link, void* 
 // src: reasoned name
 void LoadedAreaBound::CheckForDynamicBodiesOutsideBound()
 {
-    if (!target) {
-        bhkWorld* pbhkWorld = TESObjectCELL_GetbhkWorld(sourceKey);
-        target = pbhkWorld ? pbhkWorld->target : 0;
+    if (!pWorld) {
+        bhkWorld* pbhkWorld = TESObjectCELL_GetbhkWorld(pCurrentCell);
+        pWorld = pbhkWorld ? pbhkWorld->spWorldNP : 0;
     }
-    if (target) {
-        LoadedAreaBound_WarpBodiesNotOverlappingBound(this, payload);
+    if (pWorld) {
+        LoadedAreaBound_WarpBodiesNotOverlappingBound(this, LoadedBounds);
     }
 }
 }   // namespace ns_LoadedAreaBound_CheckForDynamicBodiesOutsideBound
@@ -955,7 +955,7 @@ bool TESObjectCELL_GetMaxHeight(Item* item, float* value);
 extern float fBS2HkScaleSC_LoadedAreaBound;
 
 struct ItemVisitor {
-    VisitState* state;
+    VisitState* worldAabb;
 
     int LoadedAreaBound_lambda_218a6d93_operator_call(Item* const& entry);
 };
@@ -968,11 +968,11 @@ int ItemVisitor::LoadedAreaBound_lambda_218a6d93_operator_call(Item* const& entr
         void* handle = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(item) + 0x48);
         Target* target = ExtraDataList_GetCellHfCollision(handle);
         if (target)
-            CellHfCollision_CalcAabb(target, state);
+            CellHfCollision_CalcAabb(target, worldAabb);
         float value = 0.0f;
         if (TESObjectCELL_GetMaxHeight(item, &value)) {
             float scaled = fBS2HkScaleSC_LoadedAreaBound * value;
-            state->maxValue = (scaled > state->maxValue) ? scaled : state->maxValue;
+            worldAabb->maxValue = (scaled > worldAabb->maxValue) ? scaled : worldAabb->maxValue;
         }
     }
     return BSContainer::Continue;
@@ -982,29 +982,29 @@ int ItemVisitor::LoadedAreaBound_lambda_218a6d93_operator_call(Item* const& entr
 // @f4 0x1406394d0  shared/havok/LoadedAreaBound.cpp:909
 namespace ns_LoadedAreaBound_lambda_87f288ee_operator_call {
 struct Object;
-struct Result0;
+struct hknpBody;
 
 struct Object
 {
-	unsigned int u0;
+	unsigned int arBoundId;
 };
 
-struct Result0
+struct hknpBody
 {
 	char pad00[0x60];
-	unsigned int u60;
+	unsigned int m_id;
 };
 
-Result0* bhkNPCollisionObject_AccessBody(unsigned __int64);
+hknpBody* bhkNPCollisionObject_AccessBody(unsigned __int64);
 
 unsigned char LoadedAreaBound_lambda_87f288ee_operator_call(Object* apThis, unsigned __int64 boundObject)
 {
 	if (boundObject)
 	{
-	unsigned int v0 = apThis->u0;
-	Result0* accessBody = bhkNPCollisionObject_AccessBody(boundObject);
-	Result0* v1 = accessBody;
-	if (accessBody->u60 == v0)
+	unsigned int v0 = apThis->arBoundId;
+	hknpBody* accessBody = bhkNPCollisionObject_AccessBody(boundObject);
+	hknpBody* v1 = accessBody;
+	if (accessBody->m_id == v0)
 	{
 	return 1;
 	}
@@ -1047,10 +1047,10 @@ namespace ns_LoadedAreaBound_lambda_bd01d0ca_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1060,10 +1060,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool LoadedAreaBound_lambda_bd01d0ca_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -1124,10 +1124,10 @@ extern "C" bool TESObjectCELL_GetMaxHeight(void* object, float* value);
 extern "C" float fBS2HkScaleSC_LoadedAreaBound;
 
 // A reference-counted object in the array.  src: reasoned name
-struct ElementObject
+struct TESObjectCELL
 {
     uint8_t m_auGap00[0x48];
-    void* m_pField48;  // 0x48
+    void* spExtraList;  // 0x48
 };
 
 // One 16-byte array element.  src: reasoned name
@@ -1136,7 +1136,7 @@ union Element
 {
     struct Fields
     {
-        ElementObject* m_pObject;  // 0x00
+        TESObjectCELL* m_pObject;  // 0x00
         uint64_t m_uField08;       // 0x08
     } m_kFields;
     __m128 m_v;
@@ -1153,7 +1153,7 @@ struct hkAabb
 // The holder of the shared state.  src: reasoned name
 struct StateHolder
 {
-    hkAabb* m_pState;  // 0x00
+    hkAabb* worldAabb;  // 0x00
 };
 
 // The array of elements.  src: reasoned name
@@ -1181,17 +1181,17 @@ int32_t BSTArray_ForEach_GridCellArray(ElementArray* self, StateHolder* functor)
     for (Element* position = begin; position != end; ++position)
     {
         __m128 raw = _mm_loadu_ps((const float*)position);
-        ElementObject* object = (ElementObject*)(uintptr_t)_mm_cvtsi128_si64(_mm_castps_si128(raw));
+        TESObjectCELL* object = (TESObjectCELL*)(uintptr_t)_mm_cvtsi128_si64(_mm_castps_si128(raw));
         if (object)
         {
-            void* component = ExtraDataList_GetCellHfCollision(object->m_pField48);
+            void* component = ExtraDataList_GetCellHfCollision(object->spExtraList);
             if (component)
-                CellHfCollision_CalcAabb(component, functor->m_pState);
+                CellHfCollision_CalcAabb(component, functor->worldAabb);
 
             float value = 0.0f;
             if (TESObjectCELL_GetMaxHeight(object, &value))
             {
-                hkAabb* state = functor->m_pState;
+                hkAabb* state = functor->worldAabb;
                 float scaled = value * fBS2HkScaleSC_LoadedAreaBound;
                 float current = state->m_fField18;
                 state->m_fField18 = (scaled > current) ? scaled : current;
@@ -1207,23 +1207,23 @@ int32_t BSTArray_ForEach_GridCellArray(ElementArray* self, StateHolder* functor)
 namespace ns_BSTSetBase_ForEach_lambda_74d2640f {
 extern "C" uint32_t LoadedAreaBound_lambda_74d2640f_operator_call(void* visitor, uint32_t key);
 
-struct Entry {
-    uint32_t key;
+struct BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy {
+    uint32_t Item;
     uint32_t padKey;
-    Entry* next;
+    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* pNext;
 };
 
 struct Iter {
-    Entry* cur;
-    Entry* end;
+    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* cur;
+    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* end;
 
-    Iter(Entry* entries, uint32_t cap) : cur(0), end(0) {
+    Iter(BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* entries, uint32_t cap) : cur(0), end(0) {
         if (entries) {
             cur = entries;
             end = entries + cap;
             bool go = true;
             while (go) {
-                if (cur >= end || cur->next) {
+                if (cur >= end || cur->pNext) {
                     go = false;
                 } else {
                     ++cur;
@@ -1235,33 +1235,33 @@ struct Iter {
     void Advance() {
         do {
             ++cur;
-        } while (cur < end && !cur->next);
+        } while (cur < end && !cur->pNext);
     }
 };
 
-struct Table {
+struct BSTSetBase {
     uint8_t pad0[0xC];
-    uint32_t cap;
+    uint32_t uiSize;
     uint8_t pad1[0x18];
-    Entry* entries;
+    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* pTable;
 
     Iter Begin() const {
-        return Iter(entries, cap);
+        return Iter(pTable, uiSize);
     }
 
-    Entry* End() const {
-        return entries ? entries + cap : 0;
+    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* End() const {
+        return pTable ? pTable + uiSize : 0;
     }
 };
 
 // Iterates occupied hash-table entries until visitor returns 0.
 // src: reasoned name
-void TraverseEntries(Table* table, void* arFunctor) {
+void TraverseEntries(BSTSetBase* table, void* arFunctor) {
     Iter it = table->Begin();
-    Entry* end = table->End();
+    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* end = table->End();
     uint32_t cont = 1;
     while (it.cur != end && cont == 1) {
-        cont = LoadedAreaBound_lambda_74d2640f_operator_call(arFunctor, it.cur->key);
+        cont = LoadedAreaBound_lambda_74d2640f_operator_call(arFunctor, it.cur->Item);
         it.Advance();
     }
 }
@@ -1271,23 +1271,23 @@ void TraverseEntries(Table* table, void* arFunctor) {
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_74d2640f {
 extern "C" uint32_t LoadedAreaBound_lambda_74d2640f_operator_call(void* visitor, uint32_t key);
 
-struct Entry {
-    uint32_t key;
+struct BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy {
+    uint32_t Item;
     uint32_t padKey;
-    Entry* next;
+    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* pNext;
 };
 
 struct Iter {
-    Entry* cur;
-    Entry* end;
+    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* cur;
+    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* end;
 
-    Iter(Entry* entries, uint32_t cap) : cur(0), end(0) {
+    Iter(BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* entries, uint32_t cap) : cur(0), end(0) {
         if (entries) {
             cur = entries;
             end = entries + cap;
             bool go = true;
             while (go) {
-                if (cur >= end || cur->next) {
+                if (cur >= end || cur->pNext) {
                     go = false;
                 } else {
                     ++cur;
@@ -1299,33 +1299,33 @@ struct Iter {
     void Advance() {
         do {
             ++cur;
-        } while (cur < end && !cur->next);
+        } while (cur < end && !cur->pNext);
     }
 };
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t pad0;
-    uint32_t cap;
+    uint32_t uiSize;
     uint8_t pad1[0x18];
-    Entry* entries;
+    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* pTable;
 
     Iter Begin() const {
-        return Iter(entries, cap);
+        return Iter(pTable, uiSize);
     }
 
-    Entry* End() const {
-        return entries ? entries + cap : 0;
+    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* End() const {
+        return pTable ? pTable + uiSize : 0;
     }
 };
 
 // Iterates occupied hash-table entries until indirect visitor returns 0.
 // src: reasoned name
-void TraverseEntries(Table* table, void** aFunctor) {
+void TraverseEntries(BSTScatterTableBase* table, void** aFunctor) {
     Iter it = table->Begin();
-    Entry* end = table->End();
+    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* end = table->End();
     uint32_t cont = 1;
     while (it.cur != end && cont == 1) {
-        cont = LoadedAreaBound_lambda_74d2640f_operator_call(*aFunctor, it.cur->key);
+        cont = LoadedAreaBound_lambda_74d2640f_operator_call(*aFunctor, it.cur->Item);
         it.Advance();
     }
 }
@@ -1333,9 +1333,9 @@ void TraverseEntries(Table* table, void** aFunctor) {
 
 // @f4 0x1406399b0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_hknpBodyId_BSTSetKeyValuePolicy {
-struct Entry {
+struct BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy {
     void* field_00;
-    void* payload;
+    void* pNext;
 };
 
 struct EntryTable {
@@ -1345,7 +1345,7 @@ struct EntryTable {
     uint32_t field_0c;
     uint64_t EntryPages_Root_pVoidPrev;
     uint64_t EntryPages_Root_pVoidNext;
-    Entry* entries;
+    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* entries;
 };
 
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1354,17 +1354,17 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback on every occupied entry, clears it, and optionally frees the storage.
-void BSTScatterTableBase_KillTable_hknpBodyId_BSTSetKeyValuePolicy(EntryTable* table, void (*aFunctor)(Entry*, Entry*), bool abFreeMemory)
+void BSTScatterTableBase_KillTable_hknpBodyId_BSTSetKeyValuePolicy(EntryTable* table, void (*aFunctor)(BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy*, BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy*), bool abFreeMemory)
 {
-    Entry* entry = table->entries;
+    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* entry = table->entries;
     if (entry) {
         uint32_t uisize = table->count;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->payload) {
+                if (entry->pNext) {
                     aFunctor(entry, entry);
-                    entry->payload = 0;
+                    entry->pNext = 0;
                 }
                 ++entry;
             } while (uisize != 0);
@@ -1387,16 +1387,16 @@ void BSTScatterTableBase_KillTable_hknpBodyId_BSTSetKeyValuePolicy(EntryTable* t
 
 // @f4 0x140639a70  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor {
-struct ScatterEntry {
-    uint32_t key;
-    ScatterEntry* next;
+struct BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy {
+    uint32_t Item;
+    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* pNext;
 
-    ScatterEntry(const uint32_t& newKey, ScatterEntry* nextEntry)
-        : key(newKey), next(nextEntry) {}
+    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy(const uint32_t& newKey, BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* nextEntry)
+        : Item(newKey), pNext(nextEntry) {}
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_hknpBodyId_BSTSetKeyValuePolicy(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* BSTScatterTableKernel_GetNewEntry_hknpBodyId_BSTSetKeyValuePolicy(ScatterTable* table, BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 struct ScatterTable {
@@ -1404,45 +1404,45 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* sentinel;
 
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const uint32_t* unusedVal);
+    bool SetAt(BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* entries, uint32_t hash, const uint32_t* key, const uint32_t* unusedVal);
 };
 
 // src: PC_PDB_2019 0x140639a70
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint32_t* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint32_t* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(*aKey, sentinel);
+        BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* entry = &entries[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
+            new (entry) BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy(*aKey, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* cur = entry;
             do {
-                if (cur->key == *aKey) {
+                if (cur->Item == *aKey) {
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_hknpBodyId_BSTSetKeyValuePolicy(this, entries);
+                BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* freeEntry = BSTScatterTableKernel_GetNewEntry_hknpBodyId_BSTSetKeyValuePolicy(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->Item, 0);
+                    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, entry->next);
-                        entry->next = freeEntry;
+                        new (freeEntry) BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy(*aKey, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
-                        new (entry) ScatterEntry(*aKey, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy), entry, sizeof(BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy));
+                        home->pNext = freeEntry;
+                        new (entry) BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy(*aKey, sentinel);
                     }
                     result = true;
                 }
@@ -1459,41 +1459,41 @@ struct Key {
     uint32_t value;
 };
 
-struct Object {
+struct BSTScatterTableBase {
     char field_00[0x20];
-    void* field_20;
+    void* pTable;
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(Object* object, void* first, uint32_t key, layout::hknpBodyId* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy(Object* object);
+bool BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(BSTScatterTableBase* object, void* first, uint32_t key, layout::hknpBodyId* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy(BSTScatterTableBase* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTableKernel(Object* object, layout::hknpBodyId* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTableKernel(BSTScatterTableBase* object, layout::hknpBodyId* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
     BSCRC32_GenerateCRC_2(&key, aKey->m_value, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(object, object->field_20, value, aKey, aValue, arPreviousValue))
+    while (!BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(object, object->pTable, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTableKernel
 
 // @f4 0x140639c30  VC/algorithm:42
 namespace ns_std_Find_if_bhkNPCollisionObject_lambda_87f288ee {
-struct Info {
+struct hknpBody {
     char pad[0x60];
-    uint32_t id;
+    uint32_t m_id;
 };
 
 struct Elem;
-Info* bhkNPCollisionObject_AccessBody(Elem* e);
+hknpBody* bhkNPCollisionObject_AccessBody(Elem* e);
 
 struct Pred {
-    uint32_t key;
+    uint32_t arBoundId;
     bool operator()(Elem* e) const
     {
-        return e && bhkNPCollisionObject_AccessBody(e)->id == key;
+        return e && bhkNPCollisionObject_AccessBody(e)->m_id == arBoundId;
     }
 };
 
@@ -1510,18 +1510,18 @@ Elem** std_Find_if_bhkNPCollisionObject_lambda_87f288ee(Elem** _First, Elem** _L
 
 // @f4 0x140639d00  VC/algorithm:52
 namespace ns_std_find_if_bhkNPCollisionObject_lambda_87f288ee {
-struct Object
+struct hknpBody
 {
     char pad00[0x60];
-    uint32_t id;    // 0x60
+    uint32_t m_id;    // 0x60
 };
 
-Object* bhkNPCollisionObject_AccessBody(void* item);
+hknpBody* bhkNPCollisionObject_AccessBody(void* item);
 
 struct MatchId
 {
-    uint32_t id;
-    bool operator()(void* item) const { return item && bhkNPCollisionObject_AccessBody(item)->id == id; }
+    uint32_t arBoundId;
+    bool operator()(void* item) const { return item && bhkNPCollisionObject_AccessBody(item)->m_id == arBoundId; }
 };
 
 // std::find_if-style search.
@@ -1572,12 +1572,12 @@ struct Entry {
     void* resource;
 };
 
-struct Container {
+struct BSTScatterTableBase {
     uint32_t field_00;
     Counts counts;
-    uint32_t field_0c;
+    uint32_t uiLastFree;
     uint8_t field_10[16];
-    Entry* entries;
+    Entry* pTable;
 };
 
 void BSTScatterTableKernel_NoOpFunctor_hknpBodyId_BSTSetKeyValuePolicy(Entry* entry, Entry* source);
@@ -1587,9 +1587,9 @@ extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 // Releases every entry's resource, frees the entry block and clears the counts.
-void BSTScatterTableBase_dtor_hknpBodyId_BSTSetKeyValuePolicy(Container* container)
+void BSTScatterTableBase_dtor_hknpBodyId_BSTSetKeyValuePolicy(BSTScatterTableBase* container)
 {
-    Entry* entries = container->entries;
+    Entry* entries = container->pTable;
     if (entries) {
         Entry* entry = entries;
         uint32_t remaining = container->counts.count;
@@ -1603,18 +1603,18 @@ void BSTScatterTableBase_dtor_hknpBodyId_BSTSetKeyValuePolicy(Container* contain
                 ++entry;
             } while (remaining != 0);
         }
-        void* block = container->entries;
+        void* block = container->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
         container->counts.count = 0;
         container->counts.field_08 = 0;
-        container->entries = 0;
-        container->field_0c = 0;
+        container->pTable = 0;
+        container->uiLastFree = 0;
     } else {
         container->counts.count = 0;
         container->counts.field_08 = 0;
-        container->field_0c = 0;
+        container->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_hknpBodyId_BSTSetKeyValuePolicy
@@ -1863,31 +1863,31 @@ struct Item
     uint8_t unknown000[0x10];
 };
 
-struct Object
+struct BSTScatterTableBase
 {
     uint8_t unknown000[0x4];
-    uint32_t index;
+    uint32_t uiSize;
     uint8_t unknown008[0x18];
-    Item* items;
+    Item* pTable;
 };
 
-struct OutputRange
+struct BSTScatterTableBase_ConstIterator
 {
-    void* begin;
-    void* end;
+    void* pCurr;
+    void* pEnd;
 };
 
-OutputRange* BSTScatterTableBase_EndImpl_hknpBodyId(Object* object, OutputRange* result)
+BSTScatterTableBase_ConstIterator* BSTScatterTableBase_EndImpl_hknpBodyId(BSTScatterTableBase* object, BSTScatterTableBase_ConstIterator* result)
 {
-    if (object->items != nullptr)
+    if (object->pTable != nullptr)
     {
-        Item* item = &object->items[object->index];
-        result->begin = item;
-        result->end = item;
+        Item* item = &object->pTable[object->uiSize];
+        result->pCurr = item;
+        result->pEnd = item;
         return result;
     }
-    result->begin = nullptr;
-    result->end = nullptr;
+    result->pCurr = nullptr;
+    result->pEnd = nullptr;
     return result;
 }
 }   // namespace ns_BSTScatterTableBase_EndImpl_hknpBodyId
@@ -1900,57 +1900,57 @@ struct Arg1;
 struct Object
 {
 	char pad00[0x2d8];
-	unsigned int u2d8;
-	unsigned int u2dc;
-	unsigned int u2e0;
+	unsigned int EditorLocCoord_x;
+	unsigned int EditorLocCoord_y;
+	unsigned int EditorLocCoord_z;
 };
 
 struct Arg1
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
+	unsigned int x;
+	unsigned int y;
+	unsigned int z;
 };
 
 Arg1* Actor_GetEditorLocationCoord(Object* apThis, Arg1* apArg1)
 {
-	apArg1->u0 = apThis->u2d8;
-	apArg1->u4 = apThis->u2dc;
-	apArg1->u8 = apThis->u2e0;
+	apArg1->x = apThis->EditorLocCoord_x;
+	apArg1->y = apThis->EditorLocCoord_y;
+	apArg1->z = apThis->EditorLocCoord_z;
 	return apArg1;
 }
 }   // namespace ns_Actor_GetEditorLocationCoord
 
 // @f4 0x14063a5a0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_hknpBodyId_BSTSetKeyValuePolicy {
-struct HashEntry
+struct BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy
 {
     uint64_t value;     // 00
-    HashEntry* next;    // 08
+    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* pNext;    // 08
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unk00;       // 00
-    uint32_t capacity;    // 04
-    uint32_t freeCount;   // 08
-    uint32_t freeOffset;  // 0C
+    uint32_t uiSize;    // 04
+    uint32_t uiFree;   // 08
+    uint32_t uiLastFree;  // 0C
 };
 
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry* BSTScatterTableKernel_GetNewEntry_hknpBodyId_BSTSetKeyValuePolicy(HashTable* table, HashEntry* apTable)
+BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* BSTScatterTableKernel_GetNewEntry_hknpBodyId_BSTSetKeyValuePolicy(BSTScatterTableKernel* table, BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* apTable)
 {
-    HashEntry* presult = 0;
-    if (table->freeCount != 0) {
-        uint32_t mask = table->capacity - 1;
+    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* presult = 0;
+    if (table->uiFree != 0) {
+        uint32_t mask = table->uiSize - 1;
         do {
-            table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* pentry = &apTable[table->freeOffset];
-            if (pentry->next == 0) {
+            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* pentry = &apTable[table->uiLastFree];
+            if (pentry->pNext == 0) {
                 presult = pentry;
             }
         } while (presult == 0);
-        --table->freeCount;
+        --table->uiFree;
     }
     return presult;
 }
@@ -1959,18 +1959,18 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_hknpBodyId_BSTSetKeyValuePolicy(Has
 // @f4 0x14063a5f0  bscore/BSTScatterTable.h:171
 namespace ns_BSTScatterTableKernel_GetOccupied_hknpBodyId {
 // One entry of the array.  src: reasoned name
-struct Entry
+struct BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy
 {
     uint8_t m_auGap00[8];
-    void* m_pField08;    // 0x08
+    void* pNext;    // 0x08
 };
 
 // src: reasoned name — skips the entries whose 0x08 field is set.
-Entry* BSTScatterTableKernel_GetOccupied_hknpBodyId(Entry* apStart, Entry* apEnd)
+BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* BSTScatterTableKernel_GetOccupied_hknpBodyId(BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* apStart, BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* apEnd)
 {
     for (;;)
     {
-        bool stop = apStart >= apEnd || apStart->m_pField08 != NULL;
+        bool stop = apStart >= apEnd || apStart->pNext != NULL;
         if (stop)
             break;
 
@@ -2030,15 +2030,15 @@ int BSTSetBase_QSize_hknpBodyId(const BSTSetBase* bounds)
 
 // @f4 0x14063a6e0  bscore/BSTScatterTable.h:1243
 namespace ns_BSTScatterTableBase_QSizeImpl_hknpBodyId {
-struct Record
+struct BSTScatterTableBase
 {
     unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
+    unsigned int uiSize;
+    unsigned int uiFree;
 };
-unsigned int BSTScatterTableBase_QSizeImpl_hknpBodyId(const Record* record)
+unsigned int BSTScatterTableBase_QSizeImpl_hknpBodyId(const BSTScatterTableBase* record)
 {
-    return record->unk04 - record->unk08;
+    return record->uiSize - record->uiFree;
 }
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_hknpBodyId
 
@@ -2075,11 +2075,11 @@ void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bo
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 
-struct Entry_BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy
+struct BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy
 {
-    unsigned int key;
+    unsigned int Item;
     unsigned int pad04;
-    Entry_BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy* next;
+    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* pNext;
 };
 
 struct Table_BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy
@@ -2090,20 +2090,20 @@ struct Table_BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy* entries;
+    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* entries;
 };
 
-void BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy* table, Entry_BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy* source);
+void BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy* table, BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* entries, unsigned int hash, BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* source);
 
 void BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy(Table_BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy* table)
 {
     unsigned int uioldsize = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy* poldTable = table->entries;
+    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* poldTable = table->entries;
     unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy* entries = (Entry_BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy), 0, false);
+    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* entries = (BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -2113,21 +2113,21 @@ void BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy(Table_BSTScatter
     {
         for (unsigned int n = newCapacity; n; --n)
         {
-            entries->next = 0;
+            entries->pNext = 0;
             ++entries;
         }
     }
 
     if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy* pentry = poldTable;
+        BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* pentry = poldTable;
         while (uioldsize)
         {
             --uioldsize;
-            if (pentry->next)
+            if (pentry->pNext)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSCRC32_GenerateCRC_2(&hash, pentry->Item, 0);
                 BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
             }
             ++pentry;
@@ -2260,34 +2260,34 @@ void hkArrayBase<hknpBodyId>::append(hkMemoryAllocator& alloc, const hknpBodyId*
 namespace ns_hkArrayBase_hknpBodyId_reserve {
 struct ArrayAllocator;
 
-struct ReserveResult
+struct hkResult
 {
-    int32_t code;
+    int32_t m_enum;
 };
 
-struct IndexArray
+struct hkArrayBase_hknpBodyId
 {
-    int32_t* entries;
-    int32_t count;
-    uint32_t capacityAndFlags;
+    int32_t* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-ReserveResult* hkArrayUtil_reserve(ReserveResult* result, ArrayAllocator* allocator,
-                           IndexArray* array, int32_t capacity, int32_t elementSize);
+hkResult* hkArrayUtil_reserve(hkResult* result, ArrayAllocator* allocator,
+                           hkArrayBase_hknpBodyId* array, int32_t capacity, int32_t elementSize);
 
-ReserveResult* hkArrayBase_hknpBodyId_reserve(IndexArray* array, ReserveResult* result,
+hkResult* hkArrayBase_hknpBodyId_reserve(hkArrayBase_hknpBodyId* array, hkResult* result,
                             ArrayAllocator* alloc, int32_t n)
 {
-    const int32_t capacity = array->capacityAndFlags & 0x3fffffffu;
+    const int32_t capacity = array->m_capacityAndFlags & 0x3fffffffu;
     if (capacity < n)
     {
         const int32_t cap2 = capacity * 2;
         const int32_t grown = n < cap2 ? cap2 : n;
-        hkArrayUtil_reserve(result, alloc, array, grown, sizeof(*array->entries));
+        hkArrayUtil_reserve(result, alloc, array, grown, sizeof(*array->m_data));
     }
     else
     {
-        result->code = 0;
+        result->m_enum = 0;
     }
     return result;
 }
@@ -2302,7 +2302,7 @@ namespace ns_hknpWorld_accessBody {
 
 
 struct hknpBodyId {
-    int32_t value;
+    int32_t m_value;
 };
 
 
@@ -2342,7 +2342,7 @@ struct hknpWorld {
 const hknpBody& hknpWorld::hknpWorld_accessBody(hknpBodyId bodyId) const
 {
     ReadAccessGuard guard(safetyCheck);
-    return m_bodyManager_m_bodies_m_data[bodyId.value];
+    return m_bodyManager_m_bodies_m_data[bodyId.m_value];
 }
 }   // namespace ns_hknpWorld_accessBody
 

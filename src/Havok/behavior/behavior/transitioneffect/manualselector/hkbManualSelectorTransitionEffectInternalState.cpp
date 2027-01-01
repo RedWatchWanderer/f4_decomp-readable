@@ -44,12 +44,12 @@ struct Source
 struct Dest
 {
     uint8_t unk00[0xc8];
-    uint8_t value;
+    uint8_t m_currentTransitionEffectIndex;
 };
 
 void hkbManualSelectorTransitionEffect_setInternalState(Dest* dest, Source* source)
 {
-    dest->value = source->value;
+    dest->m_currentTransitionEffectIndex = source->value;
 }
 
 // @f4 0x141fd2b60  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffectInternalState.h:26
@@ -58,14 +58,14 @@ struct Object;
 struct Object
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
 };
 
 extern unsigned char hkbManualSelectorTransitionEffectInternalState_vftable[];
 
 Object* hkbManualSelectorTransitionEffectInternalState_ctor(Object* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkbManualSelectorTransitionEffectInternalState_vftable;
     return apArg1;
 }

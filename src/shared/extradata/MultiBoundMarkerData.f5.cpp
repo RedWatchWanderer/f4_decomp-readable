@@ -28,10 +28,10 @@ struct NiMatrix3 {
   }
 };
 struct NiTransform {
-  NiMatrix3 rotate;
-  NiPoint3 translate;
-  float scale;
-  NiTransform() : scale(1.0f) {}
+  NiMatrix3 m_Rotate;
+  NiPoint3 m_Translate;
+  float m_fScale;
+  NiTransform() : m_fScale(1.0f) {}
 };
 struct NiRefObject;
 struct NiDispatch {
@@ -135,7 +135,7 @@ struct BSMultiBound : NiRefObject {
 class BSMultiBoundRoom : public NiRefObject {
 public:
   char node[0x140 - sizeof(NiRefObject)];
-  ShapePointer<BSMultiBound> bound;
+  ShapePointer<BSMultiBound> spMultiBound;
   char room[0x68];
   BSMultiBoundRoom();
   static void *operator new(size_t s) {
@@ -162,18 +162,18 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -206,13 +206,13 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         handle.value = 0;
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
   static bool GetSmartPointer(
       BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> const &handle,
@@ -223,12 +223,12 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(entry.object);
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
@@ -247,27 +247,27 @@ BSMultiBoundRoom *MultiBoundMarkerData::CreateRoomForRef(RefHandle ahRef) {
   RefManager::GetSmartPointer(ahRef, spref);
 
   BSMultiBoundRoom *room = 0;
-  if (spref.ptr) {
+  if (spref.m_pObject) {
     BSMultiBoundAABB *shape;
-    if (fabsf(spref.ptr->rotation.x) < 0.01f &&
-        fabsf(spref.ptr->rotation.y) < 0.01f &&
-        fabsf(spref.ptr->rotation.z) < 0.01f) {
+    if (fabsf(spref.m_pObject->rotation.x) < 0.01f &&
+        fabsf(spref.m_pObject->rotation.y) < 0.01f &&
+        fabsf(spref.m_pObject->rotation.z) < 0.01f) {
       shape = new BSMultiBoundAABB;
-      shape->halfExtent = TESObjectREFR_GetMultiBoundHalfExtent(spref.ptr);
-      shape->setCenter(spref.ptr->position);
+      shape->halfExtent = TESObjectREFR_GetMultiBoundHalfExtent(spref.m_pObject);
+      shape->setCenter(spref.m_pObject->position);
     } else {
       BSMultiBoundOBB *oriented = new BSMultiBoundOBB;
-      oriented->halfExtent = TESObjectREFR_GetMultiBoundHalfExtent(spref.ptr);
+      oriented->halfExtent = TESObjectREFR_GetMultiBoundHalfExtent(spref.m_pObject);
       oriented->rotation = NiMatrix3_IDENTITY;
       NiTransform ktransf;
-      TESObjectREFR_GetTransform(spref.ptr, ktransf);
+      TESObjectREFR_GetTransform(spref.m_pObject, ktransf);
       oriented->setTransform(ktransf);
       shape = oriented;
     }
     room = new BSMultiBoundRoom;
     BSMultiBound *bound = new BSMultiBound;
     bound->shape = *shape;
-    room->bound = bound;
+    room->spMultiBound = bound;
   }
   return room;
 }

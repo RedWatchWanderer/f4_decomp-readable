@@ -90,9 +90,9 @@ public:
 
     unsigned int uiRefCount;
     BSTArrayHeapAllocator Vertices;
-    unsigned int uiVertexCount;
+    unsigned int Vertices_iSize;
     BSTArrayHeapAllocator Triangles;
-    unsigned int uiTriangleCount;
+    unsigned int Triangles_iSize;
 };
 
 inline void BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>::Release(BSNavmesh* apObject)
@@ -148,10 +148,10 @@ public:
 class BSPathingAvoidNodeArray : public BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>
 {
 public:
-    BSPathingAvoidNodeArray() : uiFlags(0) {}
+    BSPathingAvoidNodeArray() : m_uiRefCount(0) {}
     ~BSPathingAvoidNodeArray() { Clear(); }
 
-    unsigned int uiFlags;
+    unsigned int m_uiRefCount;
 };
 
 class NavMeshSearchFitSphere
@@ -162,10 +162,10 @@ public:
     bool FindClosestLocationForSphere(BSPathingLocation& arResult, float afSearchRadius, float afSphereRadius,
         BSPathingLocation& arStart, BSPathingAvoidNodeArray* apAvoidNodes, unsigned char aucTraversalFlags, bool abCheckLOS);
 
-    uint64_t unk008, unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068;
+    uint64_t unk008, NodeHeap_Arena_pHead, NodeHeap_Arena_ppTail, NodeHeap_Arena_pCurr, NodeHeap_Arena_pAvail, NodeHeap_Arena_pCurrAddPos, NodeHeap_Arena_pCurrHeadPos, unk040, unk048, unk050, AStarNodeMap_pRoot, AStarNodeMap_pAvailNodes, unk068;
     uint64_t unk070, unk078, unk080, unk088, unk090, unk098, unk0A0, unk0A8, unk0B0, unk0B8, unk0C0, unk0C8, unk0D0;
-    uint64_t unk0D8, unk0E0, unk0E8, unk0F0, unk0F8, spExtraList_pPtr, unk108, unk110, pPostUpdateDispelList, unk120, unk128, unk130, unk138;
-    uint64_t unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178, unk180, unk188, unk190, unk198, unk1A0;
+    uint64_t unk0D8, unk0E0, unk0E8, unk0F0, unk0F8, spExtraList_pPtr, unk108, pBestNodeSoFar, pLastSearchedNode, pStartAStarNode, SearchTimer_iStartTime, SearchTimer_iTargetTime, unk138;
+    uint64_t unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178, keepMeshesAround_pBuffer, unk188, unk190, pAvoidNodeArray, unk1A0;
     uint64_t unk1A8;
 };
 
@@ -180,7 +180,7 @@ public:
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;

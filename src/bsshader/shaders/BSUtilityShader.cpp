@@ -132,8 +132,8 @@ struct ShaderVector {
 namespace BSGraphics {
 class ConstantGroup {
 public:
-  void *buffer;
-  float *data;
+  void *pBuffer;
+  float *pData;
 };
 class VertexShader {
 public:
@@ -204,9 +204,9 @@ public:
 };
 struct ShadowLight {
   char lightData[0x190];
-  unsigned numSplits;
+  unsigned uiShadowMapCount;
   char shadowData[0xbc];
-  float distances[4];
+  float fsplits[4];
 };
 struct ShadowScene {
   char scene[0x208];
@@ -235,22 +235,22 @@ template <class T> inline void changeState(T RenderState::*field, T value, unsig
   }
 }
 inline ShaderVector &constant(ConstantGroup *group, unsigned char offset, ShaderVector &fallback) {
-  return offset != 255 ? *reinterpret_cast<ShaderVector *>(group->data + offset) : fallback;
+  return offset != 255 ? *reinterpret_cast<ShaderVector *>(group->pData + offset) : fallback;
 }
 inline void unmap(ConstantGroup *group) {
-  if (group->buffer)
-    BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, group->buffer, 0);
+  if (group->pBuffer)
+    BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, group->pBuffer, 0);
 }
 inline void bindVertex(RenderState &state, ConstantGroup *group, unsigned level) {
-  if (group->buffer != state.pVertexConstantBuffer[level]) {
-    BSGraphics_pContext->methods->VSSetConstantBuffers(BSGraphics_pContext, level, 1, &group->buffer);
-    state.pVertexConstantBuffer[level] = group->buffer;
+  if (group->pBuffer != state.pVertexConstantBuffer[level]) {
+    BSGraphics_pContext->methods->VSSetConstantBuffers(BSGraphics_pContext, level, 1, &group->pBuffer);
+    state.pVertexConstantBuffer[level] = group->pBuffer;
   }
 }
 inline void bindPixel(RenderState &state, ConstantGroup *group, unsigned level) {
-  if (group->buffer != state.pPixelConstantBuffer[level]) {
-    BSGraphics_pContext->methods->PSSetConstantBuffers(BSGraphics_pContext, level, 1, &group->buffer);
-    state.pPixelConstantBuffer[level] = group->buffer;
+  if (group->pBuffer != state.pPixelConstantBuffer[level]) {
+    BSGraphics_pContext->methods->PSSetConstantBuffers(BSGraphics_pContext, level, 1, &group->pBuffer);
+    state.pPixelConstantBuffer[level] = group->pBuffer;
   }
 }
 // src: PC_PDB_2019 0x1428ba230
@@ -268,9 +268,9 @@ bool BSUtilityShader::SetupTechnique(unsigned auiCurrentPass) {
     if (auiCurrentPass & (1 << 18)) {
       ShadowLight *plight = BSShaderManager_St->sun;
       float fsplitdistances[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-      unsigned isplitcount = plight->numSplits > 4 ? 4 : plight->numSplits;
+      unsigned isplitcount = plight->uiShadowMapCount > 4 ? 4 : plight->uiShadowMapCount;
       for (unsigned isplit = 0; isplit < isplitcount; ++isplit)
-        fsplitdistances[isplit] = plight->distances[isplit];
+        fsplitdistances[isplit] = plight->fsplits[isplit];
       ShaderVector &psplitdist = constant(ppixelGroup, BSShader_pCurrentPixelShader->offsets[8], BSGraphics_Renderer_GetShaderConstantPointer_tmp_2);
       psplitdist.x = fsplitdistances[0];
       psplitdist.y = fsplitdistances[1];
@@ -294,7 +294,7 @@ bool BSUtilityShader::SetupTechnique(unsigned auiCurrentPass) {
     if ((auiCurrentPass & (1 << 8)) && BSShader_pCurrentVertexShader->offsets[29] != 255) {
       unsigned char offset = BSShader_pCurrentVertexShader->offsets[29];
       const NiPoint3 &adjustment = currentState().PosAdjust;
-      float *dest = pvertexGroup->data + offset;
+      float *dest = pvertexGroup->pData + offset;
       const NiPoint3 center = BSShaderManager_St_ClipVolume_0_x.center - adjustment;
       ClipVolume adjustedClipVolume;
       adjustedClipVolume.center.z = center.z;
@@ -388,12 +388,12 @@ struct ShaderBufferLayout {
 };
 
 struct ConstantGroup {
-    GpuBuffer* buffer;
-    float* constants;
+    GpuBuffer* pBuffer;
+    float* pData;
 
     float* GetParameter(uint8_t index, float* fallback)
     {
-        return index != UINT8_MAX ? constants + index : fallback;
+        return index != UINT8_MAX ? pData + index : fallback;
     }
 };
 
@@ -439,8 +439,8 @@ extern __declspec(thread) GraphicsDevice* BSGraphics_pContext;
 struct BSShaderMaterial {
     const void* methods;              // 00
     uint32_t uiRefCount;                // 08
-    NiPoint2 texCoordOffset[2];         // 0c
-    NiPoint2 texCoordScale[2];          // 1c
+    NiPoint2 kTexCoordOffset[2];         // 0c
+    NiPoint2 kTexCoordScale[2];          // 1c
 
     int32_t GetFeature()
     {
@@ -480,10 +480,10 @@ static inline Texture* BindingOf(MaterialTexture* texture)
 
 static inline void MapSlot(ConstantGroup* slot)
 {
-    if (slot->buffer) {
+    if (slot->pBuffer) {
         MappedBuffer mapped;
-        BSGraphics_pContext->Map(slot->buffer, 0, 4, 0, &mapped);
-        slot->constants = static_cast<float*>(mapped.data);
+        BSGraphics_pContext->Map(slot->pBuffer, 0, 4, 0, &mapped);
+        slot->pData = static_cast<float*>(mapped.data);
     }
 }
 
@@ -501,10 +501,10 @@ void BSUtilityShader::SetupMaterial(BSShaderMaterial* apMaterial)
     uint32_t flags = GetFlags();
     if ((flags & 2) && (flags & 0x2040280)) {
         float* texCoords = vertex->GetParameter(BSShader_pCurrentVertexShader->GetParameterIndex(0x11), BSGraphics_Renderer_GetShaderConstantPointer_tmp);
-        texCoords[0] = apMaterial->texCoordOffset[BSShaderManager_St_uiTextureTransformCurrentBuffer].x;
-        texCoords[1] = apMaterial->texCoordOffset[BSShaderManager_St_uiTextureTransformCurrentBuffer].y;
-        texCoords[2] = apMaterial->texCoordScale[BSShaderManager_St_uiTextureTransformCurrentBuffer].x;
-        texCoords[3] = apMaterial->texCoordScale[BSShaderManager_St_uiTextureTransformCurrentBuffer].y;
+        texCoords[0] = apMaterial->kTexCoordOffset[BSShaderManager_St_uiTextureTransformCurrentBuffer].x;
+        texCoords[1] = apMaterial->kTexCoordOffset[BSShaderManager_St_uiTextureTransformCurrentBuffer].y;
+        texCoords[2] = apMaterial->kTexCoordScale[BSShaderManager_St_uiTextureTransformCurrentBuffer].x;
+        texCoords[3] = apMaterial->kTexCoordScale[BSShaderManager_St_uiTextureTransformCurrentBuffer].y;
         if (GetFlags() & 0x2040080) {
             BSGraphics_Renderer_SetTexture_Interface3DRenderer(&BSGraphics_gRenderer, 0, BindingOf(apMaterial->GetTexture(0x48)));
             BSGraphics_Renderer_SetTextureMode(&BSGraphics_gRenderer, 0, apMaterial->GetAddressMode(), 3);
@@ -524,20 +524,20 @@ void BSUtilityShader::SetupMaterial(BSShaderMaterial* apMaterial)
     }
 
     BSGraphics_CheckCurrentThread();
-    if (vertex->buffer)
-        BSGraphics_pContext->Unmap(vertex->buffer);
-    if (pixel->buffer)
-        BSGraphics_pContext->Unmap(pixel->buffer);
+    if (vertex->pBuffer)
+        BSGraphics_pContext->Unmap(vertex->pBuffer);
+    if (pixel->pBuffer)
+        BSGraphics_pContext->Unmap(pixel->pBuffer);
     BSGraphics_CheckCurrentThread();
     TextureStage& stage = GetTextureStage();
     const uint32_t constantBufferSlot = 1;
-    if (vertex->buffer != stage.GetVertexConstantBuffer(constantBufferSlot)) {
-        BSGraphics_pContext->BindVertexConstantBuffer(constantBufferSlot, &vertex->buffer);
-        stage.GetVertexConstantBuffer(constantBufferSlot) = vertex->buffer;
+    if (vertex->pBuffer != stage.GetVertexConstantBuffer(constantBufferSlot)) {
+        BSGraphics_pContext->BindVertexConstantBuffer(constantBufferSlot, &vertex->pBuffer);
+        stage.GetVertexConstantBuffer(constantBufferSlot) = vertex->pBuffer;
     }
-    if (pixel->buffer != stage.GetPixelConstantBuffer(constantBufferSlot)) {
-        BSGraphics_pContext->BindPixelConstantBuffer(constantBufferSlot, &pixel->buffer);
-        stage.GetPixelConstantBuffer(constantBufferSlot) = pixel->buffer;
+    if (pixel->pBuffer != stage.GetPixelConstantBuffer(constantBufferSlot)) {
+        BSGraphics_pContext->BindPixelConstantBuffer(constantBufferSlot, &pixel->pBuffer);
+        stage.GetPixelConstantBuffer(constantBufferSlot) = pixel->pBuffer;
     }
 }
 }   // namespace ns_BSUtilityShader_SetupMaterial
@@ -661,7 +661,7 @@ class BSShadowLight : public BSLight
 {
 public:
     unsigned char unk008[0x188];
-    unsigned int uiNumProjections;
+    unsigned int uiShadowMapCount;
     unsigned char unk194[0x3C];
     float fShadowBias;
 };
@@ -776,7 +776,7 @@ void BSUtilityShader::GeometrySetupConstantShadowMap(BSRenderPass* apPass, unsig
     if (!pLight->IsFrustumLight() && !pLight->IsParabolicLight())
     {
         float* pOut = GetPSConstant(apPixelGroup, 3);
-        for (unsigned int imap = 0; imap < pLight->uiNumProjections; ++imap)
+        for (unsigned int imap = 0; imap < pLight->uiShadowMapCount; ++imap)
         {
             unsigned int uiOffset = imap * 12;
             if (apPass->ucExtraParam & (1 << imap))

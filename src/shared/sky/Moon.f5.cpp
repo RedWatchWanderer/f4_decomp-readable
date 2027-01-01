@@ -118,7 +118,7 @@ public:
     virtual void SetAppCulled(bool culled);
     virtual void GetObjectByName();
 
-    uint8_t IsSwitchNode[0x8];
+    uint8_t m_pkParent[0x8];
     NiTransform m_kLocal;
     // Q14: component-wise translation setter.
     void SetTranslate(const NiPoint3& v)
@@ -128,7 +128,7 @@ public:
         m_kLocal.m_Translate.z = v.z;
     }
     uint8_t IsNiGeometry[0x90];
-    uint8_t ProcessClone[0x8];
+    uint8_t m_spCollisionObject[0x8];
     uint64_t m_uFlags;
     uint8_t StreamCanSkip[0x10];
 };
@@ -192,7 +192,7 @@ class Stars
 {
 public:
     uint8_t unknown000[0x18];
-    float fBlend;
+    float fAlpha;
 };
 
 class Sky
@@ -382,8 +382,8 @@ void Moon::Update(Sky* apSky, float afSecondsPassed)
 
 fadeDone:
     float fShadowAlpha = fMoonAlpha;
-    if (fMoonAlpha >= apSky->pStars->fBlend)
-        fShadowAlpha = apSky->pStars->fBlend;
+    if (fMoonAlpha >= apSky->pStars->fAlpha)
+        fShadowAlpha = apSky->pStars->fAlpha;
 
     bool bUpdateMoonTexture = eUpdateMoonTexture == Moon_UpdateStatus::US_INITIALIZE;
     bUpdateMoonTexture |= eUpdateMoonTexture == US_WHEN_HIDDEN && !(fMoonAlpha > 0.0f) && !(fShadowAlpha > 0.0f);

@@ -60,7 +60,7 @@ struct Manager
     void NonActorMagicCaster_Manager_Add(Source* source);
 
     void* vtable;       // 0x00
-    char table[8];      // 0x08
+    char listData_pBuffer[8];      // 0x08
 };
 
 void Manager::NonActorMagicCaster_Manager_Add(Source* source)
@@ -70,7 +70,7 @@ void Manager::NonActorMagicCaster_Manager_Add(Source* source)
     {
         ListDataLock.Lock();
         Key key;
-        AddUnique_BSPointerHandle_TESObjectREFR(table, TESObjectREFR_GetHandle(source, &key));
+        AddUnique_BSPointerHandle_TESObjectREFR(listData_pBuffer, TESObjectREFR_GetHandle(source, &key));
         ListDataLock.Unlock();
     }
 }

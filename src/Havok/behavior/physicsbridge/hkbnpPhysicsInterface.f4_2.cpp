@@ -65,11 +65,11 @@ public:
     hkpRagdollConstraintData();
     void setInBodySpace(const hkVector4f&, const hkVector4f&, const hkVector4f&, const hkVector4f&, const hkVector4f&, const hkVector4f&);
     char m_localAtoms[0x138-16];
-    float m_twistMin, m_twistMax;
+    float m_atoms_m_twistLimit_m_minAngle, m_atoms_m_twistLimit_m_maxAngle;
     char m_coneAtom[0x15c-0x140];
-    float m_coneMax;
+    float m_atoms_m_coneLimit_m_maxAngle;
     char m_planeAtom[0x178-0x160];
-    float m_planeMin, m_planeMax;
+    float m_atoms_m_planesLimit_m_minAngle, m_atoms_m_planesLimit_m_maxAngle;
     char m_ballSocketAtom[0x20];
 };
 class hkpBallAndSocketConstraintData : public hkReferencedObject {
@@ -120,9 +120,9 @@ hkReferencedObject* hkbnpPhysicsInterface::createConstraintImpl(const hkbConstra
         hkVector4f pivotA = transformA.getTranslation(), pivotB = transformB.getTranslation();
         hkpRagdollConstraintData* ragdoll = new hkpRagdollConstraintData;
         ragdoll->setInBodySpace(pivotA, pivotB, planeA, planeB, twistA, twistB);
-        ragdoll->m_twistMin = ragdoll->m_twistMax = 0;
-        ragdoll->m_planeMin = ragdoll->m_planeMax = 0;
-        ragdoll->m_coneMax = 0;
+        ragdoll->m_atoms_m_twistLimit_m_minAngle = ragdoll->m_atoms_m_twistLimit_m_maxAngle = 0;
+        ragdoll->m_atoms_m_planesLimit_m_minAngle = ragdoll->m_atoms_m_planesLimit_m_maxAngle = 0;
+        ragdoll->m_atoms_m_coneLimit_m_maxAngle = 0;
         data = ragdoll;
         break;
     }

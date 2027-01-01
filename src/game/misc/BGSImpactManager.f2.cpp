@@ -46,7 +46,7 @@ public:
 	char cPad00[0x58];
 	ActorValueOwner kActorValueOwner;   // 0x58
 	char cPad60[0xd0 - 0x60];
-	NiPoint3A kLocation;   // 0xd0
+	NiPoint3A data_Location;   // 0xd0
 };
 
 class BGSDefaultObjectManager
@@ -74,7 +74,7 @@ public:
 // The squared distance stays a vector; the radius test reads its low lane with _mm_cvtss_f32, which keeps the stack argument load next to comiss.
 void BGSImpactManager::ApplyActorKnockEffect(Actor* apActor, const NiPoint3& arSourceLocation, float afMagnitude, float afRadiusSqr)
 {
-	const __m128 kDist = apActor->kLocation.GetSquaredDistance(NiPoint3A(arSourceLocation));
+	const __m128 kDist = apActor->data_Location.GetSquaredDistance(NiPoint3A(arSourceLocation));
 	const float fDistSqr = _mm_cvtss_f32(kDist);
 	if (_mm_cvtss_f32(kDist) > afRadiusSqr)
 		return;

@@ -85,7 +85,7 @@ public:
 
     struct Edge
     {
-        WingedEdgeVertex* m_start;
+        WingedEdgeVertex* m_vertex;
         Edge* m_twin;
         Triangle* m_triangle;
         Edge* m_next;
@@ -104,9 +104,9 @@ public:
 // src: PC_PDB_2019 0x1419465f0
 void hkcdWingedEdge::Triangle::calculateTriangleData()
 {
-    const hkVector4f& v1 = m_edge[0].m_start->m_position;
-    const hkVector4f& v2 = m_edge[1].m_start->m_position;
-    const hkVector4f& position2 = m_edge[2].m_start->m_position;
+    const hkVector4f& v1 = m_edge[0].m_vertex->m_position;
+    const hkVector4f& v2 = m_edge[1].m_vertex->m_position;
+    const hkVector4f& position2 = m_edge[2].m_vertex->m_position;
     hkVector4f a;
     a.setSub(v1, v2);
     hkVector4f b;
@@ -134,16 +134,16 @@ public:
     struct SupportVertex
     {
         hkVector4f m_position;
-        hkVector4f m_supportA;
-        hkVector4f m_supportB;
-        Edge* m_edge;
+        hkVector4f m_pointAinA;
+        hkVector4f m_pointBinX;
+        Edge* m_referee;
     };
 
     struct Edge
     {
-        SupportVertex* m_start;
+        SupportVertex* m_vertex;
         Edge* m_next;
-        Edge* m_twin;
+        Edge* m_neighbour;
         Triangle* m_triangle;
     };
 
@@ -172,7 +172,7 @@ private:
         }
         for (int i = 0; i < m_numVertices; ++i)
         {
-            m_vertex[i].m_edge = nullptr;
+            m_vertex[i].m_referee = nullptr;
         }
     }
 
@@ -211,10 +211,10 @@ hkcdWingedEdge::Triangle* hkcdWingedEdge::findTriangleNearestOrigin(Triangle* tr
             }
 
             hkVector4f edgeNormal;
-            const hkVector4f& start = nearestTriangle->m_edge[e].m_start->m_position;
+            const hkVector4f& start = nearestTriangle->m_edge[e].m_vertex->m_position;
             hkSimdFloat32 tol;
             hkVector4f edgeVector;
-            edgeVector.setSub(nearestTriangle->m_edge[e].m_next->m_start->m_position, start);
+            edgeVector.setSub(nearestTriangle->m_edge[e].m_next->m_vertex->m_position, start);
             hkVector4f edgeComponentsSquared;
             edgeComponentsSquared.setMul(edgeVector, edgeVector);
             edgeNormal.setCross(edgeVector, nearestTriangle->m_normal);
@@ -226,14 +226,14 @@ hkcdWingedEdge::Triangle* hkcdWingedEdge::findTriangleNearestOrigin(Triangle* tr
 
             if (distanceToEdge * absDistanceToEdge < edgeLengthSquared * tol)
             {
-                Triangle* neighbourTriangle = nearestTriangle->m_edge[e].m_twin->m_triangle;
+                Triangle* neighbourTriangle = nearestTriangle->m_edge[e].m_neighbour->m_triangle;
                 if (triangleOnNearestPlane->m_distanceToOrigin > 0.0f &&
                     triangleOnNearestPlane->m_distanceToOrigin * 0.9f > neighbourTriangle->m_distanceToOrigin)
                 {
                     continue;
                 }
 
-                goodEdge = nearestTriangle->m_edge[e].m_twin;
+                goodEdge = nearestTriangle->m_edge[e].m_neighbour;
                 failed = neighbourTriangle->m_state == Triangle::VISITED;
                 nearestTriangle = neighbourTriangle;
                 break;

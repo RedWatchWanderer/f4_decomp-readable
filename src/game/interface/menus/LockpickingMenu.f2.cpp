@@ -152,19 +152,19 @@ public:
     uint64_t unk30;
     uint64_t m_spTextKeys_m_pObject;
     uint64_t unk40;
-    float fBeginKeyTime;  // +0x48
-    float fEndKeyTime;    // +0x4c
+    float m_fBeginKeyTime;  // +0x48
+    float m_fEndKeyTime;    // +0x4c
 };
 
 
 struct NiUpdateData {
     float fTime;
     NiCamera* pCamera;
-    uint32_t uiFlags;
-    uint32_t uiFlags2;
-    uint32_t uiCount;
+    uint32_t Flags;
+    uint32_t RenderObjects;
+    uint32_t FadeNodeDepth;
 
-    NiUpdateData(float afTime) : fTime(afTime), pCamera(0), uiFlags(1), uiFlags2(0), uiCount(0) {}
+    NiUpdateData(float afTime) : fTime(afTime), pCamera(0), Flags(1), RenderObjects(0), FadeNodeDepth(0) {}
 };
 
 void ProcessForwardableRequest(void* apObject, void* apData);
@@ -175,9 +175,9 @@ namespace BSResource {
     public:
         uint64_t unk0;
         uint64_t unk8;
-        uint64_t unk10;
-        uint64_t unk18;
-        T data;  // +0x20
+        uint64_t pStream;
+        uint64_t pNext;
+        T Data;  // +0x20
     };
     template <class T, class DB> class RHandleType {
     public:
@@ -216,7 +216,7 @@ public:
     uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
+    uint64_t CachedQuadsLock;
     uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
 };
@@ -269,15 +269,15 @@ void LockpickingMenu::UpdateAnimations() {
     if (pCurrPickAnim) {
         NiUpdateData PickUpdateData(fCurrPickAnimElapsedSecs);
         NiControllerSequence* pSeq = pCurrPickAnim;
-        if (fCurrPickAnimElapsedSecs >= pSeq->fEndKeyTime) {
+        if (fCurrPickAnimElapsedSecs >= pSeq->m_fEndKeyTime) {
             pCurrPickAnim = 0;
             pSeq->Deactivate(0.0f, false);
             OnAnimationFinished(pSeq);
         } else {
-            ProcessForwardableRequest(hPickModel.pEntry->data, &PickUpdateData);
+            ProcessForwardableRequest(hPickModel.pEntry->Data, &PickUpdateData);
             fCurrPickAnimElapsedSecs += appTimer_fRealTimeDelta;
-            float fEnd = pCurrPickAnim->fEndKeyTime;
-            float fBegin = pCurrPickAnim->fBeginKeyTime;
+            float fEnd = pCurrPickAnim->m_fEndKeyTime;
+            float fBegin = pCurrPickAnim->m_fBeginKeyTime;
             if (fCurrPickAnimElapsedSecs > fEnd) {
                 fCurrPickAnimElapsedSecs = fEnd;
             } else if (fCurrPickAnimElapsedSecs < fBegin) {
@@ -287,16 +287,16 @@ void LockpickingMenu::UpdateAnimations() {
     }
     if (pCurrLockAnim) {
         NiUpdateData LockUpdateData(fCurrLockAnimElapsedSecs);
-        ProcessForwardableRequest(hLockModel.pEntry->data, &LockUpdateData);
+        ProcessForwardableRequest(hLockModel.pEntry->Data, &LockUpdateData);
         NiControllerSequence* pSeq = pCurrLockAnim;
-        if (fCurrLockAnimElapsedSecs >= pSeq->fEndKeyTime) {
+        if (fCurrLockAnimElapsedSecs >= pSeq->m_fEndKeyTime) {
             pCurrLockAnim = 0;
             pSeq->Deactivate(0.0f, false);
             OnAnimationFinished(pSeq);
         } else {
             fCurrLockAnimElapsedSecs += appTimer_fRealTimeDelta;
-            float fEnd = pSeq->fEndKeyTime;
-            float fBegin = pSeq->fBeginKeyTime;
+            float fEnd = pSeq->m_fEndKeyTime;
+            float fBegin = pSeq->m_fBeginKeyTime;
             if (fCurrLockAnimElapsedSecs > fEnd) {
                 fCurrLockAnimElapsedSecs = fEnd;
             } else if (fCurrLockAnimElapsedSecs < fBegin) {
@@ -366,20 +366,20 @@ public:
     };
 
     explicit Value(double number) {
-        value.number = number;
-        objectInterface = 0;
-        type = kNumber;
+        mValue.number = number;
+        pObjectInterface = 0;
+        Type = kNumber;
     }
 
     void ReleaseManagedValue() {
-        if (static_cast<uint8_t>(type >> 6) & 1) {
-            objectInterface->ObjectRelease(this, value.object);
+        if (static_cast<uint8_t>(Type >> 6) & 1) {
+            pObjectInterface->ObjectRelease(this, mValue.object);
         }
     }
 
     bool Invoke(const char* name, Value* result, const Value* args, uint64_t count) const {
-        return objectInterface->Invoke(value.object, result, name, args, count,
-            (type & kTypeMask) == kDisplayObject);
+        return pObjectInterface->Invoke(mValue.object, result, name, args, count,
+            (Type & kTypeMask) == kDisplayObject);
     }
 
 private:
@@ -389,13 +389,13 @@ private:
         kTypeMask = 0x8f
     };
 
-    ObjectInterface* objectInterface;
-    uint32_t type;
+    ObjectInterface* pObjectInterface;
+    uint32_t Type;
     union {
         void* object;
         double number;
-    } value;
-    size_t auxiliaryData;
+    } mValue;
+    size_t DataAux;
 };
 
 }
@@ -578,8 +578,8 @@ public:
         void End();
 
     private:
-        bool previousShowMessage;
-        bool previousShowTutorial;
+        bool SuppressMessages;
+        bool SuppressAudio;
     };
 
     const uintptr_t* virtualFunctions;
@@ -743,7 +743,7 @@ public:
     void *object;
     double number;
   };
-  unsigned __int64 dataAux;
+  unsigned __int64 DataAux;
   Value(double v) : pObjectInterface(0), Type(5) { number = v; }
   bool IsManagedValue() const { return ((Type >> 6) & 1) != 0; }
   ~Value() {
@@ -879,14 +879,14 @@ class NiUpdateData {
 public:
   float fTime;
   NiCamera* pCamera;
-  unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
-  NiUpdateData() : fTime(0.f), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
+  unsigned Flags, RenderObjects, FadeNodeDepth;
+  NiUpdateData() : fTime(0.f), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 };
 extern void NiAVObject_Update(NiAVObject *self, NiUpdateData &arData);
 // The handle points to the resource entry. Only its node at offset 0x20 is read.
-struct PickModel {
+struct BSResource_Entry {
   char resourceData[0x20];
-  NiPointer<NiNode> node;
+  NiPointer<NiNode> Data;
 };
 
 static inline NiMatrix3 RotationY(float angle) {
@@ -944,7 +944,7 @@ protected:
   NiControllerSequence *pPickIntroAnim, *pPickBendAnim, *pPickBreakAnim;
   NiControllerSequence *pCurrPickAnim, *pCurrLockAnim;
   // Both resource handles occupy one pointer slot.
-  PickModel *hLockModel, *hPickModel;
+  BSResource_Entry *hLockModel, *hPickModel;
   NiPointer<NiNode> spLockRoot;
   float fCurrPickAnimElapsedSecs, fCurrLockAnimElapsedSecs, fPickAngle, fLockAngle;
   void RotateLockpickModel(float afAngle);
@@ -952,8 +952,8 @@ protected:
 
 // src: PC_PDB_2019 0x14129e490
 void LockpickingMenu::RotateLockpickModel(float afAngle) {
-  PickModel *model = hPickModel;
-  if (!model || !model->node)
+  BSResource_Entry *model = hPickModel;
+  if (!model || !model->Data)
     return;
   NiUpdateData UpdateData;
   NiPoint3 delta = -OrigPickTranslate + NiPoint3(fLockRotCenterOffsetX_uValue_str, 0.f, fLockRotCenterOffsetZ_uValue_str);
@@ -970,11 +970,11 @@ void LockpickingMenu::RotateLockpickModel(float afAngle) {
   center.z = scaled.z;
   __declspec(align(16)) NiPoint3A translation(OrigPickTranslate + delta - rotation * delta);
   __m128 sum = _mm_add_ps(center, translation);
-  model->node->m_kLocal.m_Translate = NiPoint3(sum.m128_f32[0], sum.m128_f32[1], sum.m128_f32[2]);
+  model->Data->m_kLocal.m_Translate = NiPoint3(sum.m128_f32[0], sum.m128_f32[1], sum.m128_f32[2]);
   NiMatrix3 product = Product(OrigPickRotate, rotation);
   __m128 row1 = _mm_load_ps(product.m_pEntry[1].m_pt);
   __m128 row2 = _mm_load_ps(product.m_pEntry[2].m_pt);
-  NiMatrix3 &result = hPickModel->node->m_kLocal.m_Rotate;
+  NiMatrix3 &result = hPickModel->Data->m_kLocal.m_Rotate;
   // Q14: Start the second row before finishing the first.
   result.m_pEntry[0].v.x = product.m_pEntry[0].v.x;
   _mm_store_ss(&result.m_pEntry[1].v.x, row1);
@@ -988,7 +988,7 @@ void LockpickingMenu::RotateLockpickModel(float afAngle) {
   _mm_store_ss(&result.m_pEntry[2].v.y, _mm_shuffle_ps(row2, row2, 0x55));
   _mm_store_ss(&result.m_pEntry[2].v.z, _mm_shuffle_ps(row2, row2, 0xaa));
   result.m_pEntry[2].v.w = row2.m128_f32[3];
-  NiAVObject_Update(hPickModel->node, UpdateData);
+  NiAVObject_Update(hPickModel->Data, UpdateData);
 }
 }   // namespace ns_LockpickingMenu_RotateLockpickModel
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")

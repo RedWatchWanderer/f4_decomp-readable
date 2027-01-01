@@ -42,12 +42,12 @@ struct ParamEntry {
 struct NativeFn {
     void* vtbl;
     uint8_t pad08[0x20];
-    TypeInfo retType;
-    ParamEntry* params;
+    TypeInfo kRetType;
+    ParamEntry* kDescTable_pEntries;
     uint8_t pad38[0x0a];
-    uint8_t isLatent;
+    uint8_t bLatent;
     uint8_t pad43[0x0d];
-    void (*callback)();
+    void (*pStub)();
 };
 
 struct IVirtualMachine {
@@ -64,7 +64,7 @@ struct IVirtualMachine {
 };
 
 struct VMHolder {
-    IVirtualMachine* vm;
+    IVirtualMachine* pPtr;
 };
 
 // Registers ScrollItem native functions with the Papyrus virtual machine.
@@ -78,13 +78,13 @@ void BindScrollItemToScript(VMHolder* holder) {
     if (obj0) {
         BSScript_NativeFunction2_ctor_ScrollItem(obj0, "Cast", "Scroll", &GameScript_latentMem_Scroll_Cast, holder);
         obj0->vtbl = BSScript_NativeLatentFunction2_vftable_ScrollItem;
-        obj0->retType = TypeInfo(0);
-        obj0->isLatent = 1;
+        obj0->kRetType = TypeInfo(0);
+        obj0->bLatent = 1;
     } else {
         obj0 = 0;
     }
-    holder->vm->BindNativeMethod(obj0);
-    holder->vm->SetCallableFromTasklets("Scroll", "Cast", true);
+    holder->pPtr->BindNativeMethod(obj0);
+    holder->pPtr->SetCallableFromTasklets("Scroll", "Cast", true);
 }
 
 // @f4 0x1413e6370  bsscript/bsscriptnativefunctionimpl.inl:56
@@ -120,17 +120,17 @@ static ScriptTypeInfo ObjectParameterType(ScriptVirtualMachine* a_vm, unsigned i
 }
 
 // A native function of two parameters on a scroll item returning bool (TESObjectREFR*, TESObjectREFR*).
-struct ScriptNativeFunction2 : ScriptNativeFunctionBase
+struct BSScript_NativeFunction2 : ScriptNativeFunctionBase
 {
-	void* m_callback;
+	void* pStub;
 
-	ScriptNativeFunction2* BSScript_NativeFunction2_ctor_ScrollItem(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
+	BSScript_NativeFunction2* BSScript_NativeFunction2_ctor_ScrollItem(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
 };
 
-ScriptNativeFunction2* ScriptNativeFunction2::BSScript_NativeFunction2_ctor_ScrollItem(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine** apVM)
+BSScript_NativeFunction2* BSScript_NativeFunction2::BSScript_NativeFunction2_ctor_ScrollItem(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine** apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(asName, asObjName, false, 2);
-	m_callback = apStub;
+	pStub = apStub;
 	m_vtable = &BSScript_NativeFunction2_vftable_ScrollItem;
 	ScriptStateScope stateScope;
 	m_returnType = RawParameterType(5, false);

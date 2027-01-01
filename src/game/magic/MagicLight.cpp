@@ -37,14 +37,14 @@ static inline void ReleaseRef(NiRefObject*& ref) {
 }
 
 struct MagicLight {
-    void* field00;
-    void* field08;
+    void* pParent;
+    void* pLightObject;
     NiRefObject* first;   // +0x10
-    NiRefObject* second;  // +0x18
-    float scale;         // +0x20
+    NiRefObject* LightData_spBSLight;  // +0x18
+    float LightData_fWantDimmer;         // +0x20
     uint32_t pad24;
     void* field28;
-    uint8_t flag30;
+    uint8_t bFadeIn;
 };
 
 extern void MagicLight_Init(MagicLight* self, uint32_t id, void* target);
@@ -52,14 +52,14 @@ extern void MagicLight_Init(MagicLight* self, uint32_t id, void* target);
 MagicLight* MagicLight_ctor(MagicLight* self, uint32_t aiLightID, TESObjectREFR* apRef)
 {
     NiRefObject** slots = &self->first;
-    self->field00 = 0;
+    self->pParent = 0;
     slots[0] = 0;
     slots[1] = 0;
-    self->field08 = 0;
+    self->pLightObject = 0;
     ReleaseRef(slots[0]);
     ReleaseRef(slots[1]);
-    self->scale = 1.0f;
-    self->flag30 = 0;
+    self->LightData_fWantDimmer = 1.0f;
+    self->bFadeIn = 0;
     self->field28 = 0;
     typedef void* (*GetTarget)(TESObjectREFR*);
     if (((GetTarget)apRef->vtable[0x460 / 8])(apRef))
@@ -98,17 +98,17 @@ struct REFR_LIGHT
     void Clear() throw()
     {
         spLight.Reset();
-        spShadowLight.Reset();
+        spBSLight.Reset();
     }
 
     NiPointer spLight;
-    NiPointer spShadowLight;
+    NiPointer spBSLight;
     float fWantDimmer;
 };
 
-struct LocalMagicLight
+struct MagicLight
 {
-    LocalMagicLight(unsigned int aiLightID, NiAVObject* apObj);
+    MagicLight(unsigned int aiLightID, NiAVObject* apObj);
     void MagicLight_Init(unsigned int aiLightID, NiAVObject* apObj) throw();
 
     NiPointer pParent;
@@ -119,7 +119,7 @@ struct LocalMagicLight
     bool bFadeIn;
 };
 
-LocalMagicLight::LocalMagicLight(unsigned int aiLightID, NiAVObject* apObj)
+MagicLight::MagicLight(unsigned int aiLightID, NiAVObject* apObj)
 {
     pLightObject = 0;
     LightData.Clear();
@@ -209,21 +209,21 @@ struct Object2
     virtual void vf59();
     virtual void vf60();
     virtual void DetachChild(void*);
-    int refCount;
+    int m_uiRefCount;
 };
 
 struct Object3
 {
     virtual void vf0();
     virtual void DeleteThis();
-    int refCount;
+    int m_uiRefCount;
 };
 
 struct Object4
 {
     virtual void vf0();
     virtual void DeleteThis();
-    int refCount;
+    int m_uiRefCount;
 };
 
 extern void* BSShaderManager_St;
@@ -239,7 +239,7 @@ void MagicLight_dtor(MagicLight* apThis)
     {
         Object2* parent = apThis->pParent;
         (&apThis->pParent)[0] = 0;
-        unsigned long count0 = _InterlockedDecrement((long*)&parent->refCount);
+        unsigned long count0 = _InterlockedDecrement((long*)&parent->m_uiRefCount);
         if (count0 == 0)
         {
             parent->DeleteThis();
@@ -253,7 +253,7 @@ void MagicLight_dtor(MagicLight* apThis)
     {
         Object3* lightData = apThis->LightData;
         (&apThis->LightData)[0] = 0;
-        if (_InterlockedDecrement((long*)&lightData->refCount) == 0)
+        if (_InterlockedDecrement((long*)&lightData->m_uiRefCount) == 0)
         {
             lightData->DeleteThis();
         }
@@ -262,7 +262,7 @@ void MagicLight_dtor(MagicLight* apThis)
     {
         Object4* field18 = apThis->LightData_spBSLight_m_pObject;
         (&apThis->LightData_spBSLight_m_pObject)[0] = 0;
-        if (_InterlockedDecrement((long*)&field18->refCount) == 0)
+        if (_InterlockedDecrement((long*)&field18->m_uiRefCount) == 0)
         {
             field18->DeleteThis();
         }
@@ -271,7 +271,7 @@ void MagicLight_dtor(MagicLight* apThis)
     if (apThis->LightData_spBSLight_m_pObject != 0)
     {
         Object4* field18 = apThis->LightData_spBSLight_m_pObject;
-        if (_InterlockedDecrement((long*)&apThis->LightData_spBSLight_m_pObject->refCount) == 0)
+        if (_InterlockedDecrement((long*)&apThis->LightData_spBSLight_m_pObject->m_uiRefCount) == 0)
         {
             field18->DeleteThis();
         }
@@ -279,7 +279,7 @@ void MagicLight_dtor(MagicLight* apThis)
     if (apThis->LightData != 0)
     {
         Object3* lightData = apThis->LightData;
-        if (_InterlockedDecrement((long*)&apThis->LightData->refCount) == 0)
+        if (_InterlockedDecrement((long*)&apThis->LightData->m_uiRefCount) == 0)
         {
             lightData->DeleteThis();
         }
@@ -287,7 +287,7 @@ void MagicLight_dtor(MagicLight* apThis)
     if (apThis->pParent != 0)
     {
         Object2* parent = apThis->pParent;
-        if (_InterlockedDecrement((long*)&apThis->pParent->refCount) == 0)
+        if (_InterlockedDecrement((long*)&apThis->pParent->m_uiRefCount) == 0)
         {
             parent->DeleteThis();
         }
@@ -406,32 +406,32 @@ struct ResourceManager
     }
 };
 
-struct ResourceEntry
+struct BSResource_Entry
 {
     const void* dispatch;
-    uint32_t resourceId;
-    volatile uint32_t state;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
-struct ResourceHandle
+struct BSResource_RHandleType
 {
-    ResourceEntry* entry;
+    BSResource_Entry* pEntry;
 };
 
 struct ResourceVisitor;
 extern ResourceManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(ResourceCache* cache, ResourceEntry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(ResourceCache* cache, BSResource_Entry* entry);
 
-bool MagicLight_lambda_edec4906_operator_call(ResourceVisitor* visitor, const ResourceHandle& aHandle)
+bool MagicLight_lambda_edec4906_operator_call(ResourceVisitor* visitor, const BSResource_RHandleType& aHandle)
 {
-    ResourceEntry* entry = aHandle.entry;
+    BSResource_Entry* entry = aHandle.pEntry;
     ResourceManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    const uint32_t state = entry->state & 0x70000000;
+    const uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->Cache(), entry);
-        entry->state;
+        entry->Ctrl;
     }
     return true;
 }

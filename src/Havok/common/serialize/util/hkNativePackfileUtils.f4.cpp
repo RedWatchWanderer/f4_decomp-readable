@@ -53,7 +53,7 @@ public:
     }
 
     void* vtable;
-    void* m_jobQueue;
+    void* m_impl;
     int m_slabSize;
     void* m_cur;
     void* m_end;
@@ -178,7 +178,7 @@ public:
     }
 
     void* vtable;
-    void* m_jobQueue;
+    void* m_impl;
     int m_slabSize;
     void* m_cur;
     void* m_end;

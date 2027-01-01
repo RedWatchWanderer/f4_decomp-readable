@@ -17,17 +17,17 @@ public:
     uint8_t unknown000[0x10];
     int8_t m_indexType;
     uint8_t unknown011[0xf];
-    int m_numIndices16;
+    int m_indices16_m_size;
     uint8_t unknown024[0xc];
-    int m_numIndices32;
+    int m_indices32_m_size;
     uint8_t unknown034[0xc];
 };
 
 int hkxIndexBuffer::getNumTriangles() const
 {
-    int count = m_numIndices16;
+    int count = m_indices16_m_size;
     if (count == 0)
-        count = m_numIndices32;
+        count = m_indices32_m_size;
 
     switch (m_indexType)
     {

@@ -28,19 +28,19 @@ public:
     void InitializeData();
 
     unsigned char unknown020[0x8];
-    BGSStoryManagerBranchNode* parent;
-    BGSStoryManagerNodeBase* prevSibling;
-    uint32_t maxQuests;
-    uint32_t flags;
+    BGSStoryManagerBranchNode* pParent;
+    BGSStoryManagerNodeBase* pPrevSibling;
+    uint32_t iMaxQuests;
+    uint32_t iFlags;
 };
 
 void BGSStoryManagerNodeBase::InitializeData()
 {
     TESForm::InitializeData();
-    parent = 0;
-    prevSibling = 0;
-    maxQuests = 0;
-    flags = 0;
+    pParent = 0;
+    pPrevSibling = 0;
+    iMaxQuests = 0;
+    iFlags = 0;
 }
 }   // namespace ns_BGSStoryManagerNodeBase_InitializeData
 
@@ -91,17 +91,17 @@ public:
     void BGSStoryManagerNodeBase_ClearData();
 
     unsigned char unknown020[0x8];
-    BGSStoryManagerBranchNode* parent;
+    BGSStoryManagerBranchNode* pParent;
     unsigned char unknown030[0x10];
-    TESCondition conditions;
+    TESCondition Conditions;
 };
 
 void BGSStoryManagerNodeBase::BGSStoryManagerNodeBase_ClearData()
 {
     TESForm::ClearData();
-    conditions.ClearAllConditionItems();
-    if (!TESDataHandler::GetSingleton()->clearingData && TestFlag(3) && parent)
-        parent->RemoveChild(this, 0);
+    Conditions.ClearAllConditionItems();
+    if (!TESDataHandler::GetSingleton()->clearingData && TestFlag(3) && pParent)
+        pParent->RemoveChild(this, 0);
 }
 }   // namespace ns_BGSStoryManagerNodeBase_ClearData
 
@@ -112,9 +112,9 @@ struct BGSStoryManagerBranchNode;
 struct BGSStoryManagerNodeBase
 {
     uint8_t pad0[0x10];
-    uint32_t formFlags;
+    uint32_t iFormFlags;
     uint8_t pad14[0x6];
-    uint8_t formType;
+    uint8_t cFormType;
     uint8_t pad1b[0xd];
     BGSStoryManagerBranchNode* pParent;
     BGSStoryManagerNodeBase* pPrevSibling;
@@ -147,7 +147,7 @@ bool TESForm_IsDefaultForm(void*);
 
 void BGSStoryManagerNodeBase::InitItemImpl()
 {
-    if (((uint8_t)(this->formFlags >> 3) & 1) == 0)
+    if (((uint8_t)(this->iFormFlags >> 3) & 1) == 0)
     {
         TESCondition_InitItem(&this->Conditions, this);
         TESForm_SetInitialized(this, 1);
@@ -184,7 +184,7 @@ void BGSStoryManagerNodeBase::InitItemImpl()
         BGSStoryManagerBranchNode* parent = this->pParent;
         if (parent != 0)
         {
-            if (this->formType != 0x76)
+            if (this->cFormType != 0x76)
             {
                 int idx = -1;
                 uint32_t i = 0;

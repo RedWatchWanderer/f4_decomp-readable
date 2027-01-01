@@ -18,29 +18,29 @@ class SettingKey : public BSFixedString {
 };
 
 struct SettingMapEntry {
-    SettingKey key;
-    Setting *value;
-    SettingMapEntry() : value(0) {}
+    SettingKey K;
+    Setting *pV;
+    SettingMapEntry() : pV(0) {}
 };
 
 
 class SettingTree : public BSTObjectArenaHeapAlloc {
   public:
     struct Node {
-        SettingMapEntry entries[4];
-        Node *children[5];
-        unsigned size;
+        SettingMapEntry Entries[4];
+        Node *pNodes[5];
+        unsigned uiUsedEntries;
     };
     struct EntryAccum {
-        SettingMapEntry entry;
-        Node *right;
-        EntryAccum() : right(0) {}
+        SettingMapEntry Entry;
+        Node *pNode;
+        EntryAccum() : pNode(0) {}
     };
     struct NoOpFunctor {};
     struct PreviousValueInvokedDetect {
-        NoOpFunctor &previous;
-        unsigned countAdded;
-        PreviousValueInvokedDetect(NoOpFunctor &f) : previous(f), countAdded(1) {}
+        NoOpFunctor &rHandler;
+        unsigned uiUniqueKey;
+        PreviousValueInvokedDetect(NoOpFunctor &f) : rHandler(f), uiUniqueKey(1) {}
     };
     unsigned uiActiveEntry;
     unsigned uiAllocatedSize;
@@ -71,34 +71,34 @@ void SettingCollectionMap<Setting>::Add(Setting *apSetting) {
         SettingTree::Node *node = tree.pRoot;
         while (node) {
             unsigned low = 0;
-            unsigned count = node->size;
+            unsigned count = node->uiUsedEntries;
             unsigned high = count;
             while (low < high) {
                 unsigned mid = (low + high) >> 1;
                 const char *search = key.QString();
-                if (search <= node->entries[mid].key.QString())
+                if (search <= node->Entries[mid].K.QString())
                     high = mid;
                 else
                     low = mid + 1;
             }
-            if (high < count && node->entries[high].key.pData == key.pData)
+            if (high < count && node->Entries[high].K.pData == key.pData)
                 break;
-            node = node->children[high];
+            node = node->pNodes[high];
         }
         if (!node) {
             SettingTree::NoOpFunctor previous;
             if (!tree.pRoot) {
                 SettingTree::Node *node = tree.pAvailNodes;
                 if (node)
-                    tree.pAvailNodes = node->children[0];
+                    tree.pAvailNodes = node->pNodes[0];
                 else {
                     node = static_cast<SettingTree::Node *>(tree.Allocate(128));
                     tree.uiAllocatedSize += 4;
                 }
-                node->children[0] = 0;
-                node->size = 0;
+                node->pNodes[0] = 0;
+                node->uiUsedEntries = 0;
                 tree.pRoot = node;
-                tree.pRoot->children[0] = 0;
+                tree.pRoot->pNodes[0] = 0;
             }
             SettingTree::EntryAccum accum;
             SettingTree::Node *oldRoot = tree.pRoot;
@@ -108,21 +108,21 @@ void SettingCollectionMap<Setting>::Add(Setting *apSetting) {
             if (heightModified) {
                 SettingTree::Node *node = tree.pAvailNodes;
                 if (node)
-                    tree.pAvailNodes = node->children[0];
+                    tree.pAvailNodes = node->pNodes[0];
                 else {
                     node = static_cast<SettingTree::Node *>(tree.Allocate(128));
                     tree.uiAllocatedSize += 4;
                 }
-                node->children[0] = 0;
-                node->size = 0;
+                node->pNodes[0] = 0;
+                node->uiUsedEntries = 0;
 
-                ++node->size;
-                node->children[0] = oldRoot;
-                new (node->entries) SettingMapEntry(accum.entry);
-                node->children[1] = accum.right;
+                ++node->uiUsedEntries;
+                node->pNodes[0] = oldRoot;
+                new (node->Entries) SettingMapEntry(accum.Entry);
+                node->pNodes[1] = accum.pNode;
                 tree.pRoot = node;
             }
-            tree.uiActiveEntry += detector.countAdded;
+            tree.uiActiveEntry += detector.uiUniqueKey;
         }
     }
 }

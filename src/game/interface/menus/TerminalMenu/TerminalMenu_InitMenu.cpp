@@ -24,7 +24,7 @@ class TESFurniture : public TESBoundObject {};
 class BGSTerminal : public TESFurniture {
 public:
   struct MenuItem {
-    BGSLocalizedString displayText;
+    BGSLocalizedString ItemText;
   };
 };
 namespace Interface3D {
@@ -97,7 +97,7 @@ extern void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Value::ObjectInter
 
 class RefHandleUIData : public IUIMessageData {
 public:
-  RefHandle handle;
+  RefHandle hRef;
 };
 class TESFormUIData : public IUIMessageData {
 public:
@@ -154,8 +154,8 @@ template <class T> struct NiRect {
 extern NiRect<float> TerminalMenuUtils_RenderArea;
 // The screen visitor receives the menu and the address of the output pointer.
 struct ScreenSearch {
-  TerminalMenu *menu;
-  NiAVObject *&screen;
+  TerminalMenu *__this;
+  NiAVObject *&pscreen;
 };
 extern void BSVisit_TraverseScenegraphAVObjects_lambda_a6a7630a(NiAVObject *, const ScreenSearch &);
 struct MenuValue : Value {
@@ -180,9 +180,9 @@ public:
                            (Type & VTC_TypeMask) == VT_DisplayObject);
     }
   };
-  MenuRoot root;
-  Movie *movie;
-  BSFixedString rendererName;
+  MenuRoot MenuObj;
+  Movie *pUIMovie;
+  BSFixedString CustomRendererName;
   char menuState[0x1e8];
   BSSoundHandle hCharScrollLoop;
   unsigned eMode;
@@ -219,7 +219,7 @@ void TerminalMenu::InitMenu(IUIMessageData *apShowMessageData) {
   BSSoundHandle_IsValid(&hCharScrollLoop);
   if (RefHandleUIData *prefHandleData =
           dynamic_cast<RefHandleUIData *>(apShowMessageData)) {
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(prefHandleData->handle, TerminalMenuUtils_spTerminalRef);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(prefHandleData->hRef, TerminalMenuUtils_spTerminalRef);
   } else if (TESFormUIData *data =
                  dynamic_cast<TESFormUIData *>(apShowMessageData)) {
     if (data->form && data->form->cFormType == TERM_ID)
@@ -237,13 +237,13 @@ void TerminalMenu::InitMenu(IUIMessageData *apShowMessageData) {
   TerminalMenuUtils_bHolotapeButtonVisible = false;
   if (TerminalMenuUtils_spTerminalRef && TESFurniture_GetContainer(GetBaseObject(TerminalMenuUtils_spTerminalRef.get()))) {
     SetHolotape(CurrentHolotape());
-    BGSLocalizedString_SetString(&TerminalMenuUtils_holotapeMenuItemHandler.displayText, sPlayTape_uValue_str);
+    BGSLocalizedString_SetString(&TerminalMenuUtils_holotapeMenuItemHandler.ItemText, sPlayTape_uValue_str);
   } else
     SetHolotape(0);
-  rendererName = TerminalMenuUtils_spTerminalRef ? InterfaceStrings_QTerminalMenu() : PipboyManager_Get3DRendererName(BSTSingletonSDMBase_pinstanceS_PipboyManager);
-  Renderer *prenderer = Interface3D_Renderer_GetByName(rendererName);
+  CustomRendererName = TerminalMenuUtils_spTerminalRef ? InterfaceStrings_QTerminalMenu() : PipboyManager_Get3DRendererName(BSTSingletonSDMBase_pinstanceS_PipboyManager);
+  Renderer *prenderer = Interface3D_Renderer_GetByName(CustomRendererName);
   if (!prenderer) {
-    prenderer = Interface3D_Renderer_Create(rendererName, UIDP_STANDARD, 0, false);
+    prenderer = Interface3D_Renderer_Create(CustomRendererName, UIDP_STANDARD, 0, false);
     if (prenderer) {
       Interface3D_Renderer_Offscreen_SetRenderTargetSize(prenderer, Interface3D::OM_PIPBOY);
       Interface3D_Renderer_Offscreen_SetPostEffect(prenderer, Interface3D::PE_PIPBOY);
@@ -264,14 +264,14 @@ void TerminalMenu::InitMenu(IUIMessageData *apShowMessageData) {
       TerminalMenuUtils_RenderArea.Set(PowerArmor_QActorInPowerArmor(*pPlayer_2));
       BSUIMessageData_SendUIStringBoolMessage(InterfaceStrings_QPipboyMenu(), UIMT_UPDATE, InterfaceStrings_QTerminalRenderOverride(), true);
     }
-    Interface3D_Renderer_SetViewport(prenderer, *movie, TerminalMenuUtils_RenderArea);
+    Interface3D_Renderer_SetViewport(prenderer, *pUIMovie, TerminalMenuUtils_RenderArea);
   }
   AutoLoadHolotape =
       TerminalMenuUtils_spTerminalRef &&
       Keywords(TerminalMenuUtils_spTerminalRef.get()).HasKeyword(AutoLoadHolotape_DO_pForm, 0) &&
       CurrentHolotape();
   MenuValue intro(AutoLoadHolotape);
-  root.Invoke("RegisterTerminalElements", &intro, 1);
+  MenuObj.Invoke("RegisterTerminalElements", &intro, 1);
   if (AutoLoadHolotape)
     TerminalMenu_SetMode(this, 6);
 }

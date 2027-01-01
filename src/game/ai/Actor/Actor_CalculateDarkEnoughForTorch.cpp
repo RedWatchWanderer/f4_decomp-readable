@@ -57,7 +57,7 @@ extern void AIProcess_ForEachEquippedItem_lambda_5a7c05b1(AIProcess*, unsigned c
 extern void AIProcess_SetTorchEvalTimer(AIProcess*, float);
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern float Calendar_GetHour(const Calendar*);
-struct SkyColor { float red, green, blue; };
+struct SkyColor { float r, g, b; };
 struct Sky {
     char skyState[0xcc];
     SkyColor ambient;
@@ -97,10 +97,10 @@ bool CalculateDarkEnoughForTorch(Actor* actor) {
     } else {
         SkyColor color = tes_2->pSky->ambient;
         if (hour > 20.0f || !(hour >= 6.0f)) {
-            if (!(color.red + color.green + color.blue - fvalnightvision >= fTorchLightLevelNight_uValue_str))
+            if (!(color.r + color.g + color.b - fvalnightvision >= fTorchLightLevelNight_uValue_str))
                 dark = true;
         } else {
-            if (!(color.red + color.green + color.blue - fvalnightvision >= fTorchLightLevelMorning_uValue_str))
+            if (!(color.r + color.g + color.b - fvalnightvision >= fTorchLightLevelMorning_uValue_str))
                 dark = true;
         }
     }

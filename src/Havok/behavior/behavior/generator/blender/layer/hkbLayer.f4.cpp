@@ -86,13 +86,13 @@ class hkbBindable : public hkReferencedObject {
 public:
     hkbBindable(const hkbBindable& other) :
         hkReferencedObject(other), m_variableBindingSet(other.m_variableBindingSet), m_areBindablesCached(false),
-        m_hasEnableChanges(false)
+        m_hasEnableChanged(false)
     {
     }
     hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
     hkArray<hkbBindable*> m_cachedBindables;               // +18
     bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanges;                               // +29
+    bool m_hasEnableChanged;                               // +29
 };
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
 class hkbGenerator : public hkReferencedObject {

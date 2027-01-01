@@ -19,17 +19,17 @@ public:
     float fDynamicHeightRatio;         // 0xf8c
     float fLowestWidthRatio;           // 0xf90
     float fLowestHeightRatio;          // 0xf94
-    float fRatioIncreasePerFrame;      // 0xf98
-    float fRatioDecreasePerFrame;      // 0xf9c
-    float fMotionTolerance;            // 0xfa0
-    bool bIncreasing;                  // 0xfa4
-    bool bUseLowest;                   // 0xfa5
-    bool bIncreaseOnlyWhenMoving;      // 0xfa6
-    bool bEnabled;                     // 0xfa7
-    bool bResolutionScaled;            // 0xfa8
-    unsigned int uiFramesBetweenIncrease;   // 0xfac
-    unsigned int uiFrameCount;         // 0xfb0
-    unsigned int uiForceFullResolution;     // 0xfb4
+    float fRatioIncreasePerSeconds;      // 0xf98
+    float fRatioDecreasePerSeconds;      // 0xf9c
+    float fMovementDelta;            // 0xfa0
+    bool bIncreaseResolution;                  // 0xfa4
+    bool bFreezeResolution;                   // 0xfa5
+    bool bUpdateResolutionOnlyWhenMoving;      // 0xfa6
+    bool bUseDynamicResolutionViewportAsDefaultViewport;                     // 0xfa7
+    bool bIsDynamicResolutionCurrentlyActivated;            // 0xfa8
+    unsigned int iNbFramePause;   // 0xfac
+    unsigned int iNbFramesSinceLastIncrease;         // 0xfb0
+    unsigned int uiDynamicResolutionDisabled;     // 0xfb4
 };
 }
 
@@ -51,29 +51,29 @@ inline float QuantizeRatio(float afRatio)
 void BSGraphics::RenderTargetManager::UpdateDynamicResolution(const NiPoint3& aCurrentWorldPos, const NiPoint3& aPreviousWorldPos,
                                                     const NiPoint3& aCurrentWorldDir, const NiPoint3& aPreviousWorldDir)
 {
-    if (uiForceFullResolution) {
+    if (uiDynamicResolutionDisabled) {
         fDynamicHeightRatio = 1.0f;
         fDynamicWidthRatio = 1.0f;
-        bIncreasing = true;
+        bIncreaseResolution = true;
     } else {
         bool isMoving = false;
-        if (!IsWithinTolerance(aCurrentWorldPos, aPreviousWorldPos, fMotionTolerance) ||
-            !IsWithinTolerance(aCurrentWorldDir, aPreviousWorldDir, fMotionTolerance * 0.05f))
+        if (!IsWithinTolerance(aCurrentWorldPos, aPreviousWorldPos, fMovementDelta) ||
+            !IsWithinTolerance(aCurrentWorldDir, aPreviousWorldDir, fMovementDelta * 0.05f))
             isMoving = true;
-        if (!bUseLowest) {
-            if (bIncreasing) {
-                if (uiFrameCount >= uiFramesBetweenIncrease && (!bIncreaseOnlyWhenMoving || isMoving)) {
-                    fDynamicHeightRatio = QuantizeRatio(fDynamicHeightRatio + fRatioIncreasePerFrame);
-                    fDynamicWidthRatio = QuantizeRatio(fDynamicWidthRatio + fRatioIncreasePerFrame);
+        if (!bFreezeResolution) {
+            if (bIncreaseResolution) {
+                if (iNbFramesSinceLastIncrease >= iNbFramePause && (!bUpdateResolutionOnlyWhenMoving || isMoving)) {
+                    fDynamicHeightRatio = QuantizeRatio(fDynamicHeightRatio + fRatioIncreasePerSeconds);
+                    fDynamicWidthRatio = QuantizeRatio(fDynamicWidthRatio + fRatioIncreasePerSeconds);
                     fDynamicHeightRatio = fDynamicHeightRatio > 1.0f ? 1.0f : fDynamicHeightRatio;
                     fDynamicWidthRatio = fDynamicWidthRatio > 1.0f ? 1.0f : fDynamicWidthRatio;
-                    uiFrameCount = 0;
+                    iNbFramesSinceLastIncrease = 0;
                 } else {
-                    ++uiFrameCount;
+                    ++iNbFramesSinceLastIncrease;
                 }
             } else {
-                fDynamicHeightRatio -= fRatioDecreasePerFrame;
-                fDynamicWidthRatio -= fRatioDecreasePerFrame;
+                fDynamicHeightRatio -= fRatioDecreasePerSeconds;
+                fDynamicWidthRatio -= fRatioDecreasePerSeconds;
                 fDynamicHeightRatio = QuantizeRatio(fDynamicHeightRatio < fLowestHeightRatio ? fLowestHeightRatio
                                                                                              : fDynamicHeightRatio);
                 fDynamicWidthRatio = QuantizeRatio(fDynamicWidthRatio < fLowestWidthRatio ? fLowestWidthRatio
@@ -84,7 +84,7 @@ void BSGraphics::RenderTargetManager::UpdateDynamicResolution(const NiPoint3& aC
             fDynamicWidthRatio = QuantizeRatio(fLowestWidthRatio);
         }
     }
-    bResolutionScaled = fDynamicHeightRatio != 1.0f || fDynamicWidthRatio != 1.0f;
+    bIsDynamicResolutionCurrentlyActivated = fDynamicHeightRatio != 1.0f || fDynamicWidthRatio != 1.0f;
 }
 
 // @f4 0x141d31df0

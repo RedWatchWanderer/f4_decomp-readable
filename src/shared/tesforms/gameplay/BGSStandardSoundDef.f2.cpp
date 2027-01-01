@@ -154,8 +154,8 @@ class BGSStandardSoundDef : public BGSSoundDescriptor
 {
     struct FileArray
     {
-        BSResource::ID* data;
-        unsigned int capacity;
+        BSResource::ID* pBuffer;
+        unsigned int iAllocSize;
         unsigned int unknown00c;
         BSTArrayBase base;
     };
@@ -184,7 +184,7 @@ bool BGSStandardSoundDef::DoResolve(BSISoundDescriptor::Resolution& arResolution
 
     arResolution.uiAlternateID = uiAlternateID;
 
-    const BSResource::ID& file = FileA.data[index];
+    const BSResource::ID& file = FileA.pBuffer[index];
     arResolution.File.uiDir = file.uiDir;
     arResolution.File.setFileID(file.fileID());
 

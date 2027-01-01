@@ -77,9 +77,9 @@ public:
     static void* operator new(size_t size) {
         return MemoryManager::Instance().Allocate(size, 0, false);
     }
-    void IncRef() { _InterlockedIncrement(&refs); }
+    void IncRef() { _InterlockedIncrement(&uiRefCount); }
     void DecRef() {
-        if (_InterlockedDecrement(&refs) == 0)
+        if (_InterlockedDecrement(&uiRefCount) == 0)
             BSActorPathingMessageQueue_scalar_deleting_dtor(this, 1);
     }
     struct Messages {
@@ -94,9 +94,9 @@ public:
             lockCount = 0;
         }
     };
-    BSActorPathingMessageQueue() : refs(0), MessagesALock() {}
+    BSActorPathingMessageQueue() : uiRefCount(0), MessagesALock() {}
 
-    long refs;
+    long uiRefCount;
     Messages MessagesA;
     QueueLock MessagesALock;
 };
@@ -134,7 +134,7 @@ public:
 
     BSTSmartPointer<BSActorPathingMessageQueue, BSTSmartPointerIntrusiveRefCount> spMessageQueue;
     BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;
-    bool bPathBuilt;
+    bool bWaitingForPathResult;
 };
 
 // src: PC_PDB_2019 0x14000c5a0
@@ -152,7 +152,7 @@ bool BGSDeferredPathHelper::BuildDeferredPath(Actor& arActor, const BSTSmartPoin
         if (!spMessageQueue.pObject)
             spMessageQueue = new BSActorPathingMessageQueue();
         if (GetPathManager()->BuildPath(arspRequest, spMessageQueue, true)) {
-            bPathBuilt = true;
+            bWaitingForPathResult = true;
             spRequest = arspRequest.pObject;
             bResult = true;
             return bResult;
@@ -179,14 +179,14 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
     uint8_t pad00[0x18];
-    StreamRequest* pNextDead;
+    StreamRequest* pRight; // here a list link: next dead
     uint8_t pad20[0x10];
-    StreamRequest** ppSlot;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 };
 
@@ -230,13 +230,13 @@ extern void BSResource_Streamer_ScheduleRequest_NiNode(void* streamer, BSResourc
 namespace BSResource {
 
 struct Streamer {
-    StreamRequest* aTable[0x2000];
+    StreamRequest* pTableA[0x2000];
     uint8_t padTable[0x40000];
     uint8_t kQueue[0x38400];
-    LightLock kLock;
+    LightLock SchedProtect;
     uint8_t padLock[0x94];
-    StreamRequest* pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pTombstone;
+    uint32_t TableActive;
 
     bool ConsumeToSchedule(StreamRequest** appDeadHead);
 };
@@ -244,14 +244,14 @@ struct Streamer {
 // Drains pending stream requests from the lockless queue and schedules active entries.
 // src: PC_PDB_2019 0x14000dd90
 bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
-    AutoLightLock guard(kLock);
+    AutoLightLock guard(SchedProtect);
     bool bScheduled = false;
 
     for (StreamRequest* preq = BSTLocklessQueue_PtrMultiProdCons_Next_NiNode(kQueue); preq != 0; preq = BSTLocklessQueue_PtrMultiProdCons_Next_NiNode(kQueue)) {
         _mm_mfence();
         Entry* pEntry = preq->pEntry;
         if (pEntry) {
-            uint32_t state = pEntry->uiState & 0x70000000;
+            uint32_t state = pEntry->Ctrl & 0x70000000;
             if (state != 0x30000000 && state != 0x40000000 && state != 0x50000000) {
                 BSResource_Streamer_ScheduleRequest_NiNode(this, preq);
                 uint32_t idx = (uint32_t)(((uintptr_t)preq->pEntry >> 4) & 0x1fff);
@@ -261,22 +261,22 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
                     if (probes == 0) {
                         break;
                     }
-                    StreamRequest* cur = aTable[idx];
-                    if (!cur || cur == pSentinel) {
+                    StreamRequest* cur = pTableA[idx];
+                    if (!cur || cur == pTombstone) {
                         slot = idx;
                     }
                     idx = (idx * 5 + 1) & 0x1fff;
                     --probes;
                 } while (slot == 0x2000);
                 bScheduled = true;
-                StreamRequest** ppSlot = &aTable[slot];
-                preq->ppSlot = ppSlot;
+                StreamRequest** ppSlot = &pTableA[slot];
+                preq->ppTableSlot = ppSlot;
                 *ppSlot = preq;
-                ++uiActiveCount;
+                ++TableActive;
                 continue;
             }
         }
-        preq->pNextDead = *appDeadHead;
+        preq->pRight = *appDeadHead;
         *appDeadHead = preq;
     }
 
@@ -295,10 +295,10 @@ extern void MemoryManager_UpdateInitState(char * apInstanceBuffer, unsigned int 
 class BSPathingSolution;
 extern void BSPathingSolution_dtor(BSPathingSolution*);
 class BSPathingSolution {
-    long refCount;
+    long uiRefCount;
 public:
     void DecRef() {
-        if (_InterlockedDecrement(&refCount) == 0) {
+        if (_InterlockedDecrement(&uiRefCount) == 0) {
             BSPathingSolution_dtor(this);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
@@ -399,15 +399,15 @@ struct ArgsFlags
 struct CArgs
 {
     CArgs() :
-        lodMult(0),
-        loadLevel(0)
+        UserArgs_eLODFadeMult(0),
+        UserArgs_uiLoadLevel(0)
     {
     }
 
-    uint32_t lodMult;
-    uint32_t loadLevel;
+    uint32_t UserArgs_eLODFadeMult;
+    uint32_t UserArgs_uiLoadLevel;
     ArgsFlags flags;
-    BSFixedString texturePath;
+    BSFixedString NameText;
 };
 
 struct Entry;
@@ -430,7 +430,7 @@ public:
     BSFixedString();
     ~BSFixedString();
     const char* QString() const;
-    void* data;
+    void* pData;
 };
 
 
@@ -446,14 +446,14 @@ struct BSTSmartPointerIntrusiveRefCount {
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : _p(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer() {
-        if (_p) {
-            RefManager::Release(_p);
+        if (pPtr) {
+            RefManager::Release(pPtr);
         }
     }
-    T* operator->() const { return _p; }
-    T* _p;
+    T* operator->() const { return pPtr; }
+    T* pPtr;
 };
 
 namespace BSResource {
@@ -598,7 +598,7 @@ struct EntryDBBase : public EntryDBBaseUtil, public Traits::UDBTraits {
 
     __declspec(align(128)) uint64_t ECache[16];
     uint64_t EStreamer[69792];
-    EntryBucketQueue<EntryType, 512> LoadQueue;
+    EntryBucketQueue<EntryType, 512> ReleaseQueue;
 
 private:
     bool LoadEntryFromQueue(EntryType* apEntry, const typename Traits::CArgs& arArgs, bool abSkipIfBusy);
@@ -617,7 +617,7 @@ bool BSResource::EntryDBBase<
     bool bLoaded = false;
     LoadFromQueueAction eaction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
     if (eaction == ::BSResource::EntryDBBaseUtil_LoadFromQueueAction::LFQA_RELEASE) {
-        LoadQueue.Push(apEntry);
+        ReleaseQueue.Push(apEntry);
     } else if (eaction == kLoad) {
         BSFixedString streamName;
         if (!pName && pcurr->DoGetName(streamName)) {
@@ -625,7 +625,7 @@ bool BSResource::EntryDBBase<
         }
         BSModelDB::DBTraits::Create(pcurr, pName, arArgs.UserArgs, apEntry->Data, apEntry->UserFlags);
         if (PostLoadEntryFromQueueAction(apEntry) == ::BSResource::EntryDBBaseUtil_LoadFromQueueAction::LFQA_RELEASE) {
-            LoadQueue.Push(apEntry);
+            ReleaseQueue.Push(apEntry);
         }
         bLoaded = true;
     }
@@ -669,9 +669,9 @@ template <class HandleT, uint32_t M>
 struct StreamerTraits {
     struct StreamRequest {
         uint8_t unk00[0x18];
-        StreamRequest* pNext;
+        StreamRequest* pRight; // here a list link: next
         uint8_t unk20[0x18];
-        HandleT hEntry;
+        HandleT pEntry;
     };
 };
 typedef Entry<NiPointer<NiNode>, EntryDBTraits<BSModelDB::DBTraits, EntryDB<BSModelDB::DBTraits> >::CArgs> TargetEntry;
@@ -723,8 +723,8 @@ public:
 
     __forceinline void ReleaseRequestImpl(ReqT* apReq) {
         BSResource::TargetHandle hTmp;
-        hTmp.pEntry = apReq->hEntry.pEntry;
-        apReq->hEntry.pEntry = 0;
+        hTmp.pEntry = apReq->pEntry.pEntry;
+        apReq->pEntry.pEntry = 0;
         uint32_t uiIdx = static_cast<uint32_t>(apReq - aRequests);
         aArgs[uiIdx].~RequestArgs();
         kFreeQueue.Add(apReq);
@@ -742,7 +742,7 @@ void BSResource::Streamer<BSResource::TargetHandle, 4096>::ReleaseRequestList(
     typedef BSResource::StreamerTraits<BSResource::TargetHandle, 4096>::StreamRequest ReqT;
     ReqT* pCur = apHead;
     while (pCur) {
-        ReqT* pNext = pCur->pNext;
+        ReqT* pNext = pCur->pRight;
         ReleaseRequestImpl(pCur);
         pCur = pNext;
     }

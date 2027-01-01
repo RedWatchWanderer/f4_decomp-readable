@@ -13,7 +13,7 @@ extern bool BSNavmeshMath_IsPointInsideTriangle(const NiPoint3 &aTriVert1Loc, co
 class BSNavmeshBounds {
 public:
   struct NavMeshBoundsTriangle {
-    unsigned short indices[3];
+    unsigned short Vertices[3];
   };
   NiPoint3 BoundingBoxMin, BoundingBoxMax;
   NavMeshBoundsTriangle *pTriangles;
@@ -34,9 +34,9 @@ bool BSNavmeshBounds::IsPointInBounds(const NiPoint3 &aPoint) const {
     bResult = false;
     for (unsigned int i = 0; i < uiNumTriangles && !bResult; ++i) {
       const NavMeshBoundsTriangle &tri = pTriangles[i];
-      const NiPoint3 &rTriVert1 = pVertices[tri.indices[0]];
-      const NiPoint3 &rTriVert2 = pVertices[tri.indices[1]];
-      const NiPoint3 &rTriVert3 = pVertices[tri.indices[2]];
+      const NiPoint3 &rTriVert1 = pVertices[tri.Vertices[0]];
+      const NiPoint3 &rTriVert2 = pVertices[tri.Vertices[1]];
+      const NiPoint3 &rTriVert3 = pVertices[tri.Vertices[2]];
       bResult = BSNavmeshMath_IsPointInsideTriangle(rTriVert1, rTriVert2, rTriVert3, aPoint, zdiff, 180.0f, 64.0f);
     }
   }
@@ -67,10 +67,10 @@ extern bool BSNavmeshMath_IsPointInsideTriangle(const NiPoint3 &, const NiPoint3
 extern void BSNavmeshMath_ProjectPointOntoSegment(const NiPoint3 &, const NiPoint3 &, const NiPoint3 &,
                           NiPoint3 &);
 struct NavMeshBoundsTriangle {
-  unsigned short index[3];
+  unsigned short Vertices[3];
 };
 struct BSNavmeshBounds {
-  NiPoint3 low, high;
+  NiPoint3 BoundingBoxMin, BoundingBoxMax;
   const NavMeshBoundsTriangle *pTriangles;
   const NiPoint3 *pVertices;
   unsigned short uiNumTriangles;
@@ -82,10 +82,10 @@ NiPoint3 BSNavmeshBounds::BSNavmeshBounds_DistanceFromPointToBounds(const NiPoin
     float fbestDistanceSqr = FLT_MAX;
     for (unsigned i = 0; i < uiNumTriangles; ++i) {
       const NavMeshBoundsTriangle &tri = pTriangles[i];
-      NiPoint3 TriVerts[3] = {pVertices[tri.index[0]], pVertices[tri.index[1]],
-                             pVertices[tri.index[2]]};
+      NiPoint3 TriVerts[3] = {pVertices[tri.Vertices[0]], pVertices[tri.Vertices[1]],
+                             pVertices[tri.Vertices[2]]};
       float zdiff;
-      float maxzdelta = high.z - low.z;
+      float maxzdelta = BoundingBoxMax.z - BoundingBoxMin.z;
       if (BSNavmeshMath_IsPointInsideTriangle(TriVerts[0], TriVerts[1], TriVerts[2], aPoint, zdiff, maxzdelta,
                         maxzdelta))
         return NiPoint3(0, 0, zdiff);
@@ -104,26 +104,26 @@ NiPoint3 BSNavmeshBounds::BSNavmeshBounds_DistanceFromPointToBounds(const NiPoin
     }
     return bestPoint - aPoint;
   }
-  if (aPoint.x >= low.x && aPoint.x <= high.x && aPoint.y >= low.y &&
-      aPoint.y <= high.y && aPoint.z >= low.z && aPoint.z <= high.z)
+  if (aPoint.x >= BoundingBoxMin.x && aPoint.x <= BoundingBoxMax.x && aPoint.y >= BoundingBoxMin.y &&
+      aPoint.y <= BoundingBoxMax.y && aPoint.z >= BoundingBoxMin.z && aPoint.z <= BoundingBoxMax.z)
     return NiPoint3_ZERO;
   NiPoint3 retVal;
-  if (aPoint.x > high.x)
-    retVal.x = aPoint.x - high.x;
-  else if (aPoint.x < low.x)
-    retVal.x = aPoint.x - low.x;
+  if (aPoint.x > BoundingBoxMax.x)
+    retVal.x = aPoint.x - BoundingBoxMax.x;
+  else if (aPoint.x < BoundingBoxMin.x)
+    retVal.x = aPoint.x - BoundingBoxMin.x;
   else
     retVal.x = 0.f;
-  if (aPoint.y > high.y)
-    retVal.y = aPoint.y - high.y;
-  else if (aPoint.y < low.y)
-    retVal.y = aPoint.y - low.y;
+  if (aPoint.y > BoundingBoxMax.y)
+    retVal.y = aPoint.y - BoundingBoxMax.y;
+  else if (aPoint.y < BoundingBoxMin.y)
+    retVal.y = aPoint.y - BoundingBoxMin.y;
   else
     retVal.y = 0.f;
-  if (aPoint.z > high.z)
-    retVal.z = aPoint.z - high.z;
-  else if (aPoint.z < low.z)
-    retVal.z = aPoint.z - low.z;
+  if (aPoint.z > BoundingBoxMax.z)
+    retVal.z = aPoint.z - BoundingBoxMax.z;
+  else if (aPoint.z < BoundingBoxMin.z)
+    retVal.z = aPoint.z - BoundingBoxMin.z;
   else
     retVal.z = 0.f;
   return retVal;

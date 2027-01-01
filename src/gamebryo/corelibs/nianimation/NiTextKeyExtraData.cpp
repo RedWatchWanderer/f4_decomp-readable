@@ -29,9 +29,9 @@ struct Element {
 // Owner of the element block.  src: reasoned name
 struct Obj {
     char pad000[0x18];
-    uint32_t count;     // +0x18
+    uint32_t m_uiNumKeys;     // +0x18
     char pad01c[4];
-    Element* data;      // +0x20
+    Element* m_pKeys;      // +0x20
 };
 
 // Applies the argument to every element of the block.  src: reasoned name
@@ -40,8 +40,8 @@ bool NiTextKeyExtraData_RegisterStreamables(Obj* self, void* stream)
     if (!NiExtraData_RegisterStreamables(self, stream))
         return false;
 
-    for (uint32_t uiI = 0; uiI < self->count; ++uiI)
-        NiTextKey_RegisterStreamables(&self->data[uiI], stream);
+    for (uint32_t uiI = 0; uiI < self->m_uiNumKeys; ++uiI)
+        NiTextKey_RegisterStreamables(&self->m_pKeys[uiI], stream);
     return true;
 }
 
@@ -57,36 +57,36 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
 struct PairStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    PairBinaryStream* m_pkIstr;   // 398
+    PairBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    PairBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->DoWrite(&value, sizeof(T));
+    PairBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
 }
 
 // src: modding community (Gamebryo NiTextKey: a time and a string, 0x10 bytes)
 struct TextKeySaveKey {
-    float time;
+    float m_fTime;
     uint32_t pad04;
-    const char* text;
+    const char* m_kText;
 };
 
 void NiTextKey_SaveBinary(TextKeySaveKey* key, PairStream& stream);  // NiTextKey::SaveBinary
@@ -95,10 +95,10 @@ void NiTextKey_SaveBinary(TextKeySaveKey* key, PairStream& stream);  // NiTextKe
 struct TextKeyExtraDataSaveView {
     void* vtable;
     void* unk08;
-    void* unk10;
-    uint32_t numKeys;       // 18
+    void* m_kName;
+    uint32_t m_uiNumKeys;       // 18
     uint32_t unk1C;
-    TextKeySaveKey* keys;   // 20
+    TextKeySaveKey* m_pKeys;   // 20
 };
 
 void NiExtraData_SaveBinary(TextKeyExtraDataSaveView* data, PairStream& stream);  // NiExtraData::SaveBinary
@@ -108,9 +108,9 @@ void NiExtraData_SaveBinary(TextKeyExtraDataSaveView* data, PairStream& stream);
 void SaveBinary(TextKeyExtraDataSaveView* data, PairStream& stream)
 {
     NiExtraData_SaveBinary(data, stream);
-    PairSaveBinary(stream, data->numKeys);
-    for (unsigned int uiI = 0; uiI < data->numKeys; ++uiI) {
-        NiTextKey_SaveBinary(&data->keys[uiI], stream);
+    PairSaveBinary(stream, data->m_uiNumKeys);
+    for (unsigned int uiI = 0; uiI < data->m_uiNumKeys; ++uiI) {
+        NiTextKey_SaveBinary(&data->m_pKeys[uiI], stream);
     }
 }
 
@@ -315,28 +315,28 @@ bool NiTextKeyExtraData_KeepForExporterOnly(const NiTextKeyExtraData*)
 // @f4 0x141c46fe0  gamebryo/corelibs/nianimation/NiTextKeyExtraData.inl:36
 struct Record
 {
-    unsigned __int64 field00, field08, field10;
-    unsigned int value;
+    unsigned __int64 field00, field08, m_kName;
+    unsigned int m_uiNumKeys;
     unsigned int field1c;
-    void* object;
+    void* m_pKeys;
 };
 
 // src: reasoned - assigns the record's 32-bit value and pointer.
 void SetRecordValueAndPointer(Record* record, void* pKeys, unsigned int uiNumKeys)
 {
-    record->value = uiNumKeys;
-    record->object = pKeys;
+    record->m_uiNumKeys = uiNumKeys;
+    record->m_pKeys = pKeys;
 }
 
 // @f4 0x141c46ff0  gamebryo/corelibs/nianimation/NiTextKey.inl:21
 struct Self {
-    float value;
+    float m_fTime;
 };
 
 // src: reasoned - float field setter at offset 0
 void NiTextKey_SetTime(Self* self, float fTime)
 {
-    self->value = fTime;
+    self->m_fTime = fTime;
 }
 
 // @f4 0x142af1d10  gamebryo/corelibs/nianimation/NiTextKeyExtraData.cpp:20

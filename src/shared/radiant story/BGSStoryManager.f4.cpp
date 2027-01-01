@@ -104,7 +104,7 @@ BGSStoryManager::BGSStoryManager() : pRoot(0), pVisitor(0), iNextQueryID(1), pLo
 
 // @f4 0x1407eebe0  shared/radiant story/BGSStoryManager.cpp:181
 namespace ns_BGSStoryManager_AddLogEntry {
-class BGSStoryEvent { public: unsigned eventID, eventIndex; };
+class BGSStoryEvent { public: unsigned uiID, uiIndex; };
 class BGSRegisteredStoryEvent;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -145,7 +145,7 @@ public:
 // src: PC_PDB_2019 0x1407eebe0
 void BGSStoryManager::AddLogEntry(LOG_ENTRY_TYPE aeType, const BGSStoryEvent *apEvent, BGSStoryManagerTreeForm *apForm,
                                   BGSStoryManagerNodeBase *apParentForm, bool abConsumedEvent, float afTimePassed, float afTimeUntilReset) {
-  if (!bEnableStoryManagerLogging_uValue_str || !apEvent || (iStoryManagerLoggingEvent_uValue_str != -1 && static_cast<unsigned>(iStoryManagerLoggingEvent_uValue_str) != apEvent->eventIndex))
+  if (!bEnableStoryManagerLogging_uValue_str || !apEvent || (iStoryManagerLoggingEvent_uValue_str != -1 && static_cast<unsigned>(iStoryManagerLoggingEvent_uValue_str) != apEvent->uiIndex))
     return;
   char cbuf[1024];
   cbuf[0] = 0;
@@ -159,10 +159,10 @@ void BGSStoryManager::AddLogEntry(LOG_ENTRY_TYPE aeType, const BGSStoryEvent *ap
   switch (aeType) {
   case StartEvent: {
     char peventbuf[1024];
-    unsigned eventIndex = apEvent->eventIndex;
+    unsigned eventIndex = apEvent->uiIndex;
     const BGSRegisteredStoryEvent *peventData = BGSStoryEventManager_GetEventData(&BSTSingletonImplicit_BGSStoryEventManager_QInstance(), eventIndex);
     BGSStoryEventManager_BuildDisplayStringForEvent(&BSTSingletonImplicit_BGSStoryEventManager_QInstance(), peventbuf, sizeof(peventbuf), *apEvent);
-    unsigned eventID = apEvent->eventID;
+    unsigned eventID = apEvent->uiID;
     FormatTextBuffer(cbuf, sizeof(cbuf), "Started processing event %08X: %s - %s\r\n", eventID, BGSRegisteredStoryEvent_QName(peventData), peventbuf);
     break;
   }

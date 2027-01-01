@@ -91,8 +91,8 @@ struct Other {
 
 class Owner {
 public:
-    Node* root;    // +0x00
-    float* pval;            // +0x08
+    Node* apActor;    // +0x00
+    float* ftime;            // +0x08
 
     int CombatAIFormulas_Ranged_lambda_c794d273_operator_call(Other* o);
 };
@@ -101,9 +101,9 @@ extern float CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT(void*, Othe
 
 int Owner::CombatAIFormulas_Ranged_lambda_c794d273_operator_call(Other* arEquippedWeapon)
 {
-    float fweaponReloadTime = CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT(root->f00, arEquippedWeapon, arEquippedWeapon->f18);
-    float cur = *pval;
-    *pval = (cur < fweaponReloadTime) ? cur : fweaponReloadTime;
+    float fweaponReloadTime = CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT(apActor->f00, arEquippedWeapon, arEquippedWeapon->f18);
+    float cur = *ftime;
+    *ftime = (cur < fweaponReloadTime) ? cur : fweaponReloadTime;
     return BSContainer::Continue;
 }
 }   // namespace ns_CombatAIFormulas_Ranged_lambda_c794d273_operator_call
@@ -122,21 +122,21 @@ struct ActorHolder {
 };
 
 struct Context {
-    ActorHolder* pActorHolder;
-    float* pMinTime;
+    ActorHolder* apActor;
+    float* ftime;
 };
 
 struct Functor {
-    Context* pContext;
+    Context* arFunctor;
 };
 
 float CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT(Actor* apActor, const WeaponEntry& arWeapon, uint32_t auiEquipIndex);
 
 int32_t CombatAIFormulas_Ranged_lambda_4a42bf54_operator_call(const Functor* apFunctor, const WeaponEntry& arEquippedItem)
 {
-    Context* pContext = apFunctor->pContext;
-    float fTime = CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT(pContext->pActorHolder->pActor, arEquippedItem, arEquippedItem.uiEquipIndex);
-    float* pMinTime = pContext->pMinTime;
+    Context* pContext = apFunctor->arFunctor;
+    float fTime = CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT(pContext->apActor->pActor, arEquippedItem, arEquippedItem.uiEquipIndex);
+    float* pMinTime = pContext->ftime;
     *pMinTime = (*pMinTime < fTime) ? *pMinTime : fTime;
     return BSContainer::Continue;
 }

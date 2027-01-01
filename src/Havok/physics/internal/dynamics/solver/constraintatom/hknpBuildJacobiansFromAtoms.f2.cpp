@@ -552,31 +552,31 @@ class hkpConstraintQueryIn;
 class hkpConstraintQueryOut
 {
 public:
-    hkPadSpu<hkUint8*> jacobians;
-    hkPadSpu<hkUint8*> runtime;
+    hkPadSpu<hkUint8*> m_jacobianSchemas;
+    hkPadSpu<hkUint8*> m_constraintRuntime;
 };
 
 // Field names below are guesses from how this function uses them.
 struct hkpLinMotorConstraintAtom
 {
-    hkUint16 type;
-    hkBool enabled;
-    hkUint8 axis;
-    hkInt16 initializedOffset;
-    hkInt16 previousTargetPositionOffset;
-    hkReal targetPosition;
-    hkpConstraintMotor* motor;
+    hkUint16 m_type;
+    hkBool m_isEnabled;
+    hkUint8 m_motorAxis;
+    hkInt16 m_initializedOffset;
+    hkInt16 m_previousTargetPositionOffset;
+    hkReal m_targetPosition;
+    hkpConstraintMotor* m_motor;
 };
 
 // Type names MotorInput/MotorOutput are guesses (pdb locals motorIn/motorOut).
 class MotorInput
 {
 public:
-    hkReal fUnknown00;   // meaning unknown: written by the begin-Jacobian call
-    const hkpConstraintQueryIn* queryIn;
-    hkpSolverResults previousResults;
-    hkReal targetChange;
-    hkReal distanceToTarget;
+    hkReal m_effMass;   // meaning unknown: written by the begin-Jacobian call
+    const hkpConstraintQueryIn* m_stepInfo;
+    hkpSolverResults m_lastResults;
+    hkReal m_deltaTarget;
+    hkReal m_positionError;
 };
 
 class MotorOutput
@@ -609,11 +609,11 @@ extern "C" void hk1dLinearVelocityMotorCommitJacobian(MotorOutput& motorOut, con
 
 inline void hkSkipSolverResults(hkpConstraintQueryOut& out)
 {
-    SkippedResultsSchema* schema = reinterpret_cast<SkippedResultsSchema*>(out.jacobians.val());
+    SkippedResultsSchema* schema = reinterpret_cast<SkippedResultsSchema*>(out.m_jacobianSchemas.val());
     schema->numResults = 2;
     schema->value += FLT_EPSILON;
     schema->schemaType = 3;
-    out.jacobians = reinterpret_cast<hkUint8*>(schema + 1);
+    out.m_jacobianSchemas = reinterpret_cast<hkUint8*>(schema + 1);
 }
 
 namespace NpJacobianBuilder
@@ -624,44 +624,44 @@ namespace NpJacobianBuilder
                                        const hkTransformf& baseA, const hkTransformf& baseB,
                                        hkpConstraintQueryOut& out)
     {
-        if (!atom->enabled || !atom->motor)
+        if (!atom->m_isEnabled || !atom->m_motor)
         {
             hkSkipSolverResults(out);
             return;
         }
-        hkpConstraintMotor* motorImage = atom->motor;
+        hkpConstraintMotor* motorImage = atom->m_motor;
 
-        hkUint8* runtime = out.runtime.val();
-        hkBool* initialized = reinterpret_cast<hkBool*>(hkAddByteOffset(runtime, atom->initializedOffset));
+        hkUint8* runtime = out.m_constraintRuntime.val();
+        hkBool* initialized = reinterpret_cast<hkBool*>(hkAddByteOffset(runtime, atom->m_initializedOffset));
         hkReal* previousTargetPosition =
-            reinterpret_cast<hkReal*>(hkAddByteOffset(runtime, atom->previousTargetPositionOffset));
+            reinterpret_cast<hkReal*>(hkAddByteOffset(runtime, atom->m_previousTargetPositionOffset));
         if (!*initialized)
         {
-            *previousTargetPosition = atom->targetPosition;
+            *previousTargetPosition = atom->m_targetPosition;
         }
 
-        hkUint8* jac = out.jacobians.val();
+        hkUint8* jac = out.m_jacobianSchemas.val();
         const hkVector4f& pivot = baseA.getTranslation();
         MotorInput motorIn;
-        hk1dLinearVelocityMotorBeginJacobian(baseB.getColumn(atom->axis), pivot, in, jac, motorIn);
+        hk1dLinearVelocityMotorBeginJacobian(baseB.getColumn(atom->m_motorAxis), pivot, in, jac, motorIn);
 
-        hkpSolverResults sr = *reinterpret_cast<const hkpSolverResults*>(out.runtime.val());
-        motorIn.queryIn = &in;
-        motorIn.previousResults = sr;
-        motorIn.targetChange = atom->targetPosition - *previousTargetPosition;
+        hkpSolverResults sr = *reinterpret_cast<const hkpSolverResults*>(out.m_constraintRuntime.val());
+        motorIn.m_stepInfo = &in;
+        motorIn.m_lastResults = sr;
+        motorIn.m_deltaTarget = atom->m_targetPosition - *previousTargetPosition;
 
         hkVector4f pivotDiff;
         pivotDiff.setSub(pivot, baseB.getTranslation());
-        motorIn.distanceToTarget =
-            *previousTargetPosition - pivotDiff.dot<3>(baseB.getColumn(atom->axis)).getReal();
+        motorIn.m_positionError =
+            *previousTargetPosition - pivotDiff.dot<3>(baseB.getColumn(atom->m_motorAxis)).getReal();
 
         MotorOutput motorOut;
         hkCalcMotorData(motorImage, &motorIn, &motorOut);
         hk1dLinearVelocityMotorCommitJacobian(motorOut, in, jac, out);
 
-        if (atom->targetPosition != *previousTargetPosition || !*initialized)
+        if (atom->m_targetPosition != *previousTargetPosition || !*initialized)
         {
-            *previousTargetPosition = atom->targetPosition;
+            *previousTargetPosition = atom->m_targetPosition;
             *initialized = true;
         }
     }

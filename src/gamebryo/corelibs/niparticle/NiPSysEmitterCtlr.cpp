@@ -153,7 +153,7 @@ public:
     virtual void SaveLinkID(const NiObject* object);
 
     unsigned char unknown008[0x398];
-    NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkOstr;        // src: CommonLibF4 NiStream.h
 };
 
 // src: RTTI (NiPSysModifierCtlr)
@@ -171,13 +171,13 @@ public:
     void SaveBinary(NiStream& stream);
 
     unsigned char unknown010[0x50];
-    NiInterpolator* visibilityInterpolator;
+    NiInterpolator* m_spEmitterActiveInterpolator;
 };
 
 void NiPSysEmitterCtlr::SaveBinary(NiStream& kStream)
 {
     NiPSysModifierCtlr::SaveBinary(kStream);
-    kStream.SaveLinkID(visibilityInterpolator);
+    kStream.SaveLinkID(m_spEmitterActiveInterpolator);
 }
 }   // namespace ns_NiPSysEmitterCtlr_SaveBinary
 
@@ -639,11 +639,11 @@ struct NiPSysEmitterCtlr
 {
 	void** pVtable;
 	char pad08[0x58];
-	volatile unsigned __int64 u60;
-	volatile unsigned __int64 u68;
-	volatile unsigned int u70;
-	volatile unsigned int u74;
-	volatile unsigned char u78;
+	volatile unsigned __int64 m_spEmitterActiveInterpolator;
+	volatile unsigned __int64 m_pkLastBirthRateInterpolator;
+	volatile unsigned int m_fLastScaledTime;
+	volatile unsigned int fFracParticle;
+	volatile unsigned char m_bLastActive;
 };
 extern void* NiPSysEmitterCtlr_vftable[];
 void NiPSysModifierCtlr_ctor(NiPSysEmitterCtlr* apThis);
@@ -652,11 +652,11 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr_ctor(NiPSysEmitterCtlr* apThis)
 {
 	NiPSysModifierCtlr_ctor(apThis);
 	apThis->pVtable = NiPSysEmitterCtlr_vftable;
-	apThis->u60 = 0;
-	apThis->u68 = 0;
-	apThis->u74 = 0;
-	apThis->u78 = 0;
-	apThis->u70 = 0xff7fffff;
+	apThis->m_spEmitterActiveInterpolator = 0;
+	apThis->m_pkLastBirthRateInterpolator = 0;
+	apThis->fFracParticle = 0;
+	apThis->m_bLastActive = 0;
+	apThis->m_fLastScaledTime = 0xff7fffff;
 	return apThis;
 }
 }   // namespace ns_NiPSysEmitterCtlr_ctor
@@ -755,7 +755,7 @@ public:
     bool NiPSysModifierCtlr_InterpTargetIsCorrectType(ParticleSystemTarget* a_target);
 
     unsigned char pad00[0x50];
-    void* modifierName;
+    void* m_kModifierName;
 };
 
 inline bool IsKindOfEmitter(const PSysModifier* a_object)
@@ -780,7 +780,7 @@ bool NiPSysEmitterCtlr::InterpTargetIsCorrectType(ParticleSystemTarget* pkTarget
         PSysModifier* const* element = &node->element;
         node = node->next;
         PSysModifier* modifier = *element;
-        if (modifier && modifier->name == modifierName) {
+        if (modifier && modifier->name == m_kModifierName) {
             const NiRTTI* rtti = modifier->GetRTTI();
             if (!rtti) {
                 return false;
@@ -811,9 +811,9 @@ extern const NiRTTI NiPSysEmitter_ms_RTTI;   // NiPSysEmitter::ms_RTTI
 class BSFixedString
 {
 public:
-    bool operator==(const BSFixedString& akString) const { return m_kHandle == akString.m_kHandle; }
+    bool operator==(const BSFixedString& akString) const { return pData == akString.pData; }
 
-    const char* m_kHandle;
+    const char* pData;
 };
 
 // src: Gamebryo (NiObject: GetRTTI is virtual slot 2)
@@ -952,22 +952,22 @@ void CreateNS_NiPSysEmitterCtlr_Create(void)
 }
 
 // @f4 0x141c5e7c0  gamebryo/corelibs/nimain/nismartpointer.h:106
-struct RefObj { void* vt; volatile long refCount; };
-struct RefCountedPtr { RefObj* p; RefCountedPtr(RefObj* apObject); };
-RefCountedPtr::RefCountedPtr(RefObj* apObject) : p(apObject) { if (p) _InterlockedIncrement(&p->refCount); }
+struct RefObj { void* vt; volatile long m_uiRefCount; };
+struct RefCountedPtr { RefObj* m_pObject; RefCountedPtr(RefObj* apObject); };
+RefCountedPtr::RefCountedPtr(RefObj* apObject) : m_pObject(apObject) { if (m_pObject) _InterlockedIncrement(&m_pObject->m_uiRefCount); }
 
 // @f4 0x141c5e7e0  gamebryo/corelibs/nimain/nismartpointer.h:119
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
 void NiPointer_NiPSysEmitterCtlrData_dtor(RefCounted** apObject)
 {
 	RefCounted* pObject = *apObject;
-	if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0)
+	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
 		pObject->DeleteThis();
 }
 
@@ -1006,7 +1006,7 @@ class NiInterpolator {
 public:
     virtual void v00();
     virtual void DeleteThis();
-    volatile long refCount;   // +0x08
+    volatile long m_uiRefCount;   // +0x08
 };
 
 // Stand-in owner of NiPSysEmitterCtlr_scalar_deleting_dtor.  src: reasoned (staging file, no RTTI for it yet)
@@ -1029,7 +1029,7 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr::NiPSysEmitterCtlr_scalar_deleting_dtor(uns
 {
     NiInterpolator* entry = m_spEmitterActiveInterpolator;
     if (entry != nullptr) {
-        if (_InterlockedDecrement(&entry->refCount) == 0) {
+        if (_InterlockedDecrement(&entry->m_uiRefCount) == 0) {
             entry->DeleteThis();
         }
     }
@@ -1084,7 +1084,7 @@ public:
 
     NiInterpolator* GetInterpolator(unsigned char index) const {
         if (m_ucInterpCount == 1 && index == m_ucSingleIdx)
-            return m_spSingleInterpolator;
+            return m_pkSingleInterpolator;
         return m_pkInterpArray[index].m_spInterpolator;
     }
 
@@ -1093,17 +1093,17 @@ private:
         NiPointer<NiInterpolator> m_spInterpolator;
         float m_fWeight;
         float m_fNormalizedWeight;
-        unsigned char m_ucPriority;
+        unsigned char m_cPriority;
         float m_fEaseSpinner;
         float m_fUpdateTime;
     };
 
-    unsigned char m_ucFlags;
+    unsigned char m_uFlags;
     unsigned char m_ucArraySize;
     unsigned char m_ucInterpCount;
     unsigned char m_ucSingleIdx;
     InterpArrayItem* m_pkInterpArray;
-    NiPointer<NiInterpolator> m_spSingleInterpolator;
+    NiPointer<NiInterpolator> m_pkSingleInterpolator;
 };
 
 class NiBlendFloatInterpolator : public NiBlendInterpolator {};
@@ -1232,16 +1232,16 @@ struct NiInterpolator
 };
 
 // src: reasoned name
-struct Table
+struct NiBlendBoolInterpolator
 {
     uint8_t m_auGap000[0x18];
-    uint8_t m_bMode;    // 0x18 gap follows
-    uint8_t m_bPad19;
-    uint8_t m_bKind;    // 0x1a
-    uint8_t m_bIndex;   // 0x1b
+    uint8_t m_uFlags;    // 0x18 gap follows
+    uint8_t m_ucArraySize;
+    uint8_t m_ucInterpCount;    // 0x1a
+    uint8_t m_ucSingleIdx;   // 0x1b
     uint8_t m_auGap01c[4];
-    void* m_pEntries;   // 0x20
-    void* m_pDefault;   // 0x28
+    void* m_pkInterpArray;   // 0x20
+    void* m_pkSingleInterpolator;   // 0x28
 };
 
 // src: reasoned name
@@ -1264,10 +1264,10 @@ static bool DerivesFromTable(TypeNode* type)
     return false;
 }
 
-static Table* AsTable(NiInterpolator* object)
+static NiBlendBoolInterpolator* AsTable(NiInterpolator* object)
 {
     bool isTable = DerivesFromTable(object->GetRTTI());
-    return isTable ? (Table*)object : nullptr;
+    return isTable ? (NiBlendBoolInterpolator*)object : nullptr;
 }
 
 // src: reasoned name
@@ -1280,15 +1280,15 @@ void* NiPSysEmitterCtlr::GetEmitterActiveInterpolator()
     NiInterpolator* target = m_spEmitterActiveInterpolator;
     if (target)
     {
-        Table* pkBlendInterp = AsTable(target);
+        NiBlendBoolInterpolator* pkBlendInterp = AsTable(target);
         if (pkBlendInterp)
         {
             unsigned char ucIndex = NiBlendInterpolator_GetHighestWeightedIndex(pkBlendInterp);
             if (ucIndex != NiBlendInterpolator_INVALID_INDEX)
             {
-                if (pkBlendInterp->m_bKind == 1 && ucIndex == pkBlendInterp->m_bIndex)
-                    return pkBlendInterp->m_pDefault;
-                return *(void**)((char*)pkBlendInterp->m_pEntries + ((unsigned __int64)ucIndex << 5));
+                if (pkBlendInterp->m_ucInterpCount == 1 && ucIndex == pkBlendInterp->m_ucSingleIdx)
+                    return pkBlendInterp->m_pkSingleInterpolator;
+                return *(void**)((char*)pkBlendInterp->m_pkInterpArray + ((unsigned __int64)ucIndex << 5));
             }
         }
     }
@@ -1548,7 +1548,7 @@ public:
     virtual void Unk00();
     virtual void DeleteThis();  // 08
 
-        volatile long refCount;  // 08
+        volatile long m_uiRefCount;  // 08
 };
 
 struct Object {
@@ -1559,7 +1559,7 @@ struct Object {
 
 void Object::NiPointer_NiPSysEmitterCtlrData_Release(NiPSysEmitterCtlrData* apObject)
 {
-    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+    if (apObject && _InterlockedDecrement(&apObject->m_uiRefCount) == 0) {
         apObject->DeleteThis();
     }
 }
@@ -1581,7 +1581,7 @@ struct NiBoolInterpolator
 struct Object2
 {
     void* m0; // +0x0
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
     uint8_t padc[0x4];
     int m10; // +0x10
     uint8_t pad14[0x4];
@@ -1638,7 +1638,7 @@ void NiBoolInterpolator::ReplaceKeys(NiBoolKey* pkKeys, int eType, unsigned int 
                 if (value5 != 0)
                 {
                     void* value6 = m_spBoolData;
-                    _InterlockedIncrement((long*)&value5->m8);
+                    _InterlockedIncrement((long*)&value5->m_uiRefCount);
                     value7 = (NiBoolData*)value6;
                 }
                 m_spBoolData = (NiBoolData*)value5;
@@ -1679,7 +1679,7 @@ struct NiFloatInterpolator
 struct Object2
 {
     void* m0; // +0x0
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
     uint8_t padc[0x4];
     int m10; // +0x10
     uint8_t pad14[0x4];
@@ -1736,7 +1736,7 @@ void NiFloatInterpolator::ReplaceKeys(NiFloatKey* pkKeys, unsigned int apArg3, i
                 if (value5 != 0)
                 {
                     void* value6 = m_spFloatData;
-                    _InterlockedIncrement((long*)&value5->m8);
+                    _InterlockedIncrement((long*)&value5->m_uiRefCount);
                     value7 = (NiFloatData*)value6;
                 }
                 m_spFloatData = (NiFloatData*)value5;

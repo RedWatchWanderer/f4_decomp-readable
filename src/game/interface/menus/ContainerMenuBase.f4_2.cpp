@@ -107,38 +107,38 @@ public:
 
 
 // A BSTSmartPointer<ExtraDataList>.  src: PC_PDB_2019 (BGSInventoryItem::Stack::spExtra)
-class Unknown_ExtraPtr {
+class BSTSmartPointer_ExtraDataList {
 public:
-    ExtraDataList* operator->() const { return pObject; }
-    ExtraDataList& operator*() const { return *pObject; }
+    ExtraDataList* operator->() const { return pPtr; }
+    ExtraDataList& operator*() const { return *pPtr; }
 
-    ExtraDataList* pObject;
+    ExtraDataList* pPtr;
 };
 
 // A stack of an inventory item.  src: PC_PDB_2019 BGSInventoryItem::Stack
-class Unknown_Stack {
+class BGSInventoryItem_Stack {
 public:
-    virtual ~Unknown_Stack();
+    virtual ~BGSInventoryItem_Stack();
 
     uint32_t uiRefCount;
-    Unknown_Stack* spNextStack;
-    Unknown_ExtraPtr spExtra;
+    BGSInventoryItem_Stack* spNextStack;
+    BSTSmartPointer_ExtraDataList spExtra;
     uint32_t uiCount;
     uint16_t usFlags;
 };
 
 // The stacks that show as one entry, and their indices.  src: PC_PDB_2019 0x140b0e270 (local newEntryInfo)
-struct Unknown_EntryInfo {
-    const Unknown_Stack* pStack;
+struct BSTTuple {
+    const BGSInventoryItem_Stack* pStack;
     Unknown_IndexArray StackIndices;
 };
 
 // A position in the entry array.
 class Unknown_Iterator {
 public:
-    explicit Unknown_Iterator(Unknown_EntryInfo* item) : item(item) {}
-    Unknown_EntryInfo*& Get() { return item; }
-    Unknown_EntryInfo& operator*() const { return *item; }
+    explicit Unknown_Iterator(BSTTuple* item) : item(item) {}
+    BSTTuple*& Get() { return item; }
+    BSTTuple& operator*() const { return *item; }
     Unknown_Iterator& operator++()
     {
         ++Get();
@@ -146,7 +146,7 @@ public:
     }
     bool operator!=(const Unknown_Iterator& other) const { return item != other.item; }
 
-    Unknown_EntryInfo* item;
+    BSTTuple* item;
 };
 
 // A BSScrapArray<EntryInfo>.
@@ -154,34 +154,34 @@ class Unknown_EntryArray {
 public:
     Unknown_Iterator begin()
     {
-        Unknown_EntryInfo* first;
+        BSTTuple* first;
         if (base.size == 0) {
             first = nullptr;
         } else {
-            first = static_cast<Unknown_EntryInfo*>(allocator.data);
+            first = static_cast<BSTTuple*>(allocator.data);
         }
         return Unknown_Iterator(first);
     }
     Unknown_Iterator end()
     {
-        Unknown_EntryInfo* last;
+        BSTTuple* last;
         if (base.size == 0) {
             last = nullptr;
         } else {
-            last = static_cast<Unknown_EntryInfo*>(allocator.data) + base.size;
+            last = static_cast<BSTTuple*>(allocator.data) + base.size;
         }
         return Unknown_Iterator(last);
     }
 
-    void Add(const Unknown_EntryInfo& item)
+    void Add(const BSTTuple& item)
     {
         Unknown_ScrapFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, sizeof(Unknown_EntryInfo));
+        uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, sizeof(BSTTuple));
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xffffffff) {
-            new (static_cast<Unknown_EntryInfo*>(allocator.data) + index) Unknown_EntryInfo(item);
+            new (static_cast<BSTTuple*>(allocator.data) + index) BSTTuple(item);
         }
     }
 
@@ -205,31 +205,31 @@ enum Unknown_Result {
 
 // The lambda that sorts the stacks of an item into entries.  src: PC_PDB_2019 0x140b0e270
 struct Unknown {
-    Unknown_EntryArray& entries;
-    uint16_t& usIndex;
-    IValidFunc& filter;
+    Unknown_EntryArray& processedStacksA;
+    uint16_t& uistackID;
+    IValidFunc& arValidationFunc;
     const Unknown_Item& item;
 
     // operator(): adds the stack to the entry whose extra data matches, or makes a new entry when the filter lets it.
-    Unknown_Result ContainerMenuBase_lambda_626af7a8_operator_call(const Unknown_Stack& arStack) const;
+    Unknown_Result ContainerMenuBase_lambda_626af7a8_operator_call(const BGSInventoryItem_Stack& arStack) const;
 };
 
-Unknown_Result Unknown::ContainerMenuBase_lambda_626af7a8_operator_call(const Unknown_Stack& arStack) const
+Unknown_Result Unknown::ContainerMenuBase_lambda_626af7a8_operator_call(const BGSInventoryItem_Stack& arStack) const
 {
     bool bFound = false;
-    for (auto& entry : entries) {
+    for (auto& entry : processedStacksA) {
         if (!arStack.spExtra->CompareListForUI(*entry.pStack->spExtra)) {
-            entry.StackIndices.Add(usIndex);
+            entry.StackIndices.Add(uistackID);
             bFound = true;
         }
     }
-    if (!bFound && filter(item, usIndex)) {
-        Unknown_EntryInfo newEntryInfo;
+    if (!bFound && arValidationFunc(item, uistackID)) {
+        BSTTuple newEntryInfo;
         newEntryInfo.pStack = &arStack;
-        newEntryInfo.StackIndices.Add(usIndex);
-        entries.Add(newEntryInfo);
+        newEntryInfo.StackIndices.Add(uistackID);
+        processedStacksA.Add(newEntryInfo);
     }
-    ++usIndex;
+    ++uistackID;
     return kContinue;
 }
 }   // namespace ns_ContainerMenuBase_lambda_626af7a8_operator_call

@@ -173,7 +173,7 @@ int MovementStateFollowPath_GetPipelineStageInterface(const MovementStateFollowP
 namespace ns_MovementStateFollowPath_RegisterWithController {
 struct Object
 {
-    void* unk00;
+    void* pData;
 };
 
 struct IMovementControllerRegisterInterface
@@ -384,7 +384,7 @@ public:
 class MovementAgent {
 protected:
     virtual ~MovementAgent();
-    unsigned int uiUnknown08; // meaning unknown
+    unsigned int uiRefCount; // meaning unknown
     IMovementState* pMovementState;
 };
 

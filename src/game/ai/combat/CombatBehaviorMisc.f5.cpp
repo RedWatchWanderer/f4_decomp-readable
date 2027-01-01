@@ -96,8 +96,8 @@ public:
 
 struct OBJ_REFR
 {
-    NiPoint3A angle;     // +00 name guess
-    NiPoint3A location;  // +10 name guess
+    NiPoint3A Angle;     // +00 name guess
+    NiPoint3A Location;  // +10 name guess
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -252,17 +252,17 @@ public:
     {
         if (arProxy.hHandle.iHandle)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
-    NiPointer<T> spPointer;  // +00
-    T* pPointer;             // +08
+    NiPointer<T> spObject;  // +00
+    T* pObject;             // +08
 };
 
 class CombatBehaviorController;
@@ -279,10 +279,10 @@ public:
     uint64_t uiUnknown00;  // CombatEventSource base, meaning unknown
     uint64_t uiUnknown08;  // CombatEventSource base, meaning unknown
     uint64_t uiUnknown10;  // CombatEventSource base, meaning unknown
-    uint64_t uiUnknown18;  // CombatEventSource base, meaning unknown
+    uint64_t Map_pTerminator;  // CombatEventSource base, meaning unknown
     uint64_t uiUnknown20;  // CombatEventSource base, meaning unknown
-    uint64_t uiUnknown28;  // CombatEventSource base, meaning unknown
-    uint64_t uiUnknown30;  // CombatEventSource base, meaning unknown
+    uint64_t Map_pTable;  // CombatEventSource base, meaning unknown
+    uint64_t Lock;  // CombatEventSource base, meaning unknown
     uint64_t uiUnknown38;  // CombatEventSource base, meaning unknown
     CombatGroup* pCombatGroup;                     // +0x40
     CombatState* pCombatState;                     // +0x48
@@ -295,35 +295,35 @@ public:
     COMBAT_STANCE eCurrentStance;                  // +0x74
     COMBAT_STANCE eDesiredStance;                  // +0x78
     TESCombatStyle* pCurrentCombatStyle;           // +0x80
-    uint64_t uiUnknown88;  // not used here
+    uint64_t UpdateTimer;  // not used here
     uint64_t uiUnknown90;  // not used here
-    uint64_t uiUnknown98;  // not used here
+    uint64_t AimControllerArray_pBuffer;  // not used here
     uint64_t uiUnknownA0;  // not used here
     uint64_t uiUnknownA8;  // not used here
-    uint64_t uiUnknownB0;  // not used here
-    uint64_t uiUnknownB8;  // not used here
-    uint64_t uiUnknownC0;  // not used here
+    uint64_t pActiveAimController;  // not used here
+    uint64_t pCurrentAimController;  // not used here
+    uint64_t ViewControllerArray_pBuffer;  // not used here
     uint64_t uiUnknownC8;  // not used here
     uint64_t uiUnknownD0;  // not used here
-    uint64_t uiUnknownD8;  // not used here
-    uint64_t uiUnknownE0;  // not used here
+    uint64_t pActiveViewController;  // not used here
+    uint64_t CombatAreaArray_pBuffer;  // not used here
     uint64_t uiUnknownE8;  // not used here
     uint64_t uiUnknownF0;  // not used here
-    uint64_t uiUnknownF8;  // not used here
-    uint64_t uiUnknown100;  // not used here
+    uint64_t pActiveCombatArea;  // not used here
+    uint64_t TargetSelectorArray_pBuffer;  // not used here
     uint64_t uiUnknown108;  // not used here
     uint64_t uiUnknown110;  // not used here
-    uint64_t uiUnknown118;  // not used here
-    uint64_t uiUnknown120;  // not used here
-    uint64_t uiUnknown128;  // not used here
+    uint64_t spDefaultTargetSelector;  // not used here
+    uint64_t pActiveTargetSelector;  // not used here
+    uint64_t CombatObjectArray_pBuffer;  // not used here
     uint64_t uiUnknown130;  // not used here
     uint64_t uiUnknown138;  // not used here
     uint64_t uiUnknown140;  // not used here
     uint64_t uiUnknown148;  // not used here
     uint64_t uiUnknown150;  // not used here
-    uint64_t uiUnknown158;  // not used here
+    uint64_t BehaviorTreeMap_pTerminator;  // not used here
     uint64_t uiUnknown160;  // not used here
-    uint64_t uiUnknown168;  // not used here
+    uint64_t BehaviorTreeMap_pTable;  // not used here
     uint64_t uiUnknown170;  // not used here
     NiPointer<Actor> spCachedAttacker;  // +0x178
 
@@ -336,23 +336,23 @@ public:
     uint64_t uiUnknown00;  // not used here
     uint64_t uiUnknown08;  // not used here
     uint64_t uiUnknown10;  // not used here
-    uint64_t uiUnknown18;  // not used here
+    uint64_t ResourceMap_pTerminator;  // not used here
     uint64_t uiUnknown20;  // not used here
-    uint64_t uiUnknown28;  // not used here
-    uint64_t uiUnknown30;  // not used here
+    uint64_t ResourceMap_pTable;  // not used here
+    uint64_t ThreadArray_pBuffer;  // not used here
     uint64_t uiUnknown38;  // not used here
     uint64_t uiUnknown40;  // not used here
-    uint64_t uiUnknown48;  // not used here
+    uint64_t CurrentThreadStack_pBuffer;  // not used here
     uint64_t uiUnknown50;  // not used here
     uint64_t uiUnknown58;  // not used here
-    uint64_t uiUnknown60;  // not used here
+    uint64_t pDefaultThread;  // not used here
     CombatController* pCombatController;  // +0x68
 };
 
 class CombatBehaviorThread
 {
 public:
-    uint64_t uiUnknown00;  // not used here
+    uint64_t Stack_pBuffer;  // not used here
     uint64_t uiUnknown08;  // not used here
     uint64_t uiUnknown10;  // not used here
     uint64_t uiUnknown18;  // not used here
@@ -389,10 +389,10 @@ public:
     uint64_t uiUnknown110;  // not used here
     uint64_t uiUnknown118;  // not used here
     uint64_t uiUnknown120;  // not used here
-    uint64_t uiUnknown128;  // not used here
+    uint64_t ContextPtr_pThread;  // not used here
     uint64_t uiUnknown130;  // not used here
-    uint64_t uiUnknown138;  // not used here
-    uint64_t uiUnknown140;  // not used here
+    uint64_t pCurrentNode;  // not used here
+    uint64_t pPreviousNode;  // not used here
     uint64_t uiUnknown148;  // not used here
     uint64_t uiUnknown150;  // not used here
     CombatBehaviorController* pController;  // +0x158
@@ -422,7 +422,7 @@ void CombatBehaviorFaceAngle::Update()
     kOffset.x *= 256.0f;
     kOffset.y *= 256.0f;
     CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
-    const NiPoint3A& rLocation = spattacker.pPointer->data.location;
+    const NiPoint3A& rLocation = spattacker.pObject->data.Location;
     NiPoint3A kAimLocation(rLocation.x + kOffset.x, rLocation.y + kOffset.y, rLocation.z + kOffset.z);
     spAimController->SetAim(kAimLocation);
 }
@@ -639,9 +639,9 @@ public:
 };
 extern CombatPathManager *BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 // Q14: converting constructor reproduces the game's path-flag temporary store before CreatePath (our name: CombatPathFlag).
-struct CombatPathFlag {
+struct CombatFlagsT_int64 {
   __int64 iFlags;
-  explicit CombatPathFlag(__int64 bits) : iFlags(bits) {}
+  explicit CombatFlagsT_int64(__int64 bits) : iFlags(bits) {}
 };
 template <class T> class CombatFlagsT {
 public:
@@ -678,11 +678,11 @@ struct CombatUnreachableTarget {
   ActorHandle hTarget;
   char locationData[0x1c];
   float fDistance;
-  float fPad;
+  float fTimeStamp;
 };
 class CombatState {
 public:
-  BSTArray<CombatUnreachableTarget, BSTArrayHeapAllocator> UnreachableTargets;
+  BSTArray<CombatUnreachableTarget, BSTArrayHeapAllocator> UnreachableTargetArray;
   float GetUnreachableTargetDistance(Actor *apTarget) const;
   void ModifyUnreachableTargetDistance(Actor *apTarget, const BGSWorldLocation &arTargetWorldLoc, float afDistance,
                                        bool abMax);
@@ -722,42 +722,42 @@ static inline void SetTimer(AITimer &timer, float duration) {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int &aiCRC, unsigned int auiData, unsigned int aInitialValue);
 }
-struct UnreachableTargetEntry {
+struct BSTScatterTableEntry {
   ActorHandle Key;
   AITimeStamp Value;
-  UnreachableTargetEntry *pNext;
+  BSTScatterTableEntry *pNext;
 };
 // The map passes its kernel subobject, entry storage and callback by address.
 extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_CombatBehaviorMisc(void *self, void *apTable, unsigned int auiHashValue, const void *aKey,
                           const AITimeStamp &aValue, void *arPreviousValueHandler);
 // Rehash receives the same kernel address as insertion.
 extern void BSTScatterTableBase_Rehash_Actor_AITimeStamp(void *self);
-class UnreachableTargetTable {
+class BSTHashMap {
 public:
   char pad[8];
   unsigned int uiPad;
   unsigned int uiSize;
   unsigned int uiFree;
-  unsigned int uiGood;
-  UnreachableTargetEntry *pSentinel;
+  unsigned int uiLastFree;
+  BSTScatterTableEntry *pTerminator;
   char allocatorPad[8];
-  UnreachableTargetEntry *pEntries;
+  BSTScatterTableEntry *pTable;
   void *Kernel() { return &uiPad; }
   __forceinline void SetAt(const ActorHandle &aKey, const AITimeStamp &aValue) {
     unsigned int uiHash;
     BSCRC32::GenerateCRC(uiHash, aKey.iBits, 0);
     unsigned int uiHashValue = uiHash;
     NoOpPreviousValueFunctor functor;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_CombatBehaviorMisc(Kernel(), pEntries, uiHashValue, &aKey, aValue, &functor))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_CombatBehaviorMisc(Kernel(), pTable, uiHashValue, &aKey, aValue, &functor))
       BSTScatterTableBase_Rehash_Actor_AITimeStamp(Kernel());
   }
-  __forceinline const UnreachableTargetEntry *Find(const ActorHandle &aKey) const {
+  __forceinline const BSTScatterTableEntry *Find(const ActorHandle &aKey) const {
     const ActorHandle key = aKey;
     unsigned int uiHash;
     BSCRC32::GenerateCRC(uiHash, key.iBits, 0);
-    const UnreachableTargetEntry *pFound = 0;
-    if (pEntries) {
-      const UnreachableTargetEntry *pEntry = &pEntries[uiHash & (uiSize - 1)];
+    const BSTScatterTableEntry *pFound = 0;
+    if (pTable) {
+      const BSTScatterTableEntry *pEntry = &pTable[uiHash & (uiSize - 1)];
       if (pEntry && pEntry->pNext) {
         do {
           if (pEntry->Key.iBits == key.iBits) {
@@ -765,13 +765,13 @@ public:
             break;
           }
           pEntry = pEntry->pNext;
-        } while (pEntry && pEntry != pSentinel);
+        } while (pEntry && pEntry != pTerminator);
       }
     }
     return pFound;
   }
   __forceinline bool GetAt(const ActorHandle &aKey, AITimeStamp &arValue) const {
-    const UnreachableTargetEntry *pEntry = Find(aKey);
+    const BSTScatterTableEntry *pEntry = Find(aKey);
     if (pEntry) {
       arValue = pEntry->Value;
       return true;
@@ -788,7 +788,7 @@ class CombatBehaviorCheckUnreachableTarget
       public CombatBehaviorEventSink<CombatBehaviorCheckUnreachableTarget, const CombatUnreachableTargetAddedEvent>,
       public CombatBehaviorEventSink<CombatBehaviorCheckUnreachableTarget, const CombatAreaChangedEvent> {
 public:
-  UnreachableTargetTable UnreachableTargetMap;
+  BSTHashMap UnreachableTargetMap;
   NiPointer<CombatPath> spPath;
   AITimer WaitTimer;
   ActorHandle hCurrentTarget;
@@ -843,7 +843,7 @@ void CombatBehaviorCheckUnreachableTarget::Update() {
     AITimeStamp now = { AITimer_fTimer };
     UnreachableTargetMap.SetAt(hCurrentTarget, now);
     spPath = 0;
-    SetTimer(WaitTimer, CurrentController()->pCombatState->UnreachableTargets.size != 0 ? fCombatUnreachableTargetCheckTime_uValue_str : 0.0f);
+    SetTimer(WaitTimer, CurrentController()->pCombatState->UnreachableTargetArray.size != 0 ? fCombatUnreachableTargetCheckTime_uValue_str : 0.0f);
   } else {
     if (!(AITimer_fTimer - WaitTimer.fStartTime >= WaitTimer.fTargetTime))
       return;
@@ -852,7 +852,7 @@ void CombatBehaviorCheckUnreachableTarget::Update() {
     CombatController *pcontroller = CurrentController();
     ActorRef spattacker(ActorSource(pcontroller->spCachedAttacker, pcontroller->hAttacker));
     pcontroller = CurrentController();
-    BSTArray<CombatUnreachableTarget, BSTArrayHeapAllocator> &rtargets = pcontroller->pCombatState->UnreachableTargets;
+    BSTArray<CombatUnreachableTarget, BSTArrayHeapAllocator> &rtargets = pcontroller->pCombatState->UnreachableTargetArray;
     CombatGroup *pgroup = pcontroller->pCombatGroup;
     for (unsigned int i = 0; i < rtargets.size; ++i) {
       CombatUnreachableTarget &rentry = static_cast<CombatUnreachableTarget *>(rtargets.data)[i];
@@ -884,7 +884,7 @@ void CombatBehaviorCheckUnreachableTarget::Update() {
       ActorHandle htarget = rtarget.hTarget;
       hCurrentTarget = htarget;
       float fradius = rtarget.fDistance;
-      spPath = CombatPathUtilities::CreatePath(spattacker.actor, ActorRef(htarget), fradius, CombatPathFlag(0x415));
+      spPath = CombatPathUtilities::CreatePath(spattacker.actor, ActorRef(htarget), fradius, CombatFlagsT_int64(0x415));
       spPath->Start();
       WaitTimer.fStartTime = -FLT_MAX;
       WaitTimer.fTargetTime = -FLT_MAX;
@@ -1208,8 +1208,8 @@ class CombatBehaviorStack
 {
 public:
     char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
+    unsigned uiBufferSize;  // name inferred from buffer growth
+    unsigned uiSize;  // name inferred from stack allocation
 };
 
 template <class T, class U>
@@ -1674,8 +1674,8 @@ class CombatBehaviorStack
 {
 public:
     char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
+    unsigned uiBufferSize;  // name inferred from buffer growth
+    unsigned uiSize;  // name inferred from stack allocation
 };
 
 template <class T, class U>

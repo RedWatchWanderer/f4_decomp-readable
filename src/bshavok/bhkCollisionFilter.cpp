@@ -119,10 +119,10 @@ void Palette::bhkCollisionFilter_GetDebugColor(uint32_t aiFilter, NiColor* arCol
 namespace ns_bhkCollisionFilter_FindLayerByName {
 class BSFixedString {
 public:
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
 private:
-    const char* data;
+    const char* pData;
 };
 
 enum COL_LAYER : int;
@@ -133,7 +133,7 @@ public:
 
 private:
     char filterData[0x3B0];
-    BSFixedString layerNames[64];
+    BSFixedString LayerNameA[64];
 };
 
 // src: PC_PDB_2019 0x141d89040
@@ -141,7 +141,7 @@ bool bhkCollisionFilter::FindLayerByName(const BSFixedString& arName, COL_LAYER&
 {
     bool bfound = false;
     for (unsigned int ui = 0; ui < 64 && !bfound; ++ui) {
-        if (arName == layerNames[ui]) {
+        if (arName == LayerNameA[ui]) {
             bfound = true;
             areLayerValue = static_cast<COL_LAYER>(ui);
         }
@@ -261,7 +261,7 @@ private:
     std::aligned_storage<256, 16>::type m_lastFrameContactData;
     int m_contactSolverType;
     hknpContactConstraintSolver* m_contactSolver;
-    hknpConstraintAtomSolver* m_constraintSolver;
+    hknpConstraintAtomSolver* m_constraintAtomSolver;
     std::aligned_storage<320, 16>::type m_solverInfo;
     hkBool m_enableSolverDynamicScheduling;
     hkArray<hknpSolverVelocity, hkContainerHeapAllocator> m_solverVelocities;
@@ -351,53 +351,53 @@ bool bhkCollisionFilter_isCollisionEnabled_hknpBodyId(bhkCollisionFilter* object
 
 // @f4 0x141d891c0  bshavok/bhkCollisionFilter.cpp:1033
 namespace ns_bhkCollisionFilter_isCollisionEnabled_hknpQueryFilterData {
-struct Arg2;
-struct Arg3;
+struct hknpQueryFilterData;
+struct hknpBody;
 
-struct Arg2
+struct hknpQueryFilterData
 {
 	char pad00[0x4];
-	unsigned int u4;
+	unsigned int m_collisionFilterInfo;
 };
 
-struct Arg3
+struct hknpBody
 {
 	char pad00[0x44];
-	unsigned int u44;
+	unsigned int m_collisionFilterInfo;
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
 void bhkCollisionFilter_IsCollisionEnabled(unsigned __int64, unsigned int, unsigned int);
 
-void bhkCollisionFilter_isCollisionEnabled_hknpQueryFilterData(void*, void*, Arg2* queryFilterData, Arg3* body)
+void bhkCollisionFilter_isCollisionEnabled_hknpQueryFilterData(void*, void*, hknpQueryFilterData* queryFilterData, hknpBody* body)
 {
-	bhkCollisionFilter_IsCollisionEnabled(BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter, queryFilterData->u4, body->u44);
+	bhkCollisionFilter_IsCollisionEnabled(BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter, queryFilterData->m_collisionFilterInfo, body->m_collisionFilterInfo);
 }
 }   // namespace ns_bhkCollisionFilter_isCollisionEnabled_hknpQueryFilterData
 
 // @f4 0x141d891e0  bshavok/bhkCollisionFilter.cpp:1041
 namespace ns_bhkCollisionFilter_isCollisionEnabled_bool {
-struct Arg3;
+struct hknpCollisionFilter_FilterInput;
 struct Arg4;
 
-struct Arg3
+struct hknpCollisionFilter_FilterInput
 {
 	char pad00[0x4];
-	unsigned int u4;
+	unsigned int m_filterData_m_collisionFilterInfo;
 };
 
 struct Arg4
 {
 	char pad00[0x4];
-	unsigned int u4;
+	unsigned int m_filterData_m_collisionFilterInfo;
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
 void bhkCollisionFilter_IsCollisionEnabled(unsigned __int64, unsigned int, unsigned int);
 
-void bhkCollisionFilter_isCollisionEnabled_bool(void*, void*, void*, Arg3* shapeInputA, Arg4* shapeInputB)
+void bhkCollisionFilter_isCollisionEnabled_bool(void*, void*, void*, hknpCollisionFilter_FilterInput* shapeInputA, Arg4* shapeInputB)
 {
-	bhkCollisionFilter_IsCollisionEnabled(BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter, shapeInputA->u4, shapeInputB->u4);
+	bhkCollisionFilter_IsCollisionEnabled(BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter, shapeInputA->m_filterData_m_collisionFilterInfo, shapeInputB->m_filterData_m_collisionFilterInfo);
 }
 }   // namespace ns_bhkCollisionFilter_isCollisionEnabled_bool
 
@@ -1075,16 +1075,16 @@ void bhkCollisionFilter::SetPartCollision(int aeA, int aeB, bool abSet)
 // @f4 0x141d8b620  bshavok/bhkCollisionFilter.cpp:820
 namespace ns_bhkCollisionFilter_SetLayerCollision {
 struct bhkCollisionFilter {
-    char pad[0x1a0]; unsigned __int64 rows[64];
+    char pad[0x1a0]; unsigned __int64 iLayerFlagA[64];
     void bhkCollisionFilter_SetLayerCollision(int a, int b, bool set);
 };
 void bhkCollisionFilter::bhkCollisionFilter_SetLayerCollision(int aeA, int aeB, bool abSet) {
     if (abSet) {
-        rows[aeA] |= 1ULL << aeB;
-        rows[aeB] |= 1ULL << aeA;
+        iLayerFlagA[aeA] |= 1ULL << aeB;
+        iLayerFlagA[aeB] |= 1ULL << aeA;
     } else {
-        rows[aeA] &= ~(1ULL << aeB);
-        rows[aeB] &= ~(1ULL << aeA);
+        iLayerFlagA[aeA] &= ~(1ULL << aeB);
+        iLayerFlagA[aeB] &= ~(1ULL << aeA);
     }
 }
 }   // namespace ns_bhkCollisionFilter_SetLayerCollision
@@ -1413,21 +1413,21 @@ public:
 
 private:
     bool IsCollisionEnabled(CFilter a, CFilter b) const;
-    hkUint64 m_layerMask;
-    CFilter m_filter;
-    bool m_includeDisabled;
+    hkUint64 CollideAgainstLayers;
+    CFilter CustomFilter;
+    bool IgnoreNoCollisionFlag;
 };
 
 // src: PC_PDB_2019 0x141d8b950
 bool hknpBSCustomCollisionFilter::IsCollisionEnabled(CFilter aInfoA, CFilter aInfoB) const {
     const CFilter bodyFilter = aInfoA.isInvalid() ? aInfoB : aInfoA;
-    if (!m_includeDisabled && bodyFilter.collisionDisabled())
+    if (!IgnoreNoCollisionFlag && bodyFilter.collisionDisabled())
         return false;
     const hkUint32 bodyGroupPart = bodyFilter.systemGroupBits();
     if (!bodyGroupPart)
         return true;
-    return (m_filter.systemGroupBits() ^ bodyGroupPart)
-               ? (m_layerMask & (hkUint64(1) << bodyFilter.layer())) != 0
+    return (CustomFilter.systemGroupBits() ^ bodyGroupPart)
+               ? (CollideAgainstLayers & (hkUint64(1) << bodyFilter.layer())) != 0
                : false;
 }
 }   // namespace ns_hknpBSCustomCollisionFilter_IsCollisionEnabled

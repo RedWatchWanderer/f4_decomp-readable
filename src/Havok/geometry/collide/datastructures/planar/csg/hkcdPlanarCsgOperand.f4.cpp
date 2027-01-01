@@ -144,7 +144,7 @@ public:
 class hkcdPlanarSolid : public hkcdPlanarEntity
 {
 public:
-    void* m_unk18;
+    void* m_nodes;
     hkcdPlanarGeometryPlanesCollection* m_planes;
 
     hkcdPlanarGeometryPlanesCollection* accessPlanesCollection() { return m_planes; }
@@ -170,9 +170,9 @@ public:
         GeomSource& operator=(const GeomSource& other);
 
         hkRefPtr<hkcdPlanarGeometry> m_geometry;
-        int m_unk08;   // the three remaining fields' names are not known
-        int m_unk0C;
-        int m_unk10;
+        int m_materialOffset;   // the three remaining fields' names are not known
+        int m_numMaterialIds;
+        int m_flipPolygons;
     };
 
     hkcdConvexCellsTree3D* getOrCreateConvexCellTree(bool withConnectivity, bool rebuildIfConnectivityDoesntMatch);
@@ -297,9 +297,9 @@ public:
 
 class hkPseudoRandomGenerator {
 public:
-    int seed;
-    int state;
-    hkPseudoRandomGenerator(int s) : seed(s), state(s) {}
+    int m_seed;
+    int m_current;
+    hkPseudoRandomGenerator(int s) : m_seed(s), m_current(s) {}
 };
 
 class hkcdPlanarSolid {
@@ -495,14 +495,14 @@ public:
 };
 class hkcdPlanarCsgOperand : public hkReferencedObject {
 public:
-  hkRefPtr<hkcdPlanarGeometry> m_geometry, m_extraGeometry;
+  hkRefPtr<hkcdPlanarGeometry> m_geometry, m_danglingGeometry;
   const hkcdPlanarGeometryPlanesCollection *getPlanesCollection() const;
 public:
     void buildFinalGeometry(hkRefPtr<hkcdPlanarGeometry> &result) const;
 };
 void hkcdPlanarCsgOperand::buildFinalGeometry(
                    hkRefPtr<hkcdPlanarGeometry> &geomOut) const {
-  if (!m_extraGeometry) {
+  if (!m_danglingGeometry) {
     geomOut = m_geometry;
     return;
   }
@@ -515,8 +515,8 @@ void hkcdPlanarCsgOperand::buildFinalGeometry(
   geomOut->appendGeometryPolygons(*m_geometry, srcPolyIds, false, tmpPolyIds,
                                  0);
   srcPolyIds.setSize(0);
-  m_extraGeometry->getAllPolygons(srcPolyIds);
-  geomOut->appendGeometryPolygons(*m_extraGeometry, srcPolyIds, false,
+  m_danglingGeometry->getAllPolygons(srcPolyIds);
+  geomOut->appendGeometryPolygons(*m_danglingGeometry, srcPolyIds, false,
                                  tmpPolyIds, 0);
 }
 }   // namespace ns_hkcdPlanarCsgOperand_buildFinalGeometry
@@ -1483,7 +1483,7 @@ class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject
 public:
     int getNumPlanes() const { return m_planes.getSize(); }
 
-    hkUint8 m_unk10[0x10];
+    hkUint8 m_offsetAndScale[0x10];
     hkArray<hkUint64> m_planes;
 };
 
@@ -1881,9 +1881,9 @@ public:
     void getUnusedCollection(hkRefPtr<CollectionType>& collectionOut);
 
 private:
-    int m_maxCollections;
-    int m_currentCollection;
-    hkArray<hkRefPtr<CollectionType>, hkContainerHeapAllocator> m_collections;
+    int m_maxSize;
+    int m_lastReturnedCollectionId;
+    hkArray<hkRefPtr<CollectionType>, hkContainerHeapAllocator> m_collectionsArray;
     CRITICAL_SECTION m_criticalSection;
 };
 }
@@ -1909,31 +1909,31 @@ void CollectionManager<hkcdConvexCellsCollection>::getUnusedCollection(
 {
     EnterCriticalSection(&m_criticalSection);
 
-    hkLong index = m_currentCollection;
+    hkLong index = m_lastReturnedCollectionId;
     if (static_cast<int>(index) >= 0) {
-        const int numCollections = m_collections.getSize();
+        const int numCollections = m_collectionsArray.getSize();
         int visited = 0;
-        while (m_collections[static_cast<int>(index)]->getReferenceCount() > 1 && visited < numCollections) {
+        while (m_collectionsArray[static_cast<int>(index)]->getReferenceCount() > 1 && visited < numCollections) {
             const int next = static_cast<int>(index) + 1;
             ++visited;
-            m_currentCollection = (next >= numCollections - 1) ? 0 : next;
-            index = m_currentCollection;
+            m_lastReturnedCollectionId = (next >= numCollections - 1) ? 0 : next;
+            index = m_lastReturnedCollectionId;
         }
     }
 
-    if (m_currentCollection < 0 || m_collections[m_currentCollection]->getReferenceCount() > 1) {
-        if (m_collections.getSize() > m_maxCollections) {
+    if (m_lastReturnedCollectionId < 0 || m_collectionsArray[m_lastReturnedCollectionId]->getReferenceCount() > 1) {
+        if (m_collectionsArray.getSize() > m_maxSize) {
             collection.setAndDontIncrementRefCount(new hkcdConvexCellsCollection);
             LeaveCriticalSection(&m_criticalSection);
             return;
         }
 
-        m_collections.expandOne();
-        m_currentCollection = m_collections.getSize() - 1;
-        m_collections[m_currentCollection].setAndDontIncrementRefCount(new hkcdConvexCellsCollection);
+        m_collectionsArray.expandOne();
+        m_lastReturnedCollectionId = m_collectionsArray.getSize() - 1;
+        m_collectionsArray[m_lastReturnedCollectionId].setAndDontIncrementRefCount(new hkcdConvexCellsCollection);
     }
 
-    collection = m_collections[m_currentCollection];
+    collection = m_collectionsArray[m_lastReturnedCollectionId];
     LeaveCriticalSection(&m_criticalSection);
     collection->clear();
 }

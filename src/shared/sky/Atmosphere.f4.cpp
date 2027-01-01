@@ -101,21 +101,21 @@ class NiAVObject : public NiObject
 {
 public:
     unsigned char    pad_010[0xf8];
-    unsigned __int64 uiFlags;       // 0x108
+    unsigned __int64 m_uFlags;       // 0x108
     unsigned char    pad_110[0x10];
 };
 
 class NiNode : public NiAVObject
 {
 public:
-    unsigned int GetChildCount() const { return usChildCount; }
-    NiAVObject* GetAt(unsigned int auiIndex) const { return ppChildren[auiIndex]; }
+    unsigned int GetChildCount() const { return m_kChildren_m_usSize; }
+    NiAVObject* GetAt(unsigned int auiIndex) const { return m_kChildren_m_pBase[auiIndex]; }
 
     // m_kChildren (NiTObjectArray<NiPointer<NiAVObject>>), 0x120
     void*          pChildrenVtbl;   // 0x120
-    NiAVObject**   ppChildren;      // 0x128
-    unsigned short usChildMax;      // 0x130
-    unsigned short usChildCount;    // 0x132
+    NiAVObject**   m_kChildren_m_pBase;      // 0x128
+    unsigned short m_kChildren_m_usMaxSize;      // 0x130
+    unsigned short m_kChildren_m_usSize;    // 0x132
 };
 
 
@@ -160,7 +160,7 @@ struct ModelEntryQueue
 {
     void* pHead;   // 0x00
     void* pTail;   // 0x08
-    void* pLock;   // 0x10
+    void* ppTail;   // 0x10
 };
 
 void BSResource_EntryQueue_Push_NiNode(ModelEntryQueue* apQueue, BSResource::EntryBase* apEntry);   // BSResource::EntryQueue<...>::Push
@@ -195,12 +195,12 @@ extern ModelEntryDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;   // BSResource::
 
 // BSResource::RHandleType<Entry<NiPointer<NiNode>>, EntryDB<BSModelDB::DBTraits>>:
 // a counted reference to a model database entry.
-class ModelHandle
+class BSResource_RHandleType
 {
 public:
-    ModelHandle() : pEntry(0) {}
+    BSResource_RHandleType() : pEntry(0) {}
 
-    ~ModelHandle()
+    ~BSResource_RHandleType()
     {
         BSResource::EntryBase* pOld = pEntry;
         if (pOld)
@@ -238,7 +238,7 @@ namespace BSModelDB
     };
 }
 
-int BSModelDB_Demand_BSResource(const char* apPath, ModelHandle& arHandle, const BSModelDB::ArgsType& arArgs);   // BSModelDB::Demand
+int BSModelDB_Demand_BSResource(const char* apPath, BSResource_RHandleType& arHandle, const BSModelDB::ArgsType& arArgs);   // BSModelDB::Demand
 
 class BSShaderManager
 {
@@ -271,7 +271,7 @@ void Atmosphere::Init(NiNode* apSkyRoot, BSFogProperty* apFog)
 {
     InitSkyObj(apSkyRoot);
 
-    ModelHandle handle;
+    BSResource_RHandleType handle;
     BSModelDB::ArgsType kArgs;
     if (BSModelDB_Demand_BSResource("Meshes\\Sky\\Atmosphere.nif", handle, kArgs) == ::BSResource::EC_NONE)
     {
@@ -294,7 +294,7 @@ void Atmosphere::Init(NiNode* apSkyRoot, BSFogProperty* apFog)
             if (pObject)
             {
                 spAtmosphere = pObject;
-                spAtmosphere.m_pObject->uiFlags |= 2;
+                spAtmosphere.m_pObject->m_uFlags |= 2;
                 spRoot.m_pObject->AttachChild(spAtmosphere.m_pObject, true);
             }
         }

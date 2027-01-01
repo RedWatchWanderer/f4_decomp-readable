@@ -327,31 +327,31 @@ private:
     bool _constructInstance(SPtr<Object>& result, Object* _class, unsigned argc, const Value* argv);
 
 public:
-    uint64_t uiUnknown2D0;   // meaning unknown
-    uint64_t uiUnknown2D8;   // meaning unknown
-    uint64_t uiUnknown2E0;   // meaning unknown
-    uint64_t uiUnknown2E8;   // meaning unknown
-    uint64_t uiUnknown2F0;   // meaning unknown
-    uint64_t uiUnknown2F8;   // meaning unknown
-    uint64_t uiUnknown300;   // meaning unknown
-    uint64_t uiUnknown308;   // meaning unknown
-    uint64_t uiUnknown310;   // meaning unknown
-    uint64_t uiUnknown318;   // meaning unknown
-    uint64_t uiUnknown320;   // meaning unknown
-    uint64_t uiUnknown328;   // meaning unknown
-    uint64_t uiUnknown330;   // meaning unknown
-    uint64_t uiUnknown338;   // meaning unknown
-    uint64_t uiUnknown340;   // meaning unknown
-    uint64_t uiUnknown348;   // meaning unknown
-    uint64_t uiUnknown350;   // meaning unknown
-    uint64_t uiUnknown358;   // meaning unknown
-    uint64_t uiUnknown360;   // meaning unknown
-    uint64_t uiUnknown368;   // meaning unknown
-    uint64_t uiUnknown370;   // meaning unknown
-    uint64_t uiUnknown378;   // meaning unknown
-    uint64_t uiUnknown380;   // meaning unknown
-    uint64_t uiUnknown388;   // meaning unknown
-    uint64_t uiUnknown390;   // meaning unknown
+    uint64_t pMovieRoot;   // meaning unknown
+    uint64_t GraphicsClass;   // meaning unknown
+    uint64_t TransformClass;   // meaning unknown
+    uint64_t MatrixClass;   // meaning unknown
+    uint64_t Matrix3DClass;   // meaning unknown
+    uint64_t PerspectiveProjectionClass;   // meaning unknown
+    uint64_t ColorTransformClass;   // meaning unknown
+    uint64_t EventClass;   // meaning unknown
+    uint64_t MouseEventClass;   // meaning unknown
+    uint64_t MouseEventExClass;   // meaning unknown
+    uint64_t KeyboardEventClass;   // meaning unknown
+    uint64_t KeyboardEventExClass;   // meaning unknown
+    uint64_t GamePadAnalogEventClass;   // meaning unknown
+    uint64_t FocusEventClass;   // meaning unknown
+    uint64_t FocusEventExClass;   // meaning unknown
+    uint64_t TextEventClass;   // meaning unknown
+    uint64_t TextEventExClass;   // meaning unknown
+    uint64_t TimerEventClass;   // meaning unknown
+    uint64_t ProgressEventClass;   // meaning unknown
+    uint64_t StageOrientationEventClass;   // meaning unknown
+    uint64_t AppLifecycleEventClass;   // meaning unknown
+    uint64_t StatusEventClass;   // meaning unknown
+    uint64_t AccelerometerEventClass;   // meaning unknown
+    uint64_t GeolocationEventClass;   // meaning unknown
+    uint64_t PointClass;   // meaning unknown
     SPtr<Class> RectangleClass;    // guessed name: the class used to build fl_geom::Rectangle
 };
 

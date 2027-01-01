@@ -327,33 +327,33 @@ class NiPointer
 public:
     ~NiPointer() throw()
     {
-        T* o = p;
+        T* o = m_pObject;
         if (o && AtomicDecrement(&o->m_uiRefCount) == 0)
             o->DeleteThis();
     }
     void Reset() throw()
     {
-        if (p)
+        if (m_pObject)
         {
-            T* o = p;
-            p = 0;
+            T* o = m_pObject;
+            m_pObject = 0;
             if (AtomicDecrement(&o->m_uiRefCount) == 0)
                 o->DeleteThis();
         }
     }
-    T* p;
+    T* m_pObject;
 };
 
 class NiParticleMeshesData : public Base_NiParticlesData_dtor
 {
 public:
     virtual ~NiParticleMeshesData() throw();
-    NiPointer<NiRefObject> meshes;      // 0x90
+    NiPointer<NiRefObject> m_spParticleMeshes;      // 0x90
 };
 
 NiParticleMeshesData::~NiParticleMeshesData() throw()
 {
-    meshes.Reset();
+    m_spParticleMeshes.Reset();
 }
 }   // namespace ns_NiParticleMeshesData_dtor
 

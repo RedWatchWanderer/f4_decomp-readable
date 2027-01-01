@@ -107,14 +107,14 @@ public:
     virtual void update(const hkbContext& context, float deltaTime);
 
     unsigned char m_reserved00[0x78];
-    float         m_startTime;     // +0x80
-    float         m_elapsedTime;   // +0x84
+    float         m_timeSinceBegin;     // +0x80
+    float         m_timeStep;   // +0x84
 };
 
 void hkbGetUpModifier::update(const hkbContext& context, float deltaTime)
 {
-    m_startTime += deltaTime;
-    m_elapsedTime += deltaTime;
+    m_timeSinceBegin += deltaTime;
+    m_timeStep += deltaTime;
 }
 
 // @f4 0x141ede4e0  Havok/behavior/behavior/modifier/getup/hkbGetUpModifier.cpp:267

@@ -11,7 +11,7 @@ class TESForm
 public:
     virtual ~TESForm();
     uint8_t pad8[0x12];
-    uint8_t formType; // +0x1A
+    uint8_t cFormType; // +0x1A
 };
 
 class TESBoundObject : public TESForm {};
@@ -25,8 +25,8 @@ public:
 struct REFR_LOCK
 {
     uint8_t pad0[0x8];
-    TESBoundObject* key; // +0x08
-    uint8_t flags;       // +0x10
+    TESBoundObject* pKey; // +0x08
+    uint8_t cFlags;       // +0x10
 };
 
 class ExtraDataList
@@ -58,7 +58,7 @@ enum PACKAGE_OBJECT_TYPE
 
 struct OBJ_REFR
 {
-    TESBoundObject* objectReference; // +0x00 (at TESObjectREFR+0xE0)
+    TESBoundObject* pObjectReference; // +0x00 (at TESObjectREFR+0xE0)
     uint8_t pad08[0x18];
 };
 
@@ -296,7 +296,7 @@ extern "C" PlayerCharacter* pPlayer_2;
 
 __forceinline TESObjectREFR* AsType41(TESObjectREFR* p)
 {
-    return (p->formType == 0x41) ? p : 0;
+    return (p->cFormType == 0x41) ? p : 0;
 }
 
 // src: PC_PDB_2019 0x140410140
@@ -308,7 +308,7 @@ bool TESObjectREFR::IsCrimeToActivate()
 
     if (!spExtraList->GetOwnedNoCrime() && !AsType41(this))
     {
-        uint8_t baseType = data.objectReference->formType;
+        uint8_t baseType = data.pObjectReference->cFormType;
         if (baseType == 0x20)
         {
             PACKAGE_OBJECT_TYPE eUseItem = POT_NONE;
@@ -319,7 +319,7 @@ bool TESObjectREFR::IsCrimeToActivate()
                 {
                     TESObjectCELL* pcell = pTel->GetTeleportCell();
                     bRes = pcell && pcell->GetOwner() && (pcell->m_flags40 & 1) && !pcell->GetPublicState() && !pcell->IsActorCellOwner(pPlayer_2) &&
-                        (!plock || !plock->key || !pPlayer_2->HasObjects(plock->key, POT_NONE, 1, 0, eUseItem));
+                        (!plock || !plock->pKey || !pPlayer_2->HasObjects(plock->pKey, POT_NONE, 1, 0, eUseItem));
                 }
                 else
                 {
@@ -331,9 +331,9 @@ bool TESObjectREFR::IsCrimeToActivate()
                 if (TESObjectDOOR::CanActorIgnoreLock(this, pPlayer_2, false, false))
                     return false;
 
-                if (plock && (plock->flags & 1))
+                if (plock && (plock->cFlags & 1))
                 {
-                    if (!plock->key || !pPlayer_2->HasObjects(plock->key, POT_NONE, 1, 0, eUseItem))
+                    if (!plock->pKey || !pPlayer_2->HasObjects(plock->pKey, POT_NONE, 1, 0, eUseItem))
                         bRes = true;
                 }
                 else
@@ -349,7 +349,7 @@ bool TESObjectREFR::IsCrimeToActivate()
         }
         else if (baseType == 0x2a)
         {
-            bRes = static_cast<TESFurniture*>(data.objectReference)->CanSleepOn() && !IsAnOwner(pPlayer_2, true, false);
+            bRes = static_cast<TESFurniture*>(data.pObjectReference)->CanSleepOn() && !IsAnOwner(pPlayer_2, true, false);
         }
         else if (baseType == 0x37)
         {

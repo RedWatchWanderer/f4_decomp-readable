@@ -10,7 +10,7 @@ namespace ns_ImageSpaceEffectBlur_UpdateParams {
 class ImageSpaceShaderParam {
 public:
   char parameterData[0x80];
-  int groupsX, groupsY;
+  int uiDispatchX, uiDispatchY;
   void SetBlurClearMode();
   void SetPixelConstant(int, float, float, float, float);
   void SetPixelConstant(int, float*, int);
@@ -27,30 +27,30 @@ template<class T> struct NiTPrimitiveArray {
 class ImageSpaceEffectBlur {
 public:
   char effectState[0x20];
-  NiTPrimitiveArray<ImageSpaceShaderParam*> effectParamList;
-  NiTPrimitiveArray<ImageSpaceTexture*> textures;
+  NiTPrimitiveArray<ImageSpaceShaderParam*> pEffectParamList;
+  NiTPrimitiveArray<ImageSpaceTexture*> pTextures;
   char otherState[0x58];
-  int radius;
-  bool hasExtraParameter;
-  char option;
-  bool compute;
+  int iRadius;
+  bool bBrightPass;
+  char bHDRPass;
+  bool bComputeShader;
   virtual bool UpdateParams(ImageSpaceEffectParam*);
 };
 
 // src: RTTI ImageSpaceEffectBlur, ImageSpaceEffect virtual slot 9
 bool ImageSpaceEffectBlur::UpdateParams(ImageSpaceEffectParam*) {
   int iwidth, iheight;
-  textures.data[2]->GetDimensions(iwidth, iheight);
+  pTextures.data[2]->GetDimensions(iwidth, iheight);
   const float widthF = float(iwidth);
   const float heightF = float(iheight);
-  int iindex = radius - 1;
+  int iindex = iRadius - 1;
   int upper = iindex + 1;
   if (upper > 7)
     upper = 7;
   if (iindex < 1)
     iindex = 1;
   const int ioffset = (7 - upper) * 4;
-  float blend = 1.0f - (float(radius) - ImageSpaceEffectBlur_fBlurRadius);
+  float blend = 1.0f - (float(iRadius) - ImageSpaceEffectBlur_fBlurRadius);
   if (blend == 0.0f)
     blend = 1.0f;
   const ptrdiff_t& upperIndex = upper;
@@ -73,36 +73,36 @@ bool ImageSpaceEffectBlur::UpdateParams(ImageSpaceEffectParam*) {
         lowerWeight + (upperWeight - lowerWeight) * blend;
   }
 
-  ImageSpaceShaderParam* vertical = effectParamList.data[0];
-  if (hasExtraParameter) {
+  ImageSpaceShaderParam* vertical = pEffectParamList.data[0];
+  if (bBrightPass) {
     vertical->SetBlurClearMode();
-    vertical->SetPixelConstant(compute ? 1 : 0, ImageSpaceEffectBlur_fBrightPassThresh, ImageSpaceEffectBlur_fBrightPassOffset, 0.0f, 0.0f);
-    if (!compute)
+    vertical->SetPixelConstant(bComputeShader ? 1 : 0, ImageSpaceEffectBlur_fBrightPassThresh, ImageSpaceEffectBlur_fBrightPassOffset, 0.0f, 0.0f);
+    if (!bComputeShader)
       vertical->SetPixelConstant(1, 0.0f, dy, 0.0f, 0.0f);
-    vertical->SetPixelConstant((compute ? 1 : 0) + 2, pgBlurWeightsYA + ioffset, (2 * upper + 1) * (4 * sizeof(float)));
+    vertical->SetPixelConstant((bComputeShader ? 1 : 0) + 2, pgBlurWeightsYA + ioffset, (2 * upper + 1) * (4 * sizeof(float)));
   } else {
     vertical->SetBlurClearMode();
-    if (!compute)
+    if (!bComputeShader)
       vertical->SetPixelConstant(0, 0.0f, dy, 0.0f, 0.0f);
-    vertical->SetPixelConstant((compute ? 1 : 0) + 1, pgBlurWeightsYA + ioffset, (2 * upper + 1) * (4 * sizeof(float)));
+    vertical->SetPixelConstant((bComputeShader ? 1 : 0) + 1, pgBlurWeightsYA + ioffset, (2 * upper + 1) * (4 * sizeof(float)));
   }
-  if (compute)
+  if (bComputeShader)
     vertical->SetPixelConstant(0, widthF, heightF, dx, dy);
 
-  ImageSpaceShaderParam* horizontal = effectParamList.data[1];
+  ImageSpaceShaderParam* horizontal = pEffectParamList.data[1];
   horizontal->SetBlurClearMode();
-  if (!compute)
+  if (!bComputeShader)
     horizontal->SetPixelConstant(0, dx, 0.0f, 0.0f, 0.0f);
-  horizontal->SetPixelConstant((compute ? 1 : 0) + 1, pgBlurWeightsXA + ioffset, (2 * upper + 1) * (4 * sizeof(float)));
-  if (compute) {
+  horizontal->SetPixelConstant((bComputeShader ? 1 : 0) + 1, pgBlurWeightsXA + ioffset, (2 * upper + 1) * (4 * sizeof(float)));
+  if (bComputeShader) {
     horizontal->SetPixelConstant(0, widthF, heightF, dx, dy);
     const int heightNow = iheight;
-    horizontal->groupsX = iwidth / 480 + (iwidth % 480 != 0);
-    horizontal->groupsY = heightNow;
-    ImageSpaceShaderParam* firstPass = effectParamList.data[0];
+    horizontal->uiDispatchX = iwidth / 480 + (iwidth % 480 != 0);
+    horizontal->uiDispatchY = heightNow;
+    ImageSpaceShaderParam* firstPass = pEffectParamList.data[0];
     const int groupsY = iheight / 270 + (iheight % 270 != 0);
-    firstPass->groupsX = iwidth;
-    firstPass->groupsY = groupsY;
+    firstPass->uiDispatchX = iwidth;
+    firstPass->uiDispatchY = groupsY;
   }
   return false;
 }
@@ -177,16 +177,16 @@ struct ImageSpaceEffectFullScreenBlur {
     void (*prepare)(ImageSpaceEffectFullScreenBlur *, void *);
   } *methods;
   void *data[2];
-  ImageSpaceEffect **effects;
+  ImageSpaceEffect **pEffectList_m_pBase;
   void *bindings[2];
-  void **parameters;
+  void **pEffectParamList_m_pBase;
   void ImageSpaceEffect_AcquireRenderTargets();
   void ImageSpaceEffect_ReleaseRenderTargets();
   void ImageSpaceEffect_ApplyEffectTextures(unsigned);
   void draw(unsigned index, void *renderer, void *context) {
     ImageSpaceEffect_ApplyEffectTextures(index);
     methods->prepare(this,context);
-    effects[index]->methods->render(effects[index],renderer,parameters[index]);
+    pEffectList_m_pBase[index]->methods->render(pEffectList_m_pBase[index],renderer,pEffectParamList_m_pBase[index]);
   }
   void Render(BSTriShape* renderer, ImageSpaceEffectParam* context);
 };

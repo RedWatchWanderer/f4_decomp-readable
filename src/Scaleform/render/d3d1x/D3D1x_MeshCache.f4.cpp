@@ -492,8 +492,8 @@ public:
 };
 class AllocAddr {
     MemoryHeap* pNodeHeap;
-    struct AllocAddrNode* SizeTreeRoot;
-    struct AllocAddrNode* AddrTreeRoot;
+    struct AllocAddrNode* SizeTree;
+    struct AllocAddrNode* AddrTree;
 };
 template<class T, int Stat> struct AllocatorLH;
 struct ArrayDefaultPolicy { size_t Capacity; };
@@ -636,8 +636,8 @@ public:
 };
 class AllocAddr {
     MemoryHeap* pNodeHeap;
-    struct AllocAddrNode* SizeTreeRoot;
-    struct AllocAddrNode* AddrTreeRoot;
+    struct AllocAddrNode* SizeTree;
+    struct AllocAddrNode* AddrTree;
 };
 template<class T, int Stat> struct AllocatorLH;
 struct ArrayDefaultPolicy { size_t Capacity; };

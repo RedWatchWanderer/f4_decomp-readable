@@ -140,10 +140,10 @@ namespace ns_BSTempEffect_dtor {
 struct NiRefObject {
     void* vtable;
     uint64_t unk08;
-    uint32_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint8_t unk24;
+    uint32_t fLifetime;
+    uint64_t pCell;
+    uint32_t fAge;
+    uint8_t bInitialized;
 };
 
 extern uint32_t NiRefObject_ms_uiObjects;
@@ -151,10 +151,10 @@ extern void* NiRefObject_vftable;
 
 void BSTempEffect_dtor(NiRefObject* object)
 {
-    object->unk18 = 0;
-    object->unk10 = 0;
-    object->unk20 = 0;
-    object->unk24 = 0;
+    object->pCell = 0;
+    object->fLifetime = 0;
+    object->fAge = 0;
+    object->bInitialized = 0;
     object->vtable = &NiRefObject_vftable;
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
 }
@@ -175,15 +175,15 @@ class BSTempEffect : public NiObject
 public:
     bool Update(float elapsed);
 
-    float lifetime;   // 010
+    float fLifetime;   // 010
     unsigned char unknown014[0xC];
-    float age;        // 020
+    float fAge;        // 020
 };
 
 bool BSTempEffect::Update(float afTimeDelta)
 {
-    age += afTimeDelta;
-    return !(age > lifetime);
+    fAge += afTimeDelta;
+    return !(fAge > fLifetime);
 }
 }   // namespace ns_BSTempEffect_Update
 
@@ -274,7 +274,7 @@ struct BSTempEffect
 {
 	char pad00[0x10];
 	Member10_Object k10;
-	Member20_Object k20;
+	Member20_Object fAge;
 	Member24_Object k24;
 	Member28_Object k28;
 };
@@ -284,7 +284,7 @@ void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, uns
 void BSTempEffect_LoadGame(BSTempEffect* apThis, unsigned __int64 apLoadGameBuffer)
 {
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k10, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k20, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->fAge, 4, 4);
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k24, 1, 1);
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k28, 4, 4);
 }
@@ -990,7 +990,7 @@ void NiObject_ctor(void* object);
 struct BSTempEffect
 {
     const void* const* vtable;
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
     uint32_t unk0C;
     uint32_t fLifetime;
     TESObjectCELL* pCell;

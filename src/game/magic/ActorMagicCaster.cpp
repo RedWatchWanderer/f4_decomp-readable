@@ -165,28 +165,28 @@ struct ActorMagicCaster
     uint8_t pad50[0x10];
     void* m60; // +0x60
     void* m68; // +0x68
-    void* m70; // +0x70
-    void* m78; // +0x78
-    int m80; // +0x80
+    void* CastingArtData_spRoot; // +0x70
+    void* CastingArtData_spAttaching; // +0x78
+    int CastingArtData_uiAttachPoint; // +0x80
     uint8_t pad84[0x4];
-    void* m88; // +0x88
-    void* m90; // +0x90
-    void* m98; // +0x98
-    int ma0; // +0xa0
+    void* CastingArtData_pObject; // +0x88
+    void* CastingArtData_pRace; // +0x90
+    void* CastingArtData_pHavokWorld; // +0x98
+    int CastingArtData_uiCollisionGroup; // +0xa0
     uint8_t pada4[0x4];
     unsigned char ma8; // +0xa8
     uint8_t pada9[0x7];
-    void* mb0; // +0xb0
-    void* mb8; // +0xb8
-    void* mc0; // +0xc0
-    void* mc8; // +0xc8
-    void* md0; // +0xd0
-    void* md8; // +0xd8
-    void* me0; // +0xe0
-    void* me8; // +0xe8
-    int mf0; // +0xf0
-    int mf4; // +0xf4
-    int mf8; // +0xf8
+    void* spCloneTask; // +0xb0
+    void* pCasterActor; // +0xb8
+    void* pMagicNode; // +0xc0
+    void* spLight; // +0xc8
+    void* pfInterruptHandler; // +0xd0
+    void* LoadGameSubBuffer; // +0xd8
+    void* pWaitingForCastingArt; // +0xe0
+    void* pWeaponEnchantmentController; // +0xe8
+    int fCostCharged; // +0xf0
+    int eCastingSource; // +0xf4
+    int uiFlags; // +0xf8
 };
 
 extern unsigned char RefAttachTechniqueInput_vftable[];
@@ -204,26 +204,26 @@ void* ActorMagicCaster_ctor(ActorMagicCaster* apArg1, Actor* apCasterActor, int 
     apArg1->m0 = ActorMagicCaster_vftable_MagicCaster;
     apArg1->m48 = ActorMagicCaster_vftable_SimpleAnimationGraphManagerHolder;
     apArg1->m60 = ActorMagicCaster_vftable_BSTEventSink;
-    (&apArg1->m70)[0] = 0;
-    (&apArg1->m78)[0] = 0;
-    apArg1->m80 = 0;
-    apArg1->m88 = 0;
-    apArg1->m90 = 0;
-    apArg1->m98 = 0;
-    apArg1->ma0 = 0;
+    (&apArg1->CastingArtData_spRoot)[0] = 0;
+    (&apArg1->CastingArtData_spAttaching)[0] = 0;
+    apArg1->CastingArtData_uiAttachPoint = 0;
+    apArg1->CastingArtData_pObject = 0;
+    apArg1->CastingArtData_pRace = 0;
+    apArg1->CastingArtData_pHavokWorld = 0;
+    apArg1->CastingArtData_uiCollisionGroup = 0;
     apArg1->m68 = RefAttachTechniqueInput_vftable;
     BSFixedString_ctor(&apArg1->ma8);
-    apArg1->mb0 = 0;
-    apArg1->mb8 = apCasterActor;
-    apArg1->mc0 = 0;
-    apArg1->mc8 = 0;
-    apArg1->md0 = 0;
-    apArg1->md8 = 0;
-    apArg1->me0 = 0;
-    apArg1->me8 = 0;
-    apArg1->mf0 = 0;
-    apArg1->mf4 = aeCastingSource;
-    apArg1->mf8 = 0;
+    apArg1->spCloneTask = 0;
+    apArg1->pCasterActor = apCasterActor;
+    apArg1->pMagicNode = 0;
+    apArg1->spLight = 0;
+    apArg1->pfInterruptHandler = 0;
+    apArg1->LoadGameSubBuffer = 0;
+    apArg1->pWaitingForCastingArt = 0;
+    apArg1->pWeaponEnchantmentController = 0;
+    apArg1->fCostCharged = 0;
+    apArg1->eCastingSource = aeCastingSource;
+    apArg1->uiFlags = 0;
     return apArg1;
 }
 }   // namespace ns_ActorMagicCaster_ctor
@@ -477,9 +477,9 @@ public:
     virtual MagicItem* GetCasterAsActor();
 
     uint8_t unk08[0x20];
-    MagicItem* actor;   // 28
+    MagicItem* pCurrentSpell;   // 28
     uint8_t unk30[0xc4];
-    int32_t slot;              // F4
+    int32_t eCastingSource;              // F4
 };
 
 void MagicCaster_FinishCast(ActorMagicCaster* caster);   // the step without an actor
@@ -491,15 +491,15 @@ bool SourceActionMap_DoAction(MagicItem* spell, uint32_t id);  // whether the sp
 // spell does not continue, runs MagicCaster_StartCast.
 void ActorMagicCaster_StartReadyImpl(ActorMagicCaster* caster)
 {
-    if (!caster->actor) {
+    if (!caster->pCurrentSpell) {
         MagicCaster_FinishCast(caster);
         return;
     }
-    if (caster->actor->GetCastingType() == 2) {
+    if (caster->pCurrentSpell->GetCastingType() == 2) {
         MagicCaster_StartCast(caster);
         return;
     }
-    int32_t slot = caster->slot;
+    int32_t slot = caster->eCastingSource;
     MagicItem* spell = caster->GetCasterAsActor();
     uint32_t id;
     if (static_cast<uint32_t>(slot - 3) <= 1 || (id = gSourceActionMap_0_eReadyAction[slot].id) == 0x18a || !SourceActionMap_DoAction(spell, id)) {
@@ -559,23 +559,23 @@ public:
     void ActorMagicCaster_StartCastImpl();
 
     uint8_t pad08[0x20];
-    Target* target;
+    Target* pCurrentSpell;
     uint8_t pad30[0xc4];
-    int32_t state;
+    int32_t eCastingSource;
     uint32_t uiFlags;
 };
 
 // Starts the controller on its target; reports the state's start or stop id to the subject and records the result.
 void ActorMagicCaster::ActorMagicCaster_StartCastImpl()
 {
-    Target* current = target;
+    Target* current = pCurrentSpell;
     if (!current) {
         MagicCaster_FinishCast();
         return;
     }
     uint32_t ereason = MagicSystem::NOCAST_OK;
     bool started = Start(current, GetStartFlag(), 0, &ereason, false);
-    int32_t currentState = state;
+    int32_t currentState = eCastingSource;
     if (started) {
         Subject* subject = GetSubject();
         if (currentState == 3 || currentState == 4 || gSourceActionMap[currentState].startId == 0x18a ||
@@ -614,21 +614,21 @@ public:
     void FinishCastImpl();
 
     unsigned char unknown048[0x70];
-    Actor* actor;           // 0B8
+    Actor* pCasterActor;           // 0B8
     unsigned char unknown0C0[0x30];
     float fCostCharged;       // 0F0
-    uint32_t source;        // 0F4
-    uint32_t flags;         // 0F8
+    uint32_t eCastingSource;        // 0F4
+    uint32_t uiFlags;         // 0F8
 };
 
 void ActorMagicCaster::FinishCastImpl()
 {
-    if (actor)
+    if (pCasterActor)
     {
-        actor->Actor_SetWantCasting(source, false);
-        actor->SetDualCasting(false);
+        pCasterActor->Actor_SetWantCasting(eCastingSource, false);
+        pCasterActor->SetDualCasting(false);
     }
-    flags &= ~3u;
+    uiFlags &= ~3u;
     fCostCharged = 0.0f;
 }
 }   // namespace ns_ActorMagicCaster_FinishCastImpl
@@ -638,12 +638,12 @@ namespace ns_ActorMagicCaster_GetCasterAsActor {
 class Actor;
 struct ActorMagicCaster {
     uint8_t pad0[0xb8];
-    void* field;
+    void* pCasterActor;
 };
 
 void* ActorMagicCaster_GetCasterAsActor(const ActorMagicCaster* obj)
 {
-    return obj->field;
+    return obj->pCasterActor;
 }
 }   // namespace ns_ActorMagicCaster_GetCasterAsActor
 
@@ -819,30 +819,30 @@ struct ActorMagicCaster
 {
     void* vtable;
     char pad[0xb8 - 8];
-    TESObjectREFR* actor;      // 0xb8
-    NiNode* node;    // 0xc0
+    TESObjectREFR* pCasterActor;      // 0xb8
+    NiNode* pMagicNode;    // 0xc0
     char pad2[0xf4 - 0xc8];
-    uint32_t index;              // 0xf4
+    uint32_t eCastingSource;              // 0xf4
 
     NiNode* GetMagicNode();
 };
 
 NiNode* ActorMagicCaster::GetMagicNode()
 {
-    if (node)
-        return node;
-    if (!actor->Get460())
+    if (pMagicNode)
+        return pMagicNode;
+    if (!pCasterActor->Get460())
         return 0;
     bool bfirstPerson;
-    if (actor == TESObjectREFR_pPlayerRefr)
-        bfirstPerson = !actor->Get470();
+    if (pCasterActor == TESObjectREFR_pPlayerRefr)
+        bfirstPerson = !pCasterActor->Get470();
     else
         bfirstPerson = false;
-    const BSFixedString& name = GetMagicCastingNodeName(index);
+    const BSFixedString& name = GetMagicCastingNodeName(eCastingSource);
     bool create = true;
-    NiNode* found = BSUtilities_GetObjectByName(actor->Get458(bfirstPerson), name, create, create);
-    node = found ? found->GetNode() : 0;
-    return node;
+    NiNode* found = BSUtilities_GetObjectByName(pCasterActor->Get458(bfirstPerson), name, create, create);
+    pMagicNode = found ? found->GetNode() : 0;
+    return pMagicNode;
 }
 }   // namespace ns_ActorMagicCaster_GetMagicNode
 
@@ -852,37 +852,37 @@ namespace ns_ActorMagicCaster_ClearMagicNode {
 // src: reasoned (name unknown)
 struct ActorMagicCaster {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t hSounds_pBuffer;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t pCurrentSpell;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
+    uint64_t spAnimationGraphManager;  // 50
+    uint64_t spLoadingTask;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t CastingArtData_spRoot;  // 70
+    uint64_t CastingArtData_spAttaching;  // 78
     uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
+    uint64_t CastingArtData_pObject;  // 88
+    uint64_t CastingArtData_pRace;  // 90
+    uint64_t CastingArtData_pHavokWorld;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    void*    value;  // C0
+    uint64_t CastingArtData_TechniqueSuffix;  // A8
+    uint64_t spCloneTask;  // B0
+    uint64_t pCasterActor;  // B8
+    void*    pMagicNode;  // C0
 
     void ActorMagicCaster_ClearMagicNode();
 };
 
 void ActorMagicCaster::ActorMagicCaster_ClearMagicNode()
 {
-    value = 0;
+    pMagicNode = 0;
 }
 }   // namespace ns_ActorMagicCaster_ClearMagicNode
 
@@ -961,7 +961,7 @@ class SpellItem : public MagicItem {
 class EffectSetting {
 public:
     char pad000[0x150];
-    TESImageSpaceModifier* imageSpaceModifier;
+    TESImageSpaceModifier* data_pImageSpaceMod;
 };
 
 // src: RTTI
@@ -976,7 +976,7 @@ public:
     virtual void ModActorValue(int modifier, const ActorValueInfo& info, float delta);
 };
 
-struct Handle {
+struct BSPointerHandle_TESObjectREFR {
     unsigned int value;
 };
 
@@ -984,7 +984,7 @@ struct Handle {
 class TESObjectREFR {
 public:
     virtual void slot0();
-    Handle GetHandle();
+    BSPointerHandle_TESObjectREFR GetHandle();
 
     char pad08[0x50];
 };
@@ -1031,21 +1031,21 @@ struct CasterPtr;
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const unsigned int*, CasterPtr&);
 
 struct CasterPtr {
-    CasterPtr(const Handle& handle) : object(0)
+    CasterPtr(const BSPointerHandle_TESObjectREFR& handle) : m_pObject(0)
     {
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle.value, *this);
     }
     ~CasterPtr()
     {
-        if (object) {
-            NiRefObject* counted = &object->handleRef;
+        if (m_pObject) {
+            NiRefObject* counted = &m_pObject->handleRef;
             if ((_InterlockedDecrement(&counted->m_uiRefCount) & 0x3ff) == 0) {
                 counted->DeleteThis();
             }
         }
     }
 
-    Reference* object;
+    Reference* m_pObject;
 };
 
 void TESObjectREFR_Events_SendSpellCast(const CasterPtr&, uint32_t) throw();
@@ -1108,8 +1108,8 @@ void ActorMagicCaster::SpellCast(bool abSuccess, unsigned int auiTargetCount, Ma
             pCasterActor->DispelAlteredStates(exception);
             if (pCasterActor == TESObjectREFR_pPlayerRefr) {
                 EffectSetting* effect = apSpell->GetAVEffect();
-                if (effect && effect->imageSpaceModifier) {
-                    ImageSpaceModifierInstanceForm::TriggerIfNotActive(effect->imageSpaceModifier, 1.0f, 0);
+                if (effect && effect->data_pImageSpaceMod) {
+                    ImageSpaceModifierInstanceForm::TriggerIfNotActive(effect->data_pImageSpaceMod, 1.0f, 0);
                 }
             }
             if (type == 13) {
@@ -1345,10 +1345,10 @@ struct ActorMagicCaster
 {
 	char pad00[0x48];
 	Member48_Object k48;
-	RefAttachTechniqueInput k68;
-	BGSArtObjectCloneTask* pb0;
+	RefAttachTechniqueInput CastingArtData;
+	BGSArtObjectCloneTask* spCloneTask;
 	char padb8[0x40];
-	unsigned int uf8;
+	unsigned int uiFlags;
     void DetachCastingArt(bool auiArg1);
 };
 
@@ -1358,7 +1358,7 @@ class BGSArtObjectCloneTask
 public:
 	virtual ~BGSArtObjectCloneTask();
 	char pad08[0x28];
-	volatile long u30;
+	volatile long iRefCount;
 };
 
 extern unsigned __int64 pIOManager_2;
@@ -1371,29 +1371,29 @@ void IOManager_TryCancelTask(unsigned __int64, BGSArtObjectCloneTask*, unsigned 
 
 void ActorMagicCaster::DetachCastingArt(bool abClearData)
 {
-	if (((unsigned char)(uf8 >> 3) & 1))
+	if (((unsigned char)(uiFlags >> 3) & 1))
 	{
 	ActorMagicCaster_DetachLight();
-	BGSAttachTechniques_DetachItem(&k68);
-	uf8 = uf8 & 0xfffffff7;
+	BGSAttachTechniques_DetachItem(&CastingArtData);
+	uiFlags = uiFlags & 0xfffffff7;
 	}
 	if ((unsigned char)((unsigned char)abClearData))
 	{
-	k68.Clear();
+	CastingArtData.Clear();
 	SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask(&k48);
 	IAnimationGraphManagerHolder_ClearAnimationGraphManager(&k48);
 	}
 	ActorMagicCaster_DetachEnchantmentVisuals(this);
-	BGSArtObjectCloneTask* pb02 = pb0;
+	BGSArtObjectCloneTask* pb02 = spCloneTask;
 	if (pb02)
 	{
 	IOManager_TryCancelTask(pIOManager_2, pb02, 0);
 	}
-	BGSArtObjectCloneTask* pb03 = pb0;
+	BGSArtObjectCloneTask* pb03 = spCloneTask;
 	if (pb03)
 	{
-	pb0 = 0;
-	if (!_InterlockedDecrement(&pb03->u30))
+	spCloneTask = 0;
+	if (!_InterlockedDecrement(&pb03->iRefCount))
 	{
 	delete pb03;
 	}
@@ -1405,14 +1405,14 @@ void ActorMagicCaster::DetachCastingArt(bool abClearData)
 namespace ns_ActorMagicCaster_AdjustLight {
 // src: PC_PDB_2019 0x140c539f0
 
-struct NiAVObjectLike {
+struct NiLight {
     char pad0[0xa0];
-    NiPoint3 localTranslate;
+    NiPoint3 m_kWorld_m_Translate;
 };
 
-struct BSLightLike {
+struct BSLight {
     char pad0[0xb8];
-    NiAVObjectLike* pNode;
+    NiLight* spLight;
 };
 
 class ActorMagicCaster {
@@ -1421,20 +1421,20 @@ public:
 
 private:
     char pad0[0xc8];
-    BSLightLike* spLight;
+    BSLight* spLight;
 };
 
 void ActorMagicCaster::AdjustLight(NiPoint3 const& arAdjustPos)
 {
     if (spLight) {
-        NiAVObjectLike* plight = spLight->pNode;
+        NiLight* plight = spLight->spLight;
         if (plight) {
-            NiPoint3 const& src = plight->localTranslate;
+            NiPoint3 const& src = plight->m_kWorld_m_Translate;
             NiPoint3 t;
             t.x = src.x - arAdjustPos.x;
             t.y = src.y - arAdjustPos.y;
             t.z = src.z - arAdjustPos.z;
-            plight->localTranslate = t;
+            plight->m_kWorld_m_Translate = t;
         }
     }
 }
@@ -1651,7 +1651,7 @@ struct Actor : TESObjectREFR, ActorValueOwner
         AIProcess* pCurrentProcess;
     };
     unsigned char reserved308[0x3E8 - 0x308];
-    MagicItem* equippedItems[4];
+    MagicItem* pSelectedSpell[4];
 };
 
 struct TESEffectShader
@@ -1704,7 +1704,7 @@ void ActorMagicCaster::AttachEnchantmentVisuals()
     if (pWeaponEnchantmentController)
         return;
 
-    MagicItem* pselectedSpell = pCasterActor->equippedItems[eCastingSource];
+    MagicItem* pselectedSpell = pCasterActor->pSelectedSpell[eCastingSource];
     if (!pselectedSpell)
         return;
     if (pselectedSpell->table->GetSpellType(pselectedSpell) != 6)
@@ -1768,14 +1768,14 @@ struct AttachTechniqueInput
     void* pHavokWorld;
     unsigned int uiCollisionGroup;
     char pad2[4];
-    __int64 techniqueSuffix;
+    __int64 TechniqueSuffix;
 };
 
 struct ArtObjectCloneTask
 {
     void** vftable;
     char pad0[0x28];
-    volatile long refCount; // +0x30
+    volatile long iRefCount; // +0x30
 };
 
 // ActorMagicCaster  // src: PDB 1.10.155
@@ -1784,14 +1784,14 @@ struct ActorMagicCaster
 {
     void** vftable;
     char basePad[0x60];
-    AttachTechniqueInput castingArtData; // +0x68
-    ArtObjectCloneTask* cloneTask;       // +0xb0
-    Actor* casterActor;                   // +0xb8
+    AttachTechniqueInput CastingArtData; // +0x68
+    ArtObjectCloneTask* spCloneTask;       // +0xb0
+    Actor* pCasterActor;                   // +0xb8
     char pad3[0x34];
-    unsigned int castingSource; // +0xf4
-    unsigned int flags;         // +0xf8
+    unsigned int eCastingSource; // +0xf4
+    unsigned int uiFlags;         // +0xf8
 
-    bool isLightAttached() const { return ((flags >> 3) & 1u) != 0; }
+    bool isLightAttached() const { return ((uiFlags >> 3) & 1u) != 0; }
     void SwitchCastingNode();
 };
 
@@ -1813,11 +1813,11 @@ void BSShaderUtil_InvalidateRenderPasses(void* object);
 void ActorMagicCaster::SwitchCastingNode()
 {
     ActorMagicCaster* self = this;
-    if (self->casterActor != (void*)TESObjectREFR_pPlayerRefr)
+    if (self->pCasterActor != (void*)TESObjectREFR_pPlayerRefr)
         return;
 
     unsigned char bhandleCastingArt;
-    if (self->castingArtData.spRoot == nullptr || self->castingArtData.spAttaching == nullptr)
+    if (self->CastingArtData.spRoot == nullptr || self->CastingArtData.spAttaching == nullptr)
     {
         bhandleCastingArt = false;
     }
@@ -1827,20 +1827,20 @@ void ActorMagicCaster::SwitchCastingNode()
         if (self->isLightAttached())
         {
             ActorMagicCaster_DetachLight(self);
-            BGSAttachTechniques_DetachItem(&self->castingArtData);
-            self->flags &= ~8u;
+            BGSAttachTechniques_DetachItem(&self->CastingArtData);
+            self->uiFlags &= ~8u;
         }
         ActorMagicCaster_DetachEnchantmentVisuals(self);
 
-        ArtObjectCloneTask* task = self->cloneTask;
+        ArtObjectCloneTask* task = self->spCloneTask;
         if (task != nullptr)
             IOManager_TryCancelTask((void*)pIOManager_2, task, nullptr);
 
-        task = self->cloneTask;
+        task = self->spCloneTask;
         if (task != nullptr)
         {
-            self->cloneTask = nullptr;
-            unsigned int newRefCount = _InterlockedDecrement(&task->refCount);
+            self->spCloneTask = nullptr;
+            unsigned int newRefCount = _InterlockedDecrement(&task->iRefCount);
             if (newRefCount == 0)
             {
                 void (__fastcall* destructor)(ArtObjectCloneTask*, int) =
@@ -1849,15 +1849,15 @@ void ActorMagicCaster::SwitchCastingNode()
             }
         }
 
-        BSShaderUtil_InvalidateRenderPasses(self->castingArtData.spAttaching);
+        BSShaderUtil_InvalidateRenderPasses(self->CastingArtData.spAttaching);
     }
 
     ((void(__fastcall*)(ActorMagicCaster*))self->vftable[0x80 / 8])(self); // ClearMagicNode
     if (bhandleCastingArt)
     {
         void* node = ((void* (__fastcall*)(ActorMagicCaster*))self->vftable[0x78 / 8])(self); // GetMagicNode
-        BSAttachTechniques_AttachTechniqueInput_SetRoot(&self->castingArtData, node);
-        TaskQueueInterface_QueueAttachDetachCastingAudioVisuals((void*)TaskQueueInterface_pInstance, self->casterActor, self->castingSource, true, false);
+        BSAttachTechniques_AttachTechniqueInput_SetRoot(&self->CastingArtData, node);
+        TaskQueueInterface_QueueAttachDetachCastingAudioVisuals((void*)TaskQueueInterface_pInstance, self->pCasterActor, self->eCastingSource, true, false);
     }
 }
 }   // namespace ns_ActorMagicCaster_SwitchCastingNode
@@ -2100,14 +2100,14 @@ public:
     uint64_t pWaitingForCastingArt;
     uint64_t pWeaponEnchantmentController;
     uint64_t unkF0;
-    unsigned int flags;  // 0xF8
+    unsigned int uiFlags;  // 0xF8
 };
 
-static_assert(offsetof(ActorMagicCaster, flags) == 0xF8, "flags offset");
+static_assert(offsetof(ActorMagicCaster, uiFlags) == 0xF8, "flags offset");
 
 // Sets bit 1 of the caster flags.
 void ActorMagicCaster::SetSkipCheckCast() {
-    flags |= 2;
+    uiFlags |= 2;
 }
 }   // namespace ns_ActorMagicCaster_SetSkipCheckCast
 
@@ -2125,7 +2125,7 @@ extern "C" IdTableEntry gSourceActionMap_0_eReleaseAction[];
 // The object holding the table index.  src: reasoned name
 struct TableHolder {
     char pad000[0x0f4];
-    int32_t index;  // +0x0f4
+    int32_t eCastingSource;  // +0x0f4
 };
 
 extern "C" void* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(void);
@@ -2134,7 +2134,7 @@ extern "C" void* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(void);
 // the object's array that the id selects.  src: reasoned name
 void* GetIndexedValue(TableHolder* self)
 {
-    int32_t id = gSourceActionMap_0_eReleaseAction[self->index].id;
+    int32_t id = gSourceActionMap_0_eReleaseAction[self->eCastingSource].id;
 
     if (id != 0x18a)
         return *(void**)((char*)BSTSingletonImplicit_BGSDefaultObjectManager_QInstance() + 0x20 + id * 8);
@@ -2277,10 +2277,10 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 public:
     // src: reasoned name (the form version kept in the header)
-    uint8_t GetVersion() const { return ucVersion; }
+    uint8_t GetVersion() const { return Header_cVersion; }
 
     uint8_t Header[0x08];       // 18 BGSSaveLoadFormHeader
-    uint8_t ucVersion;          // 20 (in the header)
+    uint8_t Header_cVersion;          // 20 (in the header)
     uint8_t pad21[0x28 - 0x21];
     TESForm* pForm;             // 28
 };
@@ -2635,18 +2635,18 @@ void ActorMagicCaster_ReAddLight(char* self, char* arShadowSceneNode)
 // @f4 0x140c54420  game/magic/ActorMagicCaster.cpp:1651
 namespace ns_ActorMagicCaster_PrepareSound {
 class MagicItem;
-struct Slots
+struct Actor
 {
     char pad[0x3e8];
-    void* slot[4];
+    void* pSelectedSpell[4];
 };
 
 struct ActorMagicCaster
 {
     char pad0[0xb8];
-    Slots* slots;
+    Actor* pCasterActor;
     char pad1[0xf4 - 0xc0];
-    int index;
+    int eCastingSource;
 
     void* PrepareSound(void* a, void* b);
 };
@@ -2657,9 +2657,9 @@ void* ActorMagicCaster::PrepareSound(void* aeID, void* apSpell)
 {
     if (!apSpell)
     {
-        Slots* s = slots;
-        if (s && (unsigned)index <= 3)
-            apSpell = s->slot[index];
+        Actor* s = pCasterActor;
+        if (s && (unsigned)eCastingSource <= 3)
+            apSpell = s->pSelectedSpell[eCastingSource];
     }
     return MagicCaster_PrepareSound(this, aeID, apSpell);
 }
@@ -2698,7 +2698,7 @@ public:
     virtual ModeTarget* GetTarget();
 
     uint8_t data08[0xec];
-    int mode;  // 0xf4
+    int eCastingSource;  // 0xf4
 public:
     void InterruptCastingAnimation();
 };
@@ -2708,7 +2708,7 @@ void SourceActionMap_DoAction(ModeTarget* target, uint32_t actionId);
 // Applies the current mode's action to the target, except for modes 3 and 4 and the 0x18a action.
 void ActorMagicCaster::InterruptCastingAnimation()
 {
-    int mode = this->mode;
+    int mode = this->eCastingSource;
     ModeTarget* target = GetTarget();
     if (mode != 3 && mode != 4)
     {
@@ -2915,36 +2915,36 @@ void ActorMagicCaster::ActorMagicCaster_AttachLight()
 // @f4 0x140c54620  game/magic/ActorMagicCaster.cpp:1313
 namespace ns_ActorMagicCaster_DetachLight {
 struct ActorMagicCaster;
-struct Object2;
-struct Object3;
-struct Object4;
+struct NiPointer_BSLight;
+struct BSLight;
+struct NiLight;
 struct NiNode;
 
 struct ActorMagicCaster
 {
     uint8_t pad0[0xc8];
-    unsigned char mc8; // +0xc8
+    void* spLight; // +0xc8
     void DetachLight();
 };
 
-struct Object2
+struct NiPointer_BSLight
 {
-    Object3* m0; // +0x0
+    BSLight* m_pObject; // +0x0
 };
 
-struct Object3
+struct BSLight
 {
     virtual void unk0();
     virtual void DeleteThis();
     int m_uiRefCount; // +0x8
     uint8_t padc[0xac];
-    Object4* mb8; // +0xb8
+    NiLight* spLight; // +0xb8
 };
 
-struct Object4
+struct NiLight
 {
     uint8_t pad0[0x28];
-    NiNode* m28; // +0x28
+    NiNode* m_pkParent; // +0x28
 };
 
 struct NiNode
@@ -3015,22 +3015,22 @@ struct NiNode
 
 
 extern void* BSShaderManager_St;
-void* ShadowSceneNode_RemoveLight_NiPointer(void*, Object2*);
+void* ShadowSceneNode_RemoveLight_NiPointer(void*, NiPointer_BSLight*);
 
 void ActorMagicCaster::DetachLight()
 {
-    Object2* sub = (Object2*)&mc8;
-    if (sub->m0 != 0)
+    NiPointer_BSLight* sub = (NiPointer_BSLight*)&spLight;
+    if (sub->m_pObject != 0)
     {
         ShadowSceneNode_RemoveLight_NiPointer(BSShaderManager_St, sub);
-        if (sub->m0->mb8 != 0 && sub->m0->mb8->m28 != 0)
+        if (sub->m_pObject->spLight != 0 && sub->m_pObject->spLight->m_pkParent != 0)
         {
-            sub->m0->mb8->m28->DetachChild(sub->m0->mb8);
+            sub->m_pObject->spLight->m_pkParent->DetachChild(sub->m_pObject->spLight);
         }
-        if (sub->m0 != 0)
+        if (sub->m_pObject != 0)
         {
-            Object3* value4 = sub->m0;
-            sub->m0 = 0;
+            BSLight* value4 = sub->m_pObject;
+            sub->m_pObject = 0;
             if (_InterlockedDecrement((long*)&value4->m_uiRefCount) == 0)
             {
                 value4->DeleteThis();
@@ -3117,12 +3117,12 @@ namespace ns_ActorMagicCaster_GetCasterStatsObject {
 class TESObjectREFR;
 struct ActorMagicCaster {
     uint8_t pad0[0xb8];
-    void* field;
+    void* pCasterActor;
 };
 
 void* ActorMagicCaster_GetCasterStatsObject(const ActorMagicCaster* obj)
 {
-    return obj->field;
+    return obj->pCasterActor;
 }
 }   // namespace ns_ActorMagicCaster_GetCasterStatsObject
 
@@ -3181,13 +3181,13 @@ public:
 };
 
 // The argument block the method fills.  src: reasoned name
-struct TargetBlock
+struct BSTSmartPointer_BSAnimationGraphManager
 {
-    void* m_pObject;  // 0x00
+    void* pPtr;  // 0x00
 };
 
-extern "C" void BSAnimationGraphManager_AddDependentManager(BSAnimationGraphManager* pObject, TargetBlock* pBlock, bool bFlag);
-extern "C" void BSAnimationGraphManager_RemoveDependentManager(BSAnimationGraphManager* pObject, TargetBlock* pBlock);
+extern "C" void BSAnimationGraphManager_AddDependentManager(BSAnimationGraphManager* pObject, BSTSmartPointer_BSAnimationGraphManager* pBlock, bool bFlag);
+extern "C" void BSAnimationGraphManager_RemoveDependentManager(BSAnimationGraphManager* pObject, BSTSmartPointer_BSAnimationGraphManager* pBlock);
 
 // The source the result is fetched from.  src: reasoned name
 class IAnimationGraphManagerHolder
@@ -3197,7 +3197,7 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool GetResult(BSAnimationGraphManager** ppResult, TargetBlock* pBlock);  // 0x20
+    virtual bool GetResult(BSAnimationGraphManager** ppResult, BSTSmartPointer_BSAnimationGraphManager* pBlock);  // 0x20
 };
 
 // The object holding the result source.  src: reasoned name
@@ -3225,15 +3225,15 @@ inline void ReleaseResult(BSAnimationGraphManager* pResult)
 }
 
 // Looks the result up through the holder and passes it to both blocks.  src: reasoned name
-void ApplyResultToBlocks(MethodOwner* pThis, TargetBlock* arspNewAnimGraphMgr, TargetBlock* arspOldAnimGraphMgr)
+void ApplyResultToBlocks(MethodOwner* pThis, BSTSmartPointer_BSAnimationGraphManager* arspNewAnimGraphMgr, BSTSmartPointer_BSAnimationGraphManager* arspOldAnimGraphMgr)
 {
     BSAnimationGraphManager* pResult = NULL;
     SourceHolder* pHolder = pThis->m_pHolder;
     if (pHolder != NULL && pHolder->m_kSource.GetResult(&pResult, arspOldAnimGraphMgr))
     {
-        if (arspNewAnimGraphMgr->m_pObject != NULL)
+        if (arspNewAnimGraphMgr->pPtr != NULL)
             BSAnimationGraphManager_AddDependentManager(pResult, arspNewAnimGraphMgr, true);
-        if (arspOldAnimGraphMgr->m_pObject != NULL)
+        if (arspOldAnimGraphMgr->pPtr != NULL)
             BSAnimationGraphManager_RemoveDependentManager(pResult, arspOldAnimGraphMgr);
     }
 
@@ -3283,7 +3283,7 @@ struct AnimationGraphDataChannel
     {
         float fValue;
         unsigned iValue;
-    } value;                  // 0x18
+    } iValue;                  // 0x18
     int pad1c;                // 0x1c
     void* rotObject;          // 0x20
 };                            // 0x28
@@ -3326,10 +3326,10 @@ bool ActorMagicCaster::CreateAnimationChannels(void* arChannelA)  // src: PC_PDB
             channel->uiRefCount = 0;
             channel->vftable = BSAnimationGraphChannel_vftable;
             BSFixedString_ctor_2(&channel->ChannelName, FixedStrings_strWardStrengthC);
-            channel->value.fValue = 0.0f;
+            channel->iValue.fValue = 0.0f;
             channel->vftable = BSTAnimationGraphDataChannel_Actor_float_ActorWardHealthChannel_vftable;
             channel->rotObject = root;
-            channel->value.iValue = 0;
+            channel->iValue.iValue = 0;
         }
         else
         {
@@ -3343,13 +3343,13 @@ bool ActorMagicCaster::CreateAnimationChannels(void* arChannelA)  // src: PC_PDB
 
 // @f4 0x140c549b0  game/magic/ActorMagicCaster.cpp:1602
 namespace ns_ActorMagicCaster_SetupAnimEventSinks {
-struct Object;
+struct BSTSmartPointer_BShkbAnimationGraph;
 struct ActorMagicCaster;
 struct BShkbAnimationGraph;
 
-struct Object
+struct BSTSmartPointer_BShkbAnimationGraph
 {
-    BShkbAnimationGraph* m0; // +0x0
+    BShkbAnimationGraph* pPtr; // +0x0
 };
 
 struct ActorMagicCaster
@@ -3366,16 +3366,16 @@ struct BShkbAnimationGraph
 
 void BSTEventSource_BSAnimationGraphEvent_RegisterSink(void*, void*, void*);
 
-bool ActorMagicCaster_SetupAnimEventSinks(ActorMagicCaster* apThis, Object* aspNewGraph)
+bool ActorMagicCaster_SetupAnimEventSinks(ActorMagicCaster* apThis, BSTSmartPointer_BShkbAnimationGraph* aspNewGraph)
 {
-    if (aspNewGraph->m0 != 0)
+    if (aspNewGraph->pPtr != 0)
     {
         if (((uint8_t*)apThis - 0x48) != 0)
         {
-            BSTEventSource_BSAnimationGraphEvent_RegisterSink(&aspNewGraph->m0->m68, &apThis->m18, aspNewGraph->m0);
+            BSTEventSource_BSAnimationGraphEvent_RegisterSink(&aspNewGraph->pPtr->m68, &apThis->m18, aspNewGraph->pPtr);
             return true;
         }
-        BSTEventSource_BSAnimationGraphEvent_RegisterSink(&aspNewGraph->m0->m68, 0, aspNewGraph->m0);
+        BSTEventSource_BSAnimationGraphEvent_RegisterSink(&aspNewGraph->pPtr->m68, 0, aspNewGraph->pPtr);
         return true;
     }
     return false;
@@ -3413,9 +3413,9 @@ public:
 class AnimationStreamLoadGame
 {
 public:
-    AnimationStreamLoadGame(BGSLoadFormBuffer* b) throw() : buffer(b) {}
+    AnimationStreamLoadGame(BGSLoadFormBuffer* b) throw() : apLoadGameBuffer(b) {}
     virtual void s0();
-    BGSLoadFormBuffer* buffer;
+    BGSLoadFormBuffer* apLoadGameBuffer;
 };
 
 void BGSLoadGameBuffer_dtor(BGSLoadFormBuffer* self) throw();
@@ -3430,13 +3430,13 @@ class BGSLoadGameSubBuffer
 public:
     void Free()
     {
-        void* memory = data;
+        void* memory = Buffer;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
-        data = 0;
+        Buffer = 0;
     }
-    void* data;
+    void* Buffer;
 };
 
 class ActorMagicCaster
@@ -3454,7 +3454,7 @@ public:
 void ActorMagicCaster::ModifyInitialAnimationStateImpl()
 {
     BGSLoadGameSubBuffer* l = &loader;
-    if (l->data)
+    if (l->Buffer)
     {
         BGSLoadFormBuffer lfb;
         BGSLoadGameSubBuffer_CreateLoadFormData(l, &lfb, 0);
@@ -3484,10 +3484,10 @@ extern int64_t TESObjectREFR_pPlayerRefr;
 uint64_t BSAudioManager_QInstance();
 
 struct SoundHandle {
-    uint32_t id;
-    bool flag0;
-    bool flag1;
-    SoundHandle() : id(0xffffffff), flag0(false), flag1(false) {}
+    uint32_t iSoundID;
+    bool bAssumeSuccess;
+    bool eState;
+    SoundHandle() : iSoundID(0xffffffff), bAssumeSuccess(false), eState(false) {}
 };
 
 uint32_t ActorMagicCaster_ProcessEvent(uint8_t *self,BSAnimationGraphEvent* arEventC, uint8_t *a2)
@@ -3534,7 +3534,7 @@ class BSFixedString
 {
 public:
     BSFixedString& operator=(const BSFixedString& other) throw();
-    const char* data;
+    const char* pData;
 };
 
 extern BSFixedString FixedStrings_strMagicLeft;
@@ -3545,7 +3545,7 @@ class ActorMagicCaster
 {
 public:
     char pad00[0xf4];
-    int castingSource;          // 0xf4
+    int eCastingSource;          // 0xf4
 
     // src: PC_PDB_2019 0x140c54c30
     bool GetCastingString(BSFixedString& arCastingString);
@@ -3553,7 +3553,7 @@ public:
 
 bool ActorMagicCaster::GetCastingString(BSFixedString& arCastingString)
 {
-    switch (castingSource)
+    switch (eCastingSource)
     {
     case 0:
         arCastingString = FixedStrings_strMagicLeft;
@@ -3642,7 +3642,7 @@ class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder {
 };
 struct RefAttachTechniqueInput {
   char attachData[0x18];
-  int castingSource;
+  int uiAttachPoint;
   TESObjectREFR* pObject;
   TESRace *pRace;
   bhkWorld *pHavokWorld;
@@ -3655,13 +3655,13 @@ struct CastingFlags {
   void Clear(unsigned n) { bits &= ~(1u << n); }
 };
 template <class T> struct NiPointer {
-  T *ptr;
-  operator T *() const { return ptr; }
-  T *operator->() const { return ptr; }
+  T *m_pObject;
+  operator T *() const { return m_pObject; }
+  T *operator->() const { return m_pObject; }
   __forceinline NiPointer &operator=(T *next) {
-    if (ptr != next) {
-      T *previous = ptr;
-      ptr = next;
+    if (m_pObject != next) {
+      T *previous = m_pObject;
+      m_pObject = next;
       if (next)
         next->IncRefCount();
       if (previous && !_InterlockedDecrement(&previous->refCount))
@@ -3735,7 +3735,7 @@ void ActorMagicCaster::CheckAttachCastingArt() {
       BGSArtObjectCloneTask_Create(&spCloneTask, pWaitingForCastingArt);
       uiFlags.Clear(2);
     }
-    CastingArtData.castingSource = eCastingSource;
+    CastingArtData.uiAttachPoint = eCastingSource;
     CastingArtData.pRace = pCasterActor->pRace;
     if (!spCloneTask || !BGSArtObjectCloneTask_PollAvailableState(spCloneTask))
       return;
@@ -4177,10 +4177,10 @@ struct ReferencedObject {
 };
 
 // The array's element: keeps its object alive for as long as it is stored.
-struct ObjectPointer {
-    ReferencedObject* object;
+struct BSTSmartPointer_BSAnimationGraphChannel {
+    ReferencedObject* pPtr;
 
-    explicit ObjectPointer(ReferencedObject* value) : object(value)
+    explicit BSTSmartPointer_BSAnimationGraphChannel(ReferencedObject* value) : pPtr(value)
     {
         if (value)
             _InterlockedIncrement(&value->referenceCount);
@@ -4192,9 +4192,9 @@ struct ObjectPointer {
 class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    ScrapHeap* heap;
-    ObjectPointer* entries;
-    uint32_t capacity;
+    ScrapHeap* pScrapHeap;
+    BSTSmartPointer_BSAnimationGraphChannel* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 // A BSTArray of ObjectPointer on the scrap allocator.
@@ -4207,10 +4207,10 @@ struct ObjectPointerArray {
 uint32_t BSTArray_Add_ActorWardHealthChannel(ObjectPointerArray* array, ReferencedObject* aP0)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(allocator, array->allocator.capacity,
-                                                  sizeof(ObjectPointer));
+    uint32_t index = array->base.AddUninitialized(allocator, array->allocator.uiAllocSize,
+                                                  sizeof(BSTSmartPointer_BSAnimationGraphChannel));
     if (index != uint32_t(-1))
-        new (array->allocator.entries + index) ObjectPointer(aP0);
+        new (array->allocator.pBuffer + index) BSTSmartPointer_BSAnimationGraphChannel(aP0);
     return index;
 }
 }   // namespace ns_BSTArray_Add_ActorWardHealthChannel
@@ -4222,17 +4222,17 @@ struct SearchValue
     uint32_t value;
 };
 
-struct SearchArray
+struct BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4
 {
     uint32_t unknown000;
     uint8_t unknown004[4];
     void* data;
-    uint32_t count;
+    uint32_t iSize;
 };
 
-int Find_MagicSystem_CastingSource_ArrayEqualFunctor(SearchArray* arArray, SearchValue* arValue, uint32_t aiStartIndex)
+int Find_MagicSystem_CastingSource_ArrayEqualFunctor(BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     int result = -1;
     for (; aiStartIndex < count; ++aiStartIndex)
     {
@@ -4252,7 +4252,7 @@ int Find_MagicSystem_CastingSource_ArrayEqualFunctor(SearchArray* arArray, Searc
 
 // @f4 0x140c55870  bscore/bstarrayalg.h:220
 namespace ns_Find_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator {
-struct SearchArray
+struct BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4
 {
     uint32_t flags;
     uint8_t unknown004[0x4];
@@ -4261,12 +4261,12 @@ struct SearchArray
         uint32_t* heapEntries;
         uint32_t localEntries[2];
     };
-    uint32_t count;
+    uint32_t iSize;
 };
 
-int Find_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator(SearchArray* arArray, const uint32_t& arValue)
+int Find_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator(BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4* arArray, const uint32_t& arValue)
 {
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     int found = -1;
     for (uint32_t i = 0; i < count && found == -1; ++i)
     {
@@ -4376,7 +4376,7 @@ class BSFixedString {
 public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
-    const char* data;
+    const char* pData;
 };
 
 class ActorWardHealthChannel;
@@ -4401,14 +4401,14 @@ template <class Ref, class T, class Channel>
 class BSTAnimationGraphDataChannel : public BSAnimationGraphChannel {
 public:
     BSTAnimationGraphDataChannel(const BSFixedString& name, Ref* ref, const T& initial)
-        : BSAnimationGraphChannel(name), value(0), ref(ref)
+        : BSAnimationGraphChannel(name), iValue(0), rotObject(ref)
     {
-        value = initial;
+        iValue = initial;
     }
     virtual ~BSTAnimationGraphDataChannel();
 
-    T value;
-    Ref* ref;
+    T iValue;
+    Ref* rotObject;
 };
 
 // src: RTTI (constructor of the BSTAnimationGraphDataChannel whose vtable it stores)
@@ -4493,30 +4493,30 @@ class TESRace;
 class bhkWorld;
 struct RefAttachTechniqueInput {
     void* vtable;       // +0x00
-    NiNode* link08;       // +0x08
-    NiAVObject* link10;       // +0x10
-    uint32_t value18;   // +0x18
+    NiNode* spRoot;       // +0x08
+    NiAVObject* spAttaching;       // +0x10
+    uint32_t uiAttachPoint;   // +0x18
     uint32_t pad1c;     // +0x1c
-    TESObjectREFR* link20;       // +0x20
-    TESRace* link28;       // +0x28
-    bhkWorld* link30;       // +0x30
-    uint32_t value38;   // +0x38
+    TESObjectREFR* pObject;       // +0x20
+    TESRace* pRace;       // +0x28
+    bhkWorld* pHavokWorld;       // +0x30
+    uint32_t uiCollisionGroup;   // +0x38
     uint32_t pad3c;     // +0x3c
-    void* name;         // +0x40
+    void* TechniqueSuffix;         // +0x40
 };
 
 // Initialises the input object and its fixed string.  src: reasoned name
 RefAttachTechniqueInput* BuildTechniqueInput(RefAttachTechniqueInput* self)
 {
-    self->link08 = NULL;
-    self->link10 = NULL;
-    self->value18 = 0;
+    self->spRoot = NULL;
+    self->spAttaching = NULL;
+    self->uiAttachPoint = 0;
     self->vtable = RefAttachTechniqueInput_vftable;
-    self->link20 = NULL;
-    self->link28 = NULL;
-    self->link30 = NULL;
-    self->value38 = 0;
-    BSFixedString_ctor(&self->name);
+    self->pObject = NULL;
+    self->pRace = NULL;
+    self->pHavokWorld = NULL;
+    self->uiCollisionGroup = 0;
+    BSFixedString_ctor(&self->TechniqueSuffix);
     return self;
 }
 }   // namespace ns_RefAttachTechniqueInput_ctor
@@ -4531,7 +4531,7 @@ struct Target {
     int32_t field00;
     uint64_t unk08;
     BSTArrayBase array10;
-    void* ptr18;
+    void* uiNextUpdate;
 
     Target();
 };
@@ -4539,32 +4539,32 @@ struct Target {
 Target::Target() {
     field00 = 0x80000000;
     BSTArrayBase_ctor(&array10);
-    ptr18 = nullptr;
+    uiNextUpdate = nullptr;
 }
 }   // namespace ns_ReticuleController_ctor
 
 // @f4 0x140c55c80  bscore/BSTArray.inl:155
 namespace ns_BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_dtor {
-struct Object
+struct BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4
 {
     uint32_t flags;
     uint8_t unknown004[0x4];
     void* pointer;
-    uint32_t value;
+    uint32_t iSize;
 };
 
-void BSTSmallArrayHeapAllocatorCore_Deallocate(Object* object);
+void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4* object);
 void BSTArrayBase_dtor(uint32_t* value);
 
-void BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_dtor(Object* object)
+void BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_dtor(BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4* object)
 {
     void* target = (object->flags & 0x80000000) != 0 ? (void*)&object->pointer : object->pointer;
     if (target != NULL)
     {
         BSTSmallArrayHeapAllocatorCore_Deallocate(object);
-        object->value = 0;
+        object->iSize = 0;
     }
-    BSTArrayBase_dtor(&object->value);
+    BSTArrayBase_dtor(&object->iSize);
 }
 }   // namespace ns_BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_dtor
 
@@ -4682,7 +4682,7 @@ struct ReticuleController
     uint32_t flags;
     uint8_t unknown004[0x4];
     void* pointer;
-    uint32_t value;
+    uint32_t DataA_iSize;
 };
 
 void BSTSmallArrayHeapAllocatorCore_Deallocate(ReticuleController* object);
@@ -4694,9 +4694,9 @@ void ReticuleController_dtor(ReticuleController* object)
     if (target != NULL)
     {
         BSTSmallArrayHeapAllocatorCore_Deallocate(object);
-        object->value = 0;
+        object->DataA_iSize = 0;
     }
-    BSTArrayBase_dtor(&object->value);
+    BSTArrayBase_dtor(&object->DataA_iSize);
 }
 }   // namespace ns_ReticuleController_dtor
 
@@ -4722,7 +4722,7 @@ public:
 struct OwnerSink {
     uint32_t ClearControllerEnchantmentEffectsVisitor_operator_call(GameEvent* event);
 
-    void* owner;
+    void* pController;
 };
 
 // Clears the event owner when the event chain contains the watched node.
@@ -4730,7 +4730,7 @@ uint32_t OwnerSink::ClearControllerEnchantmentEffectsVisitor_operator_call(GameE
     if (apEffect) {
         for (EventNode* node = apEffect->GetRTTI(); node; node = node->next) {
             if (node == &ReferenceEffect_ms_RTTI) {
-                if (apEffect->owner != owner) {
+                if (apEffect->owner != pController) {
                     return BSContainer::Continue;
                 }
                 apEffect->owner = 0;
@@ -4919,7 +4919,7 @@ struct BSAnimationGraphChannel
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    void* ChannelName; // +0x10
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -4932,7 +4932,7 @@ void* BSFixedString_dtor(void*, int);
 void* BSAnimationGraphChannel_scalar_deleting_dtor(BSAnimationGraphChannel* apArg1, int apArg2)
 {
     apArg1->m0 = BSAnimationGraphChannel_vftable;
-    BSFixedString_dtor(&apArg1->m10, apArg2);
+    BSFixedString_dtor(&apArg1->ChannelName, apArg2);
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -4998,7 +4998,7 @@ struct RefAttachTechniqueInput;
 struct RefAttachTechniqueInput
 {
     uint8_t pad0[0x40];
-    unsigned char m40; // +0x40
+    void* TechniqueSuffix; // +0x40
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -5010,7 +5010,7 @@ void* BSAttachTechniques_AttachTechniqueInput_dtor(void*);
 
 void* RefAttachTechniqueInput_scalar_deleting_dtor(RefAttachTechniqueInput* apArg1, int apArg2)
 {
-    BSFixedString_dtor(&apArg1->m40, apArg2);
+    BSFixedString_dtor(&apArg1->TechniqueSuffix, apArg2);
     BSAttachTechniques_AttachTechniqueInput_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
@@ -5138,8 +5138,8 @@ struct SmallArrayAllocator {
 };
 
 // The small array: the allocator followed by the shared array base.  src: reasoned name
-struct SmallArray {
-    SmallArrayAllocator allocator;  // +0x00
+struct BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4 {
+    SmallArrayAllocator ExtendedBuffer;  // +0x00
     BSTArrayBase base;              // +0x10
 };
 
@@ -5150,9 +5150,9 @@ struct AllocatorFunctor {
 };
 
 // Appends one four-byte element and returns its index, or -1 when the array is full.
-uint32_t BSTArray_AddUninitialized_MagicSystem(SmallArray* self)
+uint32_t BSTArray_AddUninitialized_MagicSystem(BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4* self)
 {
-    uint32_t capacity = self->allocator.capacityAndFlags;
+    uint32_t capacity = self->ExtendedBuffer.capacityAndFlags;
 
     AllocatorFunctor functor;
     functor.allocator = self;
@@ -5172,7 +5172,7 @@ struct TimedInlineWordArray {
     uint32_t inlineValues[2];
   } storage;
   BSTArrayBase elements;
-  uint64_t nextTick;
+  uint64_t uiNextUpdate;
   const uint32_t *Data() const {
     return capacityFlags & 0x80000000 ? storage.inlineValues : storage.heap;
   }
@@ -5181,8 +5181,8 @@ struct TimedInlineWordArray {
 // ticks.
 bool AcceptTimedFirstKey(TimedInlineWordArray *object, uint32_t key) {
   if (object->elements.size && object->Data()[0] == key &&
-      GetTickCount64() >= object->nextTick) {
-    object->nextTick = GetTickCount64() + 200;
+      GetTickCount64() >= object->uiNextUpdate) {
+    object->uiNextUpdate = GetTickCount64() + 200;
     return true;
   }
   return false;
@@ -5208,15 +5208,15 @@ struct SmallArrayAllocator_140c563c0 {
 struct SmallArray_140c563c0 {
     void BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_Clear(bool a_freeMemory);
 
-    SmallArrayAllocator_140c563c0 allocator;  // 00
+    SmallArrayAllocator_140c563c0 ExtendedBuffer;  // 00
     BSTArrayBase              base;       // 10
 };
 
 void SmallArray_140c563c0::BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_Clear(bool a_freeMemory)
 {
-    if (allocator.Data()) {
+    if (ExtendedBuffer.Data()) {
         if (a_freeMemory) {
-            allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
         }
         base.size = 0;
     }
@@ -5354,23 +5354,23 @@ extern "C" void BSTArray_MoveItems_MagicSystem(Array_140c56550* self, uint32_t a
 
 // @f4 0x140c56590  bsanimation/BSAnimationGraphChannel.h:119
 namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorWardHealthChannel {
-struct Object
+struct BSTAnimationGraphDataChannel_Actor_float_ActorWardHealthChannel
 {
     uint8_t unknown000[0x10];
     uint8_t unknown010;
     uint8_t unknown011[0x7];
-    uint32_t unknown018;
-    uint64_t unknown020;
+    uint32_t iValue;
+    uint64_t rotObject;
 };
 
 void ActorWardHealthChannel_Actor_float_operator_call(uint64_t* field, uint8_t* data, uint8_t flag, uint64_t value, float* result);
 
-void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorWardHealthChannel(Object* object, uint8_t abAllowEventQueuesC)
+void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorWardHealthChannel(BSTAnimationGraphDataChannel_Actor_float_ActorWardHealthChannel* object, uint8_t abAllowEventQueuesC)
 {
     float val;
-    ActorWardHealthChannel_Actor_float_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->unknown020, &val);
+    ActorWardHealthChannel_Actor_float_operator_call(&object->rotObject, &object->unknown010, abAllowEventQueuesC, object->rotObject, &val);
     float copy = val;
-    object->unknown018 = *(uint32_t*)&copy;
+    object->iValue = *(uint32_t*)&copy;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorWardHealthChannel
 
@@ -5378,16 +5378,16 @@ void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorWardHealthChannel(O
 namespace ns_BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_Remove {
 extern "C" void BSTArrayBase_MoveItems(void* self, void* items, uint32_t destIndex, uint32_t srcIndex, uint32_t count, uint32_t itemSize);
 
-struct Cls_140c56710 {
+struct BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4 {
     uint32_t flags;
     uint32_t unk04;
     uint64_t unk08;
-    uint32_t size;
+    uint32_t iSize;
 };
 
-extern "C" void BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_Remove(Cls_140c56710* self, uint32_t aiIndex, uint32_t aiHowMany)
+extern "C" void BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_Remove(BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4* self, uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t size = self->size;
+    uint32_t size = self->iSize;
     if (aiHowMany == size) {
         void* data;
         if (self->flags & 0x80000000U) {
@@ -5396,7 +5396,7 @@ extern "C" void BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_
             data = *reinterpret_cast<void**>(&self->unk08);
         }
         if (data != nullptr) {
-            self->size = 0;
+            self->iSize = 0;
         }
         return;
     }
@@ -5407,8 +5407,8 @@ extern "C" void BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_
     } else {
         data = *reinterpret_cast<void**>(&self->unk08);
     }
-    BSTArrayBase_MoveItems(&self->size, data, aiIndex, aiIndex + aiHowMany, remaining, 4);
-    self->size -= aiHowMany;
+    BSTArrayBase_MoveItems(&self->iSize, data, aiIndex, aiIndex + aiHowMany, remaining, 4);
+    self->iSize -= aiHowMany;
 }
 }   // namespace ns_BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_Remove
 

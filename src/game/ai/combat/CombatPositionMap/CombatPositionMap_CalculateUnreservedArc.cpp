@@ -42,11 +42,11 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 
 class ResolvedActor {
 public:
-  NiPointer<Actor> owner;
-  Actor *actor;
+  NiPointer<Actor> spObject;
+  Actor *pObject;
   explicit ResolvedActor(ActorHandle handle) {
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, owner);
-    actor = owner;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, spObject);
+    pObject = spObject;
   }
 };
 
@@ -91,19 +91,19 @@ struct CombatPosition {
   }
 };
 struct Key {
-  ActorHandle hActor;
-  unsigned int ePosition;
-  Key() : hActor(BSUntypedPointerHandle_21_5_hNull), ePosition(0) {}
+  ActorHandle First;
+  unsigned int Second;
+  Key() : First(BSUntypedPointerHandle_21_5_hNull), Second(0) {}
   Key &operator=(const Key &other) {
     if (&other != this)
-      hActor = other.hActor;
-    ePosition = other.ePosition;
+      First = other.First;
+    Second = other.Second;
     return *this;
   }
 };
 struct PositionEntry {
   Key key;
-  CombatPosition value;
+  CombatPosition Value;
   PositionEntry *pNext;
 };
 struct PositionIterator {
@@ -118,7 +118,7 @@ struct PositionIterator {
   void Get(Key &arKey, CombatPosition &arValue) const {
     if (pCurrent) {
       arKey = pCurrent->key;
-      arValue.Copy(pCurrent->value);
+      arValue.Copy(pCurrent->Value);
     }
   }
   void Advance() {
@@ -130,20 +130,20 @@ struct PositionIterator {
 };
 struct PositionTable {
   char allocatorAndPolicy[12];
-  unsigned int uiCapacity;
+  unsigned int uiSize;
   char allocationState[24];
-  PositionEntry *pEntries;
+  PositionEntry *pTable;
   PositionIterator begin() const {
     PositionIterator it(0, 0);
-    if (pEntries) {
-      it.pCurrent = pEntries;
-      it.pLimit = pEntries + uiCapacity;
+    if (pTable) {
+      it.pCurrent = pTable;
+      it.pLimit = pTable + uiSize;
       it.SkipEmpty();
     }
     return it;
   }
   PositionIterator end() const {
-    PositionEntry *pFinish = pEntries ? pEntries + uiCapacity : 0;
+    PositionEntry *pFinish = pTable ? pTable + uiSize : 0;
     return PositionIterator(pFinish, pFinish);
   }
 };
@@ -244,8 +244,8 @@ void CombatPositionMap::CalculateUnreservedArc(Actor *apActor, const NiPoint3 &a
     CombatPosition reservedPosition;
     it.Get(positionKey, reservedPosition);
     it.Advance();
-    ResolvedActor spreservedActor(positionKey.hActor);
-    Actor *pReservedActor = spreservedActor.actor;
+    ResolvedActor spreservedActor(positionKey.First);
+    Actor *pReservedActor = spreservedActor.pObject;
     if (pReservedActor) {
       if (pReservedActor != pActor && !Actor_IsInCombatWithActor(pActor, pReservedActor)) {
         NiPoint3 reservedPositionTargetVec = reservedPosition.Location - arTargetLocation;

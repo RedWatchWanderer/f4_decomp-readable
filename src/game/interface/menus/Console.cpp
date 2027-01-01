@@ -604,17 +604,17 @@ namespace ns_Console_lambda_da4e898f_operator_call {
 // One console command entry: the command name, then a flag at +0x28 that says the
 // stored name carries a one-character prefix.
 struct ConsoleCommand {
-    const char* pName;     // +0x00
+    const char* Macro_pString;     // +0x00
     uint8_t unk_08[0x20];  // +0x08
-    bool bPrefixed;        // +0x28
+    bool bCommand;        // +0x28
 };
 
 bool Console_lambda_da4e898f_operator_call(const bool* const* usePrefixPtr, const ConsoleCommand* arMacro, const char* apMacro) {
-    return (!**usePrefixPtr && arMacro->bPrefixed)
+    return (!**usePrefixPtr && arMacro->bCommand)
         ? false
-        : (arMacro->bPrefixed
-            ? _stricmp((arMacro->pName ? arMacro->pName : "") + 1, apMacro) == 0
-            : _stricmp(arMacro->pName ? arMacro->pName : "", apMacro) == 0);
+        : (arMacro->bCommand
+            ? _stricmp((arMacro->Macro_pString ? arMacro->Macro_pString : "") + 1, apMacro) == 0
+            : _stricmp(arMacro->Macro_pString ? arMacro->Macro_pString : "", apMacro) == 0);
 }
 }   // namespace ns_Console_lambda_da4e898f_operator_call
 
@@ -689,13 +689,13 @@ uint32_t FindHotkey(const char* apHotkey)
 namespace ns_Console_lambda_e1b042e3_operator_call {
 struct Name
 {
-    const char* data;
+    const char* Hotkey_pString;
 };
 
 // Case-insensitive comparison of a name (empty string when unset) against a C string.
 bool Console_lambda_e1b042e3_operator_call(void* self, const Name* arHotkey, const char* apHotkey)
 {
-    const char* text = arHotkey->data ? arHotkey->data : "";
+    const char* text = arHotkey->Hotkey_pString ? arHotkey->Hotkey_pString : "";
     return _stricmp(text, apHotkey) == 0;
 }
 }   // namespace ns_Console_lambda_e1b042e3_operator_call
@@ -820,10 +820,10 @@ struct FileMethods {
 };
 struct BSFile {
   FileMethods *methods;
-  size_t position;
+  size_t m_uiAbsoluteCurrentPos;
   char streamState[0x1a0];
   void write(const char *data, size_t len) {
-    position += methods->write(this, data, len);
+    m_uiAbsoluteCurrentPos += methods->write(this, data, len);
   }
   void print(const char *text) { write(text, strlen(text)); }
 };
@@ -1106,7 +1106,7 @@ public:
     bool CompileAndRun(ScriptCompiler* apCompiler, COMPILER_NAME aeCompiler, TESObjectREFR* apThisObj);
 
     unsigned char pad00[0x38];
-    const char* pText;      // +0x38
+    const char* m_text;      // +0x38
     unsigned char pad40[0x40];
 };
 
@@ -1145,7 +1145,7 @@ BSContainer::ForEachResult RunOnReferenceLambda::Console_lambda_059ee313_operato
     if (apRef != TESObjectREFR_pPlayerRefr)
     {
         Script& kCondition = kScripts.kConditionScript;
-        if (kCondition.pText && (unsigned int)strlen(kCondition.pText))
+        if (kCondition.m_text && (unsigned int)strlen(kCondition.m_text))
         {
             if (!kCondition.RunPartialScript(kDefaultCompiler, apRef, pLocals))
                 return BSContainer::kContinue;
@@ -1230,7 +1230,7 @@ public:
     virtual const char* GetFormEditorID();
 
     uint8_t unk08[0xc];
-    uint32_t formID;
+    uint32_t iFormID;
 };
 
 struct NameList;
@@ -1239,19 +1239,19 @@ void BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(NameList* l
 struct FormNameCollector {
     uint32_t Console_lambda_02321fea_operator_call(TESForm* form);
 
-    bool* first;
-    NameList* names;
+    bool* bfirst;
+    NameList* xMessage;
 };
 
 // Appends "name (id)" to the list, separating entries after the first.
 uint32_t FormNameCollector::Console_lambda_02321fea_operator_call(TESForm* apForm) {
     if (apForm) {
-        uint32_t formID = apForm->formID;
+        uint32_t formID = apForm->iFormID;
         const char* name = apForm->GetFormEditorID();
         char ptemp[0x104];
-        FormatTextBuffer(ptemp, sizeof(ptemp), "%s%s (%08X)", *first ? "" : ", ", name, formID);
-        BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(names, ptemp);
-        *first = false;
+        FormatTextBuffer(ptemp, sizeof(ptemp), "%s%s (%08X)", *bfirst ? "" : ", ", name, formID);
+        BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(xMessage, ptemp);
+        *bfirst = false;
     }
     return BSContainer::Continue;
 }
@@ -1912,9 +1912,9 @@ struct Item
 
 struct Object
 {
-    Item* items;
+    Item* pBuffer;
     uint64_t unk08;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 struct Key
@@ -1940,22 +1940,22 @@ struct Mid
 
 struct Outer
 {
-    First* first;
-    Mid* mid;
+    First* uiflags;
+    Mid* pcurrentEvent;
 };
 
 uint32_t Find_ConsoleHotkey_lambda_678e5328_BSTArrayHeapAllocator_int(Object* arArray, const Key* arValue, uint32_t aiStartIndex, const Outer* arFunctor)
 {
     uint32_t found = 0xFFFFFFFF;
-    uint32_t size = arArray->size;
+    uint32_t size = arArray->iSize;
     uint32_t index = aiStartIndex;
 
     while (index < size && found == 0xFFFFFFFF)
     {
-        const Item* item = &arArray->items[index];
+        const Item* item = &arArray->pBuffer[index];
         if (item->unk24 == arValue->value &&
-            item->unk28 == arFunctor->first->value &&
-            item->unk20 == arFunctor->mid->deep->value)
+            item->unk28 == arFunctor->uiflags->value &&
+            item->unk20 == arFunctor->pcurrentEvent->deep->value)
         {
             found = index;
         }
@@ -2322,7 +2322,7 @@ namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_059ee313 {
 
 
 struct ForEachReferenceFunc {
-    void* pLambda;
+    void* rFunc;
 };
 
 struct TES {
@@ -2452,7 +2452,7 @@ struct AutoLock {
 
 struct LockedUpdater {
     uint8_t pad00[0x18];
-    uint8_t sub[8];
+    uint8_t PromotedRefOwners_pBuffer[8];
 
     void UpdateLocked(void* arg);
 };
@@ -2461,7 +2461,7 @@ struct LockedUpdater {
 // src: reasoned name
 void LockedUpdater::UpdateLocked(void* arFunc) {
     AutoLock guard(&ExtraPromotedRef_Lock);
-    BSTArray_TESForm_BSTArrayHeapAllocator_ForEach_lambda_02321fea(sub, arFunc);
+    BSTArray_TESForm_BSTArrayHeapAllocator_ForEach_lambda_02321fea(PromotedRefOwners_pBuffer, arFunc);
 }
 }   // namespace ns_ExtraPromotedRef_ForEachOwner_lambda_02321fea
 
@@ -2503,14 +2503,14 @@ struct TESObjectCELL
     char pad78[8];
     int ReferencesA_iSize;                  // 0x80
     char pad84[0xc0 - 0x84];
-    BSSpinLock lock;            // 0xc0
+    BSSpinLock kSpinLock;            // 0xc0
 
     int TESObjectCELL_ForEachReference_lambda_059ee313(void* context);
 };
 
 int TESObjectCELL::TESObjectCELL_ForEachReference_lambda_059ee313(void* aFunc)
 {
-    BSAutoLock guard(&lock);
+    BSAutoLock guard(&kSpinLock);
     int result = 1;
     for (int i = ReferencesA_iSize - 1; i >= 0; --i)
     {
@@ -2610,27 +2610,27 @@ void QuickSort_ConsoleMacro_lambda_6eb8d344_BSTArrayHeapAllocator(CountedList* a
 
 // @f4 0x141260d60  bscore/bstarrayalg.inl:372
 namespace ns_SortedFind_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayQuickSortFunctor {
-struct RefHandle
+struct BSPointerHandle_TESObjectREFR
 {
-    uint32_t handle;
+    uint32_t iBits;
 };
 
 struct RefArray : BSTArrayHeapAllocator, BSTArrayBase
 {
-    const RefHandle& operator[](uint32_t index) const { return ((const RefHandle*)data)[index]; }
+    const BSPointerHandle_TESObjectREFR& operator[](uint32_t index) const { return ((const BSPointerHandle_TESObjectREFR*)data)[index]; }
 };
 
-static inline int CompareHandle(const RefHandle& a, const RefHandle& b)
+static inline int CompareHandle(const BSPointerHandle_TESObjectREFR& a, const BSPointerHandle_TESObjectREFR& b)
 {
-    if (a.handle > b.handle)
+    if (a.iBits > b.iBits)
         return 1;
-    if (b.handle > a.handle)
+    if (b.iBits > a.iBits)
         return -1;
     return 0;
 }
 
 // src: PC_PDB_2019 0x141260d60
-unsigned int SortedFind_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayQuickSortFunctor(const RefArray& arArray, const RefHandle& arValue)
+unsigned int SortedFind_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayQuickSortFunctor(const RefArray& arArray, const BSPointerHandle_TESObjectREFR& arValue)
 {
     int high = (int)arArray.size;
     unsigned int foundIndex = 0xFFFFFFFFu;
@@ -2674,27 +2674,27 @@ unsigned int SortedFind_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_
 
 // @f4 0x141260df0  bscore/bstarrayalg.inl:381
 namespace ns_SortedFind_Console {
-struct RefHandle
+struct BSPointerHandle_TESObjectREFR
 {
-    uint32_t handle;
+    uint32_t iBits;
 };
 
 struct RefArray : BSTArrayHeapAllocator, BSTArrayBase
 {
-    const RefHandle& operator[](uint32_t index) const { return ((const RefHandle*)data)[index]; }
+    const BSPointerHandle_TESObjectREFR& operator[](uint32_t index) const { return ((const BSPointerHandle_TESObjectREFR*)data)[index]; }
 };
 
-static inline int CompareHandle(const RefHandle& a, const RefHandle& b)
+static inline int CompareHandle(const BSPointerHandle_TESObjectREFR& a, const BSPointerHandle_TESObjectREFR& b)
 {
-    if (a.handle > b.handle)
+    if (a.iBits > b.iBits)
         return 1;
-    if (b.handle > a.handle)
+    if (b.iBits > a.iBits)
         return -1;
     return 0;
 }
 
 // src: PC_PDB_2019 0x141260df0
-unsigned int SortedFind_Console(const RefArray& arArray, const RefHandle& arValue)
+unsigned int SortedFind_Console(const RefArray& arArray, const BSPointerHandle_TESObjectREFR& arValue)
 {
     int high = (int)arArray.size;
     unsigned int foundIndex = 0xFFFFFFFFu;
@@ -2889,18 +2889,18 @@ ConsoleCommand* ConsoleCommand_ctor(ConsoleCommand* self)
 // @f4 0x141261560  game/interface/menus/Console.cpp:134
 namespace ns_ConsoleMacro_ctor {
 // Engine string with its own buffer (BSString): the text and its length/capacity word.
-struct OwnedString;
-void BSStringT_char_1_DynamicMemoryManagementPol_Set(OwnedString* string, const char* text, uint32_t length);
+struct BSStringT_char_1;
+void BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT_char_1* string, const char* text, uint32_t length);
 
-struct OwnedString
+struct BSStringT_char_1
 {
-    char* data;
+    char* pString;
     uint32_t sizes;  // 0x08
 
     // Starts empty, then takes a copy of text.
     void Construct(const char* text)
     {
-        data = 0;
+        pString = 0;
         sizes = 0;
         BSStringT_char_1_DynamicMemoryManagementPol_Set(this, text, 0);
     }
@@ -2909,8 +2909,8 @@ struct OwnedString
 // A text command: its name and format, with the highest %N argument and the number of ';' separated parts.
 struct ConsoleMacro
 {
-    OwnedString name;    // 0x00
-    OwnedString format;  // 0x10
+    BSStringT_char_1 Macro;    // 0x00
+    BSStringT_char_1 Text;  // 0x10
     int iArgumentCount; // 0x20
     int iLineCount;       // 0x24
     bool bCommand;         // 0x28
@@ -2922,8 +2922,8 @@ struct ConsoleMacro
 // Constructor body: copies the strings and scans the format for %N arguments (at most 9) and ';' parts.
 ConsoleMacro* ConsoleMacro::ConsoleMacro_ctor(const char* apMacro, const char* apText, bool abDefault)
 {
-    name.Construct(apMacro);
-    format.Construct(apText);
+    Macro.Construct(apMacro);
+    Text.Construct(apText);
     iArgumentCount = 0;
     iLineCount = 1;
     bDefault = abDefault;
@@ -3069,8 +3069,8 @@ void ConsoleCommand::ConsoleCommand_dtor()
 
 // @f4 0x141261860
 namespace ns_ConsoleHotkey_dtor {
-struct BSStringT_char { char* pString; char pad08[0x8]; };   // the members used here
-struct ConsoleHotkey { BSStringT_char Hotkey; BSStringT_char Command; };   // the members used here
+struct BSStringT_char_1 { char* pString; char pad08[0x8]; };   // the members used here
+struct ConsoleHotkey { BSStringT_char_1 Hotkey; BSStringT_char_1 Command; };   // the members used here
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -3103,8 +3103,8 @@ void ConsoleHotkey_dtor(ConsoleHotkey* self)
 
 // @f4 0x141261930
 namespace ns_ConsoleMacro_dtor {
-struct BSStringT_char { char* pString; char pad08[0x8]; };   // the members used here
-struct ConsoleMacro { BSStringT_char Macro; BSStringT_char Text; };   // the members used here
+struct BSStringT_char_1 { char* pString; char pad08[0x8]; };   // the members used here
+struct ConsoleMacro { BSStringT_char_1 Macro; BSStringT_char_1 Text; };   // the members used here
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -3141,25 +3141,25 @@ extern void BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, char*, int);
 
 // Source layout: nullable ptrs at 0/+0x10, dwords at 0x20..0x28, byte at 0x2c.
 struct P2_142 {
-    char* f00;              // +0x00
+    char* Hotkey_pString;              // +0x00
     char pad1[8];           // Q4 debt (0x08-0x0f)
-    char* f10;              // +0x10
+    char* Command_pString;              // +0x10
     char pad2[8];           // Q4 debt (0x18-0x1f)
-    uint32_t f20;           // +0x20
-    uint32_t f24;           // +0x24
-    uint32_t f28;           // +0x28
-    uint8_t f2c;            // +0x2c
+    uint32_t eDevice;           // +0x20
+    uint32_t uiKey;           // +0x24
+    uint32_t uiFlags;           // +0x28
+    uint8_t bDefault;            // +0x2c
 };
 
 // Stand-in (Q5 flagged until include/ has the class): two 0x10 string slots + fields.
 class Cls {
 public:
-    char str1[0x10];        // +0x00 (address taken)
-    char str2[0x10];        // +0x10 (address taken)
-    uint32_t f20;           // +0x20
-    uint32_t f24;           // +0x24
-    uint32_t f28;           // +0x28
-    uint8_t f2c;            // +0x2c
+    char Hotkey[0x10];        // +0x00 (address taken)
+    char Command[0x10];        // +0x10 (address taken)
+    uint32_t eDevice;           // +0x20
+    uint32_t uiKey;           // +0x24
+    uint32_t uiFlags;           // +0x28
+    uint8_t bDefault;            // +0x2c
 
     Cls* ConsoleHotkey_operator_assign(P2_142* p2);
 };
@@ -3167,12 +3167,12 @@ public:
 Cls* Cls::ConsoleHotkey_operator_assign(P2_142* p2)
 {
     char* def = "";
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(this, p2->f00 ? p2->f00 : def, 0);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(str2, p2->f10 ? p2->f10 : def, 0);
-    f20 = p2->f20;
-    f24 = p2->f24;
-    f28 = p2->f28;
-    f2c = p2->f2c;
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(this, p2->Hotkey_pString ? p2->Hotkey_pString : def, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(Command, p2->Command_pString ? p2->Command_pString : def, 0);
+    eDevice = p2->eDevice;
+    uiKey = p2->uiKey;
+    uiFlags = p2->uiFlags;
+    bDefault = p2->bDefault;
     return this;
 }
 }   // namespace ns_ConsoleHotkey_operator_assign
@@ -3309,8 +3309,8 @@ public:
 
     void* ConsoleCommand_scalar_deleting_dtor(uint32_t flags);
 
-    Script first;
-    Script second;
+    Script Command;
+    Script ForEachCommand;
 };
 
 void* Pair::ConsoleCommand_scalar_deleting_dtor(uint32_t flags)
@@ -3669,14 +3669,14 @@ struct Entry
     uint8_t unk80[0x80];
 };
 
-struct Owner
+struct BSTArray_ConsoleCommand
 {
-    Entry* entries;
+    Entry* pBuffer;
 };
 
-void BSTArray_ConsoleCommand_BSTArrayHeapAllocator_DestructItems(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_ConsoleCommand_BSTArrayHeapAllocator_DestructItems(BSTArray_ConsoleCommand* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entry = &owner->entries[aiStartIndex];
+    Entry* entry = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         Script_dtor(&entry->unk80);
@@ -3777,12 +3777,12 @@ uint32_t ButtonEvent_GetBSButtonCode(layout::ButtonEvent* self)
 
 // @f4 0x141262560  bscore/BSTArray.inl:519
 struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+    uint64_t pScrapHeap;
+    void* pBuffer;
 };
 
 void* BSTArray_GetFirst_BSStringT(UnkObject* self) {
-    return self->unk08;
+    return self->pBuffer;
 }
 
 // @f4 0x141262570  gamebryo/corelibs/nicollision/NiPick.inl:86
@@ -4049,7 +4049,7 @@ struct Entry
 
 struct Container
 {
-    Entry* entries;
+    Entry* pBuffer;
 };
 
 void BSTArrayInternal_SwapElements(Entry* first, Entry* second, uint8_t* result, uint32_t size);
@@ -4057,7 +4057,7 @@ void BSTArrayInternal_SwapElements(Entry* first, Entry* second, uint8_t* result,
 void BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_Swap(Container* object, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     uint8_t result[0x30];
-    Entry* entries = object->entries;
+    Entry* entries = object->pBuffer;
     Entry* secondEntry = &entries[aiIndex2];
     BSTArrayInternal_SwapElements(&entries[aiIndex1], secondEntry, result, 0x30);
 }
@@ -4072,7 +4072,7 @@ struct Entry
 
 struct Container
 {
-    Entry* entries;
+    Entry* pBuffer;
 };
 
 void BSTArrayInternal_SwapElements(Entry* first, Entry* second, uint8_t* result, uint32_t size);
@@ -4080,7 +4080,7 @@ void BSTArrayInternal_SwapElements(Entry* first, Entry* second, uint8_t* result,
 void BSTArray_ConsoleMacro_BSTArrayHeapAllocator_Swap(Container* object, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     uint8_t result[0x30];
-    Entry* entries = object->entries;
+    Entry* entries = object->pBuffer;
     Entry* secondEntry = &entries[aiIndex2];
     BSTArrayInternal_SwapElements(&entries[aiIndex1], secondEntry, result, 0x30);
 }
@@ -4656,15 +4656,15 @@ struct ScriptList
 class TESQuest;
 struct Script : Form
 {
-    SCRIPT_HEADER header;
-    char* source;
-    uint8_t* bytecode;
-    float profilerTimer;
-    float questDelay;
-    float elapsedSeconds;
-    TESQuest* quest;
-    ScriptList references;
-    ScriptList variables;
+    SCRIPT_HEADER m_header;
+    char* m_text;
+    uint8_t* m_data;
+    float fProfilerTimer;
+    float fQuestScriptDelay;
+    float fQuestScriptGetSecondsBuffer;
+    TESQuest* pParentQuest;
+    ScriptList listRefObjects;
+    ScriptList listVariables;
 };
 
 struct ScriptPair

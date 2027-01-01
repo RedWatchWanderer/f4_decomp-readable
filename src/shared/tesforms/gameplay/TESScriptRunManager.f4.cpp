@@ -13,18 +13,18 @@ public:
 };
 class TESGlobal;
 struct SCRIPT_REFERENCED_OBJECT {
-    char referenceName[16];
-    TESForm* form;
-    unsigned variableID;
+    char cEditorID[16];
+    TESForm* pForm;
+    unsigned uiVariableID;
 };
-struct SCRIPT_FUNCTION { const char* name; };
+struct SCRIPT_FUNCTION { const char* pFunctionName; };
 enum SCRIPT_OUTPUT { Reference = 0x1c };
 class Script : public TESForm {
 public:
     char scriptHeader[8];
     unsigned dataSize;
     char scriptInfo[0x40 - 0x2c];
-    const char* data;
+    const char* m_data;
     ScriptLocals* CloneLocals();
     SCRIPT_REFERENCED_OBJECT* GetReferencedObject(unsigned, ScriptLocals*);
     bool IsCompiled() const { return (iFormFlags >> 3) & 1; }
@@ -76,20 +76,20 @@ void ScriptRunner::Endian(Script* apScript)
     for (; offset < apScript->dataSize; ) {
         ++iCurrentLine;
         m_global = 0;
-        SCRIPT_OUTPUT expression = static_cast<SCRIPT_OUTPUT>(*reinterpret_cast<const short*>(apScript->data + offset));
+        SCRIPT_OUTPUT expression = static_cast<SCRIPT_OUTPUT>(*reinterpret_cast<const short*>(apScript->m_data + offset));
         offset += 2;
         if (expression == Reference) {
-            unsigned index = *reinterpret_cast<const short*>(apScript->data + offset);
+            unsigned index = *reinterpret_cast<const short*>(apScript->m_data + offset);
             offset += 2;
             SCRIPT_REFERENCED_OBJECT* ref = apScript->GetReferencedObject(index, m_currentVars);
-            if (ref && ref->form)
-                owner = dynamic_cast<TESObjectREFR*>(ref->form);
-            expression = static_cast<SCRIPT_OUTPUT>(*reinterpret_cast<const short*>(apScript->data + offset));
+            if (ref && ref->pForm)
+                owner = dynamic_cast<TESObjectREFR*>(ref->pForm);
+            expression = static_cast<SCRIPT_OUTPUT>(*reinterpret_cast<const short*>(apScript->m_data + offset));
             offset += 2;
-            if (!owner && (!ref || !ref->variableID)) {
+            if (!owner && (!ref || !ref->uiVariableID)) {
                 SCRIPT_FUNCTION* fn = ScriptCompiler::GetFunctionDef(expression);
                 if (fn)
-                    ScriptError(apScript, "Unknown reference object for function '%s'.  Execution of script '%s' stopped.", fn->name, apScript->GetFormEditorID());
+                    ScriptError(apScript, "Unknown reference object for function '%s'.  Execution of script '%s' stopped.", fn->pFunctionName, apScript->GetFormEditorID());
                 else
                     ScriptError(apScript, "Unknown reference object.  Execution of script '%s' stopped.", apScript->GetFormEditorID());
                 apScript->dataSize = 0;
@@ -98,7 +98,7 @@ void ScriptRunner::Endian(Script* apScript)
         } else {
             owner = 0;
         }
-        int iLineSize = *reinterpret_cast<const short*>(apScript->data + offset);
+        int iLineSize = *reinterpret_cast<const short*>(apScript->m_data + offset);
         offset += 2;
         if (!EvaluateLine(apScript, expression, owner, iLineSize, offset, iSkipLines, iCurrentLine, true, false)) {
             apScript->dataSize = 0;

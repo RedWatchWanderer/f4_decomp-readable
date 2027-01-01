@@ -160,9 +160,9 @@ struct MemoryContextScope {
 class PipboyMapMenu {
 public:
   char base[0x18];
-  BSScaleformExternalTexture MapTexture;
+  BSScaleformExternalTexture WorldMapTexture;
   char pad30[0x5d - 0x30];
-  bool bLocalMapRenderRequested;
+  bool bRequestedDelayedLocalMapRender;
 
   void InitMapTextures();
 };
@@ -170,7 +170,7 @@ public:
 // src: PC_PDB_2019 0x140b878f0
 void PipboyMapMenu::InitMapTextures() {
   MemoryContextScope scope;
-  if (!MapTexture.QGamebryoTexture()) {
+  if (!WorldMapTexture.QGamebryoTexture()) {
     BSString strworldMapTexture(BSTSingletonSDMBase_pinstanceS_PipboyDataManager->mapData.GetWorldMapTextureName());
     ScopedTexture sptempTexPtr;
     if (!(S30_PipboyMapMenu & 1)) {
@@ -184,12 +184,12 @@ void PipboyMapMenu::InitMapTextures() {
       BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&strworldMapTexture, "Textures\\%s", strworldMapTexture.c_str());
     BSShaderManager::GetTexture(strworldMapTexture.c_str(), true, sptempTexPtr, false, false, false);
     sptempTexPtr.m_pObject->m_kName = worldMapTextureID;
-    MapTexture.SetTexture(ScopedTexture(sptempTexPtr).m_pObject);
+    WorldMapTexture.SetTexture(ScopedTexture(sptempTexPtr).m_pObject);
   }
   if (!nsPipboy_LocalMap_LocalMapTexture || !nsPipboy_LocalMap_LocalMapTexture->QGamebryoTexture()) {
-    if (!bLocalMapRenderRequested) {
+    if (!bRequestedDelayedLocalMapRender) {
       appMain->RequestDeferredLocalMapRender(uiLocalMapRenderDelay_uValue_str);
-      bLocalMapRenderRequested = true;
+      bRequestedDelayedLocalMapRender = true;
     }
   }
 }

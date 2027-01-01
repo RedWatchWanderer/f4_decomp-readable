@@ -155,18 +155,18 @@ struct Vec3
 struct GridMap
 {
     float pad0;
-    float scaleX;
-    float scaleY;
-    float offsetX;
-    float offsetY;
-    float height;
+    float fColumnSectionLen;
+    float fRowSectionLen;
+    float GridBoundsMin_x;
+    float GridBoundsMin_y;
+    float GridBoundsMin_z;
 
     Vec3 BSNavmeshGrid_GetGridPosition(uint32_t aiColumn, uint32_t aiRow) const;
 };
 
 Vec3 GridMap::BSNavmeshGrid_GetGridPosition(uint32_t aiColumn, uint32_t aiRow) const
 {
-    return Vec3((float)aiColumn * scaleX + offsetX, (float)aiRow * scaleY + offsetY, height);
+    return Vec3((float)aiColumn * fColumnSectionLen + GridBoundsMin_x, (float)aiRow * fRowSectionLen + GridBoundsMin_y, GridBoundsMin_z);
 }
 
 // @f4 0x14250caf0  bspathfinding/BSNavmeshGrid.cpp:302
@@ -198,7 +198,7 @@ struct BSNavmeshGrid
     float GridBoundsMax_z;
     uint8_t pad24[4];
     void BSNavmeshGrid_Write(BSPathingStreamWrite* __restrict apArg2);
-    void* __restrict m28;
+    void* __restrict GridData;
 };
 
 void BSNavmeshGrid::BSNavmeshGrid_Write(BSPathingStreamWrite* arStream)
@@ -221,7 +221,7 @@ void BSNavmeshGrid::BSNavmeshGrid_Write(BSPathingStreamWrite* arStream)
         void* rbp;
         do
         {
-            rbp = (&this->m28)[0];
+            rbp = (&this->GridData)[0];
             uint32_t esi;
             esi = (*(int32_t*)(0x10u + ((uint8_t*)rbp) + r14));
             auto t1 = (uint8_t*)rbp;
@@ -247,9 +247,9 @@ void BSNavmeshGrid::BSNavmeshGrid_Write(BSPathingStreamWrite* arStream)
 
 // @f4 0x14250cfd0  bscore/bstarrayalg.inl:118
 namespace ns_ArrayBuildHeap_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator {
-struct HeapArray {
-    uint64_t unk00;
-    uint16_t* elements;
+struct BSTArray_unsigned_short_BSScrapArrayAllocator {
+    uint64_t pScrapHeap;
+    uint16_t* pBuffer;
 };
 
 struct SortFunctor {
@@ -261,20 +261,20 @@ struct SortFunctor {
 };
 
 // src: PC_PDB_2019 0x14250cfd0
-void ArrayBuildHeap_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator(HeapArray* arArray, uint32_t auiStart, uint32_t auiEnd, SortFunctor arFunctor)
+void ArrayBuildHeap_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator(BSTArray_unsigned_short_BSScrapArrayAllocator* arArray, uint32_t auiStart, uint32_t auiEnd, SortFunctor arFunctor)
 {
     uint32_t root = auiStart;
     uint32_t index = auiStart;
     uint32_t child = index * 2 + 1;
-    uint16_t start = arArray->elements[root];
+    uint16_t start = arArray->pBuffer[root];
     while (child < auiEnd)
     {
         uint32_t rightChild = child + 1;
-        if (rightChild < auiEnd && arFunctor(arArray->elements[child], arArray->elements[rightChild]))
+        if (rightChild < auiEnd && arFunctor(arArray->pBuffer[child], arArray->pBuffer[rightChild]))
             child = rightChild;
-        if (!arFunctor(arArray->elements[child], start))
+        if (!arFunctor(arArray->pBuffer[child], start))
         {
-            arArray->elements[root] = arArray->elements[child];
+            arArray->pBuffer[root] = arArray->pBuffer[child];
             root = child;
             child = child * 2 + 1;
         }
@@ -283,7 +283,7 @@ void ArrayBuildHeap_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator(HeapArray
             break;
         }
     }
-    arArray->elements[root] = start;
+    arArray->pBuffer[root] = start;
 }
 }   // namespace ns_ArrayBuildHeap_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator
 
@@ -334,24 +334,24 @@ template void ArrayBuildHeap<unsigned short, ArrayQuickSortFunctor<unsigned shor
 
 // @f4 0x14250d900  bscore/bstarrayalg.inl:148
 namespace ns_HeapSort_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator {
-struct Heap {
+struct BSTArray_unsigned_short_BSScrapArrayAllocator {
     char pad[8];
-    uint16_t* items;
+    uint16_t* pBuffer;
     char pad2[8];
-    uint32_t count;
+    uint32_t iSize;
 };
-void ArrayBuildHeap_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator(Heap* heap, int start, int end, void* cmp);
+void ArrayBuildHeap_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator(BSTArray_unsigned_short_BSScrapArrayAllocator* heap, int start, int end, void* cmp);
 
 static inline void Swap(uint16_t& a, uint16_t& b) { uint16_t t = a; a = b; b = t; }
 
-void HeapSort_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator(Heap* arArray, void* arFunctor)
+void HeapSort_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator(BSTArray_unsigned_short_BSScrapArrayAllocator* arArray, void* arFunctor)
 {
-    uint32_t n = arArray->count;
+    uint32_t n = arArray->iSize;
     if (n > 1) {
         for (int i = (int)(n >> 1) - 1; i >= 0; --i)
-            ArrayBuildHeap_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator(arArray, i, arArray->count, arFunctor);
-        for (int last = arArray->count - 1; last > 0; --last) {
-            uint16_t* d = arArray->items;
+            ArrayBuildHeap_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator(arArray, i, arArray->iSize, arFunctor);
+        for (int last = arArray->iSize - 1; last > 0; --last) {
+            uint16_t* d = arArray->pBuffer;
             Swap(d[0], d[last]);
             ArrayBuildHeap_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator(arArray, 0, last, arFunctor);
         }
@@ -363,7 +363,7 @@ void HeapSort_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator(Heap* arArray, 
 struct Comparison;
 struct IndexArray
 {
-    uint16_t* entries;
+    uint16_t* pBuffer;
     size_t capacity;
     uint32_t count;
 
@@ -382,7 +382,7 @@ void IndexArray::HeapSort_ushort(const Comparison& arFunctor)
 
         for (int32_t last = count - 1; last > 0; --last)
         {
-            uint16_t* values = entries;
+            uint16_t* values = pBuffer;
             std::swap(values[0], values[last]);
             ArrayBuildHeap_ushort(this, 0, last, arFunctor);
         }
@@ -572,14 +572,14 @@ bool ContainsWordKeyAt0Stride2(const BSTArrayHeapAllocator* arArray, const uint1
 
 // @f4 0x14250de60  bspathfinding/bspathingstream.h:215
 namespace ns_BSPathingStreamWrite_Write_BSTArray_unsigned_short_BSTArrayHeapAllocator {
-struct Object;
+struct BSTArray_unsigned_short;
 struct BSPathingStreamWrite;
 
-struct Object
+struct BSTArray_unsigned_short
 {
-    void* m0;
+    void* pBuffer;
     uint8_t pad8[0x8];
-    int m10;
+    int iSize;
 };
 
 struct BSPathingStreamWrite
@@ -591,12 +591,12 @@ struct BSPathingStreamWrite
     virtual void* vf4(int);
     virtual void vf5();
     virtual void* vf6(int);
-    bool Write(Object* apArg2);
+    bool Write(BSTArray_unsigned_short* apArg2);
 };
 
-bool BSPathingStreamWrite::Write(Object* arVal)
+bool BSPathingStreamWrite::Write(BSTArray_unsigned_short* arVal)
 {
-    int value = arVal->m10;
+    int value = arVal->iSize;
     vf4(value);
     unsigned __int64 value6 = value;
     if (value != 0)
@@ -605,7 +605,7 @@ bool BSPathingStreamWrite::Write(Object* arVal)
         unsigned __int64 cur2 = (unsigned int)value;
         do
         {
-            vf6((*(unsigned short*)((uint8_t*)arVal->m0 + cur)));
+            vf6((*(unsigned short*)((uint8_t*)arVal->pBuffer + cur)));
             cur = cur + 2;
             cur2 = cur2 - 1;
         } while ((cur2) != 0);
@@ -709,9 +709,9 @@ struct Cell
 // The lookup grid: its width and the cell block.  src: reasoned name
 struct Grid
 {
-    int m_iWidth;      // +0x00
+    int iGridSize;      // +0x00
     char pad04[0x24];
-    Cell* m_pCells;    // +0x28
+    Cell* GridData;    // +0x28
 };
 
 // The list of cells reached so far.  src: reasoned name
@@ -727,7 +727,7 @@ void AddTriangleArray(CellList* self, Grid* grid, int x, int y)
 {
     if (x < 0)
         return;
-    int width = grid->m_iWidth;
+    int width = grid->iGridSize;
     if (x >= width)
         return;
     if (y < 0)
@@ -736,7 +736,7 @@ void AddTriangleArray(CellList* self, Grid* grid, int x, int y)
         return;
 
     unsigned int cellIndex = (unsigned int)(y * width + x);
-    Cell* cell = &grid->m_pCells[cellIndex];
+    Cell* cell = &grid->GridData[cellIndex];
 
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&self->m_allocator);
     uint32_t index = self->m_base.AddUninitialized(allocator, self->m_allocator.capacity, sizeof(Cell*));
@@ -798,16 +798,16 @@ struct Stream {
 };
 
 struct Source {
-    uint16_t* values;
+    uint16_t* pBuffer;
     uint8_t unk08[0x08];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 bool BSPathingStream_Trait_Write_ushort(Stream* stream, Source* source)
 {
-    uint32_t isize = source->count;
+    uint32_t isize = source->iSize;
     stream->vtbl->unk20(stream, isize);
     for (uint32_t i = 0; i < isize; i++)
-        stream->vtbl->unk30(stream, source->values[i]);
+        stream->vtbl->unk30(stream, source->pBuffer[i]);
     return true;
 }

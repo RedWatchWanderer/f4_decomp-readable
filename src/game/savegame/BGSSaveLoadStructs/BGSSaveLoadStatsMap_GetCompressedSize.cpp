@@ -12,15 +12,15 @@ public:
         if (auiSize > SIZE)
             pBuffer = static_cast<char *>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(auiSize, 8));
         else
-            pBuffer = acBuffer;
+            pBuffer = InternalBuffer;
     }
     ~ScrapBuffer() throw() {
-        if (pBuffer != acBuffer)
+        if (pBuffer != InternalBuffer)
             MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pBuffer);
     }
     char *GetBuffer() const throw() { return pBuffer; }
 
-    char acBuffer[SIZE];
+    char InternalBuffer[SIZE];
     char *pBuffer;
 };
 

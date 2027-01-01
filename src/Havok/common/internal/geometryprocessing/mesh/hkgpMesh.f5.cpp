@@ -2832,12 +2832,12 @@ namespace ns_hkgpMesh_simplifyQEM {
 extern unsigned hkgpTopology_Edge_local_static_guard_hkgpMeshBase;
 namespace hkgpMeshBase {
 struct MeshVertex {
-  MeshVertex *previous, *next;
+  MeshVertex *m_next, *m_prev;
   hkVector4f m_source;
   hkVector4f m_position, m_normal, m_data;
 };
 struct Triangle {
-  Triangle *previous, *next;
+  Triangle *m_next, *m_prev;
   MeshVertex *m_vertices[3];
   hkUlong m_links[3];
 };
@@ -2882,7 +2882,7 @@ struct MeshEdgeIterator : hkgpMeshBase::Edge {
 };
 class hkgpMesh {
   char vertexListAndAllocator[48];
-  hkgpMeshBase::Triangle *m_firstTriangle;
+  hkgpMeshBase::Triangle *m_triangles_m_used;
 
 public:
   void simplifyQEM(int, float);
@@ -2908,7 +2908,7 @@ void hkgpMesh::simplifyQEM(int numTriangleToRemove, float maxCost) {
       hkError::messageReport(-1, reportBuf,
                              "GeometryProcessing\\Mesh\\hkgpMesh.cpp", 3321);
     }
-    hkgpMeshBase::Edge first = {m_firstTriangle, 0};
+    hkgpMeshBase::Edge first = {m_triangles_m_used, 0};
     for (MeshEdgeIterator e(first); e; e.advance()) {
       if (e.isBound()) {
         const hkVector4f &endData = e.end()->m_data;

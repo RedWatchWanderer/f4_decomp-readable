@@ -18,11 +18,11 @@ namespace ns_CombatCoverUtilities_CheckCoverEdge_CombatNavmeshCoverEdge {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 class BSNavmesh;
 struct BSFastNavmeshTriHandle {
-  BSNavmesh *pNavmesh;
+  BSNavmesh *pNavMesh;
   unsigned short usTriangle;
 };
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-  int iEdge;
+  int iEdgeIndex;
 };
 class CombatNavmeshCoverEdge {
 public:
@@ -184,10 +184,10 @@ bool CombatCoverUtilities::CheckCoverEdge(
       result = OutOfRange;
     else if (!CombatNavmeshCoverEdge_CheckThreatDirection(&arNavmeshEdge, threat))
       result = WrongDirection;
-    else if (BSNavmesh_IsCoverEdgeDynamic(arNavmeshEdge.hEdge.pNavmesh,
+    else if (BSNavmesh_IsCoverEdgeDynamic(arNavmeshEdge.hEdge.pNavMesh,
                            arNavmeshEdge.usCoverEdgeIndex) &&
              AITimer_fTimer - CombatCoverUtilities_GetDynamicCoverUpdateTimeStamp(&update,
-                                           arNavmeshEdge.hEdge.pNavmesh,
+                                           arNavmeshEdge.hEdge.pNavMesh,
                                            arNavmeshEdge.hEdge.usTriangle)
                                  ->fTimeStamp <
                  fCombatCoverObstacleMovedTime.uValue.f)
@@ -224,11 +224,11 @@ namespace ns_CombatCoverUtilities_FindConnectedCoverLocations_CombatNavmeshCover
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 class BSNavmesh;
 struct BSFastNavmeshTriHandle {
-  BSNavmesh *pNavmesh;
+  BSNavmesh *pNavMesh;
   unsigned short usTriangle;
 };
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-  int iEdge;
+  int iEdgeIndex;
 };
 class CombatNavmeshCoverEdge {
 public:
@@ -491,13 +491,13 @@ unsigned CombatCoverUtilities::FindConnectedCoverLocations(
                       aucMinHeight, validSegment);
 
       float start = ausCoverIndexStart > coverEdge.usCoverEdgeIndexArray[0]
-                        ? VertexOffset(arNavmeshEdge.hEdge.pNavmesh,
+                        ? VertexOffset(arNavmeshEdge.hEdge.pNavMesh,
                                        ausCoverIndexStart, 0, coverEdge.fLength)
                         : 0.0f;
       validSegment.fStart =
           CombatCoverSegment::ClipStart(validSegment.fStart, start);
       float end = ausCoverIndexEnd < coverEdge.usCoverEdgeIndexArray[1]
-                      ? VertexOffset(arNavmeshEdge.hEdge.pNavmesh,
+                      ? VertexOffset(arNavmeshEdge.hEdge.pNavMesh,
                                      ausCoverIndexEnd, 1, coverEdge.fLength)
                       : 3.402823466e38F;
       validSegment.fEnd = CombatCoverSegment::ClipEnd(validSegment.fEnd, end);

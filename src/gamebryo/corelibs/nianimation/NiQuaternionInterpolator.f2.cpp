@@ -21,12 +21,12 @@ public:
 
     void* unk08;
     void* unk10;
-    float w;  // 18
-    float x;  // 1C
-    float y;  // 20
-    float z;  // 24
+    float m_kQuaternionValue_m_fW;  // 18
+    float m_kQuaternionValue_m_fX;  // 1C
+    float m_kQuaternionValue_m_fY;  // 20
+    float m_kQuaternionValue_m_fZ;  // 24
 
-    NiRotData* keyData; // 28
+    NiRotData* m_spQuaternionData; // 28
 };
 
 bool NiKeyBasedInterpolator_IsEqual(NiQuaternionInterpolator* interpolator, NiQuaternionInterpolator* other);  // NiKeyBasedInterpolator::IsEqual
@@ -35,16 +35,16 @@ bool NiKeyBasedInterpolator_IsEqual(NiQuaternionInterpolator* interpolator, NiQu
 // base is equal, the constant rotation matches and both hold equal key data or neither holds any.
 bool IsEqual(NiQuaternionInterpolator* interpolator, NiQuaternionInterpolator* pkObject)
 {
-    if (!NiKeyBasedInterpolator_IsEqual(interpolator, pkObject) || interpolator->w != pkObject->w ||
-        interpolator->x != pkObject->x ||
-        interpolator->y != pkObject->y ||
-        interpolator->z != pkObject->z) {
+    if (!NiKeyBasedInterpolator_IsEqual(interpolator, pkObject) || interpolator->m_kQuaternionValue_m_fW != pkObject->m_kQuaternionValue_m_fW ||
+        interpolator->m_kQuaternionValue_m_fX != pkObject->m_kQuaternionValue_m_fX ||
+        interpolator->m_kQuaternionValue_m_fY != pkObject->m_kQuaternionValue_m_fY ||
+        interpolator->m_kQuaternionValue_m_fZ != pkObject->m_kQuaternionValue_m_fZ) {
         return false;
     }
-    if ((interpolator->keyData && !pkObject->keyData) || (!interpolator->keyData && pkObject->keyData)) {
+    if ((interpolator->m_spQuaternionData && !pkObject->m_spQuaternionData) || (!interpolator->m_spQuaternionData && pkObject->m_spQuaternionData)) {
         return false;
     }
-    if (interpolator->keyData && !interpolator->keyData->IsEqual(pkObject->keyData)) {
+    if (interpolator->m_spQuaternionData && !interpolator->m_spQuaternionData->IsEqual(pkObject->m_spQuaternionData)) {
         return false;
     }
     return true;
@@ -56,16 +56,16 @@ namespace ns_NiQuaternionInterpolator_Update_NiQuaternion {
 class NiQuaternion
 {
 public:
-    float x;  // +0x0
-    float y;  // +0x4
-    float z;  // +0x8
-    float w;  // +0xc
+    float m_fW;  // +0x0
+    float m_fX;  // +0x4
+    float m_fY;  // +0x8
+    float m_fZ;  // +0xc
 
-    NiQuaternion(float fX = 0.0f, float fY = 0.0f, float fZ = 0.0f, float fW = 0.0f) : x(fX), y(fY), z(fZ), w(fW) {}
+    NiQuaternion(float fX = 0.0f, float fY = 0.0f, float fZ = 0.0f, float fW = 0.0f) : m_fW(fX), m_fX(fY), m_fY(fZ), m_fZ(fW) {}
 
     bool operator==(const NiQuaternion& c) const
     {
-        return x == c.x && y == c.y && z == c.z && w == c.w;
+        return m_fW == c.m_fW && m_fX == c.m_fX && m_fY == c.m_fY && m_fZ == c.m_fZ;
     }
     bool operator!=(const NiQuaternion& c) const { return !(*this == c); }
 };
@@ -133,8 +133,8 @@ class NiQuaternionInterpolator : public NiKeyBasedInterpolator
 public:
     virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiQuaternion& kValue);
 
-    NiQuaternion m_kQuatValue;                 // +0x18
-    NiPointer<NiRotData> m_spRotData;   // +0x28
+    NiQuaternion m_kQuaternionValue;                 // +0x18
+    NiPointer<NiRotData> m_spQuaternionData;   // +0x28
     uint32_t m_uiLastIdx;                   // +0x30
 };
 
@@ -143,28 +143,28 @@ bool NiQuaternionInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, 
 {
     if (!TimeHasChanged(fTime))
     {
-        kValue = m_kQuatValue;
-        if (NiInterpolator_INVALID_QUATERNION == m_kQuatValue)
+        kValue = m_kQuaternionValue;
+        if (NiInterpolator_INVALID_QUATERNION == m_kQuaternionValue)
             return false;
         return true;
     }
 
-    if (m_spRotData)
+    if (m_spQuaternionData)
     {
         unsigned int uiNumKeys;
         NiAnimationKey::KeyType eType;
         unsigned char ucSize;
-        NiRotKey* pkKeys = m_spRotData->GetAnim(uiNumKeys, eType, ucSize);
+        NiRotKey* pkKeys = m_spQuaternionData->GetAnim(uiNumKeys, eType, ucSize);
         if (uiNumKeys > 0)
         {
-            m_kQuatValue = NiRotKey::GenInterp(fTime, pkKeys, eType, uiNumKeys, m_uiLastIdx, ucSize);
+            m_kQuaternionValue = NiRotKey::GenInterp(fTime, pkKeys, eType, uiNumKeys, m_uiLastIdx, ucSize);
         }
     }
 
-    if (NiInterpolator_INVALID_QUATERNION == m_kQuatValue)
+    if (NiInterpolator_INVALID_QUATERNION == m_kQuaternionValue)
         return false;
 
-    kValue = m_kQuatValue;
+    kValue = m_kQuaternionValue;
     m_fLastTime = fTime;
     return true;
 }

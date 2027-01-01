@@ -140,21 +140,21 @@ void Calendar_dtor(Calendar* self)
 // Data record holding a float value at offset 0x30.
 struct ValueRecord {
     uint8_t pad[0x30];
-    float value;
+    float fValue;
 };
 
 // Wrapper holding an optional record pointer at offset 8.
 struct ValueRecordHolder {
     void* vtbl;
-    ValueRecord* record;
+    ValueRecord* pGameYear;
 };
 
 // Returns the record's value truncated to an integer, or 77 when there is no record.
 int64_t Calendar_GetYear(ValueRecordHolder* holder)
 {
-    ValueRecord* record = holder->record;
+    ValueRecord* record = holder->pGameYear;
     if (record)
-        return (int64_t)record->value;
+        return (int64_t)record->fValue;
     return 77;
 }
 
@@ -162,27 +162,27 @@ int64_t Calendar_GetYear(ValueRecordHolder* holder)
 // Calendar_GetSeason: 132 bytes, no callees.  Q9: provenance unknown, kept by address.
 struct D1DA10Value {
     int64_t unk00;
-    int64_t unk08;
+    int64_t SourceFiles;
     int64_t unk10;
     int64_t unk18;
-    int64_t unk20;
+    int64_t cFormEditorID_pString;
     int64_t unk28;
-    float field;
+    float fValue;
 };
 
 struct D1DA10Owner {
     int64_t unk00;
-    int64_t unk08;
-    D1DA10Value* ptr;
+    int64_t pGameYear;
+    D1DA10Value* pGameMonth;
 };
 
 int Calendar_GetSeason(D1DA10Owner* self)
 {
-    D1DA10Value* p = self->ptr;
+    D1DA10Value* p = self->pGameMonth;
     int result = 0;
     int selector;
     if (p)
-        selector = static_cast<uint16_t>(static_cast<int64_t>(p->field));
+        selector = static_cast<uint16_t>(static_cast<int64_t>(p->fValue));
     else
         selector = 8;
 
@@ -210,7 +210,7 @@ int Calendar_GetSeason(D1DA10Owner* self)
 struct Calendar_GetMonth_Data
 {
     uint8_t unk00[0x30];
-    float   value; // 0x30
+    float   fValue; // 0x30
 };
 
 // Reasoned: the data's value (0x10) as a 16-bit count, or 8 without data.
@@ -225,7 +225,7 @@ struct Calendar_GetMonth_Owner
 uint32_t Calendar_GetMonth_Owner::Calendar_GetMonth() const
 {
     if (data)
-        return (uint16_t)data->value;
+        return (uint16_t)data->fValue;
     return MONTH_AUGUST;
 }
 
@@ -236,7 +236,7 @@ extern "C" {
 
 struct Calendar_GetDay_Struct {
     uint8_t unk00[0x18];
-    void* unk18;
+    void* pGameDay;
 };
 
 struct TargetStruct {
@@ -245,7 +245,7 @@ struct TargetStruct {
 };
 
 extern "C" int32_t Calendar_GetDay(Calendar_GetDay_Struct* self) {
-    void* p = self->unk18;
+    void* p = self->pGameDay;
 
     if (p != nullptr) {
         TargetStruct* target = (TargetStruct*)p;
@@ -265,13 +265,13 @@ struct Member {
 // The part's value at +0x30.  src: reasoned name
 struct TESGlobal {
     char unknown000[0x30];
-    float value;
+    float fValue;
 };
 
 // An object with an optional part at +0x20.  src: reasoned name
 struct Calendar {
     char unknown000[0x20];
-    TESGlobal* part;
+    TESGlobal* pGameHour;
 
     float Calendar_GetHour() const;
 };
@@ -279,7 +279,7 @@ struct Calendar {
 // The part's value, or the default when there is no part.
 float Calendar::Calendar_GetHour() const
 {
-    return part ? part->value : 12.0f;
+    return pGameHour ? pGameHour->fValue : 12.0f;
 }
 }   // namespace ns_Calendar_GetHour
 
@@ -290,7 +290,7 @@ extern float real_3f800000; // the default
 struct TESGlobal
 {
     uint8_t unk00[0x30];
-    float   value; // 0x30
+    float   fValue; // 0x30
 };
 
 // Reasoned: the data's value (0x28) as an integer, or the default.
@@ -305,7 +305,7 @@ struct Calendar
 int64_t Calendar::Calendar_GetDaysPassed() const
 {
     if (pGameDaysPassed)
-        return (int64_t)pGameDaysPassed->value;
+        return (int64_t)pGameDaysPassed->fValue;
     return (int64_t)real_3f800000;
 }
 }   // namespace ns_Calendar_GetDaysPassed
@@ -320,13 +320,13 @@ struct Member {
 // The part's value at +0x30.  src: reasoned name
 struct TESGlobal {
     char unknown000[0x30];
-    float value;
+    float fValue;
 };
 
 // An object with an optional part at +0x28.  src: reasoned name
 struct Calendar {
     char unknown000[0x28];
-    TESGlobal* part;
+    TESGlobal* pGameDaysPassed;
 
     float Calendar_GetDaysPassedExact() const;
 };
@@ -334,7 +334,7 @@ struct Calendar {
 // The part's value, or the default when there is no part.
 float Calendar::Calendar_GetDaysPassedExact() const
 {
-    return part ? part->value : 1.0f;
+    return pGameDaysPassed ? pGameDaysPassed->fValue : 1.0f;
 }
 }   // namespace ns_Calendar_GetDaysPassedExact
 
@@ -386,11 +386,11 @@ struct UnknownRecord
     int unk2c;
     int unk30;
     int unk34;
-    int unk38;
+    int iMidnightsPassed;
 };
 int Calendar_GetMidnightsPassed(const UnknownRecord* record)
 {
-    return record->unk38;
+    return record->iMidnightsPassed;
 }
 
 // @f4 0x140d1dbe0  game/misc/Calendar.cpp:337
@@ -469,7 +469,7 @@ namespace ns_Calendar_GetTimeScale {
 struct TESGlobal
 {
     uint8_t unk00[0x30];
-    float value; // 0x30
+    float fValue; // 0x30
 };
 
 struct Calendar
@@ -483,7 +483,7 @@ struct Calendar
 // Returns the inner object's value.
 float Calendar::Calendar_GetTimeScale() const
 {
-    return pTimeScale->value;
+    return pTimeScale->fValue;
 }
 }   // namespace ns_Calendar_GetTimeScale
 
@@ -675,12 +675,12 @@ struct EventSinkArray {
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
 class LocalBSTEventSource {
 public:
-    LocalBSTEventSource() : notifying(false) {}
-    EventSourceSpinLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
+    LocalBSTEventSource() : cNotifying(false) {}
+    EventSourceSpinLock mLock;
+    EventSinkArray pSinksA;
+    EventSinkArray pPendingRegistersA;
+    EventSinkArray pPendingUnregistersA;
+    bool cNotifying;
 };
 
 extern uint32_t S2_calendar;
@@ -727,12 +727,12 @@ struct EventSinkArray {
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
 class LocalBSTEventSource {
 public:
-    LocalBSTEventSource() : notifying(false) {}
-    EventSourceSpinLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
+    LocalBSTEventSource() : cNotifying(false) {}
+    EventSourceSpinLock mLock;
+    EventSinkArray pSinksA;
+    EventSinkArray pPendingRegistersA;
+    EventSinkArray pPendingUnregistersA;
+    bool cNotifying;
 };
 
 extern uint32_t S3_calendar;
@@ -820,17 +820,17 @@ int32_t Find_DaysPassed_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* 
 
 // @f4 0x140d1e910  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_DaysPassed_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_DaysPassed_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_DaysPassed_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_DaysPassed_Event(BSTArray_BSTEventSink_DaysPassed_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -858,17 +858,17 @@ int32_t Find_HourPassed_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* 
 
 // @f4 0x140d1e9b0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HourPassed_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_HourPassed_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_HourPassed_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_HourPassed_Event(BSTArray_BSTEventSink_HourPassed_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -1029,18 +1029,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140D1EC00 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_DaysPassed_Event {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140D1EC00();
+    BSTEventSource_DaysPassed_Event();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140D1EC00::LockedLists140D1EC00() : flag(false)
+BSTEventSource_DaysPassed_Event::BSTEventSource_DaysPassed_Event() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_DaysPassed_Event_ctor
@@ -1072,18 +1072,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140D1EC70 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_HourPassed_Event {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140D1EC70();
+    BSTEventSource_HourPassed_Event();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140D1EC70::LockedLists140D1EC70() : flag(false)
+BSTEventSource_HourPassed_Event::BSTEventSource_HourPassed_Event() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_HourPassed_Event_ctor
@@ -1145,20 +1145,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_DaysPassed_Event {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_DaysPassed_Event_dtor(Object* object) {
+void BSTEventSource_DaysPassed_Event_dtor(BSTEventSource_DaysPassed_Event* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1168,7 +1168,7 @@ void BSTEventSource_DaysPassed_Event_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1178,7 +1178,7 @@ void BSTEventSource_DaysPassed_Event_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1196,20 +1196,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_HourPassed_Event {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_HourPassed_Event_dtor(Object* object) {
+void BSTEventSource_HourPassed_Event_dtor(BSTEventSource_HourPassed_Event* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1219,7 +1219,7 @@ void BSTEventSource_HourPassed_Event_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1229,7 +1229,7 @@ void BSTEventSource_HourPassed_Event_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1498,59 +1498,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_DaysPassed_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_DaysPassed_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_DaysPassed_Event {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_DaysPassed_Event_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_DaysPassed_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_DaysPassed_Event::BSTEventSource_DaysPassed_Event_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_DaysPassed_Event_Notify
 
@@ -1640,59 +1640,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_HourPassed_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HourPassed_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_HourPassed_Event {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_HourPassed_Event_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_HourPassed_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HourPassed_Event::BSTEventSource_HourPassed_Event_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_HourPassed_Event_Notify
 
@@ -1724,22 +1724,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_DaysPassed_Event
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_DaysPassed_Event_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_DaysPassed_Event_RegisterSink(BSTEventSource_DaysPassed_Event* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -1769,10 +1769,10 @@ void BSTEventSource_DaysPassed_Event_RegisterSink(EventSinkLists* source, void* 
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingUnregistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_DaysPassed_Event_RegisterSink
 
@@ -1804,22 +1804,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_HourPassed_Event
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_HourPassed_Event_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_HourPassed_Event_RegisterSink(BSTEventSource_HourPassed_Event* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -1849,10 +1849,10 @@ void BSTEventSource_HourPassed_Event_RegisterSink(EventSinkLists* source, void* 
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingUnregistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_HourPassed_Event_RegisterSink
 
@@ -1955,11 +1955,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock              lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t                 notifying;
+    BSSpinLock              mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t                 cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -1970,25 +1970,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_RemoveFast(&sinks, sinkIdx, 1);
+            BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_RemoveFast(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_DaysPassed_Event_UnregisterSink
 
@@ -2057,11 +2057,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock              lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t                 notifying;
+    BSSpinLock              mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t                 cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -2072,25 +2072,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_RemoveFast(&sinks, sinkIdx, 1);
+            BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_RemoveFast(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_HourPassed_Event_UnregisterSink
 

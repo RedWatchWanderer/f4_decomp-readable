@@ -722,25 +722,25 @@ void BSShaderManager::SetFlatAmbientColor(const NiColor& arColor) {
 // @f4 0x1427d64e0  bsshader/BSShaderManager.cpp:1428
 namespace ns_BSShaderManager_SetDirectionalAmbientColors {
 struct NiColor {
-    float x, y, z;
+    float r, g, b;
     NiColor() {}
-    NiColor(float xValue, float yValue, float zValue) : x(xValue), y(yValue), z(zValue) {}
+    NiColor(float xValue, float yValue, float zValue) : r(xValue), g(yValue), b(zValue) {}
     NiColor operator+(const NiColor& rhs) const {
         NiColor result = *this;
-        result.x += rhs.x;
-        result.y += rhs.y;
-        result.z += rhs.z;
+        result.r += rhs.r;
+        result.g += rhs.g;
+        result.b += rhs.b;
         return result;
     }
     NiColor operator-(const NiColor& rhs) const {
         NiColor result = *this;
-        result.x -= rhs.x;
-        result.y -= rhs.y;
-        result.z -= rhs.z;
+        result.r -= rhs.r;
+        result.g -= rhs.g;
+        result.b -= rhs.b;
         return result;
     }
     NiColor operator*(float scale) const {
-        return NiColor(x * scale, y * scale, z * scale);
+        return NiColor(r * scale, g * scale, b * scale);
     }
 };
 
@@ -776,24 +776,24 @@ void BSShaderManager_SetDirectionalAmbientColors(const AxisLine* aColorA, const 
         BSShaderManager_DirectionalAmbientColorsA[i].ends[0] = start;
         BSShaderManager_DirectionalAmbientColorsA[i].ends[1] = end;
         const NiColor sum = start + end;
-        center.x += sum.x;
-        center.y += sum.y;
-        center.z += sum.z;
+        center.r += sum.r;
+        center.g += sum.g;
+        center.b += sum.b;
         BSShaderManager_St_DirectionalAmbientTransform_m_Rotate_m_pEntry_0_v_x.basis[i].direction = (end - start) * 0.5f;
     }
     BSShaderManager_St_DirectionalAmbientTransform_m_Rotate_m_pEntry_0_v_x.translation = center * (1.0f / 6.0f);
     BSShaderManager_St_DirectionalAmbientTransform_m_Rotate_m_pEntry_0_v_x.scale = 1.0f;
-    BSShaderManager_St_bAmbientSpecularEnabled = arSpecularTint.x + arSpecularTint.y + arSpecularTint.z > 0.0f;
-    BSShaderManager_St_AmbientSpecular_r.x = arSpecularTint.x;
-    BSShaderManager_St_AmbientSpecular_r.y = arSpecularTint.y;
-    BSShaderManager_St_AmbientSpecular_r.z = arSpecularTint.z;
+    BSShaderManager_St_bAmbientSpecularEnabled = arSpecularTint.r + arSpecularTint.g + arSpecularTint.b > 0.0f;
+    BSShaderManager_St_AmbientSpecular_r.r = arSpecularTint.r;
+    BSShaderManager_St_AmbientSpecular_r.g = arSpecularTint.g;
+    BSShaderManager_St_AmbientSpecular_r.b = arSpecularTint.b;
     BSShaderManager_St_AmbientSpecular_a = afFresnelTerm > 1.0f ? afFresnelTerm : 1.0f;
 }
 }   // namespace ns_BSShaderManager_SetDirectionalAmbientColors
 
 // @f4 0x1427d67b0  bsshader/BSShaderManager.cpp:1471
 namespace ns_BSShaderManager_GetDirectionalAmbientColors {
-struct AxisPoint {
+struct NiPoint3 {
     float x, y, z;
 
     float &operator[](unsigned axis) {
@@ -818,18 +818,18 @@ struct __declspec(align(16)) AxisVector {
 };
 
 struct AxisLine {
-    AxisPoint ends[2];
+    NiPoint3 ends[2];
 };
 
 struct AxisTransform {
     float basis[3][4];
-    AxisPoint translation;
+    NiPoint3 translation;
     float scale;
 };
 
 extern AxisLine BSShaderManager_DirectionalAmbientColorsA[3];
 extern AxisTransform BSShaderManager_St_DirectionalAmbientTransform_m_Rotate_m_pEntry_0_v_x;
-extern AxisPoint NiPoint3_ZERO;
+extern NiPoint3 NiPoint3_ZERO;
 
 void BSShaderManager_GetDirectionalAmbientColors(AxisLine *aOutColorsA, bool abOriginalSettings) {
     if (abOriginalSettings) {
@@ -842,7 +842,7 @@ void BSShaderManager_GetDirectionalAmbientColors(AxisLine *aOutColorsA, bool abO
 
     for (unsigned axis = 0; axis < 3; ++axis) {
         for (unsigned uidir = 0; uidir < 2; ++uidir) {
-            AxisPoint normal = NiPoint3_ZERO;
+            NiPoint3 normal = NiPoint3_ZERO;
             normal[axis] = uidir ? 1.0f : -1.0f;
             const AxisTransform &t = BSShaderManager_St_DirectionalAmbientTransform_m_Rotate_m_pEntry_0_v_x;
             AxisVector offset;
@@ -1414,20 +1414,20 @@ public:
 
     void Add(BSGeometry* geometry);
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&refCount)); }
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
     void DecRefCount()
     {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&refCount));
+        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
         if (newRefCount == 0) {
             DeleteThis();
         }
     }
 
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
     char unk0c[0xbc - 0x0c];
     float m_kWorldBound_m_iRadiusAsInt;
     char unkc0[0x108 - 0xc0];
-    uint64_t flags;
+    uint64_t m_uFlags;
 };
 
 // A counted reference to an instance group.
@@ -1530,7 +1530,7 @@ uint32_t Unknown_Visitor::BSShaderManager_lambda_76939555_operator_call(void* pa
         uint32_t index = BSShaderManager_InstanceGroups.Add();
         BSShaderManager_InstanceGroups[index] = new (Unknown_Allocate(MemoryManager_Instance_cbuffer, kBSInstanceGroupSize, 16, true)) BSInstanceGroup;
         BSInstanceGroup* created = BSShaderManager_InstanceGroups[index].object;
-        created->flags |= 0x800;
+        created->m_uFlags |= 0x800;
         created->m_kWorldBound_m_iRadiusAsInt = 1.0f;
         BSInstanceGroup* group = BSShaderManager_InstanceGroups[index].object;
         for (int64_t i = 0; i < count; ++i) {
@@ -1584,38 +1584,38 @@ bool BSShaderManager_lambda_641810c8_helper_func_cdecl(void* aHandle)
 
 // @f4 0x1427d77f0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_BSShaderManager {
-struct Node {
-    uint64_t key;
-    uint64_t val;
-    Node* next;
+struct BSTScatterTableEntry {
+    uint64_t Key;
+    uint64_t Value;
+    BSTScatterTableEntry* pNext;
 };
 
-struct Map {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t unk08;
-    Node* end;
+    BSTScatterTableEntry* pTerminator;
 
-    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_BSShaderManager(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
+    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_BSShaderManager(BSTScatterTableEntry* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
 };
 
-bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_BSShaderManager(Node* apTable, uint32_t auiHashValue, const uint64_t* aKey, uint64_t* aValue) {
-    Node* found = 0;
+bool BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_BSShaderManager(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, uint64_t* aValue) {
+    BSTScatterTableEntry* found = 0;
     if (apTable) {
-        Node* nd = &apTable[(capacity - 1) & auiHashValue];
-        if (nd && nd->next) {
+        BSTScatterTableEntry* nd = &apTable[(uiSize - 1) & auiHashValue];
+        if (nd && nd->pNext) {
             do {
-                if (nd->key == *aKey) {
+                if (nd->Key == *aKey) {
                     found = nd;
                     break;
                 }
-                nd = nd->next;
-            } while (nd && nd != end);
+                nd = nd->pNext;
+            } while (nd && nd != pTerminator);
         }
     }
     bool ok = (found != 0);
     if (ok) {
-        *aValue = found->val;
+        *aValue = found->Value;
     }
     return ok;
 }
@@ -1629,14 +1629,14 @@ struct Slot {
     void* field_10;
 };
 
-struct Container {
+struct BSTScatterTableBase {
     uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
-    void* field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
     void* field_18;
-    Slot* data;
+    Slot* pTable;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1646,11 +1646,11 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
-void BSTScatterTableBase_KillTable_BSReloadShaderI(Container* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
+void BSTScatterTableBase_KillTable_BSReloadShaderI(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
 {
-    Slot* slot = container->data;
+    Slot* slot = container->pTable;
     if (slot) {
-        uint32_t uisize = container->count;
+        uint32_t uisize = container->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
@@ -1663,18 +1663,18 @@ void BSTScatterTableBase_KillTable_BSReloadShaderI(Container* container, void (*
             } while (uisize != 0);
         }
         if (abFreeMemory) {
-            void* memory = container->data;
+            void* memory = container->pTable;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-            container->count = 0;
-            container->data = 0;
+            container->uiSize = 0;
+            container->pTable = 0;
         }
     } else {
-        container->count = 0;
+        container->uiSize = 0;
     }
-    container->field_08 = container->count;
-    container->field_0c = container->count;
+    container->uiFree = container->uiSize;
+    container->uiLastFree = container->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSReloadShaderI
 
@@ -1721,24 +1721,24 @@ void BSTScatterTableBase_KillTable_uint64_BSGeometry(PoolOwner* owner, void (*aF
 // @f4 0x1427d79e0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_lambda_76939555 {
 // One chained hash-map slot.  src: reasoned name
-struct MapEntry
+struct BSTScatterTableEntry
 {
-    void* key;                      // 0x00
-    uint64_t value;                 // 0x08
-    MapEntry* next;       // 0x10
+    void* Key;                      // 0x00
+    uint64_t Value;                 // 0x08
+    BSTScatterTableEntry* pNext;       // 0x10
 };
 
 // src: reasoned name
-struct HashMap
+struct BSTScatterTableBase
 {
     uint32_t unk00;
-    uint32_t count;                 // 0x04
-    uint32_t unk08;                 // 0x08
-    uint32_t unk0c;                 // 0x0c
+    uint32_t uiSize;                 // 0x04
+    uint32_t uiFree;                 // 0x08
+    uint32_t uiLastFree;                 // 0x0c
     uint32_t unk10;
     uint32_t unk14;
     uint64_t unk18;
-    MapEntry* buckets;    // 0x20
+    BSTScatterTableEntry* pTable;    // 0x20
 };
 
 // The object that receives each entry.  src: reasoned name
@@ -1752,34 +1752,34 @@ void MemoryManager_UpdateInitState(uint64_t* global, int* flag);
 void MemoryManager_Deallocate(uint64_t* global, OwnedObject* block, int mode);
 
 // Hands every chained entry to the owner, then frees the bucket block when asked to.
-void BSTScatterTableBase_KillTable_lambda_76939555(HashMap* map, EntryOwner* aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_lambda_76939555(BSTScatterTableBase* map, EntryOwner* aFunctor, bool abFreeMemory)
 {
-    MapEntry* entry = map->buckets;
+    BSTScatterTableEntry* entry = map->pTable;
     if (entry != 0) {
-        uint32_t uisize = map->count;
+        uint32_t uisize = map->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->next != 0) {
-                    BSShaderManager_lambda_76939555_operator_call(aFunctor, entry->key, entry->value);
-                    entry->next = 0;
+                if (entry->pNext != 0) {
+                    BSShaderManager_lambda_76939555_operator_call(aFunctor, entry->Key, entry->Value);
+                    entry->pNext = 0;
                 }
                 ++entry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
-            entry = map->buckets;
+            entry = map->pTable;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)entry, false);
-            map->count = 0;
-            map->buckets = 0;
+            map->uiSize = 0;
+            map->pTable = 0;
         }
     } else {
-        map->count = 0;
+        map->uiSize = 0;
     }
-    map->unk08 = map->count;
-    map->unk0c = map->count;
+    map->uiFree = map->uiSize;
+    map->uiLastFree = map->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_76939555
 
@@ -1977,9 +1977,9 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    NiAVObject** children;    // 0x128
-    uint16_t capacity;              // 0x130
-    uint16_t count;                 // 0x132
+    NiAVObject** m_kChildren_m_pBase;    // 0x128
+    uint16_t m_kChildren_m_usMaxSize;              // 0x130
+    uint16_t m_kChildren_m_usSize;                 // 0x132
 };
 
 // Visits one leaf; 1 stops the walk.
@@ -1993,11 +1993,11 @@ int BSVisit_TraverseScenegraphGeometries_SetExternalEmittanceFunctor(NiAVObject*
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
             econtrol = SetExternalEmittanceFunctor_operator_call(visitor, pgeom);
         } else if (Node* pnode = apAVObject->IsNode()) {
-            uint32_t icount = pnode->count;
+            uint32_t icount = pnode->m_kChildren_m_usSize;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (econtrol == BSVisit::Stop)
                     break;
-                NiAVObject* child = pnode->children[i];
+                NiAVObject* child = pnode->m_kChildren_m_pBase[i];
                 econtrol = BSVisit_TraverseScenegraphGeometries_SetExternalEmittanceFunctor(child, visitor);
             }
         }
@@ -2071,15 +2071,15 @@ extern "C" Coll* SettingT_INIPrefSettingCollection_pCollection;
 
 struct Setting {
     void* vtbl;
-    void* name;
-    void* defVal;
+    void* uValue;
+    void* pKey;
 
     // src: reasoned name
     Setting(void* a2, void* a3);
 };
 
 Setting::Setting(void* apID, void* apString)
-    : defVal(apID), name(apString), vtbl(SettingT_INIPrefSettingCollection_vftable)
+    : pKey(apID), uValue(apString), vtbl(SettingT_INIPrefSettingCollection_vftable)
 {
     uint32_t saved = etMemContextS;
     etMemContextS = 0x63;
@@ -2141,12 +2141,12 @@ void BSShaderTextureSetPtrArray::BSTArray_BSShaderTextureSet_BSTArrayHeapAllocat
 
 // @f4 0x1427d82e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_dtor {
-struct Elem { RefBase* obj; };
+struct NiPointer_BSInstanceGroup { RefBase* m_pObject; };
 
-struct ScrapArr {
-    Elem* data;
+struct BSTArray_NiPointer_BSInstanceGroup {
+    NiPointer_BSInstanceGroup* pBuffer;
     uint64_t cap;
-    uint32_t size;
+    uint32_t iSize;
 
     void BSTArrayHeapAllocator_Deallocate();
     void BSTArrayHeapAllocator_dtor();
@@ -2156,23 +2156,23 @@ struct ScrapArr {
 void BSTArrayBase_dtor(uint32_t* pSize);
 
 // src: reasoned name (clear refcounted scrap array and release allocator)
-void ScrapArr::BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_dtor() {
-    Elem* p = data;
+void BSTArray_NiPointer_BSInstanceGroup::BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_dtor() {
+    NiPointer_BSInstanceGroup* p = pBuffer;
     if (p) {
-        if (size) {
-            size_t i = size;
+        if (iSize) {
+            size_t i = iSize;
             do {
-                if (p->obj) {
-                    p->obj->DecRefCount();
+                if (p->m_pObject) {
+                    p->m_pObject->DecRefCount();
                 }
                 ++p;
                 --i;
             } while (i);
         }
         BSTArrayHeapAllocator_Deallocate();
-        size = 0;
+        iSize = 0;
     }
-    BSTArrayBase_dtor(&size);
+    BSTArrayBase_dtor(&iSize);
     BSTArrayHeapAllocator_dtor();
 }
 }   // namespace ns_BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_dtor
@@ -2262,14 +2262,14 @@ struct TableEntry
     TableEntry* next;
 };
 
-struct EntryTable
+struct BSTScatterTableBase
 {
     uint32_t unknown000;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint8_t unknown010[0x10];
-    TableEntry* entries;
+    TableEntry* pTable;
 };
 
 struct MemoryPool;
@@ -2290,12 +2290,12 @@ inline void FreeMemory(void* memory)
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
-void BSTScatterTableBase_dtor_BSReloadShaderI(EntryTable* table)
+void BSTScatterTableBase_dtor_BSReloadShaderI(BSTScatterTableBase* table)
 {
-    TableEntry* entry = table->entries;
+    TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->capacity;
+        uint32_t remaining = table->uiSize;
         while (remaining-- > 0)
         {
             if (entry->next != NULL)
@@ -2307,17 +2307,17 @@ void BSTScatterTableBase_dtor_BSReloadShaderI(EntryTable* table)
             ++entry;
         }
 
-        FreeMemory(table->entries);
-        table->capacity = 0;
-        table->freeCount = 0;
-        table->entries = NULL;
-        table->lastFree = 0;
+        FreeMemory(table->pTable);
+        table->uiSize = 0;
+        table->uiFree = 0;
+        table->pTable = NULL;
+        table->uiLastFree = 0;
     }
     else
     {
-        table->capacity = 0;
-        table->freeCount = 0;
-        table->lastFree = 0;
+        table->uiSize = 0;
+        table->uiFree = 0;
+        table->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSReloadShaderI
@@ -2386,21 +2386,21 @@ struct NiRefObject {
     long m_uiRefCount;                       // 0x08
 };
 
-struct RefCell42a {
-    NiRefObject* held;              // 0x00
+struct NiPointer_BSInstanceGroup {
+    NiRefObject* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSInstanceGroup_operator_assign(RefCell42a* self, NiRefObject* apObject)
+NiPointer_BSInstanceGroup* NiPointer_BSInstanceGroup_operator_assign(NiPointer_BSInstanceGroup* self, NiRefObject* apObject)
 {
-    NiRefObject* ptmp = self->held;
+    NiRefObject* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
@@ -2423,21 +2423,21 @@ struct NiRefObject {
     long m_uiRefCount;                       // 0x08
 };
 
-struct RefCell42a {
-    NiRefObject* held;              // 0x00
+struct NiPointer_BSShader {
+    NiRefObject* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSShader_operator_assign(RefCell42a* self, NiRefObject* apObject)
+NiPointer_BSShader* NiPointer_BSShader_operator_assign(NiPointer_BSShader* self, NiRefObject* apObject)
 {
-    NiRefObject* ptmp = self->held;
+    NiRefObject* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
@@ -2485,14 +2485,14 @@ struct ShaderProperty {
     virtual void v00(); virtual void DeleteThis();
     virtual void* GetRTTI();
     char pad08[0x28];
-    uint64_t flags;     // +0x30
+    uint64_t ulFlags;     // +0x30
     char pad38[0x20];
-    BSLightingShaderMaterial* material; // +0x58
+    BSLightingShaderMaterial* pMaterial; // +0x58
 };
 
 struct AlphaProperty {
     char pad00[0x28];
-    uint16_t flags; // +0x28
+    uint16_t m_uFlags; // +0x28
 };
 
 struct Shape {
@@ -2513,15 +2513,15 @@ struct Object {
 
 struct ShapeList : BSTArrayHeapAllocator, BSTArrayBase {};
 
-struct MaterialKey {
-    uint32_t type;
+struct DoAddToInstanceMap_DataBuffer {
+    uint32_t uiFeature;
     uint32_t textures[6];
-    uint32_t srcBlend;
-    uint32_t dstBlend;
-    bool blend;
-    bool flagA;
-    bool flagB;
-    bool flagC;
+    uint32_t kSrcAlpha;
+    uint32_t kDstAlpha;
+    bool bBlending;
+    bool bDecal;
+    bool bModelSpaceNormals;
+    bool bTreeAnim;
 };
 
 inline uint32_t HashKey(const uint64_t& k)
@@ -2538,25 +2538,25 @@ void BSTScatterTableBase_Rehash_BSTArray_BSGeometry(BatchMap* map);
 
 struct BatchMap {
     struct Entry {
-        uint64_t key;
-        ShapeList* value;
-        Entry* next;
+        uint64_t Key;
+        ShapeList* Value;
+        Entry* pNext;
     };
 
     Entry* Find(const uint64_t& k) const
     {
         uint32_t hash = HashKey(k);
         Entry* result = 0;
-        if (entries) {
-            Entry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        if (pTable) {
+            Entry* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == k) {
+                    if (e->Key == k) {
                         result = e;
                         break;
                     }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -2567,16 +2567,16 @@ struct BatchMap {
         Entry* e = Find(k);
         bool ok = e != 0;
         if (ok)
-            v = e->value;
+            v = e->Value;
         return ok;
     }
 
     uint32_t pad00;
-    uint32_t capacity;  // +0x04
+    uint32_t uiSize;  // +0x04
     uint64_t pad08;
-    Entry* sentinel;    // +0x10
+    Entry* pTerminator;    // +0x10
     uint64_t pad18;
-    Entry* entries;     // +0x20
+    Entry* pTable;     // +0x20
 };
 
 
@@ -2585,11 +2585,11 @@ struct BatchTable {
     BatchMap map; // +0x08
 };
 
-struct Batcher {
-    BatchTable* table;
+struct DoAddToInstanceMap {
+    BatchTable* pInstanceMap;
 };
 
-int DoAddToInstanceMap_operator_call(Batcher* self, Object* object)
+int DoAddToInstanceMap_operator_call(DoAddToInstanceMap* self, Object* object)
 {
     if (object->flags & 1)
         return BSVisit::SkipChildren;
@@ -2598,16 +2598,16 @@ int DoAddToInstanceMap_operator_call(Batcher* self, Object* object)
     if (shape && !shape->skin) {
         ShaderProperty* pprop = shape->shader;
         if (pprop && pprop->GetRTTI() == &BSLightingShaderProperty_ms_RTTI) {
-            if (!((pprop->flags & 0x2000000000000000ULL) > 0)) {
+            if (!((pprop->ulFlags & 0x2000000000000000ULL) > 0)) {
                 AlphaProperty* palph = shape->alpha;
-                if (!palph || !(palph->flags & 1) || (pprop->flags & 0x4000000) > 0) {
-                    BSLightingShaderMaterial* pmat = pprop->material;
+                if (!palph || !(palph->m_uFlags & 1) || (pprop->ulFlags & 0x4000000) > 0) {
+                    BSLightingShaderMaterial* pmat = pprop->pMaterial;
                     BSTextureSet* textureSet = pmat->spTextureSet;
                     if (textureSet)
                         _InterlockedIncrement(&textureSet->m_uiRefCount);
 
-                    MaterialKey db;
-                    db.type = pmat->GetType();
+                    DoAddToInstanceMap_DataBuffer db;
+                    db.uiFeature = pmat->GetType();
                     if (textureSet) {
                         BSCRC32_GenerateCRC_char_ForceCaseMode(&db.textures[0], textureSet->GetTexturePath(0), BSCRC32::FORCE_CASE_UPPER, 0);
                         BSCRC32_GenerateCRC_char_ForceCaseMode(&db.textures[1], textureSet->GetTexturePath(1), BSCRC32::FORCE_CASE_UPPER, 0);
@@ -2624,17 +2624,17 @@ int DoAddToInstanceMap_operator_call(Batcher* self, Object* object)
                         db.textures[5] = 0;
                     }
                     if (palph) {
-                        db.blend = palph->flags & 1;
-                        db.srcBlend = (palph->flags >> 1) & 0xf;
-                        db.dstBlend = (palph->flags >> 5) & 0xf;
+                        db.bBlending = palph->m_uFlags & 1;
+                        db.kSrcAlpha = (palph->m_uFlags >> 1) & 0xf;
+                        db.kDstAlpha = (palph->m_uFlags >> 5) & 0xf;
                     } else {
-                        db.blend = false;
-                        db.srcBlend = 6;
-                        db.dstBlend = 7;
+                        db.bBlending = false;
+                        db.kSrcAlpha = 6;
+                        db.kDstAlpha = 7;
                     }
-                    db.flagA = (pprop->flags & 0x4000000) > 0;
-                    db.flagB = (pprop->flags & 0x1000) > 0;
-                    db.flagC = (pprop->flags & 0x2000000000000000ULL) > 0;
+                    db.bDecal = (pprop->ulFlags & 0x4000000) > 0;
+                    db.bModelSpaceNormals = (pprop->ulFlags & 0x1000) > 0;
+                    db.bTreeAnim = (pprop->ulFlags & 0x2000000000000000ULL) > 0;
 
                     uint32_t uipropCRC = 0;
                     BSCRC32_GenerateCRC(&uipropCRC, &db, sizeof(db), 0);
@@ -2644,7 +2644,7 @@ int DoAddToInstanceMap_operator_call(Batcher* self, Object* object)
 
                     ShapeList* list;
                     ShapeList* pgeomarray;
-                    if (self->table->map.Lookup(id, pgeomarray)) {
+                    if (self->pInstanceMap->map.Lookup(id, pgeomarray)) {
                         list = pgeomarray;
                     } else {
                         list = (ShapeList*)AllocateDefaultAlignedBytes(sizeof(ShapeList));
@@ -2656,10 +2656,10 @@ int DoAddToInstanceMap_operator_call(Batcher* self, Object* object)
                             list = 0;
                             pgeomarray = 0;
                         }
-                        BatchMap* map = &self->table->map;
+                        BatchMap* map = &self->pInstanceMap->map;
                         uint32_t hash = HashKey(id);
                         uint8_t out;
-                        while (!BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_NoOpPreviousValueFunctor(map, map->entries, hash, &ikey, &pgeomarray, &out))
+                        while (!BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_NoOpPreviousValueFunctor(map, map->pTable, hash, &ikey, &pgeomarray, &out))
                             BSTScatterTableBase_Rehash_BSTArray_BSGeometry(map);
                     }
                     uint32_t index = list->AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(list), list->capacity, sizeof(Shape*));
@@ -2711,15 +2711,15 @@ struct Arg
 };
 
 // The object that supplies the source triple.  src: reasoned name
-struct Source
+struct SetEmittanceFunctor
 {
-    Triple* m_pTriple;           // 0x00
+    Triple* EmitColor;           // 0x00
 };
 
 extern "C" char BSLightingShaderProperty_ms_RTTI;
 
 // Copies the triple into a matching target of the right type.  src: reasoned name
-int32_t SetEmittanceFunctor_operator_call(Source* pSource, Arg* apGeometry)
+int32_t SetEmittanceFunctor_operator_call(SetEmittanceFunctor* pSource, Arg* apGeometry)
 {
     Target* pshaderProperty = apGeometry->m_pTarget;
     if (pshaderProperty != NULL)
@@ -2730,7 +2730,7 @@ int32_t SetEmittanceFunctor_operator_call(Source* pSource, Arg* apGeometry)
             if (pshaderProperty->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
             {
                 Triple* pDst = pshaderProperty->m_pTriple;
-                Triple* pSrc = pSource->m_pTriple;
+                Triple* pSrc = pSource->EmitColor;
                 *pDst = *pSrc;
             }
         }
@@ -2819,20 +2819,20 @@ void MemoryManager_UpdateInitState(void* context, void* kind);
 void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
-struct ArrayObject {
+struct BSTArray_BSGeometry_ptr {
     BSTArrayHeapAllocator allocator;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 // Releases the array contents, then frees the object itself when the
 // destructor flags ask for deallocation.
-void* BSTArray_BSGeometry_BSTArrayHeapAllocator_scalar_deleting_dtor(ArrayObject* object, uint32_t flags)
+void* BSTArray_BSGeometry_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_BSGeometry_ptr* object, uint32_t flags)
 {
     if (object->allocator.data != 0) {
         object->allocator.Deallocate();
-        object->size = 0;
+        object->iSize = 0;
     }
-    BSTArrayBase_dtor(&object->size);
+    BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -2875,18 +2875,18 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
-struct Object {
-    void* vftable;  // 00
+struct BSTScatterTableEntry {
+    void* Key;  // 00
     char pad08[8];
-    void* link;     // 10
+    void* pNext;     // 10
 
-    Object* BSTScatterTableEntry_scalar_deleting_dtor_BSTArray_BSGeometry(uint32_t flags);
+    BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_BSTArray_BSGeometry(uint32_t flags);
 };
 
 // Scalar deleting destructor: clear the link, then free the object when asked.
-Object* Object::BSTScatterTableEntry_scalar_deleting_dtor_BSTArray_BSGeometry(uint32_t flags)
+BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting_dtor_BSTArray_BSGeometry(uint32_t flags)
 {
-    link = NULL;
+    pNext = NULL;
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -3135,32 +3135,32 @@ void BSShaderTextureSetPtrArray::Clear(bool abFreeMemory)
 
 // @f4 0x1427d90e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_Clear {
-struct Elem8 {
-    RefBase* obj;
+struct NiPointer_BSInstanceGroup {
+    RefBase* m_pObject;
 };
 struct Elem16 {
     RefBase* obj;
     uint64_t unk08;
 };
 
-struct ScrapArr {
-    Elem8* data;
+struct BSTArray_NiPointer_BSInstanceGroup {
+    NiPointer_BSInstanceGroup* pBuffer;
     uint64_t cap;
-    uint32_t size;
+    uint32_t iSize;
 
     void BSTArrayHeapAllocator_Deallocate();
     void BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_Clear(bool freeMem);
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
-    Elem8* p = data;
+void BSTArray_NiPointer_BSInstanceGroup::BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
+    NiPointer_BSInstanceGroup* p = pBuffer;
     if (p) {
-        if (size) {
-            size_t i = size;
+        if (iSize) {
+            size_t i = iSize;
             do {
-                if (p->obj) {
-                    p->obj->DecRefCount();
+                if (p->m_pObject) {
+                    p->m_pObject->DecRefCount();
                 }
                 ++p;
                 --i;
@@ -3169,7 +3169,7 @@ void ScrapArr::BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_Clear(bo
         if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
-        size = 0;
+        iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_Clear
@@ -3241,19 +3241,19 @@ void BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_DestructItems(RefC
 
 // @f4 0x1427d92e0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_BSShaderManager_2 {
-struct HashTable {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    TableEntry* sentinel;
+    TableEntry* pTerminator;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_BSShaderManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_BSShaderManager_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
+TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_BSShaderManager_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
+        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
         if (entry && entry->next) {
             uint64_t k = aKey;
             do {
@@ -3262,7 +3262,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != sentinel);
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -3273,24 +3273,24 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_
 namespace ns_BSTScatterTableBase_GetAtImpl_BSTArray_BSGeometry {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-struct HashMap
+struct BSTScatterTableBase
 {
     uint32_t unk00;
-    uint32_t capacity;
-    uint32_t unk08;
-    uint32_t unk0C;
-    HashEntry* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    HashEntry* pTerminator;
     uint64_t unk18;
-    HashEntry* entries;
+    HashEntry* pTable;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BSTArray_BSGeometry(HashMap* map, const uint64_t* aKey, uint64_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_BSTArray_BSGeometry(BSTScatterTableBase* map, const uint64_t* aKey, uint64_t* aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     HashEntry* found = nullptr;
-    if (map->entries) {
-        HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
+    if (map->pTable) {
+        HashEntry* entry = &map->pTable[hash & (map->uiSize - 1)];
         if (entry && entry->next) {
             do {
                 if (entry->key == *aKey) {
@@ -3298,7 +3298,7 @@ bool BSTScatterTableBase_GetAtImpl_BSTArray_BSGeometry(HashMap* map, const uint6
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != map->sentinel);
+            } while (entry && entry != map->pTerminator);
         }
     }
     bool result = found != nullptr;
@@ -3312,17 +3312,17 @@ bool BSTScatterTableBase_GetAtImpl_BSTArray_BSGeometry(HashMap* map, const uint6
 // @f4 0x1427d93e0  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<unsigned___int64, BSTArray<BSGeometry*,BSTArrayHeapAllocator>*>: one slot of the hash table.
 struct UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntry {
-    uint64_t key;
-    void* value;
-    UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntry* next;
+    uint64_t Key;
+    void* Value;
+    UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntry* pNext;
 };
 
 // BSTScatterTableKernel for keys unsigned___int64 and values BSTArray<BSGeometry*,BSTArrayHeapAllocator>*: the counts of a hash table.
 struct UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntryKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
     UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntry* GetNewEntry(UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntry* apTable);
@@ -3332,15 +3332,15 @@ struct UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntryKernel {
 UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntry* UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntryKernel::GetNewEntry(UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntry* apTable)
 {
     UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -3426,70 +3426,70 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BS
 // @f4 0x1427d9540  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BSReloadShaderI_QValue {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_BSFixedString_BSReloadShaderI_QValue(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BSReloadShaderI_QValue
 
 // @f4 0x1427d9550  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSGeometry {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_BSGeometry(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSGeometry
 
 // @f4 0x1427d9560  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BSReloadShaderI {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_BSReloadShaderI(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BSReloadShaderI
 
 // @f4 0x1427d9570  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BSGeometry {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_BSGeometry(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BSGeometry
 
 // @f4 0x1427d9580  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSTArray_BSGeometry {
 
-struct ScatterEntry
+struct BSTScatterTableEntry
 {
-	void* key;
-	void* value;
-	ScatterEntry* next;
+	void* Key;
+	void* Value;
+	BSTScatterTableEntry* pNext;
 };
 
-struct ScatterTable
+struct BSTScatterTableBase
 {
 	uint32_t unk00;
-	uint32_t capacity;
-	uint32_t freeCount;
-	uint32_t freeOffset;
-	ScatterEntry* sentinel;
+	uint32_t uiSize;
+	uint32_t uiFree;
+	uint32_t uiLastFree;
+	BSTScatterTableEntry* pTerminator;
 	void* unk18;
-	ScatterEntry* entries;
+	BSTScatterTableEntry* pTable;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3499,43 +3499,43 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, BSTScatterTableEntry* entries, uint32_t hash, BSTScatterTableEntry* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_BSTArray_BSGeometry(ScatterTable* table)
+void BSTScatterTableBase_Rehash_BSTArray_BSGeometry(BSTScatterTableBase* table)
 {
-	uint32_t oldCapacity = table->capacity;
-	ScatterEntry* poldTable = table->entries;
+	uint32_t oldCapacity = table->uiSize;
+	BSTScatterTableEntry* poldTable = table->pTable;
 	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	ScatterEntry* entries = static_cast<ScatterEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(ScatterEntry), 0, false));
-	table->capacity = newCapacity;
-	table->freeCount = newCapacity;
-	table->entries = entries;
-	table->freeOffset = newCapacity;
+	BSTScatterTableEntry* entries = static_cast<BSTScatterTableEntry*>(
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry), 0, false));
+	table->uiSize = newCapacity;
+	table->uiFree = newCapacity;
+	table->pTable = entries;
+	table->uiLastFree = newCapacity;
 	if (entries)
 	{
-		ScatterEntry* slot = entries;
+		BSTScatterTableEntry* slot = entries;
 		for (uint32_t n = newCapacity; n != 0; --n)
 		{
-			slot->next = NULL;
+			slot->pNext = NULL;
 			++slot;
 		}
 	}
 	if (!poldTable)
 		return;
-	ScatterEntry* pentry = poldTable;
+	BSTScatterTableEntry* pentry = poldTable;
 	uint32_t uioldsize = oldCapacity;
 	while (uioldsize)
 	{
 		--uioldsize;
-		if (pentry->next)
+		if (pentry->pNext)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-			BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
+			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
+			BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_BSTScatterTableHeapAllocator(table, table->pTable, hash, pentry);
 		}
 		++pentry;
 	}
@@ -3547,34 +3547,34 @@ void BSTScatterTableBase_Rehash_BSTArray_BSGeometry(ScatterTable* table)
 
 // @f4 0x1427d96f0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_BSTScatterTableHeapAllocator {
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSTArray_BSGeometry(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSTArray_BSGeometry(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSTArray_BSGeometry(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -3586,7 +3586,7 @@ bool BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_BSTScatterTableHeapA
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }

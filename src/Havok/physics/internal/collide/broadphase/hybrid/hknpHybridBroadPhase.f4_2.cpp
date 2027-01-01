@@ -49,7 +49,7 @@ template <class Index, class Data, class Bounds> class hknpHybridAabbTree {
     };
     struct NodeManager {
         hkArray<Node> m_nodes;
-        hkArray<Index> m_freeNodes;
+        hkArray<Index> m_freeList;
     } m_nodeManager;
     Index m_rootNodeIdx;
     int m_numLeaves, m_numObjects;
@@ -422,7 +422,7 @@ template <class Index, class Data, class Bounds> class hknpHybridAabbTree {
     };
     struct NodeManager {
         hkArray<Node> m_nodes;
-        hkArray<Index> m_freeNodes;
+        hkArray<Index> m_freeList;
     } m_nodeManager;
     Index m_rootNodeIdx;
     int m_numLeaves, m_numObjects;

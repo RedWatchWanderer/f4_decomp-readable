@@ -34,7 +34,7 @@ namespace ns_BGSMotorAction_Add {
 struct ExtraInitActions;
 struct InitActionI;
 struct FanMotor;
-struct ActionTemp;
+struct std_unique_ptr_InitActionI;
 
 struct ExtraData
 {
@@ -58,7 +58,7 @@ struct FanMotorVTable
     void (__fastcall* vf1)(FanMotor*, TESObjectREFR*);
 };
 
-struct ActionTemp
+struct std_unique_ptr_InitActionI
 {
     void* action;
 };
@@ -69,7 +69,7 @@ extern unsigned char BGSMotorAction_FanMotor_vftable[];
 
 ExtraInitActions* ExtraInitActions_GetOrCreate(TESObjectREFR&);
 InitActionI* ExtraInitActions_Find(ExtraInitActions*, unsigned int);
-void ExtraInitActions_Append(ExtraInitActions*, ActionTemp&);
+void ExtraInitActions_Append(ExtraInitActions*, std_unique_ptr_InitActionI&);
 void MemoryManager_UpdateInitState(void*, void*);
 void* MemoryManager_Allocate(void*, int, int, int);
 void BSFixedString_ctor_2(void*, void*);
@@ -127,7 +127,7 @@ int BGSMotorAction_Add(TESObjectREFR& arReference, const BSFixedString& arTarget
                 ((FanMotorVTable*)((&action->vtable)[0]))->vf1(action, &arReference);
             }
         {
-            ActionTemp temp;
+            std_unique_ptr_InitActionI temp;
             (&temp.action)[0] = action;
             ExtraInitActions_Append(actions, temp);
         }
@@ -230,8 +230,8 @@ class ExtraDataList
 {
 public:
     uint64_t unk00;
-    BaseExtraList baseExtraList;
-    BSReadWriteLock lock;
+    BaseExtraList ExtraData;
+    BSReadWriteLock ExtraRWLock;
 };
 
 
@@ -256,9 +256,9 @@ bool HasMotorAction(TESObjectREFR& arReference)
 {
     ExtraDataList* pExtraList = arReference.spExtraList;
     LockHolder holder;
-    holder.pLock = &pExtraList->lock;
+    holder.pLock = &pExtraList->ExtraRWLock;
     holder.pLock->LockForRead();
-    BSExtraData* pExtraData = pExtraList->baseExtraList.GetExtraData(EXTRA_INITACTIONS);
+    BSExtraData* pExtraData = pExtraList->ExtraData.GetExtraData(EXTRA_INITACTIONS);
     if (holder.pLock)
         holder.pLock->UnlockRead();
     if (pExtraData)
@@ -383,14 +383,14 @@ public:
     char pad00[8];
     BaseExtraList list;         // 0x08
     char pad09[0x17];
-    BSReadWriteLock lock;       // 0x20
+    BSReadWriteLock ExtraRWLock;       // 0x20
 };
 
 class TESObjectREFR
 {
 public:
     char pad00[0x100];
-    ExtraDataList* extraList;   // 0x100
+    ExtraDataList* spExtraList;   // 0x100
 };
 
 namespace BGSMotorAction
@@ -403,8 +403,8 @@ bool BGSMotorAction::SetOn(TESObjectREFR& arReference, bool abOn)
 {
     BSExtraData* extra;
     {
-        ExtraDataList* extraList = arReference.extraList;
-        BSAutoReadLock guard(&extraList->lock);
+        ExtraDataList* extraList = arReference.spExtraList;
+        BSAutoReadLock guard(&extraList->ExtraRWLock);
         extra = extraList->list.GetExtraData(EXTRA_INITACTIONS);
     }
     if (extra)
@@ -611,26 +611,26 @@ extern "C" void BSFixedString_ctor(void* pString);
 // The fan-motor action.  src: RTTI (FanMotor@BGSMotorAction)
 struct FanMotor {
     void* m_pVTable;       // +0x00
-    void* m_pField08;      // +0x08
-    void* m_pField10;      // +0x10
-    uint64_t m_string18;   // +0x18
-    __m128 m_vField20;     // +0x20
-    uint8_t m_ucField30;   // +0x30
+    void* upNext;      // +0x08
+    void* spAction;      // +0x10
+    uint64_t Target;   // +0x18
+    __m128 VelForce;     // +0x20
+    uint8_t bOn;   // +0x30
 };
 
 // Constructs the fan-motor action.  src: RTTI (FanMotor@BGSMotorAction)
 FanMotor* BGSMotorAction_FanMotor_ctor(FanMotor* self)
 {
     void** pVTable = &self->m_pVTable;
-    self->m_pField08 = 0;
+    self->upNext = 0;
     *pVTable = BGSMotorAction_FanMotor_vftable;
-    self->m_pField10 = 0;
+    self->spAction = 0;
 
-    BSFixedString_ctor(&self->m_string18);
+    BSFixedString_ctor(&self->Target);
 
-    __m128* pVector = &self->m_vField20;
+    __m128* pVector = &self->VelForce;
     *pVector = xmm_3f8000003f8000000000000000000000;
-    self->m_ucField30 = 0;
+    self->bOn = 0;
     return self;
 }
 }   // namespace ns_BGSMotorAction_FanMotor_ctor
@@ -690,9 +690,9 @@ struct FanMotor
 {
     ~FanMotor();
     void* m0; // +0x0
-    Object2* m8; // +0x8
-    void* m10; // +0x10
-    unsigned char m18; // +0x18
+    Object2* upNext; // +0x8
+    void* spAction; // +0x10
+    void* Target; // +0x18
 };
 
 struct Object2
@@ -735,17 +735,17 @@ static inline void HkRemoveReference(void* p)
 // src: PC_PDB_2019 0x14005a400
 FanMotor::~FanMotor()
 {
-    BSFixedString_dtor(&this->m18);
-    if (this->m10 != 0)
+    BSFixedString_dtor(&this->Target);
+    if (this->spAction != 0)
     {
-        HkRemoveReference(this->m10);
+        HkRemoveReference(this->spAction);
     }
-    this->m10 = 0;
+    this->spAction = 0;
     std::atomic_signal_fence(std::memory_order_seq_cst);
     (&this->m0)[0] = InitActionI_vftable;
-    if (this->m8 != 0)
+    if (this->upNext != 0)
     {
-        this->m8->vf0(1);
+        this->upNext->vf0(1);
         return;
     }
 }
@@ -1562,7 +1562,7 @@ namespace ns_hknpWorld_getBodyUnchecked {
 
 
 struct hknpBodyId {
-    int32_t value;
+    int32_t m_value;
 };
 
 
@@ -1602,7 +1602,7 @@ struct hknpWorld {
 const hknpBody& hknpWorld::hknpWorld_getBodyUnchecked(hknpBodyId bodyId) const
 {
     ReadAccessGuard guard(safetyCheck);
-    return m_bodyManager_m_bodies_m_data[bodyId.value];
+    return m_bodyManager_m_bodies_m_data[bodyId.m_value];
 }
 }   // namespace ns_hknpWorld_getBodyUnchecked
 
@@ -1677,7 +1677,7 @@ public:
     int unk008;
     int unk00c;
     hknpBody* m_bodies;              // 0x10
-    int m_numBodies;                 // 0x18
+    int m_bodies_m_size;                 // 0x18
     unsigned int m_capacityAndFlags; // 0x1c
     int unk020;
     int m_firstFreeBodyId_m_value;
@@ -2091,14 +2091,14 @@ void init_bhkConvert_fBS2HkScaleSC_BGSMotorAction()
 
 // @f4 0x1429a2ca0  shared/havok/BGSMotorAction.cpp:414
 namespace ns_init_BGSMotorAction_registerFanMotor {
-struct BSTScatterTable {
+struct BSTScatterTableBase {
     uint8_t pad[0x198];
-    void* entries;
+    void* pTable;
 };
 
 struct LocalBSTFactoryManager {
     uint64_t pad;
-    BSTScatterTable table;
+    BSTScatterTableBase table;
 };
 
 extern "C" {
@@ -2109,19 +2109,19 @@ extern "C" {
     int atexit(void (*func)(void));
     LocalBSTFactoryManager& BSTSingletonImplicit_QInstance_InitActionI();
     void BSCRC32_GenerateCRC_2(uint32_t& outHash, uint32_t key, uint32_t seed);
-    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(BSTScatterTable* tbl, void* entries, uint32_t hash, const uint32_t& key, void* const& val, NoOpPreviousValueFunctor& functor);
-    void BSTScatterTableBase_Rehash_InitActionI(BSTScatterTable* tbl);
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(BSTScatterTableBase* tbl, void* entries, uint32_t hash, const uint32_t& key, void* const& val, NoOpPreviousValueFunctor& functor);
+    void BSTScatterTableBase_Rehash_InitActionI(BSTScatterTableBase* tbl);
 }
 
-static inline void InsertEntry(BSTScatterTable* table, uint32_t keyVal, const uint32_t& keyRef, void* const& value) {
+static inline void InsertEntry(BSTScatterTableBase* table, uint32_t keyVal, const uint32_t& keyRef, void* const& value) {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(hash, keyVal, 0);
     uint32_t hh = hash;
     NoOpPreviousValueFunctor functor;
-    if (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(table, table->entries, hh, keyRef, value, functor)) {
+    if (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(table, table->pTable, hh, keyRef, value, functor)) {
         do {
             BSTScatterTableBase_Rehash_InitActionI(table);
-        } while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(table, table->entries, hh, keyRef, value, functor));
+        } while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(table, table->pTable, hh, keyRef, value, functor));
     }
 }
 

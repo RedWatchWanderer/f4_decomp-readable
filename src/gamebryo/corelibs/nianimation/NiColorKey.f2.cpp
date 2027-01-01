@@ -56,8 +56,8 @@ struct KeyColor {
   }
 };
 struct ColorKey {
-  float time;
-  KeyColor value;
+  float m_fTime;
+  KeyColor m_Color;
   const ColorKey *at(unsigned index, unsigned char stride) const {
     return reinterpret_cast<const ColorKey *>(
         reinterpret_cast<const unsigned char *>(this) + index * stride);
@@ -71,17 +71,17 @@ KeyColor NiColorKey_GenInterp(float fTime, const ColorKey *pkKeys, int eType,
                        unsigned uiNumKeys, unsigned &uiLastIdx,
                        unsigned char ucSize) {
   if (uiNumKeys == 1 || fTime == -FLT_MAX)
-    return pkKeys->value;
+    return pkKeys->m_Color;
   unsigned uiLastIdxCopy = uiLastIdx;
-  float fLastTime = pkKeys->at(uiLastIdxCopy, ucSize)->time;
+  float fLastTime = pkKeys->at(uiLastIdxCopy, ucSize)->m_fTime;
   if (fTime < fLastTime) {
     uiLastIdxCopy = 0;
-    fLastTime = pkKeys->time;
+    fLastTime = pkKeys->m_fTime;
   }
   float fNextTime = 0.0f;
   unsigned uiNextIdx = uiLastIdxCopy + 1;
   for (; uiNextIdx < uiNumKeys; ++uiNextIdx) {
-    fNextTime = pkKeys->at(uiNextIdx, ucSize)->time;
+    fNextTime = pkKeys->at(uiNextIdx, ucSize)->m_fTime;
     if (fTime <= fNextTime)
       break;
     fLastTime = fNextTime;

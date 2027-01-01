@@ -458,10 +458,10 @@ struct T {
 struct A {
     void* unk00; void* unk08; void* unk10; void* unk18;
     void* unk20; void* unk28; void* unk30;
-    T* unk38;
+    T* m_pkTarget;
 };
 bool BSDoorHavokController_TargetIsRequiredType(A* self) {
-    T* t = self->unk38;
+    T* t = self->m_pkTarget;
     return t ? t->IsNode() != nullptr : false;
 }
 

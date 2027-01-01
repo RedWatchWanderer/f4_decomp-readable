@@ -27,7 +27,7 @@ struct NiMatrix3
 
 struct NiBound
 {
-    BoundPoint center;
+    BoundPoint m_kCenter;
     float m_fRadius;
 };
 
@@ -36,8 +36,8 @@ struct BSMultiBoundOBB
     unsigned char shapeBase[32];
     BoundPoint center;
     float centerW;
-    float halfExtent[4];
-    NiMatrix3 axis[3];
+    float HalfExtents[4];
+    NiMatrix3 Axis[3];
     int CheckBound(const NiBound& sphere) const;
 };
 
@@ -47,10 +47,10 @@ int BSMultiBoundOBB::CheckBound(const NiBound& aTargetBound) const
     bool overlaps = true;
     const BoundPoint& boxCenter = this->center;
     const float r = aTargetBound.m_fRadius;
-    const BoundPoint P = aTargetBound.center;
-    const float& extentX = this->halfExtent[0];
+    const BoundPoint P = aTargetBound.m_kCenter;
+    const float& extentX = this->HalfExtents[0];
     {
-        const NiMatrix3 normal = this->axis[0];
+        const NiMatrix3 normal = this->Axis[0];
         const float projected = P.x * normal.x + normal.y * P.y + P.z * normal.z;
         const float plane = boxCenter.x * normal.x + normal.y * boxCenter.y + boxCenter.z * normal.z;
         const float distance = fabsf(projected - plane);
@@ -58,9 +58,9 @@ int BSMultiBoundOBB::CheckBound(const NiBound& aTargetBound) const
             contained &= !(distance - (extentX - r) > 0.0f);
         overlaps &= !(distance - (extentX + r) > 0.0f);
     }
-    const float& extentY = this->halfExtent[1];
+    const float& extentY = this->HalfExtents[1];
     if (contained || overlaps) {
-        const NiMatrix3 normal = this->axis[1];
+        const NiMatrix3 normal = this->Axis[1];
         const float projected = P.x * normal.x + P.y * normal.y + P.z * normal.z;
         const float plane = boxCenter.x * normal.x + boxCenter.y * normal.y + boxCenter.z * normal.z;
         const float distance = fabsf(projected - plane);
@@ -68,9 +68,9 @@ int BSMultiBoundOBB::CheckBound(const NiBound& aTargetBound) const
             contained &= !(distance - (extentY - r) > 0.0f);
         overlaps &= !(distance - (extentY + r) > 0.0f);
 
-        const float& extentZ = this->halfExtent[2];
+        const float& extentZ = this->HalfExtents[2];
         if (contained || overlaps) {
-            const NiMatrix3 normal = this->axis[2];
+            const NiMatrix3 normal = this->Axis[2];
             const float projected = P.x * normal.x + P.y * normal.y + P.z * normal.z;
             const float plane = boxCenter.x * normal.x + boxCenter.y * normal.y + boxCenter.z * normal.z;
             const float distance = fabsf(projected - plane);
@@ -247,14 +247,14 @@ BSMultiBoundShape::BSMBIntersectResult BSMultiBoundOBB::CheckBound(const BSMulti
 namespace ns_BSMultiBoundOBB_CompletelyWithinFrustum {
 // src: modding community (NiPlane: normal and constant)
 struct NiPlane {
-    NiPoint3 normal;
-    float constant;
+    NiPoint3 m_kNormal;
+    float m_fConstant;
 };
 
 // src: modding community (Gamebryo NiFrustumPlanes: six culling planes and a bit mask of the active ones)
 struct NiFrustumPlanes {
-    NiPlane planes[6];      // 00
-    uint32_t activePlanes;  // 60
+    NiPlane m_akCullingPlanes[6];      // 00
+    uint32_t m_uiActivePlanes;  // 60
 };
 
 // src: reasoned. The dot product of two points (the engine's NiPoint3 operator*, inlined).
@@ -274,10 +274,10 @@ bool CompletelyWithinFrustum(BSMultiBoundOBB* box, const NiFrustumPlanes& aPlane
     NiPoint3 kboxpoints[8];
     BSMultiBoundOBB_GetVertices(box, kboxpoints);
     for (int i = 0; i < 6; ++i) {
-        if (aPlanes.activePlanes & (1 << i)) {
-            const NiPlane& plane = aPlanes.planes[i];
+        if (aPlanes.m_uiActivePlanes & (1 << i)) {
+            const NiPlane& plane = aPlanes.m_akCullingPlanes[i];
             for (int j = 0; j < 8; ++j) {
-                if (Dot(plane.normal, kboxpoints[j]) - plane.constant < 0.0f) {
+                if (Dot(plane.m_kNormal, kboxpoints[j]) - plane.m_fConstant < 0.0f) {
                     return false;
                 }
             }

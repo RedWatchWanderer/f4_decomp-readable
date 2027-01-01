@@ -110,9 +110,9 @@ struct NiBlendTransformInterpolator
 struct NiMultiTargetTransformController
 {
     uint8_t pad0[0x48];
-    NiBlendTransformInterpolator* mTransforms;
-    void** mTargets;
-    uint16_t mCount;
+    NiBlendTransformInterpolator* m_pkBlendInterps;
+    void** m_ppkTargets;
+    uint16_t m_usNumInterps;
 
     void AllocateStorage(uint16_t usCount);
 };
@@ -120,17 +120,17 @@ struct NiMultiTargetTransformController
 // src: PC_PDB_2019 0x141c1cfa0
 void NiMultiTargetTransformController::AllocateStorage(uint16_t usCount)
 {
-    mCount = usCount;
+    m_usNumInterps = usCount;
     if (usCount != 0)
     {
-        mTransforms = new NiBlendTransformInterpolator[usCount];
+        m_pkBlendInterps = new NiBlendTransformInterpolator[usCount];
         for (uint16_t i = 0; i < usCount; ++i)
         {
-            _InterlockedIncrement(&mTransforms[i].m_uiRefCount);
+            _InterlockedIncrement(&m_pkBlendInterps[i].m_uiRefCount);
         }
         size_t bytes = (size_t)usCount * 8;
-        mTargets = (void**)NiMalloc_uint64(bytes);
-        memset(mTargets, 0, bytes);
+        m_ppkTargets = (void**)NiMalloc_uint64(bytes);
+        memset(m_ppkTargets, 0, bytes);
     }
 }
 }   // namespace ns_NiMultiTargetTransformController_AllocateStorage

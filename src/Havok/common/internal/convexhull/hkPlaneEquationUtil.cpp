@@ -545,26 +545,26 @@ struct IntersectionPoint
     __m128 unk10;
 };
 
-struct EntryArray
+struct hkArrayBase_hkPlaneEquationUtil_IntersectionPoint
 {
-    IntersectionPoint* data;
-    int32_t size;
-    uint32_t sizeAndFlags;
+    IntersectionPoint* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_pushBack(EntryArray* array, hkMemoryAllocator& alloc, const IntersectionPoint* t)
+void hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_pushBack(hkArrayBase_hkPlaneEquationUtil_IntersectionPoint* array, hkMemoryAllocator& alloc, const IntersectionPoint* t)
 {
-    if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil::_reserveMore(alloc, array, 0x20);
 
-    IntersectionPoint* slot = array->data + array->size;
+    IntersectionPoint* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
         slot->unk00 = t->unk00;
         slot->unk10 = t->unk10;
     }
 
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_pushBack
 
@@ -582,48 +582,48 @@ struct VisitedEdge
     __m128 unk10;
 };
 
-struct EntryArray
+struct hkArrayBase_hkPlaneEquationUtil_VisitedEdge
 {
-    VisitedEdge* data;
-    int32_t size;
-    uint32_t sizeAndFlags;
+    VisitedEdge* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayBase_hkPlaneEquationUtil_VisitedEdge_pushBack(EntryArray* array, hkMemoryAllocator& alloc, const VisitedEdge* t)
+void hkArrayBase_hkPlaneEquationUtil_VisitedEdge_pushBack(hkArrayBase_hkPlaneEquationUtil_VisitedEdge* array, hkMemoryAllocator& alloc, const VisitedEdge* t)
 {
-    if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil::_reserveMore(alloc, array, 0x20);
 
-    VisitedEdge* slot = array->data + array->size;
+    VisitedEdge* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
         slot->unk00 = t->unk00;
         slot->unk10 = t->unk10;
     }
 
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArrayBase_hkPlaneEquationUtil_VisitedEdge_pushBack
 
 // @f4 0x1418935d0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_pushBack {
-struct PtrArray {
-    void** items;
-    int32_t size;
-    uint32_t sizeAndFlags;
+struct hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair {
+    void** m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserveMore(void* lock, PtrArray* array, int32_t itemSize);
+void hkArrayUtil_reserveMore(void* lock, hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair* array, int32_t itemSize);
 
-void hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_pushBack(PtrArray* array, void* alloc, void** t)
+void hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_pushBack(hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair* array, void* alloc, void** t)
 {
-    if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, array, 8);
 
-    void** slot = &array->items[array->size];
+    void** slot = &array->m_data[array->m_size];
     if (slot != 0)
         *slot = *t;
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_pushBack
 
@@ -709,33 +709,33 @@ namespace ns_hkArrayBase_hkPlaneEquationUtil_VisitedEdge_indexOf {
 
 struct VisitedEdge
 {
-    uint32_t first;
-    uint32_t second;
+    uint32_t m_planeA;
+    uint32_t m_planeB;
     uint8_t unknown008[0x18];
 };
 
 struct hkArrayBase
 {
-    VisitedEdge* data;
-    int32_t size;
-    int32_t capacity;
+    VisitedEdge* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 int hkArrayBase_hkPlaneEquationUtil_VisitedEdge_indexOf(const hkArrayBase* object, const VisitedEdge& t, int startIdx, int endIdx)
 {
     if (endIdx < 0)
-        endIdx = object->size;
+        endIdx = object->m_size;
     int64_t limit = endIdx;
     int index = startIdx;
     int64_t position = startIdx;
     if (index >= limit)
         return -1;
-    uint32_t first = t.first;
-    const VisitedEdge* element = object->data + index;
+    uint32_t first = t.m_planeA;
+    const VisitedEdge* element = object->m_data + index;
     while (position < limit)
     {
-        if ((element->first == first && element->second == t.second) ||
-            (element->second == first && element->first == t.second))
+        if ((element->m_planeA == first && element->m_planeB == t.m_planeB) ||
+            (element->m_planeB == first && element->m_planeA == t.m_planeB))
             return index;
         ++position;
         ++index;
@@ -756,29 +756,29 @@ struct IntersectionPoint
     __m128 unk10;
 };
 
-struct EntryArray
+struct hkArray_hkPlaneEquationUtil_IntersectionPoint
 {
-    IntersectionPoint* data;
-    int32_t size;
-    uint32_t capacity;
+    IntersectionPoint* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, void*, int);
 
-void hkArray_pushBack_IntersectionPoint(EntryArray* array, const IntersectionPoint* e)
+void hkArray_pushBack_IntersectionPoint(hkArray_hkPlaneEquationUtil_IntersectionPoint* array, const IntersectionPoint* e)
 {
-    if (array->size == (int32_t)(array->capacity & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
 
-    IntersectionPoint* slot = array->data + array->size;
+    IntersectionPoint* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
         slot->unk00 = e->unk00;
         slot->unk10 = e->unk10;
     }
 
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArray_pushBack_IntersectionPoint
 
@@ -793,29 +793,29 @@ struct VisitedEdge
     __m128 unk10;
 };
 
-struct EntryArray
+struct hkArray_hkPlaneEquationUtil_VisitedEdge
 {
-    VisitedEdge* data;
-    int32_t size;
-    uint32_t capacity;
+    VisitedEdge* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, void*, int);
 
-void hkArray_pushBack_VisitedEdge(EntryArray* array, const VisitedEdge* e)
+void hkArray_pushBack_VisitedEdge(hkArray_hkPlaneEquationUtil_VisitedEdge* array, const VisitedEdge* e)
 {
-    if (array->size == (int32_t)(array->capacity & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
 
-    VisitedEdge* slot = array->data + array->size;
+    VisitedEdge* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
         slot->unk00 = e->unk00;
         slot->unk10 = e->unk10;
     }
 
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArray_pushBack_VisitedEdge
 
@@ -830,13 +830,13 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 
-struct hkArray8 {
+struct hkArray_hkPlaneEquationUtil_hkpPlaneEqnIndexPair {
     uint64_t* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_pushBack_hkpPlaneEqnIndexPair(hkArray8* array, const uint64_t* e)
+void hkArray_pushBack_hkpPlaneEqnIndexPair(hkArray_hkPlaneEquationUtil_hkpPlaneEqnIndexPair* array, const uint64_t* e)
 {
     if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, 8);

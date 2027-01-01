@@ -103,7 +103,7 @@ public:
     TESTexture();
     static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
     static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
-    BSFixedString textureName;
+    BSFixedString TextureName;
 };
 
 // One kind of data a region has (objects, weather, map, landscape, grass, sound).  src: PC_PDB_2019 (class name,
@@ -133,10 +133,10 @@ TESRegionDataLandscape::TESRegionDataLandscape(const TESRegionData& aData) : TES
 {
     pCanopyShadowTexture = new TESTexture();
     if (aData.GetID() == 5) {
-        const char* pName = static_cast<const TESRegionDataLandscape&>(aData).pCanopyShadowTexture->textureName.QString();
+        const char* pName = static_cast<const TESRegionDataLandscape&>(aData).pCanopyShadowTexture->TextureName.QString();
         TESTexture* pNew = pCanopyShadowTexture;
         MemoryContextScope context(0x62);
-        pNew->textureName = pName;
+        pNew->TextureName = pName;
     }
 }
 }   // namespace ns_TESRegionDataLandscape_ctor_TESRegionData

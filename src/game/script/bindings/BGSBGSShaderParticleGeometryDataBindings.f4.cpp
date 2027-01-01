@@ -42,18 +42,18 @@ struct BSTSmartPointerIntrusiveRefCount {
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : p(0) {}
-    ~BSTSmartPointer() { RefManager::Release(p); }
+    BSTSmartPointer() : pPtr(0) {}
+    ~BSTSmartPointer() { RefManager::Release(pPtr); }
 
-    T* get() const { return p; }
-    T* operator->() const { return p; }
-    T* p;
+    T* get() const { return pPtr; }
+    T* operator->() const { return pPtr; }
+    T* pPtr;
 };
 
 template <class T1, class T2>
 struct BSTTuple {
-    T1 first;
-    T2 second;
+    T1 First;
+    T2 Second;
 };
 
 struct BSAutoMemContext {
@@ -207,7 +207,7 @@ public:
         BSAutoMemContext kMemCtx(0x12);
         Internal::VDescTable* pTable = &kDescTable;
         kRetType = GetRawType<RetT>::Get(apVM);
-        pTable->pEntries[0].second = GetRawType<Arg0>::Get(apVM);
+        pTable->pEntries[0].Second = GetRawType<Arg0>::Get(apVM);
     }
 
     virtual ~NativeFunction1();

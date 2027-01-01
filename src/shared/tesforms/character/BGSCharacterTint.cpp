@@ -161,7 +161,7 @@ namespace BGSCharacterTint {
 
         class Group {
         public:
-            uint64_t unk00;
+            uint64_t Name;
             uint64_t unk08;
             BSTArray<Entry*> EntriesA;
         };
@@ -237,7 +237,7 @@ typedef BSTArray<BGSCharacterTint::Entry*> TintArray;
 
 // Copies each tint entry into the destination list.  src: modding community (F4SE GameCustomization)
 struct CopyTintFunctor {
-    TintArray* destination;
+    TintArray* __this;
 };
 
 void BGSCharacterTint_Entries_Clear(TintArray* tints);
@@ -282,9 +282,9 @@ class Entry {
 public:
     virtual ~Entry();
 
-    Template::Entry* templateEntry;
-    unsigned short idLink;
-    unsigned char tintingValue;
+    Template::Entry* pTemplate;
+    unsigned short usIDLink;
+    unsigned char cTintingValue;
 };
 
 class Entries {
@@ -302,7 +302,7 @@ Entry* Entries::GetEntryByID(unsigned short ausID) const
     Entry* result = nullptr;
     for (; entry != end; ++entry) {
         Entry* tint = *entry;
-        if (tint->idLink == ausID) {
+        if (tint->usIDLink == ausID) {
             result = tint;
             break;
         }
@@ -353,12 +353,12 @@ struct LocalBSTArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 struct FindContext {
-    const unsigned short* pID;                      // +0x00
-    TemplateEntry** ppTemplateEntry;      // +0x08
+    const unsigned short* ausID;                      // +0x00
+    TemplateEntry** pret;      // +0x08
 };
 
 struct FindWrapper {
-    FindContext* pContext; // +0x00
+    FindContext* t; // +0x00
 };
 
 class Entries {
@@ -377,14 +377,14 @@ Entry* Entries::BGSCharacterTint_Entries_GetFirstEntryForSlot(const TemplateGrou
     {
         FindContext context;
         FindWrapper wrapper;
-        wrapper.pContext = &context;
+        wrapper.t = &context;
         for (; pCur != pEnd; ++pCur)
         {
             Entry* pEntry = *pCur;
             unsigned short usIDLink = pEntry->usIDLink;
             TemplateEntry* pTemplateEntry = nullptr;
-            context.pID = &usIDLink;
-            context.ppTemplateEntry = &pTemplateEntry;
+            context.ausID = &usIDLink;
+            context.pret = &pTemplateEntry;
             BSTArray_ForEach_lambda_e19177ee(const_cast<TemplateGroups*>(apTemplate), &wrapper);
 
             if (pTemplateEntry != nullptr && pTemplateEntry->eSlot == aeSlot)
@@ -474,14 +474,14 @@ struct FindContext {
     Template::Entry** result;
 };
 struct FindFunctor {
-    FindContext* context;
+    FindContext* t;
 };
 struct SlotContext {
     void* entries;
     bool* found;
 };
 struct SlotFunctor {
-    SlotContext* context;
+    SlotContext* t;
 };
 
 extern bool BSTArray_ForEach_lambda_e19177ee(const Template::Groups* self, FindFunctor* functor);
@@ -774,14 +774,14 @@ namespace BSStreamer {
         {
             const uint8_t* pBytes = reinterpret_cast<const uint8_t*>(&arValue);
             for (size_t i = 0; i < sizeof(T); ++i) {
-                *pCursor = pBytes[i];
-                ++pCursor;
+                *pLoc = pBytes[i];
+                ++pLoc;
             }
         }
 
-        uint64_t unk00;
+        uint64_t BufferA;
         uint64_t unk08;
-        uint8_t* pCursor;
+        uint8_t* pLoc;
         uint64_t unk18;
     };
 }
@@ -894,7 +894,7 @@ public:
 };
 
 struct Unknown1402a50e0Visitor {
-    void* lambda;
+    void* t;
 };
 extern void BSTArray_ForEach_lambda_e19177ee(const void* self, Unknown1402a50e0Visitor* visitor);
 extern void BSTArray_ForEach_lambda_c2be6e5a(const void* self, Unknown1402a50e0Visitor* visitor);
@@ -1116,10 +1116,10 @@ bool BGSCharacterTint_Entry_GetIsIdentical(Entry* left, Entry* arCompare)
 
 // @f4 0x1402a5690  shared/tesforms/character/BGSCharacterTint.cpp:179
 namespace ns_BGSCharacterTint_Entry_CopyData {
-class Arg1;
+class BGSCharacterTint_Entry;
 class Entry;
 
-class Arg1
+class BGSCharacterTint_Entry
 {
 
 public:
@@ -1130,7 +1130,7 @@ public:
 	virtual void GetMatchesTemplateDefault();
 	virtual void GetType();
 	char pad08[0xa];
-	unsigned char u12;
+	unsigned char cTintingValue;
 };
 
 class Entry
@@ -1144,15 +1144,15 @@ public:
 	virtual void V4();
 	virtual void GetType();
 	char pad08[0xa];
-	unsigned char u12;
+	unsigned char cTintingValue;
 };
 
-void BGSCharacterTint_Entry_CopyData(Entry* apThis, Arg1* arCopy)
+void BGSCharacterTint_Entry_CopyData(Entry* apThis, BGSCharacterTint_Entry* arCopy)
 {
 	arCopy->GetType();
 	apThis->GetType();
-	unsigned char u122 = arCopy->u12;
-	apThis->u12 = (unsigned char)u122;
+	unsigned char u122 = arCopy->cTintingValue;
+	apThis->cTintingValue = (unsigned char)u122;
 }
 }   // namespace ns_BGSCharacterTint_Entry_CopyData
 
@@ -1162,7 +1162,7 @@ namespace ns_BGSCharacterTint_Entry_SetFromTemplateDefault {
 struct Entry
 {
     uint8_t unknown000[0x12];
-    uint8_t unknown012;
+    uint8_t cTintingValue;
 };
 
 struct BGSCharacterTint_Entry_SetFromTemplateDefault_Source
@@ -1173,18 +1173,18 @@ struct BGSCharacterTint_Entry_SetFromTemplateDefault_Source
 
 void BGSCharacterTint_Entry_SetFromTemplateDefault(Entry* object, BGSCharacterTint_Entry_SetFromTemplateDefault_Source* arTemplate)
 {
-    object->unknown012 = static_cast<uint8_t>(static_cast<int64_t>(arTemplate->GetDefaultValue() * 100.0f));
+    object->cTintingValue = static_cast<uint8_t>(static_cast<int64_t>(arTemplate->GetDefaultValue() * 100.0f));
 }
 }   // namespace ns_BGSCharacterTint_Entry_SetFromTemplateDefault
 
 // @f4 0x1402a5750  shared/tesforms/character/BGSCharacterTint.cpp:118
 namespace ns_BGSCharacterTint_Entry_CreateFromHeader {
-struct TintEntryBase_1402a5750
+struct BGSCharacterTint_Entry
 {
     void** vtable;
-    uint64_t unk08;
-    uint16_t index;
-    uint8_t unk12;
+    uint64_t pTemplate;
+    uint16_t usIDLink;
+    uint8_t cTintingValue;
     uint8_t unk13[5];
 };
 
@@ -1219,13 +1219,13 @@ void* BGSCharacterTint_Entry_CreateFromHeader(uint32_t auiHeader)
     uint32_t packed = auiHeader;
     uint16_t type = (uint16_t)auiHeader;
     uint16_t index = (uint16_t)(packed >> 16);
-    TintEntryBase_1402a5750* entry;
+    BGSCharacterTint_Entry* entry;
 
     switch (type)
     {
     case 0:
         ensureAllocator_1402a5750();
-        entry = (TintEntryBase_1402a5750*)(*reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)).Allocate(0x18, 0, false);
+        entry = (BGSCharacterTint_Entry*)(*reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)).Allocate(0x18, 0, false);
         if (entry)
             entry->vtable = BGSCharacterTint_MaskEntry_vftable;
         else
@@ -1240,7 +1240,7 @@ void* BGSCharacterTint_Entry_CreateFromHeader(uint32_t auiHeader)
             palette->unk18 = 0xffffffff;
             palette->vtable = BGSCharacterTint_PaletteEntry_vftable;
             palette->unk1c = 0xffff;
-            entry = (TintEntryBase_1402a5750*)(palette);
+            entry = (BGSCharacterTint_Entry*)(palette);
         }
         else
             return 0;
@@ -1248,7 +1248,7 @@ void* BGSCharacterTint_Entry_CreateFromHeader(uint32_t auiHeader)
     }
     case 2:
         ensureAllocator_1402a5750();
-        entry = (TintEntryBase_1402a5750*)(*reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)).Allocate(0x18, 0, false);
+        entry = (BGSCharacterTint_Entry*)(*reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)).Allocate(0x18, 0, false);
         if (entry)
             entry->vtable = BGSCharacterTint_TextureSetEntry_vftable;
         else
@@ -1258,22 +1258,22 @@ void* BGSCharacterTint_Entry_CreateFromHeader(uint32_t auiHeader)
         return 0;
     }
 
-    entry->unk12 = 0;
-    entry->index = index;
-    entry->unk08 = 0;
+    entry->cTintingValue = 0;
+    entry->usIDLink = index;
+    entry->pTemplate = 0;
     return entry;
 }
 }   // namespace ns_BGSCharacterTint_Entry_CreateFromHeader
 
 // @f4 0x1402a5880  shared/tesforms/character/BGSCharacterTint.cpp:210
 namespace ns_BGSCharacterTint_Entry_LoadFrom {
-struct Entry { char pad0[0x12]; uint8_t b; };
-struct ScrapStreamer { char pad0[0x10]; char* p; };
+struct Entry { char pad0[0x12]; uint8_t cTintingValue; };
+struct ScrapStreamer { char pad0[0x10]; char* pLoc; };
 void BGSCharacterTint_Entry_LoadFrom(Entry* self, ScrapStreamer* arStreamer)
 {
-    unsigned char c = (unsigned char)*arStreamer->p;
-    self->b = c;
-    ++arStreamer->p;
+    unsigned char c = (unsigned char)*arStreamer->pLoc;
+    self->cTintingValue = c;
+    ++arStreamer->pLoc;
     ((void (**)(Entry*))(*(void***)self))[6](self);
 }
 }   // namespace ns_BGSCharacterTint_Entry_LoadFrom
@@ -1363,22 +1363,22 @@ bool BGSCharacterTint::PaletteEntry::BGSCharacterTint_PaletteEntry_GetIsIdentica
 struct Cls_1402a5950 {
     void* vtable;
     uint8_t unk08[0xa];
-    uint8_t unk12;
+    uint8_t cTintingValue;
     uint8_t unk13[5];
-    uint32_t unk18;
-    uint16_t unk1c;
+    uint32_t uiTintingColor;
+    uint16_t usSwatchID;
 };
 
 extern "C" void BGSCharacterTint_PaletteEntry_CopyData(Cls_1402a5950* self, Cls_1402a5950* other)
 {
     reinterpret_cast<BGSCharacterTint::Entry*>(other)->GetType();
     reinterpret_cast<BGSCharacterTint::PaletteEntry*>(self)->GetType();
-    self->unk12 = other->unk12;
+    self->cTintingValue = other->cTintingValue;
     uint32_t ebx = reinterpret_cast<BGSCharacterTint::Entry*>(other)->GetType();
     uint32_t eax = reinterpret_cast<BGSCharacterTint::PaletteEntry*>(self)->GetType();
     if (eax == ebx) {
-        self->unk18 = other->unk18;
-        self->unk1c = other->unk1c;
+        self->uiTintingColor = other->uiTintingColor;
+        self->usSwatchID = other->usSwatchID;
     }
 }
 
@@ -1424,7 +1424,7 @@ struct TemplateEntry_1402a59d0
     virtual void V0();
     virtual float GetDefaultValue();
     uint8_t pad08[0x10];
-    int type;
+    int eSlot;
     uint8_t pad1C[0xC];
     uint32_t index;
     TintSlot_1402a59d0* slots;
@@ -1442,7 +1442,7 @@ struct PaletteEntry
     virtual void V4();
     virtual int GetType();
     uint8_t pad08[0x12 - 0x8];
-    uint8_t alpha;
+    uint8_t cTintingValue;
     uint8_t pad13[5];
     uint32_t uiTintingColor;
     uint16_t usSwatchID;
@@ -1453,12 +1453,12 @@ struct PaletteEntry
 void BGSCharacterTint_PaletteEntry_SetFromTemplateDefault(PaletteEntry* self, TemplateEntry_1402a59d0& arTemplate)
 {
     int kind = 0;
-    if (arTemplate.type >= 7) {
-        kind = (arTemplate.type >= 0x15) + 1;
+    if (arTemplate.eSlot >= 7) {
+        kind = (arTemplate.eSlot >= 0x15) + 1;
     }
     if (self->GetType() != kind) return;
 
-    self->alpha = (uint8_t)(uint32_t)(arTemplate.GetDefaultValue() * 100.0f);
+    self->cTintingValue = (uint8_t)(uint32_t)(arTemplate.GetDefaultValue() * 100.0f);
 
     uint32_t color = 0xffffff;
     if (arTemplate.index < arTemplate.count) {
@@ -1483,7 +1483,7 @@ void BGSCharacterTint_PaletteEntry_SetFromTemplateDefault(PaletteEntry* self, Te
 struct Cursor_1402a5b60
 {
     uint8_t pad[0x10];
-    uint8_t* position;
+    uint8_t* pLoc;
 };
 
 struct SubPayload_1402a5b60
@@ -1495,18 +1495,18 @@ struct SubPayload_1402a5b60
 struct Payload_1402a5b60
 {
     uint8_t pad[0x18];
-    uint8_t fields[4];
-    SubPayload_1402a5b60 tail;
+    uint8_t uiTintingColor[4];
+    SubPayload_1402a5b60 usSwatchID;
 };
 
 void BGSCharacterTint_PaletteEntry_LoadFromImpl(Payload_1402a5b60* payload, Cursor_1402a5b60* cursor)
 {
     for (int i = 0; i < 4; ++i)
-        payload->fields[i] = *cursor->position++;
+        payload->uiTintingColor[i] = *cursor->pLoc++;
 
-    SubPayload_1402a5b60* tail = &payload->tail;
-    tail->first = *cursor->position++;
-    tail->second = *cursor->position++;
+    SubPayload_1402a5b60* tail = &payload->usSwatchID;
+    tail->first = *cursor->pLoc++;
+    tail->second = *cursor->pLoc++;
 }
 
 // @f4 0x1402a5bd0  shared/tesforms/character/BGSCharacterTint.cpp:297
@@ -1575,7 +1575,7 @@ extern "C" bool BSTArray_ForEach_lambda_e19177ee(void* groups, void* pred);
 struct Entry
 {
     uint8_t  unk00[0x1c];
-    uint16_t id;
+    uint16_t usUniqueID;
 };
 
 Entry* BGSCharacterTint_Template_Groups_GetEntryByID(void* groups, uint16_t ausID)
@@ -1584,7 +1584,7 @@ Entry* BGSCharacterTint_Template_Groups_GetEntryByID(void* groups, uint16_t ausI
     Entry* result = NULL;
     auto lambda = [&ausID, &result](Entry* elem) -> bool
     {
-        if (elem->id == ausID)
+        if (elem->usUniqueID == ausID)
         {
             result = elem;
             return true;
@@ -1718,13 +1718,13 @@ extern "C" void* BGSCharacterTint_Template_Entry_Create(uint32_t a, uint16_t b, 
 
 struct Entry {
     uint8_t unk00[0x18];
-    uint32_t unk18;
-    uint16_t unk1c;
+    uint32_t eSlot;
+    uint16_t usUniqueID;
 };
 
 extern "C" void* BGSCharacterTint_Template_Entry_Clone(Entry* arEntryToClone, TESForm* apOwner)
 {
-    void* pnew = BGSCharacterTint_Template_Entry_Create(arEntryToClone->unk18, arEntryToClone->unk1c, apOwner);
+    void* pnew = BGSCharacterTint_Template_Entry_Create(arEntryToClone->eSlot, arEntryToClone->usUniqueID, apOwner);
     void** vtable = *reinterpret_cast<void***>(pnew);
     typedef void (*Fn)(void*, void*);
     Fn fn = reinterpret_cast<Fn>(vtable[3]);
@@ -1751,11 +1751,11 @@ enum EntrySlot {
 // BGSCharacterTint::Template::Entry layout from F4SE (offsets match disassembly)
 struct Entry {
     void *vtable;              // 0x00
-    BSFixedString name;        // 0x08
-    TESCondition *conditions;  // 0x10
-    uint32_t slot;             // 0x18
-    uint16_t templateIndex;    // 0x1C
-    uint8_t flags;             // 0x1E
+    BSFixedString Name;        // 0x08
+    TESCondition *ChargenConditions;  // 0x10
+    uint32_t eSlot;             // 0x18
+    uint16_t usUniqueID;    // 0x1C
+    uint8_t cFlags;             // 0x1E
     uint8_t pad1F;             // 0x1F
 };
 
@@ -1763,20 +1763,20 @@ struct Entry {
 void __fastcall BGSCharacterTint_Template_Entry_CopyData(Entry *pThis, Entry *arCopy)
 {
     int v2 = 0;
-    EntrySlot eSlot = (EntrySlot)arCopy->slot;
+    EntrySlot eSlot = (EntrySlot)arCopy->eSlot;
     int v6 = 0;
     if (eSlot >= Slot_Palettes_Start) {
         v6 = (eSlot >= Slot_Textures_Start) + 1;
     }
-    EntrySlot slot2 = (EntrySlot)pThis->slot;
+    EntrySlot slot2 = (EntrySlot)pThis->eSlot;
     if (slot2 >= Slot_Palettes_Start) {
         v2 = (slot2 >= Slot_Textures_Start) + 1;
     }
     if (v2 == v6) {
-        BSFixedStringCS_operator_assign(&pThis->name, &arCopy->name);
-        uint8_t cFlags = arCopy->flags;
-        pThis->flags = cFlags;
-        TESCondition_Copy(&pThis->conditions, &arCopy->conditions, nullptr);
+        BSFixedStringCS_operator_assign(&pThis->Name, &arCopy->Name);
+        uint8_t cFlags = arCopy->cFlags;
+        pThis->cFlags = cFlags;
+        TESCondition_Copy(&pThis->ChargenConditions, &arCopy->ChargenConditions, nullptr);
     }
 }
 }   // namespace ns_BGSCharacterTint_Template_Entry_CopyData
@@ -1797,14 +1797,14 @@ struct BGSLocalizedString
 {
     void LoadChunk(TESFile& apFile);
 
-    void* data;
+    void* StringData;
 };
 
 struct TESCondition
 {
     void Load(TESFile* apFile);
 
-    TESConditionItem* head;
+    TESConditionItem* pHead;
 };
 
 class TESFile
@@ -1832,10 +1832,10 @@ public:
 
             void Load(TESFile* apFile);
 
-            BGSLocalizedString localizedString;
-            TESCondition condition;
+            BGSLocalizedString Name;
+            TESCondition ChargenConditions;
             uint8_t unk18[6];
-            uint8_t unk1E;
+            uint8_t cFlags;
         };
     };
 };
@@ -1846,7 +1846,7 @@ void BGSCharacterTint::Template::Entry::Load(TESFile* apFile)
     if (apFile->GetTESChunk() != CHUNK_TTGP)
         return;
 
-    localizedString.LoadChunk(*apFile);
+    Name.LoadChunk(*apFile);
     if (!apFile->NextChunk())
         return;
 
@@ -1860,14 +1860,14 @@ void BGSCharacterTint::Template::Entry::Load(TESFile* apFile)
     {
         uint16_t ussaveFlags = 0;
         apFile->GetChunkData(&ussaveFlags, 2);
-        unk1E = static_cast<uint8_t>(ussaveFlags);
+        cFlags = static_cast<uint8_t>(ussaveFlags);
         if (!apFile->NextChunk())
             return;
     }
 
     while (apFile->GetTESChunk() == CIDA_ID)
     {
-        condition.Load(apFile);
+        ChargenConditions.Load(apFile);
         if (!apFile->NextChunk())
             return;
     }
@@ -1928,7 +1928,7 @@ class BSFixedString {
 public:
     BSFixedString& operator=(const char* text);
 
-    const char* data;
+    const char* pData;
 };
 
 struct TESFile;
@@ -1975,14 +1975,14 @@ namespace BSStreamer
             uint8_t* bytes = reinterpret_cast<uint8_t*>(&value);
             for (uint32_t i = 0; i < sizeof(T); ++i)
             {
-                bytes[i] = *current++;
+                bytes[i] = *pLoc++;
             }
         }
 
-        void* unk00;
+        void* BufferA;
         void* unk08;
-        mutable const uint8_t* current; // src: reasoned name
-        uint16_t version;               // src: reasoned name
+        mutable const uint8_t* pLoc; // src: reasoned name
+        uint16_t usVersion;               // src: reasoned name
     };
 }
 
@@ -2001,10 +2001,10 @@ namespace BGSCharacterTint
                 // src: PC_PDB_2019 0x1402a62b0
                 void LoadFrom(const BSStreamer::ScrapStreamer& stream);
 
-                uint64_t color;      // src: reasoned name
-                float alpha;         // src: reasoned name
-                uint32_t blendOp;    // src: reasoned name
-                uint16_t index;      // src: reasoned name
+                uint64_t pColor;      // src: reasoned name
+                float fValue;         // src: reasoned name
+                uint32_t eBlendOp;    // src: reasoned name
+                uint16_t usSwatchID;      // src: reasoned name
             };
         };
     }
@@ -2015,26 +2015,26 @@ void BGSCharacterTint::Template::Palette::ColorValue::LoadFrom(const BSStreamer:
 {
     uint32_t uiid = 0;
     arStreamer.Read(uiid);
-    arStreamer.Read(alpha);
-    arStreamer.Read(index);
-    if (arStreamer.version >= 0x6e)
+    arStreamer.Read(fValue);
+    arStreamer.Read(usSwatchID);
+    if (arStreamer.usVersion >= 0x6e)
     {
-        arStreamer.Read(blendOp);
+        arStreamer.Read(eBlendOp);
     }
-    color = uiid;
+    pColor = uiid;
 }
 }   // namespace ns_BGSCharacterTint_Template_Palette_ColorValue_LoadFrom
 
 // @f4 0x1402a63b0  shared/tesforms/character/BGSCharacterTint.cpp:976
 namespace ns_BGSCharacterTint_Template_Palette_GetDefaultValue {
-struct Palette { char pad0[0x28]; uint32_t idx; char pad2c[4]; char* base; char pad38[8]; uint32_t count; };
+struct Palette { char pad0[0x28]; uint32_t uiDefaultIndex; char pad2c[4]; char* ColorValuesA_pBuffer; char pad38[8]; uint32_t ColorValuesA_iSize; };
 float BGSCharacterTint_Template_Palette_GetDefaultValue(Palette* self)
 {
-    uint32_t i = self->idx;
+    uint32_t i = self->uiDefaultIndex;
     float r = 0.0f;
-    if (i < self->count) {
+    if (i < self->ColorValuesA_iSize) {
         uint64_t k = (uint64_t)i + (uint64_t)i * 2;
-        r = *(float*)(self->base + k * 8 + 8);
+        r = *(float*)(self->ColorValuesA_pBuffer + k * 8 + 8);
     }
     return r;
 }
@@ -2043,16 +2043,16 @@ float BGSCharacterTint_Template_Palette_GetDefaultValue(Palette* self)
 // @f4 0x1402a63e0  shared/tesforms/character/BGSCharacterTint.cpp:950
 namespace ns_BGSCharacterTint_Template_Palette_GetDefaultColor {
 struct Obj { char pad0[0x30]; uint32_t id; char pad34[0xc]; uint8_t flags; };
-    struct Palette { char pad0[0x28]; uint32_t idx; char pad2c[4]; Obj** base; char pad38[8]; uint32_t count;
+    struct Palette { char pad0[0x28]; uint32_t uiDefaultIndex; char pad2c[4]; Obj** ColorValuesA_pBuffer; char pad38[8]; uint32_t ColorValuesA_iSize;
     uint32_t GetDefaultColor();
 };
 uint32_t Palette::GetDefaultColor()
 {
-    uint32_t i = idx;
+    uint32_t i = uiDefaultIndex;
     uint32_t r = 0xffffff;
-    if (i < count) {
+    if (i < ColorValuesA_iSize) {
         uint64_t k = (uint64_t)i + (uint64_t)i * 2;
-        Obj* o = base[k];
+        Obj* o = ColorValuesA_pBuffer[k];
         if (o) r = (o->flags & 2) ? 0 : o->id;
     }
     return r;
@@ -2097,33 +2097,33 @@ uint16_t BGSCharacterTint_Template_Palette_GetDefaultSwatchID(const StateControl
 
 // @f4 0x1402a6530  shared/tesforms/character/BGSCharacterTint.cpp:1033
 namespace ns_BGSCharacterTint_Template_Palette_GetTintingSwatchIndex {
-struct Elem
+struct BGSCharacterTint_Template_Palette_ColorValue
 {
     uint8_t  m_auGap00[0x10];
-    uint16_t m_uField10;
+    uint16_t usSwatchID;
     uint8_t  m_auGap12[6];
 };
 
 struct Palette
 {
     uint8_t  m_auGap00[0x30];
-    Elem*    m_pField30;
+    BGSCharacterTint_Template_Palette_ColorValue*    ColorValuesA_pBuffer;
     uint8_t  m_auGap38[8];
-    uint32_t m_uField40;
+    uint32_t ColorValuesA_iSize;
     int GetTintingSwatchIndex(uint16_t key);
 };
 
 int Palette::GetTintingSwatchIndex(uint16_t usSwatchID)
 {
-    uint32_t count = m_uField40;
+    uint32_t count = ColorValuesA_iSize;
     int result = -1;
     uint32_t i = 0;
-    Elem*& arr = m_pField30;
+    BGSCharacterTint_Template_Palette_ColorValue*& arr = ColorValuesA_pBuffer;
     do
     {
         if (i >= count)
             break;
-        if (usSwatchID == arr[i].m_uField10)
+        if (usSwatchID == arr[i].usSwatchID)
             result = (int)i;
         i++;
     } while (result == -1);
@@ -2151,17 +2151,17 @@ struct Palette
 {
 	char pad00[0x10];
 	TESCondition k10;
-	unsigned int u28;
+	unsigned int uiDefaultIndex;
 	char pad2c[0x4];
 	Member30_Object k30;
-	unsigned int u40;
+	unsigned int ColorValuesA_iSize;
 };
 
 struct Localm28
 {
-	void* p0;
-	void* p8;
-	Palette* p10;
+	void* apOwnerForm;
+	void* uiindex;
+	Palette* __this;
 };
 
 struct Local8
@@ -2177,14 +2177,14 @@ unsigned __int64 BGSCharacterTint_Template_Palette_InitItem(Palette* apThis, uns
 	Localm28 kLocalm28;
 	Local8 kLocal8;
 	TESCondition_InitItem(&apThis->k10);
-	kLocalm28.p0 = &apOwnerForm;
+	kLocalm28.apOwnerForm = &apOwnerForm;
 	kLocal8.u0 = 0;
-	kLocalm28.p10 = apThis;
-	kLocalm28.p8 = &kLocal8;
+	kLocalm28.__this = apThis;
+	kLocalm28.uiindex = &kLocal8;
 	unsigned __int64 r1 = BSTArray_ConditionalRemove_Template(&apThis->k30, &kLocalm28, 0);
-	if (!apThis->u40)
+	if (!apThis->ColorValuesA_iSize)
 	{
-	apThis->u28 = 0xffffffff;
+	apThis->uiDefaultIndex = 0xffffffff;
 	}
 	return r1;
 }
@@ -2256,7 +2256,7 @@ class BSFixedString {
 public:
     BSFixedString& operator=(const char* text);
 
-    const char* data;
+    const char* pData;
 };
 
 // A plugin file being read chunk by chunk.
@@ -2372,28 +2372,28 @@ struct Unknown_Functor {
 };
 
 // One 24-byte entry of the chunk.
-struct Unknown_Item {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
+struct BGSCharacterTint_Template_Palette_ColorValue {
+    uint64_t pColor;
+    uint32_t fValue;
+    uint32_t eBlendOp;
     uint64_t unk10;
 };
 
-static const uint32_t kUnknown_ItemSize = sizeof(Unknown_Item);
+static const uint32_t kUnknown_ItemSize = sizeof(BGSCharacterTint_Template_Palette_ColorValue);
 
 // A temporary buffer that frees itself.
-struct Unknown_Buffer {
-    void* data;
+struct MemoryManager_AutoScrapBuffer {
+    void* pPtr;
 };
 
-void MemoryManager_AutoScrapBuffer_ctor_uint64(Unknown_Buffer* buffer, size_t size, uint32_t alignment) throw();
-void MemoryManager_AutoScrapBuffer_dtor(Unknown_Buffer* buffer) throw();
+void MemoryManager_AutoScrapBuffer_ctor_uint64(MemoryManager_AutoScrapBuffer* buffer, size_t size, uint32_t alignment) throw();
+void MemoryManager_AutoScrapBuffer_dtor(MemoryManager_AutoScrapBuffer* buffer) throw();
 
-void TESFile_GetChunkDataStructArrayStream(TESFile* file, Unknown_Item* items, uint32_t count);
+void TESFile_GetChunkDataStructArrayStream(TESFile* file, BGSCharacterTint_Template_Palette_ColorValue* items, uint32_t count);
 
 // A BSTArray of 24-byte entries.
 struct Unknown_Array {
-    void Add(const Unknown_Item& item)
+    void Add(const BGSCharacterTint_Template_Palette_ColorValue& item)
     {
         Unknown_Functor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -2401,7 +2401,7 @@ struct Unknown_Array {
         uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, kUnknown_ItemSize);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xffffffff) {
-            new (static_cast<Unknown_Item*>(allocator.data) + index) Unknown_Item(item);
+            new (static_cast<BGSCharacterTint_Template_Palette_ColorValue*>(allocator.data) + index) BGSCharacterTint_Template_Palette_ColorValue(item);
         }
     }
 
@@ -2419,12 +2419,12 @@ public:
     void BGSCharacterTint_Template_Palette_LoadImpl(TESFile* file);
 
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Name;
+    uint64_t ChargenConditions;
     uint64_t unk18;
-    BSFixedString unk20;
-    uint32_t unk28;
-    Unknown_Array unk30;
+    BSFixedString cMaskTextureName;
+    uint32_t uiDefaultIndex;
+    Unknown_Array ColorValuesA;
 };
 
 // Reads the text, the entries and the value chunks of the object.
@@ -2433,27 +2433,27 @@ void Palette::BGSCharacterTint_Template_Palette_LoadImpl(TESFile* apFile)
     if (TESFile_GetTESChunk(apFile) == kUnknown_ChunkTETT) {
         char ctexture[260];
         TESFile_GetChunkData_char(apFile, ctexture);
-        unk20 = ctexture;
+        cMaskTextureName = ctexture;
         TESFile_NextChunk(apFile);
     }
     if (TESFile_GetTESChunk(apFile) == kUnknown_ChunkTECT) {
         uint32_t entrySize = apFile->m_currentform_sFormVersion < 0x6e ? 10 : 14;
         uint32_t uicount = apFile->m_actualChunkSize / entrySize;
-        Unknown_Buffer buffer;
-        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, uicount * sizeof(Unknown_Item), 8);
-        Unknown_Item* items = static_cast<Unknown_Item*>(buffer.data);
+        MemoryManager_AutoScrapBuffer buffer;
+        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, uicount * sizeof(BGSCharacterTint_Template_Palette_ColorValue), 8);
+        BGSCharacterTint_Template_Palette_ColorValue* items = static_cast<BGSCharacterTint_Template_Palette_ColorValue*>(buffer.pPtr);
         TESFile_GetChunkDataStructArrayStream(apFile, items, uicount);
         for (uint32_t i = 0; i < uicount; ++i) {
-            if (items[i].unk0c > 4) {
-                items[i].unk0c = 0;
+            if (items[i].eBlendOp > 4) {
+                items[i].eBlendOp = 0;
             }
-            unk30.Add(items[i]);
+            ColorValuesA.Add(items[i]);
         }
         TESFile_NextChunk(apFile);
         MemoryManager_AutoScrapBuffer_dtor(&buffer);
     }
     if (TESFile_GetTESChunk(apFile) == kUnknown_ChunkTEDT) {
-        TESFile_GetChunkData_uint(apFile, &unk28, 4);
+        TESFile_GetChunkData_uint(apFile, &uiDefaultIndex, 4);
         TESFile_NextChunk(apFile);
     }
 }
@@ -2465,14 +2465,14 @@ namespace ns_BGSCharacterTint_Template_TextureSet_GetDefaultValue {
 class TextureSet {
 public:
     void* unk00;
-    void* unk08;
-    void* unk10;
+    void* Name;
+    void* ChargenConditions;
     void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    int unk38;
-    float unk3c;
+    void* cDiffuseTextureName;
+    void* cNormalTextureName;
+    void* cSmoothSpecTextureName;
+    int eDiffuseBlendOp;
+    float fDefaultValue;
 
     float BGSCharacterTint_Template_TextureSet_GetDefaultValue() const;
 };
@@ -2480,7 +2480,7 @@ public:
 // Returns the float stored at 0x3c.
 float TextureSet::BGSCharacterTint_Template_TextureSet_GetDefaultValue() const
 {
-    return unk3c;
+    return fDefaultValue;
 }
 }   // namespace ns_BGSCharacterTint_Template_TextureSet_GetDefaultValue
 
@@ -2508,25 +2508,25 @@ public:
             int32_t group = other.GetGroup();
             if (GetGroup() == group)
             {
-                BSFixedStringCS_operator_assign(name, other.name);
-                flag1E = other.flag1E;
-                TESCondition_Copy(conditions, other.conditions, 0);
+                BSFixedStringCS_operator_assign(Name, other.Name);
+                cFlags = other.cFlags;
+                TESCondition_Copy(ChargenConditions, other.ChargenConditions, 0);
             }
         }
 
         // The slot group of the template: 0 for slots below 7, 1 below 21, 2 above.
         int32_t GetGroup() const
         {
-            if (slot < 7)
+            if (eSlot < 7)
                 return 0;
-            return slot >= 0x15 ? 2 : 1;
+            return eSlot >= 0x15 ? 2 : 1;
         }
 
-        uint8_t       name[8]; // 0x08
-        uint8_t       conditions[8]; // 0x10
-        int32_t       slot;       // 0x18
-        uint16_t      unk1C;
-        uint8_t       flag1E;     // 0x1E
+        uint8_t       Name[8]; // 0x08
+        uint8_t       ChargenConditions[8]; // 0x10
+        int32_t       eSlot;       // 0x18
+        uint16_t      usUniqueID;
+        uint8_t       cFlags;     // 0x1E
     };
 
     // src: RTTI
@@ -2550,7 +2550,7 @@ void BGSCharacterTint::TextureSet::CopyFrom(const Template& base)
     const TextureSet& other = static_cast<const TextureSet&>(base);
     if (GetGroup() == other.GetGroup())
     {
-        slot = other.slot;
+        eSlot = other.eSlot;
         BSFixedString_operator_assign(diffuse, other.diffuse);
         BSFixedString_operator_assign(normal, other.normal);
         BSFixedString_operator_assign(specular, other.specular);
@@ -2626,10 +2626,10 @@ void TextureSet::BGSCharacterTint_Template_TextureSet_LoadImpl(PluginReader* apF
 
 // @f4 0x1402a6e00  shared/tesforms/character/BGSCharacterTint.cpp:312
 namespace ns_BGSCharacterTint_lambda_1f408fee_operator_call {
-struct Item
+struct BGSCharacterTint_Entry
 {
     char pad00[0x10];
-    uint16_t id;
+    uint16_t usIDLink;
 };
 
 struct Elem
@@ -2638,28 +2638,28 @@ struct Elem
     uint16_t id;
 };
 
-struct List
+struct BGSCharacterTint_Template_Group
 {
     char pad00[0x10];
-    Elem** data;
+    Elem** EntriesA_pBuffer;
     char pad18[8];
-    uint32_t size;
+    uint32_t EntriesA_iSize;
 
-    Elem** begin() { return size == 0 ? 0 : data; }
-    Elem** end() { return size == 0 ? 0 : data + size; }
+    Elem** begin() { return EntriesA_iSize == 0 ? 0 : EntriesA_pBuffer; }
+    Elem** end() { return EntriesA_iSize == 0 ? 0 : EntriesA_pBuffer + EntriesA_iSize; }
 };
 
 struct Ctx
 {
-    Item** head;
-    uint32_t* out;
-    uint32_t* cursor;
-    uint32_t* count;
-    Item*** items;
+    BGSCharacterTint_Entry** apEntry;
+    uint32_t* uiinsertAt;
+    uint32_t* uicursor;
+    uint32_t* uinumEntries;
+    BGSCharacterTint_Entry*** __this;
 };
 
 // src: PC_PDB_2019 0x1402a6e00
-int BGSCharacterTint_lambda_1f408fee_operator_call(Ctx* ctx, List* apGroup)
+int BGSCharacterTint_lambda_1f408fee_operator_call(Ctx* ctx, BGSCharacterTint_Template_Group* apGroup)
 {
     int result = 1;
     Elem** it = apGroup->begin();
@@ -2668,17 +2668,17 @@ int BGSCharacterTint_lambda_1f408fee_operator_call(Ctx* ctx, List* apGroup)
     {
         Elem* e = *it;
         uint16_t id = e->id;
-        Item** headPtr = ctx->head;
-        if (headPtr[0]->id == id)
+        BGSCharacterTint_Entry** headPtr = ctx->apEntry;
+        if (headPtr[0]->usIDLink == id)
         {
             result = 0;
-            *ctx->out = *ctx->cursor;
+            *ctx->uiinsertAt = *ctx->uicursor;
         }
         else
         {
-            uint32_t idx = *ctx->cursor;
-            if (idx < *ctx->count && (*ctx->items)[idx]->id == id)
-                (*ctx->cursor)++;
+            uint32_t idx = *ctx->uicursor;
+            if (idx < *ctx->uinumEntries && (*ctx->__this)[idx]->usIDLink == id)
+                (*ctx->uicursor)++;
         }
     }
     return result;
@@ -2744,8 +2744,8 @@ public:
         {
         public:
             unsigned char ucData[0x18];  // 0x00
-            unsigned int eType;          // 0x18
-            unsigned short usID;         // 0x1C
+            unsigned int eSlot;          // 0x18
+            unsigned short usUniqueID;         // 0x1C
         };
     };
 
@@ -2757,7 +2757,7 @@ public:
 
         void* pVtable;               // 0x00
         const Template::Entry* pTemplate;   // 0x08
-        unsigned short usID;         // 0x10
+        unsigned short usIDLink;         // 0x10
     };
 };
 
@@ -2782,19 +2782,19 @@ struct AddMissingEntries
 {
     BSContainer::ForEachResult BGSCharacterTint_lambda_9143ac06_operator_call(const BGSCharacterTint::Template::Entry* apTemplate) const;
 
-    BSTArray<BGSCharacterTint::Entry*, BSTArrayHeapAllocator>* pEntries;  // 0x00
-    const bool* pbSkipType23;                                           // 0x08
+    BSTArray<BGSCharacterTint::Entry*, BSTArrayHeapAllocator>* __this;  // 0x00
+    const bool* hasBrows;                                           // 0x08
 };
 
 // src: PC_PDB_2019 0x1402a6f50
 BSContainer::ForEachResult AddMissingEntries::BGSCharacterTint_lambda_9143ac06_operator_call(const BGSCharacterTint::Template::Entry* apTemplate) const
 {
-    const unsigned short usID = apTemplate->usID;
-    BSTArray<BGSCharacterTint::Entry*, BSTArrayHeapAllocator>& rEntries = *pEntries;
+    const unsigned short usID = apTemplate->usUniqueID;
+    BSTArray<BGSCharacterTint::Entry*, BSTArrayHeapAllocator>& rEntries = *__this;
     BGSCharacterTint::Entry* pEntry = 0;
     for (BGSCharacterTint::Entry** pIter = begin(rEntries), **pEnd = end(rEntries); pIter != pEnd; ++pIter)
     {
-        if ((*pIter)->usID == usID)
+        if ((*pIter)->usIDLink == usID)
         {
             pEntry = *pIter;
             break;
@@ -2804,11 +2804,11 @@ BSContainer::ForEachResult AddMissingEntries::BGSCharacterTint_lambda_9143ac06_o
     {
         pEntry->pTemplate = apTemplate;
     }
-    else if (!(*pbSkipType23 && apTemplate->eType == 23))
+    else if (!(*hasBrows && apTemplate->eSlot == 23))
     {
         BGSCharacterTint::Entry* pNew = BGSCharacterTint::Entry::Create(*apTemplate);
         pNew->pTemplate = apTemplate;
-        pEntries->push_back(pNew);
+        __this->push_back(pNew);
     }
     return BSContainer::FER_CONTINUE;
 }
@@ -2827,23 +2827,23 @@ struct Entry
     virtual bool GetMatchesTemplateDefault(void* apTemplate);
 
     uint64_t pTemplate;
-    uint16_t usIndex;
+    uint16_t usIDLink;
 };
 
 // The lambda that looks for a template by index: it captures the index and the result by reference.
 // src: reasoned (layout from the code)
 struct FindTemplateFunctor
 {
-    uint16_t* pIndex;
-    void** ppFound;
+    uint16_t* ausID;
+    void** pret;
 };
 
 // The lambda handed to ForEach: it captures the search lambda by reference.
 // src: PC_PDB_2019 (BSTArray<BGSCharacterTint::Template::Group*>::ForEach<lambda> is the callee)
 struct GroupVisitor
 {
-    FindTemplateFunctor* pFind;
-    GroupVisitor(FindTemplateFunctor* apFind) : pFind(apFind) {}
+    FindTemplateFunctor* t;
+    GroupVisitor(FindTemplateFunctor* apFind) : t(apFind) {}
 };
 
 // BSTArray<BGSCharacterTint::Template::Group*>  src: PC_PDB_2019 (callee name)
@@ -2880,7 +2880,7 @@ static inline void* FindTemplate(GroupArray* apGroups, uint16_t ausIndex)
 // src: PC_PDB_2019 0x1402a7070
 int TintCleanupFunctor::BGSCharacterTint_lambda_40579570_operator_call(Entry* apEntry, bool& arbRemove) const
 {
-    void* pFound = FindTemplate(pHolder->pGroups, apEntry->usIndex);
+    void* pFound = FindTemplate(pHolder->pGroups, apEntry->usIDLink);
     arbRemove = !pFound || apEntry->GetMatchesTemplateDefault(pFound);
     return BSContainer::Continue;
 }
@@ -2956,31 +2956,31 @@ static __forceinline BGSCharacterTint::Entry *FindEntry(const BGSCharacterTint::
 
 struct Closure {
   const BGSCharacterTint::Entries *pEntries;
-  BGSSaveGameBuffer *&apBuffer;
+  BGSSaveGameBuffer *&apSaveGameBuffer;
 };
 
 // src: PC_PDB_2019 0x1402a7120
 int BGSCharacterTint_lambda_36ffe065_operator_call(Closure *self, BGSCharacterTint::Entry *apEntry) {
   if (FindEntry(self->pEntries, apEntry->usIDLink)) {
     unsigned short uiid = apEntry->usIDLink;
-    self->apBuffer->SaveData(&uiid);
+    self->apSaveGameBuffer->SaveData(&uiid);
     unsigned int uicolor;
     if (apEntry->GetType() == 1) {
       uicolor = static_cast<BGSCharacterTint::PaletteEntry *>(apEntry)->uiTintingColor;
-      self->apBuffer->SaveData(&uicolor);
+      self->apSaveGameBuffer->SaveData(&uicolor);
     } else {
       uicolor = 0xffffffff;
-      self->apBuffer->SaveData(&uicolor);
+      self->apSaveGameBuffer->SaveData(&uicolor);
     }
     float fvalue = apEntry->cTintingValue * 0.01f;
-    self->apBuffer->SaveData(&fvalue);
+    self->apSaveGameBuffer->SaveData(&fvalue);
   } else {
     unsigned short uiignore16 = 0xffff;
     unsigned int uiignore32 = 0xffffffff;
     float fignore = FLT_MAX;
-    self->apBuffer->SaveData(&uiignore16);
-    self->apBuffer->SaveData(&uiignore32);
-    self->apBuffer->SaveData(&fignore);
+    self->apSaveGameBuffer->SaveData(&uiignore16);
+    self->apSaveGameBuffer->SaveData(&uiignore32);
+    self->apSaveGameBuffer->SaveData(&fignore);
   }
   return BSContainer::Continue;
 }
@@ -3115,35 +3115,35 @@ namespace ns_BGSCharacterTint_lambda_0fa61855_operator_call {
 struct TintEntry
 {
     uint8_t pad00[0x10];
-    uint16_t formId;      // +0x10, the wanted entry's key
+    uint16_t usIDLink;      // +0x10, the wanted entry's key
     uint8_t pad12[0x0A];
     uint16_t tintIndex;   // +0x1c, this entry's key
 };
 
 // BSTArray<BGSCharacterTint::Entry*> as this code sees it
-struct TintEntryArray
+struct BGSCharacterTint_Template_Group
 {
-    TintEntry** begin() const { return count == 0 ? 0 : entries; }
-    TintEntry** end() const { return count == 0 ? 0 : entries + count; }
+    TintEntry** begin() const { return EntriesA_iSize == 0 ? 0 : EntriesA_pBuffer; }
+    TintEntry** end() const { return EntriesA_iSize == 0 ? 0 : EntriesA_pBuffer + EntriesA_iSize; }
 
     uint8_t pad00[0x10];
-    TintEntry** entries;   // +0x10
+    TintEntry** EntriesA_pBuffer;   // +0x10
     uint8_t pad18[0x08];
-    uint32_t count;        // +0x20
+    uint32_t EntriesA_iSize;        // +0x20
 };
 
 // the lambda's captured state
 struct TintMatchContext
 {
-    TintEntry** wanted;    // +0x00, address of the wanted entry slot
-    uint8_t* table;        // +0x08, scatter table (SetAtImpl's this is table + 8)
-    uint32_t* counter;     // +0x10, the index passed to SetAtImpl and raised per entry
+    TintEntry** pentry;    // +0x00, address of the wanted entry slot
+    uint8_t* positionInTemplateMap;        // +0x08, scatter table (SetAtImpl's this is table + 8)
+    uint32_t* uicursor;     // +0x10, the index passed to SetAtImpl and raised per entry
 };
 
 extern "C" bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint_2(void* table, void* wantedSlot, uint32_t* index);
 
 // src: PC_PDB_2019 0x1402a74f0
-uint32_t BGSCharacterTint_lambda_0fa61855_operator_call(TintMatchContext* context, const TintEntryArray* apGroup)
+uint32_t BGSCharacterTint_lambda_0fa61855_operator_call(TintMatchContext* context, const BGSCharacterTint_Template_Group* apGroup)
 {
     uint32_t result = 1;
     TintEntry** current = apGroup->begin();
@@ -3151,13 +3151,13 @@ uint32_t BGSCharacterTint_lambda_0fa61855_operator_call(TintMatchContext* contex
     for (; current != end; ++current)
     {
         TintEntry* entry = *current;
-        TintEntry* wanted = *context->wanted;
-        if (wanted->formId == entry->tintIndex)
+        TintEntry* wanted = *context->pentry;
+        if (wanted->usIDLink == entry->tintIndex)
         {
-            BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint_2(context->table + 8, context->wanted, context->counter);
+            BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint_2(context->positionInTemplateMap + 8, context->pentry, context->uicursor);
             result = 0;
         }
-        ++*context->counter;
+        ++*context->uicursor;
     }
     return result;
 }
@@ -3170,50 +3170,50 @@ namespace BSCRC32 {
 }
 
 // src: PC_PDB_2019 0x1402a7590
-struct TintEntry {
-    const void* key;        // 0x00
-    unsigned int value;     // 0x08
+struct BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int {
+    const void* Key;        // 0x00
+    unsigned int Value;     // 0x08
     unsigned int pad;       // 0x0c
-    TintEntry* next;        // 0x10
+    BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* pNext;        // 0x10
 };
 
-struct TintTable {
+struct BSTScrapHashMap_BGSCharacterTint_Entry_ptr_unsigned_int {
     char pad0[0xc];
-    unsigned int count;         // 0x0c
+    unsigned int uiSize;         // 0x0c
     char pad1[0x8];
-    TintEntry* terminator;      // 0x18
+    BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* pTerminator;      // 0x18
     char pad2[0x8];
-    TintEntry* entries;         // 0x28
+    BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* pTable;         // 0x28
 };
 
 union TintPtrBits {
-    TintEntry* ptr;
+    BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* ptr;
     unsigned __int64 bits;
 };
 
 struct TintCompare {
-    TintTable* table;           // 0x00
+    BSTScrapHashMap_BGSCharacterTint_Entry_ptr_unsigned_int* positionInTemplateMap;           // 0x00
     // src: PC_PDB_2019 0x1402a7590 - character-tint entry sort comparator
     int operator()(const void* key1, const void* key2) const;
 };
 
-static TintEntry* FindEntry(TintTable* t, const void* key, unsigned int crc)
+static BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* FindEntry(BSTScrapHashMap_BGSCharacterTint_Entry_ptr_unsigned_int* t, const void* key, unsigned int crc)
 {
-    TintEntry* found = nullptr;
-    if (t->entries != nullptr)
+    BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* found = nullptr;
+    if (t->pTable != nullptr)
     {
-        TintEntry* entry = &t->entries[crc & (t->count - 1)];
-        if (entry != nullptr && entry->next != nullptr)
+        BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* entry = &t->pTable[crc & (t->uiSize - 1)];
+        if (entry != nullptr && entry->pNext != nullptr)
         {
             do
             {
-                if (entry->key == key)
+                if (entry->Key == key)
                 {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry != nullptr && entry != t->terminator);
+                entry = entry->pNext;
+            } while (entry != nullptr && entry != t->pTerminator);
         }
     }
     return found;
@@ -3221,7 +3221,7 @@ static TintEntry* FindEntry(TintTable* t, const void* key, unsigned int crc)
 
 int TintCompare::operator()(const void* key1, const void* key2) const
 {
-    TintTable* t = this->table;
+    BSTScrapHashMap_BGSCharacterTint_Entry_ptr_unsigned_int* t = this->positionInTemplateMap;
     int result = 0;
     unsigned int value1 = 0;
 
@@ -3230,16 +3230,16 @@ int TintCompare::operator()(const void* key1, const void* key2) const
     TintPtrBits bits1;
     bits1.ptr = FindEntry(t, key1, crc);
     if (bits1.ptr != nullptr)
-        value1 = bits1.ptr->value;
+        value1 = bits1.ptr->Value;
 
     unsigned int value2 = 0;
-    t = this->table;
+    t = this->positionInTemplateMap;
     BSCRC32::GenerateCRC(crc, (unsigned __int64)key2, 0);
     TintPtrBits bits2;
     bits2.ptr = FindEntry(t, key2, crc);
     if (bits2.ptr != nullptr)
     {
-        value2 = bits2.ptr->value;
+        value2 = bits2.ptr->Value;
         if (value1 < value2)
             return -1;
     }
@@ -3262,44 +3262,44 @@ void* TESForm_GetFile(void* form, int index);
 void TESForm_AddCompileIndex(uint32_t* formId, void* file);
 void* TESForm_GetFormByNumericID(uint32_t formId);
 
-struct TintOwner {
+struct BGSCharacterTint_Template_Palette {
     uint8_t unk00[0x28];
-    uint32_t count;
+    uint32_t uiDefaultIndex;
 };
 
 union TintSlot {
     uint32_t formId;
-    void* object;
+    void* pColor;
 };
 
 struct Lambda {
-    void** form;
-    uint32_t* index;
-    TintOwner* owner;
+    void** apOwnerForm;
+    uint32_t* uiindex;
+    BGSCharacterTint_Template_Palette* __this;
 };
 
 int BGSCharacterTint_lambda_7848109b_operator_call(Lambda* self, TintSlot* arValue, bool* arRemove)
 {
     uint32_t uiid = arValue->formId;
     if (uiid != 0) {
-        void* form = *self->form;
+        void* form = *self->apOwnerForm;
         uiid = arValue->formId;
         if (form == 0)
             goto done;
         TESForm_AddCompileIndex(&uiid, TESForm_GetFile(form, -1));
-        arValue->object = __RTDynamicCast(TESForm_GetFormByNumericID(uiid), 0, TESForm_RTTI_Type_Descriptor, BGSColorForm_RTTI_Type_Descriptor, 0);
-        if (arValue->object != 0)
+        arValue->pColor = __RTDynamicCast(TESForm_GetFormByNumericID(uiid), 0, TESForm_RTTI_Type_Descriptor, BGSColorForm_RTTI_Type_Descriptor, 0);
+        if (arValue->pColor != 0)
             goto done;
     }
     {
-        TintOwner* owner = self->owner;
-        uint32_t count = owner->count;
-        if (*self->index < count)
-            owner->count = count - 1;
+        BGSCharacterTint_Template_Palette* owner = self->__this;
+        uint32_t count = owner->uiDefaultIndex;
+        if (*self->uiindex < count)
+            owner->uiDefaultIndex = count - 1;
         *arRemove = true;
     }
 done:
-    ++*self->index;
+    ++*self->uiindex;
     return BSContainer::Continue;
 }
 }   // namespace ns_BGSCharacterTint_lambda_7848109b_operator_call
@@ -3482,26 +3482,26 @@ struct OwnedEntry
     OwnedEntryDispatch* dispatch;
 };
 
-struct OwnedEntryArray
+struct BSTArray_BGSCharacterTint_Entry_ptr
 {
-    OwnedEntry** entries;
+    OwnedEntry** pBuffer;
     size_t capacity;
-    uint32_t count;
+    uint32_t iSize;
 
     OwnedEntry** Begin()
     {
-        return count == 0 ? 0 : entries;
+        return iSize == 0 ? 0 : pBuffer;
     }
 
     OwnedEntry** End()
     {
-        return count == 0 ? 0 : entries + count;
+        return iSize == 0 ? 0 : pBuffer + iSize;
     }
 };
 
-void BSTArrayHeapAllocator_Deallocate(OwnedEntryArray* array);
+void BSTArrayHeapAllocator_Deallocate(BSTArray_BGSCharacterTint_Entry_ptr* array);
 
-void ClearArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator(OwnedEntryArray* arArray, bool abFreeMemory)
+void ClearArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator(BSTArray_BGSCharacterTint_Entry_ptr* arArray, bool abFreeMemory)
 {
     OwnedEntry** first = arArray->Begin();
     OwnedEntry** last = arArray->End();
@@ -3512,11 +3512,11 @@ void ClearArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator(OwnedEntryArray* ar
             entry->dispatch->destroy(entry, 1);
     }
 
-    if (arArray->entries)
+    if (arArray->pBuffer)
     {
         if (abFreeMemory)
             BSTArrayHeapAllocator_Deallocate(arArray);
-        arArray->count = 0;
+        arArray->iSize = 0;
     }
 }
 }   // namespace ns_ClearArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator
@@ -3596,18 +3596,18 @@ struct Palette
     uint32_t unk0C;
     uint32_t unk10;
     uint32_t unk14;
-    uint32_t unk18;
+    uint32_t eSlot;
     uint32_t unk1C;
     uint32_t unk20;
     uint32_t unk24;
-    uint32_t remaining;
+    uint32_t uiDefaultIndex;
 };
 
 struct ResolveContext
 {
-    FileHolder* holder;
-    uint32_t* processed;
-    Palette* counters;
+    FileHolder* apOwnerForm;
+    uint32_t* uiindex;
+    Palette* __this;
 };
 
 void* TESForm_GetFile(TESFile* file, int32_t index);
@@ -3625,7 +3625,7 @@ void BSTArray_ConditionalRemove_Template(ColorArray* list, ResolveContext* aFunc
         formID = entryID;
         if (entryID != 0)
         {
-            TESFile* file = aFunctor->holder->file;
+            TESFile* file = aFunctor->apOwnerForm->file;
             formID = entryID;
             if (!file)
                 goto next;
@@ -3634,11 +3634,11 @@ void BSTArray_ConditionalRemove_Template(ColorArray* list, ResolveContext* aFunc
             if (it.entry->form)
                 goto next;
         }
-        if (*aFunctor->processed < aFunctor->counters->remaining)
-            aFunctor->counters->remaining = aFunctor->counters->remaining - 1;
+        if (*aFunctor->uiindex < aFunctor->__this->uiDefaultIndex)
+            aFunctor->__this->uiDefaultIndex = aFunctor->__this->uiDefaultIndex - 1;
         failed = true;
 next:
-        ++*aFunctor->processed;
+        ++*aFunctor->uiindex;
         if (failed)
         {
             if (abRemoveFast)
@@ -3996,7 +3996,7 @@ public:
     virtual ~Entry();
 
     unsigned char Name[0x8];
-    void* pChargenConditions;
+    void* ChargenConditions;
     unsigned int eSlot;
     unsigned short usUniqueID;
     unsigned char cFlags;
@@ -4634,9 +4634,9 @@ namespace BGSCharacterTint
         {
         public:
             uint64_t unk00;
-            uint64_t unk08;
-            uint64_t unk10;
-            uint32_t unk18;
+            uint64_t Name;
+            uint64_t ChargenConditions;
+            uint32_t eSlot;
             uint16_t usUniqueID;
         };
 
@@ -4736,47 +4736,47 @@ void BGSCharacterTint_Template_Groups_ForEachEntry_lambda_9143ac06(void* a, void
 
 // @f4 0x1402a9050  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint {
-struct Node
+struct BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int
 {
-    void* key;
-    uint32_t value;
+    void* Key;
+    uint32_t Value;
     uint8_t unknown00c[4];
-    Node* next;
+    BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* pNext;
 };
 
-struct BucketTable
+struct BSTScatterTableKernel
 {
     uint8_t unknown000[4];
-    uint32_t count;
+    uint32_t uiSize;
     uint8_t unknown008[8];
-    Node* sentinel;
+    BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* pTerminator;
 };
 
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint(BucketTable* table, Node* apTable, uint32_t auiHashValue, void** aKey, uint32_t* aValue)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* apTable, uint32_t auiHashValue, void** aKey, uint32_t* aValue)
 {
-    Node* found = NULL;
+    BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* found = NULL;
     if (apTable != NULL)
     {
-        uint64_t index = (uint64_t)(table->count - 1) & auiHashValue;
-        Node* node = &apTable[index];
-        if (node != NULL && node->next != NULL)
+        uint64_t index = (uint64_t)(table->uiSize - 1) & auiHashValue;
+        BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* node = &apTable[index];
+        if (node != NULL && node->pNext != NULL)
         {
             void* searchKey = *aKey;
             do
             {
-                if (node->key == searchKey)
+                if (node->Key == searchKey)
                 {
                     found = node;
                     break;
                 }
-                node = node->next;
+                node = node->pNext;
             }
-            while (node != NULL && node != table->sentinel);
+            while (node != NULL && node != table->pTerminator);
         }
     }
     bool foundAny = (found != NULL);
     if (foundAny)
-        *aValue = found->value;
+        *aValue = found->Value;
     return foundAny;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint
@@ -4788,19 +4788,19 @@ namespace ns_TESFile_GetChunkDataStructArrayStream {
 
 struct ScrapStreamer
 {
-    uint8_t* buffer;
-    uint32_t size;
-    uint8_t* cursor;
-    uint16_t version;
+    uint8_t* BufferA;
+    uint32_t uiSize;
+    uint8_t* pLoc;
+    uint16_t usVersion;
 };
 
 
 struct ColorValue
 {
-    void*    color;
-    float    value;
-    int32_t  blendOp;
-    uint16_t swatchID;
+    void*    pColor;
+    float    fValue;
+    int32_t  eBlendOp;
+    uint16_t usSwatchID;
 
     void BGSCharacterTint_Template_Palette_ColorValue_LoadFrom(const ScrapStreamer& streamer);
 };
@@ -4821,11 +4821,11 @@ extern "C" void __fastcall BSStreamer_ScrapAllocator_Free(void* streamer);
 bool __fastcall TESFile_GetChunkDataStructArrayStream(TESFile* file, ColorValue* apData, uint32_t auiCount)
 {
     ScrapStreamer streamer;
-    streamer.size = file->m_actualChunkSize;
+    streamer.uiSize = file->m_actualChunkSize;
     BSStreamer_ScrapAllocator_Allocate(&streamer);
-    streamer.cursor = streamer.buffer;
-    streamer.version = file->m_currentform.sFormVersion;
-    bool ok = file->TESFile_GetChunkData_uint(streamer.buffer, file->m_actualChunkSize);
+    streamer.pLoc = streamer.BufferA;
+    streamer.usVersion = file->m_currentform.sFormVersion;
+    bool ok = file->TESFile_GetChunkData_uint(streamer.BufferA, file->m_actualChunkSize);
     if (ok && auiCount != 0)
     {
         for (uint64_t i = auiCount; i != 0; --i)
@@ -4880,43 +4880,43 @@ bool TESForm_InitItemTT_BGSColorForm(FormReference<BGSColorForm>& apData, uint32
 // @f4 0x1402a91f0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BGSCharacterTint_Entry {
 extern "C" void ScrapHeap_Deallocate(void* alloc, void* ptr);
-struct Entry {
+struct BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int {
     uint64_t key;
     uint64_t val;
-    Entry* next;
+    BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* pNext;
 };
-struct Map {
+struct BSTScatterTableBase {
     uint32_t u0;
-    uint32_t cap;
-    uint32_t freeCount;
-    uint32_t cursor;
-    uint64_t u10;
-    void* alloc;
-    Entry* entries;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    uint64_t pTerminator;
+    void* pThreadScrapHeap;
+    BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* pTable;
 };
 typedef void (*DestroyFn)(void*, void*);
-void BSTScatterTableBase_KillTable_BGSCharacterTint_Entry(Map* m, DestroyFn aFunctor, bool abFreeMemory) {
-    Entry* pentry = m->entries;
+void BSTScatterTableBase_KillTable_BGSCharacterTint_Entry(BSTScatterTableBase* m, DestroyFn aFunctor, bool abFreeMemory) {
+    BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* pentry = m->pTable;
     if (pentry) {
-        uint32_t uisize = m->cap;
+        uint32_t uisize = m->uiSize;
         while (uisize) {
             --uisize;
-            if (pentry->next) {
+            if (pentry->pNext) {
                 aFunctor(&pentry->key, &pentry->val);
-                pentry->next = 0;
+                pentry->pNext = 0;
             }
             ++pentry;
         }
         if (abFreeMemory) {
-            ScrapHeap_Deallocate(m->alloc, m->entries);
-            m->cap = 0;
-            m->entries = 0;
+            ScrapHeap_Deallocate(m->pThreadScrapHeap, m->pTable);
+            m->uiSize = 0;
+            m->pTable = 0;
         }
     } else {
-        m->cap = 0;
+        m->uiSize = 0;
     }
-    m->freeCount = m->cap;
-    m->cursor = m->cap;
+    m->uiFree = m->uiSize;
+    m->uiLastFree = m->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSCharacterTint_Entry
 
@@ -4930,31 +4930,31 @@ struct BGSCharacterTintEntry;
 // followed by BSTArrayBase::size. But size is at 0x10 in the disassembly, so capacity and size
 // share the offset — the template must lay out differently.
 // Disassembly: mov esi, [rcx+0x10] reads size. So size is at 0x10.
-struct BSTArray_BGSCharacterTintEntry {
-    void* vtable;           // +0x00 (IAllocatorFunctor vtable)
+struct BSTArray_BGSCharacterTint_Entry_ptr {
+    void* pBuffer;           // +0x00 (IAllocatorFunctor vtable)
     void* data;             // +0x08
-    uint32_t size;          // +0x10
+    uint32_t iSize;          // +0x10
 };
 
 // Forward declarations for callees
 unsigned int __fastcall ArrayPartitionRecursive_lambda_4ca0cd41(
-    BSTArray_BGSCharacterTintEntry* array,
+    BSTArray_BGSCharacterTint_Entry_ptr* array,
     void* functor,
     unsigned int lo,
     unsigned int hi);
 
 void __fastcall ArrayQuickSortRecursive_lambda_4ca0cd41(
-    BSTArray_BGSCharacterTintEntry* array,
+    BSTArray_BGSCharacterTint_Entry_ptr* array,
     void* functor,
     unsigned int lo,
     unsigned int hi);
 
 // QuickSort<BGSCharacterTint::Entry*,<lambda_4ca0cd413df6d902f019a1f39ee409a0>,BSTArrayHeapAllocator>  // src: PDB 1.10.155
 void __fastcall QuickSort_BGSCharacterTint_Entry_lambda_4ca0cd41_BSTArrayHeapAllocator(
-    BSTArray_BGSCharacterTintEntry* arArray,
+    BSTArray_BGSCharacterTint_Entry_ptr* arArray,
     void* arFunctor)
 {
-    unsigned int iSize = arArray->size;
+    unsigned int iSize = arArray->iSize;
     if (iSize > 1)
     {
         unsigned int v5 = iSize - 1;
@@ -4964,7 +4964,7 @@ void __fastcall QuickSort_BGSCharacterTint_Entry_lambda_4ca0cd41_BSTArrayHeapAll
             unsigned int v7 = v6;
             if (v6 != 0)
                 ArrayQuickSortRecursive_lambda_4ca0cd41(arArray, arFunctor, 0, v6 - 1);
-            if (v7 < arArray->size - 1)
+            if (v7 < arArray->iSize - 1)
                 ArrayQuickSortRecursive_lambda_4ca0cd41(arArray, arFunctor, v7 + 1, v5);
         }
     }
@@ -4973,75 +4973,75 @@ void __fastcall QuickSort_BGSCharacterTint_Entry_lambda_4ca0cd41_BSTArrayHeapAll
 
 // @f4 0x1402a9310  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint {
-struct HashEntry
+struct BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int
 {
-    uint64_t key;
-    uint32_t value;
-    HashEntry* next;
+    uint64_t Key;
+    uint32_t Value;
+    BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* pTerminator;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSCharacterTint_Entry(HashTable* table, HashEntry* entries);
+extern BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* BSTScatterTableKernel_GetNewEntry_BGSCharacterTint_Entry(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-inline void Construct(HashEntry* entry, const uint64_t* key, const uint32_t* value, HashEntry* next)
+inline void Construct(BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* entry, const uint64_t* key, const uint32_t* value, BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* next)
 {
-    entry->key = *key;
-    entry->value = *value;
-    entry->next = next;
+    entry->Key = *key;
+    entry->Value = *value;
+    entry->pNext = next;
 }
 
-inline HashEntry* Find(HashTable* table, HashEntry* start, const uint64_t* key)
+inline BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* start, const uint64_t* key)
 {
-    HashEntry* entry = start;
+    BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* entry = start;
     do {
-        if (entry->key == *key) {
+        if (entry->Key == *key) {
             return entry;
         }
-        entry = entry->next;
-    } while (entry != table->chainEnd);
+        entry = entry->pNext;
+    } while (entry != table->pTerminator);
     return 0;
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            Construct(phead, aKey, aValue, table->chainEnd);
-            --table->freeCount;
+        BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+        if (!phead->pNext) {
+            Construct(phead, aKey, aValue, table->pTerminator);
+            --table->uiFree;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, phead, aKey);
+            BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* found = Find(table, phead, aKey);
             if (found) {
-                found->value = *aValue;
+                found->Value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSCharacterTint_Entry(table, entries);
+                BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* pentry = BSTScatterTableKernel_GetNewEntry_BGSCharacterTint_Entry(table, entries);
                 if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-                    HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
+                    BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == home) {
-                        Construct(pentry, aKey, aValue, phead->next);
-                        phead->next = pentry;
+                        Construct(pentry, aKey, aValue, phead->pNext);
+                        phead->pNext = pentry;
                     } else {
-                        while (home->next != phead) {
-                            home = home->next;
+                        while (home->pNext != phead) {
+                            home = home->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->next = pentry;
-                        Construct(phead, aKey, aValue, table->chainEnd);
+                        home->pNext = pentry;
+                        Construct(phead, aKey, aValue, table->pTerminator);
                     }
                     inserted = true;
                 }
@@ -5107,25 +5107,25 @@ void MemoryManager_UpdateInitState(char* storage, int* flag);
 uint64_t MemoryManager_GetThreadScrapHeap(char* storage);
 
 struct Handle {
-    uint64_t value;
-    uint64_t extra;
+    uint64_t pThreadScrapHeap;
+    uint64_t pTable;
 };
 
-struct Entry {
+struct BSTDefaultScrapScatterTable {
     int field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    uint32_t field_0c;
-    const void* field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    const void* pTerminator;
     Handle handle;
 };
 
-Entry* BSTDefaultScrapScatterTable_BGSCharacterTint_Entry_unsigned_int_ctor(Entry* entry)
+BSTDefaultScrapScatterTable* BSTDefaultScrapScatterTable_BGSCharacterTint_Entry_unsigned_int_ctor(BSTDefaultScrapScatterTable* entry)
 {
-    entry->field_10 = BSTScatterTableKernel_deadbeef_BGSCharacterTint_Entry;
-    entry->field_04 = 0;
-    entry->field_08 = 0;
-    entry->field_0c = 0;
+    entry->pTerminator = BSTScatterTableKernel_deadbeef_BGSCharacterTint_Entry;
+    entry->uiSize = 0;
+    entry->uiFree = 0;
+    entry->uiLastFree = 0;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -5171,25 +5171,25 @@ void MemoryManager_UpdateInitState(char* storage, int* flag);
 uint64_t MemoryManager_GetThreadScrapHeap(char* storage);
 
 struct Handle {
-    uint64_t value;
-    uint64_t extra;
+    uint64_t pThreadScrapHeap;
+    uint64_t pTable;
 };
 
-struct Entry {
+struct BSTScatterTableBase {
     int field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    uint32_t field_0c;
-    const void* field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    const void* pTerminator;
     Handle handle;
 };
 
-Entry* BSTScatterTableBase_ctor_BGSCharacterTint(Entry* entry)
+BSTScatterTableBase* BSTScatterTableBase_ctor_BGSCharacterTint(BSTScatterTableBase* entry)
 {
-    entry->field_10 = BSTScatterTableKernel_deadbeef_BGSCharacterTint_Entry;
-    entry->field_04 = 0;
-    entry->field_08 = 0;
-    entry->field_0c = 0;
+    entry->pTerminator = BSTScatterTableKernel_deadbeef_BGSCharacterTint_Entry;
+    entry->uiSize = 0;
+    entry->uiFree = 0;
+    entry->uiLastFree = 0;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -5311,14 +5311,14 @@ public:
     Group();
 
 private:
-    BGSLocalizedString name;
-    int index;
-    uint32_t flags;
-    BSTArray<Entry*> entriesA;
+    BGSLocalizedString Name;
+    int ID;
+    uint32_t ChargenIndex;
+    BSTArray<Entry*> EntriesA;
 };
 
 // src: PC_PDB_2019 0x1402a9900
-Group::Group() : index(-1), flags(0) {}
+Group::Group() : ID(-1), ChargenIndex(0) {}
 }
 }
 }   // namespace ns_BGSCharacterTint_Template_Group_ctor
@@ -5330,13 +5330,13 @@ struct Mask;
 struct Mask
 {
 	void** pVtable;
-	Member8_Object k8;
-	Member10_Object k10;
+	Member8_Object Name;
+	Member10_Object ChargenConditions;
 	unsigned int eSlot;
 	unsigned short usUniqueID;
 	unsigned char cFlags;
 	char pad1f[0x1];
-	Member20_Object k20;
+	Member20_Object cMaskTextureName;
 	unsigned int eBlendOp;
 };
 
@@ -5349,13 +5349,13 @@ void BSFixedString_ctor(void*);
 Mask* BGSCharacterTint_Template_Mask_ctor(Mask* apThis, unsigned int aeSlot, unsigned short ausID)
 {
 	apThis->pVtable = BGSCharacterTint_Template_Entry_vftable;
-	BGSLocalizedString_ctor(&apThis->k8);
-	TESCondition_ctor(&apThis->k10);
+	BGSLocalizedString_ctor(&apThis->Name);
+	TESCondition_ctor(&apThis->ChargenConditions);
 	apThis->pVtable = BGSCharacterTint_Template_Mask_vftable;
 	apThis->eSlot = (unsigned int)aeSlot;
 	apThis->usUniqueID = (unsigned short)((unsigned short)ausID);
 	apThis->cFlags = 0;
-	BSFixedString_ctor(&apThis->k20);
+	BSFixedString_ctor(&apThis->cMaskTextureName);
 	apThis->eBlendOp = BGSCharacterTint::Op_Default;
 	return apThis;
 }
@@ -5416,11 +5416,11 @@ public:
     Palette(int form, uint16_t flags);
 
 private:
-    int32_t m_form;              // 0x18
-    uint16_t m_flags;            // 0x1c
-    uint8_t m_flag;              // 0x1e
-    _BSFixedString_ctor m_field20;    // 0x20
-    int32_t m_index;             // 0x28
+    int32_t eSlot;              // 0x18
+    uint16_t usUniqueID;            // 0x1c
+    uint8_t cFlags;              // 0x1e
+    _BSFixedString_ctor cMaskTextureName;    // 0x20
+    int32_t uiDefaultIndex;             // 0x28
     _BSTArrayHeapAllocator_ctor m_array30;    // 0x30
     _BSTArrayBase_ctor m_array40;    // 0x40
 };
@@ -5431,9 +5431,9 @@ private:
 // Builds a palette: the template base, the form and flags and the arrays.
 // src: RTTI (the class keys name this constructor)
 BGSCharacterTint::Template::Palette::Palette(int aeSlot, uint16_t ausID)
-    : m_form(aeSlot), m_flags(ausID), m_flag(0)
+    : eSlot(aeSlot), usUniqueID(ausID), cFlags(0)
 {
-    m_index = -1;
+    uiDefaultIndex = -1;
 }
 }   // namespace ns_BGSCharacterTint_Template_Palette_ctor
 
@@ -5453,8 +5453,8 @@ public:
 class TextureSet {
 public:
     virtual ~TextureSet() {}
-    Str name; Str extra; unsigned int id; unsigned short slot; bool flag;
-    Str diffuse; Str normal; Str specular; struct Pair32 { unsigned int a, b; } extraData;
+    Str Name; Str ChargenConditions; unsigned int eSlot; unsigned short usUniqueID; bool cFlags;
+    Str cDiffuseTextureName; Str cNormalTextureName; Str cSmoothSpecTextureName; struct Pair32 { unsigned int eDiffuseBlendOp, fDefaultValue; } extraData;
     TextureSet* BGSCharacterTint_Template_TextureSet_ctor(unsigned int id, unsigned short slot);
 };
 }
@@ -5464,8 +5464,8 @@ TextureSet* TextureSet::BGSCharacterTint_Template_TextureSet_ctor(unsigned int a
 #ifndef __clang__
     reinterpret_cast<Entry*>(this)->Entry::~Entry();
 #endif
-    BGSLocalizedString_ctor(&name);
-    TESCondition_ctor(&extra);
+    BGSLocalizedString_ctor(&Name);
+    TESCondition_ctor(&ChargenConditions);
 #ifdef __clang__
     // Empty destructor calls do not install a vptr under Clang.
     extern void* textureSetTable[] __asm__("??_7TextureSet@Template@BGSCharacterTint@ns_BGSCharacterTint_Template_TextureSet_ctor@@6B@");
@@ -5473,13 +5473,13 @@ TextureSet* TextureSet::BGSCharacterTint_Template_TextureSet_ctor(unsigned int a
 #else
     this->TextureSet::~TextureSet();
 #endif
-    id = aeSlot;
-    slot = ausID;
-    flag = false;
-    BSFixedString_ctor(&diffuse);
-    BSFixedString_ctor(&normal);
-    BSFixedString_ctor(&specular);
-    extraData.a = 0; extraData.b = 0;
+    eSlot = aeSlot;
+    usUniqueID = ausID;
+    cFlags = false;
+    BSFixedString_ctor(&cDiffuseTextureName);
+    BSFixedString_ctor(&cNormalTextureName);
+    BSFixedString_ctor(&cSmoothSpecTextureName);
+    extraData.eDiffuseBlendOp = 0; extraData.fDefaultValue = 0;
     return this;
 }
 }   // namespace ns_BGSCharacterTint_Template_TextureSet_ctor
@@ -5567,25 +5567,25 @@ struct Entry {
     void* field_10;
 };
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
-    void* field_10;
-    void* allocator;
-    Entry* entries;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
+    void* pThreadScrapHeap;
+    Entry* pTable;
 };
 
 void BSTScatterTableKernel_NoOpFunctor_BGSCharacterTint_Entry(void* entry, void* field);
 void ScrapHeap_Deallocate(void* allocator, void* memory);
 
 // Generic: releases the entries of a table and its storage, then clears the table.
-void BSTScatterTableBase_dtor_BGSCharacterTint_Entry(Table* table)
+void BSTScatterTableBase_dtor_BGSCharacterTint_Entry(BSTScatterTableBase* table)
 {
-    Entry* entry = table->entries;
+    Entry* entry = table->pTable;
     if (entry) {
-        uint32_t remaining = table->count;
+        uint32_t remaining = table->uiSize;
         if (remaining != 0) {
             do {
                 --remaining;
@@ -5596,16 +5596,16 @@ void BSTScatterTableBase_dtor_BGSCharacterTint_Entry(Table* table)
                 ++entry;
             } while (remaining != 0);
         }
-        ScrapHeap_Deallocate(table->allocator, table->entries);
-        table->count = 0;
-        table->field_08 = 0;
-        table->entries = 0;
-        table->field_0c = 0;
+        ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
+        table->uiSize = 0;
+        table->uiFree = 0;
+        table->pTable = 0;
+        table->uiLastFree = 0;
         return;
     }
-    table->count = 0;
-    table->field_08 = 0;
-    table->field_0c = 0;
+    table->uiSize = 0;
+    table->uiFree = 0;
+    table->uiLastFree = 0;
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BGSCharacterTint_Entry
 
@@ -5662,22 +5662,22 @@ extern "C" void TESCondition_dtor(void* p);
 extern "C" void BSFixedStringCS_dtor(void* p);
 extern unsigned char BGSCharacterTint_Template_Entry_vftable[];
 
-struct PaletteAllocator {
-    void* pData;
-    unsigned int uiCapacity;
-    ~PaletteAllocator() { BSTArrayHeapAllocator_dtor(this); }
+struct BSTArrayHeapAllocator {
+    void* pBuffer;
+    unsigned int iAllocSize;
+    ~BSTArrayHeapAllocator() { BSTArrayHeapAllocator_dtor(this); }
 };
-struct PaletteArrayBase {
-    unsigned int uiSize;
-    ~PaletteArrayBase() { BSTArrayBase_dtor(this); }
+struct BSTArrayBase {
+    unsigned int iSize;
+    ~BSTArrayBase() { BSTArrayBase_dtor(this); }
 };
 struct PaletteColorArray {
-    PaletteAllocator kAllocator;
-    PaletteArrayBase kBase;
+    BSTArrayHeapAllocator kAllocator;
+    BSTArrayBase kBase;
     ~PaletteColorArray() {
-        if (kAllocator.pData) {
+        if (kAllocator.pBuffer) {
             BSTArrayHeapAllocator_Deallocate(&kAllocator);
-            kBase.uiSize = 0;
+            kBase.iSize = 0;
         }
     }
 };
@@ -5686,7 +5686,7 @@ struct BSFixedString {
     ~BSFixedString() { BSFixedString_dtor(this); }
 };
 struct PaletteStringCS {
-    void* pEntry;
+    void* pData;
     ~PaletteStringCS() { BSFixedStringCS_dtor(this); }
 };
 struct PaletteCondition {
@@ -5703,11 +5703,11 @@ struct TintEntry {
 struct Palette : TintEntry {
     BSFixedString cMaskTextureName;
     unsigned int uiDefaultIndex;
-    PaletteColorArray kColors;
+    PaletteColorArray ColorValuesA;
     void BGSCharacterTint_Template_Palette_dtor();
 };
 void Palette::BGSCharacterTint_Template_Palette_dtor() {
-    kColors.~PaletteColorArray();
+    ColorValuesA.~PaletteColorArray();
     cMaskTextureName.~BSFixedString();
     TintEntry::~TintEntry();
 }
@@ -5767,7 +5767,7 @@ BGSColorForm* TESForm_DefaultFormIDResolver_BGSColorForm_operator_call(Context* 
 
 // @f4 0x1402aa1e0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSCharacterTint_Entry {
-struct BSTScatterTableEntry_Entry { char pad00[0x10]; BSTScatterTableEntry_Entry* pNext; };   // the members used here
+struct BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int { char pad00[0x10]; BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* pNext; };   // the members used here
 
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -5783,7 +5783,7 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSCharacterTint_Entry(BSTScatterTableEntry_Entry* self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_BGSCharacterTint_Entry(BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* self, uint32_t flags) {
     self->pNext = nullptr;
     if (flags & 1) {
         HeapFree(reinterpret_cast<void**>(self));
@@ -5833,8 +5833,8 @@ extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct Entry {
     void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Name;
+    uint64_t ChargenConditions;
     uint64_t unk18;
 };
 
@@ -6031,7 +6031,7 @@ struct TextureSet
     uint8_t pad21[0x7];
     unsigned char m28; // +0x28
     uint8_t pad29[0x7];
-    unsigned char m30; // +0x30
+    void* cSmoothSpecTextureName; // +0x30
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -6045,7 +6045,7 @@ void* BSFixedStringCS_dtor(void*);
 
 void* BGSCharacterTint_Template_TextureSet_scalar_deleting_dtor(TextureSet* apArg1, int apArg2)
 {
-    BSFixedString_dtor(&apArg1->m30);
+    BSFixedString_dtor(&apArg1->cSmoothSpecTextureName);
     BSFixedString_dtor(&apArg1->m28);
     BSFixedString_dtor(&apArg1->m20);
     apArg1->m0 = BGSCharacterTint_Template_Entry_vftable;
@@ -6392,9 +6392,9 @@ void Entries::BGSCharacterTint_Entries_Clear()
 
 // @f4 0x1402aaa40  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BGSCharacterTint {
-struct BSTArray_ColorValue { void* pBuffer; };   // the members used here
+struct BSTArray_BGSCharacterTint_Template_Palette_ColorValue { void* pBuffer; };   // the members used here
 
-void BSTArray_ConstructDefaultItems_BGSCharacterTint(BSTArray_ColorValue* self, uint32_t aiStartIndex,uint32_t aiCount)
+void BSTArray_ConstructDefaultItems_BGSCharacterTint(BSTArray_BGSCharacterTint_Template_Palette_ColorValue* self, uint32_t aiStartIndex,uint32_t aiCount)
 {
     struct { uint64_t v; } w_v1;
     uint64_t *v2;
@@ -6417,13 +6417,13 @@ void BSTArray_ConstructDefaultItems_BGSCharacterTint(BSTArray_ColorValue* self, 
 }   // namespace ns_BSTArray_ConstructDefaultItems_BGSCharacterTint
 
 // @f4 0x1402aaa80  bscore/BSTScatterTable.h:209
-struct S { void* f0; uint32_t f8; char pc[4]; void* f10; };
+struct S { void* Key; uint32_t Value; char pc[4]; void* pNext; };
 void BSTScatterTableKernel_ConstructEntry_BGSCharacterTint_Entry(S* apEntry, void* apNext, void* aKey, uint32_t* aValue)
 {
     if (!apEntry) return;
-    apEntry->f0 = *(void**)aKey;
-    apEntry->f8 = *aValue;
-    apEntry->f10 = apNext;
+    apEntry->Key = *(void**)aKey;
+    apEntry->Value = *aValue;
+    apEntry->pNext = apNext;
 }
 
 // @f4 0x1402aaaa0  bscore/bstscraphashmap.h:43
@@ -6486,19 +6486,19 @@ void BSTHashMapBase_GetAt_BGSCharacterTint(Object* apArg1)
 
 // @f4 0x1402aab10  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint_2 {
-struct HashTable {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    TableEntry* sentinel;
+    TableEntry* pTerminator;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
+TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
+        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
         if (entry && entry->next) {
             uint64_t k = aKey;
             do {
@@ -6507,7 +6507,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSChar
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != sentinel);
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -6579,36 +6579,36 @@ bool PointerMap::BSTScatterTableBase_GetAtImpl_BGSCharacterTint_Entry(void* cons
 // @f4 0x1402aac50  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSCharacterTint_Entry {
 // BSTScatterTableEntry<BGSCharacterTint::Entry*, uint>: one slot of the hash table.
-struct BGSCharacterTint_EntryUintEntry {
-    void* key;
-    uint32_t value;
-    BGSCharacterTint_EntryUintEntry* next;
+struct BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int {
+    void* Key;
+    uint32_t Value;
+    BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* pNext;
 };
 
 // BSTScatterTableKernel for keys BGSCharacterTint::Entry* and values uint: the counts of a hash table.
-struct BGSCharacterTint_EntryUintEntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BGSCharacterTint_EntryUintEntry* BSTScatterTableKernel_GetNewEntry_BGSCharacterTint_Entry(BGSCharacterTint_EntryUintEntry* entries);
+    BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* BSTScatterTableKernel_GetNewEntry_BGSCharacterTint_Entry(BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BGSCharacterTint_EntryUintEntry* BGSCharacterTint_EntryUintEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSCharacterTint_Entry(BGSCharacterTint_EntryUintEntry* apTable)
+BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_BGSCharacterTint_Entry(BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* apTable)
 {
-    BGSCharacterTint_EntryUintEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* presult = nullptr;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -6722,20 +6722,20 @@ void BSTScatterTableKernel_NoOpFunctor_BGSCharacterTint_Entry()
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint8_t unknown0[8];
-    int value;
+    int iAllocSize;
 };
 
 // Reads the value through argument 1.
-int BSTArray_QAllocSize_BGSCharacterTint(Owner* p) { return p->value; }
+int BSTArray_QAllocSize_BGSCharacterTint(Owner* p) { return p->iAllocSize; }
 
 // @f4 0x1402aaec0  shared/tesforms/character/BGSCharacterTint.h:253
 struct ObjectWithField10 {
   void *unk00;
-  void *unk08;
-  void *field10;
+  void *Name;
+  void *ChargenConditions;
 };
 
-void *BGSCharacterTint_Template_Entry_QChargenConditions(ObjectWithField10 *object) { return &object->field10; }
+void *BGSCharacterTint_Template_Entry_QChargenConditions(ObjectWithField10 *object) { return &object->ChargenConditions; }
 
 // @f4 0x1402aaed0  shared/tesforms/gameplay/BGSColorForm.h:49
 namespace ns_BGSColorForm_QColor {
@@ -6907,86 +6907,86 @@ int PaletteEntry::QTintingColor() { return uiTintingColor; }
 // @f4 0x1402aafa0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSCharacterTint_Entry {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    uint32_t Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_BGSCharacterTint_Entry(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSCharacterTint_Entry
 
 // @f4 0x1402aafb0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BGSCharacterTint_Entry {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    uint32_t Value;
 };
 
 void* BSTScatterTableEntry_QValue_BGSCharacterTint_Entry(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BGSCharacterTint_Entry
 
 // @f4 0x1402aafc0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BGSCharacterTint_Entry {
 // Element of the hashed array (0x18 bytes).
-struct Node {
-    void* key;
+struct BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int {
+    void* Key;
     void* f08;
-    void* f10;
+    void* pNext;
 };
 
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSTScatterTableBase {
 public:
     uint32_t unk00;         // +0x00
-    uint32_t f04;           // +0x04 count
-    uint32_t f08;           // +0x08
-    uint32_t f0c;           // +0x0c
+    uint32_t uiSize;           // +0x04 count
+    uint32_t uiFree;           // +0x08
+    uint32_t uiLastFree;           // +0x0c
     uint32_t unk10;         // +0x10
     uint32_t unk14;         // +0x14
-    void* f18;              // +0x18 allocator context
-    Node* f20;     // +0x20 data
+    void* pThreadScrapHeap;              // +0x18 allocator context
+    BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* pTable;     // +0x20 data
 
     void BSTScatterTableBase_Rehash_BGSCharacterTint_Entry();
 };
 
 extern void* ScrapHeap_Allocate(void*, uint64_t, int);
 extern void BSCRC32_GenerateCRC_uint64(int*, void*, int);
-extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint_2(Cls*, Node*, int, Node*);
+extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint_2(BSTScatterTableBase*, BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int*, int, BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int*);
 extern void ScrapHeap_Deallocate(void*, void*);
 
-void Cls::BSTScatterTableBase_Rehash_BGSCharacterTint_Entry()
+void BSTScatterTableBase::BSTScatterTableBase_Rehash_BGSCharacterTint_Entry()
 {
-    uint32_t count = f04;
-    Node* old = f20;
+    uint32_t count = uiSize;
+    BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* old = pTable;
     uint32_t cap = count ? count * 2 : 8;
-    Node* data = (Node*)ScrapHeap_Allocate(f18, (uint64_t)cap * sizeof(Node), 16);
-    f04 = cap;
-    f08 = cap;
-    f20 = data;
-    f0c = cap;
+    BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* data = (BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)cap * sizeof(BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int), 16);
+    uiSize = cap;
+    uiFree = cap;
+    pTable = data;
+    uiLastFree = cap;
     if (data) {
-        Node* q = data;
+        BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* q = data;
         for (uint32_t i = cap; i != 0; --i) {
-            q->f10 = 0;
+            q->pNext = 0;
             ++q;
         }
     }
     if (old) {
-        Node* p = old;
+        BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* p = old;
         uint32_t i = count;
         while (i != 0) {
             --i;
-            if (p->f10) {
+            if (p->pNext) {
                 int h;
-                BSCRC32_GenerateCRC_uint64(&h, p->key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint_2(this, f20, h, p);
+                BSCRC32_GenerateCRC_uint64(&h, p->Key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint_2(this, pTable, h, p);
             }
             ++p;
         }
-        ScrapHeap_Deallocate(f18, old);
+        ScrapHeap_Deallocate(pThreadScrapHeap, old);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSCharacterTint_Entry
@@ -7031,18 +7031,18 @@ void BSTArray_Remove_BGSCharacterTint(void* storage, uint32_t first, uint32_t co
 
 // @f4 0x1402ab150  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_RemoveAt {
-struct Iterator {
-    Iterator(void** p) : ptr(p) {}
-    Iterator(const Iterator& other) : ptr(other.ptr) {}
-    ~Iterator() {}
+struct BSTArrayIterator_BGSCharacterTint_Entry_ptr {
+    BSTArrayIterator_BGSCharacterTint_Entry_ptr(void** p) : pCurrent(p) {}
+    BSTArrayIterator_BGSCharacterTint_Entry_ptr(const BSTArrayIterator_BGSCharacterTint_Entry_ptr& other) : pCurrent(other.pCurrent) {}
+    ~BSTArrayIterator_BGSCharacterTint_Entry_ptr() {}
 
-    void** ptr;
+    void** pCurrent;
 };
 
 struct PointerArray {
-    Iterator BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_RemoveAt(Iterator pos);
+    BSTArrayIterator_BGSCharacterTint_Entry_ptr BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_RemoveAt(BSTArrayIterator_BGSCharacterTint_Entry_ptr pos);
 
-    uint32_t IndexOf(Iterator it) { return (uint32_t)(it.ptr - Data()); }
+    uint32_t IndexOf(BSTArrayIterator_BGSCharacterTint_Entry_ptr it) { return (uint32_t)(it.pCurrent - Data()); }
     void** Data() { return static_cast<void**>(allocator.data); }
 
     void Clear()
@@ -7066,21 +7066,21 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_RemoveAt(Iterator aWhere)
+BSTArrayIterator_BGSCharacterTint_Entry_ptr PointerArray::BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_RemoveAt(BSTArrayIterator_BGSCharacterTint_Entry_ptr aWhere)
 {
     uint32_t index = IndexOf(aWhere);
     RemoveAt(index);
     if (base.size == 0) {
-        return Iterator(0);
+        return BSTArrayIterator_BGSCharacterTint_Entry_ptr(0);
     }
-    return Iterator(Data() + index);
+    return BSTArrayIterator_BGSCharacterTint_Entry_ptr(Data() + index);
 }
 }   // namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_RemoveAt
 
 // @f4 0x1402ab1f0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_RemoveAt_BGSCharacterTint {
 struct VoltIter {
-    __int64 volatile ptr; // +0x0
+    __int64 volatile pCurrent; // +0x0
 };
 
 struct Iter {
@@ -7095,7 +7095,7 @@ public:
 
 Iter NodeArray::BSTArray_RemoveAt_BGSCharacterTint(const VoltIter& aWhere)
 {
-    uint32_t index = (uint32_t)(((__int64)aWhere.ptr - (__int64)data) / (__int64)sizeof(ColorValue));
+    uint32_t index = (uint32_t)(((__int64)aWhere.pCurrent - (__int64)data) / (__int64)sizeof(ColorValue));
     if (size == 1) {
         if (data) size = 0;
     } else {
@@ -7122,25 +7122,25 @@ void EraseArrayElements(uint8_t* fields, uint32_t first) {
 
 // @f4 0x1402ab300  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
-struct Iterator {
-    Iterator(void** p) : ptr(p) {}
-    Iterator(const Iterator& other) : ptr(other.ptr) {}
-    ~Iterator() {}
+struct BSTArrayIterator_BGSCharacterTint_Entry_ptr {
+    BSTArrayIterator_BGSCharacterTint_Entry_ptr(void** p) : pCurrent(p) {}
+    BSTArrayIterator_BGSCharacterTint_Entry_ptr(const BSTArrayIterator_BGSCharacterTint_Entry_ptr& other) : pCurrent(other.pCurrent) {}
+    ~BSTArrayIterator_BGSCharacterTint_Entry_ptr() {}
 
-    void** ptr;
+    void** pCurrent;
 };
 
 struct PointerArray {
-    Iterator BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator pos);
+    BSTArrayIterator_BGSCharacterTint_Entry_ptr BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(BSTArrayIterator_BGSCharacterTint_Entry_ptr pos);
 
-    uint32_t IndexOf(Iterator it) { return (uint32_t)(it.ptr - Data()); }
+    uint32_t IndexOf(BSTArrayIterator_BGSCharacterTint_Entry_ptr it) { return (uint32_t)(it.pCurrent - Data()); }
     void** Data() { return static_cast<void**>(allocator.data); }
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator aWhere)
+BSTArrayIterator_BGSCharacterTint_Entry_ptr PointerArray::BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(BSTArrayIterator_BGSCharacterTint_Entry_ptr aWhere)
 {
     uint32_t index = IndexOf(aWhere);
     uint32_t count = base.size - index - 1;
@@ -7150,9 +7150,9 @@ Iterator PointerArray::BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Rem
     }
     base.MoveItems(allocator.data, index, base.size - moved, moved, sizeof(void*));
     if (--base.size == 0) {
-        return Iterator(0);
+        return BSTArrayIterator_BGSCharacterTint_Entry_ptr(0);
     }
-    return Iterator(Data() + index);
+    return BSTArrayIterator_BGSCharacterTint_Entry_ptr(Data() + index);
 }
 }   // namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
@@ -7181,26 +7181,26 @@ struct Item {
     uint8_t unk00[0x18];
 };
 
-struct Arr {
-    Item* data;
-    uint32_t capacity;
+struct BSTArray_BGSCharacterTint_Template_Palette_ColorValue {
+    Item* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk0C;
     BSTArrayBase base;
 };
 
-Item** BSTArray_RemoveFast_BGSCharacterTint_Template_Palette_ColorValue_BSTArrayIterator(Arr* arr, Item** out, Item** aWhere) {
+Item** BSTArray_RemoveFast_BGSCharacterTint_Template_Palette_ColorValue_BSTArrayIterator(BSTArray_BGSCharacterTint_Template_Palette_ColorValue* arr, Item** out, Item** aWhere) {
     uint32_t size = arr->base.size;
-    intptr_t idx = *aWhere - arr->data;
+    intptr_t idx = *aWhere - arr->pBuffer;
     uint32_t moveCount = 1;
     if (size - (uint32_t)idx - 1 < moveCount) {
         moveCount = size - (uint32_t)idx - 1;
     }
-    arr->base.MoveItems(arr->data, (uint32_t)idx, size - moveCount, moveCount, sizeof(Item));
+    arr->base.MoveItems(arr->pBuffer, (uint32_t)idx, size - moveCount, moveCount, sizeof(Item));
     arr->base.size--;
     if (arr->base.size == 0) {
         *out = 0;
     } else {
-        *out = &arr->data[(uint32_t)idx];
+        *out = &arr->pBuffer[(uint32_t)idx];
     }
     return out;
 }
@@ -7306,42 +7306,42 @@ extern "C" bool BSTArrayHeapAllocator_Reallocate(void *self, unsigned int count,
                               unsigned int a5, unsigned int elementSize);
 extern "C" void BSTArray_ConstructDefaultItems_BGSCharacterTint(void *self, unsigned int old, unsigned int added);
 
-struct VectorStub
+struct BSTArray_BGSCharacterTint_Template_Palette_ColorValue
 {
-    void *data;
-    unsigned int capacity;
+    void *pBuffer;
+    unsigned int iAllocSize;
     unsigned int unk0c;
-    unsigned int count;
+    unsigned int iSize;
 
     bool BSTArray_SetSize_BGSCharacterTint(unsigned int wanted);
 };
 
-bool VectorStub::BSTArray_SetSize_BGSCharacterTint(unsigned int aiNewSize)
+bool BSTArray_BGSCharacterTint_Template_Palette_ColorValue::BSTArray_SetSize_BGSCharacterTint(unsigned int aiNewSize)
 {
     bool bres = true;
 
     if (!aiNewSize) {
-        if (this->data)
-            this->count = 0;
-    } else if (aiNewSize == this->count) {
+        if (this->pBuffer)
+            this->iSize = 0;
+    } else if (aiNewSize == this->iSize) {
         bres = true;
     } else {
-        unsigned count = this->count;
+        unsigned count = this->iSize;
 
-        if (aiNewSize > this->capacity) {
-            bres = this->capacity == 0 ? BSTArrayHeapAllocator_Allocate(this, aiNewSize, 24) : BSTArrayHeapAllocator_Reallocate(this, aiNewSize, count, 0, 0, 24);
+        if (aiNewSize > this->iAllocSize) {
+            bres = this->iAllocSize == 0 ? BSTArrayHeapAllocator_Allocate(this, aiNewSize, 24) : BSTArrayHeapAllocator_Reallocate(this, aiNewSize, count, 0, 0, 24);
 
             if (!bres)
                 goto ret;
 
-            count = this->count;
+            count = this->iSize;
             BSTArray_ConstructDefaultItems_BGSCharacterTint(this, count, aiNewSize - count);
         } else if (aiNewSize >= count) {
             BSTArray_ConstructDefaultItems_BGSCharacterTint(this, count, aiNewSize - count);
         }
     }
 
-    this->count = aiNewSize;
+    this->iSize = aiNewSize;
 ret:
     return bres;
 }

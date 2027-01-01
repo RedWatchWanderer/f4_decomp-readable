@@ -131,7 +131,7 @@ struct BSExtraData
     virtual ~BSExtraData() throw();
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 class BaseExtraList
@@ -150,7 +150,7 @@ void BaseExtraList::RemoveAllDefault(bool abDelete)
     ScopedMemoryContext scope(0x5e);
     BSExtraData** ppPrev = &pHead;
     while (BSExtraData* pExtra = *ppPrev) {
-        unsigned char ucType = pExtra->ucType;
+        unsigned char ucType = pExtra->cEtype;
         switch (ucType) {
         case 0x10: case 0x2d: case 0x37: case 0x4e: case 0x51: case 0x53: case 0x61:
         case 0x6d: case 0x74: case 0x75: case 0x77: case 0x79: case 0x80: case 0x91:
@@ -342,7 +342,7 @@ enum CellExtraType {
   kCellCombinedRefs = 197
 };
 class ExtraDataList {
-  unsigned refCount;
+  unsigned uiRefCount;
   BaseExtraList ExtraData;
   BSReadWriteLock ExtraRWLock;
 
@@ -568,11 +568,11 @@ class TESWorldSpace : public TESForm
 
 struct REFR_LOCK : GameHeap
 {
-    REFR_LOCK() : first(0), target(0), second(0), value(0) {}
-    uint8_t first;  // 00
-    void* target;   // 08
-    uint8_t second; // 10
-    uint32_t value; // 14
+    REFR_LOCK() : cBaseLevel(0), pKey(0), cFlags(0), uiNumTries(0) {}
+    uint8_t cBaseLevel;  // 00
+    void* pKey;   // 08
+    uint8_t cFlags; // 10
+    uint32_t uiNumTries; // 14
 };
 
 struct OcclusionPlaneLinkedRefData : GameHeap
@@ -583,8 +583,8 @@ struct OcclusionPlaneLinkedRefData : GameHeap
 
 struct CollisionData : GameHeap
 {
-    CollisionData() : value(0x16) {}
-    uint32_t value;
+    CollisionData() : eLayer(0x16) {}
+    uint32_t eLayer;
 };
 
 struct RefNode
@@ -605,20 +605,20 @@ struct ItemNode
     ItemNode* next;  // 08
 };
 
-struct HandleNode
+struct BSSimpleList
 {
-    uint32_t value;   // 00
-    HandleNode* next; // 08
+    uint32_t m_item;   // 00
+    BSSimpleList* m_pkNext; // 08
 };
 
-struct LinkData
+struct RoomRefData
 {
     uint64_t unk00;
-    uint64_t unk08;
-    HandleNode head; // 10
-    uint8_t flag;    // 20
-    void* first;     // 28
-    void* second;    // 30
+    uint64_t PortalList_m_pkNext;
+    BSSimpleList head; // 10
+    uint8_t cMaster;    // 20
+    void* pLightingTemplate;     // 28
+    void* pImageSpace;    // 30
 };
 
 struct Triple
@@ -656,7 +656,7 @@ class NiRefObject
 public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    long refCount; // 08
+    long m_uiRefCount; // 08
 };
 
 template <class T> struct ArrayView
@@ -1259,24 +1259,24 @@ void ExtraDataList::AddExtraCopy(BSExtraData* src)
     }
     case 0x77:
     {
-        LinkData* pcopyData = At<LinkData*>(src, 0x18);
-        for (HandleNode* n = &pcopyData->head; n && n->value; n = n->next)
+        RoomRefData* pcopyData = At<RoomRefData*>(src, 0x18);
+        for (BSSimpleList* n = &pcopyData->head; n && n->m_item; n = n->m_pkNext)
         {
-            uint32_t h = n->value;
+            uint32_t h = n->m_item;
             ExtraDataList_AddRoomLinkedRoomRef(this, &h);
         }
-        uint8_t flag = pcopyData->flag != 0;
+        uint8_t flag = pcopyData->cMaster != 0;
         BSExtraData* e = ExtraDataList_GetExtraData(this, EXTRA_ROOM_REF_DATA);
         if (e)
-            At<LinkData*>(e, 0x18)->flag = flag != 0;
-        ExtraDataList_SetRoomLightingTemplate(this, pcopyData->first);
-        ExtraDataList_SetRoomImageSpace(this, pcopyData->second);
+            At<RoomRefData*>(e, 0x18)->cMaster = flag != 0;
+        ExtraDataList_SetRoomLightingTemplate(this, pcopyData->pLightingTemplate);
+        ExtraDataList_SetRoomImageSpace(this, pcopyData->pImageSpace);
         break;
     }
     case 0x6e:
     {
         CollisionData* kind = new CollisionData();
-        kind->value = At<CollisionData*>(src, 0x18)->value;
+        kind->eLayer = At<CollisionData*>(src, 0x18)->eLayer;
         ExtraDataList_SetCollisionData(this, kind);
         break;
     }
@@ -1292,8 +1292,8 @@ void ExtraDataList::AddExtraCopy(BSExtraData* src)
         NiRefObject* obj = At<NiRefObject*>(src, 0x18);
         if (obj)
         {
-            _InterlockedIncrement(&obj->refCount);
-            if (_InterlockedDecrement(&obj->refCount) == 0)
+            _InterlockedIncrement(&obj->m_uiRefCount);
+            if (_InterlockedDecrement(&obj->m_uiRefCount) == 0)
                 obj->DeleteThis();
         }
         ExtraDataList_SetPortal(this, obj);
@@ -1709,12 +1709,12 @@ public:
 class BSExtraData
 {
 public:
-    uint8_t GetType() const { return cType; }
+    uint8_t GetType() const { return cEtype; }
 
     void* pVtable;             // 00
     BSExtraData* pNext;        // 08
     uint16_t usFlags;          // 10
-    uint8_t cType;             // 12
+    uint8_t cEtype;             // 12
 };
 
 // src: PC_PDB_2019 (BaseExtraList, reduced)
@@ -1962,9 +1962,9 @@ public:
 class BaseExtraList
 {
 public:
-	BSExtraData* pFirst;		// +0x00
-	uint64_t ullUnk08;		// +0x08
-	uint64_t ullUnk10;		// +0x10
+	BSExtraData* pHead;		// +0x00
+	uint64_t ppTail;		// +0x08
+	uint64_t pFlags;		// +0x10
 };
 
 class ExtraDataList : public BSIntrusiveRefCounted
@@ -1996,7 +1996,7 @@ bool ExtraDataList::CompareList(const ExtraDataList& arCompare, bool (*apQualify
 		bDifferent = false;
 		for (;;)
 		{
-			for (const BSExtraData* pData = pThis->ExtraData.pFirst; pData && !bDifferent; pData = pData->pNext)
+			for (const BSExtraData* pData = pThis->ExtraData.pHead; pData && !bDifferent; pData = pData->pNext)
 			{
 				if (!apQualifyingFn(pData))
 					continue;
@@ -2072,7 +2072,7 @@ public:
 
     BSExtraData* pNext;  // 08
     uint16_t usFlags;    // 10
-    uint8_t ucType;      // 12
+    uint8_t cEtype;      // 12
 };
 
 
@@ -2092,9 +2092,9 @@ public:
 
     bool HasType(uint8_t aeType) const
     {
-        if (!pPresenceBits)
+        if (!pFlags)
             return false;
-        return ((pPresenceBits[aeType >> 3] >> (aeType % 8)) & 1) != 0;
+        return ((pFlags[aeType >> 3] >> (aeType % 8)) & 1) != 0;
     }
 
     BSExtraData* GetByType(uint8_t aeType) const
@@ -2102,7 +2102,7 @@ public:
         BSExtraData* pFound = nullptr;
         if (HasType(aeType)) {
             for (BSExtraData* pExtra = pHead; pExtra && !pFound; pExtra = pExtra->pNext) {
-                if (pExtra->ucType == aeType) {
+                if (pExtra->cEtype == aeType) {
                     pFound = pExtra;
                 }
             }
@@ -2112,7 +2112,7 @@ public:
 
     BSExtraData* pHead;        // 00
     BSExtraData** ppTail;      // 08
-    uint8_t* pPresenceBits;    // 10
+    uint8_t* pFlags;    // 10
 };
 
 // src: PC_PDB_2019 (class and member names)
@@ -2160,7 +2160,7 @@ private:
 class BSExtraData
 {
 public:
-    explicit BSExtraData(unsigned char aeType) : pNext(0), usFlags(0), eType(aeType) {}
+    explicit BSExtraData(unsigned char aeType) : pNext(0), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
     // Extra data comes from the engine heap.
@@ -2169,7 +2169,7 @@ public:
 
     BSExtraData*   pNext;     // 0x08
     unsigned short usFlags;   // 0x10
-    unsigned char  eType;     // 0x12
+    unsigned char  cEtype;     // 0x12
 };
 
 // A reference's radio settings (layout from the 2019 PC symbols).
@@ -2296,12 +2296,12 @@ public:
     }
     static void operator delete(void*) {}
 
-    explicit BSExtraData(uint8_t aucType) : pNext(0), usFlags(0), ucType(aucType) {}
+    explicit BSExtraData(uint8_t aucType) : pNext(0), usFlags(0), cEtype(aucType) {}
     virtual ~BSExtraData();
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 // The owner of a reference.
@@ -2312,7 +2312,7 @@ public:
 
     void SetOwner(TESForm* apOwner);
 
-    struct Data { Data() : pOwner(0), iRequiredRank(0), bNoCrime(false) {} TESForm* pOwner; int iRequiredRank; bool bNoCrime; };
+    struct Data { Data() : pOwner(0), uiRefOwnerID(0), bNoCrime(false) {} TESForm* pOwner; int uiRefOwnerID; bool bNoCrime; };
     Data kData;
 };
 
@@ -2394,7 +2394,7 @@ enum EXTRA_DATA_TYPE {
 // src: PC_PDB_2019 (class name)
 class BSExtraData {
 public:
-    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), ucType(aeType) {}
+    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
     static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
@@ -2402,7 +2402,7 @@ public:
 
     BSExtraData* pNext;  // 08
     uint16_t usFlags;    // 10
-    uint8_t ucType;      // 12
+    uint8_t cEtype;      // 12
 };
 
 // src: PC_PDB_2019 (class name)
@@ -2420,9 +2420,9 @@ public:
 
     bool HasType(uint8_t aeType) const
     {
-        if (!pPresenceBits)
+        if (!pFlags)
             return false;
-        return ((pPresenceBits[aeType >> 3] >> (aeType % 8)) & 1) != 0;
+        return ((pFlags[aeType >> 3] >> (aeType % 8)) & 1) != 0;
     }
 
     BSExtraData* GetByType(uint8_t aeType) const
@@ -2430,7 +2430,7 @@ public:
         BSExtraData* pFound = nullptr;
         if (HasType(aeType)) {
             for (BSExtraData* pExtra = pHead; pExtra && !pFound; pExtra = pExtra->pNext) {
-                if (pExtra->ucType == aeType) {
+                if (pExtra->cEtype == aeType) {
                     pFound = pExtra;
                 }
             }
@@ -2440,7 +2440,7 @@ public:
 
     BSExtraData* pHead;        // 00
     BSExtraData** ppTail;      // 08
-    uint8_t* pPresenceBits;    // 10
+    uint8_t* pFlags;    // 10
 };
 
 // src: PC_PDB_2019 (class and member names)
@@ -2515,7 +2515,7 @@ enum EXTRA_DATA_TYPE {
 // src: PC_PDB_2019 (class name)
 class BSExtraData {
 public:
-    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), ucType(aeType) {}
+    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
     static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
@@ -2523,7 +2523,7 @@ public:
 
     BSExtraData* pNext;  // 08
     uint16_t usFlags;    // 10
-    uint8_t ucType;      // 12
+    uint8_t cEtype;      // 12
 };
 
 // src: PC_PDB_2019 (class name)
@@ -2541,9 +2541,9 @@ public:
 
     bool HasType(uint8_t aeType) const
     {
-        if (!pPresenceBits)
+        if (!pFlags)
             return false;
-        return ((pPresenceBits[aeType >> 3] >> (aeType % 8)) & 1) != 0;
+        return ((pFlags[aeType >> 3] >> (aeType % 8)) & 1) != 0;
     }
 
     BSExtraData* GetByType(uint8_t aeType) const
@@ -2551,7 +2551,7 @@ public:
         BSExtraData* pFound = nullptr;
         if (HasType(aeType)) {
             for (BSExtraData* pExtra = pHead; pExtra && !pFound; pExtra = pExtra->pNext) {
-                if (pExtra->ucType == aeType) {
+                if (pExtra->cEtype == aeType) {
                     pFound = pExtra;
                 }
             }
@@ -2561,7 +2561,7 @@ public:
 
     BSExtraData* pHead;        // 00
     BSExtraData** ppTail;      // 08
-    uint8_t* pPresenceBits;    // 10
+    uint8_t* pFlags;    // 10
 };
 
 // src: PC_PDB_2019 (class and member names)
@@ -2804,8 +2804,8 @@ struct BSReadWriteLock
     void BSReadWriteLock_LockForWrite() throw();   // LockForWrite
     void UnlockWrite() throw();
 
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
+    uint32_t uiWriterThread;
+    volatile uint32_t uiLock;
 };
 
 struct BSAutoWriteLock_140087740
@@ -2828,7 +2828,7 @@ struct Removed_140087740
 struct BSExtraData
 {
     char pad00[0x12];
-    uint8_t type;           // 0x12
+    uint8_t cEtype;           // 0x12
     char pad13[5];
     char payload[8];        // 0x18
 };
@@ -2839,8 +2839,8 @@ public:
     BSExtraData* GetByType(uint8_t type) throw();
 
     char pad00[8];
-    char chain[0x18];       // 0x08
-    BSReadWriteLock lock;   // 0x20
+    char ExtraData[0x18];       // 0x08
+    BSReadWriteLock ExtraRWLock;   // 0x20
 public:
     void EndCreatureAwakeSound();
 };
@@ -2857,8 +2857,8 @@ void ExtraDataList::EndCreatureAwakeSound()
     {
         BSSoundHandle_Stop(extra->payload);
         BSSoundHandle_Release(extra->payload, 1);
-        BSAutoWriteLock_140087740 guard(&lock);
-        Removed_140087740* removed = BaseExtraList_UnlinkExtra(chain, extra->type);
+        BSAutoWriteLock_140087740 guard(&ExtraRWLock);
+        Removed_140087740* removed = BaseExtraList_UnlinkExtra(ExtraData, extra->cEtype);
         if (removed)
             delete removed;
     }
@@ -2911,7 +2911,7 @@ public:
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 // Where a package starts: a world space or interior cell, a point and a rotation.
@@ -3059,8 +3059,8 @@ public:
 
     uint32_t flags;
     uint32_t reserved;
-    uint16_t type;
-    uint8_t typeIndex;
+    uint16_t usFlags;
+    uint8_t cEtype;
     uint8_t padding[5];
 };
 
@@ -3118,7 +3118,7 @@ public:
         TESBoundObject* apObject,
         const BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount>& aInstanceData);
 
-    BaseExtraList Extra;
+    BaseExtraList ExtraData;
     BSReadWriteLock ExtraRWLock;
 };
 
@@ -3133,16 +3133,16 @@ void ExtraDataList::ClearMatchingTextData(BGSMessage* apDisplayNameText,
         pTextData->pOwnerQuest == apOwnerQuest) {
         {
             BSAutoLock<BSReadWriteLock> lock(ExtraRWLock);
-            BSExtraData* pRemoved = Extra.UnlinkExtra(pTextData->typeIndex);
+            BSExtraData* pRemoved = ExtraData.UnlinkExtra(pTextData->cEtype);
             if (pRemoved)
                 delete pRemoved;
         }
 
         if (apObject) {
             BGSObjectInstanceExtra* pInstanceExtra =
-                static_cast<BGSObjectInstanceExtra*>(Extra.GetExtraData(EXTRA_OBJECTINSTANCE));
+                static_cast<BGSObjectInstanceExtra*>(ExtraData.GetExtraData(EXTRA_OBJECTINSTANCE));
             ExtraTextDisplayData* pDisplayData =
-                static_cast<ExtraTextDisplayData*>(Extra.GetExtraData(EXTRA_INSTANCE_DATA));
+                static_cast<ExtraTextDisplayData*>(ExtraData.GetExtraData(EXTRA_INSTANCE_DATA));
             if (pInstanceExtra && pDisplayData)
                 SetDisplayNameFromInstanceData(pInstanceExtra, apObject, pDisplayData->instanceData);
         }
@@ -3161,9 +3161,9 @@ extern __declspec(thread) uint32_t etMemContextS;
 class BSExtraData {
 public:
     virtual ~BSExtraData() throw();
-    BSExtraData* next;     // +0x08
-    uint16_t flags;        // +0x10
-    uint8_t type;          // +0x12
+    BSExtraData* pNext;     // +0x08
+    uint16_t usFlags;        // +0x10
+    uint8_t cEtype;          // +0x12
     uint8_t pad13[5];      // +0x13
 };
 
@@ -3201,7 +3201,7 @@ void ExtraDataList::RemoveLargeRefOwnerCell(TESObjectCELL* apCell)
             extra->RemoveOwner(apCell);
             if (extra->base.size == 0) {
                 BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(ExtraRWLock);
-                delete ExtraData.UnlinkExtra(extra->type);
+                delete ExtraData.UnlinkExtra(extra->cEtype);
             }
         }
     }
@@ -3262,7 +3262,7 @@ public:
 
     BSExtraData* pNext;  // 08
     uint16_t usFlags;    // 10
-    uint8_t ucType;      // 12
+    uint8_t cEtype;      // 12
 };
 
 class BGSKeyword;
@@ -3285,9 +3285,9 @@ public:
 
     bool HasType(uint8_t aeType) const
     {
-        if (!pPresenceBits)
+        if (!pFlags)
             return false;
-        return ((pPresenceBits[aeType >> 3] >> (aeType % 8)) & 1) != 0;
+        return ((pFlags[aeType >> 3] >> (aeType % 8)) & 1) != 0;
     }
 
     BSExtraData* GetByType(uint8_t aeType) const
@@ -3295,7 +3295,7 @@ public:
         BSExtraData* pFound = nullptr;
         if (HasType(aeType)) {
             for (BSExtraData* pExtra = pHead; pExtra && !pFound; pExtra = pExtra->pNext) {
-                if (pExtra->ucType == aeType) {
+                if (pExtra->cEtype == aeType) {
                     pFound = pExtra;
                 }
             }
@@ -3305,7 +3305,7 @@ public:
 
     BSExtraData* pHead;        // 00
     BSExtraData** ppTail;      // 08
-    uint8_t* pPresenceBits;    // 10
+    uint8_t* pFlags;    // 10
 };
 
 // src: PC_PDB_2019 (class and member names)
@@ -3341,9 +3341,9 @@ class BSExtraData {
 public:
     virtual ~BSExtraData();
 
-    BSExtraData* next; // src: reasoned name
-    uint16_t flags; // src: reasoned name
-    uint8_t type; // src: reasoned name
+    BSExtraData* pNext; // src: reasoned name
+    uint16_t usFlags; // src: reasoned name
+    uint8_t cEtype; // src: reasoned name
 };
 
 // src: RTTI
@@ -3377,8 +3377,8 @@ public:
 
     ExtraKeywords* GetKeywordData() const { // src: reasoned name
         ExtraKeywords* keywords = nullptr;
-        for (BSExtraData* extra = HasKeywords() ? head : nullptr; extra && !keywords; extra = extra->next) {
-            if (extra->type == ExtraKeywords::TYPE) {
+        for (BSExtraData* extra = HasKeywords() ? pHead : nullptr; extra && !keywords; extra = extra->pNext) {
+            if (extra->cEtype == ExtraKeywords::TYPE) {
                 keywords = static_cast<ExtraKeywords*>(extra);
             }
         }
@@ -3386,15 +3386,15 @@ public:
     }
 
     bool HasKeywords() const { // src: reasoned name
-        if (presence) {
-            return presence->HasKeywords();
+        if (pFlags) {
+            return pFlags->HasKeywords();
         }
         return false;
     }
 
-    BSExtraData* head; // src: reasoned name
-    BSExtraData** tail; // src: reasoned name
-    ExtraPresence* presence; // src: reasoned name
+    BSExtraData* pHead; // src: reasoned name
+    BSExtraData** ppTail; // src: reasoned name
+    ExtraPresence* pFlags; // src: reasoned name
 };
 
 // src: PC_PDB_2019 0x140089b00
@@ -3414,7 +3414,7 @@ void ExtraDataList::RemoveKeywordOverride(const BGSKeyword& arKeyword) {
     if (keywords) {
         keywords->RemoveOverride(arKeyword);
         if (keywords->overrides.size == 0) {
-            delete ExtraData.UnlinkExtra(keywords->type);
+            delete ExtraData.UnlinkExtra(keywords->cEtype);
         }
     }
 }
@@ -3432,7 +3432,7 @@ public:
 
     BSExtraData* pNext;  // +0x08
     uint16_t usFlags;
-    uint8_t type;        // +0x12
+    uint8_t cEtype;        // +0x12
 };
 
 class ExtraKeywords : public BSExtraData
@@ -3453,9 +3453,9 @@ class BaseExtraList
 public:
     bool HasType(uint32_t type) const
     {
-        if (!pPresence)
+        if (!pFlags)
             return false;
-        return pPresence->HasType(type);
+        return pFlags->HasType(type);
     }
     BSExtraData* GetByType(uint32_t type) const
     {
@@ -3464,7 +3464,7 @@ public:
         {
             for (BSExtraData* data = pHead; data && !found; data = data->pNext)
             {
-                if (data->type == type)
+                if (data->cEtype == type)
                     found = data;
             }
         }
@@ -3473,7 +3473,7 @@ public:
 
     BSExtraData* pHead;           // +0x00
     BSExtraData** ppTail;         // +0x08
-    PresenceBitfield* pPresence;  // +0x10
+    PresenceBitfield* pFlags;  // +0x10
 };
 
 
@@ -3509,7 +3509,7 @@ public:
 
 	BSExtraData* pNext;
 	uint16_t usFlags;
-	uint8_t ucType;
+	uint8_t cEtype;
 };
 
 // src: PC_PDB_2019 (class ExtraKeywords: the keyword overrides of a reference).
@@ -3531,12 +3531,12 @@ class BaseExtraList
 public:
 	bool HasExtra(uint8_t aType) const
 	{
-		if (!pPresence)
+		if (!pFlags)
 			return false;
 		const uint32_t uiIndex = aType >> 3;
 		if (uiIndex >= EXTRA_PRESENCE_BYTES)
 			return false;
-		return ((pPresence[uiIndex] >> (aType & 7)) & 1) != 0;
+		return ((pFlags[uiIndex] >> (aType & 7)) & 1) != 0;
 	}
 
 	BSExtraData* GetExtraData(uint8_t aType) const
@@ -3546,7 +3546,7 @@ public:
 		{
 			for (BSExtraData* pExtra = pHead; pExtra && !pFound; pExtra = pExtra->pNext)
 			{
-				if (pExtra->ucType == aType)
+				if (pExtra->cEtype == aType)
 					pFound = pExtra;
 			}
 		}
@@ -3555,7 +3555,7 @@ public:
 
 	BSExtraData* pHead;
 	BSExtraData** ppTail;
-	uint8_t* pPresence;
+	uint8_t* pFlags;
 };
 
 // src: PC_PDB_2019 (class ExtraDataList, 0x28 bytes: base BSIntrusiveRefCounted, ExtraData at 8, ExtraRWLock at 0x20).
@@ -3625,17 +3625,17 @@ public:
     long uiRefCount;
 };
 
-struct ObjectPtr
+struct BSTSmartPointer_TBO_InstanceData
 {
-    ObjectPtr() : ptr(0) {}
-    ~ObjectPtr()
+    BSTSmartPointer_TBO_InstanceData() : pPtr(0) {}
+    ~BSTSmartPointer_TBO_InstanceData()
     {
-        TBO_InstanceData* old = ptr;
+        TBO_InstanceData* old = pPtr;
         if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
             delete old;
     }
 
-    TBO_InstanceData* ptr;
+    TBO_InstanceData* pPtr;
 };
 
 class BSExtraData
@@ -3672,10 +3672,10 @@ public:
     {
         BSExtraData* found = 0;
         bool present = false;
-        if (presence)
-            present = presence->HasType(extraType);
+        if (pFlags)
+            present = pFlags->HasType(extraType);
         if (present) {
-            for (BSExtraData* data = head; data && !found; data = data->next) {
+            for (BSExtraData* data = pHead; data && !found; data = data->next) {
                 if (data->type == extraType)
                     found = data;
             }
@@ -3683,15 +3683,15 @@ public:
         return found;
     }
 
-    BSExtraData* head;
-    BSExtraData** tail;
-    PresenceBits* presence;
+    BSExtraData* pHead;
+    BSExtraData** ppTail;
+    PresenceBits* pFlags;
 };
 
 class ExtraDataList;
 ExtraBA* ExtraInstanceData_ctor_TESBoundObject(void* memory, void* owner, TBO_InstanceData* object);
 void BaseExtraList_AddExtra(BaseExtraList* list, BSExtraData* data);
-void ExtraDataList_SetDisplayNameFromInstanceData(ExtraDataList* list, BSExtraData* source, void* owner, ObjectPtr* object);
+void ExtraDataList_SetDisplayNameFromInstanceData(ExtraDataList* list, BSExtraData* source, void* owner, BSTSmartPointer_TBO_InstanceData* object);
 
 class ExtraDataList
 {
@@ -3699,24 +3699,24 @@ public:
     void* ExtraDataList_CreateInstanceData(TESBoundObject* owner, bool notify);
 
     uint64_t unk00;
-    BaseExtraList extraData;
-    BSReadWriteLock lock;
+    BaseExtraList ExtraData;
+    BSReadWriteLock ExtraRWLock;
 };
 
 void* ExtraDataList::ExtraDataList_CreateInstanceData(TESBoundObject* apObject, bool abGenerateName)
 {
     AllocatorContext context(0x5e);
-    BSAutoWriteLock locker(&lock);
-    ExtraBA* extra = static_cast<ExtraBA*>(extraData.GetByTypeImpl(0xba));
+    BSAutoWriteLock locker(&ExtraRWLock);
+    ExtraBA* extra = static_cast<ExtraBA*>(ExtraData.GetByTypeImpl(0xba));
     if (!extra && apObject) {
-        BSExtraData* source = extraData.GetByTypeImpl(0x35);
+        BSExtraData* source = ExtraData.GetByTypeImpl(0x35);
         if (source) {
-            ObjectPtr spdata;
+            BSTSmartPointer_TBO_InstanceData spdata;
             DispatchIfValid(source, apObject, &spdata);
-            if (spdata.ptr) {
+            if (spdata.pPtr) {
                 void* memory = AllocateDefaultAlignedBytes(sizeof(ExtraBA));
-                extra = memory ? ExtraInstanceData_ctor_TESBoundObject(memory, apObject, spdata.ptr) : 0;
-                BaseExtraList_AddExtra(&extraData, extra);
+                extra = memory ? ExtraInstanceData_ctor_TESBoundObject(memory, apObject, spdata.pPtr) : 0;
+                BaseExtraList_AddExtra(&ExtraData, extra);
             }
             if (abGenerateName)
                 ExtraDataList_SetDisplayNameFromInstanceData(this, source, apObject, &spdata);
@@ -3797,10 +3797,10 @@ class TBO_InstanceData {
 public:
     virtual void DeleteThis(uint32_t flags);
 
-    void IncRef() { _InterlockedIncrement(&refCount); }
-    uint32_t DecRef() { return _InterlockedDecrement(&refCount); }
+    void IncRef() { _InterlockedIncrement(&uiRefCount); }
+    uint32_t DecRef() { return _InterlockedDecrement(&uiRefCount); }
 
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 class TESBoundObject;
@@ -3815,9 +3815,9 @@ class BSExtraData {
 public:
     virtual ~BSExtraData();
 
-    BSExtraData* next;  // 08
+    BSExtraData* pNext;  // 08
     uint16_t usFlags;
-    uint8_t type;       // 12
+    uint8_t cEtype;       // 12
 };
 
 // src: RTTI (ExtraInstanceData)
@@ -3848,11 +3848,11 @@ public:
     {
         BSExtraData* found = 0;
         bool present = false;
-        if (presence)
-            present = presence->HasType(extraType);
+        if (pFlags)
+            present = pFlags->HasType(extraType);
         if (present) {
-            for (BSExtraData* data = head; data && !found; data = data->next) {
-                if (data->type == extraType)
+            for (BSExtraData* data = pHead; data && !found; data = data->pNext) {
+                if (data->cEtype == extraType)
                     found = data;
             }
         }
@@ -3862,9 +3862,9 @@ public:
     // src: PC_PDB_2019 0x140080410
     BSExtraData* AddExtra(BSExtraData* extra);
 
-    BSExtraData* head;           // 00
-    BSExtraData** tail;          // 08
-    PresenceBitfield* presence;  // 10
+    BSExtraData* pHead;           // 00
+    BSExtraData** ppTail;          // 08
+    PresenceBitfield* pFlags;  // 10
 };
 
 // src: PC_PDB_2019 (ExtraDataList)
@@ -3874,20 +3874,20 @@ public:
     void SetInstanceData(TBO_InstanceData* apInstanceData, const TESBoundObject* apBaseObject);
 
     uint64_t unk00;
-    BaseExtraList extraData;  // 08
-    BSReadWriteLock lock;     // 20
+    BaseExtraList ExtraData;  // 08
+    BSReadWriteLock ExtraRWLock;     // 20
 };
 
 // src: PC_PDB_2019 0x14008a4c0
 void ExtraDataList::SetInstanceData(TBO_InstanceData* apInstanceData, const TESBoundObject* apBaseObject)
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> locker(lock);
-    ExtraInstanceData* extra = static_cast<ExtraInstanceData*>(extraData.GetByTypeImpl(kExtraInstanceData));
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> locker(ExtraRWLock);
+    ExtraInstanceData* extra = static_cast<ExtraInstanceData*>(ExtraData.GetByTypeImpl(kExtraInstanceData));
     if (extra) {
         extra->instanceData = apInstanceData;
         extra->baseObject = apBaseObject;
     } else {
-        extraData.AddExtra(new (MemoryManager::Instance().Allocate(sizeof(ExtraInstanceData), 0, false)) ExtraInstanceData(apBaseObject, apInstanceData));
+        ExtraData.AddExtra(new (MemoryManager::Instance().Allocate(sizeof(ExtraInstanceData), 0, false)) ExtraInstanceData(apBaseObject, apInstanceData));
     }
 }
 }   // namespace ns_ExtraDataList_SetInstanceData
@@ -3953,14 +3953,14 @@ enum EXTRA_DATA_TYPE
 class BSExtraData
 {
 public:
-    BSExtraData(EXTRA_DATA_TYPE aeType) : pNext(0), usFlags(0), eType((unsigned char)aeType) {}
+    BSExtraData(EXTRA_DATA_TYPE aeType) : pNext(0), usFlags(0), cEtype((unsigned char)aeType) {}
     virtual ~BSExtraData();
 
     static void* operator new(size_t aSize) { return MemoryManager::GetSingleton().Allocate(aSize, 0, false); }
 
     BSExtraData* pNext;         // 08
     unsigned short usFlags;     // 10
-    unsigned char eType;        // 12
+    unsigned char cEtype;        // 12
 };
 
 // src: PC_PDB_2019 (ExtraOriginalReference)
@@ -4052,7 +4052,7 @@ public:
 
     uint32_t uiRefCount;
     uint8_t kExtraData[24];
-    uint64_t kExtraRWLock;
+    uint64_t ExtraRWLock;
 };
 
 template <class T>
@@ -4202,11 +4202,11 @@ public:
         return MemoryManager::GetSingleton()->Allocate(size, 0, false);
     }
 
-    BSExtraData(uint8_t aType) : next(0), pad10(0), type(aType) {}
+    BSExtraData(uint8_t aType) : pNext(0), pad10(0), cEtype(aType) {}
 
-    BSExtraData* next;
+    BSExtraData* pNext;
     uint16_t pad10;
-    uint8_t type;
+    uint8_t cEtype;
 };
 
 class ExtraAttachRef : public BSExtraData {
@@ -4320,12 +4320,12 @@ public:
     }
     static void operator delete(void*) {}
 
-    explicit BSExtraData(uint8_t aucType) : pNext(0), usFlags(0), ucType(aucType) {}
+    explicit BSExtraData(uint8_t aucType) : pNext(0), usFlags(0), cEtype(aucType) {}
     virtual ~BSExtraData();
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 // The references attached to this one, and the attach node's initial transform.
@@ -4433,9 +4433,9 @@ extern "C" void BSSimpleList_Remove(
 class BSExtraData {
 public:
     virtual ~BSExtraData() throw();
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
+    BSExtraData* pNext;
+    uint16_t usFlags;
+    uint8_t cEtype;
     uint8_t pad13[5];
 };
 
@@ -4447,7 +4447,7 @@ public:
 class BaseExtraList {
 public:
     BSExtraData* UnlinkExtra(uint8_t aeType) throw();
-    BSExtraData* pData;
+    BSExtraData* pHead;
     char pad[0x10];
 };
 
@@ -4482,7 +4482,7 @@ void ExtraDataList::RemoveDroppedItem(DroppedItemHandle ahItem)
         BSSimpleList_Remove(&extra->DroppedItemList, ahItem, 0, 0);
         if (extra->DroppedItemList.m_pkNext == 0 && extra->DroppedItemList.m_item.m_handle == 0) {
             BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(ExtraRWLock);
-            delete ExtraData.UnlinkExtra(extra->type);
+            delete ExtraData.UnlinkExtra(extra->cEtype);
         }
     }
 }
@@ -4583,7 +4583,7 @@ public:
 
     BSExtraData* pNext;
     unsigned short usFlags;
-    unsigned char ucType;
+    unsigned char cEtype;
 };
 
 class ExtraLinkedRefChildren : public BSExtraData
@@ -4592,14 +4592,14 @@ public:
     struct LinkedRefChild
     {
         LinkedRefChild() {}
-        LinkedRefChild(const LinkedRefChild& arOther) : pKeyword(arOther.pKeyword), hChild(arOther.hChild) {}
+        LinkedRefChild(const LinkedRefChild& arOther) : pKeyword(arOther.pKeyword), hREFR(arOther.hREFR) {}
 
         BGSKeyword* pKeyword;
-        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hChild;
+        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hREFR;
 
         bool operator==(const LinkedRefChild& arOther) const
         {
-            return pKeyword == arOther.pKeyword && hChild == arOther.hChild;
+            return pKeyword == arOther.pKeyword && hREFR == arOther.hREFR;
         }
     };
 
@@ -4639,7 +4639,7 @@ void ExtraDataList::AddLinkedRefChild(BSPointerHandle<TESObjectREFR, BSUntypedPo
 
     ExtraLinkedRefChildren::LinkedRefChild kChild;
     kChild.pKeyword = apKeyword;
-    kChild.hChild = ahChild;
+    kChild.hREFR = ahChild;
 
     if (pExtra->kChildren.Find(kChild) == 0xffffffff)
     {
@@ -4725,9 +4725,9 @@ class TESObjectREFR
 {
 public:
     void* pVTable;
-    TESFileArray* pSourceFiles;
-    uint32_t uiFormFlags;
-    uint32_t uiFormID;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
 };
 
 
@@ -4767,7 +4767,7 @@ void ExtraDataList::ExtraDataList_RemovePowerLink(TESObjectREFR& arChild)
         // The array helper this loop comes from tests its own this pointer before each end() comparison.
         while (&links != 0 && it != links.end())
         {
-            if (it->uiFormID == arChild.uiFormID)
+            if (it->uiFormID == arChild.iFormID)
                 it = links.Erase(it);
             else
                 ++it;
@@ -4919,7 +4919,7 @@ class ExtraAcousticParent : public BSExtraData {
 public:
     ExtraAcousticParent();
 
-    BSPointerHandle<TESObjectREFR> hParentSpace;
+    BSPointerHandle<TESObjectREFR> ParentSpace;
 };
 
 
@@ -4955,7 +4955,7 @@ void ExtraDataList::SetAcousticParent(BSPointerHandle<TESObjectREFR> aParentSpac
             pextra = pMemory ? new (pMemory) ExtraAcousticParent : 0;
             AddExtra(pextra);
         }
-        pextra->hParentSpace.uiHandle = aParentSpace.uiHandle;
+        pextra->ParentSpace.uiHandle = aParentSpace.uiHandle;
     } else {
         RemoveExtra(kAcousticParent);
     }
@@ -5009,7 +5009,7 @@ enum EXTRA_DATA_TYPE {
 // src: PC_PDB_2019 (class name)
 class BSExtraData {
 public:
-    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), ucType(aeType) {}
+    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
     static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
@@ -5017,7 +5017,7 @@ public:
 
     BSExtraData* pNext;  // 08
     uint16_t usFlags;    // 10
-    uint8_t ucType;      // 12
+    uint8_t cEtype;      // 12
 };
 
 
@@ -5038,9 +5038,9 @@ public:
 
     bool HasType(uint8_t aeType) const
     {
-        if (!pPresenceBits)
+        if (!pFlags)
             return false;
-        return ((pPresenceBits[aeType >> 3] >> (aeType % 8)) & 1) != 0;
+        return ((pFlags[aeType >> 3] >> (aeType % 8)) & 1) != 0;
     }
 
     BSExtraData* GetByType(uint8_t aeType) const
@@ -5048,7 +5048,7 @@ public:
         BSExtraData* pFound = nullptr;
         if (HasType(aeType)) {
             for (BSExtraData* pExtra = pHead; pExtra && !pFound; pExtra = pExtra->pNext) {
-                if (pExtra->ucType == aeType) {
+                if (pExtra->cEtype == aeType) {
                     pFound = pExtra;
                 }
             }
@@ -5058,7 +5058,7 @@ public:
 
     BSExtraData* pHead;        // 00
     BSExtraData** ppTail;      // 08
-    uint8_t* pPresenceBits;    // 10
+    uint8_t* pFlags;    // 10
 };
 
 // src: PC_PDB_2019 (class and member names)
@@ -5152,12 +5152,12 @@ public:
     }
     static void operator delete(void*) {}
 
-    BSExtraData() : pNext(0), usFlags(0), ucType(0) {}
+    BSExtraData() : pNext(0), usFlags(0), cEtype(0) {}
     virtual ~BSExtraData();
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 // The editor placement of a reference and the location it was placed in.
@@ -5165,13 +5165,13 @@ class ExtraStartingPosition : public BSExtraData {
 public:
     ExtraStartingPosition(BGSLocation* apLoc)
     {
-        kPosition = kRotation = NiPoint3_ZERO;
+        startPosition_pos = startPosition_rot = NiPoint3_ZERO;
         pLocation = apLoc;
     }
     virtual ~ExtraStartingPosition();
 
-    NiPoint3 kPosition;
-    NiPoint3 kRotation;
+    NiPoint3 startPosition_pos;
+    NiPoint3 startPosition_rot;
     BGSLocation* pLocation;
 };
 
@@ -5265,16 +5265,16 @@ public:
     virtual void Unk00() throw();
     virtual void DeleteThis() throw();
 
-    void IncRef() throw() { _InterlockedIncrement(&refCount); }
+    void IncRef() throw() { _InterlockedIncrement(&m_uiRefCount); }
     void DecRef() throw()
     {
-        long count = _InterlockedDecrement(&refCount);
+        long count = _InterlockedDecrement(&m_uiRefCount);
         if (IsZero(count)) {
             DeleteThis();
         }
     }
 
-    volatile long refCount;
+    volatile long m_uiRefCount;
 
 private:
     static bool IsZero(const long& count) throw() { return count == 0; }
@@ -5368,7 +5368,7 @@ class BSPortal
 {
 public:
     char cPortalData[0x130];
-    BSMultiBoundRoom* pRooms[2];   // 0x130
+    BSMultiBoundRoom* pMultiBoundRoom[2];   // 0x130
 };
 
 // src: PC_PDB_2019 (ExtraDataList)
@@ -5433,9 +5433,9 @@ void ExtraDataList::SetPortalLinkedRoomRef(int aiWhich, BSPointerHandle<TESObjec
     if (pportal)
     {
         if (aiWhich == 0)
-            pportal->pRooms[0] = pRoom;
+            pportal->pMultiBoundRoom[0] = pRoom;
         else if (aiWhich == 1)
-            pportal->pRooms[1] = pRoom;
+            pportal->pMultiBoundRoom[1] = pRoom;
     }
 }
 }   // namespace ns_ExtraDataList_SetPortalLinkedRoomRef
@@ -5467,7 +5467,7 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefH
 // src: PC_PDB_2019 (room data and extra data class names).
 class RoomRefData {
 public:
-    BSSimpleList<ObjectRefHandle> linkedPortals;
+    BSSimpleList<ObjectRefHandle> PortalList;
     BSSimpleList<ObjectRefHandle> linkedRooms;
 };
 
@@ -5674,12 +5674,12 @@ namespace ns_ExtraDataList_SetPortalLinkedRefData {
 
 struct BSExtraData
 {
-    BSExtraData(unsigned char aType) : pNext(0), usFlags(0), type(aType) {}
+    BSExtraData(unsigned char aType) : pNext(0), usFlags(0), cEtype(aType) {}
     virtual ~BSExtraData();
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    unsigned char type;
+    unsigned char cEtype;
     uint8_t unk13;
     uint32_t unk14;
 };
@@ -5827,7 +5827,7 @@ public:
 };
 class ExtraDataList {
 public:
-  unsigned m_refCount;
+  unsigned uiRefCount;
   BaseExtraList ExtraData;
   BSReadWriteLock ExtraRWLock;
   BSExtraData *GetExtraData(unsigned char type) const;
@@ -6012,7 +6012,7 @@ public:
 
     BSExtraData* pNext;  // 08
     uint16_t usFlags;    // 10
-    uint8_t ucType;      // 12
+    uint8_t cEtype;      // 12
 };
 
 // src: PC_PDB_2019 (class name)
@@ -6045,9 +6045,9 @@ public:
 
     bool HasType(uint8_t aeType) const
     {
-        if (!pPresenceBits)
+        if (!pFlags)
             return false;
-        return ((pPresenceBits[aeType >> 3] >> (aeType % 8)) & 1) != 0;
+        return ((pFlags[aeType >> 3] >> (aeType % 8)) & 1) != 0;
     }
 
     BSExtraData* GetByType(uint8_t aeType) const
@@ -6055,7 +6055,7 @@ public:
         BSExtraData* pFound = nullptr;
         if (HasType(aeType)) {
             for (BSExtraData* pExtra = pHead; pExtra && !pFound; pExtra = pExtra->pNext) {
-                if (pExtra->ucType == aeType) {
+                if (pExtra->cEtype == aeType) {
                     pFound = pExtra;
                 }
             }
@@ -6065,7 +6065,7 @@ public:
 
     BSExtraData* pHead;        // 00
     BSExtraData** ppTail;      // 08
-    uint8_t* pPresenceBits;    // 10
+    uint8_t* pFlags;    // 10
 };
 
 // src: PC_PDB_2019 (class and member names)
@@ -6233,7 +6233,7 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    volatile long refCount;   // 0x08
+    volatile long m_uiRefCount;   // 0x08
 };
 
 
@@ -6265,10 +6265,10 @@ void ExtraDataList::ExtraDataList_SetCell3D(NiRefObject* object)
         if (extra) {
             NiRefObject* old = extra->object;
             if (old != object) {
-                _InterlockedIncrement(&object->refCount);
+                _InterlockedIncrement(&object->m_uiRefCount);
                 extra->object = object;
                 if (old) {
-                    long count = _InterlockedDecrement(&old->refCount);
+                    long count = _InterlockedDecrement(&old->m_uiRefCount);
                     if (count == 0)
                         old->DeleteThis();
                 }
@@ -6317,7 +6317,7 @@ struct bhkWorld
 {
     virtual void Unk00();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 class CellHfCollision;
@@ -6367,11 +6367,11 @@ void ExtraDataList::ExtraDataList_SetbhkWorld(bhkWorld* apWorld)
             bhkWorld* old = extra->world;
             if (old != apWorld)
             {
-                _InterlockedIncrement(&apWorld->refCount);
+                _InterlockedIncrement(&apWorld->m_uiRefCount);
                 extra->world = apWorld;
                 if (old)
                 {
-                    long count0 = _InterlockedDecrement(&old->refCount);
+                    long count0 = _InterlockedDecrement(&old->m_uiRefCount);
                     if (count0 == 0)
                         old->DeleteThis();
                 }
@@ -6620,9 +6620,9 @@ class ExtraStartingPosition;
 
 class ExtraStartingPosition : public BSExtraData {
 public:
-    NiPoint3 position;
-    NiPoint3 angle;
-    BGSLocation* location;
+    NiPoint3 startPosition_pos;
+    NiPoint3 startPosition_rot;
+    BGSLocation* pLocation;
 };
 
 extern __declspec(thread) unsigned etMemContextS;
@@ -6648,9 +6648,9 @@ const NiPoint3& ExtraDataList::SetStartingLocation(TESObjectREFR* apObject, cons
     ScopedMemoryContext memoryContext(0x5e);
     ExtraStartingPosition* extra = SetStartingPositionPtr(apObject);
 
-    extra->position = arNewLocation;
-    extra->angle = arNewAngle;
-    extra->location = apLocation;
+    extra->startPosition_pos = arNewLocation;
+    extra->startPosition_rot = arNewAngle;
+    extra->pLocation = apLocation;
 
     return arNewLocation;
 }
@@ -6666,7 +6666,7 @@ void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 struct BSExtraData
 {
     uint8_t pad00[0x12];
-    uint8_t index;          // 0x12
+    uint8_t cEtype;          // 0x12
     uint8_t pad13[5];
     uint8_t flags;          // 0x18
     uint8_t pad19[7];
@@ -6686,8 +6686,8 @@ public:
     void BSReadWriteLock_LockForWrite() throw();     // LockForWrite
     void UnlockWrite() throw();
 
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
+    uint32_t uiWriterThread;
+    volatile uint32_t uiLock;
 };
 
 struct BSAutoWriteLock_140096550
@@ -6713,8 +6713,8 @@ public:
     BSExtraData* GetByType(uint8_t type) throw();
 
     uint8_t pad00[8];
-    uint8_t table[0x18];        // 0x08
-    BSReadWriteLock lock;       // 0x20
+    uint8_t ExtraData[0x18];        // 0x08
+    BSReadWriteLock ExtraRWLock;       // 0x20
 public:
     void SetAction(uint32_t value);
 };
@@ -6730,8 +6730,8 @@ void ExtraDataList::SetAction(uint32_t aeType)
         uint32_t combined = extra->flags | aeType;
         if (combined == 1 && extra->target == 0)
         {
-            BSAutoWriteLock_140096550 guard(&lock);
-            Deletable_140096550* removed = BaseExtraList_UnlinkExtra(table, extra->index);
+            BSAutoWriteLock_140096550 guard(&ExtraRWLock);
+            Deletable_140096550* removed = BaseExtraList_UnlinkExtra(ExtraData, extra->cEtype);
             if (removed)
                 delete removed;
         }
@@ -6762,14 +6762,14 @@ public:
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t type;
+    uint8_t cEtype;
 };
 
 class ExtraAction : public BSExtraData {
 public:
     ExtraAction(uint8_t flags);
 
-    uint8_t cFlags;
+    uint8_t eAction;
     TESObjectREFR* pActionRef;
 };
 
@@ -6804,9 +6804,9 @@ class BaseExtraList {
 public:
     BSExtraData* UnlinkExtra(uint8_t type);
 
-    BSExtraData* head;
-    void* flags;
-    void* tail;
+    BSExtraData* pHead;
+    void* ppTail;
+    void* pFlags;
 };
 
 
@@ -6825,14 +6825,14 @@ public:
 void ExtraDataList::ClearAction(OBJECT_ACTION aeType) {
     ExtraAction* action = static_cast<ExtraAction*>(GetExtraData(kAction));
     if (action) {
-        int flags = action->cFlags & ~aeType;
+        int flags = action->eAction & ~aeType;
         if (flags == 1 && !action->pActionRef) {
             BSAutoWriteLock guard(&ExtraRWLock);
-            BSExtraData* extra = ExtraData.UnlinkExtra(action->type);
+            BSExtraData* extra = ExtraData.UnlinkExtra(action->cEtype);
             if (extra)
                 delete extra;
         } else
-            action->cFlags = static_cast<uint8_t>(flags);
+            action->eAction = static_cast<uint8_t>(flags);
     } else if (aeType == OBJECT_ACTION_USE_DEFAULT) {
         void* memory = MemoryManager::GetSingleton().Allocate(sizeof(ExtraAction), 0, false);
         AddExtra(memory ? new (memory) ExtraAction(0) : 0);
@@ -6889,7 +6889,7 @@ public:
 
     BSExtraData* pNext;         // 08
     uint16_t usFlags;           // 10
-    uint8_t eType;              // 12
+    uint8_t cEtype;              // 12
 };
 
 // src: PC_PDB_2019 (OBJECT_ACTION)
@@ -6907,7 +6907,7 @@ public:
 
     ExtraAction(unsigned char aucAction, TESObjectREFR* apRef) throw();
 
-    unsigned char ucAction;       // 18
+    unsigned char eAction;       // 18
     TESObjectREFR* pActionRef;    // 20
 };
 
@@ -6919,7 +6919,7 @@ public:
 
     BSExtraData* pHead;           // 00
     BSExtraData** ppTail;         // 08
-    uint8_t* pPresenceFlags;      // 10
+    uint8_t* pFlags;      // 10
 };
 
 // src: PC_PDB_2019 (ExtraDataList)
@@ -6943,15 +6943,15 @@ void ExtraDataList::SetActionAndRef(OBJECT_ACTION aeType, TESObjectREFR* apRefIn
     ExtraAction* pExtra = static_cast<ExtraAction*>(ExtraDataList_GetExtraData(ExtraAction::EXTRATYPE));
     if (pExtra)
     {
-        int iAction = pExtra->ucAction | aeType;
+        int iAction = pExtra->eAction | aeType;
         if (iAction == OBJECT_ACTION_ACTIVATE && !apRefIn)
         {
             BSAutoWriteLock locker(&ExtraRWLock);
-            delete ExtraData.UnlinkExtra(pExtra->eType);
+            delete ExtraData.UnlinkExtra(pExtra->cEtype);
         }
         else
         {
-            pExtra->ucAction = (unsigned char)iAction;
+            pExtra->eAction = (unsigned char)iAction;
             pExtra->pActionRef = apRefIn;
         }
     }
@@ -7048,7 +7048,7 @@ public:
 
     BSExtraData*   pNext;     // 0x08
     unsigned short usFlags;   // 0x10
-    unsigned char  eType;     // 0x12
+    unsigned char  cEtype;     // 0x12
 };
 
 // A reference's own changes to its factions. Only the crime-faction override is used here; the member names are
@@ -7143,7 +7143,7 @@ enum EXTRA_DATA_TYPE {
 // src: PC_PDB_2019 (class name)
 class BSExtraData {
 public:
-    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), ucType(aeType) {}
+    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
     static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
@@ -7151,7 +7151,7 @@ public:
 
     BSExtraData* pNext;  // 08
     uint16_t usFlags;    // 10
-    uint8_t ucType;      // 12
+    uint8_t cEtype;      // 12
 };
 
 // src: PC_PDB_2019 (class name).  Reference count at +0x14.
@@ -7182,9 +7182,9 @@ public:
 
     bool HasType(uint8_t aeType) const
     {
-        if (!pPresenceBits)
+        if (!pFlags)
             return false;
-        return ((pPresenceBits[aeType >> 3] >> (aeType % 8)) & 1) != 0;
+        return ((pFlags[aeType >> 3] >> (aeType % 8)) & 1) != 0;
     }
 
     BSExtraData* GetByType(uint8_t aeType) const
@@ -7192,7 +7192,7 @@ public:
         BSExtraData* pFound = nullptr;
         if (HasType(aeType)) {
             for (BSExtraData* pExtra = pHead; pExtra && !pFound; pExtra = pExtra->pNext) {
-                if (pExtra->ucType == aeType) {
+                if (pExtra->cEtype == aeType) {
                     pFound = pExtra;
                 }
             }
@@ -7202,7 +7202,7 @@ public:
 
     BSExtraData* pHead;        // 00
     BSExtraData** ppTail;      // 08
-    uint8_t* pPresenceBits;    // 10
+    uint8_t* pFlags;    // 10
 };
 
 // src: PC_PDB_2019 (class and member names)
@@ -7282,14 +7282,14 @@ enum EXTRA_DATA_TYPE
 class BSExtraData
 {
 public:
-    BSExtraData(EXTRA_DATA_TYPE aeType) : pNext(0), usFlags(0), eType((unsigned char)aeType) {}
+    BSExtraData(EXTRA_DATA_TYPE aeType) : pNext(0), usFlags(0), cEtype((unsigned char)aeType) {}
     virtual ~BSExtraData();
 
     static void* operator new(size_t aSize) { return MemoryManager::GetSingleton().Allocate(aSize, 0, false); }
 
     BSExtraData* pNext;         // 08
     unsigned short usFlags;     // 10
-    unsigned char eType;        // 12
+    unsigned char cEtype;        // 12
 };
 
 // src: PC_PDB_2019 (ExtraAmmo)
@@ -7385,7 +7385,7 @@ public:
 
     BSExtraData* pNext;  // 08
     uint16_t usFlags;    // 10
-    uint8_t ucType;      // 12
+    uint8_t cEtype;      // 12
 };
 
 
@@ -7407,9 +7407,9 @@ public:
 
     bool HasType(uint8_t aeType) const
     {
-        if (!pPresenceBits)
+        if (!pFlags)
             return false;
-        return ((pPresenceBits[aeType >> 3] >> (aeType % 8)) & 1) != 0;
+        return ((pFlags[aeType >> 3] >> (aeType % 8)) & 1) != 0;
     }
 
     BSExtraData* GetByType(uint8_t aeType) const
@@ -7417,7 +7417,7 @@ public:
         BSExtraData* pFound = nullptr;
         if (HasType(aeType)) {
             for (BSExtraData* pExtra = pHead; pExtra && !pFound; pExtra = pExtra->pNext) {
-                if (pExtra->ucType == aeType) {
+                if (pExtra->cEtype == aeType) {
                     pFound = pExtra;
                 }
             }
@@ -7427,7 +7427,7 @@ public:
 
     BSExtraData* pHead;        // 00
     BSExtraData** ppTail;      // 08
-    uint8_t* pPresenceBits;    // 10
+    uint8_t* pFlags;    // 10
 };
 
 // src: PC_PDB_2019 (class and member names)
@@ -7614,7 +7614,7 @@ enum EXTRA_DATA_TYPE {
 // src: PC_PDB_2019 (class name)
 class BSExtraData {
 public:
-    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), ucType(aeType) {}
+    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
     static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
@@ -7622,7 +7622,7 @@ public:
 
     BSExtraData* pNext;  // 08
     uint16_t usFlags;    // 10
-    uint8_t ucType;      // 12
+    uint8_t cEtype;      // 12
 };
 
 enum EXTRA_FLAGS_ENUM {
@@ -7645,9 +7645,9 @@ public:
 
     bool HasType(uint8_t aeType) const
     {
-        if (!pPresenceBits)
+        if (!pFlags)
             return false;
-        return ((pPresenceBits[aeType >> 3] >> (aeType % 8)) & 1) != 0;
+        return ((pFlags[aeType >> 3] >> (aeType % 8)) & 1) != 0;
     }
 
     BSExtraData* GetByType(uint8_t aeType) const
@@ -7655,7 +7655,7 @@ public:
         BSExtraData* pFound = nullptr;
         if (HasType(aeType)) {
             for (BSExtraData* pExtra = pHead; pExtra && !pFound; pExtra = pExtra->pNext) {
-                if (pExtra->ucType == aeType) {
+                if (pExtra->cEtype == aeType) {
                     pFound = pExtra;
                 }
             }
@@ -7665,7 +7665,7 @@ public:
 
     BSExtraData* pHead;        // 00
     BSExtraData** ppTail;      // 08
-    uint8_t* pPresenceBits;    // 10
+    uint8_t* pFlags;    // 10
 };
 
 // src: PC_PDB_2019 (class and member names)
@@ -7690,7 +7690,7 @@ void ExtraDataList::SetExtraFlag(EXTRA_FLAGS_ENUM aeFlag, bool abValue)
         else
             pExtra->uiFlags &= ~aeFlag;
         if (pExtra->uiFlags == 0) {
-            BSExtraData* pRemoved = ExtraData.UnlinkExtra(pExtra->ucType);
+            BSExtraData* pRemoved = ExtraData.UnlinkExtra(pExtra->cEtype);
             if (pRemoved)
                 delete pRemoved;
         }
@@ -7835,7 +7835,7 @@ public:
 
     bool QFlag5() const { return ((iFormFlags >> 5) & 1) != 0; }
 
-    TESFileArray* pSourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -7918,7 +7918,7 @@ class TESForm
 {
 public:
 	virtual ~TESForm();
-	TESFileArray* pSourceFiles;
+	TESFileArray* SourceFiles;
 	unsigned int iFormFlags;
 	unsigned int iFormID;
 	uint16_t sInGameFormFlags;
@@ -8121,7 +8121,7 @@ public:
 
     bool QFlag5() const { return ((iFormFlags >> 5) & 1) != 0; }
 
-    TESFileArray* pSourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -8334,32 +8334,32 @@ struct AddCellGrassTask {
 
 extern "C" void* ExtraDataList_GetExtraData(void*, uint8_t);
 
-struct TaskPtr {
-    AddCellGrassTask* p;
+struct NiPointer_AddCellGrassTask {
+    AddCellGrassTask* m_pObject;
 
-    TaskPtr(AddCellGrassTask* q) {
+    NiPointer_AddCellGrassTask(AddCellGrassTask* q) {
         if (q)
             _InterlockedIncrement((long*)((char*)q + 0x30));
-        p = q;
+        m_pObject = q;
     }
-    TaskPtr(const TaskPtr& o) : p(o.p) {
-        if (p)
-            _InterlockedIncrement((long*)(p + 0x30));
+    NiPointer_AddCellGrassTask(const NiPointer_AddCellGrassTask& o) : m_pObject(o.m_pObject) {
+        if (m_pObject)
+            _InterlockedIncrement((long*)(m_pObject + 0x30));
     }
-    ~TaskPtr() {
-        AddCellGrassTask* q = p;
+    ~NiPointer_AddCellGrassTask() {
+        AddCellGrassTask* q = m_pObject;
         if (q) {
             long n = _InterlockedDecrement((long*)((char*)q + 0x30));
             if (n == 0)
                 q->DeleteThis(1);
         }
     }
-    TaskPtr& operator=(const TaskPtr& o) {
-        AddCellGrassTask* old = p;
-        if (old != o.p) {
-            if (o.p)
-                _InterlockedIncrement((long*)((char*)o.p + 0x30));
-            p = o.p;
+    NiPointer_AddCellGrassTask& operator=(const NiPointer_AddCellGrassTask& o) {
+        AddCellGrassTask* old = m_pObject;
+        if (old != o.m_pObject) {
+            if (o.m_pObject)
+                _InterlockedIncrement((long*)((char*)o.m_pObject + 0x30));
+            m_pObject = o.m_pObject;
             if (old) {
                 long n = _InterlockedDecrement((long*)((char*)old + 0x30));
                 if (n == 0)
@@ -8370,10 +8370,10 @@ struct TaskPtr {
     }
 };
 
-void ExtraDataList_GetAddGrassTask(ExtraDataList* self, TaskPtr& arTask)
+void ExtraDataList_GetAddGrassTask(ExtraDataList* self, NiPointer_AddCellGrassTask& arTask)
 {
     void* extra = ExtraDataList_GetExtraData(self, EXTRA_CELL_GRASS_DATA);
-    arTask = extra ? TaskPtr(*(AddCellGrassTask**)((char*)extra + 0x30)) : TaskPtr((AddCellGrassTask*)0);
+    arTask = extra ? NiPointer_AddCellGrassTask(*(AddCellGrassTask**)((char*)extra + 0x30)) : NiPointer_AddCellGrassTask((AddCellGrassTask*)0);
 }
 }   // namespace ns_ExtraDataList_GetAddGrassTask
 
@@ -8405,7 +8405,7 @@ extern BSSpinLock ExtraInteraction_Lock;
 
 class RefrInteraction;
 struct BSTSmartPointerIntrusiveRefCount;
-template <class T, class RefManager> class BSTSmartPointer { public: T* ptr; };
+template <class T, class RefManager> class BSTSmartPointer { public: T* pPtr; };
 typedef BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount> InteractionPtr;
 
 class BSExtraData {};
@@ -8440,7 +8440,7 @@ void ExtraDataList::SetInteraction(const InteractionPtr& arspInteraction)
 {
     MemoryContextScope context(0x5e);
     BSAutoLock<BSSpinLock> guard(ExtraInteraction_Lock);
-    if (arspInteraction.ptr) {
+    if (arspInteraction.pPtr) {
         if (!ExtraDataList_GetExtraData(EXTRA_ACTOR_INTERACTION)) {
             AddExtra(new ExtraInteraction(arspInteraction));
         }
@@ -8532,7 +8532,7 @@ public:
     virtual ~BSExtraData();
     BSExtraData* pNext;    // 08
     uint16_t usFlags;      // 10
-    uint8_t ucType;        // 12
+    uint8_t cEtype;        // 12
 };
 
 class ExtraInteraction : public BSExtraData {
@@ -8556,8 +8556,8 @@ public:
     void RemoveInteractionByRider(const BSPointerHandle<Actor>& arRider);
 
     uint8_t pad00[0x08];
-    BaseExtraList kBaseList;  // 08..20
-    BSReadWriteLock kLock;    // 20..28
+    BaseExtraList ExtraData;  // 08..20
+    BSReadWriteLock ExtraRWLock;    // 20..28
 };
 
 void ExtraDataList::RemoveInteractionByRider(const BSPointerHandle<Actor>& arRiderHandle)
@@ -8582,8 +8582,8 @@ void ExtraDataList::RemoveInteractionByRider(const BSPointerHandle<Actor>& arRid
     }
 
     if (pExtra->kInteractions.size == 0) {
-        BSAutoWriteLock kWriteLock(kLock);
-        BSExtraData* pUnlinked = kBaseList.UnlinkExtra(pExtra->ucType);
+        BSAutoWriteLock kWriteLock(ExtraRWLock);
+        BSExtraData* pUnlinked = ExtraData.UnlinkExtra(pExtra->cEtype);
         if (pUnlinked) {
             delete pUnlinked;
         }
@@ -8614,7 +8614,7 @@ struct BSExtraData {
 
 struct ExtraDataList {
     uint8_t field_00[8];
-    uint8_t table[0x18];
+    uint8_t ExtraData[0x18];
     uint8_t lock[0x10];
     void SetBendableSplineInfo(const float* scale, const float* radius, const NiPoint3* position, const uint8_t* mode);
 };
@@ -8677,7 +8677,7 @@ void ExtraDataList::SetBendableSplineInfo(const float* apThickness, const float*
         if (ExtraBendableSplineParams_IsDefault(pextra)) {
             AutoLock guard(lock);
             if (pextra) {
-                BSExtraData* notified = BaseExtraList_UnlinkExtra(table, pextra->cEtype);
+                BSExtraData* notified = BaseExtraList_UnlinkExtra(ExtraData, pextra->cEtype);
                 if (notified) delete notified;
             }
         }
@@ -8777,9 +8777,9 @@ struct BSAutoLockWritePolicy {
 
 struct BSExtraData {
     virtual ~BSExtraData();
-    BSExtraData* next;
+    BSExtraData* pNext;
     uint16_t pad10;
-    uint8_t type;
+    uint8_t cEtype;
 };
 
 struct ExtraIgnoredAttractionKeywords : BSExtraData {
@@ -8796,8 +8796,8 @@ struct BaseExtraList {
 struct ExtraDataList {
     BSExtraData* GetByType(uint8_t type);
     uint64_t pad00;
-    BaseExtraList baseExtraList;
-    BSReadWriteLock rwLock;
+    BaseExtraList ExtraData;
+    BSReadWriteLock ExtraRWLock;
     void RemoveIgnoredAttractionKeyword(const BGSKeyword* keyword);
 };
 
@@ -8810,8 +8810,8 @@ void ExtraDataList::RemoveIgnoredAttractionKeyword(const BGSKeyword* apKeyword)
     if (extra) {
         RemoveFirstEqualFast_BGSKeyword_BSTArrayHeapAllocator_BGSKeyword(&extra->data, apKeyword);
         if (extra->size == 0) {
-            BSAutoLock<BSReadWriteLock, BSAutoLockWritePolicy> lock(rwLock);
-            BSExtraData* removed = BaseExtraList_UnlinkExtra(&baseExtraList, extra->type);
+            BSAutoLock<BSReadWriteLock, BSAutoLockWritePolicy> lock(ExtraRWLock);
+            BSExtraData* removed = BaseExtraList_UnlinkExtra(&ExtraData, extra->cEtype);
             delete removed;
         }
     }
@@ -8906,14 +8906,14 @@ class NiTObjectArray
 public:
     virtual ~NiTObjectArray();
 
-    unsigned short GetSize() const { return usCount; }
-    T& GetAt(unsigned int uiIndex) { return pItems[uiIndex]; }
+    unsigned short GetSize() const { return m_usSize; }
+    T& GetAt(unsigned int uiIndex) { return m_pBase[uiIndex]; }
 
-    T* pItems;
-    unsigned short usCapacity;
-    unsigned short usCount;
-    unsigned short usFilled;
-    unsigned short usGrowStep;
+    T* m_pBase;
+    unsigned short m_usMaxSize;
+    unsigned short m_usSize;
+    unsigned short m_usESize;
+    unsigned short m_usGrowBy;
 };
 
 class NiNode : public NiAVObject
@@ -9005,7 +9005,7 @@ class BaseExtraList
 public:
     BSExtraData* pHead;    // name is a guess
     BSExtraData** ppTail;  // name is a guess
-    void* pPresence;       // name is a guess
+    void* pFlags;       // name is a guess
 };
 
 
@@ -9339,8 +9339,8 @@ class BGSLightingTemplate;
 class TESImageSpace;
 class RoomRefData {
 public:
-    RoomRefList portalList;
-    RoomRefList roomList;
+    RoomRefList PortalList;
+    RoomRefList RoomList;
     uint8_t cMaster;
     uint8_t pad21[7];
     BGSLightingTemplate* pLightingTemplate;
@@ -9963,7 +9963,7 @@ public:
     struct LinkedRefChild
     {
         BGSKeyword* pKeyword;                       // 00
-        BSPointerHandle<TESObjectREFR> hRefChild;   // 08
+        BSPointerHandle<TESObjectREFR> hREFR;   // 08
     };
 };
 
@@ -9986,7 +9986,7 @@ namespace
         // Looks the child reference up and hands it with its keyword to the callback.
         BSContainer::ForEachResult operator()(const ExtraLinkedRefChildren::LinkedRefChild& arChild)
         {
-            BSScopedHandleRef<TESObjectREFR> spref(LookupRefByHandle(arChild.hRefChild));
+            BSScopedHandleRef<TESObjectREFR> spref(LookupRefByHandle(arChild.hREFR));
             pVisitor->Visit(arChild.pKeyword, spref);
             return BSContainer::kContinue;
         }
@@ -10073,7 +10073,7 @@ template <uint32_t BitCount, uint32_t PageBits>
 class BSUntypedPointerHandle
 {
 public:
-    uint32_t handle;
+    uint32_t iBits;
 };
 
 template <class T, class HandleType>
@@ -10166,7 +10166,7 @@ struct RevertInteractionFunctor
         if (spInteraction)
         {
             BSUntypedPointerHandle<21, 5> targetHandle = spInteraction->targetHandle.handle;
-            if (targetHandle.handle == (*ppActor)->Actor_GetActorHandle().handle.handle)
+            if (targetHandle.iBits == (*ppActor)->Actor_GetActorHandle().handle.iBits)
                 spInteraction->RefrInteraction_Revert();
         }
         return BSContainer::kContinue;
@@ -10191,20 +10191,20 @@ BSContainer::ForEachResult InteractionArray::BSTArray_ForEach_lambda_aa2ddf94(co
 // @f4 0x1400a6280  shared/fileio/TESFile.h:638
 namespace ns_TESFile_GetChunkDataStructStream_WORLD_LOCATION {
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
-struct ScrapBuffer
+struct BSStreamer_ScrapStreamer
 {
-    ScrapBuffer(uint32_t a_size) :
-        size(a_size)
+    BSStreamer_ScrapStreamer(uint32_t a_size) :
+        uiSize(a_size)
     {
         BSStreamer_ScrapAllocator_Allocate();
     }
-    ~ScrapBuffer() { BSStreamer_ScrapAllocator_Free(); }
+    ~BSStreamer_ScrapStreamer() { BSStreamer_ScrapAllocator_Free(); }
 
     void BSStreamer_ScrapAllocator_Allocate();
     void BSStreamer_ScrapAllocator_Free();
 
-    void* data;      // 00
-    uint32_t size;   // 08
+    void* BufferA;      // 00
+    uint32_t uiSize;   // 08
 };
 
 // Scrap buffer plus a write position and the format version it was filled with.
@@ -10214,9 +10214,9 @@ struct ScrapStreamer
         buffer(a_size)
     {}
 
-    ScrapBuffer buffer;   // 00
+    BSStreamer_ScrapStreamer buffer;   // 00
     void* pLoc;        // 10
-    uint16_t version;     // 18
+    uint16_t usVersion;     // 18
 };
 
 bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
@@ -10225,9 +10225,9 @@ void WORLD_LOCATION_LoadFrom(void* a_target, ScrapStreamer* a_buffer);
 bool TESFile_GetChunkDataStructStream_WORLD_LOCATION(SaveSource* a_source, void* aStruct)
 {
     ScrapStreamer buffer(a_source->dataSize);
-    buffer.pLoc = buffer.buffer.data;
-    buffer.version = a_source->version;
-    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
+    buffer.pLoc = buffer.buffer.BufferA;
+    buffer.usVersion = a_source->version;
+    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.BufferA, buffer.buffer.uiSize);
     if (bres) {
         WORLD_LOCATION_LoadFrom(aStruct, &buffer);
     }
@@ -10238,20 +10238,20 @@ bool TESFile_GetChunkDataStructStream_WORLD_LOCATION(SaveSource* a_source, void*
 // @f4 0x1400a6300  shared/fileio/TESFile.h:638
 namespace ns_TESFile_GetChunkDataStructStream_ExtraInteriorLODWorldspace {
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
-struct ScrapBuffer
+struct BSStreamer_ScrapStreamer
 {
-    ScrapBuffer(uint32_t a_size) :
-        size(a_size)
+    BSStreamer_ScrapStreamer(uint32_t a_size) :
+        uiSize(a_size)
     {
         BSStreamer_ScrapAllocator_Allocate();
     }
-    ~ScrapBuffer() { BSStreamer_ScrapAllocator_Free(); }
+    ~BSStreamer_ScrapStreamer() { BSStreamer_ScrapAllocator_Free(); }
 
     void BSStreamer_ScrapAllocator_Allocate();
     void BSStreamer_ScrapAllocator_Free();
 
-    void* data;      // 00
-    uint32_t size;   // 08
+    void* BufferA;      // 00
+    uint32_t uiSize;   // 08
 };
 
 // Scrap buffer plus a write position and the format version it was filled with.
@@ -10261,9 +10261,9 @@ struct ScrapStreamer
         buffer(a_size)
     {}
 
-    ScrapBuffer buffer;   // 00
+    BSStreamer_ScrapStreamer buffer;   // 00
     void* pLoc;        // 10
-    uint16_t version;     // 18
+    uint16_t usVersion;     // 18
 };
 
 bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
@@ -10272,9 +10272,9 @@ void ExtraInteriorLODWorldspace_LoadFrom(void* a_target, ScrapStreamer* a_buffer
 bool TESFile_GetChunkDataStructStream_ExtraInteriorLODWorldspace(SaveSource* a_source, void* aStruct)
 {
     ScrapStreamer buffer(a_source->dataSize);
-    buffer.pLoc = buffer.buffer.data;
-    buffer.version = a_source->version;
-    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
+    buffer.pLoc = buffer.buffer.BufferA;
+    buffer.usVersion = a_source->version;
+    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.BufferA, buffer.buffer.uiSize);
     if (bres) {
         ExtraInteriorLODWorldspace_LoadFrom(aStruct, &buffer);
     }
@@ -10351,23 +10351,23 @@ public:
     LocalCombinedRefIDMap CombinedRefIDMap;    // 0x18
     UIntArray KeyA;                       // 0x48
     char pad60[0x6c - 0x60];
-    uint32_t setCount;                              // 0x6c
-    uint32_t setFree;                               // 0x70
-    uint32_t setIndex;                              // 0x74
-    void* setSentinel;                              // 0x78
+    uint32_t CombinedRefSet_uiSize;                              // 0x6c
+    uint32_t CombinedRefSet_uiFree;                               // 0x70
+    uint32_t CombinedRefSet_uiLastFree;                              // 0x74
+    void* CombinedRefSet_pTerminator;                              // 0x78
     void* setField80;                               // 0x80
-    void* setEntries;                               // 0x88
+    void* CombinedRefSet_pTable;                               // 0x88
 };
 
 // src: PC_PDB_2019 0x1400a8fe0
 ExtraCombinedRefs::ExtraCombinedRefs(uint32_t auiInitialRefCount, uint32_t auiInitialKeyCount)
     : BSExtraData(0xc5), CombinedRefIDMap(auiInitialRefCount), KeyA(auiInitialKeyCount)
 {
-    setCount = 0;
-    setFree = 0;
-    setIndex = 0;
-    setSentinel = &BSTScatterTableKernel_deadbeef_TESObjectREFR_BSTSetKeyValuePolicy;
-    setEntries = 0;
+    CombinedRefSet_uiSize = 0;
+    CombinedRefSet_uiFree = 0;
+    CombinedRefSet_uiLastFree = 0;
+    CombinedRefSet_pTerminator = &BSTScatterTableKernel_deadbeef_TESObjectREFR_BSTSetKeyValuePolicy;
+    CombinedRefSet_pTable = 0;
 }
 }   // namespace ns_ExtraCombinedRefs_ctor
 
@@ -10404,15 +10404,15 @@ public:
     ExtraData();
 
     ~ExtraData();
-    void* workshop;
-    BSTArray items;
-    BSTArray links;
-    uint32_t count;
-    bool dirty;
+    void* pCurrentPowerGrid;
+    BSTArray PowerGridA;
+    BSTArray DeletedItemA;
+    uint32_t PowerRating;
+    bool OffGridItems;
 };
 
 // src: modding community (Buffout 4 PDB)
-ExtraData::ExtraData() : BSExtraData(0xbf), workshop(0), count(0), dirty(false)
+ExtraData::ExtraData() : BSExtraData(0xbf), pCurrentPowerGrid(0), PowerRating(0), OffGridItems(false)
 {
 }
 }
@@ -10455,8 +10455,8 @@ public:
     BSReadWriteLock();
 
 private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
+    uint32_t uiWriterThread;
+    volatile uint32_t uiLock;
 };
 
 enum EXTRA_DATA_TYPE : uint8_t { kExtraKeywords = 0x0c };
@@ -10485,12 +10485,12 @@ private:
         bool disabled;
     };
 
-    BSTArray<Override> overrides;
-    BSReadWriteLock lock;
+    BSTArray<Override> Overrides;
+    BSReadWriteLock KeywordLock;
 };
 
 // src: PC_PDB_2019 0x1400a96b0
-ExtraKeywords::ExtraKeywords() : BSExtraData(kExtraKeywords), lock(BSReadWriteLock()) {}
+ExtraKeywords::ExtraKeywords() : BSExtraData(kExtraKeywords), KeywordLock(BSReadWriteLock()) {}
 }   // namespace ns_ExtraKeywords_ctor
 
 // @f4 0x1400a9710  shared/extradata/ExtraDataObjects.h:2666
@@ -10527,7 +10527,7 @@ struct A1 : BSTArrayHeapAllocator { A1() { BSTArrayHeapAllocator_ctor(this); } }
 struct B1 : BSTArrayBase { B1() { BSTArrayBase_ctor(this); } };
 struct Arr : A1, B1 {};
 void BSFixedString_ctor(void*);
-struct Unk { void* p; Unk() { BSFixedString_ctor(this); } };
+struct Unk { void* pData; Unk() { BSFixedString_ctor(this); } };
 struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
   BSExtraData(unsigned char t) : next(0), flags(0), type(t) {} };
 struct ExtraObjectSavedDynamicIdles : BSExtraData { Arr arr; Unk u; ExtraObjectSavedDynamicIdles(); virtual ~ExtraObjectSavedDynamicIdles(); };
@@ -10542,12 +10542,12 @@ namespace ns_ExtraObjectSavedUnrecoverableSubgraphs_ctor {
 
 class BSExtraData {
 public:
-    BSExtraData(uint8_t type) : next(0), usFlags(0), type(type) {}
+    BSExtraData(uint8_t type) : pNext(0), usFlags(0), cEtype(type) {}
     virtual ~BSExtraData();
 
-    BSExtraData* next;
+    BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t type;
+    uint8_t cEtype;
 };
 
 void BSTArrayBase_ctor(BSTArrayBase* base);   // BSTArrayBase's constructor
@@ -10600,14 +10600,14 @@ class AlchemyItem;
 class ExtraPoison : public BSExtraData {
 public:
   ExtraPoison(void *poison, uint32_t count);
-  uint32_t count;
-  AlchemyItem* poison;
+  uint32_t uiCount;
+  AlchemyItem* pPoison;
 };
 extern void ExtraPoison_SetPoison(ExtraPoison *extra, void *poison);
 
 // src: RTTI ExtraPoison and the extra-data type tag.
 ExtraPoison::ExtraPoison(void *poison, uint32_t count)
-    : BSExtraData(0x3E), count(count), poison(0) {
+    : BSExtraData(0x3E), uiCount(count), pPoison(0) {
   ExtraPoison_SetPoison(this, poison);
 }
 }   // namespace ns_ExtraPoison_ctor
@@ -10850,9 +10850,9 @@ BSContainer::ForEachResult ForEachLinkedRefChildFunctor::operator()(const ExtraL
 // @f4 0x1400b2970  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSTTuple_BSFixedString {
 struct BSFixedString { ~BSFixedString(); void* data; };
-struct StringPair { BSFixedString key; BSFixedString value; };
-struct StringPairArray { StringPair* data; void DestroyRange(uint32_t index, uint32_t count); };
-void StringPairArray::DestroyRange(uint32_t aiStartIndex, uint32_t aiCount) { StringPair* p = data + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) p[i].~StringPair(); }
+struct StringPair { BSFixedString First; BSFixedString Second; };
+struct BSTArray_BSTTuple_BSFixedString_BSFixedString { StringPair* pBuffer; void DestroyRange(uint32_t index, uint32_t count); };
+void BSTArray_BSTTuple_BSFixedString_BSFixedString::DestroyRange(uint32_t aiStartIndex, uint32_t aiCount) { StringPair* p = pBuffer + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) p[i].~StringPair(); }
 }   // namespace ns_BSTArray_DestructItems_BSTTuple_BSFixedString
 
 // @f4 0x1400b2a20  bscore/BSTArray.inl:1452

@@ -166,29 +166,29 @@ public:
     virtual void Slot05();
     virtual size_t DoWrite(const void* buffer, size_t bytes);   // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its output stream at +0x3A0)
 struct RangeNodeStream {
     uint8_t unk000[0x3a0];
-    RangeNodeBinaryStream* output;   // 3A0
+    RangeNodeBinaryStream* m_pkOstr;   // 3A0
 };
 
 // src: modding community (NiStreamSaveBinary, inlined)
 template <class T>
 inline void RangeNodeSaveBinary(RangeNodeStream& stream, const T& value)
 {
-    RangeNodeBinaryStream* output = stream.output;
-    output->bytesDone += output->DoWrite(&value, sizeof(T));
+    RangeNodeBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVBSRangeNode@@, an NiNode); the fields this function saves
 struct BSRangeNodeView {
     uint8_t unk000[0x141];
-    uint8_t unk141;   // 141
-    uint8_t unk142;   // 142
-    uint8_t unk143;   // 143
+    uint8_t cCurrent;   // 141
+    uint8_t cMin;   // 142
+    uint8_t cMax;   // 143
 };
 
 void NiNode_SaveBinary(BSRangeNodeView* node, RangeNodeStream& stream);   // NiNode::SaveBinary
@@ -198,11 +198,11 @@ void NiNode_SaveBinary(BSRangeNodeView* node, RangeNodeStream& stream);   // NiN
 void SaveBinary(BSRangeNodeView* node, RangeNodeStream& arStream)
 {
     NiNode_SaveBinary(node, arStream);
-    uint8_t cval = node->unk142;
+    uint8_t cval = node->cMin;
     RangeNodeSaveBinary(arStream, cval);
-    cval = node->unk143;
+    cval = node->cMax;
     RangeNodeSaveBinary(arStream, cval);
-    cval = node->unk141;
+    cval = node->cCurrent;
     RangeNodeSaveBinary(arStream, cval);
 }
 
@@ -395,9 +395,9 @@ public:
     void Update(NiUpdateData& kUpdateData);
 
     void* pUnknown08;
-    void* pUnknown10;
-    NiTimeController* pUnknown18;
-    NiExtraDataContainer* pUnknown20;
+    void* m_kName;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
     NiNode* m_pkParent;
     float m_kLocal[16];
     float m_kWorld[16];
@@ -469,8 +469,8 @@ public:
 
     char pad08[0x10 - 0x8];
     char name[0x142 - 0x10];        // 0x10
-    uint8_t minValue;               // 0x142
-    uint8_t maxValue;               // 0x143
+    uint8_t cMin;               // 0x142
+    uint8_t cMax;               // 0x143
 };
 
 // Parses a trailing "low-high" or single number out of the name.
@@ -504,8 +504,8 @@ void BSRangeNode::ParseNameForRanges()
         iminValue = imp_atoi(text);
         imaxValue = iminValue;
     }
-    minValue = (uint8_t)(iminValue < imaxValue ? iminValue : imaxValue);
-    maxValue = (uint8_t)(iminValue > imaxValue ? iminValue : imaxValue);
+    cMin = (uint8_t)(iminValue < imaxValue ? iminValue : imaxValue);
+    cMax = (uint8_t)(iminValue > imaxValue ? iminValue : imaxValue);
 }
 }   // namespace ns_BSRangeNode_ParseNameForRanges
 
@@ -566,10 +566,10 @@ uint8_t BSRangeNode::BSRangeNode_QCurrent() const
 // @f4 0x141cc0320  bsmain/BSRangeNode.h:58
 struct Obj {
     char m_pad[0x143];
-    unsigned char m_value;
+    unsigned char cMax;
 };
 
-void BSRangeNode_SetMax(Obj* self, unsigned char acVal) { self->m_value = acVal; }
+void BSRangeNode_SetMax(Obj* self, unsigned char acVal) { self->cMax = acVal; }
 
 // @f4 0x141cc0330  bsmain/BSRangeNode.h:56
 namespace ns_BSRangeNode_SetMin {

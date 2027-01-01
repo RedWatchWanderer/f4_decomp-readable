@@ -21,10 +21,10 @@ class QueuedFile {
 public:
     virtual void DeleteThis(uint32_t flags);
 
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
+    void IncRefCount() { _InterlockedIncrement(&iRefCount); }
     void DecRefCount()
     {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
+        uint32_t newRefCount = _InterlockedDecrement(&iRefCount);
         if (newRefCount == 0) {
             DeleteThis(1);
         }
@@ -38,7 +38,7 @@ public:
     uint64_t pRight;
     uint64_t ppRoot;
     uint64_t uiParentAndBlack;
-    long refCount;
+    long iRefCount;
     uint32_t eState;
 };
 
@@ -332,11 +332,11 @@ public:
 class FindEqualsFunctor : public FindFunctorBase<EffectItem*>
 {
 public:
-    FindEqualsFunctor(EffectItem* apTarget) : pTarget(apTarget) {}
+    FindEqualsFunctor(EffectItem* apTarget) : pLookFor(apTarget) {}
     virtual ~FindEqualsFunctor() {}
     virtual bool Matches(EffectItem* apItem);
 
-    EffectItem* pTarget;
+    EffectItem* pLookFor;
 };
 
 class MagicItem
@@ -432,12 +432,12 @@ class GetCostliestEffectFunctor : public FunctorRoot<EffectItem*>
 {
 public:
     GetCostliestEffectFunctor(MagicSystem::Delivery aeDelivery, bool abAreaOnly)
-        : pCostliest(0), iHighestCost(-1), eDelivery(aeDelivery), bAreaOnly(abAreaOnly) {}
+        : pCostliestItem(0), iMaxCost(-1), eDelivery(aeDelivery), bAreaOnly(abAreaOnly) {}
     virtual ~GetCostliestEffectFunctor() {}
     virtual BSContainer::ForEachResult operator()(EffectItem* apItem);
 
-    EffectItem* pCostliest;
-    int32_t iHighestCost;
+    EffectItem* pCostliestItem;
+    int32_t iMaxCost;
     MagicSystem::Delivery eDelivery;
     bool bAreaOnly;
 };
@@ -456,7 +456,7 @@ EffectItem* MagicItem::GetCostliestEffect(MagicSystem::Delivery aeDelivery, bool
 {
     GetCostliestEffectFunctor findHighestCost(aeDelivery, abAreaOnly);
     listOfEffects.ForEach(findHighestCost);
-    return findHighestCost.pCostliest;
+    return findHighestCost.pCostliestItem;
 }
 }   // namespace ns_MagicItem_GetCostliestEffect
 
@@ -704,11 +704,11 @@ public:
 class FindEqualsFunctor : public FindFunctorBase<EffectItem*>
 {
 public:
-    FindEqualsFunctor(EffectItem* apTarget) : pTarget(apTarget) {}
+    FindEqualsFunctor(EffectItem* apTarget) : pLookFor(apTarget) {}
     virtual ~FindEqualsFunctor() {}
     virtual bool Matches(EffectItem* apItem);
 
-    EffectItem* pTarget;
+    EffectItem* pLookFor;
 };
 
 class MagicItem
@@ -943,7 +943,7 @@ public:
 template <class T, class AllocT>
 class BSTArray : public AllocT {
 public:
-    uint32_t uiSize;
+    uint32_t iSize;
     void Clear(bool abDeallocate);
 };
 typedef BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2>::HandleEntry TargetHE;
@@ -952,7 +952,7 @@ typedef BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2>:
 template <>
 void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<48> >::Clear(bool abFreeMemory) {
     if (GetData()) {
-        uint32_t uiCount = uiSize;
+        uint32_t uiCount = iSize;
         TargetHE* pData = static_cast<TargetHE*>(GetData());
         for (uint32_t i = 0; i < uiCount; ++i) {
             pData[i].~TargetHE();
@@ -960,7 +960,7 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<48> >::Clear(bool abFreeMemor
         if (abFreeMemory) {
             Deallocate();
         }
-        uiSize = 0;
+        iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_Clear_BSModelDB_48
@@ -980,8 +980,8 @@ namespace BSResource {
 }
 struct ReleaseQueue {
     unsigned __int64 lock;
-    BSResource::EntryBase* head;
-    BSResource::EntryBase** tail;
+    BSResource::EntryBase* pHead;
+    BSResource::EntryBase** ppTail;
 };
 void BSResource_EntryQueue_Push_NiNode(ReleaseQueue* queue, BSResource::EntryBase* entry);
 struct ReleaseState {

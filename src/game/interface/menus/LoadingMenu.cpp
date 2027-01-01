@@ -67,7 +67,7 @@ namespace ns_LoadingMenu_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -79,11 +79,11 @@ bool LoadingMenu_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -128,8 +128,8 @@ public:
 // The engine's shared string.  src: PC_PDB_2019 (class name)
 class BSFixedString {
 public:
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-    const char* data;
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
+    const char* pData;
 };
 
 // What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
@@ -168,9 +168,9 @@ class IUIMessageData : public UIMessage {
 // an interior)
 class LoadingMenuData : public IUIMessageData {
 public:
-    BSFixedString eventName;      // +18
-    BGSLocation* location;        // +20
-    bool interior;                // +28
+    BSFixedString strAction;      // +18
+    BGSLocation* pLocation;        // +20
+    bool bInterior;                // +28
 };
 
 // The names of the game's menus and UI events.  src: PC_PDB_2019 (namespace name)
@@ -268,10 +268,10 @@ UI_MESSAGE_RESULTS LoadingMenu::ProcessMessage(UIMessage& arMessage)
         if (!menuObj.IsUndefined() && arMessage.Menu == InterfaceStrings::QLoadingMenu()) {
             if (arMessage.QData()) {
                 LoadingMenuData* ploadingData = static_cast<LoadingMenuData*>(arMessage.QData());
-                if (ploadingData->eventName == InterfaceStrings::QLoadingMenuNewLocation() && !pLoadLocation && !LoadingMenu_bLoadingToNewGame_S
+                if (ploadingData->strAction == InterfaceStrings::QLoadingMenuNewLocation() && !pLoadLocation && !LoadingMenu_bLoadingToNewGame_S
                     && !bLoadScreenShown) {
-                    pLoadLocation = ploadingData->location;
-                    bLoadingIntoInterior = ploadingData->interior;
+                    pLoadLocation = ploadingData->pLocation;
+                    bLoadingIntoInterior = ploadingData->bInterior;
                 }
                 if (!bLoadScreenShown) {
                     PopulateLoadScreens();
@@ -343,7 +343,7 @@ public:
         TESBoundObject *pLoadNIF;
         short sRotationMin;
         short sRotationMax;
-        TESModel Model;
+        TESModel CameraPath;
         BGSTransform *pTransform;
         float fMinZoom;
         float fMaxZoom;
@@ -354,7 +354,7 @@ public:
     const BGSTransform *GetTransform() const { return pLoadNIFData ? pLoadNIFData->pTransform : 0; }
     float GetMinZoom() const { return pLoadNIFData ? pLoadNIFData->fMinZoom : -1.0f; }
     float GetMaxZoom() const { return pLoadNIFData ? pLoadNIFData->fMaxZoom : 1.0f; }
-    const TESModel *GetModelOverride() const { return pLoadNIFData ? &pLoadNIFData->Model : 0; }
+    const TESModel *GetModelOverride() const { return pLoadNIFData ? &pLoadNIFData->CameraPath : 0; }
     float GetMinRotation() const { return pLoadNIFData ? (float)pLoadNIFData->sRotationMin : -180.0f; }
     float GetMaxRotation() const { return pLoadNIFData ? (float)pLoadNIFData->sRotationMax : 180.0f; }
     bool GetAllowRotation() const { return !((iFormFlags >> 15) & 1); }
@@ -639,16 +639,16 @@ struct NiPoint4 {
 };
 namespace BSGraphics {
 struct FogStateType {
-  NiPoint4 rangeData;
-  NiColor nearLowColor;
-  float power;
-  NiColor nearHighColor;
-  float clamp;
-  NiColor farLowColor;
-  float highDensityScale;
-  NiColor farHighColor;
+  NiPoint4 RangeData;
+  NiColor NearLowColor;
+  float Power;
+  NiColor NearHighColor;
+  float Clamp;
+  NiColor FarLowColor;
+  float HighDensityScale;
+  NiColor FarHighColor;
   float padding;
-  NiPoint4 highLowRangeData;
+  NiPoint4 HighLowRangeData;
 };
 class State {
 public:
@@ -757,12 +757,12 @@ void LoadingMenu::Render() {
   }
   BSGraphics::FogStateType fst;
   memset(&fst, 0, sizeof(fst));
-  fst.rangeData.x = 1.0e9f;
-  fst.rangeData.y = 1.0e9f;
-  fst.rangeData.z = 0.0f;
-  fst.rangeData.w = 1.0f;
-  fst.highLowRangeData.x = fst.highLowRangeData.y = fst.highLowRangeData.z =
-      fst.highLowRangeData.w = 0.0f;
+  fst.RangeData.x = 1.0e9f;
+  fst.RangeData.y = 1.0e9f;
+  fst.RangeData.z = 0.0f;
+  fst.RangeData.w = 1.0f;
+  fst.HighLowRangeData.x = fst.HighLowRangeData.y = fst.HighLowRangeData.z =
+      fst.HighLowRangeData.w = 0.0f;
   BSGraphics_gState.FogState = fst;
   BSDFCompositeShaderEnvmapAccumulator::CopyPendingTexturesToArray();
   if (LoadingMenu_bSetToSpinnerOnly_S) {
@@ -1129,7 +1129,7 @@ extern float fLoadingModel_MinScreenThresholdX_uValue_str;
 struct Source
 {
     char pad00[0x1b8];
-    volatile float offset;
+    volatile float HorizontalBound;
 };
 
 struct Inner
@@ -1147,8 +1147,8 @@ void NiCamera_WorldPtToScreenPtNoClip(void* camera, const NiPoint3* point, float
 
 struct LoadingProbe
 {
-    NiPoint3* position;
-    Source* source;
+    NiPoint3* testPt;
+    Source* __this;
     Holder* holder;
 
     int LoadingMenu_lambda_bb8dd456_operator_call(float a2);
@@ -1156,10 +1156,10 @@ struct LoadingProbe
 
 int LoadingProbe::LoadingMenu_lambda_bb8dd456_operator_call(float self)
 {
-    float offset = self + source->offset;
-    float extentY = position->y;
-    float extentX = offset + position->x;
-    float extentZ = position->z;
+    float offset = self + __this->HorizontalBound;
+    float extentY = testPt->y;
+    float extentX = offset + testPt->x;
+    float extentZ = testPt->z;
 
     NiPoint3 extentTest;
     extentTest.y = extentY;
@@ -1269,7 +1269,7 @@ namespace ns_LoadingMenu_lambda_3b5c02a5_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1281,11 +1281,11 @@ bool LoadingMenu_lambda_3b5c02a5_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1632,19 +1632,19 @@ namespace ns_QuickSort_TESLoadScreen_LoadScreenSortFunc_BSTArrayHeapAllocator {
 struct SortContext;
 
 // Array sorted in place by index range.
-struct SortArray
+struct BSTArray_TESLoadScreen_ptr
 {
     uint8_t pad00[0x10];
-    uint32_t size;  // 0x10
+    uint32_t iSize;  // 0x10
 };
 
-uint32_t ArrayPartitionRecursive_TESLoadScreen(SortArray* array, SortContext* context, uint32_t low, uint32_t high);
-void ArrayQuickSortRecursive_TESLoadScreen(SortArray* array, SortContext* context, uint32_t low, uint32_t high);
+uint32_t ArrayPartitionRecursive_TESLoadScreen(BSTArray_TESLoadScreen_ptr* array, SortContext* context, uint32_t low, uint32_t high);
+void ArrayQuickSortRecursive_TESLoadScreen(BSTArray_TESLoadScreen_ptr* array, SortContext* context, uint32_t low, uint32_t high);
 
 // Sorts the whole array: one quick sort step, then the halves through the recursive routine.
-void QuickSort_TESLoadScreen_LoadScreenSortFunc_BSTArrayHeapAllocator(SortArray* arArray, SortContext* arFunctor)
+void QuickSort_TESLoadScreen_LoadScreenSortFunc_BSTArrayHeapAllocator(BSTArray_TESLoadScreen_ptr* arArray, SortContext* arFunctor)
 {
-    uint32_t size = arArray->size;
+    uint32_t size = arArray->iSize;
     if (size > 1)
     {
         uint32_t low = 0;
@@ -1654,7 +1654,7 @@ void QuickSort_TESLoadScreen_LoadScreenSortFunc_BSTArrayHeapAllocator(SortArray*
             uint32_t pivot = ArrayPartitionRecursive_TESLoadScreen(arArray, arFunctor, low, high);
             if (pivot)
                 ArrayQuickSortRecursive_TESLoadScreen(arArray, arFunctor, low, pivot - 1);
-            if (pivot < arArray->size - 1)
+            if (pivot < arArray->iSize - 1)
                 ArrayQuickSortRecursive_TESLoadScreen(arArray, arFunctor, pivot + 1, high);
         }
     }
@@ -1843,23 +1843,23 @@ Registration* TMenuFactory_LoadingMenu_g_pLoadingMenuNameA_ctor(Registration* re
 
 // @f4 0x14129b6e0
 namespace ns_BSScrapArray_TESLoadScreen_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSScrapArray_TESLoadScreen_ptr {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSScrapArray_TESLoadScreen_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSScrapArray_TESLoadScreen_ptr* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSScrapArray_TESLoadScreen_dtor()
+void BSScrapArray_TESLoadScreen_ptr::BSScrapArray_TESLoadScreen_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -1869,23 +1869,23 @@ void AllocatorArray::BSScrapArray_TESLoadScreen_dtor()
 
 // @f4 0x14129b710  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_TESLoadScreen_ptr_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_TESLoadScreen_BSScrapArrayAllocator_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_TESLoadScreen_ptr_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_TESLoadScreen_BSScrapArrayAllocator_dtor()
+void BSTArray_TESLoadScreen_ptr_BSScrapArrayAllocator::BSTArray_TESLoadScreen_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -1920,14 +1920,14 @@ void TESLoadScreenPtrArray::BSTArray_TESLoadScreen_BSTArrayHeapAllocator_dtor()
 
 // @f4 0x14129b7c0  game/interface/menus/LoadingMenu.cpp:600
 namespace ns_CollectGoodLoadingScreensFunctor_operator_call {
-struct BSScrapArray_TESLoadScreen { char pad00[0x8]; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
-struct BSTArray_TESLoadScreen { void* pBuffer; unsigned int iAllocSize; };   // the members used here
+struct BSScrapArray_TESLoadScreen_ptr { char pad00[0x8]; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+struct BSTArray_TESLoadScreen_ptr { void* pBuffer; unsigned int iAllocSize; };   // the members used here
 struct CollectGoodLoadingScreensFunctor   // the members used here
 {
     char pad00[0x8];
     unsigned int* rNumNonDefaultScreens;   // 0x08
-    BSScrapArray_TESLoadScreen* rArtScreensA;   // 0x10
-    BSTArray_TESLoadScreen* rValidScreensA;   // 0x18
+    BSScrapArray_TESLoadScreen_ptr* rArtScreensA;   // 0x10
+    BSTArray_TESLoadScreen_ptr* rValidScreensA;   // 0x18
     unsigned int uiArtNonDefault;   // 0x20
 };
 
@@ -1952,7 +1952,7 @@ int CollectGoodLoadingScreensFunctor_operator_call(CollectGoodLoadingScreensFunc
     unsigned char defaultLoadScreen;
     __int64 v1037;
     __int64 v1038;
-    BSScrapArray_TESLoadScreen* v1039;
+    BSScrapArray_TESLoadScreen_ptr* v1039;
     __int64 v1040;
     __int64 v1041;
     unsigned int v1042;
@@ -1963,7 +1963,7 @@ int CollectGoodLoadingScreensFunctor_operator_call(CollectGoodLoadingScreensFunc
     __int64 v1059;
     __int64 v1060;
     __int64 v1061;
-    BSScrapArray_TESLoadScreen* v1062;
+    BSScrapArray_TESLoadScreen_ptr* v1062;
     __int64 v1063;
 
     unsigned int v1065;
@@ -1973,7 +1973,7 @@ int CollectGoodLoadingScreensFunctor_operator_call(CollectGoodLoadingScreensFunc
     __int64 v1081;
     __int64 v1082;
     __int64 v1083;
-    BSTArray_TESLoadScreen* v1084;
+    BSTArray_TESLoadScreen_ptr* v1084;
     __int64 v1085;
     __int64 v1086;
     unsigned int v1087;

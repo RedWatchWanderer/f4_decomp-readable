@@ -243,15 +243,15 @@ public:
     T entries[N];
     Page *next;
   };
-  Page *head;
+  Page *pHead;
   Page **next;
   Page *tail;
-  Page *freePages;
-  T *endPos;
-  T *beginPos;
+  Page *pAvail;
+  T *pCurrAddPos;
+  T *pCurrHeadPos;
   unsigned size;
   BSTObjectArena()
-      : head(0), next(&head), tail(0), freePages(0), endPos(0), beginPos(0),
+      : pHead(0), next(&pHead), tail(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0),
         size(0) {}
   ~BSTObjectArena();
   struct Iterator {
@@ -269,13 +269,13 @@ public:
     }
   };
   Iterator end() const {
-    T *current = endPos;
+    T *current = pCurrAddPos;
     if (tail && current >= tail->entries + N && tail->next)
       current = tail->next->entries;
     return Iterator(current, 0);
   }
   Iterator begin() const {
-    return beginPos == endPos ? end() : Iterator(head ? beginPos : 0, head);
+    return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? pCurrHeadPos : 0, pHead);
   }
   bool empty() const { return size == 0; }
   bool IsInArray(const T &item) const {
@@ -297,9 +297,9 @@ struct BoneCollector {
 extern void BipedAnim_ForEachBipedObject_lambda_5e79b155(BipedAnim *, const BoneCollector &);
 class BSFlattenedBoneRef {
 public:
-  NiPointer<NiAVObject> spObject;
-  int iIndex;
-  BSFlattenedBoneRef() : iIndex(-1) {}
+  NiPointer<NiAVObject> spBaseObj;
+  int iBone;
+  BSFlattenedBoneRef() : iBone(-1) {}
 };
 class BSFlattenedBoneTree {
 public:
@@ -332,8 +332,8 @@ bool CullBoneHelper(TESObjectREFR &arRefrToCullFor, const BSFixedString &arBoneN
   for (unsigned i = 0; i < refr3DA.size; ++i) {
     BSFlattenedBoneRef boneRef;
     if (BSFlattenedBoneTree::GetBoneByName(refr3DA[i], arBoneName, boneRef) &&
-        boneRef.iIndex < 0) {
-      NiAVObject *object = boneRef.spObject;
+        boneRef.iBone < 0) {
+      NiAVObject *object = boneRef.spBaseObj;
       NiPointer<NiAVObject> parent(object->m_parent);
       bool found = false;
       while (parent && !found) {

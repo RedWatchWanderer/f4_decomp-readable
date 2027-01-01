@@ -295,8 +295,8 @@ public:
 
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pManagerLocks;
+    uint64_t pImage;
     ImageSize ImgSize;
 };
 
@@ -324,7 +324,7 @@ namespace GFx {
 class ImageCreateInfo {
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pHeap;
     unsigned int Use;
 };
 
@@ -345,11 +345,11 @@ class BSScaleformImageLoader : public Scaleform::GFx::ImageCreator {
 public:
     class TextureEntry {
     public:
-        TextureEntry() : unk08(0), uiRefCount(0) {}
+        TextureEntry() : pGamebryoTexture(0), uiUseCount(0) {}
 
-        Scaleform::Ptr<Scaleform::Render::Texture> spTexture;
-        uint64_t unk08;
-        unsigned int uiRefCount;
+        Scaleform::Ptr<Scaleform::Render::Texture> spScaleformTexture;
+        uint64_t pGamebryoTexture;
+        unsigned int uiUseCount;
     };
 
     virtual Scaleform::Render::Image* LoadProtocolImage(const Scaleform::GFx::ImageCreateInfo& info, const Scaleform::String& url);
@@ -369,7 +369,7 @@ Scaleform::Render::Image* BSScaleformImageLoader::LoadProtocolImage(const Scalef
         BSCRC32::GenerateCRC(uicrc, texURL.ToCStr(), BSCRC32::kForceLower, 0);
         TextureEntry textureData;
         if (TextureDataMap.GetAt(uicrc, textureData)) {
-            Scaleform::Render::Texture* ptexture = textureData.spTexture.pObject;
+            Scaleform::Render::Texture* ptexture = textureData.spScaleformTexture.pObject;
             pimage = new Scaleform::Render::TextureImage(ptexture->GetFormat(), ptexture->GetSize(), info.Use | 0x100, ptexture, pTextureManager);
         }
     }
@@ -655,10 +655,10 @@ class BSScaleformImageLoader : public Scaleform::GFx::ImageCreator {
 public:
     class TextureEntry {
     public:
-        TextureEntry() : unk08(0), uiRefCount(0) {}
-        Scaleform::Ptr<Scaleform::Render::Image> spImage;
-        uint64_t unk08;
-        unsigned int uiRefCount;
+        TextureEntry() : pGamebryoTexture(0), uiUseCount(0) {}
+        Scaleform::Ptr<Scaleform::Render::Image> spScaleformTexture;
+        uint64_t pGamebryoTexture;
+        unsigned int uiUseCount;
     };
 
     void RemoveTexture(BSScaleformExternalTexture& arTexture);
@@ -676,7 +676,7 @@ void BSScaleformImageLoader::RemoveTexture(BSScaleformExternalTexture& arTexture
         BSCRC32::GenerateCRC(uicrc, pname, BSCRC32::kForceLower, 0);
         TextureEntry textureData;
         if (TextureDataMap.GetAt(uicrc, textureData)) {
-            if (--textureData.uiRefCount == 0)
+            if (--textureData.uiUseCount == 0)
                 TextureDataMap.RemoveAt(uicrc);
             else
                 TextureDataMap.SetAt(uicrc, textureData);

@@ -25,7 +25,7 @@ public:
 
 struct GlobalTransitionData {
     char pad00[0x50];
-    hkPointerMap<int, hkbStateMachine*> m_stateMachineIdToStateMachineMap;   // 0x50
+    hkPointerMap<int, hkbStateMachine*> m_idToStateMachineTemplateMap;   // 0x50
 };
 
 class hkbBehaviorGraph {
@@ -157,7 +157,7 @@ private:
         {
             const hkbStateMachine* sm = (ref.m_stateMachineId == -1)
                 ? this
-                : rootBehavior->m_globalTransitionData->m_stateMachineIdToStateMachineMap.getWithDefault(hkUint16(ref.m_stateMachineId), 0);
+                : rootBehavior->m_globalTransitionData->m_idToStateMachineTemplateMap.getWithDefault(hkUint16(ref.m_stateMachineId), 0);
             return sm->m_wildcardTransitions->m_transitions[ref.m_transitionIndex];
         }
         return m_states[ref.m_fromStateIndex]->m_transitions->m_transitions[ref.m_transitionIndex];

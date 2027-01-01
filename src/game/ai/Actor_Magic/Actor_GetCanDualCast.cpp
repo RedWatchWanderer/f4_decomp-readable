@@ -104,13 +104,13 @@ public:
     BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData);
     ~BGSObjectInstance()
     {
-        TBO_InstanceData* pData = pInstanceData;
+        TBO_InstanceData* pData = spInstanceData;
         if (pData && _InterlockedDecrement(reinterpret_cast<long*>(&pData->uiRefCount)) == 0)
             delete pData;
     }
 
     TESForm* pObject;
-    TBO_InstanceData* pInstanceData;
+    TBO_InstanceData* spInstanceData;
 };
 
 // src: PC_PDB_2019 0x140560d00

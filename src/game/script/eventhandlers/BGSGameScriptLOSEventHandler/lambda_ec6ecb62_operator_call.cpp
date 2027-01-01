@@ -265,7 +265,7 @@ struct EventOwner
 // The event lambda's captures
 struct EventClosure
 {
-	EventOwner* pOwner;
+	EventOwner* __this;
 
 	void BGSGameScriptLOSEventHandler_lambda_ec6ecb62_operator_call(const ObjectPtr& apObject, bool abHasLOS, void* apSource, void* apTarget) const;
 };
@@ -275,7 +275,7 @@ void EventClosure::BGSGameScriptLOSEventHandler_lambda_ec6ecb62_operator_call(co
 {
 	ArgsClosure kArgs = { &apSource, (void*)this, &apTarget };
 	ScrapFunction kFunc(kArgs, BSTThreadScrapSTLAllocator<void>());
-	BSScript::IVirtualMachine* pVM = pOwner->pVM;
+	BSScript::IVirtualMachine* pVM = __this->pVM;
 	BSTSmartPointer<BSScript::IStackCallbackFunctor> spCallback;
 	pVM->DispatchMethodCall(apObject, *(abHasLOS ? &sOnGainLOSEvent : &sOnLostLOSEvent), kFunc, spCallback);
 }

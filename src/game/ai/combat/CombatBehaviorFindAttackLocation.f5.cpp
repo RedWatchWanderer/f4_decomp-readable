@@ -133,15 +133,15 @@ struct ActorSource {
   ActorHandle handle;
   ActorSource(Actor *ptr, const ActorHandle &h) : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.iBits) {
-      BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(source.handle, held);
-      actor = held.m_pObject;
+      BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(source.handle, spObject);
+      pObject = spObject.m_pObject;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -291,7 +291,7 @@ struct NodeMap {
 class CombatNavmeshSearch;
 class CombatPathingGoalPolicyFindAttackLocation {
 public:
-  CombatNavmeshSearch* pRequest;
+  CombatNavmeshSearch* pSearch;
   char searchState[0x20];
   NiPointer<CombatAimController> spAimController;
   CombatRange OptimalRange, MaximumRange;
@@ -300,7 +300,7 @@ public:
   NodeMap nodes;
   CombatPathingGoalPolicyFindAttackLocation(CombatAimController *apAimController, const CombatRange &arOptimalRange,
                                             const CombatRange &arMaximumRange)
-      : pRequest(0), spAimController(apAimController), OptimalRange(arOptimalRange), MaximumRange(arMaximumRange),
+      : pSearch(0), spAimController(apAimController), OptimalRange(arOptimalRange), MaximumRange(arMaximumRange),
         spAttacker(0), spTarget(0) {
     LOSLocationOffset.x = NiPoint3_ZERO.x;
     LOSLocationOffset.y = NiPoint3_ZERO.y;
@@ -341,13 +341,13 @@ template <class Goal, class Search> struct CombatPathRequestGeneric {
 typedef CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>
     PathRequest;
 struct CombatPathDestinationLocation {
-  BGSWorldLocation Location;
+  BGSWorldLocation Destination;
   float fRadius;
   CombatPathDestinationLocation(const NiPoint3 &arPoint, TESForm *apSpace, const float &afRadius) {
-    Location.Point.x = arPoint.x;
-    Location.Point.y = arPoint.y;
-    Location.Point.z = arPoint.z;
-    Location.pSpace = apSpace;
+    Destination.Point.x = arPoint.x;
+    Destination.Point.y = arPoint.y;
+    Destination.Point.z = arPoint.z;
+    Destination.pSpace = apSpace;
     fRadius = afRadius;
   }
 };
@@ -374,9 +374,9 @@ public:
 // src: PC_PDB_2019 0x141108670
 void CombatBehaviorFindAttackLocation::Enter() {
   CombatController *pController = CurrentController();
-  ActorRef spattacker(ActorSource(pController->spCachedAttacker, ActorHandle(pController->hAttacker)));
+  CombatHandlePtr_Actor spattacker(ActorSource(pController->spCachedAttacker, ActorHandle(pController->hAttacker)));
   pController = CurrentController();
-  ActorRef sptarget(ActorSource(pController->spCachedTarget, ActorHandle(pController->hTarget)));
+  CombatHandlePtr_Actor sptarget(ActorSource(pController->spCachedTarget, ActorHandle(pController->hTarget)));
 
   NiPoint3 targetLocation;
   targetLocation.x = NiPoint3_ZERO.x;
@@ -393,25 +393,25 @@ void CombatBehaviorFindAttackLocation::Enter() {
     CombatRange optimalRange(0.0f, Min(pController->pCombatInventory->GetClampedOptimalMaxRange(),
                                        pController->pCombatInventory->GetMaxRange()));
     CombatPathingGoalPolicyFindAttackLocation findAttackLocationGoal(spAim.m_pObject, optimalRange, maximumRange);
-    CombatPathDestinationLocation findAttackLocationDestination(targetLocation, sptarget.actor->GetSpace(),
+    CombatPathDestinationLocation findAttackLocationDestination(targetLocation, sptarget.pObject->GetSpace(),
                                                                 CombatPath_SMALL_RADIUS);
     CombatFlagsT<__int64> parameters;
     parameters.Flags = 0x300008004 |
                        ((unsigned __int64)(unsigned int)fCombatFindAttackLocationFindPartnerDistance.uValue.f << 48);
     CombatPath *pPath =
-        CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindAttackLocation(spattacker.actor, PathRequest(findAttackLocationGoal, CombatPathingSearchPolicyStandard()),
+        CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindAttackLocation(spattacker.pObject, PathRequest(findAttackLocationGoal, CombatPathingSearchPolicyStandard()),
                       findAttackLocationDestination, parameters);
     spPath = pPath;
     CombatPath *pCurrentPath = spPath.m_pObject;
-    CombatPath_SetSearchRadius(pCurrentPath, CombatAIFormulas::CalcFindAttackLocationSearchDistance(spattacker.actor));
+    CombatPath_SetSearchRadius(pCurrentPath, CombatAIFormulas::CalcFindAttackLocationSearchDistance(spattacker.pObject));
     spPath->GetPathingRequest()->Flags |= 0x10;
     float fAvoidCost = fCombatFindAttackLocationAvoidTargetCost.uValue.f;
     float fAvoidRadius = fCombatFindAttackLocationAvoidTargetRadius.uValue.f;
-    spPath->AddAvoidNode(BSPathingAvoidNode(targetLocation, sptarget.actor->GetRadius() + fAvoidRadius, fAvoidCost));
+    spPath->AddAvoidNode(BSPathingAvoidNode(targetLocation, sptarget.pObject->GetRadius() + fAvoidRadius, fAvoidCost));
     spPath->Start();
     spAimController = new CombatAimController(
         CurrentController(), CombatAimController::LOW,
-        NiPoint3(targetLocation.x, targetLocation.y, spattacker.actor->DoGetLookingHeight() + targetLocation.z));
+        NiPoint3(targetLocation.x, targetLocation.y, spattacker.pObject->DoGetLookingHeight() + targetLocation.z));
     spAimController->CheckUpdate();
     float fInterval = fCombatFindAttackLocationCheckLOSInitialTime.uValue.f;
     CheckLOSTimer.fStartTime = AITimer_fTimer;
@@ -481,9 +481,9 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
   return spSmartPointerOut != 0;
 }
 
-struct CombatPathFlag {
+struct CombatFlagsT_int64 {
   __int64 iFlags;
-  CombatPathFlag(__int64 f) : iFlags(f) {}
+  CombatFlagsT_int64(__int64 f) : iFlags(f) {}
 };
 template <class T> class CombatFlagsT {
 public:
@@ -544,20 +544,20 @@ struct ActorSource {
     handle.iBits = (cached ? BSUntypedPointerHandle_21_5_hNull : fallback).iBits;
   }
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.iBits) {
-      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, held);
-      actor = held;
+      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, spObject);
+      pObject = spObject;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
-  explicit ActorRef(ActorHandle handle) {
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, held);
-    actor = held;
+  explicit CombatHandlePtr_Actor(ActorHandle handle) {
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, spObject);
+    pObject = spObject;
   }
 };
 
@@ -616,9 +616,9 @@ static inline CombatController *GetController() {
 // src: PC_PDB_2019 0x141108f80
 void CombatBehaviorFindAllyAttackLocation::Enter() {
   CombatController *controller = GetController();
-  ActorRef spattacker(ActorSource(controller->spCachedAttacker, ActorHandle(controller->hAttacker)));
+  CombatHandlePtr_Actor spattacker(ActorSource(controller->spCachedAttacker, ActorHandle(controller->hAttacker)));
   controller = GetController();
-  ActorRef sptarget(ActorSource(controller->spCachedTarget, ActorHandle(controller->hTarget)));
+  CombatHandlePtr_Actor sptarget(ActorSource(controller->spCachedTarget, ActorHandle(controller->hTarget)));
   AllyLocations allyLocationArray;
   controller = GetController();
   CombatGroup *group = controller->pCombatGroup;
@@ -628,16 +628,16 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
     float maxRange = controller->pCombatInventory->fMaxRange;
     if (maxRange >= detectionRange)
       maxRange = detectionRange;
-    float fattackerRadius = Actor_GetRadius(spattacker.actor);
-    float speed = CombatPath_CalculateSpeed_Actor(spattacker.actor, ::CombatPath::SPEED_RUN);
+    float fattackerRadius = Actor_GetRadius(spattacker.pObject);
+    float speed = CombatPath_CalculateSpeed_Actor(spattacker.pObject, ::CombatPath::SPEED_RUN);
     BGSWorldLocation attackerWorldLoc;
-    TESObjectREFR_GetWorldLocation(spattacker.actor, &attackerWorldLoc);
+    TESObjectREFR_GetWorldLocation(spattacker.pObject, &attackerWorldLoc);
     BGSWorldLocation targetWorldLoc;
-    TESObjectREFR_GetWorldLocation(sptarget.actor, &targetWorldLoc);
+    TESObjectREFR_GetWorldLocation(sptarget.pObject, &targetWorldLoc);
     if (CombatController_CheckMovement_BGSWorldLocation(controller, targetWorldLoc, maxRange)) {
       for (unsigned i = 0; i < group->MemberArray.size; ++i) {
-        ActorRef spmember(group->GetMember(i).hActor);
-        Actor *member = spmember.actor;
+        CombatHandlePtr_Actor spmember(group->GetMember(i).hActor);
+        Actor *member = spmember.pObject;
         if (!member)
           continue;
         BGSWorldLocation memberWorldLoc;
@@ -649,7 +649,7 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
           continue;
         if (!(member->pCombatController &&
               controller->pCombatState->bTarget360LOS) &&
-            !Actor_Request360LOS(member, sptarget.actor, DETECTION_PRIORITY_VERY_LOW))
+            !Actor_Request360LOS(member, sptarget.pObject, DETECTION_PRIORITY_VERY_LOW))
           continue;
         if (!CombatController_CheckMovement_BGSWorldLocation(GetController(), memberWorldLoc, 0))
           continue;
@@ -665,7 +665,7 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
   }
   if (allyLocationArray.size) {
     spPath =
-        CombatPathUtilities_CreatePath_BSScrapArray_BSTTuple(spattacker.actor, allyLocationArray, CombatPathFlag(5));
+        CombatPathUtilities_CreatePath_BSScrapArray_BSTTuple(spattacker.pObject, allyLocationArray, CombatFlagsT_int64(5));
     spPath->Start();
     float interval = fCombatFindAttackLocationCheckLOSInitialTime_uValue_str;
     CheckLOSTimer.fStartTime = AITimer_fTimer;
@@ -700,25 +700,25 @@ extern SettingT<GameSettingCollection> fCombatFindAttackLocationMinimumDistance;
 
 
 struct BSFastNavmeshTriHandle {
-    BSNavmesh* mesh;
-    unsigned short triangle;
+    BSNavmesh* pNavMesh;
+    unsigned short usTriangle;
 
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& src) : mesh(src.mesh), triangle(src.triangle) {}
+    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& src) : pNavMesh(src.pNavMesh), usTriangle(src.usTriangle) {}
 };
 
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-    int edge;
+    int iEdgeIndex;
 
     BSFastNavmeshEdgeHandle(const BSFastNavmeshTriHandle& tri, int index)
-        : BSFastNavmeshTriHandle(tri), edge(index) {}
+        : BSFastNavmeshTriHandle(tri), iEdgeIndex(index) {}
 };
 
 struct BSFastNavmeshTriLocation {
     BSFastNavmeshTriHandle handle;
-    NiPoint3 point;
+    NiPoint3 Location;
 
     BSFastNavmeshTriLocation(const BSFastNavmeshTriHandle& tri, const NiPoint3& pos)
-        : handle(tri), point(pos) {}
+        : handle(tri), Location(pos) {}
 };
 
 template<class T> class CombatFlagsT {
@@ -797,13 +797,13 @@ extern "C" CombatThreatMap* BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 class CombatPathingRequest {
 public:
     unsigned char requestState[0x10];
-    BSPathingLocation start;
+    BSPathingLocation Start_Location;
     unsigned char constraints[0x80];
-    float radius;
+    float ActorAttributes_fRadius;
     unsigned char actorData[0x18];
-    unsigned char traversalFlags;
+    unsigned char ActorAttributes_ucTraversalFlags;
     unsigned char pathData[0x63];
-    ActorHandle actor;
+    ActorHandle hActor;
 
     float GetSpeed() const;
 };
@@ -811,20 +811,20 @@ public:
 template<class Node, class Edge>
 class AStarNode {
 public:
-    float cost;
-    float heuristic;
-    Node node;
-    Edge parentLink;
-    uint64_t key;
-    AStarNode* parent;
+    float fCost;
+    float fHeuristic;
+    Node NodeData;
+    Edge ParentLink;
+    uint64_t iKey;
+    AStarNode* pParentAStarNode;
 };
 
 class CombatNavmeshSearch {
 public:
     unsigned char searchState[0x118];
-    const AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* fallback;
+    const AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* pLastSearchedNode;
     unsigned char policyState[0x50];
-    CombatPathingRequest* request;
+    CombatPathingRequest* spRequest;
 };
 
 struct AttackLocationChecks {
@@ -985,8 +985,8 @@ protected:
 };
 
 struct CombatRange {
-    float minimum;
-    float maximum;
+    float fMinRange;
+    float fMaxRange;
 };
 
 class CombatPathingGoalPolicyFindAttackLocation : public CombatPathingGoalPolicyLocation {
@@ -1006,7 +1006,7 @@ class CombatPathingGoalPolicyFindAttackLocation : public CombatPathingGoalPolicy
     {
         const NiPoint3 delta = point - target;
         const float distance = delta.Dot(delta);
-        return distance >= Square(MaximumRange.minimum) && distance <= Square(MaximumRange.maximum);
+        return distance >= Square(MaximumRange.fMinRange) && distance <= Square(MaximumRange.fMaxRange);
     }
 
     // Q14: Build the firing position before the target lookup.
@@ -1033,21 +1033,21 @@ CombatPathingGoalPolicy::RESULT CombatPathingGoalPolicyFindAttackLocation::IsGoa
 
     switch (arNode.ucGoalIndex) {
     case CombatNavmeshSearchNode::CheckRange:
-        if (search->fallback->parent) {
-            const NiPoint3 delta = tri.point - search->request->start.Location;
+        if (search->pLastSearchedNode->pParentAStarNode) {
+            const NiPoint3 delta = tri.Location - search->spRequest->Start_Location.Location;
             const float distance = delta.Dot(delta);
             if (distance > Square(fCombatFindAttackLocationMinimumDistance.Float()))
-                result = InRange(tri.point) ? Candidate : ContinueSearch;
+                result = InRange(tri.Location) ? Candidate : ContinueSearch;
         }
         break;
 
     case CombatNavmeshSearchNode::CheckAttack: {
         NiPoint3 exitLocation;
         bool useExit = false;
-        if (tri.point.z - target.z > fCombatFindAttackLocationLedgeHeight.Float()) {
-            const int edge = tri.handle.mesh->FindExitEdge(tri.handle.triangle, tri.point, target, exitLocation);
+        if (tri.Location.z - target.z > fCombatFindAttackLocationLedgeHeight.Float()) {
+            const int edge = tri.handle.pNavMesh->FindExitEdge(tri.handle.usTriangle, tri.Location, target, exitLocation);
             if (edge >= 0) {
-                const unsigned char flags = search->request->traversalFlags;
+                const unsigned char flags = search->spRequest->ActorAttributes_ucTraversalFlags;
                 if (!CombatUtilities::CanTraverseEdge(BSFastNavmeshEdgeHandle(tri.handle, edge), flags))
                     useExit = true;
             }
@@ -1056,18 +1056,18 @@ CombatPathingGoalPolicy::RESULT CombatPathingGoalPolicyFindAttackLocation::IsGoa
         ScopedPathingLocation pathLocation(useExit
             ? PathingTemporary().Init(BSFastNavmeshTriLocation(tri.handle, exitLocation))
             : PathingTemporary().Init(tri));
-        CombatPathingRequest* request = search->request;
-        if (CombatUtilities::FindValidNavmeshLocation(pathLocation, request->radius, request->traversalFlags, pathLocation)) {
+        CombatPathingRequest* request = search->spRequest;
+        if (CombatUtilities::FindValidNavmeshLocation(pathLocation, request->ActorAttributes_fRadius, request->ActorAttributes_ucTraversalFlags, pathLocation)) {
             const unsigned key = CalculateKey(pathLocation.Location);
             // Q14: Keep the key passed by reference to the table separate from the hash input.
             const unsigned uikey = key;
             if (!NodeMap.QContainsKey(key) && BSTSingletonSDMBase_pinstanceS_CombatPositionMap->CheckLOF(spAttacker, pathLocation.Location)) {
-                request = search->request;
+                request = search->spRequest;
                 // Q14: Capture the cost and actor data before the speed query.
                 const float cost = arNode.fDistance;
                 CombatThreatMap* threats = BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
-                const float radius = request->radius;
-                const ActorHandle handle = request->actor;
+                const float radius = request->ActorAttributes_fRadius;
+                const ActorHandle handle = request->hActor;
                 if (!threats->CheckArrival(handle, pathLocation.Location, radius, cost / request->GetSpeed())) {
                     AttackLocationChecks checks;
                     if (spAimController->CheckLocation(checks, pathLocation.Location)) {

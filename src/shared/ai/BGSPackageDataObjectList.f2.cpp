@@ -12,41 +12,41 @@
 
 // @f4 0x1406ae9e0  shared/ai/BGSPackageDataObjectList.cpp:83
 namespace ns_ObjectListItem_operator_gt {
-struct TargetStruct
+struct ObjectListItem
 {
     uint8_t unk00[0x24];
-    uint32_t unk24;
-    float unk28;
+    uint32_t uiAcquireType;
+    float fSortDist;
 };
 
-extern "C" bool ObjectListItem_operator_gt(TargetStruct* self, TargetStruct* arThat)
+extern "C" bool ObjectListItem_operator_gt(ObjectListItem* self, ObjectListItem* arThat)
 {
-    if (self->unk24 == arThat->unk24)
+    if (self->uiAcquireType == arThat->uiAcquireType)
     {
-        return (arThat->unk28 < self->unk28);
+        return (arThat->fSortDist < self->fSortDist);
     }
 
-    return (self->unk24 > arThat->unk24);
+    return (self->uiAcquireType > arThat->uiAcquireType);
 }
 }   // namespace ns_ObjectListItem_operator_gt
 
 // @f4 0x1406aea10  shared/ai/BGSPackageDataObjectList.cpp:94
 namespace ns_ObjectListItem_operator_ge {
-struct TargetStruct
+struct ObjectListItem
 {
     uint8_t unk00[0x24];
-    uint32_t unk24;
-    float unk28;
+    uint32_t uiAcquireType;
+    float fSortDist;
 };
 
-extern "C" bool ObjectListItem_operator_ge(TargetStruct* self, TargetStruct* arThat)
+extern "C" bool ObjectListItem_operator_ge(ObjectListItem* self, ObjectListItem* arThat)
 {
-    if (self->unk24 == arThat->unk24)
+    if (self->uiAcquireType == arThat->uiAcquireType)
     {
-        return (arThat->unk28 <= self->unk28);
+        return (arThat->fSortDist <= self->fSortDist);
     }
 
-    return (self->unk24 >= arThat->unk24);
+    return (self->uiAcquireType >= arThat->uiAcquireType);
 }
 }   // namespace ns_ObjectListItem_operator_ge
 
@@ -93,7 +93,7 @@ struct ObjectListView
     void* vfptr;                                            // 0x00
     void* unk08;                                            // 0x08
     unsigned __int64 NameAndFlags;                          // 0x10
-    void* pOwner;                                           // 0x18
+    void* IterInterface;                                           // 0x18
     BSTArray<ObjectListItem, BSTArrayHeapAllocator> Array;   // 0x20
     float fRadius;                                          // 0x38
 };
@@ -134,7 +134,7 @@ struct BGSPackageDataObjectList_SortedInsert_Struct {
 
 struct BGSPackageDataObjectList_SortedInsert_Out {
     uint8_t unk00[0x2c];
-    float val;
+    float fRadius;
 };
 
 extern "C" void SortedInsert_ObjectListItem_BSTArrayHeapAllocator(BGSPackageDataObjectList_SortedInsert_Struct* self, BGSPackageDataObjectList_SortedInsert_Out* out);
@@ -145,7 +145,7 @@ extern "C" void BGSPackageDataObjectList_SortedInsert(BGSPackageDataObjectList_S
     if (v == 0.0f) {
         v = fAIDistanceRadiusMinLocation_uValue_str;
     }
-    out->val = v;
+    out->fRadius = v;
     SortedInsert_ObjectListItem_BSTArrayHeapAllocator((BGSPackageDataObjectList_SortedInsert_Struct*)((uint8_t*)self + 0x20), out);
 }
 

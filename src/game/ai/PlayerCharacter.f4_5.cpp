@@ -406,7 +406,7 @@ public:
 struct CrimeGoldStruct { uint8_t unknown000[0x10]; };
 struct StolenItemValueStruct { uint8_t unknown000[0x8]; };
 struct FriendshipFactionsStruct { uint8_t unknown000[0x8]; };
-struct SayOnceTimeStampStruct { uint32_t unknown000; uint32_t unknown004; };
+struct SayOnceTimeStampStruct { uint32_t uiDate; uint32_t fHour; };
 
 template <class EntryMapKey, class EntryMapValue, class EntryMapStorage>
 struct BSTScatterTableEntry
@@ -622,7 +622,7 @@ namespace BSResource
 
     template <class DBTraits, class DB> struct EntryDBTraits { struct CArgs { uint8_t unknown000[0x8]; }; };
     template <class DBTraits> class EntryDB;
-    template <class T, class EntryArgs> class Entry : public EntryBase { public: T value; EntryArgs args; };
+    template <class T, class EntryArgs> class Entry : public EntryBase { public: T value; EntryArgs pStream; };
 
     template <class E>
     class EntryQueue

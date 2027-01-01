@@ -84,11 +84,11 @@ class TBO_InstanceData
 public:
     virtual void DeleteThis(unsigned int auiFlags);   // slot 0: the deleting destructor
 
-    long iRefCount;   // 0x8
+    long uiRefCount;   // 0x8
 
     void DecRef()
     {
-        if (_InterlockedDecrement(&iRefCount) == 0)
+        if (_InterlockedDecrement(&uiRefCount) == 0)
             DeleteThis(1);
     }
 };
@@ -138,7 +138,7 @@ public:
     unsigned char unk000[0x68];
     ActorHandle hAttacker;      // 0x68
     unsigned char unk06c[0x10c];
-    Actor* pCachedAttacker;     // 0x178
+    Actor* spCachedAttacker;     // 0x178
 };
 
 struct CachedActor
@@ -151,22 +151,22 @@ struct CachedActor
 
 struct ActorPointer
 {
-    Actor* operator->() const { return pActor; }
-    operator Actor*() const { return pActor; }
+    Actor* operator->() const { return pObject; }
+    operator Actor*() const { return pObject; }
 
-    NiPointer<Actor> spActor;
-    Actor* pActor;
+    NiPointer<Actor> spObject;
+    Actor* pObject;
 };
 
 inline ActorPointer GetAttacker(const CombatController* apController)
 {
-    CachedActor kAttacker(apController->pCachedAttacker, apController->hAttacker);
+    CachedActor kAttacker(apController->spCachedAttacker, apController->hAttacker);
     ActorPointer kResult;
     if (kAttacker.hActor.iBits) {
-        BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(kAttacker.hActor, kResult.spActor);
-        kResult.pActor = kResult.spActor;
+        BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(kAttacker.hActor, kResult.spObject);
+        kResult.pObject = kResult.spObject;
     } else {
-        kResult.pActor = kAttacker.pActor;
+        kResult.pObject = kAttacker.pActor;
     }
     return kResult;
 }

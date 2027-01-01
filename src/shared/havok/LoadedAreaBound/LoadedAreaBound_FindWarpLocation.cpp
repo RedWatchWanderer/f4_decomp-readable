@@ -55,8 +55,8 @@ static __forceinline Actor* AsActor(TESObjectREFR* ref)
 
 class LoadedAreaBound {
     void* vtable;
-    hkAabb bounds;
-    TESObjectCELL* cell;
+    hkAabb LoadedBounds;
+    TESObjectCELL* pCurrentCell;
 protected:
     void FindWarpLocation(TESObjectREFR*, const NiPoint3&, NiPoint3&, const hkAabb&);
 };
@@ -70,7 +70,7 @@ void LoadedAreaBound::FindWarpLocation(TESObjectREFR* apRef, const NiPoint3& arC
     if (!parent || ((unsigned char)(parent->iFormFlags >> 13) & 1))
         parent = TES_GetCellForPoint(tes_2, arCurLoc);
     if (!parent)
-        parent = cell;
+        parent = pCurrentCell;
 
     Actor* actor = apRef ? AsActor(apRef) : 0;
     NiPoint3 tmpLoc(arCurLoc);
@@ -87,7 +87,7 @@ void LoadedAreaBound::FindWarpLocation(TESObjectREFR* apRef, const NiPoint3& arC
             arWarpLoc = tmpLoc;
             found = true;
         } else if (actor) {
-            if (Actor_GetEditorLocationInteriorCell(actor) == cell) {
+            if (Actor_GetEditorLocationInteriorCell(actor) == pCurrentCell) {
                 arWarpLoc = NiPoint3(actor->EditorLocCoord);
                 found = true;
             }
@@ -107,13 +107,13 @@ void LoadedAreaBound::FindWarpLocation(TESObjectREFR* apRef, const NiPoint3& arC
         warpLoc(1) = fBS2HkScaleSC_LoadedAreaBound * arWarpLoc.y;
         warpLoc(2) = fBS2HkScaleSC_LoadedAreaBound * arWarpLoc.z;
         warpLoc(3) = 0.0f;
-        found = bounds.containsPoint(warpLoc) > 0;
+        found = LoadedBounds.containsPoint(warpLoc) > 0;
     }
     // Clamp the body to the loaded bounds when the preferred location is outside.
     if (!found) {
         hkVector4 low, high, offset;
-        low.setSub(bounds.m_min, arBodyAabb.m_min);
-        high.setSub(bounds.m_max, arBodyAabb.m_max);
+        low.setSub(LoadedBounds.m_min, arBodyAabb.m_min);
+        high.setSub(LoadedBounds.m_max, arBodyAabb.m_max);
         hkVector4 zero;
         zero.setZero();
         hkVector4Comparison below = low.greater(zero);

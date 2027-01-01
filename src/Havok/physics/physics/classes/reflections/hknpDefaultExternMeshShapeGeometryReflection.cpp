@@ -291,18 +291,18 @@ struct hkRefObj {
     }
 };
 
-struct Wrapper {
+struct hknpDefaultExternMeshShapeGeometry {
     void* vftable;
     uint16_t m_refCount;
     uint16_t m_memSizeAndFlags;
     uint32_t f_0c;
-    const hkRefObj* m_nameReg;
+    const hkRefObj* m_geometry;
 
     void* hknpDefaultExternMeshShapeGeometry_scalar_deleting_dtor(uint32_t flags) {
-        if (m_nameReg) {
-            m_nameReg->removeReference();
+        if (m_geometry) {
+            m_geometry->removeReference();
         }
-        m_nameReg = nullptr;
+        m_geometry = nullptr;
         vftable = &hkBaseObject_vftable;
         if (flags & 1) {
             int sz = (m_memSizeAndFlags == 0xFFFF) ? 32 : m_memSizeAndFlags;
@@ -313,7 +313,7 @@ struct Wrapper {
     }
 };
 
-void* call(Wrapper* w, uint32_t flags) {
+void* call(hknpDefaultExternMeshShapeGeometry* w, uint32_t flags) {
     return w->hknpDefaultExternMeshShapeGeometry_scalar_deleting_dtor(flags);
 }
 }   // namespace ns_hknpDefaultExternMeshShapeGeometry_scalar_deleting_dtor
@@ -415,32 +415,32 @@ typedef __m128 hkVector4f;
 
 struct Triangle
 {
-    int32_t vertex0;
-    int32_t vertex1;
-    int32_t vertex2;
+    int32_t m_a;
+    int32_t m_b;
+    int32_t m_c;
     uint8_t unknown00c[0x4];
 };
 
 struct hkGeometry
 {
     uint8_t unknown000[0x10];
-    hkVector4f* vertices;
+    hkVector4f* m_vertices_m_data;
     uint8_t unknown018[0x8];
-    Triangle* triangles;
+    Triangle* m_triangles_m_data;
 };
 
 
 struct hknpDefaultExternMeshShapeGeometry : hknpExternMeshShapeGeometry
 {
-    hkGeometry* geometry;
+    hkGeometry* m_geometry;
 };
 
 void hknpDefaultExternMeshShapeGeometry_getTriangleVertices(const hknpDefaultExternMeshShapeGeometry* object, int index, hkVector4f* verticesOut)
 {
-    const hkGeometry* geometry = object->geometry;
-    verticesOut[0] = geometry->vertices[geometry->triangles[index].vertex0];
-    verticesOut[1] = geometry->vertices[geometry->triangles[index].vertex1];
-    verticesOut[2] = geometry->vertices[geometry->triangles[index].vertex2];
+    const hkGeometry* geometry = object->m_geometry;
+    verticesOut[0] = geometry->m_vertices_m_data[geometry->m_triangles_m_data[index].m_a];
+    verticesOut[1] = geometry->m_vertices_m_data[geometry->m_triangles_m_data[index].m_b];
+    verticesOut[2] = geometry->m_vertices_m_data[geometry->m_triangles_m_data[index].m_c];
 }
 }   // namespace ns_hknpDefaultExternMeshShapeGeometry_getTriangleVertices
 

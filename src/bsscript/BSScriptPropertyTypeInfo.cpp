@@ -10,12 +10,12 @@ namespace ns_BSScript_Internal_AutoPropGetFunction_GetName {
 struct AutoPropGetFunction {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
+    uint64_t sObjName;
+    void* sPropName;
 };
 
 void* BSScript_Internal_AutoPropGetFunction_GetName(AutoPropGetFunction* self) {
-    return &self->unk18;
+    return &self->sPropName;
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_GetName
 
@@ -24,11 +24,11 @@ namespace ns_BSScript_Internal_AutoPropGetFunction_GetObjectTypeName {
 struct AutoPropGetFunction {
     uint64_t unk00;
     uint64_t unk08;
-    uint8_t unk10;
+    void* sObjName;
 };
 
 void* BSScript_Internal_AutoPropGetFunction_GetObjectTypeName(AutoPropGetFunction* self) {
-    return &self->unk10;
+    return &self->sObjName;
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_GetObjectTypeName
 
@@ -63,13 +63,13 @@ struct AutoPropGetFunction
     TypeInfo BSScript_Internal_AutoPropGetFunction_GetReturnType() const;
 
     uint8_t unk00[0x20];
-    TypeInfo value; // 0x20
+    TypeInfo kRetType; // 0x20
 };
 
 // Returns a copy of the value.
 TypeInfo AutoPropGetFunction::BSScript_Internal_AutoPropGetFunction_GetReturnType() const
 {
-    return value;
+    return kRetType;
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_GetReturnType
 
@@ -352,12 +352,12 @@ namespace ns_BSScript_Internal_AutoPropSetFunction_GetName {
 struct AutoPropSetFunction {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
+    uint64_t sObjName;
+    void* sPropName;
 };
 
 void* BSScript_Internal_AutoPropSetFunction_GetName(AutoPropSetFunction* self) {
-    return &self->unk18;
+    return &self->sPropName;
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_GetName
 
@@ -366,11 +366,11 @@ namespace ns_BSScript_Internal_AutoPropSetFunction_GetObjectTypeName {
 struct AutoPropSetFunction {
     uint64_t unk00;
     uint64_t unk08;
-    uint8_t unk10;
+    void* sObjName;
 };
 
 void* BSScript_Internal_AutoPropSetFunction_GetObjectTypeName(AutoPropSetFunction* self) {
-    return &self->unk10;
+    return &self->sObjName;
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_GetObjectTypeName
 
@@ -427,7 +427,7 @@ namespace BSScript { namespace Internal {
 
 struct AutoPropSetFunction {
     char unk00[0x20];
-    unsigned __int64 value;
+    unsigned __int64 kParamType;
 
     // Invoke the auto-property setter. src: RTTI vtable of AutoPropSetFunction, slot 6.
     void Invoke(int switchVal, void* dest, unsigned __int64* out);
@@ -439,7 +439,7 @@ void BSScript::Internal::AutoPropSetFunction::Invoke(int auiParam, void* arsPara
 {
     if (!auiParam) {
         BSFixedString_operator_assign(arsParamName, sDefaultAutoSetParamNameC);
-        *arkParamType = this->value;
+        *arkParamType = this->kParamType;
         return;
     }
     unsigned int guard = BSFixedString_QEmptyString_local_static_guard;
@@ -690,7 +690,7 @@ public:
     AutoPropGetFunction(BSFixedString const&, BSFixedString const&, BSScript::TypeInfo const&, unsigned int);
 
     void* vtable00;
-    uint32_t unk08;   // 08
+    uint32_t uiRefCount;   // 08
     uint8_t pad0C[0x4];
     uint8_t sObjName[0x8];   // 10 BSFixedString
     uint8_t sPropName[0x8];   // 18 BSFixedString
@@ -703,7 +703,7 @@ public:
 
 BSScript::Internal::AutoPropGetFunction::AutoPropGetFunction(BSFixedString const& asObjName, BSFixedString const& asPropName, BSScript::TypeInfo const& akType, unsigned int auiVarIndex)
 {
-    unk08 = 0;
+    uiRefCount = 0;
     ((void**)this)[0] = BSScript_Internal_AutoPropGetFunction_vftable;
     BSFixedString_ctor_2(&sObjName, asObjName);
     BSFixedString_ctor_2(&sPropName, asPropName);
@@ -732,7 +732,7 @@ public:
     AutoPropSetFunction(BSFixedString const&, BSFixedString const&, BSScript::TypeInfo const&, unsigned int);
 
     void* vtable00;
-    uint32_t unk08;   // 08
+    uint32_t uiRefCount;   // 08
     uint8_t pad0C[0x4];
     uint8_t sObjName[0x8];   // 10 BSFixedString
     uint8_t sPropName[0x8];   // 18 BSFixedString
@@ -745,7 +745,7 @@ public:
 
 BSScript::Internal::AutoPropSetFunction::AutoPropSetFunction(BSFixedString const& asObjName, BSFixedString const& asPropName, BSScript::TypeInfo const& akType, unsigned int auiVarIndex)
 {
-    unk08 = 0;
+    uiRefCount = 0;
     ((void**)this)[0] = BSScript_Internal_AutoPropSetFunction_vftable;
     BSFixedString_ctor_2(&sObjName, asObjName);
     BSFixedString_ctor_2(&sPropName, asPropName);
@@ -761,7 +761,7 @@ void BSFixedString_dtor(struct FixedString* string);
 // Interned engine string (BSFixedString: one pointer into the string pool).
 struct FixedString
 {
-    const char* data;
+    const char* pData;
 
     ~FixedString() { BSFixedString_dtor(this); }
 };

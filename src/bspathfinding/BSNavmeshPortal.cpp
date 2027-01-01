@@ -123,9 +123,9 @@ void BSNavmeshTriangleEdgePortal_FixupNumericID(void* object, Visitor* arVisitor
 // @f4 0x142510040  bspathfinding/BSNavmeshPortal.cpp:82
 struct BSNavmeshTriangleEdgePortal
 {
-    uint32_t meshID;
-    uint16_t triangleIndex;
-    uint8_t edgeIndex;
+    uint32_t OtherMeshID;
+    uint16_t sTriangle;
+    uint8_t EdgeIndex;
 
     bool IsValid() const;
 };
@@ -134,19 +134,19 @@ struct BSNavmeshTriangleEdgePortal
 bool BSNavmeshTriangleEdgePortal::IsValid() const
 {
     bool bvalid = true;
-    if (meshID == 0)
+    if (OtherMeshID == 0)
         bvalid = false;
-    else if (triangleIndex == UINT16_MAX)
+    else if (sTriangle == UINT16_MAX)
         bvalid = false;
-    else if (edgeIndex >= 3)
+    else if (EdgeIndex >= 3)
         bvalid = false;
     return bvalid;
 }
 
 // @f4 0x142510070  bspathfinding/BSNavmeshPortal.cpp:103
 struct Cls {
-    void* unk00;
-    uint16_t unk08;
+    void* spDoor;
+    uint16_t iOwningTriangleIndex;
 };
 
 struct Vtbl {
@@ -162,13 +162,13 @@ struct Vtbl {
 extern "C" void BSNavmeshTriangleDoorPortal_Write(Cls* self, Vtbl** obj)
 {
     Vtbl* v = *obj;
-    reinterpret_cast<void(*)(void*, uint16_t)>(v->unk30)(obj, self->unk08);
-    void* p = self->unk00;
+    reinterpret_cast<void(*)(void*, uint16_t)>(v->unk30)(obj, self->iOwningTriangleIndex);
+    void* p = self->spDoor;
     if (p != nullptr) {
         int r = reinterpret_cast<BSPathingDoor*>(p)->GetType();
         Vtbl* v2 = *obj;
         reinterpret_cast<void(*)(void*, int)>(v2->unk20)(obj, r);
-        void* p2 = self->unk00;
+        void* p2 = self->spDoor;
         reinterpret_cast<BSPathingDoor*>(p2)->Write(*reinterpret_cast<BSPathingStreamWrite*>(obj));
         return;
     }

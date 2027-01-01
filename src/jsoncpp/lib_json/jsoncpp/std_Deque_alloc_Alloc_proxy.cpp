@@ -14,10 +14,10 @@ struct ContainerBase;
 // std::_Container_proxy-style record: owning container + first iterator
 struct _Container_proxy
 {
-	_Container_proxy() : cont(0), firstIter(0) {}
+	_Container_proxy() : _Mycont(0), _Myfirstiter(0) {}
 
-	ContainerBase* cont;  // 0x00
-	void* firstIter;                // 0x08
+	ContainerBase* _Mycont;  // 0x00
+	void* _Myfirstiter;                // 0x08
 };
 
 template <class T>
@@ -44,7 +44,7 @@ struct LocalAllocator
 
 struct ContainerBase
 {
-	_Container_proxy* proxy;         // 0x00
+	_Container_proxy* _Myproxy;         // 0x00
 
 	void std_Deque_alloc_Alloc_proxy();  // allocate the iterator-debug proxy
 };
@@ -52,7 +52,7 @@ struct ContainerBase
 void ContainerBase::std_Deque_alloc_Alloc_proxy()
 {
 	LocalAllocator<_Container_proxy> alproxy;
-	proxy = alproxy.allocate(1);
-	alproxy.construct(proxy, _Container_proxy());
-	proxy->cont = this;
+	_Myproxy = alproxy.allocate(1);
+	alproxy.construct(_Myproxy, _Container_proxy());
+	_Myproxy->_Mycont = this;
 }

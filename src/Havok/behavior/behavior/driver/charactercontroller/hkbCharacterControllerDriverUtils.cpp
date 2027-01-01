@@ -14,8 +14,8 @@ struct hkbCharacterControllerControlData {
   char m_pad0[0x10];
   float m_verticalGain;
   char m_pad1[4];
-  float m_maxVerticalDisplacement;
-  float m_maxHorizontalDisplacement;
+  float m_maxVerticalSeparation;
+  float m_maxHorizontalSeparation;
 };
 
 
@@ -33,9 +33,9 @@ void hkbCharacterControllerDriverUtils::updateWorldFromModelPosition(
   expectedHorizontal.setAddMul(expectedCharacterControllerPosition, worldUp,
                                -expectedCharacterControllerPosition.dot<3>(worldUp));
   horizontalDisplacementInOut.setSub(expectedHorizontal, actualHorizontal);
-  if (horizontalDisplacementInOut.length<3>().getReal() > controlData.m_maxHorizontalDisplacement) {
+  if (horizontalDisplacementInOut.length<3>().getReal() > controlData.m_maxHorizontalSeparation) {
     horizontalDisplacementInOut.normalize<3>();
-    horizontalDisplacementInOut.mul(hkSimdFloat32::convert(_mm_set1_ps(controlData.m_maxHorizontalDisplacement)));
+    horizontalDisplacementInOut.mul(hkSimdFloat32::convert(_mm_set1_ps(controlData.m_maxHorizontalSeparation)));
   }
 
   hkVector4f newPosition;
@@ -44,11 +44,11 @@ void hkbCharacterControllerDriverUtils::updateWorldFromModelPosition(
   const float currentHeight = worldFromModelPositionInOut.dot<3>(worldUp).getReal();
   float newHeight = (targetHeight - currentHeight) * controlData.m_verticalGain + currentHeight;
   const float delta = newHeight - targetHeight;
-  if (delta > controlData.m_maxVerticalDisplacement) {
-    newHeight = controlData.m_maxVerticalDisplacement + targetHeight;
+  if (delta > controlData.m_maxVerticalSeparation) {
+    newHeight = controlData.m_maxVerticalSeparation + targetHeight;
   }
-  if (delta < -controlData.m_maxVerticalDisplacement) {
-    newHeight = targetHeight - controlData.m_maxVerticalDisplacement;
+  if (delta < -controlData.m_maxVerticalSeparation) {
+    newHeight = targetHeight - controlData.m_maxVerticalSeparation;
   }
   worldFromModelPositionInOut.setAddMul(newPosition, worldUp, hkSimdFloat32::convert(_mm_set1_ps(newHeight)));
 }

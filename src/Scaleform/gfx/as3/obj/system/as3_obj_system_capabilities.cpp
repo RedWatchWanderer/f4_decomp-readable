@@ -580,10 +580,10 @@ struct ThunkInfo;
 class VM
 {
 public:
-    bool IsException() const { return exceptionRaised; }
+    bool IsException() const { return HandleException; }
 
     unsigned char unk000[0xa8];
-    bool exceptionRaised;
+    bool HandleException;
 };
 
 class CheckResult
@@ -1011,7 +1011,7 @@ struct MemoryHeap {
 
 struct VM {
     uint8_t unk00[0x30];
-    MemoryHeap* heap;
+    MemoryHeap* MHeap;
 };
 
 struct Traits {
@@ -1049,7 +1049,7 @@ void Scaleform_GFx_AS3_Class_ctor(ClassObj* self, Traits& ct);
 
 // src: PC_PDB_2019 0x1422a8af0
 PickableClassTraits MakeClassTraits(VM& vm) {
-    MemoryHeap* heap = vm.heap;
+    MemoryHeap* heap = vm.MHeap;
     Traits* ct = (Traits*)heap->Alloc(0xd0, 0);
     if (ct) {
         Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(ct, vm, &Scaleform_GFx_AS3_fl_system_SecurityCI);
@@ -1769,22 +1769,22 @@ void* Scaleform_GFx_AS3_Classes_fl_system_System_ctor(System* apArg1)
 namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_SecurityDomain {
 struct VM {
     uint8_t unk00[0xa8];
-    uint8_t flagA8;
+    uint8_t HandleException;
 };
 
 struct UnboxArgV0 {
-    VM* vm00;
-    void* dest08;
-    RCntPtr* ptr10;
+    VM* Vm;
+    void* Result;
+    RCntPtr* r;
 };
 
 extern "C" void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* dest, RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
 void target(UnboxArgV0* self) {
-    if (self->vm00->flagA8 == 0) {
-        void* dest = self->dest08;
-        RCntPtr* p = self->ptr10;
+    if (self->Vm->HandleException == 0) {
+        void* dest = self->Result;
+        RCntPtr* p = self->r;
         if (p) {
             p->refCount20 = (p->refCount20 + 1) & 0x8fbfffff;
         }
@@ -1794,10 +1794,10 @@ void target(UnboxArgV0* self) {
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
         }
     }
-    RCntPtr* q = self->ptr10;
+    RCntPtr* q = self->r;
     if (q) {
         if (reinterpret_cast<uintptr_t>(q) & 1) {
-            self->ptr10 = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(q) - 1);
+            self->r = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(q) - 1);
         } else if ((q->refCount20 & 0x3fffff) != 0) {
             --q->refCount20;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(q);
@@ -2114,7 +2114,7 @@ struct LoaderContext
 struct SecurityDomain
 {
     uint8_t pad0[0x20];
-    int m20; // +0x20
+    int RefCount; // +0x20
 };
 
 struct ApplicationDomain
@@ -2136,10 +2136,10 @@ void Scaleform_GFx_AS3_Instances_fl_system_LoaderContext_dtor(LoaderContext* apA
         }
         else
         {
-            if ((apArg1->securityDomain->m20 & 0x3fffff) != 0)
+            if ((apArg1->securityDomain->RefCount & 0x3fffff) != 0)
             {
                 void* value2 = apArg1->securityDomain;
-                apArg1->securityDomain->m20 = apArg1->securityDomain->m20 - 1;
+                apArg1->securityDomain->RefCount = apArg1->securityDomain->RefCount - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2);
             }
         }
@@ -2394,16 +2394,16 @@ extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
-struct Traits {
+struct Scaleform_GFx_AS3_ClassTraits_fl_system_ApplicationDomain {
     uint8_t unk00[0xc8];
-    RCntPtr* ptrC8;
+    RCntPtr* ITraits;
 };
 
-Traits* target(Traits* self, uint32_t flags) {
-    RCntPtr* p = self->ptrC8;
+Scaleform_GFx_AS3_ClassTraits_fl_system_ApplicationDomain* target(Scaleform_GFx_AS3_ClassTraits_fl_system_ApplicationDomain* self, uint32_t flags) {
+    RCntPtr* p = self->ITraits;
     if (p) {
         if (reinterpret_cast<uintptr_t>(p) & 1) {
-            self->ptrC8 = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
+            self->ITraits = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
         } else if ((p->refCount20 & 0x3fffff) != 0) {
             --p->refCount20;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
@@ -2559,16 +2559,16 @@ extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
-struct Traits {
+struct Scaleform_GFx_AS3_ClassTraits_fl_system_Capabilities {
     uint8_t unk00[0xc8];
-    RCntPtr* ptrC8;
+    RCntPtr* ITraits;
 };
 
-Traits* target(Traits* self, uint32_t flags) {
-    RCntPtr* p = self->ptrC8;
+Scaleform_GFx_AS3_ClassTraits_fl_system_Capabilities* target(Scaleform_GFx_AS3_ClassTraits_fl_system_Capabilities* self, uint32_t flags) {
+    RCntPtr* p = self->ITraits;
     if (p) {
         if (reinterpret_cast<uintptr_t>(p) & 1) {
-            self->ptrC8 = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
+            self->ITraits = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
         } else if ((p->refCount20 & 0x3fffff) != 0) {
             --p->refCount20;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
@@ -2626,13 +2626,13 @@ struct MemoryHeap;
 struct IME
 {
     uint8_t pad0[0xc8];
-    Traits* mc8; // +0xc8
+    Traits* ITraits; // +0xc8
 };
 
 struct Traits
 {
     uint8_t pad0[0x20];
-    int m20; // +0x20
+    int RefCount; // +0x20
 };
 
 struct MemoryHeap
@@ -2658,18 +2658,18 @@ void* Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*, int);
 
 void* Scaleform_GFx_AS3_ClassTraits_fl_system_IME_scalar_deleting_dtor(IME* apArg1, int apArg2)
 {
-    if (apArg1->mc8 != 0)
+    if (apArg1->ITraits != 0)
     {
-        if ((((unsigned __int64)apArg1->mc8) & 1) != 0)
+        if ((((unsigned __int64)apArg1->ITraits) & 1) != 0)
         {
-            apArg1->mc8 = (Traits*)((uint8_t*)apArg1->mc8 - 1);
+            apArg1->ITraits = (Traits*)((uint8_t*)apArg1->ITraits - 1);
         }
         else
         {
-            if ((apArg1->mc8->m20 & 0x3fffff) != 0)
+            if ((apArg1->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->mc8;
-                apArg1->mc8->m20 = apArg1->mc8->m20 - 1;
+                void* value2 = apArg1->ITraits;
+                apArg1->ITraits->RefCount = apArg1->ITraits->RefCount - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
             }
         }
@@ -2724,16 +2724,16 @@ extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
-struct Traits {
+struct Scaleform_GFx_AS3_ClassTraits_fl_system_IMEConversionMode {
     uint8_t unk00[0xc8];
-    RCntPtr* ptrC8;
+    RCntPtr* ITraits;
 };
 
-Traits* target(Traits* self, uint32_t flags) {
-    RCntPtr* p = self->ptrC8;
+Scaleform_GFx_AS3_ClassTraits_fl_system_IMEConversionMode* target(Scaleform_GFx_AS3_ClassTraits_fl_system_IMEConversionMode* self, uint32_t flags) {
+    RCntPtr* p = self->ITraits;
     if (p) {
         if (reinterpret_cast<uintptr_t>(p) & 1) {
-            self->ptrC8 = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
+            self->ITraits = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
         } else if ((p->refCount20 & 0x3fffff) != 0) {
             --p->refCount20;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
@@ -2788,16 +2788,16 @@ extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
-struct Traits {
+struct Scaleform_GFx_AS3_ClassTraits_fl_system_LoaderContext {
     uint8_t unk00[0xc8];
-    RCntPtr* ptrC8;
+    RCntPtr* ITraits;
 };
 
-Traits* target(Traits* self, uint32_t flags) {
-    RCntPtr* p = self->ptrC8;
+Scaleform_GFx_AS3_ClassTraits_fl_system_LoaderContext* target(Scaleform_GFx_AS3_ClassTraits_fl_system_LoaderContext* self, uint32_t flags) {
+    RCntPtr* p = self->ITraits;
     if (p) {
         if (reinterpret_cast<uintptr_t>(p) & 1) {
-            self->ptrC8 = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
+            self->ITraits = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
         } else if ((p->refCount20 & 0x3fffff) != 0) {
             --p->refCount20;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
@@ -2887,16 +2887,16 @@ extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
-struct Traits {
+struct Scaleform_GFx_AS3_ClassTraits_fl_system_Security {
     uint8_t unk00[0xc8];
-    RCntPtr* ptrC8;
+    RCntPtr* ITraits;
 };
 
-Traits* target(Traits* self, uint32_t flags) {
-    RCntPtr* p = self->ptrC8;
+Scaleform_GFx_AS3_ClassTraits_fl_system_Security* target(Scaleform_GFx_AS3_ClassTraits_fl_system_Security* self, uint32_t flags) {
+    RCntPtr* p = self->ITraits;
     if (p) {
         if (reinterpret_cast<uintptr_t>(p) & 1) {
-            self->ptrC8 = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
+            self->ITraits = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
         } else if ((p->refCount20 & 0x3fffff) != 0) {
             --p->refCount20;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
@@ -2951,16 +2951,16 @@ extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
-struct Traits {
+struct Scaleform_GFx_AS3_ClassTraits_fl_system_SecurityDomain {
     uint8_t unk00[0xc8];
-    RCntPtr* ptrC8;
+    RCntPtr* ITraits;
 };
 
-Traits* target(Traits* self, uint32_t flags) {
-    RCntPtr* p = self->ptrC8;
+Scaleform_GFx_AS3_ClassTraits_fl_system_SecurityDomain* target(Scaleform_GFx_AS3_ClassTraits_fl_system_SecurityDomain* self, uint32_t flags) {
+    RCntPtr* p = self->ITraits;
     if (p) {
         if (reinterpret_cast<uintptr_t>(p) & 1) {
-            self->ptrC8 = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
+            self->ITraits = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
         } else if ((p->refCount20 & 0x3fffff) != 0) {
             --p->refCount20;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
@@ -3085,16 +3085,16 @@ extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
-struct Traits {
+struct Scaleform_GFx_AS3_ClassTraits_fl_system_SecurityPanel {
     uint8_t unk00[0xc8];
-    RCntPtr* ptrC8;
+    RCntPtr* ITraits;
 };
 
-Traits* target(Traits* self, uint32_t flags) {
-    RCntPtr* p = self->ptrC8;
+Scaleform_GFx_AS3_ClassTraits_fl_system_SecurityPanel* target(Scaleform_GFx_AS3_ClassTraits_fl_system_SecurityPanel* self, uint32_t flags) {
+    RCntPtr* p = self->ITraits;
     if (p) {
         if (reinterpret_cast<uintptr_t>(p) & 1) {
-            self->ptrC8 = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
+            self->ITraits = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
         } else if ((p->refCount20 & 0x3fffff) != 0) {
             --p->refCount20;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
@@ -3149,16 +3149,16 @@ extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
-struct Traits {
+struct Scaleform_GFx_AS3_ClassTraits_fl_system_System {
     uint8_t unk00[0xc8];
-    RCntPtr* ptrC8;
+    RCntPtr* ITraits;
 };
 
-Traits* target(Traits* self, uint32_t flags) {
-    RCntPtr* p = self->ptrC8;
+Scaleform_GFx_AS3_ClassTraits_fl_system_System* target(Scaleform_GFx_AS3_ClassTraits_fl_system_System* self, uint32_t flags) {
+    RCntPtr* p = self->ITraits;
     if (p) {
         if (reinterpret_cast<uintptr_t>(p) & 1) {
-            self->ptrC8 = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
+            self->ITraits = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
         } else if ((p->refCount20 & 0x3fffff) != 0) {
             --p->refCount20;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
@@ -3209,57 +3209,57 @@ void* Scaleform_GFx_AS3_Classes_fl_system_System_scalar_deleting_dtor(void* apAr
 
 // @f4 0x1422aa5e0  Scaleform/gfx/as3/obj/system/as3_obj_system_loadercontext.h:121
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_system_LoaderContext_MakeInstance {
-struct Object;
-struct Object2;
+struct Scaleform_GFx_AS3_Instances_fl_system_LoaderContext;
+struct Scaleform_Pickable;
 
-struct Object
+struct Scaleform_GFx_AS3_Instances_fl_system_LoaderContext
 {
     void* m0; // +0x0
     uint8_t pad8[0x38];
-    unsigned char m40; // +0x40
+    unsigned char allowLoadBytesCodeExecution; // +0x40
     uint8_t pad41[0x7];
-    void* m48; // +0x48
-    unsigned char m50; // +0x50
+    void* applicationDomain; // +0x48
+    unsigned char checkPolicyFile; // +0x50
     uint8_t pad51[0x7];
-    void* m58; // +0x58
+    void* securityDomain; // +0x58
 };
 
-struct Object2
+struct Scaleform_Pickable
 {
-    void* m0; // +0x0
+    void* pV; // +0x0
 };
 
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_system_LoaderContext_vftable[];
-Object* Scaleform_GFx_AS3_Traits_Alloc(void*, void*);
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object*, void*);
+Scaleform_GFx_AS3_Instances_fl_system_LoaderContext* Scaleform_GFx_AS3_Traits_Alloc(void*, void*);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Scaleform_GFx_AS3_Instances_fl_system_LoaderContext*, void*);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_system_LoaderContext_MakeInstance(Object2* apArg1, void* t)
+void* Scaleform_GFx_AS3_InstanceTraits_fl_system_LoaderContext_MakeInstance(Scaleform_Pickable* apArg1, void* t)
 {
-    Object* result = Scaleform_GFx_AS3_Traits_Alloc(t, t);
+    Scaleform_GFx_AS3_Instances_fl_system_LoaderContext* result = Scaleform_GFx_AS3_Traits_Alloc(t, t);
     if (result != 0)
     {
         Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(result, t);
-        result->m40 = 0;
+        result->allowLoadBytesCodeExecution = 0;
         result->m0 = Scaleform_GFx_AS3_Instances_fl_system_LoaderContext_vftable;
-        apArg1->m0 = result;
-        result->m48 = 0;
-        result->m50 = 0;
-        result->m58 = 0;
+        apArg1->pV = result;
+        result->applicationDomain = 0;
+        result->checkPolicyFile = 0;
+        result->securityDomain = 0;
         return apArg1;
     }
-    apArg1->m0 = result;
+    apArg1->pV = result;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_system_LoaderContext_MakeInstance
 
 // @f4 0x1422aa660  Scaleform/gfx/as3/obj/system/as3_obj_system_securitydomain.h:106
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_system_SecurityDomain_MakeInstance {
-struct Object;
+struct Scaleform_Pickable;
 struct Object2;
 
-struct Object
+struct Scaleform_Pickable
 {
-    void* m0; // +0x0
+    void* pV; // +0x0
 };
 
 struct Object2
@@ -3271,17 +3271,17 @@ extern unsigned char Scaleform_GFx_AS3_Instances_fl_system_SecurityDomain_vftabl
 Object2* Scaleform_GFx_AS3_Traits_Alloc(void*, void*);
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object2*, void*);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_system_SecurityDomain_MakeInstance(Object* apArg1, void* t)
+void* Scaleform_GFx_AS3_InstanceTraits_fl_system_SecurityDomain_MakeInstance(Scaleform_Pickable* apArg1, void* t)
 {
     Object2* result = Scaleform_GFx_AS3_Traits_Alloc(t, t);
     if (result != 0)
     {
         Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(result, t);
-        apArg1->m0 = result;
+        apArg1->pV = result;
         result->m0 = Scaleform_GFx_AS3_Instances_fl_system_SecurityDomain_vftable;
         return apArg1;
     }
-    apArg1->m0 = 0;
+    apArg1->pV = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_system_SecurityDomain_MakeInstance
@@ -3302,18 +3302,18 @@ Domain* Scaleform_GFx_AS3_VM_GetFrameAppDomain(LocalVM&) throw();
 uint8_t* Scaleform_GFx_AS3_Traits_Alloc(uint8_t*);
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void*, uint8_t*) throw();
 
-struct Base {
+struct Scaleform_GFx_AS3_Instances_fl_Object {
     const void* vt;
     uint8_t pad08[0x20];
     Traits* pTraits;
     uint8_t pad30[0x10];
-    Base(uint8_t* t) { Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(this, t); }
+    Scaleform_GFx_AS3_Instances_fl_Object(uint8_t* t) { Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(this, t); }
     Traits& GetTraits() const { return *pTraits; }
     LocalVM& GetVM() const { return GetTraits().GetVM(); }
 };
-struct Obj : Base {
+struct Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain : Scaleform_GFx_AS3_Instances_fl_Object {
     Domain* VMDomain;
-    Obj(uint8_t* t) : Base(t) {
+    Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain(uint8_t* t) : Scaleform_GFx_AS3_Instances_fl_Object(t) {
         vt = Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_vftable;
         VMDomain = Scaleform_GFx_AS3_VM_GetFrameAppDomain(GetVM());
         if (VMDomain) VMDomain->AddRef();
@@ -3322,8 +3322,8 @@ struct Obj : Base {
 
 uint8_t* Scaleform_GFx_AS3_InstanceTraits_fl_system_ApplicationDomain_MakeInstanceS(uint8_t* self, uint8_t* a1, uint8_t* t)
 {
-    Obj* r0 = new (Scaleform_GFx_AS3_Traits_Alloc(t)) Obj(t);
-    *(Obj**)(a1) = r0;
+    Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain* r0 = new (Scaleform_GFx_AS3_Traits_Alloc(t)) Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain(t);
+    *(Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain**)(a1) = r0;
     return a1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_system_ApplicationDomain_MakeInstanceS
@@ -3519,16 +3519,16 @@ namespace AS3 {
 class VM
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18;
-    FlashUI* pUI;
+    uint64_t unk00, unk08, StringManagerRef, GC;
+    FlashUI* UI;
 };
 
 // Type information of an ActionScript object.
 class Traits
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
+    uint64_t unk00, unk08, unk10, unk18, unk20, FirstOwnSlotNum, Parent, VArray_Data_Data;
+    uint64_t VArray_Data_Size, VArray_Data_Policy, Set, FirstOwnSlotInd, FixedValueSlotNumber, unk68, Flags, unk78;
     VM* pVM;
 };
 
@@ -3547,7 +3547,7 @@ public:
 // src: STRING "The method class_::Capabilities::avHardwareDisableGet() is not implemented"
 void Capabilities::avHardwareDisableGet(bool&)
 {
-    pTraits->pVM->pUI->Output(FlashUI::Output_Warning, "The method class_::Capabilities::avHardwareDisableGet() is not implemented\n");
+    pTraits->pVM->UI->Output(FlashUI::Output_Warning, "The method class_::Capabilities::avHardwareDisableGet() is not implemented\n");
 }
 
 }
@@ -3648,16 +3648,16 @@ template <class T> class SPtr;
 class VM
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18;
-    FlashUI* pUI;
+    uint64_t unk00, unk08, StringManagerRef, GC;
+    FlashUI* UI;
 };
 
 // Type information of an ActionScript object.
 class Traits
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
+    uint64_t unk00, unk08, unk10, unk18, unk20, FirstOwnSlotNum, Parent, VArray_Data_Data;
+    uint64_t VArray_Data_Size, VArray_Data_Policy, Set, FirstOwnSlotInd, FixedValueSlotNumber, unk68, Flags, unk78;
     VM* pVM;
 };
 
@@ -3680,7 +3680,7 @@ public:
 // src: STRING "The method class_::SecurityDomain::currentDomainGet() is not implemented"
 void SecurityDomain::currentDomainGet(SPtr<Instances::fl_system::SecurityDomain>&)
 {
-    pTraits->pVM->pUI->Output(FlashUI::Output_Warning, "The method class_::SecurityDomain::currentDomainGet() is not implemented\n");
+    pTraits->pVM->UI->Output(FlashUI::Output_Warning, "The method class_::SecurityDomain::currentDomainGet() is not implemented\n");
 }
 
 }
@@ -3712,16 +3712,16 @@ class Value;
 class VM
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18;
-    FlashUI* pUI;
+    uint64_t unk00, unk08, StringManagerRef, GC;
+    FlashUI* UI;
 };
 
 // Type information of an ActionScript object.
 class Traits
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
+    uint64_t unk00, unk08, unk10, unk18, unk20, FirstOwnSlotNum, Parent, VArray_Data_Data;
+    uint64_t VArray_Data_Size, VArray_Data_Policy, Set, FirstOwnSlotInd, FixedValueSlotNumber, unk68, Flags, unk78;
     VM* pVM;
 };
 
@@ -3740,7 +3740,7 @@ public:
 // src: STRING "The method class_::IME::doConversion() is not implemented"
 void IME::doConversion(const Value&)
 {
-    pTraits->pVM->pUI->Output(FlashUI::Output_Warning, "The method class_::IME::doConversion() is not implemented\n");
+    pTraits->pVM->UI->Output(FlashUI::Output_Warning, "The method class_::IME::doConversion() is not implemented\n");
 }
 
 }
@@ -3881,16 +3881,16 @@ namespace AS3 {
 class VM
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18;
-    FlashUI* pUI;
+    uint64_t unk00, unk08, StringManagerRef, GC;
+    FlashUI* UI;
 };
 
 // Type information of an ActionScript object.
 class Traits
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
+    uint64_t unk00, unk08, unk10, unk18, unk20, FirstOwnSlotNum, Parent, VArray_Data_Data;
+    uint64_t VArray_Data_Size, VArray_Data_Policy, Set, FirstOwnSlotInd, FixedValueSlotNumber, unk68, Flags, unk78;
     VM* pVM;
 };
 
@@ -3909,7 +3909,7 @@ public:
 // src: STRING "The method class_::Capabilities::hasAudioEncoderGet() is not implemented"
 void Capabilities::hasAudioEncoderGet(bool&)
 {
-    pTraits->pVM->pUI->Output(FlashUI::Output_Warning, "The method class_::Capabilities::hasAudioEncoderGet() is not implemented\n");
+    pTraits->pVM->UI->Output(FlashUI::Output_Warning, "The method class_::Capabilities::hasAudioEncoderGet() is not implemented\n");
 }
 
 }
@@ -3939,16 +3939,16 @@ namespace AS3 {
 class VM
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18;
-    FlashUI* pUI;
+    uint64_t unk00, unk08, StringManagerRef, GC;
+    FlashUI* UI;
 };
 
 // Type information of an ActionScript object.
 class Traits
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
+    uint64_t unk00, unk08, unk10, unk18, unk20, FirstOwnSlotNum, Parent, VArray_Data_Data;
+    uint64_t VArray_Data_Size, VArray_Data_Policy, Set, FirstOwnSlotInd, FixedValueSlotNumber, unk68, Flags, unk78;
     VM* pVM;
 };
 
@@ -3967,7 +3967,7 @@ public:
 // src: STRING "The method class_::Capabilities::hasAudioGet() is not implemented"
 void Capabilities::hasAudioGet(bool&)
 {
-    pTraits->pVM->pUI->Output(FlashUI::Output_Warning, "The method class_::Capabilities::hasAudioGet() is not implemented\n");
+    pTraits->pVM->UI->Output(FlashUI::Output_Warning, "The method class_::Capabilities::hasAudioGet() is not implemented\n");
 }
 
 }
@@ -3980,16 +3980,16 @@ void Capabilities::hasAudioGet(bool&)
 // @f4 0x1422ab100  Scaleform/gfx/as3/obj/system/as3_obj_system_applicationdomain.cpp:78
 namespace ns_Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_hasDefinition {
 struct ASStringNode {
-    const char* text;
+    const char* pData;
 };
 
 struct ASString {
-    ASStringNode* entry;
+    ASStringNode* pNode;
 };
 
 struct StringDataPtr {
-    const char* text;
-    uint64_t length;
+    const char* pStr;
+    uint64_t Size;
 };
 
 struct Traits {
@@ -4009,7 +4009,7 @@ struct Traits {
     uint64_t unk68;
     uint64_t Flags;
     uint64_t unk78;
-    void* arg;
+    void* pVM;
 };
 
 struct ApplicationDomain {
@@ -4025,12 +4025,12 @@ struct ApplicationDomain {
     void hasDefinition(bool* result, ASString* stringHolder);
 };
 
-struct RefObject {
+struct Scaleform_GFx_AS3_RefCountBaseGC_328 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t refCount;
+    uint32_t RefCount;
     uint32_t unk24;
 };
 
@@ -4050,22 +4050,22 @@ void* Scaleform_GFx_AS3_Multiname_ctor_StringDataPtr(Multiname* out, void* arg, 
 void* Scaleform_GFx_AS3_VMAppDomain_GetClassTrait_Multiname(void* lookup, void* intermediate);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* variant);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* variant);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* object);
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_RefCountBaseGC_328* object);
 
 void ApplicationDomain::hasDefinition(bool* result, ASString* name)
 {
-    const char* text = name->entry->text;
+    const char* text = name->pNode->pData;
     StringDataPtr view;
-    view.text = text;
+    view.pStr = text;
     if (text)
-        view.length = strlen(text);
+        view.Size = strlen(text);
     else
-        view.length = 0;
+        view.Size = 0;
 
     Multiname value;
     Traits* helper = pTraits;
     void* lookup = VMDomain;
-    void* helperArgument = helper->arg;
+    void* helperArgument = helper->pVM;
     void* intermediate = Scaleform_GFx_AS3_Multiname_ctor_StringDataPtr(&value, helperArgument, &view);
     void* found = Scaleform_GFx_AS3_VMAppDomain_GetClassTrait_Multiname(lookup, intermediate);
     int bits = value.Name.Flags;
@@ -4080,10 +4080,10 @@ void ApplicationDomain::hasDefinition(bool* result, ASString* name)
 
     uintptr_t handle = value.handle;
     if (handle != 0 && !(handle & 1)) {
-        RefObject* object = reinterpret_cast<RefObject*>(handle);
-        uint32_t count = object->refCount;
+        Scaleform_GFx_AS3_RefCountBaseGC_328* object = reinterpret_cast<Scaleform_GFx_AS3_RefCountBaseGC_328*>(handle);
+        uint32_t count = object->RefCount;
         if ((count & 0x3fffff) != 0) {
-            object->refCount = count - 1;
+            object->RefCount = count - 1;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(object);
         }
     }
@@ -4110,16 +4110,16 @@ namespace AS3 {
 class VM
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18;
-    FlashUI* pUI;
+    uint64_t unk00, unk08, StringManagerRef, GC;
+    FlashUI* UI;
 };
 
 // Type information of an ActionScript object.
 class Traits
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
+    uint64_t unk00, unk08, unk10, unk18, unk20, FirstOwnSlotNum, Parent, VArray_Data_Data;
+    uint64_t VArray_Data_Size, VArray_Data_Policy, Set, FirstOwnSlotInd, FixedValueSlotNumber, unk68, Flags, unk78;
     VM* pVM;
 };
 
@@ -4138,7 +4138,7 @@ public:
 // src: STRING "The method class_::Capabilities::hasEmbeddedVideoGet() is not implemented"
 void Capabilities::hasEmbeddedVideoGet(bool&)
 {
-    pTraits->pVM->pUI->Output(FlashUI::Output_Warning, "The method class_::Capabilities::hasEmbeddedVideoGet() is not implemented\n");
+    pTraits->pVM->UI->Output(FlashUI::Output_Warning, "The method class_::Capabilities::hasEmbeddedVideoGet() is not implemented\n");
 }
 
 }
@@ -4188,16 +4188,16 @@ namespace AS3 {
 class VM
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18;
-    FlashUI* pUI;
+    uint64_t unk00, unk08, StringManagerRef, GC;
+    FlashUI* UI;
 };
 
 // Type information of an ActionScript object.
 class Traits
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
+    uint64_t unk00, unk08, unk10, unk18, unk20, FirstOwnSlotNum, Parent, VArray_Data_Data;
+    uint64_t VArray_Data_Size, VArray_Data_Policy, Set, FirstOwnSlotInd, FixedValueSlotNumber, unk68, Flags, unk78;
     VM* pVM;
 };
 
@@ -4216,7 +4216,7 @@ public:
 // src: STRING "The method class_::Capabilities::hasMP3Get() is not implemented"
 void Capabilities::hasMP3Get(bool&)
 {
-    pTraits->pVM->pUI->Output(FlashUI::Output_Warning, "The method class_::Capabilities::hasMP3Get() is not implemented\n");
+    pTraits->pVM->UI->Output(FlashUI::Output_Warning, "The method class_::Capabilities::hasMP3Get() is not implemented\n");
 }
 
 }
@@ -4264,16 +4264,16 @@ namespace AS3 {
 class VM
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18;
-    FlashUI* pUI;
+    uint64_t unk00, unk08, StringManagerRef, GC;
+    FlashUI* UI;
 };
 
 // Type information of an ActionScript object.
 class Traits
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
+    uint64_t unk00, unk08, unk10, unk18, unk20, FirstOwnSlotNum, Parent, VArray_Data_Data;
+    uint64_t VArray_Data_Size, VArray_Data_Policy, Set, FirstOwnSlotInd, FixedValueSlotNumber, unk68, Flags, unk78;
     VM* pVM;
 };
 
@@ -4292,7 +4292,7 @@ public:
 // src: STRING "The method class_::Capabilities::hasStreamingAudioGet() is not implemented"
 void Capabilities::hasStreamingAudioGet(bool&)
 {
-    pTraits->pVM->pUI->Output(FlashUI::Output_Warning, "The method class_::Capabilities::hasStreamingAudioGet() is not implemented\n");
+    pTraits->pVM->UI->Output(FlashUI::Output_Warning, "The method class_::Capabilities::hasStreamingAudioGet() is not implemented\n");
 }
 
 }

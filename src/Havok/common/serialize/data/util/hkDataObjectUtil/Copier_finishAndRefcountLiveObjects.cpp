@@ -35,9 +35,9 @@ struct LiveObjectInfo
 
 struct LiveEntry
 {
-    __int64 m_key;
-    __int64 m_handleExtra;
-    LiveObjectInfo m_value;
+    __int64 key_p0;
+    __int64 key_p1;
+    LiveObjectInfo val;
 };
 
 struct LiveMap
@@ -48,7 +48,7 @@ struct LiveMap
 
     int skipEmpty(int index) const
     {
-        while (index <= m_hashMod && m_elem[index].m_key == -1)
+        while (index <= m_hashMod && m_elem[index].key_p0 == -1)
             ++index;
         return index;
     }
@@ -79,7 +79,7 @@ struct PostFinishArray
 struct Copier
 {
     char m_todos[16];
-    char m_patches[40];
+    char m_pointerPatchesFromHandle[40];
     LiveMap m_liveInfoFromHandle;
     char m_copyStack[16];
     PostFinishArray m_postFinishObjects;
@@ -97,7 +97,7 @@ void Copier::finishAndRefcountLiveObjects(const hkTypeInfoRegistry* typeReg)
 {
     __int64 i = m_liveInfoFromHandle.skipEmpty(0);
     while (static_cast<int>(i) <= m_liveInfoFromHandle.m_hashMod) {
-        LiveObjectInfo info = m_liveInfoFromHandle.m_elem[static_cast<int>(i)].m_value;
+        LiveObjectInfo info = m_liveInfoFromHandle.m_elem[static_cast<int>(i)].val;
         if (info.m_class->getAttribute("hk.PostFinish")) {
             m_postFinishObjects.pushBack(info.m_object, info.m_class);
         }

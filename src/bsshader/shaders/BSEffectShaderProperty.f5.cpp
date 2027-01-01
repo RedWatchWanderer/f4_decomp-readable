@@ -179,7 +179,7 @@ public:
     unsigned char eAccumulationHint;
     unsigned char ucExtraParam;
     unsigned char ucLODMode;
-    unsigned char ucPad;
+    unsigned char bFirstPerson;
     unsigned char ucNumLights;
 };
 

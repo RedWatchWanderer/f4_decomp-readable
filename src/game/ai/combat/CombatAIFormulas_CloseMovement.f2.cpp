@@ -7,7 +7,7 @@
 class TESCombatStyle {
 public:
     char pad[0x7c];
-    float fAngleFactor;
+    float CloseRangeData_fCircleMult;
 };
 
 class Actor {
@@ -39,7 +39,7 @@ extern const float DEG_1_CombatAIFormulas_CloseMovement;
 float CombatAIFormulas::CalcCircleAngle(Actor* apActor, Actor* apTarget)
 {
     TESCombatStyle* pCombatStyle = apActor->GetCombatStyle();
-    float fRandomLimit = LerpByFactor(pCombatStyle->fAngleFactor, fCombatCircleAngleMin_uValue_str, fCombatCircleAngleMax_uValue_str);
+    float fRandomLimit = LerpByFactor(pCombatStyle->CloseRangeData_fCircleMult, fCombatCircleAngleMin_uValue_str, fCombatCircleAngleMax_uValue_str);
     float fRandomAngle = BSRandom::Float(fCombatCircleAngleMin_uValue_str, fRandomLimit);
     if (apTarget && apTarget == TESObjectREFR_pPlayerRefr)
         fRandomAngle *= fCombatCircleAnglePlayerMult_uValue_str;

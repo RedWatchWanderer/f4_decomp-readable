@@ -197,7 +197,7 @@ public:
     uint64_t Map_pTerminator;
     uint64_t unk020;
     uint64_t Map_pTable;
-    uint64_t unk030;
+    uint64_t Lock;
     uint64_t unk038;
     uint64_t pCombatGroup;
     uint64_t pCombatState;
@@ -210,7 +210,7 @@ public:
     unsigned int eCurrentStance;
     uint64_t unk078;
     uint64_t pCurrentCombatStyle;
-    uint64_t unk088;
+    uint64_t UpdateTimer;
     uint64_t unk090;
     uint64_t AimControllerArray_pBuffer;
     uint64_t unk0a0;
@@ -355,10 +355,10 @@ struct CombatActorRef
 
 // An actor held for the length of a behaviour step: the smart pointer that keeps a resolved actor
 // alive, and the pointer to use (the resolved one, or the controller's cached one).
-struct CombatActorPtr
+struct CombatHandlePtr_Actor
 {
-    NiPointer<Actor> spActor;
-    Actor* volatile pActor;
+    NiPointer<Actor> spObject;
+    Actor* volatile pObject;
 };
 
 class CombatBehaviorAccessors
@@ -376,7 +376,7 @@ public:
             ->spCachedAttacker.m_pObject;
     }
 
-    static Actor* GetAttacker(CombatActorPtr& arAttacker)
+    static Actor* GetAttacker(CombatHandlePtr_Actor& arAttacker)
     {
         const ActorHandle hContext = GetAttackerHandle();
         CombatActorRef kRef;
@@ -387,10 +387,10 @@ public:
         if (kRef.hActor.iBits)
         {
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
-                kRef.hActor, arAttacker.spActor);
-            pAttacker = arAttacker.spActor.m_pObject;
+                kRef.hActor, arAttacker.spObject);
+            pAttacker = arAttacker.spObject.m_pObject;
         }
-        arAttacker.pActor = pAttacker;
+        arAttacker.pObject = pAttacker;
         return pAttacker;
     }
 
@@ -470,7 +470,7 @@ void CombatBehaviorAttackFromCover::Enter()
 {
     CombatBehaviorController* const pController =
         CombatBehaviorThread::GetCurrentThread()->pController;
-    CombatActorPtr spattacker;
+    CombatHandlePtr_Actor spattacker;
     CombatController* const pCombatController = pController->pCombatController;
     const ActorHandle hContext = pCombatController->hAttacker;
     CombatActorRef kRef;
@@ -479,10 +479,10 @@ void CombatBehaviorAttackFromCover::Enter()
     Actor* pAttacker = kRef.pActor;
     if (kRef.hActor.iBits)
     {
-        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kRef.hActor, spattacker.spActor);
-        pAttacker = spattacker.spActor.m_pObject;
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kRef.hActor, spattacker.spObject);
+        pAttacker = spattacker.spObject.m_pObject;
     }
-    spattacker.pActor = pAttacker;
+    spattacker.pObject = pAttacker;
 
     CombatBehaviorContextCover& rContext =
         (reinterpret_cast<uintptr_t>(this) & 1) != 0 ? GetContext() : GetContext();

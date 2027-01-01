@@ -239,14 +239,14 @@ class hknpBSWorld : public hkReferencedObject {};
 class hknpCollisionQueryCollector;
 class bhkCollisionQueryRequest {
 public:
-    hkVector4f from, to;
+    hkVector4f From, To;
     char queryOptions[0x20];
-    unsigned filter;
+    unsigned uiFilter;
 };
 class bhkWorld {
 public:
     char worldState[0x60];
-    hknpBSWorld *world;
+    hknpBSWorld *spWorldNP;
 };
 class bhkPickData {
 public:
@@ -263,9 +263,9 @@ public:
 // src: PC_PDB_2019 0x140fa66a0
 bhkPickData::bhkPickData(const bhkCollisionQueryRequest& arRequest, bhkWorld* apWorld) : CustomCollideLayers(0), pnpCollector(0), eCollectorType(3),
         IncrementPickTime(true), AllowFailedPicks(true), bPickFailed(false) {
-        npCastQuery.m_filterData.m_collisionFilterInfo = arRequest.filter;
-        npCastQuery.m_ray.setEndPoints(arRequest.from, arRequest.to);
-        spCastWorld = apWorld ? apWorld->world : 0;
+        npCastQuery.m_filterData.m_collisionFilterInfo = arRequest.uiFilter;
+        npCastQuery.m_ray.setEndPoints(arRequest.From, arRequest.To);
+        spCastWorld = apWorld ? apWorld->spWorldNP : 0;
     }
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")

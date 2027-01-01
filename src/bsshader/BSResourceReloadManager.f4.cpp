@@ -241,7 +241,7 @@ void BSResourceReloadManager::RegisterTextureForReload(const char* apTexturePath
 namespace ns_BSResourceReloadManager_RegisterMaterialForReload {
 class BSFixedString {
 public:
-  void *entry;
+  void *pData;
   BSFixedString(const char *);
   BSFixedString(const BSFixedString &);
   ~BSFixedString();
@@ -264,15 +264,15 @@ extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void *MemoryManager_Allocate(void *, size_t, unsigned, bool);
 class BSResourceReloadManager {
   struct MaterialReloadData {
-    BSFixedString name;
-    BSResource::ID id;
-    void *shader;
+    BSFixedString MaterialPath;
+    BSResource::ID MaterialResID;
+    void *pShaderData;
     MaterialReloadData(const BSFixedString &n)
-        : name(n), id(n.QString()), shader(0) {}
+        : MaterialPath(n), MaterialResID(n.QString()), pShaderData(0) {}
   };
   struct Node {
-    Node *next, *prev;
-    MaterialReloadData value;
+    Node *pNext, *pPrev;
+    MaterialReloadData Data;
     static Node *Allocate() {
       if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -286,14 +286,14 @@ class BSResourceReloadManager {
   struct Iterator : IteratorBase {
     Node *current;
     Iterator(Node *n) : current(n) {}
-    void operator++() { current = current->next; }
+    void operator++() { current = current->pNext; }
   };
   void *singleton, *PendingTextures;
   Node *PendingMaterials;
   void *TextureDirectoryMonitor, *MaterialDirectoryMonitor;
   BSSpinLock ListLock;
   Iterator begin() const {
-    return Iterator(PendingMaterials ? PendingMaterials->next : 0);
+    return Iterator(PendingMaterials ? PendingMaterials->pNext : 0);
   }
   Iterator end() const { return Iterator(PendingMaterials); }
   void RegisterMaterialForReload(const char *);
@@ -311,24 +311,24 @@ void BSResourceReloadManager::RegisterMaterialForReload(
   BSFixedString materialPath(ctx.name);
   Iterator itor = begin();
   for (; itor.current != end().current; ++itor)
-    if (itor.current->value.name.entry == materialPath.entry)
+    if (itor.current->Data.MaterialPath.pData == materialPath.pData)
       return;
   MaterialReloadData data(materialPath);
   if (!PendingMaterials) {
     PendingMaterials = Node::Allocate();
     if (!PendingMaterials)
       return;
-    PendingMaterials->next = PendingMaterials;
-    PendingMaterials->prev = PendingMaterials;
+    PendingMaterials->pNext = PendingMaterials;
+    PendingMaterials->pPrev = PendingMaterials;
   }
   if (PendingMaterials) {
     Node *node = Node::Allocate();
     if (node) {
-      new (&node->value) MaterialReloadData(data);
-      node->next = PendingMaterials;
-      node->prev = PendingMaterials->prev;
-      PendingMaterials->prev->next = node;
-      PendingMaterials->prev = node;
+      new (&node->Data) MaterialReloadData(data);
+      node->pNext = PendingMaterials;
+      node->pPrev = PendingMaterials->pPrev;
+      PendingMaterials->pPrev->pNext = node;
+      PendingMaterials->pPrev = node;
     }
   }
 }
@@ -356,7 +356,7 @@ public:
 class BSShaderProperty {
 public:
   char base[16];
-  BSFixedString name;
+  BSFixedString m_kName;
   char shadeData[20];
   int iLastRenderPassState;
 };
@@ -372,13 +372,13 @@ public:
 namespace BSResource {
 const char *PrepareName(char *, unsigned, const char *, const char *);
 struct ID {
-  unsigned file, extension, directory;
+  unsigned uiFile, uiExt, uiDir;
   ID(const char *);
   unsigned __int64 fileID() const {
-    return (static_cast<unsigned __int64>(extension) << 32) | file;
+    return (static_cast<unsigned __int64>(uiExt) << 32) | uiFile;
   }
   bool operator==(const ID &rhs) const {
-    return (fileID() == rhs.fileID()) & (directory == rhs.directory);
+    return (fileID() == rhs.fileID()) & (uiDir == rhs.uiDir);
   }
 };
 } // namespace BSResource
@@ -497,14 +497,14 @@ void BSResourceReloadManager::ApplyMaterial(NiAVObject *apObject) {
       if (!geom)
         continue;
       BSShaderProperty *prop = geom->spProperties[1];
-      if (!prop || !prop->name.QLength())
+      if (!prop || !prop->m_kName.QLength())
         continue;
       struct {
         char buffer[260];
         const char *name;
       } ctx;
       ctx.name = BSResource::PrepareName(ctx.buffer, sizeof ctx.buffer,
-                                         prop->name.QString(), "materials\\");
+                                         prop->m_kName.QString(), "materials\\");
       BSResource::ID materialResID(ctx.name);
       for (auto it = PendingMaterials.begin(); it != PendingMaterials.end();
            ++it) {

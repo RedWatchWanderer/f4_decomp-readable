@@ -61,21 +61,21 @@
 // src: reasoned (field offsets from the function's loads)
 struct Record {
     uint8_t unk00[0x38]; // +0x00
-    float   value38;     // +0x38, compared against zero
-    float   value3c;     // +0x3c, compared against zero
+    float   fValue;     // +0x38, compared against zero
+    float   fHeldDownSecs;     // +0x3c, compared against zero
 };
 
 // Destination object: a single boolean result byte at +0x20.
 // src: reasoned (field offset from the function's store)
 struct Result {
     uint8_t unk00[0x20]; // +0x00
-    bool    flag;        // +0x20
+    bool    bHeldStateActive;        // +0x20
 };
 
 void HeldStateHandler_UpdateHeldStateActive(Result* out, Record* apEvent)
 {
-    int valid = (apEvent->value38 == 0.0f) && (apEvent->value3c >= 0.0f);
-    out->flag = static_cast<char>(valid) == 0;
+    int valid = (apEvent->fValue == 0.0f) && (apEvent->fHeldDownSecs >= 0.0f);
+    out->bHeldStateActive = static_cast<char>(valid) == 0;
 }
 
 // @f4 0x140f437f0  game/ai/movement/PlayerControls.cpp:2934
@@ -89,13 +89,13 @@ struct NiPoint2 {
 };
 struct LookHandler {
   char handlerState[0x20];
-  float thumbstickMaxedSec;
+  float fThumbstickMaxedSec;
 };
 struct PlayerControls {
   char controlState[0x5c];
-  NiPoint2 previousMotion;
+  NiPoint2 Data_PrevMoveVec;
   char handlers[0x184];
-  LookHandler *lookHandler;
+  LookHandler *pLookHandler;
     void ProcessLookInput(NiPoint2 &look, NiPoint2 *raw);
 };
 struct InputDeviceManager;
@@ -143,20 +143,20 @@ void PlayerControls::ProcessLookInput(NiPoint2 &arInput, NiPoint2 *apLookNormali
     arInput.scale(response);
     if (length > 0)
       arInput.scale(powf(length, fGamepadLookMultExponent_uValue_str));
-    if (lookHandler &&
-        lookHandler->thumbstickMaxedSec > 0.0f) {
+    if (pLookHandler &&
+        pLookHandler->fThumbstickMaxedSec > 0.0f) {
       float ratio = fGamepadHeadingSensitivityDefault_uValue_str / fGamepadHeadingSensitivity_G_uValue_str;
       float duration = fGamepadLookAccelSec_uValue_str * ratio;
 
       {
-        float held = lookHandler->thumbstickMaxedSec;
+        float held = pLookHandler->fThumbstickMaxedSec;
         float elapsed = duration < held ? duration : held;
         float maximum = fGamepadLookAccelYawMult_uValue_str * ratio;
         float factor = maximum >= 1.0f ? maximum : 1.0f;
         arInput.x *= 1.0f + ((1.0f / duration) * elapsed) * (factor - 1.0f);
       }
       {
-        float held = lookHandler->thumbstickMaxedSec;
+        float held = pLookHandler->fThumbstickMaxedSec;
         float elapsed = duration < held ? duration : held;
         float maximum = fGamepadLookAccelPitchMult_uValue_str * ratio;
         float factor = maximum >= 1.0f ? maximum : 1.0f;
@@ -181,8 +181,8 @@ void PlayerControls::ProcessLookInput(NiPoint2 &arInput, NiPoint2 *apLookNormali
       arInput.y *= fMouseHeadingYScale_uValue_str * fMouseHeadingSensitivity_G_uValue_str / appTimer_fRealTimeDelta;
     }
     if (Actor_IsOnMount(pPlayer_2) &&
-        (previousMotion.x != NiPoint2_ZERO.x ||
-         previousMotion.y != NiPoint2_ZERO.y))
+        (Data_PrevMoveVec.x != NiPoint2_ZERO.x ||
+         Data_PrevMoveVec.y != NiPoint2_ZERO.y))
       arInput.scale(fHorseHeadingMovementMult_G_uValue_str);
   }
 }
@@ -770,9 +770,9 @@ struct MaxSpeeds {
     MaxSpeeds() {
         for (int i = 0; i < 7; ++i)
             for (int j = 0; j < 4; ++j)
-                speeds[i][j] = 0.0f;
+                Speeds[i][j] = 0.0f;
     }
-    float speeds[7][4];
+    float Speeds[7][4];
 };
 }
 class IMovementState {
@@ -812,10 +812,10 @@ public:
 }
 struct PlayerControlsData {
     void *unk00;
-    NiPoint2 lookInput;
-    NiPoint2 lookNormalized;
+    NiPoint2 LookInputVec;
+    NiPoint2 LookInputVecNormalized;
     char pad18[0x10];
-    BSSpring::SpringState<NiPoint3> lookSpring;
+    BSSpring::SpringState<NiPoint3> RotationSpeedSpring;
 };
 extern PlayerControls *BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern BSInputDeviceManager *BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
@@ -835,26 +835,26 @@ void ProcessLookControls(PlayerControlsData &arData)
 {
     float offsetX = BSTSingletonSDMBase_pinstanceS_PlayerControls->lookInputOffset.x;
     float offsetY = BSTSingletonSDMBase_pinstanceS_PlayerControls->lookInputOffset.y;
-    arData.lookInput.x += offsetX;
-    arData.lookInput.y += offsetY;
-    BSTSingletonSDMBase_pinstanceS_PlayerControls->ProcessLookInput(arData.lookInput, &arData.lookNormalized);
+    arData.LookInputVec.x += offsetX;
+    arData.LookInputVec.y += offsetY;
+    BSTSingletonSDMBase_pinstanceS_PlayerControls->ProcessLookInput(arData.LookInputVec, &arData.LookInputVecNormalized);
     if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
         Movement::MaxSpeeds maxSpeeds;
         pPlayer_2->movementState.DoGetCurrentMaxSpeeds(maxSpeeds);
         NiPoint3 rotationSpeeds;
         pPlayer_2->movementState.GetMaxRotationSpeed(maxSpeeds, rotationSpeeds);
         if (rotationSpeeds.x > 0.0f && rotationSpeeds.z > 0.0f) {
-            if (NiPoint3_INFINITY_POINT3 == arData.lookSpring.Position)
-                CopyPoint(arData.lookSpring.Position, rotationSpeeds);
-            arData.lookSpring.fSpringConstant = fGamepadLookMaxRotationSpring_uValue_str;
-            arData.lookSpring.Simulate(appTimer_fRealTimeDelta, rotationSpeeds);
-            float pitch = arData.lookSpring.Position.z / rotationSpeeds.z;
-            float yaw = arData.lookSpring.Position.x / rotationSpeeds.x;
+            if (NiPoint3_INFINITY_POINT3 == arData.RotationSpeedSpring.Position)
+                CopyPoint(arData.RotationSpeedSpring.Position, rotationSpeeds);
+            arData.RotationSpeedSpring.fSpringConstant = fGamepadLookMaxRotationSpring_uValue_str;
+            arData.RotationSpeedSpring.Simulate(appTimer_fRealTimeDelta, rotationSpeeds);
+            float pitch = arData.RotationSpeedSpring.Position.z / rotationSpeeds.z;
+            float yaw = arData.RotationSpeedSpring.Position.x / rotationSpeeds.x;
             if (pitch > 1.0f)
                 pitch = 1.0f;
             if (yaw > 1.0f)
                 yaw = 1.0f;
-            arData.lookInput = arData.lookInput * NiPoint2(pitch, yaw);
+            arData.LookInputVec = arData.LookInputVec * NiPoint2(pitch, yaw);
         }
     }
 }
@@ -1447,18 +1447,18 @@ class ButtonEvent {
 public:
   virtual ~ButtonEvent();
   char pad08[0x30];
-  float value;
-  float heldDownSecs;
-  bool QJustPressed() const { return value != 0.0f && heldDownSecs == 0.0f; }
-  bool QReleased() const { return value == 0.0f && heldDownSecs >= 0.0f; }
+  float fValue;
+  float fHeldDownSecs;
+  bool QJustPressed() const { return fValue != 0.0f && fHeldDownSecs == 0.0f; }
+  bool QReleased() const { return fValue == 0.0f && fHeldDownSecs >= 0.0f; }
   bool QHeldDown(float afSeconds) const {
-    return value != 0.0f && heldDownSecs >= afSeconds;
+    return fValue != 0.0f && fHeldDownSecs >= afSeconds;
   }
 };
 
 namespace SpellAttack {
 struct Event {
-  MagicItem *spell;
+  MagicItem *pAttackItem;
 };
 }
 
@@ -1541,7 +1541,7 @@ void AttackBlockHandler::HandleDualAttackEvent(const ButtonEvent &arEvent) {
       pSubsequentDelay = &fSubsequentPowerBashDelay_G;
     }
   } else if (eCheckForPowerAttack == AttackBlockHandler_POWER_ATTACK_STATE::PAS_DUAL && arEvent.QHeldDown(0.0f)) {
-    HandlePowerAttacks(arEvent.heldDownSecs);
+    HandlePowerAttacks(arEvent.fHeldDownSecs);
   } else if (arEvent.QReleased()) {
     BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(static_cast<DEFAULT_OBJECT>(0x2a),
                             static_cast<ActionInput::ACTIONPRIORITY>(::ActionInput::AP_TRY));
@@ -1581,13 +1581,13 @@ public:
     virtual void HandleEvent(ButtonEvent* a_event);
 
     uint64_t                      unk08;  // 08
-    PlayerControlsData* data;   // 10
+    PlayerControlsData* rData;   // 10
 };
 
 void AutoMoveHandler::HandleEvent(ButtonEvent* apEvent)
 {
     if (apEvent->fValue == 0.0f && apEvent->fHeldDownSecs >= 0.0f) {
-        data->bAutoMove = !data->bAutoMove;
+        rData->bAutoMove = !rData->bAutoMove;
     }
     apEvent->eHandled = InputEvent::HR_HANDLED_STOP;
 }
@@ -1691,7 +1691,7 @@ extern "C" void PlayerControls_DoAction(void* owner, uint32_t id, uint32_t mode)
 // src: reasoned name
 struct JumpHandler {
     uint8_t pad020[0x20];
-    uint8_t m_bAirborneReported;    // 0x20
+    uint8_t bDebounceAlternateExit;    // 0x20
 };
 
 // Handles the jump transition for this frame: an instant jump when the actor
@@ -1708,11 +1708,11 @@ void JumpHandler_HandleEvent(JumpHandler* self, ButtonEvent* apEvent)
             || Actor_IsOnMount(pPlayer_2)
             || ActorState_DoGetMoveModeBits((char*)pPlayer_2 + 0x128, 0x400))
             Actor_Jump(pPlayer_2, -FLT_MAX);
-    } else if (!self->m_bAirborneReported && height != 0.0f && apEvent->fHeldDownSecs >= 0.4f) {
+    } else if (!self->bDebounceAlternateExit && height != 0.0f && apEvent->fHeldDownSecs >= 0.4f) {
         PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_INTERACTION_EXIT_ALT, ActionInput::AP_TRY);
-        self->m_bAirborneReported = 1;
+        self->bDebounceAlternateExit = 1;
     } else if (height == 0.0f && apEvent->fHeldDownSecs >= 0.0f) {
-        self->m_bAirborneReported = 0;
+        self->bDebounceAlternateExit = 0;
     }
 
     apEvent->eHandled = InputEvent::HR_HANDLED_CONTINUE;
@@ -1741,24 +1741,24 @@ struct Player {
     void PlayerCharacter_StopRotation();
 };
 
-struct CameraSide {
+struct MenuTopicManager {
     bool MenuTopicManager_StopRotation();
 
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t pInputLayer;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint32_t unk48;  // 48
-    bool     active; // 4C
+    uint32_t uiNumRefsInScene;  // 48
+    bool     bMenuOpen; // 4C
 };
 
 extern Player*     pPlayer_2;  // the player
-extern CameraSide* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
+extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 
 // Handles the look controls.  src: RTTI
 class LookHandler {
@@ -1766,18 +1766,18 @@ public:
     virtual void HandleEvent(ThumbstickEvent* a_event);
 
     uint64_t                     unk08;  // 08
-    PlayerControlsData* data;   // 10
+    PlayerControlsData* rData;   // 10
 };
 
 void LookHandler::HandleEvent(ThumbstickEvent* apEvent)
 {
-    if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->active && (apEvent->fXValue > 0.05f || apEvent->fYValue > 0.05f) && pPlayer_2->PlayerCharacter_QUpdatingDialogueRotation() &&
+    if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen && (apEvent->fXValue > 0.05f || apEvent->fYValue > 0.05f) && pPlayer_2->PlayerCharacter_QUpdatingDialogueRotation() &&
         BSTSingletonSDMBase_pinstanceS_MenuTopicManager->MenuTopicManager_StopRotation()) {
         pPlayer_2->PlayerCharacter_StopRotation();
     }
     if (!pPlayer_2->PlayerCharacter_QUpdatingDialogueRotation()) {
-        data->LookInputVec_x = apEvent->fXValue;
-        data->LookInputVec_y = apEvent->fYValue;
+        rData->LookInputVec_x = apEvent->fXValue;
+        rData->LookInputVec_y = apEvent->fYValue;
     }
     apEvent->eHandled = InputEvent::HR_HANDLED_CONTINUE;
 }
@@ -1791,7 +1791,7 @@ struct ButtonEvent {
     virtual void HasIDCode() = 0;
     virtual const void* QUserEvent() const = 0;
     uint8_t unk08[0x1c];
-    mutable uint32_t id;
+    mutable uint32_t eHandled;
     uint8_t unk28[0x10];
     float fValue;
     float fHeldDownSecs;
@@ -1822,9 +1822,9 @@ struct TBO_InstanceData {
     long uiRefCount;
 };
 
-struct ObjectInstance {
-    WeaponObject* object;
-    TBO_InstanceData* refCounted;
+struct BGSObjectInstanceT_TESObjectWEAP {
+    WeaponObject* pObject;
+    TBO_InstanceData* spInstanceData;
 };
 
 class ActorValueInfo;
@@ -1906,9 +1906,9 @@ extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 bool PlayerControls_CanPerformAction(PlayerControls* controls, uint32_t action);
 bool PlayerControls_DoAction(PlayerControls* controls, uint32_t action, uint32_t count);
 
-void BGSObjectInstance_ctor_TESForm(ObjectInstance* instance, void* form, void* data);
-void AIProcess_ForEachEquippedItem_lambda_d7ee3447(void* manager, uint8_t action, ObjectInstance** out);
-void PerkUtilities_CreateGrenadeTrajectory(ObjectInstance* instance);
+void BGSObjectInstance_ctor_TESForm(BGSObjectInstanceT_TESObjectWEAP* instance, void* form, void* data);
+void AIProcess_ForEachEquippedItem_lambda_d7ee3447(void* manager, uint8_t action, BGSObjectInstanceT_TESObjectWEAP** out);
+void PerkUtilities_CreateGrenadeTrajectory(BGSObjectInstanceT_TESObjectWEAP* instance);
 void PerkUtilities_RemoveGrenadeTrajectory();
 bool BGSEntryPoint_HandleEntryPoint(uint32_t entryPoint, Actor* actor, float* value);
 
@@ -1935,9 +1935,9 @@ void BSTEventSource_MeleeAttackJustReleasedEvent_Notify(uint8_t* target, bool* f
 
 
 struct BoolEvt_ { bool v; };
-struct ThrowLambda { ObjectInstance** out; };
+struct ThrowLambda { BGSObjectInstanceT_TESObjectWEAP** arFunctor; };
 void AIProcess_ForEachEquippedItem_lambda_d7ee3447(void* manager, uint8_t action, ThrowLambda* lambda);
-inline void ForEachEquipped_(void* m, uint8_t a, ObjectInstance** o) { ThrowLambda f; f.out = o; AIProcess_ForEachEquippedItem_lambda_d7ee3447(m, a, &f); }
+inline void ForEachEquipped_(void* m, uint8_t a, BGSObjectInstanceT_TESObjectWEAP** o) { ThrowLambda f; f.arFunctor = o; AIProcess_ForEachEquippedItem_lambda_d7ee3447(m, a, &f); }
 void HandleEvent(MeleeThrowHandler* self, const ButtonEvent* apEvent);
 void HandleEvent(MeleeThrowHandler* self, const ButtonEvent* apEvent)
 {
@@ -1950,17 +1950,17 @@ void HandleEvent(MeleeThrowHandler* self, const ButtonEvent* apEvent)
     if (self->bPressRegistered && !self->bButtonHoldDebounce &&
         0.0f != apEvent->fValue && apEvent->fHeldDownSecs >= fThrowDelay_G_uValue_str)
     {
-        ObjectInstance thrownWeapon;
+        BGSObjectInstanceT_TESObjectWEAP thrownWeapon;
         BGSObjectInstance_ctor_TESForm(&thrownWeapon, 0, 0);
-        ObjectInstance* candidate = &thrownWeapon;
+        BGSObjectInstanceT_TESObjectWEAP* candidate = &thrownWeapon;
         ForEachEquipped_(pPlayer_2->pCurrentProcess, 0x2b, &candidate);
 
-        if (thrownWeapon.object)
+        if (thrownWeapon.pObject)
         {
             if (PlayerControls_CanPerformAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_THROW))
             {
                 float fshowGrenadeTrajectory = 0.0f;
-                if (thrownWeapon.object->unk2cf == 0xa &&
+                if (thrownWeapon.pObject->unk2cf == 0xa &&
                     BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::SHOW_GRENADE_TRAJECTORY, pPlayer_2, &fshowGrenadeTrajectory) &&
                     fshowGrenadeTrajectory > 0.0f)
                     PerkUtilities_CreateGrenadeTrajectory(&thrownWeapon);
@@ -1995,7 +1995,7 @@ void HandleEvent(MeleeThrowHandler* self, const ButtonEvent* apEvent)
                 self->bButtonHoldDebounce = PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_MELEE, ActionInput::AP_TRY);
         }
 
-        TBO_InstanceData* ref = thrownWeapon.refCounted;
+        TBO_InstanceData* ref = thrownWeapon.spInstanceData;
         if (ref && _InterlockedDecrement(&ref->uiRefCount) == 0)
             delete ref;
     }
@@ -2046,7 +2046,7 @@ void HandleEvent(MeleeThrowHandler* self, const ButtonEvent* apEvent)
         self->bQueueThrow = false;
     }
 
-    apEvent->id = 2;
+    apEvent->eHandled = 2;
 }
 }   // namespace ns_MeleeThrowHandler_HandleEvent
 
@@ -2071,10 +2071,10 @@ struct ButtonEvent
 {
 	void** vptr;
 	char pad1[0x24 - 8];
-	mutable int handled;
+	mutable int eHandled;
 	char pad2[0x38 - 0x28];
-	float value38;
-	float value3c;
+	float fValue;
+	float fHeldDownSecs;
 };
 
 struct PlayerControlsData
@@ -2088,15 +2088,15 @@ struct PlayerControlsData
 struct MovementHandler
 {
 	char pad0[0x10];
-	PlayerControlsData* data;
+	PlayerControlsData* rData;
 };
 
 // src: PC_PDB_2019 0x140f49c20
 void MovementHandler_HandleEvent_ButtonEvent(MovementHandler* self, const ButtonEvent* apEvent)
 {
-	if (apEvent->value38 == 0.0f || 0.0f > apEvent->value3c)
+	if (apEvent->fValue == 0.0f || 0.0f > apEvent->fHeldDownSecs)
 	{
-		apEvent->handled = 1;
+		apEvent->eHandled = 1;
 		return;
 	}
 
@@ -2112,9 +2112,9 @@ void MovementHandler_HandleEvent_ButtonEvent(MovementHandler* self, const Button
 	BSFixedString* forward = (BSFixedString*)&UserEvents_QForward_ForwardStr;
 	if (*evt == *forward)
 	{
-		self->data->MoveInputVec_y = 1.0f;
-		self->data->bAutoMove = 0;
-		apEvent->handled = 1;
+		self->rData->MoveInputVec_y = 1.0f;
+		self->rData->bAutoMove = 0;
+		apEvent->eHandled = 1;
 		return;
 	}
 
@@ -2123,9 +2123,9 @@ void MovementHandler_HandleEvent_ButtonEvent(MovementHandler* self, const Button
 		evt = (BSFixedString *)(&((::ButtonEvent *)apEvent)->QUserEvent());
 		if (*evt == *back)
 		{
-			self->data->MoveInputVec_y = -1.0f;
-			self->data->bAutoMove = 0;
-			apEvent->handled = 1;
+			self->rData->MoveInputVec_y = -1.0f;
+			self->rData->bAutoMove = 0;
+			apEvent->eHandled = 1;
 			return;
 		}
 	}
@@ -2134,16 +2134,16 @@ void MovementHandler_HandleEvent_ButtonEvent(MovementHandler* self, const Button
 	evt = (BSFixedString *)(&((::ButtonEvent *)apEvent)->QUserEvent());
 	if (*evt == *left)
 	{
-		*(float*)self->data = -1.0f;
-		apEvent->handled = 1;
+		*(float*)self->rData = -1.0f;
+		apEvent->eHandled = 1;
 		return;
 	}
 
 	BSFixedString* right = (BSFixedString*)UserEvents_QStrafeRight();
 	evt = (BSFixedString *)(&((::ButtonEvent *)apEvent)->QUserEvent());
 	if (*evt == *right)
-		*(float*)self->data = 1.0f;
-	apEvent->handled = 1;
+		*(float*)self->rData = 1.0f;
+	apEvent->eHandled = 1;
 }
 }   // namespace ns_MovementHandler_HandleEvent_ButtonEvent
 
@@ -2163,23 +2163,23 @@ public:
 };
 template<class T> class NiPointer {
 public:
-    T* ptr;
-    NiPointer() : ptr(0) {}
-    ~NiPointer() { if (ptr) ptr->Release(); }
-    operator T*() const { return ptr; }
-    T* operator->() const { return ptr; }
+    T* m_pObject;
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer() { if (m_pObject) m_pObject->Release(); }
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
     void reset() {
-        if (ptr) {
+        if (m_pObject) {
             NiPointer previous;
-            previous.ptr = ptr;
-            ptr = 0;
+            previous.m_pObject = m_pObject;
+            m_pObject = 0;
         }
     }
     void Set(T* value) {
-        T* old = ptr;
+        T* old = m_pObject;
         if (old != value) {
             if (value) value->IncRefCount();
-            ptr = value;
+            m_pObject = value;
             if (old) old->Release();
         }
     }
@@ -2208,12 +2208,12 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->m_uiRefCount) >> 11) != index) {
         out.Set(0);
       }
     } else
       out.reset();
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 
@@ -2226,7 +2226,7 @@ public:
 class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData();
-  long refCount;
+  long uiRefCount;
 };
 class BGSObjectInstance {
 public:
@@ -2234,7 +2234,7 @@ public:
   TBO_InstanceData *spInstanceData;
   ~BGSObjectInstance() throw() {
     TBO_InstanceData *data = spInstanceData;
-    if (data && !_InterlockedDecrement(&data->refCount))
+    if (data && !_InterlockedDecrement(&data->uiRefCount))
       delete data;
   }
 };
@@ -2303,8 +2303,8 @@ extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 extern float fReloadReadyDelay_uValue_str;
 struct PickRefStateChangedEvent {
-  bool changed, success;
-  PickRefStateChangedEvent(bool value) : changed(value), success(true) {}
+  bool OptionalValue_AlignedBuffer, OptionalValue_hasValue;
+  PickRefStateChangedEvent(bool value) : OptionalValue_AlignedBuffer(value), OptionalValue_hasValue(true) {}
 };
 struct EventSource {
   char globalState[16];
@@ -2404,33 +2404,33 @@ void ReadyWeaponHandler::HandleEvent(const ButtonEvent* apEvent) {
 // @f4 0x140f4a0c0  game/ai/movement/PlayerControls.cpp:2164
 struct Sub {
     uint8_t pad00[0x45];
-    bool flag45;
+    bool bRunning;
 };
 
 struct Self {
     uint8_t pad00[0x10];
-    Sub* sub;    // +0x10
+    Sub* rData;    // +0x10
     uint8_t pad18[0x10];
-    bool flag28; // +0x28
+    bool buttonPressed; // +0x28
 };
 
 struct Arg {
     uint8_t pad00[0x24];
-    uint32_t state24; // +0x24
+    uint32_t eHandled; // +0x24
     uint8_t pad28[0x10];
-    float f38;        // +0x38
-    float f3C;        // +0x3C
+    float fValue;        // +0x38
+    float fHeldDownSecs;        // +0x3C
 };
 
 void RunHandler_HandleEvent(Self* self, Arg* apEvent) {
-    bool flag = self->flag28;
-    bool enter = (!flag && apEvent->f38 != 0.0f && apEvent->f3C == 0.0f);
-    bool exit = (flag && apEvent->f38 == 0.0f && apEvent->f3C >= 0.0f);
+    bool flag = self->buttonPressed;
+    bool enter = (!flag && apEvent->fValue != 0.0f && apEvent->fHeldDownSecs == 0.0f);
+    bool exit = (flag && apEvent->fValue == 0.0f && apEvent->fHeldDownSecs >= 0.0f);
     if (enter || exit) {
-        self->flag28 = (apEvent->f38 != 0.0f && apEvent->f3C == 0.0f);
-        self->sub->flag45 = !self->sub->flag45;
+        self->buttonPressed = (apEvent->fValue != 0.0f && apEvent->fHeldDownSecs == 0.0f);
+        self->rData->bRunning = !self->rData->bRunning;
     }
-    apEvent->state24 = 2;
+    apEvent->eHandled = 2;
 }
 
 // @f4 0x140f4a200  game/ai/movement/PlayerControls.cpp:1006
@@ -2663,7 +2663,7 @@ public:
     __declspec(nothrow) ~BSFixedString();
 
 private:
-    const char* data;
+    const char* pData;
 };
 
 
@@ -2686,14 +2686,14 @@ public:
 
     void Release()
     {
-        if (_InterlockedExchangeAdd(&refCount, -1) - 1 == 0) {
+        if (_InterlockedExchangeAdd(&uiRefCount, -1) - 1 == 0) {
             virtualFunctions->Delete(this, 1);
         }
     }
 
 private:
     const VirtualFunctions* virtualFunctions;
-    long refCount;
+    long uiRefCount;
 };
 
 // src: PC_PDB_2019 for the type names; reasoned names for the object instance fields.
@@ -2702,13 +2702,13 @@ class BGSObjectInstanceT {
 public:
     ~BGSObjectInstanceT()
     {
-        if (instanceData) {
-            instanceData->Release();
+        if (spInstanceData) {
+            spInstanceData->Release();
         }
     }
 
-    T* object;
-    TBO_InstanceData* instanceData;
+    T* pObject;
+    TBO_InstanceData* spInstanceData;
 };
 
 
@@ -2773,10 +2773,10 @@ extern PlayerCharacter* pPlayer_2;
 // src: PC_PDB_2019 for the types and methods; reasoned names for the event payload and action values.
 class TutorialEvent {
 public:
-    TutorialEvent(const BSFixedString& eventName, void* argument) : name(eventName), context(argument) {}
+    TutorialEvent(const BSFixedString& eventName, void* argument) : EventName(eventName), pAssocMsg(argument) {}
 
-    BSFixedString name;
-    void* context;
+    BSFixedString EventName;
+    void* pAssocMsg;
 };
 
 template <class Event>
@@ -2859,7 +2859,7 @@ void AttackBlockHandler::HandleLeftAttackEvent(const ButtonEvent& arEvent)
     TESObjectWEAP* weapon;
     {
         BGSObjectInstanceT<TESObjectWEAP> currentWeapon = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
-        weapon = currentWeapon.object;
+        weapon = currentWeapon.pObject;
     }
     bool bgunWeapon = weapon && weapon->weaponType == TESObjectWEAP::kGun;
     PlayerControlsActionHandler handlePressedInput = {bgunWeapon, this};
@@ -2922,7 +2922,7 @@ namespace ns_ActivateHandler_HandleLoopingActivate {
 struct ActivateHandler;
 struct Type;
 struct Local10;
-struct Result1;
+struct BSPointerHandle_TESObjectREFR;
 
 
 struct ActivateHandler
@@ -2945,9 +2945,9 @@ struct Local10
 	char pad00[0x8];
 };
 
-struct Result1
+struct BSPointerHandle_TESObjectREFR
 {
-	unsigned int u0;
+	unsigned int iBits;
 };
 
 
@@ -2957,7 +2957,7 @@ extern Type* pPlayer_2;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 void PlayerControls_DoAction(unsigned __int64, unsigned int, unsigned int);
-Result1* ViewCasterBase_QActivatePickRef(unsigned __int64, void*);
+BSPointerHandle_TESObjectREFR* ViewCasterBase_QActivatePickRef(unsigned __int64, void*);
 void BSInputEnableManager_AllocateNewLayer(unsigned __int64, void*, void*);
 void BSInputEnableManager_EnableUserEvent(unsigned __int64, unsigned int, unsigned int, unsigned int, unsigned int);
 void ActivateHandler_ReenableInput(ActivateHandler*);
@@ -2972,8 +2972,8 @@ void ActivateHandler::HandleLoopingActivate(ButtonEvent* apArg1)
 	PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_BEGIN_LOOPING_ACTIVATE, ActionInput::AP_TRY);
 	bProcessingLoopingActivate = 1;
 	Type* v0 = pPlayer_2;
-	Result1* activatePickRef = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster, &kLocal10);
-	v0->ua5c = activatePickRef->u0;
+	BSPointerHandle_TESObjectREFR* activatePickRef = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster, &kLocal10);
+	v0->ua5c = activatePickRef->iBits;
 	apArg1->eHandled = InputEvent::HR_HANDLED_STOP;
 	if (!spInputLayer)
 	{
@@ -3288,18 +3288,18 @@ class ButtonEvent {
 public:
   virtual ~ButtonEvent();
   char pad08[0x30];
-  float value;
-  float heldDownSecs;
-  bool QJustPressed() const { return value != 0.0f && heldDownSecs == 0.0f; }
-  bool QReleased() const { return value == 0.0f && heldDownSecs >= 0.0f; }
+  float fValue;
+  float fHeldDownSecs;
+  bool QJustPressed() const { return fValue != 0.0f && fHeldDownSecs == 0.0f; }
+  bool QReleased() const { return fValue == 0.0f && fHeldDownSecs >= 0.0f; }
   bool QHeldDown(float afSeconds) const {
-    return value != 0.0f && heldDownSecs >= afSeconds;
+    return fValue != 0.0f && fHeldDownSecs >= afSeconds;
   }
 };
 
 namespace SpellAttack {
 struct Event {
-  MagicItem *spell;
+  MagicItem *pAttackItem;
 };
 }
 
@@ -3405,7 +3405,7 @@ namespace ns_AttackBlockHandler_HandleRightAttackEvent {
 class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData();
-  long refCount;
+  long uiRefCount;
 };
 class BGSObjectInstance {
 public:
@@ -3413,7 +3413,7 @@ public:
   TBO_InstanceData *spInstanceData;
   ~BGSObjectInstance() {
     TBO_InstanceData *data = spInstanceData;
-    if (data && !_InterlockedDecrement(&data->refCount))
+    if (data && !_InterlockedDecrement(&data->uiRefCount))
       delete data;
   }
 };
@@ -3636,21 +3636,21 @@ public:
     virtual void PerFrameUpdate();
 
     uint64_t                      unk08;          // 08
-    PlayerControlsData* data;           // 10
+    PlayerControlsData* rData;           // 10
     uint64_t                      unk18;          // 18
-    float                         fullTiltTime;   // 20 (reasoned)
+    float                         fThumbstickMaxedSec;   // 20 (reasoned)
 };
 
 void LookHandler::PerFrameUpdate()
 {
     if (BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->BSInputDeviceManager_IsGamepadConnected()) {
-        PlayerControlsData* d = data;
+        PlayerControlsData* d = rData;
         if (fabsf(d->LookInputVec_x * d->LookInputVec_x + d->LookInputVec_y * d->LookInputVec_y - 1.0f) <= 0.0001f) {
-            fullTiltTime += appTimer_fRealTimeDelta;
+            fThumbstickMaxedSec += appTimer_fRealTimeDelta;
             return;
         }
     }
-    fullTiltTime = 0.0f;
+    fThumbstickMaxedSec = 0.0f;
 }
 }   // namespace ns_LookHandler_PerFrameUpdate
 
@@ -3670,9 +3670,9 @@ class BSFixedString {
 public:
     BSFixedString(const char* a_string);
 
-    bool operator==(const BSFixedString& a_other) const { return data == a_other.data; }
+    bool operator==(const BSFixedString& a_other) const { return pData == a_other.pData; }
 
-    const char* data;  // 00
+    const char* pData;  // 00
 };
 
 // An input event: a button, a stick, a mouse move.  src: RTTI; slot order from CommonLibF4
@@ -3717,7 +3717,7 @@ public:
     virtual bool ShouldHandleEvent(const InputEvent* a_event);
 
     uint64_t                     unk08;  // 08
-    PlayerControlsData* data;   // 10
+    PlayerControlsData* rData;   // 10
 };
 
 bool SprintHandler::ShouldHandleEvent(const InputEvent* apEvent)
@@ -3728,7 +3728,7 @@ bool SprintHandler::ShouldHandleEvent(const InputEvent* apEvent)
         atexit_atonexit(atexit_UserEvents_QSprint_SprintStr);
     }
     return apEvent->QUserEvent() == UserEvents_QSprint_SprintStr && pPlayer_2->Actor_CanRun() &&
-           data->PrevMoveVec.Length() > fSprintStopSpeedPercentageThreshold_G_uValue_str;
+           rData->PrevMoveVec.Length() > fSprintStopSpeedPercentageThreshold_G_uValue_str;
 }
 }   // namespace ns_SprintHandler_ShouldHandleEvent
 
@@ -3738,7 +3738,7 @@ namespace {
 
 struct EquipIndex
 {
-    unsigned int index;
+    unsigned int uiIndex;
 };
 
 struct WeaponInstance
@@ -3794,39 +3794,39 @@ struct Weapon
 
 struct CurrentWeapon
 {
-    Weapon* object;
-    WeaponInstance* instance;
+    Weapon* pObject;
+    WeaponInstance* spInstanceData;
 };
 
 struct AttackHandler
 {
     unsigned long long held00;
     unsigned long long held08;
-    unsigned long long held10;
+    unsigned long long rData;
     unsigned long long held18;
     unsigned long long held20;
-    unsigned long long dualAttackStart;  // 0x28
-    const char* debounceEvent;           // 0x30
-    unsigned int powerAttackState;       // 0x38
-    unsigned int numPowerAttacks;        // 0x3c
-    void* initialDelay;                  // 0x40
-    void* subsequentDelay;               // 0x48
-    float attackTimer;                   // 0x50
+    unsigned long long uiDualAttackStartTime;  // 0x28
+    const char* strDebounceEvent;           // 0x30
+    unsigned int eCheckForPowerAttack;       // 0x38
+    unsigned int uiNumPowerAttacks;        // 0x3c
+    void* pInitialDelay;                  // 0x40
+    void* pSubsequentDelay;               // 0x48
+    float fAttackTimer;                   // 0x50
     unsigned int pad54;
-    unsigned long long rightTimestamp;   // 0x58
-    float rightHeldSeconds;              // 0x60
-    float rightLastHeldSeconds;          // 0x64
-    float latchEngage;                   // 0x68
-    float latchRelease;                  // 0x6c
-    bool debounce;                       // 0x70
-    bool castAttemptMade;                // 0x71
-    bool leftButtonHeld;                 // 0x72
-    bool rightButtonHeld;                // 0x73
-    bool rightQueued;                    // 0x74
-    bool rightPrevFrame;                 // 0x75
-    bool setAttackTimer;                 // 0x76
-    bool checkPostMelee;                 // 0x77
-    bool checkPostThrow;                 // 0x78
+    unsigned long long uiRightAttackTimestamp;   // 0x58
+    float fRightAttackHeldSeconds;              // 0x60
+    float fRightAttackLastHeldSeconds;          // 0x64
+    float fRightAttackLatchEngage;                   // 0x68
+    float fRightAttackLatchRelease;                  // 0x6c
+    bool bDebounce;                       // 0x70
+    bool bCastAttemptMade;                // 0x71
+    bool bLeftAttackButtonHeld;                 // 0x72
+    bool bRightAttackButtonHeld;                // 0x73
+    bool bRightAttackQueued;                    // 0x74
+    bool bRightAttackPrevFrame;                 // 0x75
+    bool bSetAttackTimer;                 // 0x76
+    bool bCheckPostMeleeActions;                 // 0x77
+    bool bCheckPostThrowActions;                 // 0x78
 };
 
 inline void ReleaseInstance(WeaponInstance* instance)
@@ -3853,33 +3853,33 @@ void AttackBlockHandler_UpdateAttackTimer(AttackHandler* h)
     if (!pPlayer_2)
         return;
 
-    const float prev = h->attackTimer;
+    const float prev = h->fAttackTimer;
     float t = prev - appTimer_fRealTimeDelta;
     if (t < 0.0f)
         t = 0.0f;
-    h->attackTimer = t;
+    h->fAttackTimer = t;
 
-    if (h->setAttackTimer && t <= 0.0f && Actor_IsRangedAttacking(pPlayer_2, BGSEquipIndex_DEFAULT))
+    if (h->bSetAttackTimer && t <= 0.0f && Actor_IsRangedAttacking(pPlayer_2, BGSEquipIndex_DEFAULT))
     {
-        h->setAttackTimer = false;
+        h->bSetAttackTimer = false;
         CurrentWeapon weapon;
         Actor_GetCurrentWeapon(pPlayer_2, &weapon, BGSEquipIndex_DEFAULT);
-        WeaponInstance* inst = weapon.instance;
-        if (weapon.object)
+        WeaponInstance* inst = weapon.spInstanceData;
+        if (weapon.pObject)
         {
-            if (weapon.object->IsCharging(inst))
+            if (weapon.pObject->IsCharging(inst))
             {
-                h->attackTimer = TESObjectWEAP_GetBoltChargeTime(weapon.object, inst);
+                h->fAttackTimer = TESObjectWEAP_GetBoltChargeTime(weapon.pObject, inst);
             }
             else
             {
-                const float delay = inst ? inst->attackDelaySec : weapon.object->attackDelaySec;
+                const float delay = inst ? inst->attackDelaySec : weapon.pObject->attackDelaySec;
                 if (delay > 0.0f)
                 {
-                    const float rate = TESObjectWEAP_GetShotsPerSecond(weapon.object, inst);
+                    const float rate = TESObjectWEAP_GetShotsPerSecond(weapon.pObject, inst);
                     t = (rate > 0.0f) ? (1.0f / rate) : 0.0f;
-                    inst = weapon.instance;
-                    h->attackTimer = t;
+                    inst = weapon.spInstanceData;
+                    h->fAttackTimer = t;
                 }
             }
         }
@@ -3887,17 +3887,17 @@ void AttackBlockHandler_UpdateAttackTimer(AttackHandler* h)
             inst->Destroy(1);
     }
 
-    if (h->attackTimer <= 0.0f && prev > 0.0f && h->rightButtonHeld &&
+    if (h->fAttackTimer <= 0.0f && prev > 0.0f && h->bRightAttackButtonHeld &&
         Actor_GetCurrentAmmoCount(pPlayer_2, BGSEquipIndex_DEFAULT) != 0)
     {
         CurrentWeapon weapon;
         Actor_GetCurrentWeapon(pPlayer_2, &weapon, BGSEquipIndex_DEFAULT);
-        if (weapon.object)
+        if (weapon.pObject)
         {
-            if (weapon.object->IsAutomatic(weapon.instance))
-                h->rightQueued = true;
+            if (weapon.pObject->IsAutomatic(weapon.spInstanceData))
+                h->bRightAttackQueued = true;
         }
-        ReleaseInstance(weapon.instance);
+        ReleaseInstance(weapon.spInstanceData);
     }
 }
 }   // namespace ns_AttackBlockHandler_UpdateAttackTimer

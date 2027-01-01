@@ -114,48 +114,48 @@ void BGSMovableStatic_Destructor(BGSMovableStatic* object)
 // src: reasoned (name unknown)
 struct Object {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t ObjectTemplate_ItemA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
+    uint64_t PreviewTransform_pTransform;  // 58
+    uint64_t SoundTagComponent;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
+    uint64_t cModel;  // 70
+    uint64_t pTexturesA;  // 78
+    uint64_t pMaterialsA;  // 80
+    uint64_t pAddonsA;  // 88
     uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
+    uint64_t pSwapForm;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t pProperties;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
+    uint64_t pForcedType;  // C0
+    uint64_t spEmbeddedNavmesh;  // C8
+    uint64_t data_pMaterialObj;  // D0
     uint64_t unkD8;  // D8
     uint64_t unkE0;  // E0
     uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
+    uint64_t pData;  // F0
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
+    uint64_t pKeywordsA;  // 108
     uint64_t unk110;  // 110
-    void*    value;  // 118
+    void*    pSoundLoop;  // 118
 
     void BGSMovableStatic_InitializeData();
 };
 
 void Object::BGSMovableStatic_InitializeData()
 {
-    value = 0;
+    pSoundLoop = 0;
 }
 
 // @f4 0x1402f1160  shared/tesforms/objects/BGSMovableStatic.cpp:86
@@ -468,13 +468,13 @@ ENUM_FORM_ID GetBGSMovableStaticFactoryFormID(const IFormFactory*)
 
 // @f4 0x1402f14c0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSMovableStatic_38_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSMovableStatic_38 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSMovableStatic_38_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSMovableStatic_38_GetFormName(ConcreteFormFactory_BGSMovableStatic_38* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSMovableStatic_38_GetFormName
 
@@ -492,13 +492,13 @@ OBJECT_CATEGORY_TYPE GetBGSMovableStaticFactoryObjectCategory(const IFormFactory
 
 // @f4 0x1402f14e0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSMovableStatic_38_42_3_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSMovableStatic_38_42_3 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSMovableStatic_38_42_3_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSMovableStatic_38_42_3_GetObjectName(ConcreteObjectFormFactory_BGSMovableStatic_38_42_3* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMovableStatic_38_42_3_GetObjectName
 
@@ -527,16 +527,16 @@ bool TESObjectSTAT_GetPlayable(const BGSMovableStatic*)
 struct TESObjectSTAT_IsHeadingMarker_Object
 {
     bool TESObjectSTAT_IsHeadingMarker() const;
-    bool IsBit2() const { return ((flags >> 2) & 1) ? true : false; }
+    bool IsBit2() const { return ((iFormFlags >> 2) & 1) ? true : false; }
 
     uint8_t  unk00[0x10];
-    uint32_t flags; // 0x10
-    uint32_t type;  // 0x14
+    uint32_t iFormFlags; // 0x10
+    uint32_t iFormID;  // 0x14
 };
 
 bool TESObjectSTAT_IsHeadingMarker_Object::TESObjectSTAT_IsHeadingMarker() const
 {
-    if (IsBit2() || type == 0x34)
+    if (IsBit2() || iFormID == 0x34)
         return true;
     return false;
 }
@@ -550,10 +550,10 @@ uint8_t TESObjectSTAT_IsHeadtrackMarker(const BGSMovableStatic* object)
 // @f4 0x1402f1540  shared/tesforms/objects/BGSMovableStatic.h:86
 struct Obj {
     char m_pad_0x0[0x118];
-    void* m_value;
+    void* pSoundLoop;
 };
 
-void BGSMovableStatic_SetLoopingSound(Obj* self, void* v) { self->m_value = v; }
+void BGSMovableStatic_SetLoopingSound(Obj* self, void* v) { self->pSoundLoop = v; }
 
 // @f4 0x1429c17f0  shared/tesforms/objects/BGSMovableStatic.cpp:60
 extern unsigned char BGSMovableStaticRegister[];

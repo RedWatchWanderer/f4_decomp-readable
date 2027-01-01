@@ -78,7 +78,7 @@ public:
             delete this;
     }
 
-    uint64_t unk08, unk10, unk18, unk20, unk28;
+    uint64_t iKey, pLeft, pRight, ppRoot, uiParentAndBlack;
     long iRefCount;
 };
 
@@ -241,7 +241,7 @@ namespace BSResource { enum ErrorCode { EC_NONE = 0 }; }
 namespace BSModelDB {
     namespace DBTraits {
         struct ArgsType {
-            unsigned int uiLODFadeMult;
+            unsigned int eLODFadeMult;
             unsigned int uiLoadLevel;
             bool bPrepareAfterLoad : 1;
             bool bFaceGenModel : 1;
@@ -258,18 +258,18 @@ class BGSSaveLoadGame {
 public:
     bool GetIsLoading() const { return ((iGlobalFlags >> 1) & 1) != 0; }
 
-    uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038, unk040;
-    uint64_t unk048, unk050, unk058, unk060, unk068, unk070, unk078, unk080, unk088;
-    uint64_t unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8, unk0c0, unk0c8, unk0d0;
-    uint64_t unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118;
-    uint64_t unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160;
-    uint64_t unk168, unk170, unk178, unk180, unk188, unk190, unk198, unk1a0, unk1a8;
-    uint64_t unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8, unk1e0, unk1e8, unk1f0;
+    uint64_t SavedFiles_FileA_pBuffer, unk008, unk010, SavedFiles_SmallFileA_pBuffer, unk020, unk028, unk030, unk038, unk040;
+    uint64_t WorldspaceFormIDMap_FormIDToIndexMap_pTerminator, unk050, WorldspaceFormIDMap_FormIDToIndexMap_pTable, unk060, unk068, unk070, WorldspaceFormIDMap_IndexToFormIDMap_pTerminator, unk080, WorldspaceFormIDMap_IndexToFormIDMap_pTable;
+    uint64_t unk090, unk098, unk0a0, unk0a8, QueuedInitPackageLocationsActorMap_pTerminator, unk0b8, QueuedInitPackageLocationsActorMap_pTable, QueuedMoveToEditorLocationArray_pBuffer, unk0d0;
+    uint64_t unk0d8, unk0e0, unk0e8, unk0f0, ReferencesMap_MovedReferencesMap_pTerminator, unk100, ReferencesMap_MovedReferencesMap_pTable, unk110, unk118;
+    uint64_t unk120, ReferencesMap_InteriorReferencesMap_pTerminator, unk130, ReferencesMap_InteriorReferencesMap_pTable, unk140, unk148, unk150, ReferencesMap_WorldspaceReferencesMap_pTerminator, unk160;
+    uint64_t ReferencesMap_WorldspaceReferencesMap_pTable, ReferencesMap_Lock, unk178, unk180, unk188, ChangedFormIDMap_pTerminator, unk198, ChangedFormIDMap_pTable, unk1a8;
+    uint64_t unk1b0, unk1b8, ReconstructForms_pTerminator, unk1c8, ReconstructForms_pTable, unk1d8, unk1e0, unk1e8, unk1f0;
     uint64_t unk1f8, unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238;
     uint64_t unk240, unk248, unk250, unk258, unk260, unk268, unk270, unk278, unk280;
     uint64_t unk288, unk290, unk298, unk2a0, unk2a8, unk2b0, unk2b8, unk2c0, unk2c8;
-    uint64_t unk2d0, unk2d8, unk2e0, unk2e8, unk2f0, unk2f8, unk300, unk308, unk310;
-    uint64_t unk318, unk320, unk328, unk330, unk338, unk340, unk348, unk350, unk358;
+    uint64_t FormIDMap_FormIDToIndexMap_pTerminator, unk2d8, FormIDMap_FormIDToIndexMap_pTable, unk2e8, unk2f0, unk2f8, FormIDMap_IndexToFormIDMap_pTerminator, unk308, FormIDMap_IndexToFormIDMap_pTable;
+    uint64_t unk318, History_Notes_pBuffer, unk328, unk330, FormDataArray_pBuffer, unk340, unk348, pChangesMap, pOldChangesMap;
     unsigned int iGlobalFlags;
 };
 static_assert(offsetof(BGSSaveLoadGame, iGlobalFlags) == 0x360, "BGSSaveLoadGame iGlobalFlags");
@@ -316,7 +316,7 @@ public:
     NiCloneMap<bool> m_kProcessMap;
     unsigned int m_eCopyType;
     unsigned char m_cAppendChar;
-    float m_kScale[3];
+    float Scale[3];
 };
 static_assert(sizeof(NiCloningProcess) == 0x78, "NiCloningProcess size");
 
@@ -435,7 +435,7 @@ bool AnimationObjects::Loaded(QueuedAnimationObject* apQueuedAnimObj, bool abFin
             const char* pmodelfilename = Entry(uiIndex)->pTESAnimObject->GetModel();
             NiPointer<NiNode> spparentNode;
             BSModelDB::DBTraits::ArgsType argstype;
-            argstype.uiLODFadeMult = 3;
+            argstype.eLODFadeMult = 3;
             argstype.uiLoadLevel = 0;
             argstype.bPrepareAfterLoad = true;
             argstype.bFaceGenModel = false;
@@ -461,7 +461,7 @@ bool AnimationObjects::Loaded(QueuedAnimationObject* apQueuedAnimObj, bool abFin
             cloneData.m_kProcessMap.pEntries = 0;
             cloneData.m_eCopyType = NiObjectNET_ms_eCopyType;
             cloneData.m_cAppendChar = NiObjectNET_ms_cAppendCharacter;
-            cloneData.m_kScale[2] = 1.0f; cloneData.m_kScale[1] = 1.0f; cloneData.m_kScale[0] = 1.0f;
+            cloneData.Scale[2] = 1.0f; cloneData.Scale[1] = 1.0f; cloneData.Scale[0] = 1.0f;
             NiObject* pClone = spparentNode->Clone();
             NiNode* pCloneNode = pClone ? pClone->IsNode() : 0;
             if (!pParentExtra) {

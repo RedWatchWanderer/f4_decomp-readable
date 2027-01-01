@@ -76,9 +76,9 @@ public:
 
     volatile long uiRefCount;
     unsigned int pad04;
-    TypeInfo kElementType;
+    TypeInfo ElementType;
     BSSpinLock ElementsLock;
-    BSTArray<Variable, BSTArrayHeapAllocator> kElements;
+    BSTArray<Variable, BSTArrayHeapAllocator> ElementsA;
 };
 
 class ICachedErrorMessage {
@@ -133,20 +133,20 @@ public:
     void Init()
     {
         kType = None;
-        val.lo = 0;
-        memset(&val, 0, sizeof(val));
+        cValBuffer.lo = 0;
+        memset(&cValBuffer, 0, sizeof(cValBuffer));
     }
 
     void Destroy()
     {
         if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == TypeName)
-            reinterpret_cast<BSFixedString*>(&val)->~BSFixedString();
+            reinterpret_cast<BSFixedString*>(&cValBuffer)->~BSFixedString();
     }
 
     static bool ReadBitStream(Argument& arArg, BSBitReader& arStream, unsigned int auiLocalVarBits, unsigned int auiMemberVarBits);
 
     Type kType;
-    ValUnion val;
+    ValUnion cValBuffer;
 };
 #pragma pack(pop)
 
@@ -242,7 +242,7 @@ void BSScript::Internal::CodeTasklet::HandleArrayClearElements(BSBitReader& arAr
 
         if (parray != 0) {
             parray->ElementsLock.Lock();
-            if (parray->kElements.size > 0)
+            if (parray->ElementsA.size > 0)
                 parray->ClearElements();
             parray->ElementsLock.Unlock();
 

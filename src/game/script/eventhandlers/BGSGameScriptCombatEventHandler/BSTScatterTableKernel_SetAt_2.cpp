@@ -42,7 +42,7 @@ public:
     unsigned int DecRef() { return _InterlockedDecrement(&uiRefCount); }
 
     long uiRefCount;                                   // 0x00
-    BSTArray<MagicEffectApplyFilter*, BSTArrayHeapAllocator> FiltersA;       // 0x08
+    BSTArray<MagicEffectApplyFilter*, BSTArrayHeapAllocator> Filters;       // 0x08
 };
 }
 }

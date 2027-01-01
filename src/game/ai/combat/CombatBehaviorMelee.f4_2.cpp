@@ -156,28 +156,28 @@ struct BGSAttackData
 {
     virtual void Unk00();
     virtual void DeleteThis();         // slot 1
-    volatile long refCount;         // 0x08
+    volatile long m_uiRefCount;         // 0x08
 };
 
-struct SmartPointer_141169130
+struct NiPointer_BGSAttackData
 {
-    SmartPointer_141169130(const SmartPointer_141169130& other)
+    NiPointer_BGSAttackData(const NiPointer_BGSAttackData& other)
     {
-        BGSAttackData* p = other.pointer;
+        BGSAttackData* p = other.m_pObject;
         if (p)
-            _InterlockedIncrement(&p->refCount);
-        pointer = p;
+            _InterlockedIncrement(&p->m_uiRefCount);
+        m_pObject = p;
     }
-    ~SmartPointer_141169130()
+    ~NiPointer_BGSAttackData()
     {
-        BGSAttackData* p = pointer;
+        BGSAttackData* p = m_pObject;
         if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0)
+            if (_InterlockedDecrement(&p->m_uiRefCount) == 0)
                 p->DeleteThis();
         }
     }
 
-    BGSAttackData* pointer;
+    BGSAttackData* m_pObject;
 };
 
 struct ItemArray_141169130 : public BSTArrayHeapAllocator
@@ -187,12 +187,12 @@ struct ItemArray_141169130 : public BSTArrayHeapAllocator
 
 struct RawPointer_141169130
 {
-    BGSAttackData* pointer;
+    BGSAttackData* m_pObject;
 };
 
 void BSTArray_ConstructItems_CombatAttackData(ItemArray_141169130* self, uint32_t index, uint32_t count, RawPointer_141169130* item);
 
-uint32_t BSTArray_Add_CombatAttackData_BGSAttackData(ItemArray_141169130* self, SmartPointer_141169130 aP0)
+uint32_t BSTArray_Add_CombatAttackData_BGSAttackData(ItemArray_141169130* self, NiPointer_BGSAttackData aP0)
 {
     uint32_t capacity = self->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(self);
@@ -200,10 +200,10 @@ uint32_t BSTArray_Add_CombatAttackData_BGSAttackData(ItemArray_141169130* self, 
     if (iindex != 0xffffffff)
     {
         RawPointer_141169130 copy;
-        BGSAttackData* p = aP0.pointer;
+        BGSAttackData* p = aP0.m_pObject;
         if (p)
-            _InterlockedIncrement(&p->refCount);
-        copy.pointer = p;
+            _InterlockedIncrement(&p->m_uiRefCount);
+        copy.m_pObject = p;
         BSTArray_ConstructItems_CombatAttackData(self, iindex, 1, &copy);
     }
     return iindex;

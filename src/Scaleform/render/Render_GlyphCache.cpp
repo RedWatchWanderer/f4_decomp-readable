@@ -24,12 +24,12 @@
 // @f4 0x14242ff30  Scaleform/kernel/sf_hash.h:383
 namespace ns_Scaleform_HashSetBase_GetAlt_VectorGlyphShape {
 struct VectorGlyphKey {
-    uint64_t id;        // 0x00
-    uint16_t w08;       // 0x08
-    uint8_t b0a;        // 0x0a
-    uint8_t b0b;        // 0x0b
-    uint16_t w0c;       // 0x0c
-    uint16_t w0e;       // 0x0e
+    uint64_t pFont;        // 0x00
+    uint16_t GlyphIndex;       // 0x08
+    uint8_t HintedVector;        // 0x0a
+    uint8_t HintedRaster;        // 0x0b
+    uint16_t Flags;       // 0x0c
+    uint16_t Outline;       // 0x0e
 };
 
 struct Entry {
@@ -43,20 +43,20 @@ struct Table {
     Entry entries[1];     // 0x20
 };
 
-struct HashSet;
-int64_t Scaleform_HashSetBase_findIndexCore_VectorGlyphShape(const HashSet* set, const VectorGlyphKey* key, uint64_t hash) throw();
+struct Scaleform_HashSetBase;
+int64_t Scaleform_HashSetBase_findIndexCore_VectorGlyphShape(const Scaleform_HashSetBase* set, const VectorGlyphKey* key, uint64_t hash) throw();
 
-struct HashSet {
-    Table* table;
+struct Scaleform_HashSetBase {
+    Table* pTable;
 
     Entry* Scaleform_HashSetBase_GetAlt_VectorGlyphShape(const VectorGlyphKey* key) const;
 };
 
-Entry* HashSet::Scaleform_HashSetBase_GetAlt_VectorGlyphShape(const VectorGlyphKey* key) const
+Entry* Scaleform_HashSetBase::Scaleform_HashSetBase_GetAlt_VectorGlyphShape(const VectorGlyphKey* key) const
 {
-    Table* t = table;
+    Table* t = pTable;
     if (t) {
-        uint64_t hash = (uint64_t)key->w0e ^ key->w0c ^ key->b0b ^ key->b0a ^ key->w08 ^ (key->id >> 6) ^ key->id;
+        uint64_t hash = (uint64_t)key->Outline ^ key->Flags ^ key->HintedRaster ^ key->HintedVector ^ key->GlyphIndex ^ (key->pFont >> 6) ^ key->pFont;
         hash &= t->sizeMask;
         int64_t index = Scaleform_HashSetBase_findIndexCore_VectorGlyphShape(this, key, hash);
         if (index >= 0)
@@ -520,8 +520,8 @@ struct VectorGlyphShape {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t hKeySet_pManager;
+    uint64_t hKeySet_pKeySet;
     uint64_t unk28;
     uint64_t unk30;
     VectorGlyphKey Key;   // 38
@@ -604,14 +604,14 @@ struct PointerTriple
 
 	void* first;   // 00
 	void* second;  // 08
-	void* third;   // 10
+	void* Policy;   // 10
 };
 
 PointerTriple* PointerTriple::Scaleform_ArrayData_ctor_uchar()
 {
 	first = 0;
 	second = 0;
-	third = 0;
+	Policy = 0;
 	return this;
 }
 
@@ -667,21 +667,21 @@ extern "C" TargetStruct* Scaleform_ArrayLH_POD_float_2_Scaleform_ArrayDefaultPol
 
 // @f4 0x142431480  Scaleform/kernel/sf_arraypaged.h:152
 namespace ns_Scaleform_ArrayPagedBase_ctor {
-struct TargetStruct
+struct Scaleform_ArrayPagedBase
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t Size;
+    uint64_t NumPages;
+    uint64_t MaxPages;
+    uint64_t Pages;
 };
 
-extern "C" TargetStruct* Scaleform_ArrayPagedBase_ctor(TargetStruct* self)
+extern "C" Scaleform_ArrayPagedBase* Scaleform_ArrayPagedBase_ctor(Scaleform_ArrayPagedBase* self)
 {
-    self->unk08 = 0;
-    self->unk10 = 0;
-    self->unk18 = 0;
-    self->unk20 = 0;
+    self->Size = 0;
+    self->NumPages = 0;
+    self->MaxPages = 0;
+    self->Pages = 0;
 
     return self;
 }
@@ -689,21 +689,21 @@ extern "C" TargetStruct* Scaleform_ArrayPagedBase_ctor(TargetStruct* self)
 
 // @f4 0x1424314a0
 namespace ns_Scaleform_ArrayPagedLH_POD_ctor {
-struct TargetStruct
+struct Scaleform_ArrayPagedLH_POD
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t Size;
+    uint64_t NumPages;
+    uint64_t MaxPages;
+    uint64_t Pages;
 };
 
-extern "C" TargetStruct* Scaleform_ArrayPagedLH_POD_ctor(TargetStruct* self)
+extern "C" Scaleform_ArrayPagedLH_POD* Scaleform_ArrayPagedLH_POD_ctor(Scaleform_ArrayPagedLH_POD* self)
 {
-    self->unk08 = 0;
-    self->unk10 = 0;
-    self->unk18 = 0;
-    self->unk20 = 0;
+    self->Size = 0;
+    self->NumPages = 0;
+    self->MaxPages = 0;
+    self->Pages = 0;
 
     return self;
 }
@@ -752,24 +752,24 @@ Pointer* Scaleform_HashSetLH_ctor_Ptr(Pointer* ptr)
 
 // @f4 0x142431530  Scaleform/kernel/sf_hash.h:153
 namespace ns_Scaleform_HashsetCachedEntry_ctor_Render_GlyphCache {
-struct Obj {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+struct Scaleform_HashsetCachedEntry {
+    uint64_t NextInChain;
+    uint64_t HashValue;
+    void* Value;
 };
 
-extern "C" Obj* Scaleform_HashsetCachedEntry_ctor_Render_GlyphCache(Obj* self, Obj* e)
+extern "C" Scaleform_HashsetCachedEntry* Scaleform_HashsetCachedEntry_ctor_Render_GlyphCache(Scaleform_HashsetCachedEntry* self, Scaleform_HashsetCachedEntry* e)
 {
-    self->unk00 = e->unk00;
-    self->unk08 = e->unk08;
-    void* p = e->unk10;
+    self->NextInChain = e->NextInChain;
+    self->HashValue = e->HashValue;
+    void* p = e->Value;
     if (p != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(p) + 0x10);
         typedef void (*Fn)(void*);
         Fn fn = reinterpret_cast<Fn>(vtbl[1]);
         fn(reinterpret_cast<uint8_t*>(p) + 0x10);
     }
-    self->unk10 = e->unk10;
+    self->Value = e->Value;
     return self;
 }
 }   // namespace ns_Scaleform_HashsetCachedEntry_ctor_Render_GlyphCache
@@ -790,19 +790,19 @@ struct SharedValue
 
 struct ValueBinding
 {
-    void* owner;
-    void* metadata;
-    SharedValue* sharedValue;
+    void* NextInChain;
+    void* HashValue;
+    SharedValue* Value;
 };
 
 ValueBinding* Scaleform_HashsetCachedEntry_ctor_Ptr_Render_VectorGlyphShape_PtrHashFunctor_int64(ValueBinding* binding, SharedValue* const& source, void* owner)
 {
-    binding->owner = owner;
+    binding->NextInChain = owner;
     if (source)
     {
         source->reference.AddRef();
     }
-    binding->sharedValue = source;
+    binding->Value = source;
     return binding;
 }
 
@@ -839,16 +839,16 @@ struct VectorGlyphShape
     MeshProvider_RCImpl object;
 };
 
-struct Slot
+struct Scaleform_Ptr_Scaleform_Render_VectorGlyphShape
 {
-    VectorGlyphShape* object;
+    VectorGlyphShape* pObject;
 };
 
-Slot* Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_ctor_Render_GlyphCache_2(Slot* slot, VectorGlyphShape* pobj)
+Scaleform_Ptr_Scaleform_Render_VectorGlyphShape* Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_ctor_Render_GlyphCache_2(Scaleform_Ptr_Scaleform_Render_VectorGlyphShape* slot, VectorGlyphShape* pobj)
 {
     if (pobj != NULL)
         pobj->object.AddRef();
-    slot->object = pobj;
+    slot->pObject = pobj;
     return slot;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_ctor_Render_GlyphCache_2
@@ -862,9 +862,9 @@ public:
     GlyphScanlineFilter(float centerWeight, float innerWeight, float outerWeight);
 
 private:
-    unsigned char Center[256];
-    unsigned char Inner[256];
-    unsigned char Outer[256];
+    unsigned char Primary[256];
+    unsigned char Secondary[256];
+    unsigned char Tertiary[256];
 };
 
 // src: PC_PDB_2019 0x142431d50
@@ -875,9 +875,9 @@ GlyphScanlineFilter::GlyphScanlineFilter(float prim, float second, float tert)
     second *= normalization;
     tert *= normalization;
     for (unsigned intensity = 0; intensity < 256; ++intensity) {
-        Center[intensity] = static_cast<unsigned char>(floorf(intensity * prim));
-        Inner[intensity] = static_cast<unsigned char>(floorf(intensity * second));
-        Outer[intensity] = static_cast<unsigned char>(floorf(intensity * tert));
+        Primary[intensity] = static_cast<unsigned char>(floorf(intensity * prim));
+        Secondary[intensity] = static_cast<unsigned char>(floorf(intensity * second));
+        Tertiary[intensity] = static_cast<unsigned char>(floorf(intensity * tert));
     }
 }
 }
@@ -894,9 +894,9 @@ struct Element
     uint8_t ArenaIsEmpty[8];
 };
 
-struct Object
+struct Scaleform_Hash
 {
-    Element* buffer;
+    Element* mHash;
 };
 
 struct MemoryHeap
@@ -918,18 +918,18 @@ struct MemoryHeap
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_Hash_dtor_GlyphParamHash(Object* object)
+void Scaleform_Hash_dtor_GlyphParamHash(Scaleform_Hash* object)
 {
-    if (object->buffer != NULL)
+    if (object->mHash != NULL)
     {
-        uint64_t count = object->buffer->count;
+        uint64_t count = object->mHash->count;
         for (uint64_t i = 0; i <= count; ++i)
         {
-            if (object->buffer[i].unknown010 != -2)
-                object->buffer[i].unknown010 = -2;
+            if (object->mHash[i].unknown010 != -2)
+                object->mHash[i].unknown010 = -2;
         }
-        Scaleform_Memory_pGlobalHeap->Free(object->buffer);
-        object->buffer = NULL;
+        Scaleform_Memory_pGlobalHeap->Free(object->mHash);
+        object->mHash = NULL;
     }
 }
 }   // namespace ns_Scaleform_Hash_dtor_GlyphParamHash
@@ -970,23 +970,23 @@ struct Table
     Slot slots[1];
 };
 
-struct Owner
+struct Scaleform_HashLH
 {
-    Table* table;
+    Table* mHash;
 };
 
-void Scaleform_HashLH_dtor_Render(Owner* owner)
+void Scaleform_HashLH_dtor_Render(Scaleform_HashLH* owner)
 {
-    if (owner->table)
+    if (owner->mHash)
     {
-        uint64_t mask = owner->table->mask;
+        uint64_t mask = owner->mHash->mask;
         for (uint64_t i = 0; i <= mask; ++i)
         {
-            if (owner->table->slots[i].key != -2)
-                owner->table->slots[i].key = -2;
+            if (owner->mHash->slots[i].key != -2)
+                owner->mHash->slots[i].key = -2;
         }
-        Scaleform_Memory_pGlobalHeap->Free(owner->table);
-        owner->table = 0;
+        Scaleform_Memory_pGlobalHeap->Free(owner->mHash);
+        owner->mHash = 0;
     }
 }
 }   // namespace ns_Scaleform_HashLH_dtor_GlyphParamHash
@@ -1027,23 +1027,23 @@ struct Table
     Slot slots[1];
 };
 
-struct Owner
+struct Scaleform_HashSet
 {
-    Table* table;
+    Table* pTable;
 };
 
-void Scaleform_HashSet_dtor_GlyphParamHash(Owner* owner)
+void Scaleform_HashSet_dtor_GlyphParamHash(Scaleform_HashSet* owner)
 {
-    if (owner->table)
+    if (owner->pTable)
     {
-        uint64_t mask = owner->table->mask;
+        uint64_t mask = owner->pTable->mask;
         for (uint64_t i = 0; i <= mask; ++i)
         {
-            if (owner->table->slots[i].key != -2)
-                owner->table->slots[i].key = -2;
+            if (owner->pTable->slots[i].key != -2)
+                owner->pTable->slots[i].key = -2;
         }
-        Scaleform_Memory_pGlobalHeap->Free(owner->table);
-        owner->table = 0;
+        Scaleform_Memory_pGlobalHeap->Free(owner->pTable);
+        owner->pTable = 0;
     }
 }
 }   // namespace ns_Scaleform_HashSet_dtor_GlyphParamHash
@@ -1084,23 +1084,23 @@ struct Table
     Slot slots[1];
 };
 
-struct Owner
+struct Scaleform_HashSetBase
 {
-    Table* table;
+    Table* pTable;
 };
 
-void Scaleform_HashSetBase_dtor_GlyphParamHash(Owner* owner)
+void Scaleform_HashSetBase_dtor_GlyphParamHash(Scaleform_HashSetBase* owner)
 {
-    if (owner->table)
+    if (owner->pTable)
     {
-        uint64_t mask = owner->table->mask;
+        uint64_t mask = owner->pTable->mask;
         for (uint64_t i = 0; i <= mask; ++i)
         {
-            if (owner->table->slots[i].key != -2)
-                owner->table->slots[i].key = -2;
+            if (owner->pTable->slots[i].key != -2)
+                owner->pTable->slots[i].key = -2;
         }
-        Scaleform_Memory_pGlobalHeap->Free(owner->table);
-        owner->table = 0;
+        Scaleform_Memory_pGlobalHeap->Free(owner->pTable);
+        owner->pTable = 0;
     }
 }
 }   // namespace ns_Scaleform_HashSetBase_dtor_GlyphParamHash
@@ -1132,12 +1132,12 @@ struct GlobalHeap {
     void** vtable;                 // +0x00
 };
 
-struct GlyphHashSet {
+struct Scaleform_HashSetBase {
     HashSetTable* pTable;          // +0x00
     void Scaleform_HashSetBase_dtor_VectorGlyphShape();
 };
 
-void GlyphHashSet::Scaleform_HashSetBase_dtor_VectorGlyphShape()
+void Scaleform_HashSetBase::Scaleform_HashSetBase_dtor_VectorGlyphShape()
 {
     if (pTable != nullptr)
     {
@@ -1182,23 +1182,23 @@ struct MemoryHeapVtbl {
 };
 
 // One page of the block allocator: the node storage, then the list link.
-struct ListAllocPage {
-    char Nodes[0x1fc0];
-    ListAllocPage* pNext;  // 0x1fc0
+struct Scaleform_ListAllocBase_PageType {
+    char Data[0x1fc0];
+    Scaleform_ListAllocBase_PageType* pNext;  // 0x1fc0
 };
 
 // Allocator base: a singly linked list of pages.
 struct ListAllocBase {
-    ListAllocPage* FirstPage;  // 0x00
+    Scaleform_ListAllocBase_PageType* FirstPage;  // 0x00
 };
 
 extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;  // Scaleform::Memory::pGlobalHeap
 
 void Scaleform_ListAllocBase_dtor_GlyphNode(ListAllocBase* self)
 {
-    ListAllocPage* page = self->FirstPage;
+    Scaleform_ListAllocBase_PageType* page = self->FirstPage;
     while (page != nullptr) {
-        ListAllocPage* pNext = page->pNext;
+        Scaleform_ListAllocBase_PageType* pNext = page->pNext;
         Scaleform_Memory_pGlobalHeap->pVtbl->Free(Scaleform_Memory_pGlobalHeap, page);
         page = pNext;
     }
@@ -1207,11 +1207,11 @@ void Scaleform_ListAllocBase_dtor_GlyphNode(ListAllocBase* self)
 
 // @f4 0x142432550  Scaleform/kernel/sf_listalloc.h:96
 namespace ns_Scaleform_ListAllocBase_dtor_GlyphSlot {
-struct ListAllocBase_GlyphSlot { layout::ListAllocBase_PageType* FirstPage; };   // the members used here
+struct Scaleform_ListAllocBase { layout::ListAllocBase_PageType* FirstPage; };   // the members used here
 
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
-extern "C" void Scaleform_ListAllocBase_dtor_GlyphSlot(ListAllocBase_GlyphSlot* self)
+extern "C" void Scaleform_ListAllocBase_dtor_GlyphSlot(Scaleform_ListAllocBase* self)
 {
     layout::ListAllocBase_PageType* node = self->FirstPage;
     if (node != nullptr) {
@@ -1233,7 +1233,7 @@ namespace ns_Scaleform_ListAllocBase_dtor_TextNotifier {
 struct Node
 {
     uint8_t unknown000[0xfe0];
-    Node* next;
+    Node* pNext;
 };
 
 struct MemoryHeap
@@ -1264,7 +1264,7 @@ void Scaleform_ListAllocBase_dtor_TextNotifier(Node** object)
     do
     {
         MemoryHeap* iface = Scaleform_Memory_pGlobalHeap;
-        next = current->next;
+        next = current->pNext;
         iface->Free(current);
         current = next;
     } while (next != NULL);
@@ -1274,11 +1274,11 @@ void Scaleform_ListAllocBase_dtor_TextNotifier(Node** object)
 // @f4 0x1424325d0
 namespace ns_Scaleform_ListAllocLH_POD_Scaleform_Render_GlyphNode_127_75_dtor {
 struct PageType { char pad00[0x1fc0]; PageType* pNext; };   // the members used here
-struct ListAllocLH_POD_GlyphNode { PageType* FirstPage; };   // the members used here
+struct Scaleform_ListAllocLH_POD_Scaleform_Render_GlyphNode_127_75 { PageType* FirstPage; };   // the members used here
 
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
-extern "C" void Scaleform_ListAllocLH_POD_Scaleform_Render_GlyphNode_127_75_dtor(ListAllocLH_POD_GlyphNode* self)
+extern "C" void Scaleform_ListAllocLH_POD_Scaleform_Render_GlyphNode_127_75_dtor(Scaleform_ListAllocLH_POD_Scaleform_Render_GlyphNode_127_75* self)
 {
     PageType* node = self->FirstPage;
     if (node != nullptr) {
@@ -1297,11 +1297,11 @@ extern "C" void Scaleform_ListAllocLH_POD_Scaleform_Render_GlyphNode_127_75_dtor
 
 // @f4 0x142432610
 namespace ns_Scaleform_ListAllocLH_POD_Scaleform_Render_GlyphSlot_127_75_dtor {
-struct ListAllocLH_POD_GlyphSlot { layout::ListAllocBase_PageType* FirstPage; };   // the members used here
+struct Scaleform_ListAllocLH_POD_Scaleform_Render_GlyphSlot_127_75 { layout::ListAllocBase_PageType* FirstPage; };   // the members used here
 
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
-extern "C" void Scaleform_ListAllocLH_POD_Scaleform_Render_GlyphSlot_127_75_dtor(ListAllocLH_POD_GlyphSlot* self)
+extern "C" void Scaleform_ListAllocLH_POD_Scaleform_Render_GlyphSlot_127_75_dtor(Scaleform_ListAllocLH_POD_Scaleform_Render_GlyphSlot_127_75* self)
 {
     layout::ListAllocBase_PageType* node = self->FirstPage;
     if (node != nullptr) {
@@ -1323,7 +1323,7 @@ namespace ns_Scaleform_ListAllocLH_POD_Scaleform_Render_TextNotifier_127_75_dtor
 struct Node
 {
     uint8_t unknown000[0xfe0];
-    Node* next;
+    Node* pNext;
 };
 
 struct MemoryHeap
@@ -1354,7 +1354,7 @@ void Scaleform_ListAllocLH_POD_Scaleform_Render_TextNotifier_127_75_dtor(Node** 
     do
     {
         MemoryHeap* iface = Scaleform_Memory_pGlobalHeap;
-        next = current->next;
+        next = current->pNext;
         iface->Free(current);
         current = next;
     } while (next != NULL);
@@ -1365,7 +1365,7 @@ void Scaleform_ListAllocLH_POD_Scaleform_Render_TextNotifier_127_75_dtor(Node** 
 namespace ns_Scaleform_Render_ShapeDataPacked_dtor_ArrayLH_POD {
 struct Member30
 {
-	char data[0x18];
+	char Data[0x18];
 };
 
 struct Member48
@@ -1373,7 +1373,7 @@ struct Member48
 	char data[0x8];
 };
 
-struct Object
+struct Scaleform_Render_ShapeDataPacked
 {
 	char pad00[0x30];
 	Member30 k30;
@@ -1381,9 +1381,9 @@ struct Object
 };
 void Scaleform_ArrayDataBase_dtor_Render_StrokeStyleType(void* apThis);
 void Scaleform_ArrayDataBase_dtor_Render_FillStyleType(void* apThis);
-void Scaleform_RefCountImplCore_dtor(Object* apThis);
+void Scaleform_RefCountImplCore_dtor(Scaleform_Render_ShapeDataPacked* apThis);
 
-void Scaleform_Render_ShapeDataPacked_dtor_ArrayLH_POD(Object* apThis)
+void Scaleform_Render_ShapeDataPacked_dtor_ArrayLH_POD(Scaleform_Render_ShapeDataPacked* apThis)
 {
 	Scaleform_ArrayDataBase_dtor_Render_StrokeStyleType(&apThis->k48);
 	Scaleform_ArrayDataBase_dtor_Render_FillStyleType(&apThis->k30);
@@ -1505,32 +1505,32 @@ struct GlyphCache {
     void* cacheBaseVftable;
     void* configVftable;
     unsigned char fields20[0x78];
-    ImageData textures[32];
+    ImageData Textures[32];
     unsigned char queue1098[0x70];
-    ImageWord loopAnchor;
+    ImageWord Queue_ActiveSlots_Root_pRoot;
     unsigned char fields1110[0xe8];
-    RefCountVImpl* updateBuffer;
-    unsigned char glyphsToUpdate[0x28];
-    DataArray rectsToUpdate;
+    RefCountVImpl* UpdateBuffer;
+    unsigned char GlyphsToUpdate[0x28];
+    DataArray RectsToUpdate;
     unsigned char textLists[0x20];
     void* notifierVftable;
     unsigned char reserved1268[0x08];
-    void* fontHandleManager;
+    void* pFontHandleManager;
     unsigned char fields1278[0x20];
-    unsigned char vectorGlyphCache[0x08];
-    void* solidFill;
-    void* maskFill;
+    unsigned char VectorGlyphCache[0x08];
+    void* pSolidFill;
+    void* pMaskFill;
     unsigned char fields12b0[0x108];
     Fitter fitter;
     Rasterizer rasterizer;
-    DataArray rasterData;
-    DataArray rasterDataSrc;
-    DataArray knockOutCopy;
+    DataArray RasterData;
+    DataArray RasterDataSrc;
+    DataArray KnockOutCopy;
     unsigned char reserved1af0[0x08];
-    DataArray blurStack;
-    DataArray blurSum;
-    unsigned char heap1[0x28];
-    unsigned char heap2[0x28];
+    DataArray BlurStack;
+    DataArray BlurSum;
+    unsigned char LHeap1[0x28];
+    unsigned char LHeap2[0x28];
     void* strokerVftable;
     unsigned char strokerRest[0x50];
     void* tmpPath1Vftable;
@@ -1567,41 +1567,41 @@ void Scaleform_Render_GlyphCache_dtor(GlyphCache* cache)
     cache->tmpPath2Vftable = Scaleform_Render_TessBase_vftable;
     cache->tmpPath1Vftable = Scaleform_Render_TessBase_vftable;
     cache->strokerVftable = Scaleform_Render_TessBase_vftable;
-    Scaleform_Render_LinearHeap_ClearAndRelease(&cache->heap2);
-    Scaleform_Render_LinearHeap_ClearAndRelease(&cache->heap1);
+    Scaleform_Render_LinearHeap_ClearAndRelease(&cache->LHeap2);
+    Scaleform_Render_LinearHeap_ClearAndRelease(&cache->LHeap1);
 
-    Scaleform_Memory_pGlobalHeap->Free(cache->blurSum.data);
-    Scaleform_Memory_pGlobalHeap->Free(cache->blurStack.data);
-    Scaleform_Memory_pGlobalHeap->Free(cache->knockOutCopy.data);
-    Scaleform_Memory_pGlobalHeap->Free(cache->rasterDataSrc.data);
-    Scaleform_Memory_pGlobalHeap->Free(cache->rasterData.data);
+    Scaleform_Memory_pGlobalHeap->Free(cache->BlurSum.data);
+    Scaleform_Memory_pGlobalHeap->Free(cache->BlurStack.data);
+    Scaleform_Memory_pGlobalHeap->Free(cache->KnockOutCopy.data);
+    Scaleform_Memory_pGlobalHeap->Free(cache->RasterDataSrc.data);
+    Scaleform_Memory_pGlobalHeap->Free(cache->RasterData.data);
 
     cache->rasterizer.~Rasterizer();
     cache->fitter.~Fitter();
 
-    if (cache->maskFill)
-        Scaleform_RefCountNTSImpl_Release(cache->maskFill);
-    if (cache->solidFill)
-        Scaleform_RefCountNTSImpl_Release(cache->solidFill);
+    if (cache->pMaskFill)
+        Scaleform_RefCountNTSImpl_Release(cache->pMaskFill);
+    if (cache->pSolidFill)
+        Scaleform_RefCountNTSImpl_Release(cache->pSolidFill);
 
-    Scaleform_HashSetBase_dtor_VectorGlyphShape(&cache->vectorGlyphCache);
+    Scaleform_HashSetBase_dtor_VectorGlyphShape(&cache->VectorGlyphCache);
 
-    if (cache->fontHandleManager)
-        Scaleform_RefCountImpl_Release(cache->fontHandleManager);
+    if (cache->pFontHandleManager)
+        Scaleform_RefCountImpl_Release(cache->pFontHandleManager);
 
-    void* updateData = cache->rectsToUpdate.data;
+    void* updateData = cache->RectsToUpdate.data;
     cache->notifierVftable = Scaleform_Render_GlyphEvictNotifier_vftable;
     Scaleform_Memory_pGlobalHeap->Free(updateData);
 
-    Scaleform_ArrayPagedBase_ClearAndRelease_GlyphCache(&cache->glyphsToUpdate);
+    Scaleform_ArrayPagedBase_ClearAndRelease_GlyphCache(&cache->GlyphsToUpdate);
 
-    if (cache->updateBuffer)
-        cache->updateBuffer->Release();
+    if (cache->UpdateBuffer)
+        cache->UpdateBuffer->Release();
 
     Scaleform_Render_GlyphQueue_dtor(&cache->queue1098);
 
     int index = 31;
-    ImageWord* slot = &cache->loopAnchor;
+    ImageWord* slot = &cache->Queue_ActiveSlots_Root_pRoot;
     for (; index >= 0; --index) {
         slot -= 16;
         if (slot[0].counted)
@@ -1659,17 +1659,17 @@ void Scaleform_Render_Fence_Release(void* object);
 
 struct NodeFE0 {
     uint8_t unk00[0xfe0];
-    NodeFE0* next;
+    NodeFE0* pNext;
 };
 
 struct Node1FC0 {
     uint8_t unk00[0x1fc0];
-    Node1FC0* next;
+    Node1FC0* pNext;
 };
 
 struct Node3398 {
     uint8_t unk00[0x3398];
-    Node3398* next;
+    Node3398* pNext;
 };
 
 struct Slot {
@@ -1690,74 +1690,74 @@ struct GlyphQueue {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    Node3398* unk20;
-    uint64_t unk28;
+    Node3398* Slots_FirstPage;
+    uint64_t Slots_LastPage;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t Slots_FirstEmptySlot;
+    uint64_t Slots_pHeapOrPtr;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t ActiveSlots_Root_pRoot;
+    uint64_t ActiveSlots_Root_pPrevInBand;
+    uint64_t ActiveSlots_Root_pNextInBand;
+    uint64_t ActiveSlots_Root_pPrevActive;
+    uint64_t ActiveSlots_Root_pNextActive;
+    uint64_t ActiveSlots_Root_pBand;
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
     uint64_t unkB8;
-    void* unkC0;
-    Node1FC0* unkC8;
-    uint64_t unkD0;
+    void* ActiveSlots_Root_SlotFence;
+    Node1FC0* Glyphs_FirstPage;
+    uint64_t Glyphs_LastPage;
     uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    void* unkF0;
-    uint64_t unkF8;
-    uint64_t unk100;
-    Table* table108;
+    uint64_t Glyphs_FirstEmptySlot;
+    uint64_t Glyphs_pHeapOrPtr;
+    void* Bands_Data;
+    uint64_t Bands_Size;
+    uint64_t Bands_Capacity;
+    Table* GlyphHTable;
     uint64_t unk110;
-    NodeFE0* unk118;
+    NodeFE0* Notifiers_FirstPage;
 };
 
 void Scaleform_Render_GlyphQueue_dtor(GlyphQueue* object)
 {
-    NodeFE0* node = object->unk118;
+    NodeFE0* node = object->Notifiers_FirstPage;
     while (node) {
-        NodeFE0* next = node->next;
+        NodeFE0* next = node->pNext;
         ((MemoryManager*)(*&Scaleform_Memory_pGlobalHeap))->Free(node);
         node = next;
     }
 
-    if (object->table108) {
-        uint64_t last = object->table108->lastIndex;
+    if (object->GlyphHTable) {
+        uint64_t last = object->GlyphHTable->lastIndex;
         for (uint64_t index = 0; index <= last; ++index) {
-            if (object->table108->slots[index].key != -2)
-                object->table108->slots[index].key = -2;
+            if (object->GlyphHTable->slots[index].key != -2)
+                object->GlyphHTable->slots[index].key = -2;
         }
-        ((MemoryManager*)(*&Scaleform_Memory_pGlobalHeap))->Free(object->table108);
-        object->table108 = 0;
+        ((MemoryManager*)(*&Scaleform_Memory_pGlobalHeap))->Free(object->GlyphHTable);
+        object->GlyphHTable = 0;
     }
 
-    ((MemoryManager*)(*&Scaleform_Memory_pGlobalHeap))->Free(object->unkF0);
+    ((MemoryManager*)(*&Scaleform_Memory_pGlobalHeap))->Free(object->Bands_Data);
 
-    Node1FC0* other = object->unkC8;
+    Node1FC0* other = object->Glyphs_FirstPage;
     while (other) {
-        Node1FC0* next = other->next;
+        Node1FC0* next = other->pNext;
         ((MemoryManager*)(*&Scaleform_Memory_pGlobalHeap))->Free(other);
         other = next;
     }
 
-    if (object->unkC0)
-        Scaleform_Render_Fence_Release(object->unkC0);
+    if (object->ActiveSlots_Root_SlotFence)
+        Scaleform_Render_Fence_Release(object->ActiveSlots_Root_SlotFence);
 
-    Node3398* tail = object->unk20;
+    Node3398* tail = object->Slots_FirstPage;
     while (tail) {
-        Node3398* next = tail->next;
+        Node3398* next = tail->pNext;
         ((MemoryManager*)(*&Scaleform_Memory_pGlobalHeap))->Free(tail);
         tail = next;
     }
@@ -1791,7 +1791,7 @@ public:
 struct GlyphRaster
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
+	unsigned __int64 Raster_Data_Data;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1799,7 +1799,7 @@ void Scaleform_RefCountNTSImplCore_dtor(GlyphRaster*);
 
 void Scaleform_Render_GlyphRaster_dtor(GlyphRaster* apThis)
 {
-	unsigned __int64 u102 = apThis->u10;
+	unsigned __int64 u102 = apThis->Raster_Data_Data;
 	Scaleform_Memory_pGlobalHeap->Free(u102);
 	Scaleform_RefCountNTSImplCore_dtor(apThis);
 }
@@ -1831,12 +1831,12 @@ public:
 
 struct Member30_Object
 {
-	char data[0x18];
+	char Data[0x18];
 };
 
 struct Member48_Object
 {
-	char data[0x18];
+	char Data[0x18];
 };
 
 struct GlyphShape
@@ -1902,31 +1902,31 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 
 struct GlyphTextureMapper {
     uint8_t unknown0[56];
-    uint64_t field38;
+    uint64_t Data_pPalette;
     uint8_t unknown40[32];
-    uint64_t field60;
-    uint64_t field68;
-    uint64_t field70;
+    uint64_t pRawImg;
+    uint64_t pTexImg;
+    uint64_t pFill;
 };
 
 uint64_t Scaleform_Render_GlyphTextureMapper_dtor(const GlyphTextureMapper* typed1)
 {
-    const uint64_t value91 = typed1->field70;
+    const uint64_t value91 = typed1->pFill;
     if (!(value91 == 0)) {
         Scaleform_RefCountNTSImpl_Release(value91);
     }
-    const uint64_t value231 = typed1->field68;
+    const uint64_t value231 = typed1->pTexImg;
     if (!(value231 == 0)) {
         const uint64_t value321 = *reinterpret_cast<const uint64_t*>(value231);
         reinterpret_cast<RefCountVImpl*>(value231)->Release();
     }
-    const uint64_t value381 = typed1->field60;
+    const uint64_t value381 = typed1->pRawImg;
     if (!(value381 == 0)) {
         const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value381);
         reinterpret_cast<DispatchInterface_32*>(value381)->Release();
     }
     const uint64_t callResult571 = Scaleform_Render_ImageData_freePlanes(reinterpret_cast<uintptr_t>(typed1) + 0x20);
-    const uint64_t value621 = typed1->field38;
+    const uint64_t value621 = typed1->Data_pPalette;
     if (value621 == 0) {
         return callResult571;
     } else {
@@ -1957,8 +1957,8 @@ struct VectorGlyphShape
 	char pad08[0x8];
 	char* p10;
 	MeshKeySetHandle k18;
-	unsigned __int64 u48;
-	unsigned __int64 u50;
+	unsigned __int64 pShape;
+	unsigned __int64 pRaster;
 };
 
 extern char Scaleform_Render_VectorGlyphShape_vftable_RefCountBase[];
@@ -1975,12 +1975,12 @@ void Scaleform_Render_VectorGlyphShape_dtor(VectorGlyphShape* apThis)
 {
 	apThis->p0 = Scaleform_Render_VectorGlyphShape_vftable_RefCountBase;
 	apThis->p10 = Scaleform_Render_VectorGlyphShape_vftable_MeshProvider;
-	unsigned __int64 u502 = apThis->u50;
+	unsigned __int64 u502 = apThis->pRaster;
 	if (u502)
 	{
 	Scaleform_RefCountNTSImpl_Release(u502);
 	}
-	unsigned __int64 u482 = apThis->u48;
+	unsigned __int64 u482 = apThis->pShape;
 	if (u482)
 	{
 	Scaleform_RefCountImpl_Release(u482);
@@ -1998,16 +1998,16 @@ namespace ns_Scaleform_ArrayBase_operator_assign_uchar {
 // src: reasoned name. Resizes the destination buffer then copies the source bytes.
 void Scaleform_ArrayData_Resize_uchar_AllocatorLH_POD(void* dst, uint64_t size);
 
-struct ByteBuf
+struct Scaleform_ArrayBase
 {
-    unsigned char* data;  // 0x00
-    uint64_t size;        // 0x08
+    unsigned char* Data_Data;  // 0x00
+    uint64_t Data_Size;        // 0x08
 };
-ByteBuf* Scaleform_ArrayBase_operator_assign_uchar(ByteBuf* dst, ByteBuf* a)
+Scaleform_ArrayBase* Scaleform_ArrayBase_operator_assign_uchar(Scaleform_ArrayBase* dst, Scaleform_ArrayBase* a)
 {
-    Scaleform_ArrayData_Resize_uchar_AllocatorLH_POD(dst, a->size);
-    for (uint64_t i = 0; i < dst->size; i++)
-        dst->data[i] = a->data[i];
+    Scaleform_ArrayData_Resize_uchar_AllocatorLH_POD(dst, a->Data_Size);
+    for (uint64_t i = 0; i < dst->Data_Size; i++)
+        dst->Data_Data[i] = a->Data_Data[i];
     return dst;
 }
 }   // namespace ns_Scaleform_ArrayBase_operator_assign_uchar
@@ -2015,43 +2015,43 @@ ByteBuf* Scaleform_ArrayBase_operator_assign_uchar(ByteBuf* dst, ByteBuf* a)
 // @f4 0x142432d60  Scaleform/kernel/sf_array.h:901
 namespace ns_Scaleform_ArrayLH_POD_operator_assign {
 // Growable byte buffer: data pointer and byte count.
-struct ByteBuffer
+struct Scaleform_ArrayLH_POD_unsigned_char_2
 {
-    uint8_t* data;
-    size_t size;  // 0x08
+    uint8_t* Data_Data;
+    size_t Data_Size;  // 0x08
 };
 
-void Scaleform_ArrayData_Resize_uchar_AllocatorLH_POD(ByteBuffer* buffer, size_t size);
+void Scaleform_ArrayData_Resize_uchar_AllocatorLH_POD(Scaleform_ArrayLH_POD_unsigned_char_2* buffer, size_t size);
 
 // Assignment: resizes to other's size and copies its bytes.
-ByteBuffer* Scaleform_ArrayLH_POD_operator_assign(ByteBuffer* buffer, const ByteBuffer* a)
+Scaleform_ArrayLH_POD_unsigned_char_2* Scaleform_ArrayLH_POD_operator_assign(Scaleform_ArrayLH_POD_unsigned_char_2* buffer, const Scaleform_ArrayLH_POD_unsigned_char_2* a)
 {
-    Scaleform_ArrayData_Resize_uchar_AllocatorLH_POD(buffer, a->size);
-    for (size_t i = 0; i < buffer->size; ++i)
-        buffer->data[i] = a->data[i];
+    Scaleform_ArrayData_Resize_uchar_AllocatorLH_POD(buffer, a->Data_Size);
+    for (size_t i = 0; i < buffer->Data_Size; ++i)
+        buffer->Data_Data[i] = a->Data_Data[i];
     return buffer;
 }
 }   // namespace ns_Scaleform_ArrayLH_POD_operator_assign
 
 // @f4 0x142432db0  Scaleform/kernel/SF_RefCount.h:447
 namespace ns_Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_operator_assign_Render_GlyphCache {
-struct Cls {
-    void* ptr;
+struct Scaleform_Ptr_Scaleform_Render_VectorGlyphShape {
+    void* pObject;
 };
 
-extern "C" void* Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_operator_assign_Render_GlyphCache(Cls* self, Cls* src)
+extern "C" void* Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_operator_assign_Render_GlyphCache(Scaleform_Ptr_Scaleform_Render_VectorGlyphShape* self, Scaleform_Ptr_Scaleform_Render_VectorGlyphShape* src)
 {
-    void* p = src->ptr;
+    void* p = src->pObject;
     if (p != nullptr) {
         void** vt = *reinterpret_cast<void***>(static_cast<uint8_t*>(p) + 0x10);
         reinterpret_cast<void(*)(void*)>(vt[1])(static_cast<uint8_t*>(p) + 0x10);
     }
-    void* q = self->ptr;
+    void* q = self->pObject;
     if (q != nullptr) {
         void** vt = *reinterpret_cast<void***>(static_cast<uint8_t*>(q) + 0x10);
         reinterpret_cast<void(*)(void*)>(vt[2])(static_cast<uint8_t*>(q) + 0x10);
     }
-    self->ptr = src->ptr;
+    self->pObject = src->pObject;
     return self;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_operator_assign_Render_GlyphCache
@@ -2065,9 +2065,9 @@ struct MeshProvider_RCImpl
     virtual void Release();
 };
 
-struct Holder
+struct Scaleform_Ptr_Scaleform_Render_VectorGlyphShape
 {
-    MeshProvider_RCImpl* object;
+    MeshProvider_RCImpl* pObject;
 };
 
 struct Target
@@ -2077,14 +2077,14 @@ struct Target
     MeshProvider_RCImpl sub;   // +0x10
 };
 
-Holder* Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_operator_assign_Render_GlyphCache_2(Holder* self, Target* psrc)
+Scaleform_Ptr_Scaleform_Render_VectorGlyphShape* Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_operator_assign_Render_GlyphCache_2(Scaleform_Ptr_Scaleform_Render_VectorGlyphShape* self, Target* psrc)
 {
     if (psrc)
         psrc->sub.AddRef();
-    Target* old = (Target*)self->object;
+    Target* old = (Target*)self->pObject;
     if (old)
         old->sub.Release();
-    self->object = (MeshProvider_RCImpl*)psrc;
+    self->pObject = (MeshProvider_RCImpl*)psrc;
     return self;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_operator_assign_Render_GlyphCache_2
@@ -2095,18 +2095,18 @@ struct Object;
 void Scaleform_RefCountImpl_Release(Object* object);
 
 // An owning pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Ptr_Scaleform_Render_FontCacheHandleManager {
+    Object* pObject;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_FontCacheHandleManager_operator_assign(Object* other);
+    Scaleform_Ptr_Scaleform_Render_FontCacheHandleManager* Scaleform_Ptr_Scaleform_Render_FontCacheHandleManager_operator_assign(Object* other);
 };
 
 // Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_FontCacheHandleManager_operator_assign(Object* src)
+Scaleform_Ptr_Scaleform_Render_FontCacheHandleManager* Scaleform_Ptr_Scaleform_Render_FontCacheHandleManager::Scaleform_Ptr_Scaleform_Render_FontCacheHandleManager_operator_assign(Object* src)
 {
-    if (object)
-        Scaleform_RefCountImpl_Release(object);
-    object = src;
+    if (pObject)
+        Scaleform_RefCountImpl_Release(pObject);
+    pObject = src;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_FontCacheHandleManager_operator_assign
@@ -2117,18 +2117,18 @@ struct Object;
 void Scaleform_RefCountNTSImpl_Release(Object* object);
 
 // An owning pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Ptr_Scaleform_Render_GlyphRaster {
+    Object* pObject;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_GlyphRaster_operator_assign(Object* other);
+    Scaleform_Ptr_Scaleform_Render_GlyphRaster* Scaleform_Ptr_Scaleform_Render_GlyphRaster_operator_assign(Object* other);
 };
 
 // Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_GlyphRaster_operator_assign(Object* src)
+Scaleform_Ptr_Scaleform_Render_GlyphRaster* Scaleform_Ptr_Scaleform_Render_GlyphRaster::Scaleform_Ptr_Scaleform_Render_GlyphRaster_operator_assign(Object* src)
 {
-    if (object)
-        Scaleform_RefCountNTSImpl_Release(object);
-    object = src;
+    if (pObject)
+        Scaleform_RefCountNTSImpl_Release(pObject);
+    pObject = src;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_GlyphRaster_operator_assign
@@ -2139,18 +2139,18 @@ struct Object;
 void Scaleform_RefCountImpl_Release(Object* object);
 
 // An owning pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Ptr_Scaleform_Render_GlyphShape {
+    Object* pObject;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_GlyphShape_operator_assign(Object* other);
+    Scaleform_Ptr_Scaleform_Render_GlyphShape* Scaleform_Ptr_Scaleform_Render_GlyphShape_operator_assign(Object* other);
 };
 
 // Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_GlyphShape_operator_assign(Object* src)
+Scaleform_Ptr_Scaleform_Render_GlyphShape* Scaleform_Ptr_Scaleform_Render_GlyphShape::Scaleform_Ptr_Scaleform_Render_GlyphShape_operator_assign(Object* src)
 {
-    if (object)
-        Scaleform_RefCountImpl_Release(object);
-    object = src;
+    if (pObject)
+        Scaleform_RefCountImpl_Release(pObject);
+    pObject = src;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_GlyphShape_operator_assign
@@ -2163,17 +2163,17 @@ struct RefCountVImpl {
     virtual void Release();
 };
 
-struct Holder {
-    RefCountVImpl* ptr;
+struct Scaleform_Ptr_Scaleform_Render_GlyphTextureImage {
+    RefCountVImpl* pObject;
 };
 
-extern "C" Holder* Scaleform_Ptr_Scaleform_Render_GlyphTextureImage_operator_assign_Render_GlyphCache(Holder* self, RefCountVImpl* src)
+extern "C" Scaleform_Ptr_Scaleform_Render_GlyphTextureImage* Scaleform_Ptr_Scaleform_Render_GlyphTextureImage_operator_assign_Render_GlyphCache(Scaleform_Ptr_Scaleform_Render_GlyphTextureImage* self, RefCountVImpl* src)
 {
-    RefCountVImpl* old = self->ptr;
+    RefCountVImpl* old = self->pObject;
     if (old != nullptr) {
         old->Release();
     }
-    self->ptr = src;
+    self->pObject = src;
     return self;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_GlyphTextureImage_operator_assign_Render_GlyphCache
@@ -2187,19 +2187,19 @@ struct RefCountVImpl
     virtual void Release();
 };
 
-struct ObjectSlot
+struct Scaleform_Ptr_Scaleform_Render_GlyphTextureImage
 {
-    RefCountVImpl* object;
+    RefCountVImpl* pObject;
 };
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_GlyphTextureImage_operator_assign_Render_GlyphCache_2(ObjectSlot* slot, RefCountVImpl* psrc)
+Scaleform_Ptr_Scaleform_Render_GlyphTextureImage* Scaleform_Ptr_Scaleform_Render_GlyphTextureImage_operator_assign_Render_GlyphCache_2(Scaleform_Ptr_Scaleform_Render_GlyphTextureImage* slot, RefCountVImpl* psrc)
 {
     if (psrc)
         psrc->AddRef();
-    RefCountVImpl* previous = slot->object;
+    RefCountVImpl* previous = slot->pObject;
     if (previous)
         previous->Release();
-    slot->object = psrc;
+    slot->pObject = psrc;
     return slot;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_GlyphTextureImage_operator_assign_Render_GlyphCache_2
@@ -2213,19 +2213,19 @@ struct RefCountVImpl
     virtual void Release();
 };
 
-struct ObjectSlot
+struct Scaleform_Ptr_Scaleform_Render_RawImage
 {
-    RefCountVImpl* object;
+    RefCountVImpl* pObject;
 };
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_RawImage_operator_assign_Render_GlyphCache(ObjectSlot* slot, RefCountVImpl* psrc)
+Scaleform_Ptr_Scaleform_Render_RawImage* Scaleform_Ptr_Scaleform_Render_RawImage_operator_assign_Render_GlyphCache(Scaleform_Ptr_Scaleform_Render_RawImage* slot, RefCountVImpl* psrc)
 {
     if (psrc)
         psrc->AddRef();
-    RefCountVImpl* previous = slot->object;
+    RefCountVImpl* previous = slot->pObject;
     if (previous)
         previous->Release();
-    slot->object = psrc;
+    slot->pObject = psrc;
     return slot;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_RawImage_operator_assign_Render_GlyphCache
@@ -2341,13 +2341,13 @@ namespace Scaleform {
 namespace ns_Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_scalar_deleting_dtor {
 extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
-struct Cls {
-    void* ptr;
+struct Scaleform_Ptr_Scaleform_Render_VectorGlyphShape {
+    void* pObject;
 };
 
-extern "C" Cls* Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" Scaleform_Ptr_Scaleform_Render_VectorGlyphShape* Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_scalar_deleting_dtor(Scaleform_Ptr_Scaleform_Render_VectorGlyphShape* self, uint32_t flags)
 {
-    void* p = self->ptr;
+    void* p = self->pObject;
     if (p != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(static_cast<uint8_t*>(p) + 0x10);
         void (*fn)(void*) = reinterpret_cast<void (*)(void*)>(vtbl[2]);
@@ -2497,9 +2497,9 @@ extern "C" void* Scaleform_Memory_pGlobalHeap;
 
 struct Cls {
     uint8_t unk00[0x30];
-    uint64_t unk30;
+    uint64_t FillStyles_Data_Data;
     uint8_t unk38[0x10];
-    uint64_t unk48;
+    uint64_t StrokeStyles_Data_Data;
 };
 
 extern "C" Cls* Scaleform_Render_ShapeDataPacked_scalar_deleting_dtor_ArrayLH_POD(Cls* self, uint32_t flags)
@@ -2642,13 +2642,13 @@ extern "C" void Scaleform_RefCountNTSImplCore_dtor(void* self);
 struct GlyphRaster {
     void* vtable;
     uint64_t unk08;
-    void* unk10;
+    void* Raster_Data_Data;
 };
 
 extern "C" GlyphRaster* Scaleform_Render_GlyphRaster_scalar_deleting_dtor(GlyphRaster* self, uint32_t flags)
 {
     void* mgr = Scaleform_Memory_pGlobalHeap;
-    reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(reinterpret_cast<void*>(self->unk10));
+    reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(reinterpret_cast<void*>(self->Raster_Data_Data));
     Scaleform_RefCountNTSImplCore_dtor(self);
     if (flags & 1) {
         void* mgr2 = Scaleform_Memory_pGlobalHeap;
@@ -2682,8 +2682,8 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct GlyphShape {
     uint8_t unk00[0x30];
-    uint8_t children[0x18];
-    uint8_t links[0x18];
+    uint8_t FillStyles[0x18];
+    uint8_t StrokeStyles[0x18];
     void* Data_Data_Data;
 };
 
@@ -2694,8 +2694,8 @@ void Scaleform_RefCountImplCore_dtor(GlyphShape* node);
 // The node's deleting destructor: frees its buffer, destroys its members and base, and frees the node when asked.
 GlyphShape* Scaleform_Render_GlyphShape_scalar_deleting_dtor(GlyphShape* node, uint32_t flags) {
     Scaleform_Memory_pGlobalHeap->Free(node->Data_Data_Data);
-    Scaleform_ArrayDataBase_dtor_Render_StrokeStyleType(node->links);
-    Scaleform_ArrayDataBase_dtor_Render_FillStyleType(node->children);
+    Scaleform_ArrayDataBase_dtor_Render_StrokeStyleType(node->StrokeStyles);
+    Scaleform_ArrayDataBase_dtor_Render_FillStyleType(node->FillStyles);
     Scaleform_RefCountImplCore_dtor(node);
     if (flags & 1) {
         Scaleform_Memory_pGlobalHeap->Free(node);
@@ -2796,52 +2796,52 @@ struct Scaleform_Render_StrokeScaler_AddVertex_Object
     void Scaleform_Render_StrokeScaler_AddVertex(float x, float y);
 
     uint64_t             unk00;
-    Scaleform_Render_StrokeScaler_AddVertex_Child* child;  // 0x08
-    float                scaleX; // 0x10
-    float                scaleY; // 0x14
-    float                x;      // 0x18
-    float                y;      // 0x1c
+    Scaleform_Render_StrokeScaler_AddVertex_Child* Str;  // 0x08
+    float                ScaleX; // 0x10
+    float                ScaleY; // 0x14
+    float                LastX;      // 0x18
+    float                LastY;      // 0x1c
 };
 
 void Scaleform_Render_StrokeScaler_AddVertex_Object::Scaleform_Render_StrokeScaler_AddVertex(float newX, float newY)
 {
-    x = newX;
-    y = newY;
-    child->AddVertex(newX * scaleX, newY * scaleY);
+    LastX = newX;
+    LastY = newY;
+    Str->AddVertex(newX * ScaleX, newY * ScaleY);
 }
 
 // @f4 0x1424336c0  Scaleform/render/Render_GlyphCache.h:208
 namespace ns_Scaleform_Render_TextureUpdatePacker_Allocate {
 struct TextureUpdatePacker {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
+    uint32_t Width;
+    uint32_t Height;
+    uint32_t LastX;
+    uint32_t LastY;
+    uint32_t LastMaxHeight;
 };
 
 extern "C" bool Scaleform_Render_TextureUpdatePacker_Allocate(TextureUpdatePacker* self, uint32_t w, uint32_t h, uint32_t* x, uint32_t* y)
 {
-    uint32_t ecx = self->unk08;
-    if (ecx + w <= self->unk00) {
-        uint32_t r10d = self->unk0c + h;
-        if (r10d <= self->unk04) {
+    uint32_t ecx = self->LastX;
+    if (ecx + w <= self->Width) {
+        uint32_t r10d = self->LastY + h;
+        if (r10d <= self->Height) {
             *x = ecx;
-            *y = self->unk0c;
-            self->unk08 += w;
-            if (h > self->unk10) {
-                self->unk10 = h;
+            *y = self->LastY;
+            self->LastX += w;
+            if (h > self->LastMaxHeight) {
+                self->LastMaxHeight = h;
             }
             return true;
         }
     }
-    self->unk0c += self->unk10;
-    uint32_t eax = self->unk0c;
-    if (eax + h <= self->unk04) {
+    self->LastY += self->LastMaxHeight;
+    uint32_t eax = self->LastY;
+    if (eax + h <= self->Height) {
         *x = 0;
-        *y = self->unk0c;
-        self->unk08 = w;
-        self->unk10 = h;
+        *y = self->LastY;
+        self->LastX = w;
+        self->LastMaxHeight = h;
         return true;
     }
     return false;
@@ -2860,12 +2860,12 @@ public:
 
 private:
     const void* vtable;
-    PinnedArrayAllocator* allocator;
+    PinnedArrayAllocator* pCache;
 };
 
 void EvictNotifier::Scaleform_Render_GlyphCache_EvictNotifier_ApplyInUseList()
 {
-    Scaleform_Render_GlyphCache_ApplyInUseList(allocator);
+    Scaleform_Render_GlyphCache_ApplyInUseList(pCache);
 }
 }   // namespace ns_Scaleform_Render_GlyphCache_EvictNotifier_ApplyInUseList
 
@@ -2983,29 +2983,29 @@ void GlyphCache::ApplyInUseList()
 
 // @f4 0x142433890  Scaleform/kernel/sf_hash.h:414
 namespace ns_Scaleform_HashSetBase_CheckExpand_VectorGlyphShape {
-struct Data
+struct Scaleform_HashSetBase_TableType
 {
-    uint64_t count;
-    uint64_t capacity;
+    uint64_t EntryCount;
+    uint64_t SizeMask;
 };
 
-struct Container
+struct Scaleform_HashSetBase
 {
-    Data* data;
+    Scaleform_HashSetBase_TableType* pTable;
 };
 
-void Scaleform_HashSetBase_setRawCapacity_VectorGlyphShape(Container* object, void* context, uint64_t size);
+void Scaleform_HashSetBase_setRawCapacity_VectorGlyphShape(Scaleform_HashSetBase* object, void* context, uint64_t size);
 
-void Scaleform_HashSetBase_CheckExpand_VectorGlyphShape(Container* object, void* pmemAddr)
+void Scaleform_HashSetBase_CheckExpand_VectorGlyphShape(Scaleform_HashSetBase* object, void* pmemAddr)
 {
-    Data* data = object->data;
+    Scaleform_HashSetBase_TableType* data = object->pTable;
     if (data == NULL)
     {
         Scaleform_HashSetBase_setRawCapacity_VectorGlyphShape(object, pmemAddr, 8);
         return;
     }
-    uint64_t capacity = data->capacity;
-    uint64_t count = data->count;
+    uint64_t capacity = data->SizeMask;
+    uint64_t count = data->EntryCount;
     if (count * 5 <= capacity * 4 + 4)
         return;
     Scaleform_HashSetBase_setRawCapacity_VectorGlyphShape(object, pmemAddr, capacity * 2 + 2);
@@ -3096,19 +3096,19 @@ struct VectorGlyphShape
     VirtualObject virtualObject;
 };
 
-struct ObjectHolder
+struct Scaleform_HashsetCachedEntry
 {
-    VirtualObject* object;
+    VirtualObject* NextInChain;
     uint8_t unknown008[0x8];
-    VectorGlyphShape* child;
+    VectorGlyphShape* Value;
 };
 
-void Scaleform_HashsetCachedEntry_Clear_VectorGlyphShape(ObjectHolder* holder)
+void Scaleform_HashsetCachedEntry_Clear_VectorGlyphShape(Scaleform_HashsetCachedEntry* holder)
 {
-    VectorGlyphShape* child = holder->child;
+    VectorGlyphShape* child = holder->Value;
     if (child != NULL)
         child->virtualObject.unknown010();
-    holder->object = (VirtualObject*)-2;
+    holder->NextInChain = (VirtualObject*)-2;
 }
 }   // namespace ns_Scaleform_HashsetCachedEntry_Clear_VectorGlyphShape
 
@@ -3252,24 +3252,24 @@ void Scaleform_ConstructorPOD_float_Construct(WordRecord* target, const WordReco
 // @f4 0x142433c40  Scaleform/kernel/sf_allocator.h:270
 struct DataBlock7
 {
-    uint32_t field00;
-    uint32_t field04;
-    uint32_t field08;
-    uint32_t field0c;
-    uint32_t field10;
-    uint32_t field14;
-    uint32_t field18;
+    uint32_t SrcX;
+    uint32_t SrcY;
+    uint32_t DstX;
+    uint32_t DstY;
+    uint32_t w;
+    uint32_t h;
+    uint32_t TextureId;
 };
 
 extern "C" void Scaleform_ConstructorPOD_Construct_Render(DataBlock7* dest, DataBlock7* src)
 {
-    dest->field00 = src->field00;
-    dest->field04 = src->field04;
-    dest->field08 = src->field08;
-    dest->field0c = src->field0c;
-    dest->field10 = src->field10;
-    dest->field14 = src->field14;
-    dest->field18 = src->field18;
+    dest->SrcX = src->SrcX;
+    dest->SrcY = src->SrcY;
+    dest->DstX = src->DstX;
+    dest->DstY = src->DstY;
+    dest->w = src->w;
+    dest->h = src->h;
+    dest->TextureId = src->TextureId;
 }
 
 // @f4 0x142433c70  Scaleform/kernel/sf_allocator.h:281
@@ -3285,36 +3285,36 @@ void Scaleform_ConstructorPOD_ConstructArray_Render()
 }
 
 // @f4 0x142433c90  Scaleform/render/Render_GlyphCache.cpp:1259
-struct PixelCopyRegion { unsigned char* data; unsigned int pitch; unsigned int x; unsigned int y; };
+struct PixelCopyRegion { unsigned char* Img; unsigned int Pitch; unsigned int Sx; unsigned int Sy; };
 // src: reasoned name; copies bytes into a pitched region at a relative pixel offset.
 void CopyPitchedRegionBytes(PixelCopyRegion* region, unsigned int x, unsigned int y,
     unsigned int count, const void* source)
 {
-    unsigned __int64 offset = (region->y + y) * region->pitch;
-    offset += region->x;
+    unsigned __int64 offset = (region->Sy + y) * region->Pitch;
+    offset += region->Sx;
     offset += x;
-    memcpy(region->data + offset, source, count);
+    memcpy(region->Img + offset, source, count);
 }
 
 // @f4 0x142433cc0  Scaleform/render/Render_GlyphCache.cpp:1284
 struct Scaleform_Render_ImgBlurWrapperY_CopySpanTo_Struct {
-    uint8_t* unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
+    uint8_t* Img;
+    uint32_t Pitch;
+    uint32_t Sx;
+    uint32_t Sy;
 };
 
 extern "C" void Scaleform_Render_ImgBlurWrapperY_CopySpanTo(Scaleform_Render_ImgBlurWrapperY_CopySpanTo_Struct* self, uint32_t x, uint32_t y, uint32_t count, uint8_t* src)
 {
-    uint32_t a = self->unk10 + x;
-    uint32_t b = self->unk0c;
-    uint32_t c = a * self->unk08;
+    uint32_t a = self->Sy + x;
+    uint32_t b = self->Sx;
+    uint32_t c = a * self->Pitch;
     uint64_t offset = (uint64_t)c + b + y;
-    uint8_t* dst = self->unk00 + offset;
+    uint8_t* dst = self->Img + offset;
     do {
         *dst = *src;
         src++;
-        dst += self->unk08;
+        dst += self->Pitch;
     } while (--count);
 }
 
@@ -3620,17 +3620,17 @@ struct GlyphQueue
 
 struct GlyphTextureMapper
 {
-    bool bValid;
+    bool Valid;
     char pad01[0x7b];
-    uint32_t Value;
+    uint32_t NumGlyphsToUpdate;
 };
 
 struct TextureUpdatePacker
 {
     char pad00[8];
-    uint32_t CurX;                          // 0x08
-    uint32_t CurY;                          // 0x0c
-    uint32_t Count;                         // 0x10
+    uint32_t LastX;                          // 0x08
+    uint32_t LastY;                          // 0x0c
+    uint32_t LastMaxHeight;                         // 0x10
 };
 
 struct PagedArray
@@ -3680,12 +3680,12 @@ void GlyphCache::Destroy()
     Queue.Clear();
     for (unsigned int i = 0; i < MaxNumTextures; ++i)
     {
-        Textures[i].bValid = false;
-        Textures[i].Value = 0;
+        Textures[i].Valid = false;
+        Textures[i].NumGlyphsToUpdate = 0;
     }
-    UpdatePacker.CurX = 0;
-    UpdatePacker.CurY = 0;
-    UpdatePacker.Count = 0;
+    UpdatePacker.LastX = 0;
+    UpdatePacker.LastY = 0;
+    UpdatePacker.LastMaxHeight = 0;
     GlyphsToUpdate.pPages = 0;
     RectsToUpdate.pData = 0;
     VectorGlyphShapeList.Clear();
@@ -3785,19 +3785,19 @@ struct VectorGlyphShape
     VirtualObject virtualObject;
 };
 
-struct ObjectHolder
+struct Scaleform_HashsetCachedEntry
 {
-    VirtualObject* object;
+    VirtualObject* NextInChain;
     uint8_t unknown008[0x8];
-    VectorGlyphShape* child;
+    VectorGlyphShape* Value;
 };
 
-void Scaleform_HashsetCachedEntry_Free_VectorGlyphShape(ObjectHolder* holder)
+void Scaleform_HashsetCachedEntry_Free_VectorGlyphShape(Scaleform_HashsetCachedEntry* holder)
 {
-    VectorGlyphShape* child = holder->child;
+    VectorGlyphShape* child = holder->Value;
     if (child != NULL)
         child->virtualObject.unknown010();
-    holder->object = (VirtualObject*)-2;
+    holder->NextInChain = (VirtualObject*)-2;
 }
 }   // namespace ns_Scaleform_HashsetCachedEntry_Free_VectorGlyphShape
 
@@ -3850,7 +3850,7 @@ public:
     unsigned int MaxSlotHeight;
     unsigned int SlotPadding;
     char pad08c[0x12b0 - 0x8c];
-    unsigned char SizeIndex[256];
+    unsigned char FontSizeMap[256];
 };
 
 float GlyphCache::GetCachedFontSize(const GlyphParam& gp, float screenSize, bool exactFit) const
@@ -3861,7 +3861,7 @@ float GlyphCache::GetCachedFontSize(const GlyphParam& gp, float screenSize, bool
         {
             unsigned int size = unsigned(floorf(screenSize));
             size += (size + 3) / 4;
-            screenSize = float((size > 255) ? 255 : FontSizeRamp_1[SizeIndex[size]]);
+            screenSize = float((size > 255) ? 255 : FontSizeRamp_1[FontSizeMap[size]]);
         }
         else
         {
@@ -3941,8 +3941,8 @@ struct GlyphCache
     uint8_t unk00[0x108];
     Element items[35];
     uint8_t unk1288[0x18];
-    void* unk12a0;
-    void* unk12a8;
+    void* pSolidFill;
+    void* pMaskFill;
     void* GetFill(int selector, uint32_t index);
 };
 
@@ -3950,20 +3950,20 @@ void* GlyphCache::GetFill(int type, uint32_t textureId)
 {
     switch (type)
     {
-    case Scaleform::Render::TextLayer_Background: return unk12a0;
-    case Scaleform::Render::TextLayer_Selection: return unk12a0;
+    case Scaleform::Render::TextLayer_Background: return pSolidFill;
+    case Scaleform::Render::TextLayer_Selection: return pSolidFill;
     case Scaleform::Render::TextLayer_Shadow: return items[textureId].unk00;
     case Scaleform::Render::TextLayer_ShadowText: return items[textureId].unk00;
     case Scaleform::Render::TextLayer_RasterText: return items[textureId].unk00;
     case Scaleform::Render::TextLayer_PackedText: return 0;
     case Scaleform::Render::TextLayer_PackedDFAText: return 0;
     case Scaleform::Render::TextLayer_Images: return 0;
-    case Scaleform::Render::TextLayer_Shapes: return unk12a0;
-    case Scaleform::Render::TextLayer_Underline: return unk12a0;
-    case Scaleform::Render::TextLayer_Cursor: return unk12a0;
-    case Scaleform::Render::TextLayer_Mask: return unk12a8;
-    case Scaleform::Render::TextLayer_Shapes_Masked: return unk12a0;
-    case Scaleform::Render::TextLayer_Underline_Masked: return unk12a0;
+    case Scaleform::Render::TextLayer_Shapes: return pSolidFill;
+    case Scaleform::Render::TextLayer_Underline: return pSolidFill;
+    case Scaleform::Render::TextLayer_Cursor: return pSolidFill;
+    case Scaleform::Render::TextLayer_Mask: return pMaskFill;
+    case Scaleform::Render::TextLayer_Shapes_Masked: return pSolidFill;
+    case Scaleform::Render::TextLayer_Underline_Masked: return pSolidFill;
     default: return 0;
     }
 }
@@ -3973,25 +3973,25 @@ void* GlyphCache::GetFill(int type, uint32_t textureId)
 namespace ns_Scaleform_Render_GlyphTextureMapper_GetFill {
 struct GlyphTextureMapper {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pTexMan;
+    uint64_t pCache;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t Data_pPlanes;
+    uint64_t Data_pPalette;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    void* unk70;
+    uint64_t Data_Plane0_Pitch;
+    uint64_t Data_Plane0_DataSize;
+    uint64_t Data_Plane0_pData;
+    uint64_t pRawImg;
+    uint64_t pTexImg;
+    void* pFill;
     void* GetFill();
 };
 
 void* GlyphTextureMapper::GetFill() {
-    return unk70;
+    return pFill;
 }
 }   // namespace ns_Scaleform_Render_GlyphTextureMapper_GetFill
 
@@ -4009,15 +4009,15 @@ struct FillStyleType {
 };
 
 // Container with its slot array pointer at offset 0x30.
-struct SlotContainer {
+struct Scaleform_Render_ShapeDataPacked {
     char reserved[0x30];
-    FillStyleType* slots;
+    FillStyleType* FillStyles_Data_Data;
 };
 
 // Scaleform_Render_ShapeDataPacked_GetFillStyle_ArrayLH_POD: copy the 1-based slot `index` of `self` into `out`,
 // transferring ownership of the handle.
-void Scaleform_Render_ShapeDataPacked_GetFillStyle_ArrayLH_POD(SlotContainer* self, uint32_t idx, FillStyleType* p) {
-    FillStyleType* src = &self->slots[idx - 1];
+void Scaleform_Render_ShapeDataPacked_GetFillStyle_ArrayLH_POD(Scaleform_Render_ShapeDataPacked* self, uint32_t idx, FillStyleType* p) {
+    FillStyleType* src = &self->FillStyles_Data_Data[idx - 1];
     p->Color = src->Color;
     if (src->pFill)
         Scaleform_RefCountImpl_AddRef(src->pFill);
@@ -4100,32 +4100,32 @@ float Rasterizer::GetGamma1()
 namespace ns_Scaleform_Render_Rasterizer_GetGamma2 {
 struct Rasterizer {
     char m_pad[0x38];
-    float m_value;
+    float Gamma2;
     float GetGamma2();
 };
 
-float Rasterizer::GetGamma2() { return m_value; }
+float Rasterizer::GetGamma2() { return Gamma2; }
 }   // namespace ns_Scaleform_Render_Rasterizer_GetGamma2
 
 // @f4 0x142434f00  Scaleform/render/Render_TextMeshProvider.h:94
 struct HashKey
 {
-    uint64_t value;
-    uint16_t unk08;
-    uint8_t unk0a;
-    uint8_t unk0b;
-    uint16_t unk0c;
-    uint16_t unk0e;
+    uint64_t pFont;
+    uint16_t GlyphIndex;
+    uint8_t HintedVector;
+    uint8_t HintedRaster;
+    uint16_t Flags;
+    uint16_t Outline;
 };
 
 uint64_t Scaleform_Render_VectorGlyphKey_GetHashValue(const HashKey* key)
 {
-    uint64_t value = key->value;
-    uint64_t hash = key->unk0b;
-    hash ^= key->unk0e;
-    hash ^= key->unk0c;
-    hash ^= key->unk0a;
-    hash ^= key->unk08;
+    uint64_t value = key->pFont;
+    uint64_t hash = key->HintedRaster;
+    hash ^= key->Outline;
+    hash ^= key->Flags;
+    hash ^= key->HintedVector;
+    hash ^= key->GlyphIndex;
     hash ^= value >> 6;
     hash ^= value;
     return hash;
@@ -4239,13 +4239,13 @@ struct Scaleform_Render_GlyphTextureMapper_GetImage_Object
     void* Scaleform_Render_GlyphTextureMapper_GetImage() const;
 
     uint8_t unk00[0x60];
-    void*   primary;  // 0x60
-    void*   fallback; // 0x68
+    void*   pRawImg;  // 0x60
+    void*   pTexImg; // 0x68
 };
 
 void* Scaleform_Render_GlyphTextureMapper_GetImage_Object::Scaleform_Render_GlyphTextureMapper_GetImage() const
 {
-    return primary ? primary : fallback;
+    return pRawImg ? pRawImg : pTexImg;
 }
 
 // @f4 0x142434fb0  Scaleform/render/Render_Stroker.h:274
@@ -4321,11 +4321,11 @@ int Scaleform_Render_StrokeScaler_GetMeshVertexCount()
 namespace ns_Scaleform_Render_Rasterizer_GetMinX {
 struct Rasterizer {
     char m_pad[0x2a8];
-    int m_value;
+    int MinX;
     int GetMinX();
 };
 
-int Rasterizer::GetMinX() { return m_value; }
+int Rasterizer::GetMinX() { return MinX; }
 }   // namespace ns_Scaleform_Render_Rasterizer_GetMinX
 
 // @f4 0x142435060  Scaleform/render/Render_GlyphFitter.h:92
@@ -4333,18 +4333,18 @@ namespace ns_Scaleform_Render_GlyphFitter_GetNumContours {
 struct GlyphFitter {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
+    uint64_t LHeap_pHeap;
+    uint64_t LHeap_Granularity;
+    uint64_t LHeap_pPagePool;
+    uint64_t LHeap_pLastPage;
+    uint64_t LHeap_MaxPages;
+    uint64_t Contours_pHeap;
+    void* Contours_Size;
     void* GetNumContours();
 };
 
 void* GlyphFitter::GetNumContours() {
-    return unk40;
+    return Contours_Size;
 }
 }   // namespace ns_Scaleform_Render_GlyphFitter_GetNumContours
 
@@ -4356,13 +4356,13 @@ struct Object_142435070
     Value_142435070* Scaleform_Render_Rasterizer_GetNumScanlines() const;
 
     uint8_t          unk000[0x288];
-    Value_142435070* value; // 0x288
+    Value_142435070* SortedYs_Size; // 0x288
 };
 
 // Returns the value at 0x288.
 Value_142435070* Object_142435070::Scaleform_Render_Rasterizer_GetNumScanlines() const
 {
-    return value;
+    return SortedYs_Size;
 }
 
 // @f4 0x142435080  Scaleform/render/Render_GlyphCache.cpp:327
@@ -4379,7 +4379,7 @@ struct Scaleform_Render_GlyphCache_GetNumTextures_Pool
     uint32_t Scaleform_Render_GlyphCache_GetNumTextures() const;
 
     uint8_t            unk00[0x80];
-    uint32_t           count; // 0x80
+    uint32_t           MaxNumTextures; // 0x80
     uint8_t            unk84[0xc];
     Scaleform_Render_GlyphCache_GetNumTextures_Slot slots[1]; // 0x90
 };
@@ -4387,7 +4387,7 @@ struct Scaleform_Render_GlyphCache_GetNumTextures_Pool
 uint32_t Scaleform_Render_GlyphCache_GetNumTextures_Pool::Scaleform_Render_GlyphCache_GetNumTextures() const
 {
     uint32_t used = 0;
-    for (uint32_t i = 0; i < count; ++i)
+    for (uint32_t i = 0; i < MaxNumTextures; ++i)
     {
         if (slots[i].used)
             ++used;
@@ -4410,18 +4410,18 @@ void* Scaleform_Render_GlyphCache_GetParams(GlyphCache* self) {
 // @f4 0x1424350c0  Scaleform/render/Render_GlyphCache.cpp:1256
 struct Scaleform_Render_ImgBlurWrapperX_GetPixel_Context
 {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
+    uint64_t Img;
+    uint32_t Pitch;
+    uint32_t Sx;
+    uint32_t Sy;
 };
 
 extern "C" uint8_t Scaleform_Render_ImgBlurWrapperX_GetPixel(Scaleform_Render_ImgBlurWrapperX_GetPixel_Context* self, uint32_t edx, uint32_t r8d)
 {
-    uint32_t val10 = self->unk10;
-    uint32_t val08 = self->unk08;
-    uint32_t val0c = self->unk0c;
-    uint64_t base = self->unk00;
+    uint32_t val10 = self->Sy;
+    uint32_t val08 = self->Pitch;
+    uint32_t val0c = self->Sx;
+    uint64_t base = self->Img;
 
     uint32_t eax = val10 + r8d;
     eax = (eax * val08) + val0c;
@@ -4435,39 +4435,39 @@ extern "C" uint8_t Scaleform_Render_ImgBlurWrapperX_GetPixel(Scaleform_Render_Im
 struct ByteGrid {
     uint8_t Scaleform_Render_ImgBlurWrapperY_GetPixel(uint32_t row, uint32_t column) const;
 
-    uint8_t* cells;
-    uint32_t rowSize;
-    uint32_t firstColumn;
-    uint32_t firstRow;
+    uint8_t* Img;
+    uint32_t Pitch;
+    uint32_t Sx;
+    uint32_t Sy;
 };
 
 // Returns the byte at a row and column of the window.
 uint8_t ByteGrid::Scaleform_Render_ImgBlurWrapperY_GetPixel(uint32_t row, uint32_t column) const
 {
-    return cells[(row + firstRow) * rowSize + firstColumn + column];
+    return Img[(row + Sy) * Pitch + Sx + column];
 }
 
 // @f4 0x142435100  Scaleform/kernel/SF_RefCount.h:530
 struct Object_142435100
 {
-    uint64_t value; // 0x00
+    uint64_t pObject; // 0x00
 };
 
 // Returns the 64-bit field at offset 0x0.
 uint64_t Scaleform_Ptr_Scaleform_Render_GlyphTextureImage_GetPtr(const Object_142435100* object)
 {
-    return object->value;
+    return object->pObject;
 }
 
 // @f4 0x142435110  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_ContourType {
 struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+    uint64_t pHeap;
+    void* Size;
 };
 
 void* Scaleform_Render_ArrayPaged_GetSize_ContourType(UnkObject* self) {
-    return self->unk08;
+    return self->Size;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_ContourType
 
@@ -4475,35 +4475,35 @@ void* Scaleform_Render_ArrayPaged_GetSize_ContourType(UnkObject* self) {
 namespace ns_Scaleform_ArrayPagedBase_GetSize_GlyphCache {
 struct UnkObject {
     uint64_t unk00;
-    void* unk08;
+    void* Size;
 };
 
 void* Scaleform_ArrayPagedBase_GetSize_GlyphCache(UnkObject* self) {
-    return self->unk08;
+    return self->Size;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_GetSize_GlyphCache
 
 // @f4 0x142435130  Scaleform/render/render_containers.h:531
 namespace ns_Scaleform_Render_ArrayUnsafe_short_GetSize {
 struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+    uint64_t pHeap;
+    void* Size;
 };
 
 void* Scaleform_Render_ArrayUnsafe_short_GetSize(UnkObject* self) {
-    return self->unk08;
+    return self->Size;
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_short_GetSize
 
 // @f4 0x142435140  Scaleform/render/render_containers.h:531
 namespace ns_Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_SortedY_GetSize {
 struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+    uint64_t pHeap;
+    void* Size;
 };
 
 void* Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_SortedY_GetSize(UnkObject* self) {
-    return self->unk08;
+    return self->Size;
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_SortedY_GetSize
 
@@ -4524,19 +4524,19 @@ struct Record_142435160
 {
     int unk00;
     int unk04;
-    int unk08;
+    int RefCount;
     int unk0c;
     int unk10;
     int unk14;
     int unk18;
     int unk1c;
-    int unk20;
+    int Decoder_OneOverMultiplier;
     int unk24;
-    int unk28;
+    int StartingPos;
 };
 int Scaleform_Render_ShapeDataPacked_GetStartingPos_ArrayLH_POD(const Record_142435160* record)
 {
-    return record->unk28;
+    return record->StartingPos;
 }
 
 // @f4 0x142435170  Scaleform/render/render_glyphparam.h:118
@@ -4568,12 +4568,12 @@ struct Scaleform_Render_ShapeDataPacked_GetStrokeStyle_Table
     void Scaleform_Render_ShapeDataPacked_GetStrokeStyle(uint32_t number, void* target);
 
     uint8_t              unk00[0x48];
-    Scaleform_Render_ShapeDataPacked_GetStrokeStyle_Entry* entries; // 0x48
+    Scaleform_Render_ShapeDataPacked_GetStrokeStyle_Entry* StrokeStyles_Data_Data; // 0x48
 };
 
 void Scaleform_Render_ShapeDataPacked_GetStrokeStyle_Table::Scaleform_Render_ShapeDataPacked_GetStrokeStyle(uint32_t number, void* target)
 {
-    Scaleform_Render_StrokeStyleType_operator_assign(target, &entries[number - 1]);
+    Scaleform_Render_StrokeStyleType_operator_assign(target, &StrokeStyles_Data_Data[number - 1]);
 }
 
 // @f4 0x1424351b0  Scaleform/render/render_shapedatapacked.h:437
@@ -4646,11 +4646,11 @@ void Scaleform_Render_StrokeScaler_GetTrianglesI16()
 namespace ns_Scaleform_Render_GlyphFitter_GetUnitsPerPixelY {
 struct GlyphFitter {
     char m_pad_0x0[0x108];
-    int m_value;
+    int UnitsPerPixelY;
     int GetUnitsPerPixelY();
 };
 
-int GlyphFitter::GetUnitsPerPixelY() { return m_value; }
+int GlyphFitter::GetUnitsPerPixelY() { return UnitsPerPixelY; }
 }   // namespace ns_Scaleform_Render_GlyphFitter_GetUnitsPerPixelY
 
 // @f4 0x1424351f0  Scaleform/render/Render_Font.h:355
@@ -4694,43 +4694,43 @@ struct Record_142435270
 {
     int unk00;
     int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
+    int Pitch;
+    int Sx;
+    int Sy;
+    int W;
 };
 int Scaleform_Render_ImgBlurWrapperX_GetWidth(const Record_142435270* record)
 {
-    return record->unk14;
+    return record->W;
 }
 
 // @f4 0x142435280  Scaleform/render/Render_GlyphCache.cpp:1279
 struct Object_142435280
 {
     uint8_t unk00[0x18];
-    uint32_t value; // 0x18
+    uint32_t H; // 0x18
 };
 
 // Returns the 32-bit field at offset 0x18.
 uint32_t Scaleform_Render_ImgBlurWrapperY_GetWidth(const Object_142435280* object)
 {
-    return object->value;
+    return object->H;
 }
 
 // @f4 0x142435290  Scaleform/render/Render_GlyphCache.cpp:1598
 struct Obj_Scaleform_Render_GlyphCache_GlyphFits
 {
     char pad0[0x3c];
-    float scale;        // 0x3c
+    float Param_MaxRasterScale;        // 0x3c
     char pad40[0x84 - 0x40];
-    uint32_t count;     // 0x84
+    uint32_t MaxSlotHeight;     // 0x84
 
     bool Scaleform_Render_GlyphCache_GlyphFits(uint32_t value);
 };
 
 bool Obj_Scaleform_Render_GlyphCache_GlyphFits::Scaleform_Render_GlyphCache_GlyphFits(uint32_t value)
 {
-    return (float)value < (float)count * scale;
+    return (float)value < (float)MaxSlotHeight * Param_MaxRasterScale;
 }
 
 // @f4 0x1424352c0  Scaleform/render/Render_Font.h:307
@@ -4776,8 +4776,8 @@ uint64_t Scaleform_Render_GlyphCache_Initialize(uint64_t self, uint64_t ren, uin
 // @f4 0x142435350  Scaleform/render/render_shapedatapacked.h:426
 struct Scaleform_Render_ShapeDataPacked_IsEmpty_Buffer
 {
-    uint64_t unk00;
-    uint64_t size; // 0x08
+    uint64_t Data_Data;
+    uint64_t Data_Size; // 0x08
 };
 
 // Reasoned: whether there is no buffer (0x10) or it holds no more than the position (0x28).
@@ -4786,14 +4786,14 @@ struct Scaleform_Render_ShapeDataPacked_IsEmpty_Reader
     bool Scaleform_Render_ShapeDataPacked_IsEmpty() const;
 
     uint8_t               unk00[0x10];
-    Scaleform_Render_ShapeDataPacked_IsEmpty_Buffer* buffer; // 0x10
+    Scaleform_Render_ShapeDataPacked_IsEmpty_Buffer* pContainer; // 0x10
     uint8_t               unk18[0x10];
-    uint32_t              position; // 0x28
+    uint32_t              StartingPos; // 0x28
 };
 
 bool Scaleform_Render_ShapeDataPacked_IsEmpty_Reader::Scaleform_Render_ShapeDataPacked_IsEmpty() const
 {
-    if (!buffer || buffer->size <= position)
+    if (!pContainer || pContainer->Data_Size <= StartingPos)
         return true;
     return false;
 }
@@ -4804,13 +4804,13 @@ struct Object_142435370
     bool Scaleform_Render_GlyphShape_IsEmpty() const;
 
     uint8_t unk00[0x68];
-    void* value; // 0x68
+    void* Data_Data_Size; // 0x68
 };
 
 // Compares the field with zero.
 bool Object_142435370::Scaleform_Render_GlyphShape_IsEmpty() const
 {
-    return value == NULL;
+    return Data_Data_Size == NULL;
 }
 
 // @f4 0x142435380  Scaleform/render/Render_MeshKey.h:219
@@ -4834,13 +4834,13 @@ struct MeshKeySet
     int unk1C;
     int unk20;
     int unk24;
-    ListLink meshes;
+    ListLink Meshes;
 };
 
 // True when no mesh is attached to the list.
 bool Scaleform_Render_MeshKeySet_IsEmpty(MeshKeySet* keySet)
 {
-    ListLink* root = &keySet->meshes;
+    ListLink* root = &keySet->Meshes;
     return root->next == root;
 }
 
@@ -4857,7 +4857,7 @@ struct ListRoot_142435390
 struct Data_142435390
 {
     char pad00[0x28];
-    ListRoot_142435390 items;       // 0x28
+    ListRoot_142435390 Meshes;       // 0x28
 };
 
 class Owner_142435390
@@ -4865,14 +4865,14 @@ class Owner_142435390
 public:
     bool Scaleform_Render_MeshKeySetHandle_IsEmpty() const;
 
-    void* vtable;                   // 0x00
-    Data_142435390* volatile data;  // 0x08: replaced by other threads
+    void* pManager;                   // 0x00
+    Data_142435390* volatile pKeySet;  // 0x08: replaced by other threads
 };
 
 // True when there is no data or its item list is empty.
 bool Owner_142435390::Scaleform_Render_MeshKeySetHandle_IsEmpty() const
 {
-    return !data || data->items.IsEmpty();
+    return !pKeySet || pKeySet->Meshes.IsEmpty();
 }
 
 // @f4 0x1424353b0  Scaleform/render/Render_MeshKey.h:150
@@ -4886,7 +4886,7 @@ struct Scaleform_Render_MeshProvider_KeySupport_IsEmpty_Link
 struct Scaleform_Render_MeshProvider_KeySupport_IsEmpty_Data
 {
     uint8_t            unk00[0x28];
-    Scaleform_Render_MeshProvider_KeySupport_IsEmpty_Link list; // 0x28
+    Scaleform_Render_MeshProvider_KeySupport_IsEmpty_Link Meshes; // 0x28
 };
 
 // Reasoned: whether there is no data (0x20) or its list is empty.
@@ -4895,12 +4895,12 @@ struct Scaleform_Render_MeshProvider_KeySupport_IsEmpty_Object
     bool Scaleform_Render_MeshProvider_KeySupport_IsEmpty() const;
 
     uint8_t             unk00[0x20];
-    Scaleform_Render_MeshProvider_KeySupport_IsEmpty_Data* volatile data; // 0x20
+    Scaleform_Render_MeshProvider_KeySupport_IsEmpty_Data* volatile hKeySet_pKeySet; // 0x20
 };
 
 bool Scaleform_Render_MeshProvider_KeySupport_IsEmpty_Object::Scaleform_Render_MeshProvider_KeySupport_IsEmpty() const
 {
-    return !data || data->list.IsEmpty();
+    return !hKeySet_pKeySet || hKeySet_pKeySet->Meshes.IsEmpty();
 }
 
 // @f4 0x1424353d0  Scaleform/kernel/sf_hash.h:158
@@ -4939,18 +4939,18 @@ struct Object_142435480
     void Scaleform_Render_GlyphCache_LogError(const char* format, ...);
 
     uint8_t     unk0000[0x1280];
-    Log_142435480* log; // 0x1280
+    Log_142435480* pLog; // 0x1280
 };
 
 void Object_142435480::Scaleform_Render_GlyphCache_LogError(const char* format, ...)
 {
-    if (log)
+    if (pLog)
     {
         va_list args;
         va_start(args, format);
         Header_142435480 header;
         header.flags = 0x33000;
-        log->LogMessageVarg(&header, format, args);
+        pLog->LogMessageVarg(&header, format, args);
     }
 }
 
@@ -4973,18 +4973,18 @@ struct GlyphCache
     void Scaleform_Render_GlyphCache_LogWarning(const char* format, ...);
 
     uint8_t     unk0000[0x1280];
-    Log* log; // 0x1280
+    Log* pLog; // 0x1280
 };
 
 void GlyphCache::Scaleform_Render_GlyphCache_LogWarning(const char* fmt, ...)
 {
-    if (log)
+    if (pLog)
     {
         va_list args;
         va_start(args, fmt);
         Header_1424354c0 header;
         header.flags = 0x23000;
-        log->LogMessageVarg(&header, fmt, args);
+        pLog->LogMessageVarg(&header, fmt, args);
     }
 }
 }   // namespace ns_Scaleform_Render_GlyphCache_LogWarning
@@ -4992,48 +4992,48 @@ void GlyphCache::Scaleform_Render_GlyphCache_LogWarning(const char* fmt, ...)
 // @f4 0x142435500  Scaleform/render/Render_GlyphCache.cpp:126
 struct Cls_142435500 {
     uint8_t unk00[0x4];
-    uint32_t state;
+    uint32_t Method;
     uint8_t unk08[0x18];
     void* ptr20;
     uint8_t unk28[0x8];
-    void* result30;
+    void* Data_pPlanes;
     uint8_t unk38[0x28];
-    void* obj60;
-    void* obj68;
+    void* pRawImg;
+    void* pTexImg;
     uint8_t unk70[0x8];
-    uint8_t flag78;
+    uint8_t Mapped;
 };
 
 extern "C" void* Scaleform_Render_GlyphTextureMapper_Map(Cls_142435500* self)
 {
-    uint32_t state = self->state;
+    uint32_t state = self->Method;
     if (state != 0) {
         if (state == 2) {
-            if (self->flag78 == 0) {
-                void* obj = self->obj60;
+            if (self->Mapped == 0) {
+                void* obj = self->pRawImg;
                 void** vtable = *reinterpret_cast<void***>(obj);
                 typedef bool (*Fn)(void*, void*, uint32_t, uint32_t);
                 bool ok = reinterpret_cast<Fn>(vtable[0x88 / 8])(obj, &self->ptr20, 0, 0);
                 if (!ok) {
                     return nullptr;
                 }
-                self->flag78 = 1;
+                self->Mapped = 1;
             }
-            return self->result30;
+            return self->Data_pPlanes;
         }
         return nullptr;
     }
-    if (self->flag78 == 0) {
-        void* obj = self->obj68;
+    if (self->Mapped == 0) {
+        void* obj = self->pTexImg;
         void** vtable = *reinterpret_cast<void***>(obj);
         typedef bool (*Fn)(void*, void*, uint32_t, uint32_t);
         bool ok = reinterpret_cast<Fn>(vtable[0x88 / 8])(obj, &self->ptr20, 0, 1);
         if (!ok) {
             return nullptr;
         }
-        self->flag78 = 1;
+        self->Mapped = 1;
     }
-    return self->result30;
+    return self->Data_pPlanes;
 }
 
 // @f4 0x142435560  Scaleform/render/Render_GlyphCache.cpp:443
@@ -5043,7 +5043,7 @@ struct GlyphCache;
 struct GlyphCache
 {
     uint8_t pad0[0x1098];
-    unsigned char m1098; // +0x1098
+    unsigned char Queue[0x148]; // +0x1098
     void MergeCacheSlots();
 };
 
@@ -5051,7 +5051,7 @@ void Scaleform_Render_GlyphQueue_MergeEmptySlots(void*);
 
 void GlyphCache::MergeCacheSlots()
 {
-    Scaleform_Render_GlyphQueue_MergeEmptySlots(&m1098);
+    Scaleform_Render_GlyphQueue_MergeEmptySlots(Queue);
 }
 }   // namespace ns_Scaleform_Render_GlyphCache_MergeCacheSlots
 
@@ -5143,7 +5143,7 @@ struct GlyphCache;
 struct GlyphCache
 {
     uint8_t pad0[0x1098];
-    unsigned char m1098; // +0x1098
+    unsigned char Queue[0x148]; // +0x1098
     void PrintMemStats();
 };
 
@@ -5151,46 +5151,46 @@ void Scaleform_Render_GlyphQueue_PrintMemStats(void*);
 
 void GlyphCache::PrintMemStats()
 {
-    Scaleform_Render_GlyphQueue_PrintMemStats(&m1098);
+    Scaleform_Render_GlyphQueue_PrintMemStats(Queue);
 }
 }   // namespace ns_Scaleform_Render_GlyphCache_PrintMemStats
 
 // @f4 0x1424355e0  Scaleform/kernel/sf_arraypaged.h:181
 namespace ns_Scaleform_ArrayPagedBase_PushBack_GlyphCache {
 struct RecordEntry_1424355e0 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
+    uint32_t SrcX;
+    uint32_t SrcY;
+    uint32_t DstX;
+    uint32_t DstY;
+    uint32_t w;
+    uint32_t h;
+    uint32_t TextureId;
 };
 
 struct UpdateRect {
     RecordEntry_1424355e0 entries[64];
 };
 
-struct RecordBuffer_1424355e0 {
+struct Scaleform_ArrayPagedBase {
     uint64_t unk00;
-    uint64_t count;
-    uint64_t blockCapacity;
-    uint64_t unk18;
-    UpdateRect** blocks;
+    uint64_t Size;
+    uint64_t NumPages;
+    uint64_t MaxPages;
+    UpdateRect** Pages;
 };
 
-extern "C" void Scaleform_ArrayPagedBase_allocatePage_GlyphCache(RecordBuffer_1424355e0* buffer, uint64_t blockIndex);
+extern "C" void Scaleform_ArrayPagedBase_allocatePage_GlyphCache(Scaleform_ArrayPagedBase* buffer, uint64_t blockIndex);
 
-void Scaleform_ArrayPagedBase_PushBack_GlyphCache(RecordBuffer_1424355e0* buffer, const RecordEntry_1424355e0* val)
+void Scaleform_ArrayPagedBase_PushBack_GlyphCache(Scaleform_ArrayPagedBase* buffer, const RecordEntry_1424355e0* val)
 {
-    uint64_t blockIndex = buffer->count >> 6;
-    if (blockIndex >= buffer->blockCapacity)
+    uint64_t blockIndex = buffer->Size >> 6;
+    if (blockIndex >= buffer->NumPages)
         Scaleform_ArrayPagedBase_allocatePage_GlyphCache(buffer, blockIndex);
 
-    UpdateRect* block = buffer->blocks[blockIndex];
-    RecordEntry_1424355e0* slot = &block->entries[buffer->count & 0x3f];
+    UpdateRect* block = buffer->Pages[blockIndex];
+    RecordEntry_1424355e0* slot = &block->entries[buffer->Size & 0x3f];
     *slot = *val;
-    buffer->count++;
+    buffer->Size++;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_PushBack_GlyphCache
 
@@ -6455,7 +6455,7 @@ struct GlyphParam
 struct GlyphNode
 {
     char   pad0[0x38];
-    SInt16 OriginX, OriginY;
+    SInt16 Origin_x, Origin_y;
     float  Scale;
 };
 
@@ -6464,7 +6464,7 @@ struct GlyphRunData
     char  pad0[0x70];
     float NomHeight;
     char  pad1[0x90 - 0x74];
-    float GlyphBoundsX1, GlyphBoundsY1, GlyphBoundsX2, GlyphBoundsY2;
+    float GlyphBounds_x1, GlyphBounds_y1, GlyphBounds_x2, GlyphBounds_y2;
     char  pad2[0xe0 - 0xa0];
     float    HeightRatio;
     unsigned HintedNomHeight;
@@ -6479,7 +6479,7 @@ public:
     char  pad0[0x38 - 8];
     float Gamma2;
     char  pad1[0x288 - 0x3c];
-    UPInt NumScanlines;
+    UPInt SortedYs_Size;
     char  pad2[0x2a8 - 0x290];
     int   MinX, MinY, MaxX, MaxY;
     bool Scaleform_Render_Rasterizer_SetGamma2(float g);
@@ -6489,7 +6489,7 @@ public:
     int  GetMinY() const { return MinY; }
     int  GetMaxX() const { return MaxX; }
     int  GetMaxY() const { return MaxY; }
-    UPInt GetNumScanlines() const { return NumScanlines; }
+    UPInt GetNumScanlines() const { return SortedYs_Size; }
     bool Scaleform_Render_Rasterizer_SortCells();
     void Scaleform_Render_Rasterizer_SweepScanline(unsigned scanline, unsigned char* raster, unsigned numChannels, int gammaIdx) const;
     inline void SetGamma2(float g) { Scaleform_Render_Rasterizer_SetGamma2(g); }
@@ -6585,8 +6585,8 @@ GlyphNode* GlyphCache::RasterizeShadow(GlyphRunData& data, TextMeshProvider* tm,
     float rasterScale = 1;
     float vectorScale = gp.GetFontSize() / (data.HintedNomHeight ? (float)data.HintedNomHeight : data.NomHeight);
 
-    float y1 = data.GlyphBoundsY1;
-    float y2 = data.GlyphBoundsY2;
+    float y1 = data.GlyphBounds_y1;
+    float y2 = data.GlyphBounds_y2;
 
     if (y1 >= y2)
         y1 = y2 = 0;
@@ -6640,8 +6640,8 @@ GlyphNode* GlyphCache::RasterizeShadow(GlyphRunData& data, TextMeshProvider* tm,
         return 0;
     }
 
-    node->OriginX = SInt16(imgX1 * 16);
-    node->OriginY = SInt16(imgY1 * 16);
+    node->Origin_x = SInt16(imgX1 * 16);
+    node->Origin_y = SInt16(imgY1 * 16);
     node->Scale = rasterScale;
 
     RasterData.Resize(imgW * imgH);
@@ -6776,7 +6776,7 @@ namespace Scaleform
         public:
             unsigned ReadEdge(unsigned pos, int* data) const;
 
-            const ContainerType* pData;   // 00
+            const ContainerType* Data;   // 00
         };
 
         // src: PC_PDB_2019 (Scaleform::Render::ShapeDataPackedDecoder)
@@ -6928,39 +6928,39 @@ template<class ContainerType>
 class PathDataDecoder : public PathDataPackerTypes
 {
 public:
-    PathDataDecoder(const ContainerType& data) : pData(&data) {}
+    PathDataDecoder(const ContainerType& data) : Data(&data) {}
 
     char ReadChar(unsigned pos) const
     {
-        return (char)pData->ValueAt(pos);
+        return (char)Data->ValueAt(pos);
     }
 
     float ReadFloat(unsigned pos) const
     {
         float v = 0;
         UInt8* p = (UInt8*)&v;
-        p[0] = pData->ValueAt(pos+0);
-        p[1] = pData->ValueAt(pos+1);
-        p[2] = pData->ValueAt(pos+2);
-        p[3] = pData->ValueAt(pos+3);
+        p[0] = Data->ValueAt(pos+0);
+        p[1] = Data->ValueAt(pos+1);
+        p[2] = Data->ValueAt(pos+2);
+        p[3] = Data->ValueAt(pos+3);
         return v;
     }
 
     unsigned ReadUInt15(unsigned pos, unsigned* v) const
     {
-        unsigned t = UInt8(pData->ValueAt(pos));
+        unsigned t = UInt8(Data->ValueAt(pos));
         if (!(t & 1))
         {
             *v = t >> 1;
             return 1;
         }
-        *v = (t >> 1) | (pData->ValueAt(pos+1) << 7);
+        *v = (t >> 1) | (Data->ValueAt(pos+1) << 7);
         return 2;
     }
 
     unsigned ReadUInt30(unsigned pos, unsigned* v) const
     {
-        unsigned t = UInt8(pData->ValueAt(pos));
+        unsigned t = UInt8(Data->ValueAt(pos));
         switch(t & 3)
         {
         case 0:
@@ -6969,26 +6969,26 @@ public:
 
         case 1:
             t  = t >> 2;
-            *v = t | (pData->ValueAt(pos+1) << 6);
+            *v = t | (Data->ValueAt(pos+1) << 6);
             return 2;
 
         case 2:
             t  = t >> 2;
-            t  = t | (pData->ValueAt(pos+1) << 6);
-            *v = t | (pData->ValueAt(pos+2) << 14);
+            t  = t | (Data->ValueAt(pos+1) << 6);
+            *v = t | (Data->ValueAt(pos+2) << 14);
             return 3;
         }
         t  = t >> 2;
-        t  = t | (pData->ValueAt(pos+1) << 6);
-        t  = t | (pData->ValueAt(pos+2) << 14);
-        *v = t | (pData->ValueAt(pos+3) << 22);
+        t  = t | (Data->ValueAt(pos+1) << 6);
+        t  = t | (Data->ValueAt(pos+2) << 14);
+        *v = t | (Data->ValueAt(pos+3) << 22);
         return 4;
     }
 
     unsigned ReadSInt30(unsigned pos, int* v) const;
 
 private:
-    const ContainerType* pData;
+    const ContainerType* Data;
 };
 
 // Packed shape data: a byte container plus the multiplier that turns the
@@ -7083,12 +7083,12 @@ unsigned PathDataDecoder<ArrayLH_POD<unsigned char, 2, ArrayDefaultPolicy> >::Re
 }   // namespace ns_Scaleform_Render_PathDataDecoder_ReadRawEdge_ArrayLH_POD
 
 // @f4 0x142436b00  Scaleform/render/render_pathdatapacker.h:808
-struct Buf { const signed char* data; };
-struct Reader { Buf* buf; };
+struct Buf { const signed char* Data_Data; };
+struct Reader { Buf* Data; };
 
 int Scaleform_Render_PathDataDecoder_ReadSInt30(Reader* self, uint32_t pos, int* out)
 {
-    const signed char* d = self->buf->data;
+    const signed char* d = self->Data->Data_Data;
     int value = d[pos];
     int tag = value & 3;
     value >>= 2;
@@ -7296,14 +7296,14 @@ void ArrayDataBase<float, AllocatorLH_POD<float, 2>, ArrayDefaultPolicy>::Reserv
 namespace ns_Scaleform_ArrayUnsafeBase_Reserve_Texture {
 // The two head fields of a record block: its storage and its live count.
 struct BlockSpan {
-    void *data;
-    size_t count;
+    void *Data;
+    size_t Size;
 };
 
 // A growable block of fixed-size records.
-struct RecordBlock {
+struct Scaleform_ArrayUnsafeBase {
     BlockSpan span;
-    size_t capacity;
+    size_t Capacity;
 
     // src: reasoned name (replaces the storage when the requested count grows)
     void SetCapacity(size_t minCount, size_t extraCount);
@@ -7326,30 +7326,30 @@ public:
     virtual void vt11() = 0;
     virtual void Free(void *block) = 0;
     virtual void vt13() = 0;
-    virtual void *AllocAutoHeap(RecordBlock *owner, size_t bytes, int *type) = 0;
+    virtual void *AllocAutoHeap(Scaleform_ArrayUnsafeBase *owner, size_t bytes, int *type) = 0;
 };
 
 extern MemoryHeap *Scaleform_Memory_pGlobalHeap;
 
 // Scaleform_ArrayUnsafeBase_Reserve_Texture: replaces the block when minCount exceeds the capacity, then
 // clears the live count.
-void RecordBlock::SetCapacity(size_t cap, size_t extraTail)
+void Scaleform_ArrayUnsafeBase::SetCapacity(size_t cap, size_t extraTail)
 {
-    if (cap > this->capacity) {
-        Scaleform_Memory_pGlobalHeap->Free(this->span.data);
+    if (cap > this->Capacity) {
+        Scaleform_Memory_pGlobalHeap->Free(this->span.Data);
         size_t total = cap + extraTail;
-        this->capacity = total;
+        this->Capacity = total;
         if (total != 0) {
             int type = 2;
             void *block = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, total * 0x38, &type);
-            this->span.count = 0;
-            this->span.data = block;
+            this->span.Size = 0;
+            this->span.Data = block;
         } else {
             memset(&this->span, 0, sizeof(this->span));
         }
         return;
     }
-    this->span.count = 0;
+    this->span.Size = 0;
 }
 }   // namespace ns_Scaleform_ArrayUnsafeBase_Reserve_Texture
 
@@ -7357,31 +7357,31 @@ void RecordBlock::SetCapacity(size_t cap, size_t extraTail)
 namespace ns_Scaleform_ArrayData_Resize_float_AllocatorLH_POD {
 extern "C" void Scaleform_ArrayDataBase_Reserve_float_AllocatorLH_POD(void* self, void* param_rdx, uint64_t param_r8);
 
-struct Scaleform_ArrayData_Resize_UserDataState_Struct
+struct Scaleform_ArrayData_float_Scaleform_AllocatorLH_POD_float_2
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Data;
+    uint64_t Size;
+    uint64_t Policy;
 };
 
-extern "C" void Scaleform_ArrayData_Resize_float_AllocatorLH_POD(Scaleform_ArrayData_Resize_UserDataState_Struct* self, uint64_t newSize)
+extern "C" void Scaleform_ArrayData_Resize_float_AllocatorLH_POD(Scaleform_ArrayData_float_Scaleform_AllocatorLH_POD_float_2* self, uint64_t newSize)
 {
-    if (newSize < self->unk08)
+    if (newSize < self->Size)
     {
-        if (newSize < (self->unk10 >> 1))
+        if (newSize < (self->Policy >> 1))
         {
             Scaleform_ArrayDataBase_Reserve_float_AllocatorLH_POD(self, self, newSize);
-            self->unk08 = newSize;
+            self->Size = newSize;
             return;
         }
     }
-    else if (newSize > self->unk10)
+    else if (newSize > self->Policy)
     {
         Scaleform_ArrayDataBase_Reserve_float_AllocatorLH_POD(self, self, newSize + (newSize >> 2));
-        self->unk08 = newSize;
+        self->Size = newSize;
         return;
     }
-    self->unk08 = newSize;
+    self->Size = newSize;
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_float_AllocatorLH_POD
 
@@ -7412,7 +7412,7 @@ struct ArrayDefaultPolicy {
     unsigned __int64 Capacity;
 };
 
-struct FloatArrayData {
+struct Scaleform_ArrayDataBase_float_Scaleform_AllocatorLH_POD_float_2 {
     float* Data;
     unsigned __int64 Size;
     ArrayDefaultPolicy Policy;
@@ -7420,9 +7420,9 @@ struct FloatArrayData {
     void Scaleform_ArrayDataBase_ResizeNoConstruct_float_AllocatorLH_POD(const void* pheapAddr, unsigned __int64 newSize);
 };
 
-void Scaleform_ArrayDataBase_Reserve_float_AllocatorLH_POD(FloatArrayData* pArray, const void* pheapAddr, unsigned __int64 newCapacity);
+void Scaleform_ArrayDataBase_Reserve_float_AllocatorLH_POD(Scaleform_ArrayDataBase_float_Scaleform_AllocatorLH_POD_float_2* pArray, const void* pheapAddr, unsigned __int64 newCapacity);
 
-void FloatArrayData::Scaleform_ArrayDataBase_ResizeNoConstruct_float_AllocatorLH_POD(const void* pheapAddr, unsigned __int64 newSize)
+void Scaleform_ArrayDataBase_float_Scaleform_AllocatorLH_POD_float_2::Scaleform_ArrayDataBase_ResizeNoConstruct_float_AllocatorLH_POD(const void* pheapAddr, unsigned __int64 newSize)
 {
     unsigned __int64 originalSize = newSize;
     unsigned __int64 reserveSize = newSize;
@@ -7568,7 +7568,7 @@ extern uint32_t FontSizeRamp_1[];
 struct GlyphCache
 {
     char pad00[0x12b0];
-    uint8_t indices[256];       // 0x12b0
+    uint8_t FontSizeMap[256];       // 0x12b0
 
     float Scaleform_Render_GlyphCache_SnapShadowSizeToRamp(float position);
 };
@@ -7578,7 +7578,7 @@ float GlyphCache::Scaleform_Render_GlyphCache_SnapShadowSizeToRamp(float screenS
     uint32_t index = (uint32_t)floorf(screenSize);
     uint32_t value = 0xff;
     if (index <= 0xff)
-        value = FontSizeRamp_1[indices[index]];
+        value = FontSizeRamp_1[FontSizeMap[index]];
     return (float)value;
 }
 }   // namespace ns_Scaleform_Render_GlyphCache_SnapShadowSizeToRamp
@@ -7649,9 +7649,9 @@ public:
     };
     struct TextureSlot
     {
-        bool Dirty;               // +0x00 (+0x98)
+        bool Valid;               // +0x00 (+0x98)
         char pad01[0x7b];
-        unsigned int NumGlyphs;   // +0x7c (+0x114)
+        unsigned int NumGlyphsToUpdate;   // +0x7c (+0x114)
     };
 
     void TextureLost(unsigned int textureId, unsigned int reason);
@@ -7673,8 +7673,8 @@ void GlyphCache::TextureLost(unsigned int textureId, unsigned int reason)
             GlyphsToUpdate[j++] = GlyphsToUpdate[i];
     }
     GlyphsToUpdate.CutAt(j);
-    Textures[textureId].Dirty = false;
-    Textures[textureId].NumGlyphs = 0;
+    Textures[textureId].Valid = false;
+    Textures[textureId].NumGlyphsToUpdate = 0;
 }
 
 } }
@@ -7687,8 +7687,8 @@ struct GlyphTextureImage;
 struct GlyphTextureImage
 {
 	char pad00[0x38];
-	unsigned __int64 u38;
-	unsigned int u40;
+	unsigned __int64 pCache;
+	unsigned int TextureId;
 };
 
 void Scaleform_Render_Image_releaseTexture();
@@ -7697,7 +7697,7 @@ void Scaleform_Render_GlyphCache_TextureLost(unsigned __int64, unsigned int, uns
 void Scaleform_Render_GlyphTextureImage_TextureLost(GlyphTextureImage* apThis, unsigned int reason)
 {
 	Scaleform_Render_Image_releaseTexture();
-	Scaleform_Render_GlyphCache_TextureLost(apThis->u38, apThis->u40, (unsigned int)reason);
+	Scaleform_Render_GlyphCache_TextureLost(apThis->pCache, apThis->TextureId, (unsigned int)reason);
 }
 }   // namespace ns_Scaleform_Render_GlyphTextureImage_TextureLost
 
@@ -7742,10 +7742,10 @@ struct GlyphTextureMapper {
 
     bool Valid;
     UpdateMethod Method;
-    TextureManager* pTextureManager;
+    TextureManager* pTexMan;
     unsigned char mappingState[0x50];
-    Image* pRawImage;
-    Image* pTextureImage;
+    Image* pRawImg;
+    Image* pTexImg;
     void* pFill;
     bool Mapped;
 
@@ -7755,13 +7755,13 @@ struct GlyphTextureMapper {
         case MapTexture:
             if (!Mapped)
                 return;
-            pTextureImage->Unmap();
+            pTexImg->Unmap();
             break;
         case WholeImage:
             if (!Mapped)
                 return;
-            pRawImage->Unmap();
-            pRawImage->GetTexture(pTextureManager)->Update();
+            pRawImg->Unmap();
+            pRawImg->GetTexture(pTexMan)->Update();
             break;
         default:
             return;
@@ -7782,17 +7782,17 @@ public:
 
 class GlyphCache : public GlyphCacheOwner, public GlyphBufferCache {
     unsigned char cacheParams[0x68];
-    unsigned TextureCount;
+    unsigned MaxNumTextures;
     unsigned char textureState[0x14];
     GlyphTextureMapper Textures[32];
-    unsigned char updateState[0x148];
+    unsigned char Queue[0x148];
     GlyphTextureMapper::UpdateMethod Method;
     unsigned char packingState[0x94];
     struct CacheLock {
-        unsigned char queueState[0x10];
-        unsigned Flags;
+        unsigned char pCaches[0x10];
+        unsigned LockFlags;
         enum { GlyphCacheLocked = 2 };
-    }* pCacheLock;
+    }* pRQCaches;
 
     void partialUpdateTextures();
 
@@ -7805,9 +7805,9 @@ void GlyphCache::UnlockBuffers()
 {
     if (Method == GlyphTextureMapper::PartialUpdate)
         partialUpdateTextures();
-    for (unsigned index = 0; index < TextureCount; ++index)
+    for (unsigned index = 0; index < MaxNumTextures; ++index)
         Textures[index].Unmap();
-    pCacheLock->Flags &= ~CacheLock::GlyphCacheLocked;
+    pRQCaches->LockFlags &= ~CacheLock::GlyphCacheLocked;
 }
 }
 }
@@ -8367,22 +8367,22 @@ struct List {
 struct GlyphCache {
     uint8_t pad0[0x1098];
     uint8_t f1098[0x1a8];
-    List list1;
-    List list2;
+    List TextInUse;
+    List TextInPin;
     void UnpinAllSlots();
 };
 
 // Unpins all cached glyph slots and clears both pinned slot lists.
 // src: PC_PDB_2019 0x1424374c0
 void GlyphCache::UnpinAllSlots() {
-    for (Slot* s = list1.pNext; s != list1.GetNull(); s = s->pNext) {
+    for (Slot* s = TextInUse.pNext; s != TextInUse.GetNull(); s = s->pNext) {
         s->flags &= ~6u;
     }
-    for (Slot* s = list2.pNext; s != list2.GetNull(); s = s->pNext) {
+    for (Slot* s = TextInPin.pNext; s != TextInPin.GetNull(); s = s->pNext) {
         s->flags &= ~6u;
     }
-    list1.Clear();
-    list2.Clear();
+    TextInUse.Clear();
+    TextInPin.Clear();
     Scaleform_Render_GlyphQueue_UnpinAllSlots(f1098);
 }
 }   // namespace ns_Scaleform_Render_GlyphCache_UnpinAllSlots
@@ -8528,8 +8528,8 @@ namespace Scaleform
 		int32_t Scaleform_Render_TextMeshProvider_GetMeshUseStatus();  // use state
 		void Scaleform_Render_TextMeshProvider_UnpinSlots();      // release resources
 
-		uint64_t unk18;  // 18
-		uint32_t flags;  // 20
+		uint64_t pCache;  // 18
+		uint32_t Flags;  // 20
 	};
 
 	// src: reasoned - drops every cached entry whose state is below 4; true when any was removed.
@@ -8539,17 +8539,17 @@ namespace Scaleform
 		bool Scaleform_Render_GlyphCache_UpdatePinList();
 
 		uint8_t           unk0000[0x1250];
-		List<CachedEntry> entries;  // 1250
+		List<CachedEntry> TextInPin;  // 1250
 	};
 
 	bool EntryCache::Scaleform_Render_GlyphCache_UpdatePinList()
 	{
 		bool removed = false;
-		CachedEntry* entry = entries.GetFirst();
-		while (!entries.IsNull(entry)) {
+		CachedEntry* entry = TextInPin.GetFirst();
+		while (!TextInPin.IsNull(entry)) {
 			CachedEntry* next = entry->pNext;
 			if (entry->Scaleform_Render_TextMeshProvider_GetMeshUseStatus() < 4) {
-				entry->flags &= ~4u;
+				entry->Flags &= ~4u;
 				entry->Scaleform_Render_TextMeshProvider_UnpinSlots();
 				List<CachedEntry>::Remove(entry);
 				removed = true;
@@ -8565,22 +8565,22 @@ namespace Scaleform
 namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_GlyphCache {
 extern "C" void Scaleform_ArrayPagedBase_allocatePage_GlyphCache(void* self, uint64_t index);
 
-struct Scaleform_ArrayPagedBase_acquireDataPtr_GlyphCache_Struct {
+struct Scaleform_ArrayPagedBase {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t* unk20;
+    uint64_t Size;
+    uint64_t NumPages;
+    uint64_t MaxPages;
+    uint64_t* Pages;
 };
 
-extern "C" void* Scaleform_ArrayPagedBase_acquireDataPtr_GlyphCache(Scaleform_ArrayPagedBase_acquireDataPtr_GlyphCache_Struct* self)
+extern "C" void* Scaleform_ArrayPagedBase_acquireDataPtr_GlyphCache(Scaleform_ArrayPagedBase* self)
 {
-    uint64_t index = self->unk08 >> 6;
-    if (index >= self->unk10) {
+    uint64_t index = self->Size >> 6;
+    if (index >= self->NumPages) {
         Scaleform_ArrayPagedBase_allocatePage_GlyphCache(self, index);
     }
-    uint64_t offset = (self->unk08 & 0x3F) * 0x1C;
-    return reinterpret_cast<uint8_t*>(self->unk20[index]) + offset;
+    uint64_t offset = (self->Size & 0x3F) * 0x1C;
+    return reinterpret_cast<uint8_t*>(self->Pages[index]) + offset;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_GlyphCache
 
@@ -8723,20 +8723,20 @@ struct GlyphCache {
     bool Scaleform_Render_GlyphCache_checkInitialization();
 
     uint8_t unk00[0x60];
-    HAL* check;
+    HAL* pRenderer;
     uint8_t unk68[0x1270 - 0x68];
-    void* resource;
+    void* pFontHandleManager;
 };
 
 // Creates the resource once its source is ready; true when it exists.
 bool GlyphCache::Scaleform_Render_GlyphCache_checkInitialization() {
-    if (!resource) {
-        if (!check || !check->IsInitialized()) {
+    if (!pFontHandleManager) {
+        if (!pRenderer || !pRenderer->IsInitialized()) {
             return false;
         }
         Scaleform_Render_GlyphCache_initialize(this);
     }
-    return resource != 0;
+    return pFontHandleManager != 0;
 }
 }   // namespace ns_Scaleform_Render_GlyphCache_checkInitialization
 
@@ -8777,21 +8777,21 @@ typedef short SInt16;
 template<class T> class ArrayLH_POD
 {
 public:
-    T*    Data;
-    UPInt Size;
-    UPInt Policy;
+    T*    Data_Data;
+    UPInt Data_Size;
+    UPInt Data_Policy;
 
     void Scaleform_ArrayData_Resize_uchar_AllocatorLH_POD(UPInt newSize);
 
-    UPInt GetSize() const { return Size; }
+    UPInt GetSize() const { return Data_Size; }
     void Resize(UPInt newSize) { Scaleform_ArrayData_Resize_uchar_AllocatorLH_POD(newSize); }
-    T& operator[](UPInt index) { return Data[index]; }
-    const T& operator[](UPInt index) const { return Data[index]; }
+    T& operator[](UPInt index) { return Data_Data[index]; }
+    const T& operator[](UPInt index) const { return Data_Data[index]; }
     const ArrayLH_POD& operator=(const ArrayLH_POD& a)
     {
         Resize(a.GetSize());
-        for (UPInt i = 0; i < Size; i++)
-            *(Data + i) = a[i];
+        for (UPInt i = 0; i < Data_Size; i++)
+            *(Data_Data + i) = a[i];
         return *this;
     }
 };
@@ -9037,11 +9037,11 @@ GlyphNode* GlyphCache::createShadowFromRaster(GlyphRunData& data, TextMeshProvid
 // @f4 0x142439520  Scaleform/kernel/sf_listalloc.h:180
 namespace ns_Scaleform_ListAllocBase_freeMem_GlyphNode {
 struct PageType { char pad00[0x1fc0]; PageType* pNext; };   // the members used here
-struct ListAllocBase_GlyphNode { PageType* FirstPage; };   // the members used here
+struct Scaleform_ListAllocBase { PageType* FirstPage; };   // the members used here
 
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
-extern "C" void Scaleform_ListAllocBase_freeMem_GlyphNode(ListAllocBase_GlyphNode* self)
+extern "C" void Scaleform_ListAllocBase_freeMem_GlyphNode(Scaleform_ListAllocBase* self)
 {
     PageType* node = self->FirstPage;
     if (node != nullptr) {
@@ -9060,11 +9060,11 @@ extern "C" void Scaleform_ListAllocBase_freeMem_GlyphNode(ListAllocBase_GlyphNod
 
 // @f4 0x142439560  Scaleform/kernel/sf_listalloc.h:180
 namespace ns_Scaleform_ListAllocBase_freeMem_GlyphSlot {
-struct ListAllocBase_GlyphSlot { layout::ListAllocBase_PageType* FirstPage; };   // the members used here
+struct Scaleform_ListAllocBase { layout::ListAllocBase_PageType* FirstPage; };   // the members used here
 
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
-extern "C" void Scaleform_ListAllocBase_freeMem_GlyphSlot(ListAllocBase_GlyphSlot* self)
+extern "C" void Scaleform_ListAllocBase_freeMem_GlyphSlot(Scaleform_ListAllocBase* self)
 {
     layout::ListAllocBase_PageType* node = self->FirstPage;
     if (node != nullptr) {
@@ -9086,7 +9086,7 @@ namespace ns_Scaleform_ListAllocBase_freeMem_TextNotifier {
 struct Node
 {
     uint8_t unknown000[0xfe0];
-    Node* next;
+    Node* pNext;
 };
 
 struct MemoryHeap
@@ -9117,7 +9117,7 @@ void Scaleform_ListAllocBase_freeMem_TextNotifier(Node** object)
     do
     {
         MemoryHeap* iface = Scaleform_Memory_pGlobalHeap;
-        next = current->next;
+        next = current->pNext;
         iface->Free(current);
         current = next;
     } while (next != NULL);
@@ -9356,9 +9356,9 @@ namespace ns_Scaleform_Render_GlyphCache_recursiveBlur {
 struct Surface;
 struct FilterBuffer
 {
-    void* data;
-    size_t capacity;
-    size_t size;
+    void* Data_Data;
+    size_t Data_Size;
+    size_t Data_Policy;
 };
 
 struct GlyphCache
@@ -9371,12 +9371,12 @@ struct GlyphCache
 
 struct FilterRegion
 {
-    Surface* surface;
-    int32_t rowStride;
-    int32_t pixelStride;
-    int32_t channelCount;
-    int32_t width;
-    int32_t height;
+    Surface* Img;
+    int32_t Pitch;
+    int32_t Sx;
+    int32_t Sy;
+    int32_t W;
+    int32_t H;
 };
 
 void Scaleform_Render_RecursiveBlur_ImgBlurWrapperX(const FilterRegion& region, float radius, FilterBuffer* coefficients, FilterBuffer* scratch);
@@ -9421,26 +9421,26 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern uint8_t Scaleform_Alg_UpperBit(uintptr_t v);
 
 struct MeshProvider_RCImpl { virtual void v0(); virtual void AddRef(); virtual void Release(); };
-struct VGS {
+struct Scaleform_Render_VectorGlyphShape {
     uint8_t unk00[0x10];
     MeshProvider_RCImpl refBase;
     uint8_t unk18[0x20];
-    uint64_t f38;
-    uint16_t f40;
-    uint8_t f42;
-    uint8_t f43;
-    uint16_t f44;
-    uint16_t f46;
+    uint64_t Key_pFont;
+    uint16_t Key_GlyphIndex;
+    uint8_t Key_HintedVector;
+    uint8_t Key_HintedRaster;
+    uint16_t Key_Flags;
+    uint16_t Key_Outline;
 };
-struct Val { VGS* pObject; };
-__forceinline uintptr_t HashVgs(VGS* p) {
-    return p->f38 ^ (p->f38 >> 6) ^ (uintptr_t)p->f40 ^ (uintptr_t)p->f42 ^ (uintptr_t)p->f43 ^ (uintptr_t)p->f44 ^ (uintptr_t)p->f46;
+struct Scaleform_Ptr_Scaleform_Render_VectorGlyphShape { Scaleform_Render_VectorGlyphShape* pObject; };
+__forceinline uintptr_t HashVgs(Scaleform_Render_VectorGlyphShape* p) {
+    return p->Key_pFont ^ (p->Key_pFont >> 6) ^ (uintptr_t)p->Key_GlyphIndex ^ (uintptr_t)p->Key_HintedVector ^ (uintptr_t)p->Key_HintedRaster ^ (uintptr_t)p->Key_Flags ^ (uintptr_t)p->Key_Outline;
 }
 
 struct Entry {
     intptr_t NextInChain;
     uintptr_t CachedHash;
-    Val Value;
+    Scaleform_Ptr_Scaleform_Render_VectorGlyphShape Value;
 
     __forceinline bool IsEmpty() const { return NextInChain == -2; }
     __forceinline void Clear() {
@@ -9459,7 +9459,7 @@ struct HashSetBase {
 };
 
 extern void Scaleform_HashSetBase_Clear_VectorGlyphShape(HashSetBase* self);
-extern void Scaleform_HashSetBase_add_VectorGlyphShape(HashSetBase* self, void* pmemAddr, const Val& key, uintptr_t hashValue);
+extern void Scaleform_HashSetBase_add_VectorGlyphShape(HashSetBase* self, void* pmemAddr, const Scaleform_Ptr_Scaleform_Render_VectorGlyphShape& key, uintptr_t hashValue);
 
 // src: PC_PDB_2019 0x14243a600
 void HashSetBase::setRawCapacity(void* pheapAddr, uintptr_t newSize) {

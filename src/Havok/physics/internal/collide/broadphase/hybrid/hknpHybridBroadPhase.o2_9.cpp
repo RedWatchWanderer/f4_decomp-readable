@@ -29,8 +29,8 @@ public:
 private:
     unsigned char m_broadPhaseState[0x70];
     hkBitField m_dirtyBodies;
-    uint32_t m_minDirtyBody;
-    uint32_t m_maxDirtyBody;
+    uint32_t m_minDirtyBodiesBit;
+    uint32_t m_maxDirtyBodiesBit;
 };
 
 void hknpHybridBroadPhase::markBodiesDirty(hknpBodyId* ids, int numIds)
@@ -41,8 +41,8 @@ void hknpHybridBroadPhase::markBodiesDirty(hknpBodyId* ids, int numIds)
             hkBitFieldBase_setSizeAndFill(&m_dirtyBodies, 0, (ids[index].m_value + 32) & ~31u, 0);
 
         m_dirtyBodies.set(ids[index].m_value);
-        m_minDirtyBody = m_minDirtyBody < ids[index].m_value ? m_minDirtyBody : ids[index].m_value;
-        m_maxDirtyBody = m_maxDirtyBody > ids[index].m_value ? m_maxDirtyBody : ids[index].m_value;
+        m_minDirtyBodiesBit = m_minDirtyBodiesBit < ids[index].m_value ? m_minDirtyBodiesBit : ids[index].m_value;
+        m_maxDirtyBodiesBit = m_maxDirtyBodiesBit > ids[index].m_value ? m_maxDirtyBodiesBit : ids[index].m_value;
     }
 }
 

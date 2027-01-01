@@ -12,77 +12,77 @@ struct ObjectVisibilityData {
 };
 
 struct Pair {
-    uint32_t first;
-    ObjectVisibilityData second;
-    __forceinline Pair(uint32_t k, const ObjectVisibilityData& v) : first(k), second(v) {}
+    uint32_t Key;
+    ObjectVisibilityData Value;
+    __forceinline Pair(uint32_t k, const ObjectVisibilityData& v) : Key(k), Value(v) {}
 };
 
-struct ScatterEntry {
+struct BSTScatterTableEntry {
     Pair value;
     uint32_t pad1c;
-    ScatterEntry* next;
-    __forceinline ScatterEntry(uint32_t k, const ObjectVisibilityData& v, ScatterEntry* n)
-        : value(k, v), next(n) {}
+    BSTScatterTableEntry* pNext;
+    __forceinline BSTScatterTableEntry(uint32_t k, const ObjectVisibilityData& v, BSTScatterTableEntry* n)
+        : value(k, v), pNext(n) {}
 };
 
 extern "C" {
-    ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSObjectVisibilityManager(void* table, ScatterEntry* entries);
+    BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSObjectVisibilityManager(void* table, BSTScatterTableEntry* entries);
     void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
-    void BSTScatterTableKernel_ConstructEntry_BGSObjectVisibilityManager(ScatterEntry* dst, ScatterEntry* next, const uint32_t* key, const ObjectVisibilityData* val);
+    void BSTScatterTableKernel_ConstructEntry_BGSObjectVisibilityManager(BSTScatterTableEntry* dst, BSTScatterTableEntry* next, const uint32_t* key, const ObjectVisibilityData* val);
 }
 
-struct ScatterTable {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
+    uint32_t uiSize;
+    uint32_t uiFree;
     uint32_t pad0c;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* pTerminator;
 
     // Inserts or updates a uint32-keyed 24-byte value entry in the scatter table.
     // src: PC_PDB_2019 0x1401b9bc0
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t& key, const ObjectVisibilityData& val, void* functor);
+    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const uint32_t& key, const ObjectVisibilityData& val, void* functor);
 };
 
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint32_t& aKey, const ObjectVisibilityData& aValue, void* arPreviousValueHandler) {
+bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t& aKey, const ObjectVisibilityData& aValue, void* arPreviousValueHandler) {
     (void)arPreviousValueHandler;
     bool inserted = false;
     if (entries) {
-        ScatterEntry* slot = &entries[(capacity - 1) & auiHashValue];
+        BSTScatterTableEntry* slot = &entries[(uiSize - 1) & auiHashValue];
         uint32_t k = aKey;
-        if (!slot->next) {
-            new (slot) ScatterEntry(k, aValue, sentinel);
-            --freeCount;
+        if (!slot->pNext) {
+            new (slot) BSTScatterTableEntry(k, aValue, pTerminator);
+            --uiFree;
             inserted = true;
         } else {
-            ScatterEntry* cur = slot;
+            BSTScatterTableEntry* cur = slot;
             bool found = false;
             do {
-                if (cur->value.first == k) {
-                    cur->value.second = aValue;
+                if (cur->value.Key == k) {
+                    cur->value.Value = aValue;
                     found = true;
                     break;
                 }
-                cur = cur->next;
-            } while (cur != sentinel);
+                cur = cur->pNext;
+            } while (cur != pTerminator);
             if (found) {
                 inserted = true;
             } else {
-                ScatterEntry* spare = BSTScatterTableKernel_GetNewEntry_BGSObjectVisibilityManager(this, entries);
+                BSTScatterTableEntry* spare = BSTScatterTableKernel_GetNewEntry_BGSObjectVisibilityManager(this, entries);
                 if (spare) {
                     uint32_t homeHash;
-                    BSCRC32_GenerateCRC_2(&homeHash, slot->value.first, 0);
-                    ScatterEntry* home = &entries[(capacity - 1) & homeHash];
+                    BSCRC32_GenerateCRC_2(&homeHash, slot->value.Key, 0);
+                    BSTScatterTableEntry* home = &entries[(uiSize - 1) & homeHash];
                     if (slot == home) {
-                        BSTScatterTableKernel_ConstructEntry_BGSObjectVisibilityManager(spare, slot->next, &aKey, &aValue);
-                        slot->next = spare;
+                        BSTScatterTableKernel_ConstructEntry_BGSObjectVisibilityManager(spare, slot->pNext, &aKey, &aValue);
+                        slot->pNext = spare;
                     } else {
-                        ScatterEntry* prev = home;
-                        while (prev->next != slot) {
-                            prev = prev->next;
+                        BSTScatterTableEntry* prev = home;
+                        while (prev->pNext != slot) {
+                            prev = prev->pNext;
                         }
-                        memcpy_s(spare, sizeof(ScatterEntry), slot, sizeof(ScatterEntry));
-                        prev->next = spare;
-                        BSTScatterTableKernel_ConstructEntry_BGSObjectVisibilityManager(slot, sentinel, &aKey, &aValue);
+                        memcpy_s(spare, sizeof(BSTScatterTableEntry), slot, sizeof(BSTScatterTableEntry));
+                        prev->pNext = spare;
+                        BSTScatterTableKernel_ConstructEntry_BGSObjectVisibilityManager(slot, pTerminator, &aKey, &aValue);
                     }
                     inserted = true;
                 }
@@ -102,23 +102,23 @@ struct ScatterVal {
     void operator=(const ScatterVal& o);
 };
 
-struct ScatterEntry {
-    ScatterKey key;
+struct BSTScatterTableEntry {
+    ScatterKey Key;
     uint8_t pad04[0x0c];
-    ScatterVal val;
-    ScatterEntry* next;
+    ScatterVal Value;
+    BSTScatterTableEntry* pNext;
     uint64_t pad88;
-    ScatterEntry(const ScatterKey& k, const ScatterVal& v, ScatterEntry* n);
+    BSTScatterTableEntry(const ScatterKey& k, const ScatterVal& v, BSTScatterTableEntry* n);
 };
 
 extern "C" {
-    ScatterEntry* BSTScatterTableKernel_GetNewEntry_CombatMathUtilities(void* table, ScatterEntry* entries);
+    BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_CombatMathUtilities(void* table, BSTScatterTableEntry* entries);
     void BSCRC32_GenerateCRC_2(uint32_t* outHash, ScatterKey key, uint32_t seed);
-    void BSTScatterTableKernel_ConstructEntry_CombatMathUtilities(ScatterEntry* dst, ScatterEntry* next, const ScatterKey* k, const ScatterVal* v);
+    void BSTScatterTableKernel_ConstructEntry_CombatMathUtilities(BSTScatterTableEntry* dst, BSTScatterTableEntry* next, const ScatterKey* k, const ScatterVal* v);
     void BSTTuple_CombatMathUtilities_Box_float_operator_assign(ScatterVal* dst, const ScatterVal* src);
 }
 
-inline ScatterEntry::ScatterEntry(const ScatterKey& k, const ScatterVal& v, ScatterEntry* n) {
+inline BSTScatterTableEntry::BSTScatterTableEntry(const ScatterKey& k, const ScatterVal& v, BSTScatterTableEntry* n) {
     BSTScatterTableKernel_ConstructEntry_CombatMathUtilities(this, n, &k, &v);
 }
 
@@ -126,57 +126,57 @@ inline void ScatterVal::operator=(const ScatterVal& o) {
     BSTTuple_CombatMathUtilities_Box_float_operator_assign(this, &o);
 }
 
-struct ScatterTable {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
+    uint32_t uiSize;
+    uint32_t uiFree;
     uint32_t pad0c;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* pTerminator;
 
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const ScatterVal& val, void* functor);
+    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const ScatterKey& key, const ScatterVal& val, void* functor);
 };
 
 // Inserts or updates a key-value entry in the scatter table, resolving bucket collisions.
 // src: PC_PDB_2019 0x1401b9d60
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const ScatterKey& aKey, const ScatterVal& aValue, void* arPreviousValueHandler) {
+bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const ScatterKey& aKey, const ScatterVal& aValue, void* arPreviousValueHandler) {
     (void)arPreviousValueHandler;
     bool inserted = false;
     if (entries) {
-        ScatterEntry* slot = &entries[(capacity - 1) & auiHashValue];
-        if (!slot->next) {
-            new (slot) ScatterEntry(aKey, aValue, sentinel);
-            --freeCount;
+        BSTScatterTableEntry* slot = &entries[(uiSize - 1) & auiHashValue];
+        if (!slot->pNext) {
+            new (slot) BSTScatterTableEntry(aKey, aValue, pTerminator);
+            --uiFree;
             inserted = true;
         } else {
-            ScatterEntry* cur = slot;
+            BSTScatterTableEntry* cur = slot;
             bool found = false;
             do {
-                if (cur->key == aKey) {
-                    cur->val = aValue;
+                if (cur->Key == aKey) {
+                    cur->Value = aValue;
                     found = true;
                     break;
                 }
-                cur = cur->next;
-            } while (cur != sentinel);
+                cur = cur->pNext;
+            } while (cur != pTerminator);
             if (found) {
                 inserted = true;
             } else {
-                ScatterEntry* spare = BSTScatterTableKernel_GetNewEntry_CombatMathUtilities(this, entries);
+                BSTScatterTableEntry* spare = BSTScatterTableKernel_GetNewEntry_CombatMathUtilities(this, entries);
                 if (spare) {
                     uint32_t homeHash;
-                    BSCRC32_GenerateCRC_2(&homeHash, slot->key, 0);
-                    ScatterEntry* home = &entries[(capacity - 1) & homeHash];
+                    BSCRC32_GenerateCRC_2(&homeHash, slot->Key, 0);
+                    BSTScatterTableEntry* home = &entries[(uiSize - 1) & homeHash];
                     if (slot == home) {
-                        new (spare) ScatterEntry(aKey, aValue, slot->next);
-                        slot->next = spare;
+                        new (spare) BSTScatterTableEntry(aKey, aValue, slot->pNext);
+                        slot->pNext = spare;
                     } else {
-                        ScatterEntry* prev = home;
-                        while (prev->next != slot) {
-                            prev = prev->next;
+                        BSTScatterTableEntry* prev = home;
+                        while (prev->pNext != slot) {
+                            prev = prev->pNext;
                         }
-                        memcpy_s(spare, sizeof(ScatterEntry), slot, sizeof(ScatterEntry));
-                        prev->next = spare;
-                        new (slot) ScatterEntry(aKey, aValue, sentinel);
+                        memcpy_s(spare, sizeof(BSTScatterTableEntry), slot, sizeof(BSTScatterTableEntry));
+                        prev->pNext = spare;
+                        new (slot) BSTScatterTableEntry(aKey, aValue, pTerminator);
                     }
                     inserted = true;
                 }

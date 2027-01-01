@@ -99,14 +99,14 @@ class TESBoundObject : public TESForm {};
 class TESPackage : public TESForm {
 public:
   virtual bool IsActorAtLocation(Actor *apActor, bool abIgnoreDistance, float afExtraRadius, bool abInFurniture);
-  unsigned flags;
-  unsigned char packType;
+  unsigned PackData_iPackFlags;
+  unsigned char PackData_cPackType;
   char packData[0x38 - 0x25];
   PackageLocation *pPackLoc;
   char packData2[0xc0 - 0x40];
-  int procedureType;
+  int ePROCEDURE_TYPE;
   bool AtLocation(Actor *apActor, float afRadius) { return IsActorAtLocation(apActor, false, afRadius, false); }
-  bool QFlag2() const { return ((flags >> 2) & 1) != 0; }
+  bool QFlag2() const { return ((PackData_iPackFlags >> 2) & 1) != 0; }
   NiPoint3 const GetLocationCoord(Actor *apActor);
 };
 
@@ -241,12 +241,12 @@ void ProcessTravel_MiddleHigh(AIProcess *self, Actor *apActor, bool abNewpackage
     pref = PackageLocation_GetLocReference(package->pPackLoc);
   if (spref && (!self->pMiddleHigh || !self->pMiddleHigh->pPathing))
     pref = spref;
-  if (package->packType == 5)
+  if (package->PackData_cPackType == 5)
     fdistance = 20.0f;
   NiPointer<TESObjectREFR> spcurrentFurniture;
   BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->pMiddleHigh->hOccupiedFurniture, spcurrentFurniture);
   int state = SitSleepState(StateOf(*apActor));
-  if (pref && TESObjectREFR_IsFurniture(pref) && package->packType != 5) {
+  if (pref && TESObjectREFR_IsFurniture(pref) && package->PackData_cPackType != 5) {
     if (!spcurrentFurniture)
       self->pMiddleHigh->hOccupiedFurniture = GetHandle(pref);
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->pMiddleHigh->hOccupiedFurniture, spcurrentFurniture);
@@ -273,7 +273,7 @@ void ProcessTravel_MiddleHigh(AIProcess *self, Actor *apActor, bool abNewpackage
             return;
         } else {
           AIProcess_ClearFurniture(self, *apActor, SIT_SLEEP_COUNT);
-          AIProcess_SetProcedureIndexRunning(self, Procedure_GetProcedureCount(package->procedureType) - 1);
+          AIProcess_SetProcedureIndexRunning(self, Procedure_GetProcedureCount(package->ePROCEDURE_TYPE) - 1);
           return;
         }
       } else if (package->pPackLoc && PackageLocation_GetLocReference(package->pPackLoc)) {
@@ -323,7 +323,7 @@ void ProcessTravel_MiddleHigh(AIProcess *self, Actor *apActor, bool abNewpackage
           Actor_SetHeading_float(apActor, self->pMiddleHigh->furnitureHeading);
           TESObjectREFR_SetMarkerUsed(pref, self->pMiddleHigh->furnitureMarker, *apActor, true, true);
           GetMethods(apActor)->SetPosition(apActor, self->pMiddleHigh->furnitureEntryPoint, true);
-          if (package->packType == 4) {
+          if (package->PackData_cPackType == 4) {
             AIProcess_SetSitSleepState(self, apActor, SIT_SLEEP_WANT_TO_SLEEP);
             AIProcess_SetProcedureIndexRunning(apActor->pCurrentProcess, 1);
             AIProcess_ProcessRemoveWorn(apActor->pCurrentProcess, apActor, false);

@@ -779,7 +779,7 @@ public:
     const Multiname& GetMultiname(unsigned __int64 ind) const { return const_multiname[ind]; }
     void* unknown00[17];
     ArrayLH<Multiname, 339, ArrayDefaultPolicy> const_multiname;
-    void* unknownA0[3];
+    void* any_namespace[3];
 };
 
 // src: PDB 1.10.155 (class, member Const_Pool, GetConstPool); the members behind it are a gap

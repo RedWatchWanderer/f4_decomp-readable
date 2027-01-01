@@ -201,9 +201,9 @@ struct ProfileLog {
 
 struct hkbNodeInfo {
     unsigned char m_data[0x3a];
-    unsigned char m_flags3a;
+    unsigned char m_numParents;
     unsigned char m_pad3b;
-    unsigned char m_flags3c;
+    unsigned char m_flags;
     unsigned char m_pad[3];
 };
 
@@ -212,7 +212,7 @@ class hkArray {
 public:
     T* m_data;
     int m_size;
-    int m_capacity;
+    int m_capacityAndFlags;
 };
 
 class hkbNode;
@@ -225,7 +225,7 @@ struct hkbCharacter {
 class hkbBehaviorGraph {
 public:
     unsigned char m_pad[0xc0];
-    hkbNode* m_rootNode;
+    hkbNode* m_rootGenerator;
     hkbNode* getNodeClone(hkbNode* node) const;
 };
 
@@ -255,19 +255,19 @@ void hkbUtils::collectActiveNodes(hkbContext const& context, hkArray<hkbNodeInfo
     hkbBehaviorGraph* graph = context.m_rootBehavior;
     if (!graph)
         graph = context.m_character->m_behaviorGraph;
-    hkbNode* clone = graph->getNodeClone(graph->m_rootNode);
+    hkbNode* clone = graph->getNodeClone(graph->m_rootGenerator);
     collectActiveNodesInternal(context, clone, nodeClonesOut);
 
     hkbNodeInfo* last = nodeClonesOut.m_data[nodeClonesOut.m_size - 1];
-    last->m_flags3c &= ~0x08;
-    last->m_flags3a = 1;
+    last->m_flags &= ~0x08;
+    last->m_numParents = 1;
 
     int size = nodeClonesOut.m_size;
     last = nodeClonesOut.m_data[size - 1];
-    last->m_flags3c &= ~0x20;
+    last->m_flags &= ~0x20;
 
     for (int i = size - 2; i >= 0; --i)
-        nodeClonesOut.m_data[i]->m_flags3c &= ~0x20;
+        nodeClonesOut.m_data[i]->m_flags &= ~0x20;
 
     log = (ProfileLog*)TlsGetValue(hkMonitorStream_m_instance);
     if (log->current < log->end) {
@@ -548,7 +548,7 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* stack, int bytes);
 
 struct hkLifoAllocator {
     uint64_t unk00[2];
-    int32_t m_maxAllocSize;
+    int32_t m_slabSize;
     uint32_t pad14;
     uint8_t* m_cur;
     uint8_t* m_end;
@@ -564,7 +564,7 @@ hkbEvent* hkAllocateStack_hkbEvent(int n) {
     int bytes = ((n * (int)sizeof(hkbEvent)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
-    if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
+    if (bytes <= r->m_stack.m_slabSize && next <= r->m_stack.m_end) {
         r->m_stack.m_cur = next;
         return (hkbEvent*)cur;
     }
@@ -577,32 +577,32 @@ namespace ns_hkDeallocateStack_hkbEvent {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
 
 // The thread's scrap heap: a stack of blocks; the newest block can be handed back by moving the top down.
-struct ScrapHeap883770
+struct hkLifoAllocator
 {
 	void*  unk00;    // 00
-	void*  unk08;    // 08
-	int    m_limit;  // 10: largest block served from the stack
+	void*  m_impl;    // 08
+	int    m_slabSize;  // 10: largest block served from the stack
 	int    unk14;    // 14
-	char*  m_top;    // 18: end of the newest block
-	void*  unk20;    // 20
-	void*  m_floor;  // 28
+	char*  m_cur;    // 18: end of the newest block
+	void*  m_end;    // 20
+	void*  m_firstNonLifoEnd;  // 28
 };
 
 // The TLS slot that holds the thread's scrap heap.
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 // The scrap heap's general free (block and its 16-byte aligned size).
-void hkLifoAllocator_slowBlockFree(ScrapHeap883770* a_heap, void* a_block, int a_size);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* a_heap, void* a_block, int a_size);
 
 // Frees a scrap block of a_count 24-byte elements: when it is the newest block on the thread's scrap stack, the top
 // just moves back down to it; otherwise the heap's general free takes it.
 void hkDeallocateStack_hkbEvent(void* ptr, int n)
 {
 	int size = (n * 24 + 0x7f) & ~0x7f;
-	ScrapHeap883770* heap = static_cast<ScrapHeap883770*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+	hkLifoAllocator* heap = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
 	int aligned = (size + 0xf) & ~0xf;
-	if (size <= heap->m_limit && static_cast<char*>(ptr) + aligned == heap->m_top && heap->m_floor != ptr) {
-		heap->m_top = static_cast<char*>(ptr);
+	if (size <= heap->m_slabSize && static_cast<char*>(ptr) + aligned == heap->m_cur && heap->m_firstNonLifoEnd != ptr) {
+		heap->m_cur = static_cast<char*>(ptr);
 		return;
 	}
 	hkLifoAllocator_slowBlockFree(heap, ptr, aligned);
@@ -675,45 +675,45 @@ class hkLifoAllocator
 {
 public:
     char pad00[0x10];
-    int slabSize;           // 0x10
-    char* cur;              // 0x18
-    char* end;              // 0x20
+    int m_slabSize;           // 0x10
+    char* m_cur;              // 0x18
+    char* m_end;              // 0x20
 
 protected:
     void* allocateFromNewSlab(int size);
 
-    friend struct hkMapUser;
+    friend struct hkLocalPointerMap_int_hkbEventPayload_ptr;
 };
 
 
 typedef hkMapBase<unsigned long long, unsigned long long, hkMapOperations<unsigned long long> > hkMap64;
 
-struct hkMapUser : public hkMap64
+struct hkLocalPointerMap_int_hkbEventPayload_ptr : public hkMap64
 {
-    void* buffer;           // 0x10
-    int sizeInBytes;        // 0x18
+    void* m_data;           // 0x10
+    int m_numData;        // 0x18
 
-    hkMapUser* hkLocalPointerMap_int_hkbEventPayload_hkContainerHeapAllocator_ctor(int numElements);
+    hkLocalPointerMap_int_hkbEventPayload_ptr* hkLocalPointerMap_int_hkbEventPayload_hkContainerHeapAllocator_ctor(int numElements);
 };
 
-hkMapUser* hkMapUser::hkLocalPointerMap_int_hkbEventPayload_hkContainerHeapAllocator_ctor(int numKeys)
+hkLocalPointerMap_int_hkbEventPayload_ptr* hkLocalPointerMap_int_hkbEventPayload_ptr::hkLocalPointerMap_int_hkbEventPayload_hkContainerHeapAllocator_ctor(int numKeys)
 {
     int size = getSizeInBytesFor(numKeys);
-    sizeInBytes = size;
+    m_numData = size;
     hkLifoAllocator* allocator = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int bytes = (size + 127) & ~127;
-    char* p = allocator->cur;
+    char* p = allocator->m_cur;
     char* next = p + bytes;
     void* memory;
-    if (bytes > allocator->slabSize || next > allocator->end)
+    if (bytes > allocator->m_slabSize || next > allocator->m_end)
         memory = allocator->allocateFromNewSlab(bytes);
     else
     {
-        allocator->cur = next;
+        allocator->m_cur = next;
         memory = p;
     }
-    buffer = memory;
-    init(buffer, sizeInBytes);
+    m_data = memory;
+    init(m_data, m_numData);
     return this;
 }
 }   // namespace ns_hkLocalPointerMap_int_hkbEventPayload_hkContainerHeapAllocator_ctor
@@ -721,49 +721,49 @@ hkMapUser* hkMapUser::hkLocalPointerMap_int_hkbEventPayload_hkContainerHeapAlloc
 // @f4 0x141883920  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_hkbEvent_dtor {
 // Thread-local heap state used by the scrap-allocation fast path.
-struct ScrapHeapTls {
+struct hkLifoAllocator {
     uint64_t unk00;
-    uint64_t unk08;
-    int capacity;          // 0x10: largest scrap block this heap can serve
+    uint64_t m_impl;
+    int m_slabSize;          // 0x10: largest scrap block this heap can serve
     int unk14;
-    char* cacheEnd;        // 0x18: end of the last cached allocation
-    uint64_t unk20;
-    char* currentBlock;    // 0x28: block currently owned by this heap
+    char* m_cur;        // 0x18: end of the last cached allocation
+    uint64_t m_end;
+    char* m_firstNonLifoEnd;    // 0x28: block currently owned by this heap
 };
 
 // A scrap request: the buffer to place and its element count.
-struct ScrapRequest {
-    char* data;            // 0x00
-    int count;             // 0x08
+struct hkLocalBuffer_hkbEvent {
+    char* m_data;            // 0x00
+    int m_size;             // 0x08
 };
 
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* TlsGetValue(uint32_t dwTlsIndex);
 extern "C" void hkLifoAllocator_slowBlockFree(void* tls, char* data, int aligned);
 
-void hkLocalBuffer_hkbEvent_dtor(ScrapRequest* request)
+void hkLocalBuffer_hkbEvent_dtor(hkLocalBuffer_hkbEvent* request)
 {
-    int count = request->count;
-    char* data = request->data;
+    int count = request->m_size;
+    char* data = request->m_data;
     uint32_t tlsIndex = hkMemoryRouter_s_memoryRouter;
 
     // Round the 24-byte-per-element request up to a 128-byte block.
     int rounded = ((count + count + count) * 8 + 127) & ~127;
 
-    ScrapHeapTls* tls = (ScrapHeapTls*)TlsGetValue(tlsIndex);
+    hkLifoAllocator* tls = (hkLifoAllocator*)TlsGetValue(tlsIndex);
     int aligned = (rounded + 15) & ~15;
 
     // Reuse the cached block when it still ends exactly at this buffer and
     // the buffer is not already the heap's current block; otherwise grow.
-    if (rounded > tls->capacity ||
-        data + aligned != tls->cacheEnd ||
-        tls->currentBlock == data)
+    if (rounded > tls->m_slabSize ||
+        data + aligned != tls->m_cur ||
+        tls->m_firstNonLifoEnd == data)
     {
         hkLifoAllocator_slowBlockFree(tls, data, aligned);
     }
     else
     {
-        tls->cacheEnd = data;
+        tls->m_cur = data;
     }
 }
 }   // namespace ns_hkLocalBuffer_hkbEvent_dtor
@@ -796,27 +796,27 @@ void hkPointerMap_hkbNode_int_hkContainerHeapAllocator_dtor(void* apArg1)
 namespace ns_hkArrayBase_hkbUtils_NodeBehaviorPair_pushBack {
 extern "C" void hkArrayUtil_reserveMore(void* self, void* param_rdx, uint32_t param_r8);
 
-struct hkArrayBase_hkbUtils_NodeBehaviorPair_pushBack_Struct
+struct hkArrayBase_hkbUtils_NodeBehaviorPair
 {
-    uint64_t* data;
-    uint32_t size;
-    uint32_t unk0c;
+    uint64_t* m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-extern "C" void hkArrayBase_hkbUtils_NodeBehaviorPair_pushBack(hkArrayBase_hkbUtils_NodeBehaviorPair_pushBack_Struct* self, void* alloc, uint64_t* t)
+extern "C" void hkArrayBase_hkbUtils_NodeBehaviorPair_pushBack(hkArrayBase_hkbUtils_NodeBehaviorPair* self, void* alloc, uint64_t* t)
 {
-    uint32_t capacity = self->unk0c & 0x3FFFFFFF;
-    if (self->size == capacity) {
+    uint32_t capacity = self->m_capacityAndFlags & 0x3FFFFFFF;
+    if (self->m_size == capacity) {
         hkArrayUtil_reserveMore(alloc, self, 0x10);
     }
-    int64_t index = static_cast<int64_t>(static_cast<int32_t>(self->size));
+    int64_t index = static_cast<int64_t>(static_cast<int32_t>(self->m_size));
     uint64_t* slot = reinterpret_cast<uint64_t*>(
-        reinterpret_cast<uint8_t*>(self->data) + index * 16);
+        reinterpret_cast<uint8_t*>(self->m_data) + index * 16);
     if (slot != nullptr) {
         slot[0] = t[0];
         slot[1] = t[1];
     }
-    ++self->size;
+    ++self->m_size;
 }
 }   // namespace ns_hkArrayBase_hkbUtils_NodeBehaviorPair_pushBack
 
@@ -906,28 +906,28 @@ struct NodeBehaviorPair
     uint64_t m_behavior;
 };
 
-struct Array
+struct hkArray_hkbUtils_NodeBehaviorPair_hkContainerTempAllocator
 {
-    NodeBehaviorPair* entries;
-    int32_t count;
-    int32_t capacityAndFlags;
+    NodeBehaviorPair* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 extern unsigned char hkContainerTempAllocator_s_alloc[];
 
-void hkArrayUtil_reserveMore(unsigned char* allocator, Array* array, int entrySize);
+void hkArrayUtil_reserveMore(unsigned char* allocator, hkArray_hkbUtils_NodeBehaviorPair_hkContainerTempAllocator* array, int entrySize);
 
-void hkArray_hkbUtils_NodeBehaviorPair_hkContainerTempAllocator_pushBack(Array* array, const NodeBehaviorPair* e)
+void hkArray_hkbUtils_NodeBehaviorPair_hkContainerTempAllocator_pushBack(hkArray_hkbUtils_NodeBehaviorPair_hkContainerTempAllocator* array, const NodeBehaviorPair* e)
 {
-    if (array->count == (array->capacityAndFlags & 0x3fffffff))
+    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(hkContainerTempAllocator_s_alloc, array, sizeof(NodeBehaviorPair));
-    NodeBehaviorPair* entry = array->entries + array->count;
+    NodeBehaviorPair* entry = array->m_data + array->m_size;
     if (entry != nullptr)
     {
         entry->m_nodeTemplate = e->m_nodeTemplate;
         entry->m_behavior = e->m_behavior;
     }
-    array->count++;
+    array->m_size++;
 }
 }   // namespace ns_hkArray_hkbUtils_NodeBehaviorPair_hkContainerTempAllocator_pushBack
 

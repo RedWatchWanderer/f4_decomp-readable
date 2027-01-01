@@ -359,7 +359,7 @@ public:
     NiPointer<TESObjectREFR> spTargetRef;   // +10 name is a guess
     BGSAction* pAction;                     // +18 name is a guess
     ACTIONPRIORITY ePriority;               // +20 name is a guess
-    Data data;                              // +24 name is a guess
+    Data ActionData;                              // +24 name is a guess
 };
 
 class TESIdleForm;
@@ -554,9 +554,9 @@ public:
   struct Methods {
     void (*destroy)(BSAnimationGraphManager *, unsigned);
   } *methods;
-  long refs;
+  long uiRefCount;
   void Release() {
-    if (!_InterlockedDecrement(&refs))
+    if (!_InterlockedDecrement(&uiRefCount))
       methods->destroy(this, 1);
   }
 };
@@ -978,7 +978,7 @@ public:
     void* pTransformDeltaSinkVtable;         // 0x00 BSTEventSink<BSTransformDeltaEvent>
     unsigned int uiRefCount;                 // 0x08 BSIntrusiveRefCounted
     CharacterArray CurSceneCharactersA;      // 0x10
-    char cAllSceneCharactersA[0x18];         // 0x28
+    char AllSceneCharactersA[0x18];         // 0x28
     BSReadWriteLock CharacterALock;          // 0x40
 };
 
@@ -1190,7 +1190,7 @@ public:
 
     void GetCharacters(BSScrapArray<Unknown_Handle>& arCharacterArray) const;
 
-    uint32_t refCount;
+    uint32_t uiRefCount;
     Unknown_CharacterArray CurSceneCharactersA;
     uint64_t AllSceneCharactersA;
     uint64_t unk30;
@@ -1324,7 +1324,7 @@ struct RefHandle
 {
     RefHandle();
 
-    uint32_t handle;
+    uint32_t iBits;
 };
 
 class TESObjectREFR : public TESForm
@@ -1335,7 +1335,7 @@ public:
     RefHandle GetHandle();
 };
 
-struct Entry
+struct CharacterData
 {
     uint64_t unk000;
     uint64_t unk008;
@@ -1369,17 +1369,17 @@ struct Entry
     uint64_t unk0E8;
     uint64_t unk0F0;
     uint64_t unk0F8;
-    uint64_t unk100;
+    uint64_t sEventName;
     uint64_t unk108;
-    uint64_t unk110;
+    uint64_t DeltaTransformSourceA_pBuffer;
     uint64_t unk118;
     uint64_t unk120;
-    uint64_t unk128;
+    uint64_t AnimationName;
     uint64_t unk130;
     uint64_t unk138;
     uint32_t unk140;
-    uint8_t unk144;
-    uint8_t loaded;
+    uint8_t bFlaggedForEarlyRemoval;
+    uint8_t bForcedTo3rdPerson;
     uint16_t unk146;
     uint64_t unk148;
 };
@@ -1389,18 +1389,18 @@ bool BGSLoadGameBuffer_LoadFormID(void* a_stream, uint32_t* a_formID);
 void BGSLoadGameBuffer_LoadStringA_char(void* a_stream, char* a_buffer);
 TESForm* TESForm_GetFormByNumericID(uint32_t a_formID);
 
-struct EntryArray
+struct BSTArray_CharacterData_BSTAlignedHeapArrayAllocator_16_Allocator
 {
     void BSTArray_CharacterData_BSTAlignedHeapArrayAllocator_16_Allocator_Clear(bool a_free);
 
-    Entry* data;
-    uint32_t capacity;
+    CharacterData* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk0C;
-    uint32_t size;
+    uint32_t iSize;
     uint32_t unk14;
 };
 
-struct ExtraArray
+struct BSTSmallArray
 {
     void BSTSmallArrayHeapAllocatorCore_Deallocate();
 
@@ -1410,14 +1410,14 @@ struct ExtraArray
     {
         if (GetData()) {
             BSTSmallArrayHeapAllocatorCore_Deallocate();
-            size = 0;
+            iSize = 0;
         }
     }
 
     uint32_t capacity;
     uint32_t unk04;
     void* data;
-    uint32_t size;
+    uint32_t iSize;
     uint32_t unk14;
 };
 
@@ -1432,8 +1432,8 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    EntryArray entries;
-    ExtraArray extra;
+    BSTArray_CharacterData_BSTAlignedHeapArrayAllocator_16_Allocator CurSceneCharactersA;
+    BSTSmallArray AllSceneCharactersA;
     uint64_t CharacterALock;
     uint64_t pLeadCharacter;
     uint64_t unk50;
@@ -1447,20 +1447,20 @@ public:
     uint32_t fSceneLocalTimeOffset;
     uint32_t fTotalSyncTime;
     uint32_t uiFramesSinceProcessed;
-    uint32_t savedCount;
-    uint32_t loadedCount;
+    uint32_t uiNumCharactersInScene;
+    uint32_t uiCurrentNumCharactersInScene;
 };
 
 void BGSSynchronizedAnimationInstance::BGSSynchronizedAnimationInstance_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fSceneLocalTimeOffset, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &loadedCount, 4, 4);
-    entries.BSTArray_CharacterData_BSTAlignedHeapArrayAllocator_16_Allocator_Clear(true);
-    extra.Clear();
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uiCurrentNumCharactersInScene, 4, 4);
+    CurSceneCharactersA.BSTArray_CharacterData_BSTAlignedHeapArrayAllocator_16_Allocator_Clear(true);
+    AllSceneCharactersA.Clear();
 
     uint32_t uinumSavedRef;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uinumSavedRef, 4, 4);
-    savedCount = uinumSavedRef;
+    uiNumCharactersInScene = uinumSavedRef;
     for (uint32_t i = 0; i < uinumSavedRef; ++i) {
         uint32_t formID = 0;
         BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &formID);
@@ -1473,13 +1473,13 @@ void BGSSynchronizedAnimationInstance::BGSSynchronizedAnimationInstance_LoadGame
         }
         uint8_t loaded = 0;
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &loaded, 1, 1);
-        if (added && entries.size) {
-            entries.data[entries.size - 1].loaded = loaded;
+        if (added && CurSceneCharactersA.iSize) {
+            CurSceneCharactersA.pBuffer[CurSceneCharactersA.iSize - 1].bForcedTo3rdPerson = loaded;
         }
     }
 
-    loadedCount = entries.size;
-    if (loadedCount == savedCount) {
+    uiCurrentNumCharactersInScene = CurSceneCharactersA.iSize;
+    if (uiCurrentNumCharactersInScene == uiNumCharactersInScene) {
         BGSSynchronizedAnimationInstance_AddCharactersToScene();
     } else {
         BGSSynchronizedAnimationInstance_Revert();
@@ -1517,7 +1517,7 @@ struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 template <class T, class Allocator, unsigned PageSize> class BSTObjectArena : public Allocator {
   public:
     struct Page {
-        char buffer[sizeof(T) * PageSize];
+        char cBuffer[sizeof(T) * PageSize];
         Page* pNext;
     };
 
@@ -1532,7 +1532,7 @@ template <class T, class Allocator, unsigned PageSize> class BSTObjectArena : pu
         bool operator!=(const const_iterator& aRhs) const { return pPos != aRhs.pPos; }
         const_iterator& operator++() {
             ++pPos;
-            if (reinterpret_cast<const char*>(pPos) >= pPage->buffer + sizeof(pPage->buffer)) {
+            if (reinterpret_cast<const char*>(pPos) >= pPage->cBuffer + sizeof(pPage->cBuffer)) {
                 pPage = pPage->pNext;
                 if (pPage)
                     pPos = reinterpret_cast<const T*>(pPage);
@@ -1546,7 +1546,7 @@ template <class T, class Allocator, unsigned PageSize> class BSTObjectArena : pu
     __forceinline ~BSTObjectArena() {
         while (Size) {
             pCurrHeadPos->~T();
-            if (reinterpret_cast<char*>(++pCurrHeadPos) >= pHead->buffer + sizeof(pHead->buffer))
+            if (reinterpret_cast<char*>(++pCurrHeadPos) >= pHead->cBuffer + sizeof(pHead->cBuffer))
                 releaseHead();
             --Size;
         }
@@ -1577,7 +1577,7 @@ template <class T, class Allocator, unsigned PageSize> class BSTObjectArena : pu
 
     const_iterator end() const {
         const T* pPos = pCurrAddPos;
-        if (pCurr && reinterpret_cast<const char*>(pCurrAddPos) >= pCurr->buffer + sizeof(pCurr->buffer) &&
+        if (pCurr && reinterpret_cast<const char*>(pCurrAddPos) >= pCurr->cBuffer + sizeof(pCurr->cBuffer) &&
             pCurr->pNext)
             pPos = reinterpret_cast<const T*>(pCurr->pNext);
         return const_iterator(pPos, 0);
@@ -1587,7 +1587,7 @@ template <class T, class Allocator, unsigned PageSize> class BSTObjectArena : pu
     }
 
     __forceinline void push_back(const T& arItem) {
-        if (!pCurr || reinterpret_cast<char*>(pCurrAddPos) == pCurr->buffer + sizeof(pCurr->buffer)) {
+        if (!pCurr || reinterpret_cast<char*>(pCurrAddPos) == pCurr->cBuffer + sizeof(pCurr->cBuffer)) {
             Page* pPage = pAvail;
             if (pPage)
                 pAvail = pPage->pNext;
@@ -1789,9 +1789,9 @@ namespace ns_BGSSynchronizedAnimationInstance_UpdateCurrentWorldSpacePosition {
 // src: PC_PDB_2019 0x14080e620
 
 
-struct ClipGen {
+struct BoundAnimationData {
     char pad00[0x28];
-    BSFixedString kAnimName;
+    BSFixedString AnimationFilepath;
 };
 
 
@@ -1830,8 +1830,8 @@ namespace AnimationSystemUtils {
     struct UtilsClipData {
         UtilsClipData();
         ~UtilsClipData();
-        void* p0;
-        ClipGen* pClip;
+        void* pClipData;
+        BoundAnimationData* pAnimData;
         void* p10;
         void* p18;
     };
@@ -1851,12 +1851,12 @@ struct __declspec(align(16)) CharacterData {
 
 template <class T> class BSTArray {
 public:
-    T* begin() { if (!uiSize) return 0; return pData; }
-    T* end() { if (!uiSize) return 0; return pData + uiSize; }
-    T* pData;
-    unsigned int uiCapacity;
+    T* begin() { if (!iSize) return 0; return pBuffer; }
+    T* end() { if (!iSize) return 0; return pBuffer + iSize; }
+    T* pBuffer;
+    unsigned int iAllocSize;
     unsigned int pad14;
-    unsigned int uiSize;
+    unsigned int iSize;
 };
 
 class BGSSynchronizedAnimationInstance {
@@ -1878,7 +1878,7 @@ void BGSSynchronizedAnimationInstance::UpdateCurrentWorldSpacePosition()
                 if (AnimationSystemUtils::GetClipInfoFromEvent(*spref, p->kEvent, clipData)) {
                     BSStaticStringT<260> path;
                     BSStaticStringT<260> filename;
-                    FilePathUtilities::SplitPath(clipData.pClip->kAnimName.QString(), path, filename);
+                    FilePathUtilities::SplitPath(clipData.pAnimData->AnimationFilepath.QString(), path, filename);
                     p->kClipName = BSFixedString(filename.c_str());
                 }
             }
@@ -1937,14 +1937,14 @@ public:
 };
 
 struct CharacterData {
-    NiTransform kUnknown00;
-    NiTransform kModelSpace;     // 0x40
-    NiTransform kUnknown80;
-    NiTransform kUnknownC0;
-    void* pUnknown100;
+    NiTransform InitialMarkMS;
+    NiTransform CurrentOffsetMS;     // 0x40
+    NiTransform CurrentTransWS;
+    NiTransform UpdateDelta;
+    void* sEventName;
     ObjectRefHandle hRefr;       // 0x108
     char unknown10C[0x37];
-    bool bDone;                  // 0x143
+    bool bRemovedEarly;                  // 0x143
 };
 
 namespace {
@@ -2049,13 +2049,13 @@ void BGSSynchronizedAnimationInstance::UpdateModelSpace()
             Actor* pActor = spleadRef->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spleadRef)) : 0;
             if (pActor)
                 RevertActorForSyncAnim(*pActor);
-            pLeadCharacter->bDone = true;
+            pLeadCharacter->bRemovedEarly = true;
             pLeadCharacter = 0;
         } else {
             Transform leadMSInv;
-            pLeadCharacter->kModelSpace = pLeadCharacter->kUnknown00 * animTransform;
+            pLeadCharacter->CurrentOffsetMS = pLeadCharacter->InitialMarkMS * animTransform;
             const CharacterData* __restrict pLead = pLeadCharacter;
-            InvertTransform(pLead->kModelSpace, leadMSInv);
+            InvertTransform(pLead->CurrentOffsetMS, leadMSInv);
 
             for (CharacterData* it = CurSceneCharactersA.begin(), *end = CurSceneCharactersA.end(); it != end; ++it) {
                 if (it == pLeadCharacter)
@@ -2068,9 +2068,9 @@ void BGSSynchronizedAnimationInstance::UpdateModelSpace()
                         if (pActor)
                             RevertActorForSyncAnim(*pActor);
                     }
-                    it->bDone = true;
+                    it->bRemovedEarly = true;
                 }
-                it->kModelSpace = leadMSInv * (it->kUnknown00 * animTransform);
+                it->CurrentOffsetMS = leadMSInv * (it->InitialMarkMS * animTransform);
             }
         }
     }
@@ -2170,13 +2170,13 @@ void BGSSynchronizedAnimationInstance::SetTransformDeltaSource(Actor& arActor, B
 // @f4 0x1408102b0  shared/animation/BGSSynchronizedAnimationManager.cpp:1264
 namespace ns_BGSSynchronizedAnimationInstance_ProcessEvent {
 struct NiTransform {
-  NiPoint4 rotation[3];
-  NiPoint3 translate;
-  float scale;
+  NiPoint4 m_Rotate[3];
+  NiPoint3 m_Translate;
+  float m_fScale;
 };
 class BSTransformDeltaEvent {
 public:
-  NiTransform delta;
+  NiTransform nimTransformC;
 };
 enum BSEventNotifyControl { Continue, Stop };
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *);
@@ -2276,7 +2276,7 @@ BSEventNotifyControl BGSSynchronizedAnimationInstance::ProcessEvent(
     for (; current != end; ++current) {
       CharacterData &character = *current;
       if (character.DeltaTransformSourceA.Contains(apSource)) {
-        character.UpdateDelta = arEvt.delta;
+        character.UpdateDelta = arEvt.nimTransformC;
         if (static_cast<unsigned>(_InterlockedIncrement(
                 &uiProcessEventsLockCount)) == CurSceneCharactersA.size)
           moveActors = true;
@@ -2289,7 +2289,7 @@ BSEventNotifyControl BGSSynchronizedAnimationInstance::ProcessEvent(
           Actor *actor =
               spref->formType == 65 ? static_cast<Actor *>(spref) : 0;
           if (actor && actor->currentProcess)
-            AIProcess_SetAnimationGraphDelta(actor->currentProcess, arEvt.delta.translate,
+            AIProcess_SetAnimationGraphDelta(actor->currentProcess, arEvt.nimTransformC.m_Translate,
                           appTimer_fDelta);
         }
       }
@@ -2417,8 +2417,8 @@ struct hknpShapeCastQuery : hknpCollisionQuery {
 };
 class hknpBodyId {
   public:
-    unsigned m_serialAndIndex;
-    hknpBodyId() : m_serialAndIndex(0x7fffffffu) {}
+    unsigned m_value;
+    hknpBodyId() : m_value(0x7fffffffu) {}
 };
 struct hknpCollisionResult {
     struct BodyInfo {
@@ -2775,26 +2775,26 @@ typedef BGSSynchronizedAnimationInstance Scene;
 // copy by address.
 extern bool BGSSynchronizedAnimationInstance_AddCharacter(Scene *, ObjectRefHandle, const BSFixedString &);
 extern void BGSSynchronizedAnimationInstance_SwitchPlayerPerspective(Scene *, ObjectRefHandle);
-struct ScenePtr {
-  Scene *ptr;
-  ScenePtr() : ptr(0) {}
-  ScenePtr(const ScenePtr &rhs) : ptr(rhs.ptr) {
-    if (rhs.ptr)
-      rhs.ptr->IncRef();
+struct BSTSmartPointer_BGSSynchronizedAnimationInstance {
+  Scene *pPtr;
+  BSTSmartPointer_BGSSynchronizedAnimationInstance() : pPtr(0) {}
+  BSTSmartPointer_BGSSynchronizedAnimationInstance(const BSTSmartPointer_BGSSynchronizedAnimationInstance &rhs) : pPtr(rhs.pPtr) {
+    if (rhs.pPtr)
+      rhs.pPtr->IncRef();
   }
   void operator=(Scene *scene) {
-    Scene *old = ptr;
+    Scene *old = pPtr;
     if (scene != old) {
       if (scene)
         scene->IncRef();
-      ptr = scene;
+      pPtr = scene;
       if (old && !old->ReleaseRef())
         delete old;
     }
   }
-  ~ScenePtr() {
-    if (ptr && !ptr->ReleaseRef())
-      delete ptr;
+  ~BSTSmartPointer_BGSSynchronizedAnimationInstance() {
+    if (pPtr && !pPtr->ReleaseRef())
+      delete pPtr;
   }
 };
 template <class T> struct SceneArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -2810,7 +2810,7 @@ template <class T> struct SceneArray : BSTArrayHeapAllocator, BSTArrayBase {
 class BGSSynchronizedAnimationManager {
 public:
   char managerBases[24];
-  SceneArray<ScenePtr> CurrentSynchAnimA;
+  SceneArray<BSTSmartPointer_BGSSynchronizedAnimationInstance> CurrentSynchAnimA;
   BSReadWriteLock SynchAnimALock;
   long AtomicSyncLock;
   bool EvaluateAction(BGSActionData &, bool &);
@@ -2831,19 +2831,19 @@ struct WriteGuard {
 // The manager is the receiver and the second argument holds the scene pointer.
 // @f4-second-body 0x140810900
 void BGSSynchronizedAnimationManager_CreateSynchronizedAnimationInstance(BGSSynchronizedAnimationManager *manager,
-                   ScenePtr &arspAnimationInstance,
+                   BSTSmartPointer_BGSSynchronizedAnimationInstance &arspAnimationInstance,
                    unsigned auiNumCharactersInScene) {
   WriteGuard guard(manager->SynchAnimALock);
   arspAnimationInstance =
       new (MemoryManager::Instance().Allocate(sizeof(Scene), 0, false))
           Scene(auiNumCharactersInScene);
-  SceneArray<ScenePtr> &scenes = manager->CurrentSynchAnimA;
+  SceneArray<BSTSmartPointer_BGSSynchronizedAnimationInstance> &scenes = manager->CurrentSynchAnimA;
   BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&scenes);
   unsigned index =
-      scenes.AddUninitialized(allocator, scenes.capacity, sizeof(ScenePtr));
+      scenes.AddUninitialized(allocator, scenes.capacity, sizeof(BSTSmartPointer_BGSSynchronizedAnimationInstance));
   if (index != ~0u)
-    new (static_cast<ScenePtr *>(scenes.data) + index)
-        ScenePtr(arspAnimationInstance);
+    new (static_cast<BSTSmartPointer_BGSSynchronizedAnimationInstance *>(scenes.data) + index)
+        BSTSmartPointer_BGSSynchronizedAnimationInstance(arspAnimationInstance);
 }
 struct ReadGuard {
   BSReadWriteLock *pLock;
@@ -2907,9 +2907,9 @@ bool BGSSynchronizedAnimationManager::EvaluateAction(BGSActionData &arData,
         BGSSynchronizedAnimationManager_HasLineOfSight(this, arData.spRef, arData.spTargetRef)) {
       actor->bInSyncAnim = true;
       target->bInSyncAnim = true;
-      ScenePtr spsynchScene;
+      BSTSmartPointer_BGSSynchronizedAnimationInstance spsynchScene;
       BGSSynchronizedAnimationManager_CreateSynchronizedAnimationInstance(BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager, spsynchScene, 2);
-      BGSSynchronizedAnimationInstance *instance = spsynchScene.ptr;
+      BGSSynchronizedAnimationInstance *instance = spsynchScene.pPtr;
 
       bool addedSource = BGSSynchronizedAnimationInstance_AddCharacter(instance, href, arData.AnimEvent);
       bool addedTarget = BGSSynchronizedAnimationInstance_AddCharacter(instance, htargetRef, targetEvent);
@@ -2940,9 +2940,9 @@ bool BGSSynchronizedAnimationManager::EvaluateAction(BGSActionData &arData,
     _InterlockedDecrement(&AtomicSyncLock);
     if (!arStartedSyncSync) {
       bool found = false;
-      for (ScenePtr &scene : CurrentSynchAnimA) {
-        found = BGSSynchronizedAnimationInstance_ContainsCharacterRefr(scene.ptr, href, false) &&
-                BGSSynchronizedAnimationInstance_ContainsCharacterRefr(scene.ptr, htargetRef, false);
+      for (BSTSmartPointer_BGSSynchronizedAnimationInstance &scene : CurrentSynchAnimA) {
+        found = BGSSynchronizedAnimationInstance_ContainsCharacterRefr(scene.pPtr, href, false) &&
+                BGSSynchronizedAnimationInstance_ContainsCharacterRefr(scene.pPtr, htargetRef, false);
         if (found)
           break;
       }
@@ -3725,7 +3725,7 @@ public:
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t CharacterALock;
     uint64_t pLeadCharacter;
     uint64_t unk50;
     uint64_t unk58;
@@ -4451,11 +4451,11 @@ extern void BSTObjectArenaScrapAllocBase_ctor(BSTObjectArenaScrapAllocBase *);
 struct SubgraphIdentifier;
 extern SubgraphIdentifier *SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier *);
 struct RawId {
-  uint64_t identifier;
+  uint64_t ulIdentifier;
 };
 extern RawId *SubgraphIdentifier_ctor_uint64(RawId *, uint64_t);
 struct SubgraphIdentifier {
-  uint64_t identifier;
+  uint64_t ulIdentifier;
   SubgraphIdentifier() { SubgraphIdentifier_ctor_BSSubGraphDataTypes(this); }
 };
 
@@ -4492,10 +4492,10 @@ struct EventTransform : NiTransform {
 };
 
 struct SceneEventData {
-  EventTransform transform;
-  unsigned crc;
-  BSFixedString name;
-  SceneEventData() : crc(0) {}
+  EventTransform Offset;
+  unsigned uiLinkCRC;
+  BSFixedString BehaviorGraphName;
+  SceneEventData() : uiLinkCRC(0) {}
 };
 
 template <class K, class V> struct BSTTuple {
@@ -4507,7 +4507,7 @@ template <class K, class V> struct BSTTuple {
 typedef BSTTuple<BSFixedString, SceneEventData> EventTuple;
 
 struct BSTObjectArenaScrapAllocBase {
-  ScrapHeap *scrapHeap;
+  ScrapHeap *pScrapHeap;
   BSTObjectArenaScrapAllocBase() { BSTObjectArenaScrapAllocBase_ctor(this); }
 };
 
@@ -4519,14 +4519,14 @@ extern void *BSTObjectArena_Reserve_BSTObjectArenaHeapAlignAlloc(HeapArena *);
 
 struct HeapArena {
   struct Page;
-  Page *head;
-  Page **next;
-  Page *tail;
-  Page *free;
-  char *end;
-  char *begin;
-  unsigned size;
-  HeapArena() : head(0), next(&head), tail(0), free(0), end(0), begin(0), size(0) {}
+  Page *pHead;
+  Page **ppTail;
+  Page *pCurr;
+  Page *pAvail;
+  char *pCurrAddPos;
+  char *pCurrHeadPos;
+  unsigned Size;
+  HeapArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
   void push_back(EventTuple &&v) {
     EventTuple *p = static_cast<EventTuple *>(BSTObjectArena_Reserve_BSTObjectArenaHeapAlignAlloc(this));
     if (p)
@@ -4536,46 +4536,46 @@ struct HeapArena {
 
 class ScrapArena : private BSTObjectArenaScrapAllocBase {
   struct Page {
-    char buffer[sizeof(EventTuple) * 32];
-    Page *next;
+    char cBuffer[sizeof(EventTuple) * 32];
+    Page *pNext;
   };
-  Page *head;
-  Page **next;
-  Page *tail;
-  Page *free;
-  char *end;
-  char *begin;
-  unsigned size;
+  Page *pHead;
+  Page **ppTail;
+  Page *pCurr;
+  Page *pAvail;
+  char *pCurrAddPos;
+  char *pCurrHeadPos;
+  unsigned Size;
 
 public:
-  ScrapArena() : head(0), next(&head), tail(0), free(0), end(0), begin(0), size(0) {}
+  ScrapArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
   ~ScrapArena() { BSTObjectArena_dtor_BGSSynchronizedAnimationManager(this); }
   void push_back(EventTuple &&v) {
-    if (!tail || end == tail->buffer + sizeof(tail->buffer)) {
+    if (!pCurr || pCurrAddPos == pCurr->cBuffer + sizeof(pCurr->cBuffer)) {
       Page *page;
-      if (free) {
-        page = free;
-        free = free->next;
+      if (pAvail) {
+        page = pAvail;
+        pAvail = pAvail->pNext;
       } else {
-        page = static_cast<Page *>(scrapHeap->Allocate(sizeof(Page), 0x10));
+        page = static_cast<Page *>(pScrapHeap->Allocate(sizeof(Page), 0x10));
       }
       if (page) {
-        page->next = 0;
-        *next = page;
-        next = &page->next;
-        tail = page;
+        page->pNext = 0;
+        *ppTail = page;
+        ppTail = &page->pNext;
+        pCurr = page;
       } else {
         page = 0;
-        tail = 0;
+        pCurr = 0;
       }
       // The event storage starts at the page address.
-      end = reinterpret_cast<char *>(page);
-      if (!begin)
-        begin = end;
+      pCurrAddPos = reinterpret_cast<char *>(page);
+      if (!pCurrHeadPos)
+        pCurrHeadPos = pCurrAddPos;
     }
-    ++size;
-    EventTuple *p = reinterpret_cast<EventTuple *>(end);
-    end += sizeof(EventTuple);
+    ++Size;
+    EventTuple *p = reinterpret_cast<EventTuple *>(pCurrAddPos);
+    pCurrAddPos += sizeof(EventTuple);
     if (p)
       new (p) EventTuple(static_cast<EventTuple &&>(v));
   }
@@ -4583,19 +4583,19 @@ public:
 
 class SyncData {
 public:
-  HeapArena eventToSceneData;
+  HeapArena EventToSceneDataM;
   char pad38[0xc];
   NiPoint3 offset;
-  const char *sentinel;
+  const char *EventToSceneDataLookup_pTerminator;
   void *pad58;
-  void *zero60;
+  void *EventToSceneDataLookup_pTable;
   char pad68[8];
   SyncData() {
     offset.x = 0.0f;
     offset.y = 0.0f;
     offset.z = 0.0f;
-    sentinel = BSTScatterTableKernel_deadbeef_BGSSynchronizedAnimationManager;
-    zero60 = 0;
+    EventToSceneDataLookup_pTerminator = BSTScatterTableKernel_deadbeef_BGSSynchronizedAnimationManager;
+    EventToSceneDataLookup_pTable = 0;
   }
   static void *operator new(size_t n) {
     return MemoryManager::Instance().Allocate(n, 0, false);
@@ -4625,7 +4625,7 @@ SyncData *ReadSyncAnimDataForSubgraph(BSResourceNiBinaryStream &arSyncAnimDataFi
     arSyncAnimDataFile.GetLine(buf, 0x400, 10);
     BSStringUtilities::Rstrip(buf);
     RawId tmp;
-    subgraphID.identifier = SubgraphIdentifier_ctor_uint64(&tmp, _strtoui64(buf, 0, 10))->identifier;
+    subgraphID.ulIdentifier = SubgraphIdentifier_ctor_uint64(&tmp, _strtoui64(buf, 0, 10))->ulIdentifier;
   }
   arSyncAnimDataFile.GetLine(buf, 0x400, 10);
   unsigned count = atoi(buf);
@@ -4638,11 +4638,11 @@ SyncData *ReadSyncAnimDataForSubgraph(BSResourceNiBinaryStream &arSyncAnimDataFi
     arSyncAnimDataFile.GetLine(eventName, 0x400, 10);
     BSStringUtilities::Rstrip(eventName);
     arSyncAnimDataFile.GetLine(buf, 0x400, 10);
-    eventData.crc = (unsigned)_strtoui64(buf, 0, 10);
+    eventData.uiLinkCRC = (unsigned)_strtoui64(buf, 0, 10);
     if (auiVersion <= 3)
       arSyncAnimDataFile.GetLine(eventName2, 0x400, 10);
     arSyncAnimDataFile.GetLine(buf, 0x400, 10);
-    NiPoint3 &t = eventData.transform.m_Translate;
+    NiPoint3 &t = eventData.Offset.m_Translate;
     t.x = (float)atof(buf);
     char *p = strchr(buf + 1, ' ');
     t.y = (float)atof(p);
@@ -4663,7 +4663,7 @@ SyncData *ReadSyncAnimDataForSubgraph(BSResourceNiBinaryStream &arSyncAnimDataFi
     float yz = quat.y * tz;
     float zz = quat.z * tz;
 
-    NiPoint4 *m = eventData.transform.m_Rotate.m_pEntry;
+    NiPoint4 *m = eventData.Offset.m_Rotate.m_pEntry;
     m[0].v.x = 1.0f - (zz + yy);
     m[0].v.y = xy + wz;
     m[0].v.z = xz - wy;
@@ -4685,7 +4685,7 @@ SyncData *ReadSyncAnimDataForSubgraph(BSResourceNiBinaryStream &arSyncAnimDataFi
     BSFixedString eventNameFS(eventName);
     EventTuple tuple(eventNameFS, eventData);
     if (readData)
-      readData->eventToSceneData.push_back(static_cast<EventTuple &&>(tuple));
+      readData->EventToSceneDataM.push_back(static_cast<EventTuple &&>(tuple));
     else
       eventToSceneDataArena.push_back(static_cast<EventTuple &&>(tuple));
   }
@@ -4701,7 +4701,7 @@ SyncData *ReadSyncAnimDataForSubgraph(BSResourceNiBinaryStream &arSyncAnimDataFi
       arSyncAnimDataFile.GetLine(buf, 0x400, 10);
       BSStringUtilities::Rstrip(buf);
       RawId tmp;
-      subgraphID.identifier = SubgraphIdentifier_ctor_uint64(&tmp, _strtoui64(buf, 0, 10))->identifier;
+      subgraphID.ulIdentifier = SubgraphIdentifier_ctor_uint64(&tmp, _strtoui64(buf, 0, 10))->ulIdentifier;
       crc = BGSSynchronizedAnimationManager_AddSyncAnimData(BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager, subgraphID, eventToSceneDataArena, crc);
     }
   }
@@ -4755,12 +4755,12 @@ public:
         Page* pPage;
     };
 
-    BSTObjectArena() : pHead(0), ppTail(&pHead), pTail(0), pFree(0), pEnd(0), pBegin(0), uiSize(0) {}
+    BSTObjectArena() : pHead(0), ppTail(&pHead), pTail(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
     ~BSTObjectArena();
 
     __forceinline iterator end() const
     {
-        T* p = pEnd;
+        T* p = pCurrAddPos;
         if (pTail && p >= pTail->aItems + N && pTail->pNext)
             p = pTail->pNext->aItems;
         return iterator(p, 0);
@@ -4768,7 +4768,7 @@ public:
 
     __forceinline iterator begin() const
     {
-        return pBegin == pEnd ? end() : iterator(pHead ? pBegin : 0, pHead);
+        return pCurrHeadPos == pCurrAddPos ? end() : iterator(pHead ? pCurrHeadPos : 0, pHead);
     }
 
     __forceinline void Add(const T& arItem)
@@ -4781,10 +4781,10 @@ public:
 private:
     __forceinline T* AddUninitialized()
     {
-        if (!pTail || pEnd == pTail->aItems + N) {
-            Page* pPage = pFree;
+        if (!pTail || pCurrAddPos == pTail->aItems + N) {
+            Page* pPage = pAvail;
             if (pPage)
-                pFree = pPage->pNext;
+                pAvail = pPage->pNext;
             else
                 pPage = static_cast<Page*>(this->Allocate(sizeof(Page)));
 
@@ -4793,24 +4793,24 @@ private:
                 *ppTail = pPage;
                 ppTail = &pPage->pNext;
                 pTail = pPage;
-                pEnd = pPage->aItems;
+                pCurrAddPos = pPage->aItems;
             } else {
-                pEnd = 0;
+                pCurrAddPos = 0;
                 pTail = 0;
             }
-            pBegin = pBegin ? pBegin : pEnd;
+            pCurrHeadPos = pCurrHeadPos ? pCurrHeadPos : pCurrAddPos;
         }
-        ++uiSize;
-        return pEnd++;
+        ++Size;
+        return pCurrAddPos++;
     }
 
     Page* pHead;
     Page** ppTail;
     Page* pTail;
-    Page* pFree;
-    T* pEnd;
-    T* pBegin;
-    unsigned int uiSize;
+    Page* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    unsigned int Size;
 };
 
 typedef BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> BehaviorRootArena;
@@ -4826,7 +4826,7 @@ class TESRace
 {
 public:
     char raceData[0x2E8];
-    BGSBehaviorGraphModel behaviorGraph[2];
+    BGSBehaviorGraphModel pBehaviorGraph[2];
 };
 
 
@@ -4863,7 +4863,7 @@ bool IsFirstPersonGraph(const Actor& arActor, const SubgraphIdentifier& arGraphI
 
     BSFixedString sfirstBehaviorProject;
     const TESRace* pRace = arActor.pRace;
-    const char* pProject = pRace->behaviorGraph[arActor.GetAnimationSex()].GetModel();
+    const char* pProject = pRace->pBehaviorGraph[arActor.GetAnimationSex()].GetModel();
     if (AnimationSystemUtils::GetPotentialFirstPersonProject(pProject, sfirstBehaviorProject))
         behaviorRootA.Add(sfirstBehaviorProject);
 
@@ -5241,10 +5241,10 @@ public:
 template <class T1, class T2>
 struct BSTTuple
 {
-    BSTTuple(const BSTTuple& arRHS) : first(arRHS.first), second(arRHS.second) {}
+    BSTTuple(const BSTTuple& arRHS) : First(arRHS.First), Second(arRHS.Second) {}
 
-    T1 first;
-    T2 second;
+    T1 First;
+    T2 Second;
 };
 
 template <unsigned int Align>
@@ -5262,7 +5262,7 @@ private:
     void* Reserve();
 
     uint8_t unk00[0x38];
-    unsigned int uiSize;
+    unsigned int Size;
 };
 
 template <>
@@ -5270,7 +5270,7 @@ unsigned int BSTObjectArena<BSTTuple<SubgraphIdentifier, BGSSynchronizedAnimatio
 {
     void* pSlot = Reserve();
     new (pSlot) BSTTuple<SubgraphIdentifier, BGSSynchronizedAnimationManager::SceneEventData>(amValue);
-    return uiSize - 1;
+    return Size - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_SubgraphIdentifier_BGSSynchronizedAnimationManager
 
@@ -5343,7 +5343,7 @@ private:
     void* Reserve();
 
     uint8_t unk00[0x30];
-    unsigned int uiSize;
+    unsigned int Size;
 };
 
 template <>
@@ -5351,7 +5351,7 @@ unsigned int BSTObjectArena<BSTTuple<BSFixedString, BGSSynchronizedAnimationMana
 {
     void* pSlot = Reserve();
     new (pSlot) BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData>(static_cast<BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData>&&>(amValue));
-    return uiSize - 1;
+    return Size - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_BGSSynchronizedAnimationManager
 
@@ -5424,7 +5424,7 @@ private:
     void* Reserve();
 
     uint8_t unk00[0x38];
-    unsigned int uiSize;
+    unsigned int Size;
 };
 
 template <>
@@ -5432,7 +5432,7 @@ unsigned int BSTObjectArena<BSTTuple<BSFixedString, BGSSynchronizedAnimationMana
 {
     void* pSlot = Reserve();
     new (pSlot) BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData>(static_cast<BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData>&&>(amValue));
-    return uiSize - 1;
+    return Size - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_BGSSynchronizedAnimationManager_SceneEventData
 
@@ -5472,79 +5472,79 @@ class BSTObjectArena : public Allocator {
 public:
     // One page: N items, then the link to the next page.  src: reasoned (the link follows the items)
     struct Page {
-        T items[N];
-        Page* next;
+        T cBuffer[N];
+        Page* pNext;
     };
 
     void Clear(bool freePages);
 
     // src: reasoned (the field offsets are read from the code)
-    Page* head;
-    Page** tail;
-    Page* last;
-    Page* freePages;
-    T* back;
-    T* front;
-    uint32_t size;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 };
 
 // Removes every item and page; with freePages, also frees the pages kept for reuse.  src: PC_PDB_2019 0x140819430
 template <>
 void BSTObjectArena<BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData>, BSTObjectArenaScrapAlignAlloc<16>, 32>::Clear(bool abFreeMemory)
 {
-    while (size) {
-        front->~BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData>();
-        ++front;
-        Page* page = head;
-        Page** link = &page->next;
-        if (front >= reinterpret_cast<BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData>*>(link)) {
+    while (Size) {
+        pCurrHeadPos->~BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData>();
+        ++pCurrHeadPos;
+        Page* page = pHead;
+        Page** link = &page->pNext;
+        if (pCurrHeadPos >= reinterpret_cast<BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData>*>(link)) {
             Page* next = *link;
-            if (page == last) {
-                back = 0;
-                front = 0;
-                tail = &head;
-                last = 0;
+            if (page == pCurr) {
+                pCurrAddPos = 0;
+                pCurrHeadPos = 0;
+                ppTail = &pHead;
+                pCurr = 0;
             } else {
-                front = next->items;
+                pCurrHeadPos = next->cBuffer;
             }
             if (abFreeMemory) {
                 this->Deallocate(page);
-                head = next;
+                pHead = next;
             } else {
-                *link = this->freePages;
-                this->freePages = head;
-                head = next;
+                *link = this->pAvail;
+                this->pAvail = pHead;
+                pHead = next;
             }
         }
-        --size;
+        --Size;
     }
-    while (head) {
-        Page* next = head->next;
-        if (head == last) {
-            back = 0;
-            front = 0;
-            tail = &head;
-            last = 0;
+    while (pHead) {
+        Page* next = pHead->pNext;
+        if (pHead == pCurr) {
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
         } else {
-            front = next->items;
+            pCurrHeadPos = next->cBuffer;
         }
         if (abFreeMemory) {
-            this->Deallocate(head);
+            this->Deallocate(pHead);
         } else {
-            head->next = this->freePages;
-            this->freePages = head;
+            pHead->pNext = this->pAvail;
+            this->pAvail = pHead;
         }
-        head = next;
+        pHead = next;
     }
-    last = 0;
-    back = 0;
-    front = 0;
-    tail = &head;
+    pCurr = 0;
+    pCurrAddPos = 0;
+    pCurrHeadPos = 0;
+    ppTail = &pHead;
     if (abFreeMemory) {
-        while (this->freePages) {
-            Page* next = this->freePages->next;
-            this->Deallocate(this->freePages);
-            this->freePages = next;
+        while (this->pAvail) {
+            Page* next = this->pAvail->pNext;
+            this->Deallocate(this->pAvail);
+            this->pAvail = next;
         }
     }
 }

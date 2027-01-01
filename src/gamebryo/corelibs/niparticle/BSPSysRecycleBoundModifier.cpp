@@ -110,14 +110,14 @@ class BSPSysRecycleBoundModifier : public NiPSysModifier {
 public:
     void BSPSysRecycleBoundModifier_LinkObject(NiStream& stream);
 
-    NiPointer<NiRefObject> target;
+    NiPointer<NiRefObject> spBound;
 };
 
 // Links the modifier after loading: the base's links, then the target object from the stream.
 void BSPSysRecycleBoundModifier::BSPSysRecycleBoundModifier_LinkObject(NiStream& arStream)
 {
     NiPSysModifier_LinkObject(arStream);
-    target = arStream.NiStream_GetObjectFromLinkID();
+    spBound = arStream.NiStream_GetObjectFromLinkID();
 }
 }   // namespace ns_BSPSysRecycleBoundModifier_LinkObject
 
@@ -126,14 +126,14 @@ extern "C" bool NiPSysModifier_RegisterStreamables(void* self, void* arg);
 
 struct Cls_141c7eca0 {
     uint8_t unk00[0x48];
-    void* ptr48;
+    void* spBound;
 };
 
 extern "C" bool BSPSysRecycleBoundModifier_RegisterStreamables(Cls_141c7eca0* self, void* arg)
 {
     bool bresult = NiPSysModifier_RegisterStreamables(self, arg);
     if (bresult) {
-        void* obj = self->ptr48;
+        void* obj = self->spBound;
         if (obj != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(obj);
             typedef void (*Fn)(void*, void*);
@@ -255,13 +255,13 @@ struct BSPSysRecycleBoundModifier
 {
     void*  m_pVtable;      // +0x00
     char   m_auGap08[0x28];
-    float  m_fBound0;      // +0x30
-    float  m_fBound1;      // +0x34
-    float  m_fBound2;      // +0x38
-    float  m_fBound3;      // +0x3c
-    float  m_fBound4;      // +0x40
-    float  m_fBound5;      // +0x44
-    NiAVObject*  m_pOwner;       // +0x48
+    float  BoundOffset_x;      // +0x30
+    float  BoundOffset_y;      // +0x34
+    float  BoundOffset_z;      // +0x38
+    float  BoundExtents_x;      // +0x3c
+    float  BoundExtents_y;      // +0x40
+    float  BoundExtents_z;      // +0x44
+    NiAVObject*  spBound;       // +0x48
 };
 
 // Builds a recycle-bound modifier with both radius triples at their defaults.
@@ -271,14 +271,14 @@ BSPSysRecycleBoundModifier* BSPSysRecycleBoundModifier_ctor(BSPSysRecycleBoundMo
     NiPSysModifier_ctor_BSFixedString(self, BSPSysRecycleBoundModifier_ModifierTagS, 0x1964);
     self->m_pVtable = BSPSysRecycleBoundModifier_vftable;
 
-    self->m_fBound0 = NiPoint3_ZERO;
-    self->m_fBound1 = NiPoint3_ZERO_y;
-    self->m_fBound2 = NiPoint3_ZERO_z;
-    self->m_fBound3 = NiPoint3_ZERO;
-    self->m_fBound4 = NiPoint3_ZERO_y;
-    self->m_fBound5 = NiPoint3_ZERO_z;
+    self->BoundOffset_x = NiPoint3_ZERO;
+    self->BoundOffset_y = NiPoint3_ZERO_y;
+    self->BoundOffset_z = NiPoint3_ZERO_z;
+    self->BoundExtents_x = NiPoint3_ZERO;
+    self->BoundExtents_y = NiPoint3_ZERO_y;
+    self->BoundExtents_z = NiPoint3_ZERO_z;
 
-    self->m_pOwner = NULL;
+    self->spBound = NULL;
     return self;
 }
 }   // namespace ns_BSPSysRecycleBoundModifier_ctor
@@ -411,8 +411,8 @@ public:
 class NiPSysData {
 public:
   unsigned char geometryState[0x14];
-  unsigned short m_usActiveCount;
-  unsigned short GetActiveVertexCount() const { return m_usActiveCount; }
+  unsigned short m_usActive;
+  unsigned short GetActiveVertexCount() const { return m_usActive; }
 };
 
 struct BSPSysRecycleBoundModifier {
@@ -548,9 +548,9 @@ public:
     virtual void ProcessClone(NiCloningProcess& process);
 
 private:
-    NiPoint3 m_kBoundMin;
-    NiPoint3 m_kBoundMax;
-    NiPointer<NiAVObject> m_spBoundObject;
+    NiPoint3 BoundOffset;
+    NiPoint3 BoundExtents;
+    NiPointer<NiAVObject> spBound;
 };
 
 // src: PC_PDB_2019 0x141c7f450
@@ -562,8 +562,8 @@ void BSPSysRecycleBoundModifier::ProcessClone(NiCloningProcess& arCloning) {
     NiObject* clone = nullptr;
     arCloning.m_kCloneMap.GetAt(this, clone);
     NiObject* boundClone = nullptr;
-    arCloning.m_kCloneMap.GetAt(m_spBoundObject, boundClone);
-    static_cast<BSPSysRecycleBoundModifier*>(clone)->m_spBoundObject = static_cast<NiAVObject*>(boundClone);
+    arCloning.m_kCloneMap.GetAt(spBound, boundClone);
+    static_cast<BSPSysRecycleBoundModifier*>(clone)->spBound = static_cast<NiAVObject*>(boundClone);
 }
 }   // namespace ns_BSPSysRecycleBoundModifier_ProcessClone
 

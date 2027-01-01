@@ -83,8 +83,8 @@ public:
 };
 typedef BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> DoorPtr;
 struct BSScrapNavmeshInfoPath {
-    BSTArray<const BSNavmeshInfo*, BSScrapArrayAllocator> NavmeshInfoArray;
-    BSTArray<DoorPtr, BSScrapArrayAllocator> DoorArray;
+    BSTArray<const BSNavmeshInfo*, BSScrapArrayAllocator> Infos;
+    BSTArray<DoorPtr, BSScrapArrayAllocator> Doors;
 };
 
 extern __declspec(thread) unsigned etMemContextS;
@@ -110,22 +110,22 @@ float BSPathing::ComputeApproxPathLengthFromInfoSearchResults(BSPathingLocation&
     MemoryContext context;
     NiPoint3 previous = arStartLoc.Location;
     float distance = 0;
-    unsigned meshCount = arInfoPath.NavmeshInfoArray.size;
-    unsigned doorCount = arInfoPath.DoorArray.size;
+    unsigned meshCount = arInfoPath.Infos.size;
+    unsigned doorCount = arInfoPath.Doors.size;
     if (doorCount) {
-        unsigned i = arInfoPath.DoorArray[0].ptr ? 0 : 1;
+        unsigned i = arInfoPath.Doors[0].ptr ? 0 : 1;
         for (; i < meshCount; ++i) {
-            if (i < doorCount && arInfoPath.DoorArray[i].ptr) {
+            if (i < doorCount && arInfoPath.Doors[i].ptr) {
                 BSPathingLocation thisSideDoorLoc, otherSideDoorLoc;
-                if (arInfoPath.DoorArray[i]->GetThisSideDoorLoc(thisSideDoorLoc) &&
-                    arInfoPath.DoorArray[i]->GetOtherSideDoorLoc(otherSideDoorLoc)) {
+                if (arInfoPath.Doors[i]->GetThisSideDoorLoc(thisSideDoorLoc) &&
+                    arInfoPath.Doors[i]->GetOtherSideDoorLoc(otherSideDoorLoc)) {
                     distance += Distance(previous, thisSideDoorLoc.Location);
                     previous.x = otherSideDoorLoc.Location.x;
                     previous.y = otherSideDoorLoc.Location.y;
                     previous.z = otherSideDoorLoc.Location.z;
                 }
             } else {
-                const NiPoint3& next = arInfoPath.NavmeshInfoArray[i]->ApproxLocation;
+                const NiPoint3& next = arInfoPath.Infos[i]->ApproxLocation;
                 float x = next.x;
                 float y = next.y;
                 float z = next.z;
@@ -359,16 +359,16 @@ struct NavmeshSearchLedgeFilter {
   bool bAllowLedges;
 };
 struct NavmeshSearchDistFromCenterFilter {
-  const NiPoint3* pCenter;
+  const NiPoint3* rCenter;
   float fSqrRadius;
 };
 struct NavmeshSearchDoorFilter {
   BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> spActorLockData;
   bool bCanOpenDoors;
-  bool bIgnoreLocks;
+  bool IgnoreLocks;
 };
 struct NavmeshSearchBadNodeFilter {
-  const BSScrapArray<BSFastNavmeshEdgeHandle>* pBadNodes;
+  const BSScrapArray<BSFastNavmeshEdgeHandle>* rBadNodes;
   float fBadNodeCostMultiplier;
 };
 struct NavmeshSearchTriangleFlagFilter {
@@ -614,9 +614,9 @@ struct BSNavmeshTriangle {
   unsigned short Vertices[3];
   unsigned short Triangles[3];
   float fHeight;
-  unsigned int uiTriangleFlags;
+  unsigned int TriangleFlags;
   unsigned char cFlags;
-  bool GetTriangleFlag(unsigned int auiBit) const { return ((uiTriangleFlags >> auiBit) & 1) != 0; }
+  bool GetTriangleFlag(unsigned int auiBit) const { return ((TriangleFlags >> auiBit) & 1) != 0; }
 
   char GetNeighborCount() const {
     char ccount = 0;
@@ -704,10 +704,10 @@ struct BSFastNavmeshEdgeHandle {
   BSFastNavmeshEdgeHandle(BSNavmesh *apNavMesh, unsigned short ausTriangle, int aiEdge) {
     Triangle.pNavMesh = apNavMesh;
     Triangle.usTriangle = ausTriangle;
-    iEdge = aiEdge;
+    iEdgeIndex = aiEdge;
   }
   BSFastNavmeshTriHandle Triangle;
-  int iEdge;
+  int iEdgeIndex;
 };
 
 class BSNavmesh : public BSIntrusiveRefCounted {
@@ -756,7 +756,7 @@ public:
   signed char cMinScore;
   NiPoint3 Center;
   float fRadius;
-  long uiRefCount;
+  long iRefCount;
 
   void ClearUnseenTriangles();
   bool GetOffsetForNavMesh(unsigned int aNavMeshID, unsigned int &aRetOffset);
@@ -965,8 +965,8 @@ class BSPathing;
 
 struct Sphere
 {
-    NiPoint3 center;
-    float radius;
+    NiPoint3 Center;
+    float fRadius;
 };
 enum ANGLE_DIRECTION : int
 {
@@ -1023,40 +1023,40 @@ namespace BSNavMeshInternal
 {
 struct FSIEResult
 {
-    int found;
-    int edge;
-    AngleSinCos angle;
+    int eType;
+    int iEdge;
+    AngleSinCos Angle;
 };
 }
 using BSNavMeshInternal::FSIEResult;
 struct BSFastNavmeshEdgeHandle
 {
-    BSNavmesh* navmesh;
-    unsigned short tri;
+    BSNavmesh* pNavMesh;
+    unsigned short usTriangle;
     char padding[6];
-    int edge;
+    int iEdgeIndex;
     BSFastNavmeshEdgeHandle() {}
-    BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle& o) : navmesh(o.navmesh), tri(o.tri), edge(o.edge)
+    BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle& o) : pNavMesh(o.pNavMesh), usTriangle(o.usTriangle), iEdgeIndex(o.iEdgeIndex)
     {
     }
     BSFastNavmeshEdgeHandle& operator=(const BSFastNavmeshEdgeHandle& o)
     {
-        navmesh = o.navmesh;
-        tri = o.tri;
-        edge = o.edge;
+        pNavMesh = o.pNavMesh;
+        usTriangle = o.usTriangle;
+        iEdgeIndex = o.iEdgeIndex;
         return *this;
     }
 };
 struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle
 {
-    NiPoint3 point;
+    NiPoint3 Location;
 };
 struct BSFastNavmeshTriLocation
 {
-    BSNavmesh* navmesh;
-    unsigned short tri;
+    BSNavmesh* pNavMesh;
+    unsigned short usTriangle;
     char padding[6];
-    NiPoint3 point;
+    NiPoint3 Location;
 };
 
 class BSNavmesh
@@ -1138,40 +1138,40 @@ bool BSPathing::CheckArc(BSNavmesh* apMesh, unsigned short ausTriangle, int aiEd
         arc.End.Rotate(arc.Dir);
     FSIEResult result;
     apMesh->FindSphereIntersectingEdge(result, ausTriangle, arc.Start, arc.Dir, aSphere);
-    if (!result.found)
+    if (!result.eType)
     {
         if (apReturnLocation)
         {
             const AngleSinCos& end = arc.End;
-            apReturnLocation->navmesh = apMesh;
-            apReturnLocation->tri = ausTriangle;
-            radius = aSphere.radius;
+            apReturnLocation->pNavMesh = apMesh;
+            apReturnLocation->usTriangle = ausTriangle;
+            radius = aSphere.fRadius;
             float sinEnd = arc.End.fSin;
             NiPoint3 arcEnd;
             float fzheight;
             arcEnd.x = end.fCos * radius;
             arcEnd.y = sinEnd * radius;
-            arcEnd.x += aSphere.center.x;
-            fzheight = arcEnd.z = aSphere.center.z;
-            arcEnd.y += aSphere.center.y;
+            arcEnd.x += aSphere.Center.x;
+            fzheight = arcEnd.z = aSphere.Center.z;
+            arcEnd.y += aSphere.Center.y;
             apMesh->ComputeTriangleZForLocation(ausTriangle, arcEnd, fzheight);
-            apReturnLocation->point.x = arcEnd.x;
-            apReturnLocation->point.y = arcEnd.y;
-            apReturnLocation->point.z = fzheight;
+            apReturnLocation->Location.x = arcEnd.x;
+            apReturnLocation->Location.y = arcEnd.y;
+            apReturnLocation->Location.z = fzheight;
         }
         return true;
     }
-    AngleSinCos firstAngle = result.angle;
-    int firstEdge = result.edge;
+    AngleSinCos firstAngle = result.Angle;
+    int firstEdge = result.iEdge;
     bool skip = false;
     if (firstAngle.Equals(arc.Start) && aiEdgeIndex == firstEdge)
         skip = true;
     while (firstAngle.Equals(arc.End))
         arc.End.Rotate(arc.Dir);
     BSFastNavmeshEdgeHandle currentEdge;
-    currentEdge.navmesh = apMesh;
-    currentEdge.tri = ausTriangle;
-    currentEdge.edge = firstEdge;
+    currentEdge.pNavMesh = apMesh;
+    currentEdge.usTriangle = ausTriangle;
+    currentEdge.iEdgeIndex = firstEdge;
     AngleSinCos currentAngle = firstAngle;
     bool moved = false;
     for (;;)
@@ -1186,38 +1186,38 @@ bool BSPathing::CheckArc(BSNavmesh* apMesh, unsigned short ausTriangle, int aiEd
             {
                 const AngleSinCos& end = currentAngle;
                 float sinEnd = end.fSin;
-                apReturnIntersection->navmesh = currentEdge.navmesh;
-                apReturnIntersection->tri = currentEdge.tri;
-                apReturnIntersection->edge = currentEdge.edge;
-                radius = aSphere.radius;
+                apReturnIntersection->pNavMesh = currentEdge.pNavMesh;
+                apReturnIntersection->usTriangle = currentEdge.usTriangle;
+                apReturnIntersection->iEdgeIndex = currentEdge.iEdgeIndex;
+                radius = aSphere.fRadius;
                 NiPoint3 arcEnd;
                 float fzheight;
                 arcEnd.x = end.fCos * radius;
                 arcEnd.y = sinEnd * radius;
-                arcEnd.x += aSphere.center.x;
-                fzheight = arcEnd.z = aSphere.center.z;
-                arcEnd.y += aSphere.center.y;
-                currentEdge.navmesh->ComputeTriangleZForLocation(currentEdge.tri, arcEnd, fzheight);
-                apReturnIntersection->point.x = arcEnd.x;
-                apReturnIntersection->point.y = arcEnd.y;
-                apReturnIntersection->point.z = fzheight;
+                arcEnd.x += aSphere.Center.x;
+                fzheight = arcEnd.z = aSphere.Center.z;
+                arcEnd.y += aSphere.Center.y;
+                currentEdge.pNavMesh->ComputeTriangleZForLocation(currentEdge.usTriangle, arcEnd, fzheight);
+                apReturnIntersection->Location.x = arcEnd.x;
+                apReturnIntersection->Location.y = arcEnd.y;
+                apReturnIntersection->Location.z = fzheight;
             }
             return false;
         }
-        if (otherEdge.navmesh != currentEdge.navmesh)
+        if (otherEdge.pNavMesh != currentEdge.pNavMesh)
         {
             FSIEResult otherNavmeshResult;
-            otherEdge.navmesh->FindSphereIntersectingEdge(otherNavmeshResult, otherEdge.tri, currentAngle,
+            otherEdge.pNavMesh->FindSphereIntersectingEdge(otherNavmeshResult, otherEdge.usTriangle, currentAngle,
                                                           arc.Dir, aSphere);
-            currentAngle = otherNavmeshResult.angle;
+            currentAngle = otherNavmeshResult.Angle;
         }
         {
             FSIEResult nextResult;
             currentEdge = otherEdge;
-            otherEdge.navmesh->FindNextSphereIntersectingEdge(nextResult, otherEdge.tri, otherEdge.edge,
+            otherEdge.pNavMesh->FindNextSphereIntersectingEdge(nextResult, otherEdge.usTriangle, otherEdge.iEdgeIndex,
                                                               currentAngle, arc.Dir, aSphere);
-            currentEdge.edge = nextResult.edge;
-            currentAngle = nextResult.angle;
+            currentEdge.iEdgeIndex = nextResult.iEdge;
+            currentAngle = nextResult.Angle;
         }
         if (!currentAngle.Equals(firstAngle))
             moved = true;
@@ -1229,21 +1229,21 @@ bool BSPathing::CheckArc(BSNavmesh* apMesh, unsigned short ausTriangle, int aiEd
     if (apReturnLocation)
     {
         const AngleSinCos& end = arc.End;
-        apReturnLocation->navmesh = currentEdge.navmesh;
-        apReturnLocation->tri = currentEdge.tri;
-        radius = aSphere.radius;
+        apReturnLocation->pNavMesh = currentEdge.pNavMesh;
+        apReturnLocation->usTriangle = currentEdge.usTriangle;
+        radius = aSphere.fRadius;
         float sinEnd = arc.End.fSin;
         NiPoint3 arcEnd;
         float fzheight;
         arcEnd.x = end.fCos * radius;
         arcEnd.y = sinEnd * radius;
-        arcEnd.x += aSphere.center.x;
-        fzheight = arcEnd.z = aSphere.center.z;
-        arcEnd.y += aSphere.center.y;
-        currentEdge.navmesh->ComputeTriangleZForLocation(currentEdge.tri, arcEnd, fzheight);
-        apReturnLocation->point.x = arcEnd.x;
-        apReturnLocation->point.y = arcEnd.y;
-        apReturnLocation->point.z = fzheight;
+        arcEnd.x += aSphere.Center.x;
+        fzheight = arcEnd.z = aSphere.Center.z;
+        arcEnd.y += aSphere.Center.y;
+        currentEdge.pNavMesh->ComputeTriangleZForLocation(currentEdge.usTriangle, arcEnd, fzheight);
+        apReturnLocation->Location.x = arcEnd.x;
+        apReturnLocation->Location.y = arcEnd.y;
+        apReturnLocation->Location.z = fzheight;
     }
     return true;
 }
@@ -1678,11 +1678,11 @@ struct BSFastNavmeshTriHandle {
 
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
     bool GetEdgeVertices(NiPoint3 *start, NiPoint3 *end) const {
-        return pNavMesh->GetEdgeVertices(usTriangle, iEdge, start, end);
+        return pNavMesh->GetEdgeVertices(usTriangle, iEdgeIndex, start, end);
     }
     NiPoint3 GetNormal() const { return pNavMesh->GetNormal(usTriangle); }
     NiPoint3 GetTriangleCenter() const { return pNavMesh->GetTriangleCenter(usTriangle); }
-    int iEdge;
+    int iEdgeIndex;
 };
 
 struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
@@ -1700,13 +1700,13 @@ struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
 
 namespace {
 struct TripleCheckRayData {
-    BSFastNavmeshEdgeLocation Start;
-    NiPoint3 EdgeDirection;
-    NiPoint3 EdgeNormal;
+    BSFastNavmeshEdgeLocation StartLocation;
+    NiPoint3 UnitEdgeVector;
+    NiPoint3 UnitPerpVector;
     float fActorRadius;
     void Set(NiPoint3 aDir, NiPoint3 aNormal, float afRadius) {
-        EdgeDirection = aDir;
-        EdgeNormal = aNormal;
+        UnitEdgeVector = aDir;
+        UnitPerpVector = aNormal;
         fActorRadius = afRadius;
     }
 };
@@ -1783,7 +1783,7 @@ bool BSPathing::FindBestActorLocationFromTriangleEdge(const BSFastNavmeshEdgeHan
             rayData.Set(edgeDirection, edgeNormal, afActorRadius);
             bResult = false;
             for (unsigned int uiCheck = 0; uiCheck < CheckPoints.QSize() && !bResult; ++uiCheck) {
-                rayData.Start = CheckPoints[uiCheck];
+                rayData.StartLocation = CheckPoints[uiCheck];
                 BSFastNavmeshEdgeLocation outLocation;
                 bResult = TripleCheckRayFromEdge(rayData, outLocation);
                 if (bResult)
@@ -2076,15 +2076,15 @@ struct BSTSmartPointerIntrusiveRefCount {
 template <class T, template <class> class RefManager>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : pObject(0) {}
-    BSTSmartPointer(T* apObject) : pObject(apObject) { RefManager<T>::Acquire(pObject); }
-    BSTSmartPointer(const BSTSmartPointer& arPtr) : pObject(arPtr.pObject) { RefManager<T>::Acquire(pObject); }
-    ~BSTSmartPointer() { RefManager<T>::Release(pObject); }
-    T* get() const { return pObject; }
-    T* operator->() const { return pObject; }
-    T& operator*() const { return *pObject; }
+    BSTSmartPointer() : pPtr(0) {}
+    BSTSmartPointer(T* apObject) : pPtr(apObject) { RefManager<T>::Acquire(pPtr); }
+    BSTSmartPointer(const BSTSmartPointer& arPtr) : pPtr(arPtr.pPtr) { RefManager<T>::Acquire(pPtr); }
+    ~BSTSmartPointer() { RefManager<T>::Release(pPtr); }
+    T* get() const { return pPtr; }
+    T* operator->() const { return pPtr; }
+    T& operator*() const { return *pPtr; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 // The navmesh's reference count: a vtable, then the count at 0x8 (layout from the bytes; reasoned name).
@@ -2151,11 +2151,11 @@ public:
 struct BSNavmeshTriangle {
     unsigned short Vertices[3];        // 0x00
     unsigned short Triangles[3];       // 0x06: the neighbour across each edge, 0xFFFF on a boundary
-    unsigned int uiExtraInfo;          // 0x0C
-    unsigned int uiFlags;              // 0x10
+    unsigned int fHeight;          // 0x0C
+    unsigned int TriangleFlags;              // 0x10
     unsigned char ucTraversalFlags;    // 0x14
 
-    bool IsDeleted() const { return (uiFlags >> 5) & 1; }
+    bool IsDeleted() const { return (TriangleFlags >> 5) & 1; }
     bool IsEdgeOpen(int aiEdge) const { return Triangles[aiEdge] == 0xFFFF; }
     unsigned short GetVertex(unsigned int auiCorner) const { return Vertices[auiCorner]; }
 };
@@ -2187,8 +2187,8 @@ public:
 // The edge handles and locations (names: PC_PDB_2019 symbols; layouts from the bytes; reasoned field names).
 struct BSFastNavmeshTriHandle {
     BSFastNavmeshTriHandle() {}
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& arHandle) : pNavmesh(arHandle.pNavmesh), usTriangle(arHandle.usTriangle) {}
-    BSNavmesh* pNavmesh;               // 0x00
+    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& arHandle) : pNavMesh(arHandle.pNavMesh), usTriangle(arHandle.usTriangle) {}
+    BSNavmesh* pNavMesh;               // 0x00
     unsigned short usTriangle;         // 0x08
 };
 
@@ -2202,8 +2202,8 @@ struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
 
 struct BSNavmeshTriHandle {
     BSNavmeshTriHandle() {}
-    BSNavmeshTriHandle(const BSNavmeshTriHandle& arHandle) : pNavmeshInfo(arHandle.pNavmeshInfo), usTriangle(arHandle.usTriangle) {}
-    const BSNavmeshInfo* pNavmeshInfo; // 0x00
+    BSNavmeshTriHandle(const BSNavmeshTriHandle& arHandle) : pNavMeshInfo(arHandle.pNavMeshInfo), usTriangle(arHandle.usTriangle) {}
+    const BSNavmeshInfo* pNavMeshInfo; // 0x00
     unsigned short usTriangle;         // 0x08
 };
 
@@ -2332,7 +2332,7 @@ bool FindClosestEdgesInternal(BSPathingLocation& aLocation, unsigned char aucAct
                     pMesh->GetTriangleCenter(usTri, kCenter);
 
                     FastNavMeshEdgeLocationProxy kProxy;
-                    kProxy.pNavmesh = pMesh;
+                    kProxy.pNavMesh = pMesh;
                     kProxy.usTriangle = usTri;
                     kProxy.iEdge = iEdge;
                     kProxy.Location = closestPoint + (kCenter - closestPoint) * 0.1f;

@@ -130,20 +130,20 @@ class TargetData : public IAITarget, public IPackageData {};
 
 extern float fFollowSlowdownZoneWidth_uValue_str;
 extern float fFollowMatchSpeedZoneWidth_uValue_str;
-class BGSProcedurePursueExecState {
+class BGSProcedureFollowExecState {
 public:
   void *vtable;
   ObjectHandle hTarget;
   char pad0c[0x18 - 0x0c];
-  const IAIWorldLocation *pTargetLocation;
-  const IAIWorldLocation *pLocation;
+  const IAIWorldLocation *pEndWhenLeaderAtLocation;
+  const IAIWorldLocation *pEndWhenLeaderLeavesLocation;
   char pad28[0x5c - 0x28];
-  float fFloat5c;
-  float fFloat60;
+  float fFollowRadiusMin;
+  float fFollowRadiusMax;
   char pad64[0x69 - 0x64];
-  bool bFlag69;
-  bool bFlag6a;
-  bool bFlag6b;
+  bool bAccompany;
+  bool bOnlyNeedLOS;
+  bool bWarnToLeave;
 };
 
 struct BGSProcessParams {
@@ -153,9 +153,9 @@ struct BGSProcessParams {
 };
 class BGSProcessContext {
 public:
-  BGSProcessParams *package;
-  BGSProcedurePursueExecState *state;
-  BGSPackageDataList &Data() const { return *package->PackageData; }
+  BGSProcessParams *rParams;
+  BGSProcedureFollowExecState *rExecState;
+  BGSPackageDataList &Data() const { return *rParams->PackageData; }
   void SetNodeFailed();
 };
 class BGSProcedureBase {
@@ -184,14 +184,14 @@ public:
 
 // src: PC_PDB_2019 0x1406f22e0
 void BGSProcedurePursue::InitExecState(BGSProcessContext &arContext) const {
-  BGSProcedurePursueExecState *rfollowExecState = arContext.state;
-  Actor &rProcessingActor = *arContext.package->rProcessingActor;
+  BGSProcedureFollowExecState *rfollowExecState = arContext.rExecState;
+  Actor &rProcessingActor = *arContext.rParams->rProcessingActor;
   NiPointer<TESObjectREFR> sptarget;
   RefrHandles::GetSmartPointer(rfollowExecState->hTarget, sptarget);
   if (!sptarget) {
     TargetData *pTarget = static_cast<TargetData *>(Parameters.GetParam(0, arContext.Data()));
     if (pTarget) {
-      TargetContext targContext(rProcessingActor, arContext.package->package);
+      TargetContext targContext(rProcessingActor, arContext.rParams->package);
       ObjectHandle htarget = pTarget->GetTarget(targContext);
       RefrHandles::GetSmartPointer(htarget, sptarget);
       while (!sptarget && pTarget->HasNextTarget()) {
@@ -200,13 +200,13 @@ void BGSProcedurePursue::InitExecState(BGSProcessContext &arContext) const {
       }
       if (sptarget) {
         rfollowExecState->hTarget = htarget;
-        AllocateLocation(arContext, 1, rfollowExecState->pLocation);
-        AllocateLocation(arContext, 2, rfollowExecState->pTargetLocation);
-        rfollowExecState->bFlag6b = GetBool(arContext, 3);
-        rfollowExecState->fFloat5c = fFollowSlowdownZoneWidth_uValue_str;
-        rfollowExecState->fFloat60 = fFollowMatchSpeedZoneWidth_uValue_str;
-        rfollowExecState->bFlag69 = false;
-        rfollowExecState->bFlag6a = true;
+        AllocateLocation(arContext, 1, rfollowExecState->pEndWhenLeaderLeavesLocation);
+        AllocateLocation(arContext, 2, rfollowExecState->pEndWhenLeaderAtLocation);
+        rfollowExecState->bWarnToLeave = GetBool(arContext, 3);
+        rfollowExecState->fFollowRadiusMin = fFollowSlowdownZoneWidth_uValue_str;
+        rfollowExecState->fFollowRadiusMax = fFollowMatchSpeedZoneWidth_uValue_str;
+        rfollowExecState->bAccompany = false;
+        rfollowExecState->bOnlyNeedLOS = true;
       } else
         arContext.SetNodeFailed();
     } else
@@ -399,7 +399,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray unk08;
+    ParameterArray Parameters;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

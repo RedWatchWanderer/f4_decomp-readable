@@ -93,14 +93,14 @@ void hknpHybridBroadPhase::update(hknpBody* bodies, hknpBroadPhase::UpdateMode m
 
 // @f4 0x14178b520  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:486
 namespace ns_hknpHybridBroadPhase_buildTaskGraph {
-struct Object;
+struct hknpHybridBroadPhase;
 struct Object2;
 struct hkMemoryAllocator;
 
-struct Object
+struct hknpHybridBroadPhase
 {
     uint8_t pad0[0x98];
-    void* m98; // +0x98
+    void* m_taskContext; // +0x98
 };
 
 struct Object2
@@ -120,9 +120,9 @@ void* hknpHybridBroadPhaseTaskContext_ctor(void*);
 void hknpHybridBroadPhaseTaskContext_buildTaskGraph(void*, void*, void*, void*, void*, void*);
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int, void*, void*, void*);
 
-void* hknpHybridBroadPhase_buildTaskGraph(Object* apArg1, void* apArg2, void* world, void* simulationContext, void* newPairsStream, void* taskGraphOut)
+void* hknpHybridBroadPhase_buildTaskGraph(hknpHybridBroadPhase* apArg1, void* apArg2, void* world, void* simulationContext, void* newPairsStream, void* taskGraphOut)
 {
-    if (apArg1->m98 == 0)
+    if (apArg1->m_taskContext == 0)
     {
         Object2* result = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter, apArg2, world, simulationContext));
         void* result2 = result->m58->blockAlloc(0x100);
@@ -132,9 +132,9 @@ void* hknpHybridBroadPhase_buildTaskGraph(Object* apArg1, void* apArg2, void* wo
             void* result3 = hknpHybridBroadPhaseTaskContext_ctor(result2);
             value4 = result3;
         }
-        apArg1->m98 = value4;
+        apArg1->m_taskContext = value4;
     }
-    hknpHybridBroadPhaseTaskContext_buildTaskGraph(apArg1->m98, apArg2, world, simulationContext, newPairsStream, taskGraphOut);
+    hknpHybridBroadPhaseTaskContext_buildTaskGraph(apArg1->m_taskContext, apArg2, world, simulationContext, newPairsStream, taskGraphOut);
     return apArg2;
 }
 }   // namespace ns_hknpHybridBroadPhase_buildTaskGraph
@@ -147,7 +147,7 @@ namespace ns_hknpHybridBroadPhase_getExtents {
 struct hknpHybridAabbTree {
     char* m_nodes;
     char m_pad0[0x20 - 8];
-    int m_rootIdx;
+    int m_rootNodeIdx;
 };
 
 class hknpHybridBroadPhase {
@@ -170,7 +170,7 @@ void hknpHybridBroadPhase::getExtents(hkAabb16& extents) const
     for (unsigned char i = 0; i < m_numLayers; ++i)
     {
         hknpHybridAabbTree const* pTree = m_trees[i];
-        int const iNode = pTree->m_rootIdx;
+        int const iNode = pTree->m_rootNodeIdx;
         if (iNode == 0x7FFFFFFF)
             continue;
 
@@ -275,7 +275,7 @@ public:
 
     T* m_data;          // +0x00
     int m_size;         // +0x08
-    int m_capacity;     // +0x0c
+    int m_capacityAndFlags;     // +0x0c
 };
 
 template <class T0, class T1, class T2>

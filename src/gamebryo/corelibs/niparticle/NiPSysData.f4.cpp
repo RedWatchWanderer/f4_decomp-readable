@@ -62,17 +62,17 @@ class NiQuaternion : public NiMemObject
 {
 public:
     NiQuaternion() {}
-    float w, x, y, z;
+    float m_fW, m_fX, m_fY, m_fZ;
 };
 
 
 struct NiBound
 {
-    NiPoint3 center;
+    NiPoint3 m_kCenter;
     union { float radius; int radiusBits; };
     void Set(const NiPoint3& position, float extent)
     {
-        center = position;
+        m_kCenter = position;
         radius = extent;
     }
 };
@@ -234,7 +234,7 @@ void NiPSysData::CopyMembers(NiPSysData* pkDest, NiCloningProcess& kCloning)
     pkDest->m_pfRotationSpeeds = speeds;
     pkDest->m_usNumAddedParticles = m_usNumAddedParticles;
     pkDest->m_usAddedParticlesBase = m_usAddedParticlesBase;
-    pkDest->bound.Set(bound.center, bound.radius);
+    pkDest->bound.Set(bound.m_kCenter, bound.radius);
 }
 }   // namespace ns_NiPSysData_CopyMembers
 
@@ -259,9 +259,9 @@ public:
 };
 class NiParticleInfo : public NiMemObject {
 public:
-    NiPoint3 velocity;
-    float fAge, fLifeSpan, fLastUpdate;
-    unsigned short usCode;
+    NiPoint3 m_kVelocity;
+    float m_fAge, m_fLifeSpan, m_fLastUpdate;
+    unsigned short m_usGeneration;
     unsigned char flags[6];
     NiParticleInfo();
 };
@@ -347,8 +347,8 @@ private:
     float m_fLastUpdate;
     unsigned short m_usGeneration;
     unsigned short m_usCode;
-    unsigned short m_usIndex;
-    unsigned short m_usFlags;
+    unsigned short sSubTexFrame;
+    unsigned short sSubTexFrameCount;
 };
 
 class NiParticlesData {

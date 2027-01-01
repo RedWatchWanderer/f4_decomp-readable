@@ -140,7 +140,7 @@ private:
     std::aligned_storage<0x10, 8>::type faceTarget;
 
 public:
-    BSPathingLocation destination;
+    BSPathingLocation Location;
 };
 
 // src: Actor::StopHover for the request hierarchy and intrusive reference count.
@@ -245,7 +245,7 @@ extern "C" void Actor_StartHover(Actor* actor)
 
         const BSPathingGoal& goal = sprequest->goal;
         const NiPoint3 targetRotation = {
-            0.0f, 0.0f, goal.GetZAngle(goal.destination.Location, FLT_MAX)
+            0.0f, 0.0f, goal.GetZAngle(goal.Location.Location, FLT_MAX)
         };
         Actor_SetupGraphTweener(actor, hover->hoverPosition, targetRotation);
     }

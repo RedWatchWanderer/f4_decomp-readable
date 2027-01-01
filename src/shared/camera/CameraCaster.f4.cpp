@@ -191,12 +191,12 @@ struct hknpShapeKeyPath
     int m_size;
 };
 
-struct hkConvexRadius
+struct hkPadSpu_float
 {
-    hkConvexRadius() : m_value(0.0f) {}
-    hkConvexRadius& operator=(float f) { m_value = f; return *this; }
-    operator float() const { return m_value; }
-    float m_value;
+    hkPadSpu_float() : m_storage(0.0f) {}
+    hkPadSpu_float& operator=(float f) { m_storage = f; return *this; }
+    operator float() const { return m_storage; }
+    float m_storage;
 };
 
 struct hknpShapeQueryInfo
@@ -250,7 +250,7 @@ struct hknpShapeQueryInfo
     hknpShapeKeyPath m_shapeKeyPath;
     const hkTransformf* m_shapeToWorld;
     const hknpShapeKeyMask* m_shapeKeyMask;
-    hkConvexRadius m_shapeConvexRadius;
+    hkPadSpu_float m_shapeConvexRadius;
     unsigned int m_shapeIsScaled;
     unsigned int m_shapeScaleMode;
     hkVector4f m_shapeScale;
@@ -486,9 +486,9 @@ public:
         const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo,
         const hkTransformf& queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector) const;
 
-    int m_shapeTypeToDispatchType[NUM_SHAPE_TYPES];
-    ClosestPointsFunc m_closestPointsFuncs[NUM_DISPATCH_TYPES][NUM_DISPATCH_TYPES];
-    ShapeCastFunc m_shapeCastFuncs[NUM_DISPATCH_TYPES][NUM_DISPATCH_TYPES];
+    int m_baseTypeMap[NUM_SHAPE_TYPES];
+    ClosestPointsFunc m_closestPointsDispatchTable[NUM_DISPATCH_TYPES][NUM_DISPATCH_TYPES];
+    ShapeCastFunc m_shapeCastDispatchTable[NUM_DISPATCH_TYPES][NUM_DISPATCH_TYPES];
 };
 
 // Q14: the dispatch type of each shape type, as the Havok dispatcher's inline constructor maps them
@@ -538,7 +538,7 @@ public:
             case 11: type = SCALED_CONVEX; break;
             default: type = NUM_DISPATCH_TYPES; break;
             }
-            m_shapeTypeToDispatchType[i] = type;
+            m_baseTypeMap[i] = type;
         }
 
         for (int i = 0; i < NUM_DISPATCH_TYPES; i++)
@@ -546,142 +546,142 @@ public:
             for (int j = 0; j < NUM_DISPATCH_TYPES; j++)
             {
                 if (isEnabled(enabledTypes, (1u << i) | (1u << j)))
-                    m_closestPointsFuncs[i][j] = notImplementedClosestPoints_CameraCaster;
+                    m_closestPointsDispatchTable[i][j] = notImplementedClosestPoints_CameraCaster;
             }
-            m_closestPointsFuncs[i][NONE] = nopClosestPoints_CameraCaster;
-            m_closestPointsFuncs[NONE][i] = nopClosestPoints_CameraCaster;
+            m_closestPointsDispatchTable[i][NONE] = nopClosestPoints_CameraCaster;
+            m_closestPointsDispatchTable[NONE][i] = nopClosestPoints_CameraCaster;
         }
         if (isEnabled(enabledTypes, 1 << CONVEX))
         {
-            m_closestPointsFuncs[CONVEX][CONVEX] = anon::hknpClosestPointFuncs::convexVsConvex;
+            m_closestPointsDispatchTable[CONVEX][CONVEX] = anon::hknpClosestPointFuncs::convexVsConvex;
         }
         if (isEnabled(enabledTypes, (1 << CONVEX) | (1 << COMPRESSED_MESH)))
         {
-            m_closestPointsFuncs[CONVEX][COMPRESSED_MESH] = hknpClosestPointFuncs_convexVsCompressedMesh_CameraCaster;
-            m_closestPointsFuncs[COMPRESSED_MESH][CONVEX] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsCompressedMesh_CameraCaster;
+            m_closestPointsDispatchTable[CONVEX][COMPRESSED_MESH] = hknpClosestPointFuncs_convexVsCompressedMesh_CameraCaster;
+            m_closestPointsDispatchTable[COMPRESSED_MESH][CONVEX] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsCompressedMesh_CameraCaster;
         }
         if (isEnabled(enabledTypes, (1 << CONVEX) | (1 << EXTERN_MESH)))
         {
-            m_closestPointsFuncs[CONVEX][EXTERN_MESH] = hknpClosestPointFuncs_convexVsExternMesh_CameraCaster;
-            m_closestPointsFuncs[EXTERN_MESH][CONVEX] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsExternMesh_CameraCaster;
+            m_closestPointsDispatchTable[CONVEX][EXTERN_MESH] = hknpClosestPointFuncs_convexVsExternMesh_CameraCaster;
+            m_closestPointsDispatchTable[EXTERN_MESH][CONVEX] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsExternMesh_CameraCaster;
         }
         if (isEnabled(enabledTypes, (1 << CONVEX) | (1 << STATIC_COMPOUND)))
         {
-            m_closestPointsFuncs[CONVEX][STATIC_COMPOUND] = hknpClosestPointFuncs_convexVsStaticCompound_CameraCaster;
-            m_closestPointsFuncs[STATIC_COMPOUND][CONVEX] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsStaticCompound_CameraCaster;
+            m_closestPointsDispatchTable[CONVEX][STATIC_COMPOUND] = hknpClosestPointFuncs_convexVsStaticCompound_CameraCaster;
+            m_closestPointsDispatchTable[STATIC_COMPOUND][CONVEX] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsStaticCompound_CameraCaster;
         }
         if (isEnabled(enabledTypes, (1 << CONVEX) | (1 << DYNAMIC_COMPOUND)))
         {
-            m_closestPointsFuncs[CONVEX][DYNAMIC_COMPOUND] = hknpClosestPointFuncs_convexVsDynamicCompound_CameraCaster;
-            m_closestPointsFuncs[DYNAMIC_COMPOUND][CONVEX] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsDynamicCompound_CameraCaster;
+            m_closestPointsDispatchTable[CONVEX][DYNAMIC_COMPOUND] = hknpClosestPointFuncs_convexVsDynamicCompound_CameraCaster;
+            m_closestPointsDispatchTable[DYNAMIC_COMPOUND][CONVEX] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsDynamicCompound_CameraCaster;
         }
         if (isEnabled(enabledTypes, (1 << CONVEX) | (1 << HEIGHT_FIELD)))
         {
-            m_closestPointsFuncs[CONVEX][HEIGHT_FIELD] = hknpClosestPointFuncs_convexVsHeightField_CameraCaster;
-            m_closestPointsFuncs[HEIGHT_FIELD][CONVEX] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsHeightField_CameraCaster;
+            m_closestPointsDispatchTable[CONVEX][HEIGHT_FIELD] = hknpClosestPointFuncs_convexVsHeightField_CameraCaster;
+            m_closestPointsDispatchTable[HEIGHT_FIELD][CONVEX] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsHeightField_CameraCaster;
         }
         if (isEnabled(enabledTypes, 1 << COMPRESSED_MESH))
         {
-            m_closestPointsFuncs[COMPRESSED_MESH][COMPRESSED_MESH] = hknpClosestPointFuncs_compressedMeshVsCompressedMesh_CameraCaster;
+            m_closestPointsDispatchTable[COMPRESSED_MESH][COMPRESSED_MESH] = hknpClosestPointFuncs_compressedMeshVsCompressedMesh_CameraCaster;
         }
         if (isEnabled(enabledTypes, (1 << COMPRESSED_MESH) | (1 << HEIGHT_FIELD)))
         {
-            m_closestPointsFuncs[HEIGHT_FIELD][COMPRESSED_MESH] = hknpClosestPointFuncs_heightFieldVsCompressedMesh_CameraCaster;
-            m_closestPointsFuncs[COMPRESSED_MESH][HEIGHT_FIELD] = hknpClosestPointFuncs_getClosestPointsFlipped_heightFieldVsCompressedMesh_CameraCaster;
+            m_closestPointsDispatchTable[HEIGHT_FIELD][COMPRESSED_MESH] = hknpClosestPointFuncs_heightFieldVsCompressedMesh_CameraCaster;
+            m_closestPointsDispatchTable[COMPRESSED_MESH][HEIGHT_FIELD] = hknpClosestPointFuncs_getClosestPointsFlipped_heightFieldVsCompressedMesh_CameraCaster;
         }
         if (isEnabled(enabledTypes, 1 << HEIGHT_FIELD))
         {
-            m_closestPointsFuncs[HEIGHT_FIELD][HEIGHT_FIELD] = hknpClosestPointFuncs_heightFieldVsHeightfield_CameraCaster;
+            m_closestPointsDispatchTable[HEIGHT_FIELD][HEIGHT_FIELD] = hknpClosestPointFuncs_heightFieldVsHeightfield_CameraCaster;
         }
         if (isEnabled(enabledTypes, 1 << EXTERN_MESH))
         {
-            m_closestPointsFuncs[EXTERN_MESH][EXTERN_MESH] = hknpClosestPointFuncs_externMeshVsShape_CameraCaster;
+            m_closestPointsDispatchTable[EXTERN_MESH][EXTERN_MESH] = hknpClosestPointFuncs_externMeshVsShape_CameraCaster;
         }
         if (isEnabled(enabledTypes, (1 << COMPRESSED_MESH) | (1 << EXTERN_MESH)))
         {
-            m_closestPointsFuncs[EXTERN_MESH][COMPRESSED_MESH] = hknpClosestPointFuncs_externMeshVsShape_CameraCaster;
-            m_closestPointsFuncs[COMPRESSED_MESH][EXTERN_MESH] = hknpClosestPointFuncs_getClosestPointsFlipped_externMeshVsShape_CameraCaster;
+            m_closestPointsDispatchTable[EXTERN_MESH][COMPRESSED_MESH] = hknpClosestPointFuncs_externMeshVsShape_CameraCaster;
+            m_closestPointsDispatchTable[COMPRESSED_MESH][EXTERN_MESH] = hknpClosestPointFuncs_getClosestPointsFlipped_externMeshVsShape_CameraCaster;
         }
         if (isEnabled(enabledTypes, (1 << EXTERN_MESH) | (1 << HEIGHT_FIELD)))
         {
-            m_closestPointsFuncs[EXTERN_MESH][HEIGHT_FIELD] = hknpClosestPointFuncs_externMeshVsShape_CameraCaster;
-            m_closestPointsFuncs[HEIGHT_FIELD][EXTERN_MESH] = hknpClosestPointFuncs_getClosestPointsFlipped_externMeshVsShape_CameraCaster;
+            m_closestPointsDispatchTable[EXTERN_MESH][HEIGHT_FIELD] = hknpClosestPointFuncs_externMeshVsShape_CameraCaster;
+            m_closestPointsDispatchTable[HEIGHT_FIELD][EXTERN_MESH] = hknpClosestPointFuncs_getClosestPointsFlipped_externMeshVsShape_CameraCaster;
         }
         if (isEnabled(enabledTypes, (1 << COMPRESSED_MESH) | (1 << STATIC_COMPOUND)))
         {
-            m_closestPointsFuncs[STATIC_COMPOUND][COMPRESSED_MESH] = hknpClosestPointFuncs_compoundVsShape_CameraCaster;
-            m_closestPointsFuncs[COMPRESSED_MESH][STATIC_COMPOUND] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_CameraCaster;
+            m_closestPointsDispatchTable[STATIC_COMPOUND][COMPRESSED_MESH] = hknpClosestPointFuncs_compoundVsShape_CameraCaster;
+            m_closestPointsDispatchTable[COMPRESSED_MESH][STATIC_COMPOUND] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_CameraCaster;
         }
         if (isEnabled(enabledTypes, (1 << EXTERN_MESH) | (1 << STATIC_COMPOUND)))
         {
-            m_closestPointsFuncs[STATIC_COMPOUND][EXTERN_MESH] = hknpClosestPointFuncs_compoundVsShape_CameraCaster;
-            m_closestPointsFuncs[EXTERN_MESH][STATIC_COMPOUND] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_CameraCaster;
+            m_closestPointsDispatchTable[STATIC_COMPOUND][EXTERN_MESH] = hknpClosestPointFuncs_compoundVsShape_CameraCaster;
+            m_closestPointsDispatchTable[EXTERN_MESH][STATIC_COMPOUND] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_CameraCaster;
         }
         if (isEnabled(enabledTypes, (1 << STATIC_COMPOUND) | (1 << HEIGHT_FIELD)))
         {
-            m_closestPointsFuncs[STATIC_COMPOUND][HEIGHT_FIELD] = hknpClosestPointFuncs_compoundVsShape_CameraCaster;
-            m_closestPointsFuncs[HEIGHT_FIELD][STATIC_COMPOUND] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_CameraCaster;
+            m_closestPointsDispatchTable[STATIC_COMPOUND][HEIGHT_FIELD] = hknpClosestPointFuncs_compoundVsShape_CameraCaster;
+            m_closestPointsDispatchTable[HEIGHT_FIELD][STATIC_COMPOUND] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_CameraCaster;
         }
         if (isEnabled(enabledTypes, 1 << STATIC_COMPOUND))
         {
-            m_closestPointsFuncs[STATIC_COMPOUND][STATIC_COMPOUND] = hknpClosestPointFuncs_compoundVsCompound_CameraCaster;
+            m_closestPointsDispatchTable[STATIC_COMPOUND][STATIC_COMPOUND] = hknpClosestPointFuncs_compoundVsCompound_CameraCaster;
         }
         if (isEnabled(enabledTypes, (1 << STATIC_COMPOUND) | (1 << DYNAMIC_COMPOUND)))
         {
-            m_closestPointsFuncs[STATIC_COMPOUND][DYNAMIC_COMPOUND] = hknpClosestPointFuncs_compoundVsCompound_CameraCaster;
+            m_closestPointsDispatchTable[STATIC_COMPOUND][DYNAMIC_COMPOUND] = hknpClosestPointFuncs_compoundVsCompound_CameraCaster;
         }
         if (isEnabled(enabledTypes, (1 << COMPRESSED_MESH) | (1 << DYNAMIC_COMPOUND)))
         {
-            m_closestPointsFuncs[DYNAMIC_COMPOUND][COMPRESSED_MESH] = hknpClosestPointFuncs_compoundVsShape_CameraCaster;
-            m_closestPointsFuncs[COMPRESSED_MESH][DYNAMIC_COMPOUND] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_CameraCaster;
+            m_closestPointsDispatchTable[DYNAMIC_COMPOUND][COMPRESSED_MESH] = hknpClosestPointFuncs_compoundVsShape_CameraCaster;
+            m_closestPointsDispatchTable[COMPRESSED_MESH][DYNAMIC_COMPOUND] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_CameraCaster;
         }
         if (isEnabled(enabledTypes, (1 << EXTERN_MESH) | (1 << DYNAMIC_COMPOUND)))
         {
-            m_closestPointsFuncs[DYNAMIC_COMPOUND][EXTERN_MESH] = hknpClosestPointFuncs_compoundVsShape_CameraCaster;
-            m_closestPointsFuncs[EXTERN_MESH][DYNAMIC_COMPOUND] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_CameraCaster;
+            m_closestPointsDispatchTable[DYNAMIC_COMPOUND][EXTERN_MESH] = hknpClosestPointFuncs_compoundVsShape_CameraCaster;
+            m_closestPointsDispatchTable[EXTERN_MESH][DYNAMIC_COMPOUND] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_CameraCaster;
         }
         if (isEnabled(enabledTypes, (1 << STATIC_COMPOUND) | (1 << DYNAMIC_COMPOUND)))
         {
-            m_closestPointsFuncs[DYNAMIC_COMPOUND][STATIC_COMPOUND] = hknpClosestPointFuncs_compoundVsCompound_CameraCaster;
+            m_closestPointsDispatchTable[DYNAMIC_COMPOUND][STATIC_COMPOUND] = hknpClosestPointFuncs_compoundVsCompound_CameraCaster;
         }
         if (isEnabled(enabledTypes, 1 << DYNAMIC_COMPOUND))
         {
-            m_closestPointsFuncs[DYNAMIC_COMPOUND][DYNAMIC_COMPOUND] = hknpClosestPointFuncs_compoundVsCompound_CameraCaster;
+            m_closestPointsDispatchTable[DYNAMIC_COMPOUND][DYNAMIC_COMPOUND] = hknpClosestPointFuncs_compoundVsCompound_CameraCaster;
         }
         if (isEnabled(enabledTypes, (1 << DYNAMIC_COMPOUND) | (1 << HEIGHT_FIELD)))
         {
-            m_closestPointsFuncs[DYNAMIC_COMPOUND][HEIGHT_FIELD] = hknpClosestPointFuncs_compoundVsShape_CameraCaster;
-            m_closestPointsFuncs[HEIGHT_FIELD][DYNAMIC_COMPOUND] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_CameraCaster;
+            m_closestPointsDispatchTable[DYNAMIC_COMPOUND][HEIGHT_FIELD] = hknpClosestPointFuncs_compoundVsShape_CameraCaster;
+            m_closestPointsDispatchTable[HEIGHT_FIELD][DYNAMIC_COMPOUND] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_CameraCaster;
         }
         for (int i = 0; i < NUM_DISPATCH_TYPES; i++)
         {
             if (isEnabled(enabledTypes, (1 << i) | (1 << MASKED)))
             {
-                m_closestPointsFuncs[MASKED][i] = unwrapMaskedShapeClosestPointsFunc_0_CameraCaster;
-                m_closestPointsFuncs[i][MASKED] = unwrapMaskedShapeClosestPointsFunc_1_CameraCaster;
+                m_closestPointsDispatchTable[MASKED][i] = unwrapMaskedShapeClosestPointsFunc_0_CameraCaster;
+                m_closestPointsDispatchTable[i][MASKED] = unwrapMaskedShapeClosestPointsFunc_1_CameraCaster;
             }
             if (isEnabled(enabledTypes, (1 << i) | (1 << LOD)))
             {
-                m_closestPointsFuncs[LOD][i] = unwrapLodShapeClosestPointsFunc_0_CameraCaster;
-                m_closestPointsFuncs[i][LOD] = unwrapLodShapeClosestPointsFunc_1_CameraCaster;
+                m_closestPointsDispatchTable[LOD][i] = unwrapLodShapeClosestPointsFunc_0_CameraCaster;
+                m_closestPointsDispatchTable[i][LOD] = unwrapLodShapeClosestPointsFunc_1_CameraCaster;
             }
             if (isEnabled(enabledTypes, (1 << i) | (1 << SCALED_CONVEX)))
             {
-                m_closestPointsFuncs[SCALED_CONVEX][i] = unwrapScaledConvexShapeClosestPointsFunc_0_CameraCaster;
-                m_closestPointsFuncs[i][SCALED_CONVEX] = unwrapScaledConvexShapeClosestPointsFunc_1_CameraCaster;
+                m_closestPointsDispatchTable[SCALED_CONVEX][i] = unwrapScaledConvexShapeClosestPointsFunc_0_CameraCaster;
+                m_closestPointsDispatchTable[i][SCALED_CONVEX] = unwrapScaledConvexShapeClosestPointsFunc_1_CameraCaster;
             }
         }
         if (isEnabled(enabledTypes, 1 << MASKED))
         {
-            m_closestPointsFuncs[MASKED][MASKED] = unwrapMaskedShapeClosestPointsFunc_2_CameraCaster;
+            m_closestPointsDispatchTable[MASKED][MASKED] = unwrapMaskedShapeClosestPointsFunc_2_CameraCaster;
         }
         if (isEnabled(enabledTypes, 1 << LOD))
         {
-            m_closestPointsFuncs[LOD][LOD] = unwrapLodShapeClosestPointsFunc_2_CameraCaster;
+            m_closestPointsDispatchTable[LOD][LOD] = unwrapLodShapeClosestPointsFunc_2_CameraCaster;
         }
         if (isEnabled(enabledTypes, 1 << SCALED_CONVEX))
         {
-            m_closestPointsFuncs[SCALED_CONVEX][SCALED_CONVEX] = unwrapScaledConvexShapeClosestPointsFunc_2_CameraCaster;
+            m_closestPointsDispatchTable[SCALED_CONVEX][SCALED_CONVEX] = unwrapScaledConvexShapeClosestPointsFunc_2_CameraCaster;
         }
 
         for (int i = 0; i < NUM_DISPATCH_TYPES; i++)
@@ -689,14 +689,14 @@ public:
             for (int j = 0; j < NUM_DISPATCH_TYPES; j++)
             {
                 if (isEnabled(enabledTypes, (1u << i) | (1u << j)))
-                    m_shapeCastFuncs[i][j] = notImplementedShapeCast_CameraCaster;
+                    m_shapeCastDispatchTable[i][j] = notImplementedShapeCast_CameraCaster;
             }
-            m_shapeCastFuncs[i][NONE] = nopShapeCast_CameraCaster;
-            m_shapeCastFuncs[NONE][i] = nopShapeCast_CameraCaster;
+            m_shapeCastDispatchTable[i][NONE] = nopShapeCast_CameraCaster;
+            m_shapeCastDispatchTable[NONE][i] = nopShapeCast_CameraCaster;
         }
         if (isEnabled(enabledTypes, 1 << CONVEX))
         {
-            m_shapeCastFuncs[CONVEX][CONVEX] = hknpCastShapeFuncs_castShapeConvex_CameraCaster;
+            m_shapeCastDispatchTable[CONVEX][CONVEX] = hknpCastShapeFuncs_castShapeConvex_CameraCaster;
         }
         if (isEnabled(enabledTypes, 1 << HEIGHT_FIELD))
         {
@@ -704,11 +704,11 @@ public:
             {
                 if (i == CONVEX && isEnabled(enabledTypes, (1 << CONVEX) | (1 << HEIGHT_FIELD)))
                 {
-                    m_shapeCastFuncs[HEIGHT_FIELD][CONVEX] = hknpCastShapeFuncs_shapeCastFlipped_hknpHeightFieldShape_CameraCaster;
+                    m_shapeCastDispatchTable[HEIGHT_FIELD][CONVEX] = hknpCastShapeFuncs_shapeCastFlipped_hknpHeightFieldShape_CameraCaster;
                 }
                 if (isEnabled(enabledTypes, (1 << i) | (1 << HEIGHT_FIELD)))
                 {
-                    m_shapeCastFuncs[i][HEIGHT_FIELD] = hknpCastShapeFuncs_castShapeFunc_hknpHeightFieldShape_CameraCaster;
+                    m_shapeCastDispatchTable[i][HEIGHT_FIELD] = hknpCastShapeFuncs_castShapeFunc_hknpHeightFieldShape_CameraCaster;
                 }
             }
         }
@@ -718,11 +718,11 @@ public:
             {
                 if (i == CONVEX && isEnabled(enabledTypes, (1 << CONVEX) | (1 << COMPRESSED_MESH)))
                 {
-                    m_shapeCastFuncs[COMPRESSED_MESH][CONVEX] = hknpCastShapeFuncs_shapeCastFlipped_hknpCompressedMeshShape_CameraCaster;
+                    m_shapeCastDispatchTable[COMPRESSED_MESH][CONVEX] = hknpCastShapeFuncs_shapeCastFlipped_hknpCompressedMeshShape_CameraCaster;
                 }
                 if (isEnabled(enabledTypes, (1 << i) | (1 << COMPRESSED_MESH)))
                 {
-                    m_shapeCastFuncs[i][COMPRESSED_MESH] = hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_CameraCaster;
+                    m_shapeCastDispatchTable[i][COMPRESSED_MESH] = hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_CameraCaster;
                 }
             }
         }
@@ -732,11 +732,11 @@ public:
             {
                 if (i == CONVEX && isEnabled(enabledTypes, (1 << CONVEX) | (1 << EXTERN_MESH)))
                 {
-                    m_shapeCastFuncs[EXTERN_MESH][CONVEX] = hknpCastShapeFuncs_shapeCastFlipped_hknpExternMeshShape_CameraCaster;
+                    m_shapeCastDispatchTable[EXTERN_MESH][CONVEX] = hknpCastShapeFuncs_shapeCastFlipped_hknpExternMeshShape_CameraCaster;
                 }
                 if (isEnabled(enabledTypes, (1 << i) | (1 << EXTERN_MESH)))
                 {
-                    m_shapeCastFuncs[i][EXTERN_MESH] = hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_CameraCaster;
+                    m_shapeCastDispatchTable[i][EXTERN_MESH] = hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_CameraCaster;
                 }
             }
         }
@@ -746,11 +746,11 @@ public:
             {
                 if (i == CONVEX && isEnabled(enabledTypes, (1 << CONVEX) | (1 << STATIC_COMPOUND)))
                 {
-                    m_shapeCastFuncs[STATIC_COMPOUND][CONVEX] = hknpCastShapeFuncs_shapeCastFlipped_hknpStaticCompoundShape_CameraCaster;
+                    m_shapeCastDispatchTable[STATIC_COMPOUND][CONVEX] = hknpCastShapeFuncs_shapeCastFlipped_hknpStaticCompoundShape_CameraCaster;
                 }
                 if (isEnabled(enabledTypes, (1 << i) | (1 << STATIC_COMPOUND)))
                 {
-                    m_shapeCastFuncs[i][STATIC_COMPOUND] = hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_CameraCaster;
+                    m_shapeCastDispatchTable[i][STATIC_COMPOUND] = hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_CameraCaster;
                 }
             }
         }
@@ -760,11 +760,11 @@ public:
             {
                 if (i == CONVEX && isEnabled(enabledTypes, (1 << CONVEX) | (1 << DYNAMIC_COMPOUND)))
                 {
-                    m_shapeCastFuncs[DYNAMIC_COMPOUND][CONVEX] = hknpCastShapeFuncs_shapeCastFlipped_hknpDynamicCompoundShape_CameraCaster;
+                    m_shapeCastDispatchTable[DYNAMIC_COMPOUND][CONVEX] = hknpCastShapeFuncs_shapeCastFlipped_hknpDynamicCompoundShape_CameraCaster;
                 }
                 if (isEnabled(enabledTypes, (1 << i) | (1 << DYNAMIC_COMPOUND)))
                 {
-                    m_shapeCastFuncs[i][DYNAMIC_COMPOUND] = hknpCastShapeFuncs_castShapeFunc_hknpDynamicCompoundShape_CameraCaster;
+                    m_shapeCastDispatchTable[i][DYNAMIC_COMPOUND] = hknpCastShapeFuncs_castShapeFunc_hknpDynamicCompoundShape_CameraCaster;
                 }
             }
         }
@@ -772,31 +772,31 @@ public:
         {
             if (isEnabled(enabledTypes, (1 << i) | (1 << MASKED)))
             {
-                m_shapeCastFuncs[MASKED][i] = unwrapMaskedShapeShapeCastFunc_0_CameraCaster;
-                m_shapeCastFuncs[i][MASKED] = unwrapMaskedShapeShapeCastFunc_1_CameraCaster;
+                m_shapeCastDispatchTable[MASKED][i] = unwrapMaskedShapeShapeCastFunc_0_CameraCaster;
+                m_shapeCastDispatchTable[i][MASKED] = unwrapMaskedShapeShapeCastFunc_1_CameraCaster;
             }
             if (isEnabled(enabledTypes, (1 << i) | (1 << LOD)))
             {
-                m_shapeCastFuncs[LOD][i] = unwrapLodShapeShapeCastFunc_0_CameraCaster;
-                m_shapeCastFuncs[i][LOD] = unwrapLodShapeShapeCastFunc_1_CameraCaster;
+                m_shapeCastDispatchTable[LOD][i] = unwrapLodShapeShapeCastFunc_0_CameraCaster;
+                m_shapeCastDispatchTable[i][LOD] = unwrapLodShapeShapeCastFunc_1_CameraCaster;
             }
             if (isEnabled(enabledTypes, (1 << i) | (1 << SCALED_CONVEX)))
             {
-                m_shapeCastFuncs[SCALED_CONVEX][i] = unwrapScaledConvexShapeShapeCastFunc_0_CameraCaster;
-                m_shapeCastFuncs[i][SCALED_CONVEX] = unwrapScaledConvexShapeShapeCastFunc_1_CameraCaster;
+                m_shapeCastDispatchTable[SCALED_CONVEX][i] = unwrapScaledConvexShapeShapeCastFunc_0_CameraCaster;
+                m_shapeCastDispatchTable[i][SCALED_CONVEX] = unwrapScaledConvexShapeShapeCastFunc_1_CameraCaster;
             }
         }
         if (isEnabled(enabledTypes, 1 << MASKED))
         {
-            m_shapeCastFuncs[MASKED][MASKED] = unwrapMaskedShapeShapeCastFunc_2_CameraCaster;
+            m_shapeCastDispatchTable[MASKED][MASKED] = unwrapMaskedShapeShapeCastFunc_2_CameraCaster;
         }
         if (isEnabled(enabledTypes, 1 << LOD))
         {
-            m_shapeCastFuncs[LOD][LOD] = unwrapLodShapeShapeCastFunc_2_CameraCaster;
+            m_shapeCastDispatchTable[LOD][LOD] = unwrapLodShapeShapeCastFunc_2_CameraCaster;
         }
         if (isEnabled(enabledTypes, 1 << SCALED_CONVEX))
         {
-            m_shapeCastFuncs[SCALED_CONVEX][SCALED_CONVEX] = unwrapScaledConvexShapeShapeCastFunc_2_CameraCaster;
+            m_shapeCastDispatchTable[SCALED_CONVEX][SCALED_CONVEX] = unwrapScaledConvexShapeShapeCastFunc_2_CameraCaster;
         }
     }
 };
@@ -814,7 +814,7 @@ public:
 
     hknpShape* GetShape() const;
 
-    hkUint64 unk008; hkUint64 unk010; hkUint64 unk018; hkUint64 unk020; hkUint64 unk028; hkUint64 unk030; hkUint64 unk038;
+    hkUint64 unk008; hkUint64 m_pkSceneObject; hkUint64 unk018; hkUint64 spSystem; hkUint64 unk028; hkUint64 unk030; hkUint64 unk038;
     hkUint64 unk040; hkUint64 unk048; hkUint64 unk050; hkUint64 unk058; hkUint64 unk060; hkUint64 unk068; hkUint64 unk070; hkUint64 unk078;
     hkUint64 unk080; hkUint64 unk088; hkUint64 unk090; hkUint64 unk098; hkUint64 unk0a0; hkUint64 unk0a8; hkUint64 unk0b0; hkUint64 unk0b8;
     hkUint64 unk0c0; hkUint64 unk0c8; hkUint64 unk0d0; hkUint64 unk0d8; hkUint64 unk0e0; hkUint64 unk0e8; hkUint64 unk0f0; hkUint64 unk0f8;
@@ -822,9 +822,9 @@ public:
     hkUint64 unk140; hkUint64 unk148; hkUint64 unk150; hkUint64 unk158; hkUint64 unk160; hkUint64 unk168; hkUint64 unk170; hkUint64 unk178;
     hkUint64 unk180; hkUint64 unk188; hkUint64 unk190; hkUint64 unk198; hkUint64 unk1a0; hkUint64 unk1a8; hkUint64 unk1b0; hkUint64 unk1b8;
     hkUint64 unk1c0; hkUint64 unk1c8; hkUint64 unk1d0; hkUint64 unk1d8; hkUint64 unk1e0; hkUint64 unk1e8; hkUint64 unk1f0; hkUint64 unk1f8;
-    hkUint64 unk200; hkUint64 unk208; hkUint64 unk210; hkUint64 unk218; hkUint64 unk220; hkUint64 unk228; hkUint64 unk230; hkUint64 unk238;
-    hkUint64 unk240; hkUint64 unk248; hkUint64 unk250; hkUint64 unk258; hkUint64 unk260; hkUint64 unk268; hkUint64 unk270; hkUint64 unk278;
-    hkUint64 unk280; hkUint64 unk288; hkUint64 unk290; hkUint64 unk298; hkUint64 unk2a0; hkUint64 unk2a8; hkUint64 unk2b0; hkUint64 unk2b8;
+    hkUint64 CollisionBound_m_kName; hkUint64 unk208; hkUint64 unk210; hkUint64 unk218; hkUint64 unk220; hkUint64 unk228; hkUint64 BumperCollisionBound_m_kName; hkUint64 unk238;
+    hkUint64 unk240; hkUint64 unk248; hkUint64 unk250; hkUint64 unk258; hkUint64 unk260; hkUint64 pOrientationCtrl; hkUint64 unk270; hkUint64 unk278;
+    hkUint64 unk280; hkUint64 unk288; hkUint64 unk290; hkUint64 unk298; hkUint64 unk2a0; hkUint64 unk2a8; hkUint64 unk2b0; hkUint64 Context_m_stateManager;
     hkUint64 unk2c0; hkUint64 unk2c8; hkUint64 unk2d0; hkUint64 unk2d8; hkUint64 unk2e0; hkUint64 unk2e8; hkUint64 unk2f0; hkUint64 unk2f8;
     hkUint32 uiFlagsLow : 11;   // 0x300
     hkUint32 bNoCollision : 1;
@@ -1195,7 +1195,7 @@ class hknpCollisionQueryCollector
 public:
     hknpCollisionQueryCollector() : m_hints(0)
     {
-        m_earlyOutHitFraction = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
+        m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
     }
 
     virtual ~hknpCollisionQueryCollector() {}
@@ -1206,7 +1206,7 @@ public:
     virtual const hknpCollisionResult* getHits() const = 0;
 
     unsigned int m_hints;
-    hkSimdFloat32 m_earlyOutHitFraction;
+    hkSimdFloat32 m_earlyOutThreshold;
 };
 
 class hknpFlippedShapeCastQueryCollector : public hknpCollisionQueryCollector
@@ -1216,7 +1216,7 @@ public:
         : m_castDirectionWS(castDirectionWS), m_childCollector(childCollector)
     {
         m_hints = m_childCollector->m_hints;
-        m_earlyOutHitFraction = m_childCollector->m_earlyOutHitFraction;
+        m_earlyOutThreshold = m_childCollector->m_earlyOutThreshold;
     }
 
     virtual void reset();
@@ -1236,7 +1236,7 @@ public:
         : m_childCollector(childCollector)
     {
         m_hints = m_childCollector->m_hints;
-        m_earlyOutHitFraction = m_childCollector->m_earlyOutHitFraction;
+        m_earlyOutThreshold = m_childCollector->m_earlyOutThreshold;
     }
 
     virtual void reset();
@@ -1386,7 +1386,7 @@ class hknpCollisionQueryCollector
 public:
     hknpCollisionQueryCollector() : m_hints(0)
     {
-        m_earlyOutHitFraction = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
+        m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
     }
 
     virtual ~hknpCollisionQueryCollector() {}
@@ -1397,7 +1397,7 @@ public:
     virtual const hknpCollisionResult* getHits() const = 0;
 
     unsigned int m_hints;
-    hkSimdFloat32 m_earlyOutHitFraction;
+    hkSimdFloat32 m_earlyOutThreshold;
 };
 
 class hknpFlippedShapeCastQueryCollector : public hknpCollisionQueryCollector
@@ -1407,7 +1407,7 @@ public:
         : m_castDirectionWS(castDirectionWS), m_childCollector(childCollector)
     {
         m_hints = m_childCollector->m_hints;
-        m_earlyOutHitFraction = m_childCollector->m_earlyOutHitFraction;
+        m_earlyOutThreshold = m_childCollector->m_earlyOutThreshold;
     }
 
     virtual void reset();
@@ -1427,7 +1427,7 @@ public:
         : m_childCollector(childCollector)
     {
         m_hints = m_childCollector->m_hints;
-        m_earlyOutHitFraction = m_childCollector->m_earlyOutHitFraction;
+        m_earlyOutThreshold = m_childCollector->m_earlyOutThreshold;
     }
 
     virtual void reset();
@@ -1577,7 +1577,7 @@ class hknpCollisionQueryCollector
 public:
     hknpCollisionQueryCollector() : m_hints(0)
     {
-        m_earlyOutHitFraction = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
+        m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
     }
 
     virtual ~hknpCollisionQueryCollector() {}
@@ -1588,7 +1588,7 @@ public:
     virtual const hknpCollisionResult* getHits() const = 0;
 
     unsigned int m_hints;
-    hkSimdFloat32 m_earlyOutHitFraction;
+    hkSimdFloat32 m_earlyOutThreshold;
 };
 
 class hknpFlippedShapeCastQueryCollector : public hknpCollisionQueryCollector
@@ -1598,7 +1598,7 @@ public:
         : m_castDirectionWS(castDirectionWS), m_childCollector(childCollector)
     {
         m_hints = m_childCollector->m_hints;
-        m_earlyOutHitFraction = m_childCollector->m_earlyOutHitFraction;
+        m_earlyOutThreshold = m_childCollector->m_earlyOutThreshold;
     }
 
     virtual void reset();
@@ -1618,7 +1618,7 @@ public:
         : m_childCollector(childCollector)
     {
         m_hints = m_childCollector->m_hints;
-        m_earlyOutHitFraction = m_childCollector->m_earlyOutHitFraction;
+        m_earlyOutThreshold = m_childCollector->m_earlyOutThreshold;
     }
 
     virtual void reset();
@@ -1768,7 +1768,7 @@ class hknpCollisionQueryCollector
 public:
     hknpCollisionQueryCollector() : m_hints(0)
     {
-        m_earlyOutHitFraction = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
+        m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
     }
 
     virtual ~hknpCollisionQueryCollector() {}
@@ -1779,7 +1779,7 @@ public:
     virtual const hknpCollisionResult* getHits() const = 0;
 
     unsigned int m_hints;
-    hkSimdFloat32 m_earlyOutHitFraction;
+    hkSimdFloat32 m_earlyOutThreshold;
 };
 
 class hknpFlippedShapeCastQueryCollector : public hknpCollisionQueryCollector
@@ -1789,7 +1789,7 @@ public:
         : m_castDirectionWS(castDirectionWS), m_childCollector(childCollector)
     {
         m_hints = m_childCollector->m_hints;
-        m_earlyOutHitFraction = m_childCollector->m_earlyOutHitFraction;
+        m_earlyOutThreshold = m_childCollector->m_earlyOutThreshold;
     }
 
     virtual void reset();
@@ -1809,7 +1809,7 @@ public:
         : m_childCollector(childCollector)
     {
         m_hints = m_childCollector->m_hints;
-        m_earlyOutHitFraction = m_childCollector->m_earlyOutHitFraction;
+        m_earlyOutThreshold = m_childCollector->m_earlyOutThreshold;
     }
 
     virtual void reset();

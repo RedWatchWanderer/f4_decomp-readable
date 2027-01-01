@@ -42,7 +42,7 @@ namespace ns_TESActionData_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -54,11 +54,11 @@ bool TESActionData_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -222,7 +222,7 @@ struct Part {
 // An object with an optional part at +0x8.  src: reasoned name
 struct Owner {
     char unknown000[0x8];
-    Part* part;
+    Part* spRef;
 
     void* TESActionData_GetAnimationSequencer();
 };
@@ -230,7 +230,7 @@ struct Owner {
 // The part's value, or null when there is no part.
 void* Owner::TESActionData_GetAnimationSequencer()
 {
-    return part ? part->GetSequencer() : 0;
+    return spRef ? spRef->GetSequencer() : 0;
 }
 
 // @f4 0x140f1e880  game/ai/TESActionData.cpp:69
@@ -407,7 +407,7 @@ public:
 };
 
 class BGSActionData : public ActionInput, public ActionOutput {
-    unsigned int flags;
+    unsigned int uiFlags;
 };
 
 class TESActionData : public BGSActionData {

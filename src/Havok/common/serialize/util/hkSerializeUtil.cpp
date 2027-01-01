@@ -98,7 +98,7 @@ struct QueryParams {
 struct NavTarget;
 struct NavGuard {
     uint8_t unk00[0x10];
-    NavTarget* target;
+    NavTarget* m_streamReader;
     uint64_t unk18;
 };
 
@@ -114,7 +114,7 @@ struct NavOwner {
 // Runs the query on the guarded navmesh target.
 void* NavOwner::hkSerializeUtil_load_char(void* resultOut, const QueryParams& options) {
     NavGuard guard;
-    void* result = hkSerializeUtil_load_hkStreamReader(hkIstream_ctor_char(&guard, this)->target, resultOut, options);
+    void* result = hkSerializeUtil_load_hkStreamReader(hkIstream_ctor_char(&guard, this)->m_streamReader, resultOut, options);
     hkIstream_dtor(&guard);
     return result;
 }
@@ -137,20 +137,20 @@ struct StagedBlock
     uint32_t magic00;     // 0x00  this build's block tag
     uint32_t magic04;     // 0x04  this build's block version tag
     uint8_t gap08[8];     // 0x08
-    uint32_t tag10;       // 0x10  compared against the tag data
+    uint32_t m_layoutRules;       // 0x10  compared against the tag data
     uint8_t gap14[0x14];  // 0x14
-    char version28[0x10]; // 0x28  compared against the Havok version
+    char m_contentsVersion[0x10]; // 0x28  compared against the Havok version
 };
 
 // The header prepared for a block read.
-struct StagedHeader
+struct hkPackfileHeader
 {
     uint32_t magic00;     // 0x00
     uint32_t magic04;     // 0x04
     uint8_t gap08[0x20];  // 0x08
     uint8_t flag28;       // 0x28
     uint8_t gap2C[0xC];   // 0x2C
-    uint32_t field38;     // 0x38
+    uint32_t m_flags;     // 0x38
     uint8_t gap3C[4];     // 0x3C
 };
 
@@ -175,8 +175,8 @@ struct __declspec(align(16)) OpenedSource
 struct __declspec(align(16)) Stream
 {
     void* table00;    // 0x00
-    uint32_t state08; // 0x08
-    void* device10;   // 0x10  what the read goes through
+    uint32_t m_memSizeAndRefCount; // 0x08
+    void* m_streamReader;   // 0x10  what the read goes through
     uint32_t gap18;   // 0x18
 };
 
@@ -216,17 +216,17 @@ void* hkSerializeUtil_load_hkStreamReader(void* device, void* format, const Open
 
 void* hkSerializeUtil_load_int(StagedBlock* block, int buflen, void* resultOut, StreamSource* options)
 {
-    StagedHeader packfileActual;
+    hkPackfileHeader packfileActual;
 
     hkString_memSet(&packfileActual, -1, sizeof(packfileActual));
     packfileActual.magic00 = kBlockMagic;
     packfileActual.magic04 = kBlockTag;
     packfileActual.flag28 = 0;
-    packfileActual.field38 = 0;
+    packfileActual.m_flags = 0;
 
     if (block->magic00 == kBlockMagic && block->magic04 == kBlockTag &&
-        hkString_memCmp(&block->tag10, &hkStructureLayout_HostLayoutRules, sizeof(block->tag10)) == 0 &&
-        hkString_strCmp(block->version28, hkVersionUtil_getCurrentVersion()) == 0) {
+        hkString_memCmp(&block->m_layoutRules, &hkStructureLayout_HostLayoutRules, sizeof(block->m_layoutRules)) == 0 &&
+        hkString_strCmp(block->m_contentsVersion, hkVersionUtil_getCurrentVersion()) == 0) {
         void* staged;
         void* entry = classSignaturesUpToDate(&staged, block, hkSerializeUtil_LoadOptions_getClassNameRegistry(options));
         if (*(const uint8_t*)entry != 0) {
@@ -241,7 +241,7 @@ void* hkSerializeUtil_load_int(StagedBlock* block, int buflen, void* resultOut, 
     Stream stream;
 
     Stream* reading = hkIstream_ctor_int(&stream, block, buflen);
-    void* read = hkSerializeUtil_load_hkStreamReader(reading->device10, resultOut, &opened);
+    void* read = hkSerializeUtil_load_hkStreamReader(reading->m_streamReader, resultOut, &opened);
     hkIstream_dtor(&stream);
 
     return read;
@@ -325,7 +325,7 @@ namespace hkSerializeUtil {
         hkStringPtr m_version;
         hkLayoutRules m_layoutRules;
         hkUint32 m_pad14;
-        hkArray<hkUint16> m_extra;
+        hkArray<hkUint16> m_truePredicates;
     };
     void detectFormat(hkStreamReader* sr, FormatDetails& detailsOut, ErrorDetails* errorOut);
 }
@@ -545,9 +545,9 @@ struct FormatDetails
 
 struct ErrorDetails
 {
-    int m_id;
+    int id;
     int m_reserved;
-    hkStringPtr m_defaultMessage;
+    hkStringPtr defaultMessage;
 };
 
 void hkSerializeUtil_detectFormat_hkStreamReader_FormatDetails(hkStreamReader* apStream, FormatDetails* apDetails, ErrorDetails* apError);
@@ -791,8 +791,8 @@ public:
 class hkPackfileSectionHeader {
 public:
     char m_sectionTag[20];
-    int m_dataStart;
-    int m_dataSize;
+    int m_absoluteDataStart;
+    int m_localFixupsOffset;
     int m_padding[9];
 };
 
@@ -815,9 +815,9 @@ bool& classSignaturesUpToDate(bool& result, const void* packfileHeader, hkTypeIn
     {
         if (hkString::strCmp(section->m_sectionTag, hkBinaryPackfileWriter_SECTION_TAG_CLASSNAMES) == 0)
         {
-            while (offset < section->m_dataSize - 6)
+            while (offset < section->m_localFixupsOffset - 6)
             {
-                int position = section->m_dataStart + offset;
+                int position = section->m_absoluteDataStart + offset;
                 const hkPackfileObject* object =
                     reinterpret_cast<const hkPackfileObject*>(static_cast<const char*>(packfileHeader) + position);
                 unsigned int signature = object->m_signature;
@@ -859,7 +859,7 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* stack, int bytes);
 
 struct hkLifoAllocator {
     uint64_t unk00[2];
-    int32_t m_maxAllocSize;
+    int32_t m_slabSize;
     uint32_t pad14;
     uint8_t* m_cur;
     uint8_t* m_end;
@@ -876,7 +876,7 @@ Elem* hkAllocateStack_char_hkSerializeUtil(int n) {
     int bytes = ((n * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
-    if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
+    if (bytes <= r->m_stack.m_slabSize && next <= r->m_stack.m_end) {
         r->m_stack.m_cur = next;
         return cur;
     }
@@ -978,14 +978,14 @@ public:
     hkLocalBuffer(int numElements, const char* what);
     ~hkLocalBuffer();
 
-    T* m_p;
+    T* m_data;
     int m_size;
 };
 
 template <>
 hkLocalBuffer<char>::hkLocalBuffer(int capacity, const char* what)
 {
-    m_p = hkAllocateStackInline<char>(capacity);
+    m_data = hkAllocateStackInline<char>(capacity);
     m_size = capacity;
 }
 }   // namespace ns_hkLocalBuffer_char_ctor_hkSerializeUtil
@@ -1064,18 +1064,18 @@ extern "C" {
 
 struct TargetObject {
     uint64_t unk_0x00;
-    uint64_t unk_0x08;
+    uint64_t m_sdkVersion;
     uint64_t unk_0x10;
-    uint64_t field_0x18;
-    uint32_t field_0x20;
-    uint32_t field_0x24;
+    uint64_t m_truePredicates_m_data;
+    uint32_t m_truePredicates_m_size;
+    uint32_t m_truePredicates_m_capacityAndFlags;
 };
 
 void* hkXmlTagfile_Header_ctor(TargetObject* self) {
     hkStringPtr_ctor((uint8_t*)self + 8);
-    self->field_0x18 = 0;
-    self->field_0x20 = 0;
-    self->field_0x24 = 0x80000000;
+    self->m_truePredicates_m_data = 0;
+    self->m_truePredicates_m_size = 0;
+    self->m_truePredicates_m_capacityAndFlags = 0x80000000;
     return self;
 }
 
@@ -1106,20 +1106,20 @@ ElementArray::ElementArray(const ElementArray& a) : m_data(0), m_size(0), m_capa
     hkArrayBase_unsigned_short_append(this, &hkContainerHeapAllocator_s_alloc, a.m_data, a.m_size);
 }
 
-struct HavokRecord
+struct hkPackfileWriter_Options
 {
-    HavokRecord(const HavokRecord& rhs);
+    hkPackfileWriter_Options(const hkPackfileWriter_Options& rhs);
 
-    uint32_t first;        // 00
-    uint32_t second;       // 04
-    uint8_t flagA;         // 08
-    uint8_t flagB;         // 09
-    void* object;          // 10
-    ElementArray items;    // 18
+    uint32_t m_userTag;        // 00
+    uint32_t m_layout;       // 04
+    uint8_t m_writeMetaInfo;         // 08
+    uint8_t m_writeSerializedFalse;         // 09
+    void* m_contentsVersion;          // 10
+    ElementArray m_truePredicates;    // 18
 };
 
-HavokRecord::HavokRecord(const HavokRecord& rhs)
-    : first(rhs.first), second(rhs.second), flagA(rhs.flagA), flagB(rhs.flagB), object(rhs.object), items(rhs.items)
+hkPackfileWriter_Options::hkPackfileWriter_Options(const hkPackfileWriter_Options& rhs)
+    : m_userTag(rhs.m_userTag), m_layout(rhs.m_layout), m_writeMetaInfo(rhs.m_writeMetaInfo), m_writeSerializedFalse(rhs.m_writeSerializedFalse), m_contentsVersion(rhs.m_contentsVersion), m_truePredicates(rhs.m_truePredicates)
 {
 }
 }   // namespace ns_hkPackfileWriter_Options_ctor_hkSerializeUtil
@@ -1138,31 +1138,31 @@ struct PeekStreamReader
     PeekStreamReader* PeekStreamReader_ctor(hkStreamReader* stream); // constructor
 
     void**   vtable;   // 0x00
-    uint32_t header;   // 0x08, Havok object header 0xffff0001
+    uint32_t m_memSizeAndRefCount;   // 0x08, Havok object header 0xffff0001
     uint8_t  unk0C[4];
-    void*    stream;   // 0x10
+    void*    m_underlyingStream;   // 0x10
     struct Buffer
     {
         void Init()
         {
-            capacity = 0x80000000;
-            data = NULL;
-            size = 0;
+            m_capacityAndFlags = 0x80000000;
+            m_data = NULL;
+            m_size = 0;
         }
-        void*    data;     // 0x18
-        uint32_t size;     // 0x20
-        uint32_t capacity; // 0x24
-    } buffer;
-    uint32_t position; // 0x28
+        void*    m_data;     // 0x18
+        uint32_t m_size;     // 0x20
+        uint32_t m_capacityAndFlags; // 0x24
+    } m_peekBuffer;
+    uint32_t m_curPos; // 0x28
 };
 
 PeekStreamReader* PeekStreamReader::PeekStreamReader_ctor(hkStreamReader* underlying)
 {
-    stream = underlying;
-    header = 0xffff0001;
+    m_underlyingStream = underlying;
+    m_memSizeAndRefCount = 0xffff0001;
     vtable = PeekStreamReader_vftable;
-    buffer.Init();
-    position = 0;
+    m_peekBuffer.Init();
+    m_curPos = 0;
     PeekStreamReader_expandPeekBuffer(this, 0x200);
     return this;
 }
@@ -1231,21 +1231,21 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(void* m
 // Type-info registry object constructed here.  src: PDB 1.10.155
 struct hkTypeInfoRegistry {
     void** vtable;      // +0
-    uint32_t memSizeAndRefCount; // +8
+    uint32_t m_memSizeAndRefCount; // +8
     char pad00c[4];
-    char map10[0x18];   // +0x10
-    uint32_t finishFlag;       // +0x28
-    uint32_t informMemoryTracker; // +0x2c
+    char m_map[0x18];   // +0x10
+    uint32_t m_finishFlag;       // +0x28
+    uint32_t m_informMemoryTracker; // +0x2c
 };
 
 // Constructs a type-info registry with the given finish and memory-tracker flags.  src: PDB 1.10.155
 hkTypeInfoRegistry* hkTypeInfoRegistry_ctor(hkTypeInfoRegistry* self, int finishFlag, int informMemoryTracker)
 {
     self->vtable = (void**)hkTypeInfoRegistry_vftable;
-    self->memSizeAndRefCount = 0xffff0001;
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(self->map10, hkStringMapOperations());
-    self->finishFlag = finishFlag;
-    self->informMemoryTracker = informMemoryTracker;
+    self->m_memSizeAndRefCount = 0xffff0001;
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(self->m_map, hkStringMapOperations());
+    self->m_finishFlag = finishFlag;
+    self->m_informMemoryTracker = informMemoryTracker;
     return self;
 }
 }   // namespace ns_hkTypeInfoRegistry_ctor
@@ -1263,31 +1263,31 @@ struct hkMemoryAllocator
 
 extern "C" char hkContainerTempAllocator_s_alloc;
 
-struct BufferStub
+struct hkArray_hkDataClassImpl_ptr_hkContainerTempAllocator
 {
-    void *data;
-    unsigned int size;
-    unsigned int capacity;
+    void *m_data;
+    unsigned int m_size;
+    unsigned int m_capacityAndFlags;
 
     // src: reasoned name - frees the block through the shared allocator and marks the buffer unallocated.
     void hkArray_hkDataClassImpl_hkContainerTempAllocator_dtor();
 };
 
-void BufferStub::hkArray_hkDataClassImpl_hkContainerTempAllocator_dtor()
+void hkArray_hkDataClassImpl_ptr_hkContainerTempAllocator::hkArray_hkDataClassImpl_hkContainerTempAllocator_dtor()
 {
-    unsigned int cap = this->capacity;
-    this->size = 0;
+    unsigned int cap = this->m_capacityAndFlags;
+    this->m_size = 0;
 
     if ((int)cap >= 0) {
         hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerTempAllocator_s_alloc;
-        allocator->bufFree(this->data, (cap & 0x3fffffff) * 8);
-        this->data = 0;
-        this->capacity = 0x80000000;
+        allocator->bufFree(this->m_data, (cap & 0x3fffffff) * 8);
+        this->m_data = 0;
+        this->m_capacityAndFlags = 0x80000000;
         return;
     }
 
-    this->data = 0;
-    this->capacity = 0x80000000;
+    this->m_data = 0;
+    this->m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArray_hkDataClassImpl_hkContainerTempAllocator_dtor
 
@@ -1370,14 +1370,14 @@ public:
     hkLocalBuffer(int numElements, const char* what);
     ~hkLocalBuffer();
 
-    T* m_p;
+    T* m_data;
     int m_size;
 };
 
 template <>
 hkLocalBuffer<char>::~hkLocalBuffer()
 {
-    hkDeallocateStackInline(m_p, m_size);
+    hkDeallocateStackInline(m_data, m_size);
 }
 }   // namespace ns_hkLocalBuffer_char_dtor_hkSerializeUtil
 
@@ -1494,12 +1494,12 @@ struct FormatDetails
 	uint64_t unk00;              // 00
 	uint64_t m_version;         // 08
 	uint64_t unk10;              // 10
-	hkArray<uint16_t> m_values;  // 18
+	hkArray<uint16_t> m_truePredicates;  // 18
 };
 
 void FormatDetails::hkSerializeUtil_FormatDetails_dtor()
 {
-	m_values.clearAndDeallocate();
+	m_truePredicates.clearAndDeallocate();
 	hkStringPtr_dtor(&m_version);
 }
 }   // namespace ns_hkSerializeUtil_FormatDetails_dtor
@@ -1527,7 +1527,7 @@ void hkStringPtr_dtor(BSSpinLock* lock);
 struct Header {
     void* unk00;
     void* unk08;
-    BSSpinLock lock;
+    BSSpinLock m_sdk;
     void* unk18;
     void* m_truePredicates_m_data;
     uint32_t m_truePredicates_m_size;
@@ -1546,20 +1546,20 @@ void hkBinaryTagfile_Header_dtor(Header* self)
 
     self->m_truePredicates_m_data = nullptr;
     self->m_truePredicates_m_capacityAndFlags = 0x80000000u;
-    hkStringPtr_dtor(&self->lock);
+    hkStringPtr_dtor(&self->m_sdk);
 }
 }   // namespace ns_hkBinaryTagfile_Header_dtor
 
 // @f4 0x1415035d0
 namespace ns_hkXmlTagfile_Header_dtor {
-struct WideBufferOwnerStorage
+struct hkXmlTagfile_Header
 {
     void* vtable;
-    void* baseState;
+    void* m_sdkVersion;
     void* context;
-    void* data;
-    unsigned int size;
-    int capacityAndFlags;
+    void* m_truePredicates_m_data;
+    unsigned int m_truePredicates_m_size;
+    int m_truePredicates_m_capacityAndFlags;
 };
 
 struct WideBufferAllocator
@@ -1571,17 +1571,17 @@ extern WideBufferAllocator hkContainerHeapAllocator_s_alloc;
 extern void hkStringPtr_dtor(void* base);
 
 // src: reasoned name; frees owned wide-character storage before destroying the base state.
-void DestroyWideBufferOwner(WideBufferOwnerStorage* owner)
+void DestroyWideBufferOwner(hkXmlTagfile_Header* owner)
 {
-    owner->size = 0;
-    if (owner->capacityAndFlags >= 0) {
-        unsigned int capacity = owner->capacityAndFlags & 0x3fffffff;
+    owner->m_truePredicates_m_size = 0;
+    if (owner->m_truePredicates_m_capacityAndFlags >= 0) {
+        unsigned int capacity = owner->m_truePredicates_m_capacityAndFlags & 0x3fffffff;
         typedef void (*FreeBlock)(WideBufferAllocator*, void*, unsigned int);
-        ((FreeBlock)hkContainerHeapAllocator_s_alloc.vtable[4])(&hkContainerHeapAllocator_s_alloc, owner->data, capacity * 2);
+        ((FreeBlock)hkContainerHeapAllocator_s_alloc.vtable[4])(&hkContainerHeapAllocator_s_alloc, owner->m_truePredicates_m_data, capacity * 2);
     }
-    owner->data = 0;
-    owner->capacityAndFlags = static_cast<int>(0x80000000u);
-    hkStringPtr_dtor(&owner->baseState);
+    owner->m_truePredicates_m_data = 0;
+    owner->m_truePredicates_m_capacityAndFlags = static_cast<int>(0x80000000u);
+    hkStringPtr_dtor(&owner->m_sdkVersion);
 }
 }   // namespace ns_hkXmlTagfile_Header_dtor
 
@@ -1665,25 +1665,25 @@ extern "C" char hkContainerTempAllocator_s_alloc;
 struct hkBaseObject {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
-    uint32_t unk20;
-    uint32_t unk24;
+    uint64_t m_underlyingStream;
+    void* m_peekBuffer_m_data;
+    uint32_t m_peekBuffer_m_size;
+    uint32_t m_peekBuffer_m_capacityAndFlags;
 };
 
 extern "C" void PeekStreamReader_dtor(hkBaseObject* self)
 {
-    uint32_t flags = self->unk24;
-    self->unk20 = 0;
+    uint32_t flags = self->m_peekBuffer_m_capacityAndFlags;
+    self->m_peekBuffer_m_size = 0;
     if (static_cast<int32_t>(flags) >= 0) {
-        void* p = self->unk18;
+        void* p = self->m_peekBuffer_m_data;
         void** vt = *reinterpret_cast<void***>(&hkContainerTempAllocator_s_alloc);
         typedef void (*Fn)(void*, void*, uint32_t);
         Fn fn = reinterpret_cast<Fn>(vt[4]);
         fn(&hkContainerTempAllocator_s_alloc, p, flags & 0x3FFFFFFF);
     }
-    self->unk18 = nullptr;
-    self->unk24 = 0x80000000;
+    self->m_peekBuffer_m_data = nullptr;
+    self->m_peekBuffer_m_capacityAndFlags = 0x80000000;
     self->vtable = &hkBaseObject_vftable;
 }
 }   // namespace ns_PeekStreamReader_dtor
@@ -1984,9 +1984,9 @@ struct ArrayAllocator;
 struct AllocatorVtable {void* slots[4];void (*FreeArray)(ArrayAllocator*,void*,unsigned);};
 struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigned size){vtable->FreeArray(this,data,size);}};
 extern ArrayAllocator hkContainerTempAllocator_s_alloc;
-struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerTempAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
+struct hkArray_char_hkContainerTempAllocator {void* m_data;int m_size;unsigned m_capacityAndFlags;void release(unsigned elementSize){unsigned cap=m_capacityAndFlags;m_size=0;if((cap&0x80000000u)==0)hkContainerTempAllocator_s_alloc.FreeArray(m_data,(cap&0x3fffffffu)*elementSize);m_data=0;m_capacityAndFlags=0x80000000u;}};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void blockFree(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};extern void* hkBaseObject_vftable[];struct PeekStreamReader{void* vtable;unsigned short field08,size;unsigned field0c;void* field10;ArrayStorage array;void* field28;PeekStreamReader* PeekStreamReader_scalar_deleting_dtor(unsigned);};PeekStreamReader* PeekStreamReader::PeekStreamReader_scalar_deleting_dtor(unsigned flags){array.release(1);vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->blockFree(this,bytes);}return this;}
+struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void blockFree(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};extern void* hkBaseObject_vftable[];struct PeekStreamReader{void* vtable;unsigned short field08,size;unsigned field0c;void* m_underlyingStream;hkArray_char_hkContainerTempAllocator m_peekBuffer;void* field28;PeekStreamReader* PeekStreamReader_scalar_deleting_dtor(unsigned);};PeekStreamReader* PeekStreamReader::PeekStreamReader_scalar_deleting_dtor(unsigned flags){m_peekBuffer.release(1);vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->blockFree(this,bytes);}return this;}
 }   // namespace ns_PeekStreamReader_scalar_deleting_dtor
 
 // @f4 0x141503df0
@@ -2195,24 +2195,24 @@ hkObj* target(hkObj* self, uint32_t flags) {
 namespace ns_hkArrayBase_unsigned_short_append {
 struct ArrayAllocator;
 
-struct WordArray
+struct hkArrayBase_unsigned_short
 {
-    uint16_t* entries;
-    int32_t size;
-    int32_t capacityAndFlags;
+    uint16_t* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 struct ReserveResult
 {
-    int32_t code;
+    int32_t m_enum;
 };
 
 void hkArrayUtil_reserve(ReserveResult* result, ArrayAllocator* allocator,
-                   WordArray* array, int32_t capacity, int32_t elementSize);
+                   hkArrayBase_unsigned_short* array, int32_t capacity, int32_t elementSize);
 
-inline void ReserveWords(WordArray* array, ArrayAllocator* allocator, int32_t size)
+inline void ReserveWords(hkArrayBase_unsigned_short* array, ArrayAllocator* allocator, int32_t size)
 {
-    const int32_t capacity = array->capacityAndFlags & 0x3fffffff;
+    const int32_t capacity = array->m_capacityAndFlags & 0x3fffffff;
     if (capacity < size)
     {
         const int32_t grownCapacity = capacity * 2;
@@ -2222,21 +2222,21 @@ inline void ReserveWords(WordArray* array, ArrayAllocator* allocator, int32_t si
     }
 }
 
-void hkArrayBase_unsigned_short_append(WordArray* array, ArrayAllocator* alloc,
+void hkArrayBase_unsigned_short_append(hkArrayBase_unsigned_short* array, ArrayAllocator* alloc,
                    const uint16_t* a, int32_t numtoinsert)
 {
-    const int32_t newsize = array->size + numtoinsert;
-    if (newsize > (array->capacityAndFlags & 0x3fffffff))
+    const int32_t newsize = array->m_size + numtoinsert;
+    if (newsize > (array->m_capacityAndFlags & 0x3fffffff))
     {
         ReserveWords(array, alloc, newsize);
     }
 
-    uint16_t* destination = array->entries + array->size;
+    uint16_t* destination = array->m_data + array->m_size;
     for (int32_t index = 0; index < numtoinsert; ++index)
     {
         destination[index] = a[index];
     }
-    array->size = newsize;
+    array->m_size = newsize;
 }
 }   // namespace ns_hkArrayBase_unsigned_short_append
 
@@ -2244,7 +2244,7 @@ void hkArrayBase_unsigned_short_append(WordArray* array, ArrayAllocator* alloc,
 namespace ns_hkArrayBase_hkDataClassImpl_clearAndDeallocate {
 
 // An hkArray of 8-byte elements (pointers).  src: Havok SDK (hkArrayBase layout and flags)
-class hkPointerArray {
+class hkArrayBase_hkDataClassImpl_ptr {
 public:
     enum {
         CAPACITY_MASK = 0x3fffffff,
@@ -2259,7 +2259,7 @@ public:
 };
 
 // src: Havok SDK (hkArrayBase::_clearAndDeallocate)
-void hkPointerArray::clearAndDeallocate(hkMemoryAllocator& alloc)
+void hkArrayBase_hkDataClassImpl_ptr::clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     m_size = 0;
     if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
@@ -2363,8 +2363,8 @@ template void hkArrayBase<unsigned short>::_pushBack(hkMemoryAllocator& alloc, u
 // @f4 0x141504210  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_char_reserveExactly {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-struct hkArray8 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArrayBase_char_reserveExactly(hkArray8* self, int32_t* res, void* alloc, int n) {
+struct hkArrayBase_char { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
+int32_t* hkArrayBase_char_reserveExactly(hkArrayBase_char* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         hkArrayUtil_reserve(res, alloc, self, n, 1);
@@ -2518,7 +2518,7 @@ struct Vector4 {
 struct hkContentPredicate {
     void* unk00;                                       // 00
     void* m_predicateName;                                       // 08
-    void* (*function)(const __m128* value);            // 10
+    void* (*m_predicate)(const __m128* value);            // 10
     void* applyPredicate(const Vector4* value) const;
 };
 
@@ -2526,7 +2526,7 @@ struct hkContentPredicate {
 void* hkContentPredicate::applyPredicate(const Vector4* value) const
 {
     __m128 copy = _mm_loadu_ps(&value->x);
-    return function(&copy);
+    return m_predicate(&copy);
 }
 
 // @f4 0x141504420  Havok/common/base/reflection/registry/hkTypeInfoRegistry.h:52
@@ -2536,7 +2536,7 @@ struct hkTypeInfoRegistry;
 struct hkTypeInfoRegistry
 {
     uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
+    unsigned char m_map[0x18]; // +0x10
 };
 
 void hkTypeInfo_cleanupLoadedObject(void*, void*);
@@ -2544,7 +2544,7 @@ void* hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void*, void*, int)
 
 void* hkTypeInfoRegistry_cleanupLoadedObject(hkTypeInfoRegistry* apArg1, void* obj, void* className)
 {
-    void* result = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&apArg1->m10, className, 0);
+    void* result = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(apArg1->m_map, className, 0);
     if (result != 0)
     {
         hkTypeInfo_cleanupLoadedObject(result, obj);
@@ -2568,25 +2568,25 @@ public:
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
 // An array of pointers: its block, the number in use, and the capacity with its flag bits.
-struct PointerArray {
-    void** data;
-    uint32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hkDataClassImpl_ptr_hkContainerTempAllocator {
+    void** m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 // Empties the array, frees its block when the array owns it, and marks it as owning nothing.
-void hkArray_hkDataClassImpl_hkContainerTempAllocator_clearAndDeallocate(PointerArray* array)
+void hkArray_hkDataClassImpl_hkContainerTempAllocator_clearAndDeallocate(hkArray_hkDataClassImpl_ptr_hkContainerTempAllocator* array)
 {
-    int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+    int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(capacityAndFlags & 0x3fffffff) * sizeof(void*);
         hkMemoryAllocator* allocator = &hkContainerTempAllocator_s_alloc;
-        allocator->bufFree(array->data, bytes);
+        allocator->bufFree(array->m_data, bytes);
     }
-    array->data = 0;
-    array->capacityAndFlags = static_cast<int32_t>(0x80000000u);
+    array->m_data = 0;
+    array->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_hkDataClassImpl_hkContainerTempAllocator_clearAndDeallocate
 
@@ -2735,11 +2735,11 @@ void* hkTypeInfoRegistry_finishLoadedObject(const hkTypeInfoRegistry* context, v
 namespace ns_hkDataObject_getClass {
 struct Object;
 struct hkDataObjectImpl;
-struct Object3;
+struct hkDataClass;
 
 struct Object
 {
-    hkDataObjectImpl* m0; // +0x0
+    hkDataObjectImpl* m_impl; // +0x0
 };
 
 struct hkDataObjectImpl
@@ -2749,15 +2749,15 @@ struct hkDataObjectImpl
     virtual void* getClass(void*);
 };
 
-struct Object3
+struct hkDataClass
 {
-    void* m0; // +0x0
+    void* m_impl; // +0x0
 };
 
 
-void* hkDataObject_getClass(Object* apArg1, Object3* apArg2)
+void* hkDataObject_getClass(Object* apArg1, hkDataClass* apArg2)
 {
-    apArg2->m0 = apArg1->m0->getClass(apArg2);
+    apArg2->m_impl = apArg1->m_impl->getClass(apArg2);
     return apArg2;
 }
 }   // namespace ns_hkDataObject_getClass
@@ -2784,14 +2784,14 @@ struct hkTypeInfoRegistry;
 struct hkTypeInfoRegistry
 {
     uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
+    unsigned char m_map[0x18]; // +0x10
 };
 
 void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void*, void*, int);
 
 void hkTypeInfoRegistry_getTypeInfo(hkTypeInfoRegistry* apArg1, void* typeName)
 {
-    hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&apArg1->m10, typeName, 0);
+    hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(apArg1->m_map, typeName, 0);
 }
 }   // namespace ns_hkTypeInfoRegistry_getTypeInfo
 
@@ -2831,9 +2831,9 @@ void hkStringMap_hkTypeInfo_hkContainerHeapAllocator_getWithDefault(void)
 // @f4 0x141504860  Havok/common/base/container/array/hkarray.inl:236
 // hkArray<hkUint16>.
 struct UInt16Array {
-    uint16_t* data;  // 00
-    int32_t size;    // 08
-    int32_t capacity;// 0C
+    uint16_t* m_data;  // 00
+    int32_t m_size;    // 08
+    int32_t m_capacityAndFlags;// 0C
 
     int32_t hkArrayBase_unsigned_short_indexOf(const uint16_t& value, int32_t start, int32_t end) const;
 };
@@ -2843,11 +2843,11 @@ int32_t UInt16Array::hkArrayBase_unsigned_short_indexOf(const uint16_t& value, i
 {
     if (end < 0)
     {
-        end = size;
+        end = m_size;
     }
     for (int32_t i = start; i < end; ++i)
     {
-        if (data[i] == value)
+        if (m_data[i] == value)
         {
             return i;
         }
@@ -2869,12 +2869,12 @@ class NiObject {
 public:
     bool hkDataObject_isNull();
 
-    void* vtable;
+    void* m_impl;
 };
 
 bool NiObject::hkDataObject_isNull()
 {
-    return vtable == 0;
+    return m_impl == 0;
 }
 
 // @f4 0x1415048c0  Havok/common/serialize/util/hkSerializeUtil.cpp:793
@@ -2902,15 +2902,15 @@ public:
 
     void* vtable;
     uint64_t unk08;
-    hkStreamReader* inner;
+    hkStreamReader* m_underlyingStream;
     uint64_t m_peekBuffer_m_data;
     uint64_t unk20;
-    int32_t position;
+    int32_t m_curPos;
 };
 
 // True while a position is set and the inner stream still has data.
 BoolResult PeekStreamReader::isOk() {
-    if (position >= 0 && inner->HasData().value) {
+    if (m_curPos >= 0 && m_underlyingStream->HasData().value) {
         return BoolResult(true);
     }
     return BoolResult(false);
@@ -2968,25 +2968,25 @@ extern "C" void hkString_memCpy(const void* src, void* dst, uint32_t size);
 
 struct PeekStreamReader {
     uint8_t unk00[0x18];
-    void* unk18;
-    uint32_t unk20;
+    void* m_peekBuffer_m_data;
+    uint32_t m_peekBuffer_m_size;
     uint8_t unk24[4];
-    int32_t unk28;
+    int32_t m_curPos;
 };
 
 extern "C" uint32_t PeekStreamReader_peek(PeekStreamReader* self, const void* buf, int nbytes)
 {
-    int32_t r8d = self->unk28 + nbytes;
-    if (r8d >= static_cast<int32_t>(self->unk20)) {
+    int32_t r8d = self->m_curPos + nbytes;
+    if (r8d >= static_cast<int32_t>(self->m_peekBuffer_m_size)) {
         PeekStreamReader_expandPeekBuffer(self, nbytes);
     }
-    int32_t rax = self->unk28;
-    int32_t ecx = static_cast<int32_t>(self->unk20) - rax;
+    int32_t rax = self->m_curPos;
+    int32_t ecx = static_cast<int32_t>(self->m_peekBuffer_m_size) - rax;
     if (ecx < static_cast<int32_t>(nbytes)) {
         nbytes = ecx;
     }
     if (nbytes != 0) {
-        void* dst = static_cast<uint8_t*>(self->unk18) + rax;
+        void* dst = static_cast<uint8_t*>(self->m_peekBuffer_m_data) + rax;
         hkString_memCpy(buf, dst, nbytes);
     }
     return nbytes;
@@ -3118,7 +3118,7 @@ class hkDataRefCounted
 public:
     virtual void unknown000(int flags) const;
     mutable uint16_t externalReferences;
-    mutable uint32_t referenceCount;
+    mutable uint32_t m_count;
 public:
     void removeExternalReference() const;
 };
@@ -3126,7 +3126,7 @@ public:
 void hkDataRefCounted::removeExternalReference() const
 {
     externalReferences += 0xffff;
-    if (--referenceCount == 0)
+    if (--m_count == 0)
         unknown000(1);
 }
 }   // namespace ns_hkDataRefCounted_removeExternalReference
@@ -3139,13 +3139,13 @@ struct hkDataRefCounted
 {
     virtual void unknown000(int flags) const;
     uint8_t unknown008[0x4];
-    mutable uint32_t refCount;
+    mutable uint32_t m_count;
     void removeReference() const;
 };
 
 void hkDataRefCounted::removeReference() const
 {
-    if (--refCount == 0)
+    if (--m_count == 0)
         unknown000(1);
 }
 }   // namespace ns_hkDataRefCounted_removeReference
@@ -3259,7 +3259,7 @@ struct SourceObject
 {
     uint64_t unk00;
     uint64_t unk08;
-    void* context;
+    void* m_listener;
 };
 
 void* hkDataWorldNative_wrapObject(void* context, void* key, void* arg, void* allocator);

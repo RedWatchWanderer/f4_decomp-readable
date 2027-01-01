@@ -24,12 +24,12 @@ class TESObjectCELL;
 struct ParentSpaceNode {
   bool bWorldSpace;
   TESWorldSpace *pWorldSpace;
-  TESObjectCELL *pCell;
+  TESObjectCELL *pInteriorCell;
 };
 
 struct TeleportLink {
   TESObjectREFR *pDoor;
-  NiPoint3 Position;
+  NiPoint3 DoorTeleportLocation;
 };
 
 template <class Data, class Link> class AStarNode {
@@ -146,32 +146,32 @@ extern bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_ParentSpaceNode_TeleportDo
                           Node *const &arValue);
 struct NodeIndex {
   struct Entry {
-    unsigned __int64 key;
-    Node *value;
+    unsigned __int64 First;
+    Node *Second;
   };
   struct Page {
-    Entry entries[84];
-    Page *children[85];
-    unsigned count;
+    Entry Entries[84];
+    Page *pNodes[85];
+    unsigned uiUsedEntries;
   };
   unsigned uiActiveEntry, uiAllocatedSize;
-  Page *root, *pAvailNodes;
+  Page *pRoot, *pAvailNodes;
   bool Find(unsigned __int64 k, Node *&out) const {
-    for (Page *page = root; page;) {
-      const unsigned count = page->count;
+    for (Page *page = pRoot; page;) {
+      const unsigned count = page->uiUsedEntries;
       unsigned low = 0, high = count;
       while (low < high) {
         unsigned mid = (low + high) / 2;
-        if (k <= page->entries[mid].key)
+        if (k <= page->Entries[mid].First)
           high = mid;
         else
           low = mid + 1;
       }
-      if (high < count && page->entries[high].key == k) {
-        out = page->entries[high].value;
+      if (high < count && page->Entries[high].First == k) {
+        out = page->Entries[high].Second;
         return true;
       }
-      page = page->children[high];
+      page = page->pNodes[high];
     }
     return false;
   }
@@ -236,7 +236,7 @@ extern DoorTeleportData *TESObjectREFR_GetTeleport(const TESObjectREFR *self);
 extern bool TESObjectREFR_GetMinUseDoor(const TESObjectREFR *self);
 extern float TESObjectREFR_GetDistanceFromPoint(const TESObjectREFR *self, const NiPoint3 &aPt);
 struct CanOpenLock {
-  TeleportDoorSearch *pSearch;
+  TeleportDoorSearch *__this;
 };
 extern bool TeleportDoorSearch_lambda_61c32295_operator_call(const CanOpenLock *self, unsigned int formID);
 extern const float fMinimalUsePathingCostSC_uValue_str;
@@ -262,7 +262,7 @@ public:
 bool TeleportDoorSearch::GetNodeConnections(const Node *apNode, Connections &aRetNodes) {
   DoorList doorList;
   const float radius = fMaxDist - apNode->fCost;
-  const NiPoint3 &startPt = apNode->pParentAStarNode ? apNode->ParentLink.Position : StartLocation.Location;
+  const NiPoint3 &startPt = apNode->pParentAStarNode ? apNode->ParentLink.DoorTeleportLocation : StartLocation.Location;
   if (apNode->NodeData.bWorldSpace) {
     TESWorldSpace *space = apNode->NodeData.pWorldSpace;
     if (fMaxDist != 0.0f)
@@ -270,7 +270,7 @@ bool TeleportDoorSearch::GetNodeConnections(const Node *apNode, Connections &aRe
     else
       space->BuildTeleportDoorList(doorList);
   } else {
-    TESObjectCELL *cell = apNode->NodeData.pCell;
+    TESObjectCELL *cell = apNode->NodeData.pInteriorCell;
     if (fMaxDist != 0.0f)
       cell->FindTeleportDoorsForLocation(startPt, radius, doorList);
     else
@@ -319,19 +319,19 @@ bool TeleportDoorSearch::GetNodeConnections(const Node *apNode, Connections &aRe
       case Created:
         if (world) {
           pnode->NodeData.bWorldSpace = true;
-          pnode->NodeData.pCell = 0;
+          pnode->NodeData.pInteriorCell = 0;
           pnode->NodeData.pWorldSpace = world;
         } else {
           pnode->NodeData.bWorldSpace = false;
           pnode->NodeData.pWorldSpace = 0;
-          pnode->NodeData.pCell = cell;
+          pnode->NodeData.pInteriorCell = cell;
         }
         pnode->fHeuristic = 1.0f;
         // Both new and cheaper connections use this door.
       case ASTAR_MUST_SET_LINKDATA:
         pnode->ParentLink.pDoor = door;
         {
-          NiPoint3 &position = pnode->ParentLink.Position;
+          NiPoint3 &position = pnode->ParentLink.DoorTeleportLocation;
           position = teleport->GetTeleportPosition();
         }
         aRetNodes.Add(pnode);

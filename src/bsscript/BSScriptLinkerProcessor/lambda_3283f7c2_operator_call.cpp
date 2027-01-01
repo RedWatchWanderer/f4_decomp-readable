@@ -36,8 +36,8 @@ extern void BSScript_Internal_VDescTable_ctor_uint(void *, unsigned short, unsig
 namespace BSScript {
 namespace Internal {
 struct VDescEntry {
-  BSFixedString name;
-  TypeInfo type;
+  BSFixedString First;
+  TypeInfo Second;
 };
 class VDescTable {
 public:
@@ -55,10 +55,10 @@ public:
 };
 union ReturnType {
   TypeInfo value;
-  void *complex;
+  void *uData;
   TypeInfo::RawType rawType;
   explicit ReturnType(TypeInfo::RawType raw) {
-    complex = 0;
+    uData = 0;
     rawType = raw;
   }
 };
@@ -109,10 +109,10 @@ struct IFunction : BSIntrusiveRefCounted {
   virtual ~IFunction();
 };
 struct FunctionPtr {
-  IFunction *ptr;
-  __forceinline FunctionPtr() : ptr(0) {}
+  IFunction *pPtr;
+  __forceinline FunctionPtr() : pPtr(0) {}
   __forceinline ~FunctionPtr() {
-    IFunction *function = ptr;
+    IFunction *function = pPtr;
     if (function &&
         !_InterlockedDecrement(reinterpret_cast<long *>(&function->uiRefCount)))
       delete function;
@@ -144,18 +144,18 @@ struct __declspec(novtable) PropertyError : ICachedErrorMessage {
   virtual void GetErrorMsg(BSFixedString &) const;
 };
 struct PropertyCheck {
-  LinkerProcessor *linker;
+  LinkerProcessor *__this;
   const BSFixedString *owner;
-  bool *success;
+  bool *bsuccess;
   template <const void **Table>
   __forceinline void Report(const BSFixedString &name) {
     PropertyErrorContext context = {&name, owner};
-    ErrorLogger *logger = linker->rErrorHandler;
+    ErrorLogger *logger = __this->rErrorHandler;
     {
       PropertyError<Table> error(context);
       BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &error, BSScript::ErrorLogger::ERR_ERROR);
     }
-    *success = false;
+    *bsuccess = false;
   }
 };
 } // namespace BSScript
@@ -177,19 +177,19 @@ int BSScriptLinkerProcessor_lambda_3283f7c2_operator_call(PropertyCheck *check, 
       Internal::NativeFunctionStub getter(funcCreationParams);
       FunctionPtr psetFunc;
       BSScript_PropertyTypeInfo_GetGetFunction(&property, &psetFunc);
-      if (!BSScript_LinkerProcessor_FunctionSignaturesMatch(check->linker, &getter, psetFunc.ptr))
+      if (!BSScript_LinkerProcessor_FunctionSignaturesMatch(check->__this, &getter, psetFunc.pPtr))
         check->Report<BSScript_Internal_CachedErrorMessageImpl_lambda_e0106635_vftable>(asName);
     }
     if (property.ePermissions == 2 || property.ePermissions == 3) {
       Internal::FunctionDescriptor funcCreationParams;
       Internal::VDescTable descTable(1, 0);
-      descTable.pEntries[0].name = sPropertyAutoArg1C;
-      descTable.pEntries[0].type = property.kType;
+      descTable.pEntries[0].First = sPropertyAutoArg1C;
+      descTable.pEntries[0].Second = property.kType;
       funcCreationParams.kDescTable.Adopt(descTable);
       Internal::NativeFunctionStub setter(funcCreationParams);
       FunctionPtr psetFunc;
       BSScript_PropertyTypeInfo_GetSetFunction(&property, &psetFunc);
-      if (!BSScript_LinkerProcessor_FunctionSignaturesMatch(check->linker, &setter, psetFunc.ptr))
+      if (!BSScript_LinkerProcessor_FunctionSignaturesMatch(check->__this, &setter, psetFunc.pPtr))
         check->Report<BSScript_Internal_CachedErrorMessageImpl_lambda_d33580e7_vftable>(asName);
     }
   }

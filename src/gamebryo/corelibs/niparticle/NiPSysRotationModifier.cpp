@@ -34,15 +34,15 @@ struct NiPSysRotationModifier
 struct Arg1
 {
 	char pad00[0x30];
-	unsigned int u30;
-	unsigned int u34;
-	unsigned int u38;
-	unsigned int u3c;
-	unsigned int u40;
-	unsigned int u44;
-	unsigned int u48;
-	unsigned char u4c;
-	unsigned char u4d;
+	unsigned int m_fInitialRotSpeed;
+	unsigned int m_fInitialRotSpeedVar;
+	unsigned int m_fInitialRotAngle;
+	unsigned int m_fInitialRotAngleVar;
+	unsigned int m_kInitialAxis_x;
+	unsigned int m_kInitialAxis_y;
+	unsigned int m_kInitialAxis_z;
+	unsigned char m_bRandomInitialAxis;
+	unsigned char m_bRandomRotSpeedSign;
 };
 
 void NiPSysModifier_CopyMembers();
@@ -50,16 +50,16 @@ void NiPSysModifier_CopyMembers();
 void NiPSysRotationModifier::CopyMembers(Arg1* pkDest)
 {
 	NiPSysModifier_CopyMembers();
-	pkDest->u30 = u30;
-	pkDest->u34 = u34;
-	pkDest->u4d = (unsigned char)u4d;
-	pkDest->u38 = u38;
-	pkDest->u3c = u3c;
-	pkDest->u4c = (unsigned char)u4c;
-	pkDest->u40 = u40;
-	pkDest->u44 = u44;
+	pkDest->m_fInitialRotSpeed = u30;
+	pkDest->m_fInitialRotSpeedVar = u34;
+	pkDest->m_bRandomRotSpeedSign = (unsigned char)u4d;
+	pkDest->m_fInitialRotAngle = u38;
+	pkDest->m_fInitialRotAngleVar = u3c;
+	pkDest->m_bRandomInitialAxis = (unsigned char)u4c;
+	pkDest->m_kInitialAxis_x = u40;
+	pkDest->m_kInitialAxis_y = u44;
 	unsigned int u482 = m_kInitialAxis_z;
-	pkDest->u48 = u482;
+	pkDest->m_kInitialAxis_z = u482;
 }
 }   // namespace ns_NiPSysRotationModifier_CopyMembers
 
@@ -73,18 +73,18 @@ struct NiBinaryStream {
     virtual void GetBufferInfo();
     virtual size_t DoRead(void* buffer, size_t byteCount);
 
-    size_t bytesRead;
+    size_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiStream {
     uint8_t padding_0[0x200];
-    uint32_t nifVersion;
+    uint32_t m_uiNifFileVersion;
     uint8_t padding_204[0x194];
-    NiBinaryStream* binaryStream;
+    NiBinaryStream* m_pkIstr;
 
     void ReadBytes(void* buffer, size_t byteCount) {
-        NiBinaryStream* source = binaryStream;
-        source->bytesRead += source->DoRead(buffer, byteCount);
+        NiBinaryStream* source = m_pkIstr;
+        source->m_uiAbsoluteCurrentPos += source->DoRead(buffer, byteCount);
     }
 };
 
@@ -124,32 +124,32 @@ struct NiPSysRotationModifier {
     virtual void LoadBinary(NiStream& kStream);
 
     uint8_t base_8[0x28];
-    float initialRotSpeed;
-    float initialRotSpeedVar;
-    float initialRotAngle;
-    float initialRotAngleVar;
-    float initialAxis[3];
-    bool randomRotSpeedSign;
-    bool randomInitialAxis;
+    float m_fInitialRotSpeed;
+    float m_fInitialRotSpeedVar;
+    float m_fInitialRotAngle;
+    float m_fInitialRotAngleVar;
+    float m_kInitialAxis[3];
+    bool m_bRandomInitialAxis;
+    bool m_bRandomRotSpeedSign;
 };
 
 // src: RTTI (NiPSysRotationModifier, virtual function slot 27); field names from the New Vegas twin; the method name is reasoned from what the slot does (it reads the object from a stream)
 void NiPSysRotationModifier::LoadBinary(NiStream& kStream)
 {
     NiPSysModifier_LoadBinary(this, &kStream);
-    kStream.ReadBytes(&initialRotSpeed, 4);
-    if (kStream.nifVersion >= 0x14000002) {
-        kStream.ReadBytes(&initialRotSpeedVar, 4);
-        kStream.ReadBytes(&initialRotAngle, 4);
-        kStream.ReadBytes(&initialRotAngleVar, 4);
+    kStream.ReadBytes(&m_fInitialRotSpeed, 4);
+    if (kStream.m_uiNifFileVersion >= 0x14000002) {
+        kStream.ReadBytes(&m_fInitialRotSpeedVar, 4);
+        kStream.ReadBytes(&m_fInitialRotAngle, 4);
+        kStream.ReadBytes(&m_fInitialRotAngleVar, 4);
         uint8_t bRandomRotSpeedSign;
         kStream.ReadBytes(&bRandomRotSpeedSign, 1);
-        randomInitialAxis = bRandomRotSpeedSign != 0;
+        m_bRandomRotSpeedSign = bRandomRotSpeedSign != 0;
     }
     uint8_t signFlag;
     kStream.ReadBytes(&signFlag, 1);
-    randomRotSpeedSign = signFlag != 0;
-    NiPoint3_LoadBinary(initialAxis, &kStream);
+    m_bRandomInitialAxis = signFlag != 0;
+    NiPoint3_LoadBinary(m_kInitialAxis, &kStream);
 }
 }   // namespace ns_NiPSysRotationModifier_LoadBinary
 
@@ -215,11 +215,11 @@ public:
     uint64_t unk2a0, unk2a8, unk2b0, unk2b8;
     uint64_t unk2c0, unk2c8, unk2d0, unk2d8;
     uint64_t unk2e0, unk2e8, unk2f0, unk2f8;
-    uint64_t unk300, unk308, unk310, unk318;
-    uint64_t unk320, unk328, unk330, unk338;
-    uint64_t unk340, unk348, unk350, unk358;
-    uint64_t unk360, unk368, unk370, unk378;
-    uint64_t unk380, unk388, unk390, unk398;
+    uint64_t unk300, unk308, m_pkSearchPath, unk318;
+    uint64_t m_kObjects_m_pBase, unk328, unk330, unk338;
+    uint64_t m_kObjectSizes_m_pBase, unk348, unk350, unk358;
+    uint64_t m_kTopObjects_m_pBase, unk368, unk370, unk378;
+    uint64_t m_kFixedStrings_m_pBase, unk388, unk390, m_pkIstr;
     NiBinaryStream* m_pkOstr;
 };
 
@@ -271,7 +271,7 @@ struct NiPSysData {
     void* unk00;
     void* unk08;
     uint32_t unk10;
-    uint16_t activeCount;     // 14
+    uint16_t m_usActive;     // 14
     uint16_t unk16;
     void* unk18;
     void* unk20;
@@ -289,7 +289,7 @@ struct NiPSysData {
     void* unk80;
     void* unk88;
     NiParticleInfo* m_pkParticleInfo;
-    float* rotationSpeeds;    // 98
+    float* m_pfRotationSpeeds;    // 98
 };
 
 // src: modding community (NiParticleSystem: its particle data at +0x160)
@@ -338,7 +338,7 @@ struct NiParticleSystem {
     void* pRendererData;
     void* uiVertexDesc;
     void* unk158;
-    NiPSysData* data;         // 160
+    NiPSysData* m_spModelData;         // 160
 };
 
 // src: modding community (NiStream: the version of the file being read at +0x200)
@@ -407,7 +407,7 @@ struct NiStream {
     void* unk1E8;
     void* unk1F0;
     void* unk1F8;
-    uint32_t fileVersion;     // 200
+    uint32_t m_uiNifFileVersion;     // 200
 };
 
 // src: RTTI (.?AVNiPSysRotationModifier@@); fields from this function, names from the modding community (Gamebryo)
@@ -418,9 +418,9 @@ public:
     void* unk08;
     void* m_kName_pData;
     void* unk18;
-    NiParticleSystem* target;      // 20
+    NiParticleSystem* m_pkTarget;      // 20
     void* unk28;
-    float initialRotationSpeed;    // 30
+    float m_fInitialRotSpeed;    // 30
 };
 
 void NiObject_PostLinkObject(NiPSysRotationModifier* modifier, NiStream& stream);  // the base PostLinkObject
@@ -430,11 +430,11 @@ void NiObject_PostLinkObject(NiPSysRotationModifier* modifier, NiStream& stream)
 void PostLinkObject(NiPSysRotationModifier* modifier, NiStream& kStream)
 {
     NiObject_PostLinkObject(modifier, kStream);
-    if (kStream.fileVersion < 0x14000002) {
-        float* pfRotationSpeeds = modifier->target->data->rotationSpeeds;
+    if (kStream.m_uiNifFileVersion < 0x14000002) {
+        float* pfRotationSpeeds = modifier->m_pkTarget->m_spModelData->m_pfRotationSpeeds;
         if (pfRotationSpeeds) {
-            for (uint16_t us = 0; us < modifier->target->data->activeCount; ++us) {
-                pfRotationSpeeds[us] = modifier->initialRotationSpeed;
+            for (uint16_t us = 0; us < modifier->m_pkTarget->m_spModelData->m_usActive; ++us) {
+                pfRotationSpeeds[us] = modifier->m_fInitialRotSpeed;
             }
         }
     }

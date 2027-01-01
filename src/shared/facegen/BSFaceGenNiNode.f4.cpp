@@ -163,9 +163,9 @@ private:
     unsigned char sceneState[0x120];
 
 protected:
-    NiAVObject** children;
-    unsigned short childCapacity;
-    unsigned short childCount;
+    NiAVObject** m_kChildren_m_pBase;
+    unsigned short m_kChildren_m_usMaxSize;
+    unsigned short m_kChildren_m_usSize;
 };
 
 class BSFaceGenNiNode : public NiNode
@@ -181,8 +181,8 @@ void BSFaceGenNiNode::FixSkinInstances(NiNode* apRoot, bool abWarnOnFail)
     if (apRoot) {
         BSTScrapHashMap<BSFixedString, NiAVObject*> boneMap(128);
         boneMap.Allocate(MemoryManager::GetSingleton().GetThreadScrapHeap());
-        for (unsigned int i = 0; i < childCount; ++i) {
-            NiAVObject* pobjTemp = children[i];
+        for (unsigned int i = 0; i < m_kChildren_m_usSize; ++i) {
+            NiAVObject* pobjTemp = m_kChildren_m_pBase[i];
             if (pobjTemp) {
                 BSTriShape* shape = pobjTemp->IsBSTriShape();
                 if (shape)

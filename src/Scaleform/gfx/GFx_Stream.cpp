@@ -18,13 +18,13 @@ struct Stream
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
-    void* m20; // +0x20
+    void* pInput; // +0x20
     uint8_t pad28[0x8];
     unsigned char m30; // +0x30
     uint8_t pad31[0x2f];
-    void* m60; // +0x60
-    int m68; // +0x68
-    unsigned char m6c; // +0x6c
+    void* pBuffer; // +0x60
+    int BufferSize; // +0x68
+    unsigned char BuiltinBuffer[0x200]; // +0x6c
 };
 
 extern unsigned char Scaleform_GFx_Stream_vftable[];
@@ -34,10 +34,10 @@ void Scaleform_GFx_Stream_Initialize(void*, void*, void*, void*);
 void* Scaleform_GFx_Stream_ctor_File(Stream* apThis, void* pinput, void* pheap, void* plog, void* pparseControl)
 {
     apThis->m0 = Scaleform_GFx_Stream_vftable;
-    (&apThis->m20)[0] = 0;
+    (&apThis->pInput)[0] = 0;
     Scaleform_StringDH_ctor_MemoryHeap_SF_String(&apThis->m30, pheap);
-    apThis->m60 = &apThis->m6c;
-    apThis->m68 = 0x200;
+    apThis->pBuffer = apThis->BuiltinBuffer;
+    apThis->BufferSize = 0x200;
     Scaleform_GFx_Stream_Initialize(apThis, pinput, plog, pparseControl);
     return apThis;
 }
@@ -103,13 +103,13 @@ extern void* Scaleform_Memory_pGlobalHeap;
 struct Stream
 {
     const void* const* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pLog;
+    uint64_t pParseControl;
     uint64_t unk18;
-    void* owner;
+    void* pInput;
     uint64_t unk28;
     void* refCounted;
-    uint64_t unk38;
+    uint64_t FileName_pHeap;
 };
 
 
@@ -143,8 +143,8 @@ void Scaleform_GFx_Stream_dtor(Stream* holder)
         manager->unk68();
     }
 
-    if (holder->owner != 0)
-        Scaleform_RefCountImpl_Release(holder->owner);
+    if (holder->pInput != 0)
+        Scaleform_RefCountImpl_Release(holder->pInput);
 
     holder->vtable = Scaleform_GFx_LogBase_Scaleform_GFx_Stream_vftable;
 }
@@ -183,7 +183,7 @@ struct Stream
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
-    void* m20; // +0x20
+    void* pInput; // +0x20
     uint8_t pad28[0x8];
     void* m30; // +0x30
 };
@@ -227,9 +227,9 @@ Stream* Scaleform_GFx_Stream_scalar_deleting_dtor(Stream* apArg1, int apArg2)
     {
         Scaleform_Memory_pGlobalHeap->Free(sub);
     }
-    if (apArg1->m20 != 0)
+    if (apArg1->pInput != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m20);
+        Scaleform_RefCountImpl_Release(apArg1->pInput);
     }
     apArg1->m0 = Scaleform_GFx_LogBase_Scaleform_GFx_Stream_vftable;
     if ((apArg2 & 1) != 0)
@@ -271,16 +271,16 @@ public:
     void CloseTag();
     void SetPosition(int pos);
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pLog;
+    uint64_t pParseControl;
     uint64_t unk18;
-    uint64_t unk20;
-    uint8_t unk28;
+    uint64_t pInput;
+    uint8_t CurrentByte;
     uint8_t UnusedBits;            // 29
     uint16_t unk2a;
     uint32_t unk2c;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t FileName_pHeap;
     int TagStack[2];               // 40
     unsigned TagStackEntryCount;   // 48
 };
@@ -308,12 +308,12 @@ public:
     virtual ~ConcreteFormFactory();
     virtual void *Scaleform_GFx_Stream_GetLog();
 
-    void *form;
+    void *pLog;
 };
 
 void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_GFx_Stream_GetLog()
 {
-    return form;
+    return pLog;
 }
 }   // namespace ns_Scaleform_GFx_Stream_GetLog
 
@@ -331,12 +331,12 @@ public:
     virtual ~ConcreteFormFactory();
     virtual void *Scaleform_ArrayBase_GetSize_char();
 
-    void *form;
+    void *Data_Size;
 };
 
 void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_char()
 {
-    return form;
+    return Data_Size;
 }
 }   // namespace ns_Scaleform_ArrayBase_GetSize_char
 
@@ -371,12 +371,12 @@ int Scaleform_GFx_Stream_GetTagEndPosition(Scaleform::GFx::Stream* const object)
 namespace ns_Scaleform_GFx_Stream_ReadStringWithLength_StringReader_InitString {
 struct Stream {
     uint8_t unk00[0x29];
-    uint8_t flag;
+    uint8_t UnusedBits;
     uint8_t unk2a[0x22];
-    uint32_t readPos;
-    uint32_t endPos;
+    uint32_t Pos;
+    uint32_t DataSize;
     uint8_t unk54[0x0c];
-    uint8_t* buffer;
+    uint8_t* pBuffer;
 };
 
 struct StringReader {
@@ -392,12 +392,12 @@ void StringReader::InitString(uint8_t* pbuffer, uint64_t size)
     for (uint64_t i = 0; i < size; ++i)
     {
         Stream* stream = pStream;
-        uint32_t endPos = stream->endPos;
-        stream->flag = 0;
-        int available = (int)(endPos - stream->readPos);
+        uint32_t endPos = stream->DataSize;
+        stream->UnusedBits = 0;
+        int available = (int)(endPos - stream->Pos);
         if (available < 1)
             Scaleform_GFx_Stream_PopulateBuffer(stream, 1);
-        uint8_t value = stream->buffer[stream->readPos++];
+        uint8_t value = stream->pBuffer[stream->Pos++];
         pbuffer[i] = value;
     }
 }
@@ -3085,14 +3085,14 @@ public:
     void SetPosition(int position);
 
     uint8_t unknown000[0x20];
-    class File* source;
-    uint8_t LTell[1];
-    uint8_t flag029;
+    class File* pInput;
+    uint8_t CurrentByte[1];
+    uint8_t UnusedBits;
     uint8_t unknown02a[0x22];
-    uint32_t field04c;
-    uint32_t field050;
-    uint32_t field054;
-    uint8_t flag058;
+    uint32_t Pos;
+    uint32_t DataSize;
+    uint32_t FilePos;
+    uint8_t ResyncFile;
 };
 
 class File
@@ -3117,23 +3117,23 @@ public:
 
 void Stream::SetPosition(int pos)
 {
-    flag029 = 0;
-    uint32_t available = field054 - field050;
-    if (pos < (int32_t)available || pos >= (int32_t)field054)
+    UnusedBits = 0;
+    uint32_t available = FilePos - DataSize;
+    if (pos < (int32_t)available || pos >= (int32_t)FilePos)
     {
-        if (flag058 == 0 && field04c + available == (uint32_t)pos)
+        if (ResyncFile == 0 && Pos + available == (uint32_t)pos)
             return;
-        int32_t result = source->Seek(pos, 0);
+        int32_t result = pInput->Seek(pos, 0);
         if (result >= 0)
         {
-            flag058 = 0;
-            field054 = pos;
-            field04c = 0;
-            field050 = 0;
+            ResyncFile = 0;
+            FilePos = pos;
+            Pos = 0;
+            DataSize = 0;
         }
         return;
     }
-    field04c = field050 - field054 + pos;
+    Pos = DataSize - FilePos + pos;
 }
 }   // namespace ns_Scaleform_GFx_Stream_SetPosition
 
@@ -3197,23 +3197,23 @@ public:
 struct Stream
 {
     uint8_t unknown000[0x20];
-    File* unknown020;
+    File* pInput;
     uint8_t LTell[0x24];
-    uint32_t unknown04c;
-    uint32_t unknown050;
-    uint32_t unknown054;
+    uint32_t Pos;
+    uint32_t DataSize;
+    uint32_t FilePos;
     void SyncFileStream();
 };
 
 void Stream::SyncFileStream()
 {
-    File* file = unknown020;
-    int result = file->Seek(unknown054 - unknown050 + unknown04c, 0);
+    File* file = pInput;
+    int result = file->Seek(FilePos - DataSize + Pos, 0);
     if (result != -1)
     {
-        unknown04c = 0;
-        unknown050 = 0;
-        unknown054 = result;
+        Pos = 0;
+        DataSize = 0;
+        FilePos = result;
     }
 }
 }   // namespace ns_Scaleform_GFx_Stream_SyncFileStream

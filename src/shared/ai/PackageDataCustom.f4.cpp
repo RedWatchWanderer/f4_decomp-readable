@@ -100,9 +100,9 @@ protected:
 class TESForm {
 public:
     virtual ~TESForm();
-    char formFields[0x8];
-    unsigned formFlags;
-    bool GetFlag(unsigned bit) const { return ((formFlags >> bit) & 1) != 0; }
+    char SourceFiles[0x8];
+    unsigned iFormFlags;
+    bool GetFlag(unsigned bit) const { return ((iFormFlags >> bit) & 1) != 0; }
 };
 
 
@@ -143,14 +143,14 @@ public:
     const BSTSmartPointer& operator=(const BSTSmartPointer& aRhs) throw();
     const BSTSmartPointer& operator=(T* apRhs) throw();
     __forceinline void reset() throw() {
-        T* p = ptr;
+        T* p = pPtr;
         if (p) {
-            ptr = 0;
+            pPtr = 0;
             if (_InterlockedDecrement(&p->refCount) == 0)
                 delete p;
         }
     }
-    T* ptr;
+    T* pPtr;
 };
 
 
@@ -189,9 +189,9 @@ void TESCustomPackageData::Copy(TESPackageData* apCopy, TESForm* apOwner)
             spNameMap = pCopy->spNameMap;
         else {
             spNameMap.reset();
-            if (pCopy->spNameMap.ptr) {
+            if (pCopy->spNameMap.pPtr) {
                 spNameMap = new BGSPackageDataNameMap;
-                spNameMap.ptr->Copy(*pCopy->spNameMap.ptr);
+                spNameMap.pPtr->Copy(*pCopy->spNameMap.pPtr);
             }
         }
         iVersion = pCopy->iVersion;

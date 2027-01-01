@@ -48,11 +48,11 @@ class BSAnimationGraphManager {
     bool RegisterChannelsHelper(const BSTArray<ChannelPtr, Allocator>& arChannelsToLink,
                                 BSTArray<ChannelPtr>* bumpedChannels);
 
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
+    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
     friend class BSTSmartPointer<BSAnimationGraphManager>;
 
     void* eventSinkVtable;
-    volatile long refCount;
+    volatile long uiRefCount;
     BSTArray<ChannelPtr> spBoundChannelA;
     BSTArray<ChannelPtr> spBumpedChannelA;
     unsigned char spGraphA[24];

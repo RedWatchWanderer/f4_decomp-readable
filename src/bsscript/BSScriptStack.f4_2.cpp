@@ -60,7 +60,7 @@ class ObjectTypeInfo
 {
 public:
     virtual ~ObjectTypeInfo();
-    volatile long refCount;            // 0x08
+    volatile long uiRefCount;            // 0x08
     BSFixedString sName;                // 0x10
     ObjectTypeInfo* pParentTypeInfo;              // 0x18
 };
@@ -73,11 +73,11 @@ struct NodePtr
     explicit NodePtr(ObjectTypeInfo* p) : object(p)
     {
         if (object)
-            _InterlockedIncrement(&object->refCount);
+            _InterlockedIncrement(&object->uiRefCount);
     }
     ~NodePtr()
     {
-        if (object && _InterlockedDecrement(&object->refCount) == 0)
+        if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
             delete object;
     }
     NodePtr& operator=(ObjectTypeInfo* p)
@@ -87,8 +87,8 @@ struct NodePtr
             ObjectTypeInfo* old = object;
             object = p;
             if (p)
-                _InterlockedIncrement(&p->refCount);
-            if (old && _InterlockedDecrement(&old->refCount) == 0)
+                _InterlockedIncrement(&p->uiRefCount);
+            if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
                 delete old;
         }
         return *this;
@@ -130,7 +130,7 @@ void BSScript_UnlinkedTypes_Function_SetFromFunction(Result* result, Binder* bin
 
 struct Binder
 {
-    IFunction* source;          // 0x00
+    IFunction* pPtr;          // 0x00
 
     bool BSScript_BuildUnlinkedFunction(ObjectTypeInfo** list, IVirtualMachine* target, Result* result_);
 };
@@ -139,14 +139,14 @@ struct Binder
 bool Binder::BSScript_BuildUnlinkedFunction(ObjectTypeInfo** apObjType, IVirtualMachine* akVM, Result* arkUnlinkedFunction)
 {
     bool result = true;
-    if (source->GetIsStatic())
+    if (pPtr->GetIsStatic())
     {
         BSScript_UnlinkedTypes_Function_SetFromFunction(arkUnlinkedFunction, this, 0, akVM->GetErrorLogger());
     }
     else
     {
         NodePtr node(*apObjType);
-        BSFixedString name(source->GetName());
+        BSFixedString name(pPtr->GetName());
         for (;;)
         {
             if (!node.object)

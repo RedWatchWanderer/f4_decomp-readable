@@ -114,7 +114,7 @@ protected:
     virtual ~SimpleAnimationGraphManagerHolder();
 
     BSTSmartPointer<BSAnimationGraphManager> spAnimationGraphManager;  // +08 guess
-    unsigned __int64 uiUnknown10;                                       // +10 meaning unknown
+    unsigned __int64 spLoadingTask;                                       // +10 meaning unknown
 };
 
 
@@ -313,7 +313,7 @@ public:
     void Lock()
     {
         uint32_t uiSpins = 0;
-        if (_InterlockedCompareExchange(&iLock, 1, 0) != 0)
+        if (_InterlockedCompareExchange(&uiLock, 1, 0) != 0)
         {
             do
             {
@@ -326,7 +326,7 @@ public:
                 {
                     Sleep(1);
                 }
-            } while (_InterlockedCompareExchange(&iLock, 1, 0) != 0);
+            } while (_InterlockedCompareExchange(&uiLock, 1, 0) != 0);
         }
         _mm_mfence();
     }
@@ -334,10 +334,10 @@ public:
     void Unlock()
     {
         _mm_mfence();
-        _InterlockedExchange(&iLock, 0);
+        _InterlockedExchange(&uiLock, 0);
     }
 
-    volatile long iLock;
+    volatile long uiLock;
 };
 
 
@@ -509,16 +509,16 @@ public:
     static void operator delete(void* pvMem);
 
     AnimationObject(BSPointerHandle<TESObjectREFR> ahRef, TESObjectANIO* apANIO, const BSTSmartPointer<QueuedAnimationObject>& arspQueued)
-        : hRef(ahRef), pANIO(apANIO), p3D(nullptr), spQueued(arspQueued), usFlags(0)
+        : hRef(ahRef), pTESAnimObject(apANIO), spLoaded3D(nullptr), spQueued(arspQueued), usFlags(0)
     {
     }
     virtual ~AnimationObject();
 
     BSPointerHandle<TESObjectREFR> hRef;
-    TESObjectANIO* pANIO;
-    NiAVObject* p3D;
+    TESObjectANIO* pTESAnimObject;
+    NiAVObject* spLoaded3D;
     BSTSmartPointer<QueuedAnimationObject> spQueued;
-    void* pUnknown38;
+    void* BackupCheckOnRelease;
     uint16_t usFlags;
 };
 
@@ -547,7 +547,7 @@ void AnimationObjects::QueueAnimationObject(BSPointerHandle<TESObjectREFR> ahRef
             for (uint32_t i = 0; i < Objects.size; ++i)
             {
                 AnimationObject* pObject = Objects[i];
-                if (pObject && pObject->hRef == ahRef && pObject->pANIO == apTESAnimObject)
+                if (pObject && pObject->hRef == ahRef && pObject->pTESAnimObject == apTESAnimObject)
                 {
                     return;
                 }
@@ -613,11 +613,11 @@ public:
     }
 
 private:
-    uint64_t taskState08;
-    uint64_t taskState10;
-    uint64_t taskState18;
-    uint64_t taskState20;
-    uint64_t taskState28;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
     long iRefCount;
 };
 
@@ -1226,11 +1226,11 @@ class NiAVObject : public NiRefObject
 public:
     BSFixedString m_kName;         // 0x10
     NiTimeController* m_spControllers;         // 0x18
-    NiExtraDataContainer* m_ppkExtra;              // 0x20
+    NiExtraDataContainer* pExtra;              // 0x20
     NiNode* m_pkParent;            // 0x28
     NiTransform m_kLocal;          // 0x30
     NiTransform m_kWorld;          // 0x70
-    NiPoint3 m_kWorldBoundCenter;  // 0xb0
+    NiPoint3 m_kWorldBound_m_kCenter;  // 0xb0
     float m_fWorldBoundRadius;     // 0xbc
     NiTransform m_kPreviousWorld;  // 0xc0
     NiCollisionObject* m_spCollisionObject;     // 0x100
@@ -1411,19 +1411,19 @@ public:
     iterator begin()
     {
         AnimationObject** ppFirst = 0;
-        if (uiSize)
-            ppFirst = pData;
+        if (AnimObject_iSize)
+            ppFirst = AnimObject_pBuffer;
         return iterator(ppFirst);
     }
-    iterator end() { return iterator(!uiSize ? 0 : pData + uiSize); }
+    iterator end() { return iterator(!AnimObject_iSize ? 0 : AnimObject_pBuffer + AnimObject_iSize); }
 
     void SaveAnimation(BGSSaveGameBuffer* apSaveGameBuffer);
 
     void* pVTable;                       // 0x00
-    AnimationObject** pData;             // 0x08 (AnimObject: BSTArray<BSTSmartPointer<AnimationObject>>)
-    unsigned int uiCapacity;             // 0x10
+    AnimationObject** AnimObject_pBuffer;             // 0x08 (AnimObject: BSTArray<BSTSmartPointer<AnimationObject>>)
+    unsigned int AnimObject_iAllocSize;             // 0x10
     unsigned int uiPad14;
-    unsigned int uiSize;                 // 0x18
+    unsigned int AnimObject_iSize;                 // 0x18
     unsigned int uiPad1c;
     BSInputEnableLayer* pInputEnableLayer;             // 0x20
     unsigned int iInputLayerID;          // 0x28
@@ -1477,11 +1477,11 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle {
 public:
-    BSPointerHandle() : uiHandle(BSUntypedPointerHandle_21_5_hNull) {}
-    BSPointerHandle(const BSPointerHandle& arRhs) : uiHandle(arRhs.uiHandle) {}
-    bool operator==(const BSPointerHandle& arRhs) const { return uiHandle == arRhs.uiHandle; }
+    BSPointerHandle() : iBits(BSUntypedPointerHandle_21_5_hNull) {}
+    BSPointerHandle(const BSPointerHandle& arRhs) : iBits(arRhs.iBits) {}
+    bool operator==(const BSPointerHandle& arRhs) const { return iBits == arRhs.iBits; }
 
-    uint32_t uiHandle;
+    uint32_t iBits;
 };
 
 class TESForm {
@@ -1494,7 +1494,7 @@ public:
 class TESObjectREFR : public TESForm {
 public:
     char pad08[0x28 - 8];
-    uint32_t uiRefCount;   // 28
+    uint32_t m_uiRefCount;   // 28
 };
 
 class TESObjectANIO : public TESForm {
@@ -1509,7 +1509,7 @@ public:
 
 inline BSPointerHandle<TESObjectREFR> GetHandle(TESObjectREFR* apRef)
 {
-    if (apRef && (apRef->uiRefCount & 0x3ff) == 0)
+    if (apRef && (apRef->m_uiRefCount & 0x3ff) == 0)
         return BSPointerHandle<TESObjectREFR>();
     return BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(apRef);
 }

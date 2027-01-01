@@ -13,7 +13,7 @@ struct BSMeshLODTriShape
     void BSMeshLODTriShape_CopyMembers(BSMeshLODTriShape* clone);
 
     uint8_t  unk000[0x170];
-    uint32_t values[3]; // 0x170
+    uint32_t uiNumPrimitivesA[3]; // 0x170
 };
 
 void BSTriShape_CopyMembers(BSMeshLODTriShape* object, BSMeshLODTriShape* clone); // the base class's CopyMembers
@@ -22,9 +22,9 @@ void BSTriShape_CopyMembers(BSMeshLODTriShape* object, BSMeshLODTriShape* clone)
 void BSMeshLODTriShape::BSMeshLODTriShape_CopyMembers(BSMeshLODTriShape* pkDest)
 {
     BSTriShape_CopyMembers(this, pkDest);
-    pkDest->values[0] = values[0];
-    pkDest->values[1] = values[1];
-    pkDest->values[2] = values[2];
+    pkDest->uiNumPrimitivesA[0] = uiNumPrimitivesA[0];
+    pkDest->uiNumPrimitivesA[1] = uiNumPrimitivesA[1];
+    pkDest->uiNumPrimitivesA[2] = uiNumPrimitivesA[2];
 }
 }   // namespace ns_BSMeshLODTriShape_CopyMembers
 
@@ -46,7 +46,7 @@ struct NiStream {
 };
 struct BSMeshLODTriShape {
     char pad00[0x170];
-    char header[0xc];  // 170
+    char uiNumPrimitivesA[0xc];  // 170
 };
 void BSTriShape_LoadBinary(BSMeshLODTriShape* object, NiStream* source);
 
@@ -55,7 +55,7 @@ void BSMeshLODTriShape_LoadBinary(BSMeshLODTriShape* object, NiStream& kStream)
 {
     BSTriShape_LoadBinary(object, &kStream);
     NiBinaryStream* stream = kStream.m_pkIstr;
-    stream->m_uiAbsoluteCurrentPos += stream->DoRead(object->header, 0xC);
+    stream->m_uiAbsoluteCurrentPos += stream->DoRead(object->uiNumPrimitivesA, 0xC);
 }
 }   // namespace ns_BSMeshLODTriShape_LoadBinary
 
@@ -88,18 +88,18 @@ struct SaveStream
     virtual void Read();
     virtual size_t Write(const void* source, size_t size);
 
-    size_t bytesWritten;
+    size_t m_uiAbsoluteCurrentPos;
 
     void WriteField(const void* source, size_t size)
     {
-        bytesWritten += Write(source, size);
+        m_uiAbsoluteCurrentPos += Write(source, size);
     }
 };
 
 struct SaveContext
 {
     uint8_t serializationState[0x3a0];
-    SaveStream* stream;
+    SaveStream* m_pkOstr;
 };
 
 struct Position
@@ -110,7 +110,7 @@ struct Position
 struct SpatialRecord
 {
     uint8_t baseRecord[0x170];
-    Position position;
+    Position uiNumPrimitivesA;
 };
 
 void BSTriShape_SaveBinary(SpatialRecord* record, SaveContext* context);
@@ -118,7 +118,7 @@ void BSTriShape_SaveBinary(SpatialRecord* record, SaveContext* context);
 void BSMeshLODTriShape_SaveBinary(SpatialRecord* record, SaveContext* kStream)
 {
     BSTriShape_SaveBinary(record, kStream);
-    kStream->stream->WriteField(&record->position, sizeof(record->position));
+    kStream->m_pkOstr->WriteField(&record->uiNumPrimitivesA, sizeof(record->uiNumPrimitivesA));
 }
 
 // @f4 0x1428bd020  bsshader/BSMeshLODTriShape.cpp:75
@@ -158,10 +158,10 @@ struct ContextSave {
 struct BSMeshLODTriShapeData {
     void* vftable;
     void* unk008;
-    void* unk010;
-    void* unk018;
-    void* unk020;
-    void* unk028;
+    void* m_kName;
+    void* m_spControllers;
+    void* pExtra;
+    void* m_pkParent;
     void* unk030;
     void* unk038;
     void* unk040;
@@ -188,19 +188,19 @@ struct BSMeshLODTriShapeData {
     void* unk0e8;
     void* unk0f0;
     void* unk0f8;
-    void* unk100;
-    uint64_t flags108;
-    void* unk110;
+    void* m_spCollisionObject;
+    uint64_t m_uFlags;
+    void* uiUserData;
     void* unk118;
     void* unk120;
     void* unk128;
     void* unk130;
     void* unk138;
-    void* unk140;
-    void* unk148;
-    void* unk150;
-    uint8_t type158;
-    uint8_t unk159;
+    void* spSkinInstance;
+    void* pRendererData;
+    void* uiVertexDesc;
+    uint8_t ucType;
+    uint8_t Registered;
     uint16_t unk15a;
     uint32_t unk15c;
     void* unk160;
@@ -224,9 +224,9 @@ NiObject* BSMeshLODTriShape::CreateObject()
     if (pkObject != nullptr) {
         BSTriShape_ctor(pkObject);
         void** vtableSlot = &pkObject->vftable;
-        pkObject->type158 = 5;
+        pkObject->ucType = 5;
         *vtableSlot = (void*)BSMeshLODTriShape_vftable;
-        pkObject->flags108 |= 0x1000;
+        pkObject->m_uFlags |= 0x1000;
         uint32_t* counts = pkObject->uiNumPrimitivesA;
         for (int i = 3; i != 0; --i)
             *counts++ = 0;

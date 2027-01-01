@@ -45,9 +45,9 @@ enum RAYCASTPATH_RESULT { RCP_NONE, Success, Failure };
 class BSPathingRequest : public BSIntrusiveRefCounted {
 public:
     virtual ~BSPathingRequest();
-    uint64_t unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8;
+    uint64_t unk10, unk18, Start_Location_pNavMesh, Start_Location_pNavMeshes, Start_Location_spCell, unk38, unk40, unk48, unk50, unk58, unk60, Goal_Location_pNavMesh, Goal_Location_pNavMeshes, Goal_Location_spCell, unk80, unk88, unk90, Restrictions_spAvoidNodeArray, unkA0, unkA8, unkB0, unkB8;
     BSPathingActorAttributes ActorAttributes;
-    uint64_t unk0E0, unk0E8, unk0F0, unk0F8, unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
+    uint64_t unk0E0, unk0E8, unk0F0, unk0F8, spDefaultParameters, unk108, unk110, unk118, OptionalStartArray_pBuffer, unk128, unk130, unk138;
 };
 template<> class BSTSmartPointer<BSPathingRequest,BSTSmartPointerIntrusiveRefCount> {
 public:
@@ -76,7 +76,7 @@ public:
     virtual ~BSNavmesh();
     BSTArray<BSNavmeshVertex,BSTArrayHeapAllocator> Vertices;
     BSTArray<BSNavmeshTriangle,BSTArrayHeapAllocator> Triangles;
-    uint64_t unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078, unk080, unk088, unk090, unk098, unk0A0, unk0A8, unk0B0, unk0B8, unk0C0, unk0C8, unk0D0, unk0D8, unk0E0, unk0E8, unk0F0, unk0F8, unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178, unk180, unk188, unk190, unk198, unk1A0, unk1A8, unk1B0, unk1B8, unk1C0, unk1C8, unk1D0, unk1D8, unk1E0, unk1E8, unk1F0, unk1F8, unk200;
+    uint64_t ExtraEdgeInfo_pBuffer, unk048, unk050, DoorPortals_pBuffer, unk060, unk068, ClosedDoors_pBuffer, unk078, unk080, CoverArray_pBuffer, unk090, unk098, unk0A0, unk0A8, unk0B0, CoverMap_pTerminator, unk0C0, CoverMap_pTable, unk0D0, unk0D8, unk0E0, unk0E8, unk0F0, MeshGrid_GridData, Obstacles_pBuffer, unk108, unk110, pTriangleToObstacleMap, ObstaclePOVs_pBuffer, unk128, unk130, unk138, unk140, unk148, Precuts_pTerminator, unk158, Precuts_pTable, unk168, unk170, unk178, ActivePrecutsA_pTerminator, unk188, ActivePrecutsA_pTable, unk198, unk1A0, unk1A8, PortalSwapsA_pTerminator, unk1B8, PortalSwapsA_pTable, DisabledLinksA_pBuffer, unk1D0, unk1D8, spParentCell, pNavmeshInfo, WaypointsA_pBuffer, unk1F8, unk200;
     NiPoint3 Center(unsigned short index) const {
         const BSNavmeshTriangle& t = static_cast<const BSNavmeshTriangle*>(Triangles.data)[index];
         const BSNavmeshVertex* v = static_cast<const BSNavmeshVertex*>(Vertices.data);

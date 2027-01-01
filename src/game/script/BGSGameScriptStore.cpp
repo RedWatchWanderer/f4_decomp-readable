@@ -24,7 +24,7 @@ extern "C" void* BSScript_IStore_vftable;
 struct Store {
     void* vtable;
     uint8_t unk08[0x20];
-    void* unk28;
+    void* spStream;
     uint8_t unk30[0x10];
 };
 
@@ -38,7 +38,7 @@ extern "C" void GameScript_Store_dtor(Store* self)
     self->vtable = &GameScript_Store_vftable;
     GameScript_Store_Close(self);
     BSFixedString_dtor(&self->unk30);
-    RefCounted* rc = static_cast<RefCounted*>(self->unk28);
+    RefCounted* rc = static_cast<RefCounted*>(self->spStream);
     if (rc != nullptr) {
         long eax = rc->refCount;
         long edx;
@@ -62,7 +62,7 @@ extern "C" void GameScript_Store_dtor(Store* self)
 struct Info
 {
     uint8_t  unk00[8];
-    uint32_t count; // 0x08
+    uint32_t uiTotalSize; // 0x08
 };
 
 struct Object
@@ -82,13 +82,13 @@ struct Object
     bool GameScript_Store_GetIsEOS();
 
     uint8_t         pad08[0x18];
-    uint64_t        count; // 0x20
-    Info* info;  // 0x28
+    uint64_t        ulCurPos; // 0x20
+    Info* spStream;  // 0x28
 };
 
 bool Object::GameScript_Store_GetIsEOS()
 {
-    return !IsLoaded() || !IsReady() || count == info->count;
+    return !IsLoaded() || !IsReady() || ulCurPos == spStream->uiTotalSize;
 }
 
 // @f4 0x141358440  game/script/BGSGameScriptStore.cpp:320
@@ -625,11 +625,11 @@ struct Store {
     uint64_t unk18;
     uint64_t ulCurPos;
     uint64_t spStream;
-    uint8_t unk30;
+    void* sResourceName;
 };
 
 void* GameScript_Store_StoreName(Store* self) {
-    return &self->unk30;
+    return &self->sResourceName;
 }
 }   // namespace ns_GameScript_Store_StoreName
 

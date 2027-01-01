@@ -40,7 +40,7 @@ void BSOcclusionShape_CopyMembers(void* self, void* object, void* arg);
 
 struct BSOcclusionPlane {
     char pad[0x54];
-    bool enabled;
+    bool bDirtyVertices;
     char pad2[0xb];
     void* link;
 };
@@ -60,7 +60,7 @@ void* BSOcclusionPlane_CreateClone(BSOcclusionPlane* self, void* arCloneData)
     BSOcclusionShape_CopyMembers(self, pobj, arCloneData);
     void* link = self->link;
     pobj->link = link;
-    pobj->enabled = true;
+    pobj->bDirtyVertices = true;
     return pobj;
 }
 }   // namespace ns_BSOcclusionPlane_CreateClone
@@ -80,9 +80,9 @@ struct BSOcclusionPlane
 struct Arg1
 {
 	char pad00[0x54];
-	unsigned char u54;
+	unsigned char bDirtyVertices;
 	char pad55[0xb];
-	unsigned __int64 u60;
+	unsigned __int64 kHalfExtents;
 };
 
 void BSOcclusionShape_CopyMembers();
@@ -91,8 +91,8 @@ void BSOcclusionPlane::CopyMembers(Arg1* pDest)
 {
 	BSOcclusionShape_CopyMembers();
 	unsigned __int64 u602 = kHalfExtents;
-	pDest->u54 = 1;
-	pDest->u60 = u602;
+	pDest->bDirtyVertices = 1;
+	pDest->kHalfExtents = u602;
 }
 }   // namespace ns_BSOcclusionPlane_CopyMembers
 
@@ -179,7 +179,7 @@ namespace ns_BSOcclusionPlane_GetAdjustedVertices {
 struct BSOcclusionPlane
 {
 	char pad00[0xd8];
-	NiPoint3 corners[4];	// d8
+	NiPoint3 kCachedVertices[4];	// d8
 
 	void BSOcclusionPlane_UpdateVertices(NiPoint3* out, const NiPoint3& origin);
 	void BSOcclusionPlane_GetAdjustedVertices(NiPoint3* out, const NiPoint3& origin);
@@ -189,10 +189,10 @@ struct BSOcclusionPlane
 void BSOcclusionPlane::BSOcclusionPlane_GetAdjustedVertices(NiPoint3* apPoints, const NiPoint3& aAdjust)
 {
 	BSOcclusionPlane_UpdateVertices(apPoints, aAdjust);
-	apPoints[0] = corners[0] - aAdjust;
-	apPoints[1] = corners[1] - aAdjust;
-	apPoints[2] = corners[2] - aAdjust;
-	apPoints[3] = corners[3] - aAdjust;
+	apPoints[0] = kCachedVertices[0] - aAdjust;
+	apPoints[1] = kCachedVertices[1] - aAdjust;
+	apPoints[2] = kCachedVertices[2] - aAdjust;
+	apPoints[3] = kCachedVertices[3] - aAdjust;
 }
 }   // namespace ns_BSOcclusionPlane_GetAdjustedVertices
 
@@ -200,14 +200,14 @@ void BSOcclusionPlane::BSOcclusionPlane_GetAdjustedVertices(NiPoint3* apPoints, 
 namespace ns_BSOcclusionPlane_UpdateFrustumPlanes {
 
 struct NiPlane {
-    NiPoint3 normal;
-    float constant;
+    NiPoint3 m_kNormal;
+    float m_fConstant;
 
     NiPlane& operator=(const NiPlane& other) {
-        normal.x = other.normal.x;
-        normal.y = other.normal.y;
-        normal.z = other.normal.z;
-        constant = other.constant;
+        m_kNormal.x = other.m_kNormal.x;
+        m_kNormal.y = other.m_kNormal.y;
+        m_kNormal.z = other.m_kNormal.z;
+        m_fConstant = other.m_fConstant;
         return *this;
     }
 };
@@ -215,17 +215,17 @@ NiPlane NiPlane_ctor_NiPoint3_2(const NiPoint3&, const NiPoint3&, const NiPoint3
 
 struct NiFrustumPlanes {
     enum Plane { Near, Far, Left, Right, Top, Bottom };
-    NiPlane planes[6];
-    uint32_t activePlanes, basePlaneStates;
+    NiPlane m_akCullingPlanes[6];
+    uint32_t m_uiActivePlanes, m_uiBasePlaneStates;
     uint8_t padding[8];
-    void DisablePlane(Plane index) { activePlanes &= ~(1u << index); }
+    void DisablePlane(Plane index) { m_uiActivePlanes &= ~(1u << index); }
 };
 struct BSOcclusionPlane {
     uint8_t shapeState[0x60];
-    float halfExtents[2];
-    NiFrustumPlanes frustum;
-    NiPoint3 cachedVertices[4];
-    bool disabledPlanes[4];
+    float kHalfExtents[2];
+    NiFrustumPlanes kCachedPlanes;
+    NiPoint3 kCachedVertices[4];
+    bool bDisabledPlanes[4];
 
     void UpdateFrustum(const NiPoint3& eye);
 };
@@ -236,29 +236,29 @@ void BSOcclusionPlane::UpdateFrustum(const NiPoint3& akViewPoint)
 {
     BSOcclusionPlane_UpdateVertices(this);
     NiPoint3 kPoints[4];
-    memcpy_s(kPoints, sizeof(kPoints), cachedVertices, sizeof(cachedVertices));
-    frustum.activePlanes = 0x3f;
+    memcpy_s(kPoints, sizeof(kPoints), kCachedVertices, sizeof(kCachedVertices));
+    kCachedPlanes.m_uiActivePlanes = 0x3f;
     NiPlane koccplane = NiPlane_ctor_NiPoint3_2(kPoints[0], kPoints[1], kPoints[2]);
-    if (koccplane.normal.Dot(akViewPoint) - koccplane.constant > 0.0f) {
-        frustum.planes[NiFrustumPlanes::Near] = NiPlane_ctor_NiPoint3_2(kPoints[1], kPoints[0], kPoints[2]);
-        frustum.DisablePlane(NiFrustumPlanes::Far);
-        frustum.planes[NiFrustumPlanes::Left] = NiPlane_ctor_NiPoint3_2(kPoints[1], kPoints[0], akViewPoint);
-        frustum.planes[NiFrustumPlanes::Right] = NiPlane_ctor_NiPoint3_2(kPoints[3], kPoints[2], akViewPoint);
-        frustum.planes[NiFrustumPlanes::Top] = NiPlane_ctor_NiPoint3_2(kPoints[0], kPoints[3], akViewPoint);
-        frustum.planes[NiFrustumPlanes::Bottom] = NiPlane_ctor_NiPoint3_2(kPoints[2], kPoints[1], akViewPoint);
+    if (koccplane.m_kNormal.Dot(akViewPoint) - koccplane.m_fConstant > 0.0f) {
+        kCachedPlanes.m_akCullingPlanes[NiFrustumPlanes::Near] = NiPlane_ctor_NiPoint3_2(kPoints[1], kPoints[0], kPoints[2]);
+        kCachedPlanes.DisablePlane(NiFrustumPlanes::Far);
+        kCachedPlanes.m_akCullingPlanes[NiFrustumPlanes::Left] = NiPlane_ctor_NiPoint3_2(kPoints[1], kPoints[0], akViewPoint);
+        kCachedPlanes.m_akCullingPlanes[NiFrustumPlanes::Right] = NiPlane_ctor_NiPoint3_2(kPoints[3], kPoints[2], akViewPoint);
+        kCachedPlanes.m_akCullingPlanes[NiFrustumPlanes::Top] = NiPlane_ctor_NiPoint3_2(kPoints[0], kPoints[3], akViewPoint);
+        kCachedPlanes.m_akCullingPlanes[NiFrustumPlanes::Bottom] = NiPlane_ctor_NiPoint3_2(kPoints[2], kPoints[1], akViewPoint);
     } else {
-        frustum.planes[NiFrustumPlanes::Near] = NiPlane_ctor_NiPoint3_2(kPoints[0], kPoints[1], kPoints[2]);
-        frustum.DisablePlane(NiFrustumPlanes::Far);
-        frustum.planes[NiFrustumPlanes::Left] = NiPlane_ctor_NiPoint3_2(kPoints[0], kPoints[1], akViewPoint);
-        frustum.planes[NiFrustumPlanes::Right] = NiPlane_ctor_NiPoint3_2(kPoints[2], kPoints[3], akViewPoint);
-        frustum.planes[NiFrustumPlanes::Top] = NiPlane_ctor_NiPoint3_2(kPoints[3], kPoints[0], akViewPoint);
-        frustum.planes[NiFrustumPlanes::Bottom] = NiPlane_ctor_NiPoint3_2(kPoints[1], kPoints[2], akViewPoint);
+        kCachedPlanes.m_akCullingPlanes[NiFrustumPlanes::Near] = NiPlane_ctor_NiPoint3_2(kPoints[0], kPoints[1], kPoints[2]);
+        kCachedPlanes.DisablePlane(NiFrustumPlanes::Far);
+        kCachedPlanes.m_akCullingPlanes[NiFrustumPlanes::Left] = NiPlane_ctor_NiPoint3_2(kPoints[0], kPoints[1], akViewPoint);
+        kCachedPlanes.m_akCullingPlanes[NiFrustumPlanes::Right] = NiPlane_ctor_NiPoint3_2(kPoints[2], kPoints[3], akViewPoint);
+        kCachedPlanes.m_akCullingPlanes[NiFrustumPlanes::Top] = NiPlane_ctor_NiPoint3_2(kPoints[3], kPoints[0], akViewPoint);
+        kCachedPlanes.m_akCullingPlanes[NiFrustumPlanes::Bottom] = NiPlane_ctor_NiPoint3_2(kPoints[1], kPoints[2], akViewPoint);
     }
 
-    if (disabledPlanes[0] == true) frustum.DisablePlane(NiFrustumPlanes::Left);
-    if (disabledPlanes[1] == true) frustum.DisablePlane(NiFrustumPlanes::Right);
-    if (disabledPlanes[2] == true) frustum.DisablePlane(NiFrustumPlanes::Top);
-    if (disabledPlanes[3] == true) frustum.DisablePlane(NiFrustumPlanes::Bottom);
+    if (bDisabledPlanes[0] == true) kCachedPlanes.DisablePlane(NiFrustumPlanes::Left);
+    if (bDisabledPlanes[1] == true) kCachedPlanes.DisablePlane(NiFrustumPlanes::Right);
+    if (bDisabledPlanes[2] == true) kCachedPlanes.DisablePlane(NiFrustumPlanes::Top);
+    if (bDisabledPlanes[3] == true) kCachedPlanes.DisablePlane(NiFrustumPlanes::Bottom);
 }
 }   // namespace ns_BSOcclusionPlane_UpdateFrustumPlanes
 
@@ -366,15 +366,15 @@ void BSOcclusionPlane_WithinAdjustedFrustum(char* object, void* aViewPos)
 // @f4 0x141cca640  bsmain/BSOcclusionPlane.cpp:321
 namespace ns_BSOcclusionPlane_WithinFrustumFullTest {
 struct NiPlane {
-    NiPoint3 normal;
-    float constant;
+    NiPoint3 m_kNormal;
+    float m_fConstant;
     float distance(const NiPoint3 &point) const {
-        return normal.x * point.x + normal.y * point.y + normal.z * point.z - constant;
+        return m_kNormal.x * point.x + m_kNormal.y * point.y + m_kNormal.z * point.z - m_fConstant;
     }
 };
 struct NiFrustumPlanes {
-    NiPlane planes[6];
-    unsigned active;
+    NiPlane m_akCullingPlanes[6];
+    unsigned m_uiActivePlanes;
 };
 struct BSOcclusionPlane {
     void *vtable;
@@ -399,7 +399,7 @@ bool BSOcclusionPlane::WithinFrustumFullTest(const NiFrustumPlanes &aPlanes) {
     BSOcclusionPlane_UpdateVertices(this);
     NiPoint3 kpoints[4];
     memcpy_s(kpoints, sizeof(kpoints), this->corners, sizeof(kpoints));
-    const unsigned &active = aPlanes.active;
+    const unsigned &active = aPlanes.m_uiActivePlanes;
     unsigned outside[4];
     outside[0] = outside[1] = outside[2] = outside[3] = 0;
     bool bvis = true;
@@ -407,7 +407,7 @@ bool BSOcclusionPlane::WithinFrustumFullTest(const NiFrustumPlanes &aPlanes) {
         if (active & (1u << i)) {
             bool ballneg = true;
             for (int j = 0; j < 4; ++j) {
-                float side = aPlanes.planes[i].distance(kpoints[j]);
+                float side = aPlanes.m_akCullingPlanes[i].distance(kpoints[j]);
                 if (side >= 0.0f)
                     ballneg = false;
                 else
@@ -430,17 +430,17 @@ namespace ns_BSOcclusionPlane_CompletelyWithinFrustum {
 // Plane: unit normal and distance from the origin (NiPlane).
 struct NiPlane
 {
-    Point3 normal;
+    Point3 m_kNormal;
     float m_fConstant;  // 0x0c
 
-    float DistanceTo(const Point3& point) const { return normal.x * point.x + normal.y * point.y + normal.z * point.z - m_fConstant; }
+    float DistanceTo(const Point3& point) const { return m_kNormal.x * point.x + m_kNormal.y * point.y + m_kNormal.z * point.z - m_fConstant; }
     bool IsOnInnerSide(const Point3& point) const { return DistanceTo(point) >= 0.0f; }
 };
 
 // Culling frustum: six planes and the mask of the ones in use.
 struct NiFrustumPlanes
 {
-    NiPlane planes[6];
+    NiPlane m_akCullingPlanes[6];
     uint32_t m_uiActivePlanes;  // 0x60
 };
 
@@ -448,7 +448,7 @@ struct NiFrustumPlanes
 struct BSOcclusionPlane
 {
     uint8_t headerData[0xd8];
-    Point3 corners[4];  // 0xd8
+    Point3 kCachedVertices[4];  // 0xd8
 
     bool BSOcclusionPlane_CompletelyWithinFrustum(const NiFrustumPlanes& frustum);
 };
@@ -460,12 +460,12 @@ bool BSOcclusionPlane::BSOcclusionPlane_CompletelyWithinFrustum(const NiFrustumP
 {
     BSOcclusionPlane_UpdateVertices(this);
     Point3 kpoints[4];
-    memcpy_s(kpoints, sizeof(kpoints), corners, sizeof(kpoints));
+    memcpy_s(kpoints, sizeof(kpoints), kCachedVertices, sizeof(kpoints));
     for (int i = 0; i < 6; ++i)
     {
         if (aPlanes.m_uiActivePlanes & (1 << i))
         {
-            const NiPlane& plane = aPlanes.planes[i];
+            const NiPlane& plane = aPlanes.m_akCullingPlanes[i];
             for (int j = 0; j < 4; ++j)
             {
                 if (!plane.IsOnInnerSide(kpoints[j]))

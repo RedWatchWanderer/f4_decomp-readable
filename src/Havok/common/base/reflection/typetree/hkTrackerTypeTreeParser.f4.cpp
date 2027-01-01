@@ -174,8 +174,8 @@ class hkTrackerTypeTreeParser
 public:
 	struct Token
 	{
-		int m_type;
-		int m_value;
+		int m_token;
+		int m_builtInType;
 		hkSubString m_string;
 	};
 
@@ -206,17 +206,17 @@ const hkTrackerTypeTreeNode* hkTrackerTypeTreeParser::_parseTerminalType(TokenRa
 	if (token == end)
 		return nullptr;
 
-	switch (token->m_type)
+	switch (token->m_token)
 	{
 	case 6:
 	case 7:
 	{
 		range.m_start = token + 1;
-		if (range.m_start >= end || range.m_start->m_type != 5)
+		if (range.m_start >= end || range.m_start->m_token != 5)
 			return nullptr;
-		int index = range.m_start->m_value;
+		int index = range.m_start->m_builtInType;
 		++range.m_start;
-		if (token->m_type == 6)
+		if (token->m_token == 6)
 		{
 			if (index >= 4 && index <= 7)
 				index += 4;
@@ -230,10 +230,10 @@ const hkTrackerTypeTreeNode* hkTrackerTypeTreeParser::_parseTerminalType(TokenRa
 	}
 	case 5:
 		range.m_start = token + 1;
-		return cache.m_builtInTypes[token->m_value];
+		return cache.m_builtInTypes[token->m_builtInType];
 	case 4:
 	{
-		if (token + 2 > end || token[1].m_type != 2)
+		if (token + 2 > end || token[1].m_token != 2)
 			return nullptr;
 		range.m_start = token + 2;
 		hkStringBuf newPrefix(prefix);
@@ -243,14 +243,14 @@ const hkTrackerTypeTreeNode* hkTrackerTypeTreeParser::_parseTerminalType(TokenRa
 	case 2:
 	case 3:
 	{
-		const hkTrackerTypeTreeNode::Type namedType = token->m_type == 2 ? hkTrackerTypeTreeNode::TYPE_NAMED_CLASS : hkTrackerTypeTreeNode::TYPE_NAMED_STRUCT;
-		if (token->m_type == 3)
+		const hkTrackerTypeTreeNode::Type namedType = token->m_token == 2 ? hkTrackerTypeTreeNode::TYPE_NAMED_CLASS : hkTrackerTypeTreeNode::TYPE_NAMED_STRUCT;
+		if (token->m_token == 3)
 			++token;
-		if (token >= end || token->m_type != 2)
+		if (token >= end || token->m_token != 2)
 			return nullptr;
 
 		const hkTrackerTypeTreeNode* node;
-		if (token + 1 < end && token[1].m_type == 8)
+		if (token + 1 < end && token[1].m_token == 8)
 		{
 			hkTrackerTypeTreeNode* structNode = cache.newNode(hkTrackerTypeTreeNode::TYPE_CLASS_TEMPLATE);
 			node = structNode;
@@ -265,7 +265,7 @@ const hkTrackerTypeTreeNode* hkTrackerTypeTreeParser::_parseTerminalType(TokenRa
 			for (;;) // Q14: exits tested at the bottom of the body
 			{
 				hkTrackerTypeTreeNode* child;
-				if (range.m_start < range.m_end && range.m_start->m_type == 14)
+				if (range.m_start < range.m_end && range.m_start->m_token == 14)
 				{
 					child = cache.newNode(hkTrackerTypeTreeNode::TYPE_INT_VALUE);
 					child->m_dimension = range.m_start->m_string.getInt();
@@ -287,12 +287,12 @@ const hkTrackerTypeTreeNode* hkTrackerTypeTreeParser::_parseTerminalType(TokenRa
 
 				if (range.m_start >= range.m_end)
 					break;
-				if (range.m_start->m_type == 10)
+				if (range.m_start->m_token == 10)
 				{
 					if (++range.m_start >= range.m_end)
 						break;
 				}
-				else if (range.m_start->m_type == 9)
+				else if (range.m_start->m_token == 9)
 				{
 					++range.m_start;
 					goto closed; // Q14: leaves the loop past the failure return
@@ -309,7 +309,7 @@ const hkTrackerTypeTreeNode* hkTrackerTypeTreeParser::_parseTerminalType(TokenRa
 			node = cache.newNamedNode(namedType, newPrefix.cString(), true);
 		}
 
-		if (range.m_start < range.m_end && (range.m_start->m_type == 2 || range.m_start->m_type == 3))
+		if (range.m_start < range.m_end && (range.m_start->m_token == 2 || range.m_start->m_token == 3))
 		{
 			hkStringBuf newPrefix(prefix);
 			{

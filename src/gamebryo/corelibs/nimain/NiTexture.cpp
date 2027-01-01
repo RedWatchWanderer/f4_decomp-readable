@@ -113,7 +113,7 @@ public:
     ~BSFixedString() throw();
     BSFixedString& operator=(const BSFixedString& arString) throw();
 
-    const char* pString;
+    const char* pData;
 };
 
 // src: PC_PDB_2019 (NiObject, 0x10 bytes)
@@ -475,7 +475,7 @@ namespace BSGraphics { class Texture; }
 class NiTexture
 {
 public:
-    unsigned __int64 field00, field08, field10, field18, field20, field28, field30;
+    unsigned __int64 field00, field08, m_kName, field18, m_pkPrev, m_pkNext, spStream;
     BSGraphics::Texture* pRendererTexture;
     unsigned short GetMinLOD() const;
 };
@@ -562,11 +562,11 @@ class BSFixedString {
 public:
     BSFixedString();
 private:
-    const char* m_pchString;
+    const char* pData;
 };
 
 struct BSTSmartPointerStream {
-    void* m_pObject;
+    void* pPtr;
 };
 
 class NiTexture : public NiObject {

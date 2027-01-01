@@ -34,13 +34,13 @@ public:
 class BSFogProperty {
 public:
     char pad00[0x30];
-    NiColor kNearColor;   // 30
-    NiColor kFarColor;    // 3C
+    NiColor m_kNearColor;   // 30
+    NiColor m_kFarColor;    // 3C
     float fStartDistance; // 48
     float fEndDistance;   // 4C
     char pad50[0x7c - 0x50];
     float fPower;         // 7C
-    float fMax;           // 80
+    float fClamp;           // 80
 };
 
 // The scene's directional (sun) light (layout as used here).
@@ -256,7 +256,7 @@ bool BSDistantTreeShader::SetupTechnique(unsigned int auiCurrentPass)
         float ffar = pbsfog->fEndDistance;
         float fStart = pbsfog->fStartDistance;
         float fpower = pbsfog->fPower;
-        float fMax = pbsfog->fMax;
+        float fMax = pbsfog->fClamp;
         if (ffar == 0.0f && fStart == 0.0f) {
             BSGraphics::Utility::CopyNiColorAToFloat(pFogParam, NiColorA(500000.0f, 0.0f, fpower, 0.0f));
             BSGraphics::Utility::CopyNiColorAToFloat(pfogNearColor, NiColorA_BLACK);
@@ -264,8 +264,8 @@ bool BSDistantTreeShader::SetupTechnique(unsigned int auiCurrentPass)
         } else {
             float finvfar_near = 1.0f / (ffar - fStart);
             BSGraphics::Utility::CopyNiColorAToFloat(pFogParam, NiColorA(finvfar_near * fStart, finvfar_near, fpower, fMax));
-            BSGraphics::Utility::CopyNiColorToFloat(pfogNearColor, NiColor(pbsfog->kNearColor.r, pbsfog->kNearColor.g, pbsfog->kNearColor.b));
-            { const NiColor& kF = pbsfog->kFarColor; BSGraphics::Utility::CopyNiColorAToFloat(pFogFarColor, NiColorA(kF.r, kF.g, kF.b, 1.0f)); }
+            BSGraphics::Utility::CopyNiColorToFloat(pfogNearColor, NiColor(pbsfog->m_kNearColor.r, pbsfog->m_kNearColor.g, pbsfog->m_kNearColor.b));
+            { const NiColor& kF = pbsfog->m_kFarColor; BSGraphics::Utility::CopyNiColorAToFloat(pFogFarColor, NiColorA(kF.r, kF.g, kF.b, 1.0f)); }
         }
     }
 

@@ -118,23 +118,23 @@ extern uint64_t hkbInternal_hks_NilValue_v_cClosure;
 
 struct Node {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_key_v;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_value_v;
 };
 
 struct HashTable {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
-    uint32_t count;
-    Node* nodes;
+    uint64_t m_flags;
+    uint64_t m_next;
+    uint64_t m_meta;
+    uint32_t m_version;
+    uint32_t m_mask;
+    Node* m_hashPart;
 };
 
 struct Result {
     uint64_t value0;
-    uint64_t value1;
+    uint64_t v;
 };
 
 Node* hkbInternal_hks_HashTable_findKeyPosition(HashTable* container, void* key);
@@ -145,8 +145,8 @@ Result* hkbInternal_hks_HashTable_getNextHash(HashTable* container, Result* resu
     Node* found = hkbInternal_hks_HashTable_findKeyPosition(container, key);
     if (found)
     {
-        uint32_t count = container->count;
-        Node* nodes = container->nodes;
+        uint32_t count = container->m_mask;
+        Node* nodes = container->m_hashPart;
         int64_t index = found - nodes;
         uint32_t nextCount = count + 1;
         int64_t total = index + nextCount;
@@ -157,7 +157,7 @@ Result* hkbInternal_hks_HashTable_getNextHash(HashTable* container, Result* resu
     else
     {
         result->value0 = hkbInternal_hks_NilValue;
-        result->value1 = hkbInternal_hks_NilValue_v_cClosure;
+        result->v = hkbInternal_hks_NilValue_v_cClosure;
     }
     return result;
 }
@@ -237,16 +237,16 @@ namespace hkbInternal {
 
 // @f4 0x141a1d2d0  Havok/script/vm/virtualmachine/kstable/table.cpp:79
 struct Header {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
-    uint32_t count;
+    uint64_t m_flags;
+    uint64_t m_next;
+    uint64_t m_meta;
+    uint32_t m_version;
+    uint32_t m_mask;
 };
 
 void* hkbInternal_hks_HashTable_hashPartAllocationToNodes(const Header* header, char* base)
 {
-    uint32_t index = header->count + 1;
+    uint32_t index = header->m_mask + 1;
     return base + (uint64_t)(index * 3) * 8;
 }
 
@@ -292,7 +292,7 @@ namespace hks {
 class ChunkHeader { public: char pad[0x10]; };
 class GenericChunkHeader { public: char pad[0x10]; };
 struct GarbageCollector {
-  char pad[0x60]; int m_state;
+  char pad[0x60]; int m_phase;
   void writeBarrier(const GenericChunkHeader* h, const HksObject* v);
 };
 struct HksGlobal { char pad[0x58]; GarbageCollector m_gc; };
@@ -311,7 +311,7 @@ void HashTable::insertValueIntoArrayPart(lua_State* s, int luaArrayIndex, const 
   HksObject* slot = &m_arrayPart[n - 1];
   *slot = *value;
   GarbageCollector* gc = &s->m_global->m_gc;
-  if (gc->m_state == 1)
+  if (gc->m_phase == 1)
     gc->writeBarrier((const GenericChunkHeader*)this, value);
 }
 }
@@ -327,16 +327,16 @@ namespace hks {
 
 struct HksObject
 {
-    uint32_t unknown000;
+    uint32_t t;
     uint8_t unknown004[4];
-    uint64_t unknown008;
+    uint64_t v;
 };
 
 struct HashTable
 {
     uint8_t unknown000[0x28];
-    HksObject* array;
-    uint32_t count;
+    HksObject* m_arrayPart;
+    uint32_t m_arraySize;
     HksObject getValueFromArrayPart(int index);
 };
 
@@ -346,14 +346,14 @@ struct HashTable
 hkbInternal::hks::HksObject hkbInternal::hks::HashTable::getValueFromArrayPart(int luaArrayIndex)
 {
     uint32_t slot = (uint32_t)--luaArrayIndex;
-    if (slot < count)
+    if (slot < m_arraySize)
     {
-        return array[slot];
+        return m_arrayPart[slot];
     }
     else
     {
         HksObject nilObject;
-        nilObject.unknown000 = 0;
+        nilObject.t = 0;
         return nilObject;
     }
 }
@@ -370,7 +370,7 @@ struct HashTable;
 struct HksGlobal_a1d4a0
 {
     char pad[0x5a0];
-    int swapMode;
+    int m_bytecodeDumpEndianness;
 };
 struct LuaStateData
 {
@@ -421,7 +421,7 @@ BytecodeWriter::BytecodeWriter(lua_State* state, int (*writer)(lua_State*, void 
     m_gcPrev = gcPrevious;
     m_offset = 0;
     m_prototypesTable = hkbInternal_hks_HashTable_Create(state, 0, 0);
-    if (reinterpret_cast<LuaStateData*>(m_state)->m_global->swapMode == 1)
+    if (reinterpret_cast<LuaStateData*>(m_state)->m_global->m_bytecodeDumpEndianness == 1)
         m_swapEndian = 1;
 }
 }
@@ -435,19 +435,19 @@ struct Method;
 
 struct BytecodeWriter
 {
-    void* m0; // +0x0
+    void* m_state; // +0x0
     uint8_t pad8[0x18];
-    int m20; // +0x20
+    int m_status; // +0x20
     uint8_t pad24[0x4];
-    void* m28; // +0x28
-    int m30; // +0x30
+    void* m_prototypesTable; // +0x28
+    int m_seenPrototypes; // +0x30
     int dumpFunction(Method* apArg2);
 };
 
 struct Method
 {
     uint8_t pad0[0x10];
-    unsigned short m10; // +0x10
+    unsigned short num_upvals; // +0x10
 };
 
 void hkbInternal_hks_StructProto_dumpPrototypes(void*, void*, void*, int);
@@ -459,15 +459,15 @@ int BytecodeWriter::dumpFunction(Method* fun)
 {
     hkbInternal_hks_BytecodeWriter_dumpHeader(this, fun);
     hkbInternal_hks_BytecodeWriter_dumpMethod(this, fun, 0);
-    if (m30 != 0)
+    if (m_seenPrototypes != 0)
     {
-        if (fun->m10 > 0)
+        if (fun->num_upvals > 0)
         {
-            hkbInternal_hksi_luaL_error(m0, "Attempt to dump a function that uses structures, and references upvalues outside its scope is not supported.");
+            hkbInternal_hksi_luaL_error(m_state, "Attempt to dump a function that uses structures, and references upvalues outside its scope is not supported.");
         }
     }
-    hkbInternal_hks_StructProto_dumpPrototypes(m0, m28, this, m30);
-    return m20;
+    hkbInternal_hks_StructProto_dumpPrototypes(m_state, m_prototypesTable, this, m_seenPrototypes);
+    return m_status;
 }
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpFunction
 
@@ -475,30 +475,30 @@ int BytecodeWriter::dumpFunction(Method* fun)
 // An object whose 8-byte field at offset 0x28 is read and returned.
 struct Word28Holder
 {
-    uint64_t unk00; // 000
+    uint64_t m_state; // 000
     uint64_t unk08; // 008
-    uint64_t unk10; // 010
+    uint64_t m_writerData; // 010
     uint64_t unk18; // 018
     uint64_t unk20; // 020
-    uint64_t unk28; // 028
+    uint64_t m_prototypesTable; // 028
 };
 
 uint64_t hkbInternal_hks_BytecodeWriter_getGcTable(Word28Holder* object)
 {
-    return object->unk28;
+    return object->m_prototypesTable;
 }
 
 // @f4 0x141a1d590  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:499
 struct Obj
 {
     char pad[56];
-    void* f;
+    void* m_gcPrev;
     void* hkbInternal_hks_BytecodeWriter_getGcPrev();
 };
 
 void* Obj::hkbInternal_hks_BytecodeWriter_getGcPrev()
 {
-    return f;
+    return m_gcPrev;
 }
 
 // @f4 0x141a1d5a0  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:160
@@ -555,10 +555,10 @@ inline T swapEndian(T v)
 
 class BytecodeWriter {
 public:
-    uint64_t unk00;
+    uint64_t m_state;
     uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
+    uint64_t m_writerData;
+    uint32_t m_stripLevel;
     int m_swapEndian;
 protected:
     void dumpInt(int x);
@@ -622,10 +622,10 @@ inline T swapEndian(T v)
 
 class BytecodeWriter {
 public:
-    uint64_t unk00;
+    uint64_t m_state;
     uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
+    uint64_t m_writerData;
+    uint32_t m_stripLevel;
     int m_swapEndian;
 protected:
     void dumpUint64(unsigned __int64 x);
@@ -689,10 +689,10 @@ inline T swapEndian(T v)
 
 class BytecodeWriter {
 public:
-    uint64_t unk00;
+    uint64_t m_state;
     uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
+    uint64_t m_writerData;
+    uint32_t m_stripLevel;
     int m_swapEndian;
 protected:
     void dumpNumber(float x);
@@ -778,7 +778,7 @@ void BytecodeWriter::hkbInternal_hks_BytecodeWriter_dumpSize(unsigned __int64 x)
 // @f4 0x141a1d710  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:216
 namespace ns_hkbInternal_hks_BytecodeWriter_dumpString {
 // src: PC_PDB_2019 0x141a1d710
-struct InternString { char hdr[8]; unsigned long long m_lengthbits; unsigned int m_hash; char m_data[30];
+struct InternString { char m_flags[8]; unsigned long long m_lengthbits; unsigned int m_hash; char m_data[30];
   unsigned long long GetLength() const { return m_lengthbits & 0x3fffffffffffffffULL; } };
     struct BytecodeWriter { char pad[72];
     void dumpString(InternString* s);
@@ -831,7 +831,7 @@ class Method;
 // One constant of a script method: a four-byte type tag followed by the value.
 struct HksConstant
 {
-    uint32_t m_type;
+    uint32_t t;
     uint32_t m_pad04;
     union
     {
@@ -841,7 +841,7 @@ struct HksConstant
         unsigned char uchByte;
         float flNumber;
         int iNumber;
-    } m_value;
+    } v;
 };
 
 class Method
@@ -860,7 +860,7 @@ public:
     unsigned char num_params;
     unsigned char m_flags;
     unsigned char m_pad1[2];
-    unsigned char m_instructions[16];
+    unsigned char instructions[16];
     ConstantArray constants;
 
     uint32_t GetNumConstants() const { return constants.uiSize; }
@@ -898,26 +898,26 @@ void BytecodeWriter::dumpConstants(Method const* fun)
     HksConstant const* constant = fun->constants.pData;
     dumpInt((int)size);
     for (uint32_t i = 0; i < size; ++i, ++constant) {
-        int type = constant->m_type & 0xf;
+        int type = constant->t & 0xf;
         switch (type) {
         case 0:
             dumpChar(0);
             break;
         case 1:
             dumpChar(1);
-            dumpChar(constant->m_value.uchByte);
+            dumpChar(constant->v.uchByte);
             break;
         case 2:
             dumpChar(2);
-            dumpSize(constant->m_value.m_size);
+            dumpSize(constant->v.m_size);
             break;
         case 3:
             dumpChar(3);
-            dumpNumber(constant->m_value.flNumber);
+            dumpNumber(constant->v.flNumber);
             break;
         case 4:
             dumpChar(4);
-            dumpString(constant->m_value.m_pString);
+            dumpString(constant->v.m_pString);
             break;
         default:
             dumpChar(0);
@@ -934,9 +934,9 @@ void BytecodeWriter::dumpConstants(Method const* fun)
 namespace ns_hkbInternal_hks_BytecodeWriter_dumpChildren {
 struct Method {
     uint8_t unk00[0x38];
-    uint32_t count;
+    uint32_t children_size;
     uint32_t unk3c;
-    void** items;
+    void** children_data;
 };
 
 void hkbInternal_hks_BytecodeWriter_dumpInt(void* self, uint32_t count);
@@ -944,16 +944,16 @@ void hkbInternal_hks_BytecodeWriter_dumpMethod(void* self, void* item, void* arg
 
 void hkbInternal_hks_BytecodeWriter_dumpChildren(void* self, Method* fun, void* sourceName)
 {
-    hkbInternal_hks_BytecodeWriter_dumpInt(self, fun->count);
-    for (uint32_t i = 0; i < fun->count; ++i)
-        hkbInternal_hks_BytecodeWriter_dumpMethod(self, fun->items[i], sourceName);
+    hkbInternal_hks_BytecodeWriter_dumpInt(self, fun->children_size);
+    for (uint32_t i = 0; i < fun->children_size; ++i)
+        hkbInternal_hks_BytecodeWriter_dumpMethod(self, fun->children_data[i], sourceName);
 }
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpChildren
 
 // @f4 0x141a1d930  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:305
 namespace ns_hkbInternal_hks_BytecodeWriter_dumpDebug {
 // src: PC_PDB_2019 0x141a1d930 hkbInternal::hks::BytecodeWriter::dumpDebug (Havok/Behavior/ScriptRelease/hkbScriptInternal.cpp)
-struct InternString { char hdr[8]; unsigned long long m_lengthbits; unsigned int m_hash; char m_data[30]; };
+struct InternString { char m_flags[8]; unsigned long long m_lengthbits; unsigned int m_hash; char m_data[30]; };
 struct BytecodeWriter {
   void* m_state;
   void* m_writer;
@@ -966,22 +966,22 @@ struct BytecodeWriter {
   BytecodeWriter* m_gcPrev;
   unsigned long long m_offset;
 };
-struct LocVar {  // src: reasoned
+struct hkbInternal_hks_Method_LocalInfo {  // src: reasoned
   InternString* name;
-  int startpc;
-  int endpc;
+  int start_pc;
+  int end_pc;
 };
 struct DebugInfo {  // src: reasoned
-  int lineDefined;
-  int lastLineDefined;
-  unsigned int sizeLineInfo;
+  int line_defined;
+  int last_line_defined;
+  unsigned int lineInfo_size;
   int* lineInfo;
-  unsigned int sizeUpvals;
-  InternString** upvals;
+  unsigned int upvalInfo_size;
+  InternString** upvalInfo_data;
   InternString* source;
   InternString* name;
-  unsigned int sizeLocVars;
-  LocVar* locVars;
+  unsigned int localInfo_size;
+  hkbInternal_hks_Method_LocalInfo* localInfo_data;
 };
 struct Method {
   char hdr[16];
@@ -1008,31 +1008,31 @@ void hkbInternal_hks_BytecodeWriter_dumpDebug(BytecodeWriter* self, const Method
     hkbInternal_hks_BytecodeWriter_dumpInt(self, 0);
     hkbInternal_hks_BytecodeWriter_dumpInt(self, 0);
     hkbInternal_hks_BytecodeWriter_dumpInt(self, 0);
-    hkbInternal_hks_BytecodeWriter_dumpInt(self, fun->m_debug->lineDefined);
-    hkbInternal_hks_BytecodeWriter_dumpInt(self, fun->m_debug->lastLineDefined);
+    hkbInternal_hks_BytecodeWriter_dumpInt(self, fun->m_debug->line_defined);
+    hkbInternal_hks_BytecodeWriter_dumpInt(self, fun->m_debug->last_line_defined);
     hkbInternal_hks_BytecodeWriter_dumpString(self, sourceName ? 0 : fun->m_debug->source);
     hkbInternal_hks_BytecodeWriter_dumpString(self, fun->m_debug->name);
   } else {
     hkbInternal_hks_BytecodeWriter_dumpInt(self, 1);
-    unsigned int sizeLineInfo = fun->m_debug->sizeLineInfo;
+    unsigned int sizeLineInfo = fun->m_debug->lineInfo_size;
     hkbInternal_hks_BytecodeWriter_dumpInt(self, sizeLineInfo);
-    unsigned int sizeLocVars = fun->m_debug->sizeLocVars;
+    unsigned int sizeLocVars = fun->m_debug->localInfo_size;
     hkbInternal_hks_BytecodeWriter_dumpInt(self, sizeLocVars);
-    unsigned int sizeUpvals = fun->m_debug->sizeUpvals;
+    unsigned int sizeUpvals = fun->m_debug->upvalInfo_size;
     hkbInternal_hks_BytecodeWriter_dumpInt(self, sizeUpvals);
-    hkbInternal_hks_BytecodeWriter_dumpInt(self, fun->m_debug->lineDefined);
-    hkbInternal_hks_BytecodeWriter_dumpInt(self, fun->m_debug->lastLineDefined);
+    hkbInternal_hks_BytecodeWriter_dumpInt(self, fun->m_debug->line_defined);
+    hkbInternal_hks_BytecodeWriter_dumpInt(self, fun->m_debug->last_line_defined);
     hkbInternal_hks_BytecodeWriter_dumpString(self, sourceName ? 0 : fun->m_debug->source);
     hkbInternal_hks_BytecodeWriter_dumpString(self, fun->m_debug->name);
     for (unsigned int i = 0; i < sizeLineInfo; i++)
       hkbInternal_hks_BytecodeWriter_dumpInt(self, fun->m_debug->lineInfo[i]);
     for (unsigned int i = 0; i < sizeLocVars; i++) {
-      hkbInternal_hks_BytecodeWriter_dumpString(self, fun->m_debug->locVars[i].name);
-      hkbInternal_hks_BytecodeWriter_dumpInt(self, fun->m_debug->locVars[i].startpc);
-      hkbInternal_hks_BytecodeWriter_dumpInt(self, fun->m_debug->locVars[i].endpc);
+      hkbInternal_hks_BytecodeWriter_dumpString(self, fun->m_debug->localInfo_data[i].name);
+      hkbInternal_hks_BytecodeWriter_dumpInt(self, fun->m_debug->localInfo_data[i].start_pc);
+      hkbInternal_hks_BytecodeWriter_dumpInt(self, fun->m_debug->localInfo_data[i].end_pc);
     }
     for (unsigned int i = 0; i < sizeUpvals; i++)
-      hkbInternal_hks_BytecodeWriter_dumpString(self, fun->m_debug->upvals[i]);
+      hkbInternal_hks_BytecodeWriter_dumpString(self, fun->m_debug->upvalInfo_data[i]);
   }
 }
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpDebug
@@ -1185,7 +1185,7 @@ namespace hkbInternal
 		struct Method
 		{
 			char header[0x18];
-			Array<hksInstruction> code;
+			Array<hksInstruction> instructions;
 		};
 
 		class BytecodeWriter
@@ -1225,7 +1225,7 @@ namespace hkbInternal
 		// src: PC_PDB_2019 0x141a1df60
 		void BytecodeWriter::updateReferencedPrototypes(const Method* fun)
 		{
-			for (const hksInstruction* pc = fun->code.data; pc < fun->code.data + fun->code.size; ++pc)
+			for (const hksInstruction* pc = fun->instructions.data; pc < fun->instructions.data + fun->instructions.size; ++pc)
 			{
 				int iProto = getReferencedPrototype(pc);
 				if (iProto != -1)

@@ -145,12 +145,12 @@ int getLayoutAlignment(const hkClassMember& member, hkClassMember::Type memType,
 struct Obj
 {
     char pad[30];
-    short f;
+    short m_offset;
 };
 
 void s_setOffset(Obj* p, short v)
 {
-    p->f = v;
+    p->m_offset = v;
 }
 
 // @f4 0x1417fa8b0  Havok/common/base/container/array/hkarray.inl:533
@@ -254,7 +254,7 @@ struct HashTable;
 
 struct LocalHashSlot
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
 struct LocalHashTable
@@ -278,7 +278,7 @@ LocalHashSlot* hkArrayBase_hkClass_reserve_hkStructureLayout(LocalHashTable* tab
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -413,25 +413,25 @@ void hkArray<hkClass*, hkContainerTempAllocator>::clearAndDeallocate()
 
 // @f4 0x1417faba0  Havok/common/base/container/pointermap/hkpointermap.h:179
 namespace ns_hkPointerMap_hkClass_int_hkContainerHeapAllocator_hasKey {
-struct Object;
-struct Object2;
+struct hkPointerMap_hkClass_ptr_int;
+struct hkBool;
 
-struct Object
+struct hkPointerMap_hkClass_ptr_int
 {
     uint8_t pad0[0xc];
-    int mc; // +0xc
+    int m_map_m_hashMod; // +0xc
 };
 
-struct Object2
+struct hkBool
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 int hkMapBase_findKey_uint64(void*, void*, void*);
 
-void* hkPointerMap_hkClass_int_hkContainerHeapAllocator_hasKey(Object* apArg1, Object2* apArg2, void* key)
+void* hkPointerMap_hkClass_int_hkContainerHeapAllocator_hasKey(hkPointerMap_hkClass_ptr_int* apArg1, hkBool* apArg2, void* key)
 {
-    apArg2->m0 = (hkMapBase_findKey_uint64(apArg1, key, key) <= apArg1->mc);
+    apArg2->m_bool = (hkMapBase_findKey_uint64(apArg1, key, key) <= apArg1->m_map_m_hashMod);
     return apArg2;
 }
 }   // namespace ns_hkPointerMap_hkClass_int_hkContainerHeapAllocator_hasKey

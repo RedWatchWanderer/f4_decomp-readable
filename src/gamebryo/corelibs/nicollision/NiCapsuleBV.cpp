@@ -97,52 +97,52 @@ uint64_t NiCapsuleBV_LoadBinary(uint64_t self, uint64_t stream)
 // @f4 0x141becbb0  gamebryo/corelibs/nicollision/NiCapsuleBV.cpp:568
 namespace ns_NiCapsuleBV_SaveBinary {
 // The binary stream a save writes through.  src: reasoned name
-struct SaveStream;
+struct NiBinaryStream;
 
 struct SaveStreamVtbl {
     void* pUnk00[6];  // 0x00
-    size_t (*Write)(SaveStream* apStream, const void* apData, uint32_t aSize);  // 0x30
+    size_t (*Write)(NiBinaryStream* apStream, const void* apData, uint32_t aSize);  // 0x30
 };
 
-struct SaveStream {
+struct NiBinaryStream {
     SaveStreamVtbl* vtbl;  // 0x00
-    size_t position;       // 0x08
+    size_t m_uiAbsoluteCurrentPos;       // 0x08
 };
 
 // The writer handed to a save.  src: reasoned name
-struct SaveWriter {
+struct NiStream {
     unsigned char unknown00[0x3a0];
-    SaveStream* stream;  // +0x3a0
+    NiBinaryStream* m_pkOstr;  // +0x3a0
 };
 
 // A capsule bounding volume and its base class.  src: RTTI (NiCapsuleBV)
 struct NiCapsuleBV {
     unsigned char unknown00[0x08];
-    float vector1[3];    // +0x08
-    float vector2[3];    // +0x14
-    uint32_t value20;    // +0x20
+    float m_kCenter[3];    // +0x08
+    float m_kAxis[3];    // +0x14
+    uint32_t m_fExtent;    // +0x20
     unsigned char pad24[0x18];
-    uint32_t value3c;    // +0x3c
+    uint32_t m_kCapsule_m_fRadius;    // +0x3c
 };
 
-extern "C" void NiBoundingVolume_SaveBinary(NiCapsuleBV* apSelf, SaveWriter* apWriter);
-extern "C" void NiPoint3_SaveBinary(float* apVector, SaveWriter* apWriter);
+extern "C" void NiBoundingVolume_SaveBinary(NiCapsuleBV* apSelf, NiStream* apWriter);
+extern "C" void NiPoint3_SaveBinary(float* apVector, NiStream* apWriter);
 
-inline void SaveWriter_Write(SaveWriter* apWriter, const void* apData, uint32_t aSize)
+inline void SaveWriter_Write(NiStream* apWriter, const void* apData, uint32_t aSize)
 {
-    SaveStream* stream = apWriter->stream;
-    stream->position += stream->vtbl->Write(stream, apData, aSize);
+    NiBinaryStream* stream = apWriter->m_pkOstr;
+    stream->m_uiAbsoluteCurrentPos += stream->vtbl->Write(stream, apData, aSize);
 }
 
 // Saves the capsule: the base record, the two capsule vectors and two scalars.
 // src: reasoned name
-void NiCapsuleBV_Save(NiCapsuleBV* self, SaveWriter* stream)
+void NiCapsuleBV_Save(NiCapsuleBV* self, NiStream* stream)
 {
     NiBoundingVolume_SaveBinary(self, stream);
-    NiPoint3_SaveBinary(self->vector1, stream);
-    NiPoint3_SaveBinary(self->vector2, stream);
-    SaveWriter_Write(stream, &self->value20, 4);
-    SaveWriter_Write(stream, &self->value3c, 4);
+    NiPoint3_SaveBinary(self->m_kCenter, stream);
+    NiPoint3_SaveBinary(self->m_kAxis, stream);
+    SaveWriter_Write(stream, &self->m_fExtent, 4);
+    SaveWriter_Write(stream, &self->m_kCapsule_m_fRadius, 4);
 }
 }   // namespace ns_NiCapsuleBV_SaveBinary
 
@@ -370,9 +370,9 @@ public:
     virtual ~NiCapsuleBV();
     void CalculateCapsule();
 
-    uint32_t f08, f0c, f10, f14, f18, f1c, f20;
-    LocalPt a;
-    LocalPt b;
+    uint32_t m_kCenter_x, m_kCenter_y, m_kCenter_z, m_kAxis_x, m_kAxis_y, m_kAxis_z, m_fExtent;
+    LocalPt m_kCapsule_m_kSegment_m_kOrigin;
+    LocalPt m_kCapsule_m_kSegment_m_kDirection;
     uint32_t m_kCapsule_m_fRadius;
 };
 
@@ -380,13 +380,13 @@ public:
 NiCapsuleBV::NiCapsuleBV(const NiCapsuleBV& kABV)
 {
     m_kCapsule_m_fRadius = 0;
-    f08 = kABV.f08;
-    f0c = kABV.f0c;
-    f10 = kABV.f10;
-    f14 = kABV.f14;
-    f18 = kABV.f18;
-    f1c = kABV.f1c;
-    f20 = kABV.f20;
+    m_kCenter_x = kABV.m_kCenter_x;
+    m_kCenter_y = kABV.m_kCenter_y;
+    m_kCenter_z = kABV.m_kCenter_z;
+    m_kAxis_x = kABV.m_kAxis_x;
+    m_kAxis_y = kABV.m_kAxis_y;
+    m_kAxis_z = kABV.m_kAxis_z;
+    m_fExtent = kABV.m_fExtent;
     m_kCapsule_m_fRadius = kABV.m_kCapsule_m_fRadius;
     this->CalculateCapsule();
 }
@@ -489,19 +489,19 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: Gamebryo (NiPoint3, copied float by float)
-struct CapsulePoint3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 
-    CapsulePoint3(const CapsulePoint3& other) throw() : x(other.x), y(other.y), z(other.z) {}
+    NiPoint3(const NiPoint3& other) throw() : x(other.x), y(other.y), z(other.z) {}
 };
 
 class NiCapsuleBV;
 class NiCapsuleBVView;
-extern CapsulePoint3 NiPoint3_ZERO;   // NiPoint3::ZERO
-extern CapsulePoint3 NiPoint3_UNIT_X;   // the default axis
-NiCapsuleBV* NiCapsuleBV_ctor_float(void* memory, float radius, float extent, CapsulePoint3 center, CapsulePoint3 axis);  // the constructor; returns it
+extern NiPoint3 NiPoint3_ZERO;   // NiPoint3::ZERO
+extern NiPoint3 NiPoint3_UNIT_X;   // the default axis
+NiCapsuleBV* NiCapsuleBV_ctor_float(void* memory, float radius, float extent, NiPoint3 center, NiPoint3 axis);  // the constructor; returns it
 
 // src: RTTI (slot 6 of NiCapsuleBV's vtable) and Gamebryo (Create): a new unit capsule on the engine heap (radius
 // and extent 1, centered at the origin on the default axis).

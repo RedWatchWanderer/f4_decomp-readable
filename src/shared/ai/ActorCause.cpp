@@ -43,10 +43,10 @@ namespace ns_ActorCause_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -56,10 +56,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool ActorCause_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -220,9 +220,9 @@ struct ActorCause {
 
 struct Actor {
     uint8_t unk00[0xd0];
-    uint32_t first;
-    uint32_t second;
-    uint32_t third;
+    uint32_t data_Location_x;
+    uint32_t data_Location_y;
+    uint32_t data_Location_z;
 };
 
 extern uint32_t kCauseLock;
@@ -244,9 +244,9 @@ ActorCause* ActorCause_ctor_Actor(ActorCause* output, Actor* apActor)
     uint32_t scratch;
 
     if (apActor != 0) {
-        output->first.integer = apActor->first;
-        output->second.integer = apActor->second;
-        output->third.integer = apActor->third;
+        output->first.integer = apActor->data_Location_x;
+        output->second.integer = apActor->data_Location_y;
+        output->third.integer = apActor->data_Location_z;
         output->hActor = *Actor_GetActorHandle(apActor, &scratch);
     } else {
         output->first.number = NiPoint3_ZERO;
@@ -310,11 +310,11 @@ template <unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle
 {
 public:
-    uint32_t value;
-    uint32_t Index() const { return value & ((1u << IndexBits) - 1); }
+    uint32_t iBits;
+    uint32_t Index() const { return iBits & ((1u << IndexBits) - 1); }
     bool SameAge(const BSUntypedPointerHandle& other) const
     {
-        return ((value ^ other.value) & (((1u << AgeBits) - 1) << IndexBits)) == 0;
+        return ((iBits ^ other.iBits) & (((1u << AgeBits) - 1) << IndexBits)) == 0;
     }
 };
 
@@ -338,7 +338,7 @@ public:
         bool valid = false;
         const uint32_t index = handle.Index();
         const HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-        if ((entry.handle.value & HandleEntry::kInUse) && entry.handle.SameAge(handle))
+        if ((entry.handle.iBits & HandleEntry::kInUse) && entry.handle.SameAge(handle))
             valid = entry.object->HandleIndex() == index;
         return valid;
     }
@@ -349,13 +349,13 @@ class ActorCause
 public:
     bool IsValid();
 private:
-    BSPointerHandle<Actor, UntypedHandle> actorHandle;
+    BSPointerHandle<Actor, UntypedHandle> hActor;
 };
 
 // src: PC_PDB_2019 0x140699c30
 bool ActorCause::IsValid()
 {
-    return BSPointerHandleManagerInterface<Actor, HandleManager>::IsValid(actorHandle);
+    return BSPointerHandleManagerInterface<Actor, HandleManager>::IsValid(hActor);
 }
 }   // namespace ns_ActorCause_IsValid
 
@@ -398,12 +398,12 @@ extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct ActorCause {
     uint8_t unk00[0x14];
-    volatile long refCount;
+    volatile long iRefCount;
 };
 
 extern "C" void ActorCause_DecRefCount(ActorCause* self)
 {
-    if (_InterlockedDecrement(&self->refCount) == 0 && self != nullptr) {
+    if (_InterlockedDecrement(&self->iRefCount) == 0 && self != nullptr) {
         ActorCause_dtor(self);
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -630,20 +630,20 @@ public:
     template <class T>
     void WriteValue(T aValue)
     {
-        const uint32_t uiSize = m_size + sizeof(T);
-        if (uiSize > m_capacity)
+        const uint32_t uiSize = iBufferPosition + sizeof(T);
+        if (uiSize > iBufferSize)
             ExpandBuffer(uiSize);
-        *(T*)(m_buffer + m_size) = aValue;
-        m_size = uiSize;
+        *(T*)(Buffer + iBufferPosition) = aValue;
+        iBufferPosition = uiSize;
     }
 
 protected:
     void ExpandBuffer(uint32_t auiSize);
 
 public:
-    char* m_buffer;         // 08
-    uint32_t m_capacity;    // 10
-    uint32_t m_size;        // 14
+    char* Buffer;         // 08
+    uint32_t iBufferSize;    // 10
+    uint32_t iBufferPosition;        // 14
 };
 
 // src: PC_PDB_2019
@@ -734,19 +734,19 @@ public:
     virtual ~BGSSaveGameBuffer();
     template <class T> void SaveData(T aValue)
     {
-        unsigned int uiNewPos = uiPosition + sizeof(T);
-        if (uiNewPos > uiBufferSize)
+        unsigned int uiNewPos = iBufferPosition + sizeof(T);
+        if (uiNewPos > iBufferSize)
             ExpandBuffer(uiNewPos);
-        *(T*)(pBuffer + uiPosition) = aValue;
-        uiPosition = uiNewPos;
+        *(T*)(pBuffer + iBufferPosition) = aValue;
+        iBufferPosition = uiNewPos;
     }
     void SaveVariableSizedValue(unsigned int auiValue);
 protected:
     void ExpandBuffer(unsigned int auiNewSize);
 public:
     char* pBuffer;              // +0x08
-    unsigned int uiBufferSize;  // +0x10
-    unsigned int uiPosition;    // +0x14
+    unsigned int iBufferSize;  // +0x10
+    unsigned int iBufferPosition;    // +0x14
 };
 
 class ActorCause;
@@ -965,14 +965,14 @@ void ActorCause_RevertActorCausesList()
 
 // @f4 0x14069a450  shared/ai/ActorCause.cpp:204
 namespace ns_ActorCause_lambda_f3fb1d81_operator_call {
-struct Arg1;
+struct ActorCause;
 struct Arg2;
 
-struct Arg1
+struct ActorCause
 {
 	char pad00[0x10];
-	unsigned int u10;
-	unsigned int u14;
+	unsigned int iActorCauseID;
+	unsigned int iRefCount;
 };
 
 struct Arg2
@@ -982,14 +982,14 @@ struct Arg2
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
-void ActorCause_dtor(Arg1*);
+void ActorCause_dtor(ActorCause*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-unsigned int ActorCause_lambda_f3fb1d81_operator_call(void*, Arg1* apCause, Arg2* arbShouldDelete)
+unsigned int ActorCause_lambda_f3fb1d81_operator_call(void*, ActorCause* apCause, Arg2* arbShouldDelete)
 {
-	if ((int)apCause->u14 <= 0)
+	if ((int)apCause->iRefCount <= 0)
 	{
-	apCause->u10 = 0xffffffff;
+	apCause->iActorCauseID = 0xffffffff;
 	ActorCause_dtor(apCause);
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -1062,10 +1062,10 @@ namespace ns_ActorCause_lambda_e748ae03_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1075,10 +1075,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool ActorCause_lambda_e748ae03_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -1114,7 +1114,7 @@ void MemoryManager_Deallocate(void* mgr, void* p, bool aligned);
 
 struct ActorCause {
     uint8_t pad00[0x10];
-    int32_t iField10;
+    int32_t iActorCauseID;
     int32_t iRefCount;
 };
 
@@ -1174,7 +1174,7 @@ void Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
     while (it != EndIter(this).ptr && result == 1) {
         ActorCause* p = *it;
         if (p->iRefCount <= 0) {
-            p->iField10 = -1;
+            p->iActorCauseID = -1;
             ActorCause_dtor(p);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1211,17 +1211,17 @@ int32_t Find_ActorCause(BSTPointerArray* array, void* const* key, uint32_t start
 
 // @f4 0x14069a940  bscore/bstarrayalg.h:220
 namespace ns_Find_ActorCause_BSTArrayHeapAllocator_ActorCause {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_ActorCause_ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_ActorCause_BSTArrayHeapAllocator_ActorCause(PointerArray* arArray, void* const& arValue)
+int32_t Find_ActorCause_BSTArrayHeapAllocator_ActorCause(BSTArray_ActorCause_ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -1376,11 +1376,11 @@ int64_t BSTArray_ActorCause_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintpt
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint8_t unknown0[20];
-    int value;
+    int iRefCount;
 };
 
 // Reads the value through argument 1.
-int ActorCause_GetRefCount(Owner* p) { return p->value; }
+int ActorCause_GetRefCount(Owner* p) { return p->iRefCount; }
 
 // @f4 0x14069ac60  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_MoveItems {
@@ -1419,18 +1419,18 @@ void BSTArray_ActorCause_BSTArrayHeapAllocator_Remove(void* storage, uint32_t fi
 
 // @f4 0x14069acf0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_RemoveAt {
-struct Iterator {
-    Iterator(void** p) : ptr(p) {}
-    Iterator(const Iterator& other) : ptr(other.ptr) {}
-    ~Iterator() {}
+struct BSTArrayIterator_ActorCause_ptr {
+    BSTArrayIterator_ActorCause_ptr(void** p) : pCurrent(p) {}
+    BSTArrayIterator_ActorCause_ptr(const BSTArrayIterator_ActorCause_ptr& other) : pCurrent(other.pCurrent) {}
+    ~BSTArrayIterator_ActorCause_ptr() {}
 
-    void** ptr;
+    void** pCurrent;
 };
 
 struct PointerArray {
-    Iterator BSTArray_ActorCause_BSTArrayHeapAllocator_RemoveAt(Iterator pos);
+    BSTArrayIterator_ActorCause_ptr BSTArray_ActorCause_BSTArrayHeapAllocator_RemoveAt(BSTArrayIterator_ActorCause_ptr pos);
 
-    uint32_t IndexOf(Iterator it) { return (uint32_t)(it.ptr - Data()); }
+    uint32_t IndexOf(BSTArrayIterator_ActorCause_ptr it) { return (uint32_t)(it.pCurrent - Data()); }
     void** Data() { return static_cast<void**>(allocator.data); }
 
     void Clear()
@@ -1454,38 +1454,38 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_ActorCause_BSTArrayHeapAllocator_RemoveAt(Iterator aWhere)
+BSTArrayIterator_ActorCause_ptr PointerArray::BSTArray_ActorCause_BSTArrayHeapAllocator_RemoveAt(BSTArrayIterator_ActorCause_ptr aWhere)
 {
     uint32_t index = IndexOf(aWhere);
     RemoveAt(index);
     if (base.size == 0) {
-        return Iterator(0);
+        return BSTArrayIterator_ActorCause_ptr(0);
     }
-    return Iterator(Data() + index);
+    return BSTArrayIterator_ActorCause_ptr(Data() + index);
 }
 }   // namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_RemoveAt
 
 // @f4 0x14069ad90  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
-struct Iterator {
-    Iterator(void** p) : ptr(p) {}
-    Iterator(const Iterator& other) : ptr(other.ptr) {}
-    ~Iterator() {}
+struct BSTArrayIterator_ActorCause_ptr {
+    BSTArrayIterator_ActorCause_ptr(void** p) : pCurrent(p) {}
+    BSTArrayIterator_ActorCause_ptr(const BSTArrayIterator_ActorCause_ptr& other) : pCurrent(other.pCurrent) {}
+    ~BSTArrayIterator_ActorCause_ptr() {}
 
-    void** ptr;
+    void** pCurrent;
 };
 
 struct PointerArray {
-    Iterator BSTArray_ActorCause_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator pos);
+    BSTArrayIterator_ActorCause_ptr BSTArray_ActorCause_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(BSTArrayIterator_ActorCause_ptr pos);
 
-    uint32_t IndexOf(Iterator it) { return (uint32_t)(it.ptr - Data()); }
+    uint32_t IndexOf(BSTArrayIterator_ActorCause_ptr it) { return (uint32_t)(it.pCurrent - Data()); }
     void** Data() { return static_cast<void**>(allocator.data); }
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_ActorCause_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator aWhere)
+BSTArrayIterator_ActorCause_ptr PointerArray::BSTArray_ActorCause_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(BSTArrayIterator_ActorCause_ptr aWhere)
 {
     uint32_t index = IndexOf(aWhere);
     uint32_t count = base.size - index - 1;
@@ -1495,9 +1495,9 @@ Iterator PointerArray::BSTArray_ActorCause_BSTArrayHeapAllocator_RemoveFast_BSTA
     }
     base.MoveItems(allocator.data, index, base.size - moved, moved, sizeof(void*));
     if (--base.size == 0) {
-        return Iterator(0);
+        return BSTArrayIterator_ActorCause_ptr(0);
     }
-    return Iterator(Data() + index);
+    return BSTArrayIterator_ActorCause_ptr(Data() + index);
 }
 }   // namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 

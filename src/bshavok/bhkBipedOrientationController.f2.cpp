@@ -120,19 +120,19 @@ struct StatePrefix {
 
 struct OrientationState {
     StatePrefix prefix;
-    int32_t unk350;
-    int32_t unk354;
-    int32_t unk358;
+    int32_t iPushCount;
+    int32_t eShapeType;
+    int32_t eSizedShapeType;
     int32_t unk35c;
     int32_t unk360;
     int32_t unk364;
     int32_t unk368;
     int32_t unk36c;
-    float minValue;
-    float scale;
-    float cachedValue;
-    int32_t unk37c;
-    int32_t unk380;
+    float fRadius;
+    float fHeight;
+    float fDestRadius;
+    int32_t fLODDistance;
+    int32_t eSize;
 };
 
 class bhkBipedOrientationController {
@@ -142,18 +142,18 @@ public:
 
 void bhkBipedOrientationController::SetSizeImpl(OrientationState* arCharCon, float afSize)
 {
-    float limit = arCharCon->scale * 0.5f;
+    float limit = arCharCon->fHeight * 0.5f;
     if (afSize >= limit)
         afSize = limit;
     if (!(afSize > 0.0f))
-        afSize = arCharCon->minValue;
-    if (afSize != arCharCon->cachedValue) {
-        if (arCharCon->unk358 == 2) {
-            arCharCon->unk358 = arCharCon->unk354;
+        afSize = arCharCon->fRadius;
+    if (afSize != arCharCon->fDestRadius) {
+        if (arCharCon->eSizedShapeType == 2) {
+            arCharCon->eSizedShapeType = arCharCon->eShapeType;
             bhkCharacterController_SetShapeType(arCharCon, ST_CAPSULE);
         }
-        arCharCon->cachedValue = afSize;
-        arCharCon->unk380 = 2;
+        arCharCon->fDestRadius = afSize;
+        arCharCon->eSize = 2;
     }
 }
 
@@ -169,7 +169,7 @@ struct bhkCharacterController
 
     GetRotation* dispatch;
     uint8_t inheritedState[0x1d8];
-    __m128 direction;
+    __m128 hkSupportNorm;
     uint8_t motionState[0x110];
     uint32_t iFlags;
     uint8_t angularState[0x30];
@@ -206,7 +206,7 @@ void bhkBipedOrientationController_CalculatePitchAndRollImpl(bhkBipedOrientation
     RotationMatrix transf;
     arCharCon->dispatch[0x1b8 / sizeof(bhkCharacterController::GetRotation)](arCharCon, &transf);
     __m128 rotDir;
-    hkVector4f_setRotatedInverseDir_hkMatrix3f(&rotDir, &transf, &arCharCon->direction);
+    hkVector4f_setRotatedInverseDir_hkMatrix3f(&rotDir, &transf, &arCharCon->hkSupportNorm);
 
     const uint32_t flags = arCharCon->iFlags;
     const bool holdAngles = static_cast<uint8_t>(flags >> 17) & 1;

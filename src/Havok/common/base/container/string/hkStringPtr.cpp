@@ -113,14 +113,14 @@ void* hkString_strLen(void* object);
 
 // src: reasoned layout: a tagged pointer (bit 0 is a flag)
 struct hkStringPtr {
-    unsigned long long bits;  // 00
+    unsigned long long m_stringAndFlag;  // 00
     void* getLength() const;
 };
 
 // src: reasoned; hkString_strLen on the untagged pointer, or null. Name unknown.
 void* hkStringPtr::getLength() const
 {
-    void* p = (void*)(bits & ~1ull);
+    void* p = (void*)(m_stringAndFlag & ~1ull);
     if (p) {
         return hkString_strLen(p);
     }
@@ -141,7 +141,7 @@ void hkStringPtr_set(void)
 namespace ns_hkStringPtr_setPointerAligned {
 // Reference-counted pointer slot: bit 0 of the stored word marks a threaded reference.
 struct hkStringPtr {
-    uintptr_t value;
+    uintptr_t m_stringAndFlag;
     void setPointerAligned(uintptr_t value);
 };
 
@@ -151,10 +151,10 @@ void assign_hkStringPtr(hkStringPtr* slot, void* value, int delta);
 // Assigns a new reference to the slot, dropping the previous one.
 void hkStringPtr::setPointerAligned(uintptr_t s)
 {
-    if ((this->value & ~(uintptr_t)1) == s)
+    if ((this->m_stringAndFlag & ~(uintptr_t)1) == s)
         return;
     assign_hkStringPtr(this, 0, -1);
-    this->value = s;
+    this->m_stringAndFlag = s;
 }
 }   // namespace ns_hkStringPtr_setPointerAligned
 
@@ -273,13 +273,13 @@ void hkAllocate_char(unsigned int numberOfObjects)
 namespace ns_hkArray_char_hkContainerHeapAllocator_dtor_hkStringPtr {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_char {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_char_hkContainerHeapAllocator_dtor(hkArray48* self) {
+void hkArray_char_hkContainerHeapAllocator_dtor(hkArray_char* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -294,13 +294,13 @@ void hkArray_char_hkContainerHeapAllocator_dtor(hkArray48* self) {
 namespace ns_hkInplaceArray_char_255_hkContainerHeapAllocator_dtor {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkInplaceArray_char_255 {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkInplaceArray_char_255_hkContainerHeapAllocator_dtor(hkArray48* self) {
+void hkInplaceArray_char_255_hkContainerHeapAllocator_dtor(hkInplaceArray_char_255* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -325,26 +325,26 @@ struct ReleaseAllocator {
 };
 
 struct ReleaseHandle {
-    void* data;
-    uint32_t word;
-    int32_t flags;
+    void* m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 void releaseHandle(ReleaseHandle* self, ReleaseAllocator* alloc)
 {
-    int32_t flags = self->flags;
+    int32_t flags = self->m_capacityAndFlags;
     ReleaseAllocator* a = alloc;
     ReleaseHandle* h = self;
-    self->word = 0;
+    self->m_size = 0;
     if (flags >= 0) {
-        void* p = self->data;
+        void* p = self->m_data;
         flags &= 0x3fffffff;
         a->bufFree(p, (uint32_t)flags);
-        h->data = nullptr;
-        h->flags = 0x80000000;
+        h->m_data = nullptr;
+        h->m_capacityAndFlags = 0x80000000;
     } else {
-        self->data = nullptr;
-        self->flags = 0x80000000;
+        self->m_data = nullptr;
+        self->m_capacityAndFlags = 0x80000000;
     }
 }
 
@@ -352,13 +352,13 @@ void releaseHandle(ReleaseHandle* self, ReleaseAllocator* alloc)
 namespace ns_hkArrayBase_char_reserve_hkStringPtr {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 
-struct hkArray16 {
+struct hkArrayBase_char {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-int32_t* hkArrayBase_char_reserve_hkStringPtr(hkArray16* self, int32_t* res, void* alloc, int n) {
+int32_t* hkArrayBase_char_reserve_hkStringPtr(hkArrayBase_char* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = cap + cap;
@@ -374,13 +374,13 @@ int32_t* hkArrayBase_char_reserve_hkStringPtr(hkArray16* self, int32_t* res, voi
 namespace ns_hkArray_char_hkContainerHeapAllocator_clearAndDeallocate_hkStringPtr {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_char {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_char_hkContainerHeapAllocator_clearAndDeallocate_hkStringPtr(hkArray48* self) {
+void hkArray_char_hkContainerHeapAllocator_clearAndDeallocate_hkStringPtr(hkArray_char* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -395,21 +395,21 @@ void hkArray_char_hkContainerHeapAllocator_clearAndDeallocate_hkStringPtr(hkArra
 namespace ns_hkArray_char_hkContainerHeapAllocator_reserve {
 // A buffer whose storage is (re)allocated through the shared allocator functor.
 // The two flag bits at the top of capacityFlags are separate from the count.
-struct GrowableBuffer
+struct hkArray_char
 {
-    void* data;             // +0x00
-    uint32_t count;         // +0x08
-    uint32_t capacityFlags; // +0x0c
+    void* m_data;             // +0x00
+    uint32_t m_size;         // +0x08
+    uint32_t m_capacityAndFlags; // +0x0c
 };
 
 extern void* hkContainerHeapAllocator_s_alloc;
 
 // Grows the buffer's storage to at least `capacity` elements.
-void hkArrayUtil_reserve(uint32_t* result, void* allocator, GrowableBuffer* buffer, int capacity, uint32_t itemSize);
+void hkArrayUtil_reserve(uint32_t* result, void* allocator, hkArray_char* buffer, int capacity, uint32_t itemSize);
 
-uint32_t* hkArray_char_hkContainerHeapAllocator_reserve(GrowableBuffer* buffer, uint32_t* result, int size)
+uint32_t* hkArray_char_hkContainerHeapAllocator_reserve(hkArray_char* buffer, uint32_t* result, int size)
 {
-    int capacity = (int)(buffer->capacityFlags & 0x3fffffff);
+    int capacity = (int)(buffer->m_capacityAndFlags & 0x3fffffff);
     if (capacity < size)
     {
         capacity += capacity;

@@ -107,8 +107,8 @@ struct Object2;
 struct Object
 {
     uint8_t pad0[0x200];
-    void* m200; // +0x200
-    Object2* m208; // +0x208
+    void* pReadPosition; // +0x200
+    Object2* pData; // +0x208
 };
 
 struct Object2
@@ -121,8 +121,8 @@ struct Object2
 
 void BSStreamParser_wchar_t_EndParse(Object* apArg1)
 {
-    apArg1->m208->End();
-    apArg1->m200 = 0;
+    apArg1->pData->End();
+    apArg1->pReadPosition = 0;
 }
 
 // @f4 0x1422e79d0  bssystem/BSStreamParser.inl:100

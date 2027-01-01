@@ -291,17 +291,17 @@ bool BSOcclusionBox::WithinFrustum(const NiCamera& aCamera, const NiFrustumPlane
 // A plane equation: normal and offset.  src: reasoned name
 struct Plane
 {
-    float m_fX;
-    float m_fY;
-    float m_fZ;
-    float m_fW;
+    float m_kNormal_x;
+    float m_kNormal_y;
+    float m_kNormal_z;
+    float m_fConstant;
 };
 
 // Six planes and the mask of active ones.  src: reasoned name
 struct PlaneSet
 {
-    Plane m_akPlanes[6];   // 0x00
-    uint32_t m_uiMask;     // 0x60
+    Plane m_akCullingPlanes[6];   // 0x00
+    uint32_t m_uiActivePlanes;     // 0x60
 };
 
 // One volume vertex (only x, y, z are used).  src: reasoned name
@@ -317,24 +317,24 @@ struct Vertex
 struct Volume
 {
     uint8_t m_auUnk000[0x150];
-    Vertex m_akVertices[8];  // 0x150
+    Vertex kCachedVertices[8];  // 0x150
 };
 
 // Tests whether every vertex is inside all active planes.  src: reasoned name
 bool BSOcclusionBox_CompletelyWithinFrustum(Volume* pVolume, PlaneSet* aPlanes)
 {
-    uint32_t uiMask = aPlanes->m_uiMask;
+    uint32_t uiMask = aPlanes->m_uiActivePlanes;
     for (int i = 0; i < 6; ++i)
     {
         if ((uiMask & (1u << i)) == 0)
             continue;
 
-        const Plane& plane = aPlanes->m_akPlanes[i];
+        const Plane& plane = aPlanes->m_akCullingPlanes[i];
         for (int j = 0; j < 8; ++j)
         {
-            const Vertex& vertex = pVolume->m_akVertices[j];
-            float fDot = plane.m_fX * vertex.m_fX + plane.m_fY * vertex.m_fY +
-                         plane.m_fZ * vertex.m_fZ - plane.m_fW;
+            const Vertex& vertex = pVolume->kCachedVertices[j];
+            float fDot = plane.m_kNormal_x * vertex.m_fX + plane.m_kNormal_y * vertex.m_fY +
+                         plane.m_kNormal_z * vertex.m_fZ - plane.m_fConstant;
             if (fDot < 0.0f)
                 return false;
         }

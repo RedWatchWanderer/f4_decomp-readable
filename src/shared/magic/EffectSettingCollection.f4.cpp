@@ -24,18 +24,18 @@ public:
 class EffectSetting : public TESForm {
 public:
     char baseData[0x68];
-    unsigned flags;
-    float baseCost;
-    TESForm* associatedItem;
-    ActorValueInfo *associatedSkill, *resistVariable;
+    unsigned data_iFlags;
+    float data_fBaseCost;
+    TESForm* data_pAssociatedForm;
+    ActorValueInfo *data_pAssociatedSkill, *data_pResistVariable;
     char effectData[0x3c];
-    float secondaryAVWeight;
+    float data_fSecondaryAVWeight;
     char archetypeData[8];
-    ActorValueInfo *primaryAV;
+    ActorValueInfo *data_pPrimaryAV;
     char artData[0x10];
-    MagicSystem::CastingType castingType;
-    MagicSystem::Delivery delivery;
-    ActorValueInfo *secondaryAV;
+    MagicSystem::CastingType data_eCastingType;
+    MagicSystem::Delivery data_eDelivery;
+    ActorValueInfo *data_pSecondaryAV;
     char remaining[0xb0];
     EffectSetting();
     static void *operator new(size_t size) {
@@ -64,17 +64,17 @@ EffectSetting *EffectSettingCollection::CreateDefaultEffect(unsigned aiFormID, c
     EffectSetting *psettings = new EffectSetting;
     psettings->table->SetFormID(psettings, aiFormID, true);
     psettings->table->SetEditorID(psettings, acEditorID);
-    psettings->flags = aiFlags;
+    psettings->data_iFlags = aiFlags;
     EffectSetting_SetEffectName(psettings, apEffectName);
-    psettings->baseCost = afBaseCost;
-    psettings->primaryAV = apPrimaryAV;
-    psettings->secondaryAV = apSecondaryAV;
-    psettings->secondaryAVWeight = apSecondaryAV ? afSecondaryAVWeight : 0.0f;
-    psettings->associatedSkill = apAssociatedSkill;
-    psettings->resistVariable = apResistVariable;
+    psettings->data_fBaseCost = afBaseCost;
+    psettings->data_pPrimaryAV = apPrimaryAV;
+    psettings->data_pSecondaryAV = apSecondaryAV;
+    psettings->data_fSecondaryAVWeight = apSecondaryAV ? afSecondaryAVWeight : 0.0f;
+    psettings->data_pAssociatedSkill = apAssociatedSkill;
+    psettings->data_pResistVariable = apResistVariable;
     EffectSetting_SetEffectArchetype(psettings, aiEffectArchetype);
-    psettings->castingType = aeCastingType;
-    psettings->delivery = aeDelivery;
+    psettings->data_eCastingType = aeCastingType;
+    psettings->data_eDelivery = aeDelivery;
     TESDataHandler_AddFormToDataHandler(BSTSingletonSDMBase_pinstanceS_TESDataHandler, psettings);
     return psettings;
 }

@@ -35,7 +35,7 @@ public:
     virtual void DeleteThis();
     long refCount;
     char objectState[252];
-    unsigned __int64 flags;
+    unsigned __int64 m_uFlags;
     char children[48];
     static void *operator new(size_t size) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -89,10 +89,10 @@ void Moon::Init(NiNode *apSkyRoot)
     SkyObject_InitSkyObj(this, apSkyRoot);
     spMoonNode = new NiNode(0);
     spShadowNode = new NiNode(0);
-    spMoonNode.ptr->flags |= 2;
-    spShadowNode.ptr->flags |= 2;
+    spMoonNode.ptr->m_uFlags |= 2;
+    spShadowNode.ptr->m_uFlags |= 2;
     spMoonBaseNode = new NiBillboardNode();
-    spMoonBaseNode.ptr->flags |= 2;
+    spMoonBaseNode.ptr->m_uFlags |= 2;
     spMoonBaseNode.ptr->SetMode(4);
     spRoot.ptr->AttachChild(spMoonBaseNode.ptr);
     spMoonBaseNode.ptr->AttachChild(spShadowNode.ptr);
@@ -253,7 +253,7 @@ class Sky {
 public:
     static Sky *GetInstance();
     char weatherState[0x36c];
-    int mode;
+    int eMode;
 };
 
 class BSShaderManager {
@@ -359,7 +359,7 @@ void Moon::RecreateGeometry() {
         spAlpha->SetNoSorter(true);
         moon->AttachProperty(spAlpha);
     }
-    if (Sky::GetInstance()->mode == 3 || Sky::GetInstance()->mode == 2) {
+    if (Sky::GetInstance()->eMode == 3 || Sky::GetInstance()->eMode == 2) {
         BSShaderProperty *sp = spShadowMesh->spShaderProperty;
         NiPointer<NiTexture> spTex(0);
         BSShaderManager::GetTexture("Textures\\Sky\\MoonShadow.dds", true, spTex, false, false, false);

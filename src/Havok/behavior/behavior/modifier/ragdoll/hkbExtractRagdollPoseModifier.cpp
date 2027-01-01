@@ -71,23 +71,23 @@ struct hkbExtractRagdollPoseModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0x7];
-    unsigned short m58; // +0x58
-    unsigned short m5a; // +0x5a
-    unsigned short m5c; // +0x5c
-    unsigned char m5e; // +0x5e
+    unsigned short m_poseMatchingBone0; // +0x58
+    unsigned short m_poseMatchingBone1; // +0x5a
+    unsigned short m_poseMatchingBone2; // +0x5c
+    unsigned char m_enableComputeWorldFromModel; // +0x5e
 };
 
 struct Object2
 {
     uint8_t pad0[0x50];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0x7];
-    unsigned short m58; // +0x58
-    unsigned short m5a; // +0x5a
-    unsigned short m5c; // +0x5c
-    unsigned char m5e; // +0x5e
+    unsigned short m_poseMatchingBone0; // +0x58
+    unsigned short m_poseMatchingBone1; // +0x5a
+    unsigned short m_poseMatchingBone2; // +0x5c
+    unsigned char m_enableComputeWorldFromModel; // +0x5e
 };
 
 extern unsigned char hkbModifier_vftable[];
@@ -98,12 +98,12 @@ void* hkbExtractRagdollPoseModifier_ctor(hkbExtractRagdollPoseModifier* apArg1, 
 {
     hkbNode_ctor(apArg1, mod);
     apArg1->m0 = hkbModifier_vftable;
-    apArg1->m50 = mod->m50;
+    apArg1->m_enable = mod->m_enable;
     apArg1->m0 = hkbExtractRagdollPoseModifier_vftable;
-    apArg1->m58 = mod->m58;
-    apArg1->m5a = mod->m5a;
-    apArg1->m5c = mod->m5c;
-    apArg1->m5e = mod->m5e;
+    apArg1->m_poseMatchingBone0 = mod->m_poseMatchingBone0;
+    apArg1->m_poseMatchingBone1 = mod->m_poseMatchingBone1;
+    apArg1->m_poseMatchingBone2 = mod->m_poseMatchingBone2;
+    apArg1->m_enableComputeWorldFromModel = mod->m_enableComputeWorldFromModel;
     return apArg1;
 }
 }   // namespace ns_hkbExtractRagdollPoseModifier_ctor_2

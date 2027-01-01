@@ -28,12 +28,12 @@ protected:
 
 struct DisplaySnapshot {
     unsigned char Header[0x28];
-    uintptr_t TaggedEntries[72];
+    uintptr_t pData[72];
 };
 
 struct EntryPage {
     unsigned char Header[0x28];
-    const DisplaySnapshot* pDisplaySnapshot;
+    const DisplaySnapshot* pDisplaySnapshotPage;
     unsigned char Reserved[8];
     Entry Entries[72];
 };
@@ -41,7 +41,7 @@ struct EntryPage {
 inline const EntryData* Entry::GetDisplayData() const {
     const EntryPage* page = reinterpret_cast<const EntryPage*>(reinterpret_cast<uintptr_t>(this) & ~uintptr_t(4095));
     const unsigned index = static_cast<unsigned>(this - page->Entries);
-    return reinterpret_cast<const EntryData*>(page->pDisplaySnapshot->TaggedEntries[index] & ~uintptr_t(1));
+    return reinterpret_cast<const EntryData*>(page->pDisplaySnapshotPage->pData[index] & ~uintptr_t(1));
 }
 }  // namespace ContextImpl
 
@@ -189,7 +189,7 @@ protected:
     unsigned char NodeLinks[0x10];
     TreeCacheRoot* pRoot;
     TreeNode* pNode;
-    Renderer2DImpl* pRenderer;
+    Renderer2DImpl* pRenderer2D;
     unsigned char NodeState[0x1a];
     unsigned short Flags;
     unsigned char BoundsState[0x24];
@@ -233,7 +233,7 @@ private:
 
     const TreeText* GetTreeText() const { return static_cast<const TreeText*>(pNode); }
 
-    void* pTextState;
+    void* pNextNoBatch;
     TextMeshProvider MeshProvider;
 };
 
@@ -257,7 +257,7 @@ TextMeshProvider* TreeCacheText::CreateMeshProvider() {
         if (Flags & PartOfScale9)
             meshFlags |= MeshGenScale9;
 
-        MeshProvider.CreateMeshData(layout, pRenderer, M, m4, vp, meshFlags);
+        MeshProvider.CreateMeshData(layout, pRenderer2D, M, m4, vp, meshFlags);
     }
 
     if (MeshProvider.IsCreated())

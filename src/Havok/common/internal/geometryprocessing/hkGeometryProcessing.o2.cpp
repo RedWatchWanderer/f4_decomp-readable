@@ -234,11 +234,11 @@ static __forceinline EdgeProjection projectOntoEdge(hkVector4fParameter start, h
 struct TJunctionsQuery
 {
     bool m_found;
-    hkSimdFloat32 m_toleranceSquared;
+    hkSimdFloat32 m_distanceSq;
     hkGeometry& m_geometry;
     hkgpIndexedMeshDefinitions::Edge m_edge;
-    int m_vertexIndices[3];
-    hkVector4f m_vertices[3];
+    int m_verticesIndex[3];
+    hkVector4f m_verticesPosition[3];
 
     __forceinline bool processLeaf(const hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext& leaf)
     {
@@ -247,19 +247,19 @@ struct TJunctionsQuery
         }
 
         const int vertexIndex = leaf.m_node->m_data;
-        if (vertexIndex == m_vertexIndices[0] || vertexIndex == m_vertexIndices[1] ||
-            vertexIndex == m_vertexIndices[2]) {
+        if (vertexIndex == m_verticesIndex[0] || vertexIndex == m_verticesIndex[1] ||
+            vertexIndex == m_verticesIndex[2]) {
             return true;
         }
 
-        const hkVector4f start = m_vertices[0];
-        const hkVector4f& end = m_vertices[1];
+        const hkVector4f start = m_verticesPosition[0];
+        const hkVector4f& end = m_verticesPosition[1];
         const hkVector4f vertex = m_geometry.m_vertices[vertexIndex];
         const EdgeProjection projection = projectOntoEdge(start, end, vertex);
         const hkVector4f& closest = projection.m_closest;
         const hkSimdFloat32& distanceSquared = projection.m_distanceSquared;
 
-        const hkSimdFloat32 toleranceSquared = m_toleranceSquared;
+        const hkSimdFloat32 toleranceSquared = m_distanceSq;
         if (distanceSquared.isGreater(toleranceSquared) ||
             closest.distanceToSquared(start).isLessEqual(toleranceSquared) ||
             closest.distanceToSquared(end).isLessEqual(toleranceSquared)) {
@@ -269,11 +269,11 @@ struct TJunctionsQuery
         hkGeometry::Triangle& second = m_geometry.m_triangles.expandOne();
         hkGeometry::Triangle& first = m_geometry.m_triangles[m_edge.m_triangle->m_index];
         second = first;
-        second.m_a = m_vertexIndices[1];
-        second.m_b = m_vertexIndices[2];
+        second.m_a = m_verticesIndex[1];
+        second.m_b = m_verticesIndex[2];
         second.m_c = vertexIndex;
-        first.m_a = m_vertexIndices[2];
-        first.m_b = m_vertexIndices[0];
+        first.m_a = m_verticesIndex[2];
+        first.m_b = m_verticesIndex[0];
         first.m_c = vertexIndex;
         m_found = true;
         return false;

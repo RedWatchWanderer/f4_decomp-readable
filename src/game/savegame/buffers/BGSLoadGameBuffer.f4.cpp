@@ -48,24 +48,24 @@ public:
     template <class T>
     void LoadData(T& arData)
     {
-        arData = *(m_pBuffer + m_uiPosition);
-        m_uiPosition += sizeof(T);
+        arData = *(Buffer_pBuffer + iBufferPosition);
+        iBufferPosition += sizeof(T);
     }
 
     void LoadData(void* apData, unsigned auiSize)
     {
-        memcpy(apData, m_pBuffer + m_uiPosition, auiSize);
-        m_uiPosition += auiSize;
+        memcpy(apData, Buffer_pBuffer + iBufferPosition, auiSize);
+        iBufferPosition += auiSize;
     }
 
     char* LoadStringA(char* apString);
 
-    char* m_pBuffer;
+    char* Buffer_pBuffer;
     uint64_t Buffer_pScrapHeap;
     uint32_t Buffer_uiSize;
     uint32_t unk1C;
     uint32_t iBufferSize;
-    uint32_t m_uiPosition;
+    uint32_t iBufferPosition;
 };
 
 // src: PC_PDB_2019 0x140d06c40

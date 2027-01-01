@@ -157,15 +157,15 @@ class BSNavmeshObstacleData {
     char header[0x20];
     NiPoint3 position;
     char obstacleShape[0x70 - 0x2c];
-    NiMatrix3 rotation;
+    NiMatrix3 Orientation;
     char localBounds[0x20];
-    __declspec(align(16)) NiPoint3A boundMin, boundMax;
+    __declspec(align(16)) NiPoint3A BoxMin, BoxMax;
 };
 namespace BSNavmeshMath {
 struct OrientedBoundingBox {
-    OrientedBoundingBox() { transform.m_fScale = 1.0f; }
-    NiTransform transform;
-    NiPoint3 min, max;
+    OrientedBoundingBox() { Transform.m_fScale = 1.0f; }
+    NiTransform Transform;
+    NiPoint3 MinLocalPos, MaxLocalPos;
     bool Contains2D(const NiPoint3 &arPoint) const;
 };
 }
@@ -184,9 +184,9 @@ class BSNavmeshObstacleCutter {
 };
 
 struct BSNavmeshObstacleCutter::Plane {
-    NiPoint3 normal;
-    float distance;
-    float Distance(const NiPoint3 &p) const { return normal.Dot(p) - distance; }
+    NiPoint3 Normal;
+    float fDistance;
+    float Distance(const NiPoint3 &p) const { return Normal.Dot(p) - fDistance; }
     bool GetIntersection(const Segment &arSegment, NiPoint3 &arOutIntersection) const;
 };
 
@@ -195,14 +195,14 @@ bool BSNavmeshObstacleCutter::ClipTriangle(BSNavmesh &arNavmesh, unsigned short 
                                            const Plane &arPlane) {
     bool btriangleWasClipped = false;
     BSNavmeshMath::OrientedBoundingBox obb;
-    const NiMatrix3 &rotation = spObstacle->rotation;
-    CopyRow(obb.transform.m_Rotate.m_pEntry[0], rotation.m_pEntry[0]);
-    CopyRow(obb.transform.m_Rotate.m_pEntry[1], rotation.m_pEntry[1]);
-    CopyRow(obb.transform.m_Rotate.m_pEntry[2], rotation.m_pEntry[2]);
-    obb.transform.m_Translate = spObstacle->position;
-    obb.transform.m_fScale = 1.0f;
-    obb.min = PointFromVector(_mm_sub_ps(AsVector(spObstacle->boundMin), AsVector(Margin(0.1f))));
-    obb.max = PointFromVector(_mm_add_ps(AsVector(spObstacle->boundMax), AsVector(Margin(0.1f))));
+    const NiMatrix3 &rotation = spObstacle->Orientation;
+    CopyRow(obb.Transform.m_Rotate.m_pEntry[0], rotation.m_pEntry[0]);
+    CopyRow(obb.Transform.m_Rotate.m_pEntry[1], rotation.m_pEntry[1]);
+    CopyRow(obb.Transform.m_Rotate.m_pEntry[2], rotation.m_pEntry[2]);
+    obb.Transform.m_Translate = spObstacle->position;
+    obb.Transform.m_fScale = 1.0f;
+    obb.MinLocalPos = PointFromVector(_mm_sub_ps(AsVector(spObstacle->BoxMin), AsVector(Margin(0.1f))));
+    obb.MaxLocalPos = PointFromVector(_mm_add_ps(AsVector(spObstacle->BoxMax), AsVector(Margin(0.1f))));
 
     const BSNavmeshTriangle &tri = arNavmesh.Triangles[ausTriIndex];
     unsigned short first = tri.Vertices[0], second = tri.Vertices[1], third = tri.Vertices[2];

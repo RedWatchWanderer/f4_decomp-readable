@@ -80,10 +80,10 @@ static inline void CopyTransform(NiTransform &dest, const NiTransform &src) {
 
 class NiCamera;
 struct NiUpdateData {
-    float time;
-    NiCamera* camera;
-    unsigned flags, renderObjects, fadeNodeDepth;
-    NiUpdateData() : time(0.0f), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
+    float fTime;
+    NiCamera* pCamera;
+    unsigned Flags, RenderObjects, FadeNodeDepth;
+    NiUpdateData() : fTime(0.0f), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 };
 class NiNode;
 class NiAVObject {
@@ -93,8 +93,8 @@ class NiAVObject {
         void (*UpdateTransforms)(NiAVObject *, NiUpdateData &);
     } *methods;
     char objectData[0x20];
-    NiNode *parent;
-    NiTransform local, world;
+    NiNode *m_pkParent;
+    NiTransform m_kLocal, m_kWorld;
 };
 class NiNode : public NiAVObject {};
 // The primary table holds the two view queries and the visibility test.
@@ -144,8 +144,8 @@ void MuzzleFlash::Position3D(TESObjectREFR *apParentRef, bool abUpdateWorld) {
             NiTransform kplayerInvTransform;
             kplayerInvTransform.m_fScale = 1.0f;
             if (root) {
-                TransposePairs pairs = TransposePairs::Load(root->world);
-                NiNode *parent = spAVObject->parent;
+                TransposePairs pairs = TransposePairs::Load(root->m_kWorld);
+                NiNode *parent = spAVObject->m_pkParent;
                 InvertTransform(kplayerInvTransform, pairs);
                 if (root != parent) {
                     if (parent)
@@ -153,17 +153,17 @@ void MuzzleFlash::Position3D(TESObjectREFR *apParentRef, bool abUpdateWorld) {
                     TaskQueueInterface_pInstance->QueueNodeAttach(spAVObject, root, true, false);
                 }
             }
-            CopyTransform(transform, kplayerInvTransform * spFireNode->world);
+            CopyTransform(transform, kplayerInvTransform * spFireNode->m_kWorld);
         } else {
-            CopyTransform(transform, spFireNode->world);
+            CopyTransform(transform, spFireNode->m_kWorld);
             NiNode *node = apParentRef->pParentCell->DynamicNode();
-            if (node && node != spAVObject->parent) {
+            if (node && node != spAVObject->m_pkParent) {
                 BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->RegisterDynamicObject(spAVObject);
                 TaskQueueInterface_pInstance->QueueNodeAttach(spAVObject, node, true, false);
             }
         }
         NiAVObject *object = spAVObject;
-        CopyTransform(object->local, transform);
+        CopyTransform(object->m_kLocal, transform);
         if (abUpdateWorld) {
             NiUpdateData UpdateData;
             object->methods->UpdateTransforms(object, UpdateData);

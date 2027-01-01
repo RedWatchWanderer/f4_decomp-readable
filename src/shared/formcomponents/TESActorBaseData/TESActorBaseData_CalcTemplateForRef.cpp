@@ -174,17 +174,17 @@ public:
 // Which object mods an instance gets.
 struct INSTANCE_FILTER
 {
-    INSTANCE_FILTER() : uiLevel(0), bLegendary(false), bForced(false), bPlayerCreated(false) {}
+    INSTANCE_FILTER() : uiLevelOverride(0), cTierStartLevel(false), cAltLevelsPerTier(false), bEpic(false) {}
 
     const INSTANCE_FILTER& operator=(const INSTANCE_FILTER& arFilter);
 
-    bool IsEmpty() const { return uiLevel == 0 && !bLegendary && !bForced && keywordsA.size == 0; }
+    bool IsEmpty() const { return uiLevelOverride == 0 && !cTierStartLevel && !cAltLevelsPerTier && KeywordChanceA.size == 0; }
 
-    uint32_t uiLevel;
-    bool bLegendary;
-    bool bForced;
-    bool bPlayerCreated;
-    BSScrapArray<BGSKeyword*> keywordsA;
+    uint32_t uiLevelOverride;
+    bool cTierStartLevel;
+    bool cAltLevelsPerTier;
+    bool bEpic;
+    BSScrapArray<BGSKeyword*> KeywordChanceA;
 };
 
 class TESForm;
@@ -241,7 +241,7 @@ public:
     bool RemoveExtra(unsigned char aeType);
 
     BSExtraData* pHead;
-    void* pTail;
+    void* ppTail;
     void* pFlags;
 };
 
@@ -260,14 +260,14 @@ class ExtraDataList
 public:
     bool RemoveExtra(unsigned char aeType)
     {
-        BSAutoWriteLock kLock(&extraRWLock);
-        return extraData.RemoveExtra(aeType);
+        BSAutoWriteLock kLock(&ExtraRWLock);
+        return ExtraData.RemoveExtra(aeType);
     }
 
     uint32_t uiRefCount;
     uint32_t unk04;
-    BaseExtraList extraData;
-    BSReadWriteLock extraRWLock;
+    BaseExtraList ExtraData;
+    BSReadWriteLock ExtraRWLock;
 };
 
 // src: PC_PDB_2019 (bases and fields of the shared layout; virtual slots 74 to 192 in the game's order)
@@ -428,7 +428,7 @@ public:
     void SwitchRace(TESRace* apRace, bool abPlayerRace, bool abUpdateAllActors);
     void ClearCachedActorValues(bool abAll);
 
-    uint64_t unk110, unk118, unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178, unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8, unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238, unk240, unk248, unk250, unk258, unk260, unk268, unk270, unk278, unk280, unk288, unk290, unk298, unk2a0, unk2a8, unk2b0, unk2b8, unk2c0, unk2c8, unk2d0, unk2d8, unk2e0, unk2e8, unk2f0, unk2f8;
+    uint64_t unk110, pPostUpdateDispelList, unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178, unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8, unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238, unk240, unk248, unk250, unk258, unk260, unk268, unk270, unk278, unk280, unk288, unk290, unk298, unk2a0, unk2a8, unk2b0, unk2b8, unk2c0, unk2c8, unk2d0, unk2d8, unk2e0, unk2e8, pEditorLocForm, pEditorLocation;
     AIProcess* pCurrentProcess;   // 300
 };
 
@@ -749,9 +749,9 @@ public:
 class TESNPC : public TESActorBase
 {
 public:
-    uint64_t unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060;
+    uint64_t unk020, unk028, unk030, ObjectTemplate_ItemA_pBuffer, unk040, unk048, unk050, PreviewTransform_pTransform, SoundTagComponent;
     TESActorBaseData kActorBaseData;   // 068
-    uint64_t unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178, unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0;
+    uint64_t unk0d0, pContainerObjectsA, unk0e0, unk0e8, pSpellData, unk0f8, unk100, unk108, AIPackList_listPackages_m_item, AIPackList_listPackages_m_pkNext, unk120, strFullName, unk130, unk138, pData, unk148, pFormSkin, unk158, unk160, pKeywordsA, unk170, unk178, spAttackDataMap, unk188, pPerksA, unk198, unk1a0, pProperties, unk1b0;
     TESRace* pFormRace;   // 1b8
 };
 

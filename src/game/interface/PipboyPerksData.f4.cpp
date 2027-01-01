@@ -159,9 +159,9 @@ class PipboyPerksData : public PipboyDataGroup, public BSTEventSink<PerkValueEve
 public:
     virtual void Populate(bool abForce);
 
-    PipboyArray* pPerksArray;           // a0
-    BSTArray<const BGSPerk*> PerkA;     // a8
-    BSTArray<const BGSPerk*> RankA;     // c0
+    PipboyArray* rPerkChains;           // a0
+    BSTArray<const BGSPerk*> PerkChainRoots;     // a8
+    BSTArray<const BGSPerk*> PerksArray;     // c0
 };
 
 // Adds each perk the player can see to the Pip-Boy perk data.
@@ -180,9 +180,9 @@ void PipboyPerksData::Populate(bool)
 {
     TaskScope kScope(0x42);
     pPlayer_2->PerkValueChangedSource.RegisterSink(this);
-    pPerksArray->Clear();
-    PerkA.Clear();
-    RankA.Clear();
+    rPerkChains->Clear();
+    PerkChainRoots.Clear();
+    PerksArray.Clear();
     BSTScrapSet<const BGSPerk*> processedPerkChainRoots;
     {
         AddPerkFunctor kFunctor(processedPerkChainRoots, this);
@@ -207,9 +207,9 @@ class BGSPerk : public TESForm {
     void* strFullName;
     TESDescription description;
     void* iconComponent;
-    const char* iconPath;
+    const char* TextureName;
     struct PerkData {
-        char trait, level, numRanks, playable, hidden;
+        char bTrait, cLevel, cNumRanks, bPlayable, bHidden;
     } Data;
     TESConditionItem* PerkConditions;
     BSTArray<void*, BSTArrayHeapAllocator> PerkEntries;
@@ -265,19 +265,19 @@ PipboyPrimitiveValue<unsigned>* PipboyObject_CreateMember_unsigned_int(PipboyObj
 }
 extern PipboyPrimitiveValue<bool>& PipboyObject_CreateMember_bool_PipboyInventoryData(PipboyObject*, const BSFixedString&, const bool&);
 extern PipboyArray& PipboyObject_CreateMember_PipboyArray(PipboyObject*, const BSFixedString&);
-struct PerkDescription;
-extern void TESDescription_GetDescription(const TESDescription*, PerkDescription*, const TESForm*);
-extern bool BSStringT_char_1_DynamicMemoryManagementPol_Set(PerkDescription*, const char*, unsigned __int64);
-extern PipboyPrimitiveValue<PerkDescription>& PipboyObject_CreateMember_BSStringT_char_1_DynamicMemoryManagementPol(PipboyObject*, const BSFixedString&,
-                                                            const PerkDescription&);
-struct PerkDescription {
+struct BSStringT_char_1;
+extern void TESDescription_GetDescription(const TESDescription*, BSStringT_char_1*, const TESForm*);
+extern bool BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT_char_1*, const char*, unsigned __int64);
+extern PipboyPrimitiveValue<BSStringT_char_1>& PipboyObject_CreateMember_BSStringT_char_1_DynamicMemoryManagementPol(PipboyObject*, const BSFixedString&,
+                                                            const BSStringT_char_1&);
+struct BSStringT_char_1 {
     char* pString;
     unsigned short sLen, sMaxLen;
-    PerkDescription() : pString(0), sLen(0), sMaxLen(0) {}
-    explicit PerkDescription(const char* text) : pString(0), sLen(0), sMaxLen(0) {
+    BSStringT_char_1() : pString(0), sLen(0), sMaxLen(0) {}
+    explicit BSStringT_char_1(const char* text) : pString(0), sLen(0), sMaxLen(0) {
         BSStringT_char_1_DynamicMemoryManagementPol_Set(this, text, 0);
     }
-    ~PerkDescription() {
+    ~BSStringT_char_1() {
         char* buffer = pString;
         if (buffer) {
             MemoryManager::Instance().Deallocate(buffer, false);
@@ -333,7 +333,7 @@ static inline void appendPerk(BSTArray<T, BSTArrayHeapAllocator>& array, T const
 }
 static inline bool testFormFlag(unsigned flags, unsigned bit) { return ((flags >> bit) & 1) != 0; }
 struct PerkVisitor {
-    PerkSet& visited;
+    PerkSet& processedPerkChainRoots;
     PipboyPerksData* data;
     unsigned operator()(BGSPerk* apForm) const;
 };
@@ -347,7 +347,7 @@ unsigned PerkVisitor::operator()(BGSPerk* apForm) const {
     unsigned rankCount = 0;
     const BGSPerk* prootPerk = 0;
     BGSPerk* next = apForm->pNextPerk;
-    while (next && next->Data.level > apForm->Data.level)
+    while (next && next->Data.cLevel > apForm->Data.cLevel)
         next = next->pNextPerk;
     if (next) {
         // A rank chain closes when the walk returns to its first perk.
@@ -364,7 +364,7 @@ unsigned PerkVisitor::operator()(BGSPerk* apForm) const {
     } else {
         prootPerk = apForm;
         highestPlayerPerkRank = Actor_GetPerkRank(pPlayer_2, apForm);
-        rankCount = static_cast<unsigned char>(apForm->Data.numRanks);
+        rankCount = static_cast<unsigned char>(apForm->Data.cNumRanks);
     }
 
     PipboyObject* rperkChainObject;
@@ -372,7 +372,7 @@ unsigned PerkVisitor::operator()(BGSPerk* apForm) const {
     ActorValueInfo* pSPECIALInfo;
     {
         const unsigned maxPerkRank = rankCount;
-        if (!prootPerk || !maxPerkRank || prootPerk->Data.hidden || visited.contains(prootPerk) ||
+        if (!prootPerk || !maxPerkRank || prootPerk->Data.bHidden || processedPerkChainRoots.contains(prootPerk) ||
             !BGSPerk_IsPerkAttainable(prootPerk, pPlayer_2))
             return true;
         rperkChainObject = &PipboyArray_CreateElement_PipboyObject(&data->rPerkChains);
@@ -393,15 +393,15 @@ unsigned PerkVisitor::operator()(BGSPerk* apForm) const {
     const BGSPerk* current = prootPerk;
     for (unsigned rank = 0; rank < rankCount && current; ++rank) {
         PipboyObject& entry = PipboyArray_CreateElement_PipboyObject(&rperksArray);
-        PerkDescription description;
+        BSStringT_char_1 description;
         TESDescription_GetDescription(&current->description, &description, 0);
         PipboyObject_CreateMember_BSStringT_char_1_DynamicMemoryManagementPol(&entry, PipboyPerksData_PerkDescriptionKeySC,
-                      PerkDescription(description.pString ? description.pString : ""));
+                      BSStringT_char_1(description.pString ? description.pString : ""));
         appendPerk(data->PerksArray, &entry, false);
         if (current->pNextPerk)
             current = current->pNextPerk;
     }
-    BSTBTreePolicy_SetAtImpl_BGSPerk_BSTScrapSet(&visited, prootPerk, prootPerk);
+    BSTBTreePolicy_SetAtImpl_BGSPerk_BSTScrapSet(&processedPerkChainRoots, prootPerk, prootPerk);
     appendPerk(data->PerkChainRoots, prootPerk, true);
     return true;
 }

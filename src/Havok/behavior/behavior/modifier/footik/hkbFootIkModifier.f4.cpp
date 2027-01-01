@@ -163,23 +163,23 @@ struct FootIkElem90 {
     uint8_t unk60[0x30];
 };
 
-struct FootIkElem20 {
+struct hkbFootIkModifier_InternalLegData {
     uint8_t unk00[0x10];
-    hkBaseObject* m_unk10;
+    hkBaseObject* m_footIkSolver;
     uint8_t unk18[0x08];
 };
 
 class hkbFootIkModifier : public hkbNode {
 public:
     virtual ~hkbFootIkModifier();
-    hkObjArray<FootIkElem90> m_unk88;    // +0x88
+    hkObjArray<FootIkElem90> m_legs;    // +0x88
     uint8_t unk98[0x30];                 // +0x98
-    hkPodArray<FootIkElem20> m_unkC8;    // +0xc8
+    hkPodArray<hkbFootIkModifier_InternalLegData> m_internalLegData;    // +0xc8
 };
 
 hkbFootIkModifier::~hkbFootIkModifier() {
-    for (int32_t i = 0; i < m_unkC8.m_size; ++i) {
-        delete m_unkC8.m_data[i].m_unk10;
+    for (int32_t i = 0; i < m_internalLegData.m_size; ++i) {
+        delete m_internalLegData.m_data[i].m_footIkSolver;
     }
 }
 }   // namespace ns_hkbFootIkModifier_dtor

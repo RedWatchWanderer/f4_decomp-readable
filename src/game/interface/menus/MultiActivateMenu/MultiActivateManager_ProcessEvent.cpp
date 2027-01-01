@@ -113,20 +113,20 @@ template <class T>
 class BSTArrayIterator
 {
 public:
-    BSTArrayIterator() : pItem(0) {}
-    BSTArrayIterator(T* item) : pItem(item) {}
-    BSTArrayIterator(const BSTArrayIterator& other) : pItem(other.pItem) {}
-    BSTArrayIterator& operator=(const BSTArrayIterator& other) { if (this != &other) pItem = other.pItem; return *this; }
+    BSTArrayIterator() : pCurrent(0) {}
+    BSTArrayIterator(T* item) : pCurrent(item) {}
+    BSTArrayIterator(const BSTArrayIterator& other) : pCurrent(other.pCurrent) {}
+    BSTArrayIterator& operator=(const BSTArrayIterator& other) { if (this != &other) pCurrent = other.pCurrent; return *this; }
     ~BSTArrayIterator() {}
-    T& operator*() const { return *pItem; }
+    T& operator*() const { return *pCurrent; }
     BSTArrayIterator& operator++()
     {
-        ++pItem;
+        ++pCurrent;
         return *this;
     }
-    bool operator!=(const BSTArrayIterator& other) const { return pItem != other.pItem; }
+    bool operator!=(const BSTArrayIterator& other) const { return pCurrent != other.pCurrent; }
 private:
-    T* pItem;
+    T* pCurrent;
 };
 
 // src: PC_PDB_2019 (class BSTSmallArrayHeapAllocatorCore, 16 bytes)
@@ -246,10 +246,10 @@ struct BSTOptional
     void Set(const T& arVal)
     {
         if (hasValue)
-            value = arVal;
+            AlignedBuffer = arVal;
         else
         {
-            value = arVal;
+            AlignedBuffer = arVal;
             hasValue = true;
         }
     }
@@ -258,7 +258,7 @@ struct BSTOptional
         if (hasValue)
             hasValue = false;
     }
-    T value;
+    T AlignedBuffer;
     bool hasValue;
 };
 
@@ -270,18 +270,18 @@ public:
     void BroadcastEvent();
     void SetValue(int val)
     {
-        BSAutoLock<BSSpinLock> autoLock(lock);
-        data.Set(val);
+        BSAutoLock<BSSpinLock> autoLock(DataLock);
+        OptionalValue.Set(val);
         BroadcastEvent();
     }
     void ClearValue()
     {
-        BSAutoLock<BSSpinLock> autoLock(lock);
-        data.Clear();
+        BSAutoLock<BSSpinLock> autoLock(DataLock);
+        OptionalValue.Clear();
         BroadcastEvent();
     }
-    BSTOptional<int> data;
-    BSSpinLock lock;
+    BSTOptional<int> OptionalValue;
+    BSSpinLock DataLock;
 };
 
 enum BSEventNotifyControl

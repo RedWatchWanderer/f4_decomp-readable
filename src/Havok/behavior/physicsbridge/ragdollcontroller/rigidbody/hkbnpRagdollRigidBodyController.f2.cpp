@@ -93,13 +93,13 @@ class hknpRagdollKeyFrameHierarchyController : public hknpRagdollController
 public:
     void reinitialize(int boneIndex);
 
-    hkArray<hknpRagdollKeyFrameHierarchyUtility::ControlData> uiUnknown40;  // meaning unknown
-    hknpRagdoll* uiUnknown50;  // meaning unknown
-    hknpWorld* uiUnknown58;  // meaning unknown
-    hkReal uiUnknown60;  // meaning unknown
-    const int* uiUnknown68;  // meaning unknown
-    const float* uiUnknown70;  // meaning unknown
-    hkQsTransformf uiUnknown80;  // meaning unknown
+    hkArray<hknpRagdollKeyFrameHierarchyUtility::ControlData> m_controlDatas;  // meaning unknown
+    hknpRagdoll* m_ragdollControl_m_ragdoll;  // meaning unknown
+    hknpWorld* m_ragdollControl_m_rwWorld;  // meaning unknown
+    hkReal m_ragdollControl_m_deltaTime;  // meaning unknown
+    const int* m_ragdollControl_m_boneIndexToDataIndexMap;  // meaning unknown
+    const float* m_ragdollControl_m_boneWeights;  // meaning unknown
+    hkQsTransformf m_keyFrameData_m_worldFromRoot;  // meaning unknown
 };
 
 
@@ -118,7 +118,7 @@ void hkbnpRagdollRigidBodyController::driveToPose(hkbRagdollControllerData const
     {
         const int numBones = m_controller->uiUnknown10->uiUnknown40->uiUnknown28.getSize();
 
-        hkArray<hknpRagdollKeyFrameHierarchyUtility::ControlData>& controlDatas = m_controller->uiUnknown40;
+        hkArray<hknpRagdollKeyFrameHierarchyUtility::ControlData>& controlDatas = m_controller->m_controlDatas;
         controlDatas.clear();
         controlDatas.expandBy(data.m_numControlDatas);
         for (int i = 0; i < data.m_numControlDatas; i++)
@@ -126,8 +126,8 @@ void hkbnpRagdollRigidBodyController::driveToPose(hkbRagdollControllerData const
             controlDatas[i] = data.m_rigidBodyControlData[i].uiUnknown00;
         }
 
-        m_controller->uiUnknown68 = data.m_boneIndexToDataIndex;
-        m_controller->uiUnknown60 = deltaTime;
+        m_controller->m_ragdollControl_m_boneIndexToDataIndexMap = data.m_boneIndexToDataIndex;
+        m_controller->m_ragdollControl_m_deltaTime = deltaTime;
 
         hkArray<hkReal>& boneWeights = m_controller->uiUnknown30;
         for (int i = 0; i < boneWeights.getSize(); i++)
@@ -145,8 +145,8 @@ void hkbnpRagdollRigidBodyController::driveToPose(hkbRagdollControllerData const
         boneWeights.setDataUserFree(const_cast<hkReal*>(data.m_boneWeights), numBones, numBones);
 
         hknpRagdollKeyFrameHierarchyController* controller = m_controller;
-        controller->uiUnknown80 = *data.m_worldFromModel;
-        controller->uiUnknown60 = deltaTime;
+        controller->m_keyFrameData_m_worldFromRoot = *data.m_worldFromModel;
+        controller->m_ragdollControl_m_deltaTime = deltaTime;
         m_controller->UnknownVirtual04();
 
         m_controller->uiUnknown20._setDataUnchecked(nullptr, 0, 0);

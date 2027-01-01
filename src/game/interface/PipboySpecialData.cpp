@@ -110,14 +110,14 @@ struct PipboySpecialData {
     uint64_t rThrottleManager;  // 88
     uint64_t rRootValue;  // 90
     uint64_t unk98;  // 98
-    PipboyArray* inner;  // A0
+    PipboyArray* rSpecialsArray;  // A0
 
     void PipboySpecialData_DoClearData();
 };
 
 void PipboySpecialData::PipboySpecialData_DoClearData()
 {
-    inner->PipboyArray_Clear();
+    rSpecialsArray->PipboyArray_Clear();
 }
 }   // namespace ns_PipboySpecialData_DoClearData
 
@@ -353,10 +353,10 @@ public:
     virtual void MarkDirty();
 
 private:
-    unsigned int id;
-    bool dirtyToGame;
-    bool dirtyToCompanion;
-    PipboyValue* parent;
+    unsigned int uiId;
+    bool IsDirtyToGame;
+    bool IsDirtyToCompanion;
+    PipboyValue* pParentValue;
 };
 
 template <class T> class PipboyPrimitiveValue : public PipboyValue {
@@ -373,11 +373,11 @@ private:
     T value;
 };
 
-class PipboyMemberTable {
+class BSTHashMap_BSFixedString_PipboyValue_ptr_BSTDefaultScatterTable {
     struct Entry {
-        BSFixedString key;
-        PipboyValue* value;
-        Entry* next;
+        BSFixedString Key;
+        PipboyValue* Value;
+        Entry* pNext;
     };
 
     const Entry* Find(const BSFixedString& key) const
@@ -385,34 +385,34 @@ class PipboyMemberTable {
         unsigned int crc;
         BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(key.data()), 0);
         const Entry* result = nullptr;
-        if (entries) {
-            const Entry* entry = entries + (crc & (capacity - 1));
-            if (entry && entry->next) {
+        if (pTable) {
+            const Entry* entry = pTable + (crc & (uiSize - 1));
+            if (entry && entry->pNext) {
                 do {
-                    if (entry->key == key) {
+                    if (entry->Key == key) {
                         result = entry;
                         break;
                     }
-                    entry = entry->next;
-                } while (entry && entry != sentinel);
+                    entry = entry->pNext;
+                } while (entry && entry != pTerminator);
             }
         }
         return result;
     }
 
     unsigned char tableState[0xc];
-    unsigned int capacity;
-    unsigned int freeCount;
-    unsigned int lastFree;
-    const Entry* sentinel;
+    unsigned int uiSize;
+    unsigned int uiFree;
+    unsigned int uiLastFree;
+    const Entry* pTerminator;
     unsigned char allocatorState[8];
-    Entry* entries;
+    Entry* pTable;
 
 public:
     template <class T> bool GetAt(const BSFixedString& key, T*& value) const
     {
         if (const Entry* entry = Find(key)) {
-            value = static_cast<T*>(entry->value);
+            value = static_cast<T*>(entry->Value);
             return true;
         }
         return false;
@@ -424,12 +424,12 @@ public:
     template <class T> PipboyPrimitiveValue<T>* GetPrimitiveMember(const BSFixedString& key)
     {
         PipboyPrimitiveValue<T>* value = nullptr;
-        members.GetAt(key, value);
+        MemberMap.GetAt(key, value);
         return value;
     }
 
 private:
-    PipboyMemberTable members;
+    BSTHashMap_BSFixedString_PipboyValue_ptr_BSTDefaultScatterTable MemberMap;
 };
 
 class PipboySpecialData {
@@ -552,7 +552,7 @@ namespace ns_PipboySpecialData_lambda_4b061c22_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -564,11 +564,11 @@ bool PipboySpecialData_lambda_4b061c22_operator_call(void* context, Entry** aHan
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

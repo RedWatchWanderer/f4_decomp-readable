@@ -1304,12 +1304,12 @@ struct hknpShapeQueryInfo {
     const class hknpShape* m_parentShape;     // 0x10
     hknpShapeKeyPath m_shapeKeyPath;          // 0x18
     const hkTransformf* m_shapeToWorld;       // 0x20
-    const hknpShapeKeyMask* m_scalingInternals;           // 0x28
-    hkFloat32 m_scaledRadius;                 // 0x30
-    hkBool32 m_isScaled;                      // 0x34
+    const hknpShapeKeyMask* m_shapeKeyMask;           // 0x28
+    hkFloat32 m_shapeConvexRadius;                 // 0x30
+    hkBool32 m_shapeIsScaled;                      // 0x34
     hkUint64 m_pad38;                         // 0x38
-    hkVector4f m_scale;                       // 0x40
-    hkVector4f m_offset;                      // 0x50
+    hkVector4f m_shapeScale;                       // 0x40
+    hkVector4f m_shapeScaleOffset;                      // 0x50
 };
 
 struct hknpCollisionResult {
@@ -1355,7 +1355,7 @@ public:
     virtual int getNumHits() const = 0;                        // 0x28
     virtual const hknpCollisionResult* getHits() const = 0;    // 0x30
 
-    hkInt32 m_numHits;                        // 0x08
+    hkInt32 m_hints;                        // 0x08
     hkSimdFloat32 m_earlyOutThreshold;        // 0x10
 };
 
@@ -1366,22 +1366,22 @@ namespace hkcdGsk {
 
     struct GetClosestPointInput {
         hkTransformf m_aTb;                   // 0x00
-        hkUint32 m_enableGjk;                 // 0x40
+        hkUint32 m_handlePenetration;                 // 0x40
         hkUint32 m_pad44[3];                  // 0x44
-        hkSimdFloat32 m_maxDistance;          // 0x50
-        hkFloat32 m_tolerance;                // 0x60
+        hkSimdFloat32 m_coreCollisionTolerance;          // 0x50
+        hkFloat32 m_terminationGrowthRate;                // 0x60
         hkUint32 m_pad64[3];                  // 0x64
     };
 
     struct Cache {
-        hkUint8 m_data[4];                    // 0x00
-        hkUint8 m_gskFlags;                   // 0x04
+        hkUint8 m_vertexIds[4];                    // 0x00
+        hkUint8 m_dimAb;                   // 0x04
     };
 
     struct GetClosestPointOutput {
         hkSimdFloat32 m_distance;             // 0x00
         hkVector4f m_normalInA;               // 0x10
-        hkVector4f m_closestPointOnA;         // 0x20
+        hkVector4f m_pointAinA;         // 0x20
     };
 
     GetClosestPointStatus __cdecl getClosestPoint(
@@ -1585,8 +1585,8 @@ static __forceinline const hkcdVertex* scaleVerticesPtr(
         hkInt64 diff = reinterpret_cast<const char*>(dst) - reinterpret_cast<const char*>(src);
         do {
             hkVector4f v;
-            v.setMul(*src, info.m_scale);
-            v.add(info.m_offset);
+            v.setMul(*src, info.m_shapeScale);
+            v.add(info.m_shapeScaleOffset);
             reinterpret_cast<hkcdVertex*>(const_cast<char*>(reinterpret_cast<const char*>(src) + diff))->setXYZ_W(v, *src);
             ++src;
             --n;
@@ -1600,7 +1600,7 @@ static __forceinline void freeScaledVertices(
     int numVerts,
     const hknpShapeQueryInfo& info)
 {
-    if (info.m_isScaled) {
+    if (info.m_shapeIsScaled) {
         hkDeallocateStack<hkcdVertex>(const_cast<hkcdVertex*>(verts), numVerts);
     }
 }
@@ -1669,13 +1669,13 @@ void hknpCastShapeFuncs_castShapeConvex_hknpHybridBroadPhase(
     hkVector4f point; point.setZero();
     const hkcdVertex* targetVerts = targetShape->getVertices();
     hkSimdFloat32 startTolerance = byvalFromFloat(query.m_startFraction);
-    if (queryShapeInfo.m_isScaled) {
+    if (queryShapeInfo.m_shapeIsScaled) {
         queryVerts = scaleVerticesPtr(queryVerts, numQueryShapeVertices, queryShapeInfo);
-        queryShapeConvexRadius = queryShapeInfo.m_scaledRadius;
+        queryShapeConvexRadius = queryShapeInfo.m_shapeConvexRadius;
     }
-    if (targetShapeInfo.m_isScaled) {
+    if (targetShapeInfo.m_shapeIsScaled) {
         targetVerts = scaleVerticesPtr(targetVerts, numTargetShapeVertices, targetShapeInfo);
-        targetShapeConvexRadius = targetShapeInfo.m_scaledRadius;
+        targetShapeConvexRadius = targetShapeInfo.m_shapeConvexRadius;
     }
 
     int iterations = 0;
@@ -1689,14 +1689,14 @@ void hknpCastShapeFuncs_castShapeConvex_hknpHybridBroadPhase(
             }
         } else {
             hkcdGsk::GetClosestPointInput input;
-            input.m_maxDistance = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
+            input.m_coreCollisionTolerance = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
             input.m_aTb = curBToA;
-            input.m_enableGjk = 1;
-            input.m_tolerance = 1.4f;
+            input.m_handlePenetration = 1;
+            input.m_terminationGrowthRate = 1.4f;
 
             hkcdGsk::Cache cache;
-            *reinterpret_cast<hkUint32*>(cache.m_data) = 0;
-            cache.m_gskFlags = 0x41;
+            *reinterpret_cast<hkUint32*>(cache.m_vertexIds) = 0;
+            cache.m_dimAb = 0x41;
 
             hkcdGsk::GetClosestPointOutput result;
             hkcdGsk::GetClosestPointStatus st = hkcdGsk::getClosestPoint(
@@ -1708,7 +1708,7 @@ void hknpCastShapeFuncs_castShapeConvex_hknpHybridBroadPhase(
             if (st > 4 || dist >= distance) {
                 break;
             }
-            point.setSubMul(result.m_closestPointOnA, result.m_normalInA, radB);
+            point.setSubMul(result.m_pointAinA, result.m_normalInA, radB);
             normal.setNeg<4>(result.m_normalInA);
             distance = dist;
         }

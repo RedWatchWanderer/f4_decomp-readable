@@ -11524,10 +11524,10 @@ struct hkMonitorStream_local
 
 struct hclDualQuaternion
 {
-    hkVector4f m_real;
-    hkVector4f m_dual;
-    __forceinline const hkVector4f& getReal() const { return m_real; }
-    __forceinline const hkVector4f& getDual() const { return m_dual; }
+    hkVector4f m_nondualQuaternion;
+    hkVector4f m_dualQuaternion;
+    __forceinline const hkVector4f& getReal() const { return m_nondualQuaternion; }
+    __forceinline const hkVector4f& getDual() const { return m_dualQuaternion; }
 };
 
 struct hclSkinOperator
@@ -11577,36 +11577,36 @@ struct hclSkinningParameters
     const hkUint16* m_startInfluencePerVertex;
     unsigned char pad20[0x10];
     const char* m_bufferIn_m_positions_m_bufferStart;
-    hkUint32 m_numVertices;
-    hkUint8 m_inPosStride;
+    hkUint32 m_bufferIn_m_positions_m_numElements;
+    hkUint8 m_bufferIn_m_positions_m_stride;
     unsigned char pad3D[0x1B];
     const char* m_bufferIn_m_normals_m_bufferStart;
     unsigned char pad60[0x04];
-    hkUint8 m_inNormStride;
+    hkUint8 m_bufferIn_m_normals_m_stride;
     unsigned char pad65[0x0B];
     const char* m_bufferIn_m_tangents_m_bufferStart;
     unsigned char pad78[0x04];
-    hkUint8 m_inTanStride;
+    hkUint8 m_bufferIn_m_tangents_m_stride;
     unsigned char pad7D[0x0B];
     const char* m_bufferIn_m_biTangents_m_bufferStart;
     unsigned char pad90[0x04];
-    hkUint8 m_inBiTanStride;
+    hkUint8 m_bufferIn_m_biTangents_m_stride;
     unsigned char pad95[0xAB];
     char* m_bufferOut_m_positions_m_bufferStart;
     unsigned char pad148[0x04];
-    hkUint8 m_outPosStride;
+    hkUint8 m_bufferOut_m_positions_m_stride;
     unsigned char pad14D[0x1B];
     char* m_bufferOut_m_normals_m_bufferStart;
     unsigned char pad170[0x04];
-    hkUint8 m_outNormStride;
+    hkUint8 m_bufferOut_m_normals_m_stride;
     unsigned char pad175[0x0B];
     char* m_bufferOut_m_tangents_m_bufferStart;
     unsigned char pad188[0x04];
-    hkUint8 m_outTanStride;
+    hkUint8 m_bufferOut_m_tangents_m_stride;
     unsigned char pad18D[0x0B];
     char* m_bufferOut_m_biTangents_m_bufferStart;
     unsigned char pad1A0[0x04];
-    hkUint8 m_outBiTanStride;
+    hkUint8 m_bufferOut_m_biTangents_m_stride;
 };
 
 
@@ -11665,8 +11665,8 @@ struct DualQuaternionSkinning
             {
                 const hclDualQuaternion& dq0 = dualQuats[boneInfluence->m_boneIndex];
                 ++boneInfluence;
-                q0 = dq0.m_real;
-                q1 = dq0.m_dual;
+                q0 = dq0.m_nondualQuaternion;
+                q1 = dq0.m_dualQuaternion;
             }
             break;
         case 2:
@@ -11680,9 +11680,9 @@ struct DualQuaternionSkinning
                 hkSimdFloat32 w0 = weightToSimd(w0r, inv255);
                 hkSimdFloat32 w1 = weightToSimd(w1r, inv255);
                 hkVector4f r0, r1, d0, d1;
-                r0.setMul(dq0.m_real, w0); r1.setMul(dq1.m_real, w1);
+                r0.setMul(dq0.m_nondualQuaternion, w0); r1.setMul(dq1.m_nondualQuaternion, w1);
                 q0.setAdd(r0, r1);
-                d0.setMul(dq0.m_dual, w0); d1.setMul(dq1.m_dual, w1);
+                d0.setMul(dq0.m_dualQuaternion, w0); d1.setMul(dq1.m_dualQuaternion, w1);
                 q1.setAdd(d0, d1);
                 hkSimdFloat32 invLen = q0.lengthInverse<4>();
                 q0.mul(invLen);
@@ -11704,9 +11704,9 @@ struct DualQuaternionSkinning
                 hkSimdFloat32 w1 = weightToSimd(w1r, inv255);
                 hkSimdFloat32 w2 = weightToSimd(w2r, inv255);
                 hkVector4f r0, r1, r2, d0, d1, d2;
-                r0.setMul(dq0.m_real, w0); r1.setMul(dq1.m_real, w1); r2.setMul(dq2.m_real, w2);
+                r0.setMul(dq0.m_nondualQuaternion, w0); r1.setMul(dq1.m_nondualQuaternion, w1); r2.setMul(dq2.m_nondualQuaternion, w2);
                 q0.setAdd(r0, r1); q0.add(r2);
-                q1.setMul(dq0.m_dual, w0); q1.addMul(dq1.m_dual, w1); q1.addMul(dq2.m_dual, w2);
+                q1.setMul(dq0.m_dualQuaternion, w0); q1.addMul(dq1.m_dualQuaternion, w1); q1.addMul(dq2.m_dualQuaternion, w2);
                 hkSimdFloat32 invLen = q0.lengthInverse<4>();
                 q0.mul(invLen);
                 q1.mul(invLen);
@@ -11731,8 +11731,8 @@ struct DualQuaternionSkinning
                 hkSimdFloat32 w1 = weightToSimd(w1r, inv255);
                 hkSimdFloat32 w2 = weightToSimd(w2r, inv255);
                 hkSimdFloat32 w3 = weightToSimd(w3r, inv255);
-                q0.setMul(dq0.m_real, w0); q0.addMul(dq1.m_real, w1); q0.addMul(dq2.m_real, w2); q0.addMul(dq3.m_real, weightToSimd(w3r, inv255));
-                q1.setMul(dq0.m_dual, w0); q1.addMul(dq1.m_dual, w1); q1.addMul(dq2.m_dual, w2); q1.addMul(dq3.m_dual, w3);
+                q0.setMul(dq0.m_nondualQuaternion, w0); q0.addMul(dq1.m_nondualQuaternion, w1); q0.addMul(dq2.m_nondualQuaternion, w2); q0.addMul(dq3.m_nondualQuaternion, weightToSimd(w3r, inv255));
+                q1.setMul(dq0.m_dualQuaternion, w0); q1.addMul(dq1.m_dualQuaternion, w1); q1.addMul(dq2.m_dualQuaternion, w2); q1.addMul(dq3.m_dualQuaternion, w3);
                 hkSimdFloat32 invLen = q0.lengthInverse<4>();
                 q0.mul(invLen);
                 q1.mul(invLen);
@@ -11776,25 +11776,25 @@ void skinBatch_hclSkinOperatorCpu_12(const hclSkinningParameters* parameters)
     _mm_prefetch(reinterpret_cast<const char*>(dualQuats) + 0x80, _MM_HINT_NTA);
     _mm_prefetch(reinterpret_cast<const char*>(dualQuats) + 0xC0, _MM_HINT_NTA);
 
-    const hkUint32 numVertices = parameters->m_numVertices;
+    const hkUint32 numVertices = parameters->m_bufferIn_m_positions_m_numElements;
     const hclSkinningParameters& inputStream = *parameters;
     const hclSkinningParameters& outputStream = *parameters;
     const char* inPos = inputStream.m_bufferIn_m_positions_m_bufferStart;
     char* __restrict outPos = outputStream.m_bufferOut_m_positions_m_bufferStart;
-    const hkUint32 inPosStride = inputStream.m_inPosStride;
-    const hkUint32 outPosStride = outputStream.m_outPosStride;
+    const hkUint32 inPosStride = inputStream.m_bufferIn_m_positions_m_stride;
+    const hkUint32 outPosStride = outputStream.m_bufferOut_m_positions_m_stride;
     const char* inNorm = inputStream.m_bufferIn_m_normals_m_bufferStart;
     char* __restrict outNorm = outputStream.m_bufferOut_m_normals_m_bufferStart;
-    const hkUint32 inNormStride = inputStream.m_inNormStride;
-    const hkUint32 outNormStride = outputStream.m_outNormStride;
+    const hkUint32 inNormStride = inputStream.m_bufferIn_m_normals_m_stride;
+    const hkUint32 outNormStride = outputStream.m_bufferOut_m_normals_m_stride;
     const char* inTan = inputStream.m_bufferIn_m_tangents_m_bufferStart;
     char* __restrict outTan = outputStream.m_bufferOut_m_tangents_m_bufferStart;
-    const hkUint32 inTanStride = inputStream.m_inTanStride;
-    const hkUint32 outTanStride = outputStream.m_outTanStride;
+    const hkUint32 inTanStride = inputStream.m_bufferIn_m_tangents_m_stride;
+    const hkUint32 outTanStride = outputStream.m_bufferOut_m_tangents_m_stride;
     const char* inBiTan = inputStream.m_bufferIn_m_biTangents_m_bufferStart;
     char* __restrict outBiTan = outputStream.m_bufferOut_m_biTangents_m_bufferStart;
-    const hkUint32 inBiTanStride = inputStream.m_inBiTanStride;
-    const hkUint32 outBiTanStride = outputStream.m_outBiTanStride;
+    const hkUint32 inBiTanStride = inputStream.m_bufferIn_m_biTangents_m_stride;
+    const hkUint32 outBiTanStride = outputStream.m_bufferOut_m_biTangents_m_stride;
 
     for (hkUint32 v = 0; v < numVertices; ++v)
     {

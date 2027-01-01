@@ -53,7 +53,7 @@ namespace ns_BSTempEffectGeometryDecal_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -65,11 +65,11 @@ bool BSTempEffectGeometryDecal_lambda_4b841932_operator_call(void* context, Entr
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -186,16 +186,16 @@ struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pCell;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
+    uint64_t pCSData;
+    uint64_t hBaseTexture;
+    void* spDecalGeometry;
 };
 
 void* BSTempEffectGeometryDecal_Get3D(UnkObject* self) {
-    return self->unk40;
+    return self->spDecalGeometry;
 }
 
 // @f4 0x140731fa0  shared/tempeffects/BSTempEffectGeometryDecal.cpp:1112
@@ -402,8 +402,8 @@ struct ID : FileID {
 };
 } // namespace BSResource
 
-struct TextureEntry {
-  BSResource::ID id;
+struct BSResource_Entry {
+  BSResource::ID NameID;
   char entryState[0x14];
   NiTexture *Data;
 };
@@ -417,7 +417,7 @@ public:
 class BSTempEffectGeometryDecal : public BSTempEffect {
 public:
   struct SkinnedDecalCSData *pCSData;
-  TextureEntry *hBaseTexture;
+  BSResource_Entry *hBaseTexture;
   class BSGeometry *spDecalGeometry;
   BSTriShape *spGeometry;
   unsigned short *pOldIndex;
@@ -449,7 +449,7 @@ void BSTempEffectGeometryDecal::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) {
   bool validTexture = hBaseTexture != 0;
   apSaveGameBuffer->SaveData(&validTexture, sizeof(validTexture));
   if (validTexture) {
-    BSResource::ID key = hBaseTexture->id;
+    BSResource::ID key = hBaseTexture->NameID;
     unsigned dir = key.uiDir;
     unsigned file = key.uiFile;
     unsigned ext = key.uiExt;
@@ -714,35 +714,35 @@ bool ShouldAddTriangle(VectorRef arV0, VectorRef arV1, VectorRef arV2) {
 
 // @f4 0x1407332b0  shared/tempeffects/BSTempEffectGeometryDecal.cpp:577
 namespace ns_BSTempEffectGeometryDecal_lambda_319744d8_operator_call {
-struct Uint16Table {
-    uint16_t* entries;
+struct BSTEAutoScrapPtr_unsigned_short {
+    uint16_t* pBase;
 };
 
 struct BufferRef {
     uint8_t* data;
 };
 
-struct RecordRef {
-    uint8_t* records;
+struct BSTEAutoScrapPtr_m128 {
+    uint8_t* pBase;
 };
 
-struct ModeConfig {
+struct BSTempEffectGeometryDecal {
     uint8_t unk00[0xc8];
-    uint8_t mode;
+    uint8_t SubTex;
 };
 
 struct RemapState {
-    Uint16Table* volatile sourceTable;
-    Uint16Table* destTable;
-    uint32_t* outputCount;
-    BufferRef* destBuffer;
-    uint16_t* nextIndex;
-    uint32_t* recordSize;
-    BufferRef* srcBuffer;
-    uint32_t* elementSize;
-    uint32_t* extraOffset;
-    ModeConfig* config;
-    RecordRef* recordRef;
+    BSTEAutoScrapPtr_unsigned_short* volatile poldToNewIndexMapping;
+    BSTEAutoScrapPtr_unsigned_short* pdecalIndices;
+    uint32_t* uidecalindexcount;
+    BufferRef* pdecalVerts;
+    uint16_t* uicurrindex;
+    uint32_t* uistride;
+    BufferRef* pvertices;
+    uint32_t* uipackedstride;
+    uint32_t* uiuvoffset;
+    BSTempEffectGeometryDecal* __this;
+    BSTEAutoScrapPtr_m128* pprojverts;
 };
 
 extern "C" const __declspec(align(16)) __m128 subTexMul;
@@ -757,26 +757,26 @@ extern "C" uint16_t DirectX_PackedVector_XMConvertFloatToHalf(float value);
 void BSTempEffectGeometryDecal_lambda_319744d8_operator_call(RemapState* state, uint16_t aOldIndex)
 {
     size_t byteOffset = (size_t)aOldIndex * 2;
-    uint16_t mapped = *(uint16_t*)((uint8_t*)state->sourceTable->entries + byteOffset);
+    uint16_t mapped = *(uint16_t*)((uint8_t*)state->poldToNewIndexMapping->pBase + byteOffset);
     if (mapped != 0xffff)
     {
-        state->destTable->entries[*state->outputCount] = mapped;
-        ++*state->outputCount;
+        state->pdecalIndices->pBase[*state->uidecalindexcount] = mapped;
+        ++*state->uidecalindexcount;
         return;
     }
 
-    memcpy_s(state->destBuffer->data + (*state->nextIndex) * (*state->recordSize),
-             *state->recordSize,
-             state->srcBuffer->data + (*state->elementSize) * aOldIndex,
-             *state->recordSize);
+    memcpy_s(state->pdecalVerts->data + (*state->uicurrindex) * (*state->uistride),
+             *state->uistride,
+             state->pvertices->data + (*state->uipackedstride) * aOldIndex,
+             *state->uistride);
 
-    uint8_t* output = state->destBuffer->data + *state->extraOffset + (*state->nextIndex) * (*state->recordSize);
+    uint8_t* output = state->pdecalVerts->data + *state->uiuvoffset + (*state->uicurrindex) * (*state->uistride);
 
-    uint8_t mode = state->config->mode;
+    uint8_t mode = state->__this->SubTex;
 
     if (mode > 3)
     {
-        const __m128* first = (const __m128*)(state->recordRef->records + (size_t)aOldIndex * 16);
+        const __m128* first = (const __m128*)(state->pprojverts->pBase + (size_t)aOldIndex * 16);
         *(uint16_t*)output = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(*first));
         uint16_t result = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(
             _mm_load_ss((const float*)((const uint8_t*)first + 4))));
@@ -784,7 +784,7 @@ void BSTempEffectGeometryDecal_lambda_319744d8_operator_call(RemapState* state, 
     }
     else
     {
-        const uint64_t* recs = (const uint64_t*)state->recordRef->records;
+        const uint64_t* recs = (const uint64_t*)state->pprojverts->pBase;
         __m128 values = *(__m128*)(recs + (size_t)aOldIndex * 2);
         values = _mm_mul_ps(values, subTexMul);
         switch (mode)
@@ -804,12 +804,12 @@ void BSTempEffectGeometryDecal_lambda_319744d8_operator_call(RemapState* state, 
         *(uint16_t*)(output + 2) = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(values));
     }
 
-    uint16_t* sourceEntries = state->sourceTable->entries;
-    uint16_t current = *state->nextIndex;
+    uint16_t* sourceEntries = state->poldToNewIndexMapping->pBase;
+    uint16_t current = *state->uicurrindex;
     *((uint16_t*)((uintptr_t)sourceEntries + byteOffset)) = current;
-    state->destTable->entries[*state->outputCount] = current;
-    ++*state->outputCount;
-    ++*state->nextIndex;
+    state->pdecalIndices->pBase[*state->uidecalindexcount] = current;
+    ++*state->uidecalindexcount;
+    ++*state->uicurrindex;
 }
 }   // namespace ns_BSTempEffectGeometryDecal_lambda_319744d8_operator_call
 
@@ -825,14 +825,14 @@ struct GeometryDecalSegment
 
 struct GeometryDecalLambda
 {
-    GeometryDecalSegment* segment;
-    const uint16_t** indices;
-    const __m128** vertices;
-    const __m128* normals;
-    void* shouldAddContext;
-    void* markContext;
-    uint32_t** output;
-    uint32_t* outputCount;
+    GeometryDecalSegment* psegdata;
+    const uint16_t** pindices;
+    const __m128** pskinnedverts;
+    const __m128* xmprojvec;
+    void* pprojverts;
+    void* addvertfn;
+    uint32_t** pdecalSegments;
+    uint32_t* segmentcount;
 
     void operator()(uint32_t aSegment, uint32_t aSubSegment) const;
 };
@@ -853,8 +853,8 @@ inline __m128 Dot3(__m128 a, __m128 b)
 // src: PC_PDB_2019 0x1407334a0
 void GeometryDecalLambda::operator()(uint32_t aSegment, uint32_t aSubSegment) const
 {
-    uint32_t start = segment->segmentData->GetStartIndex(aSegment, aSubSegment);
-    uint32_t count = segment->segmentData->GetNumPrimitives(aSegment, aSubSegment);
+    uint32_t start = psegdata->segmentData->GetStartIndex(aSegment, aSubSegment);
+    uint32_t count = psegdata->segmentData->GetNumPrimitives(aSegment, aSubSegment);
     if (count != 0)
     {
         uint64_t remaining = count;
@@ -863,12 +863,12 @@ void GeometryDecalLambda::operator()(uint32_t aSegment, uint32_t aSubSegment) co
 
         do
         {
-            uint32_t first = (*indices)[cursor++];
-            uint32_t second = (*indices)[cursor++];
-            uint32_t third = (*indices)[cursor++];
+            uint32_t first = (*pindices)[cursor++];
+            uint32_t second = (*pindices)[cursor++];
+            uint32_t third = (*pindices)[cursor++];
 
-            __m128 ab = _mm_sub_ps((*vertices)[second], (*vertices)[first]);
-            __m128 ac = _mm_sub_ps((*vertices)[third], (*vertices)[first]);
+            __m128 ab = _mm_sub_ps((*pskinnedverts)[second], (*pskinnedverts)[first]);
+            __m128 ac = _mm_sub_ps((*pskinnedverts)[third], (*pskinnedverts)[first]);
 
             __m128 ab1 = _mm_shuffle_ps(ab, ab, 0xc9);
             __m128 ac1 = _mm_shuffle_ps(ac, ac, 0xd2);
@@ -878,27 +878,27 @@ void GeometryDecalLambda::operator()(uint32_t aSegment, uint32_t aSubSegment) co
             __m128 cross = _mm_mul_ps(ac1, ab1);
             cross = _mm_sub_ps(cross, _mm_mul_ps(ac2, ab2));
             cross = _mm_and_ps(cross, DirectX_g_XMMask3);
-            __m128 dot = Dot3(cross, *normals);
+            __m128 dot = Dot3(cross, *xmprojvec);
             __m128 mask = _mm_cmplt_ps(dot, zero);
 
             if ((_mm_movemask_ps(mask) & 7) == 7)
             {
-                const __m128* triVerts = *(const __m128**)shouldAddContext;
+                const __m128* triVerts = *(const __m128**)pprojverts;
                 if (ShouldAddTriangle((const float*)&triVerts[first],
                                   (const float*)&triVerts[second],
                                   (const float*)&triVerts[third]))
                 {
-                    BSTempEffectGeometryDecal_lambda_319744d8_operator_call(markContext, (uint16_t)first);
-                    BSTempEffectGeometryDecal_lambda_319744d8_operator_call(markContext, (uint16_t)second);
-                    BSTempEffectGeometryDecal_lambda_319744d8_operator_call(markContext, (uint16_t)third);
+                    BSTempEffectGeometryDecal_lambda_319744d8_operator_call(addvertfn, (uint16_t)first);
+                    BSTempEffectGeometryDecal_lambda_319744d8_operator_call(addvertfn, (uint16_t)second);
+                    BSTempEffectGeometryDecal_lambda_319744d8_operator_call(addvertfn, (uint16_t)third);
 
                     uint32_t packed = (uint32_t)(uint8_t)aSubSegment;
                     packed |= (uint32_t)(uint8_t)aSegment << 8;
                     packed <<= 8;
 
-                    uint32_t* out = *output;
-                    out[*outputCount] = packed;
-                    ++*outputCount;
+                    uint32_t* out = *pdecalSegments;
+                    out[*segmentcount] = packed;
+                    ++*segmentcount;
                 }
             }
             --remaining;
@@ -1142,16 +1142,16 @@ void MemoryManager_UpdateInitState(void* manager, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
 void* ScrapHeap_Allocate(void* heap, size_t size, uint32_t alignment);
 
-struct Holder
+struct BSTEAutoScrapPtr_unsigned_char
 {
-    void* block;
+    void* pBase;
 };
 
-Holder* BSTEAutoScrapPtr_unsigned_char_ctor(Holder* self, uint32_t auiCount)
+BSTEAutoScrapPtr_unsigned_char* BSTEAutoScrapPtr_unsigned_char_ctor(BSTEAutoScrapPtr_unsigned_char* self, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    self->block = ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), auiCount, 0x10);
+    self->pBase = ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), auiCount, 0x10);
     return self;
 }
 }   // namespace ns_BSTEAutoScrapPtr_unsigned_char_ctor
@@ -1194,16 +1194,16 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, uint32_t alignment);
 
-struct Holder
+struct BSTEAutoScrapPtr_unsigned_int
 {
-    void* block;
+    void* pBase;
 };
 
-Holder* BSTEAutoScrapPtr_unsigned_int_ctor(Holder* self, uint32_t auiCount)
+BSTEAutoScrapPtr_unsigned_int* BSTEAutoScrapPtr_unsigned_int_ctor(BSTEAutoScrapPtr_unsigned_int* self, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    self->block = ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), (uint64_t)auiCount << 2, 0x10);
+    self->pBase = ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), (uint64_t)auiCount << 2, 0x10);
     return self;
 }
 }   // namespace ns_BSTEAutoScrapPtr_unsigned_int_ctor
@@ -1218,16 +1218,16 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, uint32_t alignment);
 
-struct Holder
+struct BSTEAutoScrapPtr_m128
 {
-    void* block;
+    void* pBase;
 };
 
-Holder* BSTEAutoScrapPtr_m128_ctor(Holder* self, uint32_t auiCount)
+BSTEAutoScrapPtr_m128* BSTEAutoScrapPtr_m128_ctor(BSTEAutoScrapPtr_m128* self, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    self->block = ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), (uint64_t)auiCount << 4, 0x10);
+    self->pBase = ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), (uint64_t)auiCount << 4, 0x10);
     return self;
 }
 }   // namespace ns_BSTEAutoScrapPtr_m128_ctor
@@ -1498,12 +1498,12 @@ struct Inner {
 
 struct Obj {
     char pad[0x58];
-    Inner* inner;
+    Inner* pMaterial;
     void BSEffectShaderProperty_SetClampMode(uint8_t aeClampMode);
 };
 
 void Obj::BSEffectShaderProperty_SetClampMode(uint8_t aeClampMode) {
-    inner->value = aeClampMode;
+    pMaterial->value = aeClampMode;
 }
 
 // @f4 0x140733f80  gamebryo/corelibs/nimain/NiAVObject.inl:303

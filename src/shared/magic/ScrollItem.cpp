@@ -315,12 +315,12 @@ class ConcreteFormFactory {
 public:
     ConcreteFormFactory(const char* name);
     virtual ~ConcreteFormFactory();
-    const char* name;
+    const char* pName;
 };
 
 // src: RTTI for ConcreteFormFactory<ScrollItem, 26>; registers the named form factory.
 template <>
-ConcreteFormFactory<ScrollItem, 26>::ConcreteFormFactory(const char* name) : name(name)
+ConcreteFormFactory<ScrollItem, 26>::ConcreteFormFactory(const char* name) : pName(name)
 {
     IFormFactory_RegisterFormFactory(26, this);
 }
@@ -367,7 +367,7 @@ class ConcreteFormFactory {
 public:
     ConcreteFormFactory(const char* name);
     virtual ~ConcreteFormFactory();
-    const char* name;
+    const char* pName;
 };
 
 // src: RTTI for ConcreteFormFactory<ScrollItem, 26>; unregisters the form factory.
@@ -724,13 +724,13 @@ struct S {
     virtual int f104();
     virtual int GetCastingType();
     char pad[0x120 - 8];
-    float value;
+    float data_fCastDuration;
 };
 
 float SpellItem_GetFixedCastDuration(S* self)
 {
     if (self->GetCastingType() == 2)
-        return self->value;
+        return self->data_fCastDuration;
     return 0.0f;
 }
 
@@ -753,12 +753,12 @@ ENUM_FORM_ID GetScrollItemFactoryFormID(const IFormFactory*)
 struct ConcreteFormFactoryScrollItem
 {
     int32_t unk00;
-    void *unk08;
+    void *pName;
 };
 
 void *ConcreteFormFactory_ScrollItem_26_GetFormName(ConcreteFormFactoryScrollItem *self)
 {
-    return self->unk08;
+    return self->pName;
 }
 
 // @f4 0x14007d1b0  shared/formcomponents/TESForm.h:235
@@ -774,12 +774,12 @@ OBJECT_CATEGORY_TYPE GetScrollItemFactoryObjectCategory(const IFormFactory*)
 // @f4 0x14007d1c0  shared/formcomponents/TESForm.h:233
 struct StoredPointer {
     void* unk00;   // 0x00
-    void* value;   // 0x08
+    void* pName;   // 0x08
 };
 
 void* ConcreteObjectFormFactory_ScrollItem_26_100_9_GetObjectName(StoredPointer* self)
 {
-    return self->value;
+    return self->pName;
 }
 
 // @f4 0x14007d1d0  shared/formcomponents/TESForm.h:234
@@ -801,13 +801,13 @@ struct FloatValueAt18 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    float value18;
+    float fCastDuration;
 };
 
 // Returns the float at offset 0x18.
 float SpellItem_Data_QCastDuration(FloatValueAt18* self)
 {
-    return self->value18;
+    return self->fCastDuration;
 }
 
 // @f4 0x14007d1f0  shared/magic/SpellItem.h:275

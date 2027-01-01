@@ -17,29 +17,29 @@ extern "C" const hkVector4f g_vectorfConstants_48_m128_f32_0;
 extern "C" const hkUint32 hkPackedUnitVector_m_offset_2[4];
 
 struct hkDiagonalizedMassProperties {
-    hkUint32 m_0;
-    hkUint32 m_4;
-    hkUint64 m_8;
-    hkVector4f m_10;
-    hkVector4f m_20;
-    hkVector4f m_30;
+    hkUint32 m_volume;
+    hkUint32 m_mass;
+    hkUint64 m_padding;
+    hkVector4f m_centerOfMass;
+    hkVector4f m_inertiaTensor;
+    hkVector4f m_majorAxisSpace;
 };
 
 struct hkCompressedMassProperties {
-    hkPackedVector3 m_0;
-    hkPackedVector3 m_8;
-    hkUint16 m_10[4];
-    hkUint32 m_18;
-    hkUint32 m_1c;
+    hkPackedVector3 m_centerOfMass;
+    hkPackedVector3 m_inertia;
+    hkUint16 m_majorAxisSpace[4];
+    hkUint32 m_mass;
+    hkUint32 m_volume;
 
     void hkCompressedMassProperties_pack(const hkDiagonalizedMassProperties& src);
 };
 
 void hkCompressedMassProperties::hkCompressedMassProperties_pack(const hkDiagonalizedMassProperties& massPropertiesIn) {
-    m_0.pack(massPropertiesIn.m_10);
-    m_8.pack(massPropertiesIn.m_20);
+    m_centerOfMass.pack(massPropertiesIn.m_centerOfMass);
+    m_inertia.pack(massPropertiesIn.m_inertiaTensor);
     hkVector4f v;
-    v.setMul(massPropertiesIn.m_30, g_vectorfConstants_48_m128_f32_0);
+    v.setMul(massPropertiesIn.m_majorAxisSpace, g_vectorfConstants_48_m128_f32_0);
     hkIntVector iv;
     __m128 two31 = _mm_castsi128_ps(*(const __m128i*)hkIntVector_setConvertF32toS32_two31);
     __m128 cmp = _mm_cmple_ps(two31, v.m_quad);
@@ -48,12 +48,12 @@ void hkCompressedMassProperties::hkCompressedMassProperties_pack(const hkDiagona
     hkIntVector packedOffset;
     packedOffset.load<4>(hkPackedUnitVector_m_offset_2);
     iv.setAddU32(packedOffset, iv);
-    m_10[0] = iv.getU16<1>();
-    m_10[1] = iv.getU16<3>();
-    m_10[2] = iv.getU16<5>();
-    m_10[3] = iv.getU16<7>();
-    m_18 = massPropertiesIn.m_4;
-    m_1c = massPropertiesIn.m_0;
+    m_majorAxisSpace[0] = iv.getU16<1>();
+    m_majorAxisSpace[1] = iv.getU16<3>();
+    m_majorAxisSpace[2] = iv.getU16<5>();
+    m_majorAxisSpace[3] = iv.getU16<7>();
+    m_mass = massPropertiesIn.m_mass;
+    m_volume = massPropertiesIn.m_volume;
 }
 }   // namespace ns_hkCompressedMassProperties_pack_hkDiagonalizedMassProperties
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

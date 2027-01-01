@@ -42,11 +42,11 @@ bool HUDMarkerUtils_lambda_3917b636_operator_call(lambda_3917b636* key, layout::
 namespace ns_HUDMarkerUtils_lambda_4b841932_operator_call {
 struct QueuedEntry {
     char pad0[0xc];
-    volatile uint32_t flags;
+    volatile uint32_t Ctrl;
 };
 
 struct PendingEntryQueue {
-    void* head;
+    void* pRootLocation;
 };
 
 struct EntryQueueOwner {
@@ -67,10 +67,10 @@ bool PendingEntryCollector::HUDMarkerUtils_lambda_4b841932_operator_call(QueuedE
 {
     EntryQueueOwner* owner = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     QueuedEntry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&owner->pendingQueue, entry);
-        state = entry->flags;
+        state = entry->Ctrl;
     }
     return true;
 }
@@ -181,22 +181,22 @@ struct BSTArrayBase_ctor_ : public BSTArrayBase
 
 class Array : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_ {};
 
-struct Node
+struct CalculateCompassMarkersFunctor
 {
-	Node();
+	CalculateCompassMarkersFunctor();
 
-	void* head;			// 0x00
-	void* self;			// 0x08
-	void* f10;
-	void* f18;
-	void* f20;
-	void* f28;
-	uint32_t f30;
-	Array arr;
-	uint32_t size;
+	void* HUDMarkerDataA_pHead;			// 0x00
+	void* HUDMarkerDataA_ppTail;			// 0x08
+	void* HUDMarkerDataA_pCurr;
+	void* HUDMarkerDataA_pAvail;
+	void* HUDMarkerDataA_pCurrAddPos;
+	void* HUDMarkerDataA_pCurrHeadPos;
+	uint32_t HUDMarkerDataA_Size;
+	Array CompassLocationIndices;
+	uint32_t uiLocationUpdateIndex;
 };
 
-Node::Node() : head(0), self(this), f10(0), f18(0), f20(0), f28(0), f30(0), size(0)
+CalculateCompassMarkersFunctor::CalculateCompassMarkersFunctor() : HUDMarkerDataA_pHead(0), HUDMarkerDataA_ppTail(this), HUDMarkerDataA_pCurr(0), HUDMarkerDataA_pAvail(0), HUDMarkerDataA_pCurrAddPos(0), HUDMarkerDataA_pCurrHeadPos(0), HUDMarkerDataA_Size(0), uiLocationUpdateIndex(0)
 {
 }
 }   // namespace ns_CalculateCompassMarkersFunctor_ctor
@@ -235,12 +235,12 @@ struct TESQuestTarget {
 // array of quest targets
 struct QuestTargetArray {
     BSTArrayHeapAllocator allocator;
-    uint32_t uiCount;
+    uint32_t iSize;
     char reserved0[4];
     uint64_t uiNextRepath;
 
-    TESQuestTarget** begin() const { return uiCount == 0 ? nullptr : reinterpret_cast<TESQuestTarget**>(allocator.data); }
-    TESQuestTarget** end() const { return uiCount == 0 ? nullptr : reinterpret_cast<TESQuestTarget**>(allocator.data) + uiCount; }
+    TESQuestTarget** begin() const { return iSize == 0 ? nullptr : reinterpret_cast<TESQuestTarget**>(allocator.data); }
+    TESQuestTarget** end() const { return iSize == 0 ? nullptr : reinterpret_cast<TESQuestTarget**>(allocator.data) + iSize; }
 };
 
 // forward iterator over a pointer array
@@ -274,20 +274,20 @@ inline void ForEachRef(TESQuestTarget* apTarget, const F& afFunctor)
 }
 
 // CalculateCompassMarkersFunctor
-class LocalCalculateCompassMarkersFunctor {
+class CalculateCompassMarkersFunctor {
 public:
     // operator()
     LocalForEachResult CalculateCompassMarkersFunctor_operator_call(LocalTESQuest* const& arQuest, QuestTargetArray* apTargetList);
 private:
     char reserved0[0x30];
-    uint32_t uiActiveMarkerCount;
+    uint32_t HUDMarkerDataA_Size;
     char reserved1[0x24];
 };
 
-LocalForEachResult LocalCalculateCompassMarkersFunctor::CalculateCompassMarkersFunctor_operator_call(LocalTESQuest* const& arQuest, QuestTargetArray* apTargetList)
+LocalForEachResult CalculateCompassMarkersFunctor::CalculateCompassMarkersFunctor_operator_call(LocalTESQuest* const& arQuest, QuestTargetArray* apTargetList)
 {
     for (ArrayIterator<TESQuestTarget*> it = apTargetList->begin(), last = apTargetList->end(); it != last; ++it) {
-        if (!bShowQuestMarkers_uValue_str || uiActiveMarkerCount >= 0x10)
+        if (!bShowQuestMarkers_uValue_str || HUDMarkerDataA_Size >= 0x10)
             break;
         if (arQuest->TESQuest_GetActive()) {
             TESQuestTarget* pTarget = *it;
@@ -302,47 +302,47 @@ LocalForEachResult LocalCalculateCompassMarkersFunctor::CalculateCompassMarkersF
 // @f4 0x140a3c910  game/interface/hud/HUDMarkerUtils.cpp:258
 struct Page
 {
-    char data[0xa80];
-    Page* next;
+    char cBuffer[0xa80];
+    Page* pNext;
 };
 
 struct Arena
 {
-    Page* head;
-    Page** tailLink;
-    Page* tail;
-    Page* freePages;
-    char* first;
-    char* cursor;
-    unsigned int count;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    char* pCurrAddPos;
+    char* pCurrHeadPos;
+    unsigned int Size;
 
     void ReleaseHeadPage()
     {
-        Page* next = head->next;
-        if (head == tail)
+        Page* next = pHead->pNext;
+        if (pHead == pCurr)
         {
-            first = 0;
-            cursor = 0;
-            tailLink = &head;
-            tail = 0;
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
         }
         else
         {
-            cursor = next->data;
+            pCurrHeadPos = next->cBuffer;
         }
-        head->next = freePages;
-        freePages = head;
-        head = next;
+        pHead->pNext = pAvail;
+        pAvail = pHead;
+        pHead = next;
     }
 
     void PopFront()
     {
-        cursor += 0x38;
-        if (cursor >= reinterpret_cast<char*>(&head->next))
+        pCurrHeadPos += 0x38;
+        if (pCurrHeadPos >= reinterpret_cast<char*>(&pHead->pNext))
         {
             ReleaseHeadPage();
         }
-        --count;
+        --Size;
     }
 
 };
@@ -359,18 +359,18 @@ public:
 // src: PC_PDB_2019 0x140a3c910
 void CalculateCompassMarkersFunctor::ClearParamList()
 {
-    while (HUDMarkerDataA.count)
+    while (HUDMarkerDataA.Size)
     {
         HUDMarkerDataA.PopFront();
     }
-    while (HUDMarkerDataA.head)
+    while (HUDMarkerDataA.pHead)
     {
         HUDMarkerDataA.ReleaseHeadPage();
     }
-    HUDMarkerDataA.tailLink = &HUDMarkerDataA.head;
-    HUDMarkerDataA.tail = 0;
-    HUDMarkerDataA.first = 0;
-    HUDMarkerDataA.cursor = 0;
+    HUDMarkerDataA.ppTail = &HUDMarkerDataA.pHead;
+    HUDMarkerDataA.pCurr = 0;
+    HUDMarkerDataA.pCurrAddPos = 0;
+    HUDMarkerDataA.pCurrHeadPos = 0;
 }
 
 // @f4 0x140a3c9d0  shared/tesforms/character/BGSBaseAlias.h:166
@@ -437,9 +437,9 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 
 // A handle to a reference.
 struct ObjectRefHandle {
-    ObjectRefHandle(const ObjectRefHandle& other) throw() : value(other.value) {}
+    ObjectRefHandle(const ObjectRefHandle& other) throw() : iBits(other.iBits) {}
 
-    uint32_t value;
+    uint32_t iBits;
 };
 
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const ObjectRefHandle* handle, TESObjectREFR** reference) throw();
@@ -476,8 +476,8 @@ struct Receiver {
 struct CollectFunctor {
     uint32_t HUDMarkerUtils_lambda_67e68ebd_operator_call(const ObjectRefHandle& handle) throw();
 
-    uint32_t* count;
-    Receiver* receiver;
+    uint32_t* addedEnemies;
+    Receiver* __this;
 };
 
 // Hands the reference behind the handle to the receiver while fewer than sixteen were collected; returns whether
@@ -486,11 +486,11 @@ uint32_t CollectFunctor::HUDMarkerUtils_lambda_67e68ebd_operator_call(const Obje
 {
     ResolvedReference resolved(Resolve(ahActor));
     TESObjectREFR* reference = resolved.reference;
-    if (reference && *count < 0x10) {
+    if (reference && *addedEnemies < 0x10) {
         bool isReconScope = ActorUtils_IsReconScopeTarget(reference);
-        receiver->CalculateCompassMarkersFunctor_CalculateCompassAngle(ahActor, isReconScope ? 10 : 4, isReconScope, true);
+        __this->CalculateCompassMarkersFunctor_CalculateCompassAngle(ahActor, isReconScope ? 10 : 4, isReconScope, true);
     }
-    return *count < 0x10;
+    return *addedEnemies < 0x10;
 }
 }   // namespace ns_HUDMarkerUtils_lambda_67e68ebd_operator_call
 
@@ -548,7 +548,7 @@ namespace ns_HUDMarkerUtils_lambda_ad717e75_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -560,11 +560,11 @@ bool HUDMarkerUtils_lambda_ad717e75_operator_call(void* context, Entry** aHandle
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -741,21 +741,21 @@ public:
     uint32_t HUDMarkerUtils_lambda_67e68ebd_operator_call(uint32_t* value);
 };
 
-class ValueArray
+class BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5
 {
 public:
     uint32_t BSTArray_ForEach_lambda_67e68ebd(Visitor* visitor);
 
-    uint32_t* data;
+    uint32_t* pBuffer;
     uint8_t unknown008[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
-uint32_t ValueArray::BSTArray_ForEach_lambda_67e68ebd(Visitor* functor)
+uint32_t BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5::BSTArray_ForEach_lambda_67e68ebd(Visitor* functor)
 {
     uint32_t result = 1;
-    uint32_t* begin = count == 0 ? 0 : data;
-    uint32_t* end = count == 0 ? 0 : data + count;
+    uint32_t* begin = iSize == 0 ? 0 : pBuffer;
+    uint32_t* end = iSize == 0 ? 0 : pBuffer + iSize;
     for (uint32_t* element = begin; element != end; ++element)
     {
         uint32_t value = *element;
@@ -827,9 +827,9 @@ public:
 // src: reasoned name. An object with a spin lock at +0x628 and the part worked on under it at +0xc80.
 struct PlayerCharacter {
     char unk000[0x628];
-    BSSpinLock lock;  // 628
+    BSSpinLock ActorToDisplayOnHUDLock;  // 628
     char unk630[0x650];
-    char part[8];  // C80
+    char ActorsToDisplayOnTheHUDArray_pBuffer[8];  // C80
     void ForEachActorToDisplayOnTheHUD(void* argument);
 };
 
@@ -839,8 +839,8 @@ void BSTArray_ForEach_lambda_67e68ebd(void* part, void* argument) throw();  // t
 // holding the object's lock.
 void PlayerCharacter::ForEachActorToDisplayOnTheHUD(void* arFunc)
 {
-    BSAutoSpinLock locker(&lock);
-    BSTArray_ForEach_lambda_67e68ebd(part, arFunc);
+    BSAutoSpinLock locker(&ActorToDisplayOnHUDLock);
+    BSTArray_ForEach_lambda_67e68ebd(ActorsToDisplayOnTheHUDArray_pBuffer, arFunc);
 }
 }   // namespace ns_PlayerCharacter_ForEachActorToDisplayOnTheHUD_lambda_67e68ebd
 
@@ -870,65 +870,65 @@ struct Slot {
     uint64_t f0, f1, f2, f3, f4, f5, f6;
 };
 
-struct Block {
-    Slot slots[48];
-    Block* next;
+struct BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page {
+    Slot cBuffer[48];
+    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pNext;
 };
 
-struct LocalBlockQueue {
-    Block* head;
-    Block** tailPtr;
-    Block* tail;
-    Block* freeList;
-    Slot* writeCur;
-    Slot* readCur;
-    uint32_t count;
+struct BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48 {
+    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pHead;
+    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page** ppTail;
+    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pCurr;
+    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pAvail;
+    Slot* pCurrAddPos;
+    Slot* pCurrHeadPos;
+    uint32_t Size;
 
-    void BSTObjectArenaHeapAlloc_Deallocate(Block* blk);
+    void BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* blk);
     void BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_dtor();
 };
 
 // src: reasoned name (BlockQueue destructor)
-void LocalBlockQueue::BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_dtor() {
-    while (count != 0) {
-        ++readCur;
-        Slot* end = reinterpret_cast<Slot*>(&head->next);
-        if (readCur >= end) {
-            Block* next = *reinterpret_cast<Block**>(end);
-            if (head == tail) {
-                writeCur = 0;
-                readCur = 0;
-                tailPtr = &head;
-                tail = 0;
+void BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48::BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_dtor() {
+    while (Size != 0) {
+        ++pCurrHeadPos;
+        Slot* end = reinterpret_cast<Slot*>(&pHead->pNext);
+        if (pCurrHeadPos >= end) {
+            BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* next = *reinterpret_cast<BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page**>(end);
+            if (pHead == pCurr) {
+                pCurrAddPos = 0;
+                pCurrHeadPos = 0;
+                ppTail = &pHead;
+                pCurr = 0;
             } else {
-                readCur = next->slots;
+                pCurrHeadPos = next->cBuffer;
             }
-            BSTObjectArenaHeapAlloc_Deallocate(head);
-            head = next;
+            BSTObjectArenaHeapAlloc_Deallocate(pHead);
+            pHead = next;
         }
-        --count;
+        --Size;
     }
-    while (head) {
-        Block* next = head->next;
-        if (head == tail) {
-            writeCur = 0;
-            readCur = 0;
-            tailPtr = &head;
-            tail = 0;
+    while (pHead) {
+        BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* next = pHead->pNext;
+        if (pHead == pCurr) {
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
         } else {
-            readCur = next->slots;
+            pCurrHeadPos = next->cBuffer;
         }
-        BSTObjectArenaHeapAlloc_Deallocate(head);
-        head = next;
+        BSTObjectArenaHeapAlloc_Deallocate(pHead);
+        pHead = next;
     }
-    tail = 0;
-    writeCur = 0;
-    readCur = 0;
-    tailPtr = &head;
-    while (freeList) {
-        Block* next = freeList->next;
-        BSTObjectArenaHeapAlloc_Deallocate(freeList);
-        freeList = next;
+    pCurr = 0;
+    pCurrAddPos = 0;
+    pCurrHeadPos = 0;
+    ppTail = &pHead;
+    while (pAvail) {
+        BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* next = pAvail->pNext;
+        BSTObjectArenaHeapAlloc_Deallocate(pAvail);
+        pAvail = next;
     }
 }
 }   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_dtor
@@ -937,9 +937,9 @@ void LocalBlockQueue::BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_dt
 namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Add {
 struct Block {
     uint32_t a;
-    uint32_t b;
-    uint32_t c;
-    uint32_t d;
+    uint32_t tMarkerLocation_x;
+    uint32_t tMarkerLocation_y;
+    uint32_t tMarkerLocation_z;
 };
 
 struct HUDMarkerData {
@@ -956,14 +956,14 @@ struct HUDMarkerData {
     uint8_t bHostile;
 };
 
-struct Container {
+struct BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48 {
     uint8_t pad0[0x30];
-    int32_t count;
+    int32_t Size;
 };
 
-extern "C" HUDMarkerData* BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Reserve(Container* c);
+extern "C" HUDMarkerData* BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Reserve(BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48* c);
 
-int BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Add(Container* self, HUDMarkerData* amValue)
+int BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Add(BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48* self, HUDMarkerData* amValue)
 {
     HUDMarkerData* dst = BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Reserve(self);
     if (dst) {
@@ -979,7 +979,7 @@ int BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Add(Container* self,
         dst->bShowFloatingQuestMarker = amValue->bShowFloatingQuestMarker;
         dst->bHostile = amValue->bHostile;
     }
-    return self->count - 1;
+    return self->Size - 1;
 }
 }   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Add
 
@@ -989,65 +989,65 @@ struct QueueElem {
     uint64_t payload[7];
 };
 
-struct QueuePage {
-    QueueElem items[48];
-    QueuePage* next;
+struct BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page {
+    QueueElem cBuffer[48];
+    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pNext;
 };
 
-struct PagedQueue {
-    QueuePage* headPage;
-    QueuePage** tailNextPtr;
-    QueuePage* tailPage;
-    QueuePage* freePages;
-    QueueElem* writePtr;
-    QueueElem* readPtr;
-    uint32_t count;
+struct BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48 {
+    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pHead;
+    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page** ppTail;
+    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pCurr;
+    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pAvail;
+    QueueElem* pCurrAddPos;
+    QueueElem* pCurrHeadPos;
+    uint32_t Size;
 
     void ReleaseHeadPage(bool freeMem);
 };
 
-extern void BSTObjectArenaHeapAlloc_Deallocate(PagedQueue* queue, QueuePage* page);
+extern void BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48* queue, BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* page);
 
-inline void PagedQueue::ReleaseHeadPage(bool freeMem) {
-    QueuePage* next = headPage->next;
-    if (headPage == tailPage) {
-        writePtr = 0;
-        readPtr = 0;
-        tailNextPtr = &headPage;
-        tailPage = 0;
+inline void BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48::ReleaseHeadPage(bool freeMem) {
+    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* next = pHead->pNext;
+    if (pHead == pCurr) {
+        pCurrAddPos = 0;
+        pCurrHeadPos = 0;
+        ppTail = &pHead;
+        pCurr = 0;
     } else {
-        readPtr = next->items;
+        pCurrHeadPos = next->cBuffer;
     }
     if (freeMem) {
-        BSTObjectArenaHeapAlloc_Deallocate(this, headPage);
+        BSTObjectArenaHeapAlloc_Deallocate(this, pHead);
     } else {
-        headPage->next = freePages;
-        freePages = headPage;
+        pHead->pNext = pAvail;
+        pAvail = pHead;
     }
-    headPage = next;
+    pHead = next;
 }
 
 // src: reasoned name (clear POD paged queue entries and optionally release page pool)
-void ClearPagedQueue(PagedQueue* q, bool abFreeMemory) {
-    while (q->count != 0) {
-        ++q->readPtr;
-        if (q->readPtr >= q->headPage->items + 48) {
+void ClearPagedQueue(BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48* q, bool abFreeMemory) {
+    while (q->Size != 0) {
+        ++q->pCurrHeadPos;
+        if (q->pCurrHeadPos >= q->pHead->cBuffer + 48) {
             q->ReleaseHeadPage(abFreeMemory);
         }
-        --q->count;
+        --q->Size;
     }
-    while (q->headPage != 0) {
+    while (q->pHead != 0) {
         q->ReleaseHeadPage(abFreeMemory);
     }
-    q->tailPage = 0;
-    q->writePtr = 0;
-    q->readPtr = 0;
-    q->tailNextPtr = &q->headPage;
+    q->pCurr = 0;
+    q->pCurrAddPos = 0;
+    q->pCurrHeadPos = 0;
+    q->ppTail = &q->pHead;
     if (abFreeMemory) {
-        while (q->freePages != 0) {
-            QueuePage* next = q->freePages->next;
-            BSTObjectArenaHeapAlloc_Deallocate(q, q->freePages);
-            q->freePages = next;
+        while (q->pAvail != 0) {
+            BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* next = q->pAvail->pNext;
+            BSTObjectArenaHeapAlloc_Deallocate(q, q->pAvail);
+            q->pAvail = next;
         }
     }
 }
@@ -1066,60 +1066,60 @@ struct QueueRecord
     uint64_t flags;
 };
 
-struct QueuePage
+struct BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page
 {
-    QueueRecord records[48];
-    QueuePage* next;
+    QueueRecord cBuffer[48];
+    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pNext;
 };
 
-struct PagedQueue
+struct BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48
 {
-    QueuePage* firstPage;
-    QueuePage** appendLink;
-    QueuePage* lastPage;
-    QueuePage* freePages;
-    QueueRecord* writeCursor;
-    QueueRecord* readCursor;
-    uint32_t count;
+    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pHead;
+    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page** ppTail;
+    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pCurr;
+    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pAvail;
+    QueueRecord* pCurrAddPos;
+    QueueRecord* pCurrHeadPos;
+    uint32_t Size;
 };
 
-void BSTObjectArenaHeapAlloc_Deallocate(PagedQueue* queue, QueuePage* page);
+void BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48* queue, BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* page);
 
-void BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_ClearFront(PagedQueue* queue, bool abFreeMemory)
+void BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_ClearFront(BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48* queue, bool abFreeMemory)
 {
-    ++queue->readCursor;
-    QueuePage*& head = queue->firstPage;
-    QueuePage* page = head;
-    if (queue->readCursor < page->records + 48)
+    ++queue->pCurrHeadPos;
+    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page*& head = queue->pHead;
+    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* page = head;
+    if (queue->pCurrHeadPos < page->cBuffer + 48)
     {
-        --queue->count;
+        --queue->Size;
         return;
     }
-    QueuePage* next = page->next;
-    if (page == queue->lastPage)
+    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* next = page->pNext;
+    if (page == queue->pCurr)
     {
-        queue->appendLink = &head;
-        queue->writeCursor = 0;
-        queue->readCursor = 0;
-        queue->lastPage = 0;
+        queue->ppTail = &head;
+        queue->pCurrAddPos = 0;
+        queue->pCurrHeadPos = 0;
+        queue->pCurr = 0;
     }
     else
     {
-        queue->readCursor = next->records;
+        queue->pCurrHeadPos = next->cBuffer;
     }
 
     if (abFreeMemory)
     {
         BSTObjectArenaHeapAlloc_Deallocate(queue, page);
-        --queue->count;
-        queue->firstPage = next;
+        --queue->Size;
+        queue->pHead = next;
     }
     else
     {
-        page->next = queue->freePages;
+        page->pNext = queue->pAvail;
         std::swap(head, next);
-        queue->freePages = next;
-        --queue->count;
+        queue->pAvail = next;
+        --queue->Size;
     }
 }
 }   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_ClearFront
@@ -1127,36 +1127,36 @@ void BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_ClearFront(PagedQue
 // @f4 0x140a3d970  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_RemoveHeadPage {
 extern "C" void BSTObjectArenaHeapAlloc_Deallocate(void* q, void* blk);
-struct Block {
-    char data[0xa80];
-    Block* next;
+struct BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page {
+    char cBuffer[0xa80];
+    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pNext;
 };
-struct Queue {
-    Block* head;
-    Block** tailLink;
-    Block* tail;
-    Block* freeList;
-    char* cur;
-    char* first;
+struct BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48 {
+    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pHead;
+    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page** ppTail;
+    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pCurr;
+    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pAvail;
+    char* pCurrAddPos;
+    char* pCurrHeadPos;
 };
-void BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_RemoveHeadPage(Queue* q, bool abFreeMemory) {
-    Block* h = q->head;
-    Block* pnext = h->next;
-    if (h == q->tail) {
-        q->tailLink = &q->head;
-        q->cur = 0;
-        q->first = 0;
-        q->tail = 0;
+void BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_RemoveHeadPage(BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48* q, bool abFreeMemory) {
+    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* h = q->pHead;
+    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pnext = h->pNext;
+    if (h == q->pCurr) {
+        q->ppTail = &q->pHead;
+        q->pCurrAddPos = 0;
+        q->pCurrHeadPos = 0;
+        q->pCurr = 0;
     } else {
-        q->first = (char*)pnext;
+        q->pCurrHeadPos = (char*)pnext;
     }
     if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(q, h);
-        q->head = pnext;
+        q->pHead = pnext;
     } else {
-        h->next = q->freeList;
-        q->freeList = q->head;
-        q->head = pnext;
+        h->pNext = q->pAvail;
+        q->pAvail = q->pHead;
+        q->pHead = pnext;
     }
 }
 }   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_RemoveHeadPage
@@ -1174,47 +1174,47 @@ struct RecordBlock
     RecordBlock* next;
 };
 
-struct RecordPool
+struct BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48
 {
-    void* allocatorState;
-    RecordBlock** tailLink;
-    RecordBlock* activeBlock;
-    RecordBlock* spareBlocks;
-    Record* cursor;
-    RecordBlock* firstBlock;
-    uint32_t count;
+    void* pHead;
+    RecordBlock** ppTail;
+    RecordBlock* pCurr;
+    RecordBlock* pAvail;
+    Record* pCurrAddPos;
+    RecordBlock* pCurrHeadPos;
+    uint32_t Size;
 
     RecordBlock* BSTObjectArenaHeapAlloc_Allocate(size_t size);
     Record* BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Reserve();
 };
 
-Record* RecordPool::BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Reserve()
+Record* BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48::BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Reserve()
 {
-    if (!activeBlock ||
-        cursor == reinterpret_cast<Record*>(&activeBlock->next))
+    if (!pCurr ||
+        pCurrAddPos == reinterpret_cast<Record*>(&pCurr->next))
     {
-        RecordBlock* block = spareBlocks;
+        RecordBlock* block = pAvail;
         if (block)
-            spareBlocks = block->next;
+            pAvail = block->next;
         else
             block = BSTObjectArenaHeapAlloc_Allocate(sizeof(RecordBlock));
 
         if (block)
         {
             block->next = 0;
-            *tailLink = block;
-            tailLink = &block->next;
+            *ppTail = block;
+            ppTail = &block->next;
         }
 
-        activeBlock = block;
-        cursor = reinterpret_cast<Record*>(block);
-        if (!firstBlock)
-            firstBlock = block;
+        pCurr = block;
+        pCurrAddPos = reinterpret_cast<Record*>(block);
+        if (!pCurrHeadPos)
+            pCurrHeadPos = block;
     }
 
-    Record* record = cursor;
-    ++count;
-    ++cursor;
+    Record* record = pCurrAddPos;
+    ++Size;
+    ++pCurrAddPos;
     return record;
 }
 }   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Reserve

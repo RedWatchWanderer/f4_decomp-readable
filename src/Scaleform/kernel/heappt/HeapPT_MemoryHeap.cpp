@@ -12,8 +12,8 @@ struct MemoryHeapPT
 {
 	void** pVtable;
 	char pad08[0xc0];
-	unsigned __int64 uc8;
-	unsigned __int64 ud0;
+	unsigned __int64 pEngine;
+	unsigned __int64 pDebugStorage;
 };
 extern void* Scaleform_MemoryHeapPT_vftable[];
 void Scaleform_MemoryHeap_ctor(MemoryHeapPT* apThis);
@@ -22,8 +22,8 @@ MemoryHeapPT* Scaleform_MemoryHeapPT_ctor(MemoryHeapPT* apThis)
 {
 	Scaleform_MemoryHeap_ctor(apThis);
 	apThis->pVtable = Scaleform_MemoryHeapPT_vftable;
-	apThis->uc8 = 0;
-	apThis->ud0 = 0;
+	apThis->pEngine = 0;
+	apThis->pDebugStorage = 0;
 	return apThis;
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_ctor
@@ -54,12 +54,12 @@ extern "C" {
 struct TargetObject {
     void* vptr;             // offset 0
     char pad[0x90];         // offsets 8..0x97
-    char subobject;         // offset 0x98
+    unsigned char HeapLock[0x28];         // offset 0x98
 };
 
 extern "C" void* Scaleform_MemoryHeapPT_scalar_deleting_dtor(TargetObject* self, int flags) {
     self->vptr = Scaleform_MemoryHeap_vftable;
-    Scaleform_Lock_dtor(&self->subobject);
+    Scaleform_Lock_dtor(self->HeapLock);
     if (flags & 1)
         operator_delete_BGSAIWorldLocation(self);
     return self;
@@ -245,7 +245,7 @@ namespace ns_Scaleform_MemoryHeap_CreateRootHeapPT_HeapDesc {
 struct HeapRoot
 {
     uint8_t unk00[0x888];
-    CRITICAL_SECTION criticalSection;
+    CRITICAL_SECTION RootLock;
 };
 
 struct HeapDesc
@@ -269,7 +269,7 @@ void* Scaleform_MemoryHeap_CreateRootHeapPT(const HeapDesc* desc)
 {
     if (Scaleform_HeapPT_GlobalRoot != 0)
     {
-        CRITICAL_SECTION* criticalSection = &Scaleform_HeapPT_GlobalRoot->criticalSection;
+        CRITICAL_SECTION* criticalSection = &Scaleform_HeapPT_GlobalRoot->RootLock;
         EnterCriticalSection(criticalSection);
         if (Scaleform_Memory_pGlobalHeap != 0)
         {
@@ -288,31 +288,31 @@ void* Scaleform_MemoryHeap_CreateRootHeapPT(const HeapDesc* desc)
 
 // @f4 0x142120620  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:128
 namespace ns_Scaleform_MemoryHeap_CreateRootHeapPT_HeapPT_MemoryHeap {
-struct DisplayHeapDescriptor {
-  DisplayHeapDescriptor() {
-    arena = 0;
-    flags = 8;
-    minimumAlignment = 16;
-    granularity = 0x4000;
-    reserve = 0x4000;
-    threshold = 0x40000;
-    limit = 0;
-    heapId = 1;
+struct Scaleform_MemoryHeap_HeapDesc {
+  Scaleform_MemoryHeap_HeapDesc() {
+    Arena = 0;
+    Flags = 8;
+    MinAlign = 16;
+    Granularity = 0x4000;
+    Reserve = 0x4000;
+    Threshold = 0x40000;
+    Limit = 0;
+    HeapId = 1;
   }
-  uint32_t flags;
-  uint64_t minimumAlignment;
-  uint64_t granularity;
-  uint64_t reserve;
-  uint64_t threshold;
-  uint64_t limit;
-  uint64_t heapId;
-  uint64_t arena;
+  uint32_t Flags;
+  uint64_t MinAlign;
+  uint64_t Granularity;
+  uint64_t Reserve;
+  uint64_t Threshold;
+  uint64_t Limit;
+  uint64_t HeapId;
+  uint64_t Arena;
 };
-extern void *Scaleform_MemoryHeap_CreateRootHeapPT(const DisplayHeapDescriptor *descriptor);
+extern void *Scaleform_MemoryHeap_CreateRootHeapPT(const Scaleform_MemoryHeap_HeapDesc *descriptor);
 
 // src: reasoned creation of the global display heap with its default descriptor.
 void *CreateDefaultDisplayHeap() {
-  DisplayHeapDescriptor desc;
+  Scaleform_MemoryHeap_HeapDesc desc;
   return Scaleform_MemoryHeap_CreateRootHeapPT(&desc);
 }
 }   // namespace ns_Scaleform_MemoryHeap_CreateRootHeapPT_HeapPT_MemoryHeap
@@ -368,14 +368,14 @@ uint64_t Scaleform_MemoryHeapPT_GetAllocHeap(uint64_t self,uint64_t thisPtr)
 
 // @f4 0x142120850  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:980
 namespace ns_Scaleform_MemoryHeapPT_GetRootStats {
-struct Arg1;
+struct Scaleform_MemoryHeap_RootStats;
 class MemoryHeap;
 
-struct Arg1
+struct Scaleform_MemoryHeap_RootStats
 {
 	char pad00[0x40];
-	unsigned __int64 u40;
-	unsigned __int64 u48;
+	unsigned __int64 UserDebugFootprint;
+	unsigned __int64 UserDebugUsedSpace;
 };
 
 class MemoryHeap
@@ -416,18 +416,18 @@ public:
 	virtual void releaseCachedMem();
 	virtual void dumpMemoryLeaks();
 	virtual void checkIntegrity();
-	virtual void getUserDebugStats(Arg1*);
+	virtual void getUserDebugStats(Scaleform_MemoryHeap_RootStats*);
 };
 
 extern unsigned __int64 Scaleform_HeapPT_GlobalRoot;
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_HeapPT_HeapRoot_GetStats(unsigned __int64);
 
-void Scaleform_MemoryHeapPT_GetRootStats(void*, Arg1* stats)
+void Scaleform_MemoryHeapPT_GetRootStats(void*, Scaleform_MemoryHeap_RootStats* stats)
 {
 	Scaleform_HeapPT_HeapRoot_GetStats(Scaleform_HeapPT_GlobalRoot);
-	stats->u40 = 0;
-	stats->u48 = 0;
+	stats->UserDebugFootprint = 0;
+	stats->UserDebugUsedSpace = 0;
 	Scaleform_Memory_pGlobalHeap->getUserDebugStats(stats);
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_GetRootStats
@@ -493,36 +493,36 @@ struct MemoryHeapPT {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t SelfSize;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint32_t flags;
+    uint64_t OwnerThreadId;
+    uint64_t pAutoRelease;
+    uint32_t Info_Desc_Flags;
     uint32_t unk3C;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    ListLink list;
-    CriticalSection lock;
+    uint64_t Info_Desc_MinAlign;
+    uint64_t Info_Desc_Granularity;
+    uint64_t Info_Desc_Reserve;
+    uint64_t Info_Desc_Threshold;
+    uint64_t Info_Desc_Limit;
+    uint64_t Info_Desc_HeapId;
+    uint64_t Info_Desc_Arena;
+    uint64_t Info_pParent;
+    uint64_t Info_pName;
+    ListLink ChildHeaps;
+    CriticalSection HeapLock;
     uint64_t unkC0;
-    void* source;
+    void* pEngine;
 };
 
 // Adds up the size of the source and of every node in the list while holding the lock.
 size_t MemoryHeapPT::Scaleform_MemoryHeapPT_GetTotalFootprint() throw()
 {
-    LockGuard guard(&lock);
+    LockGuard guard(&HeapLock);
     size_t total = 0;
-    if (!(flags & 0x1000)) {
-        total = Scaleform_HeapPT_AllocEngine_GetFootprint(source);
+    if (!(Info_Desc_Flags & 0x1000)) {
+        total = Scaleform_HeapPT_AllocEngine_GetFootprint(pEngine);
     }
-    for (MemoryHeap* node = list.next; node != list.End(); node = node->next) {
+    for (MemoryHeap* node = ChildHeaps.next; node != ChildHeaps.End(); node = node->next) {
         total += node->GetTotalFootprint();
     }
     return total;

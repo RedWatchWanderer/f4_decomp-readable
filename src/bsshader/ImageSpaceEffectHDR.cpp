@@ -19,7 +19,7 @@ extern "C" uint8_t bHDRinCS_uValue_str;
 
 struct ImageSpaceEffectHDR {
     void* vtable;
-    uint8_t flag08;
+    uint8_t bIsActive;
     uint8_t unk09[0x37];
     uint8_t unk40[0x10];
 };
@@ -29,7 +29,7 @@ extern "C" ImageSpaceEffectHDR* ImageSpaceEffectHDR_ctor(ImageSpaceEffectHDR* se
     ImageSpaceEffect_ctor(self);
     self->vtable = &ImageSpaceEffectHDR_vftable;
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&self->unk40, 3);
-    self->flag08 = (bHDRinCS_uValue_str == 0) ? 1 : 0;
+    self->bIsActive = (bHDRinCS_uValue_str == 0) ? 1 : 0;
     return self;
 }
 }   // namespace ns_ImageSpaceEffectHDR_ctor
@@ -103,25 +103,25 @@ struct ImageSpaceManager {
     ImageSpaceEffect** pEffectList_m_pBase;
 };
 struct PassArray {
-    ShaderPass** entries;
-    unsigned short capacity, size, occupied, growBy;
+    ShaderPass** m_pBase;
+    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
 
     void SetAt(unsigned short index, ShaderPass* pass) {
-        if (index >= size) {
-            size = index + 1;
-            if (pass) ++occupied;
+        if (index >= m_usSize) {
+            m_usSize = index + 1;
+            if (pass) ++m_usESize;
         } else if (pass) {
-            if (!entries[index]) ++occupied;
-        } else if (entries[index]) {
-            --occupied;
+            if (!m_pBase[index]) ++m_usESize;
+        } else if (m_pBase[index]) {
+            --m_usESize;
         }
-        entries[index] = pass;
+        m_pBase[index] = pass;
     }
 };
 struct RenderTargets {
     const void* dispatch;
-    void** entries;
-    unsigned short capacity, size, occupied, growBy;
+    void** m_pBase;
+    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
 };
 struct ImageSpaceEffectHDR {
     char effectState[0x30];
@@ -291,7 +291,7 @@ public:
 };
 struct ImageSpaceTextureState {
     uint8_t state[0x10];
-    int target;
+    int iRenderTarget;
 };
 
 extern ImageSpaceManager* ImageSpaceManager_pInstance;
@@ -306,7 +306,7 @@ void ImageSpaceShaderParam_SetBlurClearMode(ImageSpaceEffectParam*);
 bool ImageSpaceEffectHDR::UpdateParams(ImageSpaceEffectParam*)
 {
     if (ImageSpaceEffectHDR_bEditor) {
-        if (ImageSpaceEffectHDR_spAdaptedLight.target >= 0)
+        if (ImageSpaceEffectHDR_spAdaptedLight.iRenderTarget >= 0)
             ImageSpaceTexture_ClearTexture(&ImageSpaceEffectHDR_spAdaptedLight);
         ImageSpaceEffectHDR_bClearAdaptedLight = false;
     }

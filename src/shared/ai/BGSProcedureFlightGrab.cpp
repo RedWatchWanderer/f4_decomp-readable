@@ -104,10 +104,10 @@ bool BGSProcedureFlightGrab_lambda_3917b636_operator_call(lambda_3917b636* key, 
 namespace ns_BGSProcedureFlightGrab_lambda_4b841932_operator_call {
 // A record whose top flag bits give its kind.
 struct Record {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 
@@ -121,10 +121,10 @@ bool BGSProcedureFlightGrab_lambda_4b841932_operator_call(void* unused, Record**
 {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -154,7 +154,7 @@ struct BGSProcessContext;
 struct Object3;
 struct Object4;
 struct BGSProcessParams;
-struct Object6;
+struct TESObjectREFR;
 struct Actor;
 struct PathingRequest;
 struct NiRefObject;
@@ -193,12 +193,12 @@ struct BGSProcessParams
     Actor* rProcessingActor; // +0x0
 };
 
-struct Object6
+struct TESObjectREFR
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
     uint8_t pad21[0x97];
-    void* mb8; // +0xb8
+    void* pParentCell; // +0xb8
 };
 
 struct Actor
@@ -418,11 +418,11 @@ struct NiRefObject
     int m_uiRefCount; // +0x8
 };
 
-struct StackObj40
+struct NiPoint3
 {
-    float m0; // +0x0
-    float m4; // +0x4
-    float m8; // +0x8
+    float x; // +0x0
+    float y; // +0x4
+    float z; // +0x8
 };
 
 
@@ -438,7 +438,7 @@ void* Actor_StartFlight(void*, int);
 void BGSProcedureFlightGrab_InitActorLocation(void* apArg1, BGSProcessContext* arContext, BGSVisitProceduresInitActorLocation* apArg3)
 {
     Object4* tmp;
-    StackObj40 elevatedPos;
+    NiPoint3 elevatedPos;
     if (apArg3->bLookingForSafePos != 0)
     {
         apArg3->bAllowMovingToSafePos = 0;
@@ -453,20 +453,20 @@ void BGSProcedureFlightGrab_InitActorLocation(void* apArg1, BGSProcessContext* a
     if (tmp != 0)
     {
         Actor* ractor = arContext->rParams->rProcessingActor;
-        Object6* value8 = (Object6*)tmp;
-        elevatedPos.m0 = tmp->md0;
-        elevatedPos.m4 = tmp->md4;
-        elevatedPos.m8 = tmp->md8 + 1e+03f;
+        TESObjectREFR* value8 = (TESObjectREFR*)tmp;
+        elevatedPos.x = tmp->md0;
+        elevatedPos.y = tmp->md4;
+        elevatedPos.z = tmp->md8 + 1e+03f;
 
         TESObjectREFR_SetLocationOnReference(ractor, &elevatedPos);
-        void* pintcell = value8->mb8;
+        void* pintcell = value8->pParentCell;
         void* pworld = TESObjectREFR_GetWorldSpace(value8);
         void* value12 = TaskQueueInterface_pInstance;
         float result5 = ractor->GetHeading();
         TaskQueueInterface_QueueActorSetPosition(value12, ractor, pintcell, &elevatedPos, result5, 0, 0);
         Actor_StartFlight(ractor, FLY_STATE_CRUISING);
         TESObjectREFR_MoveRefToNewSpace(ractor, pintcell, pworld);
-        union { Object6* value19; unsigned char pad_1[4]; }; value19 = value8;
+        union { TESObjectREFR* value19; unsigned char pad_1[4]; }; value19 = value8;
         if (value->m10 != 0)
         {
             PathingRequest* value17 = value->m10;
@@ -475,7 +475,7 @@ void BGSProcedureFlightGrab_InitActorLocation(void* apArg1, BGSProcessContext* a
             {
                 value17->vf0(-1 + 2);
             }
-            value19 = (Object6*)tmp;
+            value19 = (TESObjectREFR*)tmp;
         }
         NiRefObject* sub = (NiRefObject*)&value19->m20;
         long result10 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
@@ -575,7 +575,7 @@ inline void BSFixedString::Assign( const char* text )
 struct ProcedureFactoryTable // src: reasoned
 {
     uint8_t headerBytes[0x1818];
-    void*   entries;
+    void*   pTable;
 };
 
 template <class Key, class Base, unsigned int Capacity>
@@ -626,7 +626,7 @@ void RegisterProcedureFlightGrabFactory() // src: RTTI
         BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes.data, 0 );
         uint32_t hash = crc;
         bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes, &self, &existing ) )
+        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes, &self, &existing ) )
         {
             BSTScatterTableBase_Rehash_IProcedure( table );
         }
@@ -767,7 +767,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 // src: symbol map (BSPointerHandle<TESObjectREFR>)
 struct ObjectRefHandle
 {
-    uint32_t m_handle;
+    uint32_t iBits;
 };
 
 // src: symbol map (BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer)
@@ -1297,7 +1297,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray  params;  // 08
+    ParameterArray  Parameters;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -1561,7 +1561,7 @@ extern "C" {
 
 struct PathingRequest {
     void** vtable;
-    volatile long refCount;
+    volatile long uiRefCount;
     uint32_t unk0c;
 };
 
@@ -1576,7 +1576,7 @@ extern "C" BGSProcedureFlightGrabExecState* BGSProcedureFlightGrabExecState_scal
     self->vtable = (void**)&BGSProcedureFlightGrabExecState_vftable;
     PathingRequest* obj = self->spPathRequest_pPtr;
     if (obj != nullptr) {
-        if (_InterlockedDecrement(&obj->refCount) == 0) {
+        if (_InterlockedDecrement(&obj->uiRefCount) == 0) {
             typedef void (*Dtor)(PathingRequest*, int);
             Dtor dtor = reinterpret_cast<Dtor>(obj->vtable[0]);
             dtor(obj, 1);
@@ -1670,16 +1670,16 @@ void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureFlightGrabParamT
 // @f4 0x1406da2f0  shared/ai/BGSProcessContext.h:99
 struct UnkObject {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
+    uint64_t pInitialLocation;
+    uint64_t pInitialTarget;
+    uint32_t hInitialRef;
     uint16_t unk1C;
-    uint8_t unk1E;
-    uint8_t unk1F;
+    uint8_t bPreferredTrisOnly;
+    uint8_t bLookingForSafePos;
 };
 
 unsigned int BGSVisitProceduresInitActorLocation_QLookingForSafePos(UnkObject* self) {
-    return self->unk1F;
+    return self->bLookingForSafePos;
 }
 
 // @f4 0x1406da300  shared/ai/BGSProcedure.h:313

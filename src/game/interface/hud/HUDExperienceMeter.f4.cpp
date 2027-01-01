@@ -204,7 +204,7 @@ public:
     void CreateAndSetFiltersToHUD(HUDColorTypes type, float alpha);
 
     uint8_t pad58[0x38];
-    PointerArray<BSGFxShaderFXTarget*> shaderFXObjects;  // +90
+    PointerArray<BSGFxShaderFXTarget*> ShaderFXObjectsA;  // +90
     uint8_t padA8[0x8];
 };
 
@@ -440,7 +440,7 @@ public:
         bool EventReceived;                                     // 10
     };
 
-    ValueState State;      // 08
+    ValueState EventDataStruct;      // 08
     BSSpinLock DataLock;   // 1c
 };
 
@@ -458,18 +458,18 @@ public:
 };
 
 // A string with a fixed 260-character buffer.
-struct FixedString260
+struct BSStaticStringT_260
 {
-    FixedString260() : pString(0), sLen(0), sMaxLen(0) {}
+    BSStaticStringT_260() : pString(0), sLen(0), sMaxLen(0) {}
     const char* c_str() const { return pString ? pString : ""; }
 
-    char Buffer[260];         // 000
+    char pMemberString[260];         // 000
     char* pString;            // 108
     unsigned short sLen;      // 110
     unsigned short sMaxLen;   // 112
 };
 
-int BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(FixedString260* apString, const char* apFormat, ...);
+int BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260* apString, const char* apFormat, ...);
 
 unsigned short Actor_GetLevel(const Actor* apActor);
 extern Actor* pPlayer_2;
@@ -489,15 +489,15 @@ void HUDExperienceMeter::UpdateDisplayObject()
     BSTValueEventSink<ExperienceMeterDisplayEvent>::ValueState xpData;
     {
         BSAutoLock<BSSpinLock> lock(ExperienceDisplayData.DataLock);
-        new (&xpData) BSTValueEventSink<ExperienceMeterDisplayEvent>::ValueState(ExperienceDisplayData.State);
-        ExperienceDisplayData.State.EventReceived = false;
+        new (&xpData) BSTValueEventSink<ExperienceMeterDisplayEvent>::ValueState(ExperienceDisplayData.EventDataStruct);
+        ExperienceDisplayData.EventDataStruct.EventReceived = false;
     }
 
     if (xpData.EventReceived)
     {
         if (xpData.OptionalValue.hasValue)
         {
-            FixedString260 numberText;
+            BSStaticStringT_260 numberText;
             BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&numberText, "%04u", xpData.OptionalValue.Value().XPAmount);
             NumberText.SetText(numberText.c_str());
 
@@ -526,7 +526,7 @@ void HUDExperienceMeter::UpdateDisplayObject()
             ShowingSyncedXP = xpData.OptionalValue.Value().SyncedXP;
             if (xpData.OptionalValue.Value().ShowLevelUp)
             {
-                FixedString260 youveReachedLevel;
+                BSStaticStringT_260 youveReachedLevel;
                 BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&youveReachedLevel, "$$YOU'VE_REACHED_LEVEL %u.", Actor_GetLevel(pPlayer_2));
                 SendHUDMessage_ShowHUDMessage(youveReachedLevel.c_str(), 0, true, true);
 

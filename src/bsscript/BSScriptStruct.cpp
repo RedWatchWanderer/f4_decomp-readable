@@ -25,16 +25,16 @@ class StructTypeInfo {
 public:
     virtual ~StructTypeInfo();
 
-    volatile long refCount;
-    void* name;
-    void* containingObjType;
+    volatile long uiRefCount;
+    void* sName;
+    void* pContainingObjTypeInfo;
     BSTArrayHeapAllocator varAlloc;
     BSTArrayBase variables;
 };
 
 struct Variable {
-    uint64_t type;
-    uint64_t value;
+    uint64_t VarType;
+    uint64_t uiValue;
 };
 
 // src: modding community
@@ -61,7 +61,7 @@ Struct::~Struct() {
     }
 
     StructTypeInfo* t = type;
-    if (t && _InterlockedDecrement(&t->refCount) == 0) {
+    if (t && _InterlockedDecrement(&t->uiRefCount) == 0) {
         delete t;
     }
 }
@@ -108,7 +108,7 @@ public:
 struct TypeInfo
 {
     uint8_t pad00[0x30];
-    uint32_t slotCount;  // 0x30
+    uint32_t VariablesA_iSize;  // 0x30
 };
 
 // One 16-byte value slot.
@@ -137,7 +137,7 @@ void TypedObject::BSScript_Struct_PreSave(IVMSaveLoadInterface* arSaveLoadInterf
     BSScript_Internal_WritableTypeTable_AddToTypeTable_StructTypeInfo(arSaveLoadInterface->GetWritableTypeTable(), &type, arSaveLoadInterface);
     if (hasSlots)
     {
-        uint32_t count = type->slotCount;
+        uint32_t count = type->VariablesA_iSize;
         for (uint32_t i = 0; i < count; ++i)
         {
             BSScript_Variable_PreSave(&slots[i], arSaveLoadInterface);
@@ -165,12 +165,12 @@ public:
     template <class T>
     int WriteValue(T value)
     {
-        if (UseStreamBuffer && buffer)
+        if (UseStreamBuffer && upStreamBuffer)
         {
             int error = BSStorage_PrepareStreamBuffer(sizeof(T));
             if (error)
                 return error;
-            StreamBuffer* target = buffer;
+            StreamBuffer* target = upStreamBuffer;
             *(T*)target->cursor = value;
             target->cursor += sizeof(T);
             return 0;
@@ -181,7 +181,7 @@ public:
     bool BSScript_Struct_SaveEmptyStruct();
 
     char pad08[0x10 - 0x8];
-    StreamBuffer* buffer;    // 0x10
+    StreamBuffer* upStreamBuffer;    // 0x10
     bool UseStreamBuffer;                       // 0x18
 };
 
@@ -198,26 +198,26 @@ bool BSStorage::BSScript_Struct_SaveEmptyStruct()
 namespace ns_BSScript_Struct_ctor {
 struct StructTypeInfo {
     void* vptr;
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct TypePtr { StructTypeInfo* ptr; };
-struct Struct { unsigned int refCount; BSSpinLock lock; TypePtr pType; bool bConstructed; bool bValid; };
+struct BSTSmartPointer_BSScript_StructTypeInfo { StructTypeInfo* pPtr; };
+struct Struct { unsigned int uiRefCount; BSSpinLock StructLock; BSTSmartPointer_BSScript_StructTypeInfo pType; bool bConstructed; bool bValid; };
 
 #pragma pack(push, 4)
 struct LockView { unsigned int refCount; volatile uint64_t lockWord; };
 #pragma pack(pop)
 
 // BSScript::Struct::Struct — src: PC_PDB_2019 0x14271c440
-Struct* BSScript_Struct_ctor(Struct* self, const TypePtr* apType)
+Struct* BSScript_Struct_ctor(Struct* self, const BSTSmartPointer_BSScript_StructTypeInfo* apType)
 {
-    self->refCount = 0;
-    self->lock.owningThread = 0;
-    self->lock.lockCount = 0;
+    self->uiRefCount = 0;
+    self->StructLock.owningThread = 0;
+    self->StructLock.lockCount = 0;
     (void)((LockView*)self)->lockWord;
-    self->pType.ptr = apType->ptr;
-    if (apType->ptr != nullptr)
-        _InterlockedIncrement(&apType->ptr->refCount);
+    self->pType.pPtr = apType->pPtr;
+    if (apType->pPtr != nullptr)
+        _InterlockedIncrement(&apType->pPtr->uiRefCount);
     self->bConstructed = false;
     self->bValid = true;
     return self;
@@ -226,24 +226,24 @@ Struct* BSScript_Struct_ctor(Struct* self, const TypePtr* apType)
 
 // @f4 0x14271c470  bsscript/BSScriptStruct.cpp:308
 namespace ns_BSScript_Struct_Construct {
-struct Source {
+struct BSScript_StructTypeInfo {
     char pad00[0x68];
-    int32_t state;  // 68
+    int32_t eLinkedValid;  // 68
 };
 struct Object {
     char pad00[0x10];
-    Source* source;  // 10
+    BSScript_StructTypeInfo* source;  // 10
     bool done;                 // 18
     bool ready;                // 19
     char pad1a[6];
     char result[8];            // 20
 };
-void BSScript_StructTypeInfo_ConstructInstanceVars(Source* source, void* result);
+void BSScript_StructTypeInfo_ConstructInstanceVars(BSScript_StructTypeInfo* source, void* result);
 
 // Marks the object ready when its source is in state 3, then fetches the result through BSScript_StructTypeInfo_ConstructInstanceVars.
 void BSScript_Struct_Construct(Object* object)
 {
-    object->ready = object->source->state == 3;
+    object->ready = object->source->eLinkedValid == 3;
     if (object->ready) {
         BSScript_StructTypeInfo_ConstructInstanceVars(object->source, object->result);
         object->done = true;
@@ -676,9 +676,9 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's three captures.
 struct ScriptArrayCallbackImpl3 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
-    void* capture2;
+    void* _Callee__Object___this;
+    void* _Callee__Object_curVar;
+    void* _Callee__Object_aNameGenerator;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -694,9 +694,9 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_7f4e4e03_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_7f4e4e03;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
-        copy->capture2 = impl->capture2;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->_Callee__Object_curVar = impl->_Callee__Object_curVar;
+        copy->_Callee__Object_aNameGenerator = impl->_Callee__Object_aNameGenerator;
     }
     return copy;
 }
@@ -739,7 +739,7 @@ struct Lambda7f4e4e03FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda7f4e4e03FuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object___this;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -825,9 +825,9 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's three captures.
 struct ScriptArrayCallbackImpl3 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
-    void* capture2;
+    void* _Callee__Object___this;
+    void* _Callee__Object_curVar;
+    void* _Callee__Object_aNameGenerator;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -843,9 +843,9 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_7f4e4e03_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_7f4e4e03;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
-        copy->capture2 = impl->capture2;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->_Callee__Object_curVar = impl->_Callee__Object_curVar;
+        copy->_Callee__Object_aNameGenerator = impl->_Callee__Object_aNameGenerator;
     }
     return copy;
 }

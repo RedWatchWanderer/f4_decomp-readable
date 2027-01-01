@@ -320,14 +320,14 @@ struct Record
 {
     unsigned int unk00;
     unsigned int unk04;
-    unsigned int unk08;
+    unsigned int m_memSizeAndRefCount;
     unsigned int unk0c;
     unsigned int unk10;
     unsigned int unk14;
     unsigned int unk18;
     unsigned int unk1c;
-    unsigned int unk20;
-    unsigned int unk24;
+    unsigned int m_cachedBindables_m_size;
+    unsigned int m_cachedBindables_m_capacityAndFlags;
     unsigned int unk28;
     unsigned int unk2c;
     unsigned int unk30;
@@ -340,17 +340,17 @@ struct Record
     unsigned int unk4c;
     unsigned int unk50;
     unsigned int unk54;
-    unsigned int unk58;
-    unsigned int unk5c;
+    unsigned int m_limitAngleDegrees;
+    unsigned int m_currentAngle;
     unsigned int unk60;
-    unsigned int unk64;
-    unsigned int unk68;
-    unsigned int unk6c;
-    float value;
+    unsigned int m_gain;
+    unsigned int m_boneRadius;
+    unsigned int m_castOffset;
+    float m_timeStep;
 };
 void BSLimbIKModifier_update(Record* record, unsigned int context, float value)
 {
-    record->value = value;
+    record->m_timeStep = value;
 }
 
 // @f4 0x141f6bf10  Havok/behavior/custom/modifier/bslimbik/BSLimbIKModifier.cpp:74
@@ -379,16 +379,16 @@ struct BSLimbIKModifier
 struct Arg1
 {
 	char pad00[0x50];
-	unsigned char u50;
+	unsigned char m_enable;
 	char pad51[0x7];
-	unsigned int u58;
-	unsigned int u5c;
-	unsigned short u60;
-	unsigned short u62;
-	unsigned int u64;
-	unsigned int u68;
-	unsigned int u6c;
-	unsigned int u70;
+	unsigned int m_limitAngleDegrees;
+	unsigned int m_currentAngle;
+	unsigned short m_startBoneIndex;
+	unsigned short m_endBoneIndex;
+	unsigned int m_gain;
+	unsigned int m_boneRadius;
+	unsigned int m_castOffset;
+	unsigned int m_timeStep;
 };
 
 extern void* hkbModifier_vftable[];
@@ -399,16 +399,16 @@ BSLimbIKModifier* BSLimbIKModifier_ctor(BSLimbIKModifier* apThis, Arg1* mod)
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->m_enable = (unsigned char)mod->u50;
+	apThis->m_enable = (unsigned char)mod->m_enable;
 	apThis->pVtable = BSLimbIKModifier_vftable;
-	apThis->m_limitAngleDegrees = mod->u58;
-	apThis->m_currentAngle = mod->u5c;
-	apThis->m_startBoneIndex = (unsigned short)mod->u60;
-	apThis->m_endBoneIndex = (unsigned short)mod->u62;
-	apThis->m_gain = mod->u64;
-	apThis->m_boneRadius = mod->u68;
-	apThis->m_castOffset = mod->u6c;
-	apThis->m_timeStep = mod->u70;
+	apThis->m_limitAngleDegrees = mod->m_limitAngleDegrees;
+	apThis->m_currentAngle = mod->m_currentAngle;
+	apThis->m_startBoneIndex = (unsigned short)mod->m_startBoneIndex;
+	apThis->m_endBoneIndex = (unsigned short)mod->m_endBoneIndex;
+	apThis->m_gain = mod->m_gain;
+	apThis->m_boneRadius = mod->m_boneRadius;
+	apThis->m_castOffset = mod->m_castOffset;
+	apThis->m_timeStep = mod->m_timeStep;
 	apThis->m_pSkeletonMemory = 0;
 	return apThis;
 }

@@ -249,20 +249,20 @@ class NiNode : public NiAVObject
 class NiTransform
 {
 public:
-    NiTransform() : scale(1.0f) {}
+    NiTransform() : m_fScale(1.0f) {}
 
-    float rotate[12];
-    float translate[3];
-    float scale;
+    float m_Rotate[12];
+    float m_Translate[3];
+    float m_fScale;
 };
 
 class BGSBodyPart
 {
 public:
     char pad00[0x48];
-    BSFixedString partNode;
+    BSFixedString GoreObjectName;
     char pad50[0x115 - 0x50];
-    uint8_t limb;
+    uint8_t Data_cType;
 };
 
 class BGSBodyPartData
@@ -426,7 +426,7 @@ public:
     void ExplodeLimb(BGSBodyPartDefs::LIMB_ENUM limb, NiAVObject* node, const NiTransform& transform);
 
     char pad008[0x300 - 0x8];
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 class ScrapHeap;
@@ -492,13 +492,13 @@ typedef BSScrapArray<const BGSMod::Attachment::Mod*> ModArray;
 
 struct GatherLimbModsFunctor
 {
-    BGSBodyPart*& bodyPart;
-    ModArray& mods;
+    BGSBodyPart*& pbodyPart;
+    ModArray& modsToRemoveA;
 };
 
 struct HideModGeometryFunctor
 {
-    const BGSMod::Attachment::Mod*& mod;
+    const BGSMod::Attachment::Mod*& apMod;
 };
 
 bool NiNode_ForEachChild_lambda_26eedc1a(NiAVObject* root, GatherLimbModsFunctor& functor);
@@ -544,15 +544,15 @@ bool BGSObjectInstanceExtra::RemoveModsOnLimb(Actor& arActor, const ActorValueIn
                 }
                 NiAVObject* node = 0;
                 if (root) {
-                    node = root->GetObjectByName(pbodyPart->partNode);
+                    node = root->GetObjectByName(pbodyPart->GoreObjectName);
                 }
-                if (!node && arActor.currentProcess) {
-                    node = arActor.currentProcess->GetDamageNode(static_cast<BGSBodyPartDefs::LIMB_ENUM>(pbodyPart->limb));
+                if (!node && arActor.pCurrentProcess) {
+                    node = arActor.pCurrentProcess->GetDamageNode(static_cast<BGSBodyPartDefs::LIMB_ENUM>(pbodyPart->Data_cType));
                 }
                 if (node) {
                     NiTransform goreTransform;
                     arActor.SetupDismembermentGoreTransform(*pbodyPart, *node, 0.0f, goreTransform);
-                    arActor.ExplodeLimb(static_cast<BGSBodyPartDefs::LIMB_ENUM>(pbodyPart->limb), node, goreTransform);
+                    arActor.ExplodeLimb(static_cast<BGSBodyPartDefs::LIMB_ENUM>(pbodyPart->Data_cType), node, goreTransform);
                 }
                 if (apModsRemoved) {
                     modsToRemoveA.CopyTo(*apModsRemoved);
@@ -603,30 +603,30 @@ struct NiPoint3 {
 struct NiMatrix3 {
     NiMatrix3() {}
     NiMatrix3(__m128 x, __m128 y, __m128 z) {
-        entries[0][0] = x.m128_f32[0];
-        entries[0][1] = x.m128_f32[1];
-        entries[0][2] = x.m128_f32[2];
-        entries[0][3] = x.m128_f32[3];
-        entries[1][0] = y.m128_f32[0];
-        entries[1][1] = y.m128_f32[1];
-        entries[1][2] = y.m128_f32[2];
-        entries[1][3] = y.m128_f32[3];
-        entries[2][0] = z.m128_f32[0];
-        entries[2][1] = z.m128_f32[1];
-        entries[2][2] = z.m128_f32[2];
-        entries[2][3] = z.m128_f32[3];
+        m_pEntry[0][0] = x.m128_f32[0];
+        m_pEntry[0][1] = x.m128_f32[1];
+        m_pEntry[0][2] = x.m128_f32[2];
+        m_pEntry[0][3] = x.m128_f32[3];
+        m_pEntry[1][0] = y.m128_f32[0];
+        m_pEntry[1][1] = y.m128_f32[1];
+        m_pEntry[1][2] = y.m128_f32[2];
+        m_pEntry[1][3] = y.m128_f32[3];
+        m_pEntry[2][0] = z.m128_f32[0];
+        m_pEntry[2][1] = z.m128_f32[1];
+        m_pEntry[2][2] = z.m128_f32[2];
+        m_pEntry[2][3] = z.m128_f32[3];
     }
 
-    float entries[3][4];
+    float m_pEntry[3][4];
 };
 
 class NiTransform {
 public:
-    NiMatrix3 rotate;
-    NiPoint3 translate;
-    float scale;
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
 
-    NiTransform() : scale(1.0f) {}
+    NiTransform() : m_fScale(1.0f) {}
 };
 
 struct __declspec(align(16)) NiWorldTransform {
@@ -656,11 +656,11 @@ public:
 class BGSBodyPart {
 public:
     uint8_t partData[0x48];
-    BSFixedString nodeName;
+    BSFixedString GoreObjectName;
     uint8_t fxData[0xb8];
-    BGSArtObject* crippleArt;
+    BGSArtObject* Data_pArtObject;
     uint8_t goreData[5];
-    uint8_t limb;
+    uint8_t Data_cType;
 };
 
 class BGSBodyPartData {
@@ -702,7 +702,7 @@ public:
     uint8_t formData[0x48];
     KeywordForm keywords;
     uint8_t referenceData[0x60];
-    TESObjectCELL* parentCell;
+    TESObjectCELL* pParentCell;
 
     NiAVObject* Get3D(bool firstPerson) const { return vtable->Get3D(this, firstPerson); }
     TESRace* GetRace() const { return vtable->GetRace(this); }
@@ -715,10 +715,10 @@ public:
     void ExplodeLimb(BGSBodyPartDefs::LIMB_ENUM, NiAVObject*, const NiTransform&);
 
     uint8_t actorState[0x210];
-    uint32_t actorFlags;
-    bool ExcludesLimbDamage() const { return (static_cast<uint8_t>(actorFlags >> 26) & 1) != 0; }
+    uint32_t m_uFlags;
+    bool ExcludesLimbDamage() const { return (static_cast<uint8_t>(m_uFlags >> 26) & 1) != 0; }
     uint8_t processState[0x2c];
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 class ProcessLists {
@@ -730,19 +730,19 @@ class MagicItem;
 struct __declspec(align(16)) SpawnExplosionData {
     SpawnExplosionData(BGSExplosion* explosion,
         __m128 translation, __m128 rowX, __m128 rowY, __m128 rowZ)
-        : explosion(explosion), target(nullptr), weapon(nullptr),
-          handles(_mm_setzero_si128()), position(translation), rotation(rowX, rowY, rowZ) {}
+        : pExplosionBase(explosion), pExplodedRef(nullptr), pSpell(nullptr),
+          handles(_mm_setzero_si128()), Origin(translation), Rotation(rowX, rowY, rowZ) {}
 
-    BGSExplosion* explosion;
-    TESObjectCELL* cell;
-    TESObjectREFR* source;
-    TESObjectREFR* target;
-    TESObjectREFR* owner;
-    MagicItem* weapon;
+    BGSExplosion* pExplosionBase;
+    TESObjectCELL* pCell;
+    TESObjectREFR* pOwnerRef;
+    TESObjectREFR* pExplodedRef;
+    TESObjectREFR* pSpawnRef;
+    MagicItem* pSpell;
     __m128i handles;
-    NiPoint3 position;
-    __declspec(align(16)) NiMatrix3 rotation;
-    float scale;
+    NiPoint3 Origin;
+    __declspec(align(16)) NiMatrix3 Rotation;
+    float fScale;
 };
 
 class Explosion {
@@ -810,7 +810,7 @@ struct ModIndexData {
     uint8_t flags;
 };
 
-struct ObjectInstanceData {
+struct BSTDataBuffer_1_BSDataBufferHeapAllocator {
     struct Section {
         union {
             uint32_t sizeAndType;
@@ -821,18 +821,18 @@ struct ObjectInstanceData {
         };
     };
 
-    uint8_t* data;
-    uint32_t size;
+    uint8_t* pBuffer;
+    uint32_t uiSize;
 
     uint32_t GetModData(ModIndexData*& mods) const {
-        if (data) {
-            const Section* sections = reinterpret_cast<const Section*>(data + size);
+        if (pBuffer) {
+            const Section* sections = reinterpret_cast<const Section*>(pBuffer + uiSize);
             if (sections) {
                 uint32_t offset = 0;
                 for (uint32_t i = 0; i < 1; ++i) {
                     const Section& section = sections[i];
                     if (section.type == 0) {
-                        mods = reinterpret_cast<ModIndexData*>(data + offset);
+                        mods = reinterpret_cast<ModIndexData*>(pBuffer + offset);
                         return (section.sizeAndType >> 3) & 0x1fffff;
                     }
                     if (section.type == 0xff)
@@ -847,8 +847,8 @@ struct ObjectInstanceData {
 };
 
 struct SetModDamage {
-    const uint32_t& formID;
-    const bool& damaged;
+    const uint32_t& id;
+    const bool& bdisable;
 };
 
 class BGSObjectInstanceExtra {
@@ -857,7 +857,7 @@ public:
 
 private:
     uint8_t extraData[0x18];
-    ObjectInstanceData* instanceData;
+    BSTDataBuffer_1_BSDataBufferHeapAllocator* pValues;
 };
 
 extern "C" void DoUpdate_BSScrapArray(BSScrapArray<LimbSubsegmentDamage>&, const NiAVObject&, const BGSBodyPart&, float);
@@ -890,20 +890,20 @@ bool BGSObjectInstanceExtra::UpdateLimbSubsegmentDamage(Actor& actor, const Acto
                     if (aOriginalCondition > aNewCondition) {
                         const float threshold = static_cast<float>(iPartialCrippleAV.uValue.u);
                         if (aOriginalCondition > threshold && !(aNewCondition > threshold)) {
-                            NiAVObject* limbNode = model->GetObjectByName(part->nodeName);
-                            if (!limbNode && actor.currentProcess) {
-                                limbNode = actor.currentProcess->GetDamageNode(static_cast<BGSBodyPartDefs::LIMB_ENUM>(part->limb));
+                            NiAVObject* limbNode = model->GetObjectByName(part->GoreObjectName);
+                            if (!limbNode && actor.pCurrentProcess) {
+                                limbNode = actor.pCurrentProcess->GetDamageNode(static_cast<BGSBodyPartDefs::LIMB_ENUM>(part->Data_cType));
                             }
                             if (limbNode) {
                                 NiTransform goreTransform;
                                 actor.SetupDismembermentGoreTransform(*part, *limbNode, 0.0f, goreTransform);
-                                actor.ExplodeLimb(static_cast<BGSBodyPartDefs::LIMB_ENUM>(part->limb), limbNode, goreTransform);
+                                actor.ExplodeLimb(static_cast<BGSBodyPartDefs::LIMB_ENUM>(part->Data_cType), limbNode, goreTransform);
                             }
                         }
                     } else {
                         const float threshold = static_cast<float>(iPartialCrippleAV.uValue.u);
-                        if (!(aOriginalCondition > threshold) && aNewCondition > threshold && part->crippleArt) {
-                            BSTSingletonSDMBase_pinstanceS_ProcessLists->FinishModelEffect(&actor, part->crippleArt);
+                        if (!(aOriginalCondition > threshold) && aNewCondition > threshold && part->Data_pArtObject) {
+                            BSTSingletonSDMBase_pinstanceS_ProcessLists->FinishModelEffect(&actor, part->Data_pArtObject);
                         }
                     }
 
@@ -931,9 +931,9 @@ bool BGSObjectInstanceExtra::UpdateLimbSubsegmentDamage(Actor& actor, const Acto
                             if (wasEnabled && !update.enabled) {
                                 damaged = true;
                                 changed = true;
-                                if (instanceData) {
+                                if (pValues) {
                                     ModIndexData* mod;
-                                    const uint32_t modCount = instanceData->GetModData(mod);
+                                    const uint32_t modCount = pValues->GetModData(mod);
                                     for (uint32_t i = 0; i < modCount; ++i, ++mod) {
                                         if (mod->formID == id) {
                                             mod->damaged = damaged;
@@ -948,19 +948,19 @@ bool BGSObjectInstanceExtra::UpdateLimbSubsegmentDamage(Actor& actor, const Acto
                         }
                     }
 
-                    if (explosionSegment && actor.parentCell) {
+                    if (explosionSegment && actor.pParentCell) {
                         const NiWorldTransform& world = explosionSegment->transforms->world;
                         const __m128 rowX = world.rotation[0];
                         const __m128 rowY = world.rotation[1];
                         const __m128 rowZ = world.rotation[2];
                         const __m128 position = world.translation;
                         BGSExplosion* explosion = actor.GetRace()->GetSubsegmentExplosion();
-                        TESObjectCELL* const cell = actor.parentCell;
+                        TESObjectCELL* const cell = actor.pParentCell;
                         SpawnExplosionData spawn(explosion ? explosion : SubsegmentDefaultExplosion_pForm, position, rowX, rowY, rowZ);
-                        spawn.scale = 1.0f;
-                        spawn.cell = cell;
-                        spawn.owner = &actor;
-                        spawn.source = &actor;
+                        spawn.fScale = 1.0f;
+                        spawn.pCell = cell;
+                        spawn.pSpawnRef = &actor;
+                        spawn.pOwnerRef = &actor;
                         Explosion::SpawnExplosion(spawn);
                     }
                 }

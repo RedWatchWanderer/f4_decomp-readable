@@ -158,11 +158,11 @@ struct BSLookAtCapturePoseModifier
 struct Arg1
 {
 	char pad00[0x50];
-	unsigned char u50;
+	unsigned char m_enable;
 	char pad51[0x7];
-	unsigned int u58;
-	unsigned char u5c;
-	unsigned char u5d;
+	unsigned int m_capturePoseEventId;
+	unsigned char m_capturePoseOnActivate;
+	unsigned char m_capturePose;
 };
 
 extern void* hkbModifier_vftable[];
@@ -173,11 +173,11 @@ BSLookAtCapturePoseModifier* BSLookAtCapturePoseModifier_ctor(BSLookAtCapturePos
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->m_enable = (unsigned char)mod->u50;
+	apThis->m_enable = (unsigned char)mod->m_enable;
 	apThis->pVtable = BSLookAtCapturePoseModifier_vftable;
-	apThis->m_capturePoseEventId = mod->u58;
-	apThis->m_capturePoseOnActivate = (unsigned char)mod->u5c;
-	apThis->m_capturePose = (unsigned char)mod->u5d;
+	apThis->m_capturePoseEventId = mod->m_capturePoseEventId;
+	apThis->m_capturePoseOnActivate = (unsigned char)mod->m_capturePoseOnActivate;
+	apThis->m_capturePose = (unsigned char)mod->m_capturePose;
 	return apThis;
 }
 }   // namespace ns_BSLookAtCapturePoseModifier_ctor_2

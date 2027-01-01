@@ -111,9 +111,9 @@ struct NiPoint3 {
 };
 
 struct SpeakerHandles {
-    SpeakerHandles(const uint32_t& s, const uint32_t& l) : speaker(s), lastSpeaker(l) {}
-    uint32_t speaker;
-    uint32_t lastSpeaker;
+    SpeakerHandles(const uint32_t& s, const uint32_t& l) : hSpeaker(s), hLastSpeaker(l) {}
+    uint32_t hSpeaker;
+    uint32_t hLastSpeaker;
 };
 
 inline uint32_t getHandle(const uint32_t& value) { return value; }
@@ -204,7 +204,7 @@ struct MenuTopicManager
 
 struct Member18_Type
 {
-	char data[0x8];
+	char mLock[0x8];
 };
 
 struct Type
@@ -378,15 +378,15 @@ struct MenuTopicManager
 };
 
 // Menu singletons: their first word is the class vtable the comparisons test.
-struct MenuSingleton
+struct BSFixedString
 {
-    void* vtable;  // 0x00
+    void* pData;  // 0x00
 };
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(uint32_t* handle, MenuTopicTarget** result);
-MenuSingleton* InterfaceStrings_QBarterMenu();
-MenuSingleton* InterfaceStrings_QPauseMenu();
-MenuSingleton* InterfaceStrings_QPipboyMenu();
+BSFixedString* InterfaceStrings_QBarterMenu();
+BSFixedString* InterfaceStrings_QPauseMenu();
+BSFixedString* InterfaceStrings_QPipboyMenu();
 
 int MenuTopicManager_ProcessEvent_MenuOpenCloseEvent(MenuTopicManager* manager, MenuTopicTarget* arEvent)
 {
@@ -408,14 +408,14 @@ int MenuTopicManager_ProcessEvent_MenuOpenCloseEvent(MenuTopicManager* manager, 
     if (!isTarget)
         return Continue;
 
-    if (!arEvent->unk08 && arEvent->vtable == InterfaceStrings_QBarterMenu()->vtable)
+    if (!arEvent->unk08 && arEvent->vtable == InterfaceStrings_QBarterMenu()->pData)
         ((void (*)(MenuTopicTarget*, int))((void**)found->vtable)[97])(found, 0);
 
-    if (arEvent->vtable != InterfaceStrings_QPauseMenu()->vtable)
+    if (arEvent->vtable != InterfaceStrings_QPauseMenu()->pData)
     {
-        if (arEvent->vtable != InterfaceStrings_QBarterMenu()->vtable)
+        if (arEvent->vtable != InterfaceStrings_QBarterMenu()->pData)
         {
-            if (arEvent->vtable != InterfaceStrings_QPipboyMenu()->vtable)
+            if (arEvent->vtable != InterfaceStrings_QPipboyMenu()->pData)
                 return Continue;
         }
     }
@@ -464,7 +464,7 @@ extern "C" __declspec(thread) int etMemContextS;   // thread-local load marker
 
 struct BSPointerHandle  // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >  // src: PDB 1.10.155
 {
-    unsigned int uiHandle;
+    unsigned int iBits;
 };
 
 struct BSHandleRefObject  // src: PDB 1.10.155
@@ -586,7 +586,7 @@ extern const unsigned BSUntypedPointerHandle_21_5_hNull;
 class BGSScene {
 public:
   char sceneData[0xb8];
-  unsigned flags;
+  unsigned uiFlags;
 };
 class TESIdleForm;
 class Actor;
@@ -759,7 +759,7 @@ public:
   void DisableInput() {
     BGSScene *scene = pPlayer_2->CurrentScene();
     if (scene)
-      scene->flags &= ~0x400u;
+      scene->uiFlags &= ~0x400u;
     bCanSkip = false;
     BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bShowhelpbutton = false;
     if (bAllowInput)
@@ -892,14 +892,14 @@ void MenuTopicManager::MenuTopicManager_ResetLookTimer()
 
 // @f4 0x140ca30c0  game/dialogue/MenuTopic.cpp:100
 struct Self {
-    void* f000; void* f008; void* f010; void* f018; void* f020; int f028;
-    float value;
+    void* f000; void* f008; void* f010; void* f018; void* pInputLayer; int fReLookTimer;
+    float fNotInMenuTimer;
 };
 
 // src: reasoned - field accessor at offset 0x2c
 void MenuTopicManager_SetOutofDialogueMenuTimer(Self* self, float afTime)
 {
-    self->value = afTime;
+    self->fNotInMenuTimer = afTime;
 }
 
 // @f4 0x140ca30d0  game/dialogue/MenuTopic.cpp:95
@@ -1049,7 +1049,7 @@ namespace ns_MenuTopicManager_SaveGame {
 // src: symbol map (BSPointerHandle<TESObjectREFR>)
 struct ObjectRefHandle
 {
-    uint32_t m_handle;
+    uint32_t iBits;
 };
 
 // src: symbol map (BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer)
@@ -1106,20 +1106,20 @@ public:
     template <class T>
     void WriteValue(T value)
     {
-        const uint32_t size = m_size + sizeof(T);
-        if (size > m_capacity)
+        const uint32_t size = iBufferPosition + sizeof(T);
+        if (size > iBufferSize)
             ExpandBuffer(size);
-        *(T*)(m_buffer + m_size) = value;
-        m_size = size;
+        *(T*)(Buffer + iBufferPosition) = value;
+        iBufferPosition = size;
     }
 
 protected:
     void ExpandBuffer(uint32_t size);
 
 public:
-    char* m_buffer;         // 08
-    uint32_t m_capacity;    // 10
-    uint32_t m_size;        // 14
+    char* Buffer;         // 08
+    uint32_t iBufferSize;    // 10
+    uint32_t iBufferPosition;        // 14
 };
 
 // src: reasoned name (saves the form ID of the reference behind a handle)
@@ -1296,7 +1296,7 @@ public:
     void Revert(BGSLoadGameBuffer* apBuffer);
     void ClearState()
     {
-        b3rdPersonCameraReady = false; bFlag57 = false;
+        b3rdPersonCameraReady = false; bSpeechChallengeAlwaysSucceed = false;
         bSpeechChallengeAlwaysFail = false;
         fRestartMenuOnFocus = 3.402823466e+38F;
         fMenuStart = 0;
@@ -1308,9 +1308,9 @@ public:
 
     uint8_t unk00[0x14];
     LocalObjectRefHandle hSpeaker;
-    LocalObjectRefHandle hCurrentSpeaker;
+    LocalObjectRefHandle hLastSpeaker;
     uint8_t unk1c[0x20 - 0x1c];
-    LocalBSTSmartPointer<LocalBSInputEnableLayer> spInputLayer;
+    LocalBSTSmartPointer<LocalBSInputEnableLayer> pInputLayer;
     uint8_t unk28[0x2c - 0x28];
     uint32_t fNotInMenuTimer;
     float fRestartMenuOnFocus;
@@ -1321,16 +1321,16 @@ public:
     bool bShowhelpbutton;
     bool bNeedEnterDialogueAction;
     bool bAllowInput;
-    bool b3rdPersonCameraReady; bool bFlag57;
+    bool b3rdPersonCameraReady; bool bSpeechChallengeAlwaysSucceed;
     bool bSpeechChallengeAlwaysFail;
 };
 
 void MenuTopicManager::Revert(BGSLoadGameBuffer*)
 {
-    hCurrentSpeaker = BSUntypedPointerHandle_21_5_hNull;
+    hLastSpeaker = BSUntypedPointerHandle_21_5_hNull;
     hSpeaker = BSUntypedPointerHandle_21_5_hNull;
     bNeedEnterDialogueAction = false;
-    spInputLayer.reset();
+    pInputLayer.reset();
     ClearState();
 }
 }   // namespace ns_MenuTopicManager_Revert
@@ -1509,12 +1509,12 @@ public:
     virtual const char* GetFormEditorID() const;
 
     char pad8[0x14 - 8];
-    uint32_t uiFormID;
+    uint32_t iFormID;
 };
 
 struct SpeakerMessageFunctor
 {
-    TESForm** ppSpeaker;
+    TESForm** apRef;
 
     void operator()(BSFixedString& arsStringOut) const;
 };
@@ -1522,8 +1522,8 @@ struct SpeakerMessageFunctor
 // src: PC_PDB_2019 0x140ca48e0
 void SpeakerMessageFunctor::operator()(BSFixedString& arsStringOut) const
 {
-    TESForm* pSpeaker = *ppSpeaker;
-    uint32_t uiFormID = pSpeaker->uiFormID;
+    TESForm* pSpeaker = *apRef;
+    uint32_t uiFormID = pSpeaker->iFormID;
     char sbuffer[0x100];
     FormatTextBuffer(sbuffer, sizeof(sbuffer), "%s (%08X) now dialogue speaker", pSpeaker->GetFormEditorID(), uiFormID);
     arsStringOut = sbuffer;
@@ -1815,7 +1815,7 @@ extern "C" void* BSFixedString_operator_shl(void* self, const char* str);
 
 struct Cls {
     uint8_t unk00[8];
-    void* unk08;
+    void* rFunctor;
 };
 
 struct Vtbl {
@@ -1826,13 +1826,13 @@ struct Vtbl {
 struct Obj {
     Vtbl* vtable;
     uint8_t unk08[0xc];
-    uint32_t unk14;
+    uint32_t iFormID;
 };
 
 extern "C" void BSInputEnableManager_DebugNameFunctor_lambda_0183a108_operator_call(Cls* self, void* out)
 {
-    Obj* obj = *reinterpret_cast<Obj**>(*reinterpret_cast<void**>(self->unk08));
-    uint32_t ebx = obj->unk14;
+    Obj* obj = *reinterpret_cast<Obj**>(*reinterpret_cast<void**>(self->rFunctor));
+    uint32_t ebx = obj->iFormID;
     const char* text = obj->vtable->getText(obj);
     char buffer[0x100];
     BSsprintf_char_uint64(buffer, 0x100, "%s (%08X) now dialogue speaker", text, ebx);

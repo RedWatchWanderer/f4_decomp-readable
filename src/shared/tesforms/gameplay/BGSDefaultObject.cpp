@@ -19,16 +19,16 @@ class TESForm {
 public:
     virtual ~TESForm();
 
-    bool IsInitialized() const { return ((flags >> 3) & 1) != 0; }
+    bool IsInitialized() const { return ((iFormFlags >> 3) & 1) != 0; }
 
     TESFile* GetFile(int32_t index);
     static void AddCompileIndex(uint32_t& formID, TESFile* file);
 
     uint64_t SourceFiles_pArray;
-    uint32_t flags;
-    uint32_t formID;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     uint8_t unk18[2];
-    uint8_t formType;
+    uint8_t cFormType;
     uint8_t unk1b[5];
 };
 
@@ -42,7 +42,7 @@ public:
         TESForm* target;
         uint32_t targetID;
     };
-    uint8_t targetType;
+    uint8_t eType;
 };
 
 // Resolves the loaded target ID to a form of the expected type.
@@ -62,7 +62,7 @@ void BGSDefaultObject::BGSDefaultObject_InitItemImpl() {
             return;
         }
     }
-    if (!target || target->formType != targetType) {
+    if (!target || target->cFormType != eType) {
         target = 0;
     }
 }
@@ -335,14 +335,14 @@ struct BGSDefaultObject;
 struct BGSDefaultObject
 {
     uint8_t pad0[0x30];
-    unsigned char m30; // +0x30
+    void* cFormEditorID; // +0x30
 };
 
 void* BSFixedString_QString(void*);
 
 void BGSDefaultObject_GetFormEditorID(BGSDefaultObject* apArg1)
 {
-    BSFixedString_QString(&apArg1->m30);
+    BSFixedString_QString(&apArg1->cFormEditorID);
 }
 }   // namespace ns_BGSDefaultObject_GetFormEditorID
 

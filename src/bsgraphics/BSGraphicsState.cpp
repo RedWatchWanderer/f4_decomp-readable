@@ -30,7 +30,7 @@ struct BSTArrayBase {
   virtual void Deallocate() const = 0;
   virtual ~IAllocatorFunctor() {}
  };
- unsigned int size;
+ unsigned int iSize;
 };
 template<class A> struct BSTArrayAllocatorFunctor : BSTArrayBase::IAllocatorFunctor {
  BSTArrayAllocatorFunctor(A* a) : allocator(a) {}
@@ -452,21 +452,21 @@ void BSGraphics::State::SetScreenSpaceCameraData(const NiRect<float>* apPort)
 
 // @f4 0x141d21ab0  bsgraphics/BSGraphicsState.cpp:491
 namespace ns_BSGraphics_State_SetCameraViewPort {
-struct NiRectFloat {
-    float fLeft;
-    float fRight;
-    float fTop;
-    float fBottom;
+struct NiRect_float {
+    float m_left;
+    float m_right;
+    float m_top;
+    float m_bottom;
 };
 
 struct RendererShadowState {
     uint8_t ucPad00[0x98];
-    float fWidth;
-    float fHeight;
+    float ViewPort_Width;
+    float ViewPort_Height;
     uint8_t ucPadA0[0x630];
-    NiRectFloat kViewPort;
-    float fNearDepth;
-    float fFarDepth;
+    NiRect_float kViewPort;
+    float CameraData_kViewDepthRange_x;
+    float CameraData_kViewDepthRange_y;
 };
 
 struct RendererContext {
@@ -495,24 +495,24 @@ inline RendererShadowState& GetShadowState() {
 }
 
 struct State {
-    void BSGraphics_State_SetCameraViewPort(const NiRectFloat& arPort, float afNearDepth, float afFarDepth);
+    void BSGraphics_State_SetCameraViewPort(const NiRect_float& arPort, float afNearDepth, float afFarDepth);
 };
 
 void State::BSGraphics_State_SetCameraViewPort(
-    const NiRectFloat& kPort,
+    const NiRect_float& kPort,
     float afNearDepth,
     float afFarDepth) {
     RendererShadowState& rkState = GetShadowState();
     rkState.kViewPort = kPort;
-    rkState.fNearDepth = afNearDepth;
-    rkState.fFarDepth = afFarDepth;
+    rkState.CameraData_kViewDepthRange_x = afNearDepth;
+    rkState.CameraData_kViewDepthRange_y = afFarDepth;
 
     RendererShadowState& rkUpdateState = GetShadowState();
     BSGraphics_Renderer_UpdateViewPort(
         &BSGraphics_gRenderer,
         rkUpdateState,
-        static_cast<uint32_t>(rkUpdateState.fWidth / (rkState.kViewPort.fRight - rkState.kViewPort.fLeft)),
-        static_cast<uint32_t>(rkUpdateState.fHeight / (rkState.kViewPort.fTop - rkState.kViewPort.fBottom)),
+        static_cast<uint32_t>(rkUpdateState.ViewPort_Width / (rkState.kViewPort.m_right - rkState.kViewPort.m_left)),
+        static_cast<uint32_t>(rkUpdateState.ViewPort_Height / (rkState.kViewPort.m_top - rkState.kViewPort.m_bottom)),
         true);
 }
 }   // namespace ns_BSGraphics_State_SetCameraViewPort
@@ -524,29 +524,29 @@ struct Object2;
 struct Object
 {
     uint8_t pad0[0xb8];
-    Object2* mb8;
-    Object2* mc0;
-    Object2* mc8;
-    Object2* md0;
-    Object2* md8;
-    Object2* me0;
-    Object2* me8;
-    Object2* mf0;
-    Object2* mf8;
-    Object2* m100;
-    Object2* m108;
-    Object2* m110;
-    Object2* m118;
-    Object2* m120;
+    Object2* pDefaultTextureBlack;
+    Object2* pDefaultTextureWhite;
+    Object2* pDefaultTextureGrey;
+    Object2* pDefaultHeightMap;
+    Object2* pDefaultReflectionCubeMap;
+    Object2* pDefaultFaceDetailMap;
+    Object2* pDefaultHighFreqNormalMap;
+    Object2* pDefaultTexEffectMap;
+    Object2* pDefaultTextureWhiteNoiseMap;
+    Object2* pDefaultTextureWhiteNoiseMapSmall;
+    Object2* pDefaultTextureNormalMap;
+    Object2* pDefaultTextureDiffuseMap;
+    Object2* pDefaultSplineMap;
+    Object2* pDefaultTextureDissolvePattern;
     uint8_t pad128[0x8];
-    Object2* m130;
+    Object2* pRotatedPoissonDiscLookupMap;
 };
 
 struct Object2
 {
     virtual void vf0();
     virtual void DeleteThis();
-    int m8;
+    int m_uiRefCount;
 };
 
 static inline void ReleasePtr(Object2*& ptr)
@@ -555,7 +555,7 @@ static inline void ReleasePtr(Object2*& ptr)
     {
         Object2* value = ptr;
         ptr = 0;
-        long r = _InterlockedDecrement((long*)&value->m8);
+        long r = _InterlockedDecrement((long*)&value->m_uiRefCount);
         if (r == 0)
         {
             value->DeleteThis();
@@ -565,21 +565,21 @@ static inline void ReleasePtr(Object2*& ptr)
 
 void BSGraphics_State_DestroyDefaultTextures(Object* apArg1)
 {
-    ReleasePtr(apArg1->mb8);
-    ReleasePtr(apArg1->md0);
-    ReleasePtr(apArg1->md8);
-    ReleasePtr(apArg1->mc8);
-    ReleasePtr(apArg1->me0);
-    ReleasePtr(apArg1->me8);
-    ReleasePtr(apArg1->mf0);
-    ReleasePtr(apArg1->mc0);
-    ReleasePtr(apArg1->mf8);
-    ReleasePtr(apArg1->m100);
-    ReleasePtr(apArg1->m108);
-    ReleasePtr(apArg1->m130);
-    ReleasePtr(apArg1->m118);
-    ReleasePtr(apArg1->m110);
-    ReleasePtr(apArg1->m120);
+    ReleasePtr(apArg1->pDefaultTextureBlack);
+    ReleasePtr(apArg1->pDefaultHeightMap);
+    ReleasePtr(apArg1->pDefaultReflectionCubeMap);
+    ReleasePtr(apArg1->pDefaultTextureGrey);
+    ReleasePtr(apArg1->pDefaultFaceDetailMap);
+    ReleasePtr(apArg1->pDefaultHighFreqNormalMap);
+    ReleasePtr(apArg1->pDefaultTexEffectMap);
+    ReleasePtr(apArg1->pDefaultTextureWhite);
+    ReleasePtr(apArg1->pDefaultTextureWhiteNoiseMap);
+    ReleasePtr(apArg1->pDefaultTextureWhiteNoiseMapSmall);
+    ReleasePtr(apArg1->pDefaultTextureNormalMap);
+    ReleasePtr(apArg1->pRotatedPoissonDiscLookupMap);
+    ReleasePtr(apArg1->pDefaultSplineMap);
+    ReleasePtr(apArg1->pDefaultTextureDiffuseMap);
+    ReleasePtr(apArg1->pDefaultTextureDissolvePattern);
 }
 
 // @f4 0x141d22a10  bsgraphics/BSGraphicsState.cpp:442
@@ -696,31 +696,31 @@ struct NiRect;
 namespace BSGraphics {
 
 struct __declspec(align(16)) Matrix4 {
-    __m128 row[4];
+    __m128 r[4];
 };
 
 struct __declspec(align(16)) ViewData {
-    float viewPort[4];
-    float depthMin;
-    float depthMax;
+    float kViewPort[4];
+    float kViewDepthRange_x;
+    float kViewDepthRange_y;
     float pad18[2];
-    __m128 viewUp;
-    __m128 viewRight;
-    __m128 viewForward;
-    Matrix4 viewMat;
-    Matrix4 projMat;
-    Matrix4 viewProjMat;
-    Matrix4 viewProjUnjittered;
-    Matrix4 currentViewProjUnjittered;
-    Matrix4 previousViewProjMat;
-    Matrix4 previousViewProjUnjittered;
+    __m128 kViewUp;
+    __m128 kViewRight;
+    __m128 kViewDir;
+    Matrix4 kViewMat;
+    Matrix4 kProjMat;
+    Matrix4 kViewProjMat;
+    Matrix4 kViewProjUnjittered;
+    Matrix4 kCurrentViewProjUnjittered;
+    Matrix4 kPreviousViewProjUnjittered;
+    Matrix4 kInv1stPersonProjMat;
 };
 
 struct __declspec(align(16)) CameraStateData {
-    ViewData viewData;
-    NiPoint3 posAdjust;
-    NiPoint3 currentPosAdjust;
-    NiPoint3 previousPosAdjust;
+    ViewData CamViewData;
+    NiPoint3 PosAdjust;
+    NiPoint3 CurrentPosAdjust;
+    NiPoint3 PreviousPosAdjust;
 };
 
 struct RendererShadowState {
@@ -762,24 +762,24 @@ void BSGraphics::Renderer::SetCameraState(
     float aDepthNear,
     float aDepthFar) {
     RendererShadowState* shadow = GetCurrentShadowState();
-    shadow->viewData.viewMat = arCameraStateData->viewData.viewMat;
-    shadow->viewData.projMat = arCameraStateData->viewData.projMat;
-    shadow->viewData.viewProjMat = arCameraStateData->viewData.viewProjMat;
-    shadow->viewData.viewUp = arCameraStateData->viewData.viewUp;
-    shadow->viewData.viewRight = arCameraStateData->viewData.viewRight;
-    shadow->viewData.viewForward = arCameraStateData->viewData.viewForward;
-    shadow->viewData.previousViewProjMat = arCameraStateData->viewData.previousViewProjMat;
-    shadow->viewData.viewProjUnjittered = arCameraStateData->viewData.viewProjUnjittered;
+    shadow->viewData.kViewMat = arCameraStateData->CamViewData.kViewMat;
+    shadow->viewData.kProjMat = arCameraStateData->CamViewData.kProjMat;
+    shadow->viewData.kViewProjMat = arCameraStateData->CamViewData.kViewProjMat;
+    shadow->viewData.kViewUp = arCameraStateData->CamViewData.kViewUp;
+    shadow->viewData.kViewRight = arCameraStateData->CamViewData.kViewRight;
+    shadow->viewData.kViewDir = arCameraStateData->CamViewData.kViewDir;
+    shadow->viewData.kPreviousViewProjUnjittered = arCameraStateData->CamViewData.kPreviousViewProjUnjittered;
+    shadow->viewData.kViewProjUnjittered = arCameraStateData->CamViewData.kViewProjUnjittered;
 
     RendererShadowState* shadowPrev = GetCurrentShadowState();
-    shadowPrev->previousPosAdjust.x = arCameraStateData->previousPosAdjust.x;
-    shadowPrev->previousPosAdjust.y = arCameraStateData->previousPosAdjust.y;
-    shadowPrev->previousPosAdjust.z = arCameraStateData->previousPosAdjust.z;
+    shadowPrev->previousPosAdjust.x = arCameraStateData->PreviousPosAdjust.x;
+    shadowPrev->previousPosAdjust.y = arCameraStateData->PreviousPosAdjust.y;
+    shadowPrev->previousPosAdjust.z = arCameraStateData->PreviousPosAdjust.z;
 
     RendererShadowState* shadowPos = GetCurrentShadowState();
-    shadowPos->posAdjust.x = arCameraStateData->posAdjust.x;
-    shadowPos->posAdjust.y = arCameraStateData->posAdjust.y;
-    shadowPos->posAdjust.z = arCameraStateData->posAdjust.z;
+    shadowPos->posAdjust.x = arCameraStateData->PosAdjust.x;
+    shadowPos->posAdjust.y = arCameraStateData->PosAdjust.y;
+    shadowPos->posAdjust.z = arCameraStateData->PosAdjust.z;
 
     BSGraphics_State_SetCameraViewPort(this, arViewport, aDepthNear, aDepthFar);
     BSGraphics_Renderer_SetPerFrameConstants(BSGraphics_gRenderer);
@@ -798,7 +798,7 @@ struct Matrix4 {
 struct ViewData {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t kViewDepthRange;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -830,9 +830,9 @@ struct ViewData {
     uint64_t unkf8;
     uint64_t unk100;
     uint64_t unk108;
-    Matrix4 ViewProjMat;                     // 110
-    Matrix4 ViewProjMatrixUnjittered;        // 150
-    Matrix4 PreviousViewProjMatrixUnjittered;   // 190
+    Matrix4 kViewProjUnjittered;                     // 110
+    Matrix4 kCurrentViewProjUnjittered;        // 150
+    Matrix4 kPreviousViewProjUnjittered;   // 190
     uint64_t unk1d0;
     uint64_t unk1d8;
     uint64_t unk1e0;
@@ -861,8 +861,8 @@ public:
 
 // src: PC_PDB_2019 0x141d23130
 void BSGraphics::State::UpdatePreviousFrameCameraData(CameraStateData& arCameraStateData) {
-    arCameraStateData.CamViewData.PreviousViewProjMatrixUnjittered = arCameraStateData.CamViewData.ViewProjMatrixUnjittered;
-    arCameraStateData.CamViewData.ViewProjMatrixUnjittered = arCameraStateData.CamViewData.ViewProjMat;
+    arCameraStateData.CamViewData.kPreviousViewProjUnjittered = arCameraStateData.CamViewData.kCurrentViewProjUnjittered;
+    arCameraStateData.CamViewData.kCurrentViewProjUnjittered = arCameraStateData.CamViewData.kViewProjUnjittered;
     arCameraStateData.PreviousPosAdjust = arCameraStateData.CurrentPosAdjust;
     arCameraStateData.CurrentPosAdjust = arCameraStateData.PosAdjust;
 }
@@ -873,10 +873,10 @@ namespace ns_BSGraphics_State_FindCameraStateData {
 template <class T>
 class BSTArrayIterator {
 public:
-    explicit BSTArrayIterator(T* item) : current(item) {}
-    T* get() const { return current; }
+    explicit BSTArrayIterator(T* item) : pCurrent(item) {}
+    T* get() const { return pCurrent; }
 private:
-    T* current;
+    T* pCurrent;
 };
 
 template <class T, class Allocator>
@@ -955,7 +955,7 @@ public:
         // src: PC_PDB_2019 0x141b0ed40
         ~AutoScrapBuffer();
 
-        void* data;
+        void* pPtr;
     };
 };
 
@@ -1023,7 +1023,7 @@ public:
     uint64_t m_pkPrev;
     uint64_t m_pkNext;
     uint64_t spStream_pPtr;
-    BSGraphics::Texture* rendererTexture;
+    BSGraphics::Texture* pRendererTexture;
 };
 
 // src: PC_PDB_2019 0x141d23310
@@ -1033,7 +1033,7 @@ void BSGraphics::CreateDefaultTexture(NiPointer<NiTexture>& aNiTexture, const ch
 {
     NiTexture* ptex = NiTexture::CreateEmpty(BSFixedString(apName), false, false);
     MemoryManager::AutoScrapBuffer buffer(auiWidth * auiHeight * 4, 8);
-    uint8_t* ppixels = static_cast<uint8_t*>(buffer.data);
+    uint8_t* ppixels = static_cast<uint8_t*>(buffer.pPtr);
     for (uint32_t y = 0; y < auiHeight; ++y)
     {
         for (uint32_t i = 0; i < auiWidth; ++i)
@@ -1053,7 +1053,7 @@ void BSGraphics::CreateDefaultTexture(NiPointer<NiTexture>& aNiTexture, const ch
             ppixels += 4;
         }
     }
-    ptex->rendererTexture = BSGraphics_gRenderer.CreateTextureFromBuffer(auiWidth, auiHeight, static_cast<char*>(buffer.data),
+    ptex->pRendererTexture = BSGraphics_gRenderer.CreateTextureFromBuffer(auiWidth, auiHeight, static_cast<char*>(buffer.pPtr),
                                                                         false, false, USAGE_DEFAULT, FORMAT_1C, false);
     aNiTexture = ptex;
 }
@@ -1410,18 +1410,18 @@ bool Array::BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_SetAllocSi
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
 struct Source {
-    void* value;
+    void* pBuffer;
     int unused08;
     int unused0c;
-    int flag;
+    int iSize;
 };
 
 void* BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_begin(Source* self, void* out)
 {
-    if (self->flag == 0)
+    if (self->iSize == 0)
         *(void**)out = 0;
     else
-        *(void**)out = self->value;
+        *(void**)out = self->pBuffer;
     return out;
 }
 

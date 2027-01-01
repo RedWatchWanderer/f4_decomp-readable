@@ -17,12 +17,12 @@ public:
     {
         if (auiSize == sizeof(float)) {
             const float fValue = *apData;
-            const uint32_t uiNewPosition = uiPosition + auiSize;
-            if (uiNewPosition > uiCapacity) {
+            const uint32_t uiNewPosition = iBufferPosition + auiSize;
+            if (uiNewPosition > iBufferSize) {
                 ExpandBuffer(uiNewPosition);
             }
-            *reinterpret_cast<float*>(pBuffer + uiPosition) = fValue;
-            uiPosition = uiNewPosition;
+            *reinterpret_cast<float*>(pBuffer + iBufferPosition) = fValue;
+            iBufferPosition = uiNewPosition;
         } else {
             SaveDataEndian(apData, auiSize, sizeof(float), auiCount);
         }
@@ -33,8 +33,8 @@ protected:
 
 public:
     char* pBuffer;        // 08
-    uint32_t uiCapacity;  // 10
-    uint32_t uiPosition;  // 14
+    uint32_t iBufferSize;  // 10
+    uint32_t iBufferPosition;  // 14
 };
 
 extern float AITimer_fTimer;

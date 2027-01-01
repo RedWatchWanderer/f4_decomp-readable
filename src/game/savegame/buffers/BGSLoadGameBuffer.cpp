@@ -117,9 +117,9 @@ class BGSSaveLoadScrapBuffer
 public:
     void AllocateBuffer(unsigned int auiSize);
 
-    void* data;
-    ScrapHeap* heap;
-    unsigned int capacity;
+    void* pBuffer;
+    ScrapHeap* pScrapHeap;
+    unsigned int uiSize;
 };
 
 void ScrapHeap_Deallocate(void* heap, void* pData);
@@ -139,14 +139,14 @@ public:
 void BGSLoadGameBuffer::SetBufferSize(unsigned int auiSize)
 {
     BGSSaveLoadScrapBuffer* buffer = &Buffer;
-    if (buffer->capacity < auiSize)
+    if (buffer->uiSize < auiSize)
     {
-        if (buffer->data)
+        if (buffer->pBuffer)
         {
-            ScrapHeap_Deallocate(buffer->heap, buffer->data);
-            buffer->data = 0;
-            buffer->heap = 0;
-            buffer->capacity = 0;
+            ScrapHeap_Deallocate(buffer->pScrapHeap, buffer->pBuffer);
+            buffer->pBuffer = 0;
+            buffer->pScrapHeap = 0;
+            buffer->uiSize = 0;
         }
 
         buffer->AllocateBuffer(auiSize);
@@ -174,9 +174,9 @@ uint32_t BGSNumericIDIndex_GetNumericID(Bytes3_BGSLoadGameBuffer_LoadFormID* v);
 struct Reader_BGSLoadGameBuffer_LoadFormID
 {
     char pad0[8];
-    char* buffer;       // 0x08
+    char* Buffer_pBuffer;       // 0x08
     char pad10[0x14];
-    uint32_t pos;       // 0x24
+    uint32_t iBufferPosition;       // 0x24
 
     bool BGSLoadGameBuffer_LoadFormID(uint32_t* out);
 };
@@ -184,10 +184,10 @@ struct Reader_BGSLoadGameBuffer_LoadFormID
 bool Reader_BGSLoadGameBuffer_LoadFormID::BGSLoadGameBuffer_LoadFormID(uint32_t* out)
 {
     Bytes3_BGSLoadGameBuffer_LoadFormID v = {0, 0, 0};
-    uint32_t p = pos;
-    const Bytes3_BGSLoadGameBuffer_LoadFormID* src = (const Bytes3_BGSLoadGameBuffer_LoadFormID*)(p + buffer);
+    uint32_t p = iBufferPosition;
+    const Bytes3_BGSLoadGameBuffer_LoadFormID* src = (const Bytes3_BGSLoadGameBuffer_LoadFormID*)(p + Buffer_pBuffer);
     v = *src;
-    pos = p + 3;
+    iBufferPosition = p + 3;
     uint32_t r = BGSNumericIDIndex_GetNumericID(&v);
     *out = r;
     return (v.a || v.b || v.c) && r == 0;
@@ -238,12 +238,12 @@ void BGSLoadGameBuffer_LoadStringA_BSFixedStringCS(BGSLoadGameBuffer* source, vo
 // @f4 0x140d06dc0  game/savegame/buffers/BGSLoadGameBuffer.cpp:203
 namespace ns_BGSLoadGameBuffer_LoadVariableSizedValue {
 // src: PC_PDB_2019 0x140d06dc0
-// v18: off, then self=this, then Buffer.pData via implicit this ([rcx+8]), then add off.
+// v18: off, then self=this, then Buffer.pBuffer via implicit this ([rcx+8]), then add off.
 // Case 0 reads through a second summed pointer so the tag peek is not reused.
 
 class BGSSaveLoadScrapBuffer {
 public:
-	uint8_t* pData;
+	uint8_t* pBuffer;
 	uint8_t _pad[16];
 };
 
@@ -261,9 +261,9 @@ unsigned int BGSLoadGameBuffer::LoadVariableSizedValue()
 {
 	unsigned int off = iBufferPosition;
 	BGSLoadGameBuffer* self = this;
-	uint8_t* p = Buffer.pData;
+	uint8_t* p = Buffer.pBuffer;
 	p = reinterpret_cast<uint8_t*>(reinterpret_cast<uintptr_t>(p) + off);
-	uint8_t* q = self->Buffer.pData;
+	uint8_t* q = self->Buffer.pBuffer;
 	q = reinterpret_cast<uint8_t*>(reinterpret_cast<uintptr_t>(q) + off);
 	switch (static_cast<int8_t>(*p) & 3) {
 	case 0: {
@@ -302,15 +302,15 @@ public:
     void BGSLoadGameBuffer_LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
 
     uint8_t unknown000[0x8];
-    const uint8_t* buffer;   // 08
+    const uint8_t* Buffer_pBuffer;   // 08
     uint8_t unknown010[0x14];
-    uint32_t position;       // 24
+    uint32_t iBufferPosition;       // 24
 };
 
 void BGSLoadFormBuffer::BGSLoadGameBuffer_LoadDataEndian(void* data, uint32_t size, uint32_t elementSize)
 {
-    memcpy(data, buffer + position, size);
-    position += size;
+    memcpy(data, Buffer_pBuffer + iBufferPosition, size);
+    iBufferPosition += size;
 }
 
 // @f4 0x140d06e60  game/savegame/buffers/BGSLoadGameBuffer.cpp:154
@@ -418,10 +418,10 @@ namespace ns_BGSLoadGameBuffer_LoadDataHalf_NiMatrix3 {
 
 class NiQuaternion {
 public:
-    float x;
-    float y;
-    float z;
-    float w;
+    float m_fW;
+    float m_fX;
+    float m_fY;
+    float m_fZ;
 };
 
 class BGSSaveLoadScrapBuffer {
@@ -453,7 +453,7 @@ public:
 void BGSLoadGameBuffer::LoadDataHalf(NiMatrix3* apData, unsigned int)
 {
     NiQuaternion quat;
-    float* out = &quat.x;
+    float* out = &quat.m_fW;
     for (unsigned int i = 0; i < 4; ++i) {
         uint16_t half;
         LoadData(&half, sizeof(half));
@@ -467,17 +467,17 @@ void BGSLoadGameBuffer::LoadDataHalf(NiMatrix3* apData, unsigned int)
 // An output stream over a fixed buffer.  src: reasoned name
 struct ByteStream {
     uint8_t m_pad00[8];         // 0x00
-    uint8_t* m_pBase;           // 0x08
+    uint8_t* Buffer_pBuffer;           // 0x08
     uint8_t m_pad10[0x14];      // 0x10
-    uint32_t m_uOffset;         // 0x24
+    uint32_t iBufferPosition;         // 0x24
 };
 
 // Copies the buffer contents to the destination and advances the cursor.
 // src: reasoned name
 void BGSLoadGameBuffer_LoadDataFromBuffer(ByteStream* self, void* destination, uint32_t size)
 {
-    memcpy(destination, self->m_pBase + self->m_uOffset, size);
-    self->m_uOffset += size;
+    memcpy(destination, self->Buffer_pBuffer + self->iBufferPosition, size);
+    self->iBufferPosition += size;
 }
 
 // @f4 0x140d07050

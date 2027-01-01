@@ -54,7 +54,7 @@ public:
 class hkCommandRouter : public hkReferencedObject {
   hkMultiMap<hkUlong, hkUlong, hkMultiMapOperations<hkUlong>,
              hkContainerHeapAllocator>
-      m_handlers;
+      m_commandMap;
 
 public:
   virtual ~hkCommandRouter();
@@ -65,7 +65,7 @@ class hkServerProcessHandler : public hkReferencedObject,
                                public hkProcess {
   hkCommandRouter m_commandRouter;
   void *m_context;
-  hkArray<hkProcess *> m_processes;
+  hkArray<hkProcess *> m_processList;
   hkArray<hkProcessContext *> m_contexts;
 
 public:

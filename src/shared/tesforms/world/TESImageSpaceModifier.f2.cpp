@@ -32,14 +32,14 @@ struct NiFloatInterpolator {
 struct Projection { float position[3], scale; };
 struct NiAVObject;
 struct CameraMethods { void* base[51]; void (*Update)(NiAVObject*); };
-struct NiAVObject { CameraMethods* methods; char state[0x98]; Projection view, projection; };
+struct NiAVObject { CameraMethods* methods; char state[0x98]; Projection view, m_kWorldBound; };
 struct TESImageSpaceModifier {
-    char form[0x20]; bool animated; float duration;
-    char trackInfo[0xc0]; bool useTarget; Point center; char settings[0xc]; bool useFocusTarget; unsigned char flags;
+    char form[0x20]; bool Data_bAnimatable; float Data_fDuration;
+    char trackInfo[0xc0]; bool Data_bUseTargetForRadialBlur; Point Data_RadialBlurCenter; char settings[0xc]; bool Data_bUseTargetForDepthOfField; unsigned char Data_ucDepthOfFieldMode;
     char data[0x1e];
     NiFloatInterpolator* hdr[9][2]; NiFloatInterpolator* unusedHdr[16]; NiFloatInterpolator* cinema[3][2]; NiFloatInterpolator* unusedCinema[2];
-    NiFloatInterpolator *blur, *doubleVision, *tint, *fade, *radialStrength, *rampUp, *startRadius, *rampDown, *downStart;
-    NiFloatInterpolator *focusStrength, *focusX, *focusY, *focusDistance, *focusRange, *focusRadius;
+    NiFloatInterpolator *BlurInterpolator, *DoubleInterpolator, *tint, *fade, *RadialBlurStrengthInterpolator, *RadialBlurRampupInterpolator, *RadialBlurStartInterpolator, *RadialBlurRampDownInterpolator, *RadialBlurDownStartInterpolator;
+    NiFloatInterpolator *DepthOfFieldStrengthInterpolator, *DepthOfFieldDistanceInterpolator, *DepthOfFieldRangeInterpolator, *DepthOfFieldVignetteRadiusInterpolator, *DepthOfFieldVignetteStrengthInterpolator, *MotionBlurStrengthInterpolator;
     void Apply(float elapsed, float weight, NiAVObject* camera);
 };
 struct Effects {
@@ -76,8 +76,8 @@ inline void SampleTint(NiFloatInterpolator* track, float time, float weight, Col
 // Samples the two image-space modifier layers and applies their weighted camera effects.
 // src: reasoned from the HDR, tint, radial blur and focus tracks
 void TESImageSpaceModifier::Apply(float afAge, float weight, NiAVObject* apTarget) {
-    if (animated) {
-        afAge /= duration;
+    if (Data_bAnimatable) {
+        afAge /= Data_fDuration;
         if (afAge > 1.0f) afAge = 1.0f;
         else if (afAge < 0.0f) afAge = 0.0f;
     } else afAge = 0.0f;
@@ -102,29 +102,29 @@ void TESImageSpaceModifier::Apply(float afAge, float weight, NiAVObject* apTarge
     SampleTint(fade, afAge, weight, colval, kmodData.fade);
     float fblurval, fdoubleval, fradialblurstr, fradialblurrampup, fradialblurstart, fradialblurrampdown, fradialblurdownstart;
     float fdofstrength, fdofdistance, fdofrange, fdofvignetteradius, fdofvignettestrength, fmbstr;
-    NiFloatInterpolator::Sample(this->blur, afAge, fblurval);
-    NiFloatInterpolator::Sample(this->doubleVision, afAge, fdoubleval);
-    NiFloatInterpolator::Sample(this->radialStrength, afAge, fradialblurstr);
-    NiFloatInterpolator::Sample(this->rampUp, afAge, fradialblurrampup);
-    NiFloatInterpolator::Sample(this->startRadius, afAge, fradialblurstart);
-    NiFloatInterpolator::Sample(this->rampDown, afAge, fradialblurrampdown);
-    NiFloatInterpolator::Sample(this->downStart, afAge, fradialblurdownstart);
-    NiFloatInterpolator::Sample(this->focusStrength, afAge, fdofstrength);
-    NiFloatInterpolator::Sample(this->focusX, afAge, fdofdistance);
-    NiFloatInterpolator::Sample(this->focusY, afAge, fdofrange);
-    NiFloatInterpolator::Sample(this->focusDistance, afAge, fdofvignetteradius);
-    NiFloatInterpolator::Sample(this->focusRange, afAge, fdofvignettestrength);
-    NiFloatInterpolator::Sample(this->focusRadius, afAge, fmbstr);
+    NiFloatInterpolator::Sample(this->BlurInterpolator, afAge, fblurval);
+    NiFloatInterpolator::Sample(this->DoubleInterpolator, afAge, fdoubleval);
+    NiFloatInterpolator::Sample(this->RadialBlurStrengthInterpolator, afAge, fradialblurstr);
+    NiFloatInterpolator::Sample(this->RadialBlurRampupInterpolator, afAge, fradialblurrampup);
+    NiFloatInterpolator::Sample(this->RadialBlurStartInterpolator, afAge, fradialblurstart);
+    NiFloatInterpolator::Sample(this->RadialBlurRampDownInterpolator, afAge, fradialblurrampdown);
+    NiFloatInterpolator::Sample(this->RadialBlurDownStartInterpolator, afAge, fradialblurdownstart);
+    NiFloatInterpolator::Sample(this->DepthOfFieldStrengthInterpolator, afAge, fdofstrength);
+    NiFloatInterpolator::Sample(this->DepthOfFieldDistanceInterpolator, afAge, fdofdistance);
+    NiFloatInterpolator::Sample(this->DepthOfFieldRangeInterpolator, afAge, fdofrange);
+    NiFloatInterpolator::Sample(this->DepthOfFieldVignetteRadiusInterpolator, afAge, fdofvignetteradius);
+    NiFloatInterpolator::Sample(this->DepthOfFieldVignetteStrengthInterpolator, afAge, fdofvignettestrength);
+    NiFloatInterpolator::Sample(this->MotionBlurStrengthInterpolator, afAge, fmbstr);
     fblurval *= weight;
     if (fblurval > 7.0f) fblurval = 7.0f;
     else if (fblurval < 0.0f) fblurval = 0.0f;
     kmodData.blur = fblurval;
     kmodData.doubleVision = fdoubleval * weight;
-    Point kcenter = this->center;
-    if (useTarget && apTarget) {
+    Point kcenter = this->Data_RadialBlurCenter;
+    if (Data_bUseTargetForRadialBlur && apTarget) {
         apTarget->methods->Update(apTarget);
-        ImageSpaceManager_GetRadialBlurCenterFromWorldBound(&apTarget->projection, &kcenter);
-    } else if (useTarget) {
+        ImageSpaceManager_GetRadialBlurCenterFromWorldBound(&apTarget->m_kWorldBound, &kcenter);
+    } else if (Data_bUseTargetForRadialBlur) {
         Point middle = {0.5f, 0.5f};
         kcenter = middle;
     }
@@ -137,19 +137,19 @@ void TESImageSpaceModifier::Apply(float afAge, float weight, NiAVObject* apTarge
     kmodData.center.y = kcenter.y;
     Point focus = {fdofdistance, fdofrange};
     kcenter = focus;
-    if (useFocusTarget && apTarget) {
+    if (Data_bUseTargetForDepthOfField && apTarget) {
         apTarget->methods->Update(apTarget);
-        Projection& p = apTarget->projection;
+        Projection& p = apTarget->m_kWorldBound;
         if ((p.position[0] != NiPoint3_ZERO || p.position[1] != NiPoint3_ZERO_y || p.position[2] != NiPoint3_ZERO_z)
             && p.scale != 0.0f && !PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12)) ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound(&p, &kcenter);
         else ImageSpaceManager_GetDepthOfFieldParamsFromPoint(&apTarget->view, &kcenter);
-    } else if (useFocusTarget) {
+    } else if (Data_bUseTargetForDepthOfField) {
         Point bottom = {0.0f, 1.0f};
         kcenter = bottom;
         fdofstrength = 0.0f;
     }
     kmodData.focusStrength = fdofstrength * weight;
-    kmodData.flags = static_cast<float>(flags);
+    kmodData.flags = static_cast<float>(Data_ucDepthOfFieldMode);
     kmodData.focus.x = kcenter.x;
     kmodData.focus.y = kcenter.y;
     kmodData.focusDistance = fdofvignetteradius;

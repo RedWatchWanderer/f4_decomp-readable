@@ -850,9 +850,9 @@ public:
         Node* m_parent;                                           // 78
         const char* m_name;                                       // 80
         unsigned m_userFlags;                                     // 88
-        unsigned m_threadData;                                    // 8c (not set by this ctor)
+        unsigned m_totalCallCountForChildren;                                    // 8c (not set by this ctor)
         uint16_t m_type;                                          // 90
-        uint16_t m_threadId;                                      // 92
+        uint16_t m_flags;                                      // 92
     };
 };
 
@@ -866,7 +866,7 @@ hkMonitorStreamAnalyzer::Node::Node(Node* parent, const char* name, NodeType typ
         m_count[i] = 0;
     }
     m_absoluteStartTime = 0;
-    m_threadId = 0;
+    m_flags = 0;
 }
 }   // namespace ns_hkMonitorStreamAnalyzer_Node_ctor
 

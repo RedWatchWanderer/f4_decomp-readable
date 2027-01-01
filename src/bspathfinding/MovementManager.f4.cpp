@@ -62,7 +62,7 @@ struct WeightedModifier
 {
     WeightedModifier() : fWeight(0.0f) {}
     float fWeight;   // name guessed
-    T Modifier;      // name guessed
+    T Value;      // name guessed
 };
 
 template <class T>
@@ -95,12 +95,12 @@ bool MovementArbitrationMaxWeight<BSTSmartPointer<IMovementParameters, BSTSmartP
     bool bResult = false;
     WeightedModifier<BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> > modifier;
     if (arVisitor.GetFirst(modifier)) {
-        arRetValue = modifier.Modifier;
+        arRetValue = modifier.Value;
         float fMaxWeight = modifier.fWeight;
         while (arVisitor.GetNext(modifier)) {
             if (modifier.fWeight > fMaxWeight) {
                 fMaxWeight = modifier.fWeight;
-                arRetValue = modifier.Modifier;
+                arRetValue = modifier.Value;
             }
         }
         bResult = fMaxWeight > 0.0f;

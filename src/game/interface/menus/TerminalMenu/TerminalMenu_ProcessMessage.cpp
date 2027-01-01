@@ -56,7 +56,7 @@ public:
 class BSUIMessageData : public IUIMessageData {
 public:
     void* pString;       // 0x18
-    BSFixedString strID; // 0x20
+    BSFixedString FixedString; // 0x20
     union {
         unsigned int u;
         float f;
@@ -121,8 +121,8 @@ public:
     virtual ~UIMessage();
     virtual IUIMessageData* QData();
     virtual const IUIMessageData* QData() const;
-    BSFixedString menu;
-    UI_MESSAGE_TYPE type;
+    BSFixedString Menu;
+    UI_MESSAGE_TYPE eType;
 };
 
 class UIMessageQueue {
@@ -132,9 +132,9 @@ public:
 
 class TutorialEvent {
 public:
-    BSFixedString name;
-    BGSMessage* data;
-    TutorialEvent(const BSFixedString& arName) : name(arName), data(0) {}
+    BSFixedString EventName;
+    BGSMessage* pAssocMsg;
+    TutorialEvent(const BSFixedString& arName) : EventName(arName), pAssocMsg(0) {}
 };
 
 class UI {
@@ -242,14 +242,14 @@ struct StackDataArray {
 };
 
 struct RemoveItemData {
-    RemoveItemData() : pObject(0), uiCount(1), eReason(0), pOtherContainer(0), pDropLoc(0), pRotate(0) {}
+    RemoveItemData() : pObject(0), iNumber(1), eReason(0), pOtherContainer(0), pDropLoc(0), pRotate(0) {}
     RemoveItemData(TESBoundObject* apObject, unsigned int auiCount, int aeReason, TESObjectREFR* apOtherContainer)
-        : pObject(apObject), uiCount(auiCount), eReason(aeReason), pOtherContainer(apOtherContainer), pDropLoc(0), pRotate(0)
+        : pObject(apObject), iNumber(auiCount), eReason(aeReason), pOtherContainer(apOtherContainer), pDropLoc(0), pRotate(0)
     {
     }
-    StackDataArray kStackData;       // 0x00
+    StackDataArray StackDataA;       // 0x00
     TESBoundObject* pObject;         // 0x20
-    unsigned int uiCount;            // 0x28
+    unsigned int iNumber;            // 0x28
     int eReason;                     // 0x2c
     TESObjectREFR* pOtherContainer;  // 0x30
     const NiPoint3* pDropLoc;        // 0x38
@@ -279,22 +279,22 @@ namespace Interface3D {
 class Renderer {
 public:
     char pad00[0x1b0];
-    NiCamera* pCamera;
+    NiCamera* spCamera_NativeAspect;
 };
 }
 
 struct HolotapeInsertFunctor {
     BSUIMessageData*& pData;
-    RemoveItemData& kRemoveData;
+    RemoveItemData& removeData;
 };
 
 struct QuestHolotapeFunctor {
-    TerminalMenu* pMenu;
+    TerminalMenu* __this;
 };
 
 struct ContainerQuestHolotapeVisitor {
-    BGSInventoryItem* pScratchItem;
-    QuestHolotapeFunctor* pFunctor;
+    BGSInventoryItem* ritem;
+    QuestHolotapeFunctor* arFunctor;
 };
 
 class IMenu {
@@ -407,7 +407,7 @@ public:
 UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
 {
     UI_MESSAGE_RESULTS eResult = kHandled;
-    switch (arMessage.type) {
+    switch (arMessage.eType) {
     case kShow:
         TerminalMenu_InitMenu(this, arMessage.QData());
         break;
@@ -460,7 +460,7 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
                 }
                 if (bAutoEjectHolotapeOnExit) {
                     RemoveItemData removeData(reinterpret_cast<TESBoundObject*>(pHolotape), 1, 4, pPlayer_2);
-                    removeData.kStackData.Add(0);
+                    removeData.StackDataA.Add(0);
                     ObjectRefHandle hDropped;
                     TerminalMenuUtils_spTerminalRef->RemoveItem(&hDropped, &removeData);
                 }
@@ -492,7 +492,7 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
                 BSUIMessageData* pmessageData = static_cast<BSUIMessageData*>(arMessage.QData());
                 NiPointer<TESObjectREFR> sptaperef;
                 BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(htaperef, sptaperef);
-                TESObjectREFR_Events_SendHolotapeChatter(TerminalMenuUtils_spTerminalRef, sptaperef, uitapebaseID, ustapeuniqueID, pmessageData->strID.QString(), pmessageData->data.f);
+                TESObjectREFR_Events_SendHolotapeChatter(TerminalMenuUtils_spTerminalRef, sptaperef, uitapebaseID, ustapeuniqueID, pmessageData->FixedString.QString(), pmessageData->data.f);
             }
         }
         break;
@@ -501,12 +501,12 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
             MemoryContextScope kMemoryContext(0x42);
             BSUIMessageData* data = dynamic_cast<BSUIMessageData*>(arMessage.QData());
             if (data) {
-                if (eMode == 7 && data->strID.pData == TerminalRunResultsCallback_sCallbackTypeC.pData) {
+                if (eMode == 7 && data->FixedString.pData == TerminalRunResultsCallback_sCallbackTypeC.pData) {
                     TerminalMenu_SetMode(this, data->data.u);
-                } else if (data->strID.pData == TerminalMenuUtils_strBackLevel.pData) {
+                } else if (data->FixedString.pData == TerminalMenuUtils_strBackLevel.pData) {
                     CancelPressRegistered = true;
                     OnButtonEventRelease(UserEvents_QCancel());
-                } else if (data->strID.pData == TerminalMenuUtils_strHolotapeActivate.pData) {
+                } else if (data->FixedString.pData == TerminalMenuUtils_strHolotapeActivate.pData) {
                     TerminalMenu_OnHolotapeActivate(this);
                 } else {
                     RemoveItemData removeData;
@@ -572,7 +572,7 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
                         pRoot = PowerArmorGeometry_GetPipboyPAGeometry(BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry).m_pObject;
                         Interface3D::Renderer* prenderer = Interface3D_Renderer_GetByName(customRendererName);
                         if (prenderer)
-                            pCamera = prenderer->pCamera;
+                            pCamera = prenderer->spCamera_NativeAspect;
                         fScreenThickness = fPipboyScreenGlassDepth_PowerArmor_uValue_str;
                         fRefractStrength = fPipboyScreenGlassRefractStrength_PowerArmor_uValue_str;
                     }

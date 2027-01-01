@@ -267,9 +267,9 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 template <class Operations, class Allocator>
 class hkCachedHashMap {
 public:
-    void* m_elem;
-    int m_numElems;
-    int m_hashMod;
+    void* m_map_m_elem;
+    int m_map_m_numElems;
+    int m_map_m_hashMod;
     void* m_pad10;
 
     hkCachedHashMap(Operations ops = Operations());
@@ -283,11 +283,11 @@ class hkVersionPatchManager : public hkReferencedObject {
 public:
     class UidFromClassVersion {
     public:
-        hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> m_map0;
-        hkArrayBase<void*> m_array;
-        hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> m_map1;
+        hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> m_indexFromName;
+        hkArrayBase<void*> m_names;
+        hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> m_cachedNames;
 
-        UidFromClassVersion() : m_map0(), m_array(), m_map1() {}
+        UidFromClassVersion() : m_indexFromName(), m_names(), m_cachedNames() {}
         ~UidFromClassVersion();
 
         void* operator new(size_t n) {

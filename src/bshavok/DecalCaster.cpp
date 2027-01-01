@@ -236,16 +236,16 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
     hknpShapeCastQuery(const hknpShape& arShape, hkVector4fParameter arStart, hkVector4fParameter arEnd)
         : m_shape(&arShape), m_accuracy(0.001f), m_body(0)
     {
-        m_extra0 = 0;
-        m_extra1 = 0;
+        m_startTolerance = 0;
+        m_hitTolerance = 0;
         m_ray.setEndPoints(arStart, arEnd);
     }
 
     const hknpShape* m_shape;   // 0x20
     hkcdRay m_ray;              // 0x30
     float m_accuracy;           // 0x60
-    hkUint32 m_extra0;          // 0x64
-    hkUint32 m_extra1;          // 0x68
+    hkUint32 m_startTolerance;          // 0x64
+    hkUint32 m_hitTolerance;          // 0x68
     const hknpBody* m_body;         // 0x70
 };
 
@@ -488,16 +488,16 @@ class hknpBSCustomCollisionFilter : public hknpCollisionFilter
 {
 public:
     hknpBSCustomCollisionFilter(hkUint64 aCustomCollideLayers)
-        : hknpCollisionFilter(TYPE_USER), uiCollideLayers(aCustomCollideLayers), bUnk24(false)
+        : hknpCollisionFilter(TYPE_USER), CollideAgainstLayers(aCustomCollideLayers), IgnoreNoCollisionFlag(false)
     {
-        uiUnk20 = 0x60000;
+        CustomFilter = 0x60000;
     }
 
     virtual bool isCollisionEnabledStub() const;
 
-    hkUint64 uiCollideLayers;   // 18
-    hkUint32 uiUnk20;           // 20
-    bool bUnk24;                // 24
+    hkUint64 CollideAgainstLayers;   // 18
+    hkUint32 CustomFilter;           // 20
+    bool IgnoreNoCollisionFlag;                // 24
 };
 
 struct hknpCollisionQuery

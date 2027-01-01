@@ -423,43 +423,43 @@ struct ActorPtrOrHandle
 template <class T>
 struct ActorSmartPtr
 {
-	NiPointer<T> spPointer;
-	T* pPointer;
+	NiPointer<T> spObject;
+	T* pObject;
 	ActorSmartPtr(const ActorPtrOrHandle<T>& ar)
 	{
 		if (ar.hHandle)
 		{
-			BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ar.hHandle, spPointer);
-			pPointer = spPointer;
+			BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ar.hHandle, spObject);
+			pObject = spObject;
 		}
 		else
-			pPointer = ar.pPointer;
+			pObject = ar.pPointer;
 	}
-	operator T*() const { return pPointer; }
+	operator T*() const { return pObject; }
 };
 
 class CombatController
 {
 public:
 	uint8_t pad00[0x50];
-	CombatInventory* pInventory;
+	CombatInventory* pCombatInventory;
 	uint8_t pad58[0x68 - 0x58];
 	BSPointerHandle<Actor> hAttacker;
 	BSPointerHandle<Actor> hTarget;
 	uint8_t pad70[0x178 - 0x70];
-	Actor* pCachedAttacker;
-	Actor* pCachedTarget;
+	Actor* spCachedAttacker;
+	Actor* spCachedTarget;
 
 	ActorPtrOrHandle<Actor> GetTarget() const
 	{
 		BSPointerHandle<Actor> h(hTarget);
-		return ActorPtrOrHandle<Actor>(pCachedTarget, pCachedTarget ? BSUntypedPointerHandle_21_5_hNull : h.hUntyped);
+		return ActorPtrOrHandle<Actor>(spCachedTarget, spCachedTarget ? BSUntypedPointerHandle_21_5_hNull : h.hUntyped);
 	}
 
 	ActorPtrOrHandle<Actor> GetAttacker() const
 	{
 		BSPointerHandle<Actor> h(hAttacker);
-		return ActorPtrOrHandle<Actor>(pCachedAttacker, pCachedAttacker ? BSUntypedPointerHandle_21_5_hNull : h.hUntyped);
+		return ActorPtrOrHandle<Actor>(spCachedAttacker, spCachedAttacker ? BSUntypedPointerHandle_21_5_hNull : h.hUntyped);
 	}
 };
 
@@ -518,11 +518,11 @@ bool CombatBehaviorContextFlankingMovement::CheckShouldStop(float afDistance)
 	{
 		ActorSmartPtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
 		ActorSmartPtr<Actor> sptarget(CombatBehaviorController_pCurrentThread->pTree->pController->GetTarget());
-		if (!sptarget.pPointer->GetMoving() && !(CombatUtilities::CalculateDistanceSquared(spattacker.pPointer, sptarget.pPointer) >= afDistance * afDistance))
+		if (!sptarget.pObject->GetMoving() && !(CombatUtilities::CalculateDistanceSquared(spattacker.pObject, sptarget.pObject) >= afDistance * afDistance))
 		{
-			if (spTargetLocation->CheckAngle(sptarget.pPointer->GetPosition(), spattacker.pPointer->GetPosition(), 1.0f))
+			if (spTargetLocation->CheckAngle(sptarget.pObject->GetPosition(), spattacker.pObject->GetPosition(), 1.0f))
 				bresult = true;
-			else if (CombatTargetMapUtilities::ReserveCurrentLocation(spattacker.pPointer, sptarget.pPointer, spTargetLocation))
+			else if (CombatTargetMapUtilities::ReserveCurrentLocation(spattacker.pObject, sptarget.pObject, spTargetLocation))
 				bresult = true;
 		}
 	}
@@ -668,19 +668,19 @@ struct ActorPtrOrHandle
 template <class T>
 struct ActorSmartPtr
 {
-	NiPointer<T> spPointer;
-	T* pPointer;
+	NiPointer<T> spObject;
+	T* pObject;
 	ActorSmartPtr(const ActorPtrOrHandle<T>& ar)
 	{
 		if (ar.hHandle)
 		{
-			BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ar.hHandle, spPointer);
-			pPointer = spPointer;
+			BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ar.hHandle, spObject);
+			pObject = spObject;
 		}
 		else
-			pPointer = ar.pPointer;
+			pObject = ar.pPointer;
 	}
-	operator T*() const { return pPointer; }
+	operator T*() const { return pObject; }
 };
 
 struct CombatBehaviorStack
@@ -702,9 +702,9 @@ struct CombatBehaviorStack
 	struct ObjectPtr
 	{
 		CombatBehaviorStack* pStack;
-		uint32_t uiIndex;
+		uint32_t uiPosition;
 
-		template <class T> T* Get() const { return pStack->GetData<T>(uiIndex); }
+		template <class T> T* Get() const { return pStack->GetData<T>(uiPosition); }
 	};
 };
 
@@ -715,13 +715,13 @@ public:
 	BSPointerHandle<Actor> hAttacker;
 	BSPointerHandle<Actor> hTarget;
 	uint8_t pad70[0x178 - 0x70];
-	Actor* pCachedAttacker;
-	Actor* pCachedTarget;
+	Actor* spCachedAttacker;
+	Actor* spCachedTarget;
 
 	ActorPtrOrHandle<Actor> GetAttacker() const
 	{
 		BSPointerHandle<Actor> h(hAttacker);
-		return ActorPtrOrHandle<Actor>(pCachedAttacker, pCachedAttacker ? BSUntypedPointerHandle_21_5_hNull : h.hUntyped);
+		return ActorPtrOrHandle<Actor>(spCachedAttacker, spCachedAttacker ? BSUntypedPointerHandle_21_5_hNull : h.hUntyped);
 	}
 };
 
@@ -846,7 +846,7 @@ class CombatBehaviorFlank : public CombatBehaviorContextAction<CombatBehaviorCon
 public:
 	void Update();
 	static __forceinline void SetLocation(CombatTargetLocation* p) { CombatBehaviorController_pCurrentThread->GetCurrentObject().Get<CombatBehaviorContextFlankingMovement>()->spTargetLocation = p; }
-	static __forceinline bool GetShouldStop(float f) { CombatBehaviorThread* pThread = CombatBehaviorController_pCurrentThread; uint32_t i = pThread->kCurrentObject.uiIndex; return pThread->kCurrentObject.pStack->GetData<CombatBehaviorContextFlankingMovement>(i)->CheckShouldStop(f); }
+	static __forceinline bool GetShouldStop(float f) { CombatBehaviorThread* pThread = CombatBehaviorController_pCurrentThread; uint32_t i = pThread->kCurrentObject.uiPosition; return pThread->kCurrentObject.pStack->GetData<CombatBehaviorContextFlankingMovement>(i)->CheckShouldStop(f); }
 
 	NiPointer<CombatPath> spPath;
 	NiPointer<CombatDisableAimController> spAimController;
@@ -871,7 +871,7 @@ void CombatBehaviorFlank::Update()
 	{
 		spPath->Stop();
 	}
-	else if (spPath->IsActive() && spattacker.pPointer->IsMeleeAttacking() && !spattacker.pPointer->IsStartingMeleeAttack() && spattacker.pPointer->IsMovementAnimationDriven())
+	else if (spPath->IsActive() && spattacker.pObject->IsMeleeAttacking() && !spattacker.pObject->IsStartingMeleeAttack() && spattacker.pObject->IsMovementAnimationDriven())
 	{
 		spPath->Stop();
 	}
@@ -951,8 +951,8 @@ class BGSWorldLocation
 public:
     BGSWorldLocation(const BSPathingLocation& arLocation);
 
-    NiPoint3 kLocation;
-    TESForm* pWorldSpace;
+    NiPoint3 Point;
+    TESForm* pSpace;
 };
 
 class CombatPathDestination
@@ -1020,11 +1020,11 @@ public:
     CombatPathController* GetPathController(unsigned int auiClassType) const;
     void Stop();
 
-    bool IsPathing() const { return iPathState >= 1 && iPathState <= 4; }
+    bool IsPathing() const { return eState >= 1 && eState <= 4; }
 
     char pad008[0xc];
-    int iPathState;   // 14
-    int iRequestState;   // 18
+    int eState;   // 14
+    int eLastState;   // 18
 };
 
 class CombatState
@@ -1132,48 +1132,48 @@ public:
     void Update();
 
 
-    CombatPath* pPath;
-    CombatTargetLocationSearch* pData;
-    CombatTargetLocationSearchResult* pSearchResult;
-    CombatTrackTargetAimController* pUnk18;
+    CombatPath* spPath;
+    CombatTargetLocationSearch* spTargetLocationSearch;
+    CombatTargetLocationSearchResult* spTargetLocationSearchResult;
+    CombatTrackTargetAimController* spAimController;
 };
 
 // src: PC_PDB_2019
 void CombatBehaviorChase::Update()
 {
-    pPath->Update();
+    spPath->Update();
 
     NiPointer<CombatTargetLocation> sptargetLocation;
-    if (pPath->iRequestState == 1 || pPath->iRequestState == 7)
+    if (spPath->eLastState == 1 || spPath->eLastState == 7)
     {
-        int istate = pPath->iPathState;
-        if (istate != 1 && istate != 3 && istate != 7 && istate != 9 && pSearchResult->GetResult(sptargetLocation))
+        int istate = spPath->eState;
+        if (istate != 1 && istate != 3 && istate != 7 && istate != 9 && spTargetLocationSearchResult->GetResult(sptargetLocation))
         {
             CombatTargetLocation* plocation = sptargetLocation;
             GetContext()->spTargetLocation = plocation;
         }
     }
 
-    CombatPath* ppath = pPath;
+    CombatPath* ppath = spPath;
     if (ppath->IsPathing() && (ppath->GetPathController(CombatApproachTargetPathController::GetObjectClassType())->ucFlags & 1))
     {
-        float fdistance = pData->fDistance;
+        float fdistance = spTargetLocationSearch->fDistance;
         if (GetContext()->CheckShouldStop(fdistance))
-            pPath->Stop();
+            spPath->Stop();
     }
 
-    if (pPath->iPathState == 6)
+    if (spPath->eState == 6)
     {
-        if (pData->eState != ::CombatTargetLocationSearch::FULL)
+        if (spTargetLocationSearch->eState != ::CombatTargetLocationSearch::FULL)
         {
-            BGSWorldLocation location(pPath->GetRequest()->GetPathingLocation());
-            CombatBehaviorController_pCurrentThread->pCombatController->pCombatGroup->pCombatState->ModifyUnreachableTargetDistance(0, location, pData->fDistance, true);
+            BGSWorldLocation location(spPath->GetRequest()->GetPathingLocation());
+            CombatBehaviorController_pCurrentThread->pCombatController->pCombatGroup->pCombatState->ModifyUnreachableTargetDistance(0, location, spTargetLocationSearch->fDistance, true);
         }
         CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
         pthread->SetFailed(true);
         pthread->Ascend();
     }
-    else if (!pPath->IsPathing() || CheckTargetChanged())
+    else if (!spPath->IsPathing() || CheckTargetChanged())
     {
         CombatBehaviorController_pCurrentThread->Ascend();
     }
@@ -1282,14 +1282,14 @@ struct ActorSource {
   ActorSource(Actor *ptr, const ActorHandle &h)
       : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  NiPointer<Actor> held;
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
   Actor *actor;
-  explicit ActorRef(const ActorSource &source) {
+  explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.iBits) {
       BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
-          source.handle, held);
-      actor = held.m_pObject;
+          source.handle, spObject);
+      actor = spObject.m_pObject;
     } else {
       actor = source.direct;
     }
@@ -1423,7 +1423,7 @@ public:
 // src: PC_PDB_2019 0x141118dc0
 void CombatBehaviorStalk::Update() {
   CombatController *controller = CurrentController();
-  ActorRef spattacker(ActorSource(controller->spCachedAttacker,
+  CombatHandlePtr_Actor spattacker(ActorSource(controller->spCachedAttacker,
                                   ActorHandle(controller->hAttacker)));
   Actor *attacker = spattacker.actor;
   unsigned weaponState = (attacker->stateFlags >> 25) & 7;
@@ -1446,7 +1446,7 @@ void CombatBehaviorStalk::Update() {
     } else if (!spPath->IsMoving())
       spPath = 0;
   } else {
-    ActorRef sptarget(ActorSource(controller->spCachedTarget,
+    CombatHandlePtr_Actor sptarget(ActorSource(controller->spCachedTarget,
                                   ActorHandle(controller->hTarget)));
     Actor *target = sptarget.actor;
     float range = inventory->fMaxRange;
@@ -1504,15 +1504,15 @@ struct ActorSource {
     handle.iBits = (ptr ? BSUntypedPointerHandle_21_5_hNull : h).iBits;
   }
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.iBits) {
-      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, held);
-      actor = held;
+      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, spObject);
+      pObject = spObject;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -1581,10 +1581,10 @@ public:
 };
 class CombatPathingSearchPolicyStandard {
 public:
-  void *pState, *pRequest;
+  void *pSearch, *pRequest;
   bool bBackwardSearch, bLargeActor, bCanWalk, bCanSwim, bCanFloat;
   CombatPathingSearchPolicyStandard()
-      : pState(0), pRequest(0), bBackwardSearch(false), bLargeActor(false), bCanWalk(true),
+      : pSearch(0), pRequest(0), bBackwardSearch(false), bLargeActor(false), bCanWalk(true),
         bCanSwim(false), bCanFloat(false) {}
 };
 class CombatPathingRequest {
@@ -1601,10 +1601,10 @@ template<class T> struct BSTSmartPointerIntrusiveRefCount {
 };
 template <class T, template<class> class Policy> class BSTSmartPointer {
 public:
-  T *ptr;
-  BSTSmartPointer() : ptr(0) {}
+  T *pPtr;
+  BSTSmartPointer() : pPtr(0) {}
   ~BSTSmartPointer() {
-    Policy<T>::Release(ptr);
+    Policy<T>::Release(pPtr);
   }
 };
 template <class T> struct CombatPathRequest {
@@ -1652,8 +1652,8 @@ template <size_t BaseSize> struct FlankPathLayout {
   __forceinline void Init(const FlankRequest &request,
                           const CombatPathDestinationLocation &destination,
                           const void *derivedTable) {
-    Request.spRequest.ptr = request.spRequest.ptr;
-    CombatPathingRequest *held = request.spRequest.ptr;
+    Request.spRequest.pPtr = request.spRequest.pPtr;
+    CombatPathingRequest *held = request.spRequest.pPtr;
     if (held)
       _InterlockedIncrement(&held->refs);
     Request.GoalData = request.GoalData;
@@ -1795,8 +1795,8 @@ public:
 // src: PC_PDB_2019 0x141119290
 void CombatBehaviorFlankDistant::Enter() {
   CombatController *c = CurrentController();
-  ActorRef spattacker(ActorSource(c->spCachedAttacker, ActorHandle(c->hAttacker)));
-  if (Actor_IsMovementAnimationDriven(spattacker.actor) ||
+  CombatHandlePtr_Actor spattacker(ActorSource(c->spCachedAttacker, ActorHandle(c->hAttacker)));
+  if (Actor_IsMovementAnimationDriven(spattacker.pObject) ||
       !CurrentController()->pCombatState->bTargetKnown) {
     CombatBehaviorThread *thread = CombatBehaviorController_pCurrentThread;
     thread->SetFailed(true);
@@ -1804,19 +1804,19 @@ void CombatBehaviorFlankDistant::Enter() {
     return;
   }
   c = CurrentController();
-  ActorRef sptarget(ActorSource(c->spCachedTarget, ActorHandle(c->hTarget)));
-  float distance = CombatAIFormulas_CalcFlankDistance(spattacker.actor, sptarget.actor);
+  CombatHandlePtr_Actor sptarget(ActorSource(c->spCachedTarget, ActorHandle(c->hTarget)));
+  float distance = CombatAIFormulas_CalcFlankDistance(spattacker.pObject, sptarget.pObject);
   BGSWorldLocation location;
-  CombatPathDestinationLocation destination(*TESObjectREFR_GetWorldLocation(sptarget.actor, &location));
+  CombatPathDestinationLocation destination(*TESObjectREFR_GetWorldLocation(sptarget.pObject, &location));
   CombatFlagsT<__int64> parameters = {0x10005};
   CombatPath *path =
-      CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlankDistant(spattacker.actor,
+      CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlankDistant(spattacker.pObject,
                     FlankRequest(CombatPathingGoalPolicyFlankDistant(distance),
                                  CombatPathingSearchPolicyStandard()),
                     destination, parameters);
   spPath = path;
   CombatPath_AddAvoidNode(spPath,
-                BSPathingAvoidNode(sptarget.actor->data.Location, distance));
+                BSPathingAvoidNode(sptarget.pObject->data.Location, distance));
   spPath->Start();
   spAimController = new CombatDisableAimController(
       CurrentController(), CombatAimController::VERY_HIGH,
@@ -1899,15 +1899,15 @@ struct ActorSource {
     handle.iBits = (ptr ? BSUntypedPointerHandle_21_5_hNull : h).iBits;
   }
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.iBits) {
-      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, held);
-      actor = held.ptr;
+      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, spObject);
+      pObject = spObject.ptr;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -2037,8 +2037,8 @@ struct NodeTable {
 };
 struct NodeMap;
 struct CopyKV {
-  NodeMap *destination;
-  CopyKV(NodeMap *map) : destination(map) {}
+  NodeMap *pTarget;
+  CopyKV(NodeMap *map) : pTarget(map) {}
 };
 struct NodeMap {
   void *keyPolicy;
@@ -2178,24 +2178,24 @@ public:
 void CombatBehaviorDistract::Enter() {
   CombatController *c = CurrentController();
   if (c->pCombatState->bTargetKnown) {
-    ActorRef spattacker(ActorSource(c->spCachedAttacker, ActorHandle(c->hAttacker)));
+    CombatHandlePtr_Actor spattacker(ActorSource(c->spCachedAttacker, ActorHandle(c->hAttacker)));
     c = CurrentController();
-    ActorRef sptarget(ActorSource(c->spCachedTarget, ActorHandle(c->hTarget)));
-    float fdistractDistance = CombatAIFormulas::CalcDistractDistance(spattacker.actor, sptarget.actor);
+    CombatHandlePtr_Actor sptarget(ActorSource(c->spCachedTarget, ActorHandle(c->hTarget)));
+    float fdistractDistance = CombatAIFormulas::CalcDistractDistance(spattacker.pObject, sptarget.pObject);
     spSearchData =
         new (AllocateObject<CombatFlankingSearchData>()) CombatFlankingSearchData(fdistractDistance, 0.0f);
-    CombatPathDestinationActor destination(sptarget.actor, CombatPath_DEFAULT_RADIUS);
+    CombatPathDestinationActor destination(sptarget.pObject, CombatPath_DEFAULT_RADIUS);
     CombatPathingGoalPolicyDistract goalPolicy(spSearchData.ptr);
     // Both policies start with the same search data and an empty target search.
     CombatFlankingSearchData *data = spSearchData.ptr;
     DistractSearch searchPolicy(data);
     CombatFlagsT<__int64> parameters(0xd0005);
     CombatPath *path = CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyDistract(
-        spattacker.actor, DistractRequest(goalPolicy, searchPolicy, data), destination, parameters);
+        spattacker.pObject, DistractRequest(goalPolicy, searchPolicy, data), destination, parameters);
     spPath = path;
     CombatPath *currentPath = spPath.ptr;
     currentPath->AddAvoidNode(
-        CombatPathUtilities::CreateActorAvoidNode(*sptarget.actor, -FLT_MAX));
+        CombatPathUtilities::CreateActorAvoidNode(*sptarget.pObject, -FLT_MAX));
     spPath.ptr->Start();
     spAimController =
         new CombatDisableAimController(CurrentController(), CombatAimController::LOW, 0);
@@ -2339,17 +2339,17 @@ struct CombatFlankingSearchData {
     long m_uiRefCount;
 };
 
-struct SmartPtr2 {
-    CombatFlankingSearchData* ptr;
-    SmartPtr2(const SmartPtr2& o) : ptr(o.ptr) {
-        CombatFlankingSearchData* p = o.ptr;
+struct NiPointer_CombatFlankingSearchData {
+    CombatFlankingSearchData* m_pObject;
+    NiPointer_CombatFlankingSearchData(const NiPointer_CombatFlankingSearchData& o) : m_pObject(o.m_pObject) {
+        CombatFlankingSearchData* p = o.m_pObject;
         if (p) {
             _InterlockedIncrement(&p->m_uiRefCount);
         }
-        ptr = p;
+        m_pObject = p;
     }
-    ~SmartPtr2() {
-        CombatFlankingSearchData* p = ptr;
+    ~NiPointer_CombatFlankingSearchData() {
+        CombatFlankingSearchData* p = m_pObject;
         if (p && _InterlockedDecrement(&p->m_uiRefCount) == 0) {
             p->ReleaseThis();
         }
@@ -2393,7 +2393,7 @@ struct Scatter {
 struct CombatPathingSearchPolicyDistract;
 extern "C" void CombatPathingSearchPolicyFlank_ctor(CombatPathingSearchPolicyDistract* dst, const CombatPathingSearchPolicyDistract& src);
 struct CombatPathingSearchPolicyDistract {
-    uint64_t u00, u08, u10;
+    uint64_t pSearch, pRequest, u10;
     RawSmartPtr2 spSearchData;
     RawSmartPtr2 spTargetLocationSearch;
     uint64_t u28;
@@ -2406,20 +2406,20 @@ struct GoalBase {
     GoalBase(const GoalBase& o) : u00(o.u00), u08(o.u08), u10(o.u10) {}
 };
 struct CombatPathingGoalPolicyDistract : GoalBase {
-    float f18, f1c, f20;
-    SmartPtr2 sp28;
-    CombatPathingGoalPolicyDistract(const CombatPathingGoalPolicyDistract& o) : GoalBase(o), f18(o.f18), f1c(o.f1c), f20(o.f20), sp28(o.sp28) {}
+    float Goal_Location_x, Goal_Location_y, Goal_Location_z;
+    NiPointer_CombatFlankingSearchData spSearchData;
+    CombatPathingGoalPolicyDistract(const CombatPathingGoalPolicyDistract& o) : GoalBase(o), Goal_Location_x(o.Goal_Location_x), Goal_Location_y(o.Goal_Location_y), Goal_Location_z(o.Goal_Location_z), spSearchData(o.spSearchData) {}
 };
-struct Req {
-    SmartPtr sp;
-    CombatPathingGoalPolicyDistract goal;
-    CombatPathingSearchPolicyDistract search;
-    Req(const CombatPathingGoalPolicyDistract& g, const CombatPathingSearchPolicyDistract& s) : sp(), goal(g), search(s) {}
+struct CombatPathRequestGeneric {
+    SmartPtr spRequest;
+    CombatPathingGoalPolicyDistract GoalData;
+    CombatPathingSearchPolicyDistract SearchData;
+    CombatPathRequestGeneric(const CombatPathingGoalPolicyDistract& g, const CombatPathingSearchPolicyDistract& s) : spRequest(), GoalData(g), SearchData(s) {}
 };
-extern "C" void* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyDistract(void* actor, const Req& req, const void* dest, Flags flags);
+extern "C" void* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyDistract(void* actor, const CombatPathRequestGeneric& req, const void* dest, Flags flags);
 // src: PC_PDB_2019 0x14111ec70
 void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyDistract(void* apActor, const CombatPathingGoalPolicyDistract& arGoalPolicy, const CombatPathingSearchPolicyDistract& arSearchPolicy, const void* arDestination, Flags aParameters) {
-    Req req(arGoalPolicy, arSearchPolicy);
+    CombatPathRequestGeneric req(arGoalPolicy, arSearchPolicy);
     return CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyDistract(apActor, req, arDestination, aParameters);
 }
 }   // namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyDistract
@@ -2439,16 +2439,16 @@ struct NiRefObject {
 };
 
 struct SmartPtr2 {
-    NiRefObject* ptr;
-    SmartPtr2(const SmartPtr2& o) : ptr(o.ptr) {
-        NiRefObject* p = o.ptr;
+    NiRefObject* m_pObject;
+    SmartPtr2(const SmartPtr2& o) : m_pObject(o.m_pObject) {
+        NiRefObject* p = o.m_pObject;
         if (p) {
             _InterlockedIncrement(&p->m_uiRefCount);
         }
-        ptr = p;
+        m_pObject = p;
     }
     ~SmartPtr2() {
-        NiRefObject* p = ptr;
+        NiRefObject* p = m_pObject;
         if (p && _InterlockedDecrement(&p->m_uiRefCount) == 0) {
             p->ReleaseThis();
         }
@@ -2492,7 +2492,7 @@ struct Scatter {
 struct CombatPathingSearchPolicyFlank;
 extern "C" void CombatPathingSearchPolicyFlank_ctor(CombatPathingSearchPolicyFlank* dst, const CombatPathingSearchPolicyFlank& src);
 struct CombatPathingSearchPolicyFlank {
-    uint64_t u00, u08, u10;
+    uint64_t pSearch, pRequest, u10;
     RawSmartPtr2 spSearchData;
     RawSmartPtr2 spTargetLocationSearch;
     uint64_t u28;
@@ -2505,21 +2505,21 @@ struct GoalBase {
     GoalBase(const GoalBase& o) : u00(o.u00), u08(o.u08), u10(o.u10) {}
 };
 struct CombatPathingGoalPolicyFlank : GoalBase {
-    float f18, f1c, f20;
-    SmartPtr2 sp28;
-    SmartPtr2 sp30;
-    CombatPathingGoalPolicyFlank(const CombatPathingGoalPolicyFlank& o) : GoalBase(o), f18(o.f18), f1c(o.f1c), f20(o.f20), sp28(o.sp28), sp30(o.sp30) {}
+    float Goal_Location_x, Goal_Location_y, Goal_Location_z;
+    SmartPtr2 spTargetLocationSearch;
+    SmartPtr2 spSearchData;
+    CombatPathingGoalPolicyFlank(const CombatPathingGoalPolicyFlank& o) : GoalBase(o), Goal_Location_x(o.Goal_Location_x), Goal_Location_y(o.Goal_Location_y), Goal_Location_z(o.Goal_Location_z), spTargetLocationSearch(o.spTargetLocationSearch), spSearchData(o.spSearchData) {}
 };
-struct Req {
-    SmartPtr sp;
-    CombatPathingGoalPolicyFlank goal;
-    CombatPathingSearchPolicyFlank search;
-    Req(const CombatPathingGoalPolicyFlank& g, const CombatPathingSearchPolicyFlank& s) : sp(), goal(g), search(s) {}
+struct CombatPathRequestGeneric {
+    SmartPtr spRequest;
+    CombatPathingGoalPolicyFlank GoalData;
+    CombatPathingSearchPolicyFlank SearchData;
+    CombatPathRequestGeneric(const CombatPathingGoalPolicyFlank& g, const CombatPathingSearchPolicyFlank& s) : spRequest(), GoalData(g), SearchData(s) {}
 };
-extern "C" void* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlank(void* actor, const Req& req, const void* dest, Flags flags);
+extern "C" void* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlank(void* actor, const CombatPathRequestGeneric& req, const void* dest, Flags flags);
 // src: PC_PDB_2019 0x14111ed90
 void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFlank(void* apActor, const CombatPathingGoalPolicyFlank& arGoalPolicy, const CombatPathingSearchPolicyFlank& arSearchPolicy, const void* arDestination, Flags aParameters) {
-    Req req(arGoalPolicy, arSearchPolicy);
+    CombatPathRequestGeneric req(arGoalPolicy, arSearchPolicy);
     return CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlank(apActor, req, arDestination, aParameters);
 }
 }   // namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFlank
@@ -2566,24 +2566,24 @@ struct SharedRef {
 };
 
 // The 0xB0-byte request object, reference counted at 0x00.
-struct Request {
-    uint32_t unk00;                 // 0x00  reference count
+struct BSPathingSolution {
+    uint32_t uiRefCount;                 // 0x00  reference count
 };
 
-Request* BSPathingSolution_ctor(void* memory);         // constructs the request in memory
-void BSPathingSolution_dtor(Request* request);         // destroys the request
+BSPathingSolution* BSPathingSolution_ctor(void* memory);         // constructs the request in memory
+void BSPathingSolution_dtor(BSPathingSolution* request);         // destroys the request
 
 // Owning reference to a request; the last one destroys and frees it.
-struct RequestRef {
-    RequestRef(Request* target) : request(target)
+struct BSTSmartPointer_BSPathingSolution {
+    BSTSmartPointer_BSPathingSolution(BSPathingSolution* target) : pPtr(target)
     {
-        if (request)
-            _InterlockedIncrement(reinterpret_cast<long*>(&request->unk00));
+        if (pPtr)
+            _InterlockedIncrement(reinterpret_cast<long*>(&pPtr->uiRefCount));
     }
-    ~RequestRef()
+    ~BSTSmartPointer_BSPathingSolution()
     {
-        Request* held = request;
-        if (held && _InterlockedDecrement(reinterpret_cast<long*>(&held->unk00)) == 0) {
+        BSPathingSolution* held = pPtr;
+        if (held && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             BSPathingSolution_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2591,12 +2591,12 @@ struct RequestRef {
         }
     }
 
-    Request* request;
+    BSPathingSolution* pPtr;
 };
 
 // The object whose first field the request is made for.
-struct Source {
-    CombatPathingRequest* target;       // 0x00
+struct CombatPathRequest {
+    CombatPathingRequest* spRequest;       // 0x00
 };
 
 struct Queue;
@@ -2604,20 +2604,20 @@ struct Queue;
 extern Queue* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 extern Handler* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
-bool BSPathing_BuildPath(Queue* queue, const SharedRef& target, const RequestRef& request);
+bool BSPathing_BuildPath(Queue* queue, const SharedRef& target, const BSTSmartPointer_BSPathingSolution& request);
 bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef& target,
-                   const RequestRef& request);
+                   const BSTSmartPointer_BSPathingSolution& request);
 
 // Builds a new request and passes it, with the source's target, to the queue and then to the handler; true when
 // both accept it.
-bool CombatPathRequest_Build_CombatPathingGoalPolicyDistract(Source* source, void* apPath)
+bool CombatPathRequest_Build_CombatPathingGoalPolicyDistract(CombatPathRequest* source, void* apPath)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    RequestRef request(memory ? BSPathingSolution_ctor(memory) : 0);
-    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
-    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
+    BSTSmartPointer_BSPathingSolution request(memory ? BSPathingSolution_ctor(memory) : 0);
+    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->spRequest, request);
+    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->spRequest, request) : false;
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyDistract
 
@@ -2663,24 +2663,24 @@ struct SharedRef {
 };
 
 // The 0xB0-byte request object, reference counted at 0x00.
-struct Request {
-    uint32_t unk00;                 // 0x00  reference count
+struct BSPathingSolution {
+    uint32_t uiRefCount;                 // 0x00  reference count
 };
 
-Request* BSPathingSolution_ctor(void* memory);         // constructs the request in memory
-void BSPathingSolution_dtor(Request* request);         // destroys the request
+BSPathingSolution* BSPathingSolution_ctor(void* memory);         // constructs the request in memory
+void BSPathingSolution_dtor(BSPathingSolution* request);         // destroys the request
 
 // Owning reference to a request; the last one destroys and frees it.
-struct RequestRef {
-    RequestRef(Request* target) : request(target)
+struct BSTSmartPointer_BSPathingSolution {
+    BSTSmartPointer_BSPathingSolution(BSPathingSolution* target) : pPtr(target)
     {
-        if (request)
-            _InterlockedIncrement(reinterpret_cast<long*>(&request->unk00));
+        if (pPtr)
+            _InterlockedIncrement(reinterpret_cast<long*>(&pPtr->uiRefCount));
     }
-    ~RequestRef()
+    ~BSTSmartPointer_BSPathingSolution()
     {
-        Request* held = request;
-        if (held && _InterlockedDecrement(reinterpret_cast<long*>(&held->unk00)) == 0) {
+        BSPathingSolution* held = pPtr;
+        if (held && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             BSPathingSolution_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2688,12 +2688,12 @@ struct RequestRef {
         }
     }
 
-    Request* request;
+    BSPathingSolution* pPtr;
 };
 
 // The object whose first field the request is made for.
-struct Source {
-    CombatPathingRequest* target;       // 0x00
+struct CombatPathRequest {
+    CombatPathingRequest* spRequest;       // 0x00
 };
 
 struct Queue;
@@ -2701,20 +2701,20 @@ struct Queue;
 extern Queue* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 extern Handler* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
-bool BSPathing_BuildPath(Queue* queue, const SharedRef& target, const RequestRef& request);
+bool BSPathing_BuildPath(Queue* queue, const SharedRef& target, const BSTSmartPointer_BSPathingSolution& request);
 bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef& target,
-                   const RequestRef& request);
+                   const BSTSmartPointer_BSPathingSolution& request);
 
 // Builds a new request and passes it, with the source's target, to the queue and then to the handler; true when
 // both accept it.
-bool CombatPathRequest_Build_CombatPathingGoalPolicyFlank(Source* source, void* apPath)
+bool CombatPathRequest_Build_CombatPathingGoalPolicyFlank(CombatPathRequest* source, void* apPath)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    RequestRef request(memory ? BSPathingSolution_ctor(memory) : 0);
-    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
-    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
+    BSTSmartPointer_BSPathingSolution request(memory ? BSPathingSolution_ctor(memory) : 0);
+    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->spRequest, request);
+    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->spRequest, request) : false;
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFlank
 
@@ -2732,18 +2732,18 @@ extern void* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 }
 
-struct Node {
-    long refCount;
+struct BSPathingSolution {
+    long uiRefCount;
 };
 
-struct NodePtr {
-    Node* ptr;
-    NodePtr(Node* p) : ptr(p) {
-        if (ptr) _InterlockedIncrement(&ptr->refCount);
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
+    BSTSmartPointer_BSPathingSolution(BSPathingSolution* p) : pPtr(p) {
+        if (pPtr) _InterlockedIncrement(&pPtr->uiRefCount);
     }
-    ~NodePtr() {
-        Node* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2772,8 +2772,8 @@ struct RefPtr {
 };
 
 extern "C" {
-bool BSPathing_BuildPath(void* map, const RefPtr& a, NodePtr* n);
-bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, NodePtr* n);
+bool BSPathing_BuildPath(void* map, const RefPtr& a, BSTSmartPointer_BSPathingSolution* n);
+bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, BSTSmartPointer_BSPathingSolution* n);
 }
 
 // Allocates a tracking node and registers it in both global tables.
@@ -2783,7 +2783,7 @@ bool RegisterTrackingNode(BSPathingRequest** self, void* apPath) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    NodePtr node(mem ? (Node*)BSPathingSolution_ctor(mem) : 0);
+    BSTSmartPointer_BSPathingSolution node(mem ? (BSPathingSolution*)BSPathingSolution_ctor(mem) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *self, &node);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, *self, &node) : false;
 }
@@ -2797,19 +2797,19 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, size_t flags);
 
-struct SharedObject {
-    int refCount;
+struct BSPathingSolution {
+    int uiRefCount;
     void Release() {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&refCount)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0) {
             Destroy();
         }
     }
     void Destroy();
 };
 
-void BSPathingSolution_dtor(SharedObject* object);
+void BSPathingSolution_dtor(BSPathingSolution* object);
 
-inline void SharedObject::Destroy()
+inline void BSPathingSolution::Destroy()
 {
     BSPathingSolution_dtor(this);
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -2818,11 +2818,11 @@ inline void SharedObject::Destroy()
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
 }
 
-struct SharedPointer {
-    SharedObject* object;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
     void Release() {
-        if (object) {
-            object->Release();
+        if (pPtr) {
+            pPtr->Release();
         }
     }
 };
@@ -2860,9 +2860,9 @@ struct Owner {
 };
 
 int CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyDistract();
-bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& pointer, SharedPointer& shared);
+bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& pointer, BSTSmartPointer_BSPathingSolution& shared);
 
-bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyDistract(Owner* owner, const CountedPointer& aspRequest, SharedPointer& aspRetSolution)
+bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyDistract(Owner* owner, const CountedPointer& aspRequest, BSTSmartPointer_BSPathingSolution& aspRetSolution)
 {
     bool result;
     if (aspRequest.object && aspRequest.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyDistract()) {
@@ -2884,19 +2884,19 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, size_t flags);
 
-struct SharedObject {
-    int refCount;
+struct BSPathingSolution {
+    int uiRefCount;
     void Release() {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&refCount)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0) {
             Destroy();
         }
     }
     void Destroy();
 };
 
-void BSPathingSolution_dtor(SharedObject* object);
+void BSPathingSolution_dtor(BSPathingSolution* object);
 
-inline void SharedObject::Destroy()
+inline void BSPathingSolution::Destroy()
 {
     BSPathingSolution_dtor(this);
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -2905,11 +2905,11 @@ inline void SharedObject::Destroy()
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
 }
 
-struct SharedPointer {
-    SharedObject* object;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
     void Release() {
-        if (object) {
-            object->Release();
+        if (pPtr) {
+            pPtr->Release();
         }
     }
 };
@@ -2947,9 +2947,9 @@ struct Owner {
 };
 
 int CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFlank();
-bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& pointer, SharedPointer& shared);
+bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& pointer, BSTSmartPointer_BSPathingSolution& shared);
 
-bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFlank(Owner* owner, const CountedPointer& aspRequest, SharedPointer& aspRetSolution)
+bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFlank(Owner* owner, const CountedPointer& aspRequest, BSTSmartPointer_BSPathingSolution& aspRetSolution)
 {
     bool result;
     if (aspRequest.object && aspRequest.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFlank()) {
@@ -2971,19 +2971,19 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, size_t flags);
 
-struct SharedObject {
-    int refCount;
+struct BSPathingSolution {
+    int uiRefCount;
     void Release() {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&refCount)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0) {
             Destroy();
         }
     }
     void Destroy();
 };
 
-void BSPathingSolution_dtor(SharedObject* object);
+void BSPathingSolution_dtor(BSPathingSolution* object);
 
-inline void SharedObject::Destroy()
+inline void BSPathingSolution::Destroy()
 {
     BSPathingSolution_dtor(this);
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -2992,11 +2992,11 @@ inline void SharedObject::Destroy()
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
 }
 
-struct SharedPointer {
-    SharedObject* object;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
     void Release() {
-        if (object) {
-            object->Release();
+        if (pPtr) {
+            pPtr->Release();
         }
     }
 };
@@ -3034,9 +3034,9 @@ struct Owner {
 };
 
 int CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFlankDistant();
-bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& pointer, SharedPointer& shared);
+bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& pointer, BSTSmartPointer_BSPathingSolution& shared);
 
-bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFlankDistant(Owner* owner, const CountedPointer& aspRequest, SharedPointer& aspRetSolution)
+bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFlankDistant(Owner* owner, const CountedPointer& aspRequest, BSTSmartPointer_BSPathingSolution& aspRetSolution)
 {
     bool result;
     if (aspRequest.object && aspRequest.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFlankDistant()) {
@@ -3061,10 +3061,10 @@ public:
     public:
         // The object, or none when the pointer has no stack.  src: reasoned
         template <class T>
-        T* Get() const { return stack ? reinterpret_cast<T*>(stack->buffer + offset) : 0; }
+        T* Get() const { return pThread ? reinterpret_cast<T*>(pThread->buffer + uiStackIndex) : 0; }
 
-        CombatBehaviorStack* stack;
-        uint32_t offset;
+        CombatBehaviorStack* pThread;
+        uint32_t uiStackIndex;
     };
 
     // CombatBehaviorStack::CheckBuffer(uint)  // src: modding community (Buffout 4 PDB)
@@ -3092,14 +3092,14 @@ public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
     void CombatBehaviorThread_Descend_uint(uint32_t child);
 
-    CombatBehaviorStack stack;
+    CombatBehaviorStack Stack;
     uint8_t pad010[0x108];
-    uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
+    uint32_t StackFrameArray_iSize;  // src: reasoned (the new context is the object at this offset minus one)
     uint8_t pad11c[0xC];
-    CombatBehaviorStack::ObjectPtr context;
-    CombatBehaviorTreeNode* activeNode;  // src: reasoned (compared before and after the context's Enter)
+    CombatBehaviorStack::ObjectPtr ContextPtr;
+    CombatBehaviorTreeNode* pCurrentNode;  // src: reasoned (compared before and after the context's Enter)
     uint8_t pad140[0x8];
-    uint32_t state;  // src: reasoned (1: do not descend)
+    uint32_t eStatus;  // src: reasoned (1: do not descend)
 };
 
 // The blackboard values a context keeps on the behavior stack.  src: modding community (Buffout 4 PDB, name); layout
@@ -3156,15 +3156,15 @@ public:
     // (Buffout 4 PDB)
     void EnterContext(CombatBehaviorThread* thread, CombatBehaviorStack::ObjectPtr object)
     {
-        thread->stack.Push(thread->context);
-        CombatBehaviorStack::ObjectPtr newContext = { &thread->stack, thread->lastObjectOffset - 1 };
-        thread->context = newContext;
-        void* node = thread->activeNode;
+        thread->Stack.Push(thread->ContextPtr);
+        CombatBehaviorStack::ObjectPtr newContext = { &thread->Stack, thread->StackFrameArray_iSize - 1 };
+        thread->ContextPtr = newContext;
+        void* node = thread->pCurrentNode;
         Context* context = object.Get<Context>();
         context->Enter();
-        if (node == thread->activeNode) {
+        if (node == thread->pCurrentNode) {
             context->Update();
-            if (thread->state != 1) {
+            if (thread->eStatus != 1) {
                 thread->CombatBehaviorThread_Descend_uint(0);
             }
         }
@@ -3177,11 +3177,11 @@ template <>
 void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextFlankingMovement>::Enter(CombatBehaviorThread* thread)
 {
     uint32_t dataSize = (BSTSingletonImplicit<CombatStaticBlackboardMemberArray<ContextBlackboard> >::QInstance()->dataSize + 3) & ~3u;
-    uint32_t newSize = thread->stack.size + ((dataSize + sizeof(CombatBehaviorContextFlankingMovement) + 3) & ~3u);
-    thread->stack.CombatBehaviorStack_CheckBuffer(newSize);
-    CombatBehaviorStack::ObjectPtr object = { &thread->stack, thread->stack.size };
-    thread->stack.size = newSize;
-    new (thread->stack.buffer + object.offset) CombatBehaviorContextFlankingMovement();
+    uint32_t newSize = thread->Stack.size + ((dataSize + sizeof(CombatBehaviorContextFlankingMovement) + 3) & ~3u);
+    thread->Stack.CombatBehaviorStack_CheckBuffer(newSize);
+    CombatBehaviorStack::ObjectPtr object = { &thread->Stack, thread->Stack.size };
+    thread->Stack.size = newSize;
+    new (thread->Stack.buffer + object.uiStackIndex) CombatBehaviorContextFlankingMovement();
     EnterContext(thread, object);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorContextFlankingMovement
@@ -3246,8 +3246,8 @@ public:
 
 struct BSFastNavmeshTriHandle {
     BSFastNavmeshTriHandle() {}
-    BSFastNavmeshTriHandle(BSNavmesh* apNavmesh) : pNavmesh(apNavmesh) {}
-    BSNavmesh* pNavmesh;
+    BSFastNavmeshTriHandle(BSNavmesh* apNavmesh) : pNavMesh(apNavmesh) {}
+    BSNavmesh* pNavMesh;
     uint16_t usTriangle;
 };
 
@@ -3259,13 +3259,13 @@ struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
 
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
     BSFastNavmeshEdgeHandle() {
-        pNavmesh = 0;
+        pNavMesh = 0;
         usTriangle = 0xFFFF;
         uiEdge = 0xFFFF;
     }
 
     BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle& arOther) {
-        pNavmesh = arOther.pNavmesh;
+        pNavMesh = arOther.pNavMesh;
         usTriangle = arOther.usTriangle;
         uiEdge = arOther.uiEdge;
     }
@@ -3276,40 +3276,40 @@ struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
 class CombatNavmeshSearchNode {
 public:
     CombatNavmeshSearchNode(BSNavmesh* apNavmesh, uint16_t ausTriangle, const NiPoint3& arLocation) {
-        pNavmesh = apNavmesh;
+        pNavMesh = apNavmesh;
         usTriangle = ausTriangle;
         Location = arLocation;
-        fCost = 0.0f;
-        usData24 = 0;
-        ucData26 = 0;
-        ucFlags = 0;
+        fDistance = 0.0f;
+        usUserData = 0;
+        ucGoalIndex = 0;
+        Flags = 0;
     }
 
     CombatNavmeshSearchNode SetFlags(uint8_t aucFlags) {
-        ucFlags = aucFlags;
+        Flags = aucFlags;
         return *this;
     }
 
     CombatNavmeshSearchNode(const CombatNavmeshSearchNode& arOther) {
-        pNavmesh = arOther.pNavmesh;
+        pNavMesh = arOther.pNavMesh;
         usTriangle = arOther.usTriangle;
         Location = arOther.Location;
-        fCost = arOther.fCost;
-        usData24 = arOther.usData24;
-        ucData26 = arOther.ucData26;
-        ucFlags = arOther.ucFlags;
+        fDistance = arOther.fDistance;
+        usUserData = arOther.usUserData;
+        ucGoalIndex = arOther.ucGoalIndex;
+        Flags = arOther.Flags;
     }
 
-    BSNavmesh* pNavmesh;
+    BSNavmesh* pNavMesh;
     uint16_t usTriangle;
     uint16_t unk0a;
     uint32_t unk0c;
     NiPoint3 Location;
     uint32_t unk1c;
-    float fCost;
-    uint16_t usData24;
-    uint8_t ucData26;
-    uint8_t ucFlags;
+    float fDistance;
+    uint16_t usUserData;
+    uint8_t ucGoalIndex;
+    uint8_t Flags;
 };
 
 template<class TNode, class TEdge>
@@ -3331,7 +3331,7 @@ template<class T, class Alloc, uint32_t PageSize>
 class BSTObjectArena : public Alloc {
 public:
     struct Page {
-        T items[PageSize];
+        T cBuffer[PageSize];
         Page* pNext;
     };
 
@@ -3351,10 +3351,10 @@ public:
         bool operator!=(const Iterator& arOther) const { return pos.p != arOther.pos.p; }
         Iterator& operator++() {
             ++pos.p;
-            if (pos.p >= pPage->items + PageSize) {
+            if (pos.p >= pPage->cBuffer + PageSize) {
                 pPage = pPage->pNext;
                 if (pPage) {
-                    pos.p = pPage->items;
+                    pos.p = pPage->cBuffer;
                 }
             }
             return *this;
@@ -3364,23 +3364,23 @@ public:
     BSTObjectArena()
         : pHead(0)
         , ppTail(&pHead)
-        , pCurrentPage(0)
-        , pCurrentPageEnd(0)
-        , pEnd(0)
-        , pBegin(0)
-        , uiSize(0) {}
+        , pCurr(0)
+        , pAvail(0)
+        , pCurrAddPos(0)
+        , pCurrHeadPos(0)
+        , Size(0) {}
 
     ~BSTObjectArena();
 
     Iterator begin() const {
-        return (pBegin == pEnd) ? end() : Iterator(pHead ? pBegin : 0, pHead);
+        return (pCurrHeadPos == pCurrAddPos) ? end() : Iterator(pHead ? pCurrHeadPos : 0, pHead);
     }
 
     Iterator end() const {
-        T* pCur = pEnd;
-        if (pCurrentPage && pCur >= pCurrentPage->items + PageSize) {
-            if (pCurrentPage->pNext) {
-                pCur = pCurrentPage->pNext->items;
+        T* pCur = pCurrAddPos;
+        if (pCurr && pCur >= pCurr->cBuffer + PageSize) {
+            if (pCurr->pNext) {
+                pCur = pCurr->pNext->cBuffer;
             }
         }
         return Iterator(pCur, 0);
@@ -3388,11 +3388,11 @@ public:
 
     Page* pHead;
     Page** ppTail;
-    Page* pCurrentPage;
-    T* pCurrentPageEnd;
-    T* pEnd;
-    T* pBegin;
-    uint32_t uiSize;
+    Page* pCurr;
+    T* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 };
 
 class Pathing;
@@ -3470,7 +3470,7 @@ public:
 
 class CombatPathingRequest {
 public:
-    bool TestSearchFlag(uint32_t auiBit) const { return ((uiSearchFlags >> auiBit) & 1) != 0; }
+    bool TestSearchFlag(uint32_t auiBit) const { return ((SearchParameters_uiFlags >> auiBit) & 1) != 0; }
     bool IsTunnelRestricted() const { return TestSearchFlag(4); }
 
     uint64_t unk00;
@@ -3484,7 +3484,7 @@ public:
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    BSPathingLocation StartLocation;
+    BSPathingLocation Goal_Location;
     uint64_t unk88;
     uint64_t unk90;
     uint64_t Restrictions_spAvoidNodeArray_m_pObject;
@@ -3492,9 +3492,9 @@ public:
     uint64_t unkA8;
     uint64_t unkB0;
     uint16_t SearchParameters_uiRetryCount;
-    uint16_t uiSearchFlags;
+    uint16_t SearchParameters_uiFlags;
     uint32_t unkBC;
-    float fActorRadius;
+    float ActorAttributes_fRadius;
     uint32_t ActorAttributes_fHeight;
     uint64_t unkC8;
     uint64_t ActorAttributes_spLockData_pPtr;
@@ -3519,7 +3519,7 @@ public:
     uint64_t unk140;
     uint64_t unk148;
     uint64_t unk150;
-    CombatPathingSearchArea* pSearchArea;
+    CombatPathingSearchArea* spSearchArea;
 };
 
 class CombatNavmeshSearch {
@@ -3577,8 +3577,8 @@ class CombatPathingSearchPolicyDistract {
 public:
     bool IsPreferredLocation(const NiPoint3& arLocation) const {
         CombatPathingRequest* pReq = pSearch->pRequest;
-        CombatPathingSearchArea* pArea = pReq->pSearchArea;
-        return pArea && pArea->CheckPreferredLocation(arLocation, pReq->fActorRadius);
+        CombatPathingSearchArea* pArea = pReq->spSearchArea;
+        return pArea && pArea->CheckPreferredLocation(arLocation, pReq->ActorAttributes_fRadius);
     }
 
     bool GetNodeConnections(
@@ -3634,9 +3634,9 @@ bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyDistract>::GetNode
     const AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* apNode,
     BSScrapArray<BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> >& arConnectionArray)
 {
-    if (!bTunneled && fTunnelCost < FLT_MAX && apNode->NodeData.pNavmesh->Triangles[apNode->NodeData.usTriangle].IsTunnel()) {
+    if (!bTunneled && fTunnelCost < FLT_MAX && apNode->NodeData.pNavMesh->Triangles[apNode->NodeData.usTriangle].IsTunnel()) {
         CombatPathingRequest* pRequest = pSearch->pRequest;
-        if (!pRequest->IsTunnelRestricted() || !((pRequest->StartLocation.uiFlags & 2u) > 0u)) {
+        if (!pRequest->IsTunnelRestricted() || !((pRequest->Goal_Location.uiFlags & 2u) > 0u)) {
             BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32> navmeshArray;
             Pathing::QInstance()->GetAllLoadedNavmeshes(navmeshArray);
 
@@ -3652,7 +3652,7 @@ bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyDistract>::GetNode
                     if (!rTriangle.IsTunnel()) {
                         continue;
                     }
-                    if (pNavmesh == apNode->NodeData.pNavmesh && idx.v == apNode->NodeData.usTriangle) {
+                    if (pNavmesh == apNode->NodeData.pNavMesh && idx.v == apNode->NodeData.usTriangle) {
                         continue;
                     }
 
@@ -3673,16 +3673,16 @@ bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyDistract>::GetNode
                     triangleLocation.Location = kCenter;
 
                     if (pRequest->IsTunnelRestricted()) {
-                        float dx = kCenter.x - pRequest->StartLocation.Location.x;
-                        float dy = kCenter.y - pRequest->StartLocation.Location.y;
-                        float dz = kCenter.z - pRequest->StartLocation.Location.z;
+                        float dx = kCenter.x - pRequest->Goal_Location.Location.x;
+                        float dy = kCenter.y - pRequest->Goal_Location.Location.y;
+                        float dz = kCenter.z - pRequest->Goal_Location.Location.z;
                         float fDistSq = dy * dy + dx * dx + dz * dz;
                         if (fDistSq >= fCombatPathingTunnelHavokSearchDistance.Float() * fCombatPathingTunnelHavokSearchDistance.Float()) {
                             continue;
                         }
                     }
 
-                    if (pRequest->pSearchArea && !pRequest->pSearchArea->CheckLocation(kCenter.x, kCenter.y, kCenter.z, pRequest->fActorRadius)) {
+                    if (pRequest->spSearchArea && !pRequest->spSearchArea->CheckLocation(kCenter.x, kCenter.y, kCenter.z, pRequest->ActorAttributes_fRadius)) {
                         continue;
                     }
 
@@ -3751,12 +3751,12 @@ struct BSNavmeshTriangle
     unsigned short Vertices[3];      // 00
     unsigned short Triangles[3];     // 06
     unsigned int fHeight;          // 0c
-    bool IsFound() const { return ((uiFlags >> 6) & 1) != 0; }
+    bool IsFound() const { return ((TriangleFlags >> 6) & 1) != 0; }
     bool IsWater() const { return (ucTraversalFlags & 1) != 0; }
     bool IsDoor() const { return ((ucTraversalFlags >> 2) & 1) != 0; }
     bool IsPreferred() const { return (ucTraversalFlags & 0x10) != 0; }
 
-    unsigned int uiFlags;            // 10
+    unsigned int TriangleFlags;            // 10
     unsigned char ucTraversalFlags;  // 14
     unsigned char unknown15;
     unsigned short unknown16;
@@ -3934,23 +3934,23 @@ public:
 class CombatPathingRequest
 {
 public:
-    bool QUseRadius() const { return ((usFlagsBA >> 4) & 1) != 0; }
+    bool QUseRadius() const { return ((SearchParameters_uiFlags >> 4) & 1) != 0; }
     // Q14: the unsigned greater-than form gives the original's ja branch
-    bool QExcludeTunnels() const { return (ucFlags82 & 2) > 0; }
+    bool QExcludeTunnels() const { return (Goal_Location_uiFlags & 2) > 0; }
 
     unsigned char unknown00[0x58];
     NiPoint3 Location;                    // 58
     unsigned char unknown64[0x1e];
-    unsigned char ucFlags82;              // 82
+    unsigned char Goal_Location_uiFlags;              // 82
     unsigned char unknown83[0x37];
     // Q14: a 16-bit flags field gives the original's byte load, shift and bit test (a byte field folds into one test)
-    unsigned short usFlagsBA;             // ba
+    unsigned short SearchParameters_uiFlags;             // ba
     unsigned char unknownbc[4];
     float fRadius;                        // c0
     unsigned char unknownc4[0x18];
     unsigned char ucTraversalFlags;       // dc
     unsigned char unknowndd[0x7b];
-    CombatPathingSearchArea* pSearchArea; // 158
+    CombatPathingSearchArea* spSearchArea; // 158
 };
 
 class CombatNavmeshSearch
@@ -3960,9 +3960,9 @@ public:
     CombatPathingRequest* spRequest;       // 170
 };
 
-struct NavmeshTriangleLocation
+struct BSFastNavmeshTriLocation
 {
-    BSNavmesh* pNavmesh;          // 00
+    BSNavmesh* pNavMesh;          // 00
     unsigned short usTriangle;    // 08
     unsigned short unknown0a;
     unsigned int unknown0c;
@@ -3974,49 +3974,49 @@ class CombatNavmeshSearchNode
 public:
     CombatNavmeshSearchNode(BSNavmesh* apNavmesh, unsigned short ausTriangle, const NiPoint3& arLocation)
     {
-        pNavmesh = apNavmesh;
+        pNavMesh = apNavmesh;
         usTriangle = ausTriangle;
         Location = arLocation;
-        fCost = 0.0f;
-        usUnknown24 = 0;
-        ucUnknown26 = 0;
-        ucFlags = 0;
+        fDistance = 0.0f;
+        usUserData = 0;
+        ucGoalIndex = 0;
+        Flags = 0;
     }
-    CombatNavmeshSearchNode SetFlags(unsigned char aucFlags) { ucFlags = aucFlags; return *this; }
+    CombatNavmeshSearchNode SetFlags(unsigned char aucFlags) { Flags = aucFlags; return *this; }
     CombatNavmeshSearchNode(const CombatNavmeshSearchNode& arOther)
     {
-        pNavmesh = arOther.pNavmesh;
+        pNavMesh = arOther.pNavMesh;
         usTriangle = arOther.usTriangle;
         Location = arOther.Location;
-        fCost = arOther.fCost;
-        usUnknown24 = arOther.usUnknown24;
-        ucUnknown26 = arOther.ucUnknown26;
-        ucFlags = arOther.ucFlags;
+        fDistance = arOther.fDistance;
+        usUserData = arOther.usUserData;
+        ucGoalIndex = arOther.ucGoalIndex;
+        Flags = arOther.Flags;
     }
 
-    BSNavmesh* pNavmesh;          // 00
+    BSNavmesh* pNavMesh;          // 00
     unsigned short usTriangle;    // 08
     unsigned short unknown0a;
     unsigned int unknown0c;
     NiPoint3 Location;            // 10
     unsigned int unknown1c;
-    float fCost;                  // 20
-    unsigned short usUnknown24;   // 24
-    unsigned char ucUnknown26;    // 26
-    unsigned char ucFlags;        // 27
+    float fDistance;                  // 20
+    unsigned short usUserData;   // 24
+    unsigned char ucGoalIndex;    // 26
+    unsigned char Flags;        // 27
 };
 
 struct BSFastNavmeshEdgeHandle
 {
-    BSFastNavmeshEdgeHandle() : pNavmesh(0), usTriangle(0xffff), uiEdge(0xffff) {}
+    BSFastNavmeshEdgeHandle() : pNavMesh(0), usTriangle(0xffff), iEdgeIndex(0xffff) {}
     BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle& arOther)
-        : pNavmesh(arOther.pNavmesh), usTriangle(arOther.usTriangle), uiEdge(arOther.uiEdge) {}
+        : pNavMesh(arOther.pNavMesh), usTriangle(arOther.usTriangle), iEdgeIndex(arOther.iEdgeIndex) {}
 
-    BSNavmesh* pNavmesh;          // 00
+    BSNavmesh* pNavMesh;          // 00
     unsigned short usTriangle;    // 08
     unsigned short unknown0a;
     unsigned int unknown0c;
-    unsigned int uiEdge;          // 10
+    unsigned int iEdgeIndex;          // 10
 };
 
 template <class TNode, class TEdge>
@@ -4040,7 +4040,7 @@ public:
     bool IsPreferredLocation(const NiPoint3& arLocation) const
     {
         CombatPathingRequest* pRequest = GetRequest();
-        CombatPathingSearchArea* pSearchArea = pRequest->pSearchArea;
+        CombatPathingSearchArea* pSearchArea = pRequest->spSearchArea;
         return pSearchArea && pSearchArea->CheckPreferredLocation(arLocation, pRequest->fRadius);
     }
 
@@ -4094,7 +4094,7 @@ bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyFlank>::GetNodeCon
 {
     if (!bTunneled && fTunnelCost < FLT_MAX)
     {
-        BSNavmesh* pNodeNavmesh = apNode->NodeData.pNavmesh;
+        BSNavmesh* pNodeNavmesh = apNode->NodeData.pNavMesh;
         if (pNodeNavmesh->Triangles[apNode->NodeData.usTriangle].IsFound())
         {
             CombatPathingRequest* pRequest = GetRequest();
@@ -4112,7 +4112,7 @@ bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyFlank>::GetNodeCon
                         BSNavmesh* pNavmesh = sp;
                         if (!rTriangle.IsFound())
                             continue;
-                        if (pNavmesh == apNode->NodeData.pNavmesh && idx.v == apNode->NodeData.usTriangle)
+                        if (pNavmesh == apNode->NodeData.pNavMesh && idx.v == apNode->NodeData.usTriangle)
                             continue;
 
                         if (!CheckTraversal(*pRequest, rTriangle.ucTraversalFlags))
@@ -4120,8 +4120,8 @@ bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyFlank>::GetNodeCon
 
                         const BSNavmeshTriangle& rCenterTriangle = pNavmesh->Triangles[idx.v];
                         const NiPoint3* pVertices = static_cast<const NiPoint3*>(pNavmesh->Vertices.data);
-                        NavmeshTriangleLocation triangleLocation;
-                        triangleLocation.pNavmesh = pNavmesh;
+                        BSFastNavmeshTriLocation triangleLocation;
+                        triangleLocation.pNavMesh = pNavmesh;
                         const NiPoint3& kV0 = pVertices[rCenterTriangle.Vertices[0]];
                         triangleLocation.usTriangle = idx.v;
                         NiPoint3 kCenter = kV0;
@@ -4137,7 +4137,7 @@ bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyFlank>::GetNodeCon
                                 continue;
                         }
 
-                        if (pRequest->pSearchArea && !pRequest->pSearchArea->CheckLocation(kCenter, pRequest->fRadius))
+                        if (pRequest->spSearchArea && !pRequest->spSearchArea->CheckLocation(kCenter, pRequest->fRadius))
                             continue;
 
                         arConnectionArray.Add(
@@ -4206,8 +4206,8 @@ public:
     }
 };
 
-struct SingletonArray { uint64_t aBase[3]; uint32_t uiDataSize; };
-SingletonArray* GetSingletonArray();
+struct CombatStaticBlackboardMemberArray { uint64_t MemberArray[3]; uint32_t uiMemberSize; };
+CombatStaticBlackboardMemberArray* GetSingletonArray();
 class CombatBehaviorContextFlankingMovement : public CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextFlankingMovement, CombatBehaviorContextBase> > {
 public:
     CombatSmartPtr<CombatObject> spObj;
@@ -4233,8 +4233,8 @@ public:
     };
 
     CombatBehaviorStack Stack;
-    uint64_t aStackFrameStorage[33];
-    uint32_t uiStackFrameCount;
+    uint64_t StackFrameArray_ExtendedBuffer[33];
+    uint32_t StackFrameArray_iSize;
     uint32_t uiStackFramePad;
     uint64_t uiStackPosition;
     ObjectPtr ContextPtr;
@@ -4251,7 +4251,7 @@ template <>
 void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextFlankingMovement>::LoadGame(
     CombatBehaviorThread* apThread, BGSLoadFormBuffer* apBuffer) const
 {
-    uint32_t uiBBSize = (GetSingletonArray()->uiDataSize + 3) & ~3U;
+    uint32_t uiBBSize = (GetSingletonArray()->uiMemberSize + 3) & ~3U;
     uint32_t uiOldOff = apThread->Stack.uiSize;
     uint32_t uiNewSize = uiOldOff + ((uiBBSize + static_cast<uint32_t>(5) + 3) & ~3U);
     apThread->Stack.CheckBuffer(uiNewSize);
@@ -4265,7 +4265,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextFlankingMovement>:
     (&apThread->Stack.uiSize)[0] = uiFrameNew;
     CombatBehaviorThread::ObjectPtr* pSaved = reinterpret_cast<CombatBehaviorThread::ObjectPtr*>((&apThread->Stack.pBuffer)[0] + uiFrameOff);
     pSaved->CopyFrom((&apThread->ContextPtr)[0]);
-    apThread->ContextPtr = CombatBehaviorThread::ObjectPtr(apThread, apThread->uiStackFrameCount - 1);
+    apThread->ContextPtr = CombatBehaviorThread::ObjectPtr(apThread, apThread->StackFrameArray_iSize - 1);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextFlankingMovement
 
@@ -4333,17 +4333,17 @@ struct Source
 extern void PathingStreamLoadGame_ctor(Source* source);
 extern void PathingStreamLoadGame_dtor(Source* source);
 
-struct SourceScope
+struct PathingStreamLoadGame
 {
     Source source;
-    SourceScope() { PathingStreamLoadGame_ctor(&source); }
-    ~SourceScope() { PathingStreamLoadGame_dtor(&source); }
+    PathingStreamLoadGame() { PathingStreamLoadGame_ctor(&source); }
+    ~PathingStreamLoadGame() { PathingStreamLoadGame_dtor(&source); }
 };
 
 // Fetches a reference-counted object from a temporary source and stores it in a smart pointer.
 void CombatPathRequest_LoadGame_CombatPathingGoalPolicyDistract(RefPtr* destination)
 {
-    SourceScope stream;
+    PathingStreamLoadGame stream;
     RefPtr fetched;
     stream.source.vtable->fetch(&stream.source, &fetched);
     *destination = fetched;
@@ -4414,17 +4414,17 @@ struct Source
 extern void PathingStreamLoadGame_ctor(Source* source);
 extern void PathingStreamLoadGame_dtor(Source* source);
 
-struct SourceScope
+struct PathingStreamLoadGame
 {
     Source source;
-    SourceScope() { PathingStreamLoadGame_ctor(&source); }
-    ~SourceScope() { PathingStreamLoadGame_dtor(&source); }
+    PathingStreamLoadGame() { PathingStreamLoadGame_ctor(&source); }
+    ~PathingStreamLoadGame() { PathingStreamLoadGame_dtor(&source); }
 };
 
 // Fetches a reference-counted object from a temporary source and stores it in a smart pointer.
 void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFlank(RefPtr* destination)
 {
-    SourceScope stream;
+    PathingStreamLoadGame stream;
     RefPtr fetched;
     stream.source.vtable->fetch(&stream.source, &fetched);
     *destination = fetched;
@@ -4495,17 +4495,17 @@ struct Source
 extern void PathingStreamLoadGame_ctor(Source* source);
 extern void PathingStreamLoadGame_dtor(Source* source);
 
-struct SourceScope
+struct PathingStreamLoadGame
 {
     Source source;
-    SourceScope() { PathingStreamLoadGame_ctor(&source); }
-    ~SourceScope() { PathingStreamLoadGame_dtor(&source); }
+    PathingStreamLoadGame() { PathingStreamLoadGame_ctor(&source); }
+    ~PathingStreamLoadGame() { PathingStreamLoadGame_dtor(&source); }
 };
 
 // Fetches a reference-counted object from a temporary source and stores it in a smart pointer.
 void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFlankDistant(RefPtr* destination)
 {
-    SourceScope stream;
+    PathingStreamLoadGame stream;
     RefPtr fetched;
     stream.source.vtable->fetch(&stream.source, &fetched);
     *destination = fetched;
@@ -4613,7 +4613,7 @@ class PathingStreamLoadGame : public BSPathingStreamRead {
 public:
   PathingStreamLoadGame(BGSLoadGameBuffer *apBuffer);
   virtual ~PathingStreamLoadGame();
-  BGSLoadGameBuffer *pBuffer;
+  BGSLoadGameBuffer *apLoadGameBuffer;
 };
 
 class CombatPathManager {
@@ -4746,22 +4746,22 @@ public:
 };
 
 
-class BSTSmartPointerRequest {
+class BSTSmartPointer_BSPathingRequest {
 public:
-    BSPathingRequest* m_pObject;
-    BSTSmartPointerRequest(BSPathingRequest* p) : m_pObject(p) { if (p) _InterlockedIncrement(&p->uiRefCount); }
-    ~BSTSmartPointerRequest() {
-        BSPathingRequest* p = m_pObject;
+    BSPathingRequest* pPtr;
+    BSTSmartPointer_BSPathingRequest(BSPathingRequest* p) : pPtr(p) { if (p) _InterlockedIncrement(&p->uiRefCount); }
+    ~BSTSmartPointer_BSPathingRequest() {
+        BSPathingRequest* p = pPtr;
         if (p) { unsigned n = _InterlockedDecrement(&p->uiRefCount); if (n == 0) delete p; }
     }
 };
 
-class BSTSmartPointerSolution {
+class BSTSmartPointer_BSPathingSolution {
 public:
-    BSPathingSolution* m_pObject;
-    BSTSmartPointerSolution() : m_pObject(0) {}
-    ~BSTSmartPointerSolution() {
-        BSPathingSolution* p = m_pObject;
+    BSPathingSolution* pPtr;
+    BSTSmartPointer_BSPathingSolution() : pPtr(0) {}
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
         if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4776,21 +4776,21 @@ public:
     virtual void v08(); virtual void v10(); virtual void v18(); virtual void v20(); virtual void v28();
     virtual void v30(); virtual void v38(); virtual void v40(); virtual void v48(); virtual void v50();
     virtual void v58(); virtual void v60(); virtual void DoReadPathingRequest();
-    virtual bool DoReadPathingSolution(BSTSmartPointerSolution* aspSolution);
+    virtual bool DoReadPathingSolution(BSTSmartPointer_BSPathingSolution* aspSolution);
 };
 
 class PathingStreamLoadGame : public BSPathingStreamRead {
 public:
     PathingStreamLoadGame(BGSLoadGameBuffer* apBuffer);
     virtual ~PathingStreamLoadGame();
-    BGSLoadGameBuffer* pBuffer;
+    BGSLoadGameBuffer* apLoadGameBuffer;
     void* pad10;
 };
 
 class CombatPath;
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern bool CombatPathManager_SetPath(CombatPathManager* self, const CombatPath* apPath, const BSTSmartPointerRequest& arspRequest, const BSTSmartPointerSolution& arspPath);
-extern bool CombatPathManager_QueueRequest(CombatPathManager* self, const CombatPath* apPath, const BSTSmartPointerRequest& arspRequest);
+extern bool CombatPathManager_SetPath(CombatPathManager* self, const CombatPath* apPath, const BSTSmartPointer_BSPathingRequest& arspRequest, const BSTSmartPointer_BSPathingSolution& arspPath);
+extern bool CombatPathManager_QueueRequest(CombatPathManager* self, const CombatPath* apPath, const BSTSmartPointer_BSPathingRequest& arspRequest);
 extern void CombatSharedPathT_CombatPath_LoadGame(void* self, BGSLoadGameBuffer* apLoadGameBuffer);
 extern void CombatPathRequest_LoadGame_CombatPathingGoalPolicyDistract(void* self, BGSLoadGameBuffer* apLoadGameBuffer);
 extern CombatObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer* apLoadGameBuffer);
@@ -4832,11 +4832,11 @@ void CombatPathT::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
     CombatPathDestinationActor_LoadGame(Destination, apLoadGameBuffer);
     if (eState == 8) {
         PathingStreamLoadGame stream(apLoadGameBuffer);
-        BSTSmartPointerSolution sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         static_cast<BSPathingStreamRead&>(stream).DoReadPathingSolution(&sppath);
-        CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, (const CombatPath*)this, BSTSmartPointerRequest(GetPathingRequest()), sppath);
+        CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, (const CombatPath*)this, BSTSmartPointer_BSPathingRequest(GetPathingRequest()), sppath);
     } else if (eState == 7) {
-        CombatPathManager_QueueRequest(BSTSingletonSDMBase_pinstanceS_CombatPathManager, (const CombatPath*)this, BSTSmartPointerRequest(GetPathingRequest()));
+        CombatPathManager_QueueRequest(BSTSingletonSDMBase_pinstanceS_CombatPathManager, (const CombatPath*)this, BSTSmartPointer_BSPathingRequest(GetPathingRequest()));
     }
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract
@@ -4857,9 +4857,9 @@ class BSPathingSolution;
 extern void BSPathingSolution_dtor(BSPathingSolution *self) throw();
 class BSPathingSolution {
 public:
-  long refCount;
+  long uiRefCount;
   void DecRef() {
-    if (_InterlockedDecrement(&refCount) == 0) {
+    if (_InterlockedDecrement(&uiRefCount) == 0) {
       BSPathingSolution_dtor(this);
       if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
@@ -4925,7 +4925,7 @@ class PathingStreamLoadGame : public BSPathingStreamRead {
 public:
   PathingStreamLoadGame(BGSLoadGameBuffer *apBuffer) throw();
   virtual ~PathingStreamLoadGame() throw();
-  BGSLoadGameBuffer *pBuffer;
+  BGSLoadGameBuffer *apLoadGameBuffer;
 };
 
 class CombatPath;
@@ -5130,7 +5130,7 @@ class PathingStreamLoadGame : public BSPathingStreamRead {
 public:
   PathingStreamLoadGame(BGSLoadGameBuffer *apBuffer);
   virtual ~PathingStreamLoadGame();
-  BGSLoadGameBuffer *pBuffer;
+  BGSLoadGameBuffer *apLoadGameBuffer;
 };
 
 class CombatPathManager {

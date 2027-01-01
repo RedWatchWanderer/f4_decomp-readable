@@ -58,7 +58,7 @@ class VM
 public:
     void* vtbl;
     void* pad08;
-    StringManagerHolder* pStrings; // +0x10
+    StringManagerHolder* StringManagerRef; // +0x10
     Classes::fl::int_& Scaleform_GFx_AS3_VM_GetClassSInt() const; // GetClassSInt
 };
 
@@ -86,7 +86,7 @@ public:
 void int_::toStringProto(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result, unsigned int argc, const Value* argv)
 {
     if (_this.IsObject() && _this.GetObject() == &((Class&)vm.Scaleform_GFx_AS3_VM_GetClassSInt()).GetPrototype())
-        result.Assign(vm.pStrings->Builtin);
+        result.Assign(vm.StringManagerRef->Builtin);
     else
         AS3toString(ti, vm, _this, result, argc, argv);
 }
@@ -486,7 +486,7 @@ namespace GFx {
 struct ASStringNode
 {
     uint8_t pad00[0x18];
-    int32_t refCount;
+    int32_t RefCount;
 };
 
 struct ASString
@@ -501,7 +501,7 @@ struct Class;
 
 struct Value
 {
-    unsigned long flags;
+    unsigned long Flags;
     uint8_t pad08[8];
     Object* object;
     uint8_t pad18[0x10];
@@ -526,15 +526,15 @@ struct XMLSupport
 struct Error
 {
     uint8_t pad00[8];
-    ASString message;
+    ASString Message;
 };
 
 struct VM
 {
     uint8_t pad00[0x10];
-    StringManager* stringManager;
+    StringManager* StringManagerRef;
     uint8_t pad18[0x20];
-    XMLSupport* xmlSupport;
+    XMLSupport* XMLSupport_;
 };
 
 struct ThunkInfo;
@@ -559,29 +559,29 @@ void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 // Scaleform::GFx::AS3::InstanceTraits::fl::XML::toStringProto
 void Scaleform_GFx_AS3_InstanceTraits_fl_XML_toStringProto(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result, unsigned int argc, const Value* argv)
 {
-    unsigned int type = _this.flags & 0x1f;
+    unsigned int type = _this.Flags & 0x1f;
     if (type >= 12 && type <= 15)
     {
-        XMLSupport* support = vm.xmlSupport;
+        XMLSupport* support = vm.XMLSupport_;
         void* traits = support->vtable->getITraits(support);
         Class* cls = (Class*)Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All(traits);
         Object* object = _this.object;
         if (object == Scaleform_GFx_AS3_Class_GetPrototype(cls))
         {
-            Scaleform_GFx_AS3_Value_Assign_ASString(&result, vm.stringManager->builtins[0]);
+            Scaleform_GFx_AS3_Value_Assign_ASString(&result, vm.StringManagerRef->builtins[0]);
             return;
         }
     }
 
     {
-        type = _this.flags & 0x1f;
+        type = _this.Flags & 0x1f;
         ASString str;
         ASStringNode* node;
         if (type >= 12 && type <= 15 && Scaleform_GFx_AS3_IsXMLObject_Object(_this.object))
         {
             Object* xmlObj = _this.object;
-            str.pNode = vm.stringManager->builtins[0].pNode;
-            ++str.pNode->refCount;
+            str.pNode = vm.StringManagerRef->builtins[0].pNode;
+            ++str.pNode->RefCount;
             Scaleform_GFx_AS3_Instances_fl_XML_AS3toString(xmlObj, &str);
             Scaleform_GFx_AS3_Value_Assign_ASString(&result, str);
             node = str.pNode;
@@ -591,9 +591,9 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_XML_toStringProto(const ThunkInfo& ti, 
             Error err;
             Error* e = Scaleform_GFx_AS3_VM_Error_ctor(&err, ::Scaleform::GFx::AS3::VM_ErrorID::eInvokeOnIncompatibleObjectError, &vm);
             Scaleform_GFx_AS3_VM_ThrowTypeError(&vm, e);
-            node = err.message.pNode;
+            node = err.Message.pNode;
         }
-        if (--node->refCount == 0)
+        if (--node->RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(node);
     }
 }
@@ -608,13 +608,13 @@ struct XMLSupport;
 
 struct Value
 {
-    uint32_t m0;
+    uint32_t Flags;
     uint8_t pad4[0xc];
     void* m10;
 
     bool IsObject() const
     {
-        uint32_t t = m0 & 0x1f;
+        uint32_t t = Flags & 0x1f;
         return t == 12 || t == 13 || t == 14 || t == 15;
     }
 };
@@ -622,19 +622,19 @@ struct Value
 struct VM
 {
     uint8_t pad0[0x38];
-    XMLSupport* m38;
+    XMLSupport* XMLSupport_;
 };
 
 struct Node
 {
     uint8_t pad0[0x18];
-    int m18;
+    int RefCount;
 };
 
-struct ErrorLocal
+struct Scaleform_GFx_AS3_VM_Error
 {
     uint8_t pad0[0x8];
-    Node* node;
+    Node* Message;
 };
 
 struct XMLSupport
@@ -664,7 +664,7 @@ extern "C" void Scaleform_GFx_AS3_Instances_fl_XML_AS3propertyIsEnumerable(void*
 
 static inline void ReleaseNode(Node* node)
 {
-    if (--node->m18 == 0)
+    if (--node->RefCount == 0)
     {
         Scaleform_GFx_ASStringNode_ReleaseNode(node);
     }
@@ -674,7 +674,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_XML_PropertyIsEnumerableProto(void* ti,
 {
     if (_this->IsObject())
     {
-        void* r1 = vm->m38->vf11();
+        void* r1 = vm->XMLSupport_->vf11();
         void* all = Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All(r1);
         void* t10 = _this->m10;
         void* proto = Scaleform_GFx_AS3_Class_GetPrototype(all);
@@ -692,10 +692,10 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_XML_PropertyIsEnumerableProto(void* ti,
             return;
         }
     }
-    ErrorLocal tmp;
+    Scaleform_GFx_AS3_VM_Error tmp;
     void* err = Scaleform_GFx_AS3_VM_Error_ctor(&tmp, Scaleform::GFx::AS3::VM_ErrorID::eInvokeOnIncompatibleObjectError, vm);
     Scaleform_GFx_AS3_VM_ThrowTypeError(vm, err);
-    ReleaseNode(tmp.node);
+    ReleaseNode(tmp.Message);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_XML_PropertyIsEnumerableProto
 
@@ -1097,7 +1097,7 @@ class VM
 public:
     void* vtbl;
     void* pad08;
-    StringManagerHolder* pStrings; // +0x10
+    StringManagerHolder* StringManagerRef; // +0x10
     Classes::fl::uint& GetClassUInt() const;
 };
 
@@ -1125,7 +1125,7 @@ public:
 void uint::toStringProto(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result, unsigned int argc, const Value* argv)
 {
     if (_this.IsObject() && _this.GetObject() == &((Class&)vm.GetClassUInt()).GetPrototype())
-        result.Assign(vm.pStrings->Builtin);
+        result.Assign(vm.StringManagerRef->Builtin);
     else
         AS3toString(ti, vm, _this, result, argc, argv);
 }
@@ -1153,9 +1153,9 @@ namespace GFx {
 class ASStringNode {
 public:
     unsigned long m_pad[6];
-    unsigned long m_refcount;
+    unsigned long RefCount;
     void ReleaseNode();
-    void Release() { if (--m_refcount == 0) ReleaseNode(); }
+    void Release() { if (--RefCount == 0) ReleaseNode(); }
 };
 
 namespace AS3 {
@@ -1201,9 +1201,9 @@ public:
     class Error {
     public:
         int ID;
-        ASStringNode* m_node;
+        ASStringNode* Message;
         Error(ErrorID id, VM& vm) throw();
-        ~Error() throw() { m_node->Release(); }
+        ~Error() throw() { Message->Release(); }
     };
     Traits& GetValueTraits(Value const& v) const throw();
     void ThrowUninitializedError(Error const& e) throw();
@@ -1535,24 +1535,24 @@ struct Context {
     uint8_t* data;
 };
 
-struct LocalRefCounted {
-    uint64_t unk00;
-    uint64_t unk08;
+struct Scaleform_GFx_ASStringNode {
+    uint64_t pData;
+    uint64_t pManager;
     uint64_t unk10;
-    int32_t refCount;
+    int32_t RefCount;
 };
 
-void* Scaleform_GFx_AS3_Instances_fl_Array_ToStringInternal(void* first, LocalRefCounted** outObject, uint8_t* source);
+void* Scaleform_GFx_AS3_Instances_fl_Array_ToStringInternal(void* first, Scaleform_GFx_ASStringNode** outObject, uint8_t* source);
 void Scaleform_GFx_AS3_Value_Assign_ASString(void* target, void* result);
-void Scaleform_GFx_ASStringNode_ReleaseNode(LocalRefCounted* object);
+void Scaleform_GFx_ASStringNode_ReleaseNode(Scaleform_GFx_ASStringNode* object);
 
 void Scaleform_GFx_AS3_Instances_fl_Array_toStringProto(void* ti, Context* second, Context* _this, void* target)
 {
-    LocalRefCounted* object;
+    Scaleform_GFx_ASStringNode* object;
     void* result = Scaleform_GFx_AS3_Instances_fl_Array_ToStringInternal(_this->data, &object, second->data + 0x70);
     Scaleform_GFx_AS3_Value_Assign_ASString(target, result);
-    LocalRefCounted* obj = object;
-    if (--obj->refCount == 0)
+    Scaleform_GFx_ASStringNode* obj = object;
+    if (--obj->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(obj);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Array_toStringProto
@@ -1576,10 +1576,10 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_String_0(uint64_t first, uint64_t second,
 
 // @f4 0x14215b470  Scaleform/gfx/as3/obj/as3_obj_xmllist.cpp:1917
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_toStringProto {
-struct Object
+struct Scaleform_GFx_ASStringNode
 {
     uint8_t unk00[0x18];
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct XMLSupport
@@ -1602,15 +1602,15 @@ struct XMLSupport
 
 struct StringManager
 {
-    Object* object;
+    Scaleform_GFx_ASStringNode* object;
 };
 
 struct VM
 {
     uint8_t unk00[0x10];
-    StringManager* field10;
+    StringManager* StringManagerRef;
     uint8_t unk18[0x20];
-    XMLSupport* field38;
+    XMLSupport* XMLSupport_;
 };
 
 struct Value
@@ -1626,19 +1626,19 @@ struct Value
     }
 };
 
-struct Scratch
+struct Scaleform_GFx_AS3_VM_Error
 {
     void* unk00;
-    void* object;
+    void* Message;
 };
 
 struct ASString
 {
-    Object* node;
+    Scaleform_GFx_ASStringNode* pNode;
     ASString(const StringManager& s)
     {
-        node = s.object;
-        ++node->refCount;
+        pNode = s.object;
+        ++pNode->RefCount;
     }
 };
 
@@ -1647,44 +1647,44 @@ extern "C" void* Scaleform_GFx_AS3_Class_GetPrototype(void*);
 extern "C" bool Scaleform_GFx_AS3_IsXMLListObject_Object(void*);
 extern "C" void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3toString(void*, ASString*);
 extern "C" void Scaleform_GFx_AS3_Value_Assign_ASString(void*, const void*);
-extern "C" void* Scaleform_GFx_AS3_VM_Error_ctor(Scratch*, uint32_t, VM*);
+extern "C" void* Scaleform_GFx_AS3_VM_Error_ctor(Scaleform_GFx_AS3_VM_Error*, uint32_t, VM*);
 extern "C" void Scaleform_GFx_AS3_VM_ThrowTypeError(VM*, void*);
-extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(Object*);
+extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(Scaleform_GFx_ASStringNode*);
 
 void Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_toStringProto(void* ti, VM* vm, Value* _this, void* sink)
 {
     if (_this->IsObject())
     {
-        void* p = vm->field38->unk68();
+        void* p = vm->XMLSupport_->unk68();
         void* q = Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All(p);
         void* held = _this->field10;
         void* r = Scaleform_GFx_AS3_Class_GetPrototype(q);
         if (held == r)
         {
-            Scaleform_GFx_AS3_Value_Assign_ASString(sink, vm->field10);
+            Scaleform_GFx_AS3_Value_Assign_ASString(sink, vm->StringManagerRef);
             return;
         }
     }
 
-    Object* object;
+    Scaleform_GFx_ASStringNode* object;
     if (_this->IsObject() && Scaleform_GFx_AS3_IsXMLListObject_Object(_this->field10))
     {
-        StringManager* slot = vm->field10;
+        StringManager* slot = vm->StringManagerRef;
         void* arg = (&_this->field10)[0];
         ASString str(*slot);
         Scaleform_GFx_AS3_Instances_fl_XMLList_AS3toString(arg, &str);
         Scaleform_GFx_AS3_Value_Assign_ASString(sink, &str);
-        object = str.node;
+        object = str.pNode;
     }
     else
     {
-        Scratch scratch;
+        Scaleform_GFx_AS3_VM_Error scratch;
         void* result = Scaleform_GFx_AS3_VM_Error_ctor(&scratch, Scaleform::GFx::AS3::VM_ErrorID::eInvokeOnIncompatibleObjectError, vm);
         Scaleform_GFx_AS3_VM_ThrowTypeError(vm, result);
-        object = (Object*)scratch.object;
+        object = (Scaleform_GFx_ASStringNode*)scratch.Message;
     }
 
-    if (--object->refCount == 0)
+    if (--object->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(object);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_toStringProto
@@ -1693,11 +1693,11 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_toStringProto(void* ti, VM* vm,
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Array_ulong {
 namespace Scaleform { namespace GFx { namespace AS3 {
 struct ThunkInfo;
-class CheckResult { public: bool ok; };
+class CheckResult { public: bool Result; };
 class Value {
 public:
     CheckResult Convert2UInt32(unsigned long& v) const;
-    unsigned long Flags; void* bonus; void* pad0; Value* v;
+    unsigned long Flags; void* Bonus; void* pad0; Value* v;
 };
 class VM { public: char pad[0xa8]; bool HandleException; bool IsException() const { return HandleException; } };
 namespace Instances { namespace fl { class Array { public: char pad[8]; }; } }
@@ -1749,13 +1749,13 @@ struct VM
 struct ASStringNode
 {
     uint8_t pad0[0x18];
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
-struct VMError
+struct Scaleform_GFx_AS3_VM_Error
 {
     uint8_t pad0[0x08];
-    ASStringNode* node;
+    ASStringNode* Message;
 };
 
 enum ErrorID : int
@@ -1763,8 +1763,8 @@ enum ErrorID : int
     ERROR_ID_3EC = 0x3ec
 };
 
-VMError* Scaleform_GFx_AS3_VM_Error_ctor(VMError* error, ErrorID id, VM& vm);
-void Scaleform_GFx_AS3_VM_ThrowTypeError(VM& vm, const VMError& error);
+Scaleform_GFx_AS3_VM_Error* Scaleform_GFx_AS3_VM_Error_ctor(Scaleform_GFx_AS3_VM_Error* error, ErrorID id, VM& vm);
+void Scaleform_GFx_AS3_VM_ThrowTypeError(VM& vm, const Scaleform_GFx_AS3_VM_Error& error);
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 void Scaleform_GFx_AS3_Value_Assign_AS3_All(Value& result, const Value& value);
 
@@ -1774,11 +1774,11 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_Namespace_prefixGet(const ThunkInfo& ti
     unsigned int flags = *(const unsigned int*)&_this;
     if ((flags & 0x1f) != 0xb)
     {
-        VMError error;
-        VMError* created = Scaleform_GFx_AS3_VM_Error_ctor(&error, ERROR_ID_3EC, vm);
+        Scaleform_GFx_AS3_VM_Error error;
+        Scaleform_GFx_AS3_VM_Error* created = Scaleform_GFx_AS3_VM_Error_ctor(&error, ERROR_ID_3EC, vm);
         Scaleform_GFx_AS3_VM_ThrowTypeError(vm, *created);
-        ASStringNode* node = error.node;
-        if (--node->refCount == 0)
+        ASStringNode* node = error.Message;
+        if (--node->RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(node);
         return;
     }
@@ -1792,18 +1792,18 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_Namespace_prefixGet(const ThunkInfo& ti
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_Namespace_uriGet {
 struct RefCounted;
 
-struct LocalRefCounted
+struct Scaleform_GFx_ASStringNode
 {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pData;
+    uint64_t pManager;
     uint64_t unk10;
-    long refCount;
+    long RefCount;
 };
 
-struct Handle
+struct Scaleform_GFx_AS3_VM_Error
 {
     uint64_t unk00;
-    LocalRefCounted* ptr;
+    Scaleform_GFx_ASStringNode* Message;
 };
 
 struct Value
@@ -1814,7 +1814,7 @@ struct Value
     uint64_t unk10;
 };
 
-void* Scaleform_GFx_AS3_VM_Error_ctor(Handle* out, int tag, void* context);
+void* Scaleform_GFx_AS3_VM_Error_ctor(Scaleform_GFx_AS3_VM_Error* out, int tag, void* context);
 void Scaleform_GFx_AS3_VM_ThrowTypeError(void* target, void* value);
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted*);
 void Scaleform_GFx_AS3_Value_Assign_ASString(void* target, void* value);
@@ -1823,12 +1823,12 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_Namespace_uriGet(void* ti, void* vm, Va
 {
     if ((_this->flags & 0x1F) != 0x0B)
     {
-        Handle handle;
+        Scaleform_GFx_AS3_VM_Error handle;
         void* value = Scaleform_GFx_AS3_VM_Error_ctor(&handle, Scaleform::GFx::AS3::VM_ErrorID::eInvokeOnIncompatibleObjectError, vm);
         Scaleform_GFx_AS3_VM_ThrowTypeError(vm, value);
 
-        LocalRefCounted* ref = handle.ptr;
-        if (--ref->refCount == 0)
+        Scaleform_GFx_ASStringNode* ref = handle.Message;
+        if (--ref->RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode((RefCounted*)ref);
         return;
     }
@@ -1872,7 +1872,7 @@ public:
     public:
         Error(ErrorID id, VM& vm) throw();
         ~Error() throw() { ASStringNode* node = Message; if (--node->RefCount == 0) node->ReleaseNode(); }
-        ErrorID Id;                 // 0x00
+        ErrorID ID;                 // 0x00
         ASStringNode* Message;      // 0x08
     };
 
@@ -2111,10 +2111,10 @@ union VU {
 };
 
 struct Value {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    uint64_t unk08;
-    VU data;
+    uint64_t Bonus;
+    VU value;
 };
 
 struct Error {
@@ -2141,15 +2141,15 @@ void Scaleform_GFx_AS3_Value_Assign_AS3_All(void*, void*);
 // src: PC_PDB_2019 0x14215c550
 extern "C" void Scaleform_GFx_AS3_InstanceTraits_fl_Boolean_valueOfProto(void* ti, LocalVM* vm, Value* _this, Value* result, uint32_t argc, void* argv)
 {
-    uint32_t kind = _this->flags & 0x1f;
+    uint32_t kind = _this->Flags & 0x1f;
     if (kind >= 12u && kind <= 15u)
     {
-        void* object = _this->data.object;
+        void* object = _this->value.object;
         Class* cls = Scaleform_GFx_AS3_VM_GetClassBoolean(vm);
         void* prototype = Scaleform_GFx_AS3_Class_GetPrototype(cls);
         if (object == prototype)
         {
-            uint32_t oldFlags = result->flags;
+            uint32_t oldFlags = result->Flags;
             int32_t lowKind = (int32_t)(oldFlags & 0x1f);
             if (lowKind > 9)
             {
@@ -2159,16 +2159,16 @@ extern "C" void Scaleform_GFx_AS3_InstanceTraits_fl_Boolean_valueOfProto(void* t
                 else
                     ((void(*)(Value*))Scaleform_GFx_AS3_Value_ReleaseInternal)(result);
             }
-            result->flags &= ~0x1fu;
-            result->flags |= 1u;
+            result->Flags &= ~0x1fu;
+            result->Flags |= 1u;
             VU temp;
             temp.boolean = 0;
-            result->data = temp;
+            result->value = temp;
             return;
         }
     }
 
-    if ((_this->flags & 0x1f) != 1)
+    if ((_this->Flags & 0x1f) != 1)
     {
         Error error;
         void* err = Scaleform_GFx_AS3_VM_Error_ctor((Handle*)&error, Scaleform::GFx::AS3::VM_ErrorID::eInvokeOnIncompatibleObjectError, vm);
@@ -2187,27 +2187,27 @@ extern "C" void Scaleform_GFx_AS3_InstanceTraits_fl_Boolean_valueOfProto(void* t
 // @f4 0x14215c960  Scaleform/gfx/as3/as3_value.h:396
 namespace ns_Scaleform_GFx_AS3_Value_ctor_Object_SPtr {
 struct Value;
-struct Object2;
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object;
 
 struct Value
 {
-    int m0; // +0x0
+    int Flags; // +0x0
     uint8_t pad4[0x4];
-    void* m8; // +0x8
+    void* Bonus; // +0x8
 };
 
-struct Object2
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Value*, void*);
 
-void* Scaleform_GFx_AS3_Value_ctor_Object_SPtr(Value* apArg1, Object2* v)
+void* Scaleform_GFx_AS3_Value_ctor_Object_SPtr(Value* apArg1, Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object* v)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    Scaleform_GFx_AS3_Value_AssignUnsafe_Object(apArg1, v->m0);
+    apArg1->Flags = 0;
+    apArg1->Bonus = 0;
+    Scaleform_GFx_AS3_Value_AssignUnsafe_Object(apArg1, v->pObject);
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_ctor_Object_SPtr
@@ -2215,27 +2215,27 @@ void* Scaleform_GFx_AS3_Value_ctor_Object_SPtr(Value* apArg1, Object2* v)
 // @f4 0x14215c9b0  Scaleform/gfx/as3/as3_value.h:396
 namespace ns_Scaleform_GFx_AS3_Value_ctor_XML_SPtr {
 struct Value;
-struct Object2;
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XML;
 
 struct Value
 {
-    int m0; // +0x0
+    int Flags; // +0x0
     uint8_t pad4[0x4];
-    void* m8; // +0x8
+    void* Bonus; // +0x8
 };
 
-struct Object2
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XML
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Value*, void*);
 
-void* Scaleform_GFx_AS3_Value_ctor_XML_SPtr(Value* apArg1, Object2* v)
+void* Scaleform_GFx_AS3_Value_ctor_XML_SPtr(Value* apArg1, Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XML* v)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    Scaleform_GFx_AS3_Value_AssignUnsafe_Object(apArg1, v->m0);
+    apArg1->Flags = 0;
+    apArg1->Bonus = 0;
+    Scaleform_GFx_AS3_Value_AssignUnsafe_Object(apArg1, v->pObject);
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_ctor_XML_SPtr
@@ -2265,27 +2265,27 @@ void* Scaleform_GFx_AS3_Value_ctor_XML_Pickable(Value* apArg1)
 // @f4 0x14215ca20  Scaleform/gfx/as3/as3_value.h:396
 namespace ns_Scaleform_GFx_AS3_Value_ctor_XMLElement_SPtr {
 struct Value;
-struct Object2;
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XMLElement;
 
 struct Value
 {
-    int m0; // +0x0
+    int Flags; // +0x0
     uint8_t pad4[0x4];
-    void* m8; // +0x8
+    void* Bonus; // +0x8
 };
 
-struct Object2
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XMLElement
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Value*, void*);
 
-void* Scaleform_GFx_AS3_Value_ctor_XMLElement_SPtr(Value* apArg1, Object2* v)
+void* Scaleform_GFx_AS3_Value_ctor_XMLElement_SPtr(Value* apArg1, Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XMLElement* v)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    Scaleform_GFx_AS3_Value_AssignUnsafe_Object(apArg1, v->m0);
+    apArg1->Flags = 0;
+    apArg1->Bonus = 0;
+    Scaleform_GFx_AS3_Value_AssignUnsafe_Object(apArg1, v->pObject);
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_ctor_XMLElement_SPtr
@@ -2293,27 +2293,27 @@ void* Scaleform_GFx_AS3_Value_ctor_XMLElement_SPtr(Value* apArg1, Object2* v)
 // @f4 0x14215ca50  Scaleform/gfx/as3/as3_value.h:396
 namespace ns_Scaleform_GFx_AS3_Value_ctor_XMLList_SPtr {
 struct Value;
-struct Object2;
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XMLList;
 
 struct Value
 {
-    int m0; // +0x0
+    int Flags; // +0x0
     uint8_t pad4[0x4];
-    void* m8; // +0x8
+    void* Bonus; // +0x8
 };
 
-struct Object2
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XMLList
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Value*, void*);
 
-void* Scaleform_GFx_AS3_Value_ctor_XMLList_SPtr(Value* apArg1, Object2* v)
+void* Scaleform_GFx_AS3_Value_ctor_XMLList_SPtr(Value* apArg1, Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XMLList* v)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    Scaleform_GFx_AS3_Value_AssignUnsafe_Object(apArg1, v->m0);
+    apArg1->Flags = 0;
+    apArg1->Bonus = 0;
+    Scaleform_GFx_AS3_Value_AssignUnsafe_Object(apArg1, v->pObject);
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_ctor_XMLList_SPtr
@@ -2342,18 +2342,18 @@ void* Scaleform_GFx_AS3_Value_ctor_XMLList_Pickable(Value* apArg1)
 
 // @f4 0x14215cac0  Scaleform/gfx/as3/as3_value.h:655
 namespace ns_Scaleform_GFx_AS3_Value_operator_assign_Array_SPtr {
-struct Object;
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Array;
 
-struct Object
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Array
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_GFx_AS3_Value_Assign_Object(void*, void*);
 
-void* Scaleform_GFx_AS3_Value_operator_assign_Array_SPtr(void* apArg1, Object* v)
+void* Scaleform_GFx_AS3_Value_operator_assign_Array_SPtr(void* apArg1, Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Array* v)
 {
-    Scaleform_GFx_AS3_Value_Assign_Object(apArg1, v->m0);
+    Scaleform_GFx_AS3_Value_Assign_Object(apArg1, v->pObject);
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_Array_SPtr
@@ -2529,18 +2529,18 @@ Value& Value::operator=<Instances::fl::Namespace>(Pickable<Instances::fl::Namesp
 
 // @f4 0x14215cc40  Scaleform/gfx/as3/as3_value.h:655
 namespace ns_Scaleform_GFx_AS3_Value_operator_assign_Object_SPtr {
-struct Object;
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object;
 
-struct Object
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_GFx_AS3_Value_Assign_Object(void*, void*);
 
-void* Scaleform_GFx_AS3_Value_operator_assign_Object_SPtr(void* apArg1, Object* v)
+void* Scaleform_GFx_AS3_Value_operator_assign_Object_SPtr(void* apArg1, Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object* v)
 {
-    Scaleform_GFx_AS3_Value_Assign_Object(apArg1, v->m0);
+    Scaleform_GFx_AS3_Value_Assign_Object(apArg1, v->pObject);
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_Object_SPtr
@@ -2648,18 +2648,18 @@ template Scaleform::GFx::AS3::Value& Scaleform::GFx::AS3::Value::operator=<Scale
 
 // @f4 0x14215cd00  Scaleform/gfx/as3/as3_value.h:655
 namespace ns_Scaleform_GFx_AS3_Value_operator_assign_XML_SPtr {
-struct Object;
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XML;
 
-struct Object
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XML
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_GFx_AS3_Value_Assign_Object(void*, void*);
 
-void* Scaleform_GFx_AS3_Value_operator_assign_XML_SPtr(void* apArg1, Object* v)
+void* Scaleform_GFx_AS3_Value_operator_assign_XML_SPtr(void* apArg1, Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XML* v)
 {
-    Scaleform_GFx_AS3_Value_Assign_Object(apArg1, v->m0);
+    Scaleform_GFx_AS3_Value_Assign_Object(apArg1, v->pObject);
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_XML_SPtr
@@ -2686,7 +2686,7 @@ void* Scaleform_GFx_AS3_Value_operator_assign_XMLText(void* apArg1)
 // The hash value is derived from the namespace kind and a masked code word.
 struct NSCode {
     unsigned char pad[0x1C];
-    unsigned int code;
+    unsigned int HashFlags;
 };
 
 struct NSKey {
@@ -2694,7 +2694,7 @@ struct NSKey {
     signed __int64 Kind : 4;
     unsigned __int64 IsInterface : 1;
     unsigned char pad1[0x38 - 0x30];
-    NSCode* pCode;
+    NSCode* Uri;
 };
 
 extern "C" void Scaleform_HashSetBase_add_NamespaceInstanceFactory(void* thisPtr, void* pmemAddr, NSKey* const& key, unsigned __int64 hash);
@@ -2703,7 +2703,7 @@ void Scaleform_HashSetBase_Add_Namespace(void* thisPtr, void* pmemAddr, NSKey* c
 {
     NSKey* p = key;
     unsigned __int64 kindPart = (unsigned __int64)(unsigned int)p->Kind;
-    unsigned __int64 codePart = (unsigned __int64)((p->pCode->code & 0xFFFFFFu) << 2);
+    unsigned __int64 codePart = (unsigned __int64)((p->Uri->HashFlags & 0xFFFFFFu) << 2);
     Scaleform_HashSetBase_add_NamespaceInstanceFactory(thisPtr, pmemAddr, key, kindPart ^ codePart);
 }
 
@@ -3001,7 +3001,7 @@ namespace AS3 {
 class CheckResult
 {
 public:
-    uint8_t unknown000;
+    uint8_t Result;
 };
 
 class Value
@@ -3017,7 +3017,7 @@ public:
 void Scaleform_GFx_AS3_Convert_int_Scaleform_GFx_AS3_Value(int& to, const Scaleform::GFx::AS3::Value& from)
 {
     long converted;
-    if (from.Convert2Int32(converted).unknown000 != 0)
+    if (from.Convert2Int32(converted).Result != 0)
         to = converted;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Convert_int_Scaleform_GFx_AS3_Value
@@ -3118,22 +3118,22 @@ struct Object5;
 
 struct Value
 {
-    int m0; // +0x0
+    int Flags; // +0x0
     uint8_t pad4[0xc];
     void* m10; // +0x10
 };
 
 struct ASString
 {
-    ASStringNode* m0; // +0x0
+    ASStringNode* pNode; // +0x0
 };
 
 struct ASStringNode
 {
     uint8_t pad0[0x8];
-    ASStringManager* m8; // +0x8
+    ASStringManager* pManager; // +0x8
     bool pad10[0x8];
-    int m18; // +0x18
+    int RefCount; // +0x18
 };
 
 struct ASStringManager
@@ -3154,17 +3154,17 @@ void Scaleform_GFx_ASStringNode_ReleaseNode(void*);
 void Scaleform_GFx_AS3_Convert_Scaleform_GFx_ASString_Scaleform_GFx_AS3_Value(ASString* to, Value* apArg2, void* apArg3)
 {
     __int64 tmp;
-    if ((((unsigned int)((apArg2->m0 & 0x1f) - 0xc)) <= 3 || (apArg2->m0 & 0x1f) == 0xa) && apArg2->m10 == 0)
+    if ((((unsigned int)((apArg2->Flags & 0x1f) - 0xc)) <= 3 || (apArg2->Flags & 0x1f) == 0xa) && apArg2->m10 == 0)
     {
         Object5* sub;
-        sub = (Object5*)&to->m0->m8->m68;
+        sub = (Object5*)&to->pNode->pManager->m68;
         ++sub->m18;
-        void* value3 = to->m0;
-        if (--to->m0->m18 == 0)
+        void* value3 = to->pNode;
+        if (--to->pNode->RefCount == 0)
         {
             Scaleform_GFx_ASStringNode_ReleaseNode(value3);
         }
-        to->m0 = (ASStringNode*)sub;
+        to->pNode = (ASStringNode*)sub;
         return;
     }
     Scaleform_GFx_AS3_Value_Convert2String_ASString(apArg2, &tmp, to);
@@ -3378,12 +3378,12 @@ void ConvertUnsafe<Value, double>(Value& to, const double& from)
 // @f4 0x14215d500  Scaleform/gfx/as3/as3_marshalling.h:1201
 namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Array {
 struct Array { char pad00[0x20]; unsigned long RefCount; };   // the members used here
-struct SPtr_Array { Array* pObject; };   // the members used here
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Array { Array* pObject; };   // the members used here
 
 extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
-void Scaleform_GFx_AS3_ConvertUnsafe_Array(uint64_t to,SPtr_Array* from)
+void Scaleform_GFx_AS3_ConvertUnsafe_Array(uint64_t to,Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Array* from)
 {
   Array* value1;
 
@@ -3404,12 +3404,12 @@ void Scaleform_GFx_AS3_ConvertUnsafe_Array(uint64_t to,SPtr_Array* from)
 // @f4 0x14215d550  Scaleform/gfx/as3/as3_marshalling.h:1201
 namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Class {
 struct Class { char pad00[0x20]; unsigned long RefCount; };   // the members used here
-struct SPtr_Class { Class* pObject; };   // the members used here
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class { Class* pObject; };   // the members used here
 
 extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Class(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
-void Scaleform_GFx_AS3_ConvertUnsafe_Class(uint64_t to,SPtr_Class* from)
+void Scaleform_GFx_AS3_ConvertUnsafe_Class(uint64_t to,Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class* from)
 {
   Class* value1;
 
@@ -3429,12 +3429,12 @@ void Scaleform_GFx_AS3_ConvertUnsafe_Class(uint64_t to,SPtr_Class* from)
 
 // @f4 0x14215d5a0  Scaleform/gfx/as3/as3_marshalling.h:1201
 namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Domain {
-struct SPtr_Domain { layout::fl_Domain* pObject; };   // the members used here
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Domain { layout::fl_Domain* pObject; };   // the members used here
 
 extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
-void Scaleform_GFx_AS3_ConvertUnsafe_Domain(uint64_t to,SPtr_Domain* from)
+void Scaleform_GFx_AS3_ConvertUnsafe_Domain(uint64_t to,Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Domain* from)
 {
   layout::fl_Domain* value1;
 
@@ -3455,12 +3455,12 @@ void Scaleform_GFx_AS3_ConvertUnsafe_Domain(uint64_t to,SPtr_Domain* from)
 // @f4 0x14215d5f0  Scaleform/gfx/as3/as3_marshalling.h:1201
 namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Object {
 struct Object { char pad00[0x20]; unsigned long RefCount; };   // the members used here
-struct SPtr_Object { Object* pObject; };   // the members used here
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object { Object* pObject; };   // the members used here
 
 extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
-void Scaleform_GFx_AS3_ConvertUnsafe_Object(uint64_t to,SPtr_Object* from)
+void Scaleform_GFx_AS3_ConvertUnsafe_Object(uint64_t to,Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object* from)
 {
   Object* value1;
 
@@ -3481,12 +3481,12 @@ void Scaleform_GFx_AS3_ConvertUnsafe_Object(uint64_t to,SPtr_Object* from)
 // @f4 0x14215d640  Scaleform/gfx/as3/as3_marshalling.h:1201
 namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_QName {
 struct QName { char pad00[0x20]; unsigned long RefCount; };   // the members used here
-struct SPtr_QName { QName* pObject; };   // the members used here
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_QName { QName* pObject; };   // the members used here
 
 extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
-void Scaleform_GFx_AS3_ConvertUnsafe_QName(uint64_t to,SPtr_QName* from)
+void Scaleform_GFx_AS3_ConvertUnsafe_QName(uint64_t to,Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_QName* from)
 {
   QName* value1;
 
@@ -3507,12 +3507,12 @@ void Scaleform_GFx_AS3_ConvertUnsafe_QName(uint64_t to,SPtr_QName* from)
 // @f4 0x14215d690  Scaleform/gfx/as3/as3_marshalling.h:1201
 namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_XML {
 struct XML { char pad00[0x20]; unsigned long RefCount; };   // the members used here
-struct SPtr_XML { XML* pObject; };   // the members used here
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XML { XML* pObject; };   // the members used here
 
 extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
-void Scaleform_GFx_AS3_ConvertUnsafe_XML(uint64_t to,SPtr_XML* from)
+void Scaleform_GFx_AS3_ConvertUnsafe_XML(uint64_t to,Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XML* from)
 {
   XML* value1;
 
@@ -3533,12 +3533,12 @@ void Scaleform_GFx_AS3_ConvertUnsafe_XML(uint64_t to,SPtr_XML* from)
 // @f4 0x14215d6e0  Scaleform/gfx/as3/as3_marshalling.h:1201
 namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_XMLList {
 struct XMLList { char pad00[0x20]; unsigned long RefCount; };   // the members used here
-struct SPtr_XMLList { XMLList* pObject; };   // the members used here
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XMLList { XMLList* pObject; };   // the members used here
 
 extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
-void Scaleform_GFx_AS3_ConvertUnsafe_XMLList(uint64_t to,SPtr_XMLList* from)
+void Scaleform_GFx_AS3_ConvertUnsafe_XMLList(uint64_t to,Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XMLList* from)
 {
   XMLList* value1;
 
@@ -3574,7 +3574,7 @@ struct Value
 {
     uint32_t Flags;
     uint32_t unk04;
-    uint64_t unk08;
+    uint64_t Bonus;
     uint64_t unk10;
     uint64_t unk18;
 };
@@ -3614,13 +3614,13 @@ struct Value
     };
 
     Value(const Value& other)
-        : flags(other.flags), bonus(other.bonus), payload(other.payload)
+        : Flags(other.Flags), Bonus(other.Bonus), payload(other.payload)
     {
         other.AddRef();
     }
 
-    int GetKind() const { return (int)(flags & 0x1f); }
-    bool IsWeakRef() const { return ((flags >> 9) & 1) != 0; }
+    int GetKind() const { return (int)(Flags & 0x1f); }
+    bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
 
     // Kinds above 9 hold a counted reference.
     void AddRef() const
@@ -3634,8 +3634,8 @@ struct Value
         }
     }
 
-    unsigned int flags;
-    void* bonus;
+    unsigned int Flags;
+    void* Bonus;
     Payload payload;
 };
 
@@ -4285,7 +4285,7 @@ template bool Scaleform::HashSetBase<
 // @f4 0x14215dd80  Scaleform/kernel/sf_hash.h:374
 namespace ns_Scaleform_HashSetBase_GetAlt_uint64 {
 namespace Scaleform {
-namespace GFx { namespace AS3 { class Value { public: uint32_t Flags; void* Bonus; void* v[2]; }; } }
+namespace GFx { namespace AS3 { class Value { public: uint32_t Flags; void* Bonus; void* value[2]; }; } }
 template <class T> class FixedSizeHash {};
 template <class C, class U, class HashF>
 struct HashNode {
@@ -4385,9 +4385,9 @@ namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_fl_Array_16_0 {
 namespace Scaleform { namespace GFx { namespace AS3 {
 class Value {
 public:
-    unsigned int Flags; int pad; unsigned long long Bits; void *Object; void *Extra;
+    unsigned int Flags; int pad; unsigned long long Bonus; void *Object; void *Extra;
     static const Value &GetUndefined() throw();
-    Value(const Value &v) : Flags(v.Flags), Bits(v.Bits), Object(v.Object), Extra(v.Extra)
+    Value(const Value &v) : Flags(v.Flags), Bonus(v.Bonus), Object(v.Object), Extra(v.Extra)
     {
         if ((int)(Flags & 0x1f) > 9) {
             unsigned char c = (unsigned char)(Flags >> 9);
@@ -4415,9 +4415,9 @@ namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_fl_Array_17_1 {
 namespace Scaleform { namespace GFx { namespace AS3 {
 class Value {
 public:
-    unsigned int Flags; int pad; unsigned long long Bits; void *Object; void *Extra;
+    unsigned int Flags; int pad; unsigned long long Bonus; void *Object; void *Extra;
     static const Value &GetNull() throw();
-    Value(const Value &v) : Flags(v.Flags), Bits(v.Bits), Object(v.Object), Extra(v.Extra)
+    Value(const Value &v) : Flags(v.Flags), Bonus(v.Bonus), Object(v.Object), Extra(v.Extra)
     {
         if ((int)(Flags & 0x1f) > 9) {
             unsigned char c = (unsigned char)(Flags >> 9);
@@ -4503,9 +4503,9 @@ namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_fl_Array_18_1 {
 namespace Scaleform { namespace GFx { namespace AS3 {
 class Value {
 public:
-    unsigned int Flags; int pad; unsigned long long Bits; void *Object; void *Extra;
+    unsigned int Flags; int pad; unsigned long long Bonus; void *Object; void *Extra;
     static const Value &GetNull() throw();
-    Value(const Value &v) : Flags(v.Flags), Bits(v.Bits), Object(v.Object), Extra(v.Extra)
+    Value(const Value &v) : Flags(v.Flags), Bonus(v.Bonus), Object(v.Object), Extra(v.Extra)
     {
         if ((int)(Flags & 0x1f) > 9) {
             unsigned char c = (unsigned char)(Flags >> 9);
@@ -4533,9 +4533,9 @@ namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_fl_Array_18_0 {
 namespace Scaleform { namespace GFx { namespace AS3 {
 class Value {
 public:
-    unsigned int Flags; int pad; unsigned long long Bits; void *Object; void *Extra;
+    unsigned int Flags; int pad; unsigned long long Bonus; void *Object; void *Extra;
     static const Value &GetUndefined() throw();
-    Value(const Value &v) : Flags(v.Flags), Bits(v.Bits), Object(v.Object), Extra(v.Extra)
+    Value(const Value &v) : Flags(v.Flags), Bonus(v.Bonus), Object(v.Object), Extra(v.Extra)
     {
         if ((int)(Flags & 0x1f) > 9) {
             unsigned char c = (unsigned char)(Flags >> 9);
@@ -4563,9 +4563,9 @@ namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_fl_Array_19_1 {
 namespace Scaleform { namespace GFx { namespace AS3 {
 class Value {
 public:
-    unsigned int Flags; int pad; unsigned long long Bits; void *Object; void *Extra;
+    unsigned int Flags; int pad; unsigned long long Bonus; void *Object; void *Extra;
     static const Value &GetNull() throw();
-    Value(const Value &v) : Flags(v.Flags), Bits(v.Bits), Object(v.Object), Extra(v.Extra)
+    Value(const Value &v) : Flags(v.Flags), Bonus(v.Bonus), Object(v.Object), Extra(v.Extra)
     {
         if ((int)(Flags & 0x1f) > 9) {
             unsigned char c = (unsigned char)(Flags >> 9);
@@ -4593,9 +4593,9 @@ namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_fl_Array_19_0 {
 namespace Scaleform { namespace GFx { namespace AS3 {
 class Value {
 public:
-    unsigned int Flags; int pad; unsigned long long Bits; void *Object; void *Extra;
+    unsigned int Flags; int pad; unsigned long long Bonus; void *Object; void *Extra;
     static const Value &GetUndefined() throw();
-    Value(const Value &v) : Flags(v.Flags), Bits(v.Bits), Object(v.Object), Extra(v.Extra)
+    Value(const Value &v) : Flags(v.Flags), Bonus(v.Bonus), Object(v.Object), Extra(v.Extra)
     {
         if ((int)(Flags & 0x1f) > 9) {
             unsigned char c = (unsigned char)(Flags >> 9);
@@ -4623,9 +4623,9 @@ namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_fl_Array_12_1 {
 namespace Scaleform { namespace GFx { namespace AS3 {
 class Value {
 public:
-    unsigned int Flags; int pad; unsigned long long Bits; void *Object; void *Extra;
+    unsigned int Flags; int pad; unsigned long long Bonus; void *Object; void *Extra;
     static const Value &GetNull() throw();
-    Value(const Value &v) : Flags(v.Flags), Bits(v.Bits), Object(v.Object), Extra(v.Extra)
+    Value(const Value &v) : Flags(v.Flags), Bonus(v.Bonus), Object(v.Object), Extra(v.Extra)
     {
         if ((int)(Flags & 0x1f) > 9) {
             unsigned char c = (unsigned char)(Flags >> 9);
@@ -4653,9 +4653,9 @@ namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_fl_Array_12_0 {
 namespace Scaleform { namespace GFx { namespace AS3 {
 class Value {
 public:
-    unsigned int Flags; int pad; unsigned long long Bits; void *Object; void *Extra;
+    unsigned int Flags; int pad; unsigned long long Bonus; void *Object; void *Extra;
     static const Value &GetUndefined() throw();
-    Value(const Value &v) : Flags(v.Flags), Bits(v.Bits), Object(v.Object), Extra(v.Extra)
+    Value(const Value &v) : Flags(v.Flags), Bonus(v.Bonus), Object(v.Object), Extra(v.Extra)
     {
         if ((int)(Flags & 0x1f) > 9) {
             unsigned char c = (unsigned char)(Flags >> 9);
@@ -4683,9 +4683,9 @@ namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_Array_13 {
 namespace Scaleform { namespace GFx { namespace AS3 {
 class Value {
 public:
-    unsigned int Flags; int pad; unsigned long long Bits; void *Object; void *Extra;
+    unsigned int Flags; int pad; unsigned long long Bonus; void *Object; void *Extra;
     static const Value &GetUndefined() throw();
-    Value(const Value &v) : Flags(v.Flags), Bits(v.Bits), Object(v.Object), Extra(v.Extra)
+    Value(const Value &v) : Flags(v.Flags), Bonus(v.Bonus), Object(v.Object), Extra(v.Extra)
     {
         if ((int)(Flags & 0x1f) > 9) {
             unsigned char c = (unsigned char)(Flags >> 9);
@@ -5620,7 +5620,7 @@ Value GetMethodDefArg<Instances::fl::XML, 6, 0, const Value&>(StringManager& sm)
 // @f4 0x14215eba0  Scaleform/gfx/as3/as3_marshalling.h:195
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_XML_7 {
 // Scaleform::GFx::AS3::Value layout: 32 bytes. // src: PDB 1.10.155
-struct AS3Value
+struct Scaleform_GFx_AS3_Value
 {
     unsigned int Flags;       // 0x00
     unsigned char pad0[4];    // 0x04
@@ -5631,17 +5631,17 @@ struct AS3Value
 
 struct StringManager;  // src: PC_PDB_2019 0x14215eba0
 
-extern "C" const AS3Value* Scaleform_GFx_AS3_Value_GetUndefined();          // GetUndefined
-extern "C" void Scaleform_GFx_AS3_Value_AddRefWeakRef(const AS3Value*);       // AddRefWeakRef
-extern "C" void Scaleform_GFx_AS3_Value_AddRefInternal(const AS3Value*);       // AddRefInternal
+extern "C" const Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Value_GetUndefined();          // GetUndefined
+extern "C" void Scaleform_GFx_AS3_Value_AddRefWeakRef(const Scaleform_GFx_AS3_Value*);       // AddRefWeakRef
+extern "C" void Scaleform_GFx_AS3_Value_AddRefInternal(const Scaleform_GFx_AS3_Value*);       // AddRefInternal
 
 // Scaleform::GFx::AS3::Impl::GetMethodDefArg<Scaleform::GFx::AS3::Instances::fl::XML,7,0,Scaleform::GFx::AS3::Value const&>  // src: PC_PDB_2019 0x14215eba0
-AS3Value Scaleform_GFx_AS3_Impl_GetMethodDefArg_XML(StringManager&)  // src: PC_PDB_2019 0x14215eba0
+Scaleform_GFx_AS3_Value Scaleform_GFx_AS3_Impl_GetMethodDefArg_XML(StringManager&)  // src: PC_PDB_2019 0x14215eba0
 {
-    const AS3Value* undefValue = Scaleform_GFx_AS3_Value_GetUndefined();
+    const Scaleform_GFx_AS3_Value* undefValue = Scaleform_GFx_AS3_Value_GetUndefined();
     unsigned int flags = undefValue->Flags;
 
-    AS3Value result;
+    Scaleform_GFx_AS3_Value result;
     result.pWeakProxy = undefValue->pWeakProxy;
     result.Flags = flags;
     result.value1 = undefValue->value1;
@@ -6841,7 +6841,7 @@ public:
 
     uint32_t Flags;     // 0x00
     uint32_t pad04;
-    uint64_t v1;        // 0x08
+    uint64_t Bonus;        // 0x08
     uint64_t v2;        // 0x10
     uint64_t v3;        // 0x18
 
@@ -6861,7 +6861,7 @@ private:
 };
 
 inline Value::Value(const Value& src)
-    : Flags(src.Flags), v1(src.v1), v2(src.v2), v3(src.v3)
+    : Flags(src.Flags), Bonus(src.Bonus), v2(src.v2), v3(src.v3)
 {
     src.AddRef();
 }
@@ -7321,7 +7321,7 @@ public:
 
     uint32_t Flags;     // 0x00
     uint32_t pad04;
-    uint64_t v1;        // 0x08
+    uint64_t Bonus;        // 0x08
     uint64_t v2;        // 0x10
     uint64_t v3;        // 0x18
 
@@ -7341,7 +7341,7 @@ private:
 };
 
 inline Value::Value(const Value& src)
-    : Flags(src.Flags), v1(src.v1), v2(src.v2), v3(src.v3)
+    : Flags(src.Flags), Bonus(src.Bonus), v2(src.v2), v3(src.v3)
 {
     src.AddRef();
 }
@@ -7591,7 +7591,7 @@ public:
 
     uint32_t Flags;     // 0x00
     uint32_t pad04;
-    uint64_t v1;        // 0x08
+    uint64_t Bonus;        // 0x08
     uint64_t v2;        // 0x10
     uint64_t v3;        // 0x18
 
@@ -7611,7 +7611,7 @@ private:
 };
 
 inline Value::Value(const Value& src)
-    : Flags(src.Flags), v1(src.v1), v2(src.v2), v3(src.v3)
+    : Flags(src.Flags), Bonus(src.Bonus), v2(src.v2), v3(src.v3)
 {
     src.AddRef();
 }
@@ -7651,7 +7651,7 @@ public:
 
     uint32_t Flags;     // 0x00
     uint32_t pad04;
-    uint64_t v1;        // 0x08
+    uint64_t Bonus;        // 0x08
     uint64_t v2;        // 0x10
     uint64_t v3;        // 0x18
 
@@ -7671,7 +7671,7 @@ private:
 };
 
 inline Value::Value(const Value& src)
-    : Flags(src.Flags), v1(src.v1), v2(src.v2), v3(src.v3)
+    : Flags(src.Flags), Bonus(src.Bonus), v2(src.v2), v3(src.v3)
 {
     src.AddRef();
 }
@@ -7872,13 +7872,13 @@ public:
 }
 }
 
-struct ScaleformPickable
+struct Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_Array
 {
     Scaleform::GFx::AS3::Object* pV;
 };
 
 // src: PC_PDB_2019 0x14215f8f0
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_Array(Scaleform::GFx::AS3::Value* apThis, ScaleformPickable v)
+void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_Array(Scaleform::GFx::AS3::Value* apThis, Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_Array v)
 {
     apThis->Pick(v.pV);
 }
@@ -7907,13 +7907,13 @@ public:
 }
 }
 
-struct ScaleformPickable
+struct Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_Catch
 {
     Scaleform::GFx::AS3::Object* pV;
 };
 
 // src: PC_PDB_2019 0x14215f900
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_Catch(Scaleform::GFx::AS3::Value* apThis, ScaleformPickable v)
+void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_Catch(Scaleform::GFx::AS3::Value* apThis, Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_Catch v)
 {
     apThis->Pick(v.pV);
 }
@@ -7993,13 +7993,13 @@ public:
 }
 }
 
-struct ScaleformPickable
+struct Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_Domain
 {
     Scaleform::GFx::AS3::Object* pV;
 };
 
 // src: PC_PDB_2019 0x14215f920
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_Domain(Scaleform::GFx::AS3::Value* apThis, ScaleformPickable v)
+void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_Domain(Scaleform::GFx::AS3::Value* apThis, Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_Domain v)
 {
     apThis->Pick(v.pV);
 }
@@ -8016,9 +8016,9 @@ class Value { public: void Pick(Object* p); };
 
 // The picked object is passed in by value in the second integer register; the
 // wrapper forwards it to Value::Pick(Object*).
-struct P { void* pV; };
+struct Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_Error { void* pV; };
 
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_Error(Scaleform::GFx::AS3::Value* self, P v) {
+void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_Error(Scaleform::GFx::AS3::Value* self, Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_Error v) {
     self->Pick((Scaleform::GFx::AS3::Object*)v.pV);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_Error
@@ -8105,7 +8105,7 @@ template void Scaleform::GFx::AS3::Value::Pick<Scaleform::GFx::AS3::Instances::F
 namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_Namespace {
 struct Value
 {
-    uint32_t flags;
+    uint32_t Flags;
     uint8_t unk04[0x0C];
     void* firstArgument;
     void* secondArgument;
@@ -8117,7 +8117,7 @@ extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* state, void* argu
 
 void Value::Pick(void* v)
 {
-    uint32_t flags = this->flags;
+    uint32_t flags = this->Flags;
     void* argument = v;
 
     if ((int32_t)(flags & 0x1F) > 9)
@@ -8131,8 +8131,8 @@ void Value::Pick(void* v)
 
     struct { void* first; void* second; } pair;
     pair.first = argument;
-    this->flags &= 0xFFFFFFEB;
-    this->flags |= 0xB;
+    this->Flags &= 0xFFFFFFEB;
+    this->Flags |= 0xB;
     *(decltype(pair)*)&this->firstArgument = pair;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_Namespace
@@ -8303,13 +8303,13 @@ public:
 }
 }
 
-struct ScaleformPickable
+struct Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_XML
 {
     Scaleform::GFx::AS3::Object* pV;
 };
 
 // src: PC_PDB_2019 0x14215fa50
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_XML(Scaleform::GFx::AS3::Value* apThis, ScaleformPickable v)
+void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_XML(Scaleform::GFx::AS3::Value* apThis, Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_XML v)
 {
     apThis->Pick(v.pV);
 }
@@ -8447,12 +8447,12 @@ namespace ns_Scaleform_Alg_QuickSortSafe_CompareOn {
 // src: PC_PDB_2019 0x14215fa90
 extern "C" bool Scaleform_Alg_QuickSortSlicedSafe_CompareOn(void* arr, unsigned long long first, unsigned long long last, const void* cmp);
 struct Compare { __m128 a; double b; };
-struct Array { void* data; unsigned long long size; };
-bool Scaleform_Alg_QuickSortSafe_CompareOn(Array* arr, const Compare* less) {
+struct Scaleform_ArrayDH { void* Data_Data; unsigned long long Data_Size; };
+bool Scaleform_Alg_QuickSortSafe_CompareOn(Scaleform_ArrayDH* arr, const Compare* less) {
     Compare local;
     local.a = _mm_loadu_ps((const float*)less);
     local.b = _mm_cvtsd_f64(_mm_load_sd((const double*)((const char*)less + 0x10)));
-    return Scaleform_Alg_QuickSortSlicedSafe_CompareOn(arr, 0, arr->size, &local);
+    return Scaleform_Alg_QuickSortSlicedSafe_CompareOn(arr, 0, arr->Data_Size, &local);
 }
 }   // namespace ns_Scaleform_Alg_QuickSortSafe_CompareOn
 
@@ -8533,11 +8533,11 @@ public:
 
 template<class T, int N, class P>
 class ArrayDH {
-    void* pData;
-    unsigned __int64 uiSize;
-    unsigned __int64 uiCapacity;
+    void* Data_Data;
+    unsigned __int64 Data_Size;
+    unsigned __int64 Data_Policy;
 public:
-    unsigned __int64 size() const { return uiSize; }
+    unsigned __int64 size() const { return Data_Size; }
 };
 
 namespace Alg {
@@ -8565,32 +8565,32 @@ namespace ns_Scaleform_Alg_QuickSortSafe_CompareAsString {
 struct StackObj30
 {
     unsigned short m0; // +0x0
-    unsigned char m2; // +0x2
+    unsigned char UseLocale; // +0x2
 };
 
-struct Object;
+struct Scaleform_GFx_AS3_Impl_CompareAsString;
 struct Object2;
 
-struct Object
+struct Scaleform_GFx_AS3_Impl_CompareAsString
 {
     unsigned short m0; // +0x0
-    unsigned char m2; // +0x2
+    unsigned char UseLocale; // +0x2
 };
 
 struct Object2
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* Data_Size; // +0x8
 };
 
 void Scaleform_Alg_QuickSortSlicedSafe_CompareAsString(Object2*, int, void*, void*);
 
-void Scaleform_Alg_QuickSortSafe_CompareAsString(Object2* apArg1, Object* less)
+void Scaleform_Alg_QuickSortSafe_CompareAsString(Object2* apArg1, Scaleform_GFx_AS3_Impl_CompareAsString* less)
 {
     StackObj30 tmp;
-    void* value = apArg1->m8;
+    void* value = apArg1->Data_Size;
     tmp.m0 = less->m0;
-    tmp.m2 = less->m2;
+    tmp.UseLocale = less->UseLocale;
     Scaleform_Alg_QuickSortSlicedSafe_CompareAsString(apArg1, 0, value, &tmp);
 }
 }   // namespace ns_Scaleform_Alg_QuickSortSafe_CompareAsString
@@ -8684,7 +8684,7 @@ namespace AS3 {
 
 class CheckResult {
 public:
-    unsigned char Status;
+    unsigned char Result;
 };
 
 class Value {
@@ -8726,8 +8726,8 @@ class VM;
 struct TypeInfo;
 class Value {
 public:
-    unsigned int Flags; int pad; unsigned long long Bits; void *Object; void *Extra;
-    Value() : Flags(0), Bits(0) {}
+    unsigned int Flags; int pad; unsigned long long Bonus; void *Object; void *Extra;
+    Value() : Flags(0), Bonus(0) {}
     ~Value()
     {
         unsigned int v = Flags;
@@ -8765,8 +8765,8 @@ class VM;
 struct TypeInfo;
 class Value {
 public:
-    unsigned int Flags; int pad; unsigned long long Bits; void *Object; void *Extra;
-    Value() : Flags(0), Bits(0) {}
+    unsigned int Flags; int pad; unsigned long long Bonus; void *Object; void *Extra;
+    Value() : Flags(0), Bonus(0) {}
     ~Value()
     {
         unsigned int v = Flags;
@@ -8872,33 +8872,33 @@ void ReadArg<ASString>(VM&, unsigned n, ASString& result, unsigned argc, const V
 
 // @f4 0x1421610c0  Scaleform/kernel/sf_hash.h:291
 namespace ns_Scaleform_HashSetBase_RemoveAlt_Instances {
-struct ASStringNode { uint8_t unk00[0x1C]; uint32_t hashFlags; };
+struct ASStringNode { uint8_t unk00[0x1C]; uint32_t HashFlags; };
 struct Namespace {
     uint8_t unk00[0x28];
     int64_t kindBits;
-    uint64_t unk30;
-    ASStringNode* uriNode;
+    uint64_t VMRef;
+    ASStringNode* Uri;
 };
 
 __forceinline uintptr_t HashNs(Namespace* ns) {
-    uint32_t h = (ns->uriNode->hashFlags & 0xFFFFFFu) << 2;
+    uint32_t h = (ns->Uri->HashFlags & 0xFFFFFFu) << 2;
     uint32_t k = (uint32_t)((ns->kindBits << 60) >> 60);
     return (uintptr_t)k ^ (uintptr_t)h;
 }
 
-struct Entry {
-    intptr_t NextInChain;
-    Namespace* Value;
+struct Scaleform_HashSetBase_TableType {
+    intptr_t EntryCount;
+    Namespace* SizeMask;
 
-    __forceinline Entry(const Entry& e) : NextInChain(e.NextInChain), Value(e.Value) {}
-    __forceinline bool IsEmpty() const { return NextInChain == -2; }
-    __forceinline uintptr_t GetCachedHash(uintptr_t mask) const { return HashNs(Value) & mask; }
-    __forceinline void Clear() { NextInChain = -2; }
+    __forceinline Scaleform_HashSetBase_TableType(const Scaleform_HashSetBase_TableType& e) : EntryCount(e.EntryCount), SizeMask(e.SizeMask) {}
+    __forceinline bool IsEmpty() const { return EntryCount == -2; }
+    __forceinline uintptr_t GetCachedHash(uintptr_t mask) const { return HashNs(SizeMask) & mask; }
+    __forceinline void Clear() { EntryCount = -2; }
 };
 
 struct HashSetBase {
     TableType* pTable;
-    __forceinline Entry& E(uintptr_t i) { return *(((Entry*)(pTable + 1)) + i); }
+    __forceinline Scaleform_HashSetBase_TableType& E(uintptr_t i) { return *(((Scaleform_HashSetBase_TableType*)(pTable + 1)) + i); }
     void RemoveAlt(Namespace* const& key);
 };
 
@@ -8907,28 +8907,28 @@ void HashSetBase::RemoveAlt(Namespace* const& key) {
     if (pTable == 0) return;
     uintptr_t hashValue = HashNs(key);
     intptr_t index = (intptr_t)(hashValue & pTable->SizeMask);
-    Entry* e = &E((uintptr_t)index);
+    Scaleform_HashSetBase_TableType* e = &E((uintptr_t)index);
     if (e->IsEmpty() || e->GetCachedHash(pTable->SizeMask) != (uintptr_t)index) {
         return;
     }
     intptr_t naturalIndex = index;
     intptr_t prevIndex = -1;
-    while (e->GetCachedHash(pTable->SizeMask) != (uintptr_t)naturalIndex || e->Value != key) {
+    while (e->GetCachedHash(pTable->SizeMask) != (uintptr_t)naturalIndex || e->SizeMask != key) {
         prevIndex = index;
-        index = e->NextInChain;
+        index = e->EntryCount;
         if (index == -1) return;
         e = &E((uintptr_t)index);
     }
     if (naturalIndex == index) {
-        intptr_t nextIndex = e->NextInChain;
+        intptr_t nextIndex = e->EntryCount;
         if (nextIndex != -1) {
-            Entry* nextEntry = &E((uintptr_t)nextIndex);
+            Scaleform_HashSetBase_TableType* nextEntry = &E((uintptr_t)nextIndex);
             e->Clear();
-            new (e) Entry(*nextEntry);
+            new (e) Scaleform_HashSetBase_TableType(*nextEntry);
             e = nextEntry;
         }
     } else {
-        E((uintptr_t)prevIndex).NextInChain = e->NextInChain;
+        E((uintptr_t)prevIndex).EntryCount = e->EntryCount;
     }
     e->Clear();
     pTable->EntryCount--;
@@ -9011,7 +9011,7 @@ struct Value
 };
 
 // HashNode<uint64, Value>::NodeRef
-struct LocalNodeRef
+struct Scaleform_HashNode_NodeRef
 {
     const uint64_t* pFirst;
     const Value* pSecond;
@@ -9047,12 +9047,12 @@ inline UPInt SDBM_Hash(const void* dataIn, UPInt size, UPInt seed = 5381)
     return h;
 }
 
-class HashSet
+class Scaleform_HashSetBase
 {
 public:
     Entry& E(UPInt index) const { return pTable->entries[index]; }
-    void Scaleform_HashSetBase_add_Value_AllocatorDH(void* pmemAddr, const LocalNodeRef& key, UPInt hashValue);   // add
-    void Scaleform_HashSetBase_Set_uint64(void* pmemAddr, const LocalNodeRef& key);                              // Set
+    void Scaleform_HashSetBase_add_Value_AllocatorDH(void* pmemAddr, const Scaleform_HashNode_NodeRef& key, UPInt hashValue);   // add
+    void Scaleform_HashSetBase_Set_uint64(void* pmemAddr, const Scaleform_HashNode_NodeRef& key);                              // Set
 
     SPInt FindIndex(const uint64_t& key, UPInt hashValue) const
     {
@@ -9075,7 +9075,7 @@ public:
     TableType* pTable;
 };
 
-void HashSet::Scaleform_HashSetBase_Set_uint64(void* pmemAddr, const LocalNodeRef& key)
+void Scaleform_HashSetBase::Scaleform_HashSetBase_Set_uint64(void* pmemAddr, const Scaleform_HashNode_NodeRef& key)
 {
     UPInt hashValue = SDBM_Hash(key.pFirst, sizeof(uint64_t));
     if (pTable)
@@ -9096,51 +9096,51 @@ void HashSet::Scaleform_HashSetBase_Set_uint64(void* pmemAddr, const LocalNodeRe
 // @f4 0x142161530  Scaleform/kernel/sf_alg.h:31
 namespace ns_Scaleform_Alg_Swap_Triple {
 struct ASStringNode {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pData;
+    uint64_t pManager;
     uint64_t unk10;
-    long refCount;
+    long RefCount;
 };
 
-struct Holder {
-    ASStringNode* ptr;
-    uint64_t unk08;
-    uint32_t unk10;
+struct Scaleform_GFx_AS3_Impl_Triple {
+    ASStringNode* First;
+    uint64_t Second;
+    uint32_t Third;
 };
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* object);
 
-void Scaleform_Alg_Swap_Triple(Holder* a, Holder* b)
+void Scaleform_Alg_Swap_Triple(Scaleform_GFx_AS3_Impl_Triple* a, Scaleform_GFx_AS3_Impl_Triple* b)
 {
-    ASStringNode* aPtr = a->ptr;
-    ++aPtr->refCount;
+    ASStringNode* aPtr = a->First;
+    ++aPtr->RefCount;
 
-    ASStringNode* aOld = a->ptr;
-    uint64_t aUnk08 = a->unk08;
-    uint32_t aUnk10 = a->unk10;
+    ASStringNode* aOld = a->First;
+    uint64_t aUnk08 = a->Second;
+    uint32_t aUnk10 = a->Third;
 
-    ASStringNode* bPtr = b->ptr;
-    ++bPtr->refCount;
+    ASStringNode* bPtr = b->First;
+    ++bPtr->RefCount;
 
-    ASStringNode* aOldPtr = a->ptr;
-    if (--aOldPtr->refCount == 0)
+    ASStringNode* aOldPtr = a->First;
+    if (--aOldPtr->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(aOldPtr);
 
-    a->ptr = bPtr;
-    a->unk08 = b->unk08;
-    a->unk10 = b->unk10;
+    a->First = bPtr;
+    a->Second = b->Second;
+    a->Third = b->Third;
 
-    ++aPtr->refCount;
+    ++aPtr->RefCount;
 
-    ASStringNode* bOldPtr = b->ptr;
-    if (--bOldPtr->refCount == 0)
+    ASStringNode* bOldPtr = b->First;
+    if (--bOldPtr->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(bOldPtr);
 
-    b->ptr = aPtr;
-    b->unk08 = aUnk08;
-    b->unk10 = aUnk10;
+    b->First = aPtr;
+    b->Second = aUnk08;
+    b->Third = aUnk10;
 
-    if (--aPtr->refCount == 0)
+    if (--aPtr->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(aPtr);
 }
 }   // namespace ns_Scaleform_Alg_Swap_Triple
@@ -9149,30 +9149,30 @@ void Scaleform_Alg_Swap_Triple(Holder* a, Holder* b)
 namespace ns_Scaleform_HashSetBase_add_NamespaceInstanceFactory {
 struct ASStringNode {
     uint8_t unk00[0x1C];
-    uint32_t hashFlags;
+    uint32_t HashFlags;
 };
 
 struct Namespace {
     uint8_t unk00[0x28];
     int64_t kindBits;
-    uint64_t unk30;
-    ASStringNode* uriNode;
+    uint64_t VMRef;
+    ASStringNode* Uri;
 };
 
-struct Entry {
-    intptr_t NextInChain;
-    Namespace* Value;
+struct Scaleform_HashSetBase_TableType {
+    intptr_t EntryCount;
+    Namespace* SizeMask;
 
-    __forceinline Entry(const Entry& e) : NextInChain(e.NextInChain), Value(e.Value) {}
-    __forceinline bool IsEmpty() const { return NextInChain == -2; }
-    __forceinline void SetValue(Namespace* const& v) { Value = v; }
+    __forceinline Scaleform_HashSetBase_TableType(const Scaleform_HashSetBase_TableType& e) : EntryCount(e.EntryCount), SizeMask(e.SizeMask) {}
+    __forceinline bool IsEmpty() const { return EntryCount == -2; }
+    __forceinline void SetValue(Namespace* const& v) { SizeMask = v; }
 };
 
 struct HashSetBase {
     TableType* pTable;
 
-    __forceinline Entry& E(uintptr_t index) {
-        return *(((Entry*)(pTable + 1)) + index);
+    __forceinline Scaleform_HashSetBase_TableType& E(uintptr_t index) {
+        return *(((Scaleform_HashSetBase_TableType*)(pTable + 1)) + index);
     }
     __forceinline void CheckExpand(void* pmemAddr);
     void add(void* pmemAddr, Namespace* const& key, uintptr_t hashValue);
@@ -9189,7 +9189,7 @@ __forceinline void HashSetBase::CheckExpand(void* pmemAddr) {
 }
 
 __forceinline uintptr_t HashNs(Namespace* ns) {
-    uint32_t h = (ns->uriNode->hashFlags & 0xFFFFFFu) << 2;
+    uint32_t h = (ns->Uri->HashFlags & 0xFFFFFFu) << 2;
     uint32_t k = (uint32_t)((ns->kindBits << 60) >> 60);
     return (uintptr_t)k ^ (uintptr_t)h;
 }
@@ -9201,9 +9201,9 @@ void HashSetBase::add(void* pmemAddr, Namespace* const& key, uintptr_t hashValue
     pTable->EntryCount++;
 
     intptr_t index = (intptr_t)hashValue;
-    Entry* naturalEntry = &E((uintptr_t)index);
+    Scaleform_HashSetBase_TableType* naturalEntry = &E((uintptr_t)index);
     if (naturalEntry->IsEmpty()) {
-        naturalEntry->NextInChain = -1;
+        naturalEntry->EntryCount = -1;
         naturalEntry->SetValue(key);
     } else {
         intptr_t blankIndex = index;
@@ -9211,24 +9211,24 @@ void HashSetBase::add(void* pmemAddr, Namespace* const& key, uintptr_t hashValue
             blankIndex = (blankIndex + 1) & (intptr_t)pTable->SizeMask;
         } while (!E((uintptr_t)blankIndex).IsEmpty());
 
-        Entry* blankEntry = &E((uintptr_t)blankIndex);
-        if ((HashNs(naturalEntry->Value) & pTable->SizeMask) == (uintptr_t)index) {
-            new (blankEntry) Entry(*naturalEntry);
+        Scaleform_HashSetBase_TableType* blankEntry = &E((uintptr_t)blankIndex);
+        if ((HashNs(naturalEntry->SizeMask) & pTable->SizeMask) == (uintptr_t)index) {
+            new (blankEntry) Scaleform_HashSetBase_TableType(*naturalEntry);
             naturalEntry->SetValue(key);
-            naturalEntry->NextInChain = blankIndex;
+            naturalEntry->EntryCount = blankIndex;
         } else {
-            intptr_t collidedIndex = (intptr_t)(HashNs(naturalEntry->Value) & pTable->SizeMask);
+            intptr_t collidedIndex = (intptr_t)(HashNs(naturalEntry->SizeMask) & pTable->SizeMask);
             for (;;) {
-                Entry* e = &E((uintptr_t)collidedIndex);
-                if (e->NextInChain == index) {
-                    new (blankEntry) Entry(*naturalEntry);
-                    e->NextInChain = blankIndex;
+                Scaleform_HashSetBase_TableType* e = &E((uintptr_t)collidedIndex);
+                if (e->EntryCount == index) {
+                    new (blankEntry) Scaleform_HashSetBase_TableType(*naturalEntry);
+                    e->EntryCount = blankIndex;
                     break;
                 }
-                collidedIndex = e->NextInChain;
+                collidedIndex = e->EntryCount;
             }
             naturalEntry->SetValue(key);
-            naturalEntry->NextInChain = -1;
+            naturalEntry->EntryCount = -1;
         }
     }
 }
@@ -9490,7 +9490,7 @@ struct LocalHashFunctor
 };
 
 // Scaleform::HashSetBase<Value, Value::HashFunctor, Value::HashFunctor, AllocatorGH<Value, 2>, HashsetCachedEntry<Value, Value::HashFunctor> >
-class HashSet
+class Scaleform_HashSetBase
 {
 public:
     struct TableType
@@ -9507,7 +9507,7 @@ public:
     TableType* pTable;
 };
 
-int64_t HashSet::Scaleform_HashSetBase_findIndex_AS3(const LocalValue& key) const
+int64_t Scaleform_HashSetBase::Scaleform_HashSetBase_findIndex_AS3(const LocalValue& key) const
 {
     if (pTable == 0) {
         return -1;
@@ -9627,17 +9627,17 @@ struct Entry
 
 struct TableType
 {
-    UPInt entryCount;
-    UPInt sizeMask;
+    UPInt EntryCount;
+    UPInt SizeMask;
 };
 
-struct HashSet
+struct Scaleform_HashSetBase
 {
-    TableType* table;
+    TableType* pTable;
 
     const Entry& E(UPInt index) const
     {
-        return ((const Entry*)(table + 1))[index];
+        return ((const Entry*)(pTable + 1))[index];
     }
 
     SPInt FindIndexCore(const ASString& key, UPInt hashValue) const
@@ -9645,12 +9645,12 @@ struct HashSet
         UPInt index = hashValue;
         const Entry* e = &E(index);
 
-        if (e->IsEmpty() || (e->GetCachedHash(table->sizeMask) != index))
+        if (e->IsEmpty() || (e->GetCachedHash(pTable->SizeMask) != index))
             return -1;
 
         for (;;)
         {
-            if (e->GetCachedHash(table->sizeMask) == hashValue && e->value == key)
+            if (e->GetCachedHash(pTable->SizeMask) == hashValue && e->value == key)
                 return index;
 
             index = e->nextInChain;
@@ -9665,11 +9665,11 @@ struct HashSet
     SPInt Scaleform_HashSetBase_findIndexAlt_uint64(const ASString& key) const;
 };
 
-SPInt HashSet::Scaleform_HashSetBase_findIndexAlt_uint64(const ASString& key) const
+SPInt Scaleform_HashSetBase::Scaleform_HashSetBase_findIndexAlt_uint64(const ASString& key) const
 {
-    if (!table)
+    if (!pTable)
         return -1;
-    UPInt hashValue = LocalFixedSizeHash()(key) & table->sizeMask;
+    UPInt hashValue = LocalFixedSizeHash()(key) & pTable->SizeMask;
     return FindIndexCore(key, hashValue);
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndexAlt_uint64
@@ -9883,7 +9883,7 @@ struct NamespaceKey
 {
     unsigned int Kind;
     char pad4[4];
-    ASStringNode* UriNode;
+    ASStringNode* URI;
 };
 
 // Hash of a namespace object: its kind mixed with the URI string's hash flags.
@@ -9906,13 +9906,13 @@ struct TableHeader
     TableEntry Entries[1];
 };
 
-struct NamespaceSet
+struct Scaleform_HashSetBase
 {
     TableHeader* pTable;
 };
 
 // Scaleform_HashSetBase_findIndexCore_Namespace: find the index of the namespace matching the key.
-unsigned __int64 Scaleform_HashSetBase_findIndexCore_Namespace(NamespaceSet* pSet, const NamespaceKey* key, unsigned __int64 hashValue)
+unsigned __int64 Scaleform_HashSetBase_findIndexCore_Namespace(Scaleform_HashSetBase* pSet, const NamespaceKey* key, unsigned __int64 hashValue)
 {
     TableHeader* pTable = pSet->pTable;
     unsigned __int64 entryCount = hashValue;
@@ -9924,7 +9924,7 @@ unsigned __int64 Scaleform_HashSetBase_findIndexCore_Namespace(NamespaceSet* pSe
 
     while (NamespaceHash((NamespaceObject*)entry->SizeMask, pTable->SizeMask) != hashValue ||
            (int)((NamespaceObject*)entry->SizeMask)->Kind != (int)key->Kind ||
-           ((NamespaceObject*)entry->SizeMask)->UriNode != key->UriNode)
+           ((NamespaceObject*)entry->SizeMask)->UriNode != key->URI)
     {
         entryCount = entry->EntryCount;
         if (entryCount == (unsigned __int64)-1)
@@ -9946,7 +9946,7 @@ class Value {
 public:
     unsigned __int64 Flags;
     unsigned __int64 Bonus;
-    unsigned __int64 Data[2];
+    unsigned __int64 value[2];
 };
 
 bool StrictEqual(const Value& a, const Value& b);
@@ -9966,14 +9966,14 @@ struct HashSetTable {
     CachedEntry Entries[1];
 };
 
-struct HashSet {
+struct Scaleform_HashSetBase {
     HashSetTable* pTable;
 
     // src: PC_PDB_2019 0x142162240
     __int64 FindIndexCore(const Scaleform::GFx::AS3::Value& key, unsigned __int64 hashValue) const;
 };
 
-__int64 HashSet::FindIndexCore(const Scaleform::GFx::AS3::Value& key, unsigned __int64 hashValue) const
+__int64 Scaleform_HashSetBase::FindIndexCore(const Scaleform::GFx::AS3::Value& key, unsigned __int64 hashValue) const
 {
     __int64 index = (__int64)hashValue;
     const CachedEntry* entry = &pTable->Entries[index];
@@ -10090,7 +10090,7 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 class CheckResult
 {
 public:
-    bool ok;
+    bool Result;
 };
 
 class Value
@@ -10113,7 +10113,7 @@ template <>
 Convert<Value, int>::Convert(int& to, const Value& from)
 {
     long v;
-    if (from.Convert2Int32(v).ok)
+    if (from.Convert2Int32(v).Result)
         to = v;
 }
 
@@ -10338,37 +10338,37 @@ ConvertUnsafe<double, Value>::ConvertUnsafe(Value& to, const double& from)
 
 // @f4 0x142162cd0  Scaleform/gfx/as3/as3_marshalling.h:683
 namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_Class {
-struct Object;
-struct Object2;
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class;
+struct Scaleform_GFx_AS3_Class;
 
-struct Object
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class
 {
-    Object2* m0; // +0x0
+    Scaleform_GFx_AS3_Class* pObject; // +0x0
 };
 
-struct Object2
+struct Scaleform_GFx_AS3_Class
 {
     uint8_t pad0[0x20];
-    int m20; // +0x20
+    int RefCount; // +0x20
 };
 
 void* Scaleform_GFx_AS3_Value_AssignUnsafe_Class(void*, void*);
 void* Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-void* Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_Class(void* apArg1, void* to, Object* from)
+void* Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_Class(void* apArg1, void* to, Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class* from)
 {
-    Scaleform_GFx_AS3_Value_AssignUnsafe_Class(to, from->m0);
-    if (from->m0 != 0)
+    Scaleform_GFx_AS3_Value_AssignUnsafe_Class(to, from->pObject);
+    if (from->pObject != 0)
     {
-        if ((((unsigned __int64)from->m0) & 1) != 0)
+        if ((((unsigned __int64)from->pObject) & 1) != 0)
         {
-            from->m0 = (Object2*)((uint8_t*)from->m0 - 1);
+            from->pObject = (Scaleform_GFx_AS3_Class*)((uint8_t*)from->pObject - 1);
             return apArg1;
         }
-        if ((from->m0->m20 & 0x3fffff) != 0)
+        if ((from->pObject->RefCount & 0x3fffff) != 0)
         {
-            void* value3 = from->m0;
-            from->m0->m20 = from->m0->m20 - 1;
+            void* value3 = from->pObject;
+            from->pObject->RefCount = from->pObject->RefCount - 1;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value3);
         }
     }
@@ -10562,7 +10562,7 @@ public:
 
     uint32_t Flags;     // 0x00
     uint32_t pad04;
-    uint64_t v1;        // 0x08
+    uint64_t Bonus;        // 0x08
     uint64_t v2;        // 0x10
     uint64_t v3;        // 0x18
 
@@ -10582,7 +10582,7 @@ private:
 };
 
 inline Value::Value(const Value& src)
-    : Flags(src.Flags), v1(src.v1), v2(src.v2), v3(src.v3)
+    : Flags(src.Flags), Bonus(src.Bonus), v2(src.v2), v3(src.v3)
 {
     src.AddRef();
 }
@@ -10610,9 +10610,9 @@ namespace ns_Scaleform_GFx_AS3_DefArgs2_Scaleform_GFx_AS3_Value_long_ctor {
 struct Value;
 
 struct Value {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    uint64_t unk08;
+    uint64_t Bonus;
     uint64_t unk10;
     uint64_t unk18;
 };
@@ -10630,12 +10630,12 @@ void Scaleform_GFx_AS3_Value_AddRefInternal(Value*);
 
 Result* Scaleform_GFx_AS3_DefArgs2_Scaleform_GFx_AS3_Value_long_ctor(Result* result, Value* a0, uint32_t a1)
 {
-    result->flags = a0->flags;
-    result->unk08 = a0->unk08;
+    result->flags = a0->Flags;
+    result->unk08 = a0->Bonus;
     result->unk10 = a0->unk10;
     result->unk18 = a0->unk18;
 
-    uint32_t flags = a0->flags;
+    uint32_t flags = a0->Flags;
     if ((int32_t)(flags & 0x1f) > 9)
     {
         if ((uint8_t)((flags >> 9) & 1))
@@ -10662,7 +10662,7 @@ public:
 
     uint32_t Flags;     // 0x00
     uint32_t pad04;
-    uint64_t v1;        // 0x08
+    uint64_t Bonus;        // 0x08
     uint64_t v2;        // 0x10
     uint64_t v3;        // 0x18
 
@@ -10682,7 +10682,7 @@ private:
 };
 
 inline Value::Value(const Value& src)
-    : Flags(src.Flags), v1(src.v1), v2(src.v2), v3(src.v3)
+    : Flags(src.Flags), Bonus(src.Bonus), v2(src.v2), v3(src.v3)
 {
     src.AddRef();
 }
@@ -10725,7 +10725,7 @@ public:
 
     uint32_t Flags;     // 0x00
     uint32_t pad04;
-    uint64_t v1;        // 0x08
+    uint64_t Bonus;        // 0x08
     uint64_t v2;        // 0x10
     uint64_t v3;        // 0x18
 
@@ -10745,7 +10745,7 @@ private:
 };
 
 inline Value::Value(const Value& src)
-    : Flags(src.Flags), v1(src.v1), v2(src.v2), v3(src.v3)
+    : Flags(src.Flags), Bonus(src.Bonus), v2(src.v2), v3(src.v3)
 {
     src.AddRef();
 }
@@ -10920,7 +10920,7 @@ class Value
 public:
     unsigned int Flags;
     unsigned int Pad;
-    unsigned __int64 D0;
+    unsigned __int64 Bonus;
     unsigned __int64 D1;
     unsigned __int64 D2;
 private:
@@ -10954,7 +10954,7 @@ public:
 static inline void CopyValue(GFx::AS3::Value& dst, GFx::AS3::Value const& src)
 {
     dst.Flags = src.Flags;
-    dst.D0 = src.D0;
+    dst.Bonus = src.Bonus;
     dst.D1 = src.D1;
     dst.D2 = src.D2;
 }
@@ -11061,25 +11061,25 @@ template class HashsetCachedNodeEntry<Node_t, Node_t::NodeHashF>;
 // @f4 0x1421635e0  Scaleform/kernel/sf_hash.h:1232
 namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_AS3_Obj_All {
 struct Object;
-struct Object2;
+struct Scaleform_HashsetCachedNodeEntry;
 struct Object3;
 
 struct Object
 {
-    void* m0;
-    void* m8;
-    void* m10;
-    int m18;
+    void* NextInChain;
+    void* HashValue;
+    void* Value_First;
+    int Value_Second_Flags;
 };
 
-struct Object2
+struct Scaleform_HashsetCachedNodeEntry
 {
-    void* m0;
-    void* m8;
-    void* m10;
-    int m18;
+    void* NextInChain;
+    void* HashValue;
+    void* Value_First;
+    int Value_Second_Flags;
     uint8_t pad1c[0x4];
-    void* m20;
+    void* Value_Second_Bonus;
     void* m28;
     void* m30;
 };
@@ -11096,14 +11096,14 @@ struct Object3
 void Scaleform_GFx_AS3_Value_AddRefInternal(Object3*, unsigned int);
 void Scaleform_GFx_AS3_Value_AddRefWeakRef(Object3*, unsigned int);
 
-void* Scaleform_HashsetCachedNodeEntry_ctor_uint64_GFx_AS3_Value(Object2* apArg1, Object* e)
+void* Scaleform_HashsetCachedNodeEntry_ctor_uint64_GFx_AS3_Value(Scaleform_HashsetCachedNodeEntry* apArg1, Object* e)
 {
-    apArg1->m0 = e->m0;
-    apArg1->m8 = e->m8;
-    apArg1->m10 = e->m10;
-    apArg1->m18 = e->m18;
-    Object3* sub = (Object3*)&e->m18;
-    apArg1->m20 = sub->m8;
+    apArg1->NextInChain = e->NextInChain;
+    apArg1->HashValue = e->HashValue;
+    apArg1->Value_First = e->Value_First;
+    apArg1->Value_Second_Flags = e->Value_Second_Flags;
+    Object3* sub = (Object3*)&e->Value_Second_Flags;
+    apArg1->Value_Second_Bonus = sub->m8;
     apArg1->m28 = sub->m10;
     apArg1->m30 = sub->m18;
     unsigned int temp = *reinterpret_cast<int*>(sub);
@@ -11243,18 +11243,18 @@ UnboxArgV1<const Value, unsigned long>::UnboxArgV1(VM& vm, Value& result, unsign
 
 // @f4 0x142163f00  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_unsigned_long_ctor {
-struct Object;
-struct Object2;
+struct Scaleform_GFx_AS3_UnboxArgV1;
+struct Scaleform_GFx_AS3_DefArgs1_unsigned_long;
 struct Object3;
 
-struct Object
+struct Scaleform_GFx_AS3_UnboxArgV1
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* Vm; // +0x0
+    void* r; // +0x8
     unsigned char m10; // +0x10
 };
 
-struct Object2
+struct Scaleform_GFx_AS3_DefArgs1_unsigned_long
 {
     int m0; // +0x0
 };
@@ -11270,11 +11270,11 @@ struct StackObj48
 
 void Scaleform_GFx_AS3_Value_Convert2UInt32(void*, void*, Object3*, int);
 
-Object* Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_unsigned_long_ctor(Object* apArg1, void* vm, void* result, int apArg4, void* argv, Object2* da)
+Scaleform_GFx_AS3_UnboxArgV1* Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_unsigned_long_ctor(Scaleform_GFx_AS3_UnboxArgV1* apArg1, void* vm, void* result, int apArg4, void* argv, Scaleform_GFx_AS3_DefArgs1_unsigned_long* da)
 {
     StackObj48 tmp;
-    apArg1->m8 = result;
-    apArg1->m0 = vm;
+    apArg1->r = result;
+    apArg1->Vm = vm;
     Object3* sub = (Object3*)&apArg1->m10;
     sub->m0 = da->m0;
     if (apArg4 != 0)
@@ -11287,14 +11287,14 @@ Object* Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_unsigned_long_ctor(
 
 // @f4 0x142163f40  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double_ctor_AS3_Obj_All {
-struct Object;
+struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double;
 struct Object2;
 struct Object3;
 
-struct Object
+struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* Vm; // +0x0
+    void* r; // +0x8
     unsigned char m10; // +0x10
 };
 
@@ -11314,11 +11314,11 @@ struct StackObj48
 
 void Scaleform_GFx_AS3_Value_Convert2Number(void*, void*, Object3*, int);
 
-Object* Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double_ctor(Object* apArg1, void* vm, void* result, int apArg4, void* argv, Object2* da)
+Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double* Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double_ctor(Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double* apArg1, void* vm, void* result, int apArg4, void* argv, Object2* da)
 {
     StackObj48 tmp;
-    apArg1->m8 = result;
-    apArg1->m0 = vm;
+    apArg1->r = result;
+    apArg1->Vm = vm;
     Object3* sub = (Object3*)&apArg1->m10;
     sub->m0 = da->m0;
     if (apArg4 != 0)
@@ -11413,8 +11413,8 @@ class VM;
 struct TypeInfo;
 class Value {
 public:
-    unsigned int Flags; int pad; unsigned long long Bits; void *Object; void *Extra;
-    Value() : Flags(0), Bits(0) {}
+    unsigned int Flags; int pad; unsigned long long Bonus; void *Object; void *Extra;
+    Value() : Flags(0), Bonus(0) {}
     ~Value()
     {
         unsigned int v = Flags;
@@ -11431,16 +11431,16 @@ private:
 };
 namespace Impl { void CoerceInternal(VM &vm, const TypeInfo &type, Value &result, const Value &value) throw(); }
 struct UnboxArg {
-    VM *vm;
-    void *second;
+    VM *Vm;
+    void *r;
     void *object;
 };
 } } }
 using namespace Scaleform::GFx::AS3;
 UnboxArg *Scaleform_GFx_AS3_UnboxArgV1_ctor_fl_net(UnboxArg *self, VM *vm, void *result, unsigned int argc, const Value *argv, void *const *da)
 {
-    self->vm = vm;
-    self->second = result;
+    self->Vm = vm;
+    self->r = result;
     self->object = *da;
     if (argc) {
         Value tmp;
@@ -11850,15 +11850,15 @@ UnboxArgV1<ASString, long>::UnboxArgV1(VM& vm, Value& result, unsigned int argc,
 
 // @f4 0x142164760  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_bool_double_ctor {
-struct Object;
+struct Scaleform_GFx_AS3_UnboxArgV1_bool_double;
 struct Object2;
 struct Object3;
 
-struct Object
+struct Scaleform_GFx_AS3_UnboxArgV1_bool_double
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    unsigned char m10; // +0x10
+    void* Vm; // +0x0
+    void* Result; // +0x8
+    unsigned char r; // +0x10
     uint8_t pad11[0x7];
     unsigned char m18; // +0x18
 };
@@ -11879,12 +11879,12 @@ struct StackObj48
 
 void Scaleform_GFx_AS3_Value_Convert2Number(void*, void*, Object3*, int);
 
-Object* Scaleform_GFx_AS3_UnboxArgV1_bool_double_ctor(Object* apArg1, void* vm, void* result, int apArg4, void* argv, Object2* da)
+Scaleform_GFx_AS3_UnboxArgV1_bool_double* Scaleform_GFx_AS3_UnboxArgV1_bool_double_ctor(Scaleform_GFx_AS3_UnboxArgV1_bool_double* apArg1, void* vm, void* result, int apArg4, void* argv, Object2* da)
 {
     StackObj48 tmp;
-    apArg1->m8 = result;
-    apArg1->m0 = vm;
-    apArg1->m10 = 0;
+    apArg1->Result = result;
+    apArg1->Vm = vm;
+    apArg1->r = 0;
     Object3* sub = (Object3*)&apArg1->m18;
     sub->m0 = da->m0;
     if (apArg4 != 0)
@@ -11949,7 +11949,7 @@ class Value
 public:
     struct Extra
     {
-        int* pWeak;                         // +0x00
+        int* pWeakProxy;                         // +0x00
     };
 
     union VU
@@ -12017,7 +12017,7 @@ __forceinline void UnboxValue(VM& arVM, const Value& arValue, Class*& arOut)
 {
     Value temp;
     temp.Flags = 0;
-    temp.Bonus.pWeak = 0;
+    temp.Bonus.pWeakProxy = 0;
     Scaleform_GFx_AS3_Impl_CoerceInternal(&arVM, &Scaleform_GFx_AS3_fl_ClassTI, &temp, &arValue);
     arOut = static_cast<Class*>(temp.value.pObject);
     if ((temp.Flags & 0x1f) > 9)
@@ -12105,7 +12105,7 @@ void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* v);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* v);
 void Scaleform_GFx_AS3_Impl_CoerceInternal(void* vm, const void* typeInfo, Value* outVal, const Value* srcVal);
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
-struct CheckResult { bool ok; };
+struct CheckResult { bool Result; };
 CheckResult* Scaleform_GFx_AS3_Value_Convert2String_ASString(const Value* self, CheckResult* out, ASString& res);
 extern uint8_t Scaleform_GFx_AS3_fl_net_URLRequestTI;
 }
@@ -12168,17 +12168,17 @@ Value::~Value() {
 
 struct VM {
     uint8_t unk00[0xa8];
-    bool ExceptionThrown;
+    bool HandleException;
 };
 
-struct DefPair {
+struct Scaleform_GFx_AS3_DefArgs2 {
     void* d1;
     ASString d2;
 };
 
 struct UnboxArgV2 {
-    VM* vm;
-    Value* result;
+    VM* Vm;
+    Value* r;
     void* v1;
     ASString v2;
 
@@ -12186,9 +12186,9 @@ struct UnboxArgV2 {
 };
 
 // src: PC_PDB_2019 0x1421c2340
-UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_net_URLRequest(UnboxArgV2* self, VM& vm_, Value& r_, uint32_t argc, const Value* argv, const DefPair& da) {
-    self->vm = &vm_;
-    self->result = &r_;
+UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_net_URLRequest(UnboxArgV2* self, VM& vm_, Value& r_, uint32_t argc, const Value* argv, const Scaleform_GFx_AS3_DefArgs2& da) {
+    self->Vm = &vm_;
+    self->r = &r_;
     self->v1 = da.d1;
     if (argc > 0) {
         Value conv;
@@ -12197,7 +12197,7 @@ UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_net_URLRequest(UnboxArgV2* self
     }
     self->v2.pNode = da.d2.pNode;
     self->v2.pNode->AddRef();
-    if (!vm_.ExceptionThrown && argc > 1) {
+    if (!vm_.HandleException && argc > 1) {
         if (argv[1].IsNull()) {
             ASStringNode* nn = reinterpret_cast<ASStringNode*>(self->v2.pNode->pManager->nullNode);
             self->v2.AssignNode(nn);
@@ -12337,18 +12337,18 @@ template class UnboxArgV2<long, const Value&, long>;
 
 // @f4 0x142164a90  Scaleform/gfx/as3/as3_marshalling.h:2342
 namespace ns_Scaleform_GFx_AS3_UnboxArgV2_double_double_double_ctor {
-struct Object;
+struct Scaleform_GFx_AS3_UnboxArgV2_double_double_double;
 struct Object2;
 struct Object3;
 struct Object4;
 struct VM;
 struct Object6;
 
-struct Object
+struct Scaleform_GFx_AS3_UnboxArgV2_double_double_double
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    double m10; // +0x10
+    void* Vm; // +0x0
+    void* Result; // +0x8
+    double r; // +0x10
     unsigned char m18; // +0x18
     uint8_t pad19[0x7];
     unsigned char m20; // +0x20
@@ -12373,7 +12373,7 @@ struct Object4
 struct VM
 {
     uint8_t pad0[0xa8];
-    unsigned char ma8; // +0xa8
+    unsigned char HandleException; // +0xa8
 };
 
 struct Object6
@@ -12387,15 +12387,15 @@ struct StackObj58
 };
 
 void Scaleform_GFx_AS3_Value_Convert2Number(void*, void*, void*);
-double Scaleform_GFx_NumberUtil_NaN(Object*, void*, void*, int);
+double Scaleform_GFx_NumberUtil_NaN(Scaleform_GFx_AS3_UnboxArgV2_double_double_double*, void*, void*, int);
 
-void* Scaleform_GFx_AS3_UnboxArgV2_double_double_double_ctor(Object* apArg1, VM* vm, void* apArg3, int apArg4, Object6* argv, Object2* da)
+void* Scaleform_GFx_AS3_UnboxArgV2_double_double_double_ctor(Scaleform_GFx_AS3_UnboxArgV2_double_double_double* apArg1, VM* vm, void* apArg3, int apArg4, Object6* argv, Object2* da)
 {
     StackObj58 tmp;
-    apArg1->m0 = vm;
-    apArg1->m8 = apArg3;
+    apArg1->Vm = vm;
+    apArg1->Result = apArg3;
     double result = Scaleform_GFx_NumberUtil_NaN(apArg1, vm, apArg3, apArg4);
-    apArg1->m10 = result;
+    apArg1->r = result;
     Object3* sub = (Object3*)&apArg1->m18;
     sub->m0 = da->m0;
     if (apArg4 != 0)
@@ -12404,7 +12404,7 @@ void* Scaleform_GFx_AS3_UnboxArgV2_double_double_double_ctor(Object* apArg1, VM*
     }
     Object4* sub2 = (Object4*)&apArg1->m20;
     sub2->m0 = da->m8;
-    if (vm->ma8 == 0 && (unsigned int)apArg4 > 1)
+    if (vm->HandleException == 0 && (unsigned int)apArg4 > 1)
     {
         Scaleform_GFx_AS3_Value_Convert2Number(&argv->m20, &tmp, sub2);
     }
@@ -12414,24 +12414,24 @@ void* Scaleform_GFx_AS3_UnboxArgV2_double_double_double_ctor(Object* apArg1, VM*
 
 // @f4 0x142164b60  Scaleform/gfx/as3/as3_marshalling.h:2342
 namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_Array {
-struct Object;
-struct Object2;
+struct Scaleform_GFx_AS3_UnboxArgV2;
+struct Scaleform_GFx_AS3_DefArgs2_long_long;
 struct Object3;
 struct Object4;
 struct VM;
 struct Object6;
 
-struct Object
+struct Scaleform_GFx_AS3_UnboxArgV2
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* Vm; // +0x0
+    void* Result; // +0x8
+    void* r; // +0x10
     unsigned char m18; // +0x18
     uint8_t pad19[0x7];
     unsigned char m20; // +0x20
 };
 
-struct Object2
+struct Scaleform_GFx_AS3_DefArgs2_long_long
 {
     int m0; // +0x0
     int m4; // +0x4
@@ -12450,7 +12450,7 @@ struct Object4
 struct VM
 {
     uint8_t pad0[0xa8];
-    unsigned char ma8; // +0xa8
+    unsigned char HandleException; // +0xa8
 };
 
 struct Object6
@@ -12465,12 +12465,12 @@ struct StackObj58
 
 void Scaleform_GFx_AS3_Value_Convert2Int32(void*, void*, void*);
 
-Object* Scaleform_GFx_AS3_UnboxArgV2_ctor_Array(Object* apArg1, VM* vm, void* result, int apArg4, Object6* argv, Object2* da)
+Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_Array(Scaleform_GFx_AS3_UnboxArgV2* apArg1, VM* vm, void* result, int apArg4, Object6* argv, Scaleform_GFx_AS3_DefArgs2_long_long* da)
 {
     StackObj58 tmp;
-    apArg1->m8 = result;
-    apArg1->m0 = vm;
-    apArg1->m10 = 0;
+    apArg1->Result = result;
+    apArg1->Vm = vm;
+    apArg1->r = 0;
     Object3* sub = (Object3*)&apArg1->m18;
     sub->m0 = da->m0;
     if (apArg4 != 0)
@@ -12479,7 +12479,7 @@ Object* Scaleform_GFx_AS3_UnboxArgV2_ctor_Array(Object* apArg1, VM* vm, void* re
     }
     Object4* sub2 = (Object4*)&apArg1->m20;
     sub2->m0 = da->m4;
-    if (vm->ma8 == 0 && (unsigned int)apArg4 > 1)
+    if (vm->HandleException == 0 && (unsigned int)apArg4 > 1)
     {
         Scaleform_GFx_AS3_Value_Convert2Int32(&argv->m20, &tmp, sub2);
     }
@@ -12495,7 +12495,7 @@ namespace GFx {
 struct ASStringNode
 {
     unsigned char pad00[0x18];
-    int pPrev;
+    int RefCount;
 
     void ReleaseNode();
 };
@@ -12530,7 +12530,7 @@ struct VM
     unsigned char pad00[0x10];
     StringManager* StringManagerRef;
     unsigned char pad18[0x190];
-    NamespaceObject* PublicNamespaceObject;
+    NamespaceObject* PublicNamespace;
 };
 
 namespace InstanceTraits {
@@ -12562,19 +12562,19 @@ void Scaleform_GFx_AS3_InstanceTraits_RTraits_ctor(Scaleform::GFx::AS3::Instance
 // src: PC_PDB_2019 0x142164cb0
 Scaleform::GFx::AS3::InstanceTraits::Activation::Activation(Scaleform::GFx::AS3::VM& vm)
 {
-    NamespaceObject* ns = vm.PublicNamespaceObject;
+    NamespaceObject* ns = vm.PublicNamespace;
     if (ns != nullptr)
         ns->RefCount = (ns->RefCount + 1) & 0x8fbfffff;
 
     StringManagerCore* manager = vm.StringManagerRef->pStringManager;
     AString name;
     name.pNode = &manager->EmptyStringNode;
-    ++name.pNode->pPrev;
+    ++name.pNode->RefCount;
 
     Scaleform_GFx_AS3_InstanceTraits_RTraits_ctor(this, &vm, &name, ns, nullptr, true, true);
 
     ASStringNode* node = name.pNode;
-    if (--node->pPrev == 0)
+    if (--node->RefCount == 0)
         node->ReleaseNode();
 
     this->TraitsType = ::Scaleform::GFx::AS3::Traits_Activation;
@@ -12715,7 +12715,7 @@ namespace InstanceTraits {
 
 struct InstanceVM {
     char reserved[0x30];
-    void* defaultNamespace;
+    void* MHeap;
 };
 
 class Traits {
@@ -12738,21 +12738,21 @@ namespace Instances {
 namespace fl {
 
 struct SparseArray {
-    void* data0;
-    void* data1;
-    void* data2;
-    uint32_t count;
+    void* Length;
+    void* ValueHLowInd;
+    void* ValueHHighInd;
+    uint32_t DefaultValue_Flags;
     char pad[4];
-    void* data3;
+    void* DefaultValue_Bonus;
     char gap[0x10];
-    void* data4;
-    void* data5;
-    void* data6;
-    void* defaultNamespace;
-    void* data7;
-    void* defaultNamespaceCopy;
+    void* ValueA_Data_Data;
+    void* ValueA_Data_Size;
+    void* ValueA_Data_Policy;
+    void* ValueA_Data_pHeap;
+    void* ValueH_mHash_pTable;
+    void* ValueH_mHash_pHeap;
 
-    void setLastTwo(void* ns) { data7 = 0; defaultNamespaceCopy = ns; }
+    void setLastTwo(void* ns) { ValueH_mHash_pTable = 0; ValueH_mHash_pHeap = ns; }
 };
 
 // src: PC_PDB_2019 0x142164f00
@@ -12766,16 +12766,16 @@ protected:
 Array::Array(InstanceTraits::Traits& t) : Instance(t)
 {
     vtable = Scaleform_GFx_AS3_Instances_fl_Array_vftable;
-    void* ns = t.pVM->defaultNamespace;
-    SA.data0 = 0;
-    SA.data1 = 0;
-    SA.data2 = 0;
-    SA.count = 0;
-    SA.data3 = 0;
-    SA.data4 = 0;
-    SA.data5 = 0;
-    SA.data6 = 0;
-    SA.defaultNamespace = ns;
+    void* ns = t.pVM->MHeap;
+    SA.Length = 0;
+    SA.ValueHLowInd = 0;
+    SA.ValueHHighInd = 0;
+    SA.DefaultValue_Flags = 0;
+    SA.DefaultValue_Bonus = 0;
+    SA.ValueA_Data_Data = 0;
+    SA.ValueA_Data_Size = 0;
+    SA.ValueA_Data_Policy = 0;
+    SA.ValueA_Data_pHeap = ns;
     SA.setLastTwo(ns);
 }
 
@@ -12982,13 +12982,13 @@ struct ClassClass
 {
     void* m0; // +0x0
     uint8_t pad8[0x80];
-    unsigned char m88; // +0x88
+    void* pConstructor; // +0x88
 };
 
 struct VM
 {
     uint8_t pad0[0x30];
-    MemoryHeap* m30; // +0x30
+    MemoryHeap* MHeap; // +0x30
 };
 
 struct MemoryHeap
@@ -13025,8 +13025,8 @@ void* Scaleform_GFx_AS3_ClassTraits_ClassClass_ctor(ClassClass* apArg1, VM* vm)
 {
     Scaleform_GFx_AS3_ClassTraits_Traits_ctor_AS3_All(apArg1, vm);
     apArg1->m0 = Scaleform_GFx_AS3_ClassTraits_ClassClass_vftable;
-    MemoryHeap* value2 = vm->m30;
-    Object4* result2 = (Object4*)(vm->m30->vf10(0xf0, 0));
+    MemoryHeap* value2 = vm->MHeap;
+    Object4* result2 = (Object4*)(vm->MHeap->vf10(0xf0, 0));
     Object4* value6;
     if (result2 != 0)
     {
@@ -13051,7 +13051,7 @@ void* Scaleform_GFx_AS3_ClassTraits_ClassClass_ctor(ClassClass* apArg1, VM* vm)
     {
         value11 = 0;
     }
-    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr(&apArg1->m88, value11);
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr(&apArg1->pConstructor, value11);
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_ClassClass_ctor
@@ -13338,7 +13338,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_Domain_ctor(Domain* apArg1)
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Domain_ctor {
 struct Domain;
 struct Object2;
-struct Object3;
+struct Scaleform_GFx_AS3_VMAppDomain;
 
 struct Domain
 {
@@ -13360,15 +13360,15 @@ struct Object2
     void* m80; // +0x80
 };
 
-struct Object3
+struct Scaleform_GFx_AS3_VMAppDomain
 {
     uint8_t pad0[0x20];
-    int m20; // +0x20
+    int RefCount; // +0x20
 };
 
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_Domain_vftable[];
 void* Scaleform_GFx_AS3_Instance_ctor_InstanceTraits(void*);
-Object3* Scaleform_GFx_AS3_VM_GetFrameAppDomain(void*);
+Scaleform_GFx_AS3_VMAppDomain* Scaleform_GFx_AS3_VM_GetFrameAppDomain(void*);
 void* Scaleform_String_ctor_SF_String_2(void*);
 
 void* Scaleform_GFx_AS3_Instances_fl_Domain_ctor(Domain* apArg1)
@@ -13376,11 +13376,11 @@ void* Scaleform_GFx_AS3_Instances_fl_Domain_ctor(Domain* apArg1)
     Scaleform_GFx_AS3_Instance_ctor_InstanceTraits(apArg1);
     (&apArg1->m0)[0] = Scaleform_GFx_AS3_Instances_fl_Domain_vftable;
     auto t1 = apArg1->m28->m80;
-    Object3* result2 = Scaleform_GFx_AS3_VM_GetFrameAppDomain(t1);
+    Scaleform_GFx_AS3_VMAppDomain* result2 = Scaleform_GFx_AS3_VM_GetFrameAppDomain(t1);
     apArg1->m40 = result2;
     if (result2)
     {
-        result2->m20 = (result2->m20 + 1) & 0x8fbfffff;
+        result2->RefCount = (result2->RefCount + 1) & 0x8fbfffff;
     }
     Scaleform_String_ctor_SF_String_2(&apArg1->m48);
     apArg1->m50 = 0;
@@ -13590,25 +13590,25 @@ struct ASStringNode {
 };
 
 
-struct TraitsContext {
+struct Scaleform_GFx_AS3_StringManager {
     uint8_t unk00[0x208];
-    ASStringManager* owner;
+    ASStringManager* pStringManager;
 };
 
-struct VMData {
+struct Scaleform_GFx_AS3_VM {
     uint8_t unk00[0x10];
-    TraitsContext* context;
+    Scaleform_GFx_AS3_StringManager* StringManagerRef;
 };
 
-struct InstanceExtra {
+struct Scaleform_GFx_AS3_Traits {
     uint8_t unk00[0x80];
-    VMData* data;
+    Scaleform_GFx_AS3_VM* pVM;
 };
 
 struct ErrorBase {
     void* vtable;
     uint8_t unk08[0x20];
-    InstanceExtra* field28;
+    Scaleform_GFx_AS3_Traits* field28;
     uint8_t unk30[0x10];
     ASStringNode* message;
     ASStringNode* name;
@@ -13635,19 +13635,19 @@ Error::Error(InstanceTraits::Traits& t, int id)
     Scaleform_GFx_AS3_Instance_ctor_InstanceTraits(this, t);
     this->vtable = Scaleform_GFx_AS3_Instances_fl_Error_vftable;
 
-    InstanceExtra* extra = this->field28;
-    VMData* data = extra->data;
-    TraitsContext* context = data->context;
-    ASStringManager* owner = context->owner;
+    Scaleform_GFx_AS3_Traits* extra = this->field28;
+    Scaleform_GFx_AS3_VM* data = extra->pVM;
+    Scaleform_GFx_AS3_StringManager* context = data->StringManagerRef;
+    ASStringManager* owner = context->pStringManager;
 
     ASStringNode* node = (ASStringNode*)((uint8_t*)owner + 0x40);
     this->message = node;
     ++node->refCount;
 
     extra = this->field28;
-    data = extra->data;
-    context = data->context;
-    owner = context->owner;
+    data = extra->pVM;
+    context = data->StringManagerRef;
+    owner = context->pStringManager;
 
     this->name = Scaleform_GFx_ASStringManager_CreateConstStringNode(owner, "Error", 5, 0);
     ++this->name->refCount;
@@ -13688,7 +13688,7 @@ struct VM;
 struct MemoryHeap;
 struct Object4;
 struct Thunk;
-struct Object6;
+struct Scaleform_GFx_AS3_Class;
 struct ThunkFunction;
 struct Object8;
 struct MethodInd;
@@ -13711,7 +13711,7 @@ struct Function
 struct VM
 {
     bool pad0[0x30];
-    MemoryHeap* m30;
+    MemoryHeap* MHeap;
 };
 
 struct MemoryHeap
@@ -13748,13 +13748,13 @@ struct Thunk
     uint8_t pad0[0x20];
     int RefCount;
     uint8_t pad24[0x64];
-    Object6* pConstructor;
+    Scaleform_GFx_AS3_Class* pConstructor;
 };
 
-struct Object6
+struct Scaleform_GFx_AS3_Class
 {
     uint8_t pad0[0x20];
-    int m20;
+    int RefCount;
 };
 
 struct ThunkFunction
@@ -13768,7 +13768,7 @@ struct ThunkFunction
 struct Object8
 {
     uint8_t pad0[0x20];
-    int m20;
+    int RefCount;
 };
 
 struct MethodInd
@@ -13782,7 +13782,7 @@ struct MethodInd
 struct Class
 {
     uint8_t pad0[0x20];
-    int m20;
+    int RefCount;
 };
 
 struct VTableInd
@@ -13796,7 +13796,7 @@ struct VTableInd
 struct Object12
 {
     uint8_t pad0[0x20];
-    int m20;
+    int RefCount;
 };
 
 extern unsigned char Scaleform_GFx_AS3_InstanceTraits_ThunkFunction_f[];
@@ -13827,8 +13827,8 @@ void* Scaleform_GFx_AS3_ClassTraits_Function_ctor(Function* apArg1, VM* vm, void
     apArg1->VTableTraits = 0;
     MemoryHeap* value2;
     apArg1->TraitsType = Scaleform::GFx::AS3::Traits_Function;
-    value2 = vm->m30;
-    Object4* result2 = (Object4*)(vm->m30->vf10(0x108, 0));
+    value2 = vm->MHeap;
+    Object4* result2 = (Object4*)(vm->MHeap->vf10(0x108, 0));
     Object4* value7;
     if (result2 != 0)
     {
@@ -13858,7 +13858,7 @@ void* Scaleform_GFx_AS3_ClassTraits_Function_ctor(Function* apArg1, VM* vm, void
     {
         value12 = 0;
     }
-    Object4* result8 = (Object4*)(vm->m30->vf10(0xf0, 0));
+    Object4* result8 = (Object4*)(vm->MHeap->vf10(0xf0, 0));
     void* value16;
     if (result8 != 0)
     {
@@ -13903,17 +13903,17 @@ void* Scaleform_GFx_AS3_ClassTraits_Function_ctor(Function* apArg1, VM* vm, void
             if (0 != (((unsigned __int64)apArg1->ThunkTraits->pConstructor) & 1))
             {
                 void* value20 = apArg1->ThunkTraits;
-                apArg1->ThunkTraits->pConstructor = (Object6*)((uint8_t*)apArg1->ThunkTraits->pConstructor - 1);
+                apArg1->ThunkTraits->pConstructor = (Scaleform_GFx_AS3_Class*)((uint8_t*)apArg1->ThunkTraits->pConstructor - 1);
                 value26 = value20;
             }
             else
             {
                 void* value25 = apArg1->ThunkTraits;
-                if ((0x3fffff & apArg1->ThunkTraits->pConstructor->m20) != 0)
+                if ((0x3fffff & apArg1->ThunkTraits->pConstructor->RefCount) != 0)
                 {
                     void* value22 = apArg1->ThunkTraits;
                     void* value23 = apArg1->ThunkTraits->pConstructor;
-                    apArg1->ThunkTraits->pConstructor->m20 = apArg1->ThunkTraits->pConstructor->m20 - 1;
+                    apArg1->ThunkTraits->pConstructor->RefCount = apArg1->ThunkTraits->pConstructor->RefCount - 1;
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value23);
                     value25 = value22;
                 }
@@ -13921,10 +13921,10 @@ void* Scaleform_GFx_AS3_ClassTraits_Function_ctor(Function* apArg1, VM* vm, void
             }
             value27 = (Thunk*)value26;
         }
-        value27->pConstructor = (Object6*)value12;
+        value27->pConstructor = (Scaleform_GFx_AS3_Class*)value12;
         value28 = value27;
     }
-    Object4* result12 = (Object4*)(vm->m30->vf10(0xf0, 0));
+    Object4* result12 = (Object4*)(vm->MHeap->vf10(0xf0, 0));
     Object4* value33;
     if (result12 != 0)
     {
@@ -13979,11 +13979,11 @@ void* Scaleform_GFx_AS3_ClassTraits_Function_ctor(Function* apArg1, VM* vm, void
             else
             {
                 void* value42 = apArg1->ThunkFunctionTraits;
-                if ((apArg1->ThunkFunctionTraits->pConstructor->m20 & 0x3fffff) != 0)
+                if ((apArg1->ThunkFunctionTraits->pConstructor->RefCount & 0x3fffff) != 0)
                 {
                     void* value40 = apArg1->ThunkFunctionTraits->pConstructor;
                     void* value39 = apArg1->ThunkFunctionTraits;
-                    apArg1->ThunkFunctionTraits->pConstructor->m20 = apArg1->ThunkFunctionTraits->pConstructor->m20 - 1;
+                    apArg1->ThunkFunctionTraits->pConstructor->RefCount = apArg1->ThunkFunctionTraits->pConstructor->RefCount - 1;
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value40);
                     value42 = value39;
                 }
@@ -13994,7 +13994,7 @@ void* Scaleform_GFx_AS3_ClassTraits_Function_ctor(Function* apArg1, VM* vm, void
         value44->pConstructor = (Object8*)value12;
         value45 = value44;
     }
-    Object4* __restrict result17 = (Object4*)(vm->m30->vf10(0xf0, 0));
+    Object4* __restrict result17 = (Object4*)(vm->MHeap->vf10(0xf0, 0));
     void* value49;
     if (result17 != 0)
     {
@@ -14044,11 +14044,11 @@ void* Scaleform_GFx_AS3_ClassTraits_Function_ctor(Function* apArg1, VM* vm, void
             else
             {
                 void* value58 = apArg1->MethodIndTraits;
-                if ((apArg1->MethodIndTraits->pConstructor->m20 & 0x3fffff) != 0)
+                if ((apArg1->MethodIndTraits->pConstructor->RefCount & 0x3fffff) != 0)
                 {
                     void* value55 = apArg1->MethodIndTraits;
                     void* value56 = apArg1->MethodIndTraits->pConstructor;
-                    apArg1->MethodIndTraits->pConstructor->m20 = apArg1->MethodIndTraits->pConstructor->m20 - 1;
+                    apArg1->MethodIndTraits->pConstructor->RefCount = apArg1->MethodIndTraits->pConstructor->RefCount - 1;
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value56);
                     value58 = value55;
                 }
@@ -14059,7 +14059,7 @@ void* Scaleform_GFx_AS3_ClassTraits_Function_ctor(Function* apArg1, VM* vm, void
         value60->pConstructor = (Class*)value12;
         value61 = value60;
     }
-    Object4* result21 = (Object4*)(vm->m30->vf10(0xf0, 0));
+    Object4* result21 = (Object4*)(vm->MHeap->vf10(0xf0, 0));
     void* value64;
     if (result21 != 0)
     {
@@ -14109,11 +14109,11 @@ void* Scaleform_GFx_AS3_ClassTraits_Function_ctor(Function* apArg1, VM* vm, void
             else
             {
                 void* value73 = apArg1->VTableTraits;
-                if ((apArg1->VTableTraits->pConstructor->m20 & 0x3fffff) != 0)
+                if ((apArg1->VTableTraits->pConstructor->RefCount & 0x3fffff) != 0)
                 {
                     void* value70 = apArg1->VTableTraits;
                     void* value71 = apArg1->VTableTraits->pConstructor;
-                    apArg1->VTableTraits->pConstructor->m20 = apArg1->VTableTraits->pConstructor->m20 - 1;
+                    apArg1->VTableTraits->pConstructor->RefCount = apArg1->VTableTraits->pConstructor->RefCount - 1;
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value71);
                     value73 = value70;
                 }
@@ -14187,7 +14187,7 @@ struct VMAbcFile;
 struct Function;
 struct GlobalObjectScript;
 struct VM;
-struct Object5;
+struct Scaleform_GFx_AS3_ClassTraits_Function;
 
 struct VMAbcFile
 {
@@ -14220,13 +14220,13 @@ struct GlobalObjectScript
 struct VM
 {
     uint8_t pad0[0x1e8];
-    Object5* m1e8; // +0x1e8
+    Scaleform_GFx_AS3_ClassTraits_Function* TraitsFunction; // +0x1e8
 };
 
-struct Object5
+struct Scaleform_GFx_AS3_ClassTraits_Function
 {
     uint8_t pad0[0xc8];
-    void* mc8; // +0xc8
+    void* ITraits; // +0xc8
 };
 
 extern unsigned char Scaleform_GFx_AS3_InstanceTraits_Function_vftable[];
@@ -14247,7 +14247,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_Function_ctor_VMAbcFile(Function* apArg1,
     {
         gos->RefCount = (gos->RefCount + 1) & 0x8fbfffff;
     }
-    void* result2 = Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All(file->VMRef->m1e8->mc8);
+    void* result2 = Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All(file->VMRef->TraitsFunction->ITraits);
     Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr(&apArg1->m88, result2);
     apArg1->TraitsType = Scaleform::GFx::AS3::Traits_Function;
     Scaleform_GFx_AS3_InstanceTraits_Function_RegisterSlots(apArg1);
@@ -14306,26 +14306,26 @@ struct VMAbcFile
 struct Traits
 {
     uint8_t pad0[0x80];
-    VMAbcFile* vm;
+    VMAbcFile* pVM;
 };
 
-struct ValueArrayDH
+struct Scaleform_ArrayDH_Scaleform_GFx_AS3_Value_2
 {
     Value* Data;
     uint64_t Size;
     uint64_t Capacity;
-    void* Heap;
+    void* Data_pHeap;
 };
 
 struct Function
 {
     void* vtable;
     char pad8[0x20];
-    Traits* traits;
+    Traits* pTraits;
     uint8_t pad30[0x18];
-    ValueArrayDH StoredScopeStack;
+    Scaleform_ArrayDH_Scaleform_GFx_AS3_Value_2 StoredScopeStack;
 
-    Function* Scaleform_GFx_AS3_Instances_Function_ctor(Traits& tr, const ValueArrayDH& ss);
+    Function* Scaleform_GFx_AS3_Instances_Function_ctor(Traits& tr, const Scaleform_ArrayDH_Scaleform_GFx_AS3_Value_2& ss);
 };
 
 extern char Scaleform_GFx_AS3_Instances_Function_vftable[];
@@ -14335,9 +14335,9 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(int64_t*, uint6
 extern "C" void Scaleform_GFx_AS3_Value_AddRefWeakRef(void*);
 extern "C" void Scaleform_GFx_AS3_Value_AddRefInternal(void*);
 
-static inline void PushBack(ValueArrayDH& arr, Value* src)
+static inline void PushBack(Scaleform_ArrayDH_Scaleform_GFx_AS3_Value_2& arr, Value* src)
 {
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH((int64_t*)&arr, (uint64_t)arr.Heap, arr.Size + 1);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH((int64_t*)&arr, (uint64_t)arr.Data_pHeap, arr.Size + 1);
     Value* dst = (&arr.Data)[0] + arr.Size - 0x1;
     if (dst != nullptr)
     {
@@ -14362,14 +14362,14 @@ static inline void PushBack(ValueArrayDH& arr, Value* src)
 
 template<class T> inline T QLoad(const T& v) { return v; }
 
-Function* Function::Scaleform_GFx_AS3_Instances_Function_ctor(Traits& tr, const ValueArrayDH& ss)
+Function* Function::Scaleform_GFx_AS3_Instances_Function_ctor(Traits& tr, const Scaleform_ArrayDH_Scaleform_GFx_AS3_Value_2& ss)
 {
     Scaleform_GFx_AS3_Instances_FunctionBase_ctor(this, &tr);
     ((void**)this)[0] = (void*)&Scaleform_GFx_AS3_Instances_Function_vftable;
     Scaleform_ArrayDataDH_ctor_AS3(&this->StoredScopeStack, &ss);
 
     union { VMAbcFile* file; unsigned char pad_1[12]; };
-    file = QLoad(this->traits->vm);
+    file = QLoad(this->pTraits->pVM);
     uint64_t n = (&file->ASStringNodeSet_pTable)[0];
     for (uint64_t i = (file->Methods.GetSize() == 0) ? 0 : file->Methods.Back().m8; i < n; ++i)
     {
@@ -14412,11 +14412,11 @@ struct MethodBodyArray
     const MethodBodyInfo& Back() const { return Pages[(Size - 1) >> 6][(Size - 1) & 0x3f]; }
 };
 
-struct VMAbcFile
+struct Scaleform_GFx_AS3_VM
 {
     uint8_t pad0[0x88];
-    Value* DefaultValues;
-    uint64_t NumDefaultValues;
+    Value* ScopeStack_Data_Data;
+    uint64_t ScopeStack_Data_Size;
     uint8_t pad98[0x50];
     MethodBodyArray MethodBodies;
 };
@@ -14424,16 +14424,16 @@ struct VMAbcFile
 struct Traits
 {
     uint8_t pad0[0x80];
-    VMAbcFile* File;
+    Scaleform_GFx_AS3_VM* pVM;
 };
 
 // ArrayDH<Value, 2>: data, size, capacity and the heap the data lives in.
-struct ValueArrayDH
+struct Scaleform_ArrayDH_Scaleform_GFx_AS3_Value_2
 {
     Value* Data;
     uint64_t Size;
     uint64_t Capacity;
-    void* Heap;
+    void* Data_pHeap;
 };
 
 struct GlobalObject;
@@ -14445,9 +14445,9 @@ struct FunctionAOT
     Traits* pTraits;
     uint8_t pad30[0x18];
     GlobalObject* GO;
-    ValueArrayDH StoredScopeStack;
+    Scaleform_ArrayDH_Scaleform_GFx_AS3_Value_2 StoredScopeStack;
 
-    FunctionAOT* Scaleform_GFx_AS3_Instances_FunctionAOT_ctor(Traits& t, const ValueArrayDH& ss, GlobalObject& go);
+    FunctionAOT* Scaleform_GFx_AS3_Instances_FunctionAOT_ctor(Traits& t, const Scaleform_ArrayDH_Scaleform_GFx_AS3_Value_2& ss, GlobalObject& go);
 };
 
 // FunctionAOT's vftable
@@ -14457,15 +14457,15 @@ void* Scaleform_GFx_AS3_Instances_FunctionBase_ctor(void* apThis, Traits* apTrai
 // ArrayDataDH<Value, AllocatorDH<Value, 2>>::ArrayDataDH (copy)
 void Scaleform_ArrayDataDH_ctor_AS3(void* apThis, const void* apOther);
 // ArrayDataBase<Value, AllocatorDH<Value, 2>>::ResizeNoConstruct
-void Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(ValueArrayDH* apThis, const void* apHeapAddr, uint64_t auiNewSize);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(Scaleform_ArrayDH_Scaleform_GFx_AS3_Value_2* apThis, const void* apHeapAddr, uint64_t auiNewSize);
 // Value::AddRefWeakRef and Value::AddRefInternal
 void Scaleform_GFx_AS3_Value_AddRefWeakRef(const Value* apValue);
 void Scaleform_GFx_AS3_Value_AddRefInternal(const Value* apValue);
 
 // Appends a copy of the value, taking a reference to its object (a weak one when the value is weak).
-static inline void PushBack(ValueArrayDH& arArray, const Value* apSrc)
+static inline void PushBack(Scaleform_ArrayDH_Scaleform_GFx_AS3_Value_2& arArray, const Value* apSrc)
 {
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(&arArray, arArray.Heap, arArray.Size + 1);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(&arArray, arArray.Data_pHeap, arArray.Size + 1);
     Value* pDst = arArray.Data + arArray.Size - 1;
     if (pDst)
     {
@@ -14487,17 +14487,17 @@ static inline void PushBack(ValueArrayDH& arArray, const Value* apSrc)
 // src: PC_PDB_2019 0x142166100 (Scaleform::GFx::AS3::Instances::FunctionAOT::FunctionAOT)
 // Builds the function on its traits, keeps the global object and the scope stack, then appends the file's default
 // values from the last method body's first one onwards to the stored scope stack.
-FunctionAOT* FunctionAOT::Scaleform_GFx_AS3_Instances_FunctionAOT_ctor(Traits& t, const ValueArrayDH& ss, GlobalObject& go)
+FunctionAOT* FunctionAOT::Scaleform_GFx_AS3_Instances_FunctionAOT_ctor(Traits& t, const Scaleform_ArrayDH_Scaleform_GFx_AS3_Value_2& ss, GlobalObject& go)
 {
     Scaleform_GFx_AS3_Instances_FunctionBase_ctor(this, &t);
     vtable = Scaleform_GFx_AS3_Instances_FunctionAOT_vftable;
     GO = &go;
     Scaleform_ArrayDataDH_ctor_AS3(&StoredScopeStack, &ss);
 
-    VMAbcFile* pFile = pTraits->File;
-    uint64_t uiNum = pFile->NumDefaultValues;
+    Scaleform_GFx_AS3_VM* pFile = pTraits->pVM;
+    uint64_t uiNum = pFile->ScopeStack_Data_Size;
     for (uint64_t i = (pFile->MethodBodies.GetSize() == 0) ? 0 : pFile->MethodBodies.Back().DefaultValueStart; i < uiNum; ++i)
-        PushBack(StoredScopeStack, &pFile->DefaultValues[i]);
+        PushBack(StoredScopeStack, &pFile->ScopeStack_Data_Data[i]);
     return this;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_FunctionAOT_ctor
@@ -14506,7 +14506,7 @@ FunctionAOT* FunctionAOT::Scaleform_GFx_AS3_Instances_FunctionAOT_ctor(Traits& t
 namespace ns_Scaleform_GFx_AS3_Instances_FunctionBase_ctor {
 struct FunctionBase;
 struct Object2;
-struct Object3;
+struct Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_Object;
 struct Object4;
 struct Object5;
 
@@ -14525,9 +14525,9 @@ struct Object5
     void* m80;
 };
 
-struct Object3
+struct Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_Object
 {
-    void* m0;
+    void* pV;
 };
 
 struct Object4
@@ -14539,7 +14539,7 @@ struct Object4
 extern "C" void* Scaleform_GFx_AS3_Instances_FunctionBase_vftable[];
 
 extern "C" void Scaleform_GFx_AS3_Instance_ctor_InstanceTraits(void*);
-Object3* Scaleform_GFx_AS3_VM_MakeObject(void*, void*);
+Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_Object* Scaleform_GFx_AS3_VM_MakeObject(void*, void*);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
 FunctionBase* Scaleform_GFx_AS3_Instances_FunctionBase_ctor(FunctionBase* apArg1)
@@ -14553,26 +14553,26 @@ FunctionBase* Scaleform_GFx_AS3_Instances_FunctionBase_ctor(FunctionBase* apArg1
     }
     Object5* t = (&apArg1->pTraits)[0];
     void* vm = (&t->m80)[0];
-    Object3* result = Scaleform_GFx_AS3_VM_MakeObject(vm, &tmp);
-    void* value10 = result->m0;
-    if (result->m0 != apArg1->Prototype)
+    Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_Object* result = Scaleform_GFx_AS3_VM_MakeObject(vm, &tmp);
+    void* value10 = result->pV;
+    if (result->pV != apArg1->Prototype)
     {
-        void* value9 = result->m0;
+        void* value9 = result->pV;
         if (apArg1->Prototype != 0)
         {
             void* value8;
             if ((((unsigned __int64)apArg1->Prototype) & 1) != 0)
             {
-                void* value3 = result->m0;
+                void* value3 = result->pV;
                 (&apArg1->Prototype)[0] = (Object4*)((uint8_t*)apArg1->Prototype - 1);
                 value8 = value3;
             }
             else
             {
-                void* value7 = (&result->m0)[0];
+                void* value7 = (&result->pV)[0];
                 if (((&apArg1->Prototype->m20)[0] & 0x3fffff) != 0)
                 {
-                    void* value5 = (&result->m0)[0];
+                    void* value5 = (&result->pV)[0];
                     void* value4 = (&apArg1->Prototype)[0];
                     value7 = value5;
                     (&apArg1->Prototype->m20)[0] = (&apArg1->Prototype->m20)[0] - 1;
@@ -14602,7 +14602,7 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(void* self, voi
 struct VM
 {
     uint8_t pad[0x1d8];
-    void* unk1d8;
+    void* TraitsObject;
 };
 
 struct Sub
@@ -14620,18 +14620,18 @@ struct GlobalObject
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t FirstOwnSlotNum;
+    uint64_t Parent;
+    uint64_t VArray_Data_Data;
+    uint64_t VArray_Data_Size;
+    uint64_t VArray_Data_Policy;
+    uint64_t Set;
+    uint64_t FirstOwnSlotInd;
+    uint64_t FixedValueSlotNumber;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t Flags;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pVM;
     Sub unk88;
     Sub unka8;
 };
@@ -14640,7 +14640,7 @@ GlobalObject* Scaleform_GFx_AS3_InstanceTraits_fl_GlobalObject_ctor(GlobalObject
 {
     Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(self, vm, &Scaleform_GFx_AS3_InstanceTraits_fl_GlobalObject_CInfo);
     *(void**)self = &Scaleform_GFx_AS3_InstanceTraits_fl_GlobalObject_vftable;
-    void* inner = *(void**)((uint8_t*)vm->unk1d8 + 0xc8);
+    void* inner = *(void**)((uint8_t*)vm->TraitsObject + 0xc8);
     void* result = Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All(inner);
     Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr(&self->unk88, result);
     Sub* sub = &self->unka8;
@@ -14790,7 +14790,7 @@ struct TypeInfo
 struct ThunkInfo
 {
     void* Method;
-    const TypeInfo** ResultType;
+    const TypeInfo** ArgType;
     const char* Name;
     const char* NamespaceName;
     UPInt ArgInfo;
@@ -14982,7 +14982,7 @@ public:
     const double PositiveInfinity;
     const double NegativeInfinity;
     const double NaN;
-    const Value Undefined;   // "undefined" in the original source
+    const Value undefined;   // "undefined" in the original source
     const unsigned long HIDE_NSURI_METHODS;
     const unsigned long INCLUDE_BASES;
     const unsigned long INCLUDE_INTERFACES;
@@ -15125,13 +15125,13 @@ struct GlobalObjectScript
 struct VM
 {
     uint8_t pad0[0x1d8];
-    Object3* m1d8;
+    Object3* TraitsObject;
 };
 
 struct Object3
 {
     uint8_t pad0[0xc8];
-    void* mc8;
+    void* ITraits;
 };
 
 struct Object4
@@ -15157,7 +15157,7 @@ extern "C" void* Scaleform_GFx_AS3_InstanceTraits_fl_GlobalObjectScript_ctor(Glo
     __int64 tmp;
     Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(apArg1, vm, Scaleform_GFx_AS3_InstanceTraits_fl_GlobalObject_CInfo, script);
     apArg1->m0 = Scaleform_GFx_AS3_InstanceTraits_fl_GlobalObject_vftable;
-    uintptr_t traitsAddr = (uintptr_t)vm->m1d8;
+    uintptr_t traitsAddr = (uintptr_t)vm->TraitsObject;
     void* classPtr = *(void**)(traitsAddr + 0xc8);
     void* result2 = Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All(classPtr);
     Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr(&apArg1->m88, result2);
@@ -15487,7 +15487,7 @@ struct Value;
 struct VM
 {
     uint8_t pad0[0x18];
-    void* m18;
+    void* GC;
 };
 
 struct Namespace
@@ -15495,30 +15495,30 @@ struct Namespace
     void* m0;
     void* m8;
     uint8_t pad10[0x10];
-    int m20;
+    int RefCount;
     uint8_t pad24[0x4];
     void* m28;
-    void* m30;
-    void* m38;
-    void* m40;
-    int m48;
+    void* VMRef;
+    void* Uri;
+    void* pFactory;
+    int Prefix_Flags;
     uint8_t pad4c[0x4];
-    void* m50;
+    void* Prefix_Bonus;
     void* m58;
     void* m60;
 };
 
 struct ASString
 {
-    ASStringNode* m0;
+    ASStringNode* pNode;
 };
 
 
 struct Value
 {
-    uint32_t m0;
+    uint32_t Flags;
     uint8_t pad4[0x4];
-    void* m8;
+    void* Bonus;
     void* m10;
     void* m18;
 };
@@ -15530,26 +15530,26 @@ extern "C" void Scaleform_RefCountImpl_AddRef(void*, VM*, void*, unsigned __int6
 
 Namespace* Scaleform_GFx_AS3_Instances_fl_Namespace_ctor(Namespace* apArg1, VM* vm, void* factory, int kind, ASString* uri, Value* prefix)
 {
-    void* value = vm->m18;
-    apArg1->m20 = 1;
-    apArg1->m30 = vm;
+    void* value = vm->GC;
+    apArg1->RefCount = 1;
+    apArg1->VMRef = vm;
     (&apArg1->m8)[0] = value;
     apArg1->m0 = Scaleform_GFx_AS3_Instances_fl_Namespace_vftable;
     void* hoist2 = apArg1->m28;
     (*(unsigned __int64*)&apArg1->m28) = ((unsigned __int64)(unsigned int)(kind & 0xf)) | (((unsigned __int64)hoist2) & 0xffffffffffffffe0);
-    ASStringNode* hoist0 = uri->m0;
-    apArg1->m38 = hoist0;
+    ASStringNode* hoist0 = uri->pNode;
+    apArg1->Uri = hoist0;
     ++hoist0->RefCount;
     if (factory != 0)
     {
         Scaleform_RefCountImpl_AddRef(factory, vm, factory, ((unsigned __int64)(unsigned int)(kind & 0xf)) | (((unsigned __int64)hoist2) & 0xffffffffffffffe0));
     }
-    apArg1->m40 = factory;
-    apArg1->m48 = (int)prefix->m0;
-    apArg1->m50 = prefix->m8;
+    apArg1->pFactory = factory;
+    apArg1->Prefix_Flags = (int)prefix->Flags;
+    apArg1->Prefix_Bonus = prefix->Bonus;
     apArg1->m58 = prefix->m10;
     apArg1->m60 = prefix->m18;
-    uint32_t flags = prefix->m0;
+    uint32_t flags = prefix->Flags;
     if ((int)(flags & 0x1f) > 9)
     {
         if (((uint8_t)(flags >> 9) & 1) != 0)
@@ -16136,70 +16136,70 @@ struct VM
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t StringManagerRef;
+    uint64_t GC;
+    uint64_t UI;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t MHeap;
+    uint64_t XMLSupport_;
+    uint64_t OpStack_pCurrent;
+    uint64_t OpStack_pStack;
+    uint64_t OpStack_pCurrentPage;
+    uint64_t OpStack_pReserved;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t RegisterFile_pRF;
     uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
+    uint64_t RegisterFile_pCurrentPage;
+    uint64_t RegisterFile_pReserved;
+    uint64_t ScopeStack_Data_Data;
+    uint64_t ScopeStack_Data_Size;
+    uint64_t ScopeStack_Data_Policy;
+    uint64_t ScopeStack_Data_pHeap;
     uint64_t unka8;
     uint64_t unkb0;
-    uint64_t unkb8;
+    uint64_t ExceptionObj_Bonus;
     uint64_t unkc0;
     uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
+    uint64_t GlobalObjects_Data_Data;
+    uint64_t GlobalObjects_Data_Size;
+    uint64_t GlobalObjects_Data_Policy;
     uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t unk108;
+    uint64_t CallStack_Size;
+    uint64_t CallStack_NumPages;
+    uint64_t CallStack_MaxPages;
+    uint64_t CallStack_Pages;
     uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
+    uint64_t CallStack_DefaultValue_ScopeStackBaseInd;
+    uint64_t CallStack_DefaultValue_CP;
+    uint64_t CallStack_DefaultValue_pRegisterFile;
+    uint64_t CallStack_DefaultValue_pHeap;
+    uint64_t CallStack_DefaultValue_pFile;
     uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    uint64_t unk160;
-    uint64_t unk168;
-    uint64_t unk170;
+    uint64_t CallStack_DefaultValue_pSavedScope;
+    uint64_t CallStack_DefaultValue_OriginationTraits;
+    uint64_t CallStack_DefaultValue_pScopeStack;
+    uint64_t CallStack_DefaultValue_PrevInitialStackPos;
+    uint64_t CallStack_DefaultValue_DefXMLNamespace;
+    uint64_t CallStack_DefaultValue_PrevFirstStackPos;
     uint64_t unk178;
-    uint64_t unk180;
+    uint64_t CallStack_DefaultValue_Invoker_Bonus;
     uint64_t unk188;
     uint64_t unk190;
-    uint64_t unk198;
-    uint64_t unk1a0;
-    uint64_t unk1a8;
-    uint64_t unk1b0;
-    uint64_t unk1b8;
-    uint64_t unk1c0;
-    uint64_t unk1c8;
-    uint64_t unk1d0;
-    uint64_t unk1d8;
-    uint64_t unk1e0;
-    uint64_t unk1e8;
-    uint64_t unk1f0;
-    uint64_t unk1f8;
-    uint64_t unk200;
-    uint64_t unk208;
+    uint64_t SystemDomain;
+    uint64_t CurrentDomain;
+    uint64_t PublicNamespace;
+    uint64_t AS3Namespace;
+    uint64_t VectorNamespace;
+    uint64_t ProxyNamespace;
+    uint64_t XMLNamespace;
+    uint64_t TraitsClassClass;
+    uint64_t TraitsObject;
+    uint64_t TraitsNamespace;
+    uint64_t TraitsFunction;
+    uint64_t TraitsBoolean;
+    uint64_t TraitsNumber;
+    uint64_t TraitsInt;
+    uint64_t TraitsUint;
 };
 
 struct Traits
@@ -16209,18 +16209,18 @@ struct Traits
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t FirstOwnSlotNum;
+    uint64_t Parent;
+    uint64_t VArray_Data_Data;
+    uint64_t VArray_Data_Size;
+    uint64_t VArray_Data_Policy;
+    uint64_t Set;
+    uint64_t FirstOwnSlotInd;
+    uint64_t FixedValueSlotNumber;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t Flags;
     uint64_t unk78;
-    VM* unk80;
+    VM* pVM;
 };
 
 struct QName
@@ -16253,7 +16253,7 @@ QName* Scaleform_GFx_AS3_Instances_fl_QName_ctor_AS3_Obj_All(QName* object, Trai
     object->LocalName = target;
     ++target->refCount;
 
-    Sub* other = *(Sub**)((uint8_t*)t->unk80 + 0x1a8);
+    Sub* other = *(Sub**)((uint8_t*)t->pVM + 0x1a8);
     object->Ns = other;
     if (other != 0)
     {
@@ -16269,8 +16269,8 @@ QName* Scaleform_GFx_AS3_Instances_fl_QName_ctor_AS3_Obj_All(QName* object, Trai
 
 // @f4 0x142167620  Scaleform/gfx/as3/obj/as3_obj_qname.cpp:154
 namespace ns_Scaleform_GFx_AS3_Instances_fl_QName_ctor_ASString {
-struct SPtr_Namespace { layout::AS3_Instances_fl_Namespace* pObject; };   // the members used here
-struct QName { char pad00[0x40]; layout::ASString LocalName; SPtr_Namespace Ns; };   // the members used here
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Namespace { layout::AS3_Instances_fl_Namespace* pObject; };   // the members used here
+struct QName { char pad00[0x40]; layout::ASString LocalName; Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Namespace Ns; };   // the members used here
 
 extern uint8_t Scaleform_GFx_AS3_Instances_fl_QName_vftable[];
 extern void Scaleform_GFx_AS3_Instance_ctor_InstanceTraits(void);
@@ -16768,19 +16768,19 @@ namespace Scaleform
 			class Object2
 			{
 			public:
-				unsigned __int64 GetSize() const { return size; }
+				unsigned __int64 GetSize() const { return Size; }
 
 				T& At(unsigned __int64 aIndex)
 				{
-					return pages[aIndex >> PageShift][aIndex & ((1 << PageShift) - 1)];
+					return Pages[aIndex >> PageShift][aIndex & ((1 << PageShift) - 1)];
 				}
 
 				T& Back() { return At(GetSize() - 1); }
 
-				unsigned __int64 size;
-				unsigned __int64 pageCount;
-				unsigned __int64 maxPages;
-				T**              pages;
+				unsigned __int64 Size;
+				unsigned __int64 NumPages;
+				unsigned __int64 MaxPages;
+				T**              Pages;
 			};
 
 			class LocalVM
@@ -16789,7 +16789,7 @@ namespace Scaleform
 				CallFrame& GetCurrentCallFrame() { return callStack.Back(); }
 
 				char                                         pad00[0x88];
-				ValueArrayDH                                 scopeStack;
+				ValueArrayDH                                 ScopeStack;
 				char                                         padA8[0x48];
 				Object2<CallFrame, 6> callStack;
 			};
@@ -16874,7 +16874,7 @@ Scaleform::GFx::AS3::Classes::UserDefined::UserDefined(Scaleform::GFx::AS3::Clas
 	if (t.unk40(*this).result) {
 		GetTraits().StoreScopeStack(
 			GetTraits().GetVM().callStack.GetSize() == 0 ? 0 : GetTraits().GetVM().GetCurrentCallFrame().scopeStackBase,
-			GetTraits().GetVM().scopeStack);
+			GetTraits().GetVM().ScopeStack);
 	}
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_UserDefined_ctor
@@ -17086,7 +17086,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_ctor_AS3_Obj_All {
 struct Traits
 {
     uint8_t unk00[0x80];
-    void* holder;
+    void* pVM;
 };
 
 struct Holder
@@ -17106,8 +17106,8 @@ struct XML
 {
     void* vtable;
     uint8_t unk08[0x38];
-    ASStringNode* data;
-    void* unk48;
+    ASStringNode* Text;
+    void* Parent;
 };
 
 extern "C" char Scaleform_GFx_AS3_Instances_fl_XML_vftable;
@@ -17119,13 +17119,13 @@ XML* Scaleform_GFx_AS3_Instances_fl_XML_ctor_AS3_Obj_All(XML* self, Traits* t)
     Scaleform_GFx_AS3_Instance_ctor_InstanceTraits(self);
     self->vtable = &Scaleform_GFx_AS3_Instances_fl_XML_vftable;
 
-    Holder* holder = (Holder*)t->holder;
+    Holder* holder = (Holder*)t->pVM;
     Table* table = (Table*)holder->table;
     ASStringNode* data = (ASStringNode*)((char*)table->data + 0x40);
 
-    self->data = data;
+    self->Text = data;
     ++data->RefCount;
-    self->unk48 = 0;
+    self->Parent = 0;
     return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_ctor_AS3_Obj_All
@@ -17182,25 +17182,25 @@ struct Namespace
     uint64_t unk48;
 };
 
-struct Holder
+struct Scaleform_GFx_AS3_Traits
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t FirstOwnSlotNum;
+    uint64_t Parent;
+    uint64_t VArray_Data_Data;
+    uint64_t VArray_Data_Size;
+    uint64_t VArray_Data_Policy;
+    uint64_t Set;
+    uint64_t FirstOwnSlotInd;
+    uint64_t FixedValueSlotNumber;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t Flags;
     uint64_t unk78;
-    void* callback80;
+    void* pVM;
 };
 
 struct XMLAttr
@@ -17210,13 +17210,13 @@ struct XMLAttr
     uint64_t pNext;
     uint64_t pPrev;
     uint64_t unk20;
-    Holder* holder;
-    uint64_t unk30;
-    uint64_t unk38;
-    XML* field40;
-    XML* field48;
-    XML* field50;
-    XML* field58;
+    Scaleform_GFx_AS3_Traits* pTraits;
+    uint64_t DynAttrs;
+    uint64_t pUserDataHolder;
+    XML* Text;
+    XML* Parent;
+    XML* Ns;
+    XML* Data;
 };
 
 void Scaleform_GFx_AS3_Instance_ctor_InstanceTraits(void*, void*, void*, void*);
@@ -17233,39 +17233,39 @@ XMLAttr* Scaleform_GFx_AS3_Instances_fl_XMLAttr_ctor(XMLAttr* object, void* t, N
     XML* sixth = p;
     object->vtable = &Scaleform_GFx_AS3_Instances_fl_XML_vftable;
     XML* held = *ref4;
-    object->field40 = held;
+    object->Text = held;
     ++held->refCount18;
-    object->field48 = sixth;
+    object->Parent = sixth;
     if (sixth != 0)
         sixth->flags20 = (sixth->flags20 + 1) & 0x8fbfffff;
 
     (&object->vtable)[0] = &Scaleform_GFx_AS3_Instances_fl_XMLAttr_vftable;
 
     XML** ref5 = v;
-    object->field50 = 0;
+    object->Ns = 0;
     XML* other = *ref5;
-    object->field58 = other;
+    object->Data = other;
     ++other->refCount18;
 
-    Holder* holder = object->holder;
-    void* callback = holder->callback80;
+    Scaleform_GFx_AS3_Traits* holder = object->pTraits;
+    void* callback = holder->pVM;
     uint64_t* lastArg = &src->unk48;
     XML** result = Scaleform_GFx_AS3_VM_MakeNamespace(callback, &p, 0, &src->unk38, lastArg);
-    XML* previous = object->field50;
+    XML* previous = object->Ns;
     XML* next = *result;
     if (next != previous)
     {
         if (previous != 0)
         {
             if (((uintptr_t)previous & 1) != 0)
-                object->field50 = (XML*)((char*)previous - 1);
+                object->Ns = (XML*)((char*)previous - 1);
             else if ((previous->flags20 & 0x3fffff) != 0)
             {
                 --previous->flags20;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(previous);
             }
         }
-        object->field50 = next;
+        object->Ns = next;
     }
     return object;
 }
@@ -17312,7 +17312,7 @@ namespace Scaleform {
 namespace GFx {
 
 struct ASString {
-    void* p;
+    void* pNode;
 };
 
 namespace AS3 {
@@ -17360,7 +17360,7 @@ XMLElement::XMLElement(InstanceTraits::Traits& t, Namespace& ns, ASString const&
 
     void* parentPtr = p;
     vptr = &Scaleform_GFx_AS3_Instances_fl_XML_vftable;
-    void* namePtr = n.p;
+    void* namePtr = n.pNode;
     Text = namePtr;
     ++*(uint32_t*)((char*)namePtr + 0x18);
     Parent = parentPtr;
@@ -17537,15 +17537,15 @@ struct XMLParser
 struct XML
 {
     uint8_t pad0[0x80];
-    VM* m80;
+    VM* pVM;
 };
 
 struct VM
 {
     uint8_t pad0[0x10];
-    StringManager* m10;
+    StringManager* StringManagerRef;
     uint8_t pad18[0x18];
-    void* m30;
+    void* MHeap;
 };
 
 struct StringManager
@@ -17603,15 +17603,15 @@ XMLParser* Scaleform_GFx_AS3_XMLParser_ctor(XMLParser* apArg1, XML* itr)
     void* self = apArg1;
     apArg1->Parser = result;
     (&apArg1->pCurrElem)[0] = 0;
-    void* value3 = itr->m80->m30;
+    void* value3 = itr->pVM->MHeap;
     apArg1->RootElements_Data_Data = 0;
     apArg1->RootElements_Data_Size = 0;
     apArg1->RootElements_Data_Policy = 0;
     (&apArg1->RootElements_Data_pHeap)[0] = value3;
-    ASStringManager* ref = (ASStringManager*)(&itr->m80->m10->pStringManager->m40);
+    ASStringManager* ref = (ASStringManager*)(&itr->pVM->StringManagerRef->pStringManager->m40);
     apArg1->Text = ref;
     ++((Object6*)ref)->m18;
-    void* value4 = itr->m80->m30;
+    void* value4 = itr->pVM->MHeap;
     apArg1->KindStack_Data_Data = 0;
     apArg1->KindStack_Data_Size = 0;
     apArg1->KindStack_Data_Policy = 0;
@@ -17640,8 +17640,8 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLProcInstr_ctor {
 struct ASStringNode;
 struct ASString { ASStringNode* pNode; };   // the members used here
 struct XML { char pad00[0x20]; unsigned long RefCount; };   // the members used here
-struct SPtr_XML { XML* pObject; };   // the members used here
-struct XMLProcInstr { char pad00[0x40]; ASString Text; SPtr_XML Parent; ASString Data; };   // the members used here
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XML { XML* pObject; };   // the members used here
+struct XMLProcInstr { char pad00[0x40]; ASString Text; Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XML Parent; ASString Data; };   // the members used here
 
 extern uint8_t Scaleform_GFx_AS3_Instances_fl_XML_vftable[];
 extern uint8_t Scaleform_GFx_AS3_Instances_fl_XMLProcInstr_vftable[];
@@ -17865,35 +17865,35 @@ struct MemoryHeap
     virtual void Free(void* owner);
 };
 
-struct ScrapEntry
+struct Scaleform_GFx_AS3_Impl_Triple
 {
-    ASStringNode* item;
-    uint64_t unk08;
+    ASStringNode* First;
+    uint64_t Second;
     uint64_t unk10;
 };
 
-struct ScrapListOwner
+struct Scaleform_ArrayDataBase
 {
-    ScrapEntry* data;
-    uint64_t count;
+    Scaleform_GFx_AS3_Impl_Triple* Data;
+    uint64_t Size;
 };
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(RefCountedItem*);
 
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayDataBase_dtor_Triple(ScrapListOwner* owner)
+void Scaleform_ArrayDataBase_dtor_Triple(Scaleform_ArrayDataBase* owner)
 {
-    uint64_t remaining = owner->count;
-    ScrapEntry* cursor = owner->data + remaining - 1;
+    uint64_t remaining = owner->Size;
+    Scaleform_GFx_AS3_Impl_Triple* cursor = owner->Data + remaining - 1;
     while (remaining != 0)
     {
-        ASStringNode* item = cursor->item;
+        ASStringNode* item = cursor->First;
         if (--item->RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(reinterpret_cast<RefCountedItem*>(item));
         --cursor;
         --remaining;
     }
-    (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(owner->data);
+    (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(owner->Data);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_Triple
 
@@ -17967,8 +17967,8 @@ namespace Scaleform
 			class Array
 			{
 			public:
-				SPtr<RefCountBaseGC<328> >* m_pData;
-				unsigned __int64 m_uiSize;
+				SPtr<RefCountBaseGC<328> >* Data;
+				unsigned __int64 Size;
 
 				~Array();
 			};
@@ -17976,8 +17976,8 @@ namespace Scaleform
 			// src: PC_PDB_2019 0x142168a90
 			Array::~Array()
 			{
-				SPtr<RefCountBaseGC<328> >* pData = m_pData;
-				unsigned __int64 uiCount = m_uiSize;
+				SPtr<RefCountBaseGC<328> >* pData = Data;
+				unsigned __int64 uiCount = Size;
 				SPtr<RefCountBaseGC<328> >* p = &pData[uiCount - 1];
 				if (uiCount != 0)
 				{
@@ -17989,7 +17989,7 @@ namespace Scaleform
 				}
 
 				MemoryHeap& mgr = *Scaleform_Memory_pGlobalHeap;
-				mgr.Free(m_pData);
+				mgr.Free(Data);
 			}
 		}
 	}
@@ -18066,8 +18066,8 @@ namespace Scaleform
 			class Array
 			{
 			public:
-				SPtr<RefCountBaseGC<328> >* m_pData;
-				unsigned __int64 m_uiSize;
+				SPtr<RefCountBaseGC<328> >* Data;
+				unsigned __int64 Size;
 
 				~Array();
 			};
@@ -18075,8 +18075,8 @@ namespace Scaleform
 			// src: PC_PDB_2019 0x142168b10
 			Array::~Array()
 			{
-				SPtr<RefCountBaseGC<328> >* pData = m_pData;
-				unsigned __int64 uiCount = m_uiSize;
+				SPtr<RefCountBaseGC<328> >* pData = Data;
+				unsigned __int64 uiCount = Size;
 				SPtr<RefCountBaseGC<328> >* p = &pData[uiCount - 1];
 				if (uiCount != 0)
 				{
@@ -18088,7 +18088,7 @@ namespace Scaleform
 				}
 
 				MemoryHeap& mgr = *Scaleform_Memory_pGlobalHeap;
-				mgr.Free(m_pData);
+				mgr.Free(Data);
 			}
 		}
 	}
@@ -18165,8 +18165,8 @@ namespace Scaleform
 			class Array
 			{
 			public:
-				SPtr<RefCountBaseGC<328> >* m_pData;
-				unsigned __int64 m_uiSize;
+				SPtr<RefCountBaseGC<328> >* Data;
+				unsigned __int64 Size;
 
 				~Array();
 			};
@@ -18174,8 +18174,8 @@ namespace Scaleform
 			// src: PC_PDB_2019 0x142168b90
 			Array::~Array()
 			{
-				SPtr<RefCountBaseGC<328> >* pData = m_pData;
-				unsigned __int64 uiCount = m_uiSize;
+				SPtr<RefCountBaseGC<328> >* pData = Data;
+				unsigned __int64 uiCount = Size;
 				SPtr<RefCountBaseGC<328> >* p = &pData[uiCount - 1];
 				if (uiCount != 0)
 				{
@@ -18187,7 +18187,7 @@ namespace Scaleform
 				}
 
 				MemoryHeap& mgr = *Scaleform_Memory_pGlobalHeap;
-				mgr.Free(m_pData);
+				mgr.Free(Data);
 			}
 		}
 	}
@@ -18264,8 +18264,8 @@ namespace Scaleform
 			class Array
 			{
 			public:
-				SPtr<RefCountBaseGC<328> >* m_pData;
-				unsigned __int64 m_uiSize;
+				SPtr<RefCountBaseGC<328> >* Data;
+				unsigned __int64 Size;
 
 				~Array();
 			};
@@ -18273,8 +18273,8 @@ namespace Scaleform
 			// src: PC_PDB_2019 0x142168c10
 			Array::~Array()
 			{
-				SPtr<RefCountBaseGC<328> >* pData = m_pData;
-				unsigned __int64 uiCount = m_uiSize;
+				SPtr<RefCountBaseGC<328> >* pData = Data;
+				unsigned __int64 uiCount = Size;
 				SPtr<RefCountBaseGC<328> >* p = &pData[uiCount - 1];
 				if (uiCount != 0)
 				{
@@ -18286,7 +18286,7 @@ namespace Scaleform
 				}
 
 				MemoryHeap& mgr = *Scaleform_Memory_pGlobalHeap;
-				mgr.Free(m_pData);
+				mgr.Free(Data);
 			}
 		}
 	}
@@ -18554,11 +18554,11 @@ ConstStringHash<ClassInfoPtr>::~ConstStringHash()
 namespace ns_Scaleform_GFx_AS3_DefArgs2_dtor_Value {
 struct Value
 {
-    uint32_t flags;
+    uint32_t Flags;
     uint8_t unk04[28];
 };
 
-struct Holder
+struct Scaleform_GFx_AS3_DefArgs2
 {
     Value first;
     Value second;
@@ -18568,7 +18568,7 @@ void Scaleform_GFx_AS3_Value_ReleaseInternal(uint32_t*);
 
 static inline void processNode(Value* node)
 {
-    uint32_t flags = node->flags;
+    uint32_t flags = node->Flags;
     if ((int32_t)(flags & 0x1F) > 9)
     {
         if ((uint8_t)(flags >> 9) & 1)
@@ -18578,7 +18578,7 @@ static inline void processNode(Value* node)
     }
 }
 
-void Scaleform_GFx_AS3_DefArgs2_dtor_AS3_Obj_All(Holder* holder)
+void Scaleform_GFx_AS3_DefArgs2_dtor_AS3_Obj_All(Scaleform_GFx_AS3_DefArgs2* holder)
 {
     processNode(&holder->second);
     processNode(&holder->first);
@@ -18806,9 +18806,9 @@ struct Buffer
     Element elements[1];
 };
 
-struct Object
+struct Scaleform_HashSet
 {
-    Buffer* buffer;
+    Buffer* pTable;
 };
 
 struct MemoryHeap
@@ -18830,19 +18830,19 @@ struct MemoryHeap
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_HashSet_dtor_Namespace(Object* object)
+void Scaleform_HashSet_dtor_Namespace(Scaleform_HashSet* object)
 {
-    if (object->buffer != NULL)
+    if (object->pTable != NULL)
     {
-        uint64_t count = object->buffer->count;
+        uint64_t count = object->pTable->count;
         for (uint64_t i = 0; i <= count; ++i)
         {
-            if (object->buffer->elements[i].unknown000 != -2)
-                object->buffer->elements[i].unknown000 = -2;
+            if (object->pTable->elements[i].unknown000 != -2)
+                object->pTable->elements[i].unknown000 = -2;
         }
-        Buffer* buffer = object->buffer;
+        Buffer* buffer = object->pTable;
         Scaleform_Memory_pGlobalHeap->Free(buffer);
-        object->buffer = NULL;
+        object->pTable = NULL;
     }
 }
 }   // namespace ns_Scaleform_HashSet_dtor_Namespace
@@ -18989,9 +18989,9 @@ struct Buffer
     Element elements[1];
 };
 
-struct Object
+struct Scaleform_HashSetBase
 {
-    Buffer* buffer;
+    Buffer* pTable;
 };
 
 struct MemoryHeap
@@ -19013,19 +19013,19 @@ struct MemoryHeap
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_HashSetBase_dtor_NamespaceInstanceFactory(Object* object)
+void Scaleform_HashSetBase_dtor_NamespaceInstanceFactory(Scaleform_HashSetBase* object)
 {
-    if (object->buffer != NULL)
+    if (object->pTable != NULL)
     {
-        uint64_t count = object->buffer->count;
+        uint64_t count = object->pTable->count;
         for (uint64_t i = 0; i <= count; ++i)
         {
-            if (object->buffer->elements[i].unknown000 != -2)
-                object->buffer->elements[i].unknown000 = -2;
+            if (object->pTable->elements[i].unknown000 != -2)
+                object->pTable->elements[i].unknown000 = -2;
         }
-        Buffer* buffer = object->buffer;
+        Buffer* buffer = object->pTable;
         Scaleform_Memory_pGlobalHeap->Free(buffer);
-        object->buffer = NULL;
+        object->pTable = NULL;
     }
 }
 }   // namespace ns_Scaleform_HashSetBase_dtor_NamespaceInstanceFactory
@@ -19432,9 +19432,9 @@ struct Buffer
     Element elements[1];
 };
 
-struct Object
+struct Scaleform_HashSetUncachedLH
 {
-    Buffer* buffer;
+    Buffer* pTable;
 };
 
 struct MemoryHeap
@@ -19456,19 +19456,19 @@ struct MemoryHeap
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_HashSetUncachedLH_dtor_AS3(Object* object)
+void Scaleform_HashSetUncachedLH_dtor_AS3(Scaleform_HashSetUncachedLH* object)
 {
-    if (object->buffer != NULL)
+    if (object->pTable != NULL)
     {
-        uint64_t count = object->buffer->count;
+        uint64_t count = object->pTable->count;
         for (uint64_t i = 0; i <= count; ++i)
         {
-            if (object->buffer->elements[i].unknown000 != -2)
-                object->buffer->elements[i].unknown000 = -2;
+            if (object->pTable->elements[i].unknown000 != -2)
+                object->pTable->elements[i].unknown000 = -2;
         }
-        Buffer* buffer = object->buffer;
+        Buffer* buffer = object->pTable;
         Scaleform_Memory_pGlobalHeap->Free(buffer);
-        object->buffer = NULL;
+        object->pTable = NULL;
     }
 }
 }   // namespace ns_Scaleform_HashSetUncachedLH_dtor_AS3
@@ -19608,16 +19608,16 @@ struct UnboxArgV0
 {
     ~UnboxArgV0();
 
-    VM& vm;
-    Value& result;
+    VM& Vm;
+    Value& Result;
     R r;
 };
 
 template <>
 UnboxArgV0<double>::~UnboxArgV0()
 {
-    if (!vm.IsException())
-        BoxArgV(result, r);
+    if (!Vm.IsException())
+        BoxArgV(Result, r);
 }
 }
 }
@@ -19687,16 +19687,16 @@ struct UnboxArgV0
 {
     ~UnboxArgV0();
 
-    VM& vm;
-    Value& result;
+    VM& Vm;
+    Value& Result;
     R r;
 };
 
 template <>
 UnboxArgV0<bool>::~UnboxArgV0()
 {
-    if (!vm.IsException())
-        BoxArgV(result, r);
+    if (!Vm.IsException())
+        BoxArgV(Result, r);
 }
 }
 }
@@ -19799,7 +19799,7 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 struct VMState
 {
     char unk00[0xa8];
-    bool exceptionRaised;
+    bool HandleException;
 };
 
 union ValueData
@@ -19814,16 +19814,16 @@ union ValueData
 
 struct Value
 {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     ValueData data;
 
     void SetNumber(double value)
     {
         ValueData temp;
         temp.number = value;
-        flags = (flags & ~0x1bu) | 4;
+        Flags = (Flags & ~0x1bu) | 4;
         data = temp;
     }
 };
@@ -19840,7 +19840,7 @@ template<class T0, class T1>
 class UnboxArgV1_169c60 : public UnboxArgV0_169c60<T0>
 {
 public:
-    T1 a0;
+    T1 r;
     ~UnboxArgV1_169c60();
 };
 
@@ -19848,8 +19848,8 @@ public:
 template<>
 UnboxArgV1_169c60<double, double>::~UnboxArgV1_169c60()
 {
-    if (!this->vm->exceptionRaised)
-        this->result->SetNumber(a0);
+    if (!this->vm->HandleException)
+        this->result->SetNumber(r);
 }
 
 }}}
@@ -19862,7 +19862,7 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 struct VMState
 {
     char unk00[0xa8];
-    bool exceptionRaised;
+    bool HandleException;
 };
 
 union ValueData
@@ -19877,16 +19877,16 @@ union ValueData
 
 struct Value
 {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     ValueData data;
 
     void SetNumber(double value)
     {
         ValueData temp;
         temp.number = value;
-        flags = (flags & ~0x1bu) | 4;
+        Flags = (Flags & ~0x1bu) | 4;
         data = temp;
     }
 };
@@ -19903,7 +19903,7 @@ template<class T0, class T1>
 class UnboxArgV1_169ca0 : public UnboxArgV0_169ca0<T0>
 {
 public:
-    T1 a0;
+    T1 r;
     ~UnboxArgV1_169ca0();
 };
 
@@ -19911,8 +19911,8 @@ public:
 template<>
 UnboxArgV1_169ca0<double, double>::~UnboxArgV1_169ca0()
 {
-    if (!this->vm->exceptionRaised)
-        this->result->SetNumber(a0);
+    if (!this->vm->HandleException)
+        this->result->SetNumber(r);
 }
 
 }}}
@@ -19920,21 +19920,21 @@ UnboxArgV1_169ca0<double, double>::~UnboxArgV1_169ca0()
 
 // @f4 0x142169ce0
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_fl_Array_Value {
-struct Object_169ce0;
+struct Scaleform_GFx_AS3_UnboxArgV1;
 struct VM;
 struct Array;
 
-struct Object_169ce0
+struct Scaleform_GFx_AS3_UnboxArgV1
 {
-    VM* m0;
-    void* m8;
-    Array* m10;
+    VM* Vm;
+    void* Result;
+    Array* r;
 };
 
 struct VM
 {
     uint8_t pad0[0xa8];
-    unsigned char ma8;
+    unsigned char HandleException;
 };
 
 struct Array
@@ -19947,12 +19947,12 @@ extern "C" void* Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void*, void*);
 extern "C" void* Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
 // src: PC_PDB_2019 0x142169ce0
-void Scaleform_GFx_AS3_UnboxArgV1_dtor_Array_Value(Object_169ce0* apArg1)
+void Scaleform_GFx_AS3_UnboxArgV1_dtor_Array_Value(Scaleform_GFx_AS3_UnboxArgV1* apArg1)
 {
-    if (apArg1->m0->ma8 == 0)
+    if (apArg1->Vm->HandleException == 0)
     {
-        void* value4 = apArg1->m8;
-        Array* value3 = apArg1->m10;
+        void* value4 = apArg1->Result;
+        Array* value3 = apArg1->r;
         if (value3 != 0)
         {
             value3->RefCount = (value3->RefCount + 1) & 0x8fbfffff;
@@ -19970,17 +19970,17 @@ void Scaleform_GFx_AS3_UnboxArgV1_dtor_Array_Value(Object_169ce0* apArg1)
             }
         }
     }
-    if (apArg1->m10 != 0)
+    if (apArg1->r != 0)
     {
-        if ((((unsigned __int64)apArg1->m10) & 1) != 0)
+        if ((((unsigned __int64)apArg1->r) & 1) != 0)
         {
-            apArg1->m10 = (Array*)((uint8_t*)apArg1->m10 - 1);
+            apArg1->r = (Array*)((uint8_t*)apArg1->r - 1);
             return;
         }
-        if ((apArg1->m10->RefCount & 0x3fffff) != 0)
+        if ((apArg1->r->RefCount & 0x3fffff) != 0)
         {
-            void* value8 = apArg1->m10;
-            apArg1->m10->RefCount = apArg1->m10->RefCount - 1;
+            void* value8 = apArg1->r;
+            apArg1->r->RefCount = apArg1->r->RefCount - 1;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value8);
             return;
         }
@@ -19990,64 +19990,64 @@ void Scaleform_GFx_AS3_UnboxArgV1_dtor_Array_Value(Object_169ce0* apArg1)
 
 // @f4 0x142169d80
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_Array_long {
-struct Object;
+struct Scaleform_GFx_AS3_UnboxArgV1;
 struct VM;
 struct Array;
 
-struct Object
+struct Scaleform_GFx_AS3_UnboxArgV1
 {
-    VM* m0; // +0x0
-    void* m8; // +0x8
-    Array* m10; // +0x10
+    VM* Vm; // +0x0
+    void* Result; // +0x8
+    Array* r; // +0x10
 };
 
 struct VM
 {
     uint8_t pad0[0xa8];
-    unsigned char ma8; // +0xa8
+    unsigned char HandleException; // +0xa8
 };
 
 struct Array
 {
     uint8_t pad0[0x20];
-    int m20; // +0x20
+    int RefCount; // +0x20
 };
 
 void* Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void*, void*);
 void* Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-void Scaleform_GFx_AS3_UnboxArgV1_dtor_fl_Array_long(Object* apArg1)
+void Scaleform_GFx_AS3_UnboxArgV1_dtor_fl_Array_long(Scaleform_GFx_AS3_UnboxArgV1* apArg1)
 {
-    if (apArg1->m0->ma8 == 0)
+    if (apArg1->Vm->HandleException == 0)
     {
-        void* value4 = apArg1->m8;
-        Array* value3 = apArg1->m10;
-        if ((&apArg1->m10)[0] != 0)
+        void* value4 = apArg1->Result;
+        Array* value3 = apArg1->r;
+        if ((&apArg1->r)[0] != 0)
         {
-            void* value = apArg1->m8;
-            void* value2 = apArg1->m10;
-            apArg1->m10->m20 = (apArg1->m10->m20 + 1) & 0x8fbfffff;
+            void* value = apArg1->Result;
+            void* value2 = apArg1->r;
+            apArg1->r->RefCount = (apArg1->r->RefCount + 1) & 0x8fbfffff;
             value3 = (Array*)value2;
             value4 = value;
         }
         Scaleform_GFx_AS3_Value_AssignUnsafe_Object(value4, value3);
-        if ((value3 != 0 && (((unsigned __int64)value3) & 1) == 0) && (value3->m20 & 0x3fffff) != 0)
+        if ((value3 != 0 && (((unsigned __int64)value3) & 1) == 0) && (value3->RefCount & 0x3fffff) != 0)
         {
-            value3->m20 = value3->m20 - 1;
+            value3->RefCount = value3->RefCount - 1;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value3);
         }
     }
-    if (apArg1->m10 != 0)
+    if (apArg1->r != 0)
     {
-        if ((((unsigned __int64)apArg1->m10) & 1) != 0)
+        if ((((unsigned __int64)apArg1->r) & 1) != 0)
         {
-            apArg1->m10 = (Array*)((uint8_t*)apArg1->m10 - 1);
+            apArg1->r = (Array*)((uint8_t*)apArg1->r - 1);
             return;
         }
-        if ((apArg1->m10->m20 & 0x3fffff) != 0)
+        if ((apArg1->r->RefCount & 0x3fffff) != 0)
         {
-            void* value8 = (&apArg1->m10)[0];
-            apArg1->m10->m20 = apArg1->m10->m20 - 1;
+            void* value8 = (&apArg1->r)[0];
+            apArg1->r->RefCount = apArg1->r->RefCount - 1;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value8);
             return;
         }
@@ -20057,78 +20057,78 @@ void Scaleform_GFx_AS3_UnboxArgV1_dtor_fl_Array_long(Object* apArg1)
 
 // @f4 0x142169e20
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_Class {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
+struct Scaleform_GFx_AS3_UnboxArgV1;
+struct Scaleform_GFx_ASStringNode;
+struct Scaleform_GFx_AS3_VM;
+struct Scaleform_GFx_AS3_Class;
 
-struct Object
+struct Scaleform_GFx_AS3_UnboxArgV1
 {
-    Object3* m0; // +0x0
-    void* m8; // +0x8
-    Object4* m10; // +0x10
-    Object2* m18; // +0x18
+    Scaleform_GFx_AS3_VM* Vm; // +0x0
+    void* Result; // +0x8
+    Scaleform_GFx_AS3_Class* r; // +0x10
+    Scaleform_GFx_ASStringNode* m18; // +0x18
 };
 
-struct Object2
+struct Scaleform_GFx_ASStringNode
 {
     uint8_t pad0[0x18];
-    int m18; // +0x18
+    int RefCount; // +0x18
 };
 
-struct Object3
+struct Scaleform_GFx_AS3_VM
 {
     uint8_t pad0[0xa8];
-    unsigned char ma8; // +0xa8
+    unsigned char HandleException; // +0xa8
 };
 
-struct Object4
+struct Scaleform_GFx_AS3_Class
 {
     uint8_t pad0[0x20];
-    int m20; // +0x20
+    int RefCount; // +0x20
 };
 
 void Scaleform_GFx_AS3_Value_AssignUnsafe_Class(void*, void*);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 void Scaleform_GFx_ASStringNode_ReleaseNode(void*);
 
-void Scaleform_GFx_AS3_UnboxArgV1_dtor_Class(Object* apArg1)
+void Scaleform_GFx_AS3_UnboxArgV1_dtor_Class(Scaleform_GFx_AS3_UnboxArgV1* apArg1)
 {
     void* value = apArg1->m18;
-    if (--apArg1->m18->m18 == 0)
+    if (--apArg1->m18->RefCount == 0)
     {
         Scaleform_GFx_ASStringNode_ReleaseNode(value);
     }
-    if (apArg1->m0->ma8 == 0)
+    if (apArg1->Vm->HandleException == 0)
     {
-        Object4* value5 = apArg1->m10;
-        void* value6 = apArg1->m8;
-        if (apArg1->m10 != 0)
+        Scaleform_GFx_AS3_Class* value5 = apArg1->r;
+        void* value6 = apArg1->Result;
+        if (apArg1->r != 0)
         {
-            void* value3 = apArg1->m8;
-            void* value4 = apArg1->m10;
-            apArg1->m10->m20 = (apArg1->m10->m20 + 1) & 0x8fbfffff;
-            value5 = (Object4*)value4;
+            void* value3 = apArg1->Result;
+            void* value4 = apArg1->r;
+            apArg1->r->RefCount = (apArg1->r->RefCount + 1) & 0x8fbfffff;
+            value5 = (Scaleform_GFx_AS3_Class*)value4;
             value6 = value3;
         }
         Scaleform_GFx_AS3_Value_AssignUnsafe_Class(value6, value5);
-        if ((value5 != 0 && (((unsigned __int64)value5) & 1) == 0) && (value5->m20 & 0x3fffff) != 0)
+        if ((value5 != 0 && (((unsigned __int64)value5) & 1) == 0) && (value5->RefCount & 0x3fffff) != 0)
         {
-            value5->m20 = value5->m20 - 1;
+            value5->RefCount = value5->RefCount - 1;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value5);
         }
     }
-    if (apArg1->m10 != 0)
+    if (apArg1->r != 0)
     {
-        if ((((unsigned __int64)apArg1->m10) & 1) != 0)
+        if ((((unsigned __int64)apArg1->r) & 1) != 0)
         {
-            apArg1->m10 = (Object4*)((uint8_t*)apArg1->m10 - 1);
+            apArg1->r = (Scaleform_GFx_AS3_Class*)((uint8_t*)apArg1->r - 1);
             return;
         }
-        if ((apArg1->m10->m20 & 0x3fffff) != 0)
+        if ((apArg1->r->RefCount & 0x3fffff) != 0)
         {
-            void* value10 = apArg1->m10;
-            apArg1->m10->m20 = apArg1->m10->m20 - 1;
+            void* value10 = apArg1->r;
+            apArg1->r->RefCount = apArg1->r->RefCount - 1;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value10);
             return;
         }
@@ -20172,19 +20172,19 @@ class UnboxArgV1_169f80
 {
 public:
     ~UnboxArgV1_169f80();
-    VM* vm;
-    Value* result;
-    SPtr_169f80<Instances::fl::XML> value;
+    VM* Vm;
+    Value* Result;
+    SPtr_169f80<Instances::fl::XML> r;
     const Value* source;
 };
 
 // src: PC_PDB_2019 0x142169f80
 UnboxArgV1_169f80::~UnboxArgV1_169f80()
 {
-    if (vm->HandleException == 0)
+    if (Vm->HandleException == 0)
     {
-        Value* resultValue = result;
-        Instances::fl::XML* object = value.pObject;
+        Value* resultValue = Result;
+        Instances::fl::XML* object = r.pObject;
         if (object != 0)
         {
             object->RefCount = (object->RefCount + 1) & 0x8fbfffff;
@@ -20202,12 +20202,12 @@ UnboxArgV1_169f80::~UnboxArgV1_169f80()
             }
         }
     }
-    Instances::fl::XML* old = value.pObject;
+    Instances::fl::XML* old = r.pObject;
     if (old != 0)
     {
         if ((((uintptr_t)old) & 1) != 0)
         {
-            value.pObject = (Instances::fl::XML*)((uint8_t*)old - 1);
+            r.pObject = (Instances::fl::XML*)((uint8_t*)old - 1);
             return;
         }
         if ((old->RefCount & 0x3fffff) != 0)
@@ -20227,30 +20227,30 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_ASString {
 struct VM
 {
     uint8_t unk00[0xa8];
-    uint8_t flagA8;
+    uint8_t HandleException;
 };
 
-struct Holder
+struct Scaleform_GFx_AS3_UnboxArgV1
 {
-    VM* owner;
-    void* context;
-    ASStringNode* second;
+    VM* Vm;
+    void* Result;
+    ASStringNode* r;
     ASStringNode* first;
 };
 
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* item);
 extern "C" void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* context, void* key);
 
-void Scaleform_GFx_AS3_UnboxArgV1_dtor_ASString(Holder* holder)
+void Scaleform_GFx_AS3_UnboxArgV1_dtor_ASString(Scaleform_GFx_AS3_UnboxArgV1* holder)
 {
     ASStringNode* first = holder->first;
     if (--first->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(first);
 
-    if (holder->owner->flagA8 == 0)
-        Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(holder->context, &holder->second);
+    if (holder->Vm->HandleException == 0)
+        Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(holder->Result, &holder->r);
 
-    ASStringNode* second = holder->second;
+    ASStringNode* second = holder->r;
     if (--second->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(second);
 }
@@ -20261,27 +20261,27 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_ASString_Value {
 struct VM
 {
     uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
+    uint8_t HandleException;
 };
 
 
-struct Object
+struct Scaleform_GFx_AS3_UnboxArgV1
 {
-    VM* unknown000;
-    void* unknown008;
-    ASStringNode* unknown010;
+    VM* Vm;
+    void* Result;
+    ASStringNode* r;
 };
 
 void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* object, ASStringNode** counter);
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* counter);
 
-void Scaleform_GFx_AS3_UnboxArgV1_dtor_ASString_Value(Object* object)
+void Scaleform_GFx_AS3_UnboxArgV1_dtor_ASString_Value(Scaleform_GFx_AS3_UnboxArgV1* object)
 {
-    if (object->unknown000->unknown0a8 == 0)
+    if (object->Vm->HandleException == 0)
     {
-        Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(object->unknown008, &object->unknown010);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(object->Result, &object->r);
     }
-    ASStringNode* counter = object->unknown010;
+    ASStringNode* counter = object->r;
     if (--counter->RefCount == 0)
     {
         Scaleform_GFx_ASStringNode_ReleaseNode(counter);
@@ -20291,36 +20291,36 @@ void Scaleform_GFx_AS3_UnboxArgV1_dtor_ASString_Value(Object* object)
 
 // @f4 0x14216a150
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_ASString_long_dtor {
-struct Source
+struct Scaleform_GFx_AS3_VM
 {
     uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
+    uint8_t HandleException;
 };
 
-struct Counter
+struct Scaleform_GFx_ASStringNode
 {
     uint8_t unknown000[0x18];
-    uint32_t unknown018;
+    uint32_t RefCount;
 };
 
-struct Object
+struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_ASString_long
 {
-    Source* unknown000;
-    void* unknown008;
-    Counter* unknown010;
+    Scaleform_GFx_AS3_VM* Vm;
+    void* Result;
+    Scaleform_GFx_ASStringNode* r;
 };
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* object, Counter** counter);
-void Scaleform_GFx_ASStringNode_ReleaseNode(Counter* counter);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* object, Scaleform_GFx_ASStringNode** counter);
+void Scaleform_GFx_ASStringNode_ReleaseNode(Scaleform_GFx_ASStringNode* counter);
 
-void Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_ASString_long_dtor(Object* object)
+void Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_ASString_long_dtor(Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_ASString_long* object)
 {
-    if (object->unknown000->unknown0a8 == 0)
+    if (object->Vm->HandleException == 0)
     {
-        Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(object->unknown008, &object->unknown010);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(object->Result, &object->r);
     }
-    Counter* counter = object->unknown010;
-    if (--counter->unknown018 == 0)
+    Scaleform_GFx_ASStringNode* counter = object->r;
+    if (--counter->RefCount == 0)
     {
         Scaleform_GFx_ASStringNode_ReleaseNode(counter);
     }
@@ -20334,7 +20334,7 @@ void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted*);
 
 struct VM {
     uint8_t unk00[0xa8];
-    uint8_t flagA8;
+    uint8_t HandleException;
 };
 
 struct VU {
@@ -20343,33 +20343,33 @@ struct VU {
 };
 
 struct Value {
-    uint32_t flags;
+    uint32_t Flags;
     uint8_t unk04[0xc];
-    VU payload;
+    VU value;
 };
 
-struct Context {
-    VM* observed;
-    Value* target;
-    uint8_t byte10;
+struct Scaleform_GFx_AS3_UnboxArgV1_bool_Scaleform_GFx_ASString_ptr {
+    VM* Vm;
+    Value* Result;
+    uint8_t r;
     uint8_t unk11[7];
     ASStringNode* refObj;
 };
 
-void Scaleform_GFx_AS3_UnboxArgV1_bool_Scaleform_GFx_ASString_dtor(Context* context)
+void Scaleform_GFx_AS3_UnboxArgV1_bool_Scaleform_GFx_ASString_dtor(Scaleform_GFx_AS3_UnboxArgV1_bool_Scaleform_GFx_ASString_ptr* context)
 {
     ASStringNode* ref = context->refObj;
     if (--ref->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefCounted*)ref);
 
-    if (context->observed->flagA8 == 0)
+    if (context->Vm->HandleException == 0)
     {
-        Value* target = context->target;
-        uint8_t first = context->byte10;
-        target->flags = (target->flags & 0xffffffe1u) | 1u;
+        Value* target = context->Result;
+        uint8_t first = context->r;
+        target->Flags = (target->Flags & 0xffffffe1u) | 1u;
         VU payload;
         payload.first = first;
-        target->payload = payload;
+        target->value = payload;
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_bool_Scaleform_GFx_ASString_dtor
@@ -20385,7 +20385,7 @@ struct ValueUnion {
     void *second;
 };
 struct Value {
-    unsigned int Flags; int pad; unsigned long long Bits; ValueUnion value;
+    unsigned int Flags; int pad; unsigned long long Bonus; ValueUnion value;
     void SetBool(bool b)
     {
         Flags = (Flags & ~0x1eu) | 1;
@@ -20397,8 +20397,8 @@ struct VM {
     bool HandleException;
 };
 struct UnboxArgV1Bool {
-    VM *vm;
-    Value *result;
+    VM *Vm;
+    Value *Result;
     bool r;
 };
 } } }
@@ -20406,8 +20406,8 @@ using namespace Scaleform::GFx::AS3;
 
 void Scaleform_GFx_AS3_UnboxArgV1_bool_Scaleform_GFx_AS3_Value_dtor(UnboxArgV1Bool *self)
 {
-    if (!self->vm->HandleException) {
-        Value *out = self->result;
+    if (!self->Vm->HandleException) {
+        Value *out = self->Result;
         bool converted = self->r;
         out->SetBool(converted);
     }
@@ -20425,7 +20425,7 @@ struct ValueUnion {
     void *second;
 };
 struct Value {
-    unsigned int Flags; int pad; unsigned long long Bits; ValueUnion value;
+    unsigned int Flags; int pad; unsigned long long Bonus; ValueUnion value;
     void SetBool(bool b)
     {
         Flags = (Flags & ~0x1eu) | 1;
@@ -20437,8 +20437,8 @@ struct VM {
     bool HandleException;
 };
 struct UnboxArgV1Bool {
-    VM *vm;
-    Value *result;
+    VM *Vm;
+    Value *Result;
     bool r;
 };
 } } }
@@ -20446,8 +20446,8 @@ using namespace Scaleform::GFx::AS3;
 
 void Scaleform_GFx_AS3_UnboxArgV1_bool_double_dtor(UnboxArgV1Bool *self)
 {
-    if (!self->vm->HandleException) {
-        Value *out = self->result;
+    if (!self->Vm->HandleException) {
+        Value *out = self->Result;
         bool converted = self->r;
         out->SetBool(converted);
     }
@@ -20922,7 +20922,7 @@ extern char Scaleform_GFx_AS3_Instances_fl_XMLElement_CallBack_vftable;
 
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* object);
 
-struct RefCounted {
+struct Scaleform_GFx_AS3_RefCountBaseGC_328 {
     uint32_t unk00;
     uint32_t unk04;
     uint32_t unk08;
@@ -20931,7 +20931,7 @@ struct RefCounted {
     uint32_t unk14;
     uint32_t unk18;
     uint32_t unk1c;
-    uint32_t flags;
+    uint32_t RefCount;
 };
 
 struct AttrGetFirst {
@@ -20953,11 +20953,11 @@ void Scaleform_GFx_AS3_Instances_fl_AttrGetFirst_dtor(AttrGetFirst* self)
         }
         else
         {
-            RefCounted* obj = (RefCounted*)ref;
-            uint32_t flags = obj->flags;
+            Scaleform_GFx_AS3_RefCountBaseGC_328* obj = (Scaleform_GFx_AS3_RefCountBaseGC_328*)ref;
+            uint32_t flags = obj->RefCount;
             if ((flags & 0x3fffff) != 0)
             {
-                obj->flags = flags - 1;
+                obj->RefCount = flags - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
             }
         }
@@ -21152,7 +21152,7 @@ struct RefCounted
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t refCount;
+    uint32_t RefCount;
     uint32_t unk24;
     uint64_t unk28;
     uint64_t unk30;
@@ -21187,10 +21187,10 @@ void Scaleform_GFx_AS3_Instances_CheckTypeTF_dtor(CheckTypeTF* object)
         }
 
         RefCounted* ref = (RefCounted*)handle;
-        uint32_t count = ref->refCount;
+        uint32_t count = ref->RefCount;
         if ((count & 0x3fffff) != 0)
         {
-            ref->refCount = count - 1;
+            ref->RefCount = count - 1;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(ref);
         }
     }
@@ -21206,7 +21206,7 @@ extern char Scaleform_GFx_AS3_Instances_fl_XMLElement_CallBack_vftable;
 
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* object);
 
-struct RefCounted {
+struct Scaleform_GFx_AS3_RefCountBaseGC_328 {
     uint32_t unk00;
     uint32_t unk04;
     uint32_t unk08;
@@ -21215,7 +21215,7 @@ struct RefCounted {
     uint32_t unk14;
     uint32_t unk18;
     uint32_t unk1c;
-    uint32_t flags;
+    uint32_t RefCount;
 };
 
 struct ChildGetFirst {
@@ -21237,11 +21237,11 @@ void Scaleform_GFx_AS3_Instances_fl_ChildGetFirst_dtor(ChildGetFirst* self)
         }
         else
         {
-            RefCounted* obj = (RefCounted*)ref;
-            uint32_t flags = obj->flags;
+            Scaleform_GFx_AS3_RefCountBaseGC_328* obj = (Scaleform_GFx_AS3_RefCountBaseGC_328*)ref;
+            uint32_t flags = obj->RefCount;
             if ((flags & 0x3fffff) != 0)
             {
-                obj->flags = flags - 1;
+                obj->RefCount = flags - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
             }
         }
@@ -21536,7 +21536,7 @@ struct RefBlock
     long refCount;
 };
 
-struct SharedBlock
+struct Scaleform_GFx_AS3_RefCountBaseGC_328
 {
     uint32_t unk00;
     uint32_t unk04;
@@ -21546,7 +21546,7 @@ struct SharedBlock
     uint32_t unk14;
     uint32_t unk18;
     uint32_t unk1c;
-    uint32_t flags;
+    uint32_t RefCount;
 };
 
 struct Domain
@@ -21577,11 +21577,11 @@ void Scaleform_GFx_AS3_Instances_fl_Domain_dtor(Domain* object)
             return;
         }
 
-        SharedBlock* block = (SharedBlock*)handle;
-        uint32_t flags = block->flags;
+        Scaleform_GFx_AS3_RefCountBaseGC_328* block = (Scaleform_GFx_AS3_RefCountBaseGC_328*)handle;
+        uint32_t flags = block->RefCount;
         if ((flags & 0x3fffff) != 0)
         {
-            block->flags = flags - 1;
+            block->RefCount = flags - 1;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(block);
         }
     }
@@ -21675,7 +21675,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_Error_dtor {
 struct ASStringNode
 {
     char pad00[0x18];
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
@@ -21692,12 +21692,12 @@ void Scaleform_GFx_AS3_Instance_dtor(Error* holder);
 void Scaleform_GFx_AS3_Instances_fl_Error_dtor(Error* holder)
 {
     auto first2 = holder->name;
-    if (--first2->refCount == 0)
+    if (--first2->RefCount == 0)
     {
         Scaleform_GFx_ASStringNode_ReleaseNode(first2);
     }
     auto second2 = holder->message;
-    if (--second2->refCount == 0)
+    if (--second2->RefCount == 0)
     {
         Scaleform_GFx_ASStringNode_ReleaseNode(second2);
     }

@@ -117,8 +117,8 @@ namespace InventoryInterface {
     public:
         // src: PC_PDB_2019 (bound name)
         ~Handle();
-        bool operator==(const Handle& other) const { return id == other.id; }
-        unsigned int id;
+        bool operator==(const Handle& other) const { return uiID == other.uiID; }
+        unsigned int uiID;
     };
 }
 
@@ -168,7 +168,7 @@ public:
     TBO_InstanceData* GetInstanceData(unsigned int stack) const;
     int GetInventoryValue(unsigned int stack, bool scaled) const;
 
-    TESForm* object;
+    TESForm* pObject;
 };
 // The inventories of all objects.  src: PC_PDB_2019 (class name)
 class BGSInventoryInterface {
@@ -189,7 +189,7 @@ public:
 // The weight of one stack of an item.  src: reasoned
 inline float GetStackWeight(const BGSInventoryItem& item, unsigned int stack)
 {
-    TESForm* object = item.object;
+    TESForm* object = item.pObject;
     return TESWeightForm::GetFormWeight(object, item.GetInstanceData(stack));
 }
 
@@ -217,7 +217,7 @@ protected:
 // The lambda of ContainerMenu::TakeAllItems that takes one collected entry, written as a class named after its type
 // (lambda types cannot be named).  src: PC_PDB_2019 (class name)
 struct _lambda_22f1914c3f3dfb16fe491be57ef60eec_ {
-    ContainerMenu* menu;
+    ContainerMenu* __this;
     // _lambda_22f1914c3f3dfb16fe491be57ef60eec_::operator()  // src: PC_PDB_2019 0x141266fb0
     BSContainer::ForEachResult ContainerMenu_lambda_22f1914c_operator_call(const InventoryUserUIInterfaceEntry& entry) const;
 };
@@ -229,13 +229,13 @@ BSContainer::ForEachResult _lambda_22f1914c3f3dfb16fe491be57ef60eec_::ContainerM
     const InventoryUserUIInterfaceEntry& arEntry) const
 {
     BSContainer::ForEachResult eresult = BSContainer::kContinue;
-    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry.hInvHandle.id);
-    if (item && !menu->IsPlantedExplosiveWeapon(*item, arEntry.GetFirstStack())) {
+    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry.hInvHandle.uiID);
+    if (item && !__this->IsPlantedExplosiveWeapon(*item, arEntry.GetFirstStack())) {
         float fweight = GetStackWeight(*item, arEntry.GetFirstStack());
         fweight = fweight > 0.0f ? fweight : 0.0f;
         unsigned int value = item->GetInventoryValue(arEntry.GetFirstStack(), false);
         if (fPackratRatio.uValue.f == FLT_MAX || !(fweight > 0.0f) || float(value) / fweight > fPackratRatio.uValue.f) {
-            ContainerMenu::TRANSFER_RESULT transfer = menu->TransferItem(arEntry, unsigned int(-1), true);
+            ContainerMenu::TRANSFER_RESULT transfer = __this->TransferItem(arEntry, unsigned int(-1), true);
             if (transfer == ContainerMenu::kTransferFailed || transfer == ContainerMenu::kTransferTooHeavy) {
                 eresult = BSContainer::kStop;
             }

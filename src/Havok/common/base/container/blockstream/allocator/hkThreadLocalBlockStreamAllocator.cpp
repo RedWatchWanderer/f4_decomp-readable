@@ -21,23 +21,23 @@ struct hkBlockStreamAllocator
 struct hkThreadLocalBlockStreamAllocator
 {
     void* unk00;
-    hkBlockStreamAllocator* allocator;
-    int32_t count;
+    hkBlockStreamAllocator* m_blockStreamAllocator;
+    int32_t m_numFreeBlocks;
     void* objects[6];
     void* blockAlloc();
 };
 
 void* hkThreadLocalBlockStreamAllocator::blockAlloc()
 {
-    int32_t count = this->count;
+    int32_t count = this->m_numFreeBlocks;
     if (count > 0)
     {
         --count;
-        this->count = count;
+        this->m_numFreeBlocks = count;
         return objects[count];
     }
-    allocator->blockAllocBatch(objects, 6);
-    this->count = 5;
+    m_blockStreamAllocator->blockAllocBatch(objects, 6);
+    this->m_numFreeBlocks = 5;
     return objects[5];
 }
 }   // namespace ns_hkThreadLocalBlockStreamAllocator_blockAlloc
@@ -54,22 +54,22 @@ struct CallbackOwner {
 
 struct ItemBatch {
     uint64_t unk00;
-    CallbackOwner* owner;
-    int32_t count;
+    CallbackOwner* m_blockStreamAllocator;
+    int32_t m_numFreeBlocks;
     uint32_t unk14;
-    void* items[8];
+    void* m_freeBlocks[8];
 };
 
 void hkThreadLocalBlockStreamAllocator_blockFree(ItemBatch* batch, void* value)
 {
-    batch->items[batch->count++] = value;
-    int32_t count = batch->count;
+    batch->m_freeBlocks[batch->m_numFreeBlocks++] = value;
+    int32_t count = batch->m_numFreeBlocks;
     if (count < 8)
         return;
-    CallbackOwner* owner = batch->owner;
+    CallbackOwner* owner = batch->m_blockStreamAllocator;
     int32_t remaining = count - 6;
-    owner->blockFreeBatch(&batch->items[remaining], 6);
-    batch->count = remaining;
+    owner->blockFreeBatch(&batch->m_freeBlocks[remaining], 6);
+    batch->m_numFreeBlocks = remaining;
 }
 
 // @f4 0x141764e60  Havok/common/base/container/blockstream/allocator/hkThreadLocalBlockStreamAllocator.cpp:101
@@ -128,7 +128,7 @@ struct hkThreadLocalBlockStreamAllocator
     hkBlockStreamAllocator* m_blockStreamAllocator; // +0x8
     int m_numFreeBlocks; // +0x10
     uint8_t pad14[0x4];
-    unsigned char m18; // +0x18
+    unsigned char m_freeBlocks[0x40]; // +0x18
     void clear();
 };
 
@@ -147,7 +147,7 @@ void hkThreadLocalBlockStreamAllocator::clear()
 {
     if (m_numFreeBlocks != 0)
     {
-        m_blockStreamAllocator->blockFreeBatch(&m18, m_numFreeBlocks);
+        m_blockStreamAllocator->blockFreeBatch(m_freeBlocks, m_numFreeBlocks);
         m_numFreeBlocks = 0;
     }
 }

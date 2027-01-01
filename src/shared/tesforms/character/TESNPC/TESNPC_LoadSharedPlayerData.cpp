@@ -39,14 +39,14 @@ namespace BSStreamer
             char* pDest = reinterpret_cast<char*>(&arValue);
             for (unsigned int i = 1; i <= sizeof(T); ++i)
             {
-                pDest[i - 1] = *pCursor;
-                ++pCursor;
+                pDest[i - 1] = *pLoc;
+                ++pLoc;
             }
         }
 
-        uint64_t unk00;
+        uint64_t BufferA;
         uint64_t unk08;
-        mutable const char* pCursor;
+        mutable const char* pLoc;
         uint64_t unk18;
     };
 
@@ -66,10 +66,10 @@ namespace BSStreamer
         }
 
         ScrapStreamer Streamer;
-        uint64_t unk20;
+        uint64_t Files_FileA_pBuffer;
         uint64_t unk28;
         uint64_t unk30;
-        uint64_t unk38;
+        uint64_t Files_SmallFileA_pBuffer;
         uint64_t unk40;
         uint64_t unk48;
         bool bMissingFiles;
@@ -83,12 +83,12 @@ namespace BGSCharacterMorph
 {
     struct Transform
     {
-        Transform() : Position(NiPoint3::ZERO), Rotation(NiPoint3::ZERO), Scale(NiPoint3::ZERO) {}
+        Transform() : kPosition(NiPoint3::ZERO), kRotation(NiPoint3::ZERO), kScale(NiPoint3::ZERO) {}
         void LoadFrom(const BSStreamer::ScrapStreamer& arStreamer);
 
-        NiPoint3 Position;
-        NiPoint3 Rotation;
-        NiPoint3 Scale;
+        NiPoint3 kPosition;
+        NiPoint3 kRotation;
+        NiPoint3 kScale;
     };
 }
 
@@ -269,7 +269,7 @@ struct FaceRelatedData
 class TESRace : public TESForm
 {
 public:
-    uint64_t unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8, unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178, unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8, unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238, unk240, unk248, unk250, unk258, unk260, unk268, unk270, unk278, unk280, unk288, unk290, unk298, unk2a0, unk2a8, unk2b0, unk2b8, unk2c0, unk2c8, unk2d0, unk2d8, unk2e0, unk2e8, unk2f0, unk2f8, unk300, unk308, unk310, unk318, unk320, unk328, unk330, unk338, unk340, unk348, unk350, unk358, unk360, unk368, unk370, unk378, unk380, unk388, unk390, unk398, unk3a0, unk3a8, unk3b0, unk3b8, unk3c0, unk3c8, unk3d0, unk3d8, unk3e0, unk3e8, unk3f0, unk3f8, unk400, unk408, unk410, unk418, unk420, unk428, unk430, unk438, unk440, unk448, unk450, unk458, unk460, unk468, unk470, unk478, unk480, unk488, unk490, unk498, unk4a0, unk4a8, unk4b0, unk4b8, unk4c0, unk4c8, unk4d0, unk4d8, unk4e0, unk4e8, unk4f0, unk4f8, unk500, unk508, unk510, unk518, unk520, unk528, unk530, unk538, unk540, unk548, unk550, unk558, unk560, unk568, unk570, unk578, unk580, unk588, unk590, unk598, unk5a0, unk5a8, unk5b0, unk5b8, unk5c0, unk5c8, unk5d0, unk5d8, unk5e0, unk5e8, unk5f0, unk5f8, unk600, unk608, unk610, unk618, unk620, unk628, unk630, unk638, unk640, unk648, unk650, unk658, unk660, unk668, unk670, unk678, unk680, unk688, unk690;
+    uint64_t unk020, strFullName, unk030, unk038, unk040, unk048, pSpellData, unk058, pFormSkin, unk068, unk070, unk078, unk080, pKeywordsA, unk090, unk098, spAttackDataMap, unk0a8, pProperties, unk0b8, unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178, Data_fHeight, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8, unk1e0, unk1e8, unk1f0, unk1f8, unk200, Data_pOnCrippleExplosion, Data_pOnCrippleGenericDebris, Data_pOnCrippleImpactDataSet, unk220, Data_pDismemberExplosion, Data_pDismemberGenericDebris, Data_pDismemberImpactDataSet, unk240, Data_pExplosion, Data_pExplosionGenericDebris, Data_pExplosionImpactDataSet, unk260, Data_pSubsegmentExplosion, unk270, unk278, unk280, unk288, unk290, unk298, unk2a0, unk2a8, unk2b0, unk2b8, unk2c0, unk2c8, unk2d0, unk2d8, unk2e0, unk2e8, unk2f0, unk2f8, unk300, unk308, unk310, unk318, unk320, unk328, unk330, unk338, unk340, unk348, unk350, unk358, unk360, unk368, unk370, pBodyPartData, SoundTagComponent, unk388, AttachParents_pArray, unk398, cFormEditorID, pBloodImpactMaterial, pDismemberBlood, pMeatCapTextureSet, pMeatCollarTextureSet, pCorpseOpenSound, pCorpseCloseSound, unk3d8, unk3e0, unk3e8, unk3f0, unk3f8, unk400, unk408, unk410, unk418, unk420, unk428, unk430, unk438, unk440, unk448, unk450, unk458, unk460, unk468, unk470, unk478, unk480, unk488, unk490, unk498, unk4a0, unk4a8, unk4b0, unk4b8, unk4c0, unk4c8, unk4d0, unk4d8, unk4e0, unk4e8, unk4f0, unk4f8, unk500, unk508, unk510, unk518, unk520, unk528, unk530, unk538, unk540, unk548, unk550, unk558, unk560, unk568, unk570, unk578, unk580, unk588, unk590, unk598, unk5a0, unk5a8, unk5b0, unk5b8, unk5c0, unk5c8, unk5d0, EquipSlotArray_pBuffer, unk5e0, unk5e8, unk5f0, pUnarmedWeapon, pMorphRace, pArmorParentRace, pDialogueQuest, SpeedOverrideA_pBuffer, unk620, unk628, pPhonemeTargetsA_pBuffer, unk638, unk640, unk648, unk650, unk658, MorphSliders_pTerminator, unk668, MorphSliders_pTable, unk678, unk680, unk688, unk690;
     FaceRelatedData* pFaceRelatedData[SEX_COUNT];
 
     // Q14: stand-in accessor for the tint template of one sex
@@ -295,10 +295,10 @@ class TESNPC : public TESForm
 public:
     struct HeadRelatedData
     {
-        HeadRelatedData() : pHairColor(0), unk08(0), pFaceDetails(0) {}
+        HeadRelatedData() : pHairColor(0), pFacialHairColor(0), pFaceDetails(0) {}
 
         BGSColorForm* pHairColor;
-        uint64_t unk08;
+        uint64_t pFacialHairColor;
         BGSTextureSet* pFaceDetails;
     };
 
@@ -306,18 +306,18 @@ public:
     void ClearHeadParts();
     void LoadSharedPlayerData(const BSStreamer::BGSFormStreamer& arStreamer);
 
-    uint64_t unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060;
+    uint64_t unk020, unk028, unk030, ObjectTemplate_ItemA_pBuffer, unk040, unk048, unk050, PreviewTransform_pTransform, SoundTagComponent;
     TESActorBaseData kActorBaseData;                                                       // 068
-    uint64_t unk070, unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8, unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178, unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0;
+    uint64_t unk070, unk078, unk080, pDeathItem, pVoiceType, pBaseTemplateForm, ppTemplateFormA, pLegendChance, pLegendTemplate, FactionsA_pBuffer, unk0c0, unk0c8, unk0d0, pContainerObjectsA, unk0e0, unk0e8, pSpellData, unk0f8, unk100, unk108, AIPackList_listPackages_m_item, AIPackList_listPackages_m_pkNext, unk120, strFullName, unk130, unk138, pData, unk148, pFormSkin, unk158, unk160, pKeywordsA, unk170, unk178, spAttackDataMap, unk188, pPerksA, unk198, unk1a0, pProperties, unk1b0;
     TESRace* pFormRace;                                                                    // 1b8
-    uint64_t unk1c0, unk1c8, unk1d0, unk1d8, unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238, unk240;
+    uint64_t unk1c0, pSpectatorOverRidePackList, pObserveCorpseOverRidePackList, pGuardWarnOverRidePackList, pEnterCombatOverRidePackList, pFollowerCommandPackList, pElevatorOverRidePackList, unk1f8, pForcedType, unk208, pTerminal, unk218, unk220, AttachParents_pArray, unk230, data, pCl;
     HeadRelatedData* pHeadRelatedData;                                                     // 248
-    uint64_t unk250, unk258, unk260, unk268, unk270;
+    uint64_t pGiftFilter, pCombatStyle, unk260, pOriginalRace, pFaceNPC;
     NiPoint3 MorphWeight;                                                                  // 278
     float fHeight;                                                                         // 284
     float fHeightMax;                                                                      // 288
     uint32_t unk28c;
-    uint64_t unk290, unk298, unk2a0, unk2a8, unk2b0, unk2b8, unk2c0, unk2c8;
+    uint64_t unk290, ShortName, pFarSkin, pPowerArmorFurn, pDefOutfit, pSleepOutfit, pDefaultPackList, pCrimeFaction;
     BGSHeadPart** pHeadPartsA;                                                             // 2d0
     BSTArray<float, BSTArrayHeapAllocator>* pMorphRegionSliderValuesA;                     // 2d8
     BSTHashMap<unsigned int, BGSCharacterMorph::Transform, BSTDefaultScatterTable>* pFacialBoneRegionSliderValues;   // 2e0

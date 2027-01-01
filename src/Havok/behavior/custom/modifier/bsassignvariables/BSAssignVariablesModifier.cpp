@@ -84,7 +84,7 @@ namespace ns_BSAssignVariablesModifier_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141f5cf00 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkFinishLoadedObjectFlag { public: int unk00; };
+class hkFinishLoadedObjectFlag { public: int m_finishing; };
 
 class hkbNode
 {
@@ -160,7 +160,7 @@ public:
 BSAssignVariablesModifier::BSAssignVariablesModifier(hkFinishLoadedObjectFlag aFlag)
     : hkbModifier(aFlag)
 {
-    if (aFlag.unk00) {
+    if (aFlag.m_finishing) {
         *(uint8_t*)((uint8_t*)this + 0x43) = (uint8_t)0x7d;
     }
 }

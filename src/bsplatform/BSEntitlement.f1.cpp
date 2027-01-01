@@ -391,60 +391,60 @@ struct Context
 
 struct FixedString
 {
-    char* data;
-    char* end;
+    char* m_dynamicBuffer__Myfirst;
+    char* m_dynamicBuffer__Mylast;
     union
     {
         char* storage;
         char* volatile storageForCompare;
     };
-    uint64_t length;
-    char buffer[128];
+    uint64_t m_length;
+    char m_buffer[128];
 
     void MoveFrom(FixedString& other)
     {
-        length = 0;
-        buffer[0] = '\0';
-        char* oldData = data;
-        end = oldData;
+        m_length = 0;
+        m_buffer[0] = '\0';
+        char* oldData = m_dynamicBuffer__Myfirst;
+        m_dynamicBuffer__Mylast = oldData;
 
         char* otherStorage = other.storageForCompare;
-        if (otherStorage != other.data)
+        if (otherStorage != other.m_dynamicBuffer__Myfirst)
         {
             if (this != &other)
             {
                 if (oldData)
                 {
                     bnet_impl_detail_ToValue_ctor_helper(oldData);
-                    data = nullptr;
-                    end = nullptr;
+                    m_dynamicBuffer__Myfirst = nullptr;
+                    m_dynamicBuffer__Mylast = nullptr;
                     storage = nullptr;
                 }
 
-                data = other.data;
-                end = other.end;
+                m_dynamicBuffer__Myfirst = other.m_dynamicBuffer__Myfirst;
+                m_dynamicBuffer__Mylast = other.m_dynamicBuffer__Mylast;
                 storage = other.storage;
-                other.data = nullptr;
-                other.end = nullptr;
+                other.m_dynamicBuffer__Myfirst = nullptr;
+                other.m_dynamicBuffer__Mylast = nullptr;
                 other.storage = nullptr;
             }
 
-            length = other.length;
+            m_length = other.m_length;
         }
         else
         {
-            auto t1 = other.buffer;
-            bnet_impl_detail_FixedString_Append_128_uint64(this, t1, (other.length));
+            auto t1 = other.m_buffer;
+            bnet_impl_detail_FixedString_Append_128_uint64(this, t1, (other.m_length));
         }
 
-        other.length = 0;
-        other.buffer[0] = '\0';
-        other.end = other.data;
+        other.m_length = 0;
+        other.m_buffer[0] = '\0';
+        other.m_dynamicBuffer__Mylast = other.m_dynamicBuffer__Myfirst;
     }
 
     ~FixedString() throw()
     {
-        char* allocated = data;
+        char* allocated = m_dynamicBuffer__Myfirst;
         if (allocated != nullptr)
             bnet_impl_detail_ToValue_ctor_helper(allocated);
     }
@@ -863,23 +863,23 @@ template <class T, class Allocator>
 class vector
 {
 public:
-    vector() : first(0), capacityEnd(0) {}
+    vector() : _Myfirst(0), _Myend(0) {}
 
     ~vector()
     {
-        if (first)
-            bnet_impl_detail_ToValue_ctor_helper(first);
+        if (_Myfirst)
+            bnet_impl_detail_ToValue_ctor_helper(_Myfirst);
     }
 
     vector& operator=(vector&& other);
 
-    bool HasStorage() const { return capacityEnd - first != 0; }
-    void clear() { last = first; }
+    bool HasStorage() const { return _Myend - _Myfirst != 0; }
+    void clear() { _Mylast = _Myfirst; }
 
 private:
-    T* first;
-    T* last;
-    T* capacityEnd;
+    T* _Myfirst;
+    T* _Mylast;
+    T* _Myend;
 };
 }
 
@@ -900,7 +900,7 @@ public:
     __forceinline void Swap(FixedString& other)
     {
         FixedString temporary(static_cast<FixedString&&>(*this));
-        const unsigned __int64 savedLength = temporary.length;
+        const unsigned __int64 savedLength = temporary.m_length;
 
         Clear();
         MoveFrom(other);
@@ -910,11 +910,11 @@ public:
         if (temporary.storage.HasStorage())
         {
             other.storage = static_cast<std::vector<T, Allocator>&&>(temporary.storage);
-            other.length = temporary.length;
+            other.m_length = temporary.m_length;
         }
         else
         {
-            other.Append(temporary.local, savedLength);
+            other.Append(temporary.m_buffer, savedLength);
         }
     }
 
@@ -923,8 +923,8 @@ private:
 
     void Clear()
     {
-        length = 0;
-        local[0] = 0;
+        m_length = 0;
+        m_buffer[0] = 0;
         storage.clear();
     }
 
@@ -933,17 +933,17 @@ private:
         if (other.storage.HasStorage())
         {
             storage = static_cast<std::vector<T, Allocator>&&>(other.storage);
-            length = other.length;
+            m_length = other.m_length;
         }
         else
         {
-            Append(other.local, other.length);
+            Append(other.m_buffer, other.m_length);
         }
     }
 
     std::vector<T, Allocator> storage;
-    unsigned __int64 length;
-    T local[Capacity];
+    unsigned __int64 m_length;
+    T m_buffer[Capacity];
 };
 }
 }

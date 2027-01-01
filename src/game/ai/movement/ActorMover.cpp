@@ -103,14 +103,14 @@ struct MaskResponder14b5 {
 
 struct FlagHolder14b5 {
     unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int ActorMover_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
+        MaskResponder14b5* responder = self->__this;
         unsigned char* flags = self->flags;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
@@ -132,15 +132,15 @@ struct Checker {
 
 // A callback's captured state: where the combined answer goes, and the checker.  src: reasoned name
 struct CheckAll {
-    bool* result;
-    Checker* checker;
+    bool* bres;
+    Checker* __this;
 };
 
 // Folds the checker's answer for the item into the result; always continues.
 int ActorMover_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* item)
 {
     if (item)
-        *state->result &= state->checker->Check(item);
+        *state->bres &= state->__this->Check(item);
     return 1;
 }
 
@@ -177,7 +177,7 @@ void ActorMover::ActorMover_dtor()
 // @f4 0x140f1ed70  game/ai/movement/ActorMover.cpp:100
 namespace ns_ActorMover_SetGoal_BSTSmartPointer {
 struct ActorMover;
-struct Object2;
+struct BSTSmartPointer_MovementControllerNPC;
 struct MovementControllerNPC;
 struct IMovementSetGoal;
 
@@ -189,9 +189,9 @@ struct ActorMover
     uint8_t ActorMover_SetGoal_BSTSmartPointer(void* apArg2);
 };
 
-struct Object2
+struct BSTSmartPointer_MovementControllerNPC
 {
-    MovementControllerNPC* m0;
+    MovementControllerNPC* pPtr;
 };
 
 struct MovementControllerNPC
@@ -210,17 +210,17 @@ struct IMovementSetGoal
 };
 
 extern uint8_t IMovementSetGoal_TypeString[];
-extern "C" Object2* Actor_QMovementControllerNPC(void*);
+extern "C" BSTSmartPointer_MovementControllerNPC* Actor_QMovementControllerNPC(void*);
 
 uint8_t ActorMover::ActorMover_SetGoal_BSTSmartPointer(void* aspRequest)
 {
     uint8_t value8 = 0;
-    Object2* result = Actor_QMovementControllerNPC(this->pActor);
-    MovementControllerNPC* value9 = result->m0;
-    if (result->m0 != 0)
+    BSTSmartPointer_MovementControllerNPC* result = Actor_QMovementControllerNPC(this->pActor);
+    MovementControllerNPC* value9 = result->pPtr;
+    if (result->pPtr != 0)
     {
-        MovementControllerNPC* value2 = result->m0;
-        _InterlockedIncrement((long*)&result->m0->uiRefCount);
+        MovementControllerNPC* value2 = result->pPtr;
+        _InterlockedIncrement((long*)&result->pPtr->uiRefCount);
         if (value2 != 0)
         {
             IMovementSetGoal* result2 = value2->GetInterface(IMovementSetGoal_TypeString);
@@ -280,9 +280,9 @@ public:
     TESWorldSpace* GetWorldspace();
 
     char pad00[0xb8];
-    TESObjectCELL* parentCell;      // 0xb8
+    TESObjectCELL* pParentCell;      // 0xb8
     char padc0[8];
-    float rotZ;                     // 0xc8
+    float data_Angle_z;                     // 0xc8
     char padcc[4];
     float pos[3];                   // 0xd0
 };
@@ -294,21 +294,21 @@ void ActorMover_SetGoalAndAngle_NiPoint3(Owner* self, const float* pos, TESObjec
 
 void ActorMover_SetGoalAndAngle_TESObjectREFR(Owner* self, TESObjectREFR* apReference, float afTargetRadius, float afTargetAngleTolerance, BSPathingAvoidNodeArray* apAvoidNodes)
 {
-    TESObjectCELL* cell = apReference->parentCell;
-    ActorMover_SetGoalAndAngle_NiPoint3(self, apReference->pos, cell, apReference->GetWorldspace(), apReference->rotZ, afTargetRadius, afTargetAngleTolerance, apAvoidNodes);
+    TESObjectCELL* cell = apReference->pParentCell;
+    ActorMover_SetGoalAndAngle_NiPoint3(self, apReference->pos, cell, apReference->GetWorldspace(), apReference->data_Angle_z, afTargetRadius, afTargetAngleTolerance, apAvoidNodes);
 }
 }   // namespace ns_ActorMover_SetGoalAndAngle_TESObjectREFR
 
 // @f4 0x140f1f3c0  game/ai/movement/ActorMover.cpp:217
 namespace ns_ActorMover_SetRequestAndPath {
-struct Object2;
+struct BSTSmartPointer_MovementControllerNPC;
 struct MovementControllerNPC;
 struct IMovementSetGoal;
 
 
-struct Object2
+struct BSTSmartPointer_MovementControllerNPC
 {
-    MovementControllerNPC* ptr;
+    MovementControllerNPC* pPtr;
 };
 
 struct MovementControllerNPC
@@ -329,17 +329,17 @@ struct IMovementSetGoal
 };
 
 extern uint8_t IMovementSetGoal_TypeString[];
-extern "C" Object2* Actor_QMovementControllerNPC(void* actor);
+extern "C" BSTSmartPointer_MovementControllerNPC* Actor_QMovementControllerNPC(void* actor);
 
 uint8_t ActorMover_SetRequestAndPath(ActorMover* mover, void* aspRequest, void* aspPath)
 {
     uint8_t result = 0;
-    Object2* controller = Actor_QMovementControllerNPC(mover->pActor);
-    MovementControllerNPC* movement = controller->ptr;
-    if (controller->ptr != 0)
+    BSTSmartPointer_MovementControllerNPC* controller = Actor_QMovementControllerNPC(mover->pActor);
+    MovementControllerNPC* movement = controller->pPtr;
+    if (controller->pPtr != 0)
     {
-        MovementControllerNPC* movement2 = controller->ptr;
-        _InterlockedIncrement((long*)&controller->ptr->uiRefCount);
+        MovementControllerNPC* movement2 = controller->pPtr;
+        _InterlockedIncrement((long*)&controller->pPtr->uiRefCount);
         if (movement2)
         {
             IMovementSetGoal* pathObj = movement->GetInterface(&IMovementSetGoal_TypeString);
@@ -468,12 +468,12 @@ extern NiPoint3 DefaultRotationSpeedMultS_ActorMover;       // DefaultRotationSp
 extern void* MovementParameters_vftable;           // MovementParameters vftable
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;        // Pathing::pinstanceS // src: PDB 1.10.155
 
-struct MovementControllerHolder
+struct BSTSmartPointer_MovementControllerNPC
 {
     MovementControllerNPC* pPtr; // 0x0
 };
 
-MovementControllerHolder* Actor_QMovementControllerNPC(Actor* apActor);                 // Actor::QMovementControllerNPC // src: PDB 1.10.155
+BSTSmartPointer_MovementControllerNPC* Actor_QMovementControllerNPC(Actor* apActor);                 // Actor::QMovementControllerNPC // src: PDB 1.10.155
 BSPathingLocation* Pathing_MakePathingLocation_Actor(Pathing* apPathing, BSPathingLocation* apResult, Actor* apActor); // Pathing::MakePathingLocation // src: PDB 1.10.155
 PathingRequestStopMoving* PathingRequestStopMoving_ctor(PathingRequestStopMoving* apRequest); // PathingRequestStopMoving::PathingRequestStopMoving // src: PDB 1.10.155
 unsigned int PathingRequestStopMoving_GetClassType();                                             // PathingRequestStopMoving::GetClassType // src: PDB 1.10.155
@@ -489,7 +489,7 @@ void BSPathingRequest_SetActorAvoidanceParametersNoActor(BSPathingRequest* apReq
 
 void ActorMover::StopMoving(float afDecelerationMult)
 {
-    MovementControllerHolder* __restrict pHolder = Actor_QMovementControllerNPC(pActor);
+    BSTSmartPointer_MovementControllerNPC* __restrict pHolder = Actor_QMovementControllerNPC(pActor);
     MovementControllerNPC* pController = pHolder->pPtr;
     if (pController)
         _InterlockedIncrement(&pController->uiRefCount);
@@ -620,32 +620,32 @@ struct MovementControllerNPC {
     virtual const void* GetInterface(const void* name) = 0;            // +0x10
     virtual IMovementSetGoal* GetInterface_2(const void* name) = 0;    // +0x18
     virtual void UnregisterInterface(const void* name) = 0;            // +0x20
-    volatile long refCount; // +8  (BSIntrusiveRefCounted) // src: PDB 1.10.155
+    volatile long uiRefCount; // +8  (BSIntrusiveRefCounted) // src: PDB 1.10.155
 };
 
 
 // Actor::QMovementControllerNPC result. // src: PDB 1.10.155
-struct MovementControllerHolder {
+struct BSTSmartPointer_MovementControllerNPC {
     MovementControllerNPC* pPtr; // +0
 };
 
 extern "C" {
 extern unsigned char IMovementSetGoal_TypeString[]; // IMovementSetGoal::TypeString // src: PDB 1.10.155
-MovementControllerHolder* Actor_QMovementControllerNPC(Actor* actor); // Actor::QMovementControllerNPC // src: PDB 1.10.155
+BSTSmartPointer_MovementControllerNPC* Actor_QMovementControllerNPC(Actor* actor); // Actor::QMovementControllerNPC // src: PDB 1.10.155
 }
 
 void ActorMover::ClearPath()
 {
-    MovementControllerHolder* __restrict pHolder = Actor_QMovementControllerNPC(pActor);
+    BSTSmartPointer_MovementControllerNPC* __restrict pHolder = Actor_QMovementControllerNPC(pActor);
     MovementControllerNPC* pPtr = pHolder->pPtr;
     if (pPtr)
-        _InterlockedIncrement(&pPtr->refCount);
+        _InterlockedIncrement(&pPtr->uiRefCount);
     MovementControllerNPC* pSecond = pHolder->pPtr;
     if (pSecond) {
         IMovementSetGoal* pGoal = pSecond->GetInterface_2(IMovementSetGoal_TypeString);
         if (pGoal != nullptr)
             pGoal->ClearGoal();
-        if (_InterlockedDecrement(&pSecond->refCount) == 0)
+        if (_InterlockedDecrement(&pSecond->uiRefCount) == 0)
             delete pSecond;
     }
 }
@@ -800,7 +800,7 @@ void ActorMover::ClearLookAtTarget()
 // @f4 0x140f20970  game/ai/movement/ActorMover.cpp:587
 namespace ns_ActorMover_DidPathingFail {
 struct ActorMover;
-struct Object2;
+struct BSTSmartPointer_MovementControllerNPC;
 struct MovementControllerNPC;
 struct IMovementQueryPathingState;
 
@@ -812,9 +812,9 @@ struct ActorMover
     uint8_t DidPathingFail();
 };
 
-struct Object2
+struct BSTSmartPointer_MovementControllerNPC
 {
-    MovementControllerNPC* m0;
+    MovementControllerNPC* pPtr;
 };
 
 struct MovementControllerNPC
@@ -841,17 +841,17 @@ struct IMovementQueryPathingState
 };
 
 extern unsigned char IMovementQueryPathingState_TypeString[];
-Object2* Actor_QMovementControllerNPC(void*);
+BSTSmartPointer_MovementControllerNPC* Actor_QMovementControllerNPC(void*);
 
 uint8_t ActorMover::DidPathingFail()
 {
     uint8_t bres = 0;
-    Object2* result = Actor_QMovementControllerNPC(pActor);
-    MovementControllerNPC* value9 = result->m0;
-    if (result->m0 != 0)
+    BSTSmartPointer_MovementControllerNPC* result = Actor_QMovementControllerNPC(pActor);
+    MovementControllerNPC* value9 = result->pPtr;
+    if (result->pPtr != 0)
     {
-        MovementControllerNPC* value2 = result->m0;
-        _InterlockedIncrement((long*)&result->m0->uiRefCount);
+        MovementControllerNPC* value2 = result->pPtr;
+        _InterlockedIncrement((long*)&result->pPtr->uiRefCount);
         if (value2 != 0)
         {
             IMovementQueryPathingState* result2 = value2->GetInterface(IMovementQueryPathingState_TypeString);
@@ -872,7 +872,7 @@ uint8_t ActorMover::DidPathingFail()
 // @f4 0x140f209f0  game/ai/movement/ActorMover.cpp:608
 namespace ns_ActorMover_IsPathingComplete {
 struct ActorMover;
-struct Object2;
+struct BSTSmartPointer_MovementControllerNPC;
 struct MovementControllerNPC;
 struct IMovementQueryPathingState;
 
@@ -884,9 +884,9 @@ struct ActorMover
     uint8_t IsPathingComplete();
 };
 
-struct Object2
+struct BSTSmartPointer_MovementControllerNPC
 {
-    MovementControllerNPC* m0;
+    MovementControllerNPC* pPtr;
 };
 
 struct MovementControllerNPC
@@ -914,17 +914,17 @@ struct IMovementQueryPathingState
 };
 
 extern uint8_t IMovementQueryPathingState_TypeString[];
-extern "C" Object2* Actor_QMovementControllerNPC(void*);
+extern "C" BSTSmartPointer_MovementControllerNPC* Actor_QMovementControllerNPC(void*);
 
 uint8_t ActorMover::IsPathingComplete()
 {
     uint8_t bres = 1;
-    Object2* controller = Actor_QMovementControllerNPC(pActor);
-    MovementControllerNPC* movement = controller->m0;
-    if (controller->m0 != 0)
+    BSTSmartPointer_MovementControllerNPC* controller = Actor_QMovementControllerNPC(pActor);
+    MovementControllerNPC* movement = controller->pPtr;
+    if (controller->pPtr != 0)
     {
-        MovementControllerNPC* pinned = controller->m0;
-        _InterlockedIncrement((long*)&controller->m0->uiRefCount);
+        MovementControllerNPC* pinned = controller->pPtr;
+        _InterlockedIncrement((long*)&controller->pPtr->uiRefCount);
         if (pinned != 0)
         {
             IMovementQueryPathingState* path = pinned->GetInterface(&IMovementQueryPathingState_TypeString[0]);
@@ -1130,7 +1130,7 @@ bool ActorMover::ActorMover_IsWaitingOnPath()
 // @f4 0x140f20d70  game/ai/movement/ActorMover.cpp:714
 namespace ns_ActorMover_IsPathing {
 struct ActorMover;
-struct Object2;
+struct BSTSmartPointer_MovementControllerNPC;
 struct MovementControllerNPC;
 struct IMovementQueryPathingState;
 
@@ -1142,9 +1142,9 @@ struct ActorMover
     unsigned char IsPathing();
 };
 
-struct Object2
+struct BSTSmartPointer_MovementControllerNPC
 {
-    MovementControllerNPC* m0; // +0x0
+    MovementControllerNPC* pPtr; // +0x0
 };
 
 struct MovementControllerNPC
@@ -1174,22 +1174,22 @@ struct IMovementQueryPathingState
 
 
 extern unsigned char IMovementQueryPathingState_TypeString[];
-Object2* Actor_QMovementControllerNPC(void*);
+BSTSmartPointer_MovementControllerNPC* Actor_QMovementControllerNPC(void*);
 
 unsigned char ActorMover::IsPathing()
 {
-    Object2* result;
+    BSTSmartPointer_MovementControllerNPC* result;
     MovementControllerNPC* value3;
     void* value2;
     IMovementQueryPathingState* pqueryPathingState;
     unsigned char result3;
     void* result4;
     result = Actor_QMovementControllerNPC(pActor);
-    value3 = result->m0;
-    if (result->m0 != 0)
+    value3 = result->pPtr;
+    if (result->pPtr != 0)
     {
-        value2 = result->m0;
-        _InterlockedIncrement((long*)&result->m0->uiRefCount);
+        value2 = result->pPtr;
+        _InterlockedIncrement((long*)&result->pPtr->uiRefCount);
         value3 = (MovementControllerNPC*)value2;
     }
     unsigned char value6;
@@ -1350,7 +1350,7 @@ bool ActorMover::IsStopping() const {
 // @f4 0x140f20ee0  game/ai/movement/ActorMover.cpp:749
 namespace ns_ActorMover_IsPathValid {
 struct ActorMover;
-struct Object2;
+struct BSTSmartPointer_MovementControllerNPC;
 struct MovementControllerNPC;
 struct IMovementQueryPathingState;
 
@@ -1362,9 +1362,9 @@ struct ActorMover
     unsigned char ActorMover_IsPathValid();
 };
 
-struct Object2
+struct BSTSmartPointer_MovementControllerNPC
 {
-    MovementControllerNPC* m0;
+    MovementControllerNPC* pPtr;
 };
 
 struct MovementControllerNPC
@@ -1394,17 +1394,17 @@ struct IMovementQueryPathingState
 };
 
 extern unsigned char IMovementQueryPathingState_TypeString[];
-Object2* Actor_QMovementControllerNPC(void*);
+BSTSmartPointer_MovementControllerNPC* Actor_QMovementControllerNPC(void*);
 
 unsigned char ActorMover::ActorMover_IsPathValid()
 {
     unsigned char bres = 0;
-    Object2* result = Actor_QMovementControllerNPC(this->pActor);
-    MovementControllerNPC* value9 = result->m0;
-    if (result->m0 != 0)
+    BSTSmartPointer_MovementControllerNPC* result = Actor_QMovementControllerNPC(this->pActor);
+    MovementControllerNPC* value9 = result->pPtr;
+    if (result->pPtr != 0)
     {
-        MovementControllerNPC* value2 = result->m0;
-        _InterlockedIncrement((long*)&result->m0->uiRefCount);
+        MovementControllerNPC* value2 = result->pPtr;
+        _InterlockedIncrement((long*)&result->pPtr->uiRefCount);
         if (value2 != 0)
         {
             IMovementQueryPathingState* result2 = value2->GetInterface(IMovementQueryPathingState_TypeString);
@@ -1541,7 +1541,7 @@ struct RefObject
     virtual void unk10() = 0;
     virtual RefObject* GetInterface(void* arg) = 0;
 
-    long refCount;
+    long uiRefCount;
 };
 
 class Actor;
@@ -1559,7 +1559,7 @@ struct LookupResult
 
 static inline void ReleaseRef(RefObject* object)
 {
-    if (object != 0 && _InterlockedDecrement(&object->refCount) == 0)
+    if (object != 0 && _InterlockedDecrement(&object->uiRefCount) == 0)
         object->unk00(1);
 }
 LocalLookupResult* Actor_QMovementControllerNPC(void*, LocalRefObject**);
@@ -1568,7 +1568,7 @@ bool ActorMover::SetFlee(RefObject** aspRequest)
 {
     RefObject* held = *aspRequest;
     if (held != 0)
-        _InterlockedIncrement(&held->refCount);
+        _InterlockedIncrement(&held->uiRefCount);
 
     bool found = false;
 
@@ -1576,7 +1576,7 @@ bool ActorMover::SetFlee(RefObject** aspRequest)
     RefObject* current = result->current;
 
     if (result->current != 0)
-        _InterlockedIncrement(&current->refCount);
+        _InterlockedIncrement(&current->uiRefCount);
 
     if (current != 0)
     {
@@ -1584,7 +1584,7 @@ bool ActorMover::SetFlee(RefObject** aspRequest)
         if (other != 0)
             found = other->unk08(&held);
 
-        if (_InterlockedDecrement(&current->refCount) == 0)
+        if (_InterlockedDecrement(&current->uiRefCount) == 0)
             current->unk00(1);
     }
 
@@ -1604,7 +1604,7 @@ struct LocalRefObject
     virtual void unk10() = 0;
     virtual LocalRefObject* GetInterface(void* arg) = 0;
 
-    long refCount;
+    long uiRefCount;
 };
 
 class Actor;
@@ -1622,7 +1622,7 @@ struct LocalLookupResult
 
 static inline void ReleaseRef(LocalRefObject* object)
 {
-    if (object != 0 && _InterlockedDecrement(&object->refCount) == 0)
+    if (object != 0 && _InterlockedDecrement(&object->uiRefCount) == 0)
         object->unk00(1);
 }
 
@@ -1632,7 +1632,7 @@ bool ActorMover::SetHide(LocalRefObject** aspRequest)
 {
     LocalRefObject* held = *aspRequest;
     if (held != 0)
-        _InterlockedIncrement(&held->refCount);
+        _InterlockedIncrement(&held->uiRefCount);
 
     bool found = false;
 
@@ -1640,7 +1640,7 @@ bool ActorMover::SetHide(LocalRefObject** aspRequest)
     LocalRefObject* current = result->current;
 
     if (result->current != 0)
-        _InterlockedIncrement(&current->refCount);
+        _InterlockedIncrement(&current->uiRefCount);
 
     if (current != 0)
     {
@@ -1648,7 +1648,7 @@ bool ActorMover::SetHide(LocalRefObject** aspRequest)
         if (other != 0)
             found = other->unk08(&held);
 
-        if (_InterlockedDecrement(&current->refCount) == 0)
+        if (_InterlockedDecrement(&current->uiRefCount) == 0)
             current->unk00(1);
     }
 
@@ -1740,7 +1740,7 @@ class TESFileArray;
 class Actor {
 public:
     char pad[8];
-    TESFileArray* pActorData; // +8
+    TESFileArray* SourceFiles; // +8
     const BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount>& QMovementControllerNPC() const;
 };
 
@@ -1898,24 +1898,24 @@ namespace ns_ActorMover_lambda_d7ad0377_operator_call {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 // Ctrl is a volatile atomic word in the resource entry.
-struct AnimationDBCtrl
+struct BSTAtomicValue_unsigned_int
 {
 	volatile unsigned int Value;
 };
 
-struct AnimationDBEntry
+struct BSResource_Entry
 {
 	char NameID[0xc];
-	AnimationDBCtrl Ctrl;
+	BSTAtomicValue_unsigned_int Ctrl;
 };
 
 // BSResource::EntryDBBase<BShkbHkxDB::DBTraits>::ForceLoadEntry // src: PDB 1.10.155
-extern void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void *aDBBase, AnimationDBEntry *aEntry);
+extern void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void *aDBBase, BSResource_Entry *aEntry);
 
 // <lambda_d7ad0377756a91a7a8c24900977bf5a2>::operator() // src: PDB 1.10.155
-bool ActorMover_lambda_d7ad0377_operator_call(void *aHandle, AnimationDBEntry **aEntries)
+bool ActorMover_lambda_d7ad0377_operator_call(void *aHandle, BSResource_Entry **aEntries)
 {
-	AnimationDBEntry *entry = *aEntries;
+	BSResource_Entry *entry = *aEntries;
 	unsigned __int64 instance = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 	unsigned int state = entry->Ctrl.Value & 0x70000000u;
@@ -2003,7 +2003,7 @@ uint32_t ActorMover_lambda_d5ae8381_operator_call(Functor* self, Form** arEquipp
 struct RefCounted
 {
 	virtual ~RefCounted();
-	long iRefCount;
+	long uiRefCount;
 };
 
 RefCounted** BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFly(RefCounted** apThis, RefCounted* const* apOther)
@@ -2011,9 +2011,9 @@ RefCounted** BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFly(
 	RefCounted* pNew = *apOther;
 	RefCounted* pOld = *apThis;
 	if (pNew)
-		_InterlockedIncrement(&pNew->iRefCount);
+		_InterlockedIncrement(&pNew->uiRefCount);
 	*apThis = pNew;
-	if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
+	if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
 		delete pOld;
 	return apThis;
 }
@@ -2049,75 +2049,75 @@ void BSTScatterTableBase_KillTable_IMovementParameters(layout::BSTScatterTableBa
 
 // @f4 0x140f23140  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_ActorMover {
-struct HashEntry
+struct BSTScatterTableEntry
 {
-    uint32_t key;
-    uintptr_t value;
-    HashEntry* next;
+    uint32_t Key;
+    uintptr_t Value;
+    BSTScatterTableEntry* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry* pTerminator;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_IMovementParameters(HashTable* table, HashEntry* entries);
+extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_IMovementParameters(BSTScatterTableKernel* table, BSTScatterTableEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
-inline void Fill(HashEntry* entry, HashEntry* next, const uint32_t* key, const uintptr_t* value)
+inline void Fill(BSTScatterTableEntry* entry, BSTScatterTableEntry* next, const uint32_t* key, const uintptr_t* value)
 {
-    entry->key = *key;
-    entry->value = *value;
-    entry->next = next;
+    entry->Key = *key;
+    entry->Value = *value;
+    entry->pNext = next;
 }
 
-inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
+inline BSTScatterTableEntry* Find(BSTScatterTableKernel* table, BSTScatterTableEntry* start, const uint32_t* key)
 {
-    HashEntry* entry = start;
+    BSTScatterTableEntry* entry = start;
     do {
-        if (entry->key == *key) {
+        if (entry->Key == *key) {
             return entry;
         }
-        entry = entry->next;
-    } while (entry != table->chainEnd);
+        entry = entry->pNext;
+    } while (entry != table->pTerminator);
     return 0;
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_ActorMover(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_ActorMover(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            Fill(phead, table->chainEnd, aKey, aValue);
-            --table->freeCount;
+        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+        if (!phead->pNext) {
+            Fill(phead, table->pTerminator, aKey, aValue);
+            --table->uiFree;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, phead, aKey);
+            BSTScatterTableEntry* found = Find(table, phead, aKey);
             if (found) {
-                found->value = *aValue;
+                found->Value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IMovementParameters(table, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IMovementParameters(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-                    HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
+                    BSTScatterTableEntry* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == home) {
-                        Fill(freeEntry, phead->next, aKey, aValue);
-                        phead->next = freeEntry;
+                        Fill(freeEntry, phead->pNext, aKey, aValue);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->next != phead) {
-                            home = home->next;
+                        while (home->pNext != phead) {
+                            home = home->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-                        home->next = freeEntry;
-                        Fill(phead, table->chainEnd, aKey, aValue);
+                        home->pNext = freeEntry;
+                        Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -2387,7 +2387,7 @@ extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_MovementPara
 
 struct FactoryManager {
     uint8_t field_0[0x618];
-    void* registry;
+    void* pTable;
 };
 
 struct FactoryInstance {
@@ -2414,7 +2414,7 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_MovementParameters(Factory*
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_IMovementParameters()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_ActorMover(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_ActorMover(manager, manager->pTable, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_IMovementParameters(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_MovementParameters;
@@ -2429,7 +2429,7 @@ extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_MovementPara
 
 struct FactoryManager {
     uint8_t field_0[0x618];
-    void* registry;
+    void* pTable;
 };
 
 struct FactoryInstance {
@@ -2456,7 +2456,7 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_MovementParametersFixed(Fac
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_IMovementParameters()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_ActorMover(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_ActorMover(manager, manager->pTable, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_IMovementParameters(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_MovementParametersFixed;
@@ -2474,24 +2474,24 @@ struct HashEntry {
     void BSTScatterTableKernel_NoOpFunctor_IMovementParameters(uint64_t* item);
 };
 
-struct StaticHashTable {
+struct BSTScatterTableBase {
     uint32_t unk00;
-    uint32_t capacity;     // 04
-    uint32_t free;         // 08
-    uint32_t good;         // 0C
-    const void* sentinel;  // 10
-    HashEntry buffer[64];  // 18
-    HashEntry* entries;    // 618
+    uint32_t uiSize;     // 04
+    uint32_t uiFree;         // 08
+    uint32_t uiLastFree;         // 0C
+    const void* pTerminator;  // 10
+    HashEntry Buffer[64];  // 18
+    HashEntry* pTable;    // 618
 
     void BSTScatterTableBase_dtor_IMovementParameters();
 };
 
 // Destroys every occupied entry, releases the entry block and resets the counters.
-void StaticHashTable::BSTScatterTableBase_dtor_IMovementParameters()
+void BSTScatterTableBase::BSTScatterTableBase_dtor_IMovementParameters()
 {
-    HashEntry* entry = entries;
+    HashEntry* entry = pTable;
     if (entry) {
-        uint32_t remaining = capacity;
+        uint32_t remaining = uiSize;
         while (remaining) {
             --remaining;
             if (entry->next) {
@@ -2500,14 +2500,14 @@ void StaticHashTable::BSTScatterTableBase_dtor_IMovementParameters()
             }
             ++entry;
         }
-        capacity = 0;
-        free = 0;
-        entries = 0;
+        uiSize = 0;
+        uiFree = 0;
+        pTable = 0;
     } else {
-        capacity = 0;
-        free = 0;
+        uiSize = 0;
+        uiFree = 0;
     }
-    good = 0;
+    uiLastFree = 0;
 }
 }   // namespace ns_BSTScatterTableBase_dtor_IMovementParameters
 
@@ -3241,29 +3241,29 @@ void Destroy(BSTDerivedCreator<MovementParametersFixed, IMovementParameters>* cr
 // @f4 0x140f23e60  bscore/BSTScatterTable.h:211
 struct Self {
     void* f0;
-    void* f1;
-    void* value;
+    void* Value;
+    void* pNext;
 };
 
 void BSTScatterTableKernel_DestructEntry_IMovementParameters(Self* apEntry)
 {
-    apEntry->value = nullptr;
+    apEntry->pNext = nullptr;
 }
 
 // @f4 0x140f23e70  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<uint, IBSTCreator<IMovementParameters>*>: one slot of the hash table.
 struct UintIBSTCreatorIMovementParametersEntry {
-    uint32_t key;
-    void* value;
-    UintIBSTCreatorIMovementParametersEntry* next;
+    uint32_t Key;
+    void* Value;
+    UintIBSTCreatorIMovementParametersEntry* pNext;
 };
 
 // BSTScatterTableKernel for keys uint and values IBSTCreator<IMovementParameters>*: the counts of a hash table.
 struct UintIBSTCreatorIMovementParametersEntryKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
     UintIBSTCreatorIMovementParametersEntry* GetNewEntry(UintIBSTCreatorIMovementParametersEntry* apTable);
@@ -3273,15 +3273,15 @@ struct UintIBSTCreatorIMovementParametersEntryKernel {
 UintIBSTCreatorIMovementParametersEntry* UintIBSTCreatorIMovementParametersEntryKernel::GetNewEntry(UintIBSTCreatorIMovementParametersEntry* apTable)
 {
     UintIBSTCreatorIMovementParametersEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -3444,53 +3444,53 @@ void BSTScatterTableBase_Rehash_IMovementParameters(layout::BSTScatterTableBase_
 
 // @f4 0x140f24170  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_ActorMover_2 {
-struct ScatterEntry
+struct BSTScatterTableEntry
 {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
+    uint32_t Key;
+    uint64_t Value;
+    BSTScatterTableEntry* pNext;
 };
 
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_IMovementParameters(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_IMovementParameters(BSTScatterTableKernel* table, BSTScatterTableEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_ActorMover_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_ActorMover_2(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
+        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+        if (!phead->pNext) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->pNext = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_IMovementParameters(table, entries);
+            BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_IMovementParameters(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
+            BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
+                pentry->pNext = phead->pNext;
+                phead->pNext = pentry;
             } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
+                while (pcoll->pNext != phead) {
+                    pcoll = pcoll->pNext;
                 }
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
+                pcoll->pNext = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->pNext = table->pTerminator;
             }
             inserted = true;
         }

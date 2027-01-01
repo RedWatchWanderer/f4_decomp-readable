@@ -76,9 +76,9 @@ public:
     }
 };
 
-struct ModifierItem {
-    ModifierItem *m_pkNext;
-    ModifierItem *m_pkPrev;
+struct NiTListItem_NiPointer_NiPSysModifier {
+    NiTListItem_NiPointer_NiPSysModifier *m_pkNext;
+    NiTListItem_NiPointer_NiPSysModifier *m_pkPrev;
     NiObjectPtr m_element;
 };
 
@@ -118,8 +118,8 @@ extern void *BSPointerAllocator_Allocate(BSPointerAllocator *self) throw();
 
 class NiParticleSystem : public NiParticles {
 public:
-    ModifierItem *m_pkHead;
-    ModifierItem *m_pkTail;
+    NiTListItem_NiPointer_NiPSysModifier *m_pkHead;
+    NiTListItem_NiPointer_NiPSysModifier *m_pkTail;
     unsigned m_uiCount;
     char pad[0x198 - 0x184];
     float m_fLastTime;
@@ -127,11 +127,11 @@ public:
     char m_bDynamicBounds;
     char m_bWorldSpace;
 
-    ModifierItem *NewItem() {
-        return static_cast<ModifierItem *>(BSPointerAllocator_Allocate(reinterpret_cast<BSPointerAllocator *>(&m_uiCount)));
+    NiTListItem_NiPointer_NiPSysModifier *NewItem() {
+        return static_cast<NiTListItem_NiPointer_NiPSysModifier *>(BSPointerAllocator_Allocate(reinterpret_cast<BSPointerAllocator *>(&m_uiCount)));
     }
     __forceinline void AddTail(const NiObjectPtr &element) {
-        ModifierItem *pkNode = NewItem();
+        NiTListItem_NiPointer_NiPSysModifier *pkNode = NewItem();
         pkNode->m_element = element;
         pkNode->m_pkNext = 0;
         pkNode->m_pkPrev = m_pkTail;
@@ -150,7 +150,7 @@ void NiParticleSystem::CopyMembers(NiParticleSystem *pkDest, NiCloningProcess &k
     pkDest->m_bWorldSpace = m_bWorldSpace;
     if (m_bWorldSpace)
         m_kWorld.MakeIdentity();
-    ModifierItem *kIter = m_pkHead;
+    NiTListItem_NiPointer_NiPSysModifier *kIter = m_pkHead;
     while (kIter) {
         NiObjectPtr &rkElement = kIter->m_element;
         kIter = kIter->m_pkNext;
@@ -176,7 +176,7 @@ class NiParticleSystem;
 
 class NiPSysModifier : public NiObject {
 public:
-    char modifierState[8];
+    char m_kName[8];
     unsigned m_uiOrder;
     void SetSystemPointer(NiParticleSystem *pkTarget) throw() {
         struct Dispatch { void *methods[44]; void (*set)(NiPSysModifier *, NiParticleSystem *) throw(); };
@@ -201,9 +201,9 @@ public:
     }
 };
 
-struct ModifierItem {
-    ModifierItem *m_pkNext;
-    ModifierItem *m_pkPrev;
+struct NiTListItem_NiPointer_NiPSysModifier {
+    NiTListItem_NiPointer_NiPSysModifier *m_pkNext;
+    NiTListItem_NiPointer_NiPSysModifier *m_pkPrev;
     NiPSysModifierPtr m_element;
 };
 
@@ -215,16 +215,16 @@ extern void *BSPointerAllocator_Allocate(BSPointerAllocator *self) throw();
 
 class NiParticleSystem : public NiParticles {
 public:
-    ModifierItem *m_pkHead;
-    ModifierItem *m_pkTail;
+    NiTListItem_NiPointer_NiPSysModifier *m_pkHead;
+    NiTListItem_NiPointer_NiPSysModifier *m_pkTail;
     unsigned m_uiCount;
     char pad[0x14];
 
-    ModifierItem *NewItem() {
-        return static_cast<ModifierItem *>(BSPointerAllocator_Allocate(reinterpret_cast<BSPointerAllocator *>(&m_uiCount)));
+    NiTListItem_NiPointer_NiPSysModifier *NewItem() {
+        return static_cast<NiTListItem_NiPointer_NiPSysModifier *>(BSPointerAllocator_Allocate(reinterpret_cast<BSPointerAllocator *>(&m_uiCount)));
     }
     __forceinline void AddHead(const NiPSysModifierPtr &element) {
-        ModifierItem *pkNode = NewItem();
+        NiTListItem_NiPointer_NiPSysModifier *pkNode = NewItem();
         pkNode->m_element = element;
         pkNode->m_pkPrev = 0;
         pkNode->m_pkNext = m_pkHead;
@@ -234,7 +234,7 @@ public:
         m_pkHead = pkNode;
     }
     __forceinline void AddTail(const NiPSysModifierPtr &element) {
-        ModifierItem *pkNode = NewItem();
+        NiTListItem_NiPointer_NiPSysModifier *pkNode = NewItem();
         pkNode->m_element = element;
         pkNode->m_pkNext = 0;
         pkNode->m_pkPrev = m_pkTail;
@@ -243,8 +243,8 @@ public:
         m_pkTail = pkNode;
         m_uiCount++;
     }
-    __forceinline void InsertBefore(ModifierItem *kPos, const NiPSysModifierPtr &element) {
-        ModifierItem *pkNode = NewItem();
+    __forceinline void InsertBefore(NiTListItem_NiPointer_NiPSysModifier *kPos, const NiPSysModifierPtr &element) {
+        NiTListItem_NiPointer_NiPSysModifier *pkNode = NewItem();
         pkNode->m_element = element;
         pkNode->m_pkNext = kPos;
         pkNode->m_pkPrev = kPos->m_pkPrev;
@@ -263,7 +263,7 @@ void NiParticleSystem::LinkObject(NiStream &kStream)
     unsigned uiSize = NiStream_GetNumberOfLinkIDs(&kStream);
     for (unsigned i = 0; i < uiSize; i++) {
         NiPSysModifier *pkModifier = static_cast<NiPSysModifier *>(NiStream_GetObjectFromLinkID(&kStream));
-        ModifierItem *pos = m_pkHead;
+        NiTListItem_NiPointer_NiPSysModifier *pos = m_pkHead;
         if (!pos) {
             AddHead(NiPSysModifierPtr(pkModifier));
         } else {
@@ -454,9 +454,9 @@ template<class T>
 class NiTListItem
 {
 public:
-    NiTListItem* next;
-    NiTListItem* prev;
-    T element;
+    NiTListItem* m_pkNext;
+    NiTListItem* m_pkPrev;
+    T m_element;
 };
 
 template<class T>
@@ -485,11 +485,11 @@ public:
     void AddHead(const T& element)
     {
         Node* node = NewItem();
-        node->element = element;
-        node->prev = 0;
-        node->next = head;
+        node->m_element = element;
+        node->m_pkPrev = 0;
+        node->m_pkNext = head;
         if (head)
-            head->prev = node;
+            head->m_pkPrev = node;
         else
             tail = node;
         ++allocator.count;
@@ -499,11 +499,11 @@ public:
     void AddTail(const T& element)
     {
         Node* node = NewItem();
-        node->element = element;
-        node->next = 0;
-        node->prev = tail;
+        node->m_element = element;
+        node->m_pkNext = 0;
+        node->m_pkPrev = tail;
         if (tail)
-            tail->next = node;
+            tail->m_pkNext = node;
         else
             head = node;
         tail = node;
@@ -513,14 +513,14 @@ public:
     void InsertBefore(Node* pos, const T& element)
     {
         Node* node = NewItem();
-        node->element = element;
-        node->next = pos;
-        node->prev = pos->prev;
-        if (pos->prev)
-            pos->prev->next = node;
+        node->m_element = element;
+        node->m_pkNext = pos;
+        node->m_pkPrev = pos->m_pkPrev;
+        if (pos->m_pkPrev)
+            pos->m_pkPrev->m_pkNext = node;
         else
             head = node;
-        pos->prev = node;
+        pos->m_pkPrev = node;
         ++allocator.count;
     }
 };
@@ -544,8 +544,8 @@ void NiParticleSystem::AddModifier(NiPSysModifier* pkModifier)
         m_kModifierList.AddHead(pkModifier);
     else
     {
-        while (pos && pos->element->m_uiOrder <= pkModifier->m_uiOrder)
-            pos = pos->next;
+        while (pos && pos->m_element->m_uiOrder <= pkModifier->m_uiOrder)
+            pos = pos->m_pkNext;
         if (pos)
             m_kModifierList.InsertBefore(pos, pkModifier);
         else

@@ -209,21 +209,21 @@ extern void* TESObjectBOOK_vftable_IKeywordFormBase[];
 extern void* TESObjectBOOK_vftable_BGSFeaturedItemMessage[];
 
 // Embedded components; each is set up by its own out-of-line routine.
-struct BGSLocalizedString { void* field00; void BGSLocalizedString_ctor(); };
+struct BGSLocalizedString { void* StringData; void BGSLocalizedString_ctor(); };
 struct LocalPart {
-    void* field00; void* field08; void* field10; void* field18;
-    void* field20; void* field28; void* field30; void* field38;
+    void* field00; void* cModel; void* pTexturesA; void* pMaterialsA;
+    void* pAddonsA; void* field28; void* pSwapForm; void* field38;
     void BGSModelMaterialSwap_ctor();
 };
-struct Part14015aed0 { void* field00; void* field08; void TESIcon_ctor(); };
+struct Part14015aed0 { void* field00; void* TextureName; void TESIcon_ctor(); };
 struct Part140169a30 { void* field00; void* field08; void TESValueForm_ctor(); };
 struct Part14016a1e0 { void* field00; void* field08; void TESWeightForm_ctor(); };
 struct TESDescription { void* field00; void* field08; void* field10; void TESDescription_ctor(); };
-struct PartCopy { void* field00; void* field08; void BGSDestructibleObjectForm_ctor(); };
-struct Part140142540 { void* field00; void* field08; void* field10; void BGSMessageIcon_ctor(); };
-struct Part140146df0 { void* field00; void* field08; void* field10; void BGSPickupPutdownSounds_ctor(); };
-struct PartType { void* field00; void* field08; void* field10; void* field18; void BGSKeywordForm_ctor(); };
-struct Part { void* field00; void* field08; void BGSFeaturedItemMessage_ctor(); };
+struct PartCopy { void* field00; void* pData; void BGSDestructibleObjectForm_ctor(); };
+struct Part140142540 { void* field00; void* field08; void* Icon_TextureName; void BGSMessageIcon_ctor(); };
+struct Part140146df0 { void* field00; void* pPickupSound; void* pPutdownSound; void BGSPickupPutdownSounds_ctor(); };
+struct PartType { void* field00; void* field08; void* pKeywordsA; void* field18; void BGSKeywordForm_ctor(); };
+struct Part { void* field00; void* pFeaturedItemMessage; void BGSFeaturedItemMessage_ctor(); };
 
 // Three pointers at 0x170 that start out empty.
 struct OBJ_BOOK {
@@ -236,7 +236,7 @@ struct OBJ_BOOK {
 class TESObjectSTAT;
 struct TESObjectBOOK {
     void* vtable;                 // 0x00
-    unsigned long long unk08;
+    unsigned long long SourceFiles;
     unsigned long long unk10;
     unsigned short sInGameFormFlags;
     unsigned char cFormType;           // 0x1a
@@ -245,14 +245,14 @@ struct TESObjectBOOK {
     unsigned long long unk020;
     unsigned long long unk028;
     unsigned long long unk030;
-    unsigned long long unk038;
+    unsigned long long ObjectTemplate_ItemA_pBuffer;
     unsigned long long unk040;
     unsigned long long unk048;
     unsigned long long unk050;
-    unsigned long long unk058;
-    unsigned long long unk060;
+    unsigned long long PreviewTransform_pTransform;
+    unsigned long long SoundTagComponent;
     void* vt068;                  // 0x68
-    BGSLocalizedString part70;
+    BGSLocalizedString strFullName;
     LocalPart part78;
     Part14015aed0 partb8;
     Part140169a30 partc8;
@@ -263,9 +263,9 @@ struct TESObjectBOOK {
     Part140146df0 part128;
     PartType part140;
     Part part160;
-    OBJ_BOOK values170;          // 0x170
+    OBJ_BOOK Data;          // 0x170
     TESObjectSTAT* pInventoryModel;               // 0x188
-    TESDescription part190;        // 0x190
+    TESDescription ItemCardDescription;        // 0x190
 
     void TESBoundObject_ctor();
     void TESForm_InitializeData();
@@ -277,7 +277,7 @@ TESObjectBOOK* TESObjectBOOK::TESObjectBOOK_ctor()
 {
     TESBoundObject_ctor();
     vt068 = TESFullName_vftable;
-    part70.BGSLocalizedString_ctor();
+    strFullName.BGSLocalizedString_ctor();
     part78.BGSModelMaterialSwap_ctor();
     partb8.TESIcon_ctor();
     partc8.TESValueForm_ctor();
@@ -303,9 +303,9 @@ TESObjectBOOK* TESObjectBOOK::TESObjectBOOK_ctor()
     part140.field08 = TESObjectBOOK_vftable_IKeywordFormBase;
     part160.field00 = TESObjectBOOK_vftable_BGSFeaturedItemMessage;
 
-    part190.TESDescription_ctor();
+    ItemCardDescription.TESDescription_ctor();
     cFormType = BOOK_ID;
-    values170.Clear();
+    Data.Clear();
     pInventoryModel = 0;
     TESForm_InitializeData();
     return this;
@@ -627,14 +627,14 @@ public:
     void InitializeData();
 
     unsigned char unknown000[0x170];
-    OBJ_BOOK data;
-    TESObjectSTAT* inventoryModel;
+    OBJ_BOOK Data;
+    TESObjectSTAT* pInventoryModel;
 };
 
 void TESObjectBOOK::InitializeData()
 {
-    memset(&data, 0, sizeof(data));
-    inventoryModel = 0;
+    memset(&Data, 0, sizeof(Data));
+    pInventoryModel = 0;
     TESForm::InitializeData();
 }
 }   // namespace ns_TESObjectBOOK_InitializeData
@@ -658,10 +658,10 @@ namespace ns_TESObjectBOOK_Load {
 struct TESFile
 {
     uint64_t unk000[86];
-    uint16_t version;            // +0x2b0
+    uint16_t m_currentform_sFormVersion;            // +0x2b0
     uint16_t m_currentform_sVCVersion;
     uint32_t m_currentchunkID;
-    uint32_t chunkSize;          // +0x2b8
+    uint32_t m_actualChunkSize;          // +0x2b8
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -675,7 +675,7 @@ struct ContextSave
 
 struct ScrapBuffer
 {
-    char* data;
+    char* pPtr;
 };
 
 class TESBoundObject
@@ -748,7 +748,7 @@ struct TESForm
 {
     uint64_t unk00[2];
     uint32_t iFormFlags;
-    uint32_t formID;             // +0x14
+    uint32_t iFormID;             // +0x14
 };
 
 struct OBJ_BOOK
@@ -771,7 +771,7 @@ public:
     OBJ_BOOK     teaches;     // +0x170
     uint64_t        unk180;
     uint64_t        pInventoryModel;      // +0x188
-    TESDescription inventoryText; // +0x190
+    TESDescription ItemCardDescription; // +0x190
 };
 
 uint8_t TESFile_GetTESForm(TESFile* file);
@@ -819,7 +819,7 @@ bool TESObjectBOOK::Load(TESFile* apFile)
             }
             break;
         case 'ATAD':
-            if (apFile->version < 0x3e)
+            if (apFile->m_currentform_sFormVersion < 0x3e)
                 TESForm_LoadData(this, apFile, &teaches, 0x18);
             else
                 TESForm_LoadData(this, apFile, 0, 0);
@@ -831,9 +831,9 @@ bool TESObjectBOOK::Load(TESFile* apFile)
             {
                 ContextSave context(0x62);
                 ScrapBuffer buffer;
-                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->chunkSize, 8);
-                char* text = buffer.data;
-                TESFile_GetChunkData_uint(apFile, text, apFile->chunkSize);
+                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->m_actualChunkSize, 8);
+                char* text = buffer.pPtr;
+                TESFile_GetChunkData_uint(apFile, text, apFile->m_actualChunkSize);
                 SetFormEditorID(text);
                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
                 context.Restore();
@@ -863,14 +863,14 @@ bool TESObjectBOOK::Load(TESFile* apFile)
             }
             break;
         case 'MAND':
-            if (apFile->version < 0x4e) {
+            if (apFile->m_currentform_sFormVersion < 0x4e) {
                 OBJ_BOOK koldData;
                 TESFile_GetChunkDataStructStream_OLD_DATA(apFile, &koldData);
                 uint8_t flags = koldData.cFlags;
                 teaches.cFlags = flags;
                 if (flags & 1) {
                     TESForm* form = ActorValue_RemapActorValueIndex((uint32_t)koldData.uTeaches);
-                    teaches.uTeaches = form ? form->formID : 0;
+                    teaches.uTeaches = form ? form->iFormID : 0;
                 } else if (flags & 4) {
                     teaches.uTeaches = koldData.uTeaches;
                 }
@@ -879,7 +879,7 @@ bool TESObjectBOOK::Load(TESFile* apFile)
             }
             break;
         case 'MANC':
-            TESDescription_LoadDescriptionData(&inventoryText, apFile);
+            TESDescription_LoadDescriptionData(&ItemCardDescription, apFile);
             break;
         case 'MANY':
             {
@@ -954,14 +954,14 @@ class ActorValueInfo:public TESForm{};
 // src: RTTI
 class BGSPerk:public TESForm{};
 void TESForm_AddCompileIndex(unsigned&,void*);TESForm* TESForm_GetFormByNumericID(unsigned);
-class TESObjectBOOK:public TESForm { public: char unknown18[0x158]; unsigned char kind; char unknown171[7]; TESForm* effect; void* p180; TESObjectSTAT* object; void TESObjectBOOK_InitItemImpl(); };
+class TESObjectBOOK:public TESForm { public: char unknown18[0x158]; unsigned char Data_cFlags; char unknown171[7]; TESForm* Data_uTeaches; void* p180; TESObjectSTAT* pInventoryModel; void TESObjectBOOK_InitItemImpl(); };
 void TESObjectBOOK::TESObjectBOOK_InitItemImpl() {
  if(IsDeleted()) return;
- unsigned uitempint=(unsigned)(size_t)object;
- if(uitempint){TESForm_AddCompileIndex(uitempint,GetFile(-1));object=dynamic_cast<TESObjectSTAT*>(TESForm_GetFormByNumericID(uitempint));}
- if(kind&4){uitempint=(unsigned)(size_t)effect;if(uitempint){TESForm_AddCompileIndex(uitempint,GetFile(-1));effect=dynamic_cast<SpellItem*>(TESForm_GetFormByNumericID(uitempint));}}
- else if(kind&1){uitempint=(unsigned)(size_t)effect;if(uitempint){TESForm_AddCompileIndex(uitempint,GetFile(-1));effect=dynamic_cast<ActorValueInfo*>(TESForm_GetFormByNumericID(uitempint));}}
- else if(kind&16){uitempint=(unsigned)(size_t)effect;if(uitempint){TESForm_AddCompileIndex(uitempint,GetFile(-1));effect=dynamic_cast<BGSPerk*>(TESForm_GetFormByNumericID(uitempint));}}
+ unsigned uitempint=(unsigned)(size_t)pInventoryModel;
+ if(uitempint){TESForm_AddCompileIndex(uitempint,GetFile(-1));pInventoryModel=dynamic_cast<TESObjectSTAT*>(TESForm_GetFormByNumericID(uitempint));}
+ if(Data_cFlags&4){uitempint=(unsigned)(size_t)Data_uTeaches;if(uitempint){TESForm_AddCompileIndex(uitempint,GetFile(-1));Data_uTeaches=dynamic_cast<SpellItem*>(TESForm_GetFormByNumericID(uitempint));}}
+ else if(Data_cFlags&1){uitempint=(unsigned)(size_t)Data_uTeaches;if(uitempint){TESForm_AddCompileIndex(uitempint,GetFile(-1));Data_uTeaches=dynamic_cast<ActorValueInfo*>(TESForm_GetFormByNumericID(uitempint));}}
+ else if(Data_cFlags&16){uitempint=(unsigned)(size_t)Data_uTeaches;if(uitempint){TESForm_AddCompileIndex(uitempint,GetFile(-1));Data_uTeaches=dynamic_cast<BGSPerk*>(TESForm_GetFormByNumericID(uitempint));}}
  TESForm_SetInitialized(true);
 }
 }   // namespace ns_TESObjectBOOK_InitItemImpl
@@ -972,7 +972,7 @@ namespace ns_TESObjectBOOK_GetDefaultKeyword {
 // src: reasoned (name unknown)
 struct Inner {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
@@ -1350,7 +1350,7 @@ struct __declspec(align(16)) NiPoint4 {
 };
 class NiMatrix3 {
 public:
-  NiPoint4 rows[3];
+  NiPoint4 m_pEntry[3];
 };
 struct NiAVObject {
   char objectState[0x6c];
@@ -1380,9 +1380,9 @@ public:
   char referenceState[0x30];
   KeywordForm keywords;
   char handleAndScripts[0x88];
-  TESBoundObject *objectReference;
+  TESBoundObject *data_pObjectReference;
   char referencePlacement[0x18];
-  ExtraDataList *extraList;
+  ExtraDataList *spExtraList;
   NiAVObject *Get3D() { return Dispatch()->Get3D(this); }
 };
 struct OBJ_BOOK { unsigned char flags; };
@@ -1395,24 +1395,24 @@ public:
   OBJ_BOOK Data;
   virtual bool Activate(TESObjectREFR *, TESObjectREFR *, TESBoundObject *, int);
 };
-struct BookText { char *data; unsigned short length, capacity; BookText():data(0),length(0),capacity(0) {} };
+struct BSStringT_char_1 { char *pString; unsigned short sLen, sMaxLen; BSStringT_char_1():pString(0),sLen(0),sMaxLen(0) {} };
 extern const void *FeaturedItem_DO_pForm;
 extern TESObjectREFR *TESObjectREFR_pPlayerRefr;
 extern const NiMatrix3 NiMatrix3_ZERO;
 extern const NiPoint3 NiPoint3_ZERO;
 extern bool ExtraDataList_GetExtraFlag(const ExtraDataList *, int);
 extern void *BGSFeaturedItemMessage_GetFeaturedItemMessage(TESForm *);
-extern void TESDescription_GetDescription(const TESDescription *, BookText *, const TESForm *);
-extern void BookMenu_OpenBookMenu(const BookText &, const ExtraDataList *, TESObjectREFR *, TESObjectBOOK *, NiPoint3, const NiMatrix3 &, float, bool);
+extern void TESDescription_GetDescription(const TESDescription *, BSStringT_char_1 *, const TESForm *);
+extern void BookMenu_OpenBookMenu(const BSStringT_char_1 &, const ExtraDataList *, TESObjectREFR *, TESObjectBOOK *, NiPoint3, const NiMatrix3 &, float, bool);
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void MemoryManager_Deallocate(void *, void *, bool);
 // src: PC_PDB_2019 0x140336b00
 bool TESObjectBOOK::Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apActionRef, TESBoundObject *, int aiCount) {
-  if (apItemActivated && apItemActivated->objectReference) {
+  if (apItemActivated && apItemActivated->data_pObjectReference) {
     if (!(apItemActivated->keywords.HasKeyword(FeaturedItem_DO_pForm, 0) &&
-          !ExtraDataList_GetExtraFlag(apItemActivated->extraList, 32) &&
+          !ExtraDataList_GetExtraFlag(apItemActivated->spExtraList, 32) &&
           BGSFeaturedItemMessage_GetFeaturedItemMessage(this)) &&
         apActionRef && apActionRef == TESObjectREFR_pPlayerRefr && !(Data.flags & 4)) {
       NiMatrix3 rot(NiMatrix3_ZERO);
@@ -1423,10 +1423,10 @@ bool TESObjectBOOK::Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apAc
         rot = apItemActivated->Get3D()->rotate;
         scale = apItemActivated->Get3D()->scale;
       }
-      BookText booktext;
+      BSStringT_char_1 booktext;
       TESDescription_GetDescription(&description, &booktext, 0);
-      BookMenu_OpenBookMenu(booktext, apItemActivated->extraList, apItemActivated, this, location, rot, scale, true);
-      char *buffer = booktext.data;
+      BookMenu_OpenBookMenu(booktext, apItemActivated->spExtraList, apItemActivated, this, location, rot, scale, true);
+      char *buffer = booktext.pString;
       if (buffer) {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, buffer, false);
@@ -1643,30 +1643,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BooksRead_Event {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState evtSource_TESObjectBOOK;
+extern BSTEventSource_BooksRead_Event evtSource_TESObjectBOOK;
 extern uint32_t S3_TESObjectBOOK;
 extern void atexit_BooksRead_anonymous_namespace_QEventSource_evtSource();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* BooksRead_QEventSource()
+BSTEventSource_BooksRead_Event* BooksRead_QEventSource()
 {
     const uint32_t initialized = 1;
     if ((S3_TESObjectBOOK & initialized) == 0) {
@@ -1901,24 +1901,24 @@ uint32_t Find_BSTEventSink_BooksRead_Event(BSTEventSinkBooksRead_EventPtrArray& 
 
 // @f4 0x1403377d0  shared/fileio/TESFile.h:638
 namespace ns_TESFile_GetChunkDataStructStream_OLD_DATA {
-struct RecordBuffer
+struct BSStreamer_ScrapStreamer
 {
-    uint8_t* data;        // 00
-    uint32_t size;        // 08
-    uint8_t* cursor;      // 10
-    uint16_t chunkSize;   // 18
+    uint8_t* BufferA;        // 00
+    uint32_t uiSize;        // 08
+    uint8_t* pLoc;      // 10
+    uint16_t usVersion;   // 18
 
     void Read(void* destination, uint32_t count)
     {
         uint8_t* out = static_cast<uint8_t*>(destination);
         for (uint32_t i = 0; i < count; ++i) {
-            out[i] = *cursor++;
+            out[i] = *pLoc++;
         }
     }
 };
 
-void BSStreamer_ScrapAllocator_Allocate(RecordBuffer* buffer);
-void BSStreamer_ScrapAllocator_Free(RecordBuffer* buffer);
+void BSStreamer_ScrapAllocator_Allocate(BSStreamer_ScrapStreamer* buffer);
+void BSStreamer_ScrapAllocator_Free(BSStreamer_ScrapStreamer* buffer);
 
 struct OLD_DATA
 {
@@ -2034,13 +2034,13 @@ bool TESFile_GetChunkData_uint(TESFile* source, uint8_t* buffer, uint32_t size);
 
 bool TESFile_GetChunkDataStructStream_OLD_DATA(TESFile* source, OLD_DATA* aStruct)
 {
-    RecordBuffer buffer;
-    buffer.size = source->m_actualChunkSize;
+    BSStreamer_ScrapStreamer buffer;
+    buffer.uiSize = source->m_actualChunkSize;
     BSStreamer_ScrapAllocator_Allocate(&buffer);
-    buffer.cursor = buffer.data;
-    buffer.chunkSize = source->m_currentform_sFormVersion;
+    buffer.pLoc = buffer.BufferA;
+    buffer.usVersion = source->m_currentform_sFormVersion;
 
-    bool loaded = TESFile_GetChunkData_uint(source, buffer.data, buffer.size);
+    bool loaded = TESFile_GetChunkData_uint(source, buffer.BufferA, buffer.uiSize);
     if (loaded) {
         uint32_t value = 0;
         buffer.Read(&aStruct->cFlags, 1);
@@ -2207,26 +2207,26 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BooksRead_Event {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
 // Initialize the event lock, its three sink lists and the notification state.
-EventSourceState* BSTEventSource_BooksRead_Event_ctor(EventSourceState* source)
+BSTEventSource_BooksRead_Event* BSTEventSource_BooksRead_Event_ctor(BSTEventSource_BooksRead_Event* source)
 {
     source->Initialize();
     return source;
@@ -2320,22 +2320,22 @@ struct BooksRead_EventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<BooksRead::Event>
-struct BooksRead_EventSource {
-    BSSpinLock lock;
-    BooksRead_EventSinkPtrArray sinks;
-    BooksRead_EventSinkPtrArray pendingRegisters;
-    BooksRead_EventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_BooksRead_Event {
+    BSSpinLock mLock;
+    BooksRead_EventSinkPtrArray pSinksA;
+    BooksRead_EventSinkPtrArray pPendingRegistersA;
+    BooksRead_EventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_BooksRead_Event_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void BooksRead_EventSource::BSTEventSource_BooksRead_Event_dtor()
+void BSTEventSource_BooksRead_Event::BSTEventSource_BooksRead_Event_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_BooksRead_Event_dtor
 
@@ -2661,13 +2661,13 @@ ENUM_FORM_ID GetTESObjectBOOKFactoryFormID(const IFormFactory*)
 
 // @f4 0x1403380f0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESObjectBOOK_30_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_TESObjectBOOK_30 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_TESObjectBOOK_30_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_TESObjectBOOK_30_GetFormName(ConcreteFormFactory_TESObjectBOOK_30* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectBOOK_30_GetFormName
 
@@ -2702,13 +2702,13 @@ OBJECT_CATEGORY_TYPE GetTESObjectBOOKFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x140338120  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESObjectBOOK_30_2_1_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_TESObjectBOOK_30_2_1 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_TESObjectBOOK_30_2_1_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_TESObjectBOOK_30_2_1_GetObjectName(ConcreteObjectFormFactory_TESObjectBOOK_30_2_1* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectBOOK_30_2_1_GetObjectName
 
@@ -2808,7 +2808,7 @@ struct OLD_DATA {
     union {
         uint64_t wide;
         uint32_t narrow;
-    } id;
+    } uTeaches;
 };
 
 // Reads the flags byte and a 32-bit id from the buffer and stores the id in the form the flags ask for.
@@ -2818,9 +2818,9 @@ void OLD_DATA::OLD_DATA_LoadFrom(ScrapStreamer& arStreamer)
     uint32_t uiid = 0;
     arStreamer.Read(uiid);
     if (cFlags & 4) {
-        id.wide = uiid;
+        uTeaches.wide = uiid;
     } else if (cFlags & 1) {
-        id.narrow = uiid;
+        uTeaches.narrow = uiid;
     }
 }
 }   // namespace ns_OLD_DATA_LoadFrom
@@ -2927,59 +2927,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_BooksRead_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BooksRead_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_BooksRead_Event {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BooksRead_Event_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BooksRead_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BooksRead_Event::BSTEventSource_BooksRead_Event_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BooksRead_Event_Notify
 
@@ -3027,29 +3027,29 @@ struct PointerArray
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct RegistrationLists
+struct BSTEventSource_BooksRead_Event
 {
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
+	BSSpinLock mLock;
+	PointerArray pSinksA;
+	PointerArray pPendingRegistersA;
+	PointerArray pPendingUnregistersA;
+	uint8_t cNotifying;
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BooksRead_Event_RegisterSink(RegistrationLists* lists, void* pSink)
+void BSTEventSource_BooksRead_Event_RegisterSink(BSTEventSource_BooksRead_Event* lists, void* pSink)
 {
 	if (!pSink)
 		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(pSink);
+	BSSpinLock_Lock(&lists->mLock, 0);
+	if (lists->cNotifying > 0)
+		lists->pPendingRegistersA.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(pSink);
-	uint32_t index = lists->pending.Find(pSink);
+		lists->pSinksA.AddUnique(pSink);
+	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
 	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	lists->lock.Unlock();
+		lists->pPendingUnregistersA.RemoveAt(index);
+	lists->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BooksRead_Event_RegisterSink
 
@@ -3278,11 +3278,11 @@ struct BSTEventSink;
 // BSTEventSource<T>::UnregisterSink; exact owner unverified  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     void UnregisterSink(BSTEventSink* sink);
 };
@@ -3292,25 +3292,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_RemoveFast(&sinks, sinkIdx, 1);
+            BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_RemoveFast(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_BooksRead_Event_UnregisterSink
 

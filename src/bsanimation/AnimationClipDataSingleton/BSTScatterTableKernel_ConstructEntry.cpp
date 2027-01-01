@@ -2,9 +2,9 @@
 
 struct LocalPair
 {
-    LocalPair(const LocalPair& o) throw() : value(o.value), flag(o.flag) {}
-    uint32_t value;             // 0x00
-    uint8_t flag;               // 0x04
+    LocalPair(const LocalPair& o) throw() : First(o.First), Second(o.Second) {}
+    uint32_t First;             // 0x00
+    uint8_t Second;               // 0x04
 };
 
 void* BSFixedString_ctor_2(void* self, const void* src) throw();
@@ -13,7 +13,7 @@ struct LocalBSFixedString
 {
     explicit LocalBSFixedString(const void* src) throw() { BSFixedString_ctor_2(this, src); }
 
-    void* data;
+    void* pData;
 };
 
 struct LocalEntry

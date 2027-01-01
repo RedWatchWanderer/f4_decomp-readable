@@ -11,12 +11,12 @@ struct ExpressionToken
 
 struct ExpressionTokenArray
 {
-    ExpressionToken* data;
-    uint32_t capacity;
+    ExpressionToken* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad0C;
-    int32_t size;
+    int32_t iSize;
 
-    ExpressionToken& operator[](uint32_t index) { return data[index]; }
+    ExpressionToken& operator[](uint32_t index) { return pBuffer[index]; }
 };
 
 struct ScratchBuffer;
@@ -25,7 +25,7 @@ void MemoryManager_AutoScrapBuffer_dtor(ScratchBuffer* buffer);
 
 struct ScratchBuffer
 {
-    void* data;
+    void* pPtr;
     ScratchBuffer(size_t size, size_t alignment) { MemoryManager_AutoScrapBuffer_ctor_uint64(this, size, alignment); }
     ~ScratchBuffer() { MemoryManager_AutoScrapBuffer_dtor(this); }
 };
@@ -45,7 +45,7 @@ struct BSCompoundFrustum
     void* kPlanes_pBuffer;
     uint64_t unk08;
     uint64_t unk10;
-    ExpressionTokenArray tokens;
+    ExpressionTokenArray kFunctionOperators;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -65,10 +65,10 @@ struct BSCompoundFrustum
     uint64_t pCamera;
     uint64_t pCPUFeatures;
     uint32_t iFreePlane;
-    int32_t tokenCount;
-    int32_t entryIndex;
+    int32_t iFreeOp;
+    int32_t iFirstOp;
     uint8_t bSkipViewFrustum;
-    bool compiled;
+    bool bPrethreaded;
 
     void BSCompoundFrustum_PrethreadOpList();
 };
@@ -77,23 +77,23 @@ void BSCompoundFrustum::BSCompoundFrustum_PrethreadOpList()
 {
     AllocationContextScope context(0x18);
 
-    if (!compiled && tokenCount > 0)
+    if (!bPrethreaded && iFreeOp > 0)
     {
-        int32_t trueIndex = tokenCount + 1;
-        int32_t falseIndex = tokenCount + 2;
-        if (tokenCount + 3 >= tokens.size)
+        int32_t trueIndex = iFreeOp + 1;
+        int32_t falseIndex = iFreeOp + 2;
+        if (iFreeOp + 3 >= kFunctionOperators.iSize)
         {
-            BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_SetSize(&tokens, tokens.size + 10);
+            BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_SetSize(&kFunctionOperators, kFunctionOperators.iSize + 10);
         }
 
-        tokens[tokenCount].op = 1;
-        tokens[tokenCount + 1].op = 2;
-        tokens[tokenCount + 2].op = 3;
+        kFunctionOperators[iFreeOp].op = 1;
+        kFunctionOperators[iFreeOp + 1].op = 2;
+        kFunctionOperators[iFreeOp + 2].op = 3;
 
-        int32_t halfCount = tokenCount / 2;
+        int32_t halfCount = iFreeOp / 2;
         ScratchBuffer buffer(static_cast<size_t>(3 * halfCount) * sizeof(int32_t), 8);
 
-        int32_t* groupStack = static_cast<int32_t*>(buffer.data);
+        int32_t* groupStack = static_cast<int32_t*>(buffer.pPtr);
         int32_t* groupEnds = groupStack + halfCount;
         int32_t* groupIds = groupEnds + halfCount;
 
@@ -101,15 +101,15 @@ void BSCompoundFrustum::BSCompoundFrustum_PrethreadOpList()
         groupStack[0] = 0;
         int32_t depth = 0;
 
-        for (int32_t i = 0; i < tokenCount + 1; ++i)
+        for (int32_t i = 0; i < iFreeOp + 1; ++i)
         {
-            switch (tokens[i].op)
+            switch (kFunctionOperators[i].op)
             {
             case 1:
                 groupEnds[0] = i;
                 if (depth != 0)
                 {
-                    tokenCount = 0;
+                    iFreeOp = 0;
                     return;
                 }
                 break;
@@ -137,30 +137,30 @@ void BSCompoundFrustum::BSCompoundFrustum_PrethreadOpList()
         int32_t nextGroupId = 1;
         int32_t opDepth = 0;
 
-        for (int32_t i = 0; i < tokenCount + 1; ++i)
+        for (int32_t i = 0; i < iFreeOp + 1; ++i)
         {
-            int32_t op = tokens[i].op;
+            int32_t op = kFunctionOperators[i].op;
             switch (op)
             {
             case 1:
-                tokens[i].trueTarget = trueIndex;
-                tokens[i].falseTarget = falseIndex;
+                kFunctionOperators[i].trueTarget = trueIndex;
+                kFunctionOperators[i].falseTarget = falseIndex;
                 break;
             case 6:
                 --opDepth;
                 switch (groupStack[opDepth])
                 {
                 case 0:
-                    tokens[i].trueTarget = i + 1;
-                    tokens[i].falseTarget = i + 1;
+                    kFunctionOperators[i].trueTarget = i + 1;
+                    kFunctionOperators[i].falseTarget = i + 1;
                     break;
                 case 4:
-                    tokens[i].trueTarget = i + 1;
-                    tokens[i].falseTarget = groupEnds[groupIds[opDepth]];
+                    kFunctionOperators[i].trueTarget = i + 1;
+                    kFunctionOperators[i].falseTarget = groupEnds[groupIds[opDepth]];
                     break;
                 case 5:
-                    tokens[i].trueTarget = groupEnds[groupIds[opDepth]];
-                    tokens[i].falseTarget = i + 1;
+                    kFunctionOperators[i].trueTarget = groupEnds[groupIds[opDepth]];
+                    kFunctionOperators[i].falseTarget = i + 1;
                     break;
                 }
                 break;
@@ -168,22 +168,22 @@ void BSCompoundFrustum::BSCompoundFrustum_PrethreadOpList()
             case 8:
                 if (!hasLeaf)
                 {
-                    entryIndex = i;
+                    iFirstOp = i;
                     hasLeaf = true;
                 }
                 switch (groupStack[opDepth])
                 {
                 case 0:
-                    tokens[i].trueTarget = tokenCount;
-                    tokens[i].falseTarget = tokenCount;
+                    kFunctionOperators[i].trueTarget = iFreeOp;
+                    kFunctionOperators[i].falseTarget = iFreeOp;
                     break;
                 case 4:
-                    tokens[i].trueTarget = i + 2;
-                    tokens[i].falseTarget = groupEnds[groupIds[opDepth]];
+                    kFunctionOperators[i].trueTarget = i + 2;
+                    kFunctionOperators[i].falseTarget = groupEnds[groupIds[opDepth]];
                     break;
                 case 5:
-                    tokens[i].trueTarget = groupEnds[groupIds[opDepth]];
-                    tokens[i].falseTarget = i + 2;
+                    kFunctionOperators[i].trueTarget = groupEnds[groupIds[opDepth]];
+                    kFunctionOperators[i].falseTarget = i + 2;
                     break;
                 }
                 ++i;
@@ -193,41 +193,41 @@ void BSCompoundFrustum::BSCompoundFrustum_PrethreadOpList()
                 groupStack[opDepth + 1] = op;
                 groupIds[opDepth + 1] = nextGroupId++;
                 ++opDepth;
-                tokens[i].trueTarget = i + 1;
-                tokens[i].falseTarget = i + 1;
+                kFunctionOperators[i].trueTarget = i + 1;
+                kFunctionOperators[i].falseTarget = i + 1;
                 break;
             }
         }
 
         if (!hasLeaf)
         {
-            entryIndex = trueIndex;
-            compiled = true;
+            iFirstOp = trueIndex;
+            bPrethreaded = true;
             return;
         }
 
-        for (int32_t i = entryIndex; i < tokenCount; ++i)
+        for (int32_t i = iFirstOp; i < iFreeOp; ++i)
         {
-            int32_t op = tokens[i].op;
+            int32_t op = kFunctionOperators[i].op;
             if (op == 7 || op == 8)
             {
                 bool done = false;
                 while (!done)
                 {
-                    ExpressionToken& target = tokens[tokens[i].trueTarget];
+                    ExpressionToken& target = kFunctionOperators[kFunctionOperators[i].trueTarget];
                     if (target.op == 7 || target.op == 8 || target.op == 2 || target.op == 3)
                         done = true;
                     else
-                        tokens[i].trueTarget = target.trueTarget;
+                        kFunctionOperators[i].trueTarget = target.trueTarget;
                 }
                 done = false;
                 while (!done)
                 {
-                    ExpressionToken& target = tokens[tokens[i].falseTarget];
+                    ExpressionToken& target = kFunctionOperators[kFunctionOperators[i].falseTarget];
                     if (target.op == 7 || target.op == 8 || target.op == 2 || target.op == 3)
                         done = true;
                     else
-                        tokens[i].falseTarget = target.falseTarget;
+                        kFunctionOperators[i].falseTarget = target.falseTarget;
                 }
                 ++i;
             }
@@ -235,5 +235,5 @@ void BSCompoundFrustum::BSCompoundFrustum_PrethreadOpList()
 
     }
 
-    compiled = true;
+    bPrethreaded = true;
 }

@@ -312,7 +312,7 @@ public:
 
 struct Local8
 {
-	BSTempEffect* p0;
+	BSTempEffect* pEffect;
 };
 
 Result0* BSFadeNode_FindParentFadeNode();
@@ -329,7 +329,7 @@ void BGSDecalNode::DetachChildEffect(BSTempEffect* apDecal, unsigned __int64 asp
 	parentFadeNode->u108 = parentFadeNode->u108 & 0xffffffffbfffffff;
 	}
 	unsigned char u1702 = bSkinnedNode;
-	kLocal8.p0 = apDecal;
+	kLocal8.pEffect = apDecal;
 	RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(&DecalA, &DecalCreationFrameA, &kLocal8, u1702);
 	unsigned __int64 r2 = apDecal->Get3D();
 	unsigned __int64 niPointer = NiNode_DetachChild_NiPointer(this, r2, aspAVObject);
@@ -697,11 +697,11 @@ public:
 
     SkinnedDecalCSData* pCSData;                // +0x30 unused placeholder
     void* hBaseTexture_pEntry;                // +0x38 unused placeholder
-    NiAVObject* pGeometry;      // +0x40 (guess: detached from pNode by DetachFromWorld)
-    BSTriShape* pTarget;              // +0x48 (guess: the object the decal was made for)
+    NiAVObject* spDecalGeometry;      // +0x40 (guess: detached from pNode by DetachFromWorld)
+    BSTriShape* spGeometry;              // +0x48 (guess: the object the decal was made for)
     void* pOldIndex;                // +0x50 unused placeholder
     NiNode* spParent_m_pObject;                // +0x58 unused placeholder
-    NiNode* pNode;              // +0x60 (guess)
+    NiNode* spDecalParent;              // +0x60 (guess)
 };
 
 extern const NiRTTI BSTempEffectGeometryDecal_ms_RTTI;   // BSTempEffectGeometryDecal::ms_RTTI
@@ -754,7 +754,7 @@ namespace
             if (IsExactGeometryDecal(arspEffect))
             {
                 BSTempEffectGeometryDecal* pDecal = static_cast<BSTempEffectGeometryDecal*>(static_cast<BSTempEffect*>(arspEffect));
-                if (!pTarget || pTarget == pDecal->pTarget)
+                if (!pTarget || pTarget == pDecal->spGeometry)
                 {
                     pDecal->DetachFromWorld();
                     return true;
@@ -794,14 +794,14 @@ template void RemoveFromDecalsListsWithFunctor<const RemoveTempDecalFunctor>(
 // @f4 0x14018b0d0  bscore/BSTArray.inl:629
 struct RefCounted {
     void* field_00;
-    unsigned int refCount;
+    unsigned int m_uiRefCount;
 };
 
 struct RefPointer {
     RefPointer(RefCounted* source) : object(source)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
         }
     }
     RefCounted* object;
@@ -968,10 +968,10 @@ BGSDecalNode* NiNode_IsNode_BGSDecalNode_2(BGSDecalNode* self)
 struct C {
     long long unk00;
     long long unk08;
-    long long unk10;
-    long long unk18;
-    long long unk20;
-    long long unk28;
+    long long m_kName;
+    long long m_spControllers;
+    long long pExtra;
+    long long m_pkParent;
     long long unk30;
     long long unk38;
     long long unk40;

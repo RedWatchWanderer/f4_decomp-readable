@@ -94,23 +94,23 @@ struct __declspec(align(16)) AlignedPoint {
   __m128 load() const { return _mm_load_ps(&x); }
 };
 struct Waypoint {
-  Point3 position;
+  Point3 Location_Location;
   char pathData[60];
 };
 struct Path {
   char header[0x90];
-  Waypoint *points;
+  Waypoint *CurrentPathingNodes_pBuffer;
   void *allocator;
-  unsigned count;
+  unsigned CurrentPathingNodes_iSize;
 };
 struct AgentParameters {
   char actor[0xba];
-  unsigned short movementFlags;
+  unsigned short SearchParameters_uiFlags;
   char options[4];
-  bool canShortcut() const { return ((movementFlags >> 7) & 1) != 0; }
-  float radius;
+  bool canShortcut() const { return ((SearchParameters_uiFlags >> 7) & 1) != 0; }
+  float ActorAttributes_fRadius;
   char abilities[0x18];
-  unsigned char shortcutFlags;
+  unsigned char ActorAttributes_ucTraversalFlags;
 };
 struct MovementActor;
 struct MovementActorMethods {
@@ -122,81 +122,81 @@ struct MovementActor {
   unsigned identifier() { return methods->identifier(this); }
 };
 struct FollowState {
-  AlignedPoint position;
-  char heading[16];
-  AgentParameters *parameters;
-  Path *path;
-  MovementActor *actor;
+  AlignedPoint CurrentLocation;
+  char CurrentEuler[16];
+  AgentParameters *spRequest;
+  Path *spPath;
+  MovementActor *rMovementState;
   char progress[0x10];
-  float waypoint;
+  float fCurrentParameter;
 };
 extern unsigned __int64 appTimer_uiLastTime;
 struct ShortcutTest {
   char query[0x18];
-  float nextCheck;
-  unsigned start, target;
-  bool valid;
+  float fNextTraceTime;
+  unsigned uiCurrentPathNodeIndex, uiCurrentTraceNodeIndex;
+  bool bCanShortcut;
   int PathFollowerStateShortcut_CheckTraceResults();
   void PathFollowerStateShortcut_SubmitTrace(const AlignedPoint &, const Point3 &, float, unsigned);
   bool PathFollowerStateShortcut_UpdateCanShortcut(FollowState &state);
 };
 
 bool ShortcutTest::PathFollowerStateShortcut_UpdateCanShortcut(FollowState &state) {
-  if (state.parameters && state.parameters->canShortcut() &&
-      (state.parameters->shortcutFlags & 8) && state.path &&
-      state.path->count > 2) {
-    unsigned index = static_cast<unsigned>(state.waypoint);
+  if (state.spRequest && state.spRequest->canShortcut() &&
+      (state.spRequest->ActorAttributes_ucTraversalFlags & 8) && state.spPath &&
+      state.spPath->CurrentPathingNodes_iSize > 2) {
+    unsigned index = static_cast<unsigned>(state.fCurrentParameter);
     unsigned current = 0;
     if (index != 0)
       current = index;
-    unsigned last = state.path->count - 1;
+    unsigned last = state.spPath->CurrentPathingNodes_iSize - 1;
     if (current + 1 > last) {
-      valid = false;
-      start = target = ~0u;
-      nextCheck = FLT_MAX;
+      bCanShortcut = false;
+      uiCurrentPathNodeIndex = uiCurrentTraceNodeIndex = ~0u;
+      fNextTraceTime = FLT_MAX;
     } else {
       float now = static_cast<float>(appTimer_uiLastTime) * 0.001f;
-      if (current != start) {
-        nextCheck = now;
-        start = current;
-        target = last;
-        valid = false;
+      if (current != uiCurrentPathNodeIndex) {
+        fNextTraceTime = now;
+        uiCurrentPathNodeIndex = current;
+        uiCurrentTraceNodeIndex = last;
+        bCanShortcut = false;
       }
-      if (target >= current + 1 && target <= last) {
+      if (uiCurrentTraceNodeIndex >= current + 1 && uiCurrentTraceNodeIndex <= last) {
         switch (PathFollowerStateShortcut_CheckTraceResults()) {
         case 0:
           goto finished;
         case 2:
-          --target;
-          nextCheck = now + 0.5f;
-          valid = false;
+          --uiCurrentTraceNodeIndex;
+          fNextTraceTime = now + 0.5f;
+          bCanShortcut = false;
           break;
         case 1:
-          valid = true;
-          nextCheck = now + 1.0f;
+          bCanShortcut = true;
+          fNextTraceTime = now + 1.0f;
           // A successful query schedules the next test before checking its
           // deadline.
         case -1:
-          if (now >= nextCheck) {
-            Waypoint *point = &state.path->points[target];
+          if (now >= fNextTraceTime) {
+            Waypoint *point = &state.spPath->CurrentPathingNodes_pBuffer[uiCurrentTraceNodeIndex];
             if (point) {
-              Point3 to = {point->position.x, point->position.y,
-                           point->position.z + 128};
+              Point3 to = {point->Location_Location.x, point->Location_Location.y,
+                           point->Location_Location.z + 128};
               AlignedPoint lift = {0, 0, 128};
-              __m128 raised = _mm_add_ps(state.position.load(), lift.load());
+              __m128 raised = _mm_add_ps(state.CurrentLocation.load(), lift.load());
               AlignedPoint from = {raised.m128_f32[0], raised.m128_f32[1],
                                    raised.m128_f32[2]};
               float x = to.x - from.x, y = to.y - from.y, z = to.z - from.z;
               if (!(x * x + y * y + z * z > 4096.0f * 4096.0f)) {
                 float factorRadius = 32.0f;
-                unsigned actor = state.actor->identifier();
-                if (state.parameters)
-                  factorRadius = state.parameters->radius;
+                unsigned actor = state.rMovementState->identifier();
+                if (state.spRequest)
+                  factorRadius = state.spRequest->ActorAttributes_fRadius;
                 PathFollowerStateShortcut_SubmitTrace(from, to, factorRadius, actor);
               } else {
-                --target;
-                nextCheck = now + 0.5f;
-                valid = false;
+                --uiCurrentTraceNodeIndex;
+                fNextTraceTime = now + 0.5f;
+                bCanShortcut = false;
               }
             }
           }
@@ -205,25 +205,25 @@ bool ShortcutTest::PathFollowerStateShortcut_UpdateCanShortcut(FollowState &stat
     }
   }
 finished:
-  return valid;
+  return bCanShortcut;
 }
 
 // @f4 0x142569df0  bspathfinding/PathFollowerStateShortcut.cpp:99
 
 // Names a collision query whose results are picked up later; all bits set when there is none.
 struct bhkCollisionQueryResultHandle {
-    uint64_t m_uiHandle;
+    uint64_t ullData;
 };
 
 // The results of a collision query.
 struct bhkCollisionQueryResult {
-    bhkCollisionQueryResult() : m_pHits(0), m_uiHitCount(0), m_uiFilter(7) {}
+    bhkCollisionQueryResult() : pCollisionResultA(0), uiResultSize(0), eQueryType(7) {}
 
     bool HasHit() const;
 
-    hknpCollisionResult* m_pHits;
-    uint32_t m_uiHitCount;
-    uint32_t m_uiFilter;
+    hknpCollisionResult* pCollisionResultA;
+    uint32_t uiResultSize;
+    uint32_t eQueryType;
 };
 
 namespace bhkCollisionQuery {
@@ -252,25 +252,25 @@ private:
 
     TraceResult CheckTraceResults();
 
-    bhkCollisionQueryResultHandle m_hTrace;
+    bhkCollisionQueryResultHandle hCastResult;
 };
 
 // src: PC_PDB_2019 0x142569df0
 PathFollowerStateShortcut::TraceResult PathFollowerStateShortcut::CheckTraceResults()
 {
     TraceResult eResult = kTraceWaiting;
-    if (m_hTrace.m_uiHandle != 0xFFFFFFFFFFFFFFFF) {
+    if (hCastResult.ullData != 0xFFFFFFFFFFFFFFFF) {
         bhkCollisionQueryResult result;
-        switch (bhkCollisionQuery::GetResults(m_hTrace, result, 0)) {
+        switch (bhkCollisionQuery::GetResults(hCastResult, result, 0)) {
         case bhkCollisionQuery::kResultsReady:
             eResult = result.HasHit() ? kTraceBlocked : kTraceClear;
-            m_hTrace.m_uiHandle = 0xFFFFFFFFFFFFFFFF;
+            hCastResult.ullData = 0xFFFFFFFFFFFFFFFF;
             break;
         case bhkCollisionQuery::RS_PENDING:
             eResult = kTraceNone;
             break;
         case bhkCollisionQuery::RS_EXPIRED:
-            m_hTrace.m_uiHandle = 0xFFFFFFFFFFFFFFFF;
+            hCastResult.ullData = 0xFFFFFFFFFFFFFFFF;
             eResult = kTraceNone;
             break;
         }

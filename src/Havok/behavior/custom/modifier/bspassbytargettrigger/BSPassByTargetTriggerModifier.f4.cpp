@@ -81,7 +81,7 @@ public:
 
     void* BSPassByTargetTriggerModifier_scalar_deleting_dtor(uint32_t flags);
 
-    SharedRef shared;         // 0x98
+    SharedRef m_triggerEvent_m_payload;         // 0x98
     char pad0a0[0xb0 - 0xa0];
 };
 

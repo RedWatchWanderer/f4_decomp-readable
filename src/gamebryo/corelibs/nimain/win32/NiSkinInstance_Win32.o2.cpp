@@ -22,7 +22,7 @@ struct ReleaseVTable {
 
 struct RefObj {
     ReleaseVTable* vtable;
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 class NiSkinInstance {
@@ -55,7 +55,7 @@ public:
     int unk84;
     int unk88;
     int unk8c;
-    int sub90;
+    void* visdata_BaseBoneName;
 
 };
 
@@ -64,19 +64,19 @@ void NiSkinInstance_dtor(NiSkinInstance* self) {
     NiFree(self->m_ppkBones);
     NiFree(self->m_ppkBoneWorldTransforms);
     NiAlignedFree(self->m_pvBoneMatrices);
-    BSFixedString_dtor(&self->sub90);
+    BSFixedString_dtor(&self->visdata_BaseBoneName);
     BSTScatterTableBase_dtor_uint_BSFixedString(&self->sub68);
 
     RefObj* first = self->m_spSkinPartition;
     if (first) {
-        long remaining = _InterlockedDecrement(&first->refCount);
+        long remaining = _InterlockedDecrement(&first->m_uiRefCount);
         if (!remaining)
             first->vtable->release(first);
     }
 
     RefObj* second = self->m_spSkinData;
     if (second) {
-        long remaining = _InterlockedDecrement(&second->refCount);
+        long remaining = _InterlockedDecrement(&second->m_uiRefCount);
         if (!remaining)
             second->vtable->release(second);
     }

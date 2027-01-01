@@ -110,7 +110,7 @@ class ExtraFollower : public BSExtraData
 public:
     void RemoveNonFollowers(Actor& arActor);
 
-    BSTArray<FollowerInfo> FollowerA;   // 0x18 (reasoned name)
+    BSTArray<FollowerInfo> ActorFollowerArray;   // 0x18 (reasoned name)
 };
 
 
@@ -461,7 +461,7 @@ void ProcessLists::RunActorUpdate(Actor* apActor, bool abOnlyPackages, float afT
                         if (pFollowers)
                         {
                             pFollowers->RemoveNonFollowers(*apActor);
-                            for (BSTArrayIterator<FollowerInfo> it = pFollowers->FollowerA.begin(), itEnd = pFollowers->FollowerA.end(); it != itEnd; ++it)
+                            for (BSTArrayIterator<FollowerInfo> it = pFollowers->ActorFollowerArray.begin(), itEnd = pFollowers->ActorFollowerArray.end(); it != itEnd; ++it)
                             {
                                 if ((*it).hFollower.iBits != hPlayer_2)
                                 {
@@ -474,7 +474,7 @@ void ProcessLists::RunActorUpdate(Actor* apActor, bool abOnlyPackages, float afT
                                     }
                                 }
                             }
-                            if (pFollowers->FollowerA.size == 0)
+                            if (pFollowers->ActorFollowerArray.size == 0)
                                 apActor->spExtraList.pPtr->RemoveFollowerExtra();
                         }
                     }

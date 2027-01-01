@@ -87,11 +87,11 @@ public:
     uint32_t unk00;   // 00
 };
 
-struct BSPointerHandle_TESObjectREFR_BSUntypedPointerHa_6a1a
+struct BSPointerHandle_TESObjectREFR
 {
-    BSPointerHandle_TESObjectREFR_BSUntypedPointerHa_6a1a() : unk00(0) {}
+    BSPointerHandle_TESObjectREFR() : iBits(0) {}
 
-    uint32_t unk00;   // 00
+    uint32_t iBits;   // 00
 };
 
 struct NiPointer_NiAVObject
@@ -113,7 +113,7 @@ class AnimationObject : public SimpleAnimationGraphManagerHolder, public BSIntru
 public:
     AnimationObject();
 
-    BSPointerHandle_TESObjectREFR_BSUntypedPointerHa_6a1a hRef;   // 1C BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >
+    BSPointerHandle_TESObjectREFR hRef;   // 1C BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >
     TESObjectANIO* pTESAnimObject;   // 20
     NiPointer_NiAVObject spLoaded3D;   // 28 NiPointer<NiAVObject>
     NiPointer_QueuedAnimationObject spQueuedAnimObj;   // 30 NiPointer<QueuedAnimationObject>
@@ -161,20 +161,20 @@ struct QueuedAnimationObject
     long iRefCount;  // 30
 };
 
-struct AnimationSourcePointer
+struct NiPointer_QueuedAnimationObject
 {
-    QueuedAnimationObject* object;
+    QueuedAnimationObject* m_pObject;
 
     void Attach(QueuedAnimationObject* source)
     {
         if (source)
             _InterlockedIncrement(&source->iRefCount);
-        object = source;
+        m_pObject = source;
     }
-    void CopyFrom(const AnimationSourcePointer& other)
+    void CopyFrom(const NiPointer_QueuedAnimationObject& other)
     {
-        object = other.object;
-        Attach(other.object);
+        m_pObject = other.m_pObject;
+        Attach(other.m_pObject);
     }
 };
 
@@ -184,11 +184,11 @@ struct AnimationObject
     const void* const* vtable;  // 00
     BSAnimationGraphManager* spAnimationGraphManager_pPtr;                // 08
     SimpleAnimationGraphManagerLoadingTask* spLoadingTask_m_pObject;                // 10
-    uint32_t refCount;          // 18
+    uint32_t uiRefCount;          // 18
     uint32_t hRef_iBits;             // 1C
     TESObjectANIO* pTESAnimObject;                // 20
-    AnimationGraphPointer graph;    // 28
-    AnimationSourcePointer source;  // 30
+    AnimationGraphPointer spLoaded3D;    // 28
+    NiPointer_QueuedAnimationObject spQueuedAnimObj;  // 30
     void* BackupCheckOnRelease;                // 38
     bool bAttachVisible;                 // 40
     bool bLoadOnFinishLoadSave;                 // 41
@@ -202,12 +202,12 @@ void SimpleAnimationGraphManagerHolder_ctor(AnimationObject* holder);
 AnimationObject* AnimationObject::AnimationObject_ctor_AnimationObjects(const AnimationObject& arRhs)
 {
     SimpleAnimationGraphManagerHolder_ctor(this);
-    refCount = 0;
+    uiRefCount = 0;
     vtable = AnimationObject_vftable;
     hRef_iBits = arRhs.hRef_iBits;
     pTESAnimObject = arRhs.pTESAnimObject;
-    graph.CopyFrom(arRhs.graph);
-    source.CopyFrom(arRhs.source);
+    spLoaded3D.CopyFrom(arRhs.spLoaded3D);
+    spQueuedAnimObj.CopyFrom(arRhs.spQueuedAnimObj);
     BackupCheckOnRelease = arRhs.BackupCheckOnRelease;
     bAttachVisible = arRhs.bAttachVisible;
     bLoadOnFinishLoadSave = false;
@@ -218,8 +218,8 @@ AnimationObject* AnimationObject::AnimationObject_ctor_AnimationObjects(const An
 // @f4 0x140f8c870  game/ai/animation/AnimationObjects.cpp:74
 namespace ns_AnimationObject_ctor_BSPointerHandle {
 struct AnimationObject;
-struct Object2;
-struct Object3;
+struct BSPointerHandle_TESObjectREFR;
+struct NiPointer_QueuedAnimationObject;
 struct QueuedAnimationObject;
 
 struct AnimationObject
@@ -235,14 +235,14 @@ struct AnimationObject
     unsigned short m40; // +0x40
 };
 
-struct Object2
+struct BSPointerHandle_TESObjectREFR
 {
-    int m0; // +0x0
+    int iBits; // +0x0
 };
 
-struct Object3
+struct NiPointer_QueuedAnimationObject
 {
-    QueuedAnimationObject* m0; // +0x0
+    QueuedAnimationObject* m_pObject; // +0x0
 };
 
 struct QueuedAnimationObject
@@ -255,20 +255,20 @@ struct QueuedAnimationObject
 extern unsigned char AnimationObject_vftable[];
 void SimpleAnimationGraphManagerHolder_ctor(void*, void*, void*, void*);
 
-void* AnimationObject_ctor_BSPointerHandle(AnimationObject* apArg1, Object2* ahRef, TESObjectANIO* apTESAnimObj, Object3* arspQueued)
+void* AnimationObject_ctor_BSPointerHandle(AnimationObject* apArg1, BSPointerHandle_TESObjectREFR* ahRef, TESObjectANIO* apTESAnimObj, NiPointer_QueuedAnimationObject* arspQueued)
 {
     SimpleAnimationGraphManagerHolder_ctor(apArg1, ahRef, apTESAnimObj, arspQueued);
     apArg1->uiRefCount = 0;
     (&apArg1->m0)[0] = AnimationObject_vftable;
-    (&apArg1->hRef)[0] = ahRef->m0;
+    (&apArg1->hRef)[0] = ahRef->iBits;
     apArg1->pTESAnimObject = apTESAnimObj;
     apArg1->spLoaded3D = 0;
-    apArg1->spQueuedAnimObj = arspQueued->m0;
-    void* value3 = arspQueued->m0;
-    if (arspQueued->m0 != 0)
+    apArg1->spQueuedAnimObj = arspQueued->m_pObject;
+    void* value3 = arspQueued->m_pObject;
+    if (arspQueued->m_pObject != 0)
     {
-        void* value2 = arspQueued->m0;
-        _InterlockedIncrement((long*)&arspQueued->m0->iRefCount);
+        void* value2 = arspQueued->m_pObject;
+        _InterlockedIncrement((long*)&arspQueued->m_pObject->iRefCount);
         value3 = value2;
     }
     apArg1->spQueuedAnimObj = value3;
@@ -359,14 +359,14 @@ public:
     AnimationObjects();
 
     uint64_t unknown00;
-    BSTArray objects;
-    BSInputEnableLayer* current;
-    uint32_t lowestIndex;
+    BSTArray AnimObject;
+    BSInputEnableLayer* pInputEnableLayer;
+    uint32_t iInputLayerID;
     uint32_t ObjectALock_uiLock;
 };
 
 // src: modding community (Buffout 4 PDB)
-AnimationObjects::AnimationObjects() : current(0), lowestIndex(0x7fffffff), ObjectALock_uiLock(0)
+AnimationObjects::AnimationObjects() : pInputEnableLayer(0), iInputLayerID(0x7fffffff), ObjectALock_uiLock(0)
 {
 }
 }   // namespace ns_AnimationObjects_ctor
@@ -442,20 +442,20 @@ public:
     void Lock()
     {
         BSSafeSleep kSleeper;
-        if (_InterlockedCompareExchange(&lLock, 1, 0)) {
+        if (_InterlockedCompareExchange(&uiLock, 1, 0)) {
             do
                 kSleeper.Wait();
-            while (_InterlockedCompareExchange(&lLock, 1, 0));
+            while (_InterlockedCompareExchange(&uiLock, 1, 0));
         }
         _mm_mfence();
     }
     void Unlock()
     {
         _mm_mfence();
-        _InterlockedExchange(&lLock, 0);
+        _InterlockedExchange(&uiLock, 0);
     }
 
-    long lLock;
+    long uiLock;
 };
 
 // Holds a lock for the lifetime of the scope.
@@ -488,7 +488,7 @@ public:
 class AnimationObject {
 public:
     uint8_t unk00[0x1c];
-    BSPointerHandle<TESObjectREFR> hUser;
+    BSPointerHandle<TESObjectREFR> hRef;
 };
 
 // An array of animation objects (a BSTArray of smart pointers).
@@ -517,7 +517,7 @@ bool AnimationObjects::GetUsingAnimationObject(BSPointerHandle<TESObjectREFR> ah
     bool bFound = false;
     for (uint32_t i = 0; i < AnimObject.uiSize && !bFound; ++i) {
         AnimationObject* pObject = AnimObject.pData[i];
-        if (pObject && pObject->hUser == ahRef)
+        if (pObject && pObject->hRef == ahRef)
             bFound = true;
     }
     return bFound;
@@ -541,17 +541,17 @@ struct SpinWait {
 };
 
 struct BSNonReentrantSpinLock {
-  long value;
+  long uiLock;
   void acquire() {
     SpinWait spin;
-    while (_InterlockedCompareExchange(&value, 1, 0) != 0) {
+    while (_InterlockedCompareExchange(&uiLock, 1, 0) != 0) {
       spin.wait();
     }
     _mm_mfence();
   }
   void release() {
     _mm_mfence();
-    _InterlockedExchange(&value, 0);
+    _InterlockedExchange(&uiLock, 0);
   }
 };
 
@@ -574,8 +574,8 @@ struct MemoryContext {
 
 class BSFixedString {
 public:
-  const char *data;
-  bool operator==(const BSFixedString &o) const { return data == o.data; }
+  const char *pData;
+  bool operator==(const BSFixedString &o) const { return pData == o.pData; }
 };
 
 template <unsigned I, unsigned A> class BSUntypedPointerHandle {
@@ -592,14 +592,14 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle
 class TESObjectANIO {
 public:
   char pad[0x68];
-  BSFixedString AnimEvent;
+  BSFixedString UnloadEventName;
 };
 
 class AnimationObject {
 public:
   virtual ~AnimationObject();
   char state[16];
-  volatile long references;
+  volatile long uiRefCount;
   RefHandle hRef;
   TESObjectANIO *pTESAnimObject;
 };
@@ -636,7 +636,7 @@ void AnimationObjects::CheckEvent(RefHandle ahRef, const BSFixedString &arTestEv
   for (unsigned i = 0; i < AnimObject.size; ++i) {
     AnimationObject *o = AnimObject[i];
     if (o && o->hRef == ahRef) {
-      if (o->pTESAnimObject->AnimEvent == arTestEvent) {
+      if (o->pTESAnimObject->UnloadEventName == arTestEvent) {
         bRemoved = true;
         BSTArray_RemoveFast_AnimationObject(&AnimObject, i, 1);
         --i;
@@ -684,7 +684,7 @@ public:
 class TESObjectREFR : public TESForm {
 public:
     uint8_t unk08[0x20];
-    uint32_t flags;
+    uint32_t m_uiRefCount;
 };
 
 
@@ -709,29 +709,29 @@ void BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer* buffer, Handle_BSPointerHan
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(Handle_BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle* out, TESObjectREFR* ref);
 
-class Owner_AnimationObjects_LoadGame {
+class AnimationObjects {
 public:
     void Load(BGSLoadGameBuffer* buffer);
 
     uint8_t unk00[0x20];
-    void* block;
-    uint32_t value;
+    void* pInputEnableLayer;
+    uint32_t iInputLayerID;
 };
 
-void AnimationObjects_QueueAnimationObject(Owner_AnimationObjects_LoadGame* owner, const Handle_BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle& key, TESObjectANIO* object);
-void AnimationObjects_DrawAnimationObject(Owner_AnimationObjects_LoadGame* owner, const Handle_BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle& key, TESObjectANIO* object);
+void AnimationObjects_QueueAnimationObject(AnimationObjects* owner, const Handle_BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle& key, TESObjectANIO* object);
+void AnimationObjects_DrawAnimationObject(AnimationObjects* owner, const Handle_BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle& key, TESObjectANIO* object);
 
-void Owner_AnimationObjects_LoadGame::Load(BGSLoadGameBuffer* buffer)
+void AnimationObjects::Load(BGSLoadGameBuffer* buffer)
 {
-    void* old = block;
+    void* old = pInputEnableLayer;
     if (old) {
-        block = 0;
+        pInputEnableLayer = 0;
         if (!BSInputEnableLayer_DecRef(old))
             FreeHeap(old);
     }
-    value = 0x7fffffff;
+    iInputLayerID = 0x7fffffff;
     if (buffer->GetVersion() >= 0x28)
-        BGSLoadGameBuffer_LoadDataEndian(buffer, &value, 4, 4);
+        BGSLoadGameBuffer_LoadDataEndian(buffer, &iInputLayerID, 4, 4);
     uint32_t icount;
     BGSLoadGameBuffer_LoadDataEndian(buffer, &icount, 4, 4);
     for (uint32_t i = 0; i < icount; ++i) {
@@ -741,7 +741,7 @@ void Owner_AnimationObjects_LoadGame::Load(BGSLoadGameBuffer* buffer)
         TESObjectREFR* ref = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(formID.id));
         Handle_BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle handle;
         uint32_t key;
-        if (ref && !(ref->flags & 0x3ff))
+        if (ref && !(ref->m_uiRefCount & 0x3ff))
             key = handle.id = BSUntypedPointerHandle_21_5_hNull.id;
         else {
             BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&handle, ref);
@@ -805,23 +805,23 @@ extern float appTimer_fDelta;
 
 struct BSAnimationUpdateData
 {
-    float distance;
-    const NiPoint3* filter;
-    const IPostAnimationChannelUpdateFunctor* context;
+    float fDeltaTime;
+    const NiPoint3* pOptionalEyePosition;
+    const IPostAnimationChannelUpdateFunctor* pUpdateFunctor;
     uint32_t flags;
-    bool includeStatic;
-    bool includeDynamic;
+    bool bVisible;
+    bool bEnableFootIK;
 
     BSAnimationUpdateData()
-        : distance(appTimer_fDelta), filter(0), context(0), flags(0x1000000),
-          includeStatic(true), includeDynamic(true)
+        : fDeltaTime(appTimer_fDelta), pOptionalEyePosition(0), pUpdateFunctor(0), flags(0x1000000),
+          bVisible(true), bEnableFootIK(true)
     {}
 };
 
 struct BSAnimationGraphManager
 {
     virtual ~BSAnimationGraphManager();
-    volatile long references;
+    volatile long uiRefCount;
 };
 
 void BSAnimationGraphManager_Update(BSAnimationGraphManager* resource, const BSAnimationUpdateData* settings);
@@ -835,35 +835,35 @@ struct IAnimationGraphManagerHolder
     virtual bool GetResource(BSAnimationGraphManager** resource);
 };
 
-struct ResourceReference
+struct BSTSmartPointer_BSAnimationGraphManager
 {
-    BSAnimationGraphManager* resource;
+    BSAnimationGraphManager* pPtr;
 
-    ResourceReference() : resource(0) {}
+    BSTSmartPointer_BSAnimationGraphManager() : pPtr(0) {}
 
     bool Get(IAnimationGraphManagerHolder* source)
     {
         if (source)
-            return source->GetResource(&resource);
+            return source->GetResource(&pPtr);
         return false;
     }
 
     void Release()
     {
-        BSAnimationGraphManager* current = resource;
-        if (current && !_InterlockedDecrement(&current->references))
+        BSAnimationGraphManager* current = pPtr;
+        if (current && !_InterlockedDecrement(&current->uiRefCount))
             delete current;
     }
 };
 
 struct BSNonReentrantSpinLock
 {
-    volatile long state;
+    volatile long uiLock;
 
     void Lock()
     {
         uint32_t attempts = 0;
-        while (_InterlockedCompareExchange(&state, 1, 0))
+        while (_InterlockedCompareExchange(&uiLock, 1, 0))
         {
             if (attempts < 10000)
             {
@@ -879,7 +879,7 @@ struct BSNonReentrantSpinLock
     void Unlock()
     {
         _mm_mfence();
-        _InterlockedExchange(&state, 0);
+        _InterlockedExchange(&uiLock, 0);
     }
 };
 
@@ -907,10 +907,10 @@ void AnimationObjects::AnimationObjects_Update()
     {
         do
         {
-            ResourceReference spobjectAnimGraph;
+            BSTSmartPointer_BSAnimationGraphManager spobjectAnimGraph;
             IAnimationGraphManagerHolder* source = sources[index];
-            if (spobjectAnimGraph.Get(source) && spobjectAnimGraph.resource)
-                BSAnimationGraphManager_Update(spobjectAnimGraph.resource, &updateData);
+            if (spobjectAnimGraph.Get(source) && spobjectAnimGraph.pPtr)
+                BSAnimationGraphManager_Update(spobjectAnimGraph.pPtr, &updateData);
             spobjectAnimGraph.Release();
             ++index;
         } while (index < count);
@@ -925,7 +925,7 @@ namespace ns_AnimationObjects_lambda_1c70347b_operator_call {
 extern "C" void ShadowSceneNode_RemoveLight_NiLight(void* a, void* b);
 
 struct Cls {
-    void* unk00;
+    void* pssn;
 };
 
 struct Cls_arg {
@@ -939,7 +939,7 @@ extern "C" void* AnimationObjects_lambda_1c70347b_operator_call(Cls* self, Cls_a
     void* result = reinterpret_cast<NiAVObject*>(rcx)->IsLight();
     if (result != nullptr) {
         void* result2 = reinterpret_cast<NiAVObject*>(rbx)->IsLight();
-        void* p = *reinterpret_cast<void**>(self->unk00);
+        void* p = *reinterpret_cast<void**>(self->pssn);
         ShadowSceneNode_RemoveLight_NiLight(p, result2);
     }
     return nullptr;
@@ -1225,8 +1225,8 @@ public:
 
 struct SaveAnimObjectFunctor
 {
-    IAnimationStreamWrite* pStream;
-    BGSSaveGameBuffer** ppBuffer;
+    IAnimationStreamWrite* saveStream;
+    BGSSaveGameBuffer** apSaveGameBuffer;
 
     // src: PC_PDB_2019 0x140f8ea60
     BSContainer::ForEachResult AnimationObjects_lambda_19b3bd4f_operator_call(BSAnimObject* const& aspAnimObject) const;
@@ -1237,17 +1237,17 @@ BSContainer::ForEachResult SaveAnimObjectFunctor::AnimationObjects_lambda_19b3bd
 {
     if (aspAnimObject != 0 && aspAnimObject->pExtra != 0)
     {
-        BGSSaveGameBuffer* buffer = *ppBuffer;
+        BGSSaveGameBuffer* buffer = *apSaveGameBuffer;
         buffer->SaveFormID<TESObjectREFR, BSUntypedPointerHandle<21, 5> >(aspAnimObject->hHandle, 0);
-        (*ppBuffer)->SaveFormID(aspAnimObject->pExtra->uiFormID, 0);
-        aspAnimObject->SaveAnimationGraphManager(*pStream, true);
+        (*apSaveGameBuffer)->SaveFormID(aspAnimObject->pExtra->uiFormID, 0);
+        aspAnimObject->SaveAnimationGraphManager(*saveStream, true);
     }
     else
     {
-        (*ppBuffer)->SaveFormID(0, 0);
-        (*ppBuffer)->SaveFormID(0, 0);
+        (*apSaveGameBuffer)->SaveFormID(0, 0);
+        (*apSaveGameBuffer)->SaveFormID(0, 0);
         uint8_t flag = 0;
-        pStream->vf38(&flag);
+        saveStream->vf38(&flag);
     }
     return BSContainer::kContinue;
 }
@@ -1264,27 +1264,27 @@ struct WorkItem {
 
 // The object that owns the item list and a completion flag.
 struct WorkQueue {
-    void* owner;
-    bool* completed;
-    int wantedType;
+    void* loadStream;
+    bool* bfound;
+    int href;
 };
 
-struct WorkBatch {
-    WorkItem* item;
+struct BSTSmartPointer_AnimationObject {
+    WorkItem* pPtr;
 };
 
 void IAnimationGraphManagerHolder_LoadAnimationGraphManager(WorkItem* item, void* owner);
 
 // AnimationObjects_lambda_c40ca313_operator_call: dispatch a matching queued item, then report whether the
 // queue has not yet been completed.
-bool AnimationObjects_lambda_c40ca313_operator_call(WorkQueue* queue, WorkBatch* aspAnimObject)
+bool AnimationObjects_lambda_c40ca313_operator_call(WorkQueue* queue, BSTSmartPointer_AnimationObject* aspAnimObject)
 {
-    WorkItem* item = aspAnimObject->item;
-    if (item != nullptr && item->typeCode == queue->wantedType && item->payload != nullptr) {
-        IAnimationGraphManagerHolder_LoadAnimationGraphManager(item, queue->owner);
-        *queue->completed = true;
+    WorkItem* item = aspAnimObject->pPtr;
+    if (item != nullptr && item->typeCode == queue->href && item->payload != nullptr) {
+        IAnimationGraphManagerHolder_LoadAnimationGraphManager(item, queue->loadStream);
+        *queue->bfound = true;
     }
-    return *queue->completed == false;
+    return *queue->bfound == false;
 }
 }   // namespace ns_AnimationObjects_lambda_c40ca313_operator_call
 
@@ -1929,20 +1929,20 @@ struct AnimationObject
     long uiRefCount;
 };
 
-struct Array
+struct BSTArray
 {
-    AnimationObject** data;
-    uint32_t unk08;
+    AnimationObject** pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk0c;
-    uint32_t size;
+    uint32_t iSize;
 };
 
-void BSTArray_Clear_AnimationObject(Array* array, uint8_t abFreeMemory)
+void BSTArray_Clear_AnimationObject(BSTArray* array, uint8_t abFreeMemory)
 {
-    AnimationObject** items = array->data;
+    AnimationObject** items = array->pBuffer;
     if (items != 0)
     {
-        uint32_t count = array->size;
+        uint32_t count = array->iSize;
         for (uint32_t i = 0; i < count; ++i)
         {
             AnimationObject* item = items[i];
@@ -1953,7 +1953,7 @@ void BSTArray_Clear_AnimationObject(Array* array, uint8_t abFreeMemory)
         if (abFreeMemory)
             ((BSTArrayHeapAllocator*)array)->Deallocate();
 
-        array->size = 0;
+        array->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_Clear_AnimationObject
@@ -1963,23 +1963,23 @@ struct RefCountedObject
 {
     virtual void unk00(int flags) = 0;
 
-    uint64_t unk08;
-    uint64_t unk10;
-    long refCount;
+    uint64_t spAnimationGraphManager;
+    uint64_t spLoadingTask;
+    long uiRefCount;
 };
 
 struct RefArray
 {
-    RefCountedObject** items;
+    RefCountedObject** pBuffer;
 };
 
 void BSTArray_DestructItems_AnimationObject(RefArray* array, uint32_t startIndex, uint32_t count)
 {
-    RefCountedObject** slot = &array->items[startIndex];
+    RefCountedObject** slot = &array->pBuffer[startIndex];
     for (uint32_t i = 0; i < count; ++i)
     {
         RefCountedObject* object = *slot;
-        if (object != 0 && _InterlockedDecrement(&object->refCount) == 0)
+        if (object != 0 && _InterlockedDecrement(&object->uiRefCount) == 0)
             object->unk00(1);
         ++slot;
     }
@@ -2005,7 +2005,7 @@ void BSTSmartPointerAnimationObjectBSTSmartPointerIntrusiveRefCountArray::MoveIt
 struct Ref {
     void* vtbl;
     uint8_t pad08[16];
-    volatile long refCount;
+    volatile long uiRefCount;
     void Delete(int d) {
         typedef void (__fastcall *Fn)(void*, int);
         (*(Fn**)this)[0](this, d);
@@ -2013,10 +2013,10 @@ struct Ref {
 };
 
 struct Ptr {
-    Ref* p;
+    Ref* pPtr;
     ~Ptr() {
-        Ref* r = p;
-        if (r && _InterlockedDecrement(&r->refCount) == 0) {
+        Ref* r = pPtr;
+        if (r && _InterlockedDecrement(&r->uiRefCount) == 0) {
             r->Delete(1);
         }
     }

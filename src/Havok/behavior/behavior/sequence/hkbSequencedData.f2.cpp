@@ -17,7 +17,7 @@ struct hkbSymbolIdMap {
 };
 struct hkbVariableValueSet {
   char pad[0x10];
-  int *m_words;
+  int *m_wordVariableValues_m_data;
 };
 struct hkbBehaviorGraph {
   char pad0[0x100];
@@ -87,5 +87,5 @@ void hkbIntVariableSequencedData::update(hkbSequence *sequence, const hkbContext
   hkbSymbolIdMap *rootMap = context.getRootBehavior()->m_variableIdMap;
   const int index = convertInternalIdToInternalId(variableIdMap, rootMap, m_variableIndex);
   if (index != -1)
-    context.getRootBehavior()->m_variableValueSet->m_words[index] = value;
+    context.getRootBehavior()->m_variableValueSet->m_wordVariableValues_m_data[index] = value;
 }

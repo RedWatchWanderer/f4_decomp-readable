@@ -13,14 +13,14 @@ void hks_obj_settable(lua_State*,const HksObject*,const HksObject*,const HksObje
 namespace LuaPlus {
 class LuaObject {
     lua_State* state;
-    HksObject object;
+    HksObject m_object;
     template<class K,class V,int mode> void SetByType(const K,const V);
 };
 template<> void LuaObject::SetByType<const char*,void*,0>(const char* const key,void* const val) {
     lua_State* s = state;
     if (s->top + 3 > s->limit) s->calls.growApiStack(s,3);
     HksObject* top = s->top;
-    *top = object;
+    *top = m_object;
     s->top = top+1;
     if (!key) { top=s->top; top->type = 0; s->top=top+1; }
     else hksi_lua_pushlstring(s,key,strlen(key));

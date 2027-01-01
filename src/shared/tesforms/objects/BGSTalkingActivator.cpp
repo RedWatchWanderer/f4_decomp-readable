@@ -236,7 +236,7 @@ class BGSVoiceType;
 // src: RTTI BGSTalkingActivator
 struct BGSTalkingActivator {
     uint8_t activatorData[0x150];
-    BGSVoiceType* voiceType;   // holds the form id until the form is resolved
+    BGSVoiceType* pVoiceType;   // holds the form id until the form is resolved
 };
 
 void TESForm_LoadForm(BGSTalkingActivator* form, TESFile* file);    // base class Load
@@ -256,7 +256,7 @@ bool BGSTalkingActivator_Load(BGSTalkingActivator* form, TESFile* apFile)
         case 0x4D414E56: {   // 'VNAM'
             uint32_t itempint = 0;
             TESFile_GetChunkData_uint(apFile, &itempint, 4);
-            form->voiceType = (BGSVoiceType*)(uintptr_t)itempint;
+            form->pVoiceType = (BGSVoiceType*)(uintptr_t)itempint;
             break;
         }
         default:
@@ -883,13 +883,13 @@ ENUM_FORM_ID GetBGSTalkingActivatorFactoryFormID(const IFormFactory*)
 
 // @f4 0x140306b90  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSTalkingActivator_28_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSTalkingActivator_28 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSTalkingActivator_28_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSTalkingActivator_28_GetFormName(ConcreteFormFactory_BGSTalkingActivator_28* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSTalkingActivator_28_GetFormName
 
@@ -906,12 +906,12 @@ public:
     bool GetIgnoredBySandbox() const;
 
     unsigned char unknown000[0x140];
-    uint16_t flags;
+    uint16_t uiFlags;
 };
 
 bool TESObjectACTI::GetIgnoredBySandbox() const
 {
-    return ((flags >> 1) & 1) != 0;
+    return ((uiFlags >> 1) & 1) != 0;
 }
 
 // @f4 0x140306bb0  shared/formcomponents/TESForm.h:235
@@ -923,13 +923,13 @@ int ConcreteObjectFormFactory_BGSTalkingActivator_28_33_0_GetObjectCategory()
 
 // @f4 0x140306bc0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSTalkingActivator_28_33_0_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSTalkingActivator_28_33_0 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSTalkingActivator_28_33_0_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSTalkingActivator_28_33_0_GetObjectName(ConcreteObjectFormFactory_BGSTalkingActivator_28_33_0* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSTalkingActivator_28_33_0_GetObjectName
 
@@ -1033,12 +1033,12 @@ bool TESBoundAnimObject_IsBoundAnimObject(const BGSTalkingActivator*)
 struct Record
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned int flags;
+    unsigned __int64 SourceFiles;
+    unsigned int iFormFlags;
 };
 unsigned char TESObjectACTI_IsHeadingMarker(const Record* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 2);
+    unsigned char bits = static_cast<unsigned char>(record->iFormFlags >> 2);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 
@@ -1071,11 +1071,11 @@ void BGSTalkingActivator::SetObjectVoiceType(BGSVoiceType* apVoiceType)
 // Stand-in for the owner class until include/ defines it.
 struct Owner {
     uint8_t unknown0[86];
-    bool value;
+    bool b3rdPersonCameraReady;
 };
 
 // Stores the incoming value into the object's field.
-void MenuTopicManager_SetReady3rdPersonCamera(Owner* p, bool abReady) { p->value = abReady; }
+void MenuTopicManager_SetReady3rdPersonCamera(Owner* p, bool abReady) { p->b3rdPersonCameraReady = abReady; }
 
 // @f4 0x140306cc0  game/ai/PlayerCharacter.h:1315
 extern "C" void PlayerCharacter_SetSayingHello(void* rcx, uint32_t edx)

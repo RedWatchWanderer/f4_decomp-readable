@@ -23,16 +23,16 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : ptr(nullptr) {}
+    BSTSmartPointer() : pPtr(nullptr) {}
     ~BSTSmartPointer() {
-        T* object = ptr;
+        T* object = pPtr;
         if (object && object->DecRef() == 0)
             delete object;
     }
-    T* operator->() const { return ptr; }
+    T* operator->() const { return pPtr; }
 
 private:
-    T* ptr;
+    T* pPtr;
 };
 
 class BSScrapArrayAllocator {
@@ -74,11 +74,11 @@ public:
 class BSPathingLocation {
 public:
     bool GetNavMesh(BSTSmartPointer<BSNavmesh>& navMesh) const;
-    unsigned short GetTriangleIndex() const { return triangleIndex; }
+    unsigned short GetTriangleIndex() const { return usTriangle; }
 
 private:
     unsigned char locationData[0x28];
-    unsigned short triangleIndex;
+    unsigned short usTriangle;
 };
 
 class BSPathingLOSGridCell {
@@ -100,7 +100,7 @@ public:
 
 private:
     virtual ~BSPathingLOSGrid();
-    LOSGridCellArray cells;
+    LOSGridCellArray LOSGridCells;
 };
 
 // src: PC_PDB_2019 0x14251c770
@@ -110,11 +110,11 @@ bool BSPathingLOSGrid::SetLocationSeen(const BSPathingLocation& arLocation, bool
     if (arLocation.GetNavMesh(spmesh)) {
         BSScrapArray<unsigned int> gridCells;
         spmesh->GetGridIndicesForTriangle(arLocation.GetTriangleIndex(), gridCells);
-        const unsigned int gridSize = cells.GetSize();
+        const unsigned int gridSize = LOSGridCells.GetSize();
         for (unsigned int index = 0, count = gridCells.GetSize(); index < count; ++index) {
             const unsigned int cellIndex = gridCells[index];
             if (cellIndex < gridSize) {
-                if (cells[cellIndex]->SetLocationSeen(arLocation, abSeen))
+                if (LOSGridCells[cellIndex]->SetLocationSeen(arLocation, abSeen))
                     changed = true;
             }
         }
@@ -163,7 +163,7 @@ public:
     virtual void Slot0();
     virtual void Initialize(void* owner);
 
-    BSPathingLOSGridArray array;
+    BSPathingLOSGridArray LOSGridCells;
     BSNavmeshInfo* pNavMeshInfo;
 };
 
@@ -207,7 +207,7 @@ struct GridArray : Allocation, Count {};
 
 class BSPathingLOSGrid {
 public:
-  BSPathingLOSGrid() : pData(0) {}
+  BSPathingLOSGrid() : pNavMeshInfo(0) {}
   virtual ~BSPathingLOSGrid();
   virtual bool Read(BSPathingStreamRead &arStream);
   static void *operator new(size_t bytes) throw() {
@@ -216,7 +216,7 @@ public:
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 0, false);
   }
   GridArray Cells;
-  BSNavmeshInfo* pData;
+  BSNavmeshInfo* pNavMeshInfo;
 };
 
 struct GridTable {

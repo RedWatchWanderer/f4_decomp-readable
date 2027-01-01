@@ -70,11 +70,11 @@ struct hkFinishLoadedObjectFlag {
 struct BSRandomAlarmModifier {
     void* m_pVTable;          // +0x00
     uint8_t m_pad08[0x28];
-    uint64_t m_uFlags30;      // +0x30
+    uint64_t m_userData;      // +0x30
     uint8_t m_pad38[0x0b];
-    uint8_t m_ucField43;      // +0x43
+    uint8_t m_type;      // +0x43
     uint8_t m_pad44[0x30];
-    uint32_t m_uField74;      // +0x74
+    uint32_t m_secondsRemaining;      // +0x74
 };
 
 // Initialises the random alarm modifier.  src: RTTI (BSRandomAlarmModifier)
@@ -83,12 +83,12 @@ BSRandomAlarmModifier* BSRandomAlarmModifier_ctor_hkFinishLoadedObjectFlag(BSRan
 {
     hkbNode_ctor_hkFinishLoadedObjectFlag(self, flag.m_finishing);
 
-    self->m_uFlags30 |= 2;
+    self->m_userData |= 2;
     self->m_pVTable = BSRandomAlarmModifier_vftable;
-    self->m_uField74 = 0;
+    self->m_secondsRemaining = 0;
 
     if (flag.m_finishing)
-        self->m_ucField43 = 0x82;
+        self->m_type = 0x82;
 
     return self;
 }
@@ -209,7 +209,7 @@ struct BSRandomAlarmModifier
 {
     void* m_pVtable;                 // +0x00
     char pad08[0x30 - 0x08];
-    unsigned long long m_uiFlags30;  // +0x30
+    unsigned long long m_userData;  // +0x30
     char pad38[0x50 - 0x38];
     unsigned char m_uc50;            // +0x50
     char pad51[0x58 - 0x51];
@@ -237,7 +237,7 @@ BSRandomAlarmModifier* BSRandomAlarmModifier_ctor_2(BSRandomAlarmModifier* self,
     AssignPtr(&self->m_p68, mod->m_p68);
     self->m_uc70 = mod->m_uc70;
     self->m_i74 = mod->m_i74;
-    self->m_uiFlags30 |= 2;
+    self->m_userData |= 2;
     return self;
 }
 }   // namespace ns_BSRandomAlarmModifier_ctor_2
@@ -333,8 +333,8 @@ protected:
     float ChooseNewRandomNumber(const hkbContext& context);
 
 private:
-    float m_minTime;
-    float m_maxTime;
+    float m_alarmTimeSecondsMin;
+    float m_alarmTimeSecondsMax;
 };
 
 // src: PC_PDB_2019 0x141f72a00
@@ -343,8 +343,8 @@ float BSRandomAlarmModifier::ChooseNewRandomNumber(const hkbContext& arContext)
     float alarmTime = 1.0f;
     const hkbBehaviorGraph* behavior = arContext.getRootBehavior();
     hkPseudoRandomGenerator* random = behavior ? behavior->getPseudoRandomGenerator() : nullptr;
-    if (random && m_minTime >= 0.0f && m_maxTime >= 0.0f && !(m_minTime > m_maxTime))
-        alarmTime = random->getRandRange(m_minTime, m_maxTime);
+    if (random && m_alarmTimeSecondsMin >= 0.0f && m_alarmTimeSecondsMax >= 0.0f && !(m_alarmTimeSecondsMin > m_alarmTimeSecondsMax))
+        alarmTime = random->getRandRange(m_alarmTimeSecondsMin, m_alarmTimeSecondsMax);
     return alarmTime;
 }
 }   // namespace ns_BSRandomAlarmModifier_ChooseNewRandomNumber
@@ -509,7 +509,7 @@ public:
 	void* BSRandomAlarmModifier_scalar_deleting_dtor(uint32_t flags);
 
 	char pad10[0x58];
-	hkbEventPayload* shared;       // 0x68
+	hkbEventPayload* m_alarmEvent_m_payload;       // 0x68
 	char pad70[8];
 };
 
@@ -517,10 +517,10 @@ void hkbNode_dtor(BSRandomAlarmModifier* self) throw();
 
 void* BSRandomAlarmModifier::BSRandomAlarmModifier_scalar_deleting_dtor(uint32_t flags)
 {
-	hkbEventPayload* s = shared;
+	hkbEventPayload* s = m_alarmEvent_m_payload;
 	if (s)
 		s->Release();
-	shared = 0;
+	m_alarmEvent_m_payload = 0;
 	hkbNode_dtor(this);
 	if (flags & 1)
 		operator delete(this, sizeof(*this));

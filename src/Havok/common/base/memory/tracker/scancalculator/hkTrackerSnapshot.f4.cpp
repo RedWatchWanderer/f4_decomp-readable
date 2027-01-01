@@ -24,7 +24,7 @@ struct hkDefaultMemoryTracker {
     virtual const hkClass* getClassType() const;
 
     hkUint8 m_pad[0x98];
-    hkMapBase<hkUlong, ClassAlloc*> m_classMap;
+    hkMapBase<hkUlong, ClassAlloc*> m_classAllocMap;
 };
 
 
@@ -53,13 +53,13 @@ public:
 
 struct hkArrayStreamWriter : public hkStreamWriter {
     hkArrayBase<char>* m_arr;
-    hkMemoryAllocator* m_alloc;
+    hkMemoryAllocator* m_allocator;
     int m_offset;
     int m_ownerShip;
 
     inline hkArrayStreamWriter(hkArrayBase<char>* arr, hkMemoryAllocator* alloc, int ownerShip)
-        : m_arr(arr), m_alloc(alloc), m_offset(arr->getSize()), m_ownerShip(ownerShip) {
-        m_arr->_reserve(*m_alloc, m_arr->getSize() + 1);
+        : m_arr(arr), m_allocator(alloc), m_offset(arr->getSize()), m_ownerShip(ownerShip) {
+        m_arr->_reserve(*m_allocator, m_arr->getSize() + 1);
         (*m_arr)[m_arr->getSize()] = 0;
     }
     virtual ~hkArrayStreamWriter() {
@@ -85,15 +85,15 @@ extern "C" unsigned int compareClassAllocs(const hkDefaultMemoryTracker::ClassAl
 
 struct hkTrackerSnapshot {
     hkMemoryAllocator* m_mem;
-    hkArrayBase<hkDefaultMemoryTracker::ClassAlloc> m_classAllocs;
-    hkMemorySnapshot m_snapshot;
-    hkArrayBase<char> m_memStats;
+    hkArrayBase<hkDefaultMemoryTracker::ClassAlloc> m_classAllocations;
+    hkMemorySnapshot m_rawSnapshot;
+    hkArrayBase<char> m_memSysStatistics;
 
     hkResult hkTrackerSnapshot_init(hkMemorySystem* memSys, hkDefaultMemoryTracker* tracker);
 };
 
 hkResult hkTrackerSnapshot::hkTrackerSnapshot_init(hkMemorySystem* memorySystem, hkDefaultMemoryTracker* tracker) {
-    m_classAllocs._clearAndDeallocate(*m_mem);
+    m_classAllocations._clearAndDeallocate(*m_mem);
 
     if (!tracker) {
         tracker = hkMemoryTracker_s_singleton;
@@ -106,30 +106,30 @@ hkResult hkTrackerSnapshot::hkTrackerSnapshot_init(hkMemorySystem* memorySystem,
         memorySystem = &hkMemorySystem::getInstance();
     }
 
-    m_snapshot.setAllocator(m_mem);
-    memorySystem->getMemorySnapshot(m_snapshot);
-    m_snapshot.sort();
+    m_rawSnapshot.setAllocator(m_mem);
+    memorySystem->getMemorySnapshot(m_rawSnapshot);
+    m_rawSnapshot.sort();
 
     {
-        hkArrayStreamWriter writer(&m_memStats, m_mem, 1);
+        hkArrayStreamWriter writer(&m_memSysStatistics, m_mem, 1);
         hkOstream memoryOstream(&writer);
         memorySystem->printStatistics(memoryOstream);
     }
 
-    m_classAllocs._reserve(*m_mem, tracker->m_classMap.getSize());
-    m_classAllocs.clear();
+    m_classAllocations._reserve(*m_mem, tracker->m_classAllocMap.getSize());
+    m_classAllocations.clear();
 
-    const hkMapBase<hkUlong, hkDefaultMemoryTracker::ClassAlloc*>& classMap = tracker->m_classMap;
+    const hkMapBase<hkUlong, hkDefaultMemoryTracker::ClassAlloc*>& classMap = tracker->m_classAllocMap;
     for (hkMapBase<hkUlong, hkDefaultMemoryTracker::ClassAlloc*>::Iterator it = classMap.getIterator();
          classMap.isValid(it);
          it = classMap.getNext(it)) {
         hkDefaultMemoryTracker::ClassAlloc* ca = classMap.getValue(it);
-        m_classAllocs._expandOne(*m_mem) = *ca;
+        m_classAllocations._expandOne(*m_mem) = *ca;
     }
 
-    if (m_classAllocs.getSize() > 1) {
+    if (m_classAllocations.getSize() > 1) {
         hkAlgorithm::quickSortRecursive<hkDefaultMemoryTracker::ClassAlloc, unsigned int (*)(const hkDefaultMemoryTracker::ClassAlloc&, const hkDefaultMemoryTracker::ClassAlloc&)>(
-            m_classAllocs.begin(), 0, m_classAllocs.getSize() - 1, compareClassAllocs);
+            m_classAllocations.begin(), 0, m_classAllocations.getSize() - 1, compareClassAllocs);
     }
 
     return HK_SUCCESS;

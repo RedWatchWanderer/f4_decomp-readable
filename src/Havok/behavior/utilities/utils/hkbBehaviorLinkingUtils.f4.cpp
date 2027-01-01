@@ -34,7 +34,7 @@ public:
 
 private:
     unsigned char m_attributeVariableAndEventData[0x50];
-    unsigned char m_initialVariableValues[8];
+    unsigned char m_variableInitialValues[8];
     hkRefPtr<hkbBehaviorGraphStringData> m_stringData;
 };
 
@@ -92,7 +92,7 @@ void hkArrayUtil_reserveMore(hkMemoryAllocator* allocator, void* array, int32_t 
 
 struct hkbBehaviorGraphData {
     uint8_t unk00[0x68];
-    hkbBehaviorGraphStringData* bodies;
+    hkbBehaviorGraphStringData* m_stringData;
 };
 
 struct hkbBehaviorGraph;
@@ -102,12 +102,12 @@ struct hkbBehaviorGraph {
     void hkbBehaviorLinkingUtils_linkBehavior(void* a, void* b, void* c, void* d);
 
     uint8_t unk00[0xc8];
-    hkbBehaviorGraphData* world;
+    hkbBehaviorGraphData* m_data;
 };
 
 // Runs the batch operation on this system alone.
 void hkbBehaviorGraph::hkbBehaviorLinkingUtils_linkBehavior(void* attributeLinker, void* variableLinker, void* eventLinker, void* characterPropertyLinker) {
-    if (world && world->bodies) {
+    if (m_data && m_data->m_stringData) {
         hkArray<hkbBehaviorGraph*> behaviors;
         behaviors.pushBack(this);
         hkbBehaviorLinkingUtils_linkBehaviors(&behaviors, attributeLinker, variableLinker, eventLinker, characterPropertyLinker);
@@ -394,7 +394,7 @@ public:
   char m_pad1[0xc0 - sizeof(hkbNode)];
   hkbNode *m_rootGenerator;
   char m_pad2[0x1a8 - 0xc8];
-  hkUint16 m_linkedState;
+  hkUint16 m_nextUniqueId;
   char m_pad3[1];
   hkBool m_isLinked;
 };
@@ -414,7 +414,7 @@ public:
 static __forceinline void resetBehavior(hkbBehaviorGraph &behavior) throw() {
   behavior.m_isLinked = false;
   behavior.m_id = 0;
-  behavior.m_linkedState = 0;
+  behavior.m_nextUniqueId = 0;
   hkbBehaviorGraph_setEventIdMap(&behavior, 0);
   hkbBehaviorGraph_setVariableIdMap(&behavior, 0);
   hkbBehaviorGraph_setAttributeIdMap(&behavior, 0);
@@ -685,7 +685,7 @@ public:
 
 struct Trigger {
   hkReal m_time;
-  hkbEventProperty m_event;
+  hkbEventProperty m_eventId;
 };
 
 class hkbAnimationBindingWithTriggers : public hkReferencedObject {
@@ -707,15 +707,15 @@ public:
 extern hkContainerTempAllocator::Allocator hkContainerTempAllocator_s_alloc;
 inline hkMemoryAllocator &getTempAllocator() { return hkContainerTempAllocator_s_alloc; }
 
-class StrBuf {
+class hkStringBuf {
 public:
-  StrBuf() throw() {
-    m_data = m_inplace;
+  hkStringBuf() throw() {
+    m_data = m_string_m_storage;
     m_capacityAndFlags = 0x80000080;
     m_size = 1;
-    m_inplace[0] = 0;
+    m_string_m_storage[0] = 0;
   }
-  ~StrBuf() throw() {
+  ~hkStringBuf() throw() {
     m_size = 0;
     if (m_capacityAndFlags >= 0) {
       getTempAllocator().bufFree(m_data, m_capacityAndFlags & 0x3fffffff);
@@ -727,10 +727,10 @@ public:
   char *m_data;
   int m_size;
   int m_capacityAndFlags;
-  char m_inplace[128];
+  char m_string_m_storage[128];
 };
 
-extern unsigned int hkbBehaviorLinkingUtils_SplitAnnotationToEventAndPayload(const char *apAnnotation, StrBuf &arEventName, StrBuf &arPayload) throw();
+extern unsigned int hkbBehaviorLinkingUtils_SplitAnnotationToEventAndPayload(const char *apAnnotation, hkStringBuf &arEventName, hkStringBuf &arPayload) throw();
 
 class hkbBehaviorLinkingUtils {
 public:
@@ -752,11 +752,11 @@ void hkbBehaviorLinkingUtils::convertAnnotationsToTriggers(hkbAnimationBindingWi
       if (eventId != -1) {
         Trigger trigger;
         trigger.m_time = annotation.m_time;
-        trigger.m_event.m_id = eventId;
+        trigger.m_eventId.m_id = eventId;
         bindingWithTriggers->m_triggers.pushBack(trigger);
       } else {
-        StrBuf splitEventName;
-        StrBuf splitPayload;
+        hkStringBuf splitEventName;
+        hkStringBuf splitPayload;
         if (hkbBehaviorLinkingUtils_SplitAnnotationToEventAndPayload(annotation.m_text.cString(), splitEventName, splitPayload)) {
           eventId = annotationToEventIdMap.getWithDefault(splitEventName.cString(), -1);
           if (eventId != -1) {
@@ -764,7 +764,7 @@ void hkbBehaviorLinkingUtils::convertAnnotationsToTriggers(hkbAnimationBindingWi
             payload->m_data = splitPayload.cString();
             Trigger trigger;
             trigger.m_time = annotation.m_time;
-            trigger.m_event = hkbEventProperty(eventId, payload);
+            trigger.m_eventId = hkbEventProperty(eventId, payload);
             bindingWithTriggers->m_triggers.pushBack(trigger);
           }
         }
@@ -822,7 +822,7 @@ struct hkbBundleStrings {
 class hkbCharacterStringData {
 public:
   char m_pad[0x30];
-  hkArray<hkbBundleStrings> m_bundleNames;
+  hkArray<hkbBundleStrings> m_animationBundleNameData;
 };
 
 class hkbNode {
@@ -861,16 +861,16 @@ struct NodeInfoTempAllocator {
   hkMemoryAllocator &get(const void *) const { return hkContainerTempAllocator_s_alloc; }
 };
 inline hkMemoryAllocator &getTempAllocator() { return hkContainerTempAllocator_s_alloc; }
-class AnimationNameBuf;
-extern void hkStringBuf_ctor_char(AnimationNameBuf *self, const char *s) throw();
-extern void hkStringBuf_operator_assign_char(AnimationNameBuf *self, const char *s) throw();
-extern void hkStringBuf_lowerCase(AnimationNameBuf *self) throw();
+class hkStringBuf;
+extern void hkStringBuf_ctor_char(hkStringBuf *self, const char *s) throw();
+extern void hkStringBuf_operator_assign_char(hkStringBuf *self, const char *s) throw();
+extern void hkStringBuf_lowerCase(hkStringBuf *self) throw();
 extern const char *hkString_strRchr(const char *haystack, int needle) throw();
 extern void hkbUtils_collectNodesLeafFirst(hkbNode *rootNode, const hkbBehaviorGraph *behavior, int flags, void *nodeInfo) throw();
-class AnimationNameBuf {
+class hkStringBuf {
 public:
-  AnimationNameBuf(const char *s) throw() { hkStringBuf_ctor_char(this, s); }
-  ~AnimationNameBuf() throw() {
+  hkStringBuf(const char *s) throw() { hkStringBuf_ctor_char(this, s); }
+  ~hkStringBuf() throw() {
     m_size = 0;
     if (m_capacityAndFlags >= 0) {
       getTempAllocator().bufFree(m_data, m_capacityAndFlags & 0x3fffffff);
@@ -883,7 +883,7 @@ public:
   char *m_data;
   int m_size;
   int m_capacityAndFlags;
-  char m_inplace[128];
+  char m_string_m_storage[128];
 };
 
 class hkbBehaviorLinkingUtils {
@@ -913,9 +913,9 @@ void hkbBehaviorLinkingUtils::linkClipBindings(const hkbCharacterStringData *str
   hkArray<hkbUtils::NodeBehaviorPair, NodeInfoTempAllocator> nodeInfos;
   hkbUtils_collectNodesLeafFirst(rootBehavior->m_rootGenerator, rootBehavior, 0, &nodeInfos);
 
-  if (stringData && stringData->m_bundleNames.getSize()) {
+  if (stringData && stringData->m_animationBundleNameData.getSize()) {
     hkStringMap<BundleBindingInfo *, hkContainerHeapAllocator> bundleNameToBundleInfoMap;
-    hkLocalArray<BundleBindingInfo> bundleInfoMapStorage(stringData->m_bundleNames.getSize());
+    hkLocalArray<BundleBindingInfo> bundleInfoMapStorage(stringData->m_animationBundleNameData.getSize());
     hkStringMap<int, hkContainerHeapAllocator> looseAnimationNameToIdxMap;
     buildClipNameDataToBundleNameData(stringData, bundleNameToBundleInfoMap, bundleInfoMapStorage,
                                       looseAnimationNameToIdxMap);
@@ -925,7 +925,7 @@ void hkbBehaviorLinkingUtils::linkClipBindings(const hkbCharacterStringData *str
       if (node->m_type == HKB_NODE_TYPE_CLIP_GENERATOR) {
         hkbClipGenerator *clip = static_cast<hkbClipGenerator *>(node);
         const char *name = clip->m_animationName.cString();
-        AnimationNameBuf animationName(name ? hkString_strRchr(name, '\\') : "");
+        hkStringBuf animationName(name ? hkString_strRchr(name, '\\') : "");
         if (animationName.getLength() == 0) {
           animationName.assign(clip->m_animationName.cString());
         } else {
@@ -1024,7 +1024,7 @@ extern void hkStringPtr_dtor(void *self) throw();
 struct ErrorString {
     __forceinline ErrorString() throw() { hkStringPtr_ctor(this); }
     __forceinline ~ErrorString() throw() { hkStringPtr_dtor(this); }
-    char m_data[8];
+    char m_stringAndFlag[8];
 };
 
 class hkbBehaviorGraph {
@@ -1173,26 +1173,26 @@ struct BundleDesc {
 
 struct hkbCharacterStringData {
     hkUint8 m_pad0[0x30];
-    hkArray<BundleDesc> m_bundles;
+    hkArray<BundleDesc> m_animationBundleNameData;
 };
 
 struct hkbAnimationBindingSet {
     hkUint8 m_pad0[0x10];
     hkArray<hkbAnimationBindingWithTriggers*> m_bindings;
-    hkArray<hkRefPtr<hkReferencedObject> > m_bundles;
+    hkArray<hkRefPtr<hkReferencedObject> > m_assetBundles;
 };
 
 void initAnimationBindingSet(const hkbCharacterStringData* stringData, hkbAnimationBindingSet* abs) {
     if (!stringData || !abs) {
         return;
     }
-    if (abs->m_bindings.getSize() != 0 || abs->m_bundles.getSize() != 0) {
+    if (abs->m_bindings.getSize() != 0 || abs->m_assetBundles.getSize() != 0) {
         return;
     }
-    abs->m_bundles.setSize(stringData->m_bundles.getSize());
-    for (int i = 0; i < stringData->m_bundles.getSize(); ++i) {
-        const BundleDesc& bundle = stringData->m_bundles[i];
-        abs->m_bundles[i] = 0;
+    abs->m_assetBundles.setSize(stringData->m_animationBundleNameData.getSize());
+    for (int i = 0; i < stringData->m_animationBundleNameData.getSize(); ++i) {
+        const BundleDesc& bundle = stringData->m_animationBundleNameData[i];
+        abs->m_assetBundles[i] = 0;
         int start = abs->m_bindings.getSize();
         abs->m_bindings.expandBy(bundle.m_numBindings);
         for (int j = 0; j < bundle.m_numBindings; ++j) {

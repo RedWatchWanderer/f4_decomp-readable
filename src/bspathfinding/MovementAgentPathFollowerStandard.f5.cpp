@@ -185,7 +185,7 @@ class BSPathingNode
 {
   public:
     BSPathingLocation Location;
-    const MovementMessage* pTriangle;
+    const MovementMessage* spActionAtNode;
     unsigned __int64 unk38;
     unsigned __int64 unk40;
 };
@@ -514,7 +514,7 @@ void MovementAgentPathFollowerStandard::SetNewPath(
                 for (int i = uiNextNodeWithAction; i >= 0; --i)
                 {
                     const BSPathingNode* pNode = &spPath->CurrentPathingNodes[i];
-                    if (pNode && pNode->pTriangle &&
+                    if (pNode && pNode->spActionAtNode &&
                         fabsf(pNode->Location.Location.x - location.x) < spRequest->ActorAttributes.fRadius &&
                         fabsf(pNode->Location.Location.y - location.y) < spRequest->ActorAttributes.fRadius)
                     {
@@ -1390,24 +1390,24 @@ static inline const MovementStateMethods *stateMethods(IMovementState *state) {
     return *reinterpret_cast<const MovementStateMethods *const *>(state);
 }
 extern float IMovementState_DenormalizeSpeed(const IMovementState *, float);
-struct SphereArena;
-extern void BSTObjectArena_dtor_ObstacleMovingSphere(SphereArena *);
-struct SphereArena : BSTObjectArenaScrapAllocBase {
-    void *head;
-    void **link;
-    void *tail, *spare, *back, *front;
-    unsigned count;
+struct BSTObjectArena;
+extern void BSTObjectArena_dtor_ObstacleMovingSphere(BSTObjectArena *);
+struct BSTObjectArena : BSTObjectArenaScrapAllocBase {
+    void *pHead;
+    void **ppTail;
+    void *pCurr, *pAvail, *pCurrAddPos, *pCurrHeadPos;
+    unsigned Size;
 
-    SphereArena() {
-        head = 0;
-        link = &head;
-        tail = 0;
-        spare = 0;
-        back = 0;
-        front = 0;
-        count = 0;
+    BSTObjectArena() {
+        pHead = 0;
+        ppTail = &pHead;
+        pCurr = 0;
+        pAvail = 0;
+        pCurrAddPos = 0;
+        pCurrHeadPos = 0;
+        Size = 0;
     }
-    ~SphereArena() { BSTObjectArena_dtor_ObstacleMovingSphere(this); }
+    ~BSTObjectArena() { BSTObjectArena_dtor_ObstacleMovingSphere(this); }
 };
 struct IMovementMotionDrivenControl : IMovementInterface {
     virtual void getMotion();
@@ -1420,7 +1420,7 @@ struct IMovementQueryState : IMovementInterface {
 };
 struct IMovementQueryActorAvoidance : IMovementInterface {
     virtual void getObstacles();
-    virtual bool getSpheres(SphereArena &) const;
+    virtual bool getSpheres(BSTObjectArena &) const;
 };
 struct IMovementControllerRegisterInterface {
     virtual ~IMovementControllerRegisterInterface();
@@ -1472,7 +1472,7 @@ class PathFollowerStateFollowPathToParameter {
                                             const NiPoint3A &, NiPoint3A &);
 };
 // The caller passes the arena by const reference as the first argument.
-extern bool MovementPlannerArbiter_CheckVelocityAgainstMovingSpheres(const SphereArena &, const NiPoint3 &, const NiPoint3 &, bool, float &);
+extern bool MovementPlannerArbiter_CheckVelocityAgainstMovingSpheres(const BSTObjectArena &, const NiPoint3 &, const NiPoint3 &, bool, float &);
 
 // src: PC_PDB_2019 0x142509c80
 bool MovementAgentPathFollowerStandard::ShouldRotateTowardsMovementVector(
@@ -1515,8 +1515,8 @@ bool MovementAgentPathFollowerStandard::ShouldRotateTowardsMovementVector(
             if (rotate && spRequest && stateMethods(pMovementState)->useVelocityObstacles(pMovementState)) {
                 IMovementQueryActorAvoidance *queryObstacles = query<IMovementQueryActorAvoidance>(IMovementQueryActorAvoidance_TypeString);
                 if (queryObstacles) {
-                    SphereArena sphereObstacles;
-                    if (queryObstacles->getSpheres(sphereObstacles) && sphereObstacles.count) {
+                    BSTObjectArena sphereObstacles;
+                    if (queryObstacles->getSpheres(sphereObstacles) && sphereObstacles.Size) {
                         normalize(pathDirection);
                         IMovementParameters *params = spRequest->spDefaultParameters;
                         IMovementState *state = pMovementState;

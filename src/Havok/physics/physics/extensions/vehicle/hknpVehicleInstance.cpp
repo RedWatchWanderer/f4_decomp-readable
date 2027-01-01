@@ -721,7 +721,7 @@ public:
     void addTimerCommand(const char* command)
     {
         TimerCommand* timer = reinterpret_cast<TimerCommand*>(m_end);
-        if (m_end < m_capacityEnd) {
+        if (m_end < m_capacityMinus16) {
             timer->m_command = command;
             timer->m_time0 = static_cast<hkUint32>(__rdtsc());
             m_end = reinterpret_cast<char*>(timer + 1);
@@ -737,7 +737,7 @@ private:
     char* m_start;
     char* m_end;
     char* m_capacity;
-    char* m_capacityEnd;
+    char* m_capacityMinus16;
 };
 
 struct hknpBodyIdBaseDiscriminant;
@@ -766,7 +766,7 @@ public:
 
 class hknpMotionManager {
 public:
-    hkUint8 m_motionOwnership[8];
+    hkUint8 m_bodyManager[8];
     hkArray<hknpMotion> m_motions;
     hkUint8 m_remainingMotionManagementState[0x30];
 };
@@ -831,8 +831,8 @@ public:
     void applyForcesFromStep(StepResults& stepResults);
 
 private:
-    hkUint8 m_actionState[8];
-    hknpBodyId m_chassisBodyId;
+    hkUint8 m_userData[8];
+    hknpBodyId m_bodyId;
     hknpWorld* m_world;
 };
 
@@ -840,7 +840,7 @@ private:
 void hknpVehicleInstance::applyForcesFromStep(StepResults& vehicleResults)
 {
     hkMonitorStream::getInstance().addTimerCommand("TtApplyVehicleForces");
-    const hknpBody& chassisBody = m_world->getBody(m_chassisBodyId);
+    const hknpBody& chassisBody = m_world->getBody(m_bodyId);
     hknpMotion& chassisMotion = m_world->accessMotion(chassisBody.m_motionId);
     chassisMotion.setAngularVelocity(vehicleResults.m_chassisAngularVel);
     chassisMotion.m_linearVelocity = vehicleResults.m_chassisLinearVel;
@@ -978,8 +978,8 @@ namespace ns_hknpVehicleInstance_calcKMPH {
 #undef hkSse_floatThree
 #undef hkSse_floatHalf
 class WorldReadAccess { hknpThreadSafetyCheck* check; public: WorldReadAccess(hknpThreadSafetyCheck& value):check(&value){check->acquireReadAccess();} ~WorldReadAccess(){check->releaseReadAccess();} };
-struct hknpBodyId { int value; };
-struct hknpMotionId { int value; };
+struct hknpBodyId { int m_value; };
+struct hknpMotionId { int m_value; };
 class hknpBody { public: unsigned char unknown00[104]; hknpMotionId m_motionId; unsigned char unknown6c[36]; };
 struct hknpBodyManager { unsigned char unknown00[16]; hkArray<hknpBody> m_bodies; };
 struct hknpMotionManager { unsigned char unknown00[8]; hkArray<hknpMotion> m_motions; };
@@ -988,8 +988,8 @@ class hknpWorld {
     unsigned char unknown30[168]; hknpMotionManager m_motionManager;
     unsigned char unknownf0[1440]; mutable hknpThreadSafetyCheck m_threadSafetyCheck;
 public:
-    const hknpBody& getBody(hknpBodyId id) const { WorldReadAccess guard(m_threadSafetyCheck); return m_bodyManager.m_bodies[id.value]; }
-    const hknpMotion& getMotion(hknpMotionId id) const { WorldReadAccess guard(m_threadSafetyCheck); return m_motionManager.m_motions[id.value]; }
+    const hknpBody& getBody(hknpBodyId id) const { WorldReadAccess guard(m_threadSafetyCheck); return m_bodyManager.m_bodies[id.m_value]; }
+    const hknpMotion& getMotion(hknpMotionId id) const { WorldReadAccess guard(m_threadSafetyCheck); return m_motionManager.m_motions[id.m_value]; }
 };
 class hknpAction : public hkReferencedObject { void* unknown10; };
 class hknpUnaryAction : public hknpAction { public: hknpBodyId m_bodyId; };
@@ -1013,8 +1013,8 @@ namespace ns_hknpVehicleInstance_calcMPH {
 #undef hkSse_floatThree
 #undef hkSse_floatHalf
 class WorldReadAccess { hknpThreadSafetyCheck* check; public: WorldReadAccess(hknpThreadSafetyCheck& value):check(&value){check->acquireReadAccess();} ~WorldReadAccess(){check->releaseReadAccess();} };
-struct hknpBodyId { int value; };
-struct hknpMotionId { int value; };
+struct hknpBodyId { int m_value; };
+struct hknpMotionId { int m_value; };
 class hknpBody { public: unsigned char unknown00[104]; hknpMotionId m_motionId; unsigned char unknown6c[36]; };
 struct hknpBodyManager { unsigned char unknown00[16]; hkArray<hknpBody> m_bodies; };
 struct hknpMotionManager { unsigned char unknown00[8]; hkArray<hknpMotion> m_motions; };
@@ -1023,8 +1023,8 @@ class hknpWorld {
     unsigned char unknown30[168]; hknpMotionManager m_motionManager;
     unsigned char unknownf0[1440]; mutable hknpThreadSafetyCheck m_threadSafetyCheck;
 public:
-    const hknpBody& getBody(hknpBodyId id) const { WorldReadAccess guard(m_threadSafetyCheck); return m_bodyManager.m_bodies[id.value]; }
-    const hknpMotion& getMotion(hknpMotionId id) const { WorldReadAccess guard(m_threadSafetyCheck); return m_motionManager.m_motions[id.value]; }
+    const hknpBody& getBody(hknpBodyId id) const { WorldReadAccess guard(m_threadSafetyCheck); return m_bodyManager.m_bodies[id.m_value]; }
+    const hknpMotion& getMotion(hknpMotionId id) const { WorldReadAccess guard(m_threadSafetyCheck); return m_motionManager.m_motions[id.m_value]; }
 };
 class hknpAction : public hkReferencedObject { void* unknown10; };
 class hknpUnaryAction : public hknpAction { public: hknpBodyId m_bodyId; };
@@ -1146,10 +1146,10 @@ struct __declspec(align(16)) hkpVehicleFrictionSolverAxleParams
 
 struct __declspec(align(16)) hkpVehicleFrictionSolverParams
 {
-    hkpVehicleFrictionSolverAxleParams axles[2];
+    hkpVehicleFrictionSolverAxleParams m_axleParams[2];
     uint64_t fieldC0[2];
-    hkpVelocityAccumulator chassisAccum;
-    uint64_t field150[16];
+    hkpVelocityAccumulator m_chassis;
+    uint64_t m_chassisAtLastIntegration[16];
 };
 
 struct hknpWorld
@@ -1253,7 +1253,7 @@ void hknpVehicleInstance::simulateVehicle(
 
     __m128 zeroVector = _mm_setzero_ps();
     uint64_t zeroValue = 0;
-    hkpVehicleFrictionSolverAxleParams* axle = frictionParams.axles;
+    hkpVehicleFrictionSolverAxleParams* axle = frictionParams.m_axleParams;
     for (int64_t axleIndex = 0; axleIndex < 2; ++axleIndex, ++axle)
     {
         _mm_store_ps((float*)&axle->vectors[0], zeroVector);
@@ -1302,12 +1302,12 @@ void hknpVehicleInstance::simulateVehicle(
     groundHolder.value = world->m_motionManager_m_motions_m_data + (int64_t)groundHolder.value * 128;
     hknpThreadSafetyCheck_releaseReadAccess((uint8_t*)world + 0x690);
 
-    hknpVehicleInstance_applyDampingToChassisAccumulator(this, deltaTime, frictionParams.chassisAccum, *(const hknpMotion*)groundHolder.value);
-    hknpVehicleInstance_getExtraTorqueFactor(this, deltaTime, frictionParams.chassisAccum);
+    hknpVehicleInstance_applyDampingToChassisAccumulator(this, deltaTime, frictionParams.m_chassis, *(const hknpMotion*)groundHolder.value);
+    hknpVehicleInstance_getExtraTorqueFactor(this, deltaTime, frictionParams.m_chassis);
     hknpVehicleInstance_applyFrictionSolver(this, deltaTime, frictionParams);
-    hknpVehicleInstance_calcChassisVelocities(this, frictionParams.chassisAccum, vehicleResults);
+    hknpVehicleInstance_calcChassisVelocities(this, frictionParams.m_chassis, vehicleResults);
     hknpVehicleInstance_calcGroundBodyVelocities(
-        this, deltaTime, frictionParams.axles, groundBody, vehicleResults,
+        this, deltaTime, frictionParams.m_axleParams, groundBody, vehicleResults,
         groundOriginalLinearVel, groundOriginalAngularVel);
     hknpVehicleInstance_applyResultsToWheelInfo(this, deltaTime, groundBody, frictionParams);
 
@@ -1358,8 +1358,8 @@ public:
     hknpWorld* m_world;
     hknpMotionManager* m_motionManager;
     hknpBody* m_bodies;
-    int m_bodyCount;
-    int m_bodyCapacity;
+    int m_bodies_m_size;
+    int m_bodies_m_capacityAndFlags;
 };
 
 class hknpWorld : public hkReferencedObject
@@ -1486,9 +1486,9 @@ public:
         hkVector4f m_rayEndPointWs;
         hkReal m_currentSuspensionLength;
         hkVector4f m_suspensionDirectionWs;
-        hkVector4f m_spinAxisCs;
+        hkVector4f m_spinAxisChassisSpace;
         hkVector4f m_spinAxisWs;
-        hkQuaternionf m_steeringOrientationCs;
+        hkQuaternionf m_steeringOrientationChassisSpace;
         hkReal m_spinVelocity;
         hkReal m_noSlipIdealSpinVelocity;
         hkReal m_spinAngle;
@@ -1563,9 +1563,9 @@ void hknpVehicleInstance::updateWheels(float deltaTime, const hknpVehicleWheelCo
         steering_rotation.m_vec.setMul(hkSimdFloat32::fromFloat(halfAngle), m_suspension->m_wheelParams[wheelIndex].m_directionCs);
         steering_rotation.setReal(1.0f);
         steering_rotation.normalize<HK_ACC_MID, HK_SQRT_SET_ZERO>();
-        wheel.m_steeringOrientationCs = steering_rotation;
-        wheel.m_spinAxisCs = m_data->m_chassisOrientation.getColumn<2>();
-        spin_axis_cs.setRotatedDir(wheel.m_steeringOrientationCs, wheel.m_spinAxisCs);
+        wheel.m_steeringOrientationChassisSpace = steering_rotation;
+        wheel.m_spinAxisChassisSpace = m_data->m_chassisOrientation.getColumn<2>();
+        spin_axis_cs.setRotatedDir(wheel.m_steeringOrientationChassisSpace, wheel.m_spinAxisChassisSpace);
         wheel.m_spinAxisWs.setRotatedDir(chassisRotation, spin_axis_cs);
         numWheels = m_data->m_numWheels;
         ++wheelIndex;
@@ -1735,7 +1735,7 @@ public:
         unsigned char m_f10[0x80];
         hkArray<unsigned char> m_isWheelLocked;
         unsigned char m_fa0[0x20];
-        float m_handbrakeTime;
+        float m_wheelsTimeSinceMaxPedalInput;
     };
 
     virtual ~hknpVehicleBrake();
@@ -1768,12 +1768,12 @@ void hknpVehicleInstance::updateBrake(float deltaTime, const hknpVehicleDriverIn
     for (int i = 0; i < n; ++i) {
         wheelBreakingInfo.m_isWheelLocked.m_data[i] = m_wheelsTimeSinceMaxPedalInput.m_data[i];
     }
-    wheelBreakingInfo.m_handbrakeTime = m_handbrakeTime;
+    wheelBreakingInfo.m_wheelsTimeSinceMaxPedalInput = m_handbrakeTime;
     m_brake->calcBreakingInfo(deltaTime, this, filteredDriverInputInfo, wheelBreakingInfo);
     for (int i = 0; i < n; ++i) {
         m_wheelsTimeSinceMaxPedalInput.m_data[i] = wheelBreakingInfo.m_isWheelLocked.m_data[i];
     }
-    m_handbrakeTime = wheelBreakingInfo.m_handbrakeTime;
+    m_handbrakeTime = wheelBreakingInfo.m_wheelsTimeSinceMaxPedalInput;
 }
 }   // namespace ns_hknpVehicleInstance_updateBrake
 
@@ -4786,7 +4786,7 @@ public:
 
 class hknpMotionManager {
 public:
-    hkUint8 m_motionOwnership[8];
+    hkUint8 m_bodyManager[8];
     hkArray<hknpMotion> m_motions;
     hkUint8 m_remainingMotionManagementState[0x30];
 };
@@ -4848,15 +4848,15 @@ protected:
     void calcChassisVelocities(hkpVelocityAccumulator& chassisAccum, StepResults& stepResults);
 
 private:
-    hkUint8 m_actionState[8];
-    hknpBodyId m_chassisBodyId;
+    hkUint8 m_userData[8];
+    hknpBodyId m_bodyId;
     hknpWorld* m_world;
 };
 
 // src: PC_PDB_2019 0x141f9aa20
 void hknpVehicleInstance::calcChassisVelocities(hkpVelocityAccumulator& accumulatorForChassis, StepResults& vehicleResults)
 {
-    const hknpBody& chassisBody = m_world->getBody(m_chassisBodyId);
+    const hknpBody& chassisBody = m_world->getBody(m_bodyId);
     const hknpMotion& chassisMotion = m_world->getMotion(chassisBody.m_motionId);
     const hkQuaternionf chassisOrientation = chassisMotion.m_orientation;
     vehicleResults.m_chassisLinearVel = accumulatorForChassis.m_linearVel;
@@ -5241,7 +5241,7 @@ struct ReadAccessGuard
     hknpThreadSafetyCheck& m_check;
 };
 
-struct hknpBodyId { int m_serialAndIndex; };
+struct hknpBodyId { int m_value; };
 struct hknpMotionId { int m_value; };
 
 struct hknpBody
@@ -5258,7 +5258,7 @@ public:
     const hknpBody& getBody(hknpBodyId id) const
     {
         ReadAccessGuard guard(const_cast<hknpThreadSafetyCheck&>(m_threadSafetyCheck));
-        return m_bodies[id.m_serialAndIndex];
+        return m_bodies[id.m_value];
     }
 
     const hknpMotion& getMotion(hknpMotionId id) const
@@ -5354,8 +5354,8 @@ class hkLifoAllocator
 public:
     char m_reserved[0x10];
     int m_slabSize;     // +0x10
-    char* m_cursor;     // +0x18
-    char* m_slabEnd;    // +0x20
+    char* m_cur;     // +0x18
+    char* m_end;    // +0x20
 
 protected:
     void* allocateFromNewSlab(int size);
@@ -5373,7 +5373,7 @@ public:
 
     T* m_data;              // +0x00
     int m_size;             // +0x08
-    int m_capacity;         // +0x0c
+    int m_capacityAndFlags;         // +0x0c
     T* m_localMemory;       // +0x10
     int m_initialCapacity;  // +0x18
 };
@@ -5383,7 +5383,7 @@ template <>
 hkLocalArray<hknpVehicleWheelCollide::CollisionDetectionWheelOutput>::hkLocalArray(int capacity)
 {
     typedef hknpVehicleWheelCollide::CollisionDetectionWheelOutput T;
-    m_capacity = 0x80000000;
+    m_capacityAndFlags = 0x80000000;
     m_initialCapacity = capacity;
     m_data = 0;
     m_size = 0;
@@ -5393,18 +5393,18 @@ hkLocalArray<hknpVehicleWheelCollide::CollisionDetectionWheelOutput>::hkLocalArr
     {
         hkLifoAllocator* allocator = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int size = (capacity * (int)sizeof(T) + 0x7f) & ~0x7f;
-        char* cursor = allocator->m_cursor;
+        char* cursor = allocator->m_cur;
         char* next = cursor + size;
-        if (size > allocator->m_slabSize || next > allocator->m_slabEnd)
+        if (size > allocator->m_slabSize || next > allocator->m_end)
             cursor = (char*)allocator->allocateFromNewSlab(size);
         else
-            allocator->m_cursor = next;
+            allocator->m_cur = next;
         memory = cursor;
     }
 
     m_data = (T*)memory;
     m_localMemory = (T*)memory;
-    m_capacity = capacity | 0x80000000;
+    m_capacityAndFlags = capacity | 0x80000000;
 }
 }   // namespace ns_hkLocalArray_hknpVehicleWheelCollide_CollisionDetectionWheelOutput_ctor
 
@@ -5535,11 +5535,11 @@ protected:
     void *m_cur; char pad2[8];
     void *m_firstNonLifoEnd;
 };
-struct hkLocalArrayStub {
+struct hkLocalArray {
     char *m_data; int m_size; int m_capacityAndFlags; char *m_localMemory; int m_initialCapacity;
-    ~hkLocalArrayStub();
+    ~hkLocalArray();
 };
-hkLocalArrayStub::~hkLocalArrayStub()
+hkLocalArray::~hkLocalArray()
 {
     if (m_localMemory == m_data) m_size = 0;
     int numBytes = (m_initialCapacity * (1 << 6) + 127) & ~127;
@@ -5669,14 +5669,14 @@ struct HashTable;
 
 struct LocalHashSlot
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
 struct LocalHashTable
 {
     int unk00;
     int unk04;
-    int unk08;
+    int m_size;
     uint32_t count;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
@@ -5693,7 +5693,7 @@ LocalHashSlot* hkArrayBase_hknpVehicleInstance_WheelInfo_reserve(LocalHashTable*
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }

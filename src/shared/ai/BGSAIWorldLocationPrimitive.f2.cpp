@@ -28,12 +28,12 @@ public:
     BSHandleRefObject handleRefObject;
 };
 
-struct SmartPtr
+struct BSPointerHandleSmartPointer
 {
-    TESObjectREFR* pObject;
+    TESObjectREFR* m_pObject;
 };
 
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const unsigned int* apHandle, SmartPtr& arSmartPtr);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const unsigned int* apHandle, BSPointerHandleSmartPointer& arSmartPtr);
 
 class NiPoint3
 {
@@ -53,7 +53,7 @@ class BGSPrimitive
 public:
     uint64_t unk00;
     uint32_t eType;
-    NiPoint3 kRadii;
+    NiPoint3 Radii;
 };
 
 class BGSAIWorldLocationPrimitive
@@ -67,13 +67,13 @@ public:
 
 float BGSAIWorldLocationPrimitive::GetOuterBoundRadius() const
 {
-    SmartPtr spref;
-    spref.pObject = 0;
+    BSPointerHandleSmartPointer spref;
+    spref.m_pObject = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&hRef, spref);
-    TESObjectREFR* pRef = spref.pObject;
+    TESObjectREFR* pRef = spref.m_pObject;
     if (pRef)
     {
-        float fRadius = pPrim->kRadii.Length();
+        float fRadius = pPrim->Radii.Length();
         pRef->handleRefObject.DecRefCount();
         return fRadius;
     }

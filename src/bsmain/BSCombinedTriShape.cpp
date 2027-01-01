@@ -36,22 +36,22 @@ struct TextureArrayDescription {
     void BSCombinedTriShape_TextureArrayDescription_Initialize(uint32_t count);
     void BSStaticArray_unsigned_int_SetSize();
 
-    uint32_t* counts;
+    uint32_t* TexIndicesA_pElements;
     uint64_t unk08;
-    uint64_t total;
+    uint64_t pLoadDescs;
     uint64_t pending;
-    bool dirty;
+    bool bIsSrgb;
 };
 
 // Resets the table and zeroes the first count entries.
 void TextureArrayDescription::BSCombinedTriShape_TextureArrayDescription_Initialize(uint32_t auiObjectCount) {
     BSStaticArray_unsigned_int_SetSize();
     for (uint32_t i = 0; i < auiObjectCount; ++i) {
-        counts[i] = 0;
+        TexIndicesA_pElements[i] = 0;
     }
-    total = 0;
+    pLoadDescs = 0;
     pending = 0;
-    dirty = false;
+    bIsSrgb = false;
 }
 }   // namespace ns_BSCombinedTriShape_TextureArrayDescription_Initialize
 
@@ -62,11 +62,11 @@ class BSCombinedTriShape
 public:
     struct TextureArrayDescription
     {
-        unsigned int* pIndices;
-        unsigned int uiCount;
-        void* pTextureArray;
+        unsigned int* TexIndicesA_pElements;
+        unsigned int TexIndicesA_uiNumElements;
+        void* pLoadDescs;
         void* pMasterTexture;
-        bool bValid;
+        bool bIsSrgb;
     };
 
     struct TextureArrayInfo
@@ -83,34 +83,34 @@ void BSCombinedTriShape::TextureArrayInfo::Initialize(unsigned int auiObjectCoun
     for (unsigned int i = 0; i < 5; ++i)
     {
         TextureArrayDescription& rDesc = Descs[i];
-        if (auiObjectCount != rDesc.uiCount)
+        if (auiObjectCount != rDesc.TexIndicesA_uiNumElements)
         {
-            unsigned int* pOld = rDesc.pIndices;
+            unsigned int* pOld = rDesc.TexIndicesA_pElements;
             if (pOld)
             {
                 MemoryManager::Instance().Deallocate(pOld, false);
-                rDesc.pIndices = 0;
+                rDesc.TexIndicesA_pElements = 0;
             }
-            rDesc.uiCount = auiObjectCount;
+            rDesc.TexIndicesA_uiNumElements = auiObjectCount;
             if (auiObjectCount > 0)
             {
                 uint64_t uiBytes = static_cast<uint64_t>(auiObjectCount) * sizeof(unsigned int);
-                rDesc.pIndices = static_cast<unsigned int*>(MemoryManager::Instance().Allocate(uiBytes, 0, false));
+                rDesc.TexIndicesA_pElements = static_cast<unsigned int*>(MemoryManager::Instance().Allocate(uiBytes, 0, false));
             }
             else
             {
-                rDesc.pIndices = 0;
+                rDesc.TexIndicesA_pElements = 0;
             }
         }
 
         for (unsigned int j = 0; j < auiObjectCount; ++j)
         {
-            rDesc.pIndices[j] = 0;
+            rDesc.TexIndicesA_pElements[j] = 0;
         }
 
-        rDesc.pTextureArray = 0;
+        rDesc.pLoadDescs = 0;
         rDesc.pMasterTexture = 0;
-        rDesc.bValid = false;
+        rDesc.bIsSrgb = false;
     }
 }
 }   // namespace ns_BSCombinedTriShape_TextureArrayInfo_Initialize
@@ -176,14 +176,14 @@ namespace BSCombinedTriShapeUtil
 {
     struct CombineObjectsMaterialHandle
     {
-        volatile long iRefCount;
-        void* pData;
+        volatile long uiRefCount;
+        void* Data;
 
-        void IncRef() throw() { _InterlockedIncrement(&iRefCount); }
+        void IncRef() throw() { _InterlockedIncrement(&uiRefCount); }
         void DecRef() throw()
         {
-            if (_InterlockedDecrement(&iRefCount) == 0 && pData)
-                MemoryManagerFree(pData, true);
+            if (_InterlockedDecrement(&uiRefCount) == 0 && Data)
+                MemoryManagerFree(Data, true);
         }
     };
 }
@@ -393,12 +393,12 @@ struct ArrayWrap {
 struct CombinedTriShape {
     void* vftable;
     uint8_t pad08[0x150];
-    uint8_t flag158;
+    uint8_t ucType;
     uint8_t pad159[0x17];
     uint64_t q170[10];
-    ArrayWrap arr1;
+    ArrayWrap WorldDatas;
     uint64_t q1d8[5];
-    ArrayWrap arr2;
+    ArrayWrap EnvMapArray;
 
     CombinedTriShape* Ctor();
 };
@@ -409,10 +409,10 @@ CombinedTriShape* CombinedTriShape::Ctor() {
     vftable = BSCombinedTriShape_vftable;
     q170[0] = 0; q170[1] = 0; q170[2] = 0; q170[3] = 0; q170[4] = 0;
     q170[5] = 0; q170[6] = 0; q170[7] = 0; q170[8] = 0; q170[9] = 0;
-    arr1.Init();
+    WorldDatas.Init();
     q1d8[0] = 0; q1d8[1] = 0; q1d8[2] = 0; q1d8[3] = 0; q1d8[4] = 0;
-    arr2.Init();
-    flag158 = 0xf;
+    EnvMapArray.Init();
+    ucType = 0xf;
     return this;
 }
 }   // namespace ns_BSCombinedTriShape_ctor
@@ -453,7 +453,7 @@ public:
     BSFixedString(const char* apString) throw();
     ~BSFixedString() throw();
     BSFixedString& operator=(const BSFixedString& aRhs) throw();
-    const char* pString;
+    const char* pData;
 };
 
 
@@ -487,7 +487,7 @@ namespace BSTextureArray
         static void operator delete(void*) throw();
         virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40();
         virtual void SetData(void* apData, unsigned int auiSize);
-        BSFixedString Name;
+        BSFixedString m_kName;
         char pad18[0x48];
     };
 }
@@ -497,13 +497,13 @@ namespace BSCombinedTriShapeUtil
     struct MaterialData
     {
         char pad00[0x40];
-        unsigned int TextureIndex[5];
+        unsigned int TexIndex[5];
         char pad54[0x8];
     };
     struct CombineObjectsMaterialHandle
     {
-        volatile long iRefCount;
-        MaterialData* pData;
+        volatile long uiRefCount;
+        MaterialData* Data;
     };
 }
 
@@ -541,17 +541,17 @@ void BSCombinedTriShape::UpdateMaterialData(TextureArrayInfo& arInfos)
         TextureArrayInfo& info = (&arInfos)[i];
         if (info.uiWidth) {
             BSTextureArray::StaticTexture* pcurTexture = new BSTextureArray::StaticTexture(info.uiWidth, info.uiHeight, info.bFlag);
-            pcurTexture->Name = BSFixedString("[BSCombinedTriShape]");
+            pcurTexture->m_kName = BSFixedString("[BSCombinedTriShape]");
             if (info.pData && pcurTexture) {
                 pcurTexture->SetData(info.pData, info.uiWidth);
                 pStaticTextures[i] = pcurTexture;
             }
         }
         for (unsigned int j = 0; j < uiNumObjects; ++j)
-            pLocalMaterialData->pData[j].TextureIndex[i] = info.pIndices[j];
+            pLocalMaterialData->Data[j].TexIndex[i] = info.pIndices[j];
     }
     BSGraphics_Renderer_Lock(&BSGraphics_gRenderer);
-    BSGraphics_gRenderer.WriteToStructuredBuffer(pMaterialData, pLocalMaterialData->pData, uiMaterialSize, uiNumObjects);
+    BSGraphics_gRenderer.WriteToStructuredBuffer(pMaterialData, pLocalMaterialData->Data, uiMaterialSize, uiNumObjects);
     BSGraphics_Renderer_Unlock(&BSGraphics_gRenderer);
 }
 }   // namespace ns_BSCombinedTriShape_UpdateMaterialData
@@ -580,14 +580,14 @@ struct BSCombinedTriShape_SetSubGeomLocalTransform_Row
 // Reasoned: a 64-byte block (three rows and four 32-bit values).
 struct BSCombinedTriShape_SetSubGeomLocalTransform_Block
 {
-    BSCombinedTriShape_SetSubGeomLocalTransform_Row rows[3];
+    BSCombinedTriShape_SetSubGeomLocalTransform_Row m_Rotate[3];
     uint32_t          extra[4];
 };
 
 // An entry of the owner's table (240 bytes, the block first).
 struct BSCombinedTriShape_SetSubGeomLocalTransform_Entry
 {
-    BSCombinedTriShape_SetSubGeomLocalTransform_Block block;
+    BSCombinedTriShape_SetSubGeomLocalTransform_Block NiLocalTransform;
     uint8_t             unk40[0xb0];
 };
 
@@ -596,13 +596,13 @@ struct BSCombinedTriShape_SetSubGeomLocalTransform_Owner
     void BSCombinedTriShape_SetSubGeomLocalTransform(const BSCombinedTriShape_SetSubGeomLocalTransform_Block& block, uint32_t index);
 
     uint8_t              unk000[0x1c0];
-    BSCombinedTriShape_SetSubGeomLocalTransform_Entry* entries; // 0x1c0
+    BSCombinedTriShape_SetSubGeomLocalTransform_Entry* WorldDatas_pBuffer; // 0x1c0
 };
 
 // Stores the block in the entry at the index.
 void BSCombinedTriShape_SetSubGeomLocalTransform_Owner::BSCombinedTriShape_SetSubGeomLocalTransform(const BSCombinedTriShape_SetSubGeomLocalTransform_Block& block, uint32_t index)
 {
-    entries[index].block = block;
+    WorldDatas_pBuffer[index].NiLocalTransform = block;
 }
 
 // @f4 0x141d00cf0  bsmain/BSCombinedTriShape.cpp:378
@@ -658,15 +658,15 @@ extern "C" void NiBound_Merge(NiBound& self, const NiBound* other);
 struct NiAVObject
 {
     uint8_t pad[0x70];
-    NiTransform worldTransform;
+    NiTransform m_kWorld;
 };
 
 struct WorldData
 {
     uint8_t pad[0xc0];
-    NiBound worldBound;
-    NiBound localBound;
-    NiAVObject* pObject;
+    NiBound WorldBound;
+    NiBound ModelBound;
+    NiAVObject* pParentNode;
     uint8_t pad2[0x8];
 };
 
@@ -681,9 +681,9 @@ struct WorldDataArray
 struct BSCombinedTriShape
 {
     uint8_t pad[0xb0];
-    NiBound worldBound;
+    NiBound m_kWorldBound;
     uint8_t pad2[0x100];
-    WorldDataArray worldDatas;
+    WorldDataArray WorldDatas;
     uint8_t pad3[0x20];
     uint32_t uiNumObjects;
 
@@ -694,15 +694,15 @@ void BSCombinedTriShape::UpdateWorldBound()
 {
     for (uint32_t i = 0; i < uiNumObjects; i++)
     {
-        NiBound& bound = worldDatas.data[i].worldBound;
-        NiBound_Update_BSGeometry(bound, worldDatas.data[i].localBound, worldDatas.data[i].pObject->worldTransform);
+        NiBound& bound = WorldDatas.data[i].WorldBound;
+        NiBound_Update_BSGeometry(bound, WorldDatas.data[i].ModelBound, WorldDatas.data[i].pParentNode->m_kWorld);
         if (i == 0)
         {
-            worldBound = bound;
+            m_kWorldBound = bound;
         }
         else
         {
-            NiBound_Merge(worldBound, &bound);
+            NiBound_Merge(m_kWorldBound, &bound);
         }
     }
 }
@@ -757,14 +757,14 @@ void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
 
 struct CombineObjectsMaterialHandle
 {
-    volatile long refCount;
+    volatile long uiRefCount;
     uint32_t pad;
     void* Data;
 };
 
 void BSCombinedTriShapeUtil_DecRef(CombineObjectsMaterialHandle* apHandle)
 {
-    if (_InterlockedDecrement(&apHandle->refCount) == 0)
+    if (_InterlockedDecrement(&apHandle->uiRefCount) == 0)
     {
         void* data = apHandle->Data;
         if (data)
@@ -1245,7 +1245,7 @@ public:
 
 private:
     // src: reasoned name (pointer to the interned string)
-    const char* data;
+    const char* pData;
 };
 
 
@@ -1290,30 +1290,30 @@ BSCombinedTriShape::TextureFileNameArray::~TextureFileNameArray()
 
 // @f4 0x141d01960  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSCombinedTriShape {
-struct Counted {
-    uint32_t refCount;
+struct BSCombinedTriShape_TextureFileNameArray {
+    uint32_t uiRefCount;
 };
 
-struct Handle {
-    Counted* pointer;
+struct BSTSmartPointer_BSCombinedTriShape_TextureFileNameArray {
+    BSCombinedTriShape_TextureFileNameArray* pPtr;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 
-void BSCombinedTriShape_TextureFileNameArray_dtor(Counted* object);
+void BSCombinedTriShape_TextureFileNameArray_dtor(BSCombinedTriShape_TextureFileNameArray* object);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
-Handle* BSTSmartPointer_operator_assign_BSCombinedTriShape(Handle* handle, Handle* aRhs)
+BSTSmartPointer_BSCombinedTriShape_TextureFileNameArray* BSTSmartPointer_operator_assign_BSCombinedTriShape(BSTSmartPointer_BSCombinedTriShape_TextureFileNameArray* handle, BSTSmartPointer_BSCombinedTriShape_TextureFileNameArray* aRhs)
 {
-    Counted* incoming = aRhs->pointer;
-    Counted* previous = handle->pointer;
+    BSCombinedTriShape_TextureFileNameArray* incoming = aRhs->pPtr;
+    BSCombinedTriShape_TextureFileNameArray* previous = handle->pPtr;
     if (incoming != previous) {
         if (incoming)
-            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->refCount));
-        handle->pointer = incoming;
-        if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount)) == 0) {
+            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
+        handle->pPtr = incoming;
+        if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
             BSCombinedTriShape_TextureFileNameArray_dtor(previous);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1383,21 +1383,21 @@ struct NiRefObject {
     long m_uiRefCount;                       // 0x08
 };
 
-struct RefCell42a {
-    NiRefObject* held;              // 0x00
+struct NiPointer_BSTextureArray_StaticTexture {
+    NiRefObject* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape_2(RefCell42a* self, NiRefObject* apObject)
+NiPointer_BSTextureArray_StaticTexture* NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape_2(NiPointer_BSTextureArray_StaticTexture* self, NiRefObject* apObject)
 {
-    NiRefObject* ptmp = self->held;
+    NiRefObject* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
@@ -1450,7 +1450,7 @@ struct Tail {
 struct Record {
     Block blocks[3];
     Tail tails[2];
-    void* last;
+    void* pParentNode;
 };
 }
 
@@ -1461,22 +1461,22 @@ vector_record::Record* CopyVectorRecord(vector_record::Record* to, const vector_
     to->blocks[2].Assign(from->blocks[2]);
     to->tails[0].Assign(from->tails[0]);
     to->tails[1].Assign(from->tails[1]);
-    to->last = from->last;
+    to->pParentNode = from->pParentNode;
     return to;
 }
 
 // @f4 0x141d01d40  bscore/BSTArray.inl:1595
 namespace ns_BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_ne {
-class NiObject {
+class BSTArrayConstIterator_BSCombinedTriShape_WorldData {
 public:
-    bool BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_ne(const NiObject* other);
+    bool BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_ne(const BSTArrayConstIterator_BSCombinedTriShape_WorldData* other);
 
-    void* vtable;
+    void* pCurrent;
 };
 
-bool NiObject::BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_ne(const NiObject* aCIt)
+bool BSTArrayConstIterator_BSCombinedTriShape_WorldData::BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_ne(const BSTArrayConstIterator_BSCombinedTriShape_WorldData* aCIt)
 {
-    return vtable != aCIt->vtable;
+    return pCurrent != aCIt->pCurrent;
 }
 }   // namespace ns_BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_ne
 
@@ -1498,13 +1498,13 @@ uint64_t BSTArray_operator_index_BSCombinedTriShape(uint64_t self, uint64_t aiIn
 namespace ns_BSTSmartPointer_operator_arrow_BSCombinedTriShape {
 struct Object
 {
-    uint64_t value; // 0x00
+    uint64_t pPtr; // 0x00
 };
 
 // Returns the 64-bit field at offset 0x0.
 uint64_t BSTSmartPointer_operator_arrow_BSCombinedTriShape(const Object* object)
 {
-    return object->value;
+    return object->pPtr;
 }
 }   // namespace ns_BSTSmartPointer_operator_arrow_BSCombinedTriShape
 
@@ -1526,12 +1526,12 @@ struct Object;
 
 struct Object
 {
-	unsigned __int64 u0;
+	unsigned __int64 pCurrent;
 };
 
 Object* BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_inc(Object* apThis)
 {
-	apThis->u0 = apThis->u0 + 0xf0;
+	apThis->pCurrent = apThis->pCurrent + 0xf0;
 	return apThis;
 }
 }   // namespace ns_BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_inc
@@ -1542,12 +1542,12 @@ struct Object;
 
 struct Object
 {
-	unsigned __int64 u0;
+	unsigned __int64 pCurrent;
 };
 
 Object* BSTArrayIterator_BSCombinedTriShape_WorldData_operator_inc(Object* apThis)
 {
-	apThis->u0 = apThis->u0 + 0xf0;
+	apThis->pCurrent = apThis->pCurrent + 0xf0;
 	return apThis;
 }
 }   // namespace ns_BSTArrayIterator_BSCombinedTriShape_WorldData_operator_inc
@@ -1680,25 +1680,25 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*,int*);
 void* MemoryManager_Allocate(void*,size_t,uint32_t,bool);
 
-struct ArrayOwner
+struct BSStaticArray_unsigned_int
 {
-    void* data;
-    uint32_t count;
+    void* pElements;
+    uint32_t uiNumElements;
 };
 
-void BSStaticArray_unsigned_int_AllocateElements(ArrayOwner* owner)
+void BSStaticArray_unsigned_int_AllocateElements(BSStaticArray_unsigned_int* owner)
 {
-    uint32_t count = owner->count;
+    uint32_t count = owner->uiNumElements;
     if (count != 0)
     {
         uint64_t uisize = (uint64_t)count << 2;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState((void*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        owner->data = MemoryManager_Allocate((void*)&MemoryManager_Instance_cbuffer, uisize, 0, false);
+        owner->pElements = MemoryManager_Allocate((void*)&MemoryManager_Instance_cbuffer, uisize, 0, false);
     }
     else
     {
-        owner->data = 0;
+        owner->pElements = 0;
     }
 }
 }   // namespace ns_BSStaticArray_unsigned_int_AllocateElements
@@ -1770,8 +1770,8 @@ struct NiBound {
 class BSCombinedTriShape {
 public:
     struct WorldData {
-        NiTransform local, world, previousWorld;
-        NiBound localBound, worldBound;
+        NiTransform NiLocalTransform, CachedParentWorldTransform, CachedParentPreviousWorldTransform;
+        NiBound WorldBound, ModelBound;
         unsigned char remainingData[16];
         WorldData() {}
     };
@@ -1922,15 +1922,15 @@ BSCombinedTriShape* BSCombinedTriShape_IsBSCombinedTriShape(BSCombinedTriShape* 
 
 // @f4 0x141d02340  bscore/BSTArray.inl:367
 namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_QAllocSize {
-struct UnknownRecord
+struct BSTArray_BSCombinedTriShape_WorldData
 {
     int unk00;
     int unk04;
-    int unk08;
+    int iAllocSize;
 };
-int BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_QAllocSize(const UnknownRecord* record)
+int BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_QAllocSize(const BSTArray_BSCombinedTriShape_WorldData* record)
 {
-    return record->unk08;
+    return record->iAllocSize;
 }
 }   // namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_QAllocSize
 
@@ -1939,7 +1939,7 @@ namespace ns_BSTSmartPointerIntrusiveRefCount_Release_BSCombinedTriShape {
 class MemoryManager;
 
 struct TextureFileNameArray {
-    volatile long referenceCount;
+    volatile long uiRefCount;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1952,7 +1952,7 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligne
 // src: reasoned name from destroying and freeing the resource after its last reference.
 void ReleaseReferencedResourceStorage(TextureFileNameArray* apPtr)
 {
-    if (apPtr && _InterlockedDecrement(&apPtr->referenceCount) == 0) {
+    if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSCombinedTriShape_TextureFileNameArray_dtor(apPtr);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1984,24 +1984,24 @@ void BSCombinedTriShape_WorldDataArray::SetAllocSize(uint32_t aiAllocSize)
 
 // @f4 0x141d02420  bscore/bsstaticarray.h:142
 namespace ns_BSStaticArray_unsigned_int_SetSize {
-struct Object;
+struct BSStaticArray_unsigned_int;
 
-struct Object
+struct BSStaticArray_unsigned_int
 {
-	unsigned __int64 u0;
-	unsigned int u8;
+	unsigned __int64 pElements;
+	unsigned int uiNumElements;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
-void BSStaticArray_unsigned_int_AllocateElements(Object*);
+void BSStaticArray_unsigned_int_AllocateElements(BSStaticArray_unsigned_int*);
 
-void BSStaticArray_unsigned_int_SetSize(Object* apThis, unsigned int aiNumElements)
+void BSStaticArray_unsigned_int_SetSize(BSStaticArray_unsigned_int* apThis, unsigned int aiNumElements)
 {
-	if ((unsigned int)aiNumElements != apThis->u8)
+	if ((unsigned int)aiNumElements != apThis->uiNumElements)
 	{
-	unsigned __int64 v0 = apThis->u0;
+	unsigned __int64 v0 = apThis->pElements;
 	if (v0)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -2009,9 +2009,9 @@ void BSStaticArray_unsigned_int_SetSize(Object* apThis, unsigned int aiNumElemen
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
-	apThis->u0 = 0;
+	apThis->pElements = 0;
 	}
-	apThis->u8 = (unsigned int)aiNumElements;
+	apThis->uiNumElements = (unsigned int)aiNumElements;
 	BSStaticArray_unsigned_int_AllocateElements(apThis);
 	}
 }

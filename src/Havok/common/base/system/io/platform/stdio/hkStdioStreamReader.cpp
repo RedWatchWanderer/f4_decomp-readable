@@ -84,18 +84,18 @@ struct Object2;
 struct Object
 {
     uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
+    unsigned char m_isOk; // +0x18
 };
 
 struct Object2
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 
 Object2* hkStdioStreamReader_isOk(Object* apArg1, Object2* apArg2)
 {
-    apArg2->m0 = apArg1->m18;
+    apArg2->m_bool = apArg1->m_isOk;
     return apArg2;
 }
 
@@ -103,16 +103,16 @@ Object2* hkStdioStreamReader_isOk(Object* apArg1, Object2* apArg2)
 struct Stream
 {
     char unk00[0x10];
-    FILE* file;
-    bool ok;
+    FILE* m_handle;
+    bool m_isOk;
 };
 
 int hkStdioStreamReader_peek(Stream* stream, void* buffer, int count)
 {
-    FILE* file = stream->file;
+    FILE* file = stream->m_handle;
     int read = (int)fread(buffer, 1, (size_t)count, file);
     if (fseek(file, -read, 1) < 0 || read == 0)
-        stream->ok = false;
+        stream->m_isOk = false;
     return read;
 }
 
@@ -121,18 +121,18 @@ struct FileHandle
 {
     uint64_t unk00;
     uint64_t unk08;
-    void* stream;
-    uint8_t succeeded;
+    void* m_handle;
+    uint8_t m_isOk;
 };
 
 int* hkStdioStreamReader_seek(FileHandle* handle, int* result, int offset, int origin)
 {
-    if (fseek((FILE*)handle->stream, offset, origin) == 0) {
-        handle->succeeded = 1;
+    if (fseek((FILE*)handle->m_handle, offset, origin) == 0) {
+        handle->m_isOk = 1;
         *result = 0;
     } else {
         *result = 1;
-        handle->succeeded = 0;
+        handle->m_isOk = 0;
     }
     return result;
 }
@@ -142,12 +142,12 @@ struct StreamHolder
 {
     uint64_t unk00;
     uint64_t unk08;
-    FILE* file;
+    FILE* m_handle;
 };
 
 long hkStdioStreamReader_tell(StreamHolder* holder)
 {
-    return ftell(holder->file);
+    return ftell(holder->m_handle);
 }
 
 // @f4 0x141896e20  Havok/common/base/system/io/reader/hkStreamReader.h:53

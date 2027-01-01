@@ -73,7 +73,7 @@ class UIRenderTarget
 {
 public:
     char m_pad[0x4c];
-    bool enabled;  // +0x4c
+    bool bEnabled;  // +0x4c
 };
 
 
@@ -91,17 +91,17 @@ public:
     int ProcessEvent(const void* event, void* source);
 
     char m_pad[0x10];
-    BSFixedString menuName;  // +0x10
+    BSFixedString CustomRendererName;  // +0x10
 };
 
 // src: reasoned name (event sink slot). Turns the menu's render target on or off to follow whether the menu is open.
 int FlatScreenModel::ProcessEvent(const void* event, void* source)
 {
-    UIRenderTarget* prenderer = Interface3D_Renderer_GetByName(menuName);
+    UIRenderTarget* prenderer = Interface3D_Renderer_GetByName(CustomRendererName);
     if (prenderer)
     {
-        bool haveQuads = UI_CustomRendererHasQuads(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, menuName);
-        if (haveQuads != prenderer->enabled)
+        bool haveQuads = UI_CustomRendererHasQuads(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, CustomRendererName);
+        if (haveQuads != prenderer->bEnabled)
         {
             if (haveQuads)
                 Interface3D_Renderer_Enable(prenderer, false);
@@ -136,17 +136,17 @@ public:
     virtual void    Unk03();
     virtual NiNode* IsNode();
 
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount()
     {
-        long count = _InterlockedDecrement(&refCount);
+        long count = _InterlockedDecrement(&m_uiRefCount);
         if (count == 0)
             DeleteThis();
     }
 
-    volatile long refCount;     // 0x08
+    volatile long m_uiRefCount;     // 0x08
     uint8_t       unk0C[0x54];
-    NiPoint3      translate;    // 0x60, local translation
+    NiPoint3      m_kLocal_m_Translate;    // 0x60, local translation
 };
 
 // src: RTTI (NiNode)
@@ -157,12 +157,12 @@ class NiNode : public NiAVObject
 // src: modding community (NiUpdateData)
 struct NiUpdateData
 {
-    NiUpdateData() : time(0.0f), camera(NULL), unk10(NULL), flags(0) {}
+    NiUpdateData() : fTime(0.0f), pCamera(NULL), unk10(NULL), FadeNodeDepth(0) {}
 
-    float    time;
-    NiCamera*    camera;
+    float    fTime;
+    NiCamera*    pCamera;
     void*    unk10;
-    uint32_t flags;
+    uint32_t FadeNodeDepth;
 };
 
 void NiAVObject_Update(NiAVObject* object, NiUpdateData* data); // updates the object's world data
@@ -190,10 +190,10 @@ extern const char* sFlatModelMaterial_uValue_str;
 extern const char* sFlatModelMaterial_Shadow_uValue_str;
 extern const char* sFlatModelMesh_Shadow_uValue_str;
 
-struct EffectRoot
+struct BSResource_Entry
 {
     uint8_t     unk00[0x20];
-    NiAVObject* object; // 0x20
+    NiAVObject* Data; // 0x20
 };
 
 struct FlatScreenModel
@@ -202,17 +202,17 @@ struct FlatScreenModel
 
     uint8_t     unk00[0x10];
     BSFixedString  CustomRendererName;  // 0x10
-    EffectRoot* root;  // 0x18
+    BSResource_Entry* hModel;  // 0x18
 };
 
 // Positions the root node from the settings and configures the effect attached to it.
 void FlatScreenModel::FlatScreenModel_InitModel()
 {
-    NiNode* node = root->object->IsNode();
+    NiNode* node = hModel->Data->IsNode();
     if (node)
         node->IncRefCount();
 
-    node->translate = NiPoint3(fUIFlatModel_TranslateX_uValue_str, fUIFlatModel_TranslateY_uValue_str, fUIFlatModel_TranslateZ_uValue_str);
+    node->m_kLocal_m_Translate = NiPoint3(fUIFlatModel_TranslateX_uValue_str, fUIFlatModel_TranslateY_uValue_str, fUIFlatModel_TranslateZ_uValue_str);
 
     NiUpdateData data;
     NiAVObject_Update(node, &data);
@@ -410,18 +410,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A02350 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_UIAdvanceMenusFunctionCompleteEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A02350();
+    BSTEventSource_UIAdvanceMenusFunctionCompleteEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A02350::LockedLists140A02350() : flag(false)
+BSTEventSource_UIAdvanceMenusFunctionCompleteEvent::BSTEventSource_UIAdvanceMenusFunctionCompleteEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_ctor
@@ -462,7 +462,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_UIAdvanceMenusFunctionCompleteEvent
 {
     void *unk00;
     ArrayStub first;
@@ -484,7 +484,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_dtor()
+void BSTEventSource_UIAdvanceMenusFunctionCompleteEvent::BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -821,11 +821,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     // BSTEventSource<T>::RegisterSink instantiation; exact owner unverified
     void BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_RegisterSink(BSTEventSink* sink);
@@ -836,24 +836,24 @@ void BSTEventSource::BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_Register
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingRegistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingRegistersA.Push(pSink);
         }
     } else {
-        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(pSink);
+        if (pSinksA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pSinksA.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(pSink);
+    uint32_t unregIdx = pPendingUnregistersA.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingUnregisters.RemoveFast(unregIdx);
+        pPendingUnregistersA.RemoveFast(unregIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_RegisterSink
 
@@ -939,11 +939,11 @@ struct BSTEventSink;
 // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     void BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_UnregisterSink(BSTEventSink* sink);
 };
@@ -953,25 +953,25 @@ void BSTEventSource::BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_Unregist
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_UIAdvanceMenusFunctionCompleteEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_UIAdvanceMenusFunctionCompleteEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_UnregisterSink
 

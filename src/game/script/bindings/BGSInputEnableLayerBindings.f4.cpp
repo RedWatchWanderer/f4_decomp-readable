@@ -19,10 +19,10 @@ void MemoryManager_Deallocate(void* manager, void* address, bool aligned);
 template <class T>
 class IntrusivePointer {
 public:
-    IntrusivePointer() : object(0) {}
+    IntrusivePointer() : pPtr(0) {}
 
     ~IntrusivePointer() {
-        T* current = object;
+        T* current = pPtr;
         if (current && current->DecRef() == 0) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -30,10 +30,10 @@ public:
         }
     }
 
-    T* get() const { return object; }
+    T* get() const { return pPtr; }
 
 private:
-    T* object;
+    T* pPtr;
 };
 
 struct StackNameCapture {
@@ -103,11 +103,11 @@ struct ObjectTypeInfo {
     long uiRefCount;
 };
 
-struct TypePtr {
-    ObjectTypeInfo* ptr;
-    TypePtr() : ptr(0) {}
-    ~TypePtr() {
-        ObjectTypeInfo* p = ptr;
+struct BSTSmartPointer_BSScript_ObjectTypeInfo {
+    ObjectTypeInfo* pPtr;
+    BSTSmartPointer_BSScript_ObjectTypeInfo() : pPtr(0) {}
+    ~BSTSmartPointer_BSScript_ObjectTypeInfo() {
+        ObjectTypeInfo* p = pPtr;
         if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
@@ -132,16 +132,16 @@ struct VarType {
     uint32_t pad;
 };
 
-extern "C" VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
+extern "C" VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, BSTSmartPointer_BSScript_ObjectTypeInfo* ptr, bool arr);
 
 // Resolves script object type 0xa4 with fallback to raw type 1.
 // src: reasoned name
 VarType* ResolveScriptVarType(VarType* out, LocalVM* vm) {
-    TypePtr tp;
+    BSTSmartPointer_BSScript_ObjectTypeInfo tp;
     VarType tmp;
     VarType def;
     VarType* p;
-    if (vm->ResolveType(0xa4, &tp.ptr)) {
+    if (vm->ResolveType(0xa4, &tp.pPtr)) {
         p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
     } else {
         *(uint64_t*)&def = 0;
@@ -160,11 +160,11 @@ struct ObjectTypeInfo {
     long uiRefCount;
 };
 
-struct TypePtr {
-    ObjectTypeInfo* ptr;
-    TypePtr() : ptr(0) {}
-    ~TypePtr() {
-        ObjectTypeInfo* p = ptr;
+struct BSTSmartPointer_BSScript_ObjectTypeInfo {
+    ObjectTypeInfo* pPtr;
+    BSTSmartPointer_BSScript_ObjectTypeInfo() : pPtr(0) {}
+    ~BSTSmartPointer_BSScript_ObjectTypeInfo() {
+        ObjectTypeInfo* p = pPtr;
         if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
@@ -189,16 +189,16 @@ struct VarType {
     uint32_t pad;
 };
 
-extern "C" VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
+extern "C" VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, BSTSmartPointer_BSScript_ObjectTypeInfo* ptr, bool arr);
 
 // Resolves script object type 0xa4 with fallback to raw type 1.
 // src: reasoned name
 VarType* ResolveScriptVarType(VarType* out, LocalVM* vm) {
-    TypePtr tp;
+    BSTSmartPointer_BSScript_ObjectTypeInfo tp;
     VarType tmp;
     VarType def;
     VarType* p;
-    if (vm->ResolveType(0xa4, &tp.ptr)) {
+    if (vm->ResolveType(0xa4, &tp.pPtr)) {
         p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
     } else {
         *(uint64_t*)&def = 0;

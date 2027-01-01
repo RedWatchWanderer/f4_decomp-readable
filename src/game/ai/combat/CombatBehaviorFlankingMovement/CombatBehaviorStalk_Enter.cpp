@@ -148,17 +148,17 @@ public:
     {
         if (arProxy.hHandle.iHandle)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
-    NiPointer<T> spPointer;  // +00
-    T* pPointer;             // +08
+    NiPointer<T> spObject;  // +00
+    T* pObject;             // +08
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -281,17 +281,17 @@ inline void* operator new(size_t auiSize)
 struct AITimer
 {
     float fStartTime;  // +00
-    float fDuration;   // +04
+    float fTargetTime;   // +04
 
     void Start(float afDuration)
     {
         fStartTime = AITimer_fTimer;
-        fDuration = afDuration;
+        fTargetTime = afDuration;
     }
 
     bool IsExpired() const
     {
-        return AITimer_fTimer - fStartTime >= fDuration;
+        return AITimer_fTimer - fStartTime >= fTargetTime;
     }
 };
 
@@ -350,8 +350,8 @@ class CombatBehaviorStack
 {
 public:
     char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
+    unsigned uiBufferSize;  // name inferred from buffer growth
+    unsigned uiSize;  // name inferred from stack allocation
 };
 
 template <class T, class U>
@@ -468,7 +468,7 @@ public:
 void CombatBehaviorStalk::Enter()
 {
     CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
-    StalkTimer.Start(CombatAIFormulas_CalcStalkTime(spattacker.pPointer));
+    StalkTimer.Start(CombatAIFormulas_CalcStalkTime(spattacker.pObject));
     CombatBehaviorController_pCurrentThread->pController->pCombatController->UpdateStance();
     spAimController = new CombatTrackTargetAimController(CombatBehaviorController_pCurrentThread->pController->pCombatController,
                                                          static_cast<CombatAimController::PRIORITY>(2), 768.0f, false);  // priority 2: name unknown

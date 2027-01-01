@@ -24,9 +24,9 @@ class BSScrapArrayAllocator {
 public:
     void Deallocate();
 
-    ScrapHeap* pHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
-    uint32_t uiBufferSize;
+    uint32_t uiAllocSize;
 };
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
@@ -47,7 +47,7 @@ public:
     BSFixedString(BSFixedString&& arString);
     ~BSFixedString();
 
-    const char* pString;
+    const char* pData;
 };
 
 // The engine's CRC-32.  src: f4decomp_symbols.json (BSCRC32::GenerateCRC)
@@ -132,9 +132,9 @@ public:
 struct Unknown_Array {
     Unknown_Array()
     {
-        allocator.pHeap = nullptr;
+        allocator.pScrapHeap = nullptr;
         allocator.pBuffer = nullptr;
-        allocator.uiBufferSize = 0;
+        allocator.uiAllocSize = 0;
         BSTArrayBase_ctor(&base);
     }
     ~Unknown_Array()
@@ -162,7 +162,7 @@ struct Unknown_Array {
         Unknown_Functor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.uiBufferSize, sizeof(BSFixedString));
+        uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.uiAllocSize, sizeof(BSFixedString));
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         BSFixedString* slot = static_cast<BSFixedString*>(allocator.pBuffer) + index;
         if (slot) {
@@ -175,15 +175,15 @@ struct Unknown_Array {
 };
 
 // What a keyword function is given: the words of the keyword, the keyword and the 3D.
-struct Unknown_Parameters {
-    Unknown_Parameters(const BGSKeyword* apKeyword, NiAVObject* ap3D) : pKeyword(apKeyword), p3D(ap3D) {}
+struct BGSKeywordFunc_KeywordFunctionParameters {
+    BGSKeywordFunc_KeywordFunctionParameters(const BGSKeyword* apKeyword, NiAVObject* ap3D) : rKeyword(apKeyword), p3D(ap3D) {}
 
-    Unknown_Array Words;
-    const BGSKeyword* pKeyword;
+    Unknown_Array KeywordElementsA;
+    const BGSKeyword* rKeyword;
     NiAVObject* p3D;
 };
 
-typedef void (*Unknown_Function)(Unknown_Parameters& arParameters);
+typedef void (*Unknown_Function)(BGSKeywordFunc_KeywordFunctionParameters& arParameters);
 
 // One slot of the map: the name, its function and the next slot of the chain.
 struct Unknown_Entry {
@@ -206,13 +206,13 @@ struct Unknown_Map {
     bool GetAt(const BSFixedString& key, Unknown_Function& value)
     {
         uint32_t hash;
-        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(key.pString), 0);
+        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(key.pData), 0);
         Unknown_Entry* found = nullptr;
         if (entries) {
             Unknown_Entry* entry = GetBucket(hash);
             if (entry && entry->next) {
                 do {
-                    if (entry->key == key.pString) {
+                    if (entry->key == key.pData) {
                         found = entry;
                         break;
                     }
@@ -252,22 +252,22 @@ void BGSKeywordFunc::InterpretKeyword(NiAVObject* ap3D, const BGSKeyword* apKeyw
 {
     if (ap3D && apKeyword && apKeyword->IsType(BGSKeyword::KT_FUNCTION_CALL)) {
         RegisterFunctions();
-        Unknown_Parameters parameters(apKeyword, ap3D);
+        BGSKeywordFunc_KeywordFunctionParameters parameters(apKeyword, ap3D);
         {
             const char* editorID = apKeyword->GetFormEditorID();
             uint32_t length = static_cast<uint32_t>(strlen(editorID)) + 1;
             MemoryManager::AutoScrapBuffer buffer(length, 8);
             char* text = static_cast<char*>(buffer.pPtr);
             strcpy_s(text, length, editorID);
-            parameters.Words.Clear();
+            parameters.KeywordElementsA.Clear();
             char* ptokContext = nullptr;
             for (char* token = strtok_s(text, "_", &ptokContext); token; token = strtok_s(nullptr, "_", &ptokContext)) {
-                parameters.Words.Add(BSFixedString(token));
+                parameters.KeywordElementsA.Add(BSFixedString(token));
             }
         }
-        if (parameters.Words.base.size) {
+        if (parameters.KeywordElementsA.base.size) {
             Unknown_Function pFunction = nullptr;
-            Process3DFunctionsM.GetAt(*static_cast<BSFixedString*>(parameters.Words.allocator.pBuffer), pFunction);
+            Process3DFunctionsM.GetAt(*static_cast<BSFixedString*>(parameters.KeywordElementsA.allocator.pBuffer), pFunction);
             if (pFunction) {
                 pFunction(parameters);
             }

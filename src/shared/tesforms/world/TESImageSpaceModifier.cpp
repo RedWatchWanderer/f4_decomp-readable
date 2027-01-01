@@ -90,24 +90,24 @@ struct TESImageSpaceModifier {
     unsigned motionBlurStrengthKeySize;
     unsigned depthOfFieldVignetteRadiusKeySize;
     unsigned depthOfFieldVignetteStrengthKeySize;
-  } data;
-  InterpolatorRef<NiFloatInterpolator> interpolator[42];
-  InterpolatorRef<NiFloatInterpolator> blurInterpolator;
-  InterpolatorRef<NiFloatInterpolator> doubleInterpolator;
-  InterpolatorRef<NiColorInterpolator> tintColorInterpolator;
-  InterpolatorRef<NiColorInterpolator> fadeColorInterpolator;
-  InterpolatorRef<NiFloatInterpolator> radialBlurStrengthInterpolator;
-  InterpolatorRef<NiFloatInterpolator> radialBlurRampupInterpolator;
-  InterpolatorRef<NiFloatInterpolator> radialBlurStartInterpolator;
-  InterpolatorRef<NiFloatInterpolator> radialBlurRampDownInterpolator;
-  InterpolatorRef<NiFloatInterpolator> radialBlurDownStartInterpolator;
-  InterpolatorRef<NiFloatInterpolator> depthOfFieldStrengthInterpolator;
-  InterpolatorRef<NiFloatInterpolator> depthOfFieldDistanceInterpolator;
-  InterpolatorRef<NiFloatInterpolator> depthOfFieldRangeInterpolator;
-  InterpolatorRef<NiFloatInterpolator> depthOfFieldVignetteRadiusInterpolator;
-  InterpolatorRef<NiFloatInterpolator> depthOfFieldVignetteStrengthInterpolator;
-  InterpolatorRef<NiFloatInterpolator> motionBlurStrengthInterpolator;
-  void *animationData;
+  } Data;
+  InterpolatorRef<NiFloatInterpolator> ppInterpolator[42];
+  InterpolatorRef<NiFloatInterpolator> BlurInterpolator;
+  InterpolatorRef<NiFloatInterpolator> DoubleInterpolator;
+  InterpolatorRef<NiColorInterpolator> TintColorInterpolator;
+  InterpolatorRef<NiColorInterpolator> FadeColorInterpolator;
+  InterpolatorRef<NiFloatInterpolator> RadialBlurStrengthInterpolator;
+  InterpolatorRef<NiFloatInterpolator> RadialBlurRampupInterpolator;
+  InterpolatorRef<NiFloatInterpolator> RadialBlurStartInterpolator;
+  InterpolatorRef<NiFloatInterpolator> RadialBlurRampDownInterpolator;
+  InterpolatorRef<NiFloatInterpolator> RadialBlurDownStartInterpolator;
+  InterpolatorRef<NiFloatInterpolator> DepthOfFieldStrengthInterpolator;
+  InterpolatorRef<NiFloatInterpolator> DepthOfFieldDistanceInterpolator;
+  InterpolatorRef<NiFloatInterpolator> DepthOfFieldRangeInterpolator;
+  InterpolatorRef<NiFloatInterpolator> DepthOfFieldVignetteRadiusInterpolator;
+  InterpolatorRef<NiFloatInterpolator> DepthOfFieldVignetteStrengthInterpolator;
+  InterpolatorRef<NiFloatInterpolator> MotionBlurStrengthInterpolator;
+  void *cFormEditorID_pString;
 };
 struct MemoryManager {
   void UpdateInitState(unsigned *state);
@@ -126,26 +126,26 @@ extern void TESImageSpaceModifier_ClearData(TESImageSpaceModifier *);
 // src: RTTI and the form's deleting destructor
 TESImageSpaceModifier::~TESImageSpaceModifier() {
   TESImageSpaceModifier_ClearData(this);
-  if (animationData) {
-    freeMemory(animationData);
-    animationData = 0;
+  if (cFormEditorID_pString) {
+    freeMemory(cFormEditorID_pString);
+    cFormEditorID_pString = 0;
   }
-  motionBlurStrengthInterpolator.release();
-  depthOfFieldVignetteStrengthInterpolator.release();
-  depthOfFieldVignetteRadiusInterpolator.release();
-  depthOfFieldRangeInterpolator.release();
-  depthOfFieldDistanceInterpolator.release();
-  depthOfFieldStrengthInterpolator.release();
-  radialBlurDownStartInterpolator.release();
-  radialBlurRampDownInterpolator.release();
-  radialBlurStartInterpolator.release();
-  radialBlurRampupInterpolator.release();
-  radialBlurStrengthInterpolator.release();
-  fadeColorInterpolator.release();
-  tintColorInterpolator.release();
-  doubleInterpolator.release();
-  blurInterpolator.release();
-  InterpolatorRef<NiFloatInterpolator> *end = interpolator + 42;
+  MotionBlurStrengthInterpolator.release();
+  DepthOfFieldVignetteStrengthInterpolator.release();
+  DepthOfFieldVignetteRadiusInterpolator.release();
+  DepthOfFieldRangeInterpolator.release();
+  DepthOfFieldDistanceInterpolator.release();
+  DepthOfFieldStrengthInterpolator.release();
+  RadialBlurDownStartInterpolator.release();
+  RadialBlurRampDownInterpolator.release();
+  RadialBlurStartInterpolator.release();
+  RadialBlurRampupInterpolator.release();
+  RadialBlurStrengthInterpolator.release();
+  FadeColorInterpolator.release();
+  TintColorInterpolator.release();
+  DoubleInterpolator.release();
+  BlurInterpolator.release();
+  InterpolatorRef<NiFloatInterpolator> *end = ppInterpolator + 42;
   for (int i = 41; i >= 0; --i)
     (--end)->release();
   TESForm_dtor(this);
@@ -159,14 +159,14 @@ struct TESImageSpaceModifier_IsExpired_Limit
     bool TESImageSpaceModifier_IsExpired(float value) const;
 
     uint8_t unk00[0x20];
-    bool    active; // 0x20
+    bool    Data_bAnimatable; // 0x20
     uint8_t unk21[3];
-    float   limit;  // 0x24
+    float   Data_fDuration;  // 0x24
 };
 
 bool TESImageSpaceModifier_IsExpired_Limit::TESImageSpaceModifier_IsExpired(float value) const
 {
-    return active ? value > limit : false;
+    return Data_bAnimatable ? value > Data_fDuration : false;
 }
 
 // @f4 0x14039b240  shared/tesforms/world/TESImageSpaceModifier.cpp:168
@@ -179,16 +179,16 @@ struct Float2
 struct Self
 {
     uint8_t pad00[0x20];
-    uint8_t b20;
+    uint8_t Data_bAnimatable;
     uint8_t pad21[3];
-    float f24;
+    float Data_fDuration;
     uint8_t pad28[0xc0];
-    uint8_t bE8;
+    uint8_t Data_bUseTargetForRadialBlur;
     uint8_t padE9[3];
-    Float2 pair;
+    Float2 Data_RadialBlurCenter;
     uint8_t padF4[0xc];
-    uint8_t b100;
-    uint8_t b101;
+    uint8_t Data_bUseTargetForDepthOfField;
+    uint8_t Data_ucDepthOfFieldMode;
     uint16_t pad102;
 };
 
@@ -196,16 +196,16 @@ struct Self
 // src: reasoned; clears the state block and writes the default fields.
 void TESImageSpaceModifier_InitializeData(Self* self)
 {
-    memset(&self->b20, 0, 0xfc);
+    memset(&self->Data_bAnimatable, 0, 0xfc);
     Float2 half;
     half.x = 0.5f;
     half.y = 0.5f;
-    self->b20 = 0;
-    self->f24 = 1.0f;
-    self->bE8 = 0;
-    self->b100 = 0;
-    self->b101 = 0;
-    self->pair = half;
+    self->Data_bAnimatable = 0;
+    self->Data_fDuration = 1.0f;
+    self->Data_bUseTargetForRadialBlur = 0;
+    self->Data_bUseTargetForDepthOfField = 0;
+    self->Data_ucDepthOfFieldMode = 0;
+    self->Data_RadialBlurCenter = half;
 }
 
 // @f4 0x14039b2b0  shared/tesforms/world/TESImageSpaceModifier.cpp:193
@@ -261,23 +261,23 @@ struct TESImageSpaceModifier : ImageModifierFormBase {
         unsigned motionBlurStrengthKeySize;
         unsigned depthOfFieldVignetteRadiusKeySize;
         unsigned depthOfFieldVignetteStrengthKeySize;
-    } data;
-    InterpolatorRef<NiFloatInterpolator> interpolator[21][2];
-    InterpolatorRef<NiFloatInterpolator> blurInterpolator;
-    InterpolatorRef<NiFloatInterpolator> doubleInterpolator;
-    InterpolatorRef<NiColorInterpolator> tintColorInterpolator;
-    InterpolatorRef<NiColorInterpolator> fadeColorInterpolator;
-    InterpolatorRef<NiFloatInterpolator> radialBlurStrengthInterpolator;
-    InterpolatorRef<NiFloatInterpolator> radialBlurRampupInterpolator;
-    InterpolatorRef<NiFloatInterpolator> radialBlurStartInterpolator;
-    InterpolatorRef<NiFloatInterpolator> radialBlurRampDownInterpolator;
-    InterpolatorRef<NiFloatInterpolator> radialBlurDownStartInterpolator;
-    InterpolatorRef<NiFloatInterpolator> depthOfFieldStrengthInterpolator;
-    InterpolatorRef<NiFloatInterpolator> depthOfFieldDistanceInterpolator;
-    InterpolatorRef<NiFloatInterpolator> depthOfFieldRangeInterpolator;
-    InterpolatorRef<NiFloatInterpolator> depthOfFieldVignetteRadiusInterpolator;
-    InterpolatorRef<NiFloatInterpolator> depthOfFieldVignetteStrengthInterpolator;
-    InterpolatorRef<NiFloatInterpolator> motionBlurStrengthInterpolator;
+    } Data;
+    InterpolatorRef<NiFloatInterpolator> ppInterpolator[21][2];
+    InterpolatorRef<NiFloatInterpolator> BlurInterpolator;
+    InterpolatorRef<NiFloatInterpolator> DoubleInterpolator;
+    InterpolatorRef<NiColorInterpolator> TintColorInterpolator;
+    InterpolatorRef<NiColorInterpolator> FadeColorInterpolator;
+    InterpolatorRef<NiFloatInterpolator> RadialBlurStrengthInterpolator;
+    InterpolatorRef<NiFloatInterpolator> RadialBlurRampupInterpolator;
+    InterpolatorRef<NiFloatInterpolator> RadialBlurStartInterpolator;
+    InterpolatorRef<NiFloatInterpolator> RadialBlurRampDownInterpolator;
+    InterpolatorRef<NiFloatInterpolator> RadialBlurDownStartInterpolator;
+    InterpolatorRef<NiFloatInterpolator> DepthOfFieldStrengthInterpolator;
+    InterpolatorRef<NiFloatInterpolator> DepthOfFieldDistanceInterpolator;
+    InterpolatorRef<NiFloatInterpolator> DepthOfFieldRangeInterpolator;
+    InterpolatorRef<NiFloatInterpolator> DepthOfFieldVignetteRadiusInterpolator;
+    InterpolatorRef<NiFloatInterpolator> DepthOfFieldVignetteStrengthInterpolator;
+    InterpolatorRef<NiFloatInterpolator> MotionBlurStrengthInterpolator;
     virtual void ClearData();
 };
 extern void TESForm_ClearData(ImageModifierFormBase*);
@@ -285,23 +285,23 @@ extern void TESForm_ClearData(ImageModifierFormBase*);
 // src: RTTI TESImageSpaceModifier and TESForm virtual slot 8
 void TESImageSpaceModifier::ClearData() {
     for (unsigned i = 0; i < 21; ++i) {
-        for (unsigned j = 0; j < 2; ++j) interpolator[i][j].reset();
+        for (unsigned j = 0; j < 2; ++j) ppInterpolator[i][j].reset();
     }
-    tintColorInterpolator.reset();
-    fadeColorInterpolator.reset();
-    blurInterpolator.reset();
-    doubleInterpolator.reset();
-    radialBlurStrengthInterpolator.reset();
-    radialBlurRampupInterpolator.reset();
-    radialBlurStartInterpolator.reset();
-    radialBlurRampDownInterpolator.reset();
-    radialBlurDownStartInterpolator.reset();
-    depthOfFieldStrengthInterpolator.reset();
-    depthOfFieldDistanceInterpolator.reset();
-    depthOfFieldRangeInterpolator.reset();
-    depthOfFieldVignetteRadiusInterpolator.reset();
-    depthOfFieldVignetteStrengthInterpolator.reset();
-    motionBlurStrengthInterpolator.reset();
+    TintColorInterpolator.reset();
+    FadeColorInterpolator.reset();
+    BlurInterpolator.reset();
+    DoubleInterpolator.reset();
+    RadialBlurStrengthInterpolator.reset();
+    RadialBlurRampupInterpolator.reset();
+    RadialBlurStartInterpolator.reset();
+    RadialBlurRampDownInterpolator.reset();
+    RadialBlurDownStartInterpolator.reset();
+    DepthOfFieldStrengthInterpolator.reset();
+    DepthOfFieldDistanceInterpolator.reset();
+    DepthOfFieldRangeInterpolator.reset();
+    DepthOfFieldVignetteRadiusInterpolator.reset();
+    DepthOfFieldVignetteStrengthInterpolator.reset();
+    MotionBlurStrengthInterpolator.reset();
     TESForm_ClearData(this);
 }
 }   // namespace ns_TESImageSpaceModifier_ClearData
@@ -478,19 +478,19 @@ struct Base_NiObject_ctor
 };
 struct NiColorData : Base_NiObject_ctor
 {
-    unsigned int count;
-    NiColorKey* keys;
-    int type;
-    unsigned char typeByte;
+    unsigned int m_uiNumKeys;
+    NiColorKey* m_pkKeys;
+    int m_eType;
+    unsigned char m_ucKeySize;
     NiColorData() throw();
 };
 // src: RTTI vtable.
 NiColorData::NiColorData() throw()
 {
-    count = 0;
-    keys = 0;
-    type = 0;
-    typeByte = 0;
+    m_uiNumKeys = 0;
+    m_pkKeys = 0;
+    m_eType = 0;
+    m_ucKeySize = 0;
 }
 }   // namespace ns_NiColorData_ctor
 
@@ -501,13 +501,13 @@ struct BaseData {
  void NiObject_ctor();
 };
 struct Data : BaseData {
- int count; void* keys; int type; unsigned char typeByte;
+ int m_uiNumKeys; void* m_pkKeys; int m_eType; unsigned char m_ucKeySize;
  Data* NiFloatData_ctor();
 };
 // Initializes the base and clears the key-data fields.
 Data* Data::NiFloatData_ctor() {
  NiObject_ctor(); vtable=NiFloatData_vftable;
- count=0; keys=0; type=0; typeByte=0; return this;
+ m_uiNumKeys=0; m_pkKeys=0; m_eType=0; m_ucKeySize=0; return this;
 }
 
 // @f4 0x14039bcb0  shared/formcomponents/TESForm.h:207
@@ -546,21 +546,21 @@ struct NiRefObject {
     long m_uiRefCount;                       // 0x08
 };
 
-struct RefCell42a {
-    NiRefObject* held;              // 0x00
+struct NiPointer_NiColorInterpolator {
+    NiRefObject* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiColorInterpolator_operator_assign(RefCell42a* self, NiRefObject* apObject)
+NiPointer_NiColorInterpolator* NiPointer_NiColorInterpolator_operator_assign(NiPointer_NiColorInterpolator* self, NiRefObject* apObject)
 {
-    NiRefObject* ptmp = self->held;
+    NiRefObject* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
@@ -583,21 +583,21 @@ struct NiRefObject {
     long m_uiRefCount;                       // 0x08
 };
 
-struct RefCell42a {
-    NiRefObject* held;              // 0x00
+struct NiPointer_NiFloatInterpolator {
+    NiRefObject* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiFloatInterpolator_operator_assign(RefCell42a* self, NiRefObject* apObject)
+NiPointer_NiFloatInterpolator* NiPointer_NiFloatInterpolator_operator_assign(NiPointer_NiFloatInterpolator* self, NiRefObject* apObject)
 {
-    NiRefObject* ptmp = self->held;
+    NiRefObject* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
@@ -613,44 +613,44 @@ RefCell42a* NiPointer_NiFloatInterpolator_operator_assign(RefCell42a* self, NiRe
 namespace ns_NiPointer_NiColorInterpolator_operator_cast_NiColorInterpolator {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
-    uint64_t value;
+    uint64_t m_pObject;
 };
 
 // Reads the value through argument 1.
-uint64_t NiPointer_NiColorInterpolator_operator_cast_NiColorInterpolator(Owner* p) { return p->value; }
+uint64_t NiPointer_NiColorInterpolator_operator_cast_NiColorInterpolator(Owner* p) { return p->m_pObject; }
 }   // namespace ns_NiPointer_NiColorInterpolator_operator_cast_NiColorInterpolator
 
 // @f4 0x14039be60  gamebryo/corelibs/nimain/nismartpointer.h:125
 namespace ns_NiPointer_NiFloatInterpolator_operator_cast_NiFloatInterpolator {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
-    uint64_t value;
+    uint64_t m_pObject;
 };
 
 // Reads the value through argument 1.
-uint64_t NiPointer_NiFloatInterpolator_operator_cast_NiFloatInterpolator(Owner* p) { return p->value; }
+uint64_t NiPointer_NiFloatInterpolator_operator_cast_NiFloatInterpolator(Owner* p) { return p->m_pObject; }
 }   // namespace ns_NiPointer_NiFloatInterpolator_operator_cast_NiFloatInterpolator
 
 // @f4 0x14039be70  gamebryo/corelibs/nimain/nismartpointer.h:137
 namespace ns_NiPointer_NiColorInterpolator_operator_arrow {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
-    uint64_t value;
+    uint64_t m_pObject;
 };
 
 // Reads the value through argument 1.
-uint64_t NiPointer_NiColorInterpolator_operator_arrow(Owner* p) { return p->value; }
+uint64_t NiPointer_NiColorInterpolator_operator_arrow(Owner* p) { return p->m_pObject; }
 }   // namespace ns_NiPointer_NiColorInterpolator_operator_arrow
 
 // @f4 0x14039be80  gamebryo/corelibs/nimain/nismartpointer.h:137
 namespace ns_NiPointer_NiFloatInterpolator_operator_arrow {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
-    uint64_t value;
+    uint64_t m_pObject;
 };
 
 // Reads the value through argument 1.
-uint64_t NiPointer_NiFloatInterpolator_operator_arrow(Owner* p) { return p->value; }
+uint64_t NiPointer_NiFloatInterpolator_operator_arrow(Owner* p) { return p->m_pObject; }
 }   // namespace ns_NiPointer_NiFloatInterpolator_operator_arrow
 
 // @f4 0x14039be90
@@ -918,11 +918,11 @@ extern "C" {
 
 struct TargetStruct {
     uint8_t unk00[0x2e8];
-    uint64_t unk2e8;
+    uint64_t cFormEditorID_pString;
 };
 
 uint64_t TESImageSpaceModifier_GetFormEditorID(TargetStruct* self) {
-    uint64_t rdx = self->unk2e8;
+    uint64_t rdx = self->cFormEditorID_pString;
     uint64_t rax = (uint64_t)&str_empty;
 
     if (rdx >= 1) {
@@ -944,13 +944,13 @@ ENUM_FORM_ID GetTESImageSpaceModifierFactoryFormID(const IFormFactory*)
 
 // @f4 0x14039c260  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESImageSpaceModifier_93_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_TESImageSpaceModifier_93 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_TESImageSpaceModifier_93_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_TESImageSpaceModifier_93_GetFormName(ConcreteFormFactory_TESImageSpaceModifier_93* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_TESImageSpaceModifier_93_GetFormName
 
@@ -968,13 +968,13 @@ OBJECT_CATEGORY_TYPE GetTESImageSpaceModifierFactoryObjectCategory(const IFormFa
 
 // @f4 0x14039c280  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESImageSpaceModifier_93_60_6_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_TESImageSpaceModifier_93_60_6 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_TESImageSpaceModifier_93_60_6_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_TESImageSpaceModifier_93_60_6_GetObjectName(ConcreteObjectFormFactory_TESImageSpaceModifier_93_60_6* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESImageSpaceModifier_93_60_6_GetObjectName
 
@@ -1018,14 +1018,14 @@ const NiRTTI* NiFloatData::NiFloatData_GetRTTI() const
 
 // @f4 0x14039c2c0  gamebryo/corelibs/nianimation/NiFloatKey.inl:39
 struct Self14039c2c0 {
-    int f000;
-    float value;
+    int m_fTime;
+    float m_fValue;
 };
 
 // src: reasoned - field accessor at offset 0x4
 float NiFloatKey_GetValue(Self14039c2c0* self)
 {
-    return self->value;
+    return self->m_fValue;
 }
 
 // @f4 0x14039c2d0  bsshader/ImageSpaceManager.h:550
@@ -1049,7 +1049,7 @@ public:
     virtual void Unk00();
     virtual void DeleteThis();  // 08
 
-        volatile long refCount;  // 08
+        volatile long m_uiRefCount;  // 08
 };
 
 struct Object_14039c2e0 {
@@ -1060,7 +1060,7 @@ struct Object_14039c2e0 {
 
 void Object_14039c2e0::NiPointer_NiColorInterpolator_Release(Inner_14039c2e0* apObject)
 {
-    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+    if (apObject && _InterlockedDecrement(&apObject->m_uiRefCount) == 0) {
         apObject->DeleteThis();
     }
 }
@@ -1074,7 +1074,7 @@ public:
     virtual void Unk00();
     virtual void DeleteThis();  // 08
 
-        volatile long refCount;  // 08
+        volatile long m_uiRefCount;  // 08
 };
 
 struct Object_14039c300 {
@@ -1085,7 +1085,7 @@ struct Object_14039c300 {
 
 void Object_14039c300::NiPointer_NiFloatInterpolator_Release(Inner_14039c300* apObject)
 {
-    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+    if (apObject && _InterlockedDecrement(&apObject->m_uiRefCount) == 0) {
         apObject->DeleteThis();
     }
 }
@@ -1103,9 +1103,9 @@ class BSStringT
 public:
     void BSStringT_char_1_DynamicMemoryManagementPol_Set(const CharT* string, uint32_t length);   // copies the text; a length of 0 measures it
 
-    CharT* _data;
-    uint16_t _size;
-    uint16_t _capacity;
+    CharT* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 };
 
 // src: RTTI (TESImageSpaceModifier)
@@ -1116,12 +1116,12 @@ public:
     bool TESImageSpaceModifier_SetFormEditorID(const char* editorID);   // SetFormEditorID (src: CommonLibF4 TESForms.h, slot 0x3B)
 
     unsigned char unknown008[0x2E0];
-    BSStringT<char> formEditorID;
+    BSStringT<char> cFormEditorID;
 };
 
 bool TESImageSpaceModifier::TESImageSpaceModifier_SetFormEditorID(const char* apEditorID)
 {
-    formEditorID.BSStringT_char_1_DynamicMemoryManagementPol_Set(apEditorID, 0);
+    cFormEditorID.BSStringT_char_1_DynamicMemoryManagementPol_Set(apEditorID, 0);
     return true;
 }
 }   // namespace ns_TESImageSpaceModifier_SetFormEditorID

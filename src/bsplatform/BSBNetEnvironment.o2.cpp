@@ -25,19 +25,19 @@ extern "C" uint32_t iTestingMinHttpResonseStatusToLog;
 extern "C" uint8_t bTestingIsLiveEventLogging;
 
 struct BSBNetEnvironment {
-    uint32_t unk00;
+    uint32_t eEnvironment;
     uint32_t unk04;
     uint8_t unk08[0x10];
     uint8_t unk18[0x10];
-    uint32_t unk28;
-    uint32_t unk2c;
+    uint32_t iEntitlementsProductId;
+    uint32_t iMotdProductId;
     uint8_t unk30[0x10];
-    uint32_t unk40;
-    uint8_t unk44;
+    uint32_t iLoggingProductId;
+    uint8_t bEnableLogging;
     uint8_t unk45[0x3];
-    uint32_t unk48;
-    uint8_t unk4c;
-    uint8_t unk4d;
+    uint32_t iMinHttpResonseStatusToLog;
+    uint8_t bEnableEventLogging;
+    uint8_t bIsLiveEventLogging;
     uint8_t unk4e[0x2];
     uint8_t unk50[0x10];
     uint8_t unk60[0x10];
@@ -45,21 +45,21 @@ struct BSBNetEnvironment {
 
 extern "C" void BSPlatform_BSBNetEnvironment_SetToTesting(BSBNetEnvironment* self, bool abEditor)
 {
-    self->unk00 = 2;
+    self->eEnvironment = 2;
     void* str = szTestingClientKey;
     if (abEditor) {
         str = szTestingEditorKey;
     }
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->unk08, str, false);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->unk18, szTestingOAuthId, false);
-    self->unk28 = 5;
-    self->unk2c = 8;
+    self->iEntitlementsProductId = 5;
+    self->iMotdProductId = 8;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->unk30, szTestingLoggingKey, false);
-    self->unk40 = 0x61;
-    self->unk44 = bTestingEnableLogging;
-    self->unk48 = iTestingMinHttpResonseStatusToLog;
-    self->unk4c = bTestingEnableEventLogging;
-    self->unk4d = bTestingIsLiveEventLogging;
+    self->iLoggingProductId = 0x61;
+    self->bEnableLogging = bTestingEnableLogging;
+    self->iMinHttpResonseStatusToLog = iTestingMinHttpResonseStatusToLog;
+    self->bEnableEventLogging = bTestingEnableEventLogging;
+    self->bIsLiveEventLogging = bTestingIsLiveEventLogging;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->unk50, szTestingAccountsURL, false);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->unk60, szTestingModsURL, false);
 }

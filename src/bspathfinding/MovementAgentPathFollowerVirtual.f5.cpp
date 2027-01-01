@@ -153,7 +153,7 @@ extern IMovementFormIDManager *BSTSingletonExplicit_IMovementFormIDManager_Qinst
 extern const float real_41200000;
 
 struct MovementPlannerUpdateDataLargeDelta {
-  float fDeltaTime;
+  float fTimeDelta;
 };
 
 class MovementAgentPathFollowerVirtual {
@@ -174,7 +174,7 @@ class MovementAgentPathFollowerVirtual {
 MovementAgentPathFollowerVirtual::PROCESS_STATE_RESULT
 MovementAgentPathFollowerVirtual::ProcessFollowingVirtualPath(const MovementPlannerUpdateDataLargeDelta &arUpdateData) {
   PROCESS_STATE_RESULT eResult = kContinue;
-  if (arUpdateData.fDeltaTime > 0.0f &&
+  if (arUpdateData.fTimeDelta > 0.0f &&
       !(spRequest->ActorAttributes.IsVirtualPathPaused() && BSTSingletonExplicit_IMovementFormIDManager_QinstancePtr_pInstanceS->IsVirtualPathingPaused())) {
     ScopedPathingLocation actorLoc;
     Methods(pMovementState).GetPathingLocation(pMovementState, actorLoc);
@@ -197,7 +197,7 @@ MovementAgentPathFollowerVirtual::ProcessFollowingVirtualPath(const MovementPlan
         IMovementState *pState = pMovementState;
         float fDistance = IMovementState_DenormalizeSpeed(pState, spRequest->spDefaultParameters->GetMaxSpeed());
         if (fDistance > 0.0f) {
-          fDistance *= arUpdateData.fDeltaTime;
+          fDistance *= arUpdateData.fTimeDelta;
           float fDistanceToGoal = spPath->ComputeVirtualDistanceBetweenParameters(
               fparameter, (float)(spPath->GetVirtualNodeCount() - 1));
           if ((spRequest->Goal.Location.uiClientData & 3) != 1)

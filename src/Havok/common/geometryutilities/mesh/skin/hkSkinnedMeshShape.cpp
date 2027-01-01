@@ -30,11 +30,11 @@ struct hkRefPtr_hkMeshShape
     uint64_t unk00;   // 00
 };
 
-struct hkHandle_unsigned_short_65535_hkSkinnedMeshShape_d4e0
+struct hkHandle
 {
-    hkHandle_unsigned_short_65535_hkSkinnedMeshShape_d4e0() : unk00((uint16_t)0xffff) {}
+    hkHandle() : m_value((uint16_t)0xffff) {}
 
-    uint16_t unk00;   // 00
+    uint16_t m_value;   // 00
 };
 
 namespace hkSkinnedMeshShape {
@@ -44,7 +44,7 @@ public:
     BoneSection();
 
     hkRefPtr_hkMeshShape m_meshBuffer;   // 00 hkRefPtr<hkMeshShape>
-    hkHandle_unsigned_short_65535_hkSkinnedMeshShape_d4e0 m_startBoneSetId;   // 08 hkHandle<unsigned short,65535,hkSkinnedMeshShape::BoneSetIdDiscriminant>
+    hkHandle m_startBoneSetId;   // 08 hkHandle<unsigned short,65535,hkSkinnedMeshShape::BoneSetIdDiscriminant>
     short m_numBoneSets;   // 0A
 };
 }
@@ -134,7 +134,7 @@ struct hkStorageSkinnedMeshShape
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
+    void* m_name; // +0x50
 };
 
 extern unsigned char hkStorageSkinnedMeshShape_vftable[];
@@ -145,7 +145,7 @@ void* hkStorageSkinnedMeshShape_ctor(hkStorageSkinnedMeshShape* apArg1, int flag
 {
     hkSkinnedMeshShape_ctor_hkFinishLoadedObjectFlag(apArg1, flag);
     apArg1->m0 = hkStorageSkinnedMeshShape_vftable;
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apArg1->m50, flag);
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apArg1->m_name, flag);
     return apArg1;
 }
 }   // namespace ns_hkStorageSkinnedMeshShape_ctor_hkFinishLoadedObjectFlag
@@ -308,12 +308,12 @@ int hkStorageSkinnedMeshShape::getNumParts() const
 namespace ns_hkStorageSkinnedMeshShape_getPart {
 struct Part
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint16_t unk10;
-    uint16_t unk12;
+    uint32_t m_startVertex;
+    uint32_t m_numVertices;
+    uint32_t m_startIndex;
+    uint32_t m_numIndices;
+    uint16_t m_boneSetId;
+    uint16_t m_meshSectionIndex;
     uint8_t unk14;
     uint8_t unk15;
     uint8_t unk16;
@@ -338,12 +338,12 @@ struct hkStorageSkinnedMeshShape
 void hkStorageSkinnedMeshShape_getPart(const hkStorageSkinnedMeshShape* container, int partIndex, Part* partOut)
 {
     Part* entry = &container->m_parts_m_data[partIndex];
-    partOut->unk00 = entry->unk00;
-    partOut->unk04 = entry->unk04;
-    partOut->unk08 = entry->unk08;
-    partOut->unk0c = entry->unk0c;
-    partOut->unk10 = entry->unk10;
-    partOut->unk12 = entry->unk12;
+    partOut->m_startVertex = entry->m_startVertex;
+    partOut->m_numVertices = entry->m_numVertices;
+    partOut->m_startIndex = entry->m_startIndex;
+    partOut->m_numIndices = entry->m_numIndices;
+    partOut->m_boneSetId = entry->m_boneSetId;
+    partOut->m_meshSectionIndex = entry->m_meshSectionIndex;
     __m128 vec = _mm_load_ps((const float*)&entry->unk20[0]);
     _mm_store_ps((float*)&partOut->unk20[0], vec);
 }
@@ -522,17 +522,17 @@ struct Part
     __m128 unk20;
 };
 
-struct EntryArray
+struct hkArray_hkSkinnedMeshShape_Part
 {
-    Part* data;
-    int32_t size;
-    uint32_t capacityBits;
+    Part* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 struct hkStorageSkinnedMeshShape
 {
     uint8_t unk00[0x40];
-    EntryArray m_parts;
+    hkArray_hkSkinnedMeshShape_Part m_parts;
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
@@ -540,12 +540,12 @@ void hkArrayUtil_reserveMore(void*,IntArray*,uint32_t);
 
 void hkStorageSkinnedMeshShape_addPart(hkStorageSkinnedMeshShape* owner, const Part* p)
 {
-    EntryArray* array = &owner->m_parts;
+    hkArray_hkSkinnedMeshShape_Part* array = &owner->m_parts;
 
-    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (IntArray*)array, 0x30);
 
-    Part* slot = array->data + array->size;
+    Part* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
         slot->unk00 = p->unk00;
@@ -553,7 +553,7 @@ void hkStorageSkinnedMeshShape_addPart(hkStorageSkinnedMeshShape* owner, const P
         slot->unk20 = p->unk20;
     }
 
-    array->size++;
+    array->m_size++;
 }
 }   // namespace ns_hkStorageSkinnedMeshShape_addPart
 
@@ -1106,20 +1106,20 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 // @f4 0x141f58e20
 namespace ns_hkSkinnedMeshShape_BoneSection_operator_assign {
 struct Object;
-struct Object2;
+struct hkSkinnedMeshShape_BoneSection;
 
 struct Object
 {
-    void* m0; // +0x0
-    unsigned short m8; // +0x8
-    unsigned short ma; // +0xa
+    void* m_meshBuffer; // +0x0
+    unsigned short m_startBoneSetId; // +0x8
+    unsigned short m_numBoneSets; // +0xa
 };
 
-struct Object2
+struct hkSkinnedMeshShape_BoneSection
 {
-    void* m0; // +0x0
-    unsigned short m8; // +0x8
-    unsigned short ma; // +0xa
+    void* m_meshBuffer; // +0x0
+    unsigned short m_startBoneSetId; // +0x8
+    unsigned short m_numBoneSets; // +0xa
 };
 
 static inline void HkAddReference(void* p)
@@ -1156,19 +1156,19 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkSkinnedMeshShape_BoneSection_operator_assign(Object2* apArg1, Object* apArg2)
+void* hkSkinnedMeshShape_BoneSection_operator_assign(hkSkinnedMeshShape_BoneSection* apArg1, Object* apArg2)
 {
-    if (apArg2->m0 != 0)
+    if (apArg2->m_meshBuffer != 0)
     {
-        HkAddReference(apArg2->m0);
+        HkAddReference(apArg2->m_meshBuffer);
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->m_meshBuffer != 0)
     {
-        HkRemoveReference(apArg1->m0);
+        HkRemoveReference(apArg1->m_meshBuffer);
     }
-    apArg1->m0 = apArg2->m0;
-    apArg1->m8 = apArg2->m8;
-    apArg1->ma = apArg2->ma;
+    apArg1->m_meshBuffer = apArg2->m_meshBuffer;
+    apArg1->m_startBoneSetId = apArg2->m_startBoneSetId;
+    apArg1->m_numBoneSets = apArg2->m_numBoneSets;
     return apArg1;
 }
 }   // namespace ns_hkSkinnedMeshShape_BoneSection_operator_assign
@@ -1394,20 +1394,20 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 namespace ns_hkArrayBase_hkSkinnedMeshShape_BoneSet_expandOne {
 struct LocalIntArray;
 
-struct IntArray
+struct hkArrayBase_hkSkinnedMeshShape_BoneSet
 {
-    int32_t* data;
-    int32_t size;
-    uint32_t flags;
+    int32_t* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserveMore(void*,LocalIntArray*,uint32_t);
 
-int32_t* hkArrayBase_hkSkinnedMeshShape_BoneSet_expandOne(IntArray* array, void* alloc)
+int32_t* hkArrayBase_hkSkinnedMeshShape_BoneSet_expandOne(hkArrayBase_hkSkinnedMeshShape_BoneSet* array, void* alloc)
 {
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, (LocalIntArray*)array, 4);
 
-    return array->data + array->size++;
+    return array->m_data + array->m_size++;
 }
 }   // namespace ns_hkArrayBase_hkSkinnedMeshShape_BoneSet_expandOne
 
@@ -1424,7 +1424,7 @@ struct LocalHashTable
 {
     int unk00;
     int unk04;
-    int unk08;
+    int m_size;
     uint32_t count;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
@@ -1467,10 +1467,10 @@ struct hkResult
 		RESULT_FAILURE = 1
 	};
 
-	hkResult(Result r = RESULT_OK) : m_result(r) {}
-	hkResult(const hkResult& other) : m_result(other.m_result) {}
+	hkResult(Result r = RESULT_OK) : m_enum(r) {}
+	hkResult(const hkResult& other) : m_enum(other.m_enum) {}
 
-	Result m_result;
+	Result m_enum;
 };
 
 class hkArrayUtil
@@ -1527,32 +1527,32 @@ void hkSkinnedMeshShape_addPart() {
 
 // @f4 0x141f59430  Havok/common/base/container/array/hkarray.inl:468
 namespace ns_hkArrayBase_hkSkinnedMeshShape_Part_begin {
-struct Obj
+struct hkArrayBase_hkSkinnedMeshShape_Part
 {
-    void* f;
+    void* m_data;
     void* hkArrayBase_hkSkinnedMeshShape_Part_begin();
 };
 
-void* Obj::hkArrayBase_hkSkinnedMeshShape_Part_begin()
+void* hkArrayBase_hkSkinnedMeshShape_Part::hkArrayBase_hkSkinnedMeshShape_Part_begin()
 {
-    return f;
+    return m_data;
 }
 }   // namespace ns_hkArrayBase_hkSkinnedMeshShape_Part_begin
 
 // @f4 0x141f59440  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkMeshShape_clear {
-struct Object;
+struct hkArrayBase_hkMeshShape_ptr;
 
-struct Object
+struct hkArrayBase_hkMeshShape_ptr
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_size; // +0x8
 };
 
 
-void hkArrayBase_hkMeshShape_clear(Object* apArg1)
+void hkArrayBase_hkMeshShape_clear(hkArrayBase_hkMeshShape_ptr* apArg1)
 {
-    apArg1->m8 = 0;
+    apArg1->m_size = 0;
 }
 }   // namespace ns_hkArrayBase_hkMeshShape_clear
 
@@ -1728,25 +1728,25 @@ template struct hkArray<Elem>;
 
 // @f4 0x141f59770  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkSkinnedMeshShape_BoneSet_hkContainerHeapAllocator_expandOne {
-struct LocalIntArray
+struct hkArray_hkSkinnedMeshShape_BoneSet
 {
-    int32_t* data;
-    int32_t size;
-    uint32_t flags;
+    int32_t* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
-void hkArrayUtil_reserveMore(void* lockBase, LocalIntArray* array, uint32_t allocatorTag);
+void hkArrayUtil_reserveMore(void* lockBase, hkArray_hkSkinnedMeshShape_BoneSet* array, uint32_t allocatorTag);
 
-int32_t* hkArray_hkSkinnedMeshShape_BoneSet_hkContainerHeapAllocator_expandOne(LocalIntArray* array)
+int32_t* hkArray_hkSkinnedMeshShape_BoneSet_hkContainerHeapAllocator_expandOne(hkArray_hkSkinnedMeshShape_BoneSet* array)
 {
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 4);
 
-    int64_t index = (int64_t)(int32_t)array->size;
-    int32_t* slot = array->data + index;
-    array->size = (int32_t)array->size + 1;
+    int64_t index = (int64_t)(int32_t)array->m_size;
+    int32_t* slot = array->m_data + index;
+    array->m_size = (int32_t)array->m_size + 1;
     return slot;
 }
 }   // namespace ns_hkArray_hkSkinnedMeshShape_BoneSet_hkContainerHeapAllocator_expandOne
@@ -1764,62 +1764,62 @@ int BGSActionData::hkSkinnedMeshShape_getName() {
 
 // @f4 0x141f59810  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkSkinnedMeshShape_BoneSection_getSize {
-struct Obj
+struct hkArrayBase_hkSkinnedMeshShape_BoneSection
 {
     char pad[8];
-    int f;
+    int m_size;
     int hkArrayBase_hkSkinnedMeshShape_BoneSection_getSize();
 };
 
-int Obj::hkArrayBase_hkSkinnedMeshShape_BoneSection_getSize()
+int hkArrayBase_hkSkinnedMeshShape_BoneSection::hkArrayBase_hkSkinnedMeshShape_BoneSection_getSize()
 {
-    return f;
+    return m_size;
 }
 }   // namespace ns_hkArrayBase_hkSkinnedMeshShape_BoneSection_getSize
 
 // @f4 0x141f59820  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkSkinnedMeshShape_BoneSet_getSize {
-struct Obj
+struct hkArrayBase_hkSkinnedMeshShape_BoneSet
 {
     char pad[8];
-    int f;
+    int m_size;
     int hkArrayBase_hkSkinnedMeshShape_BoneSet_getSize();
 };
 
-int Obj::hkArrayBase_hkSkinnedMeshShape_BoneSet_getSize()
+int hkArrayBase_hkSkinnedMeshShape_BoneSet::hkArrayBase_hkSkinnedMeshShape_BoneSet_getSize()
 {
-    return f;
+    return m_size;
 }
 }   // namespace ns_hkArrayBase_hkSkinnedMeshShape_BoneSet_getSize
 
 // @f4 0x141f59830  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkSkinnedMeshShape_Part_getSize {
-struct Obj
+struct hkArrayBase_hkSkinnedMeshShape_Part
 {
     char pad[8];
-    int f;
+    int m_size;
     int hkArrayBase_hkSkinnedMeshShape_Part_getSize();
 };
 
-int Obj::hkArrayBase_hkSkinnedMeshShape_Part_getSize()
+int hkArrayBase_hkSkinnedMeshShape_Part::hkArrayBase_hkSkinnedMeshShape_Part_getSize()
 {
-    return f;
+    return m_size;
 }
 }   // namespace ns_hkArrayBase_hkSkinnedMeshShape_Part_getSize
 
 // @f4 0x141f59840  Havok/common/base/types/hkhandle.h:78
 namespace ns_hkHandle_invalid {
-struct Object;
+struct hkHandle;
 
-struct Object
+struct hkHandle
 {
-    unsigned short m0; // +0x0
+    unsigned short m_value; // +0x0
 };
 
 
-Object* hkHandle_invalid(Object* apArg1)
+hkHandle* hkHandle_invalid(hkHandle* apArg1)
 {
-    apArg1->m0 = 0xffff;
+    apArg1->m_value = 0xffff;
     return apArg1;
 }
 }   // namespace ns_hkHandle_invalid
@@ -1827,24 +1827,24 @@ Object* hkHandle_invalid(Object* apArg1)
 // @f4 0x141f59850  Havok/common/geometryutilities/mesh/skin/hkSkinnedMeshShape.h:72
 namespace ns_hkSkinnedMeshShape_Part_less {
 struct Part;
-struct Object2;
+struct hkSkinnedMeshShape_Part;
 
 struct Part
 {
     uint8_t pad0[0x10];
-    unsigned short m10; // +0x10
+    unsigned short m_boneSetId; // +0x10
 };
 
-struct Object2
+struct hkSkinnedMeshShape_Part
 {
     uint8_t pad0[0x10];
-    unsigned short m10; // +0x10
+    unsigned short m_boneSetId; // +0x10
 };
 
 
-bool hkSkinnedMeshShape_Part_less(Object2* pA, Part* pB)
+bool hkSkinnedMeshShape_Part_less(hkSkinnedMeshShape_Part* pA, Part* pB)
 {
-    return (pA->m10 < pB->m10);
+    return (pA->m_boneSetId < pB->m_boneSetId);
 }
 }   // namespace ns_hkSkinnedMeshShape_Part_less
 
@@ -1936,26 +1936,26 @@ void hkSkinnedMeshShape_sortParts() {
 namespace ns_hkRefPtr_hkMeshShape_val_hkSkinnedMeshShape {
 struct Obj
 {
-    __int64 f;
+    __int64 m_pntr;
     __int64 hkRefPtr_hkMeshShape_val_hkSkinnedMeshShape();
 };
 
 __int64 Obj::hkRefPtr_hkMeshShape_val_hkSkinnedMeshShape()
 {
-    return f;
+    return m_pntr;
 }
 }   // namespace ns_hkRefPtr_hkMeshShape_val_hkSkinnedMeshShape
 
 // @f4 0x141f59960  Havok/common/base/types/hkhandle.h:67
 namespace ns_hkHandle_value_hkSkinnedMeshShape {
-struct Obj
+struct hkHandle
 {
-    unsigned short f;
+    unsigned short m_value;
     unsigned short hkHandle_value_hkSkinnedMeshShape();
 };
 
-unsigned short Obj::hkHandle_value_hkSkinnedMeshShape()
+unsigned short hkHandle::hkHandle_value_hkSkinnedMeshShape()
 {
-    return f;
+    return m_value;
 }
 }   // namespace ns_hkHandle_value_hkSkinnedMeshShape

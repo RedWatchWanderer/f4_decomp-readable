@@ -258,10 +258,10 @@ bool GameScript_MagicEffectApplyFilterSet_CheckFilterAndRemove(MagicEffectApplyF
 
 struct EventClosure
 {
-	void* pCapture0;
-	void** ppCapture1;
-	BSScript::IVirtualMachine* pVM;
-	void* pCapture3;
+	void* aCaster;
+	void** apEffect;
+	BSScript::IVirtualMachine* aVM;
+	void* aTarget;
 
 	BSContainer::ForEachResult BGSGameScriptCombatEventHandler_lambda_33523c03_operator_call(const ObjectPtr& apSelf, MagicEffectApplyFilterSet* const& arpTarget, bool& arbOut) const;
 };
@@ -273,13 +273,13 @@ BSContainer::ForEachResult EventClosure::BGSGameScriptCombatEventHandler_lambda_
 	MagicEffectApplyFilterSet* pTarget = arpTarget;
 	if (pTarget)
 	{
-		if (GameScript_MagicEffectApplyFilterSet_CheckFilterAndRemove(pTarget, pCapture0, *ppCapture1, pVM->GetSlot198()))
+		if (GameScript_MagicEffectApplyFilterSet_CheckFilterAndRemove(pTarget, aCaster, *apEffect, aVM->GetSlot198()))
 		{
 			{
-			ArgsClosure kArgs = { pCapture3, pVM, pCapture0, ppCapture1 };
+			ArgsClosure kArgs = { aTarget, aVM, aCaster, apEffect };
 			ScrapFunction kFunc(kArgs, BSTThreadScrapSTLAllocator<void>());
 			BSTSmartPointer<BSScript::IStackCallbackFunctor> spCallback;
-			pVM->DispatchMethodCall(apRegisteredObj, sOnMagicEffectApplyEventC, kFunc, spCallback);
+			aVM->DispatchMethodCall(apRegisteredObj, sOnMagicEffectApplyEventC, kFunc, spCallback);
 			}
 		}
 		arbRemove = arpTarget->Filters_iSize == 0;

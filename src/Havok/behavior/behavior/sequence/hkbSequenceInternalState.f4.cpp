@@ -16,18 +16,18 @@ extern Alloc hkContainerHeapAllocator_s_alloc;
 
 // A fixed-size element array: data pointer, element count, capacity/flags.
 struct hkArray {
-    void* data;
-    int size;
-    int capacity;
+    void* m_data;
+    int m_size;
+    int m_capacityAndFlags;
 
     void release() {
-        size = 0;
-        if (capacity >= 0) {
-            hkContainerHeapAllocator_s_alloc.functions->deallocate(&hkContainerHeapAllocator_s_alloc, data,
-                                                 static_cast<uint32_t>((capacity & 0x3fffffff) * 4));
+        m_size = 0;
+        if (m_capacityAndFlags >= 0) {
+            hkContainerHeapAllocator_s_alloc.functions->deallocate(&hkContainerHeapAllocator_s_alloc, m_data,
+                                                 static_cast<uint32_t>((m_capacityAndFlags & 0x3fffffff) * 4));
         }
-        data = nullptr;
-        capacity = static_cast<int>(0x80000000u);
+        m_data = nullptr;
+        m_capacityAndFlags = static_cast<int>(0x80000000u);
     }
 };
 

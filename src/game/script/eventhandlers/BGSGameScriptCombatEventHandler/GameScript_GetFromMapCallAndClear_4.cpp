@@ -386,18 +386,18 @@ struct UnregisterForHitEventVisit
     // src: PDB 1.10.155 (<lambda_4bdb1f7dcab3694cd5af1006044ddcb0>::operator(); no shared-map name)
     void BGSGameScriptCombatEventHandler_lambda_7afa60fa_operator_call(const BSTSmartPointer<GameScript::Internal::HitRegistrationList, BSTSmartPointerIntrusiveRefCount>& apHitList) const
     {
-        apHitList->RemoveRegistration(apObject, ahCauseFilter, apSourceFilter, apProjectileFilter, aePowerHitFilter, aeSneakHitFilter, aeBashHitFilter, aeBlockHitFilter, abMatchFilter);
+        apHitList->RemoveRegistration(__this, rtarget, pcause, psource, pprojectile, bpowerHit, bsneakHit, bbashHit, bhitBlocked);
     }
 
-    const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>& apObject;
-    unsigned __int64& ahCauseFilter;
-    const TESForm*& apSourceFilter;
-    const TESForm*& apProjectileFilter;
-    GameScript::CombatEventHandler::BoolFilter& aePowerHitFilter;
-    GameScript::CombatEventHandler::BoolFilter& aeSneakHitFilter;
-    GameScript::CombatEventHandler::BoolFilter& aeBashHitFilter;
-    GameScript::CombatEventHandler::BoolFilter& aeBlockHitFilter;
-    bool& abMatchFilter;
+    const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>& __this;
+    unsigned __int64& rtarget;
+    const TESForm*& pcause;
+    const TESForm*& psource;
+    GameScript::CombatEventHandler::BoolFilter& pprojectile;
+    GameScript::CombatEventHandler::BoolFilter& bpowerHit;
+    GameScript::CombatEventHandler::BoolFilter& bsneakHit;
+    GameScript::CombatEventHandler::BoolFilter& bbashHit;
+    bool& bhitBlocked;
 };
 
 // src: PDB 1.10.155 (GameScript::GetFromMapCallAndClear<unsigned __int64, GameScript::Internal::HitRegistrationList, <lambda_4bdb1f7dcab3694cd5af1006044ddcb0> >)

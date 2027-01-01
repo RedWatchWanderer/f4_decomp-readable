@@ -23,9 +23,9 @@ namespace ns_hkRootLevelContainer_NamedVariant_ctor_hkClass {
 class hkClass;
 struct NamedVariant
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_name;
+    uint64_t m_className;
+    uint64_t m_variant;
 };
 
 void hkStringPtr_ctor(void* node);
@@ -37,16 +37,16 @@ void* hkClass_getName(void* value);
 NamedVariant* hkRootLevelContainer_NamedVariant_ctor_char(NamedVariant* node, void* name, void* object, void* klass)
 {
     hkStringPtr_ctor(node);
-    hkStringPtr_ctor(&node->unk08);
-    node->unk10 = 0;
+    hkStringPtr_ctor(&node->m_className);
+    node->m_variant = 0;
     hkStringPtr_operator_assign_char(node, name);
-    hkRefVariant_set(&node->unk10, object, klass);
-    void* parsed = hkRefVariant_getClass(&node->unk10);
+    hkRefVariant_set(&node->m_variant, object, klass);
+    void* parsed = hkRefVariant_getClass(&node->m_variant);
     void* converted = 0;
     if (parsed != 0) {
-        converted = hkClass_getName(hkRefVariant_getClass(&node->unk10));
+        converted = hkClass_getName(hkRefVariant_getClass(&node->m_variant));
     }
-    hkStringPtr_operator_assign_char(&node->unk08, converted);
+    hkStringPtr_operator_assign_char(&node->m_className, converted);
     return node;
 }
 }   // namespace ns_hkRootLevelContainer_NamedVariant_ctor_hkClass

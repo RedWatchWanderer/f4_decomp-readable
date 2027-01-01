@@ -65,8 +65,8 @@ struct X3DAUDIO_EMITTER
     float ChannelRadius;
     float* pChannelAzimuths;
     X3DAUDIO_DISTANCE_CURVE* pVolumeCurve;
-    X3DAUDIO_DISTANCE_CURVE* pLfeCurve;
-    X3DAUDIO_DISTANCE_CURVE* pLpfCurve;
+    X3DAUDIO_DISTANCE_CURVE* pLFECurve;
+    X3DAUDIO_DISTANCE_CURVE* pLPFDirectCurve;
     X3DAUDIO_DISTANCE_CURVE* pReverbCurve;
     float CurveDistanceScaler;
     float DopplerScaler;
@@ -448,23 +448,23 @@ public:
     virtual void UpdateFrequency();
 
     uint8_t unk008[0x78 - 0x08];
-    BSISoundOutputModel* pitchSource;  // 078
+    BSISoundOutputModel* pOutputModel;  // 078
     uint8_t unk080[0xAC - 0x80];
-    float frequencyModifier;          // 0AC
+    float fInitialFrequencyMult;          // 0AC
     uint8_t unk0B0[0x168 - 0xB0];
-    float dopplerFactor;              // 168
+    float DSPSettings_DopplerFactor;              // 168
     uint8_t unk16C[0x220 - 0x16C];
-    IXAudio2SourceVoice* sourceVoice; // 220
+    IXAudio2SourceVoice* pSourceVoice; // 220
 };
 
 void BSXAudio2GameSound::UpdateFrequency()
 {
-    if (sourceVoice)
+    if (pSourceVoice)
     {
-        float fmultiplier = BSGameSound_UpdateFrequencyModifier(this) * frequencyModifier;
-        if (pitchSource && pitchSource->DoGetUseDoppler() && dopplerFactor > 0.0f)
+        float fmultiplier = BSGameSound_UpdateFrequencyModifier(this) * fInitialFrequencyMult;
+        if (pOutputModel && pOutputModel->DoGetUseDoppler() && DSPSettings_DopplerFactor > 0.0f)
         {
-            fmultiplier *= dopplerFactor;
+            fmultiplier *= DSPSettings_DopplerFactor;
         }
         if (fmultiplier > 2.0f)
         {
@@ -474,7 +474,7 @@ void BSXAudio2GameSound::UpdateFrequency()
         {
             fmultiplier = 0.0009765625f;
         }
-        sourceVoice->SetFrequencyRatio(fmultiplier, 0);
+        pSourceVoice->SetFrequencyRatio(fmultiplier, 0);
     }
 }
 }   // namespace ns_BSXAudio2GameSound_DoApplyFrequency

@@ -175,7 +175,7 @@ struct Object2;
 struct Object
 {
     uint8_t pad0[0x38];
-    Object2* m38; // +0x38
+    Object2* m_data_m_data; // +0x38
 };
 
 struct Object2
@@ -187,7 +187,7 @@ struct Object2
 
 int hkaQuantizedAnimation_getNumOriginalFrames(Object* apArg1)
 {
-    return apArg1->m38->m6;
+    return apArg1->m_data_m_data->m6;
 }
 
 // @f4 0x141fac710  Havok/animation/animation/animation/quantized/hkaQuantizedAnimation.cpp:188
@@ -399,17 +399,17 @@ private:
     // The builder emits twenty 16-bit header words before the static payload.
     struct QuantizedAnimationHeader
     {
-        unsigned short m_staticBytes;
+        unsigned short m_headerSize;
         unsigned short m_numBones;
         unsigned short m_numFloats;
         unsigned short m_numFrames;
         unsigned short m_staticHeaderWords[10];
-        unsigned short m_frameBytes;
+        unsigned short m_frameSize;
         unsigned short m_frameHeaderWords[5];
     };
 
     static_assert(sizeof(QuantizedAnimationHeader) == 0x28, "Quantized data header size");
-    static_assert(offsetof(QuantizedAnimationHeader, m_frameBytes) == 0x1c, "Quantized frame byte count");
+    static_assert(offsetof(QuantizedAnimationHeader, m_frameSize) == 0x1c, "Quantized frame byte count");
 
     hkArray<unsigned char> m_data;
     unsigned int m_endian;
@@ -425,11 +425,11 @@ void hkaQuantizedAnimation::getDataChunks(unsigned int frame, float, DataChunk* 
 {
     const unsigned char* const data = m_data.begin();
     const QuantizedAnimationHeader& header = *reinterpret_cast<const QuantizedAnimationHeader*>(data);
-    const unsigned char* const frames = data + header.m_staticBytes;
-    const unsigned int frameBytes = header.m_frameBytes;
+    const unsigned char* const frames = data + header.m_headerSize;
+    const unsigned int frameBytes = header.m_frameSize;
 
     chunks[0].set(this, sizeof(*this));
-    chunks[1].set(data, header.m_staticBytes);
+    chunks[1].set(data, header.m_headerSize);
     chunks[2].set(frames + frame * frameBytes, frameBytes);
     chunks[3].set(frames + (frame + 1) * frameBytes, frameBytes);
 }
@@ -730,17 +730,17 @@ struct Record
     unsigned __int64 unk08;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
+    unsigned __int64 m_extractedMotion;
+    unsigned __int64 m_annotationTracks_m_data;
     unsigned __int64 unk30;
-    unsigned __int64 unk38;
+    unsigned __int64 m_data_m_data;
     unsigned __int64 unk40;
     unsigned __int64 unk48;
-    unsigned __int64 value;
+    unsigned __int64 m_skeleton;
 };
 unsigned __int64 hkaQuantizedAnimation_getSkeleton(const Record* record)
 {
-    return record->value;
+    return record->m_skeleton;
 }
 
 // @f4 0x141fad830  Havok/animation/animation/animation/quantized/hkaQuantizedAnimation.cpp:726
@@ -898,13 +898,13 @@ hkArray<hkQsTransformf, hkContainerTempAllocator>* hkArray_hkQsTransformf_hkCont
 namespace ns_hkArray_hkQsTransformf_hkContainerTempAllocator_dtor {
 extern "C" extern const void* hkContainerTempAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hkQsTransformf_hkContainerTempAllocator {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_hkQsTransformf_hkContainerTempAllocator_dtor(hkArray48* self) {
+void hkArray_hkQsTransformf_hkContainerTempAllocator_dtor(hkArray_hkQsTransformf_hkContainerTempAllocator* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerTempAllocator_s_alloc;
@@ -919,13 +919,13 @@ void hkArray_hkQsTransformf_hkContainerTempAllocator_dtor(hkArray48* self) {
 namespace ns_hkArray_hkQsTransformf_hkContainerTempAllocator_clearAndDeallocate {
 extern "C" extern const void* hkContainerTempAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hkQsTransformf_hkContainerTempAllocator {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_hkQsTransformf_hkContainerTempAllocator_clearAndDeallocate(hkArray48* self) {
+void hkArray_hkQsTransformf_hkContainerTempAllocator_clearAndDeallocate(hkArray_hkQsTransformf_hkContainerTempAllocator* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerTempAllocator_s_alloc;

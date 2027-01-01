@@ -501,17 +501,17 @@ void hkaSkeletonUtils::enforcePoseConstraintsModelSpace(
 
 // @f4 0x141886610  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:294
 namespace ns_hkaSkeletonUtils_findBoneWithName {
-struct Table {
+struct hkaSkeleton {
     uint8_t unk00[0x28];
-    uint64_t* entries;
-    int32_t count;
+    uint64_t* m_bones_m_data;
+    int32_t m_bones_m_size;
 };
 
 int32_t hkString_strCasecmp(void* context, uint64_t key);
 
-int32_t hkaSkeletonUtils_findBoneWithName(Table* skeleton, void* name, int (*compare)(void*, uint64_t))
+int32_t hkaSkeletonUtils_findBoneWithName(hkaSkeleton* skeleton, void* name, int (*compare)(void*, uint64_t))
 {
-    int32_t count = skeleton->count;
+    int32_t count = skeleton->m_bones_m_size;
     int (*handler)(void*, uint64_t) = compare;
     if (handler == 0)
         handler = hkString_strCasecmp;
@@ -521,7 +521,7 @@ int32_t hkaSkeletonUtils_findBoneWithName(Table* skeleton, void* name, int (*com
     {
         do
         {
-            uint64_t key = skeleton->entries[(int16_t)index * 2] & 0xfffffffffffffffe;
+            uint64_t key = skeleton->m_bones_m_data[(int16_t)index * 2] & 0xfffffffffffffffe;
             if (handler(name, key) == 0)
                 return index;
             ++index;
@@ -646,18 +646,18 @@ extern __m128 g_vectorfConstants_3_m128_f32_0;
 struct hkaSkeleton
 {
     uint8_t unknown000[0x18];
-    int16_t* parentIndices;
+    int16_t* m_parentIndices_m_data;
 };
 
 struct hkQsTransformf
 {
     uint8_t unknown000[0x20];
-    __m128 scale;
+    __m128 m_scale;
 };
 
 struct hkVector4f
 {
-    __m128 value;
+    __m128 m_quad;
 };
 
 void hkaSkeletonUtils_getModelSpaceScale(hkaSkeleton const& skeleton, hkQsTransformf const* poseLocal, int boneId, hkVector4f& scaleOut)
@@ -665,16 +665,16 @@ void hkaSkeletonUtils_getModelSpaceScale(hkaSkeleton const& skeleton, hkQsTransf
     __m128 scale = g_vectorfConstants_3_m128_f32_0;
     if (boneId != -1)
     {
-        int16_t const* parents = skeleton.parentIndices;
+        int16_t const* parents = skeleton.m_parentIndices_m_data;
         int current = boneId;
         do
         {
             int parent = parents[current];
-            scale = _mm_mul_ps(scale, poseLocal[current].scale);
+            scale = _mm_mul_ps(scale, poseLocal[current].m_scale);
             current = parent;
         } while (current != -1);
     }
-    scaleOut.value = scale;
+    scaleOut.m_quad = scale;
 }
 }   // namespace ns_hkaSkeletonUtils_getModelSpaceScale
 
@@ -999,16 +999,16 @@ hkBool hkaSkeletonUtils::hasValidPartitions(const hkaSkeleton& skeleton) throw()
 
 // @f4 0x141887d40  Havok/common/base/container/bitfield/hkBitField.inl:209
 namespace ns_hkBitFieldImpl_inplaceBitwiseOp_hkBitFieldInplaceStorage {
-struct BitFieldWords {
+struct hkBitFieldBase_hkBitFieldInplaceStorage_8 {
     unsigned int* m_words;  // 00 (the word array)
-    int m_numWords;         // 08
+    int m_storage_m_words_m_size;         // 08
 };
 
 // src: PC_PDB_2019 0x141887d40 (hkBitFieldImpl::inplaceBitwiseOp<...>)
 // ret = op(ret, a) word by word, from the last word down.
-void hkBitFieldImpl_inplaceBitwiseOp_hkBitFieldInplaceStorage(BitFieldWords* ret, const BitFieldWords* a, unsigned int (*op)(unsigned int, unsigned int))
+void hkBitFieldImpl_inplaceBitwiseOp_hkBitFieldInplaceStorage(hkBitFieldBase_hkBitFieldInplaceStorage_8* ret, const hkBitFieldBase_hkBitFieldInplaceStorage_8* a, unsigned int (*op)(unsigned int, unsigned int))
 {
-    int i = a->m_numWords;
+    int i = a->m_storage_m_words_m_size;
     unsigned int* retWords = ret->m_words;
     const unsigned int* aWords = a->m_words;
     while (i--) {
@@ -1084,33 +1084,33 @@ void hkDeallocateStack_hkBool(hkBool* ptr, int n)
 
 // @f4 0x141888040  Havok/common/base/container/bitfield/hkBitField.h:211
 namespace ns_hkBitFieldInplaceStorage_8_ctor {
-struct Object;
+struct hkBitFieldInplaceStorage_8;
 
-struct Object
+struct hkBitFieldInplaceStorage_8
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
+    void* m_words_m_data; // +0x0
+    int m_words_m_size; // +0x8
+    unsigned int m_words_m_capacityAndFlags; // +0xc
     unsigned char m10; // +0x10
     uint8_t pad11[0x1f];
-    int m30; // +0x30
+    int m_numBits; // +0x30
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void hkArrayUtil_reserve(void*, void*, Object*, int, int);
+void hkArrayUtil_reserve(void*, void*, hkBitFieldInplaceStorage_8*, int, int);
 
-Object* hkBitFieldInplaceStorage_8_ctor(Object* apArg1, void* startBit, int apArg3)
+hkBitFieldInplaceStorage_8* hkBitFieldInplaceStorage_8_ctor(hkBitFieldInplaceStorage_8* apArg1, void* startBit, int apArg3)
 {
     int tmp;
-    apArg1->mc = 0x80000008;
-    apArg1->m0 = &apArg1->m10;
-    apArg1->m8 = (apArg3 + 0x1f) >> 5;
-    (&apArg1->m30)[0] = apArg3;
-    if (((int)(apArg1->mc & 0x3fffffff)) < ((apArg3 + 0x1f) >> 5))
+    apArg1->m_words_m_capacityAndFlags = 0x80000008;
+    apArg1->m_words_m_data = &apArg1->m10;
+    apArg1->m_words_m_size = (apArg3 + 0x1f) >> 5;
+    (&apArg1->m_numBits)[0] = apArg3;
+    if (((int)(apArg1->m_words_m_capacityAndFlags & 0x3fffffff)) < ((apArg3 + 0x1f) >> 5))
     {
-        hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, apArg1, (((apArg3 + 0x1f) >> 5) < ((int)((apArg1->mc & 0x3fffffff) + (apArg1->mc & 0x3fffffff))) ? (apArg1->mc & 0x3fffffff) + (apArg1->mc & 0x3fffffff) : (apArg3 + 0x1f) >> 5), 4);
+        hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, apArg1, (((apArg3 + 0x1f) >> 5) < ((int)((apArg1->m_words_m_capacityAndFlags & 0x3fffffff) + (apArg1->m_words_m_capacityAndFlags & 0x3fffffff))) ? (apArg1->m_words_m_capacityAndFlags & 0x3fffffff) + (apArg1->m_words_m_capacityAndFlags & 0x3fffffff) : (apArg3 + 0x1f) >> 5), 4);
     }
-    apArg1->m8 = (apArg3 + 0x1f) >> 5;
+    apArg1->m_words_m_size = (apArg3 + 0x1f) >> 5;
     return apArg1;
 }
 }   // namespace ns_hkBitFieldInplaceStorage_8_ctor
@@ -1121,14 +1121,14 @@ class hkMemoryAllocator;
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator& alloc, void* arr, int n, int elemSize); };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkInplaceUintArray8
+struct hkInplaceArray_unsigned_int_8
 {
     uint32_t* m_data;
     int m_size;
     uint32_t m_capacityAndFlags;
     uint32_t m_storage[8];
 
-    hkInplaceUintArray8() : m_data(m_storage), m_size(0), m_capacityAndFlags(0x80000008) {}
+    hkInplaceArray_unsigned_int_8() : m_data(m_storage), m_size(0), m_capacityAndFlags(0x80000008) {}
 
     void reserve(int n)
     {
@@ -1150,7 +1150,7 @@ struct hkInplaceUintArray8
 
 struct hkBitFieldStorage
 {
-    hkInplaceUintArray8 m_words;
+    hkInplaceArray_unsigned_int_8 m_words;
     int m_numBits;
 
     hkBitFieldStorage(int startBit, int numBits);
@@ -1169,17 +1169,17 @@ hkBitFieldStorage::hkBitFieldStorage(int startBit, int numBits)
 
 // @f4 0x141888160  Havok/common/base/container/bitfield/hkBitField.h:552
 namespace ns_hkInplaceBitField_256_ctor {
-struct Object;
+struct hkInplaceBitField_256;
 struct Object2;
 
-struct Object
+struct hkInplaceBitField_256
 {
-    Object2* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
+    Object2* m_storage_m_words_m_data; // +0x0
+    int m_storage_m_words_m_size; // +0x8
+    unsigned int m_storage_m_words_m_capacityAndFlags; // +0xc
     unsigned char m10; // +0x10
     uint8_t pad11[0x1f];
-    int m30; // +0x30
+    int m_storage_m_numBits; // +0x30
 };
 
 struct Object2
@@ -1191,22 +1191,22 @@ struct Object2
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void* hkArrayUtil_reserve(void*, void*, Object*, int, int);
+void* hkArrayUtil_reserve(void*, void*, hkInplaceBitField_256*, int, int);
 
-Object* hkInplaceBitField_256_ctor(Object* apArg1)
+hkInplaceBitField_256* hkInplaceBitField_256_ctor(hkInplaceBitField_256* apArg1)
 {
     __int64 tmp;
-    apArg1->m8 = 8;
-    apArg1->mc = 0x80000008;
-    (&apArg1->m0)[0] = (Object2*)&apArg1->m10;
-    apArg1->m30 = 0x100;
-    if (((int)((&apArg1->mc)[0] & 0x3fffffff)) < 8)
+    apArg1->m_storage_m_words_m_size = 8;
+    apArg1->m_storage_m_words_m_capacityAndFlags = 0x80000008;
+    (&apArg1->m_storage_m_words_m_data)[0] = (Object2*)&apArg1->m10;
+    apArg1->m_storage_m_numBits = 0x100;
+    if (((int)((&apArg1->m_storage_m_words_m_capacityAndFlags)[0] & 0x3fffffff)) < 8)
     {
-        hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, apArg1, (((int)((apArg1->mc & 0x3fffffff) + (apArg1->mc & 0x3fffffff))) > 8 ? (apArg1->mc & 0x3fffffff) + (apArg1->mc & 0x3fffffff) : 8), 4);
+        hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, apArg1, (((int)((apArg1->m_storage_m_words_m_capacityAndFlags & 0x3fffffff) + (apArg1->m_storage_m_words_m_capacityAndFlags & 0x3fffffff))) > 8 ? (apArg1->m_storage_m_words_m_capacityAndFlags & 0x3fffffff) + (apArg1->m_storage_m_words_m_capacityAndFlags & 0x3fffffff) : 8), 4);
     }
-    apArg1->m8 = 8;
-    Object2* value2 = (&apArg1->m0)[0];
-    (&apArg1->m0->m0)[0] = 0;
+    apArg1->m_storage_m_words_m_size = 8;
+    Object2* value2 = (&apArg1->m_storage_m_words_m_data)[0];
+    (&apArg1->m_storage_m_words_m_data->m0)[0] = 0;
     value2->m8 = 0;
     value2->m10 = 0;
     value2->m18 = 0;
@@ -1594,10 +1594,10 @@ public:
     virtual void bufFree(void* block, int32_t sizeInBytes);
 };
 
-struct LocalObject {
-    uint32_t* data;
-    int32_t size;
-    int32_t capacity;
+struct hkInplaceArray_unsigned_int_8 {
+    uint32_t* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 extern Object hkContainerHeapAllocator_s_alloc;
@@ -1607,22 +1607,22 @@ static inline hkMemoryAllocator* GlobalAllocator()
     return reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
 }
 
-LocalObject* hkInplaceArray_unsigned_int_8_hkContainerHeapAllocator_operator_assign(LocalObject* destination, const LocalObject* a)
+hkInplaceArray_unsigned_int_8* hkInplaceArray_unsigned_int_8_hkContainerHeapAllocator_operator_assign(hkInplaceArray_unsigned_int_8* destination, const hkInplaceArray_unsigned_int_8* a)
 {
-    int32_t capacity = destination->capacity;
+    int32_t capacity = destination->m_capacityAndFlags;
     int32_t decoded = capacity & 0x3fffffff;
-    if (decoded < a->size)
+    if (decoded < a->m_size)
     {
         if (capacity >= 0)
-            GlobalAllocator()->bufFree(destination->data, decoded * 4);
-        int32_t sizeInBytes = a->size * 4;
-        destination->data = (uint32_t*)GlobalAllocator()->bufAlloc(&sizeInBytes);
-        destination->capacity = sizeInBytes / 4;
+            GlobalAllocator()->bufFree(destination->m_data, decoded * 4);
+        int32_t sizeInBytes = a->m_size * 4;
+        destination->m_data = (uint32_t*)GlobalAllocator()->bufAlloc(&sizeInBytes);
+        destination->m_capacityAndFlags = sizeInBytes / 4;
     }
-    int32_t count = a->size;
-    uint32_t* dst = destination->data;
-    destination->size = count;
-    const uint32_t* src = a->data;
+    int32_t count = a->m_size;
+    uint32_t* dst = destination->m_data;
+    destination->m_size = count;
+    const uint32_t* src = a->m_data;
     for (int32_t index = 0; index < count; ++index)
         dst[index] = src[index];
     return destination;
@@ -2036,14 +2036,14 @@ template void hkArrayBase<hkQsTransformf>::_setSize(hkMemoryAllocator& alloc, in
 // @f4 0x141888a00  Havok/common/base/container/bitfield/hkBitField.inl:76
 struct BitField
 {
-    uint32_t* words;
-    uint32_t wordCount;
+    uint32_t* m_storage_m_words_m_data;
+    uint32_t m_storage_m_words_m_size;
 };
 
 void hkBitFieldBase_hkBitFieldInplaceStorage_8_assignAll(BitField* field, int bitVal)
 {
-    uint32_t* dest = field->words;
-    uint32_t last = field->wordCount;
+    uint32_t* dest = field->m_storage_m_words_m_data;
+    uint32_t last = field->m_storage_m_words_m_size;
     --last;
     if ((int)last >= 0)
         for (uint32_t i = 0; i <= last; ++i)

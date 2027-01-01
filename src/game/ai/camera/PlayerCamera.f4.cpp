@@ -255,12 +255,12 @@ PlayerCamera::PlayerCamera()
 
 // @f4 0x141248c10  game/ai/camera/PlayerCamera.cpp:215
 namespace ns_PlayerCamera_dtor {
-struct TESCameraState{virtual void Delete(unsigned);virtual void ShouldHandleEvent();virtual void slot2();virtual void slot3();virtual void slot4();virtual void slot5();virtual void slot6();virtual void slot7();virtual void slot8();virtual void Begin();virtual void End();unsigned long long unk08;long refs;void Drop(){if(!_InterlockedDecrement(&refs))Delete(1);}};
-struct Smart{TESCameraState* ptr;void reset(){TESCameraState* old=ptr;if(old){ptr=0;old->Drop();}}};
+struct TESCameraState{virtual void Delete(unsigned);virtual void ShouldHandleEvent();virtual void slot2();virtual void slot3();virtual void slot4();virtual void slot5();virtual void slot6();virtual void slot7();virtual void slot8();virtual void Begin();virtual void End();unsigned long long unk08;long uiRefCount;void Drop(){if(!_InterlockedDecrement(&uiRefCount))Delete(1);}};
+struct BSTSmartPointer_TESCameraState{TESCameraState* pPtr;void reset(){TESCameraState* old=pPtr;if(old){pPtr=0;old->Drop();}}};
 struct hkReferencedObject{virtual void Delete(unsigned);virtual void slot1();virtual void getClassType();virtual void Release();union{long refs;struct{unsigned short count,flags;};};void Drop(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old-1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);if((unsigned short)next==0)Release();}}};
 void Reset(hkReferencedObject*& p){if(p)p->Drop();p=0;}
-struct SmallStorage{unsigned capacity;union{Smart* heap;Smart local[13];};void BSTSmallArrayHeapAllocatorCore_Deallocate();Smart* data(){return capacity>>31?local:heap;}};
-struct SmallArray:SmallStorage,BSTArrayBase{void BSTArray_dtor_TESCameraState();void clear(){if(data()){unsigned count=size;Smart* p=data();if(count)for(size_t n=count;n;--n,++p)if(p->ptr)p->ptr->Drop();BSTSmallArrayHeapAllocatorCore_Deallocate();size=0;}}};
+struct SmallStorage{unsigned capacity;union{BSTSmartPointer_TESCameraState* heap;BSTSmartPointer_TESCameraState local[13];};void BSTSmallArrayHeapAllocatorCore_Deallocate();BSTSmartPointer_TESCameraState* data(){return capacity>>31?local:heap;}};
+struct SmallArray:SmallStorage,BSTArrayBase{void BSTArray_dtor_TESCameraState();void clear(){if(data()){unsigned count=size;BSTSmartPointer_TESCameraState* p=data();if(count)for(size_t n=count;n;--n,++p)if(p->pPtr)p->pPtr->Drop();BSTSmallArrayHeapAllocatorCore_Deallocate();size=0;}}};
 extern void* PlayerCamera_vftable_TESCamera[];extern void* PlayerCamera_vftable_BSInputEventReceiver[];extern void* PlayerCamera_vftable_IdleInputEvent[];extern void* PlayerCamera_vftable_UserEventEnabledEvent[];extern void* PlayerCamera_vftable_OtherEventEnabledEvent[];extern void* BSTEventSink_OtherEventEnabledEvent_vftable[];extern void* BSTEventSink_UserEventEnabledEvent_vftable[];extern void* BSTEventSink_IdleInputEvent_vftable[];
 struct TLS{unsigned unk00;};extern unsigned tls_index;extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext{unsigned previous;MemoryContext(unsigned value):previous(etMemContextS){etMemContextS=value;}~MemoryContext(){etMemContextS=previous;}};
@@ -268,13 +268,13 @@ struct EventSource{void BSTEventSource_IdleInputEvent_UnregisterSink(void*);};st
 struct EnableManager{void BSInputEnableManager_UnregisterForUserEventEnabled(void*);void BSInputEnableManager_UnregisterForOtherEventEnabled(void*);};extern EnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 void FreeCameraShake();extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 // src: PC_PDB_2019 0x141248c10
-struct PlayerCamera{void** vtable;unsigned long long unk08,unk10,unk18,unk20;TESCameraState* current;unsigned long long unk30;void** receiver;unsigned long long unk40;void** idleSink;void** userSink;void** otherSink;unsigned singleton,target;SmallArray temp;Smart states[13];unsigned bodyId,unk14c;hkReferencedObject* shape;hkReferencedObject* world;void TESCamera_dtor();void PlayerCamera_dtor();};
+struct PlayerCamera{void** vtable;unsigned long long unk08,unk10,unk18,unk20;TESCameraState* current;unsigned long long unk30;void** receiver;unsigned long long unk40;void** idleSink;void** userSink;void** otherSink;unsigned singleton,target;SmallArray temp;BSTSmartPointer_TESCameraState states[13];unsigned bodyId,unk14c;hkReferencedObject* shape;hkReferencedObject* world;void TESCamera_dtor();void PlayerCamera_dtor();};
 void PlayerCamera::PlayerCamera_dtor(){
  vtable=PlayerCamera_vftable_TESCamera;receiver=PlayerCamera_vftable_BSInputEventReceiver;idleSink=PlayerCamera_vftable_IdleInputEvent;userSink=PlayerCamera_vftable_UserEventEnabledEvent;otherSink=PlayerCamera_vftable_OtherEventEnabledEvent;
  if(current)current->End();for(unsigned i=0;i<13;++i)states[i].reset();
  {MemoryContext memoryContext(0x36);Reset(shape);}
  temp.clear();if(BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher)BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher->source.BSTEventSource_IdleInputEvent_UnregisterSink(&idleSink);if(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager){BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->BSInputEnableManager_UnregisterForUserEventEnabled(&userSink);BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->BSInputEnableManager_UnregisterForOtherEventEnabled(&otherSink);}FreeCameraShake();
- Reset(world);Reset(shape);Smart* last=states+13;for(int i=12;i>=0;--i){--last;if(last->ptr)last->ptr->Drop();}temp.BSTArray_dtor_TESCameraState();otherSink=BSTEventSink_OtherEventEnabledEvent_vftable;userSink=BSTEventSink_UserEventEnabledEvent_vftable;idleSink=BSTEventSink_IdleInputEvent_vftable;BSTSingletonSDMBase_pinstanceS_PlayerCamera=0;TESCamera_dtor();
+ Reset(world);Reset(shape);BSTSmartPointer_TESCameraState* last=states+13;for(int i=12;i>=0;--i){--last;if(last->pPtr)last->pPtr->Drop();}temp.BSTArray_dtor_TESCameraState();otherSink=BSTEventSink_OtherEventEnabledEvent_vftable;userSink=BSTEventSink_UserEventEnabledEvent_vftable;idleSink=BSTEventSink_IdleInputEvent_vftable;BSTSingletonSDMBase_pinstanceS_PlayerCamera=0;TESCamera_dtor();
 }
 }   // namespace ns_PlayerCamera_dtor
 
@@ -301,14 +301,14 @@ public:
 
 class NiNode : public NiRefObject {};
 
-struct NiNodePtr {
-  NiNode *ptr;
-  NiNodePtr &operator=(NiNode *rhs) {
-    NiNode *old = ptr;
+struct NiPointer_NiNode {
+  NiNode *m_pObject;
+  NiPointer_NiNode &operator=(NiNode *rhs) {
+    NiNode *old = m_pObject;
     if (old != rhs) {
       if (rhs)
         _InterlockedIncrement(&rhs->refCount);
-      ptr = rhs;
+      m_pObject = rhs;
       if (old) {
         unsigned newRefCount = _InterlockedDecrement(&old->refCount);
         if (newRefCount == 0)
@@ -333,9 +333,9 @@ struct BSIntrusiveRefCounted {
 
 class TESCameraState : public BSIntrusiveRefCounted, public BSInputEventUser {
 public:
-  TESCamera *camera;
-  unsigned id;
-  TESCameraState(TESCamera *owner, unsigned state) : camera(owner), id(state) {}
+  TESCamera *rCamera;
+  unsigned uiID;
+  TESCameraState(TESCamera *owner, unsigned state) : rCamera(owner), uiID(state) {}
   static void *operator new(size_t size) {
     if (MemoryManager_Instance_uiinitFence != 2)
       MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -344,14 +344,14 @@ public:
   static void operator delete(void *);
 };
 
-struct CameraStatePtr {
-  TESCameraState *ptr;
-  CameraStatePtr &operator=(TESCameraState *rhs) {
-    TESCameraState *old = ptr;
+struct BSTSmartPointer_TESCameraState {
+  TESCameraState *pPtr;
+  BSTSmartPointer_TESCameraState &operator=(TESCameraState *rhs) {
+    TESCameraState *old = pPtr;
     if (rhs != old) {
       if (rhs)
         _InterlockedIncrement(&rhs->refCount);
-      ptr = rhs;
+      pPtr = rhs;
       if (old) {
         unsigned newRefCount = _InterlockedDecrement(&old->refCount);
         if (newRefCount == 0)
@@ -442,14 +442,14 @@ public:
   virtual void SetCameraRoot(NiNode *apCameraRoot);
   void SetCameraState(TESCameraState *apNewState);
   char header[0x18];
-  NiNodePtr spCameraRoot;
+  NiPointer_NiNode spCameraRoot;
 };
 
 class PlayerCamera : public TESCamera {
 public:
   virtual void SetCameraRoot(NiNode *apCameraRoot);
   char pad[0xb8];
-  CameraStatePtr CameraStatesA[13];
+  BSTSmartPointer_TESCameraState CameraStatesA[13];
 };
 
 // src: PC_PDB_2019 0x141248ee0
@@ -470,7 +470,7 @@ void PlayerCamera::SetCameraRoot(NiNode *apCameraRoot) {
   CameraStatesA[6] = mem ? TweenMenuCameraState_ctor(mem, this, 6) : 0;
   mem = TESCameraState::operator new(0x138);
   CameraStatesA[7] = mem ? ThirdPersonState_ctor(mem, this, 7) : 0;
-  static_cast<ThirdPersonState *>(CameraStatesA[7].ptr)->cleared = false;
+  static_cast<ThirdPersonState *>(CameraStatesA[7].pPtr)->cleared = false;
   mem = TESCameraState::operator new(0x138);
   CameraStatesA[8] = mem ? ThirdPersonState_ctor(mem, this, 8) : 0;
   mem = TESCameraState::operator new(0x148);
@@ -479,7 +479,7 @@ void PlayerCamera::SetCameraRoot(NiNode *apCameraRoot) {
   CameraStatesA[11] = mem ? BleedoutCameraState_ctor(mem, this, 11) : 0;
   mem = TESCameraState::operator new(0x220);
   CameraStatesA[12] = mem ? DialogueCameraState_ctor(mem, this, 12) : 0;
-  SetCameraState(CameraStatesA[0].ptr);
+  SetCameraState(CameraStatesA[0].pPtr);
 }
 }   // namespace ns_PlayerCamera_SetCameraRoot
 
@@ -827,7 +827,7 @@ public:
 
     uint8_t DoGetCurrentSpeed[0x2C];
     BSPointerHandle<Actor> hCameraTarget;  // 64
-    uint8_t DoGetMovementLength[0x78];
+    uint8_t TempReturnStatesA[0x78];
     BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> CameraStatesA[13];  // E0
     uint8_t unknown148[0x40];
     NiPoint3 bufferedCameraPos;  // 188
@@ -1287,10 +1287,10 @@ class TESCamera {
 public:
     virtual ~TESCamera();
 
-    uint64_t uiUnk08;   // 0x8
+    uint64_t RotationInput;   // 0x8
     uint64_t uiUnk10;   // 0x10
     uint64_t uiUnk18;   // 0x18
-    uint64_t uiUnk20;   // 0x20
+    uint64_t spCameraRoot;   // 0x20
     BSTSmartPointer<TESCameraState> spCurrentState;   // 0x28
 };
 
@@ -1366,7 +1366,7 @@ public:
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char refFields[0xe0 - 0x30];
-  TESForm *objectReference;
+  TESForm *data_pObjectReference;
   bool IsFurniture() const throw();
 };
 class TESFurniture : public TESForm {
@@ -1404,14 +1404,14 @@ extern PlayerCharacter *pPlayer_2;
 
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() throw() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() throw() : m_pObject(0) {}
   void Set(T *value) throw() {
-    T *old = ptr;
+    T *old = m_pObject;
     if (value != old) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old) {
         BSHandleRefObject *p = old;
         if (!(_InterlockedDecrement(&p->refCount) & 0x3ff))
@@ -1420,8 +1420,8 @@ public:
     }
   }
   ~NiPointer() throw() {
-    if (ptr) {
-      BSHandleRefObject *p = ptr;
+    if (m_pObject) {
+      BSHandleRefObject *p = m_pObject;
       if (!(_InterlockedDecrement(&p->refCount) & 0x3ff))
         p->DeleteThis();
     }
@@ -1445,15 +1445,15 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const H &h, Ni
     HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
     out.Set(static_cast<T *>(entry.object));
     if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-        (static_cast<unsigned>(out.ptr->refCount) >> 11) != index)
+        (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index)
       out.Set(0);
   } else
     out.Set(0);
-  return out.ptr != 0;
+  return out.m_pObject != 0;
 }
 
 template <class T> struct BSTSmartPointer {
-  T *ptr;
+  T *pPtr;
 };
 struct CameraStateArray {
   unsigned BSTArray_Add_PlayerCamera(TESCameraState *aP0) throw();
@@ -1496,15 +1496,15 @@ void PlayerCamera::StartFurnitureMode(const TESObjectREFR *apFurnitureREFR) {
   bool bFurniture = apFurnitureREFR->IsFurniture();
   if (!apFurnitureREFR || IsInFurnitureMode())
     return;
-  if (currentState.ptr && currentState.ptr == CameraStatesA[7].ptr)
+  if (currentState.pPtr && currentState.pPtr == CameraStatesA[7].pPtr)
     return;
   TESFurniture *pFurniture =
-      bFurniture ? static_cast<TESFurniture *>(apFurnitureREFR->objectReference) : 0;
+      bFurniture ? static_cast<TESFurniture *>(apFurnitureREFR->data_pObjectReference) : 0;
   FurnitureCameraState *pstate =
-      reinterpret_cast<FurnitureCameraState *>(CameraStatesA[9].ptr);
+      reinterpret_cast<FurnitureCameraState *>(CameraStatesA[9].pPtr);
   if (bFurniture && pFurniture->IsWorkbench(apFurnitureREFR)) {
-    TESCameraState *pWorkbenchState = CameraStatesA[8].ptr;
-    if (currentState.ptr && currentState.ptr == CameraStatesA[6].ptr) {
+    TESCameraState *pWorkbenchState = CameraStatesA[8].pPtr;
+    if (currentState.pPtr && currentState.pPtr == CameraStatesA[6].pPtr) {
       TempReturnStatesA.BSTArray_Add_PlayerCamera(pWorkbenchState);
     } else {
       TempReturnStatesA.BSTArray_Add_PlayerCamera_2(currentState);
@@ -1516,7 +1516,7 @@ void PlayerCamera::StartFurnitureMode(const TESObjectREFR *apFurnitureREFR) {
     if (TESFurniture_IsFirstOnly(*apFurnitureREFR)) {
       NiPointer<Actor> spactor;
       BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hCameraTarget, spactor);
-      if (spactor.ptr && spactor.ptr->actorState.interactingState != 2)
+      if (spactor.m_pObject && spactor.m_pObject->actorState.interactingState != 2)
         PushState(CS_FIRSTPERSON);
     } else {
       pPlayer_2->Show1stPerson(false);
@@ -1551,7 +1551,7 @@ public:
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char refFields[0xe0 - 0x30];
-  TESForm *objectReference;
+  TESForm *data_pObjectReference;
 };
 class TESFurniture : public TESForm {
 public:
@@ -1631,22 +1631,22 @@ public:
   }
 };
 template <class T> struct BSTSmartPointer {
-  T *ptr;
+  T *pPtr;
 };
-struct CameraStateArray {
+struct BSTSmallArray {
   unsigned capacity;
   union {
     TESCameraState **data;
     TESCameraState *local[13];
   };
-  unsigned size;
+  unsigned iSize;
   TESCameraState *operator[](unsigned index) const {
     return (capacity & 0x80000000 ? local : data)[index];
   }
   void BSTArray_Remove_TESCameraState(unsigned, unsigned) throw();
   void RemoveState(TESCameraState *state) {
     unsigned found = ~0u;
-    for (unsigned i = 0; i < size && found == ~0u; ++i)
+    for (unsigned i = 0; i < iSize && found == ~0u; ++i)
       if ((*this)[i] == state)
         found = i;
     if (found != ~0u)
@@ -1675,7 +1675,7 @@ class PlayerCamera : public TESCamera {
 public:
   char receivers[0x64 - 0x30];
   BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> hCameraTarget;
-  CameraStateArray TempReturnStatesA;
+  BSTSmallArray TempReturnStatesA;
   BSTSmartPointer<TESCameraState> CameraStatesA[13];
   char physics[0x1a4 - 0x148];
   bool bAllowAutoVanityMode;
@@ -1698,19 +1698,19 @@ extern bool Actor_GetMount(const Actor *, NiPointer<Actor> &) throw();
 
 // src: PC_PDB_2019 0x14124b320
 void PlayerCamera::StopFurnitureMode(bool abOnFurnitureEnter) {
-  TESCameraState *state = CameraStatesA[9].ptr;
-  if (currentState.ptr && currentState.ptr == CameraStatesA[7].ptr &&
+  TESCameraState *state = CameraStatesA[9].pPtr;
+  if (currentState.pPtr && currentState.pPtr == CameraStatesA[7].pPtr &&
       !abOnFurnitureEnter)
     StopAnimatedMode();
   if (IsInFurnitureMode() &&
       (!abOnFurnitureEnter || !reinterpret_cast<FurnitureCameraState *>(state)
                                    ->bIgnoreFurnitureEnterStop)) {
-    if (currentState.ptr && currentState.ptr == CameraStatesA[9].ptr) {
+    if (currentState.pPtr && currentState.pPtr == CameraStatesA[9].pPtr) {
       SetState(PopState());
     } else {
       TempReturnStatesA.RemoveState(state);
     }
-  } else if (!abOnFurnitureEnter && CameraStatesA[8].ptr) {
+  } else if (!abOnFurnitureEnter && CameraStatesA[8].pPtr) {
     NiPointer<Actor> spcameraTarget;
     if (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
             hCameraTarget, spcameraTarget)) {
@@ -1727,7 +1727,7 @@ void PlayerCamera::StopFurnitureMode(bool abOnFurnitureEnter) {
             spcameraTarget.ptr->pCurrentProcess->GetCurrentFurniture());
         if (spfurniture.ptr) {
           TESFurniture *object =
-              static_cast<TESFurniture *>(spfurniture.ptr->objectReference);
+              static_cast<TESFurniture *>(spfurniture.ptr->data_pObjectReference);
           if (object && object->IsWorkbench(spfurniture.ptr)) {
             SetState(PopState());
             AllowAutoVanityMode(true);
@@ -2040,21 +2040,21 @@ struct BSTSmartPointerIntrusiveRefCount
 template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer
 {
 public:
-    BSTSmartPointer(T* apObject) : pObject(apObject)
+    BSTSmartPointer(T* apObject) : pPtr(apObject)
     {
-        if (pObject)
-            _InterlockedIncrement((long*)&pObject->uiRefCount);
+        if (pPtr)
+            _InterlockedIncrement((long*)&pPtr->uiRefCount);
     }
     ~BSTSmartPointer()
     {
-        T* pOld = pObject;
+        T* pOld = pPtr;
         if (pOld && _InterlockedDecrement((long*)&pOld->uiRefCount) == 0)
             delete pOld;
     }
-    T* operator->() const { return pObject; }
-    operator T*() const { return pObject; }
+    T* operator->() const { return pPtr; }
+    operator T*() const { return pPtr; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 // src: PC_PDB_2019 (TESCameraState)
@@ -2273,12 +2273,12 @@ public:
     virtual void End();                                              // slot 10
     virtual void Update();                                           // slot 11
 
-    bool bEnabled;              // 0x08
+    bool InputEventHandlingEnabled;              // 0x08
     unsigned int unk0C;         // 0x0C
     unsigned int uiRefCount;    // 0x10
     unsigned int unk14;         // 0x14
-    TESCamera* pCamera;         // 0x18
-    CameraStates eState;        // 0x20
+    TESCamera* rCamera;         // 0x18
+    CameraStates uiID;        // 0x20
 };
 
 class ThirdPersonState : public TESCameraState {
@@ -2302,7 +2302,7 @@ public:
     float TranslationInput_z;                // 0x18
     unsigned int fZoomInput;         // 0x1C
     NiNode* spCameraRoot_m_pObject;                // 0x20
-    TESCameraState* currentState;   // 0x28
+    TESCameraState* spCurrentState;   // 0x28
     bool bEnabled;              // 0x30
 };
 
@@ -2382,14 +2382,14 @@ public:
 // src: PC_PDB_2019 0x14124beb0
 void PlayerCamera::StopAnimatedMode()
 {
-    TESCameraState* pState = currentState;
+    TESCameraState* pState = spCurrentState;
     if (!pState)
         return;
     // Q14: the range test reads the state as its index, the equality as the enumerator; both are needed for the two tests.
-    if ((unsigned int)pState->eState >= 8 || pState->eState == kCameraState_ThirdPerson) {
-        static_cast<ThirdPersonState*>(pState)->SetAnimatedBone(NULL, pState->eState != kCameraState_ThirdPerson);
+    if ((unsigned int)pState->uiID >= 8 || pState->uiID == kCameraState_ThirdPerson) {
+        static_cast<ThirdPersonState*>(pState)->SetAnimatedBone(NULL, pState->uiID != kCameraState_ThirdPerson);
 
-        if (currentState->eState == kCameraState_ThirdPerson) {
+        if (spCurrentState->uiID == kCameraState_ThirdPerson) {
             SetAllowAutoVanityMode(true);
             SetCameraState(PopState());
         }
@@ -2442,7 +2442,7 @@ class hknpBSWorld : public hknpWorld {};
 class bhkWorld {
 public:
   char worldState[0x60];
-  hknpBSWorld *world;
+  hknpBSWorld *spWorldNP;
 };
 
 extern void hknpBSWorld_markForWrite(hknpBSWorld const *self);
@@ -2455,7 +2455,7 @@ struct WorldLock {
   Mode mode;
   WorldLock(bhkWorld *owner) : mode(Write) {
     if (!bhkAutoWorldMark_UseEmptyMarks) {
-      world = owner ? owner->world : 0;
+      world = owner ? owner->spWorldNP : 0;
       if (world)
         hknpBSWorld_markForWrite(world);
     } else {
@@ -2590,22 +2590,22 @@ public:
 template <class T> class NiPointer;
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() throw() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() throw() : m_pObject(0) {}
 
   void Set(T *value) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (value != old) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->release();
     }
   }
   ~NiPointer() throw() {
-    if (ptr)
-      ptr->release();
+    if (m_pObject)
+      m_pObject->release();
   }
 };
 
@@ -2624,11 +2624,11 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index)
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index)
         out.Set(0);
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 class PlayerCamera {
@@ -2663,7 +2663,7 @@ void PlayerCamera::MovePhysicsBodyToWorld(TESObjectCELL *,
   if (!apNewCell)
     return;
   bhkWorld *world = TESObjectCELL_GetbhkWorld(apNewCell);
-  if (!world || spPhysicsWorld.val() == world->world)
+  if (!world || spPhysicsWorld.val() == world->spWorldNP)
     return;
   if (spPhysicsWorld.val() && CameraBodyId.value() != 0x7fffffff) {
     {
@@ -2674,7 +2674,7 @@ void PlayerCamera::MovePhysicsBodyToWorld(TESObjectCELL *,
     spPhysicsWorld = 0;
   }
   WorldLock lock(world);
-  spPhysicsWorld = world->world;
+  spPhysicsWorld = world->spWorldNP;
   if (!spCameraShape.val())
     spCameraShape.setAndDontIncrementRefCount(
         hknpSphereShape_createSphereShape(hkVector4f::getZero(), 0.001f));
@@ -2687,10 +2687,10 @@ void PlayerCamera::MovePhysicsBodyToWorld(TESObjectCELL *,
   NiPointer<Actor> sptarget;
   if (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
           hCameraTarget, sptarget) &&
-      sptarget.ptr)
+      sptarget.m_pObject)
     bodyCinfo.m_position.m_quad = _mm_and_ps(
-        _mm_mul_ps(sptarget.ptr->location, vBS2HkScaleSC_PlayerCamera), DirectX_g_XMMask3);
-  CameraBodyId = world->world->createBody(bodyCinfo, motionCinfo);
+        _mm_mul_ps(sptarget.m_pObject->location, vBS2HkScaleSC_PlayerCamera), DirectX_g_XMMask3);
+  CameraBodyId = world->spWorldNP->createBody(bodyCinfo, motionCinfo);
   hknpWorld_setBodyDeactivationEnabled(spPhysicsWorld.val(), CameraBodyId, false);
   hknpBSWorld_activateBody(spPhysicsWorld.val(), CameraBodyId);
   PlayerCamera_UpdateCameraRigidBodyPos(this);
@@ -2704,7 +2704,7 @@ class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  TESFileArray* pSourceFiles;
+  TESFileArray* SourceFiles;
   unsigned iFormFlags;
   unsigned iFormID;
   unsigned short sInGameFormFlags;
@@ -2848,7 +2848,7 @@ class TESCameraState : public BSIntrusiveRefCounted, public BSInputEventUser {
 public:
   virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
 
-  TESCamera *pCamera;
+  TESCamera *rCamera;
   unsigned uiID;
 };
 
@@ -2856,16 +2856,16 @@ struct BSTSmartPointerIntrusiveRefCount;
 
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
 public:
-  BSTSmartPointer(const BSTSmartPointer &aRhs) : pPointer(aRhs.pPointer) {
-    if (aRhs.pPointer)
-      _InterlockedIncrement(&aRhs.pPointer->uiRefCount);
+  BSTSmartPointer(const BSTSmartPointer &aRhs) : pPtr(aRhs.pPtr) {
+    if (aRhs.pPtr)
+      _InterlockedIncrement(&aRhs.pPtr->uiRefCount);
   }
   BSTSmartPointer &operator=(T *apPointer) {
-    T *pOld = pPointer;
+    T *pOld = pPtr;
     if (apPointer != pOld) {
       if (apPointer)
         _InterlockedIncrement(&apPointer->uiRefCount);
-      pPointer = apPointer;
+      pPtr = apPointer;
       if (pOld) {
         if (_InterlockedDecrement(&pOld->uiRefCount) == 0)
           delete pOld;
@@ -2873,8 +2873,8 @@ public:
     }
     return *this;
   }
-  T *operator->() const { return pPointer; }
-  T *pPointer;
+  T *operator->() const { return pPtr; }
+  T *pPtr;
 };
 
 template <unsigned N> class BSTSmallArrayHeapAllocator {
@@ -2975,7 +2975,7 @@ public:
   bool bZeroOutPitch;
 
   bool QCameraEquals(int aeState) const {
-    return currentState.pPointer && currentState.pPointer == CameraStatesA[aeState].pPointer;
+    return currentState.pPtr && currentState.pPtr == CameraStatesA[aeState].pPtr;
   }
   void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
 
@@ -3040,20 +3040,20 @@ void PlayerCamera::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
   apSaveGameBuffer->SaveData(&bZeroOutPitch, sizeof(bZeroOutPitch));
 
   if (bSecondPopped) {
-    TESCameraState *pState = CameraStatesA[1].pPointer;
+    TESCameraState *pState = CameraStatesA[1].pPtr;
     TempReturnStatesA.Add(currentState);
     SetState(pState);
   } else if (bSecondPoppedAlt) {
-    TESCameraState *pState = CameraStatesA[6].pPointer;
+    TESCameraState *pState = CameraStatesA[6].pPtr;
     TempReturnStatesA.Add(currentState);
     SetState(pState);
   }
   if (bFirstPopped) {
-    TESCameraState *pState = CameraStatesA[1].pPointer;
+    TESCameraState *pState = CameraStatesA[1].pPtr;
     TempReturnStatesA.Add(currentState);
     SetState(pState);
   } else if (bFirstPoppedAlt) {
-    TESCameraState *pState = CameraStatesA[6].pPointer;
+    TESCameraState *pState = CameraStatesA[6].pPtr;
     TempReturnStatesA.Add(currentState);
     SetState(pState);
   }
@@ -3139,18 +3139,18 @@ template<class T, int N> class BSTSmallArray : public BSTSmallArrayHeapAllocator
 {
 public:
     union { T* pHeap; void* kLocal[N]; } kData;
-    unsigned int uiSize;
+    unsigned int iSize;
     T* GetData() { return (uiCapacity >> 31) ? (T*)&kData : kData.pHeap; }
     __forceinline void Clear()
     {
         if (GetData())
         {
-            unsigned int n = uiSize;
+            unsigned int n = iSize;
             T* p = GetData();
             for (unsigned int i = 0; i < n; ++i)
                 p[i].~T();
             Deallocate();
-            uiSize = 0;
+            iSize = 0;
         }
     }
 };
@@ -3322,7 +3322,7 @@ struct ThirdPersonState
     virtual bool GetFreeRotationMode() const = 0;
 
     uint8_t data08[8];
-    long refCount;
+    long uiRefCount;
     uint8_t data14[0xc];
     uint32_t uiID;
     uint8_t data24[0x108];
@@ -3333,29 +3333,29 @@ class Actor;
 template<int IndexBits,int AgeBits> class BSUntypedPointerHandle { unsigned int value; };
 typedef BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > ActorHandle;
 
-class CameraStateRef {
+class BSTSmartPointer_TESCameraState {
 public:
-    ThirdPersonState* ptr;
-    CameraStateRef(ThirdPersonState* p) : ptr(p) { if (ptr) _InterlockedIncrement(&ptr->refCount); }
-    CameraStateRef(const CameraStateRef& r) : ptr(r.ptr) { if (r.ptr) _InterlockedIncrement(&r.ptr->refCount); }
-    ThirdPersonState* operator->() const { return ptr; }
-    operator bool() const { return ptr != 0; }
-    ~CameraStateRef() { if (ptr && !_InterlockedDecrement(&ptr->refCount)) ptr->Release(1); }
+    ThirdPersonState* pPtr;
+    BSTSmartPointer_TESCameraState(ThirdPersonState* p) : pPtr(p) { if (pPtr) _InterlockedIncrement(&pPtr->uiRefCount); }
+    BSTSmartPointer_TESCameraState(const BSTSmartPointer_TESCameraState& r) : pPtr(r.pPtr) { if (r.pPtr) _InterlockedIncrement(&r.pPtr->uiRefCount); }
+    ThirdPersonState* operator->() const { return pPtr; }
+    operator bool() const { return pPtr != 0; }
+    ~BSTSmartPointer_TESCameraState() { if (pPtr && !_InterlockedDecrement(&pPtr->uiRefCount)) pPtr->Release(1); }
 };
 
 class PlayerCamera
 {
 public:
     bool AllowCharacterRotation() const;
-    CameraStateRef GetThirdPersonState() const;
+    BSTSmartPointer_TESCameraState GetThirdPersonState() const;
     uint8_t data00[0x28];
-    CameraStateRef target;   // 0x28
+    BSTSmartPointer_TESCameraState spCurrentState;   // 0x28
     uint8_t data30[0x34];
     ActorHandle hCameraTarget;
-    uint8_t tempReturnStates[0x78];
+    uint8_t TempReturnStatesA[0x78];
     ThirdPersonState* CameraStatesA[13];
-    bool QCameraEquals(int i) const { return target.ptr && target.ptr == CameraStatesA[i]; }
-    bool IsThirdPerson() const { return target.ptr ? target.ptr->uiID >= 8 : false; }
+    bool QCameraEquals(int i) const { return spCurrentState.pPtr && spCurrentState.pPtr == CameraStatesA[i]; }
+    bool IsThirdPerson() const { return spCurrentState.pPtr ? spCurrentState.pPtr->uiID >= 8 : false; }
 };
 
 struct NiRefObject
@@ -3376,29 +3376,29 @@ public:
 
 template<class T> class NiPointer {
 public:
-    T* ptr;
-    NiPointer() : ptr(0) {}
-    ~NiPointer() { if (ptr) ptr->refBase.DecRef(); }
+    T* m_pObject;
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer() { if (m_pObject) m_pObject->refBase.DecRef(); }
 };
 template<class T,class Manager> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(const ActorHandle&, NiPointer<T>&);
 };
 
-inline CameraStateRef PlayerCamera::GetThirdPersonState() const {
-    return target;
+inline BSTSmartPointer_TESCameraState PlayerCamera::GetThirdPersonState() const {
+    return spCurrentState;
 }
 
 // src: PC_PDB_2019 0x14124e410
 bool PlayerCamera::AllowCharacterRotation() const
 {
     NiPointer<Actor> spactor;
-    const bool blocked = (target.ptr && QCameraEquals(3)) ||
+    const bool blocked = (spCurrentState.pPtr && QCameraEquals(3)) ||
         (IsThirdPerson() && (BSTSingletonSDMBase_pinstanceS_PlayerControls->flag8a ||
           (GetThirdPersonState() && (GetThirdPersonState()->bAnimatorMode ||
             (GetThirdPersonState()->GetFreeRotationMode() &&
              BSPointerHandleManagerInterface<Actor,HandleManager>::GetSmartPointer(hCameraTarget, spactor) &&
-             !spactor.ptr->UseScreenSpaceMovement())))));
+             !spactor.m_pObject->UseScreenSpaceMovement())))));
     return !blocked;
 }
 }   // namespace ns_PlayerCamera_AllowCharacterRotation
@@ -3458,17 +3458,17 @@ struct ObjectRef {
     TrackedObject* ptr;
 };
 
-class HandleOwner {
+class PlayerCamera {
 public:
     bool ShouldAdjust1stPersonFOVOnly();
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0C;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1C;
+    uint32_t RotationInput_x;
+    uint32_t RotationInput_y;
+    uint32_t TranslationInput_x;
+    uint32_t TranslationInput_y;
+    uint32_t TranslationInput_z;
+    uint32_t fZoomInput;
     uint32_t unk20;
     uint32_t unk24;
     uint32_t unk28;
@@ -3477,7 +3477,7 @@ public:
     uint32_t unk34;
     uint32_t unk38;
     uint32_t unk3C;
-    uint32_t unk40;
+    uint32_t uiCurrInputTimeCount;
     uint32_t unk44;
     uint32_t unk48;
     uint32_t unk4C;
@@ -3489,7 +3489,7 @@ public:
     uint32_t handle;
 };
 
-bool HandleOwner::ShouldAdjust1stPersonFOVOnly()
+bool PlayerCamera::ShouldAdjust1stPersonFOVOnly()
 {
     TrackedObject* spactor = 0;
     uint8_t badjust1st = 0;

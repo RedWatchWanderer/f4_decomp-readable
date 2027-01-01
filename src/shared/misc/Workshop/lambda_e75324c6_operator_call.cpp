@@ -248,43 +248,43 @@ struct ChildSnapPointVisitor
 {
     ForEachResult operator()(const ParentPointer& arChildSnapPoint) const;
 
-    const NiTransform& rItemTransform;
-    SnapSearch& rSearch;
-    unsigned int& ruiNameMatches;
-    TESObjectREFR*& rpRef;
-    unsigned int& ruiFailures;
+    const NiTransform& hitTransf;
+    SnapSearch& __this;
+    unsigned int& uimatchingSnapPoints;
+    TESObjectREFR*& prefr;
+    unsigned int& uirejectedSnapPoints;
 };
 
 // src: PC_PDB_2019 0x1402142b0
 ForEachResult ChildSnapPointVisitor::operator()(const ParentPointer& arChildSnapPoint) const
 {
     bool status = false;
-    NiPoint3 childPointWS = TransformPoint(rItemTransform, arChildSnapPoint->kPoint);
-    float fDX = childPointWS.x - rSearch.kSearchPoint.x;
-    float fDY = childPointWS.y - rSearch.kSearchPoint.y;
-    float fDZ = childPointWS.z - rSearch.kSearchPoint.z;
-    if (ConnectPointNamesMatch(&rSearch.spParentPoint->kName, &arChildSnapPoint->kName))
+    NiPoint3 childPointWS = TransformPoint(hitTransf, arChildSnapPoint->kPoint);
+    float fDX = childPointWS.x - __this.kSearchPoint.x;
+    float fDY = childPointWS.y - __this.kSearchPoint.y;
+    float fDZ = childPointWS.z - __this.kSearchPoint.z;
+    if (ConnectPointNamesMatch(&__this.spParentPoint->kName, &arChildSnapPoint->kName))
     {
 
-    ++ruiNameMatches;
+    ++uimatchingSnapPoints;
     if (PointInFrustum(childPointWS, Main_WorldRootCamera(), Workshop_fPointInFrustumRadius_uValue_str))
     {
         float fDistSqr = fDY * fDY + fDX * fDX + fDZ * fDZ;
-        NiPoint3 hitPointRotLS = TransformPoint(*rSearch.pInverseTransform, rSearch.spParentPoint->kPoint);
+        NiPoint3 hitPointRotLS = TransformPoint(*__this.pInverseTransform, __this.spParentPoint->kPoint);
         float fHX = childPointWS.x - hitPointRotLS.x;
         float fHY = childPointWS.y - hitPointRotLS.y;
         float fHZ = childPointWS.z - hitPointRotLS.z;
         float fHitDistSqr = fHY * fHY + fHX * fHX + fHZ * fHZ;
-        if (fDistSqr <= rSearch.fSnapRadius * 2.0f)
+        if (fDistSqr <= __this.fSnapRadius * 2.0f)
         {
             SnappedReferencePointStatus kStatus;
             kStatus.eStatus = 4;
             kStatus.spPoint.pPtr = 0;
-            TESObjectREFR* pSnapped = GetSnappedReference(*rpRef, childPointWS, *rSearch.pWorld, kStatus, 4.0f);
+            TESObjectREFR* pSnapped = GetSnappedReference(*prefr, childPointWS, *__this.pWorld, kStatus, 4.0f);
             bool bNotSnapped = kStatus.eStatus != 3;
             ActorValueInfo* pInfo = 0;
-            if ((rpRef && WorkshopIgnoreNonRefOccupiedSnapPoint_pForm && WorkshopIgnoreNonRefOccupiedSnapPoint_pForm->cFormType == 0x62 && (pInfo = reinterpret_cast<ActorValueInfo*>(WorkshopIgnoreNonRefOccupiedSnapPoint_pForm)) != 0
-                    && rpRef->kActorValueOwner.GetActorValue(*pInfo) != 0.0f)
+            if ((prefr && WorkshopIgnoreNonRefOccupiedSnapPoint_pForm && WorkshopIgnoreNonRefOccupiedSnapPoint_pForm->cFormType == 0x62 && (pInfo = reinterpret_cast<ActorValueInfo*>(WorkshopIgnoreNonRefOccupiedSnapPoint_pForm)) != 0
+                    && prefr->kActorValueOwner.GetActorValue(*pInfo) != 0.0f)
                 || (!pSnapped && bNotSnapped))
             {
                 NiTransform itemTransfWS;
@@ -292,40 +292,40 @@ ForEachResult ChildSnapPointVisitor::operator()(const ParentPointer& arChildSnap
                 itemTransfWS.m_fScale = 1.0f;
                 NiMatrix3 kChildRot;
                 arChildSnapPoint->kRotation.ToRotation(kChildRot);
-                itemTransfWS.m_Rotate = rItemTransform.m_Rotate * kChildRot;
+                itemTransfWS.m_Rotate = hitTransf.m_Rotate * kChildRot;
                 NiMatrix3 itemRotInv;
                 itemTransfWS.m_Rotate.Inverse(itemRotInv);
                 NiMatrix3 diffRot;
-                diffRot = itemRotInv * rItemTransform.m_Rotate;
+                diffRot = itemRotInv * hitTransf.m_Rotate;
                 NiPoint3 eulerDiff;
                 diffRot.ToEulerAnglesZXY(eulerDiff.z, eulerDiff.x, eulerDiff.y);
-                float fAngle = fabsf(eulerDiff.z - DEG_180_Workshop - rSearch.fZAngle);
-                if (fHitDistSqr < rSearch.kBestMatch.fDistance)
+                float fAngle = fabsf(eulerDiff.z - DEG_180_Workshop - __this.fZAngle);
+                if (fHitDistSqr < __this.kBestMatch.fDistance)
                 {
-                    rSearch.kBestMatch.kPoint = childPointWS;
+                    __this.kBestMatch.kPoint = childPointWS;
                     {
                         NiMatrix3 kRot;
                         arChildSnapPoint->kRotation.ToRotation(kRot);
-                        TESObjectREFR*& rRef1 = rpRef;
-                        rSearch.kBestMatch.kRotation = rItemTransform.m_Rotate * kRot;
-                        rSearch.kBestMatch.uiRefHandle = rRef1->GetHandle().iBits;
+                        TESObjectREFR*& rRef1 = prefr;
+                        __this.kBestMatch.kRotation = hitTransf.m_Rotate * kRot;
+                        __this.kBestMatch.uiRefHandle = rRef1->GetHandle().iBits;
                     }
-                    rSearch.kBestMatch.spParent = rSearch.spParentPoint;
-                    rSearch.kBestMatch.spChild = arChildSnapPoint;
-                    rSearch.kBestMatch.fDistance = fHitDistSqr;
-                    rSearch.kBestMatch.fAngle = fAngle;
+                    __this.kBestMatch.spParent = __this.spParentPoint;
+                    __this.kBestMatch.spChild = arChildSnapPoint;
+                    __this.kBestMatch.fDistance = fHitDistSqr;
+                    __this.kBestMatch.fAngle = fAngle;
                     status = true;
                 }
-                else if (fHitDistSqr == rSearch.kBestMatch.fDistance)
+                else if (fHitDistSqr == __this.kBestMatch.fDistance)
                 {
                     BSStringPool::Entry* pName = arChildSnapPoint->kName.pData;
-                    if (rSearch.kBestMatch.spChild->kName.pData != pName)
+                    if (__this.kBestMatch.spChild->kName.pData != pName)
                     {
                         Workshop::MatchingConnectPoint** ppBegin = 0;
-                        if (rSearch.kMatches.size)
-                            ppBegin = static_cast<Workshop::MatchingConnectPoint**>(rSearch.kMatches.data);
+                        if (__this.kMatches.size)
+                            ppBegin = static_cast<Workshop::MatchingConnectPoint**>(__this.kMatches.data);
                         MatchIterator kIter(ppBegin);
-                        Workshop::MatchingConnectPoint** ppEnd = (rSearch.kMatches.size == 0) ? 0 : static_cast<Workshop::MatchingConnectPoint**>(rSearch.kMatches.data) + rSearch.kMatches.size;
+                        Workshop::MatchingConnectPoint** ppEnd = (__this.kMatches.size == 0) ? 0 : static_cast<Workshop::MatchingConnectPoint**>(__this.kMatches.data) + __this.kMatches.size;
                         bool bListed = false;
                         for (; kIter != MatchIterator(ppEnd); ++kIter)
                         {
@@ -339,16 +339,16 @@ ForEachResult ChildSnapPointVisitor::operator()(const ParentPointer& arChildSnap
                             {
                                 NiMatrix3 kRot;
                                 arChildSnapPoint->kRotation.ToRotation(kRot);
-                                TESObjectREFR** __restrict ppRef2 = &rpRef;
+                                TESObjectREFR** __restrict ppRef2 = &prefr;
                                 pMatch->kPoint = childPointWS;
-                                pMatch->kRotation = rItemTransform.m_Rotate * kRot;
+                                pMatch->kRotation = hitTransf.m_Rotate * kRot;
                                 pMatch->uiRefHandle = (*ppRef2)->GetHandle().iBits;
                             }
-                            pMatch->spParent = rSearch.spParentPoint;
+                            pMatch->spParent = __this.spParentPoint;
                             pMatch->spChild = arChildSnapPoint;
                             pMatch->fDistance = fHitDistSqr;
                             pMatch->fAngle = fAngle;
-                            PushBack(rSearch.kMatches, pMatch);
+                            PushBack(__this.kMatches, pMatch);
 
                             status = true;
                         }
@@ -358,7 +358,7 @@ ForEachResult ChildSnapPointVisitor::operator()(const ParentPointer& arChildSnap
         }
     }
         if (!status)
-            ++ruiFailures;
+            ++uirejectedSnapPoints;
     }
     return kContinue;
 }

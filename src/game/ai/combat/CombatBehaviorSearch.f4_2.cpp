@@ -155,8 +155,8 @@ public:
 	{
 		if (arProxy.hHandle.iHandle)
 		{
-			BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-			pPointer = spPointer;
+			BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+			pPointer = spObject;
 		}
 		else
 		{
@@ -164,7 +164,7 @@ public:
 		}
 	}
 
-	NiPointer<T> spPointer;  // +00
+	NiPointer<T> spObject;  // +00
 	T* pPointer;             // +08
 };
 
@@ -172,7 +172,7 @@ class TESRace
 {
 public:
 	uint8_t pad000[0x1a0];
-	unsigned int uiFlags;   // +1A0 race data flags; bit 20 meaning not known
+	unsigned int Data_iFlags;   // +1A0 race data flags; bit 20 meaning not known
 };
 
 class CombatState;
@@ -389,7 +389,7 @@ void CombatBehaviorSearchWander::Enter()
 	__int64 iFlags = CalculateSearchMovementSpeed() | 0x9800;
 	iFlags = (iFlags & 0xFFFFFFFFFFFFll) | ((__int64)(unsigned int)fCombatSearchWanderFindPartnerDistance_uValue_str << 48);
 	spPath = CombatPathUtilities::CreateGenericPath(spattacker.pPointer, goalPolicy, CombatFlagsT<__int64>(iFlags));
-	bool bCantOpenDoors = (spattacker.pPointer->pRace->uiFlags >> 20) & 1;
+	bool bCantOpenDoors = (spattacker.pPointer->pRace->Data_iFlags >> 20) & 1;
 	spPath->GetPathingRequest()->SetActorLockData(!bCantOpenDoors
 		? BSTSmartPointer<BSPathingLockData>(new CombatSearchLockData(CombatBehaviorController_pCurrentThread->GetCombatController()->hAttacker))
 		: BSTSmartPointer<BSPathingLockData>());
@@ -574,7 +574,7 @@ class CombatGroup
 {
 public:
     uint8_t unk00[0xa0];    // 00
-    BSTSmartPointer<BSPathingLOSGridMap> spLOSGridMap;  // a0
+    BSTSmartPointer<BSPathingLOSGridMap> spPathingLOSGridMap;  // a0
 };
 
 // src: PC_PDB_2019 (CombatController)
@@ -632,7 +632,7 @@ void CombatPathingGoalPolicySearch::Setup(CombatNavmeshSearch* apSearch)
             if (pCombatController) {
                 CombatGroup* pCombatGroup = pCombatController->pCombatGroup;
                 if (pCombatGroup)
-                    spLOSGridMap = pCombatGroup->spLOSGridMap;
+                    spLOSGridMap = pCombatGroup->spPathingLOSGridMap;
             }
         }
     }

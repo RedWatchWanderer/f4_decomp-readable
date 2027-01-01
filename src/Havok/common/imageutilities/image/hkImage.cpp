@@ -17,13 +17,13 @@ namespace ns_hkImage_Descriptor_ctor {
 // src: PC_PDB_2019 0x142038660 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-struct hkArray_hkImage_ChannelInfo_hkContainerHeapAlloc_4280
+struct hkArray_hkImage_ChannelInfo
 {
-    hkArray_hkImage_ChannelInfo_hkContainerHeapAlloc_4280() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_hkImage_ChannelInfo() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
 namespace hkImage {
@@ -34,7 +34,7 @@ public:
 
     unsigned int m_imageWidth;   // 00
     unsigned int m_imageHeight;   // 04
-    hkArray_hkImage_ChannelInfo_hkContainerHeapAlloc_4280 m_channelInfos;   // 08 hkArray<hkImage::ChannelInfo,hkContainerHeapAllocator>
+    hkArray_hkImage_ChannelInfo m_channelInfos;   // 08 hkArray<hkImage::ChannelInfo,hkContainerHeapAllocator>
 };
 }
 
@@ -97,7 +97,7 @@ struct hkImage
     struct ChannelInfo
     {
         int m_offset;       // 0
-        int m_rowStride;    // 4
+        int m_pitch;    // 4
         int m_extra;        // 8
     };
 
@@ -118,7 +118,7 @@ bool hkImage::Descriptor::isInterleaved() const
     for (int i = n - 1; i >= 0; i--)
     {
         const ChannelInfo& ci = m_channelInfos[i];
-        int end = ci.m_offset + ci.m_rowStride * m_imageHeight;
+        int end = ci.m_offset + ci.m_pitch * m_imageHeight;
         for (int j = n - 1; j >= 0; j--)
         {
             if (m_channelInfos[j].m_offset >= end)
@@ -224,8 +224,8 @@ namespace hkImage
 {
     struct ChannelInfo
     {
-        unsigned int m_field0;   // +0x00
-        unsigned int m_field4;   // +0x04
+        unsigned int m_offset;   // +0x00
+        unsigned int m_pitch;   // +0x04
         unsigned int m_field8;   // +0x08
     };
 
@@ -233,9 +233,9 @@ namespace hkImage
     {
         unsigned int m_imageWidth;    // +0x00
         unsigned int m_imageHeight;   // +0x04
-        ChannelInfo* m_channelData;   // +0x08
-        int m_channelSize;            // +0x10
-        int m_channelCapacity;        // +0x14
+        ChannelInfo* m_channelInfos_m_data;   // +0x08
+        int m_channelInfos_m_size;            // +0x10
+        int m_channelInfos_m_capacityAndFlags;        // +0x14
 
         Descriptor() throw() {}
         Descriptor(const Descriptor& other) throw();
@@ -255,18 +255,18 @@ struct hkImageBase
     }
 };
 
-struct ByteData
+struct hkArray_unsigned_char
 {
     void* m_data;              // +0x00
     int m_size;                // +0x08
     int m_capacityAndFlags;    // +0x0c
 
-    ByteData() throw() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
+    hkArray_unsigned_char() throw() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 };
 
 struct hkDefaultImage : hkImageBase
 {
-    ByteData m_data;                    // +0x10
+    hkArray_unsigned_char m_data;                    // +0x10
     hkImage::Descriptor m_descriptor;   // +0x20
 
     hkDefaultImage(const hkImage::Descriptor& imgInfo) throw();
@@ -277,17 +277,17 @@ hkDefaultImage::hkDefaultImage(const hkImage::Descriptor& imgInfo) throw()
 {
     const hkImage::Descriptor& d = imgInfo;
     int maxBytes = 0;
-    int n = d.m_channelSize;
+    int n = d.m_channelInfos_m_size;
     for (int i = n - 1; i >= 0; --i)
     {
-        const hkImage::ChannelInfo& ch = d.m_channelData[i];
-        int bytes = ch.m_field4 * d.m_imageHeight + ch.m_field0;
+        const hkImage::ChannelInfo& ch = d.m_channelInfos_m_data[i];
+        int bytes = ch.m_pitch * d.m_imageHeight + ch.m_offset;
         if (maxBytes > bytes)
             bytes = maxBytes;
         maxBytes = bytes;
     }
 
-    ByteData& data = m_data;
+    hkArray_unsigned_char& data = m_data;
     int cap = data.m_capacityAndFlags & 0x3fffffff;
     if (cap < maxBytes)
     {
@@ -308,14 +308,14 @@ struct hkDefaultImage;
 struct hkDefaultImage
 {
     uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
+    unsigned char m_descriptor[0x18]; // +0x20
 };
 
 void hkImage_Descriptor_operator_assign(void*, void*);
 
 void hkDefaultImage_getDescriptor(hkDefaultImage* apArg1, void* imageInfoOut)
 {
-    hkImage_Descriptor_operator_assign(imageInfoOut, &apArg1->m20);
+    hkImage_Descriptor_operator_assign(imageInfoOut, apArg1->m_descriptor);
 }
 }   // namespace ns_hkDefaultImage_getDescriptor
 
@@ -374,42 +374,42 @@ template void hkArrayUtil::constructWithArray<hkImage::ChannelInfo>(hkImage::Cha
 
 // @f4 0x1420389b0  Havok/common/base/container/array/hkarray.h:308
 namespace ns_hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_ctor {
-struct Object;
+struct hkArray_hkImage_ChannelInfo;
 
-struct Object
+struct hkArray_hkImage_ChannelInfo
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    unsigned int m_capacityAndFlags; // +0xc
 };
 
 
-Object* hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_ctor(Object* apArg1)
+hkArray_hkImage_ChannelInfo* hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_ctor(hkArray_hkImage_ChannelInfo* apArg1)
 {
-    apArg1->mc = 0x80000000;
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
+    apArg1->m_capacityAndFlags = 0x80000000;
+    apArg1->m_data = 0;
+    apArg1->m_size = 0;
     return apArg1;
 }
 }   // namespace ns_hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_ctor
 
 // @f4 0x1420389d0  Havok/common/base/container/array/hkarray.inl:114
 namespace ns_hkArrayBase_hkImage_ChannelInfo_ctor {
-struct Object;
+struct hkArrayBase_hkImage_ChannelInfo;
 
-struct Object
+struct hkArrayBase_hkImage_ChannelInfo
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    unsigned int m_capacityAndFlags; // +0xc
 };
 
 
-Object* hkArrayBase_hkImage_ChannelInfo_ctor(Object* apArg1)
+hkArrayBase_hkImage_ChannelInfo* hkArrayBase_hkImage_ChannelInfo_ctor(hkArrayBase_hkImage_ChannelInfo* apArg1)
 {
-    apArg1->mc = 0x80000000;
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
+    apArg1->m_capacityAndFlags = 0x80000000;
+    apArg1->m_data = 0;
+    apArg1->m_size = 0;
     return apArg1;
 }
 }   // namespace ns_hkArrayBase_hkImage_ChannelInfo_ctor
@@ -669,15 +669,15 @@ struct HashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
 HashSlot* hkArrayBase_hkImage_ChannelInfo_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         const int doubled = count * 2;

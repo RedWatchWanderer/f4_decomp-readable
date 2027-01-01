@@ -18,7 +18,7 @@
 class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData();
-  long refCount;
+  long uiRefCount;
 };
 class TESBoundObject : public TESObject {
 public:
@@ -29,16 +29,16 @@ class TESObjectWEAP : public TESBoundObject {};
 class BGSObjectInstance {
 public:
   TESForm *pObject;
-  TBO_InstanceData *instanceData;
+  TBO_InstanceData *spInstanceData;
   BGSObjectInstance(TESForm *, TBO_InstanceData *);
   ~BGSObjectInstance() {
-    TBO_InstanceData *old = instanceData;
-    if (old && !_InterlockedDecrement(&old->refCount))
+    TBO_InstanceData *old = spInstanceData;
+    if (old && !_InterlockedDecrement(&old->uiRefCount))
       delete old;
   }
   const TBO_InstanceData *GetInstanceData() const {
-    if (instanceData)
-      return instanceData;
+    if (spInstanceData)
+      return spInstanceData;
     return pObject ? static_cast<TESBoundObject *>(pObject)->GetBaseInstanceData() : 0;
   }
 };
@@ -48,7 +48,7 @@ public:
   class Stack {
   public:
     char stackData[32];
-    unsigned count;
+    unsigned uiCount;
   };
   const Stack *GetStackAt(unsigned) const;
   TBO_InstanceData *GetInstanceData(unsigned) const;
@@ -135,7 +135,7 @@ static __forceinline int CompareStacks(const BGSInventoryItem *first, unsigned f
   const BGSInventoryItem::Stack *a = first->GetStackAt(firstID);
   const BGSInventoryItem::Stack *b = second->GetStackAt(secondID);
   if (a && b) {
-    unsigned right = b->count, left = a->count;
+    unsigned right = b->uiCount, left = a->uiCount;
     if (left < right)
       r = 1;
     else if (left > right)
@@ -206,7 +206,7 @@ int ContainerMenuBase::ItemSorter::Sort(unsigned aEntry1HandleID, unsigned aEntr
           TESObjectWEAP *weapon = static_cast<TESObjectWEAP *>(item->pObject);
           BGSObjectInstance itemInstance(
               weapon, item->GetInstanceData(i == 0 ? auiEntry1StackID : auiEntry2StackID));
-          BGSObjectInstance weapInstance(itemInstance.pObject, itemInstance.instanceData);
+          BGSObjectInstance weapInstance(itemInstance.pObject, itemInstance.spInstanceData);
           const TBO_InstanceData *data = weapInstance.GetInstanceData();
           if (aSortField == Rate) {
             itemValueValidA[i] = true;

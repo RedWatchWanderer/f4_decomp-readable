@@ -14,7 +14,7 @@ namespace ns_BSFurnitureMarkerNode_CreateObject {
 class BSFixedString {
 public:
     BSFixedString(const char*);
-    const char* data;
+    const char* pData;
 };
 extern unsigned int MemoryManager_Instance_uiinitFence, BSFixedString_QEmptyString_local_static_guard;
 extern char MemoryManager_Instance_cbuffer[];

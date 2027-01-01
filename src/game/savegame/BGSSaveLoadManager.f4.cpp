@@ -56,7 +56,7 @@ public:
     uint8_t unk00[0xd8];
     uint64_t DisplayPlayerID;
     uint8_t unkE0[0x50];
-    BGSSaveLoadFile* currentFile;
+    BGSSaveLoadFile* pSaveLoadFile;
 };
 
 extern BGSSaveLoadManager* pSaveLoadManager;
@@ -86,13 +86,13 @@ public:
     virtual void WarnMinimumDiskSpaceNotMet();
 };
 
-struct Task {
-    Task() : op(0), file(0), callback(0) {}
+struct BGSSaveLoadThread_AsyncRequest {
+    BGSSaveLoadThread_AsyncRequest() : TaskTypeID(0), Savefile(0), TaskFinishedCB(0) {}
 
-    uint32_t op;
-    BGSSaveLoadFile* file;
-    void (*callback)(bool);
-    BSFixedString name;
+    uint32_t TaskTypeID;
+    BGSSaveLoadFile* Savefile;
+    void (*TaskFinishedCB)(bool);
+    BSFixedString PreviousSaveToDelete;
 };
 
 struct TaskQueue {
@@ -100,12 +100,12 @@ struct TaskQueue {
     virtual void Push();
     virtual void TryPush();
     virtual void Pop();
-    virtual bool TryPop(Task* task);
+    virtual bool TryPop(BGSSaveLoadThread_AsyncRequest* task);
 };
 
 struct BGSSaveLoadThread {
     uint8_t unk00[0x51];
-    bool busy;
+    bool IsBusy;
     uint8_t unk52[0x2e];
     TaskQueue queue;
     void ExecuteTask();
@@ -113,24 +113,24 @@ struct BGSSaveLoadThread {
 
 void BGSSaveLoadThread::ExecuteTask()
 {
-    busy = true;
+    IsBusy = true;
 
-    Task request;
+    BGSSaveLoadThread_AsyncRequest request;
 
     while (queue.TryPop(&request)) {
-        uint32_t op = request.op;
+        uint32_t op = request.TaskTypeID;
         bool closed = false;
         bool deleteFile = false;
 
         if (op & 1) {
-            if (request.file != pSaveLoadManager->currentFile) {
-                pSaveLoadManager->CloseSaveFile(request.file, true);
+            if (request.Savefile != pSaveLoadManager->pSaveLoadFile) {
+                pSaveLoadManager->CloseSaveFile(request.Savefile, true);
             }
             closed = true;
             deleteFile = closed;
         } else if (op & 2) {
-            if (request.file != pSaveLoadManager->currentFile) {
-                pSaveLoadManager->CloseSaveFile(request.file, true);
+            if (request.Savefile != pSaveLoadManager->pSaveLoadFile) {
+                pSaveLoadManager->CloseSaveFile(request.Savefile, true);
             }
             closed = true;
             deleteFile = closed;
@@ -142,17 +142,17 @@ void BGSSaveLoadThread::ExecuteTask()
         }
 
         if (closed) {
-            if (request.name.QLength() != 0) {
-                pSaveLoadManager->DeleteSaveFile(request.name.QString(), -1, deleteFile);
+            if (request.PreviousSaveToDelete.QLength() != 0) {
+                pSaveLoadManager->DeleteSaveFile(request.PreviousSaveToDelete.QString(), -1, deleteFile);
             }
         }
 
-        if (request.callback) {
-            request.callback(closed);
+        if (request.TaskFinishedCB) {
+            request.TaskFinishedCB(closed);
         }
     }
 
-    busy = false;
+    IsBusy = false;
 }
 }   // namespace ns_BGSSaveLoadThread_ExecuteTask
 
@@ -196,9 +196,9 @@ public:
 
     // Unmodeled base/utility members up to callback pointers at +0x268..+0x278.
     uint64_t m_sysUtilState[0x260 / 8];
-    void (*pSysUtilDeleteCompleteCallback)(RESULT);
-    uint64_t (*pSysUtilSaveIdCallback)(const char*);
-    void (*pSysUtilLoadNameCallback)(uint64_t, BSFixedString&);
+    void (*pDeleteCompleteCallback)(RESULT);
+    uint64_t (*pfnTranslateFileIDToPlayerIDFunc)(const char*);
+    void (*pfnTranslatePlayerIDToPlayerNameSuffixFunc)(uint64_t, BSFixedString&);
 };
 
 class BGSSaveLoadFile;
@@ -278,10 +278,10 @@ void BGSSaveLoadManager::Create() {
         (BSSaveDataSystemUtility_GetCanSave(&BSSaveDataSystemUtility::QInstance()) &&
          BSSaveDataSystemUtility::QInstance().GetSaveDataEntries("-SAVE-", 0, 0) != 0) ? true : false;
 
-    BSSaveDataSystemUtility::QInstance().pSysUtilDeleteCompleteCallback =
+    BSSaveDataSystemUtility::QInstance().pDeleteCompleteCallback =
         &BGSSaveLoadManager::SysUtilDeleteCompleteCallback;
-    BSSaveDataSystemUtility::QInstance().pSysUtilSaveIdCallback = &TranslateFileIDToPlayerID_char;
-    BSSaveDataSystemUtility::QInstance().pSysUtilLoadNameCallback = &TranslatePlayerIDToPlayerNameSuffix;
+    BSSaveDataSystemUtility::QInstance().pfnTranslateFileIDToPlayerIDFunc = &TranslateFileIDToPlayerID_char;
+    BSSaveDataSystemUtility::QInstance().pfnTranslatePlayerIDToPlayerNameSuffixFunc = &TranslatePlayerIDToPlayerNameSuffix;
 }
 }   // namespace ns_BGSSaveLoadManager_Create
 
@@ -389,9 +389,9 @@ public:
 };
 class BGSSaveLoadManager;
 struct SaveFilter {
-  PlayerIDType &id;
-  BGSSaveLoadManager *manager;
-  bool &collect;
+  PlayerIDType &aPlayerID;
+  BGSSaveLoadManager *__this;
+  bool &bcollectplayerIDs;
 };
 // The filter receives its captured state first and the parsed metadata second.
 extern void BGSSaveLoadManager_lambda_5e6a89b4_operator_call(const SaveFilter *, const SavefileMetadata &);
@@ -409,9 +409,9 @@ extern void BSCRC32_GenerateCRC_2(unsigned &, unsigned, unsigned);
 
 template <typename Key> struct SaveEntry {
   Key key;
-  BSFixedString value;
-  SaveEntry *next;
-  SaveEntry(const Key &k, const BSFixedString &v, SaveEntry *n) : key(k), value(v), next(n) {}
+  BSFixedString Value;
+  SaveEntry *pNext;
+  SaveEntry(const Key &k, const BSFixedString &v, SaveEntry *n) : key(k), Value(v), pNext(n) {}
 };
 template <typename Key> struct SaveMap {
   struct HashPolicy {
@@ -447,7 +447,7 @@ int BSTScatterTableKernel_SetAtIfNotPresent_BGSSaveLoadManager(SaveKernel *self,
   int result = 0;
   if (apTable) {
     AutosaveEntry *slot = &apTable[(self->capacity - 1) & size_t(auiHashValue)];
-    if (!slot->next) {
+    if (!slot->pNext) {
       new (slot) AutosaveEntry(aKey, aValue, self->sentinel);
       --self->freeCount;
       result = 1;
@@ -458,7 +458,7 @@ int BSTScatterTableKernel_SetAtIfNotPresent_BGSSaveLoadManager(SaveKernel *self,
           result = -1;
           break;
         }
-        current = current->next;
+        current = current->pNext;
       } while (current != self->sentinel);
       if (!result) {
         AutosaveEntry *available = BSTScatterTableKernel_GetNewEntry_uint_BSFixedString(self, apTable);
@@ -467,13 +467,13 @@ int BSTScatterTableKernel_SetAtIfNotPresent_BGSSaveLoadManager(SaveKernel *self,
           BSCRC32_GenerateCRC_2(hash, slot->key, 0);
           AutosaveEntry *head = &apTable[(self->capacity - 1) & size_t(hash)];
           if (slot == head) {
-            BSTScatterTableKernel_ConstructEntry_uint_BSFixedString(available, slot->next, aKey, aValue);
-            slot->next = available;
+            BSTScatterTableKernel_ConstructEntry_uint_BSFixedString(available, slot->pNext, aKey, aValue);
+            slot->pNext = available;
           } else {
-            while (head->next != slot)
-              head = head->next;
+            while (head->pNext != slot)
+              head = head->pNext;
             memcpy_s(available, sizeof(AutosaveEntry), slot, sizeof(AutosaveEntry));
-            head->next = available;
+            head->pNext = available;
             BSTScatterTableKernel_ConstructEntry_uint_BSFixedString(slot, self->sentinel, aKey, aValue);
           }
           result = 1;
@@ -585,10 +585,10 @@ void BGSSaveLoadManager::BuildSaveGameList(PlayerIDType aPlayerID) {
     if (p) {
       for (unsigned left = kernel.capacity; left; ++p) {
         --left;
-        if (p->next) {
-          BSTScatterTableKernel_NoOpFunctor_uint_BSFixedString(p->key, p->value);
-          p->next = 0;
-          p->value.~BSFixedString();
+        if (p->pNext) {
+          BSTScatterTableKernel_NoOpFunctor_uint_BSFixedString(p->key, p->Value);
+          p->pNext = 0;
+          p->Value.~BSFixedString();
         }
       }
     } else {
@@ -645,34 +645,34 @@ void BGSSaveLoadManager::BuildSaveGameList(PlayerIDType aPlayerID) {
 namespace ns_BGSSaveLoadManager_IsSaveFileNameModded {
 struct SavefileMetadata
 {
-    char szFileName[260];                 // fixed path buffer (strcpy_s 0x104)
-    uint32_t uiUnknown104;
+    char FileNameA[260];                 // fixed path buffer (strcpy_s 0x104)
+    uint32_t CreationTimestamp_dwLowDateTime;
     uint64_t uiUnknown108;
-    uint64_t uiUnknown110;
-    uint32_t uiUnknown118;
-    uint32_t uiUnknown11C;
-    uint64_t uiUnknown120;
-    void* pUnknown128;
+    uint64_t PlayerLevel;
+    uint32_t FilenameVersion;
+    uint32_t SaveGameNumber;
+    uint64_t PlayerID;
+    void* PlayerName_pString;
     uint32_t uiUnknown130;
     uint32_t uiUnknown134;
-    void* pUnknown138;
+    void* PlayerLocID_pString;
     uint32_t uiUnknown140;
     uint32_t uiUnknown144;
-    void* pUnknown148;
+    void* PlayTime_pString;
     uint32_t uiUnknown150;
     uint32_t uiUnknown154;
-    bool bUnknown158;
-    bool bUnknown159;
-    bool bUnknown15A;
-    bool bModded;                         // guess: set from the file name
-    bool bUnknown15C;
+    bool IsValid;
+    bool HasSaveNumber;
+    bool NeedsSync;
+    bool Modded;                         // guess: set from the file name
+    bool Survival;
 
     SavefileMetadata()
-        : uiUnknown110(0), uiUnknown118(0), uiUnknown11C(0), uiUnknown120(0), pUnknown128(0), uiUnknown130(0),
-          pUnknown138(0), uiUnknown140(0), pUnknown148(0), uiUnknown150(0), bUnknown158(false),
-          bUnknown159(false), bUnknown15A(false), bModded(false), bUnknown15C(false)
+        : PlayerLevel(0), FilenameVersion(0), SaveGameNumber(0), PlayerID(0), PlayerName_pString(0), uiUnknown130(0),
+          PlayerLocID_pString(0), uiUnknown140(0), PlayTime_pString(0), uiUnknown150(0), IsValid(false),
+          HasSaveNumber(false), NeedsSync(false), Modded(false), Survival(false)
     {
-        memset(szFileName, 0, sizeof(szFileName));
+        memset(FileNameA, 0, sizeof(FileNameA));
     }
     ~SavefileMetadata();
     void FillDataFromFileName(const char* apFileName);
@@ -691,7 +691,7 @@ bool BGSSaveLoadManager::IsSaveFileNameModded(char const* apSaveFileName)
     {
         SavefileMetadata nameParser;
         nameParser.FillDataFromFileName(apSaveFileName);
-        return nameParser.bModded;
+        return nameParser.Modded;
     }
     return false;
 }
@@ -725,22 +725,22 @@ public:
         };
 
         SaveDataEntry()
-            : bValid(false)
-            , uiMetadata(0)
-            , usDeviceID(0)
-            , usFlags(0)
+            : NeedsSynchronization(false)
+            , Metadata_pString(0)
+            , Metadata_sLen(0)
+            , Metadata_sMaxLen(0)
         {
-            cFileName[0] = '\0';
-            memset(&stFileTime, 0, sizeof(stFileTime));
+            cName[0] = '\0';
+            memset(&LastModifiedTime, 0, sizeof(LastModifiedTime));
         }
 
-        char cFileName[0x104];       // +0x000
-        FileTime stFileTime;         // +0x104
-        bool bValid;                 // +0x10C
+        char cName[0x104];       // +0x000
+        FileTime LastModifiedTime;         // +0x104
+        bool NeedsSynchronization;                 // +0x10C
         char cDetail[0x10B];         // +0x10D
-        uint64_t uiMetadata;         // +0x218
-        uint16_t usDeviceID;         // +0x220
-        uint16_t usFlags;            // +0x222
+        uint64_t Metadata_pString;         // +0x218
+        uint16_t Metadata_sLen;         // +0x220
+        uint16_t Metadata_sMaxLen;            // +0x222
     };
 
     static BSSaveDataSystemUtility& QInstance();
@@ -850,9 +850,9 @@ bool BGSSaveLoadManager::ExecuteSystemUtilityLoad(bool abAutoLoad, bool abMostRe
             BSSystemUtility::QInstance().GetSaveDataSystemUtility().GetMostRecentSaveDataEntry("-SAVE-", entry, 0);
         }
 
-        if (strlen(entry.cFileName) != 0)
+        if (strlen(entry.cName) != 0)
         {
-            strcpy_s(psysUtilFile->cFileName, sizeof(psysUtilFile->cFileName), entry.cFileName);
+            strcpy_s(psysUtilFile->cFileName, sizeof(psysUtilFile->cFileName), entry.cName);
             psysUtilFile->bAutoLoad = true;
             BSSystemUtility::QInstance().GetSaveDataSystemUtility().AutoLoadData(pFile->pSysUtilFile);
         }
@@ -943,17 +943,17 @@ public:
                  bool abNoBuffering);
     ~BSSystemFile();
 
-    bool IsValid() const { return (uiState & 0x3fffffff) == 0; }
+    bool IsValid() const { return (uiFlags & 0x3fffffff) == 0; }
     ErrorCode GetSize(unsigned __int64& aruiSize)
     {
         ErrorCode eError = DoGetSize(aruiSize);
-        uiState = (uiState & 0x80000000) | eError;
+        uiFlags = (uiFlags & 0x80000000) | eError;
         return eError;
     }
     ErrorCode Read(void* apBuffer, unsigned __int64 auiSize, unsigned __int64& aruiRead)
     {
         ErrorCode eError = DoRead(apBuffer, auiSize, aruiRead);
-        uiState = (uiState & 0x80000000) | eError;
+        uiFlags = (uiFlags & 0x80000000) | eError;
         return eError;
     }
 
@@ -962,7 +962,7 @@ private:
     ErrorCode DoRead(void* apBuffer, unsigned __int64 auiSize, unsigned __int64& aruiRead) const;
 
 public:
-    unsigned int uiState;
+    unsigned int uiFlags;
     unsigned int unk04;
     void* hFile;
 };
@@ -983,23 +983,23 @@ public:
     BSSystemFile::ErrorCode NextEntry(bool& abComplete);
 
     uint8_t unk000[0x110];
-    _WIN32_FIND_DATAA kFindData;
+    _WIN32_FIND_DATAA FindData_;
     uint8_t unk250[0x10];
 };
 
 struct BSSaveDataSystemUtilityImage
 {
-    unsigned int uiWidth;
-    unsigned int uiHeight;
-    unsigned int uiSize;
-    void* pData;
+    unsigned int iSize;
+    unsigned int iWidth;
+    unsigned int iHeight;
+    void* pBuffer;
 
     BSSaveDataSystemUtilityImage& operator=(const BSSaveDataSystemUtilityImage& arOther)
     {
-        uiWidth = arOther.uiWidth;
-        uiHeight = arOther.uiHeight;
-        uiSize = arOther.uiSize;
-        pData = arOther.pData;
+        iSize = arOther.iSize;
+        iWidth = arOther.iWidth;
+        iHeight = arOther.iHeight;
+        pBuffer = arOther.pBuffer;
         return *this;
     }
 };
@@ -1058,11 +1058,11 @@ public:
     char cSubTitle[0x80];
     char cDetail[0x400];
     uint8_t unk731[0x11f];
-    BSSaveDataSystemUtilityImage kIconImage;
+    BSSaveDataSystemUtilityImage IconImage;
     uint8_t unk868[0x200];
-    BSSaveDataSystemUtilityImage kBackgroundImage;
+    BSSaveDataSystemUtilityImage BackgroundImage;
     uint8_t unk880[0x8];
-    void (*pCompleteCallback)(BSSaveDataSystemUtility::RESULT, BSSaveDataSystemUtilityFile*&);
+    void (*pSaveCompleteCallback)(BSSaveDataSystemUtility::RESULT, BSSaveDataSystemUtilityFile*&);
 };
 
 class BSMsgDialogSystemUtility
@@ -1172,13 +1172,13 @@ void BGSSaveLoadManager::CopySaveGames(bool bFromMemoryStick)
     BSSystemFile::ErrorCode eerror = systemDir.NextEntry(bisComplete);
     while (!bisComplete && eerror == BSSystemFile::EC_NONE)
     {
-        if (systemDir.kFindData.dwFileAttributes & 0x2a0)
+        if (systemDir.FindData_.dwFileAttributes & 0x2a0)
         {
-            const char* pName = systemDir.kFindData.cFileName;
+            const char* pName = systemDir.FindData_.cFileName;
             if (!_strnicmp(pName + strlen(pName) - 4, ".fos", 4))
             {
                 char cfileName[0x104];
-                FormatTextBuffer(cfileName, 0x104, "%s%s", cpath, systemDir.kFindData.cFileName);
+                FormatTextBuffer(cfileName, 0x104, "%s%s", cpath, systemDir.FindData_.cFileName);
                 BSSystemFile systemFile(cfileName, BSSystemFile::AM_READ, BSSystemFile::OM_EXISTING, false, 0, false);
                 if (systemFile.IsValid())
                 {
@@ -1209,9 +1209,9 @@ void BGSSaveLoadManager::CopySaveGames(bool bFromMemoryStick)
                         FormatTextBuffer(cstring, 0x100, "%s\n%s %u: %s\n%s: %s", pPlayerName, pLevelText, entry.GetPlayerLevel(),
                                          pRaceName, sPlayTime_uValue_str, pPlayTime);
                         strcpy_s(pFile->cDetail, 0x400, cstring);
-                        pFile->kIconImage = SaveDataIconEncodedImage;
-                        pFile->kBackgroundImage = SaveDataBackgroundImage;
-                        pFile->pCompleteCallback = SysUtilSaveCompleteCallback;
+                        pFile->IconImage = SaveDataIconEncodedImage;
+                        pFile->BackgroundImage = SaveDataBackgroundImage;
+                        pFile->pSaveCompleteCallback = SysUtilSaveCompleteCallback;
                         this->pSaveLoadFile = psaveFile;
                         BSSystemUtility::QInstance().GetSaveData().AutoSaveData(pFile);
                         while (BSSystemUtility::QInstance().GetSaveData().eState == 1)
@@ -1298,8 +1298,8 @@ public:
 enum BSEventNotifyControl { kContinue = 0, kStopSending = 1 };
 namespace SPECIALMenuEvent {
 struct NameChangedEvent {
-  const char *name;
-  bool bChanged;
+  const char *pFullName;
+  bool bCommitted;
 };
 }
 
@@ -1357,11 +1357,11 @@ public:
 // src: PC_PDB_2019 0x140cf1c80
 BSEventNotifyControl BGSSaveLoadManager::ProcessEvent(const SPECIALMenuEvent::NameChangedEvent &arEvent,
                                                       BSTEventSource<SPECIALMenuEvent::NameChangedEvent> *) {
-  if (arEvent.bChanged) {
+  if (arEvent.bCommitted) {
     BSFixedString currentname;
     if (!CurrentPlayerID ||
         (PlayerIDNameMap.get(CurrentPlayerID, currentname) && currentname.QLength() &&
-         currentname != BSFixedString(arEvent.name) && currentname != BSFixedString(sDefaultPlayerName_uValue_str)))
+         currentname != BSFixedString(arEvent.pFullName) && currentname != BSFixedString(sDefaultPlayerName_uValue_str)))
       CreateNewPlayerID();
   }
   return kContinue;
@@ -1479,14 +1479,14 @@ extern "C" unsigned __int64 strlen(const char *);
 
 class BSFixedString {
 public:
-  const char *data;
+  const char *pData;
   BSFixedString();
   BSFixedString(const char *);
   ~BSFixedString();
   unsigned QLength() const;
   const char *QString() const;
   BSFixedString &operator=(const char *);
-  bool operator==(const BSFixedString &o) const { return data == o.data; }
+  bool operator==(const BSFixedString &o) const { return pData == o.pData; }
 };
 namespace BSCRC32 {
 void GenerateCRC(unsigned &aiCRC, u64 auiData, unsigned aInitialValue);
@@ -1500,31 +1500,31 @@ extern const char *sDefaultPlayerName_uValue_str;
 
 struct SavefileMetadata {
   char fileID[0x120];
-  u64 playerID;
+  u64 PlayerID;
 };
-struct Entry {
-  u64 key;
-  BSFixedString value;
-  Entry *next;
+struct BSTScatterTableEntry_unsigned___int64_BSFixedString {
+  u64 Key;
+  BSFixedString Value;
+  BSTScatterTableEntry_unsigned___int64_BSFixedString *pNext;
 };
 struct Kernel {
   unsigned flags, capacity, freeCount, lastFree;
-  Entry *sentinel;
+  BSTScatterTableEntry_unsigned___int64_BSFixedString *sentinel;
   void *allocator;
-  Entry *entries;
-  __forceinline Entry *Find(u64 key) const {
+  BSTScatterTableEntry_unsigned___int64_BSFixedString *entries;
+  __forceinline BSTScatterTableEntry_unsigned___int64_BSFixedString *Find(u64 key) const {
     unsigned hash;
     BSCRC32::GenerateCRC(hash, key, 0);
-    Entry *match = 0;
+    BSTScatterTableEntry_unsigned___int64_BSFixedString *match = 0;
     if (entries) {
-      Entry *e = &entries[hash & (capacity - 1)];
-      if (e && e->next) {
+      BSTScatterTableEntry_unsigned___int64_BSFixedString *e = &entries[hash & (capacity - 1)];
+      if (e && e->pNext) {
         do {
-          if (e->key == key) {
+          if (e->Key == key) {
             match = e;
             break;
           }
-          e = e->next;
+          e = e->pNext;
         } while (e && e != sentinel);
       }
     }
@@ -1559,23 +1559,23 @@ struct NoOp {};
 
 struct lambda_5e6a89b4fd22cafb97abff21b4cdf78a {
   const u64 *target;
-  BGSSaveLoadManager *mgr;
-  const char *saveFileName;
+  BGSSaveLoadManager *__this;
+  const char *bcollectplayerIDs;
   void operator()(const SavefileMetadata &meta) const;
 };
 
 // src: PC_PDB_2019 0x140cf4570
 void lambda_5e6a89b4fd22cafb97abff21b4cdf78a::operator()(
     const SavefileMetadata &meta) const {
-  u64 fileID = meta.playerID;
+  u64 fileID = meta.PlayerID;
   if (!fileID)
     fileID = FileIDFromName(meta.fileID);
   const u64 key = fileID;
   if (*target && fileID != *target)
     return;
-  BGSSaveLoadFileEntry *pfile = mgr->AddSaveGame(meta, -1);
-  if (*saveFileName && pfile && fileID) {
-    if (mgr->names.Find(fileID))
+  BGSSaveLoadFileEntry *pfile = __this->AddSaveGame(meta, -1);
+  if (*bcollectplayerIDs && pfile && fileID) {
+    if (__this->names.Find(fileID))
       return;
     BSFixedString playername(pfile->GetPlayerName());
     bool differs = playername.QLength() && !(playername == BSFixedString(sDefaultPlayerName_uValue_str));
@@ -1591,7 +1591,7 @@ void lambda_5e6a89b4fd22cafb97abff21b4cdf78a::operator()(
         strcat_s(ptemp, 260, suffix.QString());
         playername = ptemp;
       }
-      Kernel &table = mgr->names;
+      Kernel &table = __this->names;
       unsigned hash;
       BSCRC32::GenerateCRC(hash, fileID, 0);
       const unsigned hashValue = hash;
@@ -1610,10 +1610,10 @@ class TESForm
 {
 public:
     virtual ~TESForm();
-    TESFileArray* pSourceFiles;               // +08
+    TESFileArray* SourceFiles;               // +08
     unsigned int iFormFlags;          // +10
     unsigned int iFormID;             // +14
-    unsigned short usInGameFormFlags; // +18
+    unsigned short sInGameFormFlags; // +18
     unsigned char cFormType;          // +1A
 };
 
@@ -1859,9 +1859,9 @@ public:
     uint64_t uiUnknown90;                         // +90, WaterSet (meaning unknown)
     uint64_t uiUnknown98;                         // +98, WaterSet (meaning unknown)
     uint64_t uiUnknownA0;                         // +A0, WaterSet (meaning unknown)
-    uint64_t uiUnknownA8;                         // +A8, WaterSet (meaning unknown)
+    uint64_t WaterSet_pTerminator;                         // +A8, WaterSet (meaning unknown)
     uint64_t uiUnknownB0;                         // +B0, WaterSet (meaning unknown)
-    uint64_t uiUnknownB8;                         // +B8, WaterSet (meaning unknown)
+    uint64_t WaterSet_pTable;                         // +B8, WaterSet (meaning unknown)
     BSSpinLock kSpinLock;                       // +C0
 };
 

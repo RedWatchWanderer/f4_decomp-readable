@@ -76,7 +76,7 @@ public:
     BSFixedString(const char* apString);
     ~BSFixedString() throw();
 
-    const char* pString;
+    const char* pData;
 };
 
 template <class T, unsigned int N>
@@ -91,14 +91,14 @@ template <class T, unsigned int N, template <class, unsigned int> class MemoryMa
 class BSStringT : public MemoryManagementPol<T, N>
 {
 public:
-    BSStringT() : pString(0), usLength(0), usBufferLength(0) {}
+    BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
 
     int SPrintF(const char* apFormat, ...);
     const T* QString() const { return pString ? pString : ""; }
 
     T* pString;
-    unsigned short usLength;
-    unsigned short usBufferLength;
+    unsigned short sLen;
+    unsigned short sMaxLen;
 };
 
 struct BSIntrusiveRefCounted
@@ -220,7 +220,7 @@ class BSTStaticFreeList : public BSTFreeList<T>
 public:
     BSTStaticFreeList();
 
-    char cElements[N * 0x10];
+    char Elems[N * 0x10];
 };
 
 
@@ -451,7 +451,7 @@ private:
 public:
     BSFixedString sLogName;
     BSSpinLock DataLock;
-    char cThreadErrors[0x30];
+    char ThreadErrors[0x30];
 };
 
 class SimpleAllocMemoryPagePolicy : public IMemoryPagePolicy
@@ -460,10 +460,10 @@ public:
     SimpleAllocMemoryPagePolicy(unsigned int auiMinPageSize, unsigned int auiMaxPageSize, unsigned int auiMaxAllocatedMemory,
                                 unsigned int auiMaxStackDepth);
 
-    unsigned int uiMinPageSize;
-    unsigned int uiMaxPageSize;
-    unsigned int uiMaxAllocatedMemory;
-    unsigned int uiMaxStackDepth;
+    unsigned int uiMinPageSizeC;
+    unsigned int uiMaxPageSizeC;
+    unsigned int uiMaxAllocatedMemoryC;
+    unsigned int MaxStackDepthC;
     char cUnk18[0x18];
 };
 
@@ -496,10 +496,10 @@ class DelayFunctor;
 class Logger : public BSScript::ErrorLogger
 {
 public:
-    Logger() : BSScript::ErrorLogger("Papyrus"), sLogPath("Logs/Script"), pLog(0) {}
+    Logger() : BSScript::ErrorLogger("Papyrus"), sLogFolder("Logs/Script"), pLog(0) {}
     virtual ~Logger();
 
-    BSFixedString sLogPath;
+    BSFixedString sLogFolder;
     BSLog* pLog;
 };
 
@@ -510,9 +510,9 @@ public:
 
     InitializedSpinLock kPersistLock;
     BSTHashMap<unsigned __int64, unsigned int> kPersistRefCount;
-    BSTHashMap<unsigned __int64, bool> kTemporaryPersist;
-    InitializedSpinLock kRemapLock;
-    BSTHashMap<unsigned int, unsigned int> kSaveLoadRemap;
+    BSTHashMap<unsigned __int64, bool> kQueuedPromotes;
+    InitializedSpinLock RemapLock;
+    BSTHashMap<unsigned int, unsigned int> ChangedFormIDs;
 };
 
 class ObjectBindPolicy : public BSScript::ObjectBindPolicy
@@ -859,10 +859,10 @@ GameVM::GameVM()
     messageBuffer.SPrintF("Update budget: %fms (Extra tasklet budget: %fms, Load screen budget: %fms)",
                           fVMUpdateBudgetMS.uValue.f, fVMExtraTaskletBudgetMS.uValue.f, fVMPostLoadUpdateTimeMS.uValue.f);
     kLogger.PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(messageBuffer.QString()), BSScript::ErrorLogger::kInfo);
-    messageBuffer.SPrintF("Memory page: %u (min) %u (max) %u (max total)", kMemoryPagePolicy.uiMinPageSize,
-                          kMemoryPagePolicy.uiMaxPageSize, kMemoryPagePolicy.uiMaxAllocatedMemory);
+    messageBuffer.SPrintF("Memory page: %u (min) %u (max) %u (max total)", kMemoryPagePolicy.uiMinPageSizeC,
+                          kMemoryPagePolicy.uiMaxPageSizeC, kMemoryPagePolicy.uiMaxAllocatedMemoryC);
     kLogger.PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(messageBuffer.QString()), BSScript::ErrorLogger::kInfo);
-    messageBuffer.SPrintF("Maximum stack depth: %u", kMemoryPagePolicy.uiMaxStackDepth);
+    messageBuffer.SPrintF("Maximum stack depth: %u", kMemoryPagePolicy.MaxStackDepthC);
     kLogger.PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(messageBuffer.QString()), BSScript::ErrorLogger::kInfo);
     kLogger.PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(
                           "This is a script log only and does not contain information on any other part of the game, including crashes."),
@@ -1051,13 +1051,13 @@ public:
     void UpdateTime();
 
     uint8_t unk000[0x5f8];
-    BSSpinLock pauseLock;      // +0x5f8
-    bool paused;               // +0x600
+    BSSpinLock kFreezeLock;      // +0x5f8
+    bool bFrozen;               // +0x600
     uint8_t unk601[3];
-    BSSpinLock timeLock;       // +0x604
-    uint32_t gameTime;         // +0x60c
-    uint32_t realTime;         // +0x610
-    uint32_t calendarTime;     // +0x614
+    BSSpinLock kVMTimeLock;       // +0x604
+    uint32_t uiCurrentTime;         // +0x60c
+    uint32_t uiCurrentMenuModeTime;         // +0x610
+    uint32_t uiCurrentGameTime;     // +0x614
 };
 
 // src: PC_PDB_2019 0x141371fd0
@@ -1066,19 +1066,19 @@ void GameVM::UpdateTime()
 {
     bool isPaused;
     {
-        BSAutoLock<BSSpinLock> guard(pauseLock);
-        isPaused = paused;
+        BSAutoLock<BSSpinLock> guard(kFreezeLock);
+        isPaused = bFrozen;
     }
-    BSAutoLock<BSSpinLock> guard(timeLock);
+    BSAutoLock<BSSpinLock> guard(kVMTimeLock);
     if (!isPaused) {
         const float seconds = appTimer_fDelta > 0.0f ? appTimer_fDelta : 0.0f;
         const uint32_t milliseconds = static_cast<uint32_t>(seconds * 1000.0f);
-        realTime += milliseconds;
+        uiCurrentMenuModeTime += milliseconds;
         if (!appMain->menuMode) {
-            gameTime += milliseconds;
+            uiCurrentTime += milliseconds;
         }
     }
-    calendarTime = static_cast<uint32_t>(BSTSingletonSDMBase_pinstanceS_Calendar->GetDaysPassedExact() * 1000.0f);
+    uiCurrentGameTime = static_cast<uint32_t>(BSTSingletonSDMBase_pinstanceS_Calendar->GetDaysPassedExact() * 1000.0f);
 }
 }   // namespace ns_GameVM_UpdateTime
 
@@ -1098,7 +1098,7 @@ struct MemoryContext {
 };
 class BSFixedString {
 public:
-  const char *entry;
+  const char *pData;
   BSFixedString(const char *);
   const char *QString() const;
 };
@@ -1133,9 +1133,9 @@ extern bool BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_NoOpP
 extern void BSTScatterTableBase_Rehash_BSScript_ErrorLogger(void *);
 struct LoggerMap {
   struct Entry {
-    BSFixedString key;
-    BSScript::ErrorLogger *value;
-    Entry *next;
+    BSFixedString Key;
+    BSScript::ErrorLogger *Value;
+    Entry *pNext;
   };
   unsigned tableFlags, capacity, freeCount, lastFree;
   Entry *sentinel;
@@ -1143,17 +1143,17 @@ struct LoggerMap {
   Entry *entries;
   __forceinline Entry *find(const BSFixedString &key) const {
     unsigned hash;
-    BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<size_t>(key.entry), 0);
+    BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<size_t>(key.pData), 0);
     Entry *found = 0;
     if (entries) {
       Entry *entry = entries + (hash & (capacity - 1));
-      if (entry && entry->next) {
+      if (entry && entry->pNext) {
         do {
-          if (entry->key.entry == key.entry) {
+          if (entry->Key.pData == key.pData) {
             found = entry;
             break;
           }
-          entry = entry->next;
+          entry = entry->pNext;
         } while (entry && entry != sentinel);
       }
     }
@@ -1165,13 +1165,13 @@ struct LoggerMap {
     Entry *entry = find(key);
     bool found = entry != 0;
     if (found)
-      out = entry->value;
+      out = entry->Value;
     return found;
   }
   __forceinline void set(const BSFixedString &name,
                          BSScript::ErrorLogger *const &value) {
     unsigned hash;
-    BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<size_t>(name.entry), 0);
+    BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<size_t>(name.pData), 0);
     unsigned hashValue = hash;
     struct NoOpPreviousValueFunctor {
     } previous;
@@ -2009,7 +2009,7 @@ struct MemoryContextScope {
 
 namespace GameScript { class DelayFunctor; }
 struct BSTSmartPointerIntrusiveRefCount;
-template <class T, class RefManager> class BSTSmartPointer { public: T* ptr; };
+template <class T, class RefManager> class BSTSmartPointer { public: T* pPtr; };
 typedef BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> ObjectPtr;
 
 class FunctorQueue {
@@ -2024,9 +2024,9 @@ public:
 
 
     uint8_t unk0000[0x8720];
-    BSSpinLock lock;              // +0x8720
+    BSSpinLock kRenderSafeQueueLock;              // +0x8720
     uint64_t pRenderSafeQueueToReadFrom;
-    FunctorQueue* policy;     // +0x8730
+    FunctorQueue* pRenderSafeQueueToWriteTo;     // +0x8730
 };
 
 // src: PC_PDB_2019 0x1413730b0
@@ -2034,8 +2034,8 @@ public:
 bool GameVM::QueueRenderSafeCall(const ObjectPtr& apFunctor)
 {
     MemoryContextScope context(0x12);
-    BSAutoLock<BSSpinLock> guard(lock);
-    return apFunctor.ptr && policy->Push(apFunctor);
+    BSAutoLock<BSSpinLock> guard(kRenderSafeQueueLock);
+    return apFunctor.pPtr && pRenderSafeQueueToWriteTo->Push(apFunctor);
 }
 }   // namespace ns_GameVM_QueueRenderSafeCall
 
@@ -2051,7 +2051,7 @@ struct MemoryContextScope {
 
 namespace GameScript { class DelayFunctor; }
 struct BSTSmartPointerIntrusiveRefCount;
-template <class T, class RefManager> class BSTSmartPointer { public: T* ptr; };
+template <class T, class RefManager> class BSTSmartPointer { public: T* pPtr; };
 typedef BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> ObjectPtr;
 
 class FunctorQueue {
@@ -2066,9 +2066,9 @@ public:
 
 
     uint8_t unk0000[0x8738];
-    BSSpinLock lock;              // +0x8738
+    BSSpinLock kPostRenderQueueLock;              // +0x8738
     uint64_t pPostRenderQueueToReadFrom;
-    FunctorQueue* queue;     // +0x8748
+    FunctorQueue* pPostRenderQueueToWriteTo;     // +0x8748
 };
 
 // src: PC_PDB_2019 0x141373170
@@ -2076,8 +2076,8 @@ public:
 bool GameVM::QueuePostRenderCall(const ObjectPtr& apFunctor)
 {
     MemoryContextScope context(0x12);
-    BSAutoLock<BSSpinLock> guard(lock);
-    return apFunctor.ptr && queue->Push(apFunctor);
+    BSAutoLock<BSSpinLock> guard(kPostRenderQueueLock);
+    return apFunctor.pPtr && pPostRenderQueueToWriteTo->Push(apFunctor);
 }
 }   // namespace ns_GameVM_QueuePostRenderCall
 
@@ -2179,9 +2179,9 @@ struct GameVM :
     EventSourceOf<ScriptStatsEvent>                // 0x58
 {
     unsigned char ucInterface[24];            // 0xB0
-    unsigned char ucMemoryPagePolicy[48];     // 0xC8
-    unsigned char ucScriptLoader[56];         // 0xF8
-    unsigned char ucLogger[176];              // 0x130
+    unsigned char kMemoryPagePolicy[48];     // 0xC8
+    unsigned char kScriptLoader[56];         // 0xF8
+    unsigned char kLogger[176];              // 0x130
     HandlePolicy kHandlePolicy;     // 0x1E0
     ObjectBindPolicy kObjectBindPolicy;  // 0x288
 
@@ -2427,7 +2427,7 @@ class GameVM;
 
 // Binds the scripts of every reference in a cell (the lambda of GameVM::LoadGame).
 struct InitScriptsFunctor {
-    GameVM* pVM;
+    GameVM* __this;
 };
 
 class TESObjectCELL {
@@ -2449,7 +2449,7 @@ public:
     GridCell* Get(uint32_t auiX, uint32_t auiY) const;
 
     char aUnknown00[0x10];
-    uint32_t uiDimension;
+    uint32_t iDimension;
 };
 
 class TES {
@@ -2457,7 +2457,7 @@ public:
     TESObjectCELL* GetSkyCell() const;
 
     char aUnknown00[0x18];
-    GridCellArray* pGridCells;
+    GridCellArray* pGridCellA;
     char aUnknown20[0x38];
     TESObjectCELL* pInteriorCell;
 };
@@ -2525,10 +2525,10 @@ void GameVM::LoadGame(const BSStorage& aStorage) {
             if (pTES->pInteriorCell) {
                 pTES->pInteriorCell->ForEachReference(kInitScripts);
             } else {
-                GridCellArray* pGrid = pTES->pGridCells;
+                GridCellArray* pGrid = pTES->pGridCellA;
                 BSContainer::ForEachResult eResult = BSContainer::kContinue;
-                for (uint32_t uiX = 0; uiX < pGrid->uiDimension && eResult == BSContainer::kContinue; ++uiX) {
-                    for (uint32_t uiY = 0; uiY < pGrid->uiDimension && eResult == BSContainer::kContinue; ++uiY) {
+                for (uint32_t uiX = 0; uiX < pGrid->iDimension && eResult == BSContainer::kContinue; ++uiX) {
+                    for (uint32_t uiY = 0; uiY < pGrid->iDimension && eResult == BSContainer::kContinue; ++uiY) {
                         TESObjectCELL* pCell = pGrid->Get(uiX, uiY)->pCell;
                         if (pCell && pCell->IsAttached()) {
                             eResult = pCell->ForEachReference(kInitScripts);
@@ -3001,14 +3001,14 @@ void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(Logger* apLogger, 
 class BSStorage {
 public:
     enum SeekMode { kSeekSet = 0 };
-    BSStorage() : uiRefCount(0), pStreamBuffer(0) {}
+    BSStorage() : uiRefCount(0), upStreamBuffer(0) {}
     virtual ~BSStorage();
     virtual uint64_t GetSize() const;
     virtual uint64_t GetPosition() const;
     virtual int Seek(uint64_t auiOffset, SeekMode aeMode) const;
 
     uint32_t uiRefCount;
-    void* pStreamBuffer;
+    void* upStreamBuffer;
 };
 uint64_t BSCounterStorage_GetSize(const BSStorage* apStorage);
 void BSStorage_dtor(BSStorage* apStorage);
@@ -3020,20 +3020,20 @@ struct BSCounterStorage {
     {
         pVTable = BSCounterStorage_vftable;
         uiRefCount = 0;
-        pStreamBuffer = 0;
-        bFlag = false;
-        uiCount = 0;
-        uiPosition = 0;
+        upStreamBuffer = 0;
+        UseStreamBuffer = false;
+        uiBufferSize = 0;
+        uiCurrentPos = 0;
     }
     ~BSCounterStorage() { BSStorage_dtor(reinterpret_cast<BSStorage*>(this)); }
     BSStorage& AsStorage() { return *reinterpret_cast<BSStorage*>(this); }
 
     const void* const* pVTable;
     uint32_t uiRefCount;
-    void* pStreamBuffer;
-    bool bFlag;
-    uint64_t uiCount;
-    uint64_t uiPosition;
+    void* upStreamBuffer;
+    bool UseStreamBuffer;
+    uint64_t uiBufferSize;
+    uint64_t uiCurrentPos;
 };
 
 
@@ -3060,7 +3060,7 @@ template <class T, class Allocator, uint32_t N>
 class BSTObjectArena : public Allocator {
 public:
     struct Page {
-        char aData[N * sizeof(T)];
+        char cBuffer[N * sizeof(T)];
         Page* pNext;
     };
 
@@ -3072,10 +3072,10 @@ public:
         iterator& operator++()
         {
             ++pCurr;
-            if ((char*)pCurr >= pPage->aData + sizeof(pPage->aData)) {
+            if ((char*)pCurr >= pPage->cBuffer + sizeof(pPage->cBuffer)) {
                 pPage = pPage->pNext;
                 if (pPage)
-                    pCurr = (T*)pPage->aData;
+                    pCurr = (T*)pPage->cBuffer;
             }
             return *this;
         }
@@ -3090,8 +3090,8 @@ public:
     char* GetAddPos() const
     {
         char* pPos = pCurrAddPos;
-        if (pCurr && pPos >= pCurr->aData + sizeof(pCurr->aData) && pCurr->pNext)
-            pPos = pCurr->pNext->aData;
+        if (pCurr && pPos >= pCurr->cBuffer + sizeof(pCurr->cBuffer) && pCurr->pNext)
+            pPos = pCurr->pNext->cBuffer;
         return pPos;
     }
     iterator begin() const
@@ -3333,7 +3333,7 @@ namespace BSScript
     public:
         Variable() : uiValue(0) {}
 
-        TypeInfo kType;
+        TypeInfo VarType;
         uint64_t uiValue;
     };
 
@@ -3547,14 +3547,14 @@ public:
   virtual int Read(unsigned __int64, unsigned char *) const = 0;
   virtual int Write(unsigned __int64, const unsigned char *) = 0;
   struct Buffer {
-    char *start;
+    char *Capacity;
     char *end;
-    char *cursor;
+    char *pHead;
   };
-  unsigned references;
+  unsigned uiRefCount;
   unsigned char streamFlags[4];
-  Buffer *buffer;
-  bool buffered;
+  Buffer *upStreamBuffer;
+  bool UseStreamBuffer;
 
 protected:
   BSStorageDefs::ErrorCode PrepareStreamBuffer(unsigned __int64 aSize);
@@ -3562,12 +3562,12 @@ protected:
 public:
   template <class T> int WriteData(T &value) {
     int error;
-    if (buffered && buffer) {
+    if (UseStreamBuffer && upStreamBuffer) {
       error = PrepareStreamBuffer(sizeof(T));
       if (!error) {
-        Buffer *active = buffer;
-        *reinterpret_cast<T *>(active->cursor) = value;
-        active->cursor += sizeof(T);
+        Buffer *active = upStreamBuffer;
+        *reinterpret_cast<T *>(active->pHead) = value;
+        active->pHead += sizeof(T);
       }
     } else {
       error = Write(sizeof(T), reinterpret_cast<const unsigned char *>(&value));
@@ -3647,8 +3647,8 @@ struct UserLogMap {
 };
 
 struct SaveUserLogFunctor {
-  bool bResult;
-  BSStorage *pStorage;
+  bool bSuccess;
+  BSStorage *rkStorage;
   BSContainer::ForEachResult operator()(const BSFixedString &asLogName, const BSScript::ErrorLogger *apLogger);
 };
 extern int SaveUserLogFunctor_operator_call(SaveUserLogFunctor *self, const BSFixedString &asLogName, const BSScript::ErrorLogger *apLogger);
@@ -3671,10 +3671,10 @@ bool GameVM::SaveUserLogs(BSStorage &arkStorage) {
   bool bResult = arkStorage.WriteData(uiCount) == 0;
   if (bResult) {
     SaveUserLogFunctor kfunctor;
-    kfunctor.bResult = true;
-    kfunctor.pStorage = &arkStorage;
+    kfunctor.bSuccess = true;
+    kfunctor.rkStorage = &arkStorage;
     kUserLogs.ForEach(kfunctor);
-    bResult = kfunctor.bResult;
+    bResult = kfunctor.bSuccess;
   }
   return bResult;
 }
@@ -3707,7 +3707,7 @@ public:
     BSFixedString(const BSFixedStringCS&);
     ~BSFixedString();
     BSFixedString& operator=(BSFixedString&&);
-    void* data;
+    void* pData;
 };
 
 extern void** AssignStringHandle(void**, const char*);
@@ -3722,7 +3722,7 @@ public:
     bool OpenUserLog(const BSFixedString& asLogName);
 
     char state[0x8750];
-    BSSpinLock slUserLogLock;
+    BSSpinLock kUserLogLock;
 };
 
 template <class T>
@@ -3737,7 +3737,7 @@ __forceinline int ReadValue(const BSStorage& s, T& out) {
 // src: PC_PDB_2019 0x1413771f0
 bool GameVM::LoadUserLogs(const BSStorage& akStorage, bool* arbDataValid)
 {
-    BSAutoLock<BSSpinLock> lock(slUserLogLock);
+    BSAutoLock<BSSpinLock> lock(kUserLogLock);
     unsigned uiCount = 0;
     int err = ReadValue(akStorage, uiCount);
     bool bOk = err == 0;
@@ -3835,17 +3835,17 @@ template <class CharT, int MAX_LENGTH, class MemoryPolicy>
 class BSStringT
 {
 public:
-	BSStringT() : pString(0), usLength(0), usMaxLength(0) {}
+	BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
 	~BSStringT() { pString = 0; }
 
 	int SPrintF(const char* apFormat, ...);
 
 	operator const CharT*() const { return pString ? pString : ""; }
 
-	CharT Buffer[MAX_LENGTH];
+	CharT pMemberString[MAX_LENGTH];
 	CharT* pString;
-	unsigned short usLength;
-	unsigned short usMaxLength;
+	unsigned short sLen;
+	unsigned short sMaxLen;
 };
 
 namespace BSScript
@@ -3885,23 +3885,23 @@ struct EventRegistrationHeadingLambda
 {
 	void BGSGameVM_lambda_452e3826_operator_call(BSFixedString& arHeading) const;
 
-	unsigned __int64 hObject;
-	BSFixedString sScriptName;
-	BSScript::VirtualMachine* pVM;
+	unsigned __int64 aObject;
+	BSFixedString aScriptName;
+	BSScript::VirtualMachine* __this;
 };
 
 void EventRegistrationHeadingLambda::BGSGameVM_lambda_452e3826_operator_call(BSFixedString& aMessage) const
 {
 	BSFixedString objectString;
-	pVM->HandlePolicy.ConvertHandleToString(hObject, objectString);
+	__this->HandlePolicy.ConvertHandleToString(aObject, objectString);
 	BSStringT<char, 1024, FixedLengthMemoryManagementPol> buffer;
-	if (sScriptName.QLength() == 0)
+	if (aScriptName.QLength() == 0)
 	{
 		buffer.SPrintF("Event registrations for all scripts on %s:", objectString.QString());
 	}
 	else
 	{
-		buffer.SPrintF("Event registrations for [%s <%s>]:", sScriptName.QString(), objectString.QString());
+		buffer.SPrintF("Event registrations for [%s <%s>]:", aScriptName.QString(), objectString.QString());
 	}
 	aMessage = buffer;
 }
@@ -3931,19 +3931,19 @@ struct VObj {
 
 struct Self {
     uint8_t unk0[0x70];
-    void** data;
+    void** ReferencesA_pBuffer;
     uint64_t unk78;
-    uint32_t count;
+    uint32_t ReferencesA_iSize;
     uint8_t unk84[0xc0 - 0x84];
-    BSSpinLock lock;
+    BSSpinLock kSpinLock;
 };
 
 extern void GameScript_ObjectBindPolicy_InitScripts(void* dst, void* val);
 
 int TESObjectCELL_ForEachReference_lambda_d9281a0a(Self* self, uint8_t** aFunc) {
-    LockGuard guard(&self->lock);
-    for (int64_t i = static_cast<int32_t>(self->count) - 1; i >= 0; --i) {
-        void* item = self->data[i];
+    LockGuard guard(&self->kSpinLock);
+    for (int64_t i = static_cast<int32_t>(self->ReferencesA_iSize) - 1; i >= 0; --i) {
+        void* item = self->ReferencesA_pBuffer[i];
         if (item) {
             VObj* v = reinterpret_cast<VObj*>(*aFunc + 0x1e0);
             void* r = v->GetHandleForObject(0x40, item);
@@ -3958,7 +3958,7 @@ namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_83 {
 
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     ~BSFixedString();
 };
 
@@ -4068,7 +4068,7 @@ namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_4483c9eb {
 
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     ~BSFixedString();
 };
 
@@ -4178,7 +4178,7 @@ namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_4b1b5559 {
 
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     ~BSFixedString();
 };
 
@@ -4288,7 +4288,7 @@ namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_70e12aa8 {
 
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     ~BSFixedString();
 };
 
@@ -4398,7 +4398,7 @@ namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_ad1e7e20 {
 
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     ~BSFixedString();
 };
 

@@ -48,8 +48,8 @@ namespace BGSMod { namespace Attachment {
 class Mod : public TESForm
 {
 public:
-    uint64_t unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unka0, unka8, unkb0, unkb8;
-    uint16_t usAttachPoint;   // c0
+    uint64_t unk20, strFullName, unk30, unk38, unk40, unk48, cModel, pTexturesA, pMaterialsA, pAddonsA, unk70, pSwapForm, unk80, pBuffer, unk90, unk98, AttachParents_pArray, unka8, FilterKeywords_pArray, unkb8;
+    uint16_t pAttachPoint;   // c0
 };
 } }
 
@@ -68,15 +68,15 @@ public:
     uint32_t RemoveMod(const BGSMod::Attachment::Mod* apMod, uint8_t aucIndex);
     struct Data
     {
-        uint32_t uiFormID;   // 00
+        uint32_t uiObjectID;   // 00
         uint8_t ucIndex;     // 04
     };
 };
 
 struct ParentEntry
 {
-    BGSKeyword* pKey;                 // 00
-    BGSAttachParentArray* pValue;     // 08
+    BGSKeyword* Key;                 // 00
+    BGSAttachParentArray* Value;     // 08
     ParentEntry* pNext;               // 10
 };
 
@@ -84,33 +84,33 @@ struct ParentMap
 {
     uint64_t unk00;
     uint32_t unk08;
-    uint32_t uiCapacity;   // 0c
+    uint32_t uiSize;   // 0c
     uint32_t uiFree;       // 10
-    uint32_t uiGrow;       // 14
-    ParentEntry* pSentinel;   // 18
-    uint64_t unk20;
-    ParentEntry* pEntries;    // 28
+    uint32_t uiLastFree;       // 14
+    ParentEntry* pTerminator;   // 18
+    uint64_t pThreadScrapHeap;
+    ParentEntry* pTable;    // 28
 
     bool GetValue(BGSKeyword* const& arKey, BGSAttachParentArray*& arValue) const
     {
         uint32_t uiHash;
         BSCRC32::GenerateCRC(uiHash, (uint64_t)arKey, 0);
         ParentEntry* pFound = 0;
-        if (pEntries)
+        if (pTable)
         {
-            ParentEntry* pEntry = &pEntries[uiHash & (uiCapacity - 1)];
+            ParentEntry* pEntry = &pTable[uiHash & (uiSize - 1)];
             if (pEntry && pEntry->pNext)
             {
                 do
                 {
-                    if (pEntry->pKey == arKey) { pFound = pEntry; break; }
+                    if (pEntry->Key == arKey) { pFound = pEntry; break; }
                     pEntry = pEntry->pNext;
-                } while (pEntry && pEntry != pSentinel);
+                } while (pEntry && pEntry != pTerminator);
             }
         }
         bool bFound = pFound != 0;
         if (bFound)
-            arValue = pFound->pValue;
+            arValue = pFound->Value;
         return bFound;
     }
 };
@@ -119,11 +119,11 @@ namespace BSContainer { enum ForEachResult { STOP = 0, CONTINUE = 1 }; }
 
 struct RemoveLambda
 {
-    BSTArray<const BGSKeyword*, BSScrapArrayAllocator>* pKeywords;   // 00
-    BGSObjectInstanceExtra* pThis;    // 08
-    uint32_t* pRemoved;               // 10
-    bool* pDone;                      // 18
-    ParentMap* pParents;              // 20
+    BSTArray<const BGSKeyword*, BSScrapArrayAllocator>* parentA;   // 00
+    BGSObjectInstanceExtra* __this;    // 08
+    uint32_t* removed;               // 10
+    bool* bcheckagain;                      // 18
+    ParentMap* ownermap;              // 20
 
     BSContainer::ForEachResult BGSObjectInstanceExtra_lambda_77bb5691_operator_call(const BGSObjectInstanceExtra::Data& arData) const;
 };
@@ -131,37 +131,37 @@ struct RemoveLambda
 // src: PC_PDB_2019 0x14003e510
 BSContainer::ForEachResult RemoveLambda::BGSObjectInstanceExtra_lambda_77bb5691_operator_call(const BGSObjectInstanceExtra::Data& arData) const
 {
-    TESForm* pForm = TESForm_GetFormByNumericID(arData.uiFormID);
+    TESForm* pForm = TESForm_GetFormByNumericID(arData.uiObjectID);
     if (pForm && pForm->cFormType == OMOD_ID && !(bool)((pForm->iFormFlags >> 7) & 1))
     {
         BGSMod::Attachment::Mod* pMod = (BGSMod::Attachment::Mod*)pForm;
-        BGSKeyword* pKeyword = BGSKeyword_GetTypedKeywordByIndex(KT_ATTACH_POINT, pMod->usAttachPoint);
+        BGSKeyword* pKeyword = BGSKeyword_GetTypedKeywordByIndex(KT_ATTACH_POINT, pMod->pAttachPoint);
         if (pKeyword)
         {
-            uint32_t uiIndex = pKeywords->GetIndex(pKeyword);
+            uint32_t uiIndex = parentA->GetIndex(pKeyword);
             if (uiIndex != 0xFFFFFFFF)
             {
-                pKeywords->Remove(uiIndex, 1);
+                parentA->Remove(uiIndex, 1);
                 BGSAttachParentArray* pParent;
-                if (pParents->GetValue(pKeyword, pParent) && pParent)
+                if (ownermap->GetValue(pKeyword, pParent) && pParent)
                 {
                     BSScrapArray<BGSKeyword*> groupA;
                     if (pParent->GetParentGroup(pKeyword, groupA))
                     {
                         for (uint32_t i = 0; i < groupA.size; ++i)
-                            RemoveFirstEqual(*pKeywords, groupA[i]);
+                            RemoveFirstEqual(*parentA, groupA[i]);
                     }
                 }
             }
             else
             {
-                pThis->RemoveMod(pMod, arData.ucIndex);
-                ++*pRemoved;
-                *pDone = true;
+                __this->RemoveMod(pMod, arData.ucIndex);
+                ++*removed;
+                *bcheckagain = true;
             }
         }
     }
-    return *pDone ? BSContainer::STOP : BSContainer::CONTINUE;
+    return *bcheckagain ? BSContainer::STOP : BSContainer::CONTINUE;
 }
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

@@ -33,10 +33,10 @@ namespace ns_Sky_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -46,10 +46,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool Sky_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -64,16 +64,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int Sky_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -94,15 +94,15 @@ struct Checker {
 
 // A callback's captured state: where the combined answer goes, and the checker.  src: reasoned name
 struct CheckAll {
-    bool* result;
-    Checker* checker;
+    bool* bres;
+    Checker* __this;
 };
 
 // Folds the checker's answer for the item into the result; always continues.
 int Sky_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* item)
 {
     if (item)
-        *state->result &= state->checker->Check(item);
+        *state->bres &= state->__this->Check(item);
     return 1;
 }
 
@@ -111,20 +111,20 @@ extern "C" __declspec(dllimport) unsigned long long __stdcall GetTickCount64();
 
 struct Cls {
     uint8_t unk00[0x1c];
-    uint32_t field1c;
+    uint32_t uiData;
 };
 
 extern "C" bool SkySound_HandleCheckTime(Cls* self, uint32_t aiInterval)
 {
     unsigned long long tick = GetTickCount64();
-    uint32_t r9d = self->field1c;
+    uint32_t r9d = self->uiData;
     uint32_t uiWhen = r9d & 0x7FFFFFFFU;
     if ((uint32_t)tick > uiWhen) {
         uint32_t eax = (uint32_t)tick + aiInterval;
         eax ^= r9d;
         eax &= 0x7FFFFFFFU;
         eax ^= r9d;
-        self->field1c = eax;
+        self->uiData = eax;
         return true;
     }
     return false;
@@ -159,26 +159,26 @@ struct Vector4
 struct InitObject
 {
     char pad0[0x38];
-    float m_fField38;        // +0x38
+    float fLightingTransition;        // +0x38
     char pad3C[0xA8 - 0x3C];
-    BlockE4 m_srcA8;         // +0xA8
-    BlockE4 m_dst18C;        // +0x18C
-    Block48 m_block270;      // +0x270
-    Vector4 m_v2B8;          // +0x2B8
-    void* m_p2C8;            // +0x2C8
-    Block20 m_dst2D0;        // +0x2D0
-    int m_i2F0;              // +0x2F0
-    int m_i2F4;              // +0x2F4
-    int m_i2F8;              // +0x2F8
-    int m_i2FC;              // +0x2FC
+    BlockE4 SkyColor;         // +0xA8
+    BlockE4 PrevSkyColorA;        // +0x18C
+    Block48 PrevDirAmbColorsA;      // +0x270
+    Vector4 PrevSpecTintFres;          // +0x2B8
+    void* pPrevImageSpace;            // +0x2C8
+    Block20 fPrevFogDistancesA;        // +0x2D0
+    int fPrevFogHeight;              // +0x2F0
+    int fPrevFogPower;              // +0x2F4
+    int fPrevFogClamp;              // +0x2F8
+    int fPrevFogHighDensityScale;              // +0x2FC
     char pad300[0x328 - 0x300];
-    Block20 m_src328;        // +0x328
-    int m_i348;              // +0x348
-    int m_i34C;              // +0x34C
-    int m_i350;              // +0x350
-    int m_i354;              // +0x354
+    Block20 fFogDistances;        // +0x328
+    int fFogHeight;              // +0x348
+    int fFogPower;              // +0x34C
+    int fFogClamp;              // +0x350
+    int fFogHighDensityScale;              // +0x354
     char pad358[0x394 - 0x358];
-    unsigned int m_ui394;    // +0x394
+    unsigned int uiFlags;    // +0x394
 };
 
 // The global data handler.  src: reasoned name
@@ -200,25 +200,25 @@ extern "C" void BSShaderManager_GetDirectionalAmbientColors(void* aBlock, bool a
 // src: reasoned name
 void Sky_StartSkyBlend(InitObject* self)
 {
-    memcpy_s(&self->m_dst18C, sizeof(self->m_dst18C), &self->m_srcA8, sizeof(self->m_srcA8));
+    memcpy_s(&self->PrevSkyColorA, sizeof(self->PrevSkyColorA), &self->SkyColor, sizeof(self->SkyColor));
 
     void* value = TES_GetCurrentCell(tes_2);
     if (value != NULL)
         value = TESObjectCELL_GetImageSpace(TES_GetCurrentCell(tes_2));
-    self->m_p2C8 = value;
+    self->pPrevImageSpace = value;
 
-    BSShaderManager_GetDirectionalAmbientColors(&self->m_block270, true);
+    BSShaderManager_GetDirectionalAmbientColors(&self->PrevDirAmbColorsA, true);
 
-    self->m_v2B8 = *(const Vector4*)&BSShaderManager_St_AmbientSpecular_r;
+    self->PrevSpecTintFres = *(const Vector4*)&BSShaderManager_St_AmbientSpecular_r;
 
-    memcpy_s(&self->m_dst2D0, sizeof(self->m_dst2D0), &self->m_src328, sizeof(self->m_src328));
+    memcpy_s(&self->fPrevFogDistancesA, sizeof(self->fPrevFogDistancesA), &self->fFogDistances, sizeof(self->fFogDistances));
 
-    self->m_i2F0 = self->m_i348;
-    self->m_i2F4 = self->m_i34C;
-    self->m_i2F8 = self->m_i350;
-    self->m_i2FC = self->m_i354;
-    self->m_fField38 = 1.0e-5f;
-    self->m_ui394 |= 0x800000;
+    self->fPrevFogHeight = self->fFogHeight;
+    self->fPrevFogPower = self->fFogPower;
+    self->fPrevFogClamp = self->fFogClamp;
+    self->fPrevFogHighDensityScale = self->fFogHighDensityScale;
+    self->fLightingTransition = 1.0e-5f;
+    self->uiFlags |= 0x800000;
 }
 
 // @f4 0x14064d540  shared/sky/Sky.cpp:3416

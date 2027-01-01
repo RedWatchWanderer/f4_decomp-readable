@@ -672,14 +672,14 @@ struct ExtensionContext
     uint64_t uiUnknown10;
     uint64_t uiUnknown18;
     uint64_t uiUnknown20;
-    uint64_t uiUnknown28;
-    uint64_t uiUnknown30;
-    uint64_t uiUnknown38;
-    uint64_t uiUnknown40;
-    uint64_t uiUnknown48;
+    uint64_t pTraits;
+    uint64_t DynAttrs;
+    uint64_t pUserDataHolder;
+    uint64_t VMRef;
+    uint64_t pImpl_pObject;
     uint64_t uiUnknown50;
     ASString ExtensionID;
-    ASString ContextType;
+    ASString ContextID;
 };
 } }
 
@@ -786,7 +786,7 @@ unsigned __int64 Scaleform::GFx::AS3::MovieRoot::FindExtensionContexts(Scaleform
             if (!ctx) {
                 ExtensionContextArray->RemoveAt(i);
             } else if (extensionID.pNode == ctx->ExtensionID.pNode) {
-                ASStringNode* node = ctx->ContextType.pNode;
+                ASStringNode* node = ctx->ContextID.pNode;
                 if (contextType.pNode == node)
                     return i;
                 if (contextType.pNode->Size == 0 && node == &node->pManager->EmptyStringNode)
@@ -2211,7 +2211,7 @@ namespace Scaleform
                         void* unk18;
                         void* unk20;
                         void* unk28;
-                        void* unk30;
+                        void* VMRef;
                         ASString Uri;
                     };
                 }
@@ -2225,10 +2225,10 @@ namespace Scaleform
                 public:
                     SInt32 GetNameInd() const { return name_ind; }
 
-                    void* unk00;
-                    UPInt unk08;
-                    UPInt unk10;
-                    UInt32 unk18;
+                    void* obj_traits_Data_Data;
+                    UPInt obj_traits_Data_Size;
+                    UPInt obj_traits_Data_Policy;
+                    UInt32 method_info_ind;
                     SInt32 unk1c;
                     SInt32 unk20;
                     SInt32 name_ind;
@@ -2285,8 +2285,8 @@ namespace Scaleform
             public:
                 T* Get(const ASString& name, const Instances::fl::Namespace& ns);
 
-                void* unk00;
-                void* unk08;
+                void* Entries_mHash_pTable;
+                void* Entries_mHash_pHeap;
             };
 
             // stand-in: GASRefCountBase fields are not reached here
@@ -8118,7 +8118,7 @@ private:
     bool                InDestructor;
     bool                LoadingAbcFile;
     StringManager&      StringManagerRef;
-    void*               pASRefCountCollector;
+    void*               GC;
     void*               UI;
     int                 InInitializer;
     MemoryHeap* const   MHeap;

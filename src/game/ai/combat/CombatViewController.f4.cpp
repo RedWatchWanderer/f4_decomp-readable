@@ -97,7 +97,7 @@ struct NiPointer {
 };
 
 struct BSPointerHandle {
-    uint32_t uiHandle;
+    uint32_t iBits;
 };
 
 
@@ -654,7 +654,7 @@ public:
     uint64_t Map_pTerminator;
     uint64_t unk20;
     uint64_t Map_pTable;
-    uint64_t unk30;
+    uint64_t Lock;
     uint64_t unk38;
     uint64_t pCombatGroup;
     uint64_t pCombatState;
@@ -666,7 +666,7 @@ public:
     uint64_t unk70;
     uint64_t unk78;
     uint64_t pCurrentCombatStyle;
-    uint64_t unk88;
+    uint64_t UpdateTimer;
     uint64_t unk90;
     uint64_t AimControllerArray_pBuffer;
     uint64_t unka0;
@@ -740,13 +740,13 @@ public:
 };
 
 // A word of flag bits with inline set/clear/test.
-class CombatFlags {
+class CombatFlagsT_int {
 public:
-    bool IsSet(uint32_t aiFlag) const { return (iFlags & aiFlag) != 0; }
-    void Set(uint32_t aiFlag) { iFlags |= aiFlag; }
-    void Clear(uint32_t aiFlag) { iFlags &= ~aiFlag; }
+    bool IsSet(uint32_t aiFlag) const { return (Flags & aiFlag) != 0; }
+    void Set(uint32_t aiFlag) { Flags |= aiFlag; }
+    void Clear(uint32_t aiFlag) { Flags &= ~aiFlag; }
 
-    uint32_t iFlags;
+    uint32_t Flags;
 };
 
 // src: PC_PDB_2019 (CombatViewController)
@@ -760,7 +760,7 @@ public:
     NiPoint3 ViewLocation;                 // 10
     CombatController* pCombatController;   // 20
     int32_t ePriority;                     // 28
-    CombatFlags Flags;                     // 2c
+    CombatFlagsT_int Flags;                     // 2c
 };
 
 // src: PC_PDB_2019 (CombatViewController::CombatViewControllerPath)

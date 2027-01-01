@@ -22,8 +22,8 @@ struct hkBufferedStreamReader
     unsigned int m8; // +0x8
     uint8_t padc[0x4];
     void* m_stream; // +0x10
-    void* m18; // +0x18
-    unsigned char m20; // +0x20
+    void* m_seekStream; // +0x18
+    unsigned char m_buf[0x18]; // +0x20
 };
 
 struct hkStreamReader
@@ -62,8 +62,8 @@ hkBufferedStreamReader* hkBufferedStreamReader_ctor(hkBufferedStreamReader* apAr
     apArg1->m8 = 0xffff0001;
     apArg1->m_stream = s;
     apArg1->m0 = hkBufferedStreamReader_vftable;
-    apArg1->m18 = (s->isSeekTellSupported(s, bufSize));
-    hkBufferedStreamReader_Buffer_ctor(&apArg1->m20, bufSize);
+    apArg1->m_seekStream = (s->isSeekTellSupported(s, bufSize));
+    hkBufferedStreamReader_Buffer_ctor(apArg1->m_buf, bufSize);
     HkAddReference(apArg1->m_stream);
     return apArg1;
 }
@@ -77,9 +77,9 @@ struct hkBufferedStreamReader
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* m_stream; // +0x10
     uint8_t pad18[0x8];
-    unsigned char m20; // +0x20
+    unsigned char m_buf[0x18]; // +0x20
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -108,8 +108,8 @@ static inline void HkRemoveReference(void* p)
 void* hkBufferedStreamReader_dtor(hkBufferedStreamReader* apArg1)
 {
     apArg1->m0 = hkBufferedStreamReader_vftable;
-    HkRemoveReference(apArg1->m10);
-    hkBufferedStreamReader_Buffer_dtor(&apArg1->m20);
+    HkRemoveReference(apArg1->m_stream);
+    hkBufferedStreamReader_Buffer_dtor(apArg1->m_buf);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -121,11 +121,11 @@ struct hkBufferedStreamReader
 {
     uint64_t unk00;
     uint64_t unk08;
-    void* reader;
-    uint64_t unk18;
-    uint8_t* buffer;
-    int32_t position;
-    int32_t end;
+    void* m_stream;
+    uint64_t m_seekStream;
+    uint8_t* m_buf_begin;
+    int32_t m_buf_current;
+    int32_t m_buf_size;
     int32_t capacity;
 };
 void hkString_memCpy(void*,const void*,uint32_t);
@@ -133,26 +133,26 @@ int32_t refillBuffer(void* reader, uint8_t* buffer, int32_t capacity);
 
 int32_t hkBufferedStreamReader_read(hkBufferedStreamReader* stream, uint8_t* buf, int32_t nbytes)
 {
-    int32_t available = stream->end - stream->position;
+    int32_t available = stream->m_buf_size - stream->m_buf_current;
     int32_t remaining = nbytes;
     int32_t totalRead = 0;
 
     if (nbytes > available) {
         do {
-            hkString_memCpy((void*)(buf + totalRead), (const void*)(stream->buffer + stream->position), available);
+            hkString_memCpy((void*)(buf + totalRead), (const void*)(stream->m_buf_begin + stream->m_buf_current), available);
             remaining -= available;
             totalRead += available;
-            stream->position = 0;
-            stream->end = 0;
-            available = refillBuffer(stream->reader, stream->buffer, stream->capacity);
+            stream->m_buf_current = 0;
+            stream->m_buf_size = 0;
+            available = refillBuffer(stream->m_stream, stream->m_buf_begin, stream->capacity);
             if (available == 0)
                 return totalRead;
-            stream->end = available;
+            stream->m_buf_size = available;
         } while (remaining > available);
     }
 
-    hkString_memCpy((void*)(buf + totalRead), (const void*)(stream->buffer + stream->position), remaining);
-    stream->position += remaining;
+    hkString_memCpy((void*)(buf + totalRead), (const void*)(stream->m_buf_begin + stream->m_buf_current), remaining);
+    stream->m_buf_current += remaining;
     return totalRead + remaining;
 }
 }   // namespace ns_hkBufferedStreamReader_read
@@ -228,10 +228,10 @@ public:
 
     struct Buffer
     {
-        char* m_data;
-        int m_current;
-        int m_valid;
-        int m_capacity;
+        char* begin;
+        int current;
+        int size;
+        int capacity;
     };
 
     hkStreamReader* m_stream;
@@ -242,42 +242,42 @@ public:
 // src: PC_PDB_2019 0x141749bd0
 int hkBufferedStreamReader::peek(void* buf, int nbytes)
 {
-    if (nbytes > m_buf.m_capacity - BUFFER_ALIGN)
+    if (nbytes > m_buf.capacity - BUFFER_ALIGN)
         return -1;
 
-    if (m_buf.m_current + nbytes > m_buf.m_valid)
+    if (m_buf.current + nbytes > m_buf.size)
     {
-        int nleft = m_buf.m_valid - m_buf.m_current;
+        int nleft = m_buf.size - m_buf.current;
         int newStart = BUFFER_ALIGN - (nleft % BUFFER_ALIGN);
-        if (newStart != m_buf.m_current && nleft != 0)
-            hkMemUtil::memMove(m_buf.m_data + newStart, m_buf.m_data + m_buf.m_current, nleft);
-        m_buf.m_current = newStart;
-        m_buf.m_valid = newStart + nleft;
-        m_buf.m_valid += refillBuffer(m_stream, m_buf.m_data + m_buf.m_valid, m_buf.m_capacity - m_buf.m_valid);
+        if (newStart != m_buf.current && nleft != 0)
+            hkMemUtil::memMove(m_buf.begin + newStart, m_buf.begin + m_buf.current, nleft);
+        m_buf.current = newStart;
+        m_buf.size = newStart + nleft;
+        m_buf.size += refillBuffer(m_stream, m_buf.begin + m_buf.size, m_buf.capacity - m_buf.size);
     }
 
-    int n = m_buf.m_valid - m_buf.m_current;
+    int n = m_buf.size - m_buf.current;
     if (nbytes < n)
         n = nbytes;
-    hkMemUtil::memCpy(buf, m_buf.m_data + m_buf.m_current, n);
+    hkMemUtil::memCpy(buf, m_buf.begin + m_buf.current, n);
     return n;
 }
 }   // namespace ns_hkBufferedStreamReader_peek
 
 // @f4 0x141749cc0  Havok/common/base/system/io/reader/buffered/hkBufferedStreamReader.cpp:159
 namespace ns_hkBufferedStreamReader_isOk {
-struct Object;
+struct hkBufferedStreamReader;
 struct hkStreamReader;
 struct Object3;
-struct Object4;
+struct hkBool;
 
-struct Object
+struct hkBufferedStreamReader
 {
     uint8_t pad0[0x10];
-    hkStreamReader* m10; // +0x10
+    hkStreamReader* m_stream; // +0x10
     uint8_t pad18[0x10];
-    int m28; // +0x28
-    int m2c; // +0x2c
+    int m_buf_current; // +0x28
+    int m_buf_size; // +0x2c
 };
 
 struct hkStreamReader
@@ -294,24 +294,24 @@ struct Object3
     unsigned char m0; // +0x0
 };
 
-struct Object4
+struct hkBool
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 
-void* hkBufferedStreamReader_isOk(Object* apArg1, Object4* apArg2)
+void* hkBufferedStreamReader_isOk(hkBufferedStreamReader* apArg1, hkBool* apArg2)
 {
     __int64 tmp;
-    if (apArg1->m28 == apArg1->m2c)
+    if (apArg1->m_buf_current == apArg1->m_buf_size)
     {
-        if (apArg1->m10->isOk(&tmp)->m0 == 0)
+        if (apArg1->m_stream->isOk(&tmp)->m0 == 0)
         {
-            apArg2->m0 = 0;
+            apArg2->m_bool = 0;
             return apArg2;
         }
     }
-    apArg2->m0 = 1;
+    apArg2->m_bool = 1;
     return apArg2;
 }
 }   // namespace ns_hkBufferedStreamReader_isOk
@@ -323,13 +323,13 @@ struct hkBufferedStreamReader;
 struct hkBufferedStreamReader
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* m_seekStream; // +0x18
 };
 
 
 hkBufferedStreamReader* hkBufferedStreamReader_isSeekTellSupported(hkBufferedStreamReader* apArg1)
 {
-    return (apArg1->m18 != 0 ? apArg1 : 0);
+    return (apArg1->m_seekStream != 0 ? apArg1 : 0);
 }
 }   // namespace ns_hkBufferedStreamReader_isSeekTellSupported
 
@@ -375,7 +375,7 @@ struct hkBufferedStreamReader
     uint8_t unknown008[0x8];
     hkStreamReader* m_stream;
     hkSeekableStreamReader* m_seekStream;
-    uint8_t isOk[0x8];
+    uint8_t m_buf_begin[0x8];
     hkBufferedStreamReaderBuffer unknown028;
 };
 
@@ -400,10 +400,10 @@ class hkBufferedStreamReader : public hkSeekableStreamReader {
 public:
     // The read-ahead buffer: bytes, read position, bytes held, capacity.
     struct Buffer {
-        char* m_data;
-        int m_position;
-        int m_count;
-        int m_capacity;
+        char* begin;
+        int current;
+        int size;
+        int capacity;
     };
 
     virtual int tell() const;
@@ -418,7 +418,7 @@ int hkBufferedStreamReader::tell() const
 {
     int childPos = m_seekStream->tell();
     if (childPos >= 0)
-        return childPos - m_buf.m_count + m_buf.m_position;
+        return childPos - m_buf.size + m_buf.current;
     return -1;
 }
 

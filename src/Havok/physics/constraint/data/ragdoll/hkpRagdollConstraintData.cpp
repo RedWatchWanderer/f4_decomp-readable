@@ -723,14 +723,14 @@ public:
     virtual void unknown188();
 
     uint8_t unknown008data[0x18b];
-    uint8_t bodyToNotify;
+    uint8_t m_atoms_m_ballSocket_m_bodiesToNotify;
 };
 
 void hkpRagdollConstraintData_setBodyToNotify(hkpRagdollConstraintData* object, int bodyIdx)
 {
     uint8_t flag = 1;
     flag <<= bodyIdx;
-    object->bodyToNotify = flag;
+    object->m_atoms_m_ballSocket_m_bodiesToNotify = flag;
 }
 }   // namespace ns_hkpRagdollConstraintData_setBodyToNotify
 
@@ -770,9 +770,9 @@ public:
 	virtual void setSolvingMethod(hkpConstraintAtom::SolvingMethod method);
 
 	char m_prefix[0xaa];        // 0x8 .. 0xb1
-	unsigned char m_atomByte;   // 0xb2
+	unsigned char m_atoms_m_setupStabilization_m_enabled;   // 0xb2
 	char m_gap[0xdf];           // 0xb3 .. 0x191
-	unsigned char m_flagByte;   // 0x192
+	unsigned char m_atoms_m_ballSocket_m_solvingMethod;   // 0x192
 };
 
 void hkpRagdollConstraintData::setSolvingMethod(hkpConstraintAtom::SolvingMethod method)
@@ -780,12 +780,12 @@ void hkpRagdollConstraintData::setSolvingMethod(hkpConstraintAtom::SolvingMethod
 	switch (method)
 	{
 	case hkpConstraintAtom::SOLVING_METHOD_0:
-		m_atomByte = 1;
-		m_flagByte = 0;
+		m_atoms_m_setupStabilization_m_enabled = 1;
+		m_atoms_m_ballSocket_m_solvingMethod = 0;
 		break;
 	case hkpConstraintAtom::SOLVING_METHOD_1:
-		m_atomByte = 0;
-		m_flagByte = 1;
+		m_atoms_m_setupStabilization_m_enabled = 0;
+		m_atoms_m_ballSocket_m_solvingMethod = 1;
 		break;
 	}
 }
@@ -794,18 +794,18 @@ void hkpRagdollConstraintData::setSolvingMethod(hkpConstraintAtom::SolvingMethod
 // @f4 0x141930560  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:399
 namespace ns_hkpRagdollConstraintData_getInertiaStabilizationFactor {
 struct Object;
-struct Object2;
+struct hkResult;
 struct Object3;
 
 struct Object
 {
     uint8_t pad0[0x19c];
-    int m19c; // +0x19c
+    int m_atoms_m_ballSocket_m_inertiaStabilizationFactor; // +0x19c
 };
 
-struct Object2
+struct hkResult
 {
-    int m0; // +0x0
+    int m_enum; // +0x0
 };
 
 struct Object3
@@ -814,10 +814,10 @@ struct Object3
 };
 
 
-Object2* hkpRagdollConstraintData_getInertiaStabilizationFactor(Object* apArg1, Object2* apArg2, Object3* inertiaStabilizationFactorOut)
+hkResult* hkpRagdollConstraintData_getInertiaStabilizationFactor(Object* apArg1, hkResult* apArg2, Object3* inertiaStabilizationFactorOut)
 {
-    int value = apArg1->m19c;
-    apArg2->m0 = 0;
+    int value = apArg1->m_atoms_m_ballSocket_m_inertiaStabilizationFactor;
+    apArg2->m_enum = 0;
     inertiaStabilizationFactorOut->m0 = value;
     return apArg2;
 }
@@ -828,7 +828,7 @@ Object2* hkpRagdollConstraintData_getInertiaStabilizationFactor(Object* apArg1, 
 struct State
 {
     char unk00[0x19c];
-    float weight;
+    float m_atoms_m_ballSocket_m_inertiaStabilizationFactor;
 };
 
 uint32_t* hkpRagdollConstraintData_setInertiaStabilizationFactor(State* state, uint32_t* counter, float value)
@@ -847,7 +847,7 @@ uint32_t* hkpRagdollConstraintData_setInertiaStabilizationFactor(State* state, u
     clamped = _mm_max_ss(clamped, _mm_load_ss(&low));
     clamped = _mm_min_ss(clamped, _mm_load_ss(&high));
 
-    state->weight = _mm_cvtss_f32(clamped);
+    state->m_atoms_m_ballSocket_m_inertiaStabilizationFactor = _mm_cvtss_f32(clamped);
     return counter;
 }
 

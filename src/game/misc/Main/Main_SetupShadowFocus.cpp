@@ -34,7 +34,7 @@ public:
     virtual void unknown020();
     virtual void IsSwitchNode();
     virtual BSFadeNode* IsFadeNode();
-    bool GetAppCulled() const { return (uFlags & 1) != 0; }
+    bool GetAppCulled() const { return (m_uFlags & 1) != 0; }
     uint64_t m_kName_pData;
     uint64_t m_spControllers_m_pObject;
     uint64_t pExtra;
@@ -66,7 +66,7 @@ public:
     uint64_t unkF0;
     uint64_t unkF8;
     uint64_t m_spCollisionObject_m_pObject;
-    uint64_t uFlags;
+    uint64_t m_uFlags;
 };
 
 class BSFadeNode : public NiAVObject
@@ -445,7 +445,7 @@ public:
         Page* pPage;
     };
 
-    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurrentPage(0), pFreePages(0), pWrite(0), pRead(0), uiSize(0) {}
+    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurrentPage(0), pAvail(0), pWrite(0), pCurrHeadPos(0), Size(0) {}
     ~BSTObjectArena();
 
     T* QEndCursor() const
@@ -457,7 +457,7 @@ public:
     }
 
     // Q14: the empty case first in one conditional (the read cursor stays in memory)
-    Iterator begin() const { return pRead == pWrite ? end() : Iterator(pHead, pRead); }
+    Iterator begin() const { return pCurrHeadPos == pWrite ? end() : Iterator(pHead, pCurrHeadPos); }
 
 
     T* AllocateEntry()
@@ -465,9 +465,9 @@ public:
         if (!pCurrentPage || pWrite == pCurrentPage->Buffer + N)
         {
 
-            Page* pPage = pFreePages;
+            Page* pPage = pAvail;
             if (pPage)
-                pFreePages = pPage->pNext;
+                pAvail = pPage->pNext;
             else
                 pPage = static_cast<Page*>(Allocator::Allocate(sizeof(Page)));
             if (pPage)
@@ -478,10 +478,10 @@ public:
             }
             pCurrentPage = pPage;
             pWrite = pPage->Buffer;
-            if (!pRead)
-                pRead = pWrite;
+            if (!pCurrHeadPos)
+                pCurrHeadPos = pWrite;
         }
-        ++uiSize;
+        ++Size;
         // Q14: the cursor post-incremented (register order of the new entry)
         return pWrite++;
 
@@ -499,10 +499,10 @@ public:
     Page* pHead;
     Page** ppTail;
     Page* pCurrentPage;
-    Page* pFreePages;
+    Page* pAvail;
     T* pWrite;
-    T* pRead;
-    unsigned int uiSize;
+    T* pCurrHeadPos;
+    unsigned int Size;
 };
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
@@ -519,7 +519,7 @@ public:
     uint64_t unk08;
     unsigned int uiRefCount;
     unsigned int unk14;
-    uint64_t pCamera;
+    uint64_t rCamera;
     unsigned int uiId;
 };
 
@@ -597,7 +597,7 @@ class PlayerCamera
 {
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t RotationInput;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t spCameraRoot_m_pObject;
@@ -663,10 +663,10 @@ void Main::SetupShadowFocus()
         if (IsFocusCandidate(pSpeaker))
         {
             NiAVObject* p3d = pSpeaker->Get3D(false);
-            if (p3d && (unsigned char)(p3d->uFlags >> 14) & 1)
+            if (p3d && (unsigned char)(p3d->m_uFlags >> 14) & 1)
             {
                 BSFadeNode* pFadeNode = p3d->IsFadeNode();
-                if (pFadeNode && !((unsigned char)(pFadeNode->uFlags >> 29) & 1))
+                if (pFadeNode && !((unsigned char)(pFadeNode->m_uFlags >> 29) & 1))
                     bmorefocusshadows = DrawWorld::SetSunShadowFocusTarget(pFadeNode, bdialogue);
             }
         }
@@ -676,10 +676,10 @@ void Main::SetupShadowFocus()
             if (!bmorefocusshadows)
                 return;
             NiAVObject* p3d = pTarget->Get3D(false);
-            if (p3d && (unsigned char)(p3d->uFlags >> 14) & 1)
+            if (p3d && (unsigned char)(p3d->m_uFlags >> 14) & 1)
             {
                 BSFadeNode* pFadeNode = p3d->IsFadeNode();
-                if (pFadeNode && !((unsigned char)(pFadeNode->uFlags >> 29) & 1))
+                if (pFadeNode && !((unsigned char)(pFadeNode->m_uFlags >> 29) & 1))
                     bmorefocusshadows = DrawWorld::SetSunShadowFocusTarget(pFadeNode, bdialogue);
             }
         }
@@ -723,7 +723,7 @@ void Main::SetupShadowFocus()
         if (spactor && spactor->Get3D())
         {
             BSFadeNode* pFadeNode = spactor->Get3D()->IsFadeNode();
-            if (!((unsigned char)(pFadeNode->uFlags >> 29) & 1) && !DrawWorld::SetSunShadowFocusTarget(pFadeNode, bdialogue))
+            if (!((unsigned char)(pFadeNode->m_uFlags >> 29) & 1) && !DrawWorld::SetSunShadowFocusTarget(pFadeNode, bdialogue))
                 break;
         }
     }

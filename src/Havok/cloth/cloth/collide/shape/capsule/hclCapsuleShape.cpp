@@ -46,9 +46,9 @@ extern "C" void hclCapsuleShape_init(void* self, void* pCenter, void* pDirection
 // The capsule shape object.  src: RTTI (hclCapsuleShape)
 struct hclCapsuleShape {
     void* m_pVTable;            // +0x00
-    uint32_t m_uField8;         // +0x08
+    uint32_t m_memSizeAndRefCount;         // +0x08
     uint8_t m_pad0c[4];         // +0x0c
-    uint32_t m_uField10;        // +0x10
+    uint32_t m_type;        // +0x10
 };
 
 // Builds the capsule shape and returns it.  src: RTTI (hclCapsuleShape)
@@ -61,8 +61,8 @@ hclCapsuleShape* hclCapsuleShape_ctor_hkVector4f(hclCapsuleShape* self, void* st
 {
     void*& pVTable = self->m_pVTable;
 
-    self->m_uField8 = 0xffff0001;
-    self->m_uField10 = 2;
+    self->m_memSizeAndRefCount = 0xffff0001;
+    self->m_type = 2;
 
     pVTable = hclCapsuleShape_vftable;
 

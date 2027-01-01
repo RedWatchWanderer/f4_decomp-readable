@@ -59,7 +59,7 @@ struct BSByteBuffer
 {
     void* vtable;                     // 0x00
     unsigned char subobject08[0x10];  // 0x08
-    void* block;                      // 0x18
+    void* pData;                      // 0x18
 
     ~BSByteBuffer();
 };
@@ -76,7 +76,7 @@ extern "C" void BSFixedString_dtor(void* object);
 // src: RTTI (class key ??_7BSByteBuffer@@6B@)
 BSByteBuffer::~BSByteBuffer()
 {
-    void* block = this->block;
+    void* block = this->pData;
     this->vtable = BSByteBuffer_vftable;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -175,20 +175,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_uchar_uint64(OwnerBlock239D* self)
+void std_Func_class_dtor_uchar_uint64(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->_Delete_this(static_cast<const void*>(block) != self);
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_dtor_uchar_uint64
@@ -199,7 +199,7 @@ struct ObjectStub
     void *unk00;
     void *unk08;
     void *unk10;
-    RefStub *ref;
+    RefStub *_Impl;
 
     // src: reasoned name - releases the stored reference twice, clearing it after each release.
     void std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int64_dtor();
@@ -207,16 +207,16 @@ struct ObjectStub
 
 void ObjectStub::std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int64_dtor()
 {
-    RefStub *held = this->ref;
+    RefStub *held = this->_Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Impl = 0;
     }
 
-    held = this->ref;
+    held = this->_Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Impl = 0;
     }
 }
 
@@ -285,20 +285,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_uchar_uint64(OwnerBlock239D* self)
+void std_Func_class_Tidy_uchar_uint64(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->_Delete_this(static_cast<const void*>(block) != self);
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_Tidy_uchar_uint64

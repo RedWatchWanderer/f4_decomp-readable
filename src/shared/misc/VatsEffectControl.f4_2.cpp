@@ -17,7 +17,7 @@ namespace ns_VatsEffectControl_EnableVatsSegments {
 class BSFixedString;
 extern void BSFixedString_dtor(BSFixedString*) throw();
 class BSFixedString {
-    const char* entry;
+    const char* pData;
 public:
     ~BSFixedString() { BSFixedString_dtor(this); }
 };
@@ -125,24 +125,24 @@ public:
         NamedSegment segment;
     };
 
-    volatile long refCount;
+    volatile long uiRefCount;
     char pad008[0x70 - 8];
-    BSTArray<GeometrySegmentState> GeometrySegments;
+    BSTArray<GeometrySegmentState> SavedSegmentStates;
     char pad088[0xa0 - 0x88];
-    bool bHighlighted;
+    bool bPartiallyLit;
 };
 
 typedef BSScrapArray<NiPointer<NiAVObject> > SegmentArray;
 
 struct CollectSegmentsFunctor {
-    SegmentArray* pTargetSegmentData;
+    SegmentArray* targetSegmentData;
 };
 extern int BSVisit_TraverseScenegraphGeometries_lambda_5eba1d33(NiAVObject* apObject, CollectSegmentsFunctor& arFunctor);
 
 struct EnableSegmentFunctor {
-    VatsEffectTarget* pTarget;
-    BSTArray<VatsEffectTarget::GeometrySegmentState>* pSegments;
-    unsigned int* puidrawCount;
+    VatsEffectTarget* arTarget;
+    BSTArray<VatsEffectTarget::GeometrySegmentState>* rsegmentStates;
+    unsigned int* uidrawCount;
 };
 extern int VatsEffectControl_lambda_8cc7e57c_operator_call(EnableSegmentFunctor* apThis, NiPointer<NiAVObject>& arObject);
 
@@ -156,9 +156,9 @@ unsigned int VatsEffectControl::EnableVatsSegments(VatsEffectTarget& arTarget, N
     SegmentArray targetSegmentData(4);
     CollectSegmentsFunctor collect = {&targetSegmentData};
     BSVisit_TraverseScenegraphGeometries_lambda_5eba1d33(&arCurrentObject, collect);
-    BSTArray<VatsEffectTarget::GeometrySegmentState>& segments = arTarget.GeometrySegments;
+    BSTArray<VatsEffectTarget::GeometrySegmentState>& segments = arTarget.SavedSegmentStates;
     segments.clear();
-    if (arTarget.bHighlighted)
+    if (arTarget.bPartiallyLit)
         segments.SetAllocSize(targetSegmentData.size);
     EnableSegmentFunctor enable = {&arTarget, &segments, &uidrawCount};
     BSTArrayIterator<NiPointer<NiAVObject> > it = targetSegmentData.begin();

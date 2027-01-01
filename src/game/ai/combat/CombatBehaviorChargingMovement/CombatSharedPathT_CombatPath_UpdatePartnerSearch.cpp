@@ -77,17 +77,17 @@ template<> bool BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartP
 }
 
 struct ActorAccess {
-    NiPointer<Actor> spActor;
-    Actor* actor;
+    NiPointer<Actor> spObject;
+    Actor* pObject;
 
     ActorAccess(ActorHandleCopy handle) {
-        BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, spActor);
-        actor = spActor;
+        BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, spObject);
+        pObject = spObject;
     }
 
     void Clear() {
-        actor = 0;
-        spActor = 0;
+        pObject = 0;
+        spObject = 0;
     }
 };
 
@@ -109,14 +109,14 @@ struct PartnerLocks {
 
 class AcquirePartnerLock : public PartnerLocks {
 public:
-    ActorAccess self, other;
+    ActorAccess spActor, spPartner;
 
-    AcquirePartnerLock(ActorHandleCopy owner, ActorHandleCopy candidate) : self(owner), other(candidate) {}
+    AcquirePartnerLock(ActorHandleCopy owner, ActorHandleCopy candidate) : spActor(owner), spPartner(candidate) {}
     // @f4-second-body 0x1408631e0
     ~AcquirePartnerLock() {}
 
     bool CanFollow(const BSPathingSolution& path) const {
-        return self.actor && other.actor && other.actor->pCombatController->CheckMovement(path);
+        return spActor.pObject && spPartner.pObject && spPartner.pObject->pCombatController->CheckMovement(path);
     }
     bool Lock();
 };
@@ -190,10 +190,10 @@ public:
 typedef BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> SolutionPtr;
 class CombatPathingSolution {
 public:
-    SolutionPtr path;
-    float parameter;
+    SolutionPtr spPath;
+    float fPosition;
 
-    CombatPathingSolution(const SolutionPtr& solution) : path(solution), parameter(0.0f) {}
+    CombatPathingSolution(const SolutionPtr& solution) : spPath(solution), fPosition(0.0f) {}
 };
 
 extern void BSPathingLocation_ctor_2(BSPathingLocation*, const BSPathingLocation&);
@@ -275,10 +275,10 @@ class CombatPath : public NiRefObject {
 public:
     enum STATE { Failed = 6, Ready = 8 };
     ActorHandle hActor;
-    STATE state, lastState;
+    STATE state, eLastState;
     int pathFlags;
-    AITimer retryTimer, waitTimer;
-    class CombatPathController* controller;
+    AITimer RetryTimer, WaitTimer;
+    class CombatPathController* spPathController;
     int movementFlags;
 
     virtual void SaveGame(class BGSSaveGameBuffer*);
@@ -420,11 +420,11 @@ template<> void CombatSharedPathT<CombatPath>::UpdatePartnerSearch()
 
             AcquirePartnerLock partnerLock(hActor, PartnerArray.size ?
                 *static_cast<const ActorHandle*>(PartnerArray.data) : BSUntypedPointerHandle_21_5_hNull);
-            Actor* owner = partnerLock.self.actor;
-            Actor* partner = partnerLock.other.actor;
+            Actor* owner = partnerLock.spActor.pObject;
+            Actor* partner = partnerLock.spPartner.pObject;
             if (!owner || !partner || !owner->pCombatController || !partner->pCombatController) {
-                partnerLock.other.Clear();
-                partnerLock.self.Clear();
+                partnerLock.spPartner.Clear();
+                partnerLock.spActor.Clear();
                 ClearCurrentPartner();
                 return;
             }
@@ -435,13 +435,13 @@ template<> void CombatSharedPathT<CombatPath>::UpdatePartnerSearch()
                 if (distanceSquared < fPathLength * fPathLength) {
                     if (partnerLock.Lock()) {
                         NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPartnerPath, CombatSharedPath::CreatePartnerPath(
-                            *partnerLock.self.actor, *partnerLock.other.actor, *GetRequest(),
+                            *partnerLock.spActor.pObject, *partnerLock.spPartner.pObject, *GetRequest(),
                             spPartnerFollowPath->GetRequest()->GetStart(), *spPath->GetLastNode(), fPathLength));
                         spPartnerPath->Queue();
                         return;
                     }
-                    owner = partnerLock.self.actor;
-                    partner = partnerLock.other.actor;
+                    owner = partnerLock.spActor.pObject;
+                    partner = partnerLock.spPartner.pObject;
                 }
             }
 
@@ -472,23 +472,23 @@ template<> void CombatSharedPathT<CombatPath>::UpdatePartnerSearch()
             AcquirePartnerLock partnerLock(hActor, PartnerArray.size ?
                 *static_cast<const ActorHandle*>(PartnerArray.data) : BSUntypedPointerHandle_21_5_hNull);
             bool valid = false;
-            if (partnerLock.self.actor && partnerLock.other.actor &&
-                partnerLock.self.actor->pCombatController && partnerLock.other.actor->pCombatController) {
+            if (partnerLock.spActor.pObject && partnerLock.spPartner.pObject &&
+                partnerLock.spActor.pObject->pCombatController && partnerLock.spPartner.pObject->pCombatController) {
                 partnerLock.Lock();
                 valid = true;
             } else {
-                partnerLock.other.Clear();
-                partnerLock.self.Clear();
+                partnerLock.spPartner.Clear();
+                partnerLock.spActor.Clear();
             }
 
             if (valid && partnerLock.CanFollow(*spPath)) {
                 NiPoint3 pathLocation = NiPoint3::ZERO;
                 float radius = GetRequest()->radius;
-                if (Actor_GetPathingRadius(partnerLock.other.actor) <= radius &&
+                if (Actor_GetPathingRadius(partnerLock.spPartner.pObject) <= radius &&
                     CombatPathUtilities::CheckLocationNearPath(spPath,
-                        Pathing::GetSingleton()->MakePathingLocation(partnerLock.other.actor),
-                        CombatPathUtilities::CalculateFollowDistance(*partnerLock.other.actor,
-                            *partnerLock.self.actor, fCombatSharedPathStartPartnerPathDistance_uValue_str), pathLocation)) {
+                        Pathing::GetSingleton()->MakePathingLocation(partnerLock.spPartner.pObject),
+                        CombatPathUtilities::CalculateFollowDistance(*partnerLock.spPartner.pObject,
+                            *partnerLock.spActor.pObject, fCombatSharedPathStartPartnerPathDistance_uValue_str), pathLocation)) {
                     partnerLock.Unlock();
                     void* storage = CombatMovementRequestFollowActor::operator new(
                         sizeof(CombatMovementRequestFollowActor));
@@ -500,14 +500,14 @@ template<> void CombatSharedPathT<CombatPath>::UpdatePartnerSearch()
                     SolutionPtr spmeetPath(new BSPathingSolution(*spPath));
                     spmeetPath->TrimPath(pathLocation);
                     spMeetPartnerPath = CombatPathUtilities::CreatePath(
-                        partnerLock.self.actor, pathLocation, CombatPath_DEFAULT_RADIUS,
+                        partnerLock.spActor.pObject, pathLocation, CombatPath_DEFAULT_RADIUS,
                         ((movementFlags & 0x7ff8) | static_cast<__int64>(pathFlags)) & ~0x8000LL);
                     spMeetPartnerPath->GetRequest()->shared = true;
                     spMeetPartnerPath->SetPath(spmeetPath);
                     BeginPath();
                 } else {
                     spPartnerPath = CombatSharedPath::CreatePartnerFollowPath(
-                        *partnerLock.self.actor, *partnerLock.other.actor, followPathDestination, fCombatSharedPathPartnerFollowSearchDistanceMult_uValue_str * 0.0f);
+                        *partnerLock.spActor.pObject, *partnerLock.spPartner.pObject, followPathDestination, fCombatSharedPathPartnerFollowSearchDistanceMult_uValue_str * 0.0f);
                     spPartnerPath->Queue();
                 }
             } else {
@@ -526,8 +526,8 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 // @f4-second-body 0x140878bf0
 bool AcquirePartnerLock::Lock()
 {
-    CombatController* candidate = other.actor->pCombatController;
-    BSSpinLock& current = self.actor->pCombatController->lock;
+    CombatController* candidate = spPartner.pObject->pCombatController;
+    BSSpinLock& current = spActor.pObject->pCombatController->lock;
     if (current.owningThread == GetCurrentThreadId()) {
         original = &current;
         partner = &candidate->lock;

@@ -104,44 +104,44 @@ extern void ImageSpaceEffect_dtor(ImageSpaceEffectScalableAmbientObscuranceCS*);
 
 struct ImageSpaceEffectScalableAmbientObscuranceCS {
     virtual ~ImageSpaceEffectScalableAmbientObscuranceCS();
-    bool isActive;
-    bool paramsChanged;
-    EffectPassArray<ImageSpaceEffect> effectList;
-    EffectPassArray<ImageSpaceEffectParam> effectParamList;
+    bool bIsActive;
+    bool bParamsChanged;
+    EffectPassArray<ImageSpaceEffect> pEffectList;
+    EffectPassArray<ImageSpaceEffectParam> pEffectParamList;
 };
 
 
 // src: RTTI. Each owned pass releases its parameter block before the base effect is destroyed.
 ImageSpaceEffectScalableAmbientObscuranceCS::~ImageSpaceEffectScalableAmbientObscuranceCS() {
-    if (effectParamList.data[0]) {
-        delete effectParamList.data[0];
-        effectParamList.setAt(0, 0);
+    if (pEffectParamList.data[0]) {
+        delete pEffectParamList.data[0];
+        pEffectParamList.setAt(0, 0);
     }
     for (unsigned effect = 1; effect < 5; ++effect) {
-        if (effectParamList.data[effect]) {
-            delete effectParamList.data[effect];
-            effectParamList.setAt(effect, 0);
+        if (pEffectParamList.data[effect]) {
+            delete pEffectParamList.data[effect];
+            pEffectParamList.setAt(effect, 0);
         }
     }
-    if (effectParamList.data[5]) {
-        delete effectParamList.data[5];
-        effectParamList.setAt(5, 0);
+    if (pEffectParamList.data[5]) {
+        delete pEffectParamList.data[5];
+        pEffectParamList.setAt(5, 0);
     }
-    if (effectParamList.data[6]) {
-        delete effectParamList.data[6];
-        effectParamList.setAt(6, 0);
+    if (pEffectParamList.data[6]) {
+        delete pEffectParamList.data[6];
+        pEffectParamList.setAt(6, 0);
     }
-    if (effectParamList.data[7]) {
-        delete effectParamList.data[7];
-        effectParamList.setAt(7, 0);
+    if (pEffectParamList.data[7]) {
+        delete pEffectParamList.data[7];
+        pEffectParamList.setAt(7, 0);
     }
-    if (effectParamList.data[8]) {
-        delete effectParamList.data[8];
-        effectParamList.setAt(8, 0);
+    if (pEffectParamList.data[8]) {
+        delete pEffectParamList.data[8];
+        pEffectParamList.setAt(8, 0);
     }
-    if (effectParamList.data[9]) {
-        delete effectParamList.data[9];
-        effectParamList.setAt(9, 0);
+    if (pEffectParamList.data[9]) {
+        delete pEffectParamList.data[9];
+        pEffectParamList.setAt(9, 0);
     }
     ImageSpaceEffect_dtor(this);
 }
@@ -169,36 +169,36 @@ struct ImageShader : ShaderBase, ImageEffectBase {
 class ImageSpaceManager {
 public:
     char managerState[0x18];
-    ImageEffectBase** effects;
+    ImageEffectBase** pEffectList_m_pBase;
 };
 struct PassArray {
-    ShaderPass** entries;
-    unsigned short capacity, size, occupied, growBy;
+    ShaderPass** m_pBase;
+    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
 
     void SetAt(unsigned index, ShaderPass* pass) {
-        if (index >= size) {
-            size = static_cast<unsigned short>(index + 1);
-            if (pass) ++occupied;
+        if (index >= m_usSize) {
+            m_usSize = static_cast<unsigned short>(index + 1);
+            if (pass) ++m_usESize;
         } else if (pass) {
-            if (!entries[index]) ++occupied;
-        } else if (entries[index]) {
-            --occupied;
+            if (!m_pBase[index]) ++m_usESize;
+        } else if (m_pBase[index]) {
+            --m_usESize;
         }
-        entries[index] = pass;
+        m_pBase[index] = pass;
     }
 };
 struct ImageSpaceTexture;
-struct RenderTargets {
+struct NiTPrimitiveArray_ImageSpaceTexture_ptr {
     const void* dispatch;
-    ImageSpaceTexture** entries;
-    unsigned short capacity, size, occupied, growBy;
+    ImageSpaceTexture** m_pBase;
+    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
 };
 class ImageSpaceEffect {
 public:
     virtual void Setup(ImageSpaceManager* apManager, ImageSpaceEffectParam*);
     char effectState[0x28];
     PassArray passes;
-    RenderTargets targets;
+    NiTPrimitiveArray_ImageSpaceTexture_ptr targets;
 };
 class ImageSpaceEffectScalableAmbientObscuranceCS : public ImageSpaceEffect {
 public:
@@ -208,7 +208,7 @@ public:
 ShaderPass* ImageSpaceShaderParam_ctor(void* storage);
 
 void ImageSpaceEffect_SetEffectCount(ImageSpaceEffect*, unsigned passCount);
-void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(RenderTargets*, unsigned count);
+void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(NiTPrimitiveArray_ImageSpaceTexture_ptr*, unsigned count);
 void ImageSpaceEffect_SetEffect(ImageSpaceEffect*, unsigned index, ImageEffectBase& shader, ShaderPass* pass, unsigned flags);
 
 static inline ShaderPass* NewShaderPass() {
@@ -220,18 +220,18 @@ static inline ShaderPass* NewShaderPass() {
 
 class NiTexture;
 struct ImageSpaceTexture {
-    bool active;
-    NiTexture* texture;
-    int colorTarget, depthTarget, cubeTarget;
-    unsigned filter, addressMode;
-    bool external;
+    bool bForceAniso;
+    NiTexture* pTexture;
+    int iRenderTarget, iDepthBuffer, iStencilBuffer;
+    unsigned iFilterMode, iClampMode;
+    bool AcquiredTarget;
     static void* operator new(size_t size) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
     }
-    ImageSpaceTexture() : active(false), texture(0), colorTarget(-1), depthTarget(-1), cubeTarget(-1),
-                     filter(0), addressMode(0), external(false) {}
+    ImageSpaceTexture() : bForceAniso(false), pTexture(0), iRenderTarget(-1), iDepthBuffer(-1), iStencilBuffer(-1),
+                     iFilterMode(0), iClampMode(0), AcquiredTarget(false) {}
 };
 void ImageSpaceEffect_SetTexture(ImageSpaceEffect*, unsigned, ImageSpaceTexture*, unsigned);
 void ImageSpaceTexture_SetTextureRenderTarget(ImageSpaceTexture*, int);
@@ -251,7 +251,7 @@ void ImageSpaceEffectScalableAmbientObscuranceCS::Setup(ImageSpaceManager* apMan
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&targets, 18);
     {
         ImageSpaceEffect_SetTexture(this, 5, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = targets.entries[5];
+        ImageSpaceTexture* target = targets.m_pBase[5];
         ImageSpaceTexture_SetTextureRenderTarget(target, 40);
         ImageSpaceTexture_SetClampMode(target, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
         ImageSpaceTexture_SetFilterMode(target, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
@@ -264,80 +264,80 @@ void ImageSpaceEffectScalableAmbientObscuranceCS::Setup(ImageSpaceManager* apMan
     unsigned __int64 targetId = 41;
     for (unsigned i = 6; i < 11; ++i, ++slot, targetId = static_cast<unsigned>(targetId + 1)) {
         ImageSpaceEffect_SetTexture(this, slot, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = targets.entries[slot];
+        ImageSpaceTexture* target = targets.m_pBase[slot];
         ImageSpaceTexture_SetTextureRenderTarget(target, static_cast<int>(targetId));
         ImageSpaceTexture_SetClampMode(target, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
         ImageSpaceTexture_SetFilterMode(target, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     }
     {
         ImageSpaceEffect_SetTexture(this, 11, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = targets.entries[11];
+        ImageSpaceTexture* target = targets.m_pBase[11];
         ImageSpaceTexture_SetTextureRenderTarget(target, 52);
         ImageSpaceTexture_SetClampMode(target, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
         ImageSpaceTexture_SetFilterMode(target, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     }
     {
         ImageSpaceEffect_SetTexture(this, 14, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = targets.entries[14];
+        ImageSpaceTexture* target = targets.m_pBase[14];
         ImageSpaceTexture_SetTextureRenderTarget(target, 55);
         ImageSpaceTexture_SetClampMode(target, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
         ImageSpaceTexture_SetFilterMode(target, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     }
     {
         ImageSpaceEffect_SetTexture(this, 12, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = targets.entries[12];
+        ImageSpaceTexture* target = targets.m_pBase[12];
         ImageSpaceTexture_SetTextureRenderTarget(target, 53);
         ImageSpaceTexture_SetClampMode(target, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
         ImageSpaceTexture_SetFilterMode(target, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     }
     {
         ImageSpaceEffect_SetTexture(this, 15, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = targets.entries[15];
+        ImageSpaceTexture* target = targets.m_pBase[15];
         ImageSpaceTexture_SetTextureRenderTarget(target, 56);
         ImageSpaceTexture_SetClampMode(target, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
         ImageSpaceTexture_SetFilterMode(target, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     }
     {
         ImageSpaceEffect_SetTexture(this, 13, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = targets.entries[13];
+        ImageSpaceTexture* target = targets.m_pBase[13];
         ImageSpaceTexture_SetTextureRenderTarget(target, 54);
         ImageSpaceTexture_SetClampMode(target, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
         ImageSpaceTexture_SetFilterMode(target, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     }
     {
         ImageSpaceEffect_SetTexture(this, 16, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = targets.entries[16];
+        ImageSpaceTexture* target = targets.m_pBase[16];
         ImageSpaceTexture_SetTextureRenderTarget(target, 57);
         ImageSpaceTexture_SetClampMode(target, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
         ImageSpaceTexture_SetFilterMode(target, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     }
     {
         ImageSpaceEffect_SetTexture(this, 2, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = targets.entries[2];
+        ImageSpaceTexture* target = targets.m_pBase[2];
         ImageSpaceTexture_SetTextureDepthBuffer(target, 1);
         ImageSpaceTexture_SetClampMode(target, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
     }
     {
         ImageSpaceEffect_SetTexture(this, 3, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = targets.entries[3];
+        ImageSpaceTexture* target = targets.m_pBase[3];
         ImageSpaceTexture_SetTextureRenderTarget(target, 27);
         ImageSpaceTexture_SetClampMode(target, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
     }
     {
         ImageSpaceEffect_SetTexture(this, 4, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = targets.entries[4];
+        ImageSpaceTexture* target = targets.m_pBase[4];
         ImageSpaceTexture_SetTextureRenderTarget(target, 32);
         ImageSpaceTexture_SetClampMode(target, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
     }
     {
         ImageSpaceEffect_SetTexture(this, 17, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = targets.entries[17];
+        ImageSpaceTexture* target = targets.m_pBase[17];
         ImageSpaceTexture_SetTextureRenderTarget(target, 39);
         ImageSpaceTexture_SetClampMode(target, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
     }
 
     ShaderPass* pass = NewShaderPass();
-    ImageShader* shader = static_cast<ImageShader*>(apManager->effects[184]);
+    ImageShader* shader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[184]);
     shader->enabled = true;
     passes.SetAt(0, pass);
     ImageSpaceEffect_SetEffectInputs(this, 0, 2, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
@@ -346,7 +346,7 @@ void ImageSpaceEffectScalableAmbientObscuranceCS::Setup(ImageSpaceManager* apMan
     unsigned tex = 9;
     for (unsigned i = 1; i < 5; ++i) {
         pass = NewShaderPass();
-        shader = static_cast<ImageShader*>(apManager->effects[185]);
+        shader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[185]);
         shader->enabled = true;
         passes.SetAt(i, pass);
         ImageSpaceEffect_SetEffectInputs(this, i, tex - 1, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
@@ -354,7 +354,7 @@ void ImageSpaceEffectScalableAmbientObscuranceCS::Setup(ImageSpaceManager* apMan
         tex += 2;
     }
     pass = NewShaderPass();
-    shader = static_cast<ImageShader*>(apManager->effects[186]);
+    shader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[186]);
     shader->enabled = true;
     passes.SetAt(5, pass);
     ImageSpaceEffect_SetEffectInputs_4(this, 5, 5, 3, 15, 4, BSGraphics::TEXTURE_FILTER_MODE_TRILERP, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_BILERP, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
@@ -365,19 +365,19 @@ void ImageSpaceEffectScalableAmbientObscuranceCS::Setup(ImageSpaceManager* apMan
     ImageSpaceEffect_SetEffectInputs_4(this, 6, 5, 3, 14, 4, BSGraphics::TEXTURE_FILTER_MODE_TRILERP, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_BILERP, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
     ImageSpaceEffect_SetEffect(this, 6, *shader, pass, 15);
     pass = NewShaderPass();
-    shader = static_cast<ImageShader*>(apManager->effects[187]);
+    shader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[187]);
     shader->enabled = true;
     passes.SetAt(7, pass);
     ImageSpaceEffect_SetEffectInputs(this, 7, 14, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetEffect(this, 7, *shader, pass, 16);
     pass = NewShaderPass();
-    shader = static_cast<ImageShader*>(apManager->effects[187]);
+    shader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[187]);
     shader->enabled = true;
     passes.SetAt(8, pass);
     ImageSpaceEffect_SetEffectInputs(this, 8, 15, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetEffect(this, 8, *shader, pass, 16);
     pass = NewShaderPass();
-    shader = static_cast<ImageShader*>(apManager->effects[188]);
+    shader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[188]);
     shader->enabled = true;
     passes.SetAt(9, pass);
     ImageSpaceEffect_SetEffectInputs(this, 9, 16, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
@@ -558,21 +558,21 @@ bool ImageSpaceEffectScalableAmbientObscuranceCS::UpdateParams(
 // @f4 0x14286c540  bsshader/ImageSpaceEffectScalableAmbientObscuranceCS.cpp:75
 struct Object {
     char pad00[8];
-    bool visible;     // 08
+    bool bIsActive;     // 08
     char pad09[0x117];
-    bool forced;      // 120
-    bool toggled;     // 121
+    bool DepthBufferRendering;      // 120
+    bool AOEnabled;     // 121
 };
 
 // Flips the toggle and updates visibility (visible when forced or toggled).
 void ImageSpaceEffectScalableAmbientObscuranceCS_ToggleSAO(Object* object)
 {
-    bool toggled = !object->toggled;
-    object->toggled = toggled;
-    if (object->forced || toggled) {
-        object->visible = true;
+    bool toggled = !object->AOEnabled;
+    object->AOEnabled = toggled;
+    if (object->DepthBufferRendering || toggled) {
+        object->bIsActive = true;
     } else {
-        object->visible = toggled;
+        object->bIsActive = toggled;
     }
 }
 
@@ -609,9 +609,9 @@ public:
     void* unk98;
     void* unkA0;
     void* unkA8;
-    float projection[16];   // B0
-    float parameters[4];    // F0
-    float viewParams[4];    // 100
+    float RawAOData[16];   // B0
+    float CameraZAndMipsData[4];    // F0
+    float BlurData[4];    // 100
 };
 
 // src: RTTI (slot 7 of ImageSpaceEffectScalableAmbientObscuranceCS's vtable) and a reasoned name. Hands the constants
@@ -622,19 +622,19 @@ void SetupPassConstants(ImageSpaceEffectScalableAmbientObscuranceCS* effect, uin
     switch (aEffect) {
     case 5:
     case 6:
-        BSGraphics_Renderer_SetComputeConstants(&BSGraphics_gRenderer, effect->projection, 0x40);
+        BSGraphics_Renderer_SetComputeConstants(&BSGraphics_gRenderer, effect->RawAOData, 0x40);
         break;
     case 0:
     case 1:
     case 2:
     case 3:
     case 4:
-        BSGraphics_Renderer_SetComputeConstants(&BSGraphics_gRenderer, effect->parameters, 0x10);
+        BSGraphics_Renderer_SetComputeConstants(&BSGraphics_gRenderer, effect->CameraZAndMipsData, 0x10);
         break;
     case 7:
     case 8:
     case 9:
-        BSGraphics_Renderer_SetComputeConstants(&BSGraphics_gRenderer, effect->viewParams, 0x10);
+        BSGraphics_Renderer_SetComputeConstants(&BSGraphics_gRenderer, effect->BlurData, 0x10);
         break;
     }
 }
@@ -667,19 +667,19 @@ struct ImageManager {
     ImageEffectBase** effects;
 };
 struct PassArray {
-    ShaderPass** entries;
-    unsigned short capacity, size, occupied, growBy;
+    ShaderPass** m_pBase;
+    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
 
     void SetAt(unsigned short index, ShaderPass* pass) {
-        if (index >= size) {
-            size = index + 1;
-            if (pass) ++occupied;
+        if (index >= m_usSize) {
+            m_usSize = index + 1;
+            if (pass) ++m_usESize;
         } else if (pass) {
-            if (!entries[index]) ++occupied;
-        } else if (entries[index]) {
-            --occupied;
+            if (!m_pBase[index]) ++m_usESize;
+        } else if (m_pBase[index]) {
+            --m_usESize;
         }
-        entries[index] = pass;
+        m_pBase[index] = pass;
     }
 };
 struct RenderTargets {
@@ -787,19 +787,19 @@ struct ImageManager {
     ImageEffectBase** effects;
 };
 struct PassArray {
-    ShaderPass** entries;
-    unsigned short capacity, size, occupied, growBy;
+    ShaderPass** m_pBase;
+    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
 
     void SetAt(unsigned short index, ShaderPass* pass) {
-        if (index >= size) {
-            size = index + 1;
-            if (pass) ++occupied;
+        if (index >= m_usSize) {
+            m_usSize = index + 1;
+            if (pass) ++m_usESize;
         } else if (pass) {
-            if (!entries[index]) ++occupied;
-        } else if (entries[index]) {
-            --occupied;
+            if (!m_pBase[index]) ++m_usESize;
+        } else if (m_pBase[index]) {
+            --m_usESize;
         }
-        entries[index] = pass;
+        m_pBase[index] = pass;
     }
 };
 struct RenderTargets {
@@ -832,7 +832,7 @@ void ImageSpaceEffect_SetEffectInputs(ImageSpaceEffectScalableAmbientObscuranceC
 
 void ImageSpaceEffectScalableAmbientObscuranceCS::ActivateDownsample2X()
 {
-    ShaderPass* pass = passes.entries[5];
+    ShaderPass* pass = passes.m_pBase[5];
     ImageShader* shader = static_cast<ImageShader*>(ImageSpaceManager_pInstance->effects[178]);
     shader->active = true;
     ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
@@ -840,7 +840,7 @@ void ImageSpaceEffectScalableAmbientObscuranceCS::ActivateDownsample2X()
     ImageSpaceEffect_SetEffectInputs_4(this, 5, 5, 3, 15, 4, BSGraphics::TEXTURE_FILTER_MODE_TRILERP, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_BILERP, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
     ImageSpaceEffect_SetEffect(this, 5, *shader, pass, 14);
 
-    pass = passes.entries[6];
+    pass = passes.m_pBase[6];
     shader->active = true;
     ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
     passes.SetAt(6, pass);
@@ -900,19 +900,19 @@ struct ImageManager {
     ImageEffectBase** effects;
 };
 struct PassArray {
-    ShaderPass** entries;
-    unsigned short capacity, size, occupied, growBy;
+    ShaderPass** m_pBase;
+    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
 
     void SetAt(unsigned short index, ShaderPass* pass) {
-        if (index >= size) {
-            size = index + 1;
-            if (pass) ++occupied;
+        if (index >= m_usSize) {
+            m_usSize = index + 1;
+            if (pass) ++m_usESize;
         } else if (pass) {
-            if (!entries[index]) ++occupied;
-        } else if (entries[index]) {
-            --occupied;
+            if (!m_pBase[index]) ++m_usESize;
+        } else if (m_pBase[index]) {
+            --m_usESize;
         }
-        entries[index] = pass;
+        m_pBase[index] = pass;
     }
 };
 struct RenderTargets {
@@ -945,7 +945,7 @@ void ImageSpaceEffect_SetEffectInputs(ImageSpaceEffectScalableAmbientObscuranceC
 
 void ImageSpaceEffectScalableAmbientObscuranceCS::ActivateFullResolution()
 {
-    ShaderPass* pparam = passes.entries[5];
+    ShaderPass* pparam = passes.m_pBase[5];
     ImageShader* shader = static_cast<ImageShader*>(ImageSpaceManager_pInstance->effects[178]);
     shader->active = true;
     ImageSpaceShaderParam_ResizeConstantGroup(pparam, shader->textureCount - 1, shader->targetCount);
@@ -953,7 +953,7 @@ void ImageSpaceEffectScalableAmbientObscuranceCS::ActivateFullResolution()
     ImageSpaceEffect_SetEffectInputs_4(this, 5, 5, 3, 12, 4, BSGraphics::TEXTURE_FILTER_MODE_TRILERP, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_BILERP, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
     ImageSpaceEffect_SetEffect(this, 5, *shader, pparam, 11);
 
-    pparam = passes.entries[6];
+    pparam = passes.m_pBase[6];
     shader->active = true;
     ImageSpaceShaderParam_ResizeConstantGroup(pparam, shader->textureCount - 1, shader->targetCount);
     passes.SetAt(6, pparam);
@@ -998,17 +998,17 @@ void ImageSpaceEffectScalableAmbientObscuranceCS_Init()
 struct TargetStruct
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pParentEffect;
+    uint64_t LabelWait;
+    uint64_t pWriteLabel;
 };
 
 extern "C" TargetStruct* ImageSpaceEffect_EffectDesc_ctor(TargetStruct* self)
 {
     self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
-    self->unk18 = 0;
+    self->pParentEffect = 0;
+    self->LabelWait = 0;
+    self->pWriteLabel = 0;
 
     return self;
 }

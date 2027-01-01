@@ -30,31 +30,31 @@ struct FR2AllocTagScope {
 template <class T>
 class FR2MatrixVTC {
 public:
-    std::vector<T> m_data;
-    unsigned int numRows;
-    unsigned int numCols;
+    std::vector<T> data;
+    unsigned int nrows;
+    unsigned int ncols;
 
-    FR2MatrixVTC() : m_data(), numRows(0), numCols(0) {}
+    FR2MatrixVTC() : data(), nrows(0), ncols(0) {}
 
     FR2MatrixVTC(unsigned int rows, unsigned int cols)
-        : m_data(), numRows(rows), numCols(cols)
+        : data(), nrows(rows), ncols(cols)
     {
-        m_data.resize(numRows * numCols);
+        data.resize(nrows * ncols);
     }
 
     FR2MatrixVTC(const FR2MatrixVTC& other)
-        : m_data(), numRows(other.numRows), numCols(other.numCols)
+        : data(), nrows(other.nrows), ncols(other.ncols)
     {
         FR2AllocTagScope tag(0x4d);
-        m_data.resize(numRows * numCols);
-        if (m_data.size() != 0 && other.m_data.size() != 0)
-            memcpy(&m_data[0], &other.m_data[0], numCols * numRows * sizeof(T));
+        data.resize(nrows * ncols);
+        if (data.size() != 0 && other.data.size() != 0)
+            memcpy(&data[0], &other.data[0], ncols * nrows * sizeof(T));
     }
 
     ~FR2MatrixVTC() {}
 
-    T* rowPtr(unsigned int row) { return &m_data[(size_t)row * numCols]; }
-    const T* rowPtr(unsigned int row) const { return &m_data[(size_t)row * numCols]; }
+    T* rowPtr(unsigned int row) { return &data[(size_t)row * ncols]; }
+    const T* rowPtr(unsigned int row) const { return &data[(size_t)row * ncols]; }
 
     FR2MatrixVTC<T> operator*(const FR2MatrixVTC<T>& m) const;
 };
@@ -62,15 +62,15 @@ public:
 template <class T>
 FR2MatrixVTC<T> FR2MatrixVTC<T>::operator*(const FR2MatrixVTC<T>& m) const
 {
-    if (numCols != m.numRows)
+    if (ncols != m.nrows)
         fr2Assert("g:\\_f4\\code\\gamesln\\facegen\\matrixVT.hpp", 0x11a);
-    FR2MatrixVTC<T> newMat(numRows, m.numCols);
-    for (unsigned int ii = 0; ii < numRows; ++ii) {
-        for (unsigned int jj = 0; jj < m.numCols; ++jj) {
+    FR2MatrixVTC<T> newMat(nrows, m.ncols);
+    for (unsigned int ii = 0; ii < nrows; ++ii) {
+        for (unsigned int jj = 0; jj < m.ncols; ++jj) {
             T* out = newMat.rowPtr(ii);
             out[jj] = 0;
             unsigned int kk = 0;
-            if (kk < numCols) {
+            if (kk < ncols) {
                 do {
                     const T* rA = rowPtr(ii);
                     const T* rB = m.rowPtr(kk);
@@ -79,7 +79,7 @@ FR2MatrixVTC<T> FR2MatrixVTC<T>::operator*(const FR2MatrixVTC<T>& m) const
                     T& cell = out[jj];
                     cell += *(rB + jj) * a;
                     ++kk;
-                } while (kk < numCols);
+                } while (kk < ncols);
             }
         }
     }

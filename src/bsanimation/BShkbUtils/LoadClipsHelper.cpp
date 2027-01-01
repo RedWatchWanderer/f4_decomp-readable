@@ -81,7 +81,7 @@ class hkbAnimationBindingWithTriggers : public hkReferencedObject
 public:
 	hkbAnimationBindingWithTriggers();
 
-	hkRefPtr<hkaAnimationBinding> animationBinding;
+	hkRefPtr<hkaAnimationBinding> m_binding;
 	float unknown018;
 	int unknown01c;
 	void* unknown020;
@@ -503,7 +503,7 @@ template <class TItem, class TAllocator, unsigned int CHUNK>
 class BSTObjectArena
 {
 public:
-	BSTObjectArena() : unknown008(0), m_variableBindingSet_m_pntr(&unknown008), unknown018(0), unknown020(0), unknown028(0), sampleIndividualTransformTracks(0), sampleIndividualFloatTracks(0)
+	BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0)
 	{
 	}
 	~BSTObjectArena();
@@ -520,35 +520,35 @@ private:
 	void* Reserve();
 
 	TAllocator kAllocator;
-	void* unknown008;
-	void* m_variableBindingSet_m_pntr;
-	void* unknown018;
-	void* unknown020;
-	void* unknown028;
-	void* sampleIndividualTransformTracks;
-	int sampleIndividualFloatTracks;
+	void* pHead;
+	void* ppTail;
+	void* pCurr;
+	void* pAvail;
+	void* pCurrAddPos;
+	void* pCurrHeadPos;
+	int Size;
 };
 
 template <class TKey, class TValue, class TEntry, class TAllocator, unsigned int CHUNK, unsigned int FLAGS>
 class BSTBTreePolicy
 {
 public:
-	BSTBTreePolicy() : unknown008(0), unknown00c(6), pRootEntry(0), unknown018(0)
+	BSTBTreePolicy() : Map_uiActiveEntry(0), Map_uiAllocatedSize(6), Map_pRoot(0), Map_pAvailNodes(0)
 	{
 		TEntry* pRoot = static_cast<TEntry*>(kAllocator.Allocate(CHUNK));
 		pRoot->unknown068 = 0;
 		pRoot->sampleIndividualTransformTracks = 0;
-		pRootEntry = pRoot;
+		Map_pRoot = pRoot;
 	}
 	~BSTBTreePolicy();
 
 	bool SetAtImpl(const TKey& arKey, const TValue& arValue);
 
 	TAllocator kAllocator;
-	unsigned int unknown008;
-	unsigned int unknown00c;
-	TEntry* pRootEntry;
-	void* unknown018;
+	unsigned int Map_uiActiveEntry;
+	unsigned int Map_uiAllocatedSize;
+	TEntry* Map_pRoot;
+	void* Map_pAvailNodes;
 };
 
 template <class TItem>
@@ -683,7 +683,7 @@ namespace
 				// Q14: named local keeps the asset-loader load after QString()
 				const char* pAnimFilename = animationFilename.QString();
 				hkaAnimationBinding* pAnimationBinding = static_cast<hkaAnimationBinding*>(arAssetLoader.loadAsset(apAnimationPath, pAnimFilename, hkaAnimationBindingClass));
-				pBinding->animationBinding = pAnimationBinding;
+				pBinding->m_binding = pAnimationBinding;
 				if (pAnimationBinding && pAnimationBinding->animation && pAnimationBinding->animation->type == hkaAnimation::HK_QUANTIZED_COMPRESSED_ANIMATION)
 					pAnimationBinding->animation->setSkeleton(apSkeleton);
 

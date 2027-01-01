@@ -55,25 +55,25 @@ BGSMusicType *QRadioMusicTypeOverride();
 
 struct BSMusicEvent {
   BSMusicEvent(BSIMusicType *apMusicType, unsigned int auiEventType)
-      : pMusicType(apMusicType), uiEventType(auiEventType),
-        pName("") {}
+      : pMusicType(apMusicType), eMsgType(auiEventType),
+        pDebugMessage("") {}
   BSIMusicType *pMusicType;
-  unsigned int uiEventType;
-  const char *pName;
+  unsigned int eMsgType;
+  const char *pDebugMessage;
   static void ProcessEvent(const BSMusicEvent &arEvt);
 };
 
 struct BSSoundHandle {
-  unsigned id;
-  unsigned char success, state;
+  unsigned iSoundID;
+  unsigned char bAssumeSuccess, eState;
   bool Release(bool);
 };
 unsigned BSSoundHandle_IsValid(const BSSoundHandle *);
 struct TransmitterData;
 struct RepeaterData;
 struct ReceiverData {
-  char receiverState[0x30];
-  BSSoundHandle sound;
+  char RangeMap[0x30];
+  BSSoundHandle hStatic;
 };
 struct TransmitterCache;
 struct ReceiverCache;
@@ -108,8 +108,8 @@ inline void ReleaseEntry(ObjectEntry<TransmitterData> &e) {
 }
 inline void ReleaseEntry(ObjectEntry<ReceiverData> &e) {
   ReceiverData *receiver = e.value;
-  if (static_cast<unsigned char>(BSSoundHandle_IsValid(&receiver->sound)))
-    receiver->sound.Release(false);
+  if (static_cast<unsigned char>(BSSoundHandle_IsValid(&receiver->hStatic)))
+    receiver->hStatic.Release(false);
   StaticObjectCache_ReceiverData_64_Release(&ReceiverDataCache, receiver);
 }
 inline void ReleaseEntry(ObjectEntry<RepeaterData> &e) {
@@ -283,16 +283,16 @@ template <class T> struct RadioMap {
 
 struct TransmitterData {
   char stationData[0x34];
-  unsigned parentHandle;
-  float frequency;
-  unsigned short users;
-  bool detected;
+  unsigned hRepeaterSource;
+  float fFreq;
+  unsigned short usRegCount;
+  bool bPlayerDetected;
 };
 struct RadioState {
   char stationData[0x20];
-  unsigned current;
+  unsigned LastTransParent;
   char playbackData[12];
-  unsigned queued;
+  unsigned fNextCheckCountdown;
 };
 struct Station {
   RadioMap<unsigned> transmitters;
@@ -335,16 +335,16 @@ void UnregisterRadioTransmitter(TESObjectREFR &arTransmitterRef,
     TransmitterData *ptransData;
     if (TransmitterMap_2.get(htransRef.value,
                           RadioMap<unsigned>::Hash(htransRef.value), ptransData) &&
-        --ptransData->users == 0) {
-      float foldTransFreq = ptransData->frequency;
+        --ptransData->usRegCount == 0) {
+      float foldTransFreq = ptransData->fFreq;
       Station *station;
       if (RepeaterMap_2.get(htransRef.value,
                             RadioMap<unsigned>::Hash(htransRef.value),
                             station)) {
         ForEachChild(*station, UnregisterChild());
-      } else if (ptransData->parentHandle &&
-                 RepeaterMap_2.get(ptransData->parentHandle,
-                                   RadioMap<unsigned>::Hash(ptransData->parentHandle),
+      } else if (ptransData->hRepeaterSource &&
+                 RepeaterMap_2.get(ptransData->hRepeaterSource,
+                                   RadioMap<unsigned>::Hash(ptransData->hRepeaterSource),
                                    station)) {
         RadioMap<unsigned> &table = station->transmitters;
 
@@ -379,13 +379,13 @@ void UnregisterRadioTransmitter(TESObjectREFR &arTransmitterRef,
         RadioState *prangeInfo;
         RadioMap<RadioState *> *radio = pPipboyReceiver;
         if (radio &&
-            radio->get(ptransData->parentHandle,
-                       RadioMap<unsigned>::Hash(ptransData->parentHandle), prangeInfo)) {
-          prangeInfo->queued = 0;
-          prangeInfo->current = 0;
+            radio->get(ptransData->hRepeaterSource,
+                       RadioMap<unsigned>::Hash(ptransData->hRepeaterSource), prangeInfo)) {
+          prangeInfo->fNextCheckCountdown = 0;
+          prangeInfo->LastTransParent = 0;
         }
       }
-      if (ptransData->detected)
+      if (ptransData->bPlayerDetected)
         RemoveDetectedTransmitter(*ptransData);
       TransmitterMap_2.erase(htransRef.value,
                           RadioMap<unsigned>::Hash(htransRef.value));
@@ -611,18 +611,18 @@ namespace
         uint64_t uiUnknown00;  // meaning unknown
         uint64_t uiUnknown08;  // meaning unknown
         uint64_t uiUnknown10;  // meaning unknown
-        uint64_t uiUnknown18;  // meaning unknown
+        uint64_t RangeMap_pTerminator;  // meaning unknown
         uint64_t uiUnknown20;  // meaning unknown
-        uint64_t uiUnknown28;  // meaning unknown
-        BSSoundHandle staticSound;
-        BSPointerHandle<TESObjectREFR> hReceiver;
-        BGSSoundOutput* pOutput;
+        uint64_t RangeMap_pTable;  // meaning unknown
+        BSSoundHandle hStatic;
+        BSPointerHandle<TESObjectREFR> hRcvrRef;
+        BGSSoundOutput* pOutputModel;
         uint64_t uiUnknown48;  // meaning unknown
         float fVolume;
-        uint32_t uiUnknown54;  // meaning unknown
-        uint32_t uiUnknown58;  // meaning unknown
-        bool bActive;
-        bool bNoStatic;
+        uint32_t fLastTotalStatic;  // meaning unknown
+        uint32_t fFreqStatic;  // meaning unknown
+        bool bEnabled;
+        bool NoStatic;
     };
 
     template <class T, unsigned int Count>
@@ -669,20 +669,20 @@ void RadioManager::RegisterRadioReceiver(TESObjectREFR& arReceiver, TESObjectACT
     if (pEntry && preceiverData)
     {
 
-        bWasActive = preceiverData->bActive;
+        bWasActive = preceiverData->bEnabled;
     }
     else
     {
         preceiverData = ReceiverDataCache.Acquire();
-        preceiverData->hReceiver = hreceiver;
+        preceiverData->hRcvrRef = hreceiver;
         ReceiverMap_at_8.SetAt(hreceiver, preceiverData);
     }
 
     ReceiverData_SetCurrFreq(preceiverData, arReceiverData.fFrequency);
     preceiverData->fVolume = arReceiverData.fVolume;
-    preceiverData->bActive = arReceiverData.bActive;
-    preceiverData->bNoStatic = arReceiverData.NoStatic;
-    preceiverData->pOutput = arReceiverData.pOutputOverride ? arReceiverData.pOutputOverride : BGSAudio_QWorldRadioOutputModel();
+    preceiverData->bEnabled = arReceiverData.bActive;
+    preceiverData->NoStatic = arReceiverData.NoStatic;
+    preceiverData->pOutputModel = arReceiverData.pOutputOverride ? arReceiverData.pOutputOverride : BGSAudio_QWorldRadioOutputModel();
     BGSOpenCloseForm::SetOpenState(&arReceiver, arReceiverData.bActive, true);
 
     if (arReceiverData.bActive)
@@ -691,8 +691,8 @@ void RadioManager::RegisterRadioReceiver(TESObjectREFR& arReceiver, TESObjectACT
     }
     else if (bWasActive)
     {
-        if (BSSoundHandle_IsValid(&preceiverData->staticSound))
-            preceiverData->staticSound.Release(false);
+        if (BSSoundHandle_IsValid(&preceiverData->hStatic))
+            preceiverData->hStatic.Release(false);
         ReceiverData_SetTunedFreq(preceiverData, 0.0f);
     }
 }
@@ -857,12 +857,12 @@ class BGSMusicType : public TESForm, public BSIMusicType {};
 struct BSMusicEvent {
     enum Action { Add, Remove };
 
-    BSMusicEvent(const BSIMusicType* type, const char* eventName) : musicType(type), name(eventName) {}
+    BSMusicEvent(const BSIMusicType* type, const char* eventName) : pMusicType(type), pDebugMessage(eventName) {}
     void Send() const { ProcessEvent(*this); }
 
-    const BSIMusicType* musicType;
-    Action action;
-    const char* name;
+    const BSIMusicType* pMusicType;
+    Action eMsgType;
+    const char* pDebugMessage;
 
     static void ProcessEvent(const BSMusicEvent& event);
 };
@@ -887,8 +887,8 @@ public:
 
 namespace RadioManager {
 struct PipboyRadioTuningEvent {
-    float frequency;
-    bool scanning;
+    float fFrequency;
+    bool bTemporary;
 };
 
 bool SetReceiverActive(ObjectRefHandle receiver, bool active);
@@ -914,12 +914,12 @@ void RadioManager::EnablePlayerRadio(bool abEnable, bool abPlayOnOffSound)
 
         BSMusicEvent musicEvent(BGSAudio::QRadioMusicTypeOverride(), "");
         if (abEnable) {
-            musicEvent.action = BSMusicEvent::Add;
+            musicEvent.eMsgType = BSMusicEvent::Add;
             musicEvent.Send();
             const PipboyRadioTuningEvent tuningEvent = { QCurrentPlayerFreq(), false };
             PipboyRadioTuningEventSource.Notify(tuningEvent);
         } else {
-            musicEvent.action = BSMusicEvent::Remove;
+            musicEvent.eMsgType = BSMusicEvent::Remove;
             musicEvent.Send();
             const PipboyRadioTuningEvent tuningEvent = { 0.0f, false };
             PipboyRadioTuningEventSource.Notify(tuningEvent);
@@ -1125,19 +1125,19 @@ public:
 class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
 class BSSoundHandle {
 public:
-  unsigned instance;
-  bool assumeSuccess;
-  unsigned char state;
-  BSSoundHandle() : instance(~0u), assumeSuccess(false), state(0) {}
+  unsigned iSoundID;
+  bool bAssumeSuccess;
+  unsigned char eState;
+  BSSoundHandle() : iSoundID(~0u), bAssumeSuccess(false), eState(0) {}
 };
 struct SoundPair {
-  BSSoundHandle first, second;
+  BSSoundHandle hVoice, hMusic;
 };
 class SceneChannel : public RadioMap<SoundPair> {
 public:
-  unsigned current, soundID;
-  float remaining;
-  bool active;
+  unsigned PrimaryReceiver, uiSoundID;
+  float fDesiredDuration;
+  bool bSoundQueued;
 };
 struct TransmitterData {
   RadioMap<SceneChannel *> channels;
@@ -1253,8 +1253,8 @@ struct ReceiverArray : BSScrapArrayAllocator, BSTArrayBase {
   }
 };
 struct CollectReceivers {
-  TransmitterData *transmitter;
-  ReceiverArray &active;
+  TransmitterData *arTransData;
+  ReceiverArray &arRcvrA;
 };
 extern void BSTScatterTableBase_ForEachImpl_lambda_4eb2a017(void *, const CollectReceivers &);
 
@@ -1313,28 +1313,28 @@ unsigned RadioSound(unsigned auiSceneID, TESObjectREFR &arTransmitterRef,
           pchannel->storage.find(receiver->handle.iBits);
       if (entry)
         receiverHandles = entry->value;
-      if (static_cast<unsigned char>(BSSoundHandle_IsValid(&receiverHandles.second)))
-        BSSoundHandle_FadeOutAndRelease(&receiverHandles.second, BGSAudio_QRadioStaticAttackTimeMS());
-      if (hfirstOne.instance == ~0u) {
-        BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), receiverHandles.second, arSound,
+      if (static_cast<unsigned char>(BSSoundHandle_IsValid(&receiverHandles.hMusic)))
+        BSSoundHandle_FadeOutAndRelease(&receiverHandles.hMusic, BGSAudio_QRadioStaticAttackTimeMS());
+      if (hfirstOne.iSoundID == ~0u) {
+        BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), receiverHandles.hMusic, arSound,
                       0.0f, 0x8090, 0);
-        hfirstOne = receiverHandles.second;
-        pchannel->current = receiver->handle.iBits;
+        hfirstOne = receiverHandles.hMusic;
+        pchannel->PrimaryReceiver = receiver->handle.iBits;
       } else
-        BSAudioManager_GetSyncedPlaybackSoundHandle(&BSAudioManager_QInstance(), receiverHandles.second, hfirstOne,
+        BSAudioManager_GetSyncedPlaybackSoundHandle(&BSAudioManager_QInstance(), receiverHandles.hMusic, hfirstOne,
                       0x8090);
       if (receiver != pPipboyReceiver)
-        SetSoundPositionFromReceiver(receiverHandles.second, ReferenceHandle(receiver->handle));
-      BSSoundHandle_SetOutputModel(&receiverHandles.second, receiver->output);
+        SetSoundPositionFromReceiver(receiverHandles.hMusic, ReferenceHandle(receiver->handle));
+      BSSoundHandle_SetOutputModel(&receiverHandles.hMusic, receiver->output);
       BGSSoundCategory *category =
           receiver == pPipboyReceiver ? BGSAudio_QPipboyRadioSoundCategory() : BGSAudio_QWorldRadioSoundCategory();
-      BSSoundHandle_SetSoundCategory(&receiverHandles.second, category, 0);
-      BSSoundHandle_Play(&receiverHandles.second);
+      BSSoundHandle_SetSoundCategory(&receiverHandles.hMusic, category, 0);
+      BSSoundHandle_Play(&receiverHandles.hMusic);
       Set(pchannel->storage, receiver->handle, receiverHandles);
     }
-    pchannel->active = true;
-    pchannel->remaining = afDurationRemaining > 0 ? afDurationRemaining : 0;
-    pchannel->soundID = result = arSound.iFormID;
+    pchannel->bSoundQueued = true;
+    pchannel->fDesiredDuration = afDurationRemaining > 0 ? afDurationRemaining : 0;
+    pchannel->uiSoundID = result = arSound.iFormID;
   }
   return result;
 }
@@ -1776,36 +1776,36 @@ struct ReceiverData {
 
 struct SceneChannel {
     struct Handles {
-        BSSoundHandle First;
-        BSSoundHandle Second;
+        BSSoundHandle hVoice;
+        BSSoundHandle hMusic;
     };
 
     typedef BSTHashMap<ObjectRefHandle, Handles, BSTDefaultScatterTable> HandlesMap;
 
-    HandlesMap handlesMap;
-    ObjectRefHandle hPrimaryReceiver;
+    HandlesMap ReceiverMap;
+    ObjectRefHandle PrimaryReceiver;
 };
 
 struct TransmitterData {
     typedef BSTHashMap<unsigned int, SceneChannel*, BSTDefaultScatterTable> ChannelMap;
 
-    ChannelMap channels;
+    ChannelMap SceneMap;
 };
 
 struct CollectActiveReceivers {
     CollectActiveReceivers(TransmitterData* apTransmitter, BSScrapArray<ReceiverData*>& arActive)
-        : pTransmitter(apTransmitter), activeReceiversA(arActive) {}
+        : arTransData(apTransmitter), arRcvrA(arActive) {}
 
-    TransmitterData* pTransmitter;
-    BSScrapArray<ReceiverData*>& activeReceiversA;
+    TransmitterData* arTransData;
+    BSScrapArray<ReceiverData*>& arRcvrA;
 };
 
 struct ActiveReceiverTable {
     uint32_t unk00;
-    uint32_t size;
-    uint32_t freeCount;
+    uint32_t uiSize;
+    uint32_t uiFree;
 
-    uint32_t GetSize() const { return size - freeCount; }
+    uint32_t GetSize() const { return uiSize - uiFree; }
 
     void BSTScatterTableBase_ForEachImpl_lambda_4eb2a017(const CollectActiveReceivers& arFunctor) const;
 };
@@ -1839,42 +1839,42 @@ void RadioFile(unsigned int auiSceneID, TESObjectREFR& arTransmitterRef, BSSound
 
         if (activeReceiversA.QSize() > 0) {
             SceneChannel* pchannel = 0;
-            if (!ptransmitter->channels.GetAt(auiSceneID, pchannel)) {
+            if (!ptransmitter->SceneMap.GetAt(auiSceneID, pchannel)) {
                 pchannel = SceneChannelCache_2.StaticObjectCache_SceneChannel_32_Acquire();
-                ptransmitter->channels.table.SetAtCh(auiSceneID, pchannel);
+                ptransmitter->SceneMap.table.SetAtCh(auiSceneID, pchannel);
             }
 
             for (BSScrapArray<ReceiverData*>::iterator it = activeReceiversA.begin(), end = activeReceiversA.end(); it != end; ++it) {
                 SceneChannel::Handles receiverHandles;
-                pchannel->handlesMap.GetAt((*it)->hReceiver, receiverHandles);
+                pchannel->ReceiverMap.GetAt((*it)->hReceiver, receiverHandles);
 
-                if (receiverHandles.First.BSSoundHandle_IsValid())
-                    receiverHandles.First.FadeOutAndRelease(BGSAudio::QRadioStaticAttackTimeMS());
+                if (receiverHandles.hVoice.BSSoundHandle_IsValid())
+                    receiverHandles.hVoice.FadeOutAndRelease(BGSAudio::QRadioStaticAttackTimeMS());
 
                 if (ahOutHandle.iSoundID == 0xffffffff) {
-                    BSAudioManager_QInstance()->GetSoundHandleByFile(receiverHandles.First, arFile, 0x90, 0x80, apDebugName);
-                    ahOutHandle = receiverHandles.First;
-                    pchannel->hPrimaryReceiver = (*it)->hReceiver;
+                    BSAudioManager_QInstance()->GetSoundHandleByFile(receiverHandles.hVoice, arFile, 0x90, 0x80, apDebugName);
+                    ahOutHandle = receiverHandles.hVoice;
+                    pchannel->PrimaryReceiver = (*it)->hReceiver;
                 } else {
-                    BSAudioManager_QInstance()->GetSyncedPlaybackSoundHandle(receiverHandles.First, ahOutHandle, 0x90);
+                    BSAudioManager_QInstance()->GetSyncedPlaybackSoundHandle(receiverHandles.hVoice, ahOutHandle, 0x90);
                 }
 
                 bool bpipboy = (*it == pPipboyReceiver);
                 BGSSoundOutput* poutputModel;
                 if (!bpipboy) {
                     ObjectRefHandle hrec = (*it)->hReceiver;
-                    SetSoundPositionFromReceiver(receiverHandles.First, hrec);
+                    SetSoundPositionFromReceiver(receiverHandles.hVoice, hrec);
                     poutputModel = (*it)->pOutputModel;
                 } else {
                     poutputModel = BGSAudio_QPipboyVoiceOutputModel();
                 }
-                receiverHandles.First.SetOutputModel(poutputModel);
+                receiverHandles.hVoice.SetOutputModel(poutputModel);
 
                 BGSSoundCategory* pcategory = bpipboy ? BGSAudio_QPipboyRadioSoundCategory() : BGSAudio_QWorldRadioSoundCategory();
-                receiverHandles.First.SetSoundCategory(pcategory, 0);
-                receiverHandles.First.Play();
+                receiverHandles.hVoice.SetSoundCategory(pcategory, 0);
+                receiverHandles.hVoice.Play();
 
-                pchannel->handlesMap.table.SetAtHd((*it)->hReceiver, receiverHandles);
+                pchannel->ReceiverMap.table.SetAtHd((*it)->hReceiver, receiverHandles);
             }
         }
     }
@@ -2033,16 +2033,16 @@ namespace
         uint64_t uiUnknown00;  // meaning unknown
         uint64_t uiUnknown08;  // meaning unknown
         uint64_t uiUnknown10;  // meaning unknown
-        uint64_t uiUnknown18;  // meaning unknown
+        uint64_t RangeMap_pTerminator;  // meaning unknown
         uint64_t uiUnknown20;  // meaning unknown
-        uint64_t uiUnknown28;  // meaning unknown
-        BSSoundHandle staticSound;
+        uint64_t RangeMap_pTable;  // meaning unknown
+        BSSoundHandle hStatic;
         uint64_t uiUnknown38;  // meaning unknown
-        uint64_t uiUnknown40;  // meaning unknown
+        uint64_t pOutputModel;  // meaning unknown
         uint64_t uiUnknown48;  // meaning unknown
         uint64_t uiUnknown50;  // meaning unknown
-        uint32_t uiUnknown58;  // meaning unknown
-        bool bActive;
+        uint32_t fFreqStatic;  // meaning unknown
+        bool bEnabled;
     };
 }
 
@@ -2069,15 +2069,15 @@ bool RadioManager::SetReceiverActive(BSPointerHandle<TESObjectREFR, BSUntypedPoi
     ReceiverData* pReceiver = 0;
     BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kLock(RadioStateLock);
 
-    if (ReceiverMap_at_8.GetAt(ahReceiverRef, pReceiver) && abActive != pReceiver->bActive)
+    if (ReceiverMap_at_8.GetAt(ahReceiverRef, pReceiver) && abActive != pReceiver->bEnabled)
     {
-        pReceiver->bActive = abActive;
+        pReceiver->bEnabled = abActive;
         if (abActive)
             ReceiverData_RecalcTunedFreq(pReceiver);
         else
         {
-            if (BSSoundHandle_IsValid(&pReceiver->staticSound))
-                pReceiver->staticSound.Release(false);
+            if (BSSoundHandle_IsValid(&pReceiver->hStatic))
+                pReceiver->hStatic.Release(false);
             ReceiverData_SetTunedFreq(pReceiver, 0.0f);
         }
     }
@@ -2356,7 +2356,7 @@ public:
 	void ReceiverData_RecalcTunedFreq();                    // RecalcTunedFreq
 
 	char pad00[0x5c];
-	bool bTuned;   // 5c
+	bool bEnabled;   // 5c
 };
 
 extern __declspec(thread) int etMemContextS;
@@ -2396,7 +2396,7 @@ bool RadioManager::SetReceiverFrequency(BSPointerHandle<TESObjectREFR> ahReceive
 	if (ReceiverMap_2.kMap.GetAt(ahReceiverRef, pReceiver))
 	{
 		pReceiver->SetCurrFreq(afFrequency);
-		if (pReceiver->bTuned)
+		if (pReceiver->bEnabled)
 			pReceiver->ReceiverData_RecalcTunedFreq();
 	}
 	return pReceiver != 0;
@@ -2536,21 +2536,21 @@ public:
     BSTObjectArena()
         : pHead(0)
         , ppTail(&pHead)
-        , unk18(0)
-        , unk20(0)
-        , unk28(0)
-        , unk30(0)
-        , uiCount(0)
+        , pCurr(0)
+        , pAvail(0)
+        , pCurrAddPos(0)
+        , pCurrHeadPos(0)
+        , Size(0)
     {}
     ~BSTObjectArena();
 
     void* pHead;
     void** ppTail;
-    void* unk18;
-    long long unk20;
-    long long unk28;
-    void* unk30;
-    unsigned int uiCount;
+    void* pCurr;
+    long long pAvail;
+    long long pCurrAddPos;
+    void* pCurrHeadPos;
+    unsigned int Size;
 };
 
 class TESObjectCELL {
@@ -2562,7 +2562,7 @@ public:
 };
 
 struct ArenaWrapper {
-    BSTObjectArena<TESObjectREFR*, BSTObjectArenaScrapAlloc, 32>* list;
+    BSTObjectArena<TESObjectREFR*, BSTObjectArenaScrapAlloc, 32>* doorRefs;
 };
 
 extern void* pPipboyReceiver;
@@ -2579,7 +2579,7 @@ void UpdateInteriorReception(TESObjectCELL* cell) {
     cell->BuildTeleportDoorList(doorRefs);
     RadioStateLock.LockForWrite();
     ArenaWrapper wrapper;
-    wrapper.list = &doorRefs;
+    wrapper.doorRefs = &doorRefs;
     BSTScatterTableBase_ForEachImpl_lambda_2b1b7881(&TransmitterMap_at_8, &wrapper);
     RadioStateLock.UnlockWrite();
 }
@@ -2938,7 +2938,7 @@ float RadioPathSearch(TESObjectREFR& arTransmitter, TESObjectREFR& arReceiver, f
 namespace {
 struct RangeInfo {
     uint8_t unk00[0x3f];
-    bool bInRange;
+    bool CurrentInteriorCanReceive;
 };
 }
 
@@ -2996,7 +2996,7 @@ BSContainer::ForEachResult RangeVisitor::RadioManager_lambda_2b1b7881_operator_c
                     prangeInfo = RangeInfoCache_2.StaticObjectCache_RangeInfo_256_Acquire();
                     pPipboyReceiver->map.SetAt(ahTransRef, prangeInfo);
                 }
-                prangeInfo->bInRange = binRange;
+                prangeInfo->CurrentInteriorCanReceive = binRange;
             }
         }
     }
@@ -3025,10 +3025,10 @@ public:
 };
 
 struct RADIO_DATA {
-    RADIO_DATA() : fFrequency(0), fUnk04(0), fMaxWeakSignalRange(0), bIgnoreDistanceCheck(false) {}
+    RADIO_DATA() : fRadioStation(0), fMinWeakSignalRange(0), fMaxWeakSignalRange(0), bIgnoreDistanceCheck(false) {}
 
-    float fFrequency;
-    float fUnk04;
+    float fRadioStation;
+    float fMinWeakSignalRange;
     uint32_t fMaxWeakSignalRange;
     bool bIgnoreDistanceCheck;
 };
@@ -3247,27 +3247,27 @@ enum ForEachResult { kStop, kContinue };
 namespace A0xa30a2e76 {
 struct TransmitterData {
     uint8_t unk00[0x34];
-    ObjectRefHandle unk34;
+    ObjectRefHandle hRepeaterSource;
     uint8_t unk38[0x06];
-    bool bDetected;
+    bool bPlayerDetected;
 };
 
 struct RangeInfo {
     uint8_t unk00[0x3c];
-    bool bDetected;
+    bool BestInOuterRadius;
 };
 
 struct ReceiverSlot {
     uint8_t unk00[0x20];
-    uint32_t unk20;
+    uint32_t LastTransParent;
     uint8_t unk24[0x0c];
-    uint32_t unk30;
+    uint32_t fNextCheckCountdown;
 };
 
 struct ReceiverData {
     RangeInfo* UpdateRangeInfo(ObjectRefHandle ahTransRef, const RADIO_DATA& arRadioData, ObjectRefHandle ahSource, ReceiverSlot* apSlot); // UpdateRangeInfo
 
-    BSTHashMap<ObjectRefHandle, ReceiverSlot*, BSTDefaultScatterTable> map;
+    BSTHashMap<ObjectRefHandle, ReceiverSlot*, BSTDefaultScatterTable> RangeMap;
 };
 
 void AddDetectedTransmitter(TransmitterData* apTransData); // AddDetectedTransmitter
@@ -3297,16 +3297,16 @@ BSContainer::ForEachResult TransmitterVisitor::RadioManager_lambda_a048067f_oper
             bhasData = sptransRef->GetTransmitterData(radioData);
     }
     if (bhasData) {
-        float ffrequency = radioData.fFrequency;
+        float ffrequency = radioData.fRadioStation;
         if (ffrequency >= BGSAudio::QPipboyRadioMinFrequency() && !(ffrequency > BGSAudio::QPipboyRadioMaxFrequency())) {
             A0xa30a2e76::ReceiverData* preceiver = pPipboyReceiver;
             A0xa30a2e76::ReceiverSlot* pslot = 0;
-            if (preceiver->map.GetAt(ahTransRef, pslot)) {
-                pslot->unk30 = 0;
-                pslot->unk20 = 0;
+            if (preceiver->RangeMap.GetAt(ahTransRef, pslot)) {
+                pslot->fNextCheckCountdown = 0;
+                pslot->LastTransParent = 0;
             }
-            if (pPipboyReceiver->UpdateRangeInfo(ahTransRef, radioData, apTransData->unk34, pslot)->bDetected) {
-                apTransData->bDetected = true;
+            if (pPipboyReceiver->UpdateRangeInfo(ahTransRef, radioData, apTransData->hRepeaterSource, pslot)->BestInOuterRadius) {
+                apTransData->bPlayerDetected = true;
                 A0xa30a2e76::AddDetectedTransmitter(apTransData);
             }
         }
@@ -3444,13 +3444,13 @@ class BSPathingRequest
 {
 public:
     virtual ~BSPathingRequest();
-    __forceinline long IncRef() { return _InterlockedIncrement(&refCount); }
-    __forceinline long DecRef() { return _InterlockedDecrement(&refCount); }
+    __forceinline long IncRef() { return _InterlockedIncrement(&uiRefCount); }
+    __forceinline long DecRef() { return _InterlockedDecrement(&uiRefCount); }
     __forceinline void DeleteThis() { delete this; }
     void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
-    long refCount;
+    long uiRefCount;
     BSPathingStart Start;
     BSPathingGoal Goal;
     unsigned char pad98[0x28];
@@ -3494,8 +3494,8 @@ public:
     void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
-    PathingMessageArray messages;
-    BSSpinLock messagesLock;
+    PathingMessageArray MessagesA;
+    BSSpinLock MessagesALock;
 };
 
 class BSPathManager
@@ -3723,7 +3723,7 @@ public:
 class BSActorPathingMessage
 {
 public:
-    uint32_t eType;
+    uint32_t msgType;
     uint32_t pad04;
     BSTSmartPointer<BSPathingRequest> spRequest;
     BSTSmartPointer<BSPathingSolution> spSolution;
@@ -3737,16 +3737,16 @@ struct RangeInfo
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    BSTSmartPointer<BSActorPathingMessageQueue> spQueue;
+    BSTSmartPointer<BSActorPathingMessageQueue> spPathMessageQueue;
     uint64_t unk20;
-    float fDistance;
+    float LastRange;
     float fSignalLevel;
-    float fTimer;
+    float fNextCheckCountdown;
     uint32_t BestRange;
     uint32_t BestSignalLevel;
     uint16_t unk3c;
-    bool bInRange;
-    bool bPrevInRange;
+    bool bInOuterRadius;
+    bool CurrentInteriorCanReceive;
 };
 
 float CalcSignalLevel(float afDistance, float afMinRange, float afMaxRange);
@@ -3755,14 +3755,14 @@ float CalcSignalLevel(float afDistance, float afMinRange, float afMaxRange);
 bool CheckForDeferredTeleportDoorDistanceResults(const ReceiverData* const apReceiverDataC, const RADIO_DATA& arRadioData, RangeInfo* apCurrRange)
 {
     bool bResult = false;
-    if (apCurrRange && apCurrRange->spQueue)
+    if (apCurrRange && apCurrRange->spPathMessageQueue)
     {
         BSActorPathingMessage resultMsg;
-        if (apCurrRange->spQueue->TryPop(resultMsg))
+        if (apCurrRange->spPathMessageQueue->TryPop(resultMsg))
         {
-            apCurrRange->fTimer = fRadioPathSearchInterval_uValue_str;
+            apCurrRange->fNextCheckCountdown = fRadioPathSearchInterval_uValue_str;
             BSTSmartPointer<BSPathingRequest> spRequest(resultMsg.spRequest);
-            if (resultMsg.eType == 0 && spRequest)
+            if (resultMsg.msgType == 0 && spRequest)
             {
                 float telpathdistance = spRequest->Path.ComputeLength();
                 if (apReceiverDataC == pPipboyReceiver)
@@ -3770,30 +3770,30 @@ bool CheckForDeferredTeleportDoorDistanceResults(const ReceiverData* const apRec
                     PipboyRadioManager* pMgr = pPlayer_2;
                     if (pMgr && pMgr->pHolder && (pMgr->pHolder->uiFlags & 1))
                     {
-                        if (apCurrRange->bPrevInRange && telpathdistance > arRadioData.fMaxWeakSignalRange)
+                        if (apCurrRange->CurrentInteriorCanReceive && telpathdistance > arRadioData.fMaxWeakSignalRange)
                         {
                             telpathdistance = arRadioData.fMaxWeakSignalRange - 1.0f;
                         }
-                        else if (!apCurrRange->bPrevInRange && !(telpathdistance > arRadioData.fMaxWeakSignalRange))
+                        else if (!apCurrRange->CurrentInteriorCanReceive && !(telpathdistance > arRadioData.fMaxWeakSignalRange))
                         {
                             telpathdistance = arRadioData.fMaxWeakSignalRange + 1.0f;
                         }
                     }
                 }
-                apCurrRange->fDistance = telpathdistance;
+                apCurrRange->LastRange = telpathdistance;
                 apCurrRange->fSignalLevel = CalcSignalLevel(telpathdistance, arRadioData.fMinWeakSignalRange, arRadioData.fMaxWeakSignalRange);
                 bResult = true;
-                apCurrRange->bInRange = !(telpathdistance > arRadioData.fMaxWeakSignalRange);
+                apCurrRange->bInOuterRadius = !(telpathdistance > arRadioData.fMaxWeakSignalRange);
             }
             else
             {
-                apCurrRange->fTimer *= fRadioPathSearchFailTimeMult_uValue_str;
+                apCurrRange->fNextCheckCountdown *= fRadioPathSearchFailTimeMult_uValue_str;
             }
 
             spRequest = 0;
             resultMsg.spRequest = 0;
             resultMsg.spSolution = 0;
-            apCurrRange->spQueue = 0;
+            apCurrRange->spPathMessageQueue = 0;
         }
     }
     return bResult;
@@ -4069,8 +4069,8 @@ public:
     template <class F>
     struct SetForEachConstShimFunctor
     {
-        BSContainer::ForEachResult operator()(const typename Traits::key_type& arKey) const { return (*pFunctor)(arKey); }
-        const F* pFunctor;
+        BSContainer::ForEachResult operator()(const typename Traits::key_type& arKey) const { return (*rFunctor)(arKey); }
+        const F* rFunctor;
     };
 
     template <class F>

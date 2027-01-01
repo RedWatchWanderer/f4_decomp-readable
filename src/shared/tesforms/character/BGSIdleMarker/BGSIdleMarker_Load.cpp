@@ -35,9 +35,9 @@ public:
     bool GetChunkData(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -138,9 +138,9 @@ public:
     static void AddCompileIndex(uint32_t& formID, TESFile* file);
 
     uint8_t pad08[0x14 - 0x08];
-    uint32_t m_formID;      // 14
+    uint32_t iFormID;      // 14
     uint8_t pad18[0x1a - 0x18];
-    uint8_t m_formType;     // 1a
+    uint8_t cFormType;     // 1a
     uint8_t pad1b[0x20 - 0x1b];
 };
 
@@ -232,8 +232,8 @@ class BGSIdleMarker : public TESBoundObject, public BGSKeywordForm, public TESMo
 public:
     virtual bool Load(TESFile* file);
 
-    TESForm* m_animArchType;    // d8 PNAM
-    TESForm* m_flavorAnim;      // e0 QNAM
+    TESForm* pAnimArchType;    // d8 PNAM
+    TESForm* pFlavorAnim;      // e0 QNAM
 };
 
 // src: symbol map (BGSIdleMarker::Load)
@@ -250,9 +250,9 @@ bool BGSIdleMarker::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -273,7 +273,7 @@ bool BGSIdleMarker::Load(TESFile* apFile)
             break;
         case CHUNK_IDLC: {
             FormTypeScope scope(0x62);
-            if (apFile->m_chunkSize == 1) {
+            if (apFile->m_actualChunkSize == 1) {
                 apFile->GetChunkData(&m_idleCount, sizeof(m_idleCount));
             } else {
                 uint32_t count = 0;
@@ -298,13 +298,13 @@ bool BGSIdleMarker::Load(TESFile* apFile)
         case CHUNK_PNAM: {
             uint32_t formID = 0;
             apFile->GetChunkData(&formID, sizeof(formID));
-            m_animArchType = (TESForm*)(uintptr_t)formID;
+            pAnimArchType = (TESForm*)(uintptr_t)formID;
             break;
         }
         case CHUNK_QNAM: {
             uint32_t formID = 0;
             apFile->GetChunkData(&formID, sizeof(formID));
-            m_flavorAnim = (TESForm*)(uintptr_t)formID;
+            pFlavorAnim = (TESForm*)(uintptr_t)formID;
             break;
         }
         case CHUNK_OBTE:

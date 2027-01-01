@@ -114,7 +114,7 @@ public:
     template <class Functor>
     void ForEachFormOfType(ENUM_FORM_ID aeType, Functor& arFunc)
     {
-        BSTArray<TESForm*>& rForms = m_aFormArrays[aeType];
+        BSTArray<TESForm*>& rForms = pFormArrayA[aeType];
         TESForm** ppIter = rForms.begin();
         TESForm** ppEnd = rForms.end();
         for (; ppIter != ppEnd; ++ppIter) {
@@ -126,7 +126,7 @@ public:
     }
 
     char unk00[0x68];
-    BSTArray<TESForm*> m_aFormArrays[kFormIDCount];
+    BSTArray<TESForm*> pFormArrayA[kFormIDCount];
 };
 
 template void TESDataHandler::ForEachFormOfType<ImageSpaceModifierFinder>(ENUM_FORM_ID, ImageSpaceModifierFinder&);

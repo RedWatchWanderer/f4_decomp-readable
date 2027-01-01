@@ -144,11 +144,11 @@ public:
     uint32_t saved;
 };
 // A handle to an object.  src: PC_PDB_2019 (class name BSPointerHandle); layout src: reasoned
-struct SceneHandle {
-    SceneHandle() : handle(0) {}
-    SceneHandle(const SceneHandle& other) : handle(other.handle) {}
-    SceneHandle& operator=(const SceneHandle& other) { handle = other.handle; return *this; }
-    uint32_t handle;
+struct BSPointerHandle_TESObjectREFR {
+    BSPointerHandle_TESObjectREFR() : iBits(0) {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& other) : iBits(other.iBits) {}
+    BSPointerHandle_TESObjectREFR& operator=(const BSPointerHandle_TESObjectREFR& other) { iBits = other.iBits; return *this; }
+    uint32_t iBits;
 };
 // A set of flag bits.  src: PC_PDB_2019 (class name); layout src: reasoned (one value of type T)
 template <class T, class Owner>
@@ -158,7 +158,7 @@ public:
     T m_uFlags;
 };
 // The empty handle.  src: reasoned
-extern const SceneHandle BSUntypedPointerHandle_21_5_hNull;
+extern const BSPointerHandle_TESObjectREFR BSUntypedPointerHandle_21_5_hNull;
 
 // A scene.  src: PC_PDB_2019 (class name); bases src: the game's vtables
 class TESQuest;
@@ -184,7 +184,7 @@ public:
     uint32_t iStartPhase;      // +D0
     float fRandomSceneTimer;        // +D4
     float fMaxREFDistanceCenter;     // +D8
-    SceneHandle hTargetRef;  // +DC
+    BSPointerHandle_TESObjectREFR hTargetRef;  // +DC
     bool bShouldNotRotateToTrack;         // +E0
 };
 
@@ -268,7 +268,7 @@ public:
 struct QUEST_DATA {
     float fQuestDelayTime;
     unsigned short usFlags;
-    signed char cPriority;
+    signed char ucPriority;
     unsigned char ucQuestType;
 };
 
@@ -324,7 +324,7 @@ public:
     QUEST_DATA data;
     unsigned int uiEventID;
     TESQuestRuntimeData kRuntimeData;
-    QueuedPromoteQuestTask* pStopWait;
+    QueuedPromoteQuestTask* spPromoteTask;
 };
 
 
@@ -567,7 +567,7 @@ void BGSScene::StartOrEndScene() {
     }
 
     if (pParentQuest) {
-        if (!pParentQuest->IsEnabled() || pParentQuest->IsStopping() || pParentQuest->pStopWait) {
+        if (!pParentQuest->IsEnabled() || pParentQuest->IsStopping() || pParentQuest->spPromoteTask) {
             SetSceneActive(false);
             return;
         }
@@ -1023,14 +1023,14 @@ public:
     BSPointerHandle<TESObjectREFR> hSpeaker;
     BSPointerHandle<TESObjectREFR> hLastSpeaker;
     BSInputEnableLayer* pInputLayer;
-    float fLookTimer;
-    float fOutofDialogueMenuTimer;
-    float uiUnknown30; // meaning unknown
-    float uiUnknown34; // meaning unknown
-    float uiUnknown38; // meaning unknown
+    float fReLookTimer;
+    float fNotInMenuTimer;
+    float fRestartMenuOnFocus; // meaning unknown
+    float fMenuStart; // meaning unknown
+    float fButtonShowTimer; // meaning unknown
     NiPoint3 CenterPoint;
-    unsigned uiUnknown48; // meaning unknown
-    bool uiUnknown4C; // meaning unknown
+    unsigned uiNumRefsInScene; // meaning unknown
+    bool bMenuOpen; // meaning unknown
 };
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager; // MenuTopicManager::pinstanceS
 
@@ -1067,7 +1067,7 @@ void BGSScene::EvaluateProgressionFlag(SCENE_PROGRESSION_TYPE aeType, bool abAct
                 hasDialogueFlag = BGSScene_QPlayerDialogueScene(pTemplateScene);
             else
                 hasDialogueFlag = (uiFlags & 0x20) != 0;
-            if (hasDialogueFlag && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->uiUnknown4C)
+            if (hasDialogueFlag && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen)
                 BSTSingletonSDMBase_pinstanceS_MenuTopicManager->SpeakerShutMenu(spspeaker, this, true);
         }
         break;
@@ -1154,13 +1154,13 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-  T *pObject;
-  explicit BSTSmartPointer(T *p) : pObject(p) {
+  T *pPtr;
+  explicit BSTSmartPointer(T *p) : pPtr(p) {
     if (p)
       _InterlockedIncrement(reinterpret_cast<long *>(&p->uiRefCount));
   }
   ~BSTSmartPointer() {
-    T *p = pObject;
+    T *p = pPtr;
     if (p && !_InterlockedDecrement(reinterpret_cast<long *>(&p->uiRefCount)))
       delete p;
   }
@@ -1274,7 +1274,7 @@ protected:
 
 public:
   struct StartSceneActionsOnEarlyExit {
-    BGSScene *scene;
+    BGSScene *pParentScene;
   };
   bool IsDialogueScene() const {
     if (pTemplateScene)
@@ -1295,7 +1295,7 @@ public:
 class PlayerCharacter : public TESObjectREFR {
 public:
   char playerState[0xd70 - sizeof(TESObjectREFR)];
-  BGSScene *pCurrentScene;
+  BGSScene *pAllowDialogueCameraScene;
   char holotapeState[0xe01 - 0xd78];
   unsigned char playerFlags;
   const BGSScene *QHoloTapeScene() const;
@@ -1307,7 +1307,7 @@ public:
   char topicState[0x4c];
   bool bMenuOpen;
   char dialogueState[5];
-  bool bClosing;
+  bool bLeaveMenuOpen;
   void SpeakerShutMenu(TESObjectREFR *, BGSScene *, bool);
 };
 extern PlayerCharacter *pPlayer_2;
@@ -1353,7 +1353,7 @@ void BGSScene::SetSceneActive(bool abFlag) {
     for (unsigned i = 0; i < PhasesA.size; ++i)
       PhasesA[i]->Revert(0);
     if (IsDialogueScene() && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen &&
-        !BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bClosing)
+        !BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bLeaveMenuOpen)
       BSTSingletonSDMBase_pinstanceS_MenuTopicManager->SpeakerShutMenu(0, this, true);
     AddorRemoveSceneOnActors(false);
     iCurrentActivePhase = ~0u;
@@ -1375,8 +1375,8 @@ void BGSScene::SetSceneActive(bool abFlag) {
     m_uFlags.SetBit(9, false);
     PlayerCharacter *player = pPlayer_2;
     if ((player->GetCurrentScene() ? player->GetCurrentScene()
-                                   : player->pCurrentScene) == this)
-      pPlayer_2->pCurrentScene = 0;
+                                   : player->pAllowDialogueCameraScene) == this)
+      pPlayer_2->pAllowDialogueCameraScene = 0;
     m_uFlags.SetBit(Stopping, false);
   } else if (!bactive && abFlag) {
     AddChange(0x80000000);
@@ -1512,12 +1512,12 @@ protected:
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
 public:
-    T* pObject;
-    explicit BSTSmartPointer(T* p) : pObject(p) {
+    T* pPtr;
+    explicit BSTSmartPointer(T* p) : pPtr(p) {
         if (p) _InterlockedIncrement(reinterpret_cast<long*>(&p->uiRefCount));
     }
     ~BSTSmartPointer() {
-        T* p = pObject;
+        T* p = pPtr;
         if (p && !_InterlockedDecrement(reinterpret_cast<long*>(&p->uiRefCount))) delete p;
     }
 };
@@ -1793,7 +1793,7 @@ public:
     TESQuest* pParentQuest;                                                 // a8
     BGSScene* pTemplateScene;                                               // b0
     unsigned int uiFlags;                                                   // b8
-    TESConditionItem* pRepeatConditions;                                                // c0  RepeatConditions (TESCondition)
+    TESConditionItem* RepeatConditions;                                                // c0  RepeatConditions (TESCondition)
     unsigned int iSpeakerID;                                                // c8
     unsigned int iCurrentActivePhase;                                       // cc
 };
@@ -2076,8 +2076,8 @@ public:
     ~BGSScenePhase();
     void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 
-    uint64_t uiUnknown00;   // meaning unknown
-    uint64_t uiUnknown08;   // meaning unknown
+    uint64_t StartConditions;   // meaning unknown
+    uint64_t CompletionConditions;   // meaning unknown
     uint64_t uiUnknown10;   // meaning unknown
 };
 
@@ -2124,15 +2124,15 @@ public:
     BSPointerHandle<TESObjectREFR> hSpeaker;
     BSPointerHandle<TESObjectREFR> hLastSpeaker;
     BSInputEnableLayer* pInputLayer;
-    float fLookTimer;
-    float fOutofDialogueMenuTimer;
-    float uiUnknown30; // meaning unknown
-    float uiUnknown34; // meaning unknown
-    float uiUnknown38; // meaning unknown
+    float fReLookTimer;
+    float fNotInMenuTimer;
+    float fRestartMenuOnFocus; // meaning unknown
+    float fMenuStart; // meaning unknown
+    float fButtonShowTimer; // meaning unknown
     NiPoint3 CenterPoint;
-    unsigned uiUnknown48; // meaning unknown
-    bool uiUnknown4C; // meaning unknown
-    bool uiUnknown4D; // meaning unknown
+    unsigned uiNumRefsInScene; // meaning unknown
+    bool bMenuOpen; // meaning unknown
+    bool bShutMenu; // meaning unknown
 };
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager; // MenuTopicManager::pinstanceS
 
@@ -2259,13 +2259,13 @@ public:
     NiPoint3 BulletAutoAim;   // +0x720
     NiPoint3 CachedVelocity;   // +0x72C
     BSTArray<BSPointerHandle<TESObjectREFR> > CurrentMapMarkers;   // +0x738
-    uint64_t uiUnknown750;
+    uint64_t VelocityArray_pBuffer;
     uint64_t uiUnknown758;
     uint64_t uiUnknown760;
     BSTArray<BSPointerHandle<Projectile> > RunesCast;   // +0x768
     BSTArray<TESImageSpaceModifier*> pAnimationImageSpaceModifierA;   // +0x780
     BSTArray<ImageSpaceModifierInstanceForm*> pAnimationImageSpaceInstanceA;   // +0x798
-    uint64_t uiUnknown7B0;
+    uint64_t PlayerLights_pBuffer;
     uint64_t uiUnknown7B8;
     uint64_t uiUnknown7C0;
     BSSimpleList<TESQuestStageItem*> listQuestLog;   // +0x7C8
@@ -2317,7 +2317,7 @@ public:
     PLAYER_ACTION eMostRecentAction;   // +0xB18
     BSPointerHandle<Actor> hActorDoingPlayerCommand;   // +0xB1C
     BSTValueEventSource<PlayerCommandTypeEvent> PlayerCurrentCommandType;   // +0xB20
-    uint64_t uiUnknownB38;
+    uint64_t GrabSpringA_pBuffer;
     uint64_t uiUnknownB40;
     uint64_t uiUnknownB48;
     NiPoint3 GrabUserRotation;   // +0xB50
@@ -2326,7 +2326,7 @@ public:
     float fGrabDistance;   // +0xB64
     unsigned int uiSecondsToSleepPerUpdate;   // +0xB68
     unsigned int uiSleepSeconds;   // +0xB6C
-    uint64_t uiUnknownB70;
+    uint64_t sp1stPersonBipedAnim;
     NiPointer<NiNode> sp1stPerson3D;   // +0xB78
     NiAVObject* p1stPersonTorso;   // +0xB80
     NiAVObject* p1stPersonEye;   // +0xB88
@@ -2384,39 +2384,39 @@ public:
     DEFAULT_OBJECT aeAnimationObjectAction;   // +0xCE4
     GrabbingType eGrabType;   // +0xCE8
     BSPointerHandle<Actor> hAssumedIdentity;   // +0xCEC
-    bool bIsAMurderer;   // +0xCF0 (name reasoned: SetIsAMurderer sets it)
-    uint8_t ucUnknownCF1;
+    bool cMurder;   // +0xCF0 (name reasoned: SetIsAMurderer sets it)
+    uint8_t _PerkCount;
     uint16_t usUnknownCF2;
     uint32_t uiUnknownCF4;
-    uint64_t uiUnknownCF8;
-    uint64_t uiUnknownD00;
-    uint64_t uiUnknownD08;
-    uint64_t uiUnknownD10;
-    uint64_t uiUnknownD18;
-    uint64_t uiUnknownD20;
-    uint64_t uiUnknownD28;
-    uint64_t uiUnknownD30;
+    uint64_t pResistArrestCrime;
+    uint64_t pTintingData;
+    uint64_t pComplexion;
+    uint64_t pCharGenRace;
+    uint64_t pCurrentAlchemyEffect;
+    uint64_t pCurrentTemperingInventoryItem;
+    uint64_t pCommandTarget;
+    uint64_t pWalkThroughDoor;
     uint64_t uiUnknownD38;
-    uint64_t uiUnknownD40;
+    uint64_t pStimpakTarget;
     float fVATSCriticalCharge;   // +0xD48 (name reasoned: SetVATSCriticalCharge stores it)
     unsigned int uiVATSCriticalCount;   // +0xD4C (name reasoned: SetVATSCriticalCount stores it)
     uint64_t uiUnknownD50;
     uint64_t uiUnknownD58;
     uint64_t uiUnknownD60;
     uint64_t uiUnknownD68;
-    uint64_t uiUnknownD70;
+    uint64_t pAllowDialogueCameraScene;
     uint64_t uiUnknownD78;
-    uint64_t uiUnknownD80;
+    uint64_t pWeaponAmmoRef;
     uint64_t uiUnknownD88;
     BSPointerHandle<TESObjectREFR> hLastUsedPowerArmor;   // +0xD90 (name reasoned: SetLastUsedPowerArmor and RemoveLastUsedPowerArmor store it)
     uint32_t uiUnknownD94;
-    uint64_t uiUnknownD98;
-    uint64_t uiUnknownDA0;
-    uint64_t uiUnknownDA8;
-    uint64_t uiUnknownDB0;
+    uint64_t pLastUsedPowerArmorMarkerPath;
+    uint64_t pLastUsedThrownWeapon;
+    uint64_t hPowerArmorInteriorSoundHandle;
+    uint64_t LockedTerminalsA_pBuffer;
     uint64_t uiUnknownDB8;
     uint64_t uiUnknownDC0;
-    uint64_t uiUnknownDC8;
+    uint64_t BoneMapping1stTo3rdA_pBuffer;
     uint64_t uiUnknownDD0;
     uint64_t uiUnknownDD8;
     uint64_t uiUnknownDE0;
@@ -2492,7 +2492,7 @@ void BGSScene::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             NiPointer<TESObjectREFR> spspeaker;
             RefManager::GetSmartPointer(BSPointerHandle<TESObjectREFR>(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hSpeaker), spspeaker);
             if (spspeaker && spspeaker->UnknownVirtual2E0() == this)
-                BSTSingletonSDMBase_pinstanceS_MenuTopicManager->uiUnknown4D = true;
+                BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bShutMenu = true;
             pPlayer_2->ucUnknownE00 &= ~0x40;
         }
     }
@@ -2640,7 +2640,7 @@ public:
     uint64_t unk40;                                 // 40
     uint32_t uiNumRefsInScene;                                 // 48
     uint8_t bMenuOpen;                                  // 4c
-    bool bPlayerWalkedAway;                         // 4d
+    bool bShutMenu;                         // 4d
 };
 
 // src: PC_PDB_2019 (PlayerCharacter)
@@ -2716,7 +2716,7 @@ void BGSScene::SetPlayerWalkAway(bool abFlag)
         MenuTopicManager* pManager = BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
         BSScopedHandleRef<TESObjectREFR> spref(LookupRefByHandle(pManager->GetSpeaker()));
         if (spref && spref->GetCurrentScene() == this)
-            BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bPlayerWalkedAway = true;
+            BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bShutMenu = true;
         pPlayer_2->GetStateFlagsE00() &= ~0x40;
     } else {
         // A scene the player may not walk away from never keeps the walk-away flag.
@@ -2772,21 +2772,21 @@ private:
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {};
 
-struct SmartPtr {
-    SmartPtr() : object(nullptr) {}
-    TESObjectREFR* object;
+struct NiPointer_TESObjectREFR {
+    NiPointer_TESObjectREFR() : m_pObject(nullptr) {}
+    TESObjectREFR* m_pObject;
 };
 
-bool ResolveHandle(const uint32_t* handle, SmartPtr& reference);
+bool ResolveHandle(const uint32_t* handle, NiPointer_TESObjectREFR& reference);
 
 template <class T>
 class NiPointer {
 public:
     explicit NiPointer(const BSPointerHandle<T>& handle)
     {
-        SmartPtr reference;
+        NiPointer_TESObjectREFR reference;
         ResolveHandle(handle.GetHandle(), reference);
-        ptr = reference.object;
+        ptr = reference.m_pObject;
     }
     ~NiPointer()
     {
@@ -3044,10 +3044,10 @@ public:
     virtual void StartAction();
     virtual void EndAction(BGSScene* apScene) throw();
 
-    unsigned int uiActorID;      // 0x08
-    unsigned short usStartPhase; // 0x0c
-    unsigned short usEndPhase;   // 0x0e
-    unsigned int uiFlags;        // 0x10
+    unsigned int iActorID;      // 0x08
+    unsigned short iStartPhase; // 0x0c
+    unsigned short iEndPhase;   // 0x0e
+    unsigned int iFlags;        // 0x10
     bool bActive : 1;            // 0x14
     bool bActionComplete : 1;
 };
@@ -3087,8 +3087,8 @@ public:
     {
         BSContainer::ForEachResult operator()(BGSSceneAction* apAction);
 
-        BGSScene* pScene;              // 0x00
-        TESObjectREFR* pActorRef;      // 0x08
+        BGSScene* pParentScene;              // 0x00
+        TESObjectREFR* pRef;      // 0x08
         BGSSceneAction::SCENE_ACTION_TYPE eType;   // 0x10
     };
 };
@@ -3101,11 +3101,11 @@ BSContainer::ForEachResult BGSScene::SetCurrentActionCompleteFunctor::operator()
     bool bContinue = true;
     if (apAction)
     {
-        TESQuest* pQuest = pScene->pParentQuest;
-        NiPointer<TESObjectREFR> spRef = GetHandleReference(pQuest->GetAliasedRef(apAction->uiActorID));
+        TESQuest* pQuest = pParentScene->pParentQuest;
+        NiPointer<TESObjectREFR> spRef = GetHandleReference(pQuest->GetAliasedRef(apAction->iActorID));
         if (spRef)
         {
-            if (spRef == pActorRef && apAction->bActive && apAction->GetActionType() == eType)
+            if (spRef == pRef && apAction->bActive && apAction->GetActionType() == eType)
             {
                 if (!apAction->QIsLooping())
                 {
@@ -3130,12 +3130,12 @@ BSContainer::ForEachResult BGSScene::SetCurrentActionCompleteFunctor::operator()
                     else if (apAction->GetActionType() == BGSSceneAction::SCENE_ACTION_NPC_RESPONSE_DIALOGUE)
                         pActionTopic = static_cast<BGSSceneActionNPCResponseDialogue*>(apAction)->pNPCTopic;
                     else
-                        apAction->EndAction(pScene);
+                        apAction->EndAction(pParentScene);
 
                     if (pSpeakingTopic && (pSpeakingTopic == pActionTopic
                         || (apAction->GetActionType() == BGSSceneAction::SCENE_ACTION_DIALOGUE && pActor
                             && pActor->pCurrentProcess && pActor->pCurrentProcess->GetSkippingRestofGreeting())))
-                        apAction->EndAction(pScene);
+                        apAction->EndAction(pParentScene);
                 }
                 bContinue = false;
             }
@@ -3188,13 +3188,13 @@ public:
     ExtraDataList* spExtraList;
 };
 struct BSNonReentrantSpinLock {
-    volatile long lock;
+    volatile long uiLock;
     bool TryLock() {
-        bool acquired = _InterlockedCompareExchange(&lock, 1, 0) == 0;
+        bool acquired = _InterlockedCompareExchange(&uiLock, 1, 0) == 0;
         if (acquired) _mm_mfence();
         return acquired;
     }
-    void Unlock() { _mm_mfence(); _InterlockedExchange(&lock, 0); }
+    void Unlock() { _mm_mfence(); _InterlockedExchange(&uiLock, 0); }
 };
 class Actor : public TESObjectREFR {
 public:
@@ -3205,18 +3205,18 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    if (ptr)
-      ptr->DecRef();
+    if (m_pObject)
+      m_pObject->DecRef();
   }
   void Set(T *value) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->DecRef();
     }
@@ -3243,12 +3243,12 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 struct AliasReference : NiPointer<TESObjectREFR> {
@@ -3310,40 +3310,40 @@ BSContainer::ForEachResult BGSScene::AddorRemoveSceneOnActorsFunctor::operator()
     if (auiAliasID != ~0u) {
         const unsigned& aliasID = auiAliasID;
         AliasReference spref(pScene->GetParentQuest()->GetAliasedRef(aliasID));
-        if (spref.ptr) {
-            Actor* actor = spref.ptr->formType == 0x41 ? static_cast<Actor*>(spref.ptr) : 0;
+        if (spref.m_pObject) {
+            Actor* actor = spref.m_pObject->formType == 0x41 ? static_cast<Actor*>(spref.m_pObject) : 0;
             if (!actor || actor->AddingToOrRemovingFromScene.TryLock()) {
                 if (bAdd) {
                     BGSScene* pplayerScene = pPlayer_2->Dispatch()->GetCurrentScene(pPlayer_2);
                     if (pplayerScene && pplayerScene->dialogueScene() &&
-                        (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->active || PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12)) && !pScene->ignoresAction(spref.ptr))
-                        BGSScene_EvaluateOutsideActorAction(pScene, spref.ptr, ACTOR_ACTION_PLAYER_DIALOGUE, false);
-                    if (actor && Actor_GetCurrentProcessType(actor) == 0 && actor->Dispatch()->IsInCombat(actor) && !pScene->ignoresAction(spref.ptr))
-                        BGSScene_EvaluateOutsideActorAction(pScene, spref.ptr, ACTOR_ACTION_COMBAT, false);
+                        (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->active || PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12)) && !pScene->ignoresAction(spref.m_pObject))
+                        BGSScene_EvaluateOutsideActorAction(pScene, spref.m_pObject, ACTOR_ACTION_PLAYER_DIALOGUE, false);
+                    if (actor && Actor_GetCurrentProcessType(actor) == 0 && actor->Dispatch()->IsInCombat(actor) && !pScene->ignoresAction(spref.m_pObject))
+                        BGSScene_EvaluateOutsideActorAction(pScene, spref.m_pObject, ACTOR_ACTION_COMBAT, false);
                     if (pScene->flag(0) && !pScene->flag(2)) {
-                        if (ExtraDataList_HasExtra(spref.ptr->spExtraList, 100))
+                        if (ExtraDataList_HasExtra(spref.m_pObject->spExtraList, 100))
                             pScene->uiFlags |= 0x100;
-                        BGSScene* pcurrent = spref.ptr->Dispatch()->GetCurrentScene(spref.ptr);
+                        BGSScene* pcurrent = spref.m_pObject->Dispatch()->GetCurrentScene(spref.m_pObject);
                         bool ignore = false;
-                        if (pcurrent && pcurrent->ignoresAction(spref.ptr)) ignore = true;
+                        if (pcurrent && pcurrent->ignoresAction(spref.m_pObject)) ignore = true;
                         if (!pcurrent || pcurrent->flag(2) || !pcurrent->flag(0) || pcurrent->flag(4) ||
-                            (ignore && !pScene->ignoresAction(spref.ptr))) {
-                            spref.ptr->Dispatch()->SetCurrentScene(spref.ptr, pScene);
+                            (ignore && !pScene->ignoresAction(spref.m_pObject))) {
+                            spref.m_pObject->Dispatch()->SetCurrentScene(spref.m_pObject, pScene);
                             if (actor && actor->pCurrentProcess)
                                 AIProcess_SetReturnFaceTimer(actor->pCurrentProcess, 0.0f);
                         }
                         if (actor && pScene->dialogueScene())
                             Actor_StopMoving(actor, 1.0f);
                     }
-                } else if (spref.ptr->Dispatch()->GetCurrentScene(spref.ptr) == pScene) {
+                } else if (spref.m_pObject->Dispatch()->GetCurrentScene(spref.m_pObject) == pScene) {
                     if (pScene->dialogueScene() && actor && actor->pCurrentProcess) {
                         AIProcess_SetReturnFaceTimer(actor->pCurrentProcess, 20.0f);
                         AIProcess_SetPickNewIdle(actor->pCurrentProcess, true);
                         AIProcess_SetupSpecialIdle(actor->pCurrentProcess, *actor, 90, 0, true, 0);
                         AIProcess_SetSoundOutPutModel(actor->pCurrentProcess, 0);
                     }
-                    if (!actor) spref.ptr->Dispatch()->StopCurrentDialogue(spref.ptr, false);
-                    spref.ptr->Dispatch()->SetCurrentScene(spref.ptr, 0);
+                    if (!actor) spref.m_pObject->Dispatch()->StopCurrentDialogue(spref.m_pObject, false);
+                    spref.m_pObject->Dispatch()->SetCurrentScene(spref.m_pObject, 0);
                 }
                 if (actor) actor->AddingToOrRemovingFromScene.Unlock();
             }
@@ -3446,7 +3446,7 @@ public:
     BSTArray<BGSScenePhase*, BSTArrayHeapAllocator> PhasesA;
     BSTArray<unsigned int, BSTArrayHeapAllocator> ActorsA;
     BSTArray<unsigned int, BSTArrayHeapAllocator> ActorFlagsA;
-    BSTArray<unsigned int, BSTArrayHeapAllocator> ActorBehaviorFlagsA;
+    BSTArray<unsigned int, BSTArrayHeapAllocator> ActorProgressionFlagsA;
     BSTArray<BGSSceneAction*, BSTArrayHeapAllocator> ActionsA;
     TESQuest* pParentQuest;
 };
@@ -3775,10 +3775,10 @@ struct RefRelease
     TESObjectREFR* ref;
 };
 
-struct GroupRequest
+struct BGSScene_CanActorsRunSceneFunctor
 {
-    BGSScene* owner;
-    bool   result;
+    BGSScene* pScene;
+    bool   bCanRun;
 };
 
 void*  TESQuest_GetAliasedRef(void* members, uint32_t* handleOut, uint32_t handle);
@@ -3815,43 +3815,43 @@ static inline bool GroupFlag5(BGSScene* group)
     return (bool)((group->uiFlags >> 5) & 1);
 }
 
-int BGSScene_CanActorsRunSceneFunctor_operator_call(GroupRequest* request, uint32_t auiAliasID)
+int BGSScene_CanActorsRunSceneFunctor_operator_call(BGSScene_CanActorsRunSceneFunctor* request, uint32_t auiAliasID)
 {
-    if (auiAliasID != 0xffffffff && request->owner) {
+    if (auiAliasID != 0xffffffff && request->pScene) {
         uint32_t handleCopy;
-        void* refHandle = TESQuest_GetAliasedRef(request->owner->pParentQuest, &handleCopy, auiAliasID);
+        void* refHandle = TESQuest_GetAliasedRef(request->pScene->pParentQuest, &handleCopy, auiAliasID);
         TESObjectREFR* spref = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(refHandle, &spref);
         TESObjectREFR* ref = spref;
         if (ref) {
             RefRelease release(ref);
             BGSScene* pactorscene = ref->GetCurrentScene();
-            if (pactorscene != request->owner) {
+            if (pactorscene != request->pScene) {
                 TESObjectREFR* actor = ref->formType == 0x41 ? ref : 0;
                 if (pactorscene) {
                     if (!(pactorscene->m_uFlags & 1)) {
                         ref->SetCurrentScene(0);
                         pactorscene = 0;
-                    } else if (GroupFlag5(request->owner)) {
+                    } else if (GroupFlag5(request->pScene)) {
                         int index = BGSScene_GetReferencesSceneID(pactorscene, ref);
                         if (index != -1)
                             BGSScene_EvaluateProgressionFlag(pactorscene, BGSScene_GetSceneProgressionType(pactorscene, index, ACTOR_ACTION_PLAYER_DIALOGUE), 0, ACTOR_ACTION_PLAYER_DIALOGUE);
                     }
                 }
                 if (actor && (actor->IsDead(true) || (actor->actorFlags & 0x1e0000) == 0x80000)) {
-                    BGSScene* owner = request->owner;
+                    BGSScene* owner = request->pScene;
                     int index = BGSScene_GetReferencesSceneID(owner, actor);
                     if (index != -1)
                         BGSScene_EvaluateProgressionFlag(owner, BGSScene_GetSceneProgressionType(owner, index, ACTOR_ACTION_DEATH), 0, ACTOR_ACTION_DEATH);
                 }
-                if (!(request->owner->m_uFlags & 1)) {
-                    request->result = false;
+                if (!(request->pScene->m_uFlags & 1)) {
+                    request->bCanRun = false;
                 } else if (pactorscene) {
                     int index = BGSScene_GetReferencesSceneID(pactorscene, actor);
                     GroupMember* member = TESQuest_GetAlias_uint(pactorscene->pParentQuest, index);
                     if (IsLocked(member) || BGSScene_GetSceneActorFlagValue(pactorscene, index, SAF_OPTIONAL)
                         || GroupFlag5(pactorscene) || !(bool)((pactorscene->uiFlags >> 4) & 1)) {
-                        request->result = false;
+                        request->bCanRun = false;
                     } else {
                         if (actor) {
                             actor->ClearGroupState();
@@ -3862,7 +3862,7 @@ int BGSScene_CanActorsRunSceneFunctor_operator_call(GroupRequest* request, uint3
                     }
                 }
                 bool join;
-                if (request->result) {
+                if (request->bCanRun) {
                     join = false;
                 } else if (actor && actor == TESObjectREFR_pPlayerRefr) {
                     join = true;
@@ -3877,7 +3877,7 @@ int BGSScene_CanActorsRunSceneFunctor_operator_call(GroupRequest* request, uint3
                             join = true;
                     }
                     if (!join) {
-                        BGSScene* owner = request->owner;
+                        BGSScene* owner = request->pScene;
                         int index = BGSScene_GetReferencesSceneID(owner, ref);
                         GroupMember* member = TESQuest_GetAlias_uint(owner->pParentQuest, index);
                         if (IsLocked(member) || BGSScene_GetSceneActorFlagValue(owner, index, SAF_OPTIONAL))
@@ -3890,24 +3890,24 @@ int BGSScene_CanActorsRunSceneFunctor_operator_call(GroupRequest* request, uint3
                         bool flag5 = parent ? BGSScene_QPlayerDialogueScene(parent) : (bool)((pactorscene->uiFlags >> 5) & 1);
                         if (flag5 && GroupFlag6(pactorscene, parent)) {
                             pactorscene->m_uFlags |= 0x400004;
-                        } else if (request->owner != PlayerCharacter_QHoloTapeScene(pPlayer_2)
+                        } else if (request->pScene != PlayerCharacter_QHoloTapeScene(pPlayer_2)
                                    && pactorscene != PlayerCharacter_QHoloTapeScene(pPlayer_2)) {
                             pactorscene->m_uFlags |= 0x100000;
                         }
                         actor->SetCurrentScene(0);
                     }
-                    request->result = true;
-                } else if (GroupFlag5(request->owner) && actor && Actor_GetProcessLevel(actor)) {
-                    BGSScene* owner = request->owner;
+                    request->bCanRun = true;
+                } else if (GroupFlag5(request->pScene) && actor && Actor_GetProcessLevel(actor)) {
+                    BGSScene* owner = request->pScene;
                     int index = BGSScene_GetReferencesSceneID(owner, ref);
                     GroupMember* member = TESQuest_GetAlias_uint(owner->pParentQuest, index);
                     if (!IsLocked(member) && !BGSScene_GetSceneActorFlagValue(owner, index, SAF_OPTIONAL))
-                        request->result = false;
+                        request->bCanRun = false;
                 }
             }
         }
     }
-    return request->result != 0;
+    return request->bCanRun != 0;
 }
 }   // namespace ns_BGSScene_CanActorsRunSceneFunctor_operator_call
 
@@ -4752,8 +4752,8 @@ public:
 class TESPackage : public TESForm
 {
 public:
-    uint32_t uiPackFlags;           // 20
-    uint8_t cPackageType;           // 24
+    uint32_t PackData_iPackFlags;           // 20
+    uint8_t PackData_cPackType;           // 24
 };
 
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
@@ -4863,7 +4863,7 @@ bool GetSceneActorsInObserveCombat(BGSScene* apScene)
                     if (pActor && pActor->pCurrentProcess) {
                         // Package type 0x18 is the observe-combat package.
                         TESPackage* pPackage = pActor->pCurrentProcess->GetPackageThatIsRunning();
-                        if (pPackage && pPackage->cPackageType == 0x18)
+                        if (pPackage && pPackage->PackData_cPackType == 0x18)
                             bObserving = true;
                     }
                 }

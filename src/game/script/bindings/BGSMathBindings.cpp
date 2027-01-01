@@ -101,10 +101,10 @@ struct ScriptType
     }
 };
 
-struct ScriptParameter
+struct BSTTuple_BSFixedString_BSScript_TypeInfo
 {
-    const char* name;
-    ScriptType type;
+    const char* First;
+    ScriptType Second;
 };
 
 typedef void (*NativeCallback)();
@@ -118,7 +118,7 @@ struct NativeFunction
     const char* scriptClass;
     const char* stateName;
     ScriptType returnType;
-    ScriptParameter* parameters;
+    BSTTuple_BSFixedString_BSScript_TypeInfo* parameters;
     uint16_t parameterCount;
     uint16_t parameterCapacity;
     uint32_t parameterFlags;
@@ -195,7 +195,7 @@ inline NativeFunction* ConstructFunction1(NativeFunction* function, const char* 
     AllocationContext context;
     context.Enter(0x12);
     function->returnType = ScriptType(result);
-    function->parameters[0].type = ScriptType(first);
+    function->parameters[0].Second = ScriptType(first);
     context.Leave();
     return function;
 }
@@ -210,8 +210,8 @@ inline NativeFunction* ConstructFunction2(NativeFunction* function, const char* 
     AllocationContext context;
     context.Enter(0x12);
     function->returnType = ScriptType(result);
-    function->parameters[0].type = ScriptType(first);
-    function->parameters[1].type = ScriptType(second);
+    function->parameters[0].Second = ScriptType(first);
+    function->parameters[1].Second = ScriptType(second);
     context.Leave();
     return function;
 }
@@ -345,17 +345,17 @@ struct AllocationContextScope
 struct NativeFloatFunction
 {
     void** dispatch;
-    uint32_t references;
-    const char* name;
-    const char* scriptClass;
-    const char* stateName;
-    TypeInfo returnType;
-    ScriptParameter* parameters;
+    uint32_t uiRefCount;
+    const char* sName;
+    const char* sObjName;
+    const char* sStateName;
+    TypeInfo kRetType;
+    ScriptParameter* kDescTable_pEntries;
     uint32_t parameterCount;
     uint32_t parameterCapacity;
     uint32_t flags;
-    uint32_t callFlags;
-    const char* documentation;
+    uint32_t uiUserFlags;
+    const char* sDocString;
     StaticFloatCallback callback;
 
     NativeFloatFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_int_float_ctor(const char* name, const char* scriptClass, StaticFloatCallback function);
@@ -370,8 +370,8 @@ NativeFloatFunction* NativeFloatFunction::BSScript_NativeFunction1_BSScript_Stat
 
     AllocationContextScope scope;
     scope.Enter(0x12);
-    returnType = TypeInfo(TypeInfo::kInteger);
-    parameters[0].type = TypeInfo(TypeInfo::kFloat);
+    kRetType = TypeInfo(TypeInfo::kInteger);
+    kDescTable_pEntries[0].type = TypeInfo(TypeInfo::kFloat);
     scope.Leave();
     return this;
 }
@@ -407,7 +407,7 @@ struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
-	TypeInfo kReturn;
+	TypeInfo kRetType;
 	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
@@ -420,7 +420,7 @@ NativeFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_
 	apThis->vptr = BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_vftable;
 	{
 		ContextScope kScope(0x12);
-		apThis->kReturn = TypeInfo(4);
+		apThis->kRetType = TypeInfo(4);
 		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(4);
 	}
@@ -458,7 +458,7 @@ struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
-	TypeInfo kReturn;
+	TypeInfo kRetType;
 	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
@@ -471,7 +471,7 @@ NativeFunction* BSScript_NativeFunction2_ctor_BGSMathBindings(NativeFunction* ap
 	apThis->vptr = BSScript_NativeFunction2_vftable_StaticFunctionTag_float;
 	{
 		ContextScope kScope(0x12);
-		apThis->kReturn = TypeInfo(4);
+		apThis->kRetType = TypeInfo(4);
 		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(4);
 		kArray[1].kType = TypeInfo(4);
@@ -567,13 +567,13 @@ struct TypeFields {
 };
 
 union TypeInfo {
-    uint64_t bits;
+    uint64_t uData;
     TypeFields fields;
 };
 
 struct Variable {
-    TypeInfo type;
-    uint64_t value;
+    TypeInfo VarType;
+    uint64_t uiValue;
 };
 
 extern uint32_t BSScript_TypeInfo_GetRawType(const TypeInfo* info);
@@ -595,21 +595,21 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_int_float(
     TypeInfo info = {};
     info.fields.rawType = 3;
     Variable local;
-    local.type = info;
-    (&local.value)[0] = 0;
+    local.VarType = info;
+    (&local.uiValue)[0] = 0;
 
     uint64_t packed;
-    if (BSScript_TypeInfo_GetRawType(&local.type) == BSScript::TypeInfo_RawType::INT)
+    if (BSScript_TypeInfo_GetRawType(&local.VarType) == BSScript::TypeInfo_RawType::INT)
         packed = (uint32_t)result;
     else
-        packed = local.value;
+        packed = local.uiValue;
 
-    uint64_t oldType = arRetValue->type.bits;
-    arRetValue->type.bits = local.type.bits;
-    uint64_t oldValue = arRetValue->value;
-    local.type.bits = oldType;
-    local.value = oldValue;
-    arRetValue->value = packed;
+    uint64_t oldType = arRetValue->VarType.uData;
+    arRetValue->VarType.uData = local.VarType.uData;
+    uint64_t oldValue = arRetValue->uiValue;
+    local.VarType.uData = oldType;
+    local.uiValue = oldValue;
+    arRetValue->uiValue = packed;
     BSScript_Variable_Cleanup((Variable*)&local);
 
     return true;
@@ -619,45 +619,45 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_int_float(
 // @f4 0x1413d6300  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_BSScript_StaticFunctionTag_int_float_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction1_BSScript_StaticFunctionTag_int_float {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction1_BSScript_StaticFunctionTag_int_float_HasStub(Attached12ed* self)
+bool BSScript_NativeFunction1_BSScript_StaticFunctionTag_int_float_HasStub(BSScript_NativeFunction1_BSScript_StaticFunctionTag_int_float* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction1_BSScript_StaticFunctionTag_int_float_HasStub
 
 // @f4 0x1413d6310  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_HasStub(Attached12ed* self)
+bool BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_HasStub(BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_HasStub
 
 // @f4 0x1413d6320  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_HasStub_StaticFunctionTag_float {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction2 {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction2_HasStub_StaticFunctionTag_float(Attached12ed* self)
+bool BSScript_NativeFunction2_HasStub_StaticFunctionTag_float(BSScript_NativeFunction2* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction2_HasStub_StaticFunctionTag_float
 
@@ -672,13 +672,13 @@ namespace BSScript {
 // A script value: its raw type, then the value.  src: modding community (CommonLibF4 BSScript::Variable layout)
 class Variable {
 public:
-    uint64_t type;
+    uint64_t VarType;
     union {
         int32_t i;
         uint32_t u;
         float f;
         uint64_t raw;
-    } value;
+    } uiValue;
 };
 
 class IVirtualMachine;
@@ -686,14 +686,14 @@ class Stack;
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
+    Stack* rkParent;
+    StackFrame* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
+    uint32_t uiIP;
+    uint64_t kSelf_VarType;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 // A native Papyrus function with 1 argument.  src: RTTI (BSScript::NativeFunction1<Base, R, A1>)
@@ -707,15 +707,15 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    Callback callback;
+    uint64_t sDocString;
+    Callback pStub;
 };
 
 }  // namespace BSScript
@@ -726,7 +726,7 @@ uint32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* variable);
 
 inline float UnpackFloat(BSScript::Variable* variable)
 {
-    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::FLOAT ? variable->value.f : 0.0f;
+    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::FLOAT ? variable->uiValue.f : 0.0f;
 }
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_int_float(BSScript::Variable& baseValue, BSScript::NativeFunction1<BSScript::StaticFunctionTag, int, float>::Callback callback, float arg1,
@@ -739,9 +739,9 @@ template <class Base, class R, class A1>
 bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    A1 arg1 = 0 < arStackFrame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint)) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_int_float(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    A1 arg1 = 0 < arStackFrame.uiSize ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint)) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_int_float(arSelf, pStub, arg1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<BSScript::StaticFunctionTag, int, float>::MarshallAndDispatch(
@@ -761,13 +761,13 @@ namespace BSScript {
 // A script value: its raw type, then the value.  src: modding community (CommonLibF4 BSScript::Variable layout)
 class Variable {
 public:
-    uint64_t type;
+    uint64_t VarType;
     union {
         int32_t i;
         uint32_t u;
         float f;
         uint64_t raw;
-    } value;
+    } uiValue;
 };
 
 class IVirtualMachine;
@@ -775,14 +775,14 @@ class Stack;
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
+    Stack* rkParent;
+    StackFrame* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
+    uint32_t uiIP;
+    uint64_t kSelf_VarType;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 // A native Papyrus function with 1 argument.  src: RTTI (BSScript::NativeFunction1<Base, R, A1>)
@@ -796,15 +796,15 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    Callback callback;
+    uint64_t sDocString;
+    Callback pStub;
 };
 
 }  // namespace BSScript
@@ -815,7 +815,7 @@ uint32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* variable);
 
 inline float UnpackFloat(BSScript::Variable* variable)
 {
-    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::FLOAT ? variable->value.f : 0.0f;
+    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::FLOAT ? variable->uiValue.f : 0.0f;
 }
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_BGSMathBindings(BSScript::Variable& baseValue, BSScript::NativeFunction1<BSScript::StaticFunctionTag, float, float>::Callback callback, float arg1,
@@ -828,9 +828,9 @@ template <class Base, class R, class A1>
 bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    A1 arg1 = 0 < arStackFrame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint)) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSMathBindings(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    A1 arg1 = 0 < arStackFrame.uiSize ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint)) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSMathBindings(arSelf, pStub, arg1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<BSScript::StaticFunctionTag, float, float>::MarshallAndDispatch(
@@ -903,12 +903,12 @@ public:
     };
 
     RawType GetRawType() const;
-    uint64_t data;
+    uint64_t uData;
 };
 
 class Variable {
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     union {
         int32_t i;
         uint32_t u;
@@ -916,7 +916,7 @@ public:
         bool b;
         void* p;
         uint64_t raw;
-    } value;
+    } uiValue;
 };
 
 class StackFrame {
@@ -974,32 +974,32 @@ struct TypeTraits {
 
 template <>
 inline float TypeTraits<float>::ExtractFromVariable(const Variable& arVar, IVirtualMachine&) {
-    if (arVar.varType.GetRawType() == TypeInfo::kFloat) {
-        return arVar.value.f;
+    if (arVar.VarType.GetRawType() == TypeInfo::kFloat) {
+        return arVar.uiValue.f;
     }
     return 0.0f;
 }
 
 template <>
 inline bool TypeTraits<bool>::ExtractFromVariable(const Variable& arVar, IVirtualMachine&) {
-    if (arVar.varType.GetRawType() == TypeInfo::kBool) {
-        return arVar.value.raw != 0;
+    if (arVar.VarType.GetRawType() == TypeInfo::kBool) {
+        return arVar.uiValue.raw != 0;
     }
     return false;
 }
 
 template <>
 inline int32_t TypeTraits<int32_t>::ExtractFromVariable(const Variable& arVar, IVirtualMachine&) {
-    if (arVar.varType.GetRawType() == TypeInfo::kInt) {
-        return arVar.value.i;
+    if (arVar.VarType.GetRawType() == TypeInfo::kInt) {
+        return arVar.uiValue.i;
     }
     return 0;
 }
 
 template <>
 inline uint32_t TypeTraits<uint32_t>::ExtractFromVariable(const Variable& arVar, IVirtualMachine&) {
-    if (arVar.varType.GetRawType() == TypeInfo::kInt) {
-        return arVar.value.i < 0 ? 0U : static_cast<uint32_t>(arVar.value.i);
+    if (arVar.VarType.GetRawType() == TypeInfo::kInt) {
+        return arVar.uiValue.i < 0 ? 0U : static_cast<uint32_t>(arVar.uiValue.i);
     }
     return 0U;
 }

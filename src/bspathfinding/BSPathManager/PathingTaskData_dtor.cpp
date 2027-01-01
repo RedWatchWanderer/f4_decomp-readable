@@ -239,7 +239,7 @@ void atexit_BSPathManager_QInstance_instance();
 
 class BSPathManager {
 public:
-    BSPathManager() : uiUnknown08(0), uiUnknown10(0), bForceImmediate(false) { pImpl = 0; }
+    BSPathManager() : UpdateTimer_iStartTime(0), UpdateTimer_iTargetTime(0), bForceImmediate(false) { pImpl = 0; }
 
     // The function-local static instance and its guard written out by hand: their data has no names yet
     static BSPathManager* QInstance()
@@ -253,9 +253,9 @@ public:
     }
 
     PathManagerImpl* pImpl;
-    uint64_t uiUnknown08;  // UpdateTimer, a BSPrecisionTimer (layout unknown here)
-    uint64_t uiUnknown10;
-    bool bUnknown18;       // PerformanceTimer, a BSPerformanceTimer
+    uint64_t UpdateTimer_iStartTime;  // UpdateTimer, a BSPrecisionTimer (layout unknown here)
+    uint64_t UpdateTimer_iTargetTime;
+    bool PerformanceTimer;       // PerformanceTimer, a BSPerformanceTimer
     bool bForceImmediate;
 };
 

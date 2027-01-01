@@ -10,7 +10,7 @@ class BSFixedString
 {
 public:
     ~BSFixedString();
-    const char* data;
+    const char* pData;
 };
 
 void BSFixedString_ctor(BSFixedString* string);                       // BSFixedString default constructor
@@ -25,38 +25,38 @@ class IProcedureTreeExecState;
 // One entry of the creator table: name key, factory, chain link.
 struct Entry
 {
-    const char* key;                 // 0x00
-    Factory* value;        // 0x08
-    Entry* next;           // 0x10
+    const char* Key;                 // 0x00
+    Factory* Value;        // 0x08
+    Entry* pNext;           // 0x10
 };
 
 // The registry of creators, a scatter table keyed by name.
 struct Registry
 {
     char pad00[0x0c];
-    uint32_t capacity;               // 0x0c
+    uint32_t Factories_uiSize;               // 0x0c
     char pad10[8];
-    Entry* sentinel;       // 0x18
+    Entry* Factories_pTerminator;       // 0x18
     char pad20[0x1820 - 0x20];
-    Entry* entries;        // 0x1820
+    Entry* Factories_pTable;        // 0x1820
 
     Entry* Find(const char* key, uint32_t hash)
     {
-        if (!entries)
+        if (!Factories_pTable)
             return 0;
-        Entry* entry = &entries[hash & (capacity - 1)];
-        if (!entry || !entry->next)
+        Entry* entry = &Factories_pTable[hash & (Factories_uiSize - 1)];
+        if (!entry || !entry->pNext)
             return 0;
         Entry* found = 0;
         do
         {
-            if (entry->key == key)
+            if (entry->Key == key)
             {
                 found = entry;
                 break;
             }
-            entry = entry->next;
-        } while (entry && entry != sentinel);
+            entry = entry->pNext;
+        } while (entry && entry != Factories_pTerminator);
         return found;
     }
 };
@@ -121,7 +121,7 @@ struct CustomActorPackageData
     virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame();
     virtual void Detach(TESPackage* reference);   // 0x40
 
-    char data[0x18];                         // 0x08
+    char PackageData[0x18];                         // 0x08
     IProcedureTreeExecState* pProcedureExecState;              // 0x20
 
     void CustomActorPackageData_LoadGame(ActorPackageLoadFormBuffer* args);
@@ -138,17 +138,17 @@ void CustomActorPackageData::CustomActorPackageData_LoadGame(ActorPackageLoadFor
         actor = TESPackage_GetCustomPackageData(ppack);
     uint32_t isavedVersion = 0;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &isavedVersion, 4, 4);
-    BGSPackageDataList_LoadGame(data, apLoadGameBuffer);
+    BGSPackageDataList_LoadGame(PackageData, apLoadGameBuffer);
     BSFixedString string;
     BSFixedString_ctor(&string);
     BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, &string);
     IProcedureTreeExecState* created = 0;
     Registry* registry = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, string.data, 0);
-    Entry* entry = registry->Find(string.data, hash);
-    if (entry && entry->value)
-        created = entry->value->Create();
+    BSCRC32_GenerateCRC_uint64(&hash, string.pData, 0);
+    Entry* entry = registry->Find(string.pData, hash);
+    if (entry && entry->Value)
+        created = entry->Value->Create();
     pProcedureExecState = created;
     if (created)
         created->Load(apLoadGameBuffer, this);

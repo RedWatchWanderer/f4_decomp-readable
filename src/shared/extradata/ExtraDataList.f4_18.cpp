@@ -62,7 +62,7 @@ public:
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 // src: PC_PDB_2019 (class name and constructor).  Reasoned field.

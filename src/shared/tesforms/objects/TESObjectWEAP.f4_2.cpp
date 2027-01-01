@@ -62,9 +62,9 @@ namespace InteractionUtils
     struct InteractionData
     {
         BSScrapArray<AnimationSystemUtils::UtilsClipData> ClipData;
-        void* pUnk20;
-        BSFixedString_dtor_ EventName;
-        void* pUnk30;
+        void* Identifier;
+        BSFixedString_dtor_ DynamicAnimationFilename;
+        void* rIdleToPlay;
     };
 }
 
@@ -103,11 +103,11 @@ public:
     uint8_t pad000[0x150];
     BGSKeywordForm Keywords;
     uint8_t pad168[0x2cf - 0x168];
-    char cType;
+    char WeaponData_eType;
 
     bool IsMelee() const
     {
-        int itype = cType;
+        int itype = WeaponData_eType;
         return itype >= -1 && itype <= 6;
     }
 };
@@ -124,7 +124,7 @@ public:
     SEX GetSex();
 
     uint8_t pad000[0x1b8];
-    TESRace* pRace;
+    TESRace* pFormRace;
 };
 
 enum DEFAULT_OBJECT { DEFAULT_OBJECT_0 };
@@ -141,7 +141,7 @@ float WeaponUtils::CalculateWeaponAnimationTime(TESNPC& arNPC, TESObjectREFR* ap
                                                 DEFAULT_OBJECT aeAction, const char* apQueryReasonForWarning, const BSFixedString& arEventName)
 {
     float factionAnimTime = -1.0f;
-    TESRace* prace = arNPC.pRace;
+    TESRace* prace = arNPC.pFormRace;
     if (prace) {
         if (!arWeapon.IsMelee()) {
             EVENT_COLLECT_FILTER filter;

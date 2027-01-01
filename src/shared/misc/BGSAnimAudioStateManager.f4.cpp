@@ -38,7 +38,7 @@ namespace ns_BGSAnimSoundStateManager_ProcessEvent {
 class NiAVObject {
 public:
     unsigned char unknown000[0xa0];
-    NiPoint3 unknown0a0;
+    NiPoint3 m_kWorld_m_Translate;
 };
 
 class TESObjectREFR;
@@ -62,16 +62,16 @@ class BSPointerHandleSmartPointer {
 public:
     BSPointerHandleSmartPointer(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> >& handle)
     {
-        ptr = 0;
-        Manager::GetSmartPointer(handle, reinterpret_cast<NiPointer<TESObjectREFR>&>(ptr));
+        m_pObject = 0;
+        Manager::GetSmartPointer(handle, reinterpret_cast<NiPointer<TESObjectREFR>&>(m_pObject));
     }
     ~BSPointerHandleSmartPointer()
     {
-        if (ptr)
-            ptr->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
 
-    TESObjectREFR* ptr;
+    TESObjectREFR* m_pObject;
 };
 
 enum MEM_CONTEXT
@@ -356,10 +356,10 @@ public:
 };
 
 struct RefAnimSoundsTableEntry {
-    TESObjectREFRHandle key;
+    TESObjectREFRHandle Key;
     unsigned char unknown004[4];
-    BSTSmartPointer<RefAnimSounds, BSTSmartPointerIntrusiveRefCount> value;
-    RefAnimSoundsTableEntry* next;
+    BSTSmartPointer<RefAnimSounds, BSTSmartPointerIntrusiveRefCount> Value;
+    RefAnimSoundsTableEntry* pNext;
 };
 
 struct RefAnimSoundsTable {
@@ -371,22 +371,22 @@ struct RefAnimSoundsTable {
         if (entries)
         {
             RefAnimSoundsTableEntry* entry = &entries[hash & (capacity - 1)];
-            if (entry && entry->next)
+            if (entry && entry->pNext)
             {
                 do
                 {
-                    if (entry->key.iBits == key.iBits)
+                    if (entry->Key.iBits == key.iBits)
                     {
                         found = entry;
                         break;
                     }
-                    entry = entry->next;
+                    entry = entry->pNext;
                 } while (entry && entry != sentinel);
             }
         }
         bool result = found != 0;
         if (result)
-            value = found->value;
+            value = found->Value;
         return result;
     }
 
@@ -439,9 +439,9 @@ public:
 
 struct BGSAnimSoundEvent {
     unsigned char unknown000[8];
-    BSFixedString tag;
+    BSFixedString TagC;
     unsigned char unknown010[8];
-    BSFixedString soundName;
+    BSFixedString SoundName;
     TESObjectREFRHandle hOwner;
     unsigned char unknown024[4];
 };
@@ -493,22 +493,22 @@ BSEventNotifyControl ProcessEvent(const BGSAnimSoundEvent& arEvtC)
 {
     AutoMemContext memContext(MC_ANIM_SOUND, false, __FILE__, __LINE__);
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spownerRef(arEvtC.hOwner);
-    if (spownerRef.ptr)
+    if (spownerRef.m_pObject)
     {
-        NiAVObject* node = spownerRef.ptr->Get3D();
-        if (node && (arEvtC.tag.pData == PlayTagC.pData || arEvtC.tag.pData == PlayAtTagC.pData))
+        NiAVObject* node = spownerRef.m_pObject->Get3D();
+        if (node && (arEvtC.TagC.pData == PlayTagC.pData || arEvtC.TagC.pData == PlayAtTagC.pData))
         {
             BSFixedString nodeName;
             BGSSoundDescriptorForm* descriptor = 0;
-            if (arEvtC.tag.pData == PlayTagC.pData)
+            if (arEvtC.TagC.pData == PlayTagC.pData)
             {
-                descriptor = GetDescriptorForTag(*spownerRef.ptr, arEvtC.soundName);
+                descriptor = GetDescriptorForTag(*spownerRef.m_pObject, arEvtC.SoundName);
             }
             else
             {
                 BSScrapArray<BSFixedString> splitResults;
                 splitResults.InitialReserve(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&splitResults), 2, sizeof(BSFixedString));
-                const char* soundText = arEvtC.soundName.QString();
+                const char* soundText = arEvtC.SoundName.QString();
                 unsigned int textLength = static_cast<unsigned int>(strlen(soundText)) + 1;
                 {
                     MemoryManager::AutoScrapBuffer buffer(textLength, 8);
@@ -525,63 +525,63 @@ BSEventNotifyControl ProcessEvent(const BGSAnimSoundEvent& arEvtC)
                 }
                 if (splitResults.size >= 2)
                 {
-                    descriptor = GetDescriptorForTag(*spownerRef.ptr, splitResults[0]);
+                    descriptor = GetDescriptorForTag(*spownerRef.m_pObject, splitResults[0]);
                     node = BSUtilities::GetObjectByName(node, splitResults[1], true, true);
                     nodeName = splitResults[1];
                 }
             }
-            if (descriptor && node && TESAudio::SoundDistanceTest(*descriptor, *spownerRef.ptr, &node->unknown0a0))
+            if (descriptor && node && TESAudio::SoundDistanceTest(*descriptor, *spownerRef.m_pObject, &node->m_kWorld_m_Translate))
             {
                 AnimSoundLock.Lock(0);
-                if (TESObjectREFR_IsCellAttached(spownerRef.ptr))
-                    PlayAnimSound(*spownerRef.ptr, arEvtC.soundName, nodeName, *node, *descriptor, spownerRef.ptr == TESObjectREFR_pPlayerRefr);
+                if (TESObjectREFR_IsCellAttached(spownerRef.m_pObject))
+                    PlayAnimSound(*spownerRef.m_pObject, arEvtC.SoundName, nodeName, *node, *descriptor, spownerRef.m_pObject == TESObjectREFR_pPlayerRefr);
                 if (BGSSoundDescriptorForm_GetIsLoop(descriptor))
-                    spownerRef.ptr->AddAnimSound(arEvtC.soundName, nodeName, descriptor->iFormID);
+                    spownerRef.m_pObject->AddAnimSound(arEvtC.SoundName, nodeName, descriptor->iFormID);
                 AnimSoundLock.Unlock();
             }
         }
-        else if (arEvtC.tag.pData == StopTagC.pData)
+        else if (arEvtC.TagC.pData == StopTagC.pData)
         {
             AnimSoundLock.Lock(0);
             {
                 BSTSmartPointer<AnimSoundEntry, BSTSmartPointerIntrusiveRefCount> spentry;
                 BSTSmartPointer<RefAnimSounds, BSTSmartPointerIntrusiveRefCount> sprefSounds;
-                if (AnimSoundMap_at_8.GetAt(spownerRef.ptr->GetHandle(), sprefSounds))
+                if (AnimSoundMap_at_8.GetAt(spownerRef.m_pObject->GetHandle(), sprefSounds))
                 {
-                    if (sprefSounds.ptr->table.RemoveAt(arEvtC.soundName, spentry))
+                    if (sprefSounds.ptr->table.RemoveAt(arEvtC.SoundName, spentry))
                     {
                         if (spentry.ptr->unknown025)
-                            spownerRef.ptr->RemoveAnimSound(arEvtC.soundName);
+                            spownerRef.m_pObject->RemoveAnimSound(arEvtC.SoundName);
                         BSSoundHandle_Stop(&spentry.ptr->soundHandle);
                     }
                 }
             }
             AnimSoundLock.Unlock();
         }
-        else if (arEvtC.tag.pData == ReleaseTagC.pData)
+        else if (arEvtC.TagC.pData == ReleaseTagC.pData)
         {
             AnimSoundLock.Lock(0);
             {
                 BSTSmartPointer<AnimSoundEntry, BSTSmartPointerIntrusiveRefCount> spentry;
                 BSTSmartPointer<RefAnimSounds, BSTSmartPointerIntrusiveRefCount> sprefSounds;
-                if (AnimSoundMap_at_8.GetAt(spownerRef.ptr->GetHandle(), sprefSounds))
+                if (AnimSoundMap_at_8.GetAt(spownerRef.m_pObject->GetHandle(), sprefSounds))
                 {
-                    if (sprefSounds.ptr->table.RemoveAt(arEvtC.soundName, spentry))
+                    if (sprefSounds.ptr->table.RemoveAt(arEvtC.SoundName, spentry))
                     {
                         if (spentry.ptr->unknown025)
-                            spownerRef.ptr->RemoveAnimSound(arEvtC.soundName);
+                            spownerRef.m_pObject->RemoveAnimSound(arEvtC.SoundName);
                         spentry.ptr->soundHandle.Release(true);
                     }
                 }
             }
             AnimSoundLock.Unlock();
         }
-        else if (arEvtC.tag.pData == ReleaseAllTagC.pData)
+        else if (arEvtC.TagC.pData == ReleaseAllTagC.pData)
         {
             AnimSoundLock.Lock(0);
             {
                 BSTSmartPointer<RefAnimSounds, BSTSmartPointerIntrusiveRefCount> sprefSounds;
-                if (AnimSoundMap_at_8.RemoveAt(spownerRef.ptr->GetHandle(), sprefSounds))
+                if (AnimSoundMap_at_8.RemoveAt(spownerRef.m_pObject->GetHandle(), sprefSounds))
                     sprefSounds.ptr->StopAllSounds();
             }
             AnimSoundLock.Unlock();
@@ -781,9 +781,9 @@ public:
 template <class T>
 class BSTSmartPointer {
 public:
-    T* operator->() const { return pObj; }
+    T* operator->() const { return pPtr; }
 
-    T* pObj;
+    T* pPtr;
 };
 
 // The lambda that updates the sounds of each reference; it has no captures.
@@ -906,8 +906,8 @@ namespace
 template <class F>
 struct EquippedTypeFilter
 {
-    const unsigned char& rcType;
-    const F* const& rpFunctor;
+    const unsigned char& aeFormType;
+    const F* const& arFunctor;
 };
 
 void BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e7548c45(BSTArray<EquippedItem>* apItems, const EquippedTypeFilter<SoundForTagFunctor>& arFilter);   // BSTArray<EquippedItem>::ForEach<lambda>
@@ -1046,29 +1046,29 @@ void BSStringUtilities_Split_BSFixedString_BSScrapArrayAllocator(const char* apS
 
 // A reference counted object whose count is its first field.  src: reasoned name
 struct RefCountedObject {
-    volatile long refCount;  // +0x00
+    volatile long uiRefCount;  // +0x00
 };
 
 // A pointer that adds a reference when copied.  src: reasoned name
 struct RefPointer {
-    RefCountedObject* object;  // +0x00
+    RefCountedObject* pPtr;  // +0x00
 
     RefPointer(const RefPointer& aOther)
     {
-        object = aOther.object;
-        if (aOther.object)
-            _InterlockedIncrement(&aOther.object->refCount);
+        pPtr = aOther.pPtr;
+        if (aOther.pPtr)
+            _InterlockedIncrement(&aOther.pPtr->uiRefCount);
     }
 };
 
 // What the initializer fills in.  src: reasoned name
 struct InitTarget {
-    BSFixedString name;   // +0x00
-    RefPointer pointer;   // +0x08
-    void* value;          // +0x10
+    BSFixedString Key;   // +0x00
+    RefPointer Value;   // +0x08
+    void* pNext;          // +0x10
 
     InitTarget(void* aValue, const BSFixedString& aName, const RefPointer& aPointer)
-        : name(aName), pointer(aPointer), value(aValue)
+        : Key(aName), Value(aPointer), pNext(aValue)
     {
     }
 };

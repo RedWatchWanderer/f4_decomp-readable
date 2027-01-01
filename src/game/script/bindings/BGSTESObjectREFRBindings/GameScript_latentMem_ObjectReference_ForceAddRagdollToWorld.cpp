@@ -14,14 +14,14 @@ inline void operator delete(void *, void *) {}
 
 struct RefCounted {
     void *vtable;               // +0x00
-    int32_t refCount;           // +0x08
+    int32_t uiRefCount;           // +0x08
 };
 
 struct RefCountedPtr {
     RefCounted *ptr;
     RefCountedPtr(RefCounted *p) : ptr(p) {
         if (ptr != 0) {
-            _InterlockedIncrement(reinterpret_cast<long *>(&ptr->refCount));
+            _InterlockedIncrement(reinterpret_cast<long *>(&ptr->uiRefCount));
         }
     }
 };

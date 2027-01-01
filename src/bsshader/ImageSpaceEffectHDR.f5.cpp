@@ -92,9 +92,9 @@ public:
     NiTexture* pTexture;
     int iRenderTarget, iDepthBuffer, iStencilBuffer;
     unsigned iFilterMode, iClampMode;
-    bool bAcquiredTarget;
+    bool AcquiredTarget;
 
-    ImageSpaceTexture() : bForceAniso(false), pTexture(0), iRenderTarget(-1), iDepthBuffer(-1), iStencilBuffer(-1), iFilterMode(0), iClampMode(0), bAcquiredTarget(false) {}
+    ImageSpaceTexture() : bForceAniso(false), pTexture(0), iRenderTarget(-1), iDepthBuffer(-1), iStencilBuffer(-1), iFilterMode(0), iClampMode(0), AcquiredTarget(false) {}
     ~ImageSpaceTexture();
     ImageSpaceTexture& operator=(ImageSpaceTexture& aTex);
     void ClearTexture();
@@ -102,7 +102,7 @@ public:
     void GetDimensions(int& auiWidth_out, int& auiHeight_out) const;
     void ReleaseTarget()
     {
-        if (bAcquiredTarget) {
+        if (AcquiredTarget) {
             if (iRenderTarget >= 0)
                 BSGraphics_gRenderTargetManager.ReleaseRenderTarget(iRenderTarget);
             else if (iDepthBuffer >= 0)
@@ -110,7 +110,7 @@ public:
             else if (iStencilBuffer >= 0)
                 BSGraphics_gRenderTargetManager.ReleaseDepthStencil(iStencilBuffer);
         }
-        bAcquiredTarget = false;
+        AcquiredTarget = false;
     }
 };
 

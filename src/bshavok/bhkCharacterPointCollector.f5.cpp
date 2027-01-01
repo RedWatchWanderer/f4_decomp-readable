@@ -175,17 +175,17 @@ struct hknpShapeKeyPath {
 struct hknpShapeCollector {
   enum { IS_IDENTITY = 1, ROTATION_IDENTITY = 4, SCALE_IDENTITY = 8, TRIANGLES = 0x10 };
 
-  hknpShapeCollector(hknpTriangleShape *prototype) : m_numShapeTags(0) {
+  hknpShapeCollector(hknpTriangleShape *prototype) : m_shapeTagPath_m_size(0) {
     m_triangleShapePrototype = prototype;
   }
 
   __forceinline void reset(const hkTransformf &transform, int numShapes) {
     m_shapeOut = 0;
     m_parentShape = 0;
-    m_shapeKeyPath.reset();
+    m_parentShapeKeyPath.reset();
     m_transformOut = transform;
     m_scaleOut = hkVector4f::getConstant<HK_QUADREAL_1>();
-    m_numShapeTags = 0;
+    m_shapeTagPath_m_size = 0;
     m_flags = SCALE_IDENTITY;
     if (transform.getRotation().isApproximatelyEqualSimd(hkRotationf::getIdentity(),
                                                          hkSimdFloat32::getConstant<HK_QUADREAL_EPS>())) {
@@ -232,9 +232,9 @@ struct hknpShapeCollector {
   hkUint16 m_shapeTagOut;
   hknpTriangleShape *m_triangleShapePrototype;
   const hknpShape *m_parentShape;
-  hknpShapeKeyPath m_shapeKeyPath;
+  hknpShapeKeyPath m_parentShapeKeyPath;
   char m_shapeTagPath[0x100];
-  int m_numShapeTags;
+  int m_shapeTagPath_m_size;
   hkVector4f m_vertices[40];
   hkUint16 m_shapeTags[10];
   hkUint16 m_trianglesFlags[10];
@@ -243,10 +243,10 @@ struct hknpShapeCollector {
 
 struct hknpShapeCollectorWithInplaceTriangle : hknpShapeCollector {
   hknpShapeCollectorWithInplaceTriangle()
-      : hknpShapeCollector(reinterpret_cast<hknpTriangleShape *>(&m_inplaceTriangle)),
-        m_inplaceTriangle(0.01f) {}
+      : hknpShapeCollector(reinterpret_cast<hknpTriangleShape *>(&m_inplaceTriangleShape)),
+        m_inplaceTriangleShape(0.01f) {}
   char m_pad[0xc50 - 0x440];
-  hknpInplaceTriangleShape m_inplaceTriangle;
+  hknpInplaceTriangleShape m_inplaceTriangleShape;
 };
 
 

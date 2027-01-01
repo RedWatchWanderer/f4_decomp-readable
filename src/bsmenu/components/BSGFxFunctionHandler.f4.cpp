@@ -54,7 +54,7 @@ public:
         bool GetMember(void*, const char*, Value*, bool) const;
         bool SetMember(void*, const char*, const Value&, bool);
         void ObjectRelease(Value*, void*);
-        MovieImpl* pMovie;
+        MovieImpl* pMovieRoot;
     };
 
     Value() : pObjectInterface(0), Type(TypeUndefined) {}
@@ -64,7 +64,7 @@ public:
             ReleaseManagedValue();
     }
     const Value& operator=(const Value&);
-    Movie* GetMovie() const { return pObjectInterface->pMovie; }
+    Movie* GetMovie() const { return pObjectInterface->pMovieRoot; }
     bool HasMember(const char* name) const
     {
         return pObjectInterface->HasMember(mValue.pData, name, IsDisplayObject());

@@ -21,15 +21,15 @@ Node* BSTObjectArena_Reserve_BSNavmeshInfo(Pool* pool);
 
 struct Builder
 {
-    Pool* pool;       // 0x00
-    const uint64_t* source;     // 0x08
+    Pool* rHeap;       // 0x00
+    const uint64_t* rNodeData;     // 0x08
 
     Node* CopyConstructNodeHelper_Create_BSNavmeshInfo();
 };
 
 Node* Builder::CopyConstructNodeHelper_Create_BSNavmeshInfo()
 {
-    const uint64_t* src = source;
-    Node* node = BSTObjectArena_Reserve_BSNavmeshInfo(pool);
+    const uint64_t* src = rNodeData;
+    Node* node = BSTObjectArena_Reserve_BSNavmeshInfo(rHeap);
     return node ? new (node) Node(*src) : 0;
 }

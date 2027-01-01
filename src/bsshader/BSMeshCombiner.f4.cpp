@@ -29,7 +29,7 @@ public:
 class BSTriShape {
 public:
     char object[0x158];
-    unsigned char type;
+    unsigned char ucType;
 };
 class NiNode;
 struct NodeDispatch {
@@ -40,7 +40,7 @@ class NiNode {
 public:
     NodeDispatch *dispatch;
     char sceneObject[0x100];
-    unsigned __int64 flags;
+    unsigned __int64 m_uFlags;
     NiNode(unsigned);
 };
 class NiUpdateData {
@@ -93,8 +93,8 @@ NiNode *BSMeshCombiner::DoCombine(const char *apDebugRefname) {
         for (const DescEntry &entry : entries) {
             BSTriShape *shape = BSMeshCombinerUtility_QComputeShaderEnabledS() ? CombineSameFormatGPU(entry) : CombineSameFormat(entry);
             if (shape) {
-                if (shape->type == 5)
-                    root->flags |= 0x1000;
+                if (shape->ucType == 5)
+                    root->m_uFlags |= 0x1000;
                 root->dispatch->AttachChild(root, shape, true);
                 for (const auto &group : entry.shapes)
                     inputCount += group.size;
@@ -221,9 +221,9 @@ namespace BSGraphics
 
     struct TriShape
     {
-        void* unknown000;
-        VertexBuffer* pVertexBuffer;
-        IndexBuffer* pIndexBuffer;
+        void* uiVertexDesc;
+        VertexBuffer* pVB;
+        IndexBuffer* pIB;
     };
 }
 
@@ -233,7 +233,7 @@ public:
     BSTriShape(void* rendererData, uint64_t vertexDesc, uint32_t vertexCount, uint32_t triangleCount);
 
     uint8_t CopyMembers[0x50];
-    NiPoint3 boundCenter;
+    NiPoint3 m_kLocal_m_Translate;
     uint32_t m_kLocal_m_fScale;
     NiTransform m_kWorld;
     int8_t IsBhkBlendCollisionObject[0x58];
@@ -274,51 +274,51 @@ extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* pool); // BSTObjectArena
 
 struct ScrapSetNode
 {
-    BSTriShape* keys[6];
+    BSTriShape* Entries[6];
     ScrapSetNode* next;
     BSTriShape* values[0x6];
-    unsigned int count;
+    unsigned int uiUsedEntries;
 };
 
-struct ScrapSet
+struct BSTScrapSet_BSTriShape_ptr
 {
-    void* pool;
-    unsigned int count;
-    uint32_t capacity;
-    ScrapSetNode* head;
-    ScrapSetNode* freeList;
+    void* Map_pScrapHeap;
+    unsigned int Map_uiActiveEntry;
+    uint32_t Map_uiAllocatedSize;
+    ScrapSetNode* Map_pRoot;
+    ScrapSetNode* Map_pAvailNodes;
 };
 
 extern "C" void* BSPackedCombinedGeomDataExtra_ctor(void* memory); // BSPackedCombinedGeomDataExtra::BSPackedCombinedGeomDataExtra (src: PC_PDB_2019)
 extern "C" void* BSTriShape_ctor_uint64(void* memory, BSGraphics::TriShape* data, uint64_t vertexDesc, uint32_t vertexCount, uint32_t triangleCount); // BSTriShape::BSTriShape (src: PC_PDB_2019)
-bool BSTBTreePolicy_SetAtIfNotPresentImpl_BSTriShape_BSTScrapSet(ScrapSet* set, BSTriShape** key, BSTriShape** value); // BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtIfNotPresentImpl (src: PC_PDB_2019)
-extern "C" void BSTBTreePolicy_dtor_BSTriShape(ScrapSet* set); // BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::~BSTBTreePolicy (src: PC_PDB_2019)
+bool BSTBTreePolicy_SetAtIfNotPresentImpl_BSTriShape_BSTScrapSet(BSTScrapSet_BSTriShape_ptr* set, BSTriShape** key, BSTriShape** value); // BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtIfNotPresentImpl (src: PC_PDB_2019)
+extern "C" void BSTBTreePolicy_dtor_BSTriShape(BSTScrapSet_BSTriShape_ptr* set); // BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::~BSTBTreePolicy (src: PC_PDB_2019)
 
 // Q14: scrap-arena B-tree map stand-in for the per-shape vertex offset table, scoped to the copy loop.
 struct MeshOffsetsEntry
 {
-    const void* key;
-    uint16_t value;
+    const void* pKey;
+    uint16_t usValue;
 };
 struct MeshOffsetsNode
 {
-    MeshOffsetsEntry entries[4];
-    MeshOffsetsNode* children[5];
-    uint32_t count;
+    MeshOffsetsEntry Entries[4];
+    MeshOffsetsNode* pNodes[5];
+    uint32_t uiUsedEntries;
 };
-struct MeshOffsetsAccum
+struct BSTBTreePolicy_EntryAccum
 {
-    MeshOffsetsEntry entry;
-    MeshOffsetsNode* child;
+    MeshOffsetsEntry Entry;
+    MeshOffsetsNode* pNode;
 };
-struct MeshOffsetsFunctor
+struct BSTBTreePolicy_PreviousValueInvokedDetect
 {
-    uint16_t* pPrevious;
-    int32_t uiAdded;
+    uint16_t* rHandler;
+    int32_t uiUniqueKey;
 };
 extern "C" void BSTBTreePolicy_ClearNode_MeshOffsetsEntry(void* map, MeshOffsetsNode** slot, NoOpFunctor* functor, bool release); // BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::ClearNode (src: PC_PDB_2019)
-extern "C" bool BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_PreviousValueInvokedDetect(void* map, MeshOffsetsNode* node, uint32_t* split, MeshOffsetsAccum* accum,
-    const void* const* key, const uint16_t* value, MeshOffsetsFunctor* functor, bool unique); // BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::InsertEntry (src: PC_PDB_2019)
+extern "C" bool BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_PreviousValueInvokedDetect(void* map, MeshOffsetsNode* node, uint32_t* split, BSTBTreePolicy_EntryAccum* accum,
+    const void* const* key, const uint16_t* value, BSTBTreePolicy_PreviousValueInvokedDetect* functor, bool unique); // BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::InsertEntry (src: PC_PDB_2019)
 struct MeshOffsetsTree
 {
     MeshOffsetsTree()
@@ -326,16 +326,16 @@ struct MeshOffsetsTree
         BSTObjectArenaScrapAllocBase_ctor(this);
         count = 0; capacity = 4; root = 0; freeList = 0;
         MeshOffsetsNode* node = (MeshOffsetsNode*)BSTObjectArenaScrapAlloc_Allocate(this, 0x80);
-        node->count = 0; node->children[0] = 0; root = node;
+        node->uiUsedEntries = 0; node->pNodes[0] = 0; root = node;
     }
     ~MeshOffsetsTree()
     {
         MeshOffsetsNode* r = root;
         if (r) {
-            uint32_t n = r->count;
+            uint32_t n = r->uiUsedEntries;
             if (n) {
                 NoOpFunctor noop;
-                MeshOffsetsNode** slot = r->children;
+                MeshOffsetsNode** slot = r->pNodes;
                 do { BSTBTreePolicy_ClearNode_MeshOffsetsEntry(this, slot, &noop, true); ++slot; } while (--n);
                 BSTBTreePolicy_ClearNode_MeshOffsetsEntry(this, slot, &noop, true);
             }
@@ -344,13 +344,13 @@ struct MeshOffsetsTree
         }
         MeshOffsetsNode* spare = freeList;
         root = 0;
-        while (spare) { MeshOffsetsNode* node = spare; spare = spare->children[0]; BSTObjectArenaScrapAlloc_Deallocate(this, node); }
+        while (spare) { MeshOffsetsNode* node = spare; spare = spare->pNodes[0]; BSTObjectArenaScrapAlloc_Deallocate(this, node); }
         count = 0; BSTObjectArenaScrapAllocBase_dtor(this);
     }
     MeshOffsetsNode* AllocateNode()
     {
         MeshOffsetsNode* node = freeList;
-        if (node) freeList = node->children[0];
+        if (node) freeList = node->pNodes[0];
         else { node = (MeshOffsetsNode*)BSTObjectArenaScrapAlloc_Allocate(this, 0x80); capacity += 4; }
         return node;
     }
@@ -358,27 +358,27 @@ struct MeshOffsetsTree
     {
         if (!root) {
             MeshOffsetsNode* node = AllocateNode();
-            node->count = 0; root = node; node->children[0] = 0;
+            node->uiUsedEntries = 0; root = node; node->pNodes[0] = 0;
         }
         MeshOffsetsNode* oldRoot = root;
-        MeshOffsetsFunctor functor;
-        functor.pPrevious = &prevValue;
-        MeshOffsetsAccum accum;
-        accum.entry.key = 0;
-        accum.entry.value = 0;
-        accum.child = 0;
+        BSTBTreePolicy_PreviousValueInvokedDetect functor;
+        functor.rHandler = &prevValue;
+        BSTBTreePolicy_EntryAccum accum;
+        accum.Entry.pKey = 0;
+        accum.Entry.usValue = 0;
+        accum.pNode = 0;
         uint32_t split = 0;
-        functor.uiAdded = 1;
+        functor.uiUniqueKey = 1;
         bool inserted = BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_PreviousValueInvokedDetect(this, oldRoot, &split, &accum, &key, &value, &functor, true);
         if (split) {
             MeshOffsetsNode* node = AllocateNode();
-            node->count = 1; node->children[0] = oldRoot;
-            node->entries[0].key = accum.entry.key;
-            node->entries[0].value = accum.entry.value;
-            node->children[1] = accum.child;
+            node->uiUsedEntries = 1; node->pNodes[0] = oldRoot;
+            node->Entries[0].pKey = accum.Entry.pKey;
+            node->Entries[0].usValue = accum.Entry.usValue;
+            node->pNodes[1] = accum.pNode;
             root = node;
         }
-        count += functor.uiAdded;
+        count += functor.uiUniqueKey;
         return inserted;
     }
     uint64_t pool;
@@ -415,9 +415,9 @@ namespace BSGraphics
 extern BSGraphics::Renderer BSGraphics_gRenderer; // BSGraphics renderer instance (src: PC_PDB_2019)
 
 // One shape's transform and per-shape alpha, held for the GPU copy pass.
-struct CombineItem
+struct BSMergeInstancedTriShape_ShapeData
 {
-    CombineItem() { transform.m_fScale = 1.0f; }
+    BSMergeInstancedTriShape_ShapeData() { Transform.m_fScale = 1.0f; }
     void* operator new[](size_t size) {
         return MemoryManager::Instance().Allocate(size, 0, false);
     }
@@ -425,8 +425,8 @@ struct CombineItem
         MemoryManager::Instance().Deallocate(memory, false);
     }
 
-    NiTransform transform;
-    float fAlpha;
+    NiTransform Transform;
+    float LookUpScale;
     uint8_t unknown044[0xc];
 };
 
@@ -435,38 +435,38 @@ class BSMeshCombinerUtility
 public:
     struct VBCopyConstantBuffer
     {
-        uint32_t destOffset;
-        uint32_t sourceStride;
-        uint32_t destStride;
-        uint32_t item;
-        unsigned int vertexBase;
-        uint32_t vertexCount;
+        uint32_t DstDescOffset;
+        uint32_t SrcDescSize;
+        uint32_t DstDescSize;
+        uint32_t ShapeId;
+        unsigned int VertexOffset;
+        uint32_t VertCount;
         unsigned int pad[2];
     };
 
     struct IBOffsetConstantBuffer
     {
-        uint32_t dwordCount;
-        uint32_t sourceOffset;
-        uint32_t destOffset;
-        uint32_t vertexBase;
-        uint32_t indexCount;
+        uint32_t NumThreads;
+        uint32_t SrcStartByte;
+        uint32_t DstStartByte;
+        uint32_t Offsets;
+        uint32_t IndexCount;
         unsigned int pad[3];
     };
 
     struct VertexBufferCSData
     {
-        CombineItem* items;
-        BSGraphics::StructuredBuffer* extraBuffer;
-        BSGraphics::VertexBuffer* vertexBuffer;
-        NiBound* bound;
-        int64_t firstVertexDesc;
-        int64_t vertexDesc;
-        uint32_t extraBytes;
-        uint32_t vertexCount;
-        uint32_t itemCount;
-        bool useAlpha;
-        bool fullPrecision;
+        BSMergeInstancedTriShape_ShapeData* pShapeDatas;
+        BSGraphics::StructuredBuffer* pShapeIds;
+        BSGraphics::VertexBuffer* pVertexBuffer;
+        NiBound* pBoundingElement;
+        int64_t SrcVertexDesc;
+        int64_t DstVertexDesc;
+        uint32_t VertSizeIncrease;
+        uint32_t VertexCount;
+        uint32_t ShapeCount;
+        bool DoColorRemap;
+        bool Is32BitsPosition;
         uint8_t unknown03e[2];
     };
 
@@ -512,7 +512,7 @@ public:
 
         uint64_t uldesc;
         ShapeList shapes[3];
-        uint32_t unknown050;
+        uint32_t uiNumVerts;
         float fExtraLeafAnimData[2];
         bool bHasExtraLeafAnimData;
     };
@@ -571,16 +571,16 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
         }
     }
 
-    ScrapSet added;
+    BSTScrapSet_BSTriShape_ptr added;
     BSTObjectArenaScrapAllocBase_ctor(&added);
-    added.count = 0;
-    added.capacity = 6;
-    added.head = 0;
-    added.freeList = 0;
+    added.Map_uiActiveEntry = 0;
+    added.Map_uiAllocatedSize = 6;
+    added.Map_pRoot = 0;
+    added.Map_pAvailNodes = 0;
     ScrapSetNode* block = (ScrapSetNode*)BSTObjectArenaScrapAlloc_Allocate(&added, 0x80);
-    block->count = 0;
+    block->uiUsedEntries = 0;
     block->next = 0;
-    added.head = block;
+    added.Map_pRoot = block;
 
     for (uint32_t k = 0; k < 3; ++k) {
         for (uint32_t i = 0; i < Entry.shapes[k].size; ++i) {
@@ -630,7 +630,7 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
     BSGraphics::EnableBypassHeap(oldState);
 
     uint32_t itemCount = Entry.shapes[0].size + Entry.shapes[1].size + Entry.shapes[2].size;
-    CombineItem* items = new CombineItem[itemCount];
+    BSMergeInstancedTriShape_ShapeData* items = new BSMergeInstancedTriShape_ShapeData[itemCount];
 
     NiBound bnd;
     bnd.m_kCenter = NiPoint3::ZERO;
@@ -657,47 +657,47 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
                     BSTriShape* pshape = list[i].shape;
                     BSShaderMaterial* material = ((BSShaderProperty*)pshape->spProperties[1])->pMaterial;
                     if (useAlpha && material->GetType() == 2)
-                        items[item].fAlpha = material->fAlpha;
+                        items[item].LookUpScale = material->fAlpha;
                     else
-                        items[item].fAlpha = 1.0f;
+                        items[item].LookUpScale = 1.0f;
                     BSGraphics::TriShape* data = pshape->pRendererData;
                     uint16_t uicurrentIndexOffset = 0;
                     bool inserted = mesh_offsets.SetAt(pshape, usindexOffset, uicurrentIndexOffset);
                     if (inserted) {
-                        items[item].transform = pshape->m_kWorld;
+                        items[item].Transform = pshape->m_kWorld;
                         NiPoint3 newCenter;
                         NiBound& rb = pshape->kModelBound;
-                        NiPoint3_TransformPoint(&rb.m_kCenter, &items[item].transform, &newCenter);
+                        NiPoint3_TransformPoint(&rb.m_kCenter, &items[item].Transform, &newCenter);
                         NiBound transformedBound;
                         transformedBound.m_kCenter = newCenter;
                         transformedBound.m_fRadius = rb.m_fRadius;
                         bnd.Merge(&transformedBound);
                         uint32_t count = pshape->VertexCount;
-                        BSGraphics::VertexBuffer* srcVB = data->pVertexBuffer;
+                        BSGraphics::VertexBuffer* srcVB = data->pVB;
                         BSMeshCombinerUtility::VBCopyConstantBuffer constantBuffer;
-                        constantBuffer.destOffset = destOffset;
-                        constantBuffer.destStride = (int32_t)stride;
-                        constantBuffer.sourceStride = (uint32_t)sourceStride;
-                        constantBuffer.vertexCount = count;
-                        constantBuffer.vertexBase = usindexOffset;
-                        constantBuffer.item = item;
+                        constantBuffer.DstDescOffset = destOffset;
+                        constantBuffer.DstDescSize = (int32_t)stride;
+                        constantBuffer.SrcDescSize = (uint32_t)sourceStride;
+                        constantBuffer.VertCount = count;
+                        constantBuffer.VertexOffset = usindexOffset;
+                        constantBuffer.ShapeId = item;
                         BSMeshCombinerUtility::CopyVertexBuffer(srcVB, vertexBuffer, constantBuffer, pshapeId);
                         uicurrentIndexOffset = usindexOffset;
                         usindexOffset += count;
                         destOffset += count * (uint32_t)stride;
                     }
                     uint32_t indexCount = list[i].triangleCount * 3;
-                    BSGraphics_gRenderer.CreateBufferSR(data->pIndexBuffer);
+                    BSGraphics_gRenderer.CreateBufferSR(data->pIB);
                     // Q14: binding startIndex before computing sourceOffset keeps the doubled byte offset in eax without swapping edi/ebx.
                     uint16_t si = list[i].startIndex;
-                    ibocb.destOffset = indexOffset;
-                    ibocb.sourceOffset = si * 2;
+                    ibocb.DstStartByte = indexOffset;
+                    ibocb.SrcStartByte = si * 2;
                     uint32_t next = indexOffset + indexCount * 2;
-                    ibocb.dwordCount = (((next + 3) & ~3u) - (indexOffset & ~3u)) >> 2;
-                    ibocb.vertexBase = uicurrentIndexOffset;
-                    ibocb.indexCount = indexCount;
-                    BSMeshCombinerUtility::CopyIndexBuffer(data->pIndexBuffer, indexBuffer, ibocb);
-                    BSGraphics_gRenderer.ClearBufferUAVSRV(data->pIndexBuffer);
+                    ibocb.NumThreads = (((next + 3) & ~3u) - (indexOffset & ~3u)) >> 2;
+                    ibocb.Offsets = uicurrentIndexOffset;
+                    ibocb.IndexCount = indexCount;
+                    BSMeshCombinerUtility::CopyIndexBuffer(data->pIB, indexBuffer, ibocb);
+                    BSGraphics_gRenderer.ClearBufferUAVSRV(data->pIB);
                     indexOffset = next;
                     plodLevels[k] += list[i].triangleCount;
                     ++item;
@@ -708,17 +708,17 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
     }
     }
     BSMeshCombinerUtility::VertexBufferCSData vbData;
-    vbData.items = items;
-    vbData.extraBuffer = pshapeId;
-    vbData.vertexBuffer = vertexBuffer;
-    vbData.bound = &bnd;
-    vbData.firstVertexDesc = BSGeometry_GetVertexDesc(firstShape); // BSGeometry::GetVertexDesc (src: PC_PDB_2019)
-    vbData.vertexDesc = newDesc;
-    vbData.extraBytes = extraBytes;
-    vbData.vertexCount = vertexTotal;
-    vbData.itemCount = itemCount;
-    vbData.useAlpha = useAlpha;
-    vbData.fullPrecision = fullPrecision;
+    vbData.pShapeDatas = items;
+    vbData.pShapeIds = pshapeId;
+    vbData.pVertexBuffer = vertexBuffer;
+    vbData.pBoundingElement = &bnd;
+    vbData.SrcVertexDesc = BSGeometry_GetVertexDesc(firstShape); // BSGeometry::GetVertexDesc (src: PC_PDB_2019)
+    vbData.DstVertexDesc = newDesc;
+    vbData.VertSizeIncrease = extraBytes;
+    vbData.VertexCount = vertexTotal;
+    vbData.ShapeCount = itemCount;
+    vbData.DoColorRemap = useAlpha;
+    vbData.Is32BitsPosition = fullPrecision;
     BSMeshCombinerUtility::ProcessBuffers(vbData);
     BSGraphics_gRenderer.ClearBufferUAVSRV(vertexBuffer);
     BSGraphics_gRenderer.ClearBufferUAVSRV(indexBuffer);
@@ -736,7 +736,7 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
         pshape = (BSTriShape*)IRendererResourceManager_pInstance->CreateMeshLODTriShape(plodLevels, 3, newDesc, vertexTotal, triangleTotal, data);
     }
     pshape->kModelBound.m_fRadius = bnd.m_fRadius;
-    pshape->boundCenter = bnd.m_kCenter;
+    pshape->m_kLocal_m_Translate = bnd.m_kCenter;
     delete[] items;
 
     if (useAlpha) {

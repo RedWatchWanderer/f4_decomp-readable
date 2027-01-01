@@ -417,7 +417,7 @@ struct UnequipSelectedItemVisit;
 // call operator is declared only: it runs only inside the declared-only ForEachContainerObject instance below.
 struct UnequipContainerVisit
 {
-    BGSInventoryItem& rScratchItem;
+    BGSInventoryItem& ritem;
     const UnequipSelectedItemVisit& arFunctor;
 
     BSContainer::ForEachResult operator()(ContainerObject* apContObj) const;

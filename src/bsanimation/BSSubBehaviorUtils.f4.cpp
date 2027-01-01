@@ -9,7 +9,7 @@
 // @f4 0x1414afc10  bsanimation/BSSubBehaviorUtils.cpp:21
 namespace ns_BSSubBehaviorUtils_JoinAnimationPaths {
 class BSFixedString {
-  const char *data;
+  const char *pData;
 
 public:
   explicit BSFixedString(const char *);
@@ -23,8 +23,8 @@ template <class T, class Alloc, unsigned N>
 class BSTObjectArena : public Alloc {
 public:
   struct Page {
-    T entries[N];
-    Page *next;
+    T cBuffer[N];
+    Page *pNext;
   };
   struct iterator {
     T *cur;
@@ -35,34 +35,34 @@ public:
     T &operator*() const { return *cur; }
     void operator++() {
       ++cur;
-      if (cur >= page->entries + N) {
-        page = page->next;
+      if (cur >= page->cBuffer + N) {
+        page = page->pNext;
         if (page)
-          cur = page->entries;
+          cur = page->cBuffer;
       }
     }
   };
-  Page *head, **tailLink, *tail, *freePages;
-  T *write, *read;
-  unsigned count;
+  Page *pHead, **ppTail, *pCurr, *pAvail;
+  T *pCurrAddPos, *pCurrHeadPos;
+  unsigned Size;
   T *EndCursor() const {
-    T *e = write;
-    if (tail && e >= tail->entries + N) {
-      Page *n = tail->next;
+    T *e = pCurrAddPos;
+    if (pCurr && e >= pCurr->cBuffer + N) {
+      Page *n = pCurr->pNext;
       if (n)
-        e = n->entries;
+        e = n->cBuffer;
     }
     return e;
   }
   iterator end() const { return iterator(EndCursor(), 0); }
   iterator begin() const {
-    return read == write ? iterator(EndCursor(), 0)
-                         : iterator(head ? read : 0, head);
+    return pCurrHeadPos == pCurrAddPos ? iterator(EndCursor(), 0)
+                         : iterator(pHead ? pCurrHeadPos : 0, pHead);
   }
 };
 
 template <class T, int N, class Policy> class BSStringT {
-  T buffer[N];
+  T pMemberString[N];
   T *pString;
   unsigned short sLen, sMaxLen;
 
@@ -86,7 +86,7 @@ bool JoinAnimationPaths(
         &arAnimationPathA,
     BSFixedString &arJoinedPath) {
   bool success = false;
-  if (arAnimationPathA.count) {
+  if (arAnimationPathA.Size) {
     BSStringT<char, 1024, FixedLengthMemoryManagementPol> joinedPathName;
     auto it = arAnimationPathA.begin(), end = arAnimationPathA.end();
     joinedPathName.Set((*it).QString(), 0);
@@ -118,7 +118,7 @@ struct ScrapBuffer {
 };
 
 struct QueryContext {
-    __forceinline QueryContext() : head(0), tail(&head), unk38(0), unk40(_mm_setzero_si128()), unk50(0), unk58(0) {}
+    __forceinline QueryContext() : pHead(0), ppTail(&pHead), pCurr(0), unk40(_mm_setzero_si128()), pCurrHeadPos(0), unk58(0) {}
     __forceinline ~QueryContext() {
         BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor();
     }
@@ -126,11 +126,11 @@ struct QueryContext {
     void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor();
 
     ScrapBuffer buffer;
-    void* head;
-    void** tail;
-    uint64_t unk38;
+    void* pHead;
+    void** ppTail;
+    uint64_t pCurr;
     __m128i unk40;
-    uint64_t unk50;
+    uint64_t pCurrHeadPos;
     uint32_t unk58;
 };
 
@@ -151,28 +151,28 @@ namespace ns_BSSubBehaviorUtils_CreateID_BSTObjectArena {
 template <class CharT, int Size, class AllocPolicy>
 class BSStringT {
 public:
-    BSStringT() : pString(0), usSize(0), usMaxSize(0) {}
+    BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
 
     bool Set(const char* apText, size_t aiLength = 0);
 
     void ToLower() {
         if (pString) {
-            _strlwr_s(pString, usSize + 1);
+            _strlwr_s(pString, sLen + 1);
         }
     }
 
     uint32_t Length() const {
-        return usSize == 0xFFFF ? static_cast<uint32_t>(strlen(pString)) : usSize;
+        return sLen == 0xFFFF ? static_cast<uint32_t>(strlen(pString)) : sLen;
     }
 
     const char* QString() const {
         return pString ? pString : "";
     }
 
-    CharT pBuffer[Size];
+    CharT pMemberString[Size];
     CharT* pString;
-    uint16_t usSize;
-    uint16_t usMaxSize;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 };
 
 

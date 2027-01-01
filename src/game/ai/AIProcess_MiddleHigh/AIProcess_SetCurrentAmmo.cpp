@@ -170,7 +170,7 @@ public:
         short maxX, maxY, maxZ;
     };
 
-    Bounds bounds;
+    Bounds BoundData;
     BGSMod::Template::Items objectTemplate;
     BGSPreviewTransform previewTransform;
     BGSSoundTagComponent soundTagComponent;
@@ -246,10 +246,10 @@ public:
 
 struct AMMO_DATA
 {
-    BGSProjectile* projectile;
-    unsigned int health;
-    unsigned char flags;
-    float damage;
+    BGSProjectile* pProjectile;
+    unsigned int uiHealth;
+    unsigned char cFlags;
+    float fDamage;
 };
 
 class TESAmmo : public TESBoundObject,
@@ -267,7 +267,7 @@ class TESAmmo : public TESBoundObject,
 public:
     AMMO_DATA data;
     BSFixedString shortDescription;
-    TESModel shellCasing;
+    TESModel ShellCasing;
 };
 
 // src: RTTI and PC_PDB_2019 0x1402fb240
@@ -310,7 +310,7 @@ public:
     BSSoundHandle attackSound;
     BSSoundHandle attackLoopSound;
     BSSoundHandle attackFailSound;
-    BSTArray<NiPoint3, BSTArrayHeapAllocator> fireLocations;
+    BSTArray<NiPoint3, BSTArrayHeapAllocator> FireLocationArray;
     NiAVObject* fireNode;
     NiPointer<QueuedFile> spProjectilePreload;
 };
@@ -402,8 +402,8 @@ struct SetAmmoItemInfoFunctor : InventoryUserUIUtils::ItemChangeComparator
 
 struct FindAmmoInContainer
 {
-    BGSInventoryItem& item;
-    const SetAmmoItemInfoFunctor& findAndSetAmmoItemInfo;
+    BGSInventoryItem& ritem;
+    const SetAmmoItemInfoFunctor& arFunctor;
 };
 
 // src: RTTI and Actor's inherited inventory and process fields
@@ -446,7 +446,7 @@ void AIProcess::SetCurrentAmmo(BGSEquipIndex aEquipIndex, TESAmmo* apAmmo)
 
         if (apAmmo)
         {
-            if (BGSProjectile* projectile = apAmmo->data.projectile)
+            if (BGSProjectile* projectile = apAmmo->data.pProjectile)
             {
                 const IO_TASK_PRIORITY epriority = this == pPlayer->pCurrentProcess
                     ? IO_TASK_PRIORITY_CRITICAL : IO_TASK_PRIORITY_VERY_LOW;

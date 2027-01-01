@@ -200,15 +200,15 @@ namespace ns_TESObjectDOOR_InitItemImpl {
 extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 struct TESObjectDOOR;
-struct LinkFunctor_TESObjectDOOR_InitItemImpl { TESObjectDOOR* owner;unsigned* id; };
+struct LinkFunctor_TESObjectDOOR_InitItemImpl { TESObjectDOOR* __this;unsigned* uitempint; };
 struct Container_BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lambda_2be1e6d6 { void BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lambda_2be1e6d6(LinkFunctor_TESObjectDOOR_InitItemImpl*,bool); };
 void TESForm_AddCompileIndex(unsigned&,void*);void* BGSAudio_GetSoundDescriptor_uint(unsigned);
-struct TESObjectDOOR { char first[16];unsigned flags;char rest[0x104];void* sound1;void* sound2;void* sound3;void* p130;Container_BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lambda_2be1e6d6 links;
- bool IsDeleted()const{return(flags>>3)&1;}void* TESForm_GetFile(int);void TESForm_SetInitialized(bool);void TESObjectDOOR_InitItemImpl(); };
+struct TESObjectDOOR { char first[16];unsigned iFormFlags;char rest[0x104];void* pOpenSound;void* pCloseSound;void* pLoopSound;void* p130;Container_BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lambda_2be1e6d6 links;
+ bool IsDeleted()const{return(iFormFlags>>3)&1;}void* TESForm_GetFile(int);void TESForm_SetInitialized(bool);void TESObjectDOOR_InitItemImpl(); };
 void TESObjectDOOR::TESObjectDOOR_InitItemImpl(){Context context(0x62);if(!IsDeleted()){unsigned uitempint=0;LinkFunctor_TESObjectDOOR_InitItemImpl linker={this,&uitempint};links.BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lambda_2be1e6d6(&linker,true);
- uitempint=(unsigned)(size_t)sound1;if(uitempint){TESForm_AddCompileIndex(uitempint,TESForm_GetFile(-1));sound1=BGSAudio_GetSoundDescriptor_uint(uitempint);}
- uitempint=(unsigned)(size_t)sound2;if(uitempint){TESForm_AddCompileIndex(uitempint,TESForm_GetFile(-1));sound2=BGSAudio_GetSoundDescriptor_uint(uitempint);}
- uitempint=(unsigned)(size_t)sound3;if(uitempint){TESForm_AddCompileIndex(uitempint,TESForm_GetFile(-1));sound3=BGSAudio_GetSoundDescriptor_uint(uitempint);}
+ uitempint=(unsigned)(size_t)pOpenSound;if(uitempint){TESForm_AddCompileIndex(uitempint,TESForm_GetFile(-1));pOpenSound=BGSAudio_GetSoundDescriptor_uint(uitempint);}
+ uitempint=(unsigned)(size_t)pCloseSound;if(uitempint){TESForm_AddCompileIndex(uitempint,TESForm_GetFile(-1));pCloseSound=BGSAudio_GetSoundDescriptor_uint(uitempint);}
+ uitempint=(unsigned)(size_t)pLoopSound;if(uitempint){TESForm_AddCompileIndex(uitempint,TESForm_GetFile(-1));pLoopSound=BGSAudio_GetSoundDescriptor_uint(uitempint);}
  TESForm_SetInitialized(true);}}
 }   // namespace ns_TESObjectDOOR_InitItemImpl
 
@@ -482,7 +482,7 @@ public:
     OBJ_REFR data;                      // 0xC0
     LOADED_REF_DATA* pLoadedData;                  // 0xF0
     BGSInventoryList* pInventoryList;               // 0xF8
-    ExtraDataList* pExtraList;          // 0x100
+    ExtraDataList* spExtraList;          // 0x100
     uint64_t uiModelState;              // 0x108
 };
 static_assert(sizeof(TESObjectREFR) == 0x110 && offsetof(TESObjectREFR, data) == 0xC0, "TESObjectREFR");
@@ -780,9 +780,9 @@ public:
     BGSSoundDescriptorForm* pLoopSound;
     unsigned char cFlags;               // 0x130
     unsigned char arrayData[0x17];
-    uint32_t uiRandomTeleports;         // 0x148
+    uint32_t RandomTeleports_iSize;         // 0x148
 };
-static_assert(offsetof(TESObjectDOOR, uiRandomTeleports) == 0x148, "TESObjectDOOR");
+static_assert(offsetof(TESObjectDOOR, RandomTeleports_iSize) == 0x148, "TESObjectDOOR");
 
 TESObjectREFR* FindTransitionCellDeltaTransform(NiTransform& arDelta, const TESObjectREFR& arDoor); // FindTransitionCellDeltaTransform
 
@@ -798,7 +798,7 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
     Actor* pactor = 0;
     if (apActionRef)
         pactor = apActionRef->cFormType == ACHR_ID ? static_cast<Actor*>(apActionRef) : 0;
-    if (!ptelData && uiRandomTeleports > 0)
+    if (!ptelData && RandomTeleports_iSize > 0)
     {
         TESObjectREFR* pteldoor = FindRandomTeleportTarget(apItemActivated, apActionRef);
         if (!pteldoor)
@@ -886,7 +886,7 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
         NiPoint3 teleportLocation = ptelData->GetTeleportPosition();
         pactor->AdjustTeleportLocationForFollowers(ptelcell, ptelworld, ptelData->GetTeleportRotation().z, teleportLocation);
         pactor->SetPosition(teleportLocation, true);
-        pactor->pExtraList->AddBadPositionExtra();
+        pactor->spExtraList->AddBadPositionExtra();
         pactor->m_uFlags &= ~0x2000;
         if (pactor->IsEscortingPlayer())
             pactor->ClearPath();
@@ -905,7 +905,7 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
         else if (apItemActivated->Get3D())
         {
             BSSoundHandle hnpcDoorSound;
-            apItemActivated->pExtraList->GetActivateLoopSound(hnpcDoorSound);
+            apItemActivated->spExtraList->GetActivateLoopSound(hnpcDoorSound);
             if (!BSSoundHandle_IsValid(hnpcDoorSound))
             {
                 float fdistance = BSAudioManager_QInstance()->GetListenerDistance(apItemActivated->data.Location);
@@ -913,7 +913,7 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
                 BSAudioManager_QInstance()->GetSoundHandle(hnpcDoorSound, *pdescriptor, fdistance, 0x10, 0);
                 hnpcDoorSound.SetPosition(apItemActivated->data.Location);
                 hnpcDoorSound.Play();
-                apItemActivated->pExtraList->SetActivateLoopSound(hnpcDoorSound);
+                apItemActivated->spExtraList->SetActivateLoopSound(hnpcDoorSound);
             }
         }
     }
@@ -1050,17 +1050,17 @@ template<int A, int B> class BSUntypedPointerHandle;
 template<class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle
 {
 public:
-    BSPointerHandle() : uiHandle(0) {}
-    BSPointerHandle(const BSPointerHandle& aRhs) : uiHandle(aRhs.uiHandle) {}
-    BSPointerHandle& operator=(const BSPointerHandle& aRhs) { uiHandle = aRhs.uiHandle; return *this; }
-    uint32_t uiHandle;
+    BSPointerHandle() : iBits(0) {}
+    BSPointerHandle(const BSPointerHandle& aRhs) : iBits(aRhs.iBits) {}
+    BSPointerHandle& operator=(const BSPointerHandle& aRhs) { iBits = aRhs.iBits; return *this; }
+    uint32_t iBits;
 };
 
 
 class DoorTeleportData
 {
 public:
-    TESObjectCELL* pLinkedDoor;
+    TESObjectCELL* pTransitionCell;
     char pad08[0x24 - 0x08];
     uint8_t cFlags;
 };
@@ -1305,7 +1305,7 @@ void TESObjectDOOR::HandleOpenFinish(TESObjectREFR* apItemActivated, TESObjectRE
     MemoryContextScope ctx(0x66);
     if (!apItemActivated)
         return;
-    if (apItemActivated->GetTeleport() && !apItemActivated->GetTeleport()->pLinkedDoor) {
+    if (apItemActivated->GetTeleport() && !apItemActivated->GetTeleport()->pTransitionCell) {
         BGSOpenCloseForm::HandleActivate(apItemActivated, apActionRef);
         if (apActionRef && apActionRef == TESObjectREFR_pPlayerRefr) {
             BSPointerHandle<TESObjectREFR> href = apItemActivated->GetHandle();
@@ -1612,25 +1612,25 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() throw() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
-  T *operator->() const { return ptr; }
+  T *operator->() const { return m_pObject; }
   NiPointer &operator=(T *apObject) throw() {
-    T *pold = ptr;
+    T *pold = m_pObject;
     if (pold != apObject) {
       if (apObject)
         _InterlockedIncrement(&apObject->refCount);
-      ptr = apObject;
+      m_pObject = apObject;
       if (pold)
         pold->Release();
     }
     return *this;
   }
-  operator T *() const { return ptr; }
+  operator T *() const { return m_pObject; }
 };
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
@@ -1659,14 +1659,14 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     HandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) != iIndex) {
+        (static_cast<unsigned>(spSmartPointerOut.m_pObject->refCount) >> 11) != iIndex) {
       aHandle.value = 0;
       spSmartPointerOut = 0;
     }
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.ptr != 0;
+  return spSmartPointerOut.m_pObject != 0;
 }
 extern float Calendar_GetHour(const Calendar *self) throw();
 extern void ProcessLists_BuildFollowerListRecursive(ProcessLists *self, Actor *apActor, void *aReturnArray) throw();
@@ -1871,11 +1871,11 @@ public:
     NiMatrix3& operator=(const NiMatrix3& aMatrix)
     {
         for (int i = 0; i < 3; ++i)
-            entry[i] = aMatrix.entry[i];
+            m_pEntry[i] = aMatrix.m_pEntry[i];
         return *this;
     }
 
-    NiPoint4 entry[3];
+    NiPoint4 m_pEntry[3];
 };
 
 // A 16-byte aligned point, worked on with SSE.  src: PC_PDB_2019 (class key)
@@ -1903,9 +1903,9 @@ public:
 inline NiPoint3A NiMatrix3::operator*(const NiPoint3& aPoint) const
 {
     NiPoint3A result;
-    result.x = entry[0].x * aPoint.x + entry[1].x * aPoint.y + entry[2].x * aPoint.z;
-    result.y = entry[0].y * aPoint.x + entry[1].y * aPoint.y + entry[2].y * aPoint.z;
-    result.z = entry[0].z * aPoint.x + entry[1].z * aPoint.y + entry[2].z * aPoint.z;
+    result.x = m_pEntry[0].x * aPoint.x + m_pEntry[1].x * aPoint.y + m_pEntry[2].x * aPoint.z;
+    result.y = m_pEntry[0].y * aPoint.x + m_pEntry[1].y * aPoint.y + m_pEntry[2].y * aPoint.z;
+    result.z = m_pEntry[0].z * aPoint.x + m_pEntry[1].z * aPoint.y + m_pEntry[2].z * aPoint.z;
     return result;
 }
 
@@ -1930,12 +1930,12 @@ public:
 // The arguments of a scene graph update.  src: Gamebryo (NiUpdateData)
 class NiUpdateData {
 public:
-    NiUpdateData() : fTime(0.0f), pCamera(nullptr), uiFlags(0), unresolved_18(0) {}
+    NiUpdateData() : fTime(0.0f), pCamera(nullptr), uiFlags(0), FadeNodeDepth(0) {}
 
     float fTime;   // 0x0
     NiCamera* pCamera;   // 0x8
     uint64_t uiFlags;   // 0x10
-    uint32_t unresolved_18;   // 0x18
+    uint32_t FadeNodeDepth;   // 0x18
 };
 
 // src: RTTI and the vtables of NiObject, NiAVObject, NiNode and BSGeometry
@@ -1958,7 +1958,7 @@ class NiObjectNET : public NiObject {
 public:
     BSFixedString m_kName;
     NiPointer<NiTimeController> m_spControllers;
-    NiExtraData** m_ppkExtra;
+    NiExtraData** pExtra;
 };
 
 class NiAVObject : public NiObjectNET {
@@ -2107,7 +2107,7 @@ struct LOADED_CELL_DATA {
     BSTArray<NiPointer<NiAVObject> > unresolved_78;
     BSTArray<NiPointer<NiAVObject> > unresolved_90;
     BSTArray<NiPointer<NiAVObject> > unresolved_a8;
-    BSTArray<NiPointer<NiAVObject> > CombinedGeometry;   // 0xc0: the cell's precombined objects (reasoned name)
+    BSTArray<NiPointer<NiAVObject> > PreCombinedA;   // 0xc0: the cell's precombined objects (reasoned name)
 };
 
 class TESFullName : public BaseFormComponent {
@@ -2248,13 +2248,13 @@ public:
     // 0x00-0x57 are not identified yet.
     void* unresolved_00;
     void* unresolved_08;
-    void* unresolved_10;
-    GridCellArray* unresolved_18;
-    NiNode* unresolved_20;
-    NiNode* unresolved_28;
-    NiNode* unresolved_30;
-    NiDirectionalLight* unresolved_38;
-    NiFogProperty* unresolved_40;
+    void* pGridDistantA;
+    GridCellArray* pGridCellA;
+    NiNode* pObjRoot;
+    NiNode* pLODLandRoot;
+    NiNode* pObjLODWaterRoot;
+    NiDirectionalLight* pObjLight;
+    NiFogProperty* pObjFog;
     void* unresolved_48;
     void* unresolved_50;
     TESObjectCELL* pInteriorCell;   // 0x58: the loaded interior cell (reasoned name)
@@ -2406,8 +2406,8 @@ void TESObjectDOOR::AttachTransitionCell(TESObjectREFR& arDoorRef)
         if (ploaded) {
             // Q14: a one-element array keeps the iterator in memory, as the game's code does (its twin
             // DetachCombinedObjectArt 0x1403b42e0 does the same).
-            NiPointer<NiAVObject>* it[1] = {ploaded->CombinedGeometry.begin()};
-            NiPointer<NiAVObject>* end = ploaded->CombinedGeometry.end();
+            NiPointer<NiAVObject>* it[1] = {ploaded->PreCombinedA.begin()};
+            NiPointer<NiAVObject>* end = ploaded->PreCombinedA.end();
             for (; it[0] != end; ++it[0]) {
                 NiAVObject* pobject = *it[0];
                 if (pobject) {
@@ -2772,9 +2772,9 @@ class BSScrapArrayAllocator
 public:
     void Deallocate();
 
-    ScrapHeap* pHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
-    uint32_t uiBufferSize;
+    uint32_t uiAllocSize;
 };
 
 void BSTArrayBase_ctor(BSTArrayBase* apArray);
@@ -2787,9 +2787,9 @@ class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
 public:
     BSScrapArray(uint32_t auiCount)
     {
-        pHeap = 0;
+        pScrapHeap = 0;
         pBuffer = 0;
-        uiBufferSize = 0;
+        uiAllocSize = 0;
         BSTArrayBase_ctor(this);
         BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
         BSTArrayBase_InitialReserve(this, functor, auiCount, sizeof(T));
@@ -2823,9 +2823,9 @@ public:
     static TESObjectREFR* PickRandomTeleportDoorInSpace(TESForm* apDestination, TESForm* apSpace, TESObjectREFR** appBackup);
 
     char pad20[0x20];
-    uint16_t cCellFlags;
+    uint16_t sCellFlags;
 
-    bool IsInterior() const { return (cCellFlags & 1) != 0; }
+    bool IsInterior() const { return (sCellFlags & 1) != 0; }
 };
 
 class TESObjectREFR : public TESForm
@@ -2928,9 +2928,9 @@ void BSVisit_TraverseScenegraphGeometries_lambda_701ccec3(NiAVObject* apObject, 
 struct DoorCloneVisitor {
     int TESObjectDOOR_lambda_3b9fe944_operator_call(NiPointer<NiAVObject> aspRoot) const;
 
-    bhkWorld* pWorld;
-    NiNode* pParent;
-    NiUpdateData* pUpdateData;
+    bhkWorld* phkworld;
+    NiNode* pnode;
+    NiUpdateData* ud;
 };
 
 // src: PC_PDB_2019 0x1403401f0 (a lambda in TESObjectDOOR.cpp)
@@ -2939,10 +2939,10 @@ int DoorCloneVisitor::TESObjectDOOR_lambda_3b9fe944_operator_call(NiPointer<NiAV
     if (pRoot) {
         NiAVObject* pClone = static_cast<NiAVObject*>(pRoot->Clone());
         NiPointer<NiAVObject> spClone(pClone);
-        pParent->AttachChild(pClone, true);
-        spClone->Update(*pUpdateData);
+        pnode->AttachChild(pClone, true);
+        spClone->Update(*ud);
         BSVisit_TraverseScenegraphGeometries_lambda_701ccec3(spClone, GeometryFunctor());
-        pWorld->AddObjects(spClone, true, true, 0, true, 0);
+        phkworld->AddObjects(spClone, true, true, 0, true, 0);
     }
     return BSContainer::Continue;
 }
@@ -2966,13 +2966,13 @@ struct TESObjectCELL {
     uint64_t unk78;
     uint32_t ReferencesA_iSize;
     uint8_t unk84[0xc0 - 0x84];
-    BSSpinLock lock;
+    BSSpinLock kSpinLock;
 };
 
 struct Arg {
-    void** p0;
-    void* p8;
-    void** p10;
+    void** apItemActivated;
+    void* inv;
+    void** ptransdoor;
 };
 
 extern void* TESObjectREFR_pPlayerRefr;
@@ -2981,11 +2981,11 @@ extern bool TESObjectDOOR_IsRefInTransitionCell(void* item, void* a);
 extern void MoveRefToLinkedCell(void* a, void* b, void* c, void* item);
 
 int TESObjectCELL_ForEachReference_lambda_789b5c97(TESObjectCELL* self, Arg* aFunc) {
-    LockGuard guard(&self->lock);
+    LockGuard guard(&self->kSpinLock);
     for (int64_t i = static_cast<int32_t>(self->ReferencesA_iSize) - 1; i >= 0; --i) {
         void* item = self->ReferencesA_pBuffer[i];
-        if (item && item != TESObjectREFR_pPlayerRefr && ShouldRefMoveWithTransCell(item) && TESObjectDOOR_IsRefInTransitionCell(item, *aFunc->p0)) {
-            MoveRefToLinkedCell(aFunc->p8, *aFunc->p0, *aFunc->p10, item);
+        if (item && item != TESObjectREFR_pPlayerRefr && ShouldRefMoveWithTransCell(item) && TESObjectDOOR_IsRefInTransitionCell(item, *aFunc->apItemActivated)) {
+            MoveRefToLinkedCell(aFunc->inv, *aFunc->apItemActivated, *aFunc->ptransdoor, item);
         }
     }
     return BSContainer::Continue;

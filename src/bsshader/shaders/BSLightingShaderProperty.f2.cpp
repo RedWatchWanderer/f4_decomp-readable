@@ -14,21 +14,21 @@ struct TextureMethods {
 };
 struct Texture {
   TextureMethods *methods;
-  long references;
+  long m_uiRefCount;
 };
 
-struct TextureRef {
-  Texture *value;
+struct NiPointer_NiTexture {
+  Texture *m_pObject;
 
-  void operator=(const TextureRef &other) {
-    Texture *previous = value;
-    Texture *replacement = other.value;
+  void operator=(const NiPointer_NiTexture &other) {
+    Texture *previous = m_pObject;
+    Texture *replacement = other.m_pObject;
     if (previous != replacement) {
       if (replacement)
-        _InterlockedIncrement(&replacement->references);
-      value = replacement;
+        _InterlockedIncrement(&replacement->m_uiRefCount);
+      m_pObject = replacement;
       if (previous) {
-        long remaining = _InterlockedDecrement(&previous->references);
+        long remaining = _InterlockedDecrement(&previous->m_uiRefCount);
         if (remaining == 0)
           previous->methods->deleteThis(previous);
       }
@@ -36,7 +36,7 @@ struct TextureRef {
   }
 };
 
-extern TextureRef BSGraphics_gState_pDefaultTextureBlack_m_pObject, BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
+extern NiPointer_NiTexture BSGraphics_gState_pDefaultTextureBlack_m_pObject, BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
 struct Color {
   float r, g, b;
   Color operator*(float scale) const {
@@ -55,13 +55,13 @@ struct LightingMaterial {
   char parameters[0x38];
   Color specular;
   float gloss;
-  TextureRef normal;
+  NiPointer_NiTexture normal;
   char textureData[0x20];
   unsigned normalMode;
   char materialData[0x14];
   float emissiveScale, intensity;
   char lightingData[0x30];
-  TextureRef environment;
+  NiPointer_NiTexture environment;
 };
 struct SceneObject;
 struct SceneMethods {
@@ -91,9 +91,9 @@ struct BSGeometry : SceneObject {
 
 struct BSLightingShaderProperty {
   char propertyData[0x30];
-  uint64_t flags;
+  uint64_t ulFlags;
   char renderData[0x20];
-  LightingMaterial *material;
+  LightingMaterial *pMaterial;
     void MakeValidForRendering(BSGeometry *geometry);
 };
 extern void BSShaderProperty_SetFlag(BSLightingShaderProperty *, unsigned, bool);
@@ -112,29 +112,29 @@ void BSLightingShaderProperty::MakeValidForRendering(BSGeometry *apGeometry) {
   if (!(BSGeometry_GetVertexDesc(apGeometry) & 0x80200000000000ull))
     apGeometry->methods->setCulled(apGeometry, true);
   if (!(BSGeometry_GetVertexDesc(apGeometry) & 0x401000000000000ull) &&
-      !((flags & (1ull << 12)) > 0))
+      !((ulFlags & (1ull << 12)) > 0))
     apGeometry->methods->setCulled(apGeometry, true);
-  LightingMaterial *pmat = this->material;
-  if ((flags & (1ull << 20)) > 0) {
+  LightingMaterial *pmat = this->pMaterial;
+  if ((ulFlags & (1ull << 20)) > 0) {
     pmat->normal = BSGraphics_gState_pDefaultTextureBlack_m_pObject;
     pmat->normalMode = 3;
   }
-  if ((flags & 1) > 0 && this->material->emissiveScale < 0.f)
+  if ((ulFlags & 1) > 0 && this->pMaterial->emissiveScale < 0.f)
     pmat->emissiveScale = 1.f;
-  if ((flags & (1ull << 61)) > 0 &&
-      !((flags & (1ull << 37)) > 0))
+  if ((ulFlags & (1ull << 61)) > 0 &&
+      !((ulFlags & (1ull << 37)) > 0))
     BSShaderProperty_SetFlag(this, 61, false);
-  if ((flags & (1ull << 17)) > 0 && !apGeometry->spSkinInstance)
+  if ((ulFlags & (1ull << 17)) > 0 && !apGeometry->spSkinInstance)
     BSShaderProperty_SetFlag(this, 17, false);
-  if ((flags & 1) > 0 &&
-      this->material->specular * this->material->intensity ==
+  if ((ulFlags & 1) > 0 &&
+      this->pMaterial->specular * this->pMaterial->intensity ==
           NiColor_BLACK)
     BSShaderProperty_SetFlag(this, 0, false);
-  if ((flags & (1ull << 38)) > 0 && (flags & 128) > 0)
+  if ((ulFlags & (1ull << 38)) > 0 && (ulFlags & 128) > 0)
     BSShaderProperty_SetFlag(this, 38, false);
-  if ((flags & 128) > 0) {
-    LightingMaterial *active = this->material;
-    if (!BSGraphics_Renderer_IsTextureCubeMap(&BSGraphics_gRenderer, active->environment.value))
+  if ((ulFlags & 128) > 0) {
+    LightingMaterial *active = this->pMaterial;
+    if (!BSGraphics_Renderer_IsTextureCubeMap(&BSGraphics_gRenderer, active->environment.m_pObject))
       active->environment = BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
   }
   BSShaderProperty_SetFlag(this, 40, false);

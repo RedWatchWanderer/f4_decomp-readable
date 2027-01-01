@@ -109,8 +109,8 @@ namespace bnet
             void Release();
 
         private:
-            Source* observable;
-            Observer* previous;
+            Source* m_observable;
+            Observer* m_terminationState;
             Observer* next;
         };
     }
@@ -160,12 +160,12 @@ namespace bnet
         {
             bnet_AsyncOperationProxy_ctor(this, std::move(other));
         }
-        ~AsyncOperationProxy() { observer.Release(); }
-        uint64_t GetRequestId() const { return requestId; }
+        ~AsyncOperationProxy() { m_observer.Release(); }
+        uint64_t GetRequestId() const { return m_operationId; }
 
     private:
-        _impl::Observer<_impl::Observable<_impl::AsyncOperation, BNetError> > observer;
-        uint64_t requestId;
+        _impl::Observer<_impl::Observable<_impl::AsyncOperation, BNetError> > m_observer;
+        uint64_t m_operationId;
     };
 
     // src: reasoned names for callback state and inline response storage
@@ -279,12 +279,12 @@ namespace BSPlatform
     public:
         bool IsLoggedIn(bool requireSession) const;
 
-        BSBethesdaPlatform* platform;
+        BSBethesdaPlatform* pParent;
         void* account;
-        bnet::Session& GetSession() const { return *session; }
+        bnet::Session& GetSession() const { return *upUser_m_ptr; }
 
     private:
-        bnet::Session* session;
+        bnet::Session* upUser_m_ptr;
     };
 
     class BSBNetLogger
@@ -303,9 +303,9 @@ namespace BSPlatform
         static void operator delete(void* memory);
 
         explicit BSAsyncRequestBase(bnet::AsyncOperationProxy&& proxy)
-            : operation(std::move(proxy)), startedAt(0), state(0)
+            : operation(std::move(proxy)), iCreateTime(0), uNameCrc32(0)
         {
-            startedAt = std::chrono::duration_cast<std::chrono::milliseconds>(
+            iCreateTime = std::chrono::duration_cast<std::chrono::milliseconds>(
                 std::chrono::system_clock::now().time_since_epoch()).count();
         }
 
@@ -313,9 +313,9 @@ namespace BSPlatform
 
     private:
         bnet::AsyncOperationProxy operation;
-        int64_t startedAt;
-        BSFixedString name;
-        unsigned int state;
+        int64_t iCreateTime;
+        BSFixedString sName;
+        unsigned int uNameCrc32;
     };
 
     template <class Function>

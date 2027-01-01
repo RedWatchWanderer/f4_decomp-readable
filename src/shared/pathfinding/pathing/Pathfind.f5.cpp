@@ -273,7 +273,7 @@ public:
     NiPoint3 Location;                                                        // 0x00
     const BSNavmeshInfo* pNavMesh;                                            // 0x10
     const void* pNavMeshes;                                                   // 0x18
-    BSPathingCell* pCell;                                                     // 0x20
+    BSPathingCell* spCell;                                                     // 0x20
     unsigned short usTriangle;                                                // 0x28
     unsigned char uiFlags;                                                    // 0x2a
     unsigned char uiClientData;                                               // 0x2b
@@ -289,16 +289,16 @@ public:
     void SetCoverData(unsigned short ausCoverHeight, unsigned short ausCrouchHeight, unsigned short ausStandHeight,
                       bool abLeanLeft, bool abLeanRight, unsigned char aucEdge);
 
-    NiPoint3 kEdgeStart;            // 0x38
-    NiPoint3 kEdgeEnd;              // 0x44
-    NiPoint3 kCoverNormal;          // 0x50
-    unsigned char usCoverHeight;    // 0x5c
-    unsigned char ucCrouchHeight;   // 0x5d
-    unsigned char ucStandHeight;    // 0x5e
-    bool bLeanLeft;                 // 0x5f
-    bool bLeanRight;                // 0x60
-    unsigned char ucEdge;           // 0x61
-    unsigned char ucFlags;          // 0x62
+    NiPoint3 LeftVertex;            // 0x38
+    NiPoint3 RightVertex;              // 0x44
+    NiPoint3 EdgeDirection;          // 0x50
+    unsigned char cCoverHeight;    // 0x5c
+    unsigned char bStandCover;   // 0x5d
+    unsigned char bHigherThanCrouch;    // 0x5e
+    bool bLeftEdgeOpen;                 // 0x5f
+    bool bRightEdgeOpen;                // 0x60
+    unsigned char cEdge;           // 0x61
+    unsigned char cState;          // 0x62
 };
 
 class BSNavmeshCoverEdge
@@ -327,8 +327,8 @@ struct BSNavmeshTriangle
 {
     unsigned short Vertices[3];   // 0x00
     unsigned short Triangles[3];  // 0x06
-    unsigned int uiExtraInfo;     // 0x0c
-    unsigned int uiFlags;         // 0x10
+    unsigned int fHeight;     // 0x0c
+    unsigned int TriangleFlags;         // 0x10
     unsigned int uiCover;         // 0x14
 };
 
@@ -565,7 +565,7 @@ unsigned int Pathing::GetCoverPoints(const BSTSmartPointer<PathingRequestCover, 
         for (unsigned short usTriangle = 0; usTriangle < usNumTriangles; ++usTriangle)
         {
             const BSNavmeshTriangle& triangle = spNavmesh->Triangles[usTriangle];
-            if (!((triangle.uiFlags & NAVMESH_COVER_HAS_COVER_MASK_Pathfind) > 0))
+            if (!((triangle.TriangleFlags & NAVMESH_COVER_HAS_COVER_MASK_Pathfind) > 0))
                 continue;
 
             NiPoint3 center = spNavmesh->ComputeTriangleCenter(usTriangle);
@@ -647,9 +647,9 @@ unsigned int Pathing::GetCoverPoints(const BSTSmartPointer<PathingRequestCover, 
                     if (BSNavmeshMath::Find2DIntersection(checkPoint2D, threatPos2D, edge0, edge1))
                     {
                         PathingCoverLocation newLoc(checkPoint, BSNavmesh_QNavmeshInfo(spNavmesh.pPtr), usTriangle);
-                        newLoc.kEdgeStart = *edge.pVertex1;
-                        newLoc.kEdgeEnd = *edge.pVertex0;
-                        newLoc.kCoverNormal = coverNormal;
+                        newLoc.LeftVertex = *edge.pVertex1;
+                        newLoc.RightVertex = *edge.pVertex0;
+                        newLoc.EdgeDirection = coverNormal;
                         newLoc.SetCoverData(usCoverHeight, usCrouchHeight, usStandHeight, bLeanLeft, bLeanRight,
                                             static_cast<unsigned char>(usEdge));
 

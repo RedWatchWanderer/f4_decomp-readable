@@ -227,9 +227,9 @@ extern Allocator hkContainerHeapAllocator_s_alloc;
 extern char hkBaseObject_vftable;
 
 struct BufferBlock {
-    void* data;
-    uint32_t field08;
-    int32_t count;
+    void* m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 struct hknpVehicleDefaultSuspension {
@@ -241,16 +241,16 @@ struct hknpVehicleDefaultSuspension {
 
 static void FreeBlock(BufferBlock* block, uint32_t itemSize)
 {
-    int32_t count = block->count;
-    block->field08 = 0;
+    int32_t count = block->m_capacityAndFlags;
+    block->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * itemSize;
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->bufFree(block->data, bytes);
+        allocator->bufFree(block->m_data, bytes);
     }
-    block->data = 0;
-    block->count = static_cast<int32_t>(0x80000000u);
+    block->m_data = 0;
+    block->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 
 void hknpVehicleDefaultSuspension_dtor(hknpVehicleDefaultSuspension* object)

@@ -61,12 +61,12 @@ public:
 class NiBillboardNode : public NiNode_ctor_
 {
 public:
-    NiBillboardNode() throw() : NiNode_ctor_(0), flags(1) {}
+    NiBillboardNode() throw() : NiNode_ctor_(0), m_uFlags(1) {}
     virtual ~NiBillboardNode() throw();
 
     NiBillboardNode* NiBillboardNode_CreateClone(NiCloningProcess& cloning);   // CreateClone
 
-    uint16_t flags;     // 0x140
+    uint16_t m_uFlags;     // 0x140
 };
 
 NiBillboardNode* NiBillboardNode::NiBillboardNode_CreateClone(NiCloningProcess& kCloning)
@@ -74,7 +74,7 @@ NiBillboardNode* NiBillboardNode::NiBillboardNode_CreateClone(NiCloningProcess& 
     ScopedMemoryContext_141bb78a0 context(0x3b);
     NiBillboardNode* pkObject = new NiBillboardNode;
     NiNode_CopyMembers(pkObject, kCloning);
-    pkObject->flags = flags;
+    pkObject->m_uFlags = m_uFlags;
     return pkObject;
 }
 }   // namespace ns_NiBillboardNode_CreateClone
@@ -94,7 +94,7 @@ struct NiBillboardNode
 struct Arg1
 {
 	char pad00[0x140];
-	unsigned short u140;
+	unsigned short m_uFlags;
 };
 
 void NiNode_CopyMembers();
@@ -103,7 +103,7 @@ void NiBillboardNode::CopyMembers(Arg1* pkDest)
 {
 	NiNode_CopyMembers();
 	unsigned short u1402 = m_uFlags;
-	pkDest->u140 = (unsigned short)u1402;
+	pkDest->m_uFlags = (unsigned short)u1402;
 }
 }   // namespace ns_NiBillboardNode_CopyMembers
 
@@ -134,8 +134,8 @@ public:
     virtual void SaveLinkID(const NiObject* object);
 
     unsigned char unknown008[0x390];
-    NiBinaryStream* istr;        // src: CommonLibF4 NiStream.h
-    NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkIstr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkOstr;        // src: CommonLibF4 NiStream.h
 };
 
 // src: RTTI (NiNode)
@@ -156,13 +156,13 @@ class NiBillboardNode : public NiNode
 public:
     void NiBillboardNode_LoadBinary(NiStream& stream);
 
-    uint16_t billboardMode;
+    uint16_t m_uFlags;
 };
 
 void NiBillboardNode::NiBillboardNode_LoadBinary(NiStream& kStream)
 {
     NiNode::NiNode_LoadBinary(kStream);
-    kStream.istr->Read(&billboardMode, sizeof(billboardMode));
+    kStream.m_pkIstr->Read(&m_uFlags, sizeof(m_uFlags));
 }
 }   // namespace ns_NiBillboardNode_LoadBinary
 
@@ -211,8 +211,8 @@ public:
     virtual void SaveLinkID(const NiObject* object);
 
     unsigned char unknown008[0x390];
-    NiBinaryStream* istr;        // src: CommonLibF4 NiStream.h
-    NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkIstr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkOstr;        // src: CommonLibF4 NiStream.h
 };
 
 // src: RTTI (NiNode)
@@ -233,13 +233,13 @@ class NiBillboardNode : public NiNode
 public:
     void NiBillboardNode_SaveBinary(NiStream& stream);
 
-    uint16_t billboardMode;
+    uint16_t m_uFlags;
 };
 
 void NiBillboardNode::NiBillboardNode_SaveBinary(NiStream& kStream)
 {
     NiNode::NiNode_SaveBinary(kStream);
-    kStream.ostr->Write(&billboardMode, sizeof(billboardMode));
+    kStream.m_pkOstr->Write(&m_uFlags, sizeof(m_uFlags));
 }
 }   // namespace ns_NiBillboardNode_SaveBinary
 
@@ -480,12 +480,12 @@ struct Stream
 	virtual void F3();
 	virtual void F4();
 	virtual __int64 DoRead(void* apBuffer, unsigned __int64 auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiBillboardNode(Stream* is, void* apValue, unsigned int auiNumEls)
 {
-	is->iPos += is->DoRead(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
+	is->m_uiAbsoluteCurrentPos += is->DoRead(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
 }
 
 // @f4 0x141bb8e90  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92

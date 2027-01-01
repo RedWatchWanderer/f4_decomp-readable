@@ -78,18 +78,18 @@ struct Info
     uint8_t flags28;            // 0x28
 };
 
-struct Request
+struct BSMusicEvent
 {
-    void* target;               // 0x00
-    uint32_t kind;              // 0x08
+    void* pMusicType;               // 0x00
+    uint32_t eMsgType;              // 0x08
     char pad0c[4];
-    const char* name;           // 0x10
+    const char* pDebugMessage;           // 0x10
 };
 
 
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void* handle, Ref** out);
 Info* BGSAudio_QDeathMusic();
-void BSMusicEvent_ProcessEvent(Request* req);
+void BSMusicEvent_ProcessEvent(BSMusicEvent* req);
 
 struct BGSPlayerMusicChanger
 {
@@ -109,10 +109,10 @@ int BGSPlayerMusicChanger::BGSPlayerMusicChanger_ProcessEvent(void* aEvt)
         Info* info = BGSAudio_QDeathMusic();
         if (info && (info->flags28 & 1))
         {
-            Request req;
-            req.kind = 0;
-            req.target = info->data20;
-            req.name = "";
+            BSMusicEvent req;
+            req.eMsgType = 0;
+            req.pMusicType = info->data20;
+            req.pDebugMessage = "";
             BSMusicEvent_ProcessEvent(&req);
         }
     }
@@ -146,14 +146,14 @@ namespace ns_BGSPlayerMusicChanger_Revert {
 // Description passed with the release request.
 
 // Arguments of the release callback.
-struct ReleaseArgs
+struct BSMusicEvent
 {
-    void* object;   // +0x00
-    int reason;     // +0x08
-    void* info;     // +0x10
+    void* pMusicType;   // +0x00
+    int eMsgType;     // +0x08
+    void* pDebugMessage;     // +0x10
 };
 
-void BSMusicEvent_ProcessEvent(ReleaseArgs* args);
+void BSMusicEvent_ProcessEvent(BSMusicEvent* args);
 
 // Object whose owned pointer is cleared by this function.
 struct BGSPlayerMusicChanger
@@ -167,10 +167,10 @@ void BGSPlayerMusicChanger::Revert()
 {
     void* target = pLastCellMusic;
     if (target) {
-        ReleaseArgs args;
-        args.object = (char*)target + 0x20;
-        args.reason = 2;
-        args.info = "";
+        BSMusicEvent args;
+        args.pMusicType = (char*)target + 0x20;
+        args.eMsgType = 2;
+        args.pDebugMessage = "";
         BSMusicEvent_ProcessEvent(&args);
         pLastCellMusic = 0;
     }
@@ -183,14 +183,14 @@ struct Object;
 struct Object
 {
 	char pad00[0x18];
-	unsigned __int64 u18;
+	unsigned __int64 pLastCellMusic;
 };
 
 void BGSSaveGameBuffer_SaveFormID_TESForm(unsigned __int64, unsigned __int64, unsigned int);
 
 void BGSPlayerMusicChanger_SaveGame(Object* apThis, unsigned __int64 apSaveGameBuffer)
 {
-	BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, apThis->u18, 0);
+	BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, apThis->pLastCellMusic, 0);
 }
 
 // @f4 0x140e90190  game/ai/BGSPlayerMusicChanger.cpp:123
@@ -364,17 +364,17 @@ int Find_BGSActorDeathEvent_ArrayEqualFunctor(Arr* arr, void* key, uint32_t star
 
 // @f4 0x140e90560  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BGSActorDeathEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_BGSActorDeathEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BGSActorDeathEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BGSActorDeathEvent(BSTArray_BSTEventSink_BGSActorDeathEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -516,22 +516,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_BGSActorDeathEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_BGSActorDeathEvent_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_BGSActorDeathEvent_RegisterSink(BSTEventSource_BGSActorDeathEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -561,10 +561,10 @@ void BSTEventSource_BGSActorDeathEvent_RegisterSink(EventSinkLists* source, void
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingUnregistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BGSActorDeathEvent_RegisterSink
 

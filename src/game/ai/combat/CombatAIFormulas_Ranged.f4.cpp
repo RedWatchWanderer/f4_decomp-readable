@@ -28,9 +28,9 @@ public:
 
 class EquippedItem { // src: PDB 1.10.155
 public:
-    BGSObjectInstanceT<TESObjectWEAP> item; // +0x00
+    BGSObjectInstanceT<TESObjectWEAP> Item; // +0x00
     BGSEquipSlot* pEquipSlot;                       // +0x10
-    BGSEquipIndex equipIndex;               // +0x18
+    BGSEquipIndex EquipIndex;               // +0x18
     EquippedItemData* spData;                           // +0x20
 };
 
@@ -65,7 +65,7 @@ struct ForEachEquippedWeaponLambda { // src: reasoned name (the weapon callback 
 
     BSContainer::ForEachResult operator()(const EquippedItem& arItem) const
     {
-        return (*arFunctor)(arItem.item, arItem.equipIndex);
+        return (*arFunctor)(arItem.Item, arItem.EquipIndex);
     }
 };
 
@@ -76,7 +76,7 @@ struct lambda_0ace15a66bf5689397887321cb2b1a74 {
 
     BSContainer::ForEachResult operator()(const EquippedItem& arItem) const
     {
-        if (arItem.item.object->cFormType == *aeFormType)
+        if (arItem.Item.object->cFormType == *aeFormType)
             return (*arFunctor)(arItem);
         return BSContainer::kContinue;
     }

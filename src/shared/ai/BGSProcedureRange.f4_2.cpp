@@ -171,13 +171,13 @@ struct ActorHandle {
 };
 // A point in AI time; -FLT_MAX when unset.  src: PC_PDB_2019 (class name); layout src: reasoned
 struct AITimeStamp {
-    AITimeStamp() : fTime(-3.402823466e+38f) {}
-    float fTime;
+    AITimeStamp() : fTimeStamp(-3.402823466e+38f) {}
+    float fTimeStamp;
 };
 // A point on the navmesh.  src: PC_PDB_2019 (class name); layout src: reasoned
 struct BSNavmeshWaypoint {
     uint8_t pad00[0xC];
-    uint16_t usTriangle;
+    uint16_t usTriangleIndex;
     uint8_t pad0E[6];
 };
 
@@ -233,10 +233,10 @@ BGSProcedureRangeExecState::BGSProcedureRangeExecState()
     : spParameters(new MovementParameters), spMessageQueue(new BSActorPathingMessageQueue), eState(kRangeState_0),
       eDestination(kDestination_2), bPreferRightSide(true), RequiresDirectPathFromLeader(false), IsVisible(true)
 {
-    CurrentWaypoint.usTriangle = 0xffff;
+    CurrentWaypoint.usTriangleIndex = 0xffff;
     fLastWaypointEvalTime = -3.402823466e+38f;
     float delay = BSRandom::Float(1.0f, 3.0f);
-    MovementTimer.fTime = AITimer_fTimer + delay;
+    MovementTimer.fTimeStamp = AITimer_fTimer + delay;
     WarpUtil.Initialize(uRangingCompanionFailsBeforeWarpAttempt_uValue_str, fRangingCompanionFailsAtDistanceRatio_uValue_str, 2, true);
 }
 }   // namespace ns_BGSProcedureRangeExecState_ctor
@@ -494,12 +494,12 @@ struct BSTArray : BSTArrayHeapAllocatorPart, BSTArrayBasePart {
 
 class RangeLeaderInfo {
 public:
-    RangeLeaderInfo() : fMaxDistance(-FLT_MAX) {}
+    RangeLeaderInfo() : fExpiration(-FLT_MAX) {}
 
     void AddFollower(ActorHandle ahFollower, ActorHandle ahLeader, int aiGroup, float afRowSpacing);
 
-    float fMaxDistance;                       // 00
-    BSTArray<RangeFollowerInfo*> Followers;   // 08
+    float fExpiration;                       // 00
+    BSTArray<RangeFollowerInfo*> FollowersA;   // 08
 };
 
 template <class Key, class Value>
@@ -654,7 +654,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray unk08;
+    ParameterArray Parameters;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

@@ -19,7 +19,7 @@ class RefObject
 {
 public:
     virtual ~RefObject();
-    volatile long refCount;         // 0x08 (low dword at +8)
+    volatile long uiRefCount;         // 0x08 (low dword at +8)
 };
 
 struct Sub
@@ -89,29 +89,29 @@ RefObject* ExtraDataList_GetInstanceData(void* node);
 
 struct Link
 {
-    Target* target;       // 0x00
-    RefObject* ref;       // 0x08
+    Target* pObject;       // 0x00
+    RefObject* spInstanceData;       // 0x08
 
     Link* BGSObjectInstance_ctor_TESForm(Target* t, RefObject* r);
 };
 
 Link* Link::BGSObjectInstance_ctor_TESForm(Target* t, RefObject* r)
 {
-    Target** p = &target;
+    Target** p = &pObject;
     *p = t;
-    ref = r;
+    spInstanceData = r;
     if (r)
-        _InterlockedIncrement(&r->refCount);
+        _InterlockedIncrement(&r->uiRefCount);
     if (t && t->IsReference() && !r)
     {
         RefObject* newRef = ExtraDataList_GetInstanceData(t->IsReference()->node);
-        RefObject* old = ref;
+        RefObject* old = spInstanceData;
         if (newRef != old)
         {
             if (newRef)
-                _InterlockedIncrement(&newRef->refCount);
-            ref = newRef;
-            if (old && _InterlockedDecrement(&old->refCount) == 0)
+                _InterlockedIncrement(&newRef->uiRefCount);
+            spInstanceData = newRef;
+            if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
                 delete old;
         }
     }
@@ -120,25 +120,25 @@ Link* Link::BGSObjectInstance_ctor_TESForm(Target* t, RefObject* r)
 
 // @f4 0x1402f7bf0  shared/tesforms/objects/BGSObjectInstance.cpp:37
 namespace ns_BGSObjectInstance_ctor {
-struct BGSObjectInstance_ctor_Object
+struct TBO_InstanceData
 {
     uint64_t      unk00;
-    volatile long refCount; // 0x08
+    volatile long uiRefCount; // 0x08
 };
 
 // Reasoned: copy constructor; copies the key and takes a reference to the object.
-struct BGSObjectInstance_ctor_Ref
+struct BGSObjectInstance
 {
-    BGSObjectInstance_ctor_Ref(const BGSObjectInstance_ctor_Ref& other);
+    BGSObjectInstance(const BGSObjectInstance& other);
 
-    void*                 key;    // 0x00
-    BGSObjectInstance_ctor_Object* object; // 0x08
+    void*                 pObject;    // 0x00
+    TBO_InstanceData* spInstanceData; // 0x08
 };
 
-BGSObjectInstance_ctor_Ref::BGSObjectInstance_ctor_Ref(const BGSObjectInstance_ctor_Ref& arCopy) : key(arCopy.key), object(arCopy.object)
+BGSObjectInstance::BGSObjectInstance(const BGSObjectInstance& arCopy) : pObject(arCopy.pObject), spInstanceData(arCopy.spInstanceData)
 {
-    if (arCopy.object)
-        _InterlockedIncrement(&arCopy.object->refCount);
+    if (arCopy.spInstanceData)
+        _InterlockedIncrement(&arCopy.spInstanceData->uiRefCount);
 }
 }   // namespace ns_BGSObjectInstance_ctor
 
@@ -146,27 +146,27 @@ BGSObjectInstance_ctor_Ref::BGSObjectInstance_ctor_Ref(const BGSObjectInstance_c
 struct SharedCounted {
     virtual ~SharedCounted();
 
-    long refCount;
+    long uiRefCount;
     uint32_t unkPad;
     uint64_t unk10;
 };
 
 struct SharedPair {
-    uint64_t value;
-    SharedCounted* owner;
+    uint64_t pObject;
+    SharedCounted* spInstanceData;
 };
 
 SharedPair* BGSObjectInstance_operator_assign(SharedPair* dest, const SharedPair* src)
 {
-    dest->value = src->value;
-    SharedCounted* incoming = src->owner;
-    SharedCounted* previous = dest->owner;
+    dest->pObject = src->pObject;
+    SharedCounted* incoming = src->spInstanceData;
+    SharedCounted* previous = dest->spInstanceData;
     if (incoming != previous) {
         if (incoming != 0) {
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->uiRefCount);
         }
-        dest->owner = incoming;
-        if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0) {
+        dest->spInstanceData = incoming;
+        if (previous != 0 && _InterlockedDecrement(&previous->uiRefCount) == 0) {
             delete previous;
         }
     }
@@ -218,7 +218,7 @@ struct RefPtr
 
 struct RefHandle
 {
-    uint32_t value;
+    uint32_t iBits;
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const RefHandle* a_handle, TESObjectREFR** a_ref) throw();
@@ -263,22 +263,22 @@ protected:
 public:
     virtual ~BGSSaveGameBuffer();
     unsigned char* pBuffer;
-    unsigned int uiSize;
-    unsigned int uiPosition;
+    unsigned int iBufferSize;
+    unsigned int iBufferPosition;
 
     void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
 
     void SaveDataBuffer(const void* apData, unsigned int auiSize) {
         if (auiSize == 4) {
             unsigned int uiVal = *(const unsigned int*)apData;
-            unsigned int uiNewPos = uiPosition + auiSize;
-            if (uiNewPos > uiSize) {
+            unsigned int uiNewPos = iBufferPosition + auiSize;
+            if (uiNewPos > iBufferSize) {
                 ExpandBuffer(uiNewPos);
             }
-            *(unsigned int*)(pBuffer + uiPosition) = uiVal;
-            uiPosition = uiNewPos;
+            *(unsigned int*)(pBuffer + iBufferPosition) = uiVal;
+            iBufferPosition = uiNewPos;
         } else {
-            memmove(pBuffer + uiPosition, apData, auiSize);
+            memmove(pBuffer + iBufferPosition, apData, auiSize);
         }
     }
 
@@ -294,10 +294,10 @@ void SaveGameWarning(const char* apFormat, ...);
 template <class T>
 class BSTSmartPointer {
 public:
-    T* pPointer;
+    T* pPtr;
 
-    T* get() const { return pPointer; }
-    operator bool() const { return pPointer != nullptr; }
+    T* get() const { return pPtr; }
+    operator bool() const { return pPtr != nullptr; }
 };
 
 // src: PDB symbol ?SaveGame@BGSObjectInstance@@QEBAXPEAVBGSSaveGameBuffer@@PEAVTESObjectREFR@@_N@Z

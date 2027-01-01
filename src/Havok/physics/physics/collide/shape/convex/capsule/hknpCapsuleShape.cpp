@@ -129,14 +129,14 @@ hknpCapsuleShape* hknpCapsuleShape::createCapsuleShape(const hkVector4f& a, cons
 namespace ns_hknpCapsuleShape_ctor_hkFinishLoadedObjectFlag {
 struct hkFinishLoadedObjectFlag
 {
-    int m_finished;
+    int m_finishing;
 };
 
 struct hknpCapsuleShape
 {
     void* m0;
     uint64_t m8;
-    uint16_t m_typeAndFlags;
+    uint16_t m_flags;
 
     hknpCapsuleShape* hknpCapsuleShape_ctor(hkFinishLoadedObjectFlag flag);
 };
@@ -148,9 +148,9 @@ hknpCapsuleShape* hknpCapsuleShape::hknpCapsuleShape_ctor(hkFinishLoadedObjectFl
 {
     hknpConvexPolytopeShape_ctor(this, flag);
     ((void**)this)[0] = &hknpCapsuleShape_vftable;
-    if (flag.m_finished)
+    if (flag.m_finishing)
     {
-        m_typeAndFlags |= (uint16_t)0x1c3;
+        m_flags |= (uint16_t)0x1c3;
     }
     return this;
 }
@@ -264,13 +264,13 @@ class hknpCapsuleShape : public hknpShape
 public:
     virtual void getSignedDistances(const hknpShape::SdfQuery& query, hknpShape::SdfContactPoint* contactsOut) const;
 
-    hkUint32 unk30;
+    hkUint32 m_vertices;
     hkUint32 unk34;
     hkUint32 unk38;
     hkUint32 unk3C;
-    hkUint32 unk40;
-    hkUint32 unk44;
-    hkUint32 unk48;
+    hkUint32 m_planes;
+    hkUint32 m_faces;
+    hkUint32 m_indices;
     hkUint32 unk4C;
     hkVector4f m_a;
     hkVector4f m_b;

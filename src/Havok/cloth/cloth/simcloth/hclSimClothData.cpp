@@ -17,8 +17,8 @@ class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 class hkArrayUtil { public: static void _reserveMore(hkMemoryAllocator& a, void* arr, int elemSize); };
 struct hclAction { void* vt; union { unsigned int flagsAndSize; struct { unsigned short memSize; short refCount; }; }; };
-struct hkPtrArr { hclAction** m_data; int m_size; int m_capAndFlags; };
-struct hclSimClothData { char pad[0xe8]; hkPtrArr m_actions; void addAction(hclAction const* action); };
+struct hkArray_hclAction_ptr { hclAction** m_data; int m_size; int m_capacityAndFlags; };
+struct hclSimClothData { char pad[0xe8]; hkArray_hclAction_ptr m_actions; void addAction(hclAction const* action); };
 void hclSimClothData::addAction(hclAction const* action)
 {
   hclAction* a = const_cast<hclAction*>(action);
@@ -29,8 +29,8 @@ void hclSimClothData::addAction(hclAction const* action)
       nw = (((old + 1) ^ old) & 0xffff) ^ old;
     } while (_InterlockedCompareExchange((long*)&a->flagsAndSize, nw, old) != old);
   }
-  hkPtrArr* arr = &m_actions;
-  if (arr->m_size == (arr->m_capAndFlags & 0x3fffffff))
+  hkArray_hclAction_ptr* arr = &m_actions;
+  if (arr->m_size == (arr->m_capacityAndFlags & 0x3fffffff))
     hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, arr, 8);
   arr->m_data[arr->m_size] = a;
   arr->m_size++;
@@ -52,9 +52,9 @@ struct hkBool
 
 struct hkBool_0C
 {
-    hkBool_0C() : unk00(0) {}
+    hkBool_0C() : m_bool(0) {}
 
-    uint8_t unk00;   // 00
+    uint8_t m_bool;   // 00
 };
 
 namespace hclSimClothData {
@@ -122,53 +122,53 @@ public:
     static void* operator new(size_t, void* p) throw() { return p; }
     static void operator delete(void*, void*) throw() {}
     char pad10[0x10 - 0x0];
-    void* ptr10;
-    int i18;
-    unsigned char b1c;
+    void* m_positions_m_bufferStart;
+    int m_positions_m_numElements;
+    unsigned char m_positions_m_stride;
     char pad1d[3];
-    int i20;
+    int m_positions_m_flags;
     char pad24[4];
-    void* ptr28;
-    int i30;
-    unsigned char b34;
-    unsigned char b35;
+    void* m_triangles_m_bufferStart;
+    int m_triangles_m_numElements;
+    unsigned char m_triangles_m_stride;
+    unsigned char m_triangles_m_use16BitsIndices;
     char pad36[2];
-    void* ptr38;
+    void* m_normals_m_bufferStart;
     char pad40[0x40];
-    hkMatrix4f m80;
-    hkMatrix4f mc0;
+    hkMatrix4f m_worldFromMesh;
+    hkMatrix4f m_meshFromWorld;
     char pad100[0x10];
 };
-struct hclSimClothPose { char pad[0x18]; void* p18; int i20; };
+struct hclSimClothPose { char pad[0x18]; void* m_positions_m_data; int m_positions_m_size; };
 
 class hclSimClothData {
 public:
     hclBuffer* createPoseBuffer(unsigned int poseIndex) const throw();
     char pad[0x58];
-    void* tri;
-    int numTri;
+    void* m_triangleIndices_m_data;
+    int m_triangleIndices_m_size;
     char pad2[0xd8 - 0x64];
-    hclSimClothPose** poses;
+    hclSimClothPose** m_simClothPoses_m_data;
 };
 
 hclBuffer* hclSimClothData::createPoseBuffer(unsigned int poseIndex) const throw()
 {
-    hclSimClothPose* pose = poses[(int)poseIndex];
+    hclSimClothPose* pose = m_simClothPoses_m_data[(int)poseIndex];
     hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* mem = router->m_heap->blockAlloc(0x110);
     hclBuffer* b = mem ? new (mem) hclBuffer() : 0;
-    b->ptr10 = pose->p18;
-    b->i18 = pose->i20;
-    b->b1c = 0x10;
-    b->i20 = 1;
-    b->b35 = 0;
-    b->ptr28 = tri;
-    int third = numTri / 3;
-    b->b34 = 0xc;
-    b->ptr38 = 0;
-    b->i30 = third;
-    b->mc0 = g_vectorfConstants_29_m128_f32_0;
-    b->m80 = g_vectorfConstants_29_m128_f32_0;
+    b->m_positions_m_bufferStart = pose->m_positions_m_data;
+    b->m_positions_m_numElements = pose->m_positions_m_size;
+    b->m_positions_m_stride = 0x10;
+    b->m_positions_m_flags = 1;
+    b->m_triangles_m_use16BitsIndices = 0;
+    b->m_triangles_m_bufferStart = m_triangleIndices_m_data;
+    int third = m_triangleIndices_m_size / 3;
+    b->m_triangles_m_stride = 0xc;
+    b->m_normals_m_bufferStart = 0;
+    b->m_triangles_m_numElements = third;
+    b->m_meshFromWorld = g_vectorfConstants_29_m128_f32_0;
+    b->m_worldFromMesh = g_vectorfConstants_29_m128_f32_0;
     return b;
 }
 }   // namespace ns_hclSimClothData_createPoseBuffer
@@ -224,26 +224,26 @@ ParticleData* hclSimClothData_ParticleData_ctor(ParticleData* apThis)
 // @f4 0x141ec2ba0  Havok/cloth/cloth/simcloth/hclSimClothData.cpp:54
 struct CollidableTransformMap
 {
-	volatile unsigned int u0;
+	volatile unsigned int m_transformSetIndex;
 	char pad04[0x4];
-	volatile unsigned __int64 u8;
-	volatile unsigned int u10;
-	volatile unsigned int u14;
-	volatile unsigned __int64 u18;
-	volatile unsigned int u20;
-	volatile unsigned int u24;
+	volatile unsigned __int64 m_transformIndices_m_data;
+	volatile unsigned int m_transformIndices_m_size;
+	volatile unsigned int m_transformIndices_m_capacityAndFlags;
+	volatile unsigned __int64 m_offsets_m_data;
+	volatile unsigned int m_offsets_m_size;
+	volatile unsigned int m_offsets_m_capacityAndFlags;
 };
 
 
 CollidableTransformMap* hclSimClothData_CollidableTransformMap_ctor(CollidableTransformMap* apThis)
 {
-	apThis->u0 = 0xffffffff;
-	apThis->u14 = 0x80000000;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u24 = 0x80000000;
+	apThis->m_transformSetIndex = 0xffffffff;
+	apThis->m_transformIndices_m_capacityAndFlags = 0x80000000;
+	apThis->m_transformIndices_m_data = 0;
+	apThis->m_transformIndices_m_size = 0;
+	apThis->m_offsets_m_data = 0;
+	apThis->m_offsets_m_size = 0;
+	apThis->m_offsets_m_capacityAndFlags = 0x80000000;
 	return apThis;
 }
 
@@ -267,21 +267,21 @@ char* hclSimClothData_TransferMotionData_ctor(char* record)
 // @f4 0x141ec2c10  Havok/cloth/cloth/simcloth/hclSimClothData.cpp:319
 struct CopyData
 {
-	int a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11;
+	int m_transformSetIndex, m_transformIndex, a2, m_minTranslationSpeed, m_maxTranslationSpeed, m_minTranslationBlend, m_maxTranslationBlend, a7, m_minRotationSpeed, m_maxRotationSpeed, m_minRotationBlend, m_maxRotationBlend;
 };
 
 struct Target
 {
 	char pad0[0x2e];
-	bool flag;
+	bool m_simulationInfo_m_transferMotionEnabled;
 	char pad1[0x150 - 0x2f];
-	CopyData data;
+	CopyData m_transferMotionData;
 };
 
 void hclSimClothData_enableTransferMotion(Target* self, const CopyData* src)
 {
-	self->flag = true;
-	self->data = *src;
+	self->m_simulationInfo_m_transferMotionEnabled = true;
+	self->m_transferMotionData = *src;
 }
 
 // @f4 0x141ec2c90  Havok/cloth/cloth/simcloth/hclSimClothData.cpp:325
@@ -366,17 +366,17 @@ void* hclSimClothInstance_operator_new(hk_size_t nbytes)
 // @f4 0x141ec2e80  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack {
 // src: New Vegas reference; FO4 target uses its address-specific name.
-struct CollidablePinchingData { int a,b; };
+struct CollidablePinchingData { int a,m_pinchDetectionRadius; };
 struct Allocator;
 extern void hkArrayUtil_reserveMore(Allocator&, void*, int);
-struct Array {
- CollidablePinchingData* data; int count; int capacity;
+struct hkArrayBase_hclSimClothData_CollidablePinchingData {
+ CollidablePinchingData* m_data; int m_size; int m_capacityAndFlags;
  void hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack(Allocator& allocator, const CollidablePinchingData& value);
 };
-void Array::hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack(Allocator& alloc, const CollidablePinchingData& t) {
- if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(CollidablePinchingData));
- new (data+count) CollidablePinchingData(t);
- ++count;
+void hkArrayBase_hclSimClothData_CollidablePinchingData::hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack(Allocator& alloc, const CollidablePinchingData& t) {
+ if(m_size==(m_capacityAndFlags&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(CollidablePinchingData));
+ new (m_data+m_size) CollidablePinchingData(t);
+ ++m_size;
 }
 }   // namespace ns_hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack
 
@@ -384,13 +384,13 @@ void Array::hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack(Allocato
 namespace ns_hkArrayBase_hclSimClothData_ParticleData_reserve {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 
-struct hkArray16 {
+struct hkArrayBase_hclSimClothData_ParticleData {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-int32_t* hkArrayBase_hclSimClothData_ParticleData_reserve(hkArray16* self, int32_t* res, void* alloc, int n) {
+int32_t* hkArrayBase_hclSimClothData_ParticleData_reserve(hkArrayBase_hclSimClothData_ParticleData* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = cap + cap;
@@ -407,24 +407,24 @@ namespace ns_hkArray_pushBack_hclSimClothData {
 extern "C" void hkArrayUtil_reserveMore(void* a, void* b, uint32_t c);
 extern "C" float hkContainerHeapAllocator_s_alloc;
 
-struct Cls {
-    void** data;
-    uint32_t size;
-    uint32_t capacity;
+struct hkArray_hclSimClothData_CollidablePinchingData {
+    void** m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-extern "C" void hkArray_pushBack_hclSimClothData(Cls* self, void** e)
+extern "C" void hkArray_pushBack_hclSimClothData(hkArray_hclSimClothData_CollidablePinchingData* self, void** e)
 {
-    uint32_t cap = self->capacity & 0x3FFFFFFF;
-    if (self->size == cap) {
+    uint32_t cap = self->m_capacityAndFlags & 0x3FFFFFFF;
+    if (self->m_size == cap) {
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, self, 8);
     }
-    int32_t index = static_cast<int32_t>(self->size);
-    void** slot = &self->data[index];
+    int32_t index = static_cast<int32_t>(self->m_size);
+    void** slot = &self->m_data[index];
     if (slot != nullptr) {
         *slot = *e;
     }
-    self->size++;
+    self->m_size++;
 }
 }   // namespace ns_hkArray_pushBack_hclSimClothData
 
@@ -435,22 +435,22 @@ struct ParticleData
     char pad[0x10];
 };
 
-struct Array
+struct hkArray_hclSimClothData_ParticleData
 {
-    ParticleData* data;       // 0x00
-    int size;                   // 0x08
-    uint32_t capacityAndFlags;  // 0x0c
+    ParticleData* m_data;       // 0x00
+    int m_size;                   // 0x08
+    uint32_t m_capacityAndFlags;  // 0x0c
 
     void hkArray_hclSimClothData_ParticleData_hkContainerHeapAllocator_setSize(int newSize);
 };
 
 extern char hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserve(void* result, void* info, Array* self, int newCapacity, int elemSize);
+void hkArrayUtil_reserve(void* result, void* info, hkArray_hclSimClothData_ParticleData* self, int newCapacity, int elemSize);
 void hclSimClothData_ParticleData_ctor(ParticleData* e);
 
-void Array::hkArray_hclSimClothData_ParticleData_hkContainerHeapAllocator_setSize(int newSize)
+void hkArray_hclSimClothData_ParticleData::hkArray_hclSimClothData_ParticleData_hkContainerHeapAllocator_setSize(int newSize)
 {
-    int capacity = capacityAndFlags & 0x3fffffff;
+    int capacity = m_capacityAndFlags & 0x3fffffff;
     if (capacity < newSize)
     {
         int grown = capacity * 2;
@@ -460,14 +460,14 @@ void Array::hkArray_hclSimClothData_ParticleData_hkContainerHeapAllocator_setSiz
         bool result;
         hkArrayUtil_reserve(&result, &hkContainerHeapAllocator_s_alloc, this, wanted, 0x10);
     }
-    int count = newSize - size;
-    ParticleData* e = &data[size];
+    int count = newSize - m_size;
+    ParticleData* e = &m_data[m_size];
     for (int i = 0; i < count; ++i)
     {
         if (e)
             hclSimClothData_ParticleData_ctor(e);
         ++e;
     }
-    size = newSize;
+    m_size = newSize;
 }
 }   // namespace ns_hkArray_hclSimClothData_ParticleData_hkContainerHeapAllocator_setSize

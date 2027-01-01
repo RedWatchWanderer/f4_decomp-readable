@@ -123,17 +123,17 @@ struct hkVector4f
 
 struct hkVectorNf
 {
-    hkVector4f* values;
-    int32_t count;
+    hkVector4f* m_elements;
+    int32_t m_size;
 
     void sub(const hkVectorNf& other);
 };
 
 void hkVectorNf::sub(const hkVectorNf& a)
 {
-    hkVector4f* current = values;
-    const hkVector4f* source = a.values;
-    int32_t total = count + 3;
+    hkVector4f* current = m_elements;
+    const hkVector4f* source = a.m_elements;
+    int32_t total = m_size + 3;
     hkVector4f* end = current + ((int64_t)total >> 2);
     while (current < end)
     {
@@ -203,14 +203,14 @@ void hkVectorNf::setMul(const hkSimdFloat32& s, const hkVectorNf& v)
 
 struct Struct
 {
-    float* data;
-    uint32_t count;
+    float* m_elements;
+    uint32_t m_size;
 };
 
 void hkVectorNf_mul(Struct* array, const float* factors)
 {
-    float* begin = array->data;
-    float* end = begin + ((int64_t)(int32_t)(array->count + 3) >> 2) * 4;
+    float* begin = array->m_elements;
+    float* end = begin + ((int64_t)(int32_t)(array->m_size + 3) >> 2) * 4;
     for (float* p = begin; p < end; p += 4)
     {
         _mm_store_ps(p, _mm_mul_ps(_mm_load_ps(p), _mm_load_ps(factors)));
@@ -355,14 +355,14 @@ hkBool hkVectorNf::equalsStrided(const hkReal* ele, int size, int stride, hkReal
 // @f4 0x1419b8f70  Havok/common/base/math/vector/hkVectorNf.cpp:228
 struct Vector4Array
 {
-    __m128* data;
-    int32_t count;
+    __m128* m_elements;
+    int32_t m_size;
 };
 
 __m128* hkVectorNf_lengthSquared(Vector4Array* array, __m128* out)
 {
-    __m128* begin = array->data;
-    __m128* end = begin + ((array->count + 3) >> 2);
+    __m128* begin = array->m_elements;
+    __m128* end = begin + ((array->m_size + 3) >> 2);
 
     __m128 sum = _mm_mul_ps(*begin, *begin);
     ++begin;
@@ -546,23 +546,23 @@ hkVectorNf::hkVectorNf(hkVectorNf const& rhs)
 // @f4 0x1419b9510  Havok/common/base/math/vector/hkVectorNf.cpp:213
 namespace ns_hkVectorNf_operator_assign {
 struct DestArray {
-    __m128* data;
+    __m128* m_elements;
 };
 
-struct SourceArray {
-    __m128* data;
-    int count;
+struct hkVectorNf {
+    __m128* m_elements;
+    int m_size;
 };
 
 void hkVectorNf_setSize(DestArray* dest, int count);
 
-void hkVectorNf_operator_assign(DestArray* dest, SourceArray* rhs)
+void hkVectorNf_operator_assign(DestArray* dest, hkVectorNf* rhs)
 {
-    hkVectorNf_setSize(dest, rhs->count);
+    hkVectorNf_setSize(dest, rhs->m_size);
 
-    __m128* out = dest->data;
-    int count = rhs->count;
-    __m128* in = rhs->data;
+    __m128* out = dest->m_elements;
+    int count = rhs->m_size;
+    __m128* in = rhs->m_elements;
     __m128* end = out + ((int64_t)(count + 3) >> 2);
 
     while (out != end)

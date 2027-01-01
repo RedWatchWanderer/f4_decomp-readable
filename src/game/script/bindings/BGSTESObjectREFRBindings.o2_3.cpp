@@ -35,17 +35,17 @@ void* BSScript_TypeTraits_BSScript_ArrayWrapper_TESObjectREFR_QTypeInfo(void* ap
 namespace ns_BSScript_ArrayWrapper_float_QVariable {
 void BSScript_Variable_Assign(void* a, void* b);
 
-struct Entry
+struct BSScript_Variable
 {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t VarType;
+    uint64_t uiValue;
 };
 
-Entry* BSScript_ArrayWrapper_float_QVariable(void* self, Entry* entry)
+BSScript_Variable* BSScript_ArrayWrapper_float_QVariable(void* self, BSScript_Variable* entry)
 {
-    entry->unk00 = 0;
-    *(uint32_t*)&entry->unk00 = 0;
-    entry->unk08 = 0;
+    entry->VarType = 0;
+    *(uint32_t*)&entry->VarType = 0;
+    entry->uiValue = 0;
     BSScript_Variable_Assign(entry, self);
     return entry;
 }
@@ -59,7 +59,7 @@ struct LocalVariable {
         unsigned long long type;
         unsigned int typeLow;
     };
-    void* value;  // 08
+    void* uiValue;  // 08
 };
 
 void BSScript_Variable_Assign(void* target, const void* source);
@@ -69,7 +69,7 @@ LocalVariable* BSScript_ArrayWrapper_BGSLocationRefType_QVariable(const void* so
 {
     result->type = 0;
     result->typeLow = 0;
-    result->value = 0;
+    result->uiValue = 0;
     BSScript_Variable_Assign(result, source);
     return result;
 }
@@ -83,7 +83,7 @@ struct LocalVariable {
         unsigned long long type;
         unsigned int typeLow;
     };
-    void* value;  // 08
+    void* uiValue;  // 08
 };
 
 void BSScript_Variable_Assign(void* target, const void* source);
@@ -93,7 +93,7 @@ LocalVariable* BSScript_ArrayWrapper_TESObjectREFR_QVariable(const void* source,
 {
     result->type = 0;
     result->typeLow = 0;
-    result->value = 0;
+    result->uiValue = 0;
     BSScript_Variable_Assign(result, source);
     return result;
 }
@@ -151,11 +151,11 @@ template <class T>
 class BSTArrayIterator
 {
 public:
-    BSTArrayIterator(T* item) : ptr(item) {}
-    BSTArrayIterator(const BSTArrayIterator& other) : ptr(other.ptr) {}
+    BSTArrayIterator(T* item) : pCurrent(item) {}
+    BSTArrayIterator(const BSTArrayIterator& other) : pCurrent(other.pCurrent) {}
     ~BSTArrayIterator() {}
 
-    T* ptr;
+    T* pCurrent;
 };
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
@@ -183,7 +183,7 @@ public:
         }
     }
 
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.pCurrent - static_cast<T*>(this->data)); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
 };
@@ -204,17 +204,17 @@ template BSTArrayIterator<TESForm*> BSTArray<TESForm*, BSScrapArrayAllocator>::R
 // @f4 0x141444c40  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_GameScript_FadeStatus_BSTArrayHeapAllocator_RemoveAt {
 struct Iterator {
-    Iterator(void** p) : ptr(p) {}
-    Iterator(const Iterator& other) : ptr(other.ptr) {}
+    Iterator(void** p) : pCurrent(p) {}
+    Iterator(const Iterator& other) : pCurrent(other.pCurrent) {}
     ~Iterator() {}
 
-    void** ptr;
+    void** pCurrent;
 };
 
 struct PointerArray {
     Iterator BSTArray_GameScript_FadeStatus_BSTArrayHeapAllocator_RemoveAt(Iterator pos);
 
-    uint32_t IndexOf(Iterator it) { return (uint32_t)(it.ptr - Data()); }
+    uint32_t IndexOf(Iterator it) { return (uint32_t)(it.pCurrent - Data()); }
     void** Data() { return static_cast<void**>(allocator.data); }
 
     void Clear()
@@ -252,17 +252,17 @@ Iterator PointerArray::BSTArray_GameScript_FadeStatus_BSTArrayHeapAllocator_Remo
 // @f4 0x141444ce0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_GameScript_FadeStatus_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 struct Iterator {
-    Iterator(void** p) : ptr(p) {}
-    Iterator(const Iterator& other) : ptr(other.ptr) {}
+    Iterator(void** p) : pCurrent(p) {}
+    Iterator(const Iterator& other) : pCurrent(other.pCurrent) {}
     ~Iterator() {}
 
-    void** ptr;
+    void** pCurrent;
 };
 
 struct PointerArray {
     Iterator BSTArray_GameScript_FadeStatus_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator pos);
 
-    uint32_t IndexOf(Iterator it) { return (uint32_t)(it.ptr - Data()); }
+    uint32_t IndexOf(Iterator it) { return (uint32_t)(it.pCurrent - Data()); }
     void** Data() { return static_cast<void**>(allocator.data); }
 
     BSTArrayHeapAllocator allocator;
@@ -605,15 +605,15 @@ bool __fastcall CheckSlot(void* aVar) {
 struct DisableFunctorView {
     void* vtable;            // 00
     void* unk08;             // 08
-    void* unk10;             // 10
-    unsigned int unk18;      // 18
-    unsigned char flags;     // 1c
+    void* uiStartTime;             // 10
+    unsigned int RefToDisable;      // 18
+    unsigned char ucFlags;     // 1c
 };
 
 // src: RTTI (slot 3 of GameScript's anonymous-namespace DisableFunctor vtable); name unknown. True when bit 0 or bit 2 is set.
 bool GameScript_DisableFunctor_WantsRequeue(DisableFunctorView* functor)
 {
-    return (functor->flags & 1) != 0 || (functor->flags & 4) != 0;
+    return (functor->ucFlags & 1) != 0 || (functor->ucFlags & 4) != 0;
 }
 
 // @f4 0x1414451a0  game/script/bindings/BGSTESObjectREFRBindings.cpp:2192
@@ -621,32 +621,32 @@ bool GameScript_DisableFunctor_WantsRequeue(DisableFunctorView* functor)
 struct EnableFunctorView {
     void* vtable;            // 00
     void* unk08;             // 08
-    void* unk10;             // 10
-    void* unk18;             // 18
-    unsigned int unk20;      // 20
-    unsigned char flags;     // 24
+    void* pVM;             // 10
+    void* uiStartTime;             // 18
+    unsigned int RefToEnable;      // 20
+    unsigned char ucFlags;     // 24
 };
 
 // src: RTTI (slot 3 of GameScript's anonymous-namespace EnableFunctor vtable); name unknown. True when bit 0 or bit 2 is set.
 bool GameScript_EnableFunctor_WantsRequeue(EnableFunctorView* functor)
 {
-    return (functor->flags & 1) != 0 || (functor->flags & 4) != 0;
+    return (functor->ucFlags & 1) != 0 || (functor->ucFlags & 4) != 0;
 }
 
 // @f4 0x1414451c0  game/script/bindings/BGSTESObjectREFRBindings.cpp:1556
 namespace ns_GameScript_MoveToBaseFunctor_WantsRequeue {
 struct Record
 {
-    unsigned __int64 field00, field08, field10;
-    unsigned int field18;
-    unsigned short field1c;
-    unsigned char value;
+    unsigned __int64 field00, field08, spVM;
+    unsigned int RefOrContainer;
+    unsigned short UniqueID;
+    unsigned char DoneRunning;
 };
 
 // src: reasoned - reports whether the record byte is zero.
 int IsRecordByteZero(const Record* record)
 {
-    return record->value == 0;
+    return record->DoneRunning == 0;
 }
 }   // namespace ns_GameScript_MoveToBaseFunctor_WantsRequeue
 
@@ -654,14 +654,14 @@ int IsRecordByteZero(const Record* record)
 namespace ns_GameScript_WaitFor3DFunctor_WantsRequeue {
 struct Record
 {
-    unsigned __int64 field00, field08, field10, field18;
-    unsigned char value;
+    unsigned __int64 field00, field08, field10, pVM;
+    unsigned char bDone;
 };
 
 // src: reasoned - reports whether the record byte is zero.
 int IsRecordByteZero(const Record* record)
 {
-    return record->value == 0;
+    return record->bDone == 0;
 }
 }   // namespace ns_GameScript_WaitFor3DFunctor_WantsRequeue
 
@@ -669,14 +669,14 @@ int IsRecordByteZero(const Record* record)
 namespace ns_GameScript_WaitForResourceRecalcFunctor_WantsRequeue {
 struct Record
 {
-    unsigned __int64 field00, field08, field10, field18;
-    unsigned char value;
+    unsigned __int64 field00, field08, field10, spVM;
+    unsigned char Done;
 };
 
 // src: reasoned - reports whether the record byte is zero.
 int IsRecordByteZero(const Record* record)
 {
-    return record->value == 0;
+    return record->Done == 0;
 }
 }   // namespace ns_GameScript_WaitForResourceRecalcFunctor_WantsRequeue
 
@@ -899,8 +899,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_arg1;
+    void* _Callee__Object_apSelf;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -916,8 +916,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_ad0c2d3e_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_ad0c2d3e;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_arg1 = impl->_Callee__Object_arg1;
+        copy->_Callee__Object_apSelf = impl->_Callee__Object_apSelf;
     }
     return copy;
 }
@@ -1003,8 +1003,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_arg1;
+    void* _Callee__Object_apSelf;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -1020,8 +1020,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_cb557151_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_cb557151;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_arg1 = impl->_Callee__Object_arg1;
+        copy->_Callee__Object_apSelf = impl->_Callee__Object_apSelf;
     }
     return copy;
 }
@@ -1064,7 +1064,7 @@ struct Lambda08aeb2b6FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda08aeb2b6FuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object_arg1;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -1114,7 +1114,7 @@ struct Lambda2836ae45FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda2836ae45FuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object_arg1;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -1197,7 +1197,7 @@ struct Lambda95c29fd7FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda95c29fd7FuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object_arg1;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -1247,7 +1247,7 @@ struct Lambdaad0c2d3eFuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambdaad0c2d3eFuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object_arg1;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -1347,7 +1347,7 @@ struct Lambdacb557151FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambdacb557151FuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object_arg1;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -1397,7 +1397,7 @@ struct Lambdad82ec403FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambdad82ec403FuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object_arg1;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -1417,8 +1417,8 @@ struct ExtraDataList;
 // src: RTTI (std::_Func_impl of a lambda taking ExtraDataList&); the lambda's captures
 struct LambdaImpl {
     void* vtable;     // 00
-    void* capture0;   // 08
-    bool capture1;    // 10
+    void* _Callee__Object_arg1;   // 08
+    bool _Callee__Object_arg2;    // 10
 };
 
 void ExtraDataList_SetOwnership(ExtraDataList* list, void* value, bool flag);
@@ -1426,7 +1426,7 @@ void ExtraDataList_SetOwnership(ExtraDataList* list, void* value, bool flag);
 // src: RTTI (slot 2, _Do_call, of a std::_Func_impl<lambda, ..., void, ExtraDataList&>); calls the lambda body.
 void std_Func_impl_Do_call_lambda_08aeb2b6(LambdaImpl* impl, ExtraDataList* _V0)
 {
-    ExtraDataList_SetOwnership(_V0, impl->capture0, impl->capture1);
+    ExtraDataList_SetOwnership(_V0, impl->_Callee__Object_arg1, impl->_Callee__Object_arg2);
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_08aeb2b6
 
@@ -1438,15 +1438,15 @@ void TESObjectREFR_PostKeywordsModified(void* object);
 // src: reasoned; the lambda captures (a value and a pointer to a held object)
 struct Lambda {
     void* vtable;     // 00
-    void* value;      // 08
-    void** held;      // 10
+    void* _Callee__Object_arg1;      // 08
+    void** _Callee__Object_apSelf;      // 10
 };
 
 // src: reasoned; applies the captured value to the argument, then TESObjectREFR_PostKeywordsModified on the held object when set. Name unknown.
 void std_Func_impl_Do_call_lambda_2836ae45(const Lambda* lambda, void* _V0)
 {
-    ExtraDataList_RemoveKeywordOverride(_V0, lambda->value);
-    void* held = *lambda->held;
+    ExtraDataList_RemoveKeywordOverride(_V0, lambda->_Callee__Object_arg1);
+    void* held = *lambda->_Callee__Object_apSelf;
     if (held) {
         TESObjectREFR_PostKeywordsModified(held);
     }
@@ -1460,8 +1460,8 @@ struct ExtraDataList;
 // src: RTTI (std::_Func_impl of a lambda taking ExtraDataList&); the lambda's captures
 struct LambdaImpl {
     void* vtable;     // 00
-    void* capture0;   // 08
-    bool capture1;    // 10
+    void* _Callee__Object_arg1;   // 08
+    bool _Callee__Object_arg2;    // 10
 };
 
 void ExtraDataList_SetOwnership(ExtraDataList* list, void* value, bool flag);
@@ -1469,7 +1469,7 @@ void ExtraDataList_SetOwnership(ExtraDataList* list, void* value, bool flag);
 // src: RTTI (slot 2, _Do_call, of a second std::_Func_impl<lambda, ..., void, ExtraDataList&>); calls the lambda body.
 void std_Func_impl_Do_call_lambda_454aa4e7(LambdaImpl* impl, ExtraDataList* _V0)
 {
-    ExtraDataList_SetOwnership(_V0, impl->capture0, impl->capture1);
+    ExtraDataList_SetOwnership(_V0, impl->_Callee__Object_arg1, impl->_Callee__Object_arg2);
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_454aa4e7
 
@@ -1480,8 +1480,8 @@ struct ExtraDataList;
 // src: RTTI (std::_Func_impl of a lambda taking ExtraDataList&); the lambda's captures
 struct LambdaImpl {
     void* vtable;     // 00
-    void* capture0;   // 08
-    bool capture1;    // 10
+    void* _Callee__Object_arg1;   // 08
+    bool _Callee__Object_arg2;    // 10
 };
 
 void ExtraDataList_SetOwnership(ExtraDataList* list, void* value, bool flag);
@@ -1489,7 +1489,7 @@ void ExtraDataList_SetOwnership(ExtraDataList* list, void* value, bool flag);
 // src: RTTI (slot 2, _Do_call, of a third std::_Func_impl<lambda, ..., void, ExtraDataList&>); calls the lambda body.
 void std_Func_impl_Do_call_lambda_95c29fd7(LambdaImpl* impl, ExtraDataList* _V0)
 {
-    ExtraDataList_SetOwnership(_V0, impl->capture0, impl->capture1);
+    ExtraDataList_SetOwnership(_V0, impl->_Callee__Object_arg1, impl->_Callee__Object_arg2);
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_95c29fd7
 
@@ -1502,7 +1502,7 @@ struct ExtraDataCopy
 {
     const void* dispatch;
     const ExtraDataList* source;
-    ObjectReference** owner;
+    ObjectReference** _Callee__Object_apSelf;
 
     void std_Func_impl_Do_call_lambda_ad0c2d3e(ExtraDataList& destination);
 };
@@ -1513,7 +1513,7 @@ void TESObjectREFR_PostKeywordsModified(ObjectReference* owner);
 void ExtraDataCopy::std_Func_impl_Do_call_lambda_ad0c2d3e(ExtraDataList& _V0)
 {
     ExtraDataList_AddKeywordOverride(&_V0, source, true);
-    ObjectReference* reference = *owner;
+    ObjectReference* reference = *_Callee__Object_apSelf;
     if (reference)
         return TESObjectREFR_PostKeywordsModified(reference);
 }
@@ -1543,15 +1543,15 @@ struct WriterTarget
 struct NativeWriter
 {
     uint64_t unk00;
-    uint8_t mode;
+    uint8_t _Callee__Object_arg1;
     uint8_t unk09[7];
-    WriterTarget **target;
+    WriterTarget **_Callee__Object_apSelf;
 };
 
 void std_Func_impl_Do_call_lambda_c385c76f(NativeWriter *writer, void *buffer)
 {
-    ExtraDataList_SetExtraFlag(buffer, 0x20, writer->mode);
-    WriterTarget *target = *writer->target;
+    ExtraDataList_SetExtraFlag(buffer, 0x20, writer->_Callee__Object_arg1);
+    WriterTarget *target = *writer->_Callee__Object_apSelf;
     if (target)
         target->AddChange(0x80000000);
 }
@@ -1564,15 +1564,15 @@ void TESObjectREFR_PostKeywordsModified(void* object);
 // src: reasoned; the lambda captures (a value and a pointer to a held object)
 struct Lambda {
     void* vtable;     // 00
-    void* value;      // 08
-    void** held;      // 10
+    void* _Callee__Object_arg1;      // 08
+    void** _Callee__Object_apSelf;      // 10
 };
 
 // src: reasoned; applies the captured value to the argument (flag false), then TESObjectREFR_PostKeywordsModified on the held object when set. Name unknown.
 void std_Func_impl_Do_call_lambda_cb557151(const Lambda* lambda, void* _V0)
 {
-    ExtraDataList_AddKeywordOverride(_V0, lambda->value, false);
-    void* held = *lambda->held;
+    ExtraDataList_AddKeywordOverride(_V0, lambda->_Callee__Object_arg1, false);
+    void* held = *lambda->_Callee__Object_apSelf;
     if (held) {
         TESObjectREFR_PostKeywordsModified(held);
     }
@@ -1794,12 +1794,12 @@ public:
 
     void* vtable;
     uint8_t pad8[0x10];
-    void* pointer;
+    void* _Impl;
 };
 
 bool NiPointer::std_Func_class_Local_ExtraDataList()
 {
-    return pointer == this;
+    return _Impl == this;
 }
 
 // @f4 0x141445c50  VC/functional:239
@@ -1882,8 +1882,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_arg1;
+    void* _Callee__Object_apSelf;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -1899,8 +1899,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_2836ae45_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_2836ae45;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_arg1 = impl->_Callee__Object_arg1;
+        copy->_Callee__Object_apSelf = impl->_Callee__Object_apSelf;
     }
     return copy;
 }
@@ -2038,8 +2038,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_arg1;
+    void* _Callee__Object_apSelf;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -2055,8 +2055,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_ad0c2d3e_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_ad0c2d3e;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_arg1 = impl->_Callee__Object_arg1;
+        copy->_Callee__Object_apSelf = impl->_Callee__Object_apSelf;
     }
     return copy;
 }
@@ -2142,8 +2142,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_arg1;
+    void* _Callee__Object_apSelf;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -2159,8 +2159,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_cb557151_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_cb557151;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_arg1 = impl->_Callee__Object_arg1;
+        copy->_Callee__Object_apSelf = impl->_Callee__Object_apSelf;
     }
     return copy;
 }
@@ -2179,20 +2179,20 @@ struct Callable
 
 struct MovableFunction
 {
-    uintptr_t inlineStorage[3];
-    Callable* callable;
+    uintptr_t _Space[3];
+    Callable* _Impl;
 
     bool IsLocal() const
     {
-        return callable == static_cast<const void*>(inlineStorage);
+        return _Impl == static_cast<const void*>(_Space);
     }
 
     void Clear()
     {
-        if (callable)
+        if (_Impl)
         {
-            callable->Destroy(!IsLocal());
-            callable = 0;
+            _Impl->Destroy(!IsLocal());
+            _Impl = 0;
         }
     }
 
@@ -2201,19 +2201,19 @@ struct MovableFunction
 
 void MovableFunction::std_Func_class_Resetm_ExtraDataList(MovableFunction&& _Right)
 {
-    if (!_Right.callable)
+    if (!_Right._Impl)
     {
-        callable = 0;
+        _Impl = 0;
     }
     else if (_Right.IsLocal())
     {
-        callable = _Right.callable->Move(inlineStorage);
+        _Impl = _Right._Impl->Move(_Space);
         _Right.Clear();
     }
     else
     {
-        callable = _Right.callable;
-        _Right.callable = 0;
+        _Impl = _Right._Impl;
+        _Right._Impl = 0;
     }
 }
 }   // namespace ns_std_Func_class_Resetm_ExtraDataList
@@ -2314,18 +2314,18 @@ struct OwnedBlock239D {
 
 struct OwnerBlock239D {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
 void std_Func_class_Tidy_ExtraDataList(OwnerBlock239D* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->_Delete_this(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 

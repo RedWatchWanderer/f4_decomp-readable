@@ -401,24 +401,24 @@ struct CombatActorRef
 
 // An actor held for the length of a behaviour step: the smart pointer that keeps a resolved actor
 // alive, and the pointer to use (the resolved one, or the controller's cached one).
-struct CombatActorPtr
+struct CombatHandlePtr_Actor
 {
-    NiPointer<Actor> spActor;
-    Actor* pActor;
+    NiPointer<Actor> spObject;
+    Actor* pObject;
 };
 
 // The same holder for the step that only hands the pointer on: its pActor is written and never
 // read back here.
 struct CombatActorPtrHeld
 {
-    NiPointer<Actor> spActor;
-    Actor* volatile pActor;
+    NiPointer<Actor> spObject;
+    Actor* volatile pObject;
 };
 
 // The same holder, cleared where it is declared.
 struct CombatActorPtrHeld2
 {
-    NiPointer<Actor> spActor;
+    NiPointer<Actor> spObject;
     union
     {
         Actor* volatile pActorW;   // every store goes through the volatile view
@@ -466,31 +466,31 @@ public:
         const ActorHandle hController = GetAttackerHandle();
         const CombatActorRef kRef(GetCachedAttacker(), hController);
         arpResolved = 0;
-        arAttacker.spActor.m_pObject = 0;
+        arAttacker.spObject.m_pObject = 0;
         Actor* pAttacker;
         if (kRef.hActor.iBits)
         {
-            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kRef.hActor, arAttacker.spActor);
+            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kRef.hActor, arAttacker.spObject);
             if ((BSUntypedPointerHandle_21_5_hNull.iBits & 2) != 0)
             {
                 if ((BSUntypedPointerHandle_21_5_hNull.iBits & 1) != 0)
-                    pAttacker = arAttacker.spActor.m_pObject;
+                    pAttacker = arAttacker.spObject.m_pObject;
                 else
-                    pAttacker = arAttacker.spActor.m_pObject;
+                    pAttacker = arAttacker.spObject.m_pObject;
             }
             else
             {
                 if ((BSUntypedPointerHandle_21_5_hNull.iBits & 1) != 0)
-                    pAttacker = arAttacker.spActor.m_pObject;
+                    pAttacker = arAttacker.spObject.m_pObject;
                 else
-                    pAttacker = arAttacker.spActor.m_pObject;
+                    pAttacker = arAttacker.spObject.m_pObject;
             }
             arpResolved = pAttacker;
         }
         else
             pAttacker = kRef.pActor;
         aruStateFlags = pAttacker->State.uStateFlags;
-        arAttacker.pActor = pAttacker;
+        arAttacker.pObject = pAttacker;
         return pAttacker;
     }
 
@@ -498,11 +498,11 @@ public:
     {
         const ActorHandle hController = GetAttackerHandle();
         const CombatActorRef kRef(GetCachedAttacker(), hController);
-        arAttacker.spActor.m_pObject = 0;
+        arAttacker.spObject.m_pObject = 0;
         if (kRef.hActor.iBits)
         {
-            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kRef.hActor, arAttacker.spActor);
-            arAttacker.pActorW = arAttacker.spActor.m_pObject;
+            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kRef.hActor, arAttacker.spObject);
+            arAttacker.pActorW = arAttacker.spObject.m_pObject;
         }
         else
         {
@@ -510,72 +510,72 @@ public:
         }
     }
 
-    __forceinline static Actor* GetTarget(CombatActorPtr& arTarget)
+    __forceinline static Actor* GetTarget(CombatHandlePtr_Actor& arTarget)
     {
-        arTarget.spActor.m_pObject = 0;
+        arTarget.spObject.m_pObject = 0;
         const ActorHandle hController = GetTargetHandle();
         const CombatActorRef kRef(GetCachedTarget(), hController);
         Actor* pTarget = kRef.pActor;
         if (kRef.hActor.iBits)
         {
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
-                kRef.hActor, arTarget.spActor);
-            pTarget = arTarget.spActor.m_pObject;
+                kRef.hActor, arTarget.spObject);
+            pTarget = arTarget.spObject.m_pObject;
         }
         if ((reinterpret_cast<unsigned __int64>(pTarget) & 2) != 0)
         {
             if ((reinterpret_cast<unsigned __int64>(pTarget) & 1) != 0)
-                arTarget.pActor = pTarget;
+                arTarget.pObject = pTarget;
             else
-                arTarget.pActor = pTarget;
+                arTarget.pObject = pTarget;
         }
         else
         {
             if ((reinterpret_cast<unsigned __int64>(pTarget) & 1) != 0)
-                arTarget.pActor = pTarget;
+                arTarget.pObject = pTarget;
             else
-                arTarget.pActor = pTarget;
+                arTarget.pObject = pTarget;
         }
         return pTarget;
     }
 
     // The attacker and the target for the length of one call: the resolve is released again as
     // soon as the pointer has been taken out of it.
-    __forceinline static void GetAttackerOnce(CombatActorPtr& arAttacker)
+    __forceinline static void GetAttackerOnce(CombatHandlePtr_Actor& arAttacker)
     {
         const ActorHandle hController = GetAttackerHandle();
         const CombatActorRef kRef(GetCachedAttacker(), hController);
-        arAttacker.spActor.m_pObject = 0;
+        arAttacker.spObject.m_pObject = 0;
         if (kRef.hActor.iBits)
         {
-            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kRef.hActor, arAttacker.spActor);
-            Actor* const pResolved = arAttacker.spActor.m_pObject;
-            arAttacker.pActor = pResolved;
+            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kRef.hActor, arAttacker.spObject);
+            Actor* const pResolved = arAttacker.spObject.m_pObject;
+            arAttacker.pObject = pResolved;
             if (pResolved)
                 pResolved->DecRefCount();
         }
         else
         {
-            arAttacker.pActor = kRef.pActor;
+            arAttacker.pObject = kRef.pActor;
         }
     }
 
-    __forceinline static void GetTargetOnce(CombatActorPtr& arTarget)
+    __forceinline static void GetTargetOnce(CombatHandlePtr_Actor& arTarget)
     {
         const ActorHandle hController = GetTargetHandle();
         const CombatActorRef kRef(GetCachedTarget(), hController);
-        arTarget.spActor.m_pObject = 0;
+        arTarget.spObject.m_pObject = 0;
         if (kRef.hActor.iBits)
         {
-            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kRef.hActor, arTarget.spActor);
-            Actor* const pResolved = arTarget.spActor.m_pObject;
-            arTarget.pActor = pResolved;
+            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kRef.hActor, arTarget.spObject);
+            Actor* const pResolved = arTarget.spObject.m_pObject;
+            arTarget.pObject = pResolved;
             if (pResolved)
                 pResolved->DecRefCount();
         }
         else
         {
-            arTarget.pActor = kRef.pActor;
+            arTarget.pObject = kRef.pActor;
         }
     }
 };
@@ -656,7 +656,7 @@ void CombatBehaviorContextGun::Update()
 
     if (TargetUpdateTimer.IsRunning() && TargetUpdateTimer.Elapsed())
     {
-        CombatActorPtr sptarget;
+        CombatHandlePtr_Actor sptarget;
         CombatActorPtrHeld2 spattacker;
         CombatBehaviorAccessors::GetAttacker(spattacker);
         Actor* const ptarget = CombatBehaviorAccessors::GetTarget(sptarget);
@@ -692,12 +692,12 @@ void CombatBehaviorContextGun::Update()
             (spAimController->pCombatController != 0 &&
              spAimController->pCombatController->hTarget.iBits == spAimController->hTarget.iBits))
         {
-            CombatActorPtr sptargetonce;
+            CombatHandlePtr_Actor sptargetonce;
             CombatBehaviorAccessors::GetTargetOnce(sptargetonce);
-            CombatActorPtr spattackeronce;
+            CombatHandlePtr_Actor spattackeronce;
             CombatBehaviorAccessors::GetAttackerOnce(spattackeronce);
             TESObjectREFR* const palternateTarget = CombatTacticalUtilities::FindAlternateTarget(
-                *spattackeronce.pActor, *sptargetonce.pActor, range);
+                *spattackeronce.pObject, *sptargetonce.pObject, range);
             if (palternateTarget)
             {
                 Actor* const pattacker = spattacker.pActorR;
@@ -711,10 +711,10 @@ void CombatBehaviorContextGun::Update()
 
         TargetUpdateTimer.Reset(fCombatAlternateTargetUpdateTime_uValue_str);
 
-        if (sptarget.spActor.m_pObject)
-            sptarget.spActor.m_pObject->DecRefCount();
-        if (spattacker.spActor.m_pObject)
-            spattacker.spActor.m_pObject->DecRefCount();
+        if (sptarget.spObject.m_pObject)
+            sptarget.spObject.m_pObject->DecRefCount();
+        if (spattacker.spObject.m_pObject)
+            spattacker.spObject.m_pObject->DecRefCount();
     }
 }
 }   // namespace ns_CombatBehaviorContextGun_Update
@@ -843,11 +843,11 @@ struct ActorRef {
 };
 
 struct AITimeStamp {
-  float fTime;
+  float fTimeStamp;
 };
 extern float AITimer_fTimer;
 static inline float GetElapsedTime(AITimeStamp aStamp) {
-  return AITimer_fTimer - aStamp.fTime;
+  return AITimer_fTimer - aStamp.fTimeStamp;
 }
 class CombatState {
 public:
@@ -987,19 +987,19 @@ public:
 
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() throw() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() throw() : m_pObject(0) {}
 
   ~NiPointer() throw() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) throw() {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -1059,12 +1059,12 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
@@ -1076,27 +1076,27 @@ struct ActorSource {
   ActorSource(Actor *ptr, ActorHandle h) throw()
       : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  ~ActorRef() throw() {}
-  explicit ActorRef(const ActorSource &source) throw() {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  ~CombatHandlePtr_Actor() throw() {}
+  explicit CombatHandlePtr_Actor(const ActorSource &source) throw() {
     if (source.handle.value) {
-      ActorManager::GetSmartPointer(source.handle, held);
-      actor = held.ptr;
+      ActorManager::GetSmartPointer(source.handle, spObject);
+      pObject = spObject.m_pObject;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
 
 struct AITimeStamp {
-  float fTime;
+  float fTimeStamp;
 };
 class CombatState {
 public:
   char stateData[0x48];
-  AITimeStamp TargetLastSeenTime;
+  AITimeStamp fTargetLastSeenTimeStamp;
 };
 struct CombatController {
   char state[0x48];
@@ -1163,8 +1163,8 @@ public:
 // src: PC_PDB_2019 0x14088fb00
 bool CombatBehaviorContextGun::CheckShouldReload() const {
   bool bshouldReload = false;
-  ActorRef spattacker(CurrentController()->Attacker());
-  Actor *attacker = spattacker.actor;
+  CombatHandlePtr_Actor spattacker(CurrentController()->Attacker());
+  Actor *attacker = spattacker.pObject;
   if (!attacker->IsAttacking(BGSEquipIndex_INVALID) && attacker->state.GetGunState() != 4 &&
       !attacker->IsMovementAnimationDriven()) {
     const BGSObjectInstanceT<TESObjectWEAP> &weapon = GetContext()->Weapon;
@@ -1178,8 +1178,8 @@ bool CombatBehaviorContextGun::CheckShouldReload() const {
       if (fclipPercent < fthreshold) {
         unsigned stance = attacker->state.GetStance();
         if (stance - 2 > 3) {
-          AITimeStamp lastSeen = CurrentController()->pCombatState->TargetLastSeenTime;
-          if (AITimer_fTimer - lastSeen.fTime > fCombatRangedGunReloadTargetLastSeenTime.uValue.f)
+          AITimeStamp lastSeen = CurrentController()->pCombatState->fTargetLastSeenTimeStamp;
+          if (AITimer_fTimer - lastSeen.fTimeStamp > fCombatRangedGunReloadTargetLastSeenTime.uValue.f)
             bshouldReload = true;
         }
       }
@@ -1227,10 +1227,10 @@ public:
     bool IsAttacking(BGSEquipIndex aEquipIndex) const;      // 0x140e00a20
     bool IsBlindFiring() const;                             // 0x140e00d30
 
-    bool GetBoolFlag(unsigned int auiFlag) const { return ((BoolFlags >> auiFlag) & 1) != 0; }
+    bool GetBoolFlag(unsigned int auiFlag) const { return ((uiFlags >> auiFlag) & 1) != 0; }
 
     unsigned char unk038[0x43c - 0x38];
-    unsigned int BoolFlags;                                 // +0x43c
+    unsigned int uiFlags;                                 // +0x43c
 };
 
 // The actor's bool flags: it is being interrupted out of whatever it is doing.
@@ -1408,10 +1408,10 @@ struct CombatActorRef
 
 // An actor held for the length of a behaviour step: the smart pointer that keeps a resolved actor
 // alive, and the pointer to use (the resolved one, or the controller's cached one).
-struct CombatActorPtr
+struct CombatHandlePtr_Actor
 {
-    NiPointer<Actor> spActor;
-    Actor* pActor;
+    NiPointer<Actor> spObject;
+    Actor* pObject;
 };
 
 class CombatBehaviorAccessors
@@ -1526,20 +1526,20 @@ void CombatBehaviorGunBurstFire::Update()
         CombatActorRef kRef;
         kRef.pActor = pCombatController->spCachedAttacker.m_pObject;
         kRef.hActor = kRef.pActor ? BSUntypedPointerHandle_21_5_hNull : hContext;
-        CombatActorPtr spattacker;
+        CombatHandlePtr_Actor spattacker;
         Actor* pAttacker;
         Actor* pResolved = 0;
-        spattacker.spActor.m_pObject = 0;
+        spattacker.spObject.m_pObject = 0;
         if (kRef.hActor.iBits)
         {
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
-                kRef.hActor, spattacker.spActor);
-            pResolved = spattacker.spActor.m_pObject;
+                kRef.hActor, spattacker.spObject);
+            pResolved = spattacker.spObject.m_pObject;
             pAttacker = pResolved;
         }
         else
             pAttacker = kRef.pActor;
-        spattacker.pActor = pAttacker;
+        spattacker.pObject = pAttacker;
 
         const bool bblindFiring = pAttacker->IsBlindFiring();
         if (FireTimer.Elapsed() && !bblindFiring)
@@ -1602,19 +1602,19 @@ public:
 
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() throw() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() throw() : m_pObject(0) {}
 
   ~NiPointer() throw() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) throw() {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -1664,12 +1664,12 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
@@ -1681,16 +1681,16 @@ struct ActorSource {
   ActorSource(Actor *ptr, ActorHandle h) throw()
       : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  ~ActorRef() throw() {}
-  explicit ActorRef(const ActorSource &source) throw() {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  ~CombatHandlePtr_Actor() throw() {}
+  explicit CombatHandlePtr_Actor(const ActorSource &source) throw() {
     if (source.handle.value) {
-      ActorManager::GetSmartPointer(source.handle, held);
-      actor = held.ptr;
+      ActorManager::GetSmartPointer(source.handle, spObject);
+      pObject = spObject.m_pObject;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -1719,7 +1719,7 @@ struct ContextEntry {
   unsigned offset, size;
 };
 struct ContextStore {
-  char *data;
+  char *Stack_pBuffer;
   unsigned __int64 capacity;
   unsigned entryCapacity;
   union {
@@ -1730,13 +1730,13 @@ struct ContextStore {
 };
 struct CombatBehaviorThread {
   char stack[0x128];
-  ContextStore *context;
-  unsigned index;
+  ContextStore *ContextPtr_pThread;
+  unsigned ContextPtr_uiStackIndex;
   char nodeState[0x24];
   CombatBehaviorController *pController;
   CombatBehaviorContextGun *Context() throw() {
     return reinterpret_cast<CombatBehaviorContextGun *>(
-        context->data + context->Entries()[index].offset);
+        ContextPtr_pThread->Stack_pBuffer + ContextPtr_pThread->Entries()[ContextPtr_uiStackIndex].offset);
   }
   bool GetInitialUpdate() const throw();
   void Ascend() throw();
@@ -1762,11 +1762,11 @@ public:
 // src: PC_PDB_2019 0x140890da0
 void CombatBehaviorGunFire::Update() throw() {
   if (!WaitTimer.IsSet() && !CombatBehaviorController_pCurrentThread->GetInitialUpdate()) {
-    ActorRef spattacker(
+    CombatHandlePtr_Actor spattacker(
         CombatBehaviorController_pCurrentThread->pController->pCombatController->Attacker());
     CombatBehaviorContextGun *pcontext = CombatBehaviorController_pCurrentThread->Context();
-    if (spattacker.actor->GetAttackState(pcontext->EquipIndex) != 15 &&
-        !spattacker.actor->IsBlindFiring())
+    if (spattacker.pObject->GetAttackState(pcontext->EquipIndex) != 15 &&
+        !spattacker.pObject->IsBlindFiring())
       WaitTimer.Start(pcontext->CheckAmmo() ? pcontext->CalcFireWaitTime()
                                            : 0.0f);
   }
@@ -1808,11 +1808,11 @@ struct ObjectPtr {
 
 class CombatBehaviorThread {
 public:
-    CombatBehaviorStack stack;
-    unsigned char executionState[0x110];
-    unsigned currentOffset;
-    ObjectPtr current;
-    ObjectPtr GetCurrent() const { return current; }
+    CombatBehaviorStack Stack;
+    unsigned char StackFrameArray[0x110];
+    unsigned uiStackPosition;
+    ObjectPtr ContextPtr;
+    ObjectPtr GetCurrent() const { return ContextPtr; }
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -1844,13 +1844,13 @@ template <>
 // src: PC_PDB_2019 0x1408977a0
 void CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunBurstFire>::Exit(CombatBehaviorThread* apThread) const {
     CombatBehaviorGunBurstFire* behavior = reinterpret_cast<CombatBehaviorGunBurstFire*>(
-        apThread->stack.pBuffer + apThread->currentOffset);
+        apThread->Stack.pBuffer + apThread->uiStackPosition);
     if (behavior->burstTime > -FLT_MAX) {
         ObjectPtr current = CombatBehaviorController_pCurrentThread->GetCurrent();
         BehaviorFrames* frames = current.pThread;
         BehaviorFrame* entries = (frames->capacity & 0x80000000u) ? frames->local : frames->heap;
         CombatBehaviorContextGun_StopFiring(reinterpret_cast<CombatBehaviorGunFire*>(frames->stack.pBuffer + entries[current.uiStackIndex].stackOffset));
     }
-    apThread->stack.uiSize -= sizeof(CombatBehaviorGunBurstFire);
+    apThread->Stack.uiSize -= sizeof(CombatBehaviorGunBurstFire);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_Exit

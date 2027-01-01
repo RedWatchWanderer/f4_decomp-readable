@@ -344,7 +344,7 @@ struct Plane {
 };
 
 struct OrientationCache {
-    hkArray<unsigned char, 16> entries;
+    hkArray<unsigned char, 16> m_data;
     unsigned char reserved[32];
 };
 
@@ -356,26 +356,26 @@ class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject {
 public:
     virtual ~hkcdPlanarGeometryPlanesCollection();
 
-    hkVector4f offsetAndScale;
-    hkArray<Plane, 64> planes;
-    OrientationCache* cache;
-    hkCriticalSection* criticalAccess;
+    hkVector4f m_offsetAndScale;
+    hkArray<Plane, 64> m_planes;
+    OrientationCache* m_cache;
+    hkCriticalSection* m_criticalAccess;
 };
 
 // src: PC_PDB_2019 0x141f22f10
 hkcdPlanarGeometryPlanesCollection::~hkcdPlanarGeometryPlanesCollection()
 {
-    void* section = criticalAccess;
+    void* section = m_criticalAccess;
     if (section) {
         DeleteCriticalSection(section);
         hkThreadFree(section, 0x28);
     }
 
-    OrientationCache* orientationCache = cache;
+    OrientationCache* orientationCache = m_cache;
     if (orientationCache) {
         orientationCache->~OrientationCache();
         hkThreadFree(orientationCache, 0x30);
-        cache = 0;
+        m_cache = 0;
     }
 }
 }   // namespace ns_hkcdPlanarGeometryPlanesCollection_dtor

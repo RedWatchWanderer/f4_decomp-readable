@@ -664,7 +664,7 @@ namespace GFx
     {
     public:
         ArrayLH<MovieDef*> FontMovies;  // 00
-        String FontLibSwfName;          // 18
+        String FileToSubstitute;          // 18
     };
 
     // src: PC_PDB_2019 (Scaleform::GFx::State, reduced)
@@ -694,7 +694,7 @@ namespace GFx
     {
         *reinterpret_cast<const void* const**>(this) = Scaleform_GFx_FontLib_vftable;   // FontLib's own vtable has no name in the map
         pImpl = new FontLibImpl;
-        pImpl->FontLibSwfName = "gfxfontlib.swf";
+        pImpl->FileToSubstitute = "gfxfontlib.swf";
     }
 }
 }

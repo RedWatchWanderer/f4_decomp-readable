@@ -81,12 +81,12 @@ struct DelegatedFile
 {
     uint64_t unk00;
     uint64_t unk08;
-    void* unk10;
+    void* pFile;
 };
 
 extern "C" DelegatedFile* Scaleform_DelegatedFile_scalar_deleting_dtor(DelegatedFile* self, uint32_t flags)
 {
-    void* ptr = self->unk10;
+    void* ptr = self->pFile;
     if (ptr != nullptr) {
         Scaleform_RefCountImpl_Release(ptr);
     }
@@ -112,12 +112,12 @@ struct SysFile
 {
     uint64_t unk00;
     uint64_t unk08;
-    void* unk10;
+    void* pFile;
 };
 
 extern "C" SysFile* Scaleform_SysFile_scalar_deleting_dtor(SysFile* self, uint32_t flags)
 {
-    void* ptr = self->unk10;
+    void* ptr = self->pFile;
     if (ptr != nullptr) {
         Scaleform_RefCountImpl_Release(ptr);
     }
@@ -182,14 +182,14 @@ public:
 struct DelegatedFile {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    File* inner;  // 10
+    File* pFile;  // 10
 
     void Scaleform_DelegatedFile_BytesAvailable();
 };
 
 void DelegatedFile::Scaleform_DelegatedFile_BytesAvailable()
 {
-    inner->BytesAvailable();
+    pFile->BytesAvailable();
 }
 }   // namespace ns_Scaleform_DelegatedFile_BytesAvailable
 
@@ -463,14 +463,14 @@ public:
 struct DelegatedFile {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    File* inner;  // 10
+    File* pFile;  // 10
 
     void Scaleform_DelegatedFile_Flush();
 };
 
 void DelegatedFile::Scaleform_DelegatedFile_Flush()
 {
-    inner->Flush();
+    pFile->Flush();
 }
 }   // namespace ns_Scaleform_DelegatedFile_Flush
 
@@ -501,14 +501,14 @@ public:
 struct DelegatedFile {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    File* inner;  // 10
+    File* pFile;  // 10
 
     void Scaleform_DelegatedFile_GetErrorCode();
 };
 
 void DelegatedFile::Scaleform_DelegatedFile_GetErrorCode()
 {
-    inner->GetErrorCode();
+    pFile->GetErrorCode();
 }
 }   // namespace ns_Scaleform_DelegatedFile_GetErrorCode
 
@@ -529,12 +529,12 @@ struct VirtualObject
 struct Container
 {
     uint8_t unknown000[0x10];
-    VirtualObject* object;
+    VirtualObject* pFile;
 };
 
 uint32_t Scaleform_SysFile_GetErrorCode(Container* container)
 {
-    VirtualObject* object = container->object;
+    VirtualObject* object = container->pFile;
     if (object != NULL)
         return object->GetErrorCode();
     return 0x1001;
@@ -560,14 +560,14 @@ public:
 struct DelegatedFile {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    File* inner;  // 10
+    File* pFile;  // 10
 
     void Scaleform_DelegatedFile_GetFilePath();
 };
 
 void DelegatedFile::Scaleform_DelegatedFile_GetFilePath()
 {
-    inner->GetFilePath();
+    pFile->GetFilePath();
 }
 }   // namespace ns_Scaleform_DelegatedFile_GetFilePath
 
@@ -591,7 +591,7 @@ struct File {
 // An object with an optional part at +0x10.  src: reasoned name
 struct DelegatedFile {
     char unknown000[0x10];
-    File* part;
+    File* pFile;
 
     bool Scaleform_DelegatedFile_IsValid() const;
 };
@@ -599,7 +599,7 @@ struct DelegatedFile {
 // True when there is a part and it says yes.
 bool DelegatedFile::Scaleform_DelegatedFile_IsValid() const
 {
-    return part && part->IsValid();
+    return pFile && pFile->IsValid();
 }
 }   // namespace ns_Scaleform_DelegatedFile_IsValid
 
@@ -615,7 +615,7 @@ struct File {
 // An object with an optional part at +0x10.  src: reasoned name
 struct SysFile {
     char unknown000[0x10];
-    File* part;
+    File* pFile;
 
     bool Scaleform_SysFile_IsValid() const;
 };
@@ -623,7 +623,7 @@ struct SysFile {
 // True when there is a part and it says yes.
 bool SysFile::Scaleform_SysFile_IsValid() const
 {
-    return part && part->IsValid();
+    return pFile && pFile->IsValid();
 }
 }   // namespace ns_Scaleform_SysFile_IsValid
 
@@ -649,14 +649,14 @@ public:
 struct DelegatedFile {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    File* inner;  // 10
+    File* pFile;  // 10
 
     void Scaleform_DelegatedFile_IsWritable();
 };
 
 void DelegatedFile::Scaleform_DelegatedFile_IsWritable()
 {
-    inner->IsWritable();
+    pFile->IsWritable();
 }
 }   // namespace ns_Scaleform_DelegatedFile_IsWritable
 
@@ -733,14 +733,14 @@ public:
 struct DelegatedFile {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    File* inner;  // 10
+    File* pFile;  // 10
 
     void Scaleform_DelegatedFile_LTell();
 };
 
 void DelegatedFile::Scaleform_DelegatedFile_LTell()
 {
-    inner->LTell();
+    pFile->LTell();
 }
 }   // namespace ns_Scaleform_DelegatedFile_LTell
 
@@ -933,14 +933,14 @@ public:
 struct DelegatedFile {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    File* inner;  // 10
+    File* pFile;  // 10
 
     void Scaleform_DelegatedFile_Tell();
 };
 
 void DelegatedFile::Scaleform_DelegatedFile_Tell()
 {
-    inner->Tell();
+    pFile->Tell();
 }
 }   // namespace ns_Scaleform_DelegatedFile_Tell
 

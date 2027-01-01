@@ -130,7 +130,7 @@ struct ClassAlloc {
 struct hkTrackerSnapshot {
     char m_pad00[0x20];
     hkMemorySnapshot::Allocation* m_allocations;
-    int m_numAllocations;
+    int m_rawSnapshot_m_allocations_m_size;
     char m_pad2c[0x68];
 
     hkMemorySnapshot::Allocation const* findAllocationForClassAllocation(
@@ -142,7 +142,7 @@ hkMemorySnapshot::Allocation const* hkTrackerSnapshot::findAllocationForClassAll
     hkDefaultMemoryTracker::ClassAlloc const& classAlloc)
 {
     hkMemorySnapshot::Allocation* base = m_allocations;
-    int num = m_numAllocations;
+    int num = m_rawSnapshot_m_allocations_m_size;
 
     for (;;) {
         if (num <= 0) return 0;
@@ -192,11 +192,11 @@ namespace ns_hkTrackerSnapshot_ctor_hkMemoryAllocator {
 
 struct hkArrayBase_hkDefaultMemoryTracker_ClassAlloc
 {
-    hkArrayBase_hkDefaultMemoryTracker_ClassAlloc() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArrayBase_hkDefaultMemoryTracker_ClassAlloc() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
 class hkMemorySnapshot
@@ -210,11 +210,11 @@ public:
 
 struct hkArrayBase_char
 {
-    hkArrayBase_char() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArrayBase_char() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
 class hkTrackerSnapshot
@@ -239,7 +239,7 @@ namespace ns_hkTrackerSnapshot_ctor_2 {
 
 namespace hkDefaultMemoryTracker {
 struct ClassAlloc {
-    uint64_t m_data;
+    uint64_t m_typeName;
 };
 }
 
@@ -297,74 +297,74 @@ struct Nested {
 };
 
 struct DualBuffer {
-    Allocator* allocator;
-    void* data1;
-    uint32_t unk10;
-    int32_t count1;
-    Nested nested;
-    void* data2;
-    uint32_t unk80;
-    int32_t count2;
+    Allocator* m_mem;
+    void* m_classAllocations_m_data;
+    uint32_t m_classAllocations_m_size;
+    int32_t m_classAllocations_m_capacityAndFlags;
+    Nested m_rawSnapshot;
+    void* m_memSysStatistics_m_data;
+    uint32_t m_memSysStatistics_m_size;
+    int32_t m_memSysStatistics_m_capacityAndFlags;
 };
 
 void hkTrackerSnapshot_dtor(DualBuffer* object)
 {
-    Allocator* allocator = object->allocator;
-    int32_t count1 = object->count1;
-    object->unk10 = 0;
+    Allocator* allocator = object->m_mem;
+    int32_t count1 = object->m_classAllocations_m_capacityAndFlags;
+    object->m_classAllocations_m_size = 0;
     if (count1 >= 0)
     {
         uint32_t bytes1 = static_cast<uint32_t>(count1 & 0x3fffffff) * 32;
-        allocator->bufFree(object->data1, bytes1);
+        allocator->bufFree(object->m_classAllocations_m_data, bytes1);
     }
-    object->data1 = 0;
-    (&object->count1)[0] = static_cast<int32_t>(0x80000000u);
-    int32_t count2 = object->count2;
-    allocator = object->allocator;
-    object->unk80 = 0;
+    object->m_classAllocations_m_data = 0;
+    (&object->m_classAllocations_m_capacityAndFlags)[0] = static_cast<int32_t>(0x80000000u);
+    int32_t count2 = object->m_memSysStatistics_m_capacityAndFlags;
+    allocator = object->m_mem;
+    object->m_memSysStatistics_m_size = 0;
     if (count2 >= 0)
     {
         uint32_t bytes2 = static_cast<uint32_t>(count2 & 0x3fffffff);
-        allocator->bufFree(object->data2, bytes2);
+        allocator->bufFree(object->m_memSysStatistics_m_data, bytes2);
     }
-    object->data2 = 0;
-    object->count2 = static_cast<int32_t>(0x80000000u);
-    hkMemorySnapshot_dtor(&object->nested);
+    object->m_memSysStatistics_m_data = 0;
+    object->m_memSysStatistics_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
+    hkMemorySnapshot_dtor(&object->m_rawSnapshot);
 }
 
 // @f4 0x141abbe50  Havok/common/base/memory/tracker/scancalculator/hkTrackerSnapshot.cpp:26
-struct Record { unsigned char unknown[16]; uint64_t key; };
+struct Record { unsigned char unknown[16]; uint64_t m_ptr; };
 
 int compareClassAllocs(const Record* left, const Record* right)
 {
-    return left->key < right->key;
+    return left->m_ptr < right->m_ptr;
 }
 
 // @f4 0x141abbe70  Havok/common/base/memory/tracker/scancalculator/hkTrackerSnapshot.cpp:32
 struct SwapItem
 {
-    void* unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
+    void* m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 void arrayBaseSwap_hkDefaultMemoryTracker_ClassAlloc(SwapItem* a, SwapItem* b)
 {
-    void* aPtr = a->unk00;
-    uint32_t aField8 = a->unk08;
-    uint32_t aFieldC = a->unk0c;
+    void* aPtr = a->m_data;
+    uint32_t aField8 = a->m_size;
+    uint32_t aFieldC = a->m_capacityAndFlags;
 
-    uint32_t bFieldC = b->unk0c;
-    uint32_t bField8 = b->unk08;
-    void* bPtr = b->unk00;
+    uint32_t bFieldC = b->m_capacityAndFlags;
+    uint32_t bField8 = b->m_size;
+    void* bPtr = b->m_data;
 
-    a->unk00 = bPtr;
-    a->unk08 = bField8;
-    a->unk0c = bFieldC;
+    a->m_data = bPtr;
+    a->m_size = bField8;
+    a->m_capacityAndFlags = bFieldC;
 
-    b->unk00 = aPtr;
-    b->unk08 = aField8;
-    b->unk0c = aFieldC;
+    b->m_data = aPtr;
+    b->m_size = aField8;
+    b->m_capacityAndFlags = aFieldC;
 }
 
 // @f4 0x141abbf50  Havok/common/base/algorithm/sort/hkSort.inl:92
@@ -421,7 +421,7 @@ struct ClassAlloc
 	int m_flags;
 };
 
-struct hkArrayBaseClassAlloc
+struct hkArrayBase_hkDefaultMemoryTracker_ClassAlloc
 {
 	ClassAlloc* m_data;
 	int m_size;
@@ -435,7 +435,7 @@ typedef int hkResult;
 // hkArrayUtil::_reserve  // src: PDB 1.10.155
 extern "C" void hkArrayUtil_reserve(hkResult* result, void* alloc, void** data, int capacity, int itemSize);
 
-void hkArrayBaseClassAlloc::hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_append(void* alloc, const ClassAlloc* a, int numtoinsert)
+void hkArrayBase_hkDefaultMemoryTracker_ClassAlloc::hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_append(void* alloc, const ClassAlloc* a, int numtoinsert)
 {
 	const int newSize = m_size + numtoinsert;
 	const int capacity = m_capacityAndFlags & 0x3FFFFFFF;
@@ -496,27 +496,27 @@ template struct hkArrayBase<Elem>;
 // @f4 0x141abc330  Havok/common/base/container/array/hkarray.inl:361
 struct Entry
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_typeName;
+    uint64_t m_size;
+    uint64_t m_ptr;
     uint64_t unk18;
 };
 
 struct EntryArray
 {
-    Entry* data;
-    int32_t size;
-    uint32_t flags;
+    Entry* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 void hkArrayUtil_reserveMore(void* lock, EntryArray* array, uint32_t itemSize);
 
 Entry* hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_expandOne(EntryArray* array, void* lock)
 {
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, array, 0x20);
 
-    return array->data + array->size++;
+    return array->m_data + array->m_size++;
 }
 
 // @f4 0x141abc380  Havok/common/base/container/array/hkarray.inl:76
@@ -524,23 +524,23 @@ namespace ns_hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkDefaultMemoryTracker_ClassAlloc
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_reserve(hkArrayBase_hkDefaultMemoryTracker_ClassAlloc* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -550,7 +550,7 @@ LocalHashSlot* hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_reserve(LocalHashTa
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }

@@ -76,7 +76,7 @@ public:
         virtual ~BuildThread();
 
         uint8_t pad08[0x40];
-        volatile bool bIsRunning;
+        volatile bool bThreadIsActive;
     };
 
     ~DynamicNavmesh();
@@ -97,7 +97,7 @@ public:
 // src: PC_PDB_2019 0x1424d6ab0
 DynamicNavmesh::~DynamicNavmesh() {
     if (pBuildThread) {
-        if (pBuildThread->bIsRunning) {
+        if (pBuildThread->bThreadIsActive) {
             DynamicNavmesh_BuildThread_Shutdown(pBuildThread);
             BSThread_Close(pBuildThread);
         }

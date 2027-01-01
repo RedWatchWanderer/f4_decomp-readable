@@ -53,13 +53,13 @@ public:
 
 using Scaleform::GFx::Value;
 
-struct DynamicString {
+struct BSStringT_char_1 {
     char* pString;
     uint16_t sLen;
     uint16_t sMaxLen;
 };
 
-struct FixedString260 {
+struct BSStringT_char_260_FixedLengthMemoryManagementPol {
     char pMemberString[260];
     char* pString;
     uint16_t sLen;
@@ -96,10 +96,10 @@ struct PlaybackSettings {
 
 struct NiTexture : NiRefObject {};
 
-struct TexturePtr {
+struct NiPointer_NiTexture {
     NiTexture* m_pObject;
-    TexturePtr() : m_pObject(nullptr) {}
-    ~TexturePtr()
+    NiPointer_NiTexture() : m_pObject(nullptr) {}
+    ~NiPointer_NiTexture()
     {
         if (m_pObject)
             m_pObject->DecRefCount();
@@ -116,9 +116,9 @@ struct StartMenuBase {
     StartMenuBase();
 
     const void* swfHandlerTable;
-    unsigned swfRefCount;
+    unsigned RefCount;
     const void* inputEventUserTable;
-    bool inputEventEnabled;
+    bool InputEventHandlingEnabled;
     Value MenuObj;
     void* pUIMovie;
     const void* CustomRendererName;
@@ -145,7 +145,7 @@ struct UI {
     BSTEventSource<MenuOpenCloseEvent> openCloseEvents;
 };
 
-struct DLCSet {
+struct BSTSet_unsigned_int {
     unsigned char tablePolicy[12];
     unsigned uiSize;
     unsigned uiFree;
@@ -173,7 +173,7 @@ public:
         kDLCCount = 7
     };
     unsigned eMainMenuExitCondition;
-    DLCSet OwnedDLC;
+    BSTSet_unsigned_int OwnedDLC;
     uint64_t CreationTime;
     int iQueuedLoadIndex;
     bool bChoseContinue;
@@ -215,14 +215,14 @@ extern bool nsMainMenu_MenuReadyForInput;
 extern unsigned short nsMainMenu_MainMusicAttenuation;
 extern bool MainMenu_bNewGameSelected;
 extern bool MainMenu_bLoadFromMainMenu;
-extern FixedString260 nsMainMenu_strMainMenuMusicFilename;
+extern BSStringT_char_260_FixedLengthMemoryManagementPol nsMainMenu_strMainMenuMusicFilename;
 extern Value LoginFunctions_ManagerObj;
 extern MoviePlayer* pMoviePlayer;
 
-void BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(FixedString260*, const char*);
-void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(FixedString260*, const char*, uint32_t);
+void BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(BSStringT_char_260_FixedLengthMemoryManagementPol*, const char*);
+void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(BSStringT_char_260_FixedLengthMemoryManagementPol*, const char*, uint32_t);
 int BSsprintf_char_uint64(char*, size_t, const char*, ...);
-void BSStringT_char_1_DynamicMemoryManagementPol_Set(DynamicString*, const char*, uint32_t);
+void BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT_char_1*, const char*, uint32_t);
 void BSTEventSource_MenuOpenCloseEvent_RegisterSink(BSTEventSource<MenuOpenCloseEvent>*, BSTEventSink<MenuOpenCloseEvent>*);
 void BackgroundScreenModel_Show(BackgroundScreenModel*, bool, bool);
 void BSTArray_dtor_CreationClubMenu(VideoList*);
@@ -237,7 +237,7 @@ void BSTArrayBase_ctor(BSTArrayBase*);
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 unsigned BSRandom_UnsignedInt_uint(unsigned);
 float BSRandom_Float0To1();
-int BSTextureDB_Demand(const char*, TexturePtr&, bool, bool, unsigned, bool, bool, bool);
+int BSTextureDB_Demand(const char*, NiPointer_NiTexture&, bool, bool, unsigned, bool, bool, bool);
 bool Scaleform_GFx_Value_ObjectInterface_Invoke(Value::ObjectInterface*, void*, Value*, const char*, const Value*, size_t, bool);
 void Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(Value::ObjectInterface*, Value*, void*);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Value::ObjectInterface*, Value*, void*);
@@ -363,7 +363,7 @@ MainMenu::MainMenu(const UIMessage&)
         menu.Invoke("SetToSplashScreen");
 
     if (MainMenu_bShowIntroBink && nsMainMenu_bInitialLoad) {
-        DynamicString videoToPlay;
+        BSStringT_char_1 videoToPlay;
         videoToPlay.pString = nullptr;
         videoToPlay.sLen = 0;
         videoToPlay.sMaxLen = 0;
@@ -375,8 +375,8 @@ MainMenu::MainMenu(const UIMessage&)
             if (alternateVideoA.size) {
                 size_t index = BSRandom_UnsignedInt_uint(alternateVideoA.size);
                 const char* path = "";
-                const DynamicString* pick = reinterpret_cast<const DynamicString*>(
-                    static_cast<const char*>(alternateVideoA.data) + index * sizeof(DynamicString));
+                const BSStringT_char_1* pick = reinterpret_cast<const BSStringT_char_1*>(
+                    static_cast<const char*>(alternateVideoA.data) + index * sizeof(BSStringT_char_1));
                 if (pick->pString)
                     path = pick->pString;
                 BSStringT_char_1_DynamicMemoryManagementPol_Set(&videoToPlay, path, 0);
@@ -392,7 +392,7 @@ MainMenu::MainMenu(const UIMessage&)
             BSSystemUtility_QInstance();
             BSSysInfoSystemUtility_QInstance();
             int language = BSSysInfoSystemUtility_GetLanguage(sLanguage_uValue_str);
-            FixedString260 suffix;
+            BSStringT_char_260_FixedLengthMemoryManagementPol suffix;
             suffix.pString = nullptr;
             suffix.sLen = 0;
             suffix.sMaxLen = 0;
@@ -422,7 +422,7 @@ MainMenu::MainMenu(const UIMessage&)
     BackgroundScreenModel_Show(BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel, true, false);
     BSScaleformExternalTexture_SetTexture(gamerIcon, nullptr);
     if (StartMenuBase_DLC_DataVersion >= 4) {
-        TexturePtr sptexture;
+        NiPointer_NiTexture sptexture;
         for (unsigned index = 0; index < kDLCCount * 2; ++index) {
             char sztexBuf[260];
             unsigned dlc = index % kDLCCount + 1;

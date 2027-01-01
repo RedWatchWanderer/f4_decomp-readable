@@ -54,8 +54,8 @@ struct LocalHkMemoryResourceContainer
     void* vtable;
     long long m_field0;
     long long m_field1;
-    long long m_field2;
-    long long m_field3;
+    long long m_userData;
+    long long m_properties;
     long long m_field4;
     long long m_field5;
 };

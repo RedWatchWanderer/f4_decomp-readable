@@ -181,14 +181,14 @@ struct Entry
     uint64_t unk18;
 };
 
-struct Owner
+struct BSTArray_BSSpeedSampleStateData_DirectionSampleData
 {
-    Entry* entries;
+    Entry* pBuffer;
 };
 
-void BSTArray_ConstructDefaultItems_BSSpeedSampleStateData(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_ConstructDefaultItems_BSSpeedSampleStateData(BSTArray_BSSpeedSampleStateData_DirectionSampleData* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entry = &owner->entries[aiStartIndex];
+    Entry* entry = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (entry != 0)

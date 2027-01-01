@@ -58,7 +58,7 @@ class BGSMusicSilenceTrack : public BGSMusicTrack
 public:
     void BGSMusicSilenceTrack_Load(TESFile* file);
 
-    float duration;
+    float fDuration;
 };
 
 void BGSMusicSilenceTrack::BGSMusicSilenceTrack_Load(TESFile* apFile)
@@ -69,7 +69,7 @@ void BGSMusicSilenceTrack::BGSMusicSilenceTrack_Load(TESFile* apFile)
         if (BGSMusicTrack_IsConditionChunk(chunkid))
             BGSMusicTrack_LoadConditions(apFile);
         else if (chunkid == FLTV_ID)     // 'FLTV'
-            apFile->TESFile_GetChunkData_uint(&duration, sizeof(duration));
+            apFile->TESFile_GetChunkData_uint(&fDuration, sizeof(fDuration));
         if (!apFile->TESFile_NextChunk())
             break;
         chunkid = apFile->TESFile_GetTESChunk();
@@ -97,20 +97,20 @@ public:
 
     void BGSMusicSilenceTrack_DoUpdate();
 
-    int state;          // 0x08
+    int eTrackStatus;          // 0x08
     char pad0c[0x18 - 0x0c];
-    float duration;     // 0x18
+    float fDuration;     // 0x18
     char pad1c[4];
-    unsigned long long startTime;   // 0x20
+    unsigned long long uiPlayTime;   // 0x20
 };
 
 void BGSMusicSilenceTrack::BGSMusicSilenceTrack_DoUpdate()
 {
-    uint64_t limit = (uint64_t)(int64_t)(duration * 1000.0f);
+    uint64_t limit = (uint64_t)(int64_t)(fDuration * 1000.0f);
     if (GetState() == 1)
     {
-        if (imp_GetTickCount64() - startTime > (uint32_t)limit)
-            state = 4;
+        if (imp_GetTickCount64() - uiPlayTime > (uint32_t)limit)
+            eTrackStatus = 4;
     }
 }
 }   // namespace ns_BGSMusicSilenceTrack_DoUpdate
@@ -152,8 +152,8 @@ public:
     void BGSMusicSilenceTrack_DoPlay();   // BGSMusicSilenceTrack's DoPlay (src: CommonLibF4 FormComponents.h, slot 02)
 
     unsigned char unknown010[0x10];
-    ULONGLONG playTickCount;    // 020
-    ULONGLONG pauseTickCount;   // 028
+    ULONGLONG uiPlayTime;    // 020
+    ULONGLONG uiPauseTime;   // 028
 };
 
 void BGSMusicSilenceTrack::BGSMusicSilenceTrack_DoPlay()
@@ -161,11 +161,11 @@ void BGSMusicSilenceTrack::BGSMusicSilenceTrack_DoPlay()
     ULONGLONG uicurrentTime = GetTickCount64();
     if (GetMusicStatus() == 2)
     {
-        playTickCount += uicurrentTime - pauseTickCount;
+        uiPlayTime += uicurrentTime - uiPauseTime;
         trackStatus = 1;
         return;
     }
-    playTickCount = uicurrentTime;
+    uiPlayTime = uicurrentTime;
     trackStatus = 1;
 }
 }   // namespace ns_BGSMusicSilenceTrack_DoPlay
@@ -199,12 +199,12 @@ public:
     void BGSMusicSilenceTrack_DoPause();   // BGSMusicSilenceTrack's DoPause (src: CommonLibF4 FormComponents.h, slot 03)
 
     unsigned char unknown010[0x18];
-    ULONGLONG pauseTickCount;   // 028
+    ULONGLONG uiPauseTime;   // 028
 };
 
 void BGSMusicSilenceTrack::BGSMusicSilenceTrack_DoPause()
 {
-    pauseTickCount = GetTickCount64();
+    uiPauseTime = GetTickCount64();
     trackStatus = 2;
 }
 }   // namespace ns_BGSMusicSilenceTrack_DoPause
@@ -267,10 +267,10 @@ struct Object
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned int u18;
+	unsigned int fDuration;
 	char pad1c[0x4];
-	unsigned __int64 u20;
-	unsigned __int64 u28;
+	unsigned __int64 uiPlayTime;
+	unsigned __int64 uiPauseTime;
 };
 extern void* BGSMusicSilenceTrack_vftable[];
 void BGSMusicTrack_ctor(Object* apThis);
@@ -279,9 +279,9 @@ Object* BGSMusicSilenceTrack_ctor(Object* apThis)
 {
 	BGSMusicTrack_ctor(apThis);
 	apThis->pVtable = BGSMusicSilenceTrack_vftable;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
+	apThis->fDuration = 0;
+	apThis->uiPlayTime = 0;
+	apThis->uiPauseTime = 0;
 	return apThis;
 }
 
@@ -477,13 +477,13 @@ void BSTDerivedCreator_BGSMusicSilenceTrack_BSIMusicTrack_Destroy(void*, BSIMusi
 struct C {
     long long unk00;
     long long unk08;
-    long long unk10;
-    float unk18;
+    long long pConditions;
+    float fDuration;
 };
 
 float BGSMusicSilenceTrack_GetDurationImpl(C* self)
 {
-    return self->unk18;
+    return self->fDuration;
 }
 
 // @f4 0x1404b8db0  shared/tesforms/gameplay/BGSMusicSilenceTrack.h:66
@@ -509,7 +509,7 @@ extern char atexit_registerBGSMusicSilenceTrack;
 
 struct Registry {
     uint8_t pad_00[0xd8];
-    void* table;
+    void* pTable;
 };
 
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, int flag_a, int flag_b);
@@ -533,7 +533,7 @@ int init_registerBGSMusicSilenceTrack() {
         uint32_t key;
         BSCRC32_GenerateCRC_2(&key, id, 0);
         uint32_t hash = key;
-        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(registry, registry->table, hash, &id, &factory, &result)) {
+        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(registry, registry->pTable, hash, &id, &factory, &result)) {
             BSTScatterTableBase_Rehash_BSIMusicTrack(registry);
         }
     }

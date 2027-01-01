@@ -12,20 +12,20 @@
 
 struct HitIndicatorData
 {
-    uint64_t uiTimestamp;
-    float fAngle;
-    float fAlpha;
+    uint64_t TimeHitOccurred;
+    float AngleToPlayer;
+    float CalculatedAlpha;
 };
 
 struct ActorPtr
 {
-    Actor* pActor;
+    Actor* m_pObject;
 };
 
 struct HitIndicatorLambda
 {
-    const NiPoint3* pPlayerPos;
-    const float* pPlayerHeading;
+    const NiPoint3* playerLocation;
+    const float* playerTheta;
 };
 
 const NiPoint3& Actor_GetLocationOnActor(const Actor* actor);
@@ -35,7 +35,7 @@ extern unsigned int uDirectionalHitIndicatorLifespan_uValue_str;
 
 void HUDDirectionalHitIndicatorDataModel_lambda_932a4241_operator_call(HitIndicatorLambda* self, HitIndicatorData* arHit, ActorPtr* arspActor)
 {
-    float ratio = (float)(appTimer_uiLastTime - arHit->uiTimestamp) / (float)uDirectionalHitIndicatorLifespan_uValue_str;
+    float ratio = (float)(appTimer_uiLastTime - arHit->TimeHitOccurred) / (float)uDirectionalHitIndicatorLifespan_uValue_str;
     float alpha;
     if (!(ratio >= 0.5f)) {
         alpha = 100.0f;
@@ -43,28 +43,28 @@ void HUDDirectionalHitIndicatorDataModel_lambda_932a4241_operator_call(HitIndica
         float t = ratio - 0.5f;
         alpha = (1.0f - t * t * 4.0f) * 100.0f;
     }
-    arHit->fAlpha = alpha;
+    arHit->CalculatedAlpha = alpha;
 
-    const NiPoint3* origin = self->pPlayerPos;
-    const NiPoint3& loc = Actor_GetLocationOnActor(arspActor->pActor);
+    const NiPoint3* origin = self->playerLocation;
+    const NiPoint3& loc = Actor_GetLocationOnActor(arspActor->m_pObject);
     float dx = loc.x - origin->x;
     float dy = loc.y - origin->y;
     float dz = loc.z - origin->z;
     float distSquared = dx * dx + dy * dy + dz * dz;
-    float angle = distSquared == 0.0f ? 0.0f : -atan2f(dy, dx) - *self->pPlayerHeading;
-    arHit->fAngle = angle;
+    float angle = distSquared == 0.0f ? 0.0f : -atan2f(dy, dx) - *self->playerTheta;
+    arHit->AngleToPlayer = angle;
 }
 
 // @f4 0x140a27b70  bscore/bstarrayalg.inl:495
 struct WeightedEntry {
-    void* item;
-    float lower, upper;
-    unsigned type;
-    unsigned char flags;
+    void* TimeHitOccurred;
+    float AngleToPlayer, CalculatedAlpha;
+    unsigned hWhoHitMe;
+    unsigned char IsNew;
 
     bool operator==(const WeightedEntry& other) const {
-        return item == other.item && lower == other.lower && upper == other.upper &&
-               type == other.type && flags == other.flags;
+        return TimeHitOccurred == other.TimeHitOccurred && AngleToPlayer == other.AngleToPlayer && CalculatedAlpha == other.CalculatedAlpha &&
+               hWhoHitMe == other.hWhoHitMe && IsNew == other.IsNew;
     }
 };
 

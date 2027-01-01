@@ -175,7 +175,7 @@ public:
 };
 
 class __declspec(novtable) BGSKeyword : public TESForm {
-    const char* formEditorID;
+    const char* cFormEditorID;
 public:
     BGSKeyword() { BGSKeyword_ctor(this); }
 };
@@ -234,13 +234,13 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSAction, kAACT>*)
 
 // @f4 0x14055afd0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSAction_6_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSAction_6 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSAction_6_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSAction_6_GetFormName(ConcreteFormFactory_BGSAction_6* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSAction_6_GetFormName
 
@@ -252,13 +252,13 @@ int ConcreteObjectFormFactory_BGSAction_6_76_0_GetObjectCategory(void* self)
 
 // @f4 0x14055aff0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSAction_6_76_0_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSAction_6_76_0 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSAction_6_76_0_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSAction_6_76_0_GetObjectName(ConcreteObjectFormFactory_BGSAction_6_76_0* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSAction_6_76_0_GetObjectName
 

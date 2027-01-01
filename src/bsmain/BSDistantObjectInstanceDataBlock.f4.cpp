@@ -31,14 +31,14 @@ class BSDistantObjectInstanceDataBlock : public NiRefObject {
 public:
     virtual ~BSDistantObjectInstanceDataBlock();
 
-    void* instances;
-    void* transforms;
+    void* pData;
+    void* pIDs;
 };
 
 BSDistantObjectInstanceDataBlock::~BSDistantObjectInstanceDataBlock() {
-    void* oldInstances = instances;
+    void* oldInstances = pData;
     GetMemoryManager().Deallocate(oldInstances, false);
-    void* oldTransforms = transforms;
+    void* oldTransforms = pIDs;
     GetMemoryManager().Deallocate(oldTransforms, false);
 }
 

@@ -108,7 +108,7 @@ public:
 
 private:
     BuildConfig m_config;
-    hkgpConvexHullImpl* m_impl;
+    hkgpConvexHullImpl* m_userData;
     void* m_userObject;
     void (*m_deleteUserObject)(void*);
 };

@@ -65,8 +65,8 @@ struct Property {
 }
 namespace Internal {
 struct ReadableStringTable {
-    void *scrapPages, *entries;
-    int indexSize;
+    void *spScrapPages, *spEntries;
+    int IndexSize;
     bool ReadString(const BSStorage &, BSFixedString &) const;
     bool SkipString(const BSStorage &) const;
 };

@@ -20,11 +20,11 @@ namespace ns_MovementMessagePlayIdle_ctor {
 struct MovementMessagePlayIdle
 {
 	void** pVtable;
-	volatile unsigned int u8;
+	volatile unsigned int uiRefCount;
 	char pad0c[0x4];
 	MovementCorrection Correction;
 	BSFixedString DynamicAnimationFilename;
-	volatile unsigned __int64 ua8;
+	volatile unsigned __int64 spRequester;
 };
 extern void* MovementMessagePlayIdle_vftable[];
 void MovementCorrection_ctor(void* apThis);
@@ -32,11 +32,11 @@ void BSFixedString_ctor(void* apThis);
 
 MovementMessagePlayIdle* MovementMessagePlayIdle_ctor(MovementMessagePlayIdle* apThis)
 {
-	apThis->u8 = 0;
+	apThis->uiRefCount = 0;
 	apThis->pVtable = MovementMessagePlayIdle_vftable;
 	MovementCorrection_ctor(&apThis->Correction);
 	BSFixedString_ctor(&apThis->DynamicAnimationFilename);
-	apThis->ua8 = 0;
+	apThis->spRequester = 0;
 	return apThis;
 }
 }   // namespace ns_MovementMessagePlayIdle_ctor
@@ -49,7 +49,7 @@ class BSFixedString
 public:
     BSFixedString(const BSFixedString& other) throw();
 
-    const char* data;
+    const char* pData;
 };
 
 class IMovementPlayIdleResult
@@ -60,14 +60,14 @@ public:
     virtual void SelectIdleResultIncRef();
 };
 
-struct RefPtr_142537e80
+struct BSTSmartPointer_IMovementPlayIdleResult
 {
-    IMovementPlayIdleResult* ptr;
+    IMovementPlayIdleResult* pPtr;
 
-    RefPtr_142537e80(const RefPtr_142537e80& other) throw()
+    BSTSmartPointer_IMovementPlayIdleResult(const BSTSmartPointer_IMovementPlayIdleResult& other) throw()
     {
-        ptr = other.ptr;
-        IMovementPlayIdleResult* p = other.ptr;
+        pPtr = other.pPtr;
+        IMovementPlayIdleResult* p = other.pPtr;
         if (p)
             p->SelectIdleResultIncRef();
     }
@@ -93,17 +93,17 @@ struct MessageHeader_142537e80
 class MovementMessagePlayIdle : public MessageHeader_142537e80
 {
 public:
-    MovementMessagePlayIdle(uint32_t id, const BSFixedString& name, void* owner, const RefPtr_142537e80& target) throw();
+    MovementMessagePlayIdle(uint32_t id, const BSFixedString& name, void* owner, const BSTSmartPointer_IMovementPlayIdleResult& target) throw();
     virtual ~MovementMessagePlayIdle();
 
-    MovementCorrection member;    // 0x10
-    BSFixedString name;             // 0xa0
-    RefPtr_142537e80 target;        // 0xa8
-    uint32_t id;                    // 0xb0
+    MovementCorrection Correction;    // 0x10
+    BSFixedString DynamicAnimationFilename;             // 0xa0
+    BSTSmartPointer_IMovementPlayIdleResult spRequester;        // 0xa8
+    uint32_t IdleFormID;                    // 0xb0
 };
 
-MovementMessagePlayIdle::MovementMessagePlayIdle(uint32_t aIdleFormIDC, const BSFixedString& arDynamicAnimationFilenameC, void* arCorrectionC, const RefPtr_142537e80& aspRequesterC) throw()
-    : member(arCorrectionC), name(arDynamicAnimationFilenameC), target(aspRequesterC), id(aIdleFormIDC)
+MovementMessagePlayIdle::MovementMessagePlayIdle(uint32_t aIdleFormIDC, const BSFixedString& arDynamicAnimationFilenameC, void* arCorrectionC, const BSTSmartPointer_IMovementPlayIdleResult& aspRequesterC) throw()
+    : Correction(arCorrectionC), DynamicAnimationFilename(arDynamicAnimationFilenameC), spRequester(aspRequesterC), IdleFormID(aIdleFormIDC)
 {
 }
 }   // namespace ns_MovementMessagePlayIdle_ctor_uint
@@ -200,8 +200,8 @@ public:
     virtual void Load(BSPathingStreamRead* stream); // slot 4
 
     uint64_t unk08;
-    uint8_t  base[0x90];  // 0x10
-    void*    idle;        // 0xA0
+    uint8_t  Correction[0x90];  // 0x10
+    void*    DynamicAnimationFilename;        // 0xA0
     float    unkA8;       // 0xA8
     uint32_t unkAC;
     uint32_t IdleFormID;       // 0xB0
@@ -212,9 +212,9 @@ void MovementMessagePlayIdle::Load(BSPathingStreamRead* arStream)
 {
     IdleFormID = 0;
     arStream->DoReadNumericID(&IdleFormID);
-    MovementCorrection_Read(base, arStream);
+    MovementCorrection_Read(Correction, arStream);
     arStream->DoReadPlayIdleResult(&unkA8);
-    arStream->DoRead(&idle);
+    arStream->DoRead(&DynamicAnimationFilename);
 }
 }   // namespace ns_MovementMessagePlayIdle_Read
 
@@ -346,7 +346,7 @@ extern const uint8_t AutoRegisterPathing_vftable_MovementMessagePlayIdle;
 
 struct FactoryManager {
     uint8_t field_0[0x618];
-    void* registry;
+    void* pTable;
 };
 
 struct FactoryInstance {
@@ -373,7 +373,7 @@ Factory* AutoRegisterPathing_ctor_MovementMessagePlayIdle(Factory* factory, uint
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->pTable, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_MovementMessage(manager);
     }
     factory->vtable = &AutoRegisterPathing_vftable_MovementMessagePlayIdle;
@@ -579,7 +579,7 @@ struct Member10_Result1
 
 struct Membera0_Result1
 {
-	char data[0x8];
+	char pData[0x8];
 };
 
 struct Result1
@@ -680,14 +680,14 @@ struct Cls_142537ff0 {
     uint32_t unkA4;
     uint32_t unkA8;
     uint8_t unkAC[0x4];
-    uint32_t unkB0;
+    uint32_t IdleFormID;
 };
 
 extern "C" void MovementMessagePlayIdle_Write(Cls_142537ff0* self, void* arStream)
 {
     void** vtable = *reinterpret_cast<void***>(arStream);
     typedef void (*Fn58)(void*, uint32_t);
-    reinterpret_cast<Fn58>(vtable[0x58 / 8])(arStream, self->unkB0);
+    reinterpret_cast<Fn58>(vtable[0x58 / 8])(arStream, self->IdleFormID);
     MovementCorrection_Write(self->unk10, arStream);
     vtable = *reinterpret_cast<void***>(arStream);
     typedef void (*Fn70)(void*, uint32_t*);

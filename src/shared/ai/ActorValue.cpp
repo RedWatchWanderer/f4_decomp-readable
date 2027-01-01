@@ -102,10 +102,10 @@ namespace ns_ActorValue_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -115,10 +115,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool ActorValue_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -214,18 +214,18 @@ extern Manager* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 struct Item;
 
 struct ItemArray {
-    Item** data;
-    uint32_t capacity;
+    Item** pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad;
-    uint32_t size;
+    uint32_t iSize;
 
-    Item** begin() { return size == 0 ? 0 : data; }
-    Item** end() { return size == 0 ? 0 : data + size; }
+    Item** begin() { return iSize == 0 ? 0 : pBuffer; }
+    Item** end() { return iSize == 0 ? 0 : pBuffer + iSize; }
 };
 
 struct Registry {
     char pad[0x420];
-    ItemArray items;      // 0x420
+    ItemArray kHardcodedActorValuesA;      // 0x420
 };
 
 Registry* BSTSingletonImplicit_ActorValue_QInstance();
@@ -233,7 +233,7 @@ void TESDataHandler_AddFormToDataHandler(Manager* manager, Item* item);
 
 void ActorValue::AddHardcodedActorValuesToDataHandler()
 {
-    ItemArray& items = BSTSingletonImplicit_ActorValue_QInstance()->items;
+    ItemArray& items = BSTSingletonImplicit_ActorValue_QInstance()->kHardcodedActorValuesA;
     Item** it = items.begin();
     Item** last = items.end();
     for (; it != last; ++it)
@@ -283,20 +283,20 @@ enum CACHED_VALUE_KIND
 class ActorValueInfo
 {
 public:
-    uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038;
-    uint64_t unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;
+    uint64_t unk000, SourceFiles, unk010, unk018, unk020, strFullName, unk030, unk038;
+    uint64_t unk040, unk048, unk050, unk058, pModifiedCallback__Impl, cFormEditorID_pString, unk070, unk078;
     uint64_t unk080, unk088, unk090, unk098, unk0A0, unk0A8, unk0B0, unk0B8;
     uint64_t unk0C0, unk0C8, unk0D0, unk0D8, unk0E0, unk0E8, unk0F0, unk0F8;
-    uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
-    uint64_t unk140, unk148, unk150, unk158, unk160;
+    uint64_t unk100, pDerivationFunction__Impl, unk110, unk118, unk120, unk128, unk130, unk138;
+    uint64_t unk140, unk148, unk150, unk158, strAbbreviation;
     unsigned int iOldActorValue;
-    unsigned int flags;   // 0x16c
-    bool IsUnused() const { return ((flags >> 1) & 1) != 0; }
-    unsigned int GetIndex(CACHED_VALUE_KIND kind) const { return kind == CACHED_VALUE ? cachedIndex : cachedPermanentIndex; }
+    unsigned int uFlags;   // 0x16c
+    bool IsUnused() const { return ((uFlags >> 1) & 1) != 0; }
+    unsigned int GetIndex(CACHED_VALUE_KIND kind) const { return kind == CACHED_VALUE ? iFullCacheIndex : iPermanentCacheIndex; }
     uint64_t unk170;
     unsigned int uiEnumCount;
-    unsigned int cachedIndex;   // 0x17c
-    unsigned int cachedPermanentIndex;   // 0x180
+    unsigned int iFullCacheIndex;   // 0x17c
+    unsigned int iPermanentCacheIndex;   // 0x180
 };
 
 class TESDataHandler
@@ -413,20 +413,20 @@ enum CACHED_VALUE_KIND
 class ActorValueInfo
 {
 public:
-    uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038;
-    uint64_t unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;
+    uint64_t unk000, SourceFiles, unk010, unk018, unk020, strFullName, unk030, unk038;
+    uint64_t unk040, unk048, unk050, unk058, pModifiedCallback__Impl, cFormEditorID_pString, unk070, unk078;
     uint64_t unk080, unk088, unk090, unk098, unk0A0, unk0A8, unk0B0, unk0B8;
     uint64_t unk0C0, unk0C8, unk0D0, unk0D8, unk0E0, unk0E8, unk0F0, unk0F8;
-    uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
-    uint64_t unk140, unk148, unk150, unk158, unk160;
+    uint64_t unk100, pDerivationFunction__Impl, unk110, unk118, unk120, unk128, unk130, unk138;
+    uint64_t unk140, unk148, unk150, unk158, strAbbreviation;
     unsigned int iOldActorValue;
-    unsigned int flags;   // 0x16c
-    bool IsUnused() const { return ((flags >> 1) & 1) != 0; }
-    unsigned int GetIndex(CACHED_VALUE_KIND kind) const { return kind == CACHED_VALUE ? cachedIndex : cachedPermanentIndex; }
+    unsigned int uFlags;   // 0x16c
+    bool IsUnused() const { return ((uFlags >> 1) & 1) != 0; }
+    unsigned int GetIndex(CACHED_VALUE_KIND kind) const { return kind == CACHED_VALUE ? iFullCacheIndex : iPermanentCacheIndex; }
     uint64_t unk170;
     unsigned int uiEnumCount;
-    unsigned int cachedIndex;   // 0x17c
-    unsigned int cachedPermanentIndex;   // 0x180
+    unsigned int iFullCacheIndex;   // 0x17c
+    unsigned int iPermanentCacheIndex;   // 0x180
 };
 
 class TESDataHandler
@@ -560,11 +560,11 @@ public:
     unsigned int bDisabled : 1;
     unsigned int uiFlags2 : 29;
     unsigned int bHasOldActorValue : 1;
-    unsigned int eType;
-    unsigned int uiPad174;
-    unsigned int uiPad178;
-    unsigned int uiFullCacheIndex;
-    unsigned int uiPermanentCacheIndex;
+    unsigned int eAVType;
+    unsigned int uiNumDependentActorValues;
+    unsigned int uiEnumCount;
+    unsigned int iFullCacheIndex;
+    unsigned int iPermanentCacheIndex;
 
     bool IsDisabled() const { return bDisabled; }
     bool HasOldActorValue() const { return bHasOldActorValue; }
@@ -619,7 +619,7 @@ struct ActorValueTypeVisitor
 {
     BSContainer::ForEachResult operator()(ActorValueInfo* apInfo) const
     {
-        if (apInfo && (eType == ActorValue::AVT_ALL || apInfo->eType == (unsigned int)eType) && !apInfo->IsDisabled())
+        if (apInfo && (eType == ActorValue::AVT_ALL || apInfo->eAVType == (unsigned int)eType) && !apInfo->IsDisabled())
             return rFunctor(apInfo);
         return BSContainer::Continue;
     }
@@ -723,11 +723,11 @@ struct CallbackStorage {
         ChangeCallback change;
     };
     void* externalState;
-    CallbackStorage* implementation;
+    CallbackStorage* _Impl;
 
     CallbackStorage* Empty()
     {
-        implementation = nullptr;
+        _Impl = nullptr;
         return this;
     }
 
@@ -735,7 +735,7 @@ struct CallbackStorage {
     {
         dispatch = &std_Func_impl_vftable_ActorValueOwner;
         derive = callback;
-        implementation = this;
+        _Impl = this;
         return this;
     }
 
@@ -743,36 +743,36 @@ struct CallbackStorage {
     {
         dispatch = &std_Func_impl_vftable_Actor;
         change = callback;
-        implementation = this;
+        _Impl = this;
     }
 
     void Destroy()
     {
-        if (implementation)
-            implementation->dispatch->destroy(implementation, implementation != this);
+        if (_Impl)
+            _Impl->dispatch->destroy(_Impl, _Impl != this);
     }
 };
 
 struct ActorValueInfo {
     std::aligned_storage<0x48, 8>::type formComponents;
-    CallbackStorage modified;
-    const char* editorId;
+    CallbackStorage pModifiedCallback;
+    const char* cFormEditorID_pString;
     uint64_t editorIdState;
-    ActorValueInfo* dependentValues[15];
-    CallbackStorage derivation;
-    const char* enumNames[10];
-    const char* abbreviation;
-    int32_t legacyId;
-    uint32_t flags;
-    uint32_t category;
-    uint32_t dependentCount;
-    uint32_t enumCount;
+    ActorValueInfo* pDependentActorValues[15];
+    CallbackStorage pDerivationFunction;
+    const char* sEnumNames[10];
+    const char* strAbbreviation;
+    int32_t iOldActorValue;
+    uint32_t uFlags;
+    uint32_t eAVType;
+    uint32_t uiNumDependentActorValues;
+    uint32_t uiEnumCount;
 
     void AddEnumName(const char* name)
     {
-        if (enumCount + 1 < 10) {
-            enumNames[enumCount] = name;
-            ++enumCount;
+        if (uiEnumCount + 1 < 10) {
+            sEnumNames[uiEnumCount] = name;
+            ++uiEnumCount;
         }
     }
 };
@@ -988,7 +988,7 @@ inline void LoadEnumNames(ActorValueInfo*& value, const char* const* names)
 inline void SetInlineCallback(ActorValueInfo* value, CallbackStorage& storage, ChangeCallback callback)
 {
     storage.BindChange(callback);
-    std_function_operator_assign_Actor(&value->modified, &storage);
+    std_function_operator_assign_Actor(&value->pModifiedCallback, &storage);
     storage.Destroy();
 }
 
@@ -1487,12 +1487,12 @@ struct ActorValue
     void ActorValue_FreeActorValues(); // clear
 
     uint8_t         unk000[0x420];
-    Array array; // 0x420
+    Array kHardcodedActorValuesA; // 0x420
 };
 
 void ActorValue::ActorValue_FreeActorValues()
 {
-    array.Free();
+    kHardcodedActorValuesA.Free();
     ActorValue_iFullCacheIndexCounter = 0;
     ActorValue_iPermanentCacheIndexCounter = 0;
     bActorValuesRegistered = false;
@@ -1544,7 +1544,7 @@ struct ActorValueInfo
     uint8_t pad70[0x80];
     unsigned char mf0; // +0xf0
     uint8_t padf1[0x6f];
-    unsigned char m160; // +0x160
+    void* strAbbreviation; // +0x160
 };
 
 struct Object2
@@ -1603,7 +1603,7 @@ ActorValueInfo::~ActorValueInfo()
     this->m0 = ActorValueInfo_vftable_TESForm;
     this->m20 = ActorValueInfo_vftable_TESFullName;
     this->m30 = ActorValueInfo_vftable_TESDescription;
-    BSFixedStringCS_dtor(&this->m160);
+    BSFixedStringCS_dtor(&this->strAbbreviation);
     Object2* sub = (Object2*)&this->mf0;
     if (sub->m18 != 0)
     {
@@ -1770,16 +1770,16 @@ const char* ActorValueInfo::ActorValueInfo_GetActorValueName() {
 struct ActorFlags
 {
     uint8_t unk000[0x16C];
-    uint32_t flags16C;
+    uint32_t uFlags;
     uint8_t unk170[0x184 - 0x170];
-    uint32_t value184;
+    uint32_t fDefaultValue;
 };
 
 bool ActorValueInfo_HasImplicitBaseValue(ActorFlags* actor, float* out)
 {
     *out = 0.0f;
 
-    uint32_t flags = actor->flags16C;
+    uint32_t flags = actor->uFlags;
 
     if ((uint8_t)(flags >> 10) & 1)
     {
@@ -1798,7 +1798,7 @@ bool ActorValueInfo_HasImplicitBaseValue(ActorFlags* actor, float* out)
     }
     if ((uint8_t)(flags >> 13) & 1)
     {
-        *(uint32_t*)out = actor->value184;
+        *(uint32_t*)out = actor->fDefaultValue;
         return true;
     }
     return false;
@@ -1832,7 +1832,7 @@ struct ActorValueInfo;
 struct ActorValueInfo
 {
     uint8_t pad0[0x160];
-    unsigned char m8; // +0x8
+    void* strAbbreviation; // +0x8
     void QAbbreviation();
 };
 
@@ -1840,7 +1840,7 @@ void BGSLocalizedString_QString(void*);
 
 void ActorValueInfo::QAbbreviation()
 {
-    BGSLocalizedString_QString(&m8);
+    BGSLocalizedString_QString(&strAbbreviation);
 }
 }   // namespace ns_ActorValueInfo_QAbbreviation
 
@@ -1852,10 +1852,10 @@ namespace ns_ActorValueInfo_Load {
 struct TESFile
 {
     uint64_t unk000[86];
-    uint16_t version;            // +0x2b0
+    uint16_t m_currentform_sFormVersion;            // +0x2b0
     uint16_t m_currentform_sVCVersion;
     uint32_t m_currentchunkID;
-    uint32_t chunkSize;          // +0x2b8
+    uint32_t m_actualChunkSize;          // +0x2b8
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -1909,10 +1909,10 @@ public:
 
     uint64_t unk50[34];
     uint8_t  unk160[0x0c];       // +0x160
-    uint32_t flags;              // +0x16c
+    uint32_t uFlags;              // +0x16c
     uint32_t eAVType;             // +0x170
     uint32_t unk174[4];
-    float    defaultValue;       // +0x184
+    float    fDefaultValue;       // +0x184
 };
 
 uint8_t TESFile_GetTESForm(TESFile* file);
@@ -1953,15 +1953,15 @@ bool ActorValueInfo::Load(TESFile* apFile)
                 }
                 break;
             case '0MAN':
-                TESFile_GetChunkData_uint(apFile, &defaultValue, 4);
-                if (apFile->version < 0x51) {
-                    uint32_t f = flags;
+                TESFile_GetChunkData_uint(apFile, &fDefaultValue, 4);
+                if (apFile->m_currentform_sFormVersion < 0x51) {
+                    uint32_t f = uFlags;
                     if ((bool)((f >> 10) & 1))
-                        defaultValue = 0.0f;
+                        fDefaultValue = 0.0f;
                     else if ((bool)((f >> 11) & 1))
-                        defaultValue = 1.0f;
+                        fDefaultValue = 1.0f;
                     else if ((bool)((f >> 12) & 1))
-                        defaultValue = 100.0f;
+                        fDefaultValue = 100.0f;
                 }
                 break;
             case 'DAMV':
@@ -1971,17 +1971,17 @@ bool ActorValueInfo::Load(TESFile* apFile)
                 {
                     uint32_t value = 0;
                     TESFile_GetChunkData_uint(apFile, &value, 4);
-                    if (!(bool)((flags >> 31) & 1))
-                        flags = value;
+                    if (!(bool)((uFlags >> 31) & 1))
+                        uFlags = value;
                 }
                 break;
             case 'DIDE':
                 {
                     ContextSave context(0x62);
                     AutoScrapBuffer buffer;
-                    MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->chunkSize, 8);
+                    MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->m_actualChunkSize, 8);
                     char* buf = buffer.pPtr;
-                    TESFile_GetChunkData_uint(apFile, buf, apFile->chunkSize);
+                    TESFile_GetChunkData_uint(apFile, buf, apFile->m_actualChunkSize);
                     SetFormEditorID(buf);
                     MemoryManager_AutoScrapBuffer_dtor(&buffer);
                     context.Restore();
@@ -2020,7 +2020,7 @@ bool ActorValueInfo::Load(TESFile* apFile)
             break;
         chunk = TESFile_GetTESChunk(apFile);
     }
-    if (apFile->version < 0x4f && !_strnicmp(GetFormEditorID(), "AV", 2)) {
+    if (apFile->m_currentform_sFormVersion < 0x4f && !_strnicmp(GetFormEditorID(), "AV", 2)) {
         char buf[0x104];
         FormatTextBuffer(buf, 0x104, "%s", GetFormEditorID() + 2);
         SetFormEditorID(buf);
@@ -2039,13 +2039,13 @@ struct ActorValueInfo {
     void ActorValueInfo_CallModifiedCallback(Actor* a, float b, float c, Actor* d);
 
     uint8_t unk00[0x48];
-    Callback callback;
+    Callback pModifiedCallback;
 };
 
 // Invokes the callback when set.
 void ActorValueInfo::ActorValueInfo_CallModifiedCallback(Actor* apActor, float afOriginalValue, float afDelta, Actor* apActorSource) {
-    if (callback) {
-        callback(apActor, *this, afOriginalValue, afDelta, apActorSource);
+    if (pModifiedCallback) {
+        pModifiedCallback(apActor, *this, afOriginalValue, afDelta, apActorSource);
     }
 }
 }   // namespace ns_ActorValueInfo_CallModifiedCallback
@@ -2169,10 +2169,10 @@ namespace ns_ActorValue_lambda_161c2771_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -2182,10 +2182,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool ActorValue_lambda_161c2771_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -2424,17 +2424,17 @@ int32_t Find_ActorValueInfo(BSTPointerArray* array, void* const* key, uint32_t s
 
 // @f4 0x1406a0650  bscore/bstarrayalg.h:220
 namespace ns_Find_ActorValueInfo_BSTArrayHeapAllocator_ActorValueInfo {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_ActorValueInfo_ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_ActorValueInfo_BSTArrayHeapAllocator_ActorValueInfo(PointerArray* arArray, void* const& arValue)
+int32_t Find_ActorValueInfo_BSTArrayHeapAllocator_ActorValueInfo(BSTArray_ActorValueInfo_ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -2624,15 +2624,15 @@ class lambda_65c0172ddb18be5e55824d96c346c9b4
 public:
     BSContainer::ForEachResult operator()(ActorValueInfo* apInfo) const
     {
-        const unsigned int uiIndex = (rCacheType == 0x10) ? apInfo->uiFullCacheIndex : apInfo->uiPermanentCacheIndex;
-        if (uiIndex == ruiIndex)
-            rpResult = apInfo;
-        return rpResult ? BSContainer::Stop : BSContainer::Continue;
+        const unsigned int uiIndex = (aeFlag == 0x10) ? apInfo->uiFullCacheIndex : apInfo->uiPermanentCacheIndex;
+        if (uiIndex == auiIndex)
+            presult = apInfo;
+        return presult ? BSContainer::Stop : BSContainer::Continue;
     }
 
-    const int& rCacheType;
-    const unsigned int& ruiIndex;
-    ActorValueInfo*& rpResult;
+    const int& aeFlag;
+    const unsigned int& auiIndex;
+    ActorValueInfo*& presult;
 };
 
 // Skips the empty entries of a list of actor values.
@@ -2816,13 +2816,13 @@ class lambda_d6fbed786a58c8691e84ae8a74d831b7
 public:
     BSContainer::ForEachResult operator()(ActorValueInfo* apInfo) const
     {
-        if (apInfo->HasOldActorValue() && apInfo->iOldActorValue == riOldActorValue)
-            rpResult = apInfo;
-        return rpResult ? BSContainer::Stop : BSContainer::Continue;
+        if (apInfo->HasOldActorValue() && apInfo->iOldActorValue == aiOldActorValue)
+            presult = apInfo;
+        return presult ? BSContainer::Stop : BSContainer::Continue;
     }
 
-    const int& riOldActorValue;
-    const ActorValueInfo*& rpResult;
+    const int& aiOldActorValue;
+    const ActorValueInfo*& presult;
 };
 
 // src: PC_PDB_2019 0x1406a0970
@@ -3057,20 +3057,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_ActorValueOwner(OwnerBlock239D* self)
+void std_Func_class_dtor_ActorValueOwner(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(static_cast<const void*>(block) != self);
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_dtor_ActorValueOwner
@@ -3090,78 +3090,78 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_Actor(OwnerBlock239D* self)
+void std_Func_class_dtor_Actor(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(static_cast<const void*>(block) != self);
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_dtor_Actor
 
 // @f4 0x1406a1210  VC/functional:637
 namespace ns_std_function_float_cdecl_ActorValueOwner_ActorValueInfo_dtor {
-struct ObjectStub
+struct std_function_float_ActorValueOwner_ActorValueInfo
 {
     void *unk00;
     void *unk08;
     void *unk10;
-    RefStub *ref;
+    RefStub *_Impl;
 
     // src: reasoned name - releases the stored reference twice, clearing it after each release.
     void std_function_float_cdecl_ActorValueOwner_ActorValueInfo_dtor();
 };
 
-void ObjectStub::std_function_float_cdecl_ActorValueOwner_ActorValueInfo_dtor()
+void std_function_float_ActorValueOwner_ActorValueInfo::std_function_float_cdecl_ActorValueOwner_ActorValueInfo_dtor()
 {
-    RefStub *held = this->ref;
+    RefStub *held = this->_Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Impl = 0;
     }
 
-    held = this->ref;
+    held = this->_Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Impl = 0;
     }
 }
 }   // namespace ns_std_function_float_cdecl_ActorValueOwner_ActorValueInfo_dtor
 
 // @f4 0x1406a1260  VC/functional:637
 namespace ns_std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor {
-struct ObjectStub
+struct std_function_void_Actor_ActorValueInfo_float_float_Actor
 {
     void *unk00;
     void *unk08;
     void *unk10;
-    RefStub *ref;
+    RefStub *_Impl;
 
     // src: reasoned name - releases the stored reference twice, clearing it after each release.
     void std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor();
 };
 
-void ObjectStub::std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor()
+void std_function_void_Actor_ActorValueInfo_float_float_Actor::std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor()
 {
-    RefStub *held = this->ref;
+    RefStub *held = this->_Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Impl = 0;
     }
 
-    held = this->ref;
+    held = this->_Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Impl = 0;
     }
 }
 }   // namespace ns_std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor
@@ -3180,8 +3180,8 @@ public:
 class Function
 {
 public:
-    char buffer[0x18];
-    FuncImpl* impl;           // 0x18
+    char _Space[0x18];
+    FuncImpl* _Impl;           // 0x18
 
     Function* std_function_float_cdecl_ActorValueOwner_ActorValueInfo_operator_assign(Function* other);
 };
@@ -3190,18 +3190,18 @@ Function* Function::std_function_float_cdecl_ActorValueOwner_ActorValueInfo_oper
 {
     if (this != other)
     {
-        if (impl)
+        if (_Impl)
         {
-            impl->Delete(impl != (FuncImpl*)this);
-            impl = 0;
+            _Impl->Delete(_Impl != (FuncImpl*)this);
+            _Impl = 0;
         }
-        FuncImpl* src = other->impl;
+        FuncImpl* src = other->_Impl;
         if (src == 0)
-            impl = 0;
+            _Impl = 0;
         else if (src == (FuncImpl*)other)
-            impl = src->Copy(this);
+            _Impl = src->Copy(this);
         else
-            impl = src->Copy(0);
+            _Impl = src->Copy(0);
     }
     return this;
 }
@@ -3219,30 +3219,30 @@ struct CallbackImpl
 };
 
 // A copyable callback: small targets live in the inline space, others on the heap.
-struct Callback
+struct std_function_void_Actor_ActorValueInfo_float_float_Actor
 {
-    void* space[3];
-    CallbackImpl* impl;  // 0x18
+    void* _Space[3];
+    CallbackImpl* _Impl;  // 0x18
 
-    bool IsLocal() const { return static_cast<void*>(impl) == space; }
+    bool IsLocal() const { return static_cast<void*>(_Impl) == _Space; }
 
-    Callback& std_function_operator_assign_Actor(const Callback& other);
+    std_function_void_Actor_ActorValueInfo_float_float_Actor& std_function_operator_assign_Actor(const std_function_void_Actor_ActorValueInfo_float_float_Actor& other);
 };
 
 // Copy assignment: drops the current target, then copies the other's.
-Callback& Callback::std_function_operator_assign_Actor(const Callback& _Right)
+std_function_void_Actor_ActorValueInfo_float_float_Actor& std_function_void_Actor_ActorValueInfo_float_float_Actor::std_function_operator_assign_Actor(const std_function_void_Actor_ActorValueInfo_float_float_Actor& _Right)
 {
     if (this != &_Right) {
-        if (impl != 0) {
-            impl->DeleteThis(!IsLocal());
-            impl = 0;
+        if (_Impl != 0) {
+            _Impl->DeleteThis(!IsLocal());
+            _Impl = 0;
         }
-        if (_Right.impl == 0)
-            impl = 0;
+        if (_Right._Impl == 0)
+            _Impl = 0;
         else if (_Right.IsLocal())
-            impl = _Right.impl->Copy(space);
+            _Impl = _Right._Impl->Copy(_Space);
         else
-            impl = _Right.impl->Copy(0);
+            _Impl = _Right._Impl->Copy(0);
     }
     return *this;
 }
@@ -3594,12 +3594,12 @@ struct ActorValueInfo_GetFormEditorID_Object
     const char* ActorValueInfo_GetFormEditorID() const;
 
     uint8_t     unk00[0x68];
-    const char* name; // 0x68
+    const char* cFormEditorID_pString; // 0x68
 };
 
 const char* ActorValueInfo_GetFormEditorID_Object::ActorValueInfo_GetFormEditorID() const
 {
-    return (uintptr_t)name >= 1 ? name : "";
+    return (uintptr_t)cFormEditorID_pString >= 1 ? cFormEditorID_pString : "";
 }
 
 // @f4 0x1406a1830  shared/ai/ActorValue.h:445
@@ -3640,13 +3640,13 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<ActorValueInfo, kAVIF>*)
 
 // @f4 0x1406a1870  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_ActorValueInfo_98_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_ActorValueInfo_98 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_ActorValueInfo_98_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_ActorValueInfo_98_GetFormName(ConcreteFormFactory_ActorValueInfo_98* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_ActorValueInfo_98_GetFormName
 
@@ -3673,13 +3673,13 @@ OBJECT_CATEGORY_TYPE GetObjectCategory(const ActorValueInfoObjectFactory*)
 
 // @f4 0x1406a1890  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_ActorValueInfo_98_119_4_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_ActorValueInfo_98_119_4 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_ActorValueInfo_98_119_4_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_ActorValueInfo_98_119_4_GetObjectName(ConcreteObjectFormFactory_ActorValueInfo_98_119_4* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_ActorValueInfo_98_119_4_GetObjectName
 
@@ -3707,19 +3707,19 @@ OBJECT_TYPE GetObjectType(const ActorValueInfoObjectFactory*)
 // @f4 0x1406a18b0  shared/ai/ActorValue.h:419
 struct C {
     long long unk00;
-    long long unk08;
+    long long SourceFiles;
     long long unk10;
     long long unk18;
     long long unk20;
-    long long unk28;
+    long long strFullName;
     long long unk30;
     long long unk38;
     long long unk40;
     long long unk48;
     long long unk50;
     long long unk58;
-    long long unk60;
-    long long unk68;
+    long long pModifiedCallback__Impl;
+    long long cFormEditorID_pString;
     long long unk70;
     long long unk78;
     long long unk80;
@@ -3739,7 +3739,7 @@ struct C {
     long long unkf0;
     long long unkf8;
     long long unk100;
-    long long unk108;
+    long long pDerivationFunction__Impl;
     long long unk110;
     long long unk118;
     long long unk120;
@@ -3750,38 +3750,38 @@ struct C {
     long long unk148;
     long long unk150;
     long long unk158;
-    long long unk160;
+    long long strAbbreviation;
     long long unk168;
     long long unk170;
     unsigned char pad178;
     unsigned char pad179;
     unsigned char pad17a;
     unsigned char pad17b;
-    unsigned int unk17c;
+    unsigned int iFullCacheIndex;
 };
 
 unsigned int ActorValueInfo_QFullCacheIndex(C* self)
 {
-    return self->unk17c;
+    return self->iFullCacheIndex;
 }
 
 // @f4 0x1406a18c0  shared/ai/ActorValue.h:420
 namespace ns_ActorValueInfo_QPermanentCacheIndex {
 struct ActorValueInfo {
     long long unk00;
-    long long unk08;
+    long long SourceFiles;
     long long unk10;
     long long unk18;
     long long unk20;
-    long long unk28;
+    long long strFullName;
     long long unk30;
     long long unk38;
     long long unk40;
     long long unk48;
     long long unk50;
     long long unk58;
-    long long unk60;
-    long long unk68;
+    long long pModifiedCallback__Impl;
+    long long cFormEditorID_pString;
     long long unk70;
     long long unk78;
     long long unk80;
@@ -3801,7 +3801,7 @@ struct ActorValueInfo {
     long long unkf0;
     long long unkf8;
     long long unk100;
-    long long unk108;
+    long long pDerivationFunction__Impl;
     long long unk110;
     long long unk118;
     long long unk120;
@@ -3812,7 +3812,7 @@ struct ActorValueInfo {
     long long unk148;
     long long unk150;
     long long unk158;
-    long long unk160;
+    long long strAbbreviation;
     long long unk168;
     long long unk170;
     long long unk178;
@@ -3830,7 +3830,7 @@ unsigned int ActorValueInfo::QPermanentCacheIndex()
 // An object with 32-bit flags at +0x16c.  src: reasoned name
 struct Flags {
     char unknown000[0x16c];
-    uint32_t bits;
+    uint32_t uFlags;
 
     void ActorValueInfo_SetFlag(uint32_t mask, bool on);
 };
@@ -3839,9 +3839,9 @@ struct Flags {
 void Flags::ActorValueInfo_SetFlag(uint32_t mask, bool on)
 {
     if (on)
-        bits |= mask;
+        uFlags |= mask;
     else
-        bits &= ~mask;
+        uFlags &= ~mask;
 }
 
 // @f4 0x1406a18f0  shared/ai/ActorValue.h:467
@@ -4044,11 +4044,11 @@ void std_Func_impl_Do_call_Actor(uint64_t self, uint64_t _V0, uint64_t _V1, uint
 namespace ns_std_Func_impl_Get_ActorValueOwner {
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    unsigned char _Callee[0x8];
 };
 
 void* std_Func_impl_Get_ActorValueOwner(UnkObject* self) {
-    return &self->unk08;
+    return self->_Callee;
 }
 }   // namespace ns_std_Func_impl_Get_ActorValueOwner
 
@@ -4056,45 +4056,45 @@ void* std_Func_impl_Get_ActorValueOwner(UnkObject* self) {
 namespace ns_std_Func_impl_Get_Actor {
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    unsigned char _Callee[0x8];
 };
 
 void* std_Func_impl_Get_Actor(UnkObject* self) {
-    return &self->unk08;
+    return self->_Callee;
 }
 }   // namespace ns_std_Func_impl_Get_Actor
 
 // @f4 0x1406a1ba0  VC/functional:516
 namespace ns_std_Func_class_Local_ActorValueOwner {
-class NiPointer {
+class std__Func_class {
 public:
     bool std_Func_class_Local_ActorValueOwner();
 
     void* vtable;
     uint8_t pad8[0x10];
-    void* pointer;
+    void* _Impl;
 };
 
-bool NiPointer::std_Func_class_Local_ActorValueOwner()
+bool std__Func_class::std_Func_class_Local_ActorValueOwner()
 {
-    return pointer == this;
+    return _Impl == this;
 }
 }   // namespace ns_std_Func_class_Local_ActorValueOwner
 
 // @f4 0x1406a1bb0  VC/functional:516
 namespace ns_std_Func_class_Local_Actor {
-class NiPointer {
+class std__Func_class {
 public:
     bool std_Func_class_Local_Actor();
 
     void* vtable;
     uint8_t pad8[0x10];
-    void* pointer;
+    void* _Impl;
 };
 
-bool NiPointer::std_Func_class_Local_Actor()
+bool std__Func_class::std_Func_class_Local_Actor()
 {
-    return pointer == this;
+    return _Impl == this;
 }
 }   // namespace ns_std_Func_class_Local_Actor
 
@@ -4239,20 +4239,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_ActorValueOwner(OwnerBlock239D* self)
+void std_Func_class_Tidy_ActorValueOwner(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_Tidy_ActorValueOwner
@@ -4272,20 +4272,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_Actor(OwnerBlock239D* self)
+void std_Func_class_Tidy_Actor(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_Tidy_Actor

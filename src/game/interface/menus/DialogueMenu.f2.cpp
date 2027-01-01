@@ -6,8 +6,8 @@
 class BSFixedString
 {
 public:
-    bool operator==(const BSFixedString& o) const { return data == o.data; }
-    const char* data;
+    bool operator==(const BSFixedString& o) const { return pData == o.pData; }
+    const char* pData;
 };
 
 namespace UserEvents {
@@ -28,8 +28,8 @@ public:
     virtual const BSFixedString& QUserEvent() const;    // 0x10
 
     char pad08[0x24 - 0x8];
-    uint32_t eventType;         // 0x24
-    BSFixedString userEvent;    // 0x28
+    uint32_t eHandled;         // 0x24
+    BSFixedString strUserEvent;    // 0x28
     char pad30[8];
     float fValue;               // 0x38
     float fHeldDownSecs;        // 0x3c
@@ -41,7 +41,7 @@ public:
     void TryToInterruptDialogueLine(DIALOGUE_SUBTYPE aSubtype);
 
     char pad00[0x55];
-    bool flag55;
+    bool bAllowInput;
 };
 
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
@@ -71,9 +71,9 @@ public:
 void DialogueMenu::HandleEvent(const ButtonEvent* apEvent)
 {
     IMenu::HandleEvent(apEvent);
-    if (apEvent->eventType != bnet::EventLogType::UserLogin && apEvent->fValue == 0.0f && apEvent->fHeldDownSecs >= 0.0f && buttonsShown && !BSTSingletonSDMBase_pinstanceS_MenuTopicManager->flag55)
+    if (apEvent->eHandled != bnet::EventLogType::UserLogin && apEvent->fValue == 0.0f && apEvent->fHeldDownSecs >= 0.0f && buttonsShown && !BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bAllowInput)
     {
-        if (apEvent->userEvent == UserEvents::QPrimaryAttack() || apEvent->QUserEvent() == UserEvents::QMultiActivateA())
+        if (apEvent->strUserEvent == UserEvents::QPrimaryAttack() || apEvent->QUserEvent() == UserEvents::QMultiActivateA())
             BSTSingletonSDMBase_pinstanceS_MenuTopicManager->TryToInterruptDialogueLine((DIALOGUE_SUBTYPE)0x71);
         else if (apEvent->QUserEvent() == UserEvents::QMultiActivateB())
             BSTSingletonSDMBase_pinstanceS_MenuTopicManager->TryToInterruptDialogueLine((DIALOGUE_SUBTYPE)0x72);

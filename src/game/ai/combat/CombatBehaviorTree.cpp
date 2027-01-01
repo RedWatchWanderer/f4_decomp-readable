@@ -203,7 +203,7 @@ public:
     void Set(const char* value);
     const char* c_str() const;
 
-    void* data;  // 0x00
+    void* pData;  // 0x00
 };
 
 // One node of a combat behavior tree.
@@ -211,10 +211,10 @@ class CombatBehaviorTreeNode
 {
 public:
     void* vtable;                       // 0x00
-    BSFixedString name;                 // 0x08
-    CombatBehaviorTreeNode* parent;     // 0x10
-    CombatBehaviorTreeNode** children;  // 0x18
-    uint32_t childCount;                // 0x20
+    BSFixedString Name;                 // 0x08
+    CombatBehaviorTreeNode* pParent;     // 0x10
+    CombatBehaviorTreeNode** pChildArray;  // 0x18
+    uint32_t uiChildCount;                // 0x20
     uint32_t unk24;                     // 0x24
 };
 
@@ -228,8 +228,8 @@ class CombatBehaviorTree
 {
 public:
     void* vtable;                      // 0x00
-    BSFixedString name;                // 0x08
-    CombatBehaviorTreeRootNode* root;  // 0x10
+    BSFixedString Name;                // 0x08
+    CombatBehaviorTreeRootNode* pRoot;  // 0x10
 
     void CreateTree(CombatBehaviorTreeNode* child);
 };
@@ -286,13 +286,13 @@ inline const char* BSFixedString::c_str() const
 // Build the root node of this tree and hang the tree's top-level node under it.
 void CombatBehaviorTree::CreateTree(CombatBehaviorTreeNode* apNode)
 {
-    this->root = CreateRootNode();
+    this->pRoot = CreateRootNode();
 
     char pname[0x104];
-    FormatTextBuffer(pname, 0x104, "Root - %s", this->name.c_str());
-    this->root->name.Set(pname);
+    FormatTextBuffer(pname, 0x104, "Root - %s", this->Name.c_str());
+    this->pRoot->Name.Set(pname);
 
-    CombatBehaviorTreeNode_AddChild(this->root, apNode);
+    CombatBehaviorTreeNode_AddChild(this->pRoot, apNode);
 }
 }   // namespace ns_CombatBehaviorTree_CreateTree
 

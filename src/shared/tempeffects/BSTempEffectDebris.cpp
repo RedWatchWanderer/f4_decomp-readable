@@ -37,7 +37,7 @@ bool BSTempEffectDebris_lambda_3917b636_operator_call(lambda_3917b636* key, layo
 // @f4 0x14072f1a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTempEffectDebris_lambda_4b841932_operator_call {
 // Control word of a model database entry. // src: PDB 1.10.155
-struct ModelDBEntry
+struct BSResource_Entry
 {
     char Reserved[0xC];
     volatile uint32_t Ctrl;
@@ -45,14 +45,14 @@ struct ModelDBEntry
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* aDatabase, ModelDBEntry* aEntry);
+extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* aDatabase, BSResource_Entry* aEntry);
 
 // Force-loads the model entry when its control word is in the pending state.
 // src: PDB 1.10.155 (<lambda_4b8419320259b2f2cc53891aa22d910e>::operator())
-char BSTempEffectDebris_lambda_4b841932_operator_call(void* aHandle, ModelDBEntry** aEntryPtr)
+char BSTempEffectDebris_lambda_4b841932_operator_call(void* aHandle, BSResource_Entry** aEntryPtr)
 {
     (void)aHandle;
-    ModelDBEntry* entry = *aEntryPtr;
+    BSResource_Entry* entry = *aEntryPtr;
     unsigned __int64 databasePtr = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t state = entry->Ctrl & 0x70000000u;
     state += 0xF0000000u;
@@ -172,10 +172,10 @@ public:
     virtual void IsSwitchNode();
     virtual BSFadeNode* IsFadeNode();
 
-    bool GetSelectiveUpdate() const { return ((uiFlags >> 14) & 1) != 0; }
+    bool GetSelectiveUpdate() const { return ((m_uFlags >> 14) & 1) != 0; }
 
     char objectState[0x100];
-    unsigned __int64 uiFlags;
+    unsigned __int64 m_uFlags;
 };
 
 class NiNode : public NiAVObject {
@@ -216,7 +216,7 @@ public:
     static bool SetCollisionGroup(NiAVObject* apObject, unsigned int aiGroup, bool abRecurse, bool abForce) throw();
 
     char worldState[0x60];
-    hknpBSWorld* world;
+    hknpBSWorld* spWorldNP;
 };
 
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
@@ -231,7 +231,7 @@ struct WorldLock {
     WorldLock(bhkWorld* owner) throw() : mode(Write)
     {
         if (!bhkAutoWorldMark_UseEmptyMarks) {
-            world = owner ? owner->world : 0;
+            world = owner ? owner->spWorldNP : 0;
             if (world)
                 hknpBSWorld_markForWrite(world);
         } else {
@@ -496,15 +496,15 @@ void BSTempEffectDebris_RemoveFromDebrisCounter(BSTempEffectDebris* abDebrisObje
 
 // @f4 0x14072fb90  shared/tempeffects/BSTempEffectDebris.cpp:336
 namespace ns_BSTempEffectDebris_LimitDebrisObjects {
-struct QueueItem {
+struct BSTempEffectDebris {
     uint8_t unk00[0x41];
-    bool expired;
+    bool bForceDelete;
 };
 
 struct QueueNode {
     void* unk00;
     QueueNode* next;
-    QueueItem* item;
+    BSTempEffectDebris* item;
 };
 
 struct ItemQueue {
@@ -521,9 +521,9 @@ void BSTempEffectDebris_LimitDebrisObjects() {
     if (count && count > iDebrisMaxCount_uValue_str) {
         int32_t excess = count - iDebrisMaxCount_uValue_str;
         for (QueueNode* iter = BSTempEffectDebris_DebrisLimitList_m_pkTail.head; iter && excess > 0; iter = iter->next) {
-            QueueItem* pdebris = iter->item;
+            BSTempEffectDebris* pdebris = iter->item;
             if (pdebris) {
-                pdebris->expired = true;
+                pdebris->bForceDelete = true;
                 --excess;
             }
         }
@@ -637,20 +637,20 @@ namespace ns_BSList_BSTempEffectDebris_dtor {
 extern "C" void* BSPointerListBase_BSTempEffectDebris_vftable;
 extern "C" void* BSListBase_BSTempEffectDebris_vftable;
 
-struct BSListBase {
+struct BSList_BSTempEffectDebris_ptr {
     void* vtable;
-    void* head;
-    void* unk10;
-    uint32_t count;
+    void* m_pkHead;
+    void* m_pkTail;
+    uint32_t m_uiCount;
 };
 
 struct Node {
     Node* next;
 };
 
-extern "C" void BSList_BSTempEffectDebris_dtor(BSListBase* self)
+extern "C" void BSList_BSTempEffectDebris_dtor(BSList_BSTempEffectDebris_ptr* self)
 {
-    Node* node = static_cast<Node*>(self->head);
+    Node* node = static_cast<Node*>(self->m_pkHead);
     self->vtable = &BSPointerListBase_BSTempEffectDebris_vftable;
     if (node != nullptr) {
         do {
@@ -662,9 +662,9 @@ extern "C" void BSList_BSTempEffectDebris_dtor(BSListBase* self)
             fn(self, cur);
         } while (node != nullptr);
     }
-    self->count = 0;
-    self->head = nullptr;
-    self->unk10 = nullptr;
+    self->m_uiCount = 0;
+    self->m_pkHead = nullptr;
+    self->m_pkTail = nullptr;
     self->vtable = &BSListBase_BSTempEffectDebris_vftable;
 }
 }   // namespace ns_BSList_BSTempEffectDebris_dtor
@@ -674,20 +674,20 @@ namespace ns_BSPointerListBase_BSTempEffectDebris_dtor {
 extern "C" void* BSPointerListBase_BSTempEffectDebris_vftable;
 extern "C" void* BSListBase_BSTempEffectDebris_vftable;
 
-struct BSListBase {
+struct BSPointerListBase_BSTempEffectDebris_ptr {
     void* vtable;
-    void* head;
-    void* unk10;
-    uint32_t count;
+    void* m_pkHead;
+    void* m_pkTail;
+    uint32_t m_uiCount;
 };
 
 struct Node {
     Node* next;
 };
 
-extern "C" void BSPointerListBase_BSTempEffectDebris_dtor(BSListBase* self)
+extern "C" void BSPointerListBase_BSTempEffectDebris_dtor(BSPointerListBase_BSTempEffectDebris_ptr* self)
 {
-    Node* node = static_cast<Node*>(self->head);
+    Node* node = static_cast<Node*>(self->m_pkHead);
     self->vtable = &BSPointerListBase_BSTempEffectDebris_vftable;
     if (node != nullptr) {
         do {
@@ -699,9 +699,9 @@ extern "C" void BSPointerListBase_BSTempEffectDebris_dtor(BSListBase* self)
             fn(self, cur);
         } while (node != nullptr);
     }
-    self->count = 0;
-    self->head = nullptr;
-    self->unk10 = nullptr;
+    self->m_uiCount = 0;
+    self->m_pkHead = nullptr;
+    self->m_pkTail = nullptr;
     self->vtable = &BSListBase_BSTempEffectDebris_vftable;
 }
 }   // namespace ns_BSPointerListBase_BSTempEffectDebris_dtor
@@ -715,34 +715,34 @@ extern "C" void* BSListBase_BSTempEffectDebris_vftable;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Node {
-    Node* next;
+struct BSListItem_BSTempEffectDebris_ptr {
+    BSListItem_BSTempEffectDebris_ptr* m_pkNext;
 };
 
-struct Cls {
+struct BSList_BSTempEffectDebris_ptr {
     void* vtable;
-    Node* head;
-    void* unk10;
-    uint32_t count;
+    BSListItem_BSTempEffectDebris_ptr* m_pkHead;
+    void* m_pkTail;
+    uint32_t m_uiCount;
 };
 
-extern "C" Cls* BSList_BSTempEffectDebris_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" BSList_BSTempEffectDebris_ptr* BSList_BSTempEffectDebris_scalar_deleting_dtor(BSList_BSTempEffectDebris_ptr* self, uint32_t flags)
 {
-    Node* node = self->head;
+    BSListItem_BSTempEffectDebris_ptr* node = self->m_pkHead;
     self->vtable = &BSPointerListBase_BSTempEffectDebris_vftable;
     if (node != nullptr) {
         do {
             void** vt = *reinterpret_cast<void***>(self);
-            Node* cur = node;
-            node = node->next;
+            BSListItem_BSTempEffectDebris_ptr* cur = node;
+            node = node->m_pkNext;
             typedef void (*Fn)(void*, void*);
             Fn fn = reinterpret_cast<Fn>(vt[2]);
             fn(self, cur);
         } while (node != nullptr);
     }
-    self->count = 0;
-    self->head = nullptr;
-    self->unk10 = nullptr;
+    self->m_uiCount = 0;
+    self->m_pkHead = nullptr;
+    self->m_pkTail = nullptr;
     self->vtable = &BSListBase_BSTempEffectDebris_vftable;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2U) {
@@ -792,34 +792,34 @@ extern "C" void* BSListBase_BSTempEffectDebris_vftable;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Node {
-    Node* next;
+struct BSListItem_BSTempEffectDebris_ptr {
+    BSListItem_BSTempEffectDebris_ptr* m_pkNext;
 };
 
-struct Cls {
+struct BSPointerListBase_BSTempEffectDebris_ptr {
     void* vtable;
-    Node* head;
-    void* unk10;
-    uint32_t count;
+    BSListItem_BSTempEffectDebris_ptr* m_pkHead;
+    void* m_pkTail;
+    uint32_t m_uiCount;
 };
 
-extern "C" Cls* BSPointerListBase_BSTempEffectDebris_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" BSPointerListBase_BSTempEffectDebris_ptr* BSPointerListBase_BSTempEffectDebris_scalar_deleting_dtor(BSPointerListBase_BSTempEffectDebris_ptr* self, uint32_t flags)
 {
-    Node* node = self->head;
+    BSListItem_BSTempEffectDebris_ptr* node = self->m_pkHead;
     self->vtable = &BSPointerListBase_BSTempEffectDebris_vftable;
     if (node != nullptr) {
         do {
             void** vt = *reinterpret_cast<void***>(self);
-            Node* cur = node;
-            node = node->next;
+            BSListItem_BSTempEffectDebris_ptr* cur = node;
+            node = node->m_pkNext;
             typedef void (*Fn)(void*, void*);
             Fn fn = reinterpret_cast<Fn>(vt[2]);
             fn(self, cur);
         } while (node != nullptr);
     }
-    self->count = 0;
-    self->head = nullptr;
-    self->unk10 = nullptr;
+    self->m_uiCount = 0;
+    self->m_pkHead = nullptr;
+    self->m_pkTail = nullptr;
     self->vtable = &BSListBase_BSTempEffectDebris_vftable;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2U) {
@@ -856,12 +856,12 @@ void* BSTempEffectDebris_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1407301a0  bscore/bslist.inl:438
 namespace ns_BSPointerListBase_BSTempEffectDebris_AddHead {
-struct BSListItem_BSTempEffectDebris { char pad00[0x8]; BSListItem_BSTempEffectDebris* m_pkPrev; };   // the members used here
-struct BSPointerListBase_BSTempEffectDebris   // the members used here
+struct BSListItem_BSTempEffectDebris_ptr { char pad00[0x8]; BSListItem_BSTempEffectDebris_ptr* m_pkPrev; };   // the members used here
+struct BSPointerListBase_BSTempEffectDebris_ptr   // the members used here
 {
     char pad00[0x8];
-    BSListItem_BSTempEffectDebris* m_pkHead;   // 0x08
-    BSListItem_BSTempEffectDebris* m_pkTail;   // 0x10
+    BSListItem_BSTempEffectDebris_ptr* m_pkHead;   // 0x08
+    BSListItem_BSTempEffectDebris_ptr* m_pkTail;   // 0x10
     unsigned int m_uiCount;   // 0x18
 };
 
@@ -871,24 +871,24 @@ public:
     virtual uint64_t NewItem() = 0;
 };
 
-uint64_t BSPointerListBase_BSTempEffectDebris_AddHead(BSPointerListBase_BSTempEffectDebris* self, uint64_t element)
+uint64_t BSPointerListBase_BSTempEffectDebris_AddHead(BSPointerListBase_BSTempEffectDebris_ptr* self, uint64_t element)
 {
     const uint64_t pkNode = reinterpret_cast<DispatchInterface_13*>(self)->NewItem();
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(element);
     *reinterpret_cast<uint64_t*>(pkNode + 0x10) = value3;
     *reinterpret_cast<uint64_t*>(pkNode + 0x8) = 0;
-    BSListItem_BSTempEffectDebris* value6 = self->m_pkHead;
+    BSListItem_BSTempEffectDebris_ptr* value6 = self->m_pkHead;
     *reinterpret_cast<uint64_t*>(pkNode) = reinterpret_cast<uint64_t>(value6);
-    BSListItem_BSTempEffectDebris* value8 = self->m_pkHead;
+    BSListItem_BSTempEffectDebris_ptr* value8 = self->m_pkHead;
     if (!(value8 == 0)) {
-        value8->m_pkPrev = reinterpret_cast<BSListItem_BSTempEffectDebris*>(pkNode);
+        value8->m_pkPrev = reinterpret_cast<BSListItem_BSTempEffectDebris_ptr*>(pkNode);
         self->m_uiCount = (self->m_uiCount + 1);
-        self->m_pkHead = reinterpret_cast<BSListItem_BSTempEffectDebris*>(pkNode);
+        self->m_pkHead = reinterpret_cast<BSListItem_BSTempEffectDebris_ptr*>(pkNode);
         return pkNode;
     }
     self->m_uiCount = (self->m_uiCount + 1);
-    self->m_pkTail = reinterpret_cast<BSListItem_BSTempEffectDebris*>(pkNode);
-    self->m_pkHead = reinterpret_cast<BSListItem_BSTempEffectDebris*>(pkNode);
+    self->m_pkTail = reinterpret_cast<BSListItem_BSTempEffectDebris_ptr*>(pkNode);
+    self->m_pkHead = reinterpret_cast<BSListItem_BSTempEffectDebris_ptr*>(pkNode);
     return pkNode;
 }
 }   // namespace ns_BSPointerListBase_BSTempEffectDebris_AddHead
@@ -902,14 +902,14 @@ extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_pkNext;
+    uint64_t m_pkPrev;
+    uint64_t m_element;
 };
 
 extern "C" void BSPointerListBase_BSTempEffectDebris_DeleteItem(void* self, NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct* pkItem)
 {
-    pkItem->unk10 = 0;
+    pkItem->m_element = 0;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -929,28 +929,28 @@ const NiRTTI* BSTempEffectDebris::GetRTTI() const
 
 // @f4 0x1407302d0  bscore/bslist.inl:40
 namespace ns_BSListBase_BSTempEffectDebris_GetSize {
-struct Object
+struct BSListBase_BSTempEffectDebris_ptr
 {
     uint8_t unk00[0x18];
-    uint32_t value; // 0x18
+    uint32_t m_uiCount; // 0x18
 };
 
 // Returns the 32-bit field at offset 0x18.
-uint32_t BSListBase_BSTempEffectDebris_GetSize(const Object* object)
+uint32_t BSListBase_BSTempEffectDebris_GetSize(const BSListBase_BSTempEffectDebris_ptr* object)
 {
-    return object->value;
+    return object->m_uiCount;
 }
 }   // namespace ns_BSListBase_BSTempEffectDebris_GetSize
 
 // @f4 0x1407302e0  bscore/bslist.inl:74
 struct UnkObject {
     uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+    uint64_t m_pkHead;
+    void* m_pkTail;
 };
 
 void* BSListBase_BSTempEffectDebris_GetTailPos(UnkObject* self) {
-    return self->unk10;
+    return self->m_pkTail;
 }
 
 // @f4 0x1407302f0  shared/tempeffects/BSTempEffectDebris.h:63
@@ -973,18 +973,18 @@ uint32_t BSTempEffectDebris::GetType()
 namespace ns_BSListBase_BSTempEffectDebris_IsEmpty {
 // BSListBase_BSTempEffectDebris_IsEmpty: whether the 32-bit value at +0x18 is zero.
 // src: reasoned (name unknown)
-struct Object {
+struct BSListBase_BSTempEffectDebris_ptr {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint32_t value;  // 18
+    uint64_t m_pkHead;  // 08
+    uint64_t m_pkTail;  // 10
+    uint32_t m_uiCount;  // 18
 
     bool BSListBase_BSTempEffectDebris_IsEmpty();
 };
 
-bool Object::BSListBase_BSTempEffectDebris_IsEmpty()
+bool BSListBase_BSTempEffectDebris_ptr::BSListBase_BSTempEffectDebris_IsEmpty()
 {
-    return value == 0;
+    return m_uiCount == 0;
 }
 }   // namespace ns_BSListBase_BSTempEffectDebris_IsEmpty
 
@@ -1051,16 +1051,16 @@ void BSListBase_BSTempEffectDebris_RemoveAll(BSListBase *apList)
 // @f4 0x1407303a0  bscore/bslist.inl:333
 namespace ns_BSPointerListBase_BSTempEffectDebris_RemoveHead {
 // Adapted from the saved reviewed reference; original concrete FO4 type is unknown.
-struct Node { Node* next; Node* previous; void* data; };
-struct List {
- virtual void slot0(); virtual void NewItem(); virtual void release(Node*);
- Node* head; Node* tail; unsigned int count;
+struct BSListItem_BSTempEffectDebris_ptr { BSListItem_BSTempEffectDebris_ptr* m_pkNext; BSListItem_BSTempEffectDebris_ptr* m_pkPrev; void* m_element; };
+struct BSPointerListBase_BSTempEffectDebris_ptr {
+ virtual void slot0(); virtual void NewItem(); virtual void release(BSListItem_BSTempEffectDebris_ptr*);
+ BSListItem_BSTempEffectDebris_ptr* m_pkHead; BSListItem_BSTempEffectDebris_ptr* m_pkTail; unsigned int m_uiCount;
  void* BSPointerListBase_BSTempEffectDebris_RemoveHead();
 };
-void* List::BSPointerListBase_BSTempEffectDebris_RemoveHead() {
- Node* pkNode=head; head=head->next;
- if(head) head->previous=0; else tail=0;
- void* element=pkNode->data; release(pkNode); --count; return element;
+void* BSPointerListBase_BSTempEffectDebris_ptr::BSPointerListBase_BSTempEffectDebris_RemoveHead() {
+ BSListItem_BSTempEffectDebris_ptr* pkNode=m_pkHead; m_pkHead=m_pkHead->m_pkNext;
+ if(m_pkHead) m_pkHead->m_pkPrev=0; else m_pkTail=0;
+ void* element=pkNode->m_element; release(pkNode); --m_uiCount; return element;
 }
 }   // namespace ns_BSPointerListBase_BSTempEffectDebris_RemoveHead
 
@@ -1131,32 +1131,32 @@ BSTempEffectDebris* BSPointerListBase<BSTempEffectDebris*>::RemovePos(void*& kPo
 
 // @f4 0x140730490  bscore/bslist.inl:356
 namespace ns_BSPointerListBase_BSTempEffectDebris_RemoveTail {
-struct Node {
-    Node* prev;
-    Node* next;
-    void* data;
+struct BSListItem_BSTempEffectDebris_ptr {
+    BSListItem_BSTempEffectDebris_ptr* m_pkNext;
+    BSListItem_BSTempEffectDebris_ptr* m_pkPrev;
+    void* m_element;
 };
 
-struct List {
+struct BSPointerListBase_BSTempEffectDebris_ptr {
     void** vtable;
-    Node* head;
-    Node* tail;
-    uint32_t count;
+    BSListItem_BSTempEffectDebris_ptr* m_pkHead;
+    BSListItem_BSTempEffectDebris_ptr* m_pkTail;
+    uint32_t m_uiCount;
 };
 
-extern "C" void* BSPointerListBase_BSTempEffectDebris_RemoveTail(List* self)
+extern "C" void* BSPointerListBase_BSTempEffectDebris_RemoveTail(BSPointerListBase_BSTempEffectDebris_ptr* self)
 {
-    Node* pkNode = self->tail;
-    self->tail = pkNode->next;
-    if (self->tail != nullptr) {
-        self->tail->prev = nullptr;
+    BSListItem_BSTempEffectDebris_ptr* pkNode = self->m_pkTail;
+    self->m_pkTail = pkNode->m_pkPrev;
+    if (self->m_pkTail != nullptr) {
+        self->m_pkTail->m_pkNext = nullptr;
     } else {
-        self->head = nullptr;
+        self->m_pkHead = nullptr;
     }
-    void* element = pkNode->data;
+    void* element = pkNode->m_element;
     void** vt = self->vtable;
-    reinterpret_cast<void(*)(List*, Node*)>(vt[2])(self, pkNode);
-    self->count--;
+    reinterpret_cast<void(*)(BSPointerListBase_BSTempEffectDebris_ptr*, BSListItem_BSTempEffectDebris_ptr*)>(vt[2])(self, pkNode);
+    self->m_uiCount--;
     return element;
 }
 }   // namespace ns_BSPointerListBase_BSTempEffectDebris_RemoveTail

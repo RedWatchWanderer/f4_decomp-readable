@@ -129,15 +129,15 @@ void ProcessLists_FinishShaderEffect(VisualEffectManager* manager, TESObjectREFR
 class BGSArtObject;
 struct BGSReferenceEffect {
     uint8_t unk00[0x20];
-    BGSArtObject* artObject;
-    TESEffectShader* effectShader;
+    BGSArtObject* tData_pArtObject;
+    TESEffectShader* tData_pEffectShader;
 };
 
 // Papyrus VisualEffect.Stop.
 void GameScript_mem_VisualEffect_Stop(BSScript::IVirtualMachine* apVM, uint32_t auiStackID, BGSReferenceEffect* apSelf, TESObjectREFR* arg1) {
     if (arg1) {
-        void* art = apSelf->artObject;
-        void* shader = apSelf->effectShader;
+        void* art = apSelf->tData_pArtObject;
+        void* shader = apSelf->tData_pEffectShader;
         if (art) {
             ProcessLists_FinishModelEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, arg1, art);
         }
@@ -295,10 +295,10 @@ struct IVirtualMachine
 };
 
 // One parameter of a native function: its name and its type.
-struct ScriptParameter_1413b4fe0
+struct BSTTuple_BSFixedString_BSScript_TypeInfo
 {
-	void* m_name;
-	ScriptTypeInfo_1413b4fe0 m_type;
+	void* First;
+	ScriptTypeInfo_1413b4fe0 Second;
 };
 
 // The common part of a native script function.
@@ -310,7 +310,7 @@ struct ScriptNativeFunctionBase_1413b4fe0
 	void* m_objectName;
 	void* m_stateName;
 	ScriptTypeInfo_1413b4fe0 m_returnType;
-	ScriptParameter_1413b4fe0* m_parameters;
+	BSTTuple_BSFixedString_BSScript_TypeInfo* m_parameters;
 	void* m_parameterCount;
 	bool m_isStatic;
 	void* m_docString;
@@ -332,21 +332,21 @@ static ScriptTypeInfo_1413b4fe0 ObjectParameterType(IVirtualMachine* a_vm, unsig
 }
 
 // Native function of one object parameter of form type 0x40, returning no value.
-struct ScriptNativeFunction1_1413b4fe0 : ScriptNativeFunctionBase_1413b4fe0
+struct BSScript_NativeFunction1 : ScriptNativeFunctionBase_1413b4fe0
 {
-	void* m_callback;
+	void* pStub;
 
-	ScriptNativeFunction1_1413b4fe0* BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_ctor(const char* a_name, const char* a_objectName, void* a_callback, IVirtualMachine** a_vm);
+	BSScript_NativeFunction1* BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_ctor(const char* a_name, const char* a_objectName, void* a_callback, IVirtualMachine** a_vm);
 };
 
-ScriptNativeFunction1_1413b4fe0* ScriptNativeFunction1_1413b4fe0::BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_ctor(const char* asName, const char* asObjName, void* apStub, IVirtualMachine** apVM)
+BSScript_NativeFunction1* BSScript_NativeFunction1::BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_ctor(const char* asName, const char* asObjName, void* apStub, IVirtualMachine** apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(asName, asObjName, false, 1);
-	m_callback = apStub;
+	pStub = apStub;
 	m_vtable = &BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_vftable;
 	ScriptStateScope_1413b4fe0 stateScope;
 	m_returnType = RawParameterType(0, false);
-	m_parameters[0].m_type = ObjectParameterType(*apVM, 0x40);
+	m_parameters[0].Second = ObjectParameterType(*apVM, 0x40);
 	stateScope.Restore();
 	return this;
 }
@@ -383,8 +383,8 @@ public:
 
 template <class T1, class T2>
 struct BSTTuple {
-    T1 first;
-    T2 second;
+    T1 First;
+    T2 Second;
 };
 
 struct BSAutoMemContext {
@@ -532,9 +532,9 @@ public:
         BSAutoMemContext kMemCtx(0x12);
         Internal::VDescTable* pTable = &kDescTable;
         kRetType = GetRawType<RetT>::Get(apVM);
-        pTable->pEntries[0].second = GetRawType<Arg0>::Get(apVM);
-        pTable->pEntries[1].second = GetRawType<Arg1>::Get(apVM);
-        pTable->pEntries[2].second = GetRawType<Arg2>::Get(apVM);
+        pTable->pEntries[0].Second = GetRawType<Arg0>::Get(apVM);
+        pTable->pEntries[1].Second = GetRawType<Arg1>::Get(apVM);
+        pTable->pEntries[2].Second = GetRawType<Arg2>::Get(apVM);
     }
 
     virtual ~NativeFunction3();

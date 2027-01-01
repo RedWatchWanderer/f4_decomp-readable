@@ -77,7 +77,7 @@ void* CreateEffect(void* apCaster, void* apSpell, void* apEffect) {
 }   // namespace ns_LockEffect_Instantiate
 
 // @f4 0x140c62880  game/magic/LockEffect.cpp:55
-struct Lock{char level;unsigned char field01;unsigned short field02;unsigned field04;void* field08;unsigned char flags;void REFR_LOCK_SetLocked(bool);};struct Parent{Lock* TESObjectREFR_GetLock();Lock* TESObjectREFR_AddLock();void TESObjectREFR_AddLockChange();};struct Target{virtual void v0();virtual void v1();virtual Parent* GetTargetStatsObject();virtual bool MagicTargetIsActor();};struct Effect{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;Target* target;void ActiveEffect_Dispel(bool);float ActiveEffect_GetMagnitude();void LockEffect_Start();};void Effect::LockEffect_Start(){Parent* parent=target->GetTargetStatsObject();if(!parent || target->MagicTargetIsActor())return;Lock* lock=parent->TESObjectREFR_GetLock();if(lock && (!(lock->flags&2)||(lock->flags&1))){ActiveEffect_Dispel(false);return;}lock=parent->TESObjectREFR_AddLock();lock->level=(char)ActiveEffect_GetMagnitude();lock->field08=0;lock->flags=2;lock->REFR_LOCK_SetLocked(true);parent->TESObjectREFR_AddLockChange();}
+struct Lock{char cBaseLevel;unsigned char field01;unsigned short field02;unsigned field04;void* pKey;unsigned char cFlags;void REFR_LOCK_SetLocked(bool);};struct Parent{Lock* TESObjectREFR_GetLock();Lock* TESObjectREFR_AddLock();void TESObjectREFR_AddLockChange();};struct Target{virtual void v0();virtual void v1();virtual Parent* GetTargetStatsObject();virtual bool MagicTargetIsActor();};struct Effect{void* field0;void* field8;void* field10;void* HitEffectController_pEffect;void* field20;void* field28;void* field30;void* field38;void* spSourceNode;void* pSpell;void* pEffect;Target* pTarget;void ActiveEffect_Dispel(bool);float ActiveEffect_GetMagnitude();void LockEffect_Start();};void Effect::LockEffect_Start(){Parent* parent=pTarget->GetTargetStatsObject();if(!parent || pTarget->MagicTargetIsActor())return;Lock* lock=parent->TESObjectREFR_GetLock();if(lock && (!(lock->cFlags&2)||(lock->cFlags&1))){ActiveEffect_Dispel(false);return;}lock=parent->TESObjectREFR_AddLock();lock->cBaseLevel=(char)ActiveEffect_GetMagnitude();lock->pKey=0;lock->cFlags=2;lock->REFR_LOCK_SetLocked(true);parent->TESObjectREFR_AddLockChange();}
 
 // @f4 0x140c62930  game/magic/LockEffect.cpp:35
 namespace ns_CheckLockEffectTarget {
@@ -131,7 +131,7 @@ namespace ns_LockEffect_lambda_ff45460a_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -143,11 +143,11 @@ bool LockEffect_lambda_ff45460a_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

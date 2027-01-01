@@ -207,8 +207,8 @@ struct MovementVector {
   }
 };
 
-struct MovementRotation {
-  float basis[3][4];
+struct NiMatrix3 {
+  float m_pEntry[3][4];
 };
 struct __declspec(align(16)) PackedMovementVector {
   union {
@@ -234,19 +234,19 @@ struct __declspec(align(16)) PackedMovementVector {
   }
 };
 
-inline PackedMovementVector rotate(const MovementVector &v, const MovementRotation &m) {
+inline PackedMovementVector rotate(const MovementVector &v, const NiMatrix3 &m) {
   PackedMovementVector r;
-  r.coordinates[0] = m.basis[0][0] * v.x + m.basis[1][0] * v.y + m.basis[2][0] * v.z;
-  r.coordinates[1] = m.basis[0][1] * v.x + m.basis[1][1] * v.y + m.basis[2][1] * v.z;
-  r.coordinates[2] = m.basis[0][2] * v.x + m.basis[1][2] * v.y + m.basis[2][2] * v.z;
+  r.coordinates[0] = m.m_pEntry[0][0] * v.x + m.m_pEntry[1][0] * v.y + m.m_pEntry[2][0] * v.z;
+  r.coordinates[1] = m.m_pEntry[0][1] * v.x + m.m_pEntry[1][1] * v.y + m.m_pEntry[2][1] * v.z;
+  r.coordinates[2] = m.m_pEntry[0][2] * v.x + m.m_pEntry[1][2] * v.y + m.m_pEntry[2][2] * v.z;
   return r;
 }
 
-struct __declspec(align(16)) MovementTransform {
-  MovementRotation rotation;
-  MovementVector translation;
-  float scale;
-  MovementTransform() : scale(1.0f) {}
+struct __declspec(align(16)) NiTransform {
+  NiMatrix3 m_Rotate;
+  MovementVector m_Translate;
+  float m_fScale;
+  NiTransform() : m_fScale(1.0f) {}
 };
 struct IMovementState;
 struct MovementActorOperations {
@@ -257,7 +257,7 @@ struct IMovementState {
   MovementActorOperations *ops;
 };
 
-extern void IMovementState_GetCCTransform(IMovementState *, MovementTransform &);
+extern void IMovementState_GetCCTransform(IMovementState *, NiTransform &);
 extern const MovementVector NiPoint3_ZERO;
 struct MovementCorrection {
   unsigned eCorrectionType;
@@ -268,16 +268,16 @@ struct MovementCorrection {
 };
 
 struct MovementCorrectionData {
-  MovementVector position, angles, positionError, angleError;
-  MovementVector headingError, velocityError, rotationRateError,
-      desiredRateError;
+  MovementVector TargetLocation, TargetRotation, TranslationCorrection, RotationCorrection;
+  MovementVector StartVelocity, EndVelocity, StartRotSpeed,
+      EndRotSpeed;
   float parameters[5];
 };
 
 bool MovementCorrection_ComputeCorrectionFixedDelta(const MovementCorrection *sample, IMovementState *arState,
                    MovementCorrectionData& arOutCorrection) {
-  MovementTransform currentCCXForm;
-  arOutCorrection.positionError = sample->position;
+  NiTransform currentCCXForm;
+  arOutCorrection.TranslationCorrection = sample->position;
   IMovementState_GetCCTransform(arState, currentCCXForm);
   MovementVector currentRot;
   arState->ops->getAngles(arState, currentRot);
@@ -287,46 +287,46 @@ bool MovementCorrection_ComputeCorrectionFixedDelta(const MovementCorrection *sa
     delta.coordinates[1] = sample->position.y;
     delta.coordinates[2] = sample->position.z;
     PackedMovementVector origin;
-    origin.coordinates[0] = currentCCXForm.translation.x;
-    origin.coordinates[1] = currentCCXForm.translation.y;
-    origin.coordinates[2] = currentCCXForm.translation.z;
+    origin.coordinates[0] = currentCCXForm.m_Translate.x;
+    origin.coordinates[1] = currentCCXForm.m_Translate.y;
+    origin.coordinates[2] = currentCCXForm.m_Translate.z;
     const __m128 result =
-        (delta + (origin + rotate(sample->localPosition, currentCCXForm.rotation) *
-                               currentCCXForm.scale)).packed;
-    arOutCorrection.position.x = result.m128_f32[0];
-    arOutCorrection.position.y = result.m128_f32[1];
-    arOutCorrection.position.z = result.m128_f32[2];
+        (delta + (origin + rotate(sample->localPosition, currentCCXForm.m_Rotate) *
+                               currentCCXForm.m_fScale)).packed;
+    arOutCorrection.TargetLocation.x = result.m128_f32[0];
+    arOutCorrection.TargetLocation.y = result.m128_f32[1];
+    arOutCorrection.TargetLocation.z = result.m128_f32[2];
   }
-  arOutCorrection.angleError = sample->angles;
+  arOutCorrection.RotationCorrection = sample->angles;
   const float upperAngle = 3.14159265358979323846f;
   const float lowerAngle = -upperAngle;
   const float revolution = upperAngle - lowerAngle;
-  if (arOutCorrection.angleError.x > upperAngle)
-    arOutCorrection.angleError.x =
-        fmodf(arOutCorrection.angleError.x - lowerAngle, revolution) + lowerAngle;
-  else if (arOutCorrection.angleError.x < lowerAngle)
-    arOutCorrection.angleError.x =
-        fmodf(arOutCorrection.angleError.x - lowerAngle, revolution) + upperAngle;
-  if (arOutCorrection.angleError.y > upperAngle)
-    arOutCorrection.angleError.y =
-        fmodf(arOutCorrection.angleError.y - lowerAngle, revolution) + lowerAngle;
-  else if (arOutCorrection.angleError.y < lowerAngle)
-    arOutCorrection.angleError.y =
-        fmodf(arOutCorrection.angleError.y - lowerAngle, revolution) + upperAngle;
-  if (arOutCorrection.angleError.z > upperAngle)
-    arOutCorrection.angleError.z =
-        fmodf(arOutCorrection.angleError.z - lowerAngle, revolution) + lowerAngle;
-  else if (arOutCorrection.angleError.z < lowerAngle)
-    arOutCorrection.angleError.z =
-        fmodf(arOutCorrection.angleError.z - lowerAngle, revolution) + upperAngle;
+  if (arOutCorrection.RotationCorrection.x > upperAngle)
+    arOutCorrection.RotationCorrection.x =
+        fmodf(arOutCorrection.RotationCorrection.x - lowerAngle, revolution) + lowerAngle;
+  else if (arOutCorrection.RotationCorrection.x < lowerAngle)
+    arOutCorrection.RotationCorrection.x =
+        fmodf(arOutCorrection.RotationCorrection.x - lowerAngle, revolution) + upperAngle;
+  if (arOutCorrection.RotationCorrection.y > upperAngle)
+    arOutCorrection.RotationCorrection.y =
+        fmodf(arOutCorrection.RotationCorrection.y - lowerAngle, revolution) + lowerAngle;
+  else if (arOutCorrection.RotationCorrection.y < lowerAngle)
+    arOutCorrection.RotationCorrection.y =
+        fmodf(arOutCorrection.RotationCorrection.y - lowerAngle, revolution) + upperAngle;
+  if (arOutCorrection.RotationCorrection.z > upperAngle)
+    arOutCorrection.RotationCorrection.z =
+        fmodf(arOutCorrection.RotationCorrection.z - lowerAngle, revolution) + lowerAngle;
+  else if (arOutCorrection.RotationCorrection.z < lowerAngle)
+    arOutCorrection.RotationCorrection.z =
+        fmodf(arOutCorrection.RotationCorrection.z - lowerAngle, revolution) + upperAngle;
 
-  arOutCorrection.angles = (currentRot + sample->localAngles) + sample->angles;
+  arOutCorrection.TargetRotation = (currentRot + sample->localAngles) + sample->angles;
   for (unsigned i = 0; i < 5; ++i)
     arOutCorrection.parameters[i] = sample->parameters[i];
-  arOutCorrection.headingError = NiPoint3_ZERO;
-  arOutCorrection.velocityError = NiPoint3_ZERO;
-  arOutCorrection.rotationRateError = NiPoint3_ZERO;
-  arOutCorrection.desiredRateError = NiPoint3_ZERO;
+  arOutCorrection.StartVelocity = NiPoint3_ZERO;
+  arOutCorrection.EndVelocity = NiPoint3_ZERO;
+  arOutCorrection.StartRotSpeed = NiPoint3_ZERO;
+  arOutCorrection.EndRotSpeed = NiPoint3_ZERO;
   return true;
 }
 }   // namespace ns_MovementCorrection_ComputeCorrectionFixedDelta

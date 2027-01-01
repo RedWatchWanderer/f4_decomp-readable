@@ -38,18 +38,18 @@ __m128 hkMath_quadReciprocalSquareRoot_hclStandardLinkConstraintSet(__m128 input
 
 // @f4 0x141f89e60  Havok/cloth/cloth/constraint/standardlink/hclStandardLinkConstraintSet.cpp:27
 namespace ns_hclStandardLinkConstraintSet_ctor {
-struct hkArray { void* data; int size; int capacityAndFlags; void Init() { data = 0; size = 0; capacityAndFlags = 0x80000000; } };
+struct hkArray { void* m_data; int m_size; int m_capacityAndFlags; void Init() { m_data = 0; m_size = 0; m_capacityAndFlags = 0x80000000; } };
 void* hclConstraintSet_ctor_hclConstraintSetType(void*, int);
 class hclStandardLinkConstraintSet {
 public:
     virtual ~hclStandardLinkConstraintSet() {}
-    char pad[0x18]; hkArray links;
+    char pad[0x18]; hkArray m_links;
     hclStandardLinkConstraintSet* hclStandardLinkConstraintSet_ctor();
 };
 hclStandardLinkConstraintSet* hclStandardLinkConstraintSet::hclStandardLinkConstraintSet_ctor() {
     hclConstraintSet_ctor_hclConstraintSetType(this, HCL_CONSTRAINTSET_STANDARD_LINK);
     this->hclStandardLinkConstraintSet::~hclStandardLinkConstraintSet();
-    links.Init();
+    m_links.Init();
     return this;
 }
 }   // namespace ns_hclStandardLinkConstraintSet_ctor

@@ -764,20 +764,20 @@ public:
     T Value;   // +0x18
 };
 
-struct PipboyMemberMap
+struct BSTHashMap_BSFixedString_PipboyValue_ptr_BSTDefaultScatterTable
 {
     struct Entry
     {
         BSFixedString Key;
-        PipboyValue* pValue;
+        PipboyValue* Value;
         Entry* pNext;
     };
 
     Entry* Find(const BSFixedString& arName, unsigned int auiHash) const
     {
         Entry* pResult = 0;
-        if (pEntries) {
-            Entry* pEntry = &pEntries[auiHash & (uiCapacity - 1)];
+        if (pTable) {
+            Entry* pEntry = &pTable[auiHash & (uiSize - 1)];
             if (pEntry && pEntry->pNext) {
                 do {
                     if (pEntry->Key.pData == arName.pData) {
@@ -785,7 +785,7 @@ struct PipboyMemberMap
                         break;
                     }
                     pEntry = pEntry->pNext;
-                } while (pEntry && pEntry != pSentinel);
+                } while (pEntry && pEntry != pTerminator);
             }
         }
         return pResult;
@@ -797,16 +797,16 @@ struct PipboyMemberMap
         BSCRC32::GenerateCRC(uiHash, (unsigned __int64)arName.pData, 0);
         Entry* pEntry = Find(arName, uiHash);
         if (pEntry) {
-            arpValue = pEntry->pValue;
+            arpValue = pEntry->Value;
         }
     }
 
     char pad00[0x0c];
-    unsigned int uiCapacity;   // +0x0c
+    unsigned int uiSize;   // +0x0c
     char pad10[0x8];
-    Entry* pSentinel;          // +0x18
+    Entry* pTerminator;          // +0x18
     char pad20[0x8];
-    Entry* pEntries;           // +0x28
+    Entry* pTable;           // +0x28
 };
 
 class PipboyObject : public PipboyValue
@@ -814,7 +814,7 @@ class PipboyObject : public PipboyValue
 public:
     void GetMember(const BSFixedString& arName, PipboyValue*& arpValue) const
     {
-        Members.GetAt(arName, arpValue);
+        MemberMap.GetAt(arName, arpValue);
     }
 
     template <class T>
@@ -826,7 +826,7 @@ public:
     }
 
     char pad08[0x10];
-    PipboyMemberMap Members;   // +0x18
+    BSTHashMap_BSFixedString_PipboyValue_ptr_BSTDefaultScatterTable MemberMap;   // +0x18
 };
 
 namespace InventoryUserUIUtils
@@ -1125,7 +1125,7 @@ public:
     ScaledObject* PipboyPrimitiveValue_float_operator_assign(float value);
 
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pParentValue;
     float value;
 };
 
@@ -1145,17 +1145,17 @@ namespace ns_ItemEntrySorter_ItemCardValueSorter {
 
 struct PipboyObject;
 
-struct PipboyIntValue { uint8_t pad[0x18]; int value; };
-struct PipboyFloatValue { uint8_t pad[0x18]; float value; };
-struct PipboyUIntValue { uint8_t pad[0x18]; uint32_t value; };
+struct PipboyPrimitiveValue_int { uint8_t pad[0x18]; int Value; };
+struct PipboyPrimitiveValue_float { uint8_t pad[0x18]; float Value; };
+struct PipboyPrimitiveValue_unsigned_int { uint8_t pad[0x18]; uint32_t Value; };
 
 extern const uint8_t PipboyInventoryData_ValueTypeKeySC[];
 extern const uint8_t PipboyInventoryData_ValueKeySC[];
 
 PipboyObject* GetItemCardEntry(PipboyObject* apObject, const BSFixedStringCS& arEntryName);
-PipboyUIntValue* PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu(PipboyObject* apObject, const uint8_t* key);
-PipboyFloatValue* PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(PipboyObject* apObject, const uint8_t* key);
-PipboyIntValue* PipboyObject_GetPrimitiveMember_int_PipboyQuestMenu(PipboyObject* apObject, const uint8_t* key);
+PipboyPrimitiveValue_unsigned_int* PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu(PipboyObject* apObject, const uint8_t* key);
+PipboyPrimitiveValue_float* PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(PipboyObject* apObject, const uint8_t* key);
+PipboyPrimitiveValue_int* PipboyObject_GetPrimitiveMember_int_PipboyQuestMenu(PipboyObject* apObject, const uint8_t* key);
 
 template <class T>
 static __forceinline int CompareNullable(T* a, T* b)
@@ -1175,24 +1175,24 @@ int ItemEntrySorter_ItemCardValueSorter(void* self, PipboyObject* apP0, PipboyOb
     PipboyObject* pvalueEntry1 = GetItemCardEntry(apP1, arEntryName);
     int result = CompareNullable(pvalueEntry0, pvalueEntry1);
     if (!pvalueEntry0 || !pvalueEntry1) return result;
-    PipboyUIntValue* ptype = PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu(pvalueEntry0, PipboyInventoryData_ValueTypeKeySC);
-    switch (ptype->value) {
+    PipboyPrimitiveValue_unsigned_int* ptype = PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu(pvalueEntry0, PipboyInventoryData_ValueTypeKeySC);
+    switch (ptype->Value) {
     case 0: {
-        PipboyIntValue* a = PipboyObject_GetPrimitiveMember_int_PipboyQuestMenu(pvalueEntry0, PipboyInventoryData_ValueKeySC);
-        PipboyIntValue* b = PipboyObject_GetPrimitiveMember_int_PipboyQuestMenu(pvalueEntry1, PipboyInventoryData_ValueKeySC);
+        PipboyPrimitiveValue_int* a = PipboyObject_GetPrimitiveMember_int_PipboyQuestMenu(pvalueEntry0, PipboyInventoryData_ValueKeySC);
+        PipboyPrimitiveValue_int* b = PipboyObject_GetPrimitiveMember_int_PipboyQuestMenu(pvalueEntry1, PipboyInventoryData_ValueKeySC);
         result = CompareNullable(a, b);
         if (!a || !b) return result;
-        if (a->value < b->value) result = 1;
-        else if (a->value > b->value) result = -1;
+        if (a->Value < b->Value) result = 1;
+        else if (a->Value > b->Value) result = -1;
         break;
     }
     case 2: {
-        PipboyFloatValue* a = PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(pvalueEntry0, PipboyInventoryData_ValueKeySC);
-        PipboyFloatValue* b = PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(pvalueEntry1, PipboyInventoryData_ValueKeySC);
+        PipboyPrimitiveValue_float* a = PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(pvalueEntry0, PipboyInventoryData_ValueKeySC);
+        PipboyPrimitiveValue_float* b = PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(pvalueEntry1, PipboyInventoryData_ValueKeySC);
         result = CompareNullable(a, b);
         if (!a || !b) return result;
-        if (a->value < b->value) result = 1;
-        else if (a->value > b->value) result = -1;
+        if (a->Value < b->Value) result = 1;
+        else if (a->Value > b->Value) result = -1;
         break;
     }
     }

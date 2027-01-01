@@ -45,8 +45,8 @@ class NiCamera;
 // src: CommonLibF4, RE/N/NiCamera.h, NiAVObject.h and NiBound.h
 class NiFrustum {
   public:
-    float left, right, top, bottom, nearPlane, farPlane;
-    bool orthographic;
+    float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
+    bool m_bOrtho;
 };
 struct CullingPlane {
     NiPoint3 normal;
@@ -77,10 +77,10 @@ template <class T> class NiPointer {
 class NiNode;
 class NiUpdateData {
   public:
-    NiUpdateData() : time(0.0f), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
-    float time;
-    NiCamera* camera;
-    unsigned int flags, renderObjects, fadeNodeDepth;
+    NiUpdateData() : fTime(0.0f), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
+    float fTime;
+    NiCamera* pCamera;
+    unsigned int Flags, RenderObjects, FadeNodeDepth;
 };
 class NiBound {
   public:
@@ -114,28 +114,28 @@ class NiNode : public NiAVObject {};
 class BSFadeNode : public NiNode {};
 class NiCamera : public NiAVObject {
   public:
-    float worldToCamera[4][4];
+    float m_aafWorldToCam[4][4];
     NiFrustum m_kViewFrustum;
-    float minNearPlaneDistance, maxFarNearRatio;
+    float m_fMinNearPlaneDist, m_fMaxFarNearRatio;
     struct Port {
-        float left, right, top, bottom;
-        Port(float l, float r, float t, float b) : left(l), right(r), top(t), bottom(b) {}
+        float m_left, m_right, m_top, m_bottom;
+        Port(float l, float r, float t, float b) : m_left(l), m_right(r), m_top(t), m_bottom(b) {}
     };
-    Port port;
-    float lodAdjust;
+    Port m_kPort;
+    float m_fLODAdjust;
 
     void SetViewFrustum(const NiFrustum&);
 };
 namespace BSGraphics {
 // src: CommonLibF4 render-target properties and the PC_PDB_2019 receiver.
 struct DepthStencilTargetProperties {
-    unsigned int width, height;
+    unsigned int uiWidth, uiHeight;
     unsigned char remainingProperties[0x10];
 };
 class RenderTargetManager {
   public:
-    unsigned char renderTargets[0xc80];
-    DepthStencilTargetProperties depthStencilTargets[12];
+    unsigned char pRenderTargetDataA[0xc80];
+    DepthStencilTargetProperties pDepthStencilTargetDataA[12];
     unsigned int QShadowMapArrayDepthStencil();
 };
 } // namespace BSGraphics
@@ -189,18 +189,18 @@ class BSShadowLight : public BSLight {
     BSShadowLight();
     virtual void SetShadowMapCount(unsigned int);
     struct ShadowMap {
-        float worldToShadow[4][4];
-        NiCamera* camera;
-        NiPointer<BSShaderAccumulator> accumulator;
-        int depthStencilTarget;
-        unsigned int arraySlice;
-        FrustumPlanes clipPlanes;
-        float worldUnitsPerTexel;
-        int gridQuantizer;
-        int viewport[4];
-        BSCullingProcess* cullingProcess;
-        unsigned char unkE8;
-        bool isFirstMap, isLastMap;
+        float kProjection[4][4];
+        NiCamera* spCamera;
+        NiPointer<BSShaderAccumulator> spAccumulator;
+        int iShadowMap;
+        unsigned int iShadowMapIndex;
+        FrustumPlanes kClipPlanes;
+        float fUnitsPerTexel;
+        int iUnitsPerTexel;
+        int kShadowMapRect[4];
+        BSCullingProcess* pCullingProcess;
+        unsigned char bVisible;
+        bool bClearRenderTarget, bResolveRenderTarget;
     };
 
     unsigned int shadowMapCount;
@@ -289,8 +289,8 @@ class ShadowMemoryContext {
 void BSShadowFrustumLight::UpdateCameraFocused(const NiPoint3& aLightDirection, const NiPoint3& aLightUp,
                                                const NiCamera* apWorldCamera) {
     ShadowMap& firstMap = *shadowMapData;
-    NiCamera* camera = firstMap.camera;
-    firstMap.depthStencilTarget = BSGraphics_gRenderTargetManager.QShadowMapArrayDepthStencil();
+    NiCamera* camera = firstMap.spCamera;
+    firstMap.iShadowMap = BSGraphics_gRenderTargetManager.QShadowMapArrayDepthStencil();
     const NiAVObject* focus = pFocusObject;
     NiFrustum kfrustum = camera->m_kViewFrustum;
     const float radius = focus->worldBound.radius;
@@ -300,13 +300,13 @@ void BSShadowFrustumLight::UpdateCameraFocused(const NiPoint3& aLightDirection, 
     const NiMatrix3 cameraRotation =
         buildRotation(aLightDirection, aLightUp, aLightDirection.Cross(aLightUp));
     camera->SetRotate(cameraRotation);
-    kfrustum.nearPlane = radius * 0.1f;
-    kfrustum.farPlane = radius * 2.2f;
-    kfrustum.left = -radius;
-    kfrustum.right = radius;
-    kfrustum.top = radius;
-    kfrustum.bottom = -radius;
-    kfrustum.orthographic = true;
+    kfrustum.m_fNear = radius * 0.1f;
+    kfrustum.m_fFar = radius * 2.2f;
+    kfrustum.m_fLeft = -radius;
+    kfrustum.m_fRight = radius;
+    kfrustum.m_fTop = radius;
+    kfrustum.m_fBottom = -radius;
+    kfrustum.m_bOrtho = true;
     camera->SetViewFrustum(kfrustum);
 
     // Select the shadow-map resolution from the distance to the world camera.
@@ -317,17 +317,17 @@ void BSShadowFrustumLight::UpdateCameraFocused(const NiPoint3& aLightDirection, 
         power = 0.0f;
     const float pixels = 128.0f * powf(2.0f, power);
     const unsigned int requested = static_cast<unsigned int>(pixels);
-    const unsigned int maximum = BSGraphics_gRenderTargetManager.depthStencilTargets[shadowMapData->depthStencilTarget].height;
+    const unsigned int maximum = BSGraphics_gRenderTargetManager.pDepthStencilTargetDataA[shadowMapData->iShadowMap].uiHeight;
     const unsigned int size = maximum < requested ? maximum : requested;
-    shadowMapData->viewport[0] = 0;
-    shadowMapData->viewport[1] = size;
-    shadowMapData->viewport[3] = 0;
-    shadowMapData->viewport[2] = size;
+    shadowMapData->kShadowMapRect[0] = 0;
+    shadowMapData->kShadowMapRect[1] = size;
+    shadowMapData->kShadowMapRect[3] = 0;
+    shadowMapData->kShadowMapRect[2] = size;
     const float fraction = pixels / maximum;
     NiCamera::Port port(0, 0, 0, 0);
-    port.right = fraction > 1.0f ? 1.0f : fraction;
-    port.top = fraction > 1.0f ? 1.0f : fraction;
-    shadowMapData->camera->port = port;
+    port.m_right = fraction > 1.0f ? 1.0f : fraction;
+    port.m_top = fraction > 1.0f ? 1.0f : fraction;
+    shadowMapData->spCamera->m_kPort = port;
 
     NiUpdateData kupdata;
     camera->Update(kupdata);
@@ -341,14 +341,14 @@ void BSShadowFrustumLight::UpdateCameraFocused(const NiPoint3& aLightDirection, 
     for (unsigned row = 0; row < 3; ++row)
         copyRow(rotation.m_pEntry[row], camera->world.m_Rotate.m_pEntry[row]);
 
-    if (!shadowMapData->accumulator.m_pObject) {
+    if (!shadowMapData->spAccumulator.m_pObject) {
         ShadowMemoryContext memory;
         void* storage = MemoryManager::Instance().Allocate(0x590, 0, false);
-        shadowMapData->accumulator = storage ? new (storage) BSShaderAccumulator(BRCM_NORMAL) : 0;
-        shadowMapData->accumulator->renderMode = kDirectionalShadowMap;
-        shadowMapData->accumulator->depthPassIndex = 0;
+        shadowMapData->spAccumulator = storage ? new (storage) BSShaderAccumulator(BRCM_NORMAL) : 0;
+        shadowMapData->spAccumulator->renderMode = kDirectionalShadowMap;
+        shadowMapData->spAccumulator->depthPassIndex = 0;
     }
-    shadowMapData->accumulator->activeShadowSceneNode = BSShaderManager_St;
+    shadowMapData->spAccumulator->activeShadowSceneNode = BSShaderManager_St;
 }
 }   // namespace ns_BSShadowFrustumLight_UpdateCameraFocused
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")

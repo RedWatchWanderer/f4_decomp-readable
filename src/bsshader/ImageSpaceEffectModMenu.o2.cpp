@@ -171,41 +171,41 @@ struct ImageShader : ShaderBase, ImageSpaceEffect {
 };
 struct ImageSpaceManager {
     char managerState[0x18];
-    ImageSpaceEffect** effects;
+    ImageSpaceEffect** pEffectList_m_pBase;
 };
 struct PassArray {
-    ShaderPass** entries;
-    unsigned short capacity, size, occupied, growBy;
+    ShaderPass** m_pBase;
+    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
 
     void SetAt(unsigned short index, ShaderPass* pass) {
-        if (index >= size) {
-            size = index + 1;
-            if (pass) ++occupied;
+        if (index >= m_usSize) {
+            m_usSize = index + 1;
+            if (pass) ++m_usESize;
         } else if (pass) {
-            if (!entries[index]) ++occupied;
-        } else if (entries[index]) {
-            --occupied;
+            if (!m_pBase[index]) ++m_usESize;
+        } else if (m_pBase[index]) {
+            --m_usESize;
         }
-        entries[index] = pass;
+        m_pBase[index] = pass;
     }
 };
 struct ImageSpaceTexture;
-struct RenderTargets {
+struct NiTPrimitiveArray_ImageSpaceTexture_ptr {
     const void* dispatch;
-    ImageSpaceTexture** entries;
-    unsigned short capacity, size, occupied, growBy;
+    ImageSpaceTexture** m_pBase;
+    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
 };
 struct ImageSpaceEffectModMenu {
     char effectState[0x30];
     PassArray passes;
-    RenderTargets targets;
+    NiTPrimitiveArray_ImageSpaceTexture_ptr pTextures;
 };
 
 ShaderPass* ImageSpaceShaderParam_ctor(void* storage);
 void ImageSpaceShaderParam_ResizeConstantGroup(ShaderPass*, unsigned textures, unsigned targets);
 
 void ImageSpaceEffect_SetEffectCount(ImageSpaceEffectModMenu*, unsigned passCount);
-void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(RenderTargets*, unsigned count);
+void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(NiTPrimitiveArray_ImageSpaceTexture_ptr*, unsigned count);
 void ImageSpaceEffect_SetEffect(ImageSpaceEffectModMenu*, unsigned index, ImageSpaceEffect& shader, ShaderPass* pass, unsigned flags);
 
 
@@ -219,18 +219,18 @@ static inline ShaderPass* NewShaderPass() {
 
 class NiTexture;
 struct ImageSpaceTexture {
-    bool active;
-    NiTexture* texture;
-    int colorTarget, depthTarget, cubeTarget;
-    unsigned filter, addressMode;
-    bool external;
+    bool bForceAniso;
+    NiTexture* pTexture;
+    int iRenderTarget, iDepthBuffer, iStencilBuffer;
+    unsigned iFilterMode, iClampMode;
+    bool AcquiredTarget;
     static void* operator new(size_t size) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
         return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer,size,0,false);
     }
-    ImageSpaceTexture() : active(false), texture(0), colorTarget(-1), depthTarget(-1), cubeTarget(-1),
-                     filter(0), addressMode(0), external(false) {}
+    ImageSpaceTexture() : bForceAniso(false), pTexture(0), iRenderTarget(-1), iDepthBuffer(-1), iStencilBuffer(-1),
+                     iFilterMode(0), iClampMode(0), AcquiredTarget(false) {}
 };
 void ImageSpaceEffect_SetTexture(ImageSpaceEffectModMenu*,unsigned,ImageSpaceTexture*,unsigned);
 void ImageSpaceTexture_SetTextureRenderTarget(ImageSpaceTexture*,int);
@@ -244,35 +244,35 @@ void ImageSpaceEffect_SetEffectInputs_3(ImageSpaceEffectModMenu*, unsigned, unsi
 void ImageSpaceEffect_SetEffectInputs_2(ImageSpaceEffectModMenu*, unsigned, unsigned, unsigned, unsigned, unsigned);
 void ImageSpaceEffectModMenu_Setup(ImageSpaceEffectModMenu* effect, ImageSpaceManager* apManager) {
     ImageSpaceEffect_SetEffectCount(effect, 2);
-    NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&effect->targets, 6);
+    NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&effect->pTextures, 6);
     {
         ImageSpaceEffect_SetTexture(effect, 2, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = effect->targets.entries[2];
+        ImageSpaceTexture* target = effect->pTextures.m_pBase[2];
         ImageSpaceTexture_SetTextureRenderTarget(target, 15);
         ImageSpaceTexture_SetClampMode(target, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
     }
     {
         ImageSpaceEffect_SetTexture(effect, 3, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = effect->targets.entries[3];
+        ImageSpaceTexture* target = effect->pTextures.m_pBase[3];
         ImageSpaceTexture_SetTextureRenderTarget(target, 27);
         ImageSpaceTexture_SetClampMode(target, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
     }
     {
         ImageSpaceEffect_SetTexture(effect, 4, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = effect->targets.entries[4];
+        ImageSpaceTexture* target = effect->pTextures.m_pBase[4];
         ImageSpaceTexture_SetTextureRenderTarget(target, 37);
         ImageSpaceTexture_SetClampMode(target, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
     }
     {
         ImageSpaceEffect_SetTexture(effect, 5, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = effect->targets.entries[5];
+        ImageSpaceTexture* target = effect->pTextures.m_pBase[5];
         ImageSpaceTexture_SetTextureRenderTarget(target, 52);
         ImageSpaceTexture_SetClampMode(target, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
         ImageSpaceTexture_SetFilterMode(target, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(apManager->effects[163]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[163]);
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(0, pass);
@@ -281,7 +281,7 @@ void ImageSpaceEffectModMenu_Setup(ImageSpaceEffectModMenu* effect, ImageSpaceMa
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(apManager->effects[164]);
+        ImageShader* shader = static_cast<ImageShader*>(apManager->pEffectList_m_pBase[164]);
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(1, pass);

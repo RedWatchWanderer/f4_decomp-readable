@@ -50,20 +50,20 @@ layout::FILEFile* Scaleform_FILEFile_ctor(layout::FILEFile* self, uint64_t pfile
 // @f4 0x14241c0b0  Scaleform/kernel/SF_FileFILE.cpp:70
 struct DriveErrorMode
 {
-    uint32_t active;
-    uint32_t previousMode;
+    uint32_t Disabled;
+    uint32_t OldMode;
 };
 
 DriveErrorMode* Scaleform_SysErrorModeDisabler_ctor(DriveErrorMode* state, const char* path)
 {
     if (path != 0 && path[0] != 0 && path[1] == ':')
     {
-        state->active = 1;
-        state->previousMode = SetErrorMode(1);
+        state->Disabled = 1;
+        state->OldMode = SetErrorMode(1);
     }
     else
     {
-        state->active = 0;
+        state->Disabled = 0;
     }
     return state;
 }
@@ -102,8 +102,8 @@ class FILEFile {
 public:
     void* vtbl;         // +0x00
     void* unk08;        // +0x08
-    uint64_t f10;       // +0x10
-    uint8_t f18;        // +0x18
+    uint64_t FileName;       // +0x10
+    uint8_t Opened;        // +0x18
 
     void Scaleform_FILEFile_dtor();
 };
@@ -114,10 +114,10 @@ extern void Scaleform_RefCountImplCore_dtor(FILEFile*);
 void FILEFile::Scaleform_FILEFile_dtor()
 {
     vtbl = &Scaleform_FILEFile_vftable;
-    if (f18) {
+    if (Opened) {
         Scaleform_FILEFile_Close(this);
     }
-    uint64_t p = f10 & ~(uint64_t)3;
+    uint64_t p = FileName & ~(uint64_t)3;
     if (_InterlockedDecrement(&((RefCnt*)p)->refc) == 0) {
         Scaleform_Memory_pGlobalHeap->Free();
     }
@@ -154,11 +154,11 @@ public:
 };
 
 // The destructed object.  src: reasoned name
-struct RefObject {
+struct Scaleform_FILEFile {
     void* m_vtbl;        // +0x00
     uint8_t m_pad08[8];
-    uintptr_t m_ref;     // +0x10
-    uint8_t m_bool18;    // +0x18
+    uintptr_t FileName;     // +0x10
+    uint8_t Opened;    // +0x18
 };
 
 // The derived vtable installed before the members are torn down.
@@ -168,19 +168,19 @@ extern "C" uint8_t Scaleform_FILEFile_vftable[];
 extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Releases the object's optional resource.  src: reasoned name
-extern "C" void Scaleform_FILEFile_Close(RefObject* self);
+extern "C" void Scaleform_FILEFile_Close(Scaleform_FILEFile* self);
 // Runs the base class destructor.  src: reasoned name
-extern "C" void Scaleform_RefCountImplCore_dtor(RefObject* self);
+extern "C" void Scaleform_RefCountImplCore_dtor(Scaleform_FILEFile* self);
 
 // Tears the object down and optionally frees its storage.  src: reasoned name
-void* DestroyObject(RefObject* self, uint32_t flags)
+void* DestroyObject(Scaleform_FILEFile* self, uint32_t flags)
 {
     self->m_vtbl = Scaleform_FILEFile_vftable;
 
-    if (self->m_bool18)
+    if (self->Opened)
         Scaleform_FILEFile_Close(self);
 
-    RefCount* ref = (RefCount*)(self->m_ref & ~(uintptr_t)3);
+    RefCount* ref = (RefCount*)(self->FileName & ~(uintptr_t)3);
     if (_InterlockedDecrement(&ref->m_count) == 0)
         Scaleform_Memory_pGlobalHeap->Free(ref);
 
@@ -213,7 +213,7 @@ public:
     int64_t Scaleform_FILEFile_BytesAvailable();
 
     char pad08[0x2c - 8];
-    int32_t error;                      // 0x2c
+    int32_t ErrorCode;                      // 0x2c
 };
 
 int64_t FILEFile::Scaleform_FILEFile_BytesAvailable()
@@ -224,7 +224,7 @@ int64_t FILEFile::Scaleform_FILEFile_BytesAvailable()
     if (start != -1 && end != -1)
     {
         code = 0;
-        error = code;
+        ErrorCode = code;
         return end - start;
     }
     if (*errno_2() == ENOENT)
@@ -233,7 +233,7 @@ int64_t FILEFile::Scaleform_FILEFile_BytesAvailable()
         code = 0x1002;
     else
         code = (*errno_2() == ENOSPC) + 0x1003;
-    error = code;
+    ErrorCode = code;
     return 0;
 }
 }   // namespace ns_Scaleform_FILEFile_BytesAvailable
@@ -261,11 +261,11 @@ int* errno_2();
 struct FILEFile {
     const void* dispatch;
     void* path;
-    uint64_t flags;
-    bool open;
-    FILE* file;
-    uint32_t mode;
-    uint32_t error;
+    uint64_t FileName;
+    bool Opened;
+    FILE* fs;
+    uint32_t OpenFlags;
+    uint32_t ErrorCode;
 };
 
 static inline uint32_t CloseError()
@@ -279,14 +279,14 @@ static inline uint32_t CloseError()
 
 bool Scaleform_FILEFile_Close(FILEFile* stream)
 {
-    if (fclose_2(stream->file) != 0) {
-        stream->error = CloseError();
+    if (fclose_2(stream->fs) != 0) {
+        stream->ErrorCode = CloseError();
         return false;
     }
 
-    stream->open = false;
-    stream->file = 0;
-    stream->error = 0;
+    stream->Opened = false;
+    stream->fs = 0;
+    stream->ErrorCode = 0;
     return true;
 }
 }   // namespace ns_Scaleform_FILEFile_Close
@@ -389,7 +389,7 @@ struct FILEFile
 {
     int unk00;
     int unk04;
-    int unk08;
+    int RefCount;
     int unk0c;
     int unk10;
     int unk14;
@@ -397,12 +397,12 @@ struct FILEFile
     int unk1c;
     int unk20;
     int unk24;
-    int unk28;
-    int unk2c;
+    int OpenFlags;
+    int ErrorCode;
 };
 int Scaleform_FILEFile_GetErrorCode(const FILEFile* record)
 {
-    return record->unk2c;
+    return record->ErrorCode;
 }
 }   // namespace ns_Scaleform_FILEFile_GetErrorCode
 
@@ -413,13 +413,13 @@ struct FILEFile;
 struct FILEFile
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
+	unsigned __int64 FileName;
 };
 
 unsigned __int64 Scaleform_FILEFile_GetFilePath(FILEFile* apThis)
 {
 
-	return (apThis->u10 & 0xfffffffffffffffc) + 0xc;
+	return (apThis->FileName & 0xfffffffffffffffc) + 0xc;
 }
 }   // namespace ns_Scaleform_FILEFile_GetFilePath
 
@@ -459,12 +459,12 @@ int Scaleform_FILEFile_GetLength(Interface* self)
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
+    uint64_t FileName;
+    uint8_t Opened;
 };
 
 unsigned int Scaleform_FILEFile_IsValid(UnkObject* self) {
-    return self->unk18;
+    return self->Opened;
 }
 
 // @f4 0x14241c690  Scaleform/kernel/SF_FileFILE.cpp:314
@@ -777,7 +777,7 @@ struct FILEFile
     uint8_t streamState[0x20];
     FILE* fs;
     uint32_t OpenFlags;
-    StreamError error;
+    StreamError ErrorCode;
 
     long Scaleform_FILEFile_Tell();
 };
@@ -795,7 +795,7 @@ long FILEFile::Scaleform_FILEFile_Tell()
 {
     const long position = ftell_2(fs);
     if (position < 0)
-        error = CurrentStreamError();
+        ErrorCode = CurrentStreamError();
     return position;
 }
 }   // namespace ns_Scaleform_FILEFile_Tell

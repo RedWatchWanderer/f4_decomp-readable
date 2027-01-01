@@ -106,7 +106,7 @@ struct NiAVObject;
 struct NiAVObject
 {
 	char pad00[0x10];
-	Member10_Object k10;
+	Member10_Object m_kName;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -127,7 +127,7 @@ void BSClothUtils_CacheCurrentAVObjectName(NiAVObject& arObj)
 	unsigned __int64 v0;
 	if (r1)
 	{
-	unsigned __int64 k102 = NiStringExtraData_ctor(r1, &arObj.k10);
+	unsigned __int64 k102 = NiStringExtraData_ctor(r1, &arObj.m_kName);
 	v0 = k102;
 	}
 	else
@@ -748,25 +748,25 @@ namespace ns_BSClothUtils_BSTransformSet_BeginFrame {
 
 struct BSTransformSet {
     uint8_t unk00[0x18c];
-    int32_t mode;
-    int32_t progress;
+    int32_t uiNumSteps;
+    int32_t uiStepCounter;
     uint8_t unk194[0x10];
-    float valueC;
-    float valueD;
-    float valueA;
-    float valueB;
+    float fFrameDelta;
+    float fStepLength;
+    float fPreviousFrameRemainder;
+    float fCurrentFrameRemainder;
 
     void BSClothUtils_BSTransformSet_BeginFrame(float a, float b, float c, float d, unsigned int newMode);
 };
 
 void BSTransformSet::BSClothUtils_BSTransformSet_BeginFrame(float afPreviousFrameRemainder, float afCurrentFrameReminder, float afFrameDelta, float afStepLength, unsigned int auiNumSteps)
 {
-    valueC = afFrameDelta;
-    progress = 0;
-    mode = auiNumSteps;
-    valueA = afPreviousFrameRemainder;
-    valueB = afCurrentFrameReminder;
-    valueD = afStepLength;
+    fFrameDelta = afFrameDelta;
+    uiStepCounter = 0;
+    uiNumSteps = auiNumSteps;
+    fPreviousFrameRemainder = afPreviousFrameRemainder;
+    fCurrentFrameRemainder = afCurrentFrameReminder;
+    fStepLength = afStepLength;
 }
 }   // namespace ns_BSClothUtils_BSTransformSet_BeginFrame
 
@@ -779,11 +779,11 @@ namespace ns_BSClothUtils_BSTransformSet_ScaleSkinBones {
 
 struct hkBitField
 {
-    uint32_t* words;
+    uint32_t* m_storage_m_words_m_data;
 
     bool get(int index) const
     {
-        return ((words[index >> 5] >> (index & 0x1f)) & 1) != 0;
+        return ((m_storage_m_words_m_data[index >> 5] >> (index & 0x1f)) & 1) != 0;
     }
 };
 
@@ -791,7 +791,7 @@ class NiAVObject
 {
 public:
     uint8_t pad00[0x10];
-    BSFixedString name;
+    BSFixedString m_kName;
 };
 
 template <class Key, class Value>
@@ -807,15 +807,15 @@ public:
     {
         Key key;
         Value value;
-        Entry* next;
+        Entry* pNext;
     };
 
     uint8_t pad00[0x0c];
-    uint32_t size;
+    uint32_t uiSize;
     uint8_t pad10[0x08];
-    Entry* sentinel;
+    Entry* pTerminator;
     uint8_t pad20[0x08];
-    Entry* entries;
+    Entry* pTable;
 
     const Entry* FindEntry(const Key& arKey, uint32_t auiHash) const;
     bool GetAt(const Key& arKey, Value& arValue) const;
@@ -828,12 +828,12 @@ template <class Key, class Value, template <class, class> class TablePolicy>
 inline const typename BSTHashMap<Key, Value, TablePolicy>::Entry*
 BSTHashMap<Key, Value, TablePolicy>::FindEntry(const Key& arKey, uint32_t auiHash) const
 {
-    const Entry* pEntries = entries;
+    const Entry* pEntries = pTable;
     const Entry* pMatch = 0;
     if (pEntries)
     {
-        const Entry* pEntry = pEntries + ((size - 1) & auiHash);
-        if (pEntry && pEntry->next)
+        const Entry* pEntry = pEntries + ((uiSize - 1) & auiHash);
+        if (pEntry && pEntry->pNext)
         {
             do
             {
@@ -842,8 +842,8 @@ BSTHashMap<Key, Value, TablePolicy>::FindEntry(const Key& arKey, uint32_t auiHas
                     pMatch = pEntry;
                     break;
                 }
-                pEntry = pEntry->next;
-            } while (pEntry && pEntry != sentinel);
+                pEntry = pEntry->pNext;
+            } while (pEntry && pEntry != pTerminator);
         }
     }
     return pMatch;
@@ -874,9 +874,9 @@ public:
         const hkBitField& arTransformScaleInterested);
 
     uint8_t pad00[0x88];
-    NiAVObject** BoneMapData;
+    NiAVObject** BoneMap_pBuffer;
     uint8_t pad90[0x08];
-    uint32_t BoneMapSize;
+    uint32_t BoneMap_iSize;
     BSTArrayHeapAllocator SkinBoneScalesAllocator;
     BSTArrayBase SkinBoneScalesBase;
     uint16_t* SkinBoneScalesIndices;
@@ -892,15 +892,15 @@ void BSTransformSet::ScaleSkinBones(
         SkinBoneScalesBase.size = 0;
     }
 
-    for (uint32_t i = 0; i < BoneMapSize; ++i)
+    for (uint32_t i = 0; i < BoneMap_iSize; ++i)
     {
         SkinBoneScalesIndices[i] = 0xffff;
 
-        NiAVObject* pBone = BoneMapData[i];
+        NiAVObject* pBone = BoneMap_pBuffer[i];
         if (pBone && arTransformScaleInterested.get(static_cast<int>(i)))
         {
             NiPoint3 scale;
-            if (arBoneScaleMap.GetAt(pBone->name, scale))
+            if (arBoneScaleMap.GetAt(pBone->m_kName, scale))
             {
                 SkinBoneScalesIndices[i] = BSTArray_NiPoint3A_BSTArrayHeapAllocator_Add_NiPoint3(&SkinBoneScalesAllocator, scale);
             }
@@ -924,12 +924,12 @@ struct BSTransformSet
 {
     void* unk00;
     void* unk08;
-    void* unk10;
+    void* m_transforms_m_data;
     void* unk18;
-    void* unk20;
+    void* m_inverseTransposes_m_data;
     void* unk28;
-    void* unk30;
-    Visitor* unk38;
+    void* spSkeleton;
+    Visitor* spUnparentedClothNode;
 
     void BSClothUtils_BSTransformSet_TransformUnparentedBones(const TransformSource* source);
 };
@@ -937,7 +937,7 @@ struct BSTransformSet
 // Builds a transform from the source and passes it to the attached object, if there is one.
 void BSTransformSet::BSClothUtils_BSTransformSet_TransformUnparentedBones(const TransformSource* arTransform)
 {
-    if (unk38) {
+    if (spUnparentedClothNode) {
 #ifdef __clang__
         // HK2NINS_NiTransform stores four aligned SIMD rows.
         alignas(16) NiTransform transform;
@@ -947,7 +947,7 @@ void BSTransformSet::BSClothUtils_BSTransformSet_TransformUnparentedBones(const 
         transform.m_fScale = 1.0f;
         HK2NINS_NiTransform(&transform, arTransform);
         NiTransform* transformPtr = &transform;
-        BSVisit_TraverseScenegraphNodes_lambda_2fc68331(unk38, &transformPtr);
+        BSVisit_TraverseScenegraphNodes_lambda_2fc68331(spUnparentedClothNode, &transformPtr);
     }
 }
 }   // namespace ns_BSClothUtils_BSTransformSet_TransformUnparentedBones
@@ -1449,9 +1449,9 @@ struct BSTransformSet
 
 struct hkQsTransformf
 {
-    __m128 field00;
-    __m128 field10;
-    __m128 field20;
+    __m128 m_translation;
+    __m128 m_rotation;
+    __m128 m_scale;
 };
 
 extern const __m128 vBS2HkScaleSC_BSClothUtils;
@@ -1464,10 +1464,10 @@ void BSClothUtils_BSTransformSet_getDebugDisplayTransform(BSTransformSet* source
     __m128 value = source->value;
     __m128 scale = _mm_set1_ps(fBS2HkScaleSC_BSClothUtils);
     __m128 scaled = _mm_mul_ps(value, vBS2HkScaleSC_BSClothUtils);
-    arTransformOut.field00 = _mm_and_ps(scaled, DirectX_g_XMMask3);
+    arTransformOut.m_translation = _mm_and_ps(scaled, DirectX_g_XMMask3);
     __m128 other = g_vectorfConstants_32_m128_f32_0;
-    arTransformOut.field20 = scale;
-    arTransformOut.field10 = other;
+    arTransformOut.m_scale = scale;
+    arTransformOut.m_rotation = other;
 }
 }   // namespace ns_BSClothUtils_BSTransformSet_getDebugDisplayTransform
 
@@ -1491,8 +1491,8 @@ namespace ns_BSClothUtils_BSTransformSet_QClothSupportsLOD {
 struct BSTransformSet
 {
     unsigned char m_pad000[0x198];  // 0x000
-    int m_field198;                 // 0x198
-    int m_field19c;                 // 0x19c
+    int AnimateStateIndex;                 // 0x198
+    int SimulateStateIndex;                 // 0x19c
     bool QClothSupportsLOD();
 };
 
@@ -1501,7 +1501,7 @@ extern "C" unsigned char BSClothUtils_bAnimClothLOD_uValue_str;
 // True while both tracked handles are set and the feature is enabled.
 bool BSTransformSet::QClothSupportsLOD()
 {
-    return m_field19c != -1 && m_field198 != -1 && BSClothUtils_bAnimClothLOD_uValue_str != 0;
+    return SimulateStateIndex != -1 && AnimateStateIndex != -1 && BSClothUtils_bAnimClothLOD_uValue_str != 0;
 }
 }   // namespace ns_BSClothUtils_BSTransformSet_QClothSupportsLOD
 
@@ -1659,8 +1659,8 @@ struct SceneObject {
 // Visitor that looks for an object whose name (or name override from extra data)
 // starts with the wanted text; stops once a result is set.
 struct FindNamedObjectVisitor {
-    const char** wanted;              // 00
-    SceneObject** result;             // 08
+    const char** apName;              // 00
+    SceneObject** pshapeOwner;             // 08
 
     bool BSClothUtils_lambda_ab125ee5_operator_call(SceneObject* object);
 };
@@ -1675,17 +1675,17 @@ bool FindNamedObjectVisitor::BSClothUtils_lambda_ab125ee5_operator_call(SceneObj
         StringExtraData* pcachedNameExtraData = NiObjectNET_GetExtraData(apGeom, &CachedNameExtraDataNameSC);
         if (pcachedNameExtraData)
             BSFixedString_operator_assign(&geometryName, &pcachedNameExtraData->value);
-        size_t wantedLength = strlen(*wanted);
-        if (strncmp(*wanted, BSFixedString_QString(&geometryName), wantedLength) == 0)
+        size_t wantedLength = strlen(*apName);
+        if (strncmp(*apName, BSFixedString_QString(&geometryName), wantedLength) == 0)
         {
             if (wantedLength == strlen(BSFixedString_QString(&geometryName)))
-                *result = apGeom;
+                *pshapeOwner = apGeom;
             else
-                *result = apGeom->parent;
+                *pshapeOwner = apGeom->parent;
         }
         BSFixedString_dtor(&geometryName);
     }
-    return *result != 0;
+    return *pshapeOwner != 0;
 }
 }   // namespace ns_BSClothUtils_lambda_ab125ee5_operator_call
 
@@ -1783,24 +1783,24 @@ public:
     virtual void* GetSegmentData();          // slot 0x1d8
     virtual void SetSegmentData(void* data); // slot 0x1e0
 
-    void* name;                     // +0x10
+    void* m_kName;                     // +0x10
     uint64_t unk18[2];
-    NiNode* parent;                 // +0x28
+    NiNode* m_pkParent;                 // +0x28
     uint64_t unk30[26];
     NiProperty* property;           // +0x100
-    void* m_uFlags_Flags;                   // +0x108
+    void* m_uFlags;                   // +0x108
     uint64_t unk110[4];
     void* unk130;                   // +0x130
     BSShaderProperty* shader;       // +0x138
-    uint64_t spSkinInstance_m_pObject;
-    void* vertexBlock;              // +0x148
-    uint64_t vertexDesc;            // +0x150
-    uint8_t type;                   // +0x158
+    uint64_t spSkinInstance;
+    void* pRendererData;              // +0x148
+    uint64_t uiVertexDesc;            // +0x150
+    uint8_t ucType;                   // +0x158
     uint8_t Registered;
     uint16_t unk15a;
     uint32_t unk15c;
-    uint32_t triangleCount;         // +0x160
-    uint16_t vertexCount;           // +0x164
+    uint32_t TriangleCount;         // +0x160
+    uint16_t VertexCount;           // +0x164
 };
 
 struct TriShapeDataAccess
@@ -1840,18 +1840,18 @@ static inline void* VCall(void* obj, uint32_t offset)
 
 static inline BSGeometry* AsDynamicShape(BSGeometry* geom)
 {
-    return geom && geom->type == 4 ? geom : 0;
+    return geom && geom->ucType == 4 ? geom : 0;
 }
 
 BSGeometry* BSClothUtils_ConvertBSTriShapeToBSDynamicTriShape(BSGeometry* apTriShape)
 {
     if (BSGeometry* dynamic = AsDynamicShape(apTriShape))
         return dynamic;
-    void** srcName = &apTriShape->name;
+    void** srcName = &apTriShape->m_kName;
     if (apTriShape)
     {
 
-    uint32_t count = apTriShape->vertexCount;
+    uint32_t count = apTriShape->VertexCount;
     uint64_t ullvertexDesc = BSGeometry_GetVertexDesc(apTriShape);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1878,7 +1878,7 @@ BSGeometry* BSClothUtils_ConvertBSTriShapeToBSDynamicTriShape(BSGeometry* apTriS
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     float* uvs = (float*)ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), (uint64_t)count * 8, 8);
-    TriShapeDataAccess* lock = BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(&BSGraphics_gRenderer, apTriShape->vertexBlock, true);
+    TriShapeDataAccess* lock = BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(&BSGraphics_gRenderer, apTriShape->pRendererData, true);
     uint8_t* pvertices = lock->pData;
     uint8_t* indices;
     if (lock->pQuery)
@@ -1886,20 +1886,20 @@ BSGeometry* BSClothUtils_ConvertBSTriShapeToBSDynamicTriShape(BSGeometry* apTriS
     else
         indices = lock->pIndices;
 
-    uint32_t stride = (uint32_t)(apTriShape->vertexDesc << 2) & 0x3c;
+    uint32_t stride = (uint32_t)(apTriShape->uiVertexDesc << 2) & 0x3c;
     uint32_t flags = 1;
     DirectX_PackedVector_XMConvertHalfToFloatStream(positions, 12, pvertices, stride, count);
     DirectX_PackedVector_XMConvertHalfToFloatStream(positions + 1, 12, pvertices + 2, stride, count);
     DirectX_PackedVector_XMConvertHalfToFloatStream(positions + 2, 12, pvertices + 4, stride, count);
     if (bitangents)
         DirectX_PackedVector_XMConvertHalfToFloatStream(bitangents, 12, pvertices + 6, stride, count);
-    uint32_t uvOffset = (uint32_t)(apTriShape->vertexDesc >> 6) & 0x3c;
+    uint32_t uvOffset = (uint32_t)(apTriShape->uiVertexDesc >> 6) & 0x3c;
     DirectX_PackedVector_XMConvertHalfToFloatStream(uvs, 8, pvertices + uvOffset, stride, count);
     DirectX_PackedVector_XMConvertHalfToFloatStream(uvs + 1, 8, pvertices + uvOffset + 2, stride, count);
 
     if (normals)
     {
-        uint32_t normalOffset = (uint32_t)(apTriShape->vertexDesc >> 14) & 0x3c;
+        uint32_t normalOffset = (uint32_t)(apTriShape->uiVertexDesc >> 14) & 0x3c;
         flags |= 8;
         BSGraphics_Utility_ConvertUByteToFloatStream(normals, 3, pvertices + normalOffset, stride, count, -1.0f, 1.0f, 0);
         BSGraphics_Utility_ConvertUByteToFloatStream(normals + 1, 3, pvertices + normalOffset + 1, stride, count, -1.0f, 1.0f, 0);
@@ -1909,7 +1909,7 @@ BSGeometry* BSClothUtils_ConvertBSTriShapeToBSDynamicTriShape(BSGeometry* apTriS
     }
     if (tangents)
     {
-        uint32_t tangentOffset = (uint32_t)(apTriShape->vertexDesc >> 18) & 0x3c;
+        uint32_t tangentOffset = (uint32_t)(apTriShape->uiVertexDesc >> 18) & 0x3c;
         flags |= 0x10;
         BSGraphics_Utility_ConvertUByteToFloatStream(tangents, 3, pvertices + tangentOffset, stride, count, -1.0f, 1.0f, 0);
         BSGraphics_Utility_ConvertUByteToFloatStream(tangents + 1, 3, pvertices + tangentOffset + 1, stride, count, -1.0f, 1.0f, 0);
@@ -1918,13 +1918,13 @@ BSGeometry* BSClothUtils_ConvertBSTriShapeToBSDynamicTriShape(BSGeometry* apTriS
             BSGraphics_Utility_ConvertUByteToFloatStream(bitangents + 2, 3, pvertices + tangentOffset + 3, stride, count, -1.0f, 1.0f, 0);
     }
 
-    BSGeometry* shape = BSGraphics_Utility_CreateDynamicTriShape(flags, apTriShape->triangleCount, indices, count, positions, uvs, 0,
+    BSGeometry* shape = BSGraphics_Utility_CreateDynamicTriShape(flags, apTriShape->TriangleCount, indices, count, positions, uvs, 0,
         normals, tangents, bitangents, 0, 0, 0, 0, 0, 0);
     BSDynamicTriShape_UpdateDynamicLandPositionsNormalsColors(shape, positions, normals, tangents, bitangents, 0, false);
-    if (shape && apTriShape->parent)
+    if (shape && apTriShape->m_pkParent)
     {
         _InterlockedIncrement(&apTriShape->refCount);
-        NiNode* pparentNode = apTriShape->parent;
+        NiNode* pparentNode = apTriShape->m_pkParent;
         ((void (*)(NiNode*, BSGeometry*))VCall(pparentNode, 0x1e8))(pparentNode, apTriShape);
         ((void (*)(NiNode*, BSGeometry*, bool))VCall(pparentNode, 0x1d0))(pparentNode, shape, true);
         NiAVObject_CopyTransforms(shape, apTriShape);
@@ -1942,7 +1942,7 @@ BSGeometry* BSClothUtils_ConvertBSTriShapeToBSDynamicTriShape(BSGeometry* apTriS
         NiProperty* own = shape->property;
         if (own && own->owner != shape)
             ((void (*)(NiProperty*, BSGeometry*))VCall(own, 0x140))(own, shape);
-        shape->m_uFlags_Flags = apTriShape->m_uFlags_Flags;
+        shape->m_uFlags = apTriShape->m_uFlags;
         ((void (*)(BSGeometry*, void*))VCall(shape, 0x150))(shape, apTriShape->unk130);
         BSGeometry_AttachProperty_NiShadeProperty(shape, apTriShape->shader);
         shape->shader->SetFlag(1, false);
@@ -2194,8 +2194,8 @@ struct Arg1
 
 struct Object
 {
-	Type2_0* p0;
-	unsigned __int64 u8;
+	Type2_0* ptransformSetSkel;
+	unsigned __int64 ptransformSetName;
 };
 
 struct Type2_0
@@ -2210,16 +2210,16 @@ unsigned int BSClothUtils_lambda_fbc51225_operator_call(Object* apThis, Arg1* ap
 {
 	unsigned __int64 v0 = apSkeleton->u10 & 0xfffffffffffffffe;
 	unsigned int u102 = hkStringPtr_getLength(&apSkeleton->u10);
-	unsigned int r1 = (unsigned int)strncmp((const char*)apThis->u8, (const char*)v0, (int)((unsigned int)u102));
+	unsigned int r1 = (unsigned int)strncmp((const char*)apThis->ptransformSetName, (const char*)v0, (int)((unsigned int)u102));
 	Type2_0* v2;
 	v2 = (Type2_0*)r1;
 	if (!(unsigned int)r1)
 	{
-	Type2_0* v1 = apThis->p0;
-	apThis->p0->p0 = apSkeleton;
+	Type2_0* v1 = apThis->ptransformSetSkel;
+	apThis->ptransformSetSkel->p0 = apSkeleton;
 	v2 = v1;
 	}
-	return !apThis->p0->p0;
+	return !apThis->ptransformSetSkel->p0;
 }
 }   // namespace ns_BSClothUtils_lambda_fbc51225_operator_call
 
@@ -2232,14 +2232,14 @@ struct Type3_0;
 
 struct Object
 {
-	Type3_0* p0;
-	Type1_8* p8;
+	Type3_0* pmesh;
+	Type1_8* apBufferDefinition;
 };
 
 struct Type1_8
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
+	unsigned __int64 m_name;
 };
 
 struct Arg1
@@ -2257,24 +2257,24 @@ extern "C" __declspec(dllimport) int __cdecl strncmp(const char*, const char*, s
 
 unsigned int BSClothUtils_lambda_0e919126_operator_call(Object* apThis, Arg1* arMesh)
 {
-	unsigned __int64 v0 = apThis->p8->u10 & 0xfffffffffffffffe;
-	unsigned int u102 = hkStringPtr_getLength(&apThis->p8->u10);
+	unsigned __int64 v0 = apThis->apBufferDefinition->m_name & 0xfffffffffffffffe;
+	unsigned int u102 = hkStringPtr_getLength(&apThis->apBufferDefinition->m_name);
 	unsigned int r1 = (unsigned int)strncmp((const char*)arMesh->u0, (const char*)v0, (int)((unsigned int)u102));
 	Type3_0* v2;
 	v2 = (Type3_0*)r1;
 	if (!(unsigned int)r1)
 	{
-	Type3_0* v1 = apThis->p0;
-	apThis->p0->p0 = arMesh;
+	Type3_0* v1 = apThis->pmesh;
+	apThis->pmesh->p0 = arMesh;
 	v2 = v1;
 	}
-	return !apThis->p0->p0;
+	return !apThis->pmesh->p0;
 }
 }   // namespace ns_BSClothUtils_lambda_0e919126_operator_call
 
 // @f4 0x141db0590  Havok/common/base/container/bitfield/hkBitField.inl:209
 namespace ns_hkBitFieldImpl_inplaceBitwiseOp_BSClothUtils {
-struct hkBitFieldWords
+struct hkArray_unsigned_int
 {
     uint32_t* m_data;
     int m_size;
@@ -2283,7 +2283,7 @@ struct hkBitFieldWords
 
 struct hkBitFieldStorage
 {
-    hkBitFieldWords m_words;
+    hkArray_unsigned_int m_words;
     int m_numBits;
 };
 
@@ -2397,8 +2397,8 @@ struct Mesh
 
 struct Page
 {
-    Mesh m_meshes[0x20];
-    Page* m_next;
+    Mesh cBuffer[0x20];
+    Page* pNext;
 };
 
 struct hclBufferDefinition
@@ -2409,14 +2409,14 @@ struct hclBufferDefinition
 
 struct Functor
 {
-    Mesh** m_ppResult;
-    hclBufferDefinition* m_holder;
+    Mesh** pmesh;
+    hclBufferDefinition* apBufferDefinition;
 };
 
-class Arena
+class BSTObjectArena
 {
 public:
-    uint8_t m_base[8];
+    uint8_t pScrapHeap[8];
     Page* pHead;
     void* ppTail;
     void* pCurr;
@@ -2432,7 +2432,7 @@ int hkStringPtr_getLength(const void*);
 
 extern "C" __declspec(dllimport) int __cdecl strncmp(const char*, const char*, uint64_t);
 
-BSContainer::ForEachResult Arena::ForEach(const Functor& aFunctor) const
+BSContainer::ForEachResult BSTObjectArena::ForEach(const Functor& aFunctor) const
 {
     BSContainer::ForEachResult eresult = BSContainer::ForEachResult_Continue;
     Page* pcurr = pHead;
@@ -2444,18 +2444,18 @@ BSContainer::ForEachResult Arena::ForEach(const Functor& aFunctor) const
         --uinumObj;
         if (eresult != BSContainer::ForEachResult_Continue)
             break;
-        hclBufferDefinition* holder = aFunctor.m_holder;
+        hclBufferDefinition* holder = aFunctor.apBufferDefinition;
         const char* raw = holder->m_name;
         const char* str = (const char*)((uintptr_t)raw & ~(uintptr_t)1);
         int len = hkStringPtr_getLength((const void*)((char*)holder + 0x10));
         if (strncmp(pobj->m_name, str, len) == 0)
-            *aFunctor.m_ppResult = pobj;
-        eresult = (*aFunctor.m_ppResult == 0) ? BSContainer::ForEachResult_Continue
+            *aFunctor.pmesh = pobj;
+        eresult = (*aFunctor.pmesh == 0) ? BSContainer::ForEachResult_Continue
                                             : BSContainer::ForEachResult_Stop;
         pobj = (Mesh*)((char*)pobj + 0x28);
         if ((char*)pobj >= end)
         {
-            pcurr = pcurr->m_next;
+            pcurr = pcurr->pNext;
             if (pcurr != 0)
             {
                 pobj = (Mesh*)pcurr;
@@ -2680,8 +2680,8 @@ public:
     template <class F>
     struct SetForEachConstShimFunctor
     {
-        BSContainer::ForEachResult operator()(const typename Traits::key_type& arKey) const { return (*pFunctor)(arKey); }
-        const F* pFunctor;
+        BSContainer::ForEachResult operator()(const typename Traits::key_type& arKey) const { return (*rFunctor)(arKey); }
+        const F* rFunctor;
     };
 
     template <class F>
@@ -2739,9 +2739,9 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    NiAVObject** children;
-    uint16_t capacity;
-    uint16_t count;
+    NiAVObject** m_kChildren_m_pBase;
+    uint16_t m_kChildren_m_usMaxSize;
+    uint16_t m_kChildren_m_usSize;
 };
 
 extern uint8_t BSClothExtraData_ExtraDataStr;
@@ -2759,11 +2759,11 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_a1d1e4a7(NiAVObject* apAVObject, 
             BSClothExtraData_SetWorld(found, 0);
         }
         if (Node* pnode = apAVObject->IsNode()) {
-            uint32_t icount = pnode->count;
+            uint32_t icount = pnode->m_kChildren_m_usSize;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
-                NiAVObject* child = pnode->children[i];
+                NiAVObject* child = pnode->m_kChildren_m_pBase[i];
                 result = BSVisit_TraverseScenegraphAVObjects_lambda_a1d1e4a7(child, visitor);
             }
         }
@@ -2793,9 +2793,9 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    NiAVObject** children;    // 0x128
-    uint16_t capacity;              // 0x130
-    uint16_t count;                 // 0x132
+    NiAVObject** m_kChildren_m_pBase;    // 0x128
+    uint16_t m_kChildren_m_usMaxSize;              // 0x130
+    uint16_t m_kChildren_m_usSize;                 // 0x132
 };
 
 // Visits one leaf; 1 stops the walk.
@@ -2809,11 +2809,11 @@ int BSVisit_TraverseScenegraphGeometries_lambda_ab125ee5(NiAVObject* apAVObject,
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
             econtrol = BSClothUtils_lambda_ab125ee5_operator_call(visitor, pgeom);
         } else if (Node* pnode = apAVObject->IsNode()) {
-            uint32_t icount = pnode->count;
+            uint32_t icount = pnode->m_kChildren_m_usSize;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (econtrol == BSVisit::Stop)
                     break;
-                NiAVObject* child = pnode->children[i];
+                NiAVObject* child = pnode->m_kChildren_m_pBase[i];
                 econtrol = BSVisit_TraverseScenegraphGeometries_lambda_ab125ee5(child, visitor);
             }
         }
@@ -2894,9 +2894,9 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    NiAVObject** children;    // 0x128
-    uint16_t capacity;              // 0x130
-    uint16_t count;                 // 0x132
+    NiAVObject** m_kChildren_m_pBase;    // 0x128
+    uint16_t m_kChildren_m_usMaxSize;              // 0x130
+    uint16_t m_kChildren_m_usSize;                 // 0x132
 };
 
 // Visits one leaf; 1 stops the walk.
@@ -2910,11 +2910,11 @@ int BSVisit_TraverseScenegraphGeometries_lambda_ce4fe95d(NiAVObject* apAVObject,
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
             econtrol = BSClothUtils_lambda_ce4fe95d_operator_call(visitor, pgeom);
         } else if (Node* pnode = apAVObject->IsNode()) {
-            uint32_t icount = pnode->count;
+            uint32_t icount = pnode->m_kChildren_m_usSize;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (econtrol == BSVisit::Stop)
                     break;
-                NiAVObject* child = pnode->children[i];
+                NiAVObject* child = pnode->m_kChildren_m_pBase[i];
                 econtrol = BSVisit_TraverseScenegraphGeometries_lambda_ce4fe95d(child, visitor);
             }
         }
@@ -2950,16 +2950,16 @@ class NiAVObject : public NiObject
 struct NiTObjectArray
 {
     uint8_t unknown000[0x8];
-    NiAVObject** _data;
+    NiAVObject** m_pBase;
     uint8_t unknown010[0x2];
-    uint16_t _freeIdx;
+    uint16_t m_usSize;
 };
 
 class NiNode : public NiAVObject
 {
 public:
     uint8_t unknown008[0x118];
-    NiTObjectArray children;
+    NiTObjectArray m_kChildren;
 };
 
 
@@ -2980,10 +2980,10 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_2fc68331(NiAVObject* ap3D, Visit
             }
             else
             {
-                uint32_t icount = pnode->children._freeIdx;
+                uint32_t icount = pnode->m_kChildren.m_usSize;
                 for (uint32_t i = 0; i < icount && result != 1; ++i)
                 {
-                    NiAVObject* pthing = pnode->children._data[i];
+                    NiAVObject* pthing = pnode->m_kChildren.m_pBase[i];
                     if (pthing)
                         result = BSVisit_TraverseScenegraphNodes_lambda_2fc68331(pthing, visitor);
                 }
@@ -3120,24 +3120,24 @@ namespace hkAlgorithm
 // @f4 0x141db1380  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BSDynamicTriShape_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSScrapArray_BSDynamicTriShape_ptr {
 public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
+    void* pScrapHeap;          // +0x00
+    void* pBuffer;          // +0x08
+    uint32_t uiAllocSize;       // +0x10
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSScrapArray_BSDynamicTriShape_ctor();
+    BSScrapArray_BSDynamicTriShape_ptr* BSScrapArray_BSDynamicTriShape_ctor();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSScrapArray_BSDynamicTriShape_ctor()
+BSScrapArray_BSDynamicTriShape_ptr* BSScrapArray_BSDynamicTriShape_ptr::BSScrapArray_BSDynamicTriShape_ctor()
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&f18);
     return this;
 }
@@ -3145,11 +3145,11 @@ Cls* Cls::BSScrapArray_BSDynamicTriShape_ctor()
 
 // @f4 0x141db13b0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_ctor {
-struct BSTArray_BSDynamicTriShape { ScrapHeap* pScrapHeap; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+struct BSTArray_BSDynamicTriShape_ptr_BSScrapArrayAllocator { ScrapHeap* pScrapHeap; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
 
 void BSTArrayBase_ctor(void* apThis);
 
-void** BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_ctor(BSTArray_BSDynamicTriShape* apThis)
+void** BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_ctor(BSTArray_BSDynamicTriShape_ptr_BSScrapArrayAllocator* apThis)
 {
 	apThis->pScrapHeap = nullptr;
 	apThis->pBuffer = nullptr;
@@ -3219,23 +3219,23 @@ struct BSTriShapeBuffer
     uint8_t pad8[0x8];
     int8_t m10;
     uint8_t pad11[0x17];
-    void* m28;
-    int m30;
-    uint8_t m34;
-    unsigned char m35;
+    void* m_triangles_m_bufferStart;
+    int m_triangles_m_numElements;
+    uint8_t m_triangles_m_stride;
+    unsigned char m_triangles_m_use16BitsIndices;
     bool pad36[0x2];
     unsigned char m38;
     uint8_t pad39[0x17];
     unsigned char m50;
     uint8_t pad51[0x17];
-    unsigned char m68;
-    char pad69[0xa7];
-    Object4* __restrict m110;
+    unsigned char m_biTangents[0x18];
+    char pad69[0x90];
+    Object4* __restrict spTriShape;
     bool m118;
     uint8_t pad119[0x7];
-    void* m120;
-    void* m128;
-    void* m130;
+    void* pNormalBuffer;
+    void* pBiNormalBuffer;
+    void* pTangentBuffer;
 };
 
 
@@ -3247,8 +3247,8 @@ struct Object3
 struct Object4
 {
     uint8_t pad0[0x160];
-    int m160;
-    uint16_t m164;
+    int TriangleCount;
+    uint16_t VertexCount;
 };
 
 struct hclBufferDefinition
@@ -3274,41 +3274,41 @@ void* BSClothUtils_BSTriShapeBuffer_ctor(BSTriShapeBuffer* apArg1, BSTriShape* a
     hclBuffer_ctor(apArg1);
     int64_t mask2;
     *(void**)apArg1 = BSClothUtils_BSTriShapeBuffer_vftable;
-    (&apArg1->m110)[0] = (Object4*)(arTriShape);
+    (&apArg1->spTriShape)[0] = (Object4*)(arTriShape);
     if (0 != arTriShape)
     {
         _InterlockedIncrement((long*)&arTriShape->m_uiRefCount);
     }
     Object4* ts;
-    ts = apArg1->m110;
+    ts = apArg1->spTriShape;
     Object3* sub = (Object3*)&apArg1->m118;
-    apArg1->m120 = (void*)mask;
-    (&apArg1->m128)[0] = (void*)mask;
-    apArg1->m130 = (void*)mask;
+    apArg1->pNormalBuffer = (void*)mask;
+    (&apArg1->pBiNormalBuffer)[0] = (void*)mask;
+    apArg1->pTangentBuffer = (void*)mask;
     sub->m0 = (void*)mask;
-    BSClothUtils_BSTriShapeBuffer_setupTempBuffer(apArg1, &apArg1->m10, ((ts->m164)), sub);
+    BSClothUtils_BSTriShapeBuffer_setupTempBuffer(apArg1, &apArg1->m10, ((ts->VertexCount)), sub);
     Object4* ts2;
-    ts2 = (&apArg1->m110)[0];
+    ts2 = (&apArg1->spTriShape)[0];
     int32_t value3;
-    value3 = ts2->m160;
-    apArg1->m28 = (void*)mask;
-    (&apArg1->m34)[0] = 0x2;
-    apArg1->m35 = 0x1;
-    apArg1->m30 = value3;
+    value3 = ts2->TriangleCount;
+    apArg1->m_triangles_m_bufferStart = (void*)mask;
+    (&apArg1->m_triangles_m_stride)[0] = 0x2;
+    apArg1->m_triangles_m_use16BitsIndices = 0x1;
+    apArg1->m_triangles_m_numElements = value3;
     mask = 0x200800000000000;
-    if (arBufferDefinition->m2c != 0xfa && (BSGeometry_GetVertexDesc(apArg1->m110) & mask) != 0)
+    if (arBufferDefinition->m2c != 0xfa && (BSGeometry_GetVertexDesc(apArg1->spTriShape) & mask) != 0)
     {
-        BSClothUtils_BSTriShapeBuffer_setupTempBuffer(apArg1, &apArg1->m38, apArg1->m110->m164, &apArg1->m120);
+        BSClothUtils_BSTriShapeBuffer_setupTempBuffer(apArg1, &apArg1->m38, apArg1->spTriShape->VertexCount, &apArg1->pNormalBuffer);
     }
     mask2 = 0x401000000000000;
-    if ((&arBufferDefinition->m34)[0] != 0xfa && (mask2 & BSGeometry_GetVertexDesc((&apArg1->m110)[0])) != 0)
+    if ((&arBufferDefinition->m34)[0] != 0xfa && (mask2 & BSGeometry_GetVertexDesc((&apArg1->spTriShape)[0])) != 0)
     {
-        auto t1 = apArg1->m110->m164;
-        BSClothUtils_BSTriShapeBuffer_setupTempBuffer(apArg1, &apArg1->m68, ((t1)), &apArg1->m128);
+        auto t1 = apArg1->spTriShape->VertexCount;
+        BSClothUtils_BSTriShapeBuffer_setupTempBuffer(apArg1, apArg1->m_biTangents, ((t1)), &apArg1->pBiNormalBuffer);
     }
-    if (0xfa != arBufferDefinition->m30 && (mask & BSGeometry_GetVertexDesc(apArg1->m110)) != 0 && (BSGeometry_GetVertexDesc(apArg1->m110) & mask2) != 0)
+    if (0xfa != arBufferDefinition->m30 && (mask & BSGeometry_GetVertexDesc(apArg1->spTriShape)) != 0 && (BSGeometry_GetVertexDesc(apArg1->spTriShape) & mask2) != 0)
     {
-        BSClothUtils_BSTriShapeBuffer_setupTempBuffer(apArg1, &apArg1->m50, (apArg1->m110->m164), &apArg1->m130);
+        BSClothUtils_BSTriShapeBuffer_setupTempBuffer(apArg1, &apArg1->m50, (apArg1->spTriShape->VertexCount), &apArg1->pTangentBuffer);
     }
     BSClothUtils_BSTriShapeBuffer_fillInitialBuffers(apArg1);
     return apArg1;
@@ -3566,7 +3566,7 @@ public:
 
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
-struct hkArrayBase {
+struct hkArray_unsigned_short_hkContainerTempAllocator {
     void* m_data;
     int m_size;
     int m_capacityAndFlags;
@@ -3575,7 +3575,7 @@ struct hkArrayBase {
 const int CAPACITY_MASK = 0x3FFFFFFF;
 const int DONT_DEALLOCATE_FLAG = (int)0x80000000;
 
-void hkArray_unsigned_short_hkContainerTempAllocator_dtor(hkArrayBase* array)
+void hkArray_unsigned_short_hkContainerTempAllocator_dtor(hkArray_unsigned_short_hkContainerTempAllocator* array)
 {
     int capacityAndFlags = array->m_capacityAndFlags;
     array->m_size = 0;
@@ -3665,20 +3665,20 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;     // hkContainerHea
 
 struct TransformTracker
 {
-    hkArray<int> a;     // 0x00
+    hkArray<int> m_read_m_storage_m_words;     // 0x00
     int pad10[2];
-    hkArray<int> b;     // 0x18
+    hkArray<int> m_readBeforeWrite_m_storage_m_words;     // 0x18
     int pad28[2];
-    hkArray<int> c;     // 0x30
+    hkArray<int> m_written_m_storage_m_words;     // 0x30
 
     void hclTransformSetUsage_TransformTracker_dtor();
 };
 
 void TransformTracker::hclTransformSetUsage_TransformTracker_dtor()
 {
-    c.clearAndDeallocate();
-    b.clearAndDeallocate();
-    a.clearAndDeallocate();
+    m_written_m_storage_m_words.clearAndDeallocate();
+    m_readBeforeWrite_m_storage_m_words.clearAndDeallocate();
+    m_read_m_storage_m_words.clearAndDeallocate();
 }
 }   // namespace ns_hclTransformSetUsage_TransformTracker_dtor
 
@@ -3908,11 +3908,11 @@ public:
     virtual void bufFree(void* block, uint32_t size);
 };
 
-struct Object {
-    uint32_t* data;
-    int32_t size;
-    int32_t capacity;
-    uint32_t unk10;
+struct hkBitFieldStorage_hkArray_unsigned_int_hkContainerHeapAllocator {
+    uint32_t* m_words_m_data;
+    int32_t m_words_m_size;
+    int32_t m_words_m_capacityAndFlags;
+    uint32_t m_numBits;
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
@@ -3922,28 +3922,28 @@ static inline hkMemoryAllocator* GlobalAllocator()
     return reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
 }
 
-Object* hkBitFieldStorage_operator_assign_hkArray(Object* dest, Object* source)
+hkBitFieldStorage_hkArray_unsigned_int_hkContainerHeapAllocator* hkBitFieldStorage_operator_assign_hkArray(hkBitFieldStorage_hkArray_unsigned_int_hkContainerHeapAllocator* dest, hkBitFieldStorage_hkArray_unsigned_int_hkContainerHeapAllocator* source)
 {
-    int32_t capacity = dest->capacity;
+    int32_t capacity = dest->m_words_m_capacityAndFlags;
     int32_t available = capacity & 0x3fffffff;
 
-    if (available < source->size) {
+    if (available < source->m_words_m_size) {
         if (capacity >= 0)
-            GlobalAllocator()->bufFree(dest->data, (uint32_t)(available * 4));
-        int bytes = source->size * 4;
-        dest->data = (uint32_t*)GlobalAllocator()->bufAlloc(&bytes);
-        dest->capacity = bytes / 4;
+            GlobalAllocator()->bufFree(dest->m_words_m_data, (uint32_t)(available * 4));
+        int bytes = source->m_words_m_size * 4;
+        dest->m_words_m_data = (uint32_t*)GlobalAllocator()->bufAlloc(&bytes);
+        dest->m_words_m_capacityAndFlags = bytes / 4;
     }
 
-    int32_t count = source->size;
-    uint32_t* destData = dest->data;
-    dest->size = count;
-    uint32_t* sourceData = source->data;
+    int32_t count = source->m_words_m_size;
+    uint32_t* destData = dest->m_words_m_data;
+    dest->m_words_m_size = count;
+    uint32_t* sourceData = source->m_words_m_data;
 
     for (int32_t i = 0; i < count; ++i)
         destData[i] = sourceData[i];
 
-    dest->unk10 = source->unk10;
+    dest->m_numBits = source->m_numBits;
     return dest;
 }
 }   // namespace ns_hkBitFieldStorage_operator_assign_hkArray
@@ -4333,24 +4333,24 @@ struct Block
 struct Pool
 {
     unsigned char pad_0[0x10];
-    Block** tail;
-    Block* current;
-    Block* recycled;
-    unsigned char* cursor;
-    Block* first;
-    unsigned int allocCount;
+    Block** ppTail;
+    Block* pCurr;
+    Block* pAvail;
+    unsigned char* pCurrAddPos;
+    Block* pCurrHeadPos;
+    unsigned int Size;
 };
 
 // src: reasoned name
 void* PoolAlloc(Pool* pool)
 {
-    Block* block = pool->current;
-    if (block == 0 || pool->cursor == block->data + 0x500)
+    Block* block = pool->pCurr;
+    if (block == 0 || pool->pCurrAddPos == block->data + 0x500)
     {
-        Block* fresh = pool->recycled;
+        Block* fresh = pool->pAvail;
         if (fresh != 0)
         {
-            pool->recycled = fresh->next;
+            pool->pAvail = fresh->next;
         }
         else
         {
@@ -4360,20 +4360,20 @@ void* PoolAlloc(Pool* pool)
         {
             Block** link = &fresh->next;
             *link = 0;
-            Block** oldTail = pool->tail;
+            Block** oldTail = pool->ppTail;
             *oldTail = fresh;
-            pool->tail = link;
+            pool->ppTail = link;
         }
-        pool->current = fresh;
-        pool->cursor = fresh->data;
-        if (pool->first == 0)
+        pool->pCurr = fresh;
+        pool->pCurrAddPos = fresh->data;
+        if (pool->pCurrHeadPos == 0)
         {
-            pool->first = fresh;
+            pool->pCurrHeadPos = fresh;
         }
     }
-    unsigned char* result = pool->cursor;
-    ++pool->allocCount;
-    pool->cursor = result + 0x28;
+    unsigned char* result = pool->pCurrAddPos;
+    ++pool->Size;
+    pool->pCurrAddPos = result + 0x28;
     return result;
 }
 
@@ -4455,7 +4455,7 @@ struct TransformTracker {
     uint8_t unk00[0x48];
 };
 
-struct hkEntryArray {
+struct hkArrayBase_hclTransformSetUsage_TransformTracker {
     void hkArrayBase_hclTransformSetUsage_TransformTracker_clearAndDeallocate(hkMemoryAllocator* allocator);
 
     TransformTracker* m_data;
@@ -4464,7 +4464,7 @@ struct hkEntryArray {
 };
 
 // Destroys the entries in reverse and frees the storage.
-void hkEntryArray::hkArrayBase_hclTransformSetUsage_TransformTracker_clearAndDeallocate(hkMemoryAllocator* alloc) {
+void hkArrayBase_hclTransformSetUsage_TransformTracker::hkArrayBase_hclTransformSetUsage_TransformTracker_clearAndDeallocate(hkMemoryAllocator* alloc) {
     TransformTracker* data = m_data;
     for (int32_t i = m_size - 1; i >= 0; --i) {
         hclTransformSetUsage_TransformTracker_dtor(&data[i]);
@@ -4501,38 +4501,38 @@ void* hclBuffer_prepareRuntimeBuffers(hclBuffer* object, void* buffer)
 // @f4 0x141db3200  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_reserve {
 // src: modding community (Havok hkResult)
-struct LocalHkResult
+struct hkResult
 {
-    LocalHkResult(int32_t value) : result(value) {}
+    hkResult(int32_t value) : m_enum(value) {}
 
-    int32_t result; // 0 for success
+    int32_t m_enum; // 0 for success
 };
 
 struct Allocator;
 
 // A Havok-style array: capacityAndFlags is negative when the storage is not owned.
-struct Array
+struct hkArrayBase_hclTransformSetUsage_TransformTracker
 {
-    LocalHkResult hkArrayBase_hclTransformSetUsage_TransformTracker_reserve(Allocator* allocator, int32_t count);
+    hkResult hkArrayBase_hclTransformSetUsage_TransformTracker_reserve(Allocator* allocator, int32_t count);
 
-    void*   data;             // 0x00
-    int32_t size;             // 0x08
-    int32_t capacityAndFlags; // 0x0C
+    void*   m_data;             // 0x00
+    int32_t m_size;             // 0x08
+    int32_t m_capacityAndFlags; // 0x0C
 };
 
 // Reallocates the array's storage to the capacity, keeping its items.
-LocalHkResult hkArrayUtil_reserve(Allocator* allocator, Array* array, int32_t capacity, int32_t itemSize);
+hkResult hkArrayUtil_reserve(Allocator* allocator, hkArrayBase_hclTransformSetUsage_TransformTracker* array, int32_t capacity, int32_t itemSize);
 
 // Makes room for count 0x48-byte items, at least doubling the capacity when it grows.
-LocalHkResult Array::hkArrayBase_hclTransformSetUsage_TransformTracker_reserve(Allocator* alloc, int32_t n)
+hkResult hkArrayBase_hclTransformSetUsage_TransformTracker::hkArrayBase_hclTransformSetUsage_TransformTracker_reserve(Allocator* alloc, int32_t n)
 {
-    int32_t capacity = capacityAndFlags & 0x3FFFFFFF;
+    int32_t capacity = m_capacityAndFlags & 0x3FFFFFFF;
     if (capacity < n)
     {
         int32_t cap2 = capacity * 2;
         return hkArrayUtil_reserve(alloc, this, n < cap2 ? cap2 : n, 0x48);
     }
-    return LocalHkResult(0);
+    return hkResult(0);
 }
 }   // namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_reserve
 
@@ -4829,7 +4829,7 @@ struct TransformTracker
 };
 
 // Havok array base holding transform trackers.  // src: PDB 1.10.155
-struct TransformTrackerArray
+struct hkArrayBase_hclTransformSetUsage_TransformTracker
 {
     TransformTracker* m_data;
     int m_size;
@@ -4840,7 +4840,7 @@ struct TransformTrackerArray
 extern "C" void hclTransformSetUsage_TransformTracker_dtor(TransformTracker* element);
 
 // hkArrayBase<TransformTracker>::clear  // src: PDB 1.10.155
-void hkArrayBase_hclTransformSetUsage_TransformTracker_clear(TransformTrackerArray* array)
+void hkArrayBase_hclTransformSetUsage_TransformTracker_clear(hkArrayBase_hclTransformSetUsage_TransformTracker* array)
 {
     TransformTracker* data = array->m_data;
     for (int index = array->m_size - 1; index >= 0; --index)
@@ -4855,15 +4855,15 @@ void hkArrayBase_hclTransformSetUsage_TransformTracker_clear(TransformTrackerArr
 // Counter array: pointer and length.
 struct CounterArray
 {
-    int* values;
-    int count;  // 0x08
+    int* m_storage_m_words_m_data;
+    int m_storage_m_words_m_size;  // 0x08
     uint32_t pad0c;
     uint64_t pad10;
 
     void Clear()
     {
-        int* value = values;
-        for (int i = count - 1; i >= 0; --i)
+        int* value = m_storage_m_words_m_data;
+        for (int i = m_storage_m_words_m_size - 1; i >= 0; --i)
             *value++ = 0;
     }
 };
@@ -4871,9 +4871,9 @@ struct CounterArray
 // Statistics for one slot: three counter arrays.
 struct SlotStatistics
 {
-    CounterArray first;   // 0x00
-    CounterArray second;  // 0x18
-    CounterArray third;   // 0x30
+    CounterArray m_read;   // 0x00
+    CounterArray m_readBeforeWrite;  // 0x18
+    CounterArray m_written;   // 0x30
 };
 
 // Statistics table with two header flags.
@@ -4882,8 +4882,8 @@ struct StatisticsTable
     bool dirty;
     bool active;  // 0x01
     uint8_t pad02[6];
-    SlotStatistics* slots;  // 0x08
-    int slotCount;          // 0x10
+    SlotStatistics* m_perComponentTransformTrackers_m_data;  // 0x08
+    int m_perComponentTransformTrackers_m_size;          // 0x10
 
     void hclTransformSetUsage_clear();
 };
@@ -4893,11 +4893,11 @@ void StatisticsTable::hclTransformSetUsage_clear()
 {
     dirty = false;
     active = false;
-    for (int c = 0; c < slotCount; ++c)
+    for (int c = 0; c < m_perComponentTransformTrackers_m_size; ++c)
     {
-        slots[c].first.Clear();
-        slots[c].third.Clear();
-        slots[c].second.Clear();
+        m_perComponentTransformTrackers_m_data[c].m_read.Clear();
+        m_perComponentTransformTrackers_m_data[c].m_written.Clear();
+        m_perComponentTransformTrackers_m_data[c].m_readBeforeWrite.Clear();
     }
 }
 
@@ -4914,7 +4914,7 @@ public:
 
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
-struct hkArrayBase {
+struct hkArray_unsigned_short_hkContainerTempAllocator {
     void* m_data;
     int m_size;
     int m_capacityAndFlags;
@@ -4923,7 +4923,7 @@ struct hkArrayBase {
 const int CAPACITY_MASK = 0x3FFFFFFF;
 const int DONT_DEALLOCATE_FLAG = (int)0x80000000;
 
-void hkArray_unsigned_short_hkContainerTempAllocator_clearAndDeallocate(hkArrayBase* array)
+void hkArray_unsigned_short_hkContainerTempAllocator_clearAndDeallocate(hkArray_unsigned_short_hkContainerTempAllocator* array)
 {
     int capacityAndFlags = array->m_capacityAndFlags;
     array->m_size = 0;
@@ -5227,71 +5227,71 @@ const void* BGSProcedureRangeExecState::hkMatrix4f_getIdentity() const
 
 // @f4 0x141db3dc0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hclSimClothInstance_getSize {
-struct UnknownRecord
+struct hkArrayBase_hclSimClothInstance_ptr
 {
     int unk00;
     int unk04;
-    int unk08;
+    int m_size;
 };
-int hkArrayBase_hclSimClothInstance_getSize(const UnknownRecord* record)
+int hkArrayBase_hclSimClothInstance_getSize(const hkArrayBase_hclSimClothInstance_ptr* record)
 {
-    return record->unk08;
+    return record->m_size;
 }
 }   // namespace ns_hkArrayBase_hclSimClothInstance_getSize
 
 // @f4 0x141db3dd0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hclClothState_getSize {
-struct UnknownRecord
+struct hkArrayBase_hclClothState_ptr
 {
     int unk00;
     int unk04;
-    int unk08;
+    int m_size;
 };
-int hkArrayBase_hclClothState_getSize(const UnknownRecord* record)
+int hkArrayBase_hclClothState_getSize(const hkArrayBase_hclClothState_ptr* record)
 {
-    return record->unk08;
+    return record->m_size;
 }
 }   // namespace ns_hkArrayBase_hclClothState_getSize
 
 // @f4 0x141db3de0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hclTransformSetDefinition_getSize {
-struct UnknownRecord
+struct hkArrayBase_hclTransformSetDefinition_ptr
 {
     int unk00;
     int unk04;
-    int unk08;
+    int m_size;
 };
-int hkArrayBase_hclTransformSetDefinition_getSize(const UnknownRecord* record)
+int hkArrayBase_hclTransformSetDefinition_getSize(const hkArrayBase_hclTransformSetDefinition_ptr* record)
 {
-    return record->unk08;
+    return record->m_size;
 }
 }   // namespace ns_hkArrayBase_hclTransformSetDefinition_getSize
 
 // @f4 0x141db3df0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hclClothState_TransformSetAccess_getSize {
-struct UnknownRecord
+struct hkArrayBase_hclClothState_TransformSetAccess
 {
     int unk00;
     int unk04;
-    int unk08;
+    int m_size;
 };
-int hkArrayBase_hclClothState_TransformSetAccess_getSize(const UnknownRecord* record)
+int hkArrayBase_hclClothState_TransformSetAccess_getSize(const hkArrayBase_hclClothState_TransformSetAccess* record)
 {
-    return record->unk08;
+    return record->m_size;
 }
 }   // namespace ns_hkArrayBase_hclClothState_TransformSetAccess_getSize
 
 // @f4 0x141db3e00  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_getSize {
-struct UnknownRecord
+struct hkArrayBase_hclTransformSetUsage_TransformTracker
 {
     int unk00;
     int unk04;
-    int unk08;
+    int m_size;
 };
-int hkArrayBase_hclTransformSetUsage_TransformTracker_getSize(const UnknownRecord* record)
+int hkArrayBase_hclTransformSetUsage_TransformTracker_getSize(const hkArrayBase_hclTransformSetUsage_TransformTracker* record)
 {
-    return record->unk08;
+    return record->m_size;
 }
 }   // namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_getSize
 
@@ -5313,16 +5313,16 @@ void* hkMatrix4UtilImpl_float_invert(void* apThis)
 
 // @f4 0x141db3e50  Havok/cloth/cloth/buffer/hclBuffer.h:48
 namespace ns_hclBuffer_notifyActive {
-struct Arg1;
+struct hkResult;
 
-struct Arg1
+struct hkResult
 {
-	unsigned int u0;
+	unsigned int m_enum;
 };
 
-Arg1* hclBuffer_notifyActive(void*, Arg1* apArg1)
+hkResult* hclBuffer_notifyActive(void*, hkResult* apArg1)
 {
-	apArg1->u0 = 0;
+	apArg1->m_enum = 0;
 	return apArg1;
 }
 }   // namespace ns_hclBuffer_notifyActive
@@ -5348,7 +5348,7 @@ class NiTriShapeLike
 {
 public:
     uint8_t pad[0x70];
-    NiTransform world;
+    NiTransform m_kWorld;
 };
 
 class hclBuffer
@@ -5396,7 +5396,7 @@ hkResult BSTriShapeBuffer::notifyBeginAccess(const hclBufferUsage&)
     ptr68 = pBiNormalBuffer;
     ptr50 = pTangentBuffer;
     hkQsTransformf trishapeTransfWS;
-    NI2HKNS(trishapeTransfWS, spTriShape->world);
+    NI2HKNS(trishapeTransfWS, spTriShape->m_kWorld);
     m80.set(trishapeTransfWS);
     mC0 = m80;
     hkSimdFloat32 tol;
@@ -5601,32 +5601,32 @@ hkResult BSClothUtils::BSTriShapeBuffer::notifyEndAccess() {
 
 // @f4 0x141db4500  Havok/cloth/cloth/transformset/hclTransformSet.h:51
 namespace ns_hclTransformSet_notifyEndAccess {
-struct Arg1;
+struct hkResult;
 
-struct Arg1
+struct hkResult
 {
-	unsigned int u0;
+	unsigned int m_enum;
 };
 
-Arg1* hclTransformSet_notifyEndAccess(void*, Arg1* apArg1)
+hkResult* hclTransformSet_notifyEndAccess(void*, hkResult* apArg1)
 {
-	apArg1->u0 = 0;
+	apArg1->m_enum = 0;
 	return apArg1;
 }
 }   // namespace ns_hclTransformSet_notifyEndAccess
 
 // @f4 0x141db4510  Havok/cloth/cloth/buffer/hclBuffer.h:52
 namespace ns_hclBuffer_notifyInactive {
-struct Arg1;
+struct hkResult;
 
-struct Arg1
+struct hkResult
 {
-	unsigned int u0;
+	unsigned int m_enum;
 };
 
-Arg1* hclBuffer_notifyInactive(void*, Arg1* apArg1)
+hkResult* hclBuffer_notifyInactive(void*, hkResult* apArg1)
 {
-	apArg1->u0 = 0;
+	apArg1->m_enum = 0;
 	return apArg1;
 }
 }   // namespace ns_hclBuffer_notifyInactive
@@ -5655,33 +5655,33 @@ extern char hkContainerTempAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void* allocator, void* array, int elemSize);
 
 static inline void ConstructWithCopy(uint16_t* p, int n, const uint16_t& t) { for (int i = 0; i < n; ++i) p[i] = t; }
-struct Array
+struct hkArray_unsigned_short_hkContainerTempAllocator
 {
-    uint16_t* data;             // 0x00
-    int size;                   // 0x08
-    uint32_t capacityAndFlags;  // 0x0c
+    uint16_t* m_data;             // 0x00
+    int m_size;                   // 0x08
+    uint32_t m_capacityAndFlags;  // 0x0c
 
     void hkArray_unsigned_short_hkContainerTempAllocator_pushBack(const uint16_t* value);
 };
 
-void Array::hkArray_unsigned_short_hkContainerTempAllocator_pushBack(const uint16_t* e)
+void hkArray_unsigned_short_hkContainerTempAllocator::hkArray_unsigned_short_hkContainerTempAllocator_pushBack(const uint16_t* e)
 {
-    if (size == (int)(capacityAndFlags & 0x3fffffff))
+    if (m_size == (int)(m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, this, 2);
-    ConstructWithCopy(data + size, 1, *e);
-    ++size;
+    ConstructWithCopy(m_data + m_size, 1, *e);
+    ++m_size;
 }
 }   // namespace ns_hkArray_unsigned_short_hkContainerTempAllocator_pushBack
 
 // @f4 0x141db45a0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_unsigned_short_hkContainerTempAllocator_reserve {
-struct hkArray_unsigned_short { char pad00[0xc]; int m_capacityAndFlags; };   // the members used here
+struct hkArray_unsigned_short_hkContainerTempAllocator { char pad00[0xc]; int m_capacityAndFlags; };   // the members used here
 
 uint64_t hkArrayUtil_reserve(uint64_t, uint64_t, void*, uint32_t, uint32_t);
 
 extern unsigned char hkContainerTempAllocator_s_alloc[];
 
-uint64_t hkArray_unsigned_short_hkContainerTempAllocator_reserve(hkArray_unsigned_short* arg1, uint64_t arg2, uint64_t size)
+uint64_t hkArray_unsigned_short_hkContainerTempAllocator_reserve(hkArray_unsigned_short_hkContainerTempAllocator* arg1, uint64_t arg2, uint64_t size)
 {
     const uint32_t value1 = arg1->m_capacityAndFlags;
     if (!(static_cast<int32_t>((value1 & 0x3fffffff)) >= static_cast<int32_t>(static_cast<uint32_t>(size)))) {
@@ -5905,27 +5905,27 @@ void hkArray<hkQsTransformf, hkContainerHeapAllocator>::setSize(int size, const 
 // @f4 0x141db4870  bshavok/BSClothUtils.cpp:1377
 namespace ns_BSClothUtils_BSTriShapeBuffer_setupTempBuffer {
 struct Arg3;
-struct Arg1;
+struct hclVectorBuffer;
 
 struct Arg3
 {
 	unsigned __int64 u0;
 };
 
-struct Arg1
+struct hclVectorBuffer
 {
-	unsigned __int64 u0;
-	unsigned int u8;
-	unsigned char uc;
+	unsigned __int64 m_bufferStart;
+	unsigned int m_numElements;
+	unsigned char m_stride;
 	char pad0d[0x3];
-	unsigned int u10;
+	unsigned int m_flags;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSClothUtils_BSTriShapeBuffer_setupTempBuffer(void*, Arg1* arBuffer, unsigned int auiNumElem, Arg3* arpTempBuffer)
+void BSClothUtils_BSTriShapeBuffer_setupTempBuffer(void*, hclVectorBuffer* arBuffer, unsigned int auiNumElem, Arg3* arpTempBuffer)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -5933,10 +5933,10 @@ void BSClothUtils_BSTriShapeBuffer_setupTempBuffer(void*, Arg1* arBuffer, unsign
 	}
 	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate((unsigned __int64)((unsigned int)auiNumElem) << 4, 0x10, true);
 	arpTempBuffer->u0 = r1;
-	arBuffer->u10 = 1;
-	arBuffer->uc = 0x10;
-	arBuffer->u8 = (unsigned int)auiNumElem;
-	arBuffer->u0 = 0;
+	arBuffer->m_flags = 1;
+	arBuffer->m_stride = 0x10;
+	arBuffer->m_numElements = (unsigned int)auiNumElem;
+	arBuffer->m_bufferStart = 0;
 }
 }   // namespace ns_BSClothUtils_BSTriShapeBuffer_setupTempBuffer
 

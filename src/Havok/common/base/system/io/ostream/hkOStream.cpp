@@ -270,15 +270,15 @@ void* hkOstream_dtor(hkOstream* apArg1)
 
 // @f4 0x14174cf30  Havok/common/base/system/io/ostream/hkOstream.cpp:71
 namespace ns_hkOstream_isOk {
-struct Object;
+struct hkOstream;
 struct hkStreamWriter;
 struct Object3;
-struct Object4;
+struct hkBool;
 
-struct Object
+struct hkOstream
 {
     uint8_t pad0[0x10];
-    hkStreamWriter* m10; // +0x10
+    hkStreamWriter* m_writer; // +0x10
 };
 
 struct hkStreamWriter
@@ -295,24 +295,24 @@ struct Object3
     unsigned char m0; // +0x0
 };
 
-struct Object4
+struct hkBool
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 
-void* hkOstream_isOk(Object* apArg1, Object4* apArg2)
+void* hkOstream_isOk(hkOstream* apArg1, hkBool* apArg2)
 {
     __int64 tmp;
-    if (apArg1->m10 != 0)
+    if (apArg1->m_writer != 0)
     {
-        if (apArg1->m10->isOk(&tmp)->m0 != 0)
+        if (apArg1->m_writer->isOk(&tmp)->m0 != 0)
         {
-            apArg2->m0 = 1;
+            apArg2->m_bool = 1;
             return apArg2;
         }
     }
-    apArg2->m0 = 0;
+    apArg2->m_bool = 0;
     return apArg2;
 }
 }   // namespace ns_hkOstream_isOk
@@ -320,22 +320,22 @@ void* hkOstream_isOk(Object* apArg1, Object4* apArg2)
 // @f4 0x14174cf70  Havok/common/base/system/io/ostream/hkOstream.cpp:76
 namespace ns_hkOstream_operator_shl {
 
-struct Context
+struct hkOstream
 {
     uint64_t unk00;
     uint64_t unk08;
-    void* unk10;
+    void* m_writer;
 };
 
 void hkString_snprintf(void* buffer, unsigned int size, const char* format, void* arg);
 void writeString_hkOStream(void* owner, void* buffer);
 
-Context* hkOstream_operator_shl(Context* context, void* p)
+hkOstream* hkOstream_operator_shl(hkOstream* context, void* p)
 {
     char buf[0x2750 - 0x28];
 
     hkString_snprintf(buf, sizeof(buf), "%p", p);
-    writeString_hkOStream(context->unk10, buf);
+    writeString_hkOStream(context->m_writer, buf);
 
     return context;
 }
@@ -412,83 +412,83 @@ struct WorkBuffer {
     uint8_t bytes[0x2730];
 };
 
-struct Owner {
+struct hkOstream {
     uint64_t unk00;
     uint64_t unk08;
-    void* unk10;
+    void* m_writer;
 };
 
 void hkString_snprintf(void* buffer, uint32_t size, const uint8_t* data, int32_t value);
 void writeString_hkOStream(void* target, const void* buffer);
 
-Owner* hkOstream_operator_shl_short(Owner* owner, int16_t s)
+hkOstream* hkOstream_operator_shl_short(hkOstream* owner, int16_t s)
 {
     WorkBuffer buf;
     hkString_snprintf(&buf, 0x2728, &str_i, s);
-    writeString_hkOStream(owner->unk10, &buf);
+    writeString_hkOStream(owner->m_writer, &buf);
     return owner;
 }
 }   // namespace ns_hkOstream_operator_shl_short
 
 // @f4 0x14174d0b0  Havok/common/base/system/io/ostream/hkOstream.cpp:110
 namespace ns_hkOstream_operator_shl_ushort {
-struct Self {
+struct hkOstream {
     uint64_t unk00;
     uint64_t unk08;
-    void* unk10;
+    void* m_writer;
 };
 
 
 void hkString_snprintf(void* buffer, uint32_t size, const void* data, uint16_t value);
 void writeString_hkOStream(void* target, const void* buffer);
 
-Self* hkOstream_operator_shl_ushort(Self* self, uint16_t s)
+hkOstream* hkOstream_operator_shl_ushort(hkOstream* self, uint16_t s)
 {
     uint8_t buf[0x2728];
     hkString_snprintf(buf, sizeof(buf), "%u", s);
-    writeString_hkOStream(self->unk10, buf);
+    writeString_hkOStream(self->m_writer, buf);
     return self;
 }
 }   // namespace ns_hkOstream_operator_shl_ushort
 
 // @f4 0x14174d100  Havok/common/base/system/io/ostream/hkOstream.cpp:118
 namespace ns_hkOstream_operator_shl_int {
-struct ParserContext
+struct hkOstream
 {
     uint64_t unk00;
     uint64_t unk08;
-    void* destination;
+    void* m_writer;
 };
 
 void hkString_snprintf(void*,unsigned int,const char*,void*);
 void writeString_hkOStream(void*,void*);
 
-ParserContext* hkOstream_operator_shl_int(ParserContext* context, uint32_t i)
+hkOstream* hkOstream_operator_shl_int(hkOstream* context, uint32_t i)
 {
     char buf[0x2728];
     hkString_snprintf(buf, sizeof(buf), "%i", (void*)i);
-    writeString_hkOStream(context->destination, buf);
+    writeString_hkOStream(context->m_writer, buf);
     return context;
 }
 }   // namespace ns_hkOstream_operator_shl_int
 
 // @f4 0x14174d150  Havok/common/base/system/io/ostream/hkOstream.cpp:126
 namespace ns_hkOstream_operator_shl_uint {
-struct ParserContext
+struct hkOstream
 {
     uint64_t unk00;
     uint64_t unk08;
-    void* destination;
+    void* m_writer;
 };
 
 void hkString_snprintf(void*,unsigned int,const char*,void*);
 void writeString_hkOStream(void*,void*);
 
-ParserContext* hkOstream_operator_shl_uint(ParserContext* context, uint32_t u)
+hkOstream* hkOstream_operator_shl_uint(hkOstream* context, uint32_t u)
 {
     char buf[0x2728];
     hkString_snprintf(buf, sizeof(buf), "%u", (void*)u);
-    writeString_hkOStream(context->destination, buf);
+    writeString_hkOStream(context->m_writer, buf);
     return context;
 }
 }   // namespace ns_hkOstream_operator_shl_uint
@@ -739,22 +739,22 @@ hkOstream& hkOstream::operator<<(hkTransformd const& t)
 // @f4 0x14174d580  Havok/common/base/system/io/ostream/hkOstream.cpp:159
 namespace ns_hkOstream_operator_shl_int64 {
 
-struct Context
+struct hkOstream
 {
     uint64_t unk00;
     uint64_t unk08;
-    void* unk10;
+    void* m_writer;
 };
 
 void hkString_snprintf(void* buffer, unsigned int size, const char* format, void* arg);
 void writeString_hkOStream(void* owner, void* buffer);
 
-Context* hkOstream_operator_shl_int64(Context* context, void* i)
+hkOstream* hkOstream_operator_shl_int64(hkOstream* context, void* i)
 {
     char buf[0x2750 - 0x28];
 
     hkString_snprintf(buf, sizeof(buf), "%I64i", i);
-    writeString_hkOStream(context->unk10, buf);
+    writeString_hkOStream(context->m_writer, buf);
 
     return context;
 }
@@ -763,22 +763,22 @@ Context* hkOstream_operator_shl_int64(Context* context, void* i)
 // @f4 0x14174d5d0  Havok/common/base/system/io/ostream/hkOstream.cpp:166
 namespace ns_hkOstream_operator_shl_uint64 {
 
-struct Context
+struct hkOstream
 {
     uint64_t unk00;
     uint64_t unk08;
-    void* unk10;
+    void* m_writer;
 };
 
 void hkString_snprintf(void* buffer, unsigned int size, const char* format, void* arg);
 void writeString_hkOStream(void* owner, void* buffer);
 
-Context* hkOstream_operator_shl_uint64(Context* context, void* i)
+hkOstream* hkOstream_operator_shl_uint64(hkOstream* context, void* i)
 {
     char buf[0x2750 - 0x28];
 
     hkString_snprintf(buf, sizeof(buf), "%I64u", i);
-    writeString_hkOStream(context->unk10, buf);
+    writeString_hkOStream(context->m_writer, buf);
 
     return context;
 }
@@ -804,15 +804,15 @@ struct Printer
 
 struct PrintArgs
 {
-    const char* text;
-    uint32_t length;
+    const char* m_string_m_data;
+    uint32_t m_string_m_size;
 };
 
 struct Wrapper
 {
     uint64_t unk00;
     uint64_t unk08;
-    PrintTarget* target;
+    PrintTarget* m_writer;
 };
 
 static inline void printNull(Printer* printer)
@@ -823,11 +823,11 @@ static inline void printNull(Printer* printer)
 Wrapper* hkOstream_operator_shl_hkStringBuf(Wrapper* wrapper, PrintArgs* args)
 {
     Printer* printer = (Printer*)*(void* *)&((fields::hkOstream *)wrapper)->m_writer_m_pntr;
-    const char* text = args->text;
+    const char* text = args->m_string_m_data;
 
     if (text != 0)
     {
-        printer->write(text, args->length - 1);
+        printer->write(text, args->m_string_m_size - 1);
     }
     else
     {
@@ -968,7 +968,7 @@ public:
 };
 
 
-struct hkArrayBaseChar
+struct hkArrayBase_char
 {
     char* m_data;
     int m_size;
@@ -977,7 +977,7 @@ struct hkArrayBaseChar
 
 
 template <class T, class A>
-class hkArray : public hkArrayBaseChar
+class hkArray : public hkArrayBase_char
 {
 };
 
@@ -1000,7 +1000,7 @@ public:
 
     hkArrayStreamWriter(hkArray<char, hkContainerHeapAllocator>* arr, ArrayOwnership o);
 
-    hkArrayBaseChar* m_arr;
+    hkArrayBase_char* m_arr;
     hkMemoryAllocator* m_allocator;
     int m_offset;
     ArrayOwnership m_ownerShip;
@@ -1031,7 +1031,7 @@ hkArrayStreamWriter::hkArrayStreamWriter(hkArray<char, hkContainerHeapAllocator>
         hkResult result;
         hkArrayUtil_reserve(&result, hkContainerHeapAllocator_s_alloc, arr, wanted, 1);
     }
-    hkArrayBaseChar* array = m_arr;
+    hkArrayBase_char* array = m_arr;
     array->m_data[array->m_size] = 0;
 }
 }   // namespace ns_hkArrayStreamWriter_ctor_hkArray
@@ -1137,8 +1137,8 @@ struct hkMemoryTrackStreamWriter
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
-    int m18; // +0x18
+    void* m_track; // +0x10
+    int m_ownerShip; // +0x18
 };
 
 struct Object2
@@ -1163,12 +1163,12 @@ extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
 void* hkMemoryTrackStreamWriter_dtor(hkMemoryTrackStreamWriter* apArg1)
 {
     apArg1->m0 = hkMemoryTrackStreamWriter_vftable;
-    if (apArg1->m18 == 0)
+    if (apArg1->m_ownerShip == 0)
     {
-        if (apArg1->m10 != 0)
+        if (apArg1->m_track != 0)
         {
-            void* value = apArg1->m10;
-            hkMemoryTrack_dtor(apArg1->m10);
+            void* value = apArg1->m_track;
+            hkMemoryTrack_dtor(apArg1->m_track);
             TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->blockFree(value, 0x20);
             apArg1->m0 = hkBaseObject_vftable;
             return hkBaseObject_vftable;
@@ -1590,14 +1590,14 @@ namespace ns_hkArrayBase_unsigned_char_getSize {
 // src: PC_PDB_2019 0x14174e040  int hkArrayBase<unsigned char*>::getSize() const
 struct hkArrayBase
 {
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
+    void** m_data;              // 0x00
+    int m_size;                 // 0x08
     int getSize() const;
 };
 
 int hkArrayBase::getSize() const
 {
-    return size;
+    return m_size;
 }
 }   // namespace ns_hkArrayBase_unsigned_char_getSize
 
@@ -1608,8 +1608,8 @@ namespace ns_hkMemoryTrack_getSize {
 struct hkArray
 {
     uint8_t unknown000[8];
-    int unknown008;
-    int unknown00c;
+    int m_size;
+    int m_capacityAndFlags;
 };
 
 struct hkMemoryTrack
@@ -1624,7 +1624,7 @@ struct hkMemoryTrack
 
 int hkMemoryTrack::getSize() const
 {
-    return (m_numSectorsUnloaded - 1 + m_sectors.unknown008) * m_numBytesPerSector + m_numBytesLastSector;
+    return (m_numSectorsUnloaded - 1 + m_sectors.m_size) * m_numBytesPerSector + m_numBytesLastSector;
 }
 }   // namespace ns_hkMemoryTrack_getSize
 
@@ -1664,18 +1664,18 @@ struct LocalHashSlot
     uint32_t value;
 };
 
-struct LocalHashTable
+struct hkArrayBase_char
 {
-    uint8_t* data;
-    int32_t size;
-    uint32_t capacity;
+    uint8_t* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 struct hkArrayStreamWriter
 {
     uint64_t unk00;
     uint64_t unk08;
-    LocalHashTable* m_arr;
+    hkArrayBase_char* m_arr;
     void* m_allocator;
     void nullTerminate();
 };
@@ -1683,9 +1683,9 @@ void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
 void hkArrayStreamWriter::nullTerminate()
 {
-    LocalHashTable* table = m_arr;
-    int needed = table->size + 1;
-    const int capacity = table->capacity & 0x3FFFFFFF;
+    hkArrayBase_char* table = m_arr;
+    int needed = table->m_size + 1;
+    const int capacity = table->m_capacityAndFlags & 0x3FFFFFFF;
 
     if (capacity < needed)
     {
@@ -1696,7 +1696,7 @@ void hkArrayStreamWriter::nullTerminate()
         hkArrayUtil_reserve((HashSlot*)&slot, m_allocator, (HashTable*)table, needed, 1);
     }
 
-    m_arr->data[m_arr->size] = 0;
+    m_arr->m_data[m_arr->m_size] = 0;
 }
 }   // namespace ns_hkArrayStreamWriter_nullTerminate
 
@@ -1733,18 +1733,18 @@ unsigned char* hkMemoryTrackStreamWriter_seekTellSupported(const void* context, 
 
 // @f4 0x14174e120  Havok/common/base/types/hkrefptr.h:26
 namespace ns_hkRefNew_hkStreamWriter_stealOwnership {
-struct Object;
+struct hkRefNew_hkStreamWriter;
 
-struct Object
+struct hkRefNew_hkStreamWriter
 {
-    void* m0; // +0x0
+    void* m_pntr; // +0x0
 };
 
 
-void* hkRefNew_hkStreamWriter_stealOwnership(Object* apArg1)
+void* hkRefNew_hkStreamWriter_stealOwnership(hkRefNew_hkStreamWriter* apArg1)
 {
-    void* value = apArg1->m0;
-    apArg1->m0 = 0;
+    void* value = apArg1->m_pntr;
+    apArg1->m_pntr = 0;
     return value;
 }
 }   // namespace ns_hkRefNew_hkStreamWriter_stealOwnership
@@ -1754,13 +1754,13 @@ void* hkRefNew_hkStreamWriter_stealOwnership(Object* apArg1)
 struct hkArrayStreamWriter_tell
 {
     uint8_t pad0[0x20];   // 0x00
-    int value;                // 0x20
+    int m_offset;                // 0x20
     int get() const;
 };
 
 int hkArrayStreamWriter_tell::get() const
 {
-    return value;
+    return m_offset;
 }
 
 // @f4 0x14174e140  Havok/common/base/system/io/writer/array/hkArrayStreamWriter.h:125
@@ -1768,27 +1768,27 @@ int hkArrayStreamWriter_tell::get() const
 
 struct TrackData
 {
-    uint32_t unknown000;
-    uint32_t unknown004;
+    uint32_t m_numBytesPerSector;
+    uint32_t m_numBytesLastSector;
     uint8_t unknown008[0x4];
-    uint32_t unknown00c;
+    uint32_t m_numSectorsUnloaded;
     uint8_t unknown010[0x8];
-    uint32_t unknown018;
+    uint32_t m_sectors_m_size;
 };
 
 struct hkMemoryTrackStreamWriter
 {
     uint8_t unknown000[0x10];
-    TrackData* data;
+    TrackData* m_track;
 };
 
 int hkMemoryTrackStreamWriter_tell(const hkMemoryTrackStreamWriter* object)
 {
-    TrackData* data = object->data;
-    uint32_t value = data->unknown00c - 1;
-    value += data->unknown018;
-    value *= data->unknown000;
-    value += data->unknown004;
+    TrackData* data = object->m_track;
+    uint32_t value = data->m_numSectorsUnloaded - 1;
+    value += data->m_sectors_m_size;
+    value *= data->m_numBytesPerSector;
+    value += data->m_numBytesLastSector;
     return value;
 }
 
@@ -1797,13 +1797,13 @@ namespace ns_hkRefPtr_hkStreamWriter_val {
 // src: PC_PDB_2019 0x14174e160  hkRefPtr<hkStreamWriter>::val
 struct hkRefPtr
 {
-    void* ptr;                // 0x00
+    void* m_pntr;                // 0x00
     void* val() const;
 };
 
 void* hkRefPtr::val() const
 {
-    return ptr;
+    return m_pntr;
 }
 }   // namespace ns_hkRefPtr_hkStreamWriter_val
 

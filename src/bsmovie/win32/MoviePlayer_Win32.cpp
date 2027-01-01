@@ -56,22 +56,22 @@ public:
 
     bool IsRunning() const
     {
-        if (!hThread)
+        if (!hSequenceThreadHandle)
         {
             return false;
         }
         DWORD exitCode;
-        GetExitCodeThread(hThread, &exitCode);
+        GetExitCodeThread(hSequenceThreadHandle, &exitCode);
         return exitCode == STILL_ACTIVE;
     }
     void Wake()
     {
         ReleaseSemaphore(hSemaphore, 1, NULL);
-        bWoken = true;
+        bBinkOpenSignaled = true;
     }
 
     void* hMovieLoadingThreadHandle;
-    HANDLE hThread; // 0x10
+    HANDLE hSequenceThreadHandle; // 0x10
     Movie* pCurrentMovie;
     Movie* pPausedMovie;
     Movie* pThreadLoadedMovie;
@@ -79,7 +79,7 @@ public:
     void* fpThreadLoadCallback;
     void* unk40;
     HANDLE hSemaphore; // 0x48
-    bool bWoken;       // 0x50
+    bool bBinkOpenSignaled;       // 0x50
 };
 
 extern MoviePlayer* pMoviePlayer;
@@ -231,45 +231,45 @@ public:
     class BinkData
     {
     public:
-        unsigned int m_uiWidth;    // +0x00
-        unsigned int m_uiHeight;   // +0x04
+        unsigned int Width;    // +0x00
+        unsigned int Height;   // +0x04
     };
 
     bool LoadBink(PlaybackSettings const& arSettings);
     bool OpenBink(PlaybackSettings const& arSettings);
 
     char m_pad00[8];
-    BinkData* m_pBinkData;             // +0x08
-    BINKTEXTURESET* m_pTextureSet;     // +0x10
+    BinkData* pBink;             // +0x08
+    BINKTEXTURESET* pTextureSet;     // +0x10
     char m_pad18[0x0c];
     float m_fScale;                    // +0x24
-    float m_fXOffset;                  // +0x28
-    float m_fYOffset;                  // +0x2c
-    int m_iUnknown30;                  // +0x30
+    float fXCoordOffset;                  // +0x28
+    float fYCoordOffset;                  // +0x2c
+    int ePlayingState;                  // +0x30
 };
 
 bool Movie::LoadBink(PlaybackSettings const& arSettings)
 {
-    if (this->m_pBinkData == 0)
+    if (this->pBink == 0)
     {
         if (!this->OpenBink(arSettings))
             return false;
     }
 
     this->m_fScale = pMoviePlayer->CalculateScale(
-        this->m_pBinkData->m_uiWidth, this->m_pBinkData->m_uiHeight, arSettings.m_bFullscreen);
-    this->m_fXOffset = pMoviePlayer->CalculateXOffset(
-        this->m_fScale, this->m_pBinkData->m_uiWidth, arSettings.m_bFullscreen);
-    this->m_fYOffset = pMoviePlayer->CalculateYOffset(
-        this->m_fScale, this->m_pBinkData->m_uiHeight, arSettings.m_bFullscreen);
+        this->pBink->Width, this->pBink->Height, arSettings.m_bFullscreen);
+    this->fXCoordOffset = pMoviePlayer->CalculateXOffset(
+        this->m_fScale, this->pBink->Width, arSettings.m_bFullscreen);
+    this->fYCoordOffset = pMoviePlayer->CalculateYOffset(
+        this->m_fScale, this->pBink->Height, arSettings.m_bFullscreen);
 
-    this->m_pTextureSet = Open_RAD_3D_image_pow2(
-        this->m_pBinkData->m_uiWidth, this->m_pBinkData->m_uiHeight, 4, 0x100,
-        this->m_fScale, this->m_fXOffset, this->m_fYOffset);
+    this->pTextureSet = Open_RAD_3D_image_pow2(
+        this->pBink->Width, this->pBink->Height, 4, 0x100,
+        this->m_fScale, this->fXCoordOffset, this->fYCoordOffset);
 
-    if (this->m_pTextureSet == 0)
+    if (this->pTextureSet == 0)
     {
-        this->m_iUnknown30 = 0;
+        this->ePlayingState = 0;
         return false;
     }
 
@@ -280,9 +280,9 @@ bool Movie::LoadBink(PlaybackSettings const& arSettings)
 // @f4 0x142485310  bsmovie/win32/MoviePlayer_Win32.cpp:976
 namespace ns_Movie_Update {
 struct BINK {
-    uint32_t width;
-    uint32_t height;
-    uint32_t frames;    // 0x08
+    uint32_t Width;
+    uint32_t Height;
+    uint32_t Frames;    // 0x08
 };
 
 extern "C" __declspec(dllimport) int32_t BinkWait(BINK* bink);
@@ -343,9 +343,9 @@ public:
     bool Movie_Update(bool forceContinue, bool skipClear);
 
     void* vtable;
-    BINK* bink;                 // 0x08
-    MovieTexture* texture;    // 0x10
-    uint32_t frameCount;        // 0x18
+    BINK* pBink;                 // 0x08
+    MovieTexture* pTextureSet;    // 0x10
+    uint32_t uiFrameCount;        // 0x18
     uint32_t uiNumFramesSkipped;     // 0x1c
     char pad20[0x30 - 0x20];
     uint32_t ePlayingState;             // 0x30
@@ -355,13 +355,13 @@ bool Movie::Movie_Update(bool abLoop, bool abLetterBoxed) {
     bool result = pMoviePlayer->quitting == false;
     if (result) {
         BSGraphics_Renderer_Lock(&BSGraphics_gRenderer);
-        bool frameReady = BinkWait(bink) == 0;
+        bool frameReady = BinkWait(pBink) == 0;
         if (frameReady) {
-            int32_t skipped = Decompress_frame(bink, texture, true);
+            int32_t skipped = Decompress_frame(pBink, pTextureSet, true);
             if (skipped)
                 uiNumFramesSkipped += skipped;
-            BinkNextFrame(bink);
-            frameCount += skipped + 1;
+            BinkNextFrame(pBink);
+            uiFrameCount += skipped + 1;
         }
         if (ePlayingState == Movie_PLAYING_STATE::MOVIE_PLAYING_BACKGROUND || frameReady) {
             if (!abLetterBoxed && BSGraphics_gState_bLetterbox) {
@@ -375,12 +375,12 @@ bool Movie::Movie_Update(bool abLoop, bool abLetterBoxed) {
             bool bnewFrame = pMoviePlayer->IsRendererInsideFrame() == false;
             if (bnewFrame)
                 BSGraphics_Renderer_Begin(&BSGraphics_gRenderer, 0);
-            Blit_RAD_3D_image_pow2(texture);
+            Blit_RAD_3D_image_pow2(pTextureSet);
             if (bnewFrame)
                 BSGraphics_Renderer_End(&BSGraphics_gRenderer);
         }
         BSGraphics_Renderer_Unlock(&BSGraphics_gRenderer);
-        result = frameCount < bink->frames || abLoop;
+        result = uiFrameCount < pBink->Frames || abLoop;
         if (ePlayingState != Movie_PLAYING_STATE::MOVIE_PLAYING_BACKGROUND)
             Sleep(1);
     }
@@ -863,8 +863,8 @@ enum Map {
 
 class TextureAccess {
 public:
-    void* data;
-    uint32_t pitch;
+    void* MappedResource_pData;
+    uint32_t MappedResource_RowPitch;
     uint32_t reserved;
 };
 
@@ -879,55 +879,55 @@ extern "C" BSGraphics::Renderer BSGraphics_gRenderer;
 
 struct BINKTEXTURESET {
     uint32_t unk00[3];
-    uint32_t cur_idx;
+    uint32_t texture_count;
     uint32_t unk10[2];
-    uint32_t count;
-    uint32_t full_cols;
-    uint32_t full_rows;
-    uint32_t rem_w;
-    uint32_t rem_h;
+    uint32_t total_textures;
+    uint32_t textures_across;
+    uint32_t textures_down;
+    uint32_t remnant_width;
+    uint32_t remnant_height;
     uint32_t unk2c[2];
-    uint32_t tile_size;
-    BSGraphics::Texture** textures;
+    uint32_t maximum_texture_size;
+    BSGraphics::Texture** d3d_textures;
 };
 
 int Lock_RAD_3D_image_pow2(BINKTEXTURESET* rad_image, void* out_pixel_buffer, unsigned int* out_buffer_pitch,
                            unsigned int* src_x, unsigned int* src_y,
                            unsigned int* src_w, unsigned int* src_h) {
-    if (rad_image->cur_idx < rad_image->count) {
+    if (rad_image->texture_count < rad_image->total_textures) {
         BSGraphics::TextureAccess textureAccess;
-        if (BSGraphics_gRenderer.MapTexture(rad_image->textures[rad_image->cur_idx], BSGraphics::Map_WriteDiscard, textureAccess)) {
+        if (BSGraphics_gRenderer.MapTexture(rad_image->d3d_textures[rad_image->texture_count], BSGraphics::Map_WriteDiscard, textureAccess)) {
             if (out_pixel_buffer) {
-                *reinterpret_cast<void**>(out_pixel_buffer) = textureAccess.data;
+                *reinterpret_cast<void**>(out_pixel_buffer) = textureAccess.MappedResource_pData;
             }
             if (out_buffer_pitch) {
-                *out_buffer_pitch = textureAccess.pitch;
+                *out_buffer_pitch = textureAccess.MappedResource_RowPitch;
             }
-            uint32_t idx = rad_image->cur_idx;
-            uint32_t cols = (rad_image->rem_w != 0 ? 1 : 0) + rad_image->full_cols;
+            uint32_t idx = rad_image->texture_count;
+            uint32_t cols = (rad_image->remnant_width != 0 ? 1 : 0) + rad_image->textures_across;
             uint32_t y = idx / cols;
             uint32_t x = idx - y * cols;
             if (src_x) {
-                *src_x = x * rad_image->tile_size;
+                *src_x = x * rad_image->maximum_texture_size;
             }
             if (src_y) {
-                *src_y = y * rad_image->tile_size;
+                *src_y = y * rad_image->maximum_texture_size;
             }
             if (src_w) {
-                *src_w = (x >= rad_image->full_cols) ? rad_image->rem_w : rad_image->tile_size;
+                *src_w = (x >= rad_image->textures_across) ? rad_image->remnant_width : rad_image->maximum_texture_size;
             }
             if (src_h) {
-                if (y >= rad_image->full_rows) {
-                    *src_h = rad_image->rem_h;
+                if (y >= rad_image->textures_down) {
+                    *src_h = rad_image->remnant_height;
                 } else {
-                    *src_h = rad_image->tile_size;
+                    *src_h = rad_image->maximum_texture_size;
                 }
             }
-            ++rad_image->cur_idx;
+            ++rad_image->texture_count;
             return 1;
         }
     }
-    rad_image->cur_idx = 0;
+    rad_image->texture_count = 0;
     return 0;
 }
 }   // namespace ns_Lock_RAD_3D_image_pow2
@@ -1202,14 +1202,14 @@ uint32_t Decompress_frame(BINK* bink, BINKTEXTURESET* image, bool aCopyAll)
 // @f4 0x142486b20  bscore/BSTArray.inl:629
 struct RefCounted {
     void* field_00;
-    unsigned int refCount;
+    unsigned int m_uiRefCount;
 };
 
 struct RefPointer {
     RefPointer(RefCounted* source) : object(source)
     {
         if (object) {
-            _InterlockedIncrement(&object->refCount);
+            _InterlockedIncrement(&object->m_uiRefCount);
         }
     }
     RefCounted* object;
@@ -1237,14 +1237,14 @@ struct Object;
 
 struct Object
 {
-	unsigned __int64 u0;
+	unsigned __int64 pLock;
 };
 
 void BSGraphics_Renderer_Lock(unsigned __int64);
 
 Object* BSAutoLock_BSGraphics_Renderer_BSAutoLockDefaultPolicy_ctor(Object* apThis, unsigned __int64 arLock)
 {
-	apThis->u0 = arLock;
+	apThis->pLock = arLock;
 	BSGraphics_Renderer_Lock(arLock);
 	return apThis;
 }

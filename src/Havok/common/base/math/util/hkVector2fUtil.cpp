@@ -9,7 +9,7 @@
 // @f4 0x141a85b90  Havok/common/base/algorithm/sort/hkSort.inl:143
 struct CmpLess
 {
-    void* m_pContext;
+    void* m_a;
 };
 
 void hkAlgorithm_quickSortRecursive_int_hkVector2Util_IndexedLess(void* pArr, int iLow, int iHigh, CmpLess cmpLess);
@@ -110,12 +110,12 @@ class hkLocalBuffer {
 public:
     hkLocalBuffer(int capacity, const char* what = 0);
     T* m_storage;     // 00
-    int m_capacity;   // 08
+    int m_size;   // 08
 };
 
 // src: PC_PDB_2019 0x141a85d50
 template <>
-hkLocalBuffer<hkVector2f>::hkLocalBuffer(int capacity, const char* what) : m_storage(hkAllocateStack<hkVector2f>(capacity, what)), m_capacity(capacity) {}
+hkLocalBuffer<hkVector2f>::hkLocalBuffer(int capacity, const char* what) : m_storage(hkAllocateStack<hkVector2f>(capacity, what)), m_size(capacity) {}
 }   // namespace ns_hkLocalBuffer_hkVector2f_ctor
 
 // @f4 0x141a85dd0
@@ -151,7 +151,7 @@ struct Element {
 };
 
 struct Buffer {
-    Element* m_p;  // 00
+    Element* m_vals_m_data;  // 00
     int m_size;       // 08
 };
 
@@ -159,7 +159,7 @@ struct Buffer {
 // Frees the buffer's stack (LIFO) allocation: pops it when it is the top block, otherwise the slow path.
 void hkVector2Util_Deque_int_dtor(Buffer* buffer)
 {
-    void* p = buffer->m_p;
+    void* p = buffer->m_vals_m_data;
     int numBytes = (buffer->m_size * (int)sizeof(Element) + 127) & ~127;
     ((hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->fastBlockFree(p, numBytes);
 }
@@ -180,22 +180,22 @@ public:
 		int iSize = (numBytes + 0x7F) & ~0x7F;
 		hkLifoAllocator* pAlloc = (hkLifoAllocator*)__imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
 		int iSize16 = (iSize + 0xF) & ~0xF;
-		if (iSize <= pAlloc->m_iBlockSize
-			&& (char*)p + iSize16 == pAlloc->m_pCur
-			&& pAlloc->m_pBlockStart != p)
+		if (iSize <= pAlloc->m_slabSize
+			&& (char*)p + iSize16 == pAlloc->m_cur
+			&& pAlloc->m_firstNonLifoEnd != p)
 		{
-			pAlloc->m_pCur = (char*)p;
+			pAlloc->m_cur = (char*)p;
 			return;
 		}
 		pAlloc->slowBlockFree(p, iSize16);
 	}
 
 	char m_pad0[0x10];
-	int m_iBlockSize;
+	int m_slabSize;
 	char m_pad1[4];
-	char* m_pCur;
+	char* m_cur;
 	char m_pad2[8];
-	void* m_pBlockStart;
+	void* m_firstNonLifoEnd;
 
 protected:
 	void slowBlockFree(void* p, int numBytes);
@@ -210,12 +210,12 @@ template <typename T>
 class hkLocalBuffer
 {
 public:
-	T* m_pData;
-	int m_iSize;
+	T* m_data;
+	int m_size;
 
 	~hkLocalBuffer()
 	{
-		hkLifoAllocator::free(m_pData, m_iSize * (int)sizeof(T));
+		hkLifoAllocator::free(m_data, m_size * (int)sizeof(T));
 	}
 };
 
@@ -226,12 +226,12 @@ template class hkLocalBuffer<Elem>;
 // src: placeholder name hkArrayBase_hkVector2f_reserveExactly (the real member is an hkArray method; shape and callee from local disassembly)
 struct hkResult { int res; hkResult(int r) : res(r) {} };
 struct hkArrayStub {
-    void *data; int size; int capacityAndFlags;
+    void *m_data; int m_size; int m_capacityAndFlags;
     hkResult hkArrayBase_hkVector2f_reserveExactly(hkMemoryAllocator &allocator, int numElem);
 };
 hkResult hkArrayStub::hkArrayBase_hkVector2f_reserveExactly(hkMemoryAllocator &allocator, int numElem)
 {
-    if ((capacityAndFlags & 0x3fffffff) < numElem)
+    if ((m_capacityAndFlags & 0x3fffffff) < numElem)
         return hkArrayUtil::_reserve(allocator, this, numElem, 8);
     return hkResult(0);
 }

@@ -137,9 +137,9 @@ hkBufferedStreamWriter::~hkBufferedStreamWriter() throw()
 struct Object
 {
     uint8_t unk00[0x18];
-    uint8_t* data;
-    int position;
-    int capacity;
+    uint8_t* m_buf;
+    int m_bufSize;
+    int m_bufCapacity;
 };
 
 void hkString_memCpy(void* destination, const void* source, uint32_t size);
@@ -148,24 +148,24 @@ int hkBufferedStreamWriter_flushBuffer(Object* buffer);
 int hkBufferedStreamWriter_write(Object* buffer, const uint8_t* source, int size)
 {
     int remaining = size;
-    int available = buffer->capacity - buffer->position;
+    int available = buffer->m_bufCapacity - buffer->m_bufSize;
 
     while (remaining > available)
     {
-        hkString_memCpy(buffer->data + buffer->position, source, available);
-        buffer->position += available;
-        int oldPosition = buffer->position;
+        hkString_memCpy(buffer->m_buf + buffer->m_bufSize, source, available);
+        buffer->m_bufSize += available;
+        int oldPosition = buffer->m_bufSize;
         source += available;
         remaining -= available;
         if (hkBufferedStreamWriter_flushBuffer(buffer) != oldPosition)
         {
             return size - remaining;
         }
-        available = buffer->capacity - buffer->position;
+        available = buffer->m_bufCapacity - buffer->m_bufSize;
     }
 
-    hkString_memCpy(buffer->data + buffer->position, source, remaining);
-    buffer->position += remaining;
+    hkString_memCpy(buffer->m_buf + buffer->m_bufSize, source, remaining);
+    buffer->m_bufSize += remaining;
     return size;
 }
 
@@ -214,21 +214,21 @@ struct hkStreamWriter
     virtual uint8_t* isOk(uint8_t* out);
 };
 
-struct Container
+struct hkBufferedStreamWriter
 {
     uint64_t unk00;
     uint64_t unk08;
-    hkStreamWriter* provider;
-    uint64_t unk18;
-    uint32_t firstCount;
-    uint32_t secondCount;
+    hkStreamWriter* m_stream;
+    uint64_t m_buf;
+    uint32_t m_bufSize;
+    uint32_t m_bufCapacity;
 };
 
-uint8_t* hkBufferedStreamWriter_isOk(Container* container, uint8_t* result)
+uint8_t* hkBufferedStreamWriter_isOk(hkBufferedStreamWriter* container, uint8_t* result)
 {
     uint8_t local;
     uint8_t* found;
-    hkStreamWriter* provider = container->provider;
+    hkStreamWriter* provider = container->m_stream;
 
     if (provider != 0)
     {
@@ -236,8 +236,8 @@ uint8_t* hkBufferedStreamWriter_isOk(Container* container, uint8_t* result)
     }
     else
     {
-        uint32_t count = container->firstCount;
-        uint32_t other = container->secondCount;
+        uint32_t count = container->m_bufSize;
+        uint32_t other = container->m_bufCapacity;
         local = (count != other);
         found = &local;
     }
@@ -261,17 +261,17 @@ struct Provider
     void* unk38;
 };
 
-struct Holder
+struct hkBufferedStreamWriter
 {
     uint64_t unk00;
     uint64_t unk08;
-    Provider* provider;
+    Provider* m_stream;
 };
 
 
-bool* hkBufferedStreamWriter_seekTellSupported(Holder* holder, bool* result)
+bool* hkBufferedStreamWriter_seekTellSupported(hkBufferedStreamWriter* holder, bool* result)
 {
-    Provider* provider = holder->provider;
+    Provider* provider = holder->m_stream;
     bool localFlag;
     bool* found;
 
@@ -386,22 +386,22 @@ struct Owner
 {
     uint64_t unk00;
     uint64_t unk08;
-    VirtualSource* source;
-    uint64_t unk18;
-    int32_t value;
+    VirtualSource* m_stream;
+    uint64_t m_buf;
+    int32_t m_bufSize;
 };
 
 int32_t hkBufferedStreamWriter_tell(Owner* owner)
 {
     int32_t delta;
-    if (owner->source != 0) {
-        delta = owner->source->tell();
+    if (owner->m_stream != 0) {
+        delta = owner->m_stream->tell();
         if (delta < 0)
             return -1;
     } else {
         delta = 0;
     }
-    return owner->value + delta;
+    return owner->m_bufSize + delta;
 }
 
 // @f4 0x141897590  Havok/common/base/system/io/writer/buffered/hkBufferedStreamWriter.cpp:195

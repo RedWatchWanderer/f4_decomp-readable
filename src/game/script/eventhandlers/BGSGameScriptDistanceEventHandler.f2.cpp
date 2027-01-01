@@ -114,7 +114,7 @@ struct IObjectHandlePolicy {  // src: PDB 1.10.155
 
 }  // namespace BSScript
 
-struct BSStringT1024 {  // src: PDB 1.10.155
+struct BSStaticStringT_1024 {  // src: PDB 1.10.155
     char pMemberString[0x400];
     char* pString;
     unsigned short sLen;
@@ -123,7 +123,7 @@ struct BSStringT1024 {  // src: PDB 1.10.155
 
 extern "C" {
 void BSScript_Object_CastToString(void* aObject, char* aBuffer, unsigned int aBufferSize, bool aForce) throw();
-void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(BSStringT1024* aDest, const char* aFormat, const char* a1, const char* a2,
+void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_1024* aDest, const char* aFormat, const char* a1, const char* a2,
                    const char* a3, const char* a4, double a5) throw();
 }
 
@@ -149,7 +149,7 @@ void GameScript::Internal::DistanceEventData::ConvertToLogMessage(
     const BSScript::IObjectHandlePolicy& aHandlePolicy,
     BSFixedString& arsMessage) const throw()
 {
-    BSStringT1024 smessageBuffer;
+    BSStaticStringT_1024 smessageBuffer;
     char sobjectName[0x400];
 
     void* pPtr = this->pObject;

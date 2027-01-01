@@ -215,7 +215,7 @@ struct BGSKeywordForm_1414e0 {
 
 struct TESForm_1414e0 {
     uint8_t unk00[0x1A];
-    uint8_t formType;
+    uint8_t cFormType;
 
     // src: PC_PDB_2019 0x1401414e0
     static const BGSKeywordForm_1414e0* GetFormAsKeywordFormConst(const TESForm_1414e0* form);
@@ -224,7 +224,7 @@ struct TESForm_1414e0 {
 const BGSKeywordForm_1414e0* TESForm_1414e0::GetFormAsKeywordFormConst(const TESForm_1414e0* form) {
     const BGSKeywordForm_1414e0* ret = 0;
     if (form) {
-        switch (form->formType) {
+        switch (form->cFormType) {
         case 0x15:
             ret = (const BGSKeywordForm_1414e0*)((const uint8_t*)form + 0x40);
             break;
@@ -739,7 +739,7 @@ struct VisitorHolder {
 };
 
 struct VisitContext {
-    VisitorHolder* holder;
+    VisitorHolder* pkeywords;
 };
 
 class BGSKeywordForm {
@@ -765,12 +765,12 @@ void BGSKeywordForm::BGSKeywordForm_ForEachKeyword_lambda_2134234a(VisitContext*
     for (uint32_t i = 0; i < uiNumKeywords; ++i) {
         VisitedForm* form = pKeywordsA[i];
         if (form) {
-            BGSKeywordForm_AddKeyword(arFunc->holder->visitor, form);
+            BGSKeywordForm_AddKeyword(arFunc->pkeywords->visitor, form);
         }
     }
     VisitedForm* pdef = GetExtra();
     if (pdef) {
-        BGSKeywordForm_AddKeyword(arFunc->holder->visitor, pdef);
+        BGSKeywordForm_AddKeyword(arFunc->pkeywords->visitor, pdef);
     }
 }
 }   // namespace ns_BGSKeywordForm_ForEachKeyword_lambda_2134234a
@@ -851,14 +851,14 @@ IKeywordFormBase* IKeywordFormBase_scalar_deleting_dtor(IKeywordFormBase* self, 
 namespace ns_KeywordIndex {
 // addr: 0x140142070
 // src: reasoned from keyword array lookup with virtual fallback
-struct KeywordForm_140142070 { void** vtable; char pad[8]; void** arr; unsigned int count; };
+struct KeywordForm_140142070 { void** vtable; char pad[8]; void** pKeywordsA; unsigned int uiNumKeywords; };
 int KeywordIndex(KeywordForm_140142070* arKW, void* apKeyword) {
-    unsigned int count = arKW->count;
+    unsigned int count = arKW->uiNumKeywords;
     int found = -1;
     unsigned int i = 0;
     unsigned int n = 0;
     if (count) {
-        void** arr = arKW->arr;
+        void** arr = arKW->pKeywordsA;
         do {
             unsigned int keep = 1;
             if (arr[n] == apKeyword) { keep = 0; found = (int)i; }

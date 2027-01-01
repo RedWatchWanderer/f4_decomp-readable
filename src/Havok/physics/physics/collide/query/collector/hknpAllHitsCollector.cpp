@@ -45,25 +45,25 @@ class Object;
 
 struct hknpCollisionResult
 {
-    __m128 unk00;
-    __m128 unk10;
+    __m128 m_position;
+    __m128 m_normal;
     __m128 unk20;
     __m128 unk30;
     __m128 unk40;
     __m128 unk50;
 };
 
-struct EntryArray
+struct hkInplaceArray_hknpCollisionResult_10
 {
-    hknpCollisionResult* data;
-    int32_t size;
-    uint32_t capacityBits;
+    hknpCollisionResult* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 struct hknpAllHitsCollector
 {
     uint8_t unk00[0x20];
-    EntryArray m_hits;
+    hkInplaceArray_hknpCollisionResult_10 m_hits;
 };
 
 extern Object hkContainerHeapAllocator_s_alloc;
@@ -72,16 +72,16 @@ void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 
 void hknpAllHitsCollector_addHit(hknpAllHitsCollector* owner, const hknpCollisionResult& hit)
 {
-    EntryArray* array = &owner->m_hits;
+    hkInplaceArray_hknpCollisionResult_10* array = &owner->m_hits;
 
-    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x60);
 
-    hknpCollisionResult* slot = array->data + array->size;
+    hknpCollisionResult* slot = array->m_data + array->m_size;
     if (slot != 0)
         *slot = hit;
 
-    array->size++;
+    array->m_size++;
 }
 }   // namespace ns_hknpAllHitsCollector_addHit
 
@@ -113,33 +113,33 @@ void hkAlgorithm_quickSort_hknpCollisionResult(hknpCollisionResult* pArr, int iS
 namespace ns_hkArrayBase_hknpCollisionResult_pushBack {
 struct hknpCollisionResult
 {
-    __m128 unk00;
-    __m128 unk10;
+    __m128 m_position;
+    __m128 m_normal;
     __m128 unk20;
     __m128 unk30;
     __m128 unk40;
     __m128 unk50;
 };
 
-struct EntryArray
+struct hkArrayBase_hknpCollisionResult
 {
-    hknpCollisionResult* data;
-    int32_t size;
-    uint32_t capacityBits;
+    hknpCollisionResult* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 
-void hkArrayBase_hknpCollisionResult_pushBack(EntryArray* array, void* alloc, const hknpCollisionResult* t)
+void hkArrayBase_hknpCollisionResult_pushBack(hkArrayBase_hknpCollisionResult* array, void* alloc, const hknpCollisionResult* t)
 {
-    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, array, 0x60);
 
-    hknpCollisionResult* slot = array->data + array->size;
+    hknpCollisionResult* slot = array->m_data + array->m_size;
     if (slot != 0)
         *slot = *t;
 
-    array->size++;
+    array->m_size++;
 }
 }   // namespace ns_hkArrayBase_hknpCollisionResult_pushBack
 
@@ -149,34 +149,34 @@ class Object;
 
 struct hknpCollisionResult
 {
-    __m128 unk00;
-    __m128 unk10;
+    __m128 m_position;
+    __m128 m_normal;
     __m128 unk20;
     __m128 unk30;
     __m128 unk40;
     __m128 unk50;
 };
 
-struct EntryArray
+struct hkArray_hknpCollisionResult
 {
-    hknpCollisionResult* data;
-    int32_t size;
-    uint32_t capacityBits;
+    hknpCollisionResult* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern Object hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 
-void hkArray_hknpCollisionResult_hkContainerHeapAllocator_pushBack(EntryArray* array, const hknpCollisionResult* e)
+void hkArray_hknpCollisionResult_hkContainerHeapAllocator_pushBack(hkArray_hknpCollisionResult* array, const hknpCollisionResult* e)
 {
-    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x60);
 
-    hknpCollisionResult* slot = array->data + array->size;
+    hknpCollisionResult* slot = array->m_data + array->m_size;
     if (slot != 0)
         *slot = *e;
 
-    array->size++;
+    array->m_size++;
 }
 }   // namespace ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_pushBack

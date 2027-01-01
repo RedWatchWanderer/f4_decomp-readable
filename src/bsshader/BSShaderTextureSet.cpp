@@ -115,7 +115,7 @@ namespace BSResource
     {
     public:
         uint8_t unknown000[0x20];
-        TValue value;
+        TValue Data;
     };
 
     // src: PC_PDB_2019 (BSResource::RHandleType): a strong reference to a database entry.
@@ -212,7 +212,7 @@ void BSTextureSet::GetTexture(const BSTextureDB::TextureHandle& arPrefetchedHand
 {
     if (arPrefetchedHandle.pEntry != 0
         && BSTextureDB::WaitFor(arPrefetchedHandle, true) == BSResource::kErrorNone)
-        aspTexture = arPrefetchedHandle.pEntry->value;
+        aspTexture = arPrefetchedHandle.pEntry->Data;
     else
         ApplyTexture(aiType, aspTexture, abSRGB);
 }
@@ -258,8 +258,8 @@ public:
     NameContext(const char* name) throw();
     ~NameContext() throw();
 
-    char m_buffer[260];
-    const char* m_resolved;
+    char cBuff[260];
+    const char* pName;
 };
 
 BSResource::ErrorCode RequestStreamerPrefetch(
@@ -309,7 +309,7 @@ void BSTextureSet::AttemptPrefetch(TextureHandle* apOutHandles, PrefetchArgs con
         const char* name = ((::BSTextureSet *)this)->GetTextureFilename(textureType);
         if (name != nullptr) {
             BSTextureDB::NameContext ctx(name);
-            const char* resolved = ctx.m_resolved;
+            const char* resolved = ctx.pName;
             BSTextureDB::RequestStreamerPrefetch(resolved, apOutHandles[textureType], textureType == 4,
                                                  NiTexture::QLoadLevel(), auiPriority, bSRGB, bAllowDegrade);
         }
@@ -412,7 +412,7 @@ public:
     void LoadCStringAsFixedString(BSFixedString* string); // reads a string
 
     uint8_t                unk000[0x398];
-    NiBinaryStream* input; // 0x398
+    NiBinaryStream* m_pkIstr; // 0x398
 };
 
 // src: RTTI
@@ -431,7 +431,7 @@ void NiObject_LoadBinary(BSShaderTextureSet* object, NiStream* stream); // base 
 void BSShaderTextureSet::LoadBinary(NiStream& kStream)
 {
     NiObject_LoadBinary(this, &kStream);
-    NiBinaryStream* in = kStream.input;
+    NiBinaryStream* in = kStream.m_pkIstr;
     int32_t count = 0;
     in->m_uiAbsoluteCurrentPos += in->Read(&count, 4);
     for (int32_t i = 0; i < count; ++i)
@@ -492,7 +492,7 @@ inline void TextureSetSaveBinary(NiStream& stream, const T& value)
 // src: RTTI (.?AVBSShaderTextureSet@@); the fields this function saves
 struct BSShaderTextureSet {
     uint8_t unk00[0x10];
-    uint8_t textures[10][8];   // 10 (ten BSFixedString paths)
+    uint8_t pTextureNames[10][8];   // 10 (ten BSFixedString paths)
 };
 
 void NiObject_SaveBinary(BSShaderTextureSet* set, NiStream& stream);   // NiObject::SaveBinary
@@ -507,7 +507,7 @@ void SaveBinary(BSShaderTextureSet* set, NiStream& stream)
     uint32_t count = 10;
     TextureSetSaveBinary(stream, count);
     for (uint32_t i = 0; i < 10; ++i) {
-        NiStream_SaveCString(stream, BSFixedString_QString(set->textures[i]));
+        NiStream_SaveCString(stream, BSFixedString_QString(set->pTextureNames[i]));
     }
 }
 }   // namespace ns_BSShaderTextureSet_SaveBinary
@@ -529,14 +529,14 @@ public:
     BSFixedString* GetTextureFilenameFS(int texture);
 
     const void* const* vtable;
-    uint32_t refCount;
-    BSFixedString textures[10];
+    uint32_t m_uiRefCount;
+    BSFixedString pTextureNames[10];
 };
 
 // Returns the path stored for a texture slot.
 BSFixedString* BSShaderTextureSet::GetTextureFilenameFS(int aiType)
 {
-    return &textures[aiType];
+    return &pTextureNames[aiType];
 }
 }   // namespace ns_BSShaderTextureSet_GetTextureFilenameFS
 
@@ -687,14 +687,14 @@ void BSFixedString_operator_assign(void** dst, void** src);
 
 struct BSShaderTextureSet {
     uint64_t m_header[2];
-    void* m_slots[10];
+    void* pTextureNames[10];
     void CopyTextureFileNames(BSShaderTextureSet* other);
 };
 
 void BSShaderTextureSet::CopyTextureFileNames(BSShaderTextureSet* arRhs)
 {
     for (int i = 0; i < 10; ++i) {
-        BSFixedString_operator_assign(&m_slots[i], &arRhs->m_slots[i]);
+        BSFixedString_operator_assign(&pTextureNames[i], &arRhs->pTextureNames[i]);
     }
 }
 }   // namespace ns_BSShaderTextureSet_CopyTextureFileNames
@@ -832,13 +832,13 @@ struct Stream {
     virtual void Unknown04();
     virtual void Unknown05();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The reader's stream sits at +0x3a0.  src: reasoned name
 struct Reader {
     char unknown000[0x3a0];
-    Stream* stream;
+    Stream* m_pkOstr;
 
     void NiStreamSaveBinary_BSShaderProperty_TextureTypeEnum(void* value);
 };
@@ -846,8 +846,8 @@ struct Reader {
 // Reads 4 bytes and moves the stream on by what was read.
 void Reader::NiStreamSaveBinary_BSShaderProperty_TextureTypeEnum(void* value)
 {
-    Stream* s = stream;
-    s->position += s->Read(value, 4);
+    Stream* s = m_pkOstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(value, 4);
 }
 
 // @f4 0x142b49ba0  bsresource/bsresourcestreamer.h:162

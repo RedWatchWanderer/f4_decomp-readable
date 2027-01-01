@@ -16,22 +16,22 @@ namespace ns_hkbSceneCharacters_ctor {
 // src: PC_PDB_2019 0x1419b76a0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-struct hkPointerMap_hkbCharacter_hkbGeneratorOutput_hkC_e742
+struct hkPointerMap_hkbCharacter_ptr_hkbGeneratorOutput_ptr
 {
-    hkPointerMap_hkbCharacter_hkbGeneratorOutput_hkC_e742() : unk00(0), unk08(0), unk0C((uint32_t)0xffffffff) {}
+    hkPointerMap_hkbCharacter_ptr_hkbGeneratorOutput_ptr() : m_map_m_elem(0), m_map_m_numElems(0), m_map_m_hashMod((uint32_t)0xffffffff) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_map_m_elem;   // 00
+    uint32_t m_map_m_numElems;   // 08
+    uint32_t m_map_m_hashMod;   // 0C
 };
 
-struct hkArray_hkbSceneCharacters_SceneCharacterInfo_hk_7391
+struct hkArray_hkbSceneCharacters_SceneCharacterInfo_ptr
 {
-    hkArray_hkbSceneCharacters_SceneCharacterInfo_hk_7391() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_hkbSceneCharacters_SceneCharacterInfo_ptr() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
 class hkbSceneCharacters
@@ -39,8 +39,8 @@ class hkbSceneCharacters
 public:
     hkbSceneCharacters();
 
-    hkPointerMap_hkbCharacter_hkbGeneratorOutput_hkC_e742 m_characterOutputs;   // 00 hkPointerMap<hkbCharacter *,hkbGeneratorOutput *,hkContainerHeapAllocator>
-    hkArray_hkbSceneCharacters_SceneCharacterInfo_hk_7391 m_characterInfos;   // 10 hkArray<hkbSceneCharacters::SceneCharacterInfo *,hkContainerHeapAllocator>
+    hkPointerMap_hkbCharacter_ptr_hkbGeneratorOutput_ptr m_characterOutputs;   // 00 hkPointerMap<hkbCharacter *,hkbGeneratorOutput *,hkContainerHeapAllocator>
+    hkArray_hkbSceneCharacters_SceneCharacterInfo_ptr m_characterInfos;   // 10 hkArray<hkbSceneCharacters::SceneCharacterInfo *,hkContainerHeapAllocator>
     bool m_isPhysicsUpdated;   // 20
 };
 
@@ -134,7 +134,7 @@ struct hkbSceneCharacters
     struct SceneCharacterInfo
     {
         hkbCharacter* m_character;          // 00
-        hkbGeneratorOutput* m_output;       // 08
+        hkbGeneratorOutput* m_generatorOutput;       // 08
         hkbContext* m_context;              // 10
     };
 
@@ -167,7 +167,7 @@ void hkbGenerateUtils::generateWithSceneModifiers(hkbSceneCharacters& sceneChara
         hkbSceneCharacters::SceneCharacterInfo* info = sceneCharacters.m_characterInfos[i];
         // hkbCharacter::m_behaviorGraph
         hkbBehaviorGraph* behaviorGraph = *reinterpret_cast<hkbBehaviorGraph**>(reinterpret_cast<char*>(info->m_character) + 0x80);
-        behaviorGraph->generate(*info->m_context, *info->m_output);
+        behaviorGraph->generate(*info->m_context, *info->m_generatorOutput);
     }
 
     hkMonitorStream::getInstance().timerCommand("StapplySceneModifiers");

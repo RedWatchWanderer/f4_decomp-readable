@@ -20,14 +20,14 @@ extern "C" bool NiSphere_operator_eq(const NiSphere* self, const NiSphere* kSphe
 // @f4 0x141c02670  gamebryo/corelibs/nicollision/NiSphere.cpp:27
 // A four-float vector.  src: reasoned name
 struct Vec4 {
-    float m_fX, m_fY, m_fZ, m_fW;
+    float m_kCenter_x, m_kCenter_y, m_kCenter_z, m_fRadius;
 };
 
 // Tells whether the two vectors differ.  src: reasoned name
 bool NiSphere_operator_ne(const Vec4* a, const Vec4* kSphere)
 {
-    int nEqual = a->m_fX == kSphere->m_fX && a->m_fY == kSphere->m_fY &&
-                 a->m_fZ == kSphere->m_fZ && a->m_fW == kSphere->m_fW;
+    int nEqual = a->m_kCenter_x == kSphere->m_kCenter_x && a->m_kCenter_y == kSphere->m_kCenter_y &&
+                 a->m_kCenter_z == kSphere->m_kCenter_z && a->m_fRadius == kSphere->m_fRadius;
 
     return (uint8_t)nEqual == 0;
 }

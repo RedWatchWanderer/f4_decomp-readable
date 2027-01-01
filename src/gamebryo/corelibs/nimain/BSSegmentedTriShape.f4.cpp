@@ -8,7 +8,7 @@
 namespace ns_BSSegmentedTriShape_CreateClone {
 // src: checked FO4 clone template; target RTTI identifies BSSegmentedTriShape. Field defaults, base constructor/copy bindings and TLS category recovered independently.
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
-struct Clone;struct __declspec(align(16)) Ctor_NiTriShape_ctor{virtual ~Ctor_NiTriShape_ctor();void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;Ctor_NiTriShape_ctor();void NiTriShape_CopyMembers(Ctor_NiTriShape_ctor*,Clone*);};struct Ctor_BSGeometrySegmentData_ctor{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;Ctor_BSGeometrySegmentData_ctor();void BSGeometrySegmentData_CopyMembers(Ctor_BSGeometrySegmentData_ctor*,Clone*);};struct BSSegmentedTriShape:Ctor_NiTriShape_ctor{Ctor_BSGeometrySegmentData_ctor member;BSSegmentedTriShape(){}virtual ~BSSegmentedTriShape();BSSegmentedTriShape* CreateClone(Clone&);};
+struct Clone;struct __declspec(align(16)) Ctor_NiTriShape_ctor{virtual ~Ctor_NiTriShape_ctor();void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;Ctor_NiTriShape_ctor();void NiTriShape_CopyMembers(Ctor_NiTriShape_ctor*,Clone*);};struct Ctor_BSGeometrySegmentData_ctor{void* field0;void* field8;void* spSharedData;void* pSegments;void* pSegmentDrawData;void* field28;void* field30;void* field38;Ctor_BSGeometrySegmentData_ctor();void BSGeometrySegmentData_CopyMembers(Ctor_BSGeometrySegmentData_ctor*,Clone*);};struct BSSegmentedTriShape:Ctor_NiTriShape_ctor{Ctor_BSGeometrySegmentData_ctor member;BSSegmentedTriShape(){}virtual ~BSSegmentedTriShape();BSSegmentedTriShape* CreateClone(Clone&);};
 BSSegmentedTriShape* BSSegmentedTriShape::CreateClone(Clone& kCloning){Tag tag(0x3b);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(BSSegmentedTriShape),16,true);BSSegmentedTriShape* result=memory?new(memory)BSSegmentedTriShape:0;NiTriShape_CopyMembers(result,&kCloning);result->member.BSGeometrySegmentData_CopyMembers(&result->member,&kCloning);return result;}
 }   // namespace ns_BSSegmentedTriShape_CreateClone
 
@@ -213,17 +213,17 @@ class BSSegmentedTriShape : public NiAVObject
 public:
     virtual void OnVisible(NiCullingProcess& kCuller);
 
-    uint32_t uiCount178;        // 0x178
+    uint32_t SegmentData_uiNumDraws;        // 0x178
     char pad17c[0x184 - 0x17c];
-    uint32_t uiCount184;        // 0x184
+    uint32_t SegmentData_uiTotalNumPrimitives;        // 0x184
     char pad188[0x18d - 0x188];
-    bool bFlag18d;              // 0x18d
+    bool SegmentData_bIgnoreSegments;              // 0x18d
 };
 
 // src: PC_PDB_2019 0x141bc5320
 void BSSegmentedTriShape::OnVisible(NiCullingProcess& kCuller)
 {
     ScopedMemoryContext scope(0x3f);
-    if ((bFlag18d && uiCount184 > 0) || uiCount178 > 0)
+    if ((SegmentData_bIgnoreSegments && SegmentData_uiTotalNumPrimitives > 0) || SegmentData_uiNumDraws > 0)
         NiAVObject::OnVisible(kCuller);
 }

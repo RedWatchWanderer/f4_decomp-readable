@@ -163,9 +163,9 @@ template <class T, class Policy> class BSTSmartPointer { T* ptr; };
 class FindEffectKeywordOnTargetFunctor : public MagicItemFindKeywordFunctor {
 public:
     explicit FindEffectKeywordOnTargetFunctor(const BGSKeyword* keyword)
-        : MagicItemFindKeywordFunctor(keyword), magicItem(0) {}
+        : MagicItemFindKeywordFunctor(keyword), pSpell(0) {}
     BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& activeEffect);
-    MagicItem* magicItem;
+    MagicItem* pSpell;
 };
 
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
@@ -208,7 +208,7 @@ bool MagicTarget::HasEffectWithKeyword(const BGSKeyword* apKeyword, MagicItem** 
     if (list)
         list->ForEach(checkKeyword);
     if (apSpellOUT)
-        *apSpellOUT = checkKeyword.magicItem;
+        *apSpellOUT = checkKeyword.pSpell;
     return checkKeyword.result.index < UINT32_MAX;
 }
 }   // namespace ns_MagicTarget_HasEffectWithKeyword
@@ -314,8 +314,8 @@ struct ActiveEffectList {
 
 class MagicTarget;
 struct UpdateTargetFunctor {
-    float* pfSecondsElapsed;
-    BSScrapArray<ActiveEffect*>* pRemoveEffects;
+    float* afSecondsElapsed;
+    BSScrapArray<ActiveEffect*>* removeeffectA;
 };
 extern int MagicTarget_lambda_52cab948_operator_call(UpdateTargetFunctor* self, ActiveEffect** arpEffect) throw();
 
@@ -528,9 +528,9 @@ class Unknown_DoneEffectGatherFunctor : public Unknown_EffectGatherFunctor {
 };
 
 // Gathers the active effects of one spell.  src: PC_PDB_2019 (StartSpellHelpers::SpellEffectGatherFunctor)
-class Unknown_SpellEffectGatherFunctor : public Unknown_EffectGatherFunctor {
+class StartSpellHelpers_SpellEffectGatherFunctor : public Unknown_EffectGatherFunctor {
 public:
-    explicit Unknown_SpellEffectGatherFunctor(MagicItem* apSpell) { pSpell = apSpell; }
+    explicit StartSpellHelpers_SpellEffectGatherFunctor(MagicItem* apSpell) { pSpell = apSpell; }
 
     MagicItem* pSpell;
 };
@@ -693,7 +693,7 @@ public:
     uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint16_t sInGameFormFlags;
-    uint8_t formType;
+    uint8_t cFormType;
     uint8_t unk1b;
     uint32_t unk1c;
     uint64_t unk020;
@@ -704,7 +704,7 @@ public:
     uint64_t unk048;
     uint64_t unk050;
     uint64_t unk058;
-    uint64_t unk060;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk070;
     uint64_t unk078;
@@ -715,7 +715,7 @@ public:
     uint64_t unk0a0;
     uint64_t unk0a8;
     uint64_t unk0b0;
-    TESObjectCELL* parentCell;
+    TESObjectCELL* pParentCell;
     uint64_t unk0c0;
     uint64_t unk0c8;
     uint64_t unk0d0;
@@ -890,9 +890,9 @@ void MagicTarget::StartSpell(MagicItem* apSpell)
 {
     Unknown_Ref* ptargetREFR = GetTargetStatsObject();
     if (ptargetREFR) {
-        Unknown_Ref* pActor = ptargetREFR->formType == 0x41 ? ptargetREFR : nullptr;
-        if ((!pActor || pActor->currentProcess) && ptargetREFR->Get3D() && ptargetREFR->parentCell && ptargetREFR->parentCell->Get3D()) {
-            Unknown_SpellEffectGatherFunctor gatherSpellEffects(apSpell);
+        Unknown_Ref* pActor = ptargetREFR->cFormType == 0x41 ? ptargetREFR : nullptr;
+        if ((!pActor || pActor->currentProcess) && ptargetREFR->Get3D() && ptargetREFR->pParentCell && ptargetREFR->pParentCell->Get3D()) {
+            StartSpellHelpers_SpellEffectGatherFunctor gatherSpellEffects(apSpell);
             ActiveEffectList* pList = GetActiveEffectList();
             if (pList) {
                 ++pList->ucIterating;
@@ -957,14 +957,14 @@ class ActiveEffect
 public:
     virtual ~ActiveEffect();
 
-    void IncRef() { _InterlockedIncrement(&iRefCount); }
+    void IncRef() { _InterlockedIncrement(&uiRefCount); }
     void DecRef()
     {
-        if (!_InterlockedDecrement(&iRefCount))
+        if (!_InterlockedDecrement(&uiRefCount))
             delete this;
     }
 
-    volatile long iRefCount;     // 0x08
+    volatile long uiRefCount;     // 0x08
     char cPad0C[0x8C - 0x0C];
     unsigned short usUniqueID;   // 0x8C
 };
@@ -1011,7 +1011,7 @@ public:
         BSContainer::ForEachResult eResult = BSContainer::kContinue;
         if (arspEffect.pPtr && arspEffect.pPtr->usUniqueID == usID)
         {
-            spEffect = arspEffect;
+            spFoundEffect = arspEffect;
             eResult = BSContainer::kStop;
         }
         return eResult;
@@ -1020,7 +1020,7 @@ public:
     explicit FindActiveEffectByIDFunctor(unsigned short ausID) : usID(ausID) {}
 
     unsigned short usID;
-    BSTSmartPointer<ActiveEffect> spEffect;
+    BSTSmartPointer<ActiveEffect> spFoundEffect;
 };
 
 
@@ -1083,7 +1083,7 @@ ActiveEffect* MagicTarget::FindActiveEffectByID(unsigned short ausID)
         pList->ForEach(findEffect);
         --pList->ucIterating;
     }
-    return findEffect.spEffect.pPtr;
+    return findEffect.spFoundEffect.pPtr;
 }
 }   // namespace ns_MagicTarget_FindActiveEffectByID
 
@@ -1171,7 +1171,7 @@ public:
     virtual BGSKeyword* GetDefaultKeyword() const;
     template<class Functor> void ForEachKeyword(Functor& functor) const;
     unsigned __int64 unknown008;
-    BGSKeyword** pKeywords;
+    BGSKeyword** pKeywordsA;
     unsigned int uiNumKeywords;
     unsigned int unknown01c;
     unsigned __int64 unknown020;
@@ -1202,7 +1202,7 @@ public:
     unsigned __int64 unknown0b8;
     unsigned __int64 unknown0c0;
     unsigned __int64 unknown0c8;
-    EffectArchetypes::ArchetypeID unknown0d0;
+    EffectArchetypes::ArchetypeID data_eArchetype;
     unsigned int unknown0d4;
     unsigned __int64 data_pPrimaryAV;
     unsigned __int64 data_pProjectileBase;
@@ -1408,7 +1408,7 @@ public:
     unsigned __int64 unknown048;
     unsigned __int64 unknown050;
     unsigned __int64 unknown058;
-    unsigned __int64 unknown060;
+    unsigned __int64 mLock;
     unsigned __int64 pSinksA_pBuffer;
     unsigned __int64 unknown070;
     unsigned __int64 unknown078;
@@ -1534,7 +1534,7 @@ public:
     unsigned __int64 HitEffectController_pEffect;
     unsigned __int64 unknown020;
     unsigned __int64 unknown028;
-    unsigned __int64 unknown030;
+    unsigned __int64 PersistentSound;
     unsigned __int64 unknown038;
     unsigned __int64 spSourceNode_m_pObject;
     const MagicItem* pSpell;
@@ -1655,7 +1655,7 @@ public:
 template<class Functor> inline void BGSKeywordForm::ForEachKeyword(Functor& functor) const
 {
     for (unsigned int i = 0; i < uiNumKeywords; ++i) {
-        BGSKeyword* pKeyword = pKeywords[i];
+        BGSKeyword* pKeyword = pKeywordsA[i];
         if (pKeyword && pKeyword->IsType((BGSKeyword::KeywordType)0x12))
             functor(pKeyword);
     }
@@ -1667,17 +1667,17 @@ template<class Functor> inline void BGSKeywordForm::ForEachKeyword(Functor& func
 namespace {
     struct HasSameUsageEffect {
         // Q14: stand-in for the functor's own body (same unit), reading what the real one reads
-        HasSameUsageEffect(EffectItem* apEntry) : entry(apEntry), found() { }
+        HasSameUsageEffect(EffectItem* apEntry) : pUsage(apEntry), spFoundEffect() { }
         BSContainer::ForEachResult operator()(const ActiveEffectPtr& arEffect)
         {
-            if (arEffect && arEffect->pEffect == entry) {
-                found = arEffect;
+            if (arEffect && arEffect->pEffect == pUsage) {
+                spFoundEffect = arEffect;
                 return BSContainer::FOREACH_STOP;
             }
             return BSContainer::FOREACH_CONTINUE;
         }
-        EffectItem* entry;
-        ActiveEffectPtr found;
+        EffectItem* pUsage;
+        ActiveEffectPtr spFoundEffect;
     };
     struct ResetElapsedTimeMatchingEffects {
         const MagicTarget::AddTargetData* pData;
@@ -1739,9 +1739,9 @@ bool MagicTarget::CheckAddEffect(const AddTargetData& arData)
             ++pList->ucIterating;
             pList->ForEach(visitor);
             --pList->ucIterating;
-            if (visitor.found) {
-                visitor.found->fMagnitude = visitor.found->GetMagnitude() + CalcEffectiveMagnitude(arData.pEffectItem);
-                visitor.found->fElapsedSeconds = 0.0f;
+            if (visitor.spFoundEffect) {
+                visitor.spFoundEffect->fMagnitude = visitor.spFoundEffect->GetMagnitude() + CalcEffectiveMagnitude(arData.pEffectItem);
+                visitor.spFoundEffect->fElapsedSeconds = 0.0f;
                 bResult = true;
                 goto done;
             }
@@ -1760,7 +1760,7 @@ bool MagicTarget::CheckAddEffect(const AddTargetData& arData)
         }
     }
 
-    bool bDispel = arData.pEffectItem ? !EffectArchetypes::IsFlagSet(arData.pEffectItem->pEffectSetting->unknown0d0, 0x10) : false;
+    bool bDispel = arData.pEffectItem ? !EffectArchetypes::IsFlagSet(arData.pEffectItem->pEffectSetting->data_eArchetype, 0x10) : false;
 
     bool bWorn;
     if (arData.pSource && arData.pEffectItem && espellType == ::MagicSystem::ENCHANTMENT && arData.pEffectItem->Check0f0() && arData.pEffectItem->Check0f4() && (arData.pSource->cFormType == NPC__ID || GetTargetStatsObject()->WearingObject(arData.pSource, 0)))
@@ -1791,7 +1791,7 @@ bool MagicTarget::CheckAddEffect(const AddTargetData& arData)
         goto fail;
 
     MagicTarget* pTarget = this;
-    if (arData.pEffectItem && EffectArchetypes::IsFlagSet(arData.pEffectItem->pEffectSetting->unknown0d0, 0x200)) {
+    if (arData.pEffectItem && EffectArchetypes::IsFlagSet(arData.pEffectItem->pEffectSetting->data_eArchetype, 0x200)) {
         if (arData.pCaster)
             pTarget = arData.pCaster;
     }

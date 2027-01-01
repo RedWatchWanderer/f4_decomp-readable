@@ -34,8 +34,8 @@ struct Mid : public Base {
 };
 
 struct LocalOp : public Mid {
-    Arr a1;
-    Arr a2;
+    Arr m_localPNTBs;
+    Arr m_localUnpackedPNTBs;
 
     // Constructs mesh operator with identifier, empty arrays, and operator name.
     // src: reasoned name
@@ -62,9 +62,9 @@ public:
 
 // A heap block of items; the top bit of capacity marks storage that must not be freed.
 struct HeapArray {
-    void* items;            // 0x00
-    uint32_t size;          // 0x08
-    uint32_t capacity;      // 0x0c
+    void* m_data;            // 0x00
+    uint32_t m_size;          // 0x08
+    uint32_t m_capacityAndFlags;      // 0x0c
 };
 
 struct hclObjectSpaceMeshMeshDeformPNTBOperator {
@@ -85,12 +85,12 @@ static inline hkMemoryAllocator* Allocator()
 
 static inline void Release(HeapArray* array, uint32_t stride)
 {
-    uint32_t capacity = array->capacity;
-    array->size = 0;
+    uint32_t capacity = array->m_capacityAndFlags;
+    array->m_size = 0;
     if ((int)capacity >= 0)
-        Allocator()->bufFree(array->items, (capacity & 0x3fffffff) * stride);
-    array->items = 0;
-    array->capacity = 0x80000000;
+        Allocator()->bufFree(array->m_data, (capacity & 0x3fffffff) * stride);
+    array->m_data = 0;
+    array->m_capacityAndFlags = 0x80000000;
 }
 
 void hclObjectSpaceMeshMeshDeformPNTBOperator_dtor(hclObjectSpaceMeshMeshDeformPNTBOperator* self)
@@ -130,8 +130,8 @@ struct Member50_Object
 struct Object
 {
 	char pad00[0x20];
-	unsigned int u20;
-	unsigned int u24;
+	unsigned int m_inputBufferIdx;
+	unsigned int m_outputBufferIdx;
 	char pad28[0x28];
 	Member50_Object k50;
 };
@@ -142,12 +142,12 @@ void hclObjectSpaceDeformer_flagVerticesWritten(void*, unsigned __int64, unsigne
 
 void hclObjectSpaceMeshMeshDeformPNTBOperator_getBufferUsage(Object* apThis, unsigned __int64 auiArg1)
 {
-	hclBufferUsageTracker_flagTrianglesRead(auiArg1, apThis->u20);
-	hclBufferUsageTracker_flagAllVerticesRead(auiArg1, apThis->u20, 0);
-	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k50, auiArg1, apThis->u24, 0);
-	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k50, auiArg1, apThis->u24, 1);
-	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k50, auiArg1, apThis->u24, 2);
-	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k50, auiArg1, apThis->u24, 3);
+	hclBufferUsageTracker_flagTrianglesRead(auiArg1, apThis->m_inputBufferIdx);
+	hclBufferUsageTracker_flagAllVerticesRead(auiArg1, apThis->m_inputBufferIdx, 0);
+	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k50, auiArg1, apThis->m_outputBufferIdx, 0);
+	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k50, auiArg1, apThis->m_outputBufferIdx, 1);
+	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k50, auiArg1, apThis->m_outputBufferIdx, 2);
+	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k50, auiArg1, apThis->m_outputBufferIdx, 3);
 }
 
 // @f4 0x141eba930  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPNTBOperatorCpu.cpp:46

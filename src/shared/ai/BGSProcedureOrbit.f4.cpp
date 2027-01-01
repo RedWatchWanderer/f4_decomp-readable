@@ -31,27 +31,27 @@ template <class T, class RM>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer()
     {
-        T* p = pObject;
+        T* p = pPtr;
         if (p && _InterlockedDecrement(&p->uiRefCount) == 0)
             delete p;
     }
     BSTSmartPointer& operator=(const BSTSmartPointer& aRhs)
     {
-        T* pNew = aRhs.pObject;
-        T* pOld = pObject;
+        T* pNew = aRhs.pPtr;
+        T* pOld = pPtr;
         if (pNew != pOld) {
             if (pNew)
                 _InterlockedIncrement(&pNew->uiRefCount);
-            pObject = pNew;
+            pPtr = pNew;
             if (pOld && _InterlockedDecrement(&pOld->uiRefCount) == 0)
                 delete pOld;
         }
         return *this;
     }
-    T* pObject;
+    T* pPtr;
 };
 
 // Actor::GetCurrentPathingSolution; not bound in the symbol map.
@@ -64,7 +64,7 @@ public:
     Actor* GetActor();
     void* pUnknown00;
     void* pUnknown08;
-    TESForm* pUnknown10;
+    TESForm* pForm;
     void* pUnknown18;
     bool GetSkipPathRestore() const { return ((usFlags >> 5) & 1) != 0; }
     unsigned short usFlags;  // +20, bit 5 skips the path restore
@@ -158,7 +158,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    UnkList unk08;
+    UnkList Parameters;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

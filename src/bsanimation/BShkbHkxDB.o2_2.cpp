@@ -12,30 +12,30 @@
 
 // @f4 0x1414ae0b0  bscore/bstintrusiverbtree.h:349
 struct TreeKey {
-    uint64_t high;
-    uint64_t low;
+    uint64_t KeyHigh;
+    uint64_t KeyLow;
 };
 
 inline bool operator<(const TreeKey& x, const TreeKey& y)
 {
-    bool sameHigh = x.high == y.high;
-    bool lowLess = x.low < y.low;
-    bool highLess = x.high < y.high;
+    bool sameHigh = x.KeyHigh == y.KeyHigh;
+    bool lowLess = x.KeyLow < y.KeyLow;
+    bool highLess = x.KeyHigh < y.KeyHigh;
     return sameHigh & lowLess | highLess;
 }
 
 inline bool operator>(const TreeKey& x, const TreeKey& y)
 {
-    bool sameHigh = x.high == y.high;
-    bool lowMore = x.low > y.low;
-    bool highMore = x.high > y.high;
+    bool sameHigh = x.KeyHigh == y.KeyHigh;
+    bool lowMore = x.KeyLow > y.KeyLow;
+    bool highMore = x.KeyHigh > y.KeyHigh;
     return sameHigh & lowMore | highMore;
 }
 
 struct TreeNode {
     TreeKey key;      // +0x00
-    TreeNode* left;   // +0x10
-    TreeNode* right;  // +0x18
+    TreeNode* pLeft;   // +0x10
+    TreeNode* pRight;  // +0x18
 };
 
 extern TreeKey BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData;
@@ -51,8 +51,8 @@ TreeNode* BSTIntrusiveRBTree_Search_BSAnimationDBData(TreeNode* apTreeRoot, cons
     KeyRef kbest(&BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData);
     while (apTreeRoot) {
         const TreeKey& key = *arKey;
-        bool sameHigh = kbest.key->high == key.high;
-        bool sameLow = kbest.key->low == key.low;
+        bool sameHigh = kbest.key->KeyHigh == key.KeyHigh;
+        bool sameLow = kbest.key->KeyLow == key.KeyLow;
         if (sameHigh & sameLow)
             break;
         const KeyRef& ref = apTreeRoot ? KeyRef(&apTreeRoot->key) : KeyRef(&BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData);
@@ -61,9 +61,9 @@ TreeNode* BSTIntrusiveRBTree_Search_BSAnimationDBData(TreeNode* apTreeRoot, cons
             kbest = ref;
         }
         if (key < *ref.key)
-            apTreeRoot = apTreeRoot->left;
+            apTreeRoot = apTreeRoot->pLeft;
         else if (key > *ref.key)
-            apTreeRoot = apTreeRoot->right;
+            apTreeRoot = apTreeRoot->pRight;
     }
     return pbestNode;
 }
@@ -79,8 +79,8 @@ struct HashKey
 struct HashTable
 {
     void* unk00;            // 00
-    HashKey** entries;      // 08
-    unsigned int capacity;  // 10
+    HashKey** ppTable;      // 08
+    unsigned int TableSize;  // 10
 };
 
 static unsigned long long CombineKey(const HashKey* key)
@@ -90,12 +90,12 @@ static unsigned long long CombineKey(const HashKey* key)
 
 HashKey** BSResource_REntryCache_Search_BSAnimationDBData(HashTable* table, const HashKey* arID, HashKey* apTombstone)
 {
-    unsigned int toexamine = table->capacity;
+    unsigned int toexamine = table->TableSize;
     unsigned int mask = toexamine - 1;
     HashKey** result = 0;
     unsigned int index = arID->low & mask;
     do {
-        HashKey** slot = &table->entries[index];
+        HashKey** slot = &table->ppTable[index];
         HashKey* entry = *slot;
         if (entry == 0) {
             if (result == 0) {
@@ -123,34 +123,34 @@ HashKey** BSResource_REntryCache_Search_BSAnimationDBData(HashTable* table, cons
 
 // @f4 0x1414ae2b0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB_2 {
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSAnimationDBData(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSAnimationDBData(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSAnimationDBData(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -162,7 +162,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -179,18 +179,18 @@ extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBST
 extern void BSTScatterTableBase_Rehash_BSAnimationDBData(void* self);
 
 // The owning object: it keeps a list handle at 0x318.
-struct Object {
+struct BSTScatterTableBase {
     uint8_t unknown[0x318];
-    void* list;
+    void* pTable;
 };
 
-void BSTScatterTableBase_SetAtImpl_BSAnimationDBData(Object* self, void** aKey, void* aValue)
+void BSTScatterTableBase_SetAtImpl_BSAnimationDBData(BSTScatterTableBase* self, void** aKey, void* aValue)
 {
     uint32_t scratch;
     BSCRC32_GenerateCRC_uint64(&scratch, *aKey, false);
     uint32_t value = scratch;
     uint8_t out;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(self, self->list, value, aKey, aValue, &out))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(self, self->pTable, value, aKey, aValue, &out))
         BSTScatterTableBase_Rehash_BSAnimationDBData(self);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB_2
@@ -203,17 +203,17 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds
 
 struct BSSafeSleep
 {
-    uint32_t retryCount;
+    uint32_t uiCounter;
 };
 
 struct CtrlValue
 {
-    volatile long raw;
+    volatile long Value;
 };
 
 struct REntryCache
 {
-    CtrlValue ctrl;
+    CtrlValue Ctrl;
 };
 
 bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSAnimationDBData(REntryCache* cache, BSSafeSleep& sleep)
@@ -221,13 +221,13 @@ bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSAnimationDBData(REntryC
     CtrlValue writeCtrl = { LONG_MIN };
     CtrlValue soleReaderCtrl = { 1 };
     const bool acquired =
-        _InterlockedCompareExchange(&cache->ctrl.raw, writeCtrl.raw, soleReaderCtrl.raw) == 1;
+        _InterlockedCompareExchange(&cache->Ctrl.Value, writeCtrl.Value, soleReaderCtrl.Value) == 1;
     if (!acquired)
     {
-        _InterlockedDecrement(&cache->ctrl.raw);
-        if (sleep.retryCount < 10000)
+        _InterlockedDecrement(&cache->Ctrl.Value);
+        if (sleep.uiCounter < 10000)
         {
-            ++sleep.retryCount;
+            ++sleep.uiCounter;
             Sleep(0);
         }
         else
@@ -266,7 +266,7 @@ public:
 };
 
 // src: CommonLibF4 (RE/Havok/hkArray.h); a private stand-in until include/ has the type.
-class hkArray
+class hkArrayBase_hkResource_ptr
 {
 public:
     enum
@@ -277,18 +277,18 @@ public:
 
     void hkArrayBase_hkResource_clearAndDeallocate(hkMemoryAllocator& allocator);
 
-    uint64_t* _data;
-    int32_t _size;
-    int32_t _capacityAndFlags;
+    uint64_t* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
-void hkArray::hkArrayBase_hkResource_clearAndDeallocate(hkMemoryAllocator& alloc)
+void hkArrayBase_hkResource_ptr::hkArrayBase_hkResource_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
-    _size = 0;
-    if ((_capacityAndFlags & kDontDeallocate) == 0)
-        alloc.bufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(uint64_t));
-    _data = 0;
-    _capacityAndFlags = kDontDeallocate;
+    m_size = 0;
+    if ((m_capacityAndFlags & kDontDeallocate) == 0)
+        alloc.bufFree(m_data, (m_capacityAndFlags & kCapacityMask) * sizeof(uint64_t));
+    m_data = 0;
+    m_capacityAndFlags = kDontDeallocate;
 }
 }   // namespace ns_hkArrayBase_hkResource_clearAndDeallocate
 
@@ -356,41 +356,41 @@ struct hkMemoryAllocator
 
 extern "C" char hkContainerHeapAllocator_s_alloc;
 
-struct BufferStub
+struct hkArray_hkResource_ptr
 {
-    void *data;
-    unsigned int size;
-    unsigned int capacity;
+    void *m_data;
+    unsigned int m_size;
+    unsigned int m_capacityAndFlags;
 
     // src: reasoned name - frees the block through the shared allocator and marks the buffer unallocated.
     void hkArray_hkResource_hkContainerHeapAllocator_clearAndDeallocate();
 };
 
-void BufferStub::hkArray_hkResource_hkContainerHeapAllocator_clearAndDeallocate()
+void hkArray_hkResource_ptr::hkArray_hkResource_hkContainerHeapAllocator_clearAndDeallocate()
 {
-    unsigned int cap = this->capacity;
-    this->size = 0;
+    unsigned int cap = this->m_capacityAndFlags;
+    this->m_size = 0;
 
     if ((int)cap >= 0) {
         hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(this->data, (cap & 0x3fffffff) * 8);
-        this->data = 0;
-        this->capacity = 0x80000000;
+        allocator->bufFree(this->m_data, (cap & 0x3fffffff) * 8);
+        this->m_data = 0;
+        this->m_capacityAndFlags = 0x80000000;
         return;
     }
 
-    this->data = 0;
-    this->capacity = 0x80000000;
+    this->m_data = 0;
+    this->m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArray_hkResource_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x1414ae700  bsanimation/BShkbHkxDB.cpp:179
 struct Obj {
     char m_pad_0x0[0x10];
-    void* m_value;
+    void* pStream;
 };
 
-bool* BShkbHkxDB_StreamAdaptor_isOk(Obj* self, bool* out) { out[0] = self->m_value != 0; return out; }
+bool* BShkbHkxDB_StreamAdaptor_isOk(Obj* self, bool* out) { out[0] = self->pStream != 0; return out; }
 
 // @f4 0x1414ae710  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkResource_hkContainerHeapAllocator_pushBack {
@@ -511,7 +511,7 @@ unsigned char* BShkbHkxDB_StreamAdaptor_seekTellSupported(const void* context, u
 struct BShkbHkxDB_StreamAdaptorRecord
 {
     int64_t unk00;
-    int32_t unk08;
+    int32_t uiTotalSize;
 };
 
 // The stream adaptor of BShkbHkxDB. src: RTTI (vtable)
@@ -523,7 +523,7 @@ public:
     public:
         int64_t unk00;
         int64_t unk08;
-        BShkbHkxDB_StreamAdaptorRecord *unk10;
+        BShkbHkxDB_StreamAdaptorRecord *pStream;
 
         int32_t sysGetFileSize();
     };
@@ -532,7 +532,7 @@ public:
 // Returns the record's 32-bit field.
 int32_t BShkbHkxDB::StreamAdaptor::sysGetFileSize()
 {
-    return unk10->unk08;
+    return pStream->uiTotalSize;
 }
 
 // @f4 0x1414ae7d0  bsanimation/BShkbHkxDB.cpp:174

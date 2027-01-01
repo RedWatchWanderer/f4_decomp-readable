@@ -22,8 +22,8 @@ namespace ns_BSXAudio2GameSound_SyncOpen {
 // src: checked FO4 clone template; target reference-counted object creation and assignment. Field defaults, base constructor/copy bindings and TLS category recovered independently.
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 struct Ctor_BSXAudio2DataSrc_ctor{virtual ~Ctor_BSXAudio2DataSrc_ctor();long refs;unsigned fieldC;void* f10;void* f18;void* f20;void* f28;void* f30;void* f38;void* f40;void* f48;void* f50;void* f58;void* f60;void* f68;void* f70;void* f78;void* f80;void* f88;void* f90;void* f98;void* fa0;void* fa8;void* fb0;void* fb8;void* fc0;void* fc8;void* fd0;void* fd8;Ctor_BSXAudio2DataSrc_ctor();bool BSXAudio2DataSrc_DoQueuedSyncOpen(void*);};
-struct BSXAudio2GameSound{void* f0;void* f8;void* f10;void* f18;void* f20;void* f28;void* f30;void* f38;void* f40;void* f48;void* f50;void* f58;void* f60;Ctor_BSXAudio2DataSrc_ctor* item;void* f70;void* f78;void* f80;void* f88;void* f90;unsigned flags;void BSGameSound_OpenResult(unsigned);void BSXAudio2GameSound_SyncOpen();};
-void BSXAudio2GameSound::BSXAudio2GameSound_SyncOpen(){Tag tag(0x2f);flags|=1;if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(Ctor_BSXAudio2DataSrc_ctor),0,false);Ctor_BSXAudio2DataSrc_ctor* next=memory?new(memory)Ctor_BSXAudio2DataSrc_ctor:0;Ctor_BSXAudio2DataSrc_ctor*old=item;if(next!=old){if(next)_InterlockedIncrement(&next->refs);item=next;if(old&&_InterlockedDecrement(&old->refs)==0)delete old;}BSGameSound_OpenResult(item->BSXAudio2DataSrc_DoQueuedSyncOpen(&f48));}
+struct BSXAudio2GameSound{void* f0;void* f8;void* f10;void* f18;void* f20;void* f28;void* f30;void* f38;void* f40;void* f48;void* f50;void* QueuedMessages_pHead;void* QueuedMessages_pTail;Ctor_BSXAudio2DataSrc_ctor* spSource;void* pCategory;void* pOutputModel;void* pEffectChain;void* uiLastPositionSetTime;void* f90;unsigned uiStateFlags;void BSGameSound_OpenResult(unsigned);void BSXAudio2GameSound_SyncOpen();};
+void BSXAudio2GameSound::BSXAudio2GameSound_SyncOpen(){Tag tag(0x2f);uiStateFlags|=1;if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(Ctor_BSXAudio2DataSrc_ctor),0,false);Ctor_BSXAudio2DataSrc_ctor* next=memory?new(memory)Ctor_BSXAudio2DataSrc_ctor:0;Ctor_BSXAudio2DataSrc_ctor*old=spSource;if(next!=old){if(next)_InterlockedIncrement(&next->refs);spSource=next;if(old&&_InterlockedDecrement(&old->refs)==0)delete old;}BSGameSound_OpenResult(spSource->BSXAudio2DataSrc_DoQueuedSyncOpen(&f48));}
 }   // namespace ns_BSXAudio2GameSound_SyncOpen
 
 // @f4 0x141afb020  bsaudio/xaudio2/BSXAudio2GameSound.cpp:179
@@ -38,7 +38,7 @@ public:
 };
 
 namespace BSResource {
-struct ID { unsigned file, extension, directory; };
+struct ID { unsigned uiFile, uiExt, uiDir; };
 }
 
 class BSXAudio2DataSrc {
@@ -50,10 +50,10 @@ public:
         return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
-    void AddRef() { _InterlockedIncrement(&refCount); }
-    void Release() { if (!_InterlockedDecrement(&refCount)) delete this; }
+    void AddRef() { _InterlockedIncrement(&uiRefCount); }
+    void Release() { if (!_InterlockedDecrement(&uiRefCount)) delete this; }
 private:
-    long refCount;
+    long uiRefCount;
     char data[0xe0 - 0xc];
 };
 
@@ -106,10 +106,10 @@ extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
-struct BSAudioDataSrcBase{virtual ~BSAudioDataSrcBase();long count;BSAudioDataSrcBase* BSXAudio2DataSrc_ctor();bool BSXAudio2DataSrc_InitWithExternalData(void*);};
-struct ExternalIOInterface{virtual void Slot0();virtual int Request(void*,void**);};struct Manager{char fields[0x1d8];ExternalIOInterface* loader;};Manager* BSAudioManager_QInstance();
-struct BSXAudio2GameSound{char fields[0x48];char path[0x20];BSAudioDataSrcBase* entry;void BSGameSound_OpenResult(bool);void BSXAudio2GameSound_HandleExternalOpen();};
-void BSXAudio2GameSound::BSXAudio2GameSound_HandleExternalOpen(){Context context(0x2f);bool breturn=false;void* ppayload=0;Manager* manager=BSAudioManager_QInstance();if(manager->loader&&manager->loader->Request(path,&ppayload)==0){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);BSAudioDataSrcBase* created=0;BSAudioDataSrcBase* memory=(BSAudioDataSrcBase*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0xe0,0,false);if(memory)created=memory->BSXAudio2DataSrc_ctor();BSAudioDataSrcBase* old=entry;if(created!=old){if(created)_InterlockedIncrement(&created->count);entry=created;if(old&&!_InterlockedDecrement(&old->count))delete old;}breturn=entry->BSXAudio2DataSrc_InitWithExternalData(ppayload);}BSGameSound_OpenResult(breturn);}
+struct BSAudioDataSrcBase{virtual ~BSAudioDataSrcBase();long uiRefCount;BSAudioDataSrcBase* BSXAudio2DataSrc_ctor();bool BSXAudio2DataSrc_InitWithExternalData(void*);};
+struct ExternalIOInterface{virtual void Slot0();virtual int Request(void*,void**);};struct Manager{char fields[0x1d8];ExternalIOInterface* InitSettings_pExtIOInterface;};Manager* BSAudioManager_QInstance();
+struct BSXAudio2GameSound{char fields[0x48];char path[0x20];BSAudioDataSrcBase* spSource;void BSGameSound_OpenResult(bool);void BSXAudio2GameSound_HandleExternalOpen();};
+void BSXAudio2GameSound::BSXAudio2GameSound_HandleExternalOpen(){Context context(0x2f);bool breturn=false;void* ppayload=0;Manager* manager=BSAudioManager_QInstance();if(manager->InitSettings_pExtIOInterface&&manager->InitSettings_pExtIOInterface->Request(path,&ppayload)==0){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);BSAudioDataSrcBase* created=0;BSAudioDataSrcBase* memory=(BSAudioDataSrcBase*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0xe0,0,false);if(memory)created=memory->BSXAudio2DataSrc_ctor();BSAudioDataSrcBase* old=spSource;if(created!=old){if(created)_InterlockedIncrement(&created->uiRefCount);spSource=created;if(old&&!_InterlockedDecrement(&old->uiRefCount))delete old;}breturn=spSource->BSXAudio2DataSrc_InitWithExternalData(ppayload);}BSGameSound_OpenResult(breturn);}
 }   // namespace ns_BSXAudio2GameSound_HandleExternalOpen
 
 // @f4 0x141afb310  bsaudio/xaudio2/BSXAudio2GameSound.cpp:256
@@ -175,7 +175,7 @@ struct X3DAUDIO_EMITTER {
 class BSXAudio2Audio {
 public:
   char outputState[16];
-  unsigned uiChannelCount;
+  unsigned uiOutputChannels;
 };
 extern BSXAudio2Audio *BSXAudio2GameSound_pAudioImplementation;
 // The monitor array is passed by address in the third argument.
@@ -244,7 +244,7 @@ public:
 bool BSXAudio2GameSound::Prepare() {
   MemoryContext scope(47);
   DSPSettings.SrcChannelCount = spSource->Format.nChannels;
-  DSPSettings.DstChannelCount = BSXAudio2GameSound_pAudioImplementation->uiChannelCount;
+  DSPSettings.DstChannelCount = BSXAudio2GameSound_pAudioImplementation->uiOutputChannels;
   DSPSettings.pMatrixCoefficients =
       new MatrixCoefficient[DSPSettings.SrcChannelCount * DSPSettings.DstChannelCount];
   Emitter.ChannelCount = DSPSettings.SrcChannelCount;
@@ -356,11 +356,11 @@ public:
         T* pHeap;
         T Local[N];
     };
-    uint32_t uiSize;
+    uint32_t iSize;
 
     T* GetData() { return (uiCapacity & 0x80000000) ? Local : pHeap; }
-    T* begin() { return !uiSize ? 0 : GetData(); }
-    T* end() { return !uiSize ? 0 : GetData() + uiSize; }
+    T* begin() { return !iSize ? 0 : GetData(); }
+    T* end() { return !iSize ? 0 : GetData() + iSize; }
 };
 
 
@@ -368,7 +368,7 @@ struct WaveData
 {
     void* pVTable;
     uint32_t uiRefCount;
-    uint32_t uiStateFlags;
+    uint32_t uiFlags;
     uint8_t pad10[0x10];
     tWAVEFORMATEX Format;
 };
@@ -386,7 +386,7 @@ public:
     float BackupPosition[3];
     uint32_t File[4];
     void* QueuedMessages[2];
-    WaveData* pSource;
+    WaveData* spSource;
     const BSISoundCategory* pCategory;
     BSISoundOutputModel* pOutputModel;
     const BSIAudioEffectChain* pEffectChain;
@@ -479,7 +479,7 @@ void BSXAudio2GameSound::OutputModelChangedImpl()
     if (pOutputModel)
     {
         float levelA = pOutputModel->DoGetReverbSendLevel();
-        BSXAudio2GameSound_pAudioImplementation->SetReverbSendOnVoice(pSourceVoice, pSource->Format.nChannels, levelA, ucReverbIndex, QNoFilter());
+        BSXAudio2GameSound_pAudioImplementation->SetReverbSendOnVoice(pSourceVoice, spSource->Format.nChannels, levelA, ucReverbIndex, QNoFilter());
         for (BSAudioMonitor::Request* it = MonitorsA.begin(), *e = MonitorsA.end(); it != e; ++it)
         {
             uint32_t uiID = it->usID;
@@ -526,14 +526,14 @@ public:
         const T& operator*() const { return *item; }
     };
 
-    BSTObjectArena() : head(nullptr), insertLink(&head), tail(nullptr), spare(nullptr),
-                       writeCursor(nullptr), readCursor(nullptr), count(0)
+    BSTObjectArena() : pHead(nullptr), ppTail(&pHead), tail(nullptr), pAvail(nullptr),
+                       pCurrAddPos(nullptr), pCurrHeadPos(nullptr), Size(0)
     {}
     ~BSTObjectArena();
 
     Iterator end() const
     {
-        T* item = writeCursor;
+        T* item = pCurrAddPos;
         if (tail && item >= tail->items + PageSize && tail->next) {
             item = tail->next->items;
         }
@@ -542,19 +542,19 @@ public:
 
     Iterator begin() const
     {
-        return readCursor == writeCursor ? end() : Iterator(head ? readCursor : nullptr, head);
+        return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? pCurrHeadPos : nullptr, pHead);
     }
 
-    uint32_t size() const { return count; }
+    uint32_t size() const { return Size; }
 
 private:
-    Page* head;
-    Page** insertLink;
+    Page* pHead;
+    Page** ppTail;
     Page* tail;
-    Page* spare;
-    T* writeCursor;
-    T* readCursor;
-    uint32_t count;
+    Page* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 };
 
 class BSISoundOutputModel {
@@ -612,7 +612,7 @@ class BSXAudio2GameSound : public BSGameSound {
 private:
     virtual void RecalcAttenuationCurveImpl();
     unsigned char emitterData[0x10c];
-    float maxAttenuationDistance;
+    float Emitter_CurveDistanceScaler;
 };
 
 // src: PC_PDB_2019 0x141afd390
@@ -624,7 +624,7 @@ void BSXAudio2GameSound::RecalcAttenuationCurveImpl()
         BSISoundOutputModel::AttenuationCurve attenCurve;
         attenuation->GetAttenCurve(attenCurve);
         const float maxDistance = attenuation->GetMaxDistance();
-        maxAttenuationDistance = maxDistance;
+        Emitter_CurveDistanceScaler = maxDistance;
         attenuationPointCount = attenCurve.size();
 
         uint32_t index = 0;
@@ -737,7 +737,7 @@ struct BSIAudioEffectChain {
   virtual void ForEachEffectImpl(EffectVisitor &) const = 0;
 };
 struct ScrapBuffer {
-  XAUDIO2_EFFECT_DESCRIPTOR *data;
+  XAUDIO2_EFFECT_DESCRIPTOR *pPtr;
   void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t, unsigned);
   void MemoryManager_AutoScrapBuffer_dtor();
   ScrapBuffer(size_t bytes, unsigned align) { MemoryManager_AutoScrapBuffer_ctor_uint64(bytes, align); }
@@ -776,7 +776,7 @@ void BSXAudio2GameSound::DoApplyEffectChain() {
     if (effectA.count) {
       unsigned channels = spSource->channels;
       ScrapBuffer buf(effectA.count * sizeof(XAUDIO2_EFFECT_DESCRIPTOR), 8);
-      XAUDIO2_EFFECT_DESCRIPTOR *effects = buf.data;
+      XAUDIO2_EFFECT_DESCRIPTOR *effects = buf.pPtr;
       unsigned count = 0;
       for (IUnknown *effect : effectA) {
         effects[count].pEffect = effect;

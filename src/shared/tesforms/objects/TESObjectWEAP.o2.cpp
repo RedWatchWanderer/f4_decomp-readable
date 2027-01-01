@@ -46,20 +46,20 @@ struct ContainedItem {
     NiRefObject ref;
 };
 
-struct ItemContainer {
+struct BSTArray_NiPointer_Projectile_BSScrapArrayAllocator {
     uint8_t field_000[8];
-    ContainedItem** items;
+    ContainedItem** pBuffer;
     uint8_t field_010[8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
-void BSScrapArrayAllocator_Deallocate(ItemContainer* container);
+void BSScrapArrayAllocator_Deallocate(BSTArray_NiPointer_Projectile_BSScrapArrayAllocator* container);
 
-void BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear(ItemContainer* container, bool abFreeMemory) {
-    if (container->items != nullptr) {
-        if (container->count != 0) {
-            ContainedItem** item = container->items;
-            for (uint64_t remaining = container->count; remaining != 0; --remaining, ++item) {
+void BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear(BSTArray_NiPointer_Projectile_BSScrapArrayAllocator* container, bool abFreeMemory) {
+    if (container->pBuffer != nullptr) {
+        if (container->iSize != 0) {
+            ContainedItem** item = container->pBuffer;
+            for (uint64_t remaining = container->iSize; remaining != 0; --remaining, ++item) {
                 ContainedItem* contained = *item;
                 if (contained != nullptr) {
                     NiRefObject* ref = &contained->ref;
@@ -73,30 +73,30 @@ void BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear(ItemContainer* co
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(container);
         }
-        container->count = 0;
+        container->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear
 
 // @f4 0x140359370  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPoint2_BSScrapArrayAllocator_Clear {
-struct ScrapBuffer14035 {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_NiPoint2_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t pad14;
-    uint32_t size;
+    uint32_t iSize;
 };
 
-extern void BSScrapArrayAllocator_Deallocate(ScrapBuffer14035* buffer);
+extern void BSScrapArrayAllocator_Deallocate(BSTArray_NiPoint2_BSScrapArrayAllocator* buffer);
 
 // src: reasoned name (empties the buffer, optionally releasing its storage)
-void BSTArray_NiPoint2_BSScrapArrayAllocator_Clear(ScrapBuffer14035* buffer, bool abFreeMemory)
+void BSTArray_NiPoint2_BSScrapArrayAllocator_Clear(BSTArray_NiPoint2_BSScrapArrayAllocator* buffer, bool abFreeMemory)
 {
-    if (buffer->data) {
+    if (buffer->pBuffer) {
         if (abFreeMemory)
             BSScrapArrayAllocator_Deallocate(buffer);
-        buffer->size = 0;
+        buffer->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_NiPoint2_BSScrapArrayAllocator_Clear
@@ -170,13 +170,13 @@ struct Elem {
     NiRef ref;
 };
 struct Container {
-    uint64_t unk00;
-    Elem** items;
+    uint64_t pScrapHeap;
+    Elem** pBuffer;
     void BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_DestructItems(uint32_t startIdx, uint32_t count);
 };
 
 void Container::BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_DestructItems(uint32_t startIdx, uint32_t count) {
-    Elem** p = items + startIdx;
+    Elem** p = pBuffer + startIdx;
     for (uint32_t i = 0; i < count; ++i) {
         Elem* obj = p[i];
         if (obj) {
@@ -364,13 +364,13 @@ public:
     TESFile* GetDescriptionOwnerFile();   // GetDescriptionOwnerFile (src: CommonLibF4 TESForms.h, slot 0x18)
 
     unsigned char unknown020[0x2B8];
-    TESObjectWEAP* weaponTemplate;
+    TESObjectWEAP* pTemplate;
 };
 
 TESFile* TESObjectWEAP::GetDescriptionOwnerFile()
 {
-    if (weaponTemplate)
-        return weaponTemplate->GetFile(-1);
+    if (pTemplate)
+        return pTemplate->GetFile(-1);
     return GetFile(-1);
 }
 }   // namespace ns_TESObjectWEAP_GetDescriptionOwnerFile
@@ -413,13 +413,13 @@ struct Member {
 // The part's value at +0x14.  src: reasoned name
 struct RangedData {
     char unknown000[0x14];
-    float value;
+    float fFiringRumbleDuration;
 };
 
 // An object with an optional part at +0x230.  src: reasoned name
 struct TESObjectWEAP {
     char unknown000[0x230];
-    RangedData* part;
+    RangedData* WeaponData_pRangedData;
 
     float TESObjectWEAP_GetFiringRumbleDuration() const;
 };
@@ -427,7 +427,7 @@ struct TESObjectWEAP {
 // The part's value, or the default when there is no part.
 float TESObjectWEAP::TESObjectWEAP_GetFiringRumbleDuration() const
 {
-    return part ? part->value : 0.33000001311302185f;
+    return WeaponData_pRangedData ? WeaponData_pRangedData->fFiringRumbleDuration : 0.33000001311302185f;
 }
 }   // namespace ns_TESObjectWEAP_GetFiringRumbleDuration
 
@@ -441,13 +441,13 @@ struct Member {
 // The part's value at +0xc.  src: reasoned name
 struct RangedData {
     char unknown000[0xc];
-    float value;
+    float fFiringRumbleLeftMotorStrength;
 };
 
 // An object with an optional part at +0x230.  src: reasoned name
 struct TESObjectWEAP {
     char unknown000[0x230];
-    RangedData* part;
+    RangedData* WeaponData_pRangedData;
 
     float TESObjectWEAP_GetFiringRumbleLeftMotorStrength() const;
 };
@@ -455,7 +455,7 @@ struct TESObjectWEAP {
 // The part's value, or the default when there is no part.
 float TESObjectWEAP::TESObjectWEAP_GetFiringRumbleLeftMotorStrength() const
 {
-    return part ? part->value : 0.5f;
+    return WeaponData_pRangedData ? WeaponData_pRangedData->fFiringRumbleLeftMotorStrength : 0.5f;
 }
 }   // namespace ns_TESObjectWEAP_GetFiringRumbleLeftMotorStrength
 
@@ -480,13 +480,13 @@ struct Member {
 // The part's value at +0x10.  src: reasoned name
 struct RangedData {
     char unknown000[0x10];
-    float value;
+    float fFiringRumbleRightMotorStrength;
 };
 
 // An object with an optional part at +0x230.  src: reasoned name
 struct TESObjectWEAP {
     char unknown000[0x230];
-    RangedData* part;
+    RangedData* WeaponData_pRangedData;
 
     float TESObjectWEAP_GetFiringRumbleRightMotorStrength() const;
 };
@@ -494,7 +494,7 @@ struct TESObjectWEAP {
 // The part's value, or the default when there is no part.
 float TESObjectWEAP::TESObjectWEAP_GetFiringRumbleRightMotorStrength() const
 {
-    return part ? part->value : 1.0f;
+    return WeaponData_pRangedData ? WeaponData_pRangedData->fFiringRumbleRightMotorStrength : 1.0f;
 }
 }   // namespace ns_TESObjectWEAP_GetFiringRumbleRightMotorStrength
 
@@ -538,34 +538,34 @@ const char* ConcreteFormFactory<TESObjectWEAP, static_cast<ENUM_FORM_ID>(43)>::G
 struct Record
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
+    unsigned __int64 SourceFiles;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
     unsigned __int64 unk20;
     unsigned __int64 unk28;
     unsigned __int64 unk30;
-    unsigned __int64 unk38;
+    unsigned __int64 ObjectTemplate_ItemA_pBuffer;
     unsigned __int64 unk40;
     unsigned __int64 unk48;
     unsigned __int64 unk50;
-    unsigned __int64 unk58;
-    unsigned __int64 unk60;
+    unsigned __int64 PreviewTransform_pTransform;
+    unsigned __int64 SoundTagComponent;
     unsigned __int64 unk68;
-    unsigned __int64 unk70;
+    unsigned __int64 strFullName;
     unsigned __int64 unk78;
-    unsigned __int64 unk80;
-    unsigned __int64 unk88;
-    unsigned __int64 unk90;
-    unsigned __int64 unk98;
+    unsigned __int64 cModel;
+    unsigned __int64 pTexturesA;
+    unsigned __int64 pMaterialsA;
+    unsigned __int64 pAddonsA;
     unsigned __int64 unka0;
     unsigned __int64 unka8;
     unsigned __int64 unkb0;
-    unsigned __int64 unkb8;
-    unsigned int flags;
+    unsigned __int64 pData;
+    unsigned int Data_iFlags;
 };
 unsigned char BGSProjectile_GetHasExplosionAltTrigger(const Record* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 2);
+    unsigned char bits = static_cast<unsigned char>(record->Data_iFlags >> 2);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 
@@ -573,7 +573,7 @@ unsigned char BGSProjectile_GetHasExplosionAltTrigger(const Record* record)
 struct TESObjectWEAP_GetImpactDataSet_Item
 {
     uint8_t unk00[0x58];
-    void*    value; // 0x58
+    void*    pImpactDataSet; // 0x58
 };
 
 // Reasoned: the item's value, or this object's default (0x1f0) without an item.
@@ -582,14 +582,14 @@ struct TESObjectWEAP_GetImpactDataSet_Owner
     void* TESObjectWEAP_GetImpactDataSet(const TESObjectWEAP_GetImpactDataSet_Item* item) const;
 
     uint8_t unk000[0x1f0];
-    void*    defaultValue; // 0x1f0
+    void*    WeaponData_pImpactDataSet; // 0x1f0
 };
 
 void* TESObjectWEAP_GetImpactDataSet_Owner::TESObjectWEAP_GetImpactDataSet(const TESObjectWEAP_GetImpactDataSet_Item* item) const
 {
     if (item)
-        return item->value;
-    return defaultValue;
+        return item->pImpactDataSet;
+    return WeaponData_pImpactDataSet;
 }
 
 // @f4 0x1403598d0  bscore/BSTArray.inl:546
@@ -603,28 +603,28 @@ struct BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_GetLast_O
 {
     BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_GetLast_Entry* BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_GetLast();
 
-    uint64_t             unk00;
-    BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_GetLast_Entry* data;     // 0x08
+    uint64_t             pScrapHeap;
+    BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_GetLast_Entry* pBuffer;     // 0x08
     uint64_t             capacity; // 0x10
-    uint32_t             size;     // 0x18
+    uint32_t             iSize;     // 0x18
 };
 
 BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_GetLast_Entry* BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_GetLast_Owner::BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_GetLast()
 {
-    return &data[size - 1];
+    return &pBuffer[iSize - 1];
 }
 
 // @f4 0x1403598e0  bscore/BSTScatterTable.h:236
 struct HashEntry
 {
     uint64_t value;     // 00
-    HashEntry* next;    // 08
+    HashEntry* pNext;    // 08
 };
 
 struct HashTable
 {
     uint32_t unk00;       // 00
-    uint32_t capacity;    // 04
+    uint32_t uiSize;    // 04
     uint32_t freeCount;   // 08
     uint32_t freeOffset;  // 0C
 };
@@ -634,11 +634,11 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_MELEE_ATTACK_SPEED(HashTable* table
 {
     HashEntry* presult = 0;
     if (table->freeCount != 0) {
-        uint32_t mask = table->capacity - 1;
+        uint32_t mask = table->uiSize - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
             HashEntry* pentry = &apTable[table->freeOffset];
-            if (pentry->next == 0) {
+            if (pentry->pNext == 0) {
                 presult = pentry;
             }
         } while (presult == 0);
@@ -659,13 +659,13 @@ OBJECT_CATEGORY_TYPE GetTESObjectWEAPFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x140359940  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESObjectWEAP_43_12_1_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_TESObjectWEAP_43_12_1 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_TESObjectWEAP_43_12_1_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_TESObjectWEAP_43_12_1_GetObjectName(ConcreteObjectFormFactory_TESObjectWEAP_43_12_1* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectWEAP_43_12_1_GetObjectName
 
@@ -741,7 +741,7 @@ bool TESObjectWEAP_GetPlayable(const TESObjectWEAP* apArg1, Object* apData)
 // An object with packed flags at +0x2a8.  src: reasoned name
 struct Flags {
     char unknown000[0x2a8];
-    uint32_t bits;
+    uint32_t WeaponData_uiFlags;
 
     uint32_t TESObjectWEAP_GetPreventUseInNormalCombat() const;
 };
@@ -749,19 +749,19 @@ struct Flags {
 // The 1-bit field at bit 6.
 uint32_t Flags::TESObjectWEAP_GetPreventUseInNormalCombat() const
 {
-    return (bits >> 6) & 1;
+    return (WeaponData_uiFlags >> 6) & 1;
 }
 
 // @f4 0x1403599f0  shared/tesforms/objects/TESObject.h:149
 namespace ns_ConcreteBoundObjectFormFactory_TESObjectWEAP_43_12_1_GetPropertyBridge {
-struct UnkObject {
+struct ConcreteBoundObjectFormFactory_TESObjectWEAP_43_12_1 {
     uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+    uint64_t pName;
+    void* pBridge;
 };
 
-void* ConcreteBoundObjectFormFactory_TESObjectWEAP_43_12_1_GetPropertyBridge(UnkObject* self) {
-    return self->unk10;
+void* ConcreteBoundObjectFormFactory_TESObjectWEAP_43_12_1_GetPropertyBridge(ConcreteBoundObjectFormFactory_TESObjectWEAP_43_12_1* self) {
+    return self->pBridge;
 }
 }   // namespace ns_ConcreteBoundObjectFormFactory_TESObjectWEAP_43_12_1_GetPropertyBridge
 
@@ -1000,7 +1000,7 @@ namespace ns_TESObjectWEAP_GetReloadSeconds {
 struct InstanceData;
 struct RangedData;
 struct TESObjectWEAP;
-struct Type3_230;
+struct TESObjectWEAP_RangedData;
 
 struct InstanceData
 {
@@ -1017,14 +1017,14 @@ struct RangedData
 struct TESObjectWEAP
 {
 	char pad00[0x230];
-	Type3_230* WeaponData_pRangedData;
+	TESObjectWEAP_RangedData* WeaponData_pRangedData;
     float GetReloadSeconds(InstanceData* apArg1);
 };
 
-struct Type3_230
+struct TESObjectWEAP_RangedData
 {
 	char pad00[0x18];
-	float f18;
+	float fReloadSeconds;
 };
 
 float TESObjectWEAP::GetReloadSeconds(InstanceData* apData)
@@ -1037,10 +1037,10 @@ float TESObjectWEAP::GetReloadSeconds(InstanceData* apData)
 	return p982->fReloadSeconds;
 	}
 	}
-	Type3_230* p2302 = WeaponData_pRangedData;
+	TESObjectWEAP_RangedData* p2302 = WeaponData_pRangedData;
 	if (p2302)
 	{
-	return p2302->f18;
+	return p2302->fReloadSeconds;
 	}
 	return 0.0f;
 }
@@ -1070,51 +1070,51 @@ extern "C" float TESObjectWEAP_GetReloadSpeed(const TESObjectWEAP* self, Instanc
 // @f4 0x140359bd0  shared/tesforms/objects/TESObjectWEAP.h:562
 struct SpeedStats {
     uint8_t unk00[0x18];
-    float value;
+    float fReloadSeconds;
 };
 
 struct MovingActor {
     uint8_t unk00[0x98];
-    SpeedStats* stats;
+    SpeedStats* pRangedData;
     uint8_t unka0[0x24];
-    float scale;
+    float fReloadSpeed;
 };
 
 struct MovementDefaults {
     float TESObjectWEAP_GetReloadTime(MovingActor* actor) const;
 
     uint8_t unk000[0x230];
-    SpeedStats* stats;
+    SpeedStats* WeaponData_pRangedData;
     uint8_t unk238[0x24];
-    float scale;
+    float WeaponData_fReloadSpeed;
 };
 
 // The actor's (or the default) speed value divided by its scale.
 float MovementDefaults::TESObjectWEAP_GetReloadTime(MovingActor* actor) const {
     float value = 0.0f;
-    SpeedStats* source = (actor && actor->stats) ? actor->stats : stats;
+    SpeedStats* source = (actor && actor->pRangedData) ? actor->pRangedData : WeaponData_pRangedData;
     if (source) {
-        value = source->value;
+        value = source->fReloadSeconds;
     }
-    return value / (actor ? actor->scale : scale);
+    return value / (actor ? actor->fReloadSpeed : WeaponData_fReloadSpeed);
 }
 
 // @f4 0x140359c20  shared/tesforms/objects/TESObjectWEAP.h:721
 struct InnerRecord {
     char pad00[0x28];
-    uint32_t value;
+    uint32_t eRumblePattern;
 };
 
 struct OuterRecord {
     char pad00[0x230];
-    InnerRecord* inner;
+    InnerRecord* WeaponData_pRangedData;
 };
 
 int TESObjectWEAP_GetRumblePattern(OuterRecord* self)
 {
-    InnerRecord* inner = self->inner;
+    InnerRecord* inner = self->WeaponData_pRangedData;
     if (inner)
-        return (int)inner->value;
+        return (int)inner->eRumblePattern;
     return RUMBLE_CONSTANT;
 }
 
@@ -1131,14 +1131,14 @@ bool Main_GetSceneIsComplex()
 struct RefBase {
     virtual ~RefBase();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 
     void IncRef() {
-        _InterlockedIncrement(&refCount);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void DecRef() {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0) {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0) {
             DeleteThis();
         }
     }
@@ -1194,7 +1194,7 @@ bool __fastcall ResolveHandle(const layout::BSPointerHandle_Projectile* handle, 
         TargetObj* target = r ? reinterpret_cast<TargetObj*>(reinterpret_cast<uintptr_t>(r) - 0x20) : NULL;
         out.Assign(target);
         uint32_t flags = entry->flags;
-        if ((flags & 0x4000000) == 0 || (flags & 0x3E00000) != age || (static_cast<uint32_t>(out.ptr->ref.refCount) >> 11) != index) {
+        if ((flags & 0x4000000) == 0 || (flags & 0x3E00000) != age || (static_cast<uint32_t>(out.ptr->ref.m_uiRefCount) >> 11) != index) {
             out.Assign(NULL);
         }
     } else {
@@ -1243,7 +1243,7 @@ class TESForm
 {
 public:
     char pad[0x14];
-    unsigned int formID; // +0x14
+    unsigned int iFormID; // +0x14
 };
 
 struct LEVELED_OBJECT
@@ -1257,7 +1257,7 @@ struct Lambda
     unsigned int& raiFormID;
     BSContainer::ForEachResult operator()(TESForm* apForm) const
     {
-        return apForm->formID != raiFormID ? BSContainer::kContinue : BSContainer::kStop;
+        return apForm->iFormID != raiFormID ? BSContainer::kContinue : BSContainer::kStop;
     }
 };
 
@@ -1271,14 +1271,14 @@ public:
     char pad08[0x10];
     LEVELED_OBJECT* pLeveledListA; // +0x18
     char pad20[0x09];
-    unsigned char cNumLeveledList; // +0x29
+    unsigned char ucBaseListCount; // +0x29
 };
 
 bool TESLeveledList::HasObject(unsigned int aiFormID)
 {
     Lambda kFunctor = { aiFormID };
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (unsigned int i = 0; i < cNumLeveledList && eResult == BSContainer::kContinue; ++i)
+    for (unsigned int i = 0; i < ucBaseListCount && eResult == BSContainer::kContinue; ++i)
     {
         TESForm* pForm = pLeveledListA[i].pForm;
         if (pForm)
@@ -1307,7 +1307,7 @@ void BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_InitialReserve(void* se
 // @f4 0x140359f00  shared/tesforms/objects/TESObjectWEAP.cpp:206
 namespace ns_WeaponUtils_InitializeArrays {
 struct BSFixedString {
-    void* data;
+    void* pData;
     ~BSFixedString();
 };
 
@@ -1402,30 +1402,30 @@ struct PoolNode
 };
 
 // Node pool: fresh nodes come from the block allocator, released ones are kept on a free list.
-struct NodePool
+struct BSTBTreePolicy
 {
     uint8_t unk00[0xc];
-    uint32_t allocatedUnits;  // 0x0c
+    uint32_t uiAllocatedSize;  // 0x0c
     uint8_t unk10[0x8];
-    PoolNode* freeList;       // 0x18
+    PoolNode* pAvailNodes;       // 0x18
 
     PoolNode* BSTBTreePolicy_NewNode_SubgraphIdentifier();
 };
 
-PoolNode* BSTObjectArenaScrapAlloc_Allocate(NodePool* pool, size_t size);
+PoolNode* BSTObjectArenaScrapAlloc_Allocate(BSTBTreePolicy* pool, size_t size);
 
 // Takes a node from the free list (or allocates one) and resets its link and count.
-PoolNode* NodePool::BSTBTreePolicy_NewNode_SubgraphIdentifier()
+PoolNode* BSTBTreePolicy::BSTBTreePolicy_NewNode_SubgraphIdentifier()
 {
-    PoolNode* presult = freeList;
+    PoolNode* presult = pAvailNodes;
     if (presult)
     {
-        freeList = presult->next;
+        pAvailNodes = presult->next;
     }
     else
     {
         presult = BSTObjectArenaScrapAlloc_Allocate(this, sizeof(PoolNode));
-        allocatedUnits += 6;
+        uiAllocatedSize += 6;
     }
     presult->next = 0;
     presult->count = 0;
@@ -1525,59 +1525,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_WeaponFiredEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_WeaponFiredEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_WeaponFiredEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_WeaponFiredEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_WeaponFiredEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_WeaponFiredEvent::BSTEventSource_WeaponFiredEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_WeaponFiredEvent_Notify
 
@@ -1609,22 +1609,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_WeaponFiredEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_WeaponFiredEvent_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_WeaponFiredEvent_RegisterSink(BSTEventSource_WeaponFiredEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -1654,10 +1654,10 @@ void BSTEventSource_WeaponFiredEvent_RegisterSink(EventSinkLists* source, void* 
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingUnregistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_WeaponFiredEvent_RegisterSink
 
@@ -1762,17 +1762,17 @@ namespace ns_BSTScatterTableKernel_RemoveAt_MELEE_ATTACK_SPEED {
 struct Arg;
 
 // An 8-byte value passed by copy.  src: reasoned name
-struct Value {
-    void* data;
+struct BSTScatterTableKernel_AlwaysMatchExtractValueFunctor {
+    void* pValueStore;
 };
 
-void BSTScatterTableKernel_ConditionalRemoveAt_MELEE_ATTACK_SPEED(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
+void BSTScatterTableKernel_ConditionalRemoveAt_MELEE_ATTACK_SPEED(Arg* a, Arg* b, Arg* c, Arg* d, BSTScatterTableKernel_AlwaysMatchExtractValueFunctor* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_MELEE_ATTACK_SPEED(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
-    Value functor;
-    functor.data = aValue;
+    BSTScatterTableKernel_AlwaysMatchExtractValueFunctor functor;
+    functor.pValueStore = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_MELEE_ATTACK_SPEED(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_MELEE_ATTACK_SPEED
@@ -1881,18 +1881,18 @@ bool BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_BSTScatterTableHeapAllocator
 
 // @f4 0x14035af70  bscore/bstbtree.h:291
 namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet {
-struct Object;
+struct BSTBTreePolicy;
 struct Object2;
 struct Object3;
-struct Object4;
+struct BSTBTreePolicy_Node;
 
-struct Object
+struct BSTBTreePolicy
 {
     uint8_t pad0[0x8];
-    int m8;
-    int mc;
-    void* m10;
-    Object2* m18;
+    int uiActiveEntry;
+    int uiAllocatedSize;
+    void* pRoot;
+    Object2* pAvailNodes;
 };
 
 struct Object2
@@ -1906,23 +1906,23 @@ struct Object3
     uint8_t pad0[0x30];
     void* m30;
     uint8_t pad38[0x30];
-    int m68;
+    int uiUsedEntries;
 };
 
-struct Object4
+struct BSTBTreePolicy_Node
 {
     void* m0;
     uint8_t pad8[0x28];
     void* m30;
     void* m38;
     uint8_t pad40[0x28];
-    int m68;
+    int uiUsedEntries;
 };
 
-struct StackObj50
+struct BSTBTreePolicy_PreviousValueInvokedDetect
 {
-    void* m0;
-    int m8;
+    void* rHandler;
+    int uiUniqueKey;
 };
 
 struct StackObj40
@@ -1935,65 +1935,65 @@ extern "C" bool BSTBTreePolicy_InsertEntry_SubgraphIdentifier_PreviousValueInvok
 extern "C" void* SubgraphIdentifier_ctor_BSSubGraphDataTypes(void*);
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void*, unsigned int);
 
-bool BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet(Object* apArg1, void* arKey, void* arValue)
+bool BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet(BSTBTreePolicy* apArg1, void* arKey, void* arValue)
 {
     StackObj40 tmp;
     uint32_t tmp3;
     uint8_t tmp2;
-    StackObj50 tmp4;
+    BSTBTreePolicy_PreviousValueInvokedDetect tmp4;
 
-    if (apArg1->m10 == 0)
+    if (apArg1->pRoot == 0)
     {
         Object3* value4;
-        if (apArg1->m18 != 0)
+        if (apArg1->pAvailNodes != 0)
         {
-            void* value = apArg1->m18;
-            apArg1->m18 = (Object2*)apArg1->m18->m30;
+            void* value = apArg1->pAvailNodes;
+            apArg1->pAvailNodes = (Object2*)apArg1->pAvailNodes->m30;
             value4 = (Object3*)value;
         }
         else
         {
             void* result = BSTObjectArenaScrapAlloc_Allocate(apArg1, 0x80);
-            apArg1->mc += 6;
+            apArg1->uiAllocatedSize += 6;
             value4 = (Object3*)result;
         }
-        value4->m68 = 0;
-        apArg1->m10 = value4;
+        value4->uiUsedEntries = 0;
+        apArg1->pRoot = value4;
         value4->m30 = 0;
     }
 
     SubgraphIdentifier_ctor_BSSubGraphDataTypes(&tmp);
-    void* value6 = apArg1->m10;
-    tmp4.m0 = &tmp2;
+    void* value6 = apArg1->pRoot;
+    tmp4.rHandler = &tmp2;
     tmp.m8 = 0;
     tmp3 = 0;
-    tmp4.m8 = 1;
+    tmp4.uiUniqueKey = 1;
 
     bool result3 = BSTBTreePolicy_InsertEntry_SubgraphIdentifier_PreviousValueInvokedDetect(apArg1, value6, &tmp3, &tmp, arKey, arValue, &tmp4, 1);
 
     if (tmp3 != 0)
     {
-        Object4* value10;
-        if (apArg1->m18 != 0)
+        BSTBTreePolicy_Node* value10;
+        if (apArg1->pAvailNodes != 0)
         {
-            void* value8 = apArg1->m18;
-            apArg1->m18 = (Object2*)apArg1->m18->m30;
-            value10 = (Object4*)value8;
+            void* value8 = apArg1->pAvailNodes;
+            apArg1->pAvailNodes = (Object2*)apArg1->pAvailNodes->m30;
+            value10 = (BSTBTreePolicy_Node*)value8;
         }
         else
         {
             void* result4 = BSTObjectArenaScrapAlloc_Allocate(apArg1, 0x80);
-            apArg1->mc += 6;
-            value10 = (Object4*)result4;
+            apArg1->uiAllocatedSize += 6;
+            value10 = (BSTBTreePolicy_Node*)result4;
         }
-        value10->m68 = 1;
+        value10->uiUsedEntries = 1;
         value10->m30 = value6;
         value10->m0 = tmp.m0;
         value10->m38 = (void*)tmp.m8;
-        apArg1->m10 = value10;
+        apArg1->pRoot = value10;
     }
 
-    apArg1->m8 += tmp4.m8;
+    apArg1->uiActiveEntry += tmp4.uiUniqueKey;
     return result3;
 }
 }   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet
@@ -2084,27 +2084,27 @@ struct ListedObjectArray {
 };
 
 // A lock-guarded set of object lists.
-struct ObjectLists {
-    BSSpinLock lock;
-    ListedObjectArray activeObjects;
-    ListedObjectArray pendingObjects;
-    ListedObjectArray deferredObjects;
-    uint8_t deferring;
+struct BSTEventSource_WeaponFiredEvent {
+    BSSpinLock mLock;
+    ListedObjectArray pSinksA;
+    ListedObjectArray pPendingRegistersA;
+    ListedObjectArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_RemoveFast(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_WeaponFiredEvent_UnregisterSink(ObjectLists* lists, ListedObject* pSink)
+void BSTEventSource_WeaponFiredEvent_UnregisterSink(BSTEventSource_WeaponFiredEvent* lists, ListedObject* pSink)
 {
     if (!pSink) {
         return;
     }
-    BSSpinLock_Lock(&lists->lock, NULL);
+    BSSpinLock_Lock(&lists->mLock, NULL);
 
     uint32_t index = 0xFFFFFFFF;
-    if (lists->deferring > 0) {
-        ListedObjectArray& deferred = lists->deferredObjects;
+    if (lists->cNotifying > 0) {
+        ListedObjectArray& deferred = lists->pPendingUnregistersA;
         for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
             if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
                 index = i;
@@ -2121,7 +2121,7 @@ void BSTEventSource_WeaponFiredEvent_UnregisterSink(ObjectLists* lists, ListedOb
             }
         }
     } else {
-        ListedObjectArray& active = lists->activeObjects;
+        ListedObjectArray& active = lists->pSinksA;
         for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
             if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
                 index = i;
@@ -2132,7 +2132,7 @@ void BSTEventSource_WeaponFiredEvent_UnregisterSink(ObjectLists* lists, ListedOb
         }
     }
 
-    ListedObjectArray& pending = lists->pendingObjects;
+    ListedObjectArray& pending = lists->pPendingRegistersA;
     uint32_t pendingIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
         if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
@@ -2149,13 +2149,13 @@ void BSTEventSource_WeaponFiredEvent_UnregisterSink(ObjectLists* lists, ListedOb
         --pending.base.size;
     }
 
-    uint32_t lockCount = lists->lock.lockCount;
+    uint32_t lockCount = lists->mLock.lockCount;
     if (lockCount - 1 == 0) {
-        lists->lock.owningThread = 0;
+        lists->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&lists->lock.lockCount, 0, lockCount);
+        _InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, lockCount);
     } else {
-        _InterlockedDecrement((long*)&lists->lock.lockCount);
+        _InterlockedDecrement((long*)&lists->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_WeaponFiredEvent_UnregisterSink

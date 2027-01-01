@@ -143,35 +143,35 @@ namespace ns_hknpNarrowPhaseTask_NewPairSubTask_ctor {
 
 struct hknpCollisionCacheRange
 {
-    hknpCollisionCacheRange() : unk0C(0) {}
+    hknpCollisionCacheRange() : m_numElements(0) {}
 
     uint8_t pad00[0xc];
-    uint32_t unk0C;   // 0C
+    uint32_t m_numElements;   // 0C
 };
 
 struct hknpCsContactJacRange
 {
-    hknpCsContactJacRange() : unk0C(0), unk10(0), unk20(0), unk3C(0), unk40(0), unk44(0) {}
+    hknpCsContactJacRange() : m_numElements(0), m_next(0), m_solverId(0), m_tempsRange_m_numElements(0), m_solveStateInfo_totalBytes(0), m_solveStateInfo_maxNumPoints(0) {}
 
     uint8_t pad00[0xc];
-    uint32_t unk0C;   // 0C
-    uint64_t unk10;   // 10
+    uint32_t m_numElements;   // 0C
+    uint64_t m_next;   // 10
     uint8_t pad18[0x8];
-    uint8_t unk20;   // 20
+    uint8_t m_solverId;   // 20
     uint8_t pad21[0x1b];
-    uint32_t unk3C;   // 3C
-    uint32_t unk40;   // 40
-    uint32_t unk44;   // 44
+    uint32_t m_tempsRange_m_numElements;   // 3C
+    uint32_t m_solveStateInfo_totalBytes;   // 40
+    uint32_t m_solveStateInfo_maxNumPoints;   // 44
     uint8_t pad48[0x8];
 };
 
 struct hkBlockStreamBase_LinkedRange
 {
-    hkBlockStreamBase_LinkedRange() : unk0C(0), unk10(0) {}
+    hkBlockStreamBase_LinkedRange() : m_numElements(0), m_next(0) {}
 
     uint8_t pad00[0xc];
-    uint32_t unk0C;   // 0C
-    uint64_t unk10;   // 10
+    uint32_t m_numElements;   // 0C
+    uint64_t m_next;   // 10
     uint8_t pad18[0x8];
 };
 
@@ -297,21 +297,21 @@ struct HashTable;
 
 struct LocalHashSlot
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
 struct LocalHashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
 LocalHashSlot* hkArrayBase_hknpNarrowPhaseTask_NewPairSubTask_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         const int doubled = count * 2;
@@ -321,7 +321,7 @@ LocalHashSlot* hkArrayBase_hknpNarrowPhaseTask_NewPairSubTask_reserve(LocalHashT
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }

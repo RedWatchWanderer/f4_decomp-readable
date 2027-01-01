@@ -830,9 +830,9 @@ class BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    T* pObject;
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
+    T* pPtr;
+    operator T*() const { return pPtr; }
+    T* operator->() const { return pPtr; }
 };
 
 namespace BSScript {
@@ -1035,10 +1035,10 @@ class ParentTypeRef {
 public:
     ParentTypeRef(const ParentTypeRef& other);
     ~ParentTypeRef();
-    ObjectTypeInfo* get() const { return ptr; }
+    ObjectTypeInfo* get() const { return pPtr; }
 
 private:
-    ObjectTypeInfo* ptr;
+    ObjectTypeInfo* pPtr;
 };
 
 class ObjectTypeInfo {
@@ -1048,23 +1048,23 @@ public:
     // ForEachStateFunction specialized for the parent-check visitor.
     int ForEachStateFunction(const BSFixedString&, ParentFunctionCheck&, ParentTraversalOrder) const;
 
-    long refCount;
+    long uiRefCount;
     BSFixedString sName;
     ParentTypeRef pParentTypeInfo;
 };
 
-inline ParentTypeRef::ParentTypeRef(const ParentTypeRef& other) : ptr(0)
+inline ParentTypeRef::ParentTypeRef(const ParentTypeRef& other) : pPtr(0)
 {
     if (ObjectTypeInfo* parent = other.get()) {
-        _InterlockedIncrement(&parent->refCount);
-        ptr = parent;
+        _InterlockedIncrement(&parent->uiRefCount);
+        pPtr = parent;
     }
 }
 
 inline ParentTypeRef::~ParentTypeRef()
 {
-    ObjectTypeInfo* parent = ptr;
-    if (parent && !_InterlockedDecrement(&parent->refCount))
+    ObjectTypeInfo* parent = pPtr;
+    if (parent && !_InterlockedDecrement(&parent->uiRefCount))
         delete parent;
 }
 
@@ -1074,10 +1074,10 @@ protected:
 };
 
 struct ParentFunctionCheck {
-    LinkerProcessor* processor;
-    ParentTypeRef& parent;
-    const ObjectTypeInfo& child;
-    bool& success;
+    LinkerProcessor* __this;
+    ParentTypeRef& pparent;
+    const ObjectTypeInfo& aObjectType;
+    bool& bsuccess;
 };
 }
 
@@ -1258,7 +1258,7 @@ class BSFixedString
 {
 public:
     ~BSFixedString();
-    void* data;
+    void* pData;
 };
 
 struct Ident
@@ -1344,15 +1344,15 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : ptr(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer() {
-        T* p = ptr;
+        T* p = pPtr;
         if (p && _InterlockedDecrement(&p->uiRefCount) == 0)
             delete p;
     }
-    operator bool() const { return ptr != 0; }
+    operator bool() const { return pPtr != 0; }
 private:
-    T* ptr;
+    T* pPtr;
 };
 
 template <class Key, class T>
@@ -1479,10 +1479,10 @@ enum ForEachResult { kStop = 0, kContinue = 1 };
 
 // the per-function lambda's closure: [this, &arObject, &bResult, &arTypeInfo]
 struct ConvertFunctionClosure {
-    LinkerProcessor* pThis;
-    const UnlinkedTypes::Object& arObject;
-    bool& bResult;
-    ObjectTypeInfo& arTypeInfo;
+    LinkerProcessor* __this;
+    const UnlinkedTypes::Object& aUnlinkedClass;
+    bool& bfuncsValid;
+    ObjectTypeInfo& arLinkerOutput;
 
     ForEachResult BSScriptLinkerProcessor_lambda_61338f74_operator_call(const BSFixedString& arFunctionName, UnlinkedTypes::Function& arFunction) const;
 };
@@ -1491,12 +1491,12 @@ struct ConvertFunctionClosure {
 // src: PC_PDB_2019 0x14279d610
 BSScript::ForEachResult BSScript::ConvertFunctionClosure::BSScriptLinkerProcessor_lambda_61338f74_operator_call(const BSFixedString& asName, UnlinkedTypes::Function& apUnlinkedFunc) const {
     BSTSmartPointer<IFunction> pfunc;
-    if (!pThis->ConvertFunction(arObject, apUnlinkedFunc, asName, sEmptyStateNameC_BSScriptLinkerProcessor, 0, pfunc)) {
-        pThis->rErrorHandler.PostError(ConvertFunctionErrorClosure(asName, arObject), ErrorLogger::kError);
-        bResult = false;
+    if (!__this->ConvertFunction(aUnlinkedClass, apUnlinkedFunc, asName, sEmptyStateNameC_BSScriptLinkerProcessor, 0, pfunc)) {
+        __this->rErrorHandler.PostError(ConvertFunctionErrorClosure(asName, aUnlinkedClass), ErrorLogger::kError);
+        bfuncsValid = false;
     }
-    if (bResult && pfunc)
-        arTypeInfo.FunctionMap.Insert(asName, pfunc);
+    if (bfuncsValid && pfunc)
+        arLinkerOutput.FunctionMap.Insert(asName, pfunc);
     return kContinue;
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_61338f74_operator_call
@@ -1598,21 +1598,21 @@ public:
         MemoryManager::Get().Deallocate(allocation, false);
     }
 
-    void AddRef() { _InterlockedIncrement(&refCount); }
+    void AddRef() { _InterlockedIncrement(&uiRefCount); }
 
     void Release()
     {
-        if (_InterlockedDecrement(&refCount) == 0) {
+        if (_InterlockedDecrement(&uiRefCount) == 0) {
             this->~PropertyGroupInfo();
             operator delete(this);
         }
     }
 
-    long refCount;
-    BSFixedString name;
-    BSFixedString documentation;
-    unsigned int flags;
-    PropertyArray<void*, BSTArrayHeapAllocator> properties;
+    long uiRefCount;
+    BSFixedString sGroupName;
+    BSFixedString sDocString;
+    unsigned int uiUserFlags;
+    PropertyArray<void*, BSTArrayHeapAllocator> kPropertyNames;
 };
 
 // src: reasoned from intrusive ownership of property groups
@@ -1657,11 +1657,11 @@ namespace UnlinkedTypes {
 
 // src: PC_PDB_2019
 struct PropertyGroupInfo {
-    uint64_t unknown00;
-    BSFixedString name;
-    BSFixedString documentation;
-    unsigned int flags;
-    PropertyArray<void*, BSScrapArrayAllocator> properties;
+    uint64_t sObjName;
+    BSFixedString sGroupName;
+    BSFixedString sDocString;
+    unsigned int uiUserFlags;
+    PropertyArray<void*, BSScrapArrayAllocator> PropertyNamesA;
 };
 
 } // namespace UnlinkedTypes
@@ -1761,8 +1761,8 @@ public:
 class LinkerProcessor {
 public:
     uint64_t unknown00;
-    uint64_t unknown08;
-    ErrorLogger* errorLogger;
+    uint64_t pVM;
+    ErrorLogger* rErrorHandler;
 };
 
 // src: reasoned from property group error captures
@@ -1805,11 +1805,11 @@ struct ConvertProperty {
 
 // src: reasoned from property group conversion captures
 struct ConvertPropertyGroup {
-    PropertyGroupPtr& ungrouped;
-    Internal::LinkedType& linkedType;
-    const void* properties;
-    LinkerProcessor* processor;
-    const BSFixedString& objectName;
+    PropertyGroupPtr& ungroupedGroup;
+    Internal::LinkedType& arObjectTypeInfo;
+    const void* ungroupedProperties;
+    LinkerProcessor* __this;
+    const BSFixedString& aUnlinkedClass;
 
     int BSScriptLinkerProcessor_lambda_d986a7f5_operator_call(UnlinkedTypes::PropertyGroupInfo* apCurInfo) const;
 };
@@ -1822,20 +1822,20 @@ extern const BSFixedString sUngroupedPropertyGroupNameC_BSScriptLinkerProcessor;
 int BSScript::ConvertPropertyGroup::BSScriptLinkerProcessor_lambda_d986a7f5_operator_call(UnlinkedTypes::PropertyGroupInfo* apCurInfo) const
 {
     if (apCurInfo) {
-        if (apCurInfo->properties.header.size > 0) {
-            PropertyGroupPtr pnewGroupInfo(new PropertyGroupInfo(apCurInfo->name, apCurInfo->documentation,
-                                                                   apCurInfo->flags));
-            pnewGroupInfo.info->properties.Reserve(apCurInfo->properties.header.size);
-            if (apCurInfo->name.data == sUngroupedPropertyGroupNameC_BSScriptLinkerProcessor.data)
-                ungrouped = pnewGroupInfo;
+        if (apCurInfo->PropertyNamesA.header.size > 0) {
+            PropertyGroupPtr pnewGroupInfo(new PropertyGroupInfo(apCurInfo->sGroupName, apCurInfo->sDocString,
+                                                                   apCurInfo->uiUserFlags));
+            pnewGroupInfo.info->kPropertyNames.Reserve(apCurInfo->PropertyNamesA.header.size);
+            if (apCurInfo->sGroupName.data == sUngroupedPropertyGroupNameC_BSScriptLinkerProcessor.data)
+                ungroupedGroup = pnewGroupInfo;
 
-            ConvertProperty convert = {linkedType, pnewGroupInfo, properties, processor,
-                                       apCurInfo, objectName};
-            apCurInfo->properties.ForEach(convert);
-            linkedType.propertyGroups.Add(pnewGroupInfo);
+            ConvertProperty convert = {arObjectTypeInfo, pnewGroupInfo, ungroupedProperties, __this,
+                                       apCurInfo, aUnlinkedClass};
+            apCurInfo->PropertyNamesA.ForEach(convert);
+            arObjectTypeInfo.propertyGroups.Add(pnewGroupInfo);
         } else {
-            EmptyPropertyGroupMessage format = {apCurInfo, objectName};
-            ErrorLogger* logger = processor->errorLogger;
+            EmptyPropertyGroupMessage format = {apCurInfo, aUnlinkedClass};
+            ErrorLogger* logger = __this->rErrorHandler;
             CachedPropertyGroupMessage message(format);
             logger->PostWarning(message.base);
         }
@@ -1871,13 +1871,13 @@ template <class T>
 class SmartPtr
 {
 public:
-    T* p;
+    T* pPtr;
 
-    SmartPtr() : p(nullptr) {}
+    SmartPtr() : pPtr(nullptr) {}
 
-    operator bool() const { return p != nullptr; }
-    T* operator->() const { return p; }
-    operator T*() const { return p; }
+    operator bool() const { return pPtr != nullptr; }
+    T* operator->() const { return pPtr; }
+    operator T*() const { return pPtr; }
 
     static T* Acquire(T* ptr)
     {
@@ -1893,12 +1893,12 @@ public:
 
     SmartPtr& operator=(const SmartPtr& owner)
     {
-        if (owner.p != p)
+        if (owner.pPtr != pPtr)
         {
-            T* pOld = p;
-            T* ap = owner.p;
-            Acquire(owner.p);
-            p = ap;
+            T* pOld = pPtr;
+            T* ap = owner.pPtr;
+            Acquire(owner.pPtr);
+            pPtr = ap;
             Release(pOld);
         }
         return *this;
@@ -1906,34 +1906,34 @@ public:
 
     ~SmartPtr()
     {
-        Release(p);
+        Release(pPtr);
     }
 };
 
 // Q5: private stand-in; src: reasoned
-struct ScatterEntry
+struct BSTScatterTableEntry
 {
-    BSStringPool::Entry* pKey;   // +0
-    SmartPtr<StructTypeInfo> pValue;      // +8
-    ScatterEntry* pNext;         // +0x10
+    BSStringPool::Entry* Key;   // +0
+    SmartPtr<StructTypeInfo> Value;      // +8
+    BSTScatterTableEntry* pNext;         // +0x10
 };
 
 // Q5: private stand-in; src: reasoned
-struct ScatterTable
+struct BSTHashMap
 {
     char pad0[0xc];
-    unsigned int uiCapacity;      // +0xc
+    unsigned int uiSize;      // +0xc
     char pad10[8];
-    ScatterEntry* pTerminator;    // +0x18
+    BSTScatterTableEntry* pTerminator;    // +0x18
     char pad20[8];
-    ScatterEntry* pEntries;       // +0x28
+    BSTScatterTableEntry* pTable;       // +0x28
 };
 
 // Q5: private stand-in; src: reasoned
 struct LinkerProcessor
 {
     char pad0[0x98];
-    ScatterTable* pStructTypes;   // +0x98
+    BSTHashMap* rStructMap;   // +0x98
 };
 
 // Q5: private stand-in; src: reasoned
@@ -1961,7 +1961,7 @@ struct ObjStruct
 // Q5: private stand-in; src: reasoned
 struct ObjVariable
 {
-    void* pName;                  // +0
+    void* pData;                  // +0
 };
 
 // Q5: private stand-in; src: reasoned
@@ -1984,7 +1984,7 @@ struct StructOrderInfo
 };
 
 // Q5: private stand-in; src: reasoned
-struct ScrapNode
+struct BSTBTreePolicy_Node
 {
     char pad0[0x30];
     void* pFirstNode;             // +0x30
@@ -2000,56 +2000,56 @@ struct ScrapSet
     char allocBase[8];            // +0
     unsigned int uiCount;         // +8
     unsigned int uiFlags;         // +0xc
-    ScrapNode* pAvailNodes;       // +0x10
-    ScrapNode* pRoot;             // +0x18
+    BSTBTreePolicy_Node* pAvailNodes;       // +0x10
+    BSTBTreePolicy_Node* pRoot;             // +0x18
 };
 
 // Q5: private stand-in; src: reasoned
 struct AddVarFunctor
 {
-    ObjStruct** ppStruct;         // +0
-    bool* pValid;                 // +8
-    BSFixedString* pQualified;    // +0x10
-    LinkerProcessor** ppLinker;   // +0x18
-    StructTypeInfo** ppTypeInfo;  // +0x20
+    ObjStruct** apStruct;         // +0
+    bool* bstructValid;                 // +8
+    BSFixedString* sfullName;    // +0x10
+    LinkerProcessor** __this;   // +0x18
+    StructTypeInfo** pstructTypeInfo;  // +0x20
 };
 
 // Q5: private stand-in; src: reasoned
 struct ForEachFunctor
 {
-    ScrapSet* pSet;               // +0
+    ScrapSet* alreadyHandledVars;               // +0
     AddVarFunctor* pAddVar;       // +8
 };
 
 // Q5: private stand-in; src: reasoned
 struct VarFunctor
 {
-    ObjStruct** ppStruct;         // +0
+    ObjStruct** apStruct;         // +0
     AddVarFunctor* pAddVar;       // +8
-    ScrapSet* pSet;               // +0x10
-    LinkerProcessor** ppLinker;   // +0x18
-    BSFixedString* pQualified;    // +0x20
+    ScrapSet* alreadyHandledVars;               // +0x10
+    LinkerProcessor** __this;   // +0x18
+    BSFixedString* sfullName;    // +0x20
 };
 
 // Q5: private stand-in; src: reasoned
 struct lambda_686b088df364aa8385e73fa855effd8f
 {
     int operator()(BSFixedString* asName, ObjStruct* apStruct);
-    Object* pObject;      // +0
-    LinkerProcessor* pLinker;     // +8
+    Object* aUnlinkedClass;      // +0
+    LinkerProcessor* __this;     // +8
 };
 
-inline bool LookupStructType(ScatterTable* pTable, unsigned int hash, const BSFixedString& key, SmartPtr<StructTypeInfo>& sOut)
+inline bool LookupStructType(BSTHashMap* pTable, unsigned int hash, const BSFixedString& key, SmartPtr<StructTypeInfo>& sOut)
 {
-    ScatterEntry* pFound = nullptr;
-    if (pTable->pEntries != nullptr)
+    BSTScatterTableEntry* pFound = nullptr;
+    if (pTable->pTable != nullptr)
     {
-        ScatterEntry* pEntry = &pTable->pEntries[hash & (pTable->uiCapacity - 1)];
+        BSTScatterTableEntry* pEntry = &pTable->pTable[hash & (pTable->uiSize - 1)];
         if (pEntry != nullptr && pEntry->pNext != nullptr)
         {
             do
             {
-                if (pEntry->pKey == key.pData)
+                if (pEntry->Key == key.pData)
                 {
                     pFound = pEntry;
                     break;
@@ -2061,7 +2061,7 @@ inline bool LookupStructType(ScatterTable* pTable, unsigned int hash, const BSFi
     bool bFound = (pFound != nullptr);
     if (bFound)
     {
-        sOut = pFound->pValue;
+        sOut = pFound->Value;
     }
     return bFound;
 }
@@ -2082,12 +2082,12 @@ int lambda_686b088df364aa8385e73fa855effd8f::operator()(BSFixedString* asName, O
     if (apStruct)
     {
         const char* pStructName = asName->QString();
-        const char* pObjectName = this->pObject->sName.QString();
+        const char* pObjectName = this->aUnlinkedClass->sName.QString();
         BSFixedString sfullName = BSScript_MakeFullyQualifiedStructName(pObjectName, pStructName);
 
         SmartPtr<StructTypeInfo> pstructTypeInfo;
         unsigned int hash;
-        ScatterTable* pTable = this->pLinker->pStructTypes;
+        BSTHashMap* pTable = this->__this->rStructMap;
         BSCRC32_GenerateCRC_uint64(&hash, (unsigned __int64)sfullName.pData, 0);
 
         if (LookupStructType(pTable, hash, sfullName, pstructTypeInfo) && pstructTypeInfo)
@@ -2095,22 +2095,22 @@ int lambda_686b088df364aa8385e73fa855effd8f::operator()(BSFixedString* asName, O
             bool bstructValid = true;
 
             AddVarFunctor addVarFunctor;
-            addVarFunctor.ppStruct = &apStruct;
-            addVarFunctor.pValid = &bstructValid;
-            addVarFunctor.pQualified = &sfullName;
-            addVarFunctor.ppLinker = &this->pLinker;
-            addVarFunctor.ppTypeInfo = &pstructTypeInfo.p;
+            addVarFunctor.apStruct = &apStruct;
+            addVarFunctor.bstructValid = &bstructValid;
+            addVarFunctor.sfullName = &sfullName;
+            addVarFunctor.__this = &this->__this;
+            addVarFunctor.pstructTypeInfo = &pstructTypeInfo.pPtr;
 
             BSScript_StructTypeInfo_ReserveVarSize(pstructTypeInfo, apStruct->varTable.uiSize - apStruct->varTable.uiFree);
 
-            const StructOrderInfo* pOrderInfo = BSScript_GetStructOrderInfo(this->pObject, asName);
+            const StructOrderInfo* pOrderInfo = BSScript_GetStructOrderInfo(this->aUnlinkedClass, asName);
             ScrapSet alreadyHandledVars;
             BSTObjectArenaScrapAllocBase_ctor(&alreadyHandledVars);
             alreadyHandledVars.uiCount = 0;
             alreadyHandledVars.uiFlags = 6;
             alreadyHandledVars.pAvailNodes = nullptr;
             alreadyHandledVars.pRoot = nullptr;
-            ScrapNode* pNode = (ScrapNode*)BSTObjectArenaScrapAlloc_Allocate(&alreadyHandledVars, 0x80);
+            BSTBTreePolicy_Node* pNode = (BSTBTreePolicy_Node*)BSTObjectArenaScrapAlloc_Allocate(&alreadyHandledVars, 0x80);
             pNode->uiUsedEntries = 0;
             pNode->pFirstNode = nullptr;
             alreadyHandledVars.pAvailNodes = pNode;
@@ -2118,11 +2118,11 @@ int lambda_686b088df364aa8385e73fa855effd8f::operator()(BSFixedString* asName, O
             if (pOrderInfo != nullptr)
             {
                 VarFunctor varFunctor;
-                varFunctor.ppStruct = &apStruct;
+                varFunctor.apStruct = &apStruct;
                 varFunctor.pAddVar = &addVarFunctor;
-                varFunctor.pSet = &alreadyHandledVars;
-                varFunctor.ppLinker = &this->pLinker;
-                varFunctor.pQualified = &sfullName;
+                varFunctor.alreadyHandledVars = &alreadyHandledVars;
+                varFunctor.__this = &this->__this;
+                varFunctor.sfullName = &sfullName;
 
                 const ObjVariable* pVar = pOrderInfo->VarNamesA.begin();
                 const ObjVariable* pEnd = pOrderInfo->VarNamesA.end();
@@ -2137,7 +2137,7 @@ int lambda_686b088df364aa8385e73fa855effd8f::operator()(BSFixedString* asName, O
             if (alreadyHandledVars.uiCount < pVarTable->uiSize - pVarTable->uiFree)
             {
                 ForEachFunctor foreachFunctor;
-                foreachFunctor.pSet = &alreadyHandledVars;
+                foreachFunctor.alreadyHandledVars = &alreadyHandledVars;
                 foreachFunctor.pAddVar = &addVarFunctor;
                 BSTScatterTableBase_ForEachImpl_lambda_0683644a(pVarTable, &foreachFunctor);
             }
@@ -2176,14 +2176,14 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : ptr(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer() {
-        T* p = ptr;
+        T* p = pPtr;
         if (p && _InterlockedDecrement(&p->uiRefCount) == 0)
             delete p;
     }
 private:
-    T* ptr;
+    T* pPtr;
 };
 
 template <class Key, class T>
@@ -2315,10 +2315,10 @@ struct LinkStateFunctionsClosure {
 }
 
 // BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, UnlinkedTypes::Function*, ..., BSTScatterTableScrapAllocator<...>, 8>>
-struct FunctionTableEntry {
-    BSFixedString kKey;                          // 00
-    BSScript::UnlinkedTypes::Function* pValue;   // 08
-    FunctionTableEntry* pNext;         // 10
+struct BSTScatterTableEntry {
+    BSFixedString Key;                          // 00
+    BSScript::UnlinkedTypes::Function* Value;   // 08
+    BSTScatterTableEntry* pNext;         // 10
 };
 
 class FunctionTable {
@@ -2330,22 +2330,22 @@ public:
     unsigned int uiCapacity;                  // 04
     unsigned int uiFree;                      // 08
     unsigned int uiLastFree;                  // 0c
-    FunctionTableEntry* pSentinel;  // 10
+    BSTScatterTableEntry* pSentinel;  // 10
     ScrapHeap* pHeap;                         // 18
-    FunctionTableEntry* pEntries;   // 20
+    BSTScatterTableEntry* pEntries;   // 20
 };
 
 // src: PC_PDB_2019 0x1427a2120 (KillTable<lambda>)
 template <>
 void FunctionTable::BSTScatterTableBase_KillTable_lambda_0ab67797<BSScript::LinkStateFunctionsClosure>(BSScript::LinkStateFunctionsClosure& aFunctor, bool abFreeMemory) {
     if (pEntries) {
-        FunctionTableEntry* pEntry = pEntries;
+        BSTScatterTableEntry* pEntry = pEntries;
         for (unsigned int uisize = uiCapacity; uisize != 0; ++pEntry) {
             --uisize;
             if (pEntry->pNext) {
-                aFunctor(pEntry->kKey, pEntry->pValue);
+                aFunctor(pEntry->Key, pEntry->Value);
                 pEntry->pNext = 0;
-                pEntry->kKey.~BSFixedString();
+                pEntry->Key.~BSFixedString();
             }
         }
         if (abFreeMemory) {

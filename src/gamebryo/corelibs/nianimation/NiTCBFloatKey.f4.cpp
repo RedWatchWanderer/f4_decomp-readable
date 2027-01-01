@@ -17,11 +17,11 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, long* state);
 class NiStream {
 public:
     std::aligned_storage<0x398, 8>::type streamState;
-    NiBinaryStream* input;
+    NiBinaryStream* m_pkIstr;
 
     void ReadFloat(float& value)
     {
-        input->Read(&value, sizeof(value));
+        m_pkIstr->Read(&value, sizeof(value));
     }
 };
 

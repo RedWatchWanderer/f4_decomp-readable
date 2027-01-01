@@ -10,15 +10,15 @@ struct Object;
 struct Object
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
     uint8_t pad11[0x7];
-    int m18; // +0x18
+    int m_type; // +0x18
     uint8_t pad1c[0x4];
-    void* m20; // +0x20
-    int m28; // +0x28
-    unsigned int m2c; // +0x2c
+    void* m_vertexParticlePairs_m_data; // +0x20
+    int m_vertexParticlePairs_m_size; // +0x28
+    unsigned int m_vertexParticlePairs_m_capacityAndFlags; // +0x2c
 };
 
 extern unsigned char hclOperator_vftable[];
@@ -28,14 +28,14 @@ void hkStringPtr_operator_assign_char(void*, const char*);
 
 void* hclMoveParticlesOperator_ctor(Object* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hclOperator_vftable;
     hkStringPtr_ctor_char(&apArg1->m10, 0);
-    (&apArg1->m18)[0] = 0xb;
+    (&apArg1->m_type)[0] = 0xb;
     apArg1->m0 = hclMoveParticlesOperator_vftable;
-    apArg1->m2c = 0x80000000;
-    apArg1->m20 = 0;
-    apArg1->m28 = 0;
+    apArg1->m_vertexParticlePairs_m_capacityAndFlags = 0x80000000;
+    apArg1->m_vertexParticlePairs_m_data = 0;
+    apArg1->m_vertexParticlePairs_m_size = 0;
     hkStringPtr_operator_assign_char(&apArg1->m10, "Move Some Particles");
     return apArg1;
 }
@@ -56,17 +56,17 @@ struct Bool {
 
 struct Buffer {
     char unused0[0x20];
-    int count;
+    int m_particlePositions_m_size;
 };
 
 struct Context {
     char unused0[0x20];
-    Buffer** buffers;
+    Buffer** m_simClothInstances_m_data;
 };
 
 struct LocalHclMoveParticlesOperator {
     char unused0[0x30];
-    int bufferIndex;
+    int m_simClothIndex;
     Bool hclMoveParticlesOperator_spuSupported(const Context* context) const;
 };
 
@@ -74,7 +74,7 @@ struct LocalHclMoveParticlesOperator {
 // boolean by value) whether the operator's buffer has at most 0x400 particles.
 Bool LocalHclMoveParticlesOperator::hclMoveParticlesOperator_spuSupported(const Context* context) const
 {
-    if (context->buffers[bufferIndex]->count > 0x400) {
+    if (context->m_simClothInstances_m_data[m_simClothIndex]->m_particlePositions_m_size > 0x400) {
         return Bool(false);
     }
     return Bool(true);
@@ -85,16 +85,16 @@ namespace ns_hclMoveParticlesOperator_getBufferUsage {
 struct ClothBufferUsage;
 
 struct VertexParticlePair {
-    uint16_t particleIndex;
-    uint16_t otherIndex;
+    uint16_t m_vertexIndex;
+    uint16_t m_particleIndex;
 };
 
 struct hclMoveParticlesOperator {
     char unknown0[0x20];
-    const VertexParticlePair* mappings;
-    int mappingCount;
+    const VertexParticlePair* m_vertexParticlePairs_m_data;
+    int m_vertexParticlePairs_m_size;
     char unknown1[8];
-    uint32_t bufferIndex;
+    uint32_t m_refBufferIdx;
 
     void getBufferUsage(ClothBufferUsage* usage);
 };
@@ -104,8 +104,8 @@ void hclBufferUsageTracker_flagVertexRead(ClothBufferUsage* usage, uint32_t buff
 
 void hclMoveParticlesOperator::getBufferUsage(ClothBufferUsage* tracker)
 {
-    for (int i = 0; i < mappingCount; ++i) {
-        hclBufferUsageTracker_flagVertexRead(tracker, bufferIndex, mappings[i].particleIndex, 0);
+    for (int i = 0; i < m_vertexParticlePairs_m_size; ++i) {
+        hclBufferUsageTracker_flagVertexRead(tracker, m_refBufferIdx, m_vertexParticlePairs_m_data[i].m_vertexIndex, 0);
     }
 }
 }   // namespace ns_hclMoveParticlesOperator_getBufferUsage
@@ -154,10 +154,10 @@ public:
 
 struct hclVectorBuffer
 {
-    const char* uiUnknown00; // meaning unknown
-    hkUint32 uiUnknown08; // meaning unknown
-    hkUint8 uiUnknown0C; // meaning unknown
-    hkUint32 uiUnknown10; // meaning unknown
+    const char* m_bufferStart; // meaning unknown
+    hkUint32 m_numElements; // meaning unknown
+    hkUint8 m_stride; // meaning unknown
+    hkUint32 m_flags; // meaning unknown
 };
 
 struct hclTriangleBuffer
@@ -188,10 +188,10 @@ public:
     };
 
     struct ParticleData;
-    OverridableSimulationInfo uiUnknown10; // meaning unknown
-    hkStringPtr uiUnknown30; // meaning unknown
-    hkArray<ParticleData> uiUnknown38; // meaning unknown
-    hkArray<hkUint16> uiUnknown48; // meaning unknown
+    OverridableSimulationInfo m_simulationInfo; // meaning unknown
+    hkStringPtr m_name; // meaning unknown
+    hkArray<ParticleData> m_particleDatas; // meaning unknown
+    hkArray<hkUint16> m_fixedParticles; // meaning unknown
 };
 
 class hclSimClothInstance : public hkReferencedObject
@@ -232,13 +232,13 @@ void hclMoveParticlesOperator::_execute_float(hclSimClothInstance* simClothInsta
     const hkArray<VertexParticlePair>& pairs = m_vertexParticlePairs;
     hkArray<hkVector4f>& previous = simClothInstance->m_particlePositionsPrevious;
     const hclVectorBuffer& positions = referenceMesh.m_positions;
-    if (simClothInstance->m_simClothData->uiUnknown48.getSize() == 0)
+    if (simClothInstance->m_simClothData->m_fixedParticles.getSize() == 0)
     {
         for (int i = 0; i < pairs.getSize(); ++i)
         {
             const VertexParticlePair& pair = pairs[i];
-            const int offset = pair.uiUnknown00 * positions.uiUnknown0C;
-            const float* src = reinterpret_cast<const float*>(positions.uiUnknown00 + offset);
+            const int offset = pair.uiUnknown00 * positions.m_stride;
+            const float* src = reinterpret_cast<const float*>(positions.m_bufferStart + offset);
             hkVector4f result;
             result.load<4, HK_IO_BYTE_ALIGNED>(src);
             transform.transformPosition(result, result);
@@ -251,8 +251,8 @@ void hclMoveParticlesOperator::_execute_float(hclSimClothInstance* simClothInsta
         for (int i = 0; i < pairs.getSize(); ++i)
         {
             const VertexParticlePair& pair = pairs[i];
-            const int offset = pair.uiUnknown00 * positions.uiUnknown0C;
-            const float* src = reinterpret_cast<const float*>(positions.uiUnknown00 + offset);
+            const int offset = pair.uiUnknown00 * positions.m_stride;
+            const float* src = reinterpret_cast<const float*>(positions.m_bufferStart + offset);
             hkVector4f result;
             result.load<4, HK_IO_BYTE_ALIGNED>(src);
             transform.transformPosition(result, result);

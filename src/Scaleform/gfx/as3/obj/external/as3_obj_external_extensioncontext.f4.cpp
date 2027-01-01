@@ -29,7 +29,7 @@ public:
         } VS;
     };
 
-    Value(const Value& other) : flags(other.flags), bonus(other.bonus), value(other.value)
+    Value(const Value& other) : Flags(other.Flags), Bonus(other.Bonus), value(other.value)
     {
         if (other.IsRefCounted()) {
             const_cast<Value&>(other).AddRef();
@@ -46,9 +46,9 @@ public:
     // Scaleform::GFx::AS3::Value::GetUndefined  // src: modding community (Buffout 4 PDB)
     static const Value& Scaleform_GFx_AS3_Value_GetUndefined();
 
-    KindType GetKind() const { return static_cast<KindType>(flags & kKindMask); }
+    KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
     bool IsRefCounted() const { return GetKind() > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void AddRef()
     {
@@ -79,18 +79,18 @@ public:
 
     void* GetObject() const { return value.VObj; }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -188,12 +188,12 @@ namespace Scaleform
             ASStringNode* GetEmptyStringNode() { return &EmptyStringNode; }
         void* unk00;
         void* unk08;
-        void* unk10;
-        void* unk18;
-        void* unk20;
-        void* unk28;
-        void* unk30;
-        void* unk38;
+        void* StringSet;
+        void* pHeap;
+        void* pFreeStringNodes;
+        void* pStringNodePages;
+        void* pFreeTextBuffers;
+        void* pTextBufferPages;
             ASStringNode EmptyStringNode;
             ASStringNode NullStringNode;
         };
@@ -298,24 +298,24 @@ namespace Scaleform
                 void* unk08;
                 StringManager& StringManagerRef;
 
-                void* unk18;
-                void* unk20;
+                void* GC;
+                void* UI;
                 void* unk28;
-                void* unk30;
-                void* unk38;
-                void* unk40;
-                void* unk48;
-                void* unk50;
-                void* unk58;
+                void* MHeap;
+                void* XMLSupport_;
+                void* OpStack_pCurrent;
+                void* OpStack_pStack;
+                void* OpStack_pCurrentPage;
+                void* OpStack_pReserved;
                 void* unk60;
-                void* unk68;
+                void* RegisterFile_pRF;
                 void* unk70;
-                void* unk78;
-                void* unk80;
-                void* unk88;
-                void* unk90;
-                void* unk98;
-                void* unkA0;
+                void* RegisterFile_pCurrentPage;
+                void* RegisterFile_pReserved;
+                void* ScopeStack_Data_Data;
+                void* ScopeStack_Data_Size;
+                void* ScopeStack_Data_Policy;
+                void* ScopeStack_Data_pHeap;
                 bool HandleException;
             };
 
@@ -556,9 +556,9 @@ struct VMInner {
 class VM {
 public:
     uint8_t unk00[0x10];
-    VMInner* Inner;
+    VMInner* StringManagerRef;
     uint8_t unk18[0x90];
-    bool ExceptionThrown;
+    bool HandleException;
 };
 
 struct ThunkInfo {};
@@ -600,18 +600,18 @@ struct BoxArgRetStr {
     Scaleform::GFx::ASString r;
 
     BoxArgRetStr(Scaleform::GFx::AS3::VM& v, Scaleform::GFx::AS3::Value& res)
-        : vm(&v), result(&res), r(&vm->Inner->StringMgr->EmptyNode) {}
+        : vm(&v), result(&res), r(&vm->StringManagerRef->StringMgr->EmptyNode) {}
     ~BoxArgRetStr() {
-        if (!vm->ExceptionThrown) {
+        if (!vm->HandleException) {
             result->AssignUnsafe(r);
         }
     }
 };
 
-struct UnboxArgStr : BoxArgRetStr {
+struct Scaleform_GFx_AS3_UnboxArgV1 : BoxArgRetStr {
     Scaleform::GFx::ASString a1;
 
-    UnboxArgStr(
+    Scaleform_GFx_AS3_UnboxArgV1(
         Scaleform::GFx::AS3::VM& v,
         Scaleform::GFx::AS3::Value& res,
         const Scaleform::GFx::ASString& def,
@@ -644,9 +644,9 @@ void ThunkFunc1<Classes::fl_external::ExtensionContext, 1, ASString, const ASStr
     unsigned int argc,
     const Value* argv) {
     void* pObj = reinterpret_cast<void*>(obj.ValLo);
-    ASStringEmpty def(&vm.Inner->StringMgr->EmptyNode);
-    UnboxArgStr args(vm, result, *reinterpret_cast<const ASString*>(&def), argc, argv);
-    if (!vm.ExceptionThrown) {
+    ASStringEmpty def(&vm.StringManagerRef->StringMgr->EmptyNode);
+    Scaleform_GFx_AS3_UnboxArgV1 args(vm, result, *reinterpret_cast<const ASString*>(&def), argc, argv);
+    if (!vm.HandleException) {
         uint8_t* self = static_cast<uint8_t*>(pObj) + Scaleform_GFx_AS3_ThunkFunc1_Method_Classes_fl_external_ExtensionContext.adj;
         Scaleform_GFx_AS3_ThunkFunc1_Method_Classes_fl_external_ExtensionContext.fn(self, args.r, args.a1);
     }
@@ -662,7 +662,7 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_external_ExternalInterface_4 {
 struct ASStringNode;
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 struct Value;
-struct LocalVM;
+struct Scaleform_GFx_AS3_VM;
 struct ASString;
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2String_ASString(const Value* val, CheckResult* cr, ASString& out);
 extern const Value& Scaleform_GFx_AS3_Value_GetUndefined();
@@ -673,10 +673,10 @@ extern void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* val);
 
 struct ASStringManager;
 struct ASStringNode {
-    uint64_t unk00;
+    uint64_t pData;
     ASStringManager* pManager;
     uint64_t unk10;
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct ASStringManager {
@@ -690,27 +690,27 @@ struct ASString {
     ASStringNode* pNode;
 
     __forceinline ASString(ASStringNode* n) : pNode(n) {
-        if (++pNode->refCount == 0) {
+        if (++pNode->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(pNode);
         }
     }
     __forceinline ASString(ASStringNode* n, int) : pNode(n) {
-        ++pNode->refCount;
+        ++pNode->RefCount;
     }
     __forceinline ASString(const ASString& o) : pNode(o.pNode) {
-        ++pNode->refCount;
+        ++pNode->RefCount;
     }
     __forceinline ~ASString() {
         ASStringNode* n = pNode;
-        if (--n->refCount == 0) {
+        if (--n->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(n);
         }
     }
     __forceinline void SetNull() {
         ASStringNode* nn = &pNode->pManager->nullNode;
-        ++nn->refCount;
+        ++nn->RefCount;
         ASStringNode* old = pNode;
-        if (--old->refCount == 0) {
+        if (--old->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(old);
         }
         pNode = nn;
@@ -732,14 +732,14 @@ struct VU {
 };
 
 struct Value {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     VU value;
-    __forceinline bool IsWeakRef() const { return (flags & 0x200u) == 0x200u; }
+    __forceinline bool IsWeakRef() const { return (Flags & 0x200u) == 0x200u; }
     __forceinline Value(const Value& o)
-        : flags(o.flags), bonus(o.bonus), value(o.value) {
-        if ((int)(o.flags & 0x1Fu) > 9) {
+        : Flags(o.Flags), Bonus(o.Bonus), value(o.value) {
+        if ((int)(o.Flags & 0x1Fu) > 9) {
             if (o.IsWeakRef()) {
                 Scaleform_GFx_AS3_Value_AddRefWeakRef(&o);
             } else {
@@ -748,7 +748,7 @@ struct Value {
         }
     }
     __forceinline ~Value() {
-        if ((int)(flags & 0x1Fu) > 9) {
+        if ((int)(Flags & 0x1Fu) > 9) {
             if (IsWeakRef()) {
                 Scaleform_GFx_AS3_Value_ReleaseWeakRef(this);
             } else {
@@ -758,20 +758,20 @@ struct Value {
     }
 };
 
-struct StringMgrHolder {
+struct Scaleform_GFx_AS3_StringManager {
     uint8_t unk00[0x208];
-    ASStringManager* stringMgr;
+    ASStringManager* pStringManager;
 };
-struct LocalVM {
+struct Scaleform_GFx_AS3_VM {
     uint8_t unk00[0x10];
-    StringMgrHolder* strHolder;
+    Scaleform_GFx_AS3_StringManager* StringManagerRef;
     uint8_t unk18[0x90];
-    bool handleException;
+    bool HandleException;
 };
-struct DefArgs {
+struct Scaleform_GFx_AS3_DefArgs2 {
     ASString d1;
     Value d2;
-    __forceinline DefArgs(const ASString& p1, const Value& p2) : d1(p1), d2(p2) {}
+    __forceinline Scaleform_GFx_AS3_DefArgs2(const ASString& p1, const Value& p2) : d1(p1), d2(p2) {}
 };
 
 struct BaseA { uint64_t a; };
@@ -782,17 +782,17 @@ typedef void (ExternalInterface::*MethodPtr)(Value&, const ASString&, const Valu
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExternalInterface_4;
 
 struct UnboxBase {
-    LocalVM* vm;
+    Scaleform_GFx_AS3_VM* vm;
     Value* result;
-    __forceinline UnboxBase(LocalVM& v, Value& res) : vm(&v), result(&res) {}
+    __forceinline UnboxBase(Scaleform_GFx_AS3_VM& v, Value& res) : vm(&v), result(&res) {}
 };
 struct UnboxArgV1 : UnboxBase {
     ASString a1;
 
-    __forceinline UnboxArgV1(LocalVM& v, Value& res, uint32_t argc, const Value* argv, const DefArgs& defs)
+    __forceinline UnboxArgV1(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, const Scaleform_GFx_AS3_DefArgs2& defs)
         : UnboxBase(v, res), a1(defs.d1) {
         if (argc > 0) {
-            uint32_t kind = argv[0].flags & 0x1Fu;
+            uint32_t kind = argv[0].Flags & 0x1Fu;
             if ((((kind - 0xCu) <= 3u) || kind == 0xAu) && argv[0].value.vptr.p1 == 0) {
                 a1.SetNull();
             } else {
@@ -805,23 +805,23 @@ struct UnboxArgV1 : UnboxBase {
 struct UnboxArgV2 : UnboxArgV1 {
     const Value* a2;
 
-    __forceinline UnboxArgV2(LocalVM& v, Value& res, uint32_t argc, const Value* argv, const DefArgs& defs)
+    __forceinline UnboxArgV2(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, const Scaleform_GFx_AS3_DefArgs2& defs)
         : UnboxArgV1(v, res, argc, argv, defs), a2(argc > 1 ? &argv[1] : &defs.d2) {
     }
 };
 
 
 struct ThunkInfo {
-    static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
+    static void Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x142400e50
-void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     ExternalInterface* obj = (ExternalInterface*)_this.value.vptr.p1;
-    StringMgrHolder& sm = *vm.strHolder;
-    DefArgs def_ags(ASString(&sm.stringMgr->emptyNode, 0), Value(Scaleform_GFx_AS3_Value_GetUndefined()));
+    Scaleform_GFx_AS3_StringManager& sm = *vm.StringManagerRef;
+    Scaleform_GFx_AS3_DefArgs2 def_ags(ASString(&sm.pStringManager->emptyNode, 0), Value(Scaleform_GFx_AS3_Value_GetUndefined()));
     UnboxArgV2 args(vm, result, argc, argv, def_ags);
-    if (!vm.handleException) {
+    if (!vm.HandleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExternalInterface_4)(*args.result, args.a1, *args.a2);
     }
 }

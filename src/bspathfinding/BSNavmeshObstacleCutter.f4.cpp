@@ -14,7 +14,7 @@ void GenerateCRC(unsigned &, unsigned, unsigned);
 }
 class BSNavmesh;
 struct RestoreFunctor {
-  BSNavmesh *mesh;
+  BSNavmesh *arNavmesh;
 };
 extern void BSTScatterTableBase_ForEachImpl_lambda_20d549fb(void *, const RestoreFunctor &);
 struct MemoryContext {
@@ -239,7 +239,7 @@ bool BSNavmeshObstacleCutter::UndoNavmeshCut(
     for (Index i = first; i < end; ++i)
       arNavmesh.pTriangleToObstacleMap->Erase(i);
 
-    restore.mesh = &arNavmesh;
+    restore.arNavmesh = &arNavmesh;
     BSTScatterTableBase_ForEachImpl_lambda_20d549fb(&arUndoData.RemovedTriangleToObstacleMap.flags, restore);
   }
   if (abUpdateState)

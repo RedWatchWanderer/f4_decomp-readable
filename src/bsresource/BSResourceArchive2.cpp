@@ -163,7 +163,7 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy>
 class BSTSmartPointer {
 public:
-    T* ptr;
+    T* pPtr;
 };
 
 namespace BSResource {
@@ -189,13 +189,13 @@ public:
 
     struct StringLoader {
         unsigned char reserved0[0x10];
-        const void* readBegin;
-        const void* readPos;
-        const void* writeEnd;
-        const void* bufferEnd;
+        const void* InitialPosition;
+        const void* Position;
+        const void* IOBufferPos;
+        const void* IOBufferEnd;
         unsigned char reserved1[0x108];
-        uint32_t stringCount;
-        uint16_t stringFlags;
+        uint32_t NextStringIndex;
+        uint16_t CurrentStringLength;
 
         ErrorCode NextString(const BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount>& stream);
     };
@@ -217,10 +217,10 @@ ErrorCode DataReader::Reset() const
     loader->readPos = loader->readBegin;
     StringLoader* strings = pStringLoader;
     if (strings) {
-        strings->writeEnd = strings->bufferEnd;
-        strings->readPos = strings->readBegin;
-        strings->stringCount = 0;
-        strings->stringFlags = 0;
+        strings->IOBufferPos = strings->IOBufferEnd;
+        strings->Position = strings->InitialPosition;
+        strings->NextStringIndex = 0;
+        strings->CurrentStringLength = 0;
         return strings->NextString(spStream);
     }
     return kErrorSuccess;
@@ -236,14 +236,14 @@ void* BSResource_Archive2_DataReader_DataLoader_GetData(void* owner, void* objec
 
 struct DataReader {
     void* spStream;   // 00
-    void* owner;   // 08
+    void* pDataLoader;   // 08
     void* GetData(void* a, void* b);
 };
 
 // src: reasoned; BSResource_Archive2_DataReader_DataLoader_GetData on the owner with this object and the two values. Name unknown.
 void* DataReader::GetData(void* apBuffer, void* aSize)
 {
-    return BSResource_Archive2_DataReader_DataLoader_GetData(owner, this, apBuffer, aSize);
+    return BSResource_Archive2_DataReader_DataLoader_GetData(pDataLoader, this, apBuffer, aSize);
 }
 }   // namespace ns_BSResource_Archive2_DataReader_GetData
 
@@ -252,16 +252,16 @@ namespace ns_BSResource_Archive2_DataReader_NextString {
 int BSResource_Archive2_DataReader_StringLoader_NextString(void* resource, void* object);
 
 struct DataReader {
-    void* unk00;      // 00
-    void* unk08;      // 08
-    void* resource;   // 10
+    void* spStream;      // 00
+    void* pDataLoader;      // 08
+    void* pStringLoader;   // 10
     int NextString();
 };
 
 // src: reasoned; BSResource_Archive2_DataReader_StringLoader_NextString on the resource with this object, or 8 without a resource. Name unknown.
 int DataReader::NextString()
 {
-    void* resource = this->resource;
+    void* resource = this->pStringLoader;
     if (resource) {
         return BSResource_Archive2_DataReader_StringLoader_NextString(resource, this);
     }
@@ -285,7 +285,7 @@ struct StringLoader {
 // An object with an optional part at +0x10.  src: reasoned name
 struct DataReader {
     char unknown000[0x10];
-    StringLoader* part;
+    StringLoader* pStringLoader;
 
     Member* BSResource_Archive2_DataReader_QCurrentString() const;
 };
@@ -293,7 +293,7 @@ struct DataReader {
 // The part's member, or the default when there is no part.
 Member* DataReader::BSResource_Archive2_DataReader_QCurrentString() const
 {
-    return part ? &part->member : 0;
+    return pStringLoader ? &pStringLoader->member : 0;
 }
 }   // namespace ns_BSResource_Archive2_DataReader_QCurrentString
 
@@ -302,21 +302,21 @@ namespace ns_BSResource_Archive2_DataReader_QCurrentStringLength {
 // src: reasoned; the resource keeps a 16-bit value at +0x13c
 struct StringLoader {
     char unk000[0x13c];
-    unsigned short value;  // 13c
+    unsigned short CurrentStringLength;  // 13c
 };
 
 struct DataReader {
-    void* unk00;                   // 00
-    void* unk08;                   // 08
-    StringLoader* resource;  // 10
+    void* spStream;                   // 00
+    void* pDataLoader;                   // 08
+    StringLoader* pStringLoader;  // 10
     unsigned int QCurrentStringLength() const;
 };
 
 // src: reasoned; the resource 16-bit value, or 0 without a resource. Name unknown.
 unsigned int DataReader::QCurrentStringLength() const
 {
-    StringLoader* resource = this->resource;
-    return resource ? resource->value : 0;
+    StringLoader* resource = this->pStringLoader;
+    return resource ? resource->CurrentStringLength : 0;
 }
 }   // namespace ns_BSResource_Archive2_DataReader_QCurrentStringLength
 
@@ -326,35 +326,35 @@ namespace ns_BSResource_Archive2_RegisteredEvent_ctor {
 // initialising the part at +0x20 from `owner` (BSResource_ID_ctor_char_BSResourceID), and storing `owner` and the two values. Real names
 // unknown.
 
-struct OwnedPointer
+struct BSTSmartPointer_BSResource_Stream
 {
-    OwnedPointer(OwnedPointer&& other) : pointer(other.pointer) { other.pointer = 0; }
+    BSTSmartPointer_BSResource_Stream(BSTSmartPointer_BSResource_Stream&& other) : pPtr(other.pPtr) { other.pPtr = 0; }
 
-    void* pointer;
+    void* pPtr;
 };
 
 struct Buffer
 {
-    Buffer(Buffer&& other) : data(other.data), end(other.end), count(other.count)
+    Buffer(Buffer&& other) : pDataLoader(other.pDataLoader), pStringLoader(other.pStringLoader), TotalFiles(other.TotalFiles)
     {
-        other.data = 0;
-        other.end = 0;
-        other.count = 0;
+        other.pDataLoader = 0;
+        other.pStringLoader = 0;
+        other.TotalFiles = 0;
     }
 
-    void* data;       // 00
-    void* end;        // 08
-    uint32_t count;   // 10
+    void* pDataLoader;       // 00
+    void* pStringLoader;        // 08
+    uint32_t TotalFiles;   // 10
 };
 
 struct Data
 {
-    Data(Data&& other) : owned(static_cast<OwnedPointer&&>(other.owned)),
+    Data(Data&& other) : owned(static_cast<BSTSmartPointer_BSResource_Stream&&>(other.owned)),
                                            buffer(static_cast<Buffer&&>(other.buffer))
     {
     }
 
-    OwnedPointer owned;   // 00
+    BSTSmartPointer_BSResource_Stream owned;   // 00
     Buffer buffer;        // 08
 };
 
@@ -368,24 +368,24 @@ struct Link
     void* unk08;   // 08
 };
 
-struct Record
+struct BSResource_Archive2_RegisteredEvent
 {
-    Record(Data&& source, Owner* owner, int32_t first, int32_t second);
+    BSResource_Archive2_RegisteredEvent(Data&& source, Owner* owner, int32_t first, int32_t second);
 
-    Data data;        // 00
+    Data Reader;        // 00
     Link link;        // 20
-    Owner* owner;     // 30
-    int32_t first;             // 38
-    int32_t second;            // 3c
+    Owner* pNameText;     // 30
+    int32_t ContentsFormat;             // 38
+    int32_t FileCount;            // 3c
 };
 
-Record::Record(Data&& amReader, Owner* apNameText, int32_t aContentsFormat, int32_t aFileCount)
-    : data(static_cast<Data&&>(amReader))
+BSResource_Archive2_RegisteredEvent::BSResource_Archive2_RegisteredEvent(Data&& amReader, Owner* apNameText, int32_t aContentsFormat, int32_t aFileCount)
+    : Reader(static_cast<Data&&>(amReader))
 {
     link.BSResource_ID_ctor_char_BSResourceID(apNameText);
-    this->owner = apNameText;
-    this->first = aContentsFormat;
-    this->second = aFileCount;
+    this->pNameText = apNameText;
+    this->ContentsFormat = aContentsFormat;
+    this->FileCount = aFileCount;
 }
 }   // namespace ns_BSResource_Archive2_RegisteredEvent_ctor
 
@@ -434,9 +434,9 @@ extern "C" void* BSResource_StreamBase_vftable;
 struct ReaderStream {
     void* vtable;
     uint8_t unk08[8];
-    void* unk10;
+    void* spSource;
     uint8_t unk18[0x10];
-    void* unk28;
+    void* Name;
 };
 
 struct RefCounted {
@@ -448,8 +448,8 @@ struct RefCounted {
 extern "C" void BSResource_Archive2_ReaderStream_dtor(ReaderStream* self)
 {
     self->vtable = &BSResource_Archive2_ReaderStream_vftable;
-    BSFixedString_dtor(&self->unk28);
-    RefCounted* rc = static_cast<RefCounted*>(self->unk10);
+    BSFixedString_dtor(&self->Name);
+    RefCounted* rc = static_cast<RefCounted*>(self->spSource);
     if (rc != nullptr) {
         long eax = rc->refCount;
         long edx;
@@ -472,49 +472,49 @@ namespace ns_BSResource_Archive2_ReaderStream_ctor_BSResourceArchive2 {
 extern const void* BSResource_StreamBase_vftable[];
 extern const void* BSResource_Archive2_ReaderStream_vftable[];
 
-struct ArchiveRecord
+struct BSResource_Stream
 {
     const void* dispatch;
-    uint32_t recordIndex;
-    long referenceFlags;
+    uint32_t uiTotalSize;
+    long uiFlags;
 
     void AddReference()
     {
-        long observed = referenceFlags;
+        long observed = uiFlags;
         long expected;
         do
         {
             expected = observed;
-            observed = _InterlockedCompareExchange(&referenceFlags, expected + 0x1000, expected);
+            observed = _InterlockedCompareExchange(&uiFlags, expected + 0x1000, expected);
         } while (observed != expected);
     }
 };
 
 struct SharedName;
-struct StreamBase
+struct BSResource_Archive2_ReaderStream
 {
     const void* dispatch;
-    uint32_t length;
-    uint32_t flags;
+    uint32_t uiTotalSize;
+    uint32_t uiFlags;
 
-    void CopyFrom(const StreamBase& source)
+    void CopyFrom(const BSResource_Archive2_ReaderStream& source)
     {
         dispatch = BSResource_StreamBase_vftable;
-        length = source.length;
-        flags = source.flags & 1;
+        uiTotalSize = source.uiTotalSize;
+        uiFlags = source.uiFlags & 1;
     }
 };
 
-struct ReaderStream : StreamBase
+struct ReaderStream : BSResource_Archive2_ReaderStream
 {
-    ArchiveRecord* record;
+    BSResource_Stream* spSource;
     void* readBuffer;
-    uint64_t fileOffset;
-    SharedName* name;
-    uint32_t position;
-    uint32_t packedSize;
-    uint32_t unpackedSize;
-    uint32_t formatFlags;
+    uint64_t StartOffset;
+    SharedName* Name;
+    uint32_t CurrentRelativeOffset;
+    uint32_t CompressedSize;
+    uint32_t UncompressedSize;
+    uint32_t Flags;
 };
 
 void BSFixedString_ctor_2(SharedName** name, SharedName* const* source);
@@ -523,17 +523,17 @@ ReaderStream* BSResource_Archive2_ReaderStream_ctor(ReaderStream* stream, const 
 {
     stream->CopyFrom(arRhs);
     stream->dispatch = BSResource_Archive2_ReaderStream_vftable;
-    stream->record = arRhs.record;
-    ArchiveRecord* record = arRhs.record;
+    stream->spSource = arRhs.spSource;
+    BSResource_Stream* record = arRhs.spSource;
     if (record)
         record->AddReference();
     stream->readBuffer = 0;
-    stream->fileOffset = arRhs.fileOffset;
-    BSFixedString_ctor_2(&stream->name, &arRhs.name);
-    stream->position = 0;
-    stream->packedSize = arRhs.packedSize;
-    stream->unpackedSize = arRhs.unpackedSize;
-    stream->formatFlags = arRhs.formatFlags & 0x23ff;
+    stream->StartOffset = arRhs.StartOffset;
+    BSFixedString_ctor_2(&stream->Name, &arRhs.Name);
+    stream->CurrentRelativeOffset = 0;
+    stream->CompressedSize = arRhs.CompressedSize;
+    stream->UncompressedSize = arRhs.UncompressedSize;
+    stream->Flags = arRhs.Flags & 0x23ff;
     return stream;
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_ctor_BSResourceArchive2
@@ -582,7 +582,7 @@ public:
     virtual ErrorCode DoFlush();
     virtual ErrorCode DoReadAt(void* apBuffer, uint64_t aSize, uint64_t aOffset, uint64_t* apRead);
 
-    uint32_t uiSize;
+    uint32_t uiTotalSize;
     uint32_t uiFlags;
 };
 
@@ -648,7 +648,7 @@ BSResource::ErrorCode BSResource::Archive2::ReaderStream::DoOpen()
             eRead = ReadU32(pSource, &UncompressedSize, uiOffset, &uiRead);
             CurrentRelativeOffset += 4;
             CompressedSize -= CurrentRelativeOffset;
-            uiSize = UncompressedSize;
+            uiTotalSize = UncompressedSize;
             if (eRead)
                 return eRead;
         }
@@ -662,7 +662,7 @@ BSResource::ErrorCode BSResource::Archive2::ReaderStream::DoOpen()
             eRead = ReadU32(pSource, &UncompressedSize, uiOffset, &uiRead);
             CurrentRelativeOffset += 4;
             CompressedSize -= CurrentRelativeOffset;
-            uiSize = UncompressedSize;
+            uiTotalSize = UncompressedSize;
             if (eRead)
                 return eRead;
         }
@@ -710,12 +710,12 @@ public:
     uint64_t unk08;
     AsyncStream* source;
     uint64_t unk18;
-    uint64_t startOffset;
-    uint64_t unk28;
-    uint32_t position;
-    uint32_t unk34;
-    uint32_t size;
-    uint32_t flags;
+    uint64_t StartOffset;
+    uint64_t Name;
+    uint32_t CurrentRelativeOffset;
+    uint32_t CompressedSize;
+    uint32_t UncompressedSize;
+    uint32_t Flags;
 };
 
 // Reads from the file. Files stored in the two special forms (flag bits 8 and 9) go through their own readers;
@@ -723,22 +723,22 @@ public:
 // the result is 0; an unusable source gives 8.
 uint32_t ReaderStream::DoRead(void* apBuffer, uint64_t aBytes, uint64_t& arRead)
 {
-    if (flags & 0x100) {
+    if (Flags & 0x100) {
         return StandardRead(apBuffer, aBytes, arRead);
     }
-    if (flags & 0x200) {
+    if (Flags & 0x200) {
         return PlatformRead(apBuffer, aBytes, arRead);
     }
-    if (position < size) {
+    if (CurrentRelativeOffset < UncompressedSize) {
         AsyncStream* stream = source;
-        uint64_t offset = position + startOffset;
+        uint64_t offset = CurrentRelativeOffset + StartOffset;
         uint32_t result;
         if (stream->flags & 1) {
             result = 8;
         } else {
             result = stream->DoReadAt(apBuffer, aBytes, offset, arRead);
         }
-        position += static_cast<uint32_t>(arRead);
+        CurrentRelativeOffset += static_cast<uint32_t>(arRead);
         return result;
     }
     arRead = 0;
@@ -782,8 +782,8 @@ public:
     virtual ErrorCode DoSetEndOfStream();
     virtual ErrorCode DoPrefetchAt(uint64_t bytes, uint64_t offset, uint32_t priority) const;
 
-    uint32_t totalSize;
-    uint32_t flags;
+    uint32_t uiTotalSize;
+    uint32_t uiFlags;
 };
 
 // A stream over a file inside an archive: its stream at 0x10, start offset at 0x20, sizes at 0x34/0x38, flags at 0x3c (0x300: compressed).  src: modding community (CommonLibF4 BSResource::Archive2::ReaderStream)
@@ -791,25 +791,25 @@ class ReaderStream : public Stream {
 public:
     ErrorCode DoPrefetchAll(uint32_t priority) const;
 
-    Stream* source;
+    Stream* spSource;
     uint64_t unk18;
-    uint64_t startOffset;
-    uint64_t name;
-    uint32_t currentRelativeOffset;
-    uint32_t compressedSize;
-    uint32_t uncompressedSize;
-    uint32_t fileFlags;
+    uint64_t StartOffset;
+    uint64_t Name;
+    uint32_t CurrentRelativeOffset;
+    uint32_t CompressedSize;
+    uint32_t UncompressedSize;
+    uint32_t Flags;
 };
 
 // Prefetches the whole file from the archive: its stored (compressed or plain) bytes.  src: modding community (CommonLibF4 + Address Library)
 ErrorCode ReaderStream::DoPrefetchAll(uint32_t aPriority) const
 {
-    uint32_t bytes = (fileFlags & 0x300) ? compressedSize : uncompressedSize;
-    Stream* stream = source;
-    if (stream->flags & 1) {
+    uint32_t bytes = (Flags & 0x300) ? CompressedSize : UncompressedSize;
+    Stream* stream = spSource;
+    if (stream->uiFlags & 1) {
         return kUnsupported;
     }
-    return stream->DoPrefetchAt(bytes, startOffset, aPriority);
+    return stream->DoPrefetchAt(bytes, StartOffset, aPriority);
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_DoPrefetchAll
 
@@ -826,18 +826,18 @@ public:
     void DoClose();
 
     char unk00[0x3c];
-    uint32_t flags;
+    uint32_t Flags;
 };
 
 // Closes the archived file: frees the decompressor it used and clears the compression bits.  src: modding community (CommonLibF4 + Address Library)
 void ReaderStream::DoClose()
 {
-    if (flags & 0x100) {
+    if (Flags & 0x100) {
         BSResource_Archive2_ReaderStream_DestroyStandardContext(this);
-    } else if (flags & 0x200) {
+    } else if (Flags & 0x200) {
         BSResource_Archive2_ReaderStream_DestroyPlatformContext(this);
     }
-    flags &= ~0x300;
+    Flags &= ~0x300;
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_DoClose
 
@@ -873,15 +873,15 @@ class ReaderStream : public StreamBase {
 public:
     uint64_t DoGetKey() const;
 
-    StreamBase* source;
+    StreamBase* spSource;
     uint64_t unk18;
-    uint64_t startOffset;
+    uint64_t StartOffset;
 };
 
 // The key of a file in an archive: the archive's key combined with the file's offset.  src: modding community (CommonLibF4 + Address Library)
 uint64_t ReaderStream::DoGetKey() const
 {
-    return source->DoGetKey() | startOffset;
+    return spSource->DoGetKey() | StartOffset;
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_DoGetKey
 
@@ -907,7 +907,7 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCount> class BSTSmartPointer
 {
 public:
-    T* ptr;
+    T* pPtr;
 };
 
 namespace BSResource {
@@ -931,18 +931,18 @@ public:
     public:
         ErrorCode UpdateInput(const BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount>& arSource, unsigned __int64 aStartOffset, unsigned int& arOffset, unsigned int aFlags) throw();
 
-        uint8_t* pNextIn;
-        unsigned int uiAvailIn;
-        unsigned int uiTotalIn;
-        uint8_t* pNextOut;
-        unsigned int uiAvailOut;
-        unsigned int uiTotalOut;
+        uint8_t* ZStream_next_in;
+        unsigned int ZStream_avail_in;
+        unsigned int ZStream_total_in;
+        uint8_t* ZStream_next_out;
+        unsigned int ZStream_avail_out;
+        unsigned int ZStream_total_out;
         uint8_t unk020[0x68 - 0x20];
-        uint8_t* pBuffer;
-        uint8_t* pReadPos;
+        uint8_t* pOutputBuffer;
+        uint8_t* pCurrentOut;
         uint8_t unk078[0x94 - 0x78];
-        unsigned int uiBufferSize;
-        unsigned int uiBuffered;
+        unsigned int OutputSize;
+        unsigned int OutputAvail;
     };
 
     ErrorCode StandardRead(void* apBuffer, unsigned __int64 aBytes, unsigned __int64& arRead) const throw();
@@ -973,19 +973,19 @@ BSResource::ErrorCode BSResource::Archive2::ReaderStream::StandardRead(void* apB
     if (aBytes) {
     do {
         StandardContext* pCtx = pStandardCtx;
-        if (pCtx->uiBuffered == 0) {
+        if (pCtx->OutputAvail == 0) {
             eResult = pCtx->UpdateInput(spSource, StartOffset, const_cast<unsigned int&>(CurrentRelativeOffset), Flags & 0x1000);
             pCtx = pStandardCtx;
-            if (pCtx->uiAvailIn != 0) {
-                const unsigned int uiPrevOut = pCtx->uiTotalOut;
-                pCtx->uiAvailOut = pCtx->uiBufferSize;
-                pStandardCtx->pNextOut = pStandardCtx->pBuffer;
-                pStandardCtx->pReadPos = pStandardCtx->pBuffer;
+            if (pCtx->ZStream_avail_in != 0) {
+                const unsigned int uiPrevOut = pCtx->ZStream_total_out;
+                pCtx->ZStream_avail_out = pCtx->OutputSize;
+                pStandardCtx->ZStream_next_out = pStandardCtx->pOutputBuffer;
+                pStandardCtx->pCurrentOut = pStandardCtx->pOutputBuffer;
                 const int iResult = inflate(pStandardCtx, 2);
                 if (iResult == 0) {
-                    pStandardCtx->uiBuffered = pStandardCtx->uiTotalOut - uiPrevOut;
+                    pStandardCtx->OutputAvail = pStandardCtx->ZStream_total_out - uiPrevOut;
                 } else if (iResult == 1) {
-                    pStandardCtx->uiBuffered = pStandardCtx->uiTotalOut - uiPrevOut;
+                    pStandardCtx->OutputAvail = pStandardCtx->ZStream_total_out - uiPrevOut;
                     inflateEnd(pStandardCtx);
                 } else {
                     eResult = kFailed;
@@ -993,18 +993,18 @@ BSResource::ErrorCode BSResource::Archive2::ReaderStream::StandardRead(void* apB
             }
         }
         pCtx = pStandardCtx;
-        const unsigned int uiBuffered = pCtx->uiBuffered;
+        const unsigned int uiBuffered = pCtx->OutputAvail;
         if (!uiBuffered)
             break;
         unsigned __int64 uiCount = uiBuffered;
         if (aBytes < uiCount)
             uiCount = aBytes;
         if (pDest) {
-            memcpy_s(pDest, uiCount, pCtx->pReadPos, uiCount);
+            memcpy_s(pDest, uiCount, pCtx->pCurrentOut, uiCount);
             pDest += uiCount;
         }
-        pStandardCtx->pReadPos += uiCount;
-        pStandardCtx->uiBuffered -= static_cast<unsigned int>(uiCount);
+        pStandardCtx->pCurrentOut += uiCount;
+        pStandardCtx->OutputAvail -= static_cast<unsigned int>(uiCount);
         uiTotal += static_cast<unsigned int>(uiCount);
         aBytes -= uiCount;
     } while (aBytes && eResult == kNone);
@@ -1204,14 +1204,14 @@ struct Slot {
 };
 
 // The object whose two parallel tables are cleared.  src: reasoned name
-struct TableOwner {
+struct BSResource_SDirectory2_Cursor {
     uint8_t m_pad000[0x08];
     Slot m_slots[15];        // +0x008 .. +0x0f8
     uint8_t m_pad0f8[0x08];
-    uint32_t m_flags[16];    // +0x100 .. +0x140
-    uint32_t m_count140;     // +0x140
+    uint32_t uiPosA[16];    // +0x100 .. +0x140
+    uint32_t uiDepth;     // +0x140
     uint8_t m_pad144[0x2c];
-    void* m_field170;        // +0x170
+    void* pIndex;        // +0x170
 };
 
 // Releases the owner's bookkeeping state.  src: reasoned name
@@ -1219,22 +1219,22 @@ extern "C" void BSReadWriteLock_UnlockRead(void* object);
 
 // Clears every used slot and flag, then releases the owner's state.
 // src: reasoned name
-void ClearTables(TableOwner* apPtr)
+void ClearTables(BSResource_SDirectory2_Cursor* apPtr)
 {
     if (apPtr == NULL)
         return;
 
-    uint32_t count = apPtr->m_count140;
+    uint32_t count = apPtr->uiDepth;
     if (count != 0) {
         uint32_t i = count - 1;
         do {
             apPtr->m_slots[i].m_pValue = NULL;
-            apPtr->m_flags[i] = 0;
+            apPtr->uiPosA[i] = 0;
         } while (i-- != 0);
-        apPtr->m_count140 = 0;
+        apPtr->uiDepth = 0;
     }
 
-    BSReadWriteLock_UnlockRead((char*)apPtr->m_field170 + 0x1c58);
+    BSReadWriteLock_UnlockRead((char*)apPtr->pIndex + 0x1c58);
 }
 }   // namespace ns_BSResource_SDirectory2_HandlePolicy_ReleaseReader
 
@@ -1244,10 +1244,10 @@ extern "C" void BSReadWriteLock_UnlockWrite(void* self);
 
 struct Cursor {
     uint8_t unk00[0x100];
-    uint32_t unk100[0x10];
-    uint32_t count140;
+    uint32_t uiPosA[0x10];
+    uint32_t uiDepth;
     uint8_t unk144[0x2c];
-    void* ptr170;
+    void* pIndex;
 };
 
 extern "C" void BSResource_SDirectory2_HandlePolicy_ReleaseWriter(Cursor* apPtr)
@@ -1255,22 +1255,22 @@ extern "C" void BSResource_SDirectory2_HandlePolicy_ReleaseWriter(Cursor* apPtr)
     if (apPtr == nullptr) {
         return;
     }
-    uint32_t count = apPtr->count140;
+    uint32_t count = apPtr->uiDepth;
     if (count != 0) {
         uint32_t i = count - 1;
         do {
             uint64_t idx = static_cast<uint64_t>(i) * 2;
             *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(apPtr) + idx * 8 + 8) = 0;
-            apPtr->unk100[i] = 0;
+            apPtr->uiPosA[i] = 0;
             uint32_t prev = i;
             --i;
             if (prev == 0) {
                 break;
             }
         } while (true);
-        apPtr->count140 = 0;
+        apPtr->uiDepth = 0;
     }
-    BSReadWriteLock_UnlockWrite(reinterpret_cast<uint8_t*>(apPtr->ptr170) + 0x1c58);
+    BSReadWriteLock_UnlockWrite(reinterpret_cast<uint8_t*>(apPtr->pIndex) + 0x1c58);
 }
 }   // namespace ns_BSResource_SDirectory2_HandlePolicy_ReleaseWriter
 
@@ -1357,9 +1357,9 @@ template <class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSma
 namespace BSResource {
 class Stream;
 struct ID {
-    uint32_t file;
-    uint32_t ext;
-    uint32_t dir;
+    uint32_t uiFile;
+    uint32_t uiExt;
+    uint32_t uiDir;
 };
 }
 
@@ -1393,20 +1393,20 @@ public:
     };
 
     struct Cursor {
-        PageHandle path[MaxDepth];
-        uint32_t indices[MaxDepth];
-        uint32_t depth;
+        PageHandle PageA[MaxDepth];
+        uint32_t uiPosA[MaxDepth];
+        uint32_t uiDepth;
     };
 
     bool CursorGoto(Cursor& cursor, const typename Format::KeyType& key) const;
 
     bool CursorGetAt(const Cursor& cursor, typename Format::EntryType& entry) const {
-        if (cursor.depth != depth)
+        if (cursor.uiDepth != depth)
             return false;
         const uint32_t level = depth - 1;
-        const typename Format::LeafNode* leaf = static_cast<const typename Format::LeafNode*>(cursor.path[level].page);
+        const typename Format::LeafNode* leaf = static_cast<const typename Format::LeafNode*>(cursor.PageA[level].page);
         const typename Format::EntryType* found;
-        if (Format::GetAt(leaf, cursor.indices[level], found)) {
+        if (Format::GetAt(leaf, cursor.uiPosA[level], found)) {
             entry = *found;
             return true;
         }
@@ -1600,13 +1600,13 @@ void* BSBTreeFile_BPTree_CursorGoto_Archive2(void* part, void* object, void* val
 
 struct Cursor {
     char unk000[0x170];
-    char* manager;  // 170
+    char* pIndex;  // 170
 };
 
 // src: reasoned; BSBTreeFile_BPTree_CursorGoto_Archive2 on the manager +0x1c38 part with this object and the value. Name unknown.
 void* BSResource_SDirectory2_Goto(Cursor* arCursor, void* arID)
 {
-    return BSBTreeFile_BPTree_CursorGoto_Archive2(arCursor->manager + 0x1c38, arCursor, arID);
+    return BSBTreeFile_BPTree_CursorGoto_Archive2(arCursor->pIndex + 0x1c38, arCursor, arID);
 }
 }   // namespace ns_BSResource_SDirectory2_Goto
 
@@ -1720,7 +1720,7 @@ namespace BSResource
             class Entry
             {
             public:
-                ID kName;
+                ID NameID;
                 uint8_t pad0c[0x1c];
             };
 
@@ -1730,7 +1730,7 @@ namespace BSResource
             class CursorWithEntry : public TreeType::Cursor
             {
             public:
-                Entry kEntry;
+                Entry E;
             };
 
             uint8_t pad00[0x1c38];
@@ -1738,7 +1738,7 @@ namespace BSResource
 
             bool CursorNext(CursorWithEntry& arCursor) const
             {
-                return kTree.CursorNext(arCursor, arCursor.kEntry);
+                return kTree.CursorNext(arCursor, arCursor.E);
             }
         };
     }
@@ -1765,7 +1765,7 @@ namespace BSResource
             bool bresult = arCursor.pIndex->CursorNext(arCursor);
             if (bresult)
             {
-                arID = arCursor.kEntry.kName;
+                arID = arCursor.E.NameID;
                 Retrieve(arCursor, arspStream);
             }
             return bresult;
@@ -1782,7 +1782,7 @@ struct TreeEntry
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t StringName;
 };
 
 struct TreeNode
@@ -1815,21 +1815,21 @@ struct Index;
 
 struct Cursor
 {
-    TreeLevel levels[16];
-    uint32_t indices[16];
-    uint32_t depth;
+    TreeLevel PageA[16];
+    uint32_t uiPosA[16];
+    uint32_t uiDepth;
     uint32_t unk144;
     uint64_t unk148;
     uint64_t unk150;
     uint64_t unk158;
     uint64_t unk160;
-    uint64_t unk168;
-    Index* owner;
+    uint64_t E_StringName;
+    Index* pIndex;
 
     bool GetEntry(uint32_t level, TreeEntry*& entry) const
     {
-        TreeNode* node = levels[level].node;
-        uint32_t index = indices[level];
+        TreeNode* node = PageA[level].node;
+        uint32_t index = uiPosA[level];
         bool valid = index < node->Count();
         if (valid)
             entry = &node->entries[index];
@@ -1847,11 +1847,11 @@ struct Index
 
 bool BSResource_SDirectory2_Exists(Cursor* arCursor, void* arID)
 {
-    bool bresult = BSBTreeFile_BPTree_CursorGoto_Archive2(arCursor->owner->GetTree(), arCursor, arID);
+    bool bresult = BSBTreeFile_BPTree_CursorGoto_Archive2(arCursor->pIndex->GetTree(), arCursor, arID);
     if (bresult)
     {
-        uint32_t treeDepth = reinterpret_cast<TreeRoot*>(arCursor->owner->GetTree())->depth;
-        if (arCursor->depth == treeDepth)
+        uint32_t treeDepth = reinterpret_cast<TreeRoot*>(arCursor->pIndex->GetTree())->depth;
+        if (arCursor->uiDepth == treeDepth)
         {
             uint32_t level = treeDepth - 1;
             TreeEntry* entry;
@@ -1879,9 +1879,9 @@ enum ErrorCode { RC_OK = 0 };
 
 struct Info
 {
-    Info() { uiFileSize = 0; memset(&uiModifyTime, 0, sizeof(uiModifyTime)); memset(&uiCreateTime, 0, sizeof(uiCreateTime)); }
-    uint64_t uiModifyTime;
-    uint64_t uiCreateTime;
+    Info() { uiFileSize = 0; memset(&ModifyTime, 0, sizeof(ModifyTime)); memset(&CreateTime, 0, sizeof(CreateTime)); }
+    uint64_t ModifyTime;
+    uint64_t CreateTime;
     uint64_t uiFileSize;
 };
 
@@ -2045,33 +2045,33 @@ struct Stream {
     uint8_t state;
 };
 
-struct Object {
+struct BSResource_Archive2_ReaderStream {
     uint64_t unk00;
     uint64_t unk08;
-    Stream* inner;
+    Stream* spSource;
     uint64_t unk18;
-    uint64_t data;
-    uint64_t unk28;
-    uint32_t index;
+    uint64_t StartOffset;
+    uint64_t Name;
+    uint32_t CurrentRelativeOffset;
 };
 
 struct Context {
-    Object* object;
+    BSResource_Archive2_ReaderStream* __this;
 };
 
 int BSResourceArchive2_lambda_09e90382_operator_call(Context* context)
 {
-    Object* object = context->object;
+    BSResource_Archive2_ReaderStream* object = context->__this;
     uint64_t nread = 0;
     int8_t success = 0;
-    uint64_t value = object->index + object->data;
-    Stream* inner = object->inner;
+    uint64_t value = object->CurrentRelativeOffset + object->StartOffset;
+    Stream* inner = object->spSource;
     int result;
     if (inner->state & 1)
         result = 8;
     else
         result = inner->unk38(&success, 1, value, &nread);
-    context->object->index += success + 1;
+    context->__this->CurrentRelativeOffset += success + 1;
     return result;
 }
 }   // namespace ns_BSResourceArchive2_lambda_09e90382_operator_call
@@ -2092,41 +2092,41 @@ struct Stream
     uint8_t flags;
 };
 
-struct Object
+struct BSResource_Archive2_ReaderStream
 {
     uint64_t unk00;
-    uint32_t field08;
-    uint32_t unk0c;
-    Stream* sub;
+    uint32_t uiTotalSize;
+    uint32_t uiFlags;
+    Stream* spSource;
     uint64_t unk18;
-    uint64_t base;
-    uint64_t unk28;
-    uint32_t position;
-    uint32_t remaining;
-    uint32_t field38;
+    uint64_t StartOffset;
+    uint64_t Name;
+    uint32_t CurrentRelativeOffset;
+    uint32_t CompressedSize;
+    uint32_t UncompressedSize;
 };
 
 struct Context
 {
-    Object* object;
+    BSResource_Archive2_ReaderStream* __this;
 };
 
 uint32_t BSResourceArchive2_lambda_3026cdb7_operator_call(Context* context)
 {
     uint64_t resultCount = 0;
     uint32_t result;
-    Stream* sub = context->object->sub;
-    uint64_t offset = (uint64_t)context->object->position + context->object->base;
-    uint32_t* value = &context->object->field38;
+    Stream* sub = context->__this->spSource;
+    uint64_t offset = (uint64_t)context->__this->CurrentRelativeOffset + context->__this->StartOffset;
+    uint32_t* value = &context->__this->UncompressedSize;
 
     if (sub->flags & 1)
         result = 8;
     else
         result = sub->unk38(value, 4, offset, &resultCount);
 
-    context->object->position += 4;
-    context->object->remaining -= context->object->position;
-    context->object->field08 = context->object->field38;
+    context->__this->CurrentRelativeOffset += 4;
+    context->__this->CompressedSize -= context->__this->CurrentRelativeOffset;
+    context->__this->uiTotalSize = context->__this->UncompressedSize;
     return result;
 }
 }   // namespace ns_BSResourceArchive2_lambda_3026cdb7_operator_call
@@ -2139,7 +2139,7 @@ extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 
 struct Index {
     uint8_t unk00[0x1c58];
-    BSReadWriteLock lock1c58;
+    BSReadWriteLock Lock;
 };
 
 struct Entry10 {
@@ -2151,10 +2151,10 @@ struct Cursor {
     uint8_t unk00[8];
     Entry10 entries[15];
     uint8_t unkF8[8];
-    uint32_t arr100[16];
-    uint32_t count140;
+    uint32_t uiPosA[16];
+    uint32_t uiDepth;
     uint8_t unk144[0x2c];
-    Index* sub170;
+    Index* pIndex;
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_SDirectory2;
@@ -2164,18 +2164,18 @@ extern bool BSResource_SDirectory2_Retrieve_ID_Stream(Cursor* s, void* a1, void*
 // src: PC_PDB_2019 0x141b72750
 bool LocalFn(void* arID, void* arspStream) {
     Cursor* s = BSResource_SDirectory2_ThreadCursor_GetCursor(BSTSingletonSDMBase_pinstanceS_SDirectory2);
-    BSReadWriteLock_LockForRead(&s->sub170->lock1c58);
+    BSReadWriteLock_LockForRead(&s->pIndex->Lock);
     bool ok = BSResource_SDirectory2_Retrieve_ID_Stream(s, arID, arspStream);
-    uint32_t n = s->count140;
+    uint32_t n = s->uiDepth;
     if (n != 0) {
         uint32_t i = n - 1;
         do {
             s->entries[i].ptr00 = nullptr;
-            s->arr100[i] = 0;
+            s->uiPosA[i] = 0;
         } while (i-- != 0);
-        s->count140 = 0;
+        s->uiDepth = 0;
     }
-    BSReadWriteLock_UnlockRead(&s->sub170->lock1c58);
+    BSReadWriteLock_UnlockRead(&s->pIndex->Lock);
     return ok;
 }
 }   // namespace ns_BSResource_SDirectory2_Retrieve_ID
@@ -2188,7 +2188,7 @@ public:
     BSFixedString(const BSFixedString& other) throw();
 
 private:
-    const char* data;
+    const char* pData;
 };
 
 const char* BSFixedString_QString(const char* const* name);
@@ -2361,8 +2361,8 @@ public:
 
 private:
     std::aligned_storage<0x154, 4>::type streamPrefix;
-    uint8_t archiveIndex;
-    uint16_t archiveEntryKind;
+    uint8_t E_DataFileIndex;
+    uint16_t E_ChunkOffsetOrType;
     Location* location;
     union {
         const char* looseFileName;
@@ -2371,8 +2371,8 @@ private:
             uint32_t dataSize;
         } entry;
     };
-    BSFixedString name;
-    ArchiveTable* archiveTable;
+    BSFixedString E_StringName;
+    ArchiveTable* pIndex;
 };
 
 } // namespace Archive2
@@ -2384,20 +2384,20 @@ void BSTSmartPointer_operator_assign_BSXAudio2DataSrc(BSResource::StreamPtr<BSRe
 bool BSResource::Archive2::ReaderStream::OpenAsyncReader(StreamPtr<AsyncStream>& arspStream)
 {
     bool opened = false;
-    if (archiveEntryKind == 0) {
+    if (E_ChunkOffsetOrType == 0) {
         const char* fileName = BSFixedString_QString(&looseFileName);
         Location* source = location;
         const void* info = nullptr;
         opened = (fileName ? source->CreateAsyncStream(fileName, arspStream, info, false, nullptr) : kNotFound) == kSuccess;
     } else {
-        ArchiveTable* table = archiveTable;
-        uint32_t index = archiveIndex;
+        ArchiveTable* table = pIndex;
+        uint32_t index = E_DataFileIndex;
         if (index < table->ArchiveCount()) {
             StreamPtr<AsyncStream> asyncArchive;
             StreamPtr<Stream> archive = table->archives.GetArchive(index);
             archive.stream->CreateAsync(asyncArchive);
             if (asyncArchive.stream) {
-                AsyncReaderStream* reader = new AsyncReaderStream(asyncArchive, location, entry.dataSize, name);
+                AsyncReaderStream* reader = new AsyncReaderStream(asyncArchive, location, entry.dataSize, E_StringName);
                 BSTSmartPointer_operator_assign_BSXAudio2DataSrc(&arspStream, reader);
                 opened = true;
             }
@@ -3171,26 +3171,26 @@ struct WalkState {
 };
 
 // Walks an owner's blocks.  src: reasoned name
-struct BlockWalker {
-    Owner* owner;
+struct BSBTreeFile_BPTree {
+    Owner* pFPol;
     WalkState state;
-    uint32_t index;
-    uint32_t count;
+    uint32_t uiActive;
+    uint32_t uiDepth;
 
-    BlockWalker(Owner* owner);
+    BSBTreeFile_BPTree(Owner* owner);
 };
 
-BlockWalker::BlockWalker(Owner* owner)
-    : owner(owner), index(0), count(0)
+BSBTreeFile_BPTree::BSBTreeFile_BPTree(Owner* owner)
+    : pFPol(owner), uiActive(0), uiDepth(0)
 {
     state.cursor = 0;
     Block* first = 0;
     uint32_t uifresh = 0;
-    bool found = BSBTreeFile_MemoryPager_AcquireRoot(this->owner, &first, &state.cursor, &uifresh);
+    bool found = BSBTreeFile_MemoryPager_AcquireRoot(this->pFPol, &first, &state.cursor, &uifresh);
     state.block = first;
     if (uifresh)
         first->flags = 0x80000000;
-    count += found;
+    uiDepth += found;
 }
 }   // namespace ns_BSBTreeFile_BPTree_ctor_Archive2
 
@@ -3313,18 +3313,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists141B73B60 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSResource_ArchiveRegisteredEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists141B73B60();
+    BSTEventSource_BSResource_ArchiveRegisteredEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists141B73B60::LockedLists141B73B60() : flag(false)
+BSTEventSource_BSResource_ArchiveRegisteredEvent::BSTEventSource_BSResource_ArchiveRegisteredEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSResource_ArchiveRegisteredEvent_ctor
@@ -3356,18 +3356,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists141B73BD0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSResource_Archive2_ClearRegistryEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists141B73BD0();
+    BSTEventSource_BSResource_Archive2_ClearRegistryEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists141B73BD0::LockedLists141B73BD0() : flag(false)
+BSTEventSource_BSResource_Archive2_ClearRegistryEvent::BSTEventSource_BSResource_Archive2_ClearRegistryEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSResource_Archive2_ClearRegistryEvent_ctor
@@ -3399,18 +3399,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists141B73C40 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSResource_Archive2_RegisteredEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists141B73C40();
+    BSTEventSource_BSResource_Archive2_RegisteredEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists141B73C40::LockedLists141B73C40() : flag(false)
+BSTEventSource_BSResource_Archive2_RegisteredEvent::BSTEventSource_BSResource_Archive2_RegisteredEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSResource_Archive2_RegisteredEvent_ctor
@@ -3442,18 +3442,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists141B73CB0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSResource_Archive2_StreamOpenedEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists141B73CB0();
+    BSTEventSource_BSResource_Archive2_StreamOpenedEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists141B73CB0::LockedLists141B73CB0() : flag(false)
+BSTEventSource_BSResource_Archive2_StreamOpenedEvent::BSTEventSource_BSResource_Archive2_StreamOpenedEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSResource_Archive2_StreamOpenedEvent_ctor
@@ -3512,17 +3512,17 @@ inline uint32_t Capacity(uint32_t n)
     return n > 2 ? RoundUpToPowerOfTwo(n) : 2;
 }
 
-struct Table
+struct BSTSmallIndexScatterTable
 {
     uint64_t pad0;
-    void* data;         // 0x08
-    uint32_t capacity;  // 0x10
-    uint32_t mask;      // 0x14
-    uint32_t capacity2; // 0x18
-    uint32_t mask2;     // 0x1c
+    void* pTableA;         // 0x08
+    uint32_t uiSize;  // 0x10
+    uint32_t uiMask;      // 0x14
+    uint32_t uiAvail; // 0x18
+    uint32_t uiLastFree;     // 0x1c
 };
 
-Table* BSTSmallIndexScatterTable_ctor(Table* self, uint16_t ausInitalSize)
+BSTSmallIndexScatterTable* BSTSmallIndexScatterTable_ctor(BSTSmallIndexScatterTable* self, uint16_t ausInitalSize)
 {
     void* storage;
     if (ausInitalSize != 0) {
@@ -3531,14 +3531,14 @@ Table* BSTSmallIndexScatterTable_ctor(Table* self, uint16_t ausInitalSize)
     } else {
         storage = &BSTSmallIndexScatterTableUtil_uiInvalidTableA;
     }
-    self->data = storage;
+    self->pTableA = storage;
     uint32_t cap = Capacity(ausInitalSize);
-    self->capacity = cap;
-    self->mask = cap - 1;
-    self->capacity2 = cap;
-    self->mask2 = cap - 1;
-    if (self->data != &BSTSmallIndexScatterTableUtil_uiInvalidTableA)
-        BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(self->data, cap);
+    self->uiSize = cap;
+    self->uiMask = cap - 1;
+    self->uiAvail = cap;
+    self->uiLastFree = cap - 1;
+    if (self->pTableA != &BSTSmallIndexScatterTableUtil_uiInvalidTableA)
+        BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(self->pTableA, cap);
     return self;
 }
 }   // namespace ns_BSTSmallIndexScatterTable_ctor
@@ -3585,17 +3585,17 @@ public:
     AsyncReaderStream(const AsyncReaderStream& other) throw();
     virtual ~AsyncReaderStream() throw();
 
-    OpenFile* file;
-    uint64_t offset;
-    uint64_t unk28;
-    BSFixedString name;
+    OpenFile* spSource;
+    uint64_t StartOffset;
+    uint64_t pCurrentBuffer;
+    BSFixedString NameText;
 };
 
 // Copies the stream, asking the open file for its own reference to the same data.
 AsyncReaderStream::AsyncReaderStream(const AsyncReaderStream& arRhs) throw()
-    : AsyncStream(arRhs), file(0), offset(arRhs.offset), unk28(0), name()
+    : AsyncStream(arRhs), spSource(0), StartOffset(arRhs.StartOffset), pCurrentBuffer(0), NameText()
 {
-    arRhs.file->DoClone(&file);
+    arRhs.spSource->DoClone(&spSource);
 }
 
 } // namespace Archive2
@@ -3614,20 +3614,20 @@ struct ArchiveStreamMethods {
 };
 struct ArchiveStream {
   ArchiveStreamMethods *methods;
-  unsigned size, flags;
+  unsigned uiTotalSize, uiFlags;
   unsigned read(void *buffer, size_t length, size_t &actual) {
-    return flags & 1 ? 8 : methods->read(this, buffer, length, &actual);
+    return uiFlags & 1 ? 8 : methods->read(this, buffer, length, &actual);
   }
 };
 struct AutoScrapBuffer {
-  char *data;
+  char *pPtr;
   void MemoryManager_AutoScrapBuffer_ctor();
   void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t, unsigned);
   void MemoryManager_AutoScrapBuffer_dtor();
   void swap(AutoScrapBuffer &other) {
-    char *old = data;
-    data = other.data;
-    other.data = old;
+    char *old = pPtr;
+    pPtr = other.pPtr;
+    other.pPtr = old;
   }
 };
 struct DirectoryEntryTranslate {
@@ -3635,14 +3635,14 @@ struct DirectoryEntryTranslate {
   unsigned fileCount, offset;
 };
 struct BSALoader {
-  unsigned signature, version, offset, flags, folderCount, fileCount;
-  unsigned folderNameSize, fileNameSize;
-  unsigned short archiveType, reserved;
-  unsigned GetFileNamesLength() const { return fileNameSize; }
+  unsigned uiTag, uiVersion, uiHeaderSize, oFlags, uiDirectories, uiFiles;
+  unsigned uiDirectoryNamesLength, uiFileNamesLength;
+  unsigned short usArchiveType, reserved;
+  unsigned GetFileNamesLength() const { return uiFileNamesLength; }
   void *pDirectories;
-  AutoScrapBuffer folders, names;
+  AutoScrapBuffer EntryBuffer, DataBuffer;
   DirectoryEntryTranslate *pDirA;
-  char *folderNames, *fileNames, *pFileEntryA;
+  char *pDirStrings, *pFileStrings, *pFileEntryA;
   unsigned eLastError;
   BSALoader *BSResource_Archive2_BSALoader_ctor(ArchiveStream **, bool);
   void BSArchiveHeader_ctor();
@@ -3652,41 +3652,41 @@ BSALoader *BSALoader::BSResource_Archive2_BSALoader_ctor(ArchiveStream **input,
   BSALoader *directory = this;
   directory->BSArchiveHeader_ctor();
   directory->pDirectories = 0;
-  directory->folders.MemoryManager_AutoScrapBuffer_ctor();
-  directory->names.MemoryManager_AutoScrapBuffer_ctor();
+  directory->EntryBuffer.MemoryManager_AutoScrapBuffer_ctor();
+  directory->DataBuffer.MemoryManager_AutoScrapBuffer_ctor();
   directory->pDirA = 0;
-  directory->folderNames = 0;
-  directory->fileNames = 0;
+  directory->pDirStrings = 0;
+  directory->pFileStrings = 0;
   directory->pFileEntryA = 0;
   size_t actual = 0;
   (*input)->methods->seek(*input, 0, 0, &actual);
   unsigned result = (*input)->read(directory, 36, actual);
   if (!result) {
     AutoScrapBuffer entryBuffer;
-    entryBuffer.MemoryManager_AutoScrapBuffer_ctor_uint64(sizeof(DirectoryEntryTranslate) * directory->folderCount, 8);
-    result = (*input)->flags & 1
+    entryBuffer.MemoryManager_AutoScrapBuffer_ctor_uint64(sizeof(DirectoryEntryTranslate) * directory->uiDirectories, 8);
+    result = (*input)->uiFlags & 1
                  ? 8
                  : (*input)->methods->read(
-                       *input, entryBuffer.data,
-                       sizeof(DirectoryEntryTranslate) * directory->folderCount, &actual);
+                       *input, entryBuffer.pPtr,
+                       sizeof(DirectoryEntryTranslate) * directory->uiDirectories, &actual);
     if (!result) {
-      directory->pDirA = reinterpret_cast<DirectoryEntryTranslate *>(entryBuffer.data);
+      directory->pDirA = reinterpret_cast<DirectoryEntryTranslate *>(entryBuffer.pPtr);
       size_t bytes =
-          directory->folderNameSize + directory->GetFileNamesLength();
+          directory->uiDirectoryNamesLength + directory->GetFileNamesLength();
       if (!abStringsOnly)
-        for (unsigned i = 0; i < directory->folderCount; ++i)
+        for (unsigned i = 0; i < directory->uiDirectories; ++i)
           bytes += 20ull * directory->pDirA[i].fileCount;
       AutoScrapBuffer dataBuffer;
       dataBuffer.MemoryManager_AutoScrapBuffer_ctor_uint64(bytes, 8);
-      char *folder = dataBuffer.data;
-      char *fileNames = folder + directory->folderNameSize;
+      char *folder = dataBuffer.pPtr;
+      char *fileNames = folder + directory->uiDirectoryNamesLength;
       char *files = 0;
-      directory->folderNames = folder;
-      directory->fileNames = fileNames;
+      directory->pDirStrings = folder;
+      directory->pFileStrings = fileNames;
       if (!abStringsOnly)
         files = directory->pFileEntryA =
-            directory->fileNames + directory->GetFileNamesLength();
-      for (unsigned i = 0; i < directory->folderCount && !result; ++i) {
+            directory->pFileStrings + directory->GetFileNamesLength();
+      for (unsigned i = 0; i < directory->uiDirectories && !result; ++i) {
         unsigned char clength = 0;
         result = (*input)->read(&clength, sizeof(clength), actual);
         if (!result) {
@@ -3706,14 +3706,14 @@ BSALoader *BSALoader::BSResource_Archive2_BSALoader_ctor(ArchiveStream **input,
         }
       }
       if (!result) {
-        result = (*input)->flags & 1
+        result = (*input)->uiFlags & 1
                      ? 8
-                     : (*input)->methods->read(*input, directory->fileNames,
+                     : (*input)->methods->read(*input, directory->pFileStrings,
                                                directory->GetFileNamesLength(),
                                                &actual);
         if (!result) {
-          dataBuffer.swap(directory->names);
-          entryBuffer.swap(directory->folders);
+          dataBuffer.swap(directory->DataBuffer);
+          entryBuffer.swap(directory->EntryBuffer);
         }
       }
       dataBuffer.MemoryManager_AutoScrapBuffer_dtor();
@@ -3733,7 +3733,7 @@ struct Pair10 {
 };
 
 struct Cursor16 {
-    Pair10 slots[16];
+    Pair10 PageA[16];
     uint64_t vals[8];
     uint32_t depth140;
     Cursor16();
@@ -3764,7 +3764,7 @@ struct Counters {
 
 // The small object constructed at 0x168 into the owning object.  src: reasoned name
 struct Member168 {
-    void* unknown00;  // 0x00
+    void* pData;  // 0x00
 };
 
 extern "C" void BSFixedString_ctor(Member168* member);
@@ -3782,23 +3782,23 @@ inline void ClearCounters(Counters& counters)
 }
 
 // The object being built.  src: reasoned name
-struct BuilderObject : BaseObject {
+struct BSResource_SDirectory2_Cursor : BaseObject {
     Counters counters;               // 0x148
     unsigned char unknown158[0x10];  // 0x158
-    Member168 member168;             // 0x168
-    void* arg170;                    // 0x170
+    Member168 E_StringName;             // 0x168
+    void* pIndex;                    // 0x170
 
-    BuilderObject(void* arg);
+    BSResource_SDirectory2_Cursor(void* arg);
 };
 
 // Builds the object: clears the counters, sets the default flags, builds the member
 // and stores the argument.  src: reasoned name
-BuilderObject::BuilderObject(void* apIndex)
+BSResource_SDirectory2_Cursor::BSResource_SDirectory2_Cursor(void* apIndex)
 {
     ClearCounters(counters);
     counters.flags = 0x100000;
-    BSFixedString_ctor(&member168);
-    arg170 = apIndex;
+    BSFixedString_ctor(&E_StringName);
+    pIndex = apIndex;
 }
 }   // namespace ns_BSResource_SDirectory2_Cursor_ctor
 
@@ -3809,10 +3809,10 @@ struct CursorWithEntry
 {
 	char pad00[0x148];
 	volatile unsigned __int64 u148;
-	volatile unsigned int u150;
+	volatile unsigned int E_NameID_uiDir;
 	volatile unsigned int u154;
 	char pad158[0x10];
-	BSFixedString k168;
+	BSFixedString E_StringName;
 };
 void BSBTreeFile_BPTree_Cursor_ctor_Archive2(CursorWithEntry* apThis);
 void BSFixedString_ctor(void* apThis);
@@ -3821,9 +3821,9 @@ CursorWithEntry* BSResource_Archive2_Index_CursorWithEntry_ctor(CursorWithEntry*
 {
 	BSBTreeFile_BPTree_Cursor_ctor_Archive2(apThis);
 	apThis->u148 = 0;
-	apThis->u150 = 0;
+	apThis->E_NameID_uiDir = 0;
 	apThis->u154 = 0x100000;
-	BSFixedString_ctor(&apThis->k168);
+	BSFixedString_ctor(&apThis->E_StringName);
 	return apThis;
 }
 }   // namespace ns_BSResource_Archive2_Index_CursorWithEntry_ctor
@@ -3833,23 +3833,23 @@ namespace ns_BSResource_Archive2_DataReader_DataLoader_ctor {
 extern "C" void MemoryManager_AutoScrapBuffer_ctor_uint64(void* self, uint32_t size, uint32_t align);
 
 struct DataLoader {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t Buffer;
+    uint64_t spStream;
+    uint64_t InitialPosition;
+    uint64_t Position;
+    uint64_t IOBufferPos;
+    uint64_t IOBufferEnd;
 };
 
 extern "C" DataLoader* BSResource_Archive2_DataReader_DataLoader_ctor(DataLoader* self, uint64_t aInitialPosition)
 {
     MemoryManager_AutoScrapBuffer_ctor_uint64(self, 0x100000, 8);
-    self->unk08 = 0;
-    self->unk10 = aInitialPosition;
+    self->spStream = 0;
+    self->InitialPosition = aInitialPosition;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    self->unk18 = aInitialPosition;
-    self->unk20 = 0;
-    self->unk28 = 0;
+    self->Position = aInitialPosition;
+    self->IOBufferPos = 0;
+    self->IOBufferEnd = 0;
     return self;
 }
 }   // namespace ns_BSResource_Archive2_DataReader_DataLoader_ctor
@@ -3859,26 +3859,26 @@ namespace ns_BSResource_Archive2_Index_Entry_ctor_BSResourceArchive2 {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 struct Entry {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint8_t unk0c;
-    uint8_t unk0d;
-    uint16_t unk0e;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    uint8_t DataFileIndex;
+    uint8_t ChunkCount;
+    uint16_t ChunkOffsetOrType;
     uint8_t unk10[0x10];
     uint8_t unk20[0x10];
 };
 
 extern "C" Entry* BSResource_Archive2_Index_Entry_ctor_BSResourceArchive2(Entry* self, const Entry* arRhs)
 {
-    self->unk00 = arRhs->unk00;
-    self->unk04 = arRhs->unk04;
-    self->unk08 = arRhs->unk08;
-    self->unk0c = arRhs->unk0c;
-    self->unk0d = arRhs->unk0d;
-    self->unk0e = arRhs->unk0e;
+    self->NameID_uiFile = arRhs->NameID_uiFile;
+    self->NameID_uiExt = arRhs->NameID_uiExt;
+    self->NameID_uiDir = arRhs->NameID_uiDir;
+    self->DataFileIndex = arRhs->DataFileIndex;
+    self->ChunkCount = arRhs->ChunkCount;
+    self->ChunkOffsetOrType = arRhs->ChunkOffsetOrType;
     BSFixedString_ctor_2(&self->unk20, &arRhs->unk20);
-    if (arRhs->unk0e != 0) {
+    if (arRhs->ChunkOffsetOrType != 0) {
         uint8_t* dst = self->unk10;
         if (dst != nullptr) {
             *reinterpret_cast<uint64_t*>(dst) = *reinterpret_cast<const uint64_t*>(arRhs->unk10);
@@ -3901,7 +3901,7 @@ extern "C" void BSFixedString_ctor(void* self);
 
 struct Entry {
     void* unk00;
-    uint32_t unk08;
+    uint32_t NameID_uiDir;
     uint32_t unk0c;
 };
 
@@ -3924,8 +3924,8 @@ extern "C" const uint8_t BSResource_Archive2_Index_vftable_ClearRegistryEvent[];
 class BSReadWriteLock {
 public:
     BSReadWriteLock() throw();
-    volatile uint32_t uiThread;
-    volatile uint32_t uiLockCount;
+    volatile uint32_t uiWriterThread;
+    volatile uint32_t uiLock;
 };
 
 class BSBTreeFile {
@@ -3987,33 +3987,33 @@ class Index : public IndexVtblBase {
 public:
     class Pager : public BSBTreeFile::MemoryPager {
     public:
-        uint32_t unk;
+        uint32_t uiPageSize;
     };
 
     struct NameIDAccess {};
 
     struct Tree {
-        Pager* pPager;
+        Pager* pFPol;
         void* pRoot;
-        uint64_t uiRootOffset;
-        uint32_t uiUnk;
-        uint32_t uiHeight;
+        uint64_t uiRootPageIndex;
+        uint32_t uiActive;
+        uint32_t uiDepth;
 
         Tree(Pager* apPager)
         {
-            pPager = apPager;
+            pFPol = apPager;
             (&pRoot)[0] = 0;
-            uiRootOffset = 0;
-            uiUnk = 0;
-            uiHeight = 0;
+            uiRootPageIndex = 0;
+            uiActive = 0;
+            uiDepth = 0;
             void* root = 0;
             uint32_t created = 0;
-            bool acquired = pPager->AcquireRoot(root, uiRootOffset, created);
+            bool acquired = pFPol->AcquireRoot(root, uiRootPageIndex, created);
             pRoot = root;
             if (created) {
                 *(uint32_t*)((char*)root + 0xFFC) = 0x80000000;
             }
-            uiHeight += acquired;
+            uiDepth += acquired;
         }
     };
 
@@ -4044,29 +4044,29 @@ Index::Index(Pager* apPager)
 
 // @f4 0x141b74860  bsresource/BSResourceArchive2.cpp:487
 namespace ns_BSResource_Archive2_Index_Loose_ctor_BSResourceArchive2 {
-struct Arg1;
+struct BSResource_Archive2_Index_Loose;
 struct Loose;
 
 
-struct Arg1
+struct BSResource_Archive2_Index_Loose
 {
-	unsigned __int64 u0;
-	BSFixedString k8;
+	unsigned __int64 pLocation;
+	BSFixedString NameText;
 };
 
 struct Loose
 {
 	unsigned __int64 pLocation;
-	Member8_Object k8;
+	Member8_Object NameText;
 };
 
 void BSFixedString_ctor_3(void*, void*);
 
-Loose* BSResource_Archive2_Index_Loose_ctor_BSResourceArchive2(Loose* apThis, Arg1* amRhs)
+Loose* BSResource_Archive2_Index_Loose_ctor_BSResourceArchive2(Loose* apThis, BSResource_Archive2_Index_Loose* amRhs)
 {
-	apThis->pLocation = amRhs->u0;
-	BSFixedString_ctor_3(&apThis->k8, &amRhs->k8);
-	amRhs->u0 = 0;
+	apThis->pLocation = amRhs->pLocation;
+	BSFixedString_ctor_3(&apThis->NameText, &amRhs->NameText);
+	amRhs->pLocation = 0;
 	return apThis;
 }
 }   // namespace ns_BSResource_Archive2_Index_Loose_ctor_BSResourceArchive2
@@ -4079,14 +4079,14 @@ void BSFixedString_ctor_2(RefPtr* self, const RefPtr* rhs);
 
 struct Loose {
     int64_t pLocation;
-    RefPtr unk08;
+    RefPtr NameText;
 };
 
 // Copy assignment: copies the first member and assigns the counted pointer.
 Loose* BSResource_Archive2_Index_Loose_ctor_BSResourceArchive2_2(Loose* self, const Loose* arRhs)
 {
     self->pLocation = arRhs->pLocation;
-    BSFixedString_ctor_2(&self->unk08, &arRhs->unk08);
+    BSFixedString_ctor_2(&self->NameText, &arRhs->NameText);
     return self;
 }
 }   // namespace ns_BSResource_Archive2_Index_Loose_ctor_BSResourceArchive2_2
@@ -4123,19 +4123,19 @@ struct ArrayStorage {
 struct IndexSet {
     union { volatile BSSpinLock lock; volatile uint64_t lockState; };
 
-    ArrayStorage readers;
-    ArrayStorage requests;
-    ArrayStorage entries;
-    bool active;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
+    bool cNotifying;
 
     IndexSet() {
         lock.owningThread = 0;
         lock.lockCount = 0;
         (void)lockState;
-        readers.Initialize();
-        requests.Initialize();
-        entries.Initialize();
-        active = false;
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = false;
     }
 };
 
@@ -4211,18 +4211,18 @@ private:
         virtual void Open();
     };
 
-    IndexSet primary;
-    IndexSet secondary;
-    IndexSet deferred;
-    IndexSet cached;
+    IndexSet RegisteredSource;
+    IndexSet BSARegisteredEventSource;
+    IndexSet StreamOpenedEventSource;
+    IndexSet ClearRegistryEventSource;
     CacheData cacheData;
     MemoryCacheLocation cacheLocation;
 };
 
 Manager::Manager() : ArchivePrefix(this), cacheLocation("MemoryCacheLocation") {
-    BSTEventSource_BSResource_Archive2_RegisteredEvent_RegisterSink(&primary, &context);
+    BSTEventSource_BSResource_Archive2_RegisteredEvent_RegisterSink(&RegisteredSource, &context);
     ArchiveContext* archive = &context;
-    BSTEventSource_BSResource_Archive2_ClearRegistryEvent_RegisterSink(&cached, archive ? &context.cache : 0);
+    BSTEventSource_BSResource_Archive2_ClearRegistryEvent_RegisterSink(&ClearRegistryEventSource, archive ? &context.cache : 0);
 }
 }
 }
@@ -4268,35 +4268,35 @@ struct StandardContext {
     uint8_t unk00[0x58];
     void* unk58;
     void* unk60;
-    void* unk68;
+    void* pOutputBuffer;
     uint8_t unk70[8];
-    void* unk78;
+    void* pEventFlag;
     void* unk80;
     void* unk88;
-    uint32_t unk90;
-    uint32_t unk94;
-    uint32_t unk98;
-    uint32_t unk9c;
-    uint32_t unka0;
-    uint32_t unka4;
-    uint32_t unka8;
-    uint32_t unkac;
+    uint32_t InputSize;
+    uint32_t OutputSize;
+    uint32_t OutputAvail;
+    uint32_t RemainIn;
+    uint32_t RemainFetch;
+    uint32_t WhichFetch;
+    uint32_t WhichWait;
+    uint32_t OffsetInDecompressed;
 };
 
 extern "C" StandardContext* BSResource_Archive2_ReaderStream_StandardContext_ctor(StandardContext* self, void* apBufferBase, uint32_t aInputBufferSize, uint32_t aInputBufferCount, uint32_t aOutputBufferSize, uint32_t aCompressedSize)
 {
     uint32_t r10d = aInputBufferSize * aInputBufferCount;
-    self->unk68 = static_cast<uint8_t*>(apBufferBase) + r10d;
-    self->unk78 = BSSystemFileStreamer_GetThreadEventFlag(self);
-    self->unk90 = aInputBufferSize;
-    self->unk94 = aOutputBufferSize;
-    self->unk98 = 0;
-    self->unk9c = aCompressedSize;
+    self->pOutputBuffer = static_cast<uint8_t*>(apBufferBase) + r10d;
+    self->pEventFlag = BSSystemFileStreamer_GetThreadEventFlag(self);
+    self->InputSize = aInputBufferSize;
+    self->OutputSize = aOutputBufferSize;
+    self->OutputAvail = 0;
+    self->RemainIn = aCompressedSize;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    self->unka0 = aCompressedSize;
-    self->unka4 = 0;
-    self->unka8 = 0;
-    self->unkac = 0;
+    self->RemainFetch = aCompressedSize;
+    self->WhichFetch = 0;
+    self->WhichWait = 0;
+    self->OffsetInDecompressed = 0;
     self->unk58 = apBufferBase;
     void* rax = nullptr;
     if (aInputBufferCount != 1) {
@@ -4319,7 +4319,7 @@ namespace MemoryManager {
 class AutoScrapBuffer {
 public:
     AutoScrapBuffer(unsigned __int64 size, unsigned __int64 alignment);
-    void* buffer;
+    void* pPtr;
 };
 }
 
@@ -4338,8 +4338,8 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCountPolicy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : pointer(0) {}
-    T* pointer;
+    BSTSmartPointer() : pPtr(0) {}
+    T* pPtr;
 };
 
 namespace BSResource {
@@ -4351,15 +4351,15 @@ public:
     StringLoader(const BSTSmartPointer<Stream>& stream, void* data, unsigned int size);
     ErrorCode NextString(const BSTSmartPointer<Stream>& stream);
 
-    MemoryManager::AutoScrapBuffer buffer;  // 0x0000
-    BSTSmartPointer<Stream> streamData;     // 0x0008
-    void* begin;                            // 0x0010
-    void* cursor;                           // 0x0018
-    unsigned __int64 unknown20;             // 0x0020
-    unsigned __int64 unknown28;             // 0x0028
+    MemoryManager::AutoScrapBuffer Buffer;  // 0x0000
+    BSTSmartPointer<Stream> spStream;     // 0x0008
+    void* InitialPosition;                            // 0x0010
+    void* Position;                           // 0x0018
+    unsigned __int64 IOBufferPos;             // 0x0020
+    unsigned __int64 IOBufferEnd;             // 0x0028
     unsigned char unknown30[0x104];         // 0x0030
-    unsigned int size;                      // 0x0134
-    unsigned int unknown138;                // 0x0138
+    unsigned int TotalStrings;                      // 0x0134
+    unsigned int NextStringIndex;                // 0x0138
 };
 
 }
@@ -4368,14 +4368,14 @@ public:
 
 BSResource::Archive2::DataReader::StringLoader::StringLoader(
     const BSTSmartPointer<BSResource::Stream>& arspStream, void* aStringTableOffset, unsigned int aTotalStrings)
-    : buffer(0x100000, 8)
+    : Buffer(0x100000, 8)
 {
-    begin = aStringTableOffset;
-    cursor = aStringTableOffset;
-    unknown20 = 0;
-    unknown28 = 0;
-    size = aTotalStrings;
-    unknown138 = 0;
+    InitialPosition = aStringTableOffset;
+    Position = aStringTableOffset;
+    IOBufferPos = 0;
+    IOBufferEnd = 0;
+    TotalStrings = aTotalStrings;
+    NextStringIndex = 0;
     NextString(arspStream);
 }
 }   // namespace ns_BSResource_Archive2_DataReader_StringLoader_ctor
@@ -4512,20 +4512,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_BSResource_ArchiveRegisteredEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_BSResource_ArchiveRegisteredEvent_dtor(Object* object) {
+void BSTEventSource_BSResource_ArchiveRegisteredEvent_dtor(BSTEventSource_BSResource_ArchiveRegisteredEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -4535,7 +4535,7 @@ void BSTEventSource_BSResource_ArchiveRegisteredEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -4545,7 +4545,7 @@ void BSTEventSource_BSResource_ArchiveRegisteredEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -4563,20 +4563,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_BSResource_Archive2_ClearRegistryEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_BSResource_Archive2_ClearRegistryEvent_dtor(Object* object) {
+void BSTEventSource_BSResource_Archive2_ClearRegistryEvent_dtor(BSTEventSource_BSResource_Archive2_ClearRegistryEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -4586,7 +4586,7 @@ void BSTEventSource_BSResource_Archive2_ClearRegistryEvent_dtor(Object* object) 
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -4596,7 +4596,7 @@ void BSTEventSource_BSResource_Archive2_ClearRegistryEvent_dtor(Object* object) 
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -4646,20 +4646,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_BSResource_Archive2_StreamOpenedEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_BSResource_Archive2_StreamOpenedEvent_dtor(Object* object) {
+void BSTEventSource_BSResource_Archive2_StreamOpenedEvent_dtor(BSTEventSource_BSResource_Archive2_StreamOpenedEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -4669,7 +4669,7 @@ void BSTEventSource_BSResource_Archive2_StreamOpenedEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -4679,7 +4679,7 @@ void BSTEventSource_BSResource_Archive2_StreamOpenedEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -4709,25 +4709,25 @@ struct Item {
         BSFixedString_dtor(&s2);
     }
 };
-struct Page { Item items[32]; Page* next; };
-struct ChunkQueue {
-    uint64_t unk00; Page* head; Page** tailNext; Page* tail;
-    Page* freeList; Item* headPtr; Item* curItem; uint32_t count;
+struct Page { Item cBuffer[32]; Page* pNext; };
+struct BSTObjectArena {
+    uint64_t pScrapHeap; Page* pHead; Page** ppTail; Page* pCurr;
+    Page* pAvail; Item* pCurrAddPos; Item* pCurrHeadPos; uint32_t Size;
     void PopFrontPage(Page* cur, Page* next) {
-        if (cur == tail) { headPtr = NULL; curItem = NULL; tailNext = &head; tail = NULL; }
-        else { curItem = next->items; }
-        BSTObjectArenaScrapAlloc_Deallocate(this, cur); head = next;
+        if (cur == pCurr) { pCurrAddPos = NULL; pCurrHeadPos = NULL; ppTail = &pHead; pCurr = NULL; }
+        else { pCurrHeadPos = next->cBuffer; }
+        BSTObjectArenaScrapAlloc_Deallocate(this, cur); pHead = next;
     }
-    ~ChunkQueue();
+    ~BSTObjectArena();
 };
 
 // Destroys remaining items and releases active and free-list pages.
 // src: reasoned name
-ChunkQueue::~ChunkQueue() {
-    while (count != 0) { curItem->~Item(); Page* cur = head; ++curItem; if (curItem >= &cur->items[32]) PopFrontPage(cur, cur->next); --count; }
-    while (head != NULL) { PopFrontPage(head, head->next); }
-    tail = NULL; headPtr = NULL; curItem = NULL; tailNext = &head;
-    while (freeList != NULL) { Page* next = freeList->next; BSTObjectArenaScrapAlloc_Deallocate(this, freeList); freeList = next; }
+BSTObjectArena::~BSTObjectArena() {
+    while (Size != 0) { pCurrHeadPos->~Item(); Page* cur = pHead; ++pCurrHeadPos; if (pCurrHeadPos >= &cur->cBuffer[32]) PopFrontPage(cur, cur->pNext); --Size; }
+    while (pHead != NULL) { PopFrontPage(pHead, pHead->pNext); }
+    pCurr = NULL; pCurrAddPos = NULL; pCurrHeadPos = NULL; ppTail = &pHead;
+    while (pAvail != NULL) { Page* next = pAvail->pNext; BSTObjectArenaScrapAlloc_Deallocate(this, pAvail); pAvail = next; }
     BSTObjectArenaScrapAllocBase_dtor(this);
 }
 }   // namespace ns_BSTObjectArena_dtor_Archive2
@@ -4839,13 +4839,13 @@ extern "C" {
 
 struct Cursor {
     uint8_t unk00[0x156];
-    uint16_t flag_156;
+    uint16_t E_ChunkOffsetOrType;
     uint8_t unk158[0x8];
 };
 
 extern "C" void BSResource_SDirectory2_Cursor_dtor(Cursor* self)
 {
-    if (self->flag_156 == 0) {
+    if (self->E_ChunkOffsetOrType == 0) {
         BSFixedString_dtor((uint8_t*)self + 0x160);
     }
     BSFixedString_dtor((uint8_t*)self + 0x168);
@@ -4860,13 +4860,13 @@ extern "C" {
 
 struct CursorWithEntry {
     uint8_t unk00[0x156];
-    uint16_t flag_156;
+    uint16_t E_ChunkOffsetOrType;
     uint8_t unk158[0x8];
 };
 
 extern "C" void BSResource_Archive2_Index_CursorWithEntry_dtor(CursorWithEntry* self)
 {
-    if (self->flag_156 == 0) {
+    if (self->E_ChunkOffsetOrType == 0) {
         BSFixedString_dtor((uint8_t*)self + 0x160);
     }
     BSFixedString_dtor((uint8_t*)self + 0x168);
@@ -4882,20 +4882,20 @@ public:
 
 	void Release()
 	{
-		long current = state;
+		long current = uiFlags;
 		long expected;
 		long newValue;
 		do {
 			expected = current;
 			newValue = expected - 0x1000;
-			current = _InterlockedCompareExchange(&state, newValue, expected);
+			current = _InterlockedCompareExchange(&uiFlags, newValue, expected);
 		} while (current != expected);
 		if ((newValue & 0xFFFFF000) == 0)
 			DeletingDestructor(1);
 	}
 
-	uint32_t unk08;  // 08
-	long     state;  // 0C
+	uint32_t uiTotalSize;  // 08
+	long     uiFlags;  // 0C
 };
 
 class DataLoader
@@ -4904,14 +4904,14 @@ public:
 	void MemoryManager_AutoScrapBuffer_dtor();  // base cleanup
 	void BSResource_Archive2_DataReader_DataLoader_dtor();
 
-	uint64_t        unk00;     // 00
-	Stream* resource;  // 08
+	uint64_t        Buffer;     // 00
+	Stream* spStream;  // 08
 };
 
 void DataLoader::BSResource_Archive2_DataReader_DataLoader_dtor()
 {
-	if (resource)
-		resource->Release();
+	if (spStream)
+		spStream->Release();
 	MemoryManager_AutoScrapBuffer_dtor();
 }
 }   // namespace ns_BSResource_Archive2_DataReader_DataLoader_dtor
@@ -4922,19 +4922,19 @@ void BSFixedString_dtor(void* object);
 
 struct Entry {
     char unk00[0xe];
-    unsigned short shared;  // 0e
+    unsigned short ChunkOffsetOrType;  // 0e
     char unk10[8];
     char first[8];          // 18
-    char second[8];         // 20
+    char StringName[8];         // 20
 };
 
 // src: reasoned; destroys the +0x18 member unless shared, then the +0x20 member. Name unknown.
 void BSResource_Archive2_Index_Entry_dtor(Entry* object)
 {
-    if (object->shared == 0) {
+    if (object->ChunkOffsetOrType == 0) {
         BSFixedString_dtor(object->first);
     }
-    BSFixedString_dtor(object->second);
+    BSFixedString_dtor(object->StringName);
 }
 }   // namespace ns_BSResource_Archive2_Index_Entry_dtor
 
@@ -4944,18 +4944,18 @@ struct RefObject
 {
     virtual ~RefObject();
 
-    uint32_t unk08;
-    long refCountAndFlags;
+    uint32_t uiTotalSize;
+    long uiFlags;
 
     void DecRef()
     {
-        long current = refCountAndFlags;
+        long current = uiFlags;
         long expected;
         long released;
         do {
             expected = current;
             released = expected - 0x1000;
-            current = _InterlockedCompareExchange(&refCountAndFlags, released, expected);
+            current = _InterlockedCompareExchange(&uiFlags, released, expected);
         } while (current != expected);
         if ((released & 0xFFFFF000) == 0) {
             delete this;
@@ -4968,11 +4968,11 @@ struct Index
     void* registeredSinkVtable;
     void* clearSinkVtable;
     uint64_t unk10;
-    void* unk18;
+    void* NameTable_pTableA;
     uint64_t unk20;
     uint64_t unk28;
-    RefObject* entries30[256];
-    RefObject* entries830[256];
+    RefObject* DataFileA[256];
+    RefObject* AsyncDataFileA[256];
 };
 
 void BSTSmallIndexScatterTableUtil_DeleteTable(void* arg);
@@ -4983,7 +4983,7 @@ extern void* BSTEventSink_BSResource_Archive2_RegisteredEvent_vftable;
 void BSResource_Archive2_Index_dtor(Index* object)
 {
     uint32_t count = 0xff;
-    RefObject** current = &object->entries830[256];
+    RefObject** current = &object->AsyncDataFileA[256];
     int remaining = (int)count;
     do {
         current -= 1;
@@ -4994,7 +4994,7 @@ void BSResource_Archive2_Index_dtor(Index* object)
     } while (--remaining >= 0);
 
     remaining = (int)count;
-    current = &object->entries30[256];
+    current = &object->DataFileA[256];
     do {
         current -= 1;
         RefObject* entry = *current;
@@ -5003,7 +5003,7 @@ void BSResource_Archive2_Index_dtor(Index* object)
         }
     } while (--remaining >= 0);
 
-    BSTSmallIndexScatterTableUtil_DeleteTable(object->unk18);
+    BSTSmallIndexScatterTableUtil_DeleteTable(object->NameTable_pTableA);
     object->clearSinkVtable = &BSTEventSink_BSResource_Archive2_ClearRegistryEvent_vftable;
     object->registeredSinkVtable = &BSTEventSink_BSResource_Archive2_RegisteredEvent_vftable;
 }
@@ -5130,15 +5130,15 @@ namespace ns_BSResource_Archive2_DataReader_StringLoader_dtor {
 struct Stream
 {
     void** vtable;            // 0x00
-    uint32_t field08;
-    long count;               // 0x0c
+    uint32_t uiTotalSize;
+    long uiFlags;               // 0x0c
 };
 
 // The owner.
 struct StringLoader
 {
     unsigned char pad08[8];
-    Stream* object;        // 0x08
+    Stream* spStream;        // 0x08
 };
 
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(StringLoader* self);
@@ -5146,10 +5146,10 @@ extern "C" void MemoryManager_AutoScrapBuffer_dtor(StringLoader* self);
 // Releases one reference and destroys the object when the last one goes.
 extern "C" void BSResource_Archive2_DataReader_StringLoader_dtor(StringLoader* self)
 {
-    Stream* object = self->object;
+    Stream* object = self->spStream;
     if (object != 0)
     {
-        long old = object->count;
+        long old = object->uiFlags;
         long expected;
         long next;
         do
@@ -5157,7 +5157,7 @@ extern "C" void BSResource_Archive2_DataReader_StringLoader_dtor(StringLoader* s
             expected = old;
             next = old - 0x1000;
         }
-        while ((old = _InterlockedCompareExchange((long*)&object->count, next, old)) != expected);
+        while ((old = _InterlockedCompareExchange((long*)&object->uiFlags, next, old)) != expected);
 
         if ((next & 0xfffff000) == 0)
             delete (BSResource::Stream *)object;
@@ -5191,7 +5191,7 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_SDirectory2;
 struct ThreadCursor {
     const unsigned char* vftable;              // 0x00
     unsigned char singletonGap[4];             // 0x08
-    long lock;                                 // 0x0c  BSNonReentrantSpinLock::uiLock
+    long Lock;                                 // 0x0c  BSNonReentrantSpinLock::uiLock
     BSTArrayHeapAllocator cursorAllocator;     // 0x10 : data, capacity
     BSTArrayBase cursorSize;                   // 0x20 : size
     unsigned int tlsSlot;                      // 0x30
@@ -5204,7 +5204,7 @@ void BSResource_SDirectory2_ThreadCursor_dtor(ThreadCursor* self)
     BSThreadEvent_UnregisterSink(self);
 
     unsigned int spin = 0;
-    long* lock = &self->lock;
+    long* lock = &self->Lock;
     while (_InterlockedCompareExchange(lock, 1, 0) != 0)
     {
         if (spin < 10000)
@@ -5245,7 +5245,7 @@ namespace ns_BSTSmartPointer_operator_assign_BSResourceArchive2 {
 struct AsyncStream {
     virtual ~AsyncStream();
     uint8_t unk08[4];
-    volatile long refCount;
+    volatile long uiFlags;
 };
 
 extern "C" AsyncStream** BSTSmartPointer_operator_assign_BSResourceArchive2(AsyncStream** self, AsyncStream** aRhs)
@@ -5254,23 +5254,23 @@ extern "C" AsyncStream** BSTSmartPointer_operator_assign_BSResourceArchive2(Asyn
     AsyncStream* r8 = *self;
     if (r9 != r8) {
         if (r9 != nullptr) {
-            long eax = r9->refCount;
+            long eax = r9->uiFlags;
             long edx;
             do {
                 edx = eax;
                 long ecx = eax + 0x1000;
-                eax = _InterlockedCompareExchange(&r9->refCount, ecx, eax);
+                eax = _InterlockedCompareExchange(&r9->uiFlags, ecx, eax);
             } while (eax != edx);
         }
         *self = r9;
         if (r8 != nullptr) {
-            long eax = r8->refCount;
+            long eax = r8->uiFlags;
             long edx;
             long ecx;
             do {
                 edx = eax;
                 ecx = eax - 0x1000;
-                eax = _InterlockedCompareExchange(&r8->refCount, ecx, eax);
+                eax = _InterlockedCompareExchange(&r8->uiFlags, ecx, eax);
             } while (eax != edx);
             if ((ecx & 0xfffff000) == 0) {
                 delete r8;
@@ -5300,26 +5300,26 @@ struct BoundSlot
 };
 
 // Context whose slots are bound while it is held.
-struct BindContext
+struct BSResource_SDirectory2_Cursor
 {
-    BoundSlot slots[16];       // 0x000
-    uint32_t values[16];       // 0x100
-    uint32_t count;            // 0x140
+    BoundSlot PageA[16];       // 0x000
+    uint32_t uiPosA[16];       // 0x100
+    uint32_t uiDepth;            // 0x140
     uint8_t pad144[0x170 - 0x144];
-    ContextOwner* owner;       // 0x170
+    ContextOwner* pIndex;       // 0x170
 
     // Unbinds every slot.
     void Clear()
     {
-        if (count)
+        if (uiDepth)
         {
-            uint32_t i = count - 1;
+            uint32_t i = uiDepth - 1;
             do
             {
-                slots[i].object = 0;
-                values[i] = 0;
+                PageA[i].object = 0;
+                uiPosA[i] = 0;
             } while (i--);
-            count = 0;
+            uiDepth = 0;
         }
     }
 };
@@ -5327,22 +5327,22 @@ struct BindContext
 // Holds a context and releases its owner's lock when the context is replaced.
 struct BindContextHolder
 {
-    BindContext* context;
+    BSResource_SDirectory2_Cursor* context;
 
-    BindContextHolder& BSTSmartPointer_operator_assign_SDirectory2(BindContext* other);
+    BindContextHolder& BSTSmartPointer_operator_assign_SDirectory2(BSResource_SDirectory2_Cursor* other);
 };
 
 // Switches to another context; the previous one is cleared and its lock released.
-BindContextHolder& BindContextHolder::BSTSmartPointer_operator_assign_SDirectory2(BindContext* apRhs)
+BindContextHolder& BindContextHolder::BSTSmartPointer_operator_assign_SDirectory2(BSResource_SDirectory2_Cursor* apRhs)
 {
-    BindContext* ptmp = context;
+    BSResource_SDirectory2_Cursor* ptmp = context;
     if (apRhs != ptmp)
     {
         context = apRhs;
         if (ptmp)
         {
             ptmp->Clear();
-            BSReadWriteLock_UnlockRead(ptmp->owner->lock);
+            BSReadWriteLock_UnlockRead(ptmp->pIndex->lock);
         }
     }
     return *this;
@@ -5355,44 +5355,44 @@ void BSFixedString_operator_assign(void* destination, void* source);
 
 struct Object
 {
-    uint64_t value;
+    uint64_t pLocation;
 };
 
 Object* BSResource_Archive2_Index_Loose_operator_assign(Object* object, Object* arRhs)
 {
-    object->value = arRhs->value;
-    BSFixedString_operator_assign(&object->value + 1, &arRhs->value + 1);
+    object->pLocation = arRhs->pLocation;
+    BSFixedString_operator_assign(&object->pLocation + 1, &arRhs->pLocation + 1);
     return object;
 }
 }   // namespace ns_BSResource_Archive2_Index_Loose_operator_assign
 
 // @f4 0x141b75f40  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_operator_call_BSResource {
-struct Arg1;
+struct BSResource_SDirectory2_Cursor;
 
 
-struct Arg1
+struct BSResource_SDirectory2_Cursor
 {
 	char pad00[0x156];
-	unsigned short u156;
+	unsigned short E_ChunkOffsetOrType;
 	char pad158[0x8];
 	BSFixedString k160;
-	BSFixedString k168;
+	BSFixedString E_StringName;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-unsigned int BSContainer_ArrayElementDeleter_operator_call_BSResource(void*, Arg1* apThing)
+unsigned int BSContainer_ArrayElementDeleter_operator_call_BSResource(void*, BSResource_SDirectory2_Cursor* apThing)
 {
 	if (apThing)
 	{
-	if (!apThing->u156)
+	if (!apThing->E_ChunkOffsetOrType)
 	{
 	apThing->k160.~BSFixedString();
 	}
-	apThing->k168.~BSFixedString();
+	apThing->E_StringName.~BSFixedString();
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5513,11 +5513,11 @@ struct Cursor;
 struct Cursor
 {
     uint8_t pad0[0x156];
-    unsigned short m156; // +0x156
+    unsigned short E_ChunkOffsetOrType; // +0x156
     uint8_t pad158[0x8];
     unsigned char m160; // +0x160
     uint8_t pad161[0x7];
-    unsigned char m168; // +0x168
+    void* E_StringName; // +0x168
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -5528,11 +5528,11 @@ void* BSFixedString_dtor(void*);
 
 Cursor* BSResource_SDirectory2_Cursor_scalar_deleting_dtor(Cursor* apArg1, int apArg2)
 {
-    if (apArg1->m156 == 0)
+    if (apArg1->E_ChunkOffsetOrType == 0)
     {
         BSFixedString_dtor(&apArg1->m160);
     }
-    BSFixedString_dtor(&apArg1->m168);
+    BSFixedString_dtor(&apArg1->E_StringName);
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -5552,11 +5552,11 @@ struct Entry;
 struct Entry
 {
     uint8_t pad0[0xe];
-    unsigned short me; // +0xe
+    unsigned short ChunkOffsetOrType; // +0xe
     uint8_t pad10[0x8];
     unsigned char m18; // +0x18
     uint8_t pad19[0x7];
-    unsigned char m20; // +0x20
+    void* StringName; // +0x20
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -5567,11 +5567,11 @@ void* BSFixedString_dtor(void*);
 
 Entry* BSResource_Archive2_Index_Entry_scalar_deleting_dtor(Entry* apArg1, int apArg2)
 {
-    if (apArg1->me == 0)
+    if (apArg1->ChunkOffsetOrType == 0)
     {
         BSFixedString_dtor(&apArg1->m18);
     }
-    BSFixedString_dtor(&apArg1->m20);
+    BSFixedString_dtor(&apArg1->StringName);
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -5962,26 +5962,26 @@ namespace ns_BSTObjectArena_Add_Archive2 {
 struct BSStringPoolEntry;
 
 
-struct ResourceID {
+struct BSResource_ID {
     unsigned int uiFile;
     unsigned int uiExt;
     unsigned int uiDir;
 };
 
-struct EntryHeader {
-    ResourceID NameID;
+struct BSResource_Archive2_Index_Entry {
+    BSResource_ID NameID;
     unsigned char DataFileIndex;
     unsigned char ChunkCount;
     unsigned short ChunkOffsetOrType;
 };
 
 struct Entry {
-    EntryHeader Header;
+    BSResource_Archive2_Index_Entry Header;
     char Buffer[16];
     BSFixedString StringName;
 };
 
-struct ObjectArena {
+struct BSTObjectArena {
     ScrapHeap* pScrapHeap;
     void* pHead;
     void* ppTail;
@@ -5992,11 +5992,11 @@ struct ObjectArena {
     unsigned int Size;
 };
 
-extern "C" Entry* BSTObjectArena_Reserve_Archive2(ObjectArena* arena);
+extern "C" Entry* BSTObjectArena_Reserve_Archive2(BSTObjectArena* arena);
 extern "C" void BSFixedString_ctor_2(BSFixedString* dst, const BSFixedString* src);
 
 // BSTObjectArena<BSResource::Archive2::Index::Entry,BSTObjectArenaScrapAlloc,32>::Add  // src: PDB 1.10.155
-unsigned int BSTObjectArena_Add_Archive2(ObjectArena* arena, const Entry* arElem)
+unsigned int BSTObjectArena_Add_Archive2(BSTObjectArena* arena, const Entry* arElem)
 {
     Entry* p = BSTObjectArena_Reserve_Archive2(arena);
     if (p != nullptr) {
@@ -6342,52 +6342,52 @@ private:
     bool BaseInsert(unsigned int index, const Container& container);
 
     uint64_t unk00;
-    uint32_t* table;
-    uint32_t size;
-    uint32_t mask;
-    uint32_t freeCount;
-    uint32_t freeCursor;
+    uint32_t* pTableA;
+    uint32_t uiSize;
+    uint32_t uiMask;
+    uint32_t uiAvail;
+    uint32_t uiLastFree;
 };
 
 // src: PC_PDB_2019 0x141b772f0
 template <class Traits>
 bool BSTSmallIndexScatterTable<Traits>::BaseInsert(unsigned int auiIndex, const Container& arContainer)
 {
-    uint32_t uihead = Access::GetHash(arContainer, auiIndex) & mask;
-    uint32_t& home = table[uihead];
+    uint32_t uihead = Access::GetHash(arContainer, auiIndex) & uiMask;
+    uint32_t& home = pTableA[uihead];
     if (home == kEmpty)
     {
         home = (auiIndex << 16) | kEndOfChain;
-        --freeCount;
+        --uiAvail;
         return true;
     }
 
-    if (freeCount != 0)
+    if (uiAvail != 0)
     {
         do
         {
-            freeCursor = (freeCursor - 1) & mask;
-        } while (table[freeCursor] != kEmpty);
+            uiLastFree = (uiLastFree - 1) & uiMask;
+        } while (pTableA[uiLastFree] != kEmpty);
 
-        uint32_t slot = freeCursor;
+        uint32_t slot = uiLastFree;
 
         uint32_t occupant = home;
-        uint32_t occupantHash = Access::GetHash(arContainer, occupant >> 16) & mask;
+        uint32_t occupantHash = Access::GetHash(arContainer, occupant >> 16) & uiMask;
         if (occupantHash == uihead)
         {
-            table[slot] = (auiIndex << 16) | (occupant & 0xFFFF);
-            table[uihead] = (table[uihead] & 0xFFFF0000) | slot;
+            pTableA[slot] = (auiIndex << 16) | (occupant & 0xFFFF);
+            pTableA[uihead] = (pTableA[uihead] & 0xFFFF0000) | slot;
         }
         else
         {
             uint32_t prev = occupantHash;
-            for (uint32_t uinext = static_cast<uint16_t>(table[prev]); uinext != uihead; uinext = static_cast<uint16_t>(table[prev]))
+            for (uint32_t uinext = static_cast<uint16_t>(pTableA[prev]); uinext != uihead; uinext = static_cast<uint16_t>(pTableA[prev]))
                 prev = uinext;
-            table[slot] = occupant;
-            table[prev] = (table[prev] & 0xFFFF0000) | slot;
-            table[uihead] = (auiIndex << 16) | kEndOfChain;
+            pTableA[slot] = occupant;
+            pTableA[prev] = (pTableA[prev] & 0xFFFF0000) | slot;
+            pTableA[uihead] = (auiIndex << 16) | kEndOfChain;
         }
-        --freeCount;
+        --uiAvail;
         return true;
     }
     return false;
@@ -6462,14 +6462,14 @@ public:
     virtual ErrorCode DoStartRead(void* apBuffer, uint64_t aBytes, uint64_t aOffset, uint32_t aPriority, uint32_t& arTag, uint32_t& arTagVal, BSEventFlag* apEventFlag);
 
     ErrorCode StartRead(void* apBuffer, uint64_t aBytes, uint64_t aOffset, uint32_t aPriority, uint32_t& arTag, uint32_t& arTagVal, BSEventFlag* apEventFlag) {
-        if ((flags & 1) != 0) {
+        if ((uiFlags & 1) != 0) {
             return kUnsupported;
         }
         return DoStartRead(apBuffer, aBytes, aOffset, aPriority, arTag, arTagVal, apEventFlag);
     }
 
-    uint32_t totalSize;
-    uint32_t flags;
+    uint32_t uiTotalSize;
+    uint32_t uiFlags;
 };
 
 namespace Archive2 {
@@ -6647,36 +6647,36 @@ struct Item {
 };
 
 struct Page {
-    Item items[32];
-    Page* next;
+    Item cBuffer[32];
+    Page* pNext;
 };
 
-struct ChunkQueue {
-    uint64_t unk00;
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    Item* headPtr;
-    Item* curItem;
-    uint32_t count;
+struct BSTObjectArena {
+    uint64_t pScrapHeap;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    Item* pCurrAddPos;
+    Item* pCurrHeadPos;
+    uint32_t Size;
 
     void PopFrontPage(Page* cur, Page* next, bool freePages) {
-        if (cur == tail) {
-            headPtr = NULL;
-            curItem = NULL;
-            tailNext = &head;
-            tail = NULL;
+        if (cur == pCurr) {
+            pCurrAddPos = NULL;
+            pCurrHeadPos = NULL;
+            ppTail = &pHead;
+            pCurr = NULL;
         } else {
-            curItem = next->items;
+            pCurrHeadPos = next->cBuffer;
         }
         if (freePages) {
             BSTObjectArenaScrapAlloc_Deallocate(this, cur);
         } else {
-            cur->next = freeList;
-            freeList = head;
+            cur->pNext = pAvail;
+            pAvail = pHead;
         }
-        head = next;
+        pHead = next;
     }
 
     void Clear(bool freePages);
@@ -6684,28 +6684,28 @@ struct ChunkQueue {
 
 // Destroys conditional queued strings and optionally frees active and free-list pages.
 // src: reasoned name
-void ChunkQueue::Clear(bool abFreeMemory) {
-    while (count != 0) {
-        curItem->~Item();
-        Page* cur = head;
-        ++curItem;
-        if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next, abFreeMemory);
+void BSTObjectArena::Clear(bool abFreeMemory) {
+    while (Size != 0) {
+        pCurrHeadPos->~Item();
+        Page* cur = pHead;
+        ++pCurrHeadPos;
+        if (pCurrHeadPos >= &cur->cBuffer[32]) {
+            PopFrontPage(cur, cur->pNext, abFreeMemory);
         }
-        --count;
+        --Size;
     }
-    while (head != NULL) {
-        PopFrontPage(head, head->next, abFreeMemory);
+    while (pHead != NULL) {
+        PopFrontPage(pHead, pHead->pNext, abFreeMemory);
     }
-    tail = NULL;
-    headPtr = NULL;
-    curItem = NULL;
-    tailNext = &head;
+    pCurr = NULL;
+    pCurrAddPos = NULL;
+    pCurrHeadPos = NULL;
+    ppTail = &pHead;
     if (abFreeMemory) {
-        while (freeList != NULL) {
-            Page* next = freeList->next;
-            BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
-            freeList = next;
+        while (pAvail != NULL) {
+            Page* next = pAvail->pNext;
+            BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
+            pAvail = next;
         }
     }
 }
@@ -6718,44 +6718,44 @@ extern unsigned char BSTSmallIndexScatterTableUtil_uiInvalidTableA[];
 void BSTSmallIndexScatterTableUtil_DeleteTable(unsigned char* pointer);
 void BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(unsigned char* pointer, int32_t count);
 
-struct Object
+struct BSTSmallIndexScatterTable
 {
     uint8_t unknown000[0x8];
-    unsigned char* unknown008;
-    int32_t unknown010;
-    int32_t unknown014;
-    int32_t unknown018;
-    int32_t unknown01c;
+    unsigned char* pTableA;
+    int32_t uiSize;
+    int32_t uiMask;
+    int32_t uiAvail;
+    int32_t uiLastFree;
 };
 
-void BSTSmallIndexScatterTable_Clear_Archive2(Object* object, bool abFreeMemory)
+void BSTSmallIndexScatterTable_Clear_Archive2(BSTSmallIndexScatterTable* object, bool abFreeMemory)
 {
-    unsigned char* pointer = object->unknown008;
+    unsigned char* pointer = object->pTableA;
     if (pointer == BSTSmallIndexScatterTableUtil_uiInvalidTableA)
         return;
 
     if (abFreeMemory)
     {
         BSTSmallIndexScatterTableUtil_DeleteTable(pointer);
-        object->unknown008 = BSTSmallIndexScatterTableUtil_uiInvalidTableA;
-        object->unknown014 = 1;
-        object->unknown010 = 2;
-        object->unknown018 = 0;
-        object->unknown01c = 1;
+        object->pTableA = BSTSmallIndexScatterTableUtil_uiInvalidTableA;
+        object->uiMask = 1;
+        object->uiSize = 2;
+        object->uiAvail = 0;
+        object->uiLastFree = 1;
         return;
     }
 
-    BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(pointer, object->unknown010);
-    int32_t value = object->unknown010;
-    object->unknown018 = value;
-    object->unknown01c = value - 1;
+    BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(pointer, object->uiSize);
+    int32_t value = object->uiSize;
+    object->uiAvail = value;
+    object->uiLastFree = value - 1;
 }
 }   // namespace ns_BSTSmallIndexScatterTable_Clear_Archive2
 
 // @f4 0x141b77850  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_Archive2 {
 struct Page;
-struct BSTObjectArena_Entry   // the members used here
+struct BSTObjectArena   // the members used here
 {
     char pad00[0x8];
     Page* pHead;   // 0x08
@@ -6765,9 +6765,9 @@ struct BSTObjectArena_Entry   // the members used here
 };
 
 uint64_t BSFixedString_dtor(uint64_t);
-uint64_t BSTObjectArena_RemoveHeadPage_Archive2(BSTObjectArena_Entry*, uint32_t);
+uint64_t BSTObjectArena_RemoveHeadPage_Archive2(BSTObjectArena*, uint32_t);
 
-void BSTObjectArena_ClearFront_Archive2(BSTObjectArena_Entry* self, uint8_t abFreeMemory)
+void BSTObjectArena_ClearFront_Archive2(BSTObjectArena* self, uint8_t abFreeMemory)
 {
     const uint64_t value1 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
     const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0xe);
@@ -6877,7 +6877,7 @@ struct Cursor
     uint32_t uiDepth;                       // 0x140
 };
 
-struct Tree
+struct BSBTreeFile_BPTree
 {
     char pad[0x1c];
     uint32_t uiDepth;                       // 0x1c
@@ -6885,7 +6885,7 @@ struct Tree
     bool BSBTreeFile_BPTree_CursorGetAt_Archive2(const Cursor& arCursor, LocalEntry& arEntry) const;
 };
 
-bool Tree::BSBTreeFile_BPTree_CursorGetAt_Archive2(const Cursor& arCursor, LocalEntry& arEntry) const
+bool BSBTreeFile_BPTree::BSBTreeFile_BPTree_CursorGetAt_Archive2(const Cursor& arCursor, LocalEntry& arEntry) const
 {
     if (arCursor.uiDepth == uiDepth)
     {
@@ -6948,24 +6948,24 @@ public:
         uintptr_t id;
     };
     struct Cursor {
-        PageHandle path[MaxDepth];
-        uint32_t indices[MaxDepth];
-        uint32_t depth;
+        PageHandle PageA[MaxDepth];
+        uint32_t uiPosA[MaxDepth];
+        uint32_t uiDepth;
     };
 
 private:
-    Pager* pager;
+    Pager* pFPol;
     PageHandle root;
-    uint32_t entryCount;
-    uint32_t depth;
+    uint32_t uiActive;
+    uint32_t uiDepth;
 
 public:
     bool CursorGetAt(const Cursor& cursor, typename Format::EntryType& entry) const {
-        if (cursor.depth != depth)
+        if (cursor.uiDepth != uiDepth)
             return false;
-        const uint32_t level = depth - 1;
-        const typename Format::LeafNode* leaf = static_cast<const typename Format::LeafNode*>(cursor.path[level].page);
-        return Format::GetAt(leaf, cursor.indices[level], entry);
+        const uint32_t level = uiDepth - 1;
+        const typename Format::LeafNode* leaf = static_cast<const typename Format::LeafNode*>(cursor.PageA[level].page);
+        return Format::GetAt(leaf, cursor.uiPosA[level], entry);
     }
 };
 }
@@ -6975,10 +6975,10 @@ namespace Archive2 {
 class Index : public BSTEventSink<RegisteredEvent>, public BSTEventSink<ClearRegistryEvent> {
     class Pager;
     class Entry {
-        ID id;
-        uint8_t dataFileIndex;
-        uint8_t dataFlags;
-        uint16_t archiveType;
+        ID NameID;
+        uint8_t DataFileIndex;
+        uint8_t ChunkCount;
+        uint16_t ChunkOffsetOrType;
         union {
             struct {
                 uint64_t location;
@@ -6989,8 +6989,8 @@ class Index : public BSTEventSink<RegisteredEvent>, public BSTEventSink<ClearReg
                 uint32_t compressedSize;
                 uint32_t uncompressedSize;
             } packed;
-        } data;
-        BSFixedString name;
+        } Buffer;
+        BSFixedString StringName;
     public:
         const Entry& operator=(const Entry& other);
     };
@@ -7004,25 +7004,25 @@ class Index : public BSTEventSink<RegisteredEvent>, public BSTEventSink<ClearReg
         uint32_t mask;
         uint32_t freeCount;
         uint32_t lastFree;
-    } dataFileLookup;
-    BSTSmartPointer<Stream> dataFiles[256];
-    uint64_t dataFileSizes[256];
-    ID dataFileIDs[256];
-    uint32_t dataFileCount;
-    Tree tree;
+    } NameTable;
+    BSTSmartPointer<Stream> DataFileA[256];
+    uint64_t AsyncDataFileA[256];
+    ID DataFileNameIDA[256];
+    uint32_t DataFileCount;
+    Tree Tr;
 
 public:
     class CursorWithEntry {
         friend class Index;
         Tree::Cursor cursor;
-        Entry entry;
+        Entry E;
     };
     bool CursorGetAt(CursorWithEntry& arCursor) const;
 };
 
 // src: PC_PDB_2019 0x141b77a20
 bool Index::CursorGetAt(CursorWithEntry& arCursor) const {
-    return tree.CursorGetAt(arCursor.cursor, arCursor.entry);
+    return Tr.CursorGetAt(arCursor.cursor, arCursor.E);
 }
 }
 }
@@ -7057,58 +7057,58 @@ struct NodeCursor
     ResourceNode* cached;
 };
 
-struct ResourcePath
+struct BSBTreeFile_BPTree_Cursor
 {
-    NodeCursor levels[16];
-    uint32_t indices[16];
-    uint32_t depth;
+    NodeCursor PageA[16];
+    uint32_t uiPosA[16];
+    uint32_t uiDepth;
 };
 
-struct ResourceTree
+struct BSBTreeFile_BPTree
 {
-    void* storage;
+    void* pFPol;
     NodeCursor root;
-    uint32_t entryCount;
-    uint32_t height;
+    uint32_t uiActive;
+    uint32_t uiDepth;
 
-    bool BSBTreeFile_BPTree_CursorGoto_Archive2(ResourcePath& path, const ResourceId& id);
+    bool BSBTreeFile_BPTree_CursorGoto_Archive2(BSBTreeFile_BPTree_Cursor& path, const ResourceId& id);
 };
 
-bool ResourceTree::BSBTreeFile_BPTree_CursorGoto_Archive2(ResourcePath& arCursor, const ResourceId& arKey)
+bool BSBTreeFile_BPTree::BSBTreeFile_BPTree_CursorGoto_Archive2(BSBTreeFile_BPTree_Cursor& arCursor, const ResourceId& arKey)
 {
     bool bresult = false;
     uint32_t depth = 0;
-    if (arCursor.levels[0].node != root.node)
+    if (arCursor.PageA[0].node != root.node)
     {
-        arCursor.levels[0].node = root.node;
-        arCursor.levels[0].cached = root.cached;
+        arCursor.PageA[0].node = root.node;
+        arCursor.PageA[0].cached = root.cached;
     }
 
     do
     {
         const uint32_t level = depth;
-        ResourceNode* node = arCursor.levels[level].node;
+        ResourceNode* node = arCursor.PageA[level].node;
         ResourceNode* branch = node->Branch();
         if (branch)
         {
             const uint32_t index = BSBTreeFile_PageBasics_BSResource_ID_4096_QPosForKey(branch, arKey);
             ++depth;
-            arCursor.indices[level] = index;
+            arCursor.uiPosA[level] = index;
             ResourceNode* const& child = branch->Child(index);
-            if (arCursor.levels[depth].cached != child)
+            if (arCursor.PageA[depth].cached != child)
             {
-                arCursor.levels[depth].node = child;
-                arCursor.levels[depth].cached = child;
+                arCursor.PageA[depth].node = child;
+                arCursor.PageA[depth].cached = child;
             }
         }
         else
         {
-            bresult = BSBTreeFile_PGFSEDL_Search_Archive2(node, arKey, &arCursor.indices[level]);
+            bresult = BSBTreeFile_PGFSEDL_Search_Archive2(node, arKey, &arCursor.uiPosA[level]);
             ++depth;
         }
-    } while (depth < height);
+    } while (depth < uiDepth);
 
-    arCursor.depth = depth;
+    arCursor.uiDepth = depth;
     return bresult;
 }
 }   // namespace ns_BSBTreeFile_BPTree_CursorGoto_Archive2
@@ -7893,34 +7893,34 @@ void BSResource_Archive2_AsyncReaderStream_DoClone(AsyncReaderStream* self, Targ
 // @f4 0x141b784e0  bsresource/BSResourceArchive2.cpp:1285
 namespace ns_BSResource_Archive2_AsyncReaderStream_DoClose {
 // An asynchronous resource stream: flags at 0xc (updated atomically), slot 1 opens, slot 2 closes.  src: modding community (CommonLibF4 BSResource::AsyncStream)
-class StreamBase {
+class BSResource_AsyncStream {
 public:
-    virtual ~StreamBase();
+    virtual ~BSResource_AsyncStream();
     virtual uint32_t DoOpen();
     virtual void DoClose();
 
     uint32_t uiTotalSize;
-    volatile long flags;
+    volatile long uiFlags;
 };
 
 // An asynchronous stream over a file inside an archive: the archive's stream at 0x18.  src: modding community (CommonLibF4 BSResource::Archive2::AsyncReaderStream)
-class AsyncReaderStream : public StreamBase {
+class AsyncReaderStream : public BSResource_AsyncStream {
 public:
     uint32_t DoOpen();
     void DoClose();
 
     uint64_t unk10;
-    StreamBase* source;
+    BSResource_AsyncStream* spSource;
 };
 
 // Closes the archive's stream: clears its state bits 1-3, then closes it.  src: modding community (CommonLibF4 + Address Library)
 void AsyncReaderStream::DoClose()
 {
-    StreamBase* stream = source;
+    BSResource_AsyncStream* stream = spSource;
     long old;
     do {
-        old = stream->flags;
-    } while (_InterlockedCompareExchange(&stream->flags, old & ~0xE, old) != old);
+        old = stream->uiFlags;
+    } while (_InterlockedCompareExchange(&stream->uiFlags, old & ~0xE, old) != old);
     stream->DoClose();
 }
 }   // namespace ns_BSResource_Archive2_AsyncReaderStream_DoClose
@@ -8017,34 +8017,34 @@ extern "C" bool BSResource_Stream_DoGetName(void* self, void* arResult)
 // @f4 0x141b785a0  bsresource/BSResourceArchive2.cpp:1231
 namespace ns_BSResource_Archive2_AsyncReaderStream_DoOpen {
 // An asynchronous resource stream: flags at 0xc (updated atomically), slot 1 opens, slot 2 closes.  src: modding community (CommonLibF4 BSResource::AsyncStream)
-class StreamBase {
+class BSResource_AsyncStream {
 public:
-    virtual ~StreamBase();
+    virtual ~BSResource_AsyncStream();
     virtual uint32_t DoOpen();
     virtual void DoClose();
 
     uint32_t uiTotalSize;
-    volatile long flags;
+    volatile long uiFlags;
 };
 
 // An asynchronous stream over a file inside an archive: the archive's stream at 0x18.  src: modding community (CommonLibF4 BSResource::Archive2::AsyncReaderStream)
-class AsyncReaderStream : public StreamBase {
+class AsyncReaderStream : public BSResource_AsyncStream {
 public:
     uint32_t DoOpen();
     void DoClose();
 
     uint64_t unk10;
-    StreamBase* source;
+    BSResource_AsyncStream* spSource;
 };
 
 // Opens the archive's stream: sets its state bit 3, then opens it.  src: modding community (CommonLibF4 + Address Library)
 uint32_t AsyncReaderStream::DoOpen()
 {
-    StreamBase* stream = source;
+    BSResource_AsyncStream* stream = spSource;
     long old;
     do {
-        old = stream->flags;
-    } while (_InterlockedCompareExchange(&stream->flags, old | 8, old) != old);
+        old = stream->uiFlags;
+    } while (_InterlockedCompareExchange(&stream->uiFlags, old | 8, old) != old);
     return stream->DoOpen();
 }
 }   // namespace ns_BSResource_Archive2_AsyncReaderStream_DoOpen
@@ -8142,7 +8142,7 @@ enum ErrorCode {
 
 // A buffer for packet-aligned reads.  src: modding community (CommonLibF4 BSResource::AsyncStream::PacketAlignedBuffer)
 struct PacketAlignedBuffer {
-    uint64_t resultOffset;
+    uint64_t uiResultOffset;
 };
 
 // An asynchronous resource stream: flags at 0xc (bit 0: unusable), slot 7 starts a packet-aligned read.  src: modding community (CommonLibF4 BSResource::AsyncStream)
@@ -8157,8 +8157,8 @@ public:
     virtual ErrorCode DoStartRead(void* buffer, uint64_t bytes, uint64_t offset) const;
     virtual ErrorCode DoStartPacketAlignedBufferedRead(PacketAlignedBuffer* buffer, uint64_t bytes, uint64_t offset);
 
-    uint32_t totalSize;
-    uint32_t flags;
+    uint32_t uiTotalSize;
+    uint32_t uiFlags;
 };
 
 // An asynchronous stream over a file inside an archive: its stream at 0x18, start offset at 0x20, pending buffer at 0x28.  src: modding community (CommonLibF4 BSResource::Archive2::AsyncReaderStream)
@@ -8167,22 +8167,22 @@ public:
     ErrorCode DoStartPacketAlignedBufferedRead(PacketAlignedBuffer* buffer, uint64_t bytes, uint64_t offset);
 
     uint64_t unk10;
-    AsyncStream* source;
-    uint64_t startOffset;
-    PacketAlignedBuffer* currentBuffer;
+    AsyncStream* spSource;
+    uint64_t StartOffset;
+    PacketAlignedBuffer* pCurrentBuffer;
 };
 
 // Starts a packet-aligned read within the archived file and remembers the buffer until the wait.  src: modding community (CommonLibF4 + Address Library)
 ErrorCode AsyncReaderStream::DoStartPacketAlignedBufferedRead(PacketAlignedBuffer* apBuffer, uint64_t aBytes, uint64_t aOffset)
 {
-    AsyncStream* stream = source;
-    aOffset += startOffset;
-    if (stream->flags & 1) {
+    AsyncStream* stream = spSource;
+    aOffset += StartOffset;
+    if (stream->uiFlags & 1) {
         return kUnsupported;
     }
     ErrorCode result = stream->DoStartPacketAlignedBufferedRead(apBuffer, aBytes, aOffset);
     if (result == kNone) {
-        currentBuffer = apBuffer;
+        pCurrentBuffer = apBuffer;
     }
     return result;
 }
@@ -8214,8 +8214,8 @@ public:
     virtual void DoClone(void* result) const;
     virtual ErrorCode DoStartRead(void* buffer, uint64_t bytes, uint64_t offset) const;
 
-    uint32_t totalSize;
-    uint32_t flags;
+    uint32_t uiTotalSize;
+    uint32_t uiFlags;
 };
 
 // An asynchronous stream over a file inside an archive: the archive's stream at 0x18, the file's start offset at 0x20.  src: modding community (CommonLibF4 BSResource::Archive2::AsyncReaderStream)
@@ -8224,16 +8224,16 @@ public:
     ErrorCode DoStartRead(void* buffer, uint64_t bytes, uint64_t offset) const;
 
     uint64_t unk10;
-    AsyncStream* source;
-    uint64_t startOffset;
+    AsyncStream* spSource;
+    uint64_t StartOffset;
 };
 
 // Starts a read at an offset within the archived file, unless the archive's stream is unusable.  src: modding community (CommonLibF4 + Address Library)
 ErrorCode AsyncReaderStream::DoStartRead(void* apBuffer, uint64_t aBytes, uint64_t aOffset) const
 {
-    AsyncStream* stream = source;
-    aOffset += startOffset;
-    if (stream->flags & 1) {
+    AsyncStream* stream = spSource;
+    aOffset += StartOffset;
+    if (stream->uiFlags & 1) {
         return kUnsupported;
     }
     return stream->DoStartRead(apBuffer, aBytes, aOffset);
@@ -8297,7 +8297,7 @@ enum ErrorCode {
 
 // A buffer for packet-aligned reads: where the result starts, first.  src: modding community (CommonLibF4 BSResource::AsyncStream::PacketAlignedBuffer)
 struct PacketAlignedBuffer {
-    uint64_t resultOffset;
+    uint64_t uiResultOffset;
 };
 
 // An asynchronous resource stream: slot 11 waits for the pending operation.  src: modding community (CommonLibF4 BSResource::AsyncStream)
@@ -8316,8 +8316,8 @@ public:
     virtual ErrorCode DoPrefetchAt(uint64_t bytes, uint64_t offset, uint32_t priority) const;
     virtual ErrorCode DoWait(uint64_t& transferred, bool block);
 
-    uint32_t totalSize;
-    uint32_t flags;
+    uint32_t uiTotalSize;
+    uint32_t uiFlags;
 };
 
 // An asynchronous stream over a file inside an archive: its stream at 0x18, start offset at 0x20, pending buffer at 0x28.  src: modding community (CommonLibF4 BSResource::Archive2::AsyncReaderStream)
@@ -8326,19 +8326,19 @@ public:
     ErrorCode DoWait(uint64_t& transferred, bool block);
 
     uint64_t unk10;
-    AsyncStream* source;
-    uint64_t startOffset;
-    PacketAlignedBuffer* currentBuffer;
+    AsyncStream* spSource;
+    uint64_t StartOffset;
+    PacketAlignedBuffer* pCurrentBuffer;
 };
 
 // Waits for the archive's stream; a finished packet read gets its result offset made relative to the file.  src: modding community (CommonLibF4 + Address Library)
 ErrorCode AsyncReaderStream::DoWait(uint64_t& arTransferred, bool abBlock)
 {
-    ErrorCode result = source->DoWait(arTransferred, abBlock);
-    if (result == kNone && currentBuffer) {
-        currentBuffer->resultOffset -= startOffset;
+    ErrorCode result = spSource->DoWait(arTransferred, abBlock);
+    if (result == kNone && pCurrentBuffer) {
+        pCurrentBuffer->uiResultOffset -= StartOffset;
     }
-    currentBuffer = 0;
+    pCurrentBuffer = 0;
     return result;
 }
 }   // namespace ns_BSResource_Archive2_AsyncReaderStream_DoWait
@@ -8362,10 +8362,10 @@ ErrorCode BSResource_Stream_DoWaitTags(const Stream*, volatile uint32_t*, uint32
 // @f4 0x141b78720  bscore/BSTObjectArena.h:535
 namespace ns_BSTObjectArena_End_Archive2 {
 struct Page { char pad00[0x500]; Page* pNext; };   // the members used here
-struct BSTObjectArena_Entry { char pad00[0x18]; Page* pCurr; char pad20[0x8]; char* pCurrAddPos; };   // the members used here
+struct BSTObjectArena { char pad00[0x18]; Page* pCurr; char pad20[0x8]; char* pCurrAddPos; };   // the members used here
 
 // src: REASONED builds the current iterator state, following the next chunk when needed.
-uintptr_t* GetCurrentChunkIteratorAtBoundary500(const BSTObjectArena_Entry* fields, uintptr_t* result) {
+uintptr_t* GetCurrentChunkIteratorAtBoundary500(const BSTObjectArena* fields, uintptr_t* result) {
     Page* chunk = fields->pCurr;
     uintptr_t pcurrPos = reinterpret_cast<uintptr_t>(fields->pCurrAddPos);
     if (chunk && pcurrPos >= reinterpret_cast<uintptr_t>(chunk) + 0x500) {
@@ -8395,7 +8395,7 @@ public:
     uint32_t uiFlags;
 };
 
-struct StreamSmartPtr { Stream* p; };
+struct StreamSmartPtr { Stream* pPtr; };
 
 namespace Archive2 {
 class DataReader
@@ -8406,11 +8406,11 @@ public:
     public:
         ErrorCode FillIOBuffer(StreamSmartPtr& arspStream);
 
-        void* pBuffer;
+        void* Buffer;
         char pad8[0x18 - 8];
-        uint64_t uiOffset;
-        uint64_t uiBufferPos;
-        uint64_t uiBufferSize;
+        uint64_t Position;
+        uint64_t IOBufferPos;
+        uint64_t IOBufferEnd;
     };
 };
 
@@ -8419,14 +8419,14 @@ ErrorCode DataReader::DataLoader::FillIOBuffer(StreamSmartPtr& arspStream)
 {
     uint64_t end = 0;
     ErrorCode eResult;
-    Stream* pStream = arspStream.p;
+    Stream* pStream = arspStream.pPtr;
     if (pStream->uiFlags & 1)
         eResult = RC_INVALID;
     else
-        eResult = pStream->DoReadAt(pBuffer, 0x100000, uiOffset, end);
-    uiOffset += end;
-    uiBufferSize = end;
-    uiBufferPos = 0;
+        eResult = pStream->DoReadAt(Buffer, 0x100000, Position, end);
+    Position += end;
+    IOBufferEnd = end;
+    IOBufferPos = 0;
     return eResult;
 }
 }}
@@ -8559,12 +8559,12 @@ extern "C" void BSTSmartPointer_operator_assign_BSResourceArchive2(void* self, v
 struct Index {
     uint8_t unk00[0x830];
     uint8_t entries[0x1400];
-    uint32_t count;
+    uint32_t DataFileCount;
 };
 
 extern "C" bool BSResource_Archive2_Index_GetDataFileAt_AsyncStream(Index* self, void* arspStream, uint32_t aIndex)
 {
-    bool valid = aIndex < self->count;
+    bool valid = aIndex < self->DataFileCount;
     if (valid) {
         BSTSmartPointer_operator_assign_BSResourceArchive2(arspStream, self->entries + static_cast<uint64_t>(aIndex) * 8);
     }
@@ -8747,27 +8747,27 @@ void Array::BSTArray_InitialReserve_SDirectory2(uint32_t aiReserveSize)
 namespace ns_BSTSmallIndexScatterTable_Insert_BSResource {
 class IndexedHashEntries;
 
-struct IndexHashTable {
+struct BSTSmallIndexScatterTable {
     void* unknown00;
-    int32_t* buckets;
-    uint32_t size;
-    uint32_t mask;
-    uint32_t capacity;
+    int32_t* pTableA;
+    uint32_t uiSize;
+    uint32_t uiMask;
+    uint32_t uiAvail;
 };
 
 extern int32_t BSTSmallIndexScatterTableUtil_uiInvalidTableA[];
 
 int32_t* BSTSmallIndexScatterTableUtil_NewTable(uint32_t capacity);
-bool BSTSmallIndexScatterTable_BaseInsert_BSResource(IndexHashTable* table, uint32_t index, const IndexedHashEntries* entries);
-void BSTSmallIndexScatterTable_Resize_BSResource(IndexHashTable* table, const IndexedHashEntries* entries);
+bool BSTSmallIndexScatterTable_BaseInsert_BSResource(BSTSmallIndexScatterTable* table, uint32_t index, const IndexedHashEntries* entries);
+void BSTSmallIndexScatterTable_Resize_BSResource(BSTSmallIndexScatterTable* table, const IndexedHashEntries* entries);
 
 // src: reasoned name from initializing empty buckets and retrying insertion after a grow.
-bool InsertHashIndexWithGrowth(IndexHashTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
+bool InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
 {
-    if (table->buckets == BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
+    if (table->pTableA == BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
         int32_t* buckets = BSTSmallIndexScatterTableUtil_NewTable(2);
-        table->capacity = 2;
-        table->buckets = buckets;
+        table->uiAvail = 2;
+        table->pTableA = buckets;
     } else {
         const bool inserted = BSTSmallIndexScatterTable_BaseInsert_BSResource(table, auiIndex, arContainer);
         if (inserted) {
@@ -9120,16 +9120,16 @@ class Stream {
 public:
     virtual ~Stream();
     uint32_t pad08;
-    long uiRefCount;
+    long uiFlags;
 
     __forceinline void DecRef() {
-        long expected = uiRefCount;
+        long expected = uiFlags;
         long oldVal;
         long newVal;
         do {
             oldVal = expected;
             newVal = oldVal - 0x1000;
-            expected = _InterlockedCompareExchange(&uiRefCount, newVal, oldVal);
+            expected = _InterlockedCompareExchange(&uiFlags, newVal, oldVal);
         } while (expected != oldVal);
         if ((newVal & 0xfffff000) == 0) {
             delete this;
@@ -9420,31 +9420,31 @@ struct StateBlock
 bool BSBTreeFile_MemoryPager_AllocatePage(BlockAllocator* allocator, StateBlock** block, void** handle);
 
 // Stack of saved state blocks over the current one.
-struct StateStack
+struct BSBTreeFile_BPTree
 {
-    BlockAllocator* allocator;  // 0x00
-    StateBlock* current;        // 0x08
+    BlockAllocator* pFPol;  // 0x00
+    StateBlock* pRoot;        // 0x08
     uint8_t pad10[0x0c];
-    uint32_t depth;             // 0x1c
+    uint32_t uiDepth;             // 0x1c
 
     void BSBTreeFile_BPTree_NewRoot_Archive2(const NiPoint3& position, void* context);
 };
 
 // Saves the current block into a newly allocated one and restarts the current block at position.
-void StateStack::BSBTreeFile_BPTree_NewRoot_Archive2(const NiPoint3& arKey, void* auiRight)
+void BSBTreeFile_BPTree::BSBTreeFile_BPTree_NewRoot_Archive2(const NiPoint3& arKey, void* auiRight)
 {
     void* uinewPage = 0;
     StateBlock* saved = 0;
-    if (BSBTreeFile_MemoryPager_AllocatePage(allocator, &saved, &uinewPage))
+    if (BSBTreeFile_MemoryPager_AllocatePage(pFPol, &saved, &uinewPage))
     {
-        memcpy_s(saved, sizeof(StateBlock), current, sizeof(StateBlock));
-        StateBlock* block = current;
+        memcpy_s(saved, sizeof(StateBlock), pRoot, sizeof(StateBlock));
+        StateBlock* block = pRoot;
         void* blockHandle = uinewPage;
         new (&block->position) NiPoint3(arKey);
         block->handle = blockHandle;
         block->context = auiRight;
         block->active = NVAPI_ACTIVE;
-        ++depth;
+        ++uiDepth;
     }
 }
 }   // namespace ns_BSBTreeFile_BPTree_NewRoot_Archive2
@@ -9603,59 +9603,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_BSResource_ArchiveRegisteredEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSResource_ArchiveRegisteredEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_BSResource_ArchiveRegisteredEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BSResource_ArchiveRegisteredEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSResource_ArchiveRegisteredEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSResource_ArchiveRegisteredEvent::BSTEventSource_BSResource_ArchiveRegisteredEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSResource_ArchiveRegisteredEvent_Notify
 
@@ -9745,59 +9745,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_BSResource_Archive2_ClearRegistryEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSResource_Archive2_ClearRegistryEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_BSResource_Archive2_ClearRegistryEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BSResource_Archive2_ClearRegistryEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSResource_Archive2_ClearRegistryEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSResource_Archive2_ClearRegistryEvent::BSTEventSource_BSResource_Archive2_ClearRegistryEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSResource_Archive2_ClearRegistryEvent_Notify
 
@@ -9887,59 +9887,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_BSResource_Archive2_RegisteredEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSResource_Archive2_RegisteredEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_BSResource_Archive2_RegisteredEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BSResource_Archive2_RegisteredEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSResource_Archive2_RegisteredEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSResource_Archive2_RegisteredEvent::BSTEventSource_BSResource_Archive2_RegisteredEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSResource_Archive2_RegisteredEvent_Notify
 
@@ -9958,11 +9958,11 @@ struct ThreadEvent {
     unsigned int eInstance;
 };
 
-struct CursorArray {
+struct BSTArray_BSResource_SDirectory2_Cursor_ptr {
     Cursor** pBuffer;
-    unsigned int capacity;
+    unsigned int iAllocSize;
     unsigned int reserved0;
-    unsigned int size;
+    unsigned int iSize;
     unsigned int reserved1;
 };
 
@@ -9972,7 +9972,7 @@ struct ThreadCursor {
 
     char base[4];
     BSNonReentrantSpinLock Lock;
-    CursorArray CursorA;
+    BSTArray_BSResource_SDirectory2_Cursor_ptr CursorA;
     unsigned int TlsSlot;
 };
 
@@ -10002,9 +10002,9 @@ void* ThreadCursor::ProcessEvent(const ThreadEvent& arEvent, void* )
     }
     _mm_mfence();
 
-    CursorArray& pArray = CursorA;
+    BSTArray_BSResource_SDirectory2_Cursor_ptr& pArray = CursorA;
     unsigned int found = 0xFFFFFFFFu;
-    for (unsigned int index = 0; index < pArray.size && found == 0xFFFFFFFFu; ++index)
+    for (unsigned int index = 0; index < pArray.iSize && found == 0xFFFFFFFFu; ++index)
     {
         if (pArray.pBuffer[index] == cursor)
             found = index;
@@ -10136,29 +10136,29 @@ struct PointerArray
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct RegistrationLists
+struct BSTEventSource_BSResource_ArchiveRegisteredEvent
 {
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
+	BSSpinLock mLock;
+	PointerArray pSinksA;
+	PointerArray pPendingRegistersA;
+	PointerArray pPendingUnregistersA;
+	uint8_t cNotifying;
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BSResource_ArchiveRegisteredEvent_RegisterSink(RegistrationLists* lists, void* pSink)
+void BSTEventSource_BSResource_ArchiveRegisteredEvent_RegisterSink(BSTEventSource_BSResource_ArchiveRegisteredEvent* lists, void* pSink)
 {
 	if (!pSink)
 		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(pSink);
+	BSSpinLock_Lock(&lists->mLock, 0);
+	if (lists->cNotifying > 0)
+		lists->pPendingRegistersA.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(pSink);
-	uint32_t index = lists->pending.Find(pSink);
+		lists->pSinksA.AddUnique(pSink);
+	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
 	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	lists->lock.Unlock();
+		lists->pPendingUnregistersA.RemoveAt(index);
+	lists->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSResource_ArchiveRegisteredEvent_RegisterSink
 
@@ -10206,29 +10206,29 @@ struct PointerArray
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct RegistrationLists
+struct BSTEventSource_BSResource_Archive2_ClearRegistryEvent
 {
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
+	BSSpinLock mLock;
+	PointerArray pSinksA;
+	PointerArray pPendingRegistersA;
+	PointerArray pPendingUnregistersA;
+	uint8_t cNotifying;
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BSResource_Archive2_ClearRegistryEvent_RegisterSink(RegistrationLists* lists, void* pSink)
+void BSTEventSource_BSResource_Archive2_ClearRegistryEvent_RegisterSink(BSTEventSource_BSResource_Archive2_ClearRegistryEvent* lists, void* pSink)
 {
 	if (!pSink)
 		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(pSink);
+	BSSpinLock_Lock(&lists->mLock, 0);
+	if (lists->cNotifying > 0)
+		lists->pPendingRegistersA.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(pSink);
-	uint32_t index = lists->pending.Find(pSink);
+		lists->pSinksA.AddUnique(pSink);
+	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
 	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	lists->lock.Unlock();
+		lists->pPendingUnregistersA.RemoveAt(index);
+	lists->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSResource_Archive2_ClearRegistryEvent_RegisterSink
 
@@ -10276,29 +10276,29 @@ struct PointerArray
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct RegistrationLists
+struct BSTEventSource_BSResource_Archive2_RegisteredEvent
 {
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
+	BSSpinLock mLock;
+	PointerArray pSinksA;
+	PointerArray pPendingRegistersA;
+	PointerArray pPendingUnregistersA;
+	uint8_t cNotifying;
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BSResource_Archive2_RegisteredEvent_RegisterSink(RegistrationLists* lists, void* pSink)
+void BSTEventSource_BSResource_Archive2_RegisteredEvent_RegisterSink(BSTEventSource_BSResource_Archive2_RegisteredEvent* lists, void* pSink)
 {
 	if (!pSink)
 		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(pSink);
+	BSSpinLock_Lock(&lists->mLock, 0);
+	if (lists->cNotifying > 0)
+		lists->pPendingRegistersA.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(pSink);
-	uint32_t index = lists->pending.Find(pSink);
+		lists->pSinksA.AddUnique(pSink);
+	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
 	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	lists->lock.Unlock();
+		lists->pPendingUnregistersA.RemoveAt(index);
+	lists->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSResource_Archive2_RegisteredEvent_RegisterSink
 
@@ -10361,11 +10361,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     // BSTEventSource<T>::RegisterSink instantiation; exact owner unverified
     void RegisterSink(BSTEventSink* sink);
@@ -10376,24 +10376,24 @@ void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingRegistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingRegistersA.Push(pSink);
         }
     } else {
-        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(pSink);
+        if (pSinksA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pSinksA.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(pSink);
+    uint32_t unregIdx = pPendingUnregistersA.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingUnregisters.RemoveFast(unregIdx);
+        pPendingUnregistersA.RemoveFast(unregIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_BSResource_Archive2_StreamOpenedEvent_RegisterSink
 
@@ -10493,82 +10493,82 @@ struct Block {
     Block* next;
 };
 
-struct BlockQueue {
-    uint64_t unk00;
-    Block* head;
-    Block** tailPtr;
-    Block* tail;
-    Block* freeList;
-    uint64_t unk28;
-    Block* cur;
+struct BSTObjectArena {
+    uint64_t pScrapHeap;
+    Block* pHead;
+    Block** ppTail;
+    Block* pCurr;
+    Block* pAvail;
+    uint64_t pCurrAddPos;
+    Block* pCurrHeadPos;
 
     void BSTObjectArenaScrapAlloc_Deallocate(Block* blk);
     void BSTObjectArena_RemoveHeadPage_Archive2(bool freeBlock);
 };
 
 // src: reasoned name (pop head block from queue and free or recycle)
-void BlockQueue::BSTObjectArena_RemoveHeadPage_Archive2(bool abFreeMemory) {
-    Block* blk = head;
+void BSTObjectArena::BSTObjectArena_RemoveHeadPage_Archive2(bool abFreeMemory) {
+    Block* blk = pHead;
     Block* next = blk->next;
-    if (blk == tail) {
-        tailPtr = &head;
-        unk28 = 0;
-        cur = 0;
-        tail = 0;
+    if (blk == pCurr) {
+        ppTail = &pHead;
+        pCurrAddPos = 0;
+        pCurrHeadPos = 0;
+        pCurr = 0;
     } else {
-        cur = next;
+        pCurrHeadPos = next;
     }
     if (abFreeMemory) {
         BSTObjectArenaScrapAlloc_Deallocate(blk);
-        head = next;
+        pHead = next;
         return;
     }
-    blk->next = freeList;
-    freeList = head;
-    head = next;
+    blk->next = pAvail;
+    pAvail = pHead;
+    pHead = next;
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_Archive2
 
 // @f4 0x141b7b660  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_Archive2 {
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void*, uint32_t sz);
-struct Block {
-    char data[0x500];
-    Block* next;
+struct BSTObjectArena_Page {
+    char cBuffer[0x500];
+    BSTObjectArena_Page* pNext;
 };
-struct Queue {
-    uint64_t u0;
-    Block* head;
-    Block** tailLink;
-    Block* tail;
-    Block* freeList;
-    char* cur;
-    char* first;
-    uint32_t count;
+struct BSTObjectArena {
+    uint64_t pScrapHeap;
+    BSTObjectArena_Page* pHead;
+    BSTObjectArena_Page** ppTail;
+    BSTObjectArena_Page* pCurr;
+    BSTObjectArena_Page* pAvail;
+    char* pCurrAddPos;
+    char* pCurrHeadPos;
+    uint32_t Size;
 };
-void* BSTObjectArena_Reserve_Archive2(Queue* q) {
-    Block* t = q->tail;
-    if (!t || q->cur == (char*)t + 0x500) {
-        Block* blk = q->freeList;
+void* BSTObjectArena_Reserve_Archive2(BSTObjectArena* q) {
+    BSTObjectArena_Page* t = q->pCurr;
+    if (!t || q->pCurrAddPos == (char*)t + 0x500) {
+        BSTObjectArena_Page* blk = q->pAvail;
         if (blk) {
-            q->freeList = blk->next;
+            q->pAvail = blk->pNext;
         } else {
-            blk = (Block*)BSTObjectArenaScrapAlloc_Allocate(q, 0x508);
+            blk = (BSTObjectArena_Page*)BSTObjectArenaScrapAlloc_Allocate(q, 0x508);
         }
         if (blk) {
-            blk->next = 0;
-            *q->tailLink = blk;
-            q->tailLink = &blk->next;
+            blk->pNext = 0;
+            *q->ppTail = blk;
+            q->ppTail = &blk->pNext;
         }
-        q->tail = blk;
-        q->cur = (char*)blk;
-        if (!q->first) {
-            q->first = (char*)blk;
+        q->pCurr = blk;
+        q->pCurrAddPos = (char*)blk;
+        if (!q->pCurrHeadPos) {
+            q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->cur;
-    q->count++;
-    q->cur += 0x28;
+    void* slot = q->pCurrAddPos;
+    q->Size++;
+    q->pCurrAddPos += 0x28;
     return slot;
 }
 }   // namespace ns_BSTObjectArena_Reserve_Archive2
@@ -10607,11 +10607,11 @@ public:
 template<class Traits>
 class BSTSmallIndexScatterTable {
     Traits traits;
-    unsigned* table;
-    unsigned capacity;
-    unsigned mask;
-    unsigned freeCount;
-    unsigned freeIndex;
+    unsigned* pTableA;
+    unsigned uiSize;
+    unsigned uiMask;
+    unsigned uiAvail;
+    unsigned uiLastFree;
 
     void Resize(const typename Traits::ContainerType& arContainer);
 };
@@ -10622,48 +10622,48 @@ typedef BSTSmallIndexScatterTableTraits<BSResource::ID*, BSResource::Archive2::I
 template<>
 void BSTSmallIndexScatterTable<NameTraits>::Resize(BSResource::ID* const& arContainer)
 {
-    const unsigned oldCapacity = capacity;
+    const unsigned oldCapacity = uiSize;
     const unsigned doubled = oldCapacity * 2;
     const unsigned uinewSize = doubled > 2 ? doubled : 2;
-    unsigned* puitempTableA = table;
-    table = BSTSmallIndexScatterTableUtil::NewTable(uinewSize);
-    capacity = freeCount = uinewSize;
-    freeIndex = mask = uinewSize - 1;
+    unsigned* puitempTableA = pTableA;
+    pTableA = BSTSmallIndexScatterTableUtil::NewTable(uinewSize);
+    uiSize = uiAvail = uinewSize;
+    uiLastFree = uiMask = uinewSize - 1;
 
     for (unsigned i = 0; i < oldCapacity; ++i) {
         const unsigned uiindex = puitempTableA[i] >> 16;
         if (uiindex == 0xffff)
             continue;
 
-        const unsigned home = arContainer[uiindex].uiFile & mask;
-        if (table[home] == ~0u) {
-            table[home] = (uiindex << 16) | 0xffff;
-            --freeCount;
+        const unsigned home = arContainer[uiindex].uiFile & uiMask;
+        if (pTableA[home] == ~0u) {
+            pTableA[home] = (uiindex << 16) | 0xffff;
+            --uiAvail;
             continue;
         }
-        if (!freeCount)
+        if (!uiAvail)
             continue;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-        } while (table[freeIndex] != ~0u);
-        const unsigned vacant = freeIndex;
-        const unsigned occupant = table[home];
-        unsigned parent = arContainer[occupant >> 16].uiFile & mask;
+            uiLastFree = (uiLastFree - 1) & uiMask;
+        } while (pTableA[uiLastFree] != ~0u);
+        const unsigned vacant = uiLastFree;
+        const unsigned occupant = pTableA[home];
+        unsigned parent = arContainer[occupant >> 16].uiFile & uiMask;
         if (parent == home) {
-            table[vacant] = (uiindex << 16) | (occupant & 0xffff);
-            table[home] = (table[home] & 0xffff0000) | vacant;
+            pTableA[vacant] = (uiindex << 16) | (occupant & 0xffff);
+            pTableA[home] = (pTableA[home] & 0xffff0000) | vacant;
         } else {
             for (;;) {
-                const unsigned next = table[parent] & 0xffff;
+                const unsigned next = pTableA[parent] & 0xffff;
                 if (next == home)
                     break;
                 parent = next;
             }
-            table[vacant] = occupant;
-            table[parent] = (table[parent] & 0xffff0000) | vacant;
-            table[home] = (uiindex << 16) | 0xffff;
+            pTableA[vacant] = occupant;
+            pTableA[parent] = (pTableA[parent] & 0xffff0000) | vacant;
+            pTableA[home] = (uiindex << 16) | 0xffff;
         }
-        --freeCount;
+        --uiAvail;
     }
     BSTSmallIndexScatterTableUtil::DeleteTable(puitempTableA);
 }
@@ -10673,31 +10673,31 @@ void BSTSmallIndexScatterTable<NameTraits>::Resize(BSResource::ID* const& arCont
 namespace ns_BSBTreeFile_PGFSEDL_Search_Archive2 {
 struct ID {
     __forceinline uint64_t Id() const {
-        return (static_cast<uint64_t>(high) << 32) | low;
+        return (static_cast<uint64_t>(uiExt) << 32) | uiFile;
     }
 
-    uint32_t low;
-    uint32_t high;
-    uint32_t type;
+    uint32_t uiFile;
+    uint32_t uiExt;
+    uint32_t uiDir;
 };
 
 __forceinline bool KeyGreater(const ID& left, const ID& right) {
-    return (left.Id() > right.Id()) & (left.type == right.type) | (left.type > right.type);
+    return (left.Id() > right.Id()) & (left.uiDir == right.uiDir) | (left.uiDir > right.uiDir);
 }
 
 __forceinline bool KeyEqual(const ID& left, const ID& right) {
-    return (left.Id() == right.Id()) & (left.type == right.type);
+    return (left.Id() == right.Id()) & (left.uiDir == right.uiDir);
 }
 
-struct KeyedEntry {
-    ID key;
+struct BSResource_Archive2_Index_Entry {
+    ID NameID;
     uint8_t unk0c[0x1c];
 };
 
 struct KeyedTable {
     bool BSBTreeFile_PGFSEDL_Search_Archive2(const ID& key, uint32_t* index);
 
-    KeyedEntry entries[0x66];
+    BSResource_Archive2_Index_Entry entries[0x66];
     uint8_t unkff0[0xc];
     uint32_t count;
 };
@@ -10709,14 +10709,14 @@ bool KeyedTable::BSBTreeFile_PGFSEDL_Search_Archive2(const ID& arKey, uint32_t* 
     uint32_t uiright = uiactive;
     while (low < uiright) {
         uint32_t uiindex = (uiright + low) >> 1;
-        if (!KeyGreater(arKey, entries[uiindex].key)) {
+        if (!KeyGreater(arKey, entries[uiindex].NameID)) {
             uiright = uiindex;
         } else {
             low = uiindex + 1;
         }
     }
     *aruiPos = uiright;
-    return uiright < uiactive && KeyEqual(entries[uiright].key, arKey);
+    return uiright < uiactive && KeyEqual(entries[uiright].NameID, arKey);
 }
 }   // namespace ns_BSBTreeFile_PGFSEDL_Search_Archive2
 
@@ -10724,25 +10724,25 @@ bool KeyedTable::BSBTreeFile_PGFSEDL_Search_Archive2(const ID& arKey, uint32_t* 
 namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_SetAt {
 struct ID
 {
-    uint32_t unknown000;
-    uint32_t unknown004;
-    uint32_t unknown008;
+    uint32_t uiFile;
+    uint32_t uiExt;
+    uint32_t uiDir;
 };
 
-struct Object
+struct BSBTreeFile_PageBasics_BSResource_ID_4096_InteriorNode
 {
-    ID unknown000[204];
+    ID KeyA[204];
     void* unknown990[1];
 };
 
-void BSBTreeFile_PageBasics_BSResource_ID_4096_SetAt(Object* apNode, const ID* arKey, void* auiPageIndex, uint32_t auiPos)
+void BSBTreeFile_PageBasics_BSResource_ID_4096_SetAt(BSBTreeFile_PageBasics_BSResource_ID_4096_InteriorNode* apNode, const ID* arKey, void* auiPageIndex, uint32_t auiPos)
 {
-    ID* destination = &apNode->unknown000[auiPos];
+    ID* destination = &apNode->KeyA[auiPos];
     if (destination != nullptr)
     {
-        destination->unknown000 = arKey->unknown000;
-        destination->unknown004 = arKey->unknown004;
-        destination->unknown008 = arKey->unknown008;
+        destination->uiFile = arKey->uiFile;
+        destination->uiExt = arKey->uiExt;
+        destination->uiDir = arKey->uiDir;
     }
     apNode->unknown990[auiPos + 1] = auiPageIndex;
 }
@@ -10979,11 +10979,11 @@ namespace BSBTreeFile
 // @f4 0x141b7bf60  bssystem/BSTBTreeFile.h:551
 namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_TryOverflowRight {
 struct ID {
-  unsigned file;
-  unsigned extension;
-  unsigned directory;
+  unsigned uiFile;
+  unsigned uiExt;
+  unsigned uiDir;
   ID(const ID &key)
-      : file(key.file), extension(key.extension), directory(key.directory) {}
+      : uiFile(key.uiFile), uiExt(key.uiExt), uiDir(key.uiDir) {}
   void copyFrom(const ID &source) {
     memcpy_s(this, sizeof(*this), &source, sizeof(source));
   }
@@ -11086,27 +11086,27 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_BSResource_ArchiveRegisteredEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSTArray_RemoveFast_ArchiveRegisteredEvent(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_BSResource_ArchiveRegisteredEvent_UnregisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_BSResource_ArchiveRegisteredEvent_UnregisterSink(BSTEventSource_BSResource_ArchiveRegisteredEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
-        SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
+        SinkArray* list = &source->pPendingUnregistersA;
+        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -11125,10 +11125,10 @@ void BSTEventSource_BSResource_ArchiveRegisteredEvent_UnregisterSink(EventSinkLi
         if (found != 0xFFFFFFFF)
             BSTArray_RemoveFast_ArchiveRegisteredEvent(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(pSink);
+    uint32_t index = source->pPendingRegistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingRegisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingRegistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSResource_ArchiveRegisteredEvent_UnregisterSink
 
@@ -11160,27 +11160,27 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_BSResource_Archive2_ClearRegistryEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSTArray_RemoveFast_ClearRegistryEvent(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_BSResource_Archive2_ClearRegistryEvent_UnregisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_BSResource_Archive2_ClearRegistryEvent_UnregisterSink(BSTEventSource_BSResource_Archive2_ClearRegistryEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
-        SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
+        SinkArray* list = &source->pPendingUnregistersA;
+        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -11199,10 +11199,10 @@ void BSTEventSource_BSResource_Archive2_ClearRegistryEvent_UnregisterSink(EventS
         if (found != 0xFFFFFFFF)
             BSTArray_RemoveFast_ClearRegistryEvent(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(pSink);
+    uint32_t index = source->pPendingRegistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingRegisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingRegistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSResource_Archive2_ClearRegistryEvent_UnregisterSink
 
@@ -11234,27 +11234,27 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_BSResource_Archive2_RegisteredEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSTArray_RemoveFast_RegisteredEvent(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_BSResource_Archive2_RegisteredEvent_UnregisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_BSResource_Archive2_RegisteredEvent_UnregisterSink(BSTEventSource_BSResource_Archive2_RegisteredEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
-        SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
+        SinkArray* list = &source->pPendingUnregistersA;
+        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -11273,10 +11273,10 @@ void BSTEventSource_BSResource_Archive2_RegisteredEvent_UnregisterSink(EventSink
         if (found != 0xFFFFFFFF)
             BSTArray_RemoveFast_RegisteredEvent(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(pSink);
+    uint32_t index = source->pPendingRegistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingRegisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingRegistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSResource_Archive2_RegisteredEvent_UnregisterSink
 
@@ -11308,27 +11308,27 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_BSResource_Archive2_StreamOpenedEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSTArray_RemoveFast_StreamOpenedEvent(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_BSResource_Archive2_StreamOpenedEvent_UnregisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_BSResource_Archive2_StreamOpenedEvent_UnregisterSink(BSTEventSource_BSResource_Archive2_StreamOpenedEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
-        SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
+        SinkArray* list = &source->pPendingUnregistersA;
+        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -11347,10 +11347,10 @@ void BSTEventSource_BSResource_Archive2_StreamOpenedEvent_UnregisterSink(EventSi
         if (found != 0xFFFFFFFF)
             BSTArray_RemoveFast_StreamOpenedEvent(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(pSink);
+    uint32_t index = source->pPendingRegistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingRegisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingRegistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSResource_Archive2_StreamOpenedEvent_UnregisterSink
 

@@ -9,9 +9,9 @@
 // Sound handle: id and state bytes as written by the constructor path in this function.
 class BSSoundHandle {
 public:
-    uint32_t soundID;
-    bool valid;
-    bool loaded;
+    uint32_t iSoundID;
+    bool bAssumeSuccess;
+    bool eState;
     bool Play();
     void SetObjectToFollow(NiAVObject* apObject);
 };
@@ -28,9 +28,9 @@ BSAudioManager* BSAudioManager_QInstance();
 BSSoundHandle* Actor_PlaySoundByEditorName(Actor* actor, BSSoundHandle* result, char const* apEditorName, bool abLoop, unsigned int aiSoundType, bool abAllowCopy)
 {
     BSSoundHandle& handle = *result;
-    handle.soundID = 0xFFFFFFFF;
-    handle.valid = false;
-    handle.loaded = false;
+    handle.iSoundID = 0xFFFFFFFF;
+    handle.bAssumeSuccess = false;
+    handle.eState = false;
 
     BGSSoundDescriptorForm* psndDesc = BGSAudio::GetSoundDescriptor(apEditorName);
     if (psndDesc) {

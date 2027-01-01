@@ -30,21 +30,21 @@ struct VisibilityEntry;
 struct VisibilityTable
 {
     uint32_t sizePolicy;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeHint;
-    const VisibilityEntry* endMarker;
+    uint32_t ObjectVisibilityMap_uiSize;
+    uint32_t ObjectVisibilityMap_uiFree;
+    uint32_t ObjectVisibilityMap_uiLastFree;
+    const VisibilityEntry* ObjectVisibilityMap_pTerminator;
     void* allocator;
-    VisibilityEntry* entries;
+    VisibilityEntry* ObjectVisibilityMap_pTable;
     void* storageContext;
 
     void Initialize(const VisibilityEntry* marker)
     {
-        capacity = 0;
-        freeCount = 0;
-        freeHint = 0;
-        entries = 0;
-        endMarker = marker;
+        ObjectVisibilityMap_uiSize = 0;
+        ObjectVisibilityMap_uiFree = 0;
+        ObjectVisibilityMap_uiLastFree = 0;
+        ObjectVisibilityMap_pTable = 0;
+        ObjectVisibilityMap_pTerminator = marker;
     }
 };
 
@@ -52,11 +52,11 @@ class TESFileArray;
 struct BGSObjectVisibilityManager
 {
     const void* vtable;
-    TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formId;
-    uint16_t version;
-    uint8_t formType;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
     uint64_t singletonState;
     VisibilityTable hiddenObjects;
     VisibilityTable visibleObjects;
@@ -75,7 +75,7 @@ BGSObjectVisibilityManager* BGSObjectVisibilityManager_ctor(BGSObjectVisibilityM
     manager->vtable = BGSObjectVisibilityManager_vftable;
     manager->hiddenObjects.Initialize(&BSTScatterTableKernel_deadbeef_BGSObjectVisibilityManager);
     manager->visibleObjects.Initialize(&BSTScatterTableKernel_deadbeef_CombatMathUtilities);
-    manager->formType = 0x9e;
+    manager->cFormType = 0x9e;
     TESForm_SetFormID(manager, 0x27, true);
     return manager;
 }
@@ -295,11 +295,11 @@ class BGSObjectVisibilityManager
 public:
     virtual void InitItemImpl();
 
-    bool IsInitialized() const { return ((uiFormFlags >> 3) & 1) != 0; }
+    bool IsInitialized() const { return ((iFormFlags >> 3) & 1) != 0; }
 
-    TESFileArray* pTESFormPadding08;
-    uint32_t uiFormFlags;                         // 0x10
-    uint32_t uiFormID;                            // 0x14
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;                         // 0x10
+    uint32_t iFormID;                            // 0x14
     uint64_t uiFormData18;                        // 0x18
     uint64_t uiSingleton20;                       // 0x20
     ObjectVisibilityTable ObjectVisibilityMap;    // 0x28
@@ -434,28 +434,28 @@ void BGSObjectVisibilityManager::BGSObjectVisibilityManager_RemoveReference(TESO
 // @f4 0x1401b9100  shared/misc/BGSObjectVisibilityManager.cpp:152
 namespace ns_BGSObjectVisibilityManager_CalculateVisibilityCount {
 
-struct SegmentQuery
+struct CombatMathUtilities_LineSegment
 {
-    Point3 origin;
-    Point3 direction;
-    float lengthSquared;
+    Point3 Start;
+    Point3 Vector;
+    float fSquaredLength;
 
-    SegmentQuery(const Point3& start, const Point3& end)
-        : origin(start)
+    CombatMathUtilities_LineSegment(const Point3& start, const Point3& end)
+        : Start(start)
     {
-        direction.x = end.x - origin.x;
-        direction.y = end.y - origin.y;
-        direction.z = end.z - origin.z;
-        lengthSquared = (direction.y * direction.y + direction.x * direction.x)
-                      + direction.z * direction.z;
+        Vector.x = end.x - Start.x;
+        Vector.y = end.y - Start.y;
+        Vector.z = end.z - Start.z;
+        fSquaredLength = (Vector.y * Vector.y + Vector.x * Vector.x)
+                      + Vector.z * Vector.z;
     }
 };
 
 struct SegmentVisitor
 {
-    const SegmentQuery* query;
-    uint32_t* result;
-    const uint32_t* filter;
+    const CombatMathUtilities_LineSegment* segment;
+    uint32_t* uiresult;
+    const uint32_t* auiMaxCount;
 };
 
 struct SegmentTable;
@@ -468,7 +468,7 @@ void BSTScatterTableBase_ForEachImpl_CombatMathUtilities(SegmentTable* table, co
 
 uint32_t BGSObjectVisibilityManager::BGSObjectVisibilityManager_CalculateVisibilityCount(const Point3& arStart, const Point3& arEnd, uint32_t auiMaxCount)
 {
-    const SegmentQuery segment(arStart, arEnd);
+    const CombatMathUtilities_LineSegment segment(arStart, arEnd);
     uint32_t uiresult = 0;
     const SegmentVisitor visitor = { &segment, &uiresult, &auiMaxCount };
     const size_t segmentTableOffset = 0x58;
@@ -655,29 +655,29 @@ struct Sphere {
     float fRadius;
 };
 
-struct QueryTarget {
+struct BSTTuple_CombatMathUtilities_Box_float {
     char pad[0x40];
     float x;
     float y;
     float z;
     char pad4c[0x14];
-    float radius;
+    float Second;
 };
 
 struct CountingVisitor {
-    void* context;
-    uint32_t* found;
-    uint32_t* limit;
+    void* segment;
+    uint32_t* uiresult;
+    uint32_t* auiMaxCount;
 
-    int Visit(void* unused, QueryTarget& target);
+    int Visit(void* unused, BSTTuple_CombatMathUtilities_Box_float& target);
 };
 
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
 bool CombatMathUtilities_CheckIntersection_LineSegment_Sphere(void* context, Sphere* query);
-bool CombatMathUtilities_CheckIntersection_LineSegment_Box(void* context, QueryTarget* target);
+bool CombatMathUtilities_CheckIntersection_LineSegment_Box(void* context, BSTTuple_CombatMathUtilities_Box_float* target);
 
 // src: reasoned name (counts targets that pass both tests; keeps going while under the limit)
-int CountingVisitor::Visit(void* unused, QueryTarget& arVisibilityData)
+int CountingVisitor::Visit(void* unused, BSTTuple_CombatMathUtilities_Box_float& arVisibilityData)
 {
     Sphere query;
     query.usID = 0;
@@ -686,10 +686,10 @@ int CountingVisitor::Visit(void* unused, QueryTarget& arVisibilityData)
     query.Center_x = arVisibilityData.x;
     query.Center_y = arVisibilityData.y;
     query.Center_z = arVisibilityData.z;
-    query.fRadius = arVisibilityData.radius;
-    if (CombatMathUtilities_CheckIntersection_LineSegment_Sphere(context, &query) && CombatMathUtilities_CheckIntersection_LineSegment_Box(context, &arVisibilityData))
-        ++*found;
-    return *found < *limit;
+    query.fRadius = arVisibilityData.Second;
+    if (CombatMathUtilities_CheckIntersection_LineSegment_Sphere(segment, &query) && CombatMathUtilities_CheckIntersection_LineSegment_Box(segment, &arVisibilityData))
+        ++*uiresult;
+    return *uiresult < *auiMaxCount;
 }
 }   // namespace ns_BGSObjectVisibilityManager_lambda_66bfe804_operator_call
 
@@ -792,30 +792,30 @@ bool BGSObjectVisibilityManager_lambda_786b970c_helper_func_cdecl(void** aHandle
 
 // @f4 0x1401b95d0  bssystem/BSBasicStreamer.h:157
 namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiPoint3 {
-struct Stream
+struct BSStreamer_BaseT_BSStreamer_ScrapAllocator
 {
     char pad00[0x10];
-    const uint8_t* cursor;              // 0x10
+    const uint8_t* pLoc;              // 0x10
 
-    Stream* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiPoint3(uint8_t* dst);
+    BSStreamer_BaseT_BSStreamer_ScrapAllocator* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiPoint3(uint8_t* dst);
 };
 
-Stream* Stream::BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiPoint3(uint8_t* arValue)
+BSStreamer_BaseT_BSStreamer_ScrapAllocator* BSStreamer_BaseT_BSStreamer_ScrapAllocator::BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiPoint3(uint8_t* arValue)
 {
     for (int i = 0; i < 2; ++i)
     {
-        arValue[0] = *cursor;
-        ++cursor;
-        arValue[1] = *cursor;
-        ++cursor;
-        arValue[2] = *cursor;
-        ++cursor;
-        arValue[3] = *cursor;
-        ++cursor;
-        arValue[4] = *cursor;
-        ++cursor;
-        arValue[5] = *cursor;
-        ++cursor;
+        arValue[0] = *pLoc;
+        ++pLoc;
+        arValue[1] = *pLoc;
+        ++pLoc;
+        arValue[2] = *pLoc;
+        ++pLoc;
+        arValue[3] = *pLoc;
+        ++pLoc;
+        arValue[4] = *pLoc;
+        ++pLoc;
+        arValue[5] = *pLoc;
+        ++pLoc;
         arValue += 6;
     }
     return this;
@@ -899,11 +899,11 @@ struct CountingVisitor
 };
 
 // src: PC_PDB_2019 (BSTScatterTableEntry of a handle/box pair)
-struct VisibilityBoxEntry
+struct BSTScatterTableEntry
 {
-    unsigned int uiHandle;
-    __declspec(align(16)) float fBoxData[28];
-    VisibilityBoxEntry* pNext;
+    unsigned int Key;
+    __declspec(align(16)) float Value[28];
+    BSTScatterTableEntry* pNext;
 };
 
 // src: PC_PDB_2019 (BSTScatterTableBase), the fields ForEachImpl reads
@@ -913,19 +913,19 @@ public:
     unsigned int uiPad00;
     unsigned int uiCapacity;
     char pad08[0x20 - 0x08];
-    VisibilityBoxEntry* pTable;
+    BSTScatterTableEntry* pTable;
 };
 
-static bool IsEmpty(const VisibilityBoxEntry* cur, const VisibilityBoxEntry* end)
+static bool IsEmpty(const BSTScatterTableEntry* cur, const BSTScatterTableEntry* end)
 {
     return cur < end && cur->pNext == 0;
 }
 
 void BSTScatterTableBase_ForEachImpl_CombatMathUtilities(const VisibilityBoxTable* t, CountingVisitor& aFunctor)
 {
-    VisibilityBoxEntry* end = 0;
-    VisibilityBoxEntry* it = 0;
-    VisibilityBoxEntry* pEnd = 0;
+    BSTScatterTableEntry* end = 0;
+    BSTScatterTableEntry* it = 0;
+    BSTScatterTableEntry* pEnd = 0;
     if (t->pTable) {
         it = t->pTable;
         pEnd = t->pTable + t->uiCapacity;
@@ -941,7 +941,7 @@ void BSTScatterTableBase_ForEachImpl_CombatMathUtilities(const VisibilityBoxTabl
             break;
         char cUnused;
         eResult = static_cast<BSContainer::ForEachResult>(
-            aFunctor.Visit(&cUnused, *reinterpret_cast<QueryTarget*>(&it->fBoxData)));
+            aFunctor.Visit(&cUnused, *reinterpret_cast<QueryTarget*>(&it->Value)));
         do {
             ++it;
         } while (it < pEnd && !it->pNext);
@@ -1148,7 +1148,7 @@ public:
         void Allocate();
         void Free();
 
-        char* pBuffer;
+        char* BufferA;
         uint32_t uiSize;
     };
 
@@ -1158,23 +1158,23 @@ public:
         {
             uiSize = auiSize;
             Allocate();
-            pCurrent = pBuffer;
+            pLoc = BufferA;
             usVersion = arVersion;
         }
         void Release() { Free(); }
 
-        char* GetBuffer() const { return pBuffer; }
+        char* GetBuffer() const { return BufferA; }
         uint32_t GetSize() const { return uiSize; }
 
         void Read(void* apDest, size_t auiBytes)
         {
             char* pDest = static_cast<char*>(apDest);
             for (size_t i = 0; i < auiBytes; ++i) {
-                *pDest++ = *pCurrent++;
+                *pDest++ = *pLoc++;
             }
         }
 
-        char* pCurrent;
+        char* pLoc;
         uint16_t usVersion;
     };
 };
@@ -1189,10 +1189,10 @@ struct FORM {
     uint32_t form;
     uint32_t length;
     uint32_t flags;
-    uint32_t formID;
-    uint32_t versionControl;
-    uint16_t formVersion;
-    uint16_t vcVersion;
+    uint32_t iFormID;
+    uint32_t iVersionControl;
+    uint16_t sFormVersion;
+    uint16_t sVCVersion;
 };
 
 class TESFile {
@@ -1212,7 +1212,7 @@ public:
 template <>
 bool TESFile::GetChunkDataStructStream<BGSObjectVisibilityManager::ObjectVisibilityData>(BGSObjectVisibilityManager::ObjectVisibilityData& aStruct)
 {
-    BSStreamer::ScrapStream buffer(m_actualChunkSize, m_currentform.formVersion);
+    BSStreamer::ScrapStream buffer(m_actualChunkSize, m_currentform.sFormVersion);
     bool bResult = GetChunkData(buffer.GetBuffer(), buffer.GetSize());
     if (bResult) {
         buffer >> aStruct.Min >> aStruct.Max;
@@ -1268,13 +1268,13 @@ void BSTScatterTableBase_KillTable_BGSObjectVisibilityManager(unsigned char* tab
 // @f4 0x1401b9ae0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_CombatMathUtilities {
 
-struct HashEntry
+struct BSTScatterTableEntry
 {
-    uint32_t key;
+    uint32_t Key;
     uint32_t unk04;
     uint64_t unk08;
-    uint8_t value[0x70];
-    void* unk80;
+    uint8_t Value[0x70];
+    void* pNext;
     uint64_t unk88;
 };
 
@@ -1286,7 +1286,7 @@ struct HashTable
     uint32_t unk0C;
     void* end;
     int m_version;
-    HashEntry* buckets;
+    BSTScatterTableEntry* buckets;
 };
 
 typedef void (*ReleaseEntryFn)(uint32_t* key, uint8_t* value);
@@ -1299,24 +1299,24 @@ void MemoryManager_Deallocate(uint64_t*,void*,int);
 
 void BSTScatterTableBase_KillTable_CombatMathUtilities(HashTable* table, ReleaseEntryFn aFunctor, bool abFreeMemory)
 {
-    HashEntry* entry = table->buckets;
+    BSTScatterTableEntry* entry = table->buckets;
     if (entry != 0)
     {
         uint32_t uisize = table->count;
         while (uisize != 0)
         {
             --uisize;
-            if (entry->unk80 != 0)
+            if (entry->pNext != 0)
             {
-                uint32_t key = entry->key;
-                aFunctor(&key, entry->value);
-                entry->unk80 = 0;
+                uint32_t key = entry->Key;
+                aFunctor(&key, entry->Value);
+                entry->pNext = 0;
             }
             ++entry;
         }
         if (abFreeMemory)
         {
-            HashEntry* block = table->buckets;
+            BSTScatterTableEntry* block = table->buckets;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (void*)(block), 0);
@@ -1339,22 +1339,22 @@ struct Key {
     uint32_t value;
 };
 
-struct Object {
+struct BSTScatterTableBase {
     char field_00[0x20];
-    void* field_20;
+    void* pTable;
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BGSObjectVisibilityManager_ObjectVisibilityData_NoOpPreviousValueFunctor(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_BGSObjectVisibilityManager(Object* object);
+bool BSTScatterTableKernel_SetAt_BGSObjectVisibilityManager_ObjectVisibilityData_NoOpPreviousValueFunctor(BSTScatterTableBase* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_BGSObjectVisibilityManager(BSTScatterTableBase* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSObjectVisibilityManager(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_BGSObjectVisibilityManager(BSTScatterTableBase* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
     BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSObjectVisibilityManager_ObjectVisibilityData_NoOpPreviousValueFunctor(object, object->field_20, value, aKey, aValue, arPreviousValue))
+    while (!BSTScatterTableKernel_SetAt_BGSObjectVisibilityManager_ObjectVisibilityData_NoOpPreviousValueFunctor(object, object->pTable, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_BGSObjectVisibilityManager(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSObjectVisibilityManager
@@ -1365,22 +1365,22 @@ struct Key {
     uint32_t value;
 };
 
-struct Object {
+struct BSTScatterTableBase {
     char field_00[0x20];
-    void* field_20;
+    void* pTable;
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BGSObjectVisibilityManager(Object* object, void* first, uint32_t key, layout::BSPointerHandle_TESObjectREFR* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_CombatMathUtilities(Object* object);
+bool BSTScatterTableKernel_SetAt_BGSObjectVisibilityManager(BSTScatterTableBase* object, void* first, uint32_t key, layout::BSPointerHandle_TESObjectREFR* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_CombatMathUtilities(BSTScatterTableBase* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSObjectVisibilityManager_2(Object* object, layout::BSPointerHandle_TESObjectREFR* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_BGSObjectVisibilityManager_2(BSTScatterTableBase* object, layout::BSPointerHandle_TESObjectREFR* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
     BSCRC32_GenerateCRC_2(&key, aKey->iBits, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSObjectVisibilityManager(object, object->field_20, value, aKey, aValue, arPreviousValue))
+    while (!BSTScatterTableKernel_SetAt_BGSObjectVisibilityManager(object, object->pTable, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_CombatMathUtilities(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSObjectVisibilityManager_2
@@ -1444,51 +1444,51 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct Elem {
-    uint32_t unk00;
+struct BSTScatterTableEntry {
+    uint32_t Key;
     uint8_t unk04[0xc];
     uint8_t unk10[0x70];
-    void* unk80;
+    void* pNext;
 };
 
-struct Cls {
+struct BSTScatterTableBase {
     uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint8_t unk10[0x10];
-    Elem* unk20;
+    BSTScatterTableEntry* pTable;
 };
 
-extern "C" void BSTScatterTableBase_dtor_CombatMathUtilities(Cls* self)
+extern "C" void BSTScatterTableBase_dtor_CombatMathUtilities(BSTScatterTableBase* self)
 {
-    Elem* elem = self->unk20;
+    BSTScatterTableEntry* elem = self->pTable;
     if (elem != nullptr) {
-        uint32_t count = self->unk04;
+        uint32_t count = self->uiSize;
         if (count != 0) {
             do {
                 --count;
-                if (elem->unk80 != nullptr) {
-                    uint32_t v = elem->unk00;
+                if (elem->pNext != nullptr) {
+                    uint32_t v = elem->Key;
                     uint32_t tmp = v;
                     BSTScatterTableKernel_NoOpFunctor_CombatMathUtilities(&tmp, elem->unk10);
-                    elem->unk80 = nullptr;
+                    elem->pNext = nullptr;
                 }
-                elem = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(elem) + 0x90);
+                elem = reinterpret_cast<BSTScatterTableEntry*>(reinterpret_cast<uint8_t*>(elem) + 0x90);
             } while (count != 0);
         }
-        Elem* block = self->unk20;
+        BSTScatterTableEntry* block = self->pTable;
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
         *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 4) = 0;
-        self->unk20 = nullptr;
-        self->unk0c = 0;
+        self->pTable = nullptr;
+        self->uiLastFree = 0;
         return;
     }
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 4) = 0;
-    self->unk0c = 0;
+    self->uiLastFree = 0;
 }
 }   // namespace ns_BSTScatterTableBase_dtor_CombatMathUtilities
 
@@ -1562,12 +1562,12 @@ struct Object
     float unknown034;
     float unknown038;
     float unknown03c;
-    uint32_t unknown040;
-    uint32_t unknown044;
-    uint32_t unknown048;
-    uint32_t unknown04c;
-    uint32_t unknown050;
-    uint32_t unknown054;
+    uint32_t Center_x;
+    uint32_t Center_y;
+    uint32_t Center_z;
+    uint32_t HalfExtents_x;
+    uint32_t HalfExtents_y;
+    uint32_t HalfExtents_z;
 };
 
 struct Entry
@@ -1586,12 +1586,12 @@ struct Entry
     float unknown034;
     float unknown038;
     float unknown03c;
-    uint32_t unknown040;
-    uint32_t unknown044;
-    uint32_t unknown048;
-    uint32_t unknown04c;
-    uint32_t unknown050;
-    uint32_t unknown054;
+    uint32_t Center_x;
+    uint32_t Center_y;
+    uint32_t Center_z;
+    uint32_t HalfExtents_x;
+    uint32_t HalfExtents_y;
+    uint32_t HalfExtents_z;
 };
 
 Object* CombatMathUtilities_Box_operator_assign(Object* object, Entry* entry)
@@ -1622,12 +1622,12 @@ Object* CombatMathUtilities_Box_operator_assign(Object* object, Entry* entry)
     object->unknown034 = amount;
     object->unknown038 = scale;
     object->unknown03c = factor;
-    object->unknown040 = entry->unknown040;
-    object->unknown044 = entry->unknown044;
-    object->unknown048 = entry->unknown048;
-    object->unknown04c = entry->unknown04c;
-    object->unknown050 = entry->unknown050;
-    object->unknown054 = entry->unknown054;
+    object->Center_x = entry->Center_x;
+    object->Center_y = entry->Center_y;
+    object->Center_z = entry->Center_z;
+    object->HalfExtents_x = entry->HalfExtents_x;
+    object->HalfExtents_y = entry->HalfExtents_y;
+    object->HalfExtents_z = entry->HalfExtents_z;
     return object;
 }
 }   // namespace ns_CombatMathUtilities_Box_operator_assign
@@ -1647,73 +1647,73 @@ void BSTScatterTableKernel_NoOpPreviousValueFunctor_operator_assign_TESObjectREF
 // @f4 0x1401baa60
 struct DataBlock
 {
-    uint32_t field00;
-    uint32_t field04;
-    uint32_t field08;
-    uint32_t field0c;
-    uint32_t field10;
-    uint32_t field14;
+    uint32_t Min_x;
+    uint32_t Min_y;
+    uint32_t Min_z;
+    uint32_t Max_x;
+    uint32_t Max_y;
+    uint32_t Max_z;
 };
 
 extern "C" DataBlock* BGSObjectVisibilityManager_ObjectVisibilityData_operator_assign(DataBlock* dest, DataBlock* src)
 {
-    dest->field00 = src->field00;
-    dest->field04 = src->field04;
-    dest->field08 = src->field08;
-    dest->field0c = src->field0c;
-    dest->field10 = src->field10;
-    dest->field14 = src->field14;
+    dest->Min_x = src->Min_x;
+    dest->Min_y = src->Min_y;
+    dest->Min_z = src->Min_z;
+    dest->Max_x = src->Max_x;
+    dest->Max_y = src->Max_y;
+    dest->Max_z = src->Max_z;
 
     return dest;
 }
 
 // @f4 0x1401baa90  bscore/BSTScatterTable.h:825
 namespace ns_BSTScatterTableBase_ConstIterator_operator_ne_uint {
-class NiObject {
+class BSTScatterTableBase_ConstIterator {
 public:
-    bool BSTScatterTableBase_ConstIterator_operator_ne_uint(const NiObject* other);
+    bool BSTScatterTableBase_ConstIterator_operator_ne_uint(const BSTScatterTableBase_ConstIterator* other);
 
-    void* vtable;
+    void* pCurr;
 };
 
-bool NiObject::BSTScatterTableBase_ConstIterator_operator_ne_uint(const NiObject* aRhs)
+bool BSTScatterTableBase_ConstIterator::BSTScatterTableBase_ConstIterator_operator_ne_uint(const BSTScatterTableBase_ConstIterator* aRhs)
 {
-    return vtable != aRhs->vtable;
+    return pCurr != aRhs->pCurr;
 }
 }   // namespace ns_BSTScatterTableBase_ConstIterator_operator_ne_uint
 
 // @f4 0x1401baaa0  bscore/BSTScatterTable.h:825
 namespace ns_BSTScatterTableBase_ConstIterator_operator_ne_TESObjectREFR {
-class NiObject {
+class BSTScatterTableBase_ConstIterator {
 public:
-    bool BSTScatterTableBase_ConstIterator_operator_ne_TESObjectREFR(const NiObject* other);
+    bool BSTScatterTableBase_ConstIterator_operator_ne_TESObjectREFR(const BSTScatterTableBase_ConstIterator* other);
 
-    void* vtable;
+    void* pCurr;
 };
 
-bool NiObject::BSTScatterTableBase_ConstIterator_operator_ne_TESObjectREFR(const NiObject* aRhs)
+bool BSTScatterTableBase_ConstIterator::BSTScatterTableBase_ConstIterator_operator_ne_TESObjectREFR(const BSTScatterTableBase_ConstIterator* aRhs)
 {
-    return vtable != aRhs->vtable;
+    return pCurr != aRhs->pCurr;
 }
 }   // namespace ns_BSTScatterTableBase_ConstIterator_operator_ne_TESObjectREFR
 
 // @f4 0x1401baab0  bscore/BSTScatterTable.h:829
 namespace ns_BSTScatterTableBase_ConstIterator_operator_inc_uint {
-struct Entry {
+struct BSTScatterTableEntry {
     char payload[0x20];
-    void* marker;
+    void* pNext;
 };
 
 struct Iterator {
-    Entry* current;
-    Entry* end;
+    BSTScatterTableEntry* pCurr;
+    BSTScatterTableEntry* pEnd;
 };
 
 Iterator* BSTScatterTableBase_ConstIterator_operator_inc_uint(Iterator* iterator)
 {
     do {
-        ++iterator->current;
-    } while (iterator->current < iterator->end && !iterator->current->marker);
+        ++iterator->pCurr;
+    } while (iterator->pCurr < iterator->pEnd && !iterator->pCurr->pNext);
     return iterator;
 }
 }   // namespace ns_BSTScatterTableBase_ConstIterator_operator_inc_uint
@@ -1728,17 +1728,17 @@ struct Element
 
 struct Container
 {
-    Element* current;
-    Element* end;
+    Element* pCurr;
+    Element* pEnd;
 };
 
 Container* BSTScatterTableBase_ConstIterator_operator_inc_TESObjectREFR(Container* object)
 {
-    Element* end = object->end;
+    Element* end = object->pEnd;
     do
     {
-        object->current += 1;
-    } while (object->current < end && object->current->unknown080 == 0);
+        object->pCurr += 1;
+    } while (object->pCurr < end && object->pCurr->unknown080 == 0);
     return object;
 }
 
@@ -1779,14 +1779,14 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct BSTScatterTableEntry {
     uint8_t unk00[0x80];
-    void* ptr80;
+    void* pNext;
 };
 
-extern "C" Cls* BSTScatterTableEntry_scalar_deleting_dtor_CombatMathUtilities(Cls* self, uint32_t flags)
+extern "C" BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_CombatMathUtilities(BSTScatterTableEntry* self, uint32_t flags)
 {
-    self->ptr80 = nullptr;
+    self->pNext = nullptr;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2015,36 +2015,36 @@ void Owner::BSTHashMapBase_GetAt_BGSObjectVisibilityManager(const uint32_t& aKey
 // @f4 0x1401bafa0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BGSObjectVisibilityManager_2 {
 // One entry of the bucket chain.  src: reasoned name
-struct HashEntry {
-    uint32_t key;       // +0
+struct BSTScatterTableEntry {
+    uint32_t Key;       // +0
     char pad004[0x1c];
-    HashEntry* next;    // +0x20
+    BSTScatterTableEntry* pNext;    // +0x20
 };
 
 // Table that keeps the bucket chains.  src: reasoned name
-struct HashTable {
+struct BSTScatterTableKernel {
     char pad000[4];
-    uint32_t mask;      // +4
+    uint32_t uiSize;      // +4
     char pad008[8];
-    HashEntry* sentinel;    // +0x10
+    BSTScatterTableEntry* pTerminator;    // +0x10
 };
 
 // Finds the entry with the given key, walking the bucket chain.  src: reasoned name
-HashEntry* BSTScatterTableKernel_GetAt_BGSObjectVisibilityManager_2(HashTable* self, char* apTable, uint32_t aHashValue, uint32_t* aKey)
+BSTScatterTableEntry* BSTScatterTableKernel_GetAt_BGSObjectVisibilityManager_2(BSTScatterTableKernel* self, char* apTable, uint32_t aHashValue, uint32_t* aKey)
 {
-    HashEntry* result = 0;
+    BSTScatterTableEntry* result = 0;
     if (apTable) {
-        uint32_t mask = self->mask - 1;
-        HashEntry* entry = (HashEntry*)(apTable + (uint64_t)(mask & aHashValue) * 0x28);
-        if (entry && entry->next) {
+        uint32_t mask = self->uiSize - 1;
+        BSTScatterTableEntry* entry = (BSTScatterTableEntry*)(apTable + (uint64_t)(mask & aHashValue) * 0x28);
+        if (entry && entry->pNext) {
             uint32_t wanted = *aKey;
             do {
-                if (entry->key == wanted) {
+                if (entry->Key == wanted) {
                     result = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry != 0 && entry != self->sentinel);
+                entry = entry->pNext;
+            } while (entry != 0 && entry != self->pTerminator);
         }
     }
     return result;
@@ -2081,37 +2081,37 @@ void Table::BSTScatterTableBase_GetAtImpl_BGSObjectVisibilityManager(const uint3
 
 // @f4 0x1401bb050  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSObjectVisibilityManager {
-class ScatterTable
+class BSTScatterTableKernel
 {
 public:
     struct Entry
     {
         unsigned char unknown000[0x20];
-        Entry* next;
+        Entry* pNext;
     };
 
     Entry* BSTScatterTableKernel_GetNewEntry_BGSObjectVisibilityManager(Entry* entries);
 
     unsigned char unknown000[4];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeIndex;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
 };
 
-ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BGSObjectVisibilityManager(Entry* apTable)
+BSTScatterTableKernel::Entry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_BGSObjectVisibilityManager(Entry* apTable)
 {
     Entry* presult = 0;
-    if (freeCount != 0)
+    if (uiFree != 0)
     {
-        uint32_t mask = capacity - 1;
+        uint32_t mask = uiSize - 1;
         do
         {
-            freeIndex = (freeIndex - 1) & mask;
-            Entry* pentry = &apTable[freeIndex];
-            if (pentry->next == 0)
+            uiLastFree = (uiLastFree - 1) & mask;
+            Entry* pentry = &apTable[uiLastFree];
+            if (pentry->pNext == 0)
                 presult = pentry;
         } while (presult == 0);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -2120,45 +2120,45 @@ ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BGSObjectVi
 // @f4 0x1401bb0b0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_CombatMathUtilities {
 // One hash-table slot.
-struct Slot
+struct BSTScatterTableEntry
 {
     unsigned char pad80[0x80];
-    void* field80;            // 0x80
+    void* pNext;            // 0x80
     unsigned char pad88[8];   // 0x88
 };
 
 // The table state.
-struct Self
+struct BSTScatterTableKernel
 {
     uint32_t field0;          // 0x00
-    uint32_t mask;            // 0x04
-    uint32_t count;           // 0x08
-    uint32_t cursor;          // 0x0c
+    uint32_t uiSize;            // 0x04
+    uint32_t uiFree;           // 0x08
+    uint32_t uiLastFree;          // 0x0c
 };
 
 // Takes the next free slot from the table.
-extern "C" void* BSTScatterTableKernel_GetNewEntry_CombatMathUtilities(Self* self, void* apTable)
+extern "C" void* BSTScatterTableKernel_GetNewEntry_CombatMathUtilities(BSTScatterTableKernel* self, void* apTable)
 {
-    uint32_t count = self->count;
+    uint32_t count = self->uiFree;
     void* presult = 0;
 
     if (count != 0)
     {
-        uint32_t uimask = self->mask - 1;
-        size_t cursor = self->cursor;
+        uint32_t uimask = self->uiSize - 1;
+        size_t cursor = self->uiLastFree;
         do
         {
             uint32_t index = (uint32_t)((cursor - 1) & uimask);
             cursor = index;
-            self->cursor = (uint32_t)cursor;
+            self->uiLastFree = (uint32_t)cursor;
 
-            Slot* pentry = (Slot*)((char*)apTable + (size_t)index * 0x90);
-            if (pentry->field80 == 0)
+            BSTScatterTableEntry* pentry = (BSTScatterTableEntry*)((char*)apTable + (size_t)index * 0x90);
+            if (pentry->pNext == 0)
                 presult = pentry;
         }
         while (presult == 0);
 
-        self->count = count - 1;
+        self->uiFree = count - 1;
     }
 
     return presult;
@@ -2169,21 +2169,21 @@ extern "C" void* BSTScatterTableKernel_GetNewEntry_CombatMathUtilities(Self* sel
 namespace ns_BSTScatterTableKernel_GetOccupied_BGSObjectVisibilityManager {
 // BSTScatterTableKernel_GetOccupied_BGSObjectVisibilityManager: the first entry in [a_begin, a_end) whose pointer at +0x20 is set (a_end when none is).
 // src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
-struct Entry {
+struct BSTScatterTableEntry {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    void*    value;  // 20
+    void*    pNext;  // 20
 };
 
 // An entry is skipped while it is inside the range and its pointer is empty.
-static bool IsEmpty(const Entry* a_it, const Entry* a_end)
+static bool IsEmpty(const BSTScatterTableEntry* a_it, const BSTScatterTableEntry* a_end)
 {
-    return a_it < a_end && a_it->value == 0;
+    return a_it < a_end && a_it->pNext == 0;
 }
 
-Entry* BSTScatterTableKernel_GetOccupied_BGSObjectVisibilityManager(Entry* apStart, Entry* apEnd)
+BSTScatterTableEntry* BSTScatterTableKernel_GetOccupied_BGSObjectVisibilityManager(BSTScatterTableEntry* apStart, BSTScatterTableEntry* apEnd)
 {
     while (IsEmpty(apStart, apEnd)) {
         ++apStart;
@@ -2196,7 +2196,7 @@ Entry* BSTScatterTableKernel_GetOccupied_BGSObjectVisibilityManager(Entry* apSta
 namespace ns_BSTScatterTableKernel_GetOccupied_CombatMathUtilities {
 // BSTScatterTableKernel_GetOccupied_CombatMathUtilities: the first entry in [a_begin, a_end) whose pointer at +0x80 is set (a_end when none is).
 // src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
-struct Entry {
+struct BSTScatterTableEntry {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -2213,17 +2213,17 @@ struct Entry {
     uint64_t unk68;  // 68
     uint64_t unk70;  // 70
     uint64_t unk78;  // 78
-    void*    value;  // 80
+    void*    pNext;  // 80
     uint64_t unk88;  // 88
 };
 
 // An entry is skipped while it is inside the range and its pointer is empty.
-static bool IsEmpty(const Entry* a_it, const Entry* a_end)
+static bool IsEmpty(const BSTScatterTableEntry* a_it, const BSTScatterTableEntry* a_end)
 {
-    return a_it < a_end && a_it->value == 0;
+    return a_it < a_end && a_it->pNext == 0;
 }
 
-Entry* BSTScatterTableKernel_GetOccupied_CombatMathUtilities(Entry* apStart, Entry* apEnd)
+BSTScatterTableEntry* BSTScatterTableKernel_GetOccupied_CombatMathUtilities(BSTScatterTableEntry* apStart, BSTScatterTableEntry* apEnd)
 {
     while (IsEmpty(apStart, apEnd)) {
         ++apStart;
@@ -2258,17 +2258,17 @@ struct Bucket {
 };
 
 // A hash table with its capacity at +0x04.  src: reasoned name
-struct Table {
+struct BSTScatterTableKernel {
     uint32_t unknown000;
-    uint32_t capacity;
+    uint32_t uiSize;
 
     Bucket* BSTScatterTableKernel_HashToEntry_CombatMathUtilities(Bucket* buckets, uint32_t hash) const;
 };
 
 // The bucket a hash falls in.
-Bucket* Table::BSTScatterTableKernel_HashToEntry_CombatMathUtilities(Bucket* apTable, uint32_t auiHashValue) const
+Bucket* BSTScatterTableKernel::BSTScatterTableKernel_HashToEntry_CombatMathUtilities(Bucket* apTable, uint32_t auiHashValue) const
 {
-    return &apTable[(capacity - 1) & auiHashValue];
+    return &apTable[(uiSize - 1) & auiHashValue];
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_CombatMathUtilities
 
@@ -2288,20 +2288,20 @@ unsigned int BSTScatterTableKernel_HashToIndex_CombatMathUtilities(unsigned int*
 
 // @f4 0x1401bb1d0  bscore/BSTScatterTable.h:701
 namespace ns_BSTScatterTableKernel_InitializeTable_BGSObjectVisibilityManager {
-struct Object;
+struct BSTScatterTableKernel;
 struct Object2;
 struct Object3;
 
-struct Object
+struct BSTScatterTableKernel
 {
     uint8_t pad0[0x4];
-    int m4; // +0x4
+    int uiSize; // +0x4
 };
 
 struct Object2
 {
     uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
+    void* pNext; // +0x20
 };
 
 struct Object3
@@ -2310,13 +2310,13 @@ struct Object3
 };
 
 
-void BSTScatterTableKernel_InitializeTable_BGSObjectVisibilityManager(Object* apArg1, Object2* apTable)
+void BSTScatterTableKernel_InitializeTable_BGSObjectVisibilityManager(BSTScatterTableKernel* apArg1, Object2* apTable)
 {
-    if (apTable != 0 && apArg1->m4 != 0)
+    if (apTable != 0 && apArg1->uiSize != 0)
     {
-        int value = apArg1->m4;
+        int value = apArg1->uiSize;
         int uisize = value;
-        Object3* cur2 = (Object3*)&apTable->m20;
+        Object3* cur2 = (Object3*)&apTable->pNext;
         do
         {
             cur2->m0 = 0;
@@ -2419,12 +2419,12 @@ struct Box {
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    uint8_t unk40;
+    unsigned char Center[0xc];
     void* QCenter();
 };
 
 void* Box::QCenter() {
-    return &unk40;
+    return Center;
 }
 }   // namespace ns_CombatMathUtilities_Box_QCenter
 
@@ -2505,24 +2505,24 @@ void* HandleDetail_AsKeyStorage_QValue_BSTTuple(UnkObject* self) {
 // @f4 0x1401bb2e0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSObjectVisibilityManager {
 struct UnkObject {
-    uint32_t unk00;
-    uint8_t unk04;
+    uint32_t Key;
+    unsigned char Value[0x18];
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_BGSObjectVisibilityManager(UnkObject* self) {
-    return &self->unk04;
+    return self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSObjectVisibilityManager
 
 // @f4 0x1401bb2f0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BGSObjectVisibilityManager {
 struct UnkObject {
-    uint32_t unk00;
-    uint8_t unk04;
+    uint32_t Key;
+    unsigned char Value[0x18];
 };
 
 void* BSTScatterTableEntry_QValue_BGSObjectVisibilityManager(UnkObject* self) {
-    return &self->unk04;
+    return self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BGSObjectVisibilityManager
 
@@ -2733,32 +2733,32 @@ namespace ns_BSTScatterTableBase_RemoveImpl_CombatMathUtilities {
 void BSCRC32_GenerateCRC_2(unsigned long long* id, unsigned int raw, int mode);
 void BSTScatterTableKernel_ConditionalRemoveAt_CombatMathUtilities(void* self, void* list, unsigned int id, const unsigned int* key, unsigned int* entry);
 
-struct Owner {
+struct BSTScatterTableBase {
     char unk00[0x20];
-    void* list;                // 0x20
+    void* pTable;                // 0x20
 
     void BSTScatterTableBase_RemoveImpl_CombatMathUtilities(const unsigned int* key);
 };
 
-void Owner::BSTScatterTableBase_RemoveImpl_CombatMathUtilities(const unsigned int* aKey)
+void BSTScatterTableBase::BSTScatterTableBase_RemoveImpl_CombatMathUtilities(const unsigned int* aKey)
 {
     unsigned int entry;
     unsigned long long id;
     BSCRC32_GenerateCRC_2(&id, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_CombatMathUtilities(this, this->list, (unsigned int)id, aKey, &entry);
+    BSTScatterTableKernel_ConditionalRemoveAt_CombatMathUtilities(this, this->pTable, (unsigned int)id, aKey, &entry);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_CombatMathUtilities
 
 // @f4 0x1401bb6c0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSObjectVisibilityManager {
-struct ScatterEntry {
-    uint32_t key;
+struct BSTScatterTableEntry {
+    uint32_t Key;
     uint8_t valueBytes[0x1c];
-    ScatterEntry* next;
+    BSTScatterTableEntry* pNext;
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSObjectVisibilityManager(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSObjectVisibilityManager(ScatterTable* table, BSTScatterTableEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 struct ScatterTable {
@@ -2766,37 +2766,37 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
 
     // src: reasoned name (insert pre-packed scatter table entry without growing)
-    bool InsertEntry(ScatterEntry* entries, uint32_t hash, const ScatterEntry* entry);
+    bool InsertEntry(BSTScatterTableEntry* entries, uint32_t hash, const BSTScatterTableEntry* entry);
 };
 
-bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry) {
+bool ScatterTable::InsertEntry(BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry) {
     bool result = false;
     if (entries) {
-        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-            phead->next = sentinel;
+        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            memcpy_s(phead, sizeof(BSTScatterTableEntry), apEntry, sizeof(BSTScatterTableEntry));
+            phead->pNext = sentinel;
             --freeCount;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSObjectVisibilityManager(this, entries);
+            BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSObjectVisibilityManager(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_2(&existingHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+            BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
+            BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
             if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
+                memcpy_s(pentry, sizeof(BSTScatterTableEntry), apEntry, sizeof(BSTScatterTableEntry));
+                pentry->pNext = phead->pNext;
+                phead->pNext = pentry;
             } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
+                while (pcoll->pNext != phead) {
+                    pcoll = pcoll->pNext;
                 }
-                memcpy_s(pentry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                phead->next = sentinel;
+                memcpy_s(pentry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
+                pcoll->pNext = pentry;
+                memcpy_s(phead, sizeof(BSTScatterTableEntry), apEntry, sizeof(BSTScatterTableEntry));
+                phead->pNext = sentinel;
             }
         }
         result = true;
@@ -2807,57 +2807,57 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, con
 
 // @f4 0x1401bb810  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BGSObjectVisibilityManager_2 {
-struct ScatterEntry {
-    uint32_t key;
+struct BSTScatterTableEntry {
+    uint32_t Key;
     uint8_t data[0x7c];
-    ScatterEntry* next;
+    BSTScatterTableEntry* pNext;
     uint64_t pad88;
 };
 
 extern "C" {
-    ScatterEntry* BSTScatterTableKernel_GetNewEntry_CombatMathUtilities(void* table, ScatterEntry* entries);
+    BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_CombatMathUtilities(void* table, BSTScatterTableEntry* entries);
     void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 }
 
-struct ScatterTable {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
+    uint32_t uiSize;
+    uint32_t uiFree;
     uint32_t pad0c;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* pTerminator;
 
     // Inserts a pre-built entry into the scatter table, resolving bucket collisions.
     // src: PC_PDB_2019 0x1401bb810
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const ScatterEntry& entry);
+    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const BSTScatterTableEntry& entry);
 };
 
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry& apEntry) {
+bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSTScatterTableEntry& apEntry) {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[(capacity - 1) & auiHashValue];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(ScatterEntry), &apEntry, sizeof(ScatterEntry));
-            phead->next = sentinel;
-            --freeCount;
+        BSTScatterTableEntry* phead = &entries[(uiSize - 1) & auiHashValue];
+        if (!phead->pNext) {
+            memcpy_s(phead, sizeof(BSTScatterTableEntry), &apEntry, sizeof(BSTScatterTableEntry));
+            phead->pNext = pTerminator;
+            --uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_CombatMathUtilities(this, entries);
+            BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_CombatMathUtilities(this, entries);
             uint32_t homeHash;
-            BSCRC32_GenerateCRC_2(&homeHash, phead->key, 0);
-            ScatterEntry* home = &entries[(capacity - 1) & homeHash];
+            BSCRC32_GenerateCRC_2(&homeHash, phead->Key, 0);
+            BSTScatterTableEntry* home = &entries[(uiSize - 1) & homeHash];
             if (phead == home) {
-                memcpy_s(pentry, sizeof(ScatterEntry), &apEntry, sizeof(ScatterEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
+                memcpy_s(pentry, sizeof(BSTScatterTableEntry), &apEntry, sizeof(BSTScatterTableEntry));
+                pentry->pNext = phead->pNext;
+                phead->pNext = pentry;
             } else {
-                ScatterEntry* prev = home;
-                while (prev->next != phead) {
-                    prev = prev->next;
+                BSTScatterTableEntry* prev = home;
+                while (prev->pNext != phead) {
+                    prev = prev->pNext;
                 }
-                memcpy_s(pentry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
-                prev->next = pentry;
-                memcpy_s(phead, sizeof(ScatterEntry), &apEntry, sizeof(ScatterEntry));
-                phead->next = sentinel;
+                memcpy_s(pentry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
+                prev->pNext = pentry;
+                memcpy_s(phead, sizeof(BSTScatterTableEntry), &apEntry, sizeof(BSTScatterTableEntry));
+                phead->pNext = pTerminator;
             }
             inserted = true;
         }

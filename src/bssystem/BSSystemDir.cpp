@@ -16,8 +16,8 @@ extern "C" int32_t BSSystemDir_DoOpen(void* self, const char* pattern);
 struct FileList
 {
     uint8_t unknown000[0x254];   // 0x000
-    int32_t error;               // 0x254
-    uint64_t totalSize;          // 0x258
+    int32_t eLastError;               // 0x254
+    uint64_t uiEntryPos;          // 0x258
 
     FileList(const char* pattern);
 };
@@ -26,8 +26,8 @@ struct FileList
 FileList::FileList(const char* apcPath)
 {
     int32_t result = BSSystemDir_DoOpen(this, apcPath);
-    this->totalSize = 0;
-    this->error = result;
+    this->uiEntryPos = 0;
+    this->eLastError = result;
 }
 
 // @f4 0x141b56a40  bssystem/BSSystemDir.cpp:22

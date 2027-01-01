@@ -181,11 +181,11 @@ class TESTopicInfo : public TESForm
 {
 public:
     TESTopic* pParentTopic;     // +0x20
-    uint64_t uiUnk28;
-    uint64_t uiUnk30;
-    uint64_t uiUnk38;
+    uint64_t pResetGlobal;
+    uint64_t pDataInfo;
+    uint64_t objConditions;
     uint32_t uiUnk40;
-    uint16_t usTopicFlags;      // +0x44
+    uint16_t m_Data_usFlags;      // +0x44
 
     TESQuest* GetOwnerQuest() const { return pParentTopic ? pParentTopic->pOwnerQuest : 0; }
 };
@@ -417,7 +417,7 @@ BSEventNotifyControl GameScript::FragmentEventHandler::ProcessEvent(const TESTop
     if (pForm && pForm->cFormType == 0x4f)
     {
         pTopicInfo = static_cast<TESTopicInfo*>(pForm);
-        bFlag = (pTopicInfo->usTopicFlags >> 14) & 1;
+        bFlag = (pTopicInfo->m_Data_usFlags >> 14) & 1;
     }
     const TESQuest* pQuest = 0;
     if (aEvt.usStage != TESQuestStage_usInvalidStageIndexC && pTopicInfo)

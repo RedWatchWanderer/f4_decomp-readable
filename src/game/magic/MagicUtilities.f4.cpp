@@ -92,7 +92,7 @@ public:
     void* keywordFormBase;                  // 50  IKeywordFormBase
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
+    uint64_t mLock;                         // 60
     uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
@@ -104,7 +104,7 @@ public:
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
     // src: modding-community layout (the parent cell, then a 16-byte rotation and a 16-byte position)
-    TESObjectCELL* parentCell;              // b8
+    TESObjectCELL* pParentCell;              // b8
     uint64_t unkc0;                         // c0
     uint64_t unkc8;                         // c8
     uint64_t unkd0;                         // d0

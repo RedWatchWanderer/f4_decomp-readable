@@ -93,28 +93,28 @@ struct ScopedReadLock {
     }
 };
 
-struct Inner100 {
+struct ExtraDataList {
     uint8_t unk00[8];
-    uint8_t sub8[0x18];
-    BSReadWriteLock lock20;
+    uint8_t ExtraData[0x18];
+    BSReadWriteLock ExtraRWLock;
 };
 
-struct Obj47bbd0 {
+struct TESObjectREFR {
     uint8_t unk00[0x100];
-    Inner100* inner100;
+    ExtraDataList* spExtraList;
 };
 
 extern void* BaseExtraList_GetExtraData(void* sub, uint8_t key);
 extern bool ExtraUsedMarkers_HasUsedMarker(void* e);
 
 // src: PC_PDB_2019 0x14047bbd0
-bool LocalFn(Obj47bbd0* self) {
-    ScopedReadLock outerGuard(&self->inner100->lock20);
-    Inner100* inner = self->inner100;
+bool LocalFn(TESObjectREFR* self) {
+    ScopedReadLock outerGuard(&self->spExtraList->ExtraRWLock);
+    ExtraDataList* inner = self->spExtraList;
     void* pextra;
     {
-        ScopedReadLock innerGuard(&inner->lock20);
-        pextra = BaseExtraList_GetExtraData(inner->sub8, EXTRA_USEDMARKERS);
+        ScopedReadLock innerGuard(&inner->ExtraRWLock);
+        pextra = BaseExtraList_GetExtraData(inner->ExtraData, EXTRA_USEDMARKERS);
     }
     return pextra && ExtraUsedMarkers_HasUsedMarker(pextra);
 }
@@ -138,22 +138,22 @@ struct ScopedReadLock {
     }
 };
 
-struct Inner100 {
+struct ExtraDataList {
     uint8_t unk00[8];
-    uint8_t sub8[0x18];
-    BSReadWriteLock lock20;
+    uint8_t ExtraData[0x18];
+    BSReadWriteLock ExtraRWLock;
 };
 
-struct SubE0 {
+struct TESBoundObject {
     uint8_t unk00[0x1a];
-    uint8_t b1a;
+    uint8_t cFormType;
 };
 
-struct Obj47bc70 {
+struct TESObjectREFR {
     uint8_t unk00[0xe0];
-    SubE0* subE0;
+    TESBoundObject* data_pObjectReference;
     uint8_t unkE8[0x18];
-    Inner100* inner100;
+    ExtraDataList* spExtraList;
 };
 
 extern void* BaseExtraList_GetExtraData(void* sub, uint8_t key);
@@ -161,24 +161,24 @@ extern bool ExtraUsedMarkers_GetMarkerUsed(void* e1, uint32_t val);
 extern bool ExtraReservedMarkers_GetMarkerReserved(void* e2, uint32_t val);
 
 // src: PC_PDB_2019 0x14047bc70
-bool LocalFn(Obj47bc70* self, uint32_t aiMarkerIndex, uint8_t abIgnoreReservations) {
-    ScopedReadLock outerGuard(&self->inner100->lock20);
+bool LocalFn(TESObjectREFR* self, uint32_t aiMarkerIndex, uint8_t abIgnoreReservations) {
+    ScopedReadLock outerGuard(&self->spExtraList->ExtraRWLock);
     bool bretval = false;
-    Inner100* i1 = self->inner100;
+    ExtraDataList* i1 = self->spExtraList;
     void* pextra;
     {
-        ScopedReadLock g1(&i1->lock20);
-        pextra = BaseExtraList_GetExtraData(i1->sub8, EXTRA_USEDMARKERS);
+        ScopedReadLock g1(&i1->ExtraRWLock);
+        pextra = BaseExtraList_GetExtraData(i1->ExtraData, EXTRA_USEDMARKERS);
     }
-    Inner100* i2 = self->inner100;
+    ExtraDataList* i2 = self->spExtraList;
     void* preserved;
     {
-        ScopedReadLock g2(&i2->lock20);
-        preserved = BaseExtraList_GetExtraData(i2->sub8, EXTRA_RESERVEDMARKERS);
+        ScopedReadLock g2(&i2->ExtraRWLock);
+        preserved = BaseExtraList_GetExtraData(i2->ExtraData, EXTRA_RESERVEDMARKERS);
     }
     if (pextra) {
-        SubE0* sub = self->subE0;
-        if (sub && (sub->b1a == 0x2a || sub->b1a == 0x37)) {
+        TESBoundObject* sub = self->data_pObjectReference;
+        if (sub && (sub->cFormType == 0x2a || sub->cFormType == 0x37)) {
             bretval = ExtraUsedMarkers_GetMarkerUsed(pextra, aiMarkerIndex);
         }
     }
@@ -201,22 +201,22 @@ struct ScopedReadLock {
     ~ScopedReadLock() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-struct SubE0 {
+struct TESBoundObject {
     uint8_t unk00[0x1a];
-    uint8_t b1a;
+    uint8_t cFormType;
 };
 
-struct Inner47bd90 {
+struct ExtraDataList {
     uint8_t unk00[8];
-    uint8_t sub8[0x18];
-    BSReadWriteLock lock20;
+    uint8_t ExtraData[0x18];
+    BSReadWriteLock ExtraRWLock;
 };
 
-struct Obj47bd90 {
+struct TESObjectREFR {
     uint8_t unk00[0xe0];
-    SubE0* subE0;
+    TESBoundObject* data_pObjectReference;
     uint8_t unkE8[0x18];
-    Inner47bd90* inner100;
+    ExtraDataList* spExtraList;
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -225,22 +225,22 @@ extern uint32_t* ExtraUsedMarkers_GetMarkerUser(void* e, uint32_t* tmp, uint32_t
 extern uint32_t* ExtraReservedMarkers_GetMarkerReserver(void* e, uint32_t* tmp, uint32_t arg3);
 
 // src: PC_PDB_2019 0x14047bd90
-uint32_t* LocalFn(Obj47bd90* self, uint32_t* pOut, uint32_t aiMarkerIndex, uint8_t abIgnoreReservations) {
-    ScopedReadLock guard(&self->inner100->lock20);
+uint32_t* LocalFn(TESObjectREFR* self, uint32_t* pOut, uint32_t aiMarkerIndex, uint8_t abIgnoreReservations) {
+    ScopedReadLock guard(&self->spExtraList->ExtraRWLock);
     void* pextra;
     {
-        Inner47bd90* in1 = self->inner100;
+        ExtraDataList* in1 = self->spExtraList;
         *pOut = 0;
-        ScopedReadLock g1(&in1->lock20);
-        pextra = BaseExtraList_GetExtraData(in1->sub8, EXTRA_USEDMARKERS);
+        ScopedReadLock g1(&in1->ExtraRWLock);
+        pextra = BaseExtraList_GetExtraData(in1->ExtraData, EXTRA_USEDMARKERS);
     }
     void* preserved;
     {
-        Inner47bd90* in2 = self->inner100;
-        ScopedReadLock g2(&in2->lock20);
-        preserved = BaseExtraList_GetExtraData(in2->sub8, EXTRA_RESERVEDMARKERS);
+        ExtraDataList* in2 = self->spExtraList;
+        ScopedReadLock g2(&in2->ExtraRWLock);
+        preserved = BaseExtraList_GetExtraData(in2->ExtraData, EXTRA_RESERVEDMARKERS);
     }
-    if (pextra && self->subE0 && (self->subE0->b1a == 0x2a || self->subE0->b1a == 0x37)) {
+    if (pextra && self->data_pObjectReference && (self->data_pObjectReference->cFormType == 0x2a || self->data_pObjectReference->cFormType == 0x37)) {
         uint32_t tmp;
         *pOut = *ExtraUsedMarkers_GetMarkerUser(pextra, &tmp, aiMarkerIndex);
     }
@@ -304,8 +304,8 @@ public:
     BSExtraData* AddExtra(BSExtraData* apExtra);
 
     BSExtraData* pHead;
-    void* pPresence;
-    void* pTail;
+    void* ppTail;
+    void* pFlags;
 };
 
 // src: PC_PDB_2019 (ExtraDataList)
@@ -429,7 +429,7 @@ public:
 
     char pad008[0x18];
     void* pHandleVTable;
-    unsigned int uiRefCount;
+    unsigned int m_uiRefCount;
     char pad02C[0xd4];
     ExtraDataList* spExtraList;
 };
@@ -608,8 +608,8 @@ public:
     BSExtraData* GetExtraData(unsigned char aucType) const;
 
     BSExtraData* pHead;
-    void* pPresence;
-    void* pTail;
+    void* ppTail;
+    void* pFlags;
 };
 
 // src: PC_PDB_2019 (ExtraDataList)
@@ -689,7 +689,7 @@ public:
 
     char pad008[0x18];
     void* pHandleVTable;
-    unsigned int uiRefCount;
+    unsigned int m_uiRefCount;
     char pad02C[0xd4];
     ExtraDataList* spExtraList;
 };
@@ -890,20 +890,20 @@ public:
     }
 
 protected:
-    explicit BSExtraData(EXTRA_DATA_TYPE extraType) : next(nullptr), flags(0), type(extraType) {}
+    explicit BSExtraData(EXTRA_DATA_TYPE extraType) : pNext(nullptr), usFlags(0), cEtype(extraType) {}
 
 private:
-    BSExtraData* next;
-    uint16_t flags;
-    EXTRA_DATA_TYPE type;
+    BSExtraData* pNext;
+    uint16_t usFlags;
+    EXTRA_DATA_TYPE cEtype;
 };
 
 struct RADIO_DATA {
-    RADIO_DATA() : station(0.0f), radius(0.0f), staticPercentage(0.0f), flags(0) {}
+    RADIO_DATA() : fRadioStation(0.0f), fMinWeakSignalRange(0.0f), fMaxWeakSignalRange(0.0f), flags(0) {}
 
-    float station;
-    float radius;
-    float staticPercentage;
+    float fRadioStation;
+    float fMinWeakSignalRange;
+    float fMaxWeakSignalRange;
     union {
         bool useEmitterLocation;
         uint32_t flags;
@@ -912,10 +912,10 @@ struct RADIO_DATA {
 
 class ExtraRadioData : public BSExtraData {
 public:
-    ExtraRadioData() : BSExtraData(kExtraRadioData), data() {}
+    ExtraRadioData() : BSExtraData(kExtraRadioData), Data() {}
     virtual ~ExtraRadioData();
 
-    RADIO_DATA data;
+    RADIO_DATA Data;
 };
 
 class BaseExtraList {
@@ -932,26 +932,26 @@ class ExtraDataList {
 public:
     BSExtraData* GetExtraData(uint8_t type) const
     {
-        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(extraDataLock);
-        return extraData.GetExtraData(type);
+        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(ExtraRWLock);
+        return ExtraData.GetExtraData(type);
     }
 
     BSExtraData* AddExtra(BSExtraData* entry)
     {
-        BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(extraDataLock);
-        return extraData.AddExtra(entry);
+        BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(ExtraRWLock);
+        return ExtraData.AddExtra(entry);
     }
 
     bool RemoveExtra(uint8_t type)
     {
-        BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(extraDataLock);
-        return extraData.RemoveExtra(type);
+        BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(ExtraRWLock);
+        return ExtraData.RemoveExtra(type);
     }
 
 private:
     char precedingExtraData[8];
-    BaseExtraList extraData;
-    mutable BSReadWriteLock extraDataLock;
+    BaseExtraList ExtraData;
+    mutable BSReadWriteLock ExtraRWLock;
 };
 
 class TESObjectREFR {
@@ -960,21 +960,21 @@ public:
 
 private:
     char precedingExtraList[0x100];
-    ExtraDataList* extraList;
+    ExtraDataList* spExtraList;
 };
 
 // src: PC_PDB_2019 0x14047ca00
 void TESObjectREFR::SetRadioStation(float afVal)
 {
-    ExtraRadioData* pextra = static_cast<ExtraRadioData*>(extraList->GetExtraData(kExtraRadioData));
+    ExtraRadioData* pextra = static_cast<ExtraRadioData*>(spExtraList->GetExtraData(kExtraRadioData));
     if (afVal > 0.0f) {
         if (!pextra) {
             pextra = new ExtraRadioData;
-            extraList->AddExtra(pextra);
+            spExtraList->AddExtra(pextra);
         }
-        pextra->data.station = afVal;
+        pextra->Data.fRadioStation = afVal;
     } else if (pextra) {
-        extraList->RemoveExtra(kExtraRadioData);
+        spExtraList->RemoveExtra(kExtraRadioData);
     }
 }
 }   // namespace ns_TESObjectREFR_SetRadioStation
@@ -986,8 +986,8 @@ struct BSReadWriteLock
     void BSReadWriteLock_LockForRead() throw();     // LockForWrite
     void BSReadWriteLock_UnlockRead() throw();     // UnlockWrite
 
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
+    uint32_t uiWriterThread;
+    volatile uint32_t uiLock;
 };
 
 struct BSAutoWriteLock
@@ -1011,7 +1011,7 @@ struct Found
 struct ExtraDataList
 {
     char pad00[8];
-    char entries[0x18];         // 0x08
+    char ExtraData[0x18];         // 0x08
     BSReadWriteLock ExtraRWLock;     // 0x20
 };
 
@@ -1031,7 +1031,7 @@ float TESObjectREFR::TESObjectREFR_GetRadioMinWeakSignalDistance()
     Found* pextra;
     {
         BSAutoWriteLock guard(&t->ExtraRWLock);
-        pextra = BaseExtraList_GetExtraData(t->entries, EXTRA_RADIO_DATA);
+        pextra = BaseExtraList_GetExtraData(t->ExtraData, EXTRA_RADIO_DATA);
     }
     if (pextra)
         return pextra->value;
@@ -1049,14 +1049,14 @@ class ExtraDataList {
 public:
     BSExtraData* GetExtraData(unsigned char type) const
     {
-        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(extraDataLock);
-        return extraData.GetExtraData(type);
+        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(ExtraRWLock);
+        return ExtraData.GetExtraData(type);
     }
 
 private:
     char precedingExtraData[8];
-    BaseExtraList extraData;
-    mutable BSReadWriteLock extraDataLock;
+    BaseExtraList ExtraData;
+    mutable BSReadWriteLock ExtraRWLock;
 };
 
 extern "C" BSExtraData* ExtraDataList_GetExtraData(ExtraDataList* list, unsigned char type);
@@ -1068,11 +1068,11 @@ class TESFileArray;
 
 template <class T> class NiPointer {
 public:
-    NiPointer() : ptr(nullptr) {}
-    T* get() const { return ptr; }
+    NiPointer() : m_pObject(nullptr) {}
+    T* get() const { return m_pObject; }
 
 private:
-    T* ptr;
+    T* m_pObject;
 };
 
 template <unsigned int IndexBits, unsigned int AgeBits> class BSUntypedPointerHandle {
@@ -1089,9 +1089,9 @@ public:
 };
 
 struct RADIO_DATA {
-    uint32_t stationFormID;
-    float radius;
-    float staticPercentage;
+    uint32_t fRadioStation;
+    float fMinWeakSignalRange;
+    float fMaxWeakSignalRange;
     union {
         bool useEmitterLocation;
         uint32_t flags;
@@ -1114,10 +1114,10 @@ public:
 
 class ExtraRadioRepeater : public BSExtraData {
 public:
-    BSPointerHandle<TESObjectREFR> transmitter;
-    float radius;
-    float staticPercentage;
-    bool useEmitterLocation;
+    BSPointerHandle<TESObjectREFR> TransmitterToRepeat;
+    float InnerRadius;
+    float OuterRadius;
+    bool UnlimitedRange;
 };
 
 enum { kExtraRadioData = 0x64, kExtraRadioRepeater = 0x82 };
@@ -1131,15 +1131,15 @@ bool TESObjectREFR::GetTransmitterData(RADIO_DATA& arOutData) const
         ExtraRadioRepeater* prepeaterExtra = static_cast<ExtraRadioRepeater*>(spExtraList->GetExtraData(kExtraRadioRepeater));
         if (prepeaterExtra) {
             NiPointer<TESObjectREFR> sptransRef;
-            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(prepeaterExtra->transmitter, sptransRef);
+            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(prepeaterExtra->TransmitterToRepeat, sptransRef);
             if (TESObjectREFR* source = sptransRef.get()) {
                 ExtraRadioData* sourceRadio = static_cast<ExtraRadioData*>(ExtraDataList_GetExtraData(source->spExtraList, kExtraRadioData));
                 if (sourceRadio) {
                     found = true;
-                    arOutData.stationFormID = sourceRadio->data.stationFormID;
-                    arOutData.radius = prepeaterExtra->radius;
-                    arOutData.staticPercentage = prepeaterExtra->staticPercentage;
-                    arOutData.useEmitterLocation = prepeaterExtra->useEmitterLocation;
+                    arOutData.fRadioStation = sourceRadio->data.fRadioStation;
+                    arOutData.fMinWeakSignalRange = prepeaterExtra->InnerRadius;
+                    arOutData.fMaxWeakSignalRange = prepeaterExtra->OuterRadius;
+                    arOutData.useEmitterLocation = prepeaterExtra->UnlimitedRange;
                 }
                 source->DecRefCount();
             }
@@ -1295,7 +1295,7 @@ public:
 
 class ExtraRadioReceiver : public BSExtraData {
 public:
-    TESObjectACTIDefs::RadioReceiverData data; // inferred
+    TESObjectACTIDefs::RadioReceiverData Data; // inferred
 };
 
 
@@ -1306,12 +1306,12 @@ typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> ReadGuard;
 
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:
-    BaseExtraList list;
-    mutable BSReadWriteLock lock;
+    BaseExtraList ExtraData;
+    mutable BSReadWriteLock ExtraRWLock;
 
     BSExtraData* GetExtraData(unsigned char type) const {
-        ReadGuard guard(lock);
-        return list.GetExtraData(type);
+        ReadGuard guard(ExtraRWLock);
+        return ExtraData.GetExtraData(type);
     }
 };
 
@@ -1320,11 +1320,11 @@ bool TESObjectREFR::GetCurrentReceiverData(TESObjectACTIDefs::RadioReceiverData&
 {
     bool found = false;
     {
-        ReadGuard guard(spExtraList.pPtr->lock);
+        ReadGuard guard(spExtraList.pPtr->ExtraRWLock);
         const ExtraRadioReceiver* pextra =
             static_cast<ExtraRadioReceiver*>(spExtraList.pPtr->GetExtraData(EXTRA_RADIO_RECEIVER));
         if (pextra) {
-            arOutData = pextra->data;
+            arOutData = pextra->Data;
             found = true;
         }
     }
@@ -1399,13 +1399,13 @@ struct ExtraWriteLock
 class BSExtraData
 {
 public:
-    explicit BSExtraData(unsigned char aeType) : pNext(0), usFlags(0), eType(aeType) {}
+    explicit BSExtraData(unsigned char aeType) : pNext(0), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
 private:
     BSExtraData* pNext;
     unsigned short usFlags;
-    unsigned char eType;
+    unsigned char cEtype;
 };
 
 class BaseExtraList
@@ -1423,20 +1423,20 @@ class ExtraDataList
 public:
     BSExtraData* GetExtraData(unsigned char aeType)
     {
-        BSAutoReadWriteLock<ExtraReadLock> lock(kLock);
-        return kList.GetExtraData(aeType);
+        BSAutoReadWriteLock<ExtraReadLock> lock(ExtraRWLock);
+        return ExtraData.GetExtraData(aeType);
     }
 
     void AddExtra(BSExtraData* apExtra)
     {
-        BSAutoReadWriteLock<ExtraWriteLock> lock(kLock);
-        kList.AddExtra(apExtra);
+        BSAutoReadWriteLock<ExtraWriteLock> lock(ExtraRWLock);
+        ExtraData.AddExtra(apExtra);
     }
 
 private:
     char pad00[8];
-    BaseExtraList kList;
-    BSReadWriteLock kLock;
+    BaseExtraList ExtraData;
+    BSReadWriteLock ExtraRWLock;
 };
 
 struct BSTSmartPointerIntrusiveRefCount {};
@@ -1636,9 +1636,9 @@ class ExtraDataList {
 public:
     void* vtable;            // +0x00
     BaseExtraList extra;     // +0x08
-    void* pTail;             // +0x10
+    void* ExtraData_ppTail;             // +0x10
     void* pFlags;            // +0x18
-    BSReadWriteLock lock;    // +0x20
+    BSReadWriteLock ExtraRWLock;    // +0x20
 };
 
 template <class T>
@@ -1737,7 +1737,7 @@ void TESObjectREFR::StartSavedAnimSounds() {
     ExtraDataList* pList = spExtraList;
     ExtraAnimSounds* pSounds;
     {
-        BSAutoReadLock kLock(&pList->lock);
+        BSAutoReadLock kLock(&pList->ExtraRWLock);
         pSounds = static_cast<ExtraAnimSounds*>(pList->extra.GetExtraData(EXTRA_ANIM_SOUNDS));
     }
     if (pSounds) {
@@ -1863,14 +1863,14 @@ struct ExtraReadLock {
 };
 template <class T> class BSTSmartPointer {
 public:
-  T *pObject;
-  T *operator->() const { return pObject; }
-  operator T *() const { return pObject; }
+  T *pPtr;
+  T *operator->() const { return pPtr; }
+  operator T *() const { return pPtr; }
 };
 class TESObjectCELL : public TESForm {
 public:
   char cellState[0x28];
-  BSTSmartPointer<ExtraDataList> extraList;
+  BSTSmartPointer<ExtraDataList> spExtraList;
 };
 class IKeywordFormBase {
 public:
@@ -1879,8 +1879,8 @@ public:
 };
 struct REFR_LOCK {
   unsigned lockLevel;
-  TESBoundObject *key;
-  unsigned char flags;
+  TESBoundObject *pKey;
+  unsigned char cFlags;
 };
 class BGSInventoryList;
 class TESObjectREFR : public TESForm {
@@ -1916,9 +1916,9 @@ struct ActorDispatchView {
 class Actor : public TESObjectREFR {
 public:
   char actorState[0x2d0 - sizeof(TESObjectREFR)];
-  unsigned flags;
+  unsigned m_uFlags;
   char processState[0x300 - 0x2d4];
-  AIProcess *currentProcess;
+  AIProcess *pCurrentProcess;
   bool HasObjects(TESBoundObject *, PACKAGE_OBJECT_TYPE, int, unsigned,
                   PACKAGE_OBJECT_TYPE &) const;
   int GetFactionRank(const TESFaction *, bool) const;
@@ -1927,7 +1927,7 @@ public:
     return reinterpret_cast<const ActorDispatchView *>(this)
         ->methods->IsInFaction(this, faction);
   }
-  bool IsPlayerTeammate() const { return ((flags >> 26) & 1) != 0; }
+  bool IsPlayerTeammate() const { return ((m_uFlags >> 26) & 1) != 0; }
 };
 class PlayerCharacter : public Actor {
 public:
@@ -1963,8 +1963,8 @@ enum OwnerFormType {
 // src: PC_PDB_2019 0x14047f770
 bool TESObjectREFR::IsAnOwner(const Actor *apTestOwner, bool abUseFaction,
                               bool abRequiresOwner) const {
-  if (apTestOwner && apTestOwner->currentProcess &&
-      AIProcess_GetCommandWorkShopState(apTestOwner->currentProcess))
+  if (apTestOwner && apTestOwner->pCurrentProcess &&
+      AIProcess_GetCommandWorkShopState(apTestOwner->pCurrentProcess))
     return true;
   bool result = !abRequiresOwner;
   int value = TESValueForm::GetFormValue(data.objectReference,
@@ -1993,10 +1993,10 @@ bool TESObjectREFR::IsAnOwner(const Actor *apTestOwner, bool abUseFaction,
   if (data.objectReference->cFormType == Container ||
       data.objectReference->cFormType == Door) {
     REFR_LOCK *plock = GetLock();
-    if (plock && (plock->flags & 1)) {
+    if (plock && (plock->cFlags & 1)) {
       PACKAGE_OBJECT_TYPE eUseItem = POT_NONE;
-      if (plock->key && apTestOwner &&
-          apTestOwner->HasObjects(plock->key, POT_NONE, 1, 0, eUseItem)) {
+      if (plock->pKey && apTestOwner &&
+          apTestOwner->HasObjects(plock->pKey, POT_NONE, 1, 0, eUseItem)) {
         result = true;
         goto done;
       }
@@ -2019,7 +2019,7 @@ bool TESObjectREFR::IsAnOwner(const Actor *apTestOwner, bool abUseFaction,
     }
     if (data.objectReference->cFormType != Activator)
       ownership = static_cast<ExtraOwnership *>(
-          ExtraDataList_GetExtraData(pParentCell->extraList, EXTRA_OWNERSHIP));
+          ExtraDataList_GetExtraData(pParentCell->spExtraList, EXTRA_OWNERSHIP));
   }
   if (ownership) {
     if (ownership->ownerRefID) {
@@ -2075,10 +2075,10 @@ namespace ns_TESObjectREFR_RemoveLock {
 
 struct DoorTeleportData {
     char pad00[0x08];
-    uint32_t uiHandle;   // +0x08
+    uint32_t hLinkedDoor;   // +0x08
 };
 
-struct NiPointer;
+struct BSPointerHandleSmartPointer;
 
 struct BSPointerHandle {
     uint32_t uiHandle;      // +0x00
@@ -2118,10 +2118,10 @@ struct TESObjectREFR {
     void RemoveLock();
 };
 
-struct NiPointer {
+struct BSPointerHandleSmartPointer {
     TESObjectREFR* m_pObject;
 
-    ~NiPointer() throw()
+    ~BSPointerHandleSmartPointer() throw()
     {
         if (m_pObject)
         {
@@ -2135,8 +2135,8 @@ struct NiPointer {
 REFR_LOCK* ExtraDataList_GetLock(ExtraDataList* list) throw();
 DoorTeleportData* ExtraDataList_GetTeleport(ExtraDataList* list) throw();
 bool ExtraDataList_RemoveLockPtr(ExtraDataList* list) throw();
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(uint32_t* handle, NiPointer* out) throw();
-void TESObjectREFR_Events_SendLockChanged(NiPointer* sp) throw();
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(uint32_t* handle, BSPointerHandleSmartPointer* out) throw();
+void TESObjectREFR_Events_SendLockChanged(BSPointerHandleSmartPointer* sp) throw();
 
 void TESObjectREFR::RemoveLock()
 {
@@ -2145,7 +2145,7 @@ void TESObjectREFR::RemoveLock()
     {
         ExtraDataList_RemoveLockPtr(refr->spExtraList);
         refr->AddChange(0x1000);
-        NiPointer spdoor;
+        BSPointerHandleSmartPointer spdoor;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2([&](const BSPointerHandle& h) -> uint32_t* {
             spdoor.m_pObject = 0;
             return h;
@@ -2155,8 +2155,8 @@ void TESObjectREFR::RemoveLock()
     DoorTeleportData* ptel = ExtraDataList_GetTeleport(refr->spExtraList);
     if (ptel)
     {
-        uint32_t handle = ptel->uiHandle;
-        NiPointer spdoor;
+        uint32_t handle = ptel->hLinkedDoor;
+        BSPointerHandleSmartPointer spdoor;
         spdoor.m_pObject = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &spdoor);
         if (spdoor.m_pObject)
@@ -2236,9 +2236,9 @@ class BGSInventoryList;
 template <class T>
 class BSTSmartPointer {
 public:
-    T* operator->() const { return pObj; }
+    T* operator->() const { return pPtr; }
 
-    T* pObj;
+    T* pPtr;
 };
 
 
@@ -2565,7 +2565,7 @@ TESContainer* TESObjectREFR_HasContainer(TESObjectREFR* apRef);
 struct OBJ_REFR
 {
     char angleAndLocation[0x20];          // 00 NiPoint3A angle, location
-    TESBoundObject* objectReference;      // 20
+    TESBoundObject* pObjectReference;      // 20
 };
 
 // src: PC_PDB_2019 (TESObjectREFR, reduced)
@@ -2583,7 +2583,7 @@ public:
 
 void TESObjectREFR::SetSpawnContainer(BSPointerHandle<TESObjectREFR> ahCont)
 {
-    if (TESContainer::ContainerCanHoldType(ENUM_FORM_ID(data.objectReference->formType)))
+    if (TESContainer::ContainerCanHoldType(ENUM_FORM_ID(data.pObjectReference->formType)))
     {
         HandleLock<TESObjectREFR> cont(ahCont);
         if (cont.spObject && TESObjectREFR_HasContainer(cont.spObject))
@@ -2944,7 +2944,7 @@ class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  TESFileArray* pSourceFiles;
+  TESFileArray* SourceFiles;
   unsigned iFormFlags;
   unsigned iFormID;
   unsigned short sInGameFormFlags;
@@ -2978,7 +2978,7 @@ enum PROCESS_TYPE { PROCESS_TYPE_NONE = -1 };
 class Actor : public TESObjectREFR {
 public:
   char actorData[0x300 - 0x110];
-  AIProcess *currentProcess;
+  AIProcess *pCurrentProcess;
   PROCESS_TYPE GetDesiredProcessLevel() const throw();
   bool ChangeProcessLevel(PROCESS_TYPE aeProcessLevel) throw();
 };
@@ -3006,8 +3006,8 @@ void TESObjectREFR::UpdateEnableStateChildrenFlagsRecursive() {
         if (!bDisabled) {
           Actor *pActor =
               spref->cFormType == ACHR_ID ? static_cast<Actor *>(spref.m_pObject) : 0;
-          if (pActor && !pActor->currentProcess) {
-            pActor->currentProcess = new AIProcess;
+          if (pActor && !pActor->pCurrentProcess) {
+            pActor->pCurrentProcess = new AIProcess;
             pActor->ChangeProcessLevel(pActor->GetDesiredProcessLevel());
           }
         }
@@ -3094,11 +3094,11 @@ namespace ActorValueEvents { class ActorValueChangedEvent; }
 class LOADED_REF_DATA
 {
 public:
-    uint64_t uiUnknown00;   // meaning unknown
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    float fUnknown18;       // meaning unknown
-    float fUnknown1C;       // meaning unknown
+    uint64_t HandleList;   // meaning unknown
+    uint64_t m_spData3D;   // meaning unknown
+    uint64_t pCurrentWaterType;   // meaning unknown
+    float fRelevantWaterHeight;       // meaning unknown
+    float fCachedRadius;       // meaning unknown
     uint16_t usFlags;       // name is a guess
 };
 
@@ -3470,19 +3470,19 @@ class BSPointerHandleManagerInterface;
 template <class T>
 class NiPointer {
 public:
-    explicit NiPointer(const BSPointerHandle<T>& handle) : object(nullptr)
+    explicit NiPointer(const BSPointerHandle<T>& handle) : m_pObject(nullptr)
     {
         BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(handle, *this);
     }
     ~NiPointer()
     {
-        if (object)
-            object->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
-    T* get() const { return object; }
+    T* get() const { return m_pObject; }
 
 private:
-    T* object;
+    T* m_pObject;
 };
 
 template <class T, class Manager>
@@ -3670,10 +3670,10 @@ namespace BSContainer
 // furniture marker held by an actor other than the given one)
 struct lambda_0f9d7db6086c1673a2e2331a09f182b8
 {
-    const TESObjectREFR* pRef;              // 00
-    Actor*& rpActor;                        // 08
-    bool& rbOtherActor;                     // 10
-    ExtraReservedMarkers*& rpMarkers;       // 18
+    const TESObjectREFR* __this;              // 00
+    Actor*& apOtherThanThis;                        // 08
+    bool& bresult;                     // 10
+    ExtraReservedMarkers*& preserved;       // 18
 
     BSContainer::ForEachResult operator()(unsigned int aiIndex) const;
 };
@@ -3685,19 +3685,19 @@ BSContainer::ForEachResult lambda_0f9d7db6086c1673a2e2331a09f182b8::operator()(u
     // Find the actor using this marker of the reference; another actor there ends the search.
     // Q14: both lookups go through an inline helper; an owning pointer handed straight to the lookup is cleared
     // before the marker's handle is read and keeps other registers.
-    BSScopedHandleRef<Actor> spuser(LookupActorByHandle(pRef->GetMarkerUser(aiIndex, true)));
-    if (spuser && spuser != rpActor) {
-        rbOtherActor = true;
+    BSScopedHandleRef<Actor> spuser(LookupActorByHandle(__this->GetMarkerUser(aiIndex, true)));
+    if (spuser && spuser != apOtherThanThis) {
+        bresult = true;
         eretval = BSContainer::kStop;
-    } else if (rpMarkers) {
+    } else if (preserved) {
         // Otherwise find the actor that reserved this marker; another actor there ends the search too.
         // Q14: the reserver is held by a holder made only once the lookup found it, which releases without a
         // test; the null-testing holder tests the pointer again before the release.
-        NiPointer<Actor> spres(LookupActorByHandle(rpMarkers->GetMarkerReserver(aiIndex)));
+        NiPointer<Actor> spres(LookupActorByHandle(preserved->GetMarkerReserver(aiIndex)));
         if (spres) {
             BSFoundHandleRef<Actor> spreserver(spres);
-            if (spreserver != rpActor) {
-                rbOtherActor = true;
+            if (spreserver != apOtherThanThis) {
+                bresult = true;
                 eretval = BSContainer::kStop;
             }
         }

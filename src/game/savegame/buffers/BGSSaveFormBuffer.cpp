@@ -63,7 +63,7 @@ struct BGSSaveLoadFormInfo {
 };
 
 struct BGSSaveLoadFormHeader {
-    BGSNumericIDIndex formID;
+    BGSNumericIDIndex FormIDIndex;
     struct {
         uint32_t changeFlags;
         BGSSaveLoadFormInfo formInfo;
@@ -72,8 +72,8 @@ struct BGSSaveLoadFormHeader {
 #pragma pack(pop)
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
-    BGSSaveLoadFormHeader header;
-    TESObjectREFR* reference;
+    BGSSaveLoadFormHeader Header;
+    TESObjectREFR* pForm;
 
 public:
     BGSSaveFormBuffer();
@@ -85,8 +85,8 @@ public:
 // src: PC_PDB_2019 0x140d09300
 BGSSaveFormBuffer::BGSSaveFormBuffer()
 {
-    std::memset(&header.changeData, 0, sizeof(header.changeData));
-    reference = nullptr;
+    std::memset(&Header.changeData, 0, sizeof(Header.changeData));
+    pForm = nullptr;
 }
 }   // namespace ns_BGSSaveFormBuffer_ctor
 
@@ -224,7 +224,7 @@ namespace ns_BGSSaveFormBuffer_lambda_549648c1_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -236,11 +236,11 @@ bool BGSSaveFormBuffer_lambda_549648c1_operator_call(void* context, Entry** aHan
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -313,15 +313,15 @@ void* BGSSaveFormBuffer_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x140d09890  game/savegame/buffers/BGSSaveFormBuffer.h:47
 struct UnkObject {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t Buffer;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    void* unk28;
+    void* pForm;
 };
 
 void* BGSSaveFormBuffer_GetForm(UnkObject* self) {
-    return self->unk28;
+    return self->pForm;
 }
 
 // @f4 0x140d098a0  game/savegame/BGSSaveLoadStructs.h:63

@@ -79,7 +79,7 @@ template <typename T>
 class hkSignal1
 {
 public:
-    void* m_impl;
+    void* m_slots;
 
     void fire(T id);
 };
@@ -146,12 +146,12 @@ struct hknpMaterialId { unsigned short m_value; enum { INVALID = 0xffff }; };
 
 class hknpMaterial { public:
     char pad0[0x1c];
-    float m_flag;
+    float m_maxContactImpulse;
     char pad1[80 - 0x20];
 };
 
 struct hknpRefMaterial {
-    void* vtbl; unsigned int refs; unsigned int pad;
+    void* vtbl; unsigned int m_memSizeAndRefCount; unsigned int pad;
     hknpMaterial m_material;
 };
 
@@ -175,7 +175,7 @@ public:
 hknpMaterialId hknpMaterialLibrary::addEntry(const hknpMaterialDescriptor& descriptor)
 {
     hknpMaterialId id = descriptor.m_materialId;
-    if (id.m_value == hknpMaterialId::INVALID || m_entries[id.m_value].m_flag < 0.0f)
+    if (id.m_value == hknpMaterialId::INVALID || m_entries[id.m_value].m_maxContactImpulse < 0.0f)
     {
         id.m_value = hknpMaterialId::INVALID;
         if (descriptor.m_name.getLength() > 0)
@@ -205,16 +205,16 @@ struct hknpMaterial
 template <typename T>
 struct hkSignal1
 {
-    void* m_listener;
+    void* m_slots;
     void fire(T value);
 };
 
-struct hkFreeListArray_hknpMaterial
+struct hkFreeListArray
 {
-    hknpMaterial* m_storage;    // +0x00
+    hknpMaterial* m_elements_m_data;    // +0x00
     int           m_size;       // +0x08
-    int           m_capacity;   // +0x0c
-    int           m_freeHead;   // +0x10
+    int           m_elements_m_capacityAndFlags;   // +0x0c
+    int           m_firstFree;   // +0x10
     int           m_reserved;   // +0x14
 };
 
@@ -224,7 +224,7 @@ struct hknpMaterialLibrary : hkReferencedObject
     hkSignal1<hknpMaterialId>    m_materialAddedSignal;    // +0x10
     hkSignal1<hknpMaterialId>    m_materialModifiedSignal; // +0x18
     hkSignal1<hknpMaterialId>    m_materialRemovedSignal;  // +0x20
-    hkFreeListArray_hknpMaterial m_entries;                // +0x28
+    hkFreeListArray m_entries;                // +0x28
 
     void removeEntry(hknpMaterialId id);
 };
@@ -236,10 +236,10 @@ void hknpMaterialLibrary::removeEntry(hknpMaterialId id)
     self->m_materialRemovedSignal.fire(id);
 
     hknpMaterialId const savedId = id;
-    hknpMaterial* const entry = self->m_entries.m_storage + savedId.m_value;
+    hknpMaterial* const entry = self->m_entries.m_elements_m_data + savedId.m_value;
     entry->m_name.~hkStringPtr();
 
-    int const previousFree = self->m_entries.m_freeHead;
+    int const previousFree = self->m_entries.m_firstFree;
 
     if (entry)
     {
@@ -248,7 +248,7 @@ void hknpMaterialLibrary::removeEntry(hknpMaterialId id)
 
     entry->m_nextFree = previousFree;
     entry->m_density = -1.0f;
-    self->m_entries.m_freeHead = savedId.m_value;
+    self->m_entries.m_firstFree = savedId.m_value;
 }
 }   // namespace ns_hknpMaterialLibrary_removeEntry
 
@@ -295,31 +295,31 @@ public:
 
 extern char hkContainerHeapAllocator_s_alloc;
 
-struct Object {
-    Element* data;
-    int32_t count;
-    int32_t capacity;
+struct hkFreeListArray {
+    Element* m_elements_m_data;
+    int32_t m_elements_m_size;
+    int32_t m_elements_m_capacityAndFlags;
 };
 
-void hkFreeListArray_dtor_hknpMaterial(Object* array)
+void hkFreeListArray_dtor_hknpMaterial(hkFreeListArray* array)
 {
     int index;
-    for (index = 0; index < array->count; ++index) {
-        Element* element = &array->data[index];
+    for (index = 0; index < array->m_elements_m_size; ++index) {
+        Element* element = &array->m_elements_m_data[index];
         if (!(element->unk1c < 0.0f))
             hkStringPtr_dtor(element);
     }
 
-    (&array->count)[0] = 0;
-    if (array->capacity >= 0) {
-        uint32_t elementCount = static_cast<uint32_t>(array->capacity) & 0x3fffffffu;
+    (&array->m_elements_m_size)[0] = 0;
+    if (array->m_elements_m_capacityAndFlags >= 0) {
+        uint32_t elementCount = static_cast<uint32_t>(array->m_elements_m_capacityAndFlags) & 0x3fffffffu;
         uint32_t bytes = elementCount * 80;
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->bufFree(array->data, bytes);
+        allocator->bufFree(array->m_elements_m_data, bytes);
     }
 
-    array->data = 0;
-    array->capacity = static_cast<int32_t>(0x80000000u);
+    array->m_elements_m_data = 0;
+    array->m_elements_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkFreeListArray_dtor_hknpMaterial
 
@@ -349,7 +349,7 @@ struct Item {
 };
 
 struct Nested {
-    uint64_t unk00;
+    uint64_t m_slots;
 };
 
 struct hknpMaterialLibrary {
@@ -448,7 +448,7 @@ public:
 
     hkStringPtr m_name;             // 0x00
     char pad08[0x14];
-    float m_marker;                 // 0x1c
+    float m_maxContactImpulse;                 // 0x1c
     char pad20[0x30];
 };
 
@@ -486,7 +486,7 @@ void hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial::FreeListArra
     for (int i = 0; i < m_elements.m_size; ++i)
     {
         hknpMaterial& m = m_elements.m_data[i].m_value;
-        if (!(m.m_marker < 0.0f))
+        if (!(m.m_maxContactImpulse < 0.0f))
             m.~hknpMaterial();
     }
     m_elements.m_size = 0;
@@ -523,7 +523,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 
 // @f4 0x1414b1d50  Havok/common/base/types/hkSignalSlots.hxx:124
 namespace ns_hkSignal1_hknpMaterialId_fire_hknpMaterialLibrary {
-struct Arg { uint16_t v; };
+struct Arg { uint16_t m_value; };
 
 struct SignalSlot {
     union {
@@ -536,19 +536,19 @@ struct SignalSlot {
     virtual void Call(Arg arg) = 0;
 };
 
-struct Signal {
-    uintptr_t slots;
+struct hkSignal1_hknpMaterialId {
+    uintptr_t m_slots;
 
     void Fire(Arg arg);
 };
 
 // Fires a Havok signal, invoking active slots and unlinking/deleting marked ones.
 // src: PC_PDB_2019 0x1414b1d50
-void Signal::Fire(Arg p0) {
-    slots &= ~2ull;
-    slots |= 1ull;
-    uintptr_t* prev = &slots;
-    SignalSlot* cur = reinterpret_cast<SignalSlot*>(slots & ~3ull);
+void hkSignal1_hknpMaterialId::Fire(Arg p0) {
+    m_slots &= ~2ull;
+    m_slots |= 1ull;
+    uintptr_t* prev = &m_slots;
+    SignalSlot* cur = reinterpret_cast<SignalSlot*>(m_slots & ~3ull);
     while (cur) {
         SignalSlot* next = reinterpret_cast<SignalSlot*>(cur->next & ~3ull);
         if (cur->flags & 3) {
@@ -565,25 +565,25 @@ void Signal::Fire(Arg p0) {
         }
         cur = next;
     }
-    slots &= ~3ull;
+    m_slots &= ~3ull;
 }
 }   // namespace ns_hkSignal1_hknpMaterialId_fire_hknpMaterialLibrary
 
 // @f4 0x1414b1e40  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_hkFreeListArrayElement_hknpMaterial_reserveExactly {
-struct HashTable
+struct hkArrayBase_hkFreeListArrayElement_hknpMaterial
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
+void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArrayBase_hkFreeListArrayElement_hknpMaterial* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkFreeListArrayElement_hknpMaterial_reserveExactly(HashTable* table, HashSlot* slot, void* alloc, int n)
+HashSlot* hkArrayBase_hkFreeListArrayElement_hknpMaterial_reserveExactly(hkArrayBase_hkFreeListArrayElement_hknpMaterial* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         hkArrayUtil_reserve(slot, alloc, table, n, 0x50);
@@ -598,15 +598,15 @@ HashSlot* hkArrayBase_hkFreeListArrayElement_hknpMaterial_reserveExactly(HashTab
 
 // @f4 0x1414b1e90  Havok/common/base/container/freelistarray/hkfreelistarray.inl:121
 namespace ns_hkFreeListArray_allocate_hknpMaterial {
-struct Object;
+struct hkFreeListArray;
 struct Object2;
-struct Object3;
+struct hknpMaterialId;
 
-struct Object
+struct hkFreeListArray
 {
-    void* m0;
+    void* m_elements_m_data;
     uint8_t pad8[0x8];
-    int m10;
+    int m_firstFree;
 };
 
 struct Object2
@@ -615,25 +615,25 @@ struct Object2
     int m8;
 };
 
-struct Object3
+struct hknpMaterialId
 {
-    unsigned short m0;
+    unsigned short m_value;
 };
 
-extern "C" void hkFreeListArray_grow_hknpMaterial(Object*, int);
+extern "C" void hkFreeListArray_grow_hknpMaterial(hkFreeListArray*, int);
 extern "C" void hknpMaterial_ctor_2(Object2*, void*);
 
-void* hkFreeListArray_allocate_hknpMaterial(Object* apArg1, Object3* apArg2, void* valueToCopy)
+void* hkFreeListArray_allocate_hknpMaterial(hkFreeListArray* apArg1, hknpMaterialId* apArg2, void* valueToCopy)
 {
-    if (apArg1->m10 < 0)
+    if (apArg1->m_firstFree < 0)
     {
         hkFreeListArray_grow_hknpMaterial(apArg1, 8);
     }
-    int value2 = apArg1->m10;
-    Object2* sub = (Object2*)((uint8_t*)apArg1->m0 + ((((unsigned __int64)(unsigned short)value2) * 5) << 4));
-    apArg1->m10 = sub->m8;
+    int value2 = apArg1->m_firstFree;
+    Object2* sub = (Object2*)((uint8_t*)apArg1->m_elements_m_data + ((((unsigned __int64)(unsigned short)value2) * 5) << 4));
+    apArg1->m_firstFree = sub->m8;
     hknpMaterial_ctor_2(sub, valueToCopy);
-    apArg2->m0 = value2;
+    apArg2->m_value = value2;
     return apArg2;
 }
 }   // namespace ns_hkFreeListArray_allocate_hknpMaterial
@@ -658,11 +658,11 @@ class hknpMaterial
 public:
     struct FreeListArrayOperations
     {
-        static bool isEmpty(const hknpMaterial& m) { return m.m_freeListMarker < 0.0f; }
+        static bool isEmpty(const hknpMaterial& m) { return m.m_maxContactImpulse < 0.0f; }
     };
     hkStringPtr m_name;
     char pad08[0x14];
-    float m_freeListMarker; // 0x1c (negative = free slot)
+    float m_maxContactImpulse; // 0x1c (negative = free slot)
     char pad20[0x30];
 };
 
@@ -721,7 +721,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x1414b2020  Havok/common/base/types/hkSignalSlots.hxx:120
 namespace ns_hkSignal1_hknpMaterialId_fire_hknpMaterialLibrary_2 {
-struct Arg { uint16_t v; };
+struct Arg { uint16_t m_value; };
 
 struct SignalSlot {
     union {
@@ -734,19 +734,19 @@ struct SignalSlot {
     virtual void Call(Arg arg) = 0;
 };
 
-struct Signal {
-    uintptr_t slots;
+struct hkSignal1_hknpMaterialId {
+    uintptr_t m_slots;
 
     void Fire(Arg arg);
 };
 
 // Fires a Havok signal, invoking active slots and unlinking/deleting marked ones.
 // src: PC_PDB_2019 0x1414b2020
-void Signal::Fire(Arg p0) {
-    slots &= ~2ull;
-    slots |= 1ull;
-    uintptr_t* prev = &slots;
-    SignalSlot* cur = reinterpret_cast<SignalSlot*>(slots & ~3ull);
+void hkSignal1_hknpMaterialId::Fire(Arg p0) {
+    m_slots &= ~2ull;
+    m_slots |= 1ull;
+    uintptr_t* prev = &m_slots;
+    SignalSlot* cur = reinterpret_cast<SignalSlot*>(m_slots & ~3ull);
     while (cur) {
         SignalSlot* next = reinterpret_cast<SignalSlot*>(cur->next & ~3ull);
         if (cur->flags & 3) {
@@ -763,7 +763,7 @@ void Signal::Fire(Arg p0) {
         }
         cur = next;
     }
-    slots &= ~3ull;
+    m_slots &= ~3ull;
 }
 }   // namespace ns_hkSignal1_hknpMaterialId_fire_hknpMaterialLibrary_2
 
@@ -835,8 +835,8 @@ namespace ns_hkFreeListArray_release_hknpMaterial {
 
 struct hknpMaterial
 {
-    hkStringPtr m0;
-    uint32_t m_nextFree;
+    hkStringPtr m_name;
+    uint32_t m_isExclusive;
     uint8_t pad0c[0x10];
     float m_maxContactImpulse;
     uint8_t pad20[0x2c];
@@ -869,11 +869,11 @@ extern "C" void hknpMaterial_ctor(hknpMaterial* material);
 void hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial_FreeListArrayOperations>::release(hknpMaterialId index)
 {
     hknpMaterial* element = &this->m_elements[index.m_value].m_value;
-    hkStringPtr_dtor(&element->m0);
+    hkStringPtr_dtor(&element->m_name);
     int previous = this->m_firstFree;
     if (element != 0)
         hknpMaterial_ctor(element);
-    element->m_nextFree = previous;
+    element->m_isExclusive = previous;
     element->m_maxContactImpulse = -1.0f;
     this->m_firstFree = index.m_value;
 }
@@ -884,20 +884,20 @@ namespace ns_hkArray_reserveExactly_hknpMaterial {
 struct HashSlot;
 struct HashTable;
 
-struct FormatContext
+struct hkArray_hkFreeListArrayElement_hknpMaterial
 {
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t unk08;
-    uint32_t flags;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-void* hkArray_reserveExactly_hknpMaterial(FormatContext* context, int* result, uint32_t size)
+void* hkArray_reserveExactly_hknpMaterial(hkArray_hkFreeListArrayElement_hknpMaterial* context, int* result, uint32_t size)
 {
-    int value = (int)(context->flags & 0x3fffffff);
+    int value = (int)(context->m_capacityAndFlags & 0x3fffffff);
     if (value < (int)size)
     {
         hkArrayUtil_reserve((HashSlot*)result, (void*)&hkContainerHeapAllocator_s_alloc, (HashTable*)context, size, 0x50);

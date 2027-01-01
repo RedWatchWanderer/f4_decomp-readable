@@ -64,25 +64,25 @@ extern void* (__stdcall *imp_FindFirstFileA)(const char* name, void* data);
 extern unsigned long (__stdcall *imp_GetLastError)();
 
 
-struct PathBuffer
+struct BSStaticStringT_260
 {
     char scratch[0x108];
-    const char* str;
+    const char* pString;
     int length;
 };
 
 uint32_t BSTranslateFileError_ulong(uint32_t winError);
-void FilePathUtilities_Join(const char* name, const char* pattern, PathBuffer* out);
+void FilePathUtilities_Join(const char* name, const char* pattern, BSStaticStringT_260* out);
 
 struct BSSystemDir
 {
-    char path[0x104];
+    char DirPath_[0x104];
     char pad104[4];
     void* Handle_;
-    char findData[0x140];
+    char FindData_[0x140];
     uint8_t bFirstFile;
     char pad251[3];
-    volatile uint32_t error;
+    volatile uint32_t eLastError;
 
     uint32_t BSSystemDir_DoOpen(const char* name);
 };
@@ -93,19 +93,19 @@ uint32_t BSSystemDir::BSSystemDir_DoOpen(const char* apcPath)
     bFirstFile = 1;
     if (!apcPath)
     {
-        error = 4;
-        return error;
+        eLastError = 4;
+        return eLastError;
     }
     uint32_t result = 0;
-    PathBuffer joinedPath;
-    joinedPath.str = 0;
+    BSStaticStringT_260 joinedPath;
+    joinedPath.pString = 0;
     joinedPath.length = 0;
     FilePathUtilities_Join(apcPath, "*", &joinedPath);
-    imp_strcpy_s(path, 0x104, joinedPath.str ? joinedPath.str : "");
-    Handle_ = imp_FindFirstFileA(path, findData);
+    imp_strcpy_s(DirPath_, 0x104, joinedPath.pString ? joinedPath.pString : "");
+    Handle_ = imp_FindFirstFileA(DirPath_, FindData_);
     if (Handle_ == (void*)-1)
         result = BSTranslateFileError_ulong(imp_GetLastError());
-    error = result;
+    eLastError = result;
     return result;
 }
 }   // namespace ns_BSSystemDir_DoOpen
@@ -115,18 +115,18 @@ extern "C" __declspec(dllimport) int __stdcall FindClose(void* find);
 
 struct Finder {
     char unk000[0x108];
-    void* handle;       // 108
+    void* Handle_;       // 108
     char unk110[0x144];
-    int result;         // 254
+    int eLastError;         // 254
 };
 
 // src: Windows import (FindClose); closes the search handle when valid and returns the last result. Name unknown.
 int BSSystemDir_DoClose(Finder* finder)
 {
-    if (finder->handle != (void*)-1) {
-        FindClose(finder->handle);
+    if (finder->Handle_ != (void*)-1) {
+        FindClose(finder->Handle_);
     }
-    return finder->result;
+    return finder->eLastError;
 }
 
 // @f4 0x141b56d10

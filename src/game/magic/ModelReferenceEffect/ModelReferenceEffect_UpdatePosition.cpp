@@ -167,7 +167,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;

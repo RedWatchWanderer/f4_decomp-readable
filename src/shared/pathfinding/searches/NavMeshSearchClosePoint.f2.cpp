@@ -22,10 +22,10 @@ namespace ns_NavMeshSearchClosePoint_SetNodeData {
 // src: PC_PDB_2019 (BSFastNavmeshTriLocation: the navmesh, the triangle and the point on it)
 struct BSFastNavmeshTriLocation
 {
-    BSNavmesh* pNavmesh;            // 0x00
+    BSNavmesh* pNavMesh;            // 0x00
     unsigned short usTriangle; // 0x08
     char cData0A[6];
-    NiPoint3 kLocation;        // 0x10
+    NiPoint3 Location;        // 0x10
 };
 
 
@@ -33,7 +33,7 @@ struct BSFastNavmeshTriLocation
 struct BSNavmeshTriangle
 {
     char cData00[0x14];
-    unsigned char ucFlags;     // 0x14
+    unsigned char ucTraversalFlags;     // 0x14
 };
 
 // src: PC_PDB_2019 (AStarNode<Location, Edge>: the node's score at 0x04 and its location at 0x08)
@@ -57,10 +57,10 @@ public:
     void SetNodeData(AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>* apNode, const BSFastNavmeshTriLocation& arLocation, const BSNavmeshTriangle* apTriangle) const;
 
     char cData000[0x168];
-    PathingRequestClosePoint* pSettings;   // 0x168
+    PathingRequestClosePoint* spCurrentRequest;   // 0x168
     char cData170[0x3C];
-    NiPoint3 kTarget;                   // 0x1AC
-    float fRadius;                      // 0x1B8
+    NiPoint3 AvoidNodeCenter;                   // 0x1AC
+    float fDistanceUpperBound;                      // 0x1B8
 };
 
 // The node's score: how far inside the search radius its point lies, scaled down on a preferred triangle and kept
@@ -68,18 +68,18 @@ public:
 // src: PC_PDB_2019 0x140781020
 void NavMeshSearchClosePoint::SetNodeData(AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>* apNode, const BSFastNavmeshTriLocation& arTriLocation, const BSNavmeshTriangle* apTriangle) const
 {
-    apNode->kLocation.pNavmesh = arTriLocation.pNavmesh;
+    apNode->kLocation.pNavMesh = arTriLocation.pNavMesh;
     apNode->kLocation.usTriangle = arTriLocation.usTriangle;
-    apNode->kLocation.kLocation = arTriLocation.kLocation;
-    const bool bMarked = ((apTriangle->ucFlags >> 1) & 1) != 0;
-    const bool bPreferHere = pSettings->bPreferredTrisOnly && bMarked;
-    const bool bPreferOther = pSettings->NonPreferredTrisOnly && !bMarked;
+    apNode->kLocation.Location = arTriLocation.Location;
+    const bool bMarked = ((apTriangle->ucTraversalFlags >> 1) & 1) != 0;
+    const bool bPreferHere = spCurrentRequest->bPreferredTrisOnly && bMarked;
+    const bool bPreferOther = spCurrentRequest->NonPreferredTrisOnly && !bMarked;
     const float fScale = (bPreferHere || bPreferOther) ? fPreferredTriangleMultiplierSC_uValue_str : 1.0f;
-    NiPoint3 avoidVector = arTriLocation.kLocation;
-    avoidVector -= kTarget;
+    NiPoint3 avoidVector = arTriLocation.Location;
+    avoidVector -= AvoidNodeCenter;
     const float fDistance = avoidVector.Length();
-    const float fCost = (fRadius - fDistance) * fScale;
-    apNode->fCost = fCost > fRadius ? fRadius : (fCost < 0.0f ? 0.0f : fCost);
+    const float fCost = (fDistanceUpperBound - fDistance) * fScale;
+    apNode->fCost = fCost > fDistanceUpperBound ? fDistanceUpperBound : (fCost < 0.0f ? 0.0f : fCost);
 }
 }   // namespace ns_NavMeshSearchClosePoint_SetNodeData
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -100,10 +100,10 @@ public:
 };
 struct BSNavmeshTriangle {
   unsigned short Vertices[3], Triangles[3];
-  float height;
-  unsigned flags;
-  unsigned char traversalFlags;
-  bool isWater() const { return (traversalFlags & 2) != 0; }
+  float fHeight;
+  unsigned TriangleFlags;
+  unsigned char ucTraversalFlags;
+  bool isWater() const { return (ucTraversalFlags & 2) != 0; }
 };
 class BSNavmesh {
 public:
@@ -120,15 +120,15 @@ struct BSFastNavmeshTriHandle {
       : mesh(other.mesh), triangle(other.triangle) {}
 };
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
-  NiPoint3 position;
+  NiPoint3 Location;
   BSFastNavmeshTriLocation(const BSFastNavmeshTriHandle &tri,
                            const NiPoint3 &pt)
-      : BSFastNavmeshTriHandle(tri), position(pt) {}
+      : BSFastNavmeshTriHandle(tri), Location(pt) {}
 };
 template <class Data, class Link> class AStarNode {
 public:
-  float cost, heuristic;
-  Data nodeData;
+  float fCost, fHeuristic;
+  Data NodeData;
 };
 typedef AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> Node;
 
@@ -151,29 +151,29 @@ public:
 class PathingRequestClosePoint {
 public:
   char base[16];
-  BSPathingLocation start;
+  BSPathingLocation Start_Location;
   char startData[0x18];
-  BSPathingLocation destination;
+  BSPathingLocation Goal_Location;
   char destData[0x10];
-  BSPathingAvoidNodeArray *spAvoidNodes;
+  BSPathingAvoidNodeArray *Restrictions_spAvoidNodeArray;
   char traversalData[0x20];
-  float radius;
+  float ActorAttributes_fRadius;
   char actorData[0x18];
-  unsigned char traversalFlags;
+  unsigned char ActorAttributes_ucTraversalFlags;
   char requestData[0x148 - 0xdd];
-  NiPoint3 origin;
+  NiPoint3 MinDistLoc_Location;
   char settings[0x172 - 0x154];
-  unsigned char flags;
+  unsigned char MinDistLoc_uiFlags;
   char options[5];
   float fMinDistance, fMaxDistance;
-  bool waterOnly, landOnly, randomPoint, foundGoal;
-  bool ignoresMinimum() const { return (flags & 2) > 0; }
+  bool bPreferredTrisOnly, NonPreferredTrisOnly, bStochastic, bSucceeded;
+  bool ignoresMinimum() const { return (MinDistLoc_uiFlags & 2) > 0; }
   bool ValidateGoal(const BSPathingLocation &,
                     const BSPathingLocation &) throw();
   void setGoal(const BSPathingLocation &goal) {
-    unsigned char data = destination.uiClientData;
-    destination = goal;
-    destination.uiClientData = data;
+    unsigned char data = Goal_Location.uiClientData;
+    Goal_Location = goal;
+    Goal_Location.uiClientData = data;
   }
 };
 class BSPathing {
@@ -198,12 +198,12 @@ public:
 bool NavMeshSearchClosePoint::IsGoalNode(const Node *apNode) {
   bool success = false;
   PathingRequestClosePoint &request = *spCurrentRequest;
-  if (request.randomPoint) {
+  if (request.bStochastic) {
     const BSNavmeshTriangle &tri =
-        apNode->nodeData.mesh->Triangles[apNode->nodeData.triangle];
-    if ((!request.waterOnly && !request.landOnly) ||
-        request.waterOnly == tri.isWater()) {
-      float zdiff = apNode->nodeData.position.z - request.start.Location.z;
+        apNode->NodeData.mesh->Triangles[apNode->NodeData.triangle];
+    if ((!request.bPreferredTrisOnly && !request.NonPreferredTrisOnly) ||
+        request.bPreferredTrisOnly == tri.isWater()) {
+      float zdiff = apNode->NodeData.Location.z - request.Start_Location.Location.z;
       if ((zdiff >= 0.0f && zdiff <= 180.0f) || (zdiff < 0.0f && -zdiff <= 64.0f)) {
         float maxDist = request.fMaxDistance;
         float minDist = request.fMinDistance < maxDist * .5f
@@ -211,45 +211,45 @@ bool NavMeshSearchClosePoint::IsGoalNode(const Node *apNode) {
                             : maxDist * .5f;
         maxDist *= maxDist;
         minDist *= minDist;
-        const NiPoint3 &a = apNode->nodeData.mesh->Vertices[tri.Vertices[0]];
-        const NiPoint3 &b = apNode->nodeData.mesh->Vertices[tri.Vertices[1]];
-        const NiPoint3 &c = apNode->nodeData.mesh->Vertices[tri.Vertices[2]];
+        const NiPoint3 &a = apNode->NodeData.mesh->Vertices[tri.Vertices[0]];
+        const NiPoint3 &b = apNode->NodeData.mesh->Vertices[tri.Vertices[1]];
+        const NiPoint3 &c = apNode->NodeData.mesh->Vertices[tri.Vertices[2]];
         unsigned tries = 0;
         if (request.ignoresMinimum())
           tries = 20;
         else {
-          if (request.origin.distanceSquared2D(apNode->nodeData.position) >=
+          if (request.MinDistLoc_Location.distanceSquared2D(apNode->NodeData.Location) >=
               minDist)
             tries += 10;
-          if (request.origin.distanceSquared2D(a) >= minDist)
+          if (request.MinDistLoc_Location.distanceSquared2D(a) >= minDist)
             tries += 10;
-          if (request.origin.distanceSquared2D(b) >= minDist)
+          if (request.MinDistLoc_Location.distanceSquared2D(b) >= minDist)
             tries += 10;
-          if (request.origin.distanceSquared2D(c) >= minDist)
+          if (request.MinDistLoc_Location.distanceSquared2D(c) >= minDist)
             tries += 10;
         }
         for (unsigned i = 0; i < tries; ++i) {
           NiPoint3 goalPt;
           BSNavmeshMath::RandomPointOnTriangle(a, b, c, goalPt);
-          if (!(request.start.Location.distanceSquared2D(goalPt) <= maxDist))
+          if (!(request.Start_Location.Location.distanceSquared2D(goalPt) <= maxDist))
             continue;
           bool valid = true;
           if (!request.ignoresMinimum())
-            valid = request.origin.distanceSquared2D(goalPt) >= minDist;
+            valid = request.MinDistLoc_Location.distanceSquared2D(goalPt) >= minDist;
           if (valid) {
             BSPathingLocation TempLoc(goalPt,
-                                      apNode->nodeData.mesh->QNavmeshInfo());
-            if (BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->CheckSphere(TempLoc, spCurrentRequest->radius,
-                                           spCurrentRequest->traversalFlags) &&
-                spCurrentRequest->ValidateGoal(spCurrentRequest->start,
+                                      apNode->NodeData.mesh->QNavmeshInfo());
+            if (BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->CheckSphere(TempLoc, spCurrentRequest->ActorAttributes_fRadius,
+                                           spCurrentRequest->ActorAttributes_ucTraversalFlags) &&
+                spCurrentRequest->ValidateGoal(spCurrentRequest->Start_Location,
                                                TempLoc) &&
-                (!spCurrentRequest->spAvoidNodes ||
-                 spCurrentRequest->spAvoidNodes->GetCostForPoint(goalPt) <=
+                (!spCurrentRequest->Restrictions_spAvoidNodeArray ||
+                 spCurrentRequest->Restrictions_spAvoidNodeArray->GetCostForPoint(goalPt) <=
                      0.0f)) {
-              BSFastNavmeshTriLocation goalTriLoc(apNode->nodeData, goalPt);
+              BSFastNavmeshTriLocation goalTriLoc(apNode->NodeData, goalPt);
               BSPathingLocation goal(goalTriLoc);
               spCurrentRequest->setGoal(goal);
-              spCurrentRequest->foundGoal = true;
+              spCurrentRequest->bSucceeded = true;
               success = true;
               break;
             }
@@ -258,25 +258,25 @@ bool NavMeshSearchClosePoint::IsGoalNode(const Node *apNode) {
       }
     }
   } else {
-    if (request.waterOnly) {
-      if (!apNode->nodeData.mesh->Triangles[apNode->nodeData.triangle]
+    if (request.bPreferredTrisOnly) {
+      if (!apNode->NodeData.mesh->Triangles[apNode->NodeData.triangle]
                .isWater())
         return false;
-    } else if (request.landOnly &&
-               apNode->nodeData.mesh->Triangles[apNode->nodeData.triangle]
+    } else if (request.NonPreferredTrisOnly &&
+               apNode->NodeData.mesh->Triangles[apNode->NodeData.triangle]
                    .isWater())
       return false;
     bool validGoal = false;
-    if (sqrtf(request.start.Location.distanceSquared2D(
-            apNode->nodeData.position)) >= fMinDistance) {
-      BSPathingLocation TempLoc(apNode->nodeData.position,
-                                apNode->nodeData.mesh->QNavmeshInfo());
-      if (BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->CheckSphere(TempLoc, spCurrentRequest->radius,
-                                     spCurrentRequest->traversalFlags)) {
+    if (sqrtf(request.Start_Location.Location.distanceSquared2D(
+            apNode->NodeData.Location)) >= fMinDistance) {
+      BSPathingLocation TempLoc(apNode->NodeData.Location,
+                                apNode->NodeData.mesh->QNavmeshInfo());
+      if (BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->CheckSphere(TempLoc, spCurrentRequest->ActorAttributes_fRadius,
+                                     spCurrentRequest->ActorAttributes_ucTraversalFlags)) {
         float cost = 0.0f;
-        if (spCurrentRequest->spAvoidNodes)
-          cost = spCurrentRequest->spAvoidNodes->GetCostForPoint(
-              apNode->nodeData.position);
+        if (spCurrentRequest->Restrictions_spAvoidNodeArray)
+          cost = spCurrentRequest->Restrictions_spAvoidNodeArray->GetCostForPoint(
+              apNode->NodeData.Location);
         validGoal = cost <= 0.0f;
       }
     }
@@ -345,107 +345,107 @@ int AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeH
 
 // @f4 0x140784410  bspathfinding/astarsearch.h:521
 namespace ns_AStarSearch_BuildPathStep_BSFastNavmeshTriLocation {
-struct Node {
-    float f00;
-    float f04;
+struct AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
+    float fCost;
+    float fHeuristic;
     uint8_t pad08[0x40];
-    Node* parent;
-    Node** prev;
-    Node* next;
+    AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle* pParentAStarNode;
+    AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle** ppPrevNode;
+    AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle* pNextNode;
 };
 
-struct SmallArray {
+struct BSTSmallArray {
     uint32_t capacityFlags;
     uint32_t pad04;
     union {
-        Node** heapData;
-        Node* inlineData[3];
+        AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle** heapData;
+        AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle* inlineData[3];
     };
-    uint32_t size;
+    uint32_t iSize;
 
-    Node** Data() {
+    AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle** Data() {
         return (capacityFlags & 0x80000000u) ? inlineData : heapData;
     }
     void Clear() {
         if (Data()) {
-            size = 0;
+            iSize = 0;
         }
     }
 };
 
-struct SearchCtx {
+struct AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3 {
     virtual void V0() = 0;
-    virtual void GetNeighbors(Node* n, SmallArray* out) = 0;
-    virtual bool IsGoal(Node* n) = 0;
+    virtual void GetNeighbors(AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle* n, BSTSmallArray* out) = 0;
+    virtual bool IsGoal(AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle* n) = 0;
 
     uint8_t pad08[0x60];
     uint8_t bucketState68[8];
-    Node* buckets[20];
-    Node* bestNode;
-    Node* curNode;
+    AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle* SearchQueue_Buckets[20];
+    AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle* pBestNodeSoFar;
+    AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle* pLastSearchedNode;
     uint8_t pad120[0x18];
-    SmallArray arr;
+    BSTSmallArray ConnectedNodes;
 
     bool AdvanceSearch();
 };
 
-extern "C" void AStarQueue_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_AddNode(void* ctx, Node* n);
+extern "C" void AStarQueue_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_AddNode(void* ctx, AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle* n);
 
 // Advances one search step over neighbors and selects the next open node.
 // src: reasoned name
-bool SearchCtx::AdvanceSearch() {
-    if (IsGoal(curNode)) {
-        bestNode = curNode;
-        curNode = 0;
+bool AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3::AdvanceSearch() {
+    if (IsGoal(pLastSearchedNode)) {
+        pBestNodeSoFar = pLastSearchedNode;
+        pLastSearchedNode = 0;
         return true;
     }
-    arr.Clear();
-    GetNeighbors(curNode, &arr);
-    for (uint32_t i = 0; i < arr.size; ++i) {
-        Node* n = arr.Data()[i];
-        float f0 = n->f00;
-        float f1 = n->f04;
-        if (n->prev) {
-            *n->prev = n->next;
+    ConnectedNodes.Clear();
+    GetNeighbors(pLastSearchedNode, &ConnectedNodes);
+    for (uint32_t i = 0; i < ConnectedNodes.iSize; ++i) {
+        AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle* n = ConnectedNodes.Data()[i];
+        float f0 = n->fCost;
+        float f1 = n->fHeuristic;
+        if (n->ppPrevNode) {
+            *n->ppPrevNode = n->pNextNode;
         }
-        if (n->next) {
-            n->next->prev = n->prev;
+        if (n->pNextNode) {
+            n->pNextNode->ppPrevNode = n->ppPrevNode;
         }
-        n->prev = 0;
-        n->next = 0;
-        Node* cur = curNode;
-        if (cur->f00 > f0) {
-            n->f00 = cur->f00;
+        n->ppPrevNode = 0;
+        n->pNextNode = 0;
+        AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle* cur = pLastSearchedNode;
+        if (cur->fCost > f0) {
+            n->fCost = cur->fCost;
         }
-        cur = curNode;
-        if (cur->parent == n) {
-            curNode = 0;
+        cur = pLastSearchedNode;
+        if (cur->pParentAStarNode == n) {
+            pLastSearchedNode = 0;
             break;
         }
-        n->parent = cur;
+        n->pParentAStarNode = cur;
         AStarQueue_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_AddNode(bucketState68, n);
-        if (f1 < bestNode->f04) {
-            bestNode = n;
+        if (f1 < pBestNodeSoFar->fHeuristic) {
+            pBestNodeSoFar = n;
         }
     }
-    Node* next = 0;
+    AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle* next = 0;
     uint32_t i = 0;
-    Node** b = buckets;
+    AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle** b = SearchQueue_Buckets;
     for (; i < 20; ++i, ++b) {
         if (*b) {
             next = *b;
-            if (next->next) {
-                next->next->prev = b;
-                *b = (*b)->next;
+            if (next->pNextNode) {
+                next->pNextNode->ppPrevNode = b;
+                *b = (*b)->pNextNode;
             } else {
                 *b = 0;
             }
-            next->prev = 0;
-            next->next = 0;
+            next->ppPrevNode = 0;
+            next->pNextNode = 0;
             break;
         }
     }
-    curNode = next;
+    pLastSearchedNode = next;
     return false;
 }
 }   // namespace ns_AStarSearch_BuildPathStep_BSFastNavmeshTriLocation

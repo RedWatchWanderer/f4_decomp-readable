@@ -46,9 +46,9 @@ extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 
 struct Entry {
-  const BGSAttachParentArray *key;
-  ParentGroups *value;
-  Entry *next;
+  const BGSAttachParentArray *Key;
+  ParentGroups *Value;
+  Entry *pNext;
 };
 extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
 extern bool BSTScatterTableKernel_SetAt_BGSAttachParentArray(void *, Entry *, unsigned,
@@ -78,9 +78,9 @@ struct ParentTable {
     Entry *found = 0;
     if (entries) {
       Entry *e = entries + (hash & (capacity - 1));
-      if (e && e->next) {
-        while (e && e->key != key) {
-          e = e->next;
+      if (e && e->pNext) {
+        while (e && e->Key != key) {
+          e = e->pNext;
           if (!e)
             break;
           if (e == sentinel) {
@@ -93,7 +93,7 @@ struct ParentTable {
     }
     bool exists = found != 0;
     if (exists)
-      value = found->value;
+      value = found->Value;
     return exists;
   }
   void resetFreeSlots() {
@@ -141,25 +141,25 @@ void BGSAttachParentArray::SetParentGroupNumber(BGSKeyword *apParent,
       unsigned hash = ParentTable::Hash(this);
       if (table.entries) {
         Entry *cursor = table.entries + (hash & (table.capacity - 1));
-        if (cursor->next) {
+        if (cursor->pNext) {
           Entry *previous = 0;
           do {
-            if (cursor->key == this) {
-              Entry *next = cursor->next;
+            if (cursor->Key == this) {
+              Entry *next = cursor->pNext;
               if (next == table.sentinel) {
                 if (previous)
-                  previous->next = table.sentinel;
-                cursor->next = 0;
+                  previous->pNext = table.sentinel;
+                cursor->pNext = 0;
               } else {
-                cursor->next = 0;
+                cursor->pNext = 0;
                 memcpy_s(cursor, sizeof(*cursor), next, sizeof(*next));
-                next->next = 0;
+                next->pNext = 0;
               }
               ++table.availability.freeCount;
               break;
             }
             previous = cursor;
-            cursor = cursor->next;
+            cursor = cursor->pNext;
           } while (cursor != table.sentinel);
         }
       }
@@ -169,9 +169,9 @@ void BGSAttachParentArray::SetParentGroupNumber(BGSKeyword *apParent,
           Entry *e = table.entries;
           unsigned left = table.capacity;
           while (left--) {
-            if (e->next) {
-              BSTScatterTableKernel_NoOpFunctor_BGSAttachParentArray_BGSKeyword(e->key, e->value);
-              e->next = 0;
+            if (e->pNext) {
+              BSTScatterTableKernel_NoOpFunctor_BGSAttachParentArray_BGSKeyword(e->Key, e->Value);
+              e->pNext = 0;
             }
             ++e;
           }

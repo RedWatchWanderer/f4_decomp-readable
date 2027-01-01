@@ -79,26 +79,26 @@ namespace BSResource
             long lOld;
             do
             {
-                lOld = flags;
-            } while (_InterlockedCompareExchange(&flags, lOld & ~0xE, lOld) != lOld);
+                lOld = uiFlags;
+            } while (_InterlockedCompareExchange(&uiFlags, lOld & ~0xE, lOld) != lOld);
             UnknownVirtual10();
         }
 
         void DecRef()
         {
-            long observed = flags;
+            long observed = uiFlags;
             long previous, next;
             do {
                 previous = observed;
                 next = previous - 0x1000;
-                observed = _InterlockedCompareExchange(&flags, next, previous);
+                observed = _InterlockedCompareExchange(&uiFlags, next, previous);
             } while (observed != previous);
             if ((next & 0xfffff000) == 0)
                 delete this;
         }
 
         uint32_t uiTotalSize;   // name is a guess
-        long flags;
+        long uiFlags;
     };
 
     class Stream : public StreamBase {};
@@ -134,9 +134,9 @@ public:
     virtual ~BSResourceNiBinaryStream();
     unsigned int GetLine(char* apBuffer, unsigned int auiMaxLength, int aiDelimiter);
 
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-    uint64_t uiUnknown20;   // meaning unknown
+    uint64_t spStream;   // meaning unknown
+    uint64_t pBuffer;   // meaning unknown
+    uint64_t uiStreamPos;   // meaning unknown
     uint64_t uiUnknown28;   // meaning unknown
 };
 
@@ -148,7 +148,7 @@ public:
     void UnlockWrite();
 
     unsigned int uiWriterThread;          // name is a guess
-    volatile unsigned int uiLockCount;    // name is a guess
+    volatile unsigned int uiLock;    // name is a guess
 };
 
 template <class K, class V> struct BSTScatterTableDefaultKVStorage
@@ -423,19 +423,19 @@ struct ID
 };
 }
 
-struct SubgraphArenaPage
+struct BSTObjectArena_Page
 {
-    SubgraphIdentifier Items[32];
-    SubgraphArenaPage* pNext;
+    SubgraphIdentifier cBuffer[32];
+    BSTObjectArena_Page* pNext;
 };
 
 struct SubgraphArenaIterator
 {
     SubgraphIdentifier* pCur;
-    SubgraphArenaPage* pPage;
+    BSTObjectArena_Page* pPage;
 
     SubgraphArenaIterator() {}
-    SubgraphArenaIterator(SubgraphIdentifier* apCur, SubgraphArenaPage* apPage)
+    SubgraphArenaIterator(SubgraphIdentifier* apCur, BSTObjectArena_Page* apPage)
         : pCur(apCur), pPage(apPage)
     {
     }
@@ -478,9 +478,9 @@ struct BSAutoWriteLock
 
 struct SubgraphArena
 {
-    SubgraphArenaPage* pHead;
+    BSTObjectArena_Page* pHead;
     SubgraphArena* pSelf;
-    SubgraphArenaPage* pTail;
+    BSTObjectArena_Page* pTail;
     uint64_t uiPageCount;
     SubgraphIdentifier* pEnd;
     SubgraphIdentifier* pBegin;
@@ -508,7 +508,7 @@ struct SubgraphArena
         if (pTail != nullptr && pEnd >= reinterpret_cast<SubgraphIdentifier*>(&pTail->pNext))
         {
             if (pTail->pNext != nullptr)
-                pResult = pTail->pNext->Items;
+                pResult = pTail->pNext->cBuffer;
         }
         return SubgraphArenaIterator(pResult, nullptr);
     }
@@ -556,11 +556,11 @@ struct AnimationClipDataSingleton
 
 struct ClipDataDirectoryFunctor
 {
-    void* pContext;
-    AnimationClipDataSingleton* pSingleton;
+    void* rignoreFile;
+    AnimationClipDataSingleton* __this;
 
     ClipDataDirectoryFunctor(void* apContext, AnimationClipDataSingleton* apSingleton)
-        : pContext(apContext), pSingleton(apSingleton)
+        : rignoreFile(apContext), __this(apSingleton)
     {
     }
 };
@@ -585,7 +585,7 @@ BSEventNotifyControl AnimationClipDataSingleton::ProcessEvent(
     // Q14: split the start iterator into its two components for page traversal.
     SubgraphArenaIterator start = animationOffsetSubgraphsWithFileA.begin();
     SubgraphIdentifier* cursor = start.pCur;
-    SubgraphArenaPage* page = start.pPage;
+    BSTObjectArena_Page* page = start.pPage;
     SubgraphIdentifier* end = animationOffsetSubgraphsWithFileA.end().pCur;
     if (cursor != end)
     {
@@ -595,9 +595,9 @@ BSEventNotifyControl AnimationClipDataSingleton::ProcessEvent(
         {
             map.SetAt(*cursor, pNullData);
             ++cursor;
-            if (cursor >= page->Items + 32) {
+            if (cursor >= page->cBuffer + 32) {
                 page = page->pNext;
-                if (page) cursor = page->Items;
+                if (page) cursor = page->cBuffer;
             }
         } while (cursor != end);
     }
@@ -776,9 +776,9 @@ class BoundAnimationData;
 class ClipGeneratorData
 {
 public:
-    BSFixedString animationName;   // 0x00
+    BSFixedString BoundAnimationName;   // 0x00
     unsigned char ucUnknown08[10];   // meaning unknown
-    bool bUseClipName;             // 0x12
+    bool Dynamic;             // 0x12
 };
 
 struct LoadedGraphData
@@ -857,8 +857,8 @@ bool AnimationClipDataSingleton::GetClipInformation(const SubgraphIdentifier& ar
             if (pGraphData->clipGenerators.GetAt(arClipNameC, pClipData) && pClipData)
             {
                 BSFixedString nameToQuery;
-                if (!pClipData->bUseClipName)
-                    pSubgraph->animationNames.GetAt(pClipData->animationName, nameToQuery);
+                if (!pClipData->Dynamic)
+                    pSubgraph->animationNames.GetAt(pClipData->BoundAnimationName, nameToQuery);
                 else
                     nameToQuery = arAnimationNameC;
 
@@ -905,20 +905,20 @@ namespace BSCRC32
 // src: PC_PDB_2019 (SubgraphIdentifier: the 8-byte identity of a behavior subgraph)
 struct SubgraphIdentifier
 {
-    bool operator==(const SubgraphIdentifier& arOther) const { return uiID == arOther.uiID; }
+    bool operator==(const SubgraphIdentifier& arOther) const { return ulIdentifier == arOther.ulIdentifier; }
 
-    unsigned __int64 uiID;   // 0x00
+    unsigned __int64 ulIdentifier;   // 0x00
 };
 
 
 // src: PC_PDB_2019 (BSTHashMap<SubgraphIdentifier, SubgraphClipData*>: its capacity at 0x0c, the end marker at 0x18, the entries at 0x28)
-class SubgraphClipDataMap
+class BSTHashMap
 {
 public:
     struct Entry
     {
-        SubgraphIdentifier kKey;    // 0x00
-        SubgraphClipData* pValue;   // 0x08
+        SubgraphIdentifier Key;    // 0x00
+        SubgraphClipData* Value;   // 0x08
         Entry* pNext;               // 0x10
     };
 
@@ -926,11 +926,11 @@ public:
     bool GetAt(const SubgraphIdentifier& arKey, SubgraphClipData*& arpValue) const
     {
         unsigned int uiHash;
-        BSCRC32::GenerateCRC(uiHash, arKey.uiID, 0);
+        BSCRC32::GenerateCRC(uiHash, arKey.ulIdentifier, 0);
         const Entry* pEntry = Find(arKey, uiHash);
         const bool bFound = pEntry != 0;
         if (bFound)
-            arpValue = pEntry->pValue;
+            arpValue = pEntry->Value;
         return bFound;
     }
 
@@ -938,31 +938,31 @@ private:
     const Entry* Find(const SubgraphIdentifier& arKey, unsigned int auiHash) const
     {
         const Entry* pFound = 0;
-        if (pEntries)
+        if (pTable)
         {
-            const Entry* pEntry = &pEntries[auiHash & (uiCapacity - 1)];
+            const Entry* pEntry = &pTable[auiHash & (uiSize - 1)];
             if (pEntry && pEntry->pNext)
             {
                 do
                 {
-                    if (pEntry->kKey == arKey)
+                    if (pEntry->Key == arKey)
                     {
                         pFound = pEntry;
                         break;
                     }
                     pEntry = pEntry->pNext;
-                } while (pEntry && pEntry != pEndMarker);
+                } while (pEntry && pEntry != pTerminator);
             }
         }
         return pFound;
     }
 
     char cData00[0x0c];
-    unsigned int uiCapacity;   // 0x0c
+    unsigned int uiSize;   // 0x0c
     char cData10[0x18 - 0x10];
-    Entry* pEndMarker;         // 0x18
+    Entry* pTerminator;         // 0x18
     char cData20[0x28 - 0x20];
-    Entry* pEntries;           // 0x28
+    Entry* pTable;           // 0x28
 };
 
 // src: PC_PDB_2019 (AnimationClipDataSingleton: the clip data by subgraph at 0x78, the lock at 0xa8)
@@ -972,17 +972,17 @@ public:
     bool ContainsSubgraphAndOffsetData(const SubgraphIdentifier& arIdentifier);
 
     char cData00[0x78];
-    SubgraphClipDataMap kSubgraphClipData;   // 0x78
-    BSReadWriteLock kLock;                   // 0xa8
+    BSTHashMap mSubgraphData;   // 0x78
+    BSReadWriteLock ClipDataSingletonLock;                   // 0xa8
 };
 
 // Whether clip data was recorded for the subgraph.
 // src: PC_PDB_2019 0x14160ed40
 bool AnimationClipDataSingleton::ContainsSubgraphAndOffsetData(const SubgraphIdentifier& arIdentifierC)
 {
-    BSAutoReadLock kAutoLock(&kLock);
+    BSAutoReadLock kAutoLock(&ClipDataSingletonLock);
     SubgraphClipData* pClipData;
-    return kSubgraphClipData.GetAt(arIdentifierC, pClipData) && pClipData;
+    return mSubgraphData.GetAt(arIdentifierC, pClipData) && pClipData;
 }
 }   // namespace ns_AnimationClipDataSingleton_ContainsSubgraphAndOffsetData
 
@@ -1120,7 +1120,7 @@ public:
             if (pEntry->key.pData == arKey.pData)
                 return pEntry;
             pEntry = pEntry->pNext;
-        } while (pEntry && pEntry != pSentinel);
+        } while (pEntry && pEntry != pTerminator);
         return 0;
 
     }
@@ -1128,7 +1128,7 @@ public:
     char pad00[0xc];
     uint32_t uiSize;
     char pad10[0x8];
-    Entry* pSentinel;
+    Entry* pTerminator;
     char pad20[0x8];
     Entry* pTable;
 };
@@ -1272,7 +1272,7 @@ public:
                         break;
                     }
                     pEntry = pEntry->pNext;
-                } while (pEntry && pEntry != pEnd);
+                } while (pEntry && pEntry != pTerminator);
             }
         }
         return pFound;
@@ -1301,8 +1301,8 @@ public:
     unsigned int uiPad08;          // 0x08
     unsigned int uiSize;           // 0x0c
     unsigned int uiFree;           // 0x10
-    unsigned int uiGood;           // 0x14
-    const entry_type* pEnd;        // 0x18
+    unsigned int uiLastFree;           // 0x14
+    const entry_type* pTerminator;        // 0x18
     unsigned __int64 pad20;        // 0x20
     entry_type* pEntries;          // 0x28
 };
@@ -1404,25 +1404,25 @@ public:
   const_iterator begin() const {
     Entry *pBegin = 0;
     Entry *pLast = 0;
-    if (pEntries) {
-      pBegin = pEntries;
-      pLast = pEntries + uiCapacity;
+    if (pTable) {
+      pBegin = pTable;
+      pLast = pTable + uiCapacity;
       while (IsEmpty(pBegin, pLast))
         ++pBegin;
     }
     return const_iterator(pBegin, pLast);
   }
   const_iterator end() const {
-    Entry *pLast = pEntries ? pEntries + uiCapacity : 0;
+    Entry *pLast = pTable ? pTable + uiCapacity : 0;
     return const_iterator(pLast, pLast);
   }
   char pad00[0xc];
   unsigned int uiCapacity;
   unsigned int uiFree;
-  unsigned int uiGood;
-  void *pSentinel;
-  void *pScrapHeap;
-  Entry *pEntries;
+  unsigned int uiLastFree;
+  void *pTerminator;
+  void *pThreadScrapHeap;
+  Entry *pTable;
 };
 
 struct ClipEvent {
@@ -1615,15 +1615,15 @@ struct Stream
     }
 };
 
-struct EntryPtr
+struct BSTSmartPointer_BSResource_Stream
 {
-    Stream* ptr;
+    Stream* pPtr;
 
-    EntryPtr() : ptr(0) {}
-    ~EntryPtr()
+    BSTSmartPointer_BSResource_Stream() : pPtr(0) {}
+    ~BSTSmartPointer_BSResource_Stream()
     {
-        if (ptr) {
-            ptr->DecRef();
+        if (pPtr) {
+            pPtr->DecRef();
         }
     }
 };
@@ -1657,33 +1657,33 @@ struct ID
 
 struct QueryData;
 
-struct Query;
-Query* BSResource_SDirectory2_GetReader(Query* query);
+struct BSTSmartPointer;
+BSTSmartPointer* BSResource_SDirectory2_GetReader(BSTSmartPointer* query);
 void BSResource_SDirectory2_HandlePolicy_ReleaseReader(QueryData* data);
 
-struct Query
+struct BSTSmartPointer
 {
-    QueryData* data;
+    QueryData* pPtr;
 
-    Query() { BSResource_SDirectory2_GetReader(this); }
-    ~Query() { BSResource_SDirectory2_HandlePolicy_ReleaseReader(data); }
+    BSTSmartPointer() { BSResource_SDirectory2_GetReader(this); }
+    ~BSTSmartPointer() { BSResource_SDirectory2_HandlePolicy_ReleaseReader(pPtr); }
 };
 
 
 void BSResource_SDirectory2_Goto(QueryData* data, ID* filter);
-bool BSResource_SDirectory2_Next_BSTSmartPointer(QueryData* data, ID* key, EntryPtr* entry);
-void AnimationClipDataSingleton_lambda_725dab73_operator_call(void* target, ID* key, EntryPtr* entry);
+bool BSResource_SDirectory2_Next_BSTSmartPointer(QueryData* data, ID* key, BSTSmartPointer_BSResource_Stream* entry);
+void AnimationClipDataSingleton_lambda_725dab73_operator_call(void* target, ID* key, BSTSmartPointer_BSResource_Stream* entry);
 
 uint32_t BSResource_EntryDBBase_DirectoryForEachStream_lambda_725dab73(void* self, uint32_t auiDirectoryID, void* arFunctor)
 {
     ID id;
-    EntryPtr spstream;
-    Query hr;
+    BSTSmartPointer_BSResource_Stream spstream;
+    BSTSmartPointer hr;
     uint32_t none = 1;
     ID filter(auiDirectoryID);
-    BSResource_SDirectory2_Goto(hr.data, &filter);
+    BSResource_SDirectory2_Goto(hr.pPtr, &filter);
 
-    while (BSResource_SDirectory2_Next_BSTSmartPointer(hr.data, &id, &spstream) && id.uiDir == auiDirectoryID) {
+    while (BSResource_SDirectory2_Next_BSTSmartPointer(hr.pPtr, &id, &spstream) && id.uiDir == auiDirectoryID) {
         AnimationClipDataSingleton_lambda_725dab73_operator_call(arFunctor, &id, &spstream);
         none = 0;
     }
@@ -1905,7 +1905,7 @@ class BSFixedString
 public:
     BSFixedString(const BSFixedString& a_rhs);
 
-    const char* data;
+    const char* pData;
 };
 
 struct NamedEntry

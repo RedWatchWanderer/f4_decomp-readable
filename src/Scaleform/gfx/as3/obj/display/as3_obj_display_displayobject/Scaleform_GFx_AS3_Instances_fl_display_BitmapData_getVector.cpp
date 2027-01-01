@@ -250,10 +250,10 @@ namespace Scaleform
                     class VectorUIntPixelProvider : public Render::DIPixelProvider
                     {
                     public:
-                        VectorUIntPixelProvider(fl_vec::Vector_uint& v) : DIPixelProvider(Scaleform_GFx_AS3_AS3Vectoruint_DIPixelProvider_vftable), Position(0), Vec(v) {}
+                        VectorUIntPixelProvider(fl_vec::Vector_uint& v) : DIPixelProvider(Scaleform_GFx_AS3_AS3Vectoruint_DIPixelProvider_vftable), Location(0), PixelVector(v) {}
 
-                        unsigned Position;
-                        fl_vec::Vector_uint& Vec;
+                        unsigned Location;
+                        fl_vec::Vector_uint& PixelVector;
                     };
                 }
 

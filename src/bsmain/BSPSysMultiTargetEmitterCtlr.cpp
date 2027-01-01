@@ -30,7 +30,7 @@ struct BSPSysMultiTargetEmitterCtlr
 struct Arg1
 {
 	char pad00[0x88];
-	unsigned short u88;
+	unsigned short usMaxFullEmitters;
 };
 
 void NiPSysEmitterCtlr_CopyMembers();
@@ -39,7 +39,7 @@ void BSPSysMultiTargetEmitterCtlr::CopyMembers(Arg1* pDest)
 {
 	NiPSysEmitterCtlr_CopyMembers();
 	unsigned short u882 = usMaxFullEmitters;
-	pDest->u88 = (unsigned short)u882;
+	pDest->usMaxFullEmitters = (unsigned short)u882;
 }
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_CopyMembers
 
@@ -55,29 +55,29 @@ public:
     virtual size_t DoRead(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
 struct PairStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    PairBinaryStream* m_pkIstr;   // 398
+    PairBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->DoRead(&value, sizeof(T));
+    PairBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->DoRead(&value, sizeof(T));
 }
 
 template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    PairBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
 void* NiStream_ResolveLinkID(PairStream& stream);  // NiStream::ReadLinkID
@@ -91,17 +91,17 @@ struct MultiTargetEmitterCtlrLoadView {
     void* unk20;
     void* unk28;
     void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
+    void* m_pkTarget;
+    void* m_spNext;
+    void* m_spInterpolator;
+    void* m_kModifierName;
+    void* m_pkModifier;
+    void* m_spEmitterActiveInterpolator;
+    void* m_pkLastBirthRateInterpolator;
     void* unk70;
     void* unk78;
-    void* masterLink;       // 80 (a link ID until links are resolved)
-    uint16_t maxEmitters;   // 88
+    void* pMasterParticleSystem;       // 80 (a link ID until links are resolved)
+    uint16_t usMaxFullEmitters;   // 88
 };
 
 void NiPSysEmitterCtlr_LoadBinary(MultiTargetEmitterCtlrLoadView* controller, PairStream& stream);  // NiPSysEmitterCtlr::LoadBinary
@@ -111,11 +111,11 @@ void NiPSysEmitterCtlr_LoadBinary(MultiTargetEmitterCtlrLoadView* controller, Pa
 void LoadBinary(MultiTargetEmitterCtlrLoadView* controller, PairStream& kStream)
 {
     NiPSysEmitterCtlr_LoadBinary(controller, kStream);
-    PairLoadBinary(kStream, controller->maxEmitters);
-    if (controller->maxEmitters < 1) {
-        controller->maxEmitters = 1;
+    PairLoadBinary(kStream, controller->usMaxFullEmitters);
+    if (controller->usMaxFullEmitters < 1) {
+        controller->usMaxFullEmitters = 1;
     }
-    controller->masterLink = NiStream_ResolveLinkID(kStream);
+    controller->pMasterParticleSystem = NiStream_ResolveLinkID(kStream);
 }
 
 // @f4 0x141ce52a0  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:355
@@ -144,7 +144,7 @@ void NiPSysEmitterCtlr_SaveBinary(void* a1, void* a2);
 
 struct TgtCtlrArg {
     char pad0[0x80];
-    void* field_80;
+    void* pMasterParticleSystem;
     char field_88[8];
 };
 
@@ -156,7 +156,7 @@ struct EmitterNode {
     virtual void v4() = 0;
     virtual void v5() = 0;
     virtual __int64 v6(void* p, int n) = 0;
-    __int64 field_8;
+    __int64 m_uiAbsoluteCurrentPos;
 };
 
 struct MultiTargetCtlr {
@@ -173,16 +173,16 @@ struct MultiTargetCtlr {
     virtual void w10() = 0;
     virtual void SaveLinkID(void* a) = 0;
     char pad[0x398];
-    EmitterNode* field_3a0;
+    EmitterNode* m_pkOstr;
 };
 
 void BSPSysMultiTargetEmitterCtlr_SaveBinary(TgtCtlrArg* self, MultiTargetCtlr* kStream)
 {
     NiPSysEmitterCtlr_SaveBinary(self, kStream);
-    EmitterNode* node = kStream->field_3a0;
+    EmitterNode* node = kStream->m_pkOstr;
     __int64 r = node->v6(&self->field_88, 2);
-    node->field_8 += r;
-    kStream->SaveLinkID(self->field_80);
+    node->m_uiAbsoluteCurrentPos += r;
+    kStream->SaveLinkID(self->pMasterParticleSystem);
 }
 
 // @f4 0x141ce5340  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:380
@@ -206,13 +206,13 @@ class BSPSysMultiTargetEmitterCtlr : public NiPSysEmitterCtlr
 public:
     bool BSPSysMultiTargetEmitterCtlr_IsEqual(BSPSysMultiTargetEmitterCtlr* a_other);
 
-    BSMasterParticleSystem* targets;
-    unsigned short targetCount;
+    BSMasterParticleSystem* pMasterParticleSystem;
+    unsigned short usMaxFullEmitters;
 };
 
 bool BSPSysMultiTargetEmitterCtlr::BSPSysMultiTargetEmitterCtlr_IsEqual(BSPSysMultiTargetEmitterCtlr* pkObject)
 {
-    if (NiPSysEmitterCtlr_IsEqual(pkObject) && targets == pkObject->targets && targetCount == pkObject->targetCount) {
+    if (NiPSysEmitterCtlr_IsEqual(pkObject) && pMasterParticleSystem == pkObject->pMasterParticleSystem && usMaxFullEmitters == pkObject->usMaxFullEmitters) {
         return true;
     }
     return false;
@@ -221,25 +221,25 @@ bool BSPSysMultiTargetEmitterCtlr::BSPSysMultiTargetEmitterCtlr_IsEqual(BSPSysMu
 
 // @f4 0x141ce5460  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:34
 namespace ns_BSPSysMultiTargetEmitterCtlr_ctor_char {
-struct Object;
+struct BSPSysMultiTargetEmitterCtlr;
 
-struct Object
+struct BSPSysMultiTargetEmitterCtlr
 {
 	void** pVtable;
 	char pad08[0x78];
-	unsigned __int64 u80;
-	unsigned short u88;
+	unsigned __int64 pMasterParticleSystem;
+	unsigned short usMaxFullEmitters;
 };
 
 extern void* BSPSysMultiTargetEmitterCtlr_vftable[];
 void NiPSysEmitterCtlr_ctor_char();
 
-Object* BSPSysMultiTargetEmitterCtlr_ctor_char(Object* apThis, void*, unsigned __int64 apMasterParticleSystem, unsigned short ausMaxFullEmitters)
+BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr_ctor_char(BSPSysMultiTargetEmitterCtlr* apThis, void*, unsigned __int64 apMasterParticleSystem, unsigned short ausMaxFullEmitters)
 {
 	NiPSysEmitterCtlr_ctor_char();
-	apThis->u80 = apMasterParticleSystem;
+	apThis->pMasterParticleSystem = apMasterParticleSystem;
 	apThis->pVtable = BSPSysMultiTargetEmitterCtlr_vftable;
-	apThis->u88 = (unsigned short)((unsigned short)ausMaxFullEmitters);
+	apThis->usMaxFullEmitters = (unsigned short)((unsigned short)ausMaxFullEmitters);
 	return apThis;
 }
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_ctor_char
@@ -251,7 +251,7 @@ struct NiInterpolator
 {
     virtual void Destroy();
     virtual void DeleteThis();
-    volatile long references;
+    volatile long m_uiRefCount;
 };
 
 struct BSPSysMultiTargetEmitterCtlr
@@ -285,7 +285,7 @@ void BSPSysMultiTargetEmitterCtlr_dtor(BSPSysMultiTargetEmitterCtlr* controller)
     controller->dispatch = &BSPSysMultiTargetEmitterCtlr_vftable;
     controller->pMasterParticleSystem = 0;
     NiInterpolator* target = controller->m_spEmitterActiveInterpolator;
-    if (target && !_InterlockedDecrement(&target->references))
+    if (target && !_InterlockedDecrement(&target->m_uiRefCount))
     {
         target->DeleteThis();
     }

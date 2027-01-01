@@ -15,11 +15,11 @@
 // @f4 0x14256e890  bsplatform/BSUserContent.cpp:776
 namespace ns_BSPlatform_BSCreation_ctor_BSUserContent {
 template<class C,int Limit,class Policy> class BSStringT {
-    C* data;
-    unsigned short size,capacity;
+    C* pString;
+    unsigned short sLen,sMaxLen;
 public:
     bool Set(const C*,size_t);
-    BSStringT(const C* text) : data(0),size(0),capacity(0) { Set(text,0); }
+    BSStringT(const C* text) : pString(0),sLen(0),sMaxLen(0) { Set(text,0); }
     ~BSStringT();
 };
 typedef BSStringT<char,-1,DynamicMemoryManagementPol> BSString;

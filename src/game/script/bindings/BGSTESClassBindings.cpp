@@ -9,13 +9,13 @@
 
 // @f4 0x1413e8f60  game/script/bindings/BGSTESClassBindings.cpp:18
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 13 as "Class".  src: STRING "Class"
 void GameScript_BindTESClassTypeToScript(Holder* holder)
 {
-    holder->sink->Report(13, "Class");
+    holder->pPtr->Report(13, "Class");
 }
 
 // @f4 0x142ada090  bsscript/bsscriptconstants.h:46

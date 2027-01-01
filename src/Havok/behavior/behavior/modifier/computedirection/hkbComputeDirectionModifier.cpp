@@ -20,10 +20,10 @@ struct hkbComputeDirectionModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0xf];
-    __m128 m60; // +0x60
-    __m128 m70; // +0x70
+    __m128 m_pointIn; // +0x60
+    __m128 m_pointOut; // +0x70
     void* m80; // +0x80
     void* m88; // +0x88
     unsigned short m90; // +0x90
@@ -37,10 +37,10 @@ void hkbNode_ctor_hkbNodeType(void*, int);
 void* hkbComputeDirectionModifier_ctor(hkbComputeDirectionModifier* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, HKB_NODE_TYPE_COMPUTE_DIRECTION_MODIFIER);
-    apArg1->m50 = 1;
+    apArg1->m_enable = 1;
     apArg1->m0 = hkbComputeDirectionModifier_vftable;
-    apArg1->m60 = g_vectorfConstants_2_m128_f32_0;
-    (&apArg1->m70)[0] = g_vectorfConstants_2_m128_f32_0;
+    apArg1->m_pointIn = g_vectorfConstants_2_m128_f32_0;
+    (&apArg1->m_pointOut)[0] = g_vectorfConstants_2_m128_f32_0;
     apArg1->m80 = 0;
     apArg1->m88 = 0;
     apArg1->m90 = 0;
@@ -56,7 +56,7 @@ class hkbComputeDirectionModifier;
 // +0x50, then the copy-constructed fields from +0x60 onward.
 struct __declspec(align(16)) hkbComputeDirectionModifier {
     char m_base[0x50];
-    unsigned char m_modifierFlag;
+    unsigned char m_enable;
     char m_pad[0x0f];
     __m128 m_pointIn;
     __m128 m_pointOut;
@@ -83,7 +83,7 @@ extern "C" hkbComputeDirectionModifier* hkbComputeDirectionModifier_ctor_2(hkbCo
 {
     hkbNode_ctor(self, &that);
     *(char**)self = hkbModifier_vftable;
-    self->m_modifierFlag = that.m_modifierFlag;
+    self->m_enable = that.m_enable;
     *(char**)self = hkbComputeDirectionModifier_vftable;
 
     self->m_pointIn = that.m_pointIn;
@@ -175,9 +175,9 @@ struct Core
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_characterControllerSetup_m_rigidBodySetup_m_shapeSetup_m_fileName;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_characterControllerSetup_m_controllerCinfo;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
@@ -187,33 +187,33 @@ struct Inner
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_retargetingSkeletonMappers_m_data;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    Core* core;
+    uint64_t m_animationSkeleton;
+    uint64_t m_ragdollToAnimationSkeletonMapper;
+    uint64_t m_animationToRagdollSkeletonMapper;
+    uint64_t m_animationBindingSet;
+    Core* m_data;
 };
 
 struct Outer
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_nearbyCharacters_m_data;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_userData;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    Inner* inner;
+    uint64_t m_generatorOutput;
+    uint64_t m_name;
+    uint64_t m_ragdollDriver;
+    uint64_t m_ragdollInterface;
+    uint64_t m_characterControllerDriver;
+    uint64_t m_footIkDriver;
+    uint64_t m_handIkDriver;
+    uint64_t m_dockingDriver;
+    uint64_t m_aiControlDriver;
+    Inner* m_setup;
 };
 
 void hkbComputeDirectionModifierUtils_modifyInternal(void* self, void* first, void* second, void* third, void* fourth);
@@ -221,8 +221,8 @@ void hkbComputeDirectionModifierUtils_modifyInternal(void* self, void* first, vo
 void hkbComputeDirectionModifier_modify(void* firstArg, Outer** holder, void* thirdArg)
 {
     Outer* outer = *holder;
-    Inner* inner = outer->inner;
-    Core* core = inner->core;
+    Inner* inner = outer->m_setup;
+    Core* core = inner->m_data;
     hkbComputeDirectionModifierUtils_modifyInternal((uint8_t*)core + 0x40, (uint8_t*)core + 0x50, (uint8_t*)core + 0x60, thirdArg, firstArg);
 }
 

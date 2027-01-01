@@ -52,7 +52,7 @@ public:
 
     void* hkStringObject_scalar_deleting_dtor(unsigned int auiFlags);
 
-    hkStringPtr m_member10;
+    hkStringPtr m_string;
 };
 
 // The compiler-generated vector deleting destructor, written out under the placeholder name.

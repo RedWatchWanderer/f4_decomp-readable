@@ -20,18 +20,18 @@ extern void BSSaveGameAVObject(BGSSaveGameBuffer *apSaveGameBuffer, class NiAVOb
 class BGSSaveGameBuffer {
 public:
   virtual ~BGSSaveGameBuffer();
-  char *data;
-  unsigned capacity, position;
+  char *Buffer;
+  unsigned iBufferSize, iBufferPosition;
   void SaveDataEndian(const void *source, unsigned bytes, unsigned elementSize, unsigned flags);
   template <class T>
   void SaveData(const T *source, unsigned bytes, unsigned flags = 0) {
     if (bytes == sizeof(T)) {
       T value = *source;
-      unsigned end = position + sizeof(T);
-      if (end > capacity)
+      unsigned end = iBufferPosition + sizeof(T);
+      if (end > iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(this, end);
-      *reinterpret_cast<T *>(data + position) = value;
-      position = end;
+      *reinterpret_cast<T *>(Buffer + iBufferPosition) = value;
+      iBufferPosition = end;
     } else {
       SaveDataEndian(source, bytes, sizeof(T), flags);
     }

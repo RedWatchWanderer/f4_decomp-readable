@@ -30,14 +30,14 @@ public:
 };
 template<class T> class NiPointer {
 public:
-    T* ptr;
-    NiPointer() : ptr(0) {}
-    ~NiPointer() { if (ptr) ptr->ReleaseHandleRef(); }
+    T* m_pObject;
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer() { if (m_pObject) m_pObject->ReleaseHandleRef(); }
     NiPointer& operator=(T* other) {
-        if (ptr != other) {
-            T* old = ptr;
+        if (m_pObject != other) {
+            T* old = m_pObject;
             if (other) other->IncRefCount();
-            ptr = other;
+            m_pObject = other;
             if (old) old->ReleaseHandleRef();
         }
         return *this;
@@ -91,14 +91,14 @@ bool BSPointerHandleManagerInterface<T,Manager>::GetSmartPointer(BSPointerHandle
         HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
         spSmartPointerOut = static_cast<T*>(entry.pointer);
         if (!(entry.iHandleEntryBits & 0x4000000) || (entry.iHandleEntryBits & 0x3e00000) != age ||
-            (spSmartPointerOut.ptr->m_uiRefCount >> 11) != index) {
+            (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != index) {
             aHandle.handle = 0;
             spSmartPointerOut = 0;
         }
     } else {
         spSmartPointerOut = 0;
     }
-    return spSmartPointerOut.ptr != 0;
+    return spSmartPointerOut.m_pObject != 0;
 }
 typedef BSPointerHandleManagerInterface<TESObjectREFR,HandleManager> ReferenceHandles;
 extern TESForm* TESForm_GetFormByNumericID(unsigned);
@@ -106,10 +106,10 @@ extern void SaveGameWarning(const char*, ...);
 extern BGSSaveLoadGame* pSaveLoadGame;
 extern void TESForm_SetInGameFormFlags(TESForm*, unsigned short, bool);
 struct ReferenceInitialData {
-    unsigned locationID;
-    unsigned baseID;
+    unsigned iLocationID;
+    unsigned iBoundID;
     char placement[0x24];
-    unsigned char flags;
+    unsigned char cCreatedReferenceFlags;
 };
 class BGSSaveLoadInitialData {
 public:
@@ -120,9 +120,9 @@ public:
 TESForm* BGSSaveLoadInitialData::CreateReference(unsigned aiFormID, ReferenceInitialData* apReferenceInitialData, TESForm* apPreExistingForm) throw()
 {
     TESForm* form = apPreExistingForm ? apPreExistingForm : TESForm_GetFormByNumericID(aiFormID);
-    TESBoundObject* pbound = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(apReferenceInitialData->baseID));
+    TESBoundObject* pbound = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(apReferenceInitialData->iBoundID));
     if (!pbound) {
-        SaveGameWarning("Bound object %08X no longer exists.  Reference %08X will not be created.", apReferenceInitialData->baseID, aiFormID);
+        SaveGameWarning("Bound object %08X no longer exists.  Reference %08X will not be created.", apReferenceInitialData->iBoundID, aiFormID);
         return 0;
     }
     if (form) {
@@ -133,7 +133,7 @@ TESForm* BGSSaveLoadInitialData::CreateReference(unsigned aiFormID, ReferenceIni
             form = 0;
         }
     }
-    unsigned char ccreatedType = apReferenceInitialData->flags;
+    unsigned char ccreatedType = apReferenceInitialData->cCreatedReferenceFlags;
     if (!form) {
         NiPointer<TESObjectREFR> spref;
         unsigned refType = 0x40;
@@ -143,21 +143,21 @@ TESForm* BGSSaveLoadInitialData::CreateReference(unsigned aiFormID, ReferenceIni
         case 0x34: refType = 0x49; break;
         case 0x5a:
             spref = new Explosion;
-            ReferenceHandles::CreateHandle(spref.ptr);
+            ReferenceHandles::CreateHandle(spref.m_pObject);
             break;
         }
         if (ccreatedType & 4) refType = 0x1c;
         if (ccreatedType & 3) {
-            if (!spref.ptr) {
+            if (!spref.m_pObject) {
                 BSPointerHandle<TESObjectREFR> href = TESObjectREFR::CreateReference(static_cast<unsigned char>(refType), true);
                 ReferenceHandles::GetSmartPointer(href, spref);
             }
-            spref.ptr->SetObjectReference(pbound);
-            spref.ptr->SetFormID(aiFormID, true);
-            form = spref.ptr;
+            spref.m_pObject->SetObjectReference(pbound);
+            spref.m_pObject->SetFormID(aiFormID, true);
+            form = spref.m_pObject;
         } else {
             SaveGameWarning("Invalid created reference type %u for form %08X with bound object %08X in location %08X",
-                            ccreatedType, aiFormID, apReferenceInitialData->baseID, apReferenceInitialData->locationID);
+                            ccreatedType, aiFormID, apReferenceInitialData->iBoundID, apReferenceInitialData->iLocationID);
         }
     }
     if (form && (ccreatedType & 2)) {

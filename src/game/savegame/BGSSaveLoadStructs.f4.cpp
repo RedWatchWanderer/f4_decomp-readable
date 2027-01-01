@@ -14,78 +14,78 @@ struct BGSUnloadedFormBuffer {
 };
 
 struct BGSFormChanges {
-    uint32_t flags;
-    BGSUnloadedFormBuffer data;
-    BGSFormChanges() : flags(0), data() {}
-    BGSFormChanges(const BGSFormChanges& other) : flags(other.flags), data() { data = other.data; }
+    uint32_t iChangeFlags;
+    BGSUnloadedFormBuffer UnloadedFormBuffer;
+    BGSFormChanges() : iChangeFlags(0), UnloadedFormBuffer() {}
+    BGSFormChanges(const BGSFormChanges& other) : iChangeFlags(other.iChangeFlags), UnloadedFormBuffer() { UnloadedFormBuffer = other.UnloadedFormBuffer; }
 };
 
-struct ScatterEntry {
-    ScatterKey key;
+struct BSTScatterTableEntry_unsigned_int_BGSFormChanges {
+    ScatterKey Key;
     uint32_t pad04;
-    BGSFormChanges val;
-    ScatterEntry* next;
-    ScatterEntry(ScatterKey k, const BGSFormChanges& v, ScatterEntry* n)
-        : key(k), val(v), next(n) {}
+    BGSFormChanges Value;
+    BSTScatterTableEntry_unsigned_int_BGSFormChanges* pNext;
+    BSTScatterTableEntry_unsigned_int_BGSFormChanges(ScatterKey k, const BGSFormChanges& v, BSTScatterTableEntry_unsigned_int_BGSFormChanges* n)
+        : Key(k), Value(v), pNext(n) {}
 };
 
 extern "C" {
-    ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSFormChanges_BSTScatterTableScrapAllocator(void* table, ScatterEntry* entries);
+    BSTScatterTableEntry_unsigned_int_BGSFormChanges* BSTScatterTableKernel_GetNewEntry_BGSFormChanges_BSTScatterTableScrapAllocator(void* table, BSTScatterTableEntry_unsigned_int_BGSFormChanges* entries);
     void BSCRC32_GenerateCRC_2(uint32_t* outHash, ScatterKey key, uint32_t seed);
 }
 
-struct ScatterTable {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
+    uint32_t uiSize;
+    uint32_t uiFree;
     uint32_t pad0c;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry_unsigned_int_BGSFormChanges* pTerminator;
 
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const BGSFormChanges& val, void* functor);
+    bool SetAt(BSTScatterTableEntry_unsigned_int_BGSFormChanges* entries, uint32_t hash, const ScatterKey& key, const BGSFormChanges& val, void* functor);
 };
 
 // Inserts or updates a key-value entry in the scatter table, resolving bucket collisions.
 // src: PC_PDB_2019 0x140d02e60
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const ScatterKey& aKey, const BGSFormChanges& aValue, void* arPreviousValueHandler) {
+bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry_unsigned_int_BGSFormChanges* entries, uint32_t auiHashValue, const ScatterKey& aKey, const BGSFormChanges& aValue, void* arPreviousValueHandler) {
     (void)arPreviousValueHandler;
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[(capacity - 1) & auiHashValue];
+        BSTScatterTableEntry_unsigned_int_BGSFormChanges* phead = &entries[(uiSize - 1) & auiHashValue];
         ScatterKey k = aKey;
-        if (!phead->next) {
-            new (phead) ScatterEntry(k, aValue, sentinel);
-            --freeCount;
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry_unsigned_int_BGSFormChanges(k, aValue, pTerminator);
+            --uiFree;
             inserted = true;
         } else {
-            ScatterEntry* cur = phead;
+            BSTScatterTableEntry_unsigned_int_BGSFormChanges* cur = phead;
             bool found = false;
             do {
-                if (cur->key == k) {
-                    cur->val = aValue;
+                if (cur->Key == k) {
+                    cur->Value = aValue;
                     found = true;
                     break;
                 }
-                cur = cur->next;
-            } while (cur != sentinel);
+                cur = cur->pNext;
+            } while (cur != pTerminator);
             if (found) {
                 inserted = true;
             } else {
-                ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSFormChanges_BSTScatterTableScrapAllocator(this, entries);
+                BSTScatterTableEntry_unsigned_int_BGSFormChanges* pentry = BSTScatterTableKernel_GetNewEntry_BGSFormChanges_BSTScatterTableScrapAllocator(this, entries);
                 if (pentry) {
                     uint32_t homeHash;
-                    BSCRC32_GenerateCRC_2(&homeHash, phead->key, 0);
-                    ScatterEntry* home = &entries[(capacity - 1) & homeHash];
+                    BSCRC32_GenerateCRC_2(&homeHash, phead->Key, 0);
+                    BSTScatterTableEntry_unsigned_int_BGSFormChanges* home = &entries[(uiSize - 1) & homeHash];
                     if (phead == home) {
-                        new (pentry) ScatterEntry(aKey, aValue, phead->next);
-                        phead->next = pentry;
+                        new (pentry) BSTScatterTableEntry_unsigned_int_BGSFormChanges(aKey, aValue, phead->pNext);
+                        phead->pNext = pentry;
                     } else {
-                        ScatterEntry* prev = home;
-                        while (prev->next != phead) {
-                            prev = prev->next;
+                        BSTScatterTableEntry_unsigned_int_BGSFormChanges* prev = home;
+                        while (prev->pNext != phead) {
+                            prev = prev->pNext;
                         }
-                        memcpy_s(pentry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
-                        prev->next = pentry;
-                        new (phead) ScatterEntry(aKey, aValue, sentinel);
+                        memcpy_s(pentry, sizeof(BSTScatterTableEntry_unsigned_int_BGSFormChanges), phead, sizeof(BSTScatterTableEntry_unsigned_int_BGSFormChanges));
+                        prev->pNext = pentry;
+                        new (phead) BSTScatterTableEntry_unsigned_int_BGSFormChanges(aKey, aValue, pTerminator);
                     }
                     inserted = true;
                 }
@@ -99,16 +99,16 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const Sca
 // @f4 0x140d03010  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_TESForm_BGSSaveLoadBaseObjectStats_NoOpPreviousValueFunctor {
 
-struct ScatterEntry {
-    uint64_t key;
-    BGSSaveLoadBaseObjectStats value;
-    ScatterEntry* next;
-    ScatterEntry(const uint64_t& newKey, const BGSSaveLoadBaseObjectStats& newValue, ScatterEntry* nextEntry)
-        : key(newKey), value(newValue), next(nextEntry) {}
+struct BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats {
+    uint64_t Key;
+    BGSSaveLoadBaseObjectStats Value;
+    BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* pNext;
+    BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats(const uint64_t& newKey, const BGSSaveLoadBaseObjectStats& newValue, BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* nextEntry)
+        : Key(newKey), Value(newValue), pNext(nextEntry) {}
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSSaveLoadBaseObjectStats(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* BSTScatterTableKernel_GetNewEntry_BGSSaveLoadBaseObjectStats(ScatterTable* table, BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct ScatterTable {
@@ -116,45 +116,45 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const BGSSaveLoadBaseObjectStats* value);
+    BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* sentinel;
+    bool SetAt(BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* entries, uint32_t hash, const uint64_t* key, const BGSSaveLoadBaseObjectStats* value);
 };
 
 // src: PC_PDB_2019 0x140d03010
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const BGSSaveLoadBaseObjectStats* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* entries, uint32_t auiHashValue, const uint64_t* aKey, const BGSSaveLoadBaseObjectStats* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* entry = &entries[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
+            new (entry) BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* cur = entry;
             do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
+                if (cur->Key == *aKey) {
+                    cur->Value = *aValue;
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSSaveLoadBaseObjectStats(this, entries);
+                BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSSaveLoadBaseObjectStats(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
+                    BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                        new (freeEntry) BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats(*aKey, *aValue, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
-                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats), entry, sizeof(BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats));
+                        home->pNext = freeEntry;
+                        new (entry) BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }

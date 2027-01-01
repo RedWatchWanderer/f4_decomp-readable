@@ -73,21 +73,21 @@ struct NiBinaryStream
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t absolutePos;
+	size_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiStream
 {
 	char pad000[0x200];
-	uint32_t fileVersion;  // +0x200
+	uint32_t m_uiNifFileVersion;  // +0x200
 	char pad204[0x398 - 0x204];
-	NiBinaryStream* istr;  // +0x398
+	NiBinaryStream* m_pkIstr;  // +0x398
 };
 
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
-	NiBinaryStream* s = stream->istr;
-	s->absolutePos += s->DoRead(value, bytes);
+	NiBinaryStream* s = stream->m_pkIstr;
+	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -95,10 +95,10 @@ void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysPlanarCollider
 {
 	char pad00[0x48];
-	float width;     // +0x48
-	float height;    // +0x4C
-	NiPoint3 xAxis;  // +0x50
-	NiPoint3 yAxis;  // +0x5C
+	float m_fWidth;     // +0x48
+	float m_fHeight;    // +0x4C
+	NiPoint3 m_kXAxis;  // +0x50
+	NiPoint3 m_kYAxis;  // +0x5C
 };
 
 void NiPSysCollider_LoadBinary(NiPSysPlanarCollider* self, NiStream* stream);
@@ -107,15 +107,15 @@ void NiPSysPlanarCollider_LoadBinary(NiPSysPlanarCollider* self, NiStream& kStre
 {
 	NiPSysCollider_LoadBinary(self, &kStream);
 	NiStream_ReadLinkID(&kStream);
-	StreamRead(&kStream, &self->width, 4);
-	StreamRead(&kStream, &self->height, 4);
-	NiPoint3_LoadBinary(&self->xAxis, &kStream);
-	NiPoint3_LoadBinary(&self->yAxis, &kStream);
+	StreamRead(&kStream, &self->m_fWidth, 4);
+	StreamRead(&kStream, &self->m_fHeight, 4);
+	NiPoint3_LoadBinary(&self->m_kXAxis, &kStream);
+	NiPoint3_LoadBinary(&self->m_kYAxis, &kStream);
 }
 }   // namespace ns_NiPSysPlanarCollider_LoadBinary
 
 // @f4 0x141c75420  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:292
-struct Stream{void* NiStream_GetObjectFromLinkID();};struct Controller{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* target;void NiPSysCollider_LinkObject(Stream*);void NiPSysPlanarCollider_LinkObject(Stream*);};void Controller::NiPSysPlanarCollider_LinkObject(Stream* stream){NiPSysCollider_LinkObject(stream);target=stream->NiStream_GetObjectFromLinkID();}
+struct Stream{void* NiStream_GetObjectFromLinkID();};struct Controller{void* field0;void* field8;void* field10;void* m_pkSpawnModifier;void* field20;void* field28;void* m_pkManager;void* m_spNext;void* m_pkColliderObj;void NiPSysCollider_LinkObject(Stream*);void NiPSysPlanarCollider_LinkObject(Stream*);};void Controller::NiPSysPlanarCollider_LinkObject(Stream* stream){NiPSysCollider_LinkObject(stream);m_pkColliderObj=stream->NiStream_GetObjectFromLinkID();}
 
 // @f4 0x141c75460  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:299
 void NiPSysCollider_RegisterStreamables();
@@ -138,7 +138,7 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: Gamebryo (NiStream: slot 11 saves an object's link ID; its input stream at +0x398, output stream at +0x3A0)
@@ -150,26 +150,26 @@ public:
     virtual void SaveLinkID(const void* object);   // slot 11
 
     uint8_t unk008[0x390];
-    ColliderBinaryStream* input;    // 398
-    ColliderBinaryStream* output;   // 3A0
+    ColliderBinaryStream* m_pkIstr;    // 398
+    ColliderBinaryStream* m_pkOstr;   // 3A0
 };
 
 // src: modding community (NiStreamSaveBinary, inlined)
 template <class T>
 inline void ColliderSaveBinary(ColliderStream& stream, const T& value)
 {
-    ColliderBinaryStream* output = stream.output;
-    output->bytesDone += output->DoWrite(&value, sizeof(T));
+    ColliderBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVNiPSysPlanarCollider@@, an NiPSysCollider); the fields this function streams
 struct NiPSysPlanarColliderStreamView {
     uint8_t unk00[0x40];
-    void* colliderObject;   // 40
-    float width;            // 48
-    float height;           // 4C
-    float xAxis[3];         // 50 (an NiPoint3)
-    float yAxis[3];         // 5C (an NiPoint3)
+    void* m_pkColliderObj;   // 40
+    float m_fWidth;            // 48
+    float m_fHeight;           // 4C
+    float m_kXAxis[3];         // 50 (an NiPoint3)
+    float m_kYAxis[3];         // 5C (an NiPoint3)
 };
 
 void NiPSysCollider_SaveBinary(NiPSysPlanarColliderStreamView* collider, ColliderStream& stream);   // NiPSysCollider::SaveBinary
@@ -180,11 +180,11 @@ void NiPoint3_SaveBinary(const float* point, ColliderStream& stream);           
 void SaveBinary(NiPSysPlanarColliderStreamView* collider, ColliderStream& kStream)
 {
     NiPSysCollider_SaveBinary(collider, kStream);
-    kStream.SaveLinkID(collider->colliderObject);
-    ColliderSaveBinary(kStream, collider->width);
-    ColliderSaveBinary(kStream, collider->height);
-    NiPoint3_SaveBinary(collider->xAxis, kStream);
-    NiPoint3_SaveBinary(collider->yAxis, kStream);
+    kStream.SaveLinkID(collider->m_pkColliderObj);
+    ColliderSaveBinary(kStream, collider->m_fWidth);
+    ColliderSaveBinary(kStream, collider->m_fHeight);
+    NiPoint3_SaveBinary(collider->m_kXAxis, kStream);
+    NiPoint3_SaveBinary(collider->m_kYAxis, kStream);
 }
 
 // @f4 0x141c75710  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:37
@@ -292,9 +292,9 @@ void NiPSysCollider_ProcessClone(NiObject* self, void* cloning);
 
 struct CloneMap {
     struct Entry {
-        NiObject* key;
-        NiObject* value;
-        Entry* next;
+        NiObject* Key;
+        NiObject* Value;
+        Entry* pNext;
     };
 
     bool Lookup(NiObject* k, NiObject*& v) const
@@ -302,31 +302,31 @@ struct CloneMap {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)k, 0);
         Entry* result = 0;
-        if (entries) {
-            Entry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        if (pTable) {
+            Entry* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == k) {
+                    if (e->Key == k) {
                         result = e;
                         break;
                     }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         Entry* e = result;
         bool ok = e != 0;
         if (ok)
-            v = e->value;
+            v = e->Value;
         return ok;
     }
 
     uint32_t pad00;
-    uint32_t capacity;  // +0x04
+    uint32_t uiSize;  // +0x04
     uint64_t pad08;
-    Entry* sentinel;    // +0x10
+    Entry* pTerminator;    // +0x10
     uint64_t pad18;
-    Entry* entries;     // +0x20
+    Entry* pTable;     // +0x20
 };
 
 struct NiCloningProcess {
@@ -336,7 +336,7 @@ struct NiCloningProcess {
 
 struct Owner {
     char pad00[0x40];
-    NiObject* field;   // +0x40
+    NiObject* m_pkColliderObj;   // +0x40
 };
 
 void NiPSysPlanarCollider_ProcessClone(Owner* self, NiCloningProcess* cloning)
@@ -345,10 +345,10 @@ void NiPSysPlanarCollider_ProcessClone(Owner* self, NiCloningProcess* cloning)
     NiObject* clone = 0;
     cloning->cloneMap.Lookup((NiObject*)self, clone);
     Owner* dest = (Owner*)clone;
-    if (self->field) {
+    if (self->m_pkColliderObj) {
         NiObject* fieldClone;
-        bool cloned = cloning->cloneMap.Lookup(self->field, fieldClone);
-        dest->field = cloned ? fieldClone : self->field;
+        bool cloned = cloning->cloneMap.Lookup(self->m_pkColliderObj, fieldClone);
+        dest->m_pkColliderObj = cloned ? fieldClone : self->m_pkColliderObj;
     }
 }
 
@@ -369,20 +369,20 @@ extern "C" volatile long NiRefObject_ms_uiObjects;
 
 struct NiRefObject {
     void* vtable;
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
     uint32_t pad0c;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_pkSpawnModifier;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    void* unk38;
+    uint64_t m_pkManager;
+    void* m_spNext;
 };
 
 
 extern "C" void NiPSysCollider_dtor(NiRefObject* self)
 {
-    RefCounted* obj = static_cast<RefCounted*>(self->unk38);
+    RefCounted* obj = static_cast<RefCounted*>(self->m_spNext);
     if (obj != nullptr) {
         reinterpret_cast< ::NiRefObject*>(obj)->DecRefCount();
     }
@@ -398,20 +398,20 @@ extern "C" volatile long NiRefObject_ms_uiObjects;
 
 struct NiRefObject {
     void* vtable;
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
     uint32_t pad0c;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_pkSpawnModifier;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    void* unk38;
+    uint64_t m_pkManager;
+    void* m_spNext;
 };
 
 
 extern "C" void NiPSysPlanarCollider_dtor(NiRefObject* self)
 {
-    RefCounted* obj = static_cast<RefCounted*>(self->unk38);
+    RefCounted* obj = static_cast<RefCounted*>(self->m_spNext);
     if (obj != nullptr) {
         reinterpret_cast< ::NiRefObject*>(obj)->DecRefCount();
     }
@@ -528,9 +528,9 @@ class Unk {
 public:
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_kName;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_pkTarget;
 
     uint64_t NiPSysModifier_GetSystemPointer();
 };
@@ -538,10 +538,10 @@ public:
 // Returns the 64-bit field at offset 0x20.
 uint64_t Unk::NiPSysModifier_GetSystemPointer()
 {
-    return unk20;
+    return m_pkTarget;
 }
 
-static_assert(offsetof(Unk, unk20) == 0x20, "field at 0x20");
+static_assert(offsetof(Unk, m_pkTarget) == 0x20, "field at 0x20");
 
 // @f4 0x142af3a90  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:23
 struct TypeRegistration;

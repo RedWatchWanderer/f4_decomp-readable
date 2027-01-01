@@ -39,7 +39,7 @@ namespace ns_HighActorCuller_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -51,11 +51,11 @@ bool HighActorCuller_lambda_4b841932_operator_call(void* context, Entry** aHandl
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -99,7 +99,7 @@ public:
   NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
 };
 struct NiBound {
-  NiPoint3 center;
+  NiPoint3 m_kCenter;
   union {
     float radius;
     int iRadius;
@@ -136,7 +136,7 @@ public:
 class NiCamera {
 public:
   char cameraState[160];
-  NiPoint3 worldTranslate;
+  NiPoint3 m_kWorld_m_Translate;
 };
 class NiCullingProcess {
 public:
@@ -183,11 +183,11 @@ void HighActorCuller::Operate(Actor *apMob) {
       if (!pn->HasFlag(39) && (uiflags & 4)) {
         uiflags |= 1;
         NiBound kbound = pn->m_kWorldBound;
-        spMBSphere->methods->SetCenter(spMBSphere, kbound.center);
+        spMBSphere->methods->SetCenter(spMBSphere, kbound.m_kCenter);
         const NiCamera *camera = Culler.m_pkCamera;
         BSMultiBound *bound = spMB;
         spMBSphere->Radius = kbound.radius;
-        if (!BSShaderUtil_GetMultiBoundVisibleAgainstActiveOccluders_BSMultiBound(camera->worldTranslate, Culler, bound)) {
+        if (!BSShaderUtil_GetMultiBoundVisibleAgainstActiveOccluders_BSMultiBound(camera->m_kWorld_m_Translate, Culler, bound)) {
           if (!pn->HasFlag(11))
             pn->m_uFlags |= 1ULL << 39;
           uiflags &= ~2u;
@@ -243,7 +243,7 @@ extern "C" void HighActorCuller_Run(HighActorCuller* self, uint8_t* apCamera)
 extern "C" bool TESObjectREFR_GetEditorDead(void* self);
 
 struct Cls {
-    void* unk00;
+    void* __this;
 };
 
 extern "C" int HighActorCuller_lambda_524687b9_operator_call(Cls* self, TESObjectREFR* obj)
@@ -253,7 +253,7 @@ extern "C" int HighActorCuller_lambda_524687b9_operator_call(Cls* self, TESObjec
         target = obj;
     }
     if (TESObjectREFR_GetEditorDead(target)) {
-        void* v = self->unk00;
+        void* v = self->__this;
         void** vtbl = *reinterpret_cast<void***>(v);
         reinterpret_cast<void(*)(void*, void*)>(vtbl[1])(v, target);
     }
@@ -382,26 +382,26 @@ void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t arFunctor)
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSMultiBoundSphere_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }

@@ -113,9 +113,9 @@ struct hkbLayerGenerator {
     uint32_t unk98;
     uint32_t m_numActiveLayers;
     void* m_layerInternalStates_m_data;
-    int32_t count;
+    int32_t m_layerInternalStates_m_size;
     uint32_t m_layerInternalStates_m_capacityAndFlags;
-    uint8_t flag;
+    uint8_t m_initSync;
 };
 
 struct Dest {
@@ -142,22 +142,22 @@ void hkbLayerGenerator_getInternalState(const hkbLayerGenerator* source, Dest* i
 
     int32_t capacity = internalStateOut->capacity;
     int32_t masked = capacity & 0x3fffffff;
-    if (masked < source->count) {
+    if (masked < source->m_layerInternalStates_m_size) {
         if (capacity >= 0)
             GlobalAllocator()->bufFree(internalStateOut->data, (uint32_t)masked * 16);
 
-        int32_t bytes = source->count * 16;
+        int32_t bytes = source->m_layerInternalStates_m_size * 16;
         internalStateOut->data = GlobalAllocator()->bufAlloc(&bytes);
         internalStateOut->capacity = bytes / 16;
     }
 
-    int32_t count = source->count;
+    int32_t count = source->m_layerInternalStates_m_size;
     internalStateOut->count = count;
     Item* dst = (Item*)internalStateOut->data;
     Item* src = (Item*)source->m_layerInternalStates_m_data;
     for (int32_t i = 0; i < count; ++i)
         dst[i] = src[i];
-    internalStateOut->flag = source->flag;
+    internalStateOut->flag = source->m_initSync;
 }
 }   // namespace ns_hkbLayerGenerator_getInternalState
 
@@ -243,16 +243,16 @@ public:
 };
 
 struct Item {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
+    uint32_t m_weight;
+    uint32_t m_timeElapsed;
+    uint32_t m_onFraction;
     uint32_t unk0c;
 };
 
-struct ItemList {
-    Item* data;
-    uint32_t size;
-    uint32_t capacity;
+struct hkArray_hkbLayerGenerator_LayerInternalState {
+    Item* m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
@@ -262,24 +262,24 @@ static inline hkMemoryAllocator* GlobalAllocator()
     return reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
 }
 
-ItemList* hkArray_operator_assign_hkbLayerGenerator(ItemList* dest, ItemList* a)
+hkArray_hkbLayerGenerator_LayerInternalState* hkArray_operator_assign_hkbLayerGenerator(hkArray_hkbLayerGenerator_LayerInternalState* dest, hkArray_hkbLayerGenerator_LayerInternalState* a)
 {
-    uint32_t capacity = dest->capacity;
+    uint32_t capacity = dest->m_capacityAndFlags;
     uint32_t used = capacity & 0x3fffffff;
 
-    if ((int)used < (int)a->size) {
+    if ((int)used < (int)a->m_size) {
         if ((int)capacity >= 0)
-            GlobalAllocator()->bufFree(dest->data, used * 16);
+            GlobalAllocator()->bufFree(dest->m_data, used * 16);
 
-        uint32_t allocSize = a->size * 16;
-        dest->data = (Item*)GlobalAllocator()->bufAlloc(&allocSize);
-        dest->capacity = (int)allocSize / 16;
+        uint32_t allocSize = a->m_size * 16;
+        dest->m_data = (Item*)GlobalAllocator()->bufAlloc(&allocSize);
+        dest->m_capacityAndFlags = (int)allocSize / 16;
     }
 
-    int count = (int)a->size;
-    dest->size = (uint32_t)count;
-    Item* src = a->data;
-    Item* dst = dest->data;
+    int count = (int)a->m_size;
+    dest->m_size = (uint32_t)count;
+    Item* src = a->m_data;
+    Item* dst = dest->m_data;
     for (int i = 0; i < count; ++i)
         dst[i] = src[i];
 

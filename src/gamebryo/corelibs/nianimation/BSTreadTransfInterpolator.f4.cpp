@@ -36,9 +36,9 @@ class NiObject {
 public:
     virtual ~NiObject();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
     void DecRefCount() {
-        unsigned newRefCount = _InterlockedDecrement(&refCount);
+        unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
         if (!newRefCount) DeleteThis();
     }
 };
@@ -51,8 +51,8 @@ class BSTreadTransfInterpolator : public NiKeyBasedInterpolator {
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             return MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), size, 0, false);
         }
-        NiQuatTransform first, second;
-        BSFixedString name;
+        NiQuatTransform Start, End;
+        BSFixedString Name;
     };
     LinkInfo* Links;
     unsigned uiNumLinks;
@@ -70,14 +70,14 @@ void BSTreadTransfInterpolator::LoadBinary(NiStream& arStream)
     arStream.Read(uiNumLinks);
     Links = new LinkInfo[uiNumLinks];
     for (unsigned ui = 0; ui < uiNumLinks; ++ui) {
-        NiStream_LoadFixedString(&arStream, Links[ui].name);
-        NiQuatTransform_LoadBinary(&Links[ui].first, arStream);
-        NiQuatTransform_LoadBinary(&Links[ui].second, arStream);
+        NiStream_LoadFixedString(&arStream, Links[ui].Name);
+        NiQuatTransform_LoadBinary(&Links[ui].Start, arStream);
+        NiQuatTransform_LoadBinary(&Links[ui].End, arStream);
     }
     NiFloatData* data = static_cast<NiFloatData*>(NiStream_ResolveLinkID(&arStream));
     NiFloatData* old = spLerpData;
     if (old != data) {
-        if (data) _InterlockedIncrement(&data->refCount);
+        if (data) _InterlockedIncrement(&data->m_uiRefCount);
         spLerpData = data;
         if (old) old->DecRefCount();
     }

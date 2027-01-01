@@ -160,11 +160,11 @@ class BoundAnimationData
 {
 public:
 	uint64_t unk00;
-	BSTInterpolatorData<NiPoint3> TranslationData;
+	BSTInterpolatorData<NiPoint3> Translation;
 	uint64_t Rotation_InterpolatorDataA;
 	uint64_t unk20;
 	uint64_t AnimationFilepath_pData;
-	float fDuration;
+	float Duration;
 };
 
 class AnimationClipDataSingleton
@@ -251,7 +251,7 @@ public:
 	{
 		float fDamageMult;
 		float fAttackChance;
-		uint64_t unk08;
+		uint64_t pAttackSpell;
 		uint32_t uiFlags;
 	};
 	bool QFlag(uint32_t auiBit) const { return (Data.uiFlags >> auiBit) & 1; }
@@ -263,7 +263,7 @@ public:
 class CombatAttackData
 {
 public:
-	NiPointer<BGSAttackData> spAttackData;
+	NiPointer<BGSAttackData> pAttackData;
 	NiPoint3 AttackVector;
 	NiPoint3 AttackTranslation;
 	float fAttackDistance;
@@ -276,7 +276,7 @@ inline float Min(float a, float b) { return a < b ? a : b; }
 inline float Max(float a, float b) { return a > b ? a : b; }
 
 // Q14: an attack with a timed animation and a chance to be chosen
-inline bool IsAttackUsable(const CombatAttackData& arAttackData) { return arAttackData.fAttackTime > 0.0f && arAttackData.spAttackData->Data.fAttackChance > 0.0f; }
+inline bool IsAttackUsable(const CombatAttackData& arAttackData) { return arAttackData.fAttackTime > 0.0f && arAttackData.pAttackData->Data.fAttackChance > 0.0f; }
 
 class CombatController
 {
@@ -361,10 +361,10 @@ void CombatBehaviorContextMelee::CalculateAnimationData()
 				NiPoint3 attackVector = NiPoint3::ZERO;
 				NiPoint3 attackTranslation = NiPoint3::ZERO;
 				float fDistance = 0.0f;
-				uint32_t uiIndex = Find(attackAnimationArray, attackData.spAttackData->Event, 0, FindAttackAnimation);
+				uint32_t uiIndex = Find(attackAnimationArray, attackData.pAttackData->Event, 0, FindAttackAnimation);
 				if (uiIndex != (uint32_t)-1)
 				{
-					if (!attackData.spAttackData->QFlag(3))
+					if (!attackData.pAttackData->QFlag(3))
 					{
 						const InteractionUtils::InteractionCombatData& attackAnimation = attackAnimationArray[uiIndex];
 						BGSAttackData::GetAttackClipData(attackAnimation, fattackTime, attackVector, attackTranslation);
@@ -372,20 +372,20 @@ void CombatBehaviorContextMelee::CalculateAnimationData()
 							fDistance = -1.0f;
 						else
 							fDistance = attackVector.Length();
-						if (attackData.spAttackData->QFlag(5))
+						if (attackData.pAttackData->QFlag(5))
 							fattackTime = fPOWER_ATTACK_TIME;
 					}
 					else
 					{
-						uint32_t uiFirst = Find(attackAnimationArray, attackData.spAttackData->Event, 0, FindAttackAnimation);
-						uint32_t uiSecond = Find(attackAnimationArray, attackData.spAttackData->Event, uiFirst + 1, FindAttackAnimation);
-						uint32_t uiCharge = Find(ChargeAttackDataArray, attackData.spAttackData, 0, [](const CombatAttackData& arData, BGSAttackData* const& apAttackData) { return arData.spAttackData == apAttackData; });
+						uint32_t uiFirst = Find(attackAnimationArray, attackData.pAttackData->Event, 0, FindAttackAnimation);
+						uint32_t uiSecond = Find(attackAnimationArray, attackData.pAttackData->Event, uiFirst + 1, FindAttackAnimation);
+						uint32_t uiCharge = Find(ChargeAttackDataArray, attackData.pAttackData, 0, [](const CombatAttackData& arData, BGSAttackData* const& apAttackData) { return arData.pAttackData == apAttackData; });
 						if (uiFirst != (uint32_t)-1 && uiSecond != (uint32_t)-1 && uiCharge != (uint32_t)-1)
 						{
 							const InteractionUtils::InteractionCombatData& attackAnimation = attackAnimationArray[uiFirst];
 							const InteractionUtils::InteractionCombatData& chargeAnimation = attackAnimationArray[uiSecond];
-							fattackTime = attackAnimation.ClipData.pAnimData->fDuration;
-							attackVector = attackAnimation.ClipData.pAnimData->TranslationData.GetEnd();
+							fattackTime = attackAnimation.ClipData.pAnimData->Duration;
+							attackVector = attackAnimation.ClipData.pAnimData->Translation.GetEnd();
 							attackTranslation = attackVector;
 							if (attackAnimation.bMotionDriven)
 								fDistance = -1.0f;
@@ -413,7 +413,7 @@ void CombatBehaviorContextMelee::CalculateAnimationData()
 				attackData.fAttackTime = fattackTime;
 				attackData.AttackVector = attackVector * fScale;
 				attackData.AttackTranslation = scaledAttackTranslation;
-				fMinAttackDistance = IsAttackUsable(attackData) ? Min(fMinAttackDistance, Max(fDistance, attackData.spAttackData->QFlag(3) ? fCHARGE_ATTACK_MIN_DISTANCE : 0.0f)) : fMinAttackDistance;
+				fMinAttackDistance = IsAttackUsable(attackData) ? Min(fMinAttackDistance, Max(fDistance, attackData.pAttackData->QFlag(3) ? fCHARGE_ATTACK_MIN_DISTANCE : 0.0f)) : fMinAttackDistance;
 				fMaxAttackDistance = IsAttackUsable(attackData) ? Max(fMaxAttackDistance, Max(fDistance, 0.0f)) : fMaxAttackDistance;
 			}
 		}

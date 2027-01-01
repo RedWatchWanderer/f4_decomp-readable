@@ -46,7 +46,7 @@ struct NiGeometry
     NiExtraDataContainer* pExtra;
     NiNode* m_pkParent;
     NiTransform m_kLocal;
-    NiTransform world;
+    NiTransform m_kWorld;
     NiBound m_kWorldBound;
     NiTransform m_kPreviousWorld;
     NiCollisionObject* m_spCollisionObject;
@@ -55,7 +55,7 @@ struct NiGeometry
     uint64_t vertexDescription;
     void* shaderProperty;
     void* alphaProperty;
-    const NiGeometryData* data;
+    const NiGeometryData* m_spModelData;
 
     Point3* NiGeometry_CreateWorldVertices() const;
 };
@@ -65,12 +65,12 @@ void NiTransform_TransformPoints(const NiTransform& transform, uint16_t count,
 
 Point3* NiGeometry::NiGeometry_CreateWorldVertices() const
 {
-    const uint16_t count = data->vertexCount;
+    const uint16_t count = m_spModelData->vertexCount;
     if (!count)
         return 0;
 
     const SceneHeap heap;
     Point3* preturn = new (heap) Point3[count];
-    NiTransform_TransformPoints(world, data->vertexCount, data->vertices, preturn);
+    NiTransform_TransformPoints(m_kWorld, m_spModelData->vertexCount, m_spModelData->vertices, preturn);
     return preturn;
 }

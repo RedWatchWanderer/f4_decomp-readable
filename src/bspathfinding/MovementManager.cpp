@@ -20,8 +20,8 @@ inline void* movementStorage(size_t size) {
 
 struct MovementArbitrator {
     virtual ~MovementArbitrator();
-    long references;
-    MovementArbitrator() : references(0) {}
+    long uiRefCount;
+    MovementArbitrator() : uiRefCount(0) {}
 };
 struct MovementArbitrationAverageFloat : MovementArbitrator { virtual ~MovementArbitrationAverageFloat(); };
 struct MovementArbitrationMaxWeightPoint : MovementArbitrator { virtual ~MovementArbitrationMaxWeightPoint(); };
@@ -36,7 +36,7 @@ struct NullMovementSelectIdleResult : IMovementPlayIdleResult {
     virtual void release();
     virtual void SelectIdleResultIncRef();
 };
-struct BSPathingSolution { long references; };
+struct BSPathingSolution { long uiRefCount; };
 struct MovementManager {
     MovementArbitrator* spVectorAdd;
     MovementArbitrator* spFloatAverage;
@@ -52,7 +52,7 @@ extern MovementArbitrator* MovementMessageBlocked_ctor(void*);
 extern BSPathingSolution* BSPathingSolution_ctor(void*);
 inline void retainArbitrator(MovementArbitrator*& slot,MovementArbitrator* value) {
     slot=value;
-    if(value) _InterlockedIncrement(&value->references);
+    if(value) _InterlockedIncrement(&value->uiRefCount);
 }
 
 MovementManager* MovementManager_ctor(MovementManager* defaults) {
@@ -70,7 +70,7 @@ MovementManager* MovementManager_ctor(MovementManager* defaults) {
     block=movementStorage(176);
     BSPathingSolution* state=block ? BSPathingSolution_ctor(block) : 0;
     defaults->spEmptySolution=state;
-    if(state) _InterlockedIncrement(&state->references);
+    if(state) _InterlockedIncrement(&state->uiRefCount);
     return defaults;
 }
 }   // namespace ns_MovementManager_ctor
@@ -99,7 +99,7 @@ struct MovementManager
 
 struct BSPathingSolution
 {
-	volatile long u0;
+	volatile long uiRefCount;
 };
 
 class IMovementPlayIdleResult
@@ -117,7 +117,7 @@ class MovementMessageBlocked
 
 public:
 	virtual ~MovementMessageBlocked();
-	volatile long u8;
+	volatile long uiRefCount;
 };
 
 class MovementArbitrationMaxWeightParameters
@@ -125,7 +125,7 @@ class MovementArbitrationMaxWeightParameters
 
 public:
 	virtual ~MovementArbitrationMaxWeightParameters();
-	volatile long u8;
+	volatile long uiRefCount;
 };
 
 class MovementArbitrationMaxWeightPoint
@@ -133,7 +133,7 @@ class MovementArbitrationMaxWeightPoint
 
 public:
 	virtual ~MovementArbitrationMaxWeightPoint();
-	volatile long u8;
+	volatile long uiRefCount;
 };
 
 class MovementArbitrationAverageFloat
@@ -141,7 +141,7 @@ class MovementArbitrationAverageFloat
 
 public:
 	virtual ~MovementArbitrationAverageFloat();
-	volatile long u8;
+	volatile long uiRefCount;
 };
 
 class MovementArbitrationVectorAdd
@@ -149,7 +149,7 @@ class MovementArbitrationVectorAdd
 
 public:
 	virtual ~MovementArbitrationVectorAdd();
-	volatile long u8;
+	volatile long uiRefCount;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -163,7 +163,7 @@ void MovementManager_dtor(MovementManager* apThis)
 	BSPathingSolution* p302 = apThis->spEmptySolution;
 	if (p302)
 	{
-	if (!_InterlockedDecrement(&p302->u0))
+	if (!_InterlockedDecrement(&p302->uiRefCount))
 	{
 	BSPathingSolution_dtor(p302);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -185,7 +185,7 @@ void MovementManager_dtor(MovementManager* apThis)
 	MovementMessageBlocked* p202 = apThis->spMovementBlockedMessage;
 	if (p202)
 	{
-	if (!_InterlockedDecrement(&p202->u8))
+	if (!_InterlockedDecrement(&p202->uiRefCount))
 	{
 	delete p202;
 	}
@@ -193,7 +193,7 @@ void MovementManager_dtor(MovementManager* apThis)
 	MovementArbitrationMaxWeightParameters* p182 = apThis->spParametersMaxWeight;
 	if (p182)
 	{
-	if (!_InterlockedDecrement(&p182->u8))
+	if (!_InterlockedDecrement(&p182->uiRefCount))
 	{
 	delete p182;
 	}
@@ -201,7 +201,7 @@ void MovementManager_dtor(MovementManager* apThis)
 	MovementArbitrationMaxWeightPoint* p102 = apThis->spVectorMaxWeight;
 	if (p102)
 	{
-	if (!_InterlockedDecrement(&p102->u8))
+	if (!_InterlockedDecrement(&p102->uiRefCount))
 	{
 	delete p102;
 	}
@@ -209,7 +209,7 @@ void MovementManager_dtor(MovementManager* apThis)
 	MovementArbitrationAverageFloat* v5 = apThis->spFloatAverage;
 	if (v5)
 	{
-	if (!_InterlockedDecrement(&v5->u8))
+	if (!_InterlockedDecrement(&v5->uiRefCount))
 	{
 	delete v5;
 	}
@@ -217,7 +217,7 @@ void MovementManager_dtor(MovementManager* apThis)
 	MovementArbitrationVectorAdd* v6 = apThis->spVectorAdd;
 	if (v6)
 	{
-	if (!_InterlockedDecrement(&v6->u8))
+	if (!_InterlockedDecrement(&v6->uiRefCount))
 	{
 	delete v6;
 	}
@@ -232,11 +232,11 @@ extern "C" {
 }
 
 struct TargetObject {
-    void* unk_field_0;
+    void* pPtr;
 };
 
 TargetObject* BSTSmartPointer_ctor_NullMovementSelectIdleResult(TargetObject* self, void* apRhs) {
-    self->unk_field_0 = apRhs;
+    self->pPtr = apRhs;
     if (apRhs != nullptr) {
 
         void** vtable = *(void***)apRhs;
@@ -571,9 +571,9 @@ void MovementArbitrationMaxWeight_NiPoint3_Arbitrate(void *, void *arVisitor, vo
 
 // @f4 0x142519260  bspathfinding/movementarbitrationmaxweight.h:73
 namespace ns_MovementArbitrationMaxWeight_NiPoint3_DoArbitrate {
-struct Sample
+struct WeightedModifier_NiPoint3
 {
-    float weight;
+    float fWeight;
     float x;
     float y;
     float z;
@@ -584,8 +584,8 @@ class Iter
 {
 public:
     virtual void Dummy00();
-    virtual bool First(Sample* out);
-    virtual bool Next(Sample* out);
+    virtual bool First(WeightedModifier_NiPoint3* out);
+    virtual bool Next(WeightedModifier_NiPoint3* out);
 
     bool MovementArbitrationMaxWeight_NiPoint3_DoArbitrate(NiPoint3* best);
 };
@@ -593,17 +593,17 @@ public:
 // Finds the sample with the largest weight; returns whether that weight is positive.
 bool Iter::MovementArbitrationMaxWeight_NiPoint3_DoArbitrate(NiPoint3* arRetValue)
 {
-    Sample modifier;
-    modifier.weight = 0.0f;
+    WeightedModifier_NiPoint3 modifier;
+    modifier.fWeight = 0.0f;
     bool result = false;
     if (First(&modifier)) {
-        float bestWeight = modifier.weight;
+        float bestWeight = modifier.fWeight;
         arRetValue->x = modifier.x;
         arRetValue->y = modifier.y;
         arRetValue->z = modifier.z;
         while (Next(&modifier)) {
-            if (modifier.weight > bestWeight) {
-                bestWeight = modifier.weight;
+            if (modifier.fWeight > bestWeight) {
+                bestWeight = modifier.fWeight;
                 arRetValue->x = modifier.x;
                 arRetValue->y = modifier.y;
                 arRetValue->z = modifier.z;

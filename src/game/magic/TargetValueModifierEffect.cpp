@@ -98,7 +98,7 @@ namespace ns_TargetValueModifierEffect_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -110,11 +110,11 @@ bool TargetValueModifierEffect_lambda_4b841932_operator_call(void* context, Entr
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -140,12 +140,12 @@ enum Archetype {
 };
 struct EffectSetting {
   char formAndData[0xd0];
-  Archetype archetype;
+  Archetype data_eArchetype;
 };
 struct EffectItem {
-  float magnitude;
-  unsigned area, duration;
-  EffectSetting *setting;
+  float data_fMagnitude;
+  unsigned data_iArea, data_iDuration;
+  EffectSetting *pEffectSetting;
 };
 struct DispatchTable;
 extern const DispatchTable DemoralizeEffect_vftable;
@@ -210,7 +210,7 @@ ValueModifierEffect *TargetValueModifierEffect_Instantiate(MagicTarget *apCaster
   Context context(0x5c);
   ValueModifierEffect *result = 0;
   if (apEffect) {
-    switch (apEffect->setting->archetype) {
+    switch (apEffect->pEffectSetting->data_eArchetype) {
     case Demoralize:
       result = new DemoralizeEffect(apCaster, apSpell, apEffect);
       break;
@@ -298,10 +298,10 @@ namespace ns_TargetValueModifierEffect_Start {
 class ActorValueInfo
 {
 public:
-    bool IsFlag2() const { return (flags >> 2) & 1; }
+    bool IsFlag2() const { return (uFlags >> 2) & 1; }
 
     char pad00[0x16c];
-    uint32_t flags;                 // 0x16c
+    uint32_t uFlags;                 // 0x16c
 };
 
 class ActorValueOwner
@@ -398,23 +398,23 @@ float DemoralizeEffect_GetTargetValue()
 // @f4 0x140c88240  game/magic/TargetValueModifierEffect.cpp:100
 namespace ns_TurnUndeadEffect_CheckTarget {
 // The object whose state is checked.  src: reasoned name
-struct CheckedThing
+struct ActiveEffectFactory_CheckTargetArgs
 {
-    void* object;  // +0x00
+    void* pTarget;  // +0x00
 };
 
-extern "C" bool TargetValueModifierEffect_CheckTarget(CheckedThing* self);
+extern "C" bool TargetValueModifierEffect_CheckTarget(ActiveEffectFactory_CheckTargetArgs* self);
 extern "C" void* MagicTarget_GetTargetAsActor(void* apObject);
 extern "C" bool Actor_IsUndead(void* apObject);
 
 // True when the thing passes its own check and the object it holds passes both
 // of its checks.  src: reasoned name
-bool CheckedThing_Check(CheckedThing* arArgs)
+bool CheckedThing_Check(ActiveEffectFactory_CheckTargetArgs* arArgs)
 {
     bool bret = TargetValueModifierEffect_CheckTarget(arArgs);
     if (bret)
     {
-        void* ptargetActor = MagicTarget_GetTargetAsActor(arArgs->object);
+        void* ptargetActor = MagicTarget_GetTargetAsActor(arArgs->pTarget);
         if (ptargetActor && Actor_IsUndead(ptargetActor))
             bret = true;
         else
@@ -1117,7 +1117,7 @@ public:
     void RemoveFleeTarget(TESObjectREFR* apTarget);
 
     uint8_t pad110[0x218];
-    CombatController* currentProcess;
+    CombatController* pCombatController;
 };
 
 class CombatManager {
@@ -1159,7 +1159,7 @@ protected:
 void FrenzyEffect::Finish() {
     if (target) {
         Actor* pkActor = target->GetTargetAsActor();
-        if (pkActor && pkActor->currentProcess) {
+        if (pkActor && pkActor->pCombatController) {
             pkActor->StopCombat();
             BSTSingletonSDMBase_pinstanceS_CombatManager->StopCombatWithActor(pkActor);
 
@@ -1318,7 +1318,7 @@ namespace ns_TargetValueModifierEffect_lambda_dbb60543_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1330,11 +1330,11 @@ bool TargetValueModifierEffect_lambda_dbb60543_operator_call(void* context, Entr
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1524,7 +1524,7 @@ struct Object3;
 
 struct Object
 {
-    void* m0; // +0x0
+    void* spTargetActor; // +0x0
 };
 
 struct Object2
@@ -1553,10 +1553,10 @@ bool FinishFrenzyFunctor_operator_call(Object* apArg1, void* apArg2)
     if (tmp != 0)
     {
         Object2* value4 = (Object2*)tmp;
-        if (tmp != apArg1->m0)
+        if (tmp != apArg1->spTargetActor)
         {
             void* value2 = tmp;
-            Actor_RemoveFleeTarget(tmp, apArg1->m0);
+            Actor_RemoveFleeTarget(tmp, apArg1->spTargetActor);
             value4 = (Object2*)value2;
         }
         Object3* sub = (Object3*)&value4->m20;

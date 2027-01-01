@@ -14,13 +14,13 @@ class BGSPreviewTransform {
 public:
     BGSPreviewTransform();
     virtual ~BGSPreviewTransform();
-    BGSTransform* transformData;
+    BGSTransform* pTransform;
 };
 
 // src: RTTI for BGSPreviewTransform; initializes the component state.
 BGSPreviewTransform::BGSPreviewTransform()
 {
-    transformData = 0;
+    pTransform = 0;
 }
 
 // @f4 0x140054a00  shared/formcomponents/BGSPreviewTransform.cpp:42

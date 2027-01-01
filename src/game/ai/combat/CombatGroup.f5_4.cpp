@@ -61,23 +61,23 @@ extern float Actor_GetDamagePerSecond(Actor* self, Actor* apTarget);
 
 template <class T> class CombatHandlePtr {
 public:
-    T* reference;
-    T* actor;
-    explicit CombatHandlePtr(ActorHandle aHandle) : reference(0) {
-        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(aHandle, reference);
-        actor = reference;
+    T* spObject;
+    T* pObject;
+    explicit CombatHandlePtr(ActorHandle aHandle) : spObject(0) {
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(aHandle, spObject);
+        pObject = spObject;
     }
     CombatHandlePtr(const CombatHandlePtr& other) {
-        if (other.reference)
-            other.reference->IncRefCount();
-        reference = other.reference;
-        actor = other.actor;
+        if (other.spObject)
+            other.spObject->IncRefCount();
+        spObject = other.spObject;
+        pObject = other.pObject;
     }
     ~CombatHandlePtr() {
-        if (reference)
-            reference->DecRefCount();
+        if (spObject)
+            spObject->DecRefCount();
     }
-    operator bool() const { return actor != 0; }
+    operator bool() const { return pObject != 0; }
 };
 
 class CombatActor {
@@ -85,14 +85,14 @@ public:
     ActorHandle hActor;
     float fWeightedDPS;
     float fCombatStrength;
-    unsigned uiFlags;
+    unsigned Flags;
     void SetQueued(bool abQueued) {
         if (abQueued)
-            uiFlags |= 1;
+            Flags |= 1;
         else
-            uiFlags &= ~1u;
+            Flags &= ~1u;
     }
-    bool IsQueued() const { return (uiFlags & 1) != 0; }
+    bool IsQueued() const { return (Flags & 1) != 0; }
 };
 class CombatMember : public CombatActor {
 public:
@@ -234,14 +234,14 @@ void CombatGroup::UpdateCombatStrength() {
     BSScrapArray<CombatStrengthActorData> targetDataArray(TargetArray.size);
     for (CombatMember& member : MemberArray) {
         CombatHandlePtr<Actor> pActor(member.hActor);
-        if (pActor && !Actor_IsFleeing(pActor.actor)) {
+        if (pActor && !Actor_IsFleeing(pActor.pObject)) {
             unsigned uiIndex = BSTArray_Add_CombatMember(&memberDataArray, &member, pActor);
             fMemberTotalHealth += memberDataArray[uiIndex].fHealth;
         }
     }
     for (CombatTarget& target : TargetArray) {
         CombatHandlePtr<Actor> pActor(target.hActor);
-        if (pActor && !Actor_IsFleeing(pActor.actor)) {
+        if (pActor && !Actor_IsFleeing(pActor.pObject)) {
             unsigned uiIndex = BSTArray_Add_CombatTarget(&targetDataArray, &target, pActor);
             fTargetTotalHealth += targetDataArray[uiIndex].fHealth;
         }
@@ -283,7 +283,7 @@ void CombatGroup::UpdateCombatStrength() {
     fMemberCombatStrength = 0.0f;
     for (CombatMember& member : MemberArray) {
         CombatHandlePtr<Actor> pActor(member.hActor);
-        if (pActor && !Actor_IsFleeing(pActor.actor)) {
+        if (pActor && !Actor_IsFleeing(pActor.pObject)) {
             fMemberWeightedDPS += member.fWeightedDPS;
             fMemberCombatStrength += member.fCombatStrength;
         }
@@ -292,7 +292,7 @@ void CombatGroup::UpdateCombatStrength() {
     fTargetCombatStrength = 0.0f;
     for (CombatTarget& target : TargetArray) {
         CombatHandlePtr<Actor> pActor(target.hActor);
-        if (pActor && !Actor_IsFleeing(pActor.actor)) {
+        if (pActor && !Actor_IsFleeing(pActor.pObject)) {
             fTargetWeightedDPS += target.fWeightedDPS;
             fTargetCombatStrength += target.fCombatStrength;
         }

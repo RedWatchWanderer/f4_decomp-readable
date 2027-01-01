@@ -369,9 +369,9 @@ public:
         NodeId m_parent;       // src: reasoned name
         NodeId m_left;         // src: Havok
         NodeId m_right;        // src: Havok
-        uint32_t unk0C;
-        uint32_t unk10;
-        uint32_t unk14;
+        uint32_t m_nextFreeNodeId;
+        uint32_t m_planeId;
+        uint32_t m_data;
         uint32_t m_typeAndFlags;  // src: reasoned name
     };
 
@@ -386,7 +386,7 @@ public:
 
         uint64_t unk08;
         hkArray<Node> m_storage;  // src: reasoned name
-        NodeId m_firstFree;       // src: reasoned name
+        NodeId m_firstFreeNodeId;       // src: reasoned name
     };
 
     void optimizeStorage();
@@ -394,7 +394,7 @@ public:
     virtual ~hkcdPlanarSolid();
 
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_debugger;
     NodeStorage* m_nodes;  // src: Havok
     uint64_t m_planes_m_pntr;
     NodeId m_rootNodeId;   // src: Havok
@@ -405,13 +405,13 @@ void hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_swap(hkArray<hkcdPlan
 inline void hkcdPlanarSolid::NodeStorage::swapStorage(hkArray<Node>& nodes)
 {
     hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_swap(&m_storage, &nodes);
-    m_firstFree = NodeId::invalid();
+    m_firstFreeNodeId = NodeId::invalid();
 }
 
 inline void hkcdPlanarSolid::NodeStorage::compact()
 {
     m_storage.optimizeCapacity(0);
-    m_firstFree = NodeId::invalid();
+    m_firstFreeNodeId = NodeId::invalid();
 }
 
 // src: PC_PDB_2019 0x141f2e4a0

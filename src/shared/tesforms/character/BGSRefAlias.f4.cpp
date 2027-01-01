@@ -55,26 +55,26 @@ struct AliasObject {
 struct AliasArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
-struct AliasEntry {
-    void* key;
-    void* value;
-    AliasEntry* next;
+struct BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr {
+    void* Key;
+    void* Value;
+    BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* pNext;
 };
 
 struct AliasMap {
-    AliasEntry* Find(void* key)
+    BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* Find(void* key)
     {
-        AliasEntry* result = 0;
+        BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* result = 0;
         if (entries) {
             uint32_t hash = (uint32_t)((uint64_t)key >> 3);
-            AliasEntry* e = &entries[size_t(hash) & (capacity - 1)];
-            if (e && e->next) {
+            BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* e = &entries[size_t(hash) & (capacity - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) {
+                    if (e->Key == key) {
                         result = e;
                         break;
                     }
-                    e = e->next;
+                    e = e->pNext;
                 } while (e && e != sentinel);
             }
         }
@@ -83,10 +83,10 @@ struct AliasMap {
 
     bool GetAt(void* key, void*& value)
     {
-        AliasEntry* e = Find(key);
+        BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* e = Find(key);
         bool found = e != 0;
         if (found)
-            value = e->value;
+            value = e->Value;
         return found;
     }
 
@@ -94,9 +94,9 @@ struct AliasMap {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t freeIndex;
-    AliasEntry* sentinel;
+    BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* sentinel;
     void* allocator;
-    AliasEntry* entries;
+    BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* entries;
 };
 
 extern AliasMap BGSBaseAlias_AllForceIntoMap_at_8;
@@ -114,7 +114,7 @@ extern uint8_t* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 void TESCondition_dtor(void* fill);
 void BGSBaseAlias_RemoveFromLinkedExternalMap(void* alias);
-void BSTScatterTableKernel_ConditionalRemoveAt_BGSVoiceType(AliasMap* map, AliasEntry* entries, uint32_t hash, void** key, uint32_t* removed);
+void BSTScatterTableKernel_ConditionalRemoveAt_BGSVoiceType(AliasMap* map, BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* entries, uint32_t hash, void** key, uint32_t* removed);
 
 class BGSBaseAlias {
 public:
@@ -150,26 +150,26 @@ BGSRefAlias::~BGSRefAlias()
     {
         BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)this, 0);
         if (BGSBaseAlias_AllForceIntoMap_at_8.entries) {
-            AliasEntry* e = &BGSBaseAlias_AllForceIntoMap_at_8.entries[size_t(hash) & (BGSBaseAlias_AllForceIntoMap_at_8.capacity - 1)];
-            if (e->next) {
-                AliasEntry* prev = 0;
+            BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* e = &BGSBaseAlias_AllForceIntoMap_at_8.entries[size_t(hash) & (BGSBaseAlias_AllForceIntoMap_at_8.capacity - 1)];
+            if (e->pNext) {
+                BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* prev = 0;
                 do {
-                    if (e->key == this) {
-                        AliasEntry* next = e->next;
+                    if (e->Key == this) {
+                        BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* next = e->pNext;
                         if (next == BGSBaseAlias_AllForceIntoMap_at_8.sentinel) {
                             if (prev)
-                                prev->next = BGSBaseAlias_AllForceIntoMap_at_8.sentinel;
-                            e->next = 0;
+                                prev->pNext = BGSBaseAlias_AllForceIntoMap_at_8.sentinel;
+                            e->pNext = 0;
                         } else {
-                            e->next = 0;
-                            memcpy_s(e, sizeof(AliasEntry), next, sizeof(AliasEntry));
-                            next->next = 0;
+                            e->pNext = 0;
+                            memcpy_s(e, sizeof(BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr), next, sizeof(BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr));
+                            next->pNext = 0;
                         }
                         ++BGSBaseAlias_AllForceIntoMap_at_8.freeCount;
                         break;
                     }
                     prev = e;
-                    e = e->next;
+                    e = e->pNext;
                 } while (e != BGSBaseAlias_AllForceIntoMap_at_8.sentinel);
             }
         }
@@ -181,26 +181,26 @@ BGSRefAlias::~BGSRefAlias()
             if (value)
                 delete value;
         if (BGSRefAlias_AllContainersMap_at_8.entries) {
-            AliasEntry* e = &BGSRefAlias_AllContainersMap_at_8.entries[size_t((uint32_t)((uint64_t)this >> 3)) & (BGSRefAlias_AllContainersMap_at_8.capacity - 1)];
-            if (e->next) {
-                AliasEntry* prev = 0;
+            BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* e = &BGSRefAlias_AllContainersMap_at_8.entries[size_t((uint32_t)((uint64_t)this >> 3)) & (BGSRefAlias_AllContainersMap_at_8.capacity - 1)];
+            if (e->pNext) {
+                BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* prev = 0;
                 do {
-                    if (e->key == this) {
-                        AliasEntry* next = e->next;
+                    if (e->Key == this) {
+                        BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* next = e->pNext;
                         if (next == BGSRefAlias_AllContainersMap_at_8.sentinel) {
                             if (prev)
-                                prev->next = BGSRefAlias_AllContainersMap_at_8.sentinel;
-                            e->next = 0;
+                                prev->pNext = BGSRefAlias_AllContainersMap_at_8.sentinel;
+                            e->pNext = 0;
                         } else {
-                            e->next = 0;
-                            memcpy_s(e, sizeof(AliasEntry), next, sizeof(AliasEntry));
-                            next->next = 0;
+                            e->pNext = 0;
+                            memcpy_s(e, sizeof(BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr), next, sizeof(BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr));
+                            next->pNext = 0;
                         }
                         ++BGSRefAlias_AllContainersMap_at_8.freeCount;
                         break;
                     }
                     prev = e;
-                    e = e->next;
+                    e = e->pNext;
                 } while (e != BGSRefAlias_AllContainersMap_at_8.sentinel);
             }
         }
@@ -222,26 +222,26 @@ BGSRefAlias::~BGSRefAlias()
                 MemoryManager_Instance_cbuffer.Deallocate(value, false);
             }
         if (BGSRefAlias_AllSpellArraysMap_at_8.entries) {
-            AliasEntry* e = &BGSRefAlias_AllSpellArraysMap_at_8.entries[size_t((uint32_t)((uint64_t)this >> 3)) & (BGSRefAlias_AllSpellArraysMap_at_8.capacity - 1)];
-            if (e->next) {
-                AliasEntry* prev = 0;
+            BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* e = &BGSRefAlias_AllSpellArraysMap_at_8.entries[size_t((uint32_t)((uint64_t)this >> 3)) & (BGSRefAlias_AllSpellArraysMap_at_8.capacity - 1)];
+            if (e->pNext) {
+                BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* prev = 0;
                 do {
-                    if (e->key == this) {
-                        AliasEntry* next = e->next;
+                    if (e->Key == this) {
+                        BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* next = e->pNext;
                         if (next == BGSRefAlias_AllSpellArraysMap_at_8.sentinel) {
                             if (prev)
-                                prev->next = BGSRefAlias_AllSpellArraysMap_at_8.sentinel;
-                            e->next = 0;
+                                prev->pNext = BGSRefAlias_AllSpellArraysMap_at_8.sentinel;
+                            e->pNext = 0;
                         } else {
-                            e->next = 0;
-                            memcpy_s(e, sizeof(AliasEntry), next, sizeof(AliasEntry));
-                            next->next = 0;
+                            e->pNext = 0;
+                            memcpy_s(e, sizeof(BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr), next, sizeof(BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr));
+                            next->pNext = 0;
                         }
                         ++BGSRefAlias_AllSpellArraysMap_at_8.freeCount;
                         break;
                     }
                     prev = e;
-                    e = e->next;
+                    e = e->pNext;
                 } while (e != BGSRefAlias_AllSpellArraysMap_at_8.sentinel);
             }
         }
@@ -254,26 +254,26 @@ BGSRefAlias::~BGSRefAlias()
             if (value)
                 delete value;
         if (BGSRefAlias_AllOverridePacksMap_at_8.entries) {
-            AliasEntry* e = &BGSRefAlias_AllOverridePacksMap_at_8.entries[size_t((uint32_t)((uint64_t)this >> 3)) & (BGSRefAlias_AllOverridePacksMap_at_8.capacity - 1)];
-            if (e->next) {
-                AliasEntry* prev = 0;
+            BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* e = &BGSRefAlias_AllOverridePacksMap_at_8.entries[size_t((uint32_t)((uint64_t)this >> 3)) & (BGSRefAlias_AllOverridePacksMap_at_8.capacity - 1)];
+            if (e->pNext) {
+                BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* prev = 0;
                 do {
-                    if (e->key == this) {
-                        AliasEntry* next = e->next;
+                    if (e->Key == this) {
+                        BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* next = e->pNext;
                         if (next == BGSRefAlias_AllOverridePacksMap_at_8.sentinel) {
                             if (prev)
-                                prev->next = BGSRefAlias_AllOverridePacksMap_at_8.sentinel;
-                            e->next = 0;
+                                prev->pNext = BGSRefAlias_AllOverridePacksMap_at_8.sentinel;
+                            e->pNext = 0;
                         } else {
-                            e->next = 0;
-                            memcpy_s(e, sizeof(AliasEntry), next, sizeof(AliasEntry));
-                            next->next = 0;
+                            e->pNext = 0;
+                            memcpy_s(e, sizeof(BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr), next, sizeof(BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr));
+                            next->pNext = 0;
                         }
                         ++BGSRefAlias_AllOverridePacksMap_at_8.freeCount;
                         break;
                     }
                     prev = e;
-                    e = e->next;
+                    e = e->pNext;
                 } while (e != BGSRefAlias_AllOverridePacksMap_at_8.sentinel);
             }
         }
@@ -295,26 +295,26 @@ BGSRefAlias::~BGSRefAlias()
                 MemoryManager_Instance_cbuffer.Deallocate(value, false);
             }
         if (BGSRefAlias_AllLinkedAliasAMap_at_8.entries) {
-            AliasEntry* e = &BGSRefAlias_AllLinkedAliasAMap_at_8.entries[size_t((uint32_t)((uint64_t)this >> 3)) & (BGSRefAlias_AllLinkedAliasAMap_at_8.capacity - 1)];
-            if (e->next) {
-                AliasEntry* prev = 0;
+            BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* e = &BGSRefAlias_AllLinkedAliasAMap_at_8.entries[size_t((uint32_t)((uint64_t)this >> 3)) & (BGSRefAlias_AllLinkedAliasAMap_at_8.capacity - 1)];
+            if (e->pNext) {
+                BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* prev = 0;
                 do {
-                    if (e->key == this) {
-                        AliasEntry* next = e->next;
+                    if (e->Key == this) {
+                        BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* next = e->pNext;
                         if (next == BGSRefAlias_AllLinkedAliasAMap_at_8.sentinel) {
                             if (prev)
-                                prev->next = BGSRefAlias_AllLinkedAliasAMap_at_8.sentinel;
-                            e->next = 0;
+                                prev->pNext = BGSRefAlias_AllLinkedAliasAMap_at_8.sentinel;
+                            e->pNext = 0;
                         } else {
-                            e->next = 0;
-                            memcpy_s(e, sizeof(AliasEntry), next, sizeof(AliasEntry));
-                            next->next = 0;
+                            e->pNext = 0;
+                            memcpy_s(e, sizeof(BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr), next, sizeof(BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr));
+                            next->pNext = 0;
                         }
                         ++BGSRefAlias_AllLinkedAliasAMap_at_8.freeCount;
                         break;
                     }
                     prev = e;
-                    e = e->next;
+                    e = e->pNext;
                 } while (e != BGSRefAlias_AllLinkedAliasAMap_at_8.sentinel);
             }
         }
@@ -336,26 +336,26 @@ BGSRefAlias::~BGSRefAlias()
                 MemoryManager_Instance_cbuffer.Deallocate(value, false);
             }
         if (BGSRefAlias_AllFactionArraysMap_at_8.entries) {
-            AliasEntry* e = &BGSRefAlias_AllFactionArraysMap_at_8.entries[size_t((uint32_t)((uint64_t)this >> 3)) & (BGSRefAlias_AllFactionArraysMap_at_8.capacity - 1)];
-            if (e->next) {
-                AliasEntry* prev = 0;
+            BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* e = &BGSRefAlias_AllFactionArraysMap_at_8.entries[size_t((uint32_t)((uint64_t)this >> 3)) & (BGSRefAlias_AllFactionArraysMap_at_8.capacity - 1)];
+            if (e->pNext) {
+                BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* prev = 0;
                 do {
-                    if (e->key == this) {
-                        AliasEntry* next = e->next;
+                    if (e->Key == this) {
+                        BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* next = e->pNext;
                         if (next == BGSRefAlias_AllFactionArraysMap_at_8.sentinel) {
                             if (prev)
-                                prev->next = BGSRefAlias_AllFactionArraysMap_at_8.sentinel;
-                            e->next = 0;
+                                prev->pNext = BGSRefAlias_AllFactionArraysMap_at_8.sentinel;
+                            e->pNext = 0;
                         } else {
-                            e->next = 0;
-                            memcpy_s(e, sizeof(AliasEntry), next, sizeof(AliasEntry));
-                            next->next = 0;
+                            e->pNext = 0;
+                            memcpy_s(e, sizeof(BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr), next, sizeof(BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr));
+                            next->pNext = 0;
                         }
                         ++BGSRefAlias_AllFactionArraysMap_at_8.freeCount;
                         break;
                     }
                     prev = e;
-                    e = e->next;
+                    e = e->pNext;
                 } while (e != BGSRefAlias_AllFactionArraysMap_at_8.sentinel);
             }
         }
@@ -377,26 +377,26 @@ BGSRefAlias::~BGSRefAlias()
                 MemoryManager_Instance_cbuffer.Deallocate(value, false);
             }
         if (BGSRefAlias_AllPackageArraysMap_at_8.entries) {
-            AliasEntry* e = &BGSRefAlias_AllPackageArraysMap_at_8.entries[size_t((uint32_t)((uint64_t)this >> 3)) & (BGSRefAlias_AllPackageArraysMap_at_8.capacity - 1)];
-            if (e->next) {
-                AliasEntry* prev = 0;
+            BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* e = &BGSRefAlias_AllPackageArraysMap_at_8.entries[size_t((uint32_t)((uint64_t)this >> 3)) & (BGSRefAlias_AllPackageArraysMap_at_8.capacity - 1)];
+            if (e->pNext) {
+                BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* prev = 0;
                 do {
-                    if (e->key == this) {
-                        AliasEntry* next = e->next;
+                    if (e->Key == this) {
+                        BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* next = e->pNext;
                         if (next == BGSRefAlias_AllPackageArraysMap_at_8.sentinel) {
                             if (prev)
-                                prev->next = BGSRefAlias_AllPackageArraysMap_at_8.sentinel;
-                            e->next = 0;
+                                prev->pNext = BGSRefAlias_AllPackageArraysMap_at_8.sentinel;
+                            e->pNext = 0;
                         } else {
-                            e->next = 0;
-                            memcpy_s(e, sizeof(AliasEntry), next, sizeof(AliasEntry));
-                            next->next = 0;
+                            e->pNext = 0;
+                            memcpy_s(e, sizeof(BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr), next, sizeof(BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr));
+                            next->pNext = 0;
                         }
                         ++BGSRefAlias_AllPackageArraysMap_at_8.freeCount;
                         break;
                     }
                     prev = e;
-                    e = e->next;
+                    e = e->pNext;
                 } while (e != BGSRefAlias_AllPackageArraysMap_at_8.sentinel);
             }
         }
@@ -409,26 +409,26 @@ BGSRefAlias::~BGSRefAlias()
             if (value)
                 delete value;
         if (BGSRefAlias_AllKeywordDataMap_at_8.entries) {
-            AliasEntry* e = &BGSRefAlias_AllKeywordDataMap_at_8.entries[size_t((uint32_t)((uint64_t)this >> 3)) & (BGSRefAlias_AllKeywordDataMap_at_8.capacity - 1)];
-            if (e->next) {
-                AliasEntry* prev = 0;
+            BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* e = &BGSRefAlias_AllKeywordDataMap_at_8.entries[size_t((uint32_t)((uint64_t)this >> 3)) & (BGSRefAlias_AllKeywordDataMap_at_8.capacity - 1)];
+            if (e->pNext) {
+                BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* prev = 0;
                 do {
-                    if (e->key == this) {
-                        AliasEntry* next = e->next;
+                    if (e->Key == this) {
+                        BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* next = e->pNext;
                         if (next == BGSRefAlias_AllKeywordDataMap_at_8.sentinel) {
                             if (prev)
-                                prev->next = BGSRefAlias_AllKeywordDataMap_at_8.sentinel;
-                            e->next = 0;
+                                prev->pNext = BGSRefAlias_AllKeywordDataMap_at_8.sentinel;
+                            e->pNext = 0;
                         } else {
-                            e->next = 0;
-                            memcpy_s(e, sizeof(AliasEntry), next, sizeof(AliasEntry));
-                            next->next = 0;
+                            e->pNext = 0;
+                            memcpy_s(e, sizeof(BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr), next, sizeof(BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr));
+                            next->pNext = 0;
                         }
                         ++BGSRefAlias_AllKeywordDataMap_at_8.freeCount;
                         break;
                     }
                     prev = e;
-                    e = e->next;
+                    e = e->pNext;
                 } while (e != BGSRefAlias_AllKeywordDataMap_at_8.sentinel);
             }
         }
@@ -436,26 +436,26 @@ BGSRefAlias::~BGSRefAlias()
     }
     {
         if (BGSRefAlias_AllDisplayNamesMap_at_8.entries) {
-            AliasEntry* e = &BGSRefAlias_AllDisplayNamesMap_at_8.entries[size_t((uint32_t)((uint64_t)this >> 3)) & (BGSRefAlias_AllDisplayNamesMap_at_8.capacity - 1)];
-            if (e->next) {
-                AliasEntry* prev = 0;
+            BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* e = &BGSRefAlias_AllDisplayNamesMap_at_8.entries[size_t((uint32_t)((uint64_t)this >> 3)) & (BGSRefAlias_AllDisplayNamesMap_at_8.capacity - 1)];
+            if (e->pNext) {
+                BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* prev = 0;
                 do {
-                    if (e->key == this) {
-                        AliasEntry* next = e->next;
+                    if (e->Key == this) {
+                        BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* next = e->pNext;
                         if (next == BGSRefAlias_AllDisplayNamesMap_at_8.sentinel) {
                             if (prev)
-                                prev->next = BGSRefAlias_AllDisplayNamesMap_at_8.sentinel;
-                            e->next = 0;
+                                prev->pNext = BGSRefAlias_AllDisplayNamesMap_at_8.sentinel;
+                            e->pNext = 0;
                         } else {
-                            e->next = 0;
-                            memcpy_s(e, sizeof(AliasEntry), next, sizeof(AliasEntry));
-                            next->next = 0;
+                            e->pNext = 0;
+                            memcpy_s(e, sizeof(BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr), next, sizeof(BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr));
+                            next->pNext = 0;
                         }
                         ++BGSRefAlias_AllDisplayNamesMap_at_8.freeCount;
                         break;
                     }
                     prev = e;
-                    e = e->next;
+                    e = e->pNext;
                 } while (e != BGSRefAlias_AllDisplayNamesMap_at_8.sentinel);
             }
         }
@@ -466,26 +466,26 @@ BGSRefAlias::~BGSRefAlias()
 
     {
         if (AllDeathItemMap_at_8.entries) {
-            AliasEntry* e = &AllDeathItemMap_at_8.entries[size_t((uint32_t)((uint64_t)this >> 3)) & (AllDeathItemMap_at_8.capacity - 1)];
-            if (e->next) {
-                AliasEntry* prev = 0;
+            BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* e = &AllDeathItemMap_at_8.entries[size_t((uint32_t)((uint64_t)this >> 3)) & (AllDeathItemMap_at_8.capacity - 1)];
+            if (e->pNext) {
+                BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* prev = 0;
                 do {
-                    if (e->key == this) {
-                        AliasEntry* next = e->next;
+                    if (e->Key == this) {
+                        BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* next = e->pNext;
                         if (next == AllDeathItemMap_at_8.sentinel) {
                             if (prev)
-                                prev->next = AllDeathItemMap_at_8.sentinel;
-                            e->next = 0;
+                                prev->pNext = AllDeathItemMap_at_8.sentinel;
+                            e->pNext = 0;
                         } else {
-                            e->next = 0;
-                            memcpy_s(e, sizeof(AliasEntry), next, sizeof(AliasEntry));
-                            next->next = 0;
+                            e->pNext = 0;
+                            memcpy_s(e, sizeof(BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr), next, sizeof(BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr));
+                            next->pNext = 0;
                         }
                         ++AllDeathItemMap_at_8.freeCount;
                         break;
                     }
                     prev = e;
-                    e = e->next;
+                    e = e->pNext;
                 } while (e != AllDeathItemMap_at_8.sentinel);
             }
         }
@@ -552,7 +552,7 @@ public:
     bool IsInAlias(const BGSRefAlias* alias) const;
     class ExtraTextDisplayData* GetTextData() const;
 
-    unsigned refCount;
+    unsigned uiRefCount;
     BaseExtraList ExtraData;
     BSReadWriteLock ExtraRWLock;
 };

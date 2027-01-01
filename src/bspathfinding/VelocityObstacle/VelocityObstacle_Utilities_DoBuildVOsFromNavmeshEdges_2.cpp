@@ -94,16 +94,16 @@ struct Arena;
 extern void BSTObjectArenaScrapAllocBase_ctor(void *) throw();
 extern void BSTObjectArena_dtor_BSNavmesh(Arena *) throw();
 struct Arena {
-  void *heap, *head, **next, *tail, *free, *endValue, *firstValue;
+  void *pScrapHeap, *pHead, **ppTail, *pCurr, *pAvail, *pCurrAddPos, *pCurrHeadPos;
   unsigned size;
   Arena() {
     BSTObjectArenaScrapAllocBase_ctor(this);
-    head = 0;
-    next = &head;
-    tail = 0;
-    free = 0;
-    endValue = 0;
-    firstValue = 0;
+    pHead = 0;
+    ppTail = &pHead;
+    pCurr = 0;
+    pAvail = 0;
+    pCurrAddPos = 0;
+    pCurrHeadPos = 0;
     size = 0;
   }
   ~Arena() { BSTObjectArena_dtor_BSNavmesh(this); }

@@ -34,7 +34,7 @@ class BGSLocAlias {
 public:
     virtual ~BGSLocAlias();
 
-    void* aliasName;
+    void* AliasName;
     TESQuest* pOwningQuest;
     unsigned int uiAliasID;
 };
@@ -183,7 +183,7 @@ static ScriptTypeInfo ObjectParameterType(ScriptVirtualMachine* a_vm, unsigned i
 // A native function of one parameter of BGSLocAlias returning nothing (BGSLocation*).
 struct ScriptNativeFunction1 : ScriptNativeFunctionBase
 {
-	void* m_callback;
+	void* pStub;
 
 	ScriptNativeFunction1* BSScript_NativeFunction1_BGSLocAlias_void_BGSLocation_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
 };
@@ -191,7 +191,7 @@ struct ScriptNativeFunction1 : ScriptNativeFunctionBase
 ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_BGSLocAlias_void_BGSLocation_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 1);
-	m_callback = a_callback;
+	pStub = a_callback;
 	m_vtable = &BSScript_NativeFunction1_BGSLocAlias_void_BGSLocation_vftable;
 	ScriptStateScope stateScope;
 	m_returnType = RawParameterType(0, false);
@@ -223,19 +223,19 @@ struct TypeInfo
 };
 
 // A script variable: a type word and a value word. Releases its contents when it goes out of scope.
-struct LocalVariable
+struct BSScript_Variable
 {
-	~LocalVariable() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+	~BSScript_Variable() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
 
 	// Takes over the other variable's contents by exchanging them with its own.
-	LocalVariable& operator=(LocalVariable&& arOther)
+	BSScript_Variable& operator=(BSScript_Variable&& arOther)
 	{
-		std::swap(arOther.kType, kType);
+		std::swap(arOther.VarType, VarType);
 		std::swap(arOther.uiValue, uiValue);
 		return *this;
 	}
 
-	TypeInfo kType;  // 00
+	TypeInfo VarType;  // 00
 	uint64_t uiValue;          // 08
 };
 
@@ -247,15 +247,15 @@ void* BSScript_Internal_CreateVarFromValue_BGSLocation_BGSBGSLocAliasBindings(vo
 
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSLocAlias_BGSLocation(LocalVariable& arSelf,
+bool BSScript_NativeFunction0_StubHandler_CallStub_BGSLocAlias_BGSLocation(BSScript_Variable& arSelf,
 	Return* (*apStub)(IVirtualMachine*, unsigned int, Self*), VirtualMachine* apVM,
-	unsigned int auiStackID, LocalVariable& arRetValue)
+	unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self* self = static_cast<Self*>(BSScript_TypeTraits_BGSLocAlias_ExtractFromVariable(&arSelf, apVM));
 	bool bSuccess = false;
 	if (self) {
 		bSuccess = true;
-		LocalVariable kResult;
+		BSScript_Variable kResult;
 		BSScript_Internal_CreateVarFromValue_BGSLocation_BGSBGSLocAliasBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}

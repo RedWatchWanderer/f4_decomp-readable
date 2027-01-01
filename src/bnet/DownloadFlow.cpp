@@ -693,10 +693,10 @@ struct CountSource
 
 typedef void (*Callback)(void*);
 
-struct Record
+struct bnet_UniquePtr_bnet_FileChunk
 {
-    void* first;
-    Callback second;
+    void* m_ptr;
+    Callback m_deleter;
 };
 
 struct Block
@@ -719,7 +719,7 @@ struct Object
     uint8_t unk2d0[0x20];
     uint8_t workState[0x11b8];
     uint64_t counter;
-    Record pending;
+    bnet_UniquePtr_bnet_FileChunk pending;
     uint8_t cleanup[0x60];
     uint64_t flag1520;
 };
@@ -729,7 +729,7 @@ uint32_t CryptLibrary_Encryptor_UpdateDecrypt(void* manager, void* cell, uint8_t
 uint64_t bnet_DownloadFlow_Decompress(Object* object, void* manager, void* cell);
 uint32_t CryptLibrary_Encryptor_CloseDecrypt(uint8_t* workState);
 void CryptLibrary_CompressorStream_Reset(uint8_t* cleanup);
-void bnet_UniquePtr_bnet_FileChunk_reset(Record* pending);
+void bnet_UniquePtr_bnet_FileChunk_reset(bnet_UniquePtr_bnet_FileChunk* pending);
 void bnet_DownloadFlow_SetFileTransferCompleted(Object* object);
 void bnet_DownloadFlow_SendChunk(Object* object);
 void bnet_DownloadFlow_DownloadCdpChunk(Object* object);
@@ -740,30 +740,30 @@ void bnet_DownloadFlow_OnCdpChunkDownloaded(Object* object, void* unused, Block*
     if (code)
         return bnet_DownloadFlow_CompleteWithError(object, code, argument);
 
-    Record* pending = &object->pending;
-    Callback saved = pending->second;
-    pending->second = entry->callback;
+    bnet_UniquePtr_bnet_FileChunk* pending = &object->pending;
+    Callback saved = pending->m_deleter;
+    pending->m_deleter = entry->callback;
     entry->callback = saved;
-    void* previous = pending->first;
-    pending->first = entry->node;
+    void* previous = pending->m_ptr;
+    pending->m_ptr = entry->node;
     entry->node = previous;
     if (entry->callback)
         entry->callback(previous);
     entry->node = 0;
 
-    Node* firstNode = static_cast<Node*>(pending->first);
+    Node* firstNode = static_cast<Node*>(pending->m_ptr);
     void* cell = firstNode->cell;
     uint64_t result = CryptLibrary_Encryptor_UpdateDecrypt(object->manager, cell, object->workState)
         ? 0x15000000000000ull : 0ull;
     if (result)
         return bnet_DownloadFlow_CompleteWithError(object, result, argument);
 
-    void* sharedCell = static_cast<Node*>(pending->first)->cell;
+    void* sharedCell = static_cast<Node*>(pending->m_ptr)->cell;
     uint64_t check = bnet_DownloadFlow_Decompress(object, object->manager, sharedCell);
     if (check)
         return bnet_DownloadFlow_CompleteWithError(object, check, argument);
 
-    Node* checkNode = static_cast<Node*>(pending->first);
+    Node* checkNode = static_cast<Node*>(pending->m_ptr);
     bool empty = (checkNode->type == bnet_FileChunk_UNKNOWN_SIZE)
         ? (checkNode->cell == 0) : (checkNode->type == 0);
     if (empty)

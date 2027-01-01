@@ -1150,7 +1150,7 @@ struct CombatInventoryItemStaff {
     virtual void CreateCaster() {}
     virtual void* getCasterData() { return nullptr; }
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct NiRefObject {
@@ -1166,7 +1166,7 @@ struct VptrOverlay { void* vptr; };
 class MagicItem;
 struct CombatMagicCasterInvisibility : NiRefObject {
     CombatInventoryItemStaff* owner;
-    void* data;
+    void* pMagic;
 };
 
 CombatMagicCasterInvisibility* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterInvisibility(CombatInventoryItemStaff* item) {
@@ -1180,8 +1180,8 @@ CombatMagicCasterInvisibility* CombatInventoryItemMagicT_CreateCaster_CombatInve
         ((VptrOverlay*)obj)->vptr = &CombatMagicCaster_vftable;
         CombatInventoryItemStaff* CombatMagicCasterInvisibility::* pOwner = &CombatMagicCasterInvisibility::owner;
         obj->*pOwner = item;
-        if (item) _InterlockedIncrement(&item->refCount);
-        obj->data = obj->owner->getCasterData();
+        if (item) _InterlockedIncrement(&item->m_uiRefCount);
+        obj->pMagic = obj->owner->getCasterData();
         ((VptrOverlay*)obj)->vptr = &CombatMagicCasterInvisibility_vftable;
         return obj;
     }
@@ -2672,14 +2672,14 @@ void BSTDerivedCreator_CombatMagicCasterWard_CombatObjectBase_Destroy(void*, Com
 
 // @f4 0x14107eed0  bscore/BSTScatterTable.h:211
 struct Self {
-    void* f0;
-    void* f1;
-    void* value;
+    void* Key;
+    void* Value;
+    void* pNext;
 };
 
 void BSTScatterTableKernel_DestructEntry_uint64(Self* apEntry)
 {
-    apEntry->value = nullptr;
+    apEntry->pNext = nullptr;
 }
 
 // @f4 0x14107eee0  game/ai/combat/CombatInventoryItem.h:447
@@ -3572,15 +3572,15 @@ void CombatMagicCaster_Equip()
 namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_GetAt {
 // BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_GetAt: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
 // src: reasoned (name unknown)
-struct Object {
-    uint64_t* data;  // 00
+struct BSTArray_NiPointer_CombatThreat {
+    uint64_t* pBuffer;  // 00
 
     uint64_t* BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_GetAt(uint32_t a_index);
 };
 
-uint64_t* Object::BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_GetAt(uint32_t aiIndex)
+uint64_t* BSTArray_NiPointer_CombatThreat::BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_GetAt(uint32_t aiIndex)
 {
-    return &data[aiIndex];
+    return &pBuffer[aiIndex];
 }
 }   // namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_GetAt
 
@@ -3604,19 +3604,19 @@ void BSTHashMapBase_GetAt_CombatMagicEffectData(Object* apArg1)
 
 // @f4 0x14107f310  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_CombatMagicCaster_2 {
-struct HashTable {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    TableEntry* sentinel;
+    TableEntry* pTerminator;
 
     TableEntry* BSTScatterTableKernel_GetAt_CombatMagicCaster_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_CombatMagicCaster_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
+TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_CombatMagicCaster_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
+        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
         if (entry && entry->next) {
             uint64_t k = aKey;
             do {
@@ -3625,7 +3625,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_CombatMagicCaster_2(TableEntr
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != sentinel);
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -3637,49 +3637,49 @@ namespace ns_BSTScatterTableBase_GetAtImpl_CombatMagicEffectData {
 void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
 // One chained entry of the map: the key, the value and the next entry.
-struct HashEntry {
-    const void *key;    // +0x00
-    uint64_t value;     // +0x08
-    HashEntry *next;    // +0x10
+struct BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr {
+    const void *Key;    // +0x00
+    uint64_t Value;     // +0x08
+    BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr *pNext;    // +0x10
 };
 
 // The map: a bucket array of chained entries plus the end marker it stops at.
-struct HashTable {
+struct BSTScatterTableBase {
     uint32_t unk000;      // +0x00
-    uint32_t mask;        // +0x04
-    uint32_t unk008;      // +0x08
-    uint32_t unk00c;      // +0x0c
-    HashEntry *end;       // +0x10
+    uint32_t uiSize;        // +0x04
+    uint32_t uiFree;      // +0x08
+    uint32_t uiLastFree;      // +0x0c
+    BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr *pTerminator;       // +0x10
     uint64_t unk018;      // +0x18
-    HashEntry *buckets;   // +0x20
+    BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr *pTable;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_CombatMagicEffectData(HashTable *table, const void **aKey, uint64_t *aValue)
+bool BSTScatterTableBase_GetAtImpl_CombatMagicEffectData(BSTScatterTableBase *table, const void **aKey, uint64_t *aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
 
-    HashEntry *found = 0;
-    HashEntry *buckets = table->buckets;
+    BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr *found = 0;
+    BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr *buckets = table->pTable;
     if (buckets) {
-        uint64_t index = (table->mask - 1) & (uint64_t)hash;
-        HashEntry *entry = &buckets[index];
-        if (entry && entry->next) {
+        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
+        BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr *entry = &buckets[index];
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->Key == *aKey) {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
+                entry = entry->pNext;
                 if (!entry)
                     break;
-            } while (entry != table->end);
+            } while (entry != table->pTerminator);
         }
     }
 
     bool result = found != 0;
     if (result)
-        *aValue = found->value;
+        *aValue = found->Value;
 
     return result;
 }
@@ -3687,17 +3687,17 @@ bool BSTScatterTableBase_GetAtImpl_CombatMagicEffectData(HashTable *table, const
 
 // @f4 0x14107f410  game/ai/combat/CombatInventoryItem.h:453
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterArmor {
-struct Object
+struct CombatInventoryItemMagicT
 {
     uint8_t unknown000[0x40];
-    float unknown040;
+    float fDuration;
 };
 
 extern float fCombatMagicTacticalDuration_uValue_str;
 
-int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterArmor(Object* object)
+int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterArmor(CombatInventoryItemMagicT* object)
 {
-    return 4 + (fCombatMagicTacticalDuration_uValue_str > object->unknown040);
+    return 4 + (fCombatMagicTacticalDuration_uValue_str > object->fDuration);
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterArmor
 
@@ -3705,23 +3705,23 @@ int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCa
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterBoundItem {
 extern "C" float fCombatMagicTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterBoundItem(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterBoundItem(CombatInventoryItemMagicT* self)
 {
     float val = fCombatMagicTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -3731,23 +3731,23 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagi
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterChameleon {
 extern "C" float fCombatMagicTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterChameleon(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterChameleon(CombatInventoryItemMagicT* self)
 {
     float val = fCombatMagicTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -3757,23 +3757,23 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagi
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterCloak {
 extern "C" float fCombatMagicTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterCloak(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterCloak(CombatInventoryItemMagicT* self)
 {
     float val = fCombatMagicTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -3793,23 +3793,23 @@ unsigned int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_Comb
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterInvisibility {
 extern "C" float fCombatMagicTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterInvisibility(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterInvisibility(CombatInventoryItemMagicT* self)
 {
     float val = fCombatMagicTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -3837,23 +3837,23 @@ int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCa
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterParalyze {
 extern "C" float fCombatParalyzeTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterParalyze(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterParalyze(CombatInventoryItemMagicT* self)
 {
     float val = fCombatParalyzeTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -3914,23 +3914,23 @@ unsigned int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_Comb
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterStagger {
 extern "C" float fCombatMagicTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterStagger(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterStagger(CombatInventoryItemMagicT* self)
 {
     float val = fCombatMagicTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -3940,23 +3940,23 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagi
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterSummon {
 extern "C" float fCombatMagicTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterSummon(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterSummon(CombatInventoryItemMagicT* self)
 {
     float val = fCombatMagicTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -3965,18 +3965,18 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagi
 // @f4 0x14107f5e0  game/ai/combat/CombatInventoryItem.h:453
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterWard {
 // src: reasoned layout from this function: the inventory item (a float at +0x40)
-struct CombatMagicItemView {
+struct CombatInventoryItemMagicT {
     uint8_t unk00[0x38];
-    void* unk38;        // 38 (the item's magic data)
-    float value;        // 40
+    void* pEffect;        // 38 (the item's magic data)
+    float fDuration;        // 40
 };
 
 extern float fCombatMagicBuffDuration_uValue_str;   // the threshold
 
 // src: RTTI (slot 20 of .?AV?$CombatInventoryItemMagicT@VCombatInventoryItemMagic@@VCombatMagicCasterWard@@@@'s vtable); the function's name is not known. It returns 2, or 3 when the threshold fCombatMagicBuffDuration_uValue_str is above the item's +0x40 value.
-uint32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterWard(CombatMagicItemView* item)
+uint32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterWard(CombatInventoryItemMagicT* item)
 {
-    return 2 + (fCombatMagicBuffDuration_uValue_str > item->value);
+    return 2 + (fCombatMagicBuffDuration_uValue_str > item->fDuration);
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterWard
 
@@ -3984,23 +3984,23 @@ uint32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMa
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterArmor {
 extern "C" float fCombatMagicTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterArmor(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterArmor(CombatInventoryItemMagicT* self)
 {
     float val = fCombatMagicTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -4010,23 +4010,23 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPoti
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterBoundItem {
 extern "C" float fCombatMagicTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterBoundItem(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterBoundItem(CombatInventoryItemMagicT* self)
 {
     float val = fCombatMagicTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -4036,23 +4036,23 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPoti
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterChameleon {
 extern "C" float fCombatMagicTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterChameleon(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterChameleon(CombatInventoryItemMagicT* self)
 {
     float val = fCombatMagicTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -4062,23 +4062,23 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPoti
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterCloak {
 extern "C" float fCombatMagicTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterCloak(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterCloak(CombatInventoryItemMagicT* self)
 {
     float val = fCombatMagicTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -4100,23 +4100,23 @@ unsigned int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_Com
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterInvisibility {
 extern "C" float fCombatMagicTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterInvisibility(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterInvisibility(CombatInventoryItemMagicT* self)
 {
     float val = fCombatMagicTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -4146,23 +4146,23 @@ int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicC
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterParalyze {
 extern "C" float fCombatParalyzeTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterParalyze(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterParalyze(CombatInventoryItemMagicT* self)
 {
     float val = fCombatParalyzeTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -4223,23 +4223,23 @@ unsigned int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_Com
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterStagger {
 extern "C" float fCombatMagicTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterStagger(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterStagger(CombatInventoryItemMagicT* self)
 {
     float val = fCombatMagicTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -4249,23 +4249,23 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPoti
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterSummon {
 extern "C" float fCombatMagicTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterSummon(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterSummon(CombatInventoryItemMagicT* self)
 {
     float val = fCombatMagicTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -4274,18 +4274,18 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPoti
 // @f4 0x14107f7d0  game/ai/combat/CombatInventoryItem.h:453
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterWard {
 // src: reasoned layout from this function: the inventory item (a float at +0x40)
-struct CombatMagicItemView {
+struct CombatInventoryItemMagicT {
     uint8_t unk00[0x38];
-    void* unk38;        // 38 (the item's magic data)
-    float value;        // 40
+    void* pEffect;        // 38 (the item's magic data)
+    float fDuration;        // 40
 };
 
 extern float fCombatMagicBuffDuration_uValue_str;   // the threshold
 
 // src: RTTI (slot 20 of .?AV?$CombatInventoryItemMagicT@VCombatInventoryItemPotion@@VCombatMagicCasterWard@@@@'s vtable); the function's name is not known. It returns 2, or 3 when the threshold fCombatMagicBuffDuration_uValue_str is above the item's +0x40 value.
-uint32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterWard(CombatMagicItemView* item)
+uint32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterWard(CombatInventoryItemMagicT* item)
 {
-    return 2 + (fCombatMagicBuffDuration_uValue_str > item->value);
+    return 2 + (fCombatMagicBuffDuration_uValue_str > item->fDuration);
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterWard
 
@@ -4293,23 +4293,23 @@ uint32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatM
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterArmor {
 extern "C" float fCombatMagicTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterArmor(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterArmor(CombatInventoryItemMagicT* self)
 {
     float val = fCombatMagicTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -4319,23 +4319,23 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScro
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterBoundItem {
 extern "C" float fCombatMagicTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterBoundItem(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterBoundItem(CombatInventoryItemMagicT* self)
 {
     float val = fCombatMagicTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -4345,23 +4345,23 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScro
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterChameleon {
 extern "C" float fCombatMagicTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterChameleon(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterChameleon(CombatInventoryItemMagicT* self)
 {
     float val = fCombatMagicTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -4371,23 +4371,23 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScro
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterCloak {
 extern "C" float fCombatMagicTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterCloak(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterCloak(CombatInventoryItemMagicT* self)
 {
     float val = fCombatMagicTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -4407,23 +4407,23 @@ unsigned int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_Com
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterInvisibility {
 extern "C" float fCombatMagicTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterInvisibility(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterInvisibility(CombatInventoryItemMagicT* self)
 {
     float val = fCombatMagicTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -4460,23 +4460,23 @@ int CombatInventoryItemMagicT::GetCategory() {
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterParalyze {
 extern "C" float fCombatParalyzeTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterParalyze(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterParalyze(CombatInventoryItemMagicT* self)
 {
     float val = fCombatParalyzeTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -4533,23 +4533,23 @@ unsigned int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_Com
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterStagger {
 extern "C" float fCombatMagicTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterStagger(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterStagger(CombatInventoryItemMagicT* self)
 {
     float val = fCombatMagicTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -4573,18 +4573,18 @@ uint32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatM
 // @f4 0x14107f9c0  game/ai/combat/CombatInventoryItem.h:453
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterWard {
 // src: reasoned layout from this function: the inventory item (a float at +0x40)
-struct CombatMagicItemView {
+struct CombatInventoryItemMagicT {
     uint8_t unk00[0x38];
-    void* unk38;        // 38 (the item's magic data)
-    float value;        // 40
+    void* pEffect;        // 38 (the item's magic data)
+    float fDuration;        // 40
 };
 
 extern float fCombatMagicBuffDuration_uValue_str;   // the threshold
 
 // src: RTTI (slot 20 of .?AV?$CombatInventoryItemMagicT@VCombatInventoryItemScroll@@VCombatMagicCasterWard@@@@'s vtable); the function's name is not known. It returns 2, or 3 when the threshold fCombatMagicBuffDuration_uValue_str is above the item's +0x40 value.
-uint32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterWard(CombatMagicItemView* item)
+uint32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterWard(CombatInventoryItemMagicT* item)
 {
-    return 2 + (fCombatMagicBuffDuration_uValue_str > item->value);
+    return 2 + (fCombatMagicBuffDuration_uValue_str > item->fDuration);
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterWard
 
@@ -4596,25 +4596,25 @@ namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_Comb
 
 extern const float fCombatMagicTacticalDuration_uValue_str;  // threshold (a game setting's value)
 
-class StaffArmorItem
+class CombatInventoryItemMagicT
 {
 public:
 	uint32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterArmor();
 
 	uint64_t unk00;  // 00
 	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
+	uint64_t Item_pObject;  // 10
+	uint64_t Item_spInstanceData;  // 18
 	uint64_t unk20;  // 20
-	uint64_t unk28;  // 28
+	uint64_t Slot_pEquipSlot;  // 28
 	uint64_t unk30;  // 30
-	uint64_t unk38;  // 38
-	float value;     // 40
+	uint64_t pEffect;  // 38
+	float fDuration;     // 40
 };
 
-uint32_t StaffArmorItem::CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterArmor()
+uint32_t CombatInventoryItemMagicT::CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterArmor()
 {
-	return (fCombatMagicTacticalDuration_uValue_str > value) + 4;
+	return (fCombatMagicTacticalDuration_uValue_str > fDuration) + 4;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterArmor
 
@@ -4622,23 +4622,23 @@ uint32_t StaffArmorItem::CombatInventoryItemMagicT_GetCategory_CombatInventoryIt
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterBoundItem {
 extern "C" float fCombatMagicTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterBoundItem(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterBoundItem(CombatInventoryItemMagicT* self)
 {
     float val = fCombatMagicTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -4648,23 +4648,23 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaf
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterChameleon {
 extern "C" float fCombatMagicTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterChameleon(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterChameleon(CombatInventoryItemMagicT* self)
 {
     float val = fCombatMagicTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -4674,23 +4674,23 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaf
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterCloak {
 extern "C" float fCombatMagicTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterCloak(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterCloak(CombatInventoryItemMagicT* self)
 {
     float val = fCombatMagicTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -4707,23 +4707,23 @@ int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCa
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterInvisibility {
 extern "C" float fCombatMagicTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterInvisibility(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterInvisibility(CombatInventoryItemMagicT* self)
 {
     float val = fCombatMagicTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -4748,23 +4748,23 @@ int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCa
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterParalyze {
 extern "C" float fCombatParalyzeTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterParalyze(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterParalyze(CombatInventoryItemMagicT* self)
 {
     float val = fCombatParalyzeTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -4820,23 +4820,23 @@ int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCa
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterStagger {
 extern "C" float fCombatMagicTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterStagger(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterStagger(CombatInventoryItemMagicT* self)
 {
     float val = fCombatMagicTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -4846,23 +4846,23 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaf
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterSummon {
 extern "C" float fCombatMagicTacticalDuration_uValue_str;
 
-struct TargetStruct
+struct CombatInventoryItemMagicT
 {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    float unk40;
+    uint64_t pEffect;
+    float fDuration;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterSummon(TargetStruct* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterSummon(CombatInventoryItemMagicT* self)
 {
     float val = fCombatMagicTacticalDuration_uValue_str;
-    bool is_greater = (val > self->unk40);
+    bool is_greater = (val > self->fDuration);
 
     return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
@@ -4871,18 +4871,18 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaf
 // @f4 0x14107fbb0  game/ai/combat/CombatInventoryItem.h:453
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterWard {
 // src: reasoned layout from this function: the inventory item (a float at +0x40)
-struct CombatMagicItemView {
+struct CombatInventoryItemMagicT {
     uint8_t unk00[0x38];
-    void* unk38;        // 38 (the item's magic data)
-    float value;        // 40
+    void* pEffect;        // 38 (the item's magic data)
+    float fDuration;        // 40
 };
 
 extern float fCombatMagicBuffDuration_uValue_str;   // the threshold
 
 // src: RTTI (slot 20 of .?AV?$CombatInventoryItemMagicT@VCombatInventoryItemStaff@@VCombatMagicCasterWard@@@@'s vtable); the function's name is not known. It returns 2, or 3 when the threshold fCombatMagicBuffDuration_uValue_str is above the item's +0x40 value.
-uint32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterWard(CombatMagicItemView* item)
+uint32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterWard(CombatInventoryItemMagicT* item)
 {
-    return 2 + (fCombatMagicBuffDuration_uValue_str > item->value);
+    return 2 + (fCombatMagicBuffDuration_uValue_str > item->fDuration);
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterWard
 
@@ -7380,17 +7380,17 @@ void CombatMagicEffectDataManager::GetEffectData(void* auiKey)
 // @f4 0x141083130  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<unsigned___int64, CombatMagicEffectData*>: one slot of the hash table.
 struct UInt64CombatMagicEffectDataEntry {
-    uint64_t key;
-    void* value;
-    UInt64CombatMagicEffectDataEntry* next;
+    uint64_t Key;
+    void* Value;
+    UInt64CombatMagicEffectDataEntry* pNext;
 };
 
 // BSTScatterTableKernel for keys unsigned___int64 and values CombatMagicEffectData*: the counts of a hash table.
 struct UInt64CombatMagicEffectDataEntryKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
     UInt64CombatMagicEffectDataEntry* GetNewEntry(UInt64CombatMagicEffectDataEntry* apTable);
@@ -7400,15 +7400,15 @@ struct UInt64CombatMagicEffectDataEntryKernel {
 UInt64CombatMagicEffectDataEntry* UInt64CombatMagicEffectDataEntryKernel::GetNewEntry(UInt64CombatMagicEffectDataEntry* apTable)
 {
     UInt64CombatMagicEffectDataEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }

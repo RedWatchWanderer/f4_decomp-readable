@@ -19,16 +19,16 @@ public:
     void Clear();
 
     uint8_t auiData00[0x18];
-    uint8_t* pBuffer;  // +0x18
-    uint8_t auiData20[8];
-    uint64_t uiSize;   // +0x28
+    uint8_t* pData;  // +0x18
+    uint8_t Capacity[8];
+    uint64_t Offset;   // +0x28
 };
 
 class BSBinarySerializer {
 public:
     BSBinarySerializer(BSByteBuffer& arBuffer);
 
-    BSByteBuffer* pBuffer;
+    BSByteBuffer* rByteBuffer;
 };
 
 class PipboyDataManager {
@@ -36,7 +36,7 @@ public:
     void SerializeChanges(BSBinarySerializer& arSerializer, bool abFullSync);
 
     uint8_t auiData00[0x15];
-    bool bHasChanges;  // +0x15
+    bool RootObject_IsDirtyToCompanion;  // +0x15
 };
 
 extern PipboyDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;  // the PipboyDataManager singleton
@@ -85,10 +85,10 @@ void PipboyCompanionService::SendDataUpdate()
         BSAutoLock<BSSpinLock> kAutoLock(kConnectionLock);
         if (pConnection && !bShuttingDown) {
         PipboyDataManager* rdataManager = BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
-        if (!bFullSyncDone || rdataManager->bHasChanges) {
+        if (!bFullSyncDone || rdataManager->RootObject_IsDirtyToCompanion) {
             BSBinarySerializer serializer(SerializationBuffer);
             rdataManager->SerializeChanges(serializer, !bFullSyncDone);
-            pConnection->QueueMessage(SerializationBuffer.pBuffer, SerializationBuffer.uiSize, static_cast<BSCompanionConnection::MESSAGE_TYPE>(::BSCompanionConnection::DATA_UPDATE));
+            pConnection->QueueMessage(SerializationBuffer.pData, SerializationBuffer.Offset, static_cast<BSCompanionConnection::MESSAGE_TYPE>(::BSCompanionConnection::DATA_UPDATE));
             SerializationBuffer.Clear();
             bFullSyncDone = true;
         }
@@ -375,28 +375,28 @@ struct BSCompanionConnection // src: PDB 1.10.155
     void** vtable; // 0x00
 };
 
-struct GameString {
+struct std_basic_string_char {
     union {
         char buffer[0x10];
         const char* ptr;
-    } data;
-    size_t length;   // 0x10
-    size_t capacity; // 0x18
+    } _Bx;
+    size_t _Mysize;   // 0x10
+    size_t _Myres; // 0x18
 
     const char* c_str() const
     {
-        return capacity >= 0x10 ? data.ptr : data.buffer;
+        return _Myres >= 0x10 ? _Bx.ptr : _Bx.buffer;
     }
 };
 
-struct CompanionService // src: PDB 1.10.155
+struct BSCompanionService_PipboyCompanionService // src: PDB 1.10.155
 {
     void** vtable;                        // 0x00
     char pad08[4];                        // 0x08
     BSSpinLock ConnectionLock;            // 0x0c
     char pad14[4];                        // 0x14
     BSCompanionConnection* pConnection;   // 0x18
-    GameString Settings;                  // 0x20
+    std_basic_string_char Settings;                  // 0x20
     char pad40[0xD0];                     // 0x40
     void* ReceiveStartSemaphore;          // 0x110
     void* ReceiveEndSemaphore;            // 0x118
@@ -411,7 +411,7 @@ struct ConnectionLockGuard
 {
     BSSpinLock* pLock;
 
-    ConnectionLockGuard(CompanionService* apService) throw() : pLock(&apService->ConnectionLock)
+    ConnectionLockGuard(BSCompanionService_PipboyCompanionService* apService) throw() : pLock(&apService->ConnectionLock)
     {
         BSSpinLock_Lock(pLock, nullptr);
     }
@@ -433,7 +433,7 @@ struct ConnectionLockGuard
 };
 
 // BSCompanionService<PipboyCompanionService>::ProcessConnection  // src: PDB 1.10.155
-char BSCompanionService_PipboyCompanionService_ProcessConnection(CompanionService* thisPtr, BSCompanionConnection* apConnection)
+char BSCompanionService_PipboyCompanionService_ProcessConnection(BSCompanionService_PipboyCompanionService* thisPtr, BSCompanionConnection* apConnection)
 {
     if (thisPtr->bShouldCleanConnection) {
         WaitForSingleObject(thisPtr->ReceiveEndSemaphore, 0xFFFFFFFF);
@@ -457,19 +457,19 @@ char BSCompanionService_PipboyCompanionService_ProcessConnection(CompanionServic
     {
         ConnectionLockGuard connectionGuard(thisPtr);
 
-        const GameString* pSettings = &thisPtr->Settings;
+        const std_basic_string_char* pSettings = &thisPtr->Settings;
         thisPtr->pConnection = apConnection;
-        BSCompanionConnection_SyncSendMessage(apConnection, (const unsigned char*)pSettings->c_str(), thisPtr->Settings.length, ::BSCompanionConnection::CONNECTION_ACCEPTED);
+        BSCompanionConnection_SyncSendMessage(apConnection, (const unsigned char*)pSettings->c_str(), thisPtr->Settings._Mysize, ::BSCompanionConnection::CONNECTION_ACCEPTED);
     }
 
-    ((void (**)(CompanionService*))thisPtr->vtable)[2](thisPtr);
+    ((void (**)(BSCompanionService_PipboyCompanionService*))thisPtr->vtable)[2](thisPtr);
     BSCompanionConnection* connection = thisPtr->pConnection;
     ((::BSCompanionConnection *)connection)->RegisterOnDisconnect(thisPtr);
 
     ReleaseSemaphore(thisPtr->ReceiveStartSemaphore, 1, nullptr);
     ReleaseSemaphore(thisPtr->SendStartSemaphore, 1, nullptr);
 
-    ((void (**)(CompanionService*))thisPtr->vtable)[4](thisPtr);
+    ((void (**)(BSCompanionService_PipboyCompanionService*))thisPtr->vtable)[4](thisPtr);
     return 1;
 }
 }   // namespace ns_BSCompanionService_PipboyCompanionService_ProcessConnection
@@ -492,44 +492,44 @@ public:
 
 
 
-class Target {
+class BSCompanionService_PipboyCompanionService {
 public:
     uint64_t m_unk00;
     uint32_t m_unk08;
-    BSSpinLock m_lock;
+    BSSpinLock ConnectionLock;
     uint32_t m_unk14;
-    BSCompanionConnection* m_unk18;
+    BSCompanionConnection* pConnection;
     uint64_t m_unk20;
     uint64_t m_unk28;
-    uint64_t m_unk30;
-    uint64_t m_unk38;
-    BSCompanionIListener* m_unk40;
-    BSCompanionThread m_thread48;
-    bool m_unkA8;
-    BSCompanionThread m_threadB0;
-    void* m_sem110;
-    uint64_t m_unk118;
-    BSCompanionThread m_thread120;
-    void* m_sem180;
+    uint64_t Settings__Mysize;
+    uint64_t Settings__Myres;
+    BSCompanionIListener* pListener;
+    BSCompanionThread ServiceThread;
+    bool bShouldRun;
+    BSCompanionThread ReceiveThread;
+    void* ReceiveStartSemaphore;
+    uint64_t ReceiveEndSemaphore;
+    BSCompanionThread SendThread;
+    void* SendStartSemaphore;
 
     void Shutdown();
 };
 
-void Target::Shutdown() {
-    m_unkA8 = false;
+void BSCompanionService_PipboyCompanionService::Shutdown() {
+    bShouldRun = false;
     {
-        LockGuard guard(&m_lock);
-        if (m_unk18 && m_unk18->IsConnected()) {
-            m_unk18->Disconnect();
+        LockGuard guard(&ConnectionLock);
+        if (pConnection && pConnection->IsConnected()) {
+            pConnection->Disconnect();
         }
     }
-    ReleaseSemaphore(m_sem110, 1, 0);
-    ReleaseSemaphore(m_sem180, 1, 0);
-    m_threadB0.Close();
-    m_thread120.Close();
-    m_thread48.Close();
-    if (m_unk40) {
-        delete m_unk40;
+    ReleaseSemaphore(ReceiveStartSemaphore, 1, 0);
+    ReleaseSemaphore(SendStartSemaphore, 1, 0);
+    ReceiveThread.Close();
+    SendThread.Close();
+    ServiceThread.Close();
+    if (pListener) {
+        delete pListener;
     }
 }
 }   // namespace ns_BSCompanionService_PipboyCompanionService_Shutdown

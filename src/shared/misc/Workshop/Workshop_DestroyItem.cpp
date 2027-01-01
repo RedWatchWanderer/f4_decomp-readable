@@ -87,9 +87,9 @@ namespace Workshop
 {
     struct ItemDestroyedEvent
     {
-        ItemDestroyedEvent(TESObjectREFR* apWorkshop, TESObjectREFR* apItem) : spWorkshop(apWorkshop), spItem(apItem) {}
+        ItemDestroyedEvent(TESObjectREFR* apWorkshop, TESObjectREFR* apItem) : spWorkshop(apWorkshop), spObjectDestroyed(apItem) {}
         NiPointer<TESObjectREFR> spWorkshop;
-        NiPointer<TESObjectREFR> spItem;
+        NiPointer<TESObjectREFR> spObjectDestroyed;
     };
 
     template <class T> BSTEventSource<T>& QSource();

@@ -44,19 +44,19 @@ public:
     TweenMenuCameraState(TESCamera* camera, uint32_t id);
     virtual ~TweenMenuCameraState();
 
-    NiQuaternion initialRotation;
-    uint32_t tweenState;
-    NiPoint2 initialOffset;
-    NiPoint2 currentOffset;
-    float tweenTimer;
-    float tweenDuration;
-    bool tweenComplete;
+    NiQuaternion InitialRotation;
+    uint32_t fInitialFOV;
+    NiPoint2 CurrentAddedRot;
+    NiPoint2 TargetAddedRot;
+    float fCurrentAddedFOV;
+    float fTargetAddedFOV;
+    bool bEndingState;
 };
 
 // src: RTTI (TweenMenuCameraState vtable)
 TweenMenuCameraState::TweenMenuCameraState(TESCamera* arCamera, uint32_t auiID)
-    : TESCameraState(arCamera, auiID), initialRotation(NiQuaternion_IDENTITY), tweenState(0), initialOffset(NiPoint2_ZERO),
-      currentOffset(NiPoint2_ZERO), tweenTimer(0), tweenDuration(0), tweenComplete(false)
+    : TESCameraState(arCamera, auiID), InitialRotation(NiQuaternion_IDENTITY), fInitialFOV(0), CurrentAddedRot(NiPoint2_ZERO),
+      TargetAddedRot(NiPoint2_ZERO), fCurrentAddedFOV(0), fTargetAddedFOV(0), bEndingState(false)
 {
 }
 }   // namespace ns_TweenMenuCameraState_ctor
@@ -115,12 +115,12 @@ public:
     void End();   // TweenMenuCameraState's End (src: CommonLibF4 TESCamera.h, slot 0A)
 
     unsigned char unknown020[0x18];
-    float savedWorldFOV;   // 038
+    float fInitialFOV;   // 038
 };
 
 void TweenMenuCameraState::End()
 {
-    static_cast<PlayerCamera*>(camera)->worldFOV = savedWorldFOV;
+    static_cast<PlayerCamera*>(camera)->worldFOV = fInitialFOV;
 }
 }   // namespace ns_TweenMenuCameraState_End
 
@@ -155,17 +155,17 @@ public:
     virtual void TweenMenuCameraState_GetRotation(Quat* arRotation);
 
     char pad[0x20];
-    Quat base;
-    float unk38;
-    float yaw;
-    float pitch;
+    Quat InitialRotation;
+    float fInitialFOV;
+    float CurrentAddedRot_x;
+    float CurrentAddedRot_y;
 };
 
 void LocalTweenMenuCameraState::TweenMenuCameraState_GetRotation(Quat* arRotation)
 {
     Quat offset;
-    NiQuaternion_FromEulerAnglesXYZ(&offset, yaw, 0.0f, pitch);
-    Quat q = base;
+    NiQuaternion_FromEulerAnglesXYZ(&offset, CurrentAddedRot_x, 0.0f, CurrentAddedRot_y);
+    Quat q = InitialRotation;
     Quat r = *NiQuaternion_operator_mul_assign(&q, &offset);
     *arRotation = r;
 }

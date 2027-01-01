@@ -81,17 +81,17 @@ float TESCombatStyle_QRangedScoreMult(const layout::TESCombatStyle* self)
 // @f4 0x14030e9a0  shared/tesforms/objects/TESCombatStyle.h:204
 struct C {
     long long unk00;
-    long long unk08;
+    long long SourceFiles;
     long long unk10;
     long long unk18;
     long long unk20;
     long long unk28;
-    float unk30;
+    float GeneralData_fMagicScoreMult;
 };
 
 float TESCombatStyle_QMagicScoreMult(C* self)
 {
-    return self->unk30;
+    return self->GeneralData_fMagicScoreMult;
 }
 
 // @f4 0x14030e9b0  shared/tesforms/objects/TESCombatStyle.h:205
@@ -770,30 +770,30 @@ CombatStyleGeneralData* CombatStyleGeneralData_ctor(CombatStyleGeneralData* apTh
 
 // @f4 0x14030ec80  shared/tesforms/objects/TESCombatStyle.cpp:54
 struct CombatStyleMeleeData_ctor_Struct {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
-    uint32_t unk24;
+    uint32_t fAttackIncapacitatedMult;
+    uint32_t fPowerAttackIncapacitatedMult;
+    uint32_t fPowerAttackBlockingMult;
+    uint32_t fBashMult;
+    uint32_t fBashRecoiledMult;
+    uint32_t fBashAttackMult;
+    uint32_t fBashPowerAttackMult;
+    uint32_t fSpecialAttackMult;
+    uint32_t fBlockWhenIncapacitatedMult;
+    uint32_t fAttackWhenIncapacitatedMult;
 };
 
 extern "C" CombatStyleMeleeData_ctor_Struct* CombatStyleMeleeData_ctor(CombatStyleMeleeData_ctor_Struct* self)
 {
-    self->unk00 = 0x3F800000U;
-    self->unk04 = 0x3F800000U;
-    self->unk08 = 0x3F800000U;
-    self->unk0c = 0x3F800000U;
-    self->unk10 = 0x3F800000U;
-    self->unk14 = 0x3F800000U;
-    self->unk18 = 0x3F800000U;
-    self->unk1c = 0x3DCCCCCDU;
-    self->unk20 = 0x3F800000U;
-    self->unk24 = 0x3F800000U;
+    self->fAttackIncapacitatedMult = 0x3F800000U;
+    self->fPowerAttackIncapacitatedMult = 0x3F800000U;
+    self->fPowerAttackBlockingMult = 0x3F800000U;
+    self->fBashMult = 0x3F800000U;
+    self->fBashRecoiledMult = 0x3F800000U;
+    self->fBashAttackMult = 0x3F800000U;
+    self->fBashPowerAttackMult = 0x3F800000U;
+    self->fSpecialAttackMult = 0x3DCCCCCDU;
+    self->fBlockWhenIncapacitatedMult = 0x3F800000U;
+    self->fAttackWhenIncapacitatedMult = 0x3F800000U;
     return self;
 }
 
@@ -817,29 +817,29 @@ CombatStyleRangedData* CombatStyleRangedData::CombatStyleRangedData_ctor()
 // @f4 0x14030ece0  shared/tesforms/objects/TESCombatStyle.cpp:89
 struct CombatStyleCloseRangeData_ctor_Struct
 {
-    float unk00;
-    float unk04;
-    float unk08;
-    float unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
+    float fCircleMult;
+    float fFallbackMult;
+    float fFlankDistanceMult;
+    float fStalkTimeMult;
+    uint32_t fChargeDistanceMult;
+    uint32_t fFlipThrowProbability;
     uint64_t unk18;
-    uint32_t unk20;
-    uint32_t unk24;
-    float unk28;
+    uint32_t fDisengageProbability;
+    uint32_t iThrowMaxTargets;
+    float fFlankVarianceMult;
 };
 
 extern "C" CombatStyleCloseRangeData_ctor_Struct* CombatStyleCloseRangeData_ctor(CombatStyleCloseRangeData_ctor_Struct* self)
 {
-    self->unk00 = 0.2f;
-    self->unk04 = 0.2f;
-    self->unk08 = 0.2f;
-    self->unk0c = 0.2f;
-    self->unk10 = 0x3e4ccccd;
-    self->unk14 = 0;
+    self->fCircleMult = 0.2f;
+    self->fFallbackMult = 0.2f;
+    self->fFlankDistanceMult = 0.2f;
+    self->fStalkTimeMult = 0.2f;
+    self->fChargeDistanceMult = 0x3e4ccccd;
+    self->fFlipThrowProbability = 0;
     self->unk18 = 0;
-    self->unk24 = 1;
-    self->unk28 = 0.5f;
+    self->iThrowMaxTargets = 1;
+    self->fFlankVarianceMult = 0.5f;
     return self;
 }
 
@@ -1029,9 +1029,9 @@ public:
     bool GetChunkData(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -1174,14 +1174,14 @@ class TESCombatStyle : public TESForm
 public:
     virtual bool Load(TESFile* file);
 
-    CombatStyleGeneralData m_generalData;       // 20
-    CombatStyleMeleeData m_meleeData;           // 50
-    CombatStyleRangedData m_rangedData;         // 78
-    CombatStyleCloseRangeData m_closeRangeData; // 7c
-    CombatStyleLongRangeData m_longRangeData;   // a8
-    CombatStyleCoverData m_coverData;           // bc
-    CombatStyleFlightData m_flightData;         // c0
-    uint32_t m_flags;                           // e0
+    CombatStyleGeneralData GeneralData;       // 20
+    CombatStyleMeleeData MeleeData;           // 50
+    CombatStyleRangedData RangedData;         // 78
+    CombatStyleCloseRangeData CloseRangeData; // 7c
+    CombatStyleLongRangeData LongRangeData;   // a8
+    CombatStyleCoverData CoverData;           // bc
+    CombatStyleFlightData FlightData;         // c0
+    uint32_t uiFlags;                           // e0
 };
 
 // src: symbol map (TESCombatStyle::Load)
@@ -1201,9 +1201,9 @@ bool TESCombatStyle::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -1221,28 +1221,28 @@ bool TESCombatStyle::Load(TESFile* apFile)
             break;
         }
         case CHUNK_CSGD:
-            apFile->GetChunkData(&m_generalData, sizeof(m_generalData));
+            apFile->GetChunkData(&GeneralData, sizeof(GeneralData));
             break;
         case CHUNK_CSME:
-            apFile->GetChunkData(&m_meleeData, sizeof(m_meleeData));
+            apFile->GetChunkData(&MeleeData, sizeof(MeleeData));
             break;
         case CHUNK_CSRA:
-            apFile->GetChunkData(&m_rangedData, sizeof(m_rangedData));
+            apFile->GetChunkData(&RangedData, sizeof(RangedData));
             break;
         case CHUNK_CSCR:
-            apFile->GetChunkData(&m_closeRangeData, sizeof(m_closeRangeData));
+            apFile->GetChunkData(&CloseRangeData, sizeof(CloseRangeData));
             break;
         case CHUNK_CSLR:
-            apFile->GetChunkData(&m_longRangeData, sizeof(m_longRangeData));
+            apFile->GetChunkData(&LongRangeData, sizeof(LongRangeData));
             break;
         case CHUNK_CSCV:
-            apFile->GetChunkData(&m_coverData, sizeof(m_coverData));
+            apFile->GetChunkData(&CoverData, sizeof(CoverData));
             break;
         case CHUNK_CSFL:
-            apFile->GetChunkData(&m_flightData, sizeof(m_flightData));
+            apFile->GetChunkData(&FlightData, sizeof(FlightData));
             break;
         case CHUNK_DATA:
-            apFile->GetChunkData(&m_flags, sizeof(m_flags));
+            apFile->GetChunkData(&uiFlags, sizeof(uiFlags));
             break;
         case CHUNK_STCP:
             LoadSoundTagComponent(apFile);
@@ -1711,13 +1711,13 @@ ENUM_FORM_ID GetTESCombatStyleFactoryFormID(const IFormFactory*)
 
 // @f4 0x14030fd70  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESCombatStyle_83_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_TESCombatStyle_83 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_TESCombatStyle_83_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_TESCombatStyle_83_GetFormName(ConcreteFormFactory_TESCombatStyle_83* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_TESCombatStyle_83_GetFormName
 
@@ -1735,13 +1735,13 @@ OBJECT_CATEGORY_TYPE GetTESCombatStyleFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x14030fd90  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESCombatStyle_83_25_4_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_TESCombatStyle_83_25_4 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_TESCombatStyle_83_25_4_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_TESCombatStyle_83_25_4_GetObjectName(ConcreteObjectFormFactory_TESCombatStyle_83_25_4* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESCombatStyle_83_25_4_GetObjectName
 
@@ -1777,12 +1777,12 @@ struct TESCombatStyle {
     uint64_t unk68;
     uint64_t unk70;
     uint32_t RangedData;
-    uint8_t unk7C;
+    unsigned char CloseRangeData[0x2c];
     void* QCloseRangeData();
 };
 
 void* TESCombatStyle::QCloseRangeData() {
-    return &unk7C;
+    return CloseRangeData;
 }
 }   // namespace ns_TESCombatStyle_QCloseRangeData
 
@@ -1827,12 +1827,12 @@ struct TESCombatStyle {
     uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    uint8_t unk20;
+    unsigned char GeneralData[0x30];
     void* QGeneralData();
 };
 
 void* TESCombatStyle::QGeneralData() {
-    return &unk20;
+    return GeneralData;
 }
 }   // namespace ns_TESCombatStyle_QGeneralData
 
@@ -1856,12 +1856,12 @@ struct TESCombatStyle {
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    uint8_t unk50;
+    unsigned char MeleeData[0x28];
     void* QMeleeData();
 };
 
 void* TESCombatStyle::QMeleeData() {
-    return &unk50;
+    return MeleeData;
 }
 }   // namespace ns_TESCombatStyle_QMeleeData
 
@@ -1884,12 +1884,12 @@ struct TESCombatStyle {
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    uint8_t unk78;
+    unsigned char RangedData[0x4];
     void* QRangedData();
 };
 
 void* TESCombatStyle::QRangedData() {
-    return &unk78;
+    return RangedData;
 }
 }   // namespace ns_TESCombatStyle_QRangedData
 

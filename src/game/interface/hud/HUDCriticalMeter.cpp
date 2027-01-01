@@ -40,7 +40,7 @@ namespace ns_HUDCriticalMeter_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -52,11 +52,11 @@ bool HUDCriticalMeter_lambda_4b841932_operator_call(void* context, Entry** aHand
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -66,7 +66,7 @@ bool HUDCriticalMeter_lambda_4b841932_operator_call(void* context, Entry** aHand
 // src: reasoned name. An object with a shown flag at +0x32c.
 struct ShownFlagOwner {
     char unk000[0x32c];
-    bool shown;  // 32C
+    bool bForceVisible;  // 32C
 };
 
 void HUDComponentBase_DisableWidgetDisplay(ShownFlagOwner* owner);  // handles being hidden
@@ -74,7 +74,7 @@ void HUDComponentBase_DisableWidgetDisplay(ShownFlagOwner* owner);  // handles b
 // src: reasoned name. Stores the shown flag; when it is cleared, handles being hidden.
 void HUDCriticalMeter_SetForceVisible(ShownFlagOwner* owner, bool shown)
 {
-    owner->shown = shown;
+    owner->bForceVisible = shown;
     if (!shown) {
         HUDComponentBase_DisableWidgetDisplay(owner);
     }
@@ -140,7 +140,7 @@ namespace ns_HUDCriticalMeter_lambda_194182d8_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -152,11 +152,11 @@ bool HUDCriticalMeter_lambda_194182d8_operator_call(void* context, Entry** aHand
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

@@ -260,10 +260,10 @@ struct SamplePoint {
 struct SampleArray;
 struct SampleIterator {
     SampleIterator(SampleArray& points, bool atEnd);
-    SamplePoint* point;
-    SampleIterator(const SampleIterator& other) : point(other.point) {}
+    SamplePoint* pCurrent;
+    SampleIterator(const SampleIterator& other) : pCurrent(other.pCurrent) {}
     ~SampleIterator() {}
-    bool operator!=(const SampleIterator& other) const { return point != other.point; }
+    bool operator!=(const SampleIterator& other) const { return pCurrent != other.pCurrent; }
 };
 
 struct SampleArray {
@@ -276,7 +276,7 @@ struct SampleArray {
 };
 
 inline SampleIterator::SampleIterator(SampleArray& points, bool atEnd) {
-    point = points.count.size == 0 ? 0 : points.data() + (atEnd ? points.count.size : 0);
+    pCurrent = points.count.size == 0 ? 0 : points.data() + (atEnd ? points.count.size : 0);
 }
 
 enum VisitAction { Stop, Continue };
@@ -304,12 +304,12 @@ void BSTArray_ConditionalRemove_lambda_65388e11(SampleArray& points, SampleStats
     SampleIterator it(points, false);
     while (it != SampleIterator(points, true) && action == Continue) {
         bool remove;
-        action = visitor(*it.point, remove);
+        action = visitor(*it.pCurrent, remove);
         if (remove) {
             if (unordered) {
                 it = points.BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_RemoveFast(it);
             } else {
-                unsigned index = static_cast<unsigned>(it.point - (points.local ? points.stored : points.heap));
+                unsigned index = static_cast<unsigned>(it.pCurrent - (points.local ? points.stored : points.heap));
                 if (points.count.size == 1) {
                     if ((points.local ? points.stored : points.heap)) points.count.size = 0;
                 } else {
@@ -317,10 +317,10 @@ void BSTArray_ConditionalRemove_lambda_65388e11(SampleArray& points, SampleStats
                     points.count.MoveItems((points.local ? points.stored : points.heap), index, index + 1, remaining, sizeof(SamplePoint));
                     --points.count.size;
                 }
-                it.point = !points.count.size ? 0 : (points.local ? points.stored : points.heap) + index;
+                it.pCurrent = !points.count.size ? 0 : (points.local ? points.stored : points.heap) + index;
             }
         } else {
-            ++it.point;
+            ++it.pCurrent;
         }
     }
 }
@@ -436,15 +436,15 @@ class BSTArray
 public:
     BSContainer::ForEachResult ForEach(SoundIDReleaseFunc& functor);
 
-    BSSoundHandle* entries;
+    BSSoundHandle* pBuffer;
     uint8_t unknown008[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 BSContainer::ForEachResult BSTArray::ForEach(SoundIDReleaseFunc& functor)
 {
-    BSSoundHandle* current = count == 0 ? 0 : entries;
-    BSSoundHandle* end = count == 0 ? 0 : entries + count;
+    BSSoundHandle* current = iSize == 0 ? 0 : pBuffer;
+    BSSoundHandle* end = iSize == 0 ? 0 : pBuffer + iSize;
     for (; current != end; ++current)
     {
         BSSoundHandle_Stop(current);
@@ -505,7 +505,7 @@ public:
     void Mute(bool abMute, unsigned short ausFadeTime);
     void Unmute(bool abUnmute, unsigned short ausFadeTime);
 
-    uint64_t uiHandle;
+    uint64_t pCategory;
 };
 
 namespace {
@@ -566,16 +566,16 @@ template void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID, UnderwaterCategory
 
 // @f4 0x1407d4b50  bscore/BSTScatterTable.h:342
 struct Node {
-    uint64_t key;
-    uint64_t val;
-    Node* next;
+    uint64_t Key;
+    uint64_t Value;
+    Node* pNext;
 };
 
 struct Map {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t unk08;
-    Node* end;
+    Node* pTerminator;
 
     bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiNode_BSTArray_BGSWaterAudio(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
 };
@@ -583,20 +583,20 @@ struct Map {
 bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiNode_BSTArray_BGSWaterAudio(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal) {
     Node* found = 0;
     if (buckets) {
-        Node* nd = &buckets[(capacity - 1) & hash];
-        if (nd && nd->next) {
+        Node* nd = &buckets[(uiSize - 1) & hash];
+        if (nd && nd->pNext) {
             do {
-                if (nd->key == *key) {
+                if (nd->Key == *key) {
                     found = nd;
                     break;
                 }
-                nd = nd->next;
-            } while (nd && nd != end);
+                nd = nd->pNext;
+            } while (nd && nd != pTerminator);
         }
     }
     bool ok = (found != 0);
     if (ok) {
-        *outVal = found->val;
+        *outVal = found->Value;
     }
     return ok;
 }
@@ -609,76 +609,76 @@ extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
 extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 
 // Stand-in for the collection class (Q5 flagged until include/ has the class).
-struct StoreItem {
-    uint64_t m_itemId_m_dynamicBuffer__Myfirst;     // +0x00
-    uint64_t m_itemId_m_dynamicBuffer__Mylast;     // +0x08
-    void* m_itemId_m_dynamicBuffer__Myend;      // +0x10
+struct BSTScatterTableEntry {
+    uint64_t Key;     // +0x00
+    uint64_t Value;     // +0x08
+    void* pNext;      // +0x10
 };
 
-class CollectionStore {
+class BSTScatterTableBase {
 public:
     uint32_t unk00;             // +0x00
-    BSTArrayBase m_items;       // +0x04
-    uint32_t unk08;             // +0x08
-    uint32_t unk0c;             // +0x0C
-    uint64_t unk10;             // +0x10
+    BSTArrayBase uiSize;       // +0x04
+    uint32_t uiFree;             // +0x08
+    uint32_t uiLastFree;             // +0x0C
+    uint64_t pTerminator;             // +0x10
     uint64_t unk18;             // +0x18
-    StoreItem* data;            // +0x20
+    BSTScatterTableEntry* pTable;            // +0x20
 
-    void BSTScatterTableBase_KillTable_NiNode_BSSoundHandle(void (*release)(StoreItem*, void*), bool freeData);
+    void BSTScatterTableBase_KillTable_NiNode_BSSoundHandle(void (*release)(BSTScatterTableEntry*, void*), bool freeData);
 };
 
-void CollectionStore::BSTScatterTableBase_KillTable_NiNode_BSSoundHandle(void (*aFunctor)(StoreItem*, void*), bool abFreeMemory)
+void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiNode_BSSoundHandle(void (*aFunctor)(BSTScatterTableEntry*, void*), bool abFreeMemory)
 {
-    StoreItem* items = data;
+    BSTScatterTableEntry* items = pTable;
     if (items) {
-        uint32_t uisize = m_items.size;
+        uint32_t uisize = uiSize.size;
         while (uisize != 0) {
             uisize--;
-            if (items->m_itemId_m_dynamicBuffer__Myend) {
-                aFunctor(items, &items->m_itemId_m_dynamicBuffer__Mylast);
-                items->m_itemId_m_dynamicBuffer__Myend = NULL;
+            if (items->pNext) {
+                aFunctor(items, &items->Value);
+                items->pNext = NULL;
             }
             items++;
         }
         if (abFreeMemory) {
-            StoreItem* block = data;
+            BSTScatterTableEntry* block = pTable;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-            m_items.size = 0;
-            data = NULL;
+            uiSize.size = 0;
+            pTable = NULL;
         }
     } else {
-        m_items.size = 0;
+        uiSize.size = 0;
     }
-    unk08 = m_items.size;
-    unk0c = m_items.size;
+    uiFree = uiSize.size;
+    uiLastFree = uiSize.size;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_NiNode_BSSoundHandle
 
 // @f4 0x1407d4c80  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_SoundIDReleaseFunc {
 // One chained hash-map slot.  src: reasoned name
-struct MapEntry
+struct BSTScatterTableEntry
 {
-    void* key;                      // 0x00
-    uint64_t value;                 // 0x08
-    MapEntry* next;       // 0x10
+    void* Key;                      // 0x00
+    uint64_t Value;                 // 0x08
+    BSTScatterTableEntry* pNext;       // 0x10
 };
 
 // src: reasoned name
-struct HashMap
+struct BSTScatterTableBase
 {
     uint32_t unk00;
-    uint32_t count;                 // 0x04
-    uint32_t unk08;                 // 0x08
-    uint32_t unk0c;                 // 0x0c
+    uint32_t uiSize;                 // 0x04
+    uint32_t uiFree;                 // 0x08
+    uint32_t uiLastFree;                 // 0x0c
     uint32_t unk10;
     uint32_t unk14;
     uint64_t unk18;
-    MapEntry* buckets;    // 0x20
+    BSTScatterTableEntry* pTable;    // 0x20
 };
 
 // The object that receives each entry.  src: reasoned name
@@ -692,34 +692,34 @@ void MemoryManager_UpdateInitState(uint64_t* global, int* flag);
 void MemoryManager_Deallocate(uint64_t* global, OwnedObject* block, int mode);
 
 // Hands every chained entry to the owner, then frees the bucket block when asked to.
-void BSTScatterTableBase_KillTable_SoundIDReleaseFunc(HashMap* map, EntryOwner* aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_SoundIDReleaseFunc(BSTScatterTableBase* map, EntryOwner* aFunctor, bool abFreeMemory)
 {
-    MapEntry* entry = map->buckets;
+    BSTScatterTableEntry* entry = map->pTable;
     if (entry != 0) {
-        uint32_t uisize = map->count;
+        uint32_t uisize = map->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->next != 0) {
-                    SoundIDReleaseFunc_operator_call_NiNode(aFunctor, entry->key, entry->value);
-                    entry->next = 0;
+                if (entry->pNext != 0) {
+                    SoundIDReleaseFunc_operator_call_NiNode(aFunctor, entry->Key, entry->Value);
+                    entry->pNext = 0;
                 }
                 ++entry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
-            entry = map->buckets;
+            entry = map->pTable;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)entry, false);
-            map->count = 0;
-            map->buckets = 0;
+            map->uiSize = 0;
+            map->pTable = 0;
         }
     } else {
-        map->count = 0;
+        map->uiSize = 0;
     }
-    map->unk08 = map->count;
-    map->unk0c = map->count;
+    map->uiFree = map->uiSize;
+    map->uiLastFree = map->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_SoundIDReleaseFunc
 
@@ -801,14 +801,14 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_NiNode_BSTArray_BSSoundHandle_
 // @f4 0x1407d4eb0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_NiNode_BSTArray_BSSoundHandle_BSTScatterTableKernel {
 // Header of a scatter (open hash) table: only the slot array pointer is used here.
-struct ScatterTableHeader20 {
+struct BSTScatterTableBase {
     uint8_t pad00[0x20];  // 00
-    void* entries;      // 20  slot array
+    void* pTable;      // 20  slot array
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);  // hashes a 64-bit key
-bool BSTScatterTableKernel_SetAt_NiNode_BSTArray_BSSoundHandle_NoOpPreviousValueFunctor(ScatterTableHeader20* table, void* entries, uint32_t hash, const uint64_t* key, void* arg1, void* arg2);  // tries to insert
-void BSTScatterTableBase_Rehash_NiNode_BSSoundHandle(ScatterTableHeader20* table);  // grows the table
+bool BSTScatterTableKernel_SetAt_NiNode_BSTArray_BSSoundHandle_NoOpPreviousValueFunctor(BSTScatterTableBase* table, void* entries, uint32_t hash, const uint64_t* key, void* arg1, void* arg2);  // tries to insert
+void BSTScatterTableBase_Rehash_NiNode_BSSoundHandle(BSTScatterTableBase* table);  // grows the table
 
 // The table's hash of a key.
 inline uint32_t HashKey(uint64_t key)
@@ -819,10 +819,10 @@ inline uint32_t HashKey(uint64_t key)
 }
 
 // src: reasoned name (real name unknown). Hashes the key, then inserts it, growing the table until the insert finds room.
-void BSTScatterTableBase_SetAtImpl_NiNode_BSTArray_BSSoundHandle_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_NiNode_BSTArray_BSSoundHandle_BSTScatterTableKernel(BSTScatterTableBase* table, const uint64_t* aKey, void* aValue, void* arPreviousValue)
 {
     const uint32_t hash = HashKey(*aKey);
-    while (!BSTScatterTableKernel_SetAt_NiNode_BSTArray_BSSoundHandle_NoOpPreviousValueFunctor(table, table->entries, hash, aKey, aValue, arPreviousValue)) {
+    while (!BSTScatterTableKernel_SetAt_NiNode_BSTArray_BSSoundHandle_NoOpPreviousValueFunctor(table, table->pTable, hash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_NiNode_BSSoundHandle(table);
     }
 }
@@ -953,17 +953,17 @@ struct SmallArrayAllocator {
 
 void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
 
-struct SmallArray {
+struct BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108 {
     void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_dtor();
 
-    SmallArrayAllocator allocator;  // 00
+    SmallArrayAllocator ExtendedBuffer;  // 00
     BSTArrayBase              base;       // 78
 };
 
-void SmallArray::BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_dtor()
+void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108::BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_dtor()
 {
-    if (allocator.Data()) {
-        allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+    if (ExtendedBuffer.Data()) {
+        ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
         base.size = 0;
     }
     BSTArrayBase_dtor(&base);
@@ -1056,17 +1056,17 @@ struct SmallArrayAllocator {
 
 void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
 
-struct SmallArray {
+struct BSTSmallArray_NiPoint3_9 {
     void BSTSmallArray_NiPoint3_9_dtor();
 
-    SmallArrayAllocator allocator;  // 00
+    SmallArrayAllocator ExtendedBuffer;  // 00
     BSTArrayBase              base;       // 78
 };
 
-void SmallArray::BSTSmallArray_NiPoint3_9_dtor()
+void BSTSmallArray_NiPoint3_9::BSTSmallArray_NiPoint3_9_dtor()
 {
-    if (allocator.Data()) {
-        allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+    if (ExtendedBuffer.Data()) {
+        ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
         base.size = 0;
     }
     BSTArrayBase_dtor(&base);
@@ -1088,11 +1088,11 @@ int SoundIDReleaseFunc_operator_call_BGSWaterAudio(void* apArg1, void* arHandle)
 namespace ns_SoundIDReleaseFunc_operator_call_NiNode {
 struct SignalHandle
 {
-    uint32_t id;
+    uint32_t iSoundID;
     uint32_t state;
 };
 struct SignalList;
-struct SignalCount;
+struct BSTArrayBase;
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -1100,15 +1100,15 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 bool BSSoundHandle_Stop(SignalHandle* signal) throw();
 void BSSoundHandle_Release(SignalHandle* signal, bool release) throw();
 void BSTArrayHeapAllocator_Deallocate(SignalList* signals) throw();
-void BSTArrayBase_dtor(SignalCount* count) throw();
+void BSTArrayBase_dtor(BSTArrayBase* count) throw();
 void BSTArrayHeapAllocator_dtor(SignalList* signals) throw();
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-struct SignalCount
+struct BSTArrayBase
 {
-    uint32_t value;
-    __forceinline ~SignalCount() throw() { BSTArrayBase_dtor(this); }
+    uint32_t iSize;
+    __forceinline ~BSTArrayBase() throw() { BSTArrayBase_dtor(this); }
 };
 
 struct SignalAllocator
@@ -1125,10 +1125,10 @@ struct SignalAllocator
 
 struct SignalList : SignalAllocator
 {
-    SignalCount count;
+    BSTArrayBase count;
 
-    SignalHandle* Begin() const { return count.value == 0 ? 0 : entries; }
-    SignalHandle* End() const { return count.value == 0 ? 0 : entries + count.value; }
+    SignalHandle* Begin() const { return count.iSize == 0 ? 0 : entries; }
+    SignalHandle* End() const { return count.iSize == 0 ? 0 : entries + count.iSize; }
 
     __forceinline ~SignalList() throw()
     {
@@ -1143,7 +1143,7 @@ struct SignalList : SignalAllocator
         if (entries)
         {
             BSTArrayHeapAllocator_Deallocate(this);
-            count.value = 0;
+            count.iSize = 0;
         }
     }
 };
@@ -1177,7 +1177,7 @@ struct Member30_Arg1
 struct Arg1
 {
 	char pad00[0x10];
-	unsigned int u10;
+	unsigned int iFormFlags;
 	char pad14[0x1c];
 	Member30_Arg1 k30;
 	unsigned char u60;
@@ -1190,7 +1190,7 @@ struct Local10
 
 struct Object
 {
-	unsigned char u0;
+	unsigned char bMute;
 };
 
 void BSSoundCategoryHandle_ctor(void*, void*);
@@ -1202,12 +1202,12 @@ unsigned int UnderwaterCategoryManipulator_operator_call(Object* apThis, Arg1* a
 	Local10 kLocal10;
 	if (apArg1)
 	{
-	if (!((unsigned char)(apArg1->u10 >> 5) & 1))
+	if (!((unsigned char)(apArg1->iFormFlags >> 5) & 1))
 	{
 	if ((apArg1->u60 & 1))
 	{
 	BSSoundCategoryHandle_ctor(&kLocal10, &apArg1->k30);
-	if (apThis->u0)
+	if (apThis->bMute)
 	{
 	BSSoundCategoryHandle_Mute(&kLocal10, 1, 0x64);
 	return BSContainer::Continue;
@@ -1231,20 +1231,20 @@ void MemoryManager_UpdateInitState(void* context, void* kind);
 void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
-struct ArrayObject {
+struct BSTArray_BSSoundHandle {
     BSTArrayHeapAllocator allocator;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 // Releases the array contents, then frees the object itself when the
 // destructor flags ask for deallocation.
-void* BSTArray_BSSoundHandle_BSTArrayHeapAllocator_scalar_deleting_dtor(ArrayObject* object, uint32_t flags)
+void* BSTArray_BSSoundHandle_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_BSSoundHandle* object, uint32_t flags)
 {
     if (object->allocator.data != 0) {
         object->allocator.Deallocate();
-        object->size = 0;
+        object->iSize = 0;
     }
-    BSTArrayBase_dtor(&object->size);
+    BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1402,11 +1402,11 @@ uint32_t AppendInlineEntryOfSizeC(uint8_t* fields) {
 // @f4 0x1407d58a0  bscore/BSTArray.h:838
 struct Obj {
     char m_pad_0x0[0x8];
-    void* m_value;
+    void* pAllocator;
 };
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 108); }
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 108); }
 
 // @f4 0x1407d58b0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_NiNode_BSSoundHandle {
@@ -1481,18 +1481,18 @@ struct SmallArrayAllocator {
     uint64_t buffer70;  // 70
 };
 
-struct SmallArray {
+struct BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108 {
     void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_Clear(bool a_freeMemory);
 
-    SmallArrayAllocator allocator;  // 00
+    SmallArrayAllocator ExtendedBuffer;  // 00
     BSTArrayBase              base;       // 78
 };
 
-void SmallArray::BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_Clear(bool abFreeMemory)
+void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108::BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_Clear(bool abFreeMemory)
 {
-    if (allocator.Data()) {
+    if (ExtendedBuffer.Data()) {
         if (abFreeMemory) {
-            allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
         }
         base.size = 0;
     }
@@ -1504,19 +1504,19 @@ namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108_Deallocate 
 class PinnedArrayAllocator;
 void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
 
-class PinnedArrayAllocatorFunctor
+class BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108
 {
 public:
     void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108_Deallocate();
 
 private:
     const void* vtable;
-    PinnedArrayAllocator* allocator;
+    PinnedArrayAllocator* pAllocator;
 };
 
-void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108_Deallocate()
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108_Deallocate()
 {
-    BSTSmallArrayHeapAllocatorCore_Deallocate(allocator);
+    BSTSmallArrayHeapAllocatorCore_Deallocate(pAllocator);
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108_Deallocate
 
@@ -1563,16 +1563,16 @@ void BSTHashMapBase_GetAt_BSSoundHandle(Object* apArg1)
 
 // @f4 0x1407d5a70  bscore/BSTScatterTable.h:301
 struct BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiNode_BSTArray_BGSWaterAudio_2_Entry {
-    uint64_t key;
-    uint64_t value;
-    BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiNode_BSTArray_BGSWaterAudio_2_Entry* next;
+    uint64_t Key;
+    uint64_t Value;
+    BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiNode_BSTArray_BGSWaterAudio_2_Entry* pNext;
 };
 
 struct BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiNode_BSTArray_BGSWaterAudio_2_Table {
     uint32_t reserved;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t pad;
-    BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiNode_BSTArray_BGSWaterAudio_2_Entry* sentinel;
+    BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiNode_BSTArray_BGSWaterAudio_2_Entry* pTerminator;
 };
 
 // Finds the entry holding the key in the hash chain selected by the hash, or null.
@@ -1580,15 +1580,15 @@ BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiNode_BSTArray_BGSWaterAudio_
 {
     BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiNode_BSTArray_BGSWaterAudio_2_Entry* result = 0;
     if (entries) {
-        BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiNode_BSTArray_BGSWaterAudio_2_Entry* entry = &entries[(table->capacity - 1) & hash];
-        if (entry && entry->next) {
+        BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiNode_BSTArray_BGSWaterAudio_2_Entry* entry = &entries[(table->uiSize - 1) & hash];
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == *key) {
+                if (entry->Key == *key) {
                     result = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != table->sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != table->pTerminator);
         }
     }
     return result;
@@ -1599,49 +1599,49 @@ namespace ns_BSTScatterTableBase_GetAtImpl_NiNode_BSSoundHandle {
 void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
 // One chained entry of the map: the key, the value and the next entry.
-struct HashEntry {
-    const void *key;    // +0x00
-    uint64_t value;     // +0x08
-    HashEntry *next;    // +0x10
+struct BSTScatterTableEntry {
+    const void *Key;    // +0x00
+    uint64_t Value;     // +0x08
+    BSTScatterTableEntry *pNext;    // +0x10
 };
 
 // The map: a bucket array of chained entries plus the end marker it stops at.
-struct HashTable {
+struct BSTScatterTableBase {
     uint32_t unk000;      // +0x00
-    uint32_t mask;        // +0x04
-    uint32_t unk008;      // +0x08
-    uint32_t unk00c;      // +0x0c
-    HashEntry *end;       // +0x10
+    uint32_t uiSize;        // +0x04
+    uint32_t uiFree;      // +0x08
+    uint32_t uiLastFree;      // +0x0c
+    BSTScatterTableEntry *pTerminator;       // +0x10
     uint64_t unk018;      // +0x18
-    HashEntry *buckets;   // +0x20
+    BSTScatterTableEntry *pTable;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_NiNode_BSSoundHandle(HashTable *table, const void **aKey, uint64_t *aValue)
+bool BSTScatterTableBase_GetAtImpl_NiNode_BSSoundHandle(BSTScatterTableBase *table, const void **aKey, uint64_t *aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
 
-    HashEntry *found = 0;
-    HashEntry *buckets = table->buckets;
+    BSTScatterTableEntry *found = 0;
+    BSTScatterTableEntry *buckets = table->pTable;
     if (buckets) {
-        uint64_t index = (table->mask - 1) & (uint64_t)hash;
-        HashEntry *entry = &buckets[index];
-        if (entry && entry->next) {
+        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
+        BSTScatterTableEntry *entry = &buckets[index];
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->Key == *aKey) {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
+                entry = entry->pNext;
                 if (!entry)
                     break;
-            } while (entry != table->end);
+            } while (entry != table->pTerminator);
         }
     }
 
     bool result = found != 0;
     if (result)
-        *aValue = found->value;
+        *aValue = found->Value;
 
     return result;
 }
@@ -1650,36 +1650,36 @@ bool BSTScatterTableBase_GetAtImpl_NiNode_BSSoundHandle(HashTable *table, const 
 // @f4 0x1407d5bb0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_NiNode_BSSoundHandle {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
-struct ScatterEntry24 {
-    uint64_t key;          // 00
-    uint64_t value;        // 08
-    ScatterEntry24* next;  // 10  NULL = free slot; the table's sentinel ends a chain
+struct BSTScatterTableEntry {
+    uint64_t Key;          // 00
+    uint64_t Value;        // 08
+    BSTScatterTableEntry* pNext;  // 10  NULL = free slot; the table's sentinel ends a chain
 };
 
 // Header of the table (only the members these functions touch).
-struct ScatterTable24 {
+struct BSTScatterTableKernel {
     uint32_t pad00;            // 00
-    uint32_t capacity;         // 04  power of two
-    uint32_t freeCount;        // 08
-    uint32_t freeIndex;        // 0C  where the search for a free slot resumes
-    ScatterEntry24* sentinel;  // 10  end-of-chain marker
+    uint32_t uiSize;         // 04  power of two
+    uint32_t uiFree;        // 08
+    uint32_t uiLastFree;        // 0C  where the search for a free slot resumes
+    BSTScatterTableEntry* pTerminator;  // 10  end-of-chain marker
 };
 
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-ScatterEntry24* BSTScatterTableKernel_GetNewEntry_NiNode_BSSoundHandle(ScatterTable24* table, ScatterEntry24* apTable)
+BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_NiNode_BSSoundHandle(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable)
 {
-    ScatterEntry24* presult = NULL;
-    const uint32_t freeCount = table->freeCount;
+    BSTScatterTableEntry* presult = NULL;
+    const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->capacity - 1;
+        const uint32_t mask = table->uiSize - 1;
         do {
-            table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* pentry = &apTable[table->freeIndex];
-            if (!pentry->next) {
+            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
+            if (!pentry->pNext) {
                 presult = pentry;
             }
         } while (!presult);
-        table->freeCount = freeCount - 1;
+        table->uiFree = freeCount - 1;
     }
     return presult;
 }
@@ -1709,11 +1709,11 @@ void Array::BSTArray_BSSoundHandle_BSTArrayHeapAllocator_InitialReserve(uint32_t
 namespace ns_BSTArray_BSSoundHandle_BSTArrayHeapAllocator_InitialSetup {
 class BSSoundHandle {
 public:
-    BSSoundHandle() : uiSoundID(0xFFFFFFFF), bAssumeSuccess(false), uiState(0) {}
+    BSSoundHandle() : iSoundID(0xFFFFFFFF), bAssumeSuccess(false), eState(0) {}
 
-    uint32_t uiSoundID;
+    uint32_t iSoundID;
     bool bAssumeSuccess;
-    uint8_t uiState;
+    uint8_t eState;
 };
 
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& functor, uint32_t reserveSize, uint32_t itemSize);
@@ -1822,13 +1822,13 @@ Holder* BSTScatterTableEntry_QKey_BSSoundHandle(Holder* self)
 struct FlagWord
 {
     uint8_t unk00[0x60];
-    uint32_t unk60;                 // 0x60
+    uint32_t uiAppFlags;                 // 0x60
 };
 
 // Reports whether the low flag bit is set.
 int32_t BGSSoundCategory_QMuteWhenSubmerged(const FlagWord* self)
 {
-    return self->unk60 & 1;
+    return self->uiAppFlags & 1;
 }
 
 // @f4 0x1407d5e10  bscore/BSTScatterTable.h:163
@@ -1844,24 +1844,24 @@ void* BSTScatterTableKernel_QTerminatorAddr_BSSoundHandle()
 // @f4 0x1407d5e20  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_NiNode {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_NiNode(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_NiNode
 
 // @f4 0x1407d5e30  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BSSoundHandle {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_BSSoundHandle(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BSSoundHandle
 
@@ -2078,11 +2078,11 @@ template <class T>
 class BSTArrayIterator
 {
 public:
-    BSTArrayIterator(T* item) : ptr(item) {}
-    BSTArrayIterator(const BSTArrayIterator& other) : ptr(other.ptr) {}
+    BSTArrayIterator(T* item) : pCurrent(item) {}
+    BSTArrayIterator(const BSTArrayIterator& other) : pCurrent(other.pCurrent) {}
     ~BSTArrayIterator() {}
 
-    T* ptr;
+    T* pCurrent;
 };
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
@@ -2093,7 +2093,7 @@ public:
     // src: PC_PDB_2019
     void Remove(uint32_t index, uint32_t count);
 
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->GetData())); }
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.pCurrent - static_cast<T*>(this->GetData())); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
 };
@@ -2127,21 +2127,21 @@ protected:
 
 template<class T> class BSTArrayIterator {
 public:
-    T* current;
+    T* pCurrent;
     template<class A> BSTArrayIterator(A& a, unsigned i) {
         if (a.size == 0)
-            current = 0;
+            pCurrent = 0;
         else
-            current = a.GetData() + i;
+            pCurrent = a.GetData() + i;
     }
-    BSTArrayIterator(const BSTArrayIterator& other) : current(other.current) {}
+    BSTArrayIterator(const BSTArrayIterator& other) : pCurrent(other.pCurrent) {}
 };
 
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
     T* GetData() { return static_cast<T*>(Allocator::GetData()); }
     unsigned IndexOf(BSTArrayIterator<T> it) {
-        return static_cast<unsigned>(it.current - GetData());
+        return static_cast<unsigned>(it.pCurrent - GetData());
     }
     BSTArrayIterator<T> RemoveFast(BSTArrayIterator<T> aWhere);
 };

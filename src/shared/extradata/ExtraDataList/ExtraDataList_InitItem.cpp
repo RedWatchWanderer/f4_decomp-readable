@@ -215,9 +215,9 @@ struct ActivateParentList { void BSTArray_Add_ExtraMissingRefIDs(unsigned, float
 class ExtraMissingRefIDs : public BSExtraData
 {
 public:
-    ActivateParentList ActivateParents;
-    unsigned uiEnableStateParent;
-    unsigned uiAttachRef;
+    ActivateParentList ActivateParentA;
+    unsigned uiEnableParentID;
+    unsigned uiAttachRefID;
 };
 class ExtraLinkedRef : public BSExtraData { public: void InitItem(TESForm*); unsigned long long storage[3]; unsigned uiCount; };
 class ExtraReflectorRefs : public BSExtraData { public: void InitItem(TESForm*); unsigned long long storage[2]; unsigned uiCount; };
@@ -244,18 +244,18 @@ struct PortalRefData { RefHandle hLinkedRooms[2]; };
 class ExtraPortalRefData : public BSExtraData { public: PortalRefData* pData; };
 struct RoomRefData
 {
-    unsigned uiUnused;
-    void* pUnused;
+    unsigned PortalList_m_item;
+    void* PortalList_m_pkNext;
     BSSimpleList<RefHandle> LinkedRooms;
-    unsigned char cFlags;
+    unsigned char cMaster;
     TESForm* pLightingTemplate;
     TESForm* pImageSpace;
 };
 
 struct REF_ACTIVATE_DATA
 {
-    RefHandle hReference;
-    float fDelay;
+    RefHandle hActivateRef;
+    float fActivateDelay;
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 };
 class ActivateRefList
@@ -526,7 +526,7 @@ void ExtraDataList::InitItem(TESForm* apOwner)
             NiPointer<TESObjectREFR> parent(reference);
             state->Parent().iBits = MakeHandle(reference).iBits;
             if (!parent.m_pObject) {
-                GetOrCreateMissingIDExtra()->uiEnableStateParent = uitempID;
+                GetOrCreateMissingIDExtra()->uiEnableParentID = uitempID;
                 state->Parent().iBits = BSUntypedPointerHandle_21_5_hNull;
             } else {
                 TESObjectREFR* child = dynamic_cast<TESObjectREFR*>(apOwner);
@@ -546,7 +546,7 @@ void ExtraDataList::InitItem(TESForm* apOwner)
             TESObjectREFR* parent = reinterpret_cast<TESObjectREFR*>(static_cast<uintptr_t>(attach->Handle().iBits));
             unsigned id = GetID(parent);
             if (!InitFormPointer(parent, id, apOwner) || !parent) {
-                GetOrCreateMissingIDExtra()->uiAttachRef = id;
+                GetOrCreateMissingIDExtra()->uiAttachRefID = id;
                 attach->Handle().iBits = BSUntypedPointerHandle_21_5_hNull;
             } else {
                 attach->Handle().iBits = Functions(parent)->TESObjectREFR_GetHandle().iBits;
@@ -686,17 +686,17 @@ void ExtraDataList::InitItem(TESForm* apOwner)
             ActivateRefList* node = list;
             while (node && !node->IsEmpty()) {
                 REF_ACTIVATE_DATA* const pdata = node->m_item;
-                unsigned tempID = pdata->hReference.iBits;
+                unsigned tempID = pdata->hActivateRef.iBits;
                 REF_ACTIVATE_DATA* const removed = pdata;
                 TESForm* form = FindForm(tempID, file);
                 TESObjectREFR* reference = form ? GetReference(form) : nullptr;
                 if (reference) {
-                    pdata->hReference.iBits = Functions(reference)->TESObjectREFR_GetHandle().iBits;
+                    pdata->hActivateRef.iBits = Functions(reference)->TESObjectREFR_GetHandle().iBits;
                     reference->spExtraList.pPtr->AddActivateRefChild(static_cast<TESObjectREFR*>(apOwner));
                     previous = node;
                     node = node->m_pkNext;
                 } else {
-                    GetOrCreateMissingIDExtra()->ActivateParents.BSTArray_Add_ExtraMissingRefIDs(tempID, pdata->fDelay);
+                    GetOrCreateMissingIDExtra()->ActivateParentA.BSTArray_Add_ExtraMissingRefIDs(tempID, pdata->fActivateDelay);
                     if (previous) {
                         previous->BSSimpleList_REF_ACTIVATE_DATA_Remove(removed, nullptr, nullptr);
                         node = previous->m_pkNext;

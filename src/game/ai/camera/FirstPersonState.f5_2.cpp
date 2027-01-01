@@ -52,7 +52,7 @@ public:
 
         float x, y, z, w;
     };
-    Row entry[3];
+    Row m_pEntry[3];
 };
 
 class NiQuaternion;
@@ -63,32 +63,32 @@ class NiQuaternion {
 public:
     void ToRotation(NiMatrix3& matrix) const { NiQuaternion_ToRotation(this, matrix); }
 
-    float w, x, y, z;
+    float m_fW, m_fX, m_fY, m_fZ;
 };
 
 void NiQuaternion_ToRotation(const NiQuaternion* apQuat, NiMatrix3& arMatrix)
 {
-    const float fX2 = apQuat->x + apQuat->x;
-    const float fY2 = apQuat->y + apQuat->y;
-    const float fZ2 = apQuat->z + apQuat->z;
-    const float fWX = apQuat->w * fX2;
-    const float fWY = apQuat->w * fY2;
-    const float fWZ = apQuat->w * fZ2;
-    const float fXX = apQuat->x * fX2;
-    const float fXY = apQuat->x * fY2;
-    const float fXZ = apQuat->x * fZ2;
-    const float fYY = apQuat->y * fY2;
-    const float fYZ = apQuat->y * fZ2;
-    const float fZZ = apQuat->z * fZ2;
-    arMatrix.entry[0].x = 1.0f - (fYY + fZZ);
-    arMatrix.entry[0].y = fXY - fWZ;
-    arMatrix.entry[0].z = fXZ + fWY;
-    arMatrix.entry[1].x = fXY + fWZ;
-    arMatrix.entry[1].y = 1.0f - (fXX + fZZ);
-    arMatrix.entry[1].z = fYZ - fWX;
-    arMatrix.entry[2].x = fXZ - fWY;
-    arMatrix.entry[2].y = fYZ + fWX;
-    arMatrix.entry[2].z = 1.0f - (fXX + fYY);
+    const float fX2 = apQuat->m_fX + apQuat->m_fX;
+    const float fY2 = apQuat->m_fY + apQuat->m_fY;
+    const float fZ2 = apQuat->m_fZ + apQuat->m_fZ;
+    const float fWX = apQuat->m_fW * fX2;
+    const float fWY = apQuat->m_fW * fY2;
+    const float fWZ = apQuat->m_fW * fZ2;
+    const float fXX = apQuat->m_fX * fX2;
+    const float fXY = apQuat->m_fX * fY2;
+    const float fXZ = apQuat->m_fX * fZ2;
+    const float fYY = apQuat->m_fY * fY2;
+    const float fYZ = apQuat->m_fY * fZ2;
+    const float fZZ = apQuat->m_fZ * fZ2;
+    arMatrix.m_pEntry[0].x = 1.0f - (fYY + fZZ);
+    arMatrix.m_pEntry[0].y = fXY - fWZ;
+    arMatrix.m_pEntry[0].z = fXZ + fWY;
+    arMatrix.m_pEntry[1].x = fXY + fWZ;
+    arMatrix.m_pEntry[1].y = 1.0f - (fXX + fZZ);
+    arMatrix.m_pEntry[1].z = fYZ - fWX;
+    arMatrix.m_pEntry[2].x = fXZ - fWY;
+    arMatrix.m_pEntry[2].y = fYZ + fWX;
+    arMatrix.m_pEntry[2].z = 1.0f - (fXX + fYY);
 }
 
 class NiNode;
@@ -96,26 +96,26 @@ class NiAVObject;
 
 class NiUpdateData {
 public:
-    NiUpdateData() : time(0.0f), camera(0), context(0), flags(0) {}
+    NiUpdateData() : fTime(0.0f), pCamera(0), context(0), FadeNodeDepth(0) {}
 
 private:
-    float time;
-    const NiAVObject* camera;
+    float fTime;
+    const NiAVObject* pCamera;
     void* context;
-    uint32_t flags;
+    uint32_t FadeNodeDepth;
 };
 
 class NiAVObject : public NiRefObject {
 public:
     void Update(NiUpdateData& update);
 
-    void* name;
-    NiTimeController* controllers;
-    NiExtraData** extraData;
-    NiNode* parent;
+    void* m_kName;
+    NiTimeController* m_spControllers;
+    NiExtraData** pExtra;
+    NiNode* m_pkParent;
     NiMatrix3 localRotate;     // 0x30
     NiPoint3 localTranslate;   // 0x60
-    float localScale;          // 0x6c
+    float m_kLocal_m_fScale;          // 0x6c
 };
 
 class NiNode : public NiAVObject {};

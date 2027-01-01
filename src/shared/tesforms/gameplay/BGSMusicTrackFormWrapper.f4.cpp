@@ -104,7 +104,7 @@ public:
     void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
     void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
 
-    TESFileArray* pSourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;

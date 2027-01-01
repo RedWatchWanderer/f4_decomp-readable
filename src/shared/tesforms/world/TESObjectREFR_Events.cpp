@@ -89,10 +89,10 @@ namespace ns_TESObjectREFR_Events_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -102,10 +102,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool TESObjectREFR_Events_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -356,18 +356,18 @@ void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(IEventCallbackFa
 
 // @f4 0x140434510  shared/tesforms/world/TESObjectREFR_Events.cpp:2091
 namespace ns_TESHitEvent_GetTarget {
-struct LocalId
+struct BSPointerHandle_Actor
 {
-    uint32_t v;
-    LocalId() {}
-    LocalId(const LocalId& o) : v(o.v) {}
+    uint32_t iBits;
+    BSPointerHandle_Actor() {}
+    BSPointerHandle_Actor(const BSPointerHandle_Actor& o) : iBits(o.iBits) {}
 };
 
 class TESObjectREFR;
 struct TESHitEvent
 {
     char pad00[0x44];
-    LocalId HitData_hTarget;        // 0x44
+    BSPointerHandle_Actor HitData_hTarget;        // 0x44
     char pad48[0xe0 - 0x48];
     void* spTarget;           // 0xe0
     char pade8[0x100 - 0xe8];
@@ -376,7 +376,7 @@ struct TESHitEvent
     void* TESHitEvent_GetTarget();
 };
 
-void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(LocalId id, void** out);
+void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(BSPointerHandle_Actor id, void** out);
 
 void* TESHitEvent::TESHitEvent_GetTarget()
 {
@@ -402,8 +402,8 @@ struct BSPointerHandle
 // TESHitEvent layout up to the hit-data flag. // src: PDB 1.10.155
 struct TESHitEvent
 {
-    char HitDataPrefix[0x40];
-    BSPointerHandle HitAggressor; // HitData.hAggressor.iBits
+    char HitData_ImpactData[0x40];
+    BSPointerHandle HitData_hAggressor; // HitData.hAggressor.iBits
     char HitDataRest[0x9c];
     TESObjectREFR* spTarget;
     TESObjectREFR* spCause;
@@ -425,7 +425,7 @@ TESObjectREFR* TESHitEvent::GetCause()
         if (spCause == nullptr)
         {
             BSPointerHandle handle;
-            handle.Bits = HitAggressor.Bits;
+            handle.Bits = HitData_hAggressor.Bits;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &spCause);
         }
     }
@@ -452,7 +452,7 @@ struct TESHitEvent
 struct BGSMaterialType
 {
     uint8_t pad0[0x60];
-    unsigned char m60; // +0x60
+    void* MaterialName; // +0x60
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -478,7 +478,7 @@ void* TESHitEvent::GetMaterial()
             BGSMaterialType* pmaterialType = BGSMaterialType_GetMaterialFromID(HitData_uiMaterial);
             if (pmaterialType != 0)
             {
-                BSFixedString_operator_assign(&Material, &pmaterialType->m60);
+                BSFixedString_operator_assign(&Material, &pmaterialType->MaterialName);
             }
         }
     }
@@ -491,7 +491,7 @@ void* TESHitEvent::GetMaterial()
 struct LookupResult
 {
     uint8_t m_uiUnk00[0x14];
-    uint32_t m_uiValue;  // 0x14
+    uint32_t iFormID;  // 0x14
 };
 
 extern "C" LookupResult* TESObjectWEAP_GetProjectile(void* pSource, void* pKey, void* pContext);
@@ -500,13 +500,13 @@ extern "C" LookupResult* TESObjectWEAP_GetProjectile(void* pSource, void* pKey, 
 struct CachedValue
 {
     uint8_t m_uiUnk000[0x58];
-    void* m_pSource;   // 0x58
-    void* m_pContext;  // 0x60
+    void* HitData_Weapon_pObject;   // 0x58
+    void* HitData_Weapon_spInstanceData;  // 0x60
     uint8_t m_uiUnk068[0x80 - 0x68];
-    void* m_pKey;      // 0x80
+    void* HitData_pAmmo;      // 0x80
     uint8_t m_uiUnk088[0xfc - 0x88];
-    uint32_t m_uiCached;  // 0xfc
-    bool m_bValid;        // 0x100
+    uint32_t uiProjectileFormID;  // 0xfc
+    bool bUsesHitData;        // 0x100
 
     uint32_t GetValue();
 };
@@ -515,15 +515,15 @@ struct CachedValue
 // cache is still empty.  src: reasoned name
 uint32_t CachedValue::GetValue()
 {
-    if (!m_bValid || m_uiCached != 0)
-        return m_uiCached;
-    if (m_pSource != NULL && m_pKey != NULL)
+    if (!bUsesHitData || uiProjectileFormID != 0)
+        return uiProjectileFormID;
+    if (HitData_Weapon_pObject != NULL && HitData_pAmmo != NULL)
     {
-        LookupResult* pprojectile = TESObjectWEAP_GetProjectile(m_pSource, m_pKey, m_pContext);
+        LookupResult* pprojectile = TESObjectWEAP_GetProjectile(HitData_Weapon_pObject, HitData_pAmmo, HitData_Weapon_spInstanceData);
         if (pprojectile != NULL)
-            m_uiCached = pprojectile->m_uiValue;
+            uiProjectileFormID = pprojectile->iFormID;
     }
-    return m_uiCached;
+    return uiProjectileFormID;
 }
 
 // @f4 0x1404347b0  shared/tesforms/world/TESObjectREFR_Events.cpp:173
@@ -602,13 +602,13 @@ namespace ns_TESObjectREFR_Events_SendTerminalMenuItemRun {
 extern "C" void* QSource_TerminalMenuItemRunEvent();
 extern "C" void BSTEventSource_TerminalMenuItemRunEvent_Notify(void* self, void* arg);
 
-struct RefCounted {
+struct REFREventCallbacks_IEventCallback {
     void* vtable;
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 struct Arg {
-    RefCounted* ptr;
+    REFREventCallbacks_IEventCallback* ptr;
     void* unk08;
     uint32_t unk10;
     uint16_t unk14;
@@ -616,22 +616,22 @@ struct Arg {
 
 extern "C" void TESObjectREFR_Events_SendTerminalMenuItemRun(uint32_t auiTerminalFormID, uint16_t ausMenuItemID, void* arTargetRef, Arg* arspCallback)
 {
-    RefCounted* obj = arspCallback->ptr;
+    REFREventCallbacks_IEventCallback* obj = arspCallback->ptr;
     Arg local;
     local.ptr = obj;
     if (obj != nullptr) {
-        _InterlockedIncrement(&obj->refCount);
+        _InterlockedIncrement(&obj->uiRefCount);
     }
     local.unk08 = arTargetRef;
     local.unk10 = auiTerminalFormID;
     local.unk14 = ausMenuItemID;
     void* result = QSource_TerminalMenuItemRunEvent();
     BSTEventSource_TerminalMenuItemRunEvent_Notify(result, &local);
-    RefCounted* p = local.ptr;
+    REFREventCallbacks_IEventCallback* p = local.ptr;
     if (p != nullptr) {
-        if (_InterlockedDecrement(&p->refCount) == 0) {
+        if (_InterlockedDecrement(&p->uiRefCount) == 0) {
             void** vt = static_cast<void**>(p->vtable);
-            typedef void (*Fn)(RefCounted*, int);
+            typedef void (*Fn)(REFREventCallbacks_IEventCallback*, int);
             reinterpret_cast<Fn>(vt[0])(p, 1);
         }
     }
@@ -893,7 +893,7 @@ void TESObjectREFR_Events_UnregisterForActiveEffectApplyRemoveEvent(Object* apSi
 // @f4 0x140434b60  shared/tesforms/world/TESObjectREFR_Events.cpp:281
 namespace ns_TESObjectREFR_Events_SendActiveEffectApplyRemoveEvent {
 struct Object;
-struct Object3;
+struct NiPointer_TESObjectREFR;
 struct Object4;
 struct Object5;
 struct Object6;
@@ -902,19 +902,19 @@ struct Object8;
 
 struct Object
 {
-    TESObjectREFR* m0;
+    TESObjectREFR* m_pObject;
 };
 
 
-struct Object3
+struct NiPointer_TESObjectREFR
 {
-    Object4* m0;
+    Object4* m_pObject;
 };
 
 struct Object4
 {
     uint8_t pad0[0x28];
-    int m28;
+    int m_uiRefCount;
 };
 
 struct Object5
@@ -943,46 +943,46 @@ struct Object8
     int m_uiRefCount;
 };
 
-struct StackObj20
+struct TESActiveEffectApplyRemoveEvent
 {
-    Object7* m0;
-    Object5* m8;
-    unsigned short m10;
-    unsigned char m12;
+    Object7* hCaster;
+    Object5* hTarget;
+    unsigned short usActiveEffectUniqueID;
+    unsigned char bIsApplied;
 };
 
 
-void* QSource_TESActiveEffectApplyRemoveEvent(Object*, Object3*, unsigned short, unsigned char);
+void* QSource_TESActiveEffectApplyRemoveEvent(Object*, NiPointer_TESObjectREFR*, unsigned short, unsigned char);
 void* BSTEventSource_TESActiveEffectApplyRemoveEvent_Notify(void*, void*);
 
-void TESObjectREFR_Events_SendActiveEffectApplyRemoveEvent(Object* ahCaster, Object3* ahTarget, unsigned short auiUniqueID, bool abIsApplied)
+void TESObjectREFR_Events_SendActiveEffectApplyRemoveEvent(Object* ahCaster, NiPointer_TESObjectREFR* ahTarget, unsigned short auiUniqueID, bool abIsApplied)
 {
-    StackObj20 tmp;
-    tmp.m0 = (Object7*)ahCaster->m0;
-    void* value2 = ahCaster->m0;
-    if (ahCaster->m0 != 0)
+    TESActiveEffectApplyRemoveEvent tmp;
+    tmp.hCaster = (Object7*)ahCaster->m_pObject;
+    void* value2 = ahCaster->m_pObject;
+    if (ahCaster->m_pObject != 0)
     {
-        void* value = ahCaster->m0;
-        _InterlockedIncrement((long*)&ahCaster->m0->m_uiRefCount);
+        void* value = ahCaster->m_pObject;
+        _InterlockedIncrement((long*)&ahCaster->m_pObject->m_uiRefCount);
         value2 = value;
     }
-    tmp.m0 = (Object7*)value2;
-    tmp.m8 = (Object5*)ahTarget->m0;
-    void* value4 = ahTarget->m0;
-    if (ahTarget->m0 != 0)
+    tmp.hCaster = (Object7*)value2;
+    tmp.hTarget = (Object5*)ahTarget->m_pObject;
+    void* value4 = ahTarget->m_pObject;
+    if (ahTarget->m_pObject != 0)
     {
-        void* value3 = ahTarget->m0;
-        _InterlockedIncrement((long*)&ahTarget->m0->m28);
+        void* value3 = ahTarget->m_pObject;
+        _InterlockedIncrement((long*)&ahTarget->m_pObject->m_uiRefCount);
         value4 = value3;
     }
-    tmp.m8 = (Object5*)value4;
-    tmp.m10 = auiUniqueID;
-    tmp.m12 = abIsApplied;
+    tmp.hTarget = (Object5*)value4;
+    tmp.usActiveEffectUniqueID = auiUniqueID;
+    tmp.bIsApplied = abIsApplied;
     void* result = QSource_TESActiveEffectApplyRemoveEvent(ahCaster, ahTarget, auiUniqueID, abIsApplied);
     BSTEventSource_TESActiveEffectApplyRemoveEvent_Notify(result, &tmp);
-    if (tmp.m8 != 0)
+    if (tmp.hTarget != 0)
     {
-        Object6* sub = (Object6*)&tmp.m8->m20;
+        Object6* sub = (Object6*)&tmp.hTarget->m20;
         long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result3 - 1) & 0x3ff) == 0)
         {
@@ -990,9 +990,9 @@ void TESObjectREFR_Events_SendActiveEffectApplyRemoveEvent(Object* ahCaster, Obj
         }
     }
     int value13 = -1;
-    if (tmp.m0 != 0)
+    if (tmp.hCaster != 0)
     {
-        Object8* sub2 = (Object8*)&tmp.m0->m20;
+        Object8* sub2 = (Object8*)&tmp.hCaster->m20;
         value13 = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, value13) - 1;
         if ((value13 & 0x3ff) == 0)
         {
@@ -1285,40 +1285,40 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 template <class T>
 class NiPointer {
 public:
-    NiPointer(const NiPointer& other) throw() : object(other.object)
+    NiPointer(const NiPointer& other) throw() : m_pObject(other.m_pObject)
     {
-        T* p = object;
+        T* p = m_pObject;
         if (p)
             p->IncRef();
-        object = p;
+        m_pObject = p;
     }
     ~NiPointer() throw()
     {
-        if (object)
-            object->DecRef();
+        if (m_pObject)
+            m_pObject->DecRef();
     }
 
-    T* object;
+    T* m_pObject;
 };
 
-struct RefPairEvent {
-    RefPairEvent(const NiPointer<TESObjectREFR>& a, const NiPointer<TESObjectREFR>& b, unsigned int v) throw()
-        : first(a), second(b), value(v)
+struct TESCombatEvent {
+    TESCombatEvent(const NiPointer<TESObjectREFR>& a, const NiPointer<TESObjectREFR>& b, unsigned int v) throw()
+        : hActor(a), hTargetActor(b), eNewState(v)
     {
     }
 
-    NiPointer<TESObjectREFR> first;
-    NiPointer<TESObjectREFR> second;
-    unsigned int value;
+    NiPointer<TESObjectREFR> hActor;
+    NiPointer<TESObjectREFR> hTargetActor;
+    unsigned int eNewState;
 };
 
 struct RefPairEventSource;
 RefPairEventSource* QSource_TESCombatEvent() throw();
-void BSTEventSource_TESCombatEvent_Notify(RefPairEventSource* source, const RefPairEvent* event) throw();
+void BSTEventSource_TESCombatEvent_Notify(RefPairEventSource* source, const TESCombatEvent* event) throw();
 
 void TESObjectREFR_Events_SendCombat(const NiPointer<TESObjectREFR>& ahActor, const NiPointer<TESObjectREFR>& ahTarget, unsigned int aeNewState)
 {
-    RefPairEvent event(ahActor, ahTarget, aeNewState);
+    TESCombatEvent event(ahActor, ahTarget, aeNewState);
     BSTEventSource_TESCombatEvent_Notify(QSource_TESCombatEvent(), &event);
 }
 }   // namespace ns_TESObjectREFR_Events_SendCombat
@@ -1377,40 +1377,40 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 template <class T>
 class NiPointer {
 public:
-    NiPointer(const NiPointer& other) throw() : object(other.object)
+    NiPointer(const NiPointer& other) throw() : m_pObject(other.m_pObject)
     {
-        T* p = object;
+        T* p = m_pObject;
         if (p)
             p->IncRef();
-        object = p;
+        m_pObject = p;
     }
     ~NiPointer() throw()
     {
-        if (object)
-            object->DecRef();
+        if (m_pObject)
+            m_pObject->DecRef();
     }
 
-    T* object;
+    T* m_pObject;
 };
 
-struct RefPairEvent {
-    RefPairEvent(const NiPointer<TESObjectREFR>& a, const NiPointer<TESObjectREFR>& b, unsigned int v) throw()
-        : first(a), second(b), value(v)
+struct TESCommandModeCompleteCommandEvent {
+    TESCommandModeCompleteCommandEvent(const NiPointer<TESObjectREFR>& a, const NiPointer<TESObjectREFR>& b, unsigned int v) throw()
+        : hSubject(a), hTarget(b), iCommand(v)
     {
     }
 
-    NiPointer<TESObjectREFR> first;
-    NiPointer<TESObjectREFR> second;
-    unsigned int value;
+    NiPointer<TESObjectREFR> hSubject;
+    NiPointer<TESObjectREFR> hTarget;
+    unsigned int iCommand;
 };
 
 struct RefPairEventSource;
 RefPairEventSource* QSource_TESCommandModeCompleteCommandEvent() throw();
-void BSTEventSource_TESCommandModeCompleteCommandEvent_Notify(RefPairEventSource* source, const RefPairEvent* event) throw();
+void BSTEventSource_TESCommandModeCompleteCommandEvent_Notify(RefPairEventSource* source, const TESCommandModeCompleteCommandEvent* event) throw();
 
 void TESObjectREFR_Events_SendCommandModeCompleteCommand(const NiPointer<TESObjectREFR>& ahActor, const NiPointer<TESObjectREFR>& ahTarget, int aiCommandValue)
 {
-    RefPairEvent event(ahActor, ahTarget, aiCommandValue);
+    TESCommandModeCompleteCommandEvent event(ahActor, ahTarget, aiCommandValue);
     BSTEventSource_TESCommandModeCompleteCommandEvent_Notify(QSource_TESCommandModeCompleteCommandEvent(), &event);
 }
 }   // namespace ns_TESObjectREFR_Events_SendCommandModeCompleteCommand
@@ -1521,40 +1521,40 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 template <class T>
 class NiPointer {
 public:
-    NiPointer(const NiPointer& other) throw() : object(other.object)
+    NiPointer(const NiPointer& other) throw() : m_pObject(other.m_pObject)
     {
-        T* p = object;
+        T* p = m_pObject;
         if (p)
             p->IncRef();
-        object = p;
+        m_pObject = p;
     }
     ~NiPointer() throw()
     {
-        if (object)
-            object->DecRef();
+        if (m_pObject)
+            m_pObject->DecRef();
     }
 
-    T* object;
+    T* m_pObject;
 };
 
-struct RefPairEvent {
-    RefPairEvent(const NiPointer<TESObjectREFR>& a, const NiPointer<TESObjectREFR>& b, unsigned int v) throw()
-        : first(a), second(b), value(v)
+struct TESCommandModeGiveCommandEvent {
+    TESCommandModeGiveCommandEvent(const NiPointer<TESObjectREFR>& a, const NiPointer<TESObjectREFR>& b, unsigned int v) throw()
+        : hSubject(a), hTarget(b), iCommand(v)
     {
     }
 
-    NiPointer<TESObjectREFR> first;
-    NiPointer<TESObjectREFR> second;
-    unsigned int value;
+    NiPointer<TESObjectREFR> hSubject;
+    NiPointer<TESObjectREFR> hTarget;
+    unsigned int iCommand;
 };
 
 struct RefPairEventSource;
 RefPairEventSource* QSource_TESCommandModeGiveCommandEvent() throw();
-void BSTEventSource_TESCommandModeGiveCommandEvent_Notify(RefPairEventSource* source, const RefPairEvent* event) throw();
+void BSTEventSource_TESCommandModeGiveCommandEvent_Notify(RefPairEventSource* source, const TESCommandModeGiveCommandEvent* event) throw();
 
 void TESObjectREFR_Events_SendCommandModeGiveCommand(const NiPointer<TESObjectREFR>& ahActor, const NiPointer<TESObjectREFR>& ahTarget, int aiCommandValue)
 {
-    RefPairEvent event(ahActor, ahTarget, aiCommandValue);
+    TESCommandModeGiveCommandEvent event(ahActor, ahTarget, aiCommandValue);
     BSTEventSource_TESCommandModeGiveCommandEvent_Notify(QSource_TESCommandModeGiveCommandEvent(), &event);
 }
 }   // namespace ns_TESObjectREFR_Events_SendCommandModeGiveCommand
@@ -1818,8 +1818,8 @@ public:
 };
 
 struct TESDeathEvent {
-    NiPointer<TESObjectREFR> spActorDying;
-    NiPointer<TESObjectREFR> spActorKiller;
+    NiPointer<TESObjectREFR> hActorDying;
+    NiPointer<TESObjectREFR> hActorKiller;
     bool bDead;
 };
 
@@ -1936,14 +1936,14 @@ void TESObjectREFR_Events_UnregisterForDestructionStageChanged(Object* object)
 
 // @f4 0x1404358e0  shared/tesforms/world/TESObjectREFR_Events.cpp:542
 namespace ns_TESObjectREFR_Events_SendDestructionStageChanged {
-struct Object;
+struct NiPointer_TESObjectREFR;
 struct TESObjectREFR;
 struct Object3;
 struct NiRefObject;
 
-struct Object
+struct NiPointer_TESObjectREFR
 {
-    TESObjectREFR* m0; // +0x0
+    TESObjectREFR* m_pObject; // +0x0
 };
 
 struct TESObjectREFR
@@ -1965,36 +1965,36 @@ struct NiRefObject
     int m_uiRefCount; // +0x8
 };
 
-struct StackObj20
+struct TESDestructionStageChangedEvent
 {
-    Object3* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    Object3* hObject; // +0x0
+    int uiStartingStage; // +0x8
+    int uiEndingStage; // +0xc
 };
 
 
-void* QSource_TESDestructionStageChangedEvent(Object*, int, int);
+void* QSource_TESDestructionStageChangedEvent(NiPointer_TESObjectREFR*, int, int);
 void* BSTEventSource_TESDestructionStageChangedEvent_Notify(void*, void*);
 
-void TESObjectREFR_Events_SendDestructionStageChanged(Object* ahObject, unsigned int auiStartingStage, unsigned int auiEndingStage)
+void TESObjectREFR_Events_SendDestructionStageChanged(NiPointer_TESObjectREFR* ahObject, unsigned int auiStartingStage, unsigned int auiEndingStage)
 {
-    StackObj20 tmp;
-    tmp.m0 = (Object3*)ahObject->m0;
-    void* value2 = ahObject->m0;
-    if (ahObject->m0 != 0)
+    TESDestructionStageChangedEvent tmp;
+    tmp.hObject = (Object3*)ahObject->m_pObject;
+    void* value2 = ahObject->m_pObject;
+    if (ahObject->m_pObject != 0)
     {
-        void* value = ahObject->m0;
-        _InterlockedIncrement((long*)&ahObject->m0->m_uiRefCount);
+        void* value = ahObject->m_pObject;
+        _InterlockedIncrement((long*)&ahObject->m_pObject->m_uiRefCount);
         value2 = value;
     }
-    tmp.m0 = (Object3*)value2;
-    tmp.m8 = auiStartingStage;
-    tmp.mc = auiEndingStage;
+    tmp.hObject = (Object3*)value2;
+    tmp.uiStartingStage = auiStartingStage;
+    tmp.uiEndingStage = auiEndingStage;
     void* result = QSource_TESDestructionStageChangedEvent(ahObject, auiStartingStage, auiEndingStage);
     BSTEventSource_TESDestructionStageChangedEvent_Notify(result, &tmp);
-    if (tmp.m0 != 0)
+    if (tmp.hObject != 0)
     {
-        NiRefObject* sub = (NiRefObject*)&tmp.m0->m20;
+        NiRefObject* sub = (NiRefObject*)&tmp.hObject->m20;
         long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result3 - 1) & 0x3ff) == 0)
         {
@@ -2139,8 +2139,8 @@ namespace ns_TESObjectREFR_Events_SendEquip {
 extern "C" void* QSource_TESEquipEvent();
 extern "C" void BSTEventSource_TESEquipEvent_Notify(void* self, void* arg);
 
-struct Cls {
-    void* unk00;
+struct NiPointer_TESObjectREFR {
+    void* m_pObject;
 };
 
 struct Obj {
@@ -2148,30 +2148,30 @@ struct Obj {
     volatile long refCount;
 };
 
-struct Locals {
-    void* ptr;
-    uint32_t a2;
-    uint32_t a4;
-    uint16_t a3;
-    uint8_t a5;
+struct TESEquipEvent {
+    void* hActor;
+    uint32_t uiBaseObjectFormID;
+    uint32_t uiOriginalRefrFormID;
+    uint16_t usUniqueID;
+    uint8_t bEquipped;
 };
 
-extern "C" void TESObjectREFR_Events_SendEquip(Cls* ahActor, uint32_t auiBaseObjectFormID, uint16_t ausUniqueID, uint32_t auiOriginalRefrFormID, bool abEquipped)
+extern "C" void TESObjectREFR_Events_SendEquip(NiPointer_TESObjectREFR* ahActor, uint32_t auiBaseObjectFormID, uint16_t ausUniqueID, uint32_t auiOriginalRefrFormID, bool abEquipped)
 {
-    void* rax = ahActor->unk00;
-    Locals loc;
-    loc.ptr = rax;
+    void* rax = ahActor->m_pObject;
+    TESEquipEvent loc;
+    loc.hActor = rax;
     if (rax != nullptr) {
         _InterlockedIncrement(&static_cast<Obj*>(rax)->refCount);
     }
-    loc.ptr = rax;
-    loc.a2 = auiBaseObjectFormID;
-    loc.a4 = auiOriginalRefrFormID;
-    loc.a3 = ausUniqueID;
-    loc.a5 = abEquipped;
+    loc.hActor = rax;
+    loc.uiBaseObjectFormID = auiBaseObjectFormID;
+    loc.uiOriginalRefrFormID = auiOriginalRefrFormID;
+    loc.usUniqueID = ausUniqueID;
+    loc.bEquipped = abEquipped;
     void* r = QSource_TESEquipEvent();
     BSTEventSource_TESEquipEvent_Notify(r, &loc);
-    void* rcx = loc.ptr;
+    void* rcx = loc.hActor;
     if (rcx != nullptr) {
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(rcx) + 0x20);
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
@@ -2320,46 +2320,46 @@ public:
 struct TESObjectREFR
 {
     void* vtable;
-    uintptr_t formData08;
+    uintptr_t SourceFiles;
     uintptr_t formData10;
     uintptr_t formData18;
     NiRefObject handle;
 };
 
-struct ReferencePointer
+struct NiPointer_TESObjectREFR
 {
-    TESObjectREFR* reference;
+    TESObjectREFR* m_pObject;
 
-    ReferencePointer(const ReferencePointer& source) : reference(source.reference)
+    NiPointer_TESObjectREFR(const NiPointer_TESObjectREFR& source) : m_pObject(source.m_pObject)
     {
-        Attach(reference);
+        Attach(m_pObject);
     }
 
     void Attach(TESObjectREFR* object)
     {
         if (object)
             object->handle.Acquire();
-        reference = object;
+        m_pObject = object;
     }
 
     void Release()
     {
-        if (reference)
-            reference->handle.Release();
+        if (m_pObject)
+            m_pObject->handle.Release();
     }
 };
 
 struct TESFurnitureEvent
 {
-    ReferencePointer hActor;
-    ReferencePointer hTargetFurniture;
+    NiPointer_TESObjectREFR hActor;
+    NiPointer_TESObjectREFR hTargetFurniture;
     uint32_t eType;
 };
 
 EventSource* QSource_TESFurnitureEvent();
 void BSTEventSource_TESFurnitureEvent_Notify(EventSource* events, const TESFurnitureEvent& event);
 
-void TESObjectREFR_Events_SendFurniture(const ReferencePointer& ahActor, const ReferencePointer& ahTarget, uint32_t aeType)
+void TESObjectREFR_Events_SendFurniture(const NiPointer_TESObjectREFR& ahActor, const NiPointer_TESObjectREFR& ahTarget, uint32_t aeType)
 {
     TESFurnitureEvent event = {ahActor, ahTarget, aeType};
 
@@ -2410,17 +2410,17 @@ class TESFileArray;
 struct TESObjectREFR
 {
     void* vtable;
-    TESFileArray* baseForm;
+    TESFileArray* SourceFiles;
     void* extraData;
     uint64_t state;
     NiRefObject references;
 };
 
-struct ReferencePointer
+struct NiPointer_TESObjectREFR
 {
-    TESObjectREFR* object;
+    TESObjectREFR* m_pObject;
 
-    explicit ReferencePointer(TESObjectREFR* reference) : object(reference)
+    explicit NiPointer_TESObjectREFR(TESObjectREFR* reference) : m_pObject(reference)
     {
         Attach(reference);
     }
@@ -2431,14 +2431,14 @@ struct ReferencePointer
         {
             _InterlockedIncrement(&reference->references.m_uiRefCount);
         }
-        object = reference;
+        m_pObject = reference;
     }
 
     void Release()
     {
-        if (object)
+        if (m_pObject)
         {
-            NiRefObject& references = object->references;
+            NiRefObject& references = m_pObject->references;
             if ((_InterlockedDecrement(&references.m_uiRefCount) & 0x3ff) == 0)
             {
                 references.DeleteThis();
@@ -2449,22 +2449,22 @@ struct ReferencePointer
 
 struct TESGrabReleaseEvent
 {
-    ReferencePointer reference;
-    bool enabled;
+    NiPointer_TESObjectREFR pRef;
+    bool bGrabbed;
 
     TESGrabReleaseEvent(TESObjectREFR* object, bool enabled)
-        : reference(object), enabled(enabled) {}
+        : pRef(object), bGrabbed(enabled) {}
 };
 
 struct ReferenceController;
-ReferenceController* QSource_TESGrabReleaseEvent(ReferencePointer* reference);
+ReferenceController* QSource_TESGrabReleaseEvent(NiPointer_TESObjectREFR* reference);
 void BSTEventSource_TESGrabReleaseEvent_Notify(ReferenceController* controller, TESGrabReleaseEvent* request);
 
-void TESObjectREFR_Events_SendGrabReleaseEvent(ReferencePointer* apRef, bool abIsGrabbed)
+void TESObjectREFR_Events_SendGrabReleaseEvent(NiPointer_TESObjectREFR* apRef, bool abIsGrabbed)
 {
-    TESGrabReleaseEvent request(apRef->object, abIsGrabbed);
+    TESGrabReleaseEvent request(apRef->m_pObject, abIsGrabbed);
     BSTEventSource_TESGrabReleaseEvent_Notify(QSource_TESGrabReleaseEvent(apRef), &request);
-    request.reference.Release();
+    request.pRef.Release();
 }
 }   // namespace ns_TESObjectREFR_Events_SendGrabReleaseEvent
 
@@ -2684,7 +2684,7 @@ public:
 
 struct HolotapeChatterEvent {
     NiPointer<TESObjectREFR> spRef;      // 0x00
-    BSFixedString sChatter;              // 0x08
+    BSFixedString strChatter;              // 0x08
     float fNumericData;                  // 0x10
     NiPointer<TESObjectREFR> spTapeRef;  // 0x18
     uint32_t uiTapeBaseID;               // 0x20
@@ -2772,28 +2772,28 @@ struct TESObjectREFR
     NiRefObject handle;
 };
 
-struct ReferencePtr
+struct NiPointer_TESObjectREFR
 {
-    TESObjectREFR* reference;
+    TESObjectREFR* m_pObject;
 
     void Acquire(TESObjectREFR* object)
     {
-        reference = object;
-        if (reference)
-            reference->handle.Acquire();
+        m_pObject = object;
+        if (m_pObject)
+            m_pObject->handle.Acquire();
     }
 
     void Release()
     {
-        if (reference)
-            reference->handle.Release();
+        if (m_pObject)
+            m_pObject->handle.Release();
     }
 };
 
 struct HolotapePlayEvent
 {
-    ReferencePtr spHolotapeOriginalRef;
-    ReferencePtr spTerminal;
+    NiPointer_TESObjectREFR spHolotapeOriginalRef;
+    NiPointer_TESObjectREFR spTerminal;
     uint32_t uiHolotapeBaseID;
     uint16_t usHolotapeRefID;
 };
@@ -3039,9 +3039,9 @@ public:
     TESObjectREFR* object;
 };
 
-struct RefEvent
+struct TESLockChangedEvent
 {
-    explicit RefEvent(const EventRefPtr& a_ref) throw() : ref(a_ref) {}
+    explicit TESLockChangedEvent(const EventRefPtr& a_ref) throw() : ref(a_ref) {}
 
     EventRefPtr ref;
 };
@@ -3049,11 +3049,11 @@ struct RefEvent
 struct RefEventSource;
 
 RefEventSource* QSource_TESLockChangedEvent() throw();
-void BSTEventSource_TESLockChangedEvent_Notify(RefEventSource* a_source, RefEvent* a_event) throw();
+void BSTEventSource_TESLockChangedEvent_Notify(RefEventSource* a_source, TESLockChangedEvent* a_event) throw();
 
 void TESObjectREFR_Events_SendLockChanged(const EventRefPtr& a_ref)
 {
-    RefEvent event(a_ref);
+    TESLockChangedEvent event(a_ref);
     BSTEventSource_TESLockChangedEvent_Notify(QSource_TESLockChangedEvent(), &event);
 }
 }   // namespace ns_TESObjectREFR_Events_SendLockChanged
@@ -3153,40 +3153,40 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 template <class T>
 class NiPointer {
 public:
-    NiPointer(const NiPointer& other) throw() : object(other.object)
+    NiPointer(const NiPointer& other) throw() : m_pObject(other.m_pObject)
     {
-        T* p = object;
+        T* p = m_pObject;
         if (p)
             p->IncRef();
-        object = p;
+        m_pObject = p;
     }
     ~NiPointer() throw()
     {
-        if (object)
-            object->DecRef();
+        if (m_pObject)
+            m_pObject->DecRef();
     }
 
-    T* object;
+    T* m_pObject;
 };
 
-struct RefPairEvent {
-    RefPairEvent(const NiPointer<TESObjectREFR>& a, const NiPointer<TESObjectREFR>& b, unsigned int v) throw()
-        : first(a), second(b), value(v)
+struct TESMagicEffectApplyEvent {
+    TESMagicEffectApplyEvent(const NiPointer<TESObjectREFR>& a, const NiPointer<TESObjectREFR>& b, unsigned int v) throw()
+        : hTarget(a), hCaster(b), uiMagicEffectFormID(v)
     {
     }
 
-    NiPointer<TESObjectREFR> first;
-    NiPointer<TESObjectREFR> second;
-    unsigned int value;
+    NiPointer<TESObjectREFR> hTarget;
+    NiPointer<TESObjectREFR> hCaster;
+    unsigned int uiMagicEffectFormID;
 };
 
 struct RefPairEventSource;
 RefPairEventSource* QSource_TESMagicEffectApplyEvent() throw();
-void BSTEventSource_TESMagicEffectApplyEvent_Notify(RefPairEventSource* source, const RefPairEvent* event) throw();
+void BSTEventSource_TESMagicEffectApplyEvent_Notify(RefPairEventSource* source, const TESMagicEffectApplyEvent* event) throw();
 
 void TESObjectREFR_Events_SendMagicEffectApply(const NiPointer<TESObjectREFR>& ahTarget, const NiPointer<TESObjectREFR>& ahCaster, unsigned int auiMagicEffectFormID)
 {
-    RefPairEvent event(ahTarget, ahCaster, auiMagicEffectFormID);
+    TESMagicEffectApplyEvent event(ahTarget, ahCaster, auiMagicEffectFormID);
     BSTEventSource_TESMagicEffectApplyEvent_Notify(QSource_TESMagicEffectApplyEvent(), &event);
 }
 }   // namespace ns_TESObjectREFR_Events_SendMagicEffectApply
@@ -3224,7 +3224,7 @@ class NiRefObject
 public:
     virtual void v0();
     virtual void Destroy();
-    volatile long refCount;     // 0x08
+    volatile long m_uiRefCount;     // 0x08
 };
 
 struct TESObjectREFR
@@ -3233,9 +3233,9 @@ struct TESObjectREFR
     NiRefObject counted;  // 0x20
 };
 
-struct Ref
+struct NiPointer_TESObjectREFR
 {
-    TESObjectREFR* ptr;
+    TESObjectREFR* m_pObject;
 };
 
 struct TESMagicWardHitEvent
@@ -3254,23 +3254,23 @@ static void Release(TESObjectREFR* object)
     if (object)
     {
         NiRefObject* c = &object->counted;
-        if (((_InterlockedExchangeAdd(&c->refCount, -1) - 1) & 0x3ff) == 0)
+        if (((_InterlockedExchangeAdd(&c->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
             c->Destroy();
     }
 }
 
-void TESObjectREFR_Events_SendMagicWardHit(Ref* aspTarget, Ref* aspCaster, unsigned int auiSpellFormID, unsigned int auiStatus)
+void TESObjectREFR_Events_SendMagicWardHit(NiPointer_TESObjectREFR* aspTarget, NiPointer_TESObjectREFR* aspCaster, unsigned int auiSpellFormID, unsigned int auiStatus)
 {
     TESMagicWardHitEvent request;
-    request.spTarget = aspTarget->ptr;
-    TESObjectREFR* p = aspTarget->ptr;
+    request.spTarget = aspTarget->m_pObject;
+    TESObjectREFR* p = aspTarget->m_pObject;
     if (p)
-        _InterlockedIncrement(&p->counted.refCount);
+        _InterlockedIncrement(&p->counted.m_uiRefCount);
     request.spTarget = p;
-    request.spCaster = aspCaster->ptr;
-    TESObjectREFR* q = aspCaster->ptr;
+    request.spCaster = aspCaster->m_pObject;
+    TESObjectREFR* q = aspCaster->m_pObject;
     if (q)
-        _InterlockedIncrement(&q->counted.refCount);
+        _InterlockedIncrement(&q->counted.m_uiRefCount);
     request.spCaster = q;
     request.uiSpellFormID = auiSpellFormID;
     request.uiStatus = auiStatus;
@@ -3358,11 +3358,11 @@ namespace ns_TESObjectREFR_Events_SendOpenCloseEvent {
 struct NiRefObject {
     virtual void unkVirtual();
     virtual void Destroy();
-    volatile long refCount;  // +0x08
+    volatile long m_uiRefCount;  // +0x08
 };
 
 struct TESObjectREFR {
-    uint64_t unk00, unk08, unk10, unk18;
+    uint64_t unk00, SourceFiles, unk10, unk18;
     NiRefObject refCounted;  // +0x20
 };
 
@@ -3376,7 +3376,7 @@ struct TESOpenCloseEvent {
 static inline void addRef(TESObjectREFR** pp) {
     TESObjectREFR* p = *pp;
     if (p)
-        _InterlockedIncrement(&p->refCounted.refCount);
+        _InterlockedIncrement(&p->refCounted.m_uiRefCount);
     *pp = p;
 }
 
@@ -3397,13 +3397,13 @@ void TESObjectREFR_Events_SendOpenCloseEvent(TESObjectREFR** apRef, TESObjectREF
 
     if (h.pActiveRef) {
         NiRefObject* rc = &h.pActiveRef->refCounted;
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1) - 1;
+        long old = _InterlockedExchangeAdd(&rc->m_uiRefCount, -1) - 1;
         if ((old & 0x3ff) == 0)
             rc->Destroy();
     }
     if (h.pRef) {
         NiRefObject* rc = &h.pRef->refCounted;
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1) - 1;
+        long old = _InterlockedExchangeAdd(&rc->m_uiRefCount, -1) - 1;
         if ((old & 0x3ff) == 0)
             rc->Destroy();
     }
@@ -3438,14 +3438,14 @@ void TESObjectREFR_Events_UnregisterForPackage(Object* apSink)
 
 // @f4 0x140436c30  shared/tesforms/world/TESObjectREFR_Events.cpp:1133
 namespace ns_TESObjectREFR_Events_SendPackage {
-struct Object;
+struct NiPointer_TESObjectREFR;
 struct TESObjectREFR;
 struct Object3;
 struct NiRefObject;
 
-struct Object
+struct NiPointer_TESObjectREFR
 {
-    TESObjectREFR* m0; // +0x0
+    TESObjectREFR* m_pObject; // +0x0
 };
 
 struct TESObjectREFR
@@ -3467,36 +3467,36 @@ struct NiRefObject
     int m_uiRefCount; // +0x8
 };
 
-struct StackObj20
+struct TESPackageEvent
 {
-    Object3* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    Object3* hActorRef; // +0x0
+    int uiPackageFormID; // +0x8
+    int eType; // +0xc
 };
 
 
-void* QSource_TESPackageEvent(int, Object*, int);
+void* QSource_TESPackageEvent(int, NiPointer_TESObjectREFR*, int);
 void* BSTEventSource_TESPackageEvent_Notify(void*, void*);
 
-void TESObjectREFR_Events_SendPackage(unsigned int auiPackageFormID, Object* ahActor, int aeType)
+void TESObjectREFR_Events_SendPackage(unsigned int auiPackageFormID, NiPointer_TESObjectREFR* ahActor, int aeType)
 {
-    StackObj20 tmp;
-    tmp.m0 = (Object3*)ahActor->m0;
-    void* value2 = ahActor->m0;
-    if (ahActor->m0 != 0)
+    TESPackageEvent tmp;
+    tmp.hActorRef = (Object3*)ahActor->m_pObject;
+    void* value2 = ahActor->m_pObject;
+    if (ahActor->m_pObject != 0)
     {
-        void* value = ahActor->m0;
-        _InterlockedIncrement((long*)&ahActor->m0->m_uiRefCount);
+        void* value = ahActor->m_pObject;
+        _InterlockedIncrement((long*)&ahActor->m_pObject->m_uiRefCount);
         value2 = value;
     }
-    tmp.m0 = (Object3*)value2;
-    tmp.m8 = auiPackageFormID;
-    tmp.mc = aeType;
+    tmp.hActorRef = (Object3*)value2;
+    tmp.uiPackageFormID = auiPackageFormID;
+    tmp.eType = aeType;
     void* result = QSource_TESPackageEvent(auiPackageFormID, ahActor, aeType);
     BSTEventSource_TESPackageEvent_Notify(result, &tmp);
-    if (tmp.m0 != 0)
+    if (tmp.hActorRef != 0)
     {
-        NiRefObject* sub = (NiRefObject*)&tmp.m0->m20;
+        NiRefObject* sub = (NiRefObject*)&tmp.hActorRef->m20;
         long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result3 - 1) & 0x3ff) == 0)
         {
@@ -3759,13 +3759,13 @@ void TESObjectREFR_Events_UnregisterForQuestStageItemDone(Object* object)
 
 // @f4 0x140437020  shared/tesforms/world/TESObjectREFR_Events.cpp:1246
 namespace ns_TESObjectREFR_Events_SendQuestStageItemDone {
-struct Local20;
+struct TESQuestStageItemDoneEvent;
 
-struct Local20
+struct TESQuestStageItemDoneEvent
 {
-	unsigned int u0;
-	unsigned short u4;
-	unsigned char u6;
+	unsigned int uiQuestFormID;
+	unsigned short usStageID;
+	unsigned char ucItemID;
 	char pad07[0x1];
 };
 
@@ -3774,10 +3774,10 @@ void BSTEventSource_TESQuestStageItemDoneEvent_Notify(unsigned __int64, void*);
 
 void TESObjectREFR_Events_SendQuestStageItemDone(unsigned int auiQuestFormID, unsigned short ausStageID, unsigned char aucItemID)
 {
-	Local20 kLocal20;
-	kLocal20.u0 = (unsigned int)auiQuestFormID;
-	kLocal20.u4 = (unsigned short)ausStageID;
-	kLocal20.u6 = (unsigned char)aucItemID;
+	TESQuestStageItemDoneEvent kLocal20;
+	kLocal20.uiQuestFormID = (unsigned int)auiQuestFormID;
+	kLocal20.usStageID = (unsigned short)ausStageID;
+	kLocal20.ucItemID = (unsigned char)aucItemID;
 	unsigned __int64 tESQuestStageItemDoneEvent = QSource_TESQuestStageItemDoneEvent();
 	BSTEventSource_TESQuestStageItemDoneEvent_Notify(tESQuestStageItemDoneEvent, &kLocal20);
 }
@@ -3811,13 +3811,13 @@ void TESObjectREFR_Events_UnregisterForQuestStartStop(Object* object)
 
 // @f4 0x1404370b0  shared/tesforms/world/TESObjectREFR_Events.cpp:1269
 namespace ns_TESObjectREFR_Events_SendQuestStartStop {
-struct Local20;
+struct TESQuestStartStopEvent;
 
-struct Local20
+struct TESQuestStartStopEvent
 {
-	unsigned int u0;
-	unsigned char u4;
-	unsigned char u5;
+	unsigned int uiQuestFormID;
+	unsigned char bQuestStarted;
+	unsigned char bQuestFailed;
 	char pad06[0x2];
 };
 
@@ -3826,10 +3826,10 @@ void BSTEventSource_TESQuestStartStopEvent_Notify(unsigned __int64, void*);
 
 void TESObjectREFR_Events_SendQuestStartStop(unsigned int auiQuestFormID, bool abQuestStarted, bool abQuestFailed)
 {
-	Local20 kLocal20;
-	kLocal20.u0 = (unsigned int)auiQuestFormID;
-	kLocal20.u4 = (unsigned char)abQuestStarted;
-	kLocal20.u5 = (unsigned char)abQuestFailed;
+	TESQuestStartStopEvent kLocal20;
+	kLocal20.uiQuestFormID = (unsigned int)auiQuestFormID;
+	kLocal20.bQuestStarted = (unsigned char)abQuestStarted;
+	kLocal20.bQuestFailed = (unsigned char)abQuestFailed;
 	unsigned __int64 tESQuestStartStopEvent = QSource_TESQuestStartStopEvent();
 	BSTEventSource_TESQuestStartStopEvent_Notify(tESQuestStartStopEvent, &kLocal20);
 }
@@ -4086,41 +4086,41 @@ struct IEventCallback
 {
     virtual void DeleteThis(uint32_t flags); // slot 0, deleting destructor
 
-    volatile long refCount; // 0x08
+    volatile long uiRefCount; // 0x08
 };
 
 // src: modding community (NiPointer)
-struct LocalNiPointer
+struct BSTSmartPointer_REFREventCallbacks_IEventCallback
 {
-    LocalNiPointer(const LocalNiPointer& other) : object(other.object)
+    BSTSmartPointer_REFREventCallbacks_IEventCallback(const BSTSmartPointer_REFREventCallbacks_IEventCallback& other) : pPtr(other.pPtr)
     {
-        if (object)
+        if (pPtr)
         {
-            _InterlockedIncrement(&object->refCount);
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
-    ~LocalNiPointer()
+    ~BSTSmartPointer_REFREventCallbacks_IEventCallback()
     {
-        IEventCallback* released = object;
-        if (released && _InterlockedDecrement(&released->refCount) == 0)
+        IEventCallback* released = pPtr;
+        if (released && _InterlockedDecrement(&released->uiRefCount) == 0)
         {
             released->DeleteThis(1);
         }
     }
 
-    IEventCallback* object;
+    IEventCallback* pPtr;
 };
 
 // The event sent to the handlers.
 struct Event
 {
-    Event(uint32_t a, uint32_t b, uint32_t c, uint16_t d, const LocalNiPointer& e) : a(a), b(b), c(c), d(d), e(e) {}
+    Event(uint32_t a, uint32_t b, uint32_t c, uint16_t d, const BSTSmartPointer_REFREventCallbacks_IEventCallback& e) : uiSceneFormID(a), uiPhaseIndex(b), eType(c), usQuestStageID(d), pCallback(e) {}
 
-    uint32_t            a; // 0x00
-    uint32_t            b; // 0x04
-    uint32_t            c; // 0x08
-    uint16_t            d; // 0x0C
-    LocalNiPointer e; // 0x10
+    uint32_t            uiSceneFormID; // 0x00
+    uint32_t            uiPhaseIndex; // 0x04
+    uint32_t            eType; // 0x08
+    uint16_t            usQuestStageID; // 0x0C
+    BSTSmartPointer_REFREventCallbacks_IEventCallback pCallback; // 0x10
 };
 
 struct Dispatcher
@@ -4131,7 +4131,7 @@ struct Dispatcher
 Dispatcher* QSource_TESScenePhaseEvent() throw(); // the dispatcher
 
 // Sends the event built from the arguments.
-void TESObjectREFR_Events_SendScenePhase(uint32_t auiSceneFormID, uint32_t auiPhaseIndex, uint32_t aeType, uint16_t ausQuestStageID, const LocalNiPointer& apCallback)
+void TESObjectREFR_Events_SendScenePhase(uint32_t auiSceneFormID, uint32_t auiPhaseIndex, uint32_t aeType, uint16_t ausQuestStageID, const BSTSmartPointer_REFREventCallbacks_IEventCallback& apCallback)
 {
     Event event(auiSceneFormID, auiPhaseIndex, aeType, ausQuestStageID, apCallback);
     QSource_TESScenePhaseEvent()->BSTEventSource_TESScenePhaseEvent_Notify(&event);
@@ -4169,8 +4169,8 @@ namespace ns_TESObjectREFR_Events_SendSellEvent {
 extern "C" void* QSource_TESSellEvent();
 extern "C" void BSTEventSource_TESSellEvent_Notify(void* self, void* arg);
 
-struct Cls {
-    void* unk00;
+struct NiPointer_TESObjectREFR {
+    void* m_pObject;
 };
 
 struct RefCounted {
@@ -4183,26 +4183,26 @@ struct DecRef {
     volatile long refCount;
 };
 
-struct Arg {
-    void* ptr;
-    uint32_t unk08;
-    uint16_t unk0c;
+struct TESSellEvent {
+    void* hSellerActor;
+    uint32_t uiBuyerID;
+    uint16_t usUniqueID;
 };
 
-extern "C" void TESObjectREFR_Events_SendSellEvent(Cls* apSellerActor, uint32_t auiBuyerContainerID, uint16_t ausUniqueID)
+extern "C" void TESObjectREFR_Events_SendSellEvent(NiPointer_TESObjectREFR* apSellerActor, uint32_t auiBuyerContainerID, uint16_t ausUniqueID)
 {
-    void* rax = apSellerActor->unk00;
-    Arg arg;
-    arg.ptr = rax;
+    void* rax = apSellerActor->m_pObject;
+    TESSellEvent arg;
+    arg.hSellerActor = rax;
     if (rax != nullptr) {
         _InterlockedIncrement(&reinterpret_cast<RefCounted*>(rax)->refCount);
     }
-    arg.ptr = rax;
-    arg.unk08 = auiBuyerContainerID;
-    arg.unk0c = ausUniqueID;
+    arg.hSellerActor = rax;
+    arg.uiBuyerID = auiBuyerContainerID;
+    arg.usUniqueID = ausUniqueID;
     void* r = QSource_TESSellEvent();
     BSTEventSource_TESSellEvent_Notify(r, &arg);
-    void* rcx = arg.ptr;
+    void* rcx = arg.hSellerActor;
     if (rcx != nullptr) {
         DecRef* rc = reinterpret_cast<DecRef*>(reinterpret_cast<uint8_t*>(rcx) + 0x20);
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
@@ -4247,10 +4247,10 @@ namespace ns_TESObjectREFR_Events_SendSleepStartEvent {
 
 struct TESSleepStartEvent {
     TESSleepStartEvent(float start, float end, NiPointer<TESObjectREFR> bed) throw()
-        : fStartTime(start), fDesiredEndTime(end), spBed(bed) {}
+        : fStartTime(start), fDesiredEndTime(end), hBed(bed) {}
     float fStartTime;
     float fDesiredEndTime;
-    NiPointer<TESObjectREFR> spBed;
+    NiPointer<TESObjectREFR> hBed;
 };
 
 template <class T> class BSTEventSource {
@@ -4300,15 +4300,15 @@ void TESObjectREFR_Events_UnregisterForSleepStopEvent(Object* apSink)
 
 // @f4 0x1404376c0  shared/tesforms/world/TESObjectREFR_Events.cpp:1456
 namespace ns_TESObjectREFR_Events_SendSleepStopEvent {
-struct Object;
+struct NiPointer_TESObjectREFR;
 struct TESObjectREFR;
 struct NiRefObject;
 struct Object4;
 struct Object5;
 
-struct Object
+struct NiPointer_TESObjectREFR
 {
-    TESObjectREFR* m0;
+    TESObjectREFR* m_pObject;
 };
 
 struct TESObjectREFR
@@ -4322,7 +4322,7 @@ struct TESObjectREFR
 struct NiRefObject
 {
     virtual void unk0();
-    virtual void* DeleteThis(Object*);
+    virtual void* DeleteThis(NiPointer_TESObjectREFR*);
     int m_uiRefCount;
 };
 
@@ -4339,34 +4339,34 @@ struct Object5
     int m_uiRefCount;
 };
 
-struct StackObj20
+struct TESSleepStopEvent
 {
-    unsigned char m0;
+    unsigned char bInterrupted;
     uint8_t pad1[0x7];
-    Object4* m8;
+    Object4* hBed;
 };
 
 
 void* QSource_TESSleepStopEvent();
 void* BSTEventSource_TESSleepStopEvent_Notify(void*, void*);
 
-void TESObjectREFR_Events_SendSleepStopEvent(bool abInterrupted, Object* aBed)
+void TESObjectREFR_Events_SendSleepStopEvent(bool abInterrupted, NiPointer_TESObjectREFR* aBed)
 {
-    StackObj20 tmp;
-    TESObjectREFR* value2 = aBed->m0;
-    if (aBed->m0 != 0)
+    TESSleepStopEvent tmp;
+    TESObjectREFR* value2 = aBed->m_pObject;
+    if (aBed->m_pObject != 0)
     {
-        void* value = aBed->m0;
-        _InterlockedIncrement((long*)&aBed->m0->m_uiRefCount);
+        void* value = aBed->m_pObject;
+        _InterlockedIncrement((long*)&aBed->m_pObject->m_uiRefCount);
         value2 = (TESObjectREFR*)value;
     }
-    tmp.m0 = abInterrupted;
-    tmp.m8 = (Object4*)value2;
+    tmp.bInterrupted = abInterrupted;
+    tmp.hBed = (Object4*)value2;
     if (value2 != 0)
     {
         _InterlockedIncrement((long*)&value2->m_uiRefCount);
     }
-    tmp.m8 = (Object4*)value2;
+    tmp.hBed = (Object4*)value2;
     if (value2 != 0)
     {
         NiRefObject* sub = (NiRefObject*)&value2->m20;
@@ -4379,9 +4379,9 @@ void TESObjectREFR_Events_SendSleepStopEvent(bool abInterrupted, Object* aBed)
     void* result3 = QSource_TESSleepStopEvent();
     BSTEventSource_TESSleepStopEvent_Notify(result3, &tmp);
     int value11 = -1;
-    if (tmp.m8 != 0)
+    if (tmp.hBed != 0)
     {
-        Object5* sub2 = (Object5*)&tmp.m8->m20;
+        Object5* sub2 = (Object5*)&tmp.hBed->m20;
         value11 = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, value11) - 1;
         if ((value11 & 0x3ff) == 0)
         {
@@ -4422,8 +4422,8 @@ namespace ns_TESObjectREFR_Events_SendSpellCast {
 extern "C" void* QSource_TESSpellCastEvent();
 extern "C" void BSTEventSource_TESSpellCastEvent_Notify(void* self, void* arg);
 
-struct Cls {
-    void* unk00;
+struct NiPointer_TESObjectREFR {
+    void* m_pObject;
 };
 
 struct RefCountedInc {
@@ -4436,25 +4436,25 @@ struct RefCountedDec {
     volatile long refCount;
 };
 
-struct Arg {
-    void* ptr;
-    uint32_t unk08;
+struct TESSpellCastEvent {
+    void* hCaster;
+    uint32_t uiSpellFormID;
 };
 
-extern "C" void TESObjectREFR_Events_SendSpellCast(Cls* ahCaster, uint32_t auiSpellFormID)
+extern "C" void TESObjectREFR_Events_SendSpellCast(NiPointer_TESObjectREFR* ahCaster, uint32_t auiSpellFormID)
 {
-    Arg arg;
-    void* rax = ahCaster->unk00;
-    arg.ptr = rax;
+    TESSpellCastEvent arg;
+    void* rax = ahCaster->m_pObject;
+    arg.hCaster = rax;
     if (rax != nullptr) {
         RefCountedInc* rc0 = reinterpret_cast<RefCountedInc*>(rax);
         _InterlockedIncrement(&rc0->refCount);
     }
-    arg.ptr = rax;
-    arg.unk08 = auiSpellFormID;
+    arg.hCaster = rax;
+    arg.uiSpellFormID = auiSpellFormID;
     void* result = QSource_TESSpellCastEvent();
     BSTEventSource_TESSpellCastEvent_Notify(result, &arg);
-    void* rcx = arg.ptr;
+    void* rcx = arg.hCaster;
     if (rcx != nullptr) {
         RefCountedDec* rc = reinterpret_cast<RefCountedDec*>(reinterpret_cast<uint8_t*>(rcx) + 0x20);
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
@@ -4501,7 +4501,7 @@ struct NiRefObject
 {
     virtual void Slot0();
     virtual void Release();          // slot 1
-    volatile long m_iCount;          // +0x08
+    volatile long m_uiRefCount;          // +0x08
 };
 
 struct TESObjectREFR
@@ -4513,7 +4513,7 @@ struct TESObjectREFR
 struct IEventCallback
 {
     virtual void DeleteThis(uint32_t uiFlags);  // slot 0
-    volatile long m_lRefCount;       // +0x08
+    volatile long uiRefCount;       // +0x08
 };
 
 // The payload handed to the task dispatcher.
@@ -4539,12 +4539,12 @@ void TESObjectREFR_Events_SendTopicInfo(unsigned int auiTopicInfoFormID, TESObje
     TESObjectREFR* pAsset = *ahSpeaker;
     params.hSpeakerRef = pAsset;
     if (pAsset)
-        _InterlockedIncrement(&pAsset->m_ref.m_iCount);
+        _InterlockedIncrement(&pAsset->m_ref.m_uiRefCount);
     params.hSpeakerRef = pAsset;
 
     params.pCallback = *apCallback;
     if (params.pCallback)
-        _InterlockedIncrement(&params.pCallback->m_lRefCount);
+        _InterlockedIncrement(&params.pCallback->uiRefCount);
 
     params.uiTopicInfoFormID = auiTopicInfoFormID;
     params.eType = aeType;
@@ -4555,14 +4555,14 @@ void TESObjectREFR_Events_SendTopicInfo(unsigned int auiTopicInfoFormID, TESObje
     if (params.pCallback)
     {
         IEventCallback* pRef = params.pCallback;
-        if (_InterlockedDecrement(&pRef->m_lRefCount) == 0)
+        if (_InterlockedDecrement(&pRef->uiRefCount) == 0)
             pRef->DeleteThis(1);
     }
 
     if (params.hSpeakerRef)
     {
         NiRefObject* pRef = &params.hSpeakerRef->m_ref;
-        if ((_InterlockedDecrement(&pRef->m_iCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&pRef->m_uiRefCount) & 0x3ff) == 0)
             pRef->Release();
     }
 }
@@ -4641,8 +4641,8 @@ namespace ns_TESObjectREFR_Events_SendTranslationEvent {
 extern "C" void* QSource_TESObjectREFRTranslationEvent();
 extern "C" void BSTEventSource_TESObjectREFRTranslationEvent_Notify(void* self, void* arg);
 
-struct Cls {
-    void* unk00;
+struct NiPointer_TESObjectREFR {
+    void* m_pObject;
 };
 
 struct RefCountedInc {
@@ -4655,25 +4655,25 @@ struct RefCountedDec {
     volatile long refCount;
 };
 
-struct Arg {
-    void* ptr;
-    uint32_t unk08;
+struct TESObjectREFRTranslationEvent {
+    void* spRef;
+    uint32_t eType;
 };
 
-extern "C" void TESObjectREFR_Events_SendTranslationEvent(Cls* aspRef, uint32_t aeType)
+extern "C" void TESObjectREFR_Events_SendTranslationEvent(NiPointer_TESObjectREFR* aspRef, uint32_t aeType)
 {
-    Arg arg;
-    void* rax = aspRef->unk00;
-    arg.ptr = rax;
+    TESObjectREFRTranslationEvent arg;
+    void* rax = aspRef->m_pObject;
+    arg.spRef = rax;
     if (rax != nullptr) {
         RefCountedInc* rc0 = reinterpret_cast<RefCountedInc*>(rax);
         _InterlockedIncrement(&rc0->refCount);
     }
-    arg.ptr = rax;
-    arg.unk08 = aeType;
+    arg.spRef = rax;
+    arg.eType = aeType;
     void* result = QSource_TESObjectREFRTranslationEvent();
     BSTEventSource_TESObjectREFRTranslationEvent_Notify(result, &arg);
-    void* rcx = arg.ptr;
+    void* rcx = arg.spRef;
     if (rcx != nullptr) {
         RefCountedDec* rc = reinterpret_cast<RefCountedDec*>(reinterpret_cast<uint8_t*>(rcx) + 0x20);
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
@@ -4738,12 +4738,12 @@ class TESObjectREFR : public RefObjectBase, public NiRefObject
 {
 };
 
-class EventRefPtr
+class NiPointer_TESObjectREFR
 {
 public:
-    EventRefPtr(const EventRefPtr& a_rhs) throw() : object(a_rhs.object)
+    NiPointer_TESObjectREFR(const NiPointer_TESObjectREFR& a_rhs) throw() : m_pObject(a_rhs.m_pObject)
     {
-        Attach(a_rhs.object);
+        Attach(a_rhs.m_pObject);
     }
 
     void Attach(TESObjectREFR* a_object) throw()
@@ -4751,20 +4751,20 @@ public:
         if (a_object) {
             _InterlockedIncrement(&a_object->refCountAndFlags);
         }
-        object = a_object;
+        m_pObject = a_object;
     }
 
-    ~EventRefPtr() throw()
+    ~NiPointer_TESObjectREFR() throw()
     {
-        if (object) {
-            NiRefObject* counted = object;
+        if (m_pObject) {
+            NiRefObject* counted = m_pObject;
             if ((_InterlockedDecrement(&counted->refCountAndFlags) & 0x3ff) == 0) {
                 counted->DeleteThis();
             }
         }
     }
 
-    TESObjectREFR* object;
+    TESObjectREFR* m_pObject;
 };
 
 struct hkVector4f
@@ -4774,42 +4774,42 @@ struct hkVector4f
     __m128 value;
 };
 
-struct RefPairEvent
+struct TESTrapHitEvent
 {
-    RefPairEvent(const EventRefPtr& a_first, const EventRefPtr& a_second, unsigned int a_type,
+    TESTrapHitEvent(const NiPointer_TESObjectREFR& a_first, const NiPointer_TESObjectREFR& a_second, unsigned int a_type,
                  const hkVector4f& a_from, const hkVector4f& a_to, unsigned int a_value1,
                  bool a_flag, unsigned int a_value2) throw() :
-        first(a_first),
-        second(a_second),
-        type(a_type),
-        from(a_from),
-        to(a_to),
-        value1(a_value1),
-        value2(a_value2),
-        flag(a_flag)
+        hTrigger(a_first),
+        hActionRef(a_second),
+        eEventType(a_type),
+        trapVelocity(a_from),
+        trapLocation(a_to),
+        eMaterial(a_value1),
+        eMotionType(a_value2),
+        bInitialHit(a_flag)
     {
     }
 
-    EventRefPtr first;
-    EventRefPtr second;
-    unsigned int type;
-    hkVector4f from;
-    hkVector4f to;
-    unsigned int value1;
-    unsigned int value2;
-    bool flag;
+    NiPointer_TESObjectREFR hTrigger;
+    NiPointer_TESObjectREFR hActionRef;
+    unsigned int eEventType;
+    hkVector4f trapVelocity;
+    hkVector4f trapLocation;
+    unsigned int eMaterial;
+    unsigned int eMotionType;
+    bool bInitialHit;
 };
 
 struct RefPairEventSource;
 
 RefPairEventSource* QSource_TESTrapHitEvent() throw();
-void BSTEventSource_TESTrapHitEvent_Notify(RefPairEventSource* a_source, RefPairEvent* a_event) throw();
+void BSTEventSource_TESTrapHitEvent_Notify(RefPairEventSource* a_source, TESTrapHitEvent* a_event) throw();
 
-void TESObjectREFR_Events_SendTrapHit(unsigned int aeEventType, const EventRefPtr& ahTrap, const EventRefPtr& ahActionRef,
+void TESObjectREFR_Events_SendTrapHit(unsigned int aeEventType, const NiPointer_TESObjectREFR& ahTrap, const NiPointer_TESObjectREFR& ahActionRef,
                    const hkVector4f& arTrapVelocity, const hkVector4f& arTrapLocation, unsigned int aeMaterial,
                    bool abInitialHit, unsigned int aeMotionType)
 {
-    RefPairEvent event(ahTrap, ahActionRef, aeEventType, arTrapVelocity, arTrapLocation, aeMaterial, abInitialHit, aeMotionType);
+    TESTrapHitEvent event(ahTrap, ahActionRef, aeEventType, arTrapVelocity, arTrapLocation, aeMaterial, abInitialHit, aeMotionType);
     BSTEventSource_TESTrapHitEvent_Notify(QSource_TESTrapHitEvent(), &event);
 }
 }   // namespace ns_TESObjectREFR_Events_SendTrapHit
@@ -5340,23 +5340,23 @@ void TESObjectREFR_Events_UnregisterForConsciousnessEvent(Object* object)
 
 // @f4 0x1404381a0  shared/tesforms/world/TESObjectREFR_Events.cpp:1761
 namespace ns_TESObjectREFR_Events_SendConsciousnessEvent {
-struct Object;
-struct Object2;
+struct NiPointer_TESObjectREFR;
+struct TESObjectREFR;
 struct Object3;
 struct NiRefObject;
 struct Object5;
 
-struct Object
+struct NiPointer_TESObjectREFR
 {
-    Object2* m0; // +0x0
+    TESObjectREFR* m_pObject; // +0x0
 };
 
-struct Object2
+struct TESObjectREFR
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
     uint8_t pad21[0x7];
-    int m28; // +0x28
+    int m_uiRefCount; // +0x28
 };
 
 struct Object3
@@ -5379,41 +5379,41 @@ struct Object5
     int m_uiRefCount; // +0x8
 };
 
-struct StackObj20
+struct TESConsciousnessEvent
 {
-    Object3* m0; // +0x0
-    unsigned char m8; // +0x8
+    Object3* spTarget; // +0x0
+    unsigned char bUnconscious; // +0x8
 };
 
 
-void* QSource_TESConsciousnessEvent(unsigned char, Object*);
+void* QSource_TESConsciousnessEvent(unsigned char, NiPointer_TESObjectREFR*);
 void* BSTEventSource_TESConsciousnessEvent_Notify(void*, void*);
 
-void TESObjectREFR_Events_SendConsciousnessEvent(bool abUnconscious, Object* aspActor)
+void TESObjectREFR_Events_SendConsciousnessEvent(bool abUnconscious, NiPointer_TESObjectREFR* aspActor)
 {
-    StackObj20 tmp;
-    tmp.m0 = (Object3*)aspActor->m0;
-    void* value2 = aspActor->m0;
-    if (aspActor->m0 != 0)
+    TESConsciousnessEvent tmp;
+    tmp.spTarget = (Object3*)aspActor->m_pObject;
+    void* value2 = aspActor->m_pObject;
+    if (aspActor->m_pObject != 0)
     {
-        _InterlockedIncrement((long*)&aspActor->m0->m28);
+        _InterlockedIncrement((long*)&aspActor->m_pObject->m_uiRefCount);
     }
-    tmp.m0 = (Object3*)value2;
-    tmp.m8 = abUnconscious;
+    tmp.spTarget = (Object3*)value2;
+    tmp.bUnconscious = abUnconscious;
     void* result = QSource_TESConsciousnessEvent(abUnconscious, aspActor);
     BSTEventSource_TESConsciousnessEvent_Notify(result, &tmp);
-    if (tmp.m0 != 0)
+    if (tmp.spTarget != 0)
     {
-        NiRefObject* sub = (NiRefObject*)&tmp.m0->m20;
+        NiRefObject* sub = (NiRefObject*)&tmp.spTarget->m20;
         long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result3 - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
     }
-    if (aspActor->m0 != 0)
+    if (aspActor->m_pObject != 0)
     {
-        Object5* sub2 = (Object5*)&aspActor->m0->m20;
+        Object5* sub2 = (Object5*)&aspActor->m_pObject->m20;
         if (((_InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
         {
             sub2->DeleteThis();
@@ -5522,13 +5522,13 @@ void TESObjectREFR_Events_UnregisterForPickNewIdleEvent(Object* apSink)
 
 // @f4 0x1404383a0  shared/tesforms/world/TESObjectREFR_Events.cpp:1805
 namespace ns_TESObjectREFR_Events_SendPickNewIdleEvent {
-struct Object;
+struct NiPointer_TESObjectREFR;
 struct Object3;
 struct Object4;
 
-struct Object
+struct NiPointer_TESObjectREFR
 {
-    TESObjectREFR* m0;
+    TESObjectREFR* m_pObject;
 };
 
 
@@ -5550,12 +5550,12 @@ struct TESPickNewIdleEvent
     Object3* spSubject;
 };
 
-extern "C" void* QSource_TESPickNewIdleEvent(Object* object);
+extern "C" void* QSource_TESPickNewIdleEvent(NiPointer_TESObjectREFR* object);
 extern "C" void BSTEventSource_TESPickNewIdleEvent_Notify(void* source, const TESPickNewIdleEvent* event);
 
-void TESObjectREFR_Events_SendPickNewIdleEvent(Object* aspActor)
+void TESObjectREFR_Events_SendPickNewIdleEvent(NiPointer_TESObjectREFR* aspActor)
 {
-    TESObjectREFR* actor = aspActor->m0;
+    TESObjectREFR* actor = aspActor->m_pObject;
     TESPickNewIdleEvent event;
     event.spSubject = (Object3*)actor;
     if (actor != 0)
@@ -5635,7 +5635,7 @@ namespace ns_TESObjectREFR_Events_SendRadiationDamage {
 struct NiRefObject {
     virtual void Destroy();
     virtual void DeleteThis();
-    volatile long references;
+    volatile long m_uiRefCount;
 };
 
 struct TESObjectREFR {
@@ -5643,53 +5643,53 @@ struct TESObjectREFR {
     NiRefObject reference;
 };
 
-struct ObjectPtr {
-    TESObjectREFR* object;
+struct NiPointer_TESObjectREFR {
+    TESObjectREFR* m_pObject;
 
     static TESObjectREFR* Retain(TESObjectREFR* object)
     {
         if (object)
-            _InterlockedIncrement(&object->reference.references);
+            _InterlockedIncrement(&object->reference.m_uiRefCount);
         return object;
     }
 
-    explicit ObjectPtr(const ObjectPtr& source) : object(source.object)
+    explicit NiPointer_TESObjectREFR(const NiPointer_TESObjectREFR& source) : m_pObject(source.m_pObject)
     {
-        object = Retain(object);
+        m_pObject = Retain(m_pObject);
     }
 
     void Release()
     {
-        TESObjectREFR* retained = object;
+        TESObjectREFR* retained = m_pObject;
         if (retained) {
             NiRefObject* state = &retained->reference;
-            long remaining = _InterlockedExchangeAdd(&state->references, -1) - 1;
+            long remaining = _InterlockedExchangeAdd(&state->m_uiRefCount, -1) - 1;
             if (!(remaining & 0x3ff))
                 state->DeleteThis();
         }
     }
 };
 
-struct UpdateRequest {
-    ObjectPtr reference;
-    bool enabled;
+struct BGSRadiationDamageEvent {
+    NiPointer_TESObjectREFR hRef;
+    bool bIngested;
 
-    UpdateRequest(const ObjectPtr& source, bool value) : reference(source), enabled(value) {}
+    BGSRadiationDamageEvent(const NiPointer_TESObjectREFR& source, bool value) : hRef(source), bIngested(value) {}
 };
 
 struct UpdateQueue;
 
 extern "C" {
-    UpdateQueue* QSource_BGSRadiationDamageEvent(const ObjectPtr*);
-    void BSTEventSource_BGSRadiationDamageEvent_Notify(UpdateQueue*, UpdateRequest*);
+    UpdateQueue* QSource_BGSRadiationDamageEvent(const NiPointer_TESObjectREFR*);
+    void BSTEventSource_BGSRadiationDamageEvent_Notify(UpdateQueue*, BGSRadiationDamageEvent*);
 }
 
-void TESObjectREFR_Events_SendRadiationDamage(const ObjectPtr* aspActor, bool abIngested)
+void TESObjectREFR_Events_SendRadiationDamage(const NiPointer_TESObjectREFR* aspActor, bool abIngested)
 {
-    UpdateRequest request(*aspActor, abIngested);
+    BGSRadiationDamageEvent request(*aspActor, abIngested);
     UpdateQueue* queue = QSource_BGSRadiationDamageEvent(aspActor);
     BSTEventSource_BGSRadiationDamageEvent_Notify(queue, &request);
-    request.reference.Release();
+    request.hRef.Release();
 }
 }   // namespace ns_TESObjectREFR_Events_SendRadiationDamage
 
@@ -5883,21 +5883,21 @@ namespace ns_TESObjectREFR_Events_SendOnPlayerModRobot {
 
 
 
-struct RefMessage
+struct BGSOnPlayerModRobotEvent
 {
-    RefMessage(const NiPointer<TESObjectREFR>& ref, uint64_t value) : ref(ref), value(value) {}
+    BGSOnPlayerModRobotEvent(const NiPointer<TESObjectREFR>& ref, uint64_t value) : spRobot(ref), pModObject(value) {}
 
-    NiPointer<TESObjectREFR> ref;   // 00
-    uint64_t value;                 // 08
+    NiPointer<TESObjectREFR> spRobot;   // 00
+    uint64_t pModObject;                 // 08
 };
 
 struct MessageManager;
 MessageManager* QSource_BGSOnPlayerModRobotEvent() throw();
-void BSTEventSource_BGSOnPlayerModRobotEvent_Notify(MessageManager* manager, const RefMessage& message) throw();
+void BSTEventSource_BGSOnPlayerModRobotEvent_Notify(MessageManager* manager, const BGSOnPlayerModRobotEvent& message) throw();
 
 void TESObjectREFR_Events_SendOnPlayerModRobot(const NiPointer<TESObjectREFR>& aspRobot, uint64_t apModObject)
 {
-    RefMessage message(aspRobot, apModObject);
+    BGSOnPlayerModRobotEvent message(aspRobot, apModObject);
     BSTEventSource_BGSOnPlayerModRobotEvent_Notify(QSource_BGSOnPlayerModRobotEvent(), message);
 }
 }   // namespace ns_TESObjectREFR_Events_SendOnPlayerModRobot
@@ -6093,10 +6093,10 @@ namespace ns_TESObjectREFR_Events_lambda_af581309_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -6106,10 +6106,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool TESObjectREFR_Events_lambda_af581309_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }

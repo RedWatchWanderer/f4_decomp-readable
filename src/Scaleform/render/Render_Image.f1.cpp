@@ -9,7 +9,7 @@ namespace Render {
 template <class T>
 class Matrix2x4 {
 public:
-    T m[8];
+    T M[8];
 };
 
 class Texture;
@@ -54,19 +54,19 @@ void Scaleform::Render::Image::GetUVGenMatrix(Matrix2x4<float>* mat, TextureMana
         ((Scaleform::Render::GetSizeFn)(*(void***)this)[6])(this, &size);
         float h = (float)size.h;
         float w = (float)size.w;
-        mat->m[3] += mat->m[0] * w + mat->m[1] * h;
-        mat->m[7] += mat->m[4] * w + mat->m[5] * h;
+        mat->M[3] += mat->M[0] * w + mat->M[1] * h;
+        mat->M[7] += mat->M[4] * w + mat->M[5] * h;
     }
     else
     {
-        mat->m[0] = 1.0f;
-        mat->m[1] = 0.0f;
-        mat->m[2] = 0.0f;
-        mat->m[3] = 0.0f;
-        mat->m[4] = 0.0f;
-        mat->m[5] = 1.0f;
-        mat->m[6] = 0.0f;
-        mat->m[7] = 0.0f;
+        mat->M[0] = 1.0f;
+        mat->M[1] = 0.0f;
+        mat->M[2] = 0.0f;
+        mat->M[3] = 0.0f;
+        mat->M[4] = 0.0f;
+        mat->M[5] = 1.0f;
+        mat->M[6] = 0.0f;
+        mat->M[7] = 0.0f;
     }
 }
 }   // namespace ns_Scaleform_Render_Image_GetUVGenMatrix

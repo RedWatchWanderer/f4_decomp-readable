@@ -96,8 +96,8 @@ class ShapeT {
 
 class AABB : public ShapeT<AABB> {
 public:
-    NiPoint3 minimum;
-    NiPoint3 maximum;
+    NiPoint3 Min;
+    NiPoint3 Max;
 };
 
 class Point : public ShapeT<Point> {
@@ -148,9 +148,9 @@ inline float Dot(const NiPoint3& left, const NiPoint3& right)
 inline NiPoint3 SweptBoxSupport(const SweptShape<AABB>& shape, const NiPoint3& dir)
 {
     NiPoint3 support;
-    support.z = dir.z > 0.0f ? shape.mShape.maximum.z : shape.mShape.minimum.z;
-    support.y = dir.y > 0.0f ? shape.mShape.maximum.y : shape.mShape.minimum.y;
-    support.x = dir.x > 0.0f ? shape.mShape.maximum.x : shape.mShape.minimum.x;
+    support.z = dir.z > 0.0f ? shape.mShape.Max.z : shape.mShape.Min.z;
+    support.y = dir.y > 0.0f ? shape.mShape.Max.y : shape.mShape.Min.y;
+    support.x = dir.x > 0.0f ? shape.mShape.Max.x : shape.mShape.Min.x;
 
     // Q14: Keep the component evaluation order of the swept support calculation.
     NiPoint3 translation;

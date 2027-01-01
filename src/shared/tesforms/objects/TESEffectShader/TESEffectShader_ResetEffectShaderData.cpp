@@ -70,16 +70,16 @@ struct NiAVObject {
 struct BSEffectShaderData {
     unsigned uiRefCount;
     void* pNodeFilterFunction;
-    NiPointer<NiTexture> fillTexture, paletteTexture, holesTexture;
+    NiPointer<NiTexture> fillTexture, spPaletteTexture, spBlockOutTexture;
     unsigned eTextureClampMode;
-    NiColorA fill, edge;
-    float baseAlpha, fillLevel, edgeLevel;
+    NiColorA fill, RimColor;
+    float fBaseFillScale, fillLevel, fBaseRimAlpha;
     NiPoint2 offset;
-    float scaleU, scaleV;
-    float edgeFalloff, diameter;
-    unsigned sourceBlend, destinationBlend, depthCompare;
-    unsigned char alphaTest;
-    bool option1, option2, option6, option7, option8, option9, option11;
+    float fUScale, fVScale;
+    float fEdgeExponent, fBoundDiameter;
+    unsigned eSrcBlend, eDestBlend, eZTestFunc;
+    unsigned char ucAlphaTestRef;
+    bool bGrayscaleToColor, bGrayscaleToAlpha, bIgnoreTextureAlpha, bBaseTextureProjectedUVs, bIgnoreBaseGeomTexAlpha, bLighting, bAlpha;
 };
 
 extern NiTexture* BSGraphics_gState_pDefaultTexEffectMap_m_pObject;
@@ -98,35 +98,35 @@ void TESEffectShader_ResetEffectShaderData(const TESEffectShader& form, BSEffect
     if ((form.flag(1) || form.flag(2)) && !apPaletteTex)
         apPaletteTex = BSGraphics_gState_pDefaultTextureBlack_m_pObject;
     if (apPaletteTex)
-        setTexture(arData.paletteTexture, apPaletteTex);
+        setTexture(arData.spPaletteTexture, apPaletteTex);
     if (apBlockOutTex)
-        setTexture(arData.holesTexture, apBlockOutTex);
+        setTexture(arData.spBlockOutTexture, apBlockOutTex);
 
     const float channelScale = 1.0f / 255.0f;
     arData.fill = NiColorA(red(fill), green(fill), blue(fill), 0.0f) * channelScale;
-    arData.edge = NiColorA(red(edge), green(edge), blue(edge), 0.0f) * channelScale;
+    arData.RimColor = NiColorA(red(edge), green(edge), blue(edge), 0.0f) * channelScale;
     arData.fillLevel = form.fillFadeIn == 0.0f && form.fillHold == 0.0f ? form.fillAlpha : 0.0f;
-    arData.edgeLevel = form.edgeFadeIn == 0.0f && form.edgeHold == 0.0f ? form.edgeAlpha : 0.0f;
+    arData.fBaseRimAlpha = form.edgeFadeIn == 0.0f && form.edgeHold == 0.0f ? form.edgeAlpha : 0.0f;
     arData.offset.x = 0.0f;
     arData.offset.y = 0.0f;
-    arData.scaleU = form.scaleU;
-    arData.scaleV = form.scaleV;
-    arData.edgeFalloff = form.edgeFalloff;
+    arData.fUScale = form.scaleU;
+    arData.fVScale = form.scaleV;
+    arData.fEdgeExponent = form.edgeFalloff;
     if (apObject)
-        arData.diameter = apObject->m_kWorldBound_m_fRadius * 2.0f;
-    arData.sourceBlend = BlendModeTranslate[form.sourceBlend];
-    arData.destinationBlend = BlendModeTranslate[form.destinationBlend];
-    arData.depthCompare = ZTestTranslate[form.depthCompare];
-    arData.alphaTest = static_cast<unsigned char>(form.alphaTest);
-    arData.option1 = form.flag(1);
-    arData.option2 = form.flag(2);
-    arData.option6 = form.flag(6);
-    arData.option7 = form.flag(7);
-    arData.option8 = form.flag(8);
-    arData.option9 = form.flag(9);
-    arData.option11 = form.flag(11);
+        arData.fBoundDiameter = apObject->m_kWorldBound_m_fRadius * 2.0f;
+    arData.eSrcBlend = BlendModeTranslate[form.sourceBlend];
+    arData.eDestBlend = BlendModeTranslate[form.destinationBlend];
+    arData.eZTestFunc = ZTestTranslate[form.depthCompare];
+    arData.ucAlphaTestRef = static_cast<unsigned char>(form.alphaTest);
+    arData.bGrayscaleToColor = form.flag(1);
+    arData.bGrayscaleToAlpha = form.flag(2);
+    arData.bIgnoreTextureAlpha = form.flag(6);
+    arData.bBaseTextureProjectedUVs = form.flag(7);
+    arData.bIgnoreBaseGeomTexAlpha = form.flag(8);
+    arData.bLighting = form.flag(9);
+    arData.bAlpha = form.flag(11);
     if (form.flag(4))
-        arData.edge = NiColorA(red(edge) - 255.0f, green(edge) - 255.0f, blue(edge) - 255.0f, 0.0f) * channelScale;
+        arData.RimColor = NiColorA(red(edge) - 255.0f, green(edge) - 255.0f, blue(edge) - 255.0f, 0.0f) * channelScale;
     else
-        arData.edge = NiColorA(red(edge), green(edge), blue(edge), 0.0f) * channelScale;
+        arData.RimColor = NiColorA(red(edge), green(edge), blue(edge), 0.0f) * channelScale;
 }

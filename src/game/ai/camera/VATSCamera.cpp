@@ -119,7 +119,7 @@ struct PosVec {
 struct StateOutput {
     PosVec position;
     CameraVector target, rotation;
-    float fieldOfView, roll, blend, distance;
+    float Translation_x, Translation_y, Translation_z, fFOV;
 };
 struct IStateTransitionCallback {
     virtual ~IStateTransitionCallback();
@@ -223,20 +223,20 @@ public:
     virtual ~CountedAt90();
     virtual void DeleteThis();
 
-    long refCount;  // 08
+    long m_uiRefCount;  // 08
 };
 
 // src: reasoned name. An object holding a counted reference at +0x90.
 struct HolderAt90 {
     char unk00[0x90];
-    CountedAt90* object;  // 90
+    CountedAt90* spRoot;  // 90
 };
 
 // src: reasoned name (a member release, written out). Releases the counted reference at +0x90.
 void VATSCamera_BaseCamera_dtor(HolderAt90* holder)
 {
-    CountedAt90* held = holder->object;
-    if (held && _InterlockedDecrement(&held->refCount) == 0) {
+    CountedAt90* held = holder->spRoot;
+    if (held && _InterlockedDecrement(&held->m_uiRefCount) == 0) {
         held->DeleteThis();
     }
 }
@@ -286,7 +286,7 @@ struct NiRefObject
 {
     virtual void Slot0();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 namespace VATSCamera {
@@ -321,8 +321,8 @@ struct CameraData
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
     }
 
-    LookAtCameraState lookAt;           // 0x000
-    BaseState base;                     // 0x140
+    LookAtCameraState LookAtState;           // 0x000
+    BaseState StayAtState;                     // 0x140
     ActorLookCameraState actorLook;     // 0x1b0
 };
 
@@ -348,7 +348,7 @@ Camera::~Camera() throw()
     delete pData;
     pData = 0;
     NiRefObject* ref = spRef;
-    if (ref && AtomicDecrement(&ref->refCount) == 0)
+    if (ref && AtomicDecrement(&ref->m_uiRefCount) == 0)
         ref->DeleteThis();
 }
 
@@ -359,13 +359,13 @@ Camera::~Camera() throw()
 // src: reasoned name. An object with a void* field at +0xb0.
 struct FieldHolder_ptr_b0 {
     char unk00[0xb0];
-    void* field;  // b0
+    void* pData;  // b0
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
 void* VATSCamera_Camera_GetState_VATSCamera_LookAtCameraState(const FieldHolder_ptr_b0* holder)
 {
-    return holder->field;
+    return holder->pData;
 }
 
 // @f4 0x14083e150  game/ai/camera/VATSCamera.cpp:187
@@ -438,14 +438,14 @@ struct Camera {
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    CameraData* inner;  // B0
+    CameraData* pData;  // B0
 
     Part* VATSCamera_Camera_GetState_VATSCamera_StationaryCameraState();
 };
 
 Part* Camera::VATSCamera_Camera_GetState_VATSCamera_StationaryCameraState()
 {
-    return &inner->part;
+    return &pData->part;
 }
 }   // namespace ns_VATSCamera_Camera_GetState_VATSCamera_StationaryCameraState
 
@@ -533,14 +533,14 @@ struct Camera {
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    CameraData* inner;  // B0
+    CameraData* pData;  // B0
 
     Part* VATSCamera_Camera_GetState_VATSCamera_ActorLookCameraState();
 };
 
 Part* Camera::VATSCamera_Camera_GetState_VATSCamera_ActorLookCameraState()
 {
-    return &inner->part;
+    return &pData->part;
 }
 }   // namespace ns_VATSCamera_Camera_GetState_VATSCamera_ActorLookCameraState
 
@@ -678,7 +678,7 @@ struct CameraData
 {
     CameraData* VATSCamera_CameraData_scalar_deleting_dtor(uint32_t flags);
 
-    uint8_t base[0x140];      // 0x000, the base class part
+    uint8_t LookAtState[0x140];      // 0x000, the base class part
     uint8_t member140[0x70];  // 0x140
     uint8_t member1B0[0x10];  // 0x1B0
 };

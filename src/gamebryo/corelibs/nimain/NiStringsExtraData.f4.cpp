@@ -16,8 +16,8 @@ struct NiStringsExtraData {
     void** vtable;
     void* unk08;
     void* m_kName_pData;
-    unsigned int stringCount;
-    char** strings;
+    unsigned int m_uiSize;
+    char** m_ppcValue;
 
     NiStringsExtraData* CreateClone(void* cloneContext);
 };
@@ -44,9 +44,9 @@ NiStringsExtraData* NiStringsExtraData::CreateClone(void* kCloning)
     NiStringsExtraData* pkObject = static_cast<NiStringsExtraData*>(MemoryManager_Instance_cbuffer.Allocate(sizeof(NiStringsExtraData), 0, false));
     if (pkObject) {
         NiExtraData_ctor(pkObject);
-        pkObject->strings = 0;
+        pkObject->m_ppcValue = 0;
         pkObject->vtable = &NiStringsExtraData_vftable;
-        pkObject->stringCount = 0;
+        pkObject->m_uiSize = 0;
     } else {
         pkObject = 0;
     }

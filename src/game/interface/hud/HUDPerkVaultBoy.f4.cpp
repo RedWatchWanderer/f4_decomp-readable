@@ -82,21 +82,21 @@ namespace Scaleform
                 void ObjectRelease(Value* apValue, void* apData);
             };
 
-            Value(const BSFixedString& arString) : pObjectInterface(0), uiType(6) { mValue.pString = arString.QString(); }
+            Value(const BSFixedString& arString) : pObjectInterface(0), Type(6) { mValue.pString = arString.QString(); }
             ~Value()
             {
-                if (static_cast<bool>((uiType >> 6) & 1))
+                if (static_cast<bool>((Type >> 6) & 1))
                     pObjectInterface->ObjectRelease(this, mValue.pData);
             }
 
             ObjectInterface* pObjectInterface;   // +00
-            unsigned int uiType;                 // +08
+            unsigned int Type;                 // +08
             union
             {
                 const char* pString;
                 void* pData;
             } mValue;                            // +10
-            void* pDataAux;                      // +18
+            void* DataAux;                      // +18
         };
     }
 }
@@ -113,17 +113,17 @@ template <class T>
 class BSTOptional
 {
 public:
-    BSTOptional() : bHasValue(false) {}
-    BSTOptional(const BSTOptional& arOther) : bHasValue(false)
+    BSTOptional() : hasValue(false) {}
+    BSTOptional(const BSTOptional& arOther) : hasValue(false)
     {
-        if (arOther.bHasValue) {
+        if (arOther.hasValue) {
             new (cStorage) T(arOther.QValue());
-            bHasValue = true;
+            hasValue = true;
         }
     }
     ~BSTOptional()
     {
-        if (bHasValue)
+        if (hasValue)
             QValue().~T();
     }
     T& QValue() { return *reinterpret_cast<T*>(cStorage); }
@@ -133,7 +133,7 @@ public:
         char cStorage[sizeof(T)];
         void* pAlign;
     };
-    bool bHasValue;
+    bool hasValue;
 };
 
 class HUDPerkVaultBoySwfDisplayEvent
@@ -153,19 +153,19 @@ class BSTValueEventSink
 public:
     struct ValueState
     {
-        BSTOptional<Event> kOptional;   // +00
-        bool bChanged;                  // +20
+        BSTOptional<Event> OptionalValue;   // +00
+        bool EventReceived;                  // +20
     };
     virtual ~BSTValueEventSink();
     __forceinline ValueState QValueAndClearChanged()
     {
-        BSAutoLock<BSSpinLock> kLock(kLock_);
-        ValueState kResult(kState);
-        kState.bChanged = false;
+        BSAutoLock<BSSpinLock> kLock(DataLock);
+        ValueState kResult(EventDataStruct);
+        EventDataStruct.EventReceived = false;
         return kResult;
     }
-    ValueState kState;     // +08
-    BSSpinLock kLock_;     // +30
+    ValueState EventDataStruct;     // +08
+    BSSpinLock DataLock;     // +30
 };
 
 template <class Event>
@@ -175,20 +175,20 @@ public:
     virtual ~BSTValueEventSource();
     __forceinline void SetValue(bool abValue)
     {
-        BSAutoLock<BSSpinLock> kLock(kLock_);
-        if (bHasValue) {
-            bValue = abValue;
+        BSAutoLock<BSSpinLock> kLock(DataLock);
+        if (OptionalValue_hasValue) {
+            OptionalValue_AlignedBuffer = abValue;
         }
         else {
-            bValue = abValue;
-            bHasValue = true;
+            OptionalValue_AlignedBuffer = abValue;
+            OptionalValue_hasValue = true;
         }
         BroadcastEvent();
     }
     void BroadcastEvent();
-    bool bValue;           // +08
-    bool bHasValue;        // +09
-    BSSpinLock kLock_;     // +0C
+    bool OptionalValue_AlignedBuffer;           // +08
+    bool OptionalValue_hasValue;        // +09
+    BSSpinLock DataLock;     // +0C
 };
 
 class HUDComponentBase
@@ -219,12 +219,12 @@ private:
 void HUDPerkVaultBoy::UpdateDisplayObject()
 {
     BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent>::ValueState currentVBEvent = CurrentPerkVB.QValueAndClearChanged();
-    if (currentVBEvent.bChanged && currentVBEvent.kOptional.bHasValue && !currentVBEvent.kOptional.QValue().bFlag11 && !currentVBEvent.kOptional.QValue().bFlag10 && !currentVBEvent.kOptional.QValue().bFlag12) {
+    if (currentVBEvent.EventReceived && currentVBEvent.OptionalValue.hasValue && !currentVBEvent.OptionalValue.QValue().bFlag11 && !currentVBEvent.OptionalValue.QValue().bFlag10 && !currentVBEvent.OptionalValue.QValue().bFlag12) {
         {
-            Scaleform::GFx::Value kArg(currentVBEvent.kOptional.QValue().sSwfName);
+            Scaleform::GFx::Value kArg(currentVBEvent.OptionalValue.QValue().sSwfName);
             kUIObject.Invoke("SWFLoad", 0, &kArg, 1);
         }
-        UIUtils::PlayMenuSound(currentVBEvent.kOptional.QValue().pSound, true);
+        UIUtils::PlayMenuSound(currentVBEvent.OptionalValue.QValue().pSound, true);
         HUDComponentBase_EnableWidgetDisplay(this);
         HUDShowingVaultBoy.SetValue(true);
         QueueUnloadSwfAfterFadeOut = false;
@@ -267,7 +267,7 @@ public:
 };
 
 struct FixedStringStorage {
-    uint64_t raw;
+    uint64_t pData;
 };
 
 struct GFxValueStub {
@@ -277,19 +277,19 @@ struct GFxValueStub {
     const char* str;
 };
 
-struct VaultBoyEvent {
+struct BSTValueEventSink_BSTEventValueData {
     FixedStringStorage swfName;
     uint64_t value;
     bool b1;
     bool b2;
     bool b3;
     bool padding[5];
-    bool valid;
+    bool OptionalValue_hasValue;
     bool pad1[7];
-    bool b4;
+    bool EventReceived;
     bool pad2[7];
 
-    VaultBoyEvent() {}
+    BSTValueEventSink_BSTEventValueData() {}
 };
 
 class HUDPerkVaultBoy;
@@ -305,9 +305,9 @@ class HUDPerkVaultBoy : public HUDComponentBase {
     void onLastFrame(const Scaleform::GFx::FunctionHandler::Params& arParams);
 
     char pad0[0x118];
-    VaultBoyEvent currentPerkVB;
-    BSSpinLock spinLock;
-    bool queueUnloadSwfAfterFadeOut;
+    BSTValueEventSink_BSTEventValueData CurrentPerkVB_EventDataStruct;
+    BSSpinLock CurrentPerkVB_DataLock;
+    bool QueueUnloadSwfAfterFadeOut;
 
     friend void ns_HUDPerkVaultBoy_onLastFrame::HUDComponentBase_DisableWidgetDisplay(HUDPerkVaultBoy* self);
 };
@@ -323,41 +323,41 @@ void HUDPerkVaultBoy::onLastFrame(const Scaleform::GFx::FunctionHandler::Params&
     else
         name = arg->str;
     FixedStringStorage swfName;
-    new (&swfName.raw) BSFixedString(name);
+    new (&swfName.pData) BSFixedString(name);
 
-    BSSpinLock* lockPtr = &spinLock;
+    BSSpinLock* lockPtr = &CurrentPerkVB_DataLock;
     lockPtr->Lock();
-    VaultBoyEvent* src = &currentPerkVB;
-    VaultBoyEvent curPerkSwfEvent;
-    curPerkSwfEvent.valid = false;
-    if (src->valid)
+    BSTValueEventSink_BSTEventValueData* src = &CurrentPerkVB_EventDataStruct;
+    BSTValueEventSink_BSTEventValueData curPerkSwfEvent;
+    curPerkSwfEvent.OptionalValue_hasValue = false;
+    if (src->OptionalValue_hasValue)
     {
-        new (&curPerkSwfEvent.swfName.raw) BSFixedString(*reinterpret_cast<BSFixedString*>(&src->swfName.raw));
+        new (&curPerkSwfEvent.swfName.pData) BSFixedString(*reinterpret_cast<BSFixedString*>(&src->swfName.pData));
         const uint64_t value = src->value;
-        curPerkSwfEvent.valid = true;
+        curPerkSwfEvent.OptionalValue_hasValue = true;
         curPerkSwfEvent.value = value;
         curPerkSwfEvent.b1 = src->b1;
         curPerkSwfEvent.b2 = src->b2;
         curPerkSwfEvent.b3 = src->b3;
     }
-    curPerkSwfEvent.b4 = src->b4;
+    curPerkSwfEvent.EventReceived = src->EventReceived;
     if (lockPtr)
         lockPtr->Unlock();
 
-    if (curPerkSwfEvent.valid)
+    if (curPerkSwfEvent.OptionalValue_hasValue)
     {
-        if (reinterpret_cast<BSFixedString*>(&curPerkSwfEvent.swfName.raw)->data == reinterpret_cast<BSFixedString*>(&swfName.raw)->data)
+        if (reinterpret_cast<BSFixedString*>(&curPerkSwfEvent.swfName.pData)->data == reinterpret_cast<BSFixedString*>(&swfName.pData)->data)
         {
-            queueUnloadSwfAfterFadeOut = true;
+            QueueUnloadSwfAfterFadeOut = true;
             HUDComponentBase_DisableWidgetDisplay(this);
         }
     }
-    if (curPerkSwfEvent.valid)
+    if (curPerkSwfEvent.OptionalValue_hasValue)
     {
-        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(&curPerkSwfEvent.swfName.raw));
-        curPerkSwfEvent.valid = false;
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(&curPerkSwfEvent.swfName.pData));
+        curPerkSwfEvent.OptionalValue_hasValue = false;
     }
-    BSFixedString_dtor(reinterpret_cast<BSFixedString*>(&swfName.raw));
+    BSFixedString_dtor(reinterpret_cast<BSFixedString*>(&swfName.pData));
 }
 }   // namespace ns_HUDPerkVaultBoy_onLastFrame
 
@@ -534,14 +534,14 @@ template <class T>
 class BSTOptional
 {
 public:
-	BSTOptional(const T& a_value) : m_hasValue(false)
+	BSTOptional(const T& a_value) : hasValue(false)
 	{
-		new (m_storage) T(a_value);
-		m_hasValue = true;
+		new (AlignedBuffer) T(a_value);
+		hasValue = true;
 	}
 
-	char m_storage[sizeof(T)];
-	bool m_hasValue;
+	char AlignedBuffer[sizeof(T)];
+	bool hasValue;
 };
 
 class BSReadWriteLock
@@ -589,13 +589,13 @@ public:
 	BSTValueEventSource(const T& a_value);
 	virtual ~BSTValueEventSource();
 
-	BSTOptional<T> m_value;
+	BSTOptional<T> OptionalValue;
 	BSReadWriteLock m_lock;
 };
 
 template <>
 BSTValueEventSource<ShowingPerkVaultBoyState>::BSTValueEventSource(const ShowingPerkVaultBoyState& a_value) :
-	m_value(a_value)
+	OptionalValue(a_value)
 {
 	BSTEventSource_RegisterSink_ShowingPerkVaultBoyState(&GetRequestSource()->m_sinks, this);
 	BSTValueEventSource_ShowingPerkVaultBoyState_BroadcastEvent(this);
@@ -955,8 +955,8 @@ public:
     struct BSTEventValueData {
         BSTEventValueData(BSTEventValueData& other);
 
-        BSTOptional<typename BSTValueEventValue<Event>::Type> optionalValue;
-        bool eventReceived;
+        BSTOptional<typename BSTValueEventValue<Event>::Type> OptionalValue;
+        bool EventReceived;
     };
 
     virtual ~BSTValueEventSink();
@@ -969,7 +969,7 @@ public:
 // Copies the value (when there is one) and the received flag.  src: modding community (Buffout 4 PDB)
 template <>
 BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent>::BSTEventValueData::BSTEventValueData(BSTEventValueData& other)
-    : optionalValue(other.optionalValue), eventReceived(other.eventReceived)
+    : OptionalValue(other.OptionalValue), EventReceived(other.EventReceived)
 {
 }
 }   // namespace ns_BSTValueEventSink_BSTEventValueData_ctor_HUDPerkVaultBoySwfDisplayEvent
@@ -1302,24 +1302,24 @@ class BSTValueEventSink {
 public:
     // The latest value and whether an event came in since it was last read.  src: modding community (Buffout 4 PDB)
     struct BSTEventValueData {
-        BSTOptional<typename BSTValueEventValue<Event>::Type> optionalValue;
-        bool eventReceived;
+        BSTOptional<typename BSTValueEventValue<Event>::Type> OptionalValue;
+        bool EventReceived;
     };
 
     virtual ~BSTValueEventSink();
 
     BSTEventValueData CopyEventData();
 
-    BSTEventValueData eventData;
-    BSSpinLock dataLock;
+    BSTEventValueData EventDataStruct;
+    BSSpinLock DataLock;
 };
 
 // A copy of the event data, taken under the lock.  src: modding community (Buffout 4 PDB)
 template <>
 BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent>::BSTEventValueData BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent>::CopyEventData()
 {
-    BSAutoLock locker(dataLock);
-    return eventData;
+    BSAutoLock locker(DataLock);
+    return EventDataStruct;
 }
 }   // namespace ns_BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_CopyEventData
 

@@ -89,12 +89,12 @@ public:
     NavMeshSearchLOS();
     virtual ~NavMeshSearchLOS();
 
-    NullPtr unk168;
+    NullPtr spCurrentRequest;
     BSNavmesh* StartNode_pNavMesh;
     void* unk178;
     void* unk180;
     void* unk188;
-    NullPtr unk190;
+    NullPtr spLOSMap;
     bool bHasGoalNode;
     BSNavmesh* GoalNode_pNavMesh;
     void* unk1A8;
@@ -121,7 +121,7 @@ extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct BSPathingLOSMap {
     uint8_t unk00[0x70];
-    volatile long refCount;
+    volatile long iRefCount;
 };
 
 struct NavMeshSearchLOS {
@@ -142,7 +142,7 @@ extern "C" void NavMeshSearchLOS_dtor(NavMeshSearchLOS* self)
     BSPathingLOSMap* rdi = self->spLOSMap;
     self->vtable = &NavMeshSearchLOS_vftable;
     if (rdi != nullptr) {
-        if (_InterlockedDecrement(&rdi->refCount) == 0) {
+        if (_InterlockedDecrement(&rdi->iRefCount) == 0) {
             BSPathingLOSMap_dtor(rdi);
             if (MemoryManager_Instance_uiinitFence != 2U) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -164,24 +164,24 @@ extern "C" void NavMeshSearchLOS_dtor(NavMeshSearchLOS* self)
 // @f4 0x14078b7b0  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator {
 // The array object: the heap block, then the live element count.
-struct RecordArray
+struct BSTArray_BSFastNavmeshEdgeHandle
 {
     BSTArrayHeapAllocator storage;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 void BSTArrayBase_SetAllocSize(uint32_t* size, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>* allocator,
                    uint32_t capacity, uint32_t required, uint32_t itemSize);
 
 // Grows the array when it has no room for `additional` more 24-byte elements.
-void AllocateSufficient_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator(RecordArray* arArray, uint32_t auiNumToAdd)
+void AllocateSufficient_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator(BSTArray_BSFastNavmeshEdgeHandle* arArray, uint32_t auiNumToAdd)
 {
-    const uint32_t required = arArray->size + auiNumToAdd;
+    const uint32_t required = arArray->iSize + auiNumToAdd;
     const uint32_t capacity = arArray->storage.capacity;
     if (required > capacity)
     {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&arArray->storage);
-        BSTArrayBase_SetAllocSize(&arArray->size, &allocator, capacity, required, 24);
+        BSTArrayBase_SetAllocSize(&arArray->iSize, &allocator, capacity, required, 24);
     }
 }
 }   // namespace ns_AllocateSufficient_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator
@@ -190,11 +190,11 @@ void AllocateSufficient_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator(RecordArra
 namespace ns_ArrayReverse_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator {
 extern "C" void BSTArrayInternal_SwapElements(void* a, void* b, void* c, uint32_t size);
 
-struct Cls {
-    void* data;
+struct BSTArray_BSFastNavmeshEdgeHandle {
+    void* pBuffer;
 };
 
-extern "C" void ArrayReverse_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator(Cls* arArray, uint32_t auiStart, uint32_t auiEnd)
+extern "C" void ArrayReverse_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator(BSTArray_BSFastNavmeshEdgeHandle* arArray, uint32_t auiStart, uint32_t auiEnd)
 {
     if (auiStart >= auiEnd) {
         return;
@@ -202,7 +202,7 @@ extern "C" void ArrayReverse_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator(Cls* 
     uint32_t i = auiStart;
     uint32_t j = auiEnd;
     do {
-        void* base = arArray->data;
+        void* base = arArray->pBuffer;
         void* a = static_cast<uint8_t*>(base) + static_cast<uint64_t>(j) * 0x18;
         void* b = static_cast<uint8_t*>(base) + static_cast<uint64_t>(i) * 0x18;
         uint8_t tmp[0x18];
@@ -250,15 +250,15 @@ struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
 };
 
 // A node of the search.  src: PC_PDB_2019 AStarNode<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle>
-struct Unknown_Node {
+struct AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
     float fCost;
     float fHeuristic;
     BSFastNavmeshTriLocation NodeData;
     BSFastNavmeshEdgeHandle ParentLink;
     uint64_t iKey;
-    Unknown_Node* pParentAStarNode;
-    Unknown_Node** ppPrevNode;
-    Unknown_Node* pNextNode;
+    AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle* pParentAStarNode;
+    AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle** ppPrevNode;
+    AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle* pNextNode;
 };
 
 // A BSTArray on the heap allocator.
@@ -310,20 +310,20 @@ void Reverse_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator(Unknown_LinkArray& ar
 // The A* search over parent spaces.  src: PC_PDB_2019 AStarSearch<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle,3>
 class Unknown_Search {
 public:
-    void AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3(const Unknown_Node* apFinalNode, Unknown_NodeArray& arReturnArray, Unknown_LinkArray& arReturnLinkArray);
+    void AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3(const AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle* apFinalNode, Unknown_NodeArray& arReturnArray, Unknown_LinkArray& arReturnLinkArray);
 };
 
 // Walks back from the final node to the start and returns the navmesh points passed through and the edges crossed, in
 // order from the start.
 // src: PC_PDB_2019 0x14078b890
-void Unknown_Search::AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3(const Unknown_Node* apFinalNode, Unknown_NodeArray& arReturnArray, Unknown_LinkArray& arReturnLinkArray)
+void Unknown_Search::AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3(const AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle* apFinalNode, Unknown_NodeArray& arReturnArray, Unknown_LinkArray& arReturnLinkArray)
 {
     if (apFinalNode) {
         arReturnArray.Clear();
         arReturnLinkArray.Clear();
         arReturnArray.Reserve(32);
         arReturnLinkArray.Reserve(32);
-        const Unknown_Node* node = apFinalNode;
+        const AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle* node = apFinalNode;
         while (node->pParentAStarNode) {
             arReturnArray.Push(node->NodeData);
             arReturnLinkArray.Push(node->ParentLink);
@@ -340,7 +340,7 @@ void Unknown_Search::AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNa
 namespace ns_Reverse_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator {
 struct Entry
 {
-    uint64_t key;
+    uint64_t pNavMesh;
     uint64_t value;
     uint64_t metadata;
 };
@@ -380,21 +380,21 @@ namespace ns_AStarSearch_Search_BSFastNavmeshTriLocation {
 bool BSPathManagerUtils_QIsTaskletThread();
 int64_t BSPrecisionTimer_GetTimer();
 
-struct Unk
+struct AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t NodeHeap_Arena_pHead;
+    uint64_t NodeHeap_Arena_ppTail;
+    uint64_t NodeHeap_Arena_pCurr;
+    uint64_t NodeHeap_Arena_pAvail;
+    uint64_t NodeHeap_Arena_pCurrAddPos;
+    uint64_t NodeHeap_Arena_pCurrHeadPos;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t AStarNodeMap_pRoot;
+    uint64_t AStarNodeMap_pAvailNodes;
     uint64_t unk68;
     uint64_t unk70;
     uint64_t unk78;
@@ -416,47 +416,47 @@ struct Unk
     uint64_t unkF8;
     uint64_t unk100;
     uint64_t unk108;
-    void* unk110;
-    int64_t unk118;
-    int64_t unk120;
-    int64_t unk128;
-    int64_t unk130;
+    void* pBestNodeSoFar;
+    int64_t pLastSearchedNode;
+    int64_t pStartAStarNode;
+    int64_t SearchTimer_iStartTime;
+    int64_t SearchTimer_iTargetTime;
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
     uint64_t unk150;
     uint64_t unk158;
-    bool unk160;
+    bool bIsRunningInTasklet;
 };
 
-void AStarSearch_BuildPathStart_BSFastNavmeshTriLocation(Unk* self);
-bool AStarSearch_BuildPathStep_BSFastNavmeshTriLocation(Unk* self);
-void AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3(Unk* self, void* item, void* arg1, void* arg2);
+void AStarSearch_BuildPathStart_BSFastNavmeshTriLocation(AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3* self);
+bool AStarSearch_BuildPathStep_BSFastNavmeshTriLocation(AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3* self);
+void AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3(AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3* self, void* item, void* arg1, void* arg2);
 
-bool AStarSearch_Search_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(Unk* self, void* aReturnArray, void* aReturnLinkArray, bool abReturnBestPathIfFailed)
+bool AStarSearch_Search_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3* self, void* aReturnArray, void* aReturnLinkArray, bool abReturnBestPathIfFailed)
 {
-    self->unk160 = BSPathManagerUtils_QIsTaskletThread();
+    self->bIsRunningInTasklet = BSPathManagerUtils_QIsTaskletThread();
     AStarSearch_BuildPathStart_BSFastNavmeshTriLocation(self);
     bool bretValue;
     void* item;
     do {
-        if (!self->unk118 || (self->unk130 && BSPrecisionTimer_GetTimer() - self->unk128 > self->unk130))
+        if (!self->pLastSearchedNode || (self->SearchTimer_iTargetTime && BSPrecisionTimer_GetTimer() - self->SearchTimer_iStartTime > self->SearchTimer_iTargetTime))
             goto timeout;
     } while (!AStarSearch_BuildPathStep_BSFastNavmeshTriLocation(self));
-    item = self->unk110;
+    item = self->pBestNodeSoFar;
     if (item) {
         bretValue = true;
         goto process;
     }
 timeout:
     if (abReturnBestPathIfFailed) {
-        item = self->unk110;
+        item = self->pBestNodeSoFar;
         bretValue = false;
     } else {
         return false;
     }
 process:
-    if (item && !self->unk118)
+    if (item && !self->pLastSearchedNode)
         AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3(self, item, aReturnArray, aReturnLinkArray);
     return bretValue;
 }
@@ -470,20 +470,20 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
-    void* ptr;
+struct BSTSmartPointer_BSPathingLOSMap {
+    void* pPtr;
 };
 
-struct RefObj {
+struct BSPathingLOSMap {
     uint8_t unk00[0x70];
-    volatile long refCount;
+    volatile long iRefCount;
 };
 
-extern "C" void BSTSmartPointer_BSPathingLOSMap_BSTSmartPointerIntrusiveRefCount_dtor(Cls* self)
+extern "C" void BSTSmartPointer_BSPathingLOSMap_BSTSmartPointerIntrusiveRefCount_dtor(BSTSmartPointer_BSPathingLOSMap* self)
 {
-    RefObj* obj = static_cast<RefObj*>(self->ptr);
+    BSPathingLOSMap* obj = static_cast<BSPathingLOSMap*>(self->pPtr);
     if (obj != nullptr) {
-        if (_InterlockedDecrement(&obj->refCount) == 0) {
+        if (_InterlockedDecrement(&obj->iRefCount) == 0) {
             BSPathingLOSMap_dtor(obj);
             if (MemoryManager_Instance_uiinitFence != 2U) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -502,8 +502,8 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
-    void* ptr;
+struct BSTSmartPointer_BSPathingLOSMap {
+    void* pPtr;
 };
 
 struct RefCounted {
@@ -511,14 +511,14 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" Cls* BSTSmartPointer_operator_assign_NavMeshSearchLOS(Cls* self, void* apRhs)
+extern "C" BSTSmartPointer_BSPathingLOSMap* BSTSmartPointer_operator_assign_NavMeshSearchLOS(BSTSmartPointer_BSPathingLOSMap* self, void* apRhs)
 {
-    void* ptmp = self->ptr;
+    void* ptmp = self->pPtr;
     if (apRhs != ptmp) {
         if (apRhs != nullptr) {
             _InterlockedIncrement(&reinterpret_cast<RefCounted*>(apRhs)->refCount);
         }
-        self->ptr = apRhs;
+        self->pPtr = apRhs;
         if (ptmp != nullptr) {
             if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(ptmp)->refCount) == 0) {
                 BSPathingLOSMap_dtor(ptmp);
@@ -542,24 +542,24 @@ struct PathingRequestLOS {
 };
 
 // NiPointer / BSTSmartPointer.
-struct SmartPointer {
-    PathingRequestLOS* object;
+struct BSTSmartPointer_PathingRequestLOS {
+    PathingRequestLOS* pPtr;
 
-    SmartPointer* BSTSmartPointer_operator_assign_PathingRequestLOS(const SmartPointer& other);
+    BSTSmartPointer_PathingRequestLOS* BSTSmartPointer_operator_assign_PathingRequestLOS(const BSTSmartPointer_PathingRequestLOS& other);
 };
 
 // operator=: take a reference to the other pointer's object and release the old one.
-SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_PathingRequestLOS(const SmartPointer& aRhs)
+BSTSmartPointer_PathingRequestLOS* BSTSmartPointer_PathingRequestLOS::BSTSmartPointer_operator_assign_PathingRequestLOS(const BSTSmartPointer_PathingRequestLOS& aRhs)
 {
-    PathingRequestLOS* newObject = aRhs.object;
-    PathingRequestLOS* oldObject = object;
+    PathingRequestLOS* newObject = aRhs.pPtr;
+    PathingRequestLOS* oldObject = pPtr;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
         {
             _InterlockedIncrement(&newObject->uiRefCount);
         }
-        object = newObject;
+        pPtr = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
             delete oldObject;
@@ -628,10 +628,10 @@ struct Object
 
 struct Arg1
 {
-	unsigned __int64 u0;
-	unsigned short u8;
+	unsigned __int64 pNavMesh;
+	unsigned short usTriangle;
 	char pad0a[0x6];
-	unsigned int u10;
+	unsigned int iEdgeIndex;
 };
 
 struct Elem2_0
@@ -654,9 +654,9 @@ unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Add(Object* 
 	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
-	v2->u0 = apArg1->u0;
-	v2->u8 = (unsigned short)apArg1->u8;
-	v2->u10 = apArg1->u10;
+	v2->u0 = apArg1->pNavMesh;
+	v2->u8 = (unsigned short)apArg1->usTriangle;
+	v2->u10 = apArg1->iEdgeIndex;
 	}
 	}
 	return v1;
@@ -883,7 +883,7 @@ extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct BSPathingLOSMap {
     uint8_t unk00[0x70];
-    volatile long refCount;
+    volatile long iRefCount;
 };
 
 extern "C" void BSTSmartPointerIntrusiveRefCount_BSPathingLOSMap_Release(BSPathingLOSMap* apPtr)
@@ -891,7 +891,7 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_BSPathingLOSMap_Release(BSPathi
     if (apPtr == nullptr) {
         return;
     }
-    if (_InterlockedDecrement(&apPtr->refCount) == 0) {
+    if (_InterlockedDecrement(&apPtr->iRefCount) == 0) {
         BSPathingLOSMap_dtor(apPtr);
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -927,17 +927,17 @@ struct Entry
     uint8_t unknown000[0x18];
 };
 
-struct Container
+struct BSTArray_BSFastNavmeshEdgeHandle
 {
-    Entry* entries;
+    Entry* pBuffer;
 };
 
 void BSTArrayInternal_SwapElements(const Entry* first, const Entry* second, uint8_t* result, uint32_t size);
 
-void BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Swap(Container* object, uint32_t aiIndex1, uint32_t aiIndex2)
+void BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Swap(BSTArray_BSFastNavmeshEdgeHandle* object, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     uint8_t result[0x18];
-    BSTArrayInternal_SwapElements(&object->entries[aiIndex1], &object->entries[aiIndex2], result, 0x18);
+    BSTArrayInternal_SwapElements(&object->pBuffer[aiIndex1], &object->pBuffer[aiIndex2], result, 0x18);
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Swap
 

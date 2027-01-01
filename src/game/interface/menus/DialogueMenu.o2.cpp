@@ -66,7 +66,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 struct Item
 {
     uint8_t  unk00[0x10];
-    uint32_t kind; // 0x10
+    uint32_t eEventType; // 0x10
 };
 
 struct Object
@@ -76,7 +76,7 @@ struct Object
 
 bool Object::DialogueMenu_ShouldHandleEvent(Item* item)
 {
-    return IMenu_ShouldHandleEvent(this, item) || (item->kind == 2 && !BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager));
+    return IMenu_ShouldHandleEvent(this, item) || (item->eEventType == 2 && !BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager));
 }
 
 // @f4 0x14126ba80  game/interface/menus/DialogueMenu.cpp:278
@@ -193,7 +193,7 @@ public:
     uint8_t CachedBackgroundFXInfosA[0x18];
     void* CachedQuadsLock;
     const char* MenuHUDMode;
-    bool MenuHUDModeSet;
+    bool MenuHUDMode_hasValue;
 };
 
 // The conversation menu.  src: PC_PDB_2019 DialogueMenu
@@ -396,18 +396,18 @@ public:
     void UpdateInputContext();
 
     uint8_t pad000[0x20];  // src: reasoned (the menu object starts at +0x20)
-    Scaleform::GFx::Value menuObj;
+    Scaleform::GFx::Value MenuObj;
     uint8_t pad040[0x124];  // src: reasoned (the flag is at +0x164)
-    bool isLookingAtSpeaker;
+    bool IsLookingAtPlayer;
 };
 
 // The menu is usable only while the player looks at the speaker; the dialogue HUD mode follows it.
 void DialogueMenu::SetIsLookingAtSpeaker(bool aIsLookingAtPlayer)
 {
-    if (isLookingAtSpeaker != aIsLookingAtPlayer) {
-        isLookingAtSpeaker = aIsLookingAtPlayer;
-        menuObj.Invoke(aIsLookingAtPlayer ? "EnableMenu" : "DisableMenu", 0, 0, 0);
-        SendHUDMessage::SetHUDMode(HUDMode::QDialogueMode(), isLookingAtSpeaker);
+    if (IsLookingAtPlayer != aIsLookingAtPlayer) {
+        IsLookingAtPlayer = aIsLookingAtPlayer;
+        MenuObj.Invoke(aIsLookingAtPlayer ? "EnableMenu" : "DisableMenu", 0, 0, 0);
+        SendHUDMessage::SetHUDMode(HUDMode::QDialogueMode(), IsLookingAtPlayer);
         UpdateInputContext();
     }
 }
@@ -486,7 +486,7 @@ struct BSAutoLock
     BSSpinLock* lock;
 };
 
-struct State
+struct BSTValueEventSource_ShowingDialogueSpeechChallengeAnim
 {
     void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent() throw();
 
@@ -501,7 +501,7 @@ struct State
         uint16_t flags;
     };
     char pad0a[2];
-    BSSpinLock lock;            // 0x0c
+    BSSpinLock DataLock;            // 0x0c
 };
 
 class DialogueMenu
@@ -510,13 +510,13 @@ public:
     void DialogueMenu_OnSpeechChallengeAnimComplete();
 
     char pad00[0x140];
-    State ShowingSpeechChallenge;      // 0x140
+    BSTValueEventSource_ShowingDialogueSpeechChallengeAnim ShowingSpeechChallenge;      // 0x140
 };
 
 void DialogueMenu::DialogueMenu_OnSpeechChallengeAnimComplete()
 {
-    State* s = &ShowingSpeechChallenge;
-    BSAutoLock guard(&s->lock);
+    BSTValueEventSource_ShowingDialogueSpeechChallengeAnim* s = &ShowingSpeechChallenge;
+    BSAutoLock guard(&s->DataLock);
     if (s->flagB)
         s->flagA = 0;
     else
@@ -742,26 +742,26 @@ struct EventSink {
     }
 };
 
-struct EventSource : EventSink {
+struct BSTValueEventSource_ShowingDialogueSpeechChallengeAnim : EventSink {
     uint8_t pad08[0x1];
-    FlagWrap flag28;
+    FlagWrap OptionalValue_hasValue;
     uint8_t padMid[0x2];
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 
-    ~EventSource();
+    ~BSTValueEventSource_ShowingDialogueSpeechChallengeAnim();
 };
 
 // Unregisters and clears the VShowingDialogueSpeechChallengeAnim value event source under spin-lock.
 // src: reasoned name
-EventSource::~EventSource()
+BSTValueEventSource_ShowingDialogueSpeechChallengeAnim::~BSTValueEventSource_ShowingDialogueSpeechChallengeAnim()
 {
     vtbl = BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_vftable;
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim) {
         BSTEventSource_UnregisterSink_ShowingDialogueSpeechChallengeAnim(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim + 0x10, this);
     }
     {
-        AutoSpinLock guard(&lock);
-        if (flag28.val) flag28.val = 0;
+        AutoSpinLock guard(&DataLock);
+        if (OptionalValue_hasValue.val) OptionalValue_hasValue.val = 0;
         BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent(this);
     }
 }
@@ -848,8 +848,8 @@ void *ObjectStub::DialogueMenu_scalar_deleting_dtor(unsigned int flag)
 
 // @f4 0x14126c730  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent {
-struct Request {
-    uint8_t value;
+struct ShowingDialogueSpeechChallengeAnim {
+    uint8_t OptionalValue_AlignedBuffer;
     uint8_t hasValue;
 };
 
@@ -862,12 +862,12 @@ struct Manager {
     Registry registry;
 };
 
-struct LockedObject {
+struct BSTValueEventSource_ShowingDialogueSpeechChallengeAnim {
     char field_00[8];
-    uint8_t value;
+    uint8_t OptionalValue_AlignedBuffer;
     uint8_t hasValue;
     char field_0a[2];
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
 extern Manager* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim;
@@ -876,7 +876,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStat
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 Manager* BSTGlobalEvent_EventSource_ShowingDialogueSpeechChallengeAnim_ctor(void* table, char* name);
-void BSTEventSource_ShowingDialogueSpeechChallengeAnim_Notify(Registry* registry, Request* request);
+void BSTEventSource_ShowingDialogueSpeechChallengeAnim_Notify(Registry* registry, ShowingDialogueSpeechChallengeAnim* request);
 
 inline void Release(BSSpinLock* lock)
 {
@@ -893,19 +893,19 @@ inline void Release(BSSpinLock* lock)
 }
 
 // Sends a request carrying the object's value, if it has one, to the shared manager while holding the lock.
-void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent(LockedObject* object)
+void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent(BSTValueEventSource_ShowingDialogueSpeechChallengeAnim* object)
 {
-    BSSpinLock* lock = &object->lock;
+    BSSpinLock* lock = &object->DataLock;
     BSSpinLock_Lock(lock, 0);
     if (object->hasValue) {
-        Request request;
-        request.value = object->value;
+        ShowingDialogueSpeechChallengeAnim request;
+        request.OptionalValue_AlignedBuffer = object->OptionalValue_AlignedBuffer;
         request.hasValue = 1;
         if (!BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim)
             BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim = BSTGlobalEvent_EventSource_ShowingDialogueSpeechChallengeAnim_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingDialogueSpeechChallengeAnim, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
         BSTEventSource_ShowingDialogueSpeechChallengeAnim_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim->registry, &request);
     } else {
-        Request request;
+        ShowingDialogueSpeechChallengeAnim request;
         request.hasValue = 0;
         if (!BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim)
             BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim = BSTGlobalEvent_EventSource_ShowingDialogueSpeechChallengeAnim_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingDialogueSpeechChallengeAnim, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
@@ -1001,59 +1001,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_ShowingDialogueSpeechChallengeAnim;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ShowingDialogueSpeechChallengeAnim* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_ShowingDialogueSpeechChallengeAnim {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_ShowingDialogueSpeechChallengeAnim_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_ShowingDialogueSpeechChallengeAnim_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ShowingDialogueSpeechChallengeAnim::BSTEventSource_ShowingDialogueSpeechChallengeAnim_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_ShowingDialogueSpeechChallengeAnim_Notify
 
@@ -1179,38 +1179,38 @@ struct PointerArray
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct RegistrationLists
+struct BSTEventSource
 {
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
+	BSSpinLock mLock;
+	PointerArray pSinksA;
+	PointerArray pPendingRegistersA;
+	PointerArray pPendingUnregistersA;
+	uint8_t cNotifying;
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_RegisterSink_ShowingDialogueSpeechChallengeAnim(RegistrationLists* lists, void* pSink)
+void BSTEventSource_RegisterSink_ShowingDialogueSpeechChallengeAnim(BSTEventSource* lists, void* pSink)
 {
 	if (!pSink)
 		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(pSink);
+	BSSpinLock_Lock(&lists->mLock, 0);
+	if (lists->cNotifying > 0)
+		lists->pPendingRegistersA.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(pSink);
-	uint32_t index = lists->pending.Find(pSink);
+		lists->pSinksA.AddUnique(pSink);
+	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
 	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	uint32_t count = lists->lock.lockCount;
+		lists->pPendingUnregistersA.RemoveAt(index);
+	uint32_t count = lists->mLock.lockCount;
 	if (count - 1 == 0)
 	{
-		lists->lock.owningThread = 0;
+		lists->mLock.owningThread = 0;
 		_mm_mfence();
-		_InterlockedCompareExchange((long*)&lists->lock.lockCount, 0, count);
+		_InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, count);
 	}
 	else
 	{
-		_InterlockedDecrement((long*)&lists->lock.lockCount);
+		_InterlockedDecrement((long*)&lists->mLock.lockCount);
 	}
 }
 }   // namespace ns_BSTEventSource_RegisterSink_ShowingDialogueSpeechChallengeAnim
@@ -1243,26 +1243,26 @@ public:
 
 // src: reasoned name. BSTValueEventSource<Event> for a one-byte event, seen as its fields: the held value, its
 // flag and the lock guarding them.
-struct ValueSourceFields1 {
+struct BSTValueEventSource_ShowingDialogueSpeechChallengeAnim {
     void* vtable;      // 00
-    uint8_t value;     // 08
-    bool present;      // 09
+    uint8_t OptionalValue_AlignedBuffer;     // 08
+    bool OptionalValue_hasValue;      // 09
     char pad0A[2];     // 0A
-    BSSpinLock lock;   // 0C
+    BSSpinLock DataLock;   // 0C
 };
 
-void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent(ValueSourceFields1* source) throw();  // sends the new value to the sinks
+void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent(BSTValueEventSource_ShowingDialogueSpeechChallengeAnim* source) throw();  // sends the new value to the sinks
 
 // src: reasoned name (one instance of the BSTValueEventSource<Event> template; which event is not recorded where
 // it can be read). Under the lock, stores the value (marking it held) and sends it to the sinks.
-void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_SetValue(ValueSourceFields1* source, const uint8_t* arValue)
+void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_SetValue(BSTValueEventSource_ShowingDialogueSpeechChallengeAnim* source, const uint8_t* arValue)
 {
-    BSAutoSpinLock locker(&source->lock);
-    if (source->present) {
-        source->value = *arValue;
+    BSAutoSpinLock locker(&source->DataLock);
+    if (source->OptionalValue_hasValue) {
+        source->OptionalValue_AlignedBuffer = *arValue;
     } else {
-        source->value = *arValue;
-        source->present = true;
+        source->OptionalValue_AlignedBuffer = *arValue;
+        source->OptionalValue_hasValue = true;
     }
     BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent(source);
 }
@@ -1279,27 +1279,27 @@ struct ListedObjectArray {
 };
 
 // A lock-guarded set of object lists.
-struct ObjectLists {
-    BSSpinLock lock;
-    ListedObjectArray activeObjects;
-    ListedObjectArray pendingObjects;
-    ListedObjectArray deferredObjects;
-    uint8_t deferring;
+struct BSTEventSource {
+    BSSpinLock mLock;
+    ListedObjectArray pSinksA;
+    ListedObjectArray pPendingRegistersA;
+    ListedObjectArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_UnregisterSink_ShowingDialogueSpeechChallengeAnim(ObjectLists* lists, ListedObject* pSink)
+void BSTEventSource_UnregisterSink_ShowingDialogueSpeechChallengeAnim(BSTEventSource* lists, ListedObject* pSink)
 {
     if (!pSink) {
         return;
     }
-    BSSpinLock_Lock(&lists->lock, NULL);
+    BSSpinLock_Lock(&lists->mLock, NULL);
 
     uint32_t index = 0xFFFFFFFF;
-    if (lists->deferring > 0) {
-        ListedObjectArray& deferred = lists->deferredObjects;
+    if (lists->cNotifying > 0) {
+        ListedObjectArray& deferred = lists->pPendingUnregistersA;
         for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
             if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
                 index = i;
@@ -1316,7 +1316,7 @@ void BSTEventSource_UnregisterSink_ShowingDialogueSpeechChallengeAnim(ObjectList
             }
         }
     } else {
-        ListedObjectArray& active = lists->activeObjects;
+        ListedObjectArray& active = lists->pSinksA;
         for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
             if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
                 index = i;
@@ -1327,7 +1327,7 @@ void BSTEventSource_UnregisterSink_ShowingDialogueSpeechChallengeAnim(ObjectList
         }
     }
 
-    ListedObjectArray& pending = lists->pendingObjects;
+    ListedObjectArray& pending = lists->pPendingRegistersA;
     uint32_t pendingIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
         if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
@@ -1344,13 +1344,13 @@ void BSTEventSource_UnregisterSink_ShowingDialogueSpeechChallengeAnim(ObjectList
         --pending.base.size;
     }
 
-    uint32_t lockCount = lists->lock.lockCount;
+    uint32_t lockCount = lists->mLock.lockCount;
     if (lockCount - 1 == 0) {
-        lists->lock.owningThread = 0;
+        lists->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&lists->lock.lockCount, 0, lockCount);
+        _InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, lockCount);
     } else {
-        _InterlockedDecrement((long*)&lists->lock.lockCount);
+        _InterlockedDecrement((long*)&lists->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_ShowingDialogueSpeechChallengeAnim

@@ -49,7 +49,7 @@ public:
     };
 
     static __forceinline hkMonitorStream& getInstance() { return *hkMonitorStream__m_instance.getData(); }
-    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinusReserve; }
+    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinus16; }
     __forceinline char* getEnd() { return m_end; }
     __forceinline void setEnd(char* ptr) { m_end = ptr; }
 
@@ -79,7 +79,7 @@ public:
     char* m_start;
     char* m_end;
     char* m_capacity;
-    char* m_capacityMinusReserve;
+    char* m_capacityMinus16;
     hkBool m_isBufferAllocatedOnTheHeap;
 };
 
@@ -148,7 +148,7 @@ struct hknpSolverStep
     void init(const hknpSolverInfo& solverInfo, int stepIndex, int microStepIndex);
 
     hkSimdFloat32 m_stepTime;
-    hkSimdFloat32 m_microStepTime;
+    hkSimdFloat32 m_intregratePositionFactor;
     hkSimdFloat32 m_stepFlags;
 };
 
@@ -159,26 +159,26 @@ public:
     hkBlockStreamAllocator* m_heapAllocator;
     hknpSimulationContext* m_simulationContext;
     hknpSolverData* m_solverData;
-    hkBool m_ready;
+    hkBool m_updateBodiesOnLastSubIntegrationStep;
     const hknpSolverInfo* m_solverInfo;
     const hknpSpaceSplitter* m_spaceSplitter;
     const void* m_intSpaceUtil;
-    hknpIdxRange* m_cellIdxToGlobalSolverId;
+    hknpIdxRange* m_motionGridEntriesStart;
     hknpBody* m_bodies;
     hknpMotion* m_motions;
-    hknpBodyQuality* m_eventDispatcher;
+    hknpBodyQuality* m_qualities;
     hknpSolverVelocity* m_solverVelocities;
     hknpConstraint* m_constraints;
     void* m_movingJacGrid;
     void* m_fixedJacGrid;
     void* m_constraintJacGrid;
     hknpSolverSumVelocity* m_solverSumVelocities;
-    hkUint64 m_unk090;
-    hkUint64 m_unk098;
+    hkUint64 m_deactivationStates;
+    hkUint64 m_motionProperties;
     hkUint64 m_unk0a0;
-    hkUint64 m_unk0a8;
+    hkUint64 m_dynamicBodyIds;
     hkUint64 m_unk0b0;
-    hkUint64 m_unk0b8;
+    hkUint64 m_numBodyChunksUpdated;
     hkUint64 m_unk0c0;
     hkUint64 m_unk0c8;
 };
@@ -370,10 +370,10 @@ struct hknpModifierManager
     hkUint64 m_unk538;
     hkUint64 m_unk540;
     hkUint64 m_unk548;
-    hkUint64 m_unk550;
-    hkUint64 m_unk558;
-    hkUint64 m_unk560;
-    hknpConstraintSolver* m_solvers[8];
+    hkUint64 m_neighborWeldingModifier;
+    hkUint64 m_motionWeldingModifier;
+    hkUint64 m_triangleWeldingModifier;
+    hknpConstraintSolver* m_constraintSolvers[8];
 };
 
 class hknpMotionPropertiesLibrary
@@ -381,9 +381,9 @@ class hknpMotionPropertiesLibrary
 public:
     hkUint64 m_unk000;
     hkUint64 m_unk008;
-    hkUint64 m_unk010;
-    hkUint64 m_unk018;
-    hkUint64 m_unk020;
+    hkUint64 m_entryAddedSignal;
+    hkUint64 m_entryModifiedSignal;
+    hkUint64 m_entryRemovedSignal;
     const hknpMotionProperties* m_entries;
 };
 
@@ -400,8 +400,8 @@ struct hkIntSpaceUtil
     hkVector4f m_bitOffsetHigh;
     hkVector4f m_bitScale;
     hkVector4f m_bitScaleInv;
-    hkVector4f m_aabbMin;
-    hkVector4f m_aabbMax;
+    hkVector4f m_aabb_m_min;
+    hkVector4f m_aabb_m_max;
 };
 
 class hknpWorld
@@ -410,7 +410,7 @@ public:
     __forceinline hknpModifierManager* getSolverManager()
     {
         hknpWriteAccess access(m_threadSafetyCheck);
-        return m_solverManager;
+        return m_modifierManager;
     }
 
     __forceinline const hknpMotionPropertiesLibrary* getMotionPropertiesLibrary()
@@ -427,64 +427,64 @@ public:
 
     hkUint64 m_unk000;
     hkUint64 m_unk008;
-    hkUint64 m_unk010;
-    hkUint64 m_unk018;
-    hkUint64 m_unk020;
+    hkUint64 m_bodyManager_m_world;
+    hkUint64 m_bodyManager_m_motionManager;
+    hkUint64 m_bodyManager_m_bodies_m_data;
     hkUint64 m_unk028;
     hkUint64 m_unk030;
-    hkUint64 m_unk038;
+    hkUint64 m_bodyManager_m_previousAabbs_m_data;
     hkUint64 m_unk040;
-    hkUint64 m_unk048;
+    hkUint64 m_bodyManager_m_bodyNames_m_data;
     hkUint64 m_unk050;
-    hkUint64 m_unk058;
+    hkUint64 m_bodyManager_m_propertyMap_m_elem;
     hkUint64 m_unk060;
     hkUint64 m_unk068;
     hkUint64 m_unk070;
-    hkUint64 m_unk078;
+    hkUint64 m_bodyManager_m_activeBodyIds_m_data;
     hkUint64 m_unk080;
-    hkUint64 m_unk088;
+    hkUint64 m_bodyManager_m_bodyIdToCellIndexMap_m_data;
     hkUint64 m_unk090;
-    hkUint64 m_unk098;
+    hkUint64 m_bodyManager_m_scheduledBodyChanges_m_data;
     hkUint64 m_unk0a0;
-    hkUint64 m_unk0a8;
+    hkUint64 m_bodyManager_m_scheduledBodyChangeIndices_m_data;
     hkUint64 m_unk0b0;
-    hkUint64 m_unk0b8;
+    hkUint64 m_bodyManager_m_bodiesToAddAsActive_m_data;
     hkUint64 m_unk0c0;
-    hkUint64 m_unk0c8;
+    hkUint64 m_bodyManager_m_bodiesToAddAsInactive_m_data;
     hkUint64 m_unk0d0;
-    hkUint64 m_unk0d8;
+    hkUint64 m_motionManager_m_bodyManager;
     hknpMotion* m_motions;
     hkUint64 m_unk0e8;
     hkUint64 m_unk0f0;
     hkUint64 m_unk0f8;
     hkUint64 m_unk100;
-    hkUint64 m_unk108;
+    hkUint64 m_motionManager_m_activeMotionGrid_m_data;
     hkUint64 m_unk110;
     hkUint64 m_unk118;
-    hkUint64 m_unk120;
-    hkUint64 m_unk128;
+    hkUint64 m_constraintManager_m_world;
+    hkUint64 m_constraintManager_m_constraintBuffer;
     hkUint64 m_unk130;
     hkUint64 m_unk138;
     hkUint64 m_unk140;
     hkUint64 m_unk148;
-    hknpModifierManager* m_solverManager;
-    hkUint64 m_unk158;
-    hkUint64 m_unk160;
-    hkUint64 m_unk168;
+    hknpModifierManager* m_modifierManager;
+    hkUint64 m_persistentStreamAllocator;
+    hkUint64 m_stepLocalStreamAllocator;
+    hkUint64 m_simulation;
     hknpSpaceSplitter* m_spaceSplitter;
     hknpBroadPhase* m_broadPhase;
     hkIntSpaceUtil m_intSpaceUtil;
     hkUint64 m_unk1e0;
     hkUint64 m_unk1e8;
-    hkUint64 m_unk1f0;
-    hkUint64 m_unk1f8;
-    hkUint64 m_unk200;
+    hkUint64 m_collisionCacheManager;
+    hkUint64 m_collisionDispatcher;
+    hkUint64 m_collisionQueryDispatcher;
     hkUint64 m_unk208;
-    hkUint64 m_unk210;
+    hkUint64 m_lastFrameContactData_m_allocator;
     hkUint64 m_unk218;
-    hkUint64 m_unk220;
+    hkUint64 m_lastFrameContactData_m_blockStreamPpu;
     hkUint64 m_unk228;
-    hkUint64 m_unk230;
+    hkUint64 m_lastFrameContactData_m_blocks_m_data;
     hkUint64 m_unk238;
     hkUint64 m_unk240;
     hkUint64 m_unk248;
@@ -513,77 +513,77 @@ public:
     hkUint64 m_unk300;
     hkUint64 m_unk308;
     hkUint64 m_unk310;
-    hkUint64 m_unk318;
-    hkUint64 m_unk320;
+    hkUint64 m_contactSolver;
+    hkUint64 m_constraintAtomSolver;
     hkUint64 m_unk328;
     hknpSolverInfo m_solverInfo;
     hkUint64 m_unk470;
-    hkUint64 m_unk478;
+    hkUint64 m_solverVelocities_m_data;
     hkUint64 m_unk480;
-    hkUint64 m_unk488;
+    hkUint64 m_solverSumVelocities_m_data;
     hkUint64 m_unk490;
     hkBool m_deactivationEnabled;
     hknpDeactivationManager* m_deactivationManager;
     hkUint64 m_unk4a8;
-    hkUint64 m_unk4b0;
-    hkUint64 m_unk4b8;
-    hkUint64 m_unk4c0;
-    hkUint64 m_unk4c8;
-    hkUint64 m_unk4d0;
-    hkUint64 m_unk4d8;
-    hkUint64 m_unk4e0;
-    hkUint64 m_unk4e8;
-    hkUint64 m_unk4f0;
-    hkUint64 m_unk4f8;
-    hkUint64 m_unk500;
-    hkUint64 m_unk508;
-    hkUint64 m_unk510;
-    hkUint64 m_unk518;
-    hkUint64 m_unk520;
-    hkUint64 m_unk528;
-    hkUint64 m_unk530;
-    hkUint64 m_unk538;
-    hkUint64 m_unk540;
-    hkUint64 m_unk548;
-    hkUint64 m_unk550;
-    hkUint64 m_unk558;
-    hkUint64 m_unk560;
-    hkUint64 m_unk568;
-    hkUint64 m_unk570;
-    hkUint64 m_unk578;
-    hkUint64 m_unk580;
-    hkUint64 m_unk588;
-    hkUint64 m_unk590;
-    hkUint64 m_unk598;
-    hkUint64 m_unk5a0;
-    hkUint64 m_unk5a8;
+    hkUint64 m_signals_m_worldDestroyed;
+    hkUint64 m_signals_m_worldShifted;
+    hkUint64 m_signals_m_bodyBufferFull;
+    hkUint64 m_signals_m_bodyBufferChanged;
+    hkUint64 m_signals_m_bodyCreated;
+    hkUint64 m_signals_m_bodyAdded;
+    hkUint64 m_signals_m_bodyRemoved;
+    hkUint64 m_signals_m_bodyDestroyed;
+    hkUint64 m_signals_m_motionBufferFull;
+    hkUint64 m_signals_m_motionBufferChanged;
+    hkUint64 m_signals_m_motionCreated;
+    hkUint64 m_signals_m_motionDestroyed;
+    hkUint64 m_signals_m_staticBodyMoved;
+    hkUint64 m_signals_m_bodySwitchStaticDynamic;
+    hkUint64 m_signals_m_bodyAttached;
+    hkUint64 m_signals_m_bodyDetached;
+    hkUint64 m_signals_m_bodyShapeChanged;
+    hkUint64 m_signals_m_bodyChanged;
+    hkUint64 m_signals_m_constraintBufferFull;
+    hkUint64 m_signals_m_constraintBufferChanged;
+    hkUint64 m_signals_m_constraintCreated;
+    hkUint64 m_signals_m_constraintDestroyed;
+    hkUint64 m_signals_m_constraintEnabled;
+    hkUint64 m_signals_m_constraintDisabled;
+    hkUint64 m_signals_m_immediateConstraintAdded;
+    hkUint64 m_signals_m_preCollide;
+    hkUint64 m_signals_m_postCollide;
+    hkUint64 m_signals_m_preSolve;
+    hkUint64 m_signals_m_postSolve;
+    hkUint64 m_commandDispatcher;
+    hkUint64 m_traceDispatcher;
+    hkUint64 m_userData;
     hkUint64 m_unk5b0;
     hkUint64 m_unk5b8;
-    hkUint64 m_unk5c0;
-    hkUint64 m_unk5c8;
+    hkUint64 m_defaultModifierSet;
+    hkUint64 m_materialLibrary;
     hknpMotionPropertiesLibrary* m_motionPropertiesLibrary;
-    hkUint64 m_unk5d8;
-    hkUint64 m_unk5e0;
+    hkUint64 m_qualityLibrary;
+    hkUint64 m_dirtyMaterials_m_storage_m_words_m_data;
     hkUint64 m_unk5e8;
     hkUint64 m_unk5f0;
-    hkUint64 m_unk5f8;
+    hkUint64 m_dirtyQualities_m_storage_m_words_m_data;
     hkUint64 m_unk600;
     hkUint64 m_unk608;
-    hkUint64 m_unk610;
+    hkUint64 m_shapeManager_m_mutableShapeInfos_m_data;
     hkUint64 m_unk618;
-    hkUint64 m_unk620;
+    hkUint64 m_shapeManager_m_freeMutableShapeInfos_m_data;
     hkUint64 m_unk628;
     hkUint64 m_unk630;
-    hkUint64 m_unk638;
-    hkUint64 m_unk640;
-    hkUint64 m_unk648;
-    hkUint64 m_unk650;
+    hkUint64 m_shapeTagCodec;
+    hkUint64 m_nullShapeTagCodec;
+    hkUint64 m_eventDispatcher;
+    hkUint64 m_internalPhysicsCommandDispatcher;
     hkUint64 m_unk658;
-    hkUint64 m_unk660;
-    hkUint64 m_unk668;
+    hkUint64 m_postCollideTask;
+    hkUint64 m_postSolveTask;
     hkUint64 m_unk670;
-    hkUint64 m_unk678;
-    hkUint64 m_unk680;
+    hkUint64 m_simulationContext;
+    hkUint64 m_actionManager;
     hkUint64 m_unk688;
     hknpThreadSafetyCheck m_threadSafetyCheck;
 };
@@ -598,13 +598,13 @@ class hknpSimulationThreadContext
 {
 public:
     hkPadSpu<hknpWorld*> m_world;
-    hkUint64 m_unk008;
+    hkUint64 m_qualities;
     hkUint64 m_unk010;
-    hkUint64 m_unk018;
+    hkUint64 m_materials;
     hkUint64 m_unk020;
-    hkUint64 m_unk028;
-    hkUint64 m_unk030;
-    hkUint64 m_unk038;
+    hkUint64 m_motionProperties;
+    hkUint64 m_modifierManager;
+    hkUint64 m_shapeTagCodec;
     hkUint64 m_unk040;
     hkUint64 m_unk048;
     hkUint64 m_unk050;
@@ -670,9 +670,9 @@ public:
     hkUint64 m_unk230;
     hkUint64 m_unk238;
     hkPadSpu<hknpDeactivationThreadData*> m_deactivationData;
-    hkUint64 m_unk248;
-    hkUint64 m_unk250;
-    hkUint64 m_unk258;
+    hkUint64 m_solverStepInfo;
+    hkUint64 m_deactivationStepInfo;
+    hkUint64 m_cellIdxToGlobalSolverId;
     hkPadSpu<hknpSpaceSplitterData*> m_spaceSplitterData;
 };
 
@@ -721,7 +721,7 @@ void hknpSolverUtil::solveSt(hknpSimulationContext& simulationContext, hknpSimul
     const hknpSolverInfo& solverInfo = world->m_solverInfo;
     hknpModifierManager* solverManager = world->getSolverManager();
     // Q14: the solver table address as its own local (the original computes it once, before the timer)
-    hknpConstraintSolver** solvers = solverManager->m_solvers;
+    hknpConstraintSolver** solvers = solverManager->m_constraintSolvers;
     hkMonitorStream& timerStream = hkMonitorStream::getInstance();
     timerStream.beginList("LtSolverUtil", "Stinit");
 
@@ -788,9 +788,9 @@ void hknpSolverUtil::solveSt(hknpSimulationContext& simulationContext, hknpSimul
     hknpSolverStepInfo lastStepInfo;
     lastStepInfo.m_solverInfo = &solverInfo;
     lastStepInfo.m_spaceSplitter = world->m_spaceSplitter;
-    lastStepInfo.m_cellIdxToGlobalSolverId = 0;
+    lastStepInfo.m_motionGridEntriesStart = 0;
     lastStepInfo.m_solverData = 0;
-    lastStepInfo.m_ready = false;
+    lastStepInfo.m_updateBodiesOnLastSubIntegrationStep = false;
     lastStepInfo.m_intSpaceUtil = &world->m_intSpaceUtil;
     lastStepInfo.m_simulationContext = &simulationContext;
 

@@ -15,11 +15,11 @@ struct MemoryContext {
 class TESFile {
 public:
   char fileState[0x2b0];
-  unsigned short formVersion, formVersionFlags;
-  unsigned currentChunk;
-  unsigned uiChunkSize;
+  unsigned short m_currentform_sFormVersion, m_currentform_sVCVersion;
+  unsigned m_currentchunkID;
+  unsigned m_actualChunkSize;
   unsigned m_filesize;
-  unsigned uiFileOffset;
+  unsigned m_fileoffset;
 };
 class TESForm;
 class TESTopic;
@@ -119,8 +119,8 @@ class TESTopicInfo;
 
 struct DIALOGUE_DATA {
   unsigned char cFlags;
-  unsigned char cType;
-  unsigned short sSubtype;
+  unsigned char type;
+  unsigned short iSubtype;
 };
 struct TopicTypeInfo {
   unsigned char cType;
@@ -134,7 +134,7 @@ public:
   void SetTopicPriority(float afPriority) throw();
   __forceinline void SetJournalIndex(unsigned short asIndex) { uiJournalIndex = asIndex; }
   void *pFullNameVtbl;
-  const char *pFullName;
+  const char *strFullName;
   DIALOGUE_DATA m_Data;
   unsigned uiJournalIndex : 24;
   unsigned uiPriority : 8;
@@ -179,7 +179,7 @@ bool TESTopic::Load(TESFile *pFile) throw() {
   if (TESFile_GetTESForm(pFile) != 0x4e)
     return false;
   if (uiFirstFileOffset == 0)
-    uiFirstFileOffset = pFile->uiFileOffset;
+    uiFirstFileOffset = pFile->m_fileoffset;
   TESForm_LoadForm(this, pFile);
   union {
     unsigned uinumInfos;
@@ -191,9 +191,9 @@ bool TESTopic::Load(TESFile *pFile) throw() {
     switch (chunk) {
     case 'DIDE': {
       MemoryContext context(0x62);
-      MemoryManager::AutoScrapBuffer scrap(pFile->uiChunkSize, 8);
+      MemoryManager::AutoScrapBuffer scrap(pFile->m_actualChunkSize, 8);
       char *buffer = static_cast<char *>(scrap.pPtr);
-      TESFile_GetChunkData_uint(pFile, buffer, pFile->uiChunkSize);
+      TESFile_GetChunkData_uint(pFile, buffer, pFile->m_actualChunkSize);
       SetFormEditorID(buffer);
       break;
     }
@@ -237,10 +237,10 @@ bool TESTopic::Load(TESFile *pFile) throw() {
     case 'MANS': {
       temp.uiID = 0;
       TESFile_GetChunkData_uint(pFile, &temp.uiID, 4);
-      m_Data.sSubtype = TESTopic_GetDialogueSubtypeFrom4CC(temp.uiID);
-      if (m_Data.sSubtype == 0x7d)
-        m_Data.sSubtype = 0;
-      m_Data.cType = pTopicSubtypeData_0_eType[m_Data.sSubtype].cType;
+      m_Data.iSubtype = TESTopic_GetDialogueSubtypeFrom4CC(temp.uiID);
+      if (m_Data.iSubtype == 0x7d)
+        m_Data.iSubtype = 0;
+      m_Data.type = pTopicSubtypeData_0_eType[m_Data.iSubtype].cType;
       break;
     }
     case 'MANQ': {

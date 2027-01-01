@@ -27,11 +27,11 @@ struct Object2;
 struct DebrisInstanceData
 {
     void* m0; // +0x0
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
     uint8_t pad11[0x17];
-    void* m28; // +0x28
+    void* m_owner; // +0x28
 };
 
 struct Object2
@@ -58,7 +58,7 @@ void BSTAlignedHeapArrayAllocatorBase_ctor(void*);
 void* NVFlex_DebrisInstanceData_ctor(DebrisInstanceData* apArg1)
 {
     StackObj20 tmp;
-    apArg1->m8 = 0;
+    apArg1->m_uiRefCount = 0;
     apArg1->m0 = NiRefObject_vftable;
     _InterlockedIncrement((long*)&NiRefObject_ms_uiObjects);
     apArg1->m0 = NVFlex_DebrisInstanceData_vftable;
@@ -68,7 +68,7 @@ void* NVFlex_DebrisInstanceData_ctor(DebrisInstanceData* apArg1)
     tmp.m0 = BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
     tmp.m8 = sub;
     BSTArrayBase_InitialReserve(&sub->m10, &tmp, 0x90 + 0x70, 0x90);
-    apArg1->m28 = 0;
+    apArg1->m_owner = 0;
     return apArg1;
 }
 }   // namespace ns_NVFlex_DebrisInstanceData_ctor
@@ -80,16 +80,16 @@ namespace ns_NVFlex_DebrisInstanceData_QEmpty {
 struct DebrisInstanceData {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+    uint64_t m_array_pBuffer;  // 10
     uint64_t unk18;  // 18
-    uint32_t value;  // 20
+    uint32_t m_array_iSize;  // 20
 
     bool NVFlex_DebrisInstanceData_QEmpty();
 };
 
 bool DebrisInstanceData::NVFlex_DebrisInstanceData_QEmpty()
 {
-    return value == 0;
+    return m_array_iSize == 0;
 }
 }   // namespace ns_NVFlex_DebrisInstanceData_QEmpty
 
@@ -108,8 +108,8 @@ public:
 // src: reasoned (VS2012 std::function layout: small-object space, then the callable at 0x18)
 struct Function
 {
-    uint8_t             space[0x18];
-    FuncImpl* impl; // 0x18
+    uint8_t             _Space[0x18];
+    FuncImpl* _Impl; // 0x18
 };
 
 // src: reasoned
@@ -119,25 +119,25 @@ struct Task
 
     uint8_t unk00[0x10];
     uint8_t argument[0x10]; // 0x10
-    int32_t result;         // 0x20
+    int32_t m_array_iSize;         // 0x20
 };
 
 // Runs the function on the argument and returns the result; the function (passed by value) is destroyed.
 int32_t Task::NVFlex_DebrisInstanceData_Write(Function* function)
 {
-    if (!function->impl)
+    if (!function->_Impl)
         std::_Xbad_function_call();
-    function->impl->_Do_call(argument);
-    int32_t value = result;
-    if (function->impl)
+    function->_Impl->_Do_call(argument);
+    int32_t value = m_array_iSize;
+    if (function->_Impl)
     {
-        function->impl->_Delete_this(function->impl != reinterpret_cast<FuncImpl*>(function));
-        function->impl = NULL;
+        function->_Impl->_Delete_this(function->_Impl != reinterpret_cast<FuncImpl*>(function));
+        function->_Impl = NULL;
     }
-    if (function->impl)
+    if (function->_Impl)
     {
-        function->impl->_Delete_this(function->impl != reinterpret_cast<FuncImpl*>(function));
-        function->impl = NULL;
+        function->_Impl->_Delete_this(function->_Impl != reinterpret_cast<FuncImpl*>(function));
+        function->_Impl = NULL;
     }
     return value;
 }
@@ -367,7 +367,7 @@ struct DebrisArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 struct DebrisInstanceDataOwner : BSGeometry { // src: RTTI
-    DebrisArray available;
+    DebrisArray m_instanceDataPool;
 protected:
     NiPointer<DebrisInstanceData> CreateInstanceData();
 public:
@@ -386,9 +386,9 @@ extern "C" NVFlex::DebrisInstanceData* NVFlex_DebrisInstanceData_ctor(void*);
 NiPointer<NVFlex::DebrisInstanceData> NVFlex::DebrisInstanceDataOwner::CreateInstanceData()
 {
     NiPointer<DebrisInstanceData> instance;
-    if (available.size) {
-        instance = available.Back();
-        available.PopBack();
+    if (m_instanceDataPool.size) {
+        instance = m_instanceDataPool.Back();
+        m_instanceDataPool.PopBack();
     } else {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -425,8 +425,8 @@ struct NiRefObject
 struct DebrisInstanceDataOwner
 {
     uint8_t pad0[0x160];
-    void* data;
-    uint32_t capacity;
+    void* m_instanceDataPool_pBuffer;
+    uint32_t m_instanceDataPool_iAllocSize;
     uint32_t size;
     uint8_t allocator;
 };
@@ -458,7 +458,7 @@ void NVFlex_DebrisInstanceDataOwner_RecycleInstanceData(DebrisInstanceDataOwner*
         uint32_t index = BSTArrayBase_AddUninitialized((void*)(pool + 0x10), &functor, *(uint32_t*)(pool + 8), 8);
         if (index != 0xffffffff)
         {
-            void** slot = (void**)((uint8_t*)owner->data + (uint64_t)index * 8);
+            void** slot = (void**)((uint8_t*)owner->m_instanceDataPool_pBuffer + (uint64_t)index * 8);
             if (slot != 0)
             {
                 *slot = data;
@@ -510,7 +510,7 @@ struct ArrayStorage;
 
 struct AlignedAllocator
 {
-    void* allocation;
+    void* pBuffer;
     size_t capacity;
 };
 
@@ -592,12 +592,12 @@ void BSTArray_dtor_DebrisData(void* array) {
 
 // @f4 0x1428dc820  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_dtor {
-struct Elem { RefBase* obj; };
+struct NiPointer_NVFlex_DebrisInstanceData { RefBase* m_pObject; };
 
-struct ScrapArr {
-    Elem* data;
+struct BSTArray_NiPointer_NVFlex_DebrisInstanceData {
+    NiPointer_NVFlex_DebrisInstanceData* pBuffer;
     uint64_t cap;
-    uint32_t size;
+    uint32_t iSize;
 
     void BSTArrayHeapAllocator_Deallocate();
     void BSTArrayHeapAllocator_dtor();
@@ -607,23 +607,23 @@ struct ScrapArr {
 void BSTArrayBase_dtor(uint32_t* pSize);
 
 // src: reasoned name (clear refcounted scrap array and release allocator)
-void ScrapArr::BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_dtor() {
-    Elem* p = data;
+void BSTArray_NiPointer_NVFlex_DebrisInstanceData::BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_dtor() {
+    NiPointer_NVFlex_DebrisInstanceData* p = pBuffer;
     if (p) {
-        if (size) {
-            size_t i = size;
+        if (iSize) {
+            size_t i = iSize;
             do {
-                if (p->obj) {
-                    p->obj->DecRefCount();
+                if (p->m_pObject) {
+                    p->m_pObject->DecRefCount();
                 }
                 ++p;
                 --i;
             } while (i);
         }
         BSTArrayHeapAllocator_Deallocate();
-        size = 0;
+        iSize = 0;
     }
-    BSTArrayBase_dtor(&size);
+    BSTArrayBase_dtor(&iSize);
     BSTArrayHeapAllocator_dtor();
 }
 }   // namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_dtor
@@ -635,26 +635,26 @@ void ScrapArr::BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocato
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NVFlex_DebrisInstanceDataOwner_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -722,14 +722,14 @@ struct NiRefObject {
     uint32_t m_uiRefCount;
 };
 
-struct Holder {
-    NiRefObject* object;
+struct NiPointer_NVFlex_DebrisInstanceData {
+    NiRefObject* m_pObject;
 };
 
 // Releases the held object, then frees the holder when the low flag bit is set.
-Holder* NiPointer_NVFlex_DebrisInstanceData_scalar_deleting_dtor(Holder* holder, uint32_t flags)
+NiPointer_NVFlex_DebrisInstanceData* NiPointer_NVFlex_DebrisInstanceData_scalar_deleting_dtor(NiPointer_NVFlex_DebrisInstanceData* holder, uint32_t flags)
 {
-    NiRefObject* object = holder->object;
+    NiRefObject* object = holder->m_pObject;
     if (object) {
         if (_InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount)) == 0)
             object->DeleteThis();
@@ -836,32 +836,32 @@ void BSTArray_Clear_DebrisData(void* array, bool releaseStorage) {
 
 // @f4 0x1428dcb20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_Clear {
-struct Elem8 {
-    RefBase* obj;
+struct NiPointer_NVFlex_DebrisInstanceData {
+    RefBase* m_pObject;
 };
 struct Elem16 {
     RefBase* obj;
     uint64_t unk08;
 };
 
-struct ScrapArr {
-    Elem8* data;
+struct BSTArray_NiPointer_NVFlex_DebrisInstanceData {
+    NiPointer_NVFlex_DebrisInstanceData* pBuffer;
     uint64_t cap;
-    uint32_t size;
+    uint32_t iSize;
 
     void BSTArrayHeapAllocator_Deallocate();
     void BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_Clear(bool freeMem);
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
-    Elem8* p = data;
+void BSTArray_NiPointer_NVFlex_DebrisInstanceData::BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
+    NiPointer_NVFlex_DebrisInstanceData* p = pBuffer;
     if (p) {
-        if (size) {
-            size_t i = size;
+        if (iSize) {
+            size_t i = iSize;
             do {
-                if (p->obj) {
-                    p->obj->DecRefCount();
+                if (p->m_pObject) {
+                    p->m_pObject->DecRefCount();
                 }
                 ++p;
                 --i;
@@ -870,7 +870,7 @@ void ScrapArr::BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocato
         if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
-        size = 0;
+        iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_Clear
@@ -929,8 +929,8 @@ public:
         BSTAlignedHeapArrayAllocator* allocator;
     };
 
-    void* data;         // 00
-    uint32_t capacity;  // 08
+    void* pBuffer;         // 00
+    uint32_t iAllocSize;  // 08
 };
 
 // A BSTArray on 16-byte aligned heap blocks, seen as its allocator and base parts.
@@ -955,22 +955,22 @@ class Ref {
 public:
     virtual void Unk00();
     virtual void DeleteThis();  // slot 1
-    volatile long refCount;     // 08
+    volatile long m_uiRefCount;     // 08
 };
 struct Stack {
-    Ref** items;  // 00
+    Ref** pBuffer;  // 00
     char pad08[8];
-    uint32_t count;         // 10
+    uint32_t iSize;         // 10
 };
 
 // Pops the top reference, releasing it.
 void BSTArray_RemoveLast_NVFlex(Stack* stack)
 {
-    Ref* top = stack->items[stack->count - 1];
-    if (top && _InterlockedDecrement(&top->refCount) == 0) {
+    Ref* top = stack->pBuffer[stack->iSize - 1];
+    if (top && _InterlockedDecrement(&top->m_uiRefCount) == 0) {
         top->DeleteThis();
     }
-    --stack->count;
+    --stack->iSize;
 }
 
 // @f4 0x142b502b0  bsshader/DebrisInstanceData.cpp:95

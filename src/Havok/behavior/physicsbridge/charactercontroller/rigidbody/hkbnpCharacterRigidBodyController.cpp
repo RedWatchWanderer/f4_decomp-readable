@@ -167,7 +167,7 @@ bool hkbnpCharacterRigidBodyController::isIntegratedWithPhysics() const
 namespace ns_hkbnpCharacterRigidBodyController_getPosition {
 
 
-struct hknpBodyId { int m_serialAndIndex; };
+struct hknpBodyId { int m_value; };
 
 struct ReadAccessGuard
 {
@@ -179,7 +179,7 @@ struct ReadAccessGuard
 struct hknpBody
 {
     char pad00[0x30];
-    hkVector4f m_position;      // 0x30
+    hkVector4f m_transform_m_translation;      // 0x30
     char pad40[0x50];
 };
 
@@ -194,7 +194,7 @@ public:
     const hknpBody& getBody(hknpBodyId id) const
     {
         ReadAccessGuard guard(const_cast<hknpThreadSafetyCheck&>(m_check));
-        return m_bodies[id.m_serialAndIndex];
+        return m_bodies[id.m_value];
     }
 };
 
@@ -235,7 +235,7 @@ public:
 void hkbnpCharacterRigidBodyController::getPosition(hkVector4f& positionOut) const
 {
     const hknpBody& body = m_characterRigidBody->m_world->getBody(m_characterRigidBody->m_bodyId);
-    positionOut = body.m_position;
+    positionOut = body.m_transform_m_translation;
 }
 }   // namespace ns_hkbnpCharacterRigidBodyController_getPosition
 
@@ -270,7 +270,7 @@ struct hkVector4f;
 struct hkbnpCharacterRigidBodyController
 {
     int8_t pad0[0x50];
-    hknpCharacterRigidBody* m50; // +0x50
+    hknpCharacterRigidBody* m_characterRigidBody; // +0x50
 };
 
 struct hknpCharacterRigidBody
@@ -278,18 +278,18 @@ struct hknpCharacterRigidBody
     uint8_t pad0[0x10];
     int m_bodyId; // +0x10
     uint8_t pad14[0xc];
-    hknpWorld* m20; // +0x20
+    hknpWorld* m_world; // +0x20
 };
 
 class hknpMotion;
 struct hknpWorld
 {
     char pad0[0x20];
-    void* __restrict m20; // +0x20
+    void* __restrict m_bodyManager_m_bodies_m_data; // +0x20
     bool pad28[0xb8];
     hknpMotion* m_motionManager_m_motions_m_data; // +0xe0
     uint8_t pade8[0x5a8];
-    unsigned char m690; // +0x690
+    unsigned char m_threadSafetyCheck[0x38]; // +0x690
 };
 
 struct Object4
@@ -306,7 +306,7 @@ struct Object5
 
 struct hkVector4f
 {
-    __m128 m0; // +0x0
+    __m128 m_quad; // +0x0
 };
 
 
@@ -316,24 +316,24 @@ void hknpThreadSafetyCheck_releaseReadAccess(void*);
 __m128 hkbnpCharacterRigidBodyController_getLinearVelocity(const hkbnpCharacterRigidBodyController* apArg1, hkVector4f& linearVelocityOut)
 {
     hknpWorld* value2;
-    value2 = apArg1->m50->m20;
+    value2 = apArg1->m_characterRigidBody->m_world;
     hknpCharacterRigidBody* value;
-    value = (&apArg1->m50)[0];
-    auto t2 = apArg1->m50->m_bodyId;
-    hknpThreadSafetyCheck_acquireReadAccess(&apArg1->m50->m20->m690);
+    value = (&apArg1->m_characterRigidBody)[0];
+    auto t2 = apArg1->m_characterRigidBody->m_bodyId;
+    hknpThreadSafetyCheck_acquireReadAccess(apArg1->m_characterRigidBody->m_world->m_threadSafetyCheck);
     __int64 value3;
     value3 = (__int64)t2;
     Object4* value4;
-    auto t3 = (uint8_t*)value2->m20;
+    auto t3 = (uint8_t*)value2->m_bodyManager_m_bodies_m_data;
     value4 = (Object4*)(t3 + (144 * value3));
-    hknpThreadSafetyCheck_releaseReadAccess(&value2->m690);
-    hknpWorld* value5 = (&value->m20)[0];
+    hknpThreadSafetyCheck_releaseReadAccess(value2->m_threadSafetyCheck);
+    hknpWorld* value5 = (&value->m_world)[0];
     auto t1 = value4->m68;
-    hknpThreadSafetyCheck_acquireReadAccess(&value->m20->m690);
+    hknpThreadSafetyCheck_acquireReadAccess(value->m_world->m_threadSafetyCheck);
     Object5* value7 = (Object5*)(((uint8_t*)value5->m_motionManager_m_motions_m_data) + (((__int64)t1) << 7));
-    hknpThreadSafetyCheck_releaseReadAccess(&value5->m690);
+    hknpThreadSafetyCheck_releaseReadAccess(value5->m_threadSafetyCheck);
     __m128 hoist0 = value7->m40;
-    (&linearVelocityOut.m0)[0] = hoist0;
+    (&linearVelocityOut.m_quad)[0] = hoist0;
     return hoist0;
 }
 }   // namespace ns_hkbnpCharacterRigidBodyController_getLinearVelocity
@@ -342,10 +342,10 @@ __m128 hkbnpCharacterRigidBodyController_getLinearVelocity(const hkbnpCharacterR
 
 struct SubObject0600
 {
-    uint8_t unk00;
-    uint8_t enabled;
+    uint8_t m_isSurfaceDynamic;
+    uint8_t m_supportedState;
     uint16_t unk02;
-    uint32_t unk04;
+    uint32_t m_surfaceDistanceExcess;
     uint64_t unk08;
 };
 
@@ -371,26 +371,26 @@ struct Context0600
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_physicsInterface;
     uint64_t unk18;
     SubObject0600 sub20;
-    __m128 vector30;
+    __m128 m_groundInfo_m_surfaceNormal;
     uint64_t unk40;
     uint64_t unk48;
-    VirtualTarget0600* target50;
+    VirtualTarget0600* m_characterRigidBody;
 };
 
 bool hkbnpCharacterRigidBodyController_checkSupport(Context0600* context, uint32_t unused, float scale, __m128* output)
 {
-    VirtualTarget0600* target = context->target50;
+    VirtualTarget0600* target = context->m_characterRigidBody;
     Params0600 params;
     params.scale = scale;
     params.invScale = 1.0f / scale;
     target->checkSupport(&params, &context->sub20);
 
-    bool enabled = context->sub20.enabled != 0;
+    bool enabled = context->sub20.m_supportedState != 0;
     if (enabled)
-        *output = context->vector30;
+        *output = context->m_groundInfo_m_surfaceNormal;
     return enabled;
 }
 
@@ -421,48 +421,48 @@ hknpWorld* hkbnpCharacterRigidBodyController_getWorld(const hkbnpCharacterRigidB
 
 // @f4 0x1419c0700  Havok/behavior/physicsbridge/charactercontroller/rigidbody/hkbnpCharacterRigidBodyController.cpp:97
 namespace ns_hkbnpCharacterRigidBodyController_getBodyId {
-struct Object;
-struct Object2;
-struct Object3;
+struct hkbnpCharacterRigidBodyController;
+struct hknpCharacterRigidBody;
+struct hknpBodyId;
 
-struct Object
+struct hkbnpCharacterRigidBodyController
 {
     uint8_t pad0[0x50];
-    Object2* m50; // +0x50
+    hknpCharacterRigidBody* m_characterRigidBody; // +0x50
 };
 
-struct Object2
+struct hknpCharacterRigidBody
 {
     uint8_t pad0[0x10];
-    int m10; // +0x10
+    int m_bodyId; // +0x10
 };
 
-struct Object3
+struct hknpBodyId
 {
-    int m0; // +0x0
+    int m_value; // +0x0
 };
 
 
-void* hkbnpCharacterRigidBodyController_getBodyId(Object* apArg1, Object3* apArg2)
+void* hkbnpCharacterRigidBodyController_getBodyId(hkbnpCharacterRigidBodyController* apArg1, hknpBodyId* apArg2)
 {
-    apArg2->m0 = apArg1->m50->m10;
+    apArg2->m_value = apArg1->m_characterRigidBody->m_bodyId;
     return apArg2;
 }
 }   // namespace ns_hkbnpCharacterRigidBodyController_getBodyId
 
 // @f4 0x1419c0710  Havok/common/base/types/hkrefptr.inl:11
 namespace ns_hkRefPtr_hknpCharacterRigidBody_ctor {
-struct Object;
+struct hkRefPtr_hknpCharacterRigidBody;
 
-struct Object
+struct hkRefPtr_hknpCharacterRigidBody
 {
-    void* m0; // +0x0
+    void* m_pntr; // +0x0
 };
 
 
-Object* hkRefPtr_hknpCharacterRigidBody_ctor(Object* apArg1)
+hkRefPtr_hknpCharacterRigidBody* hkRefPtr_hknpCharacterRigidBody_ctor(hkRefPtr_hknpCharacterRigidBody* apArg1)
 {
-    apArg1->m0 = 0;
+    apArg1->m_pntr = 0;
     return apArg1;
 }
 }   // namespace ns_hkRefPtr_hknpCharacterRigidBody_ctor
@@ -710,8 +710,8 @@ namespace ns_hknpCharacterRigidBody_getLinearVelocity {
 
 struct hknpBodyId
 {
-	int m_serialAndIndex;   // 00
-	int value() const { return m_serialAndIndex; }
+	int m_value;   // 00
+	int value() const { return m_value; }
 };
 
 struct hknpMotionId
@@ -793,7 +793,7 @@ struct hknpCharacterRigidBody
     uint8_t pad0[0x10];
     int m_bodyId; // +0x10
     uint8_t pad14[0xc];
-    hknpWorld* m20; // +0x20
+    hknpWorld* m_world; // +0x20
     void* getPosition();
 };
 
@@ -801,9 +801,9 @@ class hknpBody;
 struct hknpWorld
 {
     uint8_t pad0[0x20];
-    hknpBody* m20; // +0x20
+    hknpBody* m_bodyManager_m_bodies_m_data; // +0x20
     uint8_t pad28[0x668];
-    unsigned char m690; // +0x690
+    unsigned char m_threadSafetyCheck[0x38]; // +0x690
 };
 
 struct Object3
@@ -817,11 +817,11 @@ void hknpThreadSafetyCheck_releaseReadAccess(void*);
 
 void* hknpCharacterRigidBody::getPosition()
 {
-    hknpWorld* value = m20;
+    hknpWorld* value = m_world;
     __int64 value2 = (__int64)m_bodyId;
-    hknpThreadSafetyCheck_acquireReadAccess(&m20->m690);
-    Object3* value3 = (Object3*)((uint8_t*)value->m20 + (value2 * 144));
-    hknpThreadSafetyCheck_releaseReadAccess(&value->m690);
+    hknpThreadSafetyCheck_acquireReadAccess(m_world->m_threadSafetyCheck);
+    Object3* value3 = (Object3*)((uint8_t*)value->m_bodyManager_m_bodies_m_data + (value2 * 144));
+    hknpThreadSafetyCheck_releaseReadAccess(value->m_threadSafetyCheck);
     return &value3->m30;
 }
 }   // namespace ns_hknpCharacterRigidBody_getPosition

@@ -74,7 +74,7 @@ struct SpellListData;
 struct TESSpellList
 {
     const void* dispatch;
-    SpellListData* data;
+    SpellListData* pSpellData;
 };
 
 
@@ -90,14 +90,14 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned
 void TESSpellList_dtor(TESSpellList* list)
 {
     list->dispatch = &TESSpellList_vftable;
-    SpellListData* data = list->data;
+    SpellListData* data = list->pSpellData;
     if (data)
     {
         TESSpellList_SpellData_dtor(data);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, data, false);
-        list->data = 0;
+        list->pSpellData = 0;
     }
     list->dispatch = &BaseFormComponent_vftable;
 }
@@ -222,12 +222,12 @@ class TESSpellList : public BaseFormComponent
 public:
 	struct SpellData
 	{
-		SpellItem** pSpells;
-		TESLevSpell** pLevSpells;
-		TESShout** pShouts;
-		uint32_t iNumSpells;
-		uint32_t iNumLevSpells;
-		uint32_t iNumShouts;
+		SpellItem** pSpellsA;
+		TESLevSpell** pLevSpellsA;
+		TESShout** pShoutsA;
+		uint32_t uiNumSpells;
+		uint32_t uiNumLevSpells;
+		uint32_t uiNumShouts;
 	};
 
 	void RemoveSpell(SpellItem* apSpell, bool abMaintainOrder);
@@ -240,22 +240,22 @@ void TESSpellList::RemoveSpell(SpellItem* apSpell, bool abMaintainOrder)
 {
 	if (pSpellData)
 	{
-		for (uint32_t i = 0; i < pSpellData->iNumSpells; ++i)
+		for (uint32_t i = 0; i < pSpellData->uiNumSpells; ++i)
 		{
-			if (pSpellData->pSpells[i] == apSpell)
+			if (pSpellData->pSpellsA[i] == apSpell)
 			{
 				if (abMaintainOrder)
 				{
-					for (uint32_t j = i; j < pSpellData->iNumSpells - 1; ++j)
+					for (uint32_t j = i; j < pSpellData->uiNumSpells - 1; ++j)
 					{
-						pSpellData->pSpells[j] = pSpellData->pSpells[j + 1];
+						pSpellData->pSpellsA[j] = pSpellData->pSpellsA[j + 1];
 					}
 				}
 				else
 				{
-					pSpellData->pSpells[i] = pSpellData->pSpells[pSpellData->iNumSpells - 1];
+					pSpellData->pSpellsA[i] = pSpellData->pSpellsA[pSpellData->uiNumSpells - 1];
 				}
-				i = pSpellData->iNumSpells--;
+				i = pSpellData->uiNumSpells--;
 			}
 		}
 	}
@@ -271,12 +271,12 @@ class TESLevSpell;
 
 struct SpellData
 {
-    void** pSpellItems;
-    TESLevSpell** pLevSpells;
-    void** pShouts;
-    uint32_t uiSpellItemCount;
-    uint32_t uiLevSpellCount;
-    uint32_t uiShoutCount;
+    void** pSpellsA;
+    TESLevSpell** pLevSpellsA;
+    void** pShoutsA;
+    uint32_t uiNumSpells;
+    uint32_t uiNumLevSpells;
+    uint32_t uiNumShouts;
     uint32_t unk24;
 };
 
@@ -294,24 +294,24 @@ void TESSpellList::RemoveSpell(TESLevSpell* apSpell, bool abMaintainOrder)
     if (!pSpellData)
         return;
 
-    for (uint32_t i = 0; i < pSpellData->uiLevSpellCount; ++i)
+    for (uint32_t i = 0; i < pSpellData->uiNumLevSpells; ++i)
     {
-        if (pSpellData->pLevSpells[i] == apSpell)
+        if (pSpellData->pLevSpellsA[i] == apSpell)
         {
-            TESLevSpell** pSlot = &pSpellData->pLevSpells[i];
+            TESLevSpell** pSlot = &pSpellData->pLevSpellsA[i];
             if (abMaintainOrder)
             {
-                for (uint32_t j = i; j < pSpellData->uiLevSpellCount - 1; ++j)
+                for (uint32_t j = i; j < pSpellData->uiNumLevSpells - 1; ++j)
                 {
                     i = j + 1;
-                    pSpellData->pLevSpells[j] = pSpellData->pLevSpells[i];
+                    pSpellData->pLevSpellsA[j] = pSpellData->pLevSpellsA[i];
                 }
             }
             else
             {
-                *pSlot = pSpellData->pLevSpells[pSpellData->uiLevSpellCount - 1];
+                *pSlot = pSpellData->pLevSpellsA[pSpellData->uiNumLevSpells - 1];
             }
-            i = pSpellData->uiLevSpellCount--;
+            i = pSpellData->uiNumLevSpells--;
         }
     }
 }
@@ -329,12 +329,12 @@ class LocalTESShout;
 // TESSpellList::SpellData
 struct SpellData
 {
-    void** pSpellItems;                  // 0x00
+    void** pSpellsA;                  // 0x00
     void** pLevSpellsA;                   // 0x08
     LocalTESShout** pShoutsA;        // 0x10
-    uint32_t uiSpellItemCount;           // 0x18
-    uint32_t uiLevSpellCount;            // 0x1C
-    uint32_t uiShoutCount;               // 0x20
+    uint32_t uiNumSpells;           // 0x18
+    uint32_t uiNumLevSpells;            // 0x1C
+    uint32_t uiNumShouts;               // 0x20
     uint32_t unk24;                      // 0x24
 };
 
@@ -352,21 +352,21 @@ void TESSpellList::TESSpellList_RemoveSpell_TESShout(LocalTESShout* apSpell, boo
     if (!pSpellData)
         return;
 
-    for (uint32_t i = 0; i < pSpellData->uiShoutCount; ++i)
+    for (uint32_t i = 0; i < pSpellData->uiNumShouts; ++i)
     {
         if (pSpellData->pShoutsA[i] == apSpell)
         {
             if (abMaintainOrder)
             {
-                for (uint32_t j = i; j < pSpellData->uiShoutCount - 1; ++j)
+                for (uint32_t j = i; j < pSpellData->uiNumShouts - 1; ++j)
                     pSpellData->pShoutsA[j] = pSpellData->pShoutsA[j + 1];
             }
             else
             {
-                pSpellData->pShoutsA[i] = pSpellData->pShoutsA[pSpellData->uiShoutCount - 1];
+                pSpellData->pShoutsA[i] = pSpellData->pShoutsA[pSpellData->uiNumShouts - 1];
             }
 
-            i = pSpellData->uiShoutCount--;
+            i = pSpellData->uiNumShouts--;
         }
     }
 }
@@ -453,17 +453,17 @@ public:
     struct SpellData
     {
         // src: reasoned name
-        SpellItem** pSpells;        // 00
+        SpellItem** pSpellsA;        // 00
         // src: reasoned name
-        TESLevSpell** pLevSpells;   // 08
+        TESLevSpell** pLevSpellsA;   // 08
         // src: reasoned name
-        TESShout** pShouts;         // 10
+        TESShout** pShoutsA;         // 10
         // src: reasoned name
-        uint32_t iNumSpells;        // 18
+        uint32_t uiNumSpells;        // 18
         // src: reasoned name
-        uint32_t iNumLevSpells;     // 1c
+        uint32_t uiNumLevSpells;     // 1c
         // src: reasoned name
-        uint32_t iNumShouts;        // 20
+        uint32_t uiNumShouts;        // 20
     };
 
     void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
@@ -476,18 +476,18 @@ void TESSpellList::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     if (!apSaveGameBuffer->GetChangeFlag(4))
         return;
-    uint32_t count = pSpellData ? pSpellData->iNumSpells : 0;
+    uint32_t count = pSpellData ? pSpellData->uiNumSpells : 0;
     apSaveGameBuffer->SaveVariableSizedValue(count);
     for (uint32_t i = 0; i < count; ++i)
-        apSaveGameBuffer->SaveFormID(pSpellData->pSpells[i], 0);
-    count = pSpellData ? pSpellData->iNumLevSpells : 0;
+        apSaveGameBuffer->SaveFormID(pSpellData->pSpellsA[i], 0);
+    count = pSpellData ? pSpellData->uiNumLevSpells : 0;
     apSaveGameBuffer->SaveVariableSizedValue(count);
     for (uint32_t i = 0; i < count; ++i)
-        apSaveGameBuffer->SaveFormID(pSpellData->pLevSpells[i], 0);
-    count = pSpellData ? pSpellData->iNumShouts : 0;
+        apSaveGameBuffer->SaveFormID(pSpellData->pLevSpellsA[i], 0);
+    count = pSpellData ? pSpellData->uiNumShouts : 0;
     apSaveGameBuffer->SaveVariableSizedValue(count);
     for (uint32_t i = 0; i < count; ++i)
-        apSaveGameBuffer->SaveFormID(pSpellData->pShouts[i], 0);
+        apSaveGameBuffer->SaveFormID(pSpellData->pShoutsA[i], 0);
 }
 }   // namespace ns_TESSpellList_SaveGame
 
@@ -1022,23 +1022,23 @@ void TESShoutPtrArrayScrap::BSScrapArray_TESShout_dtor()
 
 // @f4 0x140168a90  bscore/BSTArray.inl:155
 namespace ns_BSTArray_SpellItem_BSScrapArrayAllocator_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_SpellItem_ptr_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_SpellItem_BSScrapArrayAllocator_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_SpellItem_ptr_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_SpellItem_BSScrapArrayAllocator_dtor()
+void BSTArray_SpellItem_ptr_BSScrapArrayAllocator::BSTArray_SpellItem_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -1048,23 +1048,23 @@ void AllocatorArray::BSTArray_SpellItem_BSScrapArrayAllocator_dtor()
 
 // @f4 0x140168ac0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESLevSpell_BSScrapArrayAllocator_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_TESLevSpell_ptr_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_TESLevSpell_BSScrapArrayAllocator_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_TESLevSpell_ptr_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_TESLevSpell_BSScrapArrayAllocator_dtor()
+void BSTArray_TESLevSpell_ptr_BSScrapArrayAllocator::BSTArray_TESLevSpell_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -1074,23 +1074,23 @@ void AllocatorArray::BSTArray_TESLevSpell_BSScrapArrayAllocator_dtor()
 
 // @f4 0x140168af0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESShout_BSScrapArrayAllocator_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_TESShout_ptr_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_TESShout_BSScrapArrayAllocator_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_TESShout_ptr_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_TESShout_BSScrapArrayAllocator_dtor()
+void BSTArray_TESShout_ptr_BSScrapArrayAllocator::BSTArray_TESShout_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }

@@ -70,13 +70,13 @@ struct PartnerArray;  // src: reasoned
 extern "C" bool CombatTacticalUtilities_FindPartner(Actor* arActor, float range, uint32_t flags, PartnerArray* arPartnerArray);
 
 // Packed movement request: the high word carries the search range, bits 32/33 the partner options.
-struct CombatRequestFlags
+struct CombatFlagsT_int64
 {
     int64_t Flags;
 };
 
 // CombatSharedPath::FindPartner  // src: PDB 1.10.155
-extern "C" bool CombatSharedPath_FindPartner(Actor& arActor, CombatRequestFlags aParameters, PartnerArray* arPartnerArray)
+extern "C" bool CombatSharedPath_FindPartner(Actor& arActor, CombatFlagsT_int64 aParameters, PartnerArray* arPartnerArray)
 {
     const float fpartnerSearchDistance = static_cast<float>(static_cast<unsigned int>((aParameters.Flags >> 48) & 0xFFFF));
     const uint32_t lowOption = static_cast<uint32_t>((static_cast<uint64_t>(aParameters.Flags) >> 32) & 1) * 2;
@@ -91,7 +91,7 @@ namespace ns_CombatSharedPath_CreatePartnerPath {
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class RefCount> class BSTSmartPointer {
 public:
-    T *pObject;
+    T *pPtr;
 };
 
 class BSPathingLocation {
@@ -119,7 +119,7 @@ struct BSPathingActorAttributes {
 class BSPathingRequest {
 public:
     virtual ~BSPathingRequest();
-    long refCount;
+    long uiRefCount;
     char pad0c[4];
     BSPathingStart Start;
     char padGoal[0xc0 - 0x48];
@@ -135,7 +135,7 @@ public:
     char pad140[0x10];
     float fSearchDistance;
     char pad154[4];
-    const CombatPathingSearchArea *pSearchArea;
+    const CombatPathingSearchArea *spSearchArea;
     void AddSearchArea(const CombatPathingSearchArea *apSearchArea, unsigned short ausSearchAreaID);
 };
 
@@ -156,7 +156,7 @@ class CombatPath {
 public:
     virtual ~CombatPath();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
     virtual void GetObjectType();
     virtual void SaveGame();
     virtual void LoadGame();
@@ -181,8 +181,8 @@ public:
     CombatFlagsT(const F &arFlags) : Flags(arFlags.iFlags) {}
     T Flags;
 };
-struct CombatPathFlag {
-    CombatPathFlag(__int64 aiFlags) : iFlags(aiFlags) {}
+struct CombatFlagsT_int64 {
+    CombatFlagsT_int64(__int64 aiFlags) : iFlags(aiFlags) {}
     __int64 iFlags;
 };
 
@@ -209,7 +209,7 @@ CombatPath *CombatSharedPath::CreatePartnerPath(const Actor &arActor, Actor &arP
                                                 const CombatPathingRequest &arRequest,
                                                 const BSPathingLocation &arStart,
                                                 const BSPathingLocation &arDestination, float afSearchDistance) {
-    CombatPath *ppath = CombatPathUtilities::CreatePath(&arPartner, arDestination, -1.0f, CombatPathFlag(0x400415));
+    CombatPath *ppath = CombatPathUtilities::CreatePath(&arPartner, arDestination, -1.0f, CombatFlagsT_int64(0x400415));
     AssignLocation(ppath->GetRequest()->Start.Location, arStart);
     float fRadius = arRequest.ActorAttributes.fRadius;
     float fPathRadius = ppath->GetRequest()->ActorAttributes.fRadius;
@@ -218,7 +218,7 @@ CombatPath *CombatSharedPath::CreatePartnerPath(const Actor &arActor, Actor &arP
     ppath->GetRequest()->SetActorAvoidanceParametersIgnoreOneActor(uiActorID);
     ppath->GetRequest()->SetActorLockData(arRequest.ActorAttributes.spLockData);
     ppath->GetRequest()->fSearchDistance = afSearchDistance;
-    const CombatPathingSearchArea *pSearchArea = arRequest.pSearchArea;
+    const CombatPathingSearchArea *pSearchArea = arRequest.spSearchArea;
     unsigned short usShapeID = CombatArea::GetShapeID();
     ppath->GetRequest()->AddSearchArea(pSearchArea, usShapeID);
     return ppath;
@@ -507,7 +507,7 @@ struct NiRefObject {
 };
 
 struct LocalReference {
-    uint64_t field00; uint64_t DeleteThis; uint64_t unk10; uint64_t unk18;
+    uint64_t field00; uint64_t SourceFiles; uint64_t unk10; uint64_t unk18;
     NiRefObject handleRef;
 };
 
@@ -515,8 +515,8 @@ struct Filter {
     Params* params;
 };
 
-struct __declspec(align(16)) ReferenceHolder {
-    LocalReference* pointer;
+struct __declspec(align(16)) CombatHandlePtr_Actor {
+    LocalReference* spObject;
 };
 
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t* handle, LocalReference** reference);
@@ -539,11 +539,11 @@ int CombatSharedPath_lambda_7592e58a_operator_call(Filter* self, const layout::B
 {
     uint32_t isOutside = 0;
     uint32_t target = ahPartner->iBits;
-    ReferenceHolder sppartner;
-    sppartner.pointer = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&target, &sppartner.pointer);
+    CombatHandlePtr_Actor sppartner;
+    sppartner.spObject = 0;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&target, &sppartner.spObject);
 
-    LocalReference* reference = sppartner.pointer;
+    LocalReference* reference = sppartner.spObject;
     if (!reference || IsBeyondRadius(self, reference))
         isOutside = 1;
     *arbRemove = (uint8_t)isOutside;
@@ -573,7 +573,7 @@ struct NiRefObject {
 };
 
 struct ReferenceCopy {
-    uint64_t field00; uint64_t DeleteThis; uint64_t unk10; uint64_t unk18;
+    uint64_t field00; uint64_t SourceFiles; uint64_t unk10; uint64_t unk18;
     NiRefObject handleRef;
 };
 
@@ -588,8 +588,8 @@ struct Filter {
     Params* params;
 };
 
-struct __declspec(align(16)) ReferenceHolder {
-    ReferenceCopy* pointer;
+struct __declspec(align(16)) CombatHandlePtr_Actor {
+    ReferenceCopy* spObject;
 };
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t*,LocalReference**);
 float CombatUtilities_CalculateDistanceSquared_NiPoint3(LocalReference*,const void*);
@@ -611,11 +611,11 @@ int CombatSharedPath_lambda_01ec114c_operator_call(Filter* self, const layout::B
 {
     uint32_t isOutside = 0;
     uint32_t target = ahPartner->iBits;
-    ReferenceHolder sppartner;
-    sppartner.pointer = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&target, (LocalReference**)((Reference**)&sppartner.pointer));
+    CombatHandlePtr_Actor sppartner;
+    sppartner.spObject = 0;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&target, (LocalReference**)((Reference**)&sppartner.spObject));
 
-    ReferenceCopy* reference = sppartner.pointer;
+    ReferenceCopy* reference = sppartner.spObject;
     if (!reference || IsBeyondRadius(self, reference))
         isOutside = 1;
     *arbRemove = (uint8_t)isOutside;

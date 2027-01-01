@@ -9,9 +9,9 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 struct Closure
 {
-    void* first;
-    void* second;
-    void* third;
+    void* eresult;
+    void* arEmailAddressOut;
+    void* arCountryCodeOut;
 };
 
 struct Implementation
@@ -23,8 +23,8 @@ struct Implementation
 
 struct Callback
 {
-    void* space[3];
-    Implementation* implementation;
+    void* _Space[3];
+    Implementation* _Impl;
 };
 
 inline void* operator new(size_t size)
@@ -40,5 +40,5 @@ void std_Func_class_Reset_lambda_fb41d256(Callback* callback, Closure& _Val)
     Implementation* object = std::allocator<Implementation>().allocate(1);
     object->vtable = &std_Func_impl_vftable_lambda_fb41d256;
     object->closure = _Val;
-    callback->implementation = object;
+    callback->_Impl = object;
 }

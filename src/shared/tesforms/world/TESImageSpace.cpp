@@ -56,10 +56,10 @@ struct ImageSpaceDepthOfField
 
 struct ImageSpaceBaseData
 {
-    ImageSpaceHDR hdr;
-    ImageSpaceCinematic cinematic;
-    ImageSpaceTint tint;
-    ImageSpaceDepthOfField dof;
+    ImageSpaceHDR fHDRDataA;
+    ImageSpaceCinematic fCinematicDataA;
+    ImageSpaceTint fTintDataA;
+    ImageSpaceDepthOfField fDOFDataA;
 };
 
 class NiTexture;
@@ -70,7 +70,7 @@ struct TESImageSpace
     uint8_t cFormType;
     uint8_t pad1b[0x05];
     ImageSpaceBaseData Data;   // 20
-    uint8_t lutTexture[0x10];            // 78 TESTexture
+    uint8_t LutTexture[0x10];            // 78 TESTexture
     NiTexture* spLutTexture;                  // 88 NiPointer<NiTexture>
 };
 
@@ -79,31 +79,31 @@ TESImageSpace* TESImageSpace_ctor(TESImageSpace* self)
     TESForm_ctor(self);
     self->vtable = TESImageSpace_vftable;
     ImageSpaceBaseData_ctor(&self->Data);
-    TESTexture_ctor(self->lutTexture);
+    TESTexture_ctor(self->LutTexture);
     self->spLutTexture = 0;
     self->cFormType = 0x5c;
-    NiColor* tintColor = &self->Data.tint.color;
+    NiColor* tintColor = &self->Data.fTintDataA.color;
     tintColor->r = 0.0f;
     tintColor->g = 0.0f;
     tintColor->b = 0.0f;
-    self->Data.hdr.eyeAdaptSpeed = 3.0f;
-    self->Data.hdr.bloomBlurRadius = 7.0f;
-    self->Data.hdr.bloomThreshold = 0.6f;
-    self->Data.hdr.bloomScale = 0.5f;
-    self->Data.hdr.receiveBloomThreshold = 0.15f;
-    self->Data.hdr.white = 0.15f;
-    self->Data.hdr.skyScale = 1.5f;
-    self->Data.hdr.sunlightScale = 1.8f;
-    self->Data.hdr.eyeAdaptStrength = 3.0f;
-    self->Data.cinematic.saturation = 0.9f;
-    self->Data.cinematic.brightness = 1.5f;
-    self->Data.cinematic.contrast = 1.1f;
-    self->Data.tint.amount = 0.0f;
-    self->Data.dof.strength = 0.0f;
-    self->Data.dof.distance = 0.0f;
-    self->Data.dof.range = 0.0f;
-    self->Data.dof.vignetteStrength = 0.0f;
-    self->Data.dof.mode = 0;
+    self->Data.fHDRDataA.eyeAdaptSpeed = 3.0f;
+    self->Data.fHDRDataA.bloomBlurRadius = 7.0f;
+    self->Data.fHDRDataA.bloomThreshold = 0.6f;
+    self->Data.fHDRDataA.bloomScale = 0.5f;
+    self->Data.fHDRDataA.receiveBloomThreshold = 0.15f;
+    self->Data.fHDRDataA.white = 0.15f;
+    self->Data.fHDRDataA.skyScale = 1.5f;
+    self->Data.fHDRDataA.sunlightScale = 1.8f;
+    self->Data.fHDRDataA.eyeAdaptStrength = 3.0f;
+    self->Data.fCinematicDataA.saturation = 0.9f;
+    self->Data.fCinematicDataA.brightness = 1.5f;
+    self->Data.fCinematicDataA.contrast = 1.1f;
+    self->Data.fTintDataA.amount = 0.0f;
+    self->Data.fDOFDataA.strength = 0.0f;
+    self->Data.fDOFDataA.distance = 0.0f;
+    self->Data.fDOFDataA.range = 0.0f;
+    self->Data.fDOFDataA.vignetteStrength = 0.0f;
+    self->Data.fDOFDataA.mode = 0;
     return self;
 }
 }   // namespace ns_TESImageSpace_ctor
@@ -358,7 +358,7 @@ extern "C" void* TESImageSpace_GetImagespaceLUTTexture(void* self, void* out);
 extern "C" void BSFixedString_operator_assign_2(void* self, void* p);
 extern "C" void BSFixedString_dtor(void* out);
 
-struct Local { void* a; };
+struct Local { void* pData; };
 
 struct Self {
     void* f00; void* f08; void* f10; void* f18; float f20;
@@ -550,13 +550,13 @@ ENUM_FORM_ID GetTESImageSpaceFactoryFormID(const IFormFactory*)
 
 // @f4 0x14039a000  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESImageSpace_92_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_TESImageSpace_92 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_TESImageSpace_92_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_TESImageSpace_92_GetFormName(ConcreteFormFactory_TESImageSpace_92* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_TESImageSpace_92_GetFormName
 
@@ -574,13 +574,13 @@ OBJECT_CATEGORY_TYPE GetTESImageSpaceFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x14039a020  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESImageSpace_92_59_6_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_TESImageSpace_92_59_6 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_TESImageSpace_92_59_6_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_TESImageSpace_92_59_6_GetObjectName(ConcreteObjectFormFactory_TESImageSpace_92_59_6* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESImageSpace_92_59_6_GetObjectName
 

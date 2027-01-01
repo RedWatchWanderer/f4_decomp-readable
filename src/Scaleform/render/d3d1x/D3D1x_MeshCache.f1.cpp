@@ -143,7 +143,7 @@ struct ID3D11Device
     virtual int32_t CreateBuffer(void* desc, void* initialData, void** buffer);
 };
 
-struct BufferDesc
+struct D3D11_BUFFER_DESC
 {
     uint32_t ByteWidth;
     uint32_t Usage;
@@ -158,20 +158,20 @@ struct IndexBuffer
     uint8_t QueryInterface[0x20];
     uint32_t count;
     uint8_t unknown024[0x1c];
-    void* buffer;
+    void* pBuffer;
 };
 
 bool Scaleform_Render_D3D1x_IndexBuffer_allocBuffer(IndexBuffer* object, ID3D11Device* pdevice)
 {
     _alloca(0);
-    BufferDesc ibdesc;
+    D3D11_BUFFER_DESC ibdesc;
     ibdesc.ByteWidth = object->count;
     ibdesc.Usage = 2;
     ibdesc.BindFlags = 2;
     ibdesc.CPUAccessFlags = 0x10000;
     ibdesc.MiscFlags = 0;
     ibdesc.StructureByteStride = 0;
-    return pdevice->CreateBuffer(&ibdesc, 0, &object->buffer) >= 0;
+    return pdevice->CreateBuffer(&ibdesc, 0, &object->pBuffer) >= 0;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_IndexBuffer_allocBuffer
 
@@ -192,7 +192,7 @@ struct VertexBuffer
     uint8_t QueryInterface[0x20];
     uint32_t size;
     uint8_t unknown024[0x1c];
-    uint8_t unknown040;
+    void* pBuffer;
 };
 
 bool Scaleform_Render_D3D1x_VertexBuffer_allocBuffer(VertexBuffer* object, ID3D11Device* pdevice)
@@ -213,7 +213,7 @@ bool Scaleform_Render_D3D1x_VertexBuffer_allocBuffer(VertexBuffer* object, ID3D1
     vbdesc.accessFlags[0] = 0x10000;
     vbdesc.accessFlags[1] = 0;
     vbdesc.stride = 0;
-    return pdevice->CreateBuffer(&vbdesc, 0, &object->unknown040) >= 0;
+    return pdevice->CreateBuffer(&vbdesc, 0, &object->pBuffer) >= 0;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_VertexBuffer_allocBuffer
 

@@ -9,22 +9,22 @@ struct Object;
 struct Object
 {
 	char pad00[0x58];
-	float f58;
-	float f5c;
-	unsigned int u60;
+	float m_alarmTimeSecondsMin;
+	float m_alarmTimeSecondsMax;
+	unsigned int m_alarmEvent_m_id;
 };
 
 void hkStringPtr_operator_assign_char(unsigned __int64, void*, float);
 
 unsigned char BSRandomAlarmModifier_isValid(Object* apThis, void*, unsigned __int64 arErrorString)
 {
-	float f582 = apThis->f58;
+	float f582 = apThis->m_alarmTimeSecondsMin;
 	if (f582 < 0.0f)
 	{
 	hkStringPtr_operator_assign_char(arErrorString, "m_alarmTimeSecondsMin must be greater than or equal to zero.", 0.0f);
 	return 0;
 	}
-	float f5c2 = apThis->f5c;
+	float f5c2 = apThis->m_alarmTimeSecondsMax;
 	if (f5c2 < 0.0f)
 	{
 	hkStringPtr_operator_assign_char(arErrorString, "m_alarmTimeSecondsMax must be greater than or equal to zero.", 0.0f);
@@ -35,7 +35,7 @@ unsigned char BSRandomAlarmModifier_isValid(Object* apThis, void*, unsigned __in
 	hkStringPtr_operator_assign_char(arErrorString, "m_alarmTimeSecondsMin must be less than or equal to m_alarmTimeSecondsMax.", 0.0f);
 	return 0;
 	}
-	if (apThis->u60 == 0xffffffff)
+	if (apThis->m_alarmEvent_m_id == 0xffffffff)
 	{
 	hkStringPtr_operator_assign_char(arErrorString, "Event to send must be valid.", 0.0f);
 	return 0;

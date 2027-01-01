@@ -170,7 +170,7 @@ extern "C" void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPat
 
 struct BSPathingRequest {
     virtual ~BSPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 struct MovementPathManagerAgentLoadedAreaMonitor {
@@ -185,11 +185,11 @@ extern "C" void MovementPathManagerAgentLoadedAreaMonitor_SetNewPath(MovementPat
     BSPathingRequest* current = self->pMovementState;
     if (incoming != current) {
         if (incoming != nullptr) {
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->uiRefCount);
         }
         self->pMovementState = incoming;
         if (current != nullptr) {
-            if (_InterlockedDecrement(&current->refCount) == 0) {
+            if (_InterlockedDecrement(&current->uiRefCount) == 0) {
                 delete current;
             }
         }
@@ -202,13 +202,13 @@ extern "C" void MovementPathManagerAgentLoadedAreaMonitor_SetNewPath(MovementPat
 namespace ns_MovementPathManagerAgentLoadedAreaMonitor_ClearPath {
 struct MovementPathManagerAgentLoadedAreaMonitor;
 class BSPathingRequest;
-struct Type2_18;
+struct BSPathingSolution;
 
 struct MovementPathManagerAgentLoadedAreaMonitor
 {
 	char pad00[0x10];
 	BSPathingRequest* pMovementState;
-	Type2_18* p18;
+	BSPathingSolution* p18;
 };
 
 class BSPathingRequest
@@ -219,14 +219,14 @@ public:
 	volatile long u8;
 };
 
-struct Type2_18
+struct BSPathingSolution
 {
-	volatile long u0;
+	volatile long uiRefCount;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
-void BSPathingSolution_dtor(Type2_18*);
+void BSPathingSolution_dtor(BSPathingSolution*);
 void MemoryManager_UpdateInitState(void*, void*);
 
 void MovementPathManagerAgentLoadedAreaMonitor_ClearPath(MovementPathManagerAgentLoadedAreaMonitor* apThis)
@@ -240,11 +240,11 @@ void MovementPathManagerAgentLoadedAreaMonitor_ClearPath(MovementPathManagerAgen
 	delete p102;
 	}
 	}
-	Type2_18* p182 = apThis->p18;
+	BSPathingSolution* p182 = apThis->p18;
 	if (p182)
 	{
 	apThis->p18 = 0;
-	if (!_InterlockedDecrement(&p182->u0))
+	if (!_InterlockedDecrement(&p182->uiRefCount))
 	{
 	BSPathingSolution_dtor(p182);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -332,7 +332,7 @@ struct MovementPathManagerAgentLoadedAreaMonitor {
     char pad00[0x28];
     float radius;     // 28
     char pad2c[4];
-    char area[8];     // 30
+    char spPath[8];     // 30
 
     void MovementPathManagerAgentLoadedAreaMonitor_LoadGame(BSPathingStreamRead& stream);
 };
@@ -345,7 +345,7 @@ void MovementPathManagerAgentLoadedAreaMonitor::MovementPathManagerAgentLoadedAr
     {
         arStream.DoReadPathingRequest(&radius);
     }
-    arStream.DoReadPathingSolution(area);
+    arStream.DoReadPathingSolution(spPath);
 }
 }   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_LoadGame
 

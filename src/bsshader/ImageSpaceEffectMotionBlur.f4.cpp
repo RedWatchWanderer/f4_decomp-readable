@@ -91,17 +91,17 @@ public:
     static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     ImageSpaceTexture()
-        : unk00(false), unk08(0), unk10(-1), unk18(-1), unk1C(0), unk20(0), unk24(false)
+        : bForceAniso(false), pTexture(0), unk10(-1), iStencilBuffer(-1), iFilterMode(0), iClampMode(0), AcquiredTarget(false)
     {
     }
 
-    bool unk00;
-    uint64_t unk08;
+    bool bForceAniso;
+    uint64_t pTexture;
     int64_t unk10;
-    int32_t unk18;
-    uint32_t unk1C;
-    uint32_t unk20;
-    bool unk24;
+    int32_t iStencilBuffer;
+    uint32_t iFilterMode;
+    uint32_t iClampMode;
+    bool AcquiredTarget;
 };
 
 void ImageSpaceTexture_SetTextureRenderTarget(ImageSpaceTexture* texture, int value);
@@ -124,15 +124,15 @@ public:
     uint64_t unk018;
     uint64_t unk020;
     uint64_t unk028;
-    uint64_t unk030;
+    uint64_t pfVertexConstantGroup;
     uint64_t unk038;
-    uint64_t unk040;
+    uint64_t pfPixelConstantGroup;
     uint64_t unk048;
     uint64_t unk050;
-    uint64_t unk058;
+    uint64_t pInputTextures_m_pBase;
     uint64_t unk060;
     uint64_t unk068;
-    uint64_t unk070;
+    uint64_t pInputFilterModes_m_pBase;
     uint64_t unk078;
     uint64_t unk080;
     uint64_t unk088;
@@ -194,7 +194,7 @@ class ImageSpaceManager
 public:
     uint64_t unk00;
     uint64_t unk08;
-    NiTPrimitiveArray<ImageSpaceEffect*> effects;
+    NiTPrimitiveArray<ImageSpaceEffect*> pEffectList;
 };
 
 // src: RTTI (ImageSpaceEffectMotionBlur)
@@ -216,7 +216,7 @@ void ImageSpaceEffectMotionBlur::Setup(ImageSpaceManager* manager, ImageSpaceEff
     ImageSpaceTexture_SetClampMode(pMotionVectors, 0);
 
     ImageSpaceShaderParam* pparam = new ImageSpaceShaderParam;
-    ImageSpaceEffect* effect = manager->effects.m_pBase[189];
+    ImageSpaceEffect* effect = manager->pEffectList.m_pBase[189];
     BSImagespaceShader* pshader = static_cast<BSImagespaceShader*>(effect);
     pshader->unk08 = true;
     pparam->ResizeConstantGroup(pshader->unk0D8 - 1, pshader->unk0F0);

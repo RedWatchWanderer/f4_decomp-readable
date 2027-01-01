@@ -97,9 +97,9 @@ public:
 extern PlayerCharacter *pPlayer_2;
 namespace ActorValueEvents {
 struct ActorValueChangedEvent {
-  ActorValueInfo *pActorValue;
-  PlayerCharacter *pActor;
-  bool Is(ActorValueInfo *info) const { return pActorValue == info; }
+  ActorValueInfo *rActorValue;
+  PlayerCharacter *pOwnerOfValue;
+  bool Is(ActorValueInfo *info) const { return rActorValue == info; }
 };
 } // namespace ActorValueEvents
 extern BSFixedString PipboyPlayerInfoData_CurrentHealthKeySC, PipboyPlayerInfoData_MaxHealthKeySC, PipboyPlayerInfoData_ActionPointKeySC, PipboyPlayerInfoData_MaxActionPointKeySC,
@@ -122,8 +122,8 @@ protected:
 BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(
     const ActorValueEvents::ActorValueChangedEvent &arEvent,
     BSTEventSource<ActorValueEvents::ActorValueChangedEvent> *) {
-  if (arEvent.pActor == pPlayer_2) {
-    if (arEvent.pActorValue == BSTSingletonImplicit_ActorValue_QInstance().pHEALTH) {
+  if (arEvent.pOwnerOfValue == pPlayer_2) {
+    if (arEvent.rActorValue == BSTSingletonImplicit_ActorValue_QInstance().pHEALTH) {
       PipboyDataGroup_LockDataGroup(this);
       PlayerCharacter *player = pPlayer_2;
       const ActorValueInfo &first = *BSTSingletonImplicit_ActorValue_QInstance().pHEALTH;
@@ -136,7 +136,7 @@ BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(
       rPlayerInfoObject.SetFloat(PipboyPlayerInfoData_MaxHealthKeySC,
                                  current - owner.GetModifier(2, value));
       PipboyDataGroup_UnlockDataGroup(this);
-    } else if (arEvent.pActorValue == BSTSingletonImplicit_ActorValue_QInstance().pACTION_POINTS) {
+    } else if (arEvent.rActorValue == BSTSingletonImplicit_ActorValue_QInstance().pACTION_POINTS) {
       PipboyDataGroup_LockDataGroup(this);
       PlayerCharacter *player = pPlayer_2;
       const ActorValueInfo &first = *BSTSingletonImplicit_ActorValue_QInstance().pACTION_POINTS;
@@ -151,17 +151,17 @@ BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(
       PipboyDataGroup_UnlockDataGroup(this);
     }
 
-    else if (arEvent.pActorValue == BSTSingletonImplicit_ActorValue_QInstance().pEXPERIENCE) {
+    else if (arEvent.rActorValue == BSTSingletonImplicit_ActorValue_QInstance().pEXPERIENCE) {
       PipboyDataGroup_LockDataGroup(this);
       rPlayerInfoObject.SetFloat(
           PipboyPlayerInfoData_ExperiencePercentKeySC, pPlayer_2->GetLevelProgressPct(-1.0f));
       PipboyDataGroup_UnlockDataGroup(this);
-    } else if (arEvent.pActorValue == BSTSingletonImplicit_ActorValue_QInstance().pCARRY_WEIGHT) {
+    } else if (arEvent.rActorValue == BSTSingletonImplicit_ActorValue_QInstance().pCARRY_WEIGHT) {
       UpdateCarryWeightData();
-    } else if (arEvent.pActorValue == BSTSingletonImplicit_ActorValue_QInstance().pSTRENGTH ||
+    } else if (arEvent.rActorValue == BSTSingletonImplicit_ActorValue_QInstance().pSTRENGTH ||
                arEvent.Is(BSTSingletonImplicit_ActorValue_QInstance().pATTACK_DAMAGE_MULT)) {
       FillWeaponData();
-    } else if (arEvent.pActorValue->eAVType == ActorValue_AVType::RESISTANCE) {
+    } else if (arEvent.rActorValue->eAVType == ActorValue_AVType::RESISTANCE) {
       FillArmorData();
     }
   }
@@ -492,7 +492,7 @@ typedef BSTArray<DamageValue, BSScrapArrayAllocator> DamageValues;
 
 // src: PC_PDB_2019 0x140c3d700
 struct lambda_bb1b755a867d9392595fdaf7942e5cdd {
-    DamageValues* damageValues;
+    DamageValues* ResistanceValuesPerType;
 
     BSContainer::ForEachResult operator()(const ActorValueInfo& arInfo) const;
 };
@@ -502,7 +502,7 @@ BSContainer::ForEachResult lambda_bb1b755a867d9392595fdaf7942e5cdd::operator()(c
     const float value = pPlayer->GetActorValue(arInfo);
     if (value != 0.0f) {
         const unsigned int type = InventoryUserUIUtils::GetDamageTypePosition(arInfo);
-        DamageValues* const totals = damageValues;
+        DamageValues* const totals = ResistanceValuesPerType;
         const unsigned int count = totals->size;
         unsigned int existing = UINT32_MAX;
         for (unsigned int index = 0; index < count && existing == UINT32_MAX; ++index) {
@@ -514,7 +514,7 @@ BSContainer::ForEachResult lambda_bb1b755a867d9392595fdaf7942e5cdd::operator()(c
         if (existing == UINT32_MAX) {
             int insertion = -1;
             int lower = 0;
-            int upper = static_cast<int>(damageValues->size);
+            int upper = static_cast<int>(ResistanceValuesPerType->size);
             if (upper == 0) {
                 insertion = lower;
             } else {

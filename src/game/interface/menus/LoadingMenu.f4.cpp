@@ -100,11 +100,11 @@ class LoadingMenu
 };
 struct CollectGoodLoadingScreensFunctor
 {
-    LoadingMenu* menu;
-    unsigned* nonDefaultScreens;
-    ScrapScreens* artScreens;
-    Screens* validScreens;
-    unsigned nonDefaultArtScreens;
+    LoadingMenu* pLoad;
+    unsigned* rNumNonDefaultScreens;
+    ScrapScreens* rArtScreensA;
+    Screens* rValidScreensA;
+    unsigned uiArtNonDefault;
 };
 class LoadScreenSortFunc
 {
@@ -114,13 +114,13 @@ extern Main* appMain;
 class TESLoadScreen : public TESForm
 {
 public:
-    struct LoadNIFData { TESForm* pForm; };
+    struct LoadNIFData { TESForm* pLoadNIF; };
     class TESConditionItem* Conditions;
     LoadNIFData* pLoadNIFData;
 
     bool CanDisplay() const;
     bool IsDefaultLoadScreen() const;
-    bool HasArt() const { return pLoadNIFData && pLoadNIFData->pForm; }
+    bool HasArt() const { return pLoadNIFData && pLoadNIFData->pLoadNIF; }
     bool ShowOnReset() const { return ((iFormFlags >> 10) & 1) != 0; }
 };
 
@@ -147,18 +147,18 @@ BSContainer::ForEachResult CollectGoodLoadingScreensFunctor_operator_call(Collec
     {
         if (!screen->IsDefaultLoadScreen())
         {
-            ++*self->nonDefaultScreens;
+            ++*self->rNumNonDefaultScreens;
             if (screen->HasArt())
             {
-                AppendScreen(*self->artScreens, screen);
-                ++self->nonDefaultArtScreens;
+                AppendScreen(*self->rArtScreensA, screen);
+                ++self->uiArtNonDefault;
             }
         }
         else if (screen->HasArt())
         {
-            AppendScreen(*self->artScreens, screen);
+            AppendScreen(*self->rArtScreensA, screen);
         }
-        AppendScreen(*self->validScreens, screen);
+        AppendScreen(*self->rValidScreensA, screen);
     }
     return BSContainer::Continue;
 }
@@ -225,7 +225,7 @@ void LoadingMenu::PopulateLoadScreens()
         if (form && !CollectGoodLoadingScreensFunctor_operator_call(&func, form))
             break;
     }
-    unsigned nonDefaultArt = func.nonDefaultArtScreens;
+    unsigned nonDefaultArt = func.uiArtNonDefault;
     LoadScreenSortFunc sortFunc;
     sortScreens(ValidScreensA, sortFunc);
     sortScreens(artscreensA, sortFunc);

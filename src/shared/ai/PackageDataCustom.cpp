@@ -204,13 +204,13 @@ public:
     BGSPackageDataNameMap* Construct()
     {
         uiRefCount = 0;
-        NameMapDataArray.Initialize();
+        NameMap.Initialize();
         return this;
     }
     void Load(TESFile* apFile);
 
     uint32_t uiRefCount;
-    BSTArray<NameMapData> NameMapDataArray;
+    BSTArray<NameMapData> NameMap;
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -221,7 +221,7 @@ class BSTSmartPointer {
 public:
     const BSTSmartPointer& operator=(T* apPointer);
 
-    T* pPointer;
+    T* pPtr;
 };
 
 // src: PC_PDB_2019
@@ -267,7 +267,7 @@ TESCustomPackageData::TESCustomPackageData(TESFile* apFile, PACK_CUSTOM_DATA aCu
 {
     Data.BGSPackageDataList_ctor();
     pProcedureTree = 0;
-    spNameMap.pPointer = 0;
+    spNameMap.pPtr = 0;
     pTemplateParent = 0;
     bAlwaysRecheckConditions = false;
 
@@ -279,7 +279,7 @@ TESCustomPackageData::TESCustomPackageData(TESFile* apFile, PACK_CUSTOM_DATA aCu
         pProcedureTree = LoadProcedureTreeItem(apFile);
         void* pMemory = GetMemoryManager().Allocate(sizeof(BGSPackageDataNameMap), 0, false);
         spNameMap = pMemory ? ((BGSPackageDataNameMap*)pMemory)->Construct() : 0;
-        spNameMap.pPointer->Load(apFile);
+        spNameMap.pPtr->Load(apFile);
     }
     scope.Restore();
 }
@@ -314,7 +314,7 @@ public:
 
 struct BGSPackageDataNameMap
 {
-	volatile long u0;
+	volatile long uiRefCount;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -339,7 +339,7 @@ void TESCustomPackageData_dtor(TESCustomPackageData* apThis)
 	BGSPackageDataNameMap* p282 = apThis->spNameMap;
 	if (p282)
 	{
-	if (!_InterlockedDecrement(&p282->u0))
+	if (!_InterlockedDecrement(&p282->uiRefCount))
 	{
 	BGSPackageDataNameMap_dtor(p282);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -447,7 +447,7 @@ class BSTSmartPointer {
 public:
     const BSTSmartPointer& operator=(const BSTSmartPointer& arPointer);
 
-    T* pPointer;
+    T* pPtr;
 };
 
 
@@ -1874,8 +1874,8 @@ class AIWorldLocationContext
 {
 public:
 
-    Actor* pActor;                      // 00
-    const BGSPackageDataList* pData;    // 08
+    Actor* rUser;                      // 00
+    const BGSPackageDataList* rPackageData;    // 08
     TESQuest* pQuest;                   // 10
 };
 
@@ -2063,8 +2063,8 @@ void TESCustomPackageData::CreateEscortFollowerPackage(Actor& arLeader, const IP
             if (pPackage && pPackage->PackData.cPackType == PTYPE_CUSTOM) {
                 ActorPackageData* pInstance = pproc->GetInstanceDataThatIsRunning();
                 AIWorldLocationContext locContext;
-                locContext.pActor = &arLeader;
-                locContext.pData = &pInstance->Data;
+                locContext.rUser = &arLeader;
+                locContext.rPackageData = &pInstance->Data;
                 locContext.pQuest = pPackage->pOwnerQuest;
                 const IAIWorldLocation* pLocation = apDestination->AllocateLocation(locContext);
                 void* pMemory = operator_new(sizeof(BGSPackageDataLocationWrapper));
@@ -2168,20 +2168,20 @@ public:
 };
 
 // One procedure registry entry (24 bytes): its key, factory and chain link.
-struct F18E0Entry {
-    const void* key;                   // 00
-    F18E0ProcedureFactory* factory;    // 08
-    F18E0Entry* next;                  // 10
+struct BSTScatterTableEntry {
+    const void* Key;                   // 00
+    F18E0ProcedureFactory* Value;    // 08
+    BSTScatterTableEntry* pNext;                  // 10
 };
 
 // The procedure registry: a scatter table with inline storage.
-struct F18E0Registry {
+struct BSTFactoryManager {
     char unk000[0x0C];          // 000
-    uint32_t capacity;          // 00C
+    uint32_t Factories_uiSize;          // 00C
     char unk010[0x08];          // 010
-    F18E0Entry* sentinel;       // 018
+    BSTScatterTableEntry* Factories_pTerminator;       // 018
     char unk020[0x300];         // 020
-    F18E0Entry* entries;        // 320
+    BSTScatterTableEntry* Factories_pTable;        // 320
 };
 
 // A pooled name.
@@ -2211,7 +2211,7 @@ BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
 void BSFixedString_dtor(BSFixedString* string);                             // BSFixedString's destructor
 void* BSTSingletonImplicit_QInstance_IProcedure();                                                           // the package factory registry
 F18E0PackageFactory* BSTFactoryManager_GetFactory_IProcedure(void* registry, const BSFixedString& name);       // the package factory for a name
-F18E0Registry* BSTSingletonImplicit_QInstance_IProcedureTreeItem();                                                  // the procedure registry
+BSTFactoryManager* BSTSingletonImplicit_QInstance_IProcedureTreeItem();                                                  // the procedure registry
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, const void* key, uint32_t seed);           // hashes a key
 void BGSProcedureTreeProcedure_SetProcedure(F18E0Procedure* procedure, F18E0Package* package);            // sets the procedure's package
 void BGSProcedureBase_ParameterArray_PresizeAndNull(void* data, uint32_t typeValue);                              // sets up the package data
@@ -2229,22 +2229,22 @@ inline F18E0Package* F18E0MakePackage(const BSFixedString& name)
 }
 
 // The registry entry filed under a key, or NULL.
-__forceinline F18E0Entry* F18E0Find(F18E0Registry* registry, const F18E0Name& key)
+__forceinline BSTScatterTableEntry* F18E0Find(BSTFactoryManager* registry, const F18E0Name& key)
 {
-    F18E0Entry* found = NULL;
+    BSTScatterTableEntry* found = NULL;
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, key.data, 0);
-    F18E0Entry* entries = registry->entries;
+    BSTScatterTableEntry* entries = registry->Factories_pTable;
     if (entries) {
-        F18E0Entry* entry = &entries[hash & (registry->capacity - 1)];
-        if (entry && entry->next) {
+        BSTScatterTableEntry* entry = &entries[hash & (registry->Factories_uiSize - 1)];
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == key.data) {
+                if (entry->Key == key.data) {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != registry->sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != registry->Factories_pTerminator);
         }
     }
     return found;
@@ -2254,9 +2254,9 @@ __forceinline F18E0Entry* F18E0Find(F18E0Registry* registry, const F18E0Name& ke
 __forceinline F18E0Procedure* F18E0MakeProcedure(const F18E0Name& name)
 {
     F18E0Procedure* procedure = NULL;
-    F18E0Entry* entry = F18E0Find(BSTSingletonImplicit_QInstance_IProcedureTreeItem(), name);
-    if (entry && entry->factory) {
-        procedure = entry->factory->Create();
+    BSTScatterTableEntry* entry = F18E0Find(BSTSingletonImplicit_QInstance_IProcedureTreeItem(), name);
+    if (entry && entry->Value) {
+        procedure = entry->Value->Create();
     }
     return procedure;
 }
@@ -2627,12 +2627,12 @@ class BGSPackageDataNameMap {
 public:
     BGSPackageDataNameMap();
 
-    uint32_t count;
-    BSTArray names;
+    uint32_t uiRefCount;
+    BSTArray NameMap;
 };
 
 // src: modding community (Buffout 4 PDB)
-BGSPackageDataNameMap::BGSPackageDataNameMap() : count(0)
+BGSPackageDataNameMap::BGSPackageDataNameMap() : uiRefCount(0)
 {
 }
 }   // namespace ns_BGSPackageDataNameMap_ctor
@@ -2764,30 +2764,30 @@ BGSPackageDataNameMap::~BGSPackageDataNameMap() throw()
 
 // @f4 0x140722420  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_PackageDataCustom {
-struct Counted {
-    uint32_t refCount;
+struct BGSPackageDataNameMap {
+    uint32_t uiRefCount;
 };
 
-struct Handle {
-    Counted* pointer;
+struct BSTSmartPointer_BGSPackageDataNameMap {
+    BGSPackageDataNameMap* pPtr;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 
-void BGSPackageDataNameMap_dtor(Counted* object);
+void BGSPackageDataNameMap_dtor(BGSPackageDataNameMap* object);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
-Handle* BSTSmartPointer_operator_assign_PackageDataCustom(Handle* handle, Handle* aRhs)
+BSTSmartPointer_BGSPackageDataNameMap* BSTSmartPointer_operator_assign_PackageDataCustom(BSTSmartPointer_BGSPackageDataNameMap* handle, BSTSmartPointer_BGSPackageDataNameMap* aRhs)
 {
-    Counted* incoming = aRhs->pointer;
-    Counted* previous = handle->pointer;
+    BGSPackageDataNameMap* incoming = aRhs->pPtr;
+    BGSPackageDataNameMap* previous = handle->pPtr;
     if (incoming != previous) {
         if (incoming)
-            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->refCount));
-        handle->pointer = incoming;
-        if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount)) == 0) {
+            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
+        handle->pPtr = incoming;
+        if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
             BGSPackageDataNameMap_dtor(previous);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2919,12 +2919,12 @@ bool IProcedureTreeVisitor_IsDone(const IProcedureTreeVisitor*)
 namespace ns_TESCustomPackageData_QData {
 struct TESCustomPackageData {
     uint64_t unk00;
-    uint8_t unk08;
+    unsigned char Data[0x18];
     void* QData();
 };
 
 void* TESCustomPackageData::QData() {
-    return &unk08;
+    return Data;
 }
 }   // namespace ns_TESCustomPackageData_QData
 
@@ -2958,7 +2958,7 @@ unsigned int HasForceGreetVisitor::QResult() {
 namespace ns_BSTSmartPointerIntrusiveRefCount_BGSPackageDataNameMap_Release {
 struct BGSPackageDataNameMap
 {
-    volatile long referenceCount;
+    volatile long uiRefCount;
 };
 
 struct HeapManager;
@@ -2972,7 +2972,7 @@ void MemoryManager_Deallocate(HeapManager* heap, void* allocation, bool aligned)
 
 void BSTSmartPointerIntrusiveRefCount_BGSPackageDataNameMap_Release(BGSPackageDataNameMap* apPtr)
 {
-    if (apPtr && _InterlockedDecrement(&apPtr->referenceCount) == 0)
+    if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0)
     {
         BGSPackageDataNameMap_dtor(apPtr);
         if (MemoryManager_Instance_uiinitFence != 2)

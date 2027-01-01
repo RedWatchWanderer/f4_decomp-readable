@@ -87,7 +87,7 @@ hknpPhysicsSceneData::~hknpPhysicsSceneData()
 namespace ns_hknpPhysicsSceneData_getBodyByName {
 struct hknpBodyCinfo;
 class hknpPhysicsSystemData {public:
- unsigned __int64 field00,field08,field10,field18,field20,field28,field30,field38;
+ unsigned __int64 field00,field08,m_materials_m_data,field18,m_motionProperties_m_data,field28,m_motionCinfos_m_data,field38;
  hkArray<hknpBodyCinfo,hkContainerHeapAllocator> m_bodyCinfos;
  hknpBodyId findBodyByName(char const*)const;
 };

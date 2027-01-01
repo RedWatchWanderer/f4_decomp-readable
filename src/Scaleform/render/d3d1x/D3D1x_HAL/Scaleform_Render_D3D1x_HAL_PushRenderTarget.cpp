@@ -196,7 +196,7 @@ public:
     Rect<int> ViewRectOriginal;
     unsigned char Unknown1D0[0xb0];
     bool UVPOChanged;
-    Ptr<RefCountVImpl> pS3DParams;
+    Ptr<RefCountVImpl> S3DImpl;
     unsigned char Unknown290[0x30];
 };
 

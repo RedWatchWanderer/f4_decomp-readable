@@ -117,7 +117,7 @@ struct hkbScriptCondition
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    void* m_conditionScript; // +0x10
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -125,7 +125,7 @@ void hkStringPtr_dtor(void*);
 
 void* hkbScriptCondition_dtor(hkbScriptCondition* apArg1)
 {
-    hkStringPtr_dtor(&apArg1->m10);
+    hkStringPtr_dtor(&apArg1->m_conditionScript);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

@@ -197,27 +197,27 @@ public:
         uint64_t tree;
         CursorSlot slots[6];
         uint64_t extra;
-        uint32_t indices[7];
-        uint32_t depth;
+        uint32_t uiPosA[7];
+        uint32_t uiDepth;
 
         void Clear() {
-            uint32_t i = depth;
+            uint32_t i = uiDepth;
             if (i != 0) {
                 --i;
                 do {
                     slots[i].page = 0;
-                    indices[i] = 0;
+                    uiPosA[i] = 0;
                 } while (i-- != 0);
-                depth = 0;
+                uiDepth = 0;
             }
         }
     };
 
     struct PagerType {
         uint64_t vtable;
-        uint64_t field08;
-        uint64_t field10;
-        uint64_t field18;
+        uint64_t Tr_pFPol;
+        uint64_t Tr_pRoot;
+        uint64_t Tr_uiRootPageIndex;
         uint64_t field20;
     };
 
@@ -328,13 +328,13 @@ struct Object
 
 struct Arg1
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned __int64 u10;
-	unsigned int u18;
-	unsigned int u1c;
+	unsigned int ID_uiFile;
+	unsigned int ID_uiExt;
+	unsigned int ID_uiDir;
+	unsigned int uiRefCount;
+	unsigned __int64 pEntry;
+	unsigned int uiPriority;
+	unsigned int uiLastPrefetchFrame;
 };
 
 struct Elem2_0
@@ -357,13 +357,13 @@ unsigned int BSTArray_Add_BSTextureArray(Object* apThis, Arg1* apArg1)
 	unsigned int v2 = (unsigned int)r0;
 	if (v1)
 	{
-	v1->u0 = apArg1->u0;
-	v1->u4 = apArg1->u4;
-	v1->u8 = apArg1->u8;
-	v1->uc = apArg1->uc;
-	v1->u10 = apArg1->u10;
-	v1->u18 = apArg1->u18;
-	v1->u1c = apArg1->u1c;
+	v1->u0 = apArg1->ID_uiFile;
+	v1->u4 = apArg1->ID_uiExt;
+	v1->u8 = apArg1->ID_uiDir;
+	v1->uc = apArg1->uiRefCount;
+	v1->u10 = apArg1->pEntry;
+	v1->u18 = apArg1->uiPriority;
+	v1->u1c = apArg1->uiLastPrefetchFrame;
 	}
 	return v2;
 }

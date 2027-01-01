@@ -14,7 +14,7 @@ struct Object {
 };
 
 struct RefPtr {
-    Object* object;
+    Object* m_pntr;
 };
 
 RefPtr* hkRefVariant_ctor(RefPtr* self, Object** source)
@@ -23,7 +23,7 @@ RefPtr* hkRefVariant_ctor(RefPtr* self, Object** source)
 
     if (incoming == 0 || incoming->flags == 0)
     {
-        self->object = incoming;
+        self->m_pntr = incoming;
         return self;
     }
 
@@ -35,7 +35,7 @@ RefPtr* hkRefVariant_ctor(RefPtr* self, Object** source)
             break;
     }
 
-    self->object = incoming;
+    self->m_pntr = incoming;
     return self;
 }
 
@@ -49,16 +49,16 @@ class hkRefVariant
 public:
 	hkRefVariant(void* o, hkClass const* k);  // src: PC_PDB_2019 0x1418e1ef0
 
-	hkReferencedObject* m_object;  // 00
+	hkReferencedObject* m_pntr;  // 00
 };
 
 hkRefVariant::hkRefVariant(void* o, hkClass const* k)
 {
 	if (o && static_cast<hkReferencedObject*>(o)->getMemorySizeAndFlags() != 0) {
 		static_cast<hkReferencedObject*>(o)->addReference();
-		m_object = static_cast<hkReferencedObject*>(o);
+		m_pntr = static_cast<hkReferencedObject*>(o);
 	} else {
-		m_object = static_cast<hkReferencedObject*>(o);
+		m_pntr = static_cast<hkReferencedObject*>(o);
 	}
 }
 }   // namespace ns_hkRefVariant_ctor_hkClass
@@ -111,13 +111,13 @@ class hkRefVariant
 public:
     const void* getClass() const;
 
-    const hkReferencedObject* m_pType;   // +0x00
+    const hkReferencedObject* m_pntr;   // +0x00
 };
 
 const void* hkRefVariant::getClass() const
 {
-    if (m_pType)
-        return hkSingleton_hkVtableClassRegistry_s_instance->getClassFromVirtualInstance(m_pType);
+    if (m_pntr)
+        return hkSingleton_hkVtableClassRegistry_s_instance->getClassFromVirtualInstance(m_pntr);
     return 0;
 }
 }   // namespace ns_hkRefVariant_getClass

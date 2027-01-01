@@ -213,7 +213,7 @@ public:
     bool AddObjects(NiAVObject* apObject, bool abRecurse, bool abForce, unsigned int auiFilterInfo, bool abAddActive, const bhkIAddToWorld* apAddToWorld);
 
     hkUint8 pad00[0x60];
-    hknpBSWorld* pWorld;   // 60
+    hknpBSWorld* spWorldNP;   // 60
 };
 
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
@@ -243,7 +243,7 @@ public:
         {
             if (apWorld)
             {
-                pWorld = apWorld->pWorld;
+                pWorld = apWorld->spWorldNP;
                 if (pWorld)
                     Lock();
             }
@@ -290,7 +290,7 @@ public:
 struct LOADED_REF_DATA
 {
     hkUint8 pad00[0x20];
-    hkUint16 usFlags;   // 20
+    hkUint16 iFlags;   // 20
 };
 
 extern SettingT<GameSettingCollection> fGrenadeInitialLinearDamping;    // src: PC_PDB_2019 0x143727708
@@ -338,7 +338,7 @@ public:
     bool IsHavokInitialized() const
     {
         if (pLoadedData)
-            return pLoadedData->usFlags & 1;
+            return pLoadedData->iFlags & 1;
         return false;
     }
 
@@ -385,14 +385,14 @@ void GrenadeProjectile::InitHavok()
     if (pcollision)
     {
         hknpBodyId bodyId = pcollision->GetBodyId();
-        pWorld->pWorld->enableBodyFlags(bodyId, hknpCollisionFlags(0x80), hknpWorld::REBUILD_COLLISION_CACHES);
-        pWorld->pWorld->setBodyQuality(bodyId, hknpBodyQualityId(0xa), hknpWorld::REBUILD_COLLISION_CACHES);
+        pWorld->spWorldNP->enableBodyFlags(bodyId, hknpCollisionFlags(0x80), hknpWorld::REBUILD_COLLISION_CACHES);
+        pWorld->spWorldNP->setBodyQuality(bodyId, hknpBodyQualityId(0xa), hknpWorld::REBUILD_COLLISION_CACHES);
         SetVelocityDamping(IsMine() ? fMineLinearDamping.uValue.f : fGrenadeInitialLinearDamping.uValue.f,
                            IsMine() ? fMineAngularDamping.uValue.f : fGrenadeInitialAngularDamping.uValue.f);
     }
     SetPosition(*reinterpret_cast<const NiPoint3*>(kLocation));
     if (pLoadedData)
-        pLoadedData->usFlags |= 1;
+        pLoadedData->iFlags |= 1;
 }
 }   // namespace ns_GrenadeProjectile_InitHavok
 #pragma pop_macro("VSLOT")
@@ -552,7 +552,7 @@ struct OBJ_REFR
 {
     NiPoint3A Angle;                  // +00 guess
     NiPoint3A Location;               // +10 guess
-    uint64_t uiUnknown20;             // meaning unknown
+    uint64_t pObjectReference;             // meaning unknown
 };
 
 class TESObjectREFR : public TESForm,
@@ -650,14 +650,14 @@ class bhkWorld
 public:
     uint64_t uiUnknown00;   // meaning unknown
     uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
+    uint64_t spTaskQueue;   // meaning unknown
+    uint64_t StepListenerA_pBuffer;   // meaning unknown
     uint64_t uiUnknown20;   // meaning unknown
     uint64_t uiUnknown28;   // meaning unknown
-    uint64_t uiUnknown30;   // meaning unknown
-    uint64_t uiUnknown38;   // meaning unknown
-    uint64_t uiUnknown40;   // meaning unknown
-    uint64_t uiUnknown48;   // meaning unknown
+    uint64_t spBehaviorInterface;   // meaning unknown
+    uint64_t CharProxyManagerLock;   // meaning unknown
+    uint64_t CharRigidBodyManagerLock;   // meaning unknown
+    uint64_t StepListenerALock;   // meaning unknown
     uint64_t uiUnknown50;   // meaning unknown
     uint64_t uiUnknown58;   // meaning unknown
     hknpBSWorld* spWorldNP;  // +60 hkRefPtr<hknpBSWorld>, read as its raw pointer
@@ -752,8 +752,8 @@ public:
     float fAlpha;                                      // +22C
     float fExplosionTimer;                             // +230
     float fBlinkTimer;                                 // +234
-    uint64_t WeaponSourceObject;                       // +238 BGSObjectInstanceT<TESObjectWEAP>, not used here
-    uint64_t WeaponSourceInstanceData;                 // +240 second half of WeaponSource, not used here
+    uint64_t WeaponSource_pObject;                       // +238 BGSObjectInstanceT<TESObjectWEAP>, not used here
+    uint64_t WeaponSource_spInstanceData;                 // +240 second half of WeaponSource, not used here
     uint64_t pAmmoSource;                              // +248 TESAmmo*, not used here
     unsigned int EquipIndex;                           // +250 BGSEquipIndex, not used here
     float fDistanceMoved;                              // +254
@@ -1242,7 +1242,7 @@ public:
     unsigned int hDesiredTarget;
     unsigned char pad_01b0[0x88];
     TESForm* WeaponSource;       // BGSObjectInstanceT<TESObjectWEAP>::pObject
-    TBO_InstanceData* WeaponSourceData;   // BGSObjectInstanceT<TESObjectWEAP>::pInstanceData
+    TBO_InstanceData* WeaponSource_spInstanceData;   // BGSObjectInstanceT<TESObjectWEAP>::pInstanceData
     unsigned char pad_0248[0x18];
     unsigned __int64 uiFlags;
 };
@@ -1421,7 +1421,7 @@ class bhkWorld
 {
 public:
     hkUint8 pad00[0x60];
-    hknpBSWorld* pWorld;   // 60
+    hknpBSWorld* spWorldNP;   // 60
 };
 
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
@@ -1451,7 +1451,7 @@ public:
         {
             if (apWorld)
             {
-                pWorld = apWorld->pWorld;
+                pWorld = apWorld->spWorldNP;
                 if (pWorld)
                     Lock();
             }
@@ -1532,14 +1532,14 @@ void GrenadeProjectile::SetVelocityDamping(float afLinearDamping, float afAngula
         hknpBodyId bodyId = pcollision->GetBodyId();
         if (bodyId.isValid())
         {
-            const hknpBody& body = pWorld->pWorld->getBody(bodyId);
-            hknpMotion& motion = pWorld->pWorld->accessMotion(body.m_motionId);
-            hknpMotionProperties motionProperties = pWorld->pWorld->getMotionPropertiesLibrary()->getEntry(motion.m_motionPropertiesId);
+            const hknpBody& body = pWorld->spWorldNP->getBody(bodyId);
+            hknpMotion& motion = pWorld->spWorldNP->accessMotion(body.m_motionId);
+            hknpMotionProperties motionProperties = pWorld->spWorldNP->getMotionPropertiesLibrary()->getEntry(motion.m_motionPropertiesId);
             if (afLinearDamping >= 0.0f)
                 motionProperties.m_linearDamping = afLinearDamping;
             if (afAngularDamping >= 0.0f)
                 motionProperties.m_angularDamping = afAngularDamping;
-            motion.m_motionPropertiesId = pWorld->pWorld->accessMotionPropertiesLibrary()->addEntry(motionProperties);
+            motion.m_motionPropertiesId = pWorld->spWorldNP->accessMotionPropertiesLibrary()->addEntry(motionProperties);
         }
     }
 }

@@ -277,84 +277,84 @@ template int Scaleform::GFx::AS3::Abc::ReadU30<unsigned char>(const unsigned cha
 
 // @f4 0x1421a8940  Scaleform/kernel/sf_array.h:430
 namespace ns_Scaleform_ArrayBase_ctor_long_338 {
-struct Object;
+struct Scaleform_ArrayBase;
 
-struct Object
+struct Scaleform_ArrayBase
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* Data_Data; // +0x0
+    void* Data_Size; // +0x8
+    void* Data_Policy; // +0x10
 };
 
 
-Object* Scaleform_ArrayBase_ctor_long_338(Object* apArg1)
+Scaleform_ArrayBase* Scaleform_ArrayBase_ctor_long_338(Scaleform_ArrayBase* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->Data_Data = 0;
+    apArg1->Data_Size = 0;
+    apArg1->Data_Policy = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayBase_ctor_long_338
 
 // @f4 0x1421a8960  Scaleform/kernel/sf_array.h:219
 namespace ns_Scaleform_ArrayData_ctor_long_338 {
-struct Object;
+struct Scaleform_ArrayData_long_Scaleform_AllocatorLH_POD_long_338;
 
-struct Object
+struct Scaleform_ArrayData_long_Scaleform_AllocatorLH_POD_long_338
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* Data; // +0x0
+    void* Size; // +0x8
+    void* Policy; // +0x10
 };
 
 
-Object* Scaleform_ArrayData_ctor_long_338(Object* apArg1)
+Scaleform_ArrayData_long_Scaleform_AllocatorLH_POD_long_338* Scaleform_ArrayData_ctor_long_338(Scaleform_ArrayData_long_Scaleform_AllocatorLH_POD_long_338* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->Data = 0;
+    apArg1->Size = 0;
+    apArg1->Policy = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayData_ctor_long_338
 
 // @f4 0x1421a8980  Scaleform/kernel/sf_array.h:88
 namespace ns_Scaleform_ArrayDataBase_ctor_long_338 {
-struct Object;
+struct Scaleform_ArrayDataBase_long_Scaleform_AllocatorLH_POD_long_338;
 
-struct Object
+struct Scaleform_ArrayDataBase_long_Scaleform_AllocatorLH_POD_long_338
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* Data; // +0x0
+    void* Size; // +0x8
+    void* Policy; // +0x10
 };
 
 
-Object* Scaleform_ArrayDataBase_ctor_long_338(Object* apArg1)
+Scaleform_ArrayDataBase_long_Scaleform_AllocatorLH_POD_long_338* Scaleform_ArrayDataBase_ctor_long_338(Scaleform_ArrayDataBase_long_Scaleform_AllocatorLH_POD_long_338* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->Data = 0;
+    apArg1->Size = 0;
+    apArg1->Policy = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ctor_long_338
 
 // @f4 0x1421a89a0  Scaleform/kernel/sf_array.h:897
 namespace ns_Scaleform_ArrayLH_POD_long_338_Scaleform_ArrayDefaultPolicy_ctor {
-struct Object;
+struct Scaleform_ArrayLH_POD_long_338;
 
-struct Object
+struct Scaleform_ArrayLH_POD_long_338
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* Data_Data; // +0x0
+    void* Data_Size; // +0x8
+    void* Data_Policy; // +0x10
 };
 
 
-Object* Scaleform_ArrayLH_POD_long_338_Scaleform_ArrayDefaultPolicy_ctor(Object* apArg1)
+Scaleform_ArrayLH_POD_long_338* Scaleform_ArrayLH_POD_long_338_Scaleform_ArrayDefaultPolicy_ctor(Scaleform_ArrayLH_POD_long_338* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->Data_Data = 0;
+    apArg1->Data_Size = 0;
+    apArg1->Data_Policy = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayLH_POD_long_338_Scaleform_ArrayDefaultPolicy_ctor
@@ -461,17 +461,17 @@ struct MethodBodyInfo;
 struct MethodBodyInfo
 {
     void* obj_traits_Data_Data;
-    void* m8;
-    void* m10;
+    void* obj_traits_Data_Size;
+    void* obj_traits_Data_Policy;
     __int64 m18;
     __int64 m20;
-    unsigned int m28;
+    unsigned int max_scope_depth;
     uint8_t pad2c[0x4];
     void* m30;
-    void* m38;
+    void* code_code;
     void* exception_info_Data_Data;
-    void* m48;
-    void* m50;
+    void* exception_info_Data_Size;
+    void* exception_info_Data_Policy;
 };
 
 extern unsigned char Scaleform_GFx_AS3_Abc_Code_vftable[];
@@ -480,16 +480,16 @@ extern unsigned char Scaleform_GFx_AS3_Abc_StringView_Empty[];
 MethodBodyInfo* Scaleform_GFx_AS3_Abc_MethodBodyInfo_ctor(MethodBodyInfo* apArg1)
 {
     apArg1->obj_traits_Data_Data = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->obj_traits_Data_Size = 0;
+    apArg1->obj_traits_Data_Policy = 0;
     (&apArg1->m18)[0] = -1;
     apArg1->m20 = -1;
-    apArg1->m28 = 0xffffffff;
+    apArg1->max_scope_depth = 0xffffffff;
     (&apArg1->m30)[0] = Scaleform_GFx_AS3_Abc_Code_vftable;
-    (&apArg1->m38)[0] = Scaleform_GFx_AS3_Abc_StringView_Empty;
+    (&apArg1->code_code)[0] = Scaleform_GFx_AS3_Abc_StringView_Empty;
     apArg1->exception_info_Data_Data = 0;
-    apArg1->m48 = 0;
-    apArg1->m50 = 0;
+    apArg1->exception_info_Data_Size = 0;
+    apArg1->exception_info_Data_Policy = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_MethodBodyInfo_ctor
@@ -497,30 +497,30 @@ MethodBodyInfo* Scaleform_GFx_AS3_Abc_MethodBodyInfo_ctor(MethodBodyInfo* apArg1
 // @f4 0x1421a8a80
 namespace ns_Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor {
 struct NamespaceInfo;
-struct Object2;
+struct Scaleform_GFx_AS3_Abc_NamespaceInfo;
 
 struct NamespaceInfo
 {
-    int m0; // +0x0
+    int Kind; // +0x0
     uint8_t pad4[0x4];
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* NameURI_pStr; // +0x8
+    void* NameURI_Size; // +0x10
 };
 
-struct Object2
+struct Scaleform_GFx_AS3_Abc_NamespaceInfo
 {
-    int m0; // +0x0
+    int Kind; // +0x0
     uint8_t pad4[0x4];
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* NameURI_pStr; // +0x8
+    void* NameURI_Size; // +0x10
 };
 
 
-Object2* Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor(Object2* apArg1, NamespaceInfo* apArg2)
+Scaleform_GFx_AS3_Abc_NamespaceInfo* Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor(Scaleform_GFx_AS3_Abc_NamespaceInfo* apArg1, NamespaceInfo* apArg2)
 {
-    apArg1->m0 = apArg2->m0;
-    apArg1->m8 = apArg2->m8;
-    apArg1->m10 = apArg2->m10;
+    apArg1->Kind = apArg2->Kind;
+    apArg1->NameURI_pStr = apArg2->NameURI_pStr;
+    apArg1->NameURI_Size = apArg2->NameURI_Size;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor
@@ -531,18 +531,18 @@ struct NamespaceInfo;
 
 struct NamespaceInfo
 {
-    unsigned int m0; // +0x0
+    unsigned int Kind; // +0x0
     uint8_t pad4[0x4];
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* NameURI_pStr; // +0x8
+    void* NameURI_Size; // +0x10
 };
 
 
 NamespaceInfo* Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor_2(NamespaceInfo* apArg1)
 {
-    apArg1->m0 = 0xffffffff;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->Kind = 0xffffffff;
+    apArg1->NameURI_pStr = 0;
+    apArg1->NameURI_Size = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor_2
@@ -553,14 +553,14 @@ struct StringView;
 
 struct StringView
 {
-    void* m0; // +0x0
+    void* Data; // +0x0
 };
 
 extern unsigned char Scaleform_GFx_AS3_Abc_StringView_Empty[];
 
 StringView* Scaleform_GFx_AS3_Abc_StringView_ctor(StringView* apArg1)
 {
-    apArg1->m0 = Scaleform_GFx_AS3_Abc_StringView_Empty;
+    apArg1->Data = Scaleform_GFx_AS3_Abc_StringView_Empty;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_StringView_ctor
@@ -773,11 +773,11 @@ struct MemoryHeap
 
 struct MethodBodyInfo
 {
-    void* m0; // +0x0
+    void* obj_traits_Data_Data; // +0x0
     uint8_t pad8[0x28];
     void* m30; // +0x30
     uint8_t pad38[0x8];
-    void* m40; // +0x40
+    void* exception_info_Data_Data; // +0x40
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -785,8 +785,8 @@ extern unsigned char Scaleform_GFx_AS3_Abc_Code_vftable[];
 
 void* Scaleform_GFx_AS3_Abc_MethodBodyInfo_scalar_deleting_dtor(MethodBodyInfo* apArg1, int apArg2)
 {
-    Scaleform_Memory_pGlobalHeap->Free(apArg1->m40);
-    void* value = apArg1->m0;
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->exception_info_Data_Data);
+    void* value = apArg1->obj_traits_Data_Data;
     apArg1->m30 = Scaleform_GFx_AS3_Abc_Code_vftable;
     Scaleform_Memory_pGlobalHeap->Free(value);
     if ((apArg2 & 1) != 0)
@@ -816,29 +816,29 @@ struct MemoryHeap
     virtual void Free(void* pointer);
 };
 
-struct Object
+struct Scaleform_ArrayBase
 {
-    void* pointer;
-    uint64_t unknown008;
-    uint64_t unknown010;
+    void* Data_Data;
+    uint64_t Data_Size;
+    uint64_t Data_Policy;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayBase_Clear_long_339(Object* object)
+void Scaleform_ArrayBase_Clear_long_339(Scaleform_ArrayBase* object)
 {
-    if (object->unknown008 <= 0ull || (object->unknown010 & ~1ull) <= 0ull)
+    if (object->Data_Size <= 0ull || (object->Data_Policy & ~1ull) <= 0ull)
     {
-        object->unknown008 = 0ull;
+        object->Data_Size = 0ull;
         return;
     }
-    if (object->pointer != NULL)
+    if (object->Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
-        object->pointer = NULL;
+        Scaleform_Memory_pGlobalHeap->Free(object->Data_Data);
+        object->Data_Data = NULL;
     }
-    object->unknown010 = 0ull;
-    object->unknown008 = 0ull;
+    object->Data_Policy = 0ull;
+    object->Data_Size = 0ull;
 }
 }   // namespace ns_Scaleform_ArrayBase_Clear_long_339
 
@@ -861,29 +861,29 @@ struct MemoryHeap
     virtual void Free(void* pointer);
 };
 
-struct Object
+struct Scaleform_ArrayBase
 {
-    void* pointer;
-    uint64_t unknown008;
-    uint64_t unknown010;
+    void* Data_Data;
+    uint64_t Data_Size;
+    uint64_t Data_Policy;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayBase_Clear_ulong_339(Object* object)
+void Scaleform_ArrayBase_Clear_ulong_339(Scaleform_ArrayBase* object)
 {
-    if (object->unknown008 <= 0ull || (object->unknown010 & ~1ull) <= 0ull)
+    if (object->Data_Size <= 0ull || (object->Data_Policy & ~1ull) <= 0ull)
     {
-        object->unknown008 = 0ull;
+        object->Data_Size = 0ull;
         return;
     }
-    if (object->pointer != NULL)
+    if (object->Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
-        object->pointer = NULL;
+        Scaleform_Memory_pGlobalHeap->Free(object->Data_Data);
+        object->Data_Data = NULL;
     }
-    object->unknown010 = 0ull;
-    object->unknown008 = 0ull;
+    object->Data_Policy = 0ull;
+    object->Data_Size = 0ull;
 }
 }   // namespace ns_Scaleform_ArrayBase_Clear_ulong_339
 
@@ -906,29 +906,29 @@ struct MemoryHeap
     virtual void Free(void* pointer);
 };
 
-struct Object
+struct Scaleform_ArrayBase
 {
-    void* pointer;
-    uint64_t unknown008;
-    uint64_t unknown010;
+    void* Data_Data;
+    uint64_t Data_Size;
+    uint64_t Data_Policy;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayBase_Clear_ClassInfo(Object* object)
+void Scaleform_ArrayBase_Clear_ClassInfo(Scaleform_ArrayBase* object)
 {
-    if (object->unknown008 <= 0ull || (object->unknown010 & ~1ull) <= 0ull)
+    if (object->Data_Size <= 0ull || (object->Data_Policy & ~1ull) <= 0ull)
     {
-        object->unknown008 = 0ull;
+        object->Data_Size = 0ull;
         return;
     }
-    if (object->pointer != NULL)
+    if (object->Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
-        object->pointer = NULL;
+        Scaleform_Memory_pGlobalHeap->Free(object->Data_Data);
+        object->Data_Data = NULL;
     }
-    object->unknown010 = 0ull;
-    object->unknown008 = 0ull;
+    object->Data_Policy = 0ull;
+    object->Data_Size = 0ull;
 }
 }   // namespace ns_Scaleform_ArrayBase_Clear_ClassInfo
 
@@ -951,29 +951,29 @@ struct MemoryHeap
     virtual void Free(void* pointer);
 };
 
-struct Object
+struct Scaleform_ArrayBase
 {
-    void* pointer;
-    uint64_t unknown008;
-    uint64_t unknown010;
+    void* Data_Data;
+    uint64_t Data_Size;
+    uint64_t Data_Policy;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayBase_Clear_MetadataInfo(Object* object)
+void Scaleform_ArrayBase_Clear_MetadataInfo(Scaleform_ArrayBase* object)
 {
-    if (object->unknown008 <= 0ull || (object->unknown010 & ~1ull) <= 0ull)
+    if (object->Data_Size <= 0ull || (object->Data_Policy & ~1ull) <= 0ull)
     {
-        object->unknown008 = 0ull;
+        object->Data_Size = 0ull;
         return;
     }
-    if (object->pointer != NULL)
+    if (object->Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
-        object->pointer = NULL;
+        Scaleform_Memory_pGlobalHeap->Free(object->Data_Data);
+        object->Data_Data = NULL;
     }
-    object->unknown010 = 0ull;
-    object->unknown008 = 0ull;
+    object->Data_Policy = 0ull;
+    object->Data_Size = 0ull;
 }
 }   // namespace ns_Scaleform_ArrayBase_Clear_MetadataInfo
 
@@ -996,29 +996,29 @@ struct MemoryHeap
     virtual void Free(void* pointer);
 };
 
-struct Object
+struct Scaleform_ArrayBase
 {
-    void* pointer;
-    uint64_t unknown008;
-    uint64_t unknown010;
+    void* Data_Data;
+    uint64_t Data_Size;
+    uint64_t Data_Policy;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayBase_Clear_MethodBodyInfo(Object* object)
+void Scaleform_ArrayBase_Clear_MethodBodyInfo(Scaleform_ArrayBase* object)
 {
-    if (object->unknown008 <= 0ull || (object->unknown010 & ~1ull) <= 0ull)
+    if (object->Data_Size <= 0ull || (object->Data_Policy & ~1ull) <= 0ull)
     {
-        object->unknown008 = 0ull;
+        object->Data_Size = 0ull;
         return;
     }
-    if (object->pointer != NULL)
+    if (object->Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
-        object->pointer = NULL;
+        Scaleform_Memory_pGlobalHeap->Free(object->Data_Data);
+        object->Data_Data = NULL;
     }
-    object->unknown010 = 0ull;
-    object->unknown008 = 0ull;
+    object->Data_Policy = 0ull;
+    object->Data_Size = 0ull;
 }
 }   // namespace ns_Scaleform_ArrayBase_Clear_MethodBodyInfo
 
@@ -1041,29 +1041,29 @@ struct MemoryHeap
     virtual void Free(void* pointer);
 };
 
-struct Object
+struct Scaleform_ArrayBase
 {
-    void* pointer;
-    uint64_t unknown008;
-    uint64_t unknown010;
+    void* Data_Data;
+    uint64_t Data_Size;
+    uint64_t Data_Policy;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayBase_Clear_MethodInfo(Object* object)
+void Scaleform_ArrayBase_Clear_MethodInfo(Scaleform_ArrayBase* object)
 {
-    if (object->unknown008 <= 0ull || (object->unknown010 & ~1ull) <= 0ull)
+    if (object->Data_Size <= 0ull || (object->Data_Policy & ~1ull) <= 0ull)
     {
-        object->unknown008 = 0ull;
+        object->Data_Size = 0ull;
         return;
     }
-    if (object->pointer != NULL)
+    if (object->Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
-        object->pointer = NULL;
+        Scaleform_Memory_pGlobalHeap->Free(object->Data_Data);
+        object->Data_Data = NULL;
     }
-    object->unknown010 = 0ull;
-    object->unknown008 = 0ull;
+    object->Data_Policy = 0ull;
+    object->Data_Size = 0ull;
 }
 }   // namespace ns_Scaleform_ArrayBase_Clear_MethodInfo
 
@@ -1086,29 +1086,29 @@ struct MemoryHeap
     virtual void Free(void* pointer);
 };
 
-struct Object
+struct Scaleform_ArrayBase
 {
-    void* pointer;
-    uint64_t unknown008;
-    uint64_t unknown010;
+    void* Data_Data;
+    uint64_t Data_Size;
+    uint64_t Data_Policy;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayBase_Clear_ScriptInfo(Object* object)
+void Scaleform_ArrayBase_Clear_ScriptInfo(Scaleform_ArrayBase* object)
 {
-    if (object->unknown008 <= 0ull || (object->unknown010 & ~1ull) <= 0ull)
+    if (object->Data_Size <= 0ull || (object->Data_Policy & ~1ull) <= 0ull)
     {
-        object->unknown008 = 0ull;
+        object->Data_Size = 0ull;
         return;
     }
-    if (object->pointer != NULL)
+    if (object->Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
-        object->pointer = NULL;
+        Scaleform_Memory_pGlobalHeap->Free(object->Data_Data);
+        object->Data_Data = NULL;
     }
-    object->unknown010 = 0ull;
-    object->unknown008 = 0ull;
+    object->Data_Policy = 0ull;
+    object->Data_Size = 0ull;
 }
 }   // namespace ns_Scaleform_ArrayBase_Clear_ScriptInfo
 
@@ -1243,29 +1243,29 @@ struct MemoryHeap
     virtual void Free(void* pointer);
 };
 
-struct Object
+struct Scaleform_ArrayBase
 {
-    void* pointer;
-    uint64_t unknown008;
-    uint64_t unknown010;
+    void* Data_Data;
+    uint64_t Data_Size;
+    uint64_t Data_Policy;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayBase_Clear_Multiname(Object* object)
+void Scaleform_ArrayBase_Clear_Multiname(Scaleform_ArrayBase* object)
 {
-    if (object->unknown008 <= 0ull || (object->unknown010 & ~1ull) <= 0ull)
+    if (object->Data_Size <= 0ull || (object->Data_Policy & ~1ull) <= 0ull)
     {
-        object->unknown008 = 0ull;
+        object->Data_Size = 0ull;
         return;
     }
-    if (object->pointer != NULL)
+    if (object->Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
-        object->pointer = NULL;
+        Scaleform_Memory_pGlobalHeap->Free(object->Data_Data);
+        object->Data_Data = NULL;
     }
-    object->unknown010 = 0ull;
-    object->unknown008 = 0ull;
+    object->Data_Policy = 0ull;
+    object->Data_Size = 0ull;
 }
 }   // namespace ns_Scaleform_ArrayBase_Clear_Multiname
 
@@ -1288,29 +1288,29 @@ struct MemoryHeap
     virtual void Free(void* pointer);
 };
 
-struct Object
+struct Scaleform_ArrayBase
 {
-    void* pointer;
-    uint64_t unknown008;
-    uint64_t unknown010;
+    void* Data_Data;
+    uint64_t Data_Size;
+    uint64_t Data_Policy;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayBase_Clear_NamespaceSetInfo(Object* object)
+void Scaleform_ArrayBase_Clear_NamespaceSetInfo(Scaleform_ArrayBase* object)
 {
-    if (object->unknown008 <= 0ull || (object->unknown010 & ~1ull) <= 0ull)
+    if (object->Data_Size <= 0ull || (object->Data_Policy & ~1ull) <= 0ull)
     {
-        object->unknown008 = 0ull;
+        object->Data_Size = 0ull;
         return;
     }
-    if (object->pointer != NULL)
+    if (object->Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
-        object->pointer = NULL;
+        Scaleform_Memory_pGlobalHeap->Free(object->Data_Data);
+        object->Data_Data = NULL;
     }
-    object->unknown010 = 0ull;
-    object->unknown008 = 0ull;
+    object->Data_Policy = 0ull;
+    object->Data_Size = 0ull;
 }
 }   // namespace ns_Scaleform_ArrayBase_Clear_NamespaceSetInfo
 
@@ -1473,24 +1473,24 @@ struct File
     uint8_t pad24[0x4];
     unsigned char m28; // +0x28
     uint8_t pad29[0xb7];
-    void* me0; // +0xe0
-    void* me8; // +0xe8
-    unsigned __int64 mf0; // +0xf0
-    void* mf8; // +0xf8
-    void* m100; // +0x100
-    unsigned __int64 m108; // +0x108
-    void* m110; // +0x110
-    void* m118; // +0x118
-    unsigned __int64 m120; // +0x120
-    void* m128; // +0x128
-    void* m130; // +0x130
-    unsigned __int64 m138; // +0x138
-    void* m140; // +0x140
-    void* m148; // +0x148
-    unsigned __int64 m150; // +0x150
-    void* m158; // +0x158
-    void* m160; // +0x160
-    unsigned __int64 m168; // +0x168
+    void* Methods_Info_Data_Data; // +0xe0
+    void* Methods_Info_Data_Size; // +0xe8
+    unsigned __int64 Methods_Info_Data_Policy; // +0xf0
+    void* Metadata_Info_Data_Data; // +0xf8
+    void* Metadata_Info_Data_Size; // +0x100
+    unsigned __int64 Metadata_Info_Data_Policy; // +0x108
+    void* Traits_TraitInfos_Data_Data; // +0x110
+    void* Traits_TraitInfos_Data_Size; // +0x118
+    unsigned __int64 Traits_TraitInfos_Data_Policy; // +0x120
+    void* AS3_Classes_Info_Data_Data; // +0x128
+    void* AS3_Classes_Info_Data_Size; // +0x130
+    unsigned __int64 AS3_Classes_Info_Data_Policy; // +0x138
+    void* Scripts_Info_Data_Data; // +0x140
+    void* Scripts_Info_Data_Size; // +0x148
+    unsigned __int64 Scripts_Info_Data_Policy; // +0x150
+    void* MethodBodies_Info_Data_Data; // +0x158
+    void* MethodBodies_Info_Data_Size; // +0x160
+    unsigned __int64 MethodBodies_Info_Data_Policy; // +0x168
 };
 
 struct MemoryHeap
@@ -1518,66 +1518,66 @@ void File::Clear()
 {
     this->m20 = 0;
     Scaleform_GFx_AS3_Abc_ConstPool_Clear(&this->m28);
-    if (this->me8 > 0 && (unsigned __int64)(this->mf0 & -2) > 0)
+    if (this->Methods_Info_Data_Size > 0 && (unsigned __int64)(this->Methods_Info_Data_Policy & -2) > 0)
     {
-        if (this->me0 != 0)
+        if (this->Methods_Info_Data_Data != 0)
         {
-            Scaleform_Memory_pGlobalHeap->Free(this->me0);
-            this->me0 = 0;
+            Scaleform_Memory_pGlobalHeap->Free(this->Methods_Info_Data_Data);
+            this->Methods_Info_Data_Data = 0;
         }
-        (*(void**)&this->mf0) = 0;
+        (*(void**)&this->Methods_Info_Data_Policy) = 0;
     }
-    this->me8 = 0;
-    if (this->m100 > 0 && (unsigned __int64)(this->m108 & -2) > 0)
+    this->Methods_Info_Data_Size = 0;
+    if (this->Metadata_Info_Data_Size > 0 && (unsigned __int64)(this->Metadata_Info_Data_Policy & -2) > 0)
     {
-        if (this->mf8 != 0)
+        if (this->Metadata_Info_Data_Data != 0)
         {
-            Scaleform_Memory_pGlobalHeap->Free(this->mf8);
-            this->mf8 = 0;
+            Scaleform_Memory_pGlobalHeap->Free(this->Metadata_Info_Data_Data);
+            this->Metadata_Info_Data_Data = 0;
         }
-        (*(void**)&this->m108) = 0;
+        (*(void**)&this->Metadata_Info_Data_Policy) = 0;
     }
-    this->m100 = 0;
-    if (this->m118 > 0 && (unsigned __int64)(this->m120 & -2) > 0)
+    this->Metadata_Info_Data_Size = 0;
+    if (this->Traits_TraitInfos_Data_Size > 0 && (unsigned __int64)(this->Traits_TraitInfos_Data_Policy & -2) > 0)
     {
-        if (this->m110 != 0)
+        if (this->Traits_TraitInfos_Data_Data != 0)
         {
-            Scaleform_Memory_pGlobalHeap->Free(this->m110);
-            this->m110 = 0;
+            Scaleform_Memory_pGlobalHeap->Free(this->Traits_TraitInfos_Data_Data);
+            this->Traits_TraitInfos_Data_Data = 0;
         }
-        (*(void**)&this->m120) = 0;
+        (*(void**)&this->Traits_TraitInfos_Data_Policy) = 0;
     }
-    this->m118 = 0;
-    if (this->m130 > 0 && (unsigned __int64)(this->m138 & -2) > 0)
+    this->Traits_TraitInfos_Data_Size = 0;
+    if (this->AS3_Classes_Info_Data_Size > 0 && (unsigned __int64)(this->AS3_Classes_Info_Data_Policy & -2) > 0)
     {
-        if (this->m128 != 0)
+        if (this->AS3_Classes_Info_Data_Data != 0)
         {
-            Scaleform_Memory_pGlobalHeap->Free(this->m128);
-            this->m128 = 0;
+            Scaleform_Memory_pGlobalHeap->Free(this->AS3_Classes_Info_Data_Data);
+            this->AS3_Classes_Info_Data_Data = 0;
         }
-        (*(void**)&this->m138) = 0;
+        (*(void**)&this->AS3_Classes_Info_Data_Policy) = 0;
     }
-    this->m130 = 0;
-    if (this->m148 > 0 && (unsigned __int64)(this->m150 & -2) > 0)
+    this->AS3_Classes_Info_Data_Size = 0;
+    if (this->Scripts_Info_Data_Size > 0 && (unsigned __int64)(this->Scripts_Info_Data_Policy & -2) > 0)
     {
-        if (this->m140 != 0)
+        if (this->Scripts_Info_Data_Data != 0)
         {
-            Scaleform_Memory_pGlobalHeap->Free(this->m140);
-            this->m140 = 0;
+            Scaleform_Memory_pGlobalHeap->Free(this->Scripts_Info_Data_Data);
+            this->Scripts_Info_Data_Data = 0;
         }
-        (*(void**)&this->m150) = 0;
+        (*(void**)&this->Scripts_Info_Data_Policy) = 0;
     }
-    this->m148 = 0;
-    if (this->m160 > 0 && (unsigned __int64)(this->m168 & -2) > 0)
+    this->Scripts_Info_Data_Size = 0;
+    if (this->MethodBodies_Info_Data_Size > 0 && (unsigned __int64)(this->MethodBodies_Info_Data_Policy & -2) > 0)
     {
-        if (this->m158 != 0)
+        if (this->MethodBodies_Info_Data_Data != 0)
         {
-            Scaleform_Memory_pGlobalHeap->Free(this->m158);
-            this->m158 = 0;
+            Scaleform_Memory_pGlobalHeap->Free(this->MethodBodies_Info_Data_Data);
+            this->MethodBodies_Info_Data_Data = 0;
         }
-        (*(void**)&this->m168) = 0;
+        (*(void**)&this->MethodBodies_Info_Data_Policy) = 0;
     }
-    this->m160 = 0;
+    this->MethodBodies_Info_Data_Size = 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_File_Clear
 
@@ -1833,16 +1833,16 @@ namespace Scaleform
 					public:
 						struct ExceptionInfo
 						{
-							unsigned int start;         // 0x0
-							unsigned int end;           // 0x4
-							unsigned int m_unk8;        // 0x8
-							unsigned int m_unkC;        // 0xc
-							unsigned int m_unk10;       // 0x10
+							unsigned int from;         // 0x0
+							unsigned int to;           // 0x4
+							unsigned int target;        // 0x8
+							unsigned int exc_type_ind;        // 0xc
+							unsigned int var_name_ind;       // 0x10
 						};
 
 						struct InfoArray
 						{
-							ExceptionInfo* pData;       // 0x0
+							ExceptionInfo* info_Data_Data;       // 0x0
 							unsigned __int64 Size;      // 0x8
 							unsigned __int64 Capacity;  // 0x10
 						};
@@ -1859,9 +1859,9 @@ namespace Scaleform
 
 					for (; handler_num < size; ++handler_num)
 					{
-						const ExceptionInfo& info = this->info.pData[handler_num];
+						const ExceptionInfo& info = this->info.info_Data_Data[handler_num];
 
-						if (offset >= info.start && offset <= info.end)
+						if (offset >= info.from && offset <= info.to)
 							return true;
 					}
 
@@ -3671,9 +3671,9 @@ namespace GFx { namespace AS3 { namespace Abc { class NamespaceInfo; } } }
 struct ArrayDefaultPolicy {};
 template<class T, int N> struct AllocatorLH {};
 template<class T, class A, class P> struct ArrayData {
-    void* data;
-    unsigned __int64 size;
-    unsigned __int64 capacity;
+    void* Data;
+    unsigned __int64 Size;
+    unsigned __int64 Policy;
     void Resize(unsigned __int64 newSize);
 };
 }
@@ -3681,16 +3681,16 @@ typedef Scaleform::ArrayData<Scaleform::GFx::AS3::Abc::NamespaceInfo,
     Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::NamespaceInfo, 339>,
     Scaleform::ArrayDefaultPolicy> ArrData;
 void ArrData::Resize(unsigned __int64 newSize) {
-    unsigned __int64 old = size;
+    unsigned __int64 old = Size;
     if (newSize < old) {
-        if (newSize < capacity / 2)
+        if (newSize < Policy / 2)
             Scaleform_ArrayDataBase_Reserve_NamespaceInfo(this, this, newSize);
-    } else if (newSize > capacity) {
+    } else if (newSize > Policy) {
         Scaleform_ArrayDataBase_Reserve_NamespaceInfo(this, this, newSize + (newSize >> 2));
     }
-    size = newSize;
+    Size = newSize;
     if (newSize <= old) return;
-    char* p = (char*)data + old * 0x18;
+    char* p = (char*)Data + old * 0x18;
     unsigned __int64 n = newSize - old;
     for (unsigned __int64 i = 0; i < n; ++i) {
         if (p) {
@@ -3852,29 +3852,29 @@ void ArrayData<Scaleform::GFx::AS3::Abc::NamespaceSetInfo, AllocatorLH_POD<Scale
 namespace ns_Scaleform_ArrayData_Resize_StringView {
 extern uint8_t Scaleform_GFx_AS3_Abc_StringView_Empty;
 
-struct Object {
-    void** data;
-    uint64_t count;
-    uint64_t capacity;
+struct Scaleform_ArrayData {
+    void** Data;
+    uint64_t Size;
+    uint64_t Policy;
 };
 
-void Scaleform_ArrayDataBase_Reserve_StringView(Object* destination, Object* source, uint64_t newCapacity);
+void Scaleform_ArrayDataBase_Reserve_StringView(Scaleform_ArrayData* destination, Scaleform_ArrayData* source, uint64_t newCapacity);
 
-void Scaleform_ArrayData_Resize_StringView(Object* array, uint64_t newSize)
+void Scaleform_ArrayData_Resize_StringView(Scaleform_ArrayData* array, uint64_t newSize)
 {
-    uint64_t oldCount = array->count;
+    uint64_t oldCount = array->Size;
 
     if (newSize < oldCount) {
-        if (newSize < array->capacity / 2)
+        if (newSize < array->Policy / 2)
             Scaleform_ArrayDataBase_Reserve_StringView(array, array, newSize);
-    } else if (newSize > array->capacity) {
+    } else if (newSize > array->Policy) {
         Scaleform_ArrayDataBase_Reserve_StringView(array, array, newSize + newSize / 4);
     }
 
-    array->count = newSize;
+    array->Size = newSize;
 
     if (newSize > oldCount) {
-        void** slot = array->data + oldCount;
+        void** slot = array->Data + oldCount;
         uint64_t remaining = newSize - oldCount;
         while (remaining != 0) {
             if (slot)

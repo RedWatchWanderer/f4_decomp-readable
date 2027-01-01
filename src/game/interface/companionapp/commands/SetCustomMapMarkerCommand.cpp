@@ -37,7 +37,7 @@ namespace ns_SetCustomMapMarkerCommand_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -49,11 +49,11 @@ bool SetCustomMapMarkerCommand_lambda_4b841932_operator_call(void* context, Entr
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -102,8 +102,8 @@ struct SetCustomMapMarkerCommand {
     PipboyCommandResult* pValidationResult;
     PipboyCommandResult* pExecutionResult;
     void* unk20;
-    float x;
-    float y;
+    float fPositionX;
+    float fPositionY;
     bool isLocalMap;
 
     void Init(Json::Value& arParams);
@@ -112,8 +112,8 @@ struct SetCustomMapMarkerCommand {
 // Reads the command's arguments from a JSON array.
 void SetCustomMapMarkerCommand::Init(Json::Value& arParams)
 {
-    x = arParams.Json_Value_operator_index_uint_jsoncpp(0).asFloat();
-    y = arParams.Json_Value_operator_index_uint_jsoncpp(1).asFloat();
+    fPositionX = arParams.Json_Value_operator_index_uint_jsoncpp(0).asFloat();
+    fPositionY = arParams.Json_Value_operator_index_uint_jsoncpp(1).asFloat();
     if (arParams.Json_Value_size() >= 3) {
         isLocalMap = arParams.Json_Value_operator_index_uint_jsoncpp(2).asBool();
     }

@@ -117,16 +117,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int TES_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -150,8 +150,8 @@ public:
 };
 
 struct Callback {
-    bool*              result;   // 00
-    Checker* checker;  // 08
+    bool*              bres;   // 00
+    Checker* __this;  // 08
 
     uint32_t TES_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
@@ -159,7 +159,7 @@ struct Callback {
 uint32_t Callback::TES_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
-        *result &= checker->Unk04(a_item);
+        *bres &= __this->Unk04(a_item);
     }
     return 1;
 }
@@ -173,7 +173,7 @@ extern "C" void* AddCellGrassTask_vftable;
 struct AddCellGrassTask {
     void* vtable;
     uint8_t unk08[0x58];
-    void* ptr60;
+    void* rCell;
     uint32_t x;
     uint32_t y;
     uint8_t bCancel;
@@ -183,7 +183,7 @@ extern "C" AddCellGrassTask* AddCellGrassTask_ctor(AddCellGrassTask* self, void*
 {
     QueuedFile_ctor(self, IO_TASK_PRIORITY_LOW, 0, true);
     self->vtable = &AddCellGrassTask_vftable;
-    self->ptr60 = arCell;
+    self->rCell = arCell;
     self->bCancel = 0;
     TESObjectCELL_GetDataXandY(arCell, &self->x, &self->y);
     return self;
@@ -297,7 +297,7 @@ class TESObjectREFR
 {
 public:
     unsigned long long unk00;
-    unsigned long long unk08;
+    unsigned long long SourceFiles;
     unsigned long long unk10;
     unsigned long long unk18;
     NiRefObject counted;        // 0x20
@@ -307,21 +307,21 @@ public:
     unsigned long long unk48;
     unsigned long long unk50;
     unsigned long long unk58;
-    unsigned long long unk60;
-    unsigned long long unk68;
+    unsigned long long mLock;
+    unsigned long long pSinksA_pBuffer;
     unsigned long long unk70;
     unsigned long long unk78;
-    unsigned long long unk80;
+    unsigned long long pPendingRegistersA_pBuffer;
     unsigned long long unk88;
     unsigned long long unk90;
-    unsigned long long unk98;
+    unsigned long long pPendingUnregistersA_pBuffer;
     unsigned long long unka0;
     unsigned long long unka8;
     unsigned long long unkb0;
-    unsigned long long unkb8;
+    unsigned long long pParentCell;
     unsigned long long unkc0;
     unsigned long long unkc8;
-    NiPoint3A position;         // 0xd0
+    NiPoint3A data_Location;         // 0xd0
 };
 
 template <class T>
@@ -379,20 +379,20 @@ class FindClosestReference
 public:
     BSContainer::ForEachResult FindClosestReference_operator_call(NiPointer<TESObjectREFR>& aspRef) const;
 
-    NiPoint3 m_origin;
-    mutable float m_fClosestDist;
-    NiPointer<TESObjectREFR>* m_pClosest;
+    NiPoint3 Center;
+    mutable float fClosestDistSqr;
+    NiPointer<TESObjectREFR>* rspClosestRef;
 };
 
 BSContainer::ForEachResult FindClosestReference::FindClosestReference_operator_call(NiPointer<TESObjectREFR>& aspRef) const
 {
-    NiPoint3A delta = aspRef.m_pObject->position - NiPoint3A(m_origin);
+    NiPoint3A delta = aspRef.m_pObject->data_Location - NiPoint3A(Center);
     float dist = delta.SqrLength();
-    if (dist >= m_fClosestDist)
+    if (dist >= fClosestDistSqr)
         return BSContainer::kContinue;
 
-    m_fClosestDist = dist;
-    *m_pClosest = aspRef;
+    fClosestDistSqr = dist;
+    *rspClosestRef = aspRef;
     return BSContainer::kContinue;
 }
 }   // namespace ns_FindClosestReference_operator_call
@@ -531,39 +531,39 @@ struct WorldReferenceVTable
 struct BaseForm
 {
     void* vtable;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t loadOrder;
-    uint8_t type;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
 struct WorldReference
 {
     WorldReferenceVTable* vtable;
     unsigned char referenceState[0xd8];
-    BaseForm* baseForm;
+    BaseForm* data_pObjectReference;
     void* parentCell;
-    void* loadedData;
-    void* referenceData;
-    ExtraDataList* extraData;
+    void* pLoadedData;
+    void* pInventoryList;
+    ExtraDataList* spExtraList;
 
-    ExtraDataList* GetExtraData() const { return extraData; }
+    ExtraDataList* GetExtraData() const { return spExtraList; }
     SceneObject* GetSceneObject() { return vtable->GetSceneObject(this); }
 };
 
 struct ReferencePtr
 {
-    WorldReference* reference;
+    WorldReference* m_pObject;
 
-    WorldReference* Get() const { return reference; }
+    WorldReference* Get() const { return m_pObject; }
 };
 
 bool TESObjectREFR_IsMarker(WorldReference* reference);
 
 struct VisibilityVisitor
 {
-    uint8_t visibility;
+    uint8_t bCull;
 
     uint32_t SetCullMarkersFunctor_operator_call(const ReferencePtr& target);
 };
@@ -573,11 +573,11 @@ uint32_t VisibilityVisitor::SetCullMarkersFunctor_operator_call(const ReferenceP
     if (target.Get() && target.Get()->GetSceneObject())
     {
         if (TESObjectREFR_IsMarker(target.Get()) ||
-            (target.Get()->GetExtraData()->GetPrimitive() && target.Get()->baseForm &&
-             target.Get()->baseForm->type == 0x1b))
+            (target.Get()->GetExtraData()->GetPrimitive() && target.Get()->data_pObjectReference &&
+             target.Get()->data_pObjectReference->cFormType == 0x1b))
         {
             SceneObject* scene = target.Get()->GetSceneObject();
-            scene->vtable->SetVisibility(scene, visibility);
+            scene->vtable->SetVisibility(scene, bCull);
         }
 
         SceneObject* scene = target.Get()->GetSceneObject();
@@ -603,16 +603,16 @@ uint32_t VisibilityVisitor::SetCullMarkersFunctor_operator_call(const ReferenceP
 struct Markers;
 struct Ref {
     char pad0[0xE0];
-    void* bound;
+    void* data_pObjectReference;
 };
 
 struct Functor {
-    void* key;
-    unsigned char flag;
+    void* pBoundMarker;
+    unsigned char bCull;
 };
 
 struct RefHolder {
-    Ref* ref;
+    Ref* m_pObject;
 };
 
 typedef void (*SetFn)(Markers*, unsigned char);
@@ -620,10 +620,10 @@ typedef void (*SetFn)(Markers*, unsigned char);
 int SetCullMarkersMultiBoundFunctor_operator_call(Functor* self, RefHolder* h);
 int SetCullMarkersMultiBoundFunctor_operator_call(Functor* self, RefHolder* h)
 {
-    Ref* r = h->ref;
-    if (r && (Markers *)((TESObjectREFR *)r)->Get3D() && h->ref->bound == self->key) {
-        Markers* m = (Markers *)((TESObjectREFR *)h->ref)->Get3D();
-        (*(SetFn**)m)[45](m, self->flag);
+    Ref* r = h->m_pObject;
+    if (r && (Markers *)((TESObjectREFR *)r)->Get3D() && h->m_pObject->data_pObjectReference == self->pBoundMarker) {
+        Markers* m = (Markers *)((TESObjectREFR *)h->m_pObject)->Get3D();
+        (*(SetFn**)m)[45](m, self->bCull);
     }
     return BSContainer::Continue;
 }
@@ -641,13 +641,13 @@ extern "C" void QueuedFile_QueueMe(void* handles);
 struct IOTask {
     virtual ~IOTask();
     uint8_t pad08[0x28];
-    volatile long refCount;
+    volatile long iRefCount;
 };
 
 // Queued resource collection (TESQueuedHandles of TESModelDB): vtable at 0, handle block at 8.
-struct QueuedCollection {
+struct BSAutoQueuedResourceCollection_TESModelDB_TESQueuedHandles {
     void* vtbl;
-    IOTask* handles;
+    IOTask* spCollection;
 
     void* DeletingDtor(uint32_t flags);
 };
@@ -662,14 +662,14 @@ static inline void* GetMemMgr() {
 // Releases the queued handles, drops the handle block reference and
 // optionally frees the collection itself.
 // src: reasoned name
-void* QueuedCollection::DeletingDtor(uint32_t flags)
+void* BSAutoQueuedResourceCollection_TESModelDB_TESQueuedHandles::DeletingDtor(uint32_t flags)
 {
     vtbl = BSAutoQueuedResourceCollection_TESModelDB_TESQueuedHandles_vftable;
-    if (handles) {
-        QueuedFile_QueueMe(handles);
+    if (spCollection) {
+        QueuedFile_QueueMe(spCollection);
     }
-    IOTask* block = handles;
-    if (block && _InterlockedDecrement(&block->refCount) == 0) {
+    IOTask* block = spCollection;
+    if (block && _InterlockedDecrement(&block->iRefCount) == 0) {
         delete block;
     }
     if (flags & 1) {
@@ -698,8 +698,8 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned
 
 struct ReferenceList
 {
-    ReferencedObject* reference;
-    ReferenceLink* head;
+    ReferencedObject* m_item;
+    ReferenceLink* m_pkNext;
 
     ReferenceList* BSSimpleList_NiPointer_ImageSpaceModifierInstance_scalar_deleting_dtor(uint32_t flags);
 };
@@ -732,20 +732,20 @@ void MemoryManager_UpdateInitState(void* context, void* kind);
 void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
-struct ArrayObject {
+struct BSTArray_BGSDefaultObject_ptr {
     BSTArrayHeapAllocator allocator;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 // Releases the array contents, then frees the object itself when the
 // destructor flags ask for deallocation.
-void* BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_scalar_deleting_dtor(ArrayObject* object, uint32_t flags)
+void* BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_BGSDefaultObject_ptr* object, uint32_t flags)
 {
     if (object->allocator.data != 0) {
         object->allocator.Deallocate();
-        object->size = 0;
+        object->iSize = 0;
     }
-    BSTArrayBase_dtor(&object->size);
+    BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -891,13 +891,13 @@ struct TESObjectREFR {
     volatile long refCount;
 };
 
-struct NiPointer_TESObjectREFR_scalar_deleting_dtor_Struct {
-    TESObjectREFR* ptr;
+struct NiPointer_TESObjectREFR {
+    TESObjectREFR* m_pObject;
 };
 
-extern "C" NiPointer_TESObjectREFR_scalar_deleting_dtor_Struct* NiPointer_TESObjectREFR_scalar_deleting_dtor(NiPointer_TESObjectREFR_scalar_deleting_dtor_Struct* self, int flags)
+extern "C" NiPointer_TESObjectREFR* NiPointer_TESObjectREFR_scalar_deleting_dtor(NiPointer_TESObjectREFR* self, int flags)
 {
-    TESObjectREFR* obj = self->ptr;
+    TESObjectREFR* obj = self->m_pObject;
     if (obj != nullptr) {
         TESObjectREFR* base = reinterpret_cast<TESObjectREFR*>(
             reinterpret_cast<uint8_t*>(obj) + 0x20);

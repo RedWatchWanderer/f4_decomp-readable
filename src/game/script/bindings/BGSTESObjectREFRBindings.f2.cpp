@@ -105,7 +105,7 @@ struct IVirtualMachine {
     virtual void Slot58();
     virtual void Slot59();
     virtual void PostCachedErrorToLogger(const ICachedErrorMessage& message, unsigned int stackId, int severity);
-    int refCount;
+    int uiRefCount;
     bool GameScript_latentMem_ObjectReference_ApplyHavokImpulse(unsigned int stackId, TESObjectREFR* self, float x, float y, float z, float magnitude);
 };
 
@@ -266,16 +266,16 @@ struct ApplyHavokImpulseFunctor {
     IVirtualMachine* vm;
 };
 
-struct FunctorPointer {
-    ApplyHavokImpulseFunctor* ptr;
-    explicit FunctorPointer(ApplyHavokImpulseFunctor* p) throw() : ptr(p)
+struct BSTSmartPointer_GameScript_DelayFunctor {
+    ApplyHavokImpulseFunctor* pPtr;
+    explicit BSTSmartPointer_GameScript_DelayFunctor(ApplyHavokImpulseFunctor* p) throw() : pPtr(p)
     {
-        if (ptr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&ptr->refCount));
+        if (pPtr)
+            _InterlockedIncrement(reinterpret_cast<long*>(&pPtr->refCount));
     }
-    ~FunctorPointer() throw()
+    ~BSTSmartPointer_GameScript_DelayFunctor() throw()
     {
-        ApplyHavokImpulseFunctor* object = ptr;
+        ApplyHavokImpulseFunctor* object = pPtr;
         if (object) {
             if (_InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0)
                 reinterpret_cast<void (**)(ApplyHavokImpulseFunctor*, int)>(object->vtable)[0](object, 1u);
@@ -303,7 +303,7 @@ void MemoryManager_UpdateInitState(void* heap, void* flags) throw();
 void* MemoryManager_Allocate(void* heap, size_t size, size_t align, bool flag) throw();
 void atexit_atonexit(void (*function)()) throw();
 unsigned int* TESObjectREFR_GetHandle(TESObjectREFR* self, unsigned int* handle) throw();
-bool GameVM_QueuePostRenderCall(void* gameVM, const FunctorPointer& functor) throw();
+bool GameVM_QueuePostRenderCall(void* gameVM, const BSTSmartPointer_GameScript_DelayFunctor& functor) throw();
 
 bool IVirtualMachine::GameScript_latentMem_ObjectReference_ApplyHavokImpulse(unsigned int auiStackID, TESObjectREFR* self, float arg1, float arg2, float arg3, float arg4)
 {
@@ -346,12 +346,12 @@ bool IVirtualMachine::GameScript_latentMem_ObjectReference_ApplyHavokImpulse(uns
                 (&functor->magnitude)[0] = arg4;
                 *&functor->vm = this;
                 if (this) {
-                    _InterlockedIncrement(reinterpret_cast<long*>(&this->refCount));
+                    _InterlockedIncrement(reinterpret_cast<long*>(&this->uiRefCount));
                 }
             } else {
                 functor = 0;
             }
-            result = GameVM_QueuePostRenderCall(BSTSingletonSDMBase_pinstanceS_GameVM, FunctorPointer(functor));
+            result = GameVM_QueuePostRenderCall(BSTSingletonSDMBase_pinstanceS_GameVM, BSTSmartPointer_GameScript_DelayFunctor(functor));
             failed = false;
         }
     } else {
@@ -430,9 +430,9 @@ struct CachedErrorMessage
 struct TESObjectREFR
 {
     char _pad0[0xc8];
-    float angleZ;      // data.Angle.z, +0xc8
+    float data_Angle_z;      // data.Angle.z, +0xc8
     char _pad1[4];
-    float location[4]; // data.Location, +0xd0
+    float data_Location[4]; // data.Location, +0xd0
 };
 
 // vftable of CachedErrorMessageImpl<char const *>.  // src: PDB 1.10.155
@@ -470,7 +470,7 @@ extern "C" float mem_ObjectReference_GetHeadingAngle(
 
     if (arg1 != nullptr)
     {
-        __m128 delta = _mm_sub_ps(_mm_load_ps(arg1->location), _mm_load_ps(apSelf->location));
+        __m128 delta = _mm_sub_ps(_mm_load_ps(arg1->data_Location), _mm_load_ps(apSelf->data_Location));
         float dx = delta.m128_f32[0];
         float dy = delta.m128_f32[1];
         kheadingToTarget.direction.m128_f32[0] = dx;
@@ -481,7 +481,7 @@ extern "C" float mem_ObjectReference_GetHeadingAngle(
 
         float angle = NiPoint3_GetZAngleFromVector(&kheadingToTarget.direction);
         float halfTurn = 180.0f;
-        angle = angle - self->angleZ;
+        angle = angle - self->data_Angle_z;
         angle = angle * RAD_TO_DEG_BGSTESObjectREFRBindings;
         if (angle > halfTurn)
             return fmodf_2(angle - -180.0f, 360.0f) - halfTurn;
@@ -646,18 +646,18 @@ class Cond { void* vptr; public:
 class TESObjectREFR {
 public:
     char pad0[0x28];
-    volatile long refCount;
+    volatile long m_uiRefCount;
     char pad1[0x2b];
     Cond cond;   // +0x58
 };
-class State { public: void* array; char pad[8]; unsigned int mode; }; // mode +0x10
-class Holder { public: TESObjectREFR* refr; };
+class State { public: void* rArray; char pad[8]; unsigned int uiOption; }; // mode +0x10
+class Holder { public: TESObjectREFR* m_pObject; };
 class Lambda {
 public:
-    State* state;       // +0x00
-    Holder* holder;     // +0x08
-    int* counter1;      // +0x10
-    int* counter2;      // +0x18
+    State* __this;       // +0x00
+    Holder* spitem;     // +0x08
+    int* uinonzeroResourceCount;      // +0x10
+    int* uimatchingResourceCount;      // +0x18
 };
 
 struct WC { int* p; };
@@ -665,32 +665,32 @@ struct WC { int* p; };
 // src: PC_PDB_2019 0x141407cc0
 int BGSTESObjectREFRBindings_lambda_a27eebe4_operator_call(Lambda* self, Arg* arInfo)
 {
-    Holder* holder = self->holder;
-    WC c1w = { self->counter1 };
-    State* st = self->state;
-    TESObjectREFR* refr = holder->refr;
+    Holder* holder = self->spitem;
+    WC c1w = { self->uinonzeroResourceCount };
+    State* st = self->__this;
+    TESObjectREFR* refr = holder->m_pObject;
     Cond* cond = &refr->cond;
     int result = 1;
     float v1 = cond->get();
     if (v1 != 0.0f) {
         ++*c1w.p;
-        if (st->mode != 0) {
+        if (st->uiOption != 0) {
             float v2 = cond->check(arInfo);
             float diff = v2 - v1;
-            if (st->mode == 1) {
+            if (st->uiOption == 1) {
                 if (diff == 0.0f) goto ok;
             } else {
                 if (diff != 0.0f) goto ok;
             }
         }
     } else goto ok;
-    if (self->state->mode >= 2) { ++*self->counter2; goto ok; }
+    if (self->__this->uiOption >= 2) { ++*self->uimatchingResourceCount; goto ok; }
     {
-        TESObjectREFR* refr2 = self->holder->refr;
-        if (refr2) _InterlockedIncrement(&refr2->refCount);
+        TESObjectREFR* refr2 = self->spitem->m_pObject;
+        if (refr2) _InterlockedIncrement(&refr2->m_uiRefCount);
         typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > Handle;
         Handle h(refr2);
-        ((BSTArray<TESObjectREFR*, BSScrapArrayAllocator>*)self->state->array)->Add(h);
+        ((BSTArray<TESObjectREFR*, BSScrapArrayAllocator>*)self->__this->rArray)->Add(h);
         result = 0;
     }
 ok:
@@ -1035,9 +1035,9 @@ public:
 
     template <class F> bool CheckItem(TESObjectREFR& arItem, const ActorValueInfo& arInfo, const F& arFunctor);
 
-    void* pVTable;
-    void* pUnknown08;
-    RESOURCE_FILTER eFilter;
+    void* rArray;
+    void* pFilter;
+    RESOURCE_FILTER uiOption;
 };
 
 // src: PC_PDB_2019 0x14141bc40
@@ -1050,10 +1050,10 @@ bool GetWorkshopResourceObjectsLinkedRefChildVisitor::CheckItem<AddResourceObjec
     if (fbase != 0.0f)
     {
         bResult = true;
-        if (eFilter != kAll)
+        if (uiOption != kAll)
         {
             float fdamage = rOwner.GetActorValue(arInfo) - fbase;
-            if (eFilter == kDamaged)
+            if (uiOption == kDamaged)
                 bResult = fdamage != 0.0f;
             else
                 bResult = fdamage == 0.0f;
@@ -1097,8 +1097,8 @@ struct TESObjectREFR
 
 struct GetWorkshopResourceObjectsLinkedRefChildVisitor
 {
-    uintptr_t unk00;
-    uintptr_t unk08;
+    uintptr_t rArray;
+    uintptr_t pFilter;
     uint32_t uiOption;
 
     bool GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_CheckItem_lambda_d3f89d16(const TESObjectREFR& ref, const ActorValueInfo& info,

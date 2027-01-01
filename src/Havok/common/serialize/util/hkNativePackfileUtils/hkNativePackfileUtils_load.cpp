@@ -36,7 +36,7 @@ extern "C" void copySection(const hkPackfileSectionHeader* srcSh, hkPackfileSect
 template <typename T>
 class hkLocalArray : public hkArray<T> {
 public:
-    T* m_initialBuf;
+    T* m_localMemory;
     int m_initialCapacity;
 
     inline hkLocalArray(int capacity) : m_initialCapacity(capacity) {
@@ -46,10 +46,10 @@ public:
             this->m_data = 0;
         }
         this->m_capacityAndFlags = capacity | (int)0x80000000;
-        m_initialBuf = this->m_data;
+        m_localMemory = this->m_data;
     }
     inline ~hkLocalArray() {
-        T* p = m_initialBuf;
+        T* p = m_localMemory;
         if (p == this->m_data) {
             this->m_size = 0;
         }

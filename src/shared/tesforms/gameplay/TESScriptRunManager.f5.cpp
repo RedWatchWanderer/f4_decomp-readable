@@ -26,21 +26,21 @@ inline void HeapFree(void* memory)
 }
 
 // The engine's small heap string: the text pointer and its 16-bit length and capacity.
-class BSString {
+class BSStringT_char_1 {
 public:
-    char* data;
-    uint16_t size;
-    uint16_t capacity;
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 
-    BSString() : data(0), size(0), capacity(0) {}
-    ~BSString()
+    BSStringT_char_1() : pString(0), sLen(0), sMaxLen(0) {}
+    ~BSStringT_char_1()
     {
-        if (data)
-            HeapFree(data);
+        if (pString)
+            HeapFree(pString);
     }
 };
 
-int FormatBSString(BSString* text, const char* format, ...);
+int FormatBSString(BSStringT_char_1* text, const char* format, ...);
 
 class TESObjectREFR;
 
@@ -107,18 +107,18 @@ public:
     virtual void GetFormEditorIDLength();
     virtual const char* GetFormEditorID() const;
 
-    bool IsTemporary() const { return ((formFlags >> 14) & 1) != 0; }
+    bool IsTemporary() const { return ((iFormFlags >> 14) & 1) != 0; }
 
-    TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
 class TESGlobal : public TESForm {
 public:
-    BSString formEditorID;
+    BSStringT_char_1 formEditorID;
     float value;
 };
 
@@ -126,33 +126,33 @@ public:
 class TESObjectCELL : public TESForm {
 public:
     TESFullName fullName;
-    BSSpinLock grassCreateLock;
-    BSSpinLock grassTaskLock;
-    uint16_t cellFlags;
-    uint16_t cellGameFlags;
-    uint8_t cellState;
+    BSSpinLock GrassCreateLock;
+    BSSpinLock GrassTaskLock;
+    uint16_t sCellFlags;
+    uint16_t sCellGameFlags;
+    uint8_t cCellState;
 };
 
 class TESObjectREFR : public TESForm {
 public:
     uint8_t m_scriptRunning[0x98];
-    TESObjectCELL* parentCell;
+    TESObjectCELL* pParentCell;
 };
 
 
 class Script : public TESForm {
 public:
-    SCRIPT_HEADER header;
-    char* text;
-    char* data;
+    SCRIPT_HEADER m_header;
+    char* m_text;
+    char* m_data;
 };
 
 
 
 struct SCRIPT_REFERENCED_OBJECT {
-    BSString editorID;
-    TESForm* form;
-    uint32_t variableID;
+    BSStringT_char_1 cEditorID;
+    TESForm* pForm;
+    uint32_t uiVariableID;
 };
 
 typedef bool ExecuteFunction_t(const SCRIPT_PARAMETER* parameters, const char* compiledParams, TESObjectREFR* refObject,
@@ -160,18 +160,18 @@ typedef bool ExecuteFunction_t(const SCRIPT_PARAMETER* parameters, const char* c
                                uint32_t& offset);
 
 struct SCRIPT_FUNCTION {
-    const char* functionName;
-    const char* shortName;
-    int32_t output;
-    const char* helpString;
-    bool referenceFunction;
-    uint16_t paramCount;
-    SCRIPT_PARAMETER* parameters;
-    ExecuteFunction_t* executeFunction;
-    void* compileFunction;
-    void* conditionFunction;
-    bool editorFilter;
-    bool invalidatesCellList;
+    const char* pFunctionName;
+    const char* pShortName;
+    int32_t eOutput;
+    const char* pHelpString;
+    bool bReferenceFunction;
+    uint16_t sParamCount;
+    SCRIPT_PARAMETER* pParameters;
+    ExecuteFunction_t* pExecuteFunction;
+    void* pCompileFunction;
+    void* pConditionFunction;
+    bool bEditorFilter;
+    bool bInvalidatesCellList;
 };
 
 struct CExpression;
@@ -183,20 +183,20 @@ struct CExpression {
     CExpression() { CExpression_ctor(this); }
     ~CExpression() { CExpression_dtor(this); }
 
-    int m_eExpressionError;
-    char m_sExpression[0x200];
-    char m_sExpressionBuffer[0x200];
-    uint32_t m_kOperators[64];
-    int m_iOperatorTop;
-    uint64_t m_kOperands[32];
-    int m_iOperandTop;
+    int m_ExpressionError;
+    char m_Infix[0x200];
+    char m_Postfix[0x200];
+    uint32_t m_charStack_items[64];
+    int m_charStack_top;
+    uint64_t m_operandStack_items[32];
+    int m_operandStack_top;
 };
 
 struct ScriptRunner {
     TESObjectREFR* m_currentContainer;
     TESObject* m_currentObject;
     ScriptLocals* m_currentVars;
-    TESGlobal* m_currentInfo;
+    TESGlobal* m_global;
     Script* m_scriptRunning;
     int m_error;
     int m_expError;
@@ -248,7 +248,7 @@ bool ScriptRunner_EvaluateLine(ScriptRunner* runner, Script* apScript, SCRIPT_OU
                    bool abActionInit)
 {
     uint32_t uiCurrentOffset = auiDataOffset;
-    const char* pCompiledData = apScript->data;
+    const char* pCompiledData = apScript->m_data;
     if (aeExp == SCRIPT_OUTPUT_FLOW_BEGIN) {
         int blockID = *reinterpret_cast<const short*>(pCompiledData + uiCurrentOffset);
         uiCurrentOffset += 2;
@@ -256,14 +256,14 @@ bool ScriptRunner_EvaluateLine(ScriptRunner* runner, Script* apScript, SCRIPT_OU
             return false;
         int skipSize = *reinterpret_cast<const int*>(pCompiledData + uiCurrentOffset);
         uiCurrentOffset += 4;
-        const SCRIPT_PARAMETER* blockParams = scriptBlocks[blockID].parameters;
-        ExecuteFunction_t* blockExecute = scriptBlocks[blockID].executeFunction;
+        const SCRIPT_PARAMETER* blockParams = scriptBlocks[blockID].pParameters;
+        ExecuteFunction_t* blockExecute = scriptBlocks[blockID].pExecuteFunction;
         if (abEndian) {
             if (blockParams && aiLineSize)
                 Script_ParseParameters(blockParams, pCompiledData, &uiCurrentOffset, apFunctionOwner, runner->m_currentContainer, apScript,
                               runner->m_currentVars);
         } else {
-            if (scriptBlocks[blockID].referenceFunction && !apFunctionOwner)
+            if (scriptBlocks[blockID].bReferenceFunction && !apFunctionOwner)
                 return false;
             float result;
             if (!blockExecute || !blockExecute(blockParams, pCompiledData, apFunctionOwner, runner->m_currentContainer, apScript,
@@ -294,7 +294,7 @@ bool ScriptRunner_EvaluateLine(ScriptRunner* runner, Script* apScript, SCRIPT_OU
                 }
                 referencedObject = Script_GetReferencedObject(apScript, referenceID, runner->m_currentVars);
                 if (!abEndian) {
-                    if (varType != 'r' && referencedObject && referencedObject->form) {
+                    if (varType != 'r' && referencedObject && referencedObject->pForm) {
                         if (!currentVars)
                             return false;
                     } else
@@ -316,14 +316,14 @@ bool ScriptRunner_EvaluateLine(ScriptRunner* runner, Script* apScript, SCRIPT_OU
             float value = CExpression_Eval(&expression, pCompiledData + uiCurrentOffset, apFunctionOwner, runner->m_currentContainer,
                                         apScript, runner->m_currentVars, expressionSize, abEndian);
             uiCurrentOffset += expressionSize;
-            if (expression.m_eExpressionError) {
-                apScript->header.dataSize = 0;
+            if (expression.m_ExpressionError) {
+                apScript->m_header.dataSize = 0;
                 return false;
             }
             if (!abEndian) {
                 if (varType == 'G') {
-                    if (referencedObject && referencedObject->form)
-                        static_cast<TESGlobal*>(referencedObject->form)->value = value;
+                    if (referencedObject && referencedObject->pForm)
+                        static_cast<TESGlobal*>(referencedObject->pForm)->value = value;
                     else {
                         return false;
                     }
@@ -336,16 +336,16 @@ bool ScriptRunner_EvaluateLine(ScriptRunner* runner, Script* apScript, SCRIPT_OU
                             ScriptLocals_SetVariable(currentVars, variableID, value);
                             break;
                         }
-                        if ((referencedObject && referencedObject->form) || apFunctionOwner) {
+                        if ((referencedObject && referencedObject->pForm) || apFunctionOwner) {
                             TESObjectREFR* changedReference = 0;
                             if (referencedObject) {
-                                if (referencedObject->form)
-                                    changedReference = referencedObject->form->IsReference();
+                                if (referencedObject->pForm)
+                                    changedReference = referencedObject->pForm->IsReference();
                             } else
                                 changedReference = apFunctionOwner;
                             if (changedReference && !changedReference->IsTemporary()) {
-                                TESObjectCELL* cell = changedReference->parentCell;
-                                if (!cell || cell->cellState != kCellStateAttached)
+                                TESObjectCELL* cell = changedReference->pParentCell;
+                                if (!cell || cell->cCellState != kCellStateAttached)
                                     changedReference->AddChange(kChangeScriptVariables);
                             }
                         }
@@ -378,10 +378,10 @@ bool ScriptRunner_EvaluateLine(ScriptRunner* runner, Script* apScript, SCRIPT_OU
                 else
                     aiSkipLines += skipCount;
             }
-            if (condition.m_eExpressionError) {
+            if (condition.m_ExpressionError) {
                 runner->m_error = kScriptErrorExpression;
-                apScript->header.dataSize = 0;
-                runner->m_expError = condition.m_eExpressionError;
+                apScript->m_header.dataSize = 0;
+                runner->m_expError = condition.m_ExpressionError;
                 return false;
             }
             uiCurrentOffset += conditionSize;
@@ -410,16 +410,16 @@ bool ScriptRunner_EvaluateLine(ScriptRunner* runner, Script* apScript, SCRIPT_OU
         default: {
             const SCRIPT_FUNCTION* function = ScriptCompiler_GetFunctionDef(aeExp);
             if (!function) {
-                BSString message;
+                BSStringT_char_1 message;
                 FormatBSString(&message, "Unable to find function definition for command %d in script '%s'.", aeExp,
                                apScript->GetFormEditorID());
                 return false;
             }
-            const SCRIPT_PARAMETER* blockParams = function->parameters;
-            if (function->referenceFunction && !apFunctionOwner && !abEndian) {
-                BSString message;
+            const SCRIPT_PARAMETER* blockParams = function->pParameters;
+            if (function->bReferenceFunction && !apFunctionOwner && !abEndian) {
+                BSStringT_char_1 message;
                 FormatBSString(&message, "Script '%s', line %u: Function '%s' requires a reference.",
-                               apScript->GetFormEditorID(), auiCurrentLine, function->functionName);
+                               apScript->GetFormEditorID(), auiCurrentLine, function->pFunctionName);
                 return false;
             }
             if (abEndian) {
@@ -437,8 +437,8 @@ bool ScriptRunner_EvaluateLine(ScriptRunner* runner, Script* apScript, SCRIPT_OU
                     }
                 }
             } else {
-                ExecuteFunction_t* blockExecute = function->executeFunction;
-                if (function->invalidatesCellList)
+                ExecuteFunction_t* blockExecute = function->pExecuteFunction;
+                if (function->bInvalidatesCellList)
                     runner->m_bStopObjectScriptExecution = true;
                 float result;
                 if (!blockExecute || !blockExecute(blockParams, pCompiledData, apFunctionOwner, runner->m_currentContainer,

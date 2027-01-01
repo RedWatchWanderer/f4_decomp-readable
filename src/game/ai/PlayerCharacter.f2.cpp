@@ -53,14 +53,14 @@ namespace ns_PlayerCharacter_UpdateISM {
 struct TESImageSpaceModifier;
 
 // ImageSpaceModifierInstanceForm
-struct LocalImageSpaceModifierInstanceForm
+struct ImageSpaceModifierInstanceForm
 {
     char pad00[0x10];
-    float strength;
+    float fStrength;
 };
 
 // Trigger
-LocalImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm_Trigger(TESImageSpaceModifier* aModifier, float aValue, void* aTarget);
+ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm_Trigger(TESImageSpaceModifier* aModifier, float aValue, void* aTarget);
 
 // Stop
 void ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(TESImageSpaceModifier* aModifier);
@@ -95,18 +95,18 @@ void PlayerCharacter::UpdateISM(unsigned short aIndex, float afValue)
         slot[aIndex] = TESForm_GetFormByEditorID_char(ismFormID);
     }
 
-    LocalImageSpaceModifierInstanceForm** instances = (LocalImageSpaceModifierInstanceForm**)instanceStorage.data;
-    LocalImageSpaceModifierInstanceForm* instance = instances[aIndex];
+    ImageSpaceModifierInstanceForm** instances = (ImageSpaceModifierInstanceForm**)instanceStorage.data;
+    ImageSpaceModifierInstanceForm* instance = instances[aIndex];
     if (instance == 0) {
         TESImageSpaceModifier** modifiers = (TESImageSpaceModifier**)modifierStorage.data;
         if (((void**)modifierStorage.data)[aIndex] == instance || afValue == 0.0f)
             return;
         instances[aIndex] = ImageSpaceModifierInstanceForm_Trigger(modifiers[aIndex], afValue, 0);
     } else {
-        instance->strength = afValue;
+        instance->fStrength = afValue;
         if (afValue == 0.0f) {
             ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(((TESImageSpaceModifier**)modifierStorage.data)[aIndex]);
-            ((LocalImageSpaceModifierInstanceForm**)instanceStorage.data)[aIndex] = 0;
+            ((ImageSpaceModifierInstanceForm**)instanceStorage.data)[aIndex] = 0;
         }
     }
 }
@@ -337,7 +337,7 @@ public:
     TESObjectREFR* GetActorIsInDialogue();
 
     char dialogueData[0x4c];
-    bool dialogueActive;
+    bool bMenuOpen;
 };
 
 class PlayerCamera {
@@ -359,7 +359,7 @@ public:
 float PlayerCharacter::GetDialogueViewingOffsetAngle()
 {
     float viewingOffset = FLT_MAX;
-    if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->dialogueActive && DialogueRotationInterp_bFinished) {
+    if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen && DialogueRotationInterp_bFinished) {
         TESObjectREFR* pspeaker = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->GetActorIsInDialogue();
         if (pspeaker) {
             NiPoint3 lookAtLocations[2];
@@ -411,18 +411,18 @@ extern "C" float DEG_360_PlayerCharacter;
 
 struct PlayerCharacter {
     uint8_t unk00[0xb50];
-    float f0b50[1];
+    float GrabUserRotation_x[1];
 };
 
 extern "C" void PlayerCharacter_ModGrabUserRotation(PlayerCharacter* self, uint8_t ucAxis, float aAngle)
 {
     float period = DEG_360_PlayerCharacter;
-    float v = aAngle + self->f0b50[ucAxis];
+    float v = aAngle + self->GrabUserRotation_x[ucAxis];
     float r = fmodf_2(v, period);
     if (r < 0.0f) {
         r = r + DEG_360_PlayerCharacter;
     }
-    self->f0b50[ucAxis] = r;
+    self->GrabUserRotation_x[ucAxis] = r;
 }
 }   // namespace ns_PlayerCharacter_ModGrabUserRotation
 
@@ -465,12 +465,12 @@ extern "C" {
 
 struct Target {
     uint8_t unk00[0xa18];
-    float value;
+    float WarnToLeaveTimeStamp;
 };
 
 extern "C" bool PlayerCharacter_QWarnToLeave(Target* self)
 {
-    float val = self->value;
+    float val = self->WarnToLeaveTimeStamp;
     float sub = AITimer_fTimer;
     val -= sub;
     if (!(val <= 0.0f))
@@ -512,7 +512,7 @@ public:
     char unk00[0x20];
     NiRefObject handleRefObject;
     char unk30[0xa8];
-    float height;
+    float data_Location_z;
 };
 
 class Actor
@@ -532,7 +532,7 @@ class bhkNPCollisionObject
 {
 public:
     char unk00[0x10];
-    NiAVObject* sceneObject;
+    NiAVObject* m_pkSceneObject;
 };
 
 bhkCharacterController* Actor_GetCharController(const Actor* actor);
@@ -548,14 +548,14 @@ bool PlayerCharacter::IsStandingOnFurniture()
     if (pcon)
     {
         bhkNPCollisionObject* pcol = bhkCharacterController_GetSupportBody(pcon);
-        NiAVObject* sceneObject = pcol ? pcol->sceneObject : 0;
+        NiAVObject* sceneObject = pcol ? pcol->m_pkSceneObject : 0;
         TESObjectREFR* reference = TESObjectREFR_FindReferenceFor3D(sceneObject);
         if (reference)
         {
             reference->handleRefObject.addRef();
             if (TESObjectREFR_IsFurniture(reference))
             {
-                float supportHeight = reference->height + 20.0f;
+                float supportHeight = reference->data_Location_z + 20.0f;
                 if (supportHeight < this->height)
                     bresult = true;
             }
@@ -620,10 +620,10 @@ extern BSFixedString* BSFixedString_ctor_2(BSFixedString*, const BSFixedString&)
 extern void BSFixedString_dtor(BSFixedString*);
 class TutorialEvent {
 public:
-    BSFixedString name;
-    BGSMessage* data;
-    explicit TutorialEvent(const BSFixedString& key) { BSFixedString_ctor_2(&name, key); data = 0; }
-    ~TutorialEvent() { BSFixedString_dtor(&name); }
+    BSFixedString EventName;
+    BGSMessage* pAssocMsg;
+    explicit TutorialEvent(const BSFixedString& key) { BSFixedString_ctor_2(&EventName, key); pAssocMsg = 0; }
+    ~TutorialEvent() { BSFixedString_dtor(&EventName); }
 };
 template<class T> class BSTEventSource {
 public:
@@ -911,7 +911,7 @@ public:
   virtual BGSScene *GetCurrentScene();
   bool UpdateDialogueMenuFOV(bool abClose);
   char pad8[0xcdc - 8];
-  float fDialogueFOVChangeRate;
+  float fDialogueCameraChangeRate;
 };
 
 extern PlayerCharacter *pPlayer_2;
@@ -934,17 +934,17 @@ bool PlayerCharacter::UpdateDialogueMenuFOV(bool abClose) {
   if (sceneFOV != 0.0f) {
     targetFOV = sceneFOV;
     if (frate > 0.0f)
-      fDialogueFOVChangeRate = frate;
+      fDialogueCameraChangeRate = frate;
   }
   float fov = BSTSingletonSDMBase_pinstanceS_PlayerCamera->worldFOV;
   if (!abClose) {
     if (fov != targetFOV) {
       if (fov < targetFOV) {
-        fov += fDialogueFOVChangeRate;
+        fov += fDialogueCameraChangeRate;
         if (fov > targetFOV)
           fov = targetFOV;
       } else {
-        fov -= fDialogueFOVChangeRate;
+        fov -= fDialogueCameraChangeRate;
         if (fov < targetFOV)
           fov = targetFOV;
       }
@@ -954,18 +954,18 @@ bool PlayerCharacter::UpdateDialogueMenuFOV(bool abClose) {
   } else {
     if (fov != defaultFOV) {
       if (fov < defaultFOV) {
-        fov += fDialogueFOVChangeRate;
+        fov += fDialogueCameraChangeRate;
         if (fov > defaultFOV)
           fov = defaultFOV;
       } else {
-        fov -= fDialogueFOVChangeRate;
+        fov -= fDialogueCameraChangeRate;
         if (fov < defaultFOV)
           fov = defaultFOV;
       }
       BSTSingletonSDMBase_pinstanceS_PlayerCamera->worldFOV = fov;
       return false;
     }
-    fDialogueFOVChangeRate = fDialogueChangeRateFOV.uValue.f;
+    fDialogueCameraChangeRate = fDialogueChangeRateFOV.uValue.f;
     BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bShutMenu = true;
   }
   return true;
@@ -982,7 +982,7 @@ class PlayerCharacter
 {
 public:
 	char pad[0xd48];
-	float VATSCriticalCharge;
+	float fVATSCriticalCharge;
 
 	void SetVATSCriticalCharge(float afCharge);
 };
@@ -1000,7 +1000,7 @@ void PlayerCharacter::SetVATSCriticalCharge(float afCharge)
 		afCharge = 0.0f;
 	}
 
-	VATSCriticalCharge = afCharge;
+	fVATSCriticalCharge = afCharge;
 }
 }   // namespace ns_PlayerCharacter_SetVATSCriticalCharge
 
@@ -1310,7 +1310,7 @@ class TESWorldSpace;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceState[0xd0 - 0x30];
-  NiPoint3A location;
+  NiPoint3A data_Location;
   bool TestFlag(unsigned bit) const { return (iFormFlags >> bit) & 1; }
   MapMarkerData *GetMapMarkerData() throw();
   TESWorldSpace *GetWorldspace() throw();
@@ -1361,15 +1361,15 @@ public:
 namespace TravelMarkerStateChange {
 struct Event {
   Event(const unsigned &handle, MapMarkerData *apMarkerData) throw() {
-    pMarkerData = apMarkerData;
-    hMarker = handle;
-    eState = 0;
-    bFlag = true;
+    pData = apMarkerData;
+    hMarkerRef = handle;
+    SelectedMarkerIndex = 0;
+    Discovered = true;
   }
-  unsigned int hMarker;
-  MapMarkerData *pMarkerData;
-  int eState;
-  bool bFlag;
+  unsigned int hMarkerRef;
+  MapMarkerData *pData;
+  int SelectedMarkerIndex;
+  bool Discovered;
 };
 } // namespace TravelMarkerStateChange
 
@@ -1380,12 +1380,12 @@ public:
   void RewardExperience(float, bool, TESObjectREFR *, TESObjectWEAP *) throw();
 };
 template <class T> struct BSTOptional {
-  T value;
-  bool engaged;
+  T AlignedBuffer;
+  bool hasValue;
   void Reset() {
-    if (engaged) {
-      engaged = false;
-      value.~T();
+    if (hasValue) {
+      hasValue = false;
+      AlignedBuffer.~T();
     }
   }
 };
@@ -1421,7 +1421,7 @@ public:
   char playerState[0xa54 - 0x750];
   unsigned uiMapMarkerIterator;
   char locationState[0xde0 - 0xa58];
-  BSTOptional<XPChangeData> syncedXPChange;
+  BSTOptional<XPChangeData> SyncedXPChange;
   char discoveryState[0xdfc - 0xde0 - sizeof(BSTOptional<XPChangeData>)];
   bool insideMemoryHUDMode : 1;
   bool xpSyncedWithHUDNotification : 1;
@@ -1453,7 +1453,7 @@ void PlayerCharacter::UpdateNearbyMapMarkers() throw() {
           spref.pObject->GetWorldspace() == world) {
         MapMarkerData *marker = spref.pObject->GetMapMarkerData();
         if (marker) {
-          float distanceSq = (spref.pObject->location - location).SqrLength();
+          float distanceSq = (spref.pObject->data_Location - data_Location).SqrLength();
           float radius = spref.pObject->GetRadius();
           if (distanceSq < radius * radius) {
             if (marker->GetVisible() && marker->GetTravelLoc()) {
@@ -1468,9 +1468,9 @@ void PlayerCharacter::UpdateNearbyMapMarkers() throw() {
               xpSyncedWithHUDNotification = true;
               RewardExperience(fvalue, false, 0, 0);
               SendHUDMessage::ShowDiscoveryNotification(*marker,
-                                                        syncedXPChange.value);
+                                                        SyncedXPChange.AlignedBuffer);
               xpSyncedWithHUDNotification = false;
-              syncedXPChange.Reset();
+              SyncedXPChange.Reset();
               const unsigned handle = CurrentMapMarkers[index].uiHandle;
               TravelMarkerStateChange_QEventSource().Notify(
                   TravelMarkerStateChange::Event(handle, marker));
@@ -1516,19 +1516,19 @@ public:
 template <class T>
 class NiPointer {
 public:
-    NiPointer() : pointer(nullptr) {}
+    NiPointer() : m_pObject(nullptr) {}
     void Release()
     {
-        if (pointer) {
-            BSHandleRefObject* handle = &pointer->handleRefObject;
+        if (m_pObject) {
+            BSHandleRefObject* handle = &m_pObject->handleRefObject;
             if ((_InterlockedDecrement(&handle->refCount) & 0x3ff) == 0)
                 handle->DeleteThis();
         }
     }
-    T* operator->() const { return pointer; }
+    T* operator->() const { return m_pObject; }
 
 private:
-    T* pointer;
+    T* m_pObject;
 };
 
 class ActorValueOwner {
@@ -1602,19 +1602,19 @@ public:
     bool DoAction(DEFAULT_OBJECT action, ActionInput::ACTIONPRIORITY priority);
 
     OpaqueLayout<0x44, 4> controlsBeforeMoveInput;
-    float moveX;
-    float moveY;
+    float Data_MoveInputVec_x;
+    float Data_MoveInputVec_y;
 };
 
 class TES {
 public:
     OpaqueLayout<0x58> worldData;
-    TESObjectCELL* interiorCell;
+    TESObjectCELL* pInteriorCell;
 };
 
 // src: reasoned name for the visitor that captures the player
 struct SprintCellVisitor {
-    PlayerCharacter* player;
+    PlayerCharacter* __this;
 };
 
 extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
@@ -1641,7 +1641,7 @@ void PlayerCharacter::UpdateControllerSprint()
         const bool boriginalWantSprint = spactor->GetWantSprinting();
         PlayerControls* controls = BSTSingletonSDMBase_pinstanceS_PlayerControls;
         const bool canSprint =
-            CanRun() && static_cast<float>(sqrt(controls->moveX * controls->moveX + controls->moveY * controls->moveY)) >
+            CanRun() && static_cast<float>(sqrt(controls->Data_MoveInputVec_x * controls->Data_MoveInputVec_x + controls->Data_MoveInputVec_y * controls->Data_MoveInputVec_y)) >
                             fSprintStopSpeedPercentageThreshold_G.uValue.f;
 
         const float pi = 3.1415927f;
@@ -1650,7 +1650,7 @@ void PlayerCharacter::UpdateControllerSprint()
         if (actorVTable->Is3rdPersonVisible(this) && UseScreenSpaceMovement()) {
             direction = 0.0f;
         } else {
-            direction = atan2f(controls->moveX, controls->moveY);
+            direction = atan2f(controls->Data_MoveInputVec_x, controls->Data_MoveInputVec_y);
             if (direction > pi)
                 direction = fmodf(direction - -pi, twoPi) - pi;
             else if (!(direction >= -pi))
@@ -1664,7 +1664,7 @@ void PlayerCharacter::UpdateControllerSprint()
                            fSprintStopDirectionThresholdDegrees_G.uValue.f * DEG_TO_RAD_PlayerCharacter) &&
                          nStance != 1 && !spactor->IsAttacking(BGSEquipIndex_INVALID) && hasActionPoints;
 
-        if (bSprintToggled && !tes_2->interiorCell && fPlayerDisableSprintingLoadingCellDistance_uValue_str > 0.0f) {
+        if (bSprintToggled && !tes_2->pInteriorCell && fPlayerDisableSprintingLoadingCellDistance_uValue_str > 0.0f) {
             SprintCellVisitor visitor = {this};
             TES_ForEachLoadedCell_lambda_50357a28(tes_2, visitor, location, fPlayerDisableSprintingLoadingCellDistance_uValue_str);
         }
@@ -1914,10 +1914,10 @@ namespace Movement
         {
             for (int i = 0; i < 7; ++i)
                 for (int j = 0; j < 4; ++j)
-                    fSpeeds[i][j] = 0.0f;
+                    Speeds[i][j] = 0.0f;
         }
 
-        float fSpeeds[7][4];   // name is a guess
+        float Speeds[7][4];   // name is a guess
     };
 }
 
@@ -1927,8 +1927,8 @@ public:
     enum BaseMoveType { BASE_MOVE_DEFAULT = 0 };   // name is a guess
 
     // The TESForm part and the name come first: meaning unknown here.
-    uint64_t uiUnknown0, uiUnknown8, uiUnknown10, uiUnknown18, uiUnknown20;
-    Movement::MaxSpeeds kMaxSpeeds;   // +28 (name is a guess; zeroed by the constructor)
+    uint64_t uiUnknown0, SourceFiles, uiUnknown10, uiUnknown18, MovementTypeData_TypeName;
+    Movement::MaxSpeeds MovementTypeData_DefaultData;   // +28 (name is a guess; zeroed by the constructor)
 };
 
 class TESRace
@@ -2224,8 +2224,8 @@ bool PlayerCharacter::DampenInput(float& arAcceleration, float& arDeceleration) 
     BGSMovementType* pMovementType = prace ? prace->GetBaseMovementType(BGSMovementType::BASE_MOVE_DEFAULT) : 0;
     if (pMovementType)
     {
-        arAcceleration = pMovementType->kMaxSpeeds.fSpeeds[Movement::MaxSpeeds::DIRECTION_FORWARD][Movement::MaxSpeeds::SPEED_RUN] / dampenAccelerationTime;
-        float fMaxSpeed = pMovementType->kMaxSpeeds.fSpeeds[Movement::MaxSpeeds::DIRECTION_FORWARD][Movement::MaxSpeeds::SPEED_RUN];
+        arAcceleration = pMovementType->MovementTypeData_DefaultData.Speeds[Movement::MaxSpeeds::DIRECTION_FORWARD][Movement::MaxSpeeds::SPEED_RUN] / dampenAccelerationTime;
+        float fMaxSpeed = pMovementType->MovementTypeData_DefaultData.Speeds[Movement::MaxSpeeds::DIRECTION_FORWARD][Movement::MaxSpeeds::SPEED_RUN];
         arDeceleration = (fMaxSpeed > currentSpeedC ? fMaxSpeed : currentSpeedC) / dampenDecelerationTime;
     }
     else
@@ -2233,7 +2233,7 @@ bool PlayerCharacter::DampenInput(float& arAcceleration, float& arDeceleration) 
         Movement::MaxSpeeds maxSpeeds;
         if (DoGetCurrentMaxSpeeds(maxSpeeds))
         {
-            float fMaxSpeed = maxSpeeds.fSpeeds[Movement::MaxSpeeds::DIRECTION_FORWARD][Movement::MaxSpeeds::SPEED_RUN];
+            float fMaxSpeed = maxSpeeds.Speeds[Movement::MaxSpeeds::DIRECTION_FORWARD][Movement::MaxSpeeds::SPEED_RUN];
             arAcceleration = fMaxSpeed / dampenAccelerationTime;
             arDeceleration = (fMaxSpeed > currentSpeedC ? fMaxSpeed : currentSpeedC) / dampenDecelerationTime;
         }
@@ -2431,8 +2431,8 @@ struct BSGeometry {
 };
 
 struct lambda_815156861e4a7d0cbf51d9cce21b3f54 {
-  const bool &recurse;
-  const bool &show;
+  const bool &abRecurse;
+  const bool &abShow;
   int operator()(NiAVObject *apChild) const;
 };
 extern void NiNode_ForEachChild_lambda_81515686(NiNode *,
@@ -2451,9 +2451,9 @@ int lambda_815156861e4a7d0cbf51d9cce21b3f54::operator()(
     NiAVObject *apChild) const {
   if (apChild) {
     if (apChild->methods->IsNode(apChild)) {
-      if (recurse) {
-        bool nestedRecurse = recurse;
-        bool nestedShow = show;
+      if (abRecurse) {
+        bool nestedRecurse = abRecurse;
+        bool nestedShow = abShow;
         NiNode *node = apChild->methods->IsNode(apChild);
         if (node) {
           lambda_815156861e4a7d0cbf51d9cce21b3f54 visit = {nestedRecurse,
@@ -2465,8 +2465,8 @@ int lambda_815156861e4a7d0cbf51d9cce21b3f54::operator()(
       const char *prefix = strPipboyScreenGlowEffect.uValue.str;
       size_t length = strlen(prefix);
       if (_strnicmp(BSFixedString_QString(&apChild->m_kName), prefix, length) == 0 &&
-          ((static_cast<unsigned char>(apChild->m_uFlags) & 1) != 0) == show) {
-        if (show && bPipboyEffectColorOnLight.uValue.b) {
+          ((static_cast<unsigned char>(apChild->m_uFlags) & 1) != 0) == abShow) {
+        if (abShow && bPipboyEffectColorOnLight.uValue.b) {
           BSGeometry *pgeom = apChild->methods->IsGeometry(apChild);
           if (pgeom && pgeom->spProperties[1]) {
             BSShaderMaterial *pmat = pgeom->spProperties[1]->pMaterial;
@@ -2494,7 +2494,7 @@ int lambda_815156861e4a7d0cbf51d9cce21b3f54::operator()(
             }
           }
         }
-        apChild->methods->SetAppCulled(apChild, !show);
+        apChild->methods->SetAppCulled(apChild, !abShow);
       }
     }
   }
@@ -2566,9 +2566,9 @@ namespace ns_PlayerCharacter_lambda_09d1b657_operator_call {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 
-struct CellCoord
+struct BSTPoint2_int_BSTPointDefaultOps_int
 {
-    CellCoord(int aiX, int aiY) : x(aiX), y(aiY) {}
+    BSTPoint2_int_BSTPointDefaultOps_int(int aiX, int aiY) : x(aiX), y(aiY) {}
 
     int x;
     int y;
@@ -2581,10 +2581,10 @@ int PlayerCharacter_lambda_50357a28_operator_call(const CellVisibilityFunctor* a
 class lambda_09d1b6570448e4977e391e4cdb580d88
 {
 public:
-    const CellCoord* pkCenterCell;
-    const NiPoint3* pkPosition;
-    const float* pfRadius;
-    const CellVisibilityFunctor* pkVisitor;
+    const BSTPoint2_int_BSTPointDefaultOps_int* locationCoord;
+    const NiPoint3* arLocation;
+    const float* afDistance;
+    const CellVisibilityFunctor* arFunctor;
 
     int operator()(TESObjectCELL* arCell) const;
 };
@@ -2592,16 +2592,16 @@ public:
 // src: PC_PDB_2019 0x140ec9100
 int lambda_09d1b6570448e4977e391e4cdb580d88::operator()(TESObjectCELL* arCell) const
 {
-    const CellCoord cellCoord(arCell->GetDataX(), arCell->GetDataY());
+    const BSTPoint2_int_BSTPointDefaultOps_int cellCoord(arCell->GetDataX(), arCell->GetDataY());
     const NiPoint3 cellClosestPoint(
-        (cellCoord.x > pkCenterCell->x) ? static_cast<float>(cellCoord.x << 12)
-            : ((cellCoord.x < pkCenterCell->x) ? static_cast<float>((cellCoord.x + 1) << 12) : pkPosition->x),
-        (cellCoord.y > pkCenterCell->y) ? static_cast<float>(cellCoord.y << 12)
-            : ((cellCoord.y < pkCenterCell->y) ? static_cast<float>((cellCoord.y + 1) << 12) : pkPosition->y),
-        pkPosition->z);
+        (cellCoord.x > locationCoord->x) ? static_cast<float>(cellCoord.x << 12)
+            : ((cellCoord.x < locationCoord->x) ? static_cast<float>((cellCoord.x + 1) << 12) : arLocation->x),
+        (cellCoord.y > locationCoord->y) ? static_cast<float>(cellCoord.y << 12)
+            : ((cellCoord.y < locationCoord->y) ? static_cast<float>((cellCoord.y + 1) << 12) : arLocation->y),
+        arLocation->z);
 
-    if ((cellClosestPoint - *pkPosition).SqrXYLength() <= *pfRadius * *pfRadius)
-        return PlayerCharacter_lambda_50357a28_operator_call(pkVisitor, arCell);
+    if ((cellClosestPoint - *arLocation).SqrXYLength() <= *afDistance * *afDistance)
+        return PlayerCharacter_lambda_50357a28_operator_call(arFunctor, arCell);
 
     return 1;
 }
@@ -2700,7 +2700,7 @@ public:
     virtual void SetAppCulled(bool culled);
 
     void* reserved08;
-    BSFixedString name;
+    BSFixedString m_kName;
     uint8_t objectData[0xf0];
     uint8_t flags;
 };
@@ -2724,8 +2724,8 @@ namespace BSContainer
 // Applies the Pip-Boy screen glow colour to every glow mesh below a node and shows or hides it.
 struct GlowMeshVisitor
 {
-    const bool* recurse;
-    const bool* show;
+    const bool* abRecurse;
+    const bool* abShow;
 
     BSContainer::ForEachResult operator()(NiAVObject* child) const;
 };
@@ -2736,9 +2736,9 @@ public:
     BSContainer::ForEachResult ForEachChild(const GlowMeshVisitor& visitor) const;
 
     uint8_t nodeData[0x18];
-    NiAVObject** children;
-    uint16_t childCapacity;
-    uint16_t childCount;
+    NiAVObject** m_kChildren_m_pBase;
+    uint16_t m_kChildren_m_usMaxSize;
+    uint16_t m_kChildren_m_usSize;
 };
 
 inline void UpdateGlowMeshes(NiAVObject* object, bool recurse, bool show)
@@ -2761,18 +2761,18 @@ inline float ClampChannel(float value)
 inline BSContainer::ForEachResult GlowMeshVisitor::operator()(NiAVObject* child) const
 {
     if (child->IsNode()) {
-        if (*recurse)
+        if (*abRecurse)
         {
-            const bool recurseChildren = *recurse;
-            const bool showChildren = *show;
+            const bool recurseChildren = *abRecurse;
+            const bool showChildren = *abShow;
             UpdateGlowMeshes(child, recurseChildren, showChildren);
         }
         return BSContainer::Continue;
     }
 
     const char* prefix = strPipboyScreenGlowEffect.uValue.str;
-    if (_strnicmp(child->name.QString(), prefix, strlen(prefix)) == 0 && (child->flags & 1) == *show) {
-        if (*show && bPipboyEffectColorOnLight.uValue.b) {
+    if (_strnicmp(child->m_kName.QString(), prefix, strlen(prefix)) == 0 && (child->flags & 1) == *abShow) {
+        if (*abShow && bPipboyEffectColorOnLight.uValue.b) {
             BSGeometry* geometry = child->IsGeometry();
             if (geometry && geometry->shaderProperty) {
                 BSEffectShaderMaterial* material = geometry->shaderProperty->material;
@@ -2794,7 +2794,7 @@ inline BSContainer::ForEachResult GlowMeshVisitor::operator()(NiAVObject* child)
                 }
             }
         }
-        child->SetAppCulled(!*show);
+        child->SetAppCulled(!*abShow);
     }
     return BSContainer::Continue;
 }
@@ -2802,8 +2802,8 @@ inline BSContainer::ForEachResult GlowMeshVisitor::operator()(NiAVObject* child)
 BSContainer::ForEachResult NiNode::ForEachChild(const GlowMeshVisitor& aFunctor) const
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
-    for (uint32_t uicurChild = 0; result == BSContainer::Continue && uicurChild < childCount; ++uicurChild) {
-        NiAVObject* child = children[uicurChild];
+    for (uint32_t uicurChild = 0; result == BSContainer::Continue && uicurChild < m_kChildren_m_usSize; ++uicurChild) {
+        NiAVObject* child = m_kChildren_m_pBase[uicurChild];
         if (child)
             result = aFunctor(child);
     }

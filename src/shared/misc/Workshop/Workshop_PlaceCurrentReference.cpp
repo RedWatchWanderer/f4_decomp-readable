@@ -57,7 +57,7 @@ template <class T> class NiPointer {
 class BGSConstructibleObject {
   public:
     unsigned char pad_0000[0x50];
-    void *pRequiredItems;
+    void *pRequiredItemA;
 };
 
 class NavMesh {
@@ -81,8 +81,8 @@ typedef BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> NavMeshPtr;
 namespace BSNavmeshMath {
 struct OrientedBoundingBox {
     NiTransform Transform;
-    NiPoint3 Min;
-    NiPoint3 Max;
+    NiPoint3 MinLocalPos;
+    NiPoint3 MaxLocalPos;
 };
 }
 
@@ -175,7 +175,7 @@ class BSExtraData;
 class BaseExtraList {
   public:
     BSExtraData* pHead;
-    void *pTail;
+    void *ppTail;
     void *pFlags;
 };
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *self);
@@ -363,9 +363,9 @@ extern void Workshop_PlacementItemData_Clear(Workshop::PlacementItemData *self);
 
 namespace Workshop {
 struct ItemPlacedEvent {
-    ItemPlacedEvent(TESObjectREFR &arWorkshop, TESObjectREFR &arItem) : spWorkshop(arWorkshop), spItem(arItem) {}
+    ItemPlacedEvent(TESObjectREFR &arWorkshop, TESObjectREFR &arItem) : spWorkshop(arWorkshop), spPlacedItem(arItem) {}
     NiPointer<TESObjectREFR> spWorkshop;
-    NiPointer<TESObjectREFR> spItem;
+    NiPointer<TESObjectREFR> spPlacedItem;
 };
 }
 extern BSTEventSource<Workshop::ItemPlacedEvent> &Workshop_QSource_Workshop_ItemPlacedEvent();
@@ -442,7 +442,7 @@ bool PlaceCurrentReference(const ContextData &arContext) {
                 Workshop_PerformBedChecksG = !bisSpline;
                 if (!Workshop_bEditMode && !Workshop_bInfiniteItems_uValue_str && !busedDeleted && !bfree && pobj) {
                     RewardWorkshopExperience(*pobj);
-                    nsWorkbenchUtils_GiveSpareChangeToPlayer(pobj->pRequiredItems, useditemsA, *spworkshop, false);
+                    nsWorkbenchUtils_GiveSpareChangeToPlayer(pobj->pRequiredItemA, useditemsA, *spworkshop, false);
                     for (const auto &item : useditemsA) {
                         const char *pcmessage;
                         if (Workshop_bWorkshopShowItemsUsedMessage_uValue_str && (pcmessage = Workshop_sWorkshopItemsUsed_uValue_str) != 0 && *pcmessage) {
@@ -502,8 +502,8 @@ bool PlaceCurrentReference(const ContextData &arContext) {
                     obb.Transform.m_Translate.y = parentXF.m_Translate.y;
                     obb.Transform.m_Translate.z = parentXF.m_Translate.z;
                     obb.Transform.m_fScale = parentXF.m_fScale;
-                    obb.Min = static_cast<RefrBounds *>(spcurrentItem.m_pObject)->GetBoundMin();
-                    obb.Max = static_cast<RefrBounds *>(spcurrentItem.m_pObject)->GetBoundMax();
+                    obb.MinLocalPos = static_cast<RefrBounds *>(spcurrentItem.m_pObject)->GetBoundMin();
+                    obb.MaxLocalPos = static_cast<RefrBounds *>(spcurrentItem.m_pObject)->GetBoundMax();
                     DynamicNavmesh *pdynamicNavmesh = BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
                     DynamicNavmesh_AddNavmeshForObject(pdynamicNavmesh, spcurrentItem, spnewNavmesh, obb,
                                   Workshop_GetNavmeshLayer(spcurrentItem));

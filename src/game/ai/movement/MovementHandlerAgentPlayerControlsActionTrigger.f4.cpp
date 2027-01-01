@@ -9,7 +9,7 @@
 // @f4 0x142aaed20  game/ai/movement/MovementHandlerAgentPlayerControlsActionTrigger.cpp:19
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     BSFixedString(const char* str);
 };
 
@@ -35,7 +35,7 @@ void BSTScatterTableBase_Rehash_MovementAgent(BSTScatterTable* table);
 
 static inline uint32_t HashFixedString(const BSFixedString& str) {
     uint32_t crc;
-    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.data), 0);
+    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.pData), 0);
     return crc;
 }
 

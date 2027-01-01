@@ -20,8 +20,8 @@ void BSCRC32_GenerateCRC_uint64(uint32_t& crc, uint64_t data, uint32_t seed) thr
 
 struct Entry
 {
-    BSFixedString texture;      // 0x00
-    float fRemappingIndex;      // 0x08
+    BSFixedString cSwapMaterial;      // 0x00
+    float fColorRemappingIndex;      // 0x08
 };
 
 struct MapEntry
@@ -71,13 +71,13 @@ public:
 float BGSMaterialSwap::GetColorRemappingIndex(const BSFixedString& arcBaseMaterial) const
 {
     Entry kentry;
-    kentry.fRemappingIndex = FLT_MAX;
+    kentry.fColorRemappingIndex = FLT_MAX;
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(hash, (uint64_t)arcBaseMaterial.pData, 0);
     MapEntry* found = Find(arcBaseMaterial, hash);
     if (found)
         kentry = found->value;
-    return kentry.fRemappingIndex;
+    return kentry.fColorRemappingIndex;
 }
 }   // namespace ns_BGSMaterialSwap_GetColorRemappingIndex
 
@@ -265,7 +265,7 @@ class BGSMaterialSwap
 public:
     struct Entry
     {
-        BSFixedString swapPattern;
+        BSFixedString cSwapMaterial;
     };
 };
 
@@ -347,9 +347,9 @@ BSContainer::ForEachResult lambda_8b297e853be91dc3c22f6b8186142a5b::operator()(c
 
     if (arcBasePattern.QLength() != 0 && WildCard::Match(pcBaseText, arcBasePattern.QString(), 0))
     {
-        if (strchr(arkData.swapPattern.QString(), '*') == nullptr)
+        if (strchr(arkData.cSwapMaterial.QString(), '*') == nullptr)
         {
-            arcSwap = arkData.swapPattern;
+            arcSwap = arkData.cSwapMaterial;
             bfound = true;
         }
         else
@@ -395,9 +395,9 @@ BSContainer::ForEachResult lambda_8b297e853be91dc3c22f6b8186142a5b::operator()(c
                     *ppToken = nullptr;
             }
 
-            FormatTextBuffer(cswapText, 260, arkData.swapPattern.QString());
+            FormatTextBuffer(cswapText, 260, arkData.cSwapMaterial.QString());
 
-            bTrailingStar = arkData.swapPattern.QLength() != 0 && cswapText[arkData.swapPattern.QLength() - 1] == '*';
+            bTrailingStar = arkData.cSwapMaterial.QLength() != 0 && cswapText[arkData.cSwapMaterial.QLength() - 1] == '*';
 
             if (arcBasePattern.QLength() != 0 && cbasePatternText[0] == '*')
             {

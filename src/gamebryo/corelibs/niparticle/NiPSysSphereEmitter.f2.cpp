@@ -76,36 +76,36 @@ struct __declspec(align(16)) PackedPoint {
 };
 
 struct NiMatrix3 {
-    float entry[3][4];
+    float m_pEntry[3][4];
     NiPoint3 rotate(const NiPoint3 &point) const {
         const float y = point.y;
         const float x = point.x;
         const float z = point.z;
-        const float axisYToY = entry[1][1] * y;
-        const float axisYToZ = entry[1][2] * y;
-        return NiPoint3(entry[0][0] * x + entry[1][0] * y + entry[2][0] * z,
-                      entry[0][1] * x + axisYToY + entry[2][1] * z,
-                      entry[0][2] * x + axisYToZ + entry[2][2] * z);
+        const float axisYToY = m_pEntry[1][1] * y;
+        const float axisYToZ = m_pEntry[1][2] * y;
+        return NiPoint3(m_pEntry[0][0] * x + m_pEntry[1][0] * y + m_pEntry[2][0] * z,
+                      m_pEntry[0][1] * x + axisYToY + m_pEntry[2][1] * z,
+                      m_pEntry[0][2] * x + axisYToZ + m_pEntry[2][2] * z);
     }
 };
 
 struct NiTransform {
-    NiMatrix3 rotation;
+    NiMatrix3 m_Rotate;
     NiPoint3 m_Translate;
     float m_fScale;
 
     NiPoint3 apply(NiPoint3 point) const {
         PackedPoint offset(m_Translate);
         PackedPoint transformed;
-        transformed.packed.m128_f32[0] = rotation.entry[0][0] * point.x +
-                                         rotation.entry[1][0] * point.y +
-                                         rotation.entry[2][0] * point.z;
-        transformed.packed.m128_f32[1] = rotation.entry[0][1] * point.x +
-                                         rotation.entry[1][1] * point.y +
-                                         rotation.entry[2][1] * point.z;
-        transformed.packed.m128_f32[2] = rotation.entry[0][2] * point.x +
-                                         rotation.entry[1][2] * point.y +
-                                         rotation.entry[2][2] * point.z;
+        transformed.packed.m128_f32[0] = m_Rotate.m_pEntry[0][0] * point.x +
+                                         m_Rotate.m_pEntry[1][0] * point.y +
+                                         m_Rotate.m_pEntry[2][0] * point.z;
+        transformed.packed.m128_f32[1] = m_Rotate.m_pEntry[0][1] * point.x +
+                                         m_Rotate.m_pEntry[1][1] * point.y +
+                                         m_Rotate.m_pEntry[2][1] * point.z;
+        transformed.packed.m128_f32[2] = m_Rotate.m_pEntry[0][2] * point.x +
+                                         m_Rotate.m_pEntry[1][2] * point.y +
+                                         m_Rotate.m_pEntry[2][2] * point.z;
         return offset + transformed * m_fScale;
     }
 };
@@ -141,7 +141,7 @@ void NiPSysSphereEmitter_ComputeVolumeInitialPositionAndVelocity(const NiPSysSph
     kPosition.y = radius * polarSin * azimuthSin;
     kPosition.z = polarCos * radius;
     kPosition = kEmitterToPSys.apply(kPosition);
-    kVelocity = kEmitterToPSys.rotation.rotate(kVelocity);
+    kVelocity = kEmitterToPSys.m_Rotate.rotate(kVelocity);
 }
 
 // @f4 0x142af3d50  gamebryo/corelibs/nimain/NiQuaternion.inl:220

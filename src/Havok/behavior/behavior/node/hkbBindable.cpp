@@ -232,7 +232,7 @@ private:
     {
     public:
         virtual void collectBindable(hkbBindable* bindable);
-        hkbBindable* m_bindable;
+        hkbBindable* m_rootBindable;
     };
 
     void cacheBindables();
@@ -247,7 +247,7 @@ private:
 void hkbBindable::cacheBindables()
 {
     CacheBindablesCollector collector;
-    collector.m_bindable = this;
+    collector.m_rootBindable = this;
     collectBindables(collector);
     m_cachedBindables.optimizeCapacity(0, true);
     m_areBindablesCached = true;
@@ -601,23 +601,23 @@ extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reduce(void* lock, void* owner, uint32_t itemSize, uint32_t unused, uint32_t newCapacity);
 
-struct HashTable
+struct hkArray_hkbBindable_ptr
 {
-    void* entries;
-    uint32_t count;
-    uint32_t capacityBits;
+    void* m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArray_hkbBindable_hkContainerHeapAllocator_optimizeCapacity(HashTable* table, uint32_t numFreeElemsLeft, uint32_t shrinkExact)
+void hkArray_hkbBindable_hkContainerHeapAllocator_optimizeCapacity(hkArray_hkbBindable_ptr* table, uint32_t numFreeElemsLeft, uint32_t shrinkExact)
 {
     uint32_t newCapacity;
     if (shrinkExact)
     {
-        newCapacity = numFreeElemsLeft + table->count;
+        newCapacity = numFreeElemsLeft + table->m_size;
     }
     else
     {
-        uint32_t v = numFreeElemsLeft - 1 + table->count;
+        uint32_t v = numFreeElemsLeft - 1 + table->m_size;
         v |= v >> 16;
         v |= v >> 8;
         v |= v >> 4;
@@ -626,7 +626,7 @@ void hkArray_hkbBindable_hkContainerHeapAllocator_optimizeCapacity(HashTable* ta
         newCapacity = v + 1;
     }
 
-    if ((int32_t)newCapacity < (int32_t)(table->capacityBits & 0x3fffffff))
+    if ((int32_t)newCapacity < (int32_t)(table->m_capacityAndFlags & 0x3fffffff))
     {
         hkArrayUtil_reduce(&hkContainerHeapAllocator_s_alloc, table, 8, 0, newCapacity);
     }

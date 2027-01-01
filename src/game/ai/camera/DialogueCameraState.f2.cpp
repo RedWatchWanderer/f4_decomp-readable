@@ -210,7 +210,7 @@ public:
 class ThumbstickEvent {
 public:
     uint8_t unk00[0x30];
-    int iID;
+    int iIDCode;
     uint8_t unk34[0x38 - 0x34];
     float fXValue;
     float fYValue;
@@ -224,8 +224,8 @@ public:
     virtual void HandleEvent(const ThumbstickEvent* apEvent);
 
     uint8_t unk008[0xc0 - 0x08];
-    float fRotX;
-    float fRotY;
+    float FreeRotation_x;
+    float FreeRotation_y;
     uint8_t unk0C8[0x218 - 0xc8];
     bool bPlayerControlsReenabled;
 };
@@ -260,7 +260,7 @@ void DialogueCameraState::HandleEvent(const ThumbstickEvent* apEvent)
     if (!apEvent || !bPlayerControlsReenabled) {
         return;
     }
-    if (apEvent->iID == 11) {
+    if (apEvent->iIDCode == 11) {
         const float fthreshhold = fDialogueCameraLeftThumbstickExit_uValue_str;
         bPlayerInputThisFrame = true;
         BSTSingletonSDMBase_pinstanceS_PlayerControls->kLastInputTime = NiPoint2_ZERO;
@@ -270,13 +270,13 @@ void DialogueCameraState::HandleEvent(const ThumbstickEvent* apEvent)
                 pPlayer_2->StopDialogueCamera(false, false);
             }
         }
-    } else if (apEvent->iID == 12) {
+    } else if (apEvent->iIDCode == 12) {
         bPlayerInputThisFrame = true;
         fBlendOutRotationCurrentTime = fDialogueCameraPlayerRotBlendOutTime_uValue_str;
         const float fMaxRotation = DEG_TO_RAD_DialogueCameraState * fDialogueCameraPlayerRotDeltaExit_uValue_str;
-        if (fabsf(fRotY) > fMaxRotation || fabsf(fRotX) > fMaxRotation) {
-            ClampValue(fRotX, -fMaxRotation, fMaxRotation);
-            ClampValue(fRotY, -fMaxRotation, fMaxRotation);
+        if (fabsf(FreeRotation_y) > fMaxRotation || fabsf(FreeRotation_x) > fMaxRotation) {
+            ClampValue(FreeRotation_x, -fMaxRotation, fMaxRotation);
+            ClampValue(FreeRotation_y, -fMaxRotation, fMaxRotation);
             fPlayerControlsTimer += appTimer_fRealTimeDelta;
             if (fPlayerControlsTimer > fDialogueCameraPlayerControlsRightStickTimer_uValue_str) {
                 pPlayer_2->StopDialogueCamera(!bPlayerInputThisFrame, false);
@@ -333,9 +333,9 @@ public:
     NiMatrix3() {}
     NiMatrix3(const NiPoint3& arRight, const NiPoint3& arDirection, const NiPoint3& arUp)
     {
-        entry[0] = NiPoint4(arRight);
-        entry[1] = NiPoint4(arDirection);
-        entry[2] = NiPoint4(arUp);
+        m_pEntry[0] = NiPoint4(arRight);
+        m_pEntry[1] = NiPoint4(arDirection);
+        m_pEntry[2] = NiPoint4(arUp);
     }
 
     void FromEulerAnglesZXY(float afZ, float afX, float afY);
@@ -343,11 +343,11 @@ public:
     NiMatrix3 operator*(const NiMatrix3& arMat) const
     {
         NiMatrix3 result;
-        __m128 axis0 = entry[0].Packed();
-        __m128 axis1 = entry[1].Packed();
-        __m128 axis2 = entry[2].Packed();
-        __m128 row0 = arMat.entry[0].Packed();
-        __m128 row1 = arMat.entry[1].Packed();
+        __m128 axis0 = m_pEntry[0].Packed();
+        __m128 axis1 = m_pEntry[1].Packed();
+        __m128 axis2 = m_pEntry[2].Packed();
+        __m128 row0 = arMat.m_pEntry[0].Packed();
+        __m128 row1 = arMat.m_pEntry[1].Packed();
         __m128 x0 = _mm_mul_ps(_mm_shuffle_ps(row0, row0, 0x00), axis0);
         __m128 x1 = _mm_mul_ps(_mm_shuffle_ps(row1, row1, 0x00), axis0);
         __m128 y0 = _mm_mul_ps(_mm_shuffle_ps(row0, row0, 0x55), axis1);
@@ -356,24 +356,24 @@ public:
         __m128 z1 = _mm_mul_ps(_mm_shuffle_ps(row1, row1, 0xaa), axis2);
         // Q14: row 0 starts as its x term in the product and is read back; adding x0 directly gives the same values,
         // but the game's schedule copies row0 for the x term before the y term only with this form
-        _mm_store_ps(&result.entry[0].x, x0);
-        __m128 sum0 = _mm_add_ps(y0, _mm_load_ps(&result.entry[0].x));
+        _mm_store_ps(&result.m_pEntry[0].x, x0);
+        __m128 sum0 = _mm_add_ps(y0, _mm_load_ps(&result.m_pEntry[0].x));
         __m128 sum1 = _mm_add_ps(y1, x1);
         __m128 out0 = _mm_add_ps(sum0, z0);
-        _mm_store_ps(&result.entry[0].x, out0);
+        _mm_store_ps(&result.m_pEntry[0].x, out0);
         __m128 out1 = _mm_add_ps(sum1, z1);
-        _mm_store_ps(&result.entry[1].x, out1);
-        __m128 row2 = arMat.entry[2].Packed();
+        _mm_store_ps(&result.m_pEntry[1].x, out1);
+        __m128 row2 = arMat.m_pEntry[2].Packed();
         __m128 x2 = _mm_mul_ps(_mm_shuffle_ps(row2, row2, 0x00), axis0);
         __m128 y2 = _mm_mul_ps(_mm_shuffle_ps(row2, row2, 0x55), axis1);
         __m128 z2 = _mm_mul_ps(_mm_shuffle_ps(row2, row2, 0xaa), axis2);
         __m128 sum2 = _mm_add_ps(y2, x2);
         __m128 out2 = _mm_add_ps(sum2, z2);
-        _mm_store_ps(&result.entry[2].x, out2);
+        _mm_store_ps(&result.m_pEntry[2].x, out2);
         return result;
     }
 
-    NiPoint4 entry[3];   // 0x0
+    NiPoint4 m_pEntry[3];   // 0x0
 };
 
 class NiQuaternion {

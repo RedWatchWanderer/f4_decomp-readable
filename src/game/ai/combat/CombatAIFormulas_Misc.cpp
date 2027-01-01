@@ -101,7 +101,7 @@ public:
     virtual Slot790Ret* GetCombatGroup();
 
     uint64_t f08[(0x328 - 0x08) / 8];
-    CombatController* p328;
+    CombatController* pCombatController;
 
     TESCombatStyle* GetCombatStyle() const;
 };
@@ -128,9 +128,9 @@ float CombatAIFormulas::CalcOptimalRangeMult(Actor* apActor)
         fCombatOptimalRangeMultMid_uValue_str,
         fCombatOptimalRangeMultMax_uValue_str);
     float fExtraMult = 1.0f;
-    if (apActor->p328 && apActor->GetCombatGroup()->ui30 >= iCombatOptimalRangeTargetVisibilityGroupCount_uValue_str) {
+    if (apActor->pCombatController && apActor->GetCombatGroup()->ui30 >= iCombatOptimalRangeTargetVisibilityGroupCount_uValue_str) {
         fExtraMult = MapRangeClamped(
-            apActor->p328->pCombatState->fTargetVisibility,
+            apActor->pCombatController->pCombatState->fTargetVisibility,
             fCombatOptimalRangeTargetVisibilityThresholdMin_uValue_str,
             fCombatOptimalRangeTargetVisibilityThresholdMax_uValue_str,
             fCombatOptimalRangeTargetVisibilityMultMin_uValue_str,

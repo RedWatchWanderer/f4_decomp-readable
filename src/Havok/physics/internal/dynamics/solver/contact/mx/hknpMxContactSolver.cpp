@@ -509,8 +509,8 @@ public:
     public:
         void setToRange(const Range* range);
 
-        uint8_t m_state[0x08];
-        const uint8_t* m_current;
+        uint8_t m_currentBlock[0x08];
+        const uint8_t* m_currentByteLocation;
         uint8_t m_rest[0x10];
     };
 
@@ -529,10 +529,10 @@ public:
 
     public:
 
-        uint8_t m_block[0x08];
+        uint8_t m_blockStream[0x08];
         uint8_t* m_currentBlock;
         int m_currentByteLocation;
-        int m_numElements;
+        int m_currentBlockNumElems;
     };
 };
 
@@ -573,7 +573,7 @@ void hknpMxContactSolver::moveCrossGridRanges(hknpSimulationThreadContext* tc,
         hkBlockStreamBase::Reader jacReader;
         jacReader.setToRange(range);
 
-        const uint8_t* jac = jacReader.m_current;
+        const uint8_t* jac = jacReader.m_currentByteLocation;
         int linkA = jac[0x18];
         int linkB = jac[0x19];
 
@@ -607,7 +607,7 @@ void hknpMxContactSolver::moveCrossGridRanges(hknpSimulationThreadContext* tc,
                 entry.m_next = dst;
             }
             jacWriter->m_currentByteLocation += 0x50;
-            jacWriter->m_numElements++;
+            jacWriter->m_currentBlockNumElems++;
         }
     }
 }
@@ -1128,15 +1128,15 @@ namespace ns_hknpMxContactSolver_allocateTemps_Impl_allocateTemps {
 // hknpMxContactSolver::allocateTemps'::`2'::Impl::allocateTemps(jacobianRange, writer)
 
 
-struct Base
+struct hkBlockStreamBase_Stream
 {
-	unsigned char m_auPad00[0x08];
-	int           m_i8;           // +0x08
+	unsigned char m_allocator[0x08];
+	int           m_numTotalElements;           // +0x08
 };
 
 struct hknpCsUint8Writer
 {
-	Base* m_blockStream;     // +0x00
+	hkBlockStreamBase_Stream* m_blockStream;     // +0x00
 	void*           m_currentBlock;     // +0x08
 	int             m_currentByteLocation;        // +0x10
 	int             m_currentBlockNumElems;        // +0x14
@@ -1144,10 +1144,10 @@ struct hknpCsUint8Writer
 
 struct Range
 {
-	void*          m_pData0;      // +0x00
-	unsigned short m_u8;          // +0x08
-	unsigned short m_uA;          // +0x0a
-	int            m_iC;          // +0x0c
+	void*          m_startBlock;      // +0x00
+	unsigned short m_startByteLocation;          // +0x08
+	unsigned short m_startBlockNumElements;          // +0x0a
+	int            m_numElements;          // +0x0c
 };
 
 struct hknpCsContactJacRange
@@ -1167,13 +1167,13 @@ void hknpMxContactSolver_allocateTemps_Impl_allocateTemps(hknpCsContactJacRange*
 	void* pData = writer->m_currentBlock;
 	unsigned short uWord10 = (unsigned short)writer->m_currentByteLocation;
 	unsigned short uWord14 = (unsigned short)writer->m_currentBlockNumElems;
-	int iCount = -(writer->m_blockStream->m_i8 + writer->m_currentBlockNumElems);
+	int iCount = -(writer->m_blockStream->m_numTotalElements + writer->m_currentBlockNumElems);
 
 	Range& tempsRange = jacobianRange->m_tempsRange;
-	tempsRange.m_pData0 = pData;
-	tempsRange.m_u8 = uWord10;
-	tempsRange.m_uA = uWord14;
-	tempsRange.m_iC = iCount;
+	tempsRange.m_startBlock = pData;
+	tempsRange.m_startByteLocation = uWord10;
+	tempsRange.m_startBlockNumElements = uWord14;
+	tempsRange.m_numElements = iCount;
 
 	hkBlockStreamBase_Writer_batchReserveAndAdvance(writer, jacobianRange->m_numElements, 16);
 
@@ -1293,7 +1293,7 @@ namespace ns_hknpContactSolverFunctions_calcFrictionImpulse3_hknpMxContactSolver
 struct hknpSolverStep
 {
     hkSimdFloat32 m_rhsFactor;          // 0x00
-    hkSimdFloat32 m_frictionRhsFactor;  // 0x10
+    hkSimdFloat32 m_intregratePositionFactor;  // 0x10
     uint32_t m_flags;                   // 0x20
 };
 
@@ -1305,7 +1305,7 @@ struct hknpContactFrictionJacobian
     hkFloat32 m_frictionRadius[1];                      // 0x0c
     hkFloat32 m_frictionRhs[3];                         // 0x10
     hkFloat32 m_maxFrictionImpulse[1];                  // 0x1c
-    hkHalf m_deltaFrictionRhs[3];                       // 0x20
+    hkHalf m_deltaFictionRhs[3];                       // 0x20
     hkHalf m_padding;                                   // 0x26
     __declspec(align(16)) hkHalf m_friction01Lin0[8];   // 0x30
     hkHalf m_friction0Ang01[8];                         // 0x40
@@ -1412,9 +1412,9 @@ namespace hknpContactSolverFunctions
         frictionRhs.load<4>(jac->m_frictionRhs);
 
         hkVector4f deltaFrictionRhs;
-        deltaFrictionRhs.load<4>(jac->m_deltaFrictionRhs);
+        deltaFrictionRhs.load<4>(jac->m_deltaFictionRhs);
 
-        frictionRhs.addMul(deltaFrictionRhs, solverStep.m_frictionRhsFactor);
+        frictionRhs.addMul(deltaFrictionRhs, solverStep.m_intregratePositionFactor);
         dvOut.setSub(frictionRhs, vel);
     }
 }
@@ -1679,7 +1679,7 @@ struct hknpMxContactJacobianBase
 	unsigned char m_data[336];
 };
 
-struct hkBlockStreamBlock
+struct hkBlockStreamBase_Block
 {
 	unsigned char m_header[0x20];
 	unsigned char m_data[0xfe0];
@@ -1702,7 +1702,7 @@ public:
 
 	public:
 		void* m_blockStream;
-		hkBlockStreamBlock* m_currentBlock;
+		hkBlockStreamBase_Block* m_currentBlock;
 		int m_currentByteLocation;
 		int m_currentBlockNumElems;
 		unsigned char pad18[0x28 - 0x18];
@@ -1896,15 +1896,15 @@ void hknpMxContactSolverSetup::BuildConfig::_init(hknpMotion const * motionA, hk
 namespace ns_hknpMxJacobianSorter_flushElementRange {
 __declspec(align(16)) struct MxJacobianElement
 {
-    int unk00;
-    int unk04;
+    int m_numJacUsed;
+    int m_usedBodiesHashCode;
     int unk08;
     int unk0c;
 };
 
 struct hknpMxJacobianSorter
 {
-    MxJacobianElement elements[128];
+    MxJacobianElement m_mxJacElement[128];
     int m_searchOffset;
     int m_numOpenElements;
     void flushElementRange(int startIndex, int numElementsToFlush);
@@ -1918,12 +1918,12 @@ void hknpMxJacobianSorter::flushElementRange(int startIndex, int numElementsToFl
         return;
 
     int end = startIndex + numElementsToFlush;
-    MxJacobianElement* first = &elements[startIndex];
+    MxJacobianElement* first = &m_mxJacElement[startIndex];
     MxJacobianElement* s = first;
     int k = startIndex;
     for (; k < end; k++)
     {
-        s->unk00 = 0;
+        s->m_numJacUsed = 0;
         s++;
     }
 
@@ -1984,10 +1984,10 @@ struct hknpMxContactJacobianBase;
 
 struct hknpCsContactJacWriter
 {
-    uintptr_t m_stream;
+    uintptr_t m_blockStream;
     uint8_t* m_currentBlock;
-    int32_t m_blockOffset;
-    int32_t m_blockCount;
+    int32_t m_currentByteLocation;
+    int32_t m_currentBlockNumElems;
 };
 
 extern "C" void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(hknpCsContactJacWriter* writer);
@@ -2009,7 +2009,7 @@ int hknpMxJacobianSorter::MxJacobianElement::initAndReserveEntry(uint32_t bodyId
     m_usedBodiesHashCode = bodyIdsHashCode;
     m_numJacUsed = 1;
 
-    int32_t offset = jacWriter->m_blockOffset;
+    int32_t offset = jacWriter->m_currentByteLocation;
     hknpMxContactJacobianBase<1>* jacobians;
 
     if (offset + 0x150 <= 0xfe0)
@@ -2021,8 +2021,8 @@ int hknpMxJacobianSorter::MxJacobianElement::initAndReserveEntry(uint32_t bodyId
         jacobians = (hknpMxContactJacobianBase<1>*)hkBlockStreamBase_Writer_allocateAndAccessNewBlock(jacWriter);
     }
 
-    jacWriter->m_blockOffset += 0x150;
-    jacWriter->m_blockCount++;
+    jacWriter->m_currentByteLocation += 0x150;
+    jacWriter->m_currentBlockNumElems++;
 
     *jacOut = jacobians;
     *jacOnPpuOut = jacobians;

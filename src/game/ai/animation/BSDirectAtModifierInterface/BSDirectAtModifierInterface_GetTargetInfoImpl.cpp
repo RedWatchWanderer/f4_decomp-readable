@@ -32,20 +32,20 @@ struct NiPoint3A
 class NiTransform
 {
 public:
-    float rotate[3][4];
-    NiPoint3 translate;
-    float scale;
+    float m_Rotate[3][4];
+    NiPoint3 m_Translate;
+    float m_fScale;
 };
 
 // Reference count block embedded in every reference; the low ten bits count.
 struct BSHandleRefObject
 {
     void** vtable;
-    int refCount;
+    int m_uiRefCount;
 
     void DecRef()
     {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&refCount));
+        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
         if ((newRefCount & 0x3ff) == 0)
             reinterpret_cast<void (*)(BSHandleRefObject*)>(vtable[1])(this);
     }
@@ -62,9 +62,9 @@ template <class T>
 class NiPointer
 {
 public:
-    NiPointer() : ptr(0) {}
+    NiPointer() : m_pObject(0) {}
 
-    T* ptr;
+    T* m_pObject;
 };
 
 template <class T, class Handle>
@@ -120,13 +120,13 @@ class TESObjectREFR
 public:
     void** vtable;
     char unk08[0x12];
-    uint8_t formType;
+    uint8_t cFormType;
     char unk1B[5];
     BSHandleRefObject handleRef;
     char unk30[0xa0];
-    NiPoint3A location;
+    NiPoint3A data_Location;
     char unkE0[0x20];
-    ExtraDataList* extraList;
+    ExtraDataList* spExtraList;
 };
 
 class Actor : public TESObjectREFR
@@ -157,7 +157,7 @@ class NiAVObject
 {
 public:
     char unk00[0xa0];
-    NiPoint3 worldTranslate;
+    NiPoint3 m_kWorld_m_Translate;
 };
 
 namespace MovementUtils
@@ -199,7 +199,7 @@ class hkbAttachmentManager;
 
 static_assert(sizeof(hkbContext) == 96, "hkbContext is 96 bytes");
 static_assert(offsetof(Actor, currentProcess) == 0x300, "Actor::currentProcess");
-static_assert(offsetof(TESObjectREFR, extraList) == 0x100, "TESObjectREFR::extraList");
+static_assert(offsetof(TESObjectREFR, spExtraList) == 0x100, "TESObjectREFR::extraList");
 
 class BSDirectAtModifier
 {
@@ -260,7 +260,7 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(const hkbContext& arContext,
     TESObjectREFR* ptarget = panimGraph->holder;
     if (!ptarget)
         return;
-    Actor* actor = ptarget->formType == 0x41 ? static_cast<Actor*>(ptarget) : 0;
+    Actor* actor = ptarget->cFormType == 0x41 ? static_cast<Actor*>(ptarget) : 0;
     if (actor) {
         if (aContext != BSDirectAtModifier::CONTEXT_HEADTRACK) {
             if (aContext >= BSDirectAtModifier::CONTEXT_LOOK_A && aContext <= BSDirectAtModifier::CONTEXT_LOOK_C) {
@@ -287,7 +287,7 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(const hkbContext& arContext,
                     offsetA.x = offset.x;
                     offsetA.y = offset.y;
                     offsetA.z = offset.z;
-                    __m128 sum = _mm_add_ps(_mm_load_ps(&pPlayer_2->location.x), _mm_load_ps(&offsetA.x));
+                    __m128 sum = _mm_add_ps(_mm_load_ps(&pPlayer_2->data_Location.x), _mm_load_ps(&offsetA.x));
 
                     __declspec(align(16)) NiPoint3A total;
                     _mm_store_ps(&total.x, sum);
@@ -309,19 +309,19 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(const hkbContext& arContext,
             arHasTarget = false;
             if (actor->currentProcess) {
                 NiPointer<TESObjectREFR> sptarget = actor->currentProcess->GetCurrentHeadTrackTarget().get();
-                TESObjectREFR* held = sptarget.ptr;
+                TESObjectREFR* held = sptarget.m_pObject;
                 if (held != 0) {
                     Actor* pactorTarget;
-                    pactorTarget = held->formType == 0x41 ? static_cast<Actor*>(held) : 0;
+                    pactorTarget = held->cFormType == 0x41 ? static_cast<Actor*>(held) : 0;
                     if (pactorTarget && pactorTarget != actor) {
                         NiAVObject* root = ((NiAVObject* (*)(Actor*, int))pactorTarget->vtable[0x458 / 8])(pactorTarget, 0);
                         bool recurse = true;
                         NiAVObject* pweaponBone = BSUtilities::GetObjectByName(root, FixedStrings_strWeapon, recurse, recurse);
                         if (pweaponBone) {
                             arHasTarget = true;
-                            arLocation(0) = pweaponBone->worldTranslate.x;
-                            arLocation(1) = pweaponBone->worldTranslate.y;
-                            arLocation(2) = pweaponBone->worldTranslate.z;
+                            arLocation(0) = pweaponBone->m_kWorld_m_Translate.x;
+                            arLocation(1) = pweaponBone->m_kWorld_m_Translate.y;
+                            arLocation(2) = pweaponBone->m_kWorld_m_Translate.z;
                             arLocation(3) = 0;
                         }
                     }
@@ -334,17 +334,17 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(const hkbContext& arContext,
     if (!arHasTarget) {
         ObjectRefHandle htarget;
         htarget.handle = BSUntypedPointerHandle_21_5_hNull;
-        ptarget->extraList->GetDirectAtTarget(htarget);
+        ptarget->spExtraList->GetDirectAtTarget(htarget);
         NiPointer<TESObjectREFR> sptarget;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(htarget, sptarget);
-        if (sptarget.ptr) {
-            arLocation.m_quad = _mm_and_ps(_mm_load_ps(&sptarget.ptr->location.x), DirectX_g_XMMask3);
+        if (sptarget.m_pObject) {
+            arLocation.m_quad = _mm_and_ps(_mm_load_ps(&sptarget.m_pObject->data_Location.x), DirectX_g_XMMask3);
             arHasTarget = true;
-            sptarget.ptr->handleRef.DecRef();
+            sptarget.m_pObject->handleRef.DecRef();
         }
     }
     __declspec(align(16)) NiTransform characterNiTransform;
-    characterNiTransform.scale = 1.0f;
+    characterNiTransform.m_fScale = 1.0f;
     if (actor)
         actor->GetActorTransform(characterNiTransform);
     else

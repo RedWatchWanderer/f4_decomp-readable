@@ -635,11 +635,11 @@ namespace Scaleform
                 Allocator* pAllocator;
                 unsigned RefCount;
                 size_t unknown010;
-                size_t unknown018;
+                size_t FontList_pHeap;
                 size_t unknown020;
-                size_t unknown028;
-                size_t unknown030;
-                size_t unknown038;
+                size_t Url_pHeap;
+                size_t pImageDesc;
+                size_t pFontHandle;
                 size_t unknown040;
                 size_t unknown048;
             };
@@ -917,7 +917,7 @@ namespace Scaleform
 
                 bool IsFinished() const
                 {
-                    return !RightToLeft ? (!pCharText || CharTextIndex >= pCharText->Size) : (RLIndex < 0);
+                    return !RightToLeft ? (!CharIter_pText || CharIter_CurTextIndex >= CharIter_pText->Size) : (RLCharIter_Index < 0);
                 }
 
                 void Reset()
@@ -953,12 +953,12 @@ namespace Scaleform
                 float MaxFontAscent;                            // +0x64
                 float MaxFontDescent;                           // +0x68
                 float MaxFontLeading;                           // +0x6c
-                Paragraph::CharacterInfo CharIterHolder;        // +0x70 (the character iterator's placeholder)
-                const void* pCharRangesA;                       // +0x88
-                void* pCharRangesB;                             // +0x90
-                unsigned __int64 unknownField098;
-                const Paragraph::TextBuffer* pCharText;         // +0xa0
-                unsigned __int64 CharTextIndex;                 // +0xa8
+                Paragraph::CharacterInfo CharIter_PlaceHolder;        // +0x70 (the character iterator's placeholder)
+                const void* CharIter_pFormatInfo;                       // +0x88
+                void* CharIter_FormatIterator_pArray;                             // +0x90
+                unsigned __int64 CharIter_FormatIterator_Index;
+                const Paragraph::TextBuffer* CharIter_pText;         // +0xa0
+                unsigned __int64 CharIter_CurTextIndex;                 // +0xa8
                 Paragraph::CharacterInfo CharInfoHolder;        // +0xb0
                 int Indent;                                     // +0xc8
                 int LeftMargin;                                 // +0xcc
@@ -967,14 +967,14 @@ namespace Scaleform
                 unsigned NumOfSpaces;                           // +0xf8
                 unsigned NumOfTrailingSpaces;                   // +0xfc
                 float FontScaleFactor;                          // +0x100
-                const Paragraph* pRLParagraph;                  // +0x108 (the right-to-left iterator)
-                const wchar_t* RLParaText;                      // +0x110
-                const unsigned* RLIndexMap;                     // +0x118
-                const bool* RLMirroredBits;                     // +0x120
-                unsigned RLParaLen;                             // +0x128
-                int RLIndex;                                    // +0x12c
-                unsigned RLVIndex;                              // +0x130
-                Paragraph::CharacterInfo RLPlaceHolder;         // +0x138
+                const Paragraph* RLCharIter_pParagraph;                  // +0x108 (the right-to-left iterator)
+                const wchar_t* RLCharIter_ParaText;                      // +0x110
+                const unsigned* RLCharIter_IndexMap;                     // +0x118
+                const bool* RLCharIter_MirroredBits;                     // +0x120
+                unsigned RLCharIter_ParaLen;                             // +0x128
+                int RLCharIter_Index;                                    // +0x12c
+                unsigned RLCharIter_VIndex;                              // +0x130
+                Paragraph::CharacterInfo RLCharIter_PlaceHolder;         // +0x138
                 bool RightToLeft;                               // +0x150
                 bool LastKerning;                               // +0x151
                 bool LineHasNewLine;                            // +0x152
@@ -4066,7 +4066,7 @@ class LineBuffer {
 public:
     class GlyphEntry {
     public:
-        unsigned short GlyphIndex, Advance, FontSizeAndLength, Flags;
+        unsigned short Index, Advance, LenAndFontSize, Flags;
         bool HasNegativeAdvance() const { return ((Flags >> 6) & 1) != 0; }
         bool IsNewLine() const { return ((Flags >> 8) & 1) != 0; }
         int GetAdvance() const {
@@ -4077,24 +4077,24 @@ public:
     class GlyphIterator {
         void UpdateDesc();
     public:
-        const GlyphEntry* pGlyph;
-        const GlyphEntry* pEnd;
-        FormatDataEntry* pFormat;
-        HighlighterPosIterator Highlight;
-        unsigned Color, OriginalColor, UnderlineColor, BackgroundColor;
-        Ptr<FontHandle> pFont;
+        const GlyphEntry* pGlyphs;
+        const GlyphEntry* pEndGlyphs;
+        FormatDataEntry* pNextFormatData;
+        HighlighterPosIterator HighlighterIter;
+        unsigned ColorV, OrigColor, UnderlineColor, BackgroundColor;
+        Ptr<FontHandle> pFontHandle;
         Ptr<ImageDesc> pImage;
         unsigned UnderlineStyle, Delta;
 
         GlyphIterator(void* glyphs, unsigned count, FormatDataEntry* format)
-            : Color(0), OriginalColor(0), UnderlineColor(0), BackgroundColor(0),
+            : ColorV(0), OrigColor(0), UnderlineColor(0), BackgroundColor(0),
               UnderlineStyle(0), Delta(0) {
-            pGlyph = static_cast<GlyphEntry*>(glyphs);
-            pEnd = pGlyph + count;
-            pFormat = format;
+            pGlyphs = static_cast<GlyphEntry*>(glyphs);
+            pEndGlyphs = pGlyphs + count;
+            pNextFormatData = format;
             UpdateDesc();
         }
-        bool IsFinished() const { return !pGlyph || pGlyph >= pEnd; }
+        bool IsFinished() const { return !pGlyphs || pGlyphs >= pEndGlyphs; }
         void operator++();
     };
 
@@ -4172,16 +4172,16 @@ unsigned __int64 DocView::GetCursorPosInLineByOffset(unsigned lineIndex, float r
     LineBuffer::GlyphIterator git = line->Begin();
     unsigned pos = 0;
     for (; !git.IsFinished(); ++git) {
-        const LineBuffer::GlyphEntry& glyph = *git.pGlyph;
+        const LineBuffer::GlyphEntry& glyph = *git.pGlyphs;
         unsigned advance = glyph.GetAdvance();
         if (float(x + advance) > relativeOffsetX) {
             if (relativeOffsetX - float(x) > float(advance / 2))
-                pos += glyph.FontSizeAndLength >> 12;
+                pos += glyph.LenAndFontSize >> 12;
             break;
         }
         x += advance;
         if (!glyph.IsNewLine())
-            pos += glyph.FontSizeAndLength >> 12;
+            pos += glyph.LenAndFontSize >> 12;
     }
     return line->GetTextPos() + pos;
 }
@@ -4426,12 +4426,12 @@ class LineBuffer
 public:
     LineBufferIterator FindLineByTextPos(UPInt pos);
     Line** Lines;
-    UPInt  LinesSize;
+    UPInt  Lines_Data_Size;
 };
 
 inline bool LineBufferIterator::IsFinished() const
 {
-    return !pLineBuffer || CurrentPos >= pLineBuffer->LinesSize || (int)CurrentPos < 0;
+    return !pLineBuffer || CurrentPos >= pLineBuffer->Lines_Data_Size || (int)CurrentPos < 0;
 }
 inline Line& LineBufferIterator::operator*() const
 {

@@ -21,7 +21,7 @@
 // @f4 0x141cdd430  bsmain/BSBoneMap.cpp:158
 namespace ns_BSBoneMap_CreateClone {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;
-extern void* BSBoneMap_TagS[];extern void* BSBoneMap_vftable[];extern void* BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject[];struct Clone;struct BSBoneMap{void* vtable;void* field08;void* field10;void* field18;unsigned field20;float x,y,z;void* field30;void* field38;void* field40;void NiExtraData_ctor_BSFixedString(void*);void NiExtraData_CopyMembers(BSBoneMap*,Clone*);BSBoneMap* BSBoneMap_CreateClone(Clone&);};BSBoneMap* BSBoneMap::BSBoneMap_CreateClone(Clone& arCloneData){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);BSBoneMap* result=(BSBoneMap*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0x48,0,false);if(result){result->NiExtraData_ctor_BSFixedString(BSBoneMap_TagS);result->vtable=BSBoneMap_vftable;result->x=0;result->y=0;result->z=0;result->field30=BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject;result->field40=0;}else result=0;NiExtraData_CopyMembers(result,&arCloneData);return result;}
+extern void* BSBoneMap_TagS[];extern void* BSBoneMap_vftable[];extern void* BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject[];struct Clone;struct BSBoneMap{void* vtable;void* field08;void* m_kName;void* field18;unsigned field20;float x,y,z;void* field30;void* field38;void* field40;void NiExtraData_ctor_BSFixedString(void*);void NiExtraData_CopyMembers(BSBoneMap*,Clone*);BSBoneMap* BSBoneMap_CreateClone(Clone&);};BSBoneMap* BSBoneMap::BSBoneMap_CreateClone(Clone& arCloneData){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);BSBoneMap* result=(BSBoneMap*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0x48,0,false);if(result){result->NiExtraData_ctor_BSFixedString(BSBoneMap_TagS);result->vtable=BSBoneMap_vftable;result->x=0;result->y=0;result->z=0;result->field30=BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject;result->field40=0;}else result=0;NiExtraData_CopyMembers(result,&arCloneData);return result;}
 }   // namespace ns_BSBoneMap_CreateClone
 
 // @f4 0x141cdd4f0  bsmain/BSBoneMap.cpp:182
@@ -98,10 +98,10 @@ public:
         explicit ConstIterator(const BSTHashMap* apMap)
             : pEntry(0), pEnd(0)
         {
-            if (apMap->pEntries)
+            if (apMap->pTable)
             {
-                pEntry = apMap->pEntries;
-                pEnd = apMap->pEntries + apMap->uiCapacity;
+                pEntry = apMap->pTable;
+                pEnd = apMap->pTable + apMap->uiSize;
                 while (!Done())
                 {
                     ++pEntry;
@@ -133,16 +133,16 @@ public:
     };
 
     ConstIterator begin() const { return ConstIterator(this); }
-    ConstIterator end() const { return ConstIterator(pEntries ? pEntries + uiCapacity : 0); }
+    ConstIterator end() const { return ConstIterator(pTable ? pTable + uiSize : 0); }
 
     bool GetAt(const Key& arKey, Value& arValue) const
     {
         unsigned int uiHash;
         BSCRC32::GenerateCRC(uiHash, reinterpret_cast<unsigned __int64>(arKey.pData), 0);
         const Entry* pFound = 0;
-        if (pEntries)
+        if (pTable)
         {
-            const Entry* pCurrent = &pEntries[uiHash & (uiCapacity - 1)];
+            const Entry* pCurrent = &pTable[uiHash & (uiSize - 1)];
             if (pCurrent && pCurrent->pNext)
             {
                 do
@@ -153,7 +153,7 @@ public:
                         break;
                     }
                     pCurrent = pCurrent->pNext;
-                } while (pCurrent && pCurrent != pSentinel);
+                } while (pCurrent && pCurrent != pTerminator);
             }
         }
         const bool bFound = pFound != 0;
@@ -178,12 +178,12 @@ public:
 
     uint64_t unk00;
     uint32_t unk08;
-    uint32_t uiCapacity;
+    uint32_t uiSize;
     uint32_t uiFree;
     uint32_t uiLastFree;
-    Entry* pSentinel;
+    Entry* pTerminator;
     uint64_t unk20;
-    Entry* pEntries;
+    Entry* pTable;
 };
 
 namespace
@@ -358,9 +358,9 @@ struct MapType {
 };
 
 struct FillBoneMapFunctor {
-    void* m_pMap;
-    bool m_bFlag;
-    FillBoneMapFunctor(void* map) : m_pMap(map), m_bFlag(false) {}
+    void* rBoneMap;
+    bool bTest;
+    FillBoneMapFunctor(void* map) : rBoneMap(map), bTest(false) {}
 };
 
 extern "C" void BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(NiAVObject* ap3D, FillBoneMapFunctor& functor);
@@ -444,8 +444,8 @@ struct ChildSet;
 
 // What the visitor collects into, and whether it should recurse.
 struct ChildCollector {
-    ChildSet* children;
-    bool recursive;
+    ChildSet* rBoneMap;
+    bool bTest;
 };
 
 class SceneNode;
@@ -571,8 +571,8 @@ extern "C" void BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(void* aOw
 // The sink record passed to the call.  src: reasoned name
 struct SinkRecord
 {
-    void* m_pOwner;        // 0x00
-    unsigned char m_bEnd;  // 0x08
+    void* rBoneMap;        // 0x00
+    unsigned char bTest;  // 0x08
 };
 
 // Registers a sink that points at the owner's sub-object.
@@ -580,8 +580,8 @@ struct SinkRecord
 void BSBoneMap_CreateBoneMap(BSBoneMap* self, NiAVObject* ap3D)
 {
     SinkRecord functor;
-    functor.m_pOwner = (char*)self + 0x18;
-    functor.m_bEnd = 0;
+    functor.rBoneMap = (char*)self + 0x18;
+    functor.bTest = 0;
     BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(ap3D, &functor);
 }
 }   // namespace ns_BSBoneMap_CreateBoneMap
@@ -593,15 +593,15 @@ class BSFixedString {
 public:
     BSFixedString(const char* string);
     ~BSFixedString();
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-    const char* data;
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
+    const char* pData;
 };
 
-struct ScatterTableEntry
+struct BSTScatterTableEntry_BSFixedString_NiAVObject_ptr
 {
-    BSFixedString key;
-    uint64_t value;
-    ScatterTableEntry* next;
+    BSFixedString Key;
+    uint64_t Value;
+    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pNext;
 };
 
 struct ScatterTable
@@ -610,36 +610,36 @@ struct ScatterTable
     uint32_t capacity;
     uint32_t free;
     uint32_t good;
-    ScatterTableEntry* sentinel;
+    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* sentinel;
 };
 
 // src: reasoned name (BSTScatterTable remove keyed by BSFixedString: finds the key in its bucket chain, unlinks and destroys the entry)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const BSFixedString* arKey)
+bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* apTable, uint32_t auiHashValue, const BSFixedString* arKey)
 {
     bool bresult = false;
     if (apTable) {
-        ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry* previous = 0;
+        BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* entry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (entry->pNext) {
+            BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* previous = 0;
             do {
-                if (entry->key == *arKey) {
+                if (entry->Key == *arKey) {
                     bresult = true;
-                    ScatterTableEntry* next = entry->next;
+                    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* next = entry->pNext;
                     if (next == table->sentinel) {
                         if (previous)
-                            previous->next = table->sentinel;
-                        entry->next = 0;
-                        entry->key.~BSFixedString();
+                            previous->pNext = table->sentinel;
+                        entry->pNext = 0;
+                        entry->Key.~BSFixedString();
                     } else {
-                        entry->next = 0;
-                        entry->key.~BSFixedString();
+                        entry->pNext = 0;
+                        entry->Key.~BSFixedString();
                         memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
+                        next->pNext = 0;
                     }
                     ++table->free;
                 } else {
                     previous = entry;
-                    entry = entry->next;
+                    entry = entry->pNext;
                 }
             } while (!bresult && entry != table->sentinel);
         }
@@ -669,18 +669,18 @@ struct Iterator {
     }
 };
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t field_00;
-    uint32_t count;
+    uint32_t uiSize;
     uint8_t pad[0x18];
-    Entry* entries;
+    Entry* pTable;
 
     Iterator begin()
     {
         Iterator it = { 0, 0 };
-        if (entries) {
-            it.current = entries;
-            it.limit = entries + count;
+        if (pTable) {
+            it.current = pTable;
+            it.limit = pTable + uiSize;
             it.Skip();
         }
         return it;
@@ -688,8 +688,8 @@ struct Table {
 
     Entry* end()
     {
-        if (entries)
-            return entries + count;
+        if (pTable)
+            return pTable + uiSize;
         return 0;
     }
 };
@@ -697,7 +697,7 @@ struct Table {
 extern int BoneMapCompareFunc_operator_call(void* visitor, Entry* entry, void* value);
 
 // Calls a visitor on each used entry of a hash table until it returns something other than 1.
-void BSTScatterTableBase_ForEachImpl_BoneMapCompareFunc(Table* table, void* aFunctor)
+void BSTScatterTableBase_ForEachImpl_BoneMapCompareFunc(BSTScatterTableBase* table, void* aFunctor)
 {
     Iterator it = table->begin();
     Entry* end = table->end();
@@ -774,25 +774,25 @@ int BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(TraversalNode* apAVOb
 
 // @f4 0x141cdde70  bsmain/BSBoneMap.cpp:231
 namespace ns_BoneMapCompareFunc_operator_call {
-struct HashTable
+struct BSTDefaultScatterTable_BSFixedString_NiAVObject_ptr
 {
     uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
+    uint32_t uiSize;
+    uint32_t uiFree;
     uint32_t pad0c;
-    HashEntry* sentinel;
+    HashEntry* pTerminator;
     uint64_t pad18;
-    HashEntry* entries;
+    HashEntry* pTable;
 };
 
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-inline HashEntry* Find(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key)
+inline HashEntry* Find(BSTDefaultScatterTable_BSFixedString_NiAVObject_ptr* table, HashEntry* entries, uint32_t hash, const uint64_t* key)
 {
     HashEntry* result = 0;
     if (entries)
     {
-        HashEntry* entry = &entries[hash & (table->capacity - 1)];
+        HashEntry* entry = &entries[hash & (table->uiSize - 1)];
         if (entry && entry->next)
         {
             do
@@ -803,7 +803,7 @@ inline HashEntry* Find(HashTable* table, HashEntry* entries, uint32_t hash, cons
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != table->sentinel);
+            } while (entry && entry != table->pTerminator);
         }
     }
     return result;
@@ -812,7 +812,7 @@ inline HashEntry* Find(HashTable* table, HashEntry* entries, uint32_t hash, cons
 struct Map
 {
     uint64_t pad00;
-    HashTable table;
+    BSTDefaultScatterTable_BSFixedString_NiAVObject_ptr table;
 };
 
 // src: PC_PDB_2019 0x141cdde70
@@ -826,11 +826,11 @@ struct BoneMapCompareFunc
 
 int BoneMapCompareFunc::operator()(const uint64_t& arObjName, uint64_t apObj)
 {
-    HashTable* table = &rmBoneNames->table;
+    BSTDefaultScatterTable_BSFixedString_NiAVObject_ptr* table = &rmBoneNames->table;
     int result = 1;
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, arObjName, 0);
-    HashEntry* found = Find(table, table->entries, hash, &arObjName);
+    HashEntry* found = Find(table, table->pTable, hash, &arObjName);
     bool ok = found != 0;
     uint64_t v = 0;
     if (ok)
@@ -995,19 +995,19 @@ void BSTHashMapBase_QContainsKey_BSFixedString_NiAVObject(Object* apArg1)
 // @f4 0x141cde100  bscore/BSTScatterTable.h:360
 namespace ns_BSTScatterTableKernel_QContainsKey_BSFixedString_NiAVObject {
 
-struct HashTableHeader
+struct BSTScatterTableKernel
 {
     unsigned int pad00;         // 00
-    unsigned int capacity;      // 04
+    unsigned int uiSize;      // 04
     unsigned long long pad08;   // 08
-    HashEntry* sentinel;        // 10
+    HashEntry* pTerminator;        // 10
 };
 
-bool BSTScatterTableKernel_QContainsKey_BSFixedString_NiAVObject(HashTableHeader* table, HashEntry* apTable, unsigned int auiHashValue, const BSFixedString* aKey)
+bool BSTScatterTableKernel_QContainsKey_BSFixedString_NiAVObject(BSTScatterTableKernel* table, HashEntry* apTable, unsigned int auiHashValue, const BSFixedString* aKey)
 {
     HashEntry* found = 0;
     if (apTable) {
-        HashEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
+        HashEntry* entry = &apTable[auiHashValue & (table->uiSize - 1)];
         if (entry && entry->next) {
             do {
                 if (entry->key == reinterpret_cast<unsigned long long>(aKey->pData)) {
@@ -1018,7 +1018,7 @@ bool BSTScatterTableKernel_QContainsKey_BSFixedString_NiAVObject(HashTableHeader
                 if (!entry) {
                     break;
                 }
-            } while (entry != table->sentinel);
+            } while (entry != table->pTerminator);
         }
     }
     return found ? true : false;
@@ -1030,26 +1030,26 @@ namespace ns_BSTScatterTableBase_QContainsKeyImpl_BSFixedString_NiAVObject {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 
-struct ScatterTable {
+struct BSTScatterTableBase {
     uint32_t pad0;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad8[8];
-    ScatterEntry* sentinel;
+    ScatterEntry* pTerminator;
     uint8_t pad18[8];
-    ScatterEntry* entries;
+    ScatterEntry* pTable;
 
     __forceinline ScatterEntry* find(const uint64_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
         ScatterEntry* result = 0;
-        if (entries) {
-            ScatterEntry* e = &entries[hash & (capacity - 1)];
+        if (pTable) {
+            ScatterEntry* e = &pTable[hash & (uiSize - 1)];
             if (e && e->next) {
                 do {
                     if (e->key == key) { result = e; break; }
                     e = e->next;
-                } while (e && e != sentinel);
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -1057,7 +1057,7 @@ struct ScatterTable {
 };
 
 // src: reasoned name (hash-table membership test)
-bool ScatterTableContains(ScatterTable* table, const uint64_t& aKey)
+bool ScatterTableContains(BSTScatterTableBase* table, const uint64_t& aKey)
 {
     return table->find(aKey) ? true : false;
 }

@@ -44,7 +44,7 @@ struct PathingRequestFlee
 struct Source
 {
 	char pad00[0x140];
-	unsigned int u140;
+	unsigned int fMinFleeDistance;
 };
 
 void PathingRequest_ctor_2(PathingRequestFlee* apThis, Source* apOther);
@@ -54,7 +54,7 @@ PathingRequestFlee* PathingRequestFlee_ctor_2(PathingRequestFlee* apThis, Source
 {
 	PathingRequest_ctor_2(apThis, aRequest);
 	apThis->pVtable = PathingRequestFlee_vftable;
-	apThis->fMinFleeDistance = aRequest->u140;
+	apThis->fMinFleeDistance = aRequest->fMinFleeDistance;
 	return apThis;
 }
 }   // namespace ns_PathingRequestFlee_ctor_2
@@ -288,7 +288,7 @@ extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingReque
 
 struct FactoryManager {
     uint8_t field_0[0x618];
-    void* registry;
+    void* pTable;
 };
 
 struct FactoryInstance {
@@ -315,7 +315,7 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlee(Factory*
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->pTable, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestFlee;

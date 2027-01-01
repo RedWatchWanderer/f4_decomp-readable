@@ -245,21 +245,21 @@ struct UI3DSceneManager {
     uint64_t p3dInterfaceCullingProcess;
     uint64_t sp3dInterfaceAccum;
     uint64_t spUICamera;
-    BSSpinLock lock;              // 0x20
+    BSSpinLock ScenegraphLock;              // 0x20
     uint64_t pShadowNode;
-    NiNode* objects[8];     // 0x30
+    NiNode* pSchemeParentNodesA[8];     // 0x30
     void DetachChild(BSGeometry* geometry, int index);
 };
 
 void UI3DSceneManager::DetachChild(BSGeometry* apDetachChild, int aeLightScheme)
 {
-    BSSpinLock* lock = &this->lock;
+    BSSpinLock* lock = &this->ScenegraphLock;
     BSSpinLock_Lock(lock, 0);
 
     apDetachChild->UpdateShaderProperty();
 
     if (aeLightScheme >= ILS_INV_ITEMS && aeLightScheme <= ILS_LOCKPICK_MENU) {
-        NiNode* object = objects[aeLightScheme];
+        NiNode* object = pSchemeParentNodesA[aeLightScheme];
         object->DetachChild(apDetachChild);
     }
 
@@ -437,7 +437,7 @@ namespace ns_UI3DSceneManager_SetCameraPosition {
 struct UI3DSceneManager;
 struct NiPoint3;
 struct NiCamera;
-struct Localm28;
+struct NiUpdateData;
 
 struct UI3DSceneManager
 {
@@ -461,20 +461,20 @@ struct NiCamera
 	unsigned int m_kLocal_m_Translate_z;
 };
 
-struct Localm28
+struct NiUpdateData
 {
-	float f0;
+	float fTime;
 	char pad04[0x4];
-	unsigned __int64 u8;
+	unsigned __int64 pCamera;
 	unsigned __int64 u10;
-	unsigned int u18;
+	unsigned int FadeNodeDepth;
 };
 
 void NiAVObject_Update(NiCamera*, void*);
 
 void UI3DSceneManager::SetCameraPosition(const NiPoint3& akPos)
 {
-	Localm28 data;
+	NiUpdateData data;
 	NiCamera* p182 = spUICamera;
 	if (p182)
 	{
@@ -482,10 +482,10 @@ void UI3DSceneManager::SetCameraPosition(const NiPoint3& akPos)
 	p182->m_kLocal_m_Translate_y = akPos.y;
 	unsigned int v1 = akPos.z;
 	p182->m_kLocal_m_Translate_z = v1;
-	data.u8 = 0;
+	data.pCamera = 0;
 	data.u10 = 0;
-	data.u18 = 0;
-	data.f0 = 0.0f;
+	data.FadeNodeDepth = 0;
+	data.fTime = 0.0f;
 	NiAVObject_Update(p182, &data);
 	}
 }
@@ -504,11 +504,11 @@ public:
 class NiUpdateData
 {
 public:
-    float time;
-    NiCamera* camera;
+    float fTime;
+    NiCamera* pCamera;
     void* unk;
-    uint32_t flags;
-    NiUpdateData() : time(0.0f), camera(0), unk(0), flags(0) {}
+    uint32_t FadeNodeDepth;
+    NiUpdateData() : fTime(0.0f), pCamera(0), unk(0), FadeNodeDepth(0) {}
 };
 
 class NiAVObject
@@ -652,13 +652,13 @@ class NiFrustum
 public:
     NiFrustum(bool bOrtho);
 
-    float fLeft;    // 0x00
-    float fRight;   // 0x04
-    float fTop;     // 0x08
-    float fBottom;  // 0x0C
-    float fNear;    // 0x10
-    float fFar;     // 0x14
-    bool bOrtho;    // 0x18
+    float m_fLeft;    // 0x00
+    float m_fRight;   // 0x04
+    float m_fTop;     // 0x08
+    float m_fBottom;  // 0x0C
+    float m_fNear;    // 0x10
+    float m_fFar;     // 0x14
+    bool m_bOrtho;    // 0x18
 };
 
 // Gamebryo NiCamera: only the members from the frustum on. SetViewFrustum copies the frustum to 0x160 and raises
@@ -669,9 +669,9 @@ public:
     void SetViewFrustum(const NiFrustum& kFrustum);
 
     unsigned char unk00[0x160];    // NiAVObject and the rest of the camera state
-    NiFrustum m_kFrustum;          // 0x160
+    NiFrustum m_kViewFrustum;          // 0x160
     unsigned char unk17C[4];       // 0x17C
-    float fMaxFarNearRatio;        // 0x180
+    float m_fMaxFarNearRatio;        // 0x180
 };
 
 
@@ -703,16 +703,16 @@ void UI3DSceneManager::SetCameraFOV(float afFOV)
     {
         NiFrustum fr(false);
         NiCamera* pCamera = spUICamera;   // read once: it stays in a register across the calls
-        fr.fFar = fUICameraFarDistance_uValue_str;
-        fr.fNear = fUICameraNearDistance_uValue_str;
-        pCamera->fMaxFarNearRatio = fr.fFar / fr.fNear;
+        fr.m_fFar = fUICameraFarDistance_uValue_str;
+        fr.m_fNear = fUICameraNearDistance_uValue_str;
+        pCamera->m_fMaxFarNearRatio = fr.m_fFar / fr.m_fNear;
         const float fAspect = (float)BSGraphics_gState_uiBackBufferHeight / (float)BSGraphics_gState_uiBackBufferWidth;
         const float fTan = tanf(afFOV * DEG_TO_RAD_UI3DSceneManager * 0.15f);
-        fr.bOrtho = false;
-        fr.fLeft = -(fTan * 0.75f);
-        fr.fRight = fTan * 0.75f;
-        fr.fBottom = -(fTan * fAspect * 0.75f);
-        fr.fTop = fTan * fAspect * 0.75f;
+        fr.m_bOrtho = false;
+        fr.m_fLeft = -(fTan * 0.75f);
+        fr.m_fRight = fTan * 0.75f;
+        fr.m_fBottom = -(fTan * fAspect * 0.75f);
+        fr.m_fTop = fTan * fAspect * 0.75f;
         pCamera->SetViewFrustum(fr);
     }
 }
@@ -843,22 +843,22 @@ void UI3DSceneManager::GetScreenPointFromWorldPoint(NiPoint3& arOutPoint, void* 
 namespace ns_UI3DSceneManager_AddImageSpaceMod {
 struct NiPointer_ImageSpaceModifierInstance { ImageSpaceModifierInstance* m_pObject; };   // the members used here
 
-struct PointerArray
+struct BSTArray_NiPointer_ImageSpaceModifierInstance
 {
-    void** data;                // 0x00
-    uint32_t capacity;          // 0x08
+    void** pBuffer;                // 0x00
+    uint32_t iAllocSize;          // 0x08
     uint32_t pad0C;
-    uint32_t size;              // 0x10
+    uint32_t iSize;              // 0x10
 
     int Find(void* item) const
     {
         int index = -1;
-        uint32_t count = size;
+        uint32_t count = iSize;
         for (uint32_t i = 0; i < count; ++i)
         {
             if (index != -1)
                 break;
-            if (data[i] == item)
+            if (pBuffer[i] == item)
                 index = i;
         }
         return index;
@@ -868,18 +868,18 @@ struct PointerArray
 struct UI3DSceneManager
 {
     char pad000[0xa8];
-    PointerArray ImageSpaceMods;   // 0xA8
+    BSTArray_NiPointer_ImageSpaceModifierInstance ImageSpaceMods;   // 0xA8
     void AddImageSpaceMod(NiPointer_ImageSpaceModifierInstance* item);
 };
 
-void BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_Add(PointerArray* array, void** item);
+void BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_Add(BSTArray_NiPointer_ImageSpaceModifierInstance* array, void** item);
 
 // Appends the item to the owner's list unless it is null or already present.
 void UI3DSceneManager::AddImageSpaceMod(NiPointer_ImageSpaceModifierInstance* aspMod)
 {
     if (aspMod->m_pObject)
     {
-        PointerArray* items = &ImageSpaceMods;
+        BSTArray_NiPointer_ImageSpaceModifierInstance* items = &ImageSpaceMods;
         if (items->Find(aspMod->m_pObject) == -1)
             BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_Add(items, reinterpret_cast<void**>(aspMod));
     }
@@ -986,7 +986,7 @@ public:
     uint64_t p3dInterfaceCullingProcess;
     uint64_t sp3dInterfaceAccum_m_pObject;
     uint64_t spUICamera_m_pObject;
-    uint64_t unk20;
+    uint64_t ScenegraphLock;
     uint64_t pShadowNode;
     uint64_t pSchemeParentNodesA[8];
     MenuLightArray LightingSchemes;
@@ -1320,17 +1320,17 @@ int32_t Find_NiPointer_ImageSpaceModifierInstance_ArrayEqualFunctor(BSTPointerAr
 
 // @f4 0x1412b7820  bscore/bstarrayalg.h:220
 namespace ns_Find_NiPointer_ImageSpaceModifierInstance_BSTArray {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_NiPointer_ImageSpaceModifierInstance {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_NiPointer_ImageSpaceModifierInstance_BSTArray(PointerArray* arArray, void* const& arValue)
+int32_t Find_NiPointer_ImageSpaceModifierInstance_BSTArray(BSTArray_NiPointer_ImageSpaceModifierInstance* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -1407,12 +1407,12 @@ void MenuLightPtrArray::BSTArray_MenuLight_BSTArrayHeapAllocator_dtor()
 
 // @f4 0x1412b7980  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_dtor {
-struct Elem { RefBase* obj; };
+struct NiPointer_ImageSpaceModifierInstance { RefBase* m_pObject; };
 
-struct ScrapArr {
-    Elem* data;
+struct BSTArray_NiPointer_ImageSpaceModifierInstance {
+    NiPointer_ImageSpaceModifierInstance* pBuffer;
     uint64_t cap;
-    uint32_t size;
+    uint32_t iSize;
 
     void BSTArrayHeapAllocator_Deallocate();
     void BSTArrayHeapAllocator_dtor();
@@ -1422,23 +1422,23 @@ struct ScrapArr {
 void BSTArrayBase_dtor(uint32_t* pSize);
 
 // src: reasoned name (clear refcounted scrap array and release allocator)
-void ScrapArr::BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_dtor() {
-    Elem* p = data;
+void BSTArray_NiPointer_ImageSpaceModifierInstance::BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_dtor() {
+    NiPointer_ImageSpaceModifierInstance* p = pBuffer;
     if (p) {
-        if (size) {
-            size_t i = size;
+        if (iSize) {
+            size_t i = iSize;
             do {
-                if (p->obj) {
-                    p->obj->DecRefCount();
+                if (p->m_pObject) {
+                    p->m_pObject->DecRefCount();
                 }
                 ++p;
                 --i;
             } while (i);
         }
         BSTArrayHeapAllocator_Deallocate();
-        size = 0;
+        iSize = 0;
     }
-    BSTArrayBase_dtor(&size);
+    BSTArrayBase_dtor(&iSize);
     BSTArrayHeapAllocator_dtor();
 }
 }   // namespace ns_BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_dtor
@@ -1558,32 +1558,32 @@ void MenuLightPtrArray::Clear(bool abFreeMemory)
 
 // @f4 0x1412b7d70  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ImageSpaceModifierInstance {
-struct Elem8 {
-    RefBase* obj;
+struct NiPointer_ImageSpaceModifierInstance {
+    RefBase* m_pObject;
 };
 struct Elem16 {
     RefBase* obj;
     uint64_t unk08;
 };
 
-struct ScrapArr {
-    Elem8* data;
+struct BSTArray_NiPointer_ImageSpaceModifierInstance {
+    NiPointer_ImageSpaceModifierInstance* pBuffer;
     uint64_t cap;
-    uint32_t size;
+    uint32_t iSize;
 
     void BSTArrayHeapAllocator_Deallocate();
     void BSTArray_Clear_ImageSpaceModifierInstance(bool freeMem);
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_Clear_ImageSpaceModifierInstance(bool abFreeMemory) {
-    Elem8* p = data;
+void BSTArray_NiPointer_ImageSpaceModifierInstance::BSTArray_Clear_ImageSpaceModifierInstance(bool abFreeMemory) {
+    NiPointer_ImageSpaceModifierInstance* p = pBuffer;
     if (p) {
-        if (size) {
-            size_t i = size;
+        if (iSize) {
+            size_t i = iSize;
             do {
-                if (p->obj) {
-                    p->obj->DecRefCount();
+                if (p->m_pObject) {
+                    p->m_pObject->DecRefCount();
                 }
                 ++p;
                 --i;
@@ -1592,7 +1592,7 @@ void ScrapArr::BSTArray_Clear_ImageSpaceModifierInstance(bool abFreeMemory) {
         if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
-        size = 0;
+        iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_Clear_ImageSpaceModifierInstance
@@ -1740,11 +1740,11 @@ template <class T>
 class BSTArrayIterator
 {
 public:
-    BSTArrayIterator(T* item) : ptr(item) {}
-    BSTArrayIterator(const BSTArrayIterator& other) : ptr(other.ptr) {}
+    BSTArrayIterator(T* item) : pCurrent(item) {}
+    BSTArrayIterator(const BSTArrayIterator& other) : pCurrent(other.pCurrent) {}
     ~BSTArrayIterator() {}
 
-    T* ptr;
+    T* pCurrent;
 };
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
@@ -1772,7 +1772,7 @@ public:
         }
     }
 
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.pCurrent - static_cast<T*>(this->data)); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
 };
@@ -1794,48 +1794,48 @@ template BSTArrayIterator<INTERFACE_LIGHT_SCHEME> BSTArray<INTERFACE_LIGHT_SCHEM
 namespace ns_BSTArray_MenuLight_BSTArrayHeapAllocator_SetSize {
 struct PointerStorage
 {
-    void** entries;
-    uint32_t capacity;
+    void** pBuffer;
+    uint32_t iAllocSize;
 };
 
 bool BSTArrayHeapAllocator_Allocate(PointerStorage* storage, uint32_t capacity, uint32_t entrySize);
 bool BSTArrayHeapAllocator_Reallocate(PointerStorage* storage, uint32_t capacity, uint32_t count,
                    uint32_t firstMovedEntry, uint32_t firstNewEntry, uint32_t entrySize);
 
-struct PointerArray
+struct BSTArray_MenuLight_ptr
 {
     PointerStorage storage;
-    uint32_t count;
+    uint32_t iSize;
 
     void Clear()
     {
-        if (storage.entries)
-            count = 0;
+        if (storage.pBuffer)
+            iSize = 0;
     }
 
     bool BSTArray_MenuLight_BSTArrayHeapAllocator_SetSize(uint32_t newCount);
 };
 
-bool PointerArray::BSTArray_MenuLight_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize)
+bool BSTArray_MenuLight_ptr::BSTArray_MenuLight_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize)
 {
     bool resized = true;
     if (aiNewSize == 0)
     {
         Clear();
     }
-    else if (aiNewSize == count)
+    else if (aiNewSize == iSize)
     {
-        resized = aiNewSize == count;
+        resized = aiNewSize == iSize;
     }
-    else if (aiNewSize > storage.capacity)
+    else if (aiNewSize > storage.iAllocSize)
     {
-        resized = storage.capacity == 0
+        resized = storage.iAllocSize == 0
             ? BSTArrayHeapAllocator_Allocate(&storage, aiNewSize, sizeof(void*))
-            : BSTArrayHeapAllocator_Reallocate(&storage, aiNewSize, count, 0, 0, sizeof(void*));
+            : BSTArrayHeapAllocator_Reallocate(&storage, aiNewSize, iSize, 0, 0, sizeof(void*));
     }
 
     if (resized)
-        count = aiNewSize;
+        iSize = aiNewSize;
     return resized;
 }
 }   // namespace ns_BSTArray_MenuLight_BSTArrayHeapAllocator_SetSize

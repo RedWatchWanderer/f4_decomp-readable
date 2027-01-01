@@ -41,15 +41,15 @@ struct BSTSmartPointerIntrusiveRefCount {
 template<class T, template<class> class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : ptr(nullptr) {}
-    BSTSmartPointer(const BSTSmartPointer& other) : ptr(other.ptr) {
-        if (other.ptr)
-            Policy<T>::Acquire(other.ptr);
+    BSTSmartPointer() : pPtr(nullptr) {}
+    BSTSmartPointer(const BSTSmartPointer& other) : pPtr(other.pPtr) {
+        if (other.pPtr)
+            Policy<T>::Acquire(other.pPtr);
     }
     ~BSTSmartPointer() {
-        Policy<T>::Release(ptr);
+        Policy<T>::Release(pPtr);
     }
-    T* ptr;
+    T* pPtr;
 };
 
 // The shared allocator stores the tagged capacity and the buffer union in ExtendedBuffer.
@@ -83,10 +83,10 @@ class BSNavmesh;
 typedef BSTSmartPointer<BSNavmesh> NavmeshPtr;
 
 struct BSNavmeshTriangle {
-    uint16_t vertices[3];
-    uint16_t neighbors[3];
+    uint16_t Vertices[3];
+    uint16_t Triangles[3];
     float fHeight;
-    uint32_t uiTriangleFlags;
+    uint32_t TriangleFlags;
     uint8_t ucTraversalFlags;
 };
 
@@ -96,20 +96,20 @@ public:
     virtual uint32_t GetNavmeshID() const = 0;
     bool GetMatchingTri(uint16_t triangle, int edge, NavmeshPtr& mesh, uint16_t& nextTriangle);
     const BSNavmeshTriangle& Triangle(uint16_t index) const {
-        return static_cast<const BSNavmeshTriangle*>(triangles.QBuffer())[index];
+        return static_cast<const BSNavmeshTriangle*>(Triangles.QBuffer())[index];
     }
     NiPoint3 GetTriangleCenter(uint16_t index) const {
         const BSNavmeshTriangle& triangle = Triangle(index);
-        const NiPoint3* p = static_cast<const NiPoint3*>(vertices.QBuffer());
-        NiPoint3 center = p[triangle.vertices[0]];
-        center += p[triangle.vertices[1]];
-        center += p[triangle.vertices[2]];
+        const NiPoint3* p = static_cast<const NiPoint3*>(Vertices.QBuffer());
+        NiPoint3 center = p[triangle.Vertices[0]];
+        center += p[triangle.Vertices[1]];
+        center += p[triangle.Vertices[2]];
         center *= 0.333333f;
         return center;
     }
 private:
-    BSTArray<NiPoint3, BSTArrayHeapAllocator> vertices;
-    BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> triangles;
+    BSTArray<NiPoint3, BSTArrayHeapAllocator> Vertices;
+    BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> Triangles;
 };
 
 struct BSFastNavmeshTriHandle {
@@ -135,25 +135,25 @@ struct BSFastNavmeshTriLocation {
 template<class Location, class Edge>
 class AStarNode {
 public:
-    AStarNode() : cost(0), heuristic(0), key(0), parent(nullptr), incoming(nullptr), next(nullptr) {}
+    AStarNode() : fCost(0), fHeuristic(0), iKey(0), pParentAStarNode(nullptr), ppPrevNode(nullptr), pNextNode(nullptr) {}
 
     void Unlink() {
-        if (incoming)
-            *incoming = next;
-        if (next)
-            next->incoming = incoming;
-        incoming = nullptr;
-        next = nullptr;
+        if (ppPrevNode)
+            *ppPrevNode = pNextNode;
+        if (pNextNode)
+            pNextNode->ppPrevNode = ppPrevNode;
+        ppPrevNode = nullptr;
+        pNextNode = nullptr;
     }
 
-    float cost;
-    float heuristic;
-    Location location;
-    Edge via;
-    uint64_t key;
-    AStarNode* parent;
-    AStarNode** incoming;
-    AStarNode* next;
+    float fCost;
+    float fHeuristic;
+    Location NodeData;
+    Edge ParentLink;
+    uint64_t iKey;
+    AStarNode* pParentAStarNode;
+    AStarNode** ppPrevNode;
+    AStarNode* pNextNode;
 };
 
 
@@ -164,52 +164,52 @@ public:
 private:
     void* Reserve();
     struct Page;
-    Page* pages;
-    Page** tail;
-    Page* activePage;
-    Page* freePages;
-    T* nextSlot;
-    T* firstSlot;
-    uint32_t count;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 };
 
 template<class Key, class Value, class Entry, class Allocator, unsigned PageBytes, bool AllowDuplicates>
 class BSTBTreePolicy {
     enum { kEntries = (PageBytes - sizeof(void*) - sizeof(uint32_t)) / (sizeof(Entry) + sizeof(void*)) };
     struct Page {
-        Entry entries[kEntries];
-        Page* children[kEntries + 1];
-        uint32_t count;
+        Entry Entries[kEntries];
+        Page* pNodes[kEntries + 1];
+        uint32_t uiUsedEntries;
     };
 public:
     bool SetAtImpl(const Key& key, const Value& value);
 
     bool Find(const Key& key, Value& value) const {
-        for (const Page* page = root; page;) {
+        for (const Page* page = pRoot; page;) {
             uint32_t first = 0;
-            uint32_t last = page->count;
+            uint32_t last = page->uiUsedEntries;
             if (last) {
                 while (first < last) {
                     uint32_t middle = (first + last) / 2;
-                    if (key <= page->entries[middle].key)
+                    if (key <= page->Entries[middle].key)
                         last = middle;
                     else
                         first = middle + 1;
                 }
-                if (last < page->count && page->entries[last].key == key) {
-                    value = page->entries[last].value;
+                if (last < page->uiUsedEntries && page->Entries[last].key == key) {
+                    value = page->Entries[last].value;
                     return true;
                 }
             }
-            page = page->children[last];
+            page = page->pNodes[last];
         }
         return false;
     }
 private:
     uint32_t size;
-    uint32_t capacity;
-    Page* root;
-    Page* freePages;
+    uint32_t uiAllocatedSize;
+    Page* pRoot;
+    Page* pAvailNodes;
 };
 
 enum CREATE_ASTARNODE_RESULT {
@@ -243,15 +243,15 @@ protected:
                                                                     float cost, const Creator& create, Node*& node) {
         if (!nodes.Find(key, node)) {
             node = create();
-            node->key = key;
-            node->cost = cost;
+            node->iKey = key;
+            node->fCost = cost;
             nodes.SetAtImpl(key, node);
             return CreatedNode;
         }
-        if (cost >= node->cost)
+        if (cost >= node->fCost)
             return UnchangedNode;
         node->Unlink();
-        node->cost = cost;
+        node->fCost = cost;
         return UpdatedNode;
     }
 
@@ -287,7 +287,7 @@ private:
                                            const NavmeshPtr& mesh) {
         uint32_t found = UINT32_MAX;
         for (uint32_t i = 0; i < keepMeshesAround.size && found == UINT32_MAX; ++i) {
-            if (static_cast<NavmeshPtr*>(keepMeshesAround.QBuffer())[i].ptr == mesh.ptr)
+            if (static_cast<NavmeshPtr*>(keepMeshesAround.QBuffer())[i].pPtr == mesh.pPtr)
                 found = i;
         }
         if (found == UINT32_MAX) {
@@ -313,10 +313,10 @@ bool NavMeshSearchFitSphere::GetNodeConnections(const Node* apNode, Connections&
     for (int edge = 0; edge < 3; ++edge) {
         NavmeshPtr spotherMesh;
         uint16_t usotherTri;
-        if (apNode->location.handle.mesh->GetMatchingTri(apNode->location.handle.triangle, edge, spotherMesh, usotherTri)) {
-            BSNavmesh* mesh = spotherMesh.ptr;
+        if (apNode->NodeData.handle.mesh->GetMatchingTri(apNode->NodeData.handle.triangle, edge, spotherMesh, usotherTri)) {
+            BSNavmesh* mesh = spotherMesh.pPtr;
             uint64_t key = MakeUniqueID(mesh, usotherTri);
-            if (!apNode->parent || apNode->parent->key != key) {
+            if (!apNode->pParentAStarNode || apNode->pParentAStarNode->iKey != key) {
                 const uint8_t options = ucActorTraversalFlags;
                 const uint8_t flags = mesh->Triangle(usotherTri).ucTraversalFlags;
                 const bool allowRestricted = (options & 8) != 0;
@@ -326,19 +326,19 @@ bool NavMeshSearchFitSphere::GetNodeConnections(const Node* apNode, Connections&
                 const bool water = (flags & 4) != 0;
                 if (!(((flags & 16) && !allowRestricted) || (ground && !allowGround) ||
                     (water && !allowWater && !allowRestricted))) {
-                    if (mesh != apNode->location.handle.mesh)
+                    if (mesh != apNode->NodeData.handle.mesh)
                         RememberMesh(keepMeshesAround, spotherMesh);
 
                     NiPoint3 point = mesh->GetTriangleCenter(usotherTri);
                     float distance = (point - SearchCenter).Length();
                     if (distance < fSearchRadius) {
-                        float cost = apNode->cost + (point - apNode->location.point).Length();
+                        float cost = apNode->fCost + (point - apNode->NodeData.point).Length();
                         Node* pnewNode = nullptr;
                         Creator create = { arena };
                         switch (GetOrCreateAStarNode(nodes, key, cost, create, pnewNode)) {
                         case CreatedNode:
-                            pnewNode->location = BSFastNavmeshTriLocation(mesh, usotherTri, point);
-                            pnewNode->heuristic = distance;
+                            pnewNode->NodeData = BSFastNavmeshTriLocation(mesh, usotherTri, point);
+                            pnewNode->fHeuristic = distance;
                             // fall through
                         case UpdatedNode:
                             arRetNodes.Add(pnewNode);

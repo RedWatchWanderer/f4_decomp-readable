@@ -31,11 +31,11 @@ public:
     MovementArbiter();
     virtual ~MovementArbiter();
 
-    NullMovementState* state;  // src: reasoned
+    NullMovementState* pMovementState;  // src: reasoned
 };
 
 // Starts in the null movement state.  src: modding community (Buffout 4 PDB)
-MovementArbiter::MovementArbiter() : state(NullMovementState::BSTSingletonImplicit_NullMovementState_QInstance())
+MovementArbiter::MovementArbiter() : pMovementState(NullMovementState::BSTSingletonImplicit_NullMovementState_QInstance())
 {
 }
 }   // namespace ns_MovementArbiter_ctor
@@ -239,45 +239,45 @@ void* QRegisteredArbiterTypesMap()
 
 // @f4 0x14253a510  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter {
-struct HashEntry
+struct BSTScatterTableEntry_unsigned_char_BSFixedString
 {
-    uint8_t key;
+    uint8_t Key;
     uint8_t unknown001[7];
     uint8_t unknown008;
     uint8_t unknown009[7];
-    HashEntry* next;
+    BSTScatterTableEntry_unsigned_char_BSFixedString* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint8_t unknown000[4];
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t unknown008[8];
-    HashEntry* endEntry;
+    BSTScatterTableEntry_unsigned_char_BSFixedString* pTerminator;
 };
 
 void BSFixedString_operator_assign(void* context, void* value);
 
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const uint8_t* aKey, void* aValue)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_char_BSFixedString* apTable, uint32_t auiHashValue, const uint8_t* aKey, void* aValue)
 {
-    HashEntry* found = NULL;
+    BSTScatterTableEntry_unsigned_char_BSFixedString* found = NULL;
     if (apTable != NULL)
     {
-        uint32_t index = (table->capacity - 1) & auiHashValue;
-        HashEntry* entry = &apTable[index];
-        if (entry != NULL && entry->next != NULL)
+        uint32_t index = (table->uiSize - 1) & auiHashValue;
+        BSTScatterTableEntry_unsigned_char_BSFixedString* entry = &apTable[index];
+        if (entry != NULL && entry->pNext != NULL)
         {
             uint8_t wanted = *aKey;
-            HashEntry* current = entry;
+            BSTScatterTableEntry_unsigned_char_BSFixedString* current = entry;
             do
             {
-                if (current->key == wanted)
+                if (current->Key == wanted)
                 {
                     found = current;
                     break;
                 }
-                current = current->next;
-            } while (current != NULL && current != table->endEntry);
+                current = current->pNext;
+            } while (current != NULL && current != table->pTerminator);
         }
     }
 
@@ -293,11 +293,11 @@ extern "C" void BSFixedString_dtor(void* self);
 
 struct Cls {
     uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint8_t unk10[0xc8];
-    void* unk_d8;
+    void* pTable;
 };
 
 struct Elem {
@@ -307,9 +307,9 @@ struct Elem {
 
 extern "C" void BSTScatterTableBase_KillTable_uchar_6(Cls* self, void (*callback)(void*, void*), uint8_t flag)
 {
-    void* pentry = self->unk_d8;
+    void* pentry = self->pTable;
     if (pentry != nullptr) {
-        uint32_t uisize = self->unk04;
+        uint32_t uisize = self->uiSize;
         if (uisize != 0) {
             Elem* rbx = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(pentry) + 8);
             do {
@@ -324,15 +324,15 @@ extern "C" void BSTScatterTableBase_KillTable_uchar_6(Cls* self, void (*callback
             } while (uisize != 0);
         }
         if (flag != 0) {
-            self->unk04 = 0;
-            self->unk_d8 = nullptr;
+            self->uiSize = 0;
+            self->pTable = nullptr;
         }
     } else {
-        self->unk04 = 0;
+        self->uiSize = 0;
     }
-    uint32_t eax = self->unk04;
-    self->unk08 = eax;
-    self->unk0c = eax;
+    uint32_t eax = self->uiSize;
+    self->uiFree = eax;
+    self->uiLastFree = eax;
 }
 
 // @f4 0x14253a630  bscore/BSTScatterTable.h:438
@@ -341,22 +341,22 @@ extern "C" {
 void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
 void BSFixedString_operator_assign(FixedStr* dst, const FixedStr* src);
 }
-struct ScatterEntry;
+struct BSTScatterTableEntry_unsigned_char_BSFixedString;
 struct ScatterTable;
 
 extern "C" {
-void BSTScatterTableKernel_ConstructEntry_uchar_6(ScatterEntry* dst, ScatterEntry* next, const uint8_t* key, const FixedStr* value);
+void BSTScatterTableKernel_ConstructEntry_uchar_6(BSTScatterTableEntry_unsigned_char_BSFixedString* dst, BSTScatterTableEntry_unsigned_char_BSFixedString* next, const uint8_t* key, const FixedStr* value);
 }
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_uchar_6(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry_unsigned_char_BSFixedString* BSTScatterTableKernel_GetNewEntry_uchar_6(ScatterTable* table, BSTScatterTableEntry_unsigned_char_BSFixedString* entries);
 extern void BSCRC32_GenerateCRC(uint32_t* outHash, const void* data, uint32_t len, uint32_t seed);
 
-struct ScatterEntry {
-    uint8_t key;
-    FixedStr value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry_unsigned_char_BSFixedString {
+    uint8_t Key;
+    FixedStr Value;
+    BSTScatterTableEntry_unsigned_char_BSFixedString* pNext;
 
-    __forceinline ScatterEntry(ScatterEntry* nextEntry, const uint8_t& newKey, const FixedStr& newValue) {
-        key = newKey; BSFixedString_ctor_2(&value, &newValue); next = nextEntry;
+    __forceinline BSTScatterTableEntry_unsigned_char_BSFixedString(BSTScatterTableEntry_unsigned_char_BSFixedString* nextEntry, const uint8_t& newKey, const FixedStr& newValue) {
+        Key = newKey; BSFixedString_ctor_2(&Value, &newValue); pNext = nextEntry;
     }
 };
 
@@ -365,45 +365,45 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry_unsigned_char_BSFixedString* sentinel;
 
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint8_t* key, const FixedStr* value);
+    bool SetAt(BSTScatterTableEntry_unsigned_char_BSFixedString* entries, uint32_t hash, const uint8_t* key, const FixedStr* value);
 };
 
 // src: PC_PDB_2019 0x14253a630
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint8_t* aKey, const FixedStr* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_char_BSFixedString* entries, uint32_t auiHashValue, const uint8_t* aKey, const FixedStr* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(sentinel, *aKey, *aValue);
+        BSTScatterTableEntry_unsigned_char_BSFixedString* entry = &entries[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
+            new (entry) BSTScatterTableEntry_unsigned_char_BSFixedString(sentinel, *aKey, *aValue);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry_unsigned_char_BSFixedString* cur = entry;
             do {
-                if (cur->key == *aKey) {
-                    BSFixedString_operator_assign(&cur->value, aValue);
+                if (cur->Key == *aKey) {
+                    BSFixedString_operator_assign(&cur->Value, aValue);
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_uchar_6(this, entries);
+                BSTScatterTableEntry_unsigned_char_BSFixedString* freeEntry = BSTScatterTableKernel_GetNewEntry_uchar_6(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC(&existingHash, &entry->key, 1, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    BSCRC32_GenerateCRC(&existingHash, &entry->Key, 1, 0);
+                    BSTScatterTableEntry_unsigned_char_BSFixedString* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_uchar_6(freeEntry, entry->next, aKey, aValue);
-                        entry->next = freeEntry;
+                        BSTScatterTableKernel_ConstructEntry_uchar_6(freeEntry, entry->pNext, aKey, aValue);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_char_BSFixedString), entry, sizeof(BSTScatterTableEntry_unsigned_char_BSFixedString));
+                        home->pNext = freeEntry;
                         BSTScatterTableKernel_ConstructEntry_uchar_6(entry, sentinel, aKey, aValue);
                     }
                     result = true;
@@ -425,19 +425,19 @@ __forceinline uint32_t CalcHash(const void* key) {
     return hash;
 }
 
-struct NameTable {
+struct BSTScatterTableBase {
     bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter(void* entries, uint32_t hash, const void* key, void* value, void* inserted);
     void BSTScatterTableBase_Rehash_uchar_6();
     void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter(const void* key, void* value, void* inserted);
 
     uint8_t unk00[0xd8];
-    void* entries;
+    void* pTable;
 };
 
 // Inserts key, growing the table until it fits.
-void NameTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter(const void* aKey, void* aValue, void* arPreviousValue) {
+void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter(const void* aKey, void* aValue, void* arPreviousValue) {
     uint32_t hash = CalcHash(aKey);
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter(entries, hash, aKey, aValue, arPreviousValue)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter(pTable, hash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_uchar_6();
     }
 }
@@ -448,7 +448,7 @@ namespace ns_BSTScatterTableBase_dtor_uchar_6 {
 class BSFixedString {
 public:
     ~BSFixedString();
-    const char* data;
+    const char* pData;
 };
 
 struct Entry {
@@ -457,12 +457,12 @@ struct Entry {
     void* value;         // 10
 };
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t unk00;
-    uint32_t count;      // 04
-    uint32_t used;       // 08
-    uint32_t unk0c;
-    void* unk10;
+    uint32_t uiSize;      // 04
+    uint32_t uiFree;       // 08
+    uint32_t uiLastFree;
+    void* pTerminator;
     void* unk18;
     void* unk20;
     void* unk28;
@@ -487,16 +487,16 @@ struct Table {
     void* unkc0;
     void* unkc8;
     void* unkd0;
-    Entry* entries;      // d8
+    Entry* pTable;      // d8
 };
 
 void BSTScatterTableKernel_NoOpFunctor_uchar_6(Entry* entry, BSFixedString* name) throw();
 
-void BSTScatterTableBase_dtor_uchar_6(Table* self)
+void BSTScatterTableBase_dtor_uchar_6(BSTScatterTableBase* self)
 {
-    Entry* e = self->entries;
+    Entry* e = self->pTable;
     if (e) {
-        uint32_t n = self->count;
+        uint32_t n = self->uiSize;
         if (n) {
             do {
                 --n;
@@ -508,14 +508,14 @@ void BSTScatterTableBase_dtor_uchar_6(Table* self)
                 ++e;
             } while (n);
         }
-        self->count = 0;
-        self->used = 0;
-        self->entries = 0;
-        self->unk0c = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->pTable = 0;
+        self->uiLastFree = 0;
     } else {
-        self->count = 0;
-        self->used = 0;
-        self->unk0c = 0;
+        self->uiSize = 0;
+        self->uiFree = 0;
+        self->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_uchar_6
@@ -551,31 +551,31 @@ void* MovementArbiter::MovementArbiter_scalar_deleting_dtor(unsigned int flags)
 
 // @f4 0x14253ab20  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter_2 {
-struct Entry {
-    uint8_t key;
+struct BSTScatterTableEntry_unsigned_char_BSFixedString {
+    uint8_t Key;
     uint8_t unk01[0x0F];
-    Entry* next;
+    BSTScatterTableEntry_unsigned_char_BSFixedString* pNext;
 };
 
-struct Table {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t unk08;
-    Entry* sentinel;
+    BSTScatterTableEntry_unsigned_char_BSFixedString* pTerminator;
 };
 
-Entry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter_2(Table* self, Entry* apTable, uint32_t aHashValue, const uint8_t& aKey) {
-    Entry* found = nullptr;
+BSTScatterTableEntry_unsigned_char_BSFixedString* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter_2(BSTScatterTableKernel* self, BSTScatterTableEntry_unsigned_char_BSFixedString* apTable, uint32_t aHashValue, const uint8_t& aKey) {
+    BSTScatterTableEntry_unsigned_char_BSFixedString* found = nullptr;
     if (apTable) {
-        Entry* e = &apTable[(self->capacity - 1) & aHashValue];
-        if (e && e->next != nullptr) {
+        BSTScatterTableEntry_unsigned_char_BSFixedString* e = &apTable[(self->uiSize - 1) & aHashValue];
+        if (e && e->pNext != nullptr) {
             do {
-                if (e->key == aKey) {
+                if (e->Key == aKey) {
                     found = e;
                     break;
                 }
-                e = e->next;
-            } while (e && e != self->sentinel);
+                e = e->pNext;
+            } while (e && e != self->pTerminator);
         }
     }
     return found;
@@ -584,11 +584,11 @@ Entry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_Mov
 
 // @f4 0x14253ab80  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_uchar_6 {
-struct InternedStringValue { const char* value; };
-struct ByteStringMapEntry {
-    uint8_t key;
-    InternedStringValue value;
-    ByteStringMapEntry* next;
+struct InternedStringValue { const char* pData; };
+struct BSTScatterTableEntry_unsigned_char_BSFixedString {
+    uint8_t Key;
+    InternedStringValue Value;
+    BSTScatterTableEntry_unsigned_char_BSFixedString* pNext;
 };
 
 struct ByteStringMap {
@@ -596,9 +596,9 @@ struct ByteStringMap {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ByteStringMapEntry* sentinel;
-    ByteStringMapEntry inlineEntries[8];
-    ByteStringMapEntry* entries;
+    BSTScatterTableEntry_unsigned_char_BSFixedString* sentinel;
+    BSTScatterTableEntry_unsigned_char_BSFixedString inlineEntries[8];
+    BSTScatterTableEntry_unsigned_char_BSFixedString* entries;
     bool FindString(const uint8_t& key, InternedStringValue& output) const;
 };
 
@@ -610,22 +610,22 @@ bool ByteStringMap::FindString(const uint8_t& aKey, InternedStringValue& aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC(&hash, &aKey, 1, 0);
-    ByteStringMapEntry* result = 0;
+    BSTScatterTableEntry_unsigned_char_BSFixedString* result = 0;
     if (entries) {
-        ByteStringMapEntry* entry = entries + ((capacity - 1) & hash);
-        if (entry && entry->next) {
+        BSTScatterTableEntry_unsigned_char_BSFixedString* entry = entries + ((capacity - 1) & hash);
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == aKey) {
+                if (entry->Key == aKey) {
                     result = entry;
                     break;
                 }
-                entry = entry->next;
+                entry = entry->pNext;
             } while (entry && entry != sentinel);
         }
     }
     bool found = result != 0;
     if (found)
-        BSFixedString_operator_assign(&aValue, &result->value);
+        BSFixedString_operator_assign(&aValue, &result->Value);
     return found;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_uchar_6
@@ -633,36 +633,36 @@ bool ByteStringMap::FindString(const uint8_t& aKey, InternedStringValue& aValue)
 // @f4 0x14253ac30  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_uchar_6 {
 // BSTScatterTableEntry<uchar, BSFixedString>: one slot of the hash table.
-struct UcharBSFixedStringEntry {
-    uint8_t key;
-    void* value;
-    UcharBSFixedStringEntry* next;
+struct BSTScatterTableEntry_unsigned_char_BSFixedString {
+    uint8_t Key;
+    void* Value;
+    BSTScatterTableEntry_unsigned_char_BSFixedString* pNext;
 };
 
 // BSTScatterTableKernel for keys uchar and values BSFixedString: the counts of a hash table.
-struct UcharBSFixedStringEntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    UcharBSFixedStringEntry* BSTScatterTableKernel_GetNewEntry_uchar_6(UcharBSFixedStringEntry* entries);
+    BSTScatterTableEntry_unsigned_char_BSFixedString* BSTScatterTableKernel_GetNewEntry_uchar_6(BSTScatterTableEntry_unsigned_char_BSFixedString* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UcharBSFixedStringEntry* UcharBSFixedStringEntryKernel::BSTScatterTableKernel_GetNewEntry_uchar_6(UcharBSFixedStringEntry* apTable)
+BSTScatterTableEntry_unsigned_char_BSFixedString* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_uchar_6(BSTScatterTableEntry_unsigned_char_BSFixedString* apTable)
 {
-    UcharBSFixedStringEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    BSTScatterTableEntry_unsigned_char_BSFixedString* presult = nullptr;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -717,22 +717,22 @@ struct Header
     uint64_t pad10;
 };
 
-struct Table : public Header, public InlineEntries
+struct BSTScatterTableBase : public Header, public InlineEntries
 {
-    Entry* data;
+    Entry* pTable;
 };
 
-void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter_2(Table* table, Entry* data, uint32_t hash, Entry* entry);
+void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter_2(BSTScatterTableBase* table, Entry* data, uint32_t hash, Entry* entry);
 
-void BSTScatterTableBase_Rehash_uchar_6(Table* table)
+void BSTScatterTableBase_Rehash_uchar_6(BSTScatterTableBase* table)
 {
     uint32_t oldCapacity = table->capacity;
-    Entry* oldData = table->data;
+    Entry* oldData = table->pTable;
     uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
     InlineEntries* storage = table;
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
-    table->data = storage->entries;
+    table->pTable = storage->entries;
     table->limit = newCapacity;
     if (storage && newCapacity)
     {
@@ -754,7 +754,7 @@ void BSTScatterTableBase_Rehash_uchar_6(Table* table)
             {
                 uint32_t hash;
                 BSCRC32_GenerateCRC(&hash, oldData, 1, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter_2(table, table->data, hash, oldData);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter_2(table, table->pTable, hash, oldData);
             }
             ++oldData;
         } while (remaining);
@@ -820,33 +820,33 @@ void BSCRC32_GenerateCRC(uint32_t* result, const void* argument, uint32_t a, uin
 struct Entry
 {
     uint64_t key;
-    uint64_t value;
-    uint64_t used;
+    uint64_t Value;
+    uint64_t pNext;
 };
 
-struct Table
+struct BSTScatterTableBase
 {
     uint32_t pad0;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t limit;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint64_t pad10;
-    Entry entries[8];
-    Entry* data;          // 0xd8
+    Entry Buffer[8];
+    Entry* pTable;          // 0xd8
 };
 
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter(Table* table, Entry* data, uint32_t hash, const uint8_t* key,
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter(BSTScatterTableBase* table, Entry* data, uint32_t hash, const uint8_t* key,
                    const uint64_t* value, bool* found);
-void BSTScatterTableBase_Rehash_uchar_6(Table* table);
+void BSTScatterTableBase_Rehash_uchar_6(BSTScatterTableBase* table);
 
 // Inserts (key, value), growing the table until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter_2(Table* table, const uint8_t* aKey, const uint64_t* aValue)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter_2(BSTScatterTableBase* table, const uint8_t* aKey, const uint64_t* aValue)
 {
     uint32_t hashValue;
     BSCRC32_GenerateCRC(&hashValue, aKey, 1, 0);
     uint32_t hash = hashValue;
     bool found;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter(table, table->data, hash, aKey, aValue, &found))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter(table, table->pTable, hash, aKey, aValue, &found))
         BSTScatterTableBase_Rehash_uchar_6(table);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter_2

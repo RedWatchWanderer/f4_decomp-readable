@@ -34,9 +34,9 @@ public:
     bool GetChunkData(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -209,8 +209,8 @@ public:
     virtual bool Load(TESFile* file);
 
     INTERIOR_DATA m_data;                                    // 20 DATA
-    BGSGodRays* m_godRays;                                  // b0 WGDR
-    BGSDirectionalAmbientLightingColors m_directionalAmbient;   // b8 DALC
+    BGSGodRays* pGodRays;                                  // b0 WGDR
+    BGSDirectionalAmbientLightingColors DirectionalAmbientLightingColors;   // b8 DALC
 };
 
 // src: symbol map (BGSLightingTemplate::Load)
@@ -228,9 +228,9 @@ bool BGSLightingTemplate::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -248,18 +248,18 @@ bool BGSLightingTemplate::Load(TESFile* apFile)
             break;
         }
         case CHUNK_DATA: {
-            const uint32_t chunkSize = apFile->m_chunkSize;
+            const uint32_t chunkSize = apFile->m_actualChunkSize;
             const uint16_t size = (uint16_t)chunkSize < sizeof(m_data) ? (uint16_t)chunkSize : (uint16_t)sizeof(m_data);
             LoadData(apFile, &m_data, size);
             break;
         }
         case CHUNK_DALC:
-            m_directionalAmbient.Load(apFile);
+            DirectionalAmbientLightingColors.Load(apFile);
             break;
         case CHUNK_WGDR: {
             uint32_t tempID = 0;
             apFile->GetChunkData(&tempID, sizeof(tempID));
-            m_godRays = (BGSGodRays*)(uintptr_t)tempID;
+            pGodRays = (BGSGodRays*)(uintptr_t)tempID;
             break;
         }
         case CHUNK_STCP:

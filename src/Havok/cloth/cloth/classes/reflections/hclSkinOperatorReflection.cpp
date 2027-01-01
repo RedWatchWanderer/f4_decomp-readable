@@ -68,13 +68,13 @@ hclSkinOperator::hclSkinOperator()
 namespace ns_hkArray_hclSkinOperator_BoneInfluence_hkContainerHeapAllocator_dtor {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclSkinOperator_BoneInfluence {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_hclSkinOperator_BoneInfluence_hkContainerHeapAllocator_dtor(hkArray48* self) {
+void hkArray_hclSkinOperator_BoneInfluence_hkContainerHeapAllocator_dtor(hkArray_hclSkinOperator_BoneInfluence* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -145,31 +145,31 @@ struct Allocator {
     virtual void bufFree(void*, unsigned);
 };
 struct Array {
-    Element* data;
-    int count;
-    unsigned capacity;
+    Element* m_data;
+    int m_size;
+    unsigned m_capacityAndFlags;
     void hkArrayBase_hclSkinOperator_BoneInfluence_clearAndDeallocate(Allocator* allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
 void Array::hkArrayBase_hclSkinOperator_BoneInfluence_clearAndDeallocate(Allocator* allocator) {
-    count = 0;
-    if ((capacity & 0x80000000) == 0)
-        allocator->bufFree(data, (capacity & 0x3fffffff) * 2);
-    data = 0;
-    capacity = 0x80000000;
+    m_size = 0;
+    if ((m_capacityAndFlags & 0x80000000) == 0)
+        allocator->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * 2);
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 
 // @f4 0x141e017a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclSkinOperator {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclSkinOperator_BoneInfluence {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclSkinOperator(hkArray48* self) {
+void hkArray_clearAndDeallocate_hclSkinOperator(hkArray_hclSkinOperator_BoneInfluence* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;

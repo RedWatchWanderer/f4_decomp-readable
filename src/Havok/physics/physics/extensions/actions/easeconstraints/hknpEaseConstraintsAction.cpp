@@ -20,7 +20,7 @@ struct hknpEaseConstraintsAction {
     char unk00[0x28];
     float m_duration;      // 28
     float m_timePassed;     // 2c
-    char data[8];     // 30
+    char m_constraintIds_m_data[8];     // 30
     void* loosenConstraints(void* source);
 };
 
@@ -31,20 +31,20 @@ void*hknpEaseConstraintsAction::loosenConstraints(void* world)
 {
     m_duration = -1.0f;
     m_timePassed = 0.0f;
-    return hknpEaseConstraintsAction_loosenConstraints_hkArray(world, data);
+    return hknpEaseConstraintsAction_loosenConstraints_hkArray(world, m_constraintIds_m_data);
 }
 }   // namespace ns_hknpEaseConstraintsAction_loosenConstraints
 
 // @f4 0x141884770  Havok/physics/physics/extensions/actions/easeconstraints/hknpEaseConstraintsAction.cpp:259
 struct Self {
-    void* f000; void* f008; void* f010; void* f018; void* f020;
-    float value;
+    void* f000; void* f008; void* m_userData; void* m_bodyIds_m_data; void* f020;
+    float m_duration;
 };
 
 // src: reasoned - float accessor at offset 0x28
 float hknpEaseConstraintsAction_getDuration(Self* self)
 {
-    return self->value;
+    return self->m_duration;
 }
 
 // @f4 0x141884950  Havok/physics/physics/extensions/actions/easeconstraints/hknpEaseConstraintsAction.cpp:18
@@ -304,7 +304,7 @@ struct hknpArrayAction {
     const void* const* vtable;
     uint64_t unk08;
     uint64_t m_userData;
-    hknpBodyId* data;
+    hknpBodyId* m_bodyIds_m_data;
     uint32_t m_bodyIds_m_size;
     int32_t m_bodyIds_m_capacityAndFlags;
 };
@@ -317,9 +317,9 @@ void hknpArrayAction_dtor(hknpArrayAction* buffer)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_bodyIds_m_data, bytes);
     }
-    buffer->data = 0;
+    buffer->m_bodyIds_m_data = 0;
     buffer->m_bodyIds_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     buffer->vtable = hkBaseObject_vftable;
 }
@@ -495,24 +495,24 @@ namespace ns_hkArray_float_hkContainerHeapAllocator_expandBy {
 // src: placeholder name hkArray_float_hkContainerHeapAllocator_expandBy (the real member is an hkArray method; shape and callee from local disassembly)
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct hkResult { int res; hkResult(int r) : res(r) {} };
+struct hkResult { int m_enum; hkResult(int r) : m_enum(r) {} };
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
 struct hkElemStub { char bytes[4]; };
-struct hkArrayStub {
-    hkElemStub *data; int size; int capacityAndFlags;
+struct hkArray_float {
+    hkElemStub *m_data; int m_size; int m_capacityAndFlags;
     hkElemStub *hkArray_float_hkContainerHeapAllocator_expandBy(int n);
 };
-hkElemStub *hkArrayStub::hkArray_float_hkContainerHeapAllocator_expandBy(int n)
+hkElemStub *hkArray_float::hkArray_float_hkContainerHeapAllocator_expandBy(int n)
 {
-    int oldSize = size;
+    int oldSize = m_size;
     int newSize = oldSize + n;
-    int cap = capacityAndFlags & 0x3fffffff;
+    int cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < newSize) {
         int want = cap * 2;
         hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, newSize < want ? want : newSize, 4);
     }
-    hkElemStub *p = data + oldSize;
-    size += n;
+    hkElemStub *p = m_data + oldSize;
+    m_size += n;
     return p;
 }
 }   // namespace ns_hkArray_float_hkContainerHeapAllocator_expandBy
@@ -552,7 +552,7 @@ void hknpArrayAction::getBodies(const hknpBodyId*& bodiesOut, int& numBodiesOut)
 // @f4 0x141885270  Havok/physics/physics/extensions/actions/hknpAction.h:192
 namespace ns_hknpArrayAction_removeBody {
 
-struct BodyIdArray_hy73
+struct hkArray_hknpBodyId
 {
 	hknpBodyId* m_data;
 	int m_size;
@@ -573,7 +573,7 @@ struct hknpArrayAction
 	void* unk00;
 	void* unk08;
 	void* m_userData;
-	BodyIdArray_hy73 m_bodyIds;
+	hkArray_hknpBodyId m_bodyIds;
 
 	void removeBody(hknpBodyId bodyId);
 };

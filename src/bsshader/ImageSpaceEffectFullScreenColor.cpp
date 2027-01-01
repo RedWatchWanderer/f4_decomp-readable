@@ -40,7 +40,7 @@ public:
 };
 
 // NiTArray<ImageSpaceEffectItem*> (Gamebryo array: base, max size, size, used size, grow-by).  src: reasoned (layout)
-struct ImageSpaceEffectItemArray {
+struct NiTPrimitiveArray_ImageSpaceEffectParam_ptr {
     void SetAt(uint16_t index, ImageSpaceEffectParam* element)
     {
         if (index >= m_usSize) {
@@ -63,10 +63,10 @@ struct ImageSpaceEffectItemArray {
 };
 
 // ImageSpaceEffectFullScreenColor over its ImageSpaceEffect base.  src: RTTI
-struct ImageSpaceEffectFullScreenColor_Object {
+struct ImageSpaceEffectFullScreenColor {
     const void* const* vtable;
     uint8_t base[0x20];
-    ImageSpaceEffectItemArray items;
+    NiTPrimitiveArray_ImageSpaceEffectParam_ptr pEffectParamList;
 };
 
 // vtable of ImageSpaceEffectFullScreenColor (src: RTTI)
@@ -75,12 +75,12 @@ extern const void* const ImageSpaceEffectFullScreenColor_vftable[];
 void ImageSpaceEffect_dtor(void* effect);
 
 // src: RTTI (ImageSpaceEffectFullScreenColor vtable): its destructor
-void DestroyImageSpaceEffectFullScreenColor(ImageSpaceEffectFullScreenColor_Object* effect)
+void DestroyImageSpaceEffectFullScreenColor(ImageSpaceEffectFullScreenColor* effect)
 {
     effect->vtable = ImageSpaceEffectFullScreenColor_vftable;
-    if (ImageSpaceEffectParam* item = effect->items.m_pBase[0]) {
+    if (ImageSpaceEffectParam* item = effect->pEffectParamList.m_pBase[0]) {
         delete item;
-        effect->items.SetAt(0, nullptr);
+        effect->pEffectParamList.SetAt(0, nullptr);
     }
     ImageSpaceEffect_dtor(effect);
 }

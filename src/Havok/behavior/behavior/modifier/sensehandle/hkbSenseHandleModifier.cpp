@@ -115,12 +115,12 @@ struct hkbSymbolIdMap
     virtual int getExternal(int, void*);
 };
 
-struct StackObj20
+struct hkbEvent
 {
-    int m0;
+    int m_id;
     uint8_t pad4[0x4];
-    void* m8;
-    void* m10;
+    void* m_payload;
+    void* m_sender;
 };
 
 extern "C" hkbSenseHandleModifier* hkbBehaviorGraph_getNodeTemplate(hkbSenseHandleModifier*, hkbSenseHandleModifier*);
@@ -128,7 +128,7 @@ extern "C" void hkQueue_hkbEvent_enqueue(void*, void*);
 
 void hkbSenseHandleModifier_update(hkbSenseHandleModifier* apArg1, const hkbContext& context, float timestep)
 {
-    StackObj20 tmp;
+    hkbEvent tmp;
     int rangeIndex = apArg1->m_rangeIndexForEventToSendNextUpdate;
     apArg1->m_timeSinceLastModify = timestep + apArg1->m_timeSinceLastModify;
     if (rangeIndex != -1)
@@ -152,12 +152,12 @@ void hkbSenseHandleModifier_update(hkbSenseHandleModifier* apArg1, const hkbCont
             hkbSenseHandleModifier* result = hkbBehaviorGraph_getNodeTemplate((hkbSenseHandleModifier*)value2, apArg1);
             int eventId = (*(int*)((uint8_t*)ranges + byteOffset));
             void* eventData = (*(void**)((uint8_t*)ranges + byteOffset + 0x8));
-            tmp.m0 = eventId;
-            tmp.m8 = eventData;
-            tmp.m10 = result;
+            tmp.m_id = eventId;
+            tmp.m_payload = eventData;
+            tmp.m_sender = result;
             if (value5 != 0)
             {
-                tmp.m0 = value5->getExternal(eventId, eventData);
+                tmp.m_id = value5->getExternal(eventId, eventData);
             }
             hkQueue_hkbEvent_enqueue(value4, &tmp);
         }
@@ -183,22 +183,22 @@ struct hkRefPtr {
 class hkbCharacter;
 struct hkbSenseHandleModifier {
     uint8_t unk00[0x68];
-    hkLocalFrame* u68;
-    hkRefPtr p70;
-    hkbCharacter* u78;
-    int16_t u80;
+    hkLocalFrame* m_handle_m_frame;
+    hkRefPtr m_handle_m_rigidBody;
+    hkbCharacter* m_handle_m_character;
+    int16_t m_handle_m_animationBoneIndex;
     uint8_t unk82[0x2E];
-    hkRefPtr pB0;
-    hkRefPtr pB8;
+    hkRefPtr m_handleOut;
+    hkRefPtr m_handleIn;
 };
 
 void target(hkbSenseHandleModifier* self, void* context) {
-    self->u68 = nullptr;
-    self->p70 = nullptr;
-    self->u78 = nullptr;
-    self->u80 = -1;
-    self->pB8 = nullptr;
-    self->pB0 = nullptr;
+    self->m_handle_m_frame = nullptr;
+    self->m_handle_m_rigidBody = nullptr;
+    self->m_handle_m_character = nullptr;
+    self->m_handle_m_animationBoneIndex = -1;
+    self->m_handleIn = nullptr;
+    self->m_handleOut = nullptr;
 }
 }   // namespace ns_hkbSenseHandleModifier_deactivate
 
@@ -294,21 +294,21 @@ struct hkbCharacter {
   uint8_t pad00[0x30];
   hkbGeneratorOutput *m_generatorOutput;
   uint8_t pad38[0x10];
-  hkbRagdollInterface *ragdollInterface;
+  hkbRagdollInterface *m_ragdollInterface;
   uint8_t pad50[0x28];
   hkbCharacterSetup *m_setup;
 };
 
 struct hkbContext {
-  hkbCharacter *character;
+  hkbCharacter *m_character;
   inline hkbRagdollInterface *getRagdollInterface() const {
-    return character ? character->ragdollInterface : 0;
+    return m_character ? m_character->m_ragdollInterface : 0;
   }
 };
 
 struct hkbSenseHandleModifier {
   uint8_t pad00[0x90];
-  __m128 sensorLocalOffset;
+  __m128 m_sensorLocalOffset;
   uint8_t padA0[0x28];
   uint64_t m_sensorLocalFrameName;
   uint8_t padD0[0x10];
@@ -322,16 +322,16 @@ struct hkbSenseHandleModifier {
 };
 
 struct __declspec(align(16)) hkQsTransform_s {
-  __m128 m[3];
+  __m128 m_rotation[3];
 };
 
 struct __declspec(align(16)) hkTransform_s {
   __m128 m[4];
 };
 
-struct __declspec(align(16)) hkbClosestLocalFrameCollector_s {
+struct __declspec(align(16)) hkbClosestLocalFrameCollector {
   uint8_t pad00[0x20];
-  void *closestLocalFrame;
+  void *m_handle_m_frame;
   uint8_t pad28[0x68];
 };
 
@@ -340,18 +340,18 @@ extern void hkVector4f_setTransformedPos_hkQsTransformf(__m128 *, const void *, 
 extern hkbPhysicsInterface *hkbContext_getPhysicsInterface(const hkbContext *);
 extern void hkbLodUtils_transformLocalBoneToModelBone(int, const hkbGeneratorOutput *, const hkaSkeleton *, hkQsTransform_s *);
 extern void hkLocalFrame_getTransformToRoot(void *, hkTransform_s *);
-extern void hkbClosestLocalFrameCollector_dtor(hkbClosestLocalFrameCollector_s *);
-extern void hkbClosestLocalFrameCollector_ctor(hkbClosestLocalFrameCollector_s *, const char *);
-extern void hkbClosestLocalFrameCollector_setRigidBody(hkbClosestLocalFrameCollector_s *, void *);
+extern void hkbClosestLocalFrameCollector_dtor(hkbClosestLocalFrameCollector *);
+extern void hkbClosestLocalFrameCollector_ctor(hkbClosestLocalFrameCollector *, const char *);
+extern void hkbClosestLocalFrameCollector_setRigidBody(hkbClosestLocalFrameCollector *, void *);
 
 void hkbSenseHandleModifier::computeSensorPosWS(const hkbContext& context, hkbGeneratorOutput& inOut, __m128 *sensorPosWS)
 {
-  hkaSkeleton *skeleton = context.character->m_setup->m_animationSkeleton;
+  hkaSkeleton *skeleton = context.m_character->m_setup->m_animationSkeleton;
   int16_t animBoneIndex = m_sensorAnimationBoneIndex;
   hkQsTransform_s transform;
   if ((animBoneIndex >= 0) && ((int)animBoneIndex < skeleton->m_bones_m_size)) {
     hkbLodUtils_transformLocalBoneToModelBone((int)animBoneIndex, &inOut, skeleton, &transform);
-    hkVector4f_setTransformedPos_hkQsTransformf(sensorPosWS, &transform, &sensorLocalOffset);
+    hkVector4f_setTransformedPos_hkQsTransformf(sensorPosWS, &transform, &m_sensorLocalOffset);
     Tracks *hdr = inOut.m_tracks;
     hkVector4f_setTransformedPos_hkQsTransformf(sensorPosWS, (const uint8_t *)hdr + hdr->worldFromModelOffset, sensorPosWS);
   }
@@ -365,18 +365,18 @@ void hkbSenseHandleModifier::computeSensorPosWS(const hkbContext& context, hkbGe
             (ragdoll->getRigidBodyOfBone(m_sensorRagdollBoneIndex) != 0)) {
           void *rb = ragdoll->getRigidBodyOfBone(m_sensorRagdollBoneIndex);
           physics->getRigidBodyTransformImpl(rb, &transform);
-          hkVector4f_setTransformedPos_hkQsTransformf(sensorPosWS, &transform, &sensorLocalOffset);
+          hkVector4f_setTransformedPos_hkQsTransformf(sensorPosWS, &transform, &m_sensorLocalOffset);
           if ((m_sensorLocalFrameName & 0xfffffffffffffffeULL) != 0) {
             hkLocalFrame *localFrame = physics->getRigidBodyLocalFrameImpl(rb);
             if (localFrame != 0) {
-              hkbClosestLocalFrameCollector_s collector;
+              hkbClosestLocalFrameCollector collector;
               hkbClosestLocalFrameCollector_ctor(&collector, (const char *)(m_sensorLocalFrameName & 0xfffffffffffffffeULL));
               hkbClosestLocalFrameCollector_setRigidBody(&collector, rb);
-              localFrame->getNearbyFrames(&sensorLocalOffset, 3.40282e+38f, &collector);
-              if (collector.closestLocalFrame != 0) {
+              localFrame->getNearbyFrames(&m_sensorLocalOffset, 3.40282e+38f, &collector);
+              if (collector.m_handle_m_frame != 0) {
                 hkTransform_s frameTransform;
-                hkLocalFrame_getTransformToRoot(collector.closestLocalFrame, &frameTransform);
-                hkVector4f_setTransformedPos_hkTransformf(sensorPosWS, &frameTransform, &sensorLocalOffset);
+                hkLocalFrame_getTransformToRoot(collector.m_handle_m_frame, &frameTransform);
+                hkVector4f_setTransformedPos_hkTransformf(sensorPosWS, &frameTransform, &m_sensorLocalOffset);
                 hkVector4f_setTransformedPos_hkQsTransformf(sensorPosWS, &transform, sensorPosWS);
               }
               hkbClosestLocalFrameCollector_dtor(&collector);
@@ -391,8 +391,8 @@ void hkbSenseHandleModifier::computeSensorPosWS(const hkbContext& context, hkbGe
         }
       }
     }
-    Tracks *hdr = context.character->m_generatorOutput->m_tracks;
-    hkVector4f_setTransformedPos_hkQsTransformf(sensorPosWS, (const uint8_t *)hdr + hdr->worldFromModelOffset, &sensorLocalOffset);
+    Tracks *hdr = context.m_character->m_generatorOutput->m_tracks;
+    hkVector4f_setTransformedPos_hkQsTransformf(sensorPosWS, (const uint8_t *)hdr + hdr->worldFromModelOffset, &m_sensorLocalOffset);
   }
 }
 }   // namespace ns_hkbSenseHandleModifier_computeSensorPosWS
@@ -565,26 +565,26 @@ template void hkArrayUtil::destruct<Elem>(Elem* p, int n, hkTrait::TraitBool<0> 
 // @f4 0x141ef52a0
 namespace ns_hkbSenseHandleModifier_Range_ctor {
 struct Range;
-struct Object2;
+struct hkbSenseHandleModifier_Range;
 
 struct Range
 {
-    int m0; // +0x0
+    int m_event_m_id; // +0x0
     uint8_t pad4[0x4];
-    void* m8; // +0x8
-    int m10; // +0x10
-    int m14; // +0x14
-    unsigned char m18; // +0x18
+    void* m_event_m_payload; // +0x8
+    int m_minDistance; // +0x10
+    int m_maxDistance; // +0x14
+    unsigned char m_ignoreHandle; // +0x18
 };
 
-struct Object2
+struct hkbSenseHandleModifier_Range
 {
-    int m0; // +0x0
+    int m_event_m_id; // +0x0
     uint8_t pad4[0x4];
-    void* m8; // +0x8
-    int m10; // +0x10
-    int m14; // +0x14
-    unsigned char m18; // +0x18
+    void* m_event_m_payload; // +0x8
+    int m_minDistance; // +0x10
+    int m_maxDistance; // +0x14
+    unsigned char m_ignoreHandle; // +0x18
 };
 
 static inline void HkAddReference(void* p)
@@ -621,26 +621,26 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-Object2* hkbSenseHandleModifier_Range_ctor(Object2* apArg1, Range* apArg2)
+hkbSenseHandleModifier_Range* hkbSenseHandleModifier_Range_ctor(hkbSenseHandleModifier_Range* apArg1, Range* apArg2)
 {
-    int value = apArg2->m0;
-    apArg1->m8 = 0;
-    apArg1->m0 = value;
-    void* value3 = apArg2->m8;
-    if (apArg2->m8 != 0)
+    int value = apArg2->m_event_m_id;
+    apArg1->m_event_m_payload = 0;
+    apArg1->m_event_m_id = value;
+    void* value3 = apArg2->m_event_m_payload;
+    if (apArg2->m_event_m_payload != 0)
     {
-        void* value2 = apArg2->m8;
-        HkAddReference(apArg2->m8);
+        void* value2 = apArg2->m_event_m_payload;
+        HkAddReference(apArg2->m_event_m_payload);
         value3 = value2;
     }
-    if (apArg1->m8 != 0)
+    if (apArg1->m_event_m_payload != 0)
     {
-        HkRemoveReference(apArg1->m8);
+        HkRemoveReference(apArg1->m_event_m_payload);
     }
-    apArg1->m8 = value3;
-    apArg1->m10 = apArg2->m10;
-    apArg1->m14 = apArg2->m14;
-    apArg1->m18 = apArg2->m18;
+    apArg1->m_event_m_payload = value3;
+    apArg1->m_minDistance = apArg2->m_minDistance;
+    apArg1->m_maxDistance = apArg2->m_maxDistance;
+    apArg1->m_ignoreHandle = apArg2->m_ignoreHandle;
     return apArg1;
 }
 }   // namespace ns_hkbSenseHandleModifier_Range_ctor
@@ -896,15 +896,15 @@ struct HashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
 HashSlot* hkArrayBase_hkbSenseHandleModifier_Range_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         const int doubled = count * 2;

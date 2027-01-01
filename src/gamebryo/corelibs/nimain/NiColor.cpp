@@ -32,7 +32,7 @@ void NiColor_Scale(Vector3* vector)
 // @f4 0x141ba9980  gamebryo/corelibs/nimain/NiColor.cpp:121
 struct Stream_141b8f960 {
     void** vtable;
-    uint64_t unk08;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 struct Writer_141b8f960 {
@@ -42,22 +42,22 @@ struct Writer_141b8f960 {
 
 struct Context_141b8f960 {
     uint8_t unk00[0x398];
-    Stream_141b8f960* stream;
+    Stream_141b8f960* m_pkIstr;
 };
 
 extern "C" uint64_t NiColor_LoadBinary(Writer_141b8f960* self, Context_141b8f960* ctx)
 {
-    Stream_141b8f960* stream = ctx->stream;
+    Stream_141b8f960* stream = ctx->m_pkIstr;
     uint64_t n = reinterpret_cast<uint64_t(*)(Stream_141b8f960*, void*, uint32_t)>(stream->vtable[5])(stream, self, 4);
-    stream->unk08 += n;
+    stream->m_uiAbsoluteCurrentPos += n;
 
-    stream = ctx->stream;
+    stream = ctx->m_pkIstr;
     n = reinterpret_cast<uint64_t(*)(Stream_141b8f960*, void*, uint32_t)>(stream->vtable[5])(stream, reinterpret_cast<uint8_t*>(self) + 4, 4);
-    stream->unk08 += n;
+    stream->m_uiAbsoluteCurrentPos += n;
 
-    stream = ctx->stream;
+    stream = ctx->m_pkIstr;
     n = reinterpret_cast<uint64_t(*)(Stream_141b8f960*, void*, uint32_t)>(stream->vtable[5])(stream, reinterpret_cast<uint8_t*>(self) + 8, 4);
-    stream->unk08 += n;
+    stream->m_uiAbsoluteCurrentPos += n;
     return n;
 }
 
@@ -73,26 +73,26 @@ struct Stream
     virtual void Unknown28();
     virtual int64_t Write(const void* data, uint32_t size);  // 0x30
 
-    int64_t position;  // 0x08
+    int64_t m_uiAbsoluteCurrentPos;  // 0x08
 };
 
 // The owner's stream pointer sits at +0x3a0.  src: reasoned name
 struct Owner
 {
     unsigned char unknown000[0x3a0];
-    Stream* stream;  // 0x3a0
+    Stream* m_pkOstr;  // 0x3a0
 };
 
 // Writes three consecutive 32-bit words through the owner's stream.
 // src: reasoned name
 void NiColor_SaveBinary(const uint32_t* values, Owner* owner)
 {
-    Stream* stream = owner->stream;
-    stream->position += stream->Write(values, 4);
-    stream = owner->stream;
-    stream->position += stream->Write(values + 1, 4);
-    stream = owner->stream;
-    stream->position += stream->Write(values + 2, 4);
+    Stream* stream = owner->m_pkOstr;
+    stream->m_uiAbsoluteCurrentPos += stream->Write(values, 4);
+    stream = owner->m_pkOstr;
+    stream->m_uiAbsoluteCurrentPos += stream->Write(values + 1, 4);
+    stream = owner->m_pkOstr;
+    stream->m_uiAbsoluteCurrentPos += stream->Write(values + 2, 4);
 }
 
 // @f4 0x141ba9aa0  gamebryo/corelibs/nimain/NiColor.cpp:148
@@ -104,18 +104,18 @@ struct Stream_141ba9aa0 {
     virtual void v3();
     virtual void v4();
     virtual int64_t DoRead(const void* data, uint64_t size);
-    int64_t position;
+    int64_t m_uiAbsoluteCurrentPos;
 };
 
 struct Writer_141ba9aa0 {
     char pad[0x398];
-    Stream_141ba9aa0* stream;
+    Stream_141ba9aa0* m_pkIstr;
 };
 
 void NiColor_LoadBinary_uint(Writer_141ba9aa0* stream, const void* pkValues, uint32_t uiNumValues)
 {
-    Stream_141ba9aa0* s = stream->stream;
-    s->position += s->DoRead(pkValues, (uint64_t)(uiNumValues * 3) << 2);
+    Stream_141ba9aa0* s = stream->m_pkIstr;
+    s->m_uiAbsoluteCurrentPos += s->DoRead(pkValues, (uint64_t)(uiNumValues * 3) << 2);
 }
 
 // @f4 0x141ba9ad0  gamebryo/corelibs/nimain/NiColor.cpp:154
@@ -135,14 +135,14 @@ class NiBinaryStream
 {
 public:
     NiBinaryStreamVtbl* vtable;    // 0x00
-    unsigned __int64 position;     // 0x08
+    unsigned __int64 m_uiAbsoluteCurrentPos;     // 0x08
 };
 
 class NiStream
 {
 public:
     unsigned char pad[0x3a0];
-    NiBinaryStream* stream;        // 0x3a0
+    NiBinaryStream* m_pkOstr;        // 0x3a0
 };
 
 class NiColor
@@ -156,8 +156,8 @@ public:
 
 void NiColor::SaveBinary(NiStream& stream, NiColor* pkValues, unsigned int uiNumValues)
 {
-    NiBinaryStream* out = stream.stream;
-    out->position += out->vtable->DoWrite(out, pkValues, uiNumValues * 12u);
+    NiBinaryStream* out = stream.m_pkOstr;
+    out->m_uiAbsoluteCurrentPos += out->vtable->DoWrite(out, pkValues, uiNumValues * 12u);
 }
 }   // namespace ns_NiColor_SaveBinary_uint
 
@@ -171,31 +171,31 @@ public:
     virtual void Unk04();
     virtual uint64_t Read(void* destination, uint32_t size);
 
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 struct Loader_141ba9bc0 {
     uint8_t unk00[0x398];
-    Stream_141ba9bc0* stream;
+    Stream_141ba9bc0* m_pkIstr;
 };
 
 struct Values_141ba9bc0 {
-    uint32_t first;
-    uint32_t second;
-    uint32_t third;
-    uint32_t fourth;
+    uint32_t r;
+    uint32_t g;
+    uint32_t b;
+    uint32_t a;
 };
 
 void NiColorA_LoadBinary(Values_141ba9bc0* values, Loader_141ba9bc0* loader)
 {
-    Stream_141ba9bc0* stream = loader->stream;
-    stream->position += stream->Read(&values->first, 4);
-    stream = loader->stream;
-    stream->position += stream->Read(&values->second, 4);
-    stream = loader->stream;
-    stream->position += stream->Read(&values->third, 4);
-    stream = loader->stream;
-    stream->position += stream->Read(&values->fourth, 4);
+    Stream_141ba9bc0* stream = loader->m_pkIstr;
+    stream->m_uiAbsoluteCurrentPos += stream->Read(&values->r, 4);
+    stream = loader->m_pkIstr;
+    stream->m_uiAbsoluteCurrentPos += stream->Read(&values->g, 4);
+    stream = loader->m_pkIstr;
+    stream->m_uiAbsoluteCurrentPos += stream->Read(&values->b, 4);
+    stream = loader->m_pkIstr;
+    stream->m_uiAbsoluteCurrentPos += stream->Read(&values->a, 4);
 }
 
 // @f4 0x141ba9c70  gamebryo/corelibs/nimain/NiColor.cpp:169
@@ -267,19 +267,19 @@ struct SubObject
     virtual void unknown020();
     virtual uint64_t DoRead(uint64_t context, uint64_t byteCount);
 
-    uint64_t totalSize;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 struct Object
 {
     uint8_t unknown000[0x398];
-    SubObject* unknown398;
+    SubObject* m_pkIstr;
 };
 
 void NiColorA_LoadBinary_uint(Object* stream, uint64_t pkValues, uint32_t uiNumValues)
 {
-    SubObject* child = stream->unknown398;
-    child->totalSize += child->DoRead(pkValues, (uint64_t)(uiNumValues * 4) * 4);
+    SubObject* child = stream->m_pkIstr;
+    child->m_uiAbsoluteCurrentPos += child->DoRead(pkValues, (uint64_t)(uiNumValues * 4) * 4);
 }
 
 // @f4 0x141ba9d60  gamebryo/corelibs/nimain/NiColor.cpp:185
@@ -308,8 +308,8 @@ namespace ns_NiStreamLoadBinary_float_uint {
 class NiStream {
 public:
     uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
+    NiBinaryStream* m_pkIstr;
+    NiBinaryStream* m_pkOstr;
 };
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
@@ -329,32 +329,32 @@ void NiBinaryStreamLoad(NiBinaryStream& stream, T* values, uint32_t count)
 template <class T>
 void NiStreamSaveBinary(NiStream& stream, T* values, uint32_t count)
 {
-    NiBinaryStreamSave(*stream.output, values, count);
+    NiBinaryStreamSave(*stream.m_pkOstr, values, count);
 }
 
 template <class T>
 void NiStreamLoadBinary(NiStream& stream, T* values, uint32_t count)
 {
-    NiBinaryStreamLoad(*stream.input, values, count);
+    NiBinaryStreamLoad(*stream.m_pkIstr, values, count);
 }
 
 template <class T>
 void NiStreamSaveBinary(NiStream& stream, T& value)
 {
-    NiBinaryStreamSave(*stream.output, &value, 1);
+    NiBinaryStreamSave(*stream.m_pkOstr, &value, 1);
 }
 
 template <class T>
 void NiStreamLoadBinary(NiStream& stream, T& value)
 {
-    NiBinaryStreamLoad(*stream.input, &value, 1);
+    NiBinaryStreamLoad(*stream.m_pkIstr, &value, 1);
 }
 
 // Reads count values from the object file's input stream.  src: modding community (Buffout 4 PDB)
 template <>
 void NiStreamLoadBinary<float>(NiStream& kStream, float* pValue, uint32_t uiNumEls)
 {
-    NiBinaryStreamLoad(*kStream.input, pValue, uiNumEls);
+    NiBinaryStreamLoad(*kStream.m_pkIstr, pValue, uiNumEls);
 }
 }   // namespace ns_NiStreamLoadBinary_float_uint
 
@@ -364,8 +364,8 @@ namespace ns_NiStreamSaveBinary_float_uint {
 class NiStream {
 public:
     uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
+    NiBinaryStream* m_pkIstr;
+    NiBinaryStream* m_pkOstr;
 };
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
@@ -385,31 +385,31 @@ void NiBinaryStreamLoad(NiBinaryStream& stream, T* values, uint32_t count)
 template <class T>
 void NiStreamSaveBinary(NiStream& stream, T* values, uint32_t count)
 {
-    NiBinaryStreamSave(*stream.output, values, count);
+    NiBinaryStreamSave(*stream.m_pkOstr, values, count);
 }
 
 template <class T>
 void NiStreamLoadBinary(NiStream& stream, T* values, uint32_t count)
 {
-    NiBinaryStreamLoad(*stream.input, values, count);
+    NiBinaryStreamLoad(*stream.m_pkIstr, values, count);
 }
 
 template <class T>
 void NiStreamSaveBinary(NiStream& stream, T& value)
 {
-    NiBinaryStreamSave(*stream.output, &value, 1);
+    NiBinaryStreamSave(*stream.m_pkOstr, &value, 1);
 }
 
 template <class T>
 void NiStreamLoadBinary(NiStream& stream, T& value)
 {
-    NiBinaryStreamLoad(*stream.input, &value, 1);
+    NiBinaryStreamLoad(*stream.m_pkIstr, &value, 1);
 }
 
 // Writes count values to the object file's output stream.  src: modding community (Buffout 4 PDB)
 template <>
 void NiStreamSaveBinary<float>(NiStream& arStream, float* apValue, uint32_t auiNumEls)
 {
-    NiBinaryStreamSave(*arStream.output, apValue, auiNumEls);
+    NiBinaryStreamSave(*arStream.m_pkOstr, apValue, auiNumEls);
 }
 }   // namespace ns_NiStreamSaveBinary_float_uint

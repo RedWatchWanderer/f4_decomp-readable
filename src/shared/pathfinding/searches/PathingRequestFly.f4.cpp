@@ -30,7 +30,7 @@ class BSUntypedPointerHandle
 template <class T>
 struct ResolvedHandle
 {
-    T* pointer;
+    T* m_pObject;
 };
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(
@@ -45,20 +45,20 @@ public:
     {
         ResolvedHandle<T> resolved = { nullptr };
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, resolved);
-        pointer = resolved.pointer;
+        m_pObject = resolved.m_pObject;
     }
 
     ~NiPointer()
     {
-        if (pointer)
-            pointer->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
 
-    operator T*() const { return pointer; }
-    T* operator->() const { return pointer; }
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
 
 private:
-    T* pointer;
+    T* m_pObject;
 };
 
 // src: RTTI (stream type); reasoned names (serialization methods)

@@ -68,13 +68,13 @@ struct hknpContactImpulseEvent : public hknpBinaryBodyEvent
     {
     }
 
-    hknpManifoldCollisionCache* m_manifoldCache;   // 10
+    hknpManifoldCollisionCache* m_contactJacobian;   // 10
     hkUint8 m_manifoldIndex;                       // 18
-    hkUint8 m_solverStep;                          // 19
+    hkUint8 m_contactSolverType;                          // 19
     hkUint8 unk1a[6];                              // 1a
     hkUint8 m_status;                              // 20
     hkUint8 unk21[3];                              // 21
-    hkReal m_frictionImpulse;                      // 24
+    hkReal m_frictionFactor;                      // 24
     hkUint8 unk28[8];                              // 28
     hkVector4 m_contactImpulses;                   // 30
 };
@@ -89,7 +89,7 @@ class hknpSimulationThreadContext
 {
 public:
     uint8_t unk000[0x40];
-    int m_solverStep;                                // 40
+    int m_contactSolverType;                                // 40
     uint8_t unk044[0x3a0 - 0x44];
     hkBlockStreamCommandWriter* m_commandWriter;     // 3a0
 };
@@ -132,11 +132,11 @@ void hknpContactImpulseEventCreator::manifoldDestroyedCallback(const hknpSimulat
                       hknpManifoldCollisionCache::IMPULSE_EVENT_REPORT_FINISHED;
     if ((cache->m_impulseEventFlags & flags) == flags) {
         hknpContactImpulseEvent event(cdBodyA.m_body->m_id, cdBodyB.m_body->m_id);
-        event.m_manifoldCache = 0;
+        event.m_contactJacobian = 0;
         event.m_manifoldIndex = 0;
-        event.m_solverStep = hkUint8(tl.m_solverStep);
+        event.m_contactSolverType = hkUint8(tl.m_contactSolverType);
         event.m_status = hknpContactImpulseEvent::STATUS_FINISHED;
-        event.m_frictionImpulse = 0.0f;
+        event.m_frictionFactor = 0.0f;
         event.m_contactImpulses = hkVector4::getConstant<HK_QUADREAL_0>();
         tl.m_commandWriter->exec(event);
     }
@@ -187,7 +187,7 @@ struct hkSecondaryCommandDispatcher
 struct hknpManifoldCollisionCache
 {
     char pad0[0x23];
-    hkUint8 m_bodyAndMaterialFlags;
+    hkUint8 m_manifoldSolverInfo_m_flags;
 };
 
 class hknpSimulationThreadContext
@@ -196,9 +196,9 @@ public:
     char pad0[0x40];
     hknpContactSolverType::Enum m_contactSolverType;
     char pad44[0x3a0 - 0x44];
-    hkSecondaryCommandDispatcher* m_commandDispatcher;
+    hkSecondaryCommandDispatcher* m_commandWriter;
 
-    void execCommand(const hkCommand& command) const { m_commandDispatcher->exec(command); }
+    void execCommand(const hkCommand& command) const { m_commandWriter->exec(command); }
 };
 
 struct hknpContactJacobianInfo
@@ -261,14 +261,14 @@ void hknpContactImpulseEventCreator::postContactSolve(const hknpSimulationThread
 
         if (cache)
         {
-            const int wasImpulseApplied = cache->m_bodyAndMaterialFlags & 1;
+            const int wasImpulseApplied = cache->m_manifoldSolverInfo_m_flags & 1;
             if (isImpulseApplied)
             {
-                cache->m_bodyAndMaterialFlags |= 1;
+                cache->m_manifoldSolverInfo_m_flags |= 1;
             }
             else
             {
-                cache->m_bodyAndMaterialFlags &= ~1;
+                cache->m_manifoldSolverInfo_m_flags &= ~1;
             }
 
             const int status = (wasImpulseApplied << 1) | isImpulseApplied;
@@ -278,21 +278,21 @@ void hknpContactImpulseEventCreator::postContactSolve(const hknpSimulationThread
             }
             if (status == hknpContactImpulseEvent::STATUS_CONTINUED)
             {
-                if (!(cache->m_bodyAndMaterialFlags & 2))
+                if (!(cache->m_manifoldSolverInfo_m_flags & 2))
                 {
                     return;
                 }
             }
             else if (status == hknpContactImpulseEvent::STATUS_FINISHED)
             {
-                if (!(cache->m_bodyAndMaterialFlags & 4))
+                if (!(cache->m_manifoldSolverInfo_m_flags & 4))
                 {
                     return;
                 }
             }
             else if (status == hknpContactImpulseEvent::STATUS_STARTED)
             {
-                cache->m_bodyAndMaterialFlags &= ~6;
+                cache->m_manifoldSolverInfo_m_flags &= ~6;
             }
 
             hknpContactImpulseEvent event(bodyIdA, bodyIdB);

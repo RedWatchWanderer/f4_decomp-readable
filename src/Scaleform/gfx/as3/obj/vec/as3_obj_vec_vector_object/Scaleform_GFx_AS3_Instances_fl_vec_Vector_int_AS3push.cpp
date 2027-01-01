@@ -17,13 +17,13 @@ class Traits;
 struct TraitsLink2
 {
     unsigned char m_pad_0000[0x200];        // +0x00
-    Scaleform::GFx::AS3::ClassTraits::Traits* m_pTraits; // 0x200
+    Scaleform::GFx::AS3::ClassTraits::Traits* TraitsInt; // 0x200
 };
 
 struct TraitsLink1
 {
     unsigned char m_pad_0000[0x80];         // +0x00
-    TraitsLink2* m_pLink;                   // +0x80
+    TraitsLink2* pVM;                   // +0x80
 };
 
 namespace Scaleform
@@ -77,7 +77,7 @@ public:
     void PushBack(unsigned int auiIndex, const Value* apValues, const ClassTraits::Traits& arTraits);
 
     unsigned char m_pad_0000[0x20];         // +0x00
-    unsigned __int64 m_uiSize;              // +0x20
+    unsigned __int64 ValueA_Data_Size;              // +0x20
 };
 
 namespace Instances
@@ -108,9 +108,9 @@ extern "C" void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform::GFx::AS3::Valu
 void Scaleform::GFx::AS3::Instances::fl_vec::Vector_int::AS3push(
     Scaleform::GFx::AS3::Value& result, unsigned int argc, const Scaleform::GFx::AS3::Value* const argv)
 {
-    const Scaleform::GFx::AS3::ClassTraits::Traits* pTraits = m_pTraitsLink->m_pLink->m_pTraits;
+    const Scaleform::GFx::AS3::ClassTraits::Traits* pTraits = m_pTraitsLink->pVM->TraitsInt;
     Scaleform_GFx_AS3_VectorBase_long_PushBack_uint(&V, argc, argv, pTraits);
-    const unsigned __int64 uiSize = V.m_uiSize;
+    const unsigned __int64 uiSize = V.ValueA_Data_Size;
     if ((result.Flags & 0x1f) > 9)
     {
         const bool bWeak = (static_cast<unsigned int>(result.Flags) >> 9) & 1;

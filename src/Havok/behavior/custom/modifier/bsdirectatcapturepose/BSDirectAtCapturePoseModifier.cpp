@@ -205,9 +205,9 @@ struct __declspec(align(8)) hkbModifier : hkbNode
 
 struct BSDirectAtCapturePoseModifier : hkbModifier
 {
-    int32_t m_iValue58;  // 0x58
-    uint8_t m_bFlag5c;   // 0x5c
-    uint8_t m_bFlag5d;   // 0x5d
+    int32_t m_capturePoseEventId;  // 0x58
+    uint8_t m_capturePoseOnActivate;   // 0x5c
+    uint8_t m_capturePose;   // 0x5d
 
     BSDirectAtCapturePoseModifier(const BSDirectAtCapturePoseModifier& other);
 };
@@ -217,9 +217,9 @@ BSDirectAtCapturePoseModifier::BSDirectAtCapturePoseModifier(
     : hkbModifier(mod)
 {
     *(char**)this = BSDirectAtCapturePoseModifier_vftable;
-    m_iValue58 = mod.m_iValue58;
-    m_bFlag5c = mod.m_bFlag5c;
-    m_bFlag5d = mod.m_bFlag5d;
+    m_capturePoseEventId = mod.m_capturePoseEventId;
+    m_capturePoseOnActivate = mod.m_capturePoseOnActivate;
+    m_capturePose = mod.m_capturePose;
 }
 }   // namespace ns_BSDirectAtCapturePoseModifier_ctor_2
 

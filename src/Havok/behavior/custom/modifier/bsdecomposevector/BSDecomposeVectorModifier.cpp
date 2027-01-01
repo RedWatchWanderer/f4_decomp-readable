@@ -21,7 +21,7 @@ struct BSDecomposeVectorModifier
     uint8_t pad38[0x18];
     unsigned char m_enable; // +0x50
     uint8_t pad51[0xf];
-    __m128 m60; // +0x60
+    __m128 m_vector; // +0x60
     void* m70; // +0x70
     void* m78; // +0x78
 };
@@ -35,7 +35,7 @@ void* BSDecomposeVectorModifier_ctor(BSDecomposeVectorModifier* apArg1)
     hkbNode_ctor_hkbNodeType(apArg1, 0x69);
     apArg1->m_enable = 1;
     apArg1->m0 = BSDecomposeVectorModifier_vftable;
-    (&apArg1->m60)[0] = _mm_setzero_ps();
+    (&apArg1->m_vector)[0] = _mm_setzero_ps();
     apArg1->m70 = 0;
     apArg1->m_userData |= 2;
     (&apArg1->m78)[0] = 0;

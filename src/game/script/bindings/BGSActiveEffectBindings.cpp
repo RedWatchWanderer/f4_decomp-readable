@@ -54,7 +54,7 @@ namespace ns_BGSActiveEffectBindings_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -66,11 +66,11 @@ bool BGSActiveEffectBindings_lambda_4b841932_operator_call(void* context, Entry*
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -355,16 +355,16 @@ public:
 
 struct NativeFunctionBase {
     const NativeDispatch* dispatch;
-    unsigned references;
-    const char* functionName;
-    const char* objectName;
-    const char* stateName;
-    ParameterType result;
-    ParameterList parameters;
-    bool isStatic;
+    unsigned uiRefCount;
+    const char* sName;
+    const char* sObjName;
+    const char* sStateName;
+    ParameterType kRetType;
+    ParameterList kDescTable;
+    bool bStatic;
     unsigned char executionFlags[2];
-    unsigned userFlags;
-    const char* documentation;
+    unsigned uiUserFlags;
+    const char* sDocString;
     static void* operator new(size_t size) throw() {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -386,7 +386,7 @@ public:
         dispatch = &table;
         callback = cb;
         MemoryContext context(ScriptTypes);
-        result = ParameterType(ScriptType<Result>::id);
+        kRetType = ParameterType(ScriptType<Result>::id);
         context.restore();
     }
 };
@@ -552,7 +552,7 @@ namespace ns_BGSActiveEffectBindings_lambda_1271dd50_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -564,11 +564,11 @@ bool BGSActiveEffectBindings_lambda_1271dd50_operator_call(void* context, Entry*
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -605,21 +605,21 @@ struct ObjectTypeInfo
 {
     virtual ~ObjectTypeInfo();
 
-    long refCount;                   // 0x08
-    BSFixedString name;              // 0x10
+    long uiRefCount;                   // 0x08
+    BSFixedString sName;              // 0x10
 };
 
 // Holds a reference to a script class description.
-struct ObjectTypeInfoPointer
+struct BSTSmartPointer_BSScript_ObjectTypeInfo
 {
     void Release()
     {
-        ObjectTypeInfo* typeInfo = pointer;
-        if (typeInfo && _InterlockedDecrement(&typeInfo->refCount) == 0)
+        ObjectTypeInfo* typeInfo = pPtr;
+        if (typeInfo && _InterlockedDecrement(&typeInfo->uiRefCount) == 0)
             delete typeInfo;
     }
 
-    ObjectTypeInfo* pointer;
+    ObjectTypeInfo* pPtr;
 };
 
 // A script variable's type: a raw type code, or a class pointer tagged in bit 0
@@ -645,7 +645,7 @@ struct TypeInfo
     };
 };
 
-TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* type, const ObjectTypeInfoPointer* typeInfo, bool isArray);
+TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* type, const BSTSmartPointer_BSScript_ObjectTypeInfo* typeInfo, bool isArray);
 TypeInfo* BSScript_TypeInfo_ctor_ObjectTypeInfo(TypeInfo* type, ObjectTypeInfo* typeInfo, bool isArray);
 // Returns the class a type names, or null.
 ObjectTypeInfo* BSScript_TypeInfo_GetObjectTypeInfo(const TypeInfo* type);
@@ -666,11 +666,11 @@ void MemoryManager_UpdateInitState(ObjectPool* pool, int32_t* initState);
 void MemoryManager_Deallocate(ObjectPool* pool, void* block, uint32_t flags);
 
 // Holds a reference to a bound script object.
-struct ObjectPointer
+struct BSTSmartPointer_BSScript_Object
 {
     void Release()
     {
-        Object* object = pointer;
+        Object* object = pPtr;
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
@@ -680,7 +680,7 @@ struct ObjectPointer
         }
     }
 
-    Object* pointer;
+    Object* pPtr;
 };
 
 // A script value: its type and its data.
@@ -688,18 +688,18 @@ struct Variable
 {
     void Clear()
     {
-        type.Reset();
-        value = 0;
+        VarType.Reset();
+        uiValue = 0;
     }
 
-    TypeInfo type;                   // 0x00
-    uint64_t value;                  // 0x08
+    TypeInfo VarType;                   // 0x00
+    uint64_t uiValue;                  // 0x08
 };
 
 // Releases what a variable holds.
 void BSScript_Variable_Cleanup(Variable* variable);
 // Stores an object in the variable.
-void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, const ObjectPointer* object);
+void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, const BSTSmartPointer_BSScript_Object* object);
 
 // Maps game objects to script handles.
 struct IObjectHandlePolicy
@@ -726,7 +726,7 @@ struct IVirtualMachine
     virtual void IsCompletelyFrozen();
     virtual void RegisterObjectType();
     virtual void Unk40();
-    virtual bool GetScriptObjectType(uint32_t formType, ObjectTypeInfoPointer& typeInfo);
+    virtual bool GetScriptObjectType(uint32_t formType, BSTSmartPointer_BSScript_ObjectTypeInfo& typeInfo);
     virtual void Unk50();
     virtual void Unk58();
     virtual void GetTypeIDForScriptObject();
@@ -740,7 +740,7 @@ struct IVirtualMachine
     virtual void GetScriptStructTypeNoLoad();
     virtual void GetChildStructTypes();
     virtual void UnkB0();
-    virtual bool CreateObject(const BSFixedString& className, ObjectPointer& object);
+    virtual bool CreateObject(const BSFixedString& className, BSTSmartPointer_BSScript_Object& object);
     virtual void CreateStruct();
     virtual void UnkC8();
     virtual void UnkD0();
@@ -748,7 +748,7 @@ struct IVirtualMachine
     virtual void UnkE0();
     virtual void UnkE8();
     virtual void ForEachBoundObject();
-    virtual bool FindBoundObject(uint64_t handle, const char* className, bool allowConstructed, ObjectPointer& object, bool exactMatch);
+    virtual bool FindBoundObject(uint64_t handle, const char* className, bool allowConstructed, BSTSmartPointer_BSScript_Object& object, bool exactMatch);
     virtual void MoveBoundObjects();
     virtual void ResetAllBoundObjects();
     virtual void CastObject();
@@ -772,7 +772,7 @@ struct IVirtualMachine
 };
 
 // Attaches a newly created script object to the game object.
-void BSScript_Internal_BindCObject_EffectSetting_BGSActiveEffectBindings(ObjectPointer* object, const void* form, IObjectHandlePolicy* policy, IVirtualMachine* vm);
+void BSScript_Internal_BindCObject_EffectSetting_BGSActiveEffectBindings(BSTSmartPointer_BSScript_Object* object, const void* form, IObjectHandlePolicy* policy, IVirtualMachine* vm);
 
 // Builds the script variable for a game object of form type 0x15: finds the
 // script object bound to it, or creates and binds one, and returns it.
@@ -784,8 +784,8 @@ Variable BSScript_Internal_CreateVarFromValue_EffectSetting_BGSActiveEffectBindi
     {
         TypeInfo type;
         {
-            ObjectTypeInfoPointer typeInfo;
-            typeInfo.pointer = NULL;
+            BSTSmartPointer_BSScript_ObjectTypeInfo typeInfo;
+            typeInfo.pPtr = NULL;
             TypeInfo found;
             TypeInfo fallback;
             const TypeInfo* source;
@@ -802,26 +802,26 @@ Variable BSScript_Internal_CreateVarFromValue_EffectSetting_BGSActiveEffectBindi
         }
 
         ObjectTypeInfo* typeInfo = BSScript_TypeInfo_GetObjectTypeInfo(&type);
-        ObjectPointer pnewObj;
-        pnewObj.pointer = NULL;
+        BSTSmartPointer_BSScript_Object pnewObj;
+        pnewObj.pPtr = NULL;
         uint64_t handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x15, form);
-        const char* className = BSFixedString_QString(&typeInfo->name);
+        const char* className = BSFixedString_QString(&typeInfo->sName);
         if (!arVM->FindBoundObject(handle, className, false, pnewObj, false)
-            && arVM->CreateObject(typeInfo->name, pnewObj) && pnewObj.pointer)
+            && arVM->CreateObject(typeInfo->sName, pnewObj) && pnewObj.pPtr)
         {
             BSScript_Internal_BindCObject_EffectSetting_BGSActiveEffectBindings(&pnewObj, form, arVM->GetObjectHandlePolicy(), arVM);
         }
 
-        if (pnewObj.pointer)
+        if (pnewObj.pPtr)
         {
             TypeInfo objectType;
             const TypeInfo* newType = BSScript_TypeInfo_ctor_ObjectTypeInfo(&objectType, typeInfo, false);
             Variable previous;
-            TypeInfo oldType = result.type;
-            result.type = *newType;
-            previous.type = oldType;
-            previous.value = result.value;
-            result.value = 0;
+            TypeInfo oldType = result.VarType;
+            result.VarType = *newType;
+            previous.VarType = oldType;
+            previous.uiValue = result.uiValue;
+            result.uiValue = 0;
             BSScript_Variable_Cleanup(&previous);
             BSScript_Variable_FromObject_BSScriptVariable(&result, &pnewObj);
         }
@@ -837,14 +837,14 @@ extern "C" void __fastcall BSScript_ObjectBindPolicy_BindObject(void* target, vo
 
 struct ObjectTypeInfo {
     virtual void Destroy(uint32_t flags);
-    volatile long refCount;
+    volatile long uiRefCount;
     uint32_t pad0c;
     char data[1];
 };
 
-struct Holder {
+struct BSScript_Object {
     void* f00;
-    ObjectTypeInfo* ref;
+    ObjectTypeInfo* pType;
 };
 
 struct IObjectHandlePolicy {
@@ -877,20 +877,20 @@ struct IVirtualMachine {
     }
 };
 
-struct Self {
-    Holder* holder;
+struct BSTSmartPointer_BSScript_Object {
+    BSScript_Object* pPtr;
 
     // Resolves target slot by name and applies context value if compatible.
     // src: reasoned name
     void __fastcall ApplyValue(void* key, IObjectHandlePolicy* ctx, IVirtualMachine* tgt);
 };
 
-void __fastcall Self::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM) {
+void __fastcall BSTSmartPointer_BSScript_Object::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM) {
     ObjectTypeInfo* sp = 0;
     uint32_t id = 0;
-    if (holder->ref) {
-        sp = holder->ref;
-        _InterlockedIncrement(&sp->refCount);
+    if (pPtr->pType) {
+        sp = pPtr->pType;
+        _InterlockedIncrement(&sp->uiRefCount);
     }
     if (arVM->GetTypeIDForScriptObject(sp->data, &id)) {
         void* val = akHandlePolicy->GetHandleForObject(0x15, akCObj);
@@ -898,7 +898,7 @@ void __fastcall Self::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePoli
             BSScript_ObjectBindPolicy_BindObject(arVM->GetTarget(), this, val);
         }
     }
-    if (sp && _InterlockedDecrement(&sp->refCount) == 0) {
+    if (sp && _InterlockedDecrement(&sp->uiRefCount) == 0) {
         sp->Destroy(1);
     }
 }
@@ -922,8 +922,8 @@ struct Object {
     ObjectTypeInfo* pType;
 };
 
-struct Holder {
-    Object* pair;
+struct BSTSmartPointer_BSScript_Object {
+    Object* pPtr;
 };
 
 struct IObjectHandlePolicy;
@@ -1002,15 +1002,15 @@ struct IVirtualMachine {
     SourceVTable* vtable;
 };
 
-void BSScript_ObjectBindPolicy_BindObject(void* object, Holder* holder, void* item);
+void BSScript_ObjectBindPolicy_BindObject(void* object, BSTSmartPointer_BSScript_Object* holder, void* item);
 
 // Generic: forwards a shared item through a sink when the probe accepts it.
-void BSScript_Internal_BindCObject_Actor_BGSActiveEffectBindings(Holder* holder, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_Actor_BGSActiveEffectBindings(BSTSmartPointer_BSScript_Object* holder, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* held = 0;
     uint32_t value = 0;
-    if (holder->pair->pType) {
-        held = holder->pair->pType;
+    if (holder->pPtr->pType) {
+        held = holder->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
     }
     if (arVM->vtable->probe(arVM, &held->sName, &value)) {
@@ -1057,7 +1057,7 @@ struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
-	TypeInfo kReturn;
+	TypeInfo kRetType;
 	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
@@ -1070,7 +1070,7 @@ NativeFunction* BSScript_NativeFunction0_ActiveEffect_void_ctor(NativeFunction* 
 	apThis->vptr = BSScript_NativeFunction0_ActiveEffect_void_vftable;
 	{
 		ContextScope kScope(0x12);
-		apThis->kReturn = TypeInfo(0);
+		apThis->kRetType = TypeInfo(0);
 	}
 	return apThis;
 }
@@ -1254,10 +1254,10 @@ union TypeInfo
 
 struct Variable
 {
-    TypeInfo type;
-    uint64_t payload;
+    TypeInfo VarType;
+    uint64_t uiValue;
 
-    Variable() : type(), payload(0) {}
+    Variable() : VarType(), uiValue(0) {}
 };
 
 struct ScriptObject;
@@ -1287,17 +1287,17 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_0(const Variable
     const uint32_t flags = BSScript_Variable_QNoneValue_local_static_guard;
     if (!(static_cast<uint8_t>(flags) & 1))
     {
-        BSScript_Variable_QNoneValue_noneVar.type.encoding = 0;
-        BSScript_Variable_QNoneValue_noneVar.type.tag = 0;
-        BSScript_Variable_QNoneValue_noneVar.payload = 0;
+        BSScript_Variable_QNoneValue_noneVar.VarType.encoding = 0;
+        BSScript_Variable_QNoneValue_noneVar.VarType.tag = 0;
+        BSScript_Variable_QNoneValue_noneVar.uiValue = 0;
         BSScript_Variable_QNoneValue_local_static_guard = flags | 1;
         atexit_atonexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
 
     Variable temporary;
     BSScript_Variable_Assign(&temporary, &BSScript_Variable_QNoneValue_noneVar);
-    std::swap(arRetValue->type.encoding, temporary.type.encoding);
-    std::swap(temporary.payload, arRetValue->payload);
+    std::swap(arRetValue->VarType.encoding, temporary.VarType.encoding);
+    std::swap(temporary.uiValue, arRetValue->uiValue);
     BSScript_Variable_Cleanup(&temporary);
     return invoked;
 }
@@ -1364,45 +1364,45 @@ void* BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(const void* akVar) {
 // @f4 0x141385ea0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_ActiveEffect_Actor_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction0_ActiveEffect_Actor_ptr {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction0_ActiveEffect_Actor_HasStub(Attached12ed* self)
+bool BSScript_NativeFunction0_ActiveEffect_Actor_HasStub(BSScript_NativeFunction0_ActiveEffect_Actor_ptr* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction0_ActiveEffect_Actor_HasStub
 
 // @f4 0x141385eb0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_ActiveEffect_EffectSetting_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction0_ActiveEffect_EffectSetting_ptr {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction0_ActiveEffect_EffectSetting_HasStub(Attached12ed* self)
+bool BSScript_NativeFunction0_ActiveEffect_EffectSetting_HasStub(BSScript_NativeFunction0_ActiveEffect_EffectSetting_ptr* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction0_ActiveEffect_EffectSetting_HasStub
 
 // @f4 0x141385ec0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_ActiveEffect_void_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction0_ActiveEffect {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction0_ActiveEffect_void_HasStub(Attached12ed* self)
+bool BSScript_NativeFunction0_ActiveEffect_void_HasStub(BSScript_NativeFunction0_ActiveEffect* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction0_ActiveEffect_void_HasStub
 
@@ -1432,14 +1432,14 @@ class Stack;
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
+    Stack* rkParent;
+    StackFrame* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
+    uint32_t uiIP;
+    uint64_t kSelf_VarType;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 // A native Papyrus function with 0 arguments.  src: RTTI (BSScript::NativeFunction0<Base, R>)
@@ -1453,15 +1453,15 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    Callback callback;
+    uint64_t sDocString;
+    Callback pStub;
 };
 
 }  // namespace BSScript
@@ -1477,8 +1477,8 @@ template <class Base, class R>
 bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                    Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_Actor(arSelf, callback, arVM, auiStackID, arRetVal);
+    BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_Actor(arSelf, pStub, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<ActiveEffect, Actor*>::MarshallAndDispatch(
@@ -1500,14 +1500,14 @@ class Stack;
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
+    Stack* rkParent;
+    StackFrame* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
+    uint32_t uiIP;
+    uint64_t kSelf_VarType;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 // A native Papyrus function with 0 arguments.  src: RTTI (BSScript::NativeFunction0<Base, R>)
@@ -1521,15 +1521,15 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    Callback callback;
+    uint64_t sDocString;
+    Callback pStub;
 };
 
 }  // namespace BSScript
@@ -1545,8 +1545,8 @@ template <class Base, class R>
 bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                    Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_EffectSetting(arSelf, callback, arVM, auiStackID, arRetVal);
+    BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_EffectSetting(arSelf, pStub, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<ActiveEffect, EffectSetting*>::MarshallAndDispatch(
@@ -1567,14 +1567,14 @@ class Stack;
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
+    Stack* rkParent;
+    StackFrame* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
+    uint32_t uiIP;
+    uint64_t kSelf_VarType;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 // A native Papyrus function with 0 arguments.  src: RTTI (BSScript::NativeFunction0<Base, R>)
@@ -1588,15 +1588,15 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    Callback callback;
+    uint64_t sDocString;
+    Callback pStub;
 };
 
 }  // namespace BSScript
@@ -1612,8 +1612,8 @@ template <class Base, class R>
 bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                    Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_0(arSelf, callback, arVM, auiStackID, arRetVal);
+    BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_0(arSelf, pStub, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<ActiveEffect, void>::MarshallAndDispatch(

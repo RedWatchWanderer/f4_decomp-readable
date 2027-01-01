@@ -11,11 +11,11 @@ class hkReferencedObject{public:virtual void slot0();virtual void slot1();virtua
 template<class T>class hkRefPtr{public:T* value;hkRefPtr(){}hkRefPtr(const hkRefPtr&other):value(0){T*next=other.value;if(next)next->AddReference();if(value)value->RemoveReference();value=next;}hkRefPtr&operator=(const hkRefPtr&other){T*next=other.value;if(next)next->AddReference();if(value)value->RemoveReference();value=next;return*this;}};
 class hkbNode{public:virtual ~hkbNode();void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;protected:hkbNode(const hkbNode&);};
 class hkbModifier:public hkbNode{public:bool enable;hkbModifier(const hkbModifier&other):hkbNode(other),enable(other.enable){}virtual ~hkbModifier();};
-class hkbEventProperty{public:int id;hkRefPtr<hkReferencedObject>payload;};template<class T>class hkArray{public:T*data;int count;unsigned capacity;void Init(){data=0;count=0;capacity=0x80000000;}};class BSLimbCycleModifier:public hkbModifier{public:hkRefPtr<hkReferencedObject>m_limbBoneIndexA;hkbEventProperty m_EventCycleLeft,m_EventCycleRight,m_EventCycleReset;hkArray<hkArray<short> >m_boneChainIndexA;short m_iFrontIndex;virtual ~BSLimbCycleModifier();BSLimbCycleModifier(const BSLimbCycleModifier&);};
+class hkbEventProperty{public:int m_id;hkRefPtr<hkReferencedObject>m_payload;};template<class T>class hkArray{public:T*m_data;int m_size;unsigned m_capacityAndFlags;void Init(){m_data=0;m_size=0;m_capacityAndFlags=0x80000000;}};class BSLimbCycleModifier:public hkbModifier{public:hkRefPtr<hkReferencedObject>m_limbBoneIndexA;hkbEventProperty m_EventCycleLeft,m_EventCycleRight,m_EventCycleReset;hkArray<hkArray<short> >m_boneChainIndexA;short m_iFrontIndex;virtual ~BSLimbCycleModifier();BSLimbCycleModifier(const BSLimbCycleModifier&);};
 BSLimbCycleModifier::BSLimbCycleModifier(const BSLimbCycleModifier&arCopy):hkbModifier(arCopy){if(arCopy.m_limbBoneIndexA.value)arCopy.m_limbBoneIndexA.value->AddReference();m_limbBoneIndexA.value=arCopy.m_limbBoneIndexA.value;
-m_EventCycleLeft.id=arCopy.m_EventCycleLeft.id;m_EventCycleLeft.payload.value=0;{hkReferencedObject*next=arCopy.m_EventCycleLeft.payload.value;if(next)next->AddReference();if(m_EventCycleLeft.payload.value)m_EventCycleLeft.payload.value->RemoveReference();m_EventCycleLeft.payload.value=next;}
-m_EventCycleRight.id=arCopy.m_EventCycleRight.id;m_EventCycleRight.payload.value=0;{hkReferencedObject*next=arCopy.m_EventCycleRight.payload.value;if(next)next->AddReference();if(m_EventCycleRight.payload.value)m_EventCycleRight.payload.value->RemoveReference();m_EventCycleRight.payload.value=next;}
-m_EventCycleReset.id=arCopy.m_EventCycleReset.id;m_EventCycleReset.payload.value=0;{hkReferencedObject*next=arCopy.m_EventCycleReset.payload.value;if(next)next->AddReference();if(m_EventCycleReset.payload.value)m_EventCycleReset.payload.value->RemoveReference();m_EventCycleReset.payload.value=next;}
+m_EventCycleLeft.m_id=arCopy.m_EventCycleLeft.m_id;m_EventCycleLeft.m_payload.value=0;{hkReferencedObject*next=arCopy.m_EventCycleLeft.m_payload.value;if(next)next->AddReference();if(m_EventCycleLeft.m_payload.value)m_EventCycleLeft.m_payload.value->RemoveReference();m_EventCycleLeft.m_payload.value=next;}
+m_EventCycleRight.m_id=arCopy.m_EventCycleRight.m_id;m_EventCycleRight.m_payload.value=0;{hkReferencedObject*next=arCopy.m_EventCycleRight.m_payload.value;if(next)next->AddReference();if(m_EventCycleRight.m_payload.value)m_EventCycleRight.m_payload.value->RemoveReference();m_EventCycleRight.m_payload.value=next;}
+m_EventCycleReset.m_id=arCopy.m_EventCycleReset.m_id;m_EventCycleReset.m_payload.value=0;{hkReferencedObject*next=arCopy.m_EventCycleReset.m_payload.value;if(next)next->AddReference();if(m_EventCycleReset.m_payload.value)m_EventCycleReset.m_payload.value->RemoveReference();m_EventCycleReset.m_payload.value=next;}
 m_boneChainIndexA.Init();m_iFrontIndex=arCopy.m_iFrontIndex;}
 }   // namespace ns_BSLimbCycleModifier_ctor_2
 
@@ -140,7 +140,7 @@ public:
   struct Tracks {
     int m_numBytes;
     int m_numTracks;
-    char m_masterAlignment[8];
+    char m_masterHeader_m_unused[8];
     TrackHeader m_trackHeaders[1];
   };
 

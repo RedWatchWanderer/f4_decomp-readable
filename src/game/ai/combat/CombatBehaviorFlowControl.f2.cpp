@@ -14,15 +14,15 @@ public:
     void SetFailed(bool aFailed);
 
     char pad[0x148];
-    int state;
+    int eStatus;
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
 struct AITimer
 {
-    float startTime;
-    float duration;
+    float fStartTime;
+    float fTargetTime;
 };
 
 // src: PC_PDB_2019 0x1410c4df0
@@ -39,20 +39,20 @@ public:
 void CombatBehaviorRepeat::Update()
 {
     const float invalidTime = real_ff7fffff;
-    if (invalidTime < RepeatTimer.duration)
+    if (invalidTime < RepeatTimer.fTargetTime)
     {
-        const float elapsed = AITimer_fTimer - RepeatTimer.startTime;
-        if (elapsed >= RepeatTimer.duration)
+        const float elapsed = AITimer_fTimer - RepeatTimer.fStartTime;
+        if (elapsed >= RepeatTimer.fTargetTime)
         {
-            RepeatTimer.startTime = -3.402823466e38f;
-            RepeatTimer.duration = -3.402823466e38f;
+            RepeatTimer.fStartTime = -3.402823466e38f;
+            RepeatTimer.fTargetTime = -3.402823466e38f;
             CombatBehaviorController_pCurrentThread->Descend(false);
         }
         return;
     }
 
     CombatBehaviorThread* const thread = CombatBehaviorController_pCurrentThread;
-    bool stateIsOne = (thread->state == 1);
+    bool stateIsOne = (thread->eStatus == 1);
     unsigned int shift = 1u;
     bool bitOne = (Flags >> shift) & 1u;
     bool failed = (stateIsOne && bitOne) || (!stateIsOne && (Flags & 1u));
@@ -69,8 +69,8 @@ void CombatBehaviorRepeat::Update()
     const float repeatTime = fRepeatTime;
     if (repeatTime > 0.0f)
     {
-        RepeatTimer.startTime = AITimer_fTimer;
-        RepeatTimer.duration = repeatTime;
+        RepeatTimer.fStartTime = AITimer_fTimer;
+        RepeatTimer.fTargetTime = repeatTime;
     }
     else
     {

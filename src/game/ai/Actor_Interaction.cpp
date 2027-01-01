@@ -266,14 +266,14 @@ public:
 	bool IsMountable(const Actor* apMount, bool abInstant);
 	bool SeatAvailableOnMount(const Actor* apMount) const;
 
-	bool CanBeMounted() const { return ((uiBoolBits >> 1) & 1) != 0; }
-	bool IsOnMount() const { return ((uiBoolBits >> 3) & 1) != 0; }
+	bool CanBeMounted() const { return ((uiFlags >> 1) & 1) != 0; }
+	bool IsOnMount() const { return ((uiFlags >> 3) & 1) != 0; }
 	uint32_t GetSitSleepState() const { return (uiFlags130 >> 14) & 7; }
 
 	uint8_t unk008[0x128];
 	uint32_t uiFlags130;   // 130
 	uint8_t unk134[0x308];
-	uint32_t uiBoolBits;   // 43C
+	uint32_t uiFlags;   // 43C
 };
 
 // src: PC_PDB_2019 0x140e0f6f0
@@ -339,7 +339,7 @@ struct RefrInteraction
     virtual void QueuedSync() throw();
     virtual void GetTargetActorHandle() throw();
     virtual int GetType() const throw();
-    volatile long m_refCount;
+    volatile long uiRefCount;
 
 };
 
@@ -353,16 +353,16 @@ struct NiPointer
 
 struct BSTSmartPointer
 {
-    RefrInteraction* m_ptr;
-    BSTSmartPointer() throw() : m_ptr(0) {}
+    RefrInteraction* pPtr;
+    BSTSmartPointer() throw() : pPtr(0) {}
     ~BSTSmartPointer() throw()
     {
-        RefrInteraction* released = m_ptr;
-        if (released && _InterlockedDecrement(&released->m_refCount) == 0)
+        RefrInteraction* released = pPtr;
+        if (released && _InterlockedDecrement(&released->uiRefCount) == 0)
             delete released;
     }
-    operator bool() const throw() { return m_ptr != 0; }
-    RefrInteraction* operator->() const throw() { return m_ptr; }
+    operator bool() const throw() { return pPtr != 0; }
+    RefrInteraction* operator->() const throw() { return pPtr; }
 };
 
 struct Actor
@@ -394,7 +394,7 @@ Actor* Actor::Actor_GetControllingActor_Actor_Interaction() throw()
     NiPointer spmount;
     BSTSmartPointer spinteraction;
     if (TESObjectREFR_GetInteraction(this, spinteraction) && spinteraction && spinteraction->GetType() != 1)
-        RefrInteraction_GetTargetAsActor(spinteraction.m_ptr, spmount);
+        RefrInteraction_GetTargetAsActor(spinteraction.pPtr, spmount);
     return spmount ? spmount : this;
 }
 }   // namespace ns_Actor_GetControllingActor_Actor_Interaction
@@ -404,9 +404,9 @@ Actor* Actor::Actor_GetControllingActor_Actor_Interaction() throw()
 struct ObjectRefHandle
 {
     ObjectRefHandle() {}
-    ObjectRefHandle(const ObjectRefHandle& other) : handle(other.handle) {}
-    ObjectRefHandle& operator=(const ObjectRefHandle& other) { handle = other.handle; return *this; }
-    uint32_t handle;
+    ObjectRefHandle(const ObjectRefHandle& other) : iBits(other.iBits) {}
+    ObjectRefHandle& operator=(const ObjectRefHandle& other) { iBits = other.iBits; return *this; }
+    uint32_t iBits;
 };
 
 extern const ObjectRefHandle BSUntypedPointerHandle_21_5_hNull; // the null handle
@@ -424,14 +424,14 @@ public:
 template <class T>
 struct LocalNiPointer
 {
-    LocalNiPointer() : object(NULL) {}
+    LocalNiPointer() : pPtr(NULL) {}
     ~LocalNiPointer()
     {
-        T* o = object;
+        T* o = pPtr;
         if (o && _InterlockedDecrement(&o->refCount) == 0)
             delete o;
     }
-    T* object;
+    T* pPtr;
 };
 
 struct Actor_GetInteractionHandle_Process
@@ -442,8 +442,8 @@ struct Actor_GetInteractionHandle_Process
 class Actor_GetInteractionHandle_Target : public Actor_GetInteractionHandle_RefObject
 {
 public:
-    uint32_t                  unk10;
-    ObjectRefHandle handle; // 0x14
+    uint32_t                  hActor;
+    ObjectRefHandle hTargetRefr; // 0x14
 };
 
 // Reasoned: the actor's target handle, or the handle held by its fallback object.
@@ -454,17 +454,17 @@ struct Actor_GetInteractionHandle_Actor
     ObjectRefHandle Actor_GetInteractionHandle();
 
     uint8_t                unk000[0x300];
-    Actor_GetInteractionHandle_Process* process; // 0x300
+    Actor_GetInteractionHandle_Process* pCurrentProcess; // 0x300
 };
 
 ObjectRefHandle Actor_GetInteractionHandle_Actor::Actor_GetInteractionHandle()
 {
-    ObjectRefHandle result(process ? ObjectRefHandle(process->AIProcess_GetOccupiedFurniture()) : ObjectRefHandle(BSUntypedPointerHandle_21_5_hNull));
-    if (!result.handle && Actor_IsOnMount())
+    ObjectRefHandle result(pCurrentProcess ? ObjectRefHandle(pCurrentProcess->AIProcess_GetOccupiedFurniture()) : ObjectRefHandle(BSUntypedPointerHandle_21_5_hNull));
+    if (!result.iBits && Actor_IsOnMount())
     {
         LocalNiPointer<Actor_GetInteractionHandle_Target> target;
         if (TESObjectREFR_GetInteraction(target))
-            result = target.object->handle;
+            result = target.pPtr->hTargetRefr;
     }
     return result;
 }
@@ -596,11 +596,11 @@ public:
 template <class T>
 class NiPointer {
 public:
-    T* ptr;
-    NiPointer() : ptr(nullptr) {}
+    T* m_pObject;
+    NiPointer() : m_pObject(nullptr) {}
     ~NiPointer() {
-        if (ptr) {
-            ptr->refObj.DecRef();
+        if (m_pObject) {
+            m_pObject->refObj.DecRef();
         }
     }
 };
@@ -608,25 +608,25 @@ public:
 class RefrInteraction {
 public:
     uint8_t pad00[0x20];
-    void* target20;
+    void* pSeatKeyword;
     bool GetActor(NiPointer<Actor>& out) const;
 };
 
 struct Functor {
-    void** targetPtr;
-    bool* found;
+    void** apSeatKeyword;
+    bool* boccupied;
 };
 
 extern "C" uint32_t Actor_Interaction_lambda_1947092a_operator_call(Functor* fn, const RefrInteraction* arInteraction) {
     NiPointer<Actor> actor;
-    if (arInteraction->target20 == *fn->targetPtr) {
-        if (arInteraction->GetActor(actor) && actor.ptr) {
-            if ((actor.ptr->flags134 & 0xC0000) == 0x80000) {
-                *fn->found = true;
+    if (arInteraction->pSeatKeyword == *fn->apSeatKeyword) {
+        if (arInteraction->GetActor(actor) && actor.m_pObject) {
+            if ((actor.m_pObject->flags134 & 0xC0000) == 0x80000) {
+                *fn->boccupied = true;
             }
         }
     }
-    return (*fn->found == false) ? 1 : 0;
+    return (*fn->boccupied == false) ? 1 : 0;
 }
 }   // namespace ns_Actor_Interaction_lambda_1947092a_operator_call
 
@@ -691,7 +691,7 @@ namespace ns_Actor_Interaction_lambda_849df976_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -703,11 +703,11 @@ bool Actor_Interaction_lambda_849df976_operator_call(void* context, Entry** aHan
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -769,7 +769,7 @@ namespace ns_Actor_Interaction_lambda_7d285814_operator_call {
 extern "C" int Actor_Interaction_lambda_1947092a_operator_call(void* self, void* other);
 
 struct Cls {
-    void* unk00;
+    void* arFunctor;
 };
 
 
@@ -783,7 +783,7 @@ extern "C" int Actor_Interaction_lambda_7d285814_operator_call(Cls* self, layout
         if (r == result) {
             void* rdx = aspInteraction->pPtr;
             if (rdx != nullptr) {
-                result = Actor_Interaction_lambda_1947092a_operator_call(self->unk00, rdx);
+                result = Actor_Interaction_lambda_1947092a_operator_call(self->arFunctor, rdx);
             }
         }
     }
@@ -853,7 +853,7 @@ extern BSSpinLock ExtraInteraction_Lock;  // the lock these calls share
 // src: reasoned name. The object whose part at +0x18 is worked on under the lock.
 struct ExtraInteraction {
     char unk00[0x18];
-    char part[8];  // 18
+    char InteractionsA_pBuffer[8];  // 18
     void ForEach(void* argument);
 };
 
@@ -864,7 +864,7 @@ void BSTArray_ForEach_lambda_7d285814(void* part, void* argument) throw();  // t
 void ExtraInteraction::ForEach(void* arFunctor)
 {
     BSAutoSpinLock locker(&ExtraInteraction_Lock);
-    BSTArray_ForEach_lambda_7d285814(part, arFunctor);
+    BSTArray_ForEach_lambda_7d285814(InteractionsA_pBuffer, arFunctor);
 }
 }   // namespace ns_ExtraInteraction_ForEach_lambda_7d285814
 
@@ -888,7 +888,7 @@ void __fastcall ForEachPassengerInteraction(const void* arMount, const void* arF
 // @f4 0x140e105b0  bssystem/BSTSmartPointer.h:175
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
-    RefObject* object;
+    RefObject* pPtr;
 
     RefPtr* BSTSmartPointer_operator_assign_Actor_Interaction(RefObject* other);
 };
@@ -896,11 +896,11 @@ struct RefPtr {
 // Takes a reference to the new object and releases the old one.
 RefPtr* RefPtr::BSTSmartPointer_operator_assign_Actor_Interaction(RefObject* other)
 {
-    RefObject* old = object;
+    RefObject* old = pPtr;
     if (other != old) {
         if (other)
             _InterlockedIncrement(&other->refCount);
-        object = other;
+        pPtr = other;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             delete old;
     }

@@ -124,8 +124,8 @@ class Variable {
     };
 
 public:
-    Variable() : value(0) {}
-    Variable(const Variable& other) : value(0) { Assign(other); }
+    Variable() : uiValue(0) {}
+    Variable(const Variable& other) : uiValue(0) { Assign(other); }
     ~Variable() { Cleanup(); }
     static const Variable& QNoneValue();
 
@@ -133,8 +133,8 @@ private:
     void Assign(const Variable& other);
     void Cleanup();
 
-    TypeInfo type;
-    uint64_t value;
+    TypeInfo VarType;
+    uint64_t uiValue;
 };
 
 } // namespace BSScript

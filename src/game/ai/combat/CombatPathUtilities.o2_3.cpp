@@ -381,7 +381,7 @@ public:
     virtual ~CombatCoveredPath();
 
 private:
-    uint32_t references;
+    uint32_t m_uiRefCount;
     uint8_t coveredPathState[0x6c];
 };
 
@@ -392,23 +392,23 @@ public:
     CombatPathRequestWeightedMultiGoal() throw() { CombatPathRequestWeightedMultiGoal_ctor(this); }
 
 private:
-    CombatPathingRequest* goalSource;
-    void* filter;
+    CombatPathingRequest* spRequest;
+    void* CostArray_pBuffer;
     void* searchContext;
     void* result;
 };
 
 struct GoalArrayStorage
 {
-    void* entries;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t iAllocSize;
 
     GoalArrayStorage() throw() { BSTArrayHeapAllocator_ctor(this); }
 };
 
 struct GoalArrayCount
 {
-    uint32_t count;
+    uint32_t iSize;
 
     GoalArrayCount() throw() { BSTArrayBase_ctor(this); }
 };
@@ -598,9 +598,9 @@ class CombatNavmeshSearch;
 class CombatPathingSearchPolicyStandard {
 public:
     CombatPathingSearchPolicyStandard()
-        : pState(0), pRequest(0), bBackwardSearch(false), bLargeActor(false),
+        : pSearch(0), pRequest(0), bBackwardSearch(false), bLargeActor(false),
           bCanWalk(true), bCanSwim(false), bCanFloat(false) {}
-    CombatNavmeshSearch* pState;
+    CombatNavmeshSearch* pSearch;
     CombatPathingRequest* pRequest;
     bool bBackwardSearch, bLargeActor, bCanWalk, bCanSwim, bCanFloat;
 };
@@ -1449,7 +1449,7 @@ public:
     BGSWorldLocation() : Point(NiPoint3_ZERO), pSpace(0) {}
 };
 class CombatPathDestinationLocation {
-    BGSWorldLocation Location;
+    BGSWorldLocation Destination;
     float fRadius;
 public:
     CombatPathDestinationLocation() : fRadius(CombatPath_DEFAULT_RADIUS) {}
@@ -1903,7 +1903,7 @@ template <class TGoalPolicy, class TSearchPolicy>
 class CombatPathingRequestGeneric
 {
     unsigned char pad[0x144];
-    volatile unsigned int flags;
+    volatile unsigned int Flags;
 
 public:
     void* CreateBuilder(void* arg1);
@@ -1913,7 +1913,7 @@ void* CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyFollow(voi
 
 void* CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>::CreateBuilder(void* arspSolution)
 {
-    unsigned char bit = (this->flags >> 1) & 1;
+    unsigned char bit = (this->Flags >> 1) & 1;
     if (bit)
         return CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyFollow(this, arspSolution);
     return CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyFollow(this, arspSolution);
@@ -1939,10 +1939,10 @@ struct CombatPathingRequest
     int Flags;
 };
 
-struct PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFollow
+struct CombatPathBuilderT
 {
     void* vtbl;
-    CombatPathingRequest* owner;
+    CombatPathingRequest* spRequest;
 };
 
 struct CombatNavmeshSearch
@@ -1950,12 +1950,12 @@ struct CombatNavmeshSearch
     void* vtbl;
 };
 
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(void* memory, PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFollow* builder, CombatPathingRequest** owner);
-CombatNavmeshSearch* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard(void* memory, PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFollow* builder, CombatPathingRequest** owner);
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(void* memory, CombatPathBuilderT* builder, CombatPathingRequest** owner);
+CombatNavmeshSearch* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard(void* memory, CombatPathBuilderT* builder, CombatPathingRequest** owner);
 
-CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFollow(PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFollow* self)
+CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFollow(CombatPathBuilderT* self)
 {
-    switch ((self->owner->Flags >> 30) & 3)
+    switch ((self->spRequest->Flags >> 30) & 3)
     {
     case 0:
         {
@@ -1963,7 +1963,7 @@ CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPol
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x250, 0, false);
             if (memory)
-                return CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard(memory, self, &self->owner);
+                return CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard(memory, self, &self->spRequest);
             return 0;
         }
     case 1:
@@ -1975,7 +1975,7 @@ CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPol
             CombatNavmeshSearch* search = (CombatNavmeshSearch*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x258, 0, false);
             if (search)
             {
-                CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(search, self, &self->owner);
+                CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(search, self, &self->spRequest);
                 search->vtbl = &CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyFollow;
                 return search;
             }
@@ -2001,12 +2001,12 @@ struct CombatPathingRequest
     long uiRefCount;
 };
 
-struct Object
+struct CombatPathRequest_CombatPathingRequestMultiGoal
 {
-    CombatPathingRequest* m0;
+    CombatPathingRequest* spRequest;
 };
 
-void* CombatPathRequest_CombatPathingRequestMultiGoal_CreateRequest(Object* apArg1)
+void* CombatPathRequest_CombatPathingRequestMultiGoal_CreateRequest(CombatPathRequest_CombatPathingRequestMultiGoal* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -2018,21 +2018,21 @@ void* CombatPathRequest_CombatPathingRequestMultiGoal_CreateRequest(Object* apAr
     {
         req = (CombatPathingRequest*)CombatPathingRequestMultiGoal_ctor(mem);
     }
-    CombatPathingRequest* old = apArg1->m0;
+    CombatPathingRequest* old = apArg1->spRequest;
     if (req != old)
     {
         if (req != 0)
         {
             _InterlockedIncrement(&req->uiRefCount);
         }
-        apArg1->m0 = req;
+        apArg1->spRequest = req;
         if (old != 0)
         {
             if (_InterlockedDecrement(&old->uiRefCount) == 0)
             {
                 delete old;
             }
-            return apArg1->m0;
+            return apArg1->spRequest;
         }
         return req;
     }
@@ -2061,28 +2061,28 @@ static inline void* AllocMemory(size_t size)
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest() {}
-    long refCount;
+    long uiRefCount;
 };
 
 struct CombatPathingRequestStandard : CombatPathingRequest {
 };
 
-struct SmartPtr {
+struct CombatPathRequest_CombatPathingRequestStandard {
     CombatPathingRequest* ptr;
 
-    SmartPtr& operator=(CombatPathingRequest* rhs)
+    CombatPathRequest_CombatPathingRequestStandard& operator=(CombatPathingRequest* rhs)
     {
         CombatPathingRequest* old = ptr;
         if (rhs != old)
         {
             if (rhs)
             {
-                _InterlockedIncrement(&rhs->refCount);
+                _InterlockedIncrement(&rhs->uiRefCount);
             }
             ptr = rhs;
             if (old)
             {
-                if (_InterlockedDecrement(&old->refCount) == 0)
+                if (_InterlockedDecrement(&old->uiRefCount) == 0)
                 {
                     delete old;
                 }
@@ -2093,7 +2093,7 @@ struct SmartPtr {
 };
 
 struct CombatPathRequest {
-    SmartPtr spRequest;
+    CombatPathRequest_CombatPathingRequestStandard spRequest;
 
     CombatPathingRequestStandard* CombatPathRequest_CombatPathingRequestStandard_CreateRequest();
 };
@@ -2163,18 +2163,18 @@ inline InnerObject* CreateInner()
 }
 
 // Smart pointer to an outer object.
-struct OuterObjectPtr
+struct CombatPathRequestAdapter_PathingRequestFly
 {
-    CombatPathingRequestAdapter* object;
+    CombatPathingRequestAdapter* spRequest;
 
-    OuterObjectPtr& operator=(CombatPathingRequestAdapter* other)
+    CombatPathRequestAdapter_PathingRequestFly& operator=(CombatPathingRequestAdapter* other)
     {
-        CombatPathingRequestAdapter* old = object;
+        CombatPathingRequestAdapter* old = spRequest;
         if (other != old)
         {
             if (other)
                 other->IncRefCount();
-            object = other;
+            spRequest = other;
             if (old)
                 old->DecRefCount();
         }
@@ -2185,22 +2185,22 @@ struct OuterObjectPtr
 };
 
 // Creates a new outer object around a new inner object, stores it here and returns it.
-CombatPathingRequestAdapter* OuterObjectPtr::CombatPathRequestAdapter_PathingRequestFly_CreateRequest()
+CombatPathingRequestAdapter* CombatPathRequestAdapter_PathingRequestFly::CombatPathRequestAdapter_PathingRequestFly_CreateRequest()
 {
     void* memory = GameHeapAlloc(0x170);
     *this = memory ? CombatPathingRequestAdapter_ctor(memory, CreateInner()) : 0;
-    return object;
+    return spRequest;
 }
 }   // namespace ns_CombatPathRequestAdapter_PathingRequestFly_CreateRequest
 
 // @f4 0x1412204f0  game/ai/combat/CombatPath.h:317
 namespace ns_CombatPathRequestAdapter_PathingRequestFlyAction_CreateRequest {
-struct Object;
+struct CombatPathRequestAdapter_PathingRequestFlyAction;
 struct CombatPathingRequest;
 
-struct Object
+struct CombatPathRequestAdapter_PathingRequestFlyAction
 {
-    CombatPathingRequest* m0;
+    CombatPathingRequest* spRequest;
 };
 
 struct CombatPathingRequest
@@ -2230,7 +2230,7 @@ static inline void* alloc_fly_action()
     return request;
 }
 
-void* CombatPathRequestAdapter_PathingRequestFlyAction_CreateRequest(Object* apArg1)
+void* CombatPathRequestAdapter_PathingRequestFlyAction_CreateRequest(CombatPathRequestAdapter_PathingRequestFlyAction* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -2246,21 +2246,21 @@ void* CombatPathRequestAdapter_PathingRequestFlyAction_CreateRequest(Object* apA
     {
         result = adapter;
     }
-    CombatPathingRequest* oldPtr = apArg1->m0;
+    CombatPathingRequest* oldPtr = apArg1->spRequest;
     if (result != oldPtr)
     {
         if (result != 0)
         {
             _InterlockedIncrement((long*)&((CombatPathingRequest*)result)->uiRefCount);
         }
-        apArg1->m0 = (CombatPathingRequest*)result;
+        apArg1->spRequest = (CombatPathingRequest*)result;
         if (oldPtr != 0)
         {
             if (_InterlockedDecrement((long*)&oldPtr->uiRefCount) == 0)
             {
                 delete oldPtr;
             }
-            return apArg1->m0;
+            return apArg1->spRequest;
         }
         return result;
     }
@@ -2280,7 +2280,7 @@ class CombatPathingRequestAdapter
 public:
     virtual ~CombatPathingRequestAdapter();
 
-    volatile long refCount;     // 0x08
+    volatile long uiRefCount;     // 0x08
 };
 
 struct Inner;
@@ -2306,9 +2306,9 @@ CombatPathingRequestAdapter* CombatPathRequestAdapter_PathingRequestFlyHover_Cre
     if (object != old)
     {
         if (object)
-            _InterlockedIncrement(&object->refCount);
+            _InterlockedIncrement(&object->uiRefCount);
         *slot = object;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
+        if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
             delete old;
     }
     return *slot;
@@ -2335,7 +2335,7 @@ class CombatPathingRequestAdapter
 {
 public:
     virtual ~CombatPathingRequestAdapter();   // 0x00
-    volatile long refCount;                 // 0x08
+    volatile long uiRefCount;                 // 0x08
 };
 
 Payload* PathingRequestFlyOrbit_ctor(void* memory) throw();
@@ -2356,11 +2356,11 @@ CombatPathingRequestAdapter* CombatPathRequestAdapter_PathingRequestFlyOrbit_Cre
     if (node != old)
     {
         if (node)
-            _InterlockedIncrement(&node->refCount);
+            _InterlockedIncrement(&node->uiRefCount);
         *slot = node;
         if (!old)
             return node;
-        if (_InterlockedDecrement(&old->refCount) == 0)
+        if (_InterlockedDecrement(&old->uiRefCount) == 0)
             delete old;
         return *slot;
     }
@@ -2382,15 +2382,15 @@ struct CombatPathingRequest {
 
 extern "C" CombatPathingRequest* __fastcall CombatPathingRequestGeneric_ctor_CombatPathUtilities(void* mem, void* a, void* b);
 
-struct Ptr {
-    CombatPathingRequest* p;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
     void operator=(CombatPathingRequest* rhs) {
-        CombatPathingRequest* old = p;
+        CombatPathingRequest* old = pPtr;
         if (rhs != old) {
             if (rhs) {
                 _InterlockedIncrement((long*)&rhs->uiRefCount);
             }
-            p = rhs;
+            pPtr = rhs;
             if (old && _InterlockedDecrement((long*)&old->uiRefCount) == 0) {
                 delete old;
             }
@@ -2398,23 +2398,23 @@ struct Ptr {
     }
 };
 
-struct Obj {
-    Ptr ptr;
+struct CombatPathRequestGeneric {
+    BSTSmartPointer_CombatPathingRequest spRequest;
     uint8_t pad8[0x68];
-    uint8_t end40[8];
+    uint8_t SearchData_pSearch[8];
 
     // src: reasoned name
     CombatPathingRequest* __fastcall InitPtr();
 };
 
-CombatPathingRequest* __fastcall Obj::InitPtr() {
+CombatPathingRequest* __fastcall CombatPathRequestGeneric::InitPtr() {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1e8, 0, false);
-    CombatPathingRequest* res = mem ? CombatPathingRequestGeneric_ctor_CombatPathUtilities(mem, pad8, end40) : 0;
-    ptr = res;
-    return ptr.p;
+    CombatPathingRequest* res = mem ? CombatPathingRequestGeneric_ctor_CombatPathUtilities(mem, pad8, SearchData_pSearch) : 0;
+    spRequest = res;
+    return spRequest.pPtr;
 }
 }   // namespace ns_CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyFollow
 
@@ -4760,15 +4760,15 @@ struct Handler
 struct State
 {
     char unk00[0x170];
-    Handler* handler;
+    Handler* spRequest;
     char unk178[0x50];
-    int status;
+    int eState;
 };
 
 void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(State* self)
 {
-    if (!self->handler->FinishSearch(self))
-        self->status = 2;
+    if (!self->spRequest->FinishSearch(self))
+        self->eState = 2;
 }
 
 // @f4 0x141221780  game/ai/combat/CombatPathBuilder.inl:378
@@ -10131,18 +10131,18 @@ struct CombatPathT {
     uint64_t unk08;                 // +0x08
     uint64_t unk10;                 // +0x10
     uint64_t unk18;                 // +0x18
-    uint64_t unk20;                 // +0x20
-    uint64_t unk28;                 // +0x28
-    uint64_t unk30;                 // +0x30
+    uint64_t RetryTimer;                 // +0x20
+    uint64_t WaitTimer;                 // +0x28
+    uint64_t spPathController;                 // +0x30
     uint64_t unk38;                 // +0x38
     uint64_t unk40;                 // +0x40
-    uint64_t unk48;                 // +0x48
-    uint64_t unk50;                 // +0x50
-    uint64_t unk58;                 // +0x58
-    uint64_t unk60;                 // +0x60
-    uint64_t unk68;                 // +0x68
-    uint64_t unk70;                 // +0x70
-    void* destinationVftable;       // +0x78
+    uint64_t spCoveredPath;                 // +0x48
+    uint64_t spCoverLocation;                 // +0x50
+    uint64_t spCoverSearchResult;                 // +0x58
+    uint64_t spAimController;                 // +0x60
+    uint64_t spSuppressiveFireBehavior;                 // +0x68
+    uint64_t CoverTimer;                 // +0x70
+    void* spRequest;       // +0x78
     float unk80;                    // +0x80
     float unk84;                    // +0x84
     float unk88;                    // +0x88

@@ -77,8 +77,8 @@ public:
 class ExtraInstanceData : public BSExtraData
 {
 public:
-    const TESBoundObject* pBaseObject;  // 18
-    TBO_InstanceData* spInstanceData;   // 20
+    const TESBoundObject* pBase;  // 18
+    TBO_InstanceData* spData;   // 20
 };
 
 
@@ -97,13 +97,13 @@ public:
     // src: reasoned name (finds extra data of one type while holding the list's read lock)
     BSExtraData* GetExtraDataLocked(uint8_t aeType)
     {
-        BSAutoReadLock lock(&kExtraRWLock);
-        return kExtraData.GetExtraData(aeType);
+        BSAutoReadLock lock(&ExtraRWLock);
+        return ExtraData.GetExtraData(aeType);
     }
 
     uint32_t uiRefCount;            // 00
-    BaseExtraList kExtraData;       // 08
-    BSReadWriteLock kExtraRWLock;   // 20
+    BaseExtraList ExtraData;       // 08
+    BSReadWriteLock ExtraRWLock;   // 20
 };
 
 // src: PC_PDB_2019 (BSTSmartPointer<ExtraDataList,BSTSmartPointerIntrusiveRefCount>)
@@ -114,9 +114,9 @@ public:
     // src: PC_PDB_2019 0x1401251b0
     const BSTSmartPointer& operator=(T* apObject);
 
-    T* operator->() const { return pObject; }
+    T* operator->() const { return pPtr; }
 
-    T* pObject;     // 00
+    T* pPtr;     // 00
 };
 
 
@@ -133,7 +133,7 @@ public:
     void* keywordFormBase;                  // 50  IKeywordFormBase
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
+    uint64_t mLock;                         // 60
     uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
@@ -146,12 +146,12 @@ public:
     uint64_t unkb0;                         // b0
     // src: PC_PDB_2019 (TESObjectREFR tail: parent cell, rotation, position, base object, loaded data,
     // inventory, extra data; 0x110 bytes)
-    TESObjectCELL* parentCell;                       // b8
+    TESObjectCELL* pParentCell;                       // b8
     uint64_t unkc0;                         // c0
     uint64_t unkc8;                         // c8
     uint64_t unkd0;                         // d0
     uint64_t unkd8;                         // d8
-    TESForm* data_objectReference;          // e0
+    TESForm* data_pObjectReference;          // e0
     uint64_t unke8;                         // e8
     LOADED_REF_DATA* pLoadedData;                      // f0
     BGSInventoryList* pInventoryList;                   // f8
@@ -244,7 +244,7 @@ void BGSInventoryItem::Stack::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         // list pointer is fetched again for the search.
         ExtraInstanceData* pinstanceDataExtra = static_cast<ExtraInstanceData*>(spExtra->GetExtraDataLocked(0xba));
         if (pinstanceDataExtra)
-            spref->spExtraList->SetInstanceData(pinstanceDataExtra->spInstanceData, pinstanceDataExtra->pBaseObject);
+            spref->spExtraList->SetInstanceData(pinstanceDataExtra->spData, pinstanceDataExtra->pBase);
 
         // The stack now shares the reference's extra data.
         spExtra = spref->spExtraList;
@@ -323,13 +323,13 @@ public:
     // A count of the item with the same extra data.  src: PC_PDB_2019 (class name); layout src: reasoned
     class Stack : public BSIntrusiveRefCounted {
     public:
-        Stack(ExtraDataList* apExtra, unsigned int auiCount) : spExtra(apExtra), iCount(auiCount), usFlags(0) {}
+        Stack(ExtraDataList* apExtra, unsigned int auiCount) : spExtra(apExtra), uiCount(auiCount), usFlags(0) {}
         virtual ~Stack();
         static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
         static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
         BSTSmartPointer<Stack> spNextStack;
         BSTSmartPointer<ExtraDataList> spExtra;
-        unsigned int iCount;
+        unsigned int uiCount;
         uint16_t usFlags;
     };
     // src: PC_PDB_2019 (bound name)
@@ -469,7 +469,7 @@ public:
     {
     public:
         void* vtable;                             // 00
-        uint32_t refCount;                        // 08
+        uint32_t uiRefCount;                        // 08
         BSTSmartPointer<Stack> spNextStack;       // 10
         BSTSmartPointer<ExtraDataList> spExtra;   // 18
     };
@@ -552,14 +552,14 @@ struct TESBoundObject;
 struct BGSObjectInstance {
     ~BGSObjectInstance()
     {
-        TBO_InstanceData* data = instanceData;
+        TBO_InstanceData* data = spInstanceData;
         if (data && data->counter.DecRef() == 0) {
             delete data;
         }
     }
 
-    TESBoundObject* object;
-    TBO_InstanceData* instanceData;
+    TESBoundObject* pObject;
+    TBO_InstanceData* spInstanceData;
 };
 
 BGSObjectInstance* BGSObjectInstance_ctor_TESForm(BGSObjectInstance* instance, TESBoundObject* object, TBO_InstanceData* data);
@@ -574,34 +574,34 @@ struct BGSInventoryItem {
         static void* operator new(size_t size) { return AllocateDefaultAlignedBytes(size); }
 
         Stack(ExtraDataList* extraList, uint32_t stackCount, uint16_t stackFlags) :
-            extra(extraList),
-            count(stackCount),
-            flags(stackFlags)
+            spExtra(extraList),
+            uiCount(stackCount),
+            usFlags(stackFlags)
         {
         }
         virtual ~Stack();
 
-        bool GetFlag(uint32_t bit) const { return (flags >> bit) & 1; }
+        bool GetFlag(uint32_t bit) const { return (usFlags >> bit) & 1; }
 
-        BSTSmartPointer<Stack> next;
-        BSTSmartPointer<ExtraDataList> extra;
-        uint32_t count;
-        uint16_t flags;
+        BSTSmartPointer<Stack> spNextStack;
+        BSTSmartPointer<ExtraDataList> spExtra;
+        uint32_t uiCount;
+        uint16_t usFlags;
     };
 
     Stack* FindStack(ExtraDataList* extra) const
     {
-        Stack* stack = stacks;
-        while (extra && stack && ExtraDataList_CompareListForContainer(extra, stack->extra.pointer)) {
-            stack = stack->next.pointer;
+        Stack* stack = spStackData;
+        while (extra && stack && ExtraDataList_CompareListForContainer(extra, stack->spExtra.pointer)) {
+            stack = stack->spNextStack.pointer;
         }
         return stack;
     }
 
     void SetEquipState(bool set, ExtraDataList* extra, void* actor, uint32_t count, bool marked, bool force);
 
-    TESBoundObject* object;
-    Stack* stacks;
+    TESBoundObject* pObject;
+    Stack* spStackData;
 };
 
 void BGSInventoryItem_MergeStacks(BGSInventoryItem* item);
@@ -616,35 +616,35 @@ void BGSInventoryItem::SetEquipState(bool abEquip, ExtraDataList* apExtra, void*
     if (!abForceEquip && stack->GetFlag(3)) {
         return;
     }
-    uint16_t oldFlags = stack->flags;
+    uint16_t oldFlags = stack->usFlags;
     uint32_t slot;
     {
         BGSObjectInstance instance;
-        slot = BGSEquipType_GetEquipSlotIndex(BGSObjectInstance_ctor_TESForm(&instance, object, ExtraDataList_GetInstanceData(stack->extra.pointer)), apEquipSlot);
+        slot = BGSEquipType_GetEquipSlotIndex(BGSObjectInstance_ctor_TESForm(&instance, pObject, ExtraDataList_GetInstanceData(stack->spExtra.pointer)), apEquipSlot);
     }
     if (slot >= 3) {
         slot = 0;
     }
     uint16_t bit = static_cast<uint16_t>(1 << slot);
     if (abEquip) {
-        stack->flags |= bit;
+        stack->usFlags |= bit;
     } else {
-        stack->flags &= ~bit;
+        stack->usFlags &= ~bit;
     }
     if (abLockState) {
-        stack->flags |= 8;
+        stack->usFlags |= 8;
     } else {
-        stack->flags &= ~8;
+        stack->usFlags &= ~8;
     }
     if (abEquip) {
-        uint32_t total = stack->count;
+        uint32_t total = stack->uiCount;
         if (auiNumber < total) {
             uint32_t rest = total - auiNumber;
-            stack->count = auiNumber;
-            while (stack->next.pointer) {
-                stack = stack->next.pointer;
+            stack->uiCount = auiNumber;
+            while (stack->spNextStack.pointer) {
+                stack = stack->spNextStack.pointer;
             }
-            stack->next = new Stack(apExtra, rest, oldFlags);
+            stack->spNextStack = new Stack(apExtra, rest, oldFlags);
         }
     }
     BGSInventoryItem_MergeStacks(this);
@@ -792,10 +792,10 @@ public:
     {
     public:
         // src: reasoned (holds a reference to the stack it compares against)
-        explicit IsUIEquivalentStackFunctor(Stack* apStack) : spStack(apStack) {}
+        explicit IsUIEquivalentStackFunctor(Stack* apStack) : spModelStack(apStack) {}
         virtual bool operator()(const Stack& arStack) const;   // 0x1401a8060
 
-        BSTSmartPointer<Stack> spStack;   // 0x08
+        BSTSmartPointer<Stack> spModelStack;   // 0x08
     };
 
     // src: PC_PDB_2019 (BGSInventoryItem::StackDataWriteFunctor)
@@ -832,13 +832,13 @@ class MatchEquippedAndFavoriteDataFunctor : public BGSInventoryItem::StackDataWr
 {
 public:
     // src: reasoned (holds a reference to the stack whose equipped and favorite data it copies)
-    explicit MatchEquippedAndFavoriteDataFunctor(BGSInventoryItem::Stack* apStack) : spStack(apStack) {}
+    explicit MatchEquippedAndFavoriteDataFunctor(BGSInventoryItem::Stack* apStack) : spSourceStack(apStack) {}
 
 protected:
     virtual void WriteDataImpl(TESBoundObject& arObject, BGSInventoryItem::Stack& arStack);   // 0x1401aae60
 
 public:
-    BSTSmartPointer<BGSInventoryItem::Stack> spStack;   // 0x10
+    BSTSmartPointer<BGSInventoryItem::Stack> spSourceStack;   // 0x10
 };
 
 // src: PC_PDB_2019 0x1401a8580
@@ -918,43 +918,43 @@ struct ScopedWriteLock {
     ~ScopedWriteLock() { if (lock) BSReadWriteLock_UnlockWrite(lock); }
 };
 
-struct Entry1a81b0 {
+struct ExtraTextDisplayData {
     uint8_t unk00[0x10];
-    uint16_t flags10;
+    uint16_t usFlags;
     uint8_t unk12[0xe];
-    uint64_t q20;
-    uint64_t q28;
+    uint64_t pDisplayNameText;
+    uint64_t pOwnerQuest;
 };
 
 struct ExtraDataList {
     uint8_t unk00[8];
-    uint8_t sub8[0x18];
-    BSReadWriteLock lock20;
+    uint8_t ExtraData[0x18];
+    BSReadWriteLock ExtraRWLock;
 };
 
-struct Arg1a81b0 {
+struct BGSInventoryItem_Stack {
     uint8_t unk00[0x18];
-    ExtraDataList* p18;
+    ExtraDataList* spExtra;
 };
 
-struct Obj1a81b0 {
+struct BGSInventoryItem_WriteTextExtra {
     uint8_t unk00[0x10];
-    void* p10;
+    void* pName;
 };
 
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern void MemoryManager_UpdateInitState(void* mm, uint32_t* pId);
 extern void* MemoryManager_Allocate(void* mm, size_t sz, uint32_t align, uint8_t flag);
-extern Entry1a81b0* ExtraDataList_GetTextData(ExtraDataList* sub);
-extern Entry1a81b0* ExtraTextDisplayData_ctor_ExtraDataList(void* mem);
-extern void BaseExtraList_AddExtra(void* sub, Entry1a81b0* e);
-extern void ExtraTextDisplayData_SetCustomName_char(Entry1a81b0* e, void* p10);
+extern ExtraTextDisplayData* ExtraDataList_GetTextData(ExtraDataList* sub);
+extern ExtraTextDisplayData* ExtraTextDisplayData_ctor_ExtraDataList(void* mem);
+extern void BaseExtraList_AddExtra(void* sub, ExtraTextDisplayData* e);
+extern void ExtraTextDisplayData_SetCustomName_char(ExtraTextDisplayData* e, void* p10);
 
 // src: PC_PDB_2019 0x1401a81b0
-void LocalFn(Obj1a81b0* self, void* arg2, Arg1a81b0* arStack) {
-    ExtraDataList* rextralist = arStack->p18;
-    Entry1a81b0* ptextData = ExtraDataList_GetTextData(rextralist);
+void LocalFn(BGSInventoryItem_WriteTextExtra* self, void* arg2, BGSInventoryItem_Stack* arStack) {
+    ExtraDataList* rextralist = arStack->spExtra;
+    ExtraTextDisplayData* ptextData = ExtraDataList_GetTextData(rextralist);
     if (!ptextData) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -962,13 +962,13 @@ void LocalFn(Obj1a81b0* self, void* arg2, Arg1a81b0* arStack) {
         void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x48, 0, 0);
         ptextData = mem ? ExtraTextDisplayData_ctor_ExtraDataList(mem) : 0;
         {
-            ScopedWriteLock guard(&rextralist->lock20);
-            BaseExtraList_AddExtra(rextralist->sub8, ptextData);
+            ScopedWriteLock guard(&rextralist->ExtraRWLock);
+            BaseExtraList_AddExtra(rextralist->ExtraData, ptextData);
         }
     }
-    if (!ptextData->q20 && !ptextData->q28) {
-        ptextData->flags10 |= 1;
-        ExtraTextDisplayData_SetCustomName_char(ptextData, self->p10);
+    if (!ptextData->pDisplayNameText && !ptextData->pOwnerQuest) {
+        ptextData->usFlags |= 1;
+        ExtraTextDisplayData_SetCustomName_char(ptextData, self->pName);
     }
 }
 }   // namespace ns_BGSInventoryItem_WriteTextExtra_WriteDataImpl
@@ -1030,12 +1030,12 @@ enum EXTRA_DATA_TYPE {
 
 class BSExtraData {
 public:
-    BSExtraData(uint8_t aucType) : pNext(0), usFlags(0), ucType(aucType) {}
+    BSExtraData(uint8_t aucType) : pNext(0), usFlags(0), cEtype(aucType) {}
     virtual ~BSExtraData();
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 class TESBoundObject;
@@ -1069,7 +1069,7 @@ public:
     bool RemoveExtra(uint8_t aucType);
 
     BSExtraData* pHead;
-    void* pTail;
+    void* ppTail;
     void* pFlags;
 };
 
@@ -1077,24 +1077,24 @@ class ExtraDataList {
 public:
     BSExtraData* GetByType(EXTRA_DATA_TYPE aeType) const
     {
-        BSAutoReadLock locker(&extraRWLock);
-        return baseExtras.GetExtraData(static_cast<uint8_t>(aeType));
+        BSAutoReadLock locker(&ExtraRWLock);
+        return ExtraData.GetExtraData(static_cast<uint8_t>(aeType));
     }
     BSExtraData* AddExtra(BSExtraData* apExtra)
     {
-        BSAutoWriteLock locker(&extraRWLock);
-        return baseExtras.AddExtra(apExtra);
+        BSAutoWriteLock locker(&ExtraRWLock);
+        return ExtraData.AddExtra(apExtra);
     }
     bool RemoveByType(EXTRA_DATA_TYPE aeType)
     {
-        BSAutoWriteLock locker(&extraRWLock);
-        return baseExtras.RemoveExtra(static_cast<uint8_t>(aeType));
+        BSAutoWriteLock locker(&ExtraRWLock);
+        return ExtraData.RemoveExtra(static_cast<uint8_t>(aeType));
     }
     TBO_InstanceData* CreateInstanceData(TESBoundObject* apObject, bool abForce);
 
     void* vtable;
-    BaseExtraList baseExtras;
-    mutable BSReadWriteLock extraRWLock;
+    BaseExtraList ExtraData;
+    mutable BSReadWriteLock ExtraRWLock;
 };
 
 
@@ -1496,11 +1496,11 @@ public:
 class BGSObjectInstance {
 public:
     TESForm* pObject;
-    TBO_InstanceData* pInstanceData;
+    TBO_InstanceData* spInstanceData;
 
     BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData);
     ~BGSObjectInstance() {
-        TBO_InstanceData* p = pInstanceData;
+        TBO_InstanceData* p = spInstanceData;
         if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
@@ -1518,8 +1518,8 @@ public:
     public:
         void* pVtbl;
         uint32_t uiRefCount;
-        Stack* pNextStack;
-        ExtraDataList* pExtra;
+        Stack* spNextStack;
+        ExtraDataList* spExtra;
         uint32_t uiCount;
         uint16_t usFlags;
     };
@@ -1534,7 +1534,7 @@ public:
         BSContainer::ForEachResult operator()(const Stack& arStack) {
             if (arStack.usFlags & 7) {
                 uint32_t uiSlotIndex = pEquipSlot
-                    ? BGSEquipType::GetEquipSlotIndex(BGSObjectInstance(pObject, arStack.pExtra->GetInstanceData()), pEquipSlot)
+                    ? BGSEquipType::GetEquipSlotIndex(BGSObjectInstance(pObject, arStack.spExtra->GetInstanceData()), pEquipSlot)
                     : 0;
                 if (arStack.usFlags & (1u << uiSlotIndex)) {
                     pFoundStack = &arStack;
@@ -1562,7 +1562,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<BGSInventoryItem::GetE
     const Stack* pStack = spStackData;
     while (eResult == BSContainer::kContinue && pStack) {
         eResult = arFunctor(*pStack);
-        pStack = pStack->pNextStack;
+        pStack = pStack->spNextStack;
     }
     return eResult;
 }
@@ -1586,29 +1586,29 @@ struct ScopedReadLock {
     }
 };
 
-struct Arg1 {
-    uint8_t key0;
-    uint8_t flag1;
+struct FindExtraFunctor {
+    uint8_t cExtra;
+    uint8_t bFound;
 };
 
-struct Arg2 {
+struct ExtraDataList {
     uint8_t unk00[8];
-    uint8_t sub8[0x18];
-    BSReadWriteLock lock20;
+    uint8_t ExtraData[0x18];
+    BSReadWriteLock ExtraRWLock;
 };
 
 extern bool BaseExtraList_HasExtra(void* sub, uint8_t key);
 
 // src: PC_PDB_2019 0x1401aa030
-uint32_t LocalFn(Arg1* a1, Arg2* arExtra) {
-    uint8_t k = a1->key0;
+uint32_t LocalFn(FindExtraFunctor* a1, ExtraDataList* arExtra) {
+    uint8_t k = a1->cExtra;
     bool ok;
     {
-        ScopedReadLock guard(&arExtra->lock20);
-        ok = BaseExtraList_HasExtra(arExtra->sub8, k);
+        ScopedReadLock guard(&arExtra->ExtraRWLock);
+        ok = BaseExtraList_HasExtra(arExtra->ExtraData, k);
     }
     if (ok) {
-        a1->flag1 = 1;
+        a1->bFound = 1;
         return BSContainer::Stop;
     }
     return BSContainer::Continue;
@@ -1676,7 +1676,7 @@ class BGSObjectInstance
 public:
     BGSObjectInstance(TESForm* apForm, TBO_InstanceData* apInstanceData);
 
-    TESForm* pForm;
+    TESForm* pObject;
     BSTSmartPointer<TBO_InstanceData> spInstanceData;
 };
 
@@ -1694,7 +1694,7 @@ public:
     public:
         virtual ~Stack();
 
-        volatile long m_refCount;
+        volatile long uiRefCount;
         BSTSmartPointer<Stack> spNextStack;
         BSTSmartPointer<ExtraDataList> spExtra;
         uint32_t uiCount;

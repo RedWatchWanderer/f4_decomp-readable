@@ -113,22 +113,22 @@ public:
     uint64_t spSkinInstance_m_pObject;  // 140
     uint64_t pRendererData;  // 148
     uint64_t uiVertexDesc;  // 150
-    uint8_t type;  // 158
+    uint8_t ucType;  // 158
 };
 
 // src: PC_PDB_2019 (class name)
 class BSTriShape : public BSGeometry {
 public:
     // src: PC_PDB_2019 0x141bb6640
-    BSTriShape() : numTriangles(0), numVertices(0) { type = 3; }
+    BSTriShape() : TriangleCount(0), VertexCount(0) { ucType = 3; }
 
     virtual NiObject* CreateClone(NiCloningProcess& cloning);
 
     // src: PC_PDB_2019 0x141bb6090
     void CopyMembers(BSTriShape* clone, NiCloningProcess& cloning);
 
-    uint32_t numTriangles;  // 160
-    uint16_t numVertices;   // 164
+    uint32_t TriangleCount;  // 160
+    uint16_t VertexCount;   // 164
     uint64_t unk168;        // 168
 };
 

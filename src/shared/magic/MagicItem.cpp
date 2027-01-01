@@ -438,9 +438,9 @@ public:
     bool GetChunkData(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -674,9 +674,9 @@ bool AlchemyItem::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -945,21 +945,21 @@ public:
     uint64_t m_unk20; // +0x20
     uint64_t m_unk28; // +0x28
     uint64_t m_unk30; // +0x30
-    uint64_t m_unk38; // +0x38
+    uint64_t ObjectTemplate_ItemA_pBuffer; // +0x38
     uint64_t m_unk40; // +0x40
     uint64_t m_unk48; // +0x48
     uint64_t m_unk50; // +0x50
-    uint64_t m_unk58; // +0x58
-    uint64_t m_unk60; // +0x60
+    uint64_t PreviewTransform_pTransform; // +0x58
+    uint64_t SoundTagComponent; // +0x60
     uint64_t m_unk68; // +0x68
-    uint64_t m_unk70; // +0x70
+    uint64_t strFullName; // +0x70
     uint64_t m_unk78; // +0x78
     uint64_t m_unk80; // +0x80
-    uint64_t m_unk88; // +0x88
+    uint64_t pKeywordsA; // +0x88
     uint64_t m_unk90; // +0x90
 
-    BSTArray<EffectItem*> m_kEffects; // +0x98
-    int32_t m_iHostileCount;          // +0xb0
+    BSTArray<EffectItem*> listOfEffects; // +0x98
+    int32_t iHostileCount;          // +0xb0
 };
 
 void MagicItem::InitItemImpl()
@@ -967,18 +967,18 @@ void MagicItem::InitItemImpl()
     if (IsInitialized())
         return;
 
-    m_iHostileCount = 0;
-    for (uint32_t i = 0; i < m_kEffects.m_kBase.size; ++i)
+    iHostileCount = 0;
+    for (uint32_t i = 0; i < listOfEffects.m_kBase.size; ++i)
     {
-        if (m_kEffects[i])
+        if (listOfEffects[i])
         {
-            m_kEffects[i]->InitItem(this);
-            if (m_kEffects.Data()[i]->IsHostile())
-                ++m_iHostileCount;
+            listOfEffects[i]->InitItem(this);
+            if (listOfEffects.Data()[i]->IsHostile())
+                ++iHostileCount;
         }
     }
 
-    if (m_kEffects.m_kBase.size != 0)
+    if (listOfEffects.m_kBase.size != 0)
     {
         typedef void (__fastcall * MagicItemVirtual)(MagicItem*);
         MagicItemVirtual* const vtable = *reinterpret_cast<MagicItemVirtual**>(this);
@@ -1061,8 +1061,8 @@ done:
 
 // @f4 0x140078040  shared/magic/MagicItem.cpp:181
 namespace ns_MagicItem_GetAVEffect {
-struct EffectSetting { char pad0[0x73]; uint8_t flags; char pad1[0x6c]; void* extra; };
-struct Entry { char pad[0x10]; EffectSetting* part; };
+struct EffectSetting { char pad0[0x73]; uint8_t flags; char pad1[0x6c]; void* data_pProjectileBase; };
+struct EffectItem { char pad[0x10]; EffectSetting* pEffectSetting; };
 float EffectItem_GetCost(const void* entry, void* context);   // GetAdjustedNonnegativeAmount
 
 class MagicItem {
@@ -1176,7 +1176,7 @@ public:
     virtual void d106();
     virtual int Mode();
     char pad[0x98 - 8];
-    Entry** entries;
+    EffectItem** listOfEffects_pBuffer;
     char pad2[0x8];
     uint32_t listOfEffects_iSize;
     char pad3[0xb8 - 0xac];
@@ -1190,20 +1190,20 @@ EffectSetting* MagicItem::MagicItem_GetAVEffect()
 {
     if (!pAVEffectSetting)
     {
-        Entry* pavEffect = 0;
+        EffectItem* pavEffect = 0;
         int bestAmount = 0x80000000;
         bool mode2 = Mode() == 2;
         for (uint32_t i = 0; i < listOfEffects_iSize; ++i)
         {
-            int amount = (int)EffectItem_GetCost(entries[i], 0);
-            EffectSetting* p = entries[i]->part;
-            if (!(p->flags & 1) && amount > bestAmount && (!mode2 || p->extra != 0))
+            int amount = (int)EffectItem_GetCost(listOfEffects_pBuffer[i], 0);
+            EffectSetting* p = listOfEffects_pBuffer[i]->pEffectSetting;
+            if (!(p->flags & 1) && amount > bestAmount && (!mode2 || p->data_pProjectileBase != 0))
             {
-                pavEffect = entries[i];
+                pavEffect = listOfEffects_pBuffer[i];
                 bestAmount = amount;
             }
         }
-        pAVEffectSetting = pavEffect ? pavEffect->part : 0;
+        pAVEffectSetting = pavEffect ? pavEffect->pEffectSetting : 0;
     }
     return pAVEffectSetting;
 }
@@ -1257,9 +1257,9 @@ struct PreloadModelsVisitor {
     void* pQueued;                   // 0x08
 };
 
-struct QueuedResourceCollection {
+struct BSAutoQueuedResourceCollection {
     const unsigned char* vftable;    // 0x00
-    QueuedFile* pCollection;         // 0x08
+    QueuedFile* spCollection;         // 0x08
     void* pParent;                   // 0x10
     int ePriority;                   // 0x18
 };
@@ -1268,7 +1268,7 @@ struct MagicItem {
     unsigned char pad[0xc0];
     volatile long uiPreloadCount;    // 0xc0
     unsigned char pad2[4];           // 0xc4
-    QueuedFile* pPreloadedItem;      // 0xc8
+    QueuedFile* spPreloadedItem;      // 0xc8
 
     void Preload();  // src: PC_PDB_2019 0x140078140
 };
@@ -1278,7 +1278,7 @@ void MagicItem::Preload()
 {
     PreloadCountVisitor counter;
     PreloadModelsVisitor visitor;
-    QueuedResourceCollection queued;
+    BSAutoQueuedResourceCollection queued;
 
     counter.vftable = PreloadCountVisitor_vftable;
     counter.uiCount = 0;
@@ -1287,7 +1287,7 @@ void MagicItem::Preload()
     if (counter.uiCount != 0)
     {
         _InterlockedIncrement(&this->uiPreloadCount);
-        if (this->pPreloadedItem == nullptr)
+        if (this->spPreloadedItem == nullptr)
         {
             AllocationTagScope scope(0x57);
 
@@ -1302,18 +1302,18 @@ void MagicItem::Preload()
             else
                 queuedFile = nullptr;
 
-            queued.pCollection = queuedFile;
+            queued.spCollection = queuedFile;
             queued.vftable = BSAutoQueuedResourceCollection_vftable_AnimationSystemUtils;
             if (queuedFile != nullptr)
                 _InterlockedIncrement(&queuedFile->iRefCount);
 
-            QueuedFile* previous = this->pPreloadedItem;
+            QueuedFile* previous = this->spPreloadedItem;
             queued.pParent = nullptr;
             queued.ePriority = queuedFile->priority;
             if (queuedFile != previous)
             {
                 _InterlockedIncrement(&queuedFile->iRefCount);
-                this->pPreloadedItem = queuedFile;
+                this->spPreloadedItem = queuedFile;
                 if (previous != nullptr)
                 {
                     long remaining = _InterlockedDecrement(&previous->iRefCount);
@@ -1327,10 +1327,10 @@ void MagicItem::Preload()
             MagicItem_ForAllPreloadables(this, &visitor);
 
             queued.vftable = BSAutoQueuedResourceCollection_vftable_AnimationSystemUtils;
-            if (queued.pCollection != nullptr)
+            if (queued.spCollection != nullptr)
             {
-                QueuedFile_QueueMe(queued.pCollection);
-                QueuedFile* released = queued.pCollection;
+                QueuedFile_QueueMe(queued.spCollection);
+                QueuedFile* released = queued.spCollection;
                 if (released != nullptr)
                 {
                     long remaining = _InterlockedDecrement(&released->iRefCount);
@@ -1466,9 +1466,9 @@ struct EffectSetting {
   BGSArtObject *visual() const { return hitVisuals ? hitVisuals->art : hitArt; }
 };
 struct EffectItem {
-  float magnitude;
-  int area, duration;
-  EffectSetting *setting;
+  float data_fMagnitude;
+  int data_iArea, data_iDuration;
+  EffectSetting *pEffectSetting;
 };
 struct MagicItem;
 struct MagicMethods {
@@ -1480,9 +1480,9 @@ struct MagicMethods {
 struct MagicItem {
   MagicMethods *methods;
   char formData[0x90];
-  EffectItem **effects;
+  EffectItem **listOfEffects_pBuffer;
   size_t capacity;
-  unsigned count;
+  unsigned listOfEffects_iSize;
 };
 struct PreloadableVisitor {
   virtual void VisitModel(TESModel *) = 0;
@@ -1520,8 +1520,8 @@ void MagicItem_ForAllPreloadables(MagicItem *magic, PreloadableVisitor *arVisito
     }
   }
   if (!restricted)
-    for (unsigned i = 0; i < magic->count; ++i) {
-      EffectSetting *e = magic->effects[i]->setting;
+    for (unsigned i = 0; i < magic->listOfEffects_iSize; ++i) {
+      EffectSetting *e = magic->listOfEffects_pBuffer[i]->pEffectSetting;
       if (EffectArchetypes_GetAssociatedFormType(e->archetype)) {
         AssociatedForm *form = e->associatedForm;
         if (form && e->usesAssociatedModel() && form->type == 0x2b &&
@@ -1569,7 +1569,7 @@ struct MagicItem {  // src: reasoned
     uint64_t unk80;
     uint64_t pKeywordsA;
     uint64_t unk90;
-    ItemArray items;
+    ItemArray listOfEffects;
     uint32_t iHostileCount;
     uint32_t unkB4;
     uint64_t pAVEffectSetting;
@@ -1584,10 +1584,10 @@ void MagicItem::MagicItem_AddEffect(EffectItem* apEffect) {
     if (EffectItem_IsUsageMonitorEffect(apEffect) && MagicItem_GetUsageMonitorEffect(this) != nullptr) {
         return;
     }
-    if (items.base.size >= 0xff) {
+    if (listOfEffects.base.size >= 0xff) {
         return;
     }
-    ItemArray* arr = &items;
+    ItemArray* arr = &listOfEffects;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&arr->alloc);
     uint32_t idx = BSTArrayBase_AddUninitialized(&arr->base, &functor, arr->alloc.capacity, sizeof(void*));
     if (idx != static_cast<uint32_t>(-1)) {
@@ -1624,10 +1624,10 @@ class EffectSetting;
 // One effect of a magic item: magnitude, area, duration and the base effect.  src: RTTI (class name)
 struct EffectItem
 {
-    float magnitude;               // 00
-    uint32_t area;                 // 04
-    uint32_t duration;             // 08
-    EffectSetting* effectSetting;  // 10
+    float data_fMagnitude;               // 00
+    uint32_t data_iArea;                 // 04
+    uint32_t data_iDuration;             // 08
+    EffectSetting* pEffectSetting;  // 10
 };
 
 // Return value of the traversal functors: stop or go on with the next effect.
@@ -1673,10 +1673,10 @@ public:
 class FindEqualsFunctor : public MagicItemFindFunctor
 {
 public:
-    FindEqualsFunctor(EffectItem* effect) : effect(effect) {}
+    FindEqualsFunctor(EffectItem* effect) : pLookFor(effect) {}
     virtual bool IsMatch(EffectItem* item);
 
-    EffectItem* effect;  // 18
+    EffectItem* pLookFor;  // 18
 };
 
 // Base effect (src: RTTI). The flag tested here is bit 24 of the flags word at +0x70 (byte +0x73, bit 0).
@@ -1696,7 +1696,7 @@ public:
 // src: reasoned name. Returns whether the effect item is in this item's effect list (BSTArray<EffectItem*> at +0x98) searched with FindEqualsFunctor
 bool MagicItem::HasEffectItem(EffectItem* apEffect)
 {
-    if (apEffect->effectSetting->IsFlagSet())
+    if (apEffect->pEffectSetting->IsFlagSet())
         return false;
 
     FindEqualsFunctor findEffect(apEffect);
@@ -1721,15 +1721,15 @@ struct EffectSetting {
     uint8_t flags;
 };
 
-struct Entry {
+struct EffectItem {
     char unk00[0x10];
-    EffectSetting* obj;
+    EffectSetting* pEffectSetting;
 };
 
 class MagicItem {
 public:
     char unk00[0x98];
-    Entry** listOfEffects_pBuffer;
+    EffectItem** listOfEffects_pBuffer;
     char unkA0[8];
     uint32_t listOfEffects_iSize;
 
@@ -1741,9 +1741,9 @@ bool MagicItem::MagicItem_HasEffect_EffectSetting(const EffectSetting* apSetting
     bool found = false;
     uint32_t n = listOfEffects_iSize;
     for (uint32_t i = 0; i < n && !found; ++i) {
-        Entry* e = listOfEffects_pBuffer[i];
+        EffectItem* e = listOfEffects_pBuffer[i];
         if (e) {
-            EffectSetting* o = e->obj;
+            EffectSetting* o = e->pEffectSetting;
             if (o == apSetting && !(o->flags & 1))
                 found = true;
         }
@@ -2346,7 +2346,7 @@ class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 public:
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
 
-    BGSKeyword** pKeywords;      // 10
+    BGSKeyword** pKeywordsA;      // 10
     unsigned int uiNumKeywords;  // 18
 };
 
@@ -2407,30 +2407,30 @@ void MagicItem::Traverse()
 // @f4 0x1400793d0  shared/magic/MagicItem.cpp:828
 namespace ns_MagicItem_CheckItemCost {
 // The shared state the candidate points at.  src: reasoned name
-struct CombatThing
+struct EffectSetting
 {
     uint8_t m_auGap00[0x73];
     uint8_t m_ucFlags;   // +0x73
     uint8_t m_auGap74[0x80];
-    int32_t m_iFieldF4;  // +0xf4
+    int32_t data_eDelivery;  // +0xf4
 };
 
 // A pathing candidate.  src: reasoned name
-struct CombatCandidate
+struct EffectItem
 {
     uint8_t m_auGap00[0x10];
-    CombatThing* m_pThing;  // +0x10
+    EffectSetting* pEffectSetting;  // +0x10
 };
 
-extern "C" float EffectItem_GetCost(CombatCandidate* self, int32_t aMode);
-extern "C" int32_t EffectItem_GetArea(CombatCandidate* self);
+extern "C" float EffectItem_GetCost(EffectItem* self, int32_t aMode);
+extern "C" int32_t EffectItem_GetArea(EffectItem* self);
 
 // Offers the candidate when it beats the current best and matches the mode.
 // src: reasoned name
-void SelectCandidate(CombatCandidate* apItem, int32_t aeDelivery, bool abAreaOnly, CombatCandidate** arpCostliestItem, int32_t* ariMaxCost)
+void SelectCandidate(EffectItem* apItem, int32_t aeDelivery, bool abAreaOnly, EffectItem** arpCostliestItem, int32_t* ariMaxCost)
 {
     int32_t ithisCost = (int32_t)EffectItem_GetCost(apItem, 0);
-    if ((apItem->m_pThing->m_ucFlags & 1) == 0)
+    if ((apItem->pEffectSetting->m_ucFlags & 1) == 0)
     {
         if (ithisCost > *ariMaxCost)
         {
@@ -2441,7 +2441,7 @@ void SelectCandidate(CombatCandidate* apItem, int32_t aeDelivery, bool abAreaOnl
             }
             if (aeDelivery != MagicSystem::DELIVERY_COUNT)
             {
-                int32_t mode = apItem->m_pThing ? apItem->m_pThing->m_iFieldF4 : 5;
+                int32_t mode = apItem->pEffectSetting ? apItem->pEffectSetting->data_eDelivery : 5;
                 if (mode != aeDelivery)
                     return;
             }
@@ -2772,14 +2772,14 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_3917b636(Group* se
 // @f4 0x140079b10  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_4b841932 {
 // src: reasoned from the reference count and queued load state.
-struct ModelResource {
+struct BSResource_Entry {
     const void* vtable;
-    uint32_t referenceCount;
-    volatile uint32_t state;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 
     bool IsQueued() const
     {
-        return IsQueued(state);
+        return IsQueued(Ctrl);
     }
 
     static bool IsQueued(uint32_t state)
@@ -2800,7 +2800,7 @@ struct BSQueuedResourceCollectionBase {
 // src: PC_PDB_2019 0x1402e5f40
 struct BSQueuedResourceCollection : BSQueuedResourceCollectionBase {
     struct HandleEntry {
-        ModelResource* resource;
+        BSResource_Entry* resource;
         uint64_t key;
         uint32_t next;
         uint32_t generation;
@@ -2880,28 +2880,28 @@ private:
 struct LoadArguments : CArgs {
     LoadArguments() : CArgs(NULL, true, false, true, false, true) {}
 
-    BSFixedString name;
+    BSFixedString NameText;
 };
 
-struct ModelLoadQueue;
+struct BSResource_EntryDBBase;
 
-extern "C" ModelResource* BSResource_Streamer_PopMatchingEntry_NiNode(void* streamer, const ModelResource* resource, LoadArguments& args);
-extern "C" bool BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(ModelLoadQueue* database, ModelResource* resource, const LoadArguments& args,
+extern "C" BSResource_Entry* BSResource_Streamer_PopMatchingEntry_NiNode(void* streamer, const BSResource_Entry* resource, LoadArguments& args);
+extern "C" bool BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(BSResource_EntryDBBase* database, BSResource_Entry* resource, const LoadArguments& args,
                             bool background);
 
 // src: reasoned from the database and streamer calls.
-struct ModelLoadQueue {
-    __forceinline uint32_t LoadIfQueued(ModelResource* resource)
+struct BSResource_EntryDBBase {
+    __forceinline uint32_t LoadIfQueued(BSResource_Entry* resource)
     {
-        const uint32_t state = resource->state;
-        if (ModelResource::IsQueued(state)) {
+        const uint32_t state = resource->Ctrl;
+        if (BSResource_Entry::IsQueued(state)) {
             {
                 LoadArguments args;
                 if (BSResource_Streamer_PopMatchingEntry_NiNode(&streamer, resource, args)) {
                     BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(this, resource, args, false);
                 }
             }
-            return resource->state;
+            return resource->Ctrl;
         }
         return state;
     }
@@ -2913,7 +2913,7 @@ struct ModelLoadQueue {
 // src: reasoned from the database and streamer calls.
 struct ModelDatabase {
     std::aligned_storage<0x100, 8>::type registry;
-    ModelLoadQueue entryDatabase;
+    BSResource_EntryDBBase entryDatabase;
 };
 
 extern "C" ModelDatabase* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -2924,7 +2924,7 @@ uint32_t BSQueuedResourceCollection::ProcessBusyHandles()
     uint32_t index = BusyList;
     if (index != UINT32_MAX) {
         do {
-            ModelResource* resource = HandlesA.Entries()[index].resource;
+            BSResource_Entry* resource = HandlesA.Entries()[index].resource;
             if (resource && resource->IsQueued()) {
                 resource = HandlesA.Entries()[index].resource;
                 ModelDatabase* database = BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -3220,7 +3220,7 @@ struct QueuedFileMember60
 {
 	void* m_unk00;
 	void* m_unk08;
-	void* m_unk10;
+	void* pNext;
 	void* m_unk18;
 	void* m_unk20;
 };
@@ -3251,12 +3251,12 @@ void BSResource_IEntryDB_PostFlushNotify_dtor(QueuedFileMember60* a_member);
 struct QueuedFileParts
 {
 	QueuedFileMember60 m_member60;   // 00
-	QueuedFileMember88 m_member88;   // 28
+	QueuedFileMember88 HandlesA_ExtendedBuffer;   // 28
 	QueuedFileMemberC0 m_memberC0;   // 60
 
 	void Teardown()
 	{
-		BSTArray_Clear_BSModelDB_48(&m_member88, true);
+		BSTArray_Clear_BSModelDB_48(&HandlesA_ExtendedBuffer, true);
 		BSTArrayBase_dtor(&m_memberC0);
 		BSResource_IEntryDB_PostFlushNotify_dtor(&m_member60);
 	}
@@ -3341,13 +3341,13 @@ namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_2 {
 class BSFixedString {
 public:
     ~BSFixedString();
-    const char* data;
+    const char* pData;
 };
 
 struct ResourceEntryBucket {
-    uint32_t lock;
-    void* head;
-    void** tail;
+    uint32_t Lock;
+    void* pHead;
+    void** ppTail;
 };
 
 struct ResourceEntryDB;
@@ -3370,17 +3370,17 @@ struct ResourceEntryDB {
     }
 };
 
-struct ResourceEntryHandle {
-    void* entry;
-    BSFixedString name;
+struct BSQueuedResourceCollection_HandleEntry {
+    void* Handle;
+    BSFixedString Name;
 
     void Destroy();
 };
 
 // Destroys the fixed string key and releases the resource entry into the delayed-release ring buffer.  // src: reasoned
-void ResourceEntryHandle::Destroy() {
-    name.~BSFixedString();
-    void* resource = entry;
+void BSQueuedResourceCollection_HandleEntry::Destroy() {
+    Name.~BSFixedString();
+    void* resource = Handle;
     if (resource) {
         ResourceEntryDB* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(resource)) {
@@ -3398,13 +3398,13 @@ public:
     virtual ~CountedObject();
 
     uint8_t pad08[0x28];
-    long refCount;  // 0x30
+    long iRefCount;  // 0x30
 };
 
 // Counted pointer: assignment takes the new reference before dropping the old one.
 struct CountedPointer
 {
-    CountedObject* pointer;
+    CountedObject* pPtr;
 
     CountedPointer* BSTSmartPointer_operator_assign_QueuedFile(CountedObject* object);
 };
@@ -3412,13 +3412,13 @@ struct CountedPointer
 // Points at object, adjusting both reference counts; returns this.
 CountedPointer* CountedPointer::BSTSmartPointer_operator_assign_QueuedFile(CountedObject* object)
 {
-    CountedObject* old = pointer;
+    CountedObject* old = pPtr;
     if (object != old)
     {
         if (object)
-            _InterlockedIncrement(&object->refCount);
-        pointer = object;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
+            _InterlockedIncrement(&object->iRefCount);
+        pPtr = object;
+        if (old && _InterlockedDecrement(&old->iRefCount) == 0)
             delete old;
     }
     return this;
@@ -3429,25 +3429,25 @@ struct RefObject
 {
     virtual ~RefObject();
     uint8_t unknown008[0x28];
-    long refCount;
+    long iRefCount;
 };
 
 struct RefPointerSlot
 {
-    RefObject* pointer;
+    RefObject* pPtr;
 };
 
 RefPointerSlot* BSTSmartPointer_operator_assign_AnimationSystemUtils(RefPointerSlot* self, RefObject* next)
 {
-    RefObject* previous = self->pointer;
+    RefObject* previous = self->pPtr;
     if (next != previous)
     {
         if (next != NULL)
-            _InterlockedIncrement(&next->refCount);
-        self->pointer = next;
+            _InterlockedIncrement(&next->iRefCount);
+        self->pPtr = next;
         if (previous != NULL)
         {
-            if (_InterlockedDecrement(&previous->refCount) == 0)
+            if (_InterlockedDecrement(&previous->iRefCount) == 0)
                 delete previous;
         }
     }
@@ -3479,7 +3479,7 @@ public:
 
 	long DecRefCount()
 	{
-		long count = _InterlockedDecrement(&m_refCount);
+		long count = _InterlockedDecrement(&iRefCount);
 		if (count == 0) {
 			DeletingDestructor(1);
 		}
@@ -3491,7 +3491,7 @@ public:
 	void*         pRight;       // 18
 	void*         ppRoot;       // 20
 	void*         uiParentAndBlack;       // 28
-	volatile long m_refCount;  // 30
+	volatile long iRefCount;  // 30
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -3525,7 +3525,7 @@ NiPointer<IOTask>& LazyObjectOwnereb500::BSAutoQueuedResourceCollection_operator
 		IOTask* old = m_object.m_object;
 		if (object != old) {
 			if (object) {
-				_InterlockedIncrement(&object->m_refCount);
+				_InterlockedIncrement(&object->iRefCount);
 			}
 			m_object.m_object = object;
 			if (old) {
@@ -3678,8 +3678,8 @@ struct PostFlushNotify {
 };
 
 // src: PC_PDB_2019 HandlesA
-struct HandleArray {
-    ~HandleArray() throw() {
+struct BSTArray {
+    ~BSTArray() throw() {
         BSTArray_Clear_BSModelDB_48(this, true);
         BSTArrayBase_dtor(&count);
     }
@@ -3696,8 +3696,8 @@ struct HandleArray {
 // // src: PC_PDB_2019 0x14007a890
 struct QueuedCollection : QueuedFile, PostFlushNotify {
     __forceinline ~QueuedCollection() throw() {}
-    HandleArray handles;
-    uint32_t busyList;
+    BSTArray HandlesA;
+    uint32_t BusyList;
 };
 
 static inline void HeapFree(void* block) {
@@ -4176,19 +4176,19 @@ void BSQueuedResourceCollection_DoClearHandles_BSModelDB_2(void* apArg1)
 
 // @f4 0x14007b180  bsmain/BSQueuedResourceCollection.h:260
 namespace ns_BSQueuedResourceCollection_DoForceLoad_BSModelDB_2 {
-struct Object
+struct BSQueuedResourceCollection
 {
     uint8_t unknown000[0x78];
-    uint32_t unknown078;
+    uint32_t uiBusyCount;
 };
 
-void BSQueuedResourceCollection_ProcessBusyHandles_lambda_4b841932(Object* object, void* result);
+void BSQueuedResourceCollection_ProcessBusyHandles_lambda_4b841932(BSQueuedResourceCollection* object, void* result);
 
-void BSQueuedResourceCollection_DoForceLoad_BSModelDB_2(Object* object)
+void BSQueuedResourceCollection_DoForceLoad_BSModelDB_2(BSQueuedResourceCollection* object)
 {
     uint64_t result;
     BSQueuedResourceCollection_ProcessBusyHandles_lambda_4b841932(object, &result);
-    object->unknown078 = 0;
+    object->uiBusyCount = 0;
 }
 }   // namespace ns_BSQueuedResourceCollection_DoForceLoad_BSModelDB_2
 
@@ -4223,22 +4223,22 @@ struct UnkSlotArray
 struct UnkSlotList
 {
     unsigned long long unk00;
-    unsigned long long unk08;
-    unsigned long long unk10;
-    unsigned long long unk18;
-    unsigned long long unk20;
-    unsigned long long unk28;
+    unsigned long long iKey;
+    unsigned long long pLeft;
+    unsigned long long pRight;
+    unsigned long long ppRoot;
+    unsigned long long uiParentAndBlack;
     unsigned long long unk30;
     unsigned long long unk38;
     unsigned long long unk40;
-    unsigned long long unk48;
-    unsigned long long unk50;
+    unsigned long long spParent;
+    unsigned long long pChildren;
     unsigned long long unk58;
     unsigned long long unk60;
     unsigned long long unk68;
-    unsigned long long unk70;
-    int count;                // 0x78
-    unsigned int unk7C;
+    unsigned long long pNext;
+    int uiBusyCount;                // 0x78
+    unsigned int ePreviousPriority;
     unsigned long long unk80;
     UnkSlotArray slots;       // 0x88
     unsigned long long unk98;
@@ -4247,14 +4247,14 @@ struct UnkSlotList
     unsigned long long unkB0;
     unsigned long long unkB8;
     unsigned long long unkC0;
-    unsigned int head;        // 0xC8
+    unsigned int BusyList;        // 0xC8
 };
 
 // Unlinks every slot whose target is missing or not in state 1 or 2; returns the remaining count.
 int BSQueuedResourceCollection_DoGetBusyHandleCount_BSModelDB_2(UnkSlotList* list)
 {
-    unsigned int* link = &list->head;
-    for (unsigned int index = list->head; index != 0xFFFFFFFF; index = *link)
+    unsigned int* link = &list->BusyList;
+    for (unsigned int index = list->BusyList; index != 0xFFFFFFFF; index = *link)
     {
         UnkTarget* target = list->slots.Slots()[index].target;
         if (target)
@@ -4267,9 +4267,9 @@ int BSQueuedResourceCollection_DoGetBusyHandleCount_BSModelDB_2(UnkSlotList* lis
             }
         }
         *link = list->slots.Slots()[index].next;
-        --list->count;
+        --list->uiBusyCount;
     }
-    return list->count;
+    return list->uiBusyCount;
 }
 
 // @f4 0x14007b240  bsmain/BSQueuedResourceCollection.h:213
@@ -4372,10 +4372,10 @@ uint32_t MagicItem_GetCostOverride(VirtualObject* object)
 // @f4 0x14007b3e0  shared/magic/EffectSetting.h:246
 namespace ns_EffectSetting_IsSummonCreatureEffect {
 extern "C" uint32_t EffectArchetypes_GetAssociatedFormType(uint32_t id);
-    struct EffectSetting { char pad[0xd0]; uint32_t f0d0;
+    struct EffectSetting { char pad[0xd0]; uint32_t data_eArchetype;
     bool IsSummonCreatureEffect();
 };
-bool EffectSetting::IsSummonCreatureEffect() { return EffectArchetypes_GetAssociatedFormType(f0d0) == NPC__ID; }
+bool EffectSetting::IsSummonCreatureEffect() { return EffectArchetypes_GetAssociatedFormType(data_eArchetype) == NPC__ID; }
 }   // namespace ns_EffectSetting_IsSummonCreatureEffect
 
 // @f4 0x14007b400  shared/magic/MagicItem.cpp:610
@@ -4415,9 +4415,9 @@ false_ret:
 // @f4 0x14007b440  shared/magic/MagicItemFindKeywordFunctor.h:38
 namespace ns_MagicItemFindKeywordFunctor_MatchCondition {
 class EffectSetting;
-struct Effect {
+struct EffectItem {
     EffectItemData data;
-    EffectSetting* baseEffect;
+    EffectSetting* pEffectSetting;
 };
 class BGSKeywordForm {
 public:
@@ -4428,15 +4428,15 @@ class MagicItemFindKeywordFunctor {
 public:
     virtual ~MagicItemFindKeywordFunctor();
     virtual void ReservedSlot1();
-    virtual bool Matches(const Effect* effect) const;
+    virtual bool Matches(const EffectItem* effect) const;
 };
 
 // src: RTTI for MagicItemFindKeywordFunctor; checks the base effect for the requested keyword.
-bool MagicItemFindKeywordFunctor::Matches(const Effect* apItem) const
+bool MagicItemFindKeywordFunctor::Matches(const EffectItem* apItem) const
 {
     if (apItem) {
         const BGSKeyword* keyword = *reinterpret_cast<BGSKeyword* const*>(reinterpret_cast<const uint8_t*>(this) + 0x18);
-        const BGSKeywordForm* keywords = reinterpret_cast<const BGSKeywordForm*>(reinterpret_cast<const uint8_t*>(apItem->baseEffect) + 0x48);
+        const BGSKeywordForm* keywords = reinterpret_cast<const BGSKeywordForm*>(reinterpret_cast<const uint8_t*>(apItem->pEffectSetting) + 0x48);
         if (keywords->HasKeyword(keyword, 0))
             return true;
     }
@@ -4535,12 +4535,12 @@ int Data::QCostOverride()
 // @f4 0x14007b510  shared/magic/MagicItem.cpp:859
 struct UnkObject {
     uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+    uint64_t result;
+    void* pCostliestItem;
 };
 
 void* GetCostliestEffectFunctor_QCostliestItem(UnkObject* self) {
-    return self->unk10;
+    return self->pCostliestItem;
 }
 
 // @f4 0x14007b520  shared/magic/MagicItem.cpp:288
@@ -4656,13 +4656,13 @@ struct QueuedFile
 	IOTask* pRight;
 	void* ppRoot;
 	void* uiParentAndBlack;
-	volatile long m_refCount;
+	volatile long iRefCount;
 };
 
 // Drops one reference to the object and destroys it when that was the last one.
 void BSTSmartPointerGamebryoRefCount_QueuedFile_Release(QueuedFile* apPtr)
 {
-	if (apPtr && _InterlockedDecrement(&apPtr->m_refCount) == 0)
+	if (apPtr && _InterlockedDecrement(&apPtr->iRefCount) == 0)
 		delete apPtr;
 }
 }   // namespace ns_BSTSmartPointerGamebryoRefCount_QueuedFile_Release
@@ -4670,13 +4670,13 @@ void BSTSmartPointerGamebryoRefCount_QueuedFile_Release(QueuedFile* apPtr)
 // @f4 0x14007b5b0  bssystem/BSTSmartPointer.h:468
 struct B5Obj {
     int unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C;
-    int refcount;
+    int iRefCount;
     virtual void release(int arg);
 };
 
 void BSTSmartPointerGamebryoRefCount_Release(B5Obj* self)
 {
-    if (self && _InterlockedDecrement((long*)&self->refcount) == 0)
+    if (self && _InterlockedDecrement((long*)&self->iRefCount) == 0)
         self->release(1);
 }
 
@@ -4722,10 +4722,10 @@ struct Manager;
 struct HandledObject;
 
 // The options passed with a request: two 32-bit values and a byte of switches.
-struct RequestOptions
+struct BSModelDB_DBTraits_ArgsType
 {
-	int m_value0;
-	int m_value1;
+	int eLODFadeMult;
+	int uiLoadLevel;
 	unsigned char m_switch0 : 1;
 	unsigned char m_switch1 : 1;
 	unsigned char m_switch2 : 1;
@@ -4737,7 +4737,7 @@ struct RequestOptions
 };
 
 Manager** BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(ManagerSource* a_source);
-void TESModelDB_TESQueuedHandles_AddRequest(Manager* a_manager, HandledObject* a_object, RequestOptions* a_options);
+void TESModelDB_TESQueuedHandles_AddRequest(Manager* a_manager, HandledObject* a_object, BSModelDB_DBTraits_ArgsType* a_options);
 
 // Hands an object to the manager reached through the owner's source, with fixed options.
 struct PreloadModelsVisitor
@@ -4752,9 +4752,9 @@ void PreloadModelsVisitor::PreloadModelsVisitor_VisitModel(HandledObject* apMode
 {
 	if (apModel)
 	{
-		RequestOptions options;
-		options.m_value0 = 0;
-		options.m_value1 = 0;
+		BSModelDB_DBTraits_ArgsType options;
+		options.eLODFadeMult = 0;
+		options.uiLoadLevel = 0;
 		options.m_switch0 = 1;
 		options.m_switch1 = 0;
 		options.m_switch2 = 1;
@@ -4785,13 +4785,13 @@ void PreloadCountVisitor::VisitWeapon()
 
 // @f4 0x14007b6f0  shared/magic/MagicItem.cpp:316
 namespace ns_PreloadModelsVisitor_VisitWeapon {
-struct PreloadModelOptions {
-  explicit PreloadModelOptions(uint32_t id)
-      : formId(id), priority(0), requestModel(true), background(false),
+struct BSModelDB_DBTraits_ArgsType {
+  explicit BSModelDB_DBTraits_ArgsType(uint32_t id)
+      : eLODFadeMult(id), uiLoadLevel(0), requestModel(true), background(false),
         requestTextures(true), retainModel(true), immediate(false),
         allowQueue(true) {}
-  uint32_t formId;
-  uint32_t priority;
+  uint32_t eLODFadeMult;
+  uint32_t uiLoadLevel;
   bool requestModel : 1;
   bool background : 1;
   bool requestTextures : 1;
@@ -4801,18 +4801,18 @@ struct PreloadModelOptions {
 };
 struct ModelPreloadVisitor {
   void **vtable;
-  void *loader;
+  void *pQueued;
 };
 extern uint32_t TES_GetLODMult(void *form);
 extern void **BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(void *loader);
 extern uint32_t TESModelDB_TESQueuedHandles_AddRequest(void *loader, void *model,
-                              const PreloadModelOptions *options);
+                              const BSModelDB_DBTraits_ArgsType *options);
 
 // src: RTTI PreloadModelsVisitor; reasoned model preload request construction.
 uint32_t PreloadVisitedModel(ModelPreloadVisitor *visitor, void *apWeapon) {
   void *model = apWeapon ? static_cast<uint8_t *>(apWeapon) + 0x78 : 0;
-  PreloadModelOptions options(TES_GetLODMult(apWeapon));
-  void **loader = BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(visitor->loader);
+  BSModelDB_DBTraits_ArgsType options(TES_GetLODMult(apWeapon));
+  void **loader = BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(visitor->pQueued);
   return TESModelDB_TESQueuedHandles_AddRequest(*loader, model, &options);
 }
 }   // namespace ns_PreloadModelsVisitor_VisitWeapon

@@ -148,8 +148,8 @@ extern BSTimer appTimer;
 struct VATS
 {
     uint8_t padding[0x84];
-    float magicTimeSlowdown;
-    float magicPlayerSlowdown;
+    float fMagicTimeSlowdown;
+    float fPlayerMagicTimeSlowdown;
 
     void SetMagicTimeSlowdown(float afTimeMult, float afPlayerMult);
 };
@@ -161,21 +161,21 @@ void VATS::SetMagicTimeSlowdown(float afTimeMult, float afPlayerMult)
     if (afTimeMult > 0.0f)
     {
         appTimer.SetGlobalTimeMultiplier(afTimeMult, false);
-        magicTimeSlowdown = afTimeMult;
-        magicPlayerSlowdown = afPlayerMult;
+        fMagicTimeSlowdown = afTimeMult;
+        fPlayerMagicTimeSlowdown = afPlayerMult;
         return;
     }
 
-    if (magicTimeSlowdown > 0.0f)
+    if (fMagicTimeSlowdown > 0.0f)
     {
         appTimer.SetGlobalTimeMultiplier(1.0f, false);
-        magicTimeSlowdown = afTimeMult;
-        magicPlayerSlowdown = afPlayerMult;
+        fMagicTimeSlowdown = afTimeMult;
+        fPlayerMagicTimeSlowdown = afPlayerMult;
         return;
     }
 
-    magicTimeSlowdown = afTimeMult;
-    magicPlayerSlowdown = afPlayerMult;
+    fMagicTimeSlowdown = afTimeMult;
+    fPlayerMagicTimeSlowdown = afPlayerMult;
 }
 }   // namespace ns_VATS_SetMagicTimeSlowdown
 
@@ -543,9 +543,9 @@ struct CommandPtr {
   VATSCommand *operator->() const { return ptr; }
 };
 struct TESDeathEvent {
-  TESObjectREFR *actorDying;
-  Actor *actorKiller;
-  bool dead;
+  TESObjectREFR *hActorDying;
+  Actor *hActorKiller;
+  bool bDead;
 };
 enum BSEventNotifyControl { Continue };
 template <class T> class BSTEventSink {
@@ -578,7 +578,7 @@ BSEventNotifyControl
 VATS::ProcessEvent(const TESDeathEvent &arEvent,
                    BSTEventSource<TESDeathEvent> *) throw() {
   CommandPtr command;
-  if (!arEvent.dead) {
+  if (!arEvent.bDead) {
     bool current;
     {
       BSAutoLock<BSSpinLock> lock(kSpinLock);
@@ -592,8 +592,8 @@ VATS::ProcessEvent(const TESDeathEvent &arEvent,
     if (current) {
       NiPointer<TESObjectREFR> sptarget;
       RefrHandles::GetSmartPointer(command->hTarget, sptarget);
-      if (sptarget && sptarget == arEvent.actorDying &&
-          arEvent.actorKiller == spVATSAttacker) {
+      if (sptarget && sptarget == arEvent.hActorDying &&
+          arEvent.hActorKiller == spVATSAttacker) {
         if (command->bStranger)
           PlayMenuSound("MUSMysteriousStrangerB");
         if (spVATSAttacker == TESObjectREFR_pPlayerRefr && command->bSyncedAnim &&
@@ -666,7 +666,7 @@ public:
 class TESRace {
 public:
   char raceData[0x1ac];
-  unsigned eSize;
+  unsigned Data_eRaceSize;
 };
 class Actor : public TESObjectREFR {
 public:
@@ -706,8 +706,8 @@ bool VATS::DoVATSRangedKillCamera(Actor *apAttacker, Actor *apTarget,
   if (distance < fVATSRangedLongDistance_uValue_str && !Actor_ShouldAttackKillActor(apTarget, apAttacker) &&
       Actor_GetLevel(apAttacker) >= Actor_GetLevel(apTarget) &&
       Healthy(apAttacker, fVATSRangedLowHealthPercent_uValue_str) &&
-      !(apTarget->pRace && apTarget->pRace->eSize >= bhkCharacterController::CS_SIZING &&
-        apTarget->pRace->eSize <= 3) &&
+      !(apTarget->pRace && apTarget->pRace->Data_eRaceSize >= bhkCharacterController::CS_SIZING &&
+        apTarget->pRace->Data_eRaceSize <= 3) &&
       !BGSLocation_IsBoss(*apTarget)) {
     int type = apWeapon ? apWeapon->eType : 0;
     bool bpotentialSneakKill = Actor_IsSneaking(apAttacker) && type == 7 &&
@@ -1091,15 +1091,15 @@ struct BSPathingSolution
 {
 	float ComputeTotalPathLength() const;
 	bool FindPointOnPath(float afT, float afLength, bool abFlag, float& arfDistance, NiPoint3A& arPoint, float afScale) const;
-	uint32_t refCount;
+	uint32_t uiRefCount;
 	char unk04[0xA0 - 0x04];
-	uint32_t pointCount;
-	uint32_t GetCount() const { return pointCount; }
+	uint32_t CurrentPathingNodes_iSize;
+	uint32_t GetCount() const { return CurrentPathingNodes_iSize; }
 };
 
-struct CurveHandle
+struct BSTSmartPointer_BSPathingSolution
 {
-	BSPathingSolution* ptr;
+	BSPathingSolution* pPtr;
 };
 
 struct PathSource
@@ -1123,7 +1123,7 @@ extern float VATSUtils_DeferredPathLoc_z;
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
-bool BGSDeferredPathHelper_CheckAndReturnDeferredPath(void* owner, CurveHandle* curve);
+bool BGSDeferredPathHelper_CheckAndReturnDeferredPath(void* owner, BSTSmartPointer_BSPathingSolution* curve);
 void BSPathingSolution_dtor(BSPathingSolution* curve);
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
@@ -1141,8 +1141,8 @@ bool VATSUtils::HandleDeferredPath(float afTimeDelta)
 	float x = NiPoint3_INFINITY_POINT3;
 	float y = NiPoint3_INFINITY_POINT3_y;
 	float z = NiPoint3_INFINITY_POINT3_z;
-	CurveHandle spsolution;
-	spsolution.ptr = 0;
+	BSTSmartPointer_BSPathingSolution spsolution;
+	spsolution.pPtr = 0;
 	if (VATSUtils_DeferredPathHelper_spRequest_pPtr)
 	{
 		x = VATSUtils_DeferredPathHelper_spRequest_pPtr->position.x;
@@ -1154,7 +1154,7 @@ bool VATSUtils::HandleDeferredPath(float afTimeDelta)
 		VATSUtils_bWaitingForPath = true;
 	if (found || !waiting)
 		VATSUtils_bWaitingForPath = false;
-	BSPathingSolution* curve = spsolution.ptr;
+	BSPathingSolution* curve = spsolution.pPtr;
 	if (curve && waiting)
 	{
 		if (VATSUtils_fDesiredWarpRadius != FLT_MAX)
@@ -1164,7 +1164,7 @@ bool VATSUtils::HandleDeferredPath(float afTimeDelta)
 				float funused;
 				NiPoint3A newPos;
 
-				if (spsolution.ptr->FindPointOnPath((float)(spsolution.ptr->GetCount() - 1), VATSUtils_fDesiredWarpRadius, false, funused, newPos, 1.0f))
+				if (spsolution.pPtr->FindPointOnPath((float)(spsolution.pPtr->GetCount() - 1), VATSUtils_fDesiredWarpRadius, false, funused, newPos, 1.0f))
 
 				{
 					VATSUtils_DeferredPathLoc = newPos.x;
@@ -1180,9 +1180,9 @@ bool VATSUtils::HandleDeferredPath(float afTimeDelta)
 			VATSUtils_DeferredPathLoc_z = z;
 		}
 	}
-	curve = spsolution.ptr;
+	curve = spsolution.pPtr;
 	bool result = !VATSUtils_bWaitingForPath;
-	if (curve && _InterlockedDecrement((long*)&curve->refCount) == 0)
+	if (curve && _InterlockedDecrement((long*)&curve->uiRefCount) == 0)
 	{
 		BSPathingSolution_dtor(curve);
 		if (MemoryManager_Instance_uiinitFence != 2)
@@ -1473,12 +1473,12 @@ struct BSHandleRefObject {
     virtual void DeleteThis();
 
     void DecRefCount() {
-        if (((_InterlockedExchangeAdd(&uiRefCount, -1) - 1) & 0x3ff) == 0) {
+        if (((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1) & 0x3ff) == 0) {
             DeleteThis();
         }
     }
 
-    long uiRefCount;
+    long m_uiRefCount;
 };
 
 class TESObjectREFR {
@@ -1539,11 +1539,11 @@ public:
     uint64_t unk18;
     BSHandleRefObject handleRef;
     uint64_t unk30; uint64_t unk38; uint64_t pAddonsA; uint64_t unk48;
-    uint64_t unk50; uint64_t unk58; uint64_t unk60; uint64_t unk68;
-    uint64_t unk70; uint64_t unk78; uint64_t unk80; uint64_t unk88;
-    uint64_t unk90; uint64_t unk98; uint64_t unka0; uint64_t unka8;
-    uint64_t unkb0; uint64_t unkb8; uint64_t unkc0; uint64_t unkc8;
-    NiPoint3A position;
+    uint64_t unk50; uint64_t unk58; uint64_t mLock; uint64_t pSinksA_pBuffer;
+    uint64_t unk70; uint64_t unk78; uint64_t pPendingRegistersA_pBuffer; uint64_t unk88;
+    uint64_t unk90; uint64_t pPendingUnregistersA_pBuffer; uint64_t unka0; uint64_t unka8;
+    uint64_t unkb0; uint64_t pParentCell; uint64_t unkc0; uint64_t unkc8;
+    NiPoint3A data_Location;
 };
 
 class Projectile : public TESObjectREFR {
@@ -1580,7 +1580,7 @@ struct SmartPtr {
         TESObjectREFR* old = m_pObject;
         if (old != apNew) {
             if (apNew) {
-                _InterlockedIncrement(&apNew->handleRef.uiRefCount);
+                _InterlockedIncrement(&apNew->handleRef.m_uiRefCount);
             }
             m_pObject = apNew;
             if (old) {
@@ -1622,9 +1622,9 @@ public:
     };
 
     uint64_t unk00; uint64_t SourceFiles_pArray; uint64_t unk10; uint64_t unk18;
-    uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38;
-    uint64_t pAddonsA; uint64_t unk48; uint64_t unk50; uint64_t unk58;
-    CAM_ACTION eAction;
+    uint64_t unk20; uint64_t cModel; uint64_t pTexturesA; uint64_t pMaterialsA;
+    uint64_t pAddonsA; uint64_t unk48; uint64_t unk50; uint64_t pFormImageSpaceModifying;
+    CAM_ACTION Data_eCameraAction;
 };
 
 class SpellItem;
@@ -1738,16 +1738,16 @@ void VATSCameraContext::UpdateCurrentCameraAction(
             }
         } else if (!aspFirstProjectile.m_pObject) {
             eCameraAction = BGSCameraShot::kAction_Hit;
-        } else if (aspLastProjectile.m_pObject && (!pCamera || pCamera->eAction == BGSCameraShot::kAction_Hit)) {
+        } else if (aspLastProjectile.m_pObject && (!pCamera || pCamera->Data_eCameraAction == BGSCameraShot::kAction_Hit)) {
             eCameraAction = BGSCameraShot::kAction_Hit;
         } else if (spref.m_pObject) {
             int32_t hitDist1 = iVATSCameraHitDist_uValue_str;
-            float dist1 = (spref.m_pObject->position - aspFirstProjectile.m_pObject->position).Length();
+            float dist1 = (spref.m_pObject->data_Location - aspFirstProjectile.m_pObject->data_Location).Length();
             if (dist1 < static_cast<float>(hitDist1) + spref.m_pObject->GetBoundHalfExtents().y) {
                 eCameraAction = BGSCameraShot::kAction_Hit;
             } else if (aspLastProjectile.m_pObject) {
                 int32_t hitDist2 = iVATSCameraHitDist_uValue_str;
-                float dist2 = (spref.m_pObject->position - aspLastProjectile.m_pObject->position).Length();
+                float dist2 = (spref.m_pObject->data_Location - aspLastProjectile.m_pObject->data_Location).Length();
                 if (dist2 < static_cast<float>(hitDist2) + spref.m_pObject->GetBoundHalfExtents().y) {
                     eCameraAction = BGSCameraShot::kAction_Hit;
                 }

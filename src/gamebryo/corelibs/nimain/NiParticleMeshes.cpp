@@ -306,12 +306,12 @@ public:
     float fAccum2x;           // 0x94
     float fAccum2y;           // 0x98
     float fAccum2z;           // 0x9c
-    int   iAccum3;            // 0xa0
-    int   iAccum4;            // 0xa4
-    int   iAccum5;            // 0xa8
-    float fAccumMagnitude;    // 0xac
+    int   m_kWorld_m_Translate_x;            // 0xa0
+    int   m_kWorld_m_Translate_y;            // 0xa4
+    int   m_kWorld_m_Translate_z;            // 0xa8
+    float m_kWorld_m_fScale;    // 0xac
     void* padTail[0x16];      // 0xb0
-    NiParticleMeshesData* m_spData;  // 0x160
+    NiParticleMeshesData* m_spModelData;  // 0x160
 };
 
 void NiParticleMeshes::UpdateWorldData(NiUpdateData* apData)
@@ -321,7 +321,7 @@ void NiParticleMeshes::UpdateWorldData(NiUpdateData* apData)
     if (!apData)
         return;
 
-    NiParticleMeshesData* pkData = m_spData;
+    NiParticleMeshesData* pkData = m_spModelData;
     pkData->UpdateParticles();
     NiNode* pkParticlesContainer = pkData->m_pRendererData;
 
@@ -343,12 +343,12 @@ void NiParticleMeshes::UpdateWorldData(NiUpdateData* apData)
     pkParticlesContainer->fState2y = f2y;
     pkParticlesContainer->fState2z = f2z;
 
-    pkParticlesContainer->m_kLocal_m_Translate_x = iAccum3;
-    pkParticlesContainer->m_kLocal_m_Translate_y = iAccum4;
-    pkParticlesContainer->m_kLocal_m_Translate_z = iAccum5;
+    pkParticlesContainer->m_kLocal_m_Translate_x = m_kWorld_m_Translate_x;
+    pkParticlesContainer->m_kLocal_m_Translate_y = m_kWorld_m_Translate_y;
+    pkParticlesContainer->m_kLocal_m_Translate_z = m_kWorld_m_Translate_z;
 
     float fMag = _mm_cvtss_f32(
-        _mm_and_ps(_mm_load_ss(&fAccumMagnitude),
+        _mm_and_ps(_mm_load_ss(&m_kWorld_m_fScale),
                    _mm_castsi128_ps(_mm_set1_epi32(0x7fffffff))));
     pkParticlesContainer->m_kLocal_m_fScale = fMag;
     pkParticlesContainer->UpdateDownwardPass(apData, 0);
@@ -445,7 +445,7 @@ struct Arg3;
 struct Object
 {
 	char pad00[0x160];
-	Type1_160* p160;
+	Type1_160* m_spModelData;
 };
 
 struct Type1_160
@@ -507,7 +507,7 @@ public:
 	virtual void V46();
 	virtual unsigned __int64 V47(unsigned __int64, unsigned char, Arg3*);
 	char pad08[0x100];
-	unsigned __int64 u108;
+	unsigned __int64 m_uFlags;
 };
 
 struct Arg3
@@ -520,11 +520,11 @@ void BSGeometry_SetSelectiveUpdateFlags(Object*, unsigned __int64, unsigned char
 void NiParticleMeshes_SetSelectiveUpdateFlags(Object* apThis, unsigned __int64 auiArg1, void*, Arg3* apArg3)
 {
 	BSGeometry_SetSelectiveUpdateFlags(apThis, auiArg1, 1);
-	Type2_90* pkParticlesContainer = apThis->p160->p90;
+	Type2_90* pkParticlesContainer = apThis->m_spModelData->p90;
 	unsigned __int64 r1 = pkParticlesContainer->V47(auiArg1, 1, apArg3);
 	unsigned __int64 v1 = r1;
 	apArg3->u0 = 0;
-	pkParticlesContainer->u108 = pkParticlesContainer->u108 & 0xffffffffffffffef;
+	pkParticlesContainer->m_uFlags = pkParticlesContainer->m_uFlags & 0xffffffffffffffef;
 }
 
 // @f4 0x141bd4500  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:32

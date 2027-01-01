@@ -52,7 +52,7 @@ public:
     void SetEffectInputs(int aiIndex, int aiInputs, BSGraphics::TextureFilterMode aeFilter);
 
     uint8_t unk08[0x28 - 0x08];
-    NiTPrimitiveArray<ImageSpaceShaderParam*> kEffectParams;
+    NiTPrimitiveArray<ImageSpaceShaderParam*> pEffectParamList;
     NiTPrimitiveArray<void*> kTextures;
 };
 
@@ -65,13 +65,13 @@ public:
     ImageSpaceEffect* AsEffect() { return reinterpret_cast<ImageSpaceEffect*>(reinterpret_cast<char*>(this) + 0x118); }
 
     uint8_t unk000[0x120];
-    bool bEnabled;
+    bool bIsActive;
     uint8_t unk121[0x1c0 - 0x121];
-    bool bUpdated;
+    bool bUseDynamicResolution;
     uint8_t unk1C1[0x1f0 - 0x1c1];
-    int iConstantGroups;
+    int VertexConstantNamesA_iSize;
     uint8_t unk1F4[0x208 - 0x1f4];
-    int iConstantCount;
+    int PixelConstantNamesA_iSize;
 
     static ImageSpaceShader* FromEffect(ImageSpaceEffect* apEffect)
     {
@@ -103,10 +103,10 @@ void ImageSpaceEffectFullScreenColor::Setup(ImageSpaceManager* apManager, ImageS
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&kTextures, 2);
     ImageSpaceShaderParam* pparam = new ImageSpaceShaderParam();
     ImageSpaceShader* pshader = ImageSpaceShader::FromEffect(apManager->GetEffect(205));
-    pshader->bEnabled = true;
-    pparam->ResizeConstantGroup(pshader->iConstantGroups - 1, pshader->iConstantCount);
+    pshader->bIsActive = true;
+    pparam->ResizeConstantGroup(pshader->VertexConstantNamesA_iSize - 1, pshader->PixelConstantNamesA_iSize);
     pparam->SetPixelConstant(0, 0.0f, 0.0f, 0.0f, 0.0f);
-    kEffectParams.SetAt(0, pparam);
+    pEffectParamList.SetAt(0, pparam);
     SetEffectInputs(0, 1, static_cast<BSGraphics::TextureFilterMode>(0));
     SetEffect(0, pshader->AsEffect(), reinterpret_cast<ImageSpaceEffectParam*>(pparam), 0);
 }

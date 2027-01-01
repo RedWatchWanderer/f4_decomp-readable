@@ -609,60 +609,60 @@ public:
     void RemoveReference(uint32_t a_key, uint32_t a_refId);
 };
 
-struct CellMapEntry {
-    uint32_t key;
+struct BSTScatterTableEntry_unsigned_int_BGSCellNumericIDArrayMap_ptr {
+    uint32_t Key;
     uint32_t pad04;
-    BGSCellNumericIDArrayMap* value;
-    CellMapEntry* next;
+    BGSCellNumericIDArrayMap* Value;
+    BSTScatterTableEntry_unsigned_int_BGSCellNumericIDArrayMap_ptr* pNext;
 };
 
-struct CellMapTable {
+struct BSTHashMap {
     uint64_t unk00;
     uint32_t unk08;
-    uint32_t m_size;
+    uint32_t uiSize;
     uint64_t unk10;
-    CellMapEntry* m_sentinel;
+    BSTScatterTableEntry_unsigned_int_BGSCellNumericIDArrayMap_ptr* pTerminator;
     uint64_t unk20;
-    CellMapEntry* m_entries;
+    BSTScatterTableEntry_unsigned_int_BGSCellNumericIDArrayMap_ptr* pTable;
 
     bool Find(uint32_t a_key, BGSCellNumericIDArrayMap*& a_out) const {
         uint32_t hash;
         BSCRC32::GenerateCRC(hash, a_key, 0);
-        CellMapEntry* entries = m_entries;
-        CellMapEntry* found = 0;
+        BSTScatterTableEntry_unsigned_int_BGSCellNumericIDArrayMap_ptr* entries = pTable;
+        BSTScatterTableEntry_unsigned_int_BGSCellNumericIDArrayMap_ptr* found = 0;
         if (entries) {
-            CellMapEntry* entry = &entries[hash & (m_size - 1)];
-            if (entry && entry->next) {
+            BSTScatterTableEntry_unsigned_int_BGSCellNumericIDArrayMap_ptr* entry = &entries[hash & (uiSize - 1)];
+            if (entry && entry->pNext) {
                 do {
-                    if (entry->key == a_key) {
+                    if (entry->Key == a_key) {
                         found = entry;
                         break;
                     }
-                    entry = entry->next;
-                } while (entry && entry != m_sentinel);
+                    entry = entry->pNext;
+                } while (entry && entry != pTerminator);
             }
         }
         bool ok = (found != 0);
         if (ok) {
-            a_out = found->value;
+            a_out = found->Value;
         }
         return ok;
     }
 };
 
-class Target {
+class BGSSaveLoadReferencesMap {
 public:
     uint64_t unk00[12];
-    CellMapTable m_table;
-    BSSpinLock m_lock;
+    BSTHashMap WorldspaceReferencesMap;
+    BSSpinLock Lock;
 
     void Remove(uint32_t a_key, uint32_t a_refId, const NiPoint3& a_coord);
 };
 
-void Target::Remove(uint32_t aiWorldSpaceID, uint32_t aiReferenceID, const NiPoint3& arReferenceLocation) {
-    LockGuard guard(&m_lock);
+void BGSSaveLoadReferencesMap::Remove(uint32_t aiWorldSpaceID, uint32_t aiReferenceID, const NiPoint3& arReferenceLocation) {
+    LockGuard guard(&Lock);
     BGSCellNumericIDArrayMap* map;
-    if (m_table.Find(aiWorldSpaceID, map)) {
+    if (WorldspaceReferencesMap.Find(aiWorldSpaceID, map)) {
         map->RemoveReference(TESWorldSpace::GetKeyForWorldCoord(arReferenceLocation), aiReferenceID);
     }
 }

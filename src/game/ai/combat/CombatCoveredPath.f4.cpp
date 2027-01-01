@@ -315,13 +315,13 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
     return spSmartPointerOut.m_pObject != 0;
 }
 
-class ResolvedActor {
+class CombatHandlePtr_Actor {
 public:
-    NiPointer<Actor> owner;
-    Actor* actor;
-    explicit ResolvedActor(ActorHandle handle) {
-        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, owner);
-        actor = owner.m_pObject;
+    NiPointer<Actor> spObject;
+    Actor* pObject;
+    explicit CombatHandlePtr_Actor(ActorHandle handle) {
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, spObject);
+        pObject = spObject.m_pObject;
     }
 };
 extern void BSPathingLocation_ctor(BSPathingLocation*);
@@ -389,8 +389,8 @@ protected:
 
 // src: PC_PDB_2019 0x1408ad370
 bool CombatCoveredPath::RequestSuppressiveFire(NiPointer<CombatSuppressiveFireBehavior>& arspBehavior) const {
-    ResolvedActor spactor(hActor);
-    Actor* actor = spactor.actor;
+    CombatHandlePtr_Actor spactor(hActor);
+    Actor* actor = spactor.pObject;
     if (!arspBehavior.m_pObject && CombatTacticalUtilities::CanRequestSuppressiveFire(actor) && eSpeed >= 4) {
         const unsigned flag = 1u << 20;
         bool saved = ((actor->uiFlags >> 20) & 1) != 0;
@@ -747,7 +747,7 @@ template <class T, class RefCountPolicy>
 class BSTSmartPointer
 {
 public:
-    T* pObject;                     // 0x00
+    T* pPtr;                     // 0x00
 };
 
 // The write side of the pathing stream hierarchy.
@@ -917,7 +917,7 @@ public:
 template <class T>
 class BSTSmartPointer {
 public:
-    T* pObject;
+    T* pPtr;
 };
 
 
@@ -1003,19 +1003,19 @@ struct __declspec(align(8)) NiPoint3 {
 
 struct __declspec(align(8)) NodeInfo {
     NodeInfo(const NodeInfo& arSource)
-        : uiCost(arSource.uiCost), usEdge(arSource.usEdge), ucSide(arSource.ucSide), ucFlags(arSource.ucFlags) {}
-    uint32_t uiCost;
-    uint16_t usEdge;
-    uint8_t ucSide;
-    uint8_t ucFlags;
+        : fDistance(arSource.fDistance), usUserData(arSource.usUserData), ucGoalIndex(arSource.ucGoalIndex), Flags(arSource.Flags) {}
+    uint32_t fDistance;
+    uint16_t usUserData;
+    uint8_t ucGoalIndex;
+    uint8_t Flags;
 };
 
 class CombatNavmeshSearchNode {
 public:
     CombatNavmeshSearchNode(const CombatNavmeshSearchNode& arSource)
-        : pNavmesh(arSource.pNavmesh), usTriangle(arSource.usTriangle), Position(arSource.Position), Info(arSource.Info) {}
+        : pNavMesh(arSource.pNavMesh), usTriangle(arSource.usTriangle), Position(arSource.Position), Info(arSource.Info) {}
 
-    BSNavmesh* pNavmesh;
+    BSNavmesh* pNavMesh;
     uint16_t usTriangle;
     NiPoint3 Position;
     NodeInfo Info;
@@ -1225,7 +1225,7 @@ public:
 
 // The captures of the lambda: the array the node locations go to.
 struct Unknown_Lambda {
-    Unknown_Locations* pLocations;
+    Unknown_Locations* pathLocationArray;
 };
 
 // A BSTArray<BSPathingNode> on the heap allocator.  src: PC_PDB_2019 0x1408b1830
@@ -1264,8 +1264,8 @@ BSContainer::ForEachResult Unknown::BSTArray_BSPathingNode_BSTArrayHeapAllocator
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
     for (const BSPathingNode *it = begin(), *last = end(); it != last && result == BSContainer::kContinue; ++it) {
-        uint32_t index = functor.pLocations->Add(it->Location);
-        (*functor.pLocations)[index].ClearTriangleData();
+        uint32_t index = functor.pathLocationArray->Add(it->Location);
+        (*functor.pathLocationArray)[index].ClearTriangleData();
         result = BSContainer::kContinue;
     }
     return result;
@@ -1310,7 +1310,7 @@ public:
     char searchState[0x168];
     BSTSmartPointer<CombatPathingRequest> spRequest;
     char searchNodes[0x50];
-    int eSearchState;
+    int eState;
 };
 
 class CombatCoverSearch
@@ -1322,12 +1322,12 @@ public:
 class CombatPathingGoalPolicyCovered
 {
 public:
-    CombatPathingGoalPolicyCovered() : pSearch(0), pCoverSearch(0) {}
+    CombatPathingGoalPolicyCovered() : pSearch(0), spCoverSearch(0) {}
 
     void Setup(CombatNavmeshSearch* apSearch);
 
     CombatNavmeshSearch* pSearch;
-    CombatCoverSearch* pCoverSearch;
+    CombatCoverSearch* spCoverSearch;
 };
 
 class CombatPathingSearchPolicyStandard
@@ -1353,7 +1353,7 @@ public:
         : CombatNavmeshSearch(apBuilder, arspRequest)
     {
         if (!spRequest->SetupSearch(this))
-            eSearchState = 2;
+            eState = 2;
         GoalPolicy::Setup(this);
         SearchPolicy::Setup(this);
     }
@@ -1363,7 +1363,7 @@ public:
 inline void CombatPathingGoalPolicyCovered::Setup(CombatNavmeshSearch* apSearch)
 {
     pSearch = apSearch;
-    pCoverSearch->SetRequest(apSearch->spRequest.pPtr);
+    spCoverSearch->SetRequest(apSearch->spRequest.pPtr);
 }
 
 typedef CombatNavmeshSearchT<CombatPathingGoalPolicyCovered, CombatPathingSearchPolicyStandard> CombatNavmeshSearchCovered;
@@ -1562,15 +1562,15 @@ BSPathingSolution* BSPathingSolution_ctor(void* memory);         // constructs t
 void BSPathingSolution_dtor(BSPathingSolution* request);         // destroys the request
 
 // Owning reference to a request; the last one destroys and frees it.
-struct RequestRef {
-    RequestRef(BSPathingSolution* target) : request(target)
+struct BSTSmartPointer_BSPathingSolution {
+    BSTSmartPointer_BSPathingSolution(BSPathingSolution* target) : pPtr(target)
     {
-        if (request)
-            _InterlockedIncrement(reinterpret_cast<long*>(&request->uiRefCount));
+        if (pPtr)
+            _InterlockedIncrement(reinterpret_cast<long*>(&pPtr->uiRefCount));
     }
-    ~RequestRef()
+    ~BSTSmartPointer_BSPathingSolution()
     {
-        BSPathingSolution* held = request;
+        BSPathingSolution* held = pPtr;
         if (held && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             BSPathingSolution_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -1579,12 +1579,12 @@ struct RequestRef {
         }
     }
 
-    BSPathingSolution* request;
+    BSPathingSolution* pPtr;
 };
 
 // The object whose first field the request is made for.
-struct Source {
-    BSPathingRequest* target;       // 0x00
+struct CombatPathRequest_CombatPathingRequestCovered {
+    BSPathingRequest* spRequest;       // 0x00
 };
 
 struct Queue;
@@ -1592,20 +1592,20 @@ struct Queue;
 extern Queue* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 extern Handler* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
-bool BSPathing_BuildPath(Queue* queue, const SharedRef& target, const RequestRef& request);
+bool BSPathing_BuildPath(Queue* queue, const SharedRef& target, const BSTSmartPointer_BSPathingSolution& request);
 bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef& target,
-                   const RequestRef& request);
+                   const BSTSmartPointer_BSPathingSolution& request);
 
 // Builds a new request and passes it, with the source's target, to the queue and then to the handler; true when
 // both accept it.
-bool CombatPathRequest_CombatPathingRequestCovered_Build(Source* source, void* apPath)
+bool CombatPathRequest_CombatPathingRequestCovered_Build(CombatPathRequest_CombatPathingRequestCovered* source, void* apPath)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    RequestRef request(memory ? BSPathingSolution_ctor(memory) : 0);
-    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
-    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
+    BSTSmartPointer_BSPathingSolution request(memory ? BSPathingSolution_ctor(memory) : 0);
+    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->spRequest, request);
+    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->spRequest, request) : false;
 }
 }   // namespace ns_CombatPathRequest_CombatPathingRequestCovered_Build
 
@@ -2331,17 +2331,17 @@ struct Source
 extern void PathingStreamLoadGame_ctor(Source* source);
 extern void PathingStreamLoadGame_dtor(Source* source);
 
-struct SourceScope
+struct PathingStreamLoadGame
 {
     Source source;
-    SourceScope() { PathingStreamLoadGame_ctor(&source); }
-    ~SourceScope() { PathingStreamLoadGame_dtor(&source); }
+    PathingStreamLoadGame() { PathingStreamLoadGame_ctor(&source); }
+    ~PathingStreamLoadGame() { PathingStreamLoadGame_dtor(&source); }
 };
 
 // Fetches a reference-counted object from a temporary source and stores it in a smart pointer.
 void CombatPathRequest_CombatPathingRequestCovered_LoadGame(RefPtr* destination)
 {
-    SourceScope stream;
+    PathingStreamLoadGame stream;
     RefPtr fetched;
     stream.source.vtable->fetch(&stream.source, &fetched);
     *destination = fetched;
@@ -2364,8 +2364,8 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 void BSPathingSolution_dtor(void* counted);
 
-struct Counted {
-    long refCount;
+struct BSPathingSolution {
+    long uiRefCount;
 };
 
 struct Handler;
@@ -2384,7 +2384,7 @@ struct HandlerVTable {
     void* slot_0a;
     void* slot_0b;
     void* slot_0c;
-    void (*Run)(Handler* self, Counted** result);
+    void (*Run)(Handler* self, BSPathingSolution** result);
 };
 
 struct Handler {
@@ -2395,24 +2395,24 @@ struct Handler {
     void* field_08;
 };
 
-struct Owner {
+struct CombatPathT {
     char field_00[0x80];
-    int mode;
+    int eInternalState;
     char field_84[0x14];
     char field_98[8];
 };
 
 // Updates the object from an argument and, in one mode, runs a handler and releases its result.
-void CombatPathT_SaveGame_CombatSharedPathT_CombatPathRequestCovered(Owner* owner, void* apSaveGameBuffer) {
+void CombatPathT_SaveGame_CombatSharedPathT_CombatPathRequestCovered(CombatPathT* owner, void* apSaveGameBuffer) {
     CombatSharedPathT_CombatPath_SaveGame(owner, apSaveGameBuffer);
     CombatPathRequestCovered_SaveGame(owner->field_98, apSaveGameBuffer);
-    if (owner->mode == 8) {
+    if (owner->eInternalState == 8) {
         Handler stream(apSaveGameBuffer);
-        Counted* result = 0;
+        BSPathingSolution* result = 0;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, owner, reinterpret_cast<void**>(&result));
         stream.vtable->Run(&stream, &result);
-        Counted* counted = result;
-        if (counted && _InterlockedDecrement(&counted->refCount) == 0) {
+        BSPathingSolution* counted = result;
+        if (counted && _InterlockedDecrement(&counted->uiRefCount) == 0) {
             BSPathingSolution_dtor(counted);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

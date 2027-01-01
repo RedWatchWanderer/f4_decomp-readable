@@ -44,35 +44,35 @@ public:
   }
 };
 struct BSFastNavmeshTriHandle {
-  BSNavmesh *mesh;
-  unsigned short triangle;
+  BSNavmesh *pNavMesh;
+  unsigned short usTriangle;
   BSFastNavmeshTriHandle() {}
   BSFastNavmeshTriHandle(BSNavmesh *m, unsigned short i)
-      : mesh(m), triangle(i) {}
+      : pNavMesh(m), usTriangle(i) {}
   BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle &h)
-      : mesh(h.mesh), triangle(h.triangle) {}
+      : pNavMesh(h.pNavMesh), usTriangle(h.usTriangle) {}
   bool operator==(const BSFastNavmeshTriHandle &h) const {
-    return mesh == h.mesh && triangle == h.triangle;
+    return pNavMesh == h.pNavMesh && usTriangle == h.usTriangle;
   }
 };
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-  int edge;
+  int iEdgeIndex;
   BSFastNavmeshEdgeHandle &operator=(const BSFastNavmeshEdgeHandle &e) {
-    mesh = e.mesh;
-    triangle = e.triangle;
-    edge = e.edge;
+    pNavMesh = e.pNavMesh;
+    usTriangle = e.usTriangle;
+    iEdgeIndex = e.iEdgeIndex;
     return *this;
   }
 };
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
-  NiPoint3 position;
+  NiPoint3 Location;
 };
 struct NavmeshSearchTraversalData {
-  NiPoint3 from, to;
-  BSFastNavmeshEdgeHandle edge;
-  BSFastNavmeshTriHandle neighbor;
-  const BSNavmeshTriangle *fromTri, *toTri;
-  float cost;
+  NiPoint3 FromNodeCenter, ToNodeCenter;
+  BSFastNavmeshEdgeHandle hFromTriAndEdge;
+  BSFastNavmeshTriHandle hToTri;
+  const BSNavmeshTriangle *pFromTriangle, *pToTriangle;
+  float fCostUpToFromNode;
 };
 template <class Data, class Link> class AStarNode {
 public:
@@ -155,32 +155,32 @@ extern bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_N
                           Node *const &arValue);
 struct NodeIndex {
   struct Entry {
-    unsigned __int64 key;
-    Node *value;
+    unsigned __int64 First;
+    Node *Second;
   };
   struct Page {
-    Entry entries[84];
-    Page *children[85];
-    unsigned count;
+    Entry Entries[84];
+    Page *pNodes[85];
+    unsigned uiUsedEntries;
   };
   unsigned uiActiveEntry, uiAllocatedSize;
-  Page *root, *pAvailNodes;
+  Page *pRoot, *pAvailNodes;
   bool Find(unsigned __int64 k, Node *&out) const {
-    for (Page *page = root; page;) {
-      const unsigned count = page->count;
+    for (Page *page = pRoot; page;) {
+      const unsigned count = page->uiUsedEntries;
       unsigned low = 0, high = count;
       while (low < high) {
         unsigned mid = (low + high) / 2;
-        if (k <= page->entries[mid].key)
+        if (k <= page->Entries[mid].First)
           high = mid;
         else
           low = mid + 1;
       }
-      if (high < count && page->entries[high].key == k) {
-        out = page->entries[high].value;
+      if (high < count && page->Entries[high].First == k) {
+        out = page->Entries[high].Second;
         return true;
       }
-      page = page->children[high];
+      page = page->pNodes[high];
     }
     return false;
   }
@@ -234,55 +234,55 @@ public:
 bool BSNavmeshSearch::GetNodeConnections(const Node *apNode,
                                          Connections &arRetNodes) {
   NavmeshSearchTraversalData traversalData;
-  traversalData.edge.mesh = apNode->NodeData.mesh;
-  traversalData.edge.triangle = apNode->NodeData.triangle;
-  traversalData.fromTri =
-      &apNode->NodeData.mesh->GetTriangle(apNode->NodeData.triangle);
-  traversalData.from = apNode->NodeData.position;
-  traversalData.cost = apNode->fCost;
+  traversalData.hFromTriAndEdge.pNavMesh = apNode->NodeData.pNavMesh;
+  traversalData.hFromTriAndEdge.usTriangle = apNode->NodeData.usTriangle;
+  traversalData.pFromTriangle =
+      &apNode->NodeData.pNavMesh->GetTriangle(apNode->NodeData.usTriangle);
+  traversalData.FromNodeCenter = apNode->NodeData.Location;
+  traversalData.fCostUpToFromNode = apNode->fCost;
   BSFastNavmeshTriHandle parent =
       apNode->pParentAStarNode ? static_cast<const BSFastNavmeshTriHandle &>(
                                      apNode->pParentAStarNode->NodeData)
                                : BSFastNavmeshTriHandle(0, 0xffff);
   for (int edge = 0; edge < 3; ++edge) {
-    traversalData.edge.edge = edge;
-    if (!BSNavmesh::GetMatchingTri(traversalData.edge,
-                                   traversalData.neighbor) ||
-        parent == traversalData.neighbor)
+    traversalData.hFromTriAndEdge.iEdgeIndex = edge;
+    if (!BSNavmesh::GetMatchingTri(traversalData.hFromTriAndEdge,
+                                   traversalData.hToTri) ||
+        parent == traversalData.hToTri)
       continue;
-    BSNavmesh *mesh = traversalData.neighbor.mesh;
-    unsigned tri = traversalData.neighbor.triangle;
-    traversalData.toTri = &mesh->GetTriangle(tri);
+    BSNavmesh *mesh = traversalData.hToTri.pNavMesh;
+    unsigned tri = traversalData.hToTri.usTriangle;
+    traversalData.pToTriangle = &mesh->GetTriangle(tri);
     const BSNavmeshTriangle &t = mesh->GetTriangle(tri);
     NiPoint3 sum = mesh->GetVertex(t.Vertices[0]);
     sum += mesh->GetVertex(t.Vertices[1]);
     sum += mesh->GetVertex(t.Vertices[2]);
-    traversalData.to = sum * 0.333333f;
-    if (!traversalData.toTri || !traversalData.fromTri)
+    traversalData.ToNodeCenter = sum * 0.333333f;
+    if (!traversalData.pToTriangle || !traversalData.pFromTriangle)
       continue;
-    float dx = traversalData.to.x - traversalData.from.x,
-          dy = traversalData.to.y - traversalData.from.y;
+    float dx = traversalData.ToNodeCenter.x - traversalData.FromNodeCenter.x,
+          dy = traversalData.ToNodeCenter.y - traversalData.FromNodeCenter.y;
     float fcost = sqrtf(dx * dx + dy * dy);
     if (!pFilters->CanCrossEdge(traversalData, fcost))
       continue;
     fcost += apNode->fCost;
     Node *pnode = 0;
-    unsigned key = (traversalData.neighbor.mesh->GetID() << 16) |
-                   traversalData.neighbor.triangle;
+    unsigned key = (traversalData.hToTri.pNavMesh->GetID() << 16) |
+                   traversalData.hToTri.usTriangle;
     switch (GetOrCreateAStarNode(key, fcost, pnode)) {
     case Created: {
       Node &node = *pnode;
-      const NiPoint3 position = traversalData.to;
-      const unsigned short triIndex = traversalData.neighbor.triangle;
-      node.NodeData.mesh = traversalData.neighbor.mesh;
-      node.NodeData.triangle = triIndex;
-      node.NodeData.position = position;
-      node.fHeuristic = (position - GoalNode.position).Length() *
+      const NiPoint3 position = traversalData.ToNodeCenter;
+      const unsigned short triIndex = traversalData.hToTri.usTriangle;
+      node.NodeData.pNavMesh = traversalData.hToTri.pNavMesh;
+      node.NodeData.usTriangle = triIndex;
+      node.NodeData.Location = position;
+      node.fHeuristic = (position - GoalNode.Location).Length() *
                         fPreferredTriangleMultiplier;
     }
     // New and improved nodes both need the incoming edge.
     case Improved:
-      pnode->ParentLink = traversalData.edge;
+      pnode->ParentLink = traversalData.hFromTriAndEdge;
       arRetNodes.Add(pnode);
       break;
     case Unchanged:

@@ -106,7 +106,7 @@ namespace BSConnectPoint
 
     public:
         SkinAttachKillMap KillMap;
-        ChildOrigin* pOriginData;       // 0x2028 (a smart pointer in the original)
+        ChildOrigin* spOriginData;       // 0x2028 (a smart pointer in the original)
     };
 }
 
@@ -114,16 +114,16 @@ namespace BSConnectPoint
 struct SkinAttachVisitor
 {
     SkinAttachVisitor(NiNode*& arpParent, BSConnectPoint::SkinAttach* apAttach, BSScrapArray<NiObjectNET*>& arObjectsA)
-        : ppParent(&arpParent), pAttach(apAttach), pObjectsA(&arObjectsA) {}
+        : ppParent(&arpParent), __this(apAttach), pObjectsA(&arObjectsA) {}
 
     NiNode** ppParent;
-    BSConnectPoint::SkinAttach* pAttach;
+    BSConnectPoint::SkinAttach* __this;
     BSScrapArray<NiObjectNET*>* pObjectsA;
 };
 
 // Attaches a skinned node to a skeleton: gathers its skinned objects, drops the old bones and rebinds each object.
 // src: PC_PDB_2019 0x141d6acd0
-BSConnectPoint::SkinAttach::SkinAttach(NiNode* apSource, NiNode* apParent, unsigned int auiAttachingFormID, unsigned char aucIndex) : pOriginData(0)
+BSConnectPoint::SkinAttach::SkinAttach(NiNode* apSource, NiNode* apParent, unsigned int auiAttachingFormID, unsigned char aucIndex) : spOriginData(0)
 {
     BSScrapArray<NiObjectNET*> skinnedGeomA(32);
     apSource->ForEachChild(SkinAttachVisitor(apParent, this, skinnedGeomA));

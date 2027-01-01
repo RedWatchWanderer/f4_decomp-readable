@@ -61,16 +61,16 @@ extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStat
 void* BSTGlobalEvent_EventSource_ButtonBarMenuUpdateEvent_ctor(char* registry, char* base);
 void BSTEventSource_ButtonBarMenuUpdateEvent_Notify(void* target, void* value);
 
-struct ValueHolder {
-    void* value;
-    uint32_t flags;
+struct ButtonBarMenuUpdateEvent {
+    void* pSourceButtonBar;
+    uint32_t eEventType;
 };
 
 void nsButtonBarMenu_SetButtonHintData(void* arSourceButtonBar)
 {
-    ValueHolder holder;
-    holder.value = arSourceButtonBar;
-    holder.flags = 0;
+    ButtonBarMenuUpdateEvent holder;
+    holder.pSourceButtonBar = arSourceButtonBar;
+    holder.eEventType = 0;
 
     void* instance = BSTSingletonSDMBase_pinstanceS_ButtonBarMenuUpdateEvent;
 
@@ -92,17 +92,17 @@ extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_ButtonBarMenuUpdateEvent;
 extern "C" void* BSTGlobalEvent_EventSource_ButtonBarMenuUpdateEvent_ctor(void* a, void* b);
 extern "C" void BSTEventSource_ButtonBarMenuUpdateEvent_Notify(void* a, void* b);
 
-struct Cls {
-    void* ptr;
-    uint32_t flag;
+struct ButtonBarMenuUpdateEvent {
+    void* pSourceButtonBar;
+    uint32_t eEventType;
 };
 
 extern "C" void nsButtonBarMenu_HideButtons(void* arSourceButtonBar)
 {
     void* p = BSTSingletonSDMBase_pinstanceS_ButtonBarMenuUpdateEvent;
-    Cls local;
-    local.ptr = arSourceButtonBar;
-    local.flag = 1;
+    ButtonBarMenuUpdateEvent local;
+    local.pSourceButtonBar = arSourceButtonBar;
+    local.eEventType = 1;
     if (p == nullptr) {
         p = BSTGlobalEvent_EventSource_ButtonBarMenuUpdateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_ButtonBarMenuUpdateEvent, static_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer) + 0x10);
         BSTSingletonSDMBase_pinstanceS_ButtonBarMenuUpdateEvent = p;
@@ -319,12 +319,12 @@ struct FlashingWidget
     void BSGFxObject_SetMemberBool(const char* a_property, bool a_value);
 
     unsigned char pad00[0x94];
-    bool flashing;
+    bool bButtonFlashing;
 };
 
 void FlashingWidget::ButtonHintData_SetButtonFlashing(bool abFlashing)
 {
-    flashing = abFlashing;
+    bButtonFlashing = abFlashing;
     BSGFxObject_SetMemberBool("ButtonFlashing", abFlashing);
 }
 
@@ -587,15 +587,15 @@ public:
     void ClearSourceButtons();
 
     uint8_t pad020[0x18];  // src: reasoned (the source buttons start at +0x38)
-    Scaleform::GFx::Value sourceButtons;
-    HintArray hints;  // src: reasoned (+0x58)
+    Scaleform::GFx::Value SourceButtons;
+    HintArray LocalButtonA;  // src: reasoned (+0x58)
 };
 
 // Forgets the source buttons and every hint, then empties the movie array.
 void ButtonHintDataVector::ClearSourceButtons()
 {
-    sourceButtons.SetUndefined();
-    hints.BSTArray_Clear_ButtonHintDataWithClone(false);
+    SourceButtons.SetUndefined();
+    LocalButtonA.BSTArray_Clear_ButtonHintDataWithClone(false);
     ClearElements();
 }
 }   // namespace ns_ButtonHintDataVector_ClearSourceButtons
@@ -817,11 +817,11 @@ public:
     ObjectInterface* pObjectInterface;
     unsigned int Type;
     void* mValue;
-    void* mExtra;
+    void* DataAux;
 
     bool IsManaged() const { return (Type >> 6) & 1; }
     Value(const Value& other)
-        : pObjectInterface(0), Type(other.Type), mValue(other.mValue), mExtra(other.mExtra) {
+        : pObjectInterface(0), Type(other.Type), mValue(other.mValue), DataAux(other.DataAux) {
         if (IsManaged()) {
             pObjectInterface = other.pObjectInterface;
             pObjectInterface->ObjectAddRef(this, mValue);
@@ -907,9 +907,9 @@ void ButtonBarMenu::HideButtons(const ButtonHintBar& arSourceButtonBar) {
 struct A2
 {
     uint8_t  m_auGap00[8];
-    uint32_t m_uField8;
-    uint8_t  m_auGap0c[4];
-    uint32_t m_uField10;
+    uint32_t eDevice;
+    uint8_t  _DeviceID[4];
+    uint32_t eEventType;
 };
 
 struct Self
@@ -924,7 +924,7 @@ bool ButtonBarMenu_ShouldHandleEvent(Self* self, A2* apEvent)
 {
     return (self->m_uFlags48 & 4) > 0
         && (IMenu_ShouldHandleEvent(self, apEvent)
-            || (apEvent->m_uField8 == 1 && apEvent->m_uField10 == 1));
+            || (apEvent->eDevice == 1 && apEvent->eEventType == 1));
 }
 
 // @f4 0x140b06030  game/interface/menus/ButtonBarMenu.cpp:118
@@ -1355,17 +1355,17 @@ int32_t Find_ButtonBarMenuUpdateEvent_ArrayEqualFunctor(BSTPointerArray* array, 
 
 // @f4 0x140b06900  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_ButtonBarMenuUpdateEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_ButtonBarMenuUpdateEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_ButtonBarMenuUpdateEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_ButtonBarMenuUpdateEvent(BSTArray_BSTEventSink_ButtonBarMenuUpdateEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -1635,18 +1635,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140B06FB0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_ButtonBarMenuUpdateEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140B06FB0();
+    BSTEventSource_ButtonBarMenuUpdateEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140B06FB0::LockedLists140B06FB0() : flag(false)
+BSTEventSource_ButtonBarMenuUpdateEvent::BSTEventSource_ButtonBarMenuUpdateEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_ButtonBarMenuUpdateEvent_ctor

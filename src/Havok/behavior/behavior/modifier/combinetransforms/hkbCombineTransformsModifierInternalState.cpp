@@ -36,8 +36,8 @@ namespace ns_hkbCombineTransformsModifier_getInternalState {
 struct hkbCombineTransformsModifier
 {
     uint8_t unknown000[0x60];
-    __m128 translationOut;
-    __m128 rotationOut;
+    __m128 m_translationOut;
+    __m128 m_rotationOut;
 };
 
 struct hkReferencedObject
@@ -49,8 +49,8 @@ struct hkReferencedObject
 
 void hkbCombineTransformsModifier_getInternalState(const hkbCombineTransformsModifier *object, hkReferencedObject &internalStateOut)
 {
-    internalStateOut.translationOut = object->translationOut;
-    internalStateOut.rotationOut = object->rotationOut;
+    internalStateOut.translationOut = object->m_translationOut;
+    internalStateOut.rotationOut = object->m_rotationOut;
 }
 }   // namespace ns_hkbCombineTransformsModifier_getInternalState
 
@@ -80,14 +80,14 @@ struct Object;
 struct Object
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
 };
 
 extern unsigned char hkbCombineTransformsModifierInternalState_vftable[];
 
 Object* hkbCombineTransformsModifierInternalState_ctor(Object* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkbCombineTransformsModifierInternalState_vftable;
     return apArg1;
 }

@@ -454,13 +454,13 @@ template <class T, class A, unsigned N> class BSTObjectArena : private A {
     T entries[N];
     Page *next;
   };
-  Page *head;
-  Page **append;
+  Page *pHead;
+  Page **ppTail;
   Page *tail;
-  Page *freePages;
-  T *endPos;
-  T *beginPos;
-  unsigned count;
+  Page *pAvail;
+  T *pCurrAddPos;
+  T *pCurrHeadPos;
+  unsigned Size;
 
 public:
   struct const_iterator {
@@ -481,11 +481,11 @@ public:
     bool operator!=(const const_iterator &it) const { return pos != it.pos; }
   };
   const_iterator begin() const {
-    return beginPos == endPos ? end()
-                              : const_iterator(head ? beginPos : 0, head);
+    return pCurrHeadPos == pCurrAddPos ? end()
+                              : const_iterator(pHead ? pCurrHeadPos : 0, pHead);
   }
   const_iterator end() const {
-    const T *p = endPos;
+    const T *p = pCurrAddPos;
     if (tail && p >= tail->entries + N && tail->next)
       p = tail->next->entries;
     return const_iterator(p, 0);
@@ -511,8 +511,8 @@ public:
 extern void BSCRC32_GenerateCRC_2(unsigned &, unsigned, unsigned);
 struct GridTable {
   struct Entry {
-    unsigned key;
-    BSPathingLOSGrid *value;
+    unsigned Key;
+    BSPathingLOSGrid *Value;
     Entry *next;
   };
   struct NoOpPreviousValueFunctor {};
@@ -528,7 +528,7 @@ struct GridTable {
       Entry *entry = entries + (hash & (capacity - 1));
       if (entry && entry->next) {
         do {
-          if (entry->key == key) {
+          if (entry->Key == key) {
             found = entry;
             break;
           }
@@ -538,7 +538,7 @@ struct GridTable {
     }
     bool valid = found != 0;
     if (valid)
-      grid = found->value;
+      grid = found->Value;
     return valid;
   }
   unsigned metadata, capacity, freeCount, freeIndex;
@@ -762,7 +762,7 @@ private:
 
 class BSNavmeshInfo {
 public:
-    unsigned navmeshID;
+    unsigned NavMeshID;
     bool GetNavMesh(BSTSmartPointer<BSNavmesh>& navmesh) const;
 };
 
@@ -781,15 +781,15 @@ public:
     bool SetLOSMapFromSeenTriangles(BSTSmartPointer<BSPathingLOSMap>& map);
 
 private:
-    BSTArray<BSPathingLOSGridCell*> cells;
+    BSTArray<BSPathingLOSGridCell*> LOSGridCells;
 };
 
 // src: PC_PDB_2019 0x14251c400
 bool BSPathingLOSGrid::SetLOSMapFromSeenTriangles(BSTSmartPointer<BSPathingLOSMap>& aspLOSMap)
 {
-    for (unsigned i = 0; i < cells.size; ++i) {
-        const BSPathingLOSGridCell* cell = cells[i];
-        char* visibility = aspLOSMap->GetArrayForNavMesh(cell->navmeshInfo->navmeshID);
+    for (unsigned i = 0; i < LOSGridCells.size; ++i) {
+        const BSPathingLOSGridCell* cell = LOSGridCells[i];
+        char* visibility = aspLOSMap->GetArrayForNavMesh(cell->navmeshInfo->NavMeshID);
         if (!visibility)
             continue;
 
@@ -954,14 +954,14 @@ public:
     // src: PC_PDB_2019 0x14251c580
     bool SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingLOSMap>& losMap);
 
-    BSTArray<BSPathingLOSGridCell*> cells;  // 08
+    BSTArray<BSPathingLOSGridCell*> LOSGridCells;  // 08
 };
 
 // src: PC_PDB_2019 0x14251c580
 bool BSPathingLOSGrid::SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingLOSMap>& losMap)
 {
-    for (uint32_t i = 0; i < cells.size; ++i) {
-        cells[i]->SetSeenTrianglesFromLOSMap(losMap);
+    for (uint32_t i = 0; i < LOSGridCells.size; ++i) {
+        LOSGridCells[i]->SetSeenTrianglesFromLOSMap(losMap);
     }
     return true;
 }
@@ -1007,7 +1007,7 @@ public:
 class BSNavmeshInfo {
 public:
     bool GetNavMesh(BSTSmartPointer<BSNavmesh>& mesh) const;
-    unsigned int navmeshID;
+    unsigned int NavMeshID;
 };
 
 
@@ -1017,33 +1017,33 @@ public:
     bool SetLOSMapFromSeenTriangles(BSTSmartPointer<BSPathingLOSMap>& losMap);
 
 private:
-    bool allTrianglesSeen;
-    BSTArray<char> seenTriangles;
-    BSNavmeshInfo* navmesh;
-    unsigned int cellID;
+    bool bAllSeen;
+    BSTArray<char> SeenTriangleList;
+    BSNavmeshInfo* pNavMeshInfo;
+    unsigned int iNavMeshGridCellIndex;
 };
 
 // src: PC_PDB_2019 0x14251ca80
 bool BSPathingLOSGridCell::SetLOSMapFromSeenTriangles(BSTSmartPointer<BSPathingLOSMap>& aspLOSMap) {
-    const unsigned int navmeshID = navmesh->navmeshID;
+    const unsigned int navmeshID = pNavMeshInfo->NavMeshID;
     char* pdestArray = aspLOSMap->GetArrayForNavMesh(navmeshID);
     if (!pdestArray)
         return false;
 
     BSTSmartPointer<BSNavmesh> spmesh;
-    if (!navmesh->GetNavMesh(spmesh))
+    if (!pNavMeshInfo->GetNavMesh(spmesh))
         return false;
 
-    const BSTArray<unsigned short>* triangles = spmesh->GetTrianglesForGridCell(cellID);
+    const BSTArray<unsigned short>* triangles = spmesh->GetTrianglesForGridCell(iNavMeshGridCellIndex);
     if (!triangles)
         return false;
 
     enum { kUnseen = 0, kSeen = 3, kUnknown = 0x7f };
-    if (seenTriangles.size) {
-        const unsigned int count = seenTriangles.size < triangles->size ? seenTriangles.size : triangles->size;
+    if (SeenTriangleList.size) {
+        const unsigned int count = SeenTriangleList.size < triangles->size ? SeenTriangleList.size : triangles->size;
         for (unsigned int index = 0; index < count; ++index)
-            pdestArray[(*triangles)[index]] = seenTriangles[index];
-    } else if (allTrianglesSeen) {
+            pdestArray[(*triangles)[index]] = SeenTriangleList[index];
+    } else if (bAllSeen) {
         for (unsigned int index = 0; index < triangles->size; ++index)
             pdestArray[(*triangles)[index]] = kSeen;
     } else {
@@ -1130,7 +1130,7 @@ class BSNavmeshInfo {
 public:
     bool GetNavMesh(BSTSmartPointer<BSNavmesh>& navmesh) const;
 
-    uint32_t navmeshID;
+    uint32_t NavMeshID;
 };
 
 
@@ -1143,16 +1143,16 @@ public:
 
     bool SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingLOSMap>& losMap);
 
-    bool allSeen;
-    BSTArray<char, BSTArrayHeapAllocator> seenTriangles;
-    BSNavmeshInfo* navmeshInfo;
-    uint32_t gridCell;
+    bool bAllSeen;
+    BSTArray<char, BSTArrayHeapAllocator> SeenTriangleList;
+    BSNavmeshInfo* pNavMeshInfo;
+    uint32_t iNavMeshGridCellIndex;
 };
 
 // src: PC_PDB_2019 0x14251cbc0
 bool BSPathingLOSGridCell::SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingLOSMap>& aspLOSMap)
 {
-    uint32_t navmeshID = navmeshInfo->navmeshID;
+    uint32_t navmeshID = pNavMeshInfo->NavMeshID;
     char* losValues = aspLOSMap->GetArrayForNavMesh(navmeshID);
     if (!losValues) {
         return false;
@@ -1161,18 +1161,18 @@ bool BSPathingLOSGridCell::SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingL
     bool result;
     BSTSmartPointer<BSNavmesh> spmesh;
     const BSTArray<uint16_t, BSTArrayHeapAllocator>* triangles;
-    if (navmeshInfo->GetNavMesh(spmesh) && (triangles = spmesh.get()->GetTrianglesForGridCell(gridCell)) != 0) {
-        seenTriangles.Clear();
-        seenTriangles.SetSize(triangles->GetSize());
-        allSeen = true;
+    if (pNavMeshInfo->GetNavMesh(spmesh) && (triangles = spmesh.get()->GetTrianglesForGridCell(iNavMeshGridCellIndex)) != 0) {
+        SeenTriangleList.Clear();
+        SeenTriangleList.SetSize(triangles->GetSize());
+        bAllSeen = true;
         for (uint32_t i = 0; i < triangles->GetSize(); ++i) {
-            seenTriangles.GetData()[i] = losValues[triangles->GetData()[i]];
-            if (static_cast<uint8_t>(seenTriangles.GetData()[i] - 1) > 125) {
-                allSeen = false;
+            SeenTriangleList.GetData()[i] = losValues[triangles->GetData()[i]];
+            if (static_cast<uint8_t>(SeenTriangleList.GetData()[i] - 1) > 125) {
+                bAllSeen = false;
             }
         }
-        if (allSeen) {
-            seenTriangles.FreeMemory();
+        if (bAllSeen) {
+            SeenTriangleList.FreeMemory();
         }
         result = true;
     } else {
@@ -1189,19 +1189,19 @@ class BSNavmesh
 {
 public:
     virtual ~BSNavmesh();
-    volatile long refCount;      // 0x08
+    volatile long uiRefCount;      // 0x08
 };
 
 // Strong pointer to a Shared object.
-struct SharedPtr
+struct BSTSmartPointer_BSNavmesh
 {
-    BSNavmesh* object;
+    BSNavmesh* pPtr;
 
-    SharedPtr() : object(0) {}
-    ~SharedPtr()
+    BSTSmartPointer_BSNavmesh() : pPtr(0) {}
+    ~BSTSmartPointer_BSNavmesh()
     {
-        BSNavmesh* p = object;
-        if (p && _InterlockedDecrement(&p->refCount) == 0)
+        BSNavmesh* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0)
             delete p;
     }
 };
@@ -1223,11 +1223,11 @@ struct FlagArray
 struct BSPathingLocation
 {
     char pad00[0x28];
-    uint16_t id;                 // 0x28
+    uint16_t usTriangle;                 // 0x28
 };
 
 struct Source;
-bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer(Source* source, SharedPtr* result);
+bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer(Source* source, BSTSmartPointer_BSNavmesh* result);
 IdArray* BSNavmesh_GetTrianglesForGridCell(BSNavmesh* object, uint32_t id);
 void BSTArray_char_BSTArrayHeapAllocator_SetSize(FlagArray* array, uint32_t count);
 
@@ -1236,9 +1236,9 @@ struct BSPathingLOSGridCell
     void* vtable;                // 0x00
     bool bAllSeen;                // 0x08
     char pad09[7];
-    FlagArray flags;   // 0x10
+    FlagArray SeenTriangleList;   // 0x10
     Source* pNavMeshInfo;    // 0x28
-    uint32_t id;                 // 0x30
+    uint32_t iNavMeshGridCellIndex;                 // 0x30
 
     bool BSPathingLOSGridCell_SetLocationSeen(BSPathingLocation* key, bool set);
 };
@@ -1247,32 +1247,32 @@ struct BSPathingLOSGridCell
 // the source's id list instead, unless set is true. Returns false when the source has no list or key is absent.
 bool BSPathingLOSGridCell::BSPathingLOSGridCell_SetLocationSeen(BSPathingLocation* arLocation, bool abSeen)
 {
-    SharedPtr spmesh;
+    BSTSmartPointer_BSNavmesh spmesh;
     if (!BSNavmeshInfo_GetNavMesh_BSTSmartPointer(pNavMeshInfo, &spmesh))
         return false;
-    IdArray* ids = BSNavmesh_GetTrianglesForGridCell(spmesh.object, id);
+    IdArray* ids = BSNavmesh_GetTrianglesForGridCell(spmesh.pPtr, iNavMeshGridCellIndex);
     if (bAllSeen)
     {
         if (abSeen)
             return true;
         bAllSeen = false;
-        BSTArray_char_BSTArrayHeapAllocator_SetSize(&flags, ids->base.size);
+        BSTArray_char_BSTArrayHeapAllocator_SetSize(&SeenTriangleList, ids->base.size);
         for (uint32_t i = 0; i < ids->base.size; ++i)
         {
-            if (((uint16_t*)ids->allocator.data)[i] == arLocation->id)
-                ((int8_t*)flags.allocator.data)[i] = -1;
+            if (((uint16_t*)ids->allocator.data)[i] == arLocation->usTriangle)
+                ((int8_t*)SeenTriangleList.allocator.data)[i] = -1;
             else
-                ((int8_t*)flags.allocator.data)[i] = 1;
+                ((int8_t*)SeenTriangleList.allocator.data)[i] = 1;
         }
         return true;
     }
-    if (ids->base.size != flags.base.size)
+    if (ids->base.size != SeenTriangleList.base.size)
         return false;
     for (uint32_t i = 0; i < ids->base.size; ++i)
     {
-        if (((uint16_t*)ids->allocator.data)[i] == arLocation->id)
+        if (((uint16_t*)ids->allocator.data)[i] == arLocation->usTriangle)
         {
-            ((int8_t*)flags.allocator.data)[i] = abSeen ? 1 : -1;
+            ((int8_t*)SeenTriangleList.allocator.data)[i] = abSeen ? 1 : -1;
             return true;
         }
     }
@@ -1305,9 +1305,9 @@ class BSPathingLOSGridCell
 public:
     BSPathingLOSGridCell()
     {
-        allSeen = false;
-        navmeshInfo = nullptr;
-        navmeshCellIndex = UINT32_MAX;
+        bAllSeen = false;
+        pNavMeshInfo = nullptr;
+        iNavMeshGridCellIndex = UINT32_MAX;
     }
 
     void* operator new(size_t size) throw()
@@ -1324,10 +1324,10 @@ public:
     virtual void Read(BSPathingStreamRead& stream);
     virtual void Write(BSPathingStreamWrite& stream) const;
 
-    bool allSeen;
+    bool bAllSeen;
     SeenTriangleArray seenTriangles;
-    BSNavmeshInfo* navmeshInfo;
-    uint32_t navmeshCellIndex;
+    BSNavmeshInfo* pNavMeshInfo;
+    uint32_t iNavMeshGridCellIndex;
 };
 
 // src: reasoned name for the array of cell pointers owned by the grid.
@@ -1349,23 +1349,23 @@ class BSPathingLOSGrid
 public:
     virtual ~BSPathingLOSGrid();
 
-    LOSGridCellArray cells;
+    LOSGridCellArray LOSGridCells;
 };
 
 // src: PC_PDB_2019 0x14251d070
 struct LOSGridCellCopy
 {
-    BSPathingLOSGrid* destination;
+    BSPathingLOSGrid* arCopy;
 };
 
 int BSPathingLOSGridMap_lambda_cf1976af_operator_call(const LOSGridCellCopy* copier, BSPathingLOSGridCell* apLOSGridCell)
 {
     BSPathingLOSGridCell* cell = new BSPathingLOSGridCell;
     BSTArray_char_BSTArrayHeapAllocator_CopyTo_char_BSTArrayHeapAllocator(&apLOSGridCell->seenTriangles, &cell->seenTriangles);
-    cell->allSeen = apLOSGridCell->allSeen;
-    cell->navmeshInfo = apLOSGridCell->navmeshInfo;
-    cell->navmeshCellIndex = apLOSGridCell->navmeshCellIndex;
-    copier->destination->cells.Add(cell);
+    cell->bAllSeen = apLOSGridCell->bAllSeen;
+    cell->pNavMeshInfo = apLOSGridCell->pNavMeshInfo;
+    cell->iNavMeshGridCellIndex = apLOSGridCell->iNavMeshGridCellIndex;
+    copier->arCopy->LOSGridCells.Add(cell);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSPathingLOSGridMap_lambda_cf1976af_operator_call

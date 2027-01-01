@@ -64,9 +64,9 @@ public:
     void* unk188;
     void* unk190;
     uint32_t m_kWorldDir_z;
-    float outerSpotAngle;  // 19C
-    float innerSpotAngle;  // 1A0
-    float spotExponent;    // 1A4
+    float m_fOuterSpotAngle;  // 19C
+    float m_fInnerSpotAngle;  // 1A0
+    float m_fSpotExponent;    // 1A4
 };
 
 bool NiPointLight_IsEqual(NiSpotLight* light, NiSpotLight* other);  // NiPointLight::IsEqual
@@ -78,9 +78,9 @@ bool IsEqual(NiSpotLight* light, NiSpotLight* pObject)
     if (!NiPointLight_IsEqual(light, pObject)) {
         return false;
     }
-    if (light->outerSpotAngle != pObject->outerSpotAngle ||
-        light->spotExponent != pObject->spotExponent ||
-        light->innerSpotAngle != pObject->innerSpotAngle) {
+    if (light->m_fOuterSpotAngle != pObject->m_fOuterSpotAngle ||
+        light->m_fSpotExponent != pObject->m_fSpotExponent ||
+        light->m_fInnerSpotAngle != pObject->m_fInnerSpotAngle) {
         return false;
     }
     return true;

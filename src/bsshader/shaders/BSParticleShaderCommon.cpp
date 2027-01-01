@@ -132,11 +132,11 @@ const char* BSParticleShaderSamplers_GetString(uint32_t auiIndex)
 // A preprocessor define handed to the shader compiler (the layout of D3D_SHADER_MACRO): name and value.
 struct ShaderMacro
 {
-	const char* m_name;        // 00
-	const char* m_definition;  // 08
+	const char* Name;        // 00
+	const char* Definition;  // 08
 
 	ShaderMacro() {}
-	ShaderMacro(const char* a_name, const char* a_definition) : m_name(a_name), m_definition(a_definition) {}
+	ShaderMacro(const char* a_name, const char* a_definition) : Name(a_name), Definition(a_definition) {}
 };
 
 // Fills the defines of one shader variant (1 to 5) and ends the list with an empty entry; returns the list.
@@ -148,19 +148,19 @@ ShaderMacro* BSParticleShaderMacros_Get(unsigned int auiTechniqueID, ShaderMacro
 	{
 	case 1:
 		count = 1;
-		apMacros[0].m_name = "GRAYSCALE_TO_COLOR";
-		apMacros[0].m_definition = "";
+		apMacros[0].Name = "GRAYSCALE_TO_COLOR";
+		apMacros[0].Definition = "";
 		break;
 	case 2:
 		count = 1;
-		apMacros[0].m_name = "GRAYSCALE_TO_ALPHA";
-		apMacros[0].m_definition = "";
+		apMacros[0].Name = "GRAYSCALE_TO_ALPHA";
+		apMacros[0].Definition = "";
 		break;
 	case 3:
-		apMacros[count].m_name = "GRAYSCALE_TO_COLOR";
-		apMacros[count++].m_definition = "";
-		apMacros[count].m_name = "GRAYSCALE_TO_ALPHA";
-		apMacros[count++].m_definition = "";
+		apMacros[count].Name = "GRAYSCALE_TO_COLOR";
+		apMacros[count++].Definition = "";
+		apMacros[count].Name = "GRAYSCALE_TO_ALPHA";
+		apMacros[count++].Definition = "";
 		break;
 	case 4:
 		apMacros[count++] = ShaderMacro("ENVCUBE", "");
@@ -171,8 +171,8 @@ ShaderMacro* BSParticleShaderMacros_Get(unsigned int auiTechniqueID, ShaderMacro
 		apMacros[count++] = ShaderMacro("RAIN", "");
 		break;
 	}
-	apMacros[count].m_name = 0;
-	apMacros[count].m_definition = 0;
+	apMacros[count].Name = 0;
+	apMacros[count].Definition = 0;
 	return apMacros;
 }
 

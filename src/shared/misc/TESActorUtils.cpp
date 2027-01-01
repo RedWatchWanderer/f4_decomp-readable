@@ -51,7 +51,7 @@ struct Object;
 struct Object
 {
 	char pad00[0x1a];
-	unsigned char u1a;
+	unsigned char cFormType;
 	char pad1b[0x19d];
 	unsigned __int64 u1b8;
 };
@@ -63,7 +63,7 @@ unsigned __int64 ActorUtils_GetBodyPart3D_TESObject(Object* apThis, unsigned __i
 {
 	unsigned __int64 v2;
 	v2 = 0;
-	if (apThis->u1a == 0x2d)
+	if (apThis->cFormType == 0x2d)
 	{
 	unsigned __int64 u1b82 = apThis->u1b8;
 	unsigned __int64 v1;
@@ -95,7 +95,7 @@ public:
     char pad000[0x5d8];
     uint8_t* EquipSlotArray;
     char pad5e0[8];
-    uint32_t EquipSlotArraySize;
+    uint32_t EquipSlotArray_iSize;
 };
 
 
@@ -111,7 +111,7 @@ extern const BSFixedString FixedStrings_strWeaponLeft;
 const BSFixedString& ActorUtils::GetWeaponBoneName(const TESRace& arRace, BGSEquipIndex aEquipIndex)
 {
     uint8_t* name;
-    if (aEquipIndex.uiIndex < arRace.EquipSlotArraySize)
+    if (aEquipIndex.uiIndex < arRace.EquipSlotArray_iSize)
     {
         name = arRace.EquipSlotArray;
         uint64_t offset = aEquipIndex.uiIndex;
@@ -150,9 +150,9 @@ public:
     enum { kImmobile = 9 };
 
     uint8_t unk000[0x1a0];
-    uint32_t flags;  // 1A0: DATA flags
+    uint32_t Data_iFlags;  // 1A0: DATA flags
 
-    bool IsImmobile() const { return ((flags >> kImmobile) & 1) != 0; }
+    bool IsImmobile() const { return ((Data_iFlags >> kImmobile) & 1) != 0; }
 };
 
 class TESBoundObject {
@@ -162,23 +162,23 @@ public:
 
 class TESNPC : public TESBoundObject {
 public:
-    TESRace* race;  // 1B8
+    TESRace* pFormRace;  // 1B8
 };
 
 class TESObjectREFR {
 public:
     uint8_t unk000[0x1a];
-    uint8_t formType;  // 1A
+    uint8_t cFormType;  // 1A
     uint8_t unk01b[0xe0 - 0x1b];
-    TESBoundObject* objectReference;  // E0
+    TESBoundObject* data_pObjectReference;  // E0
 
-    TESBoundObject* GetObjectReference() const { return objectReference; }
+    TESBoundObject* GetObjectReference() const { return data_pObjectReference; }
 
     // Checked downcast: the reference itself when its form type is T's, otherwise null.
     template <class T>
     const T* As() const
     {
-        return formType == T::kFormType ? static_cast<const T*>(this) : 0;
+        return cFormType == T::kFormType ? static_cast<const T*>(this) : 0;
     }
 };
 
@@ -194,7 +194,7 @@ namespace ActorUtils {
 bool ActorUtils::IsImmobile(const TESObjectREFR& ref)
 {
     TESNPC* pnpc = ref.As<Actor>() ? static_cast<TESNPC*>(ref.GetObjectReference()) : 0;
-    return pnpc && pnpc->race && pnpc->race->IsImmobile();
+    return pnpc && pnpc->pFormRace && pnpc->pFormRace->IsImmobile();
 }
 }   // namespace ns_ActorUtils_IsImmobile
 

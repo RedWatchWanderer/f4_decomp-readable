@@ -29,17 +29,17 @@ extern TESIdleManager* BSTSingletonSDMBase_pinstanceS_TESIdleManager;
 class TESForm {
 public:
     char formBase[16];
-    unsigned formFlags;
+    unsigned iFormFlags;
     char formIDAndType[12];
-    bool IsDeleted() const { return ((formFlags >> 5) & 1) != 0; }
+    bool IsDeleted() const { return ((iFormFlags >> 5) & 1) != 0; }
 };
 class NiFormArray {
 public:
     char arrayStorage[20];
-    unsigned size;
+    unsigned m_uiSize;
 };
 struct IDLE_DATA {
-    unsigned char loopMin, loopMax, flags;
+    unsigned char cLoopMin, cLoopMax, cFlags;
 };
 class TESIdleForm : public TESForm {
 public:
@@ -58,14 +58,14 @@ bool TESIdleForm::InitParents(bool abForcePrevOnNext)
     bool success = true;
     TESIdleForm* parent = pParentIdle;
     TESIdleForm* previous = pPrevIdle;
-    if (data.flags & 1) {
+    if (data.cFlags & 1) {
         NiFormArray* loose = TESIdleManager_GetLooseIdleArray(BSTSingletonSDMBase_pinstanceS_TESIdleManager, this);
         if (!loose) {
             TESIdleManager_AddIdleAnimRoot_TESIdleForm(BSTSingletonSDMBase_pinstanceS_TESIdleManager, this);
             loose = TESIdleManager_GetLooseIdleArray(BSTSingletonSDMBase_pinstanceS_TESIdleManager, this);
         }
         if (loose)
-            NiFormArray_InsertFormAt(loose, loose->size, this);
+            NiFormArray_InsertFormAt(loose, loose->m_uiSize, this);
         else
             success = false;
         return success;
@@ -81,7 +81,7 @@ bool TESIdleForm::InitParents(bool abForcePrevOnNext)
                 index = previousIndex;
             }
             if (index == unsigned(-1) || IsDeleted())
-                index = parray->size + 1;
+                index = parray->m_uiSize + 1;
             NiFormArray_InsertFormAt(parray, index, this);
             TESIdleForm_FixNextIdles(this, parray);
             if (abForcePrevOnNext) {

@@ -58,28 +58,28 @@ class CombatBehaviorStack
 public:
     char* Allocate(unsigned int size)
     {
-        unsigned int end = used + size;
+        unsigned int end = uiSize + size;
         CombatBehaviorStack_CheckBuffer(this, end);
-        unsigned int start = used;
-        used = end;
+        unsigned int start = uiSize;
+        uiSize = end;
         return pBuffer + start;
     }
     char* pBuffer;
     unsigned int uiBufferSize;
-    unsigned int used;
+    unsigned int uiSize;
 };
 
 struct CombatBehaviorContextIndex
 {
-    CombatBehaviorContextIndex(unsigned int v) : value(v) {}
-    unsigned int value;
+    CombatBehaviorContextIndex(unsigned int v) : uiStackIndex(v) {}
+    unsigned int uiStackIndex;
     unsigned int reserved;
 };
 
 struct ObjectPtr
 {
-    ObjectPtr(CombatBehaviorThread* t, unsigned int i) : thread(t), index(i) {}
-    CombatBehaviorThread* thread;
+    ObjectPtr(CombatBehaviorThread* t, unsigned int i) : pThread(t), index(i) {}
+    CombatBehaviorThread* pThread;
     CombatBehaviorContextIndex index;
 };
 
@@ -108,7 +108,7 @@ void LocalCombatBehaviorTreeCreateContextNode::CombatBehaviorTreeCreateContextNo
     size = (size + sizeof(LocalCombatBehaviorContextThrow)) & ~3;
     new (apThread->Stack.Allocate(size)) LocalCombatBehaviorContextThrow;
     ObjectPtr* saved = (ObjectPtr*)apThread->Stack.Allocate(sizeof(ObjectPtr));
-    saved->thread = apThread->ContextPtr.thread;
+    saved->pThread = apThread->ContextPtr.pThread;
     saved->index = apThread->ContextPtr.index;
     apThread->ContextPtr = ObjectPtr(apThread, apThread->StackFrameArray_iSize - 1);
     if (apThread->eStatus != 1)

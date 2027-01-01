@@ -2,11 +2,11 @@
 
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     BSFixedString(const BSFixedString& other);
 };
 namespace BSScript {
-struct TypeInfo { uint64_t raw; };
+struct TypeInfo { uint64_t uData; };
 namespace ByteCode {
 class PackedInstructionStream {
 public:
@@ -34,11 +34,11 @@ protected:
 extern MemoryManager MemoryManager_Instance_cbuffer;  // cbuffer
 extern unsigned MemoryManager_Instance_uiinitFence;       // MemoryManager_Instance_uiinitFence
 template <class T> struct BSScrapArray {
-    void* allocator;
-    T* data;
-    unsigned capacity;
+    void* pScrapHeap;
+    T* pBuffer;
+    unsigned uiAllocSize;
     unsigned pad_;
-    unsigned count;
+    unsigned iSize;
 };
 
 namespace BSScript {
@@ -102,12 +102,12 @@ BSScript::Internal::ScriptFunction::ScriptFunction(CreationParameters& akParams)
       sDocString(akParams.sDocString), sSourceFilename(akParams.sSourceFilename) {
     kInstructions.Adopt(akParams.kInstructions);
     kDescTable.Adopt(akParams.kDescTable);
-    unsigned count = akParams.kLineNumbers.count;
+    unsigned count = akParams.kLineNumbers.iSize;
     if (count) {
         uiLineNumberCount = count;
         pLineNumbersA = new unsigned short[count];
         for (unsigned i = 0; i < uiLineNumberCount; i++) {
-            unsigned v = akParams.kLineNumbers.data[i];
+            unsigned v = akParams.kLineNumbers.pBuffer[i];
             unsigned short clamped = 0xffff;
             clamped = v < clamped ? (unsigned short)v : clamped;
             pLineNumbersA[i] = clamped;

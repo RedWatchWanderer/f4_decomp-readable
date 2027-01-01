@@ -41,11 +41,11 @@ struct NiBinaryStream {
     virtual void GetBufferInfo(BufferInfo& info);
     virtual size_t DoRead(void* data, size_t size) = 0;
     virtual size_t DoWrite(const void* data, size_t size) = 0;
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
 
     bool WriteBytes(const void* data, unsigned int size) {
         size_t written = DoWrite(data, size);
-        position += written;
+        m_uiAbsoluteCurrentPos += written;
         return written == size;
     }
 
@@ -62,7 +62,7 @@ struct NiStream {
     };
     const Methods* methods;
     uint8_t unknown08[0x398];
-    NiBinaryStream* output;
+    NiBinaryStream* m_pkOstr;
 
     void SaveLink(const NiObject* object) { methods->saveLink(this, object); }
 };
@@ -75,22 +75,22 @@ void NiColorA_SaveBinary(const NiPoint4*, NiStream&);
 class NiParticlesData : public NiObject {
 public:
     uint8_t state10[2];
-    uint16_t maxParticles, activeParticles;
+    uint16_t m_usVertices, m_usActive;
     uint8_t state16[10];
-    NiBound bound;
+    NiBound m_kBound;
     struct NiQuaternion;
-    NiQuaternion* rotations;
-    uint8_t state38[8];
-    NiColorA* colors;
-    float* radii;
-    float* sizes;
-    float* rotationAngles;
-    NiPoint3* rotationAxes;
+    NiQuaternion* m_pkRotations;
+    uint8_t pPositions[8];
+    NiColorA* pColors;
+    float* m_pfRadii;
+    float* m_pfSizes;
+    float* m_pfRotationAngles;
+    NiPoint3* m_pkRotationAxes;
     NiPoint4* subtextureOffsets;
-    uint8_t* textureIndices;
-    uint32_t numSubtextureOffsets;
-    float aspectRatio, speedToAspect2, speed1, speed2;
-    uint16_t aspectFlags;
+    uint8_t* m_pucTextureIndices;
+    uint32_t m_uiSubTextureOffsetCount;
+    float fAspectRatio, fSpeedToAspectAspect2, fSpeedToAspectSpeed1, fSpeedToAspectSpeed2;
+    uint16_t usFlags;
 
     void SaveBinary(NiStream& stream);
 };
@@ -100,46 +100,46 @@ void NiParticlesData::SaveBinary(NiStream& stream)
 {
     NiObject_SaveBinary(this, stream);
     uint32_t uiIgnoredGroupID = 0;
-    stream.output->Write(uiIgnoredGroupID);
-    stream.output->Write(maxParticles);
+    stream.m_pkOstr->Write(uiIgnoredGroupID);
+    stream.m_pkOstr->Write(m_usVertices);
     uint8_t ucunused = 0;
-    stream.output->Write(ucunused);
-    stream.output->Write(ucunused);
+    stream.m_pkOstr->Write(ucunused);
+    stream.m_pkOstr->Write(ucunused);
     bool bHasVertex = true;
-    stream.output->Write(bHasVertex);
+    stream.m_pkOstr->Write(bHasVertex);
     uint16_t usunused = 0;
-    stream.output->Write(usunused);
+    stream.m_pkOstr->Write(usunused);
     uint32_t uiunused = 0;
-    stream.output->Write(uiunused);
+    stream.m_pkOstr->Write(uiunused);
     bool bHasNormal = false;
-    stream.output->Write(bHasNormal);
-    NiBound_SaveBinary(&bound, stream);
-    bool bHasColor = colors != 0;
-    stream.output->Write(bHasColor);
-    stream.output->Write(usunused);
+    stream.m_pkOstr->Write(bHasNormal);
+    NiBound_SaveBinary(&m_kBound, stream);
+    bool bHasColor = pColors != 0;
+    stream.m_pkOstr->Write(bHasColor);
+    stream.m_pkOstr->Write(usunused);
     stream.SaveLink(0);
 
-    bool bRadii = radii != 0;
-    stream.output->Write(bRadii);
-    stream.output->Write(activeParticles);
-    bool bSize = sizes != 0;
-    stream.output->Write(bSize);
-    bool bHasRotation = rotations != 0;
-    stream.output->Write(bHasRotation);
-    bool bHasRotationAngles = rotationAngles != 0;
-    stream.output->Write(bHasRotationAngles);
-    bool bHasRotationAxes = rotationAxes != 0;
-    stream.output->Write(bHasRotationAxes);
-    bool bHasTextureIndices = textureIndices != 0;
-    stream.output->Write(bHasTextureIndices);
-    stream.output->Write(numSubtextureOffsets);
-    for (uint32_t ui = 0; ui < numSubtextureOffsets; ++ui)
+    bool bRadii = m_pfRadii != 0;
+    stream.m_pkOstr->Write(bRadii);
+    stream.m_pkOstr->Write(m_usActive);
+    bool bSize = m_pfSizes != 0;
+    stream.m_pkOstr->Write(bSize);
+    bool bHasRotation = m_pkRotations != 0;
+    stream.m_pkOstr->Write(bHasRotation);
+    bool bHasRotationAngles = m_pfRotationAngles != 0;
+    stream.m_pkOstr->Write(bHasRotationAngles);
+    bool bHasRotationAxes = m_pkRotationAxes != 0;
+    stream.m_pkOstr->Write(bHasRotationAxes);
+    bool bHasTextureIndices = m_pucTextureIndices != 0;
+    stream.m_pkOstr->Write(bHasTextureIndices);
+    stream.m_pkOstr->Write(m_uiSubTextureOffsetCount);
+    for (uint32_t ui = 0; ui < m_uiSubTextureOffsetCount; ++ui)
         NiColorA_SaveBinary(&subtextureOffsets[ui], stream);
-    stream.output->Write(aspectRatio);
-    stream.output->Write(aspectFlags);
-    stream.output->Write(speedToAspect2);
-    stream.output->Write(speed1);
-    stream.output->Write(speed2);
+    stream.m_pkOstr->Write(fAspectRatio);
+    stream.m_pkOstr->Write(usFlags);
+    stream.m_pkOstr->Write(fSpeedToAspectAspect2);
+    stream.m_pkOstr->Write(fSpeedToAspectSpeed1);
+    stream.m_pkOstr->Write(fSpeedToAspectSpeed2);
 }
 }   // namespace ns_NiParticlesData_SaveBinary
 
@@ -295,9 +295,9 @@ struct NiParticlesData {
     uint16_t m_usVertices;
     int16_t m_usActive;
     uint8_t pad16[0xa];
-    float boundX;
-    float boundY;
-    float boundZ;
+    float m_kBound_m_kCenter_x;
+    float m_kBound_m_kCenter_y;
+    float m_kBound_m_kCenter_z;
     float boundRadius;
     NiQuaternion* m_pkRotations;
     NiPoint3* pPositions;
@@ -329,9 +329,9 @@ NiParticlesData* NiParticlesData_ctor(NiParticlesData* self)
     (t2)[0] = NiParticlesData_vftable;
     auto t1 = (int8_t*)self;
     *(int32_t*)(0x12 + (t1)) = 0;
-    self->boundX = NiPoint3_ZERO;
-    self->boundY = NiPoint3_ZERO_y;
-    self->boundZ = NiPoint3_ZERO_z;
+    self->m_kBound_m_kCenter_x = NiPoint3_ZERO;
+    self->m_kBound_m_kCenter_y = NiPoint3_ZERO_y;
+    self->m_kBound_m_kCenter_z = NiPoint3_ZERO_z;
     (&self->boundRadius)[0] = 0.0f;
     self->m_pkRotations = 0;
     self->pPositions = 0;
@@ -421,9 +421,9 @@ extern "C" void BSTArrayBase_InitialReserve(void* self, void* functor, uint32_t 
 extern "C" uint8_t BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
 struct SortData {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
+    uint32_t SortDir_x;
+    uint32_t SortDir_y;
+    uint32_t SortDir_z;
     uint8_t unk0c[4];
     uint8_t unk10[0x20];
     uint8_t unk30[0x20];
@@ -436,9 +436,9 @@ struct FunctorHolder {
 
 extern "C" SortData* NiParticlesData_SortData_ctor(SortData* self, uint32_t auiVerts, const uint32_t* arDir)
 {
-    self->unk00 = arDir[0];
-    self->unk04 = arDir[1];
-    self->unk08 = arDir[2];
+    self->SortDir_x = arDir[0];
+    self->SortDir_y = arDir[1];
+    self->SortDir_z = arDir[2];
 
     uint8_t* a = self->unk10;
     *reinterpret_cast<void**>(a) = nullptr;
@@ -822,11 +822,11 @@ struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
     uint32_t unk10;
-    uint16_t unk14;
+    uint16_t m_usActive;
 };
 
 unsigned int NiParticlesData_GetActiveVertexCount(UnkObject* self) {
-    return self->unk14;
+    return self->m_usActive;
 }
 
 // @f4 0x141bd3a10  gamebryo/corelibs/nimain/NiParticlesData.h:38

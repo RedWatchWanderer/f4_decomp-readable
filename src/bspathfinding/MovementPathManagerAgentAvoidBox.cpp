@@ -147,14 +147,14 @@ MovementPathManagerAgentAvoidBox::~MovementPathManagerAgentAvoidBox()
 struct Setter {
     void* f00;
     void* f08;
-    void* f10;
+    void* pMovementState;
     void* f18;
     void* f20;
-    void* value28;
+    void* pRegisterInterface;
 };
 
 void MovementPathManagerAgentAvoidBox_RegisterWithController(Setter* self, void* value) {
-    self->value28 = value;
+    self->pRegisterInterface = value;
 }
 
 // @f4 0x14254b3d0  bspathfinding/MovementPathManagerAgentAvoidBox.cpp:144
@@ -309,7 +309,7 @@ struct IMovementParameters {
 
 struct BSPathingLockData {
     virtual ~BSPathingLockData();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 struct AvoidBoxRefPtr {
@@ -318,9 +318,9 @@ struct AvoidBoxRefPtr {
         BSPathingLockData* old = ptr;
         if (object != old) {
             if (object)
-                _InterlockedIncrement(&object->refCount);
+                _InterlockedIncrement(&object->uiRefCount);
             ptr = object;
-            if (old && !_InterlockedDecrement(&old->refCount))
+            if (old && !_InterlockedDecrement(&old->uiRefCount))
                 delete old;
         }
         return *this;
@@ -328,16 +328,16 @@ struct AvoidBoxRefPtr {
     BSPathingLockData* ptr;
 };
 
-struct AvoidBoxPathData {
+struct BSPathingRequest {
     char pad00[0xd0];
-    BSPathingLockData* avoidObject;
-    uint32_t flags;
+    BSPathingLockData* ActorAttributes_spLockData;
+    uint32_t ActorAttributes_uiData;
     char padDC[0x100 - 0xdc];
-    IMovementParameters* shape;
+    IMovementParameters* spDefaultParameters;
 };
 
-struct AvoidBoxPathRef {
-    AvoidBoxPathData* data;
+struct BSTSmartPointer_BSPathingRequest {
+    BSPathingRequest* pPtr;
 };
 
 extern bool bUseActorAvoidBox_uValue_str;
@@ -362,20 +362,20 @@ struct MovementPathManagerAgentAvoidBox {
     char path[0x8];
     bool active;
 
-    void Update(const AvoidBoxPathRef& ref, void* source) throw();
+    void Update(const BSTSmartPointer_BSPathingRequest& ref, void* source) throw();
 };
 
 // src: RTTI (MovementPathManagerAgentAvoidBox, virtual function slot 2), reasoned name
-void MovementPathManagerAgentAvoidBox::Update(const AvoidBoxPathRef& aspRequest, void* aspSolution) throw()
+void MovementPathManagerAgentAvoidBox::Update(const BSTSmartPointer_BSPathingRequest& aspRequest, void* aspSolution) throw()
 {
     if (bUseActorAvoidBox_uValue_str) {
         BSWriteLocker locker(&lock);
         Reset();
         BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(path, aspSolution);
-        IMovementParameters* shape = aspRequest.data->shape;
+        IMovementParameters* shape = aspRequest.pPtr->spDefaultParameters;
         radius = shape ? shape->GetDeceleration() : 2.0f;
-        active = (aspRequest.data->flags & 0xc) != 8;
-        avoidObject = aspRequest.data->avoidObject;
+        active = (aspRequest.pPtr->ActorAttributes_uiData & 0xc) != 8;
+        avoidObject = aspRequest.pPtr->ActorAttributes_spLockData;
     }
 }
 }   // namespace ns_MovementPathManagerAgentAvoidBox_SetNewPath
@@ -480,13 +480,13 @@ struct SubObject {
 // The object being dumped.  src: reasoned name
 struct Payload {
     unsigned char unknown000[0x30];
-    uint32_t id;        // 0x30
-    float amount;       // 0x34
+    uint32_t eState;        // 0x30
+    float fNormalizedDeceleration;       // 0x34
     unsigned char body[0x60];  // 0x38
-    SubObject* first;   // 0x98
-    SubObject* second;  // 0xa0
+    SubObject* spLastDoor;   // 0x98
+    SubObject* spLockData;  // 0xa0
     unsigned char unknown0a8[8];
-    uint8_t flags;      // 0xb0
+    uint8_t bCanOpenDoors;      // 0xb0
 };
 
 // Writes the body block.  src: traced callee
@@ -495,23 +495,23 @@ extern "C" void MovementAvoidBoxQuery_Write(void* body, Writer* writer);
 // Dumps the object through the writer interface.  src: reasoned name
 void MovementPathManagerAgentAvoidBox_SaveGame(Payload* self, Writer* writer)
 {
-    writer->vtbl->setUInt(writer, self->id);
-    writer->vtbl->setFloat(writer, self->amount);
+    writer->vtbl->setUInt(writer, self->eState);
+    writer->vtbl->setFloat(writer, self->fNormalizedDeceleration);
     MovementAvoidBoxQuery_Write(self->body, writer);
-    writer->vtbl->setByte(writer, self->flags);
+    writer->vtbl->setByte(writer, self->bCanOpenDoors);
 
-    if (self->first != NULL) {
-        uint32_t id = self->first->vtbl->getId(self->first);
+    if (self->spLastDoor != NULL) {
+        uint32_t id = self->spLastDoor->vtbl->getId(self->spLastDoor);
         writer->vtbl->setUInt(writer, id);
-        self->first->vtbl->writeFirst(self->first, writer);
+        self->spLastDoor->vtbl->writeFirst(self->spLastDoor, writer);
     } else {
         writer->vtbl->setUInt(writer, 0);
     }
 
-    if (self->second != NULL) {
-        uint32_t id = self->second->vtbl->getId(self->second);
+    if (self->spLockData != NULL) {
+        uint32_t id = self->spLockData->vtbl->getId(self->spLockData);
         writer->vtbl->setUInt(writer, id);
-        self->second->vtbl->writeSecond(self->second, writer);
+        self->spLockData->vtbl->writeSecond(self->spLockData, writer);
     } else {
         writer->vtbl->setUInt(writer, 0);
     }
@@ -547,12 +547,12 @@ struct MovementPathManagerAgentAvoidBoxLoadView {
     uint8_t unk00[0x18];
     AvoidBoxInterface base;   // 18
     uint8_t unk20[0x10];
-    uint32_t unk30;           // 30 (1 is stored as 0)
-    float unk34;              // 34
+    uint32_t eState;           // 30 (1 is stored as 0)
+    float fNormalizedDeceleration;              // 34
     uint8_t unk38[0x60];      // 38
     uint8_t unk98[8];         // 98
     uint8_t unkA0[0x10];      // A0
-    bool unkB0;               // B0
+    bool bCanOpenDoors;               // B0
 };
 
 void MovementAvoidBoxQuery_Read(void* value, AvoidBoxLoadStream* stream);   // loads the member at +0x38
@@ -567,14 +567,14 @@ void MovementPathManagerAgentAvoidBox_LoadGame(MovementPathManagerAgentAvoidBoxL
     {
         uint32_t value;
         stream->ReadUInt32(&value);
-        agent->unk30 = value;
+        agent->eState = value;
     }
-    stream->ReadFloat(&agent->unk34);
+    stream->ReadFloat(&agent->fNormalizedDeceleration);
     MovementAvoidBoxQuery_Read(agent->unk38, stream);
-    if (agent->unk30 == 1) {
-        agent->unk30 = 0;
+    if (agent->eState == 1) {
+        agent->eState = 0;
     }
-    stream->ReadBool(&agent->unkB0);
+    stream->ReadBool(&agent->bCanOpenDoors);
     BSTPathingFactoryManager_Read_BSPathingDoor(stream, agent->unk98);
     BSTPathingFactoryManager_Read_BSPathingLockData(stream, agent->unkA0);
 }
@@ -737,17 +737,17 @@ bool MovementPathManagerAgentAvoidBox::ProcessDoorOnPath(
 // @f4 0x14254c660  bscore/BSTScatterTable.h:342
 struct TableEntry
 {
-	uint32_t key;
-	void* value;
-	TableEntry* next;
+	uint32_t Key;
+	void* Value;
+	TableEntry* pNext;
 };
 
 struct TableHeader
 {
 	uint32_t unk00;
-	uint32_t capacity;
+	uint32_t uiSize;
 	uint64_t unk08;
-	TableEntry* sentinel;
+	TableEntry* pTerminator;
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
@@ -756,23 +756,23 @@ bool BSTScatterTableKernel_GetAt_MovementPathManagerAgentAvoidBox(TableHeader* t
 	TableEntry* found = NULL;
 	if (entries)
 	{
-		TableEntry* entry = &entries[hash & (table->capacity - 1)];
-		if (entry && entry->next)
+		TableEntry* entry = &entries[hash & (table->uiSize - 1)];
+		if (entry && entry->pNext)
 		{
 			do
 			{
-				if (entry->key == *key)
+				if (entry->Key == *key)
 				{
 					found = entry;
 					break;
 				}
-				entry = entry->next;
-			} while (entry && entry != table->sentinel);
+				entry = entry->pNext;
+			} while (entry && entry != table->pTerminator);
 		}
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*value = found->value;
+		*value = found->Value;
 	return ok;
 }
 
@@ -985,18 +985,18 @@ void BSPathingLocation_ctor(void* self);
 // Bounds object with a per-axis limit.  src: reasoned name
 struct AxisBounds {
     char pad000[0x30];
-    float limitX;   // +0x30
-    float limitY;   // +0x34
-    float limitZ;   // +0x38
+    float fRadius;   // +0x30
+    float fHeightOffset;   // +0x34
+    float fZAngle;   // +0x38
 };
 
 // Initialises the bounds with an unclamped limit on every axis.  src: reasoned name
 AxisBounds* MovementAvoidBoxQuery_ctor_MovementPathManagerAgentAvoidBox(AxisBounds* self)
 {
     BSPathingLocation_ctor(self);
-    self->limitX = 3.402823466e+38F;
-    self->limitY = 3.402823466e+38F;
-    self->limitZ = 3.402823466e+38F;
+    self->fRadius = 3.402823466e+38F;
+    self->fHeightOffset = 3.402823466e+38F;
+    self->fZAngle = 3.402823466e+38F;
     return self;
 }
 
@@ -1004,7 +1004,7 @@ AxisBounds* MovementAvoidBoxQuery_ctor_MovementPathManagerAgentAvoidBox(AxisBoun
 struct RefCounted
 {
 	virtual ~RefCounted();
-	long iRefCount;
+	long uiRefCount;
 };
 
 RefCounted** BSTSmartPointer_operator_assign_MovementPathManagerAgentAvoidBox(RefCounted** apThis, RefCounted* apObject)
@@ -1013,9 +1013,9 @@ RefCounted** BSTSmartPointer_operator_assign_MovementPathManagerAgentAvoidBox(Re
 	if (apObject != pOld)
 	{
 		if (apObject)
-			_InterlockedIncrement(&apObject->iRefCount);
+			_InterlockedIncrement(&apObject->uiRefCount);
 		*apThis = apObject;
-		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
+		if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
 			delete pOld;
 	}
 	return apThis;
@@ -1033,10 +1033,10 @@ struct Object {
     TESObjectREFR* door;
 };
 
-struct MovementMessagePtr {
-    Object* operator->() const { return pointer; }
+struct BSTSmartPointer_MovementMessage {
+    Object* operator->() const { return pPtr; }
 
-    Object* pointer;
+    Object* pPtr;
 };
 
 // src: PC_PDB_2019 BSPathingNode
@@ -1044,8 +1044,8 @@ class BSPathingNode {
 public:
     bool IsTeleportDoorNode() const;  // src: PC_PDB_2019 0x1424cb060
 
-    char location[0x30];
-    MovementMessagePtr spActionAtNode;
+    char Location[0x30];
+    BSTSmartPointer_MovementMessage spActionAtNode;
 };
 
 namespace BSContainer {
@@ -1384,40 +1384,40 @@ void BSTHashMapBase_GetAt_BSPathingLockData(Object* apArg1)
 // @f4 0x14254d140  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_MovementPathManagerAgentAvoidBox_2 {
 // One entry of the hash map: key, value, chain link.
-struct Entry {
-    uint32_t key;            // 00
-    void* value;             // 08
-    Entry* next;    // 10 (null when the slot is empty)
+struct BSTScatterTableEntry {
+    uint32_t Key;            // 00
+    void* Value;             // 08
+    BSTScatterTableEntry* pNext;    // 10 (null when the slot is empty)
 };
 
 // A BSTScatterTable keyed by uint32_t.
-struct ScatterTable {
+struct BSTScatterTableKernel {
     char pad00[4];
-    uint32_t capacity;          // 04
+    uint32_t uiSize;          // 04
     char pad08[8];
-    Entry* sentinel;   // 10 (end of chain)
+    BSTScatterTableEntry* pTerminator;   // 10 (end of chain)
 
-    Entry* BSTScatterTableKernel_GetAt_MovementPathManagerAgentAvoidBox_2(Entry* entries, uint32_t hash, const uint32_t& key);
+    BSTScatterTableEntry* BSTScatterTableKernel_GetAt_MovementPathManagerAgentAvoidBox_2(BSTScatterTableEntry* entries, uint32_t hash, const uint32_t& key);
 };
 
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
-Entry* ScatterTable::BSTScatterTableKernel_GetAt_MovementPathManagerAgentAvoidBox_2(Entry* apTable, uint32_t aHashValue, const uint32_t& aKey)
+BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_MovementPathManagerAgentAvoidBox_2(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey)
 {
-    Entry* result = NULL;
+    BSTScatterTableEntry* result = NULL;
     if (apTable != NULL)
     {
-        Entry* entry = &apTable[aHashValue & (capacity - 1)];
-        if (entry != NULL && entry->next != NULL)
+        BSTScatterTableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
+        if (entry != NULL && entry->pNext != NULL)
         {
             do
             {
-                if (entry->key == aKey)
+                if (entry->Key == aKey)
                 {
                     result = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry != NULL && entry != sentinel);
+                entry = entry->pNext;
+            } while (entry != NULL && entry != pTerminator);
         }
     }
     return result;
@@ -1428,28 +1428,28 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_MovementPathManagerAgentAvoidBo
 namespace ns_BSTScatterTableBase_GetAtImpl_BSPathingLockData {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
-struct Entry { uint32_t key; void* value; Entry* next; };
+struct BSTScatterTableEntry { uint32_t Key; void* Value; BSTScatterTableEntry* pNext; };
 
-struct Table {
+struct BSTScatterTableBase {
     uint8_t pad0[0x4];
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad8[0x8];
-    Entry* sentinel;
+    BSTScatterTableEntry* pTerminator;
     uint8_t pad18[0x600];
-    Entry* entries;
+    BSTScatterTableEntry* pTable;
 
-    __forceinline Entry* find(const uint32_t& key)
+    __forceinline BSTScatterTableEntry* find(const uint32_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
-        Entry* result = 0;
-        if (entries) {
-            Entry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry* result = 0;
+        if (pTable) {
+            BSTScatterTableEntry* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    if (e->Key == key) { result = e; break; }
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -1457,12 +1457,12 @@ struct Table {
 };
 
 // src: reasoned name (hash-table get: copies the mapped value out when the key is present)
-bool ScatterTableGet(Table* table, const uint32_t& aKey, void*& aValue)
+bool ScatterTableGet(BSTScatterTableBase* table, const uint32_t& aKey, void*& aValue)
 {
-    Entry* entry = table->find(aKey);
+    BSTScatterTableEntry* entry = table->find(aKey);
     bool found = entry != 0;
     if (found)
-        aValue = entry->value;
+        aValue = entry->Value;
     return found;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSPathingLockData
@@ -1471,28 +1471,28 @@ bool ScatterTableGet(Table* table, const uint32_t& aKey, void*& aValue)
 namespace ns_BSTFactoryManager_GetFactory_BSPathingLockData {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
-struct ScatterEntry { uint32_t key; void* value; ScatterEntry* next; };
+struct BSTScatterTableEntry { uint32_t Key; void* Value; BSTScatterTableEntry* pNext; };
 
-struct ScatterTable {
+struct BSTStaticHashMapBase_ScatterTableType {
     uint32_t pad0;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad8[8];
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* pTerminator;
     uint8_t pad18[0x600];
-    ScatterEntry* entries;
+    BSTScatterTableEntry* pTable;
 
-    __forceinline ScatterEntry* find(const uint32_t& key)
+    __forceinline BSTScatterTableEntry* find(const uint32_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
-        ScatterEntry* result = 0;
-        if (entries) {
-            ScatterEntry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry* result = 0;
+        if (pTable) {
+            BSTScatterTableEntry* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    if (e->Key == key) { result = e; break; }
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -1501,16 +1501,16 @@ struct ScatterTable {
 
 struct Owner {
     uint8_t pad0[0x8];
-    ScatterTable table;
+    BSTStaticHashMapBase_ScatterTableType table;
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
 void* ScatterTableFindValue(Owner* self, const uint32_t& arName)
 {
     void* value = 0;
-    ScatterEntry* e = self->table.find(arName);
+    BSTScatterTableEntry* e = self->table.find(arName);
     if (e)
-        value = e->value;
+        value = e->Value;
     return value;
 }
 }   // namespace ns_BSTFactoryManager_GetFactory_BSPathingLockData
@@ -1519,7 +1519,7 @@ void* ScatterTableFindValue(Owner* self, const uint32_t& arName)
 namespace ns_BSTPathingFactoryManager_Read_BSPathingLockData {
 struct BSPathingLockData {
     void (**vtbl)(void);
-    volatile long refCount;
+    volatile long uiRefCount;
 
     __forceinline void Read(BSStream* stream) {
         ((void (*)(BSPathingLockData*, BSStream*))vtbl[6])(this, stream);
@@ -1569,18 +1569,18 @@ struct FactoryManager {
     }
 };
 
-struct SmartPtr {
-    BSPathingLockData* ptr;
+struct BSTSmartPointer_BSPathingLockData {
+    BSPathingLockData* pPtr;
 
     __forceinline void Assign(BSPathingLockData* p) {
-        BSPathingLockData* old = ptr;
+        BSPathingLockData* old = pPtr;
         if (p != old) {
             if (p) {
-                _InterlockedIncrement(&p->refCount);
+                _InterlockedIncrement(&p->uiRefCount);
             }
-            ptr = p;
+            pPtr = p;
             if (old) {
-                if (_InterlockedDecrement(&old->refCount) == 0) {
+                if (_InterlockedDecrement(&old->uiRefCount) == 0) {
                     old->Delete();
                 }
             }
@@ -1588,10 +1588,10 @@ struct SmartPtr {
     }
 
     __forceinline void Clear() {
-        if (ptr != 0) {
-            BSPathingLockData* old = ptr;
-            ptr = 0;
-            if (old && (_InterlockedExchangeAdd(&old->refCount, -1) - 1) == 0) {
+        if (pPtr != 0) {
+            BSPathingLockData* old = pPtr;
+            pPtr = 0;
+            if (old && (_InterlockedExchangeAdd(&old->uiRefCount, -1) - 1) == 0) {
                 old->Delete();
             }
         }
@@ -1604,7 +1604,7 @@ void BSCRC32_GenerateCRC_2(uint32_t& outCrc, uint32_t val, uint32_t seed);
 }
 
 // src: PC_PDB_2019 0x14254d320
-bool LocalRead(BSStream* stream, SmartPtr& aspRetObject) {
+bool LocalRead(BSStream* stream, BSTSmartPointer_BSPathingLockData& aspRetObject) {
     uint32_t typeId;
     stream->ReadU32(typeId);
     if (typeId != 0) {
@@ -1617,7 +1617,7 @@ bool LocalRead(BSStream* stream, SmartPtr& aspRetObject) {
             created = e->creator->Create();
         }
         aspRetObject.Assign(created);
-        aspRetObject.ptr->Read(stream);
+        aspRetObject.pPtr->Read(stream);
     } else {
         aspRetObject.Clear();
     }
@@ -1630,21 +1630,21 @@ namespace ns_MovementAvoidBoxResultSignal_TryGet {
 // A reference-counted object whose first virtual slot destroys it.  src: reasoned name
 struct BSPathingDoor {
     virtual ~BSPathingDoor();
-    int32_t refCount;   // +0x08
+    int32_t uiRefCount;   // +0x08
 };
 
 // A slot carrying a small id and a reference-counted object.  src: reasoned name
 struct Result {
-    uint32_t id;            // +0x00
+    uint32_t eType;            // +0x00
     uint32_t pad04;         // +0x04
-    BSPathingDoor* object;     // +0x08
+    BSPathingDoor* spDoor;     // +0x08
 };
 
 // The source slot also owns the hand-off state word.  src: reasoned name
 struct MovementAvoidBoxResultSignal {
-    uint32_t id;            // +0x00
+    uint32_t Value_eType;            // +0x00
     uint32_t pad04;         // +0x04
-    BSPathingDoor* object;     // +0x08
+    BSPathingDoor* Value_spDoor;     // +0x08
     uint32_t eState;         // +0x10
     bool TryGet(Result* result);
 };
@@ -1656,17 +1656,17 @@ bool MovementAvoidBoxResultSignal::TryGet(Result* arRetValue)
     bool taken = _InterlockedCompareExchange((long*)&eState, -1, 1) == 1;
 
     if (taken) {
-        arRetValue->id = id;
+        arRetValue->eType = Value_eType;
 
-        BSPathingDoor* object = this->object;
-        BSPathingDoor* previous = arRetValue->object;
+        BSPathingDoor* object = this->Value_spDoor;
+        BSPathingDoor* previous = arRetValue->spDoor;
         if (object != previous) {
             if (object != NULL)
-                _InterlockedIncrement((long*)&object->refCount);
+                _InterlockedIncrement((long*)&object->uiRefCount);
 
-            arRetValue->object = object;
+            arRetValue->spDoor = object;
 
-            if (previous != NULL && _InterlockedDecrement((long*)&previous->refCount) == 0)
+            if (previous != NULL && _InterlockedDecrement((long*)&previous->uiRefCount) == 0)
                 delete previous;
         }
 

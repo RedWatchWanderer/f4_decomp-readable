@@ -195,14 +195,14 @@ public:
     virtual uint32_t getAllocatedSize(void* ptr, int size);
 
     char pad08[0x70];
-    char* begin;    // 0x78
+    char* pAllocBase;    // 0x78
     char pad80[0x20];
-    char* end;      // 0xa0
+    char* pAddressSpaceEnd;      // 0xa0
 };
 
 uint32_t bhkThreadMemorySource::getAllocatedSize(void* apPtr, int ainBytes)
 {
-    if (apPtr >= begin && apPtr < end)
+    if (apPtr >= pAllocBase && apPtr < pAddressSpaceEnd)
         return (ainBytes + 15) & ~15u;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -237,7 +237,7 @@ void bhkThreadMemorySource_CleanEndBlocks(bhkThreadMemorySource* self) throw();
 struct bhkThreadMemorySource
 {
     char pad00[0x10];
-    char lock[0x28];                // 0x10
+    char Lock[0x28];                // 0x10
     char* pRowA;                    // 0x38
     char pad40[0x20];
     HeapBlock* pFirstBlock;         // 0x60
@@ -250,7 +250,7 @@ struct bhkThreadMemorySource
 
 void bhkThreadMemorySource::bhkThreadMemorySource_AttemptMergeAndDecommit()
 {
-    Guard guard(lock);
+    Guard guard(Lock);
     uint32_t irow = uiUsedRows;
     char* item = pRowA;
     if (irow)
@@ -373,7 +373,7 @@ class bhkThreadMemorySource : public BaseAllocator, public IMemoryStoreBase
 public:
     BSCriticalSection kLock;
     uint8_t pad38[0x8C];
-    uint32_t uiUsedSpace;
+    uint32_t iTotalAllocated;
     virtual void* Allocate(uint64_t aiSize, uint32_t);
 };
 
@@ -390,7 +390,7 @@ void* bhkThreadMemorySource::Allocate(uint64_t aiSize, uint32_t)
     if (pBlock)
     {
         pBlock->uiHeader &= 0xBFFFFFFFFFFFFFFFULL;
-        pSelf->uiUsedSpace += pBlock->uiSize;
+        pSelf->iTotalAllocated += pBlock->uiSize;
         pResult = pBlock + 1;
     }
     kLockGuard.Unlock();
@@ -503,7 +503,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITIC
 struct HeapBlock {
 	unsigned __int64 uiMemSize;
 	HeapBlock* pPrevious;
-	HeapBlock* pFreeOrUsed;
+	HeapBlock* FreeOrUsed;
 	HeapBlock* pNextFree;
 
 	unsigned __int64 GetSize() const { return uiMemSize & 0x1fffffffffffffffull; }
@@ -632,27 +632,27 @@ FreeBlock* bhkThreadMemorySource_BlockPage_PopBlock(BlockPage* self)
 // @f4 0x141e229d0  bshavok/bhkThreadMemorySource.cpp:132
 struct FreeList {
     char unused0[0x10];
-    void* head;
+    void* pBlocks;
     char unused18[2];
-    uint16_t count;
+    uint16_t usFreeElem;
 };
 
 // Pushes a free block onto the list: links it to the old head, counts it and makes it the new head.
 void bhkThreadMemorySource_BlockPage_PushBlock(FreeList* list, void** apBlock)
 {
-    *apBlock = list->head;
-    ++list->count;
-    list->head = apBlock;
+    *apBlock = list->pBlocks;
+    ++list->usFreeElem;
+    list->pBlocks = apBlock;
 }
 
 // @f4 0x141e229f0  bshavok/bhkThreadMemorySource.cpp:171
 struct Node {
-    Node* next;
-    Node* prev;
+    Node* pLeft; // here a list link: next
+    Node* pRight; // here a list link: prev
     uint32_t unk10;
     uint32_t unk14;
-    uint16_t unk18;
-    uint16_t unk1a;
+    uint16_t usTotalElem;
+    uint16_t usFreeElem;
     uint32_t unk1c;
 };
 
@@ -669,7 +669,7 @@ struct List {
 
 extern "C" void bhkThreadMemorySource_Row_RemoveFullPage(List* self, Node* node)
 {
-    Node* next = node->prev;
+    Node* next = node->pRight;
     if (next == node) {
         self->head = nullptr;
         self->tail = nullptr;
@@ -680,14 +680,14 @@ extern "C" void bhkThreadMemorySource_Row_RemoveFullPage(List* self, Node* node)
         if (node == self->head) {
             self->head = next;
         }
-        Node* prev = node->next;
-        next->next = prev;
-        Node* prev2 = node->next;
-        prev2->prev = next;
+        Node* prev = node->pLeft;
+        next->pLeft = prev;
+        Node* prev2 = node->pLeft;
+        prev2->pRight = next;
     }
-    uint32_t size = node->unk18;
-    node->prev = nullptr;
-    node->next = nullptr;
+    uint32_t size = node->usTotalElem;
+    node->pRight = nullptr;
+    node->pLeft = nullptr;
     self->unk10 -= size;
     self->unk18 += 0xFFFFE000U;
 }
@@ -698,50 +698,50 @@ struct bhkThreadMemorySource_Row_AddPage_Item {
 };
 
 struct bhkThreadMemorySource_Row_AddPage_Block {
-    bhkThreadMemorySource_Row_AddPage_Block* next;
-    bhkThreadMemorySource_Row_AddPage_Block* prev;
-    bhkThreadMemorySource_Row_AddPage_Item* freeItems;
-    uint16_t itemCount;
-    uint16_t freeCount;
+    bhkThreadMemorySource_Row_AddPage_Block* pLeft; // here a list link: next
+    bhkThreadMemorySource_Row_AddPage_Block* pRight; // here a list link: prev
+    bhkThreadMemorySource_Row_AddPage_Item* pBlocks;
+    uint16_t usTotalElem;
+    uint16_t usFreeElem;
 };
 
 struct bhkThreadMemorySource_Row_AddPage_Pool {
-    bhkThreadMemorySource_Row_AddPage_Block* head;
-    bhkThreadMemorySource_Row_AddPage_Block* current;
-    uint32_t freeTotal;
+    bhkThreadMemorySource_Row_AddPage_Block* pPageList;
+    bhkThreadMemorySource_Row_AddPage_Block* pCurrAlloc;
+    uint32_t iTotalFreeBlocks;
     uint32_t pad;
-    uint32_t totalBytes;
-    int32_t itemSize;
+    uint32_t iTotalBytes;
+    int32_t iElemSize;
 };
 
 // Links a fresh block into the pool's block ring and threads its memory into a list of free items.
 void bhkThreadMemorySource_Row_AddPage(bhkThreadMemorySource_Row_AddPage_Pool* pool, bhkThreadMemorySource_Row_AddPage_Block* block, int bytes, bhkThreadMemorySource_Row_AddPage_Item* memory)
 {
-    pool->totalBytes += 0x2000;
-    if (pool->head) {
-        block->prev = pool->head;
-        block->next = pool->head->next;
-        pool->head->next->prev = block;
-        pool->head->next = block;
+    pool->iTotalBytes += 0x2000;
+    if (pool->pPageList) {
+        block->pRight = pool->pPageList;
+        block->pLeft = pool->pPageList->pLeft;
+        pool->pPageList->pLeft->pRight = block;
+        pool->pPageList->pLeft = block;
     } else {
-        block->next = block;
-        block->prev = block;
+        block->pLeft = block;
+        block->pRight = block;
     }
     bhkThreadMemorySource_Row_AddPage_Item* freeItems = 0;
     uint16_t count = 0;
-    while (bytes >= pool->itemSize) {
+    while (bytes >= pool->iElemSize) {
         memory->next = freeItems;
         freeItems = memory;
-        bytes -= pool->itemSize;
-        memory = (bhkThreadMemorySource_Row_AddPage_Item*)((char*)memory + pool->itemSize);
+        bytes -= pool->iElemSize;
+        memory = (bhkThreadMemorySource_Row_AddPage_Item*)((char*)memory + pool->iElemSize);
         ++count;
     }
-    block->freeItems = freeItems;
-    block->freeCount = count;
-    block->itemCount = count;
-    pool->current = block;
-    pool->freeTotal += count;
-    pool->head = block;
+    block->pBlocks = freeItems;
+    block->usFreeElem = count;
+    block->usTotalElem = count;
+    pool->pCurrAlloc = block;
+    pool->iTotalFreeBlocks += count;
+    pool->pPageList = block;
 }
 
 // @f4 0x141e22bf0  bshavok/bhkThreadMemorySource.cpp:387
@@ -756,8 +756,8 @@ class bhkThreadMemorySource
         HeapBlock* pFreeBlock;
         HeapBlock* pFirstBlock;
         HeapBlock* pLastBlock;
-        unsigned int uiFreeBlocks;
-        unsigned int uiBlockSize;
+        unsigned int iTotalBytes;
+        unsigned int iElemSize;
     };
 
     unsigned char allocatorBasesAndLock[0x38];
@@ -785,7 +785,7 @@ class bhkThreadMemorySource
     void AddRow(unsigned int blockSize)
     {
         memset(pRowA + uiUsedRows, 0, sizeof(Row));
-        pRowA[uiUsedRows].uiBlockSize = blockSize;
+        pRowA[uiUsedRows].iElemSize = blockSize;
         ++uiUsedRows;
     }
 };
@@ -1000,11 +1000,11 @@ public:
     FLAG_MASK = 0xe000000000000000ULL,
     UNCOMMITTED = 0x2000000000000000ULL,
   };
-  unsigned __int64 uiSizeAndFlags;
-  HeapBlock *pPrevBlock;
+  unsigned __int64 uiMemSize;
+  HeapBlock *pPrevious;
   void *pad10[2];
 
-  unsigned __int64 GetSize() const { return uiSizeAndFlags & SIZE_MASK; }
+  unsigned __int64 GetSize() const { return uiMemSize & SIZE_MASK; }
   char *GetData() { return reinterpret_cast<char *>(this + 1); }
   HeapBlock *GetNextBlock() { return reinterpret_cast<HeapBlock *>(GetData() + GetSize()); }
   void InitAsFree(unsigned __int64 aiSize);
@@ -1043,7 +1043,7 @@ bool bhkThreadMemorySource::TryUseBlockForAllocation(HeapBlock *apBlock, unsigne
   if (static_cast<unsigned int>(uiRemaining) >= aiSplitMin + sizeof(HeapBlock)) {
     HeapBlock *pNewBlock = reinterpret_cast<HeapBlock *>(apBlock->GetData() + ainBytes);
     unsigned __int64 inewBlockSize = uiRemaining - sizeof(HeapBlock);
-    unsigned __int64 uinewBlockDecommitted = apBlock->uiSizeAndFlags & HeapBlock::UNCOMMITTED;
+    unsigned __int64 uinewBlockDecommitted = apBlock->uiMemSize & HeapBlock::UNCOMMITTED;
     bool bCommitted = true;
     if (uinewBlockDecommitted) {
       char *pEnd = apBlock->GetData() + iSize;
@@ -1056,21 +1056,21 @@ bool bhkThreadMemorySource::TryUseBlockForAllocation(HeapBlock *apBlock, unsigne
       } else {
         if (pCommitEnd == reinterpret_cast<char *>(pNewBlock) + uiRemaining)
           uinewBlockDecommitted = 0;
-        apBlock->uiSizeAndFlags &= ~HeapBlock::UNCOMMITTED;
+        apBlock->uiMemSize &= ~HeapBlock::UNCOMMITTED;
       }
     }
     if (bCommitted) {
       pNewBlock->InitAsFree(inewBlockSize);
-      pNewBlock->pPrevBlock = apBlock;
-      pNewBlock->uiSizeAndFlags |= uinewBlockDecommitted & HeapBlock::UNCOMMITTED;
+      pNewBlock->pPrevious = apBlock;
+      pNewBlock->uiMemSize |= uinewBlockDecommitted & HeapBlock::UNCOMMITTED;
       if (apBlock == pLastBlock)
         pLastBlock = pNewBlock;
       else
-        pNewBlock->GetNextBlock()->pPrevBlock = pNewBlock;
+        pNewBlock->GetNextBlock()->pPrevious = pNewBlock;
       AddFreeBlock(pNewBlock, inewBlockSize);
       ++iTotalBlocks;
-      apBlock->uiSizeAndFlags &= HeapBlock::FLAG_MASK;
-      apBlock->uiSizeAndFlags |= ainBytes;
+      apBlock->uiMemSize &= HeapBlock::FLAG_MASK;
+      apBlock->uiMemSize |= ainBytes;
       MergeBlocksAdjacentToUpwards(pNewBlock);
       if (bAllowDecommits)
         DecommitPages(pNewBlock);
@@ -1160,21 +1160,21 @@ class bhkThreadMemorySource
 public:
     struct BlockPage
     {
-        BlockPage* pPrev;              // 00
-        BlockPage* pNext;              // 08
-        void* pFreeList;               // 10
-        unsigned short usTotalBlocks;  // 18
-        unsigned short usFreeBlocks;   // 1A
+        BlockPage* pLeft;              // 00
+        BlockPage* pRight;              // 08
+        void* pBlocks;               // 10
+        unsigned short usTotalElem;  // 18
+        unsigned short usFreeElem;   // 1A
     };
 
     struct Row
     {
         BlockPage* pPageList;  // 00
-        BlockPage* pCurrPage;  // 08
-        int iFreeBlocks;       // 10
-        int iUsedBlocks;       // 14
+        BlockPage* pCurrAlloc;  // 08
+        int iTotalFreeBlocks;       // 10
+        int iTotalAllocatedBlocks;       // 14
         int iTotalBytes;       // 18
-        int iBlockSize;        // 1C
+        int iElemSize;        // 1C
     };
 
 private:
@@ -1186,15 +1186,15 @@ static __forceinline void AddPageToRow(bhkThreadMemorySource::Row& arRow, bhkThr
 {
     if (arRow.pPageList)
     {
-        apPage->pNext = arRow.pPageList;
-        apPage->pPrev = arRow.pPageList->pPrev;
-        arRow.pPageList->pPrev->pNext = apPage;
-        arRow.pPageList->pPrev = apPage;
+        apPage->pRight = arRow.pPageList;
+        apPage->pLeft = arRow.pPageList->pLeft;
+        arRow.pPageList->pLeft->pRight = apPage;
+        arRow.pPageList->pLeft = apPage;
     }
     else
     {
-        apPage->pNext = apPage;
-        apPage->pPrev = apPage;
+        apPage->pRight = apPage;
+        apPage->pLeft = apPage;
         arRow.pPageList = apPage;
     }
 }
@@ -1204,20 +1204,20 @@ static __forceinline void BuildFreeList(bhkThreadMemorySource::Row& arRow, bhkTh
     void* pFree = 0;
     unsigned short usCount = 0;
     int iRemaining = 0x2000;
-    while (iRemaining >= arRow.iBlockSize)
+    while (iRemaining >= arRow.iElemSize)
     {
         *(void**)apBuffer = pFree;
         pFree = apBuffer;
-        iRemaining -= arRow.iBlockSize;
-        apBuffer += arRow.iBlockSize;
+        iRemaining -= arRow.iElemSize;
+        apBuffer += arRow.iElemSize;
         ++usCount;
     }
-    apPage->pFreeList = pFree;
-    apPage->usFreeBlocks = usCount;
-    apPage->usTotalBlocks = usCount;
-    arRow.pCurrPage = apPage;
+    apPage->pBlocks = pFree;
+    apPage->usFreeElem = usCount;
+    apPage->usTotalElem = usCount;
+    arRow.pCurrAlloc = apPage;
     arRow.pPageList = apPage;
-    arRow.iFreeBlocks += usCount;
+    arRow.iTotalFreeBlocks += usCount;
 }
 
 // src: PC_PDB_2019 0x141e23330
@@ -1225,19 +1225,19 @@ void* bhkThreadMemorySource::BaseRowBlockAllocate(Row& arRow, int& arOutBytes, b
 {
     void* pResult = 0;
     BlockPage* pPage;
-    if (arRow.iFreeBlocks != 0)
+    if (arRow.iTotalFreeBlocks != 0)
     {
-        pPage = arRow.pCurrPage;
+        pPage = arRow.pCurrAlloc;
         if (!pPage)
         {
             BlockPage* pHead = arRow.pPageList;
             pPage = pHead;
-            for (BlockPage* pIter = pHead->pNext; pIter != pHead; pIter = pIter->pNext)
+            for (BlockPage* pIter = pHead->pRight; pIter != pHead; pIter = pIter->pRight)
             {
-                if (pIter->usFreeBlocks == 0)
+                if (pIter->usFreeElem == 0)
                     break;
-                if (pIter->usFreeBlocks < pPage->usFreeBlocks
-                    || (pIter->usFreeBlocks == pPage->usFreeBlocks && pIter > pPage))
+                if (pIter->usFreeElem < pPage->usFreeElem
+                    || (pIter->usFreeElem == pPage->usFreeElem && pIter > pPage))
                     pPage = pIter;
             }
         }
@@ -1251,51 +1251,51 @@ void* bhkThreadMemorySource::BaseRowBlockAllocate(Row& arRow, int& arOutBytes, b
             arRow.iTotalBytes += 0x2000;
             if (arRow.pPageList)
             {
-                pPage->pNext = arRow.pPageList;
-                pPage->pPrev = arRow.pPageList->pPrev;
-                arRow.pPageList->pPrev->pNext = pPage;
-                arRow.pPageList->pPrev = pPage;
+                pPage->pRight = arRow.pPageList;
+                pPage->pLeft = arRow.pPageList->pLeft;
+                arRow.pPageList->pLeft->pRight = pPage;
+                arRow.pPageList->pLeft = pPage;
             }
             else
             {
-                pPage->pPrev = pPage;
-                pPage->pNext = pPage;
+                pPage->pLeft = pPage;
+                pPage->pRight = pPage;
             }
             BuildFreeList(arRow, pPage, pbuffer);
         }
     }
     if (pPage)
     {
-        pResult = pPage->pFreeList;
-        pPage->pFreeList = *(void**)pResult;
-        --pPage->usFreeBlocks;
-        --arRow.iFreeBlocks;
-        ++arRow.iUsedBlocks;
-        arOutBytes = arRow.iBlockSize;
-        if (pPage->usFreeBlocks == 0)
+        pResult = pPage->pBlocks;
+        pPage->pBlocks = *(void**)pResult;
+        --pPage->usFreeElem;
+        --arRow.iTotalFreeBlocks;
+        ++arRow.iTotalAllocatedBlocks;
+        arOutBytes = arRow.iElemSize;
+        if (pPage->usFreeElem == 0)
         {
-            BlockPage* pNext = pPage->pNext;
+            BlockPage* pNext = pPage->pRight;
             if (pNext == pPage)
             {
                 arRow.pPageList = 0;
-                arRow.pCurrPage = 0;
+                arRow.pCurrAlloc = 0;
             }
             else
             {
-                if (pPage == arRow.pCurrPage)
-                    arRow.pCurrPage = 0;
+                if (pPage == arRow.pCurrAlloc)
+                    arRow.pCurrAlloc = 0;
                 if (pPage == arRow.pPageList)
                     arRow.pPageList = pNext;
-                pNext->pPrev = pPage->pPrev;
-                pPage->pPrev->pNext = pNext;
+                pNext->pLeft = pPage->pLeft;
+                pPage->pLeft->pRight = pNext;
             }
-            pPage->pNext = 0;
-            pPage->pPrev = 0;
+            pPage->pRight = 0;
+            pPage->pLeft = 0;
             AddPageToRow(arRow, pPage);
         }
         else
         {
-            arRow.pCurrPage = pPage;
+            arRow.pCurrAlloc = pPage;
         }
     }
     return pResult;
@@ -1873,9 +1873,9 @@ public:
         int32_t size;
         uint64_t flags;
     };
-    HeapBlock* pNextEnd;
-    HeapBlock* pPrev;
-    HeapBlock* pNext;
+    HeapBlock* pPrevious;
+    HeapBlock* FreeOrUsed; // here a list link: prev
+    HeapBlock* pNextFree;
 };
 
 struct BhkAllocatorBase { void* vftable; };
@@ -1913,15 +1913,15 @@ void bhkThreadMemorySource::CleanEndBlocks()
         const int index = (int)(((uint64_t)block->size + 15) >> 4);
         if (index < 41) {
             if (pListA[index] == block)
-                pListA[index] = block->pNext;
-            HeapBlock* prev = block->pPrev;
-            HeapBlock* next = block->pNext;
+                pListA[index] = block->pNextFree;
+            HeapBlock* prev = block->FreeOrUsed;
+            HeapBlock* next = block->pNextFree;
             if (prev)
-                prev->pNext = next;
+                prev->pNextFree = next;
             if (next)
-                next->pPrev = prev;
-            block->pPrev = 0;
-            block->pNext = 0;
+                next->FreeOrUsed = prev;
+            block->FreeOrUsed = 0;
+            block->pNextFree = 0;
         } else {
             HeapBlockFreeHead_TreeRemove(block);
         }
@@ -1929,7 +1929,7 @@ void bhkThreadMemorySource::CleanEndBlocks()
         --iTotalFreeBlocks;
         --iTotalBlocks;
         allocEnd = (char*)block;
-        block = block->pNextEnd;
+        block = block->pPrevious;
     }
 
     if (!block)
@@ -2019,7 +2019,7 @@ extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* address, siz
 struct BlockPage
 {
     void* pLeft;              // 0x00
-    BlockPage* next;     // 0x08 next free descriptor
+    BlockPage* pRight;     // 0x08 next free descriptor
     uint64_t pBlocks;          // 0x10
     uint64_t data18;          // 0x18
 };
@@ -2054,7 +2054,7 @@ struct bhkThreadMemorySource
     MegaBlockPage* pMegaBlockPageList;          // 0xa8 blocks with free pages, fullest first
     MegaBlockPage* pCurrMegaBlockPageAlloc;         // 0xb0
     uint32_t iAddressSpaceSize;        // 0xb8
-    uint32_t freePages;         // 0xbc
+    uint32_t iTotalFreeBlockPages;         // 0xbc
     uint32_t uiUsedRows;     // 0xc0
     uint32_t iTotalAllocated;    // 0xc4
 
@@ -2065,7 +2065,7 @@ BlockPage* bhkThreadMemorySource::bhkThreadMemorySource_AllocBlockPage(void** ar
 {
     BlockPage* result = 0;
     MegaBlockPage* block = 0;
-    if (freePages != 0) {
+    if (iTotalFreeBlockPages != 0) {
         block = pCurrMegaBlockPageAlloc;
         if (!block) {
             MegaBlockPage* head = pMegaBlockPageList;
@@ -2101,7 +2101,7 @@ BlockPage* bhkThreadMemorySource::bhkThreadMemorySource_AllocBlockPage(void** ar
                 block->freePages = 255;
                 block->bDecommitted = false;
                 iTotalAllocated += sizeof(MegaBlockPage);
-                freePages += 255;
+                iTotalFreeBlockPages += 255;
             }
         }
     }
@@ -2111,7 +2111,7 @@ BlockPage* bhkThreadMemorySource::bhkThreadMemorySource_AllocBlockPage(void** ar
         if (descriptor) {
             const ptrdiff_t offset = reinterpret_cast<char*>(descriptor) - reinterpret_cast<char*>(block) - 0x1fe000;
             *arpOutBuffer = reinterpret_cast<char*>(block) + ((offset << 8) & ~static_cast<ptrdiff_t>(0x1fff));
-            block->pFreeBlockPages = descriptor->next;
+            block->pFreeBlockPages = descriptor->pRight;
         } else {
             *arpOutBuffer = reinterpret_cast<char*>(block) + block->NextBlockPageAlloc * static_cast<int>(sizeof(Page));
             descriptor = &block->descriptors[block->NextBlockPageAlloc];
@@ -2119,12 +2119,12 @@ BlockPage* bhkThreadMemorySource::bhkThreadMemorySource_AllocBlockPage(void** ar
         }
 
         if (--block->freePages != 0) {
-            --freePages;
+            --iTotalFreeBlockPages;
             pCurrMegaBlockPageAlloc = block;
         } else if (pMegaBlockPageList) {
             MegaBlockPage* next = block->next;
             if (next == block) {
-                --freePages;
+                --iTotalFreeBlockPages;
                 pCurrMegaBlockPageAlloc = 0;
             } else {
                 if (block == pCurrMegaBlockPageAlloc)
@@ -2137,12 +2137,12 @@ BlockPage* bhkThreadMemorySource::bhkThreadMemorySource_AllocBlockPage(void** ar
                 block->prev = pMegaBlockPageList->prev;
                 pMegaBlockPageList->prev->next = block;
                 pMegaBlockPageList->prev = block;
-                --freePages;
+                --iTotalFreeBlockPages;
             }
         } else {
             block->next = block;
             block->prev = block;
-            --freePages;
+            --iTotalFreeBlockPages;
             pMegaBlockPageList = block;
         }
         result = descriptor;
@@ -2153,9 +2153,9 @@ BlockPage* bhkThreadMemorySource::bhkThreadMemorySource_AllocBlockPage(void** ar
 
 // @f4 0x141e24550  bshavok/bhkThreadMemorySource.cpp:1320
 namespace ns_bhkThreadMemorySource_FreeBlockPage {
-struct PageFreeBlock {
-    void* unk00;
-    PageFreeBlock* next;
+struct bhkThreadMemorySource_BlockPage {
+    void* pLeft;
+    bhkThreadMemorySource_BlockPage* pRight; // here a list link: next
 };
 
 // A 2 MB page of equal blocks; its bookkeeping sits at the end of the page.
@@ -2163,60 +2163,60 @@ struct BlockPage {
     char blocks[0x1fffe0];
     BlockPage* prev;
     BlockPage* next;
-    PageFreeBlock* freeList;
+    bhkThreadMemorySource_BlockPage* freeList;
     unsigned short freeCount;
 };
 
-struct BlockPageAllocator {
+struct bhkThreadMemorySource {
     char pad00[0x98];
-    BlockPage* decommitPage;
+    BlockPage* pBlockPageCommit;
     char pad0a0[0x8];
-    BlockPage* currentPage;
-    BlockPage* firstFreePage;
+    BlockPage* pMegaBlockPageList;
+    BlockPage* pCurrMegaBlockPageAlloc;
     char pad0b8[0x4];
-    int freeBlocks;
+    int iTotalFreeBlockPages;
     char pad0c0[0x4];
-    unsigned int committedBytes;
+    unsigned int iTotalAllocated;
     char pad0c8[0x8];
-    bool decommitEmptyPages;
+    bool bAllowDecommits;
 };
 
 // src: reasoned name (returns a block to its 2 MB page: free-list push, re-links a page that was full, decommits an emptied page)
-void BlockPageAllocator_FreeBlock(BlockPageAllocator* allocator, PageFreeBlock* apPage, BlockPage* apOwner)
+void BlockPageAllocator_FreeBlock(bhkThreadMemorySource* allocator, bhkThreadMemorySource_BlockPage* apPage, BlockPage* apOwner)
 {
-    apPage->next = apOwner->freeList;
+    apPage->pRight = apOwner->freeList;
     ++apOwner->freeCount;
     apOwner->freeList = apPage;
-    ++allocator->freeBlocks;
+    ++allocator->iTotalFreeBlockPages;
     if (apOwner->freeCount == 1) {
         BlockPage* pright = apOwner->next;
-        if (pright != apOwner && apOwner != allocator->currentPage) {
+        if (pright != apOwner && apOwner != allocator->pMegaBlockPageList) {
             pright->prev = apOwner->prev;
             apOwner->prev->next = pright;
-            apOwner->next = allocator->currentPage;
-            apOwner->prev = allocator->currentPage->prev;
-            allocator->currentPage->prev->next = apOwner;
-            allocator->currentPage->prev = apOwner;
-            allocator->currentPage = apOwner;
+            apOwner->next = allocator->pMegaBlockPageList;
+            apOwner->prev = allocator->pMegaBlockPageList->prev;
+            allocator->pMegaBlockPageList->prev->next = apOwner;
+            allocator->pMegaBlockPageList->prev = apOwner;
+            allocator->pMegaBlockPageList = apOwner;
         }
-        if (allocator->firstFreePage == 0) {
-            allocator->firstFreePage = apOwner;
+        if (allocator->pCurrMegaBlockPageAlloc == 0) {
+            allocator->pCurrMegaBlockPageAlloc = apOwner;
         }
-    } else if (apOwner->freeCount == 0xff && allocator->decommitEmptyPages) {
+    } else if (apOwner->freeCount == 0xff && allocator->bAllowDecommits) {
         BlockPage* pright = apOwner->next;
-        if (pright != apOwner && allocator->freeBlocks - 0xff > 0 && apOwner == allocator->decommitPage) {
-            if (apOwner == allocator->firstFreePage) {
-                allocator->firstFreePage = 0;
+        if (pright != apOwner && allocator->iTotalFreeBlockPages - 0xff > 0 && apOwner == allocator->pBlockPageCommit) {
+            if (apOwner == allocator->pCurrMegaBlockPageAlloc) {
+                allocator->pCurrMegaBlockPageAlloc = 0;
             }
-            if (apOwner == allocator->currentPage) {
-                allocator->currentPage = pright;
+            if (apOwner == allocator->pMegaBlockPageList) {
+                allocator->pMegaBlockPageList = pright;
             }
             pright->prev = apOwner->prev;
             apOwner->prev->next = pright;
-            allocator->decommitPage = (BlockPage*)((char*)allocator->decommitPage + 0x200000);
+            allocator->pBlockPageCommit = (BlockPage*)((char*)allocator->pBlockPageCommit + 0x200000);
             VirtualFree(apOwner, 0x200000, MEM_DECOMMIT);
-            allocator->freeBlocks -= 0xff;
-            allocator->committedBytes -= 0x200000;
+            allocator->iTotalFreeBlockPages -= 0xff;
+            allocator->iTotalAllocated -= 0x200000;
         }
     }
 }

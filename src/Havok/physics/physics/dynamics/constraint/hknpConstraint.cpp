@@ -128,14 +128,14 @@ public:
 class hknpConstraintCinfo {
 public:
   hkRefPtr<hkpConstraintData> m_constraintData;
-  hknpBodyId m_bodyIdA, m_bodyIdB;
+  hknpBodyId m_bodyA, m_bodyB;
   hknpConstraint::Flags m_flags;
 };
 
 // src: shared symbol map 0x141760e00
 void hknpConstraint::init(const hknpConstraintCinfo &cinfo,
                           hknpConstraintId id) {
-  _initPermanent(cinfo.m_bodyIdA, cinfo.m_bodyIdB, cinfo.m_constraintData, id,
+  _initPermanent(cinfo.m_bodyA, cinfo.m_bodyB, cinfo.m_constraintData, id,
                  cinfo.m_flags);
 }
 }   // namespace ns_hknpConstraint_init
@@ -407,8 +407,8 @@ struct hkpConstraintInfo
     int                      m_numSolverResults;   // 0x08
     int                      m_numSolverElemTemps; // 0x0c
     const hkpConstraintAtom* m_atoms;              // 0x10
-    int                      m_sizeOfAtoms;        // 0x18
-    int                      m_sizeOfRuntime;      // 0x1c
+    int                      m_sizeOfAllAtoms;        // 0x18
+    int                      m_extraSchemaSize;      // 0x1c
 };
 
 class hkpConstraintData : public hkReferencedObject
@@ -490,7 +490,7 @@ void hknpConstraint::_initCommon(hknpBodyId bodyIdA, hknpBodyId bodyIdB, hkpCons
     m_bodyIdA = bodyIdA;
     m_bodyIdB = bodyIdB;
 
-    constraintInfo.m_sizeOfRuntime = 0;
+    constraintInfo.m_extraSchemaSize = 0;
     data->getConstraintInfo(constraintInfo);
 
     m_atoms = constraintInfo.m_atoms;
@@ -505,10 +505,10 @@ void hknpConstraint::_initCommon(hknpBodyId bodyIdA, hknpBodyId bodyIdB, hkpCons
         m_type = (unsigned char)data->getType();
     }
 
-    m_sizeOfAtoms = (unsigned short)constraintInfo.m_sizeOfAtoms;
+    m_sizeOfAtoms = (unsigned short)constraintInfo.m_sizeOfAllAtoms;
 
     // m_sizeOfSchemas holds the schema size plus the runtime size
-    unsigned short schemas = (unsigned short)constraintInfo.m_sizeOfRuntime;
+    unsigned short schemas = (unsigned short)constraintInfo.m_extraSchemaSize;
     schemas += (unsigned short)constraintInfo.m_sizeOfSchemas;
     m_sizeOfSchemas = schemas;
 
@@ -662,8 +662,8 @@ public:
     };
     struct RuntimeInfo
     {
-        int runtimeSize;
-        int numSolverResults;
+        int m_sizeOfExternalRuntime;
+        int m_numSolverResults;
     };
 
     virtual int getType() const;
@@ -758,8 +758,8 @@ void hknpConstraint::_initPermanent(hknpBodyId bodyIdA, hknpBodyId bodyIdB, hkpC
     hkpConstraintData::RuntimeInfo runtimeInfo;
     data->getRuntimeInfo((m_flags.get() & 1) != 0, runtimeInfo);
 
-    const unsigned int runtimeSize = runtimeInfo.runtimeSize;
-    m_numSolverResults = (unsigned char)runtimeInfo.numSolverResults;
+    const unsigned int runtimeSize = runtimeInfo.m_sizeOfExternalRuntime;
+    m_numSolverResults = (unsigned char)runtimeInfo.m_numSolverResults;
     m_runtime = 0;
 
     if (runtimeSize)

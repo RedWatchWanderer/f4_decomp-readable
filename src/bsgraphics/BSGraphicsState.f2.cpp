@@ -144,42 +144,42 @@ struct CameraAxis {
     __m128 direction() const { return _mm_setr_ps(x, y, z, 0.0f); }
 };
 struct CameraFrustum {
-    float left, right, top, bottom, nearPlane, farPlane;
-    bool orthographic;
+    float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
+    bool m_bOrtho;
 };
 struct Camera {
     char nodeState[0x70];
-    CameraAxis rotation[3];
-    CameraPoint position;
+    CameraAxis m_kWorld_m_Rotate[3];
+    CameraPoint m_kWorld_m_Translate;
     char transformState[0x160 - 0xac];
-    CameraFrustum frustum;
+    CameraFrustum m_kViewFrustum;
 };
 struct Matrix {
-    __m128 row[4];
+    __m128 r[4];
     Matrix& operator=(const Matrix& other) {
-        row[0] = other.row[0];
-        row[1] = other.row[1];
-        row[2] = other.row[2];
-        row[3] = other.row[3];
+        r[0] = other.r[0];
+        r[1] = other.r[1];
+        r[2] = other.r[2];
+        r[3] = other.r[3];
         return *this;
     }
 };
 struct CameraState {
-    float viewport[4], depthRange[2];
-    __m128 up, right, direction;
-    Matrix view, projection, viewProjection, unjittered;
-    Matrix currentUnjittered, previousUnjittered, inverseFirstPerson;
-    CameraPoint posAdjust, currentPosAdjust, previousPosAdjust;
-    const Camera* referenceCamera;
-    bool useJitter;
+    float CamViewData_kViewPort[4], CamViewData_kViewDepthRange[2];
+    __m128 CamViewData_kViewUp, CamViewData_kViewRight, direction;
+    Matrix CamViewData_kViewMat, CamViewData_kProjMat, CamViewData_kViewProjMat, CamViewData_kViewProjUnjittered;
+    Matrix CamViewData_kCurrentViewProjUnjittered, CamViewData_kPreviousViewProjUnjittered, CamViewData_kInv1stPersonProjMat;
+    CameraPoint PosAdjust, CurrentPosAdjust, PreviousPosAdjust;
+    const Camera* pReferenceCamera;
+    bool UseJitter;
 };
 struct GraphicsState {
-    unsigned frame;
-    float offsetX, offsetY;
+    unsigned iCurrentFrame;
+    float fOffsetX, fOffsetY;
     char frameState[0x78 - 12];
-    unsigned width, height;
+    unsigned uiBackBufferWidth, uiBackBufferHeight;
     char screenState[0xa8 - 0x80];
-    unsigned taaState;
+    unsigned TaaState;
 };
 extern const __m128 DirectX_g_XMIdentityR0, DirectX_g_XMIdentityR1, DirectX_g_XMIdentityR2;
 extern float BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio;
@@ -189,24 +189,24 @@ extern void BSGraphics_State_CalculateCameraViewProj(GraphicsState*, Matrix&, Ma
 
 // src: reasoned from the graphics camera state fields and temporal jitter update.
 void UpdateCameraState(GraphicsState* state, CameraState& arCameraStateData, const Camera& apCamera, bool aAddJitter) {
-    arCameraStateData.up = apCamera.rotation[1].direction();
-    arCameraStateData.right = apCamera.rotation[2].direction();
-    arCameraStateData.direction = apCamera.rotation[0].direction();
-    BSGraphics_State_CalculateCameraViewProj(state, arCameraStateData.view, arCameraStateData.projection, arCameraStateData.viewProjection,
-                  apCamera.rotation[0].point(), apCamera.rotation[1].point(),
-                  apCamera.rotation[2].point(), apCamera.frustum);
-    arCameraStateData.unjittered = arCameraStateData.viewProjection;
-    if (state->taaState && aAddJitter) {
+    arCameraStateData.CamViewData_kViewUp = apCamera.m_kWorld_m_Rotate[1].direction();
+    arCameraStateData.CamViewData_kViewRight = apCamera.m_kWorld_m_Rotate[2].direction();
+    arCameraStateData.direction = apCamera.m_kWorld_m_Rotate[0].direction();
+    BSGraphics_State_CalculateCameraViewProj(state, arCameraStateData.CamViewData_kViewMat, arCameraStateData.CamViewData_kProjMat, arCameraStateData.CamViewData_kViewProjMat,
+                  apCamera.m_kWorld_m_Rotate[0].point(), apCamera.m_kWorld_m_Rotate[1].point(),
+                  apCamera.m_kWorld_m_Rotate[2].point(), apCamera.m_kViewFrustum);
+    arCameraStateData.CamViewData_kViewProjUnjittered = arCameraStateData.CamViewData_kViewProjMat;
+    if (state->TaaState && aAddJitter) {
         Matrix shift = {{DirectX_g_XMIdentityR0, DirectX_g_XMIdentityR1, DirectX_g_XMIdentityR2,
                          _mm_set_ps(1.0f, 0.0f,
-                                    (float(state->height) / floorf(float(state->height) * BSGraphics_gRenderTargetManager_fDynamicHeightRatio)) * state->offsetY,
-                                    (float(state->width) / floorf(float(state->width) * BSGraphics_gRenderTargetManager_fDynamicWidthRatio)) * state->offsetX)}};
-        arCameraStateData.projection = DirectX_XMMatrixMultiply(arCameraStateData.projection, shift);
-        arCameraStateData.viewProjection = DirectX_XMMatrixMultiply(arCameraStateData.view, arCameraStateData.projection);
+                                    (float(state->uiBackBufferHeight) / floorf(float(state->uiBackBufferHeight) * BSGraphics_gRenderTargetManager_fDynamicHeightRatio)) * state->fOffsetY,
+                                    (float(state->uiBackBufferWidth) / floorf(float(state->uiBackBufferWidth) * BSGraphics_gRenderTargetManager_fDynamicWidthRatio)) * state->fOffsetX)}};
+        arCameraStateData.CamViewData_kProjMat = DirectX_XMMatrixMultiply(arCameraStateData.CamViewData_kProjMat, shift);
+        arCameraStateData.CamViewData_kViewProjMat = DirectX_XMMatrixMultiply(arCameraStateData.CamViewData_kViewMat, arCameraStateData.CamViewData_kProjMat);
     }
-    arCameraStateData.posAdjust = apCamera.position;
-    arCameraStateData.referenceCamera = &apCamera;
-    arCameraStateData.useJitter = aAddJitter;
+    arCameraStateData.PosAdjust = apCamera.m_kWorld_m_Translate;
+    arCameraStateData.pReferenceCamera = &apCamera;
+    arCameraStateData.UseJitter = aAddJitter;
 }
 
 // @f4 0x142af67e0  gamebryo/corelibs/nimain/NiQuaternion.inl:220

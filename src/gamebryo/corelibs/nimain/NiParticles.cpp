@@ -151,8 +151,8 @@ struct RefObject_141bb6ac0 {
     virtual void unk130() = 0;
     virtual void unk138() = 0;
     virtual void SetSceneGraphObject(Object_141bb6ac0* object) = 0;
-    uint32_t refCount;
-    Object_141bb6ac0* owner;
+    uint32_t m_uiRefCount;
+    Object_141bb6ac0* m_pkSceneObject;
 };
 
 struct Stream_141bb6ac0 {
@@ -162,25 +162,25 @@ struct Stream_141bb6ac0 {
     virtual void unk18() = 0;
     virtual void unk20() = 0;
     virtual uint64_t DoRead(void* destination, size_t count) = 0;
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 struct Object_141bb6ac0 {
     uint8_t unk00[0x100];
-    RefObject_141bb6ac0* unk100;
-    void* unk108;
+    RefObject_141bb6ac0* m_spCollisionObject;
+    void* m_uFlags;
     uint8_t unk110[0x58];
-    uint16_t unk168;
-    uint16_t unk16a;
-    uint16_t unk16c;
-    uint16_t unk16e;
+    uint16_t sFarFadeBegin;
+    uint16_t sFarFadeEnd;
+    uint16_t sNearFadeBegin;
+    uint16_t sNearFadeEnd;
 };
 
 struct SaveData_141bb6ac0 {
     uint8_t unk00[8];
-    uint32_t version;
+    uint32_t m_BSStreamHeader_uiVersion;
     uint8_t unk0c[0x38c];
-    Stream_141bb6ac0* stream;
+    Stream_141bb6ac0* m_pkIstr;
 };
 
 struct StreamData_141bb6ac0 {
@@ -205,7 +205,7 @@ void NiStream_ReadLinkID(SaveData_141bb6ac0* data);
 
 void NiParticles_LoadBinary(Object_141bb6ac0* object, SaveData_141bb6ac0* data)
 {
-    if (data->version < 0x64) {
+    if (data->m_BSStreamHeader_uiVersion < 0x64) {
         Temp_141bb6ac0 temp;
         NiGeometry_ctor(&temp);
         NiGeometry_LoadBinary(&temp, data);
@@ -213,42 +213,42 @@ void NiParticles_LoadBinary(Object_141bb6ac0* object, SaveData_141bb6ac0* data)
         NiObjectNET_SetName(object, &temp.sub);
 
         RefObject_141bb6ac0* incoming = temp.sub.unkF0;
-        RefObject_141bb6ac0* previous = object->unk100;
+        RefObject_141bb6ac0* previous = object->m_spCollisionObject;
         if (previous != incoming) {
             if (incoming)
-                _InterlockedIncrement(reinterpret_cast<long*>(&incoming->refCount));
+                _InterlockedIncrement(reinterpret_cast<long*>(&incoming->m_uiRefCount));
 
-            object->unk100 = incoming;
+            object->m_spCollisionObject = incoming;
 
             if (previous) {
-                long remaining = _InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount));
+                long remaining = _InterlockedDecrement(reinterpret_cast<long*>(&previous->m_uiRefCount));
                 if (remaining == 0)
                     previous->DeleteThis();
             }
         }
 
-        RefObject_141bb6ac0* current = object->unk100;
-        if (current && current->owner != object)
+        RefObject_141bb6ac0* current = object->m_spCollisionObject;
+        if (current && current->m_pkSceneObject != object)
             current->SetSceneGraphObject(object);
 
-        object->unk108 = temp.sub.unkF8;
+        object->m_uFlags = temp.sub.unkF8;
         NiGeometry_dtor(&temp);
     } else {
         BSGeometry_LoadBinary(object, data);
     }
 
-    if (data->version >= 0x49) {
-        Stream_141bb6ac0* stream = data->stream;
-        stream->position += stream->DoRead(&object->unk168, 2);
-        stream = data->stream;
-        stream->position += stream->DoRead(&object->unk16a, 2);
-        stream = data->stream;
-        stream->position += stream->DoRead(&object->unk16c, 2);
-        stream = data->stream;
-        stream->position += stream->DoRead(&object->unk16e, 2);
+    if (data->m_BSStreamHeader_uiVersion >= 0x49) {
+        Stream_141bb6ac0* stream = data->m_pkIstr;
+        stream->m_uiAbsoluteCurrentPos += stream->DoRead(&object->sFarFadeBegin, 2);
+        stream = data->m_pkIstr;
+        stream->m_uiAbsoluteCurrentPos += stream->DoRead(&object->sFarFadeEnd, 2);
+        stream = data->m_pkIstr;
+        stream->m_uiAbsoluteCurrentPos += stream->DoRead(&object->sNearFadeBegin, 2);
+        stream = data->m_pkIstr;
+        stream->m_uiAbsoluteCurrentPos += stream->DoRead(&object->sNearFadeEnd, 2);
     }
 
-    if (data->version >= 0x65)
+    if (data->m_BSStreamHeader_uiVersion >= 0x65)
         NiStream_ReadLinkID(data);
 }
 
@@ -457,7 +457,7 @@ public:
     virtual void SaveLinkID(const NiObject* object);
 
     unsigned char unknown008[0x398];
-    NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkOstr;        // src: CommonLibF4 NiStream.h
 };
 
 // src: RTTI (BSGeometry)
@@ -479,12 +479,12 @@ public:
     bool NiParticles_RegisterStreamables(NiStream& stream);
 
     unsigned char unknown010[0x150];
-    NiParticlesData* particlesData;
+    NiParticlesData* m_spModelData;
 };
 
 bool NiParticles::NiParticles_RegisterStreamables(NiStream& stream)
 {
-    particlesData->RegisterStreamables(stream);
+    m_spModelData->RegisterStreamables(stream);
     return BSGeometry::BSGeometry_RegisterStreamables(stream);
 }
 }   // namespace ns_NiParticles_RegisterStreamables
@@ -500,7 +500,7 @@ public:
     virtual void Unk05();
     virtual uint64_t Read(void* destination, uint32_t size);
 
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 class Loader_141bb6d80 {
@@ -519,16 +519,16 @@ public:
     virtual void SaveLinkID(void* value);
 
     uint8_t unk08[0x398];
-    Stream_141bb6d80* stream;
+    Stream_141bb6d80* m_pkOstr;
 };
 
 struct Record_141bb6d80 {
     uint8_t unk00[0x160];
-    void* unk160;
-    uint16_t value168;
-    uint16_t value16a;
-    uint16_t value16c;
-    uint16_t value16e;
+    void* m_spModelData;
+    uint16_t sFarFadeBegin;
+    uint16_t sFarFadeEnd;
+    uint16_t sNearFadeBegin;
+    uint16_t sNearFadeEnd;
 };
 
 void BSGeometry_SaveBinary(Record_141bb6d80* record, Loader_141bb6d80* loader);
@@ -536,15 +536,15 @@ void BSGeometry_SaveBinary(Record_141bb6d80* record, Loader_141bb6d80* loader);
 void NiParticles_SaveBinary(Record_141bb6d80* record, Loader_141bb6d80* loader)
 {
     BSGeometry_SaveBinary(record, loader);
-    Stream_141bb6d80* stream = loader->stream;
-    stream->position += stream->Read(&record->value168, 2);
-    stream = loader->stream;
-    stream->position += stream->Read(&record->value16a, 2);
-    stream = loader->stream;
-    stream->position += stream->Read(&record->value16c, 2);
-    stream = loader->stream;
-    stream->position += stream->Read(&record->value16e, 2);
-    loader->SaveLinkID(record->unk160);
+    Stream_141bb6d80* stream = loader->m_pkOstr;
+    stream->m_uiAbsoluteCurrentPos += stream->Read(&record->sFarFadeBegin, 2);
+    stream = loader->m_pkOstr;
+    stream->m_uiAbsoluteCurrentPos += stream->Read(&record->sFarFadeEnd, 2);
+    stream = loader->m_pkOstr;
+    stream->m_uiAbsoluteCurrentPos += stream->Read(&record->sNearFadeBegin, 2);
+    stream = loader->m_pkOstr;
+    stream->m_uiAbsoluteCurrentPos += stream->Read(&record->sNearFadeEnd, 2);
+    loader->SaveLinkID(record->m_spModelData);
 }
 
 // @f4 0x141bb6e50  gamebryo/corelibs/nimain/NiParticles.cpp:163
@@ -699,7 +699,7 @@ class NiParticlesData {
 public:
     virtual void Unknown00();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct NiParticles {
@@ -725,7 +725,7 @@ void NiParticles_dtor(NiParticles* object)
         BSGeometry_SetRendererData(object, 0);
     }
     NiParticlesData* shared = object->m_spModelData;
-    if (shared && _InterlockedDecrement(&shared->refCount) == 0) {
+    if (shared && _InterlockedDecrement(&shared->m_uiRefCount) == 0) {
         shared->DeleteThis();
     }
     BSGeometry_dtor(object);
@@ -867,7 +867,7 @@ public:
 	virtual void Unk00();
 	virtual void DeleteThis();
 
-	long refCount;  // 08
+	long m_uiRefCount;  // 08
 };
 
 struct NiRefPointer
@@ -882,9 +882,9 @@ NiRefPointer& NiRefPointer::NiPointer_NiParticlesData_operator_assign(NiRefObjec
 	NiRefObject* ptmp = object;
 	if (ptmp != apObject) {
 		if (apObject)
-			_InterlockedIncrement(&apObject->refCount);
+			_InterlockedIncrement(&apObject->m_uiRefCount);
 		object = apObject;
-		if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
+		if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0)
 			ptmp->DeleteThis();
 	}
 	return *this;
@@ -915,11 +915,11 @@ struct NiParticlesData
 {
     virtual ~NiParticlesData();
     virtual void DeleteThis();
-    volatile long references;
+    volatile long m_uiRefCount;
 
     void Release()
     {
-        if (_InterlockedDecrement(&references) == 0)
+        if (_InterlockedDecrement(&m_uiRefCount) == 0)
             DeleteThis();
     }
 };
@@ -928,10 +928,10 @@ struct NiParticles
 {
     const void* dispatch;
     uint8_t shapeData[0x140];
-    RenderGeometry* geometry;
-    uint64_t geometryDescriptor;
+    RenderGeometry* pRendererData;
+    uint64_t uiVertexDesc;
     void* particleData;
-    NiParticlesData* buffer;
+    NiParticlesData* m_spModelData;
 };
 
 extern const char NiParticles_vftable;
@@ -942,7 +942,7 @@ void BSGeometry_dtor(NiParticles*);
 
 NiParticles* NiParticles_scalar_deleting_dtor(NiParticles* particles, uint32_t deletionFlags)
 {
-    RenderGeometry* geometry = particles->geometry;
+    RenderGeometry* geometry = particles->pRendererData;
     particles->dispatch = &NiParticles_vftable;
     if (geometry)
     {
@@ -950,8 +950,8 @@ NiParticles* NiParticles_scalar_deleting_dtor(NiParticles* particles, uint32_t d
         BSGeometry_SetRendererData(particles, 0);
     }
 
-    if (particles->buffer)
-        particles->buffer->Release();
+    if (particles->m_spModelData)
+        particles->m_spModelData->Release();
 
     BSGeometry_dtor(particles);
     if (deletionFlags & 1)
@@ -1001,7 +1001,7 @@ public:
     virtual void Unk00();
     virtual void DeleteThis();  // 08
 
-        volatile long refCount;  // 08
+        volatile long m_uiRefCount;  // 08
 };
 
 struct Object_141bb73f0 {
@@ -1012,7 +1012,7 @@ struct Object_141bb73f0 {
 
 void Object_141bb73f0::NiPointer_NiParticlesData_Release(Inner_141bb73f0* apObject)
 {
-    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+    if (apObject && _InterlockedDecrement(&apObject->m_uiRefCount) == 0) {
         apObject->DeleteThis();
     }
 }

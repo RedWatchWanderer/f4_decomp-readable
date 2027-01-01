@@ -614,10 +614,10 @@ namespace ns_TES_GetLandTexture {
 
 
 struct LandTextureCache {
-    uint64_t unk00;
-    TESLandTexture* tex; // +0x08
-    int x; // +0x10
-    int y; // +0x14
+    uint64_t pNext;
+    TESLandTexture* pGetLandTexLastTex; // +0x08
+    int iGetLandTexLastX; // +0x10
+    int iGetLandTexLastY; // +0x14
 };
 
 LandTextureCache* GetOptimizationData();
@@ -647,8 +647,8 @@ TESLandTexture* TES::GetLandTexture(const NiPoint3& aCoord)
     int iy = FloorFloat(aCoord.y);
     int ishiftedx = ix - (ix % 128);
     int ishiftedy = iy - (iy % 128);
-    if (ishiftedx == poptData->x && ishiftedy == poptData->y) {
-        return poptData->tex;
+    if (ishiftedx == poptData->iGetLandTexLastX && ishiftedy == poptData->iGetLandTexLastY) {
+        return poptData->pGetLandTexLastTex;
     }
     TESObjectCELL* ptestcell = GetGridCellCell(ix >> 12, iy >> 12);
     if (!ptestcell) {
@@ -656,9 +656,9 @@ TESLandTexture* TES::GetLandTexture(const NiPoint3& aCoord)
     }
     TESLandTexture* pTex = ptestcell->GetLand()->GetMainTexture(aCoord);
     if (pTex) {
-        poptData->tex = pTex;
-        poptData->x = ishiftedx;
-        poptData->y = ishiftedy;
+        poptData->pGetLandTexLastTex = pTex;
+        poptData->iGetLandTexLastX = ishiftedx;
+        poptData->iGetLandTexLastY = ishiftedy;
     }
     return pTex;
 }
@@ -717,35 +717,35 @@ enum CellState {
   Attaching,
   Attached
 };
-struct Cell {
+struct TESObjectCELL {
   char formData[0x44];
-  unsigned char state;
+  unsigned char cCellState;
 };
-static unsigned getState(const Cell *c) { return c->state; }
+static unsigned getState(const TESObjectCELL *c) { return c->cCellState; }
 struct CellGrid;
 struct DataHandler;
 extern unsigned uGridsToLoad_uValue_str;
 extern DataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern Cell **GridCellArray_Get(CellGrid *, int, int);
-extern Cell *TESDataHandler_GetCellFromCellCoord(DataHandler *, int, int, WorldSpace *, bool);
-extern TerrainLand *TESObjectCELL_GetLand(Cell *);
+extern TESObjectCELL **GridCellArray_Get(CellGrid *, int, int);
+extern TESObjectCELL *TESDataHandler_GetCellFromCellCoord(DataHandler *, int, int, WorldSpace *, bool);
+extern TerrainLand *TESObjectCELL_GetLand(TESObjectCELL *);
 extern bool TESObjectLAND_GetLandHeight_NiPoint3(TerrainLand *, const NiPoint3 &, float &);
 struct TES {
   char worldState[0x18];
   CellGrid *pGridCellA;
   char gridState[0x28];
-  int centerX, centerY;
+  int iCurrentGridX, iCurrentGridY;
   char locationState[0x88];
   WorldSpace *pWorldSpace;
   static int coordinate(float value) {
     float n = float(int(value));
     return int(value - n < 0.0f ? n - 1.0f : n) >> 12;
   }
-  Cell *cellAtGrid(int x, int y) const {
+  TESObjectCELL *cellAtGrid(int x, int y) const {
     unsigned size = uGridsToLoad_uValue_str;
-    int ix = x + int(size / 2) - centerX;
-    int iy = y + int(size / 2) - centerY;
-    Cell *cell = 0;
+    int ix = x + int(size / 2) - iCurrentGridX;
+    int iy = y + int(size / 2) - iCurrentGridY;
+    TESObjectCELL *cell = 0;
     if (ix < int(size) && iy < int(size) && ix >= 0 && iy >= 0)
       cell = *GridCellArray_Get(pGridCellA, ix, iy);
     if (!cell && pWorldSpace)
@@ -768,7 +768,7 @@ bool TES_LineVsLand(const TES &world, const NiPoint3 &astart,
     int x = TES::coordinate(acollisionPoint.x);
     int y = TES::coordinate(acollisionPoint.y);
     elevation = real_c5000000;
-    Cell *cell = world.cellAtGrid(x, y);
+    TESObjectCELL *cell = world.cellAtGrid(x, y);
     if (!cell)
       return false;
     bool found = false;
@@ -794,7 +794,7 @@ bool TES_LineVsLand(const TES &world, const NiPoint3 &astart,
   int x = TES::coordinate(astop.x);
   int y = TES::coordinate(astop.y);
   elevation = -2048.0f;
-  Cell *cell = world.cellAtGrid(x, y);
+  TESObjectCELL *cell = world.cellAtGrid(x, y);
   bool found = false;
   if (cell) {
     switch (getState(cell)) {

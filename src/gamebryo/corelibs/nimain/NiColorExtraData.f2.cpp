@@ -6,19 +6,19 @@
 struct TargetStruct
 {
     uint8_t unk00[0x18];
-    float field_18;
-    float field_1c;
-    float field_20;
-    float field_24;
+    float m_kColorA_r;
+    float m_kColorA_g;
+    float m_kColorA_b;
+    float m_kColorA_a;
 };
 
 extern "C" bool NiColorExtraData_IsEqual(const TargetStruct* self, const TargetStruct* pObject)
 {
     if (pObject != nullptr &&
-        self->field_18 == pObject->field_18 &&
-        self->field_1c == pObject->field_1c &&
-        self->field_20 == pObject->field_20 &&
-        self->field_24 == pObject->field_24)
+        self->m_kColorA_r == pObject->m_kColorA_r &&
+        self->m_kColorA_g == pObject->m_kColorA_g &&
+        self->m_kColorA_b == pObject->m_kColorA_b &&
+        self->m_kColorA_a == pObject->m_kColorA_a)
     {
         return true;
     }

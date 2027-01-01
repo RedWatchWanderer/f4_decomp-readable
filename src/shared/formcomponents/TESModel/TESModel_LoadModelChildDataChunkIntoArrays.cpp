@@ -29,10 +29,10 @@ struct FileID {
   }
 };
 struct ID : FileID {
-  unsigned directory;
-  ID() : directory(0) {}
+  unsigned uiDir;
+  ID() : uiDir(0) {}
   ID &operator=(const ID &other) {
-    directory = other.directory;
+    uiDir = other.uiDir;
     assign(other.packed());
     return *this;
   }

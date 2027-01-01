@@ -110,7 +110,7 @@ struct MovementHandlerAgentPlayerControlsActionTrigger
 	void** pVtable;
 	char pad08[0x10];
 	void** pVtable18;
-	volatile unsigned int u20;
+	volatile unsigned int MyHandle;
 };
 extern void* MovementHandlerAgentPlayerControlsActionTrigger_vftable_MovementAgent[];
 void MovementHandlerAgent_ctor(MovementHandlerAgentPlayerControlsActionTrigger* apThis);
@@ -121,7 +121,7 @@ MovementHandlerAgentPlayerControlsActionTrigger* MovementHandlerAgentPlayerContr
 	MovementHandlerAgent_ctor(apThis);
 	apThis->pVtable = MovementHandlerAgentPlayerControlsActionTrigger_vftable_MovementAgent;
 	apThis->pVtable18 = MovementHandlerAgentPlayerControlsActionTrigger_vftable_IMovementHandlerAgent;
-	apThis->u20 = 0;
+	apThis->MyHandle = 0;
 	return apThis;
 }
 }   // namespace ns_MovementHandlerAgentPlayerControlsActionTrigger_ctor
@@ -182,20 +182,20 @@ uint8_t MovementHandlerAgentPlayerControlsActionTrigger_QClassAgentSaveType()
 
 // @f4 0x140f38e40  game/ai/movement/MovementHandlerAgentPlayerControlsActionTrigger.cpp:34
 namespace ns_MovementHandlerAgentPlayerControlsActionTrigger_Activate {
-class FormHandle {
+class BSPointerHandle_Actor {
 public:
-    FormHandle(const FormHandle& other) : value(other.value) {}
-    FormHandle& operator=(const FormHandle& other) { value = other.value; return *this; }
+    BSPointerHandle_Actor(const BSPointerHandle_Actor& other) : iBits(other.iBits) {}
+    BSPointerHandle_Actor& operator=(const BSPointerHandle_Actor& other) { iBits = other.iBits; return *this; }
 
-    uint32_t value;
+    uint32_t iBits;
 };
 
 class LinkedForm {
 public:
     uint8_t unk00[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
 
-    FormHandle Actor_GetActorHandle();
+    BSPointerHandle_Actor Actor_GetActorHandle();
 };
 
 class IMovementState {
@@ -209,18 +209,18 @@ struct MovementHandlerAgentPlayerControlsActionTrigger {
     uint64_t unk08;
     IMovementState* pMovementState;
     uint64_t unk18;
-    FormHandle MyHandle;
+    BSPointerHandle_Actor MyHandle;
 };
 
 LinkedForm* TESForm_GetFormByNumericID(uint32_t id);
 class HandleRegistry;
 extern HandleRegistry* BSTSingletonSDMBase_pinstanceS_PlayerControls;
-void PlayerControls_RegisterActor(HandleRegistry* registry, FormHandle* handle);
+void PlayerControls_RegisterActor(HandleRegistry* registry, BSPointerHandle_Actor* handle);
 
 // Looks up the source's form; for type 0x41 stores its handle and registers it.
 void MovementHandlerAgentPlayerControlsActionTrigger_Activate(MovementHandlerAgentPlayerControlsActionTrigger* watcher) {
     LinkedForm* form = TESForm_GetFormByNumericID(watcher->pMovementState->DoGetNumericID());
-    if (form && form->formType == 0x41) {
+    if (form && form->cFormType == 0x41) {
         watcher->MyHandle = form->Actor_GetActorHandle();
         if (BSTSingletonSDMBase_pinstanceS_PlayerControls) {
             PlayerControls_RegisterActor(BSTSingletonSDMBase_pinstanceS_PlayerControls, &watcher->MyHandle);
@@ -342,7 +342,7 @@ namespace ns_MovementHandlerAgentPlayerControlsAction_lambda_cc362898_operator_c
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -354,11 +354,11 @@ bool MovementHandlerAgentPlayerControlsAction_lambda_cc362898_operator_call(void
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

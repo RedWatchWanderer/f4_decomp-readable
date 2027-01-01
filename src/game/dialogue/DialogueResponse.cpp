@@ -41,7 +41,7 @@ namespace ns_DialogueResponse_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -53,11 +53,11 @@ bool DialogueResponse_lambda_4b841932_operator_call(void* context, Entry** aHand
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -68,29 +68,29 @@ extern "C" void BSFixedStringCS_ctor(void* self);
 extern "C" void BSFixedString_ctor(void* self);
 
 struct Cls {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint16_t unk10;
+    uint64_t cText;
+    uint64_t pAnimFaceArchType;
+    uint16_t uiPercent;
     uint16_t unk12;
     uint32_t unk14;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint8_t unk38;
-    uint8_t unk39;
+    uint64_t strVoice;
+    uint64_t pSpeakerIdle;
+    uint64_t pListenIdle;
+    uint64_t pVoiceSound;
+    uint8_t bUseEmotion;
+    uint8_t bSoundLip;
 };
 
 extern "C" Cls* DialogueResponse_ctor(Cls* self)
 {
     BSFixedStringCS_ctor(self);
-    self->unk08 = 0;
-    self->unk10 = 0;
-    BSFixedString_ctor(&self->unk18);
-    self->unk20 = 0;
-    self->unk28 = 0;
-    self->unk30 = 0;
-    self->unk39 = 0;
+    self->pAnimFaceArchType = 0;
+    self->uiPercent = 0;
+    BSFixedString_ctor(&self->strVoice);
+    self->pSpeakerIdle = 0;
+    self->pListenIdle = 0;
+    self->pVoiceSound = 0;
+    self->bSoundLip = 0;
     return self;
 }
 
@@ -130,20 +130,20 @@ public:
     template <class T>
     void WriteValue(T aValue)
     {
-        const uint32_t uiSize = m_size + sizeof(T);
-        if (uiSize > m_capacity)
+        const uint32_t uiSize = iBufferPosition + sizeof(T);
+        if (uiSize > iBufferSize)
             ExpandBuffer(uiSize);
-        *(T*)(m_buffer + m_size) = aValue;
-        m_size = uiSize;
+        *(T*)(Buffer + iBufferPosition) = aValue;
+        iBufferPosition = uiSize;
     }
 
 protected:
     void ExpandBuffer(uint32_t auiSize);
 
 public:
-    char* m_buffer;         // 08
-    uint32_t m_capacity;    // 10
-    uint32_t m_size;        // 14
+    char* Buffer;         // 08
+    uint32_t iBufferSize;    // 10
+    uint32_t iBufferPosition;        // 14
 };
 
 
@@ -209,7 +209,7 @@ class BSFixedString
 public:
     BSFixedString& operator=(const char* apString);
 
-    void* pString;
+    void* pData;
 };
 
 // src: PC_PDB_2019
@@ -218,11 +218,11 @@ class BSFixedStringCS
 public:
     BSFixedStringCS& operator=(const char* apString)
     {
-        AssignStringHandle(&pString, apString);
+        AssignStringHandle(&pData, apString);
         return *this;
     }
 
-    void* pString;
+    void* pData;
 };
 
 // src: PC_PDB_2019
@@ -377,7 +377,7 @@ namespace ns_DialogueResponse_lambda_0b94f968_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -389,11 +389,11 @@ bool DialogueResponse_lambda_0b94f968_operator_call(void* context, Entry** aHand
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

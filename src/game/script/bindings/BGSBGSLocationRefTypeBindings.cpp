@@ -9,13 +9,13 @@
 
 // @f4 0x1413aeef0  game/script/bindings/BGSBGSLocationRefTypeBindings.cpp:18
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 5 as "LocationRefType".  src: STRING "LocationRefType"
 void GameScript_BindBGSLocationRefTypeTypeToScript(Holder* holder)
 {
-    holder->sink->Report(5, "LocationRefType");
+    holder->pPtr->Report(5, "LocationRefType");
 }
 
 // @f4 0x142ad7010  bsscript/bsscriptconstants.h:46

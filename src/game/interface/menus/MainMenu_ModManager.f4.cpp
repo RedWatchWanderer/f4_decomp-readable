@@ -312,10 +312,10 @@ public:
     virtual ~BSSystemFileStorage();
     bool IsGood() const;
 
-    BSSystemFile kFile;   // name guessed
-    bool bUnknown30;      // meaning unknown
-    bool bUnknown31;      // meaning unknown
-    bool bUnknown32;      // meaning unknown
+    BSSystemFile TheFile;   // name guessed
+    bool ReadSupported;      // meaning unknown
+    bool WriteSupported;      // meaning unknown
+    bool FileIsGood;      // meaning unknown
 };
 
 class BSGameDataSystemUtility {
@@ -700,9 +700,9 @@ void MemoryManager_UpdateInitState(MemoryManager* a_manager, int32_t* a_state);
 // Heap string: buffer, length, capacity.
 struct BSStringT
 {
-    char* data;         // 00
-    uint16_t size;      // 08
-    uint16_t capacity;  // 0A
+    char* pString;         // 00
+    uint16_t sLen;      // 08
+    uint16_t sMaxLen;  // 0A
 
     void Set(const char* a_text, uint32_t a_length);
 };
@@ -721,15 +721,15 @@ public:
         kDisplayObject = 10
     };
 
-    Value() : objectInterface(0), type(0) {}
+    Value() : pObjectInterface(0), Type(0) {}
     ~Value();
-    bool IsManaged() const { return (type & kManagedBit) != 0; }
-    bool IsDisplayObject() const { return (type & kTypeMask) == kDisplayObject; }
+    bool IsManaged() const { return (Type & kManagedBit) != 0; }
+    bool IsDisplayObject() const { return (Type & kTypeMask) == kDisplayObject; }
 
-    ObjectInterface* objectInterface;  // 00
-    uint32_t type;                     // 08
-    union ValueUnion { void* data; double number; } value;  // 10
-    uint64_t dataAux;                  // 18
+    ObjectInterface* pObjectInterface;  // 00
+    uint32_t Type;                     // 08
+    union ValueUnion { void* data; double number; } mValue;  // 10
+    uint64_t DataAux;                  // 18
 };
 
 class MovieRoot;
@@ -741,7 +741,7 @@ class Value::ObjectInterface
 {
 public:
     void* unk00;          // 00
-    MovieRoot* movieRoot;  // 08
+    MovieRoot* pMovieRoot;  // 08
 
     bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* a_data, const char* a_name, const Value& a_value, bool a_isDisplayObject);
     void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Value* a_value, void* a_data);
@@ -756,7 +756,7 @@ public:
 inline Value::~Value()
 {
     if (IsManaged()) {
-        objectInterface->Scaleform_GFx_Value_ObjectInterface_ObjectRelease(this, value.data);
+        pObjectInterface->Scaleform_GFx_Value_ObjectInterface_ObjectRelease(this, mValue.data);
     }
 }
 } }
@@ -768,15 +768,15 @@ void ModManager_PopulateEULA(void* a_arg);
 void ModManager_PopulateEmail(const char* apString)
 {
     BSStringT text;
-    text.data = 0;
-    text.size = 0;
-    text.capacity = 0;
+    text.pString = 0;
+    text.sLen = 0;
+    text.sMaxLen = 0;
     text.Set(apString, 0);
 
-    char* old = ModManager_strDefaultEmail.data;
-    ModManager_strDefaultEmail.data = text.data;
-    ModManager_strDefaultEmail.size = text.size;
-    ModManager_strDefaultEmail.capacity = text.capacity;
+    char* old = ModManager_strDefaultEmail.pString;
+    ModManager_strDefaultEmail.pString = text.pString;
+    ModManager_strDefaultEmail.sLen = text.sLen;
+    ModManager_strDefaultEmail.sMaxLen = text.sMaxLen;
     if (old) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -785,8 +785,8 @@ void ModManager_PopulateEmail(const char* apString)
     }
 
     Scaleform::GFx::Value tempVal;
-    UIUtils_CreateManagedString(ModManager_LoginObj.objectInterface->movieRoot, &tempVal, ModManager_strDefaultEmail.data ? ModManager_strDefaultEmail.data : "");
-    ModManager_LoginObj.objectInterface->Scaleform_GFx_Value_ObjectInterface_SetMember(ModManager_LoginObj.value.data, "DefaultEmail", tempVal, ModManager_LoginObj.IsDisplayObject());
+    UIUtils_CreateManagedString(ModManager_LoginObj.pObjectInterface->pMovieRoot, &tempVal, ModManager_strDefaultEmail.pString ? ModManager_strDefaultEmail.pString : "");
+    ModManager_LoginObj.pObjectInterface->Scaleform_GFx_Value_ObjectInterface_SetMember(ModManager_LoginObj.mValue.data, "DefaultEmail", tempVal, ModManager_LoginObj.IsDisplayObject());
     ModManager_PopulateEULA(0);
 }
 }   // namespace ns_ModManager_PopulateEmail
@@ -833,25 +833,25 @@ namespace Scaleform
                 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Value* value, void* object);   // ObjectRelease
             };
 
-            Value(const char* text) : _objectInterface(0), _type(kString) { _value.string = text; }
+            Value(const char* text) : pObjectInterface(0), Type(kString) { mValue.string = text; }
 
             ~Value()
             {
                 if (IsManagedValue())
                     ReleaseManagedValue();
-                _type = kUndefined;
+                Type = kUndefined;
             }
 
-            int GetType() const { return _type & kTypeMask; }
+            int GetType() const { return Type & kTypeMask; }
             bool IsUndefined() const { return GetType() == kUndefined; }
             bool IsNull() const { return GetType() == kNull; }
             bool IsDisplayObject() const { return GetType() == kDisplayObject; }
-            bool IsManagedValue() const { return (_type & kManagedBit) != 0; }
-            void ReleaseManagedValue() { _objectInterface->Scaleform_GFx_Value_ObjectInterface_ObjectRelease(this, _value.data); }
+            bool IsManagedValue() const { return (Type & kManagedBit) != 0; }
+            void ReleaseManagedValue() { pObjectInterface->Scaleform_GFx_Value_ObjectInterface_ObjectRelease(this, mValue.data); }
 
             bool Invoke(const char* name, Value* result, const Value* args, size_t numArgs)
             {
-                return _objectInterface->Invoke(_value.data, result, name, args, numArgs, IsDisplayObject());
+                return pObjectInterface->Invoke(mValue.data, result, name, args, numArgs, IsDisplayObject());
             }
 
             union ValueUnion
@@ -860,9 +860,9 @@ namespace Scaleform
                 void* data;
             };
 
-            ObjectInterface* _objectInterface;
-            int _type;
-            ValueUnion _value;
+            ObjectInterface* pObjectInterface;
+            int Type;
+            ValueUnion mValue;
         };
     }
 }
@@ -1544,18 +1544,18 @@ public:
 // A string kept in a fixed buffer of 260 characters: BSStringT<char,260,FixedLengthMemoryManagementPol> in the
 // game's source (src: PC_PDB_2019), named here as the shared symbol map binds it.  src: modding community (Buffout 4
 // PDB); layout src: reasoned (the string pointer and its lengths after the buffer)
-class FixedStringBuffer260 {
+class BSStaticStringT_260 {
 public:
-    FixedStringBuffer260() : pString(0), sLen(0), sMaxLen(0) {}
+    BSStaticStringT_260() : pString(0), sLen(0), sMaxLen(0) {}
     const char* GetString() const { return pString ? pString : ""; }
-    char buffer[260];
+    char pMemberString[260];
     char* pString;
     uint16_t sLen;
     uint16_t sMaxLen;
 };
 // BSStringT<char,260,FixedLengthMemoryManagementPol>::SPrintF (src: PC_PDB_2019 0x140046b70) and BSsprintf
 // (src: PC_PDB_2019 0x1400431d0), under the names the shared symbol map binds.  src: modding community (Buffout 4 PDB)
-int FormatFixedString260(FixedStringBuffer260* buffer, const char* format, ...);
+int FormatFixedString260(BSStaticStringT_260* buffer, const char* format, ...);
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 // The game's data folders.  src: PC_PDB_2019 (class name); layout src: reasoned (the root folder's text)
@@ -1631,7 +1631,7 @@ namespace ModManager {
 void ModManager::PopulateLibraryPluginList()
 {
     ModManager_LibraryPluginArray.RemoveElements(0);
-    FixedStringBuffer260 strPath;
+    BSStaticStringT_260 strPath;
     FormatFixedString260(&strPath, "%sdata", BSGameDataSystemUtility::QInstance().rootPath);
     // Captured by the data folder lambda.  src: reasoned
     bool getFileIndex;
@@ -2031,15 +2031,15 @@ namespace ModManager {
         static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
 
         AsyncModRequest(uint64_t handle, ASYNC_REQUEST_TYPE type, uint32_t timeout, const char* contentId)
-            : handle(handle), type(type), timeout(timeout), contentId(contentId)
+            : _ID(handle), _Type(type), _Result(timeout), _AffectedContentID(contentId)
         {
         }
         virtual ~AsyncModRequest();
 
-        uint64_t handle;              // +08
-        ASYNC_REQUEST_TYPE type;      // +10
-        uint32_t timeout;             // +14
-        const char* contentId;        // +18
+        uint64_t _ID;              // +08
+        ASYNC_REQUEST_TYPE _Type;      // +10
+        uint32_t _Result;             // +14
+        const char* _AffectedContentID;        // +18
     };
 
     // src: PC_PDB_2019 (bound names)
@@ -2209,15 +2209,15 @@ namespace ModManager {
         static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
 
         AsyncModRequest(uint64_t handle, ASYNC_REQUEST_TYPE type, uint32_t timeout, const char* contentId)
-            : handle(handle), type(type), timeout(timeout), contentId(contentId)
+            : _ID(handle), _Type(type), _Result(timeout), _AffectedContentID(contentId)
         {
         }
         virtual ~AsyncModRequest();
 
-        uint64_t handle;              // +08
-        ASYNC_REQUEST_TYPE type;      // +10
-        uint32_t timeout;             // +14
-        const char* contentId;        // +18
+        uint64_t _ID;              // +08
+        ASYNC_REQUEST_TYPE _Type;      // +10
+        uint32_t _Result;             // +14
+        const char* _AffectedContentID;        // +18
     };
 
     // src: PC_PDB_2019 (bound names)
@@ -2387,15 +2387,15 @@ namespace ModManager {
         static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
 
         AsyncModRequest(uint64_t handle, ASYNC_REQUEST_TYPE type, uint32_t timeout, const char* contentId)
-            : handle(handle), type(type), timeout(timeout), contentId(contentId)
+            : _ID(handle), _Type(type), _Result(timeout), _AffectedContentID(contentId)
         {
         }
         virtual ~AsyncModRequest();
 
-        uint64_t handle;              // +08
-        ASYNC_REQUEST_TYPE type;      // +10
-        uint32_t timeout;             // +14
-        const char* contentId;        // +18
+        uint64_t _ID;              // +08
+        ASYNC_REQUEST_TYPE _Type;      // +10
+        uint32_t _Result;             // +14
+        const char* _AffectedContentID;        // +18
     };
 
     // src: PC_PDB_2019 (bound names)
@@ -2565,15 +2565,15 @@ namespace ModManager {
         static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
 
         AsyncModRequest(uint64_t handle, ASYNC_REQUEST_TYPE type, uint32_t timeout, const char* contentId)
-            : handle(handle), type(type), timeout(timeout), contentId(contentId)
+            : _ID(handle), _Type(type), _Result(timeout), _AffectedContentID(contentId)
         {
         }
         virtual ~AsyncModRequest();
 
-        uint64_t handle;              // +08
-        ASYNC_REQUEST_TYPE type;      // +10
-        uint32_t timeout;             // +14
-        const char* contentId;        // +18
+        uint64_t _ID;              // +08
+        ASYNC_REQUEST_TYPE _Type;      // +10
+        uint32_t _Result;             // +14
+        const char* _AffectedContentID;        // +18
     };
 
     // src: PC_PDB_2019 (bound names)
@@ -3184,7 +3184,7 @@ bool Scaleform_GFx_Value_ObjectInterface_GetMember(ObjectInterface*, void*, cons
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, Value*, void*);
 
 struct Value {
-    ObjectInterface* objectInterface;
+    ObjectInterface* pObjectInterface;
     enum ValueType { Undefined, Int = 3, StringType = 6, Boolean = 2, UInt = 4, Number = 5, DisplayObject = 10, Mask = 0x8f };
     ValueType type;
     union {
@@ -3195,34 +3195,34 @@ struct Value {
         const char* string;
         const char** managedString;
         void* object;
-    } data;
-    void* movieState;
+    } mValue;
+    void* DataAux;
 
-    Value() : objectInterface(0), type(Undefined) {}
+    Value() : pObjectInterface(0), type(Undefined) {}
     bool IsManaged() const { return (static_cast<uint8_t>(static_cast<uint32_t>(type) >> 6) & 1) != 0; }
     ValueType Type() const { return static_cast<ValueType>(type & Mask); }
-    const char* String() const { return IsManaged() ? *data.managedString : data.string; }
+    const char* String() const { return IsManaged() ? *mValue.managedString : mValue.string; }
     bool Get(const char* member, Value& result) const {
-        return Scaleform_GFx_Value_ObjectInterface_GetMember(objectInterface, data.object, member, &result, (type & Mask) == DisplayObject);
+        return Scaleform_GFx_Value_ObjectInterface_GetMember(pObjectInterface, mValue.object, member, &result, (type & Mask) == DisplayObject);
     }
     void Clear() {
         if (IsManaged()) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, data.object);
-            objectInterface = 0;
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.object);
+            pObjectInterface = 0;
         }
         type = Undefined;
     }
 };
 
-class FixedStringBuffer260 {
+class BSStaticStringT_260 {
 public:
-    char inlineBuffer[260];
-    char* text;
+    char pMemberString[260];
+    char* pString;
     uint32_t length;
-    FixedStringBuffer260() : text(0), length(0) {}
-    const char* Get() const { return text ? text : ""; }
+    BSStaticStringT_260() : pString(0), length(0) {}
+    const char* Get() const { return pString ? pString : ""; }
 };
-int FormatFixedString260(FixedStringBuffer260*, const char*, ...);
+int FormatFixedString260(BSStaticStringT_260*, const char*, ...);
 namespace BSPlatform { enum BNetResult : int; }
 typedef std::function<void(BSPlatform::BNetResult, uint64_t, const char*)> DownloadCallback;
 void ModManager_DownloadCallbackFn(BSPlatform::BNetResult, uint64_t, const char*);
@@ -3238,22 +3238,22 @@ void ModManager_StartModDownload(Value* arModEntry) {
     arModEntry->Get("subscribed", isSubscribedVal);
     arModEntry->Get("subscribeSyncing", isSubscribeSyncingVal);
     arModEntry->Get("downloadProgress", progressVal);
-    if (!(isSubscribeSyncingVal.Type() == Value::Boolean && isSubscribeSyncingVal.data.boolean) && progressVal.Type() != Value::UInt) {
-        if (isSubscribedVal.Type() == Value::Boolean && isSubscribedVal.data.boolean) {
+    if (!(isSubscribeSyncingVal.Type() == Value::Boolean && isSubscribeSyncingVal.mValue.boolean) && progressVal.Type() != Value::UInt) {
+        if (isSubscribedVal.Type() == Value::Boolean && isSubscribedVal.mValue.boolean) {
             Value contentIdVal, projectIdVal, branchIdVal, fileSizeUpperVal, fileSizeLowerVal;
             arModEntry->Get("contentId", contentIdVal);
             arModEntry->Get("projectId", projectIdVal);
             arModEntry->Get("branchId", branchIdVal);
             arModEntry->Get("fileSizeUpper", fileSizeUpperVal);
             arModEntry->Get("fileSizeLower", fileSizeLowerVal);
-            uint64_t size = (static_cast<uint64_t>(fileSizeUpperVal.data.integer) << 32) | fileSizeLowerVal.data.integer;
+            uint64_t size = (static_cast<uint64_t>(fileSizeUpperVal.mValue.integer) << 32) | fileSizeLowerVal.mValue.integer;
             if (contentIdVal.Type() == Value::StringType &&
-                projectIdVal.Type() == Value::Int && projectIdVal.data.signedInteger > -1 &&
-                branchIdVal.Type() == Value::Int && branchIdVal.data.signedInteger > -1 && size) {
-                FixedStringBuffer260 strPath;
-                FormatFixedString260(&strPath, "%s%s-%d.ckm", ModManager_strCKMDownloadFolder ? ModManager_strCKMDownloadFolder : "", contentIdVal.String(), branchIdVal.data.signedInteger);
-                ModManager_AddAsyncRequest(ModManager::ART_DOWNLOAD, BSPlatform_BSBethesdaPlatform_DownloadBinaryDataAsync(BSTSingletonSDMBase_pinstanceS_BSPlatform, contentIdVal.String(), projectIdVal.data.signedInteger,
-                    branchIdVal.data.signedInteger, strPath.Get(), size, ModManager_DownloadCallbackFn), contentIdVal.String());
+                projectIdVal.Type() == Value::Int && projectIdVal.mValue.signedInteger > -1 &&
+                branchIdVal.Type() == Value::Int && branchIdVal.mValue.signedInteger > -1 && size) {
+                BSStaticStringT_260 strPath;
+                FormatFixedString260(&strPath, "%s%s-%d.ckm", ModManager_strCKMDownloadFolder ? ModManager_strCKMDownloadFolder : "", contentIdVal.String(), branchIdVal.mValue.signedInteger);
+                ModManager_AddAsyncRequest(ModManager::ART_DOWNLOAD, BSPlatform_BSBethesdaPlatform_DownloadBinaryDataAsync(BSTSingletonSDMBase_pinstanceS_BSPlatform, contentIdVal.String(), projectIdVal.mValue.signedInteger,
+                    branchIdVal.mValue.signedInteger, strPath.Get(), size, ModManager_DownloadCallbackFn), contentIdVal.String());
             }
             fileSizeLowerVal.Clear();
             fileSizeUpperVal.Clear();
@@ -3412,7 +3412,7 @@ public:
     BSFixedString();
     ~BSFixedString();
     const char* QString() const;
-    void* data;
+    void* pData;
 };
 
 
@@ -3990,7 +3990,7 @@ public:
     BSFixedString();
     ~BSFixedString();
     const char* QString() const;
-    void* data;
+    void* pData;
 };
 
 
@@ -5095,7 +5095,7 @@ public:
     BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
     const T* c_str() const { return pString ? pString : ""; }
 
-    T acBuffer[N];
+    T pMemberString[N];
     T* pString;
     uint16_t sLen;
     uint16_t sMaxLen;
@@ -5141,7 +5141,7 @@ public:
     BSSystemFile::ErrorCode NextEntry(bool& abIsComplete);
 
     char pad000[0x110];
-    _WIN32_FIND_DATAA kFindData;
+    _WIN32_FIND_DATAA FindData_;
     char pad250[0x254 - 0x250];
     BSSystemFile::ErrorCode eLastError;
     char pad258[0x260 - 0x258];
@@ -5163,10 +5163,10 @@ __forceinline void ForEachFileInDir(const char* apPath, F&& arFunctor)
         bool bisComplete = false;
         while (eresult == kContinue && !bisComplete && dir.eLastError == BSSystemFile::kErrorNone)
         {
-            if (dir.NextEntry(bisComplete) == BSSystemFile::kErrorNone && !bisComplete && (dir.kFindData.dwFileAttributes & 0x2a0))
+            if (dir.NextEntry(bisComplete) == BSSystemFile::kErrorNone && !bisComplete && (dir.FindData_.dwFileAttributes & 0x2a0))
             {
                 char acfullPath[260];
-                BSsprintf_char_uint64(acfullPath, 0x104, "%s/%s", apPath, dir.kFindData.cFileName);
+                BSsprintf_char_uint64(acfullPath, 0x104, "%s/%s", apPath, dir.FindData_.cFileName);
                 eresult = arFunctor(acfullPath);
             }
         }
@@ -5310,42 +5310,42 @@ public:
         void ObjectRelease(Value* value, void* data) throw();
     };
 
-    Value() throw() : interface(0), type(0) {}
-    explicit Value(uint32_t number) throw() : interface(0), type(4) { data.uintValue = number; }
+    Value() throw() : pObjectInterface(0), Type(0) {}
+    explicit Value(uint32_t number) throw() : pObjectInterface(0), Type(4) { mValue.uintValue = number; }
 
     ~Value() throw()
     {
         if (IsManaged()) {
-            interface->ObjectRelease(this, data.object);
-            interface = 0;
+            pObjectInterface->ObjectRelease(this, mValue.object);
+            pObjectInterface = 0;
         }
-        type = 0;
+        Type = 0;
     }
 
-    bool IsManaged() const throw() { return (type >> 6) & 1; }
-    bool IsDisplayObject() const throw() { return (type & 0x8f) == 10; }
-    const char* GetString() const throw() { return IsManaged() ? *data.managedString : data.string; }
-    uint32_t GetUInt() const throw() { return data.uintValue; }
+    bool IsManaged() const throw() { return (Type >> 6) & 1; }
+    bool IsDisplayObject() const throw() { return (Type & 0x8f) == 10; }
+    const char* GetString() const throw() { return IsManaged() ? *mValue.managedString : mValue.string; }
+    uint32_t GetUInt() const throw() { return mValue.uintValue; }
 
     bool GetMember(const char* name, Value* value) const throw()
     {
-        return interface->GetMember(data.object, name, value, IsDisplayObject());
+        return pObjectInterface->GetMember(mValue.object, name, value, IsDisplayObject());
     }
     bool SetMember(const char* name, const Value& value) throw()
     {
-        return interface->SetMember(data.object, name, value, IsDisplayObject());
+        return pObjectInterface->SetMember(mValue.object, name, value, IsDisplayObject());
     }
 
 private:
-    ObjectInterface* interface;
-    uint32_t type;
+    ObjectInterface* pObjectInterface;
+    uint32_t Type;
     union {
         void* object;
         const char* string;
         const char** managedString;
         uint32_t uintValue;
-    } data;
-    uint64_t dataAux;
+    } mValue;
+    uint64_t DataAux;
 };
 }
 }
@@ -5361,11 +5361,11 @@ namespace BSPlatform
 // Engine string: heap buffer plus length and capacity.  src: PDB 1.10.155
 struct BSStringT
 {
-    BSStringT() throw() : string(0), length(0), capacity(0) {}
+    BSStringT() throw() : pString(0), sLen(0), sMaxLen(0) {}
 
-    char* string;       // 0x00
-    uint16_t length;    // 0x08
-    uint16_t capacity;  // 0x0a
+    char* pString;       // 0x00
+    uint16_t sLen;    // 0x08
+    uint16_t sMaxLen;  // 0x0a
 };
 
 void* AllocateDefaultAlignedBytes(size_t size) throw();
@@ -5398,28 +5398,28 @@ namespace ModManager
         static void operator delete(void* block) throw();
 
         explicit DownloadImageRequest(const char* contentID) throw()
-            : AsyncModRequest(ART_DOWNLOAD_IMAGE, contentID), buffer(0), size(0), reserved(0) {}
+            : AsyncModRequest(ART_DOWNLOAD_IMAGE, contentID), _ImageBuffer(0), _ImageSize(0), reserved(0) {}
         virtual ~DownloadImageRequest() throw();
 
-        BSStringT textureName;      // 0x20
-        void* buffer;               // 0x30
-        uint32_t size;              // 0x38
+        BSStringT _ImageURL;      // 0x20
+        void* _ImageBuffer;               // 0x30
+        uint32_t _ImageSize;              // 0x38
         uint32_t reserved;          // 0x3c
     };
 }
 
-struct ThumbnailImage
+struct ModManager_DownloadedTextureData
 {
     char pad00[0x18];
-    uint32_t loadState;     // 0x18
-    uint32_t refCount;      // 0x1c
+    uint32_t _Usage;     // 0x18
+    uint32_t _UserCount;      // 0x1c
 };
 
 typedef std::function<void (BSPlatform::BNetResult, uint64_t)> BNetRequestCallback;
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 
-ThumbnailImage* ModManager_GetDownloadedTexture(const char* textureName) throw();
+ModManager_DownloadedTextureData* ModManager_GetDownloadedTexture(const char* textureName) throw();
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT* string, const char* text, uint32_t length) throw();
 void* operator_new_array(uint32_t size) throw();
 void ModManager_StandardBnetCallbackFn(BSPlatform::BNetResult result, uint64_t id);
@@ -5435,21 +5435,21 @@ void ModManager_LoadThumbnail(Scaleform::GFx::Value& arDataObj)
     if (arDataObj.GetMember("contentId", &contentIdVal) && arDataObj.GetMember("thumbnailURL", &thumbnailURLVal)
         && arDataObj.GetMember("thumbnailSize", &thumbnailSizeVal))
     {
-        ThumbnailImage* image;
+        ModManager_DownloadedTextureData* image;
         if (arDataObj.GetMember("imageTextureName", &imageNameVal)
             && (image = ModManager_GetDownloadedTexture(imageNameVal.GetString())) != 0)
         {
-            ++image->refCount;
-            image->loadState = 1;
+            ++image->_UserCount;
+            image->_Usage = 1;
             arDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(2));
         }
         else
         {
             ModManager::DownloadImageRequest* pnewImageReq = new ModManager::DownloadImageRequest(contentIdVal.GetString());
-            BSStringT_char_1_DynamicMemoryManagementPol_Set(&pnewImageReq->textureName, imageNameVal.GetString(), 0);
-            pnewImageReq->size = thumbnailSizeVal.GetUInt();
-            pnewImageReq->buffer = operator_new_array(thumbnailSizeVal.GetUInt());
-            pnewImageReq->id = BSPlatform_BSBethesdaPlatform_DownloadImageAsync(BSTSingletonSDMBase_pinstanceS_BSPlatform, thumbnailURLVal.GetString(), pnewImageReq->buffer, thumbnailSizeVal.GetUInt(),
+            BSStringT_char_1_DynamicMemoryManagementPol_Set(&pnewImageReq->_ImageURL, imageNameVal.GetString(), 0);
+            pnewImageReq->_ImageSize = thumbnailSizeVal.GetUInt();
+            pnewImageReq->_ImageBuffer = operator_new_array(thumbnailSizeVal.GetUInt());
+            pnewImageReq->id = BSPlatform_BSBethesdaPlatform_DownloadImageAsync(BSTSingletonSDMBase_pinstanceS_BSPlatform, thumbnailURLVal.GetString(), pnewImageReq->_ImageBuffer, thumbnailSizeVal.GetUInt(),
                                         BNetRequestCallback(ModManager_StandardBnetCallbackFn));
             ModManager_AddAsyncRequest_NoCreate(pnewImageReq);
             arDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(1));
@@ -5957,8 +5957,8 @@ namespace ModManager {
     class DownloadedTextureData {
     public:
         uint8_t pad00[0x18];
-        uint32_t state;      // +18
-        uint32_t refCount;   // +1C
+        uint32_t _Usage;      // +18
+        uint32_t _UserCount;   // +1C
     };
 
     // The pending requests and their lock.  src: reasoned
@@ -5979,11 +5979,11 @@ void ModManager::UnregisterImage(Scaleform::GFx::Value& arDataObj)
     if (imageNameVal.IsString()) {
         DownloadedTextureData* punuseTex = GetDownloadedTexture(imageNameVal.GetString());
         if (punuseTex) {
-            if (punuseTex->refCount) {
-                --punuseTex->refCount;
+            if (punuseTex->_UserCount) {
+                --punuseTex->_UserCount;
             }
-            if (punuseTex->refCount == 0) {
-                punuseTex->state = 2;
+            if (punuseTex->_UserCount == 0) {
+                punuseTex->_Usage = 2;
             }
         }
         ModManager_AsyncLogLock.LockForWrite();
@@ -6257,8 +6257,8 @@ namespace ModManager {
     public:
         static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
         static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
-        ModsChanged_ConfirmResetCallback() : answer(0) {}
-        int answer;
+        ModsChanged_ConfirmResetCallback() : uiRefCount(0) {}
+        int uiRefCount;
     };
 
     // The menu's locks, request lists, movie values and state.  src: reasoned
@@ -6743,9 +6743,9 @@ bool ModManager::WaitingOnAsyncTask(ASYNC_REQUEST_TYPE aType)
 namespace ns_ModManager_DownloadCallbackFn {
 // A string owned by the dictionary entry (only its address is passed on here).
 struct BSStringT {
-    char* data;
-    uint16_t length;
-    uint16_t capacity;
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 };
 
 // One entry of the global name dictionary.  src: ModManager_DownloadCallbackFn
@@ -7231,14 +7231,14 @@ namespace ModManager {
         static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
         static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
         AsyncModRequest(ASYNC_REQUEST_TYPE type, uint64_t handle, const char* contentId = 0)
-            : handle(handle), type(type), result(BSPlatform::kResultPending), contentId(contentId)
+            : _ID(handle), _Type(type), _Result(BSPlatform::kResultPending), _AffectedContentID(contentId)
         {
         }
         virtual ~AsyncModRequest();
-        uint64_t handle;
-        ASYNC_REQUEST_TYPE type;
-        BSPlatform::BNetResult result;
-        const char* contentId;
+        uint64_t _ID;
+        ASYNC_REQUEST_TYPE _Type;
+        BSPlatform::BNetResult _Result;
+        const char* _AffectedContentID;
     };
 
     // src: PC_PDB_2019 (bound names)
@@ -7473,14 +7473,14 @@ namespace ModManager {
         static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
         static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
         AsyncModRequest(ASYNC_REQUEST_TYPE type, uint64_t handle, const char* contentId = 0)
-            : handle(handle), type(type), result(BSPlatform::kResultPending), contentId(contentId)
+            : _ID(handle), _Type(type), _Result(BSPlatform::kResultPending), _AffectedContentID(contentId)
         {
         }
         virtual ~AsyncModRequest();
-        uint64_t handle;
-        ASYNC_REQUEST_TYPE type;
-        BSPlatform::BNetResult result;
-        const char* contentId;
+        uint64_t _ID;
+        ASYNC_REQUEST_TYPE _Type;
+        BSPlatform::BNetResult _Result;
+        const char* _AffectedContentID;
     };
 
     // The menu's movie root and whether it is shown.  src: reasoned
@@ -8037,26 +8037,26 @@ public:
     };
 
     Value(const Value& other);
-    bool IsManaged() const { return (type & kManagedBit) != 0; }
+    bool IsManaged() const { return (Type & kManagedBit) != 0; }
 
-    ObjectInterface* objectInterface;  // 00
-    uint32_t type;                     // 08
-    union ValueUnion { void* data; double number; } value;  // 10
-    uint64_t dataAux;                  // 18
+    ObjectInterface* pObjectInterface;  // 00
+    uint32_t Type;                     // 08
+    union ValueUnion { void* data; double number; } mValue;  // 10
+    uint64_t DataAux;                  // 18
 };
 } }
 
 void Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(Scaleform::GFx::Value::ObjectInterface* objectInterface, Scaleform::GFx::Value* value, void* data);
 
 inline Scaleform::GFx::Value::Value(const Value& other) :
-    objectInterface(0),
-    type(other.type),
-    value(other.value),
-    dataAux(other.dataAux)
+    pObjectInterface(0),
+    Type(other.Type),
+    mValue(other.mValue),
+    DataAux(other.DataAux)
 {
     if (other.IsManaged()) {
-        objectInterface = other.objectInterface;
-        Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(objectInterface, this, value.data);
+        pObjectInterface = other.pObjectInterface;
+        Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(pObjectInterface, this, mValue.data);
     }
 }
 
@@ -8081,12 +8081,12 @@ struct DeleteLibraryMod_ConfirmCallback : public IMessageBoxCallback
     DeleteLibraryMod_ConfirmCallback(const Scaleform::GFx::Value& modEntry);
     virtual void operator()(uint8_t button);
 
-    Scaleform::GFx::Value entry;  // 10
+    Scaleform::GFx::Value deleteMod;  // 10
 };
 
 // src: RTTI (ModManager::DeleteLibraryMod_ConfirmCallback)
 DeleteLibraryMod_ConfirmCallback::DeleteLibraryMod_ConfirmCallback(const Scaleform::GFx::Value& aDeleteMod) :
-    entry(aDeleteMod)
+    deleteMod(aDeleteMod)
 {
 }
 }

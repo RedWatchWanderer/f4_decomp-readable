@@ -143,13 +143,13 @@ namespace BSScript
 
         public:
             void* pName;            // +0x08
-            void* pObjName;         // +0x10
-            void* pStateName;       // +0x18
-            void* pUnk20;           // +0x20
+            void* sName;         // +0x10
+            void* sObjName;       // +0x18
+            void* sStateName;           // +0x20
             TypeInfo kRetType;      // +0x28
             Internal::VDescTable kDescTable;  // +0x30
             uint64_t uiUnk40;       // +0x40
-            uint64_t uiUnk48;       // +0x48
+            uint64_t sDocString;       // +0x48
         };
     }
 

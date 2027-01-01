@@ -432,12 +432,12 @@ bool* hkString_beginsWith(bool* result, const char* a, const char* b)
 namespace ns_hkString_beginsWithCase {
 extern int (*imp_tolower)(int);
 
-struct CompareResult
+struct hkBool
 {
-    bool equal;
+    bool m_bool;
 };
 
-CompareResult* hkString_beginsWithCase(CompareResult* result, const char* a, const char* b)
+hkBool* hkString_beginsWithCase(hkBool* result, const char* a, const char* b)
 {
     if (*b != 0)
     {
@@ -449,7 +449,7 @@ CompareResult* hkString_beginsWithCase(CompareResult* result, const char* a, con
             int cb = imp_tolower(*pb);
             if (ca != cb)
             {
-                result->equal = false;
+                result->m_bool = false;
                 return result;
             }
             ++pa;
@@ -457,7 +457,7 @@ CompareResult* hkString_beginsWithCase(CompareResult* result, const char* a, con
         } while (*pb != 0);
     }
 
-    result->equal = true;
+    result->m_bool = true;
     return result;
 }
 }   // namespace ns_hkString_beginsWithCase

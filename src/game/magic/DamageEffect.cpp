@@ -51,15 +51,15 @@ bool DamageEffect_lambda_4b841932_operator_call(void* context, ManagedObject* co
 namespace ns_DamageEffect_lambda_35c53ae9_operator_call {
 struct WorldReference;
 
-struct ReferencePointer
+struct BSResource_RHandleType
 {
-    WorldReference* reference;
+    WorldReference* pEntry;
 };
 
 struct ReferenceTable
 {
     unsigned char tableState[0x22400];
-    uint32_t lock;
+    uint32_t SchedProtect;
 };
 
 struct ReferenceManager
@@ -76,9 +76,9 @@ struct ReferenceVisitor
 extern ReferenceManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(ReferenceTable* table, WorldReference* reference, uint32_t changeFlags);
 
-bool DamageEffect_lambda_35c53ae9_operator_call(const ReferenceVisitor* visitor, const ReferencePointer& aHandle)
+bool DamageEffect_lambda_35c53ae9_operator_call(const ReferenceVisitor* visitor, const BSResource_RHandleType& aHandle)
 {
-    WorldReference* reference = aHandle.reference;
+    WorldReference* reference = aHandle.pEntry;
     if (reference)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->references, reference, visitor->changeFlags);
@@ -118,7 +118,7 @@ namespace ns_DamageEffect_lambda_84fab872_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -130,11 +130,11 @@ bool DamageEffect_lambda_84fab872_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -190,7 +190,7 @@ namespace ns_DamageEffect_lambda_07af6b5c_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -202,11 +202,11 @@ bool DamageEffect_lambda_07af6b5c_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

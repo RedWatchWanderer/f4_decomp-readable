@@ -103,7 +103,7 @@ struct FormMethods {
     void* refSlots[88];
     void* (*getEquipment)(TESObjectREFR*);
 };
-class TESForm { public: FormMethods* methods; char formData[18]; unsigned char formType; };
+class TESForm { public: FormMethods* methods; char formData[18]; unsigned char cFormType; };
 class TESObjectREFR : public TESForm { public: void InitDefaultWorn(bool, bool); };
 class Actor : public TESObjectREFR {};
 class BGSReconstructFormsInAllFilesMap;
@@ -116,7 +116,7 @@ class BGSReconstructFormsInAllFilesMap { public: static BSContainer::ForEachResu
 BSContainer::ForEachResult BGSReconstructFormsInAllFilesMap::InitReconstructedForm(const ConstructFormData& data) {
     TESObjectREFR* pref = data.pForm->methods->getReference(data.pForm);
     if (pref) {
-        Actor* pactor = pref->formType == 0x41 ? static_cast<Actor*>(pref) : 0;
+        Actor* pactor = pref->cFormType == 0x41 ? static_cast<Actor*>(pref) : 0;
         if (pactor) {
             pSaveLoadGame->QueueInitPackageLocations(pactor);
             if (data.initializeWorn && pactor->methods->getEquipment(pactor))
@@ -180,7 +180,7 @@ namespace ns_BGSReconstructFormsInAllFilesMap_lambda_64796073_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -192,11 +192,11 @@ bool BGSReconstructFormsInAllFilesMap_lambda_64796073_operator_call(void* contex
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

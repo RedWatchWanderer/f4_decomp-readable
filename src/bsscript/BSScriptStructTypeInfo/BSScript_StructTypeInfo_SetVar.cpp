@@ -85,9 +85,9 @@ public:
 
   // The scatter table of BSTHashMap<BSFixedString, unsigned int>.
   struct Slot {
-    BSFixedString key;
-    unsigned int value;
-    Slot *next;
+    BSFixedString Key;
+    unsigned int Value;
+    Slot *pNext;
   };
   struct NoOpPreviousValueFunctor {};
   struct Kernel {
@@ -115,13 +115,13 @@ public:
       const Slot *found = 0;
       if (entries) {
         const Slot *slot = &entries[(capacity - 1) & hash];
-        if (slot && slot->next) {
+        if (slot && slot->pNext) {
           do {
-            if (slot->key.pData == key.pData) {
+            if (slot->Key.pData == key.pData) {
               found = slot;
               break;
             }
-            slot = slot->next;
+            slot = slot->pNext;
           } while (slot && slot != sentinel);
         }
       }
@@ -134,7 +134,7 @@ public:
       ConstIterator it = find(key);
       bool bFound = it != end();
       if (bFound)
-        *out = it.pEntry->value;
+        *out = it.pEntry->Value;
       return bFound;
     }
     __forceinline void SetAt(const BSFixedString &key,

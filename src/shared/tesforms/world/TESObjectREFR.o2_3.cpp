@@ -19,12 +19,12 @@
 struct hkVector4_14042fcd0
 {
     void hkVector4fComparison_setAnd(const hkVector4_14042fcd0& a, const hkVector4_14042fcd0& b); // setAnd
-    __m128 quad;
+    __m128 m_mask;
 };
 
 void hkVector4_14042fcd0::hkVector4fComparison_setAnd(const hkVector4_14042fcd0& a, const hkVector4_14042fcd0& b)
 {
-    quad = _mm_and_ps(a.quad, b.quad);
+    m_mask = _mm_and_ps(a.m_mask, b.m_mask);
 }
 
 // @f4 0x14042fce0  Havok/common/base/math/vector/hkVector4f.inl:868
@@ -1379,7 +1379,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 struct Shared {
-    long references;  // 00
+    long uiRefCount;  // 00
 };
 extern Shared* spanim_TESObjectREFR;
 void BipedAnim_dtor(Shared* object);
@@ -1388,7 +1388,7 @@ void BipedAnim_dtor(Shared* object);
 void atexit_TESObjectREFR_GetBiped_spanim()
 {
     Shared* object = spanim_TESObjectREFR;
-    if (object && _InterlockedDecrement(&object->references) == 0) {
+    if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
         BipedAnim_dtor(object);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

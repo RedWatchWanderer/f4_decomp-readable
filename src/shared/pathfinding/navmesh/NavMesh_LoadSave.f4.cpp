@@ -20,12 +20,12 @@ class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    BSScrapArrayAllocator() : pScrapHeap(0), data(0), capacity(0) {}
+    BSScrapArrayAllocator() : pScrapHeap(0), data(0), uiAllocSize(0) {}
     void Deallocate();
 
     ScrapHeap* pScrapHeap;   // name is a guess
     void* data;
-    uint32_t capacity;
+    uint32_t uiAllocSize;
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -83,7 +83,7 @@ class BSNavmeshCoverEdge
 public:
     uint16_t usVertexA;   // name is a guess: tested against the vertex count
     uint16_t usVertexB;   // name is a guess: tested against the vertex count
-    uint32_t uiFlags;     // name is a guess
+    uint32_t uiData;     // name is a guess
 };
 
 struct BSNavmeshVertex;
@@ -219,8 +219,8 @@ void NavMesh::InitItemImpl()
     for (uint16_t i = 0; i < QCoverEdgeCount() && valid; ++i)
     {
         const BSNavmeshCoverEdge& coverEdge = QCoverEdge(i);
-        uint16_t vertexA = (coverEdge.uiFlags & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK) ? 0xffff : coverEdge.usVertexA;
-        uint16_t vertexB = (coverEdge.uiFlags & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask) ? 0xffff : coverEdge.usVertexB;
+        uint16_t vertexA = (coverEdge.uiData & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK) ? 0xffff : coverEdge.usVertexA;
+        uint16_t vertexB = (coverEdge.uiData & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask) ? 0xffff : coverEdge.usVertexB;
         valid = (vertexA < Vertices.size || vertexA == 0xffff) && (vertexB < Vertices.size || vertexB == 0xffff);
     }
 
@@ -250,7 +250,7 @@ class TESFile {
   public:
     bool GetChunkData(void *apData, unsigned auiMaxSize); // 0x1401317f0
     char fileState[0x2b8];
-    unsigned uiChunkSize;
+    unsigned m_actualChunkSize;
 };
 
 extern void TESForm_AddCompileIndex(unsigned &aiID, TESFile *apFile);
@@ -343,7 +343,7 @@ void LoadPrecutMap(TESFile *apFile, PrecutMap &arOUTPrecuts) {
     table.freeCount = 0;
     table.lastFree = 0;
 
-    unsigned chunkSize = apFile->uiChunkSize;
+    unsigned chunkSize = apFile->m_actualChunkSize;
     MemoryManager::AutoScrapBuffer autoBuffer(chunkSize, 8);
     char *pointer = static_cast<char *>(autoBuffer.pPtr);
     apFile->GetChunkData(pointer, chunkSize);

@@ -16,11 +16,11 @@ class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  TESFileArray* sourceFiles;
-  unsigned formFlags;
-  unsigned formID;
-  unsigned short inGameFormFlags;
-  unsigned char formType;
+  TESFileArray* SourceFiles;
+  unsigned iFormFlags;
+  unsigned iFormID;
+  unsigned short sInGameFormFlags;
+  unsigned char cFormType;
   unsigned char formPad[5];
 };
 
@@ -325,7 +325,7 @@ struct ActorArray : BSScrapArrayAllocator, BSTArrayBase {
 
 struct CloakCallback {
   const void *const *vtable;
-  EffectItem *pEffect;
+  EffectItem *pCurr;
   EffectItem *pCostliest;
 };
 
@@ -349,7 +349,7 @@ public:
   virtual ~ActiveEffect();
   char effectData[0x58 - sizeof(void *)];
   MagicTarget *pTarget;
-  TESBoundObject* pCaster;
+  TESBoundObject* pSource;
   EffectSetting *QEffectSetting() const;
   float GetMagnitude() const;
 };
@@ -366,12 +366,12 @@ void CloakEffect::FindTargets(float afSecondsElapsed) {
   if (afSecondsElapsed > 0.0f) {
     TESForm *form = QEffectSetting() ? QEffectSetting()->pAssociatedForm : 0;
     MagicItem *magicItem = static_cast<MagicItem *>(form);
-    if (!magicItem || magicItem->formType != 0x19)
+    if (!magicItem || magicItem->cFormType != 0x19)
       magicItem = 0;
     TESObjectREFR *target = pTarget ? pTarget->GetTargetStatsObject() : 0;
     if (target && !target->IsDead(true) && magicItem) {
       Actor *targetActor =
-          target->formType == 0x41 ? static_cast<Actor *>(target) : 0;
+          target->cFormType == 0x41 ? static_cast<Actor *>(target) : 0;
       ActorArray ActorsInRange;
       ProcessLists *processLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
       ProcessLists_GetActorsWithinRangeOfReference(processLists, target, GetMagnitude() * 21.333334f,
@@ -385,13 +385,13 @@ void CloakEffect::FindTargets(float afSecondsElapsed) {
               magicItem->GetCostliestEffect(MagicSystem::kDeliveryCloak, false);
           CloakCallback callback;
           callback.vtable = CloakEffectCallbackFunctor_vftable;
-          callback.pEffect = 0;
+          callback.pCurr = 0;
           callback.pCostliest = costliest;
           for (unsigned j = 0; j < magicItem->effects.size; ++j) {
-            callback.pEffect = static_cast<EffectItem **>(magicItem->effects.data)[j];
+            callback.pCurr = static_cast<EffectItem **>(magicItem->effects.data)[j];
             MagicTarget::AddTargetData data;
             data.pEffect = static_cast<EffectItem **>(magicItem->effects.data)[j];
-            data.pCaster = pCaster;
+            data.pCaster = pSource;
             data.pTarget = targetActor;
             data.pMagicItem = magicItem;
             data.pCallback = 0;

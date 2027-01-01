@@ -44,8 +44,8 @@ struct Mid : public Base {
 };
 
 struct LocalOp : public Mid {
-    Arr a1;
-    Arr a2;
+    Arr m_localPNTs;
+    Arr m_localUnpackedPNTs;
 
     // Constructs mesh operator with identifier, empty arrays, and operator name.
     // src: reasoned name
@@ -73,36 +73,36 @@ extern "C" void hclObjectSpaceSkinOperator_dtor(void* self);
 
 // A heap block with its element count and a capacity whose top bit marks an owned block.  src: reasoned name
 struct Buffer {
-    void* data;        // 0x00
-    int32_t count;     // 0x08
-    int32_t capacity;  // 0x0c
+    void* m_data;        // 0x00
+    int32_t m_size;     // 0x08
+    int32_t m_capacityAndFlags;  // 0x0c
 
     // Releases the block when the capacity says it is owned.  src: reasoned name
     void Destroy(uint32_t shift)
     {
-        count = 0;
-        if (capacity >= 0)
-            (*(MemoryManagerVtbl**)hkContainerHeapAllocator_s_alloc)->Deallocate(hkContainerHeapAllocator_s_alloc, data,
-                                                             ((capacity & 0x3fffffff) * 3) << shift);
-        data = NULL;
-        capacity = (int32_t)0x80000000u;
+        m_size = 0;
+        if (m_capacityAndFlags >= 0)
+            (*(MemoryManagerVtbl**)hkContainerHeapAllocator_s_alloc)->Deallocate(hkContainerHeapAllocator_s_alloc, m_data,
+                                                             ((m_capacityAndFlags & 0x3fffffff) * 3) << shift);
+        m_data = NULL;
+        m_capacityAndFlags = (int32_t)0x80000000u;
     }
 };
 
 // The skin operator: two buffers, then the base class state.  src: RTTI (class key)
-struct SkinOperator {
+struct hclObjectSpaceSkinPNTOperator {
     char pad00[0xa0];
-    Buffer buf0;  // 0xa0
-    Buffer buf1;  // 0xb0
+    Buffer m_localPNTs;  // 0xa0
+    Buffer m_localUnpackedPNTs;  // 0xb0
 };
 
 // Releases both buffers and hands the remaining members to the base destructor.  src: reasoned name
-void SkinOperator_Destroy(SkinOperator* self)
+void SkinOperator_Destroy(hclObjectSpaceSkinPNTOperator* self)
 {
     *(void**)self = hclObjectSpaceSkinPNTOperator_vftable;
 
-    self->buf1.Destroy(8);
-    self->buf0.Destroy(7);
+    self->m_localUnpackedPNTs.Destroy(8);
+    self->m_localPNTs.Destroy(7);
 
     hclObjectSpaceSkinOperator_dtor(self);
 }
@@ -134,7 +134,7 @@ struct Member48_Object
 struct Object
 {
 	char pad00[0x40];
-	unsigned int u40;
+	unsigned int m_outputBufferIndex;
 	char pad44[0x4];
 	Member48_Object k48;
 };
@@ -143,9 +143,9 @@ void hclObjectSpaceDeformer_flagVerticesWritten(void*, unsigned __int64, unsigne
 
 void hclObjectSpaceSkinPNTOperator_getBufferUsage(Object* apThis, unsigned __int64 auiArg1)
 {
-	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k48, auiArg1, apThis->u40, 0);
-	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k48, auiArg1, apThis->u40, 1);
-	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k48, auiArg1, apThis->u40, 2);
+	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k48, auiArg1, apThis->m_outputBufferIndex, 0);
+	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k48, auiArg1, apThis->m_outputBufferIndex, 1);
+	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k48, auiArg1, apThis->m_outputBufferIndex, 2);
 }
 
 // @f4 0x141e91b70  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinOperatorCpu.cxx:18
@@ -169,7 +169,7 @@ struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
     hkMatrix4f* m_transforms_m_data;
-    int32_t count;
+    int32_t m_transforms_m_size;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -220,7 +220,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatCo
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = transformSetIn->count;
+        count = transformSetIn->m_transforms_m_size;
 
     char* memory;
     if (count != 0)
@@ -270,7 +270,7 @@ struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
     hkMatrix4f* m_transforms_m_data;
-    int32_t count;
+    int32_t m_transforms_m_size;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -321,7 +321,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDCom
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = transformSetIn->count;
+        count = transformSetIn->m_transforms_m_size;
 
     char* memory;
     if (count != 0)
@@ -371,7 +371,7 @@ struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
     hkMatrix4f* m_transforms_m_data;
-    int32_t count;
+    int32_t m_transforms_m_size;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -422,7 +422,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDCom
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = transformSetIn->count;
+        count = transformSetIn->m_transforms_m_size;
 
     char* memory;
     if (count != 0)
@@ -472,7 +472,7 @@ struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
     hkMatrix4f* m_transforms_m_data;
-    int32_t count;
+    int32_t m_transforms_m_size;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -523,7 +523,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDCom
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = transformSetIn->count;
+        count = transformSetIn->m_transforms_m_size;
 
     char* memory;
     if (count != 0)
@@ -574,7 +574,7 @@ struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
     hkMatrix4f* m_transforms_m_data;
-    int32_t count;
+    int32_t m_transforms_m_size;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -625,7 +625,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockDa
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = transformSetIn->count;
+        count = transformSetIn->m_transforms_m_size;
 
     char* memory;
     if (count != 0)
@@ -676,7 +676,7 @@ struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
     hkMatrix4f* m_transforms_m_data;
-    int32_t count;
+    int32_t m_transforms_m_size;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -727,7 +727,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockDa
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = transformSetIn->count;
+        count = transformSetIn->m_transforms_m_size;
 
     char* memory;
     if (count != 0)
@@ -778,7 +778,7 @@ struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
     hkMatrix4f* m_transforms_m_data;
-    int32_t count;
+    int32_t m_transforms_m_size;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -829,7 +829,7 @@ void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTOperatorCpu(Work
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = transformSetIn->count;
+        count = transformSetIn->m_transforms_m_size;
 
     char* memory;
     if (count != 0)
@@ -880,7 +880,7 @@ struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
     hkMatrix4f* m_transforms_m_data;
-    int32_t count;
+    int32_t m_transforms_m_size;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -931,7 +931,7 @@ void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTOperatorCpu_2(Wo
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = transformSetIn->count;
+        count = transformSetIn->m_transforms_m_size;
 
     char* memory;
     if (count != 0)

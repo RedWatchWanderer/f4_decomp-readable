@@ -41,9 +41,9 @@ template <class Traits, class DB> struct EntryDBTraits {
 template <class T, class Args> class Entry {
 public:
     unsigned char pad00[0x0c];
-    unsigned int uiFlags; // 0x0c
+    unsigned int Ctrl; // 0x0c
     unsigned char pad10[0x10];
-    T spData;             // 0x20
+    T Data;             // 0x20
 };
 
 template <class TEntry, class TDB> class RHandleType {
@@ -82,15 +82,15 @@ public:
 
     unsigned char pad10[0x1c];
     unsigned int uiNumSegments;   // 0x2c
-    unsigned int uiPad30;         // 0x30
-    unsigned int uiNumPrimitives; // 0x34
+    unsigned int uiTotalNumSegments;         // 0x30
+    unsigned int uiTotalNumPrimitives; // 0x34
     unsigned char pad38[0x05];
-    unsigned int GetNumSegmentsInline() const { return bSingleSegment ? 1u : uiNumSegments; }
-    bool bSingleSegment;          // 0x3d
+    unsigned int GetNumSegmentsInline() const { return bIgnoreSegments ? 1u : uiNumSegments; }
+    bool bIgnoreSegments;          // 0x3d
 };
 
 // @f4-second-body 0x140043820
-unsigned int BSGeometrySegmentData_GetNumSegments(const BSGeometrySegmentData *self) { return self->bSingleSegment ? 1 : self->uiNumSegments; }
+unsigned int BSGeometrySegmentData_GetNumSegments(const BSGeometrySegmentData *self) { return self->bIgnoreSegments ? 1 : self->uiNumSegments; }
 
 class NiObjectNET : public NiRefObject {
 protected:
@@ -130,7 +130,7 @@ public:
     virtual ~BSEffectShaderMaterial();
     NiPointer<NiTexture> spBaseTexture; // 0x58
     unsigned char pad60[0x54];
-    unsigned char ucEffectClampMode;    // 0xb4
+    unsigned char ucTextureClampMode;    // 0xb4
     unsigned char padb5[0x03];
 };
 
@@ -166,12 +166,12 @@ public:
 class NiCamera;
 class NiUpdateData {
 public:
-    NiUpdateData() : fTime(0.0f), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
+    NiUpdateData() : fTime(0.0f), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
     float fTime;                  // 0x00
     NiCamera* pCamera;                // 0x08
-    unsigned int uiFlags;         // 0x10
-    unsigned int uiRenderObjects; // 0x14
-    unsigned int uiFadeNodeDepth; // 0x18
+    unsigned int Flags;         // 0x10
+    unsigned int RenderObjects; // 0x14
+    unsigned int FadeNodeDepth; // 0x18
 };
 
 class NiAVObject : public NiObjectNET {
@@ -277,7 +277,7 @@ public:
     void AdjustSegmentData(unsigned int auiSegmentIndex, unsigned int auiSubSegmentIndex,
                            unsigned int auiNumPrimitives, bool abDisableAllOtherSegments);
 
-    unsigned int uiCustomIndexCount; // 0x180
+    unsigned int uiNumCustomIndices; // 0x180
     unsigned char pad184[0x0c];
 };
 
@@ -285,20 +285,20 @@ extern void _NiAlignedFree(void *pvMem);
 
 struct SkinnedDecalCSData {
     ~SkinnedDecalCSData() {
-        BSGraphics::gRenderer.DecRef(pBuf0);
-        _NiAlignedFree(pMem0);
-        BSGraphics::gRenderer.DecRef(pBuf1);
-        _NiAlignedFree(pMem1);
-        BSGraphics::gRenderer.DecRef(pBuf2);
-        _NiAlignedFree(pMem2);
+        BSGraphics::gRenderer.DecRef(pSBOutputSkinnedData);
+        _NiAlignedFree(pOutputSkinnedData);
+        BSGraphics::gRenderer.DecRef(pSBOutputIndexData);
+        _NiAlignedFree(pOutputIndexData);
+        BSGraphics::gRenderer.DecRef(pSBOutputPackedData);
+        _NiAlignedFree(pOutputPackedData);
     }
     unsigned char pad00[0x18];
-    void *pMem0;                             // 0x18
-    void *pMem1;                             // 0x20
-    void *pMem2;                             // 0x28
-    BSGraphics::StructuredBuffer *pBuf0;     // 0x30
-    BSGraphics::StructuredBuffer *pBuf1;     // 0x38
-    BSGraphics::StructuredBuffer *pBuf2;     // 0x40
+    void *pOutputSkinnedData;                             // 0x18
+    void *pOutputIndexData;                             // 0x20
+    void *pOutputPackedData;                             // 0x28
+    BSGraphics::StructuredBuffer *pSBOutputSkinnedData;     // 0x30
+    BSGraphics::StructuredBuffer *pSBOutputIndexData;     // 0x38
+    BSGraphics::StructuredBuffer *pSBOutputPackedData;     // 0x40
 };
 
 
@@ -448,7 +448,7 @@ void BSTempEffectGeometryDecal::DecalProjection() {
     BSSubIndexTriShape *pSubIndex = spGeometry->IsSubIndexTriShape();
     BSGraphics::TriShapeDataAccess *pIndexTSDA = 0;
     if (pSubIndex && pCustomIB) {
-        uiNumTris = pSubIndex->uiCustomIndexCount / 3;
+        uiNumTris = pSubIndex->uiNumCustomIndices / 3;
         pIndexTSDA = BSGraphics::gRenderer.GetTriShapeDataAccess(pCustomIB, true);
         pindices = pIndexTSDA->GetIndices();
     } else {
@@ -579,7 +579,7 @@ void BSTempEffectGeometryDecal::DecalProjection() {
             }
             spDecalSegData->UpdateDrawData();
         } else {
-            pDecalShape->AdjustSegmentData(0, 0xFF, pDecalShape->GetSegmentData()->uiNumPrimitives, false);
+            pDecalShape->AdjustSegmentData(0, 0xFF, pDecalShape->GetSegmentData()->uiTotalNumPrimitives, false);
         }
 
         pDecalShape->GetSegmentData()->EnableAllSegments();
@@ -600,13 +600,13 @@ void BSTempEffectGeometryDecal::DecalProjection() {
 
         BSEffectShaderMaterial mat;
         pShaderProp->SetMaterial(&mat, true);
-        pShaderProp->pMaterial->ucEffectClampMode = 0;
+        pShaderProp->pMaterial->ucTextureClampMode = 0;
 
         if (hBaseTexture.pEntry) {
             BSEffectShaderMaterial *pMat = pShaderProp->pMaterial;
-            if ((hBaseTexture.pEntry->uiFlags & 0x70000000) != 0x30000000)
+            if ((hBaseTexture.pEntry->Ctrl & 0x70000000) != 0x30000000)
                 BSTextureDB::WaitFor(hBaseTexture, true);
-            pMat->spBaseTexture = hBaseTexture.pEntry->spData;
+            pMat->spBaseTexture = hBaseTexture.pEntry->Data;
         }
 
         pShaderProp->SetupGeometry(pDecalShape);

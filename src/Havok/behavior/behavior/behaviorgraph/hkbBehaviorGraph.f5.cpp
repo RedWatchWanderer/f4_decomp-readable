@@ -13,23 +13,23 @@ public:
     static int GetExternalEventID(hkbBehaviorGraph&, hkbBehaviorGraph&, int);
 };
 template<class T> class hkLocalArray : public hkArray<T> {
-    T* local;
-    int capacity;
+    T* m_localMemory;
+    int m_initialCapacity;
 public:
-    inline hkLocalArray(int n) : capacity(n) {
+    inline hkLocalArray(int n) : m_initialCapacity(n) {
         m_data = n ? hkAllocateStack<T>(n) : 0;
-        local = m_data;
+        m_localMemory = m_data;
         m_capacityAndFlags = n | DONT_DEALLOCATE_FLAG;
     }
     inline ~hkLocalArray() {
-        if (local == m_data) m_size = 0;
-        hkDeallocateStack(local, capacity);
+        if (m_localMemory == m_data) m_size = 0;
+        hkDeallocateStack(m_localMemory, m_initialCapacity);
     }
 };
 class hkbGenerator {
 public:
     struct ChildInfo { hkbGenerator* generator; void* parent; int index, flags; };
-    struct ChildrenInfo { hkArray<ChildInfo>* children; };
+    struct ChildrenInfo { hkArray<ChildInfo>* m_childInfos; };
     virtual void destroy();
     virtual void getClassType();
     virtual void getStatistics();
@@ -44,7 +44,7 @@ public:
     virtual int getMaxNumChildren(int) const;
     virtual void getChildren(int, ChildrenInfo&) const;
     char nodeData[0x3b];
-    unsigned char type;
+    unsigned char m_type;
 };
 class hkbStateMachine : public hkbGenerator {
 public:
@@ -56,35 +56,35 @@ public:
         unsigned int internalFlags;
         inline bool nested() const { return (flags & 0x1000) || (flags & 0x2000); }
     };
-    struct TransitionArray : hkReferencedObject { hkArray<TransitionInfo> transitions; };
+    struct TransitionArray : hkReferencedObject { hkArray<TransitionInfo> m_transitions; };
     struct StateInfo {
         char stateData[0x50];
         TransitionArray* transitions;
     };
     char stateMachineData[0x88];
-    hkArray<StateInfo*> states;
-    TransitionArray* wildcard;
+    hkArray<StateInfo*> m_states;
+    TransitionArray* m_wildcardTransitions;
     inline const hkArray<TransitionInfo>* wildcards() const {
-        if (!wildcard) return 0;
-        return &wildcard->transitions;
+        if (!m_wildcardTransitions) return 0;
+        return &m_wildcardTransitions->m_transitions;
     }
 };
 class hkbBehaviorGraph : public hkbGenerator {
     typedef hkPointerMap<hkbGenerator*, int> IndexMap;
     typedef hkbStateMachine::TransitionInfo Transition;
     struct StateMachineInfo {
-        hkbStateMachine* machine;
-        hkbBehaviorGraph* behavior;
-        hkArray<short>* anonymous;
-        hkPointerMap<int, short>* events;
+        hkbStateMachine* m_stateMachineTemplate;
+        hkbBehaviorGraph* m_behaviorTemplate;
+        hkArray<short>* m_eventlessGlobalTransitions;
+        hkPointerMap<int, short>* m_eventToGlobalTransitionMap;
         hkArray<int>* nested;
-        int parent, child;
+        int m_parentStateMachineInfoIndex, m_stateIndexInParent;
     };
     struct GlobalTransitionData : hkReferencedObject {
-        hkArray<StateMachineInfo> machines;
-        hkArray<int> anonymousMachines;
-        hkPointerMap<hkbStateMachine*, int> indices;
-        hkPointerMap<int, hkArray<int>*> eventMachines;
+        hkArray<StateMachineInfo> m_stateMachineInfos;
+        hkArray<int> m_eventlessGlobalTransitionStateMachineIndices;
+        hkPointerMap<hkbStateMachine*, int> m_stateMachineTemplateToIndexMap;
+        hkPointerMap<int, hkArray<int>*> m_eventToStateMachineInfoIndices;
     };
     char graphData[0xa0];
     GlobalTransitionData* global;
@@ -100,8 +100,8 @@ int hkbBehaviorGraph::collectStateMachinesRootFirstInternal(hkbGenerator* genera
     if (generatorToIndexMap.isValid(generatorToIndexMap.findKey(generator))) {
         result = generatorToNestedStateMachineInfoIndexMap.getWithDefault(generator, -1);
         if (result >= 0 && parentStateMachineInfoIndex != -1) {
-            StateMachineInfo& info = global->machines[parentStateMachineInfoIndex];
-            if (!info.nested) info.nested = new hkArray<int>(info.machine->states.getSize(), -1);
+            StateMachineInfo& info = global->m_stateMachineInfos[parentStateMachineInfoIndex];
+            if (!info.nested) info.nested = new hkArray<int>(info.m_stateMachineTemplate->m_states.getSize(), -1);
             (*info.nested)[childIndex] = result;
         }
     } else {
@@ -111,31 +111,31 @@ int hkbBehaviorGraph::collectStateMachinesRootFirstInternal(hkbGenerator* genera
         generator->getChildren(4, childrenInfo);
         int count = childInfos.getSize();
         bool isMachine = false;
-        int type = generator->type;
+        int type = generator->m_type;
         if (type == 1) {
             behavior = static_cast<hkbBehaviorGraph*>(generator);
         } else if (type == 8) {
             isMachine = true;
             hkbStateMachine* machine = static_cast<hkbStateMachine*>(generator);
-            hkArray<StateMachineInfo>& machines = global->machines;
+            hkArray<StateMachineInfo>& machines = global->m_stateMachineInfos;
             StateMachineInfo stateMachineInfo = { machine, behavior, 0, 0, 0, parentStateMachineInfoIndex, childIndex };
             result = machines.getSize();
             machines.pushBack(stateMachineInfo);
-            global->indices.insert(machine, result);
+            global->m_stateMachineTemplateToIndexMap.insert(machine, result);
             if (parentStateMachineInfoIndex != -1) {
                 StateMachineInfo& info = machines[parentStateMachineInfoIndex];
-                if (!info.nested) info.nested = new hkArray<int>(info.machine->states.getSize(), -1);
+                if (!info.nested) info.nested = new hkArray<int>(info.m_stateMachineTemplate->m_states.getSize(), -1);
                 (*info.nested)[childIndex] = result;
             }
             parentStateMachineInfoIndex = result;
-            count = machine->states.getSize();
+            count = machine->m_states.getSize();
             for (int i = 0; i < count && !foundNestedTransitions; ++i) {
-                hkbStateMachine::StateInfo* state = machine->states[i];
+                hkbStateMachine::StateInfo* state = machine->m_states[i];
                 for (int j = 0; ; ++j) {
                     int num = 0;
-                    if (state->transitions) num = state->transitions->transitions.getSize();
+                    if (state->transitions) num = state->transitions->m_transitions.getSize();
                     if (j >= num || foundNestedTransitions) break;
-                    foundNestedTransitions = state->transitions->transitions[j].nested();
+                    foundNestedTransitions = state->transitions->m_transitions[j].nested();
                 }
             }
             const hkArray<Transition>* wildcards = machine->wildcards();
@@ -149,29 +149,29 @@ int hkbBehaviorGraph::collectStateMachinesRootFirstInternal(hkbGenerator* genera
                     if (!(transition.flags & 0x400)) continue;
                     if (transition.eventId != -1) {
                         int event = IBehaviorGraphSymbolSwapSingleton::GetExternalEventID(*this, owner, transition.eventId);
-                        if (!info.events) info.events = new hkPointerMap<int, short>();
-                        short old = info.events->getWithDefault(event, -1);
-                        const Transition* previous = old == -1 ? 0 : &(*info.machine->wildcards())[old];
+                        if (!info.m_eventToGlobalTransitionMap) info.m_eventToGlobalTransitionMap = new hkPointerMap<int, short>();
+                        short old = info.m_eventToGlobalTransitionMap->getWithDefault(event, -1);
+                        const Transition* previous = old == -1 ? 0 : &(*info.m_stateMachineTemplate->wildcards())[old];
                         if (!previous || transition.priority > previous->priority)
-                            info.events->insert(event, short(i));
+                            info.m_eventToGlobalTransitionMap->insert(event, short(i));
                         if (!previous) {
-                            hkArray<int>* entries = global->eventMachines.getWithDefault(event, 0);
+                            hkArray<int>* entries = global->m_eventToStateMachineInfoIndices.getWithDefault(event, 0);
                             if (!entries) {
                                 entries = new hkArray<int>();
-                                global->eventMachines.insert(event, entries);
+                                global->m_eventToStateMachineInfoIndices.insert(event, entries);
                             }
                             entries->pushBack(result);
                         }
-                    } else if (!info.anonymous) {
-                        info.anonymous = new hkArray<short>();
-                        info.anonymous->pushBack(short(i));
-                        global->anonymousMachines.pushBack(result);
+                    } else if (!info.m_eventlessGlobalTransitions) {
+                        info.m_eventlessGlobalTransitions = new hkArray<short>();
+                        info.m_eventlessGlobalTransitions->pushBack(short(i));
+                        global->m_eventlessGlobalTransitionStateMachineIndices.pushBack(result);
                     } else {
-                        hkArray<short>& indices = *info.anonymous;
+                        hkArray<short>& indices = *info.m_eventlessGlobalTransitions;
                         int size = indices.getSize();
                         int j = 0;
                         for (; j < size; ++j) {
-                            if (transition.priority > (*info.machine->wildcards())[indices[j]].priority) {
+                            if (transition.priority > (*info.m_stateMachineTemplate->wildcards())[indices[j]].priority) {
                                 indices.insertAt(j, short(i));
                                 break;
                             }
@@ -207,14 +207,14 @@ struct hkbNodeChildInfo
     char pad[0x18 - 0x10];
 };
 
-struct hkNodeChildren
+struct hkArray_hkbNodeChildInfo
 {
     hkbNodeChildInfo* m_data;
     int m_size;
     int m_capacityAndFlags;
 };
 
-struct NodeFlags
+struct hkFlags_hkbNodeInfo_Flags_signed_char
 {
     signed char m_storage;
 
@@ -226,9 +226,9 @@ struct hkbNodeInfo
     hkbNode* m_nodeTemplate;
     hkbNode* m_nodeClone;
     char pad0[0x28 - 0x10];
-    hkNodeChildren m_activeChildren;
+    hkArray_hkbNodeChildInfo m_activeChildren;
     char pad1[0x3c - 0x38];
-    NodeFlags m_flags;
+    hkFlags_hkbNodeInfo_Flags_signed_char m_flags;
 };
 
 struct hkbGeneratorSyncInfo
@@ -237,7 +237,7 @@ struct hkbGeneratorSyncInfo
     float m_duration;            // 0x80
     float m_localTime;           // 0x84
     char pad0[0xa0 - 0x88];
-    float m_activeFraction;      // 0xa0
+    float m_activeInterval_m_fraction;      // 0xa0
     char pad1[0xa8 - 0xa4];
 
     hkbGeneratorSyncInfo();
@@ -305,7 +305,7 @@ void hkbBehaviorGraph::setActiveGeneratorLocalTimeInternal(
     }
     hkbGeneratorSyncInfo* other = nodeClone->m_syncInfo;
 
-    other->m_activeFraction = -1.0f;
+    other->m_activeInterval_m_fraction = -1.0f;
     other->m_localTime = localTime;
     nodeInfo.m_flags.orWith(0x20);
 

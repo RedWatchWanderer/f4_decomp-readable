@@ -341,16 +341,16 @@ struct BSPathingFaceTarget
     {
         eType = FACE_ANGLE;
         fAngle = afAngle;
-        kPoint = aPoint;
-        fTolerance14 = fSmallAngleS_MovementPlannerAgentDirectControl;
-        fTolerance18 = fSmallAngleS_MovementPlannerAgentDirectControl;
+        Point = aPoint;
+        fAngleToleranceCCW = fSmallAngleS_MovementPlannerAgentDirectControl;
+        fAngleToleranceCW = fSmallAngleS_MovementPlannerAgentDirectControl;
     }
 
     int      eType;          // 0x00
-    NiPoint3 kPoint;         // 0x04
+    NiPoint3 Point;         // 0x04
     float    fAngle;         // 0x10
-    float    fTolerance14;   // 0x14
-    float    fTolerance18;   // 0x18
+    float    fAngleToleranceCCW;   // 0x14
+    float    fAngleToleranceCW;   // 0x18
 };
 
 
@@ -417,7 +417,7 @@ class MovementVector
 public:
     NiPoint3 Vector;        // 0x00
     int pad0c;
-    int iType;              // 0x10
+    int fSpeed;              // 0x10
     char pad14[0xc];
 };
 
@@ -445,7 +445,7 @@ void MovementPlannerAgentDirectControl::ClearTargetMovement()
     Target.fMinAngle = 3.402823466e+38f;
     Target.fMaxAngle = 3.402823466e+38f;
     TargetVector.Vector = NiPoint3_ZERO;
-    TargetVector.iType = 0;
+    TargetVector.fSpeed = 0;
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_ClearTargetMovement
 
@@ -1003,15 +1003,15 @@ struct MovementVector;
 
 struct NiPoint3
 {
-	unsigned int u0;
-	unsigned int u4;
+	unsigned int x;
+	unsigned int y;
 	unsigned int z;
 };
 
 struct MovementVector
 {
-	unsigned int u0;
-	unsigned int u4;
+	unsigned int EulerAngles_x;
+	unsigned int EulerAngles_y;
 	unsigned int EulerAngles_z;
 	char pad0c[0x4];
 	float fSpeed;
@@ -1020,8 +1020,8 @@ struct MovementVector
 
 void MovementVector::SetEulerAnglesAndSpeed(const NiPoint3& arEulerAngles, float afSpeed)
 {
-	u0 = arEulerAngles.u0;
-	u4 = arEulerAngles.u4;
+	EulerAngles_x = arEulerAngles.x;
+	EulerAngles_y = arEulerAngles.y;
 	unsigned int v0 = arEulerAngles.z;
 	EulerAngles_z = v0;
 	fSpeed = afSpeed;

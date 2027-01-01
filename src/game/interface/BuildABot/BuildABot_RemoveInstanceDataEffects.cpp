@@ -62,13 +62,13 @@ public:
         const T* pItem;
     };
 
-    const_iterator begin() const { return const_iterator(size == 0 ? 0 : data); }
-    const_iterator end() const { return const_iterator(size == 0 ? 0 : data + size); }
+    const_iterator begin() const { return const_iterator(iSize == 0 ? 0 : pBuffer); }
+    const_iterator end() const { return const_iterator(iSize == 0 ? 0 : pBuffer + iSize); }
 
-    T* data;                              // 0x00
-    unsigned int capacity;                // 0x08
+    T* pBuffer;                              // 0x00
+    unsigned int iAllocSize;                // 0x08
     unsigned char unknown00c[0x4];        // 0x0c
-    unsigned int size;                    // 0x10
+    unsigned int iSize;                    // 0x10
 };
 
 // src: PDB 1.10.155 (class TBO_InstanceData: base, the destructor and virtual slots 1 to 18, the size, 0x10)
@@ -227,10 +227,10 @@ namespace BuildABot
 
         if (auto effects = pInstanceData->pEnchantments)
         {
-            const unsigned int count = effects->size;
+            const unsigned int count = effects->iSize;
             BuildABotRemoval removal = { arRobot };
             auto it = effects->begin().pItem;
-            auto end = count ? effects->data + count : nullptr;
+            auto end = count ? effects->pBuffer + count : nullptr;
             for (; it != end; ++it)
             {
                 if (RemoveBuildABotItem(&removal, *it) != BSContainer::Continue)

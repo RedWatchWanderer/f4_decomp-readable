@@ -23,7 +23,7 @@ class BGSSaveLoadManager;
 class PlayerCharacter;
 class IMessageBoxCallback;
 struct SavefileMetadata;
-struct BSString;
+struct BSStringT_char_1;
 class BSScrapArrayAllocator;
 
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -50,8 +50,8 @@ extern bool BGSSaveLoadGame_LoadGame(BGSSaveLoadGame *self, BGSSaveLoadFile *apF
 extern unsigned __int64 TranslateFileIDToPlayerID_char(const char *apFileID);
 extern void BGSSaveLoadManager_SetCurrentPlayerID(BGSSaveLoadManager *self, unsigned __int64 aPlayerID);
 extern void BGSSaveLoadManager_EndLoadGame(BGSSaveLoadManager *self);
-extern bool BSStringT_char_1_DynamicMemoryManagementPol_Set(BSString *self, const char *apString, unsigned __int64 auiMaxLen);
-extern BSString &BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(BSString *self, const char *apString);
+extern bool BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT_char_1 *self, const char *apString, unsigned __int64 auiMaxLen);
+extern BSStringT_char_1 &BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(BSStringT_char_1 *self, const char *apString);
 extern const char *BSFixedString_QString(const BSFixedString *self);
 extern const char *BSGameDataSystemUtility_GetDLCTitleForDLCMasterFile(const char *apMasterFileName);
 extern void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator *self);
@@ -102,16 +102,16 @@ struct MemoryContextScope {
 struct ScopedInventoryChangeMessageContext {
   ScopedInventoryChangeMessageContext(bool a, bool b) { PlayerCharacter_ScopedInventoryChangeMessageContext_ctor(this, a, b); }
   ~ScopedInventoryChangeMessageContext() { PlayerCharacter_ScopedInventoryChangeMessageContext_dtor(this); }
-  bool value;
+  bool SuppressMessages;
 };
 
 
-struct BSString {
+struct BSStringT_char_1 {
   char *pString;
-  unsigned short usLen;
-  unsigned short usMaxLen;
-  explicit BSString(const char *text) : pString(0), usLen(0), usMaxLen(0) { BSStringT_char_1_DynamicMemoryManagementPol_Set(this, text, 0); }
-  BSString &operator+=(const char *text) { return BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(this, text); }
+  unsigned short sLen;
+  unsigned short sMaxLen;
+  explicit BSStringT_char_1(const char *text) : pString(0), sLen(0), sMaxLen(0) { BSStringT_char_1_DynamicMemoryManagementPol_Set(this, text, 0); }
+  BSStringT_char_1 &operator+=(const char *text) { return BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(this, text); }
 };
 
 struct BSStringInit {
@@ -121,32 +121,32 @@ struct BSStringInit {
 };
 
 struct SavefileMetadata {
-  char fileID[MAX_PATH];
+  char FileNameA[MAX_PATH];
   unsigned CreationTimestamp_dwLowDateTime;
   unsigned CreationTimestamp_dwHighDateTime;
   unsigned __int64 PlayerLevel;
   unsigned __int64 unk118;
-  unsigned __int64 playerID;
-  BSStringInit playerName;
-  BSStringInit locationName;
-  BSStringInit playTime;
+  unsigned __int64 PlayerID;
+  BSStringInit PlayerName;
+  BSStringInit PlayerLocID;
+  BSStringInit PlayTime;
   union Flags {
     Flags() : all(0) {}
     unsigned all;
     bool flag[4];
   } unk158;
   bool Survival;
-  SavefileMetadata() : PlayerLevel(0), unk118(0), playerID(0), Survival(false) {
-    memset(fileID, 0, sizeof(fileID));
+  SavefileMetadata() : PlayerLevel(0), unk118(0), PlayerID(0), Survival(false) {
+    memset(FileNameA, 0, sizeof(FileNameA));
   }
   ~SavefileMetadata() { SavefileMetadata_dtor(this); }
   bool IsModded() const { return unk158.flag[3]; }
   unsigned __int64 GetPlayerID() const {
-    unsigned __int64 id = playerID;
+    unsigned __int64 id = PlayerID;
     if (!id) {
       id = 0;
-      if (fileID[0]) {
-        const char *p = strpbrk(fileID, "-_");
+      if (FileNameA[0]) {
+        const char *p = strpbrk(FileNameA, "-_");
         if (p)
           id = TranslateFileIDToPlayerID_char(p + 1);
       }
@@ -157,22 +157,22 @@ struct SavefileMetadata {
 
 class BSScrapArrayAllocator {
 public:
-  ScrapHeap* allocator;
-  BSFixedString *data;
-  unsigned capacity;
+  ScrapHeap* pScrapHeap;
+  BSFixedString *pBuffer;
+  unsigned uiAllocSize;
 };
 
 struct BSScrapStringArray {
   BSScrapArrayAllocator allocator;
   BSTArrayBase base;
   BSScrapStringArray() {
-    allocator.allocator = 0;
-    allocator.data = 0;
-    allocator.capacity = 0;
+    allocator.pScrapHeap = 0;
+    allocator.pBuffer = 0;
+    allocator.uiAllocSize = 0;
     BSTArrayBase_ctor(&base);
   }
   ~BSScrapStringArray() {
-    BSFixedString *p = allocator.data;
+    BSFixedString *p = allocator.pBuffer;
     if (p) {
       unsigned n = base.size;
       if (n) {
@@ -197,7 +197,7 @@ struct BSScrapStringArray {
     }
   };
   iterator begin() {
-    BSFixedString *p = allocator.data;
+    BSFixedString *p = allocator.pBuffer;
     if (!base.size)
       p = 0;
     iterator it;
@@ -207,7 +207,7 @@ struct BSScrapStringArray {
   iterator end() {
     BSFixedString *p = 0;
     if (base.size)
-      p = allocator.data + base.size;
+      p = allocator.pBuffer + base.size;
     iterator it;
     it.item = p;
     return it;
@@ -223,13 +223,13 @@ struct LoadGameMissingContentCallBack {
 
 class BGSSaveLoadFile {
 public:
-  char fileName[MAX_PATH];
+  char pSaveFileName[MAX_PATH];
   static void operator delete(void *p) { MemoryManager_Deallocate(MemoryManager::GetSingleton(), p, false); }
   ~BGSSaveLoadFile() { BGSSaveLoadFile_dtor(this); }
 };
 
 struct BGSSaveLoadFileEntry {
-  const char *fileName;
+  const char *pFileName;
 };
 
 class BGSSaveLoadManager {
@@ -317,7 +317,7 @@ bool BGSSaveLoadManager::DoLoadGame(const char *apFileName, int aiDeviceID, unsi
         result = BGSSaveLoadGame_LoadGame(pSaveLoadGame, pfile, ignoreMissingContent, &missingfilesA);
         if (result) {
           SavefileMetadata nameParser;
-          SavefileMetadata_FillDataFromFileName(&nameParser, pfile->fileName);
+          SavefileMetadata_FillDataFromFileName(&nameParser, pfile->pSaveFileName);
           BGSSaveLoadManager_SetCurrentPlayerID(this, nameParser.GetPlayerID());
           BGSSaveLoadManager_EndLoadGame(this);
         } else {
@@ -325,7 +325,7 @@ bool BGSSaveLoadManager::DoLoadGame(const char *apFileName, int aiDeviceID, unsi
           iLoadGameMissingContentDeviceID = aiDeviceID;
           uiLoadGameMissingContentOutputStats = auiOutputStats;
           LoadGameMissingContentType = 0x100;
-          BSString msgText(sSaveGameContentIsMissing_uValue_str);
+          BSStringT_char_1 msgText(sSaveGameContentIsMissing_uValue_str);
           if (missingfilesA.size() != 0) {
             msgText += "\n";
             int remaining = 10;
@@ -356,7 +356,7 @@ bool BGSSaveLoadManager::DoLoadGame(const char *apFileName, int aiDeviceID, unsi
     }
     if (pfile != pSaveLoadFile) {
       char pfileName[MAX_PATH];
-      strcpy_s(pfileName, pfile->fileName);
+      strcpy_s(pfileName, pfile->pSaveFileName);
       delete pfile;
       while (IsSaveFileBusy(pfileName)) {
       }
@@ -383,7 +383,7 @@ bool BGSSaveLoadManager::DoLoadGame(const char *apFileName, int aiDeviceID, unsi
         BGSSaveLoadManager_BuildSaveGameList(this, DisplayPlayerID);
         BGSSaveLoadFileEntry *psave = SaveGameListA.lookup(SaveGameListA.length() - 1);
         if (psave)
-          BGSSaveLoadManager_SetMostRecentSaveGame(this, psave->fileName, aiDeviceID);
+          BGSSaveLoadManager_SetMostRecentSaveGame(this, psave->pFileName, aiDeviceID);
       }
     } else {
       BGSSaveLoadManager_SetMostRecentSaveGame(this, pfileNameCopy, aiDeviceID);
@@ -484,10 +484,10 @@ namespace LoadGameJob
 class SaveLoadMessageTypeEvent
 {
 public:
-	SaveLoadMessageTypeEvent(int aiType, bool abValue) : iType(aiType), bValue(abValue) {}
+	SaveLoadMessageTypeEvent(int aiType, bool abValue) : OptionalValue_AlignedBuffer(aiType), OptionalValue_hasValue(abValue) {}
 
-	int iType;
-	bool bValue;
+	int OptionalValue_AlignedBuffer;
+	bool OptionalValue_hasValue;
 };
 
 template <class Event>

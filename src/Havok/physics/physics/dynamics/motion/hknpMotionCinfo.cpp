@@ -24,11 +24,11 @@ struct hknpMotionCinfo
     int m_maxLinearAccelerationDistancePerStep;
     int m_maxRotationToPreventTunneling;
     uint8_t pad14[0xc];
-    __m128 m20;
-    __m128 m30;
-    __m128 m40;
-    __m128 m50;
-    __m128 m60;
+    __m128 m_inverseInertiaLocal;
+    __m128 m_centerOfMassWorld;
+    __m128 m_orientation;
+    __m128 m_linearVelocity;
+    __m128 m_angularVelocity;
 };
 
 extern __m128 g_vectorfConstants_3_m128_f32_0;
@@ -43,12 +43,12 @@ hknpMotionCinfo* hknpMotionCinfo_ctor(hknpMotionCinfo* apArg1)
     __m128 value1 = g_vectorfConstants_3_m128_f32_0;
     apArg1->m_maxLinearAccelerationDistancePerStep = 0x5f7ffff0;
     apArg1->m_maxRotationToPreventTunneling = 0x5f7ffff0;
-    apArg1->m20 = value1;
-    apArg1->m30 = _mm_setzero_ps();
+    apArg1->m_inverseInertiaLocal = value1;
+    apArg1->m_centerOfMassWorld = _mm_setzero_ps();
     __m128 value2 = g_vectorfConstants_32_m128_f32_0;
-    apArg1->m50 = _mm_setzero_ps();
-    apArg1->m60 = _mm_setzero_ps();
-    apArg1->m40 = value2;
+    apArg1->m_linearVelocity = _mm_setzero_ps();
+    apArg1->m_angularVelocity = _mm_setzero_ps();
+    apArg1->m_orientation = value2;
     return apArg1;
 }
 }   // namespace ns_hknpMotionCinfo_ctor
@@ -190,7 +190,7 @@ struct Object {
     virtual void buildMassProperties(Setup* setup, Object2* result) = 0;
 
     uint8_t unk08data[0x18];
-    Holder* holder;
+    Holder* m_properties;
 };
 
 extern "C" {
@@ -202,7 +202,7 @@ void hkDiagonalizedMassProperties_unpack(Object2* result, void* arg);
 
 void getOrBuildMassProperties(Object* object, void* arg)
 {
-    Holder* holder = object->holder;
+    Holder* holder = object->m_properties;
     Found* found;
     if (holder == 0)
         goto useDefault;
@@ -229,15 +229,15 @@ struct HashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
 HashSlot* hkArrayBase_hkMassElement_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         const int doubled = count * 2;

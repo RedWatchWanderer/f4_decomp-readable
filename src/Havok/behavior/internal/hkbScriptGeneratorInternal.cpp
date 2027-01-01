@@ -361,8 +361,8 @@ class hkbBindable : public hkReferencedObject
 public:
     hkbVariableBindingSet* m_variableBindingSet;         // 10
     void* m_cachedBindables;            // 18
-    int m_cachedBindablesSize;          // 20
-    int m_cachedBindablesCapacity;      // 24
+    int m_cachedBindables_m_size;          // 20
+    int m_cachedBindables_m_capacityAndFlags;      // 24
     bool m_areBindablesCached;          // 28
     bool m_hasEnableChanged;            // 29
 };
@@ -527,27 +527,27 @@ class hkbContext;
 extern "C" void hkbLuaBase_LuaOptions_ctor(void* self, void* context);
 extern "C" int hkbLuaBase_callLua(void* options, bool a, bool b);
 struct Options {
-    uint64_t flags;   // +0
+    uint64_t m_script;   // +0
     uint8_t pad[0x10];
-    uint64_t p5;      // +0x18
-    uint64_t p6;      // +0x20
+    uint64_t m_output;      // +0x18
+    uint64_t m_event;      // +0x20
     uint8_t pad2[8];
-    float f7;         // +0x30
-    uint32_t n3;      // +0x34
-    uint32_t pConst;  // +0x38
-    void* self;       // +0x40
+    float m_timestep;         // +0x30
+    uint32_t m_refId;      // +0x34
+    uint32_t m_internalData;  // +0x38
+    void* m_callerName;       // +0x40
 };
 uint32_t callLua(void* callerName, uint64_t* script, int refId, void* context, uint64_t output, uint64_t event, float timestep)
 {
     Options options;
     hkbLuaBase_LuaOptions_ctor(&options, context);
-    options.flags = *script & ~1ULL;
-    options.p5 = output;
-    options.p6 = event;
-    options.f7 = timestep;
-    options.n3 = refId;
-    options.pConst = 0x7344ee80u;
-    options.self = callerName;
+    options.m_script = *script & ~1ULL;
+    options.m_output = output;
+    options.m_event = event;
+    options.m_timestep = timestep;
+    options.m_refId = refId;
+    options.m_internalData = 0x7344ee80u;
+    options.m_callerName = callerName;
     return hkbLuaBase_callLua(&options, true, false);
 }
 }   // namespace ns_callLua

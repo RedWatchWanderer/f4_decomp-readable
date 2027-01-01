@@ -152,7 +152,7 @@ public:
 class BGSObjectInstance {
 public:
     TESForm* pObject;                 // +0x00
-    TBO_InstanceData* pInstanceData;  // +0x08
+    TBO_InstanceData* spInstanceData;  // +0x08
 };
 
 class TESValueForm {
@@ -166,7 +166,7 @@ public:
     uint8_t pad08[0x08];
     uint32_t iFormFlags;  // +0x10
     uint32_t iFormID;     // +0x14
-    uint16_t sInGameFlags;// +0x18
+    uint16_t sInGameFormFlags;// +0x18
     uint8_t cFormType;    // +0x1a
     uint8_t pad1b[0x05];  // -> 0x20
 
@@ -177,10 +177,10 @@ public:
 class TESActorBaseData {
 public:
     uint8_t pad00[0x08];
-    uint32_t iFlags; // +0x08 (+0x70 in TESNPC)
+    uint32_t actorData_iActorBaseFlags; // +0x08 (+0x70 in TESNPC)
 
     bool IsInFaction(const TESFaction* apFaction) const;
-    bool IsUnique() const { return ((iFlags >> 5) & 1) != 0; }
+    bool IsUnique() const { return ((actorData_iActorBaseFlags >> 5) & 1) != 0; }
 };
 
 class TESNPC : public TESForm {
@@ -225,7 +225,7 @@ public:
     uint8_t pad30[0x20];
     IKeywordFormBase kKeywordForm; // +0x50
     uint8_t pad58[0xa8];
-    ExtraDataList* pExtraList;     // +0x100
+    ExtraDataList* spExtraList;     // +0x100
     uint8_t pad108[0x08];          // -> 0x110
 
     TESForm* GetOwner() const;
@@ -301,9 +301,9 @@ extern NiPointer<PlayerCharacter> pPlayer;
 
 class Crime {
 public:
-    uint32_t uiField00;          // +0x00
-    PackageNS::CRIME_TYPE eType; // +0x04
-    ObjectRefHandle hTarget;     // +0x08
+    uint32_t iRefCount;          // +0x00
+    PackageNS::CRIME_TYPE ecrime; // +0x04
+    ObjectRefHandle hCrimetarget;     // +0x08
     ActorHandle hCriminal;       // +0x0c
     uint8_t pad10[0x50];
     TESFaction* pCrimeFaction;   // +0x60
@@ -319,7 +319,7 @@ public:
     void AddtoActorKnowList(ActorHandle ahActor);
 
     ActorHandle GetCriminalHandle() const { return hCriminal; }
-    ObjectRefHandle GetTargetHandle() const { return hTarget; }
+    ObjectRefHandle GetTargetHandle() const { return hCrimetarget; }
 };
 
 class ProcessLists {
@@ -369,13 +369,13 @@ extern SettingT<GameSettingCollection> sStealAttack;
 class FindActorsToRespondToCrimeinHighListVisitor {
 public:
     FindActorsToRespondToCrimeinHighListVisitor(BSScrapArray<ActorHandle>& arArray, const Crime& arCrime)
-        : rArray(arArray)
+        : arActorArray(arArray)
         , spCriminal(arCrime.GetCriminalHandle().get())
         , spTarget(arCrime.GetTargetHandle().get())
     {
     }
 
-    BSScrapArray<ActorHandle>& rArray;
+    BSScrapArray<ActorHandle>& arActorArray;
     NiPointer<Actor> spCriminal;
     NiPointer<TESObjectREFR> spTarget;
 };
@@ -416,7 +416,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
 
     bool bNoWarning;
     if ((apObj && apObj->pObject->cFormType == NPC__ID) ||
-        (apRef && apRef->kKeywordForm.HasKeyword(PowerArmor_GetFurnitureKeyword(), apObj ? apObj->pInstanceData : 0)))
+        (apRef && apRef->kKeywordForm.HasKeyword(PowerArmor_GetFurnitureKeyword(), apObj ? apObj->spInstanceData : 0)))
     {
         bNoWarning = true;
     }
@@ -437,8 +437,8 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
     unsigned int uiValue = (unsigned int)aiTotal;
     if (apObj)
     {
-        int iSingleVal = apObj->pInstanceData
-            ? apObj->pInstanceData->GetValue()
+        int iSingleVal = apObj->spInstanceData
+            ? apObj->spInstanceData->GetValue()
             : TESValueForm::GetFormValue(apObj->pObject, 0);
         uiValue = (unsigned int)(iSingleVal * ainumb);
     }
@@ -585,7 +585,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
         pVictim->ForceDetect(this, false, -1.0f);
         if (!bWarn)
             pCrime->AddtoActorKnowList(hact);
-        ExtraDataList* pExtra = pVictim->pExtraList;
+        ExtraDataList* pExtra = pVictim->spExtraList;
         pExtra->AddToPlayerCrimeList(pCrime, BSTSingletonSDMBase_pinstanceS_Calendar->GetHour());
     }
 
@@ -626,7 +626,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
     {
         NiPointer<Actor> spcriminal = pCrime->GetCriminalHandle().get();
         pVictim->AddFactionMinorCrime(1);
-        SayCrimeDialogue(pCrime->eType, spcriminal, apRef, kDialogueSubtype2E);
+        SayCrimeDialogue(pCrime->ecrime, spcriminal, apRef, kDialogueSubtype2E);
 
         if (binhigh && bDetected)
         {

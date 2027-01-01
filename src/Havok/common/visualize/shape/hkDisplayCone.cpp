@@ -91,10 +91,10 @@ public:
     uint8_t pad0C[0x4];
     uint64_t m_geometry;   // 10
     uint8_t pad18[0x8];
-    __m128 unk20;   // 20
-    __m128 unk30;   // 30
-    __m128 unk40;   // 40
-    __m128 unk50;   // 50
+    __m128 m_transform_m_rotation_m_col0;   // 20
+    __m128 m_transform_m_rotation_m_col1;   // 30
+    __m128 m_transform_m_rotation_m_col2;   // 40
+    __m128 m_transform_m_translation;   // 50
     uint32_t m_type;   // 60
     uint8_t pad64[0xc];
     struct { __m128 unk00; } m_startPos;   // 70 hkVector4f
@@ -110,10 +110,10 @@ hkDisplayCone::hkDisplayCone()
     m_type = HK_DISPLAY_CONE;
     m_geometry = 0;
     ((void**)this)[0] = hkDisplayGeometry_vftable;
-    unk20 = g_vectorfConstants_29_m128_f32_0;
-    unk30 = g_vectorfConstants_30_m128_f32_0;
-    unk40 = g_vectorfConstants_31_m128_f32_0;
-    unk50 = _mm_setzero_ps();
+    m_transform_m_rotation_m_col0 = g_vectorfConstants_29_m128_f32_0;
+    m_transform_m_rotation_m_col1 = g_vectorfConstants_30_m128_f32_0;
+    m_transform_m_rotation_m_col2 = g_vectorfConstants_31_m128_f32_0;
+    m_transform_m_translation = _mm_setzero_ps();
     m_startPos.unk00 = _mm_setzero_ps();
     ((void**)this)[0] = hkDisplayCone_vftable;
     m_numSegments = 0;
@@ -129,14 +129,14 @@ namespace ns_hkDisplayCone_setParameters {
 
 struct hkVector4f
 {
-    __m128 components;
+    __m128 m_quad;
 };
 
 struct hkDisplayCone
 {
     uint8_t unknown000[0x70];
-    hkVector4f unknown070;
-    hkVector4f unknown080;
+    hkVector4f m_startPos;
+    hkVector4f m_coneAxis;
     int32_t m_numSegments;
     float m_coneAngle;
     float m_coneHeight;
@@ -147,8 +147,8 @@ void hkDisplayCone::setParameters(float coneAngle, float coneHeight, int numSegm
                    const hkVector4f& coneAxis, const hkVector4f& startPos)
 {
     m_coneAngle = coneAngle;
-    unknown070.components = startPos.components;
-    unknown080.components = coneAxis.components;
+    m_startPos.m_quad = startPos.m_quad;
+    m_coneAxis.m_quad = coneAxis.m_quad;
     m_coneHeight = coneHeight;
     m_numSegments = numSegments;
 }
@@ -178,7 +178,7 @@ struct hkDisplayGeometry : public hkReferencedObject {
 
 class hkDisplayCone : public hkDisplayGeometry {
 public:
-    hkVector4f m_position;
+    hkVector4f m_startPos;
     char pad_80[0x10];
     int m_numSegments;
 
@@ -192,7 +192,7 @@ public:
 void hkDisplayCone::buildGeometry() {
     m_geometry = new hkGeometry();
     generateConeVertices(m_geometry->m_vertices);
-    m_geometry->m_vertices.pushBack(m_position);
+    m_geometry->m_vertices.pushBack(m_startPos);
     m_geometry->m_triangles.setSize(m_numSegments);
 
     int i = 0;
@@ -297,7 +297,7 @@ struct Record
 {
     unsigned __int64 unk00;
     unsigned __int64 unk08;
-    unsigned __int64 unk10;
+    unsigned __int64 m_geometry;
     unsigned __int64 unk18;
     unsigned __int64 unk20;
     unsigned __int64 unk28;
@@ -313,11 +313,11 @@ struct Record
     unsigned __int64 unk78;
     unsigned __int64 unk80;
     unsigned __int64 unk88;
-    int value;
+    int m_numSegments;
 };
 int hkDisplayCone_getNumSegments(const Record* record)
 {
-    return record->value;
+    return record->m_numSegments;
 }
 
 // @f4 0x141aa9cf0  Havok/common/visualize/shape/hkDisplayCone.cpp:52

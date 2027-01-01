@@ -12,13 +12,13 @@ struct BC6HIntegerColor {
     int channels[3];
 };
 struct BC6HEndpointPair {
-    BC6HIntegerColor a;
-    BC6HIntegerColor b;
+    BC6HIntegerColor A;
+    BC6HIntegerColor B;
 };
-struct BC6HEncodeParams {
-    float bestError;
-    bool isSigned;
-    uint8_t mode;
+struct DirectX_D3DX_BC6H_EncodeParams {
+    float fBestErr;
+    bool bSigned;
+    uint8_t uMode;
 };
 struct BC6HModeInfo {
     uint8_t tag;
@@ -30,7 +30,7 @@ struct BC6HModeInfo {
 struct BC6HEncoder;
 
 extern const BC6HModeInfo DirectX_D3DX_BC6H_ms_aInfo[];
-extern void DirectX_D3DX_BC6H_GeneratePaletteQuantized(const BC6HEncoder*, const BC6HEncodeParams*,
+extern void DirectX_D3DX_BC6H_GeneratePaletteQuantized(const BC6HEncoder*, const DirectX_D3DX_BC6H_EncodeParams*,
                          const BC6HEndpointPair&, BC6HIntegerColor*) throw();
 
 static float ColorDistance(const BC6HIntegerColor& a, const BC6HIntegerColor& b)
@@ -41,11 +41,11 @@ static float ColorDistance(const BC6HIntegerColor& a, const BC6HIntegerColor& b)
     return red * red + green * green + blue * blue;
 }
 
-float DirectX_D3DX_BC6H_MapColorsQuantized(const BC6HEncoder* encoder, const BC6HEncodeParams* pEP,
+float DirectX_D3DX_BC6H_MapColorsQuantized(const BC6HEncoder* encoder, const DirectX_D3DX_BC6H_EncodeParams* pEP,
                     const BC6HIntegerColor* aColors, size_t np,
                     const BC6HEndpointPair& endPts) throw()
 {
-    const uint8_t precision = DirectX_D3DX_BC6H_ms_aInfo[pEP->mode].indexPrecision;
+    const uint8_t precision = DirectX_D3DX_BC6H_ms_aInfo[pEP->uMode].indexPrecision;
     const uint8_t paletteSize = 1 << precision;
     BC6HIntegerColor aPalette[16];
     DirectX_D3DX_BC6H_GeneratePaletteQuantized(encoder, pEP, endPts, aPalette);
@@ -164,16 +164,16 @@ struct BC6HIntegerColor {
     int channels[3];
 };
 struct BC6HEndpointPair {
-    BC6HIntegerColor a;
-    BC6HIntegerColor b;
+    BC6HIntegerColor A;
+    BC6HIntegerColor B;
 };
-struct BC6HEncodeParams {
-    float bestError;
-    bool isSigned;
-    uint8_t mode;
-    uint8_t shape;
+struct DirectX_D3DX_BC6H_EncodeParams {
+    float fBestErr;
+    bool bSigned;
+    uint8_t uMode;
+    uint8_t uShape;
     char formatData[0x610 - 7];
-    BC6HIntegerColor pixels[16];
+    BC6HIntegerColor aIPixels[16];
 };
 struct BC6HModeInfo {
     uint8_t tag;
@@ -186,7 +186,7 @@ struct BC6HEncoder;
 
 extern const BC6HModeInfo DirectX_D3DX_BC6H_ms_aInfo[];
 extern const uint8_t g_aPartitionTable[3][64][16];
-extern void DirectX_D3DX_BC6H_GeneratePaletteQuantized(const BC6HEncoder*, const BC6HEncodeParams*,
+extern void DirectX_D3DX_BC6H_GeneratePaletteQuantized(const BC6HEncoder*, const DirectX_D3DX_BC6H_EncodeParams*,
                          const BC6HEndpointPair&, BC6HIntegerColor*) throw();
 
 static float ColorDistance(const BC6HIntegerColor& a, const BC6HIntegerColor& b)
@@ -198,11 +198,11 @@ static float ColorDistance(const BC6HIntegerColor& a, const BC6HIntegerColor& b)
 }
 
 
-void DirectX_D3DX_BC6H_AssignIndices(const BC6HEncoder* encoder, const BC6HEncodeParams* pEP,
+void DirectX_D3DX_BC6H_AssignIndices(const BC6HEncoder* encoder, const DirectX_D3DX_BC6H_EncodeParams* pEP,
                     const BC6HEndpointPair* aEndPts, size_t* aIndices, float* aTotErr) throw()
 {
-    const uint8_t partitions = DirectX_D3DX_BC6H_ms_aInfo[pEP->mode].partitions;
-    const uint8_t paletteSize = 1 << DirectX_D3DX_BC6H_ms_aInfo[pEP->mode].indexPrecision;
+    const uint8_t partitions = DirectX_D3DX_BC6H_ms_aInfo[pEP->uMode].partitions;
+    const uint8_t paletteSize = 1 << DirectX_D3DX_BC6H_ms_aInfo[pEP->uMode].indexPrecision;
     BC6HIntegerColor aPalette[2][16];
 
     for (size_t p = 0; p <= partitions; ++p) {
@@ -211,11 +211,11 @@ void DirectX_D3DX_BC6H_AssignIndices(const BC6HEncoder* encoder, const BC6HEncod
     }
 
     for (size_t i = 0; i < 16; ++i) {
-        const uint8_t region = g_aPartitionTable[partitions][pEP->shape][i];
-        float fBestErr = ColorDistance(pEP->pixels[i], aPalette[region][0]);
+        const uint8_t region = g_aPartitionTable[partitions][pEP->uShape][i];
+        float fBestErr = ColorDistance(pEP->aIPixels[i], aPalette[region][0]);
         aIndices[i] = 0;
         for (uint8_t j = 1; j < paletteSize && fBestErr > 0.0f; ++j) {
-            const float fErr = ColorDistance(pEP->pixels[i], aPalette[region][j]);
+            const float fErr = ColorDistance(pEP->aIPixels[i], aPalette[region][j]);
             if (fErr > fBestErr)
                 break;
             if (fErr < fBestErr) {
@@ -893,7 +893,7 @@ extern "C" {
 // src: PC_PDB_2019 0x141d5f110
 class D3DX_BC7 {
 public:
-    uint8_t m_aData[16];
+    uint8_t m_uBits[16];
 
     struct EncodeParams {
         uint8_t uMode;

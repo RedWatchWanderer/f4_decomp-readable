@@ -229,25 +229,25 @@ class CombatHandlePtr
 public:
     explicit CombatHandlePtr(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& ahHandle)
     {
-        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ahHandle, spPointer);
-        pPointer = spPointer;
+        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ahHandle, spObject);
+        pObject = spObject;
     }
 
     CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy)
     {
         if (arProxy.hHandle.iBits)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
-    NiPointer<T> spPointer;  // +00
-    T* pPointer;             // +08
+    NiPointer<T> spObject;  // +00
+    T* pObject;             // +08
 };
 
 
@@ -421,7 +421,7 @@ public:
     struct ObjectPtr
     {
         CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackPosition;   // name inferred
+        unsigned int uiStackIndex;   // name inferred
     };
     enum STATUS : int;
     enum STATE : int;
@@ -517,11 +517,11 @@ void CombatBehaviorContextChargingMovement::Update()
     if (spPriorityTarget)
     {
         CombatHandlePtr<Actor> spnewPriorityTarget(spPriorityTarget->SelectTarget());
-        if (spnewPriorityTarget.pPointer && !spnewPriorityTarget.pPointer->IsDead(false) && !spnewPriorityTarget.pPointer->IsFleeing()
-            && !(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetCombatState()->GetUnreachableTargetDistance(spnewPriorityTarget.pPointer) > 0.0f))
+        if (spnewPriorityTarget.pObject && !spnewPriorityTarget.pObject->IsDead(false) && !spnewPriorityTarget.pObject->IsFleeing()
+            && !(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetCombatState()->GetUnreachableTargetDistance(spnewPriorityTarget.pObject) > 0.0f))
         {
-            BGSWorldLocation attackerWorldLoc = spattacker.pPointer->GetWorldLocation();
-            BGSWorldLocation targetWorldLoc = spnewPriorityTarget.pPointer->GetWorldLocation();
+            BGSWorldLocation attackerWorldLoc = spattacker.pObject->GetWorldLocation();
+            BGSWorldLocation targetWorldLoc = spnewPriorityTarget.pObject->GetWorldLocation();
             if (targetWorldLoc.pSpace != attackerWorldLoc.pSpace)
                 spPriorityTarget = 0;
         }
@@ -531,10 +531,10 @@ void CombatBehaviorContextChargingMovement::Update()
         }
     }
 
-    float fRelentDistance = CombatAIFormulas::CalcRelentDistance(spattacker.pPointer, sptarget.pPointer);
-    float fGoCloseDistance = CombatAIFormulas::CalcGoCloseIfNotHittingDistance(spattacker.pPointer, sptarget.pPointer);
+    float fRelentDistance = CombatAIFormulas::CalcRelentDistance(spattacker.pObject, sptarget.pObject);
+    float fGoCloseDistance = CombatAIFormulas::CalcGoCloseIfNotHittingDistance(spattacker.pObject, sptarget.pObject);
     float fGoCloseDistanceSq = fGoCloseDistance * fGoCloseDistance;
-    float fdistSqFromTarget = spattacker.pPointer->GetDistanceSqFromReference(sptarget.pPointer, false, false, true);
+    float fdistSqFromTarget = spattacker.pObject->GetDistanceSqFromReference(sptarget.pObject, false, false, true);
 
     if (fdistSqFromTarget <= fRelentDistance * fRelentDistance)
     {
@@ -757,25 +757,25 @@ class CombatHandlePtr
 public:
     explicit CombatHandlePtr(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& ahHandle)
     {
-        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ahHandle, spPointer);
-        pPointer = spPointer;
+        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ahHandle, spObject);
+        pObject = spObject;
     }
 
     CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy)
     {
         if (arProxy.hHandle.iBits)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
-    NiPointer<T> spPointer;  // +00
-    T* pPointer;             // +08
+    NiPointer<T> spObject;  // +00
+    T* pObject;             // +08
 };
 
 
@@ -933,8 +933,8 @@ class CombatBehaviorStack
 {
 public:
     char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
+    unsigned uiBufferSize;  // name inferred from buffer growth
+    unsigned uiSize;  // name inferred from stack allocation
 };
 
 template <class T, class U>
@@ -956,7 +956,7 @@ public:
     struct ObjectPtr
     {
         CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackPosition;   // name inferred
+        unsigned int uiStackIndex;   // name inferred
     };
     enum STATUS : int;
     enum STATE : int;
@@ -1115,14 +1115,14 @@ float CombatBehaviorContextChargingMovement::CalcAOEAttackChance() const
 {
     float fChance = 0.0f;
     CombatHandlePtr<Actor> sptarget(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetTarget());
-    if (sptarget.pPointer && !(AllowAOEAttack.fTimeStamp - AITimer_fTimer > 0.0f))
+    if (sptarget.pObject && !(AllowAOEAttack.fTimeStamp - AITimer_fTimer > 0.0f))
     {
-        float fDistance = CombatBehaviorController_pCurrentThread->pController->pCombatController->GetCombatState()->GetUnreachableTargetDistance(sptarget.pPointer);
+        float fDistance = CombatBehaviorController_pCurrentThread->pController->pCombatController->GetCombatState()->GetUnreachableTargetDistance(sptarget.pObject);
         if (fDistance > 0.0f && !(fDistance > fCombatChargingAOEAttackRange_uValue_str))
         {
             CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
-            const NiPoint3& targetLoc = sptarget.pPointer->GetLocationOnActor();
-            const NiPoint3& attackerLoc = spattacker.pPointer->GetLocationOnActor();
+            const NiPoint3& targetLoc = sptarget.pObject->GetLocationOnActor();
+            const NiPoint3& attackerLoc = spattacker.pObject->GetLocationOnActor();
             if (!(fabsf(targetLoc.z - attackerLoc.z) > fCombatChargingAOEAttackZRange_uValue_str))
                 fChance = 1.0f;
         }
@@ -1333,25 +1333,25 @@ class CombatHandlePtr
 public:
     explicit CombatHandlePtr(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& ahHandle)
     {
-        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ahHandle, spPointer);
-        pPointer = spPointer;
+        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ahHandle, spObject);
+        pObject = spObject;
     }
 
     CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy)
     {
         if (arProxy.hHandle.iBits)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
-    NiPointer<T> spPointer;  // +00
-    T* pPointer;             // +08
+    NiPointer<T> spObject;  // +00
+    T* pObject;             // +08
 };
 
 
@@ -1509,8 +1509,8 @@ class CombatBehaviorStack
 {
 public:
     char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
+    unsigned uiBufferSize;  // name inferred from buffer growth
+    unsigned uiSize;  // name inferred from stack allocation
 };
 
 template <class T, class U>
@@ -1532,7 +1532,7 @@ public:
     struct ObjectPtr
     {
         CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackPosition;   // name inferred
+        unsigned int uiStackIndex;   // name inferred
     };
     enum STATUS : int;
     enum STATE : int;
@@ -1722,12 +1722,12 @@ float CombatBehaviorContextChargingMovement::CalcRelentChance(bool abCheckGoalTo
         if (abCheckGoalTooCloseToTarget)
         {
             BSTSmartPointer<BSPathingRequest> sprequest;
-            if (spattacker.pPointer && sptarget.pPointer && Actor_GetCurrentPathingRequest(spattacker.pPointer, sprequest)
+            if (spattacker.pObject && sptarget.pObject && Actor_GetCurrentPathingRequest(spattacker.pObject, sprequest)
                 && !((sprequest->Goal.Location.uiFlags & 2) > 0))
             {
-                const NiPoint3& attackerLoc = spattacker.pPointer->GetLocationOnActor();
-                const NiPoint3& targetLoc = sptarget.pPointer->GetLocationOnActor();
-                float fWidth = Actor_GetWidth(sptarget.pPointer) + Actor_GetWidth(spattacker.pPointer);
+                const NiPoint3& attackerLoc = spattacker.pObject->GetLocationOnActor();
+                const NiPoint3& targetLoc = sptarget.pObject->GetLocationOnActor();
+                float fWidth = Actor_GetWidth(sptarget.pObject) + Actor_GetWidth(spattacker.pObject);
                 float fWidthSq = fWidth * fWidth;
                 float fX = targetLoc.x - attackerLoc.x;
                 float fY = targetLoc.y - attackerLoc.y;
@@ -1748,11 +1748,11 @@ float CombatBehaviorContextChargingMovement::CalcRelentChance(bool abCheckGoalTo
 
     if (bRelent)
     {
-        const NiPoint3& attackerLoc = spattacker.pPointer->GetLocationOnActor();
-        const NiPoint3& targetLoc = sptarget.pPointer->GetLocationOnActor();
+        const NiPoint3& attackerLoc = spattacker.pObject->GetLocationOnActor();
+        const NiPoint3& targetLoc = sptarget.pObject->GetLocationOnActor();
         NiPoint3 kDirection(targetLoc.x - attackerLoc.x, targetLoc.y - attackerLoc.y, 0.0f);
-        float ftargetWidth = Actor_GetWidth(sptarget.pPointer);
-        float fDistance = Actor_GetWidth(spattacker.pPointer) * 1.41421354f + ftargetWidth;
+        float ftargetWidth = Actor_GetWidth(sptarget.pObject);
+        float fDistance = Actor_GetWidth(spattacker.pObject) * 1.41421354f + ftargetWidth;
         kDirection.Unitize();
         kDirection *= fDistance;
         NiPoint3 kSide(kDirection.y, -kDirection.x, 0.0f);
@@ -1761,9 +1761,9 @@ float CombatBehaviorContextChargingMovement::CalcRelentChance(bool abCheckGoalTo
         NiPoint3 escapePointB1 = attackerLoc + kSide;
         NiPoint3 escapePointB2 = attackerLoc - kSide;
 
-        BSPathingLocation pathingPointA = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(escapePointA, sptarget.pPointer);
-        BSPathingLocation pathingPointB1 = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(escapePointB1, sptarget.pPointer);
-        BSPathingLocation pathingPointB2 = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(escapePointB2, sptarget.pPointer);
+        BSPathingLocation pathingPointA = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(escapePointA, sptarget.pObject);
+        BSPathingLocation pathingPointB1 = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(escapePointB1, sptarget.pObject);
+        BSPathingLocation pathingPointB2 = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(escapePointB2, sptarget.pObject);
         BSPathingLocation endPathingLocation;
 
         if (!BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->CheckLineOfSightRadius(pathingPointA, pathingPointB1, ftargetWidth, 0, 0, false)
@@ -1849,15 +1849,15 @@ struct ActorSource {
     ActorHandle handle;
     ActorSource(Actor *ptr, const ActorHandle &h) : direct(ptr) { handle.iBits = (ptr ? BSUntypedPointerHandle_21_5_hNull : h).iBits; }
 };
-struct ActorRef {
-    NiPointer<Actor> held;
-    Actor *actor;
-    explicit ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+    NiPointer<Actor> spObject;
+    Actor *pObject;
+    explicit CombatHandlePtr_Actor(const ActorSource &source) {
         if (source.handle.iBits) {
-            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, held);
-            actor = held.ptr;
+            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, spObject);
+            pObject = spObject.ptr;
         } else {
-            actor = source.direct;
+            pObject = source.direct;
         }
     }
 };
@@ -1872,7 +1872,7 @@ extern BGSWorldLocation *TESObjectREFR_GetWorldLocation(const TESObjectREFR *, B
 class BGSKeyword;
 struct CombatGroup {
     char state[0x18];
-    unsigned targetCount;
+    unsigned TargetArray_iSize;
 };
 // The shared primary table stops before slot 242. This call takes the actor and returns its group.
 struct ActorVirtuals {
@@ -1992,18 +1992,18 @@ public:
 bool CombatBehaviorContextChargingMovement::CheckShouldFlipThrow(bool abVeryNear) {
     bool bresult = false;
     CombatController *controller = GetController();
-    ActorRef spattacker(ActorSource(controller->spCachedAttacker, ActorHandle(controller->hAttacker)));
-    Actor *attacker = spattacker.actor;
+    CombatHandlePtr_Actor spattacker(ActorSource(controller->spCachedAttacker, ActorHandle(controller->hAttacker)));
+    Actor *attacker = spattacker.pObject;
     if (attacker && GetController()->pCombatState->bTargetKnown && !Actor_GetMobilityCrippled(attacker) &&
         CombatAnimation::CanExecute(attacker, CombatAnimation::FlipThrow)) {
         CombatGroup *pgroup = GetCombatGroup(attacker);
-        const unsigned count = pgroup ? pgroup->targetCount : 0;
+        const unsigned count = pgroup ? pgroup->TargetArray_iSize : 0;
         if (!pgroup || count <= CombatAIFormulas::CalcThrowMaxTargets(attacker)) {
             if (abVeryNear || HasEnoughHealth(attacker, fCombatChargingHealthLow_uValue_str)) {
                 bresult = bKeepTryingToFlipThrow && BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_IsValid(hDynamicObjectThatTargetIsNear);
                 controller = GetController();
-                ActorRef sptarget(ActorSource(controller->spCachedTarget, ActorHandle(controller->hTarget)));
-                Actor *target = sptarget.actor;
+                CombatHandlePtr_Actor sptarget(ActorSource(controller->spCachedTarget, ActorHandle(controller->hTarget)));
+                Actor *target = sptarget.pObject;
                 if (!(AllowFlipDynamicObject.fTimeStamp - AITimer_fTimer > 0) && target) {
                     if (!(AllowRecheckNearDynamicObject.fTimeStamp - AITimer_fTimer > 0)) {
                         AllowRecheckNearDynamicObject.fTimeStamp = fCombatChargingFlipThrowCheckTime_uValue_str + AITimer_fTimer;
@@ -2240,9 +2240,9 @@ public:
     virtual void GetPathRequest();
     virtual const BSPathingRequest* QPathingRequest() const;
 
-    unsigned int uiRequestID;                                // +0x010
+    unsigned int hActor;                                // +0x010
     unsigned int eState;                                     // +0x014
-    unsigned int eSearchState;                               // +0x018
+    unsigned int eLastState;                               // +0x018
 };
 
 
@@ -2302,10 +2302,10 @@ public:
     void Ascend();
 
     std::aligned_storage<0x128, 8>::type ThreadData;         // +0x000
-    CombatBehaviorContextStack* pContextStack;               // +0x128
+    CombatBehaviorContextStack* ContextPtr_pThread;               // +0x128
     unsigned long long uiContextIndex;                       // +0x130
     std::aligned_storage<0x20, 8>::type ThreadData138;       // +0x138
-    CombatBehaviorController* pContextData;                 // +0x158
+    CombatBehaviorController* pController;                 // +0x158
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -2328,7 +2328,7 @@ class CombatNonSupportContactEvent;
 class AITimeStamp
 {
 public:
-    float fTime;
+    float fTimeStamp;
 };
 
 // src: PC_PDB_2019 CombatBehaviorContextCloseMovement  (game/ai/combat/combatbehaviorclosemovement.h)
@@ -2380,10 +2380,10 @@ struct CombatActorRef
 
 // An actor held for the length of a behaviour step: the smart pointer that keeps a resolved actor
 // alive, and the pointer to use (the resolved one, or the context's cached one).
-struct CombatActorPtr
+struct CombatHandlePtr_Actor
 {
-    NiPointer<Actor> spActor;
-    Actor* pActor;
+    NiPointer<Actor> spObject;
+    Actor* pObject;
 };
 
 class CombatBehaviorAccessors
@@ -2391,32 +2391,32 @@ class CombatBehaviorAccessors
 public:
     static ActorHandle GetAttackerHandle()
     {
-        return CombatBehaviorController_pCurrentThread->pContextData->pCombatController->hAttacker;
+        return CombatBehaviorController_pCurrentThread->pController->pCombatController->hAttacker;
     }
     static Actor* GetCachedAttacker()
     {
-        return CombatBehaviorController_pCurrentThread->pContextData->pCombatController->spCachedAttacker;
+        return CombatBehaviorController_pCurrentThread->pController->pCombatController->spCachedAttacker;
     }
     static CombatState* GetCombatState()
     {
-        return CombatBehaviorController_pCurrentThread->pContextData->pCombatController->pCombatState;
+        return CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatState;
     }
 
-    __forceinline static Actor* GetAttacker(CombatActorPtr& arAttacker)
+    __forceinline static Actor* GetAttacker(CombatHandlePtr_Actor& arAttacker)
     {
         const ActorHandle hContext = GetAttackerHandle();
         const CombatActorRef kRef(GetCachedAttacker(), hContext);
         Actor* pAcquired = 0;
-        arAttacker.spActor.m_pObject = 0;
+        arAttacker.spObject.m_pObject = 0;
         if (kRef.hActor.iBits)
         {
-            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kRef.hActor, arAttacker.spActor);
-            pAcquired = arAttacker.spActor.m_pObject;
-            arAttacker.pActor = pAcquired;
+            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kRef.hActor, arAttacker.spObject);
+            pAcquired = arAttacker.spObject.m_pObject;
+            arAttacker.pObject = pAcquired;
         }
         else
         {
-            arAttacker.pActor = kRef.pActor;
+            arAttacker.pObject = kRef.pActor;
         }
         return pAcquired;
     }
@@ -2425,7 +2425,7 @@ public:
     __forceinline static CombatBehaviorContextChargingMovement* GetCurrentContext()
     {
         CombatBehaviorThread* const pThread = CombatBehaviorController_pCurrentThread;
-        CombatBehaviorContextStack* const pStack = pThread->pContextStack;
+        CombatBehaviorContextStack* const pStack = pThread->ContextPtr_pThread;
         const unsigned long long uiContext = pThread->uiContextIndex;
         const CombatBehaviorContextEntry* const pEntries =
             (pStack->uiCapacityAndLocal & 0x80000000) != 0
@@ -2475,16 +2475,16 @@ void CombatBehaviorSideswipe::Update()
     if (bCombatChargingAimPowerAttacks_uValue_str && spAimController.m_pObject)
     {
         bool bPowerAttack = false;
-        CombatActorPtr spattacker;
+        CombatHandlePtr_Actor spattacker;
         Actor* const pAcquiredAttacker = CombatBehaviorAccessors::GetAttacker(spattacker);
 
-        if (spattacker.pActor)
+        if (spattacker.pObject)
         {
-            const unsigned int eAttackState = spattacker.pActor->eAttackState;
+            const unsigned int eAttackState = spattacker.pObject->eAttackState;
             if (eAttackState != 0 && eAttackState != 4)
             {
                 const NiPointer<BGSAttackData>& spAttackData =
-                    spattacker.pActor->GetCurrentAttackData();
+                    spattacker.pObject->GetCurrentAttackData();
                 bPowerAttack = spAttackData.m_pObject != 0 &&
                                spAttackData.m_pObject->QSideswipeAttack();
             }
@@ -2503,7 +2503,7 @@ void CombatBehaviorSideswipe::Update()
     sptargetLocation.m_pObject = 0;
 
     const CombatPath* const pPath = spPath.m_pObject;
-    if (pPath->eSearchState == 1 || pPath->eSearchState == 7)
+    if (pPath->eLastState == 1 || pPath->eLastState == 7)
     {
         const unsigned int uiState = pPath->eState;
         if (uiState != 1 && uiState != 3 && uiState != 7 && uiState != 9)
@@ -2528,7 +2528,7 @@ void CombatBehaviorSideswipe::Update()
         if (++uiConsecutiveSideswipePathFailures <= uiCombatChargingRepathThresholdFail_uValue_str)
         {
             CombatBehaviorContextChargingMovement* const pContext = GetContext();
-            if (pContext->AllowSideswipe.fTime - AITimer_fTimer <= 0.0f && pContext->QCanSideswipe())
+            if (pContext->AllowSideswipe.fTimeStamp - AITimer_fTimer <= 0.0f && pContext->QCanSideswipe())
             {
                 Enter();
                 return;
@@ -2627,15 +2627,15 @@ struct KeywordView {
   virtual ~KeywordView();
   virtual bool HasKeyword(const BGSKeyword *, void *) const = 0;
 };
-struct ChargingState {
+struct CombatBehaviorContextChargingMovement {
   char chargingData[0x48];
-  RefHandle selected;
+  RefHandle hDynamicObjectThatTargetIsNear;
   char selectionData[12];
   char problematicTargets[1];
   bool contains(TargetHandle h) const;
 };
 extern bool CombatProblematicTargets_QContains(const void *, TargetHandle) throw();
-inline bool ChargingState::contains(TargetHandle h) const {
+inline bool CombatBehaviorContextChargingMovement::contains(TargetHandle h) const {
   return CombatProblematicTargets_QContains(problematicTargets, h);
 }
 extern bhkNPCollisionObject *bhkUtilFunctions_FindFirstCollisionObject(NiAVObject *) throw();
@@ -2647,14 +2647,14 @@ extern float GetAngleDelta(float, float) throw();
 extern const float fCombatChargingFlipThrowMaxDegrees_uValue_str, DEG_TO_RAD_CombatBehaviorChargingMovement;
 
 struct lambda_38c8ef606d2f3268bc0c6a6be8487a4d {
-  BGSKeyword **keyword;
-  ChargingState *charging;
-  float *radius;
-  bool *testHeading;
-  BGSWorldLocation *attacker;
-  BGSWorldLocation *target;
-  float *closest;
-  bool *found;
+  BGSKeyword **pthrowable;
+  CombatBehaviorContextChargingMovement *__this;
+  float *fradiusBase;
+  bool *btargetMustBeOnOtherSide;
+  BGSWorldLocation *worldLocAttacker;
+  BGSWorldLocation *worldLocTarget;
+  float *fclosestDistSqr;
+  bool *bresult;
   int operator()(void *, RefHandle &ahRef) const;
 };
 // src: PC_PDB_2019 0x140851440
@@ -2668,11 +2668,11 @@ int lambda_38c8ef606d2f3268bc0c6a6be8487a4d::operator()(
     return 1;
   if (HasFormFlag(*ref, 11) || HasFormFlag(*ref, 5))
     return 1;
-  const BGSKeyword *expected = *keyword;
+  const BGSKeyword *expected = *pthrowable;
   IKeywordFormBase *form = ref;
   if (!reinterpret_cast<const KeywordView *>(form)->HasKeyword(expected, 0))
     return 1;
-  if (charging->contains(ahRef))
+  if (__this->contains(ahRef))
     return 1;
   NiAVObject *model =
       (*reinterpret_cast<const ReferenceMethods *const *>(ref))->Get3D(ref);
@@ -2680,10 +2680,10 @@ int lambda_38c8ef606d2f3268bc0c6a6be8487a4d::operator()(
     return 1;
   BGSWorldLocation worldLocObject;
   TESObjectREFR_GetWorldLocation(ref, &worldLocObject);
-  float range = TESObjectREFR_GetModelBoundSize(ref) + *radius;
-  if (*testHeading) {
-    const NiPoint3 &attackerPoint = attacker->Point;
-    const NiPoint3 &targetPoint = target->Point;
+  float range = TESObjectREFR_GetModelBoundSize(ref) + *fradiusBase;
+  if (*btargetMustBeOnOtherSide) {
+    const NiPoint3 &attackerPoint = worldLocAttacker->Point;
+    const NiPoint3 &targetPoint = worldLocTarget->Point;
     NiPoint3 attackerToObject = worldLocObject.Point - attackerPoint;
     NiPoint3 objecttoTarget = targetPoint - worldLocObject.Point;
     bool validAngle = true;
@@ -2696,12 +2696,12 @@ int lambda_38c8ef606d2f3268bc0c6a6be8487a4d::operator()(
     if (!validAngle)
       return 1;
   }
-  if (worldLocObject.GetDistanceSquared(*target) <= range * range) {
-    float distance = worldLocObject.GetDistanceSquared(*attacker);
-    if (distance <= *closest) {
-      *closest = distance;
-      charging->selected = ahRef;
-      *found = true;
+  if (worldLocObject.GetDistanceSquared(*worldLocTarget) <= range * range) {
+    float distance = worldLocObject.GetDistanceSquared(*worldLocAttacker);
+    if (distance <= *fclosestDistSqr) {
+      *fclosestDistSqr = distance;
+      __this->hDynamicObjectThatTargetIsNear = ahRef;
+      *bresult = true;
     }
   }
   return 1;
@@ -2739,13 +2739,13 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
   return spSmartPointerOut != 0;
 }
 
-class CombatActorPtr {
+class CombatHandlePtr_Actor {
 public:
-  NiPointer<Actor> spHeld;
-  Actor *pActor;
-  explicit CombatActorPtr(ActorHandle hActor) {
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(hActor, spHeld);
-    pActor = spHeld;
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(ActorHandle hActor) {
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(hActor, spObject);
+    pObject = spObject;
   }
 };
 
@@ -2945,24 +2945,24 @@ static inline bool IsNearPath(const CombatPathingSolution &path, const Actor *ac
 template <>
 // src: PC_PDB_2019 0x14087f790
 void CombatSharedPathT<CombatCoveredPath>::UpdatePartner() {
-  CombatActorPtr spactor(hActor);
-  CombatActorPtr sppartner(GetPartner());
-  if (!spactor.pActor || !sppartner.pActor || spMovementRequest->Type() == 3 ||
+  CombatHandlePtr_Actor spactor(hActor);
+  CombatHandlePtr_Actor sppartner(GetPartner());
+  if (!spactor.pObject || !sppartner.pObject || spMovementRequest->Type() == 3 ||
       spMovementRequest->count < 2) {
     ClearCurrentPartner();
     clear(PartnerArray);
     BeginPath();
   } else if (spMovementRequest->Type() == 1 &&
              AITimer_fTimer - UpdateTimer.fStartTime >= UpdateTimer.fTargetTime) {
-    float ffollowDistanceOffset = CombatPathUtilities::CalculateFollowDistance(*sppartner.pActor, *spactor.pActor, 0);
-    bool near = CheckDistance(sppartner.pActor, spactor.pActor,
+    float ffollowDistanceOffset = CombatPathUtilities::CalculateFollowDistance(*sppartner.pObject, *spactor.pObject, 0);
+    bool near = CheckDistance(sppartner.pObject, spactor.pObject,
                               fCombatSharedPathStartPartnerDistance.Float()) < ffollowDistanceOffset ||
-                CheckDistance(sppartner.pActor, spPath.ptr->firstLocation(),
+                CheckDistance(sppartner.pObject, spPath.ptr->firstLocation(),
                               fCombatSharedPathStartPartnerDistance.Float()) < ffollowDistanceOffset;
     if (!near) {
       CombatPathingSolution path(spPath.ptr);
       near =
-          IsNearPath(path, sppartner.pActor, ffollowDistanceOffset, fCombatSharedPathStartPartnerPathDistance.Float());
+          IsNearPath(path, sppartner.pObject, ffollowDistanceOffset, fCombatSharedPathStartPartnerPathDistance.Float());
     }
     if (near) {
       SolutionPtr sppartnerPath;
@@ -3009,13 +3009,13 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
   return spSmartPointerOut != 0;
 }
 
-class CombatActorPtr {
+class CombatHandlePtr_Actor {
 public:
-  NiPointer<Actor> spHeld;
-  Actor *pActor;
-  explicit CombatActorPtr(ActorHandle hActor) {
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(hActor, spHeld);
-    pActor = spHeld;
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(ActorHandle hActor) {
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(hActor, spObject);
+    pObject = spObject;
   }
 };
 
@@ -3227,9 +3227,9 @@ static inline bool IsNearPath(const CombatPathingSolution &path,
 }
 // src: PC_PDB_2019 0x14087fb60
 template <> void CombatSharedPathT<CombatPath>::UpdatePartner() {
-  CombatActorPtr spactor(hActor);
-  CombatActorPtr sppartner(GetPartner());
-  if (!spactor.pActor || !sppartner.pActor ||
+  CombatHandlePtr_Actor spactor(hActor);
+  CombatHandlePtr_Actor sppartner(GetPartner());
+  if (!spactor.pObject || !sppartner.pObject ||
       spMovementRequest->Type() == 3 ||
       spMovementRequest->count < 2) {
     ClearCurrentPartner();
@@ -3239,18 +3239,18 @@ template <> void CombatSharedPathT<CombatPath>::UpdatePartner() {
              AITimer_fTimer - UpdateTimer.fStartTime >=
                  UpdateTimer.fTargetTime) {
     float ffollowDistanceOffset = CombatPathUtilities::CalculateFollowDistance(
-        *sppartner.pActor, *spactor.pActor, 0);
-    bool near = CombatUtilities::CheckDistance(sppartner.pActor, spactor.pActor,
+        *sppartner.pObject, *spactor.pObject, 0);
+    bool near = CombatUtilities::CheckDistance(sppartner.pObject, spactor.pObject,
                                                PartnerOffset()) < ffollowDistanceOffset ||
                 CombatUtilities::CheckDistance(
-                    sppartner.pActor, spPath.ptr->first()->Location.Location,
+                    sppartner.pObject, spPath.ptr->first()->Location.Location,
                     PartnerOffset()) < ffollowDistanceOffset;
     if (!near) {
       CombatPathingSolution path(spPath.ptr);
       ScopedLocation partnerLocation;
       near = IsNearPath(
           path,
-          *Pathing_MakePathingLocation_Actor(BSTSingletonSDMBase_pinstanceS_Pathing, &partnerLocation, sppartner.pActor),
+          *Pathing_MakePathingLocation_Actor(BSTSingletonSDMBase_pinstanceS_Pathing, &partnerLocation, sppartner.pObject),
           ffollowDistanceOffset, fCombatSharedPathStartPartnerPathDistance_uValue_str);
     }
     if (near) {

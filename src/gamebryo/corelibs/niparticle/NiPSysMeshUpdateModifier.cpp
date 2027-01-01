@@ -109,7 +109,7 @@ namespace ns_NiPSysMeshUpdateModifier_LoadBinary {
 struct NiPSysMeshUpdateModifier
 {
 	char pad00[0x18];
-	uint32_t order;  // +0x18
+	uint32_t m_uiOrder;  // +0x18
 };
 
 void NiPSysModifier_LoadBinary(NiPSysMeshUpdateModifier* self, NiStream* stream);
@@ -118,7 +118,7 @@ void NiStream_ReadMultipleLinkIDs(NiStream* stream);
 void NiPSysMeshUpdateModifier_LoadBinary(NiPSysMeshUpdateModifier* self, NiStream& kStream)
 {
 	NiPSysModifier_LoadBinary(self, &kStream);
-	self->order = 0x1964;
+	self->m_uiOrder = 0x1964;
 	NiStream_ReadMultipleLinkIDs(&kStream);
 }
 }   // namespace ns_NiPSysMeshUpdateModifier_LoadBinary
@@ -172,9 +172,9 @@ public:
     NiParticleSystem* m_pkTarget;
     void* unk28;
     void* unk30;
-    NiAVObject** meshes;  // 38 (array storage)
+    NiAVObject** m_kMeshes_m_pBase;  // 38 (array storage)
     uint16_t m_kMeshes_m_usMaxSize;
-    uint16_t meshCount;       // 42
+    uint16_t m_kMeshes_m_usSize;       // 42
 };
 
 bool NiPSysModifier_RegisterStreamables(NiPSysMeshUpdateModifier* modifier, void* argument);  // the base slot 29
@@ -186,9 +186,9 @@ bool Slot29(NiPSysMeshUpdateModifier* modifier, void* kStream)
     if (!NiPSysModifier_RegisterStreamables(modifier, kStream)) {
         return false;
     }
-    for (uint32_t ui = 0; ui < modifier->meshCount; ++ui) {
-        if (modifier->meshes[ui]) {
-            modifier->meshes[ui]->RegisterStreamables(kStream);
+    for (uint32_t ui = 0; ui < modifier->m_kMeshes_m_usSize; ++ui) {
+        if (modifier->m_kMeshes_m_pBase[ui]) {
+            modifier->m_kMeshes_m_pBase[ui]->RegisterStreamables(kStream);
         }
     }
     return true;
@@ -208,7 +208,7 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
@@ -223,14 +223,14 @@ template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
     NiBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
     NiBinaryStream* output = stream.output;
-    output->bytesDone += output->DoWrite(&value, sizeof(T));
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
 }
 
 
@@ -251,7 +251,7 @@ public:
     virtual void SaveLinkID(NiObject* object);  // slot 11
 
     uint8_t unk008[0x3a0 - 8];
-    NiBinaryStream* output;  // 3A0
+    NiBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: RTTI (.?AVNiPSysMeshUpdateModifier@@, a NiPSysModifier); fields from this function, names from the modding
@@ -271,8 +271,8 @@ void SaveBinary(NiPSysMeshUpdateModifier* modifier, NiStream& kStream)
 {
     NiPSysModifier_SaveBinary(modifier, kStream);
     unsigned int count = modifier->m_kMeshes_m_usSize;
-    NiBinaryStream* output = kStream.output;
-    output->bytesDone += output->DoWrite(&count, sizeof(count));
+    NiBinaryStream* output = kStream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(&count, sizeof(count));
     for (unsigned int ui = 0; ui < count; ++ui) {
         kStream.SaveLinkID(modifier->m_kMeshes_m_pBase[ui]);
     }
@@ -283,21 +283,21 @@ void SaveBinary(NiPSysMeshUpdateModifier* modifier, NiStream& kStream)
 namespace ns_NiPSysMeshUpdateModifier_IsEqual {
 // NiPSysMeshUpdateModifier::IsEqual (vtable slot 31): equal when the base
 // modifier data matches and both hold the same number of equal meshes.
-struct NiMeshArray
+struct NiTObjectArray_NiPointer_NiAVObject
 {
 	void* vtbl;           // +0x00
-	NiObject** data;      // +0x08
-	uint16_t capacity;    // +0x10
-	uint16_t size;        // +0x12
+	NiObject** m_pBase;      // +0x08
+	uint16_t m_usMaxSize;    // +0x10
+	uint16_t m_usSize;        // +0x12
 
-	uint16_t GetSize() const { return size; }
-	NiObject* GetAt(unsigned int i) const { return i < size ? data[i] : 0; }
+	uint16_t GetSize() const { return m_usSize; }
+	NiObject* GetAt(unsigned int i) const { return i < m_usSize ? m_pBase[i] : 0; }
 };
 
 struct NiPSysMeshUpdateModifier
 {
 	char pad00[0x30];
-	NiMeshArray meshes;   // +0x30
+	NiTObjectArray_NiPointer_NiAVObject meshes;   // +0x30
 };
 
 bool NiPSysModifier_IsEqual(NiPSysMeshUpdateModifier* self, NiPSysMeshUpdateModifier* other);
@@ -309,7 +309,7 @@ bool NiPSysMeshUpdateModifier_IsEqual(NiPSysMeshUpdateModifier* self, NiPSysMesh
 	if (self->meshes.GetSize() != pkObject->meshes.GetSize())
 		return false;
 	for (unsigned int ui = 0; ui < self->meshes.GetSize(); ++ui) {
-		NiObject* pkMesh1 = self->meshes.data[ui];
+		NiObject* pkMesh1 = self->meshes.m_pBase[ui];
 		NiObject* pkMesh2 = pkObject->meshes.GetAt(ui);
 		if (pkMesh1) {
 			if (!pkMesh2 || !pkMesh1->IsEqual(pkMesh2))
@@ -405,9 +405,9 @@ public:
     NiParticleSystem* m_pkTarget;
     void* unk28;
     void* unk30;
-    NiAVObject** meshes;  // 38 (array storage)
+    NiAVObject** m_kMeshes_m_pBase;  // 38 (array storage)
     uint16_t m_kMeshes_m_usMaxSize;
-    uint16_t meshCount;       // 42
+    uint16_t m_kMeshes_m_usSize;       // 42
 };
 
 
@@ -526,8 +526,8 @@ void PostLinkObject(NiPSysMeshUpdateModifier* modifier, NiStream& kStream)
     NiMeshPSysData* pkMeshData = ((MeshParticleSystem*)modifier->m_pkTarget)->data;
     if (pkMeshData->m_bFillPoolsOnLoad) {
         for (uint32_t uiGen = 0; uiGen < pkMeshData->m_kPools_m_usSize; ++uiGen) {
-            if (uiGen < modifier->m_kMeshes_m_usMaxSize && modifier->meshes[uiGen]) {
-                NiMeshPSysData_FillPool(pkMeshData, uiGen, modifier->meshes[uiGen]);
+            if (uiGen < modifier->m_kMeshes_m_usMaxSize && modifier->m_kMeshes_m_pBase[uiGen]) {
+                NiMeshPSysData_FillPool(pkMeshData, uiGen, modifier->m_kMeshes_m_pBase[uiGen]);
             }
         }
     }
@@ -586,14 +586,14 @@ namespace ns_NiPSysMeshUpdateModifier_scalar_deleting_dtor {
 struct NiAVObject;
 struct MemoryManager;
 
-struct ModifierObjectArray
+struct NiTObjectArray_NiPointer_NiAVObject
 {
     const void* vtable;
-    NiAVObject** objects;
-    uint16_t capacity;
-    uint16_t size;
-    uint16_t occupied;
-    uint16_t growBy;
+    NiAVObject** m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
+    uint16_t m_usESize;
+    uint16_t m_usGrowBy;
 };
 
 struct ParticleModifier
@@ -608,7 +608,7 @@ struct ParticleModifier
 
 struct NiPSysMeshUpdateModifier : ParticleModifier
 {
-    ModifierObjectArray m_kMeshes;
+    NiTObjectArray_NiPointer_NiAVObject m_kMeshes;
 };
 
 extern const void* const NiTArray_vftable_NiAVObject_NiTNewInterface[];
@@ -623,7 +623,7 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned
 NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier_scalar_deleting_dtor(NiPSysMeshUpdateModifier* modifier, uint32_t deletionFlags)
 {
     modifier->m_kMeshes.vtable = NiTArray_vftable_NiAVObject_NiTNewInterface;
-    NiTNewInterface_NiPointer_NiAVObject_Deallocate(modifier->m_kMeshes.objects);
+    NiTNewInterface_NiPointer_NiAVObject_Deallocate(modifier->m_kMeshes.m_pBase);
     NiPSysModifier_dtor(modifier);
     if (deletionFlags & 1)
     {
@@ -656,7 +656,7 @@ struct NiMeshPSysData
 struct Object2
 {
     uint8_t pad0[0x10];
-    unsigned short m10; // +0x10
+    unsigned short m_usMaxSize; // +0x10
 };
 
 struct NiRefObject
@@ -680,7 +680,7 @@ void NiMeshPSysData::FillPool(unsigned int apArg2, NiAVObject* pkOriginal)
         {
             Object2* sub = (Object2*)(((void**)m_kPools_m_pBase)[(unsigned int)apArg2]);
             int value7 = 0;
-            if (0 < sub->m10)
+            if (0 < sub->m_usMaxSize)
             {
                 int cur = 0;
                 NiRefObject* result;
@@ -702,7 +702,7 @@ void NiMeshPSysData::FillPool(unsigned int apArg2, NiAVObject* pkOriginal)
                         }
                     }
                     cur = cur + 1;
-                } while (((unsigned int)(cur)) < (unsigned int)sub->m10);
+                } while (((unsigned int)(cur)) < (unsigned int)sub->m_usMaxSize);
                 value7 = cur;
             }
             value8 = sub;
@@ -735,11 +735,11 @@ struct NiParticlesData {
     long long unk18;
     long long unk20;
     long long unk28;
-    long long unk30;
-    long long unk38;
-    long long unk40;
-    long long unk48;
-    long long unk50;
+    long long m_pkRotations;
+    long long pPositions;
+    long long pColors;
+    long long m_pfRadii;
+    long long m_pfSizes;
     void* m_pfRotationAngles;
     void* GetRotationAngles();
 };
@@ -752,15 +752,15 @@ void* NiParticlesData::GetRotationAngles()
 // @f4 0x141c65fa0  gamebryo/corelibs/nimain/NiTArray.inl:53
 struct C {
     long long unk00;
-    long long unk08;
+    long long m_pBase;
     unsigned char pad10;
     unsigned char pad11;
-    unsigned short unk12;
+    unsigned short m_usSize;
 };
 
 unsigned short NiTArray_GetSize_NiTObjectArray(C* self)
 {
-    return self->unk12;
+    return self->m_usSize;
 }
 
 // @f4 0x141c65fb0  gamebryo/corelibs/nimain/NiTArray.inl:344

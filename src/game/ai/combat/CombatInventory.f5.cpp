@@ -115,7 +115,7 @@ public:
     uint64_t uiRefCount;
     BGSObjectInstance Item;
     float fScore;
-    uint32_t uiFlags;
+    uint32_t Flags;
     CombatInventoryItemSlot Slot;
 };
 
@@ -133,26 +133,26 @@ public:
     uint64_t uiItemDataMap0;
     uint64_t uiItemDataMap1;
     uint64_t uiItemDataMap2;
-    uint64_t uiItemDataMap3;
+    uint64_t ItemDataMap_Map_pTerminator;
     uint64_t uiItemDataMap4;
-    uint64_t uiItemDataMap5;
+    uint64_t ItemDataMap_Map_pTable;
     BSTArray<BGSObjectInstance> DefaultEquipmentArray;
-    uint64_t uiDesiredEquipment0;
+    uint64_t DesiredEquipment_ItemArray_pBuffer;
     uint64_t uiDesiredEquipment1;
     uint64_t uiDesiredEquipment2;
     uint64_t uiDesiredEquipment3;
     uint64_t uiDesiredEquipment4;
     uint64_t uiDesiredEquipment5;
-    uint64_t uiCurrentEquipment0;
+    uint64_t CurrentEquipment_ItemArray_pBuffer;
     uint64_t uiCurrentEquipment1;
     uint64_t uiCurrentEquipment2;
     uint64_t uiCurrentEquipment3;
     uint64_t uiCurrentEquipment4;
     uint64_t uiCurrentEquipment5;
-    uint64_t uiEquippedItemArray0;
+    uint64_t EquippedItemArray_pBuffer;
     uint64_t uiEquippedItemArray1;
     uint64_t uiEquippedItemArray2;
-    uint64_t uiUpdateTimer;
+    uint64_t UpdateTimer;
     float fMaxRange;
     float fOptimalMinRange;
     float fOptimalMaxRange;
@@ -285,8 +285,8 @@ class CombatController {
 public:
     CombatHandlePtrProxy<Actor> GetAttacker() const
     {
-        const ActorHandle handle = attackerHandle;
-        Actor* actor = directAttacker;
+        const ActorHandle handle = hAttacker;
+        Actor* actor = spCachedAttacker;
         CombatHandlePtrProxy<Actor> result;
         result.direct = actor;
         result.handle.iBits = (actor ? BSUntypedPointerHandle_21_5_hNull : handle).iBits;
@@ -294,8 +294,8 @@ public:
     }
     CombatHandlePtrProxy<Actor> GetTarget() const
     {
-        const ActorHandle handle = targetHandle;
-        Actor* actor = directTarget;
+        const ActorHandle handle = hTarget;
+        Actor* actor = spCachedTarget;
         CombatHandlePtrProxy<Actor> result;
         result.direct = actor;
         result.handle.iBits = (actor ? BSUntypedPointerHandle_21_5_hNull : handle).iBits;
@@ -303,11 +303,11 @@ public:
     }
 
     unsigned char beforeActorHandles[0x68];
-    ActorHandle attackerHandle;
-    ActorHandle targetHandle;
+    ActorHandle hAttacker;
+    ActorHandle hTarget;
     unsigned char beforeDirectActors[0x178 - 0x70];
-    Actor* directAttacker;
-    Actor* directTarget;
+    Actor* spCachedAttacker;
+    Actor* spCachedTarget;
 };
 
 // Actor::CanMove  src: PC_PDB_2019 0x140d89c60
@@ -319,33 +319,33 @@ public:
     BGSObjectInstance(const BGSObjectInstance&);
     ~BGSObjectInstance()
     {
-        TBO_InstanceData* inst = instance;
+        TBO_InstanceData* inst = spInstanceData;
         if (inst && !inst->DecRef())
             delete inst;
     }
 
     bool Equals(const BGSObjectInstance& other) const
     {
-        return form == other.form && instance == other.instance;
+        return pObject == other.pObject && spInstanceData == other.spInstanceData;
     }
 
-    TESBoundObject* form;
-    TBO_InstanceData* instance;
+    TESBoundObject* pObject;
+    TBO_InstanceData* spInstanceData;
 };
 typedef BGSObjectInstance ItemKey;
 
-struct HashEntry {
-    ItemKey key;
-    unsigned quantity;
-    HashEntry* next;
+struct BSTScatterTableEntry_BGSObjectInstance_unsigned_int {
+    ItemKey Key;
+    unsigned Value;
+    BSTScatterTableEntry_BGSObjectInstance_unsigned_int* pNext;
 };
 
 struct ItemTable {
     unsigned policy, capacity, freeCount, nextFree;
-    HashEntry* sentinel;
+    BSTScatterTableEntry_BGSObjectInstance_unsigned_int* sentinel;
     void* allocator;
-    HashEntry* entries;
-    HashEntry* Find(const ItemKey&, size_t) const;
+    BSTScatterTableEntry_BGSObjectInstance_unsigned_int* entries;
+    BSTScatterTableEntry_BGSObjectInstance_unsigned_int* Find(const ItemKey&, size_t) const;
     unsigned Size() const { return capacity - freeCount; }
 };
 void BSTScatterTableBase_dtor_BGSObjectInstance(ItemTable*);
@@ -373,24 +373,24 @@ inline uint64_t Hash(const ItemKey& key) {
     return hash;
 }
 
-inline HashEntry* ItemTable::Find(const ItemKey& key, size_t hash) const {
-    HashEntry* found = 0;
+inline BSTScatterTableEntry_BGSObjectInstance_unsigned_int* ItemTable::Find(const ItemKey& key, size_t hash) const {
+    BSTScatterTableEntry_BGSObjectInstance_unsigned_int* found = 0;
     if (entries) {
-        HashEntry* entry = &entries[hash & (capacity - 1)];
-        if (entry && entry->next) {
+        BSTScatterTableEntry_BGSObjectInstance_unsigned_int* entry = &entries[hash & (capacity - 1)];
+        if (entry && entry->pNext) {
             do {
-                if (key.Equals(entry->key)) { found = entry; break; }
-                entry = entry->next;
+                if (key.Equals(entry->Key)) { found = entry; break; }
+                entry = entry->pNext;
             } while (entry && entry != sentinel);
         }
     }
     return found;
 }
 
-inline void SetEntry(HashEntry* entry, const ItemKey& key, unsigned quantity, HashEntry* next) {
-    new (&entry->key) ItemKey(key);
-    entry->quantity = quantity;
-    entry->next = next;
+inline void SetEntry(BSTScatterTableEntry_BGSObjectInstance_unsigned_int* entry, const ItemKey& key, unsigned quantity, BSTScatterTableEntry_BGSObjectInstance_unsigned_int* next) {
+    new (&entry->Key) ItemKey(key);
+    entry->Value = quantity;
+    entry->pNext = next;
 }
 
 struct ResourceCost { const ActorValueInfo* resource; float amount; };
@@ -413,8 +413,8 @@ public:
     virtual bool GetResourceCost(CombatController* controller, ResourceCost* cost);
 
     BGSObjectInstance item;
-    float score;
-    unsigned flags;
+    float fScore;
+    unsigned Flags;
     uint32_t unk28;
     uint32_t unk2C;
     unsigned short equipSlots;
@@ -443,16 +443,16 @@ public:
     bool AddItem(Option*);
     void Clear()
     {
-        mask = 0;
-        score = 0;
-        minRange = fCombatMaximumRange_uValue_str;
-        maxRange = fCombatMaximumRange_uValue_str;
-        threshold = 0;
+        usUsedSlots = 0;
+        fEquipmentScore = 0;
+        fEquipmentMaxRange = fCombatMaximumRange_uValue_str;
+        fEquipmentOptimalRange = fCombatMaximumRange_uValue_str;
+        fEquipmentMinimumRange = 0;
     }
 
-    OptionArray options;
-    float score, minRange, maxRange, threshold;
-    unsigned short mask;
+    OptionArray ItemArray;
+    float fEquipmentScore, fEquipmentMaxRange, fEquipmentOptimalRange, fEquipmentMinimumRange;
+    unsigned short usUsedSlots;
 };
 typedef CombatEquipment OptionSet;
 
@@ -497,15 +497,15 @@ public:
     };
 
     CombatInventoryResourceManager(Actor* attacker, Equipment* inventory, float cost, float limit)
-        : actor(attacker), owner(inventory), costScale(cost), limitScale(limit) {}
+        : pOwner(attacker), pInventory(inventory), fRequiredMult(cost), fRegenTime(limit) {}
 
     ActorValueEntry& GetActorValueEntry(Option*, const ActorValueInfo*);
     bool CheckResource(Option*);
 
-    Scratch list;
-    Actor* actor;
-    Equipment* owner;
-    float costScale, limitScale;
+    Scratch ActorValueArray;
+    Actor* pOwner;
+    Equipment* pInventory;
+    float fRequiredMult, fRegenTime;
 };
 typedef CombatInventoryResourceManager BudgetList;
 
@@ -521,34 +521,34 @@ protected:
     float CalculateModifiedOptimalRange(const Option*) const;
 
 public:
-    CombatController* GetController() const { return context; }
-    CombatController* context;
-    OptionArray inventory[7];
-    BSTArray<ItemKey, BSTArrayHeapAllocator> primaryItems;
-    BSTArray<TESForm*, BSTArrayHeapAllocator> secondaryItems;
+    CombatController* GetController() const { return pCombatController; }
+    CombatController* pCombatController;
+    OptionArray InventoryArray[7];
+    BSTArray<ItemKey, BSTArrayHeapAllocator> PrimaryItemArray;
+    BSTArray<TESForm*, BSTArrayHeapAllocator> SecondaryItemArray;
     const BSTArray<EquipSlotData, BSTArrayHeapAllocator>* equipSlots;
-    Inventory stock;
-    BSTArray<ItemKey, BSTArrayHeapAllocator> defaultEquipment;
-    OptionSet desired;
-    OptionSet currentEquipment;
-    BSTArray<void*, BSTArrayHeapAllocator> equippedItems;
-    AITimer updateTimer;
+    Inventory ItemDataMap;
+    BSTArray<ItemKey, BSTArrayHeapAllocator> DefaultEquipmentArray;
+    OptionSet DesiredEquipment;
+    OptionSet CurrentEquipment;
+    BSTArray<void*, BSTArrayHeapAllocator> EquippedItemArray;
+    AITimer UpdateTimer;
     float fMaxRange, fOptimalMinRange, fOptimalMaxRange;
     float fActorExtents, fActorCollisionExtents, fEffectiveDistanceMin, fEffectiveDistanceMax;
     float fMaximumOffensiveRange, fMaximumOptimalOffensiveRange, fMinimumRange, fOptimalRangeMult, fDetectionRange;
-    unsigned restrictions;
-    unsigned short availableEquipSlots;
-    unsigned short defaultEquipmentSlots;
-    short flags;
+    unsigned uiItemRestrictions;
+    unsigned short usAvailableEquipSlots;
+    unsigned short usDefaultEquipmentSlots;
+    short Flags;
     uint32_t lockState[3];
 };
 
 static_assert(sizeof(CombatController) == 0x188, "Combat controller layout");
 static_assert(offsetof(Option, equipSlots) == 0x30, "Combat item layout");
 static_assert(sizeof(OptionSet) == 0x30, "Equipment layout");
-static_assert(offsetof(CombatInventory, stock) == 0xe8 &&
-              offsetof(CombatInventory, desired) == 0x130 &&
-              offsetof(CombatInventory, currentEquipment) == 0x160 &&
+static_assert(offsetof(CombatInventory, ItemDataMap) == 0xe8 &&
+              offsetof(CombatInventory, DesiredEquipment) == 0x130 &&
+              offsetof(CombatInventory, CurrentEquipment) == 0x160 &&
               offsetof(CombatInventory, fMaxRange) == 0x1b0 &&
               sizeof(CombatInventory) == 504, "Combat inventory layout");
 
@@ -586,9 +586,9 @@ template <class ScoreFunctor>
 void SortEquipmentItems(const OptionArray&, CombatSortedInventoryItemArray&, const ScoreFunctor&);
 
 inline bool TableGetAt(const ItemTable& table, const ItemKey& key, unsigned& value) {
-    HashEntry* entry = table.Find(key, Hash(key));
+    BSTScatterTableEntry_BGSObjectInstance_unsigned_int* entry = table.Find(key, Hash(key));
     bool found = entry != 0;
-    if (found) value = entry->quantity;
+    if (found) value = entry->Value;
     return found;
 }
 
@@ -600,12 +600,12 @@ inline unsigned Available(ItemTable& table, const ItemKey& key) {
 
 inline bool WithinBudget(BudgetList& list, Option* option, bool lastChance) {
     ResourceCost cost = { 0, 0 };
-    if (!option->GetResourceCost(list.owner->GetController(), &cost)) return true;
+    if (!option->GetResourceCost(list.pInventory->GetController(), &cost)) return true;
     CombatInventoryResourceManager::ActorValueEntry& budget = list.GetActorValueEntry(option, cost.resource);
     if (lastChance) {
         if (budget.remaining != budget.initial)
             return false;
-    } else if (cost.amount * list.costScale >= budget.remaining && cost.amount >= list.limitScale * budget.limit) {
+    } else if (cost.amount * list.fRequiredMult >= budget.remaining && cost.amount >= list.fRegenTime * budget.limit) {
         return false;
     }
     budget.remaining -= cost.amount;
@@ -614,8 +614,8 @@ inline bool WithinBudget(BudgetList& list, Option* option, bool lastChance) {
 
 inline bool PrimaryFits(OptionSet& selected, Option* option) {
     float rating = option->GetMaxRange();
-    return !(rating > 0 && selected.score > 0 && rating < selected.maxRange &&
-        (rating < selected.threshold || (option->flags & 15) || selected.score * fCombatInventoryEquipmentMinScoreMult_uValue_str > option->score));
+    return !(rating > 0 && selected.fEquipmentScore > 0 && rating < selected.fEquipmentOptimalRange &&
+        (rating < selected.fEquipmentMinimumRange || (option->Flags & 15) || selected.fEquipmentScore * fCombatInventoryEquipmentMinScoreMult_uValue_str > option->fScore));
 }
 
 inline void AddSecondary(OptionSet& selected, Inventory& stock, Option* option) {
@@ -623,16 +623,16 @@ inline void AddSecondary(OptionSet& selected, Inventory& stock, Option* option) 
     stock.DecrementCount(option->GetObjectInstance());
 }
 
-bool BSTScatterTableKernel_SetAt_BGSObjectInstance_NoOpPreviousValueFunctor(ItemTable*, HashEntry*, unsigned, const ItemKey&, const unsigned&, NoOpPreviousValue&);
+bool BSTScatterTableKernel_SetAt_BGSObjectInstance_NoOpPreviousValueFunctor(ItemTable*, BSTScatterTableEntry_BGSObjectInstance_unsigned_int*, unsigned, const ItemKey&, const unsigned&, NoOpPreviousValue&);
 
-inline HashEntry* GetNewEntry(ItemTable* table, HashEntry* entries) {
-    HashEntry* unused = 0;
+inline BSTScatterTableEntry_BGSObjectInstance_unsigned_int* GetNewEntry(ItemTable* table, BSTScatterTableEntry_BGSObjectInstance_unsigned_int* entries) {
+    BSTScatterTableEntry_BGSObjectInstance_unsigned_int* unused = 0;
     if (table->freeCount) {
         unsigned mask = table->capacity - 1;
         do {
             table->nextFree = (table->nextFree - 1) & mask;
-            HashEntry* cand = &entries[table->nextFree];
-            if (!cand->next)
+            BSTScatterTableEntry_BGSObjectInstance_unsigned_int* cand = &entries[table->nextFree];
+            if (!cand->pNext)
                 unused = cand;
         } while (!unused);
         --table->freeCount;
@@ -640,36 +640,36 @@ inline HashEntry* GetNewEntry(ItemTable* table, HashEntry* entries) {
     return unused;
 }
 
-inline bool SetAtInlined(ItemTable* table, HashEntry* entries, uint64_t hash, const ItemKey& key, const unsigned& value, NoOpPreviousValue&)
+inline bool SetAtInlined(ItemTable* table, BSTScatterTableEntry_BGSObjectInstance_unsigned_int* entries, uint64_t hash, const ItemKey& key, const unsigned& value, NoOpPreviousValue&)
 {
     if (!entries)
         return false;
-    HashEntry* bucket = &entries[(table->capacity - 1) & hash];
-    if (!bucket->next) {
+    BSTScatterTableEntry_BGSObjectInstance_unsigned_int* bucket = &entries[(table->capacity - 1) & hash];
+    if (!bucket->pNext) {
         SetEntry(bucket, key, value, table->sentinel);
         --table->freeCount;
         return true;
     }
-    HashEntry* found = bucket;
+    BSTScatterTableEntry_BGSObjectInstance_unsigned_int* found = bucket;
     do {
-        if (key.Equals(found->key)) {
-            found->quantity = value;
+        if (key.Equals(found->Key)) {
+            found->Value = value;
             return true;
         }
-        found = found->next;
+        found = found->pNext;
     } while (found != table->sentinel);
-    HashEntry* freeEntry = GetNewEntry(table, entries);
+    BSTScatterTableEntry_BGSObjectInstance_unsigned_int* freeEntry = GetNewEntry(table, entries);
     if (!freeEntry)
         return false;
-    HashEntry* home = &entries[Hash(bucket->key) & (table->capacity - 1)];
+    BSTScatterTableEntry_BGSObjectInstance_unsigned_int* home = &entries[Hash(bucket->Key) & (table->capacity - 1)];
     if (bucket == home) {
-        SetEntry(freeEntry, key, value, bucket->next);
-        bucket->next = freeEntry;
+        SetEntry(freeEntry, key, value, bucket->pNext);
+        bucket->pNext = freeEntry;
     } else {
-        while (home->next != bucket)
-            home = home->next;
+        while (home->pNext != bucket)
+            home = home->pNext;
         memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
+        home->pNext = freeEntry;
         SetEntry(bucket, key, value, table->sentinel);
     }
     return true;
@@ -714,24 +714,24 @@ inline float ClampRange(float value, float minimum) {
 
 inline bool DesiredOutscoresCurrent(const CombatEquipment& desired, const CombatEquipment& current, Actor* attacker)
 {
-    const float desiredScore = desired.score;
-    const float currentScore = current.score;
+    const float desiredScore = desired.fEquipmentScore;
+    const float currentScore = current.fEquipmentScore;
     return desiredScore > currentScore * CombatAIFormulas::CalcDesiredRangeScoreMult(attacker);
 }
 
 // src: PC_PDB_2019 0x141042a20
 void CombatInventory::DetermineEquipment() {
     AllocationContext allocation(0x71);
-    CombatHandlePtr<Actor> spattacker(context->GetAttacker());
-    CombatHandlePtr<Actor> sptarget(context->GetTarget());
+    CombatHandlePtr<Actor> spattacker(pCombatController->GetAttacker());
+    CombatHandlePtr<Actor> sptarget(pCombatController->GetTarget());
     fActorExtents = CombatUtilities::GetAttackerTargetExtents(spattacker.pObject, sptarget.pObject);
     fActorCollisionExtents = CombatUtilities::GetAttackerTargetCollisionExtents(spattacker.pObject, sptarget.pObject);
     SetupItemRestrictions();
     CalculateAvailableEquipSlots();
     if (Actor_CanMove(spattacker.pObject))
-        flags |= 2;
+        Flags |= 2;
     else
-        flags &= ~2;
+        Flags &= ~2;
     CombatAIFormulas::CalcEffectiveDistance(spattacker.pObject, sptarget.pObject, fEffectiveDistanceMin, fEffectiveDistanceMax);
     fMinimumRange = CombatAIFormulas::CalcMinimumRange(spattacker.pObject);
     fMinimumRange = fMinimumRange > fActorCollisionExtents ? fMinimumRange : fActorCollisionExtents;
@@ -744,14 +744,14 @@ void CombatInventory::DetermineEquipment() {
     const float rangeModifier = fCombatInventoryAttackRangeModifier_uValue_str;
     const float threshold = CombatUtilities::CombatUtilities_CalculateAttackRange_(sptarget.pObject, spattacker.pObject) + rangeModifier;
     bool close = threshold > fEffectiveDistanceMin;
-    ClearItems(desired.options);
-    desired.Clear();
-    ClearItems(currentEquipment.options);
-    currentEquipment.Clear();
-    currentEquipment.threshold = close ? 0 : threshold;
+    ClearItems(DesiredEquipment.ItemArray);
+    DesiredEquipment.Clear();
+    ClearItems(CurrentEquipment.ItemArray);
+    CurrentEquipment.Clear();
+    CurrentEquipment.fEquipmentMinimumRange = close ? 0 : threshold;
     SetupDefaultEquipment();
     BudgetList desiredEquipmentResourceManager(spattacker.pObject, this, fCombatInventoryResourceDesiredRequiredMult_uValue_str, fCombatInventoryResourceRegenTime_uValue_str);
-    Inventory desiredItemDataMap(stock);
+    Inventory desiredItemDataMap(ItemDataMap);
     Scratch outOfRangeItemQueue;
     outOfRangeItemQueue.Reserve();
     Scratch outOfResourcesItemQueue;
@@ -759,16 +759,16 @@ void CombatInventory::DetermineEquipment() {
     CombatSortedInventoryItemArray sortedItemArrays[7];
     const CalculateDesiredEquipmentScoreFunctor desiredScore = { this };
     for (unsigned i = 0; i < 7; ++i)
-        SortEquipmentItems(inventory[i], sortedItemArrays[i], desiredScore);
+        SortEquipmentItems(InventoryArray[i], sortedItemArrays[i], desiredScore);
     for (unsigned i = 0; i < uicategoryOrderCount; ++i) {
         const int category = categoryOrderArray[i];
         while (sortedItemArrays[category].size) {
             Option* option = sortedItemArrays[category].Pop();
-            if (!(desired.mask & option->equipSlots) && Available(desiredItemDataMap.table, option->GetObjectInstance())) {
-                if (PrimaryFits(desired, option)) {
-                    if (option->CheckCondition(context)) {
+            if (!(DesiredEquipment.usUsedSlots & option->equipSlots) && Available(desiredItemDataMap.table, option->GetObjectInstance())) {
+                if (PrimaryFits(DesiredEquipment, option)) {
+                    if (option->CheckCondition(pCombatController)) {
                         if (WithinBudget(desiredEquipmentResourceManager, option, false)) {
-                            desired.AddItem(option);
+                            DesiredEquipment.AddItem(option);
                             DecrementCountFull(desiredItemDataMap, option->GetObjectInstance());
                             if (!bcategoryAllowMultipleItemsArray[i]) break;
                         } else {
@@ -783,36 +783,36 @@ void CombatInventory::DetermineEquipment() {
     }
     for (unsigned i = 0; i < outOfRangeItemQueue.size; ++i) {
         Option* option = outOfRangeItemQueue.At(i);
-        if (!(desired.mask & option->equipSlots) && Available(desiredItemDataMap.table, option->GetObjectInstance()) &&
-            option->CheckCondition(context)) {
+        if (!(DesiredEquipment.usUsedSlots & option->equipSlots) && Available(desiredItemDataMap.table, option->GetObjectInstance()) &&
+            option->CheckCondition(pCombatController)) {
             if (!WithinBudget(desiredEquipmentResourceManager, option, false)) { outOfResourcesItemQueue.Add(option); continue; }
-            desired.AddItem(option);
+            DesiredEquipment.AddItem(option);
             DecrementCountFull(desiredItemDataMap, option->GetObjectInstance());
         }
     }
     for (unsigned i = 0; i < outOfResourcesItemQueue.size; ++i) {
         Option* option = outOfResourcesItemQueue.At(i);
-        if (!(desired.mask & option->equipSlots) && Available(desiredItemDataMap.table, option->GetObjectInstance()) &&
+        if (!(DesiredEquipment.usUsedSlots & option->equipSlots) && Available(desiredItemDataMap.table, option->GetObjectInstance()) &&
             WithinBudget(desiredEquipmentResourceManager, option, true)) {
-            desired.AddItem(option);
+            DesiredEquipment.AddItem(option);
             DecrementCountOuter(desiredItemDataMap, option->GetObjectInstance());
         }
     }
     BudgetList currentEquipmentResourceManager(spattacker.pObject, this, fCombatInventoryResourceCurrentRequiredMult_uValue_str, fCombatInventoryResourceRegenTime_uValue_str);
-    Inventory currentItemDataMap(stock);
+    Inventory currentItemDataMap(ItemDataMap);
     outOfRangeItemQueue.Clear(); outOfResourcesItemQueue.Clear();
     const CalculateCurrentEquipmentScoreFunctor currentScore = { this };
     for (unsigned i = 0; i < 7; ++i)
-        SortEquipmentItems(inventory[i], sortedItemArrays[i], currentScore);
+        SortEquipmentItems(InventoryArray[i], sortedItemArrays[i], currentScore);
     for (unsigned i = 0; i < uicategoryOrderCount; ++i) {
         const int category = categoryOrderArray[i];
         while (sortedItemArrays[category].size) {
             Option* option = sortedItemArrays[category].Pop();
-            if (!(currentEquipment.mask & option->equipSlots) && Available(currentItemDataMap.table, option->GetObjectInstance())) {
-                if (currentEquipment.CheckItemRange(option)) {
-                    if (option->CheckCondition(context)) {
+            if (!(CurrentEquipment.usUsedSlots & option->equipSlots) && Available(currentItemDataMap.table, option->GetObjectInstance())) {
+                if (CurrentEquipment.CheckItemRange(option)) {
+                    if (option->CheckCondition(pCombatController)) {
                         if (currentEquipmentResourceManager.CheckResource(option)) {
-                            AddSecondary(currentEquipment, currentItemDataMap, option);
+                            AddSecondary(CurrentEquipment, currentItemDataMap, option);
                             if (!bcategoryAllowMultipleItemsArray[i]) break;
                         } else {
                             outOfResourcesItemQueue.Add(option);
@@ -826,35 +826,35 @@ void CombatInventory::DetermineEquipment() {
     }
     for (unsigned i = 0; i < outOfRangeItemQueue.size; ++i) {
         Option* option = outOfRangeItemQueue.At(i);
-        if (!(currentEquipment.mask & option->equipSlots) && Available(currentItemDataMap.table, option->GetObjectInstance()) &&
-            option->CheckCondition(context)) {
-            if (currentEquipmentResourceManager.CheckResource(option)) AddSecondary(currentEquipment, currentItemDataMap, option);
+        if (!(CurrentEquipment.usUsedSlots & option->equipSlots) && Available(currentItemDataMap.table, option->GetObjectInstance()) &&
+            option->CheckCondition(pCombatController)) {
+            if (currentEquipmentResourceManager.CheckResource(option)) AddSecondary(CurrentEquipment, currentItemDataMap, option);
             else outOfResourcesItemQueue.Add(option);
         }
     }
     for (unsigned i = 0; i < outOfResourcesItemQueue.size; ++i) {
         Option* option = outOfResourcesItemQueue.At(i);
-        if (!(currentEquipment.mask & option->equipSlots) && Available(currentItemDataMap.table, option->GetObjectInstance()) &&
+        if (!(CurrentEquipment.usUsedSlots & option->equipSlots) && Available(currentItemDataMap.table, option->GetObjectInstance()) &&
             WithinBudget(currentEquipmentResourceManager, option, true))
-            AddSecondary(currentEquipment, currentItemDataMap, option);
+            AddSecondary(CurrentEquipment, currentItemDataMap, option);
     }
-    if (currentEquipment.options.size || desired.options.size) {
-        const float primaryStart = fActorExtents + desired.minRange;
-        const float dMin = desired.maxRange < fCombatInventoryOptimalRangeMultMin_uValue_str ? desired.maxRange : fCombatInventoryOptimalRangeMultMin_uValue_str;
+    if (CurrentEquipment.ItemArray.size || DesiredEquipment.ItemArray.size) {
+        const float primaryStart = fActorExtents + DesiredEquipment.fEquipmentMaxRange;
+        const float dMin = DesiredEquipment.fEquipmentOptimalRange < fCombatInventoryOptimalRangeMultMin_uValue_str ? DesiredEquipment.fEquipmentOptimalRange : fCombatInventoryOptimalRangeMultMin_uValue_str;
         const float scale = fOptimalRangeMult;
-        const float dScaled = scale * desired.maxRange;
+        const float dScaled = scale * DesiredEquipment.fEquipmentOptimalRange;
         const float dMax = dScaled > dMin ? dScaled : dMin;
         float primaryEnd = close ? fActorExtents : fActorExtents;
         primaryEnd += dMax;
-        const float secondaryStart = fActorExtents + currentEquipment.minRange;
-        const float cMin = currentEquipment.maxRange < fCombatInventoryOptimalRangeMultMin_uValue_str ? currentEquipment.maxRange : fCombatInventoryOptimalRangeMultMin_uValue_str;
-        const float cScaled = scale * currentEquipment.maxRange;
+        const float secondaryStart = fActorExtents + CurrentEquipment.fEquipmentMaxRange;
+        const float cMin = CurrentEquipment.fEquipmentOptimalRange < fCombatInventoryOptimalRangeMultMin_uValue_str ? CurrentEquipment.fEquipmentOptimalRange : fCombatInventoryOptimalRangeMultMin_uValue_str;
+        const float cScaled = scale * CurrentEquipment.fEquipmentOptimalRange;
         float secondaryEnd = fActorExtents;
         secondaryEnd += (cScaled > cMin ? cScaled : cMin);
         fMaxRange = secondaryStart;
         fOptimalMinRange = ClampRange(primaryEnd, fActorCollisionExtents + fCombatInventoryOptimalRangeCollisionOffset_uValue_str);
         fOptimalMaxRange = ClampRange(secondaryEnd, fActorCollisionExtents + fCombatInventoryOptimalRangeCollisionOffset_uValue_str);
-        if (secondaryStart > primaryStart && (close || DesiredOutscoresCurrent(desired, currentEquipment, spattacker.pObject))) {
+        if (secondaryStart > primaryStart && (close || DesiredOutscoresCurrent(DesiredEquipment, CurrentEquipment, spattacker.pObject))) {
             fMaxRange = primaryStart;
             fOptimalMaxRange = fOptimalMinRange;
         }

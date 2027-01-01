@@ -687,14 +687,14 @@ void BSScript_Object_IncRef(ObjectTypeInfo* type);
 int BSScript_Object_DecRef(ObjectTypeInfo* type);
 void BSScript_Object_dtor(ObjectTypeInfo* type);
 
-struct TypePtr {
-    TypePtr() : ptr(0) {}
-    TypePtr(const TypePtr& other) : ptr(other.ptr)
+struct BSTSmartPointer_BSScript_Object {
+    BSTSmartPointer_BSScript_Object() : ptr(0) {}
+    BSTSmartPointer_BSScript_Object(const BSTSmartPointer_BSScript_Object& other) : ptr(other.ptr)
     {
         if (other.ptr)
             BSScript_Object_IncRef(other.ptr);
     }
-    ~TypePtr()
+    ~BSTSmartPointer_BSScript_Object()
     {
         ObjectTypeInfo* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
@@ -706,7 +706,7 @@ struct TypePtr {
 };
 
 struct TypeEntry {
-    TypePtr key;
+    BSTSmartPointer_BSScript_Object key;
     TypeEntry* next;                        // +0x08
 };
 
@@ -779,29 +779,29 @@ struct TypeSet {
     TypeSet_BSTScatterTableBase_ctor_Object base;
 };
 
-struct TypeSetHolder {
-    TypeSetHolder() : refCount(0) {}
+struct BSScript_Internal_EventRelay_TargetList {
+    BSScript_Internal_EventRelay_TargetList() : refCount(0) {}
     long refCount;
     uint32_t pad04;
     TypeSet set;                            // +0x08 (base at +0x10)
 };
 
 struct TypeSetPtr {
-    TypeSetPtr(TypeSetHolder* p) : ptr(p)
+    TypeSetPtr(BSScript_Internal_EventRelay_TargetList* p) : ptr(p)
     {
         if (p)
             _InterlockedIncrement(&p->refCount);
     }
     ~TypeSetPtr()
     {
-        TypeSetHolder* p = ptr;
+        BSScript_Internal_EventRelay_TargetList* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->set.base.~TypeSet_BSTScatterTableBase_ctor_Object();
             HeapFree(p);
         }
     }
-    TypeSetHolder* operator->() const { return ptr; }
-    TypeSetHolder* ptr;
+    BSScript_Internal_EventRelay_TargetList* operator->() const { return ptr; }
+    BSScript_Internal_EventRelay_TargetList* ptr;
 };
 
 struct MapEntry;
@@ -911,7 +911,7 @@ struct EventRelay {
     TypeMap kEvents;                            // +0x08 (base at +0x10)
 };
 
-struct TypeMapPtr {
+struct BSTSmartPointer_BSScript_Internal_EventRelay {
     void Assign(EventRelay* p)
     {
         if (p)
@@ -937,7 +937,7 @@ public:
     virtual void V00(); virtual void SaveGame(); virtual void LoadGame(); virtual void MarkSaveInvalid();
     virtual void GetSaveGameVersion(); virtual void CleanupSave(); virtual void CleanupLoad(); virtual void DropAllRunningData();
     virtual void GetSaveHandleForObject(); virtual void SetSaveHandleForObject(); virtual void V0a();
-    virtual bool GetObjectBySaveHandle(uint64_t typeID, TypePtr* out);
+    virtual bool GetObjectBySaveHandle(uint64_t typeID, BSTSmartPointer_BSScript_Object* out);
     virtual void GetSaveHandleForStruct(); virtual void SetSaveHandleForStruct(); virtual void GetStructBySaveHandle(); virtual void GetSaveHandleForArray();
     virtual void SetSaveHandleForArray(); virtual void GetArrayBySaveHandle(); virtual void GetStackByID(); virtual void V13();
     virtual void V14();
@@ -965,7 +965,7 @@ public:
     virtual void PostCachedErrorToLogger(const ErrorMessage_BSScript_ICachedErrorMessage_dtor& error, int severity);
 };
 
-bool BSScript_Internal_EventRelay_Load(BSStorage* akStorage, IVMSaveLoadInterface* akSaveLoadInterface, IVirtualMachine* arkVM, bool* arbDataValid, TypeMapPtr* arkNewRelay)
+bool BSScript_Internal_EventRelay_Load(BSStorage* akStorage, IVMSaveLoadInterface* akSaveLoadInterface, IVirtualMachine* arkVM, bool* arbDataValid, BSTSmartPointer_BSScript_Internal_EventRelay* arkNewRelay)
 {
     uint32_t count = 0;
     bool ok = ReadValue(akStorage, count);
@@ -983,7 +983,7 @@ bool BSScript_Internal_EventRelay_Load(BSStorage* akStorage, IVMSaveLoadInterfac
             uint64_t typeID = 0;
             ok = ReadValue(akStorage, typeID);
             if (ok) {
-                TypePtr ptarget;
+                BSTSmartPointer_BSScript_Object ptarget;
                 if (akSaveLoadInterface->GetObjectBySaveHandle(typeID, &ptarget)) {
                     uint32_t hash;
                     BSCRC32_GenerateCRC_uint64(&hash, ptarget.ptr, 0);
@@ -993,7 +993,7 @@ bool BSScript_Internal_EventRelay_Load(BSStorage* akStorage, IVMSaveLoadInterfac
                             uint32_t mask = ktargetSet.base.capacity - 1;
                             TypeEntry* e = &entries[hash & mask];
                             if (!e->next) {
-                                new (&e->key) TypePtr(ptarget);
+                                new (&e->key) BSTSmartPointer_BSScript_Object(ptarget);
                                 e->next = ktargetSet.base.sentinel;
                                 --ktargetSet.base.free;
                                 break;
@@ -1018,7 +1018,7 @@ bool BSScript_Internal_EventRelay_Load(BSStorage* akStorage, IVMSaveLoadInterfac
                                 TypeEntry* home = &entries[homeHash & (ktargetSet.base.capacity - 1)];
                                 if (e == home) {
                                     TypeEntry* next = e->next;
-                                    new (&slot->key) TypePtr(ptarget);
+                                    new (&slot->key) BSTSmartPointer_BSScript_Object(ptarget);
                                     slot->next = next;
                                     e->next = slot;
                                 } else {
@@ -1027,7 +1027,7 @@ bool BSScript_Internal_EventRelay_Load(BSStorage* akStorage, IVMSaveLoadInterfac
                                         prev = prev->next;
                                     memcpy_s(slot, sizeof(TypeEntry), e, sizeof(TypeEntry));
                                     prev->next = slot;
-                                    new (&e->key) TypePtr(ptarget);
+                                    new (&e->key) BSTSmartPointer_BSScript_Object(ptarget);
                                     e->next = ktargetSet.base.sentinel;
                                 }
                                 break;
@@ -1046,8 +1046,8 @@ bool BSScript_Internal_EventRelay_Load(BSStorage* akStorage, IVMSaveLoadInterfac
         }
         if (ok) {
             if (ktargetSet.base.capacity != ktargetSet.base.free) {
-                void* memory = HeapAllocate(sizeof(TypeSetHolder));
-                TypeSetHolder* holder = memory ? new (memory) TypeSetHolder : 0;
+                void* memory = HeapAllocate(sizeof(BSScript_Internal_EventRelay_TargetList));
+                BSScript_Internal_EventRelay_TargetList* holder = memory ? new (memory) BSScript_Internal_EventRelay_TargetList : 0;
                 TypeSetPtr knewTargetList(holder);
                 ktargetSet.base.Swap(knewTargetList->set.base);
                 uint32_t hash;
@@ -1318,9 +1318,9 @@ public:
     void operator()(BSFixedString& arMessage) const;
 
 private:
-    const char* pPrefix;
-    uint64_t aEventSource;
-    const BSTSmartPointer<BSScript::Object>& spobject;
+    const char* aLinePrefix;
+    uint64_t aSourceObject;
+    const BSTSmartPointer<BSScript::Object>& aspEventTarget;
     const BSFixedString& aEventName;
     BSScript::IVirtualMachine& arVM;
 };
@@ -1329,13 +1329,13 @@ private:
 void lambda_3a5d9d4ffdb182da59eac70a88bd4d9a::operator()(BSFixedString& arMessage) const
 {
     char buffer[1024];
-    spobject.pPtr->CastToString(buffer, 1024, false);
+    aspEventTarget.pPtr->CastToString(buffer, 1024, false);
 
     BSFixedString objectName;
-    arVM.GetObjectHandlePolicy().ConvertHandleToString(aEventSource, objectName);
+    arVM.GetObjectHandlePolicy().ConvertHandleToString(aSourceObject, objectName);
 
     BSStringT<char, 1024, FixedLengthMemoryManagementPol> sourceObjString;
-    sourceObjString.SPrintF("%s%s registered for %s from %s", pPrefix, buffer, aEventName.QString(), objectName.QString());
+    sourceObjString.SPrintF("%s%s registered for %s from %s", aLinePrefix, buffer, aEventName.QString(), objectName.QString());
     arMessage = sourceObjString.QString();
 }
 }   // namespace ns_BSScriptInternalEventRelay_lambda_3a5d9d4f_operator_call

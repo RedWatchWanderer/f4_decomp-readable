@@ -1170,7 +1170,7 @@ extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 class BGSKeyword : public TESForm
 {
 public:
-    unsigned char IsInvulnerable[0x8];
+    unsigned char cFormEditorID[0x8];
 };
 
 // src: PDB 1.10.155 (class BGSAction, base, member uiIndex, the size, 0x30)
@@ -1428,10 +1428,10 @@ struct ScopedReadLock {
     }
 };
 
-struct Inner100 {
+struct ExtraDataList {
     uint8_t unk00[8];
-    uint8_t sub8[0x18];
-    BSReadWriteLock lock20;
+    uint8_t ExtraData[0x18];
+    BSReadWriteLock ExtraRWLock;
 };
 
 struct RefrInteraction {
@@ -1443,13 +1443,13 @@ struct RefrInteraction {
     volatile long refCount;
 };
 
-struct ObjE0efa0 {
+struct Actor {
     uint8_t unk00[0x100];
-    Inner100* inner100;
+    ExtraDataList* spExtraList;
 };
 
 extern bool BaseExtraList_HasExtra(void* sub, uint8_t key);
-extern bool TESObjectREFR_GetInteraction(ObjE0efa0* self, RefrInteraction** out);
+extern bool TESObjectREFR_GetInteraction(Actor* self, RefrInteraction** out);
 
 struct RefPtrE0efa0 {
     RefrInteraction* p;
@@ -1463,13 +1463,13 @@ struct RefPtrE0efa0 {
 };
 
 // src: PC_PDB_2019 0x140e0efa0
-bool LocalFn(ObjE0efa0* self) {
+bool LocalFn(Actor* self) {
     RefPtrE0efa0 ptr;
-    Inner100* inner = self->inner100;
+    ExtraDataList* inner = self->spExtraList;
     bool b;
     {
-        ScopedReadLock guard(&inner->lock20);
-        b = BaseExtraList_HasExtra(inner->sub8, EXTRA_ACTOR_INTERACTION);
+        ScopedReadLock guard(&inner->ExtraRWLock);
+        b = BaseExtraList_HasExtra(inner->ExtraData, EXTRA_ACTOR_INTERACTION);
     }
     return b && TESObjectREFR_GetInteraction(self, &ptr.p) && ptr.p->CanInteractionTeleport();
 }
@@ -1495,16 +1495,16 @@ template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer()
     {
-        T* pOld = pObject;
+        T* pOld = pPtr;
         if (pOld)
             RefManager::Release(pOld);
     }
-    T* operator->() const { return pObject; }
+    T* operator->() const { return pPtr; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
@@ -1634,11 +1634,11 @@ public:
     bool HasType(unsigned char aucType) const
     {
         BSAutoReadLock lock(&ExtraRWLock);
-        return BaseExtraList_.HasExtra(aucType);
+        return ExtraData.HasExtra(aucType);
     }
 
     volatile long uiRefCount;               // 0x00
-    BaseExtraList BaseExtraList_;           // 0x08
+    BaseExtraList ExtraData;           // 0x08
     mutable BSReadWriteLock ExtraRWLock;    // 0x20
 };
 
@@ -1713,19 +1713,19 @@ public:
     long refCount;
 };
 
-struct HandleSource : NiRefObject {
-    uint32_t handle;
+struct RefrInteraction : NiRefObject {
+    uint32_t hActor;
 };
 
 template <class T>
 struct NiPointer {
-    T* object;
+    T* pPtr;
 
-    NiPointer() : object(0) {}
+    NiPointer() : pPtr(0) {}
     ~NiPointer() { Release(); }
     void Release()
     {
-        T* current = object;
+        T* current = pPtr;
         if (current && _InterlockedDecrement(&current->refCount) == 0) {
             current->Destroy(1);
         }
@@ -1767,7 +1767,7 @@ struct ReadLockScope {
 };
 
 struct Actor {
-    bool TESObjectREFR_GetInteraction(NiPointer<HandleSource>& out);
+    bool TESObjectREFR_GetInteraction(NiPointer<RefrInteraction>& out);
     bool IsLinked() const { return (*reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(this) + 0x43c) >> 1) & 1; }
     ExtraData* GetExtra() const { return *reinterpret_cast<ExtraData* const*>(reinterpret_cast<const uint8_t*>(this) + 0x100); }
 
@@ -1778,7 +1778,7 @@ struct Actor {
 ObjectRefHandle Actor::Actor_GetRiderHandle()
 {
     ObjectRefHandle result(BSUntypedPointerHandle_21_5_hNull);
-    NiPointer<HandleSource> spinteraction;
+    NiPointer<RefrInteraction> spinteraction;
     if (IsLinked()) {
         bool hasLink;
         {
@@ -1787,7 +1787,7 @@ ObjectRefHandle Actor::Actor_GetRiderHandle()
             hasLink = extra->list.BaseExtraList_HasExtra(EXTRA_ACTOR_INTERACTION);
         }
         if (hasLink && TESObjectREFR_GetInteraction(spinteraction)) {
-            result.handle = spinteraction.object->handle;
+            result.handle = spinteraction.pPtr->hActor;
         }
     }
     return result;
@@ -1932,10 +1932,10 @@ public:
     bool IsAMount() const { return (uiFlags & 2) != 0; }
 
     UnknownBlock100 Unknown110[3];
-    TESForm* pUnknown410;
-    TESRace* pUnknown418;
-    Perks* pUnknown420;
-    BipedAnim* pUnknown428;
+    TESForm* pSelectedPower;
+    TESRace* pRace;
+    Perks* pPerks;
+    BipedAnim* spBiped;
     uint32_t AddingToOrRemovingFromScene;    // +0x430
     BSReadWriteLock PerkArrayLock;           // +0x434
     uint32_t uiFlags;                        // +0x43c
@@ -1982,7 +1982,7 @@ public:
     uint8_t _pad0[0x8];
     BaseExtraList baseExtraList;
     uint8_t _pad1[0x17];
-    BSReadWriteLock lock;
+    BSReadWriteLock ExtraRWLock;
 };
 
 struct BSTSmartPointerIntrusiveRefCount {
@@ -1997,14 +1997,14 @@ struct BSTSmartPointerIntrusiveRefCount {
 template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : m_pObject(nullptr) {}
+    BSTSmartPointer() : pPtr(nullptr) {}
     ~BSTSmartPointer() {
-        RefCount::Release(m_pObject);
+        RefCount::Release(pPtr);
     }
 
-    T* operator->() const { return m_pObject; }
+    T* operator->() const { return pPtr; }
 
-    T* m_pObject;
+    T* pPtr;
 };
 
 class Actor;
@@ -2041,7 +2041,7 @@ bool Actor::GetRider(NiPointer<Actor>& arspRider) const {
         ExtraDataList* list = extraList;
         bool hasExtra;
         {
-            BSAutoReadLock readLock(list->lock);
+            BSAutoReadLock readLock(list->ExtraRWLock);
             hasExtra = list->baseExtraList.HasExtra(EXTRA_ACTOR_INTERACTION);
         }
         if (hasExtra && GetInteraction(spinteraction) && spinteraction->GetActor(arspRider)) {
@@ -2090,11 +2090,11 @@ struct BSTSmartPointerIntrusiveRefCount {
 template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : pointer(0) {}
-    ~BSTSmartPointer() { RefCount::Release(pointer); }
+    BSTSmartPointer() : pPtr(0) {}
+    ~BSTSmartPointer() { RefCount::Release(pPtr); }
 
 private:
-    T* pointer;
+    T* pPtr;
 };
 
 class RefrInteraction : public BSIntrusiveRefCounted {
@@ -2215,16 +2215,16 @@ class RefrInteraction;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : pObject(nullptr) {}
+    BSTSmartPointer() : pPtr(nullptr) {}
     ~BSTSmartPointer()
     {
-        T* pOld = pObject;
+        T* pOld = pPtr;
         if (pOld && _InterlockedDecrement(&pOld->iRefCount) == 0) {
             delete pOld;
         }
     }
 
-    T* pObject;
+    T* pPtr;
 };
 
 enum INTERACTION_EXIT {
@@ -2501,10 +2501,10 @@ class TESQuest;
 class AITargetContext
 {
 public:
-    AITargetContext(Actor* apActor) : pActor(apActor), pData(0) {}
+    AITargetContext(Actor* apActor) : rUser(apActor), pQuest(0) {}
 
-    Actor* pActor;
-    TESQuest* pData;
+    Actor* rUser;
+    TESQuest* pQuest;
 };
 
 class PackageTarget
@@ -2623,27 +2623,27 @@ class BSTSmartPointer
 public:
     void reset() throw()
     {
-        T* pOld = pObject;
+        T* pOld = pPtr;
         if (pOld) {
-            pObject = 0;
+            pPtr = 0;
             if (_InterlockedDecrement(&pOld->uiRefCount) == 0)
                 delete pOld;
         }
     }
     BSTSmartPointer& operator=(T* apNew) throw()
     {
-        T* pOld = pObject;
+        T* pOld = pPtr;
         if (apNew != pOld) {
             if (apNew)
                 _InterlockedIncrement(&apNew->uiRefCount);
-            pObject = apNew;
+            pPtr = apNew;
             if (pOld && _InterlockedDecrement(&pOld->uiRefCount) == 0)
                 delete pOld;
         }
         return *this;
     }
 
-    T* pObject;
+    T* pPtr;
 };
 
 class RefrInteraction
@@ -2910,18 +2910,18 @@ struct BSTSmartPointerIntrusiveRefCount {
 template <class T, class RefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : pObject(nullptr) {}
+    BSTSmartPointer() : pPtr(nullptr) {}
     ~BSTSmartPointer()
     {
-        T* pOld = pObject;
+        T* pOld = pPtr;
         if (pOld && _InterlockedDecrement(reinterpret_cast<long*>(&pOld->uiRefCount)) == 0) {
             delete pOld;
         }
     }
 
-    T* operator->() const { return pObject; }
+    T* operator->() const { return pPtr; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 // True when this actor rides as the passenger of its interaction.

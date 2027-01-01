@@ -29,7 +29,7 @@ public:
     // src: PC_PDB_2019 (bound name)
     void SetInitialized(bool initialized);
     uint8_t pad08[0x12];
-    uint8_t formType;   // +1A
+    uint8_t cFormType;   // +1A
     uint8_t pad1B[0x15];
 };
 // A form with bounds.  src: PC_PDB_2019 (class name)
@@ -113,7 +113,7 @@ public:
 // src: PC_PDB_2019 0x140314270
 TESFurniture::TESFurniture()
 {
-    formType = 0x2a;
+    cFormType = 0x2a;
     iFurnFlags = 0;
     pAssociatedForm = 0;
     MarkersArray.Clear();

@@ -400,7 +400,7 @@ class TESRegion
 {
 public:
     uint8_t pad00[0x20];
-    TESRegionDataList* m_dataList;    // 20
+    TESRegionDataList* pDataList;    // 20
 };
 
 extern TESRegionData* pRegData;                              // the region data being loaded
@@ -419,7 +419,7 @@ public:
     virtual TESRegionDataSound* GetSoundData(TESRegionData* data);           // slot 8  src: reasoned name
     virtual bool LoadData(TESFile* file, TESRegion* region);                 // slot 9  src: reasoned name
 
-    TESRegion* m_region;    // 08
+    TESRegion* pLastLoadedRegion;    // 08
 };
 
 // src: reasoned name (vtable slot 9 of TESRegionDataManager)
@@ -430,7 +430,7 @@ bool TESRegionDataManager::LoadData(TESFile* file, TESRegion* apRegion)
         scope.Restore();
         return false;
     }
-    m_region = apRegion;
+    pLastLoadedRegion = apRegion;
     switch (file->TESFile_GetTESChunk()) {
     case CHUNK_RDAT: {
         RegionDataHeader header = {};
@@ -438,7 +438,7 @@ bool TESRegionDataManager::LoadData(TESFile* file, TESRegion* apRegion)
         pRegData = CreateData(header.m_type);
         if (pRegData) {
             pRegData->LoadRegionData(&header);
-            apRegion->m_dataList->PushFront(pRegData);
+            apRegion->pDataList->PushFront(pRegData);
         }
         break;
     }
@@ -512,9 +512,9 @@ void* TESRegionDataManager_scalar_deleting_dtor(PolymorphicObject* object, uint3
 // @f4 0x14028e640  shared/regions/TESRegionDataManager.h:63
 struct UnkObject {
     uint64_t unk00;
-    void* unk08;
+    void* pLastLoadedRegion;
 };
 
 void* TESRegionDataManager_GetLastLoadedRegion(UnkObject* self) {
-    return self->unk08;
+    return self->pLastLoadedRegion;
 }

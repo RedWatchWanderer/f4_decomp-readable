@@ -469,9 +469,9 @@ extern void Scaleform_GFx_Movie_CreateObject(Scaleform::GFx::Movie* movie, Scale
 // src: PC_PDB_2019 0x140c019b0
 struct lambda_830a8caa0c7b4d97ea59150812389743
 {
-    Workshop_CaravanMenu* menu;
-    unsigned int* selectedIndex;
-    Scaleform::GFx::Value* destinations;
+    Workshop_CaravanMenu* __this;
+    unsigned int* highlightIdx;
+    Scaleform::GFx::Value* entryList;
 
     bool operator()(const TESForm* apWorkshop, const BGSLocation* apLocation, bool) const;
 };
@@ -482,13 +482,13 @@ bool lambda_830a8caa0c7b4d97ea59150812389743::operator()(
 {
     using Scaleform::GFx::Value;
 
-    if (apLocation == menu->selectedLocation)
-        *selectedIndex = destinations->GetArraySize();
+    if (apLocation == __this->selectedLocation)
+        *highlightIdx = entryList->GetArraySize();
 
     Value obj;
     obj.pObjectInterface = nullptr;
     obj.Type = Value::VT_Undefined;
-    Scaleform_GFx_Movie_CreateObject(menu->movie, &obj, nullptr, nullptr, 0);
+    Scaleform_GFx_Movie_CreateObject(__this->movie, &obj, nullptr, nullptr, 0);
 
     {
         Value text;
@@ -500,11 +500,11 @@ bool lambda_830a8caa0c7b4d97ea59150812389743::operator()(
     }
 
     bool isReserved = false;
-    if (menu->checkReservations)
+    if (__this->checkReservations)
         isReserved = TESQuest::IsFormReserved(apWorkshop->formID);
 
     unsigned int isFull;
-    if (menu->sourceWorkshop == WorkshopAssignHome_DO_pForm)
+    if (__this->sourceWorkshop == WorkshopAssignHome_DO_pForm)
     {
         const int baseLimit = iWorkshopSettlerPopulationMax.uValue.i;
         const ActorValueOwner& owner = pPlayer_2->GetActorValueOwner();
@@ -538,7 +538,7 @@ populationChecked:
         formID.ReleaseManagedValue();
     }
 
-    destinations->PushBack(obj);
+    entryList->PushBack(obj);
     obj.ReleaseManagedValue();
     return true;
 }
@@ -626,15 +626,15 @@ union TypeInfo {
 
 // A script variable: type descriptor and an eight byte value.
 struct Variable {
-    TypeInfo type;
-    uint64_t data;
+    TypeInfo VarType;
+    uint64_t uiValue;
 
-    Variable() : type(0) { data = 0; }
+    Variable() : VarType(0) { uiValue = 0; }
 };
 
-struct VariableValue {
-    TypeInfo type;
-    uint64_t data;
+struct BSScript_Variable {
+    TypeInfo VarType;
+    uint64_t uiValue;
 };
 
 struct ObjectTypeInfo {
@@ -716,7 +716,7 @@ ObjectTypeInfo* BSScript_TypeInfo_GetObjectTypeInfo(TypeInfo* type);
 void* BSFixedString_QString(void* key);
 void BSScript_Internal_BindCObject_BGSLocation_Workshop_CaravanMenu(Object** object, void* name, IObjectHandlePolicy* factory, IVirtualMachine* context);
 TypeInfo* BSScript_TypeInfo_ctor_ObjectTypeInfo(TypeInfo* result, ObjectTypeInfo* info, int flag);
-void BSScript_Variable_Cleanup(VariableValue* variable);
+void BSScript_Variable_Cleanup(BSScript_Variable* variable);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, Object** object);
 int BSScript_Object_DecRef(Object* object);
 void BSScript_Object_dtor(Object* object);
@@ -766,11 +766,11 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_Workshop_CaravanMenu(v
         if (pnewObj != 0) {
             TypeInfo other;
             TypeInfo newType = *BSScript_TypeInfo_ctor_ObjectTypeInfo(&other, info, 0);
-            VariableValue old;
-            old.type = result.type;
-            result.type = newType;
-            old.data = result.data;
-            result.data = 0;
+            BSScript_Variable old;
+            old.VarType = result.VarType;
+            result.VarType = newType;
+            old.uiValue = result.uiValue;
+            result.uiValue = 0;
             BSScript_Variable_Cleanup(&old);
             BSScript_Variable_FromObject_BSScriptVariable(&result, &pnewObj);
         }
@@ -854,7 +854,7 @@ namespace ns_Workshop_CaravanMenu_lambda_60e3b341_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -866,11 +866,11 @@ bool Workshop_CaravanMenu_lambda_60e3b341_operator_call(void* context, Entry** a
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1079,14 +1079,14 @@ uint32_t Workshop_CaravanMenu_lambda_b032e544_operator_call(char* self, char* ap
 
 // @f4 0x140c03260  VC/Memory:1369
 struct std_unique_ptr_operator_assign_ExamineMenu_Struct {
-    void* unk00;
+    void* _Myptr;
 };
 
 extern "C" std_unique_ptr_operator_assign_ExamineMenu_Struct* std_unique_ptr_operator_assign_Workshop_CaravanMenu(std_unique_ptr_operator_assign_ExamineMenu_Struct* self, void** other)
 {
     void* incoming = *other;
     *other = nullptr;
-    void* current = self->unk00;
+    void* current = self->_Myptr;
     if (incoming != current) {
         if (current != nullptr) {
             void** vtable = *reinterpret_cast<void***>(current);
@@ -1094,7 +1094,7 @@ extern "C" std_unique_ptr_operator_assign_ExamineMenu_Struct* std_unique_ptr_ope
             ReleaseFunc release = reinterpret_cast<ReleaseFunc>(vtable[0]);
             release(current, 1);
         }
-        self->unk00 = incoming;
+        self->_Myptr = incoming;
     }
     return self;
 }
@@ -1118,7 +1118,7 @@ struct CaravanMessageData : UIMessage
 
 struct MessageHolder
 {
-    CaravanMessageData* message;
+    CaravanMessageData* _Myptr;
 };
 
 // BSTSmallArrayHeapAllocatorCore  // src: PDB 1.10.155
@@ -1135,7 +1135,7 @@ struct SmallArrayCore
 
 struct SmallMessageArray
 {
-    SmallArrayCore core;
+    SmallArrayCore ExtendedBuffer;
     BSTArrayBase base;
 };
 
@@ -1148,14 +1148,14 @@ struct SmallArrayFunctor
 struct UIMessageQueue
 {
     char instanceData[8];
-    SmallMessageArray messages;
-    BSSpinLock uiMessagesLock;
+    SmallMessageArray MessagesA;
+    BSSpinLock UIMessagesLock;
 };
 
 struct ScopedLock
 {
     BSSpinLock* lock;
-    ScopedLock(UIMessageQueue* queue) : lock(&queue->uiMessagesLock) {}
+    ScopedLock(UIMessageQueue* queue) : lock(&queue->UIMessagesLock) {}
 };
 
 void UIMessageQueue_AddMessage_nsWS_Caravan_MessageData(UIMessageQueue* this_, const void* arMenu, uint32_t aeType, MessageHolder* aspMessage)
@@ -1163,13 +1163,13 @@ void UIMessageQueue_AddMessage_nsWS_Caravan_MessageData(UIMessageQueue* this_, c
     ScopedLock guard(this_);
     BSSpinLock_Lock(guard.lock, nullptr);
 
-    UIMessage_SetMenuAndType(aspMessage->message, arMenu, aeType);
+    UIMessage_SetMenuAndType(aspMessage->_Myptr, arMenu, aeType);
 
-    CaravanMessageData* myPtr = aspMessage->message;
-    SmallMessageArray* pMessages = &this_->messages;
-    aspMessage->message = nullptr;
+    CaravanMessageData* myPtr = aspMessage->_Myptr;
+    SmallMessageArray* pMessages = &this_->MessagesA;
+    aspMessage->_Myptr = nullptr;
 
-    uint32_t uiAllocSize = pMessages->core.uiAllocSize;
+    uint32_t uiAllocSize = pMessages->ExtendedBuffer.uiAllocSize;
 
     SmallArrayFunctor arFunctor;
     arFunctor.vftable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_512_vftable;
@@ -1178,9 +1178,9 @@ void UIMessageQueue_AddMessage_nsWS_Caravan_MessageData(UIMessageQueue* this_, c
     uint32_t index = pMessages->base.AddUninitialized(
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&arFunctor), uiAllocSize, 8);
 
-    CaravanMessageData** buffer = pMessages->core.uiUsingInternalBuffer != 0
-        ? pMessages->core.buffer.internal
-        : static_cast<CaravanMessageData**>(pMessages->core.buffer.pExternal);
+    CaravanMessageData** buffer = pMessages->ExtendedBuffer.uiUsingInternalBuffer != 0
+        ? pMessages->ExtendedBuffer.buffer.internal
+        : static_cast<CaravanMessageData**>(pMessages->ExtendedBuffer.buffer.pExternal);
 
     CaravanMessageData** slot = buffer + index;
     if (slot != nullptr) {
@@ -1207,53 +1207,53 @@ void UIMessageQueue_AddMessage_nsWS_Caravan_MessageData(UIMessageQueue* this_, c
 
 // @f4 0x140c03390  bsmenu/IUIMessageData.h:32
 namespace ns_UIMessageDataFactory_CreateT_nsWS_Caravan_MessageData {
-struct Result1;
-struct Object;
+struct nsWS_Caravan_MessageData;
+struct std_unique_ptr_nsWS_Caravan_MessageData;
 
-struct Result1
+struct nsWS_Caravan_MessageData
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned int u18;
+	unsigned int hScriptRef;
 	char pad1c[0x24];
-	unsigned __int64 u40;
+	unsigned __int64 spVM;
 	char pad48[0x8];
-	unsigned __int64 u50;
+	unsigned __int64 strConfirmMessage_pString;
 	unsigned int u58;
 };
 
-struct Object
+struct std_unique_ptr_nsWS_Caravan_MessageData
 {
-	Result1* p0;
+	nsWS_Caravan_MessageData* _Myptr;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* nsWS_Caravan_MessageData_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void UIMessage_ctor(Result1*);
-void nsWS_Caravan_MessageData_Clear(Result1*);
+void UIMessage_ctor(nsWS_Caravan_MessageData*);
+void nsWS_Caravan_MessageData_Clear(nsWS_Caravan_MessageData*);
 
-Object* UIMessageDataFactory_CreateT_nsWS_Caravan_MessageData(Object* apThis)
+std_unique_ptr_nsWS_Caravan_MessageData* UIMessageDataFactory_CreateT_nsWS_Caravan_MessageData(std_unique_ptr_nsWS_Caravan_MessageData* apThis)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x68, 0, false));
+	nsWS_Caravan_MessageData* r1 = static_cast<nsWS_Caravan_MessageData*>(MemoryManager_Instance_cbuffer.Allocate(0x68, 0, false));
 	if (r1)
 	{
 	UIMessage_ctor(r1);
 	r1->pVtable = nsWS_Caravan_MessageData_vftable;
-	r1->u18 = 0;
-	r1->u40 = 0;
-	r1->u50 = 0;
+	r1->hScriptRef = 0;
+	r1->spVM = 0;
+	r1->strConfirmMessage_pString = 0;
 	r1->u58 = 0;
 	nsWS_Caravan_MessageData_Clear(r1);
-	apThis->p0 = r1;
+	apThis->_Myptr = r1;
 	return apThis;
 	}
-	apThis->p0 = r1;
+	apThis->_Myptr = r1;
 	return apThis;
 }
 }   // namespace ns_UIMessageDataFactory_CreateT_nsWS_Caravan_MessageData
@@ -1287,18 +1287,18 @@ int BSTArray_ForEach_lambda_48aeedab(ItemArray* items, void* context)
 namespace ns_BSTArray_ForEach_lambda_b3fdab52 {
 int Workshop_CaravanMenu_lambda_b3fdab52_operator_call(void* visitor, uint32_t* item);
 
-struct ItemList
+struct BSTArray
 {
-    uint32_t* data;             // 0x00
-    uint32_t capacity;          // 0x08
+    uint32_t* pBuffer;             // 0x00
+    uint32_t iAllocSize;          // 0x08
     uint32_t pad0c;
-    uint32_t size;              // 0x10
+    uint32_t iSize;              // 0x10
 
-    uint32_t* begin() { return size == 0 ? 0 : data; }
-    uint32_t* end() { return size == 0 ? 0 : data + size; }
+    uint32_t* begin() { return iSize == 0 ? 0 : pBuffer; }
+    uint32_t* end() { return iSize == 0 ? 0 : pBuffer + iSize; }
 };
 
-int BSTArray_ForEach_lambda_b3fdab52(ItemList* list, void* functor)
+int BSTArray_ForEach_lambda_b3fdab52(BSTArray* list, void* functor)
 {
     uint32_t* it = list->begin();
     uint32_t* last = list->end();
@@ -1335,8 +1335,8 @@ struct Container
 
 struct Output
 {
-    Container** container;
-    bool* flag;
+    Container** spownedWorkshop;
+    bool* hasKeyword;
 };
 
 class BGSListForm
@@ -1356,9 +1356,9 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_2a8c18b8(Output* arFunc)
     Item** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (Item** element = begin; element != end; ++element)
     {
-        if ((*arFunc->container)->worker.GetFormComponentType(*element, 0))
-            *arFunc->flag = true;
-        if (*arFunc->flag)
+        if ((*arFunc->spownedWorkshop)->worker.GetFormComponentType(*element, 0))
+            *arFunc->hasKeyword = true;
+        if (*arFunc->hasKeyword)
             break;
     }
 }
@@ -1386,8 +1386,8 @@ struct Container
 
 struct Output
 {
-    Container** container;
-    bool* flag;
+    Container** spownedWorkshop;
+    bool* hasKeyword;
 };
 
 class BGSListForm
@@ -1407,9 +1407,9 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_b032e544(Output* arFunc)
     Item** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (Item** element = begin; element != end; ++element)
     {
-        if ((*arFunc->container)->worker.GetFormComponentType(*element, 0))
-            *arFunc->flag = true;
-        if (*arFunc->flag)
+        if ((*arFunc->spownedWorkshop)->worker.GetFormComponentType(*element, 0))
+            *arFunc->hasKeyword = true;
+        if (*arFunc->hasKeyword)
             break;
     }
 }
@@ -1437,8 +1437,8 @@ struct Container
 
 struct Output
 {
-    Container** container;
-    bool* flag;
+    Container** spownedWorkshop;
+    bool* hasKeyword;
 };
 
 class BGSListForm
@@ -1458,9 +1458,9 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_e7c2bb6b(Output* arFunc)
     Item** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (Item** element = begin; element != end; ++element)
     {
-        if ((*arFunc->container)->worker.GetFormComponentType(*element, 0))
-            *arFunc->flag = true;
-        if (*arFunc->flag)
+        if ((*arFunc->spownedWorkshop)->worker.GetFormComponentType(*element, 0))
+            *arFunc->hasKeyword = true;
+        if (*arFunc->hasKeyword)
             break;
     }
 }
@@ -1488,8 +1488,8 @@ struct Container
 
 struct Output
 {
-    Container** container;
-    bool* flag;
+    Container** spownedWorkshop;
+    bool* hasKeyword;
 };
 
 class BGSListForm
@@ -1509,9 +1509,9 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_e850dae1(Output* arFunc)
     Item** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (Item** element = begin; element != end; ++element)
     {
-        if ((*arFunc->container)->worker.GetFormComponentType(*element, 0))
-            *arFunc->flag = true;
-        if (*arFunc->flag)
+        if ((*arFunc->spownedWorkshop)->worker.GetFormComponentType(*element, 0))
+            *arFunc->hasKeyword = true;
+        if (*arFunc->hasKeyword)
             break;
     }
 }
@@ -1524,10 +1524,10 @@ namespace ns_nsWS_Caravan_ForEachValidWorkshop_lambda_68481d89 {
 extern "C" unsigned BSUntypedPointerHandle_21_5_hNull;
 extern "C" unsigned __int64 Workshop_WorkshopLocationLinkKeyword_pForm;
 
-struct RefCounted_3710
+struct BSHandleRefObject
 {
     void** vtable;
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct TESObjectREFR
@@ -1536,7 +1536,7 @@ struct TESObjectREFR
     unsigned __int64 SourceFiles;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
-    RefCounted_3710 ref;
+    BSHandleRefObject ref;
 };
 
 struct MessageData
@@ -1548,18 +1548,18 @@ struct MessageData
     unsigned unk1c;
 };
 
-struct SmartPointer_3710
+struct BSPointerHandleSmartPointer
 {
     TESObjectREFR* m_pObject;
 };
 
 struct CallArgs_3710
 {
-    MessageData* manager;
-    void** result;
-    unsigned* state;
-    void** argument;
-    TESObjectREFR** target;
+    MessageData* arData;
+    void** pNPCAssignedWSLoc;
+    unsigned* arhComparisonWorkshop;
+    void** arFunc;
+    TESObjectREFR** spscriptNPCRef;
 };
 
 struct ValueList_3710 : BSTArrayHeapAllocator, BSTArrayBase
@@ -1575,10 +1575,10 @@ struct ValueListSpan_3710 : ValueList_3710
 
 struct LambdaArg_3710
 {
-    void* p;
+    void* count;
 };
 
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(unsigned* handle, SmartPointer_3710* result);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(unsigned* handle, BSPointerHandleSmartPointer* result);
 extern "C" void* Workshop_GetWorkshop(void* object);
 extern "C" void* TESObjectREFR_GetCurrentLocation(void* object);
 extern "C" void* BGSLocation_FindLocationWithKeyword(void* value, void* table);
@@ -1589,7 +1589,7 @@ extern "C" int Workshop_CaravanMenu_lambda_b3fdab52_operator_call(CallArgs_3710*
 void nsWS_Caravan_ForEachValidWorkshop_lambda_68481d89(MessageData* manager, LambdaArg_3710 arFunc)
 {
     unsigned state = BSUntypedPointerHandle_21_5_hNull;
-    SmartPointer_3710 spscriptNPCRef;
+    BSPointerHandleSmartPointer spscriptNPCRef;
     spscriptNPCRef.m_pObject = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&manager->hScriptRef, &spscriptNPCRef);
     TESObjectREFR* target = spscriptNPCRef.m_pObject;
@@ -1611,11 +1611,11 @@ void nsWS_Caravan_ForEachValidWorkshop_lambda_68481d89(MessageData* manager, Lam
     }
 
     CallArgs_3710 lambda;
-    lambda.manager = manager;
-    lambda.result = &pNPCAssignedWSLoc;
-    lambda.state = &state;
-    lambda.argument = &arFunc.p;
-    lambda.target = &spscriptNPCRef.m_pObject;
+    lambda.arData = manager;
+    lambda.pNPCAssignedWSLoc = &pNPCAssignedWSLoc;
+    lambda.arhComparisonWorkshop = &state;
+    lambda.arFunc = &arFunc.count;
+    lambda.spscriptNPCRef = &spscriptNPCRef.m_pObject;
 
     if (Workshop_IsWorkshopActi(spscriptNPCRef.m_pObject))
     {
@@ -1636,10 +1636,10 @@ void nsWS_Caravan_ForEachValidWorkshop_lambda_68481d89(MessageData* manager, Lam
 
     if (spscriptNPCRef.m_pObject != nullptr)
     {
-        RefCounted_3710* refObject = &spscriptNPCRef.m_pObject->ref;
-        if ((_InterlockedDecrement(&refObject->refCount) & 0x3ff) == 0)
+        BSHandleRefObject* refObject = &spscriptNPCRef.m_pObject->ref;
+        if ((_InterlockedDecrement(&refObject->m_uiRefCount) & 0x3ff) == 0)
         {
-            ((void (__fastcall *)(RefCounted_3710*))refObject->vtable[1])(refObject);
+            ((void (__fastcall *)(BSHandleRefObject*))refObject->vtable[1])(refObject);
         }
     }
 }

@@ -13,7 +13,7 @@ class hkpBridgeConstraintAtom
 {
 public:
     uint8_t unknown000[8];
-    void* callData;
+    void* m_buildJacobianFunc;
     hkpConstraintData* constraintData;
 public:
     void init(hkpConstraintData* constraintData);
@@ -23,7 +23,7 @@ void hkBridgeConstraintAtom_callData(class hkpConstraintData*, class hkpConstrai
 
 void hkpBridgeConstraintAtom::init(hkpConstraintData* constraintData)
 {
-    callData = &hkBridgeConstraintAtom_callData;
+    m_buildJacobianFunc = &hkBridgeConstraintAtom_callData;
     this->constraintData = constraintData;
 }
 

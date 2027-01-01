@@ -2143,7 +2143,7 @@ public:
 
     uint64_t unk20[19];
     TESObjectCELL* pParentCell;
-    uint64_t unkC0[2];
+    uint64_t data_Angle[2];
     NiPoint3 location;
 };
 
@@ -2422,12 +2422,12 @@ struct ConstructFormFlags {
 
 struct ConstructFormData {
   TESForm *pForm;
-  ConstructFormFlags Flags;
+  ConstructFormFlags iFlags;
 };
 
 class BGSConstructFormsMap : public ConstructMap<ConstructFormData> {
 public:
-  ConstructFormFlags Flags;
+  ConstructFormFlags iFlags;
 };
 class BGSConstructCellsMap : public ConstructMap<BGSConstructFormsMap *> {};
 class BGSConstructCellSubBlocksMap
@@ -2435,8 +2435,8 @@ class BGSConstructCellSubBlocksMap
 class BGSConstructCellBlocksMap
     : public ConstructMap<BGSConstructCellSubBlocksMap *> {
 public:
-  BGSConstructFormsMap *pPersistentCellForms;
-  bool bExterior;
+  BGSConstructFormsMap *pPersistentCell;
+  bool bExteriors;
   bool GetFormMapFlag(unsigned int aiFlags) const;
 };
 class BGSConstructWorldSpacesMap
@@ -2463,17 +2463,17 @@ class BGSConstructFormsInFileMap : public ConstructMap<BGSConstructFormsMap *> {
 public:
   struct OffsetData {
     unsigned int iOffset;
-    BGSConstructFormsMap *pForms;
-    OffsetData() : iOffset(0), pForms(0) {}
+    BGSConstructFormsMap *pFormsMap;
+    OffsetData() : iOffset(0), pFormsMap(0) {}
     OffsetData(unsigned int aiOffset, BGSConstructFormsMap *apForms)
-        : iOffset(aiOffset), pForms(apForms) {}
+        : iOffset(aiOffset), pFormsMap(apForms) {}
   };
   // On-disk record layout, byte packed like the other file records; the
   // listing's slot for it sorts with the byte-aligned locals.
 #pragma pack(push, 1)
   struct CellCoordData {
-    int iX;
-    int iY;
+    int iCellX;
+    int iCellY;
     unsigned int iFlags;
   };
 #pragma pack(pop)
@@ -2546,8 +2546,8 @@ void BGSConstructFormsInFileMap::ConstructForms(
             break;
           case 6:
             if (pforms) {
-              bool bpersistent = pforms->Flags.bPersistent;
-              bool btemporary = pforms->Flags.bTemporary;
+              bool bpersistent = pforms->iFlags.bPersistent;
+              bool btemporary = pforms->iFlags.bTemporary;
               if (boptimized && icurrentWorldID == 0 && btemporary &&
                   apFile->m_currentform.iVersionControl != 0) {
                 offsetArray.Add(
@@ -2563,13 +2563,13 @@ void BGSConstructFormsInFileMap::ConstructForms(
             break;
           case 8:
             // The cast keeps the listing's shift-and-test read of the bit.
-            if (static_cast<bool>(pforms->Flags.bPersistent))
+            if (static_cast<bool>(pforms->iFlags.bPersistent))
               apFile->NextForm(true);
             else
               apFile->NextGroup();
             break;
           case 9:
-            if (static_cast<bool>(pforms->Flags.bTemporary))
+            if (static_cast<bool>(pforms->iFlags.bTemporary))
               apFile->NextForm(true);
             else
               apFile->NextGroup();
@@ -2609,7 +2609,7 @@ void BGSConstructFormsInFileMap::ConstructForms(
       if (pcells) {
         icurrentCellID = apFile->m_currentform.iFormID;
         unsigned int icellKey = icurrentCellID;
-        if (pcellBlocks && pcellBlocks->bExterior) {
+        if (pcellBlocks && pcellBlocks->bExteriors) {
           CellCoordData coorddata;
           memset(&coorddata, 0, sizeof(coorddata));
           for (CHUNK_ID chunk = apFile->GetTESChunk(); chunk;
@@ -2622,19 +2622,19 @@ void BGSConstructFormsInFileMap::ConstructForms(
               break;
           }
           apFile->TESRewindChunk();
-          icellKey = (static_cast<short>(coorddata.iX) << 16) |
-                     static_cast<unsigned short>(coorddata.iY);
+          icellKey = (static_cast<short>(coorddata.iCellX) << 16) |
+                     static_cast<unsigned short>(coorddata.iCellY);
         }
         pLastLoadedCell = 0;
         if (pcells->GetAt(icellKey, pforms)) {
-          pforms->Flags.bVisited = true;
-          if (pforms->Flags.bConstruct) {
+          pforms->iFlags.bVisited = true;
+          if (pforms->iFlags.bConstruct) {
             BSTSingletonSDMBase_pinstanceS_TESDataHandler->ConstructObject(apFile, false, 0, false);
             apFile->NextForm(true);
             ConstructFormData formData;
             formData.pForm = TESForm_GetFormByNumericID(icurrentCellID);
             if (formData.pForm) {
-              formData.Flags = pforms->Flags;
+              formData.iFlags = pforms->iFlags;
               apConstructedForms->AddForm(formData);
             }
             ++iconstructed;
@@ -2643,9 +2643,9 @@ void BGSConstructFormsInFileMap::ConstructForms(
         } else
           apFile->NextForm(true);
       } else {
-        pforms = pcellBlocks->pPersistentCellForms;
+        pforms = pcellBlocks->pPersistentCell;
         if (pforms)
-          pforms->Flags.bVisited = true;
+          pforms->iFlags.bVisited = true;
         icurrentCellID = apFile->m_currentform.iFormID;
         pLastLoadedCell = 0;
         apFile->NextForm(true);
@@ -2710,7 +2710,7 @@ void BGSConstructFormsInFileMap::ConstructForms(
           apFile->NextGroup();
       } else {
         icurrentCellID = apFile->m_currentform.flags;
-        pforms = currentOffsetData.pForms;
+        pforms = currentOffsetData.pFormsMap;
       }
     }
   }
@@ -2957,15 +2957,15 @@ class BGSConstructFormsMap;
 
 class BGSConstructFormsInFileMap : public BSTHashMap<unsigned int, BGSConstructFormsMap*> {
 public:
-    BGSConstructFormsInFileMap() : unk30(0), unk38(0), iCount(0) {}
+    BGSConstructFormsInFileMap() : pInteriorCells(0), pWorldSpaces(0), iCount(0) {}
 
     static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     void AddForm(TESForm* apForm, unsigned int aiFlags);
 
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t pInteriorCells;
+    uint64_t pWorldSpaces;
     unsigned int iCount;
 };
 
@@ -2973,7 +2973,7 @@ class BGSConstructFormsInAllFilesMap : public BSTHashMap<TESFile*, BGSConstructF
 public:
     void AddForm(TESForm* apForm, unsigned int aiFlags);
 
-    uint64_t unk30[9];
+    uint64_t ConstructedForms[9];
     unsigned int iCount;
 };
 
@@ -3221,7 +3221,7 @@ protected:
 
 public:
 
-    uint64_t pInteriorCells[9];
+    uint64_t ConstructedForms[9];
     unsigned int iCount;
 };
 

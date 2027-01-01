@@ -219,9 +219,9 @@ namespace ns_std_stack_Json_Value_std_deque_Json_Value_std_allocator_Json_Value_
 namespace {
 struct Deque;
 struct Iterator {
-    uint64_t map;
+    uint64_t _Myproxy;
     uint64_t reserved;
-    uint64_t index;
+    uint64_t _Myoff;
 };
 struct Block {
     uint64_t reserved;
@@ -242,13 +242,13 @@ uint64_t* std_stack_Json_Value_std_deque_Json_Value_std_allocator_Json_Value_top
     Iterator* const last = std_deque_Json_Value_std_allocator_Json_Value_end(self, &end);
     Iterator* const position = std_Deque_iterator_operator_sub(last, &after, 1);
 
-    uint64_t* block = reinterpret_cast<uint64_t*>(position->map);
+    uint64_t* block = reinterpret_cast<uint64_t*>(position->_Myproxy);
     if (block != nullptr) {
         block = reinterpret_cast<uint64_t*>(*block);
     }
     Block* const control = reinterpret_cast<Block*>(block);
     const uint64_t countValue = control->count;
-    const uint64_t index = position->index;
+    const uint64_t index = position->_Myoff;
     const uint64_t slotIndex = (index >> 1) & (countValue - 1);
     uint64_t** const slots = reinterpret_cast<uint64_t**>(control->blocks);
     uint64_t* const slot = slots[slotIndex];
@@ -260,36 +260,36 @@ uint64_t* std_stack_Json_Value_std_deque_Json_Value_std_allocator_Json_Value_top
 namespace ns_Json_BuiltStyledStreamWriter_unindent {
 extern "C" __declspec(dllimport) void __cdecl _wassert(const wchar_t* msg, const wchar_t* file, unsigned line);
 
-struct String140262570
+struct std_basic_string_char
 {
-    String140262570& Append(uint64_t count, char ch);   // std_basic_string_char_std_char_traits_char_std_allocator_char_append_Debris
+    std_basic_string_char& Append(uint64_t count, char ch);   // std_basic_string_char_std_char_traits_char_std_allocator_char_append_Debris
 
     union
     {
         char buf[16];
         char* ptr;
-    } bx;                       // 0x00
-    uint64_t size;              // 0x10
-    uint64_t capacity;          // 0x18
+    } _Bx;                       // 0x00
+    uint64_t _Mysize;              // 0x10
+    uint64_t _Myres;          // 0x18
 
-    char* Data() { return capacity < 16 ? bx.buf : bx.ptr; }
+    char* Data() { return _Myres < 16 ? _Bx.buf : _Bx.ptr; }
 
     void Resize(uint64_t newSize, char ch)
     {
-        if (newSize <= size)
+        if (newSize <= _Mysize)
         {
-            size = newSize;
+            _Mysize = newSize;
             Data()[newSize] = 0;
         }
         else
-            Append(newSize - size, ch);
+            Append(newSize - _Mysize, ch);
     }
 };
 
 struct BuiltStyledStreamWriter
 {
     char pad00[0x28];
-    String140262570 indentString_;       // 0x28
+    std_basic_string_char indentString_;       // 0x28
     char pad48[0x18];
     uint64_t indentation___Mysize;              // 0x60
     void unindent();
@@ -297,9 +297,9 @@ struct BuiltStyledStreamWriter
 
 void BuiltStyledStreamWriter::unindent()
 {
-    if (!(indentString_.size >= indentation___Mysize))
+    if (!(indentString_._Mysize >= indentation___Mysize))
         _wassert(L"indentString_.size() >= indentation_.size()", L"src\\lib_json\\jsoncpp.cpp", 0x1360);
-    indentString_.Resize(indentString_.size - indentation___Mysize, 0);
+    indentString_.Resize(indentString_._Mysize - indentation___Mysize, 0);
 }
 }   // namespace ns_Json_BuiltStyledStreamWriter_unindent
 

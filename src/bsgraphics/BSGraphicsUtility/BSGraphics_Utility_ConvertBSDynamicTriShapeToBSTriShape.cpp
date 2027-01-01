@@ -387,7 +387,7 @@ public:
 
     uint64_t unk170;
 
-    uint64_t unk178;
+    uint64_t DynamicDataAccessSpinLock;
 
     uint64_t pDynamicData;
 
@@ -488,13 +488,13 @@ namespace BSGraphics
     class TriShapeDataAccess
     {
     public:
-        uint64_t unk000;
+        uint64_t pQuery;
 
-        uint64_t unk008;
+        uint64_t pBuffer;
 
-        uint64_t spSharedData_pPtr;
+        uint64_t pVB;
 
-        uint64_t unk018;
+        uint64_t pIB;
         unsigned int uiVBSize;                 // 20
         uint32_t unk024;
         void* pData;                           // 28
@@ -505,17 +505,17 @@ namespace BSGraphics
     class VertexBuffer
     {
     public:
-        uint64_t unk000;
+        uint64_t pBuffer;
 
-        uint64_t unk008;
+        uint64_t pData;
 
-        uint64_t spSharedData_pPtr;
+        uint64_t pNext;
 
-        uint64_t unk018;
+        uint64_t pShaderResource;
 
-        uint64_t pSegmentDrawData;
+        uint64_t pUnorderedAccess;
 
-        uint64_t unk028;
+        uint64_t pRequestEventToWait;
 
         uint64_t unk030;
 

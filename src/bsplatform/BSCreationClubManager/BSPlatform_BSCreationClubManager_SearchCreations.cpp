@@ -59,7 +59,7 @@ namespace BSPlatform
         virtual ~BSBethesdaPlatform();
 
         uint16_t platformFlags;
-        bool initialized;
+        bool bInitialized;
 
         friend class BSCreationClubManager;
         BNetResult FlushRequest(uint64_t request); // src: PC_PDB_2019 0x142577120
@@ -159,7 +159,7 @@ BSPlatform::BNetResult BSPlatform::BSCreationClubManager::SearchCreations(
         arCreationsOut.size = 0;
     }
 
-    if (pParent && pParent->initialized && pAccountManager && pAccountManager->IsLoggedIn(true))
+    if (pParent && pParent->bInitialized && pAccountManager && pAccountManager->IsLoggedIn(true))
     {
         const uint64_t uirequestId = SearchCreationsAsync(arSearchParams, SearchCreationsCapture(eresult, arCreationsOut));
         if (uirequestId != uint64_t(-1))

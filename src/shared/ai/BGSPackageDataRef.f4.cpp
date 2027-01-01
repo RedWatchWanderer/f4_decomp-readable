@@ -168,14 +168,14 @@ public:
 
     void* unk08;
     void* NameAndFlags;
-    PackageTarget* pTarget;
+    PackageTarget* Pointer;
 };
 
 // src: PC_PDB_2019 0x1406b13b0 (GetObject, renamed GetObjectA by the Windows headers)
 TESBoundObject* BGSPackageDataRef::GetObjectA(AITargetContext& arContext) const
 {
     TESBoundObject* pObject = 0;
-    NiPointer<TESObjectREFR> spref = GetReference(pTarget->GetRef(arContext));
+    NiPointer<TESObjectREFR> spref = GetReference(Pointer->GetRef(arContext));
     if (spref)
         pObject = spref->QBaseObject();
     return pObject;
@@ -295,9 +295,9 @@ public:
 class AITargetContext
 {
 public:
-    AITargetContext(TESObjectREFR* apRef, const TESQuest* apQuest) : pRef(apRef), pQuest(apQuest) {}
+    AITargetContext(TESObjectREFR* apRef, const TESQuest* apQuest) : rUser(apRef), pQuest(apQuest) {}
 
-    TESObjectREFR* pRef;                // 00
+    TESObjectREFR* rUser;                // 00
     const TESQuest* pQuest;             // 08
 };
 
@@ -323,8 +323,8 @@ class BGSPackageDataRef : public IAITarget
 public:
     virtual bool IsRefAtLocation(AIWorldLocationContext& arContext, TESObjectREFR* apThatRef) const;
 
-    void* pData;                        // 10  not used here
-    PackageTarget* pPointer;            // 18
+    void* NameAndFlags;                        // 10  not used here
+    PackageTarget* Pointer;            // 18
 };
 
 // src: PC_PDB_2019 0x14371b430
@@ -343,7 +343,7 @@ bool BGSPackageDataRef::IsRefAtLocation(AIWorldLocationContext& arContext, TESOb
     // Q14: the lookup goes through an inline helper whose result is copied into the owning holder; a holder
     // handed straight to GetSmartPointer gives a longer function with other registers in their roles.
     AITargetContext targContext(&arContext.rUser, arContext.pQuest);
-    BSScopedHandleRef<TESObjectREFR> spref(LookupRefByHandle(pPointer->GetRef(targContext)));
+    BSScopedHandleRef<TESObjectREFR> spref(LookupRefByHandle(Pointer->GetRef(targContext)));
 
     // The reference counts as reached within the minimum radius, widened by the size of an actor reference.
     float fradius = fAIDistanceRadiusMinLocation.uValue.f;
@@ -526,9 +526,9 @@ class PackageTarget {
 public:
     PackageTarget();
 
-    uint8_t type;
+    uint8_t eTargType;
     void* data;
-    uint32_t count;
+    uint32_t iValue;
 
     static void* operator new(size_t size)
     {

@@ -15,10 +15,10 @@ private:
 
 public:
     unsigned char m_unknown00[0x10];
-    float m_fGrowFactor;           // 0x10
+    float ExpansionFactor;           // 0x10
     unsigned char m_unknown14[0xc];
-    unsigned __int64 m_uiCapacity; // 0x20
-    unsigned __int64 m_uiSize;     // 0x28
+    unsigned __int64 Capacity; // 0x20
+    unsigned __int64 Offset;     // 0x28
 };
 
 inline float Ceil(float fValue)
@@ -32,15 +32,15 @@ inline float Ceil(float fValue)
 
 void BSByteBuffer::HandleExpansion(unsigned __int64 aRequiredSize)
 {
-    const unsigned __int64 uiCapacity = m_uiCapacity;
-    const unsigned __int64 uiSize = m_uiSize;
+    const unsigned __int64 uiCapacity = Capacity;
+    const unsigned __int64 uiSize = Offset;
 
     if (aRequiredSize <= uiCapacity - uiSize)
         return;
 
     const unsigned __int64 uiNeeded = aRequiredSize - (uiCapacity - uiSize);
     const float fCapacity = (float)uiCapacity;
-    const unsigned __int64 uiGrowth = (unsigned __int64)Ceil(m_fGrowFactor * fCapacity - fCapacity);
+    const unsigned __int64 uiGrowth = (unsigned __int64)Ceil(ExpansionFactor * fCapacity - fCapacity);
 
     ExpandBy(uiNeeded > uiGrowth ? uiNeeded : uiGrowth);
 }

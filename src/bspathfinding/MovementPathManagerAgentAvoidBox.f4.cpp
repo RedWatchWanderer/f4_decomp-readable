@@ -256,8 +256,8 @@ public:
     enum RESULT_TYPE { kNoResult = 0 };
 
     struct Result {
-        RESULT_TYPE type;
-        BSTSmartPointer<MovementAvoidBoxPath> path;
+        RESULT_TYPE eType;
+        BSTSmartPointer<MovementAvoidBoxPath> spDoor;
     };
 
     bool TakeResult(Result& output)
@@ -507,13 +507,13 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : ptr(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer() {
-        T* action = ptr;
+        T* action = pPtr;
         if (action && !_InterlockedDecrement(&action->refCount))
             delete action;
     }
-    T* ptr;
+    T* pPtr;
 };
 
 class BSPathingNode {
@@ -552,7 +552,7 @@ BSContainer::ForEachResult SkipJumpNode::operator()(const BSPathingNode& arNode,
     } else {
         BSTSmartPointer<MovementMessage> spactionAtNode;
         skipJump = arNode.GetActionAtNode(spactionAtNode) &&
-                   spactionAtNode.ptr->GetType() == MovementMessageJump::GetClassType();
+                   spactionAtNode.pPtr->GetType() == MovementMessageJump::GetClassType();
     }
     return result;
 }
@@ -563,7 +563,7 @@ BSContainer::ForEachResult SkipJumpNode::operator()(const BSPathingNode& arNode,
 namespace ns_init_autoRegisterMovementPathManagerAgentAvoidBox {
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     BSFixedString(const char* str);
 };
 
@@ -593,7 +593,7 @@ void BSTScatterTableBase_Rehash_MovementAgent(BSTScatterTable* table);
 
 static inline uint32_t HashFixedString(const BSFixedString& str) {
     uint32_t crc;
-    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.data), 0);
+    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.pData), 0);
     return crc;
 }
 

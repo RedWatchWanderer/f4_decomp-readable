@@ -67,13 +67,13 @@ hclUpdateSomeVertexFramesOperator::hclUpdateSomeVertexFramesOperator()
 namespace ns_hkArray_dtor_hclUpdateSomeVertexFramesOperator {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclUpdateSomeVertexFramesOperator_Triangle {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_dtor_hclUpdateSomeVertexFramesOperator(hkArray48* self) {
+void hkArray_dtor_hclUpdateSomeVertexFramesOperator(hkArray_hclUpdateSomeVertexFramesOperator_Triangle* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -92,8 +92,8 @@ extern const unsigned char hclOperator_vftable[];
 extern const unsigned char hkBaseObject_vftable[];
 struct hkMemoryAllocator{virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void bufFree(void*,unsigned);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 struct Triple{unsigned short a,b,c;};template<class T>struct Array{T* data;int count;unsigned capacity;void Clear(hkMemoryAllocator& allocator){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)allocator.bufFree(data,(cap&0x3fffffffu)*sizeof(T));data=0;capacity=0x80000000u;}};
-struct Member{void* value;void hkStringPtr_dtor();};struct hclUpdateSomeVertexFramesOperator{const void* vptr;void* field8;Member member;void* field18;Array<Triple> array20;Array<unsigned short> array30,array40,array50;Array<unsigned char> array60;Array<unsigned short> array70;Array<unsigned> array80,array90,arraya0;void hclUpdateSomeVertexFramesOperator_dtor();};
-void hclUpdateSomeVertexFramesOperator::hclUpdateSomeVertexFramesOperator_dtor(){vptr=hclUpdateSomeVertexFramesOperator_vftable;arraya0.Clear(hkContainerHeapAllocator_s_alloc);array90.Clear(hkContainerHeapAllocator_s_alloc);array80.Clear(hkContainerHeapAllocator_s_alloc);array70.Clear(hkContainerHeapAllocator_s_alloc);array60.Clear(hkContainerHeapAllocator_s_alloc);array50.Clear(hkContainerHeapAllocator_s_alloc);array40.Clear(hkContainerHeapAllocator_s_alloc);array30.Clear(hkContainerHeapAllocator_s_alloc);array20.Clear(hkContainerHeapAllocator_s_alloc);vptr=hclOperator_vftable;member.hkStringPtr_dtor();vptr=hkBaseObject_vftable;}
+struct Member{void* m_stringAndFlag;void hkStringPtr_dtor();};struct hclUpdateSomeVertexFramesOperator{const void* vptr;void* field8;Member m_name;void* field18;Array<Triple> m_involvedTriangles;Array<unsigned short> m_involvedVertices,m_selectionVertexToInvolvedVertex,m_involvedVertexToNormalID;Array<unsigned char> m_triangleFlips;Array<unsigned short> m_referenceVertices;Array<unsigned> m_tangentEdgeCosAngle,m_tangentEdgeSinAngle,m_biTangentFlip;void hclUpdateSomeVertexFramesOperator_dtor();};
+void hclUpdateSomeVertexFramesOperator::hclUpdateSomeVertexFramesOperator_dtor(){vptr=hclUpdateSomeVertexFramesOperator_vftable;m_biTangentFlip.Clear(hkContainerHeapAllocator_s_alloc);m_tangentEdgeSinAngle.Clear(hkContainerHeapAllocator_s_alloc);m_tangentEdgeCosAngle.Clear(hkContainerHeapAllocator_s_alloc);m_referenceVertices.Clear(hkContainerHeapAllocator_s_alloc);m_triangleFlips.Clear(hkContainerHeapAllocator_s_alloc);m_involvedVertexToNormalID.Clear(hkContainerHeapAllocator_s_alloc);m_selectionVertexToInvolvedVertex.Clear(hkContainerHeapAllocator_s_alloc);m_involvedVertices.Clear(hkContainerHeapAllocator_s_alloc);m_involvedTriangles.Clear(hkContainerHeapAllocator_s_alloc);vptr=hclOperator_vftable;m_name.hkStringPtr_dtor();vptr=hkBaseObject_vftable;}
 }   // namespace ns_hclUpdateSomeVertexFramesOperator_dtor
 
 // @f4 0x141e04930  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateSomeVertexFramesOperator.h:29
@@ -166,13 +166,13 @@ void hkArrayBase<hclUpdateSomeVertexFramesOperator::Triangle>::_clearAndDealloca
 namespace ns_hkArray_clearAndDeallocate_hclUpdateSomeVertexFramesOperator {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclUpdateSomeVertexFramesOperator_Triangle {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclUpdateSomeVertexFramesOperator(hkArray48* self) {
+void hkArray_clearAndDeallocate_hclUpdateSomeVertexFramesOperator(hkArray_hclUpdateSomeVertexFramesOperator_Triangle* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;

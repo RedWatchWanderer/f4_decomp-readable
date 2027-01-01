@@ -27,7 +27,7 @@ public:
         hkUint8 stabilizationMotorAndFriction[128];
         hkpTwistLimitConstraintAtom m_twistLimit;
         hkpConeLimitConstraintAtom m_coneLimit, m_planesLimit;
-        hkUint8 ballSocket[16];
+        hkUint8 m_ballSocket[16];
     } m_atoms;
 };
 class hkpLimitedHingeConstraintData : public hkpConstraintData {

@@ -86,7 +86,7 @@ public:
     char pad_0110[0x270 - 0x110];
 };
 
-class NiMatrix3 { public: NiMatrix3(const NiMatrix3& m) { _mm_store_ps(entry[0], _mm_load_ps(m.entry[0])); _mm_store_ps(entry[1], _mm_load_ps(m.entry[1])); _mm_store_ps(entry[2], _mm_load_ps(m.entry[2])); } __declspec(align(16)) float entry[3][4]; };
+class NiMatrix3 { public: NiMatrix3(const NiMatrix3& m) { _mm_store_ps(m_pEntry[0], _mm_load_ps(m.m_pEntry[0])); _mm_store_ps(m_pEntry[1], _mm_load_ps(m.m_pEntry[1])); _mm_store_ps(m_pEntry[2], _mm_load_ps(m.m_pEntry[2])); } __declspec(align(16)) float m_pEntry[3][4]; };
 class bhkNPCollisionObject;
 template<class T> class NiPointer { public: NiPointer() {} NiPointer& operator=(T* p) { m_pObject = p; return *this; } T* m_pObject; };
 enum ImpactResult { IR_NONE = 0 };
@@ -146,14 +146,14 @@ struct bhkNPCollisionObject
 {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long refCount;             // 0x08
+    volatile long m_uiRefCount;             // 0x08
 };
 
-struct Settings
+struct BGSProjectile
 {
     char pad00[0xc0];
-    uint32_t flags;                     // 0xc0
-    bool IsBit8() const { return (flags >> 8) & 1; }
+    uint32_t Data_iFlags;                     // 0xc0
+    bool IsBit8() const { return (Data_iFlags >> 8) & 1; }
 };
 
 struct NiNode
@@ -222,42 +222,42 @@ struct NiNode
     virtual void DetachChild(void* item);    // 0x1e8
 };
 
-struct Item
+struct NiAVObject
 {
     char pad00[0x28];
-    NiNode* owner;             // 0x28
+    NiNode* m_pkParent;             // 0x28
 };
 
 class MissileProjectile;
 extern const char FixedStrings_strPinnedLimb[];
-Settings* Projectile_GetProjectileBase(Projectile_dtor_* self) throw();
+BGSProjectile* Projectile_GetProjectileBase(Projectile_dtor_* self) throw();
 void* TESObjectREFR_Get3D(Projectile_dtor_* self) throw();
-Item* BSUtilities_GetObjectByName(void* owner, const char* name, bool a, bool b) throw();
+NiAVObject* BSUtilities_GetObjectByName(void* owner, const char* name, bool a, bool b) throw();
 void TESObjectREFR_Predestroy(Projectile_dtor_* self) throw();
 
 class MissileProjectile : public Projectile_dtor_
 {
 public:
     virtual ~MissileProjectile() throw();
-    bhkNPCollisionObject* held;            // 0x2b0
+    bhkNPCollisionObject* spModelCollision;            // 0x2b0
 };
 
 MissileProjectile::~MissileProjectile() throw()
 {
-    Settings* settings = Projectile_GetProjectileBase(this);
+    BGSProjectile* settings = Projectile_GetProjectileBase(this);
     if (settings->IsBit8())
     {
         if (TESObjectREFR_Get3D(this))
         {
             bool one = true;
-            Item* item = BSUtilities_GetObjectByName(TESObjectREFR_Get3D(this), FixedStrings_strPinnedLimb, one, one);
+            NiAVObject* item = BSUtilities_GetObjectByName(TESObjectREFR_Get3D(this), FixedStrings_strPinnedLimb, one, one);
             if (item)
-                item->owner->DetachChild(item);
+                item->m_pkParent->DetachChild(item);
         }
     }
     TESObjectREFR_Predestroy(this);
-    bhkNPCollisionObject* p = held;
-    if (p && _InterlockedDecrement(&p->refCount) == 0)
+    bhkNPCollisionObject* p = spModelCollision;
+    if (p && _InterlockedDecrement(&p->m_uiRefCount) == 0)
         p->DeleteThis();
 }
 }   // namespace ns_MissileProjectile_dtor
@@ -668,7 +668,7 @@ struct MissileProjectile
     float DismemberedLimbOffset_y;
     float DismemberedLimbOffset_z;
     uint8_t pad2ac[0xc];
-    unsigned char m2b8;
+    unsigned char eImpactResult[0x4];
 };
 
 struct BGSSaveFormBuffer
@@ -709,7 +709,7 @@ void MissileProjectile_SaveGame(MissileProjectile* apArg1, BGSSaveFormBuffer* ap
     (&dst->m4)[0] = y;
     (&dst->m8)[0] = z;
     (&apSaveGameBuffer->iBufferPosition)[0] = newSize;
-    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &apArg1->m2b8, 4, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, apArg1->eImpactResult, 4, 4, 0);
 }
 }   // namespace ns_MissileProjectile_SaveGame
 
@@ -988,19 +988,19 @@ void MissileProjectile_Revert(MissileProjectile* self, uint8_t* apLoadGameBuffer
 namespace ns_MissileProjectile_ShouldReorient {
 class MissileProjectile;
 // The object reached through the projectile's slot at +0xe0.  src: reasoned name
-struct Node
+struct BGSProjectile
 {
     uint8_t  pad000[0xc0];
-    uint32_t fieldc0;   // +0xc0
+    uint32_t Data_iFlags;   // +0xc0
 };
 
 // Returns the object that holds the flags.  src: reasoned name
-extern "C" Node* Projectile_GetProjectileBase(void* self);
+extern "C" BGSProjectile* Projectile_GetProjectileBase(void* self);
 
 // Tests the flag at bit 13.  src: reasoned name
 bool MissileProjectile_ShouldReorient(void* self)
 {
-    return ((Projectile_GetProjectileBase(self)->fieldc0 & 0x2000) >> 13) ? true : false;
+    return ((Projectile_GetProjectileBase(self)->Data_iFlags & 0x2000) >> 13) ? true : false;
 }
 }   // namespace ns_MissileProjectile_ShouldReorient
 
@@ -1010,7 +1010,7 @@ class BGSProjectile
 {
 public:
     uint64_t unk00[24];
-    uint32_t flags; // 0xc0
+    uint32_t Data_iFlags; // 0xc0
 };
 
 
@@ -1038,7 +1038,7 @@ struct NiPointerHolder
 struct ImpactData
 {
     uint8_t unk00[0x20];
-    uint32_t collideeHandle; // 0x20
+    uint32_t hCollidee; // 0x20
 };
 
 struct GlobalState
@@ -1082,12 +1082,12 @@ protected:
 void MissileProjectile::Initialize3D()
 {
     BGSProjectile* base = GetProjectileBase();
-    if ((static_cast<uint8_t>(base->flags >> 8) & 1) != 0 && impactsSize != 0)
+    if ((static_cast<uint8_t>(base->Data_iFlags >> 8) & 1) != 0 && impactsSize != 0)
     {
         if (eImpactResult == IR_IMPALE || eImpactResult == IR_STICK)
         {
             TESObjectREFR* spcollidee = 0;
-            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(impactsData->collideeHandle, spcollidee);
+            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(impactsData->hCollidee, spcollidee);
             NiPointerHolder<TESObjectREFR> collidee = { spcollidee };
             if (collidee.ptr)
             {
@@ -1204,7 +1204,7 @@ struct Record
 {
     int32_t MissileProjectile_lambda_818033a2_operator_call(bhkNPCollisionObject* stream);
 
-    uint32_t id; // 0x00
+    uint32_t targetGroup; // 0x00
 };
 
 // Writes the id in the high half and the stream version in the low half.
@@ -1212,7 +1212,7 @@ int32_t Record::MissileProjectile_lambda_818033a2_operator_call(bhkNPCollisionOb
 {
     uint32_t filter;
     bhkNPCollisionObject_GetCollisionFilterInfo(apColObj, reinterpret_cast<uint16_t*>(&filter));
-    filter = (uint16_t)filter | (id << 16);
+    filter = (uint16_t)filter | (targetGroup << 16);
     apColObj->SetCollisionFilterInfo(filter);
     return BSVisit::Continue;
 }
@@ -1247,7 +1247,7 @@ namespace ns_MissileProjectile_lambda_4e089376_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1259,11 +1259,11 @@ bool MissileProjectile_lambda_4e089376_operator_call(void* context, Entry** aHan
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

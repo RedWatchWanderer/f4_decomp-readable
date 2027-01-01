@@ -43,7 +43,7 @@ public:
 namespace Umbra {
 class Allocator;
 class __declspec(align(16)) TomeCollection {
-    unsigned char state[0x80];
+    unsigned char m_mem[0x80];
 
 public:
     explicit TomeCollection(Allocator* allocator);
@@ -65,24 +65,24 @@ public:
 };
 
 class TomeCollection {
-    unsigned collectionFlags;
-    Umbra::TomeCollection* collection;
-    TomeArray tomes;
-    unsigned growBy;
+    unsigned uiRefCount;
+    Umbra::TomeCollection* pUmbraTomeCollection;
+    TomeArray CellVisibilityDataA;
+    unsigned eBuildResult;
 
 public:
     TomeCollection();
 };
 
 // src: PC_PDB_2019 0x1427ad260
-TomeCollection::TomeCollection() : collectionFlags(0)
+TomeCollection::TomeCollection() : uiRefCount(0)
 {
-    growBy = 10;
+    eBuildResult = 10;
     MemoryContext memoryContext(0x27);
     void* storage = MemoryManager::GetSingleton().Allocate(sizeof(Umbra::TomeCollection),
                                                           __alignof(Umbra::TomeCollection), true);
-    collection = storage ? new (storage) Umbra::TomeCollection(nullptr) : nullptr;
-    collection->init(nullptr);
+    pUmbraTomeCollection = storage ? new (storage) Umbra::TomeCollection(nullptr) : nullptr;
+    pUmbraTomeCollection->init(nullptr);
 }
 }
 }   // namespace ns_BSPrecomputedVisibility_TomeCollection_ctor
@@ -122,12 +122,12 @@ public:
 
 class BSScrapArrayAllocator {
 public:
-    BSScrapArrayAllocator() : pScrapHeap(nullptr), data(nullptr), capacity(0) {}
+    BSScrapArrayAllocator() : pScrapHeap(nullptr), pBuffer(nullptr), uiAllocSize(0) {}
     void Deallocate();
 
     ScrapHeap* pScrapHeap;
-    void* data;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 struct ScrapAllocatorFunctorBase {
@@ -154,7 +154,7 @@ class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBasePart {
 public:
     ~BSScrapArray()
     {
-        if (this->data) {
+        if (this->pBuffer) {
             BSScrapArrayAllocator::Deallocate();
             size = 0;
         }
@@ -165,7 +165,7 @@ public:
         uint32_t uiIndex = (uint32_t)-1;
         uint32_t i = 0;
         if (i < size) {
-            const T* pData = static_cast<const T*>(this->data);
+            const T* pData = static_cast<const T*>(this->pBuffer);
             for (; i < size && uiIndex == (uint32_t)-1; ++i, ++pData) {
                 if (*pData == aItem)
                     uiIndex = i;
@@ -176,9 +176,9 @@ public:
 
     void push_back(T aItem)
     {
-        uint32_t index = AddUninitialized(ScrapAllocatorFunctor(this), this->capacity, sizeof(T));
+        uint32_t index = AddUninitialized(ScrapAllocatorFunctor(this), this->uiAllocSize, sizeof(T));
         if (index != (uint32_t)-1)
-            new (&static_cast<T*>(this->data)[index]) T(aItem);
+            new (&static_cast<T*>(this->pBuffer)[index]) T(aItem);
     }
 };
 
@@ -278,7 +278,7 @@ bool TomeCollection::Build(BSTSmartPointer<TomeCollection, BSTSmartPointerIntrus
         if (tomesA.Find(pTome) == (uint32_t)-1)
             tomesA.push_back(pTome);
     }
-    eBuildResult = pUmbraTomeCollection->build((const Umbra::Tome**)tomesA.data, tomesA.size, 0,
+    eBuildResult = pUmbraTomeCollection->build((const Umbra::Tome**)tomesA.pBuffer, tomesA.size, 0,
                                                        aspPreviousTomeCollection.get() ? aspPreviousTomeCollection->pUmbraTomeCollection : 0);
     return eBuildResult == 0;
 }
@@ -317,16 +317,16 @@ public:
     const char* data;
 };
 
-class QueryJob_BSPrecomputedVisibility_BackgroundQuery_ctor
+class BSPrecomputedVisibility_BackgroundQuery
 {
 public:
-    QueryJob_BSPrecomputedVisibility_BackgroundQuery_ctor();
-    ~QueryJob_BSPrecomputedVisibility_BackgroundQuery_ctor();
+    BSPrecomputedVisibility_BackgroundQuery();
+    ~BSPrecomputedVisibility_BackgroundQuery();
     static void* operator new[](size_t size) { return HeapAllocate(size); }
 
     uint64_t data[0x19210 / 8];
-    uint32_t unk19210;
-    uint32_t id;                 // +0x19214
+    uint32_t LastError;
+    uint32_t JobIndex;                 // +0x19214
     uint8_t  pad[8];
 };
 
@@ -344,19 +344,19 @@ public:
     uint8_t data[0x20];
 };
 
-class ShadowJob
+class BSPrecomputedVisibility_BackgroundShadowQuery
 {
 public:
-    ShadowJob() : unk19000(0), unk19028(0), unk19030(0), id(-1) {}
-    ~ShadowJob();
+    BSPrecomputedVisibility_BackgroundShadowQuery() : pShadowCuller(0), pStaticCasterBuffer(0), ObjectCount(0), JobIndex(-1) {}
+    ~BSPrecomputedVisibility_BackgroundShadowQuery();
     static void* operator new[](size_t size) { return HeapAllocate(size); }
 
-    ShadowPart_Umbra_QueryExt_ctor part;
-    uint64_t                 unk19000;
-    ShadowList_Umbra_IndexList_ctor list;
-    uint64_t                 unk19028;
-    uint32_t                 unk19030;
-    int32_t                  id;     // +0x19034
+    ShadowPart_Umbra_QueryExt_ctor QueryObject;
+    uint64_t                 pShadowCuller;
+    ShadowList_Umbra_IndexList_ctor StaticCasters;
+    uint64_t                 pStaticCasterBuffer;
+    uint32_t                 ObjectCount;
+    int32_t                  JobIndex;     // +0x19034
 };
 
 void  BSTArrayHeapAllocator_ctor(void* alloc);
@@ -367,7 +367,7 @@ public:
     BSThread_BSJobs_JobList_ctor(const BSFixedString& name, bool flag, uint32_t a, uint32_t b, uint32_t c, bool d, HANDLE* wake, bool e);
     static void* operator new(size_t size) { return HeapAllocate(size); }
 
-    void* unk00;
+    void* pJob;
 };
 void* Umbra_ShadowCullerExt_ctor_2(void* memory);
 void* Umbra_OcclusionBuffer_ctor_2(void* memory);
@@ -422,42 +422,42 @@ public:
     MultiCellVisibilityData();
 
     uint64_t            unk00;
-    CriticalSectionLock lock;           // 08
+    CriticalSectionLock kUpdateAllLock;           // 08
     UpdateLocks         updateLocks;       // 30
     ThreadSlot          query;          // 40
     ThreadSlot          shadow;         // 50
-    uint64_t            unk60;
-    uint32_t            unk68;
+    uint64_t            DuplicateMask_pBuffer;
+    uint32_t            DuplicateMask_CurrentBufferSize;
     HeapArray           array70;        // 70
     uint64_t            unk88;
     uint32_t            unk90;
-    uint32_t            unk94;
-    uint32_t            unk98;
-    uint32_t            unk9c;
-    void*               unka0;
+    uint32_t            DynamicObjectsA_uiSize;
+    uint32_t            DynamicObjectsA_uiFree;
+    uint32_t            DynamicObjectsA_uiLastFree;
+    void*               DynamicObjectsA_pTerminator;
     uint64_t            unka8;
-    uint64_t            unkb0;
+    uint64_t            DynamicObjectsA_pTable;
     HeapArray           arrayb8;        // b8
-    uint64_t            unkd0;
-    uint64_t            unkd8;
-    uint64_t            unke0;
-    uint64_t            unke8;
-    void*               bufferA;        // f0
-    void*               bufferB;        // f8
-    uint32_t            unk100;
-    bool                unk104;
-    bool                unk105;
-    QueryJob_BSPrecomputedVisibility_BackgroundQuery_ctor* queryJobs;  // 108
-    ShadowJob*          shadowJobs;     // 110
-    void*               bufferC;        // 118
+    uint64_t            spTomeCollectionBuildTask;
+    uint64_t            pSingleCellUmbraTome;
+    uint64_t            spUmbraTomeCollection;
+    uint64_t            spPendingUmbraTomeCollection;
+    void*               pShadowCuller;        // f0
+    void*               pRainCuller;        // f8
+    uint32_t            CurrentQueryMode;
+    bool                bIsPaused;
+    bool                bNeedsBuild;
+    BSPrecomputedVisibility_BackgroundQuery* pBackgroundQueriesA;  // 108
+    BSPrecomputedVisibility_BackgroundShadowQuery*          pBackgroundShadowQueriesA;     // 110
+    void*               pUmbraOcclusionBuffer;        // 118
 };
 
 }  // namespace BSPrecomputedVisibility
 
 // src: PC_PDB_2019 0x1427ad730
 BSPrecomputedVisibility::MultiCellVisibilityData::MultiCellVisibilityData()
-    : unk60(0), unk68(0), unk94(0), unk98(0), unk9c(0), unka0(BSTScatterTableKernel_deadbeef_NiAVObject_BSTSetKeyValuePolicy), unkb0(0),
-      unkd0(0), unkd8(0), unke0(0), unke8(0), unk100(0), unk104(false), unk105(false)
+    : DuplicateMask_pBuffer(0), DuplicateMask_CurrentBufferSize(0), DynamicObjectsA_uiSize(0), DynamicObjectsA_uiFree(0), DynamicObjectsA_uiLastFree(0), DynamicObjectsA_pTerminator(BSTScatterTableKernel_deadbeef_NiAVObject_BSTSetKeyValuePolicy), DynamicObjectsA_pTable(0),
+      spTomeCollectionBuildTask(0), pSingleCellUmbraTome(0), spUmbraTomeCollection(0), spPendingUmbraTomeCollection(0), CurrentQueryMode(0), bIsPaused(false), bNeedsBuild(false)
 {
     query.thread = new BSThread_BSJobs_JobList_ctor(BSFixedString("VisibilityQuery"), true, 4, 1, 0, false, &query.wake, false);
     {
@@ -465,24 +465,24 @@ BSPrecomputedVisibility::MultiCellVisibilityData::MultiCellVisibilityData()
     }
 
     void* memory = HeapAllocate(0xd000);
-    bufferA = memory ? Umbra_ShadowCullerExt_ctor_2(memory) : 0;
+    pShadowCuller = memory ? Umbra_ShadowCullerExt_ctor_2(memory) : 0;
     memory = HeapAllocate(0xd000);
-    bufferB = memory ? Umbra_ShadowCullerExt_ctor_2(memory) : 0;
+    pRainCuller = memory ? Umbra_ShadowCullerExt_ctor_2(memory) : 0;
 
-    queryJobs = new QueryJob_BSPrecomputedVisibility_BackgroundQuery_ctor[4];
-    queryJobs[0].id = 0;
-    queryJobs[1].id = 1;
-    queryJobs[2].id = 2;
-    queryJobs[3].id = 3;
+    pBackgroundQueriesA = new BSPrecomputedVisibility_BackgroundQuery[4];
+    pBackgroundQueriesA[0].JobIndex = 0;
+    pBackgroundQueriesA[1].JobIndex = 1;
+    pBackgroundQueriesA[2].JobIndex = 2;
+    pBackgroundQueriesA[3].JobIndex = 3;
 
     memory = HeapAllocate(0x10800);
-    bufferC = memory ? Umbra_OcclusionBuffer_ctor_2(memory) : 0;
+    pUmbraOcclusionBuffer = memory ? Umbra_OcclusionBuffer_ctor_2(memory) : 0;
 
-    shadowJobs = new ShadowJob[5];
-    shadowJobs[0].id = 0;
-    shadowJobs[1].id = 1;
-    shadowJobs[2].id = 2;
-    shadowJobs[3].id = 3;
-    shadowJobs[4].id = 4;
+    pBackgroundShadowQueriesA = new BSPrecomputedVisibility_BackgroundShadowQuery[5];
+    pBackgroundShadowQueriesA[0].JobIndex = 0;
+    pBackgroundShadowQueriesA[1].JobIndex = 1;
+    pBackgroundShadowQueriesA[2].JobIndex = 2;
+    pBackgroundShadowQueriesA[3].JobIndex = 3;
+    pBackgroundShadowQueriesA[4].JobIndex = 4;
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_ctor

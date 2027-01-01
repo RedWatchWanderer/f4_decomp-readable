@@ -18,15 +18,15 @@ public:
 };
 
 struct BSDirectoryMonitor {
-    BSThread* object;  // 00
+    BSThread* pThread;  // 00
 
     void BSDirectoryMonitor_dtor();
 };
 
 void BSDirectoryMonitor::BSDirectoryMonitor_dtor()
 {
-    delete object;
-    object = 0;
+    delete pThread;
+    pThread = 0;
 }
 }   // namespace ns_BSDirectoryMonitor_dtor
 
@@ -143,20 +143,20 @@ extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
 struct BSDirectoryMonitorThread {
     void* vtable;
     uint8_t unk08[0x48];
-    void* handle50;
-    void* handle58;
+    void* SuspendSema;
+    void* SuspendedSema;
     uint64_t pReceiver;
     uint8_t unk68[0x8];
-    uint8_t flag70;
+    uint8_t bExit;
 };
 
 extern "C" void BSDirectoryMonitorThread_dtor(BSDirectoryMonitorThread* self)
 {
-    self->flag70 = 1;
+    self->bExit = 1;
     self->vtable = &BSDirectoryMonitorThread_vftable;
     self->pReceiver = 0;
-    CloseHandle(self->handle58);
-    CloseHandle(self->handle50);
+    CloseHandle(self->SuspendedSema);
+    CloseHandle(self->SuspendSema);
     BSThread_dtor(self);
 }
 }   // namespace ns_BSDirectoryMonitorThread_dtor
@@ -225,8 +225,8 @@ bool BSDirectoryMonitorThread_Init(void* thread)
 // @f4 0x1428e0520  bsshader/BSDirectoryMonitor.cpp:152
 struct BSDirectoryMonitorThread {
     char pad00[0x50];
-    HANDLE done;     // 50
-    HANDLE start;    // 58
+    HANDLE SuspendSema;     // 50
+    HANDLE SuspendedSema;    // 58
     char pad60[0x11];
     bool bSuspended;    // 71
     void Suspend();
@@ -236,8 +236,8 @@ struct BSDirectoryMonitorThread {
 void BSDirectoryMonitorThread::Suspend()
 {
     bSuspended = true;
-    ReleaseSemaphore(start, 1, 0);
-    WaitForSingleObject(done, INFINITE);
+    ReleaseSemaphore(SuspendedSema, 1, 0);
+    WaitForSingleObject(SuspendSema, INFINITE);
     bSuspended = false;
 }
 

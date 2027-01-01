@@ -128,10 +128,10 @@ public:
     enum STATE { STATE_NONE = 0, STATE_READY = 2 };
 
     struct ObjectPtr {
-        ObjectPtr() : pObject(0), uiType(0) {}
+        ObjectPtr() : pThread(0), uiStackIndex(0) {}
 
-        void* pObject;
-        uint32_t uiType;
+        void* pThread;
+        uint32_t uiStackIndex;
     };
 
     CombatBehaviorThread(CombatBehaviorController* apController, CombatBehaviorThread* apParentThread);
@@ -203,7 +203,7 @@ public:
 
 class CombatBehaviorStack {
 public:
-    void* data;
+    void* pBuffer;
     uint8_t rest[8];
 };
 
@@ -274,7 +274,7 @@ CombatBehaviorThread::~CombatBehaviorThread()
     }
     BSTArrayBase_dtor(&frames.base);
 
-    void* stack = Stack.data;
+    void* stack = Stack.pBuffer;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManagerInit::Init(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Deallocate(stack, false);
@@ -396,12 +396,12 @@ public:
         // src: reasoned name (the thread whose stack holds the object)
         CombatBehaviorThread* pThread;      // 00
         // src: reasoned name (the stack frame of the object)
-        uint32_t uiFrame;                   // 08
+        uint32_t uiStackIndex;                   // 08
 
         // src: reasoned name (the node that owns the object)
-        const CombatBehaviorTreeNode* GetNode() const { return pThread->StackFrameArray[uiFrame].first; }
+        const CombatBehaviorTreeNode* GetNode() const { return pThread->StackFrameArray[uiStackIndex].first; }
         // src: reasoned name (the object's memory on the thread's stack)
-        void* GetObject() const { return pThread->Stack.pBuffer + pThread->StackFrameArray[uiFrame].second; }
+        void* GetObject() const { return pThread->Stack.pBuffer + pThread->StackFrameArray[uiStackIndex].second; }
     };
 
     bool StartUpdate();
@@ -740,22 +740,22 @@ void CombatBehaviorThread::Ascend(unsigned __int64 apNode)
 // @f4 0x1410c7c40  game/ai/combat/CombatBehaviorThread.cpp:154
 struct CombatBehaviorThread_Descend_uint_Struct {
     uint8_t unk00[0x138];
-    void* unk138;
-    void* unk140;
-    uint32_t unk148;
-    uint32_t unk14c;
+    void* pCurrentNode;
+    void* pPreviousNode;
+    uint32_t eStatus;
+    uint32_t eState;
 };
 
 extern "C" void CombatBehaviorThread_Descend_uint(CombatBehaviorThread_Descend_uint_Struct* self, uint32_t auiIndex)
 {
-    void* p = self->unk138;
+    void* p = self->pCurrentNode;
 
     if (p != nullptr)
     {
-        self->unk140 = p;
+        self->pPreviousNode = p;
         void** array = *reinterpret_cast<void***>(reinterpret_cast<uintptr_t>(p) + 0x18);
-        self->unk138 = array[auiIndex];
-        self->unk14c = 2;
+        self->pCurrentNode = array[auiIndex];
+        self->eState = 2;
     }
 }
 
@@ -785,30 +785,30 @@ void CombatBehaviorThread::Descend(unsigned __int64 apNode)
 // @f4 0x1410c7cb0  game/ai/combat/CombatBehaviorThread.cpp:174
 struct CombatBehaviorThread_Restart_Struct {
     uint8_t unk000[0x138];
-    void* unk138;
-    void* unk140;
+    void* pCurrentNode;
+    void* pPreviousNode;
     uint8_t unk148[0x4];
-    uint32_t unk14c;
+    uint32_t eState;
 };
 
 extern "C" void CombatBehaviorThread_Restart(CombatBehaviorThread_Restart_Struct* self)
 {
-    void* p = self->unk138;
+    void* p = self->pCurrentNode;
     if (p != nullptr) {
-        self->unk140 = p;
+        self->pPreviousNode = p;
         void* next = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x10);
-        self->unk14c = 0;
-        self->unk138 = next;
+        self->eState = 0;
+        self->pCurrentNode = next;
     }
-    self->unk14c = 3;
+    self->eState = 3;
 }
 
 // @f4 0x1410c7cf0  game/ai/combat/CombatBehaviorThread.cpp:182
 struct TargetStruct
 {
     uint8_t unk00[0x138];
-    void* unk138;
-    uint64_t unk140;
+    void* pCurrentNode;
+    uint64_t pPreviousNode;
 };
 
 struct CompareStruct
@@ -819,10 +819,10 @@ struct CompareStruct
 
 extern "C" bool CombatBehaviorThread_GetInitialUpdate(TargetStruct* self)
 {
-    CompareStruct* comp = (CompareStruct*)self->unk138;
+    CompareStruct* comp = (CompareStruct*)self->pCurrentNode;
     if (comp != nullptr)
     {
-        if (comp->unk10 == self->unk140)
+        if (comp->unk10 == self->pPreviousNode)
         {
             return true;
         }
@@ -1078,13 +1078,13 @@ void CombatBehaviorThread_Abort(layout::CombatBehaviorThread* self)
 // @f4 0x1410c7ec0  game/ai/combat/CombatBehaviorThread.cpp:247
 namespace ns_CombatBehaviorThread_Suspend {
 struct CombatBehaviorThread {
-    char pad[0x150]; unsigned int flags; char pad2[0x14];
-    unsigned int childFlags; char pad3[4]; union { CombatBehaviorThread** heap; CombatBehaviorThread* local[4]; }; unsigned int childCount;
+    char pad[0x150]; unsigned int Flags; char pad2[0x14];
+    unsigned int childFlags; char pad3[4]; union { CombatBehaviorThread** heap; CombatBehaviorThread* local[4]; }; unsigned int ChildThreadArray_iSize;
     void CombatBehaviorThread_Suspend();
 };
 void CombatBehaviorThread::CombatBehaviorThread_Suspend() {
-    flags |= 2;
-    for (unsigned int i = 0; i < childCount; ++i) {
+    Flags |= 2;
+    for (unsigned int i = 0; i < ChildThreadArray_iSize; ++i) {
         CombatBehaviorThread** d = (childFlags & 0x80000000) ? local : heap;
         d[i]->CombatBehaviorThread_Suspend();
     }
@@ -1231,14 +1231,14 @@ void CombatBehaviorThread::Unsuspend()
 // The object carries a small tri-state counter at offset 0x148; values above 1 are terminal.
 struct FlagOwner {
     char padding[0x148];
-    uint32_t state;
+    uint32_t eStatus;
 };
 
 // CombatBehaviorThread_SetFailed: while the state counter is still 0 or 1, replace it with the boolean argument.
 // src: reasoned name from the two-state guard on the field at 0x148
 void CombatBehaviorThread_SetFailed(FlagOwner* owner, bool abFailed) {
-    if (owner->state <= 1) {
-        owner->state = abFailed ? 1u : 0u;
+    if (owner->eStatus <= 1) {
+        owner->eStatus = abFailed ? 1u : 0u;
     }
 }
 
@@ -1390,17 +1390,17 @@ protected:
     void SetAborted();
 
     char pad000[0x148];
-    THREAD_STATE state;  // 148
+    THREAD_STATE eStatus;  // 148
     char pad14C[0x168 - 0x14C];
-    BSTSmallArray<CombatBehaviorThread*, 4> childThreads;  // 168
+    BSTSmallArray<CombatBehaviorThread*, 4> ChildThreadArray;  // 168
 };
 
 // src: PC_PDB_2019 0x1410c8190
 void CombatBehaviorThread::SetAborted()
 {
-    state = THREAD_STATE_ABORTED;
-    for (uint32_t i = 0; i < childThreads.size; ++i) {
-        childThreads[i]->SetAborted();
+    eStatus = THREAD_STATE_ABORTED;
+    for (uint32_t i = 0; i < ChildThreadArray.size; ++i) {
+        ChildThreadArray[i]->SetAborted();
     }
 }
 }   // namespace ns_CombatBehaviorThread_SetAborted
@@ -1490,7 +1490,7 @@ public:
         T* m_heap;
         uint8_t m_local[N * sizeof(T)];
     };                          // 08
-    uint32_t size;              // 08 + N * sizeof(T)
+    uint32_t iSize;              // 08 + N * sizeof(T)
 };
 
 // src: symbol map (BSTTuple<T1, T2>)
@@ -1564,8 +1564,8 @@ void CombatBehaviorThread::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
     CombatBehaviorController_pCurrentThread = this;
     const uint32_t savedPosition = uiStackPosition;
     const CombatBehaviorTreeNode* savedNode = pCurrentNode;
-    apSaveGameBuffer->SaveVariableSizedValue(StackFrameArray.size);
-    for (uint32_t i = 0; i < StackFrameArray.size; ++i) {
+    apSaveGameBuffer->SaveVariableSizedValue(StackFrameArray.iSize);
+    for (uint32_t i = 0; i < StackFrameArray.iSize; ++i) {
         pCurrentNode = StackFrameArray[i].first;
         apSaveGameBuffer->SaveString(pCurrentNode->Name.QString(), 0);
         uiStackPosition = StackFrameArray[i].second;
@@ -1589,7 +1589,7 @@ public:
     void BSFixedString_dtor();       // destructor
     const char* QString() const;
 
-    const char* m_data;
+    const char* pData;
 };
 
 // src: PC_PDB_2019 (BGSLoadGameBuffer)
@@ -1973,14 +1973,14 @@ uint32_t Find_CombatBehaviorThread_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_
 
 // @f4 0x1410c8ae0  bscore/bstarrayalg.h:220
 namespace ns_Find_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_BSTArray {
-struct SmallArray {
-    unsigned int flags; char pad[4]; union { void** heap; void* local[4]; }; unsigned int size;
+struct BSTArray_CombatBehaviorThread_ptr_BSTSmallArrayHeapAllocator_32 {
+    unsigned int flags; char pad[4]; union { void** heap; void* local[4]; }; unsigned int iSize;
     void** Data() { return (flags & 0x80000000) ? local : heap; }
     int Find_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_BSTArray(void* const& item);
 };
-int SmallArray::Find_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_BSTArray(void* const& arValue) {
+int BSTArray_CombatBehaviorThread_ptr_BSTSmallArrayHeapAllocator_32::Find_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_BSTArray(void* const& arValue) {
     int found = -1;
-    for (unsigned int i = 0; i < size && found == -1; ++i) {
+    for (unsigned int i = 0; i < iSize && found == -1; ++i) {
         void** d = (flags & 0x80000000) ? local : heap;
         if (d[i] == arValue) found = i;
     }
@@ -2115,17 +2115,17 @@ struct SmallArrayAllocator {
 
 void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
 
-struct SmallArray {
+struct BSTArray_CombatBehaviorThread_ptr_BSTSmallArrayHeapAllocator_32 {
     void BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_dtor();
 
-    SmallArrayAllocator allocator;  // 00
+    SmallArrayAllocator ExtendedBuffer;  // 00
     BSTArrayBase              base;       // 28
 };
 
-void SmallArray::BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_dtor()
+void BSTArray_CombatBehaviorThread_ptr_BSTSmallArrayHeapAllocator_32::BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_dtor()
 {
-    if (allocator.Data()) {
-        allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+    if (ExtendedBuffer.Data()) {
+        ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
         base.size = 0;
     }
     BSTArrayBase_dtor(&base);
@@ -2183,17 +2183,17 @@ struct SmallArrayAllocator {
 
 void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
 
-struct SmallArray {
+struct BSTArray {
     void BSTArray_dtor_CombatBehaviorTreeNode();
 
-    SmallArrayAllocator allocator;  // 00
+    SmallArrayAllocator ExtendedBuffer;  // 00
     BSTArrayBase              base;       // 108
 };
 
-void SmallArray::BSTArray_dtor_CombatBehaviorTreeNode()
+void BSTArray::BSTArray_dtor_CombatBehaviorTreeNode()
 {
-    if (allocator.Data()) {
-        allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+    if (ExtendedBuffer.Data()) {
+        ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
         base.size = 0;
     }
     BSTArrayBase_dtor(&base);
@@ -2202,13 +2202,13 @@ void SmallArray::BSTArray_dtor_CombatBehaviorTreeNode()
 
 // @f4 0x1410c8d90
 namespace ns_BSTSmallArray_CombatBehaviorThread_4_dtor {
-struct Member_BSTArrayBase_dtor
+struct BSTArrayBase
 {
-    uint32_t count;
+    uint32_t iSize;
 };
 
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* self) throw();
-void BSTArrayBase_dtor(Member_BSTArrayBase_dtor* self) throw();
+void BSTArrayBase_dtor(BSTArrayBase* self) throw();
 
 struct Obj
 {
@@ -2216,7 +2216,7 @@ struct Obj
     uint32_t pad;
     void* data;                 // 0x8
     char pad10[0x18];
-    Member_BSTArrayBase_dtor member;    // 0x28
+    BSTArrayBase member;    // 0x28
 
     void BSTSmallArray_CombatBehaviorThread_4_dtor();
 };
@@ -2227,7 +2227,7 @@ void Obj::BSTSmallArray_CombatBehaviorThread_4_dtor()
     if (p)
     {
         BSTSmallArrayHeapAllocatorCore_Deallocate(this);
-        member.count = 0;
+        member.iSize = 0;
     }
     BSTArrayBase_dtor(&member);
 }
@@ -2284,17 +2284,17 @@ struct SmallArrayAllocator {
 
 void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
 
-struct SmallArray {
+struct BSTSmallArray_BSTTuple_CombatBehaviorTreeNode_unsigned_int_16 {
     void BSTSmallArray_BSTTuple_CombatBehaviorTreeNode_unsigned_int_16_dtor();
 
-    SmallArrayAllocator allocator;  // 00
+    SmallArrayAllocator ExtendedBuffer;  // 00
     BSTArrayBase              base;       // 108
 };
 
-void SmallArray::BSTSmallArray_BSTTuple_CombatBehaviorTreeNode_unsigned_int_16_dtor()
+void BSTSmallArray_BSTTuple_CombatBehaviorTreeNode_unsigned_int_16::BSTSmallArray_BSTTuple_CombatBehaviorTreeNode_unsigned_int_16_dtor()
 {
-    if (allocator.Data()) {
-        allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+    if (ExtendedBuffer.Data()) {
+        ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
         base.size = 0;
     }
     BSTArrayBase_dtor(&base);
@@ -2456,18 +2456,18 @@ struct SmallArrayAllocator {
     uint64_t buffer20;  // 20
 };
 
-struct SmallArray {
+struct BSTArray_CombatBehaviorThread_ptr_BSTSmallArrayHeapAllocator_32 {
     void BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_Clear(bool a_freeMemory);
 
-    SmallArrayAllocator allocator;  // 00
+    SmallArrayAllocator ExtendedBuffer;  // 00
     BSTArrayBase              base;       // 28
 };
 
-void SmallArray::BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_Clear(bool abFreeMemory)
+void BSTArray_CombatBehaviorThread_ptr_BSTSmallArrayHeapAllocator_32::BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_Clear(bool abFreeMemory)
 {
-    if (allocator.Data()) {
+    if (ExtendedBuffer.Data()) {
         if (abFreeMemory) {
-            allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
         }
         base.size = 0;
     }
@@ -2523,18 +2523,18 @@ struct SmallArrayAllocator {
     uint64_t buffer100;  // 100
 };
 
-struct SmallArray {
+struct BSTArray {
     void BSTArray_Clear_CombatBehaviorTreeNode(bool a_freeMemory);
 
-    SmallArrayAllocator allocator;  // 00
+    SmallArrayAllocator ExtendedBuffer;  // 00
     BSTArrayBase              base;       // 108
 };
 
-void SmallArray::BSTArray_Clear_CombatBehaviorTreeNode(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_CombatBehaviorTreeNode(bool abFreeMemory)
 {
-    if (allocator.Data()) {
+    if (ExtendedBuffer.Data()) {
         if (abFreeMemory) {
-            allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
         }
         base.size = 0;
     }

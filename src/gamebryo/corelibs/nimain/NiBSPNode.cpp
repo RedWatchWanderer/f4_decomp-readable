@@ -202,7 +202,7 @@ void NiBSPNode_UpdateWorldData(void* apArg1)
 namespace ns_NiBSPNode_UpdateWorldPlane {
 // Reference: FNV nibspnode.cpp; target uses scalar float precision.
 struct NiMatrix3 {float x,y,z;NiMatrix3(){}NiMatrix3& operator=(const NiMatrix3& v){x=v.x;y=v.y;z=v.z;return *this;}NiMatrix3(float a,float b,float c):x(a),y(b),z(c){}float Dot(const NiMatrix3& b)const{return x*b.x+y*b.y+z*b.z;}};
-struct PlaneValue {NiMatrix3 normal;float constant;PlaneValue(){}PlaneValue(const NiMatrix3& n,float c):normal(n),constant(c){}};
+struct NiPlane {NiMatrix3 normal;float m_fConstant;NiPlane(){}NiPlane(const NiMatrix3& n,float c):normal(n),m_fConstant(c){}};
 struct NiTransform {NiMatrix3 a;float padA;NiMatrix3 b;float padB;NiMatrix3 c;float padC;NiMatrix3 operator*(const NiMatrix3& v)const{return NiMatrix3(a.x*v.x+b.x*v.y+c.x*v.z,a.y*v.x+b.y*v.y+c.y*v.z,a.z*v.x+b.z*v.y+c.z*v.z);}};
 struct NiBSPNode {
 unsigned int field0;
@@ -233,7 +233,7 @@ unsigned int m_kLocal_m_Translate_x;
 unsigned int m_kLocal_m_Translate_y;
 unsigned int m_kLocal_m_Translate_z;
 unsigned int m_kLocal_m_fScale;
-NiTransform m_kWorld;NiMatrix3 translation;float scale;
+NiTransform m_kWorld;NiMatrix3 translation;float m_kWorld_m_fScale;
 unsigned int m_kWorldBound_m_kCenter_x;
 unsigned int m_kWorldBound_m_kCenter_y;
 unsigned int m_kWorldBound_m_kCenter_z;
@@ -270,10 +270,10 @@ unsigned int field130;
 unsigned int field134;
 unsigned int DirtyState;
 unsigned int fMeshLODFadeAmount;
-PlaneValue model,world;
+NiPlane m_kModelPlane,m_kWorldPlane;
  void NiBSPNode_UpdateWorldPlane();
 };
-void NiBSPNode::NiBSPNode_UpdateWorldPlane(){NiMatrix3 normal=m_kWorld*model.normal;float constant=translation.Dot(normal);world=PlaneValue(normal,constant+scale*model.constant);}
+void NiBSPNode::NiBSPNode_UpdateWorldPlane(){NiMatrix3 normal=m_kWorld*m_kModelPlane.normal;float constant=translation.Dot(normal);m_kWorldPlane=NiPlane(normal,constant+m_kWorld_m_fScale*m_kModelPlane.m_fConstant);}
 }   // namespace ns_NiBSPNode_UpdateWorldPlane
 
 // @f4 0x141bd0bc0  gamebryo/corelibs/nimain/NiBSPNode.inl:18

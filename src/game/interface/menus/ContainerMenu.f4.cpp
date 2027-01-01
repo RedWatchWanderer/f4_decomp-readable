@@ -227,13 +227,13 @@ public:
     BSFixedString(const char* text);
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
-    void* data;
+    void* pData;
 };
 
 struct TutorialEvent {
-    TutorialEvent(const BSFixedString& text) : name(text), arg(0) {}
-    BSFixedString name;
-    BGSMessage* arg;
+    TutorialEvent(const BSFixedString& text) : EventName(text), pAssocMsg(0) {}
+    BSFixedString EventName;
+    BGSMessage* pAssocMsg;
 };
 
 struct Value;
@@ -290,15 +290,15 @@ struct BaseForm {
 struct Reference {
     void* vtable;
     uint8_t pCamera[0x12];
-    uint8_t formType;
+    uint8_t cFormType;
     uint8_t unk1B[5];
     NiRefObject handleCount;
     uint8_t unk30[0x20];
     TESObjectREFR keywords;
     uint8_t unk58[0x88];
-    BaseForm* base;
+    BaseForm* data_pObjectReference;
     uint8_t unkE8[0x18];
-    void* unk100;
+    void* spExtraList;
 };
 
 struct ReferencePtr {
@@ -322,18 +322,18 @@ struct UIMessage {
     uint32_t eType;
 };
 
-struct ObjectHandle {
-    uint32_t id;
+struct BSPointerHandle_TESObjectREFR {
+    uint32_t iBits;
 };
 
-inline bool operator==(const ObjectHandle& left, const ObjectHandle& right)
+inline bool operator==(const BSPointerHandle_TESObjectREFR& left, const BSPointerHandle_TESObjectREFR& right)
 {
-    return left.id == right.id;
+    return left.iBits == right.iBits;
 }
 
 struct ItemMessageData {
     uint8_t unk00[0x18];
-    ObjectHandle handle;
+    BSPointerHandle_TESObjectREFR handle;
     uint32_t unk1C;
     void* item;
 };
@@ -364,17 +364,17 @@ struct ItemSet {
 struct ContainerMenu {
     void* vtable;
     uint8_t pCamera[0x18];
-    Value menuObject;
+    Value MenuObj;
     uint8_t unk40[0x18];
-    uint32_t flags;
+    uint32_t uiMenuFlags;
     uint8_t unk5C[0x11c];
     BSGFxShaderFXTarget* pContainerList_mc__Myptr;
     uint8_t unk180[0x260];
     ItemSet playerItems;
     ItemSet containerItems;
-    uint32_t mode;
+    uint32_t eMode;
     uint8_t unk414[0x14];
-    ObjectHandle containerHandle;
+    BSPointerHandle_TESObjectREFR hContainerRef;
     uint8_t Suppressed;
     bool bMenuOpening;
     uint8_t unk42E[0xa];
@@ -441,7 +441,7 @@ void* InterfaceStrings_QContainerMenu();
 void UI_UpdateMenuMode(UI* ui, void* a, bool b);
 void NiAVObject_UpdateSelected(void* a, NiUpdateData* params);
 
-extern ObjectHandle hPlayer_2;
+extern BSPointerHandle_TESObjectREFR hPlayer_2;
 extern PlayerObject* pPlayer_2;
 extern void* strTakeAllTheThings;
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -495,7 +495,7 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
     switch (message.eType) {
     case UIMT_UPDATE:
         if (menu->ContainerIsAnimatingOpen) {
-            ReferencePtr container(Lookup(&menu->containerHandle.id));
+            ReferencePtr container(Lookup(&menu->hContainerRef.iBits));
             if (!container.ref || BGSOpenCloseForm_GetOpenState(container.ref) != BGSOpenCloseForm::OBJECT_OPENING) {
                 UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
                 UI_UpdateMenuMode(ui, InterfaceStrings_QContainerMenu(), true);
@@ -522,45 +522,45 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
         ContainerMenuBase_SetContainerRef(menu, &handle);
         ContainerMenuBase_SetContainerMenuMode(menu, data->mode);
         if (data->flag) {
-            menu->flags &= ~1u;
+            menu->uiMenuFlags &= ~1u;
             menu->ContainerIsAnimatingOpen = true;
         }
-        ReferencePtr container(Lookup(&menu->containerHandle.id));
+        ReferencePtr container(Lookup(&menu->hContainerRef.iBits));
         if (container.ref && container.ref->keywords.HasKeyword(PowerArmor_GetFurnitureKeyword(), 0))
             BSTEventSource_TutorialEvent_Notify(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->eventSource, &TutorialEvent(BSFixedString("PowerArmorTransferEntered")));
 
         const char* title = "$CONTAINER";
-        if (menu->mode == 5) {
+        if (menu->eMode == 5) {
             title = "$JUNK JET";
-        } else if (menu->mode == 7) {
+        } else if (menu->eMode == 7) {
             title = "$SYRINGER";
         } else if (container.ref) {
-            BaseForm* base = container.ref->base;
+            BaseForm* base = container.ref->data_pObjectReference;
             if (!(base && base->formType == 0x2d) || ((title = TESNPC_GetShortName(base)) != 0 && *title))
                 title = TESObjectREFR_GetDisplayFullName(container.ref);
         }
 
-        Value args[2] = { Value(title), Value(menu->mode) };
-        menu->menuObject.Invoke("SetContainerInfo", 0, args, 2);
+        Value args[2] = { Value(title), Value(menu->eMode) };
+        menu->MenuObj.Invoke("SetContainerInfo", 0, args, 2);
         ContainerMenu_AddTempDroppedItems(menu);
 
-        if (menu->mode == 2) {
+        if (menu->eMode == 2) {
             BSTEventSource_TutorialEvent_Notify(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->eventSource, &TutorialEvent(BSFixedString("PickpocketingEntered")));
             if (container.ref) {
-                Reference* pactor = container.ref->formType == 0x41 ? container.ref : 0;
+                Reference* pactor = container.ref->cFormType == 0x41 ? container.ref : 0;
                 if (pactor && PowerArmor_QActorInPowerArmor(pactor) && !TESObjectREFR_WornHasKeyword(container.ref, PowerArmor_GetPreventCoreStealingKeyword())) {
                     if (!(Actor_GetCurrentPackage(pactor) && Actor_GetCurrentPackage(pactor)->pCamera[0x1c] == 0x2c)) {
-                        if (ExtraDataList_GetPowerArmorState(pactor->unk100) == 2)
+                        if (ExtraDataList_GetPowerArmorState(pactor->spExtraList) == 2)
                             ContainerMenu_AddTempFusionCore(menu);
                     }
                 }
             }
         }
 
-        BSGFxShaderFXTarget_SetToHUDColor(menu->pContainerList_mc__Myptr, menu->mode - 1 <= 1);
+        BSGFxShaderFXTarget_SetToHUDColor(menu->pContainerList_mc__Myptr, menu->eMode - 1 <= 1);
         SetVisible(menu, false);
         SetVisible(menu, true);
-        menu->menuObject.Invoke("InvalidateLists", 0, 0, 0);
+        menu->MenuObj.Invoke("InvalidateLists", 0, 0, 0);
         SetList(menu, false, 0);
         SetList(menu, true, 0);
         ContainerMenuBase_UpdatePlayerHasJunk(menu);
@@ -568,16 +568,16 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
     }
 
     case UIMT_HIDE: {
-        ReferencePtr container(Lookup(&menu->containerHandle.id));
+        ReferencePtr container(Lookup(&menu->hContainerRef.iBits));
         if (container.ref && container.ref->keywords.HasKeyword(PowerArmor_GetFurnitureKeyword(), 0))
             BSTEventSource_TutorialEvent_Notify(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->eventSource, &TutorialEvent(BSFixedString("PowerArmorTransferExited")));
-        if (menu->mode == 2)
+        if (menu->eMode == 2)
             BSTEventSource_TutorialEvent_Notify(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->eventSource, &TutorialEvent(BSFixedString("PickpocketingExited")));
         ContainerMenu_RemoveTempItems(menu);
         if (container.ref) {
             if (BGSOpenCloseForm_GetOpenState(container.ref) == BGSOpenCloseForm::OBJECT_OPEN)
                 BGSOpenCloseForm_HandleActivate(container.ref, pPlayer_2);
-            value = menu->mode;
+            value = menu->eMode;
             if ((value == 1 || value == 8) && menu->uiValueStolenFromContainer > 0) {
                 PlayerObject* player = pPlayer_2;
                 Actor_StealAlarm(player, container.ref, 0, 0, menu->uiValueStolenFromContainer, TESObjectREFR_GetOwner(container.ref), true);
@@ -599,17 +599,17 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
     case UIMT_INVENTORY_UPDATE:
         if (message.QData()) {
             ItemMessageData* data = (ItemMessageData*)message.QData();
-            value = data->handle.id;
-            if (value == hPlayer_2.id || value == menu->containerHandle.id) {
+            value = data->handle.iBits;
+            if (value == hPlayer_2.iBits || value == menu->hContainerRef.iBits) {
                 void* item = data->item;
                 if (item) {
-                    if (value == hPlayer_2.id && !Contains(&menu->playerItems, item))
+                    if (value == hPlayer_2.iBits && !Contains(&menu->playerItems, item))
                         Insert(&menu->playerItems, item);
-                    else if (value == menu->containerHandle.id && !Contains(&menu->containerItems, item))
+                    else if (value == menu->hContainerRef.iBits && !Contains(&menu->containerItems, item))
                         Insert(&menu->containerItems, item);
                 } else {
-                    SetVisible(menu, value == menu->containerHandle.id);
-                    menu->menuObject.Invoke("InvalidateLists", 0, 0, 0);
+                    SetVisible(menu, value == menu->hContainerRef.iBits);
+                    menu->MenuObj.Invoke("InvalidateLists", 0, 0, 0);
                     RefreshPlayer(data);
                 }
             }
@@ -712,10 +712,10 @@ public:
   virtual void unresolved_vfunc_61(); virtual void unresolved_vfunc_62(); virtual void unresolved_vfunc_63(); virtual void unresolved_vfunc_64(); virtual void unresolved_vfunc_65(); virtual void unresolved_vfunc_66();
   virtual void unresolved_vfunc_67(); virtual void unresolved_vfunc_68(); virtual void unresolved_vfunc_69(); virtual void unresolved_vfunc_70(); virtual void unresolved_vfunc_71(); virtual void unresolved_vfunc_72();
   virtual void unresolved_vfunc_73();
-  bool IsDisabled() const { return (uiFormFlags >> 11) & 1; }
-  bool IsDeleted() const { return (uiFormFlags >> 5) & 1; }
-  TESFileArray* pSourceFiles;
-  unsigned int uiFormFlags;
+  bool IsDisabled() const { return (iFormFlags >> 11) & 1; }
+  bool IsDeleted() const { return (iFormFlags >> 5) & 1; }
+  TESFileArray* SourceFiles;
+  unsigned int iFormFlags;
   unsigned int iFormID;
   unsigned short sInGameFormFlags;
   unsigned char cFormType;
@@ -923,8 +923,8 @@ public:
 };
 class InventoryUserUIInterfaceEntry {
 public:
-  unsigned int InvHandle;
-  BSTSmallArray<unsigned short, 4> StackIndices;
+  unsigned int hInvHandle;
+  BSTSmallArray<unsigned short, 4> usStackIndexA;
 };
 
 extern const BGSInventoryItem *BGSInventoryInterface_RequestInventoryItem(const BGSInventoryInterface *, const unsigned int &);
@@ -999,14 +999,14 @@ struct StackFunc {
   TESObjectREFR::RemoveItemData &data;
 };
 template <class FUNC> struct EntryStackVisitor {
-  const InventoryUserUIInterfaceEntry *pEntry;
-  unsigned int *puiIndex;
-  unsigned int *puiCount;
-  const FUNC *pFunc;
+  const InventoryUserUIInterfaceEntry *__this;
+  unsigned int *uiourStackID;
+  unsigned int *uiitemStackID;
+  const FUNC *arFunctor;
 };
 extern void BGSInventoryItem_ForEachStack_lambda_e684aac8(const BGSInventoryItem *, EntryStackVisitor<StackFunc> *);
 template <class FUNC> inline void ForEachStack(const InventoryUserUIInterfaceEntry &arEntry, const FUNC &arFunc) {
-  const BGSInventoryItem *pitem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEntry.InvHandle);
+  const BGSInventoryItem *pitem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEntry.hInvHandle);
   if (pitem) {
     unsigned int uiIndex = 0;
     unsigned int uiCount = 0;
@@ -1015,10 +1015,10 @@ template <class FUNC> inline void ForEachStack(const InventoryUserUIInterfaceEnt
   }
 }
 struct InspectFeaturedItemFunc {
-  bool *pisFeaturedItem;
-  bool *pabFromContainer;
-  ContainerMenu *pthis;
-  TESBoundObject **ppobj;
+  bool *isFeaturedItem;
+  bool *abFromContainer;
+  ContainerMenu *__this;
+  TESBoundObject **pobj;
 };
 extern void ContainerMenu_lambda_f62d03b7_operator_call(InspectFeaturedItemFunc *);
 
@@ -1065,16 +1065,16 @@ inline Actor *AsActor(TESObjectREFR *apRef) { return apRef->cFormType == ACHR_ID
 ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUIInterfaceEntry &arEntry,
                                                            unsigned int auiAmount, bool abFromContainer) {
   TRANSFER_RESULT eresult = TRANSFER_1;
-  const BGSInventoryItem *pitem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEntry.InvHandle);
+  const BGSInventoryItem *pitem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEntry.hInvHandle);
   TESBoundObject *pobj = 0;
   NiPointer<TESObjectREFR> spcontainer;
   BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(hContainerRef, spcontainer.m_pObject);
   bool bwasEquipped = abFromContainer;
   bool isFeaturedItem = false;
   if (pitem) {
-    TBO_InstanceData *pinst = BGSInventoryItem_GetInstanceData(pitem, arEntry.StackIndices[0]);
+    TBO_InstanceData *pinst = BGSInventoryItem_GetInstanceData(pitem, arEntry.usStackIndexA[0]);
     pobj = pitem->pObject;
-    bwasEquipped &= BGSInventoryItem_IsEquipped_uint(pitem, arEntry.StackIndices[0]);
+    bwasEquipped &= BGSInventoryItem_IsEquipped_uint(pitem, arEntry.usStackIndexA[0]);
     eresult = (pobj && spcontainer) ? TRANSFER_4 : TRANSFER_0;
     if (!abFromContainer && eresult == TRANSFER_4) {
       TESBoundObject *pcontainerObject = spcontainer->pObjectReference;
@@ -1090,8 +1090,8 @@ ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUI
     if (eresult == TRANSFER_4) {
       const bool bplantExplosive = !abFromContainer && ContainerMenu_ShouldPlantExplosiveWeapon(this, *pitem);
       BSTSmartPointer<ExtraDataList> spextra;
-      if (spcontainer->HasKeyword(PowerArmor_GetFurnitureKeyword(), 0) && BGSInventoryItem_GetStackAt(pitem, arEntry.StackIndices[0])) {
-        spextra = BGSInventoryItem_GetStackAt(pitem, arEntry.StackIndices[0])->spExtra;
+      if (spcontainer->HasKeyword(PowerArmor_GetFurnitureKeyword(), 0) && BGSInventoryItem_GetStackAt(pitem, arEntry.usStackIndexA[0])) {
+        spextra = BGSInventoryItem_GetStackAt(pitem, arEntry.usStackIndexA[0])->spExtra;
         if (!abFromContainer && ExtraDataList_IsBroken(spextra.pPtr)) {
           SendHUDMessage_ShowHUDMessage(sCantEquipBrokenItem_uValue_str, 0, true, true);
           eresult = TRANSFER_1;
@@ -1150,9 +1150,9 @@ ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUI
             data.eReason = eMode == 3 ? IRR_STORE_IN_TEAMMATE : ((eMode == 1 || eMode == 2 || eMode == 8) ? 1 : 4);
             if (eMode == 1 || eMode == 8) {
               TESForm *pplayerBase = pPlayer_2->pObjectReference;
-              if (BGSInventoryInterface_GetItemOwnership(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEntry.InvHandle) != pplayerBase) {
+              if (BGSInventoryInterface_GetItemOwnership(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEntry.hInvHandle) != pplayerBase) {
                 uiValueStolenFromContainer += Max<unsigned int>(
-                    1, BGSInventoryInterface_GetStealValue(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEntry.InvHandle, arEntry.StackIndices[0], spcontainer, uicount,
+                    1, BGSInventoryInterface_GetStealValue(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEntry.hInvHandle, arEntry.usStackIndexA[0], spcontainer, uicount,
                                      abFromContainer));
               }
             }
@@ -1184,7 +1184,7 @@ ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUI
                                questarray.Find(arData.pQuest) != 0xffffffff;
                       });
             }
-            if (!bsharedQuest && BGSInventoryItem_IsQuestObject(pitem, arEntry.StackIndices[0])) {
+            if (!bsharedQuest && BGSInventoryItem_IsQuestObject(pitem, arEntry.usStackIndexA[0])) {
               SendHUDMessage_ShowHUDMessage(sDropQuestItemWarning_uValue_str, 0, true, true);
               eresult = TRANSFER_3;
             } else {
@@ -1196,7 +1196,7 @@ ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUI
               data.eReason = eMode == 3 ? IRR_STORE_IN_TEAMMATE : ((eMode == 1 || eMode == 2 || eMode == 8) ? 1 : 4);
               if (eMode == 8) {
                 uiValueStolenFromContainer += Max<unsigned int>(
-                    1, BGSInventoryInterface_GetStealValue(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEntry.InvHandle, arEntry.StackIndices[0], spcontainer, uicount,
+                    1, BGSInventoryInterface_GetStealValue(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEntry.hInvHandle, arEntry.usStackIndexA[0], spcontainer, uicount,
                                      abFromContainer));
               } else if (bplantExplosive) {
                 if (ContainerMenu_PlantExplosiveWeapon(this, *pitem))
@@ -1269,11 +1269,11 @@ public:
     bool IsAnOwner(const Actor* apActor, bool abUseFaction, bool abRequiresOwner) const;
 
     // The reference as an actor, or null.  src: reasoned
-    Actor* AsActor() { return formType == kACHR ? reinterpret_cast<Actor*>(this) : 0; }
+    Actor* AsActor() { return cFormType == kACHR ? reinterpret_cast<Actor*>(this) : 0; }
 
     virtual ~TESObjectREFR();
     uint8_t pad08[0x12];
-    uint8_t formType;                        // +1A
+    uint8_t cFormType;                        // +1A
     uint8_t pad1B[0xe5];
     ExtraDataList* spExtraList;              // +100  (a BSTSmartPointer)
 };
@@ -1289,9 +1289,9 @@ enum ContainerMenuMode {
 
 // Sent when the container menu opens.  src: PC_PDB_2019 (struct name); layout src: reasoned
 struct OpenContainerMenuEventData {
-    BSPointerHandle<TESObjectREFR> containerRef;   // +0
-    ContainerMenuMode mode;                        // +4
-    bool containerAnimatingOpen;                   // +8
+    BSPointerHandle<TESObjectREFR> hContainerRef;   // +0
+    ContainerMenuMode eMode;                        // +4
+    bool ContainerAnimatingOpen;                   // +8
 };
 
 // A source of one event.  src: PC_PDB_2019 (class name)
@@ -1349,7 +1349,7 @@ void ContainerMenu::OpenContainerMenu(TESObjectREFR& arContainer, ContainerMenuM
     OpenContainerMenuEventData data = { arContainer.GetHandle(), aeMode, aContainerAnimatingOpen };
     if (aeMode == kLoot && !arContainer.AsActor() && !arContainer.IsAnOwner(pPlayer_2, true, false) &&
         !arContainer.spExtraList->GetOwnedNoCrime()) {
-        data.mode = kSteal;
+        data.eMode = kSteal;
     }
     GetOpenContainerMenuEventSource()->source.Notify(data);
 }
@@ -1461,7 +1461,7 @@ public:
     TBO_InstanceData* GetInstanceData(unsigned int stack) const;
     int GetInventoryValue(unsigned int stack, bool scaled) const;
 
-    TESForm* object;
+    TESForm* pObject;
 };
 
 // An inventory entry as the menus show it (0x20 bytes).  src: PC_PDB_2019 (class name); layout src: reasoned (the
@@ -1486,7 +1486,7 @@ public:
         uint16_t* heapStacks;
         uint16_t localStacks[4];
     };                                       // +10  (usStackIndexA: a BSTSmallArray<unsigned short,4> at +08)
-    uint32_t stackCount;                     // +18
+    uint32_t usStackIndexA_iSize;                     // +18
     uint32_t pad1C;
 };
 
@@ -1585,7 +1585,7 @@ void ContainerMenu::PopulateMenuObj(BSPointerHandle<TESObjectREFR> ahInventoryRe
             }
             arMenuObj.SetMember("inContainer", Scaleform::GFx::Value(true));
             unsigned int stack = arEntry.GetFirstStack();
-            TESForm* object = apItem->object;
+            TESForm* object = apItem->pObject;
             arMenuObj.SetMember("suppressQuantityMenu",
                 Scaleform::GFx::Value(!(TESWeightForm::GetFormWeight(object, apItem->GetInstanceData(stack)) > 0.0f)));
         } else if (eMode == POWER_ARMOR || ShouldPlantExplosiveWeapon(*apItem)) {
@@ -3290,27 +3290,27 @@ public:
 template <class T>
 class NiPointer {
 public:
-    NiPointer() : ptr(0) {}
+    NiPointer() : m_pObject(0) {}
     ~NiPointer()
     {
-        if (ptr) {
-            ptr->handleRef.DecRefCount();
+        if (m_pObject) {
+            m_pObject->handleRef.DecRefCount();
         }
     }
     NiPointer& operator=(NiPointer&& other)
     {
         if (this != &other) {
-            if (ptr) {
-                ptr->handleRef.DecRefCount();
+            if (m_pObject) {
+                m_pObject->handleRef.DecRefCount();
             }
-            ptr = other.ptr;
-            other.ptr = 0;
+            m_pObject = other.m_pObject;
+            other.m_pObject = 0;
         }
         return *this;
     }
-    T* operator->() const { return ptr; }
-    operator T*() const { return ptr; }
-    T* ptr;
+    T* operator->() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
+    T* m_pObject;
 };
 
 // Finds objects by handle.  src: PC_PDB_2019 (class name)
@@ -3326,7 +3326,7 @@ namespace InventoryInterface {
     // An item in the inventory lists.  src: PC_PDB_2019 (class name); layout src: reasoned (4 bytes)
     class Handle {
     public:
-        unsigned int id;
+        unsigned int uiID;
     };
 }
 
@@ -3351,7 +3351,7 @@ public:
         uint16_t* heapStacks;
         uint16_t localStacks[4];
     };                                       // +10  (usStackIndexA: a BSTSmallArray<unsigned short,4> at +08)
-    uint32_t stackCount;                     // +18
+    uint32_t usStackIndexA_iSize;                     // +18
     uint32_t pad1C;
 };
 // The entry used for an index out of range.  src: reasoned
@@ -3366,17 +3366,17 @@ public:
     // The entry at an index, or the empty one.  src: reasoned
     const InventoryUserUIInterfaceEntry& GetEntry(int index) const
     {
-        return !listChanged && index >= 0 && unsigned int(index) < entryCount ? entries[unsigned int(index)]
+        return !bEntriesInvalid && index >= 0 && unsigned int(index) < StackedEntriesA_iSize ? StackedEntriesA_pBuffer[unsigned int(index)]
                                                                                : InventoryUserUIInterface_INVALID_ENTRY;
     }
 
     uint8_t pad00[0x60];
-    InventoryUserUIInterfaceEntry* entries;   // +60
-    uint32_t entryCapacity;
+    InventoryUserUIInterfaceEntry* StackedEntriesA_pBuffer;   // +60
+    uint32_t StackedEntriesA_iAllocSize;
     uint32_t pad6C;
-    uint32_t entryCount;                      // +70
+    uint32_t StackedEntriesA_iSize;                      // +70
     uint32_t pad74;
-    bool listChanged;                         // +78
+    bool bEntriesInvalid;                         // +78
     uint8_t pad79[7];
 };
 
@@ -3503,7 +3503,7 @@ void ContainerMenu::DoItemTransfer(unsigned int auiItemIndex, unsigned int auiAm
     PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(true, false);
     const InventoryUserUIInterfaceEntry& entry =
         abFromContainer ? ContainerInv.GetEntry(auiItemIndex) : PlayerInv.GetEntry(auiItemIndex);
-    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry.hInvHandle.id);
+    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry.hInvHandle.uiID);
     if (item && !IsPlantedExplosiveWeapon(*item, entry.GetFirstStack())) {
         unsigned int uiamount = auiAmount;
         ClampItemAmountByWeight(*item, entry.GetFirstStack(), auiAmount, uiamount, abFromContainer);
@@ -4417,32 +4417,32 @@ struct Value {
     };
 
     void* pObjectInterface;
-    uint32_t type;
+    uint32_t Type;
     union {
         bool bValue;
         void* pData;
-    } value;
+    } mValue;
 
-    Value(bool b) : pObjectInterface(0), type(2) {
-        value.bValue = b;
+    Value(bool b) : pObjectInterface(0), Type(2) {
+        mValue.bValue = b;
     }
 
     ~Value() {
         if (IsManagedValue()) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, value.pData);
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.pData);
         }
     }
 
     bool IsManagedValue() const {
-        return (type & VTC_ManagedBit) != 0;
+        return (Type & VTC_ManagedBit) != 0;
     }
 
     bool IsDisplayObject() const {
-        return (type & VTC_TypeMask) == 0x0A;
+        return (Type & VTC_TypeMask) == 0x0A;
     }
 
     bool SetMember(const char* name, const Value& val) {
-        return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, value.pData, name, &val, IsDisplayObject());
+        return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, mValue.pData, name, &val, IsDisplayObject());
     }
 };
 
@@ -4466,57 +4466,57 @@ struct BGSKeywordForm {
     KeywordFormInterface keywordForm;
 };
 
-struct FeaturedItemMenu {
+struct ContainerMenu {
     uint8_t pad00[0x20];
     Value menuObj;
     uint8_t pad38[0x18];
-    void* menuName;
+    void* MenuName;
     uint8_t pad58[0x110];
-    void* subTargetA;
-    void* subTargetB;
+    void* pPlayerBracketBackground_mc;
+    void* pContainerBracketBackground_mc;
     uint8_t pad178[0x128];
     uint8_t extraComponent[8];
 
     bool IsCurrentMenu() const {
-        return menuName == *InterfaceStrings_QContainerMenu();
+        return MenuName == *InterfaceStrings_QContainerMenu();
     }
 };
 
 struct InspectFeaturedItemContext {
-    bool* flagA;
-    bool* flagB;
-    FeaturedItemMenu* menu;
-    void** itemForm;
+    bool* isFeaturedItem;
+    bool* abFromContainer;
+    ContainerMenu* __this;
+    void** pobj;
 };
 
 // src: STRING "inspectingFeaturedItem"
 void InspectFeaturedItem(InspectFeaturedItemContext* ctx) {
-    if (!*ctx->flagA || !*ctx->flagB) {
+    if (!*ctx->isFeaturedItem || !*ctx->abFromContainer) {
         return;
     }
 
-    if (!ctx->menu->IsCurrentMenu()) {
+    if (!ctx->__this->IsCurrentMenu()) {
         return;
     }
 
     Handle invHandle;
     uint32_t refHandle = hPlayer_2;
-    InventoryInterface_Handle_ctor_TESBoundObject(&invHandle, &refHandle, *ctx->itemForm);
+    InventoryInterface_Handle_ctor_TESBoundObject(&invHandle, &refHandle, *ctx->pobj);
 
     if (BGSInventoryInterface_IsValidHandle(&invHandle)) {
         uint32_t index = BGSInventoryInterface_FindFeaturedItemStack(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &invHandle);
         if (index < 0xFFFFFFFFu) {
-            ctx->menu->menuObj.SetMember("visible", false);
-            BSGFxShaderFXTarget_SetBackgroundEnabled(ctx->menu->subTargetA, false);
-            BSGFxShaderFXTarget_SetBackgroundEnabled(ctx->menu->subTargetB, false);
-            Inventory3DManager_DisableRendering(ctx->menu->extraComponent, &ctx->menu->menuName);
-            ctx->menu->menuObj.SetMember("inspectingFeaturedItem", true);
+            ctx->__this->menuObj.SetMember("visible", false);
+            BSGFxShaderFXTarget_SetBackgroundEnabled(ctx->__this->pPlayerBracketBackground_mc, false);
+            BSGFxShaderFXTarget_SetBackgroundEnabled(ctx->__this->pContainerBracketBackground_mc, false);
+            Inventory3DManager_DisableRendering(ctx->__this->extraComponent, &ctx->__this->MenuName);
+            ctx->__this->menuObj.SetMember("inspectingFeaturedItem", true);
 
             void* target = TESObjectREFR_GetHandle(pPlayer_2, &refHandle);
             ExamineMenu_ShowInspectMenu(target, &invHandle, index, true, true, true);
             BGSInventoryInterface_SetPlayerHasTakenStack(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &invHandle, index);
 
-            BGSKeywordForm* form = BGSKeywordForm_GetFormAsKeywordForm(*ctx->itemForm);
+            BGSKeywordForm* form = BGSKeywordForm_GetFormAsKeywordForm(*ctx->pobj);
             if (form && form->keywordForm.HasKeyword(BobbleheadKeyword_DO_pForm, 0)) {
                 BobbleheadCollected_NotifyOfBobbleheadCollected();
             }
@@ -4605,13 +4605,13 @@ public:
     BSContainer::ForEachResult ForEachStack(F& arFunctor) const
     {
         BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (Stack* pStack = pStackData; eResult == BSContainer::Continue && pStack; pStack = pStack->pNextStack)
+        for (Stack* pStack = spStackData; eResult == BSContainer::Continue && pStack; pStack = pStack->pNextStack)
             eResult = arFunctor(*pStack);
         return eResult;
     }
 
     TESBoundObject* pObject;
-    Stack* pStackData;
+    Stack* spStackData;
 };
 
 namespace nsContainerMenu
@@ -4622,7 +4622,7 @@ namespace nsContainerMenu
         struct Data
         {
             unsigned int uiCount;
-            TESBoundObject* pObject;
+            TESBoundObject* pObj;
             unsigned int uiStackID;
         };
 
@@ -4631,7 +4631,7 @@ namespace nsContainerMenu
             pCurrItem = &arItem;
             uiStackID = 0;
             BSContainer::ForEachResult eResult = BSContainer::Continue;
-            for (const BGSInventoryItem::Stack* pStack = arItem.pStackData; eResult == BSContainer::Continue && pStack; pStack = pStack->pNextStack)
+            for (const BGSInventoryItem::Stack* pStack = arItem.spStackData; eResult == BSContainer::Continue && pStack; pStack = pStack->pNextStack)
                 eResult = (*this)(*pStack);
             return BSContainer::Continue;
         }
@@ -4651,7 +4651,7 @@ namespace nsContainerMenu
                     if (kEntry)
                     {
                         kEntry->uiCount = uiCount;
-                        kEntry->pObject = pObj;
+                        kEntry->pObj = pObj;
                         kEntry->uiStackID = uiStack;
                     }
                 }
@@ -4941,8 +4941,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -4979,8 +4979,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_32e381ea(manager, &pair);
         }
     }

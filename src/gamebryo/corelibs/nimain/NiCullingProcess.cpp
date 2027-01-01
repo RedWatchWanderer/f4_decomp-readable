@@ -83,12 +83,12 @@ void NiCullingProcess_Process_NiCamera(NiCullingProcess*)
 // @f4 0x141bc4b70  gamebryo/corelibs/nimain/NiCullingProcess.cpp:97
 // A seven-word block copied into the owner before the sub-object is updated.
 struct Block7 {
-    int a0;
-    int a1;
-    int a2;
-    int a3;
-    int a4;
-    int a5;
+    int m_fLeft;
+    int m_fRight;
+    int m_fTop;
+    int m_fBottom;
+    int m_fNear;
+    int m_fFar;
     int a6;
 };
 
@@ -96,10 +96,10 @@ struct Block7 {
 struct HolderBlock {
     uint64_t q0;
     uint64_t q1;
-    uint64_t q2;
-    uint64_t q3;
-    uint64_t q4;
-    uint64_t q5;
+    uint64_t m_kName;
+    uint64_t m_spControllers;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t q6;
     uint64_t q7;
     uint64_t q8;
@@ -144,20 +144,20 @@ void NiFrustumPlanes_Set_NiFrustum(void* out, const Block7* block, const uint32_
 struct Owner {
     void* unk00;
     void* unk08;
-    void* unk10;
-    HolderBlock* holder;
-    Block7 block;
+    void* m_pkVisibleSet;
+    HolderBlock* m_pkCamera;
+    Block7 m_kFrustum;
     SubObject sub;
-    uint32_t state;
+    uint32_t m_kPlanes_m_uiActivePlanes;
 };
 
 // NiCullingProcess_SetFrustum: copies the incoming block, updates the sub-object, then marks the owner ready.
 void NiCullingProcess_SetFrustum(Owner* owner, const Block7& kFrustum) {
-    HolderBlock* holder = owner->holder;
+    HolderBlock* holder = owner->m_pkCamera;
     if (holder) {
-        owner->block = kFrustum;
-        NiFrustumPlanes_Set_NiFrustum(&owner->sub, &owner->block, &holder->transform);
-        owner->state = 0x3f;
+        owner->m_kFrustum = kFrustum;
+        NiFrustumPlanes_Set_NiFrustum(&owner->sub, &owner->m_kFrustum, &holder->transform);
+        owner->m_kPlanes_m_uiActivePlanes = 0x3f;
     }
 }
 
@@ -166,15 +166,15 @@ namespace ns_NiCullingProcess_ctor_bool {
 // src: PC_PDB_2019 0x141bc4be0
 struct NiPlane { float v[4]; NiPlane(); };
 struct NiFrustum {
-    float l, r, t, b, n, f; bool o;
+    float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar; bool m_bOrtho;
     NiFrustum(float l_, float r_, float t_, float b_, float n_, float f_, bool o_);
 };
 struct NiFrustumPlanes {
     NiPlane m_akCullingPlanes[6];
     unsigned int m_uiActivePlanes;
-    unsigned int m_uiBaseActive;
+    unsigned int m_uiBasePlaneStates;
     unsigned int pad[2];
-    NiFrustumPlanes() : m_uiActivePlanes(0x3f), m_uiBaseActive(0x3f) {}
+    NiFrustumPlanes() : m_uiActivePlanes(0x3f), m_uiBasePlaneStates(0x3f) {}
 };
 class NiCullingProcess {
 public:
@@ -272,14 +272,14 @@ struct NiAVObject {
     virtual void VirtualSlot56();
     virtual void OnVisible(NiCullingProcess* cullingProcess);
     uint8_t unknownPrefix[0x100];
-    uint64_t flags;
+    uint64_t m_uFlags;
 };
 
 void NiCullingProcess_DoCulling(NiCullingProcess* cullingProcess, NiAVObject* object);
 
 void NiCullingProcess_Process(NiCullingProcess* cullingProcess, NiAVObject* pkObject)
 {
-    uint64_t flags = pkObject->flags;
+    uint64_t flags = pkObject->m_uFlags;
     const bool hasBit26 = ((flags >> 26) & 1) != 0;
     if (hasBit26 && cullingProcess->bIgnorePreprocess == 0) {
         const bool hasBit39 = ((flags >> 39) & 1) != 0;
@@ -370,13 +370,13 @@ struct Object
     bool NiFrustumPlanes_IsAnyPlaneActive() const;
 
     uint8_t unk00[0x60];
-    uint32_t value; // 0x60
+    uint32_t m_uiActivePlanes; // 0x60
 };
 
 // Whether the field is set.
 bool Object::NiFrustumPlanes_IsAnyPlaneActive() const
 {
-    return value ? true : false;
+    return m_uiActivePlanes ? true : false;
 }
 
 // @f4 0x141bc4f00  gamebryo/corelibs/nimain/NiFrustumPlanes.inl:52
@@ -396,16 +396,16 @@ struct FlagWordObject
     uint64_t pad48;
     uint64_t pad50;
     uint64_t pad58;
-    uint32_t flags;
+    uint32_t m_uiActivePlanes;
 };
 
-static_assert(offsetof(FlagWordObject, flags) == 0x60, "");
+static_assert(offsetof(FlagWordObject, m_uiActivePlanes) == 0x60, "");
 
 // NiFrustumPlanes_IsPlaneActive  src: unknown
 // Whether the bit at the given index of the object's flag word is set.
 unsigned char NiFrustumPlanes_IsPlaneActive(const FlagWordObject* obj, unsigned int ePlane)
 {
-    unsigned int word = obj->flags;
+    unsigned int word = obj->m_uiActivePlanes;
     return (word & (1u << ePlane)) != 0;
 }
 
@@ -413,7 +413,7 @@ unsigned char NiFrustumPlanes_IsPlaneActive(const FlagWordObject* obj, unsigned 
 // An object with packed flags at +0x108.  src: reasoned name
 struct Flags {
     char unknown000[0x108];
-    uint64_t bits;
+    uint64_t m_uFlags;
 
     uint32_t NiAVObject_QPreProcessedNode() const;
 };
@@ -421,7 +421,7 @@ struct Flags {
 // The 1-bit field at bit 26.
 uint32_t Flags::NiAVObject_QPreProcessedNode() const
 {
-    return (bits >> 26) & 1;
+    return (m_uFlags >> 26) & 1;
 }
 
 // @f4 0x141bc4f20  gamebryo/corelibs/nimain/NiAVObject.inl:134
@@ -439,24 +439,24 @@ uint64_t NiAVObject_SetAccumulated(layout::NiAVObject* self, uint64_t abAccumula
 struct FlagSource
 {
     uint8_t unk00[0x11d];
-    uint8_t enabled;
+    uint8_t bUpdateAccumulateFlag;
 };
 
 struct FlagTarget
 {
     uint8_t unk00[0x108];
-    uint64_t flags;
+    uint64_t m_uFlags;
 };
 
 void NiCullingProcess_SetAccumulated(FlagSource* source, FlagTarget* arObject, bool abAccumulated)
 {
-    if (!source->enabled)
+    if (!source->bUpdateAccumulateFlag)
         return;
 
     if (abAccumulated)
-        arObject->flags |= 0x40000000000ULL;
+        arObject->m_uFlags |= 0x40000000000ULL;
     else
-        arObject->flags &= 0xfffffbffffffffffULL;
+        arObject->m_uFlags &= 0xfffffbffffffffffULL;
 }
 
 // @f4 0x142aef610  gamebryo/corelibs/nimain/NiCullingProcess.cpp:20

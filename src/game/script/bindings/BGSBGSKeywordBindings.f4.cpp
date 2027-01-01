@@ -130,15 +130,15 @@ public:
 class Variable
 {
 public:
-    explicit Variable(const TypeInfo& arType) : varType(arType) { uiValue = 0; }
+    explicit Variable(const TypeInfo& arType) : VarType(arType) { uiValue = 0; }
     ~Variable() { Cleanup(); }
     void SetBool(bool abValue)
     {
-        if (varType.GetRawType() == TypeInfo::kBool)
+        if (VarType.GetRawType() == TypeInfo::kBool)
             uiValue = abValue;
     }
 
-    TypeInfo varType;
+    TypeInfo VarType;
     unsigned __int64 uiValue;
 
 private:
@@ -280,12 +280,12 @@ struct ParamEntry {
 struct NativeFn {
     void* volatile vtbl;
     uint8_t pad08[0x20];
-    volatile uint64_t retType;
-    ParamEntry* params;
+    volatile uint64_t kRetType;
+    ParamEntry* kDescTable_pEntries;
     uint8_t pad38[0x0a];
-    volatile uint8_t flag42;
+    volatile uint8_t bLatent;
     uint8_t pad43[0x0d];
-    void (*cb)();
+    void (*pStub)();
 };
 
 struct NativeLatentFn : public NativeFn {
@@ -295,8 +295,8 @@ struct NativeLatentFn : public NativeFn {
         ti.raw = 0;
         ti.lo = rtype;
         vtbl = BSScript_NativeLatentFunction5_vftable_BGSKeyword;
-        retType = ti.raw;
-        flag42 = 1;
+        kRetType = ti.raw;
+        bLatent = 1;
     }
 };
 
@@ -314,7 +314,7 @@ struct LocalVM {
 };
 
 struct VMHolder {
-    LocalVM* vm;
+    LocalVM* pPtr;
 };
 
 // Registers BGSKeyword native functions with the Papyrus virtual machine.
@@ -330,7 +330,7 @@ void BindBGSKeywordToScript(VMHolder* holder) {
     } else {
         obj0 = 0;
     }
-    holder->vm->BindNativeMethod(obj0);
+    holder->pPtr->BindNativeMethod(obj0);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -340,7 +340,7 @@ void BindBGSKeywordToScript(VMHolder* holder) {
     } else {
         obj1 = 0;
     }
-    holder->vm->BindNativeMethod(obj1);
+    holder->pPtr->BindNativeMethod(obj1);
 }
 
 // @f4 0x1413a8920  bsscript/bsscriptnativefunctionimpl.inl:56
@@ -380,8 +380,8 @@ public:
 
 template <class T1, class T2>
 struct BSTTuple {
-    T1 first;
-    T2 second;
+    T1 First;
+    T2 Second;
 };
 
 struct BSAutoMemContext {
@@ -597,11 +597,11 @@ public:
     {
         BSAutoMemContext kMemCtx(0x12);
         kRetType = GetRawType<RetT>::Get(apVM);
-        kDescTable.pEntries[0].second = GetRawType<Arg0>::Get(apVM);
-        kDescTable.pEntries[1].second = GetRawType<Arg1>::Get(apVM);
-        kDescTable.pEntries[2].second = GetRawType<Arg2>::Get(apVM);
-        kDescTable.pEntries[3].second = GetRawType<Arg3>::Get(apVM);
-        kDescTable.pEntries[4].second = GetRawType<Arg4>::Get(apVM);
+        kDescTable.pEntries[0].Second = GetRawType<Arg0>::Get(apVM);
+        kDescTable.pEntries[1].Second = GetRawType<Arg1>::Get(apVM);
+        kDescTable.pEntries[2].Second = GetRawType<Arg2>::Get(apVM);
+        kDescTable.pEntries[3].Second = GetRawType<Arg3>::Get(apVM);
+        kDescTable.pEntries[4].Second = GetRawType<Arg4>::Get(apVM);
     }
 
     virtual ~NativeFunction5();
@@ -656,8 +656,8 @@ public:
 
 template <class T1, class T2>
 struct BSTTuple {
-    T1 first;
-    T2 second;
+    T1 First;
+    T2 Second;
 };
 
 struct BSAutoMemContext {
@@ -873,11 +873,11 @@ public:
     {
         BSAutoMemContext kMemCtx(0x12);
         kRetType = GetRawType<RetT>::Get(apVM);
-        kDescTable.pEntries[0].second = GetRawType<Arg0>::Get(apVM);
-        kDescTable.pEntries[1].second = GetRawType<Arg1>::Get(apVM);
-        kDescTable.pEntries[2].second = GetRawType<Arg2>::Get(apVM);
-        kDescTable.pEntries[3].second = GetRawType<Arg3>::Get(apVM);
-        kDescTable.pEntries[4].second = GetRawType<Arg4>::Get(apVM);
+        kDescTable.pEntries[0].Second = GetRawType<Arg0>::Get(apVM);
+        kDescTable.pEntries[1].Second = GetRawType<Arg1>::Get(apVM);
+        kDescTable.pEntries[2].Second = GetRawType<Arg2>::Get(apVM);
+        kDescTable.pEntries[3].Second = GetRawType<Arg3>::Get(apVM);
+        kDescTable.pEntries[4].Second = GetRawType<Arg4>::Get(apVM);
     }
 
     virtual ~NativeFunction5();
@@ -979,7 +979,7 @@ public:
 
 class Variable {
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     union ValueUnion {
         int32_t i;
         uint32_t u;
@@ -987,25 +987,25 @@ public:
         bool b;
         uint64_t raw;
         void* p;
-    } value;
+    } uiValue;
 
     Variable()
     {
-        varType.uData.pComplexType = 0;
-        varType.uData.eRawType = TypeInfo::kNone;
-        value.raw = 0;
+        VarType.uData.pComplexType = 0;
+        VarType.uData.eRawType = TypeInfo::kNone;
+        uiValue.raw = 0;
     }
 
-    explicit Variable(TypeInfo aType) : varType(aType)
+    explicit Variable(TypeInfo aType) : VarType(aType)
     {
-        value.raw = 0;
+        uiValue.raw = 0;
     }
 
     Variable(const Variable& arRhs)
     {
-        varType.uData.pComplexType = 0;
-        varType.uData.eRawType = TypeInfo::kNone;
-        value.raw = 0;
+        VarType.uData.pComplexType = 0;
+        VarType.uData.eRawType = TypeInfo::kNone;
+        uiValue.raw = 0;
         Assign(arRhs);
     }
 
@@ -1016,27 +1016,27 @@ public:
 
     Variable& operator=(Variable&& arRhs)
     {
-        TypeInfo rhsType = arRhs.varType;
-        arRhs.varType = varType;
-        varType = rhsType;
-        uint64_t oldVal = value.raw;
-        uint64_t rhsVal = arRhs.value.raw;
-        arRhs.value.raw = oldVal;
-        value.raw = rhsVal;
+        TypeInfo rhsType = arRhs.VarType;
+        arRhs.VarType = VarType;
+        VarType = rhsType;
+        uint64_t oldVal = uiValue.raw;
+        uint64_t rhsVal = arRhs.uiValue.raw;
+        arRhs.uiValue.raw = oldVal;
+        uiValue.raw = rhsVal;
         return *this;
     }
 
     void SetSInt(int32_t aiVal)
     {
-        if (varType.GetRawType() == TypeInfo::kInt) {
-            value.raw = static_cast<uint32_t>(aiVal);
+        if (VarType.GetRawType() == TypeInfo::kInt) {
+            uiValue.raw = static_cast<uint32_t>(aiVal);
         }
     }
 
     void SetUInt(uint32_t auiVal)
     {
-        if (varType.GetRawType() == TypeInfo::kInt) {
-            value.raw = auiVal;
+        if (VarType.GetRawType() == TypeInfo::kInt) {
+            uiValue.raw = auiVal;
         }
     }
 
@@ -1044,15 +1044,15 @@ public:
     {
         union { float f; uint32_t u; } conv;
         conv.f = afVal;
-        if (varType.GetRawType() == TypeInfo::kFloat) {
-            value.raw = conv.u;
+        if (VarType.GetRawType() == TypeInfo::kFloat) {
+            uiValue.raw = conv.u;
         }
     }
 
     void SetBool(bool abVal)
     {
-        if (varType.GetRawType() == TypeInfo::kBool) {
-            value.raw = abVal ? 1ULL : 0ULL;
+        if (VarType.GetRawType() == TypeInfo::kBool) {
+            uiValue.raw = abVal ? 1ULL : 0ULL;
         }
     }
 
@@ -1288,7 +1288,7 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     typedef GameScript::RefrOrInventoryObj StorageType;
     static __forceinline bool Unpack(const Variable& arSelf, IVirtualMachine&, StorageType& arOut)
     {
-        if (arSelf.varType.GetRawType() == TypeInfo::kObject) {
+        if (arSelf.VarType.GetRawType() == TypeInfo::kObject) {
             Object* pObj = arSelf.AsObjectReference().get();
             if (pObj && BSScript_Object_pHandlePolicy->IsType(0x40, pObj->GetHandle())) {
                 Object* pObj2 = arSelf.AsObjectReference().get();

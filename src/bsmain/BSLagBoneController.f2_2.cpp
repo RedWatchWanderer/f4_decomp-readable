@@ -12,12 +12,12 @@
 
 class NiQuaternion {
 public:
-    float w, x, y, z;
+    float m_fW, x, y, z;
     void FromRotation(const NiMatrix3& rotation);
 
     void Normalize() {
-        const float scale = 1.0f / sqrtf(w * w + x * x + y * y + z * z);
-        w *= scale;
+        const float scale = 1.0f / sqrtf(m_fW * m_fW + x * x + y * y + z * z);
+        m_fW *= scale;
         x *= scale;
         y *= scale;
         z *= scale;

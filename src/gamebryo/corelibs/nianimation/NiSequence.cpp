@@ -489,7 +489,7 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 // Counted reference passed to the array; it has no destructor, so the caller drops its reference by hand.
@@ -500,69 +500,69 @@ struct NiObjectPointer
     NiObjectPointer(NiRefObject* incoming) : object(incoming)
     {
         if (object)
-            _InterlockedIncrement(&object->refCount);
+            _InterlockedIncrement(&object->m_uiRefCount);
     }
 };
 
 void* NiMalloc_uint64(size_t size);
 
 // Array of heap-copied names that tracks how many slots are set.
-struct NameArray
+struct NiTPrimitiveArray_char_ptr
 {
     const void* const* vtable;
-    char** base;
-    uint16_t maxSize;
-    uint16_t size;
-    uint16_t effectiveSize;
-    uint16_t growBy;
+    char** m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
+    uint16_t m_usESize;
+    uint16_t m_usGrowBy;
 
     void NiTArray_char_NiTMallocInterface_char_SetSize(unsigned int newMaxSize);
 
     void SetAt(unsigned int index, char* const& element)
     {
-        if (index >= size)
+        if (index >= m_usSize)
         {
-            size = static_cast<uint16_t>(index + 1);
+            m_usSize = static_cast<uint16_t>(index + 1);
             if (element)
-                ++effectiveSize;
+                ++m_usESize;
         }
         else if (element)
         {
-            if (!base[index])
-                ++effectiveSize;
+            if (!m_pBase[index])
+                ++m_usESize;
         }
-        else if (base[index])
+        else if (m_pBase[index])
         {
-            --effectiveSize;
+            --m_usESize;
         }
-        base[index] = element;
+        m_pBase[index] = element;
     }
 
     void SetAtGrow(unsigned int index, char* const& element)
     {
-        if (index >= maxSize)
-            NiTArray_char_NiTMallocInterface_char_SetSize(index + growBy);
+        if (index >= m_usMaxSize)
+            NiTArray_char_NiTMallocInterface_char_SetSize(index + m_usGrowBy);
         SetAt(index, element);
     }
 };
 
 // Array of counted object references.
-struct ObjectArray
+struct NiTObjectArray_NiPointer_NiTransformController
 {
     const void* const* vtable;
-    NiObjectPointer* base;
-    uint16_t maxSize;
-    uint16_t size;
-    uint16_t effectiveSize;
-    uint16_t growBy;
+    NiObjectPointer* m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
+    uint16_t m_usESize;
+    uint16_t m_usGrowBy;
 
     void NiTArray_SetSize_NiTransformController(unsigned int newMaxSize);
     void NiTArray_SetAt_NiTransformController(unsigned int index, const NiObjectPointer& element);
 
     void SetAtGrow(unsigned int index, const NiObjectPointer& element)
     {
-        if (index >= maxSize)
-            NiTArray_SetSize_NiTransformController(index + growBy);
+        if (index >= m_usMaxSize)
+            NiTArray_SetSize_NiTransformController(index + m_usGrowBy);
         NiTArray_SetAt_NiTransformController(index, element);
     }
 };
@@ -572,22 +572,22 @@ struct NiSequence
     const void* const* vtable;
     uint64_t unk08;
     uint64_t m_pcName;
-    NameArray names;
-    ObjectArray objects;
+    NiTPrimitiveArray_char_ptr m_kObjectName;
+    NiTObjectArray_NiPointer_NiTransformController m_kCtrl;
 
     unsigned int NiSequence_AddNameControllerPair(const char* name, NiRefObject* object);
 };
 
 unsigned int NiSequence::NiSequence_AddNameControllerPair(const char* apcName, NiRefObject* apController)
 {
-    unsigned int uiIndex = names.size;
+    unsigned int uiIndex = m_kObjectName.m_usSize;
     size_t length = strlen(apcName) + 1;
     char* copy = static_cast<char*>(NiMalloc_uint64(length));
     strcpy_s(copy, length, apcName);
-    names.SetAtGrow(uiIndex, copy);
-    objects.SetAtGrow(uiIndex, NiObjectPointer(apController));
+    m_kObjectName.SetAtGrow(uiIndex, copy);
+    m_kCtrl.SetAtGrow(uiIndex, NiObjectPointer(apController));
     // Drop the reference the temporary took; the array holds its own.
-    if (apController && _InterlockedDecrement(&apController->refCount) == 0)
+    if (apController && _InterlockedDecrement(&apController->m_uiRefCount) == 0)
         apController->DeleteThis();
     return uiIndex;
 }
@@ -617,7 +617,7 @@ void CreateNS_NiSequence_Create()
 // @f4 0x141c45600  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_char_NiTMallocInterface_char_ctor {
 // NiTArray<char*, NiTMallocInterface<char*>> (Gamebryo array of 8-byte char* elements: base, max size, size, used size, grow-by).  src: RTTI
-struct NiTArray_char {
+struct NiTArray_char_ptr_NiTMallocInterface_char {
     const void* const* vtable;
     void** m_pBase;
     uint16_t m_usMaxSize;
@@ -632,7 +632,7 @@ extern const void* const NiTArray_char_NiTMallocInterface_char_vftable[];
 void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTArray<char*, NiTMallocInterface<char*>>(maxSize, growBy)
-NiTArray_char* ConstructNiTArray_char(NiTArray_char* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
+NiTArray_char_ptr_NiTMallocInterface_char* ConstructNiTArray_char(NiTArray_char_ptr_NiTMallocInterface_char* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_char_NiTMallocInterface_char_vftable;
     array->m_usMaxSize = uiMaxSize;
@@ -651,7 +651,7 @@ NiTArray_char* ConstructNiTArray_char(NiTArray_char* array, uint16_t uiMaxSize, 
 // @f4 0x141c45650  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_ctor_NiTransformController {
 // NiTArray<NiPointer<NiTransformController>, NiTNewInterface<NiPointer<NiTransformController>>> (Gamebryo array: base, max size, size, used size, grow-by).  src: RTTI
-struct NiTArray_NiPointer_NiTransformController {
+struct NiTArray {
     const void* const* vtable;
     void** m_pBase;
     uint16_t m_usMaxSize;
@@ -666,7 +666,7 @@ extern const void* const NiTArray_vftable_NiTransformController[];
 void* NiTNewInterface_NiPointer_NiTransformController_Allocate(size_t count);
 
 // src: RTTI: constructor of NiTArray<NiPointer<NiTransformController>, NiTNewInterface<NiPointer<NiTransformController>>>(maxSize, growBy)
-NiTArray_NiPointer_NiTransformController* ConstructNiTArray_NiPointer_NiTransformController(NiTArray_NiPointer_NiTransformController* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
+NiTArray* ConstructNiTArray_NiPointer_NiTransformController(NiTArray* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_vftable_NiTransformController;
     array->m_usMaxSize = uiMaxSize;
@@ -694,7 +694,7 @@ NiTObjectArray_NiPointer_NiTransformController* ConstructNiTObjectArray_NiPointe
 namespace ns_NiTPrimitiveArray_char_ctor {
 // NiTPrimitiveArray<char*>, a NiTArray<char*, NiTMallocInterface<char*>> (Gamebryo array of 8-byte elements: base, max size, size, used size,
 // grow-by).  src: RTTI
-struct NiTPrimitiveArray_char {
+struct NiTPrimitiveArray_char_ptr {
     const void* const* vtable;
     void** m_pBase;
     uint16_t m_usMaxSize;
@@ -710,7 +710,7 @@ extern const void* const NiTPrimitiveArray_char_vftable[];
 void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTPrimitiveArray<char*>(maxSize, growBy) (base constructor inlined)
-NiTPrimitiveArray_char* ConstructNiTPrimitiveArray_char(NiTPrimitiveArray_char* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
+NiTPrimitiveArray_char_ptr* ConstructNiTPrimitiveArray_char(NiTPrimitiveArray_char_ptr* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_char_NiTMallocInterface_char_vftable;
     array->m_usMaxSize = uiMaxSize;
@@ -813,9 +813,9 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_char_NiTMallocInterface_char_vftable;
 
-struct ArrayObject {
+struct NiTArray_char_ptr_NiTMallocInterface_char {
     void* vtable;
-    void* items;
+    void* m_pBase;
 };
 
 void NiFree_NiMemoryDefines(void* memory);
@@ -823,10 +823,10 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
-void* NiTArray_char_NiTMallocInterface_char_scalar_deleting_dtor(ArrayObject* self, uint32_t flags)
+void* NiTArray_char_NiTMallocInterface_char_scalar_deleting_dtor(NiTArray_char_ptr_NiTMallocInterface_char* self, uint32_t flags)
 {
     self->vtable = &NiTArray_char_NiTMallocInterface_char_vftable;
-    NiFree_NiMemoryDefines(self->items);
+    NiFree_NiMemoryDefines(self->m_pBase);
 
     if ((flags & 1) != 0)
     {
@@ -849,9 +849,9 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_vftable_NiTransformController;
 
-struct ArrayObject {
+struct NiTArray {
     void* vtable;
-    void* items;
+    void* m_pBase;
 };
 
 void NiTNewInterface_NiPointer_NiTransformController_Deallocate(void* memory);
@@ -859,10 +859,10 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
-void* NiTArray_scalar_deleting_dtor_NiTransformController(ArrayObject* self, uint32_t flags)
+void* NiTArray_scalar_deleting_dtor_NiTransformController(NiTArray* self, uint32_t flags)
 {
     self->vtable = &NiTArray_vftable_NiTransformController;
-    NiTNewInterface_NiPointer_NiTransformController_Deallocate(self->items);
+    NiTNewInterface_NiPointer_NiTransformController_Deallocate(self->m_pBase);
 
     if ((flags & 1) != 0)
     {
@@ -885,9 +885,9 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_vftable_NiTransformController;
 
-struct ArrayObject {
+struct NiTObjectArray_NiPointer_NiTransformController {
     void* vtable;
-    void* items;
+    void* m_pBase;
 };
 
 void NiTNewInterface_NiPointer_NiTransformController_Deallocate(void* memory);
@@ -895,10 +895,10 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
-void* NiTObjectArray_NiPointer_NiTransformController_scalar_deleting_dtor(ArrayObject* self, uint32_t flags)
+void* NiTObjectArray_NiPointer_NiTransformController_scalar_deleting_dtor(NiTObjectArray_NiPointer_NiTransformController* self, uint32_t flags)
 {
     self->vtable = &NiTArray_vftable_NiTransformController;
-    NiTNewInterface_NiPointer_NiTransformController_Deallocate(self->items);
+    NiTNewInterface_NiPointer_NiTransformController_Deallocate(self->m_pBase);
 
     if ((flags & 1) != 0)
     {
@@ -921,9 +921,9 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_char_NiTMallocInterface_char_vftable;
 
-struct ArrayObject {
+struct NiTPrimitiveArray_char_ptr {
     void* vtable;
-    void* items;
+    void* m_pBase;
 };
 
 void NiFree_NiMemoryDefines(void* memory);
@@ -931,10 +931,10 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
-void* NiTPrimitiveArray_char_scalar_deleting_dtor(ArrayObject* self, uint32_t flags)
+void* NiTPrimitiveArray_char_scalar_deleting_dtor(NiTPrimitiveArray_char_ptr* self, uint32_t flags)
 {
     self->vtable = &NiTArray_char_NiTMallocInterface_char_vftable;
-    NiFree_NiMemoryDefines(self->items);
+    NiFree_NiMemoryDefines(self->m_pBase);
 
     if ((flags & 1) != 0)
     {
@@ -1035,7 +1035,7 @@ class Unk {
 public:
     void* unk00;
     void* unk08;
-    unsigned short unk10;
+    unsigned short m_usMaxSize;
     unsigned short unk12;
 
     unsigned short NiTArray_GetSize_NiTransformController();
@@ -1054,29 +1054,29 @@ namespace ns_NiTArray_char_NiTMallocInterface_char_RemoveAt {
 class NiObject;
 
 // An NiTArray of object pointers.  src: modding community (NiTArray)
-struct NiObjectArray {
+struct NiTArray_char_ptr_NiTMallocInterface_char {
     NiObject* NiTArray_char_NiTMallocInterface_char_RemoveAt(uint32_t index);
 
     uint64_t vtable;
-    NiObject** data;
-    uint16_t maxSize;
-    uint16_t size;
-    uint16_t effectiveSize;
-    uint16_t growBy;
+    NiObject** m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
+    uint16_t m_usESize;
+    uint16_t m_usGrowBy;
 };
 
 // Removes and returns the element at index; shrinks the size when it was the last one.
-NiObject* NiObjectArray::NiTArray_char_NiTMallocInterface_char_RemoveAt(uint32_t uiIndex) {
-    if (uiIndex >= size) {
+NiObject* NiTArray_char_ptr_NiTMallocInterface_char::NiTArray_char_NiTMallocInterface_char_RemoveAt(uint32_t uiIndex) {
+    if (uiIndex >= m_usSize) {
         return 0;
     }
-    NiObject* element = data[uiIndex];
-    data[uiIndex] = 0;
+    NiObject* element = m_pBase[uiIndex];
+    m_pBase[uiIndex] = 0;
     if (element) {
-        --effectiveSize;
+        --m_usESize;
     }
-    if (uiIndex == static_cast<uint32_t>(static_cast<uint16_t>(size - 1))) {
-        --size;
+    if (uiIndex == static_cast<uint32_t>(static_cast<uint16_t>(m_usSize - 1))) {
+        --m_usSize;
     }
     return element;
 }
@@ -1151,32 +1151,32 @@ public:
     NiAVObject* object;
 };
 
-class NiTArrayAV
+class NiTArray
 {
 public:
     NiPointer NiTArray_RemoveAt_NiTransformController(uint32_t index) throw();
 
     void* vtable;        // 0x00
-    NiPointer* base;     // 0x08
-    uint16_t maxSize;    // 0x10
-    uint16_t size;       // 0x12
-    uint16_t usedSize;   // 0x14
-    uint16_t growBy;     // 0x16
+    NiPointer* m_pBase;     // 0x08
+    uint16_t m_usMaxSize;    // 0x10
+    uint16_t m_usSize;       // 0x12
+    uint16_t m_usESize;   // 0x14
+    uint16_t m_usGrowBy;     // 0x16
 };
 
-NiPointer NiTArrayAV::NiTArray_RemoveAt_NiTransformController(uint32_t uiIndex) throw()
+NiPointer NiTArray::NiTArray_RemoveAt_NiTransformController(uint32_t uiIndex) throw()
 {
-    if (uiIndex >= size)
+    if (uiIndex >= m_usSize)
         return NiPointer();
 
-    NiPointer element = base[uiIndex];
-    base[uiIndex].Reset();
+    NiPointer element = m_pBase[uiIndex];
+    m_pBase[uiIndex].Reset();
     if (element.object)
-        --usedSize;
+        --m_usESize;
 
-    uint32_t last = (uint16_t)(size - 1);
+    uint32_t last = (uint16_t)(m_usSize - 1);
     if (uiIndex == last)
-        size = (uint16_t)last;
+        m_usSize = (uint16_t)last;
 
     return element;
 }
@@ -1186,30 +1186,30 @@ NiPointer NiTArrayAV::NiTArray_RemoveAt_NiTransformController(uint32_t uiIndex) 
 namespace ns_NiTArray_char_NiTMallocInterface_char_SetAt {
 // Stores a pointer into a slot of a sparse pointer array, growing the used size and keeping the occupied count.
 
-struct SlotArray
+struct NiTArray_char_ptr_NiTMallocInterface_char
 {
     void*           owner;
-    void**          slots;
-    unsigned short  capacity;
-    unsigned short  size;
-    unsigned short  occupied;
+    void**          m_pBase;
+    unsigned short  m_usMaxSize;
+    unsigned short  m_usSize;
+    unsigned short  m_usESize;
 };
 
-void NiTArray_char_NiTMallocInterface_char_SetAt(SlotArray* array, unsigned int uiIndex, void** element)
+void NiTArray_char_NiTMallocInterface_char_SetAt(NiTArray_char_ptr_NiTMallocInterface_char* array, unsigned int uiIndex, void** element)
 {
-    if (uiIndex >= array->size) {
-        array->size = (unsigned short)(uiIndex + 1);
+    if (uiIndex >= array->m_usSize) {
+        array->m_usSize = (unsigned short)(uiIndex + 1);
         if (*element) {
-            ++array->occupied;
+            ++array->m_usESize;
         }
     } else if (*element) {
-        if (!array->slots[uiIndex]) {
-            ++array->occupied;
+        if (!array->m_pBase[uiIndex]) {
+            ++array->m_usESize;
         }
-    } else if (array->slots[uiIndex]) {
-        --array->occupied;
+    } else if (array->m_pBase[uiIndex]) {
+        --array->m_usESize;
     }
-    array->slots[uiIndex] = *element;
+    array->m_pBase[uiIndex] = *element;
 }
 }   // namespace ns_NiTArray_char_NiTMallocInterface_char_SetAt
 
@@ -1297,22 +1297,22 @@ void NiTArray<NiPointer<NiTransformController>, NiTNewInterface<NiPointer<NiTran
 
 // @f4 0x141c45f30  gamebryo/corelibs/nimain/NiTArray.inl:189
 namespace ns_NiTArray_char_NiTMallocInterface_char_SetAtGrow {
-struct Object
+struct NiTArray_char_ptr_NiTMallocInterface_char
 {
     uint8_t unknown000[0x10];
-    uint16_t count;
+    uint16_t m_usMaxSize;
     uint8_t unknown012[0x4];
-    uint16_t offset;
+    uint16_t m_usGrowBy;
 };
 
-void NiTArray_char_NiTMallocInterface_char_SetSize(Object* object, uint32_t index);
-void NiTArray_char_NiTMallocInterface_char_SetAt(Object* object, uint32_t index, void* context);
+void NiTArray_char_NiTMallocInterface_char_SetSize(NiTArray_char_ptr_NiTMallocInterface_char* object, uint32_t index);
+void NiTArray_char_NiTMallocInterface_char_SetAt(NiTArray_char_ptr_NiTMallocInterface_char* object, uint32_t index, void* context);
 
-uint32_t NiTArray_char_NiTMallocInterface_char_SetAtGrow(Object* object, uint32_t uiIndex, void* element)
+uint32_t NiTArray_char_NiTMallocInterface_char_SetAtGrow(NiTArray_char_ptr_NiTMallocInterface_char* object, uint32_t uiIndex, void* element)
 {
-    if (uiIndex >= object->count)
+    if (uiIndex >= object->m_usMaxSize)
     {
-        NiTArray_char_NiTMallocInterface_char_SetSize(object, object->offset + uiIndex);
+        NiTArray_char_NiTMallocInterface_char_SetSize(object, object->m_usGrowBy + uiIndex);
     }
     NiTArray_char_NiTMallocInterface_char_SetAt(object, uiIndex, element);
     return uiIndex;
@@ -1323,25 +1323,25 @@ uint32_t NiTArray_char_NiTMallocInterface_char_SetAtGrow(Object* object, uint32_
 namespace ns_NiTArray_SetAtGrow_NiTransformController {
 struct ArrayEntry;
 
-struct IndexedArray
+struct NiTArray
 {
     ArrayEntry* entries;
-    void* allocator;
-    uint16_t capacity;
-    uint16_t count;
-    uint16_t firstFree;
-    uint16_t growth;
+    void* m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
+    uint16_t m_usESize;
+    uint16_t m_usGrowBy;
 
     uint32_t NiTArray_SetAtGrow_NiTransformController(uint32_t index, const ArrayEntry& entry);
 };
 
-void NiTArray_SetSize_NiTransformController(IndexedArray* array, uint32_t capacity);
-void NiTArray_SetAt_NiTransformController(IndexedArray* array, uint32_t index, const ArrayEntry& entry);
+void NiTArray_SetSize_NiTransformController(NiTArray* array, uint32_t capacity);
+void NiTArray_SetAt_NiTransformController(NiTArray* array, uint32_t index, const ArrayEntry& entry);
 
-uint32_t IndexedArray::NiTArray_SetAtGrow_NiTransformController(uint32_t uiIndex, const ArrayEntry& element)
+uint32_t NiTArray::NiTArray_SetAtGrow_NiTransformController(uint32_t uiIndex, const ArrayEntry& element)
 {
-    if (uiIndex >= static_cast<uint32_t>(capacity))
-        NiTArray_SetSize_NiTransformController(this, uiIndex + growth);
+    if (uiIndex >= static_cast<uint32_t>(m_usMaxSize))
+        NiTArray_SetSize_NiTransformController(this, uiIndex + m_usGrowBy);
     NiTArray_SetAt_NiTransformController(this, uiIndex, element);
     return uiIndex;
 }
@@ -1353,50 +1353,50 @@ namespace ns_NiTArray_char_NiTMallocInterface_char_SetSize {
 // block is reallocated, and the vacated slots of the new block are nulled.
 // count tracks the number of non-null entries in the array.
 
-struct PointerArray
+struct NiTArray_char_ptr_NiTMallocInterface_char
 {
     void* vtable;
-    void** data;
-    uint16_t capacity;
-    uint16_t size;
-    uint16_t count;
+    void** m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
+    uint16_t m_usESize;
 };
 
 void* NiMalloc_uint64(size_t size);
 void NiFree_NiMemoryDefines(void* memory);
 
-void NiTArray_char_NiTMallocInterface_char_SetSize(PointerArray* array, uint16_t uiMaxSize)
+void NiTArray_char_NiTMallocInterface_char_SetSize(NiTArray_char_ptr_NiTMallocInterface_char* array, uint16_t uiMaxSize)
 {
-    if (uiMaxSize == array->capacity)
+    if (uiMaxSize == array->m_usMaxSize)
         return;
 
-    if (uiMaxSize < array->size)
+    if (uiMaxSize < array->m_usSize)
     {
-        for (uint16_t i = uiMaxSize; i < array->size; ++i)
+        for (uint16_t i = uiMaxSize; i < array->m_usSize; ++i)
         {
-            if (array->data[i])
+            if (array->m_pBase[i])
             {
-                array->data[i] = 0;
-                --array->count;
+                array->m_pBase[i] = 0;
+                --array->m_usESize;
             }
         }
-        array->size = uiMaxSize;
+        array->m_usSize = uiMaxSize;
     }
 
-    void** pSaveBase = array->data;
-    array->capacity = uiMaxSize;
+    void** pSaveBase = array->m_pBase;
+    array->m_usMaxSize = uiMaxSize;
 
     if (uiMaxSize != 0)
     {
-        array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
-        for (uint16_t i = 0; i < array->size; ++i)
-            array->data[i] = pSaveBase[i];
-        for (uint16_t j = array->size; j < array->capacity; ++j)
-            array->data[j] = 0;
+        array->m_pBase = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
+        for (uint16_t i = 0; i < array->m_usSize; ++i)
+            array->m_pBase[i] = pSaveBase[i];
+        for (uint16_t j = array->m_usSize; j < array->m_usMaxSize; ++j)
+            array->m_pBase[j] = 0;
     }
     else
     {
-        array->data = 0;
+        array->m_pBase = 0;
     }
 
     NiFree_NiMemoryDefines(pSaveBase);

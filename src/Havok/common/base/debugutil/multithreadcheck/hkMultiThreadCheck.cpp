@@ -16,12 +16,12 @@
 struct FlagsObject
 {
     uint64_t unk00;
-    uint16_t flags;
+    uint16_t m_markCount;
 };
 
 void hkMultiThreadCheck_disableChecks(FlagsObject* object)
 {
-    object->flags |= 0x8000;
+    object->m_markCount |= 0x8000;
 }
 
 // @f4 0x14175afe0  Havok/common/base/debugutil/multithreadcheck/hkMultiThreadCheck.cpp:322
@@ -42,14 +42,14 @@ void hkMultiThreadCheck_enableChecks(hkMultiThreadCheck* self)
 
 // @f4 0x14175b010  Havok/common/base/debugutil/multithreadcheck/hkMultiThreadCheck.cpp:332
 struct UnkObject {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint16_t flags;
+    uint32_t m_threadId;
+    uint32_t m_stackTraceId;
+    uint16_t m_markCount;
 };
 
 void hkMultiThreadCheck_reenableChecks(UnkObject* obj)
 {
-    obj->flags &= 0x7fff;
+    obj->m_markCount &= 0x7fff;
 }
 
 // @f4 0x14175b020  Havok/common/base/debugutil/multithreadcheck/hkMultiThreadCheck.cpp:235

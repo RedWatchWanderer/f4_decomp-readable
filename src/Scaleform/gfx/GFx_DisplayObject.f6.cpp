@@ -319,7 +319,7 @@ class DisplayObjectBase;
 struct MovieImpl {
   char movieState[88];
   struct LevelInfo {
-    unsigned level;
+    unsigned Level;
     DisplayObjectBase *pSprite;
   } *MovieLevels;
   char levelStorage[40];

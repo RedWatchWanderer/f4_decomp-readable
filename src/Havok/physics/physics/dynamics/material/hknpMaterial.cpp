@@ -107,10 +107,10 @@ uint16_t hkUFloat8_getEncodedFloat(uint8_t v);
 
 union FloatBits { uint32_t u; float f; };
 
-struct Src { uint8_t v; float hkUFloat8_operator_cast_float(); };
+struct Src { uint8_t m_value; float hkUFloat8_operator_cast_float(); };
 float Src::hkUFloat8_operator_cast_float()
 {
-    uint16_t h = hkUFloat8_getEncodedFloat(v);
+    uint16_t h = hkUFloat8_getEncodedFloat(m_value);
     FloatBits b;
     b.u = ((uint32_t)h + 0x3b800) << 12;
     return h ? b.f : 0.0f;

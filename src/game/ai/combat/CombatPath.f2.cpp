@@ -11,7 +11,7 @@ class CombatPath;
 class CombatPathRequestLanding
 {
 public:
-    CombatPathingRequest* vft;
+    CombatPathingRequest* spRequest;
     uint32_t hLandingRef;
     float fHeading;
     uint32_t eLandingType;
@@ -36,14 +36,14 @@ public:
 __forceinline void SetupRequestImpl(CombatPathRequestLanding* initial, CombatPath* apPath,
                                     CombatPathRequestLanding* request)
 {
-    void* adapter = initial->vft;
+    void* adapter = initial->spRequest;
     float heading = initial->fHeading;
     *(uint8_t*)((uint8_t*)adapter + 0x83) &= 0xF7;
     *(uint8_t*)((uint8_t*)adapter + 0x83) |= 4;
     *(uint32_t*)((uint8_t*)adapter + 0x54) = 0;
     *(float*)((uint8_t*)adapter + 0x48) = heading;
 
-    CombatPath* path = *(CombatPath**)((uint8_t*)request->vft + 0x168);
+    CombatPath* path = *(CombatPath**)((uint8_t*)request->spRequest + 0x168);
     if (path)
         _InterlockedIncrement((long*)((uint8_t*)path + 8));
 
@@ -58,7 +58,7 @@ __forceinline void SetupRequestImpl(CombatPathRequestLanding* initial, CombatPat
     uint32_t handle = request->hLandingRef;
     *(uint32_t*)((uint8_t*)path + 0x160) = handle;
     *(uint32_t*)((uint8_t*)_AddressOfReturnAddress() + 8) = handle;
-    *(uint16_t*)((uint8_t*)request->vft + 0xba) |= 1;
+    *(uint16_t*)((uint8_t*)request->spRequest + 0xba) |= 1;
 
     if (_InterlockedDecrement((long*)((uint8_t*)path + 8)) == 0)
     {

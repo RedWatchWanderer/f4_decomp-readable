@@ -115,20 +115,20 @@ template<class K, class V, class Entry, class Alloc, unsigned BlockSize, unsigne
 class BSTBTreePolicy : public Alloc {
 public:
     struct Node {
-        Entry entries[6];
-        Node* children[7];
-        unsigned count;
+        Entry Entries[6];
+        Node* pNodes[7];
+        unsigned uiUsedEntries;
     };
     unsigned size;
-    unsigned capacity;
-    Node* root;
-    Node* freeList;
+    unsigned Map_uiAllocatedSize;
+    Node* Map_pRoot;
+    Node* Map_pAvailNodes;
 
-    BSTBTreePolicy() : size(0), capacity(6), root(0), freeList(0) {
+    BSTBTreePolicy() : size(0), Map_uiAllocatedSize(6), Map_pRoot(0), Map_pAvailNodes(0) {
         Node* node = static_cast<Node*>(this->Allocate(BlockSize));
-        node->count = 0;
-        node->children[0] = 0;
-        root = node;
+        node->uiUsedEntries = 0;
+        node->pNodes[0] = 0;
+        Map_pRoot = node;
     }
     ~BSTBTreePolicy();
     bool QContainsKeyImpl(const K& key) const;
@@ -136,22 +136,22 @@ public:
 
     // Q14: The queue and output tests search the tree directly. Input tests call QContainsKeyImpl.
     bool Contains(const K& key) const {
-        const Node* node = root;
+        const Node* node = Map_pRoot;
         while (node) {
             unsigned left = 0;
-            unsigned right = node->count;
+            unsigned right = node->uiUsedEntries;
             if (right) {
                 do {
                     unsigned mid = (left + right) >> 1;
-                    if (key <= node->entries[mid].key)
+                    if (key <= node->Entries[mid].key)
                         right = mid;
                     else
                         left = mid + 1;
                 } while (left < right);
-                if (right < node->count && node->entries[right].key == key)
+                if (right < node->uiUsedEntries && node->Entries[right].key == key)
                     return true;
             }
-            node = node->children[right];
+            node = node->pNodes[right];
         }
         return false;
     }
@@ -418,15 +418,15 @@ struct NodeFunction {
     }
 };
 struct VisitNode {
-    NodeFunction* function;
+    NodeFunction* arVisitor;
 };
 void BSTScatterTableBase_ForEachImpl_BSTSet(ScatterStorage<PowerUtils::AdjacencyEntry>*, VisitNode*);
 
 struct VisitPowerLink {
-    TESObjectREFR*& ref;
-    unsigned& result;
-    RefQueue& queue;
-    RefSet& processed;
+    TESObjectREFR*& prefr;
+    unsigned& logicResult;
+    RefQueue& nodeQueue;
+    RefSet& processedNodeSet;
 };
 void ExtraDataList_ForEachPowerLink_lambda_37f697e8(ExtraDataList*, VisitPowerLink*);
 __forceinline void CallForEachPowerLink(TESObjectREFR* pRef, VisitPowerLink& v) {

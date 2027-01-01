@@ -105,27 +105,27 @@ public:
 };
 class DialogueItem {
 public:
-  char responses[0x18];
+  char lResponses[0x18];
   TESTopicInfo *pInfo;
   TESTopic *pTopic;
 };
 class BSSoundHandle {
 public:
-  BSSoundHandle() : soundID(~0u), assumeSuccess(false), state(0) {}
-  unsigned soundID;
-  bool assumeSuccess;
-  char state;
+  BSSoundHandle() : iSoundID(~0u), bAssumeSuccess(false), eState(0) {}
+  unsigned iSoundID;
+  bool bAssumeSuccess;
+  char eState;
 };
 class ExtraSayToTopicInfo {
 public:
   char extraData[0x20];
-  DialogueItem *pDialogueItem;
-  char responseData[8];
+  DialogueItem *pItem;
+  char pExclusiveBranch[8];
   BSSoundHandle SoundHandle;
   const BGSSoundOutput *pSoundOutput;
   const BGSSoundCategory *pCategory;
-  float fVoiceTimer, fVoiceTime;
-  bool bPaused, bSoundFinished;
+  float fVoiceTimer, fVoiceLengthTotal;
+  bool bVoicePaused, bVoiceDone;
 };
 class TESObjectREFR : public TESForm {
 public:
@@ -149,7 +149,7 @@ public:
   virtual void CheckForCurrentAliasPackage();
   virtual BGSScene *GetCurrentScene() const;
   void *handleVtable;
-  unsigned handleRefCount;
+  unsigned m_uiRefCount;
   char referenceData[0x100 - 0x2c];
   ExtraDataList *spExtraList;
 };
@@ -166,12 +166,12 @@ public:
   bool bMenuOpen, bShutMenu, bCanSkip, bShuttingDown;
   void SpeakerShutMenu(TESObjectREFR *, BGSScene *, bool);
 };
-class RefHandle {
+class BSPointerHandle_TESObjectREFR {
 public:
-  unsigned value;
-  RefHandle() {}
-  RefHandle(unsigned h) : value(h) {}
-  RefHandle(const RefHandle &h) : value(h.value) {}
+  unsigned iBits;
+  BSPointerHandle_TESObjectREFR() {}
+  BSPointerHandle_TESObjectREFR(unsigned h) : iBits(h) {}
+  BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR &h) : iBits(h.iBits) {}
 };
 class SubtitleManager;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
@@ -180,9 +180,9 @@ extern SubtitleManager *BSTSingletonSDMBase_pinstanceS_SubtitleManager;
 extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern float appTimer_fDelta;
 extern SettingT<GameSettingCollection> fGameplayVoiceFilePadding;
-extern RefHandle &BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(RefHandle &, TESObjectREFR *);
+extern BSPointerHandle_TESObjectREFR &BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(BSPointerHandle_TESObjectREFR &, TESObjectREFR *);
 extern BGSScene *TESTopic_GetSceneforTopic(TESTopic *);
-extern void AIProcess_SetTarget(AIProcess *, Actor *, RefHandle);
+extern void AIProcess_SetTarget(AIProcess *, Actor *, BSPointerHandle_TESObjectREFR);
 extern class ExtraSayToTopicInfo *ExtraDataList_GetSayToExtra(ExtraDataList const *self);
 extern void TESObjectREFR_TalkingSequenceUpdate(TESObjectREFR *self);
 extern void TESObjectREFR_TalkingSequenceStop(TESObjectREFR *self);
@@ -211,23 +211,23 @@ extern unsigned __int64 BSSoundHandle_GetDuration(BSSoundHandle const *self);
 void TESObjectREFR::UpdateSoundCallBack(bool abEndSceneAction) {
   ExtraSayToTopicInfo *info = ExtraDataList_GetSayToExtra(spExtraList);
   if (info) {
-    if (info->bPaused)
+    if (info->bVoicePaused)
       return;
     TESObjectREFR_TalkingSequenceUpdate(this);
-    if (info->bSoundFinished) {
+    if (info->bVoiceDone) {
       TESObjectREFR_TalkingSequenceStop(this);
-      RefHandle hhandle;
-      if (!(handleRefCount & 0x3ff)) {
-        hhandle.value = BSUntypedPointerHandle_21_5_hNull;
+      BSPointerHandle_TESObjectREFR hhandle;
+      if (!(m_uiRefCount & 0x3ff)) {
+        hhandle.iBits = BSUntypedPointerHandle_21_5_hNull;
       } else {
-        RefHandle created;
+        BSPointerHandle_TESObjectREFR created;
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(created, this);
         hhandle = created;
       }
       DialogueItem *item = ExtraDataList_GetExtraSayToTopicDialogueItem(spExtraList);
       if (item && DialogueItem_GetCurrentResponse(item)) {
         if (DialogueItem_GetCurrentResponse(item)) {
-          info->bSoundFinished = false;
+          info->bVoiceDone = false;
           SubtitleManager_HideSubtitle(BSTSingletonSDMBase_pinstanceS_SubtitleManager, this);
           BSSoundHandle handle;
           TESObjectREFR_VoiceSoundFunction(this, handle, 0, 0, info->pSoundOutput,
@@ -249,19 +249,19 @@ void TESObjectREFR::UpdateSoundCallBack(bool abEndSceneAction) {
         ExtraDataList_RemoveSayToInfoExtra(spExtraList);
         SubtitleManager_HideSubtitle(BSTSingletonSDMBase_pinstanceS_SubtitleManager, this);
         if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen &&
-            BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hSpeaker == hhandle.value)
+            BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hSpeaker == hhandle.iBits)
           MenuTopicManager_SetSpeaker(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, 0);
       }
     } else if (info->fVoiceTimer >= 0.0f) {
       info->fVoiceTimer -= appTimer_fDelta;
       if (info->fVoiceTimer < 0.0f) {
-        info->bSoundFinished = true;
+        info->bVoiceDone = true;
         SubtitleManager_HideSubtitle(BSTSingletonSDMBase_pinstanceS_SubtitleManager, this);
-        DialogueItem_RunStartSceneOnEndResult(info->pDialogueItem);
+        DialogueItem_RunStartSceneOnEndResult(info->pItem);
         AIProcess_SetTarget(pPlayer_2->pCurrentProcess, pPlayer_2,
-                      RefHandle(BSUntypedPointerHandle_21_5_hNull));
+                      BSPointerHandle_TESObjectREFR(BSUntypedPointerHandle_21_5_hNull));
         if (this == MenuTopicManager_GetActorIsInDialogue(BSTSingletonSDMBase_pinstanceS_MenuTopicManager) &&
-            (!info->pDialogueItem || DialogueItem_QOnLastResponse(info->pDialogueItem)))
+            (!info->pItem || DialogueItem_QOnLastResponse(info->pItem)))
           MenuTopicManager_SetCanSkip(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, true);
       }
     } else if ((BSSoundHandle_IsReady(&info->SoundHandle) &&
@@ -275,7 +275,7 @@ void TESObjectREFR::UpdateSoundCallBack(bool abEndSceneAction) {
         float adjustedTime = fGameplayVoiceFilePadding.uValue.f + soundDurationSecs;
         info->fVoiceTimer = adjustedTime > 4.0f ? adjustedTime : 4.0f;
       }
-      info->fVoiceTime = info->fVoiceTimer;
+      info->fVoiceLengthTotal = info->fVoiceTimer;
     }
   } else {
     MenuTopicManager *menu = BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
@@ -416,7 +416,7 @@ public:
 // src: PC_PDB_2019 (LOADED_REF_DATA)
 struct LOADED_REF_DATA {
     uint64_t HandleList_pHead;
-    NiAVObject* data3D;   // 0x08  src: modding community
+    NiAVObject* m_spData3D;   // 0x08  src: modding community
 };
 
 
@@ -437,7 +437,7 @@ public:
         if (this == TESObjectREFR_pBackgroundLoadingRef) {
             p3D = TESObjectREFR_pBackgroundLoading3D;
         } else if (pLoadedData) {
-            p3D = pLoadedData->data3D;
+            p3D = pLoadedData->m_spData3D;
         }
         return p3D;
     }
@@ -450,7 +450,7 @@ public:
     uint64_t unk048;
     uint64_t unk050;
     uint64_t unk058;
-    uint64_t unk060;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk070;
     uint64_t unk078;
@@ -825,11 +825,11 @@ public:
   virtual void ReservedSlot5F();
   virtual void ReservedSlot60();
   virtual void StopCurrentDialogue(bool);
-  char form[8];
-  unsigned flags;
-  bool TestFlag(unsigned b) const { return (flags >> b) & 1; }
+  char SourceFiles[8];
+  unsigned iFormFlags;
+  bool TestFlag(unsigned b) const { return (iFormFlags >> b) & 1; }
   char referenceState[0xbc];
-  NiPoint3A location;
+  NiPoint3A data_Location;
   char transform[16];
   LOADED_REF_DATA *pLoadedData;
   BGSInventoryList* pInventoryList;
@@ -879,7 +879,7 @@ bool TESObjectREFR::UpdateInDialogue(DialogueResponse *apResponse,
         object = TESObjectREFR_pBackgroundLoading3D;
       else if (pLoadedData)
         object = pLoadedData->m_spData3D;
-      float fdistance = BSAudioManager_GetListenerDistance(&BSAudioManager_QInstance(), location);
+      float fdistance = BSAudioManager_GetListenerDistance(&BSAudioManager_QInstance(), data_Location);
       BSSoundHandle soundHand;
       BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), soundHand,
                     *apResponse->pVoiceSound,
@@ -887,7 +887,7 @@ bool TESObjectREFR::UpdateInDialogue(DialogueResponse *apResponse,
       if (object)
         BSSoundHandle_SetObjectToFollow(&soundHand, object);
       else
-        BSSoundHandle_SetPosition(&soundHand, location);
+        BSSoundHandle_SetPosition(&soundHand, data_Location);
       BSSoundHandle_Play(&soundHand);
     }
     BSSoundHandle phan;
@@ -942,7 +942,7 @@ bool TESObjectREFR::UpdateInDialogue(DialogueResponse *apResponse,
   if (player && !player->TestFlag(11) && !player->TestFlag(5) &&
       TESObjectREFR_Util_ExistInSameSpace(this, player, true))
     square = SquaredLength(
-        _mm_sub_ps(_mm_load_ps(&player->location.x), _mm_load_ps(&location.x)));
+        _mm_sub_ps(_mm_load_ps(&player->data_Location.x), _mm_load_ps(&data_Location.x)));
   if (square < fAIInDialogueModeSlowDownPlayerDistance_uValue_str * fAIInDialogueModeSlowDownPlayerDistance_uValue_str &&
       !PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12))
     BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuSlow = true;
@@ -957,7 +957,7 @@ bool TESObjectREFR::UpdateInDialogue(DialogueResponse *apResponse,
     if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->fNotInMenuTimer <= 0.0f)
       BGSScene_SetPlayerWalkAway(GetCurrentScene(), true);
     else if (SqrDistance(delta, BSTSingletonSDMBase_pinstanceS_MenuTopicManager->CenterPoint,
-                         pPlayer_2->location) <= limit * limit) {
+                         pPlayer_2->data_Location) <= limit * limit) {
       MenuTopicManager_Initialize(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, this, false, 0, false);
       BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bShowhelpbutton = true;
     }
@@ -965,7 +965,7 @@ bool TESObjectREFR::UpdateInDialogue(DialogueResponse *apResponse,
   if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bShutMenu && GetCurrentScene()) {
     if (!GetCurrentScene()->TestFlag(9) &&
         SqrDistance(delta, BSTSingletonSDMBase_pinstanceS_MenuTopicManager->CenterPoint,
-                    pPlayer_2->location) > limit * limit) {
+                    pPlayer_2->data_Location) > limit * limit) {
       if (!GetCurrentScene()->AllowWalkAway(6))
         BGSScene_SetPlayerWalkAway(GetCurrentScene(), true);
       else if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->fNotInMenuTimer <= 0.0f) {
@@ -996,11 +996,11 @@ void BSSoundHandle_Pause(BSSoundHandle* handle);
 struct ExtraSayToTopicInfo
 {
     uint8_t pad00[0x30];
-    BSSoundHandle sound;  // 0x30
+    BSSoundHandle SoundHandle;  // 0x30
     uint8_t pad38[0x10];
-    float timer;        // 0x48
+    float fVoiceTimer;        // 0x48
     uint8_t pad4c[4];
-    bool stopped;       // 0x50
+    bool bVoicePaused;       // 0x50
 };
 
 class TESObjectREFR
@@ -1009,19 +1009,19 @@ public:
     void PauseCurrentDialogue();
 
     uint8_t pad00[0x100];
-    ExtraDataList* extraList;  // 0x100
+    ExtraDataList* spExtraList;  // 0x100
 };
 
 // Stops the topic the reference is saying, if any: halts its sound when it is playing or its timer is running.
 void TESObjectREFR::PauseCurrentDialogue()
 {
-    ExtraSayToTopicInfo* psayextra = (ExtraSayToTopicInfo*)GetSayToTopicInfoExtraData(extraList);
+    ExtraSayToTopicInfo* psayextra = (ExtraSayToTopicInfo*)GetSayToTopicInfoExtraData(spExtraList);
     if (psayextra)
     {
-        BSSoundHandle handle = psayextra->sound;
-        if (BSSoundHandle_IsValid(&handle) || psayextra->timer > 0.0f)
+        BSSoundHandle handle = psayextra->SoundHandle;
+        if (BSSoundHandle_IsValid(&handle) || psayextra->fVoiceTimer > 0.0f)
             BSSoundHandle_Pause(&handle);
-        psayextra->stopped = true;
+        psayextra->bVoicePaused = true;
     }
 }
 }   // namespace ns_TESObjectREFR_PauseCurrentDialogue
@@ -1046,11 +1046,11 @@ class ExtraSayToTopicInfo : public BSExtraData
 {
 public:
     uint8_t  unk18[0x18];
-    uint64_t sound;    // 0x30
+    uint64_t SoundHandle;    // 0x30
     uint8_t  unk38[0x10];
-    float    duration; // 0x48
+    float    fVoiceTimer; // 0x48
     uint32_t fVoiceLengthTotal;
-    bool     active;   // 0x50
+    bool     bVoicePaused;   // 0x50
 };
 
 struct TESObjectREFR
@@ -1068,12 +1068,12 @@ void TESObjectREFR::TESObjectREFR_ResumeCurrentDialogue()
     if (psayextra)
     {
         SoundHandle handle;
-        handle.value = psayextra->sound;
-        if (handle.BSSoundHandle_IsValid() || psayextra->duration > 0.0f)
+        handle.value = psayextra->SoundHandle;
+        if (handle.BSSoundHandle_IsValid() || psayextra->fVoiceTimer > 0.0f)
         {
             handle.BSSoundHandle_Play();
         }
-        psayextra->active = false;
+        psayextra->bVoicePaused = false;
     }
 }
 }   // namespace ns_TESObjectREFR_ResumeCurrentDialogue
@@ -1088,13 +1088,13 @@ class NiUpdateData
 {
 public:
     NiUpdateData(float afTime = 0.0f, uint32_t auiFlags = 0) throw()
-        : fTime(afTime), pCamera(0), uiFlags(auiFlags), uiRenderObjects(0), uiFadeNodeDepth(0) {}
+        : fTime(afTime), pCamera(0), Flags(auiFlags), RenderObjects(0), FadeNodeDepth(0) {}
 
     float fTime;
     NiCamera* pCamera;
-    uint32_t uiFlags;
-    uint32_t uiRenderObjects;
-    uint32_t uiFadeNodeDepth;
+    uint32_t Flags;
+    uint32_t RenderObjects;
+    uint32_t FadeNodeDepth;
 };
 
 extern float TESObjectREFR_GetScale(TESObjectREFR const* self) throw();                  // TESObjectREFR::GetScale
@@ -1106,7 +1106,7 @@ class NiAVObject
 public:
     void* vfptr;
     char pad08[0x64];
-    float fLocalScale;   // 0x6c
+    float m_kLocal_m_fScale;   // 0x6c
 };
 
 class TESForm
@@ -1141,7 +1141,7 @@ public:
     char pad08[0x12];
     unsigned char cFormType;   // 0x1a
     char pad1b[0xe0 - 0x1b];
-    TESForm* objectReference;  // 0xe0
+    TESForm* data_pObjectReference;  // 0xe0
     char pade8[0x108 - 0xe8];
     uint16_t usRefScale;       // 0x108
 
@@ -1151,8 +1151,8 @@ public:
 // src: PC_PDB_2019 0x1403f85b0
 void TESObjectREFR::SetScale(float afNewscale)
 {
-    if (!objectReference || !objectReference->methods->IsBoundObject(objectReference) || objectReference->cFormType == TXST_ID ||
-        objectReference == pWaterCurrentMarker || objectReference == pCellWaterCurrentMarker)
+    if (!data_pObjectReference || !data_pObjectReference->methods->IsBoundObject(data_pObjectReference) || data_pObjectReference->cFormType == TXST_ID ||
+        data_pObjectReference == pWaterCurrentMarker || data_pObjectReference == pCellWaterCurrentMarker)
     {
         float fScale = afNewscale * 100.0f;
         int iScale = (int)fScale;
@@ -1172,7 +1172,7 @@ void TESObjectREFR::SetScale(float afNewscale)
             NiAVObject* p1st3D = pPlayer_2->methods->GetCurrent3D(pPlayer_2, true);
             if (p1st3D)
             {
-                p1st3D->fLocalScale = fabsf(fNewScale);
+                p1st3D->m_kLocal_m_fScale = fabsf(fNewScale);
                 NiUpdateData UpdateData(0.0f, 2);
                 NiAVObject_UpdateSelected(p1st3D, UpdateData);
             }
@@ -1182,7 +1182,7 @@ void TESObjectREFR::SetScale(float afNewscale)
             p3D = methods->Get3D(this);
         if (p3D)
         {
-            p3D->fLocalScale = fabsf(fNewScale);
+            p3D->m_kLocal_m_fScale = fabsf(fNewScale);
             if (changeScale)
             {
                 TESObjectREFR* pActor = cFormType == ACHR_ID ? this : 0;
@@ -1512,16 +1512,16 @@ public:
     float GetWeight(InventoryWeightFunctor& functor) const;
 
     char pad[0x70];
-    float cachedWeight;
+    float fCachedWeight;
 };
 
 class TESBoundObject;
 class TESObjectREFR {
 public:
     char pad0[0x1a];
-    unsigned char formType;
+    unsigned char cFormType;
     char pad1[0xc4];
-    TESBoundObject* baseForm;
+    TESBoundObject* data_pObjectReference;
     char pad2[0x10];
     BGSInventoryList* pInventoryList;
     char pad3[0x10];
@@ -1564,14 +1564,14 @@ float TESObjectREFR::GetWeightInContainer()
 {
     if (pInventoryList)
     {
-        bool needsUpdate = BGSInventoryList_CACHED_WEIGHT_DIRTY == pInventoryList->cachedWeight;
+        bool needsUpdate = BGSInventoryList_CACHED_WEIGHT_DIRTY == pInventoryList->fCachedWeight;
         CalcContainerWeight functor;
         functor.w0 = functor.w1 = functor.w2 = functor.w3 = 0;
         functor.pRef = this;
         functor.vptr = &CalcContainerWeight_vftable;
         functor.pExtra = nullptr;
         float fweight = pInventoryList->GetWeight(*(BGSInventoryList::InventoryWeightFunctor*)&functor);
-        Actor* pactor = formType == 0x41 ? (Actor*)this : nullptr;
+        Actor* pactor = cFormType == 0x41 ? (Actor*)this : nullptr;
         if (pactor)
         {
             if (pactor == TESObjectREFR_pPlayerRefr)
@@ -1593,7 +1593,7 @@ float TESObjectREFR::GetWeightInContainer()
     }
     else
     {
-        void* form = baseForm;
+        void* form = data_pObjectReference;
         if (form)
         {
             TESContainer* container = (TESContainer*)TESForm_GetFormComponent_2(form, 0x544e4343);
@@ -1612,8 +1612,8 @@ struct ActorValueEventSource;
 
 struct ActorValueChangeEvent
 {
-    const ActorValueInfo* value;
-    TESObjectREFR* reference;
+    const ActorValueInfo* rActorValue;
+    TESObjectREFR* pOwnerOfValue;
 };
 
 struct ReferenceDispatch
@@ -1698,15 +1698,15 @@ struct TESObjectREFR
 struct ActorValueInfo : TESForm
 {
     const void* fullNameVtable;
-    const void* fullName;
+    const void* strFullName;
     const void* descriptionVtable;
     uint64_t descriptionFileData;
     uint64_t descriptionTextData;
-    std::function<void(Actor*, ActorValueInfo&, float, float, Actor*)> changeCallback;
-    const char* editorName;
+    std::function<void(Actor*, ActorValueInfo&, float, float, Actor*)> pModifiedCallback;
+    const char* cFormEditorID_pString;
     uint64_t editorData;
-    ActorValueInfo* dependentValues[15];
-    std::function<float(ActorValueOwner*, ActorValueInfo&)> deriveValue;
+    ActorValueInfo* pDependentActorValues[15];
+    std::function<float(ActorValueOwner*, ActorValueInfo&)> pDerivationFunction;
     uint64_t reserved110;
     uint64_t reserved118;
     uint64_t reserved120;
@@ -1719,13 +1719,13 @@ struct ActorValueInfo : TESForm
     uint64_t reserved158;
     uint64_t strAbbreviation_StringData_pData;
     uint32_t iOldActorValue;
-    uint32_t flags;
+    uint32_t uFlags;
 };
 
 struct ActorValueChangedEvent
 {
-    ActorValueInfo* valueInfo;
-    TESObjectREFR* reference;
+    ActorValueInfo* rActorValue;
+    TESObjectREFR* pOwnerOfValue;
 };
 
 ActorValueModifiers* CreateActorValueStorage(TESObjectREFR* reference);
@@ -1739,7 +1739,7 @@ inline float NormalizeModifier(int32_t modifier, const ActorValueInfo* valueInfo
     if (modifier == damageModifier)
     {
         const bool damageIsPositive =
-            (static_cast<uint8_t>(valueInfo->flags >> 26) & uint8_t(1)) == uint8_t(1);
+            (static_cast<uint8_t>(valueInfo->uFlags >> 26) & uint8_t(1)) == uint8_t(1);
         if (damageIsPositive)
         {
             if (!(value >= 0.0f))
@@ -1806,9 +1806,9 @@ class NiAVObject
 {
 public:
     uint8_t ucObjectData[0xa0];
-    NiPoint3 kWorldTranslate;
-    float fWorldScale;
-    NiPoint3 kPreviousWorldTranslate;
+    NiPoint3 m_kWorld_m_Translate;
+    float m_kWorld_m_fScale;
+    NiPoint3 m_kWorldBound_m_kCenter;
 };
 
 class BSUtilities
@@ -1993,10 +1993,10 @@ NiPoint3 TESObjectREFR::GetLookingAtLocation() const
     {
         NiAVObject* plookAtNode = BSUtilities::GetObjectByName(Get3D(), FixedStrings_strLookAtNode, true, true);
         if (plookAtNode)
-            return plookAtNode->kWorldTranslate;
+            return plookAtNode->m_kWorld_m_Translate;
     }
-    if (Get3D() && Get3D()->kPreviousWorldTranslate != NiPoint3_ZERO)
-        return Get3D()->kPreviousWorldTranslate;
+    if (Get3D() && Get3D()->m_kWorldBound_m_kCenter != NiPoint3_ZERO)
+        return Get3D()->m_kWorldBound_m_kCenter;
     return data.Location + NiPoint3A((GetBoundMin() + GetBoundMax()) * 0.5f);
 }
 }   // namespace ns_TESObjectREFR_GetLookingAtLocation
@@ -2016,16 +2016,16 @@ extern float fBendableSplineSagPct_uValue_str;
 
 
 struct GenerationParams {
-    NiPoint3 kStart;            // 0x00
-    NiPoint3 kEnd;              // 0x0C
+    NiPoint3 StartPos;            // 0x00
+    NiPoint3 EndPos;              // 0x0C
     float fThickness;           // 0x18
     uint8_t pad1C[0x08];        // 0x1C
     float fSlack;               // 0x24
     float fFlexibility;     // 0x28
-    float fWindFlexibility;     // 0x2C
+    float fWindSensibility;     // 0x2C
     bool bEndDetached;             // 0x30
     float fNumTiles;           // 0x34
-    NiColor kColor;             // 0x38
+    NiColor Color;             // 0x38
     uint16_t usNumSlices;        // 0x44
 };
 
@@ -2037,7 +2037,7 @@ public:
 class TESBoundObject {
 public:
     uint8_t pad00[0x1A];
-    uint8_t ucFormType;         // 0x1A
+    uint8_t cFormType;         // 0x1A
     uint8_t pad1B[0x68 - 0x1B];
     float fTilesPerLength;      // 0x68
     uint16_t usNumTiles;        // 0x6C
@@ -2055,18 +2055,18 @@ public:
     uint8_t pad00[0xE0];
     TESBoundObject* pObjectReference; // 0xE0
     uint8_t padE8[0x100 - 0xE8];
-    ExtraDataList* pExtraList;        // 0x100
+    ExtraDataList* spExtraList;        // 0x100
 };
 
 void TESObjectREFR::GetSplineGenerationParams(GenerationParams& arParams) const {
-    if (!pObjectReference || pObjectReference->ucFormType != 0x35) {
+    if (!pObjectReference || pObjectReference->cFormType != 0x35) {
         return;
     }
     TESBoundObject* pBase = pObjectReference;
 
     NiPoint3 halfExtents;
     float fsplineLength = 0.0f;
-    pExtraList->GetBendableSplineInfo(&arParams.fThickness, &arParams.fSlack, &halfExtents, &arParams.bEndDetached);
+    spExtraList->GetBendableSplineInfo(&arParams.fThickness, &arParams.fSlack, &halfExtents, &arParams.bEndDetached);
 
     if ((pBase->ucFlags & 1) > 0) {
         float fflatLength = halfExtents.Length() * 2.0f;
@@ -2083,13 +2083,13 @@ void TESObjectREFR::GetSplineGenerationParams(GenerationParams& arParams) const 
         fsplineLength *= 2.0f;
     }
 
-    arParams.kColor = pBase->kDefaultColor;
+    arParams.Color = pBase->kDefaultColor;
     arParams.fNumTiles = ((pBase->ucFlags & 1) != 0) ? (fsplineLength * pBase->fTilesPerLength) : pBase->fTilesPerLength;
     arParams.usNumSlices = pBase->usNumTiles;
     arParams.fFlexibility = pBase->fWindSensibility;
-    arParams.fWindFlexibility = pBase->fWindFlexibility;
-    arParams.kStart = -halfExtents;
-    arParams.kEnd = halfExtents;
+    arParams.fWindSensibility = pBase->fWindFlexibility;
+    arParams.StartPos = -halfExtents;
+    arParams.EndPos = halfExtents;
 }
 }   // namespace ns_TESObjectREFR_GetSplineGenerationParams
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -2114,10 +2114,10 @@ struct OBJ_REFR
 struct LOADED_REF_DATA
 {
     char unk00[0x20];
-    uint16_t usFlags;   // 20
+    uint16_t iFlags;   // 20
 
-    bool GetAngleChanged() const { return (usFlags & 0x10) != 0; }
-    void SetAngleChanged() { usFlags |= 0x10; }
+    bool GetAngleChanged() const { return (iFlags & 0x10) != 0; }
+    void SetAngleChanged() { iFlags |= 0x10; }
 };
 
 enum FormType
@@ -2212,7 +2212,7 @@ struct TESObjectREFRVtblAngle {
 struct TESObjectREFR {
     TESObjectREFRVtblAngle* vtbl;
     uint8_t pad08[0xb8];
-    float angleX;
+    float data_Angle_x;
     uint8_t padc4[0x2c];
     LOADED_REF_DATA* pLoadedData;
 
@@ -2224,14 +2224,14 @@ void TESObjectREFR_EnsureStartingPosition(TESObjectREFR* ref);
 // src: PC_PDB_2019 0x14040be70
 void TESObjectREFR::SetAngleOnReferenceX(float afx)
 {
-    if (afx == angleX) {
+    if (afx == data_Angle_x) {
         return;
     }
 
     TESObjectREFR_EnsureStartingPosition(this);
 
     LOADED_REF_DATA* loadedData = pLoadedData;
-    angleX = afx;
+    data_Angle_x = afx;
 
     if (!loadedData) {
         vtbl->SetModelState(this, 2);
@@ -2289,7 +2289,7 @@ public:
     char unk08[0xc4 - 0x08];
     float data_Angle_y;                 // c4
     char unkc8[0xf0 - 0xc8];
-    LOADED_REF_DATA* loaded; // f0
+    LOADED_REF_DATA* pLoadedData; // f0
 };
 
 void TESObjectREFR::TESObjectREFR_SetAngleOnReferenceY(float afy)
@@ -2297,11 +2297,11 @@ void TESObjectREFR::TESObjectREFR_SetAngleOnReferenceY(float afy)
     if (afy != data_Angle_y) {
         TESObjectREFR_EnsureStartingPosition();
         data_Angle_y = afy;
-        if (!loaded) {
+        if (!pLoadedData) {
             RequestUpdate(2);
-        } else if (!loaded->IsUpdatePending()) {
+        } else if (!pLoadedData->IsUpdatePending()) {
             if (RequestUpdate(2))
-                loaded->updatePending = 1;
+                pLoadedData->updatePending = 1;
         }
     }
 }
@@ -2343,9 +2343,9 @@ struct TESObjectREFR
     virtual bool AddChange(int axis);
 
     uint8_t pad08[0x1a - 0x08];
-    uint8_t formType;
+    uint8_t cFormType;
     uint8_t pad1b[0xc8 - 0x1b];
-    float angleZ;
+    float data_Angle_z;
     uint8_t padcc[0xf0 - 0xcc];
     LOADED_REF_DATA* pLoadedData;
 
@@ -2354,17 +2354,17 @@ struct TESObjectREFR
 
 void TESObjectREFR::TESObjectREFR_SetAngleOnReferenceZ(float afz)
 {
-    if (afz != angleZ)
+    if (afz != data_Angle_z)
     {
         TESObjectREFR_EnsureStartingPosition(this);
-        TESObjectREFR* actor = formType == 0x41 ? this : 0;
-        angleZ = afz;
+        TESObjectREFR* actor = cFormType == 0x41 ? this : 0;
+        data_Angle_z = afz;
         if (actor)
         {
             float value = fmodf(afz, DEG_360_TESObjectREFR);
             if (!(value >= 0.0f))
                 value += DEG_360_TESObjectREFR;
-            angleZ = value;
+            data_Angle_z = value;
         }
         if (!pLoadedData)
         {
@@ -2397,10 +2397,10 @@ struct TESObjectCELL {
 };
 struct LOADED_REF_DATA {
     unsigned char loadedObjects[0x20];
-    unsigned short flags;
+    unsigned short iFlags;
 };
 struct OBJ_REFR {
-    unsigned char rotation[16];
+    unsigned char Angle[16];
     NiPoint3 location;
     unsigned char boundAndBase[20];
 };
@@ -2413,8 +2413,8 @@ struct ReferenceMethods {
 class TESFileArray;
 class TESObjectREFR {
     ReferenceMethods* methods;
-    TESFileArray* sourceFiles;
-    unsigned formFlags;
+    TESFileArray* SourceFiles;
+    unsigned iFormFlags;
     unsigned char formAndEventData[164];
     TESObjectCELL* pParentCell;
     OBJ_REFR data;
@@ -2434,7 +2434,7 @@ public:
 void TESObjectREFR::SetLocationOnReference(const NiPoint3& arPoint)
 {
     TESWorldSpace* pworld = 0;
-    if ((static_cast<unsigned char>(formFlags >> 10) & 1) && TESWorldSpace_IsFixedRef(this) && (pworld = GetWorldSpace()) != 0) {
+    if ((static_cast<unsigned char>(iFormFlags >> 10) & 1) && TESWorldSpace_IsFixedRef(this) && (pworld = GetWorldSpace()) != 0) {
         TESWorldSpace_RemoveFromPersistentRefData(pworld, this);
     }
     if (data.location != arPoint) {
@@ -2442,8 +2442,8 @@ void TESObjectREFR::SetLocationOnReference(const NiPoint3& arPoint)
         data.location = arPoint;
         if (!pLoadedData) {
             methods->AddChange(this, 2);
-        } else if (!(static_cast<unsigned char>(pLoadedData->flags >> 4) & 1)) {
-            if (methods->AddChange(this, 2)) pLoadedData->flags |= 0x10;
+        } else if (!(static_cast<unsigned char>(pLoadedData->iFlags >> 4) & 1)) {
+            if (methods->AddChange(this, 2)) pLoadedData->iFlags |= 0x10;
         }
     }
     if (pworld) TESWorldSpace_AddToPersistentRefData(pworld, this);
@@ -2593,10 +2593,10 @@ extern unsigned TESFile_GetTESForm(TESFile*);
 extern int TESFile_GetTESChunk(TESFile*);
 extern bool TESFile_GetChunkData_uint(TESFile*, void*, unsigned);
 extern TESForm* TESForm_GetFormByNumericID(unsigned);
-struct ReferenceTransform
+struct FILE_POS_ROT
 {
-    NiPoint3 position;
-    NiPoint3 rotation;
+    NiPoint3 pos;
+    NiPoint3 rot;
 };
 struct DISTANT_3D_REF_DATA
 {
@@ -2620,7 +2620,7 @@ bool GetDistant3DDataFromFile(TESFile* apFile, DISTANT_3D_REF_DATA* apData)
     float fscale = 1.0f;
     NiPoint3 landnormal(0.0f, 0.0f, 0.97f);
     memset(apData, 0, sizeof(*apData));
-    ReferenceTransform refposrot;
+    FILE_POS_ROT refposrot;
     memset(static_cast<void*>(&refposrot), 0, sizeof(refposrot));
 
     while (int chunkid = TESFile_GetTESChunk(apFile))
@@ -2654,12 +2654,12 @@ bool GetDistant3DDataFromFile(TESFile* apFile, DISTANT_3D_REF_DATA* apData)
         landnormal.x = PackNormal(landnormal.x);
         landnormal.y = PackNormal(landnormal.y);
         landnormal.z = PackNormal(landnormal.z);
-        apData->PosNorm = NiPoint3(static_cast<float>(static_cast<int>(refposrot.position.x)),
-                                   static_cast<float>(static_cast<int>(refposrot.position.y)),
-                                   static_cast<float>(static_cast<int>(refposrot.position.z))) +
+        apData->PosNorm = NiPoint3(static_cast<float>(static_cast<int>(refposrot.pos.x)),
+                                   static_cast<float>(static_cast<int>(refposrot.pos.y)),
+                                   static_cast<float>(static_cast<int>(refposrot.pos.z))) +
                           landnormal;
         apData->fScaleColor = floorf(fscale * 100.0f) + 0.97f;
-        apData->Rotation = refposrot.rotation;
+        apData->Rotation = refposrot.rot;
         return true;
     }
     return false;
@@ -2674,12 +2674,12 @@ namespace ns_TESObjectREFR_GetDistanceFromPoint {
 extern "C" float sqrtf(float);
 
 struct Object {
-    uint64_t unk00; uint64_t unk08; uint64_t unk10; uint64_t unk18;
+    uint64_t unk00; uint64_t SourceFiles; uint64_t unk10; uint64_t unk18;
     uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38;
     uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t unk58;
-    uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78;
-    uint64_t unk80; uint64_t unk88; uint64_t unk90; uint64_t unk98;
-    uint64_t unkA0; uint64_t unkA8; uint64_t unkB0; uint64_t unkB8;
+    uint64_t mLock; uint64_t pSinksA_pBuffer; uint64_t unk70; uint64_t unk78;
+    uint64_t pPendingRegistersA_pBuffer; uint64_t unk88; uint64_t unk90; uint64_t pPendingUnregistersA_pBuffer;
+    uint64_t unkA0; uint64_t unkA8; uint64_t unkB0; uint64_t pParentCell;
     uint64_t unkC0; uint64_t unkC8;
     Vector3 position;   // +0xd0
 
@@ -2771,12 +2771,12 @@ struct __declspec(align(16)) NiPoint4 {
 
 class NiMatrix3 {
 public:
-    NiPoint4 row[3];
+    NiPoint4 m_pEntry[3];
     NiMatrix3& operator=(const NiMatrix3& other)
     {
         for (int i = 0; i < 3; ++i) {
-            const NiPoint4& source = other.row[i];
-            row[i].Set(source.x, source.y, source.z, source.w);
+            const NiPoint4& source = other.m_pEntry[i];
+            m_pEntry[i].Set(source.x, source.y, source.z, source.w);
         }
         return *this;
     }
@@ -2784,13 +2784,13 @@ public:
 };
 
 struct NiTransform {
-    NiMatrix3 rotate;
-    NiPoint3 translate;
-    float scale;
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
 };
 
 struct NiBound {
-    NiPoint3 center;
+    NiPoint3 m_kCenter;
     union {
         float radius;
         int radiusAsInt;
@@ -2800,12 +2800,12 @@ struct NiBound {
 struct NiUpdateData {
     float fTime;
     NiCamera* pCamera;
-    uint32_t uiFlags;
-    uint32_t uiRenderObjects;
-    uint32_t uiFadeNodeDepth;
+    uint32_t Flags;
+    uint32_t RenderObjects;
+    uint32_t FadeNodeDepth;
 
     NiUpdateData(float afTime, uint32_t auiFlags)
-        : fTime(afTime), pCamera(0), uiFlags(auiFlags), uiRenderObjects(0), uiFadeNodeDepth(0) {}
+        : fTime(afTime), pCamera(0), Flags(auiFlags), RenderObjects(0), FadeNodeDepth(0) {}
 };
 
 
@@ -2833,13 +2833,13 @@ public:
 
 class NiAVObject : public NiRefObject {
 public:
-    const char* name;
-    NiTimeController* controller;
-    NiExtraDataContainer* extraData;
-    NiAVObject* parent;
-    NiTransform local;
-    NiTransform world;
-    NiBound worldBound;
+    const char* m_kName;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
+    NiAVObject* m_pkParent;
+    NiTransform m_kLocal;
+    NiTransform m_kWorld;
+    NiBound m_kWorldBound;
 
     void Update(NiUpdateData& arData) throw();
 };
@@ -2847,16 +2847,16 @@ class NiNode : public NiAVObject {};
 
 class bhkNPCollisionObjectBase : public NiRefObject {
 public:
-    NiAVObject* pSceneObject;
+    NiAVObject* m_pkSceneObject;
 };
 
 
 class TESObjectCELL {
 public:
     char pad00[0x40];
-    uint16_t cellFlags;
+    uint16_t sCellFlags;
 
-    bool IsInterior() const { return (cellFlags & 1) != 0; }
+    bool IsInterior() const { return (sCellFlags & 1) != 0; }
 
     NiNode* GetChildNode(int aeIndex) const throw();
     TESObjectLAND* GetLand() throw();
@@ -2883,9 +2883,9 @@ public:
 
 struct LOADED_REF_DATA {
     char pad00[0x20];
-    uint16_t usFlags;
+    uint16_t iFlags;
 
-    bool TestFlag(uint32_t bit) const { return (usFlags >> bit) & 1; }
+    bool TestFlag(uint32_t bit) const { return (iFlags >> bit) & 1; }
 };
 
 class TESBoundObject {
@@ -3024,7 +3024,7 @@ void TESObjectREFR::TransChangeCallback(bhkNPCollisionObjectBase* apCollision, u
         return;
     }
 
-    NiAVObject* pObject = apCollision->pSceneObject;
+    NiAVObject* pObject = apCollision->m_pkSceneObject;
     TESObjectREFR* pRef = TESObjectREFR_FindReferenceFor3D(pObject);
     if (!pRef)
         return;
@@ -3033,7 +3033,7 @@ void TESObjectREFR::TransChangeCallback(bhkNPCollisionObjectBase* apCollision, u
     if (aiChanged & 1) {
         TESObjectCELL* prefcell = pRef->pParentCell;
         if (prefcell) {
-            const NiPoint3 newPos(pObject->world.translate);
+            const NiPoint3 newPos(pObject->m_kWorld.m_Translate);
             bool bReset = true;
             if (_finite(newPos.x) && _finite(newPos.y) && _finite(newPos.z) && !_isnan(newPos.x) &&
                 !_isnan(newPos.y) && !_isnan(newPos.z)) {
@@ -3042,17 +3042,17 @@ void TESObjectREFR::TransChangeCallback(bhkNPCollisionObjectBase* apCollision, u
                 if (prefcell->IsInterior()) {
                     NiNode* pstatic3D = prefcell->GetChildNode(::TESObjectCELL::CN_STATIC);
                     if (pstatic3D) {
-                        NiBound bound = pstatic3D->worldBound;
-                        if (bound.center != NiPoint3_ZERO &&
-                            bound.center.z - pObject->world.translate.z > bound.radius) {
+                        NiBound bound = pstatic3D->m_kWorldBound;
+                        if (bound.m_kCenter != NiPoint3_ZERO &&
+                            bound.m_kCenter.z - pObject->m_kWorld.m_Translate.z > bound.radius) {
                             bReset = true;
-                            if (bound.center.z - pRef->GetLookingAtLocation().z > bound.radius)
+                            if (bound.m_kCenter.z - pRef->GetLookingAtLocation().z > bound.radius)
                                 bFell = true;
                         }
                     }
                 } else if (prefcell->GetLand() && prefcell->GetHideLand(newPos) < 2) {
                     float fMinZ = prefcell->GetLand()->GetMinMaxLandHeight().x - 4096.0f;
-                    if (fMinZ > pObject->world.translate.z) {
+                    if (fMinZ > pObject->m_kWorld.m_Translate.z) {
                         bReset = true;
                         if (fMinZ > pRef->GetLookingAtLocation().z)
                             bFell = true;
@@ -3068,8 +3068,8 @@ void TESObjectREFR::TransChangeCallback(bhkNPCollisionObjectBase* apCollision, u
             if (bReset) {
                 NiAVObject* p3d = pRef->Get3D();
                 if (p3d) {
-                    p3d->local.translate = pRef->GetLookingAtLocation();
-                    p3d->local.rotate = NiMatrix3_IDENTITY;
+                    p3d->m_kLocal.m_Translate = pRef->GetLookingAtLocation();
+                    p3d->m_kLocal.m_Rotate = NiMatrix3_IDENTITY;
                     bhkNPCollisionObject_ResetSim(p3d, true);
                     NiUpdateData UpdateData(0.0f, 1);
                     p3d->Update(UpdateData);
@@ -3083,7 +3083,7 @@ void TESObjectREFR::TransChangeCallback(bhkNPCollisionObjectBase* apCollision, u
         prevloc.x = oldloc.x;
         prevloc.y = oldloc.y;
         bool bAllow = SetThreadAllowChanges(false);
-        TESObjectREFR_SetLocationOnReference(pRef, pObject->world.translate);
+        TESObjectREFR_SetLocationOnReference(pRef, pObject->m_kWorld.m_Translate);
         SetThreadAllowChanges(bAllow);
 
         if (pRef->TestLoadedFlag(15))
@@ -3117,7 +3117,7 @@ void TESObjectREFR::TransChangeCallback(bhkNPCollisionObjectBase* apCollision, u
                     bool bAllowChanges = SetThreadAllowChanges(false);
                     TESObjectREFR_SetLocationOnReference(pRef, oldloc);
                     pSaveLoadGame->SetThreadAllowChanges(bAllowChanges);
-                    pObject->local.translate = prevloc;
+                    pObject->m_kLocal.m_Translate = prevloc;
                 } else {
                     TESObjectREFR_MoveRefToNewSpace(pRef, 0, pWorld);
                     if (!AsActor(pRef) && pRef->Get3D() && !pRef->TestLoadedFlag(5) && !pRef->TestLoadedFlag(13)) {
@@ -3132,7 +3132,7 @@ void TESObjectREFR::TransChangeCallback(bhkNPCollisionObjectBase* apCollision, u
 
     if (aiChanged & 2) {
         NiPoint3 rot;
-        pObject->world.rotate.ToEulerAnglesXYZ(rot.x, rot.y, rot.z);
+        pObject->m_kWorld.m_Rotate.ToEulerAnglesXYZ(rot.x, rot.y, rot.z);
         bool bAllow = SetThreadAllowChanges(false);
         TESObjectREFR_SetAngleOnReference(pRef, rot);
         SetThreadAllowChanges(bAllow);
@@ -3148,18 +3148,18 @@ void TESObjectREFR::TransChangeCallback(bhkNPCollisionObjectBase* apCollision, u
 namespace ns_TESObjectREFR_GetRelevantWaterHeight {
 class TESObjectCELL;
 extern float TESObjectCELL_GetExteriorWaterHeight(TESObjectCELL* cell);
-struct LoadedWaterData { unsigned __int64 prefix[3]; float waterHeight; };
+struct LOADED_REF_DATA { unsigned __int64 prefix[3]; float fRelevantWaterHeight; };
 class TESObjectREFR { public:
  unsigned __int64 prefix[23]; TESObjectCELL* pParentCell;
- unsigned __int64 fieldsC0[6]; LoadedWaterData* pLoadedData;
+ unsigned __int64 fieldsC0[6]; LOADED_REF_DATA* pLoadedData;
  float GetRelevantWaterHeight() const;
 };
 // src: PC_PDB_2019 0x140410b80
 float TESObjectREFR::GetRelevantWaterHeight() const {
  float fretVal;
- LoadedWaterData* data = pLoadedData;
+ LOADED_REF_DATA* data = pLoadedData;
  if(data) {
-  fretVal = data->waterHeight;
+  fretVal = data->fRelevantWaterHeight;
   if(fretVal != -FLT_MAX) return fretVal;
  } else {
   fretVal = -FLT_MAX;
@@ -3189,11 +3189,11 @@ struct __declspec(align(16)) NiRow {
 
 class NiMatrix3 {
 public:
-  NiRow row[3];
+  NiRow m_pEntry[3];
   NiMatrix3 &operator=(const NiMatrix3 &other) {
     for (int i = 0; i < 3; ++i) {
-      const NiRow &source = other.row[i];
-      row[i] = source;
+      const NiRow &source = other.m_pEntry[i];
+      m_pEntry[i] = source;
     }
     return *this;
   }
@@ -3718,27 +3718,27 @@ public:
 class ExtraDataList {
 public:
     unsigned char reserved[8];
-    BaseExtraList base;
-    BSReadWriteLock lock;
+    BaseExtraList ExtraData;
+    BSReadWriteLock ExtraRWLock;
 };
 
 struct LockRef { BSReadWriteLock* p; };
 
 class TESObjectREFR {
     unsigned char reserved[0x100];
-    ExtraDataList* pExtraList;
+    ExtraDataList* spExtraList;
 
     void CheckActorValueStorage(ActorValueInfo const& arInfo);
 };
 
 void TESObjectREFR::CheckActorValueStorage(ActorValueInfo const& arInfo)
 {
-    ExtraDataList* pList = pExtraList;
+    ExtraDataList* pList = spExtraList;
     BSExtraData* pExtra;
     {
-        LockRef guard = { &pList->lock };
+        LockRef guard = { &pList->ExtraRWLock };
         guard.p->LockForRead();
-        pExtra = pList->base.GetExtraData(EXTRA_ACTOR_VALUE_STORAGE);
+        pExtra = pList->ExtraData.GetExtraData(EXTRA_ACTOR_VALUE_STORAGE);
         if (guard.p)
             guard.p->UnlockRead();
     }
@@ -3758,10 +3758,10 @@ void TESObjectREFR::CheckActorValueStorage(ActorValueInfo const& arInfo)
         pstorage->DeleteModifiers(arInfo);
 
     if (pstorage->IsEmpty()) {
-        ExtraDataList* pList2 = pExtraList;
-        LockRef guard2 = { &pList2->lock };
+        ExtraDataList* pList2 = spExtraList;
+        LockRef guard2 = { &pList2->ExtraRWLock };
         guard2.p->LockForWrite();
-        pList2->base.RemoveExtra(EXTRA_ACTOR_VALUE_STORAGE);
+        pList2->ExtraData.RemoveExtra(EXTRA_ACTOR_VALUE_STORAGE);
         if (guard2.p)
             guard2.p->UnlockWrite();
     }
@@ -3815,7 +3815,7 @@ public:
 
 struct Lambda
 {
-    ShadowSceneNode*& rpNode;
+    ShadowSceneNode*& pssn;
     BSVisit::BSVisitControl operator()(NiAVObject* apObject) const;
 };
 
@@ -3824,7 +3824,7 @@ BSVisit::BSVisitControl Lambda::operator()(NiAVObject* apObj) const
     if (apObj)
     {
         NiLight* plight = apObj->IsLight();
-        if (plight && !rpNode->GetLight(plight))
+        if (plight && !pssn->GetLight(plight))
         {
             for (const NiRTTI* rtti = plight->GetRTTI(); rtti; rtti = rtti->pBaseRTTI)
             {
@@ -3835,7 +3835,7 @@ BSVisit::BSVisitControl Lambda::operator()(NiAVObject* apObj) const
                     break;
                 }
             }
-            rpNode->AddLight(plight, true);
+            pssn->AddLight(plight, true);
         }
     }
     return BSVisit::kContinue;
@@ -3867,8 +3867,8 @@ class TESSound : public TESForm
 public:
 	char pad1b[0x68 - 0x1b];
 	BGSSoundDescriptorForm* pDescriptor;
-	float fRepeatMin;
-	float fRepeatMax;
+	float RepeatData_MinDelay;
+	float RepeatData_MaxDelay;
 };
 
 class TESObjectACTI : public TESForm
@@ -3934,7 +3934,7 @@ namespace
 		case FORM_SOUN:
 		{
 			TESSound* pSoundForm = static_cast<TESSound*>(pBase);
-			if (pSoundForm->fRepeatMin == 0.0f && pSoundForm->fRepeatMax == 0.0f)
+			if (pSoundForm->RepeatData_MinDelay == 0.0f && pSoundForm->RepeatData_MaxDelay == 0.0f)
 				presult = pSoundForm->pDescriptor;
 			break;
 		}
@@ -4072,12 +4072,12 @@ extern "C" {
 struct TargetStruct
 {
     uint64_t unk00[14];
-    float field_70;
+    float fCachedWeight;
 };
 
 extern "C" bool BGSInventoryList_GetCacheDirty(const TargetStruct* self)
 {
-    if (self->field_70 == BGSInventoryList_CACHED_WEIGHT_DIRTY)
+    if (self->fCachedWeight == BGSInventoryList_CACHED_WEIGHT_DIRTY)
     {
         return true;
     }

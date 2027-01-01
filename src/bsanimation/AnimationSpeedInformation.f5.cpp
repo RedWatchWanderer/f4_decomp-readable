@@ -7,7 +7,7 @@
 // @f4 0x1416ec0b0  bsanimation/AnimationSpeedInformation.cpp:175
 namespace AnimationSpeedInformationTypes {
 struct RequestedSpeed {
-  float fSpeed;
+  float fRequestedSpeed;
 };
 } // namespace AnimationSpeedInformationTypes
 template <class First, class Second> struct BSTTuple {
@@ -163,9 +163,9 @@ bool ComputeSpeedForDirection(const HeapDirections &arDirectionAC, float afDirec
         float offset = afDirectionC - entries[lower].first;
         wrapPositive(offset, period);
         float weight = fdirectionDiff > 1.192092896e-07f ? offset / fdirectionDiff : 1.0f;
-        arDirectionalSpeed.fSpeed =
-            entries[lower].second.fSpeed +
-            (entries[upper].second.fSpeed - entries[lower].second.fSpeed) * weight;
+        arDirectionalSpeed.fRequestedSpeed =
+            entries[lower].second.fRequestedSpeed +
+            (entries[upper].second.fRequestedSpeed - entries[lower].second.fRequestedSpeed) * weight;
         found = true;
       } else if (lowerClose) {
         arDirectionalSpeed = entries[lower].second;

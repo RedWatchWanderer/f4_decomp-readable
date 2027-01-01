@@ -249,8 +249,8 @@ public:
     unsigned char pad_0000[0x40];
     unsigned int eMode;
     unsigned char pad_0044[0x14];
-    Projectile* pCameraProjectile;
-    Projectile* pCameraProjectileAlt;
+    Projectile* spFirstProjectile;
+    Projectile* spLastProjectile;
 };
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 class Explosion;
@@ -512,7 +512,7 @@ void MissileProjectile::UpdateImpl(float afDelta)
             if (hdesiredTarget.iBits != BSUntypedPointerHandle_21_5_hNull.iBits && aimAtLocation != NiPoint3_INFINITY_POINT3) {
                 NiPoint3 toTarget = aimAtLocation - data.Location;
                 VATS* pVATS = BSTSingletonSDMBase_pinstanceS_VATS;
-                if (pVATS->eMode == 1 && (this == pVATS->pCameraProjectile || this == pVATS->pCameraProjectileAlt)) {
+                if (pVATS->eMode == 1 && (this == pVATS->spFirstProjectile || this == pVATS->spLastProjectile)) {
                     BGSCameraShot* pcamera = pVATS->GetCurrentCamera();
                     if (!GetFlag(31)) {
                         float fMinTime = pcamera ? GetMinTime(pcamera) : 0.0f;

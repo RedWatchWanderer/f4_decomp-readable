@@ -35,8 +35,8 @@ struct hkDiagonalizedMassProperties
     hkReal m_volume;
     hkReal m_mass;
     hkVector4f m_centerOfMass;
-    hkVector4f m_inertia;
-    hkQuaternionf m_inertiaOrientation;
+    hkVector4f m_inertiaTensor;
+    hkQuaternionf m_majorAxisSpace;
 };
 
 struct hkCompressedMassProperties
@@ -273,7 +273,7 @@ struct hkDiagonalizedMassProperties
     float m_mass;
     hkVector4f m_centerOfMass;
     hkVector4f m_inertiaTensor;
-    hkQuaternionf m_inertiaOrientation;
+    hkQuaternionf m_majorAxisSpace;
 
     void unpack(hkMassProperties* propertiesOut) const;
 };
@@ -347,11 +347,11 @@ public:
 
         Quality m_quality;
         float m_inertiaFactor;
-        float m_massOrDensity;
+        float m_massOrNegativeDensity;
 
         MassConfig(Quality quality, float massOrDensity, float inertiaFactor)
         {
-            m_massOrDensity = massOrDensity;
+            m_massOrNegativeDensity = massOrDensity;
             m_inertiaFactor = inertiaFactor;
             m_quality = quality;
         }
@@ -604,14 +604,14 @@ public:
 
         inline MassConfig()
         {
-            m_massOrDensity = -1.0f;
+            m_massOrNegativeDensity = -1.0f;
             m_inertiaFactor = 1.5f;
             m_quality = QUALITY_LOW;
         }
 
         Quality m_quality;
         float m_inertiaFactor;
-        float m_massOrDensity;
+        float m_massOrNegativeDensity;
     };
 
     virtual hknpShapeType::Enum getType() const;
@@ -770,7 +770,7 @@ struct hkDiagonalizedMassProperties {
     hkReal m_volume;
     hkReal m_mass;
     hkVector4f m_centerOfMass;
-    hkVector4f m_inertia;
+    hkVector4f m_inertiaTensor;
     hkQuaternionf m_majorAxisSpace;
 
     void unpack(hkMassProperties* properties) const;
@@ -1078,7 +1078,7 @@ public:
 
         Quality m_quality;
         hkReal m_inertiaFactor;
-        hkReal m_massOrDensity;
+        hkReal m_massOrNegativeDensity;
     };
 
     struct SdfQuery;
@@ -1179,7 +1179,7 @@ void getCombinedMassProperties(const hknpBodyCinfo* bodyInfos, int numCinfos, co
             hkDiagonalizedMassProperties properties;
             hknpShape::MassConfig config;
             config.m_quality = hknpShape::MassConfig::QUALITY_LOW;
-            config.m_massOrDensity = -1.0f;
+            config.m_massOrNegativeDensity = -1.0f;
             config.m_inertiaFactor = 1.5f;
             shape->buildMassProperties(config, properties);
             properties.unpack(&element.m_properties);

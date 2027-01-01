@@ -68,7 +68,7 @@ struct BGSColorForm
 	char pad00[0x30];
 	unsigned int uiColor;
 	char pad34[0x4];
-	Member38_Object k38;
+	Member38_Object Conditions;
 	unsigned int uiFlags;
 };
 
@@ -78,7 +78,7 @@ void BGSColorForm_ClearData(BGSColorForm* apThis)
 {
 	apThis->uiColor = 0;
 	apThis->uiFlags = 0;
-	TESCondition_ClearAllConditionItems(&apThis->k38);
+	TESCondition_ClearAllConditionItems(&apThis->Conditions);
 }
 }   // namespace ns_BGSColorForm_ClearData
 
@@ -130,9 +130,9 @@ public:
     bool GetChunkData(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -275,7 +275,7 @@ class TESCondition
 public:
     void Load(TESFile* file);
 
-    TESConditionItem* m_head;       // 00
+    TESConditionItem* pHead;       // 00
 };
 
 // src: RTTI (BGSColorForm)
@@ -285,8 +285,8 @@ public:
     virtual bool Load(TESFile* file);
 
     uint32_t m_color;               // 30 CNAM
-    TESCondition m_conditions;      // 38 CTDA
-    uint32_t m_flags;               // 40 FNAM
+    TESCondition Conditions;      // 38 CTDA
+    uint32_t uiFlags;               // 40 FNAM
 };
 
 // src: symbol map (BGSColorForm::Load)
@@ -305,9 +305,9 @@ bool BGSColorForm::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -331,10 +331,10 @@ bool BGSColorForm::Load(TESFile* apFile)
             apFile->GetChunkData(&m_color, sizeof(m_color));
             break;
         case CHUNK_FNAM:
-            apFile->GetChunkData(&m_flags, sizeof(m_flags));
+            apFile->GetChunkData(&uiFlags, sizeof(uiFlags));
             break;
         case CHUNK_CTDA:
-            m_conditions.Load(apFile);
+            Conditions.Load(apFile);
             break;
         case CHUNK_STCP:
             LoadSoundTagComponent(apFile);
@@ -560,15 +560,15 @@ class __declspec(novtable) TESForm {
 public:
     TESForm() { TESForm_ctor(this); }
     virtual ~TESForm();
-    TESFileArray* sourceFiles;
-    unsigned formFlags, formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
+    TESFileArray* SourceFiles;
+    unsigned iFormFlags, iFormID;
+    unsigned short sInGameFormFlags;
+    unsigned char cFormType;
 };
 struct BGSLocalizedString;
 extern void BGSLocalizedString_ctor(BGSLocalizedString*) throw();
 struct BGSLocalizedString {
-    const char* text;
+    const char* StringData;
     BGSLocalizedString() { BGSLocalizedString_ctor(this); }
 };
 class TESFullName {
@@ -594,7 +594,7 @@ public:
     BGSColorForm() {
         uiColor = 0;
         uiFlags = 0;
-        formType = 137;
+        cFormType = 137;
     }
     virtual ~BGSColorForm();
 };
@@ -630,13 +630,13 @@ ENUM_FORM_ID GetBGSColorFormFactoryFormID(const IFormFactory*)
 
 // @f4 0x1404a8de0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSColorForm_137_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSColorForm_137 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSColorForm_137_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSColorForm_137_GetFormName(ConcreteFormFactory_BGSColorForm_137* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSColorForm_137_GetFormName
 
@@ -652,13 +652,13 @@ OBJECT_CATEGORY_TYPE GetBGSColorFormFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x1404a8e00  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSColorForm_137_101_4_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSColorForm_137_101_4 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSColorForm_137_101_4_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSColorForm_137_101_4_GetObjectName(ConcreteObjectFormFactory_BGSColorForm_137_101_4* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSColorForm_137_101_4_GetObjectName
 

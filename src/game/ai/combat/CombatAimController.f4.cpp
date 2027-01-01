@@ -136,35 +136,35 @@ public:
     CombatAimController(void* owner, uint32_t time, const Point3* target);
     virtual ~CombatAimController() throw();
 
-    void* owner;           // 0x10
-    float aim[3];          // 0x18
+    void* pCombatController;           // 0x10
+    float AimLocation[3];          // 0x18
     uint32_t hTarget_iBits;
-    uint32_t timeA;        // 0x28
-    uint32_t timeB;        // 0x2c
+    uint32_t ePriority;        // 0x28
+    uint32_t eCurrentPriority;        // 0x2c
     uint32_t v30[2];       // 0x30, flags at 0x34
-    float limitA;          // 0x38
-    float limitB;          // 0x3c
+    float UpdateTimer_fStartTime;          // 0x38
+    float UpdateTimer_fTargetTime;          // 0x3c
 };
 
 CombatAimController::CombatAimController(void* apCombatController, uint32_t aePriority, const Point3* arAimLocation)
 {
-    owner = apCombatController;
-    aim[0] = NiPoint3_ZERO;
-    aim[1] = NiPoint3_ZERO_y;
-    aim[2] = NiPoint3_ZERO_z;
+    pCombatController = apCombatController;
+    AimLocation[0] = NiPoint3_ZERO;
+    AimLocation[1] = NiPoint3_ZERO_y;
+    AimLocation[2] = NiPoint3_ZERO_z;
     hTarget_iBits = 0;
-    timeA = aePriority;
-    timeB = aePriority;
+    ePriority = aePriority;
+    eCurrentPriority = aePriority;
     v30[0] = v30[1] = 0;
-    limitA = -3.402823466e+38f;
-    limitB = -3.402823466e+38f;
-    if (owner)
-        CombatController_AddAimController(owner, this);
-    aim[0] = arAimLocation->x;
-    aim[1] = arAimLocation->y;
-    aim[2] = arAimLocation->z;
-    limitA = AITimer_fTimer;
-    limitB = 0;
+    UpdateTimer_fStartTime = -3.402823466e+38f;
+    UpdateTimer_fTargetTime = -3.402823466e+38f;
+    if (pCombatController)
+        CombatController_AddAimController(pCombatController, this);
+    AimLocation[0] = arAimLocation->x;
+    AimLocation[1] = arAimLocation->y;
+    AimLocation[2] = arAimLocation->z;
+    UpdateTimer_fStartTime = AITimer_fTimer;
+    UpdateTimer_fTargetTime = 0;
     v30[1] |= 1;
 }
 }   // namespace ns_CombatAimController_ctor_NiPoint3
@@ -174,9 +174,9 @@ namespace ns_CombatAimController_IsTargetKnown {
 struct NiRefObject {
   virtual ~NiRefObject();
   virtual void destroy();
-  volatile long count;
+  volatile long m_uiRefCount;
   void release() {
-    if (!(_InterlockedDecrement(&count) & 0x3ff))
+    if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
       destroy();
   }
 };
@@ -207,26 +207,26 @@ struct ActorSource {
       : direct(a), handle(a ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
 
-struct ActorRef {
-  Actor *held;
-  Actor *actor;
-  ActorRef(const ActorSource &source) : held(0) {
+struct CombatHandlePtr_Actor {
+  Actor *spObject;
+  Actor *pObject;
+  CombatHandlePtr_Actor(const ActorSource &source) : spObject(0) {
     if (source.handle) {
-      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle.value, held);
-      actor = held;
+      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle.value, spObject);
+      pObject = spObject;
     } else
-      actor = source.direct;
+      pObject = source.direct;
   }
 };
 
 class CombatTargetPtr {
 public:
-  TESObjectREFR *held, *ref;
+  TESObjectREFR *spObject, *pObject;
   Actor *pActor;
   CombatTargetPtr(const CombatTargetPtrProxy &);
   ~CombatTargetPtr() {
-    if (held)
-      held->handle.release();
+    if (spObject)
+      spObject->handle.release();
   }
 };
 class CombatGroup {
@@ -242,7 +242,7 @@ struct CombatState {
 struct CombatController {
   char controllerData[0x40];
   CombatGroup *pCombatGroup;
-  CombatState *pTargetInfo;
+  CombatState *pCombatState;
   char moreData[0x18];
   unsigned hAttacker;
   unsigned hTarget;
@@ -271,14 +271,14 @@ public:
 bool CombatAimController::IsTargetKnown(float afTime) const {
   bool bresult;
   CombatTargetPtr sptarget(GetTarget());
-  if (sptarget.ref && (!hTarget || (pCombatController && pCombatController->hTarget == hTarget))) {
-    CombatState *info = pCombatController->pTargetInfo;
+  if (sptarget.pObject && (!hTarget || (pCombatController && pCombatController->hTarget == hTarget))) {
+    CombatState *info = pCombatController->pCombatState;
     bresult = !info->bTargetInvestigated && (info->bTargetKnown || !(pCombatController->pCombatGroup->GetTargetLastKnownTime(sptarget.pActor) >= afTime));
   } else {
-    ActorRef spattacker(GetAttacker());
-    Actor *held = spattacker.held;
-    Actor *attacker = spattacker.actor;
-    if (attacker && sptarget.ref && sptarget.pActor)
+    CombatHandlePtr_Actor spattacker(GetAttacker());
+    Actor *held = spattacker.spObject;
+    Actor *attacker = spattacker.pObject;
+    if (attacker && sptarget.pObject && sptarget.pActor)
       bresult = attacker->Request360LOS(sptarget.pActor, DETECTION_PRIORITY_HIGH);
     else
       bresult = true;
@@ -294,9 +294,9 @@ namespace ns_CombatAimController_IsTargetSuspected {
 struct NiRefObject {
   virtual ~NiRefObject();
   virtual void destroy();
-  volatile long count;
+  volatile long m_uiRefCount;
   void release() {
-    if (!(_InterlockedDecrement(&count) & 0x3ff))
+    if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
       destroy();
   }
 };
@@ -327,26 +327,26 @@ struct ActorSource {
       : direct(a), handle(a ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
 
-struct ActorRef {
-  Actor *held;
-  Actor *actor;
-  ActorRef(const ActorSource &source) : held(0) {
+struct CombatHandlePtr_Actor {
+  Actor *spObject;
+  Actor *pObject;
+  CombatHandlePtr_Actor(const ActorSource &source) : spObject(0) {
     if (source.handle) {
-      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle.value, held);
-      actor = held;
+      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle.value, spObject);
+      pObject = spObject;
     } else
-      actor = source.direct;
+      pObject = source.direct;
   }
 };
 
 class CombatTargetPtr {
 public:
-  TESObjectREFR *held, *ref;
+  TESObjectREFR *spObject, *pObject;
   Actor *pActor;
   CombatTargetPtr(const CombatTargetPtrProxy &);
   ~CombatTargetPtr() {
-    if (held)
-      held->handle.release();
+    if (spObject)
+      spObject->handle.release();
   }
 };
 class CombatGroup {
@@ -361,7 +361,7 @@ struct CombatState {
 struct CombatController {
   char controllerData[0x40];
   CombatGroup *pCombatGroup;
-  CombatState *pTargetInfo;
+  CombatState *pCombatState;
   char moreData[0x18];
   unsigned hAttacker;
   unsigned hTarget;
@@ -390,14 +390,14 @@ public:
 bool CombatAimController::IsTargetSuspected(float afTime) const {
   bool bresult;
   CombatTargetPtr sptarget(GetTarget());
-  if (sptarget.ref && (!hTarget || (pCombatController && pCombatController->hTarget == hTarget))) {
-    CombatState *info = pCombatController->pTargetInfo;
+  if (sptarget.pObject && (!hTarget || (pCombatController && pCombatController->hTarget == hTarget))) {
+    CombatState *info = pCombatController->pCombatState;
     bresult = !info->bTargetInvestigated && (info->bTargetSuspected || (afTime > 0.0f && !(pCombatController->pCombatGroup->GetTargetLastSuspectedTime(sptarget.pActor) >= afTime)));
   } else {
-    ActorRef spattacker(GetAttacker());
-    Actor *held = spattacker.held;
-    Actor *attacker = spattacker.actor;
-    if (attacker && sptarget.ref && sptarget.pActor)
+    CombatHandlePtr_Actor spattacker(GetAttacker());
+    Actor *held = spattacker.spObject;
+    Actor *attacker = spattacker.pObject;
+    if (attacker && sptarget.pObject && sptarget.pActor)
       bresult = attacker->Request360LOS(sptarget.pActor, DETECTION_PRIORITY_HIGH);
     else
       bresult = true;
@@ -419,10 +419,10 @@ extern const NiPoint3 NiPoint3_ZERO;
 class BGSWorldLocation
 {
 public:
-    BGSWorldLocation() : kLocation(NiPoint3_ZERO), pWorldSpace(0) {}
+    BGSWorldLocation() : Point(NiPoint3_ZERO), pSpace(0) {}
 
-    NiPoint3 kLocation;
-    TESWorldSpace* pWorldSpace;
+    NiPoint3 Point;
+    TESWorldSpace* pSpace;
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -438,8 +438,8 @@ class CombatTargetPtr
 public:
     CombatTargetPtr(const CombatTargetPtrProxy& arProxy);
 
-    NiPointer<TESObjectREFR> spRef;
-    TESObjectREFR* pRef;
+    NiPointer<TESObjectREFR> spObject;
+    TESObjectREFR* pObject;
     Actor* pActor;
 };
 
@@ -475,15 +475,15 @@ bool CombatAimController::GetTargetLastAttackLocation(NiPoint3& arLocation) cons
     bool bResult = false;
     BGSWorldLocation lastAttackLocation;
     CombatTargetPtr sptarget(GetTarget());
-    if (sptarget.pRef) {
+    if (sptarget.pObject) {
         if (sptarget.pActor) {
             CombatGroup* pGroup = pCombatController->pCombatGroup;
             if (!pGroup->GetTargetLastAttackLocation(sptarget.pActor, lastAttackLocation, fCombatAimLastAttackLocationTimeLimit_uValue_str))
                 return bResult;
         } else {
-            lastAttackLocation = sptarget.pRef->GetWorldLocation();
+            lastAttackLocation = sptarget.pObject->GetWorldLocation();
         }
-        arLocation = lastAttackLocation.kLocation;
+        arLocation = lastAttackLocation.Point;
         bResult = true;
     }
     return bResult;
@@ -512,10 +512,10 @@ extern const float fCombatAimLastKnownLocationTimeLimit_uValue_str;
 class BGSWorldLocation
 {
 public:
-    BGSWorldLocation() : kLocation(NiPoint3_ZERO), pUnknown10(0) {}
+    BGSWorldLocation() : Point(NiPoint3_ZERO), pSpace(0) {}
 
-    NiPoint3 kLocation;  // 0x00
-    void* pUnknown10;    // 0x10 meaning unknown
+    NiPoint3 Point;  // 0x00
+    void* pSpace;    // 0x10 meaning unknown
 };
 
 
@@ -531,9 +531,9 @@ class CombatTargetPtr
 public:
     CombatTargetPtr(const CombatTargetPtrProxy& arProxy);
 
-    NiPointer<TESObjectREFR> spTargetRef;  // 0x00
-    TESObjectREFR* pTargetRef;             // 0x08
-    Actor* pTargetActor;                   // 0x10
+    NiPointer<TESObjectREFR> spObject;  // 0x00
+    TESObjectREFR* pObject;             // 0x08
+    Actor* pActor;                   // 0x10
 };
 
 class CombatGroup
@@ -557,17 +557,17 @@ public:
     uint64_t uiUnknown00;                           // 0x00 meaning unknown
     uint64_t uiUnknown08;                           // 0x08 meaning unknown
     uint64_t uiUnknown10;                           // 0x10 meaning unknown
-    uint64_t uiUnknown18;                           // 0x18 meaning unknown
+    uint64_t Map_pTerminator;                           // 0x18 meaning unknown
     uint64_t uiUnknown20;                           // 0x20 meaning unknown
-    uint64_t uiUnknown28;                           // 0x28 meaning unknown
-    uint64_t uiUnknown30;                           // 0x30 meaning unknown
+    uint64_t Map_pTable;                           // 0x28 meaning unknown
+    uint64_t Lock;                           // 0x30 meaning unknown
     uint64_t uiUnknown38;                           // 0x38 meaning unknown
     CombatGroup* pCombatGroup;                      // 0x40
     CombatState* pCombatState;                      // 0x48
-    uint64_t uiUnknown50;                           // 0x50 meaning unknown
-    uint64_t uiUnknown58;                           // 0x58 meaning unknown
-    uint64_t uiUnknown60;                           // 0x60 meaning unknown
-    uint32_t uiUnknown68;                           // 0x68 meaning unknown
+    uint64_t pCombatInventory;                           // 0x50 meaning unknown
+    uint64_t pCombatBlackboard;                           // 0x58 meaning unknown
+    uint64_t pBehaviorController;                           // 0x60 meaning unknown
+    uint32_t hAttacker;                           // 0x68 meaning unknown
     BSPointerHandle<TESObjectREFR> hTarget;         // 0x6C (name is a guess)
 };
 
@@ -590,23 +590,23 @@ bool CombatAimController::GetTargetLastKnownLocation(NiPoint3& arLocation) const
     {
         BGSWorldLocation lastKnownLocation;
         CombatTargetPtr sptarget(GetTarget());
-        if (sptarget.pTargetRef)
+        if (sptarget.pObject)
         {
-            if (sptarget.pTargetActor)
+            if (sptarget.pActor)
             {
-                if (pCombatController->GetCombatGroup()->GetTargetLastKnownLocation(sptarget.pTargetActor,
+                if (pCombatController->GetCombatGroup()->GetTargetLastKnownLocation(sptarget.pActor,
                                                                                          lastKnownLocation,
                                                                                          fCombatAimLastKnownLocationTimeLimit_uValue_str))
                     bFound = true;
             }
             else
             {
-                lastKnownLocation = sptarget.pTargetRef->GetWorldLocation();
+                lastKnownLocation = sptarget.pObject->GetWorldLocation();
                 bFound = true;
             }
 
             if (bFound)
-                arLocation = lastKnownLocation.kLocation;
+                arLocation = lastKnownLocation.Point;
         }
     }
     else
@@ -639,10 +639,10 @@ extern const float fCombatAimLastKnownLocationTimeLimit_uValue_str;
 class BGSWorldLocation
 {
 public:
-    BGSWorldLocation() : kLocation(NiPoint3_ZERO), pUnknown10(0) {}
+    BGSWorldLocation() : Point(NiPoint3_ZERO), pSpace(0) {}
 
-    NiPoint3 kLocation;  // 0x00
-    void* pUnknown10;    // 0x10 meaning unknown
+    NiPoint3 Point;  // 0x00
+    void* pSpace;    // 0x10 meaning unknown
 };
 
 
@@ -658,9 +658,9 @@ class CombatTargetPtr
 public:
     CombatTargetPtr(const CombatTargetPtrProxy& arProxy);
 
-    NiPointer<TESObjectREFR> spTargetRef;  // 0x00
-    TESObjectREFR* pTargetRef;             // 0x08
-    Actor* pTargetActor;                   // 0x10
+    NiPointer<TESObjectREFR> spObject;  // 0x00
+    TESObjectREFR* pObject;             // 0x08
+    Actor* pActor;                   // 0x10
 };
 
 class CombatGroup
@@ -684,17 +684,17 @@ public:
     uint64_t uiUnknown00;                           // 0x00 meaning unknown
     uint64_t uiUnknown08;                           // 0x08 meaning unknown
     uint64_t uiUnknown10;                           // 0x10 meaning unknown
-    uint64_t uiUnknown18;                           // 0x18 meaning unknown
+    uint64_t Map_pTerminator;                           // 0x18 meaning unknown
     uint64_t uiUnknown20;                           // 0x20 meaning unknown
-    uint64_t uiUnknown28;                           // 0x28 meaning unknown
-    uint64_t uiUnknown30;                           // 0x30 meaning unknown
+    uint64_t Map_pTable;                           // 0x28 meaning unknown
+    uint64_t Lock;                           // 0x30 meaning unknown
     uint64_t uiUnknown38;                           // 0x38 meaning unknown
     CombatGroup* pCombatGroup;                      // 0x40
     CombatState* pCombatState;                      // 0x48
-    uint64_t uiUnknown50;                           // 0x50 meaning unknown
-    uint64_t uiUnknown58;                           // 0x58 meaning unknown
-    uint64_t uiUnknown60;                           // 0x60 meaning unknown
-    uint32_t uiUnknown68;                           // 0x68 meaning unknown
+    uint64_t pCombatInventory;                           // 0x50 meaning unknown
+    uint64_t pCombatBlackboard;                           // 0x58 meaning unknown
+    uint64_t pBehaviorController;                           // 0x60 meaning unknown
+    uint32_t hAttacker;                           // 0x68 meaning unknown
     BSPointerHandle<TESObjectREFR> hTarget;         // 0x6C (name is a guess)
 };
 
@@ -717,23 +717,23 @@ bool CombatAimController::GetTargetLastSuspectedLocation(NiPoint3& arLocation) c
     {
         BGSWorldLocation lastSuspectedLocation;
         CombatTargetPtr sptarget(GetTarget());
-        if (sptarget.pTargetRef)
+        if (sptarget.pObject)
         {
-            if (sptarget.pTargetActor)
+            if (sptarget.pActor)
             {
-                if (pCombatController->GetCombatGroup()->GetTargetLastSuspectedLocation(sptarget.pTargetActor,
+                if (pCombatController->GetCombatGroup()->GetTargetLastSuspectedLocation(sptarget.pActor,
                                                                                          lastSuspectedLocation,
                                                                                          fCombatAimLastKnownLocationTimeLimit_uValue_str))
                     bFound = true;
             }
             else
             {
-                lastSuspectedLocation = sptarget.pTargetRef->GetWorldLocation();
+                lastSuspectedLocation = sptarget.pObject->GetWorldLocation();
                 bFound = true;
             }
 
             if (bFound)
-                arLocation = lastSuspectedLocation.kLocation;
+                arLocation = lastSuspectedLocation.Point;
         }
     }
     else
@@ -773,10 +773,10 @@ class TESWorldSpace;
 
 class BGSWorldLocation {
 public:
-    BGSWorldLocation() : kLocation(NiPoint3_ZERO), pWorldSpace(nullptr) {}
+    BGSWorldLocation() : Point(NiPoint3_ZERO), pSpace(nullptr) {}
 
-    NiPoint3 kLocation;
-    TESWorldSpace* pWorldSpace;
+    NiPoint3 Point;
+    TESWorldSpace* pSpace;
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -794,9 +794,9 @@ public:
     void* pUnknown00;
     void* pUnknown08;
     void* pUnknown10;
-    void* pUnknown18;
+    void* Map_pTerminator;
     void* pUnknown20;
-    void* pUnknown28;
+    void* Map_pTable;
     void* pUnknown30;
     void* pUnknown38;
     CombatGroup* GetCombatGroup() const { return pCombatGroup; }
@@ -809,8 +809,8 @@ class CombatTargetPtr {
 public:
     CombatTargetPtr(const CombatTargetPtrProxy& arProxy);
 
-    NiPointer<TESObjectREFR> spRef;
-    TESObjectREFR* pRef;
+    NiPointer<TESObjectREFR> spObject;
+    TESObjectREFR* pObject;
     Actor* pActor;
 };
 
@@ -829,16 +829,16 @@ bool CombatAimController::GetTargetLastDetectedEventLocation(NiPoint3& arLocatio
     bool bResult = false;
     BGSWorldLocation lastDetectedEventLocation;
     CombatTargetPtr sptarget(GetTarget());
-    if (sptarget.pRef) {
+    if (sptarget.pObject) {
         bool bFound;
         if (sptarget.pActor) {
             bFound = pCombatController->GetCombatGroup()->GetTargetLastDetectedEventLocation(*sptarget.pActor, lastDetectedEventLocation, 10.0f);
         } else {
-            lastDetectedEventLocation = sptarget.pRef->GetWorldLocation();
+            lastDetectedEventLocation = sptarget.pObject->GetWorldLocation();
             bFound = true;
         }
         if (bFound) {
-            arLocation = lastDetectedEventLocation.kLocation;
+            arLocation = lastDetectedEventLocation.Point;
             bResult = true;
         }
     }
@@ -1006,17 +1006,17 @@ public:
     {
         if (arProxy.hHandle.iHandle)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
-    NiPointer<T> spPointer;  // +00
-    T* pPointer;             // +08
+    NiPointer<T> spObject;  // +00
+    T* pObject;             // +08
 };
 
 class CombatController;
@@ -1123,9 +1123,9 @@ class CombatTargetPtr
 public:
     CombatTargetPtr(const CombatTargetPtrProxy& arProxy);
 
-    NiPointer<TESObjectREFR> spTargetRef;  // 0x00
-    TESObjectREFR* pTargetRef;             // 0x08
-    Actor* pTargetActor;                   // 0x10
+    NiPointer<TESObjectREFR> spObject;  // 0x00
+    TESObjectREFR* pObject;             // 0x08
+    Actor* pActor;                   // 0x10
 };
 
 class CombatUtilities
@@ -1163,8 +1163,8 @@ float CombatAimController::GetTargetDistanceSquared() const
 {
     CombatHandlePtr<Actor> spattacker(GetAttacker());
     CombatTargetPtr sptarget(GetTarget());
-    if (spattacker.pPointer && sptarget.pTargetRef)
-        return CombatUtilities::CalculateDistanceSquared(spattacker.pPointer, sptarget.pTargetRef);
+    if (spattacker.pObject && sptarget.pObject)
+        return CombatUtilities::CalculateDistanceSquared(spattacker.pObject, sptarget.pObject);
     return 0.0f;
 }
 }   // namespace ns_CombatAimController_GetTargetDistanceSquared
@@ -1290,50 +1290,50 @@ public:
     void* pUnk00;   // 0x00
     void* pUnk08;   // 0x08
     void* pUnk10;   // 0x10
-    void* pUnk18;   // 0x18
+    void* Map_pTerminator;   // 0x18
     void* pUnk20;   // 0x20
-    void* pUnk28;   // 0x28
+    void* Map_pTable;   // 0x28
     void* pUnk30;   // 0x30
     void* pUnk38;   // 0x38
-    CombatGroup* pUnk40;   // 0x40
-    CombatState* pUnk48;   // 0x48
-    CombatInventory* pUnk50;   // 0x50
-    CombatBlackboard* pUnk58;   // 0x58
-    CombatBehaviorController* pUnk60;   // 0x60
+    CombatGroup* pCombatGroup;   // 0x40
+    CombatState* pCombatState;   // 0x48
+    CombatInventory* pCombatInventory;   // 0x50
+    CombatBlackboard* pCombatBlackboard;   // 0x58
+    CombatBehaviorController* pBehaviorController;   // 0x60
     ActorHandle hAttacker;   // 0x68
     ActorHandle hTarget;     // 0x6c
     void* pUnk70;   // 0x70
     void* pUnk78;   // 0x78
-    TESCombatStyle* pUnk80;   // 0x80
+    TESCombatStyle* pCurrentCombatStyle;   // 0x80
     void* pUnk88;   // 0x88
     void* pUnk90;   // 0x90
-    void* pUnk98;   // 0x98
+    void* AimControllerArray_pBuffer;   // 0x98
     void* pUnka0;   // 0xa0
     void* pUnka8;   // 0xa8
-    CombatAimController* pUnkb0;   // 0xb0
-    CombatAimController* pUnkb8;   // 0xb8
-    void* pUnkc0;   // 0xc0
+    CombatAimController* pActiveAimController;   // 0xb0
+    CombatAimController* pCurrentAimController;   // 0xb8
+    void* ViewControllerArray_pBuffer;   // 0xc0
     void* pUnkc8;   // 0xc8
     void* pUnkd0;   // 0xd0
-    CombatViewController* pUnkd8;   // 0xd8
-    void* pUnke0;   // 0xe0
+    CombatViewController* pActiveViewController;   // 0xd8
+    void* CombatAreaArray_pBuffer;   // 0xe0
     void* pUnke8;   // 0xe8
     void* pUnkf0;   // 0xf0
-    CombatArea* pUnkf8;   // 0xf8
-    void* pUnk100;   // 0x100
+    CombatArea* pActiveCombatArea;   // 0xf8
+    void* TargetSelectorArray_pBuffer;   // 0x100
     void* pUnk108;   // 0x108
     void* pUnk110;   // 0x110
-    CombatTargetSelector* pUnk118;   // 0x118
-    CombatTargetSelector* pUnk120;   // 0x120
-    void* pUnk128;   // 0x128
+    CombatTargetSelector* spDefaultTargetSelector;   // 0x118
+    CombatTargetSelector* pActiveTargetSelector;   // 0x120
+    void* CombatObjectArray_pBuffer;   // 0x128
     void* pUnk130;   // 0x130
     void* pUnk138;   // 0x138
     void* pUnk140;   // 0x140
     void* pUnk148;   // 0x148
     void* pUnk150;   // 0x150
-    void* pUnk158;   // 0x158
+    void* BehaviorTreeMap_pTerminator;   // 0x158
     void* pUnk160;   // 0x160
-    void* pUnk168;   // 0x168
+    void* BehaviorTreeMap_pTable;   // 0x168
     void* pUnk170;   // 0x170
     NiPointer<Actor> spCachedAttacker;   // 0x178
 };
@@ -1360,8 +1360,8 @@ public:
     void* pUnk18;                         // 0x18
     void* pUnk20;                         // 0x20
     void* pUnk28;                         // 0x28
-    unsigned int uiUnk30;                 // 0x30
-    unsigned int uiFlags;                 // 0x34
+    unsigned int uiOwnerID;                 // 0x30
+    unsigned int Flags;                 // 0x34
     void* pUnk38;                         // 0x38
 };
 
@@ -1391,43 +1391,43 @@ class BGSExplosion
 {
 public:
     void* pUnk00;   // 0x00
-    TESFileArray* pUnk08;   // 0x08
+    TESFileArray* SourceFiles;   // 0x08
     void* pUnk10;   // 0x10
     void* pUnk18;   // 0x18
     void* pUnk20;   // 0x20
     void* pUnk28;   // 0x28
     void* pUnk30;   // 0x30
-    void* pUnk38;   // 0x38
+    void* ObjectTemplate_ItemA_pBuffer;   // 0x38
     void* pUnk40;   // 0x40
     void* pUnk48;   // 0x48
     void* pUnk50;   // 0x50
-    BGSTransform* pUnk58;   // 0x58
+    BGSTransform* PreviewTransform_pTransform;   // 0x58
     void* pUnk60;   // 0x60
     void* pUnk68;   // 0x68
-    void* pUnk70;   // 0x70
+    void* strFullName;   // 0x70
     void* pUnk78;   // 0x78
-    void* pUnk80;   // 0x80
-    void* pUnk88;   // 0x88
-    void* pUnk90;   // 0x90
-    void* pUnk98;   // 0x98
+    void* cModel;   // 0x80
+    void* pTexturesA;   // 0x88
+    void* pMaterialsA;   // 0x90
+    void* pAddonsA;   // 0x98
     void* pUnka0;   // 0xa0
     void* pUnka8;   // 0xa8
-    EnchantmentItem* pUnkb0;   // 0xb0
+    EnchantmentItem* pFormEnchanting;   // 0xb0
     void* pUnkb8;   // 0xb8
     void* pUnkc0;   // 0xc0
     void* pUnkc8;   // 0xc8
-    TESImageSpaceModifier* pUnkd0;   // 0xd0
-    TESObjectLIGH* pUnkd8;   // 0xd8
-    BGSSoundDescriptorForm* pUnke0;   // 0xe0
-    BGSSoundDescriptorForm* pUnke8;   // 0xe8
-    BGSImpactDataSet* pUnkf0;   // 0xf0
-    TESBoundObject* pUnkf8;   // 0xf8
-    BGSProjectile* pUnk100;   // 0x100
+    TESImageSpaceModifier* pFormImageSpaceModifying;   // 0xd0
+    TESObjectLIGH* Data_pLight;   // 0xd8
+    BGSSoundDescriptorForm* Data_pSound1;   // 0xe0
+    BGSSoundDescriptorForm* Data_pSound2;   // 0xe8
+    BGSImpactDataSet* Data_pImpactDataSet;   // 0xf0
+    TESBoundObject* Data_pImpactPlacedObject;   // 0xf8
+    BGSProjectile* Data_pSpawnProjectile;   // 0x100
     void* pUnk108;   // 0x108
     void* pUnk110;   // 0x110
     void* pUnk118;   // 0x118
     void* pUnk120;   // 0x120
-    float fRadius;   // 0x128
+    float Data_fOuterRadius;   // 0x128
 };
 
 // src: PC_PDB_2019 (BGSProjectile: its data at 0xc0, the explosion at 0xe8)
@@ -1436,33 +1436,33 @@ class BGSProjectile
 {
 public:
     void* pUnk00;   // 0x00
-    TESFileArray* pUnk08;   // 0x08
+    TESFileArray* SourceFiles;   // 0x08
     void* pUnk10;   // 0x10
     void* pUnk18;   // 0x18
     void* pUnk20;   // 0x20
     void* pUnk28;   // 0x28
     void* pUnk30;   // 0x30
-    void* pUnk38;   // 0x38
+    void* ObjectTemplate_ItemA_pBuffer;   // 0x38
     void* pUnk40;   // 0x40
     void* pUnk48;   // 0x48
     void* pUnk50;   // 0x50
-    BGSTransform* pUnk58;   // 0x58
+    BGSTransform* PreviewTransform_pTransform;   // 0x58
     void* pUnk60;   // 0x60
     void* pUnk68;   // 0x68
-    void* pUnk70;   // 0x70
+    void* strFullName;   // 0x70
     void* pUnk78;   // 0x78
-    void* pUnk80;   // 0x80
-    void* pUnk88;   // 0x88
-    void* pUnk90;   // 0x90
-    void* pUnk98;   // 0x98
+    void* cModel;   // 0x80
+    void* pTexturesA;   // 0x88
+    void* pMaterialsA;   // 0x90
+    void* pAddonsA;   // 0x98
     void* pUnka0;   // 0xa0
     void* pUnka8;   // 0xa8
     void* pUnkb0;   // 0xb0
-    DestructibleObjectData* pUnkb8;   // 0xb8
+    DestructibleObjectData* pData;   // 0xb8
     void* pUnkc0;   // 0xc0
     void* pUnkc8;   // 0xc8
-    TESObjectLIGH* pUnkd0;   // 0xd0
-    TESObjectLIGH* pUnkd8;   // 0xd8
+    TESObjectLIGH* Data_pLight;   // 0xd0
+    TESObjectLIGH* Data_pMuzzleFlashLight;   // 0xd8
     void* pUnke0;   // 0xe0
     BGSExplosion* pExplosionType;   // 0xe8
 };
@@ -1474,24 +1474,24 @@ public:
     void* pUnk20;   // 0x20
     void* pUnk28;   // 0x28
     void* pUnk30;   // 0x30
-    void* pUnk38;   // 0x38
+    void* ObjectTemplate_ItemA_pBuffer;   // 0x38
     void* pUnk40;   // 0x40
     void* pUnk48;   // 0x48
     void* pUnk50;   // 0x50
-    BGSTransform* pUnk58;   // 0x58
+    BGSTransform* PreviewTransform_pTransform;   // 0x58
     void* pUnk60;   // 0x60
     void* pUnk68;   // 0x68
-    void* pUnk70;   // 0x70
+    void* strFullName;   // 0x70
     void* pUnk78;   // 0x78
-    void* pUnk80;   // 0x80
-    void* pUnk88;   // 0x88
-    void* pUnk90;   // 0x90
-    void* pUnk98;   // 0x98
+    void* cModel;   // 0x80
+    void* pTexturesA;   // 0x88
+    void* pMaterialsA;   // 0x90
+    void* pAddonsA;   // 0x98
     void* pUnka0;   // 0xa0
-    BGSMaterialSwap* pUnka8;   // 0xa8
+    BGSMaterialSwap* pSwapForm;   // 0xa8
     void* pUnkb0;   // 0xb0
     void* pUnkb8;   // 0xb8
-    void* pUnkc0;   // 0xc0
+    void* TextureName;   // 0xc0
     void* pUnkc8;   // 0xc8
     MagicItem* pFormEnchanting;   // 0xd0
 };
@@ -1569,7 +1569,7 @@ CombatProjectileAimController::CombatProjectileAimController(CombatController* a
     {
         CombatActorPointer spattacker(GetAttacker());
         fProjectileSpeed = CombatUtilities::CalculateProjectileSpeed(spattacker, apProjectile, arItem);
-        fProjectileRadius = apProjectile->pExplosionType ? apProjectile->pExplosionType->fRadius : 0.0f;
+        fProjectileRadius = apProjectile->pExplosionType ? apProjectile->pExplosionType->Data_fOuterRadius : 0.0f;
 
         MagicItem* pMagicItem = 0;
         if (arItem.pObject->IsMagicItem())
@@ -1586,11 +1586,11 @@ CombatProjectileAimController::CombatProjectileAimController(CombatController* a
         }
     }
 
-    uiFlags |= 0x884;
+    Flags |= 0x884;
     if (!(fCombatRangedDistance.uValue.f >= Range.fMaxRange))
-        uiFlags |= 8;
+        Flags |= 8;
     else
-        uiFlags &= ~8;
+        Flags &= ~8;
 
     NiPointer<NiAVObject>& rspFireNode = spFireNode;
     FireNodeName = rspFireNode ? rspFireNode->GetName() : BSShaderDataEmptyPath();
@@ -1603,10 +1603,10 @@ namespace ns_CombatProjectileAimController_Update {
 struct NiRefObject {
   virtual ~NiRefObject();
   virtual void destroy();
-  volatile long count;
+  volatile long m_uiRefCount;
   void destroyNow() throw() { destroy(); }
   void release() throw() {
-    if (!(_InterlockedDecrement(&count) & 0x3ff))
+    if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
       destroyNow();
   }
 };
@@ -1621,27 +1621,27 @@ struct ActorSource {
 };
 class CombatTargetPtr {
 public:
-  TESObjectREFR *held, *ref;
+  TESObjectREFR *spObject, *pObject;
   Actor *pActor;
   CombatTargetPtr(const CombatTargetPtrProxy &) throw();
   ~CombatTargetPtr() throw() {
-    if (held)
-      held->handle.release();
+    if (spObject)
+      spObject->handle.release();
   }
 };
-struct CombatFlags {
-  unsigned bits;
-  bool test(unsigned bit) const throw() { return ((bits >> bit) & 1) != 0; }
+struct CombatFlagsT_int {
+  unsigned Flags;
+  bool test(unsigned bit) const throw() { return ((Flags >> bit) & 1) != 0; }
   void set(unsigned bit, bool value) throw() {
     if (value)
-      bits |= 1u << bit;
+      Flags |= 1u << bit;
     else
-      bits &= ~(1u << bit);
+      Flags &= ~(1u << bit);
   }
 };
 extern float AITimer_fTimer;
 struct AITimeStamp {
-  float fTime;
+  float fTimeStamp;
 };
 class CombatAimController {
 public:
@@ -1660,12 +1660,12 @@ public:
   CombatController* pCombatController;
   NiPoint3 AimLocation;
   unsigned hTarget, ePriority, eCurrentPriority, uiOwnerID;
-  CombatFlags Flags;
+  CombatFlagsT_int Flags;
   struct Timer {
-    float startTime, targetTime;
+    float fStartTime, fTargetTime;
     void Start(float time) throw() {
-      startTime = AITimer_fTimer;
-      targetTime = time;
+      fStartTime = AITimer_fTimer;
+      fTargetTime = time;
     }
   } UpdateTimer;
   bool CheckAimNoThrow(float f) throw() { return CheckAim(f); }
@@ -1691,7 +1691,7 @@ protected:
 // src: PC_PDB_2019 0x140ff1da0
 void CombatProjectileAimController::Update() {
   CombatTargetPtr sptarget(GetTarget());
-  if (sptarget.ref && (!Flags.test(6) || Flags.test(10))) {
+  if (sptarget.pObject && (!Flags.test(6) || Flags.test(10))) {
     Flags.set(0, false);
     bool bLOS = HasTargetLOS(Flags.test(12) ? 0.0f : fCombatAimProjectileLOSCheckTime_uValue_str);
     if (!Flags.test(13) && (bLOS || !Flags.test(12))) {
@@ -1711,7 +1711,7 @@ void CombatProjectileAimController::Update() {
                           fCombatAimProjectileUpdateTimeMax_uValue_str);
   UpdateTimer.Start(fTime);
   if (!Flags.test(5) && !Flags.test(13)) {
-    float fStamp = fBlockedTimeStamp.fTime;
+    float fStamp = fBlockedTimeStamp.fTimeStamp;
     if (fStamp > -FLT_MAX && AITimer_fTimer - fStamp >= fCombatAimProjectileBlockedTime_uValue_str &&
         !CheckAimNoThrow(DEG_360_CombatAimController))
       Flags.set(5, true);
@@ -1724,9 +1724,9 @@ namespace ns_CombatProjectileAimController_CheckAim_float {
 struct NiRefObject {
   virtual ~NiRefObject();
   virtual void destroy();
-  volatile long count;
+  volatile long m_uiRefCount;
   void release() {
-    if (!(_InterlockedDecrement(&count) & 0x3ff))
+    if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
       destroy();
   }
 };
@@ -1753,15 +1753,15 @@ struct ActorSource {
       : direct(a), handle(a ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
 
-struct ActorRef {
-  Actor *held;
-  Actor *actor;
-  ActorRef(const ActorSource &source) : held(0) {
+struct CombatHandlePtr_Actor {
+  Actor *spObject;
+  Actor *pObject;
+  CombatHandlePtr_Actor(const ActorSource &source) : spObject(0) {
     if (source.handle) {
-      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle.value, held);
-      actor = held;
+      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle.value, spObject);
+      pObject = spObject;
     } else
-      actor = source.direct;
+      pObject = source.direct;
   }
 };
 
@@ -1777,12 +1777,12 @@ public:
 };
 class CombatTargetPtr {
 public:
-  TESObjectREFR *held, *ref;
+  TESObjectREFR *spObject, *pObject;
   Actor *pActor;
   CombatTargetPtr(const CombatTargetPtrProxy &);
   ~CombatTargetPtr() {
-    if (held)
-      held->handle.release();
+    if (spObject)
+      spObject->handle.release();
   }
 };
 struct CombatController {
@@ -1791,14 +1791,14 @@ struct CombatController {
   char targetData[0x10c];
   Actor *spCachedAttacker;
 };
-struct CombatFlags {
-  unsigned bits;
-  bool test(unsigned bit) const { return ((bits >> bit) & 1) != 0; }
+struct CombatFlagsT_int {
+  unsigned Flags;
+  bool test(unsigned bit) const { return ((Flags >> bit) & 1) != 0; }
   void set(unsigned bit, bool value) {
     if (value)
-      bits |= 1u << bit;
+      Flags |= 1u << bit;
     else
-      bits &= ~(1u << bit);
+      Flags &= ~(1u << bit);
   }
 };
 class CombatAimController {
@@ -1808,7 +1808,7 @@ public:
   CombatController *pCombatController;
   NiPoint3 AimLocation;
   unsigned hTarget, ePriority, eCurrentPriority, uiOwnerID;
-  CombatFlags Flags;
+  CombatFlagsT_int Flags;
   float UpdateTimer[2];
   CombatTargetPtrProxy GetTarget() const;
   ActorSource GetAttacker() const {
@@ -1835,18 +1835,18 @@ extern float AITimer_fTimer;
 bool CombatProjectileAimController::CheckAim(float afMaxAngle) {
   bool bresult = true;
   CombatTargetPtr sptarget(GetTarget());
-  if (sptarget.ref && !Flags.test(9)) {
+  if (sptarget.pObject && !Flags.test(9)) {
     if (!CheckFiringArc(afMaxAngle))
       bresult = false;
     else {
-      ActorRef spattacker(GetAttacker());
-      Actor *held = spattacker.held;
+      CombatHandlePtr_Actor spattacker(GetAttacker());
+      Actor *held = spattacker.spObject;
       float x = AimLocation.x;
       NiPoint3 aimLocation =
           Flags.test(6) ? NiPoint3(x, AimLocation.y, AimLocation.z)
                         : NiPoint3(AimOffset.x + x, AimOffset.y + AimLocation.y,
                                    AimOffset.z + AimLocation.z);
-      bresult = CheckProjectileAim(spattacker.actor, sptarget.ref,
+      bresult = CheckProjectileAim(spattacker.pObject, sptarget.pObject,
                                 AnticipatedFireLocation, aimLocation,
                                 TargetLocation);
       if (bresult) {
@@ -1932,14 +1932,14 @@ public:
     uint64_t uiUnknown48;  // not used here
     uint64_t uiUnknown50;  // not used here
     uint64_t uiUnknown58;  // not used here
-    uint64_t uiUnknown60;  // not used here
-    uint64_t uiUnknown68;  // not used here
+    uint64_t mLock;  // not used here
+    uint64_t pSinksA_pBuffer;  // not used here
     uint64_t uiUnknown70;  // not used here
     uint64_t uiUnknown78;  // not used here
-    uint64_t uiUnknown80;  // not used here
+    uint64_t pPendingRegistersA_pBuffer;  // not used here
     uint64_t uiUnknown88;  // not used here
     uint64_t uiUnknown90;  // not used here
-    uint64_t uiUnknown98;  // not used here
+    uint64_t pPendingUnregistersA_pBuffer;  // not used here
     uint64_t uiUnknownA0;  // not used here
     uint64_t uiUnknownA8;  // not used here
     uint64_t uiUnknownB0;  // not used here
@@ -2066,17 +2066,17 @@ public:
     {
         if (arProxy.hHandle.iHandle)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
-    NiPointer<T> spPointer;  // +00
-    T* pPointer;             // +08
+    NiPointer<T> spObject;  // +00
+    T* pObject;             // +08
 };
 
 class CombatController;
@@ -2232,8 +2232,8 @@ public:
     float fProjectileDelay;            // +0x50
     NiPoint3 AnticipatedLocation;      // +0x54
     NiPoint3 AnticipatedRotation;      // +0x60
-    float fAnticipatedAimAngleX;       // +0x6C NiPoint2 AnticipatedAimAngles
-    float fAnticipatedAimAngleY;       // +0x70
+    float AnticipatedAimAngles_x;       // +0x6C NiPoint2 AnticipatedAimAngles
+    float AnticipatedAimAngles_y;       // +0x70
     NiPoint3 AnticipatedFireLocation;  // +0x74
     NiPoint3 TargetLocation;           // +0x80
     NiPoint3 TargetLocationOffset;     // +0x8C
@@ -2243,7 +2243,7 @@ public:
 bool CombatProjectileAimController::CheckAim(const NiPoint3& arLocation)
 {
     CombatHandlePtr<Actor> spattacker(GetAttacker());
-    return CheckExactAim(spattacker.pPointer->GetFullStance(), arLocation, NiPoint3(0.0f, 0.0f, FLT_MAX),
+    return CheckExactAim(spattacker.pObject->GetFullStance(), arLocation, NiPoint3(0.0f, 0.0f, FLT_MAX),
                          TargetLocation);
 }
 }   // namespace ns_CombatProjectileAimController_CheckAim_NiPoint3_CombatAimController
@@ -2594,7 +2594,7 @@ public:
     // src: reasoned name (the actor this controller fights for)
     CombatHandlePtr<Actor> GetAttackerPtr() const
     {
-        return CombatHandlePtr<Actor>(pAttacker, hAttacker);
+        return CombatHandlePtr<Actor>(spCachedAttacker, hAttacker);
     }
 
     uint64_t unk0;                      // 0
@@ -2603,7 +2603,7 @@ public:
     uint64_t Map_pTerminator;                     // 18
     uint64_t unk20;                     // 20
     uint64_t Map_pTable;                     // 28
-    uint64_t unk30;                     // 30
+    uint64_t Lock;                     // 30
     uint64_t unk38;                     // 38
     uint64_t pCombatGroup;                     // 40
     uint64_t pCombatState;                     // 48
@@ -2615,7 +2615,7 @@ public:
     uint64_t unk70;                     // 70
     uint64_t unk78;                     // 78
     uint64_t pCurrentCombatStyle;                     // 80
-    uint64_t unk88;                     // 88
+    uint64_t UpdateTimer;                     // 88
     uint64_t unk90;                     // 90
     uint64_t AimControllerArray_pBuffer;                     // 98
     uint64_t unka0;                     // a0
@@ -2645,7 +2645,7 @@ public:
     uint64_t unk160;                    // 160
     uint64_t BehaviorTreeMap_pTable;                    // 168
     uint64_t unk170;                    // 170
-    Actor* pAttacker;                   // 178
+    Actor* spCachedAttacker;                   // 178
 };
 
 
@@ -2910,17 +2910,17 @@ public:
     {
         if (arProxy.hHandle.iHandle)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
-    NiPointer<T> spPointer;  // +00
-    T* pPointer;             // +08
+    NiPointer<T> spObject;  // +00
+    T* pObject;             // +08
 };
 
 class CombatController;
@@ -3027,9 +3027,9 @@ class CombatTargetPtr
 public:
     CombatTargetPtr(const CombatTargetPtrProxy& arProxy);
 
-    NiPointer<TESObjectREFR> spTargetRef;  // 0x00
-    TESObjectREFR* pTargetRef;             // 0x08
-    Actor* pTargetActor;                   // 0x10
+    NiPointer<TESObjectREFR> spObject;  // 0x00
+    TESObjectREFR* pObject;             // 0x08
+    Actor* pActor;                   // 0x10
 };
 
 class CombatAimController : public CombatAimControllerBase
@@ -3071,8 +3071,8 @@ bool CombatProjectileAimController::CheckExactAim(const ActorStance& arStance, c
 {
     CombatHandlePtr<Actor> spattacker(GetAttacker());
     CombatTargetPtr sptarget(GetTarget());
-    if (spattacker.pPointer && sptarget.pTargetRef)
-        return CheckExactAim(*spattacker.pPointer, *sptarget.pTargetRef, arStance, arLocation, arRotation,
+    if (spattacker.pObject && sptarget.pObject)
+        return CheckExactAim(*spattacker.pObject, *sptarget.pObject, arStance, arLocation, arRotation,
                              arTargetAimLocation);
     return true;
 }
@@ -3168,17 +3168,17 @@ public:
     {
         if (arProxy.hHandle.iHandle)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
-    NiPointer<T> spPointer;  // +00
-    T* pPointer;             // +08
+    NiPointer<T> spObject;  // +00
+    T* pObject;             // +08
 };
 
 class TESCombatStyle;
@@ -3191,10 +3191,10 @@ public:
     uint64_t uiUnknown00;  // CombatEventSource base, meaning unknown
     uint64_t uiUnknown08;  // CombatEventSource base, meaning unknown
     uint64_t uiUnknown10;  // CombatEventSource base, meaning unknown
-    uint64_t uiUnknown18;  // CombatEventSource base, meaning unknown
+    uint64_t Map_pTerminator;  // CombatEventSource base, meaning unknown
     uint64_t uiUnknown20;  // CombatEventSource base, meaning unknown
-    uint64_t uiUnknown28;  // CombatEventSource base, meaning unknown
-    uint64_t uiUnknown30;  // CombatEventSource base, meaning unknown
+    uint64_t Map_pTable;  // CombatEventSource base, meaning unknown
+    uint64_t Lock;  // CombatEventSource base, meaning unknown
     uint64_t uiUnknown38;  // CombatEventSource base, meaning unknown
     CombatGroup* pCombatGroup;                     // +0x40
     CombatState* pCombatState;                     // +0x48
@@ -3207,35 +3207,35 @@ public:
     COMBAT_STANCE eCurrentStance;                  // +0x74
     COMBAT_STANCE eDesiredStance;                  // +0x78
     TESCombatStyle* pCurrentCombatStyle;           // +0x80
-    uint64_t uiUnknown88;  // not used here
+    uint64_t UpdateTimer;  // not used here
     uint64_t uiUnknown90;  // not used here
-    uint64_t uiUnknown98;  // not used here
+    uint64_t AimControllerArray_pBuffer;  // not used here
     uint64_t uiUnknownA0;  // not used here
     uint64_t uiUnknownA8;  // not used here
-    uint64_t uiUnknownB0;  // not used here
-    uint64_t uiUnknownB8;  // not used here
-    uint64_t uiUnknownC0;  // not used here
+    uint64_t pActiveAimController;  // not used here
+    uint64_t pCurrentAimController;  // not used here
+    uint64_t ViewControllerArray_pBuffer;  // not used here
     uint64_t uiUnknownC8;  // not used here
     uint64_t uiUnknownD0;  // not used here
-    uint64_t uiUnknownD8;  // not used here
-    uint64_t uiUnknownE0;  // not used here
+    uint64_t pActiveViewController;  // not used here
+    uint64_t CombatAreaArray_pBuffer;  // not used here
     uint64_t uiUnknownE8;  // not used here
     uint64_t uiUnknownF0;  // not used here
-    uint64_t uiUnknownF8;  // not used here
-    uint64_t uiUnknown100;  // not used here
+    uint64_t pActiveCombatArea;  // not used here
+    uint64_t TargetSelectorArray_pBuffer;  // not used here
     uint64_t uiUnknown108;  // not used here
     uint64_t uiUnknown110;  // not used here
-    uint64_t uiUnknown118;  // not used here
-    uint64_t uiUnknown120;  // not used here
-    uint64_t uiUnknown128;  // not used here
+    uint64_t spDefaultTargetSelector;  // not used here
+    uint64_t pActiveTargetSelector;  // not used here
+    uint64_t CombatObjectArray_pBuffer;  // not used here
     uint64_t uiUnknown130;  // not used here
     uint64_t uiUnknown138;  // not used here
     uint64_t uiUnknown140;  // not used here
     uint64_t uiUnknown148;  // not used here
     uint64_t uiUnknown150;  // not used here
-    uint64_t uiUnknown158;  // not used here
+    uint64_t BehaviorTreeMap_pTerminator;  // not used here
     uint64_t uiUnknown160;  // not used here
-    uint64_t uiUnknown168;  // not used here
+    uint64_t BehaviorTreeMap_pTable;  // not used here
     uint64_t uiUnknown170;  // not used here
     NiPointer<Actor> spCachedAttacker;  // +0x178
 };
@@ -3282,12 +3282,12 @@ void CombatDisableAimController::SetAttackingDisabled(bool abValue)
         Flags.Flags &= ~0x80000000u;
 
     CombatHandlePtr<Actor> spattacker(GetAttacker());
-    if (spattacker.pPointer)
+    if (spattacker.pObject)
     {
         if (abValue)
-            spattacker.pPointer->uiFlags |= 0x100000;
+            spattacker.pObject->uiFlags |= 0x100000;
         else
-            spattacker.pPointer->uiFlags &= ~0x100000;
+            spattacker.pObject->uiFlags &= ~0x100000;
     }
 }
 }   // namespace ns_CombatDisableAimController_SetAttackingDisabled
@@ -3307,18 +3307,18 @@ class BGSSaveGameBuffer {
 public:
   virtual ~BGSSaveGameBuffer();
   char *pBuffer;
-  unsigned uiBufferSize;
-  unsigned uiBufferPosition;
+  unsigned iBufferSize;
+  unsigned iBufferPosition;
   template <class T> void SaveData(const T *apData, unsigned auiSize) {
     if (auiSize == sizeof(T))
       Write(*apData);
   }
   template <class T> void Write(T aValue) {
-    unsigned uiEnd = uiBufferPosition + sizeof(T);
-    if (uiEnd > uiBufferSize)
+    unsigned uiEnd = iBufferPosition + sizeof(T);
+    if (uiEnd > iBufferSize)
       BGSSaveGameBuffer_ExpandBuffer(this, uiEnd);
-    *reinterpret_cast<T *>(pBuffer + uiBufferPosition) = aValue;
-    uiBufferPosition = uiEnd;
+    *reinterpret_cast<T *>(pBuffer + iBufferPosition) = aValue;
+    iBufferPosition = uiEnd;
   }
 };
 
@@ -3414,7 +3414,7 @@ public:
 
 class AITimeStamp {
 public:
-  float fTime;
+  float fTimeStamp;
   void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
 };
 class AITimer {
@@ -3630,7 +3630,7 @@ public:
     struct ProjectileData {
         static void operator delete(void* pvMem) { MemoryManager::GetSingleton().Deallocate(pvMem, false); }
 
-        BSTArray2<void*> kPoints;
+        BSTArray2<void*> LocationArray;
         NiPointerMember<Projectile> spProjectile;
     };
 };

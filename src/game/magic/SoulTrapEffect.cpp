@@ -40,7 +40,7 @@ namespace ns_SoulTrapEffect_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -52,11 +52,11 @@ bool SoulTrapEffect_lambda_4b841932_operator_call(void* context, Entry** aHandle
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -114,31 +114,31 @@ extern Actor* TESObjectREFR_pPlayerRefr;        // the player
 struct HandleRefObject {
     struct VTable { void* unk00; void (*DeleteThis)(HandleRefObject* self); };
     VTable* vtable;
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct Actor {
     bool IsPlayerRef() const { return this == TESObjectREFR_pPlayerRefr; }
     ActorHandle Actor_GetActorHandle();   // Actor::GetActorHandle
     void** vtable;
-    uint64_t unk08, unk10, unk18;
+    uint64_t SourceFiles, unk10, unk18;
     HandleRefObject handleRef;  // +0x20
     uint64_t unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
-    uint64_t unk80, unk88, unk90, unk98, unka0, unka8, unkb0, unkb8;
-    uint64_t unkc0, unkc8, unkd0, unkd8, unke0, unke8, unkf0, unkf8;
-    uint64_t unk100, unk108, unk110, unk118, unk120, unk128;
+    uint64_t unk40, unk48, unk50, unk58, mLock, pSinksA_pBuffer, unk70, unk78;
+    uint64_t pPendingRegistersA_pBuffer, unk88, unk90, pPendingUnregistersA_pBuffer, unka0, unka8, unkb0, pParentCell;
+    uint64_t unkc0, unkc8, unkd0, unkd8, data_pObjectReference, unke8, pLoadedData, pInventoryList;
+    uint64_t spExtraList, unk108, unk110, pPostUpdateDispelList, unk120, unk128;
     uint32_t flags;                       // +0x130
 };
 
 struct CheckTargetArgs {
-    MagicTarget* target;
-    Actor* caster;
+    MagicTarget* pTarget;
+    Actor* pCaster;
 };
 
-struct NiPointer {
+struct BSPointerHandleSmartPointer {
     Actor* m_pObject;
-    NiPointer() : m_pObject(0) {}
+    BSPointerHandleSmartPointer() : m_pObject(0) {}
     operator Actor*() const { return m_pObject; }
 };
 
@@ -148,18 +148,18 @@ extern ActorHandle BSUntypedPointerHandle_21_5_hNull;   // the invalid handle
 extern Actor* TESObjectREFR_pPlayerRefr;        // the player
 
 Actor* MagicTarget_GetTargetAsActor(MagicTarget* target);                 // MagicTarget::GetTargetAsActor
-bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const ActorHandle& handle, NiPointer& out); // GetSmartPointer
+bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const ActorHandle& handle, BSPointerHandleSmartPointer& out); // GetSmartPointer
 bool Actor_GetEssential(Actor* actor, bool arg);                           // Actor::GetEssential
 int Actor_GetSoulLevel(Actor* actor);                                      // Actor::GetSoulLevel
 
 bool SoulTrapEffect_CheckTarget(CheckTargetArgs* arArgs)
 {
-    Actor* ptarget = arArgs->target ? MagicTarget_GetTargetAsActor(arArgs->target) : 0;
-    ActorHandle casterHandle = arArgs->caster ? ActorHandle(arArgs->caster->Actor_GetActorHandle()) : BSUntypedPointerHandle_21_5_hNull;
+    Actor* ptarget = arArgs->pTarget ? MagicTarget_GetTargetAsActor(arArgs->pTarget) : 0;
+    ActorHandle casterHandle = arArgs->pCaster ? ActorHandle(arArgs->pCaster->Actor_GetActorHandle()) : BSUntypedPointerHandle_21_5_hNull;
 
-    NiPointer spcaster;
+    BSPointerHandleSmartPointer spcaster;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(casterHandle, spcaster);
-    NiPointer caster = spcaster;
+    BSPointerHandleSmartPointer caster = spcaster;
 
     bool result = ptarget != 0
         && caster != 0
@@ -171,7 +171,7 @@ bool SoulTrapEffect_CheckTarget(CheckTargetArgs* arArgs)
 
     if (caster != 0) {
         HandleRefObject* ref = &caster.m_pObject->handleRef;
-        if ((_InterlockedDecrement(&ref->refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
             ref->vtable->DeleteThis(ref);
     }
 

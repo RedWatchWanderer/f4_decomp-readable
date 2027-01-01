@@ -84,13 +84,13 @@ int GameScript_mem_Weather_GetClassification(void* apVM, void* auiStackID, Objec
 
 // @f4 0x14144f9d0  game/script/bindings/BGSTESWeatherBindings.cpp:66
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 57 as "Weather".  src: STRING "Weather"
 void GameScript_BindTESWeatherTypeToScript(Holder* holder)
 {
-    holder->sink->Report(57, "Weather");
+    holder->pPtr->Report(57, "Weather");
 }
 
 // @f4 0x14144f9f0  game/script/bindings/BGSTESWeatherBindings.cpp:73
@@ -155,10 +155,10 @@ struct ScriptType
     }
 };
 
-struct ScriptParameter
+struct BSTTuple_BSFixedString_BSScript_TypeInfo
 {
-    const char* name;
-    ScriptType type;
+    const char* First;
+    ScriptType Second;
 };
 
 typedef void (*NativeCallback)();
@@ -172,7 +172,7 @@ struct NativeFunction
     const char* scriptClass;
     const char* stateName;
     ScriptType returnType;
-    ScriptParameter* parameters;
+    BSTTuple_BSFixedString_BSScript_TypeInfo* parameters;
     uint16_t parameterCount;
     uint16_t parameterCapacity;
     uint32_t parameterFlags;
@@ -250,7 +250,7 @@ inline NativeFunction* ConstructFunction1(NativeFunction* function, const char* 
     AllocationContext context;
     context.Enter(0x12);
     function->returnType = ScriptType(result);
-    function->parameters[0].type = ScriptType(first);
+    function->parameters[0].Second = ScriptType(first);
     context.Leave();
     return function;
 }
@@ -303,8 +303,8 @@ inline NativeFunction* ConstructFunction2(NativeFunction* function, const char* 
     AllocationContext context;
     context.Enter(0x12);
     function->returnType = ScriptType(result);
-    function->parameters[0].type = ScriptType(first);
-    function->parameters[1].type = ScriptType(second);
+    function->parameters[0].Second = ScriptType(first);
+    function->parameters[1].Second = ScriptType(second);
     context.Leave();
     return function;
 }
@@ -498,7 +498,7 @@ namespace ns_BGSTESWeatherBindings_lambda_7197cb3c_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -510,11 +510,11 @@ bool BGSTESWeatherBindings_lambda_7197cb3c_operator_call(void* context, Entry** 
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -577,21 +577,21 @@ struct ObjectTypeInfo
 {
     virtual ~ObjectTypeInfo();
 
-    long refCount;                   // 0x08
-    BSFixedString name;              // 0x10
+    long uiRefCount;                   // 0x08
+    BSFixedString sName;              // 0x10
 };
 
 // Holds a reference to a script class description.
-struct ObjectTypeInfoPointer
+struct BSTSmartPointer_BSScript_ObjectTypeInfo
 {
     void Release()
     {
-        ObjectTypeInfo* typeInfo = pointer;
-        if (typeInfo && _InterlockedDecrement(&typeInfo->refCount) == 0)
+        ObjectTypeInfo* typeInfo = pPtr;
+        if (typeInfo && _InterlockedDecrement(&typeInfo->uiRefCount) == 0)
             delete typeInfo;
     }
 
-    ObjectTypeInfo* pointer;
+    ObjectTypeInfo* pPtr;
 };
 
 // A script variable's type: a raw type code, or a class pointer tagged in bit 0
@@ -617,7 +617,7 @@ struct TypeInfo
     };
 };
 
-TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* type, const ObjectTypeInfoPointer* typeInfo, bool isArray);
+TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* type, const BSTSmartPointer_BSScript_ObjectTypeInfo* typeInfo, bool isArray);
 TypeInfo* BSScript_TypeInfo_ctor_ObjectTypeInfo(TypeInfo* type, ObjectTypeInfo* typeInfo, bool isArray);
 // Returns the class a type names, or null.
 ObjectTypeInfo* BSScript_TypeInfo_GetObjectTypeInfo(const TypeInfo* type);
@@ -638,11 +638,11 @@ void MemoryManager_UpdateInitState(ObjectPool* pool, int32_t* initState);
 void MemoryManager_Deallocate(ObjectPool* pool, void* block, uint32_t flags);
 
 // Holds a reference to a bound script object.
-struct ObjectPointer
+struct BSTSmartPointer_BSScript_Object
 {
     void Release()
     {
-        Object* object = pointer;
+        Object* object = pPtr;
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
@@ -652,7 +652,7 @@ struct ObjectPointer
         }
     }
 
-    Object* pointer;
+    Object* pPtr;
 };
 
 // A script value: its type and its data.
@@ -660,18 +660,18 @@ struct Variable
 {
     void Clear()
     {
-        type.Reset();
-        value = 0;
+        VarType.Reset();
+        uiValue = 0;
     }
 
-    TypeInfo type;                   // 0x00
-    uint64_t value;                  // 0x08
+    TypeInfo VarType;                   // 0x00
+    uint64_t uiValue;                  // 0x08
 };
 
 // Releases what a variable holds.
 void BSScript_Variable_Cleanup(Variable* variable);
 // Stores an object in the variable.
-void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, const ObjectPointer* object);
+void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, const BSTSmartPointer_BSScript_Object* object);
 
 // Maps game objects to script handles.
 struct IObjectHandlePolicy
@@ -698,7 +698,7 @@ struct IVirtualMachine
     virtual void IsCompletelyFrozen();
     virtual void RegisterObjectType();
     virtual void Unk40();
-    virtual bool GetScriptObjectType(uint32_t formType, ObjectTypeInfoPointer& typeInfo);
+    virtual bool GetScriptObjectType(uint32_t formType, BSTSmartPointer_BSScript_ObjectTypeInfo& typeInfo);
     virtual void Unk50();
     virtual void Unk58();
     virtual void GetTypeIDForScriptObject();
@@ -712,7 +712,7 @@ struct IVirtualMachine
     virtual void GetScriptStructTypeNoLoad();
     virtual void GetChildStructTypes();
     virtual void UnkB0();
-    virtual bool CreateObject(const BSFixedString& className, ObjectPointer& object);
+    virtual bool CreateObject(const BSFixedString& className, BSTSmartPointer_BSScript_Object& object);
     virtual void CreateStruct();
     virtual void UnkC8();
     virtual void UnkD0();
@@ -720,7 +720,7 @@ struct IVirtualMachine
     virtual void UnkE0();
     virtual void UnkE8();
     virtual void ForEachBoundObject();
-    virtual bool FindBoundObject(uint64_t handle, const char* className, bool allowConstructed, ObjectPointer& object, bool exactMatch);
+    virtual bool FindBoundObject(uint64_t handle, const char* className, bool allowConstructed, BSTSmartPointer_BSScript_Object& object, bool exactMatch);
     virtual void MoveBoundObjects();
     virtual void ResetAllBoundObjects();
     virtual void CastObject();
@@ -744,7 +744,7 @@ struct IVirtualMachine
 };
 
 // Attaches a newly created script object to the game object.
-void BSScript_Internal_BindCObject_TESWeather(ObjectPointer* object, const void* form, IObjectHandlePolicy* policy, IVirtualMachine* vm);
+void BSScript_Internal_BindCObject_TESWeather(BSTSmartPointer_BSScript_Object* object, const void* form, IObjectHandlePolicy* policy, IVirtualMachine* vm);
 
 // Builds the script variable for a game object of form type 0x39: finds the
 // script object bound to it, or creates and binds one, and returns it.
@@ -756,8 +756,8 @@ Variable BSScript_Internal_CreateVarFromValue_TESWeather(const void* form, IVirt
     {
         TypeInfo type;
         {
-            ObjectTypeInfoPointer typeInfo;
-            typeInfo.pointer = NULL;
+            BSTSmartPointer_BSScript_ObjectTypeInfo typeInfo;
+            typeInfo.pPtr = NULL;
             TypeInfo found;
             TypeInfo fallback;
             const TypeInfo* source;
@@ -774,26 +774,26 @@ Variable BSScript_Internal_CreateVarFromValue_TESWeather(const void* form, IVirt
         }
 
         ObjectTypeInfo* typeInfo = BSScript_TypeInfo_GetObjectTypeInfo(&type);
-        ObjectPointer pnewObj;
-        pnewObj.pointer = NULL;
+        BSTSmartPointer_BSScript_Object pnewObj;
+        pnewObj.pPtr = NULL;
         uint64_t handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x39, form);
-        const char* className = BSFixedString_QString(&typeInfo->name);
+        const char* className = BSFixedString_QString(&typeInfo->sName);
         if (!arVM->FindBoundObject(handle, className, false, pnewObj, false)
-            && arVM->CreateObject(typeInfo->name, pnewObj) && pnewObj.pointer)
+            && arVM->CreateObject(typeInfo->sName, pnewObj) && pnewObj.pPtr)
         {
             BSScript_Internal_BindCObject_TESWeather(&pnewObj, form, arVM->GetObjectHandlePolicy(), arVM);
         }
 
-        if (pnewObj.pointer)
+        if (pnewObj.pPtr)
         {
             TypeInfo objectType;
             const TypeInfo* newType = BSScript_TypeInfo_ctor_ObjectTypeInfo(&objectType, typeInfo, false);
             Variable previous;
-            TypeInfo oldType = result.type;
-            result.type = *newType;
-            previous.type = oldType;
-            previous.value = result.value;
-            result.value = 0;
+            TypeInfo oldType = result.VarType;
+            result.VarType = *newType;
+            previous.VarType = oldType;
+            previous.uiValue = result.uiValue;
+            result.uiValue = 0;
             BSScript_Variable_Cleanup(&previous);
             BSScript_Variable_FromObject_BSScriptVariable(&result, &pnewObj);
         }
@@ -926,10 +926,10 @@ typedef uint32_t (*StaticUIntCallback)(StaticFunctionTag*);
 
 union TypeInfo
 {
-    void* complexType;
+    void* uData;
     uint32_t uData_eRawType;
 
-    TypeInfo() : complexType(0) {}
+    TypeInfo() : uData(0) {}
 
     void SetUnsigned()
     {
@@ -942,19 +942,19 @@ struct NativeArgument;
 struct NativeFunction
 {
     const void* vtable;
-    uint32_t referenceCount;
-    const char* functionName;
-    const char* className;
-    const char* stateName;
-    TypeInfo resultType;
-    NativeArgument* arguments;
+    uint32_t uiRefCount;
+    const char* sName;
+    const char* sObjName;
+    const char* sStateName;
+    TypeInfo kRetType;
+    NativeArgument* kDescTable_pEntries;
     uint32_t argumentCapacity;
     uint32_t argumentCount;
-    bool isStatic;
-    bool isCallableFromTasklets;
-    bool isLatent;
-    uint32_t flags;
-    const char* documentation;
+    bool bStatic;
+    bool bCallableFromTasklet;
+    bool bLatent;
+    uint32_t uiUserFlags;
+    const char* sDocString;
     StaticUIntCallback callback;
 };
 
@@ -990,7 +990,7 @@ NativeFunction* BSScript_NativeFunction0_BSScript_StaticFunctionTag_unsigned_int
     scope.Enter();
     TypeInfo result;
     result.SetUnsigned();
-    function->resultType = result;
+    function->kRetType = result;
     scope.Leave();
     return function;
 }
@@ -1026,7 +1026,7 @@ struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
-	TypeInfo kReturn;
+	TypeInfo kRetType;
 	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
@@ -1039,7 +1039,7 @@ NativeFunction* BSScript_NativeFunction0_TESWeather_int_ctor(NativeFunction* apT
 	apThis->vptr = BSScript_NativeFunction0_TESWeather_int_vftable;
 	{
 		ContextScope kScope(0x12);
-		apThis->kReturn = TypeInfo(3);
+		apThis->kRetType = TypeInfo(3);
 	}
 	return apThis;
 }
@@ -1068,16 +1068,16 @@ union TypeInfo {
     TypeInfo& operator=(const TypeInfo& other) { uData = other.uData; return *this; }
 };
 
-struct SlotOwner {
-    uint64_t field_00;
-    TypeInfo type;
+struct BSTTuple_BSFixedString_BSScript_TypeInfo {
+    uint64_t First;
+    TypeInfo Second;
 };
 
 struct ScopeObject {
     void* vtable;
     uint8_t field_08[0x20];
-    TypeInfo field_28;
-    SlotOwner* field_30;
+    TypeInfo kRetType;
+    BSTTuple_BSFixedString_BSScript_TypeInfo* kDescTable_pEntries;
     uint8_t field_38[0x18];
     void* field_50;
 };
@@ -1100,9 +1100,9 @@ ScopeObject* BSScript_NativeFunction1_TESWeather_void_bool_ctor(ScopeObject* obj
     object->vtable = &BSScript_NativeFunction1_TESWeather_void_bool_vftable;
     object->field_50 = apStub;
     AllocationTagScope scope(0x12);
-    object->field_28 = TypeInfo(0);
-    SlotOwner* owner = object->field_30;
-    owner->type = TypeInfo(5);
+    object->kRetType = TypeInfo(0);
+    BSTTuple_BSFixedString_BSScript_TypeInfo* owner = object->kDescTable_pEntries;
+    owner->Second = TypeInfo(5);
     return object;
 }
 }   // namespace ns_BSScript_NativeFunction1_TESWeather_void_bool_ctor
@@ -1137,7 +1137,7 @@ struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
-	TypeInfo kReturn;
+	TypeInfo kRetType;
 	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
@@ -1150,7 +1150,7 @@ NativeFunction* BSScript_NativeFunction2_TESWeather_void_bool_bool_ctor(NativeFu
 	apThis->vptr = BSScript_NativeFunction2_TESWeather_void_bool_bool_vftable;
 	{
 		ContextScope kScope(0x12);
-		apThis->kReturn = TypeInfo(0);
+		apThis->kRetType = TypeInfo(0);
 		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(5);
 		kArray[1].kType = TypeInfo(5);
@@ -1316,7 +1316,7 @@ void BSScript_Variable_Cleanup(Variant* v);
 
 typedef int (*Callback)(void* obj, uint32_t arg, uint32_t zero);
 
-struct Variable { uint64_t type; int64_t value; };
+struct Variable { uint64_t VarType; int64_t uiValue; };
 
 bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTESWeatherBindings(void* unused, Callback apStub, void* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
@@ -1324,8 +1324,8 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTESWeatherBindings(void* u
     Variant v(TypeInfo(3));
     if (BSScript_TypeInfo_GetRawType(&v) == BSScript::TypeInfo_RawType::INT) v.value = (uint32_t)result;
     Variable* o = arRetValue;
-    uint64_t t = o->type; uint64_t nt = v.info.raw; int64_t nv = v.value;
-    o->type = nt; v.info.raw = t; v.value = o->value; o->value = nv;
+    uint64_t t = o->VarType; uint64_t nt = v.info.raw; int64_t nv = v.value;
+    o->VarType = nt; v.info.raw = t; v.value = o->uiValue; o->uiValue = nv;
     BSScript_Variable_Cleanup(&v);
     return true;
 }
@@ -1494,10 +1494,10 @@ public:
 
     union D
     {
-        D() : complexTypeInfo(0) {}
+        D() : uData(0) {}
 
         uint32_t rawType;
-        void* complexTypeInfo;
+        void* uData;
     } data;
 };
 
@@ -1508,25 +1508,25 @@ void BSScript_Variable_Cleanup(Variable* variable);                          // 
 class Variable
 {
 public:
-    Variable() : varType(0) { value.p = 0; }
-    Variable(const Variable& source) : varType(0) { value.p = 0; BSScript_Variable_Assign(this, &source); }
+    Variable() : VarType(0) { uiValue.p = 0; }
+    Variable(const Variable& source) : VarType(0) { uiValue.p = 0; BSScript_Variable_Assign(this, &source); }
     ~Variable() { BSScript_Variable_Cleanup(this); }
 
     void Swap(Variable& other)
     {
-        TypeInfo type = varType;
-        varType = other.varType;
-        other.varType = type;
-        void* p = value.p;
-        value.p = other.value.p;
-        other.value.p = p;
+        TypeInfo type = VarType;
+        VarType = other.VarType;
+        other.VarType = type;
+        void* p = uiValue.p;
+        uiValue.p = other.uiValue.p;
+        other.uiValue.p = p;
     }
 
-    TypeInfo varType;
+    TypeInfo VarType;
     union
     {
         void* p;
-    } value;
+    } uiValue;
 };
 
 extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;   // guard bit of the empty value
@@ -1612,30 +1612,30 @@ void* UnpackScriptForm(const void* var) {
 // @f4 0x141451210  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_BSScript_StaticFunctionTag_unsigned_int_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction0_BSScript_StaticFunctionTag_unsigned_int {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction0_BSScript_StaticFunctionTag_unsigned_int_HasStub(Attached12ed* self)
+bool BSScript_NativeFunction0_BSScript_StaticFunctionTag_unsigned_int_HasStub(BSScript_NativeFunction0_BSScript_StaticFunctionTag_unsigned_int* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction0_BSScript_StaticFunctionTag_unsigned_int_HasStub
 
 // @f4 0x141451220  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_BSScript_StaticFunctionTag_TESWeather_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction0 {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction0_BSScript_StaticFunctionTag_TESWeather_HasStub(Attached12ed* self)
+bool BSScript_NativeFunction0_BSScript_StaticFunctionTag_TESWeather_HasStub(BSScript_NativeFunction0* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction0_BSScript_StaticFunctionTag_TESWeather_HasStub
 
@@ -1648,45 +1648,45 @@ bool BSScript_NativeFunction0_TESWeather_int_HasStub(const void *object) {
 // @f4 0x141451240  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_HasStub_TESWeather {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction1 {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction1_HasStub_TESWeather(Attached12ed* self)
+bool BSScript_NativeFunction1_HasStub_TESWeather(BSScript_NativeFunction1* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction1_HasStub_TESWeather
 
 // @f4 0x141451250  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_TESWeather_void_bool_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction1_TESWeather_void_bool {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction1_TESWeather_void_bool_HasStub(Attached12ed* self)
+bool BSScript_NativeFunction1_TESWeather_void_bool_HasStub(BSScript_NativeFunction1_TESWeather_void_bool* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction1_TESWeather_void_bool_HasStub
 
 // @f4 0x141451260  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_TESWeather_void_bool_bool_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction2_TESWeather_void_bool_bool {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction2_TESWeather_void_bool_bool_HasStub(Attached12ed* self)
+bool BSScript_NativeFunction2_TESWeather_void_bool_bool_HasStub(BSScript_NativeFunction2_TESWeather_void_bool_bool* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction2_TESWeather_void_bool_bool_HasStub
 
@@ -1717,14 +1717,14 @@ class Stack;
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
+    Stack* rkParent;
+    StackFrame* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
+    uint32_t uiIP;
+    uint64_t kSelf_VarType;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 // A native Papyrus function with 0 arguments.  src: RTTI (BSScript::NativeFunction0<Base, R>)
@@ -1738,15 +1738,15 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    Callback callback;
+    uint64_t sDocString;
+    Callback pStub;
 };
 
 }  // namespace BSScript
@@ -1762,8 +1762,8 @@ template <class Base, class R>
 bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                    Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSTESWeatherBindings(arSelf, callback, arVM, auiStackID, arRetVal);
+    BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_BGSTESWeatherBindings(arSelf, pStub, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<BSScript::StaticFunctionTag, unsigned int>::MarshallAndDispatch(
@@ -1807,14 +1807,14 @@ public:
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
+    Stack* rkParent;
+    StackFrame* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
+    uint32_t uiIP;
+    uint64_t kSelf_VarType;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 // A native Papyrus function without arguments.  src: RTTI (BSScript::NativeFunction0<Base, R>)
@@ -1828,15 +1828,15 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    Callback callback;
+    uint64_t sDocString;
+    Callback pStub;
 };
 
 }  // namespace BSScript
@@ -1851,8 +1851,8 @@ template <class Base, class R>
 bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                    Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    Callback function = callback;
+    BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    Callback function = pStub;
     R value = function(arVM, auiStackID, 0);
     Variable packed = BSScript_Internal_CreateVarFromValue_TESWeather(value, arVM);
     std::swap(arRetVal.type, packed.type);
@@ -1878,14 +1878,14 @@ class Stack;
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
+    Stack* rkParent;
+    StackFrame* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
+    uint32_t uiIP;
+    uint64_t kSelf_VarType;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 // A native Papyrus function with 0 arguments.  src: RTTI (BSScript::NativeFunction0<Base, R>)
@@ -1899,15 +1899,15 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    Callback callback;
+    uint64_t sDocString;
+    Callback pStub;
 };
 
 }  // namespace BSScript
@@ -1923,8 +1923,8 @@ template <class Base, class R>
 bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                    Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_TESWeather_int(arSelf, callback, arVM, auiStackID, arRetVal);
+    BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_TESWeather_int(arSelf, pStub, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<TESWeather, int>::MarshallAndDispatch(
@@ -1942,13 +1942,13 @@ namespace BSScript {
 // A script value: its raw type, then the value.  src: modding community (CommonLibF4 BSScript::Variable layout)
 class Variable {
 public:
-    uint64_t type;
+    uint64_t VarType;
     union {
         int32_t i;
         uint32_t u;
         float f;
         uint64_t raw;
-    } value;
+    } uiValue;
 };
 
 class IVirtualMachine;
@@ -1956,14 +1956,14 @@ class Stack;
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
+    Stack* rkParent;
+    StackFrame* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
+    uint32_t uiIP;
+    uint64_t kSelf_VarType;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 // A native Papyrus function with 1 argument.  src: RTTI (BSScript::NativeFunction1<Base, R, A1>)
@@ -1977,15 +1977,15 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    Callback callback;
+    uint64_t sDocString;
+    Callback pStub;
 };
 
 }  // namespace BSScript
@@ -1996,7 +1996,7 @@ uint32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* variable);
 
 inline bool UnpackBool(BSScript::Variable* variable)
 {
-    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::BOOL ? variable->value.raw != 0 : false;
+    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::BOOL ? variable->uiValue.raw != 0 : false;
 }
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESWeather_bool(BSScript::Variable& baseValue, BSScript::NativeFunction1<TESWeather, void, bool>::Callback callback, bool arg1,
@@ -2009,9 +2009,9 @@ template <class Base, class R, class A1>
 bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    A1 p1 = 0 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint)) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_TESWeather_bool(arSelf, callback, p1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    A1 p1 = 0 < arStackFrame.uiSize ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint)) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_TESWeather_bool(arSelf, pStub, p1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<TESWeather, void, bool>::MarshallAndDispatch(
@@ -2031,7 +2031,7 @@ class Stack;
 
 class Variable {
 public:
-    uint64_t type;
+    uint64_t VarType;
     union {
         int32_t i;
         uint32_t u;
@@ -2039,20 +2039,20 @@ public:
         bool b;
         void* p;
         uint64_t raw;
-    } value;
+    } uiValue;
 };
 
 class StackFrame {
 public:
-    Stack* parent;
-    void* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
+    Stack* rkParent;
+    void* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
     void* instructions;
     uint32_t instructionCount;
     uint32_t ip;
-    uint64_t extra;
-    uint32_t size;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 } // namespace BSScript
@@ -2065,7 +2065,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESWeather(BSScript::Variable
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->uiValue.raw != 0) : false;
 }
 
 namespace BSScript {
@@ -2077,7 +2077,7 @@ public:
     bool MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result, const StackFrame& frame) const;
 
     uint64_t vtable_placeholder[9];
-    void* callback;
+    void* pStub;
 };
 
 } // namespace BSScript
@@ -2090,10 +2090,10 @@ bool BSScript::NativeFunction2<TESWeather, void, bool, bool>::MarshallAndDispatc
     BSScript::Variable& arRetVal,
     const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    bool p1 = 0 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint)) : false;
-    bool p2 = 1 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, uipageHint)) : false;
-    return BSScript_NativeFunction2_StubHandler_CallStub_TESWeather(arSelf, callback, p1, p2, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    bool p1 = 0 < arStackFrame.uiSize ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint)) : false;
+    bool p2 = 1 < arStackFrame.uiSize ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 1, uipageHint)) : false;
+    return BSScript_NativeFunction2_StubHandler_CallStub_TESWeather(arSelf, pStub, p1, p2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_TESWeather_void_bool_bool_MarshallAndDispatch
 

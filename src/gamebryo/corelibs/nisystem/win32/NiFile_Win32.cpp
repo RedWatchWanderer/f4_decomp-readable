@@ -21,18 +21,18 @@ extern "C" void NiBinaryStream_dtor(void* self);
 struct NiFile {
     void* vtable;
     uint8_t unk08[0x28];
-    void* ptr30;
+    void* m_pBuffer;
     uint8_t unk38[0x14];
-    uint8_t flag4c;
+    uint8_t m_bGood;
 };
 
 extern "C" void NiFile_dtor(NiFile* self)
 {
     self->vtable = &NiFile_vftable;
-    if (self->flag4c != 0) {
+    if (self->m_bGood != 0) {
         NiFile_Flush(self);
     }
-    NiFree_NiMemoryDefines(self->ptr30);
+    NiFree_NiMemoryDefines(self->m_pBuffer);
     BSSystemFile_dtor(&self->unk38);
     NiBinaryStream_dtor(self);
 }
@@ -50,7 +50,7 @@ struct NiFile {
     int64_t m_uiCurrentFilePos;         // 28 file offset of the buffer
     void* m_pBuffer;
     struct SystemFile {
-        uint32_t status;         // low 31 bits: last system error; top bit kept
+        uint32_t uiFlags;         // low 31 bits: last system error; top bit kept
         uint32_t pad04;
     } system;                    // 38
     void* m_kSystemFile_hFile;
@@ -82,7 +82,7 @@ void Seek(NiFile* file, int64_t aiOffset, int aiWhence)
     NiFile_Flush(file);
     int64_t uifilepos;
     uint32_t error = BSSystemFile_DoSeek(&file->system, aiOffset, aiWhence, &uifilepos);
-    file->system.status = (file->system.status & 0x80000000) | error;
+    file->system.uiFlags = (file->system.uiFlags & 0x80000000) | error;
     file->m_bGood = error == 0;
     if (file->m_bGood) {
         file->m_uiCurrentFilePos = uifilepos;
@@ -121,38 +121,38 @@ public:
     virtual uint64_t DoRead(void* dst, uint64_t size);
 
     char pad08[0x10 - 0x08];
-    uint64_t bufferSize;        // 0x10
-    uint64_t bytesInBuffer;     // 0x18
-    uint64_t position;          // 0x20
+    uint64_t m_uiBufferAllocSize;        // 0x10
+    uint64_t m_uiBufferReadSize;     // 0x18
+    uint64_t m_uiPos;          // 0x20
     char pad28[0x30 - 0x28];
-    char* buffer;               // 0x30
+    char* m_pBuffer;               // 0x30
     char pad38[0x4c - 0x38];
-    bool isOpen;                // 0x4c
+    bool m_bGood;                // 0x4c
 };
 
 uint64_t NiFile::DoRead(void* pBuffer, uint64_t uiBytes)
 {
-    if (isOpen) {
+    if (m_bGood) {
         char* out = (char*)pBuffer;
-        uint64_t uiAvailBufferBytes = bytesInBuffer - position;
+        uint64_t uiAvailBufferBytes = m_uiBufferReadSize - m_uiPos;
         uint64_t uiRead = 0;
         if (uiBytes > uiAvailBufferBytes) {
             if (uiAvailBufferBytes != 0) {
-                memcpy_s(out, uiAvailBufferBytes, buffer + position, uiAvailBufferBytes);
+                memcpy_s(out, uiAvailBufferBytes, m_pBuffer + m_uiPos, uiAvailBufferBytes);
                 out += uiAvailBufferBytes;
                 uiBytes -= uiAvailBufferBytes;
                 uiRead = uiAvailBufferBytes;
             }
             NiFile_Flush(this);
-            if (uiBytes > bufferSize)
+            if (uiBytes > m_uiBufferAllocSize)
                 return NiFile_DiskRead(this, out, uiBytes) + uiRead;
-            uint64_t got = NiFile_DiskRead(this, buffer, bufferSize);
-            bytesInBuffer = got;
+            uint64_t got = NiFile_DiskRead(this, m_pBuffer, m_uiBufferAllocSize);
+            m_uiBufferReadSize = got;
             if (got < uiBytes)
                 uiBytes = got;
         }
-        memcpy_s(out, uiBytes, buffer + position, uiBytes);
-        position += uiBytes;
+        memcpy_s(out, uiBytes, m_pBuffer + m_uiPos, uiBytes);
+        m_uiPos += uiBytes;
         return uiRead + uiBytes;
     }
     return 0;
@@ -185,7 +185,7 @@ protected:
     unsigned __int64 m_uiCurrentFilePos;
     char* m_pBuffer;
     void* m_kSystemFile;
-    unsigned __int64 m_kSystemFileSize;
+    unsigned __int64 m_kSystemFile_hFile;
     OpenMode m_eMode;
     bool m_bGood;
 };
@@ -361,7 +361,7 @@ void BSSystemDir_dtor(void* info);
 // src: reasoned; a file information block with its error code at +0x254
 struct FileInfo {
     char data[0x254];
-    int error;          // 254
+    int eLastError;          // 254
     char rest[4];
 };
 
@@ -370,7 +370,7 @@ bool NiFile_DefaultDirectoryExistsFunc(void* path)
 {
     FileInfo info;
     BSSystemDir_ctor(&info, path);
-    int error = info.error;
+    int error = info.eLastError;
     BSSystemDir_dtor(&info);
     return error == 0;
 }

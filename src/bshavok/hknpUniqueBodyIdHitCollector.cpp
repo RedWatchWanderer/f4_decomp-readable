@@ -29,21 +29,21 @@ struct hknpCollisionResult
 struct hknpUniqueBodyIdHitCollector
 {
     uint8_t unk00[0x20];
-    hknpCollisionResult* entries;
-    int32_t count;
+    hknpCollisionResult* m_hits_m_data;
+    int32_t m_hits_m_size;
 };
 
 struct Query
 {
     uint8_t unk00[0x40];
-    int32_t key;
+    int32_t m_hitBodyInfo_m_bodyId;
 };
 
 void hknpAllHitsCollector_addHit(hknpUniqueBodyIdHitCollector* container);
 
 void hknpUniqueBodyIdHitCollector_addHit(hknpUniqueBodyIdHitCollector* container, Query* arHit)
 {
-    int64_t count = container->count;
+    int64_t count = container->m_hits_m_size;
     bool found = false;
     int64_t i = 0;
     if (count > 0)
@@ -52,7 +52,7 @@ void hknpUniqueBodyIdHitCollector_addHit(hknpUniqueBodyIdHitCollector* container
         {
             if (found)
                 return;
-            found = container->entries[i].m_hitBodyInfo_m_bodyId == arHit->key;
+            found = container->m_hits_m_data[i].m_hitBodyInfo_m_bodyId == arHit->m_hitBodyInfo_m_bodyId;
             ++i;
         } while (i < count);
     }
@@ -70,7 +70,7 @@ struct Object3;
 struct hknpUniqueBodyIdHitCollector
 {
     uint8_t pad0[0x3f0];
-    hknpBSWorld* m3f0; // +0x3f0
+    hknpBSWorld* spLatentWorld; // +0x3f0
     void registerAsLatentCollector(Object3* apArg2);
 };
 
@@ -126,19 +126,19 @@ static inline void HkRemoveReference(void* p)
 
 void hknpUniqueBodyIdHitCollector::registerAsLatentCollector(Object3* arWorld)
 {
-    if (m3f0 != 0)
+    if (spLatentWorld != 0)
     {
-        hkSignal_unsubscribeAll(&m3f0->m4e8, this);
+        hkSignal_unsubscribeAll(&spLatentWorld->m4e8, this);
     }
     if (arWorld != 0)
     {
         HkAddReference(arWorld);
     }
-    if (m3f0 != 0)
+    if (spLatentWorld != 0)
     {
-        HkRemoveReference(m3f0);
+        HkRemoveReference(spLatentWorld);
     }
-    m3f0 = (hknpBSWorld*)arWorld;
+    spLatentWorld = (hknpBSWorld*)arWorld;
     hkSignal2_subscribe_hknpUniqueBodyIdHitCollector(&arWorld->m4e8, this, hknpUniqueBodyIdHitCollector_onBodyDestroyedSignal, 0);
 }
 }   // namespace ns_hknpUniqueBodyIdHitCollector_registerAsLatentCollector
@@ -610,16 +610,16 @@ struct Entry96List
 {
     void hkArrayBase_hknpCollisionResult_removeAt(int index);
 
-    Entry96* entries;
-    int count;
+    Entry96* m_data;
+    int m_size;
 };
 
 void Entry96List::hkArrayBase_hknpCollisionResult_removeAt(int index)
 {
-    --count;
-    int last = count;
+    --m_size;
+    int last = m_size;
     if (last != index) {
-        Entry96* list = entries;
+        Entry96* list = m_data;
         const unsigned long long* source = list[last].data;
         unsigned long long* destination = list[index].data;
         for (unsigned long long i = 0; i < 12; ++i) {

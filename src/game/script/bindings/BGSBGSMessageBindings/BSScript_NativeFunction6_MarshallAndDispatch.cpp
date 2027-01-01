@@ -124,7 +124,7 @@ protected:
                                      Variable&, const StackFrame&) const;
 private:
     typedef R (*Callback)(IVirtualMachine*, unsigned int, Self*, A, B, C, D, E, F);
-    Callback callback; // Name inferred from its use by CallStub.
+    Callback pStub; // Name inferred from its use by CallStub.
     struct DummyStruct;
     template<class Result, class A1, class A2, class A3, class A4, class A5, class A6, int Kind, class Tag>
     struct StubHandler {
@@ -157,7 +157,7 @@ template<> bool NativeFunction6<BGSMessage, void, const BSFixedString&, float, f
 
     typedef StubHandler<void, const BSFixedString&, float, float, int, const BSFixedString&, int,
                         0, DummyStruct> Handler;
-    return Handler::CallStub(arSelf, callback, p1, p2, p3, p4, p5, p6,
+    return Handler::CallStub(arSelf, pStub, p1, p2, p3, p4, p5, p6,
                              &arVM, auiStackID, arRetVal);
 }
 }

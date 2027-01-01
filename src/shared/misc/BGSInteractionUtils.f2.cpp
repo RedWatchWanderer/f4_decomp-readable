@@ -36,17 +36,17 @@ struct NiPoint3 {
   }
 };
 struct __declspec(align(16)) NiMatrix3 {
-  float rows[3][4];
+  float m_pEntry[3][4];
   NiPoint3 apply(const NiPoint3 &v) const {
-    float ox = v.x * rows[0][0];
-    ox += v.y * rows[1][0];
-    ox += v.z * rows[2][0];
-    float oy = v.x * rows[0][1];
-    oy += v.y * rows[1][1];
-    oy += v.z * rows[2][1];
-    float oz = v.x * rows[0][2];
-    oz += v.y * rows[1][2];
-    oz += v.z * rows[2][2];
+    float ox = v.x * m_pEntry[0][0];
+    ox += v.y * m_pEntry[1][0];
+    ox += v.z * m_pEntry[2][0];
+    float oy = v.x * m_pEntry[0][1];
+    oy += v.y * m_pEntry[1][1];
+    oy += v.z * m_pEntry[2][1];
+    float oz = v.x * m_pEntry[0][2];
+    oz += v.y * m_pEntry[1][2];
+    oz += v.z * m_pEntry[2][2];
     return NiPoint3(ox, oy, oz);
   }
 };

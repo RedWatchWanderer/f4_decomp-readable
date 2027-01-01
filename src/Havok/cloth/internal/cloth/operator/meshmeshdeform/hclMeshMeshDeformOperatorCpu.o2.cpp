@@ -368,8 +368,8 @@ public:
     {
         hkVector4f m_localPosition;
         hkVector4f m_localNormal;
-        hkUint16 uiUnknown20; // meaning unknown
-        hkReal uiUnknown24; // meaning unknown
+        hkUint16 m_triangleIndex; // meaning unknown
+        hkReal m_weight; // meaning unknown
     };
 };
 
@@ -418,12 +418,12 @@ void _meshMesDeformGeneric<SimdMeshMeshDeformOutput, EmptyMeshMeshDeformOutput>(
             {
                 const auto& pair = influence[i];
                 hkMath::prefetch128(&pair + 1);
-                const hkMatrix4f& transform = transforms[pair.uiUnknown20];
+                const hkMatrix4f& transform = transforms[pair.m_triangleIndex];
                 hkVector4f transformed;
                 transform.transformPosition(pair.m_localPosition, transformed);
                 hkVector4f weights;
                 // The weight is the first lane of the four floats at uiUnknown24.
-                weights.load<4, HK_IO_BYTE_ALIGNED>(&pair.uiUnknown24);
+                weights.load<4, HK_IO_BYTE_ALIGNED>(&pair.m_weight);
                 weights.broadcast(0);
                 weights.mul(transformed);
                 sum.add(weights);

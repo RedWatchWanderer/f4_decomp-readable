@@ -149,11 +149,11 @@ public:
     NiMatrix3 operator*(const NiMatrix3& arMat) const
     {
         NiMatrix3 result;
-        __m128 axis0 = entry[0].Packed();
-        __m128 axis1 = entry[1].Packed();
-        __m128 axis2 = entry[2].Packed();
-        __m128 row0 = arMat.entry[0].Packed();
-        __m128 row1 = arMat.entry[1].Packed();
+        __m128 axis0 = m_pEntry[0].Packed();
+        __m128 axis1 = m_pEntry[1].Packed();
+        __m128 axis2 = m_pEntry[2].Packed();
+        __m128 row0 = arMat.m_pEntry[0].Packed();
+        __m128 row1 = arMat.m_pEntry[1].Packed();
         __m128 x0 = _mm_mul_ps(_mm_shuffle_ps(row0, row0, 0x00), axis0);
         __m128 x1 = _mm_mul_ps(_mm_shuffle_ps(row1, row1, 0x00), axis0);
         __m128 y0 = _mm_mul_ps(_mm_shuffle_ps(row0, row0, 0x55), axis1);
@@ -161,30 +161,30 @@ public:
         __m128 z0 = _mm_mul_ps(_mm_shuffle_ps(row0, row0, 0xaa), axis2);
         __m128 z1 = _mm_mul_ps(_mm_shuffle_ps(row1, row1, 0xaa), axis2);
         // Q14: row 0 starts as its x term in the product and is read back
-        _mm_store_ps(&result.entry[0].x, x0);
-        __m128 sum0 = _mm_add_ps(y0, _mm_load_ps(&result.entry[0].x));
+        _mm_store_ps(&result.m_pEntry[0].x, x0);
+        __m128 sum0 = _mm_add_ps(y0, _mm_load_ps(&result.m_pEntry[0].x));
         __m128 sum1 = _mm_add_ps(y1, x1);
         __m128 out0 = _mm_add_ps(sum0, z0);
-        _mm_store_ps(&result.entry[0].x, out0);
+        _mm_store_ps(&result.m_pEntry[0].x, out0);
         __m128 out1 = _mm_add_ps(sum1, z1);
-        _mm_store_ps(&result.entry[1].x, out1);
-        __m128 row2 = arMat.entry[2].Packed();
+        _mm_store_ps(&result.m_pEntry[1].x, out1);
+        __m128 row2 = arMat.m_pEntry[2].Packed();
         __m128 x2 = _mm_mul_ps(_mm_shuffle_ps(row2, row2, 0x00), axis0);
         __m128 y2 = _mm_mul_ps(_mm_shuffle_ps(row2, row2, 0x55), axis1);
         __m128 z2 = _mm_mul_ps(_mm_shuffle_ps(row2, row2, 0xaa), axis2);
         __m128 sum2 = _mm_add_ps(y2, x2);
         __m128 out2 = _mm_add_ps(sum2, z2);
-        _mm_store_ps(&result.entry[2].x, out2);
+        _mm_store_ps(&result.m_pEntry[2].x, out2);
         return result;
     }
 
     NiPoint3A operator*(const NiPoint3A& arPoint) const
     {
         const __m128 kPoint = arPoint.GetVector();
-        return NiPoint3A(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(kPoint, kPoint, 0x00), entry[0].Packed()), _mm_mul_ps(_mm_shuffle_ps(kPoint, kPoint, 0x55), entry[1].Packed())), _mm_mul_ps(_mm_shuffle_ps(kPoint, kPoint, 0xaa), entry[2].Packed())));
+        return NiPoint3A(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(kPoint, kPoint, 0x00), m_pEntry[0].Packed()), _mm_mul_ps(_mm_shuffle_ps(kPoint, kPoint, 0x55), m_pEntry[1].Packed())), _mm_mul_ps(_mm_shuffle_ps(kPoint, kPoint, 0xaa), m_pEntry[2].Packed())));
     }
 
-    NiPoint4 entry[3];   // 0x0
+    NiPoint4 m_pEntry[3];   // 0x0
 };
 
 class NiQuaternion;
@@ -215,15 +215,15 @@ void NiQuaternion_ToRotation(const NiQuaternion* apQuat, NiMatrix3& arMatrix)
     const float fYY = apQuat->m_fY * fY2;
     const float fYZ = apQuat->m_fY * fZ2;
     const float fZZ = apQuat->m_fZ * fZ2;
-    arMatrix.entry[0].x = 1.0f - (fYY + fZZ);
-    arMatrix.entry[0].y = fXY - fWZ;
-    arMatrix.entry[0].z = fXZ + fWY;
-    arMatrix.entry[1].x = fXY + fWZ;
-    arMatrix.entry[1].y = 1.0f - (fXX + fZZ);
-    arMatrix.entry[1].z = fYZ - fWX;
-    arMatrix.entry[2].x = fXZ - fWY;
-    arMatrix.entry[2].y = fYZ + fWX;
-    arMatrix.entry[2].z = 1.0f - (fXX + fYY);
+    arMatrix.m_pEntry[0].x = 1.0f - (fYY + fZZ);
+    arMatrix.m_pEntry[0].y = fXY - fWZ;
+    arMatrix.m_pEntry[0].z = fXZ + fWY;
+    arMatrix.m_pEntry[1].x = fXY + fWZ;
+    arMatrix.m_pEntry[1].y = 1.0f - (fXX + fZZ);
+    arMatrix.m_pEntry[1].z = fYZ - fWX;
+    arMatrix.m_pEntry[2].x = fXZ - fWY;
+    arMatrix.m_pEntry[2].y = fYZ + fWX;
+    arMatrix.m_pEntry[2].z = 1.0f - (fXX + fYY);
 }
 
 
@@ -237,12 +237,12 @@ class NiNode;
 
 class NiUpdateData {
 public:
-    NiUpdateData() : fTime(0.0f), pCamera(0), pContext(0), uiFlags(0) {}
+    NiUpdateData() : fTime(0.0f), pCamera(0), pContext(0), FadeNodeDepth(0) {}
 
     float fTime;                  // 0x0
     const class NiAVObject* pCamera;   // 0x8
     void* pContext;               // 0x10
-    uint32_t uiFlags;             // 0x18
+    uint32_t FadeNodeDepth;             // 0x18
 };
 
 class NiAVObject : public NiRefObject {
@@ -266,15 +266,15 @@ namespace BSSpring {
     public:
         void Simulate(float afDeltaTime, const T& arTarget)
         {
-            const T kDelta = Value - arTarget;
+            const T kDelta = Position - arTarget;
             const float fOmega = sqrtf(fSpringConstant);
             const float fExp = expf(-fOmega * afDeltaTime);
             const T kNewValue = (kDelta + (Velocity + fOmega * kDelta) * afDeltaTime) * fExp;
             Velocity = (Velocity - (Velocity * fOmega + kDelta * fSpringConstant) * afDeltaTime) * fExp;
-            Value = kNewValue + arTarget;
+            Position = kNewValue + arTarget;
         }
 
-        T Value;                 // 0x0
+        T Position;                 // 0x0
         T Velocity;              // 0x4
         float fSpringConstant;   // 0x8
     };
@@ -427,7 +427,7 @@ void VATSCameraState::Update(BSTSmartPointer<TESCameraState>&)
                 if (ptargetActor && ptargetActor->IsImmobile()) {
                     NiMatrix3 actorRot;
                     ptargetActor->GetOrientation(actorRot);
-                    NiPoint3A actorUp(actorRot.entry[2].Packed());
+                    NiPoint3A actorUp(actorRot.m_pEntry[2].Packed());
                     NiPoint3A camRefToLoc = pcamLocationObj->m_kWorld.m_Translate - pcamRef->GetPosition();
                     const float fHeight = fCameraCasterMinTargetHeight_G.uValue.f - camRefToLoc.Dot(actorUp);
                     if (fHeight > 0.0f)
@@ -462,14 +462,14 @@ void VATSCameraState::Update(BSTSmartPointer<TESCameraState>&)
 
         const float fCollisionDist = (adjustedPos - casterEnd).Length();
         CollisionAdjustment.fSpringConstant = fVATSCameraCasterSpringStrength_G.uValue.f;
-        if (fCollisionDist > CollisionAdjustment.Value)
-            CollisionAdjustment.Value = fCollisionDist;
+        if (fCollisionDist > CollisionAdjustment.Position)
+            CollisionAdjustment.Position = fCollisionDist;
         else
             CollisionAdjustment.Simulate(appTimer_fRealTimeDelta, fCollisionDist);
 
         NiPoint3A casterVec = casterOrigin - casterEnd;
         casterVec.Unitize();
-        adjustedPos = casterEnd + casterVec * CollisionAdjustment.Value;
+        adjustedPos = casterEnd + casterVec * CollisionAdjustment.Position;
 
         if (pcameraShot && pcameraShot->GetTargetNode())
             pcamLocationObj = pcameraShot->GetTargetNode();

@@ -97,8 +97,8 @@ struct Item8;
 struct LocalObject;
 
 struct Iterator;
-struct Object;
-struct Record;
+struct hkFileSystem_DirectoryListing;
+struct hkFileSystem_Entry;
 
 void hkFileSystem_Iterator_ctor(Iterator* iterator, void* source, void* extra, int zero);
 bool hkFileSystem_Iterator_advance(Iterator* iterator);
@@ -121,42 +121,42 @@ struct Iterator {
     ~Iterator() { hkFileSystem_Iterator_dtor(this); }
 };
 
-struct Record {
-    uint64_t unk00;
-    void* unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
+struct hkFileSystem_Entry {
+    uint64_t m_fs;
+    void* m_path;
+    uint64_t m_mtime;
+    uint64_t m_size;
+    uint32_t m_flags;
 };
 
-struct Object {
-    Record* items;
-    int32_t count;
-    int32_t capacityAndFlags;
-    void* source;
+struct hkFileSystem_DirectoryListing {
+    hkFileSystem_Entry* m_entries_m_data;
+    int32_t m_entries_m_size;
+    int32_t m_entries_m_capacityAndFlags;
+    void* m_fs;
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 
-uint32_t* hkFileSystem_listDirectory(void* source, uint32_t* result, void* basePath, Object* listingOut)
+uint32_t* hkFileSystem_listDirectory(void* source, uint32_t* result, void* basePath, hkFileSystem_DirectoryListing* listingOut)
 {
     Iterator iter;
     hkFileSystem_Iterator_ctor(&iter, source, basePath, 0);
-    listingOut->source = source;
+    listingOut->m_fs = source;
 
     while (hkFileSystem_Iterator_advance(&iter)) {
-        if (listingOut->count == (listingOut->capacityAndFlags & 0x3FFFFFFF))
+        if (listingOut->m_entries_m_size == (listingOut->m_entries_m_capacityAndFlags & 0x3FFFFFFF))
             hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (LocalObject*)listingOut, 0x28);
 
-        Record* item = &listingOut->items[listingOut->count];
+        hkFileSystem_Entry* item = &listingOut->m_entries_m_data[listingOut->m_entries_m_size];
         if (item != 0) {
-            item->unk00 = iter.m_entry_m_fs;
-            hkStringPtr_ctor_2((Item8*)&item->unk08, &iter.m_entry_m_path);
-            item->unk10 = iter.m_entry_m_mtime;
-            item->unk18 = iter.m_entry_m_size;
-            item->unk20 = iter.m_entry_m_flags;
+            item->m_fs = iter.m_entry_m_fs;
+            hkStringPtr_ctor_2((Item8*)&item->m_path, &iter.m_entry_m_path);
+            item->m_mtime = iter.m_entry_m_mtime;
+            item->m_size = iter.m_entry_m_size;
+            item->m_flags = iter.m_entry_m_flags;
         }
-        ++listingOut->count;
+        ++listingOut->m_entries_m_size;
     }
 
     *result = 0;

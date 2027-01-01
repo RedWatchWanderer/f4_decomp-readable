@@ -20,16 +20,16 @@ namespace BSGraphics
     struct BufferCreationRequest
     {
         unsigned char reserved0[8];
-        unsigned int eBufferType;
-        unsigned int uiByteWidth;
-        unsigned char bUseSystemMemory;
+        unsigned int TypeToCreate;
+        unsigned int DataSize;
+        unsigned char bBypassHeap;
         unsigned char reserved1[7];
     };
 
     struct RendererData
     {
         unsigned char reserved0[8];
-        ::BSD3DResourceCreator* pResourceCreator;
+        ::BSD3DResourceCreator* D3DResourceCreator;
     };
 
     class Renderer
@@ -50,8 +50,8 @@ extern "C" BSGraphics::Buffer* BSD3DResourceCreator_AddBufferToCreate(BSD3DResou
 BSGraphics::IndexBuffer* BSGraphics::Renderer::CreateIndexBuffer(unsigned int auiIndexCount, unsigned short const* apIndices)
 {
     BufferCreationRequest bufferCreationRequest;
-    bufferCreationRequest.uiByteWidth = auiIndexCount * 2;
-    bufferCreationRequest.eBufferType = 1;
-    bufferCreationRequest.bUseSystemMemory = BSD3DResourceCreator_bCreateBypassHeap;
-    return static_cast<IndexBuffer*>(BSD3DResourceCreator_AddBufferToCreate(Data.pResourceCreator, bufferCreationRequest, apIndices));
+    bufferCreationRequest.DataSize = auiIndexCount * 2;
+    bufferCreationRequest.TypeToCreate = 1;
+    bufferCreationRequest.bBypassHeap = BSD3DResourceCreator_bCreateBypassHeap;
+    return static_cast<IndexBuffer*>(BSD3DResourceCreator_AddBufferToCreate(Data.D3DResourceCreator, bufferCreationRequest, apIndices));
 }

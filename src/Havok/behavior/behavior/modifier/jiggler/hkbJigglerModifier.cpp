@@ -95,16 +95,16 @@ struct Element {
 struct Container {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_userData;
+    uint64_t m_name;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
     uint64_t unk50;
-    Element** elements;
+    Element** m_jigglerGroups_m_data;
     int32_t count;
 };
 
@@ -114,7 +114,7 @@ void hkbJigglerModifier_collectBindables(Container* container, Visitor* visitor)
 
     int64_t count = container->count;
     for (int64_t i = 0; i < count; ++i) {
-        container->elements[i]->collectBindables(visitor);
+        container->m_jigglerGroups_m_data[i]->collectBindables(visitor);
     }
 }
 
@@ -326,7 +326,7 @@ class hkbJigglerGroup : public hkReferencedObject
 {
 };
 
-struct hkArrayJiggler
+struct hkArray_hkbJigglerGroup_ptr
 {
     hkbJigglerGroup** m_data;
     int m_size;
@@ -339,13 +339,13 @@ public:
     void addJigglerGroup(hkbJigglerGroup* jigglerGroup);
 
     char pad[0x58];
-    hkArrayJiggler m_jigglerGroups;
+    hkArray_hkbJigglerGroup_ptr m_jigglerGroups;
 };
 
 // src: PC_PDB_2019 0x141ee7330
 void hkbJigglerModifier::addJigglerGroup(hkbJigglerGroup* jigglerGroup)
 {
-    hkArrayJiggler& a = m_jigglerGroups;
+    hkArray_hkbJigglerGroup_ptr& a = m_jigglerGroups;
     if (a.m_size == (a.m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, &a, 8);
     a.m_data[a.m_size] = jigglerGroup;
@@ -776,16 +776,16 @@ class hkbJigglerModifier : public hkbModifier
 public:
     hkbJigglerModifier(hkFinishLoadedObjectFlag flag);
 
-    void* m_jigglerGroupsData;         // 0x58
-    int m_jigglerGroupsSize;           // 0x60
-    int m_jigglerGroupsCapacity;       // 0x64
+    void* m_jigglerGroups_m_data;         // 0x58
+    int m_jigglerGroups_m_size;           // 0x60
+    int m_jigglerGroups_m_capacityAndFlags;       // 0x64
     signed char m_jiggleCoordinates;   // 0x68
-    hkVector4f* m_currentVelocitiesData;     // 0x70
-    int m_currentVelocitiesSize;       // 0x78
-    int m_currentVelocitiesCapacity;   // 0x7c
-    hkVector4f* m_currentPositionsData;      // 0x80
-    int m_currentPositionsSize;        // 0x88
-    int m_currentPositionsCapacity;    // 0x8c
+    hkVector4f* m_currentVelocitiesWS_m_data;     // 0x70
+    int m_currentVelocitiesWS_m_size;       // 0x78
+    int m_currentVelocitiesWS_m_capacityAndFlags;   // 0x7c
+    hkVector4f* m_currentPositions_m_data;      // 0x80
+    int m_currentPositions_m_size;        // 0x88
+    int m_currentPositions_m_capacityAndFlags;    // 0x8c
     float m_timeStep;                  // 0x90
     bool m_initNextModify;             // 0x94
 };
@@ -814,25 +814,25 @@ public:
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // An array of pointers: its block, the number in use, and the capacity with its flag bits.
-struct PointerArray {
-    void** data;
-    uint32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hkbJigglerGroup_ptr {
+    void** m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 // Empties the array, frees its block when the array owns it, and marks it as owning nothing.
-void hkArray_hkbJigglerGroup_hkContainerHeapAllocator_dtor(PointerArray* array)
+void hkArray_hkbJigglerGroup_hkContainerHeapAllocator_dtor(hkArray_hkbJigglerGroup_ptr* array)
 {
-    int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+    int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(capacityAndFlags & 0x3fffffff) * sizeof(void*);
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(array->data, bytes);
+        allocator->bufFree(array->m_data, bytes);
     }
-    array->data = 0;
-    array->capacityAndFlags = static_cast<int32_t>(0x80000000u);
+    array->m_data = 0;
+    array->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_hkbJigglerGroup_hkContainerHeapAllocator_dtor
 
@@ -1130,29 +1130,29 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 
 // @f4 0x141ee8ae0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkQsTransformf_hkContainerHeapAllocator_pushBack {
-struct Object;
+struct hkArray_hkQsTransformf;
 
-struct Object
+struct hkArray_hkQsTransformf
 {
-    void* m0;
-    int m8;
-    int mc;
+    void* m_data;
+    int m_size;
+    int m_capacityAndFlags;
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void hkArrayUtil_reserveMore(void*, Object*, int);
+void hkArrayUtil_reserveMore(void*, hkArray_hkQsTransformf*, int);
 
-void hkArray_hkQsTransformf_hkContainerHeapAllocator_pushBack(Object* apArg1, const __m128* e)
+void hkArray_hkQsTransformf_hkContainerHeapAllocator_pushBack(hkArray_hkQsTransformf* apArg1, const __m128* e)
 {
-    if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
+    if (apArg1->m_size == (apArg1->m_capacityAndFlags & 0x3fffffff))
     {
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, apArg1, 0x30);
     }
-    __int64 index = (__int64)apArg1->m8 * 48;
-    void* target = (uint8_t*)apArg1->m0 + index;
+    __int64 index = (__int64)apArg1->m_size * 48;
+    void* target = (uint8_t*)apArg1->m_data + index;
     _mm_store_ps((float*)target, *e);
     _mm_store_ps((float*)((uint8_t*)target + 0x10), *(e + 1));
     _mm_store_ps((float*)((uint8_t*)target + 0x20), *(e + 2));
-    apArg1->m8 = apArg1->m8 + 1;
+    apArg1->m_size = apArg1->m_size + 1;
 }
 }   // namespace ns_hkArray_hkQsTransformf_hkContainerHeapAllocator_pushBack

@@ -43,8 +43,8 @@ class BSShader : public NiRefObject, public BSReloadShaderI {
 };
 struct EffectArray {
   void *vtable;
-  void *data;
-  unsigned short size, freeEntry, effectiveSize, growBy;
+  void *m_pBase;
+  unsigned short size, m_usSize, m_usESize, m_usGrowBy;
 };
 class ImageSpaceEffect {
 public:
@@ -208,8 +208,8 @@ public:
 template <class T>
 struct NiTPrimitiveArray {
     void* vtable;
-    T* data;
-    unsigned short capacity, end, count, growBy;
+    T* m_pBase;
+    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
 };
 
 class ImageSpaceManager {
@@ -261,8 +261,8 @@ void BSImagespaceShaderLensFlare::RenderLensFlare(const NiCamera& arCamera)
     if (NumLensFlareLights) {
         BSGraphics_gRenderTargetManager.AcquireRenderTarget(65);
         ImageSpaceManager* pManager = ImageSpaceManager_pInstance;
-        static_cast<BSImagespaceShader*>(pManager->pEffectList.data[203])->Render(pManager->spScreenTriShape, 0);
-        BSImagespaceShaderLensFlare* pshader = static_cast<BSImagespaceShaderLensFlare*>(ImageSpaceManager_pInstance->pEffectList.data[199]);
+        static_cast<BSImagespaceShader*>(pManager->pEffectList.m_pBase[203])->Render(pManager->spScreenTriShape, 0);
+        BSImagespaceShaderLensFlare* pshader = static_cast<BSImagespaceShaderLensFlare*>(ImageSpaceManager_pInstance->pEffectList.m_pBase[199]);
         BSImagespaceShaderLensFlare_SetupRenderState();
         pshader->SetTexture(0, &pshader->RenderTarget, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
         pshader->SetTexture(2, &pshader->DepthSampler, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
@@ -341,14 +341,14 @@ struct NiTexture {
   virtual void DeleteThis();
   long m_uiRefCount;
 };
-struct TextureRef {
-  NiTexture *texture;
-  TextureRef(const TextureRef &other) : texture(other.texture) {
-    if (texture)
-      _InterlockedIncrement(&texture->m_uiRefCount);
+struct NiPointer_NiTexture {
+  NiTexture *m_pObject;
+  NiPointer_NiTexture(const NiPointer_NiTexture &other) : m_pObject(other.m_pObject) {
+    if (m_pObject)
+      _InterlockedIncrement(&m_pObject->m_uiRefCount);
   }
-  ~TextureRef() {
-    NiTexture *held = texture;
+  ~NiPointer_NiTexture() {
+    NiTexture *held = m_pObject;
     if (held) {
       long count = _InterlockedDecrement(&held->m_uiRefCount);
       if (!count)
@@ -357,7 +357,7 @@ struct TextureRef {
   }
 };
 struct BSLensFlareSpriteData {
-  float red, green, blue, width, height, position, falloff, brightness;
+  float Color_r, Color_g, Color_b, fWidth, fHeight, fPosition, fAngularFade, fOpacity;
   unsigned uiFlags;
 };
 struct ImageSpaceTexture {
@@ -380,8 +380,8 @@ struct BSImagespaceShaderLensFlare {
   char state[0x2f8 - 0x278];
   ImageSpaceTexture LensFlareSampler;
   char flareState[0x348 - 0x300];
-  float rotation, visibility;
-    void SetupLensFlareSprite(const BSLensFlareSpriteData &sprite, TextureRef texture, bool tinted, unsigned int element, unsigned mode);
+  float fAngle, fLensFlareAlignment;
+    void SetupLensFlareSprite(const BSLensFlareSpriteData &sprite, NiPointer_NiTexture texture, bool tinted, unsigned int element, unsigned mode);
 };
 struct FlareVector {
   float x, y, z, w;
@@ -400,14 +400,14 @@ extern float InfluencedColor, InfluencedColor_g, InfluencedColor_b, fAlpha_2;
 extern FlareVector VisScales[4][4];
 
 void BSImagespaceShaderLensFlare::SetupLensFlareSprite(const BSLensFlareSpriteData &arSpriteData,
-                   TextureRef arSpriteTexture, bool aUseWeatherColor, unsigned int aFrameCount,
+                   NiPointer_NiTexture arSpriteTexture, bool aUseWeatherColor, unsigned int aFrameCount,
                    unsigned aIndex) {
-  ImageSpaceTexture_SetTexture(&LensFlareSampler, arSpriteTexture.texture);
+  ImageSpaceTexture_SetTexture(&LensFlareSampler, arSpriteTexture.m_pObject);
   ImageSpaceEffect_SetTexture(&inputs, 1, &LensFlareSampler, BSGraphics::TEXTURE_FILTER_MODE_TRILERP);
-  Param_pfVertexConstantGroup->bias = 1.0f - arSpriteData.position * 2.0f;
-  float angle = arSpriteData.uiFlags & ::BSLensFlareSpriteData::ROTATES ? rotation : 0.0f;
+  Param_pfVertexConstantGroup->bias = 1.0f - arSpriteData.fPosition * 2.0f;
+  float angle = arSpriteData.uiFlags & ::BSLensFlareSpriteData::ROTATES ? fAngle : 0.0f;
   float sine = sinf(angle), cosine = cosf(angle);
-  float w = arSpriteData.width, h = arSpriteData.height;
+  float w = arSpriteData.fWidth, h = arSpriteData.fHeight;
   float inverse = 1.0f / (float(BSGraphics_gState_uiBackBufferWidth) / float(BSGraphics_gState_uiBackBufferHeight));
   FlareVector transform;
   transform.x = w * cosine;
@@ -418,7 +418,7 @@ void BSImagespaceShaderLensFlare::SetupLensFlareSprite(const BSLensFlareSpriteDa
   transform.z = -(transform.z * inverse);
   ImageSpaceShaderParam_SetVertexConstant(&Param, 0, transform.x, transform.y, transform.z,
                 transform.w);
-  float gain = powf(visibility, powf(255.0f, arSpriteData.falloff) - 1.0f);
+  float gain = powf(fLensFlareAlignment, powf(255.0f, arSpriteData.fAngularFade) - 1.0f);
   float red, green, blue;
   if (aUseWeatherColor) {
     blue = BSImagespaceShaderLensFlare_WeatherColor_b;
@@ -429,11 +429,11 @@ void BSImagespaceShaderLensFlare::SetupLensFlareSprite(const BSLensFlareSpriteDa
     green = 1.0f;
     red = 1.0f;
   }
-  float redOut = arSpriteData.brightness * arSpriteData.red * gain * fAlpha_2 * red *
+  float redOut = arSpriteData.fOpacity * arSpriteData.Color_r * gain * fAlpha_2 * red *
                  InfluencedColor;
-  float greenOut = arSpriteData.brightness * arSpriteData.green * gain * fAlpha_2 *
+  float greenOut = arSpriteData.fOpacity * arSpriteData.Color_g * gain * fAlpha_2 *
                    green * InfluencedColor_g;
-  float blueOut = arSpriteData.brightness * arSpriteData.blue * gain * fAlpha_2 *
+  float blueOut = arSpriteData.fOpacity * arSpriteData.Color_b * gain * fAlpha_2 *
                   blue * InfluencedColor_b;
   ImageSpaceShaderParam_SetPixelConstant_2(&Param, 0, redOut, greenOut, blueOut,
                 arSpriteData.uiFlags & ::BSLensFlareSpriteData::SHRINKS ? 1.0f : 0.0f);

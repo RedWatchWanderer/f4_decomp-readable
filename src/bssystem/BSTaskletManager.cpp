@@ -94,13 +94,13 @@ public:
 
     void**   vtable; // 0x00
     uint64_t unk08;
-    void*    event;  // 0x10
+    void*    InstanceSema_hSemaphore;  // 0x10
 };
 
 void BSTaskletManager::BSTaskletManager_dtor()
 {
     vtable = BSTaskletManager_vftable;
-    CloseHandle(event);
+    CloseHandle(InstanceSema_hSemaphore);
 }
 }   // namespace ns_BSTaskletManager_dtor
 
@@ -116,12 +116,12 @@ struct ObjectBase
 
 struct Object : ObjectBase
 {
-    uint8_t unknown008;
+    uint8_t bAvailable;
 };
 
 bool BSTaskletManager_CreateTaskGroup(Object* object, void** aResult)
 {
-    if (object->unknown008 != 0)
+    if (object->bAvailable != 0)
     {
         void* pData;
         bool bResult = object->CreateTaskGroupData(&pData);
@@ -579,7 +579,7 @@ extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* semaphore,
 
 struct BSCountedSemaphore {
     void* hSemaphore;             // 00
-    volatile long count;      // 08
+    volatile long iCount;      // 08
     void Signal();
 };
 
@@ -587,6 +587,6 @@ struct BSCountedSemaphore {
 void BSCountedSemaphore::Signal()
 {
     if (ReleaseSemaphore(hSemaphore, 1, 0)) {
-        _InterlockedIncrement(&count);
+        _InterlockedIncrement(&iCount);
     }
 }

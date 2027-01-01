@@ -124,11 +124,11 @@ struct FUNCTION_DATA
 struct Arg1
 {
 	unsigned __int64 u0;
-	unsigned int u8;
-	unsigned int uc;
-	FUNCTION_DATA k10;
-	unsigned char u28;
-	unsigned char u29;
+	unsigned int hRunOnRef;
+	unsigned int uiDataID;
+	FUNCTION_DATA FunctionData;
+	unsigned char iFlags;
+	unsigned char eObject;
 };
 
 struct Member10_Object
@@ -139,11 +139,11 @@ struct Member10_Object
 struct CONDITION_ITEM_DATA
 {
 	unsigned __int64 u0;
-	unsigned int u8;
-	unsigned int uc;
-	Member10_Object k10;
-	unsigned char u28;
-	unsigned char u29;
+	unsigned int hRunOnRef;
+	unsigned int uiDataID;
+	Member10_Object FunctionData;
+	unsigned char iFlags;
+	unsigned char eObject;
     void Copy(Arg1* apArg1);
 };
 
@@ -152,12 +152,12 @@ void TESParameters_Copy(void*, void*);
 void CONDITION_ITEM_DATA::Copy(Arg1* arCopyFrom)
 {
 	u0 = arCopyFrom->u0;
-	u8 = arCopyFrom->u8;
-	uc = arCopyFrom->uc;
-	TESParameters_Copy(&arCopyFrom->k10, &k10);
-	u28 = (unsigned char)arCopyFrom->u28;
-	unsigned char u292 = arCopyFrom->u29;
-	u29 = (unsigned char)u292;
+	hRunOnRef = arCopyFrom->hRunOnRef;
+	uiDataID = arCopyFrom->uiDataID;
+	TESParameters_Copy(&arCopyFrom->FunctionData, &FunctionData);
+	iFlags = (unsigned char)arCopyFrom->iFlags;
+	unsigned char u292 = arCopyFrom->eObject;
+	eObject = (unsigned char)u292;
 }
 }   // namespace ns_CONDITION_ITEM_DATA_Copy
 
@@ -217,9 +217,9 @@ struct BGSKeyword
 struct CONDITION_ITEM_DATA
 {
     uint8_t  m_auGap00[0xc];
-    uint32_t m_uField0c;  // 0x0c
+    uint32_t uiDataID;  // 0x0c
     uint8_t  m_auGap10[0x19];
-    uint8_t  m_byte29;    // 0x29
+    uint8_t  eObject;    // 0x29
     BGSKeyword* GetLinkedKeyword();
 };
 
@@ -227,9 +227,9 @@ struct CONDITION_ITEM_DATA
 BGSKeyword* CONDITION_ITEM_DATA::GetLinkedKeyword()
 {
     BGSKeyword* pkey = NULL;
-    if (m_byte29 == 4)
+    if (eObject == 4)
     {
-        BGSKeyword* candidate = (BGSKeyword*)TESForm_GetFormByNumericID(m_uField0c);
+        BGSKeyword* candidate = (BGSKeyword*)TESForm_GetFormByNumericID(uiDataID);
         if (candidate && candidate->cFormType == KYWD_ID)
             pkey = candidate;
     }
@@ -262,14 +262,14 @@ struct TESConditionItem;
 struct TESConditionItem
 {
     uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
+    unsigned char Data_FunctionData[0x18]; // +0x18
 };
 
 void FUNCTION_DATA_dtor(void*);
 
 void TESConditionItem_dtor(TESConditionItem* apArg1)
 {
-    FUNCTION_DATA_dtor(&apArg1->m18);
+    FUNCTION_DATA_dtor(apArg1->Data_FunctionData);
 }
 }   // namespace ns_TESConditionItem_dtor
 
@@ -303,7 +303,7 @@ extern SCRIPT_FUNCTION scriptFunctions_2[];
 class ActorValueInfo {
 public:
     char pad00[0x14];
-    uint32_t formID;
+    uint32_t iFormID;
 };
 
 class ActorValue {
@@ -313,7 +313,7 @@ public:
 
 // src: modding community
 struct FUNCTION_DATA {
-    uint16_t function;
+    uint16_t iFunction;
     void* pParam[2];
 };
 
@@ -321,11 +321,11 @@ struct FUNCTION_DATA {
 struct CONDITION_ITEM_DATA {
     float fComparisonValue;
     uint32_t pad04;
-    uint32_t runOnRef;
-    uint32_t dataID;
-    FUNCTION_DATA functionData;
-    uint8_t condFlags;
-    uint8_t object;
+    uint32_t hRunOnRef;
+    uint32_t uiDataID;
+    FUNCTION_DATA FunctionData;
+    uint8_t iFlags;
+    uint8_t eObject;
 };
 
 class TESParameters {
@@ -338,22 +338,22 @@ public:
 struct CONDITION_ITEM_SAVE_DATA {
     // src: reasoned name
     struct FunctionData {
-        FunctionData() : function(0) { param[0] = 0; param[1] = 0; }
-        uint16_t function;
-        uint32_t param[2];
+        FunctionData() : iFunction(0) { pParamA[0] = 0; pParamA[1] = 0; }
+        uint16_t iFunction;
+        uint32_t pParamA[2];
     };
     // src: reasoned name
     struct RefHandle {
-        RefHandle() : handle(0) {}
-        uint32_t handle;
+        RefHandle() : iBits(0) {}
+        uint32_t iBits;
     };
 
-    uint8_t condFlags;
+    uint8_t iFlags;
     float fComparisonValue;
     FunctionData functionData;
     uint8_t object;
-    RefHandle runOnRef;
-    uint32_t dataID;
+    RefHandle hRunOnRef;
+    uint32_t uiDataID;
 };
 
 class TESConditionItem {
@@ -372,37 +372,37 @@ void TESConditionItem::Load(TESFile* apFile)
 
     CONDITION_ITEM_SAVE_DATA saveData;
     apFile->GetChunkData(&saveData, sizeof(saveData));
-    Data.functionData.function = saveData.functionData.function;
-    Data.functionData.pParam[0] = (void*)(uintptr_t)saveData.functionData.param[0];
-    Data.functionData.pParam[1] = (void*)(uintptr_t)saveData.functionData.param[1];
-    Data.object = saveData.object;
+    Data.FunctionData.iFunction = saveData.functionData.iFunction;
+    Data.FunctionData.pParam[0] = (void*)(uintptr_t)saveData.functionData.pParamA[0];
+    Data.FunctionData.pParam[1] = (void*)(uintptr_t)saveData.functionData.pParamA[1];
+    Data.eObject = saveData.object;
     Data.fComparisonValue = saveData.fComparisonValue;
-    Data.condFlags = saveData.condFlags;
-    Data.runOnRef = saveData.runOnRef.handle;
-    Data.dataID = saveData.dataID;
+    Data.iFlags = saveData.iFlags;
+    Data.hRunOnRef = saveData.hRunOnRef.iBits;
+    Data.uiDataID = saveData.uiDataID;
 
     if (apFile->m_currentform.sFormVersion < 0x4e) {
-        const SCRIPT_PARAMETER* pParams = scriptFunctions_2[Data.functionData.function].pParameters;
+        const SCRIPT_PARAMETER* pParams = scriptFunctions_2[Data.FunctionData.iFunction].pParameters;
         if (pParams && pParams[0].eParamType == 5) {
-            const ActorValueInfo* pinfo = ActorValue::RemapActorValueIndex((int)(uintptr_t)Data.functionData.pParam[0]);
-            Data.functionData.pParam[0] = (void*)(uintptr_t)(pinfo ? pinfo->formID : 0);
+            const ActorValueInfo* pinfo = ActorValue::RemapActorValueIndex((int)(uintptr_t)Data.FunctionData.pParam[0]);
+            Data.FunctionData.pParam[0] = (void*)(uintptr_t)(pinfo ? pinfo->iFormID : 0);
         }
     }
 
-    if (TESParameters::GetParamIsString(Data.functionData, 0)) {
-        Data.functionData.pParam[0] = 0;
+    if (TESParameters::GetParamIsString(Data.FunctionData, 0)) {
+        Data.FunctionData.pParam[0] = 0;
         if (apFile->NextChunk() && apFile->GetTESChunk() == CHUNK_CIS1 && apFile->m_actualChunkSize) {
             char pstring[0x104];
             apFile->GetChunkData(pstring, sizeof(pstring));
-            TESParameters::SetParameter(Data.functionData, 0, pstring);
+            TESParameters::SetParameter(Data.FunctionData, 0, pstring);
         }
     }
-    if (TESParameters::GetParamIsString(Data.functionData, 1)) {
-        Data.functionData.pParam[1] = 0;
+    if (TESParameters::GetParamIsString(Data.FunctionData, 1)) {
+        Data.FunctionData.pParam[1] = 0;
         if (apFile->NextChunk() && apFile->GetTESChunk() == CHUNK_CIS2 && apFile->m_actualChunkSize > 1) {
             char pstring[0x104];
             apFile->GetChunkData(pstring, sizeof(pstring));
-            TESParameters::SetParameter(Data.functionData, 1, pstring);
+            TESParameters::SetParameter(Data.FunctionData, 1, pstring);
         }
     }
 }
@@ -413,16 +413,16 @@ namespace ns_TESConditionItem_InitItem {
 class BF40Loader;
 
 // A reference handle.
-struct BF40Handle {
-    uint32_t value;   // 00
+struct BSPointerHandle_TESObjectREFR {
+    uint32_t iBits;   // 00
 
-    BF40Handle() {}
-    explicit BF40Handle(uint32_t value) : value(value) {}
-    BF40Handle(const BF40Handle& other) : value(other.value) {}
+    BSPointerHandle_TESObjectREFR() {}
+    explicit BSPointerHandle_TESObjectREFR(uint32_t value) : iBits(value) {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& other) : iBits(other.iBits) {}
 
-    BF40Handle& operator=(const BF40Handle& other)
+    BSPointerHandle_TESObjectREFR& operator=(const BSPointerHandle_TESObjectREFR& other)
     {
-        value = other.value;
+        iBits = other.iBits;
         return *this;
     }
 };
@@ -491,11 +491,11 @@ public:
 struct TESConditionItem {
     char unk00[0x08];        // 00
     TESGlobal* form;          // 08 (a form id until fixed up)
-    BF40Handle target;       // 10 (a form id, then a handle)
-    uint32_t extraID;        // 14
+    BSPointerHandle_TESObjectREFR Data_hRunOnRef;       // 10 (a form id, then a handle)
+    uint32_t Data_uiDataID;        // 14
     char unk18[0x18];        // 18
-    int8_t flags;            // 30 (bit 1, bit 2: has a form, bit 3)
-    uint8_t kind;            // 31
+    int8_t Data_iFlags;            // 30 (bit 1, bit 2: has a form, bit 3)
+    uint8_t Data_eObject;            // 31
     void InitItem(BF40Loader* loader);
 };
 
@@ -507,7 +507,7 @@ void TESForm_AddCompileIndex(uint32_t* formID, void* map);                      
 TESGlobal* TESForm_GetFormByNumericID(uint32_t formID);                             // looks a form up
 // A reference handle.
 struct T93F0Handle {
-    uint32_t value;   // 00
+    uint32_t iBits;   // 00
 };
 
 T93F0Handle* TESObjectREFR_GetHandle(void* reference, T93F0Handle* handle);                 // a reference's handle
@@ -523,28 +523,28 @@ inline bool BF40Bit(uint32_t flags, int bit)
 void TESConditionItem::InitItem(BF40Loader* apOwner)
 {
     uint32_t mode = 0;
-    if (BF40Bit(flags, 1)) {
+    if (BF40Bit(Data_iFlags, 1)) {
         mode = 1;
-    } else if (BF40Bit(flags, 3)) {
+    } else if (BF40Bit(Data_iFlags, 3)) {
         mode = 2;
     }
     TESParameters_InitItem(apOwner, unk18, mode);
-    uint32_t itempint = target.value;
+    uint32_t itempint = Data_hRunOnRef.iBits;
     if (itempint) {
         TESForm_AddCompileIndex(&itempint, TESForm_GetFile(apOwner, -1));
         TESGlobal* form = TESForm_GetFormByNumericID(itempint);
         void* reference;
-        BF40Handle found;
-        const BF40Handle handle = form && (reference = form->IsReference()) != NULL
-                                      ? *reinterpret_cast<BF40Handle*>(
+        BSPointerHandle_TESObjectREFR found;
+        const BSPointerHandle_TESObjectREFR handle = form && (reference = form->IsReference()) != NULL
+                                      ? *reinterpret_cast<BSPointerHandle_TESObjectREFR*>(
                                             TESObjectREFR_GetHandle(reference, reinterpret_cast<T93F0Handle*>(&found)))
-                                      : BF40Handle(BSUntypedPointerHandle_21_5_hNull);
-        target = handle;
+                                      : BSPointerHandle_TESObjectREFR(BSUntypedPointerHandle_21_5_hNull);
+        Data_hRunOnRef = handle;
     }
-    if (kind == 4 && extraID - 1 <= 0xFFFFFFFD) {
-        TESForm_AddCompileIndex(&extraID, TESForm_GetFile(apOwner, -1));
+    if (Data_eObject == 4 && Data_uiDataID - 1 <= 0xFFFFFFFD) {
+        TESForm_AddCompileIndex(&Data_uiDataID, TESForm_GetFile(apOwner, -1));
     }
-    if (BF40Bit(flags, 2) && this->form) {
+    if (BF40Bit(Data_iFlags, 2) && this->form) {
         uint32_t formID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this->form));
         TESForm_AddCompileIndex(&formID, TESForm_GetFile(apOwner, -1));
         TESGlobal* form = TESForm_GetFormByNumericID(formID);
@@ -561,24 +561,24 @@ extern "C" void TESParameters_Copy(const void* source, void* dest);
 // src: reasoned name
 struct TESConditionItem
 {
-    uint8_t m_auGap00[8];        // 0x00
+    uint8_t pNext[8];        // 0x00
     void* m_pField08;            // 0x08
-    uint32_t m_uiField10;        // 0x10
-    uint32_t m_uiField14;        // 0x14
-    uint8_t m_auField18[0x18];   // 0x18
-    uint8_t m_ucField30;         // 0x30
-    uint8_t m_ucField31;         // 0x31
+    uint32_t Data_hRunOnRef;        // 0x10
+    uint32_t Data_uiDataID;        // 0x14
+    uint8_t Data_FunctionData[0x18];   // 0x18
+    uint8_t Data_iFlags;         // 0x30
+    uint8_t Data_eObject;         // 0x31
 };
 
 // src: reasoned name — copies the payload and then the sub-object at 0x18.
 void CopyRecord(TESConditionItem* self, const TESConditionItem* apCopy)
 {
     self->m_pField08 = apCopy->m_pField08;
-    self->m_uiField10 = apCopy->m_uiField10;
-    self->m_uiField14 = apCopy->m_uiField14;
-    TESParameters_Copy(apCopy->m_auField18, self->m_auField18);
-    self->m_ucField30 = apCopy->m_ucField30;
-    self->m_ucField31 = apCopy->m_ucField31;
+    self->Data_hRunOnRef = apCopy->Data_hRunOnRef;
+    self->Data_uiDataID = apCopy->Data_uiDataID;
+    TESParameters_Copy(apCopy->Data_FunctionData, self->Data_FunctionData);
+    self->Data_iFlags = apCopy->Data_iFlags;
+    self->Data_eObject = apCopy->Data_eObject;
 }
 }   // namespace ns_TESConditionItem_Copy
 
@@ -596,11 +596,11 @@ struct Arg1
 {
 	char pad00[0x8];
 	unsigned __int64 u8;
-	unsigned int u10;
-	unsigned int u14;
-	FUNCTION_DATA k18;
-	unsigned char u30;
-	unsigned char u31;
+	unsigned int Data_hRunOnRef;
+	unsigned int Data_uiDataID;
+	FUNCTION_DATA Data_FunctionData;
+	unsigned char Data_iFlags;
+	unsigned char Data_eObject;
 };
 
 struct Member18_Object
@@ -612,11 +612,11 @@ struct TESConditionItem
 {
 	char pad00[0x8];
 	unsigned __int64 u8;
-	unsigned int u10;
-	unsigned int u14;
-	Member18_Object k18;
-	unsigned char u30;
-	unsigned char u31;
+	unsigned int Data_hRunOnRef;
+	unsigned int Data_uiDataID;
+	Member18_Object Data_FunctionData;
+	unsigned char Data_iFlags;
+	unsigned char Data_eObject;
     unsigned char Compare(Arg1* apArg1);
 };
 
@@ -626,17 +626,17 @@ unsigned char TESConditionItem::Compare(Arg1* apCompare)
 {
 	if (apCompare)
 	{
-	if (u30 == (unsigned char)apCompare->u30)
+	if (Data_iFlags == (unsigned char)apCompare->Data_iFlags)
 	{
 	if (u8 == apCompare->u8)
 	{
-	if (u31 == (unsigned char)apCompare->u31)
+	if (Data_eObject == (unsigned char)apCompare->Data_eObject)
 	{
-	if (u10 == apCompare->u10)
+	if (Data_hRunOnRef == apCompare->Data_hRunOnRef)
 	{
-	if (u14 == apCompare->u14)
+	if (Data_uiDataID == apCompare->Data_uiDataID)
 	{
-	unsigned char compare = TESParameters_Compare(&apCompare->k18, &k18, apCompare);
+	unsigned char compare = TESParameters_Compare(&apCompare->Data_FunctionData, &Data_FunctionData, apCompare);
 	if (!(unsigned char)compare)
 	{
 	return (unsigned char)compare;
@@ -801,7 +801,7 @@ struct TESConditionItem
     char pad000[0x20];
     void* volatile m_p20;  // 0x20
     void* volatile m_p28;  // 0x28
-    char m_b30;   // 0x30
+    char Data_iFlags;   // 0x30
     void SetHasPackDataParams(bool abVal);
 };
 
@@ -809,7 +809,7 @@ struct TESConditionItem
 // src: reasoned name
 void TESConditionItem::SetHasPackDataParams(bool abVal)
 {
-    int flags = m_b30;
+    int flags = Data_iFlags;
     unsigned char bit = (unsigned char)(((unsigned int)flags >> 3) & 1);
     if (abVal == bit)
         return;
@@ -817,14 +817,14 @@ void TESConditionItem::SetHasPackDataParams(bool abVal)
     if (abVal)
     {
         flags |= 8;
-        m_b30 = (char)flags;
+        Data_iFlags = (char)flags;
         m_p20 = NULL;
         m_p28 = NULL;
         return;
     }
 
     flags &= ~8;
-    m_b30 = (char)flags;
+    Data_iFlags = (char)flags;
     m_p20 = NULL;
     m_p28 = NULL;
 }
@@ -837,13 +837,13 @@ struct TESConditionItem
     uint8_t unknown000[0x8];
     void* unknown008;
     uint8_t unknown010[0x20];
-    uint8_t flags;
+    uint8_t Data_iFlags;
     void SetValueIsGlobal(bool value);
 };
 
 void TESConditionItem::SetValueIsGlobal(bool abIsGlobal)
 {
-    int8_t flags = this->flags;
+    int8_t flags = this->Data_iFlags;
     uint8_t bit = (static_cast<uint32_t>(flags) >> 2) & 1;
     if (abIsGlobal != bit)
     {
@@ -856,7 +856,7 @@ void TESConditionItem::SetValueIsGlobal(bool abIsGlobal)
             flags &= ~4;
         }
         unknown008 = nullptr;
-        this->flags = flags;
+        this->Data_iFlags = flags;
     }
 }
 }   // namespace ns_TESConditionItem_SetValueIsGlobal
@@ -893,12 +893,12 @@ uint64_t TESConditionItem_GetComparisonValueGlobal(uint64_t self)
 struct TESConditionItem_SetComparisonValueFloat_Object
 {
     void TESConditionItem_SetComparisonValueFloat(float value);
-    bool IsBit2() const { return (((uint32_t)flags >> 2) & 1) ? true : false; }
+    bool IsBit2() const { return (((uint32_t)Data_iFlags >> 2) & 1) ? true : false; }
 
-    uint64_t unk00;
+    uint64_t pNext;
     float    value; // 0x08
     uint8_t  unk0C[0x24];
-    char     flags; // 0x30
+    char     Data_iFlags; // 0x30
 };
 
 void TESConditionItem_SetComparisonValueFloat_Object::TESConditionItem_SetComparisonValueFloat(float afValue)
@@ -912,12 +912,12 @@ void TESConditionItem_SetComparisonValueFloat_Object::TESConditionItem_SetCompar
 struct TESConditionItem_SetComparisonValueGlobal_Object
 {
     void TESConditionItem_SetComparisonValueGlobal(void* apGlobal);
-    bool IsBit2() const { return (((uint32_t)flags >> 2) & 1) ? true : false; }
+    bool IsBit2() const { return (((uint32_t)Data_iFlags >> 2) & 1) ? true : false; }
 
-    uint64_t unk00;
+    uint64_t pNext;
     void*    object; // 0x08
     uint8_t  unk10[0x20];
-    char     flags;  // 0x30
+    char     Data_iFlags;  // 0x30
 };
 
 void TESConditionItem_SetComparisonValueGlobal_Object::TESConditionItem_SetComparisonValueGlobal(void* apGlobal)

@@ -36,7 +36,7 @@ public:
 
 class BSMultiBoundNode : public BSNiNode {
 public:
-    BSMultiBoundNode() : spMultiBound(0), uiCullingMode(0), fLastAccumTime(0.0f) {}
+    BSMultiBoundNode() : spMultiBound(0), CullingMode(0), fLastAccumTime(0.0f) {}
 
     static void* operator new(size_t auiSize)
     {
@@ -50,7 +50,7 @@ public:
     void CopyMembers(BSMultiBoundNode* apDest, NiCloningProcess& arCloneData);
 
     BSMultiBound* spMultiBound;
-    unsigned int uiCullingMode;
+    unsigned int CullingMode;
     float fLastAccumTime;
 };
 

@@ -39,10 +39,10 @@ public:
     MovementMessageJump();
     explicit MovementMessageJump(float height);
 
-    float height;   // 18
+    float fJumpHeight;   // 18
 };
 
-MovementMessageJump::MovementMessageJump() : height(0)
+MovementMessageJump::MovementMessageJump() : fJumpHeight(0)
 {
 }
 }   // namespace ns_MovementMessageJump_ctor
@@ -72,10 +72,10 @@ public:
     MovementMessageJump();
     explicit MovementMessageJump(float height);
 
-    float height;   // 18
+    float fJumpHeight;   // 18
 };
 
-MovementMessageJump::MovementMessageJump(float height) : height(height)
+MovementMessageJump::MovementMessageJump(float height) : fJumpHeight(height)
 {
 }
 }   // namespace ns_MovementMessageJump_ctor_float
@@ -115,8 +115,8 @@ MovementMessage::MovementMessage() : Base()
 class MovementMessageJump : public MovementMessage, public IPathFollowerAction
 {
 public:
-    float jumpHeight;      // 0x18
-    unsigned char flags;   // 0x1C
+    float fJumpHeight;      // 0x18
+    unsigned char ClampJumpDistance;   // 0x1C
 
     MovementMessageJump(float jumpHeight, unsigned char flags);
 };
@@ -124,8 +124,8 @@ public:
 MovementMessageJump::MovementMessageJump(float afJumpHeight, unsigned char abClampJumpDistance)
     : MovementMessage()
 {
-    this->jumpHeight = afJumpHeight;
-    this->flags = abClampJumpDistance;
+    this->fJumpHeight = afJumpHeight;
+    this->ClampJumpDistance = abClampJumpDistance;
 }
 }   // namespace ns_MovementMessageJump_ctor_bool
 
@@ -211,16 +211,16 @@ public:
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    float f18;
-    uint8_t f1c;
+    float fJumpHeight;
+    uint8_t ClampJumpDistance;
 
     void MovementMessageJump_Write(LocalV* p2);
 };
 
 void Cls::MovementMessageJump_Write(LocalV* arStream)
 {
-    arStream->Slot1(f18);
-    arStream->Slot10((uint32_t)f1c);
+    arStream->Slot1(fJumpHeight);
+    arStream->Slot10((uint32_t)ClampJumpDistance);
 }
 
 // @f4 0x142538ba0  bspathfinding/MovementMessageJump.cpp:88
@@ -253,7 +253,7 @@ struct Owner {
     char pad00[0x18];
     char state18;      // +0x18
     char pad19[3];
-    char state1c;      // +0x1c
+    char ClampJumpDistance;      // +0x1c
 };
 
 // Registers the owner's state blocks with the target.  src: reasoned name
@@ -283,15 +283,15 @@ struct IMovementValue {
 // src: reasoned name
 struct MovementPathData {
     unsigned char pad00[0x100];
-    IMovementValue* source;          // 0x100
+    IMovementValue* spDefaultParameters;          // 0x100
 };
 
 // The message object this virtual is called on.  src: reasoned name
 struct MovementMessageJumpData {
     unsigned char pad00[0x20];
-    MovementPathData* pathData;      // 0x20
-    void* field28;                   // 0x28
-    void* actor;                     // 0x30
+    MovementPathData* spRequest;      // 0x20
+    void* spPath;                   // 0x28
+    void* rMovementState;                     // 0x30
 };
 
 extern "C" float IMovementState_DenormalizeSpeed(void* apActor, float aValue);
@@ -302,9 +302,9 @@ bool MovementMessageJump_Prepare(void* self, MovementMessageJumpData* msg, float
 {
     (void)self;
 
-    IMovementValue* valueSource = *(IMovementValue**)((char*)msg->pathData + 0x100);
+    IMovementValue* valueSource = *(IMovementValue**)((char*)msg->spRequest + 0x100);
     float value = valueSource->GetMaxSpeed();
-    *result = IMovementState_DenormalizeSpeed(msg->actor, value);
+    *result = IMovementState_DenormalizeSpeed(msg->rMovementState, value);
     return true;
 }
 
@@ -399,7 +399,7 @@ extern const uint8_t AutoRegisterPathing_vftable_MovementMessageJump;
 
 struct FactoryManager {
     uint8_t field_0[0x618];
-    void* registry;
+    void* pTable;
 };
 
 struct FactoryInstance {
@@ -426,7 +426,7 @@ Factory* AutoRegisterPathing_ctor_MovementMessageJump(Factory* factory, uint32_t
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->pTable, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_MovementMessage(manager);
     }
     factory->vtable = &AutoRegisterPathing_vftable_MovementMessageJump;

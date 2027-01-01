@@ -17,8 +17,8 @@ class Variable
 public:
     Variable() throw()
     {
-        type.first = 0;
-        type.low = 0;
+        VarType.first = 0;
+        VarType.low = 0;
         uiValue = 0;
     }
     friend struct ::ScatterEntry;
@@ -30,7 +30,7 @@ public:
     {
         uint64_t first;
         uint32_t low;
-    } type;                 // 0x00
+    } VarType;                 // 0x00
     uint64_t uiValue;       // 0x08
 };
 
@@ -38,14 +38,14 @@ public:
 
 struct ScatterEntry
 {
-    BSFixedString key;    // 0x00
-    BSScript::Variable value;           // 0x08
+    BSFixedString Key;    // 0x00
+    BSScript::Variable Value;           // 0x08
     ScatterEntry* pNext;      // 0x18
 
     ScatterEntry(const BSFixedString& k, const BSScript::Variable& v, ScatterEntry* next) throw()
-        : key(k)
+        : Key(k)
     {
-        value.Assign(v);
+        Value.Assign(v);
         pNext = next;
     }
 };

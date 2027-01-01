@@ -25,40 +25,40 @@ struct hkbAlignBoneModifier
 {
     void** vtable;
     uint8_t unk08[0x48];
-    uint8_t flag50;
+    uint8_t m_enable;
     uint8_t unk51[7];
-    uint8_t low58;
-    uint8_t high59;
-    uint8_t flag5a;
+    uint8_t m_alignMode;
+    uint8_t m_alignTargetMode;
+    uint8_t m_alignSingleAxis;
     uint8_t unk5b[5];
-    __m128 data60;
-    __m128 data70;
-    __m128 data80;
-    uint32_t field90;
-    uint32_t ones94;
-    uint32_t ones98;
-    uint32_t field9c;
-    uint32_t fielda0;
+    __m128 m_alignAxis;
+    __m128 m_alignTargetAxis;
+    __m128 m_frameOfReference;
+    uint32_t m_duration;
+    uint32_t m_alignModeIndex;
+    uint32_t m_alignTargetModeIndex;
+    uint32_t m_time;
+    uint32_t m_timeSinceLastModify;
 };
 
 hkbAlignBoneModifier* hkbAlignBoneModifier_ctor(hkbAlignBoneModifier* object)
 {
     hkbNode_ctor_hkbNodeType(object, HKB_NODE_TYPE_OTHER_MODIFIER);
-    object->flag50 = 1;
+    object->m_enable = 1;
     void** vtbl = hkbAlignBoneModifier_vftable;
     __m128 vec = xmm_000000003f8000000000000000000000;
     (&object->vtable)[0] = vtbl;
-    object->low58 = 0;
-    object->high59 = 3;
-    (&object->flag5a)[0] = 1;
-    object->data60 = vec;
-    object->data70 = vec;
-    (&object->ones94)[0] = 0xffffffffu;
-    (&object->ones98)[0] = 0xffffffff;
-    (&object->field90)[0] = 0;
-    (&object->field9c)[0] = 0;
-    (&object->fielda0)[0] = 0;
-    object->data80 = g_vectorfConstants_32_m128_f32_0;
+    object->m_alignMode = 0;
+    object->m_alignTargetMode = 3;
+    (&object->m_alignSingleAxis)[0] = 1;
+    object->m_alignAxis = vec;
+    object->m_alignTargetAxis = vec;
+    (&object->m_alignModeIndex)[0] = 0xffffffffu;
+    (&object->m_alignTargetModeIndex)[0] = 0xffffffff;
+    (&object->m_duration)[0] = 0;
+    (&object->m_time)[0] = 0;
+    (&object->m_timeSinceLastModify)[0] = 0;
+    object->m_frameOfReference = g_vectorfConstants_32_m128_f32_0;
     return object;
 }
 }   // namespace ns_hkbAlignBoneModifier_ctor
@@ -87,14 +87,14 @@ public:
     virtual void update(const hkbContext& context, float deltaTime);
 
     unsigned char m_reserved00[0x94];
-    float         m_elapsedTime;    // +0x9c
-    float         m_lastDeltaTime;  // +0xa0
+    float         m_time;    // +0x9c
+    float         m_timeSinceLastModify;  // +0xa0
 };
 
 void hkbAlignBoneModifier::update(const hkbContext& context, float deltaTime)
 {
-    m_elapsedTime += deltaTime;
-    m_lastDeltaTime = deltaTime;
+    m_time += deltaTime;
+    m_timeSinceLastModify = deltaTime;
 }
 
 // @f4 0x141f42d80  Havok/behavior/utilities/modifier/alignbone/hkbAlignBoneModifier.cpp:32

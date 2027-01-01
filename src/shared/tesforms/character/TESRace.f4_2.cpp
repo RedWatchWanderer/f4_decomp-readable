@@ -128,10 +128,10 @@ namespace ns_TESRace_InitItemImpl {
 class TESForm {
 public:
     virtual ~TESForm();
-    char header[8];
-    uint32_t flags, formID;
-    uint16_t version;
-    uint8_t type;
+    char SourceFiles[8];
+    uint32_t iFormFlags, iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 class BGSVoiceType : public TESForm {};
 class BGSArtObject : public TESForm {};
@@ -140,14 +140,14 @@ class ActorValueInfo : public TESForm {};
 class BGSExplosion : public TESForm {};
 class TESQuest : public TESForm {};
 struct RecordFile;
-class FixedStringBuffer260 {
+class BSStaticStringT_260 {
 public:
-    char inlineBuffer[260];
-    char* text;
-    uint16_t length;
-    uint16_t capacity;
-    FixedStringBuffer260() : text(0), length(0), capacity(0) {}
-    const char* Get() const { return text ? text : ""; }
+    char pMemberString[260];
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
+    BSStaticStringT_260() : pString(0), sLen(0), sMaxLen(0) {}
+    const char* Get() const { return pString ? pString : ""; }
 };
 void BSFixedString_QLength(FixedString*);
 void BSFixedString_ctor(FixedString*);
@@ -156,16 +156,16 @@ class BSFixedString {
 public:
     BSFixedString(const char* text);
     ~BSFixedString();
-    const char* data;
+    const char* pData;
 };
 void BSFixedString_operator_assign_2(FixedString*, const BSFixedString&);
 void BSFixedString_ctor_2(FixedString*, const FixedString*);
 void BSFixedString_dtor(FixedString*);
 void BSFixedString_operator_shl(FixedString*, const char*);
-void FilePathUtilities_SplitPath(const char*, FixedStringBuffer260*, FixedStringBuffer260*);
-void FilePathUtilities_SplitExt(const char*, FixedStringBuffer260*, FixedStringBuffer260*);
-void FilePathUtilities_Join(const char*, const char*, FixedStringBuffer260*);
-int FormatFixedString260(FixedStringBuffer260*, const char*, ...);
+void FilePathUtilities_SplitPath(const char*, BSStaticStringT_260*, BSStaticStringT_260*);
+void FilePathUtilities_SplitExt(const char*, BSStaticStringT_260*, BSStaticStringT_260*);
+void FilePathUtilities_Join(const char*, const char*, BSStaticStringT_260*);
+int FormatFixedString260(BSStaticStringT_260*, const char*, ...);
 RecordFile* TESForm_GetFile(TESForm*, int);
 void TESForm_AddCompileIndex(uint32_t*, RecordFile*);
 TESForm* TESForm_GetFormByNumericID(uint32_t);
@@ -198,76 +198,76 @@ void BSFixedString_ctor(FixedString*);
 extern float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
 struct FaceRelatedData {
     void* lists[10];
-    float origin[3];
-    FixedString name;
+    float kNeckFatAdjustmentScales[3];
+    FixedString WrinkleMapPath;
     FaceRelatedData() {
         for (unsigned i = 0; i < 10; ++i) lists[i] = 0;
-        origin[0] = NiPoint3_ZERO;
-        origin[1] = NiPoint3_ZERO_y;
-        origin[2] = NiPoint3_ZERO_z;
-        BSFixedString_ctor(&name);
+        kNeckFatAdjustmentScales[0] = NiPoint3_ZERO;
+        kNeckFatAdjustmentScales[1] = NiPoint3_ZERO_y;
+        kNeckFatAdjustmentScales[2] = NiPoint3_ZERO_z;
+        BSFixedString_ctor(&WrinkleMapPath);
     }
 };
-struct MorphPair { FixedString first,second; };
+struct BGSCharacterMorph_Slider { FixedString first,second; };
 struct MorphMap;
-struct MorphEntry {
-    unsigned id; MorphPair* value; MorphEntry* next;
-    void Set(unsigned key, MorphPair* pair, MorphEntry* link) { id=key; value=pair; next=link; }
+struct BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Slider_ptr {
+    unsigned Key; BGSCharacterMorph_Slider* Value; BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Slider_ptr* pNext;
+    void Set(unsigned key, BGSCharacterMorph_Slider* pair, BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Slider_ptr* link) { Key=key; Value=pair; pNext=link; }
 };
 struct MorphMap {
     unsigned state, capacity, freeCount, cursor;
     unsigned Size() const { return capacity - freeCount; }
-    MorphEntry* sentinel; void* allocator; MorphEntry* entries;
+    BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Slider_ptr* sentinel; void* allocator; BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Slider_ptr* entries;
 };
 struct MovementEntry { TESForm* movement; char values[112]; };
 struct NamedSound { TESForm* sound; FixedString name; };
-struct MorphGroup { char fields[32]; RaceArray<unsigned> indices; };
+struct BGSCharacterMorph_Group { char fields[32]; RaceArray<unsigned> SlidersA; };
 
 class TESRace : public TESForm {
 public:
     char formData[0x60];
     char graphData[0x120];
-    unsigned raceFlags;
+    unsigned Data_iFlags;
     char fields1[0x34];
-    unsigned raceFlags2;
+    unsigned Data_uiFlags2;
     char fields2[0x2c];
     DamageEffects effects[3];
-    BGSExplosion* deathExplosion;
+    BGSExplosion* Data_pSubsegmentExplosion;
     uint64_t effectsData;
-    float defaultGraphValue;
+    float Data_fDefaultHeadHeight;
     char fields3[0x6c];
-    BGSBehaviorGraphModel skeletons[2];
-    char fields4[0x10];
-    FixedString skeletonNames[2];
-    BGSVoiceType* voices[2];
-    BGSBodyPartData* bodyParts;
-    char fields5[8];
+    BGSBehaviorGraphModel pBehaviorGraph[2];
+    char pRootBehaviorGraphName[0x10];
+    FixedString pBehaviorGraphProjectName[2];
+    BGSVoiceType* pDefaultVoiceType[2];
+    BGSBodyPartData* pBodyPartData;
+    char SoundTagComponent[8];
     BGSAttachParentArray component;
-    TESForm* material;
-    BGSArtObject* bloodArt;
+    TESForm* pBloodImpactMaterial;
+    BGSArtObject* pDismemberBlood;
     BGSTextureSet* textures[2];
     BGSSoundDescriptorForm* sounds[2];
-    FixedString slots[32];
-    ActorValueInfo* slotValues[32];
-    RaceArray<NamedSound> namedSounds;
+    FixedString cBipedObjectNameA[32];
+    ActorValueInfo* pBipedObjectConditionA[32];
+    RaceArray<NamedSound> EquipSlotArray;
     uint64_t soundData;
-    TESObjectWEAP* weapon;
+    TESObjectWEAP* pUnarmedWeapon;
     TESRace* relatedRaces[2];
-    TESQuest* quest;
-    RaceArray<MovementEntry> movements;
+    TESQuest* pDialogueQuest;
+    RaceArray<MovementEntry> SpeedOverrideA;
     char fields6[0x20];
     MorphMap morphs;
-    BGSMovementType* movementTypes[4];
-    FaceRelatedData* faceData[2];
+    BGSMovementType* pBaseMoveTypesA[4];
+    FaceRelatedData* pFaceRelatedData[2];
 };
-static_assert(offsetof(TESRace,voices)==0x368,"voice field");
+static_assert(offsetof(TESRace,pDefaultVoiceType)==0x368,"voice field");
 static_assert(offsetof(TESRace,morphs)==0x650,"morph table");
 void TESRace_FaceRelatedData_InitItem(FaceRelatedData*, TESRace*, unsigned);
 void TESRace_FaceRelatedData_ValidateData(FaceRelatedData*, TESRace*, unsigned);
 void TESRace_ReadFacialBoneRegions(TESRace*, unsigned);
 void TESForm_SetInitialized(TESForm*, bool);
-MorphPair* TESRace_CreateMorphSlider(TESRace*, unsigned);
-MorphGroup* TESRace_GetMorphGroup(TESRace*, unsigned, FixedString*, bool);
+BGSCharacterMorph_Slider* TESRace_CreateMorphSlider(TESRace*, unsigned);
+BGSCharacterMorph_Group* TESRace_GetMorphGroup(TESRace*, unsigned, FixedString*, bool);
 void BSCRC32_GenerateCRC_2(unsigned*, unsigned, unsigned);
 void BSTScatterTableBase_Rehash_Slider(MorphMap*);
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -294,16 +294,16 @@ template<class T> inline void Link(TESRace* race,T*& form, uint32_t& id) {
 template<class T> inline void LinkPointer(TESRace* race,T*& form) {
     if (form) form = dynamic_cast<T*>(ResolveForm(race,static_cast<uint32_t>(reinterpret_cast<uintptr_t>(form))));
 }
-struct GraphID { uint64_t value; };
+struct SubgraphIdentifier { uint64_t ulIdentifier; };
 __declspec(align(16)) typedef __m128i LookupBounds;
-struct GraphLookup {
-    uint64_t state;
-    void* first;
-    void** tail;
-    uint64_t count;
+struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32 {
+    uint64_t pScrapHeap;
+    void* pHead;
+    void** ppTail;
+    uint64_t pCurr;
     LookupBounds bounds;
-    void* current;
-    unsigned index;
+    void* pCurrHeadPos;
+    unsigned Size;
 };
 void BSTArrayBase_ctor(BSTArrayBase*);
 void BSTArrayBase_dtor(BSTArrayBase*);
@@ -328,22 +328,22 @@ void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 void BSScrapArrayAllocator_Deallocate(ScratchList*);
 
-void SubgraphIdentifier_ctor_BSSubGraphDataTypes(GraphID*);
-void BSTObjectArenaScrapAllocBase_ctor(GraphLookup*);
-void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(GraphLookup*);
+void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier*);
+void BSTObjectArenaScrapAllocBase_ctor(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32*);
+void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32*);
 extern void* BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton;
-bool BGSAnimationSubGraphDataSingleton_GetMatchedSubGraphData(void*, unsigned, const int&, void*, const ScratchList&, bool, GraphID*, FixedString*, GraphLookup*);
+bool BGSAnimationSubGraphDataSingleton_GetMatchedSubGraphData(void*, unsigned, const int&, void*, const ScratchList&, bool, SubgraphIdentifier*, FixedString*, BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32*);
 const char* AnimationStanceDataSingleton_GetAnimationStanceDataRelativePath();
 FixedString* AnimationStanceDataSingleton_GetStanceDataTypeName();
-struct OpenOptions {
-    bool* available; FixedString type;
-    OpenOptions(bool* flag, const FixedString* source) : available(flag) {
-        BSFixedString_ctor_2(&type, source);
-        if (available) *available = false;
+struct BShkbHkxDB_DBTraits_ArgsType {
+    bool* pLoadedToken; FixedString DBDataType;
+    BShkbHkxDB_DBTraits_ArgsType(bool* flag, const FixedString* source) : pLoadedToken(flag) {
+        BSFixedString_ctor_2(&DBDataType, source);
+        if (pLoadedToken) *pLoadedToken = false;
     }
 };
 struct GraphArchive;
-void BShkbHkxDB_Demand(const char*, GraphArchive**, unsigned, OpenOptions*);
+void BShkbHkxDB_Demand(const char*, GraphArchive**, unsigned, BShkbHkxDB_DBTraits_ArgsType*);
 struct GraphProperty { unsigned id; char prefix[8]; float value; char rest[24]; };
 struct GraphResource;
 struct GraphMethods {
@@ -352,7 +352,7 @@ struct GraphMethods {
     void (*Properties)(GraphResource*,unsigned,RaceArray<GraphProperty>*);
 };
 struct GraphResource { GraphMethods* methods; long references; };
-bool AnimationStanceDataSingleton_GetStanceDataForSubgraph(GraphID*,GraphResource**);
+bool AnimationStanceDataSingleton_GetStanceDataForSubgraph(SubgraphIdentifier*,GraphResource**);
 unsigned GetStanceKey_ACTOR_STANCE_ACTOR_STANCE_MODIFIER(unsigned,unsigned);
 void AnimationStanceNodeLocationData_NiPoint3_dtor(void*);
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(GraphArchive*);
@@ -368,41 +368,41 @@ inline unsigned HashKey(unsigned key) {
 }
 
 void TESRace_InitItemImpl(TESRace* race) {
-    if ((bool)((race->flags >> 3) & 1)) return;
-    for (unsigned i=0;i<32;++i) BSFixedString_QLength(&race->slots[i]);
+    if ((bool)((race->iFormFlags >> 3) & 1)) return;
+    for (unsigned i=0;i<32;++i) BSFixedString_QLength(&race->cBipedObjectNameA[i]);
     uint32_t itempint, tempint, materialID, movementID, entryID, soundID;
-    LinkPointer(race,race->voices[0]);
-    if (race->voices[1]) { itempint=static_cast<uint32_t>(reinterpret_cast<uintptr_t>(race->voices[1])); race->voices[1]=dynamic_cast<BGSVoiceType*>(ResolveFormID(race,itempint)); }
-    if (race->bodyParts) {
-        Link(race,race->bodyParts,tempint);
+    LinkPointer(race,race->pDefaultVoiceType[0]);
+    if (race->pDefaultVoiceType[1]) { itempint=static_cast<uint32_t>(reinterpret_cast<uintptr_t>(race->pDefaultVoiceType[1])); race->pDefaultVoiceType[1]=dynamic_cast<BGSVoiceType*>(ResolveFormID(race,itempint)); }
+    if (race->pBodyPartData) {
+        Link(race,race->pBodyPartData,tempint);
     }
-    if (race->material) {
-        materialID=static_cast<uint32_t>(reinterpret_cast<uintptr_t>(race->material));
+    if (race->pBloodImpactMaterial) {
+        materialID=static_cast<uint32_t>(reinterpret_cast<uintptr_t>(race->pBloodImpactMaterial));
         TESForm* form=ResolveFormID(race,materialID);
-        if (form && form->type==0x66) race->material=form;
-        else race->material=0;
+        if (form && form->cFormType==0x66) race->pBloodImpactMaterial=form;
+        else race->pBloodImpactMaterial=0;
     }
     uint32_t uiTmpID;
     Link(race,race->sounds[0],uiTmpID);
     Link(race,race->sounds[1],uiTmpID);
-    Link(race,race->bloodArt,uiTmpID);
+    Link(race,race->pDismemberBlood,uiTmpID);
     Link(race,race->textures[0],uiTmpID);
     Link(race,race->textures[1],uiTmpID);
-    if (race->faceData[0]) {
-        TESRace_FaceRelatedData_InitItem(race->faceData[0],race,SEX_MALE);
-        TESRace_FaceRelatedData_ValidateData(race->faceData[0],race,SEX_MALE);
+    if (race->pFaceRelatedData[0]) {
+        TESRace_FaceRelatedData_InitItem(race->pFaceRelatedData[0],race,SEX_MALE);
+        TESRace_FaceRelatedData_ValidateData(race->pFaceRelatedData[0],race,SEX_MALE);
     }
-    if (race->faceData[1]) {
-        TESRace_FaceRelatedData_InitItem(race->faceData[1],race,SEX_FEMALE);
-        TESRace_FaceRelatedData_ValidateData(race->faceData[1],race,SEX_FEMALE);
+    if (race->pFaceRelatedData[1]) {
+        TESRace_FaceRelatedData_InitItem(race->pFaceRelatedData[1],race,SEX_FEMALE);
+        TESRace_FaceRelatedData_ValidateData(race->pFaceRelatedData[1],race,SEX_FEMALE);
     }
     for (unsigned i=0;i<4;++i) {
-        Link(race,race->movementTypes[i],movementID);
+        Link(race,race->pBaseMoveTypesA[i],movementID);
     }
-    for (unsigned i=0, count=race->movements.size; i<count; ++i) {
-        RaceArray<MovementEntry>& a=race->movements;
+    for (unsigned i=0, count=race->SpeedOverrideA.size; i<count; ++i) {
+        RaceArray<MovementEntry>& a=race->SpeedOverrideA;
         entryID=static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a.Items()[i].movement)); TESForm* f=ResolveFormID(race,entryID);
-        if (f && f->type==0x83) a.Items()[i].movement=f;
+        if (f && f->cFormType==0x83) a.Items()[i].movement=f;
         else {
             unsigned tail=a.size-i-1;
             unsigned n=tail<1?tail:1;
@@ -410,10 +410,10 @@ void TESRace_InitItemImpl(TESRace* race) {
             --a.size; --i; --count;
         }
     }
-    for (unsigned i=0, count=race->namedSounds.size; i<count; ++i) {
-        RaceArray<NamedSound>& a=race->namedSounds;
+    for (unsigned i=0, count=race->EquipSlotArray.size; i<count; ++i) {
+        RaceArray<NamedSound>& a=race->EquipSlotArray;
         soundID=static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a.Items()[i].sound)); TESForm* f=ResolveFormID(race,soundID);
-        if (f && f->type==0x7c) a.Items()[i].sound=f;
+        if (f && f->cFormType==0x7c) a.Items()[i].sound=f;
         else {
             unsigned tail=a.size-i-1;
             unsigned n=tail<1?tail:1;
@@ -423,18 +423,18 @@ void TESRace_InitItemImpl(TESRace* race) {
         }
     }
     uint32_t formID;
-    Link(race,race->weapon,formID);
+    Link(race,race->pUnarmedWeapon,formID);
     for (unsigned sex=0;sex<2;++sex) {
-        FixedStringBuffer260 rootdir,filename,projectName,extension;
-        int which = (bool)((race->raceFlags2 >> 9) & 1) ? 0 : (int)sex;
-        BGSBehaviorGraphModel& skeleton=race->skeletons[which];
+        BSStaticStringT_260 rootdir,filename,projectName,extension;
+        int which = (bool)((race->Data_uiFlags2 >> 9) & 1) ? 0 : (int)sex;
+        BGSBehaviorGraphModel& skeleton=race->pBehaviorGraph[which];
         FilePathUtilities_SplitPath(skeleton.methods->Path(&skeleton),&rootdir,&filename);
         FilePathUtilities_SplitExt(filename.Get(),&projectName,&extension);
-        BSFixedString_operator_assign_2(&race->skeletonNames[sex],BSFixedString(projectName.Get()));
+        BSFixedString_operator_assign_2(&race->pBehaviorGraphProjectName[sex],BSFixedString(projectName.Get()));
     }
     Link(race,race->relatedRaces[0],formID);
     Link(race,race->relatedRaces[1],formID);
-    for (unsigned i=0;i<32;++i) Link(race,race->slotValues[i],formID);
+    for (unsigned i=0;i<32;++i) Link(race,race->pBipedObjectConditionA[i],formID);
     Link(race,race->effects[1].explosion,formID);
     Link(race,race->effects[1].debris,formID);
     Link(race,race->effects[1].impacts,formID);
@@ -444,18 +444,18 @@ void TESRace_InitItemImpl(TESRace* race) {
     Link(race,race->effects[0].explosion,formID);
     Link(race,race->effects[0].debris,formID);
     Link(race,race->effects[0].impacts,formID);
-    Link(race,race->deathExplosion,formID);
+    Link(race,race->Data_pSubsegmentExplosion,formID);
     MorphMap* map;
-    if ((bool)((race->raceFlags >> 1) & 1) && (map = &race->morphs, map->Size() == 0)) {
-        if (!race->faceData[0]) {
+    if ((bool)((race->Data_iFlags >> 1) & 1) && (map = &race->morphs, map->Size() == 0)) {
+        if (!race->pFaceRelatedData[0]) {
             if (MemoryManager_Instance_uiinitFence!=2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
             void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer,sizeof(FaceRelatedData),0,false);
-            race->faceData[0] = storage ? new (storage) FaceRelatedData() : 0;
+            race->pFaceRelatedData[0] = storage ? new (storage) FaceRelatedData() : 0;
         }
-        if (!race->faceData[1]) {
+        if (!race->pFaceRelatedData[1]) {
             if (MemoryManager_Instance_uiinitFence!=2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
             void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer,sizeof(FaceRelatedData),0,false);
-            race->faceData[1] = storage ? new (storage) FaceRelatedData() : 0;
+            race->pFaceRelatedData[1] = storage ? new (storage) FaceRelatedData() : 0;
         }
         const char* pSliderMorphsA[18][2] = {
             {"NoseShort", "NoseLong"},
@@ -479,48 +479,48 @@ void TESRace_InitItemImpl(TESRace* race) {
         };
         const char** name = &pSliderMorphsA[0][1];
         for (unsigned i=0; i<18; ++i, name += 2) {
-            MorphPair* pair=TESRace_CreateMorphSlider(race,i);
+            BGSCharacterMorph_Slider* pair=TESRace_CreateMorphSlider(race,i);
             BSFixedString_operator_shl(&pair->first,name[-1]);
             BSFixedString_operator_shl(&pair->second,name[0]);
             unsigned bucket = HashKey(i);
             for (;;) {
-                MorphEntry* entries = map->entries;
+                BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Slider_ptr* entries = map->entries;
                 if (entries) {
                     unsigned limit = map->capacity - 1;
                     uint64_t slot = bucket;
                     slot &= limit;
-                    MorphEntry* head = &entries[slot];
-                    if (!head->next) {
+                    BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Slider_ptr* head = &entries[slot];
+                    if (!head->pNext) {
                         head->Set(i,pair,map->sentinel);
                         --map->freeCount;
                         goto inserted;
                     }
                     uint64_t again = bucket;
                     again &= limit;
-                    MorphEntry* it=&entries[again];
+                    BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Slider_ptr* it=&entries[again];
                     unsigned mask = map->capacity - 1;
                     do {
-                        if (it->id==i) { it->value=pair; goto inserted; }
-                        it=it->next;
+                        if (it->Key==i) { it->Value=pair; goto inserted; }
+                        it=it->pNext;
                     } while (it!=map->sentinel);
                     unsigned freeCount = map->freeCount;
-                    MorphEntry* hole = 0;
+                    BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Slider_ptr* hole = 0;
                     if (freeCount) {
                         do {
                             map->cursor = (map->cursor - 1) & mask;
-                            MorphEntry* candidate = &entries[map->cursor];
-                            if (!candidate->next) hole = candidate;
+                            BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Slider_ptr* candidate = &entries[map->cursor];
+                            if (!candidate->pNext) hole = candidate;
                         } while (!hole);
                         map->freeCount = freeCount - 1;
-                        unsigned prior = HashKey(head->id);
-                        MorphEntry* leader = &entries[(uint64_t)prior & (map->capacity - 1)];
+                        unsigned prior = HashKey(head->Key);
+                        BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Slider_ptr* leader = &entries[(uint64_t)prior & (map->capacity - 1)];
                         if (head==leader) {
-                            hole->Set(i,pair,head->next);
-                            head->next=hole;
+                            hole->Set(i,pair,head->pNext);
+                            head->pNext=hole;
                         } else {
-                            while(leader->next!=head) leader=leader->next;
+                            while(leader->pNext!=head) leader=leader->pNext;
                             memcpy_s(hole,sizeof(*hole),head,sizeof(*head));
-                            leader->next=hole;
+                            leader->pNext=hole;
                             head->Set(i,pair,map->sentinel);
                         }
                         goto inserted;
@@ -533,76 +533,76 @@ void TESRace_InitItemImpl(TESRace* race) {
         FixedString cgroupName;
         BSFixedString_ctor(&cgroupName);
         BSFixedString_operator_shl(&cgroupName,"Eyes");
-        MorphGroup* maleEyes=TESRace_GetMorphGroup(race,SEX_MALE,&cgroupName,true);
-        maleEyes->indices.Add(17);
-        maleEyes->indices.Add(7);
-        maleEyes->indices.Add(8);
-        maleEyes->indices.Add(5);
-        maleEyes->indices.Add(6);
-        MorphGroup* femaleEyes=TESRace_GetMorphGroup(race,SEX_FEMALE,&cgroupName,true);
-        femaleEyes->indices.Add(17);
-        femaleEyes->indices.Add(7);
-        femaleEyes->indices.Add(8);
-        femaleEyes->indices.Add(5);
-        femaleEyes->indices.Add(6);
+        BGSCharacterMorph_Group* maleEyes=TESRace_GetMorphGroup(race,SEX_MALE,&cgroupName,true);
+        maleEyes->SlidersA.Add(17);
+        maleEyes->SlidersA.Add(7);
+        maleEyes->SlidersA.Add(8);
+        maleEyes->SlidersA.Add(5);
+        maleEyes->SlidersA.Add(6);
+        BGSCharacterMorph_Group* femaleEyes=TESRace_GetMorphGroup(race,SEX_FEMALE,&cgroupName,true);
+        femaleEyes->SlidersA.Add(17);
+        femaleEyes->SlidersA.Add(7);
+        femaleEyes->SlidersA.Add(8);
+        femaleEyes->SlidersA.Add(5);
+        femaleEyes->SlidersA.Add(6);
         BSFixedString_operator_shl(&cgroupName,"Nose");
-        MorphGroup* maleNose=TESRace_GetMorphGroup(race,SEX_MALE,&cgroupName,true);
-        maleNose->indices.Add(1);
-        maleNose->indices.Add(0);
-        MorphGroup* femaleNose=TESRace_GetMorphGroup(race,SEX_FEMALE,&cgroupName,true);
-        femaleNose->indices.Add(1);
-        femaleNose->indices.Add(0);
+        BGSCharacterMorph_Group* maleNose=TESRace_GetMorphGroup(race,SEX_MALE,&cgroupName,true);
+        maleNose->SlidersA.Add(1);
+        maleNose->SlidersA.Add(0);
+        BGSCharacterMorph_Group* femaleNose=TESRace_GetMorphGroup(race,SEX_FEMALE,&cgroupName,true);
+        femaleNose->SlidersA.Add(1);
+        femaleNose->SlidersA.Add(0);
         BSFixedString_operator_shl(&cgroupName,"Brow");
-        MorphGroup* maleBrow=TESRace_GetMorphGroup(race,SEX_MALE,&cgroupName,true);
-        maleBrow->indices.Add(11);
-        maleBrow->indices.Add(9);
-        maleBrow->indices.Add(10);
-        MorphGroup* femaleBrow=TESRace_GetMorphGroup(race,SEX_FEMALE,&cgroupName,true);
-        femaleBrow->indices.Add(11);
-        femaleBrow->indices.Add(9);
-        femaleBrow->indices.Add(10);
+        BGSCharacterMorph_Group* maleBrow=TESRace_GetMorphGroup(race,SEX_MALE,&cgroupName,true);
+        maleBrow->SlidersA.Add(11);
+        maleBrow->SlidersA.Add(9);
+        maleBrow->SlidersA.Add(10);
+        BGSCharacterMorph_Group* femaleBrow=TESRace_GetMorphGroup(race,SEX_FEMALE,&cgroupName,true);
+        femaleBrow->SlidersA.Add(11);
+        femaleBrow->SlidersA.Add(9);
+        femaleBrow->SlidersA.Add(10);
         BSFixedString_operator_shl(&cgroupName,"Lip");
-        MorphGroup* maleLip=TESRace_GetMorphGroup(race,SEX_MALE,&cgroupName,true);
-        maleLip->indices.Add(16);
-        maleLip->indices.Add(15);
-        maleLip->indices.Add(14);
-        maleLip->indices.Add(4);
-        maleLip->indices.Add(2);
-        maleLip->indices.Add(3);
-        maleLip->indices.Add(13);
-        maleLip->indices.Add(12);
-        MorphGroup* femaleLip=TESRace_GetMorphGroup(race,SEX_FEMALE,&cgroupName,true);
-        femaleLip->indices.Add(16);
-        femaleLip->indices.Add(15);
-        femaleLip->indices.Add(14);
-        femaleLip->indices.Add(4);
-        femaleLip->indices.Add(2);
-        femaleLip->indices.Add(3);
-        femaleLip->indices.Add(13);
-        femaleLip->indices.Add(12);
+        BGSCharacterMorph_Group* maleLip=TESRace_GetMorphGroup(race,SEX_MALE,&cgroupName,true);
+        maleLip->SlidersA.Add(16);
+        maleLip->SlidersA.Add(15);
+        maleLip->SlidersA.Add(14);
+        maleLip->SlidersA.Add(4);
+        maleLip->SlidersA.Add(2);
+        maleLip->SlidersA.Add(3);
+        maleLip->SlidersA.Add(13);
+        maleLip->SlidersA.Add(12);
+        BGSCharacterMorph_Group* femaleLip=TESRace_GetMorphGroup(race,SEX_FEMALE,&cgroupName,true);
+        femaleLip->SlidersA.Add(16);
+        femaleLip->SlidersA.Add(15);
+        femaleLip->SlidersA.Add(14);
+        femaleLip->SlidersA.Add(4);
+        femaleLip->SlidersA.Add(2);
+        femaleLip->SlidersA.Add(3);
+        femaleLip->SlidersA.Add(13);
+        femaleLip->SlidersA.Add(12);
         BSFixedString_dtor(&cgroupName);
     }
-    GraphID baseGraphIdentifier;
+    SubgraphIdentifier baseGraphIdentifier;
     SubgraphIdentifier_ctor_BSSubGraphDataTypes(&baseGraphIdentifier);
     FixedString baseGraphName;
     BSFixedString_ctor(&baseGraphName);
-    GraphLookup baseGraphAnimationArray;
+    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32 baseGraphAnimationArray;
     BSTObjectArenaScrapAllocBase_ctor(&baseGraphAnimationArray);
-    baseGraphAnimationArray.first=0; baseGraphAnimationArray.tail=&baseGraphAnimationArray.first; baseGraphAnimationArray.count=0;
-    baseGraphAnimationArray.bounds = _mm_setzero_si128(); baseGraphAnimationArray.current=0; baseGraphAnimationArray.index=0;
+    baseGraphAnimationArray.pHead=0; baseGraphAnimationArray.ppTail=&baseGraphAnimationArray.pHead; baseGraphAnimationArray.pCurr=0;
+    baseGraphAnimationArray.bounds = _mm_setzero_si128(); baseGraphAnimationArray.pCurrHeadPos=0; baseGraphAnimationArray.Size=0;
     char* graphData = race->graphData;
-    bool found = BGSAnimationSubGraphDataSingleton_GetMatchedSubGraphData(BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton, race->formID, 0, graphData, ScratchList(), false, &baseGraphIdentifier, &baseGraphName, &baseGraphAnimationArray)
-        || BGSAnimationSubGraphDataSingleton_GetMatchedSubGraphData(BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton, race->formID, 1, graphData, ScratchList(), false, &baseGraphIdentifier, &baseGraphName, &baseGraphAnimationArray);
+    bool found = BGSAnimationSubGraphDataSingleton_GetMatchedSubGraphData(BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton, race->iFormID, 0, graphData, ScratchList(), false, &baseGraphIdentifier, &baseGraphName, &baseGraphAnimationArray)
+        || BGSAnimationSubGraphDataSingleton_GetMatchedSubGraphData(BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton, race->iFormID, 1, graphData, ScratchList(), false, &baseGraphIdentifier, &baseGraphName, &baseGraphAnimationArray);
     if (found) {
-        FixedStringBuffer260 filename,filePath;
-        FormatFixedString260(&filename,"%llu.txt",baseGraphIdentifier.value);
+        BSStaticStringT_260 filename,filePath;
+        FormatFixedString260(&filename,"%llu.txt",baseGraphIdentifier.ulIdentifier);
         const char* leaf=filename.Get();
         FilePathUtilities_Join(AnimationStanceDataSingleton_GetAnimationStanceDataRelativePath(),leaf,&filePath);
         GraphArchive* handle=0;
         bool available=false;
-        OpenOptions options(&available, AnimationStanceDataSingleton_GetStanceDataTypeName());
+        BShkbHkxDB_DBTraits_ArgsType options(&available, AnimationStanceDataSingleton_GetStanceDataTypeName());
         BShkbHkxDB_Demand(filePath.Get(),&handle,0,&options);
-        BSFixedString_dtor(&options.type);
+        BSFixedString_dtor(&options.DBDataType);
         GraphResource* spstanceData=0;
         if (AnimationStanceDataSingleton_GetStanceDataForSubgraph(&baseGraphIdentifier,&spstanceData)) {
             RaceArray<GraphProperty> nodeLocationArray;
@@ -615,7 +615,7 @@ void TESRace_InitItemImpl(TESRace* race) {
             unsigned index=uint32_t(-1);
             for (unsigned i=0; i<count && index==uint32_t(-1); ++i)
                 if (key==items[i].id) index=i;
-            race->defaultGraphValue=index<uint32_t(-1) ? items[index].value : 0.0f;
+            race->Data_fDefaultHeadHeight=index<uint32_t(-1) ? items[index].value : 0.0f;
             if (nodeLocationArray.data) {
                 for (unsigned i=0; i<count; ++i) AnimationStanceNodeLocationData_NiPoint3_dtor(items[i].prefix);
                 nodeLocationArray.Deallocate(); nodeLocationArray.size=0;
@@ -631,11 +631,11 @@ void TESRace_InitItemImpl(TESRace* race) {
             if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(kept)) { const unsigned& previous=manager->frame+31; BSResource_EntryQueue_Push_BSAnimationDBData(&manager->queues[previous%32],kept); }
         }
     }
-    if ((bool)((race->raceFlags >> 1) & 1) && (bool)((race->raceFlags2 >> 18) & 1)) {
+    if ((bool)((race->Data_iFlags >> 1) & 1) && (bool)((race->Data_uiFlags2 >> 18) & 1)) {
         TESRace_ReadFacialBoneRegions(race,SEX_MALE);
         TESRace_ReadFacialBoneRegions(race,SEX_FEMALE);
     }
-    Link(race,race->quest,formID);
+    Link(race,race->pDialogueQuest,formID);
     race->component.methods->Link(&race->component,race);
     TESForm_SetInitialized(race,true);
     BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(&baseGraphAnimationArray);
@@ -712,19 +712,19 @@ public:
         // src: PC_PDB_2019 0x14060c450
         FaceRelatedData();
 
-        BGSCharacterTint::Template::Groups* tintingTemplate;  // src: reasoned name
-        uint64_t unk08;
-        uint64_t unk10;
-        uint64_t unk18;
-        uint64_t unk20;
-        uint64_t unk28;
-        uint64_t unk30;
-        uint64_t unk38;
-        uint64_t unk40;
-        uint64_t unk48;
+        BGSCharacterTint::Template::Groups* pTintingTemplate;  // src: reasoned name
+        uint64_t pFaceDetailsTextureSetsA;
+        uint64_t pDefaultFaceDetailsTextureSet;
+        uint64_t pPresetNPCsA;
+        uint64_t pAvailableHairColorsA;
+        uint64_t pDefaultHairColor;
+        uint64_t pHeadPartsA;
+        uint64_t pMorphGroupsA;
+        uint64_t pFacialBoneRegionsA;
+        uint64_t pNeckFatFacialBoneRegion;
         uint64_t unk50;
         uint64_t unk58;
-        uint64_t unk60;
+        uint64_t WrinkleMapPath;
     };
 
     BGSCharacterTint::Template::Group* AddTintGroup(SEX sex, const char* name);
@@ -940,19 +940,19 @@ public:
     uint64_t unk680;
     uint64_t unk688;
     uint64_t unk690;
-    FaceRelatedData* faceRelatedData[2];  // src: reasoned name
+    FaceRelatedData* pFaceRelatedData[2];  // src: reasoned name
 };
 
 // src: PC_PDB_2019 0x140604040
 BGSCharacterTint::Template::Group* TESRace::AddTintGroup(SEX aeSex, const char* apName)
 {
-    if (!faceRelatedData[aeSex]) {
-        faceRelatedData[aeSex] = new (MemoryManager::Instance().Allocate(sizeof(FaceRelatedData), 0, false)) FaceRelatedData();
+    if (!pFaceRelatedData[aeSex]) {
+        pFaceRelatedData[aeSex] = new (MemoryManager::Instance().Allocate(sizeof(FaceRelatedData), 0, false)) FaceRelatedData();
     }
-    if (!faceRelatedData[aeSex]->tintingTemplate) {
-        faceRelatedData[aeSex]->tintingTemplate = new (MemoryManager::Instance().Allocate(sizeof(BGSCharacterTint::Template::Groups), 0, false)) BGSCharacterTint::Template::Groups();
+    if (!pFaceRelatedData[aeSex]->pTintingTemplate) {
+        pFaceRelatedData[aeSex]->pTintingTemplate = new (MemoryManager::Instance().Allocate(sizeof(BGSCharacterTint::Template::Groups), 0, false)) BGSCharacterTint::Template::Groups();
     }
-    return faceRelatedData[aeSex]->tintingTemplate->AddGroup(apName);
+    return pFaceRelatedData[aeSex]->pTintingTemplate->AddGroup(apName);
 }
 }   // namespace ns_TESRace_AddTintGroup
 

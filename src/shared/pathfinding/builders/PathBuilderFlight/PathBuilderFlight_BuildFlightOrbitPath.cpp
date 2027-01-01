@@ -321,7 +321,7 @@ class BSVirtualPathingNode
 {
 public:
     BSPathingLocation Location;
-    BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> spDoor;
+    BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> spActionAtNode;
 };
 
 // src: PC_PDB_2019 BSPathingNode
@@ -451,7 +451,7 @@ public:
         Location.uiClientData = uiClientData;
     }
 
-    float fTargetAngle;
+    float TargetPoint_x;
     float TargetPoint_y;
     float TargetPoint_z;
     float fTargetAngleTolerance;
@@ -490,10 +490,10 @@ public:
     BSPathingStart Start;
     BSPathingGoal Goal;
     uint64_t Restrictions_spAvoidNodeArray_m_pObject;
-    NiPoint3 OrbitCenter;   // 0xa0
-    float fOrbitRadius;   // 0xac
-    float fMaxDistance;
-    float fMaxCost;
+    NiPoint3 Restrictions_AreaRestrictions_Center;   // 0xa0
+    float Restrictions_AreaRestrictions_fRadius;   // 0xac
+    float SearchParameters_fPreferredCostFactor;
+    float SearchParameters_fTangentSmoothingFactor;
     void* unkb8;
     BSPathingActorAttributes ActorAttributes;
 };
@@ -516,7 +516,7 @@ public:
     uint64_t unk138;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
     const BGSAction* pAction;
-    unsigned int uiActionData;
+    unsigned int fIdleTargetSpeed;
     float fHeightOffsetMin;
     float fHeightOffsetMax;
     bool bUseHeightOffset;
@@ -666,8 +666,8 @@ bool PathBuilderFlight::BuildFlightOrbitPath(const BSTSmartPointer<PathingReques
     fOrbitRadius = fOrbitRadius * fSpeed / TWOPI_PathBuilderFlight * 1.25f;
     if (rRequest.fMinOrbitRadius >= fOrbitRadius)
         fOrbitRadius = rRequest.fMinOrbitRadius;
-    rRequest.OrbitCenter = orbitCenter;
-    rRequest.fOrbitRadius = fOrbitRadius;
+    rRequest.Restrictions_AreaRestrictions_Center = orbitCenter;
+    rRequest.Restrictions_AreaRestrictions_fRadius = fOrbitRadius;
 
     BSScrapArray<NiPoint3> orbitLocationsA(8, 0);
     BSScrapArray<float> orbitLocationAnglesA(8, 0);

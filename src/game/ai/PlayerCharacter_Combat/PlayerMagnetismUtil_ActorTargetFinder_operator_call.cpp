@@ -864,7 +864,7 @@ public:
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    DetectionState* pData;   // 28
+    DetectionState* spDetectionState;   // 28
 };
 
 class PlayerCharacter : public Actor
@@ -1026,12 +1026,12 @@ struct bhkCollisionQueryResultHandle
 class hknpCollisionResult;
 struct bhkCollisionQueryResult
 {
-    bhkCollisionQueryResult() : pHits(0), uiNumHits(0), eType(7) {}
+    bhkCollisionQueryResult() : pCollisionResultA(0), uiResultSize(0), eQueryType(7) {}
     bool HasHit() const;
 
-    hknpCollisionResult* pHits;
-    unsigned int uiNumHits;
-    unsigned int eType;
+    hknpCollisionResult* pCollisionResultA;
+    unsigned int uiResultSize;
+    unsigned int eQueryType;
 };
 
 namespace bhkCollisionQuery
@@ -1192,7 +1192,7 @@ bool PlayerMagnetismUtil::ActorTargetFinder::operator()(const BSPointerHandle<Ac
                 if (fAimingPosProjUp >= fbottom && fAimingPosProjUp <= bottom.Dot(AimingDirUp))
                 {
                     ActorKnowledge* pknowledge = pPlayer->GetActorKnowledge(spactor);
-                    bool bvisible = pknowledge && pknowledge->pData && TestBit(pknowledge->pData->uiFlags, 3);
+                    bool bvisible = pknowledge && pknowledge->spDetectionState && TestBit(pknowledge->spDetectionState->uiFlags, 3);
                     if (!bvisible && spactor == spAutoAimActor)
                     {
                         if (!(ahActor == PlayerMagnetismUtil_hLOSCheckActor))

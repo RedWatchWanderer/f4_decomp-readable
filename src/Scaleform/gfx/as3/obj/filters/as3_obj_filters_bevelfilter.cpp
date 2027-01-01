@@ -38,18 +38,18 @@ union ScaleformValueData
     };
 };
 
-struct ScaleformValue
+struct Scaleform_GFx_AS3_Value
 {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     ScaleformValueData data;
 
     void SetNumber(double value)
     {
         ScaleformValueData temp;
         temp.number = value;
-        flags = (flags & ~0x1bu) | 4;
+        Flags = (Flags & ~0x1bu) | 4;
         data = temp;
     }
 };
@@ -62,22 +62,22 @@ double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
 {
-    ScaleformVMState* vm;
-    ScaleformValue* result;
+    ScaleformVMState* Vm;
+    Scaleform_GFx_AS3_Value* Result;
     double value;
 };
 
 // src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* obj, ScaleformValue* result)
+void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
 {
     ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
     ScaleformNumberResult args;
-    args.vm = vm;
-    args.result = result;
+    args.Vm = vm;
+    args.Result = result;
     args.value = Scaleform_GFx_NumberUtil_NaN(context);
     (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_filters_GlowFilter_2)(&args.value);
-    if (!args.vm->exceptionRaised)
-        args.result->SetNumber(args.value);
+    if (!args.Vm->exceptionRaised)
+        args.Result->SetNumber(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_filters_GlowFilter_2
 
@@ -93,18 +93,18 @@ union ScaleformValueData
     };
 };
 
-struct ScaleformValue
+struct Scaleform_GFx_AS3_Value
 {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     ScaleformValueData data;
 
     void SetNumber(double value)
     {
         ScaleformValueData temp;
         temp.number = value;
-        flags = (flags & ~0x1bu) | 4;
+        Flags = (Flags & ~0x1bu) | 4;
         data = temp;
     }
 };
@@ -117,22 +117,22 @@ double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
 {
-    ScaleformVMState* vm;
-    ScaleformValue* result;
+    ScaleformVMState* Vm;
+    Scaleform_GFx_AS3_Value* Result;
     double value;
 };
 
 // src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* obj, ScaleformValue* result)
+void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
 {
     ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
     ScaleformNumberResult args;
-    args.vm = vm;
-    args.result = result;
+    args.Vm = vm;
+    args.Result = result;
     args.value = Scaleform_GFx_NumberUtil_NaN(context);
     (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_10)(&args.value);
-    if (!args.vm->exceptionRaised)
-        args.result->SetNumber(args.value);
+    if (!args.Vm->exceptionRaised)
+        args.Result->SetNumber(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_10
 
@@ -140,7 +140,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_GlowFilter_3 {
 struct VM {
     char pad[0xa8];
-    uint8_t disabled;
+    uint8_t HandleException;
 };
 
 struct Value {
@@ -148,9 +148,9 @@ struct Value {
     int64_t base;
 };
 
-struct Request {
-    VM* object;
-    void* target;
+struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
+    VM* Vm;
+    void* r;
     double amount;
 };
 
@@ -163,16 +163,16 @@ extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_3)(int64_t base, vo
 void Scaleform_GFx_AS3_ThunkFunc1_Func_GlowFilter_3(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
 {
     int64_t base = obj->base;
-    Request args;
+    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
 
     args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.object = vm;
-    args.target = result;
+    args.Vm = vm;
+    args.r = result;
     if (argc > 0) {
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
     }
-    if (vm->disabled == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_3(Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_3_at_8 + base, args.target, args.amount);
+    if (vm->HandleException == 0) {
+        Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_3(Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_3_at_8 + base, args.r, args.amount);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_GlowFilter_3
@@ -181,7 +181,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_GlowFilter_3(void* first, VM* vm, Value* 
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DropShadowFilter_11 {
 struct VM {
     char pad[0xa8];
-    uint8_t disabled;
+    uint8_t HandleException;
 };
 
 struct Value {
@@ -189,9 +189,9 @@ struct Value {
     int64_t base;
 };
 
-struct Request {
-    VM* object;
-    void* target;
+struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
+    VM* Vm;
+    void* r;
     double amount;
 };
 
@@ -204,16 +204,16 @@ extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_11)(int64_t b
 void Scaleform_GFx_AS3_ThunkFunc1_Func_DropShadowFilter_11(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
 {
     int64_t base = obj->base;
-    Request args;
+    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
 
     args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.object = vm;
-    args.target = result;
+    args.Vm = vm;
+    args.r = result;
     if (argc > 0) {
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
     }
-    if (vm->disabled == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_11(Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_11_at_8 + base, args.target, args.amount);
+    if (vm->HandleException == 0) {
+        Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_11(Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_11_at_8 + base, args.r, args.amount);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DropShadowFilter_11
@@ -230,18 +230,18 @@ union ScaleformValueData
     };
 };
 
-struct ScaleformValue
+struct Scaleform_GFx_AS3_Value
 {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     ScaleformValueData data;
 
     void SetNumber(double value)
     {
         ScaleformValueData temp;
         temp.number = value;
-        flags = (flags & ~0x1bu) | 4;
+        Flags = (Flags & ~0x1bu) | 4;
         data = temp;
     }
 };
@@ -254,22 +254,22 @@ double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
 {
-    ScaleformVMState* vm;
-    ScaleformValue* result;
+    ScaleformVMState* Vm;
+    Scaleform_GFx_AS3_Value* Result;
     double value;
 };
 
 // src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* obj, ScaleformValue* result)
+void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
 {
     ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
     ScaleformNumberResult args;
-    args.vm = vm;
-    args.result = result;
+    args.Vm = vm;
+    args.Result = result;
     args.value = Scaleform_GFx_NumberUtil_NaN(context);
     (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_filters_BevelFilter_0)(&args.value);
-    if (!args.vm->exceptionRaised)
-        args.result->SetNumber(args.value);
+    if (!args.Vm->exceptionRaised)
+        args.Result->SetNumber(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_filters_BevelFilter_0
 
@@ -285,18 +285,18 @@ union ScaleformValueData
     };
 };
 
-struct ScaleformValue
+struct Scaleform_GFx_AS3_Value
 {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     ScaleformValueData data;
 
     void SetNumber(double value)
     {
         ScaleformValueData temp;
         temp.number = value;
-        flags = (flags & ~0x1bu) | 4;
+        Flags = (Flags & ~0x1bu) | 4;
         data = temp;
     }
 };
@@ -309,22 +309,22 @@ double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
 {
-    ScaleformVMState* vm;
-    ScaleformValue* result;
+    ScaleformVMState* Vm;
+    Scaleform_GFx_AS3_Value* Result;
     double value;
 };
 
 // src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* obj, ScaleformValue* result)
+void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
 {
     ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
     ScaleformNumberResult args;
-    args.vm = vm;
-    args.result = result;
+    args.Vm = vm;
+    args.Result = result;
     args.value = Scaleform_GFx_NumberUtil_NaN(context);
     (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_GlowFilter_4)(&args.value);
-    if (!args.vm->exceptionRaised)
-        args.result->SetNumber(args.value);
+    if (!args.Vm->exceptionRaised)
+        args.Result->SetNumber(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_4
 
@@ -359,13 +359,13 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_12(void* self, CallState
 
 // @f4 0x1423d7670  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ColorMatrixFilter_Array {
-struct RefObject
+struct Scaleform_GFx_AS3_Object
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t refCount;  // 20
+    uint32_t RefCount;  // 20
 };
 
 struct Value
@@ -401,18 +401,18 @@ struct VM
     bool unkA8;
 };
 
-typedef void (*LookupFn)(char* base, RefObject** out);
+typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
 
 extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_ColorMatrixFilter_Array;
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_ColorMatrixFilter_Array_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, RefObject* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* obj);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
 
-static inline void ReleaseRef(RefObject* obj)
+static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
 {
-    if (obj && !((uintptr_t)obj & 1) && (obj->refCount & 0x3FFFFF)) {
-        obj->refCount--;
+    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
+        obj->RefCount--;
         Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
     }
 }
@@ -423,7 +423,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ColorMatrixFilter_Array(void* unused, VM*
     {
         VM* ctx;
         void* target;
-        RefObject* obj;
+        Scaleform_GFx_AS3_Object* obj;
     } l;
     l.ctx = ctx;
     l.target = target;
@@ -431,10 +431,10 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ColorMatrixFilter_Array(void* unused, VM*
     Scaleform_GFx_AS3_ThunkFunc0_Method_ColorMatrixFilter_Array(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_ColorMatrixFilter_Array_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
-        RefObject* arg = l.obj;
+        Scaleform_GFx_AS3_Object* arg = l.obj;
         if (arg) {
-            arg->refCount++;
-            arg->refCount &= 0x8FBFFFFF;
+            arg->RefCount++;
+            arg->RefCount &= 0x8FBFFFFF;
         }
         Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
         ReleaseRef(arg);
@@ -455,7 +455,7 @@ void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* object);
 
 struct RefObject {
     uint8_t pad[0x20];
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct Value {
@@ -465,7 +465,7 @@ struct Value {
 
 struct VM {
     uint8_t pad[0xa8];
-    uint8_t flag;
+    uint8_t HandleException;
 };
 
 struct Frame {
@@ -482,29 +482,29 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_filters_BitmapFilter(void* context, VM
     args.target = result;
     args.value = 0;
     Scaleform_GFx_AS3_ThunkFunc0_Method_fl_filters_BitmapFilter((void*)((int64_t)Scaleform_GFx_AS3_ThunkFunc0_Method_fl_filters_BitmapFilter_at_8 + (int64_t)obj->base), (void**)&args.value);
-    if (args.caller->flag == 0) {
+    if (args.caller->HandleException == 0) {
         void* t = args.target;
         RefObject* extra = args.value;
         if (extra != 0) {
-            ++extra->refCount;
-            extra->refCount &= 0x8fbfffffu;
+            ++extra->RefCount;
+            extra->RefCount &= 0x8fbfffffu;
         }
         Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, extra);
         if (extra != 0 && ((uintptr_t)extra & 1) == 0) {
-            uint32_t count = extra->refCount;
+            uint32_t count = extra->RefCount;
             if ((count & 0x3fffff) != 0) {
                 --count;
-                extra->refCount = count;
+                extra->RefCount = count;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(extra);
             }
         }
     }
     RefObject* v = args.value;
     if (v != 0 && ((uintptr_t)v & 1) == 0) {
-        uint32_t count = v->refCount;
+        uint32_t count = v->RefCount;
         if ((count & 0x3fffff) != 0) {
             --count;
-            v->refCount = count;
+            v->RefCount = count;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(v);
         }
     }
@@ -515,7 +515,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_filters_BitmapFilter(void* context, VM
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_GlowFilter_5 {
 struct VM {
     char pad[0xa8];
-    uint8_t disabled;
+    uint8_t HandleException;
 };
 
 struct Value {
@@ -523,9 +523,9 @@ struct Value {
     int64_t base;
 };
 
-struct Request {
-    VM* object;
-    void* target;
+struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
+    VM* Vm;
+    void* r;
     double amount;
 };
 
@@ -538,16 +538,16 @@ extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_5)(int64_t base, vo
 void Scaleform_GFx_AS3_ThunkFunc1_Func_GlowFilter_5(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
 {
     int64_t base = obj->base;
-    Request args;
+    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
 
     args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.object = vm;
-    args.target = result;
+    args.Vm = vm;
+    args.r = result;
     if (argc > 0) {
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
     }
-    if (vm->disabled == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_5(Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_5_at_8 + base, args.target, args.amount);
+    if (vm->HandleException == 0) {
+        Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_5(Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_5_at_8 + base, args.r, args.amount);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_GlowFilter_5
@@ -561,7 +561,7 @@ struct Value {
 
 struct VM {
     char pad[0xa8];
-    bool locked;
+    bool HandleException;
 };
 
 struct Unknown;
@@ -575,7 +575,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_DropShadowFilter_13(void* unused, VM* vm,
     bool flag = false;
     if (argc > 0)
         flag = Scaleform_GFx_AS3_Value_Convert2Boolean(argv);
-    if (!vm->locked)
+    if (!vm->HandleException)
         Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_13(data + Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_13_at_8, result, flag);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DropShadowFilter_13
@@ -592,9 +592,9 @@ struct Value {
     int64_t base;
 };
 
-struct Request {
-    VM* object;
-    void* target;
+struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
+    VM* Vm;
+    void* r;
     double amount;
 };
 
@@ -607,16 +607,16 @@ extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_BevelFilter)(int64_
 void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_filters_BevelFilter(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
 {
     int64_t base = obj->base;
-    Request args;
+    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
 
     args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.object = vm;
-    args.target = result;
+    args.Vm = vm;
+    args.r = result;
     if (argc > 0) {
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
     }
     if (vm->HandleException == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_BevelFilter(Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_BevelFilter_at_8 + base, args.target, args.amount);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_BevelFilter(Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_BevelFilter_at_8 + base, args.r, args.amount);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_filters_BevelFilter
@@ -644,31 +644,31 @@ struct VU {
 };
 
 struct Value {
-    unsigned int flags;
+    unsigned int Flags;
     unsigned int field_04;
-    long long field_08;
+    long long Bonus;
     VU value;
 };
 
-struct Lookup {
-    VM* context;
-    Value* record;
-    unsigned int code;
+struct Scaleform_GFx_AS3_UnboxArgV0_unsigned_long {
+    VM* Vm;
+    Value* Result;
+    unsigned int r;
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
 void Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_6(void* unused, VM* vm, Source* obj, Value* record)
 {
-    Lookup args;
-    args.context = vm;
-    args.record = record;
-    args.code = 0;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_GlowFilter_6(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_GlowFilter_6_at_8) + obj->offset, &args.code);
-    if (args.context->HandleException == 0) {
-        Value* target = args.record;
-        unsigned int code = args.code;
-        unsigned int flags = target->flags;
-        target->flags = (flags & 0xffffffe3) | 3;
+    Scaleform_GFx_AS3_UnboxArgV0_unsigned_long args;
+    args.Vm = vm;
+    args.Result = record;
+    args.r = 0;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_GlowFilter_6(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_GlowFilter_6_at_8) + obj->offset, &args.r);
+    if (args.Vm->HandleException == 0) {
+        Value* target = args.Result;
+        unsigned int code = args.r;
+        unsigned int flags = target->Flags;
+        target->Flags = (flags & 0xffffffe3) | 3;
         VU result;
         result.code = code;
         target->value = result;
@@ -758,13 +758,13 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_14(const void* formal, V
 
 // @f4 0x1423d7ae0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ColorMatrixFilter_BitmapFilter {
-struct RefObject
+struct Scaleform_GFx_AS3_Object
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t refCount;  // 20
+    uint32_t RefCount;  // 20
 };
 
 struct Value
@@ -800,18 +800,18 @@ struct VM
     bool unkA8;
 };
 
-typedef void (*LookupFn)(char* base, RefObject** out);
+typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
 
 extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_ColorMatrixFilter_BitmapFilter;
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_ColorMatrixFilter_BitmapFilter_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, RefObject* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* obj);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
 
-static inline void ReleaseRef(RefObject* obj)
+static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
 {
-    if (obj && !((uintptr_t)obj & 1) && (obj->refCount & 0x3FFFFF)) {
-        obj->refCount--;
+    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
+        obj->RefCount--;
         Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
     }
 }
@@ -822,7 +822,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ColorMatrixFilter_BitmapFilter(void* unus
     {
         VM* ctx;
         void* target;
-        RefObject* obj;
+        Scaleform_GFx_AS3_Object* obj;
     } l;
     l.ctx = ctx;
     l.target = target;
@@ -830,10 +830,10 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ColorMatrixFilter_BitmapFilter(void* unus
     Scaleform_GFx_AS3_ThunkFunc0_Method_ColorMatrixFilter_BitmapFilter(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_ColorMatrixFilter_BitmapFilter_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
-        RefObject* arg = l.obj;
+        Scaleform_GFx_AS3_Object* arg = l.obj;
         if (arg) {
-            arg->refCount++;
-            arg->refCount &= 0x8FBFFFFF;
+            arg->RefCount++;
+            arg->RefCount &= 0x8FBFFFFF;
         }
         Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
         ReleaseRef(arg);
@@ -854,18 +854,18 @@ union ScaleformValueData
     };
 };
 
-struct ScaleformValue
+struct Scaleform_GFx_AS3_Value
 {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     ScaleformValueData data;
 
     void SetNumber(double value)
     {
         ScaleformValueData temp;
         temp.number = value;
-        flags = (flags & ~0x1bu) | 4;
+        Flags = (Flags & ~0x1bu) | 4;
         data = temp;
     }
 };
@@ -878,22 +878,22 @@ double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
 {
-    ScaleformVMState* vm;
-    ScaleformValue* result;
+    ScaleformVMState* Vm;
+    Scaleform_GFx_AS3_Value* Result;
     double value;
 };
 
 // src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* obj, ScaleformValue* result)
+void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
 {
     ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
     ScaleformNumberResult args;
-    args.vm = vm;
-    args.result = result;
+    args.Vm = vm;
+    args.Result = result;
     args.value = Scaleform_GFx_NumberUtil_NaN(context);
     (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_filters_BevelFilter_2)(&args.value);
-    if (!args.vm->exceptionRaised)
-        args.result->SetNumber(args.value);
+    if (!args.Vm->exceptionRaised)
+        args.Result->SetNumber(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_filters_BevelFilter_2
 
@@ -906,9 +906,9 @@ namespace AS3 {
 // The result of a value conversion.  src: modding community (Buffout 4 PDB)
 class CheckResult {
 public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
+    CheckResult(bool ok) : Result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
 
-    bool result;
+    bool Result;
 };
 
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
@@ -919,18 +919,18 @@ public:
 
     void* GetObject() const { return object; }
 
-    uint32_t flags;    // src: reasoned (the object pointer is at +0x10)
-    void* bonus;
+    uint32_t Flags;    // src: reasoned (the object pointer is at +0x10)
+    void* Bonus;
     void* object;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -991,7 +991,7 @@ struct Value {
 
 struct VM {
     char pad[0xa8];
-    bool locked;
+    bool HandleException;
 };
 
 struct Unknown;
@@ -1005,7 +1005,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_DropShadowFilter_15(void* unused, VM* vm,
     bool flag = false;
     if (argc > 0)
         flag = Scaleform_GFx_AS3_Value_Convert2Boolean(argv);
-    if (!vm->locked)
+    if (!vm->HandleException)
         Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_15(data + Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_15_at_8, result, flag);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DropShadowFilter_15
@@ -1126,14 +1126,14 @@ struct Value
 struct VM
 {
     char pad[0xa8];
-    unsigned char handleException;
+    unsigned char HandleException;
 };
 
 // Arguments gathered for the AS3 thunk call. // src: PDB 1.10.155
-struct UnboxArgs
+struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double
 {
-    VM* vm;
-    void* self;
+    VM* Vm;
+    void* r;
     double value;
 };
 
@@ -1151,14 +1151,14 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_3(const void* formal, VM* vm,
     char* thisPtr = obj->str;
     VM* savedVm = vm;
     void* savedResult = result;
-    UnboxArgs args;
+    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
     args.value = Scaleform_GFx_NumberUtil_NaN();
-    args.vm = savedVm;
-    args.self = savedResult;
+    args.Vm = savedVm;
+    args.r = savedResult;
     if (argc > 0)
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.value);
-    if (savedVm->handleException == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_3(thisPtr + (int)Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_3_at_8, args.self, args.value);
+    if (savedVm->HandleException == 0)
+        Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_3(thisPtr + (int)Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_3_at_8, args.r, args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_3
 
@@ -1232,18 +1232,18 @@ union ScaleformValueData
     };
 };
 
-struct ScaleformValue
+struct Scaleform_GFx_AS3_Value
 {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     ScaleformValueData data;
 
     void SetNumber(double value)
     {
         ScaleformValueData temp;
         temp.number = value;
-        flags = (flags & ~0x1bu) | 4;
+        Flags = (Flags & ~0x1bu) | 4;
         data = temp;
     }
 };
@@ -1256,22 +1256,22 @@ double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
 {
-    ScaleformVMState* vm;
-    ScaleformValue* result;
+    ScaleformVMState* Vm;
+    Scaleform_GFx_AS3_Value* Result;
     double value;
 };
 
 // src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* obj, ScaleformValue* result)
+void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
 {
     ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
     ScaleformNumberResult args;
-    args.vm = vm;
-    args.result = result;
+    args.Vm = vm;
+    args.Result = result;
     args.value = Scaleform_GFx_NumberUtil_NaN(context);
     (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_BevelFilter_4)(&args.value);
-    if (!args.vm->exceptionRaised)
-        args.result->SetNumber(args.value);
+    if (!args.Vm->exceptionRaised)
+        args.Result->SetNumber(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_4
 
@@ -1386,9 +1386,9 @@ Pickable<ClassTraits::fl_filters::BitmapFilterQuality> ClassTraits::fl_filters::
 
 // @f4 0x1423d8090  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_GlowFilter_9 {
-struct MovieState {
+struct Scaleform_GFx_AS3_VM {
     char pad[0xa8];
-    bool paused;
+    bool HandleException;
 };
 
 struct MovieObject {
@@ -1398,7 +1398,7 @@ struct MovieObject {
 
 class Handler {
 public:
-    void Call(MovieState* state, MovieObject* object, void* result, uint32_t argCount, void* args);
+    void Call(Scaleform_GFx_AS3_VM* state, MovieObject* object, void* result, uint32_t argCount, void* args);
 };
 
 bool Scaleform_GFx_AS3_Value_Convert2Boolean(void* value);
@@ -1406,13 +1406,13 @@ extern int Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_9_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_9)(void* target, void* result, bool flag);
 
 // src: reasoned name (forwards the first argument as a bool to the bound setter unless paused)
-void Handler::Call(MovieState* vm, MovieObject* obj, void* result, uint32_t argc, void* argv)
+void Handler::Call(Scaleform_GFx_AS3_VM* vm, MovieObject* obj, void* result, uint32_t argc, void* argv)
 {
     char* base = obj->base;
     bool flag = false;
     if (argc > 0)
         flag = Scaleform_GFx_AS3_Value_Convert2Boolean(argv);
-    if (!vm->paused)
+    if (!vm->HandleException)
         Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_9(base + Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_9_at_8, result, flag);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_GlowFilter_9
@@ -1556,7 +1556,7 @@ struct Event;
 struct VM
 {
     void* movieState[21];
-    bool blockCallbacks;
+    bool HandleException;
 };
 
 struct CallbackTarget
@@ -1566,22 +1566,22 @@ struct CallbackTarget
     Listener* listener;
 };
 
-class ConversionResult
+class Scaleform_GFx_AS3_CheckResult
 {
-    bool succeeded;
+    bool Result;
 
 public:
-    ConversionResult(bool success) : succeeded(success) {}
+    Scaleform_GFx_AS3_CheckResult(bool success) : Result(success) {}
 };
 
 struct Value
 {
-    ConversionResult Scaleform_GFx_AS3_Value_Convert2Number(double* number) const;
+    Scaleform_GFx_AS3_CheckResult Scaleform_GFx_AS3_Value_Convert2Number(double* number) const;
 };
 
 struct CallbackArguments
 {
-    VM* context;
+    VM* Vm;
     Event* event;
     double number;
 };
@@ -1598,7 +1598,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_5(void* handler, VM* vm, cons
     if (argc > 0)
         argv[0].Scaleform_GFx_AS3_Value_Convert2Number(&args.number);
 
-    if (!vm->blockCallbacks)
+    if (!vm->HandleException)
         (listener->*Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_5)(args.event, args.number);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_5
@@ -1639,7 +1639,7 @@ extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_18)(long long
 
 struct VM {
     unsigned char field_00[0xa8];
-    unsigned char disabled;
+    unsigned char HandleException;
 };
 
 struct Source {
@@ -1655,31 +1655,31 @@ struct VU {
 };
 
 struct Value {
-    unsigned int flags;
+    unsigned int Flags;
     unsigned int field_04;
-    long long field_08;
+    long long Bonus;
     VU value;
 };
 
-struct Lookup {
-    VM* context;
-    Value* record;
-    unsigned int code;
+struct Scaleform_GFx_AS3_UnboxArgV0_long {
+    VM* Vm;
+    Value* Result;
+    unsigned int r;
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
 void Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_18(void* unused, VM* vm, Source* obj, Value* record)
 {
-    Lookup args;
-    args.context = vm;
-    args.record = record;
-    args.code = 0;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_18(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_18_at_8) + obj->offset, &args.code);
-    if (args.context->disabled == 0) {
-        Value* target = args.record;
-        unsigned int code = args.code;
-        unsigned int flags = target->flags;
-        target->flags = (flags & 0xffffffe2) | 2;
+    Scaleform_GFx_AS3_UnboxArgV0_long args;
+    args.Vm = vm;
+    args.Result = record;
+    args.r = 0;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_18(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_18_at_8) + obj->offset, &args.r);
+    if (args.Vm->HandleException == 0) {
+        Value* target = args.Result;
+        unsigned int code = args.r;
+        unsigned int flags = target->Flags;
+        target->Flags = (flags & 0xffffffe2) | 2;
         VU result;
         result.VS__1_VInt = code;
         target->value = result;
@@ -1699,18 +1699,18 @@ union ScaleformValueData
     };
 };
 
-struct ScaleformValue
+struct Scaleform_GFx_AS3_Value
 {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     ScaleformValueData data;
 
     void SetNumber(double value)
     {
         ScaleformValueData temp;
         temp.number = value;
-        flags = (flags & ~0x1bu) | 4;
+        Flags = (Flags & ~0x1bu) | 4;
         data = temp;
     }
 };
@@ -1723,22 +1723,22 @@ double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
 {
-    ScaleformVMState* vm;
-    ScaleformValue* result;
+    ScaleformVMState* Vm;
+    Scaleform_GFx_AS3_Value* Result;
     double value;
 };
 
 // src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* obj, ScaleformValue* result)
+void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
 {
     ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
     ScaleformNumberResult args;
-    args.vm = vm;
-    args.result = result;
+    args.Vm = vm;
+    args.Result = result;
     args.value = Scaleform_GFx_NumberUtil_NaN(context);
     (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_BevelFilter_6)(&args.value);
-    if (!args.vm->exceptionRaised)
-        args.result->SetNumber(args.value);
+    if (!args.Vm->exceptionRaised)
+        args.Result->SetNumber(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_6
 
@@ -1751,7 +1751,7 @@ struct Value {
 
 struct VM {
     char pad[0xa8];
-    bool locked;
+    bool HandleException;
 };
 
 struct Unknown;
@@ -1765,7 +1765,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_GlowFilter_11(void* unused, VM* vm, Value
     bool flag = false;
     if (argc > 0)
         flag = Scaleform_GFx_AS3_Value_Convert2Boolean(argv);
-    if (!vm->locked)
+    if (!vm->HandleException)
         Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_11(data + Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_11_at_8, result, flag);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_GlowFilter_11
@@ -1779,9 +1779,9 @@ namespace AS3 {
 // The result of a value conversion.  src: modding community (Buffout 4 PDB)
 class CheckResult {
 public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
+    CheckResult(bool ok) : Result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
 
-    bool result;
+    bool Result;
 };
 
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
@@ -1792,18 +1792,18 @@ public:
 
     void* GetObject() const { return object; }
 
-    uint32_t flags;    // src: reasoned (the object pointer is at +0x10)
-    void* bonus;
+    uint32_t Flags;    // src: reasoned (the object pointer is at +0x10)
+    void* Bonus;
     void* object;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -1867,9 +1867,9 @@ struct Value {
     int64_t base;
 };
 
-struct Request {
-    VM* object;
-    void* target;
+struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
+    VM* Vm;
+    void* r;
     double amount;
 };
 
@@ -1882,16 +1882,16 @@ extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_7)(int64_t base, v
 void Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_7(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
 {
     int64_t base = obj->base;
-    Request args;
+    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
 
     args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.object = vm;
-    args.target = result;
+    args.Vm = vm;
+    args.r = result;
     if (argc > 0) {
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
     }
     if (vm->HandleException == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_7(Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_7_at_8 + base, args.target, args.amount);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_7(Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_7_at_8 + base, args.r, args.amount);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_7
@@ -1921,27 +1921,27 @@ struct VU {
 struct Value {
     unsigned int Flags;
     unsigned int field_04;
-    long long field_08;
+    long long Bonus;
     VU value;
 };
 
-struct Lookup {
-    VM* context;
-    Value* record;
-    unsigned int code;
+struct Scaleform_GFx_AS3_UnboxArgV0_long {
+    VM* Vm;
+    Value* Result;
+    unsigned int r;
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
 void Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_12(void* unused, VM* vm, Source* obj, Value* record)
 {
-    Lookup args;
-    args.context = vm;
-    args.record = record;
-    args.code = 0;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_GlowFilter_12(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_GlowFilter_12_at_8) + obj->offset, &args.code);
-    if (args.context->HandleException == 0) {
-        Value* target = args.record;
-        unsigned int code = args.code;
+    Scaleform_GFx_AS3_UnboxArgV0_long args;
+    args.Vm = vm;
+    args.Result = record;
+    args.r = 0;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_GlowFilter_12(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_GlowFilter_12_at_8) + obj->offset, &args.r);
+    if (args.Vm->HandleException == 0) {
+        Value* target = args.Result;
+        unsigned int code = args.r;
         unsigned int flags = target->Flags;
         target->Flags = (flags & 0xffffffe2) | 2;
         VU result;
@@ -1963,18 +1963,18 @@ union ScaleformValueData
     };
 };
 
-struct ScaleformValue
+struct Scaleform_GFx_AS3_Value
 {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     ScaleformValueData data;
 
     void SetNumber(double value)
     {
         ScaleformValueData temp;
         temp.number = value;
-        flags = (flags & ~0x1bu) | 4;
+        Flags = (Flags & ~0x1bu) | 4;
         data = temp;
     }
 };
@@ -1987,22 +1987,22 @@ double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
 {
-    ScaleformVMState* vm;
-    ScaleformValue* result;
+    ScaleformVMState* Vm;
+    Scaleform_GFx_AS3_Value* Result;
     double value;
 };
 
 // src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* obj, ScaleformValue* result)
+void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
 {
     ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
     ScaleformNumberResult args;
-    args.vm = vm;
-    args.result = result;
+    args.Vm = vm;
+    args.Result = result;
     args.value = Scaleform_GFx_NumberUtil_NaN(context);
     (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_20)(&args.value);
-    if (!args.vm->exceptionRaised)
-        args.result->SetNumber(args.value);
+    if (!args.Vm->exceptionRaised)
+        args.Result->SetNumber(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_20
 
@@ -2018,18 +2018,18 @@ union ScaleformValueData
     };
 };
 
-struct ScaleformValue
+struct Scaleform_GFx_AS3_Value
 {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     ScaleformValueData data;
 
     void SetNumber(double value)
     {
         ScaleformValueData temp;
         temp.number = value;
-        flags = (flags & ~0x1bu) | 4;
+        Flags = (Flags & ~0x1bu) | 4;
         data = temp;
     }
 };
@@ -2042,22 +2042,22 @@ double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
 {
-    ScaleformVMState* vm;
-    ScaleformValue* result;
+    ScaleformVMState* Vm;
+    Scaleform_GFx_AS3_Value* Result;
     double value;
 };
 
 // src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* obj, ScaleformValue* result)
+void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
 {
     ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
     ScaleformNumberResult args;
-    args.vm = vm;
-    args.result = result;
+    args.Vm = vm;
+    args.Result = result;
     args.value = Scaleform_GFx_NumberUtil_NaN(context);
     (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_BevelFilter_8)(&args.value);
-    if (!args.vm->exceptionRaised)
-        args.result->SetNumber(args.value);
+    if (!args.Vm->exceptionRaised)
+        args.Result->SetNumber(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_8
 
@@ -2070,9 +2070,9 @@ namespace AS3 {
 // The result of a value conversion.  src: modding community (Buffout 4 PDB)
 class CheckResult {
 public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
+    CheckResult(bool ok) : Result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
 
-    bool result;
+    bool Result;
 };
 
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
@@ -2083,18 +2083,18 @@ public:
 
     void* GetObject() const { return object; }
 
-    uint32_t flags;    // src: reasoned (the object pointer is at +0x10)
-    void* bonus;
+    uint32_t Flags;    // src: reasoned (the object pointer is at +0x10)
+    void* Bonus;
     void* object;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -2151,7 +2151,7 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DropShadowFilter_21 {
 struct VM
 {
     uint8_t unk00[0xA8];
-    bool    readOnly; // 0xA8
+    bool    HandleException; // 0xA8
 };
 
 struct Holder
@@ -2169,10 +2169,10 @@ struct Value
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_21)(void* member, void* context, double value);
 extern int32_t Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_21_at_8;
 
-struct Assignment
+struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double
 {
-    VM* target;
-    void*             context;
+    VM* Vm;
+    void*             r;
     double            value;
 };
 
@@ -2188,17 +2188,17 @@ void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc1_Func_DropShadowFilter_21(VM* vm, Ho
                                       Value* argv)
 {
     uint8_t* object = obj->object;
-    Assignment args;
+    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
     args.value = Scaleform_GFx_NumberUtil_NaN(vm, obj, result);
-    args.target = vm;
-    args.context = result;
+    args.Vm = vm;
+    args.r = result;
     if (argc > 0)
     {
         argv->Scaleform_GFx_AS3_Value_Convert2Number(&argc, &args.value);
     }
-    if (!vm->readOnly)
+    if (!vm->HandleException)
     {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_21(object + Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_21_at_8, args.context, args.value);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_21(object + Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_21_at_8, args.r, args.value);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DropShadowFilter_21
@@ -2323,9 +2323,9 @@ struct Value {
     int64_t base;
 };
 
-struct Request {
-    VM* object;
-    void* target;
+struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
+    VM* Vm;
+    void* r;
     double amount;
 };
 
@@ -2338,16 +2338,16 @@ extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_9)(int64_t base, v
 void Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_9(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
 {
     int64_t base = obj->base;
-    Request args;
+    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
 
     args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.object = vm;
-    args.target = result;
+    args.Vm = vm;
+    args.r = result;
     if (argc > 0) {
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
     }
     if (vm->HandleException == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_9(Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_9_at_8 + base, args.target, args.amount);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_9(Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_9_at_8 + base, args.r, args.amount);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_9
@@ -2364,18 +2364,18 @@ union ScaleformValueData
     };
 };
 
-struct ScaleformValue
+struct Scaleform_GFx_AS3_Value
 {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     ScaleformValueData data;
 
     void SetNumber(double value)
     {
         ScaleformValueData temp;
         temp.number = value;
-        flags = (flags & ~0x1bu) | 4;
+        Flags = (Flags & ~0x1bu) | 4;
         data = temp;
     }
 };
@@ -2388,34 +2388,34 @@ double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
 {
-    ScaleformVMState* vm;
-    ScaleformValue* result;
+    ScaleformVMState* Vm;
+    Scaleform_GFx_AS3_Value* Result;
     double value;
 };
 
 // src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* obj, ScaleformValue* result)
+void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
 {
     ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
     ScaleformNumberResult args;
-    args.vm = vm;
-    args.result = result;
+    args.Vm = vm;
+    args.Result = result;
     args.value = Scaleform_GFx_NumberUtil_NaN(context);
     (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_GlowFilter_14)(&args.value);
-    if (!args.vm->exceptionRaised)
-        args.result->SetNumber(args.value);
+    if (!args.Vm->exceptionRaised)
+        args.Result->SetNumber(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_14
 
 // @f4 0x1423d89d0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_BitmapFilter {
-struct RefObject
+struct Scaleform_GFx_AS3_Object
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t refCount;  // 20
+    uint32_t RefCount;  // 20
 };
 
 struct Value
@@ -2451,18 +2451,18 @@ struct VM
     bool unkA8;
 };
 
-typedef void (*LookupFn)(char* base, RefObject** out);
+typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
 
 extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_BitmapFilter;
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_BitmapFilter_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, RefObject* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* obj);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
 
-static inline void ReleaseRef(RefObject* obj)
+static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
 {
-    if (obj && !((uintptr_t)obj & 1) && (obj->refCount & 0x3FFFFF)) {
-        obj->refCount--;
+    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
+        obj->RefCount--;
         Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
     }
 }
@@ -2473,7 +2473,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_22(void* unused, VM* ctx
     {
         VM* ctx;
         void* target;
-        RefObject* obj;
+        Scaleform_GFx_AS3_Object* obj;
     } l;
     l.ctx = ctx;
     l.target = target;
@@ -2481,10 +2481,10 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_22(void* unused, VM* ctx
     Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_BitmapFilter(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_BitmapFilter_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
-        RefObject* arg = l.obj;
+        Scaleform_GFx_AS3_Object* arg = l.obj;
         if (arg) {
-            arg->refCount++;
-            arg->refCount &= 0x8FBFFFFF;
+            arg->RefCount++;
+            arg->RefCount &= 0x8FBFFFFF;
         }
         Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
         ReleaseRef(arg);
@@ -2603,7 +2603,7 @@ extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_BevelFilter_10)(long long, uns
 
 struct VM {
     unsigned char field_00[0xa8];
-    unsigned char disabled;
+    unsigned char HandleException;
 };
 
 struct Source {
@@ -2619,31 +2619,31 @@ struct VU {
 };
 
 struct Value {
-    unsigned int flags;
+    unsigned int Flags;
     unsigned int field_04;
-    long long field_08;
+    long long Bonus;
     VU value;
 };
 
-struct Lookup {
-    VM* context;
-    Value* record;
-    unsigned int code;
+struct Scaleform_GFx_AS3_UnboxArgV0_unsigned_long {
+    VM* Vm;
+    Value* Result;
+    unsigned int r;
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
 void Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_10(void* unused, VM* vm, Source* obj, Value* record)
 {
-    Lookup args;
-    args.context = vm;
-    args.record = record;
-    args.code = 0;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_BevelFilter_10(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_BevelFilter_10_at_8) + obj->offset, &args.code);
-    if (args.context->disabled == 0) {
-        Value* target = args.record;
-        unsigned int code = args.code;
-        unsigned int flags = target->flags;
-        target->flags = (flags & 0xffffffe3) | 3;
+    Scaleform_GFx_AS3_UnboxArgV0_unsigned_long args;
+    args.Vm = vm;
+    args.Result = record;
+    args.r = 0;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_BevelFilter_10(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_BevelFilter_10_at_8) + obj->offset, &args.r);
+    if (args.Vm->HandleException == 0) {
+        Value* target = args.Result;
+        unsigned int code = args.r;
+        unsigned int flags = target->Flags;
+        target->Flags = (flags & 0xffffffe3) | 3;
         VU result;
         result.VS__1_VInt = code;
         target->value = result;
@@ -2655,7 +2655,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_10(void* unused, VM* vm, Sour
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_GlowFilter_15 {
 struct VM {
     char pad[0xa8];
-    uint8_t disabled;
+    uint8_t HandleException;
 };
 
 struct Value {
@@ -2663,9 +2663,9 @@ struct Value {
     int64_t base;
 };
 
-struct Request {
-    VM* object;
-    void* target;
+struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
+    VM* Vm;
+    void* r;
     double amount;
 };
 
@@ -2678,16 +2678,16 @@ extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_15)(int64_t base, v
 void Scaleform_GFx_AS3_ThunkFunc1_Func_GlowFilter_15(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
 {
     int64_t base = obj->base;
-    Request args;
+    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
 
     args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.object = vm;
-    args.target = result;
+    args.Vm = vm;
+    args.r = result;
     if (argc > 0) {
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
     }
-    if (vm->disabled == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_15(Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_15_at_8 + base, args.target, args.amount);
+    if (vm->HandleException == 0) {
+        Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_15(Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_15_at_8 + base, args.r, args.amount);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_GlowFilter_15
@@ -2804,9 +2804,9 @@ namespace AS3 {
 // The result of a value conversion.  src: modding community (Buffout 4 PDB)
 class CheckResult {
 public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
+    CheckResult(bool ok) : Result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
 
-    bool result;
+    bool Result;
 };
 
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
@@ -2817,18 +2817,18 @@ public:
 
     void* GetObject() const { return object; }
 
-    uint32_t flags;    // src: reasoned (the object pointer is at +0x10)
-    void* bonus;
+    uint32_t Flags;    // src: reasoned (the object pointer is at +0x10)
+    void* Bonus;
     void* object;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -2882,13 +2882,13 @@ void ThunkFunc1<Instances::fl_filters::BevelFilter, 11, Value, unsigned long>::F
 
 // @f4 0x1423d8db0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_BitmapFilter {
-struct RefObject
+struct Scaleform_GFx_AS3_Object
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t refCount;  // 20
+    uint32_t RefCount;  // 20
 };
 
 struct Value
@@ -2924,18 +2924,18 @@ struct VM
     bool unkA8;
 };
 
-typedef void (*LookupFn)(char* base, RefObject** out);
+typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
 
 extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_GlowFilter_BitmapFilter;
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_GlowFilter_BitmapFilter_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, RefObject* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* obj);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
 
-static inline void ReleaseRef(RefObject* obj)
+static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
 {
-    if (obj && !((uintptr_t)obj & 1) && (obj->refCount & 0x3FFFFF)) {
-        obj->refCount--;
+    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
+        obj->RefCount--;
         Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
     }
 }
@@ -2946,7 +2946,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_16(void* unused, VM* ctx, Valu
     {
         VM* ctx;
         void* target;
-        RefObject* obj;
+        Scaleform_GFx_AS3_Object* obj;
     } l;
     l.ctx = ctx;
     l.target = target;
@@ -2954,10 +2954,10 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_16(void* unused, VM* ctx, Valu
     Scaleform_GFx_AS3_ThunkFunc0_Method_GlowFilter_BitmapFilter(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_GlowFilter_BitmapFilter_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
-        RefObject* arg = l.obj;
+        Scaleform_GFx_AS3_Object* arg = l.obj;
         if (arg) {
-            arg->refCount++;
-            arg->refCount &= 0x8FBFFFFF;
+            arg->RefCount++;
+            arg->RefCount &= 0x8FBFFFFF;
         }
         Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
         ReleaseRef(arg);
@@ -3114,7 +3114,7 @@ struct Value {
 
 struct VM {
     char pad[0xa8];
-    bool locked;
+    bool HandleException;
 };
 
 struct Unknown;
@@ -3128,7 +3128,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_13(void* unused, VM* vm, Valu
     bool flag = false;
     if (argc > 0)
         flag = Scaleform_GFx_AS3_Value_Convert2Boolean(argv);
-    if (!vm->locked)
+    if (!vm->HandleException)
         Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_13(data + Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_13_at_8, result, flag);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_13
@@ -3140,7 +3140,7 @@ extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_BevelFilter_14)(long long, uns
 
 struct VM {
     unsigned char field_00[0xa8];
-    unsigned char disabled;
+    unsigned char HandleException;
 };
 
 struct Source {
@@ -3156,31 +3156,31 @@ struct VU {
 };
 
 struct Value {
-    unsigned int flags;
+    unsigned int Flags;
     unsigned int field_04;
-    long long field_08;
+    long long Bonus;
     VU value;
 };
 
-struct Lookup {
-    VM* context;
-    Value* record;
-    unsigned int code;
+struct Scaleform_GFx_AS3_UnboxArgV0_long {
+    VM* Vm;
+    Value* Result;
+    unsigned int r;
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
 void Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_14(void* unused, VM* vm, Source* obj, Value* record)
 {
-    Lookup args;
-    args.context = vm;
-    args.record = record;
-    args.code = 0;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_BevelFilter_14(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_BevelFilter_14_at_8) + obj->offset, &args.code);
-    if (args.context->disabled == 0) {
-        Value* target = args.record;
-        unsigned int code = args.code;
-        unsigned int flags = target->flags;
-        target->flags = (flags & 0xffffffe2) | 2;
+    Scaleform_GFx_AS3_UnboxArgV0_long args;
+    args.Vm = vm;
+    args.Result = record;
+    args.r = 0;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_BevelFilter_14(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_BevelFilter_14_at_8) + obj->offset, &args.r);
+    if (args.Vm->HandleException == 0) {
+        Value* target = args.Result;
+        unsigned int code = args.r;
+        unsigned int flags = target->Flags;
+        target->Flags = (flags & 0xffffffe2) | 2;
         VU result;
         result.VS__1_VInt = code;
         target->value = result;
@@ -3197,9 +3197,9 @@ namespace AS3 {
 // The result of a value conversion.  src: modding community (Buffout 4 PDB)
 class CheckResult {
 public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
+    CheckResult(bool ok) : Result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
 
-    bool result;
+    bool Result;
 };
 
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
@@ -3210,18 +3210,18 @@ public:
 
     void* GetObject() const { return object; }
 
-    uint32_t flags;    // src: reasoned (the object pointer is at +0x10)
-    void* bonus;
+    uint32_t Flags;    // src: reasoned (the object pointer is at +0x10)
+    void* Bonus;
     void* object;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -3285,18 +3285,18 @@ union ScaleformValueData
     };
 };
 
-struct ScaleformValue
+struct Scaleform_GFx_AS3_Value
 {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     ScaleformValueData data;
 
     void SetNumber(double value)
     {
         ScaleformValueData temp;
         temp.number = value;
-        flags = (flags & ~0x1bu) | 4;
+        Flags = (Flags & ~0x1bu) | 4;
         data = temp;
     }
 };
@@ -3309,22 +3309,22 @@ double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
 {
-    ScaleformVMState* vm;
-    ScaleformValue* result;
+    ScaleformVMState* Vm;
+    Scaleform_GFx_AS3_Value* Result;
     double value;
 };
 
 // src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* obj, ScaleformValue* result)
+void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
 {
     ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
     ScaleformNumberResult args;
-    args.vm = vm;
-    args.result = result;
+    args.Vm = vm;
+    args.Result = result;
     args.value = Scaleform_GFx_NumberUtil_NaN(context);
     (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_BevelFilter_16)(&args.value);
-    if (!args.vm->exceptionRaised)
-        args.result->SetNumber(args.value);
+    if (!args.Vm->exceptionRaised)
+        args.Result->SetNumber(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_16
 
@@ -3340,9 +3340,9 @@ struct Value {
     int64_t base;
 };
 
-struct Request {
-    VM* object;
-    void* target;
+struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
+    VM* Vm;
+    void* r;
     double amount;
 };
 
@@ -3355,16 +3355,16 @@ extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_17)(int64_t base, 
 void Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_17(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
 {
     int64_t base = obj->base;
-    Request args;
+    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
 
     args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.object = vm;
-    args.target = result;
+    args.Vm = vm;
+    args.r = result;
     if (argc > 0) {
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
     }
     if (vm->HandleException == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_17(Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_17_at_8 + base, args.target, args.amount);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_17(Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_17_at_8 + base, args.r, args.amount);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_17
@@ -3381,18 +3381,18 @@ union ScaleformValueData
     };
 };
 
-struct ScaleformValue
+struct Scaleform_GFx_AS3_Value
 {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     ScaleformValueData data;
 
     void SetNumber(double value)
     {
         ScaleformValueData temp;
         temp.number = value;
-        flags = (flags & ~0x1bu) | 4;
+        Flags = (Flags & ~0x1bu) | 4;
         data = temp;
     }
 };
@@ -3405,22 +3405,22 @@ double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
 {
-    ScaleformVMState* vm;
-    ScaleformValue* result;
+    ScaleformVMState* Vm;
+    Scaleform_GFx_AS3_Value* Result;
     double value;
 };
 
 // src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* obj, ScaleformValue* result)
+void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
 {
     ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
     ScaleformNumberResult args;
-    args.vm = vm;
-    args.result = result;
+    args.Vm = vm;
+    args.Result = result;
     args.value = Scaleform_GFx_NumberUtil_NaN(context);
     (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_filters_DisplacementMapFilter_0)(&args.value);
-    if (!args.vm->exceptionRaised)
-        args.result->SetNumber(args.value);
+    if (!args.Vm->exceptionRaised)
+        args.Result->SetNumber(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_filters_DisplacementMapFilter_0
 
@@ -3447,31 +3447,31 @@ struct VU {
 };
 
 struct Value {
-    unsigned int flags;
+    unsigned int Flags;
     unsigned int field_04;
-    long long field_08;
+    long long Bonus;
     VU value;
 };
 
-struct Lookup {
-    VM* context;
-    Value* record;
-    unsigned int code;
+struct Scaleform_GFx_AS3_UnboxArgV0_unsigned_long {
+    VM* Vm;
+    Value* Result;
+    unsigned int r;
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
 void Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_18(void* unused, VM* vm, Source* obj, Value* record)
 {
-    Lookup args;
-    args.context = vm;
-    args.record = record;
-    args.code = 0;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_BevelFilter_18(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_BevelFilter_18_at_8) + obj->offset, &args.code);
-    if (args.context->HandleException == 0) {
-        Value* target = args.record;
-        unsigned int code = args.code;
-        unsigned int flags = target->flags;
-        target->flags = (flags & 0xffffffe3) | 3;
+    Scaleform_GFx_AS3_UnboxArgV0_unsigned_long args;
+    args.Vm = vm;
+    args.Result = record;
+    args.r = 0;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_BevelFilter_18(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_BevelFilter_18_at_8) + obj->offset, &args.r);
+    if (args.Vm->HandleException == 0) {
+        Value* target = args.Result;
+        unsigned int code = args.r;
+        unsigned int flags = target->Flags;
+        target->Flags = (flags & 0xffffffe3) | 3;
         VU result;
         result.VS__1_VInt = code;
         target->value = result;
@@ -3483,7 +3483,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_18(void* unused, VM* vm, Sour
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_filters_DisplacementMapFilter {
 struct VM {
     char pad[0xa8];
-    uint8_t disabled;
+    uint8_t HandleException;
 };
 
 struct Value {
@@ -3491,9 +3491,9 @@ struct Value {
     int64_t base;
 };
 
-struct Request {
-    VM* object;
-    void* target;
+struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
+    VM* Vm;
+    void* r;
     double amount;
 };
 
@@ -3506,16 +3506,16 @@ extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_DisplacementMapFilt
 void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_filters_DisplacementMapFilter(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
 {
     int64_t base = obj->base;
-    Request args;
+    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
 
     args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.object = vm;
-    args.target = result;
+    args.Vm = vm;
+    args.r = result;
     if (argc > 0) {
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
     }
-    if (vm->disabled == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_DisplacementMapFilter(Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_DisplacementMapFilter_at_8 + base, args.target, args.amount);
+    if (vm->HandleException == 0) {
+        Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_DisplacementMapFilter(Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_DisplacementMapFilter_at_8 + base, args.r, args.amount);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_filters_DisplacementMapFilter
@@ -3530,14 +3530,14 @@ struct Value {
     CheckResult Scaleform_GFx_AS3_Value_Convert2UInt32(uint32_t& number) const;
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t Bonus;
     BevelFilter* object;
     uint64_t unk18;
 };
 
 // The script machine; only its error flag is used here.
 struct VM {
-    bool IsException() const { return exception; }
+    bool IsException() const { return HandleException; }
 
     uint64_t unk00;
     uint64_t unk08;
@@ -3560,7 +3560,7 @@ struct VM {
     uint64_t ScopeStack_Data_Size;
     uint64_t ScopeStack_Data_Policy_Capacity;
     uint64_t ScopeStack_Data_pHeap;
-    bool exception;
+    bool HandleException;
 };
 
 
@@ -3628,31 +3628,31 @@ struct VU {
 };
 
 struct Value {
-    unsigned int flags;
+    unsigned int Flags;
     unsigned int field_04;
-    long long field_08;
+    long long Bonus;
     VU value;
 };
 
-struct Lookup {
-    VM* context;
-    Value* record;
-    unsigned int code;
+struct Scaleform_GFx_AS3_UnboxArgV0_unsigned_long {
+    VM* Vm;
+    Value* Result;
+    unsigned int r;
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
 void Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_2(void* unused, VM* vm, Source* obj, Value* record)
 {
-    Lookup args;
-    args.context = vm;
-    args.record = record;
-    args.code = 0;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_filters_DisplacementMapFilter_ulong(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_fl_filters_DisplacementMapFilter_ulong_at_8) + obj->offset, &args.code);
-    if (args.context->HandleException == 0) {
-        Value* target = args.record;
-        unsigned int code = args.code;
-        unsigned int flags = target->flags;
-        target->flags = (flags & 0xffffffe3) | 3;
+    Scaleform_GFx_AS3_UnboxArgV0_unsigned_long args;
+    args.Vm = vm;
+    args.Result = record;
+    args.r = 0;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_filters_DisplacementMapFilter_ulong(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_fl_filters_DisplacementMapFilter_ulong_at_8) + obj->offset, &args.r);
+    if (args.Vm->HandleException == 0) {
+        Value* target = args.Result;
+        unsigned int code = args.r;
+        unsigned int flags = target->Flags;
+        target->Flags = (flags & 0xffffffe3) | 3;
         VU result;
         result.VS__1_VInt = code;
         target->value = result;
@@ -3672,18 +3672,18 @@ union ScaleformValueData
     };
 };
 
-struct ScaleformValue
+struct Scaleform_GFx_AS3_Value
 {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     ScaleformValueData data;
 
     void SetNumber(double value)
     {
         ScaleformValueData temp;
         temp.number = value;
-        flags = (flags & ~0x1bu) | 4;
+        Flags = (Flags & ~0x1bu) | 4;
         data = temp;
     }
 };
@@ -3696,22 +3696,22 @@ double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
 {
-    ScaleformVMState* vm;
-    ScaleformValue* result;
+    ScaleformVMState* Vm;
+    Scaleform_GFx_AS3_Value* Result;
     double value;
 };
 
 // src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* obj, ScaleformValue* result)
+void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
 {
     ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
     ScaleformNumberResult args;
-    args.vm = vm;
-    args.result = result;
+    args.Vm = vm;
+    args.Result = result;
     args.value = Scaleform_GFx_NumberUtil_NaN(context);
     (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_BevelFilter_20)(&args.value);
-    if (!args.vm->exceptionRaised)
-        args.result->SetNumber(args.value);
+    if (!args.Vm->exceptionRaised)
+        args.Result->SetNumber(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_20
 
@@ -3724,9 +3724,9 @@ namespace AS3 {
 // The result of a value conversion.  src: modding community (Buffout 4 PDB)
 class CheckResult {
 public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
+    CheckResult(bool ok) : Result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
 
-    bool result;
+    bool Result;
 };
 
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
@@ -3737,18 +3737,18 @@ public:
 
     void* GetObject() const { return object; }
 
-    uint32_t flags;    // src: reasoned (the object pointer is at +0x10)
-    void* bonus;
+    uint32_t Flags;    // src: reasoned (the object pointer is at +0x10)
+    void* Bonus;
     void* object;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -3808,7 +3808,7 @@ struct Event;
 struct VM
 {
     std::aligned_storage<0xa8, 8>::type movieState;
-    bool blockCallbacks;
+    bool HandleException;
 };
 
 struct CallbackTarget
@@ -3818,22 +3818,22 @@ struct CallbackTarget
     Listener* listener;
 };
 
-class ConversionResult
+class Scaleform_GFx_AS3_CheckResult
 {
-    bool succeeded;
+    bool Result;
 
 public:
-    ConversionResult(bool success) : succeeded(success) {}
+    Scaleform_GFx_AS3_CheckResult(bool success) : Result(success) {}
 };
 
 struct Value
 {
-    ConversionResult Scaleform_GFx_AS3_Value_Convert2Number(double* number) const;
+    Scaleform_GFx_AS3_CheckResult Scaleform_GFx_AS3_Value_Convert2Number(double* number) const;
 };
 
 struct CallbackArguments
 {
-    VM* context;
+    VM* Vm;
     Event* event;
     double number;
 };
@@ -3850,7 +3850,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_21(void* handler, VM* vm, con
     if (argc > 0)
         argv[0].Scaleform_GFx_AS3_Value_Convert2Number(&args.number);
 
-    if (!vm->blockCallbacks)
+    if (!vm->HandleException)
         (listener->*Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_21)(args.event, args.number);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_21
@@ -3981,31 +3981,31 @@ struct VU {
 };
 
 struct Value {
-    unsigned int flags;
+    unsigned int Flags;
     unsigned int field_04;
-    long long field_08;
+    long long Bonus;
     VU value;
 };
 
-struct Lookup {
-    VM* context;
-    Value* record;
-    unsigned int code;
+struct Scaleform_GFx_AS3_UnboxArgV0_unsigned_long {
+    VM* Vm;
+    Value* Result;
+    unsigned int r;
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
 void Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_4(void* unused, VM* vm, Source* obj, Value* record)
 {
-    Lookup args;
-    args.context = vm;
-    args.record = record;
-    args.code = 0;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_4(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_4_at_8) + obj->offset, &args.code);
-    if (args.context->HandleException == 0) {
-        Value* target = args.record;
-        unsigned int code = args.code;
-        unsigned int flags = target->flags;
-        target->flags = (flags & 0xffffffe3) | 3;
+    Scaleform_GFx_AS3_UnboxArgV0_unsigned_long args;
+    args.Vm = vm;
+    args.Result = record;
+    args.r = 0;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_4(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_4_at_8) + obj->offset, &args.r);
+    if (args.Vm->HandleException == 0) {
+        Value* target = args.Result;
+        unsigned int code = args.r;
+        unsigned int flags = target->Flags;
+        target->Flags = (flags & 0xffffffe3) | 3;
         VU result;
         result.VS__1_VInt = code;
         target->value = result;
@@ -4126,10 +4126,10 @@ void Scaleform_GFx_ASStringNode_ReleaseNode(void* object);
 
 struct ASStringNode {
     uint8_t pad0[0x18];
-    int32_t refCount;
+    int32_t RefCount;
 
     void Release() {
-        if (--refCount == 0)
+        if (--RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(this);
     }
 };
@@ -4141,33 +4141,33 @@ struct ASStringManager {
 
 struct StringManager {
     uint8_t pad0[0x208];
-    ASStringManager* attachment;
+    ASStringManager* pStringManager;
 };
 
 struct VM {
     uint8_t pad0[0x10];
-    StringManager* node;
+    StringManager* StringManagerRef;
     uint8_t pad1[0x90];
-    bool visible;
+    bool HandleException;
 };
 
-struct Frame {
-    VM* object;
-    void* target;
-    ASStringNode* ref;
+struct Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString {
+    VM* Vm;
+    void* Result;
+    ASStringNode* r;
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_22(void* owner, VM* vm, AnimationContext* obj, void* result) {
     char* anchor = obj->anchor;
-    Frame args;
-    args.object = vm;
-    args.target = result;
-    args.ref = &args.object->node->attachment->object;
-    ++args.ref->refCount;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_BevelFilter_22(anchor + Scaleform_GFx_AS3_ThunkFunc0_Method_BevelFilter_22_at_8, &args.ref);
-    if (!args.object->visible)
-        Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(args.target, &args.ref);
-    args.ref->Release();
+    Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString args;
+    args.Vm = vm;
+    args.Result = result;
+    args.r = &args.Vm->StringManagerRef->pStringManager->object;
+    ++args.r->RefCount;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_BevelFilter_22(anchor + Scaleform_GFx_AS3_ThunkFunc0_Method_BevelFilter_22_at_8, &args.r);
+    if (!args.Vm->HandleException)
+        Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(args.Result, &args.r);
+    args.r->Release();
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_22
 
@@ -4176,7 +4176,7 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_5 {
 
 struct ConvertResult
 {
-    bool ok;
+    bool Result;
     ConvertResult() {}
 };
 
@@ -4197,7 +4197,7 @@ extern HandlerMethod Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_5
 struct Owner
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t Bonus;
     DisplacementMapFilter* handler;
 };
 
@@ -4205,31 +4205,31 @@ struct VM
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t StringManagerRef;
+    uint64_t GC;
+    uint64_t UI;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t MHeap;
+    uint64_t XMLSupport_;
+    uint64_t OpStack_pCurrent;
+    uint64_t OpStack_pStack;
+    uint64_t OpStack_pCurrentPage;
+    uint64_t OpStack_pReserved;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t RegisterFile_pRF;
     uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
+    uint64_t RegisterFile_pCurrentPage;
+    uint64_t RegisterFile_pReserved;
+    uint64_t ScopeStack_Data_Data;
+    uint64_t ScopeStack_Data_Size;
+    uint64_t ScopeStack_Data_Policy;
+    uint64_t ScopeStack_Data_pHeap;
     bool HandleException;
 };
 
 struct CallArgs
 {
-    VM* caller;
+    VM* Vm;
     void* data;
     uint32_t value;
 };
@@ -4256,7 +4256,7 @@ extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_6)(long 
 
 struct VM {
     unsigned char field_00[0xa8];
-    unsigned char disabled;
+    unsigned char HandleException;
 };
 
 struct Source {
@@ -4274,27 +4274,27 @@ struct VU {
 struct Value {
     unsigned int Flags;
     unsigned int field_04;
-    long long field_08;
+    long long Bonus;
     VU value;
 };
 
-struct Lookup {
-    VM* context;
-    Value* record;
-    unsigned int code;
+struct Scaleform_GFx_AS3_UnboxArgV0_unsigned_long {
+    VM* Vm;
+    Value* Result;
+    unsigned int r;
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
 void Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_6(void* unused, VM* vm, Source* obj, Value* record)
 {
-    Lookup args;
-    args.context = vm;
-    args.record = record;
-    args.code = 0;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_6(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_6_at_8) + obj->offset, &args.code);
-    if (args.context->disabled == 0) {
-        Value* target = args.record;
-        unsigned int code = args.code;
+    Scaleform_GFx_AS3_UnboxArgV0_unsigned_long args;
+    args.Vm = vm;
+    args.Result = record;
+    args.r = 0;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_6(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_6_at_8) + obj->offset, &args.r);
+    if (args.Vm->HandleException == 0) {
+        Value* target = args.Result;
+        unsigned int code = args.r;
         unsigned int flags = target->Flags;
         target->Flags = (flags & 0xffffffe3) | 3;
         VU result;
@@ -4419,18 +4419,18 @@ union ScaleformValueData
     };
 };
 
-struct ScaleformValue
+struct Scaleform_GFx_AS3_Value
 {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     ScaleformValueData data;
 
     void SetNumber(double value)
     {
         ScaleformValueData temp;
         temp.number = value;
-        flags = (flags & ~0x1bu) | 4;
+        Flags = (Flags & ~0x1bu) | 4;
         data = temp;
     }
 };
@@ -4443,34 +4443,34 @@ double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
 {
-    ScaleformVMState* vm;
-    ScaleformValue* result;
+    ScaleformVMState* Vm;
+    Scaleform_GFx_AS3_Value* Result;
     double value;
 };
 
 // src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* obj, ScaleformValue* result)
+void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
 {
     ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
     ScaleformNumberResult args;
-    args.vm = vm;
-    args.result = result;
+    args.Vm = vm;
+    args.Result = result;
     args.value = Scaleform_GFx_NumberUtil_NaN(context);
     (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_filters_BlurFilter_0)(&args.value);
-    if (!args.vm->exceptionRaised)
-        args.result->SetNumber(args.value);
+    if (!args.Vm->exceptionRaised)
+        args.Result->SetNumber(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_filters_BlurFilter_0
 
 // @f4 0x1423d9bb0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_24_BitmapFilter {
-struct RefObject
+struct Scaleform_GFx_AS3_Object
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t refCount;  // 20
+    uint32_t RefCount;  // 20
 };
 
 struct Value
@@ -4506,18 +4506,18 @@ struct VM
     bool unkA8;
 };
 
-typedef void (*LookupFn)(char* base, RefObject** out);
+typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
 
 extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_24_BitmapFilter;
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_24_BitmapFilter_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, RefObject* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* obj);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
 
-static inline void ReleaseRef(RefObject* obj)
+static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
 {
-    if (obj && !((uintptr_t)obj & 1) && (obj->refCount & 0x3FFFFF)) {
-        obj->refCount--;
+    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
+        obj->RefCount--;
         Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
     }
 }
@@ -4528,7 +4528,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_24(void* unused, VM* ctx, Val
     {
         VM* ctx;
         void* target;
-        RefObject* obj;
+        Scaleform_GFx_AS3_Object* obj;
     } l;
     l.ctx = ctx;
     l.target = target;
@@ -4536,10 +4536,10 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_24(void* unused, VM* ctx, Val
     Scaleform_GFx_AS3_ThunkFunc0_Method_24_BitmapFilter(holder->value_VNumber + Scaleform_GFx_AS3_ThunkFunc0_Method_24_BitmapFilter_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
-        RefObject* arg = l.obj;
+        Scaleform_GFx_AS3_Object* arg = l.obj;
         if (arg) {
-            arg->refCount++;
-            arg->refCount &= 0x8FBFFFFF;
+            arg->RefCount++;
+            arg->RefCount &= 0x8FBFFFFF;
         }
         Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
         ReleaseRef(arg);
@@ -4553,7 +4553,7 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_7 {
 
 struct ConvertResult
 {
-    bool ok;
+    bool Result;
     ConvertResult() {}
 };
 
@@ -4574,7 +4574,7 @@ extern HandlerMethod Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_7
 struct Owner
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t Bonus;
     DisplacementMapFilter* handler;
 };
 
@@ -4582,31 +4582,31 @@ struct VM
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t StringManagerRef;
+    uint64_t GC;
+    uint64_t UI;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t MHeap;
+    uint64_t XMLSupport_;
+    uint64_t OpStack_pCurrent;
+    uint64_t OpStack_pStack;
+    uint64_t OpStack_pCurrentPage;
+    uint64_t OpStack_pReserved;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t RegisterFile_pRF;
     uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
+    uint64_t RegisterFile_pCurrentPage;
+    uint64_t RegisterFile_pReserved;
+    uint64_t ScopeStack_Data_Data;
+    uint64_t ScopeStack_Data_Size;
+    uint64_t ScopeStack_Data_Policy;
+    uint64_t ScopeStack_Data_pHeap;
     bool HandleException;
 };
 
 struct CallArgs
 {
-    VM* caller;
+    VM* Vm;
     void* data;
     uint32_t value;
 };
@@ -4629,7 +4629,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_7_ulong(void* self,
 // @f4 0x1423d9cd0  Scaleform/gfx/as3/obj/filters/as3_obj_filters_gradientglowfilter.cpp:103
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientGlowFilter_MakeClassTraits {
 struct MovieHeap;
-struct MovieLoadContext;
+struct Scaleform_GFx_AS3_VM;
 struct ObjectDefinition;
 struct MovieChild
 {
@@ -4653,31 +4653,31 @@ struct MovieHeap
     }
 };
 
-struct MovieLoadContext
+struct Scaleform_GFx_AS3_VM
 {
     void* loadStates[6];
-    MovieHeap* heap;
+    MovieHeap* MHeap;
 };
 
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientGlowFilter_vftable[];
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_filters_BitmapFilter_vftable[];
 extern const ObjectDefinition Scaleform_GFx_AS3_fl_filters_GradientGlowFilterCI;
 
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(MovieRoot*, MovieLoadContext*, const ObjectDefinition*);
-void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(MovieChild*, MovieLoadContext*, const ObjectDefinition*);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(MovieRoot*, Scaleform_GFx_AS3_VM*, const ObjectDefinition*);
+void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(MovieChild*, Scaleform_GFx_AS3_VM*, const ObjectDefinition*);
 void Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(MovieRoot*, MovieChild*);
 void Scaleform_GFx_AS3_Class_ctor(MovieWrapper*, MovieRoot*);
 
-struct VM
+struct Scaleform_Pickable_Scaleform_GFx_AS3_ClassTraits_Traits
 {
-    MovieRoot* root;
+    MovieRoot* pV;
 
-    VM* Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientGlowFilter_MakeClassTraits(MovieLoadContext* context);
+    Scaleform_Pickable_Scaleform_GFx_AS3_ClassTraits_Traits* Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientGlowFilter_MakeClassTraits(Scaleform_GFx_AS3_VM* context);
 };
 
-VM* VM::Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientGlowFilter_MakeClassTraits(MovieLoadContext* vm)
+Scaleform_Pickable_Scaleform_GFx_AS3_ClassTraits_Traits* Scaleform_Pickable_Scaleform_GFx_AS3_ClassTraits_Traits::Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientGlowFilter_MakeClassTraits(Scaleform_GFx_AS3_VM* vm)
 {
-    MovieHeap* heap = vm->heap;
+    MovieHeap* heap = vm->MHeap;
     MovieRoot* newRoot = static_cast<MovieRoot*>(heap->Allocate(0xd0));
     if (newRoot)
     {
@@ -4687,7 +4687,7 @@ VM* VM::Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientGlowFilter_MakeClassTra
     else
         newRoot = nullptr;
     const HeapDispatch* dispatch = heap->dispatch;
-    root = newRoot;
+    pV = newRoot;
     MovieChild* child = static_cast<MovieChild*>(dispatch->allocate(heap, 0xf0, nullptr));
     if (child)
     {
@@ -4696,11 +4696,11 @@ VM* VM::Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientGlowFilter_MakeClassTra
     }
     else
         child = nullptr;
-    Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(root, child);
+    Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(pV, child);
 
     MovieWrapper* wrapper = static_cast<MovieWrapper*>(heap->Allocate(0x50));
     if (wrapper)
-        Scaleform_GFx_AS3_Class_ctor(wrapper, root);
+        Scaleform_GFx_AS3_Class_ctor(wrapper, pV);
     return this;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientGlowFilter_MakeClassTraits
@@ -4709,7 +4709,7 @@ VM* VM::Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientGlowFilter_MakeClassTra
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_filters_BlurFilter {
 struct VM {
     char pad[0xa8];
-    uint8_t disabled;
+    uint8_t HandleException;
 };
 
 struct Value {
@@ -4717,9 +4717,9 @@ struct Value {
     int64_t value_VNumber;
 };
 
-struct Request {
-    VM* object;
-    void* target;
+struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
+    VM* Vm;
+    void* r;
     double amount;
 };
 
@@ -4732,29 +4732,29 @@ extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_BlurFilter)(int64_t
 void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_filters_BlurFilter(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
 {
     int64_t base = obj->value_VNumber;
-    Request args;
+    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
 
     args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.object = vm;
-    args.target = result;
+    args.Vm = vm;
+    args.r = result;
     if (argc > 0) {
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
     }
-    if (vm->disabled == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_BlurFilter(Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_BlurFilter_at_8 + base, args.target, args.amount);
+    if (vm->HandleException == 0) {
+        Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_BlurFilter(Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_BlurFilter_at_8 + base, args.r, args.amount);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_filters_BlurFilter
 
 // @f4 0x1423d9e40  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_BitmapData {
-struct RefObject
+struct Scaleform_GFx_AS3_Object
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t refCount;  // 20
+    uint32_t RefCount;  // 20
 };
 
 struct Value
@@ -4790,18 +4790,18 @@ struct VM
     bool HandleException;
 };
 
-typedef void (*LookupFn)(char* base, RefObject** out);
+typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
 
 extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_BitmapData;
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_BitmapData_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, RefObject* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* obj);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
 
-static inline void ReleaseRef(RefObject* obj)
+static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
 {
-    if (obj && !((uintptr_t)obj & 1) && (obj->refCount & 0x3FFFFF)) {
-        obj->refCount--;
+    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
+        obj->RefCount--;
         Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
     }
 }
@@ -4812,7 +4812,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_BitmapData(void* un
     {
         VM* ctx;
         void* target;
-        RefObject* obj;
+        Scaleform_GFx_AS3_Object* obj;
     } l;
     l.ctx = ctx;
     l.target = target;
@@ -4820,10 +4820,10 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_BitmapData(void* un
     Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_BitmapData(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_BitmapData_at_8, &l.obj);
     if (!l.ctx->HandleException) {
         void* t = l.target;
-        RefObject* arg = l.obj;
+        Scaleform_GFx_AS3_Object* arg = l.obj;
         if (arg) {
-            arg->refCount++;
-            arg->refCount &= 0x8FBFFFFF;
+            arg->RefCount++;
+            arg->RefCount &= 0x8FBFFFFF;
         }
         Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
         ReleaseRef(arg);
@@ -4844,18 +4844,18 @@ union ScaleformValueData
     };
 };
 
-struct ScaleformValue
+struct Scaleform_GFx_AS3_Value
 {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     ScaleformValueData data;
 
     void SetNumber(double value)
     {
         ScaleformValueData temp;
         temp.number = value;
-        flags = (flags & ~0x1bu) | 4;
+        Flags = (Flags & ~0x1bu) | 4;
         data = temp;
     }
 };
@@ -4868,22 +4868,22 @@ double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
 {
-    ScaleformVMState* vm;
-    ScaleformValue* result;
+    ScaleformVMState* Vm;
+    Scaleform_GFx_AS3_Value* Result;
     double value;
 };
 
 // src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* obj, ScaleformValue* result)
+void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
 {
     ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
     ScaleformNumberResult args;
-    args.vm = vm;
-    args.result = result;
+    args.Vm = vm;
+    args.Result = result;
     args.value = Scaleform_GFx_NumberUtil_NaN(context);
     (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_filters_BlurFilter_2)(&args.value);
-    if (!args.vm->exceptionRaised)
-        args.result->SetNumber(args.value);
+    if (!args.Vm->exceptionRaised)
+        args.Result->SetNumber(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_filters_BlurFilter_2
 
@@ -4899,9 +4899,9 @@ struct Value {
     int64_t base;
 };
 
-struct Request {
-    VM* object;
-    void* target;
+struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
+    VM* Vm;
+    void* r;
     double amount;
 };
 
@@ -4914,29 +4914,29 @@ extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_BlurFilter_3)(int64_t base, vo
 void Scaleform_GFx_AS3_ThunkFunc1_Func_BlurFilter_3(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
 {
     int64_t base = obj->base;
-    Request args;
+    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
 
     args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.object = vm;
-    args.target = result;
+    args.Vm = vm;
+    args.r = result;
     if (argc > 0) {
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
     }
     if (vm->HandleException == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_BlurFilter_3(Scaleform_GFx_AS3_ThunkFunc1_Method_BlurFilter_3_at_8 + base, args.target, args.amount);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_BlurFilter_3(Scaleform_GFx_AS3_ThunkFunc1_Method_BlurFilter_3_at_8 + base, args.r, args.amount);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_BlurFilter_3
 
 // @f4 0x1423da0a0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_Point {
-struct RefObject
+struct Scaleform_GFx_AS3_Object
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t refCount;  // 20
+    uint32_t RefCount;  // 20
 };
 
 struct Value
@@ -4972,18 +4972,18 @@ struct VM
     bool unkA8;
 };
 
-typedef void (*LookupFn)(char* base, RefObject** out);
+typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
 
 extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_Point;
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_Point_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, RefObject* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* obj);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
 
-static inline void ReleaseRef(RefObject* obj)
+static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
 {
-    if (obj && !((uintptr_t)obj & 1) && (obj->refCount & 0x3FFFFF)) {
-        obj->refCount--;
+    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
+        obj->RefCount--;
         Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
     }
 }
@@ -4994,7 +4994,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_Point(void* unused,
     {
         VM* ctx;
         void* target;
-        RefObject* obj;
+        Scaleform_GFx_AS3_Object* obj;
     } l;
     l.ctx = ctx;
     l.target = target;
@@ -5002,10 +5002,10 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_Point(void* unused,
     Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_Point(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_Point_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
-        RefObject* arg = l.obj;
+        Scaleform_GFx_AS3_Object* arg = l.obj;
         if (arg) {
-            arg->refCount++;
-            arg->refCount &= 0x8FBFFFFF;
+            arg->RefCount++;
+            arg->RefCount &= 0x8FBFFFFF;
         }
         Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
         ReleaseRef(arg);
@@ -5140,31 +5140,31 @@ struct VU {
 };
 
 struct Value {
-    unsigned int flags;
+    unsigned int Flags;
     unsigned int field_04;
-    long long field_08;
+    long long Bonus;
     VU value;
 };
 
-struct Lookup {
-    VM* context;
-    Value* record;
-    unsigned int code;
+struct Scaleform_GFx_AS3_UnboxArgV0_long {
+    VM* Vm;
+    Value* Result;
+    unsigned int r;
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
 void Scaleform_GFx_AS3_ThunkFunc0_Func_BlurFilter_4(void* unused, VM* vm, Source* obj, Value* record)
 {
-    Lookup args;
-    args.context = vm;
-    args.record = record;
-    args.code = 0;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_BlurFilter_4(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_BlurFilter_4_at_8) + obj->offset, &args.code);
-    if (args.context->HandleException == 0) {
-        Value* target = args.record;
-        unsigned int code = args.code;
-        unsigned int flags = target->flags;
-        target->flags = (flags & 0xffffffe2) | 2;
+    Scaleform_GFx_AS3_UnboxArgV0_long args;
+    args.Vm = vm;
+    args.Result = record;
+    args.r = 0;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_BlurFilter_4(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_BlurFilter_4_at_8) + obj->offset, &args.r);
+    if (args.Vm->HandleException == 0) {
+        Value* target = args.Result;
+        unsigned int code = args.r;
+        unsigned int flags = target->Flags;
+        target->Flags = (flags & 0xffffffe2) | 2;
         VU result;
         result.VS__1_VInt = code;
         target->value = result;
@@ -5184,18 +5184,18 @@ union ScaleformValueData
     };
 };
 
-struct ScaleformValue
+struct Scaleform_GFx_AS3_Value
 {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     ScaleformValueData data;
 
     void SetNumber(double value)
     {
         ScaleformValueData temp;
         temp.number = value;
-        flags = (flags & ~0x1bu) | 4;
+        Flags = (Flags & ~0x1bu) | 4;
         data = temp;
     }
 };
@@ -5208,22 +5208,22 @@ double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
 {
-    ScaleformVMState* vm;
-    ScaleformValue* result;
+    ScaleformVMState* Vm;
+    Scaleform_GFx_AS3_Value* Result;
     double value;
 };
 
 // src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* obj, ScaleformValue* result)
+void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
 {
     ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
     ScaleformNumberResult args;
-    args.vm = vm;
-    args.result = result;
+    args.Vm = vm;
+    args.Result = result;
     args.value = Scaleform_GFx_NumberUtil_NaN(context);
     (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_filters_DropShadowFilter_0)(&args.value);
-    if (!args.vm->exceptionRaised)
-        args.result->SetNumber(args.value);
+    if (!args.Vm->exceptionRaised)
+        args.Result->SetNumber(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_filters_DropShadowFilter_0
 
@@ -5236,9 +5236,9 @@ namespace AS3 {
 // The result of a value conversion.  src: modding community (Buffout 4 PDB)
 class CheckResult {
 public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
+    CheckResult(bool ok) : Result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
 
-    bool result;
+    bool Result;
 };
 
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
@@ -5249,18 +5249,18 @@ public:
 
     void* GetObject() const { return object; }
 
-    uint32_t flags;    // src: reasoned (the object pointer is at +0x10)
-    void* bonus;
+    uint32_t Flags;    // src: reasoned (the object pointer is at +0x10)
+    void* Bonus;
     void* object;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -5322,10 +5322,10 @@ void Scaleform_GFx_ASStringNode_ReleaseNode(void* object);
 
 struct ASStringNode {
     uint8_t pad0[0x18];
-    int32_t refCount;
+    int32_t RefCount;
 
     void Release() {
-        if (--refCount == 0)
+        if (--RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(this);
     }
 };
@@ -5337,45 +5337,45 @@ struct ASStringManager {
 
 struct StringManager {
     uint8_t pad0[0x208];
-    ASStringManager* attachment;
+    ASStringManager* pStringManager;
 };
 
 struct VM {
     uint8_t pad0[0x10];
-    StringManager* node;
+    StringManager* StringManagerRef;
     uint8_t pad1[0x90];
-    bool visible;
+    bool HandleException;
 };
 
-struct Frame {
-    VM* object;
-    void* target;
-    ASStringNode* ref;
+struct Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString {
+    VM* Vm;
+    void* Result;
+    ASStringNode* r;
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_12(void* owner, VM* vm, AnimationContext* obj, void* result) {
     char* anchor = obj->anchor;
-    Frame args;
-    args.object = vm;
-    args.target = result;
-    args.ref = &args.object->node->attachment->object;
-    ++args.ref->refCount;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_12(anchor + Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_12_at_8, &args.ref);
-    if (!args.object->visible)
-        Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(args.target, &args.ref);
-    args.ref->Release();
+    Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString args;
+    args.Vm = vm;
+    args.Result = result;
+    args.r = &args.Vm->StringManagerRef->pStringManager->object;
+    ++args.r->RefCount;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_12(anchor + Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_12_at_8, &args.r);
+    if (!args.Vm->HandleException)
+        Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(args.Result, &args.r);
+    args.r->Release();
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_12
 
 // @f4 0x1423da4a0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_BlurFilter_BitmapFilter {
-struct RefObject
+struct Scaleform_GFx_AS3_Object
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t refCount;  // 20
+    uint32_t RefCount;  // 20
 };
 
 struct Value
@@ -5411,18 +5411,18 @@ struct VM
     bool unkA8;
 };
 
-typedef void (*LookupFn)(char* base, RefObject** out);
+typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
 
 extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_BlurFilter_BitmapFilter;
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_BlurFilter_BitmapFilter_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, RefObject* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* obj);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
 
-static inline void ReleaseRef(RefObject* obj)
+static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
 {
-    if (obj && !((uintptr_t)obj & 1) && (obj->refCount & 0x3FFFFF)) {
-        obj->refCount--;
+    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
+        obj->RefCount--;
         Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
     }
 }
@@ -5433,7 +5433,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_BlurFilter_BitmapFilter(void* unused, VM*
     {
         VM* ctx;
         void* target;
-        RefObject* obj;
+        Scaleform_GFx_AS3_Object* obj;
     } l;
     l.ctx = ctx;
     l.target = target;
@@ -5441,10 +5441,10 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_BlurFilter_BitmapFilter(void* unused, VM*
     Scaleform_GFx_AS3_ThunkFunc0_Method_BlurFilter_BitmapFilter(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_BlurFilter_BitmapFilter_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
-        RefObject* arg = l.obj;
+        Scaleform_GFx_AS3_Object* arg = l.obj;
         if (arg) {
-            arg->refCount++;
-            arg->refCount &= 0x8FBFFFFF;
+            arg->RefCount++;
+            arg->RefCount &= 0x8FBFFFFF;
         }
         Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
         ReleaseRef(arg);
@@ -5457,7 +5457,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_BlurFilter_BitmapFilter(void* unused, VM*
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_filters_DropShadowFilter {
 struct VM {
     char pad[0xa8];
-    uint8_t disabled;
+    uint8_t HandleException;
 };
 
 struct Value {
@@ -5465,9 +5465,9 @@ struct Value {
     int64_t base;
 };
 
-struct Request {
-    VM* object;
-    void* target;
+struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
+    VM* Vm;
+    void* r;
     double amount;
 };
 
@@ -5480,16 +5480,16 @@ extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_DropShadowFilter)(i
 void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_filters_DropShadowFilter(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
 {
     int64_t base = obj->base;
-    Request args;
+    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
 
     args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.object = vm;
-    args.target = result;
+    args.Vm = vm;
+    args.r = result;
     if (argc > 0) {
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
     }
-    if (vm->disabled == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_DropShadowFilter(Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_DropShadowFilter_at_8 + base, args.target, args.amount);
+    if (vm->HandleException == 0) {
+        Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_DropShadowFilter(Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_DropShadowFilter_at_8 + base, args.r, args.amount);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_filters_DropShadowFilter
@@ -5506,18 +5506,18 @@ union ScaleformValueData
     };
 };
 
-struct ScaleformValue
+struct Scaleform_GFx_AS3_Value
 {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     ScaleformValueData data;
 
     void SetNumber(double value)
     {
         ScaleformValueData temp;
         temp.number = value;
-        flags = (flags & ~0x1bu) | 4;
+        Flags = (Flags & ~0x1bu) | 4;
         data = temp;
     }
 };
@@ -5530,22 +5530,22 @@ double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
 {
-    ScaleformVMState* vm;
-    ScaleformValue* result;
+    ScaleformVMState* Vm;
+    Scaleform_GFx_AS3_Value* Result;
     double value;
 };
 
 // src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* obj, ScaleformValue* result)
+void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
 {
     ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
     ScaleformNumberResult args;
-    args.vm = vm;
-    args.result = result;
+    args.Vm = vm;
+    args.Result = result;
     args.value = Scaleform_GFx_NumberUtil_NaN(context);
     (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_filters_DropShadowFilter_2)(&args.value);
-    if (!args.vm->exceptionRaised)
-        args.result->SetNumber(args.value);
+    if (!args.Vm->exceptionRaised)
+        args.Result->SetNumber(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_filters_DropShadowFilter_2
 
@@ -5561,18 +5561,18 @@ union ScaleformValueData
     };
 };
 
-struct ScaleformValue
+struct Scaleform_GFx_AS3_Value
 {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     ScaleformValueData data;
 
     void SetNumber(double value)
     {
         ScaleformValueData temp;
         temp.number = value;
-        flags = (flags & ~0x1bu) | 4;
+        Flags = (Flags & ~0x1bu) | 4;
         data = temp;
     }
 };
@@ -5585,22 +5585,22 @@ double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
 {
-    ScaleformVMState* vm;
-    ScaleformValue* result;
+    ScaleformVMState* Vm;
+    Scaleform_GFx_AS3_Value* Result;
     double value;
 };
 
 // src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* obj, ScaleformValue* result)
+void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
 {
     ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
     ScaleformNumberResult args;
-    args.vm = vm;
-    args.result = result;
+    args.Vm = vm;
+    args.Result = result;
     args.value = Scaleform_GFx_NumberUtil_NaN(context);
     (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_14)(&args.value);
-    if (!args.vm->exceptionRaised)
-        args.result->SetNumber(args.value);
+    if (!args.Vm->exceptionRaised)
+        args.Result->SetNumber(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_14
 
@@ -5719,9 +5719,9 @@ struct Value {
     int64_t value_VNumber;
 };
 
-struct Request {
-    VM* object;
-    void* target;
+struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
+    VM* Vm;
+    void* r;
     double amount;
 };
 
@@ -5734,16 +5734,16 @@ extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_3)(int64_t ba
 void Scaleform_GFx_AS3_ThunkFunc1_Func_DropShadowFilter_3(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
 {
     int64_t base = obj->value_VNumber;
-    Request args;
+    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
 
     args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.object = vm;
-    args.target = result;
+    args.Vm = vm;
+    args.r = result;
     if (argc > 0) {
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
     }
     if (vm->HandleException == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_3(Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_3_at_8 + base, args.target, args.amount);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_3(Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_3_at_8 + base, args.r, args.amount);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DropShadowFilter_3
@@ -5752,7 +5752,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_DropShadowFilter_3(void* first, VM* vm, V
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_15 {
 struct VM {
     char pad[0xa8];
-    uint8_t disabled;
+    uint8_t HandleException;
 };
 
 struct Value {
@@ -5760,9 +5760,9 @@ struct Value {
     int64_t base;
 };
 
-struct Request {
-    VM* object;
-    void* target;
+struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
+    VM* Vm;
+    void* r;
     double amount;
 };
 
@@ -5775,16 +5775,16 @@ extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_15)(int6
 void Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_15(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
 {
     int64_t base = obj->base;
-    Request args;
+    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
 
     args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.object = vm;
-    args.target = result;
+    args.Vm = vm;
+    args.r = result;
     if (argc > 0) {
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
     }
-    if (vm->disabled == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_15(Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_15_at_8 + base, args.target, args.amount);
+    if (vm->HandleException == 0) {
+        Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_15(Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_15_at_8 + base, args.r, args.amount);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_15
@@ -5904,18 +5904,18 @@ union ScaleformValueData
     };
 };
 
-struct ScaleformValue
+struct Scaleform_GFx_AS3_Value
 {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     ScaleformValueData data;
 
     void SetNumber(double value)
     {
         ScaleformValueData temp;
         temp.number = value;
-        flags = (flags & ~0x1bu) | 4;
+        Flags = (Flags & ~0x1bu) | 4;
         data = temp;
     }
 };
@@ -5928,22 +5928,22 @@ double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
 {
-    ScaleformVMState* vm;
-    ScaleformValue* result;
+    ScaleformVMState* Vm;
+    Scaleform_GFx_AS3_Value* Result;
     double value;
 };
 
 // src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* obj, ScaleformValue* result)
+void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
 {
     ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
     ScaleformNumberResult args;
-    args.vm = vm;
-    args.result = result;
+    args.Vm = vm;
+    args.Result = result;
     args.value = Scaleform_GFx_NumberUtil_NaN(context);
     (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_4)(&args.value);
-    if (!args.vm->exceptionRaised)
-        args.result->SetNumber(args.value);
+    if (!args.Vm->exceptionRaised)
+        args.Result->SetNumber(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_4
 
@@ -5954,7 +5954,7 @@ class __multiple_inheritance Listener;
 struct VM
 {
     void* movieState[21];
-    bool blockCallbacks;
+    bool HandleException;
 };
 
 struct CallbackTarget
@@ -5980,8 +5980,8 @@ union CallbackResult
 
 struct CallbackArguments
 {
-    VM* context;
-    CallbackResult result;
+    VM* Vm;
+    CallbackResult Result;
     double number;
 };
 
@@ -5993,18 +5993,18 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_16_double(void* handler, VM* vm, const Ca
 {
     Listener* listener = obj->listener;
     CallbackArguments args;
-    args.context = vm;
-    args.result.value = result;
+    args.Vm = vm;
+    args.Result.value = result;
     args.number = Scaleform_GFx_NumberUtil_NaN();
 
     (listener->*Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_16)(&args.number);
-    if (!args.context->blockCallbacks)
+    if (!args.Vm->HandleException)
     {
-        Value* value = args.result.value;
+        Value* value = args.Result.value;
         const uint32_t type = value->type;
         value->number = args.number;
         value->type = (type & ~0x1bu) | 4;
-        value->auxiliary = args.result.storage;
+        value->auxiliary = args.Result.storage;
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_16
@@ -6021,9 +6021,9 @@ struct Value {
     int64_t base;
 };
 
-struct Request {
-    VM* object;
-    void* target;
+struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
+    VM* Vm;
+    void* r;
     double amount;
 };
 
@@ -6036,16 +6036,16 @@ extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_5)(int64_t ba
 void Scaleform_GFx_AS3_ThunkFunc1_Func_DropShadowFilter_5(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
 {
     int64_t base = obj->base;
-    Request args;
+    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
 
     args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.object = vm;
-    args.target = result;
+    args.Vm = vm;
+    args.r = result;
     if (argc > 0) {
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
     }
     if (vm->HandleException == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_5(Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_5_at_8 + base, args.target, args.amount);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_5(Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_5_at_8 + base, args.r, args.amount);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DropShadowFilter_5
@@ -6063,22 +6063,22 @@ struct ScriptValue {
 
 // The object a script property belongs to.  While mirrorOnly is set the value
 // stays on the mirror side and the property handler is not called.
-struct PropertyOwner {
+struct Scaleform_GFx_AS3_VM {
     uint8_t unk00[0xa8];
-    uint8_t mirrorOnly;
+    uint8_t HandleException;
 };
 
 // The mirror object the installed handler forwards the property write to.
 struct PropertyMirror {
     void* unk00;
-    void* unk08;
+    void* Bonus;
     char* target;
 };
 
 // The property write handed to the handler.
-struct PropertyCall {
-    PropertyOwner* owner;
-    void* value;
+struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
+    Scaleform_GFx_AS3_VM* Vm;
+    void* r;
     double number;
 };
 
@@ -6094,19 +6094,19 @@ ScriptValue* Scaleform_GFx_AS3_Value_Convert2Number(ScriptValue* value, bool* re
 
 // Writes a script value as the Y scale of the property's mirror.
 // src: STRING "scaleY"
-void SetScaleY(void* self, PropertyOwner* vm, PropertyMirror* obj, void* result,
+void SetScaleY(void* self, Scaleform_GFx_AS3_VM* vm, PropertyMirror* obj, void* result,
                uint32_t argc, ScriptValue* argv)
 {
     char* target = obj->target;
-    PropertyCall args;
+    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
     args.number = Scaleform_GFx_NumberUtil_NaN();
-    args.owner = vm;
-    args.value = result;
+    args.Vm = vm;
+    args.r = result;
     if (argc > 0) {
         Scaleform_GFx_AS3_Value_Convert2Number(argv, reinterpret_cast<bool*>(&argc), &args.number);
     }
-    if (vm->mirrorOnly == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_17(target + Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_17_at_8, args.value, args.number);
+    if (vm->HandleException == 0) {
+        Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_17(target + Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_17_at_8, args.r, args.number);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_17
@@ -6123,18 +6123,18 @@ union ScaleformValueData
     };
 };
 
-struct ScaleformValue
+struct Scaleform_GFx_AS3_Value
 {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     ScaleformValueData data;
 
     void SetNumber(double value)
     {
         ScaleformValueData temp;
         temp.number = value;
-        flags = (flags & ~0x1bu) | 4;
+        Flags = (Flags & ~0x1bu) | 4;
         data = temp;
     }
 };
@@ -6147,34 +6147,34 @@ double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
 {
-    ScaleformVMState* vm;
-    ScaleformValue* result;
+    ScaleformVMState* Vm;
+    Scaleform_GFx_AS3_Value* Result;
     double value;
 };
 
 // src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* obj, ScaleformValue* result)
+void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
 {
     ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
     ScaleformNumberResult args;
-    args.vm = vm;
-    args.result = result;
+    args.Vm = vm;
+    args.Result = result;
     args.value = Scaleform_GFx_NumberUtil_NaN(context);
     (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_6)(&args.value);
-    if (!args.vm->exceptionRaised)
-        args.result->SetNumber(args.value);
+    if (!args.Vm->exceptionRaised)
+        args.Result->SetNumber(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_6
 
 // @f4 0x1423dad10  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_BitmapFilter {
-struct RefObject
+struct Scaleform_GFx_AS3_Object
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t refCount;  // 20
+    uint32_t RefCount;  // 20
 };
 
 struct Value
@@ -6210,18 +6210,18 @@ struct VM
     bool unkA8;
 };
 
-typedef void (*LookupFn)(char* base, RefObject** out);
+typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
 
 extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_BitmapFilter;
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_BitmapFilter_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, RefObject* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* obj);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
 
-static inline void ReleaseRef(RefObject* obj)
+static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
 {
-    if (obj && !((uintptr_t)obj & 1) && (obj->refCount & 0x3FFFFF)) {
-        obj->refCount--;
+    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
+        obj->RefCount--;
         Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
     }
 }
@@ -6232,7 +6232,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_BitmapFilter(void* 
     {
         VM* ctx;
         void* target;
-        RefObject* obj;
+        Scaleform_GFx_AS3_Object* obj;
     } l;
     l.ctx = ctx;
     l.target = target;
@@ -6240,10 +6240,10 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_BitmapFilter(void* 
     Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_BitmapFilter(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_BitmapFilter_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
-        RefObject* arg = l.obj;
+        Scaleform_GFx_AS3_Object* arg = l.obj;
         if (arg) {
-            arg->refCount++;
-            arg->refCount &= 0x8FBFFFFF;
+            arg->RefCount++;
+            arg->RefCount &= 0x8FBFFFFF;
         }
         Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
         ReleaseRef(arg);
@@ -6262,9 +6262,9 @@ struct VM {
 
 
 struct Value {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     DropShadowFilter* object;
 
     CheckResult Scaleform_GFx_AS3_Value_Convert2Number(double& number) const;
@@ -6328,18 +6328,18 @@ union ScaleformValueData
     };
 };
 
-struct ScaleformValue
+struct Scaleform_GFx_AS3_Value
 {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     ScaleformValueData data;
 
     void SetNumber(double value)
     {
         ScaleformValueData temp;
         temp.number = value;
-        flags = (flags & ~0x1bu) | 4;
+        Flags = (Flags & ~0x1bu) | 4;
         data = temp;
     }
 };
@@ -6352,22 +6352,22 @@ double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
 {
-    ScaleformVMState* vm;
-    ScaleformValue* result;
+    ScaleformVMState* Vm;
+    Scaleform_GFx_AS3_Value* Result;
     double value;
 };
 
 // src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* obj, ScaleformValue* result)
+void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
 {
     ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
     ScaleformNumberResult args;
-    args.vm = vm;
-    args.result = result;
+    args.Vm = vm;
+    args.Result = result;
     args.value = Scaleform_GFx_NumberUtil_NaN(context);
     (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_filters_GlowFilter_0)(&args.value);
-    if (!args.vm->exceptionRaised)
-        args.result->SetNumber(args.value);
+    if (!args.Vm->exceptionRaised)
+        args.Result->SetNumber(args.value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_filters_GlowFilter_0
 
@@ -6378,7 +6378,7 @@ extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_8)(long long,
 
 struct VM {
     unsigned char field_00[0xa8];
-    unsigned char disabled;
+    unsigned char HandleException;
 };
 
 struct Source {
@@ -6394,31 +6394,31 @@ struct VU {
 };
 
 struct Value {
-    unsigned int flags;
+    unsigned int Flags;
     unsigned int field_04;
-    long long field_08;
+    long long Bonus;
     VU value;
 };
 
-struct Lookup {
-    VM* context;
-    Value* record;
-    unsigned int code;
+struct Scaleform_GFx_AS3_UnboxArgV0_unsigned_long {
+    VM* Vm;
+    Value* Result;
+    unsigned int r;
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
 void Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_8(void* unused, VM* vm, Source* obj, Value* record)
 {
-    Lookup args;
-    args.context = vm;
-    args.record = record;
-    args.code = 0;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_8(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_8_at_8) + obj->offset, &args.code);
-    if (args.context->disabled == 0) {
-        Value* target = args.record;
-        unsigned int code = args.code;
-        unsigned int flags = target->flags;
-        target->flags = (flags & 0xffffffe3) | 3;
+    Scaleform_GFx_AS3_UnboxArgV0_unsigned_long args;
+    args.Vm = vm;
+    args.Result = record;
+    args.r = 0;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_8(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_8_at_8) + obj->offset, &args.r);
+    if (args.Vm->HandleException == 0) {
+        Value* target = args.Result;
+        unsigned int code = args.r;
+        unsigned int flags = target->Flags;
+        target->Flags = (flags & 0xffffffe3) | 3;
         VU result;
         result.code = code;
         target->value = result;
@@ -6430,7 +6430,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_8(void* unused, VM* vm, 
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_filters_GlowFilter {
 struct VM {
     char pad[0xa8];
-    uint8_t disabled;
+    uint8_t HandleException;
 };
 
 struct Value {
@@ -6438,9 +6438,9 @@ struct Value {
     int64_t base;
 };
 
-struct Request {
-    VM* object;
-    void* target;
+struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
+    VM* Vm;
+    void* r;
     double amount;
 };
 
@@ -6453,16 +6453,16 @@ extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_GlowFilter)(int64_t
 void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_filters_GlowFilter(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
 {
     int64_t base = obj->base;
-    Request args;
+    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
 
     args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.object = vm;
-    args.target = result;
+    args.Vm = vm;
+    args.r = result;
     if (argc > 0) {
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
     }
-    if (vm->disabled == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_GlowFilter(Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_GlowFilter_at_8 + base, args.target, args.amount);
+    if (vm->HandleException == 0) {
+        Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_GlowFilter(Scaleform_GFx_AS3_ThunkFunc1_Method_fl_filters_GlowFilter_at_8 + base, args.r, args.amount);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_filters_GlowFilter
@@ -6476,9 +6476,9 @@ namespace AS3 {
 // The result of a value conversion.  src: modding community (Buffout 4 PDB)
 class CheckResult {
 public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
+    CheckResult(bool ok) : Result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
 
-    bool result;
+    bool Result;
 };
 
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
@@ -6489,18 +6489,18 @@ public:
 
     void* GetObject() const { return object; }
 
-    uint32_t flags;    // src: reasoned (the object pointer is at +0x10)
-    void* bonus;
+    uint32_t Flags;    // src: reasoned (the object pointer is at +0x10)
+    void* Bonus;
     void* object;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -6637,20 +6637,20 @@ struct RefCounted {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t flags;
+    uint32_t RefCount;
 };
 
 extern "C" void Scaleform_GFx_AS3_ConvertUnsafe_fl_filters(void* to, RefCounted** from)
 {
     RefCounted* obj = *from;
     if (obj != nullptr) {
-        obj->flags = (obj->flags + 1) & 0x8fbfffff;
+        obj->RefCount = (obj->RefCount + 1) & 0x8fbfffff;
     }
     Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, obj);
     if (obj != nullptr && (reinterpret_cast<uintptr_t>(obj) & 1) == 0) {
-        uint32_t flags = obj->flags;
+        uint32_t flags = obj->RefCount;
         if ((flags & 0x3fffff) != 0) {
-            obj->flags = flags - 1;
+            obj->RefCount = flags - 1;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
         }
     }
@@ -7515,7 +7515,7 @@ namespace Scaleform
 
                     public:
                         void* pTraits;
-                        void* pDynAttrsTable;
+                        void* DynAttrs;
                         void* pUserDataHolder;
                     };
                 }
@@ -7736,7 +7736,7 @@ namespace fl_filters {
 class DisplacementMapFilter : public fl::Object {
 public:
     char   pad[0x40 - 0x08];
-    void*  m_pFilter;   // +0x40
+    void*  FilterData;   // +0x40
     void*  MapBitmap;   // +0x48
 
     // ??0DisplacementMapFilter@fl_filters@Instances@AS3@GFx@Scaleform@@IEAA@AEAVTraits@InstanceTraits@345@@Z
@@ -7792,7 +7792,7 @@ namespace fl_filters {
 DisplacementMapFilter::DisplacementMapFilter(InstanceTraits::Traits& t)
     : fl::Object(t)
 {
-    m_pFilter = 0;
+    FilterData = 0;
     *(void**)this = Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_vftable;
     void** pMap = &MapBitmap;
     *pMap = 0;
@@ -7812,9 +7812,9 @@ DisplacementMapFilter::DisplacementMapFilter(InstanceTraits::Traits& t)
             Scaleform::Render::DisplacementMapFilter::DM_WRAP, 0.0f, 0.0f, col);
     }
 
-    void* old = m_pFilter;
+    void* old = FilterData;
     if (old) Scaleform_RefCountImpl_Release(old);
-    m_pFilter = newFilter;
+    FilterData = newFilter;
 }
 
 }
@@ -8243,7 +8243,7 @@ namespace Scaleform
 
                     public:
                         void* pTraits;
-                        void* pDynAttrsTable;
+                        void* DynAttrs;
                         void* pUserDataHolder;
                     };
                 }
@@ -8355,20 +8355,20 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_fl_filters {
 struct VM
 {
     char field_00[0xa8];
-    uint8_t skip;
+    uint8_t HandleException;
 };
 
 struct BitmapFilter
 {
     char field_00[0x20];
-    uint32_t refs;
+    uint32_t RefCount;
 };
 
-struct Holder
+struct Scaleform_GFx_AS3_UnboxArgV0
 {
-    VM* context;
-    void* target;
-    BitmapFilter* object;
+    VM* Vm;
+    void* Result;
+    BitmapFilter* r;
 };
 
 extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, BitmapFilter* object);
@@ -8382,35 +8382,35 @@ inline bool IsTagged(BitmapFilter* object)
 inline void Release(BitmapFilter* object)
 {
     if (object && !IsTagged(object)) {
-        uint32_t refs = object->refs;
+        uint32_t refs = object->RefCount;
         if ((refs & 0x3fffff) != 0) {
-            object->refs = refs - 1;
+            object->RefCount = refs - 1;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(object);
         }
     }
 }
 
 // Passes the held object to a handler, then releases the holder's reference.
-void Scaleform_GFx_AS3_UnboxArgV0_dtor_fl_filters(Holder* holder)
+void Scaleform_GFx_AS3_UnboxArgV0_dtor_fl_filters(Scaleform_GFx_AS3_UnboxArgV0* holder)
 {
-    if (!holder->context->skip) {
-        void* target = holder->target;
-        BitmapFilter* object = holder->object;
+    if (!holder->Vm->HandleException) {
+        void* target = holder->Result;
+        BitmapFilter* object = holder->r;
         if (object) {
-            object->refs = (object->refs + 1) & 0x8fbfffff;
+            object->RefCount = (object->RefCount + 1) & 0x8fbfffff;
         }
         Scaleform_GFx_AS3_Value_AssignUnsafe_Object(target, object);
         Release(object);
     }
-    BitmapFilter* held = holder->object;
+    BitmapFilter* held = holder->r;
     if (held) {
         if (IsTagged(held)) {
-            holder->object = reinterpret_cast<BitmapFilter*>(reinterpret_cast<uintptr_t>(held) - 1);
+            holder->r = reinterpret_cast<BitmapFilter*>(reinterpret_cast<uintptr_t>(held) - 1);
             return;
         }
-        uint32_t refs = held->refs;
+        uint32_t refs = held->RefCount;
         if ((refs & 0x3fffff) != 0) {
-            held->refs = refs - 1;
+            held->RefCount = refs - 1;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(held);
         }
     }
@@ -8422,27 +8422,27 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_BevelFilter_dtor {
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* o);
 
-struct RefObj {
+struct Scaleform_GFx_AS3_RefCountBaseGC_328 {
     uint64_t unk00[4];
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct BevelFilter {
     uint64_t unk00[25];
-    uintptr_t unkC8;
+    uintptr_t ITraits;
 };
 
 void Scaleform_GFx_AS3_ClassTraits_fl_filters_BevelFilter_dtor(BevelFilter* self) {
-    uintptr_t ptr = self->unkC8;
+    uintptr_t ptr = self->ITraits;
     if (ptr) {
         if (ptr & 1) {
-            self->unkC8 = ptr - 1;
+            self->ITraits = ptr - 1;
             Scaleform_GFx_AS3_Traits_dtor(self);
             return;
         }
-        RefObj* o = (RefObj*)ptr;
-        if ((o->refCount & 0x3fffff) != 0) {
-            o->refCount--;
+        Scaleform_GFx_AS3_RefCountBaseGC_328* o = (Scaleform_GFx_AS3_RefCountBaseGC_328*)ptr;
+        if ((o->RefCount & 0x3fffff) != 0) {
+            o->RefCount--;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(o);
         }
     }
@@ -8471,27 +8471,27 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilter_dtor {
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* o);
 
-struct RefObj {
+struct Scaleform_GFx_AS3_RefCountBaseGC_328 {
     uint64_t unk00[4];
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct BitmapFilter {
     uint64_t unk00[25];
-    uintptr_t unkC8;
+    uintptr_t ITraits;
 };
 
 void Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilter_dtor(BitmapFilter* self) {
-    uintptr_t ptr = self->unkC8;
+    uintptr_t ptr = self->ITraits;
     if (ptr) {
         if (ptr & 1) {
-            self->unkC8 = ptr - 1;
+            self->ITraits = ptr - 1;
             Scaleform_GFx_AS3_Traits_dtor(self);
             return;
         }
-        RefObj* o = (RefObj*)ptr;
-        if ((o->refCount & 0x3fffff) != 0) {
-            o->refCount--;
+        Scaleform_GFx_AS3_RefCountBaseGC_328* o = (Scaleform_GFx_AS3_RefCountBaseGC_328*)ptr;
+        if ((o->RefCount & 0x3fffff) != 0) {
+            o->RefCount--;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(o);
         }
     }
@@ -8520,27 +8520,27 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilterQuality_dtor {
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* o);
 
-struct RefObj {
+struct Scaleform_GFx_AS3_RefCountBaseGC_328 {
     uint64_t unk00[4];
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct BitmapFilterQuality {
     uint64_t unk00[25];
-    uintptr_t unkC8;
+    uintptr_t ITraits;
 };
 
 void Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilterQuality_dtor(BitmapFilterQuality* self) {
-    uintptr_t ptr = self->unkC8;
+    uintptr_t ptr = self->ITraits;
     if (ptr) {
         if (ptr & 1) {
-            self->unkC8 = ptr - 1;
+            self->ITraits = ptr - 1;
             Scaleform_GFx_AS3_Traits_dtor(self);
             return;
         }
-        RefObj* o = (RefObj*)ptr;
-        if ((o->refCount & 0x3fffff) != 0) {
-            o->refCount--;
+        Scaleform_GFx_AS3_RefCountBaseGC_328* o = (Scaleform_GFx_AS3_RefCountBaseGC_328*)ptr;
+        if ((o->RefCount & 0x3fffff) != 0) {
+            o->RefCount--;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(o);
         }
     }
@@ -8593,33 +8593,33 @@ struct ScriptInstance {
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t FirstOwnSlotNum;
+    uint64_t Parent;
+    uint64_t VArray_Data_Data;
+    uint64_t VArray_Data_Size;
+    uint64_t VArray_Data_Policy;
+    uint64_t Set;
+    uint64_t FirstOwnSlotInd;
+    uint64_t FixedValueSlotNumber;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t Flags;
     uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pVM;
+    uint64_t pConstructor;
+    uint64_t pParent;
+    uint64_t pVTable_pObject;
     uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    CollectedPointer reference;
+    uint64_t InitScope_Data_Data;
+    uint64_t InitScope_Data_Size;
+    uint64_t InitScope_Data_Policy;
+    uint64_t InitScope_Data_pHeap;
+    CollectedPointer ITraits;
 };
 
 // Tears the instance down: drops its reference at 0xC8, then runs the base class's teardown.
 void ScriptInstance::Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilterType_dtor()
 {
-    reference.Release();
+    ITraits.Release();
     Scaleform_GFx_AS3_Traits_dtor();
 }
 
@@ -8628,27 +8628,27 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_BlurFilter_dtor {
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* o);
 
-struct RefObj {
+struct Scaleform_GFx_AS3_RefCountBaseGC_328 {
     uint64_t unk00[4];
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct BlurFilter {
     uint64_t unk00[25];
-    uintptr_t unkC8;
+    uintptr_t ITraits;
 };
 
 void Scaleform_GFx_AS3_ClassTraits_fl_filters_BlurFilter_dtor(BlurFilter* self) {
-    uintptr_t ptr = self->unkC8;
+    uintptr_t ptr = self->ITraits;
     if (ptr) {
         if (ptr & 1) {
-            self->unkC8 = ptr - 1;
+            self->ITraits = ptr - 1;
             Scaleform_GFx_AS3_Traits_dtor(self);
             return;
         }
-        RefObj* o = (RefObj*)ptr;
-        if ((o->refCount & 0x3fffff) != 0) {
-            o->refCount--;
+        Scaleform_GFx_AS3_RefCountBaseGC_328* o = (Scaleform_GFx_AS3_RefCountBaseGC_328*)ptr;
+        if ((o->RefCount & 0x3fffff) != 0) {
+            o->RefCount--;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(o);
         }
     }
@@ -8677,27 +8677,27 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_ColorMatrixFilter_dtor {
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* o);
 
-struct RefObj {
+struct Scaleform_GFx_AS3_RefCountBaseGC_328 {
     uint64_t unk00[4];
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct ColorMatrixFilter {
     uint64_t unk00[25];
-    uintptr_t unkC8;
+    uintptr_t ITraits;
 };
 
 void Scaleform_GFx_AS3_ClassTraits_fl_filters_ColorMatrixFilter_dtor(ColorMatrixFilter* self) {
-    uintptr_t ptr = self->unkC8;
+    uintptr_t ptr = self->ITraits;
     if (ptr) {
         if (ptr & 1) {
-            self->unkC8 = ptr - 1;
+            self->ITraits = ptr - 1;
             Scaleform_GFx_AS3_Traits_dtor(self);
             return;
         }
-        RefObj* o = (RefObj*)ptr;
-        if ((o->refCount & 0x3fffff) != 0) {
-            o->refCount--;
+        Scaleform_GFx_AS3_RefCountBaseGC_328* o = (Scaleform_GFx_AS3_RefCountBaseGC_328*)ptr;
+        if ((o->RefCount & 0x3fffff) != 0) {
+            o->RefCount--;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(o);
         }
     }
@@ -8726,27 +8726,27 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_ConvolutionFilter_dtor {
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* o);
 
-struct RefObj {
+struct Scaleform_GFx_AS3_RefCountBaseGC_328 {
     uint64_t unk00[4];
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct ConvolutionFilter {
     uint64_t unk00[25];
-    uintptr_t unkC8;
+    uintptr_t ITraits;
 };
 
 void Scaleform_GFx_AS3_ClassTraits_fl_filters_ConvolutionFilter_dtor(ConvolutionFilter* self) {
-    uintptr_t ptr = self->unkC8;
+    uintptr_t ptr = self->ITraits;
     if (ptr) {
         if (ptr & 1) {
-            self->unkC8 = ptr - 1;
+            self->ITraits = ptr - 1;
             Scaleform_GFx_AS3_Traits_dtor(self);
             return;
         }
-        RefObj* o = (RefObj*)ptr;
-        if ((o->refCount & 0x3fffff) != 0) {
-            o->refCount--;
+        Scaleform_GFx_AS3_RefCountBaseGC_328* o = (Scaleform_GFx_AS3_RefCountBaseGC_328*)ptr;
+        if ((o->RefCount & 0x3fffff) != 0) {
+            o->RefCount--;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(o);
         }
     }
@@ -8759,27 +8759,27 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_DisplacementMapFilter_dtor
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* o);
 
-struct RefObj {
+struct Scaleform_GFx_AS3_RefCountBaseGC_328 {
     uint64_t unk00[4];
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct DisplacementMapFilter {
     uint64_t unk00[25];
-    uintptr_t unkC8;
+    uintptr_t ITraits;
 };
 
 void Scaleform_GFx_AS3_ClassTraits_fl_filters_DisplacementMapFilter_dtor(DisplacementMapFilter* self) {
-    uintptr_t ptr = self->unkC8;
+    uintptr_t ptr = self->ITraits;
     if (ptr) {
         if (ptr & 1) {
-            self->unkC8 = ptr - 1;
+            self->ITraits = ptr - 1;
             Scaleform_GFx_AS3_Traits_dtor(self);
             return;
         }
-        RefObj* o = (RefObj*)ptr;
-        if ((o->refCount & 0x3fffff) != 0) {
-            o->refCount--;
+        Scaleform_GFx_AS3_RefCountBaseGC_328* o = (Scaleform_GFx_AS3_RefCountBaseGC_328*)ptr;
+        if ((o->RefCount & 0x3fffff) != 0) {
+            o->RefCount--;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(o);
         }
     }
@@ -8795,16 +8795,16 @@ extern "C" void Scaleform_GFx_AS3_Instance_dtor(void* self);
 
 struct DisplacementMapFilter {
     uint8_t unk00[0x40];
-    void* ptr40;
-    void* ptr48;
+    void* FilterData;
+    void* MapBitmap;
 };
 
 extern "C" void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_dtor(DisplacementMapFilter* self)
 {
-    void* p = self->ptr48;
+    void* p = self->MapBitmap;
     if (p != nullptr) {
         if (reinterpret_cast<uintptr_t>(p) & 1) {
-            self->ptr48 = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(p) - 1);
+            self->MapBitmap = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(p) - 1);
         } else {
             uint32_t v = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x20);
             if ((v & 0x3FFFFF) != 0) {
@@ -8814,8 +8814,8 @@ extern "C" void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_dto
             }
         }
     }
-    if (self->ptr40 != nullptr) {
-        Scaleform_RefCountImpl_Release(self->ptr40);
+    if (self->FilterData != nullptr) {
+        Scaleform_RefCountImpl_Release(self->FilterData);
     }
     Scaleform_GFx_AS3_Instance_dtor(self);
 }
@@ -8867,27 +8867,27 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_DropShadowFilter_dtor {
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* o);
 
-struct RefObj {
+struct Scaleform_GFx_AS3_RefCountBaseGC_328 {
     uint64_t unk00[4];
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct DropShadowFilter {
     uint64_t unk00[25];
-    uintptr_t unkC8;
+    uintptr_t ITraits;
 };
 
 void Scaleform_GFx_AS3_ClassTraits_fl_filters_DropShadowFilter_dtor(DropShadowFilter* self) {
-    uintptr_t ptr = self->unkC8;
+    uintptr_t ptr = self->ITraits;
     if (ptr) {
         if (ptr & 1) {
-            self->unkC8 = ptr - 1;
+            self->ITraits = ptr - 1;
             Scaleform_GFx_AS3_Traits_dtor(self);
             return;
         }
-        RefObj* o = (RefObj*)ptr;
-        if ((o->refCount & 0x3fffff) != 0) {
-            o->refCount--;
+        Scaleform_GFx_AS3_RefCountBaseGC_328* o = (Scaleform_GFx_AS3_RefCountBaseGC_328*)ptr;
+        if ((o->RefCount & 0x3fffff) != 0) {
+            o->RefCount--;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(o);
         }
     }
@@ -8911,13 +8911,13 @@ class DropShadowFilter : public Base_Scaleform_GFx_AS3_Instance_dtor
 public:
     void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_dtor();
 
-    void* child;   // 0x40
+    void* FilterData;   // 0x40
 };
 
 void DropShadowFilter::Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_dtor()
 {
-    if (child)
-        Scaleform_RefCountImpl_Release(child);
+    if (FilterData)
+        Scaleform_RefCountImpl_Release(FilterData);
     this->Base_Scaleform_GFx_AS3_Instance_dtor::~Base_Scaleform_GFx_AS3_Instance_dtor();
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_dtor
@@ -8927,27 +8927,27 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_GlowFilter_dtor {
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* o);
 
-struct RefObj {
+struct Scaleform_GFx_AS3_RefCountBaseGC_328 {
     uint64_t unk00[4];
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct GlowFilter {
     uint64_t unk00[25];
-    uintptr_t unkC8;
+    uintptr_t ITraits;
 };
 
 void Scaleform_GFx_AS3_ClassTraits_fl_filters_GlowFilter_dtor(GlowFilter* self) {
-    uintptr_t ptr = self->unkC8;
+    uintptr_t ptr = self->ITraits;
     if (ptr) {
         if (ptr & 1) {
-            self->unkC8 = ptr - 1;
+            self->ITraits = ptr - 1;
             Scaleform_GFx_AS3_Traits_dtor(self);
             return;
         }
-        RefObj* o = (RefObj*)ptr;
-        if ((o->refCount & 0x3fffff) != 0) {
-            o->refCount--;
+        Scaleform_GFx_AS3_RefCountBaseGC_328* o = (Scaleform_GFx_AS3_RefCountBaseGC_328*)ptr;
+        if ((o->RefCount & 0x3fffff) != 0) {
+            o->RefCount--;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(o);
         }
     }
@@ -8976,27 +8976,27 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientBevelFilter_dtor {
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* o);
 
-struct RefObj {
+struct Scaleform_GFx_AS3_RefCountBaseGC_328 {
     uint64_t unk00[4];
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct GradientBevelFilter {
     uint64_t unk00[25];
-    uintptr_t unkC8;
+    uintptr_t ITraits;
 };
 
 void Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientBevelFilter_dtor(GradientBevelFilter* self) {
-    uintptr_t ptr = self->unkC8;
+    uintptr_t ptr = self->ITraits;
     if (ptr) {
         if (ptr & 1) {
-            self->unkC8 = ptr - 1;
+            self->ITraits = ptr - 1;
             Scaleform_GFx_AS3_Traits_dtor(self);
             return;
         }
-        RefObj* o = (RefObj*)ptr;
-        if ((o->refCount & 0x3fffff) != 0) {
-            o->refCount--;
+        Scaleform_GFx_AS3_RefCountBaseGC_328* o = (Scaleform_GFx_AS3_RefCountBaseGC_328*)ptr;
+        if ((o->RefCount & 0x3fffff) != 0) {
+            o->RefCount--;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(o);
         }
     }
@@ -9009,27 +9009,27 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientGlowFilter_dtor {
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* o);
 
-struct RefObj {
+struct Scaleform_GFx_AS3_RefCountBaseGC_328 {
     uint64_t unk00[4];
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct GradientGlowFilter {
     uint64_t unk00[25];
-    uintptr_t unkC8;
+    uintptr_t ITraits;
 };
 
 void Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientGlowFilter_dtor(GradientGlowFilter* self) {
-    uintptr_t ptr = self->unkC8;
+    uintptr_t ptr = self->ITraits;
     if (ptr) {
         if (ptr & 1) {
-            self->unkC8 = ptr - 1;
+            self->ITraits = ptr - 1;
             Scaleform_GFx_AS3_Traits_dtor(self);
             return;
         }
-        RefObj* o = (RefObj*)ptr;
-        if ((o->refCount & 0x3fffff) != 0) {
-            o->refCount--;
+        Scaleform_GFx_AS3_RefCountBaseGC_328* o = (Scaleform_GFx_AS3_RefCountBaseGC_328*)ptr;
+        if ((o->RefCount & 0x3fffff) != 0) {
+            o->RefCount--;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(o);
         }
     }
@@ -9042,27 +9042,27 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_ShaderFilter_dtor {
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* o);
 
-struct RefObj {
+struct Scaleform_GFx_AS3_RefCountBaseGC_328 {
     uint64_t unk00[4];
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct ShaderFilter {
     uint64_t unk00[25];
-    uintptr_t unkC8;
+    uintptr_t ITraits;
 };
 
 void Scaleform_GFx_AS3_ClassTraits_fl_filters_ShaderFilter_dtor(ShaderFilter* self) {
-    uintptr_t ptr = self->unkC8;
+    uintptr_t ptr = self->ITraits;
     if (ptr) {
         if (ptr & 1) {
-            self->unkC8 = ptr - 1;
+            self->ITraits = ptr - 1;
             Scaleform_GFx_AS3_Traits_dtor(self);
             return;
         }
-        RefObj* o = (RefObj*)ptr;
-        if ((o->refCount & 0x3fffff) != 0) {
-            o->refCount--;
+        Scaleform_GFx_AS3_RefCountBaseGC_328* o = (Scaleform_GFx_AS3_RefCountBaseGC_328*)ptr;
+        if ((o->RefCount & 0x3fffff) != 0) {
+            o->RefCount--;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(o);
         }
     }
@@ -9076,18 +9076,18 @@ struct Object;
 void Scaleform_RefCountImpl_Release(Object* object);
 
 // An owning pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Ptr_Scaleform_Render_Filter {
+    Object* pObject;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_Filter_operator_assign_AS3_Obj_Filters_All(Object* other);
+    Scaleform_Ptr_Scaleform_Render_Filter* Scaleform_Ptr_Scaleform_Render_Filter_operator_assign_AS3_Obj_Filters_All(Object* other);
 };
 
 // Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Filter_operator_assign_AS3_Obj_Filters_All(Object* src)
+Scaleform_Ptr_Scaleform_Render_Filter* Scaleform_Ptr_Scaleform_Render_Filter::Scaleform_Ptr_Scaleform_Render_Filter_operator_assign_AS3_Obj_Filters_All(Object* src)
 {
-    if (object)
-        Scaleform_RefCountImpl_Release(object);
-    object = src;
+    if (pObject)
+        Scaleform_RefCountImpl_Release(pObject);
+    pObject = src;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Filter_operator_assign_AS3_Obj_Filters_All
@@ -9171,7 +9171,7 @@ SPtr<Instances::fl::Array>* Scaleform_GFx_AS3_SPtr_operator_assign_fl_filters(SP
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_BevelFilter_scalar_deleting_dtor {
 struct BevelFilter {
     char field_00[0xc8];
-    int64_t tagged;
+    int64_t ITraits;
 };
 
 struct MemoryHeap {
@@ -9197,10 +9197,10 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 BevelFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_BevelFilter_scalar_deleting_dtor(BevelFilter* object, uint32_t flags)
 {
-    int64_t tagged = object->tagged;
+    int64_t tagged = object->ITraits;
     if (tagged != 0) {
         if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
+            object->ITraits = tagged - 1;
         } else {
             Counted* counted = reinterpret_cast<Counted*>(tagged);
             uint32_t refs = counted->refs;
@@ -9262,13 +9262,13 @@ extern "C" void* Scaleform_Memory_pGlobalHeap;
 
 struct BevelFilter {
     uint8_t unk00[0x40];
-    void* unk40;
+    void* FilterData;
 };
 
 extern "C" BevelFilter* Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_scalar_deleting_dtor(BevelFilter* self, uint32_t flags)
 {
-    if (self->unk40 != nullptr) {
-        Scaleform_RefCountImpl_Release(self->unk40);
+    if (self->FilterData != nullptr) {
+        Scaleform_RefCountImpl_Release(self->FilterData);
     }
     Scaleform_GFx_AS3_Instance_dtor(self);
     if ((flags & 1) != 0) {
@@ -9285,7 +9285,7 @@ extern "C" BevelFilter* Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_scala
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilter_scalar_deleting_dtor {
 struct BitmapFilter {
     char field_00[0xc8];
-    int64_t tagged;
+    int64_t ITraits;
 };
 
 struct MemoryHeap {
@@ -9311,10 +9311,10 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 BitmapFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilter_scalar_deleting_dtor(BitmapFilter* object, uint32_t flags)
 {
-    int64_t tagged = object->tagged;
+    int64_t tagged = object->ITraits;
     if (tagged != 0) {
         if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
+            object->ITraits = tagged - 1;
         } else {
             Counted* counted = reinterpret_cast<Counted*>(tagged);
             uint32_t refs = counted->refs;
@@ -9376,13 +9376,13 @@ extern "C" void* Scaleform_Memory_pGlobalHeap;
 
 struct BitmapFilter {
     uint8_t unk00[0x40];
-    void* unk40;
+    void* FilterData;
 };
 
 extern "C" BitmapFilter* Scaleform_GFx_AS3_Instances_fl_filters_BitmapFilter_scalar_deleting_dtor(BitmapFilter* self, uint32_t flags)
 {
-    if (self->unk40 != nullptr) {
-        Scaleform_RefCountImpl_Release(self->unk40);
+    if (self->FilterData != nullptr) {
+        Scaleform_RefCountImpl_Release(self->FilterData);
     }
     Scaleform_GFx_AS3_Instance_dtor(self);
     if ((flags & 1) != 0) {
@@ -9563,7 +9563,7 @@ void* Scaleform_GFx_AS3_Classes_fl_filters_BitmapFilterType_scalar_deleting_dtor
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_BlurFilter_scalar_deleting_dtor {
 struct BlurFilter {
     char field_00[0xc8];
-    int64_t tagged;
+    int64_t ITraits;
 };
 
 struct MemoryHeap {
@@ -9589,10 +9589,10 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 BlurFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_BlurFilter_scalar_deleting_dtor(BlurFilter* object, uint32_t flags)
 {
-    int64_t tagged = object->tagged;
+    int64_t tagged = object->ITraits;
     if (tagged != 0) {
         if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
+            object->ITraits = tagged - 1;
         } else {
             Counted* counted = reinterpret_cast<Counted*>(tagged);
             uint32_t refs = counted->refs;
@@ -9680,18 +9680,18 @@ struct BlurFilter
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    SharedData* data;  // 40
+    uint64_t pTraits;
+    uint64_t DynAttrs;
+    uint64_t pUserDataHolder;
+    SharedData* FilterData;  // 40
 
     BlurFilter* Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_scalar_deleting_dtor(uint32_t flags);
 };
 
 BlurFilter* BlurFilter::Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_scalar_deleting_dtor(uint32_t flags)
 {
-    if (data)
-        Scaleform_RefCountImpl_Release(data);
+    if (FilterData)
+        Scaleform_RefCountImpl_Release(FilterData);
     Scaleform_GFx_AS3_Instance_dtor(this);
     if (flags & 1)
         Scaleform_Memory_pGlobalHeap->Free(this);
@@ -9703,7 +9703,7 @@ BlurFilter* BlurFilter::Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_scalar
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_ColorMatrixFilter_scalar_deleting_dtor {
 struct ColorMatrixFilter {
     char field_00[0xc8];
-    int64_t tagged;
+    int64_t ITraits;
 };
 
 struct MemoryHeap {
@@ -9729,10 +9729,10 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 ColorMatrixFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_ColorMatrixFilter_scalar_deleting_dtor(ColorMatrixFilter* object, uint32_t flags)
 {
-    int64_t tagged = object->tagged;
+    int64_t tagged = object->ITraits;
     if (tagged != 0) {
         if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
+            object->ITraits = tagged - 1;
         } else {
             Counted* counted = reinterpret_cast<Counted*>(tagged);
             uint32_t refs = counted->refs;
@@ -9884,16 +9884,16 @@ ConvolutionFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_ConvolutionFilter_sc
 
 // @f4 0x1423dcf80
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_DisplacementMapFilter_scalar_deleting_dtor {
-struct GcObject
+struct Scaleform_GFx_AS3_RefCountBaseGC_328
 {
     void* dispatch;
     uintptr_t collectorAndFlags;
-    GcObject* next;
-    GcObject* previous;
-    uint32_t referenceState;
+    Scaleform_GFx_AS3_RefCountBaseGC_328* next;
+    Scaleform_GFx_AS3_RefCountBaseGC_328* previous;
+    uint32_t RefCount;
 };
 
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(GcObject* object);
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_RefCountBaseGC_328* object);
 
 struct GcPointer
 {
@@ -9910,11 +9910,11 @@ struct GcPointer
             }
             else
             {
-                GcObject* object = reinterpret_cast<GcObject*>(value);
-                const uint32_t state = object->referenceState;
+                Scaleform_GFx_AS3_RefCountBaseGC_328* object = reinterpret_cast<Scaleform_GFx_AS3_RefCountBaseGC_328*>(value);
+                const uint32_t state = object->RefCount;
                 if (state & 0x3fffff)
                 {
-                    object->referenceState = state - 1;
+                    object->RefCount = state - 1;
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(object);
                 }
             }
@@ -9934,13 +9934,13 @@ void Scaleform_GFx_AS3_Traits_dtor(ScriptObject* object);
 struct DisplacementMapFilter : ScriptObject
 {
     std::aligned_storage<0x10, 8>::type linkState;
-    GcPointer linkedObject;
+    GcPointer ITraits;
     DisplacementMapFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_DisplacementMapFilter_scalar_deleting_dtor(uint32_t destroyFlags);
 };
 
 DisplacementMapFilter* DisplacementMapFilter::Scaleform_GFx_AS3_ClassTraits_fl_filters_DisplacementMapFilter_scalar_deleting_dtor(uint32_t destroyFlags)
 {
-    linkedObject.Release();
+    ITraits.Release();
     Scaleform_GFx_AS3_Traits_dtor(this);
     if (destroyFlags & 1)
     {
@@ -10125,7 +10125,7 @@ void* Scaleform_GFx_AS3_Classes_fl_filters_DisplacementMapFilterMode_scalar_dele
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_DropShadowFilter_scalar_deleting_dtor {
 struct DropShadowFilter {
     char field_00[0xc8];
-    int64_t tagged;
+    int64_t ITraits;
 };
 
 struct MemoryHeap {
@@ -10151,10 +10151,10 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 DropShadowFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_DropShadowFilter_scalar_deleting_dtor(DropShadowFilter* object, uint32_t flags)
 {
-    int64_t tagged = object->tagged;
+    int64_t tagged = object->ITraits;
     if (tagged != 0) {
         if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
+            object->ITraits = tagged - 1;
         } else {
             Counted* counted = reinterpret_cast<Counted*>(tagged);
             uint32_t refs = counted->refs;
@@ -10259,7 +10259,7 @@ void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* ref);
 struct Traits {
     uint32_t unk00, unk04, CreateArena, unk0c;
     uint32_t DestroyArena, unk14, unk18, unk1c;
-    uint32_t refCount; // +0x20
+    uint32_t RefCount; // +0x20
 };
 
 // Manager notified when a reference is dropped; the notification is virtual slot 0x60.
@@ -10284,22 +10284,22 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct GlowFilter {
     uint64_t unk00, CreateArena, DestroyArena, unk18;
-    uint64_t CreateHeap, SetLimitHandler, SetLimit, unk38;
-    uint64_t Release, unk48, unk50, unk58;
-    uint64_t unk60, unk68, unk70, unk78;
-    uint64_t unk80, unk88, unk90, unk98;
-    uint64_t unka0, unka8, unkb0, unkb8;
-    uint64_t unkc0;
-    Traits* ref; // +0xc8
+    uint64_t CreateHeap, FirstOwnSlotNum, Parent, VArray_Data_Data;
+    uint64_t VArray_Data_Size, VArray_Data_Policy, Set, FirstOwnSlotInd;
+    uint64_t FixedValueSlotNumber, unk68, Flags, unk78;
+    uint64_t pVM, pConstructor, pParent, pVTable_pObject;
+    uint64_t unka0, InitScope_Data_Data, InitScope_Data_Size, InitScope_Data_Policy;
+    uint64_t InitScope_Data_pHeap;
+    Traits* ITraits; // +0xc8
 };
 
 GlowFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_GlowFilter_scalar_deleting_dtor(GlowFilter* self, int notify) {
-    Traits* ref = self->ref;
+    Traits* ref = self->ITraits;
     if (ref) {
         if ((uintptr_t)ref & 1) {
-            self->ref = (Traits*)((uintptr_t)ref - 1);
-        } else if (ref->refCount & 0x3fffff) {
-            --ref->refCount;
+            self->ITraits = (Traits*)((uintptr_t)ref - 1);
+        } else if (ref->RefCount & 0x3fffff) {
+            --ref->RefCount;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(ref);
         }
     }
@@ -10388,13 +10388,13 @@ public:
 
     void* Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_scalar_deleting_dtor(uint32_t flags);
 
-    void* child;   // 0x40
+    void* FilterData;   // 0x40
 };
 
 void* GlowFilter::Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_scalar_deleting_dtor(uint32_t flags)
 {
-    if (child)
-        Scaleform_RefCountImpl_Release(child);
+    if (FilterData)
+        Scaleform_RefCountImpl_Release(FilterData);
     this->Base_Scaleform_GFx_AS3_Instance_dtor::~Base_Scaleform_GFx_AS3_Instance_dtor();
     if (flags & 1)
         operator delete(this);
@@ -10559,30 +10559,30 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_filters_ShaderFilter_scalar_deleting_dtor
 
 // @f4 0x1423dda70  Scaleform/gfx/as3/obj/filters/as3_obj_filters_colormatrixfilter.cpp:128
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_AS3Constructor {
-struct ArrayTraits
+struct Scaleform_GFx_AS3_Traits
 {
     std::aligned_storage<0x70, 8>::type traitState;
-    uint64_t attributes;
-    uint32_t type;
+    uint64_t Flags;
+    uint32_t TraitsType;
 };
 
-struct ScriptArray
+struct Scaleform_GFx_AS3_Instances_fl_Array
 {
     std::aligned_storage<0x28, 8>::type objectState;
-    const ArrayTraits* traits;
+    const Scaleform_GFx_AS3_Traits* pTraits;
 };
 
 struct Value
 {
-    uint32_t flags;
-    void* reference;
-    ScriptArray* object;
+    uint32_t Flags;
+    void* Bonus;
+    Scaleform_GFx_AS3_Instances_fl_Array* object;
     uint64_t extra;
 };
 
 struct ColorMatrixFilter;
 
-void Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_matrixSet(ColorMatrixFilter* filter, Value* result, ScriptArray* entries);
+void Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_matrixSet(ColorMatrixFilter* filter, Value* result, Scaleform_GFx_AS3_Instances_fl_Array* entries);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* value);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* value);
 
@@ -10590,24 +10590,24 @@ void Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_AS3Constructor(Col
 {
     if (!argc)
         return;
-    const uint32_t type = argv->flags & 0x1f;
+    const uint32_t type = argv->Flags & 0x1f;
     if (type < 12 || type > 15)
         return;
 
-    ScriptArray* entries = argv->object;
-    if (!entries || entries->traits->type != 7)
+    Scaleform_GFx_AS3_Instances_fl_Array* entries = argv->object;
+    if (!entries || entries->pTraits->TraitsType != 7)
         return;
 
-    const uint8_t attributes = static_cast<uint8_t>(entries->traits->attributes);
+    const uint8_t attributes = static_cast<uint8_t>(entries->pTraits->Flags);
     if ((static_cast<uint8_t>(~(attributes >> 5)) & 1) == 0)
         return;
 
     Value result;
-    result.flags = 0;
-    result.reference = 0;
+    result.Flags = 0;
+    result.Bonus = 0;
     Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_matrixSet(filter, &result, entries);
 
-    const uint32_t flags = result.flags;
+    const uint32_t flags = result.Flags;
     if (static_cast<int32_t>(flags & 0x1f) > 9)
     {
         if ((flags & 0x200) ? true : false)
@@ -11073,8 +11073,8 @@ namespace Scaleform
             BlurFilterParams& GetParams() { return Params; }
 
             BlurFilterParams Params;
-            float unk3c;
-            float unk40;
+            float Distance;
+            float Angle;
         };
 
         class GlowFilter : public BlurFilterImpl
@@ -11540,7 +11540,7 @@ namespace Scaleform
                 unsigned __int64 FirstOwnSlotNum;
                 const Slots* Parent;
                 ArrayLH<Pair, 332> VArray;
-                SetTableType* pSetTable;
+                SetTableType* Set;
             };
 
             class Traits : public GASRefCountBase, public Slots
@@ -11589,7 +11589,7 @@ namespace Scaleform
                 VM& GetVM() const { return GetTraits().GetVM(); }
 
                 SPtr<Traits> pTraits;
-                DynAttrsTableType* pDynAttrsTable;
+                DynAttrsTableType* DynAttrs;
                 UserDataHolder* pUserDataHolder;
             };
 
@@ -11691,14 +11691,14 @@ struct BevelFilter {
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
+    uint64_t pTraits;
+    uint64_t DynAttrs;
+    uint64_t pUserDataHolder;
+    void* FilterData;
 };
 
 void* Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_GetBevelFilterData(BevelFilter* self) {
-    return self->unk40;
+    return self->FilterData;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_GetBevelFilterData
 
@@ -11710,15 +11710,15 @@ struct BlurFilter {
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
+    uint64_t pTraits;
+    uint64_t DynAttrs;
+    uint64_t pUserDataHolder;
+    void* FilterData;
     void* GetBlurFilterData();
 };
 
 void* BlurFilter::GetBlurFilterData() {
-    return unk40;
+    return FilterData;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_GetBlurFilterData
 
@@ -11731,14 +11731,14 @@ struct ColorMatrixFilter {
     uint64_t pPrev;
     uint64_t unk20;
     uint64_t pTraits;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
+    uint64_t DynAttrs;
+    uint64_t pUserDataHolder;
+    void* FilterData;
     void* GetColorMatrixFilterData();
 };
 
 void* ColorMatrixFilter::GetColorMatrixFilterData() {
-    return unk40;
+    return FilterData;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_GetColorMatrixFilterData
 
@@ -11776,12 +11776,12 @@ struct DisplacementMapFilter {
     uint64_t pTraits;
     uint64_t DynAttrs;
     uint64_t pUserDataHolder;
-    void* unk40;
+    void* FilterData;
     void* GetDisplacementMapFilterData();
 };
 
 void* DisplacementMapFilter::GetDisplacementMapFilterData() {
-    return unk40;
+    return FilterData;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_GetDisplacementMapFilterData
 
@@ -11807,12 +11807,12 @@ struct GlowFilter {
     uint64_t pTraits;
     uint64_t DynAttrs;
     uint64_t pUserDataHolder;
-    void* unk40;
+    void* FilterData;
     void* GetGlowFilterData();
 };
 
 void* GlowFilter::GetGlowFilterData() {
-    return unk40;
+    return FilterData;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_GetGlowFilterData
 
@@ -11820,13 +11820,13 @@ void* GlowFilter::GetGlowFilterData() {
 namespace ns_Scaleform_Pickable_GetPtr_BevelFilter {
 struct Object
 {
-    uint64_t value; // 0x00
+    uint64_t pV; // 0x00
 };
 
 // Returns the 64-bit field at offset 0x0.
 uint64_t Scaleform_Pickable_GetPtr_BevelFilter(const Object* object)
 {
-    return object->value;
+    return object->pV;
 }
 }   // namespace ns_Scaleform_Pickable_GetPtr_BevelFilter
 
@@ -11852,13 +11852,13 @@ __int64 Scaleform_Pickable_GetPtr_ColorMatrixFilter(const __int64* value)
 namespace ns_Scaleform_Pickable_GetPtr_DisplacementMapFilter {
 struct Object
 {
-    uint64_t value; // 0x00
+    uint64_t pV; // 0x00
 };
 
 // Returns the 64-bit field at offset 0x0.
 uint64_t Scaleform_Pickable_GetPtr_DisplacementMapFilter(const Object* object)
 {
-    return object->value;
+    return object->pV;
 }
 }   // namespace ns_Scaleform_Pickable_GetPtr_DisplacementMapFilter
 
@@ -11885,12 +11885,12 @@ struct DropShadowFilter {
     uint64_t pTraits;
     uint64_t DynAttrs;
     uint64_t pUserDataHolder;
-    void* unk40;
+    void* FilterData;
     void* GetShadowFilterData();
 };
 
 void* DropShadowFilter::GetShadowFilterData() {
-    return unk40;
+    return FilterData;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_GetShadowFilterData
 
@@ -11902,17 +11902,17 @@ struct Inner
     void* value; // 0x10
 };
 
-struct Object
+struct Scaleform_GFx_AS3_UnboxArgV0
 {
     void* Scaleform_GFx_AS3_UnboxArgV0_GetStringManager_fl_filters() const;
 
-    Inner* inner; // 0x00
+    Inner* Vm; // 0x00
 };
 
 // Returns the inner object's value.
-void* Object::Scaleform_GFx_AS3_UnboxArgV0_GetStringManager_fl_filters() const
+void* Scaleform_GFx_AS3_UnboxArgV0::Scaleform_GFx_AS3_UnboxArgV0_GetStringManager_fl_filters() const
 {
-    return inner->value;
+    return Vm->value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV0_GetStringManager_fl_filters
 
@@ -11920,13 +11920,13 @@ void* Object::Scaleform_GFx_AS3_UnboxArgV0_GetStringManager_fl_filters() const
 namespace ns_Scaleform_GFx_AS3_UnboxArgV0_GetVM_fl_filters {
 struct Object
 {
-    uint64_t value; // 0x00
+    uint64_t Vm; // 0x00
 };
 
 // Returns the 64-bit field at offset 0x0.
 uint64_t Scaleform_GFx_AS3_UnboxArgV0_GetVM_fl_filters(const Object* object)
 {
-    return object->value;
+    return object->Vm;
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV0_GetVM_fl_filters
 
@@ -11954,7 +11954,7 @@ struct Inner
 
 struct Value
 {
-    uint32_t         type;  // 0x00, low 5 bits
+    uint32_t         Flags;  // 0x00, low 5 bits
     uint8_t          unk04[0xc];
     Inner* inner; // 0x10
 };
@@ -11967,7 +11967,7 @@ struct ColorMatrixFilter
 bool ColorMatrixFilter::Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_IsValidArrayObject(const Value* v) const
 {
     bool result = false;
-    switch (v->type & 0x1f)
+    switch (v->Flags & 0x1f)
     {
     case 12:
     case 13:
@@ -12223,41 +12223,41 @@ namespace ns_Scaleform_GFx_AS3_SPtr_Pick_fl_filters {
 // src: PC_PDB_2019 0x1423de9d0
 // Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter>::Pick
 
-struct BitmapFilter
+struct Scaleform_GFx_AS3_RefCountBaseGC_328
 {
     char reserved[0x20];
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct Pickable
 {
-    BitmapFilter* pV;
+    Scaleform_GFx_AS3_RefCountBaseGC_328* pV;
 };
 
 struct SPtr
 {
-    BitmapFilter* pObject;
+    Scaleform_GFx_AS3_RefCountBaseGC_328* pObject;
 
     SPtr& Pick(Pickable v);
 };
 
-extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(BitmapFilter* p);
+extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_RefCountBaseGC_328* p);
 
 SPtr& SPtr::Pick(Pickable v)
 {
-    BitmapFilter* old = pObject;
+    Scaleform_GFx_AS3_RefCountBaseGC_328* old = pObject;
     if (v.pV == old)
         return *this;
     if (old)
     {
         if ((uintptr_t)old & 1)
-            pObject = (BitmapFilter*)((uintptr_t)old - 1);
+            pObject = (Scaleform_GFx_AS3_RefCountBaseGC_328*)((uintptr_t)old - 1);
         else
         {
-            uint32_t refs = old->refCount;
+            uint32_t refs = old->RefCount;
             if ((refs & 0x3FFFFFu) != 0)
             {
-                old->refCount = refs - 1;
+                old->RefCount = refs - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(old);
             }
         }
@@ -12293,14 +12293,14 @@ class DisplacementMapFilter
 public:
     void alphaGet(double& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "alpha" (property getter of the ActionScript class flash.filters.DisplacementMapFilter)
 void DisplacementMapFilter::alphaGet(double& result)
 {
-    const uint8_t alpha = pFilter->alpha;
+    const uint8_t alpha = FilterData->alpha;
     result = alpha == 0 ? 0.0f : alpha / 255.0f;
 }
 
@@ -12337,14 +12337,14 @@ class DropShadowFilter
 public:
     void alphaGet(double& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "alpha" (property getter of the ActionScript class flash.filters.DropShadowFilter)
 void DropShadowFilter::alphaGet(double& result)
 {
-    result = pFilter->alpha / 255.0;
+    result = FilterData->alpha / 255.0;
 }
 
 }
@@ -12380,14 +12380,14 @@ class GlowFilter
 public:
     void alphaGet(double& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "alpha" (property getter of the ActionScript class flash.filters.GlowFilter)
 void GlowFilter::alphaGet(double& result)
 {
-    result = pFilter->alpha / 255.0;
+    result = FilterData->alpha / 255.0;
 }
 
 }
@@ -12425,14 +12425,14 @@ class DisplacementMapFilter
 public:
     void alphaSet(const Value& result, double value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "alpha" (property setter of the ActionScript class flash.filters.DisplacementMapFilter)
 void DisplacementMapFilter::alphaSet(const Value&, double value)
 {
-    pFilter->alpha = static_cast<uint8_t>(static_cast<float>(value) * 255.0f);
+    FilterData->alpha = static_cast<uint8_t>(static_cast<float>(value) * 255.0f);
 }
 
 }
@@ -12470,14 +12470,14 @@ class DropShadowFilter
 public:
     void alphaSet(const Value& result, double value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "alpha" (property setter of the ActionScript class flash.filters.DropShadowFilter)
 void DropShadowFilter::alphaSet(const Value&, double value)
 {
-    pFilter->alpha = static_cast<uint8_t>(value * 255.0);
+    FilterData->alpha = static_cast<uint8_t>(value * 255.0);
 }
 
 }
@@ -12515,14 +12515,14 @@ class GlowFilter
 public:
     void alphaSet(const Value& result, double value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "alpha" (property setter of the ActionScript class flash.filters.GlowFilter)
 void GlowFilter::alphaSet(const Value&, double value)
 {
-    pFilter->alpha = static_cast<uint8_t>(value * 255.0);
+    FilterData->alpha = static_cast<uint8_t>(value * 255.0);
 }
 
 }
@@ -12599,14 +12599,14 @@ class DropShadowFilter
 public:
     void angleGet(double& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "angle" (property getter of the ActionScript class flash.filters.DropShadowFilter)
 void DropShadowFilter::angleGet(double& result)
 {
-    result = pFilter->angle * 180.0 / 3.14159265358979323846;
+    result = FilterData->angle * 180.0 / 3.14159265358979323846;
 }
 
 }
@@ -12747,14 +12747,14 @@ class BlurFilter
 public:
     void blurXGet(double& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "blurX" (property getter of the ActionScript class flash.filters.BlurFilter)
 void BlurFilter::blurXGet(double& result)
 {
-    result = pFilter->blurX * 0.05f;
+    result = FilterData->blurX * 0.05f;
 }
 
 }
@@ -12787,14 +12787,14 @@ class DropShadowFilter
 public:
     void blurXGet(double& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "blurX" (property getter of the ActionScript class flash.filters.DropShadowFilter)
 void DropShadowFilter::blurXGet(double& result)
 {
-    result = pFilter->blurX * 0.05f;
+    result = FilterData->blurX * 0.05f;
 }
 
 }
@@ -12827,14 +12827,14 @@ class GlowFilter
 public:
     void blurXGet(double& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "blurX" (property getter of the ActionScript class flash.filters.GlowFilter)
 void GlowFilter::blurXGet(double& result)
 {
-    result = pFilter->blurX * 0.05f;
+    result = FilterData->blurX * 0.05f;
 }
 
 }
@@ -12915,14 +12915,14 @@ class BlurFilter
 public:
     void blurXSet(const Value& result, double value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "blurX" (property setter of the ActionScript class flash.filters.BlurFilter)
 void BlurFilter::blurXSet(const Value&, double value)
 {
-    pFilter->blurX = static_cast<float>(value) * 20.0f;
+    FilterData->blurX = static_cast<float>(value) * 20.0f;
 }
 
 }
@@ -12935,22 +12935,22 @@ void BlurFilter::blurXSet(const Value&, double value)
 // @f4 0x1423dedc0  Scaleform/gfx/as3/obj/filters/as3_obj_filters_dropshadowfilter.cpp:123
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_blurXSet {
 struct Data { unsigned char unknown[0x20]; float value; };
-struct Binding { unsigned char unknown[0x40]; Data* data; };
+struct Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter { unsigned char unknown[0x40]; Data* FilterData; };
 
-void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_blurXSet(Binding* self, void*, double value)
+void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_blurXSet(Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter* self, void*, double value)
 {
-    self->data->value = static_cast<float>(value) * 20.0f;
+    self->FilterData->value = static_cast<float>(value) * 20.0f;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_blurXSet
 
 // @f4 0x1423dede0  Scaleform/gfx/as3/obj/filters/as3_obj_filters_glowfilter.cpp:98
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_blurXSet {
 struct Data { unsigned char unknown[0x20]; float value; };
-struct Binding { unsigned char unknown[0x40]; Data* data; };
+struct Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter { unsigned char unknown[0x40]; Data* FilterData; };
 
-void Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_blurXSet(Binding* self, void*, double value)
+void Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_blurXSet(Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter* self, void*, double value)
 {
-    self->data->value = static_cast<float>(value) * 20.0f;
+    self->FilterData->value = static_cast<float>(value) * 20.0f;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_blurXSet
 
@@ -13013,14 +13013,14 @@ class BlurFilter
 public:
     void blurYGet(double& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "blurY" (property getter of the ActionScript class flash.filters.BlurFilter)
 void BlurFilter::blurYGet(double& result)
 {
-    result = pFilter->blurY * 0.05f;
+    result = FilterData->blurY * 0.05f;
 }
 
 }
@@ -13054,14 +13054,14 @@ class DropShadowFilter
 public:
     void blurYGet(double& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "blurY" (property getter of the ActionScript class flash.filters.DropShadowFilter)
 void DropShadowFilter::blurYGet(double& result)
 {
-    result = pFilter->blurY * 0.05f;
+    result = FilterData->blurY * 0.05f;
 }
 
 }
@@ -13095,14 +13095,14 @@ class GlowFilter
 public:
     void blurYGet(double& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "blurY" (property getter of the ActionScript class flash.filters.GlowFilter)
 void GlowFilter::blurYGet(double& result)
 {
-    result = pFilter->blurY * 0.05f;
+    result = FilterData->blurY * 0.05f;
 }
 
 }
@@ -13161,33 +13161,33 @@ void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurYSet(BevelFilter* ap
 // @f4 0x1423deec0  Scaleform/gfx/as3/obj/filters/as3_obj_filters_blurfilter.cpp:78
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_blurYSet {
 struct Data { unsigned char unknown[0x24]; float value; };
-struct Binding { unsigned char unknown[0x40]; Data* data; };
+struct Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter { unsigned char unknown[0x40]; Data* FilterData; };
 
-void Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_blurYSet(Binding* self, void*, double value)
+void Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_blurYSet(Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter* self, void*, double value)
 {
-    self->data->value = static_cast<float>(value) * 20.0f;
+    self->FilterData->value = static_cast<float>(value) * 20.0f;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_blurYSet
 
 // @f4 0x1423deee0  Scaleform/gfx/as3/obj/filters/as3_obj_filters_dropshadowfilter.cpp:136
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_blurYSet {
 struct Data { unsigned char unknown[0x24]; float value; };
-struct Binding { unsigned char unknown[0x40]; Data* data; };
+struct Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter { unsigned char unknown[0x40]; Data* FilterData; };
 
-void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_blurYSet(Binding* self, void*, double value)
+void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_blurYSet(Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter* self, void*, double value)
 {
-    self->data->value = static_cast<float>(value) * 20.0f;
+    self->FilterData->value = static_cast<float>(value) * 20.0f;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_blurYSet
 
 // @f4 0x1423def00  Scaleform/gfx/as3/obj/filters/as3_obj_filters_glowfilter.cpp:111
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_blurYSet {
 struct Data { unsigned char unknown[0x24]; float value; };
-struct Binding { unsigned char unknown[0x40]; Data* data; };
+struct Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter { unsigned char unknown[0x40]; Data* FilterData; };
 
-void Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_blurYSet(Binding* self, void*, double value)
+void Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_blurYSet(Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter* self, void*, double value)
 {
-    self->data->value = static_cast<float>(value) * 20.0f;
+    self->FilterData->value = static_cast<float>(value) * 20.0f;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_blurYSet
 
@@ -13258,7 +13258,7 @@ namespace Instances { namespace fl_filters {
 class BitmapFilter {
 public:
     char  pad00[0x28];
-    void* Traits;
+    void* pTraits;
     char  pad30[0x10];
     void* FilterData;
 };
@@ -13326,7 +13326,7 @@ static inline float  PixelsToTwips(double x) { return (float)x * 20.0f; }
 
 void BlurFilter::clone(SPtr<BitmapFilter>& result)
 {
-    void* traits = Traits;
+    void* traits = pTraits;
     void* mem = Scaleform_GFx_AS3_Traits_Alloc(traits);
     BlurFilter* r = mem ? (BlurFilter*)Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_ctor(mem, traits) : 0;
 
@@ -13382,7 +13382,7 @@ struct RefCounted {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct Variant {
@@ -13399,7 +13399,7 @@ struct ColorMatrixFilter {
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pTraits;
     void clone(RefCounted** slot);
 };
 
@@ -13424,7 +13424,7 @@ inline void Variant::Release()
 
 void ColorMatrixFilter::clone(RefCounted** slot)
 {
-    void* inner = (void*)unk28;
+    void* inner = (void*)pTraits;
     void* found = Scaleform_GFx_AS3_Traits_Alloc(inner);
     RefCounted* result = found != 0 ? (RefCounted*)Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_ctor(found, inner) : 0;
 
@@ -13442,9 +13442,9 @@ void ColorMatrixFilter::clone(RefCounted** slot)
             if ((uintptr_t)previous & 1) {
                 *slot = (RefCounted*)((uintptr_t)previous - 1);
             } else {
-                uint32_t count = previous->refCount;
+                uint32_t count = previous->RefCount;
                 if ((count & 0x3fffff) != 0) {
-                    previous->refCount = count - 1;
+                    previous->RefCount = count - 1;
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(previous);
                 }
             }
@@ -13456,9 +13456,9 @@ void ColorMatrixFilter::clone(RefCounted** slot)
 
     if (localCopy != 0 && !((uintptr_t)localCopy & 1)) {
         RefCounted* obj = (RefCounted*)localCopy;
-        uint32_t count = obj->refCount;
+        uint32_t count = obj->RefCount;
         if ((count & 0x3fffff) != 0) {
-            obj->refCount = count - 1;
+            obj->RefCount = count - 1;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
         }
     }
@@ -13560,7 +13560,7 @@ struct DisplacementMapFilter
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    DrawableImage* Map;
+    DrawableImage* DisplacementMap;
     Point<float> MapPoint;
     uint32_t ComponentX;
     uint32_t ComponentY;
@@ -13701,14 +13701,14 @@ struct StringManager
     uint64_t unk1F0;
     uint64_t unk1F8;
     uint64_t unk200;
-    ASStringManager* pASStringManager;
+    ASStringManager* pStringManager;
 };
 
 struct VM
 {
     uint64_t unk00;
     uint64_t unk08;
-    StringManager* pStringManager;
+    StringManager* StringManagerRef;
 };
 
 // src: PC_PDB_2019
@@ -13722,16 +13722,16 @@ public:
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t FirstOwnSlotNum;
+    uint64_t Parent;
+    uint64_t VArray_Data_Data;
+    uint64_t VArray_Data_Size;
+    uint64_t VArray_Data_Policy;
+    uint64_t Set;
+    uint64_t FirstOwnSlotInd;
+    uint64_t FixedValueSlotNumber;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t Flags;
     uint64_t unk78;
     VM* pVM;
 };
@@ -13776,8 +13776,8 @@ class Object : public RefCountBaseGC<328>
 {
 public:
     InstanceTraits::Traits* pTraits;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t DynAttrs;
+    uint64_t pUserDataHolder;
 };
 
 // src: PC_PDB_2019
@@ -13939,9 +13939,9 @@ public:
         Render::DisplacementMapFilter* filter = pFilter;
         if (image)
             image->AddRef();
-        if (filter->Map)
-            filter->Map->Release();
-        filter->Map = image;
+        if (filter->DisplacementMap)
+            filter->DisplacementMap->Release();
+        filter->DisplacementMap = image;
     }
 
     void mapPointGet(SPtr<fl_geom::Point>& result)
@@ -13999,7 +13999,7 @@ void DisplacementMapFilter::clone(SPtr<BitmapFilter>& result)
     void* memory = traits.Alloc();
     DisplacementMapFilter* filter = memory ? Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_ctor(memory, traits) : 0;
     SPtr<fl_display::BitmapData> mapBitmap;
-    ASString mode(&pTraits->pVM->pStringManager->pASStringManager->EmptyStringNode);
+    ASString mode(&pTraits->pVM->StringManagerRef->pStringManager->EmptyStringNode);
 
     double alpha;
     uint32_t color;
@@ -14080,13 +14080,13 @@ Result** Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_clone_AS3_Obj_Filters
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_colorGet {
 struct Color { unsigned char rgb[3], alpha; };
 struct Data { unsigned char unknown[0x3c]; Color color; };
-    struct DisplacementMapFilter { unsigned char unknown[0x40]; Data* data;
+    struct DisplacementMapFilter { unsigned char unknown[0x40]; Data* FilterData;
     void colorGet(Color* result);
 };
 
 void DisplacementMapFilter::colorGet(Color* result)
 {
-    Color rawColor = data->color;
+    Color rawColor = FilterData->color;
     rawColor.alpha = 0;
     *result = rawColor;
 }
@@ -14117,14 +14117,14 @@ class DropShadowFilter
 public:
     void colorGet(UInt32& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "color" (property getter of the ActionScript class flash.filters.DropShadowFilter)
 void DropShadowFilter::colorGet(UInt32& result)
 {
-    result = pFilter->color & 0x00FFFFFF;       // without the alpha channel
+    result = FilterData->color & 0x00FFFFFF;       // without the alpha channel
 }
 
 }
@@ -14159,14 +14159,14 @@ class GlowFilter
 public:
     void colorGet(UInt32& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "color" (property getter of the ActionScript class flash.filters.GlowFilter)
 void GlowFilter::colorGet(UInt32& result)
 {
-    result = pFilter->color & 0x00FFFFFF;       // without the alpha channel
+    result = FilterData->color & 0x00FFFFFF;       // without the alpha channel
 }
 
 }
@@ -14220,14 +14220,14 @@ class DisplacementMapFilter
 public:
     void colorSet(Value& result, unsigned long value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "color" (property setter of the ActionScript class flash.filters.DisplacementMapFilter)
 void DisplacementMapFilter::colorSet(Value&, unsigned long value)
 {
-    pFilter->color.SetRgb(value);       // the alpha channel is a property of its own
+    FilterData->color.SetRgb(value);       // the alpha channel is a property of its own
 }
 
 }
@@ -14281,14 +14281,14 @@ class DropShadowFilter
 public:
     void colorSet(Value& result, unsigned long value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "color" (property setter of the ActionScript class flash.filters.DropShadowFilter)
 void DropShadowFilter::colorSet(Value&, unsigned long value)
 {
-    pFilter->color.SetRgb(value);       // the alpha channel is a property of its own
+    FilterData->color.SetRgb(value);       // the alpha channel is a property of its own
 }
 
 }
@@ -14342,14 +14342,14 @@ class GlowFilter
 public:
     void colorSet(Value& result, unsigned long value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "color" (property setter of the ActionScript class flash.filters.GlowFilter)
 void GlowFilter::colorSet(Value&, unsigned long value)
 {
-    pFilter->color.SetRgb(value);       // the alpha channel is a property of its own
+    FilterData->color.SetRgb(value);       // the alpha channel is a property of its own
 }
 
 }
@@ -14383,14 +14383,14 @@ class DisplacementMapFilter
 public:
     void componentXGet(UInt32& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "componentX" (property getter of the ActionScript class flash.filters.DisplacementMapFilter)
 void DisplacementMapFilter::componentXGet(UInt32& result)
 {
-    result = pFilter->componentX;
+    result = FilterData->componentX;
 }
 
 }
@@ -14403,11 +14403,11 @@ void DisplacementMapFilter::componentXGet(UInt32& result)
 // @f4 0x1423e0010  Scaleform/gfx/as3/obj/filters/as3_obj_filters_displacementmapfilter.cpp:123
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_componentXSet {
 struct Data { unsigned char unknown[0x28]; unsigned value; };
-struct Owner { unsigned char unknown[0x40]; Data* data; };
+struct Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter { unsigned char unknown[0x40]; Data* FilterData; };
 
-void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_componentXSet(Owner* self, void*, unsigned long value)
+void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_componentXSet(Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter* self, void*, unsigned long value)
 {
-    self->data->value = value;
+    self->FilterData->value = value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_componentXSet
 
@@ -14436,14 +14436,14 @@ class DisplacementMapFilter
 public:
     void componentYGet(UInt32& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "componentY" (property getter of the ActionScript class flash.filters.DisplacementMapFilter)
 void DisplacementMapFilter::componentYGet(UInt32& result)
 {
-    result = pFilter->componentY;
+    result = FilterData->componentY;
 }
 
 }
@@ -14456,11 +14456,11 @@ void DisplacementMapFilter::componentYGet(UInt32& result)
 // @f4 0x1423e0030  Scaleform/gfx/as3/obj/filters/as3_obj_filters_displacementmapfilter.cpp:136
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_componentYSet {
 struct Data { unsigned char unknown[0x2c]; unsigned value; };
-struct Owner { unsigned char unknown[0x40]; Data* data; };
+struct Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter { unsigned char unknown[0x40]; Data* FilterData; };
 
-void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_componentYSet(Owner* self, void*, unsigned long value)
+void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_componentYSet(Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter* self, void*, unsigned long value)
 {
-    self->data->value = value;
+    self->FilterData->value = value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_componentYSet
 
@@ -14523,14 +14523,14 @@ class DropShadowFilter
 public:
     void distanceGet(double& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "distance" (property getter of the ActionScript class flash.filters.DropShadowFilter)
 void DropShadowFilter::distanceGet(double& result)
 {
-    result = pFilter->distance * 0.05f;
+    result = FilterData->distance * 0.05f;
 }
 
 }
@@ -14668,14 +14668,14 @@ class DropShadowFilter
 public:
     void hideObjectGet(bool& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "hideObject" (property getter of the ActionScript class flash.filters.DropShadowFilter)
 void DropShadowFilter::hideObjectGet(bool& result)
 {
-    result = (pFilter->flags & FilterParameters::Flag_HideObject) != 0;
+    result = (FilterData->flags & FilterParameters::Flag_HideObject) != 0;
 }
 
 }
@@ -14712,15 +14712,15 @@ class DropShadowFilter
 public:
     void hideObjectSet(const Value& result, bool value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "hideObject" (property setter of the ActionScript class flash.filters.DropShadowFilter)
 void DropShadowFilter::hideObjectSet(const Value&, bool value)
 {
     // The game only ever sets the flag; false leaves it as it is.
-    pFilter->flags |= value ? FilterParameters::Flag_HideObject : 0;
+    FilterData->flags |= value ? FilterParameters::Flag_HideObject : 0;
 }
 
 }
@@ -14940,14 +14940,14 @@ class DropShadowFilter
 public:
     void innerGet(bool& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "inner" (property getter of the ActionScript class flash.filters.DropShadowFilter)
 void DropShadowFilter::innerGet(bool& result)
 {
-    result = (pFilter->flags & FilterParameters::Flag_Inner) != 0;
+    result = (FilterData->flags & FilterParameters::Flag_Inner) != 0;
 }
 
 }
@@ -14982,14 +14982,14 @@ class GlowFilter
 public:
     void innerGet(bool& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "inner" (property getter of the ActionScript class flash.filters.GlowFilter)
 void GlowFilter::innerGet(bool& result)
 {
-    result = (pFilter->flags & FilterParameters::Flag_Inner) != 0;
+    result = (FilterData->flags & FilterParameters::Flag_Inner) != 0;
 }
 
 }
@@ -15026,15 +15026,15 @@ class DropShadowFilter
 public:
     void innerSet(const Value& result, bool value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "inner" (property setter of the ActionScript class flash.filters.DropShadowFilter)
 void DropShadowFilter::innerSet(const Value&, bool value)
 {
     // The game only ever sets the flag; false leaves it as it is.
-    pFilter->flags |= value ? FilterParameters::Flag_Inner : 0;
+    FilterData->flags |= value ? FilterParameters::Flag_Inner : 0;
 }
 
 }
@@ -15071,15 +15071,15 @@ class GlowFilter
 public:
     void innerSet(const Value& result, bool value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "inner" (property setter of the ActionScript class flash.filters.GlowFilter)
 void GlowFilter::innerSet(const Value&, bool value)
 {
     // The game only ever sets the flag; false leaves it as it is.
-    pFilter->flags |= value ? FilterParameters::Flag_Inner : 0;
+    FilterData->flags |= value ? FilterParameters::Flag_Inner : 0;
 }
 
 }
@@ -15150,14 +15150,14 @@ class DropShadowFilter
 public:
     void knockoutGet(bool& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "knockout" (property getter of the ActionScript class flash.filters.DropShadowFilter)
 void DropShadowFilter::knockoutGet(bool& result)
 {
-    result = (pFilter->flags & FilterParameters::Flag_Knockout) != 0;
+    result = (FilterData->flags & FilterParameters::Flag_Knockout) != 0;
 }
 
 }
@@ -15192,14 +15192,14 @@ class GlowFilter
 public:
     void knockoutGet(bool& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "knockout" (property getter of the ActionScript class flash.filters.GlowFilter)
 void GlowFilter::knockoutGet(bool& result)
 {
-    result = (pFilter->flags & FilterParameters::Flag_Knockout) != 0;
+    result = (FilterData->flags & FilterParameters::Flag_Knockout) != 0;
 }
 
 }
@@ -15276,15 +15276,15 @@ class DropShadowFilter
 public:
     void knockoutSet(const Value& result, bool value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "knockout" (property setter of the ActionScript class flash.filters.DropShadowFilter)
 void DropShadowFilter::knockoutSet(const Value&, bool value)
 {
     // The game only ever sets the flag; false leaves it as it is.
-    pFilter->flags |= value ? FilterParameters::Flag_Knockout : 0;
+    FilterData->flags |= value ? FilterParameters::Flag_Knockout : 0;
 }
 
 }
@@ -15321,15 +15321,15 @@ class GlowFilter
 public:
     void knockoutSet(const Value& result, bool value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "knockout" (property setter of the ActionScript class flash.filters.GlowFilter)
 void GlowFilter::knockoutSet(const Value&, bool value)
 {
     // The game only ever sets the flag; false leaves it as it is.
-    pFilter->flags |= value ? FilterParameters::Flag_Knockout : 0;
+    FilterData->flags |= value ? FilterParameters::Flag_Knockout : 0;
 }
 
 }
@@ -15377,17 +15377,17 @@ public:
     void* pTraits;
     void* DynAttrs;
     void* pUserDataHolder;
-    void* unk40;
-    BitmapData* m_48;
+    void* FilterData;
+    BitmapData* MapBitmap;
 
     void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapBitmapGet_SPtr(BitmapData** dst);
 };
 
 void DisplacementMapFilter::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapBitmapGet_SPtr(BitmapData** result)
 {
-    if (&m_48 == result)
+    if (&MapBitmap == result)
         return;
-    BitmapData* src = m_48;
+    BitmapData* src = MapBitmap;
     if (src)
         src->RefCount = (src->RefCount + 1) & 0x8FBFFFFF;
     BitmapData* old = *result;
@@ -15402,7 +15402,7 @@ void DisplacementMapFilter::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementM
         }
     }
 assign:
-    *result = m_48;
+    *result = MapBitmap;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapBitmapGet_SPtr
 
@@ -15416,7 +15416,7 @@ struct RenderNode {
 };
 
 struct DisplayPointer {
-    DisplayObject* object;
+    DisplayObject* pObject;
     DisplayPointer& Scaleform_GFx_AS3_SPtr_SetPtr_BitmapData(DisplayObject* source);
 };
 
@@ -15438,8 +15438,8 @@ struct RenderBinding {
 
 struct DisplayBinding {
     uint64_t displayState[8];
-    RenderBinding* renderBinding;
-    DisplayPointer source;
+    RenderBinding* FilterData;
+    DisplayPointer MapBitmap;
 
     void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapBitmapSet(void*, DisplayObject* display);
 };
@@ -15447,11 +15447,11 @@ struct DisplayBinding {
 void DisplayBinding::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapBitmapSet(void*, DisplayObject* display)
 {
     RenderBinding* binding;
-    source.Scaleform_GFx_AS3_SPtr_SetPtr_BitmapData(display);
+    MapBitmap.Scaleform_GFx_AS3_SPtr_SetPtr_BitmapData(display);
     RenderNode* replacement = 0;
-    if (source.object)
+    if (MapBitmap.pObject)
         replacement = Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getDrawableImageFromBitmapData(display, display);
-    binding = renderBinding;
+    binding = FilterData;
     binding->SetNode(replacement);
 }
 
@@ -15489,7 +15489,7 @@ namespace Instances { namespace fl_geom {
 class Point
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
     double x;
     double y;
 };
@@ -15504,14 +15504,14 @@ class DisplacementMapFilter
 public:
     void mapPointGet(SPtr<fl_geom::Point>& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "mapPoint" (property getter of the ActionScript class flash.filters.DisplacementMapFilter)
 void DisplacementMapFilter::mapPointGet(SPtr<fl_geom::Point>& result)
 {
-    const FilterParameters* const filter = pFilter;
+    const FilterParameters* const filter = FilterData;
     fl_geom::Point* const point = result.pObject;
     point->x = filter->offset.x;
     point->y = filter->offset.y;
@@ -15558,7 +15558,7 @@ namespace Instances { namespace fl_geom {
 class Point
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
     double x;
     double y;
 };
@@ -15573,14 +15573,14 @@ class DisplacementMapFilter
 public:
     void mapPointSet(const Value& result, fl_geom::Point* value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "mapPoint" (property setter of the ActionScript class flash.filters.DisplacementMapFilter)
 void DisplacementMapFilter::mapPointSet(const Value&, fl_geom::Point* value)
 {
-    FilterParameters* const filter = pFilter;
+    FilterParameters* const filter = FilterData;
     if (value)
         filter->offset = FilterOffset(static_cast<float>(value->x), static_cast<float>(value->y));
     else
@@ -15758,14 +15758,14 @@ class DisplacementMapFilter
 public:
     void modeGet(ASString& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "mode" (property getter of the ActionScript class flash.filters.DisplacementMapFilter)
 void DisplacementMapFilter::modeGet(ASString& result)
 {
-    result = GetModeName(pFilter->mode);
+    result = GetModeName(FilterData->mode);
 }
 
 }
@@ -15814,8 +15814,8 @@ class DisplacementMapFilter
 public:
     void modeSet(const Value& result, const ASString& value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "mode" (property setter of the ActionScript class flash.filters.DisplacementMapFilter)
@@ -15823,15 +15823,15 @@ void DisplacementMapFilter::modeSet(const Value&, const ASString& value)
 {
     // Every name stores the first mode.
     if (value == "wrap")
-        pFilter->mode = 0;
+        FilterData->mode = 0;
     else if (value == "clamp")
-        pFilter->mode = 0;
+        FilterData->mode = 0;
     else if (value == "ignore")
-        pFilter->mode = 0;
+        FilterData->mode = 0;
     else if (value == "color")
-        pFilter->mode = 0;
+        FilterData->mode = 0;
     else
-        pFilter->mode = 0;
+        FilterData->mode = 0;
 }
 
 }
@@ -15880,39 +15880,39 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_qualityGet(uint64_t 
 // @f4 0x1423e0910  Scaleform/gfx/as3/obj/filters/as3_obj_filters_blurfilter.cpp:85
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_qualityGet {
 struct Data { unsigned char unknown[0x1c]; unsigned value; };
-    struct BlurFilter { unsigned char unknown[0x40]; Data* data;
+    struct BlurFilter { unsigned char unknown[0x40]; Data* FilterData;
     void qualityGet(unsigned* result) const;
 };
 
 void BlurFilter::qualityGet(unsigned* result) const
 {
-    *result = data->value;
+    *result = FilterData->value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_qualityGet
 
 // @f4 0x1423e0920  Scaleform/gfx/as3/obj/filters/as3_obj_filters_dropshadowfilter.cpp:210
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_qualityGet {
 struct Data { unsigned char unknown[0x1c]; unsigned value; };
-    struct DropShadowFilter { unsigned char unknown[0x40]; Data* data;
+    struct DropShadowFilter { unsigned char unknown[0x40]; Data* FilterData;
     void qualityGet(unsigned* result) const;
 };
 
 void DropShadowFilter::qualityGet(unsigned* result) const
 {
-    *result = data->value;
+    *result = FilterData->value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_qualityGet
 
 // @f4 0x1423e0930  Scaleform/gfx/as3/obj/filters/as3_obj_filters_glowfilter.cpp:159
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_qualityGet {
 struct Data { unsigned char unknown[0x1c]; unsigned value; };
-    struct GlowFilter { unsigned char unknown[0x40]; Data* data;
+    struct GlowFilter { unsigned char unknown[0x40]; Data* FilterData;
     void qualityGet(unsigned* result) const;
 };
 
 void GlowFilter::qualityGet(unsigned* result) const
 {
-    *result = data->value;
+    *result = FilterData->value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_qualityGet
 
@@ -15976,8 +15976,8 @@ class BlurFilter
 public:
     void qualitySet(Value& result, SInt32 value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "quality" (property setter of the ActionScript class flash.filters.BlurFilter)
@@ -15985,7 +15985,7 @@ void BlurFilter::qualitySet(Value&, SInt32 value)
 {
     const unsigned int maxPasses = 15;
     const unsigned int passes = value;
-    pFilter->passes = passes < maxPasses ? passes : maxPasses;
+    FilterData->passes = passes < maxPasses ? passes : maxPasses;
 }
 
 }
@@ -16022,8 +16022,8 @@ class DropShadowFilter
 public:
     void qualitySet(Value& result, SInt32 value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "quality" (property setter of the ActionScript class flash.filters.DropShadowFilter)
@@ -16031,7 +16031,7 @@ void DropShadowFilter::qualitySet(Value&, SInt32 value)
 {
     const unsigned int maxPasses = 15;
     const unsigned int passes = value;
-    pFilter->passes = passes < maxPasses ? passes : maxPasses;
+    FilterData->passes = passes < maxPasses ? passes : maxPasses;
 }
 
 }
@@ -16068,8 +16068,8 @@ class GlowFilter
 public:
     void qualitySet(Value& result, SInt32 value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "quality" (property setter of the ActionScript class flash.filters.GlowFilter)
@@ -16077,7 +16077,7 @@ void GlowFilter::qualitySet(Value&, SInt32 value)
 {
     const unsigned int maxPasses = 15;
     const unsigned int passes = value;
-    pFilter->passes = passes < maxPasses ? passes : maxPasses;
+    FilterData->passes = passes < maxPasses ? passes : maxPasses;
 }
 
 }
@@ -16111,14 +16111,14 @@ class DisplacementMapFilter
 public:
     void scaleXGet(double& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "scaleX" (property getter of the ActionScript class flash.filters.DisplacementMapFilter)
 void DisplacementMapFilter::scaleXGet(double& result)
 {
-    result = pFilter->scaleX;
+    result = FilterData->scaleX;
 }
 
 }
@@ -16154,14 +16154,14 @@ class DisplacementMapFilter
 public:
     void scaleXSet(const Value& result, double value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "scaleX" (property setter of the ActionScript class flash.filters.DisplacementMapFilter)
 void DisplacementMapFilter::scaleXSet(const Value&, double value)
 {
-    pFilter->scaleX = static_cast<float>(value);
+    FilterData->scaleX = static_cast<float>(value);
 }
 
 }
@@ -16194,14 +16194,14 @@ class DisplacementMapFilter
 public:
     void scaleYGet(double& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "scaleY" (property getter of the ActionScript class flash.filters.DisplacementMapFilter)
 void DisplacementMapFilter::scaleYGet(double& result)
 {
-    result = pFilter->scaleY;
+    result = FilterData->scaleY;
 }
 
 }
@@ -16236,14 +16236,14 @@ class DisplacementMapFilter
 public:
     void scaleYSet(const Value& result, double value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "scaleY" (property setter of the ActionScript class flash.filters.DisplacementMapFilter)
 void DisplacementMapFilter::scaleYSet(const Value&, double value)
 {
-    pFilter->scaleY = static_cast<float>(value);
+    FilterData->scaleY = static_cast<float>(value);
 }
 
 }
@@ -16499,14 +16499,14 @@ class DropShadowFilter
 public:
     void strengthGet(double& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "strength" (property getter of the ActionScript class flash.filters.DropShadowFilter)
 void DropShadowFilter::strengthGet(double& result)
 {
-    result = pFilter->strength;
+    result = FilterData->strength;
 }
 
 }
@@ -16539,14 +16539,14 @@ class GlowFilter
 public:
     void strengthGet(double& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "strength" (property getter of the ActionScript class flash.filters.GlowFilter)
 void GlowFilter::strengthGet(double& result)
 {
-    result = pFilter->strength;
+    result = FilterData->strength;
 }
 
 }
@@ -16612,14 +16612,14 @@ class DropShadowFilter
 public:
     void strengthSet(const Value& result, double value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "strength" (property setter of the ActionScript class flash.filters.DropShadowFilter)
 void DropShadowFilter::strengthSet(const Value&, double value)
 {
-    pFilter->strength = static_cast<float>(value);
+    FilterData->strength = static_cast<float>(value);
 }
 
 }
@@ -16654,14 +16654,14 @@ class GlowFilter
 public:
     void strengthSet(const Value& result, double value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    FilterParameters* pFilter;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    FilterParameters* FilterData;
 };
 
 // src: STRING "strength" (property setter of the ActionScript class flash.filters.GlowFilter)
 void GlowFilter::strengthSet(const Value&, double value)
 {
-    pFilter->strength = static_cast<float>(value);
+    FilterData->strength = static_cast<float>(value);
 }
 
 }
@@ -16748,9 +16748,9 @@ struct AS3VM
 {
     void* unk00;
     void* unk08;
-    void* unk10;
-    void* unk18;
-    FlashUI* pUI;
+    void* StringManagerRef;
+    void* GC;
+    FlashUI* UI;
 };
 
 struct ClassTraits
@@ -16760,16 +16760,16 @@ struct ClassTraits
     void* unk10;
     void* unk18;
     void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
+    void* FirstOwnSlotNum;
+    void* Parent;
+    void* VArray_Data_Data;
+    void* VArray_Data_Size;
+    void* VArray_Data_Policy;
+    void* Set;
+    void* FirstOwnSlotInd;
+    void* FixedValueSlotNumber;
     void* unk68;
-    void* unk70;
+    void* Flags;
     void* unk78;
     AS3VM* pVM;
 };
@@ -16843,7 +16843,7 @@ void Scaleform::GFx::AS3::Instances::fl_filters::BevelFilter::typeSet(const Scal
     else if (strcmp(pType, "outer") == 0)
         GetBevelFilterData()->Mode &= ~0x20;
     else if (strcmp(pType, "full") == 0)
-        pTraits->pVM->pUI->Output(2, "The method instance::BevelFilter::typeSet() - full is not implemented\n");
+        pTraits->pVM->UI->Output(2, "The method instance::BevelFilter::typeSet() - full is not implemented\n");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_typeSet
 

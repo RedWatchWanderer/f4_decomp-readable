@@ -25,7 +25,7 @@ void NiPoint3_SDMShutdown()
 namespace ns_NiPoint3_UnitizeVectors {
 extern const unsigned* NiPoint3_ms_pSqrtTable;
 
-struct MeshNormal
+struct NiPoint3
 {
     float x, y, z;
 
@@ -57,11 +57,11 @@ struct MeshNormal
 };
 
 // src: triangle geometry callers and the shared square-root table
-void NormalizeMeshNormals(MeshNormal* pkV, unsigned uiNum, unsigned uiStride)
+void NormalizeMeshNormals(NiPoint3* pkV, unsigned uiNum, unsigned uiStride)
 {
     for (unsigned i = 0; i < uiNum; ++i) {
         pkV->Normalize();
-        pkV = reinterpret_cast<MeshNormal*>(reinterpret_cast<char*>(pkV) + uiStride);
+        pkV = reinterpret_cast<NiPoint3*>(reinterpret_cast<char*>(pkV) + uiStride);
     }
 }
 }   // namespace ns_NiPoint3_UnitizeVectors

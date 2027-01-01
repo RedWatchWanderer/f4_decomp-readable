@@ -61,8 +61,8 @@ struct hkRefPtr {
 };
 
 struct hkbEventProperty {
-    int32_t id;          // +0x00
-    hkRefPtr payload;    // +0x08
+    int32_t m_id;          // +0x00
+    hkRefPtr m_payload;    // +0x08
 };
 
 class hkbNode_ctor_ {
@@ -86,21 +86,21 @@ public:
     BSEventOnDeactivateModifier(const BSEventOnDeactivateModifier& o);
     virtual ~BSEventOnDeactivateModifier();
 
-    hkbEventProperty event;          // +0x58
+    hkbEventProperty m_event;          // +0x58
 };
 
 BSEventOnDeactivateModifier::BSEventOnDeactivateModifier(const BSEventOnDeactivateModifier& arToCopy)
     : hkbModifier(arToCopy)
 {
-    event.id = arToCopy.event.id;
-    event.payload.pntr = 0;
+    m_event.m_id = arToCopy.m_event.m_id;
+    m_event.m_payload.pntr = 0;
     {
-        hkReferencedObject* e = arToCopy.event.payload.pntr;
+        hkReferencedObject* e = arToCopy.m_event.m_payload.pntr;
         if (e)
             AddReference(e);
-        if (event.payload.pntr)
-            RemoveReference(event.payload.pntr);
-        event.payload.pntr = e;
+        if (m_event.m_payload.pntr)
+            RemoveReference(m_event.m_payload.pntr);
+        m_event.m_payload.pntr = e;
     }
     flags.Or(3);
 }

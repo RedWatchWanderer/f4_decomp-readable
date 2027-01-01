@@ -92,7 +92,7 @@ public:
     virtual BSMultiBoundRoom* GetMultiBoundRoom(); // +0x218 (slot 67)
 
     unsigned char pad_0008[0x138];
-    BSMultiBound* pMultiBound; // +0x140
+    BSMultiBound* spMultiBound; // +0x140
 };
 
 class TESObjectCELL {
@@ -109,15 +109,15 @@ void TESObjectREFR_SetMultiBoundRef(TESObjectREFR* apRef, TESObjectREFR* apMulti
 }
 
 struct AttachVisitorClosure {
-    const ObjectRefHandleBTreePolicy* pVisited;   // +0x00
-    const bool* pbRoomsOnly;                      // +0x08
-    const bool* pbAllowNonRoom;                   // +0x10
-    TESObjectREFR* const* ppRef;                  // +0x18
-    NiAVObject* const* ppObj;                     // +0x20
-    TESObjectCELL* pCell;                         // +0x28
-    bool* pbAttached;                             // +0x30
-    bool* pbOutFlag;                              // +0x38
-    const bool* pbFlag;                           // +0x40
+    const ObjectRefHandleBTreePolicy* arMultiboundsExamined;   // +0x00
+    const bool* aForceRoomTest;                      // +0x08
+    const bool* aFindMultibound;                   // +0x10
+    TESObjectREFR* const* apRef;                  // +0x18
+    NiAVObject* const* apRef3D;                     // +0x20
+    TESObjectCELL* __this;                         // +0x28
+    bool* foundAttach;                             // +0x30
+    bool* arFoundRoom;                              // +0x38
+    const bool* aMultipleRoomTest;                           // +0x40
 };
 
 ForEachResult TESObjectCELL_lambda_2c43fc5d_operator_call(AttachVisitorClosure* apClosure, const ObjectRefHandle& ahBoundRef, BSMultiBoundNode* const* aspBoundNode)
@@ -125,31 +125,31 @@ ForEachResult TESObjectCELL_lambda_2c43fc5d_operator_call(AttachVisitorClosure* 
     NiPointer<TESObjectREFR> spRef(ResolveHandleRef(ahBoundRef));
     if (spRef) {
         BSMultiBoundNode* pNode = *aspBoundNode;
-        if (pNode && !apClosure->pVisited->QContainsKeyImpl(ahBoundRef)) {
-            if (!*apClosure->pbRoomsOnly || *apClosure->pbAllowNonRoom || pNode->GetMultiBoundRoom()) {
-                if (!*apClosure->pbRoomsOnly) {
-                    TESObjectREFR* pRef = *apClosure->ppRef;
-                    BSMultiBound* pMB = (*aspBoundNode)->pMultiBound;
+        if (pNode && !apClosure->arMultiboundsExamined->QContainsKeyImpl(ahBoundRef)) {
+            if (!*apClosure->aForceRoomTest || *apClosure->aFindMultibound || pNode->GetMultiBoundRoom()) {
+                if (!*apClosure->aForceRoomTest) {
+                    TESObjectREFR* pRef = *apClosure->apRef;
+                    BSMultiBound* pMB = (*aspBoundNode)->spMultiBound;
                     if (pMB && TESObjectREFR_QBoundInsideMultibound(pRef, pMB)) {
                         ObjectRefHandle tmpHandle = ahBoundRef;
-                        BSMultiBoundNode* pboundnode = TESObjectCELL_GetMultiBoundNode((*apClosure->ppRef)->pParentCell, &tmpHandle);
+                        BSMultiBoundNode* pboundnode = TESObjectCELL_GetMultiBoundNode((*apClosure->apRef)->pParentCell, &tmpHandle);
                         if (pboundnode) {
-                            TESObjectCELL* pParentCell = (*apClosure->ppRef)->pParentCell;
-                            BSPortalGraph* pGraph = apClosure->pCell->GetPortalGraph();
-                            AttachTo(pParentCell, *apClosure->ppRef, reinterpret_cast<NiNode*>(pboundnode), *apClosure->ppObj, pGraph);
-                            *apClosure->pbAttached = true;
-                            TESObjectREFR_SetMultiBoundRef(*apClosure->ppRef, spRef);
+                            TESObjectCELL* pParentCell = (*apClosure->apRef)->pParentCell;
+                            BSPortalGraph* pGraph = apClosure->__this->GetPortalGraph();
+                            AttachTo(pParentCell, *apClosure->apRef, reinterpret_cast<NiNode*>(pboundnode), *apClosure->apRef3D, pGraph);
+                            *apClosure->foundAttach = true;
+                            TESObjectREFR_SetMultiBoundRef(*apClosure->apRef, spRef);
                         }
                         goto done;
                     }
                 }
                 if ((*aspBoundNode)->GetMultiBoundRoom()) {
-                    *apClosure->pbAttached = apClosure->pCell->AttachObjectToRoom(
-                        *apClosure->ppRef, *apClosure->ppObj, spRef, *apClosure->pbOutFlag, *apClosure->pbFlag);
+                    *apClosure->foundAttach = apClosure->__this->AttachObjectToRoom(
+                        *apClosure->apRef, *apClosure->apRef3D, spRef, *apClosure->arFoundRoom, *apClosure->aMultipleRoomTest);
                 }
             }
         }
     }
 done:
-    return *apClosure->pbAttached ? kStop : kContinue;
+    return *apClosure->foundAttach ? kStop : kContinue;
 }

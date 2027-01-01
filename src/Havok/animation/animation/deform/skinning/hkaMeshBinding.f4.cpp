@@ -26,22 +26,22 @@ struct hkRefPtr_hkaSkeleton
     uint64_t unk00;   // 00
 };
 
-struct hkArray_hkaMeshBinding_Mapping_hkContainerHeapAl_5bd9
+struct hkArray_hkaMeshBinding_Mapping
 {
-    hkArray_hkaMeshBinding_Mapping_hkContainerHeapAl_5bd9() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_hkaMeshBinding_Mapping() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
-struct hkArray_hkTransformf_hkContainerHeapAllocator
+struct hkArray_hkTransformf
 {
-    hkArray_hkTransformf_hkContainerHeapAllocator() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_hkTransformf() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
 class hkaMeshBinding : public hkReferencedObject
@@ -53,8 +53,8 @@ public:
     hkStringPtr m_originalSkeletonName;   // 18
     hkStringPtr m_name;   // 20
     hkRefPtr_hkaSkeleton m_skeleton;   // 28 hkRefPtr<hkaSkeleton>
-    hkArray_hkaMeshBinding_Mapping_hkContainerHeapAl_5bd9 m_mappings;   // 30 hkArray<hkaMeshBinding::Mapping,hkContainerHeapAllocator>
-    hkArray_hkTransformf_hkContainerHeapAllocator m_boneFromSkinMeshTransforms;   // 40 hkArray<hkTransformf,hkContainerHeapAllocator>
+    hkArray_hkaMeshBinding_Mapping m_mappings;   // 30 hkArray<hkaMeshBinding::Mapping,hkContainerHeapAllocator>
+    hkArray_hkTransformf m_boneFromSkinMeshTransforms;   // 40 hkArray<hkTransformf,hkContainerHeapAllocator>
 };
 
 hkaMeshBinding::hkaMeshBinding()

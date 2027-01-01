@@ -206,18 +206,18 @@ public:
 
 class ExtraDataList {
     char header[8];
-    BaseExtraList list;
-    mutable BSReadWriteLock lock;
+    BaseExtraList ExtraData;
+    mutable BSReadWriteLock ExtraRWLock;
 public:
     BSExtraData* GetExtraData(unsigned char type) const {
-        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> guard(lock);
-        return list.GetExtraData(type);
+        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> guard(ExtraRWLock);
+        return ExtraData.GetExtraData(type);
     }
 };
 
 struct LOADED_REF_DATA {
     char data[0x20];
-    unsigned short flags;
+    unsigned short iFlags;
     enum { QueuedAnimation = 1 << 9, ProcessAnimationEvents = 1 << 10 };
 };
 
@@ -246,12 +246,12 @@ public:
     bool GetLoadedDataFlag(unsigned int mask) const {
         // Q14: Keep the missing-data return separate from the flag test.
         if (pLoadedData)
-            return (pLoadedData->flags & mask) != 0;
+            return (pLoadedData->iFlags & mask) != 0;
         return false;
     }
     void ClearLoadedDataFlag(unsigned int mask) {
         if (pLoadedData)
-            pLoadedData->flags &= ~mask;
+            pLoadedData->iFlags &= ~mask;
     }
 protected:
     virtual void EventSuccessfullyProcessed();
@@ -319,7 +319,7 @@ namespace
 {
     struct InactiveGraphCheckFunctor
     {
-        bool& inactive;
+        bool& bisInactive;
     };
 }
 
@@ -390,20 +390,20 @@ struct ScopedMemoryContext
 struct BSAnimationUpdateData
 {
     BSAnimationUpdateData(float afTimeDelta)
-        : fTime(afTimeDelta), pad08(0), pad10(0), bFlag0(false), bFlag1(false), bFlag2(false), bFlag3(true),
-          bFlag4(true), bFlag5(true)
+        : fDeltaTime(afTimeDelta), pad08(0), pad10(0), bFlag0(false), bFlag1(false), bForceUpdate(false), bCanInterpolate(true),
+          bVisible(true), bEnableFootIK(true)
     {
     }
 
-    float fTime;        // 0x00
+    float fDeltaTime;        // 0x00
     NiPoint3* pad08;        // 0x08
     IPostAnimationChannelUpdateFunctor* pad10;        // 0x10
     bool bFlag0;        // 0x18
     bool bFlag1;        // 0x19
-    bool bFlag2;        // 0x1a (mandatory update)
-    bool bFlag3;        // 0x1b
-    bool bFlag4;        // 0x1c
-    bool bFlag5;        // 0x1d
+    bool bForceUpdate;        // 0x1a (mandatory update)
+    bool bCanInterpolate;        // 0x1b
+    bool bVisible;        // 0x1c
+    bool bEnableFootIK;        // 0x1d
 };
 
 enum BIPED_OBJECT
@@ -635,7 +635,7 @@ void TESObjectREFR::UpdateAnimation_GraphManager(float afDelta)
 {
     ScopedMemoryContext memoryContext(0x73);
     BSAnimationUpdateData updateData(afDelta);
-    updateData.bFlag2 = GetHasMandatoryAnimUpdate();
+    updateData.bForceUpdate = GetHasMandatoryAnimUpdate();
     ModifyAnimationUpdateData(updateData);
     UpdateAnimationGraphManager(updateData);
     updateData.pad10 = 0;
@@ -741,7 +741,7 @@ public:
 
     uint32_t uiCapacity;
     void* pHeap;
-    uint32_t uiSize;
+    uint32_t iSize;
 };
 
 class BSAnimationGraphManager {
@@ -758,7 +758,7 @@ void BSAnimationGraphManager::ForEachAnimationGraph(const ReleaseGraphFunctor& a
 {
     MemoryContextScope Context(0x73);
     BSAutoLock<BSSpinLock> Lock(slUpdateLock);
-    for (uint32_t i = 0; i < spGraphA.uiSize; ++i) {
+    for (uint32_t i = 0; i < spGraphA.iSize; ++i) {
         const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>& spGraph = spGraphA.QData()[i];
         if (spGraph.pPtr) {
             arFunctorC(spGraph);
@@ -780,15 +780,15 @@ struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer()
     {
-        T* p = pObject;
+        T* p = pPtr;
         if (p && !_InterlockedDecrement(&p->uiRefCount)) {
             delete p;
         }
     }
-    T* pObject;
+    T* pPtr;
 };
 
 class IAnimationStreamRead {
@@ -809,7 +809,7 @@ public:
 
 struct BIPOBJECT {
     char pad00[0x40];
-    IAnimationGraphManagerHolder* pGraphHolder;
+    IAnimationGraphManagerHolder* spObjectGraphManager;
     char pad48[0x58 - 0x48];
 };
 
@@ -818,7 +818,7 @@ struct LoadBipedObjectsFunctor {
     AnimationStreamLoadGame& rLoadGameStream;
     bool operator()(const BIPOBJECT& arObject) const
     {
-        IAnimationGraphManagerHolder* pHolder = arObject.pGraphHolder;
+        IAnimationGraphManagerHolder* pHolder = arObject.spObjectGraphManager;
         BSTSmartPointer<BSAnimationGraphManager> spManager;
         if (pHolder) {
             pHolder->GetAnimationGraphManagerImpl(spManager);
@@ -862,15 +862,15 @@ struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer()
     {
-        T* p = pObject;
+        T* p = pPtr;
         if (p && !_InterlockedDecrement(&p->uiRefCount)) {
             delete p;
         }
     }
-    T* pObject;
+    T* pPtr;
 };
 
 
@@ -886,7 +886,7 @@ public:
 
 struct BIPOBJECT {
     char pad00[0x40];
-    IAnimationGraphManagerHolder* pGraphHolder;
+    IAnimationGraphManagerHolder* spObjectGraphManager;
     char pad48[0x58 - 0x48];
 };
 
@@ -894,7 +894,7 @@ struct SaveBipedObjectsFunctor {
     AnimationStreamSaveGame& rSaveGameStream;
     bool operator()(const BIPOBJECT& arObject) const
     {
-        IAnimationGraphManagerHolder* pHolder = arObject.pGraphHolder;
+        IAnimationGraphManagerHolder* pHolder = arObject.spObjectGraphManager;
         BSTSmartPointer<BSAnimationGraphManager> spManager;
         if (pHolder) {
             pHolder->GetAnimationGraphManagerImpl(spManager);
@@ -946,14 +946,14 @@ struct Object
     void ExtraDataList_RemoveAnimationGraphManager();
 
     void*           unk00;
-    uint8_t         list[0x18]; // 0x08
-    BSReadWriteLock lock;       // 0x20
+    uint8_t         ExtraData[0x18]; // 0x08
+    BSReadWriteLock ExtraRWLock;       // 0x20
 };
 
 void Object::ExtraDataList_RemoveAnimationGraphManager()
 {
-    WriteLocker locker(&lock);
-    BaseExtraList_RemoveExtra_uchar(list, EXTRA_HAVOKANIM);
+    WriteLocker locker(&ExtraRWLock);
+    BaseExtraList_RemoveExtra_uchar(ExtraData, EXTRA_HAVOKANIM);
 }
 
 // @f4 0x1429ce110  shared/tesforms/world/TESObjectREFR_Animation.cpp:79

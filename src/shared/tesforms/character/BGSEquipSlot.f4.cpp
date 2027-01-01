@@ -316,8 +316,8 @@ public:
     void LoadSoundTagComponent(TESFile* apFile);
 
     uint64_t SourceFiles_pArray;
-    uint32_t formFlags;
-    uint32_t formID;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     uint16_t sInGameFormFlags;
     uint8_t cFormType;
 };
@@ -413,7 +413,7 @@ bool BGSEquipSlot::Load(TESFile* apFile)
                     uint32_t uivalue = 0;
                     apFile->GetChunkData(&uivalue, sizeof(uivalue));
                     const ActorValueInfo* pinfo = ActorValue::RemapActorValueIndex(uivalue);
-                    pConditionActorValue = reinterpret_cast<ActorValueInfo*>(static_cast<uintptr_t>(pinfo ? pinfo->formID : 0));
+                    pConditionActorValue = reinterpret_cast<ActorValueInfo*>(static_cast<uintptr_t>(pinfo ? pinfo->iFormID : 0));
                 } else {
                     uint32_t uitempID = 0;
                     if (apFile->GetChunkData(&uitempID, sizeof(uitempID))) {
@@ -468,13 +468,13 @@ public:
   TESFile *GetFile(int aiIndex);
   static void AddCompileIndex(unsigned int &aiID, TESFile *apFile);
   static TESForm *GetFormByNumericID(unsigned int aiSearchID);
-  bool GetInitialized() const { return ((formFlags >> 3) & 1) != 0; }
+  bool GetInitialized() const { return ((iFormFlags >> 3) & 1) != 0; }
 
-  TESFileArray* sourceFiles;
-  unsigned int formFlags;
-  unsigned int formID;
-  unsigned short changeFlags;
-  unsigned char formType;
+  TESFileArray* SourceFiles;
+  unsigned int iFormFlags;
+  unsigned int iFormID;
+  unsigned short sInGameFormFlags;
+  unsigned char cFormType;
 };
 extern void TESForm_SetInitialized(TESForm *self, bool abInit);
 
@@ -498,7 +498,7 @@ void BGSEquipSlot::InitItemImpl() {
       unsigned int uitempint = static_cast<unsigned int>(reinterpret_cast<unsigned __int64>(ParentSlotA[i]));
       AddCompileIndex(uitempint, GetFile(-1));
       TESForm *pForm = GetFormByNumericID(uitempint);
-      if (pForm && pForm->formType == 0x7c) {
+      if (pForm && pForm->cFormType == 0x7c) {
         ParentSlotA[i] = static_cast<BGSEquipSlot *>(pForm);
       } else {
         ParentSlotA.erase(i);

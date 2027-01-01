@@ -40,12 +40,12 @@ struct EventRegistry {
     bool BSLog_FlushBuffer(uint32_t id, bool enable);
 
     uint8_t unk00[0x18];
-    BSSpinLock lock;
+    BSSpinLock kBufferLock;
 };
 
 // Locked wrapper around the registration update.
 bool EventRegistry::BSLog_FlushBuffer(uint32_t id, bool enable) {
-    LockGuard guard(&lock);
+    LockGuard guard(&kBufferLock);
     return BSLog_FlushBufferToFile(id, enable);
 }
 

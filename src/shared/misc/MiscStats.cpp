@@ -104,7 +104,7 @@ int MiscStatManager__SetVal(const BSFixedString* astrID, int aiVal)
 
 // @f4 0x1401e1260  shared/misc/MiscStats.cpp:78
 namespace ns_MiscStatManager_ModVal {
-struct BSFixedString { uint64_t id; };
+struct BSFixedString { uint64_t pData; };
 
 struct Slot
 {
@@ -128,7 +128,7 @@ int MiscStatManager_ModVal(BSFixedString* astrID, int aiVal, bool abShouldSendSt
     {
         for (uint32_t i = 0; i < MiscStatsA_iSize; i++)
         {
-            if (MiscStatsA[i].key == astrID->id)
+            if (MiscStatsA[i].key == astrID->pData)
             {
                 MiscStatsA[i].count += aiVal;
                 iresult = MiscStatsA[i].count;
@@ -398,7 +398,7 @@ extern "C" unsigned int MiscStatsA_iSize;
 // The object being looked up.  src: reasoned name
 struct BSFixedString
 {
-    void* m_p0;   // 0x00
+    void* pData;   // 0x00
 };
 
 // Finds the entry whose pointer matches and copies its value out.
@@ -411,7 +411,7 @@ bool MiscStatManager_GetValue(BSFixedString* astrID, int* arVal)
         if (found)
             break;
 
-        found = (MiscStatsA[i].m_p0 == astrID->m_p0);
+        found = (MiscStatsA[i].m_p0 == astrID->pData);
         if (found)
             *arVal = MiscStatsA[i].m_i10;
     }
@@ -536,7 +536,7 @@ class BSFixedString {
 public:
     BSFixedString(const BSFixedString& other) { BSFixedString_ctor_2(this, other); }
 private:
-    const char* data;
+    const char* pData;
 };
 
 namespace {
@@ -582,19 +582,19 @@ struct Entry {
 };
 
 struct EntryArray {
-    Entry* entries;
+    Entry* pBuffer;
     uint32_t pad8;
     uint32_t padc;
-    uint32_t count;
+    uint32_t iSize;
 };
 
 int BSTArray_ForEach_MiscStat(EntryArray* arr, IMiscStatVisitor** functor)
 {
     Entry* end = nullptr;
     Entry* it = nullptr;
-    if (arr->count != 0) {
-        it = arr->entries;
-        end = it + arr->count;
+    if (arr->iSize != 0) {
+        it = arr->pBuffer;
+        end = it + arr->iSize;
     }
     int result = 1;
     while (it != end) {
@@ -630,7 +630,7 @@ void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* other) thr
 // Interned engine string.
 struct BSFixedString
 {
-    const char* data;
+    const char* pData;
 
     BSFixedString(const BSFixedString& other) { BSFixedString_ctor_2(this, &other); }
 };
@@ -638,11 +638,11 @@ struct BSFixedString
 // Two names with two values and a flag.
 struct NamedEntry
 {
-    BSFixedString first;   // 0x00
-    BSFixedString second;  // 0x08
-    uint32_t valueA;       // 0x10
-    uint32_t valueB;       // 0x14
-    bool flag;             // 0x18
+    BSFixedString strID;   // 0x00
+    BSFixedString strDisplayName;  // 0x08
+    uint32_t iValue;       // 0x10
+    uint32_t eType;       // 0x14
+    bool bShowIfZero;             // 0x18
 
     NamedEntry* MiscStat_ctor_MiscStats(const NamedEntry& other);
 };
@@ -667,7 +667,7 @@ struct BSFixedString {
 
 struct MiscStat {
     uint64_t strID;  // 00
-    BSFixedString part;  // 08
+    BSFixedString strDisplayName;  // 08
 
     void BSFixedString_ctor();
     MiscStat* MiscStat_ctor_MiscStats_2();
@@ -676,7 +676,7 @@ struct MiscStat {
 MiscStat* MiscStat::MiscStat_ctor_MiscStats_2()
 {
     BSFixedString_ctor();
-    part.BSFixedString_ctor();
+    strDisplayName.BSFixedString_ctor();
     return this;
 }
 }   // namespace ns_MiscStat_ctor_MiscStats_2
@@ -740,21 +740,21 @@ class IMiscStatVisitor;
 
 struct Member8_Arg1
 {
-	char data[0x8];
+	char pData[0x8];
 };
 
 struct Arg1
 {
 	char pad00[0x8];
-	Member8_Arg1 k8;
-	unsigned int u10;
-	unsigned int u14;
-	unsigned char u18;
+	Member8_Arg1 strDisplayName;
+	unsigned int iValue;
+	unsigned int eType;
+	unsigned char bShowIfZero;
 };
 
 struct Object
 {
-	IMiscStatVisitor* p0;
+	IMiscStatVisitor* rVisitor;
 };
 
 class IMiscStatVisitor
@@ -766,8 +766,8 @@ public:
 
 void MiscStatManager_IMiscStatVisitorWrapper_operator_call(Object* apThis, Arg1* arMiscStat)
 {
-	unsigned int u102 = arMiscStat->u10;
-	apThis->p0->Visit(arMiscStat, &arMiscStat->k8, arMiscStat->u14, u102, (unsigned char)arMiscStat->u18);
+	unsigned int u102 = arMiscStat->iValue;
+	apThis->rVisitor->Visit(arMiscStat, &arMiscStat->strDisplayName, arMiscStat->eType, u102, (unsigned char)arMiscStat->bShowIfZero);
 }
 }   // namespace ns_MiscStatManager_IMiscStatVisitorWrapper_operator_call
 
@@ -778,7 +778,7 @@ class BSFixedString
 public:
 	~BSFixedString();
 
-	void* data;
+	void* pData;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -936,13 +936,13 @@ struct Entry
 
 struct EntryArray
 {
-    Entry* data;
+    Entry* pBuffer;
 };
 
 // Destroys count entries starting at index start.
 void BSTArray_MiscStat_BSTArrayHeapAllocator_DestructItems(EntryArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entries = &array->data[aiStartIndex];
+    Entry* entries = &array->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
         entries[i].~Entry();
 }

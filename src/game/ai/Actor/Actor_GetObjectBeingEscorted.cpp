@@ -47,7 +47,7 @@ public:
   static BGSInventoryItem &GetScratchItem();
   struct Stack {
     char refData[16];
-    Stack *spNext;
+    Stack *spNextStack;
     ExtraDataList *spExtra;
   };
   TESBoundObject *pObject;
@@ -103,14 +103,14 @@ enum ForEachResult : int { Continue = 1 };
 }
 struct GetObjectbyPackObjTypeFunctor {
   BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
-  int type;
-  TESBoundObject *object;
-  unsigned count;
+  int ePackObjType;
+  TESBoundObject *pFoundObj;
+  unsigned uiCount;
 };
 struct FindItem {
-  TESBoundObject *object;
-  unsigned refID;
-  bool found;
+  TESBoundObject *pObject;
+  unsigned iID;
+  bool bFound;
 };
 template <class Visitor> struct InventoryVisitor {
   BGSInventoryItem &scratch;
@@ -196,7 +196,7 @@ TESBoundObject *GetObjectBeingEscorted(Actor *actor, unsigned *apuiRefID) {
                 BGSInventoryItem::GetScratchItem(), func};
             TESContainer_ForEachContainerObject_lambda_92c00fa0(container, visitor);
           }
-          result = func.object;
+          result = func.pFoundObj;
         }
         break;
       }
@@ -208,9 +208,9 @@ TESBoundObject *GetObjectBeingEscorted(Actor *actor, unsigned *apuiRefID) {
           for (auto it = inventory->DataA.begin(),
                     last = inventory->DataA.end();
                it != last; ++it) {
-            if (it->pObject == findIt.object) {
-              if (!findIt.refID)
-                findIt.found = true;
+            if (it->pObject == findIt.pObject) {
+              if (!findIt.iID)
+                findIt.bFound = true;
               else {
                 BGSInventoryItem::Stack *stack = it->spStackData;
                 do {
@@ -221,14 +221,14 @@ TESBoundObject *GetObjectBeingEscorted(Actor *actor, unsigned *apuiRefID) {
                   if (handle.iBits != BSUntypedPointerHandle_21_5_hNull) {
                     RefPointer ref;
                     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(handle, ref);
-                    if (ref && ref->iFormID == findIt.refID)
-                      findIt.found = true;
+                    if (ref && ref->iFormID == findIt.iID)
+                      findIt.bFound = true;
                   }
-                  stack = stack->spNext;
-                } while (!findIt.found);
+                  stack = stack->spNextStack;
+                } while (!findIt.bFound);
               }
             }
-            if (findIt.found)
+            if (findIt.bFound)
               break;
           }
 
@@ -237,7 +237,7 @@ TESBoundObject *GetObjectBeingEscorted(Actor *actor, unsigned *apuiRefID) {
               BGSInventoryItem::GetScratchItem(), findIt};
           TESContainer_ForEachContainerObject_lambda_dc0542dd(container, visitor);
         }
-        if (findIt.found) {
+        if (findIt.bFound) {
           if (apuiRefID)
             *apuiRefID = refID;
         } else

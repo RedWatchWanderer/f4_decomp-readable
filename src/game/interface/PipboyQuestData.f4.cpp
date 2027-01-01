@@ -275,11 +275,11 @@ enum BSEventNotifyControl { Continue };
 class TESQuest {
 public:
   char header[20];
-  unsigned formID;
+  unsigned iFormID;
   char state[56];
-  unsigned instanceID;
+  unsigned uiCurrentInstanceID;
   char questInfo[163];
-  unsigned char questType;
+  unsigned char data_ucQuestType;
 };
 namespace TESQuestEvent {
 struct Event {
@@ -294,8 +294,8 @@ public:
 };
 class PipboyObject;
 template <class T, class U> struct BSTTuple {
-  T first;
-  U second;
+  T First;
+  U Second;
 };
 typedef BSTTuple<TESQuest *, unsigned __int64> QuestKey;
 struct PipboyPrimitive {
@@ -313,50 +313,50 @@ struct PipboyPrimitive {
 class PipboyArray {
 public:
   char header[24];
-  PipboyObject **elements;
+  PipboyObject **Elements_pBuffer;
 };
 
 extern void *BSTObjectArenaScrapAlloc_Allocate(const BSTObjectArenaScrapAlloc *, unsigned);
-struct Arena : BSTObjectArenaScrapAlloc {
+struct BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32 : BSTObjectArenaScrapAlloc {
   BSTObjectArenaScrapAlloc *allocator() { return this; }
   struct Page {
-    PipboyObject *data[32];
-    Page *next;
+    PipboyObject *cBuffer[32];
+    Page *pNext;
   };
-  Page *head, **tailLink, *last, *free;
-  PipboyObject **back, **front;
-  unsigned size;
-  Arena()
-      : head(0), tailLink(&head), last(0), free(0), back(0), front(0), size(0) {
+  Page *pHead, **ppTail, *pCurr, *pAvail;
+  PipboyObject **pCurrAddPos, **pCurrHeadPos;
+  unsigned Size;
+  BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32()
+      : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {
   }
   void Grow() {
-    Page *page = free;
+    Page *page = pAvail;
     if (page)
-      free = page->next;
+      pAvail = page->pNext;
     else
       page = static_cast<Page *>(BSTObjectArenaScrapAlloc_Allocate(allocator(), sizeof(Page)));
     if (page) {
-      page->next = 0;
-      *tailLink = page;
-      tailLink = &page->next;
-      last = page;
+      page->pNext = 0;
+      *ppTail = page;
+      ppTail = &page->pNext;
+      pCurr = page;
     } else
-      last = 0;
+      pCurr = 0;
   }
   void Add(PipboyObject *value) {
-    if (!last || back == last->data + 32) {
+    if (!pCurr || pCurrAddPos == pCurr->cBuffer + 32) {
       Grow();
-      back = reinterpret_cast<PipboyObject **>(last);
-      if (!front)
-        front = back;
+      pCurrAddPos = reinterpret_cast<PipboyObject **>(pCurr);
+      if (!pCurrHeadPos)
+        pCurrHeadPos = pCurrAddPos;
     }
-    ++size;
-    new (back++) PipboyObject *(value);
+    ++Size;
+    new (pCurrAddPos++) PipboyObject *(value);
   }
-  ~Arena();
+  ~BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32();
 };
-extern void BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_dtor(Arena *);
-inline Arena::~Arena() { BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_dtor(this); }
+extern void BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_dtor(BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32 *);
+inline BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32::~BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32() { BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_dtor(this); }
 extern void PipboyDataGroup_LockDataGroup(PipboyDataGroup *);
 extern void PipboyDataGroup_UnlockDataGroup(PipboyDataGroup *);
 namespace PlayerCharacterQuestEvent {
@@ -381,7 +381,7 @@ extern PipboyPrimitive *PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMe
 struct QuestVisitor {
   const TESQuestEvent::Event &event;
 };
-extern void BSTObjectArena_ForEach_PipboyObject(Arena *, QuestVisitor &);
+extern void BSTObjectArena_ForEach_PipboyObject(BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32 *, QuestVisitor &);
 // src: PC_PDB_2019 0x140c35640
 BSEventNotifyControl
 PipboyQuestData::ProcessEvent(const TESQuestEvent::Event &arEvent,
@@ -397,24 +397,24 @@ PipboyQuestData::ProcessEvent(const TESQuestEvent::Event &arEvent,
       }
     }
   } else {
-    Arena updatedObjects;
-    if (arEvent.pQuest && arEvent.pQuest->questType == 6) {
+    BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32 updatedObjects;
+    if (arEvent.pQuest && arEvent.pQuest->data_ucQuestType == 6) {
       PipboyObject *quest = GetQuest(PipboyQuestData_MiscQuestKeySC);
       if (quest) {
         PipboyArray *items = PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(quest, PipboyQuestData_ObjectiveArrayKeySC);
         if (items)
           for (unsigned i = 0; i < PipboyArray_GetSize(items); ++i) {
-            PipboyObject *item = items->elements[i];
+            PipboyObject *item = items->Elements_pBuffer[i];
             unsigned form = PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu(item, PipboyQuestData_FormIDKeySC)->value;
             PipboyPrimitive *inst = PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu(item, PipboyQuestData_InstanceKeySC);
-            if (form == arEvent.pQuest->formID &&
-                inst->value == arEvent.pQuest->instanceID) {
+            if (form == arEvent.pQuest->iFormID &&
+                inst->value == arEvent.pQuest->uiCurrentInstanceID) {
               updatedObjects.Add(item);
             }
           }
       }
     } else {
-      QuestKey key = {arEvent.pQuest, arEvent.pQuest->instanceID};
+      QuestKey key = {arEvent.pQuest, arEvent.pQuest->uiCurrentInstanceID};
       PipboyObject *quest = GetQuest(key);
       if (quest) {
         updatedObjects.Add(quest);
@@ -1004,10 +1004,10 @@ public:
 
 
 struct QUEST_DATA {
-    float fUnknown00;  // meaning unknown
-    uint16_t uiUnknown04;  // meaning unknown
-    uint8_t uiUnknown06;  // meaning unknown
-    uint8_t uiUnknown07;  // meaning unknown
+    float fQuestDelayTime;  // meaning unknown
+    uint16_t usFlags;  // meaning unknown
+    uint8_t ucPriority;  // meaning unknown
+    uint8_t ucQuestType;  // meaning unknown
 };
 
 class TESGlobal;
@@ -1068,7 +1068,7 @@ private:
     // @f4-second-body 0x140c38180
     static BSTTuple<TESQuest*, unsigned __int64> GetQuestKey(const BGSInstancedQuestObjective* apQuestObjective)
     {
-        return (apQuestObjective && apQuestObjective->pObjective->pOwnerQuest && apQuestObjective->pObjective->pOwnerQuest->data.uiUnknown07 == 6)
+        return (apQuestObjective && apQuestObjective->pObjective->pOwnerQuest && apQuestObjective->pObjective->pOwnerQuest->data.ucQuestType == 6)
                    ? PipboyQuestData_MiscQuestKeySC
                    : BSTTuple<TESQuest*, unsigned __int64>(apQuestObjective->pObjective->pOwnerQuest, apQuestObjective->uiInstanceID);
     }
@@ -1079,7 +1079,7 @@ void PipboyQuestData::RemoveQuest(const BGSInstancedQuestObjective* apQuestObjec
 {
     const TESQuest* pQuest = apQuestObjective->pObjective->pOwnerQuest;
     // Miscellaneous objectives share a Pip-Boy quest entry.
-    const bool bMisc = pQuest && pQuest->data.uiUnknown07 == 6;
+    const bool bMisc = pQuest && pQuest->data.ucQuestType == 6;
     const unsigned int uiQuestID = bMisc ? 0 : pQuest->GetFormID();
     const unsigned int uiInstanceID = bMisc ? 0 : apQuestObjective->uiInstanceID;
     for (unsigned int i = 0; i < rQuestArray.GetSize(); ++i) {
@@ -1107,16 +1107,16 @@ public:
     T entries[N];
     Page *next;
   };
-  Page *head;
+  Page *pHead;
   Page **next;
   Page *tail;
-  Page *freePages;
-  T *endPos;
-  T *beginPos;
-  unsigned size;
+  Page *pAvail;
+  T *pCurrAddPos;
+  T *pCurrHeadPos;
+  unsigned Size;
   BSTObjectArena()
-      : head(0), next(&head), tail(0), freePages(0), endPos(0), beginPos(0),
-        size(0) {}
+      : pHead(0), next(&pHead), tail(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0),
+        Size(0) {}
   ~BSTObjectArena();
   struct Iterator {
     T *value;
@@ -1133,15 +1133,15 @@ public:
     }
   };
   Iterator end() const {
-    T *current = endPos;
+    T *current = pCurrAddPos;
     if (tail && current >= tail->entries + N && tail->next)
       current = tail->next->entries;
     return Iterator(current, 0);
   }
   Iterator begin() const {
-    return beginPos == endPos ? end() : Iterator(head ? beginPos : 0, head);
+    return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? pCurrHeadPos : 0, pHead);
   }
-  bool empty() const { return size == 0; }
+  bool empty() const { return Size == 0; }
   bool IsInArray(T item) const {
     Iterator it = begin();
     Iterator last = end();
@@ -1420,10 +1420,10 @@ template <typename CharT, int Size, template <typename> class AllocPolicy>
 class BSStringT : public AllocPolicy<CharT> {
 public:
     CharT* pString;
-    uint16_t usLength;
-    uint16_t usMaxLength;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 
-    BSStringT() : pString(nullptr), usLength(0), usMaxLength(0) {}
+    BSStringT() : pString(nullptr), sLen(0), sMaxLen(0) {}
     ~BSStringT() {
         this->Deallocate(pString);
     }
@@ -1437,8 +1437,8 @@ class TESQuest {
 public:
     uint64_t pad00;
     uint64_t pad08;
-    uint32_t uiFormFlags;
-    uint32_t uiFormID;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     uint64_t pad18[7];
     uint32_t uiCurrentInstanceID;
     uint32_t pad54;
@@ -1603,7 +1603,7 @@ void PipboyQuestData::SetObjectiveToPipboyData(
             pQuest->GetActive() &&
             arQuestObjective.pObjective->pOwnerQuest->uiCurrentInstanceID == arQuestObjective.uiInstanceID;
         arObjectiveStructure.CreateMember<bool>(PipboyQuestData_ActiveKeySC, bActive);
-        uint32_t uiFormID = arQuestObjective.pObjective->pOwnerQuest->uiFormID;
+        uint32_t uiFormID = arQuestObjective.pObjective->pOwnerQuest->iFormID;
         arObjectiveStructure.CreateMember<uint32_t>(PipboyQuestData_FormIDKeySC, uiFormID);
         uint32_t uiInstID = arQuestObjective.uiInstanceID;
         arObjectiveStructure.CreateMember<uint32_t>(PipboyQuestData_InstanceKeySC, uiInstID);
@@ -1704,10 +1704,10 @@ public:
 
 class PipboyObject : public PipboyValue {
 public:
-    PropertyIndex<PipboyValue *> fields;
+    PropertyIndex<PipboyValue *> MemberMap;
     template <class T> __forceinline T *get(const BSFixedString &name) const {
         PipboyValue *property = 0;
-        fields.find(name, property);
+        MemberMap.find(name, property);
         return static_cast<T *>(property);
     }
 };
@@ -1728,7 +1728,7 @@ public:
 class BGSQuestObjective {
 public:
     BSFixedString displayText;
-    TESQuest *pOwningQuest;
+    TESQuest *pOwnerQuest;
 };
 enum QUEST_OBJECTIVE_STATE { Undisplayed, Displayed, Completed, CompletedDisplayed, Failed, FailedDisplayed };
 class BGSInstancedQuestObjective {
@@ -1736,7 +1736,7 @@ public:
     BGSQuestObjective *pObjective;
     unsigned uiInstanceID;
     QUEST_OBJECTIVE_STATE eInstanceState;
-    TESQuest *GetQuest() const { return pObjective->pOwningQuest; }
+    TESQuest *GetQuest() const { return pObjective->pOwnerQuest; }
     // Both state tests produce a full-width result before the one-byte property update.
     unsigned IsCompleted() const { return eInstanceState == Completed || eInstanceState == CompletedDisplayed; }
     unsigned IsFailed() const { return eInstanceState == Failed || eInstanceState == FailedDisplayed; }
@@ -1752,17 +1752,17 @@ struct GetQuestTargetInfoFunctor {
 using nsQuestMenuUtils::GetQuestTargetInfoFunctor;
 extern PlayerCharacter *pPlayer_2;
 extern BSFixedString PipboyQuestData_TextKeySC, PipboyQuestData_EnableKeySC, PipboyQuestData_FailedKeySC, PipboyQuestData_CompleteKeySC, PipboyQuestData_ActiveKeySC, PipboyQuestData_TargetIDKeySC;
-struct ObjectiveText {
-    char *data;
-    unsigned short size, capacity;
-    ObjectiveText() : data(0), size(0), capacity(0) {}
-    ~ObjectiveText() {
-        if (char *s = data)
+struct BSStringT_char_1 {
+    char *pString;
+    unsigned short sLen, sMaxLen;
+    BSStringT_char_1() : pString(0), sLen(0), sMaxLen(0) {}
+    ~BSStringT_char_1() {
+        if (char *s = pString)
             MemoryManager::Instance().Deallocate(s, false);
     }
 };
 // GetDisplayText fills the dynamic string buffer by reference.
-extern void BGSInstancedQuestObjective_GetDisplayText(const BGSInstancedQuestObjective *, ObjectiveText &);
+extern void BGSInstancedQuestObjective_GetDisplayText(const BGSInstancedQuestObjective *, BSStringT_char_1 &);
 class BSFixedStringCS {
 public:
     BSStringPool::Entry *pData;
@@ -1798,10 +1798,10 @@ void PipboyQuestData::UpdateObjective(const BGSInstancedQuestObjective &arQuestO
                                       PipboyObject &arObjectiveStructure) {
     bool miscellaneous =
         &arQuestObjective && arQuestObjective.GetQuest() && arQuestObjective.GetQuest()->data.ucQuestType == 6;
-    ObjectiveText objectivetext;
+    BSStringT_char_1 objectivetext;
     BGSInstancedQuestObjective_GetDisplayText(&arQuestObjective, objectivetext);
     {
-        const char *text = objectivetext.data ? objectivetext.data : "";
+        const char *text = objectivetext.pString ? objectivetext.pString : "";
         PipboyPrimitiveValue<BSFixedStringCS> *member =
             arObjectiveStructure.get<PipboyPrimitiveValue<BSFixedStringCS>>(PipboyQuestData_TextKeySC);
         BSFixedStringCS temp;
@@ -1853,7 +1853,7 @@ extern uint64_t PipboyQuestData_DescriptionKeySC;
 
 class BSFixedStringCS {
 public:
-    const char* data;
+    const char* pData;
 
     BSFixedStringCS(const char* text);
     BSFixedStringCS(const BSFixedStringCS& other);
@@ -1861,18 +1861,18 @@ public:
     BSFixedStringCS& operator=(const BSFixedStringCS& other);
 };
 
-struct BSString;
+struct BSStringT_char_1;
 struct TESQuest;
 struct PipboyObject;
-struct PipboyBoolValue;
-struct PipboyStringValue;
+struct PipboyPrimitiveValue_bool;
+struct PipboyPrimitiveValue_BSFixedStringCS;
 
 void MemoryManager_UpdateInitState(char* buffer, uint32_t* initFence);
 void MemoryManager_Deallocate(char* buffer, void* ptr, bool aligned);
 bool TESQuest_GetActive(const TESQuest* quest);
-void TESQuest_GetCurrentJournalText(const TESQuest* quest, BSString* outText);
-PipboyStringValue* PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu(PipboyObject* object, const uint64_t* memberName);
-PipboyBoolValue* PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(PipboyObject* object, const uint64_t* memberName);
+void TESQuest_GetCurrentJournalText(const TESQuest* quest, BSStringT_char_1* outText);
+PipboyPrimitiveValue_BSFixedStringCS* PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu(PipboyObject* object, const uint64_t* memberName);
+PipboyPrimitiveValue_bool* PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(PipboyObject* object, const uint64_t* memberName);
 
 inline void DeallocateMemory(void* ptr) {
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1881,21 +1881,21 @@ inline void DeallocateMemory(void* ptr) {
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
 }
 
-struct BSString {
-    char* text;
-    uint16_t length;
-    uint16_t capacity;
+struct BSStringT_char_1 {
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 
-    BSString() : text(0), length(0), capacity(0) {}
+    BSStringT_char_1() : pString(0), sLen(0), sMaxLen(0) {}
 
-    ~BSString() {
-        if (text) {
-            DeallocateMemory(text);
+    ~BSStringT_char_1() {
+        if (pString) {
+            DeallocateMemory(pString);
         }
     }
 
     const char* c_str() const {
-        return text ? text : "";
+        return pString ? pString : "";
     }
 };
 
@@ -1926,17 +1926,17 @@ struct TESQuest {
     uint64_t hAliasedHandlesA_pBuffer;
     uint64_t unkC0;
     uint64_t unkC8;
-    uint64_t unkD0;
+    uint64_t AliasAccessLock;
     uint64_t pNonDormantLocation;
     uint64_t pQuestCompleteXPGlobal;
     uint64_t cSWFFile_pData;
     uint32_t data_fQuestDelayTime;
-    uint16_t flags;
+    uint16_t data_usFlags;
     uint8_t data_ucPriority;
-    uint8_t questType;
+    uint8_t data_ucQuestType;
 
     bool IsCompleted() const {
-        return (static_cast<uint8_t>(flags >> 1) & 1) != 0;
+        return (static_cast<uint8_t>(data_usFlags >> 1) & 1) != 0;
     }
 };
 
@@ -1951,23 +1951,23 @@ struct PipboyValueBase {
     uint64_t unk10;
 };
 
-struct PipboyBoolValue : PipboyValueBase {
-    bool value;
+struct PipboyPrimitiveValue_bool : PipboyValueBase {
+    bool Value;
 
     void SetValue(bool newValue) {
-        if (value != newValue) {
-            value = newValue;
+        if (Value != newValue) {
+            Value = newValue;
             NotifyChanged();
         }
     }
 };
 
-struct PipboyStringValue : PipboyValueBase {
-    BSFixedStringCS value;
+struct PipboyPrimitiveValue_BSFixedStringCS : PipboyValueBase {
+    BSFixedStringCS Value;
 
     void SetValue(BSFixedStringCS newValue) {
-        if (value.data != newValue.data) {
-            value = newValue;
+        if (Value.pData != newValue.pData) {
+            Value = newValue;
             NotifyChanged();
         }
     }
@@ -1975,45 +1975,45 @@ struct PipboyStringValue : PipboyValueBase {
 
 struct PipboyObject {
     void SetMemberValue(const uint64_t& name, bool value) {
-        PipboyBoolValue* member = PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(this, &name);
+        PipboyPrimitiveValue_bool* member = PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(this, &name);
         member->SetValue(value);
     }
 
     void SetMemberValue(const uint64_t& name, const BSFixedStringCS& value) {
-        PipboyStringValue* member = PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu(this, &name);
+        PipboyPrimitiveValue_BSFixedStringCS* member = PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu(this, &name);
         member->SetValue(value);
     }
 };
 
-struct QuestUpdateEvent {
-    int32_t eventType;
+struct TESQuestEvent_Event {
+    int32_t ChangeType;
     uint32_t pad04;
-    const TESQuest* quest;
+    const TESQuest* pQuest;
 };
 
 struct QuestUpdateClosure {
-    const QuestUpdateEvent* event;
+    const TESQuestEvent_Event* arEvent;
 };
 
 int32_t PipboyQuestData_lambda_29be46f5_operator_call(const QuestUpdateClosure* self, PipboyObject* apUpdatedObject) {
-    const QuestUpdateEvent* event = self->event;
-    switch (event->eventType) {
+    const TESQuestEvent_Event* event = self->arEvent;
+    switch (event->ChangeType) {
     case bnet::EventLogType::GameStart: {
-        bool active = TESQuest_GetActive(event->quest);
+        bool active = TESQuest_GetActive(event->pQuest);
         apUpdatedObject->SetMemberValue(PipboyQuestData_ActiveKeySC, active);
         break;
     }
     case bnet::EventLogType::GameStop:
-        if (event->quest->IsCompleted()) {
+        if (event->pQuest->IsCompleted()) {
             apUpdatedObject->SetMemberValue(PipboyQuestData_EnableKeySC, false);
         }
         break;
     case bnet::EventLogType::UserLogin: {
-        const TESQuest* quest = event->quest;
-        if (quest && quest->questType == 6) {
+        const TESQuest* quest = event->pQuest;
+        if (quest && quest->data_ucQuestType == 6) {
             break;
         }
-        BSString strquestDesc;
+        BSStringT_char_1 strquestDesc;
         TESQuest_GetCurrentJournalText(quest, &strquestDesc);
         PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu(apUpdatedObject, &PipboyQuestData_DescriptionKeySC)->SetValue(BSFixedStringCS(strquestDesc.c_str()));
         break;
@@ -2076,30 +2076,30 @@ inline void Free(void* memory)
 template <class CharT, int MAX_LENGTH, class Policy>
 class BSStringT {
 public:
-    BSStringT() : data(0), size(0), capacity(0) {}
+    BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
     ~BSStringT() {
-        if (data) {
-            Free(data);
-            data = 0;
+        if (pString) {
+            Free(pString);
+            pString = 0;
         }
     }
-    const CharT* c_str() const { return data ? data : ""; }
+    const CharT* c_str() const { return pString ? pString : ""; }
 
-    CharT* data;
-    uint16_t size;
-    uint16_t capacity;
+    CharT* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 };
 
 class TESQuest {
 public:
     void GetCurrentJournalText(BSStringT<char, -1, DynamicMemoryManagementPol>& text) const;
     bool GetActive() const;
-    bool GetFlag(uint32_t bit) const { return ((flags >> bit) & 1) != 0; }
+    bool GetFlag(uint32_t bit) const { return ((data_usFlags >> bit) & 1) != 0; }
 
     char unknown00[0xf4];
-    uint16_t flags;
+    uint16_t data_usFlags;
     char unknownF6[1];
-    uint8_t questType;
+    uint8_t data_ucQuestType;
 };
 
 class PipboyValue {
@@ -2200,52 +2200,52 @@ struct Event {
 };
 
 struct QuestChangedFunctor {
-    const Event* event;
+    const Event* arEvent;
 };
 
 // The pipboy's quest objects, in pages of 32.
-class PipboyQuestObjects {
+class BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32 {
 public:
     struct Page {
-        PipboyObject* objects[32];
-        Page* next;
+        PipboyObject* cBuffer[32];
+        Page* pNext;
     };
 
     BSContainer::ForEachResult BSTObjectArena_ForEach_PipboyObject(const QuestChangedFunctor& functor);
 
-    uint64_t unknown00;
-    Page* firstPage;
+    uint64_t pScrapHeap;
+    Page* pHead;
     char unknown10[0x20];
-    PipboyObject** first;
-    uint32_t count;
+    PipboyObject** pCurrHeadPos;
+    uint32_t Size;
 };
 
-BSContainer::ForEachResult PipboyQuestObjects::BSTObjectArena_ForEach_PipboyObject(const QuestChangedFunctor& aFunctor)
+BSContainer::ForEachResult BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32::BSTObjectArena_ForEach_PipboyObject(const QuestChangedFunctor& aFunctor)
 {
-    Page* page = firstPage;
-    uint32_t remaining = count;
-    PipboyObject** current = first;
-    PipboyObject** pageEnd = page->objects + 32;
+    Page* page = pHead;
+    uint32_t remaining = Size;
+    PipboyObject** current = pCurrHeadPos;
+    PipboyObject** pageEnd = page->cBuffer + 32;
     while (remaining) {
         PipboyObject* object = *current;
         --remaining;
-        switch (aFunctor.event->ChangeType) {
+        switch (aFunctor.arEvent->ChangeType) {
         case 0: {
             PipboyValue* value = 0;
             object->GetMember(PipboyQuestData_ActiveKeySC, value);
-            static_cast<PipboyPrimitiveValue<bool>*>(value)->SetValue(aFunctor.event->pQuest->GetActive());
+            static_cast<PipboyPrimitiveValue<bool>*>(value)->SetValue(aFunctor.arEvent->pQuest->GetActive());
             break;
         }
         case 1:
-            if (aFunctor.event->pQuest->GetFlag(1)) {
+            if (aFunctor.arEvent->pQuest->GetFlag(1)) {
                 PipboyValue* value = 0;
                 object->GetMember(PipboyQuestData_EnableKeySC, value);
                 static_cast<PipboyPrimitiveValue<bool>*>(value)->SetValue(false);
             }
             break;
         case 2: {
-            TESQuest* quest = aFunctor.event->pQuest;
-            if (!quest || quest->questType != 6) {
+            TESQuest* quest = aFunctor.arEvent->pQuest;
+            if (!quest || quest->data_ucQuestType != 6) {
                 BSStringT<char, -1, DynamicMemoryManagementPol> text;
                 quest->GetCurrentJournalText(text);
                 const char* journalText = text.c_str();
@@ -2257,10 +2257,10 @@ BSContainer::ForEachResult PipboyQuestObjects::BSTObjectArena_ForEach_PipboyObje
         }
         }
         if (++current >= pageEnd) {
-            page = page->next;
+            page = page->pNext;
             if (page) {
-                current = page->objects;
-                pageEnd = page->objects + 32;
+                current = page->cBuffer;
+                pageEnd = page->cBuffer + 32;
             }
         }
     }
@@ -2270,20 +2270,20 @@ BSContainer::ForEachResult PipboyQuestObjects::BSTObjectArena_ForEach_PipboyObje
 
 // @f4 0x140c39080  bscore/BSTScatterTable.h:438
 struct ScatterKey {
-    void* first;
-    uint64_t second;
-    __forceinline ScatterKey(const ScatterKey& o) : first(o.first), second(o.second) {}
+    void* First;
+    uint64_t Second;
+    __forceinline ScatterKey(const ScatterKey& o) : First(o.First), Second(o.Second) {}
     __forceinline bool operator==(const ScatterKey& o) const {
-        return first == o.first && second == o.second;
+        return First == o.First && Second == o.Second;
     }
 };
 typedef void* ScatterVal;
 struct ScatterEntry {
     ScatterKey key;
     ScatterVal val;
-    ScatterEntry* next;
+    ScatterEntry* pNext;
     __forceinline ScatterEntry(const ScatterKey& k, const ScatterVal& v, ScatterEntry* n)
-        : key(k), val(v), next(n) {}
+        : key(k), val(v), pNext(n) {}
 };
 
 extern "C" {
@@ -2293,10 +2293,10 @@ void __fastcall BSCRC32_GenerateCRC(uint32_t* outHash, const void* buf, uint32_t
 
 struct ScatterTable {
     uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
+    uint32_t uiSize;
+    uint32_t uiFree;
     uint32_t pad0c;
-    ScatterEntry* sentinel;
+    ScatterEntry* pTerminator;
 
     // src: PC_PDB_2019 0x140c39080
     bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const ScatterVal& val, void* functor);
@@ -2306,10 +2306,10 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TE
     (void)functor;
     bool inserted = false;
     if (entries) {
-        ScatterEntry* slot = &entries[(capacity - 1) & hash];
-        if (!slot->next) {
-            new (slot) ScatterEntry(key, val, sentinel);
-            --freeCount;
+        ScatterEntry* slot = &entries[(uiSize - 1) & hash];
+        if (!slot->pNext) {
+            new (slot) ScatterEntry(key, val, pTerminator);
+            --uiFree;
             inserted = true;
         } else {
             ScatterEntry* cur = slot;
@@ -2320,8 +2320,8 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TE
                     found = true;
                     break;
                 }
-                cur = cur->next;
-            } while (cur != sentinel);
+                cur = cur->pNext;
+            } while (cur != pTerminator);
             if (found) {
                 inserted = true;
             } else {
@@ -2329,18 +2329,18 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TE
                 if (spare) {
                     uint32_t homeHash;
                     BSCRC32_GenerateCRC(&homeHash, &slot->key, sizeof(ScatterKey), 0);
-                    ScatterEntry* home = &entries[(capacity - 1) & homeHash];
+                    ScatterEntry* home = &entries[(uiSize - 1) & homeHash];
                     if (slot == home) {
-                        new (spare) ScatterEntry(key, val, slot->next);
-                        slot->next = spare;
+                        new (spare) ScatterEntry(key, val, slot->pNext);
+                        slot->pNext = spare;
                     } else {
                         ScatterEntry* prev = home;
-                        while (prev->next != slot) {
-                            prev = prev->next;
+                        while (prev->pNext != slot) {
+                            prev = prev->pNext;
                         }
                         memcpy_s(spare, sizeof(ScatterEntry), slot, sizeof(ScatterEntry));
-                        prev->next = spare;
-                        new (slot) ScatterEntry(key, val, sentinel);
+                        prev->pNext = spare;
+                        new (slot) ScatterEntry(key, val, pTerminator);
                     }
                     inserted = true;
                 }
@@ -2380,24 +2380,24 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
   }
-  operator T *() const { return ptr; }
-  T *operator->() const { return ptr; }
+  operator T *() const { return m_pObject; }
+  T *operator->() const { return m_pObject; }
 };
 template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
 public:
@@ -2423,13 +2423,13 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(spSmartPointerOut.m_pObject->refCount) >> 11) != index) {
         aHandle.value = 0;
         spSmartPointerOut.Set(0);
       }
     } else
       spSmartPointerOut.Set(0);
-    return spSmartPointerOut.ptr != 0;
+    return spSmartPointerOut.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefManager;
@@ -2441,10 +2441,10 @@ public:
     RefHandle GetReference(bool abAllowPickUpActor) const;
   };
   char pad00[0x20];
-  REF_DATA **refData;
-  unsigned refDataCapacity;
+  REF_DATA **TargetA_pBuffer;
+  unsigned TargetA_iAllocSize;
   unsigned refDataPad;
-  unsigned refDataSize;
+  unsigned TargetA_iSize;
 };
 class MapMarker {
 public:
@@ -2459,14 +2459,14 @@ enum ForEachResult { kStop, kContinue };
 }
 
 template <class T> struct BSTArray {
-  T *data;
-  unsigned capacity;
+  T *pBuffer;
+  unsigned iAllocSize;
   unsigned pad;
-  unsigned size;
+  unsigned iSize;
   int GetItemIndex(const T &item) const {
     int index = -1;
-    for (unsigned i = 0; i < size && index == -1; ++i)
-      if (data[i] == item)
+    for (unsigned i = 0; i < iSize && index == -1; ++i)
+      if (pBuffer[i] == item)
         index = i;
     return index;
   }
@@ -2475,13 +2475,13 @@ template <class T> struct BSTArray {
 namespace nsQuestMenuUtils {
 class GetQuestTargetInfoFunctor {
 public:
-  const BSTArray<TESQuestTarget *> *pTargets;
+  const BSTArray<TESQuestTarget *> *rActiveTargets;
   bool bFound;
-  unsigned uiFormID;
+  unsigned iFormId;
   BSContainer::ForEachResult operator()(TESQuestTarget *apTarget) {
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    if (pTargets->GetItemIndex(apTarget) != -1 && apTarget->refDataSize > 0) {
-      TESQuestTarget::REF_DATA *pRefData = apTarget->refData[0];
+    if (rActiveTargets->GetItemIndex(apTarget) != -1 && apTarget->TargetA_iSize > 0) {
+      TESQuestTarget::REF_DATA *pRefData = apTarget->TargetA_pBuffer[0];
       if (pRefData) {
         RefHandle hRef = pRefData->GetReference(true);
         NiPointer<TESObjectREFR> spRef;
@@ -2495,7 +2495,7 @@ public:
         RefManager::GetSmartPointer(hMarker, spMarker);
         if (spMarker) {
           bFound = true;
-          uiFormID = spMarker->formID;
+          iFormId = spMarker->formID;
           eResult = BSContainer::kStop;
         }
       }
@@ -2508,7 +2508,7 @@ public:
 class BGSQuestObjective {
 public:
   char pad00[0x10];
-  TESQuestTarget **pTargets;
+  TESQuestTarget **pTargetsA;
   unsigned uiNumTargets;
   template <class T> void VisitTargets(T &arFunc);
 };
@@ -2516,7 +2516,7 @@ public:
 // src: PC_PDB_2019 0x140c392c0
 template <class T> void BGSQuestObjective::VisitTargets(T &arFunc) {
   for (unsigned i = 0; i < uiNumTargets; ++i) {
-    if (arFunc(pTargets[i]) != BSContainer::kContinue)
+    if (arFunc(pTargetsA[i]) != BSContainer::kContinue)
       i = uiNumTargets;
   }
 }
@@ -2554,24 +2554,24 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
   }
-  operator T *() const { return ptr; }
-  T *operator->() const { return ptr; }
+  operator T *() const { return m_pObject; }
+  T *operator->() const { return m_pObject; }
 };
 template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
 public:
@@ -2597,13 +2597,13 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(spSmartPointerOut.m_pObject->refCount) >> 11) != index) {
         aHandle.value = 0;
         spSmartPointerOut.Set(0);
       }
     } else
       spSmartPointerOut.Set(0);
-    return spSmartPointerOut.ptr != 0;
+    return spSmartPointerOut.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefManager;
@@ -2615,10 +2615,10 @@ public:
     RefHandle GetReference(bool abAllowPickUpActor) const;
   };
   char pad00[0x20];
-  REF_DATA **refData;
-  unsigned refDataCapacity;
+  REF_DATA **TargetA_pBuffer;
+  unsigned TargetA_iAllocSize;
   unsigned refDataPad;
-  unsigned refDataSize;
+  unsigned TargetA_iSize;
 };
 class MapMarker {
 public:
@@ -2661,8 +2661,8 @@ public:
 // src: PC_PDB_2019 0x140c39a60
 BSContainer::ForEachResult nsQuestMenuUtils::GetQuestTargetInfoFunctor::operator()(TESQuestTarget *apTarget) {
   BSContainer::ForEachResult eResult = BSContainer::kContinue;
-  if (rActiveTargets.GetItemIndex(apTarget) != -1 && apTarget->refDataSize > 0) {
-    TESQuestTarget::REF_DATA *pdata = apTarget->refData[0];
+  if (rActiveTargets.GetItemIndex(apTarget) != -1 && apTarget->TargetA_iSize > 0) {
+    TESQuestTarget::REF_DATA *pdata = apTarget->TargetA_pBuffer[0];
     if (pdata) {
       RefHandle htargetRef = pdata->GetReference(true);
       NiPointer<TESObjectREFR> sptargetRef;

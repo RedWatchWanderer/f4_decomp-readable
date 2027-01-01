@@ -50,7 +50,7 @@ namespace ns_HUDActiveEffectsModel_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -62,11 +62,11 @@ bool HUDActiveEffectsModel_lambda_4b841932_operator_call(void* context, Entry** 
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -151,7 +151,7 @@ class EffectItem
 {
 public:
     char pad00[0x10];
-    EffectSetting* setting; // 0x10
+    EffectSetting* pEffectSetting; // 0x10
     int GetDuration() const throw();
 };
 
@@ -161,16 +161,16 @@ struct ActiveEffect
     EffectItem* pEffect;    // 0x50
 };
 
-struct SmartPtr
+struct BSTSmartPointer_ActiveEffect
 {
-    ActiveEffect* ptr;
+    ActiveEffect* pPtr;
 };
 
-bool nsPipboyStatsData_ShouldDisplayEffect(const SmartPtr& effect, float duration);
+bool nsPipboyStatsData_ShouldDisplayEffect(const BSTSmartPointer_ActiveEffect& effect, float duration);
 
 struct PlayerActiveEffectData
 {
-    SmartPtr spEffect;      // 0x00
+    BSTSmartPointer_ActiveEffect spEffect;      // 0x00
     uint32_t eEffectID;               // 0x08
     uint32_t eColor;                  // 0x0c
 
@@ -181,10 +181,10 @@ struct PlayerActiveEffectData
 bool PlayerActiveEffectData::ShouldDisplayOnPipboy() const
 {
     float duration = 0.0f;
-    if (spEffect.ptr && spEffect.ptr->pEffect)
+    if (spEffect.pPtr && spEffect.pPtr->pEffect)
     {
-        EffectItem* item = spEffect.ptr->pEffect;
-        float base = (item->setting->data_iFlags & 0x600) == 0 ? item->setting->data_fTaperDuration : 0.0f;
+        EffectItem* item = spEffect.pPtr->pEffect;
+        float base = (item->pEffectSetting->data_iFlags & 0x600) == 0 ? item->pEffectSetting->data_fTaperDuration : 0.0f;
         duration = (float)item->GetDuration() + base;
     }
     return nsPipboyStatsData_ShouldDisplayEffect(spEffect, duration);
@@ -193,37 +193,37 @@ bool PlayerActiveEffectData::ShouldDisplayOnPipboy() const
 
 // @f4 0x140a09ed0  game/interface/hud/HUDActiveEffectsModel.cpp:191
 namespace ns_PlayerActiveEffectData_GetFullDuration {
-struct Base
+struct EffectSetting
 {
     char pad00[0x70];
-    uint32_t flags;         // 0x70
+    uint32_t data_iFlags;         // 0x70
     char pad74[0xc8 - 0x74];
-    float value;            // 0xC8
+    float data_fTaperDuration;            // 0xC8
 };
 
-struct Inner
+struct EffectItem
 {
     char pad00[0x10];
-    Base* base;   // 0x10
+    EffectSetting* pEffectSetting;   // 0x10
 };
 
 struct Outer
 {
     char pad00[0x50];
-    Inner* inner; // 0x50
+    EffectItem* pEffect; // 0x50
 };
 
-int EffectItem_GetDuration(Inner* inner);
+int EffectItem_GetDuration(EffectItem* inner);
 
 float PlayerActiveEffectData_GetFullDuration(Outer** self)
 {
     float result = 0.0f;
     Outer* outer = *self;
     if (outer) {
-        Inner* peffectItem = outer->inner;
+        EffectItem* peffectItem = outer->pEffect;
         if (peffectItem) {
-            if (!(peffectItem->base->flags & 0x600))
-                result = peffectItem->base->value;
+            if (!(peffectItem->pEffectSetting->data_iFlags & 0x600))
+                result = peffectItem->pEffectSetting->data_fTaperDuration;
             return (float)EffectItem_GetDuration(peffectItem) + result;
         }
     }
@@ -234,7 +234,7 @@ float PlayerActiveEffectData_GetFullDuration(Outer** self)
 // @f4 0x140a09f60  game/interface/hud/HUDActiveEffectsModel.cpp:224
 // src: reasoned name. A 0x20-byte plain record copied as a block.
 struct Block20 {
-    char bytes[0x20];
+    char pEffectIconA[0x20];
 
     Block20* PlayerActiveEffectIcons_ctor(const Block20* arRHS);
 };
@@ -253,7 +253,7 @@ extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* destination, size_t 
 
 // src: reasoned name. A 0x20-byte value copied whole.
 struct AssignedBlock20 {
-    char bytes[0x20];  // 00
+    char pEffectIconA[0x20];  // 00
 };
 
 // src: reasoned name (operator= on the 0x20-byte value). Copies the other value with memcpy_s unless it is this one;
@@ -270,7 +270,7 @@ AssignedBlock20* PlayerActiveEffectIcons_operator_assign(AssignedBlock20* value,
 // @f4 0x140a09fc0  game/interface/hud/HUDActiveEffectsModel.cpp:244
 // src: reasoned name. A 0x20-byte value compared whole.
 struct ComparedBlock20 {
-    char bytes[0x20];  // 00
+    char pEffectIconA[0x20];  // 00
 };
 
 // src: reasoned name (operator== on the 0x20-byte value). Whether both values hold the same bytes.
@@ -425,10 +425,10 @@ namespace ns_HUDActiveEffectsModel_ProcessEvent_PlayerActiveEffectChanged {
 class EffectSetting {
 public:
     char formData[0x70];
-    unsigned flags;
+    unsigned data_iFlags;
     char effectData[0x54];
-    float taperDuration;
-    float GetTaperDuration() const { return !(flags & 0x600) ? taperDuration : 0.0f; }
+    float data_fTaperDuration;
+    float GetTaperDuration() const { return !(data_iFlags & 0x600) ? data_fTaperDuration : 0.0f; }
 };
 class EffectItem {
 public:
@@ -481,7 +481,7 @@ struct PlayerActiveEffectData {
 struct PlayerActiveEffectChanged {
     struct Event {
         BSTSmartPointer<ActiveEffect> spEffect;
-        int eChangeType;
+        int eStatus;
     };
 };
 
@@ -511,7 +511,7 @@ BSEventNotifyControl HUDActiveEffectsModel::ProcessEvent(const PlayerActiveEffec
 {
     PlayerActiveEffectData effectData = { arEvent.spEffect, nsPipboyStatsData::GetEffectIconID(effectData.spEffect), nsHUDActiveEffects::CalculateIconColor(arEvent.spEffect) };
     if (nsPipboyStatsData::ShouldStoreEffectData(effectData.spEffect, effectData.eEffectID)) {
-        switch (arEvent.eChangeType) {
+        switch (arEvent.eStatus) {
         case HUDInventoryChangeMessageEvent::ICT_ADDED:
             if (nsPipboyStatsData::ShouldDisplayEffect(effectData.spEffect, GetTotalDuration(effectData.spEffect)))
                 AddActiveEffect(effectData);
@@ -560,7 +560,7 @@ struct KeyedEntry
     void* value;
 };
 
-struct EntryList
+struct BSTSmallArray_PlayerActiveEffectData_64
 {
     uint32_t capacityAndStorage;
     union
@@ -568,7 +568,7 @@ struct EntryList
         KeyedEntry inlineEntries[64];
         KeyedEntry* heapEntries;
     };
-    uint32_t count;
+    uint32_t iSize;
 
     __forceinline const KeyedEntry* Entries() const
     {
@@ -577,7 +577,7 @@ struct EntryList
 
     __forceinline int32_t Find(EntryKey* const& key) const
     {
-        const uint32_t size = count;
+        const uint32_t size = iSize;
         int32_t found = -1;
         uint32_t index = 0;
         if (size)
@@ -608,7 +608,7 @@ struct BSSpinLock
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
-void BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_Add(EntryList* entries, EntryKey* const& key);
+void BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_Add(BSTSmallArray_PlayerActiveEffectData_64* entries, EntryKey* const& key);
 
 struct EntryLockScope
 {
@@ -643,7 +643,7 @@ struct HUDActiveEffectsModel
 {
     void* dispatch;
     void* allocator;
-    EntryList PlayerActiveEffectsA;
+    BSTSmallArray_PlayerActiveEffectData_64 PlayerActiveEffectsA;
     BSSpinLock PlayerActiveEffectsLock;
     void AddActiveEffect(EntryKey* const& key);
 };
@@ -781,7 +781,7 @@ public:
     virtual void OnFinishScale();
     virtual int32_t GetSpellType() const;
     uint8_t unk08[0x1a - 0x08];
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 class MagicItemForm : public TESForm
@@ -822,7 +822,7 @@ EffectIconColor CalculateIconColor(BSTSmartPointer<ActiveEffect, BSTSmartPointer
 {
     EffectIconColor color = kNone;
     TESForm* source = arspEffect.pPtr->source;
-    if (source && source->formType == 0x30)
+    if (source && source->cFormType == 0x30)
     {
         BGSKeywordForm& keywords = static_cast<MagicItemForm*>(source)->keywords;
         if (keywords.HasKeyword(HardcoreIconColorKeywordRed_DO_pForm, 0))
@@ -1221,9 +1221,9 @@ void TESObjectREFR::ActiveEffectList_ForEach_lambda_7136aa7d()
 // @f4 0x140a0b4b0  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_7136aa7d {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -1236,19 +1236,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_lambda_7136aa7d(Node* node, Arg* arg);
+void BSTArray_ForEach_lambda_7136aa7d(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_7136aa7d(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_7136aa7d
@@ -1405,18 +1405,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A0B840 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_EndLoadGameEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A0B840();
+    BSTEventSource_EndLoadGameEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A0B840::LockedLists140A0B840() : flag(false)
+BSTEventSource_EndLoadGameEvent::BSTEventSource_EndLoadGameEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_EndLoadGameEvent_ctor
@@ -1432,18 +1432,18 @@ struct PlayerActiveEffectIcons {
 };
 
 // src: reasoned name. An optional 0x20-byte value with its flag at +0x20.
-struct OptionalBlock20 {
+struct BSTOptional_PlayerActiveEffectIcons {
     PlayerActiveEffectIcons value;  // 00
-    bool present;         // 20
+    bool hasValue;         // 20
 };
 
 // src: reasoned name (one instance of an optional constructor template, written out). Copies the value in with
 // memcpy_s and marks the optional held; returns it.
-OptionalBlock20* BSTOptional_PlayerActiveEffectIcons_ctor_HUDActiveEffectsModel(OptionalBlock20* optional, const PlayerActiveEffectIcons* arValue)
+BSTOptional_PlayerActiveEffectIcons* BSTOptional_PlayerActiveEffectIcons_ctor_HUDActiveEffectsModel(BSTOptional_PlayerActiveEffectIcons* optional, const PlayerActiveEffectIcons* arValue)
 {
-    optional->present = false;
+    optional->hasValue = false;
     memcpy_s(&optional->value, sizeof(PlayerActiveEffectIcons), arValue, sizeof(PlayerActiveEffectIcons));
-    optional->present = true;
+    optional->hasValue = true;
     return optional;
 }
 }   // namespace ns_BSTOptional_PlayerActiveEffectIcons_ctor_HUDActiveEffectsModel
@@ -1463,15 +1463,15 @@ struct SmallArrayAllocator {
 
 void BSTArrayBase_ctor(BSTArrayBase* array);
 
-struct SmallArray {
-    SmallArrayAllocator allocator;
+struct BSTSmallArray_PlayerActiveEffectData_64 {
+    SmallArrayAllocator ExtendedBuffer;
     BSTArrayBase base;
 
-    SmallArray* BSTSmallArray_PlayerActiveEffectData_64_ctor();
+    BSTSmallArray_PlayerActiveEffectData_64* BSTSmallArray_PlayerActiveEffectData_64_ctor();
 };
 
-SmallArray* SmallArray::BSTSmallArray_PlayerActiveEffectData_64_ctor() {
-    allocator.Construct();
+BSTSmallArray_PlayerActiveEffectData_64* BSTSmallArray_PlayerActiveEffectData_64::BSTSmallArray_PlayerActiveEffectData_64_ctor() {
+    ExtendedBuffer.Construct();
     BSTArrayBase_ctor(&base);
     return this;
 }
@@ -1488,18 +1488,18 @@ struct PlayerActiveEffectIcons {
 };
 
 // src: reasoned name. An optional 0x20-byte value with its flag at +0x20.
-struct OptionalBlock20 {
+struct BSTValueEvent_PlayerActiveEffectIcons {
     PlayerActiveEffectIcons value;  // 00
-    bool present;         // 20
+    bool OptionalValue_hasValue;         // 20
 };
 
 // src: reasoned name (one instance of an optional constructor template, written out). Copies the value in with
 // memcpy_s and marks the optional held; returns it.
-OptionalBlock20* BSTValueEvent_PlayerActiveEffectIcons_ctor(OptionalBlock20* optional, const PlayerActiveEffectIcons* arEventValue)
+BSTValueEvent_PlayerActiveEffectIcons* BSTValueEvent_PlayerActiveEffectIcons_ctor(BSTValueEvent_PlayerActiveEffectIcons* optional, const PlayerActiveEffectIcons* arEventValue)
 {
-    optional->present = false;
+    optional->OptionalValue_hasValue = false;
     memcpy_s(&optional->value, sizeof(PlayerActiveEffectIcons), arEventValue, sizeof(PlayerActiveEffectIcons));
-    optional->present = true;
+    optional->OptionalValue_hasValue = true;
     return optional;
 }
 }   // namespace ns_BSTValueEvent_PlayerActiveEffectIcons_ctor
@@ -1527,7 +1527,7 @@ struct EventSink {
 
 struct EventSource : EventSink, PadBase {
     uint8_t pad_mid[0x7];
-    LockFields lock;
+    LockFields DataLock;
     EventSource();
 };
 
@@ -1642,7 +1642,7 @@ public:
 struct PlayerActiveEffectData
 {
     BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spEffect;   // 00
-    uint32_t uiFlags;                                                                    // 08
+    uint32_t eEffectID;                                                                    // 08
 };
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
@@ -1702,7 +1702,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_EndLoadGameEvent
 {
     void *unk00;
     ArrayStub first;
@@ -1724,7 +1724,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_EndLoadGameEvent_dtor()
+void BSTEventSource_EndLoadGameEvent::BSTEventSource_EndLoadGameEvent_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -1775,26 +1775,26 @@ struct EventSink {
     }
 };
 
-struct EventSource : EventSink {
+struct BSTValueEventSource_PlayerActiveEffectIconsEvent : EventSink {
     uint8_t pad08[0x20];
-    FlagWrap flag28;
+    FlagWrap OptionalValue_hasValue;
     uint8_t padMid[0x7];
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 
-    ~EventSource();
+    ~BSTValueEventSource_PlayerActiveEffectIconsEvent();
 };
 
 // Unregisters and clears the UPlayerActiveEffectIconsEvent value event source under spin-lock.
 // src: reasoned name
-EventSource::~EventSource()
+BSTValueEventSource_PlayerActiveEffectIconsEvent::~BSTValueEventSource_PlayerActiveEffectIconsEvent()
 {
     vtbl = BSTValueEventSource_PlayerActiveEffectIconsEvent_vftable;
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActiveEffectIconsEvent) {
         BSTEventSource_UnregisterSink_PlayerActiveEffectIconsEvent(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActiveEffectIconsEvent + 0x10, this);
     }
     {
-        AutoSpinLock guard(&lock);
-        if (flag28.val) flag28.val = 0;
+        AutoSpinLock guard(&DataLock);
+        if (OptionalValue_hasValue.val) OptionalValue_hasValue.val = 0;
         BSTValueEventSource_PlayerActiveEffectIconsEvent_BroadcastEvent(this);
     }
 }
@@ -2200,15 +2200,15 @@ struct Payload {
     uint64_t unk18;
 };
 
-struct Entry {
-    Entry() : valid(false) {}
+struct PlayerActiveEffectIconsEvent {
+    PlayerActiveEffectIconsEvent() : OptionalValue_hasValue(false) {}
 
-    Payload payload;
-    bool valid;
+    Payload OptionalValue_AlignedBuffer;
+    bool OptionalValue_hasValue;
 };
 
 struct Sink {
-    uint32_t Type;
+    uint32_t mLock_OwningThread;
 };
 
 struct Manager {
@@ -2219,34 +2219,34 @@ struct Manager {
     Sink sink;
 };
 
-struct Owner {
+struct BSTValueEventSource_PlayerActiveEffectIconsEvent {
     uint32_t unk00;
     uint32_t unk04;
-    Payload payload;
-    bool enabled;
+    Payload OptionalValue_AlignedBuffer;
+    bool OptionalValue_hasValue;
     uint8_t unk29;
     uint16_t unk2a;
     uint32_t unk2c;
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t mode);
 Manager* BSTGlobalEvent_EventSource_PlayerActiveEffectIconsEvent_ctor(void* type, void* context);
-void BSTEventSource_PlayerActiveEffectIconsEvent_Notify(Sink* sink, Entry* entry);
+void BSTEventSource_PlayerActiveEffectIconsEvent_Notify(Sink* sink, PlayerActiveEffectIconsEvent* entry);
 
 extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerActiveEffectIconsEvent;
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern Manager* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActiveEffectIconsEvent;
 
-void BSTValueEventSource_PlayerActiveEffectIconsEvent_BroadcastEvent(Owner* self)
+void BSTValueEventSource_PlayerActiveEffectIconsEvent_BroadcastEvent(BSTValueEventSource_PlayerActiveEffectIconsEvent* self)
 {
-    BSSpinLock* held = &self->lock;
+    BSSpinLock* held = &self->DataLock;
     BSSpinLock_Lock(held, 0);
 
-    if (self->enabled) {
-        Entry entry;
-        memcpy_s(&entry.payload, sizeof(entry.payload), &self->payload, sizeof(self->payload));
-        entry.valid = true;
+    if (self->OptionalValue_hasValue) {
+        PlayerActiveEffectIconsEvent entry;
+        memcpy_s(&entry.OptionalValue_AlignedBuffer, sizeof(entry.OptionalValue_AlignedBuffer), &self->OptionalValue_AlignedBuffer, sizeof(self->OptionalValue_AlignedBuffer));
+        entry.OptionalValue_hasValue = true;
         Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActiveEffectIconsEvent;
         if (manager == 0) {
             manager = BSTGlobalEvent_EventSource_PlayerActiveEffectIconsEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerActiveEffectIconsEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
@@ -2254,7 +2254,7 @@ void BSTValueEventSource_PlayerActiveEffectIconsEvent_BroadcastEvent(Owner* self
         }
         BSTEventSource_PlayerActiveEffectIconsEvent_Notify(&manager->sink, &entry);
     } else {
-        Entry entry;
+        PlayerActiveEffectIconsEvent entry;
         Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActiveEffectIconsEvent;
         if (manager == 0) {
             manager = BSTGlobalEvent_EventSource_PlayerActiveEffectIconsEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerActiveEffectIconsEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
@@ -2380,7 +2380,7 @@ public:
 struct PlayerActiveEffectData
 {
     BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spEffect;   // 00
-    uint32_t uiFlags;                                                                    // 08
+    uint32_t eEffectID;                                                                    // 08
 };
 
 template void BSTArray<PlayerActiveEffectData, BSTSmallArrayHeapAllocator<1024> >::Clear(bool abFreeMemory);
@@ -2414,23 +2414,23 @@ public:
 
 // src: reasoned name. A BSTValueEventSource<Event> seen as its fields: a 0x20-byte held value, its flag at
 // +0x28 and the lock at +0x30.
-struct ValueSourceFieldsF28L30 {
+struct BSTValueEventSource_PlayerActiveEffectIconsEvent {
     void* vtable;            // 00
-    char value[0x20];        // 08
-    bool present;            // 28
+    char OptionalValue_AlignedBuffer[0x20];        // 08
+    bool OptionalValue_hasValue;            // 28
     char pad29[0x7];     // 29
-    BSSpinLock lock;         // 30
+    BSSpinLock DataLock;         // 30
 };
 
-void BSTValueEventSource_PlayerActiveEffectIconsEvent_BroadcastEvent(ValueSourceFieldsF28L30* source) throw();  // sends the (now empty) value to the sinks
+void BSTValueEventSource_PlayerActiveEffectIconsEvent_BroadcastEvent(BSTValueEventSource_PlayerActiveEffectIconsEvent* source) throw();  // sends the (now empty) value to the sinks
 
 // src: reasoned name (one instance of the BSTValueEventSource<Event> template; which event is not recorded where
 // it can be read). Under the lock, forgets the held value and tells the sinks.
-void BSTValueEventSource_PlayerActiveEffectIconsEvent_ClearValue(ValueSourceFieldsF28L30* source)
+void BSTValueEventSource_PlayerActiveEffectIconsEvent_ClearValue(BSTValueEventSource_PlayerActiveEffectIconsEvent* source)
 {
-    BSAutoSpinLock locker(&source->lock);
-    if (source->present) {
-        source->present = false;
+    BSAutoSpinLock locker(&source->DataLock);
+    if (source->OptionalValue_hasValue) {
+        source->OptionalValue_hasValue = false;
     }
     BSTValueEventSource_PlayerActiveEffectIconsEvent_BroadcastEvent(source);
 }
@@ -2510,14 +2510,14 @@ float EffectItem::GetFullDuration()
 // @f4 0x140a0c760  bscore/BSTOptional.h:306
 // src: reasoned name. A 0x20-byte value that may be absent, its flag at +0x20.
 struct OptionalCompared20 {
-    char bytes[0x20];  // 00
-    bool present;      // 20
+    char AlignedBuffer[0x20];  // 00
+    bool hasValue;      // 20
 };
 
 // src: reasoned name. Whether the optional holds a value equal to the given one.
 bool BSTOptional_PlayerActiveEffectIcons_IsEqualValue(const OptionalCompared20* optional, const void* arValue)
 {
-    if (optional->present && memcmp(optional, arValue, 0x20) == 0) {
+    if (optional->hasValue && memcmp(optional, arValue, 0x20) == 0) {
         return true;
     }
     return false;
@@ -2704,65 +2704,65 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_PlayerActiveEffectIconsEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_PlayerActiveEffectIconsEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_PlayerActiveEffectIconsEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_PlayerActiveEffectIconsEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_PlayerActiveEffectIconsEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_PlayerActiveEffectIconsEvent::BSTEventSource_PlayerActiveEffectIconsEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    uint32_t count = lock.lockCount;
+    uint32_t count = mLock.lockCount;
     if (count - 1 == 0) {
-        lock.owningThread = 0;
+        mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&lock.lockCount, 0, count);
+        _InterlockedCompareExchange((long*)&mLock.lockCount, 0, count);
     } else {
-        _InterlockedDecrement((long*)&lock.lockCount);
+        _InterlockedDecrement((long*)&mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_PlayerActiveEffectIconsEvent_Notify
@@ -2846,22 +2846,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_EndLoadGameEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_EndLoadGameEvent_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_EndLoadGameEvent_RegisterSink(BSTEventSource_EndLoadGameEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -2891,19 +2891,19 @@ void BSTEventSource_EndLoadGameEvent_RegisterSink(EventSinkLists* source, void* 
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    uint32_t count = source->lock.lockCount;
+        source->pPendingUnregistersA.RemoveAt(index);
+    uint32_t count = source->mLock.lockCount;
     if (count - 1 == 0)
     {
-        source->lock.owningThread = 0;
+        source->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&source->lock.lockCount, 0, count);
+        _InterlockedCompareExchange((long*)&source->mLock.lockCount, 0, count);
     }
     else
     {
-        _InterlockedDecrement((long*)&source->lock.lockCount);
+        _InterlockedDecrement((long*)&source->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_EndLoadGameEvent_RegisterSink
@@ -2936,22 +2936,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_BSTValueRequestEvent_PlayerActiveEffectIconsEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_RegisterSink_PlayerActiveEffectIconsEvent(EventSinkLists* source, void* pSink)
+void BSTEventSource_RegisterSink_PlayerActiveEffectIconsEvent(BSTEventSource_BSTValueRequestEvent_PlayerActiveEffectIconsEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -2981,19 +2981,19 @@ void BSTEventSource_RegisterSink_PlayerActiveEffectIconsEvent(EventSinkLists* so
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    uint32_t count = source->lock.lockCount;
+        source->pPendingUnregistersA.RemoveAt(index);
+    uint32_t count = source->mLock.lockCount;
     if (count - 1 == 0)
     {
-        source->lock.owningThread = 0;
+        source->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&source->lock.lockCount, 0, count);
+        _InterlockedCompareExchange((long*)&source->mLock.lockCount, 0, count);
     }
     else
     {
-        _InterlockedDecrement((long*)&source->lock.lockCount);
+        _InterlockedDecrement((long*)&source->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_RegisterSink_PlayerActiveEffectIconsEvent
@@ -3091,21 +3091,21 @@ protected:
 
 template<class T> class BSTArrayIterator {
 public:
-    T* current;
+    T* pCurrent;
     template<class A> BSTArrayIterator(A& a, unsigned i) {
         if (a.size == 0)
-            current = 0;
+            pCurrent = 0;
         else
-            current = a.GetData() + i;
+            pCurrent = a.GetData() + i;
     }
-    BSTArrayIterator(const BSTArrayIterator& other) : current(other.current) {}
+    BSTArrayIterator(const BSTArrayIterator& other) : pCurrent(other.pCurrent) {}
 };
 
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
     T* GetData() { return static_cast<T*>(Allocator::GetData()); }
     unsigned IndexOf(BSTArrayIterator<T> it) {
-        return static_cast<unsigned>(it.current - GetData());
+        return static_cast<unsigned>(it.pCurrent - GetData());
     }
     void Remove(unsigned, unsigned);
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> aWhere);
@@ -3277,18 +3277,18 @@ struct PlayerActiveEffectIcons {
 template <class T>
 class BSTOptional {
 public:
-    bool operator==(const T& arValue) const { return bHasValue && value == arValue; }
+    bool operator==(const T& arValue) const { return hasValue && AlignedBuffer == arValue; }
     void SetValue(const T& arValue) {
-        if (bHasValue)
-            value = arValue;
+        if (hasValue)
+            AlignedBuffer = arValue;
         else {
-            memcpy_s(&value, sizeof(T), &arValue, sizeof(T));
-            bHasValue = true;
+            memcpy_s(&AlignedBuffer, sizeof(T), &arValue, sizeof(T));
+            hasValue = true;
         }
     }
     bool SetValueIfDifferent(const T& arValue);
-    T value;          // 00
-    bool bHasValue;   // 20
+    T AlignedBuffer;          // 00
+    bool hasValue;   // 20
 };
 
 // src: PC_PDB_2019 0x140a0d3e0
@@ -3327,21 +3327,21 @@ public:
 };
 
 // src: reasoned name. An object whose value at +8 is guarded by the lock at +0x30.
-struct LockedValueOwner30 {
+struct BSTValueEventSource_PlayerActiveEffectIconsEvent {
     void* vtable;          // 00
-    char value[0x28];      // 08
-    BSSpinLock lock;       // 30
+    char OptionalValue[0x28];      // 08
+    BSSpinLock DataLock;       // 30
 };
 
 bool BSTOptional_PlayerActiveEffectIcons_SetValueIfDifferent(void* value, const void* newValue) throw();  // stores the value; whether it changed
-void BSTValueEventSource_PlayerActiveEffectIconsEvent_BroadcastEvent(LockedValueOwner30* owner) throw();          // tells the owner's listeners
+void BSTValueEventSource_PlayerActiveEffectIconsEvent_BroadcastEvent(BSTValueEventSource_PlayerActiveEffectIconsEvent* owner) throw();          // tells the owner's listeners
 
 // src: reasoned name (one instance of a template). Under the lock, stores the value and, when it changed, tells
 // the listeners; returns whether it changed.
-bool BSTValueEventSource_PlayerActiveEffectIconsEvent_SetValueIfDifferent(LockedValueOwner30* owner, const void* arValue)
+bool BSTValueEventSource_PlayerActiveEffectIconsEvent_SetValueIfDifferent(BSTValueEventSource_PlayerActiveEffectIconsEvent* owner, const void* arValue)
 {
-    BSAutoSpinLock locker(&owner->lock);
-    bool changed = BSTOptional_PlayerActiveEffectIcons_SetValueIfDifferent(owner->value, arValue);
+    BSAutoSpinLock locker(&owner->DataLock);
+    bool changed = BSTOptional_PlayerActiveEffectIcons_SetValueIfDifferent(owner->OptionalValue, arValue);
     if (changed) {
         BSTValueEventSource_PlayerActiveEffectIconsEvent_BroadcastEvent(owner);
     }
@@ -3421,11 +3421,11 @@ struct BSTEventSink;
 // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     void UnregisterSink(BSTEventSink* sink);
 };
@@ -3435,25 +3435,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_RemoveFast(&sinks, sinkIdx, 1);
+            BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_RemoveFast(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_EndLoadGameEvent_UnregisterSink
 
@@ -3529,11 +3529,11 @@ struct BSTEventSink;
 // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     void UnregisterSink(BSTEventSink* sink);
 };
@@ -3543,25 +3543,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTValueRequestEvent_PlayerActiveEffectIconsEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTValueRequestEvent_PlayerActiveEffectIconsEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_PlayerActiveEffectIconsEvent
 

@@ -28,7 +28,7 @@ struct NiPSysEmitter
 	float m_fDeclinationVar;  // +0x40
 	float m_fPlanarAngle;  // +0x44
 	float m_fPlanarAngleVar;  // +0x48
-	NiColorA field4C;  // +0x4C
+	NiColorA m_kInitialColor;  // +0x4C
 	float m_fInitialRadius;  // +0x5C
 	float m_fRadiusVar;  // +0x60
 	float m_fLifeSpan;  // +0x64
@@ -45,7 +45,7 @@ bool NiPSysEmitter_IsEqual(NiPSysEmitter* self, NiPSysEmitter* pkObject)
 		&& pkObject->m_fDeclinationVar == self->m_fDeclinationVar
 		&& pkObject->m_fPlanarAngle == self->m_fPlanarAngle
 		&& pkObject->m_fPlanarAngleVar == self->m_fPlanarAngleVar
-		&& !NiColorA_operator_ne(&pkObject->field4C, &self->field4C)
+		&& !NiColorA_operator_ne(&pkObject->m_kInitialColor, &self->m_kInitialColor)
 		&& pkObject->m_fInitialRadius == self->m_fInitialRadius
 		&& pkObject->m_fRadiusVar == self->m_fRadiusVar
 		&& pkObject->m_fLifeSpan == self->m_fLifeSpan
@@ -140,8 +140,8 @@ class NiParticlesData : public NiObject
 {
 public:
     unsigned char pad_0010[0x28];
-    NiPoint3* m_pkVertex;
-    NiColorA* m_pkColor;
+    NiPoint3* pPositions;
+    NiColorA* pColors;
     float* m_pfRadii;
     float* m_pfSizes;
     unsigned char pad_0058[0x18];
@@ -227,8 +227,8 @@ void NiPSysEmitter::EmitParticles(float fTime, unsigned int uiNumParticles, cons
     if (uiNewParticles == 0)
         return;
 
-    NiPoint3* pkVertex = pkData->m_pkVertex;
-    NiColorA* pkColor = pkData->m_pkColor;
+    NiPoint3* pkVertex = pkData->pPositions;
+    NiColorA* pkColor = pkData->pColors;
 
     for (unsigned int ui = 0; ui < uiNewParticles; ui++)
     {

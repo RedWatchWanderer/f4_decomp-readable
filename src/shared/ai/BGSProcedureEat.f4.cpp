@@ -130,10 +130,10 @@ public:
 class AITargetContext
 {
 public:
-    AITargetContext(Actor* apActor, void* apTargetRef) : pActor(apActor), pTargetRef(apTargetRef) {}
+    AITargetContext(Actor* apActor, void* apTargetRef) : rUser(apActor), pQuest(apTargetRef) {}
 
-    Actor* pActor;          // 00
-    void* pTargetRef;       // 08  src: reasoned name
+    Actor* rUser;          // 00
+    void* pQuest;       // 08  src: reasoned name
 };
 
 // src: PC_PDB_2019 (PACK_TARG_TYPE; only the values used here)
@@ -372,8 +372,8 @@ public:
 class BGSProcessContext {
 public:
   struct Data {
-    Actor *pActor;
-  } *pData;
+    Actor *rProcessingActor;
+  } *rParams;
 };
 class BGSDefaultObjectManager {
 public:
@@ -384,7 +384,7 @@ public:
 class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData();
-  long refCount;
+  long uiRefCount;
 };
 class BGSObjectInstance {
 public:
@@ -394,7 +394,7 @@ public:
   ~BGSObjectInstance() {
     TBO_InstanceData *data = spInstanceData;
     if (data) {
-      if (!_InterlockedDecrement(&data->refCount))
+      if (!_InterlockedDecrement(&data->uiRefCount))
         delete data;
     }
   }
@@ -411,12 +411,12 @@ protected:
   void ProcessHigh(BGSProcessContext &arContext);
 };
 struct EatInventoryItemFunc {
-  BGSProcedureEatExecState &state;
-  bool &found;
+  BGSProcedureEatExecState &__this;
+  bool &bfoundItem;
 };
 struct EatContainerObjectFunc {
-  BGSInventoryItem &item;
-  EatInventoryItemFunc &visitor;
+  BGSInventoryItem &ritem;
+  EatInventoryItemFunc &arFunctor;
 };
 extern void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_1f523da6(BGSInventoryList::Items *,
                           const EatInventoryItemFunc &);
@@ -454,7 +454,7 @@ extern bool AIProcess_FindSpecialIdletoPlay(AIProcess *self, class Actor &arActo
 
 // src: PC_PDB_2019 0x1406cc180
 void BGSProcedureEatExecState::ProcessHigh(BGSProcessContext &arContext) {
-  Actor *actor = arContext.pData->pActor;
+  Actor *actor = arContext.rParams->rProcessingActor;
   AIProcess *pproc = actor->pCurrentProcess;
   if (!pproc)
     return;
@@ -551,8 +551,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -589,8 +589,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_c57f90ee(manager, &pair);
         }
     }
@@ -640,7 +640,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray unk08;
+    ParameterArray Parameters;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

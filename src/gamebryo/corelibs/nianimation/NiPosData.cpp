@@ -39,9 +39,9 @@ extern void* NiAnimationKey_ms_fillderived_6;
 void NiObject_LoadBinary(void* self, NiStream* stream);
 
 struct NiPosData {
-    uint64_t unk00, unk08, unk10, unk18;
-    uint32_t unk20;
-    uint8_t unk24;
+    uint64_t unk00, unk08, unk10, m_pkKeys;
+    uint32_t m_eType;
+    uint8_t m_ucKeySize;
 };
 
 // Takes over the data block.
@@ -62,10 +62,10 @@ void NiPosData_LoadBinary(NiPosData* self, NiStream& stream)
     ReadBytes(&stream, &uiNumKeys, 4);
     if (uiNumKeys > 0) {
         ReadBytes(&stream, &ePosType, 4);
-        self->unk24 = (&NiAnimationKey_ms_keysizes_6)[ePosType];
+        self->m_ucKeySize = (&NiAnimationKey_ms_keysizes_6)[ePosType];
         MakeFunc cf = reinterpret_cast<MakeFunc*>(&NiAnimationKey_ms_loaders_6)[ePosType];
         void* pkPosKeys = cf(&stream, uiNumKeys);
-        reinterpret_cast<FillFunc*>(&NiAnimationKey_ms_fillderived_6)[ePosType](pkPosKeys, uiNumKeys, self->unk24);
+        reinterpret_cast<FillFunc*>(&NiAnimationKey_ms_fillderived_6)[ePosType](pkPosKeys, uiNumKeys, self->m_ucKeySize);
         NiPosData_ReplaceAnim(self, pkPosKeys, uiNumKeys, ePosType);
     }
 }
@@ -101,29 +101,29 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
 struct PairStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    PairBinaryStream* m_pkIstr;   // 398
+    PairBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    PairBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->DoWrite(&value, sizeof(T));
+    PairBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
 }
 
 // src: modding community (Gamebryo NiAnimationKey: keys of one type saved through a per-type function)
@@ -136,10 +136,10 @@ extern NiPosDataKeySave NiAnimationKey_ms_saves_6[];  // the save function for e
 struct NiPosDataSaveView {
     void* vtable;
     void* unk08;
-    uint32_t numKeys;         // 10
+    uint32_t m_uiNumKeys;         // 10
     uint32_t unk14;
-    NiPosDataSaveKey* keys;     // 18
-    int keyType;              // 20
+    NiPosDataSaveKey* m_pkKeys;     // 18
+    int m_eType;              // 20
 };
 
 void NiObject_SaveBinary(NiPosDataSaveView* data, PairStream& stream);  // NiObject::SaveBinary
@@ -149,10 +149,10 @@ void NiObject_SaveBinary(NiPosDataSaveView* data, PairStream& stream);  // NiObj
 void SaveBinary(NiPosDataSaveView* data, PairStream& stream)
 {
     NiObject_SaveBinary(data, stream);
-    PairSaveBinary(stream, data->numKeys);
-    if (data->numKeys > 0) {
-        PairSaveBinary(stream, data->keyType);
-        NiAnimationKey_ms_saves_6[data->keyType](stream, data->keys, data->numKeys);
+    PairSaveBinary(stream, data->m_uiNumKeys);
+    if (data->m_uiNumKeys > 0) {
+        PairSaveBinary(stream, data->m_eType);
+        NiAnimationKey_ms_saves_6[data->m_eType](stream, data->m_pkKeys, data->m_uiNumKeys);
     }
 }
 
@@ -165,17 +165,17 @@ typedef bool (*NiPosDataKeyEqual)(const NiPosDataKey& key, const NiPosDataKey& o
 extern NiPosDataKeyEqual NiAnimationKey_ms_equals_6[];  // NiPosKey's equality function for each key type
 
 // src: RTTI (.?AVNiPosData@@, a NiObject); fields from this function, names from the modding community (Gamebryo)
-struct NiPosDataView {
+struct NiPosData {
     void* vtable;
     void* unk08;
-    uint32_t numKeys;    // 10
+    uint32_t m_uiNumKeys;    // 10
     uint32_t unk14;
-    char* keys;          // 18 numKeys keys of keySize bytes
-    int keyType;         // 20
-    uint8_t keySize;     // 24
+    char* m_pkKeys;          // 18 numKeys keys of keySize bytes
+    int m_eType;         // 20
+    uint8_t m_ucKeySize;     // 24
 };
 
-bool NiObject_IsEqual(NiPosDataView* data, NiPosDataView* other);  // NiObject::IsEqual
+bool NiObject_IsEqual(NiPosData* data, NiPosData* other);  // NiObject::IsEqual
 
 // src: modding community (Gamebryo NiAnimationKey::GetKeyAt, inlined)
 inline NiPosDataKey* GetKeyAt(char* keys, unsigned int index, uint8_t keySize)
@@ -185,17 +185,17 @@ inline NiPosDataKey* GetKeyAt(char* keys, unsigned int index, uint8_t keySize)
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by NiPosData) and RTTI. Equal when the base part,
 // the key count, key type and key size agree and every key compares equal with the type's function.
-bool IsEqual(NiPosDataView* data, NiPosDataView* pkObject)
+bool IsEqual(NiPosData* data, NiPosData* pkObject)
 {
     if (!NiObject_IsEqual(data, pkObject)) {
         return false;
     }
-    if (data->numKeys != pkObject->numKeys || data->keyType != pkObject->keyType || data->keySize != pkObject->keySize) {
+    if (data->m_uiNumKeys != pkObject->m_uiNumKeys || data->m_eType != pkObject->m_eType || data->m_ucKeySize != pkObject->m_ucKeySize) {
         return false;
     }
-    NiPosDataKeyEqual equal = NiAnimationKey_ms_equals_6[data->keyType];
-    for (unsigned int uiI = 0; uiI < data->numKeys; ++uiI) {
-        if (!equal(*GetKeyAt(data->keys, uiI, data->keySize), *GetKeyAt(pkObject->keys, uiI, data->keySize))) {
+    NiPosDataKeyEqual equal = NiAnimationKey_ms_equals_6[data->m_eType];
+    for (unsigned int uiI = 0; uiI < data->m_uiNumKeys; ++uiI) {
+        if (!equal(*GetKeyAt(data->m_pkKeys, uiI, data->m_ucKeySize), *GetKeyAt(pkObject->m_pkKeys, uiI, data->m_ucKeySize))) {
             return false;
         }
     }
@@ -381,7 +381,7 @@ void NiPosData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, float
 namespace ns_NiPosData_GetSequenceData {
 struct NiRefObject;
 struct NiPosData;
-struct Object3;
+struct NiPointer_NiPosData;
 struct Object4;
 struct Object5;
 
@@ -400,12 +400,12 @@ struct NiPosData
     uint8_t pad14[0x4];
     NiPosKey* m_pkKeys;
     int m_eType;
-    void GetSequenceData(float apArg2, float apArg3, Object3* apArg4);
+    void GetSequenceData(float apArg2, float apArg3, NiPointer_NiPosData* apArg4);
 };
 
-struct Object3
+struct NiPointer_NiPosData
 {
-    Object5* m0;
+    Object5* m_pObject;
 };
 
 struct Object4
@@ -426,7 +426,7 @@ void NiObject_CreateDeepCopy(NiPosData*, NiRefObject**, float, void*);
 void NiAnimationKey_CopySequence(int, int, void*, int, float, float, void*&, unsigned int&);
 void NiPosData_ReplaceAnim(Object4*, void*, unsigned int, int);
 
-void NiPosData::GetSequenceData(float fStartTime, float fEndTime, Object3* apArg4)
+void NiPosData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiPosData* apArg4)
 {
     NiRefObject* spDeepCopy;
     unsigned int uiNewNumKeys;
@@ -448,16 +448,16 @@ void NiPosData::GetSequenceData(float fStartTime, float fEndTime, Object3* apArg
         NiAnimationKey_CopySequence(NiAnimationKey::POSKEY, value4, value3, value2, fStartTime, fEndTime, pkNewKeys, uiNewNumKeys);
         NiPosData_ReplaceAnim(value8, pkNewKeys, uiNewNumKeys, m_eType);
     }
-    if (apArg4->m0 != (void*)value8)
+    if (apArg4->m_pObject != (void*)value8)
     {
-        Object5* value10 = apArg4->m0;
+        Object5* value10 = apArg4->m_pObject;
         if (value8 != 0)
         {
-            void* value9 = apArg4->m0;
+            void* value9 = apArg4->m_pObject;
             _InterlockedIncrement((long*)&value8->m_uiRefCount);
             value10 = (Object5*)value9;
         }
-        (&apArg4->m0)[0] = (Object5*)value8;
+        (&apArg4->m_pObject)[0] = (Object5*)value8;
         if (value10 != 0)
         {
             long count0 = _InterlockedDecrement((long*)&value10->m_uiRefCount);

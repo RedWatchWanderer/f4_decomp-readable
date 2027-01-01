@@ -130,20 +130,20 @@ struct LoadedBehaviors {
     uint32_t count;
 };
 
-struct ScrapAllocator {
-    uint64_t BufferA;
-    void* data;
-    uint32_t capacity;
+struct BSScrapArray_hkRefPtr_hkbBehaviorGraph {
+    uint64_t pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 struct LinkedBehaviorA {
-    ScrapAllocator allocator;
+    BSScrapArray_hkRefPtr_hkbBehaviorGraph allocator;
     BSTArrayBase base;
 };
 
 struct AllocatorFunctor {
     void** vtable;
-    ScrapAllocator* allocator;
+    BSScrapArray_hkRefPtr_hkbBehaviorGraph* allocator;
 };
 
 struct hkReferencedObject {
@@ -165,8 +165,8 @@ extern void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[4];
 void BSTArrayBase_ctor(BSTArrayBase* array);
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, AllocatorFunctor* functor, uint32_t count, uint32_t itemSize);
 void BSTArrayBase_dtor(BSTArrayBase* array);
-void BSScrapArrayAllocator_Deallocate(ScrapAllocator* allocator);
-void LinkBehaviorReferencesInternalHelper_BSTSmallArrayHeapAllocator_8(State* root, LoadedBehaviors* loaded, uint8_t setIDs, uint8_t prefix, ScrapAllocator* allocator, uint16_t* local, uint8_t assignClips);
+void BSScrapArrayAllocator_Deallocate(BSScrapArray_hkRefPtr_hkbBehaviorGraph* allocator);
+void LinkBehaviorReferencesInternalHelper_BSTSmallArrayHeapAllocator_8(State* root, LoadedBehaviors* loaded, uint8_t setIDs, uint8_t prefix, BSScrapArray_hkRefPtr_hkbBehaviorGraph* allocator, uint16_t* local, uint8_t assignClips);
 
 static inline bool DecRefCount(hkReferencedObject* object)
 {
@@ -187,9 +187,9 @@ void LinkBehaviorReferencesInternal_BSTSmallArrayHeapAllocator_8(State* arRoot, 
     uint32_t uscount = ((LoadedBehaviors*)arLoadedSubBehaviorA)->count;
 
     LinkedBehaviorA linkedBehaviorA;
-    linkedBehaviorA.allocator.BufferA = 0;
-    linkedBehaviorA.allocator.data = 0;
-    linkedBehaviorA.allocator.capacity = 0;
+    linkedBehaviorA.allocator.pScrapHeap = 0;
+    linkedBehaviorA.allocator.pBuffer = 0;
+    linkedBehaviorA.allocator.uiAllocSize = 0;
 
     BSTArrayBase_ctor(&linkedBehaviorA.base);
 
@@ -201,7 +201,7 @@ void LinkBehaviorReferencesInternal_BSTSmallArrayHeapAllocator_8(State* arRoot, 
     uint16_t nodeId = 0;
     LinkBehaviorReferencesInternalHelper_BSTSmallArrayHeapAllocator_8(arRoot, (LoadedBehaviors*)arLoadedSubBehaviorA,abSetIDs, ucNodeIDPrefix, &linkedBehaviorA.allocator, &nodeId, abAssignClipGeneratorsAsQuerySingletonC);
 
-    hkReferencedObject** elements = (hkReferencedObject**)linkedBehaviorA.allocator.data;
+    hkReferencedObject** elements = (hkReferencedObject**)linkedBehaviorA.allocator.pBuffer;
     if (elements != 0)
     {
         uint32_t count = linkedBehaviorA.base.size;

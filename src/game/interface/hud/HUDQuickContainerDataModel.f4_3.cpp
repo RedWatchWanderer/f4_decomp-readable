@@ -66,10 +66,10 @@ public:
 
 template <class T> class BSPointerHandleSmartPointer {
 public:
-  operator bool() const { return pObject != 0; }
-  T &operator*() const { return *pObject; }
-  T *operator->() const { return pObject; }
-  T *pObject;
+  operator bool() const { return m_pObject != 0; }
+  T &operator*() const { return *m_pObject; }
+  T *operator->() const { return m_pObject; }
+  T *m_pObject;
 };
 typedef BSPointerHandleSmartPointer<TESObjectREFR> ObjectRefSmartPointer;
 extern void *BSPointerHandleSmartPointer_scalar_deleting_dtor_TESObjectREFR(ObjectRefSmartPointer *, unsigned);
@@ -132,19 +132,19 @@ template <> inline ItemDisplayArray::~BSTSmallArray() { BSTArray_InventoryItemDi
 
 struct QuickContainerStateData {
   QuickContainerStateData()
-      : ContainerRef(BSUntypedPointerHandle_21_5_hNull), InventoryRef(BSUntypedPointerHandle_21_5_hNull), SelectedClipIndex(-1), Mode(0),
+      : hContainerRef(BSUntypedPointerHandle_21_5_hNull), hInventoryRef(BSUntypedPointerHandle_21_5_hNull), SelectedClipIndex(-1), eMode(0),
         PerkButtonEnabled(false), IsNewContainer(false), AddedDroppedItems(false), IsLocked(false),
         ButtonAEnabled(false), ButtonXEnabled(false), RefreshContainerSize(false), ContainerActivated(false) {}
   QuickContainerStateData &operator=(const QuickContainerStateData &arRHS);
   bool operator==(const QuickContainerStateData &arRHS) const;
-  ItemDisplayArray ItemsA;
-  ObjectRefHandle ContainerRef;
-  ObjectRefHandle InventoryRef;
+  ItemDisplayArray ItemDataA;
+  ObjectRefHandle hContainerRef;
+  ObjectRefHandle hInventoryRef;
   BSFixedStringCS AButtonText;
   BSFixedStringValue ContainerName;
   BSFixedStringCS PerkButtonText;
   int SelectedClipIndex;
-  int Mode;
+  int eMode;
   bool PerkButtonEnabled, IsNewContainer, AddedDroppedItems, IsLocked;
   bool ButtonAEnabled, ButtonXEnabled, RefreshContainerSize, ContainerActivated;
 };
@@ -263,8 +263,8 @@ struct ViewCasterValue {
   BSTOptional<uint32_t> ActivateIndex;
 };
 template <class EVENT> struct BSTEventValueData {
-  BSTOptional<ViewCasterValue> optionalValue;
-  bool eventReceived;
+  BSTOptional<ViewCasterValue> OptionalValue;
+  bool EventReceived;
 };
 template <class EVENT> class BSTValueEventSink {
 public:
@@ -272,11 +272,11 @@ public:
   // __forceinline: the game has this body inline in its caller; left to the compiler it stays a call there.
   __forceinline BSTEventValueData<EVENT> GetEventData() {
     BSAutoLock<BSSpinLock> lock(DataLock);
-    BSTEventValueData<EVENT> result(Data);
-    Data.eventReceived = false;
+    BSTEventValueData<EVENT> result(EventDataStruct);
+    EventDataStruct.EventReceived = false;
     return result;
   }
-  BSTEventValueData<EVENT> Data;
+  BSTEventValueData<EVENT> EventDataStruct;
   BSSpinLock DataLock;
 };
 
@@ -391,7 +391,7 @@ struct NextShowQuickContainerFunc {
   bool operator()() const { return HUDQuickContainerDataModel_lambda_7c8da3a7_operator_call(this); }
   NextContainerSmartPointer &spnextContainer;
   RolloverSuppressed &rolloverSuppressed;
-  HUDQuickContainerDataModel *pModel;
+  HUDQuickContainerDataModel *__this;
   NextContainerRef &nextContainerRef;
 };
 typedef BSTCachedCalculation<NextShowQuickContainerFunc> NextShowQuickContainer;
@@ -401,7 +401,7 @@ extern bool HUDQuickContainerDataModel_lambda_af2669b5_operator_call(const Showi
 struct ShowingQuickContainerFunc {
   typedef bool Result;
   bool operator()() const { return HUDQuickContainerDataModel_lambda_af2669b5_operator_call(this); }
-  HUDQuickContainerDataModel *pModel;
+  HUDQuickContainerDataModel *__this;
 };
 typedef BSTCachedCalculation<ShowingQuickContainerFunc> ShowingQuickContainer;
 
@@ -598,7 +598,7 @@ struct NextSelectedClipIndexFunc {
   int operator()() const { return HUDQuickContainerDataModel_lambda_7fcb73db_operator_call(this); }
   QuickContainerStateData &nextQuickContainerData;
   UserEventActivationEnabled &userEventActivationEnabled;
-  HUDQuickContainerDataModel *pModel;
+  HUDQuickContainerDataModel *__this;
 };
 typedef BSTCalculation<NextSelectedClipIndexFunc> NextSelectedClipIndex;
 
@@ -609,7 +609,7 @@ struct GetNextContainerActivated {
   RefreshQuickContainer &refreshQuickContainer;
   ShowingQuickContainer &showingQuickContainer;
   CurrentState &currentState;
-  HUDQuickContainerDataModel *pModel;
+  HUDQuickContainerDataModel *__this;
 };
 
 struct ContainerSizeGrewFunc;
@@ -714,13 +714,13 @@ void HUDQuickContainerDataModel::UpdateHUDModel() {
     CannotUseDueToCombat cannotUseDueToCombat(cannotUseDueToCombatFunc);
     GetAButtonEnabled getAButtonEnabled = {userEventActivationEnabled, spnextContainer, cannotUseDueToCombat,
                                            nextQuickContainerMode, nextQuickContainerData};
-    nextQuickContainerData.ContainerRef = nextContainerRef();
-    nextQuickContainerData.InventoryRef = nextInventoryRef();
+    nextQuickContainerData.hContainerRef = nextContainerRef();
+    nextQuickContainerData.hInventoryRef = nextInventoryRef();
     nextQuickContainerData.AddedDroppedItems = nextAddedDroppedItems();
-    nextQuickContainerData.Mode = nextQuickContainerMode();
-    HUDQuickContainerDataModel_UpdateInventoryInterface(this, ObjectRefHandle(nextQuickContainerData.InventoryRef),
-                  nextQuickContainerData.Mode == 4 || nextQuickContainerData.Mode == 5);
-    HUDQuickContainerDataModel_PopulateItemList(this, nextQuickContainerData.ItemsA);
+    nextQuickContainerData.eMode = nextQuickContainerMode();
+    HUDQuickContainerDataModel_UpdateInventoryInterface(this, ObjectRefHandle(nextQuickContainerData.hInventoryRef),
+                  nextQuickContainerData.eMode == 4 || nextQuickContainerData.eMode == 5);
+    HUDQuickContainerDataModel_PopulateItemList(this, nextQuickContainerData.ItemDataA);
     nextQuickContainerData.ContainerName = TESObjectREFR_GetDisplayFullName(&*spnextContainer());
     nextQuickContainerData.AButtonText = AButtonText();
     nextQuickContainerData.IsNewContainer = refreshQuickContainer();

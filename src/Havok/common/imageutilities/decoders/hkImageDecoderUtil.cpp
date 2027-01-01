@@ -11,7 +11,7 @@ struct hkStringBuf {
 struct Context {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_streamReader;
     uint64_t unk18;
     hkStringBuf inner;
     uint64_t unk30;
@@ -33,7 +33,7 @@ struct Context {
 };
 
 struct Token {
-    uint8_t present;
+    uint8_t m_bool;
 };
 
 struct Output {
@@ -71,7 +71,7 @@ void* hkImageDecoderUtil_loadFromFile(void* fileName)
     hkIstream_ctor_char(&is, fileName);
     Token* token = hkIstream_isOk(&is, &output);
     result = 0;
-    if (token->present != 0) {
+    if (token->m_bool != 0) {
         hkStringBuf_ctor_char(&is.inner, fileName);
         hkStringBuf_lowerCase(&is.inner);
         if (hkStringBuf_endsWith(&is.inner, "tga"))

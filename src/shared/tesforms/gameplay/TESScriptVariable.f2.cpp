@@ -11,7 +11,7 @@ struct ScriptVariable {
     float data_fValue;           // +0x04
     uint8_t data_bIsInteger;        // +0x08
     uint8_t m_pad009[7];
-    uint8_t m_subField10[0x10]; // +0x10
+    uint8_t cName[0x10]; // +0x10
     bool Compare(ScriptVariable* other);
 };
 
@@ -28,5 +28,5 @@ bool ScriptVariable::Compare(ScriptVariable* apCompare)
     if (data_fValue != apCompare->data_fValue)
         return true;
 
-    return BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_TESScriptVariable(m_subField10, apCompare->m_subField10) != 0;
+    return BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_TESScriptVariable(cName, apCompare->cName) != 0;
 }

@@ -37,8 +37,8 @@ struct AllocationCategory {
 class BSAnimNote : public NiObject {
 public:
     unsigned int eType;
-    float time;
-    BSAnimNote() : eType(1), time(0) {}
+    float fTime;
+    BSAnimNote() : eType(1), fTime(0) {}
 };
 class BSGrabIKNote : public BSAnimNote {
 public:

@@ -159,7 +159,7 @@ public:
     virtual ~BSGeometry();
 
     char objectState[0x100];
-    unsigned __int64 uiFlags;
+    unsigned __int64 m_uFlags;
     char geometryState[0x48];
     unsigned char ucType;
 };
@@ -184,7 +184,7 @@ NiParticles::NiParticles(NiParticlesData* pModelData)
     : sFarFadeBegin(0), sFarFadeEnd(0), sNearFadeBegin(0), sNearFadeEnd(0)
 {
     m_spModelData = pModelData;
-    uiFlags |= 0x400000000;
+    m_uFlags |= 0x400000000;
     ucType = 1;
     BSGeometry_SetVertexDesc(this, 0x840200002000031);
 }

@@ -34,9 +34,9 @@ struct Shape
 struct Object
 {
     void** vtable;
-    uint32_t field08;
+    uint32_t m_memSizeAndRefCount;
     uint32_t unk0c;
-    uint64_t unk10;
+    uint64_t m_geometry;
     uint64_t unk18;
     Shape shape;
 };
@@ -53,8 +53,8 @@ void hkRotationf_set(Shape* shape, uint8_t* data);
 
 Object* hkDisplaySphere_ctor(Object* object, const __m128* vec, uint32_t value)
 {
-    object->field08 = 0xffff0001;
-    object->unk10 = 0;
+    object->m_memSizeAndRefCount = 0xffff0001;
+    object->m_geometry = 0;
     object->shape.field40 = 1;
     object->vtable = hkDisplayGeometry_vftable;
 

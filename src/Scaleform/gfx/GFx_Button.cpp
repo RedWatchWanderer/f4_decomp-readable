@@ -11,7 +11,7 @@ struct InteractiveObject
     uint8_t pad0[0x6a];
     unsigned char m6a; // +0x6a
     uint8_t pad6b[0x4d];
-    unsigned int mFlags; // +0xb8
+    unsigned int Flags; // +0xb8
     void ModifyOptimizedPlayListLocal();
 };
 
@@ -19,7 +19,7 @@ int Scaleform_GFx_InteractiveObject_AddToOptimizedPlayList(void*);
 
 void InteractiveObject::ModifyOptimizedPlayListLocal()
 {
-    unsigned int flags = mFlags;
+    unsigned int flags = Flags;
     unsigned char isOptimized;
     if (((uint8_t)(flags >> 21) & 1) != 0)
     {
@@ -47,7 +47,7 @@ void InteractiveObject::ModifyOptimizedPlayListLocal()
                 Scaleform_GFx_InteractiveObject_AddToOptimizedPlayList(this);
                 break;
             case -1:
-                mFlags = mFlags | 0x400000u;
+                Flags = Flags | 0x400000u;
                 break;
             }
             return;
@@ -55,91 +55,91 @@ void InteractiveObject::ModifyOptimizedPlayListLocal()
     }
     if (isOptimized != 0)
     {
-        mFlags = mFlags | 0x400000u;
+        Flags = Flags | 0x400000u;
     }
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_Button
 
 // @f4 0x142273460  Scaleform/kernel/sf_array.h:430
 namespace ns_Scaleform_ArrayBase_ctor_Button {
-struct Object;
+struct Scaleform_ArrayBase;
 
-struct Object
+struct Scaleform_ArrayBase
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* Data_Data; // +0x0
+    void* Data_Size; // +0x8
+    void* Data_Policy; // +0x10
 };
 
 
-Object* Scaleform_ArrayBase_ctor_Button(Object* apArg1)
+Scaleform_ArrayBase* Scaleform_ArrayBase_ctor_Button(Scaleform_ArrayBase* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->Data_Data = 0;
+    apArg1->Data_Size = 0;
+    apArg1->Data_Policy = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayBase_ctor_Button
 
 // @f4 0x142273480  Scaleform/kernel/sf_array.h:219
 namespace ns_Scaleform_ArrayData_ctor_Button {
-struct Object;
+struct Scaleform_ArrayData;
 
-struct Object
+struct Scaleform_ArrayData
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* Data; // +0x0
+    void* Size; // +0x8
+    void* Policy; // +0x10
 };
 
 
-Object* Scaleform_ArrayData_ctor_Button(Object* apArg1)
+Scaleform_ArrayData* Scaleform_ArrayData_ctor_Button(Scaleform_ArrayData* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->Data = 0;
+    apArg1->Size = 0;
+    apArg1->Policy = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayData_ctor_Button
 
 // @f4 0x1422734a0  Scaleform/kernel/sf_array.h:88
 namespace ns_Scaleform_ArrayDataBase_ctor_Button {
-struct Object;
+struct Scaleform_ArrayDataBase;
 
-struct Object
+struct Scaleform_ArrayDataBase
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* Data; // +0x0
+    void* Size; // +0x8
+    void* Policy; // +0x10
 };
 
 
-Object* Scaleform_ArrayDataBase_ctor_Button(Object* apArg1)
+Scaleform_ArrayDataBase* Scaleform_ArrayDataBase_ctor_Button(Scaleform_ArrayDataBase* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->Data = 0;
+    apArg1->Size = 0;
+    apArg1->Policy = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ctor_Button
 
 // @f4 0x1422734c0  Scaleform/kernel/sf_array.h:873
 namespace ns_Scaleform_ArrayLH_ctor_Button {
-struct Object;
+struct Scaleform_ArrayLH_Scaleform_GFx_Button_CharToRec_2;
 
-struct Object
+struct Scaleform_ArrayLH_Scaleform_GFx_Button_CharToRec_2
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* Data_Data; // +0x0
+    void* Data_Size; // +0x8
+    void* Data_Policy; // +0x10
 };
 
 
-Object* Scaleform_ArrayLH_ctor_Button(Object* apArg1)
+Scaleform_ArrayLH_Scaleform_GFx_Button_CharToRec_2* Scaleform_ArrayLH_ctor_Button(Scaleform_ArrayLH_Scaleform_GFx_Button_CharToRec_2* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->Data_Data = 0;
+    apArg1->Data_Size = 0;
+    apArg1->Data_Policy = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayLH_ctor_Button
@@ -176,44 +176,44 @@ namespace Scaleform
 	};
 }
 
-struct Elem
+struct Scaleform_GFx_Button_CharToRec
 {
-	Scaleform::RefCountNTSImpl* m_p;
+	Scaleform::RefCountNTSImpl* Char;
 	char m_pad[8];
 
-	~Elem()
+	~Scaleform_GFx_Button_CharToRec()
 	{
-		if (m_p != 0)
-			m_p->Release();
+		if (Char != 0)
+			Char->Release();
 	}
 };
 
-class Array
+class Scaleform_ArrayDataBase
 {
 public:
-	Elem* m_pData;
-	unsigned __int64 m_uiSize;
+	Scaleform_GFx_Button_CharToRec* Data;
+	unsigned __int64 Size;
 
-	~Array();
+	~Scaleform_ArrayDataBase();
 };
 
 // src: PC_PDB_2019 0x1422736c0
-Array::~Array()
+Scaleform_ArrayDataBase::~Scaleform_ArrayDataBase()
 {
-	Elem* pData = m_pData;
-	unsigned __int64 uiCount = m_uiSize;
-	Elem* p = &pData[uiCount - 1];
+	Scaleform_GFx_Button_CharToRec* pData = Data;
+	unsigned __int64 uiCount = Size;
+	Scaleform_GFx_Button_CharToRec* p = &pData[uiCount - 1];
 	if (uiCount != 0)
 	{
 		do
 		{
-			p->~Elem();
+			p->~Scaleform_GFx_Button_CharToRec();
 			--p;
 		} while (--uiCount != 0);
 	}
 
 	MemoryHeap& mgr = *Scaleform_Memory_pGlobalHeap;
-	mgr.Free(m_pData);
+	mgr.Free(Data);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_Button
 
@@ -1167,15 +1167,15 @@ struct Button
 {
     uint8_t unknown000[16][4];
     uint8_t OnEvent[0x2d];
-    uint8_t unknown06d;
+    uint8_t AvmObjOffset;
     void CreateCharacters();
 };
 
 void Button::CreateCharacters()
 {
-    if (unknown06d)
+    if (AvmObjOffset)
     {
-        AvmDisplayObjBase* character = (AvmDisplayObjBase*)&unknown000[unknown06d];
+        AvmDisplayObjBase* character = (AvmDisplayObjBase*)&unknown000[AvmObjOffset];
         AvmButtonBase* state = character->unknown018();
         state->CreateCharacters();
     }
@@ -1428,9 +1428,9 @@ public:
     class StateCharacters
     {
     public:
-        void*               pUnused;
-        ButtonStateRecord*  pRecords;
-        uintptr_t           NumRecords;
+        void*               pRenNode;
+        ButtonStateRecord*  Characters_Data_Data;
+        uintptr_t           Characters_Data_Size;
         uintptr_t           Reserved;
     };
 
@@ -1470,9 +1470,9 @@ Scaleform::Render::Rect<float> Button::GetBounds(
         break;
     }
 
-    for (uintptr_t i = 0; i < States[state].NumRecords; i++)
+    for (uintptr_t i = 0; i < States[state].Characters_Data_Size; i++)
     {
-        ButtonRecord* const precord = States[state].pRecords[i].pRecord;
+        ButtonRecord* const precord = States[state].Characters_Data_Data[i].pRecord;
 
         Scaleform::Render::Rect<float> r = GetBoundsOfRecord(transform, precord);
         if (r.IsDegenerate())
@@ -1706,55 +1706,55 @@ struct Button;
 struct Button
 {
     uint8_t pad0[0xd8];
-    void* md8; // +0xd8
+    void* pDef; // +0xd8
 };
 
 
 void* Scaleform_GFx_Button_GetCharacterDef(Button* apArg1)
 {
-    return apArg1->md8;
+    return apArg1->pDef;
 }
 }   // namespace ns_Scaleform_GFx_Button_GetCharacterDef
 
 // @f4 0x142273f30  Scaleform/gfx/GFx_Button.h:196
 struct Element
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pRenNode;
+    uint64_t Characters_Data_Data;
+    uint64_t Characters_Data_Size;
+    uint64_t Characters_Data_Policy;
 };
 
 struct Container
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pWeakProxy;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pASRoot;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pRenNode;
+    uint64_t pGeomData;
+    uint64_t pPerspectiveData;
+    uint64_t pIndXFormData;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t pNameHandle;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pScrollRect;
     uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPlayNext;
+    uint64_t pPlayPrev;
     uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t pPlayPrevOpt;
+    uint64_t pDefImpl;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
+    uint64_t pDisplayCallback;
+    uint64_t DisplayCallbackUserPtr;
+    uint64_t pDef;
     Element elements[3];
 };
 
@@ -1890,9 +1890,9 @@ public:
     class StateCharacters
     {
     public:
-        void*               pUnused;
-        ButtonStateRecord*  pRecords;
-        uintptr_t           NumRecords;
+        void*               pRenNode;
+        ButtonStateRecord*  Characters_Data_Data;
+        uintptr_t           Characters_Data_Size;
         uintptr_t           Reserved;
     };
 
@@ -1932,9 +1932,9 @@ Scaleform::Render::Rect<float> Button::GetRectBounds(
         break;
     }
 
-    for (uintptr_t i = 0; i < States[state].NumRecords; i++)
+    for (uintptr_t i = 0; i < States[state].Characters_Data_Size; i++)
     {
-        ButtonRecord* const precord = States[state].pRecords[i].pRecord;
+        ButtonRecord* const precord = States[state].Characters_Data_Data[i].pRecord;
 
         Scaleform::Render::Rect<float> r = GetRectBounds(transform, precord);
         if (r.IsDegenerate())
@@ -2623,11 +2623,11 @@ namespace Scaleform
                 MouseButton_Left = 1
             };
 
-            unsigned GetButtonsState() const { return ButtonsState; }
+            unsigned GetButtonsState() const { return CurButtonsState; }
             unsigned GetPrevButtonsState() const { return PrevButtonsState; }
 
             unsigned char unknown000[0x30];
-            unsigned ButtonsState;
+            unsigned CurButtonsState;
             unsigned PrevButtonsState;
             unsigned char unknown038[0x18];
         };
@@ -2962,10 +2962,10 @@ void Scaleform_GFx_Button_PropagateMouseEvent(Button* apArg1, EventId* evt)
 
 // @f4 0x142274ca0  Scaleform/gfx/GFx_Button.cpp:173
 namespace ns_Scaleform_GFx_Button_PropagateNoAdvanceGlobalFlag {
-struct MovieImpl
+struct Scaleform_GFx_ASMovieRootBase
 {
     uint8_t pad0[0x10];
-    void* m10;
+    void* pMovieImpl;
 };
 
 struct InteractiveObject
@@ -2977,16 +2977,16 @@ struct InteractiveObject
     uint32_t m_flags;
 };
 
-struct CharEntry
+struct Scaleform_GFx_Button_CharToRec
 {
-    InteractiveObject* pChar;
-    void* m8;
+    InteractiveObject* Char;
+    void* Record;
 };
 
 struct StateCharacters
 {
-    void* m0;
-    CharEntry* Data;
+    void* pRenNode;
+    Scaleform_GFx_Button_CharToRec* Data;
     uint64_t Size;
     uint64_t Capacity;
 };
@@ -2994,9 +2994,9 @@ struct StateCharacters
 struct Button
 {
     uint8_t pad0[0x20];
-    MovieImpl* m20;
+    Scaleform_GFx_ASMovieRootBase* pASRoot;
     uint8_t pad28[0x90];
-    uint32_t m_flags;
+    uint32_t Flags;
     uint8_t padbc[0x24];
     StateCharacters States[4];
 };
@@ -3008,21 +3008,21 @@ typedef int (*IntBoolFn)(InteractiveObject*, bool);
 
 void Scaleform_GFx_Button_PropagateNoAdvanceGlobalFlag(Button* self)
 {
-    uint8_t bNoAdvance = (uint8_t)((self->m_flags >> 3) & 1);
-    if (self->m20->m10 != 0)
+    uint8_t bNoAdvance = (uint8_t)((self->Flags >> 3) & 1);
+    if (self->pASRoot->pMovieImpl != 0)
     {
         for (int stateIdx = 0; stateIdx < 4; ++stateIdx)
         {
             StateCharacters* state = &self->States[stateIdx];
             for (uint64_t i = 0; i < state->Size; ++i)
             {
-                InteractiveObject* ch = state->Data[i].pChar;
+                InteractiveObject* ch = state->Data[i].Char;
                 if (ch != 0)
                 {
                     InteractiveObject* pchar = ((uint8_t)(ch->m6a >> 7) & 1) ? ch : 0;
                     if (pchar != 0)
                     {
-                        if (((uint8_t)(self->m_flags >> 3) & 1) || bNoAdvance)
+                        if (((uint8_t)(self->Flags >> 3) & 1) || bNoAdvance)
                         {
                             pchar->m_flags |= 8;
                         }
@@ -3652,14 +3652,14 @@ struct Group {
 
 struct Button {
     uint8_t unk00[0xb8];
-    uint32_t flags;
+    uint32_t Flags;
     uint8_t unkBC[0x2c];
     Group groups[4];
 };
 
 void Scaleform_GFx_Button_SetStateChangeFlags(Button* owner, uint8_t flag)
 {
-    owner->flags = (owner->flags & 0xfff0ffff) | ((flag & 0xf) << 16);
+    owner->Flags = (owner->Flags & 0xfff0ffff) | ((flag & 0xf) << 16);
 
     for (int g = 0; g < 4; ++g)
     {
@@ -3689,7 +3689,7 @@ public:
 struct MovieRoot
 {
     char pad00[0x10];
-    MovieImpl* pMovie;          // 0x10
+    MovieImpl* pMovieImpl;          // 0x10
 };
 
 class DisplayObjectBase
@@ -3825,7 +3825,7 @@ public:
     }
 
     char pad08[0x20 - 0x08];
-    MovieRoot* pRoot;           // 0x20
+    MovieRoot* pASRoot;           // 0x20
     char pad28[0x38 - 0x28];
     InteractiveObject* pParent; // 0x38
     char pad40[0xb8 - 0x40];
@@ -3842,7 +3842,7 @@ public:
 void Button::SetVisible(bool visible)
 {
     SetVisibleFlag(visible);
-    MovieImpl* pMovie = pRoot->pMovie;
+    MovieImpl* pMovie = pASRoot->pMovieImpl;
     if (pMovie)
     {
         bool noAdvance = !visible && pMovie->IsAdvanceAllowedFlag();
@@ -3902,21 +3902,21 @@ struct AvmDisplayObjBase
 struct Button
 {
     uint8_t unk00[0x6d];
-    uint8_t index;
+    uint8_t AvmObjOffset;
     uint8_t unk6e[0x168 - 0x6e];
-    uint32_t value;
+    uint32_t MouseState;
     void SwitchState();
 };
 
 void Button::SwitchState()
 {
-    uint8_t index = this->index;
+    uint8_t index = this->AvmObjOffset;
     if (index)
     {
         uint64_t slotIndex = index;
         AvmDisplayObjBase *object = (AvmDisplayObjBase *)((uint8_t *)this + slotIndex * 4);
         AvmButtonBase *result = object->ToAvmButttonBase();
-        result->SwitchState(value);
+        result->SwitchState(MouseState);
     }
 }
 }   // namespace ns_Scaleform_GFx_Button_SwitchState
@@ -3963,7 +3963,7 @@ struct ArrayData
 struct TreeNode
 {
     char pad0[0x20];
-    void* field20;
+    void* pParent;
 };
 
 struct NodeInfo
@@ -3975,7 +3975,7 @@ struct NodeInfo
 
 struct StateCharacters
 {
-    TreeNode* field0;  // +0x00
+    TreeNode* pRenNode;  // +0x00
     ArrayData Characters;  // +0x08
     char pad0[8];
 };
@@ -4025,7 +4025,7 @@ void Button::UnloadCharactersForState(ButtonState state)  // src: PC_PDB_2019 0x
 
     Scaleform_ArrayDataBase_ResizeNoConstruct_Button(characters, characters, 0);
 
-    TreeNode* node = this->States[state].field0;
+    TreeNode* node = this->States[state].pRenNode;
     if (node != nullptr)
     {
         unsigned __int64 page = (unsigned __int64)node & 0xFFFFFFFFFFFFF000ull;
@@ -4044,7 +4044,7 @@ void Button::UnloadCharactersForState(ButtonState state)  // src: PC_PDB_2019 0x
             }
         }
         Scaleform_Render_TreeContainer_Remove(node, 0, v2);
-        if (this->States[state].field0->field20 != nullptr)
+        if (this->States[state].pRenNode->pParent != nullptr)
         {
             void* render = ((DisplayObjectVtbl*)*(void**)this)->GetRenderContainer(this);
             Scaleform_Render_TreeContainer_Remove(render, 0, 1);

@@ -37,14 +37,14 @@ struct hkMemoryRouter {
 class hkThreadLocalBlockStreamAllocator {
 public:
     hkThreadLocalBlockStreamAllocator(hkBlockStreamAllocator* tlAllocator, int threadIdx)
-        : m_blockStreamAllocator(tlAllocator), m_numBlocks(0)
+        : m_blockStreamAllocator(tlAllocator), m_numFreeBlocks(0)
     {
         m_threadIdx = threadIdx;
     }
 
     hkPadSpu<int> m_threadIdx;
     hkPadSpu<hkBlockStreamAllocator*> m_blockStreamAllocator;
-    hkPadSpu<int> m_numBlocks;
+    hkPadSpu<int> m_numFreeBlocks;
     char m_pad[0x58 - 0x18];
 };
 
@@ -74,13 +74,13 @@ struct hknpBodyQualityLibrary {
 
 struct hknpMaterialLibrary {
     char m_pad[0x28];
-    const void* m_materials;
-    uint32_t m_numMaterials;
+    const void* m_entries_m_elements_m_data;
+    uint32_t m_entries_m_elements_m_size;
 };
 
 struct hknpMotionPropertiesLibrary {
     char m_pad[0x28];
-    const void* m_motionProperties;
+    const void* m_entries_m_elements_m_data;
 };
 
 struct hknpConstraintSolver {
@@ -150,7 +150,7 @@ struct hknpWorld {
 
     char m_pad0[0x150];
     hknpModifierManager* m_modifierManager;
-    hkBlockStreamAllocator* m_blockStreamAllocator;
+    hkBlockStreamAllocator* m_persistentStreamAllocator;
     char m_pad1[0x310 - 0x160];
     int m_contactSolverType;
     char m_pad2[0x5c8 - 0x314];
@@ -206,19 +206,19 @@ void hknpSimulationThreadContext::init(hknpWorld* world, hknpCommandGrid* comman
     m_shapeTagCodec = world->getShapeTagCodec();
     m_qualities = world->getQualityLibrary()->m_qualities;
     m_numQualities = world->getNumQualities();
-    m_materials = world->getMaterialLibrary()->m_materials;
-    m_numMaterials = world->getMaterialLibrary()->m_numMaterials;
-    m_motionProperties = world->getMotionPropertiesLibrary()->m_motionProperties;
+    m_materials = world->getMaterialLibrary()->m_entries_m_elements_m_data;
+    m_numMaterials = world->getMaterialLibrary()->m_entries_m_elements_m_size;
+    m_motionProperties = world->getMotionPropertiesLibrary()->m_entries_m_elements_m_data;
     m_contactSolverType = m_world->getContactSolverType();
     m_deactivationData = 0;
     m_spaceSplitterData = 0;
 
     void* mem = hkMemoryRouter::getInstance().m_heap->blockAlloc(0x58);
-    hkThreadLocalBlockStreamAllocator* heapAllocator = mem ? new (mem) hkThreadLocalBlockStreamAllocator(world->m_blockStreamAllocator, -1) : 0;
+    hkThreadLocalBlockStreamAllocator* heapAllocator = mem ? new (mem) hkThreadLocalBlockStreamAllocator(world->m_persistentStreamAllocator, -1) : 0;
     m_heapAllocator = heapAllocator;
     m_tempAllocator = 0;
     if (tempAllocator) {
-        if (tempAllocator == world->m_blockStreamAllocator) {
+        if (tempAllocator == world->m_persistentStreamAllocator) {
             m_tempAllocator = heapAllocator;
         } else {
             void* mem2 = hkMemoryRouter::getInstance().m_heap->blockAlloc(0x58);

@@ -244,7 +244,7 @@ public:
 // src: PC_PDB_2019 (hknpBodyId, size 4)
 struct hknpBodyId
 {
-    unsigned int m_bodyId;
+    unsigned int m_value;
 };
 
 // One closest-point hit (size 0x60): the body id is at 0x40.

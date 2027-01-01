@@ -227,7 +227,7 @@ public:
     // src: PC_PDB_2019 (bound name)
     ExtraDataList();
     static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-    long refCount;           // +00  src: reasoned (the count the smart pointer raises)
+    long uiRefCount;           // +00  src: reasoned (the count the smart pointer raises)
     uint8_t pad04[0x24];
 };
 
@@ -371,7 +371,7 @@ namespace InventoryInterface {
     class Handle {
     public:
         explicit Handle(const unsigned int& id) { InventoryInterface_Handle_ctor_uint(this, id); }
-        unsigned int id;
+        unsigned int uiID;
     };
 }
 // The empty item handle.  src: reasoned
@@ -395,15 +395,15 @@ struct ScrappableItemsHashMap {
 };
 
 // A counted pointer that counts the object at +0.  src: PC_PDB_2019 (class name BSTSmartPointer)
-class ExtraDataListPointer {
+class BSTSmartPointer_ExtraDataList {
 public:
-    explicit ExtraDataListPointer(ExtraDataList* object) : ptr(object)
+    explicit BSTSmartPointer_ExtraDataList(ExtraDataList* object) : pPtr(object)
     {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
-    ExtraDataList* ptr;
+    ExtraDataList* pPtr;
 };
 
 // A loaded model.  src: PC_PDB_2019 (class name BSResource::RHandleType); layout src: reasoned
@@ -453,7 +453,7 @@ public:
     ScrappableItemsHashMap ScrappableItemsMap;                      // +3F8
     BSTArray<void*, BSTArrayHeapAllocator> ScrappingArrayA;         // +428
     BSTArray<void*, BSTArrayHeapAllocator> SlotObjects;             // +440
-    ExtraDataListPointer spExtraDataList;                           // +458
+    BSTSmartPointer_ExtraDataList spExtraDataList;                           // +458
     unsigned int uiSlotObjectIndex;                                 // +460
     Scaleform::GFx::Value ButtonAnimBase;                           // +468
     Scaleform::GFx::Value ItemList;                                 // +488
@@ -495,7 +495,7 @@ public:
 ExamineMenu::ExamineMenu(WorkbenchMenuBase::HighlightMode aeHighlightMode)
     : WorkbenchMenuBase(aeHighlightMode), eInspectModeState(kInspect_Off), InventorySource(0), hModItem(InventoryInterface_Handle_INVALID_HANDLE),
       ModStack(0), spExtraDataList(new ExtraDataList()), uiSlotObjectIndex(0),
-      ModdedInventoryItem(0, spExtraDataList.ptr, 1), bQueueItemHighlight(false), ZoomDistance(0.0f),
+      ModdedInventoryItem(0, spExtraDataList.pPtr, 1), bQueueItemHighlight(false), ZoomDistance(0.0f),
       LastFrameDelta(0.0f), pNullMod(0), bQueueChangeCameraPosition(false), bReturnToInspect(false),
       bHighlightStoredItem(false), bTextEntry(false), bVirtualKeyboardPendingEvt(false), InspectMode(false),
       InspectingSingleItem(false), InspectingFeaturedItem(false), ShowFeaturedItemMessage(true)
@@ -568,18 +568,18 @@ inline void FreeMemory(void *memory) {
     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
   MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, memory, false);
 }
-struct InputLayerPointer {
-  BSInputEnableLayer *ptr;
+struct BSTSmartPointer_BSInputEnableLayer {
+  BSInputEnableLayer *pPtr;
   void clear() {
-    BSInputEnableLayer *old = ptr;
+    BSInputEnableLayer *old = pPtr;
     if (old) {
-      ptr = 0;
+      pPtr = 0;
       if (!BSInputEnableLayer_DecRef(old))
         FreeMemory(old);
     }
   }
-  ~InputLayerPointer() {
-    BSInputEnableLayer *old = ptr;
+  ~BSTSmartPointer_BSInputEnableLayer() {
+    BSInputEnableLayer *old = pPtr;
     if (old && !BSInputEnableLayer_DecRef(old))
       FreeMemory(old);
   }
@@ -594,12 +594,12 @@ public:
   };
   ObjectInterface *pObjectInterface;
   unsigned Type;
-  void *object;
+  void *mValue;
   unsigned __int64 DataAux;
   bool IsManagedValue() const { return ((Type >> 6) & 1) != 0; }
   ~Value() {
     if (IsManagedValue()) {
-      pObjectInterface->ObjectRelease(this, object);
+      pObjectInterface->ObjectRelease(this, mValue);
       pObjectInterface = 0;
     }
     Type = ::Scaleform::GFx::Value::VT_Undefined;
@@ -632,7 +632,7 @@ struct BSSpinLock {
 };
 class InventoryUserUIInterface {
   BSSpinLock events;
-  InventoryEntries entries;
+  InventoryEntries StackedEntriesA;
   unsigned char state[8];
 };
 struct Handle {
@@ -650,13 +650,13 @@ public:
   ~BGSInventoryItem();
 };
 struct ExtraDataList {
-  long refCount;
+  long uiRefCount;
 };
 struct ExtraListPtr {
   ExtraDataList *ptr;
   ~ExtraListPtr() {
     ExtraDataList *old = ptr;
-    if (old && !_InterlockedDecrement(&old->refCount)) {
+    if (old && !_InterlockedDecrement(&old->uiRefCount)) {
       ExtraDataList_dtor(old);
       FreeMemory(old);
     }
@@ -664,8 +664,8 @@ struct ExtraListPtr {
 };
 struct ModelEntry;
 struct ModelQueue {
-  unsigned lock;
-  ModelEntry *head, **tail;
+  unsigned Lock;
+  ModelEntry *pHead, **ppTail;
 };
 extern void BSResource_EntryQueue_Push_NiNode(void *, void *);
 struct ReleaseQueue {
@@ -710,7 +710,7 @@ public:
 };
 class ExamineMenu : public WorkbenchMenuBase {
 public:
-  MenuArray<void *> componentItems;
+  MenuArray<void *> ComponentFunctor_Components;
   char componentState[0x370 - 0x358];
   InventoryUserUIInterface InvInterface;
   Handle hModItem;
@@ -734,7 +734,7 @@ public:
       bTextEntry, bVirtualKeyboardPendingEvt, InspectMode, InspectingSingleItem,
       InspectingFeaturedItem, ShowFeaturedItemMessage;
   char renameItemTo[260], renameItemCancelState[260];
-  InputLayerPointer spInputLayer;
+  BSTSmartPointer_BSInputEnableLayer spInputLayer;
   virtual ~ExamineMenu();
 };
 // src: PC_PDB_2019 0x140b17b00
@@ -865,7 +865,7 @@ protected:
 
 // The out-of-line call operator of the component visitor.
 struct AutoBuildVisitor {
-    ExamineMenu* menu;
+    ExamineMenu* __this;
     const AvailableComponents* available;
     unsigned int* satisfiedCount;
     Scaleform::GFx::Value* output;
@@ -916,7 +916,7 @@ unsigned int ExamineMenu::CreateAutoBuildArray(Scaleform::GFx::Value& tmpArray)
 
         bool bitemHasRequirements = false;
         AutoBuildVisitor lambda;
-        lambda.menu = this;
+        lambda.__this = this;
         lambda.available = &available;
         lambda.satisfiedCount = &SatisfiedComponentsCount;
         lambda.visitedComponent = &bitemHasRequirements;
@@ -1226,7 +1226,7 @@ public:
 class BGSInventoryItem {
 public:
     TESBoundObject* pObject;
-    void* pStackData;
+    void* spStackData;
 };
 
 class BGSInventoryInterface {
@@ -1256,8 +1256,8 @@ public:
 };
 
 struct InventoryUserUIInterfaceEntry {
-    uint32_t HandleID;
-    BSTSmallArray<uint16_t, 4> StackIndex;
+    uint32_t hInvHandle;
+    BSTSmallArray<uint16_t, 4> usStackIndexA;
 };
 
 extern InventoryUserUIInterfaceEntry InventoryUserUIInterface_INVALID_ENTRY;
@@ -1376,14 +1376,14 @@ public:
     char pad08[0x18];
     Scaleform::GFx::Value MenuObj;
     char pad40[0x2f8 - 0x40];
-    TESObjectREFR* pCompareItem;
+    TESObjectREFR* spWorkbenchRef;
     char pad300[0x3d0 - 0x300];
-    InventoryUserUIInterfaceEntry* pEntries;
-    uint32_t uiCapacity;
+    InventoryUserUIInterfaceEntry* InvInterface_StackedEntriesA_pBuffer;
+    uint32_t InvInterface_StackedEntriesA_iAllocSize;
     uint32_t uiPad3dc;
-    uint32_t uiEntryCount;
+    uint32_t InvInterface_StackedEntriesA_iSize;
     uint32_t uiPad3e4;
-    bool bEntriesLocked;
+    bool InvInterface_bEntriesInvalid;
     char pad3e9[0x4c8 - 0x3e9];
     Scaleform::GFx::Value ItemInfoList;
     char pad4e8[0x548 - 0x4e8];
@@ -1393,17 +1393,17 @@ public:
 void ExamineMenu::UpdateItemCard(bool abCompare)
 {
     bool bCompare = abCompare;
-    if (!pCompareItem)
+    if (!spWorkbenchRef)
         bCompare = false;
     Scaleform::GFx::Value infoObj;
     ItemInfoList.GetMember("InfoObj", &infoObj);
     int iIndex = GetSelectedIndex();
     const InventoryUserUIInterfaceEntry* pEntry;
-    if (!bEntriesLocked && iIndex >= 0 && (uint32_t)iIndex < uiEntryCount)
-        pEntry = &pEntries[(uint32_t)iIndex];
+    if (!InvInterface_bEntriesInvalid && iIndex >= 0 && (uint32_t)iIndex < InvInterface_StackedEntriesA_iSize)
+        pEntry = &InvInterface_StackedEntriesA_pBuffer[(uint32_t)iIndex];
     else
         pEntry = &InventoryUserUIInterface_INVALID_ENTRY;
-    const BGSInventoryItem* pItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(pEntry->HandleID);
+    const BGSInventoryItem* pItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(pEntry->hInvHandle);
     bool bModSelected = GetCurrentModSelected();
     BSTInstanceDataPointer<TBO_InstanceData> spcurrentExtra;
     const void* pExtra = GetCurrentObjectExtra();
@@ -1417,7 +1417,7 @@ void ExamineMenu::UpdateItemCard(bool abCompare)
     {
         BSScrapArray<BSTTuple<const BGSInventoryItem*, uint32_t> > comparisonItems;
         if (bCompare && !bModSelected)
-            comparisonItems.push_back(BSTTuple<const BGSInventoryItem*, uint32_t>(pItem, pEntry->StackIndex[0]));
+            comparisonItems.push_back(BSTTuple<const BGSInventoryItem*, uint32_t>(pItem, pEntry->usStackIndexA[0]));
         else
             comparisonItems.push_back(BSTTuple<const BGSInventoryItem*, uint32_t>(pCurrent, 0));
         InventoryUserUIUtils::PopulateItemCardInfo_Helper(infoObj, *GetModdedInventoryItem(), 0, comparisonItems, true);
@@ -1509,7 +1509,7 @@ public:
         return stacks[0];
     }
 
-    unsigned int handle;                     // +00
+    unsigned int hInvHandle;                     // +00
     uint32_t pad04;
     uint32_t stackCapacity;                  // +08  high bit: the indexes are stored here
     uint32_t pad0C;
@@ -1517,7 +1517,7 @@ public:
         uint16_t* heapStacks;
         uint16_t localStacks[4];
     };                                       // +10
-    uint32_t stackCount;                     // +18
+    uint32_t usStackIndexA_iSize;                     // +18
     uint32_t pad1C;
 };
 // The entry used for an index out of range.  src: reasoned
@@ -1530,17 +1530,17 @@ public:
     // The entry at an index, or the empty one.  src: reasoned
     const InventoryUserUIInterfaceEntry& GetEntry(int index) const
     {
-        return !updating && index >= 0 && unsigned int(index) < entryCount ? entries[unsigned int(index)]
+        return !bEntriesInvalid && index >= 0 && unsigned int(index) < StackedEntriesA_iSize ? StackedEntriesA_pBuffer[unsigned int(index)]
                                                                             : InventoryUserUIInterface_INVALID_ENTRY;
     }
 
     uint8_t pad00[0x60];
-    InventoryUserUIInterfaceEntry* entries;   // +60
-    uint32_t entryCapacity;
+    InventoryUserUIInterfaceEntry* StackedEntriesA_pBuffer;   // +60
+    uint32_t StackedEntriesA_iAllocSize;
     uint32_t pad6C;
-    uint32_t entryCount;                      // +70
+    uint32_t StackedEntriesA_iSize;                      // +70
     uint32_t pad74;
-    bool updating;                            // +78
+    bool bEntriesInvalid;                            // +78
     uint8_t pad79[7];
 };
 
@@ -1584,7 +1584,7 @@ public:
 bool ExamineMenu::ShouldShowModSlot(const BGSKeyword* apKeyword)
 {
     const InventoryUserUIInterfaceEntry& entry = InvInterface.GetEntry(GetSelectedIndex());
-    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry.handle);
+    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry.hInvHandle);
     const BGSInventoryItem::Stack* pstack = item ? item->GetStackAt(entry.GetFirstStack()) : 0;
     BSScrapArray<NiPointer<TESObjectREFR> > containerToEvalA(1);
     containerToEvalA.PushBack(spSharedContainerRef);
@@ -1634,17 +1634,17 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 void BSTSmallArrayHeapAllocatorCore_Deallocate(Unknown_SmallAllocator* allocator) throw();
 
 // A BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8> >.
-struct Unknown_IndexArray {
-    Unknown_IndexArray()
+struct BSTSmallArray_unsigned_short_4 {
+    BSTSmallArray_unsigned_short_4()
     {
-        allocator.capacity = 0;
-        allocator.local = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.local = 1;
         BSTArrayBase_ctor(&base);
     }
-    ~Unknown_IndexArray()
+    ~BSTSmallArray_unsigned_short_4()
     {
-        if (allocator.local || allocator.data) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+        if (ExtendedBuffer.local || ExtendedBuffer.data) {
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
@@ -1653,10 +1653,10 @@ struct Unknown_IndexArray {
     uint16_t* GetData()
     {
         uint16_t* pData;
-        if (allocator.local) {
-            pData = reinterpret_cast<uint16_t*>(&allocator.data);
+        if (ExtendedBuffer.local) {
+            pData = reinterpret_cast<uint16_t*>(&ExtendedBuffer.data);
         } else {
-            pData = static_cast<uint16_t*>(allocator.data);
+            pData = static_cast<uint16_t*>(ExtendedBuffer.data);
         }
         return pData;
     }
@@ -1665,51 +1665,51 @@ struct Unknown_IndexArray {
     {
         Unknown_SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, sizeof(uint16_t));
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), ExtendedBuffer.capacity, sizeof(uint16_t));
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xffffffff) {
             new (&GetData()[index]) uint16_t(item);
         }
     }
 
-    Unknown_SmallAllocator allocator;
+    Unknown_SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 };
 
 // BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8> >::BSTArray(const BSTArray&).  src: f4decomp_symbols.json
-Unknown_IndexArray* BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_ctor_HUDQuickContainerDataModel(Unknown_IndexArray* array, const Unknown_IndexArray& aCopy);
+BSTSmallArray_unsigned_short_4* BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_ctor_HUDQuickContainerDataModel(BSTSmallArray_unsigned_short_4* array, const BSTSmallArray_unsigned_short_4& aCopy);
 
 
 // A BSTSmartPointer<ExtraDataList>.
-class Unknown_ExtraPtr {
+class BSTSmartPointer_ExtraDataList {
 public:
-    ExtraDataList& operator*() const { return *pointer; }
-    ExtraDataList* operator->() const { return pointer; }
+    ExtraDataList& operator*() const { return *pPtr; }
+    ExtraDataList* operator->() const { return pPtr; }
 
-    ExtraDataList* pointer;
+    ExtraDataList* pPtr;
 };
 
 // A stack of an inventory item: its extra data at 0x18.  src: PC_PDB_2019 (BGSInventoryItem::Stack)
-class Unknown_Stack {
+class BGSInventoryItem_Stack {
 public:
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    Unknown_ExtraPtr extra;
+    uint64_t spNextStack;
+    BSTSmartPointer_ExtraDataList extra;
 };
 
 // One entry of the list being built: a stack and the indices that share its extra data.
-struct Unknown_EntryInfo {
-    const Unknown_Stack* stack;
-    Unknown_IndexArray indices;
+struct BSTTuple {
+    const BGSInventoryItem_Stack* stack;
+    BSTSmallArray_unsigned_short_4 indices;
 };
 
 // A position in the list.
 class Unknown_Iterator {
 public:
-    explicit Unknown_Iterator(Unknown_EntryInfo* item) : item(item) {}
-    Unknown_EntryInfo& operator*() const { return *item; }
+    explicit Unknown_Iterator(BSTTuple* item) : item(item) {}
+    BSTTuple& operator*() const { return *item; }
     Unknown_Iterator& operator++()
     {
         ++item;
@@ -1717,41 +1717,41 @@ public:
     }
     bool operator!=(const Unknown_Iterator& other) const { return item != other.item; }
 
-    Unknown_EntryInfo* item;
+    BSTTuple* item;
 };
 
 // A BSScrapArray of entries.
 struct Unknown_EntryArray {
     Unknown_Iterator begin()
     {
-        Unknown_EntryInfo* first;
+        BSTTuple* first;
         if (base.size == 0) {
             first = nullptr;
         } else {
-            first = static_cast<Unknown_EntryInfo*>(allocator.data);
+            first = static_cast<BSTTuple*>(allocator.data);
         }
         return Unknown_Iterator(first);
     }
     Unknown_Iterator end()
     {
-        Unknown_EntryInfo* last;
+        BSTTuple* last;
         if (base.size == 0) {
             last = nullptr;
         } else {
-            last = static_cast<Unknown_EntryInfo*>(allocator.data) + base.size;
+            last = static_cast<BSTTuple*>(allocator.data) + base.size;
         }
         return Unknown_Iterator(last);
     }
 
-    void Add(const Unknown_EntryInfo& item)
+    void Add(const BSTTuple& item)
     {
         Unknown_ScrapFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, sizeof(Unknown_EntryInfo));
+        uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, sizeof(BSTTuple));
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xffffffff) {
-            Unknown_EntryInfo* slot = static_cast<Unknown_EntryInfo*>(allocator.data) + index;
+            BSTTuple* slot = static_cast<BSTTuple*>(allocator.data) + index;
             if (slot) {
                 slot->stack = item.stack;
                 BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_ctor_HUDQuickContainerDataModel(&slot->indices, item.indices);
@@ -1828,35 +1828,35 @@ public:
 
 // The lambda's captures, all by reference.
 struct Unknown_Lambda {
-    uint32_t ExamineMenu_lambda_14f0d974_operator_call(const Unknown_Stack& arStack) const;
+    uint32_t ExamineMenu_lambda_14f0d974_operator_call(const BGSInventoryItem_Stack& arStack) const;
 
-    Unknown_EntryArray* entries;
-    uint16_t* index;
-    ExamineMenu** filter;
-    Unknown_Item* item;
+    Unknown_EntryArray* processedStacksA;
+    uint16_t* uistackID;
+    ExamineMenu** arValidationFunc;
+    Unknown_Item* arItem;
 };
 
 // Adds the index of the stack to every entry whose extra data the comparison does not reject; when there is none
 // and the filter accepts the item, starts a new entry for the stack. Moves on to the next index.
 // src: PC_PDB_2019 0x140b29550
-uint32_t Unknown_Lambda::ExamineMenu_lambda_14f0d974_operator_call(const Unknown_Stack& arStack) const
+uint32_t Unknown_Lambda::ExamineMenu_lambda_14f0d974_operator_call(const BGSInventoryItem_Stack& arStack) const
 {
     bool found = false;
-    for (auto& entry : *entries) {
+    for (auto& entry : *processedStacksA) {
         if (!arStack.extra->CompareListForUI(*entry.stack->extra)) {
-            entry.indices.Add(*index);
+            entry.indices.Add(*uistackID);
             found = true;
         }
     }
     if (!found) {
-        if ((*filter)->Accepts(*item, *index)) {
-            Unknown_EntryInfo newEntryInfo;
+        if ((*arValidationFunc)->Accepts(*arItem, *uistackID)) {
+            BSTTuple newEntryInfo;
             newEntryInfo.stack = &arStack;
-            newEntryInfo.indices.Add(*index);
-            entries->Add(newEntryInfo);
+            newEntryInfo.indices.Add(*uistackID);
+            processedStacksA->Add(newEntryInfo);
         }
     }
-    ++*index;
+    ++*uistackID;
     return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_14f0d974_operator_call

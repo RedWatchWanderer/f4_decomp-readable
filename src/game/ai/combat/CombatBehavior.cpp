@@ -105,7 +105,7 @@ class CombatBehaviorThread
 public:
 	bool GetInitialUpdate() const;
 
-	void* m_unk000;
+	void* Stack_pBuffer;
 	void* m_unk008;
 	void* m_unk010;
 	void* m_unk018;
@@ -142,14 +142,14 @@ public:
 	void* m_unk110;
 	void* m_unk118;
 	void* m_unk120;
-	CombatBehaviorThread* m_unk128;
+	CombatBehaviorThread* ContextPtr_pThread;
 	void* m_unk130;
-	CombatBehaviorTreeNode* m_unk138;
-	CombatBehaviorTreeNode* m_unk140;
-	int m_unk148;
-	int m_mode;  // 14C
+	CombatBehaviorTreeNode* pCurrentNode;
+	CombatBehaviorTreeNode* pPreviousNode;
+	int eStatus;
+	int eState;  // 14C
 	void* m_unk150;
-	CombatBehaviorController* m_hub;  // 158
+	CombatBehaviorController* pController;  // 158
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -164,8 +164,8 @@ protected:
 // src: PC_PDB_2019 0x1410bf000
 bool CombatBehavior::CheckTargetChanged()
 {
-	if (CombatBehaviorController_pCurrentThread->m_mode == 1 && !CombatBehaviorController_pCurrentThread->GetInitialUpdate()) {
-		CombatController* state = CombatBehaviorController_pCurrentThread->m_hub->pCombatController;
+	if (CombatBehaviorController_pCurrentThread->eState == 1 && !CombatBehaviorController_pCurrentThread->GetInitialUpdate()) {
+		CombatController* state = CombatBehaviorController_pCurrentThread->pController->pCombatController;
 		return state->hTarget != state->hLastTarget ? true : false;
 	}
 	return false;
@@ -237,14 +237,14 @@ void CombatBehavior_StartChildThread(uint64_t self,int64_t apThread,uint32_t aui
 
 // @f4 0x1410bf200  game/ai/combat/CombatBehavior.cpp:81
 struct Self {
-    void* f00; void* f08; void* f10; void* f18;
-    unsigned int value;
+    void* f00; void* Name; void* pParent; void* pChildArray;
+    unsigned int uiChildCount;
 };
 
 // src: reasoned — true when the dword field at 0x20 is non-zero
 bool CombatBehaviorNode_Validate(Self* self)
 {
-    return self->value > 0;
+    return self->uiChildCount > 0;
 }
 
 // @f4 0x1410bf210  game/ai/combat/CombatBehavior.cpp:93

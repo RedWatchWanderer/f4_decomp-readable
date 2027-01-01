@@ -252,7 +252,7 @@ namespace Scaleform
 
                         void* unk28[2];
                         ASString Uri;
-                        void* unk40;
+                        void* pFactory;
                         Value Prefix;
                     };
                 }
@@ -298,13 +298,13 @@ namespace Scaleform
             public:
                 StringManager& GetStringManager() const { return StringManagerRef; }
                 Instances::fl::Namespace& GetPublicNamespace() const { return *PublicNamespace.pObject; }
-                XMLSupport& GetXMLSupport() const { return *pXMLSupport; }
+                XMLSupport& GetXMLSupport() const { return *XMLSupport_; }
                 Instances::fl::Namespace* GetDefXMLNamespace() const { return DefXMLNamespace.pObject; }
 
                 void* unk00[2];
                 StringManager& StringManagerRef;
                 void* unk18[4];
-                XMLSupport* pXMLSupport;
+                XMLSupport* XMLSupport_;
                 void* unk40[45];
                 SPtr<Instances::fl::Namespace> PublicNamespace;
                 void* unk1b0[26];

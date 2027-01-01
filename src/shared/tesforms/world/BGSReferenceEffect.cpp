@@ -21,11 +21,11 @@ struct BGSReferenceEffect
 {
 	void** pVtable;
 	char pad08[0x12];
-	volatile unsigned char u1a;
+	volatile unsigned char cFormType;
 	char pad1b[0x5];
-	volatile unsigned __int64 u20;
-	volatile unsigned __int64 u28;
-	volatile unsigned int u30;
+	volatile unsigned __int64 tData_pArtObject;
+	volatile unsigned __int64 tData_pEffectShader;
+	volatile unsigned int tData_uiFlags;
 };
 void TESForm_ctor(BGSReferenceEffect* apThis);
 extern void* BGSReferenceEffect_vftable[];
@@ -33,11 +33,11 @@ extern void* BGSReferenceEffect_vftable[];
 BGSReferenceEffect* BGSReferenceEffect_ctor(BGSReferenceEffect* apThis)
 {
 	TESForm_ctor(apThis);
-	apThis->u1a = 0x3c;
+	apThis->cFormType = 0x3c;
 	apThis->pVtable = BGSReferenceEffect_vftable;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->u30 = 0;
+	apThis->tData_pArtObject = 0;
+	apThis->tData_pEffectShader = 0;
+	apThis->tData_uiFlags = 0;
 	return apThis;
 }
 }   // namespace ns_BGSReferenceEffect_ctor
@@ -77,9 +77,9 @@ public:
     template <class T> bool GetChunkDataStructStream(T& data);
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -220,9 +220,9 @@ bool BGSReferenceEffect::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -271,7 +271,7 @@ void TESForm_SetInitialized(void* pForm, bool bInitialized);
 __int64 RTDynamicCast(__int64 object, int, __int64, __int64, int);
 }
 
-struct BGSReferenceEffectData  // src: PDB 1.10.155
+struct BGSReferenceEffect_Data  // src: PDB 1.10.155
 {
     void* pArtObject;      // 0x00
     void* pEffectShader;   // 0x08
@@ -282,12 +282,12 @@ class TESFileArray;
 struct BGSReferenceEffect  // src: PDB 1.10.155
 {
     void* pVtbl;                     // 0x00
-    TESFileArray* pSourceFiles;              // 0x08
+    TESFileArray* SourceFiles;              // 0x08
     unsigned int iFormFlags;         // 0x10
     unsigned int iFormID;            // 0x14
     unsigned short sInGameFormFlags; // 0x18
     unsigned char cFormType;         // 0x1A
-    BGSReferenceEffectData tData;    // 0x20
+    BGSReferenceEffect_Data tData;    // 0x20
 };
 
 // BGSReferenceEffect::InitItemImpl  // src: PDB 1.10.155
@@ -326,18 +326,18 @@ struct BGSArtObject;
 
 struct BGSReferenceEffect : TESForm
 {
-    BGSArtObject* effectArt;
-    TESEffectShader* effectShader;
-    uint32_t effectFlags;
+    BGSArtObject* tData_pArtObject;
+    TESEffectShader* tData_pEffectShader;
+    uint32_t tData_uiFlags;
 
     void InitializeData();
 };
 
 void BGSReferenceEffect::InitializeData()
 {
-    effectArt = 0;
-    effectShader = 0;
-    effectFlags = 0;
+    tData_pArtObject = 0;
+    tData_pEffectShader = 0;
+    tData_uiFlags = 0;
 }
 
 // @f4 0x14038d9e0  shared/tesforms/world/BGSReferenceEffect.cpp:94
@@ -447,10 +447,10 @@ namespace ns_BGSReferenceEffect_lambda_7bb9a946_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -460,10 +460,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BGSReferenceEffect_lambda_7bb9a946_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -472,10 +472,10 @@ bool BGSReferenceEffect_lambda_7bb9a946_operator_call(void* unused, Record** aHa
 // @f4 0x14038dbb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSReferenceEffect_lambda_7bb9a946_helper_func_cdecl {
 struct RefTarget {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -485,10 +485,10 @@ bool BGSReferenceEffect_lambda_7bb9a946_helper_func_cdecl(RefTarget** aHandle)
 {
     char* owner = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     RefTarget* target = *aHandle;
-    uint32_t kind = target->flags & 0x70000000;
+    uint32_t kind = target->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(owner + 0x100, target);
-        target->flags;
+        target->Ctrl;
     }
     return true;
 }
@@ -652,14 +652,14 @@ public:
     void ClearData();
 
     unsigned char unknown000[0x20];
-    Data data;
+    Data tData;
 };
 
 void BGSReferenceEffect::ClearData()
 {
-    data.pArtObject = 0;
-    data.pEffectShader = 0;
-    data.uiFlags = 0;
+    tData.pArtObject = 0;
+    tData.pEffectShader = 0;
+    tData.uiFlags = 0;
 }
 }   // namespace ns_BGSReferenceEffect_ClearData
 
@@ -676,13 +676,13 @@ extern void TESForm_ctor(TESForm*) throw();
 class TESFileArray;
 class __declspec(novtable) TESForm {
 public:
-    explicit TESForm(unsigned char type) { TESForm_ctor(this); formType = type; }
+    explicit TESForm(unsigned char type) { TESForm_ctor(this); cFormType = type; }
     virtual ~TESForm();
-    TESFileArray* sourceFiles;
-    unsigned formFlags;
-    unsigned formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
+    TESFileArray* SourceFiles;
+    unsigned iFormFlags;
+    unsigned iFormID;
+    unsigned short sInGameFormFlags;
+    unsigned char cFormType;
 };
 
 class BGSArtObject;
@@ -740,13 +740,13 @@ ENUM_FORM_ID GetBGSReferenceEffectFactoryFormID(const IFormFactory*)
 
 // @f4 0x14038e000  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSReferenceEffect_60_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSReferenceEffect_60 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSReferenceEffect_60_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSReferenceEffect_60_GetFormName(ConcreteFormFactory_BGSReferenceEffect_60* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSReferenceEffect_60_GetFormName
 
@@ -764,13 +764,13 @@ OBJECT_CATEGORY_TYPE GetBGSReferenceEffectFactoryObjectCategory(const IFormFacto
 
 // @f4 0x14038e020  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSReferenceEffect_60_89_7_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSReferenceEffect_60_89_7 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSReferenceEffect_60_89_7_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSReferenceEffect_60_89_7_GetObjectName(ConcreteObjectFormFactory_BGSReferenceEffect_60_89_7* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSReferenceEffect_60_89_7_GetObjectName
 

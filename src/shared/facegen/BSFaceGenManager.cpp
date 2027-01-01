@@ -70,10 +70,10 @@ namespace ns_BSFaceGenManager_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -83,10 +83,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BSFaceGenManager_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -264,7 +264,7 @@ struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy> class BSTSmartPointer {
 public:
     const BSTSmartPointer &operator=(const BSTSmartPointer &);
-    T *ptr;
+    T *pPtr;
 };
 namespace BSFaceGenUtils { class FaceGenData; }
 typedef BSTSmartPointer<BSFaceGenUtils::FaceGenData,BSTSmartPointerIntrusiveRefCount> FaceDataPtr;
@@ -385,7 +385,7 @@ void BSFaceGenManager::PreLoadPresetsTextures(const FaceDataPtr &aspFaceGenData,
     else
         CachedNPCsA.Push(apNPC);
     uiPresetPreloadingPivot = uiPivotIndex < CachedNPCsA.size ? uiPivotIndex : 0;
-    if (!BSFaceGenUtils_PollFaceCustomizationLoads(*spCachedFaceGenData.ptr)) ePendingState = Loading;
+    if (!BSFaceGenUtils_PollFaceCustomizationLoads(*spCachedFaceGenData.pPtr)) ePendingState = Loading;
     if (ePendingState != Loading) {
         TESNPC *preset = static_cast<TESNPC **>(CachedNPCsA.data)[uiPresetPreloadingPivot];
         BGSCharacterTint::Entries tintingArray;
@@ -393,7 +393,7 @@ void BSFaceGenManager::PreLoadPresetsTextures(const FaceDataPtr &aspFaceGenData,
             pPlayer_2->pTintingData : preset->pTintingData;
         if (tints) BGSCharacterTint_Entries_CopyFrom(&tintingArray, tints);
         tintingArray.MakeContiguous(preset->GetTintingTemplate());
-        BSFaceGenUtils_StartFaceCustomizationGenerationForNPC(*preset, tintingArray, *spCachedFaceGenData.ptr, pCustomizationBuffer, 0, true);
+        BSFaceGenUtils_StartFaceCustomizationGenerationForNPC(*preset, tintingArray, *spCachedFaceGenData.pPtr, pCustomizationBuffer, 0, true);
         uiCurrentPresetPreloading = uiPresetPreloadingPivot;
         ePendingState = Loading;
     } else {
@@ -414,20 +414,20 @@ extern "C" void MemoryManager_UpdateInitState(void* mgr, int* state);
 extern "C" void MemoryManager_Deallocate(void* mgr, void* p, bool a);
 
 struct FaceGenData {
-    long refCount;
+    long uiRefCount;
 };
 
 extern "C" void BSFaceGenUtils_FaceGenData_dtor(FaceGenData* self);
 
-struct FaceGenDataPtr {
-    FaceGenData* ptr;
+struct BSTSmartPointer_BSFaceGenUtils_FaceGenData {
+    FaceGenData* pPtr;
 };
 
 class TESNPC;
 struct BSFaceGenManager {
     char pad[0x3470];
     TESNPC* pCachedNPC;
-    FaceGenDataPtr spCachedFaceGenData;
+    BSTSmartPointer_BSFaceGenUtils_FaceGenData spCachedFaceGenData;
     void* CachedNPCsA_pBuffer;
     unsigned int CachedNPCsA_iAllocSize;
     unsigned int pad348c;
@@ -444,11 +444,11 @@ void BSFaceGenManager::UnloadPresetsTextures() {
     uiCurrentPresetPreloading = 0xFFFFFFFF;
     pCachedNPC = 0;
 
-    FaceGenDataPtr* holder = &spCachedFaceGenData;
-    FaceGenData* p = holder->ptr;
+    BSTSmartPointer_BSFaceGenUtils_FaceGenData* holder = &spCachedFaceGenData;
+    FaceGenData* p = holder->pPtr;
     if (p) {
-        holder->ptr = 0;
-        if (_InterlockedDecrement(&p->refCount) == 0) {
+        holder->pPtr = 0;
+        if (_InterlockedDecrement(&p->uiRefCount) == 0) {
             BSFaceGenUtils_FaceGenData_dtor(p);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -553,7 +553,7 @@ struct ItemArray : BSTArrayHeapAllocator, BSTArrayBase
 
 struct ItemList
 {
-    const void* const* vtable;
+    const void* const* pScrapHeap;
     ItemArray items;
 };
 
@@ -612,9 +612,9 @@ struct RefSource {
     void** vtbl;
 };
 
-struct Nested {
+struct TESModelTri {
     uint8_t unk00[8];
-    uint64_t lock130;
+    uint64_t cModel;
 };
 
 struct BGSHeadPart {
@@ -622,7 +622,7 @@ struct BGSHeadPart {
     RefSource refSource;
     uint64_t cModel;
     uint8_t unk40[0xe8];
-    Nested nested128;
+    TESModelTri nested128;
     uint8_t unk138[0x38];
     uint64_t cFormEditorID;
 };
@@ -641,7 +641,7 @@ struct Locals {
 int BSFixedString_QLength(void* state);
 void BSFaceGenManager_GetFaceGenModel(void* controller, RefObject* ref, int mode,
                    RefObject** out, bool flag1, bool flag2, bool flag3, void* extra);
-void BSFaceGenModel_ApplyMorphToExistingMesh(RefObject* effect, void* argument, Nested* nested,
+void BSFaceGenModel_ApplyMorphToExistingMesh(RefObject* effect, void* argument, TESModelTri* nested,
                    RefObject** ref, float value, bool flag);
 
 void BSFaceGenManager_ApplyCharGenMorphToHeadPart(BSFaceGenManager* controller, BSFaceGenNiNode* apHeadNode, BGSHeadPart* apHeadPart,
@@ -669,10 +669,10 @@ void BSFaceGenManager_ApplyCharGenMorphToHeadPart(BSFaceGenManager* controller, 
     BSFaceGenManager_GetFaceGenModel(controller, ref1, 0, &pmodelFG.local, true, false, false, 0);
 
     if (pmodelFG.local != 0) {
-        Nested* nested = &apHeadPart->nested128;
+        TESModelTri* nested = &apHeadPart->nested128;
         if (nested == 0)
             goto cleanup;
-        if (BSFixedString_QLength(&nested->lock130))
+        if (BSFixedString_QLength(&nested->cModel))
             BSFaceGenModel_ApplyMorphToExistingMesh(pmodelFG.local, arsMorphName, nested, &pmodelFG.ref2, afModifierValue, true);
     }
 
@@ -689,13 +689,13 @@ extern NiPoint3 NiPoint3_ZERO;
 // The part's member at +0xa0.  src: reasoned name
 struct NiCamera {
     char unknown000[0xa0];
-    NiPoint3 member;
+    NiPoint3 m_kWorld_m_Translate;
 };
 
 // An object with an optional part at +0x34a8.  src: reasoned name
 struct BSFaceGenManager {
     char unknown000[0x34a8];
-    NiCamera* part;
+    NiCamera* pWorldCamera;
 
     NiPoint3* BSFaceGenManager_GetCameraPosition() const;
 };
@@ -703,7 +703,7 @@ struct BSFaceGenManager {
 // The part's member, or the default when there is no part.
 NiPoint3* BSFaceGenManager::BSFaceGenManager_GetCameraPosition() const
 {
-    return part ? &part->member : &NiPoint3_ZERO;
+    return pWorldCamera ? &pWorldCamera->m_kWorld_m_Translate : &NiPoint3_ZERO;
 }
 }   // namespace ns_BSFaceGenManager_GetCameraPosition
 
@@ -714,7 +714,7 @@ public:
     bool GetMaster() const;
     unsigned char GetCompileIndex();
     char padToFilename[0x70];
-    char cFilename[260];
+    char m_Filename[260];
 };
 
 class TESForm {
@@ -771,7 +771,7 @@ bool BSFaceGenManager::CheckNPCUsesPreCalcFace(TESNPC* apNPC)
     TESFile* file = apNPC ? apNPC->GetFile(-1) : 0;
     if (usesPrecalc && file)
         usesPrecalc = file->GetMaster() && (!file->GetCompileIndex() ||
-            BSGameDataSystemUtility::IsDLCMasterOrCCFile(file->cFilename));
+            BSGameDataSystemUtility::IsDLCMasterOrCCFile(file->m_Filename));
     return usesPrecalc;
 }
 }   // namespace ns_BSFaceGenManager_CheckNPCUsesPreCalcFace
@@ -836,36 +836,36 @@ extern "C" void MemoryManager_UpdateInitState(void* buffer, void* fence);
 extern "C" void MemoryManager_Deallocate(void* mgr, void* ptr, bool free);
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* MemoryManager_Instance_cbuffer;
-struct FaceGenData { volatile long refcount; };
+struct FaceGenData { volatile long uiRefCount; };
 struct IOTask {
     uint8_t pad[0x28];
-    volatile long refcount;   // +0x30
+    volatile long iRefCount;   // +0x30
     virtual ~IOTask() {}
 };
-struct ObjB { void* vtable; volatile long refcount; };
-struct PendingCustomizationData { uint8_t pad[8]; ObjB* b; IOTask* a; uint8_t pad2[0x18]; FaceGenData* face; };
+struct NiAVObject { void* vtable; volatile long m_uiRefCount; };
+struct PendingCustomizationData { uint8_t pad[8]; NiAVObject* spGeom; IOTask* spPendingHeadData; uint8_t pad2[0x18]; FaceGenData* spFaceGenData; };
 void BSFaceGenManager_PendingCustomizationData_dtor(PendingCustomizationData* self)
 {
-    FaceGenData* f = self->face;
+    FaceGenData* f = self->spFaceGenData;
     if (f) {
-        uint32_t left = (uint32_t)_InterlockedDecrement(&f->refcount);
+        uint32_t left = (uint32_t)_InterlockedDecrement(&f->uiRefCount);
         if (left == 0) {
             BSFaceGenUtils_FaceGenData_dtor(f);
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, f, false);
         }
     }
-    IOTask* a = self->a;
+    IOTask* a = self->spPendingHeadData;
     if (a) {
-        uint32_t left = (uint32_t)_InterlockedDecrement(&a->refcount);
+        uint32_t left = (uint32_t)_InterlockedDecrement(&a->iRefCount);
         if (left == 0) delete a;
     }
-    ObjB* b = self->b;
+    NiAVObject* b = self->spGeom;
     if (b) {
-        uint32_t left = (uint32_t)_InterlockedDecrement(&b->refcount);
+        uint32_t left = (uint32_t)_InterlockedDecrement(&b->m_uiRefCount);
         if (left == 0) {
             void** vt = *(void***)b;
-            ((void(__cdecl*)(ObjB*))vt[1])(b);
+            ((void(__cdecl*)(NiAVObject*))vt[1])(b);
         }
     }
 }
@@ -886,53 +886,53 @@ struct IOTask {
 };
 
 struct CopyPart {
-    uint8_t data[8];
+    uint8_t pPtr[8];
 };
 
-struct CopyRecord {
-    uint64_t key;     // +0
-    NiRefObject* refA;   // +8
-    IOTask* refB;   // +0x10
-    uint64_t value18; // +0x18
-    uint64_t value20; // +0x20
-    uint8_t flag28;
-    uint8_t flag29;
-    uint8_t flag2a;
+struct BSFaceGenManager_PendingCustomizationData {
+    uint64_t pNPC;     // +0
+    NiRefObject* spGeom;   // +8
+    IOTask* spPendingHeadData;   // +0x10
+    uint64_t pOnFinish; // +0x18
+    uint64_t pOnFinishData; // +0x20
+    uint8_t bUpdateBodyTint;
+    uint8_t bInitialize;
+    uint8_t bBlocking;
     uint8_t pad2b[5];
-    CopyPart part;    // +0x30
+    CopyPart spFaceGenData;    // +0x30
 };
 
 extern void BSTSmartPointer_operator_assign_BSFaceGenManager(CopyPart* dst, const CopyPart* src);
 
-CopyRecord* BSFaceGenManager_PendingCustomizationData_operator_assign(CopyRecord* self, const CopyRecord* arRhs)
+BSFaceGenManager_PendingCustomizationData* BSFaceGenManager_PendingCustomizationData_operator_assign(BSFaceGenManager_PendingCustomizationData* self, const BSFaceGenManager_PendingCustomizationData* arRhs)
 {
-    self->key = arRhs->key;
-    NiRefObject* oldA = self->refA;
-    NiRefObject* newA = arRhs->refA;
+    self->pNPC = arRhs->pNPC;
+    NiRefObject* oldA = self->spGeom;
+    NiRefObject* newA = arRhs->spGeom;
     if (oldA != newA) {
         if (newA) _InterlockedIncrement((long*)&newA->m_uiRefCount);
-        self->refA = newA;
+        self->spGeom = newA;
         if (oldA) {
             uint32_t remaining = _InterlockedDecrement((long*)&oldA->m_uiRefCount);
             if (remaining == 0) oldA->DeleteThis();
         }
     }
-    IOTask* oldB = self->refB;
-    IOTask* newB = arRhs->refB;
+    IOTask* oldB = self->spPendingHeadData;
+    IOTask* newB = arRhs->spPendingHeadData;
     if (oldB != newB) {
         if (newB) _InterlockedIncrement((long*)&newB->iRefCount);
-        self->refB = newB;
+        self->spPendingHeadData = newB;
         if (oldB) {
             uint32_t remaining = _InterlockedDecrement((long*)&oldB->iRefCount);
             if (remaining == 0) delete oldB;
         }
     }
-    self->value18 = arRhs->value18;
-    self->value20 = arRhs->value20;
-    self->flag28 = arRhs->flag28;
-    self->flag29 = arRhs->flag29;
-    self->flag2a = arRhs->flag2a;
-    BSTSmartPointer_operator_assign_BSFaceGenManager(&self->part, &arRhs->part);
+    self->pOnFinish = arRhs->pOnFinish;
+    self->pOnFinishData = arRhs->pOnFinishData;
+    self->bUpdateBodyTint = arRhs->bUpdateBodyTint;
+    self->bInitialize = arRhs->bInitialize;
+    self->bBlocking = arRhs->bBlocking;
+    BSTSmartPointer_operator_assign_BSFaceGenManager(&self->spFaceGenData, &arRhs->spFaceGenData);
     return self;
 }
 }   // namespace ns_BSFaceGenManager_PendingCustomizationData_operator_assign
@@ -998,7 +998,7 @@ namespace BSTLocklessQueue {
 struct Cursor { __declspec(align(128)) volatile uint32_t position; };
 
 template <class T, unsigned Capacity, unsigned Policy> class PtrMultiProdCons {
-    T* slots[Capacity];
+    T* QueueA[Capacity];
     Cursor readClaim, readCommit, writeCommit, writeClaim;
 public:
     unsigned Count() const {
@@ -1010,42 +1010,42 @@ public:
     }
 };
 template <class Queue, class T, unsigned Capacity, unsigned Policy> class ObjQueueBase {
-    T objects[Capacity];
+    T ObjectA[Capacity];
 public:
-    Queue pending, available;
+    Queue Queued, Free;
 };
 }
 
 template <class T, unsigned Capacity> class BSTCommonStaticMessageQueue {
     typedef BSTLocklessQueue::PtrMultiProdCons<T, 2 * Capacity, 0> Ring;
     typedef BSTLocklessQueue::ObjQueueBase<Ring, T, Capacity, 0> Pool;
-    Pool storage;
+    Pool QueueBuffer;
 public:
     virtual ~BSTCommonStaticMessageQueue();
-    Pool* pool;
+    Pool* pLLQueue;
 };
 
 template <class T, class Allocator, unsigned Capacity> class BSTObjectArena {
     struct Page { T records[Capacity]; Page* next; };
-    Page* head;
-    Page** tailLink;
-    Page* current;
-    Page* freePages;
-    T* write;
-    T* read;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
 public:
-    unsigned count;
+    unsigned Size;
 };
 
 class BSFaceGenManager {
     struct PendingCustomizationData {
-        TESNPC* npc;
-        NiPointer<NiAVObject> object;
-        NiPointer<BSFaceGenPendingHeadData> head;
-        void (*completion)(void*);
-        void* context;
-        bool updateDiffuse, updateNormal, fromMainThread;
-        BSTSmartPointer<BSFaceGenUtils::FaceGenData, BSTSmartPointerIntrusiveRefCount> data;
+        TESNPC* pNPC;
+        NiPointer<NiAVObject> spGeom;
+        NiPointer<BSFaceGenPendingHeadData> spPendingHeadData;
+        void (*pOnFinish)(void*);
+        void* pOnFinishData;
+        bool bUpdateBodyTint, bInitialize, bBlocking;
+        BSTSmartPointer<BSFaceGenUtils::FaceGenData, BSTSmartPointerIntrusiveRefCount> spFaceGenData;
     };
     bool disableCustomFaceGeneration;
     unsigned numActorsAllowedToMorph;
@@ -1058,7 +1058,7 @@ class BSFaceGenManager {
 
 // src: PC_PDB_2019 0x14067a7e0
 bool BSFaceGenManager::HasNextPendingCustomization() {
-    return (next.npc && next.object.ptr) || queue.pool->pending.Count() || overflow.count;
+    return (next.pNPC && next.spGeom.ptr) || queue.pLLQueue->Queued.Count() || overflow.Size;
 }
 }   // namespace ns_BSFaceGenManager_HasNextPendingCustomization
 
@@ -1098,21 +1098,21 @@ struct UpdateVisitor {
 
 void BSVisit_TraverseScenegraphGeometries_lambda_32f222b5(NiAVObject* apRoot, UpdateVisitor& arVisitor);
 
-struct FaceGenOwner {
+struct BSFaceGenPendingHeadData {
     uint8_t unk00[0x83];
-    bool bPending;
+    bool bCustomizationPending;
 };
 
 class BSFaceGenManager {
 public:
     struct PendingCustomizationData {
         TESNPC* pNPC;
-        NiAVObject* p3D;
-        FaceGenOwner* pOwner;
-        void (*pfnCallback)(void*);
-        void* pCallbackData;
+        NiAVObject* spGeom;
+        BSFaceGenPendingHeadData* spPendingHeadData;
+        void (*pOnFinish)(void*);
+        void* pOnFinishData;
         bool bUpdateBodyTint;
-        bool bUpdateFaceA;
+        bool bInitialize;
     };
 
 private:
@@ -1122,13 +1122,13 @@ private:
 // Finishes a face customization: applies the textures, runs the callback and refreshes the body tint when asked.
 void BSFaceGenManager::OnFinishUpdateCustomization(const PendingCustomizationData& arData)
 {
-    BSFaceGenUtils::UpdateFaceCustomizationTexturesOnScene(arData.p3D, arData.pNPC, arData.bUpdateFaceA, false);
-    if (arData.pOwner)
-        arData.pOwner->bPending = false;
-    if (arData.pfnCallback)
-        arData.pfnCallback(arData.pCallbackData);
+    BSFaceGenUtils::UpdateFaceCustomizationTexturesOnScene(arData.spGeom, arData.pNPC, arData.bInitialize, false);
+    if (arData.spPendingHeadData)
+        arData.spPendingHeadData->bCustomizationPending = false;
+    if (arData.pOnFinish)
+        arData.pOnFinish(arData.pOnFinishData);
     if (arData.bUpdateBodyTint) {
-        NiAVObject* p3D = arData.p3D;
+        NiAVObject* p3D = arData.spGeom;
         NiColorA kColor(0.0f, 0.0f, 0.0f, 0.0f);
         arData.pNPC->CalculateBodyTintColor(kColor, 0, true, false);
         BSFaceGenUtils::UpdateBodyTintColorsOnScene(p3D, kColor);
@@ -1214,23 +1214,23 @@ public:
 };
 
 
-class LocalBSFaceGenPendingHeadData : public QueuedFileVtbl {
+class BSFaceGenPendingHeadData : public QueuedFileVtbl {
 public:
-    LocalBSFaceGenPendingHeadData(TESNPC* apNPC, BSPointerHandle ahActor, bool abChargen, bool abPrepareForShaders, bool abUpdateBodyTint, LocalIO_TASK_PRIORITY aePriority, LocalQueuedFile* apParent);
+    BSFaceGenPendingHeadData(TESNPC* apNPC, BSPointerHandle ahActor, bool abChargen, bool abPrepareForShaders, bool abUpdateBodyTint, LocalIO_TASK_PRIORITY aePriority, LocalQueuedFile* apParent);
 
     TESNPC* pNPC;
     BSPointerHandle hActor;
-    RHandleType rhHeadData;
+    RHandleType hFaceGenGeom;
     NiPointer<BSFaceGenNiNode> spFaceNode;
     bool bChargen;
     bool bPrepareForShaders;
     bool bCreated;
     bool bCustomizationPending;
-    bool bFlag84;
+    bool bForceBake;
     bool bUpdateBodyTint;
 };
 
-LocalBSFaceGenPendingHeadData::LocalBSFaceGenPendingHeadData(TESNPC* apNPC, BSPointerHandle ahActor, bool abChargen, bool abPrepareForShaders, bool abUpdateBodyTint, LocalIO_TASK_PRIORITY aePriority, LocalQueuedFile* apParent)
+BSFaceGenPendingHeadData::BSFaceGenPendingHeadData(TESNPC* apNPC, BSPointerHandle ahActor, bool abChargen, bool abPrepareForShaders, bool abUpdateBodyTint, LocalIO_TASK_PRIORITY aePriority, LocalQueuedFile* apParent)
     : QueuedFileVtbl(aePriority, apParent),
       pNPC(apNPC),
       hActor(ahActor)
@@ -1239,7 +1239,7 @@ LocalBSFaceGenPendingHeadData::LocalBSFaceGenPendingHeadData(TESNPC* apNPC, BSPo
     bPrepareForShaders = abPrepareForShaders;
     bCreated = false;
     bCustomizationPending = false;
-    bFlag84 = false;
+    bForceBake = false;
     bUpdateBodyTint = abUpdateBodyTint;
 }
 }   // namespace ns_BSFaceGenPendingHeadData_ctor
@@ -1289,7 +1289,7 @@ struct TESNPC {
 // created from.  src: RTTI (BSFaceGenPendingHeadData)
 struct BSFaceGenPendingHeadData {
     char pad00[0x60];
-    TESNPC* npc;      // +0x60
+    TESNPC* pNPC;      // +0x60
     uint32_t formID;  // +0x68
 };
 
@@ -1315,8 +1315,8 @@ bool BSFaceGenPendingHeadData_Describe(BSFaceGenPendingHeadData* self, char* apD
     holder.form = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&self->formID, &holder.form);
 
-    if (self->npc)
-        BSsprintf_char_uint64(apDescription, auiBufferSize, "Queued head for NPC %s", self->npc->fullName.GetFullName());
+    if (self->pNPC)
+        BSsprintf_char_uint64(apDescription, auiBufferSize, "Queued head for NPC %s", self->pNPC->fullName.GetFullName());
     else
         BSsprintf_char_uint64(apDescription, auiBufferSize, "Invalid QueuedHead");
 
@@ -1333,11 +1333,11 @@ struct NiRefObject
     virtual void Reserved();
     virtual void ReleaseObject();
 
-    volatile long references;
+    volatile long m_uiRefCount;
 
     void Release()
     {
-        if (!(_InterlockedDecrement(&references) & 0x3ff))
+        if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
         {
             ReleaseObject();
         }
@@ -1350,15 +1350,15 @@ struct TESObjectREFR
     NiRefObject reference;
 };
 
-struct TargetReference
+struct BSPointerHandleSmartPointer
 {
-    TESObjectREFR* object;
+    TESObjectREFR* m_pObject;
 
     void Release()
     {
-        if (object)
+        if (m_pObject)
         {
-            object->reference.Release();
+            m_pObject->reference.Release();
         }
     }
 };
@@ -1377,10 +1377,10 @@ void BSFaceGenPendingHeadData_Attach_TESObjectREFR(BSFaceGenPendingHeadData* act
 
 void BSFaceGenPendingHeadData::BSFaceGenPendingHeadData_Attach_BSFaceGenManager()
 {
-    TargetReference spref = {0};
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&target, &spref.object);
-    TargetReference object = spref;
-    BSFaceGenPendingHeadData_Attach_TESObjectREFR(this, object.object);
+    BSPointerHandleSmartPointer spref = {0};
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&target, &spref.m_pObject);
+    BSPointerHandleSmartPointer object = spref;
+    BSFaceGenPendingHeadData_Attach_TESObjectREFR(this, object.m_pObject);
     object.Release();
 }
 }   // namespace ns_BSFaceGenPendingHeadData_Attach_BSFaceGenManager
@@ -1403,12 +1403,12 @@ extern "C" {
 struct BSFaceGenPendingHeadData_DoOnChildrenFinished_Object
 {
     uint8_t unk00[0x34];
-    uint32_t unk34;
+    uint32_t eState;
 };
 
 extern "C" void BSFaceGenPendingHeadData_DoOnChildrenFinished(BSFaceGenPendingHeadData_DoOnChildrenFinished_Object* self)
 {
-    if (self->unk34 == 0)
+    if (self->eState == 0)
     {
         void* arg_rcx = pIOManager_2;
         void* arg_rdx = self;
@@ -1583,7 +1583,7 @@ extern PlayerTints* pPlayer_2;
 
 struct ActorTints {
     uint8_t unk00[0x300];
-    TintArray* tints;
+    TintArray* pTintingData;
 };
 
 ActorTints* Actor_GetNPC(PlayerTints* player);
@@ -1592,7 +1592,7 @@ void BGSCharacterTint_Entries_MakeContiguous(TintArray* tints, TESNPC* npc);
 
 // Copies the actor's tint layers (the player's own list for the player) and then its base form's.
 void PrepareTintingArrayForNPC(TintArray* arOutTintingArray, ActorTints* apNPC) {
-    TintArray* pentries = apNPC == Actor_GetNPC(pPlayer_2) ? pPlayer_2->tints : apNPC->tints;
+    TintArray* pentries = apNPC == Actor_GetNPC(pPlayer_2) ? pPlayer_2->tints : apNPC->pTintingData;
     if (pentries) {
         CopyCharacterTints(arOutTintingArray, pentries);
     }
@@ -1604,11 +1604,11 @@ void PrepareTintingArrayForNPC(TintArray* arOutTintingArray, ActorTints* apNPC) 
 namespace ns_BSFaceGenManager_lambda_dbaf74d6_operator_call {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-struct SimpleLock {
+struct BSNonReentrantSpinLock {
     void Lock()
     {
         uint32_t spins = 0;
-        while (_InterlockedCompareExchange(&value, 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&uiLock, 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -1622,15 +1622,15 @@ struct SimpleLock {
     void Unlock()
     {
         _mm_mfence();
-        _InterlockedExchange(&value, 0);
+        _InterlockedExchange(&uiLock, 0);
     }
 
-    volatile long value;
+    volatile long uiLock;
 };
 
 struct Guard {
-    SimpleLock* pLock;
-    Guard(SimpleLock& lock) { lock.Lock(); pLock = &lock; }
+    BSNonReentrantSpinLock* pLock;
+    Guard(BSNonReentrantSpinLock& lock) { lock.Lock(); pLock = &lock; }
     ~Guard() { if (pLock) pLock->Unlock(); }
 };
 
@@ -1658,58 +1658,58 @@ struct LocalQueue {
         Page* next;
     };
 
-    Page* head;
-    Page** tailLink;
-    Page* tail;
-    Page* freePages;
-    T* tailItem;
-    T* headItem;
-    uint32_t size;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 };
 
 struct Manager {
     char pad0000[8];
-    SimpleLock lock;
+    BSNonReentrantSpinLock PendingCustomizationOverflowLock;
     char pad000C[0x80 - 0xC];
     Source source;
     char pad0088[0x3180 - 0x88];
-    LocalQueue<BSFaceGenManager::PendingCustomizationData, 128> queue;
+    LocalQueue<BSFaceGenManager::PendingCustomizationData, 128> PendingCustomizationOverflowA;
 };
 
 struct Lambda {
-    Manager* manager;
+    Manager* __this;
 };
 
 // src: PC_PDB_2019 0x14067b830
 bool BSFaceGenManager_lambda_dbaf74d6_operator_call(Lambda* self, BSFaceGenManager::PendingCustomizationData& arData)
 {
-    bool result = self->manager->source.Pop();
+    bool result = self->__this->source.Pop();
     if (!result) {
-        Guard guard(self->manager->lock);
-        if (self->manager->queue.size != 0) {
-            arData = *self->manager->queue.headItem;
+        Guard guard(self->__this->PendingCustomizationOverflowLock);
+        if (self->__this->PendingCustomizationOverflowA.Size != 0) {
+            arData = *self->__this->PendingCustomizationOverflowA.pCurrHeadPos;
             typedef BSFaceGenManager::PendingCustomizationData Item;
             typedef LocalQueue<Item, 128> Queue;
-            Queue& queue = self->manager->queue;
-            queue.headItem->~Item();
-            ++queue.headItem;
-            Item* pageEnd = reinterpret_cast<Item*>(queue.head->items) + 128;
-            if (queue.headItem >= pageEnd) {
-                Queue::Page* next = queue.head->next;
-                if (queue.head == queue.tail) {
-                    queue.tailItem = 0;
-                    queue.headItem = 0;
-                    queue.tailLink = &queue.head;
-                    queue.tail = 0;
+            Queue& queue = self->__this->PendingCustomizationOverflowA;
+            queue.pCurrHeadPos->~Item();
+            ++queue.pCurrHeadPos;
+            Item* pageEnd = reinterpret_cast<Item*>(queue.pHead->items) + 128;
+            if (queue.pCurrHeadPos >= pageEnd) {
+                Queue::Page* next = queue.pHead->next;
+                if (queue.pHead == queue.pCurr) {
+                    queue.pCurrAddPos = 0;
+                    queue.pCurrHeadPos = 0;
+                    queue.ppTail = &queue.pHead;
+                    queue.pCurr = 0;
                 } else {
-                    queue.headItem = reinterpret_cast<Item*>(next);
+                    queue.pCurrHeadPos = reinterpret_cast<Item*>(next);
                 }
-                queue.head->next = queue.freePages;
-                Queue::Page* old = queue.head;
-                queue.head = next;
-                queue.freePages = old;
+                queue.pHead->next = queue.pAvail;
+                Queue::Page* old = queue.pHead;
+                queue.pHead = next;
+                queue.pAvail = old;
             }
-            --queue.size;
+            --queue.Size;
             result = true;
         }
     }
@@ -1735,8 +1735,8 @@ struct BSFaceGenNiNode {
     long m_uiRefCount;
 };
 
-struct RefPtr {
-    BSFaceGenNiNode* object;
+struct NiPointer_BSFaceGenNiNode {
+    BSFaceGenNiNode* m_pObject;
 };
 
 static inline void ReleaseRef(BSFaceGenNiNode* object)
@@ -1751,11 +1751,11 @@ extern bool BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str;
 TESNPC* TESNPC_GetRootFaceNPC(TESNPC* object);
 uint64_t TESNPC_GetAlternateHeadPartListSize(uint64_t);
 bool BSFaceGenManager_CheckNPCUsesPreCalcFace(TESNPC* object);
-bool BSFaceGenUtils_BuildHeadNodeForNPC(TESNPC* object, RefPtr* slot, void* arg);
+bool BSFaceGenUtils_BuildHeadNodeForNPC(TESNPC* object, NiPointer_BSFaceGenNiNode* slot, void* arg);
 void NiObjectGarbage_Add(BSFaceGenNiNode** object);
-void BSFaceGenUtils_CreateHeadForNPC(TESNPC* object, RefPtr* slot, uint8_t flag1, uint8_t flag2, void* arg);
+void BSFaceGenUtils_CreateHeadForNPC(TESNPC* object, NiPointer_BSFaceGenNiNode* slot, uint8_t flag1, uint8_t flag2, void* arg);
 
-void CreateHeadHelper(TESNPC* apNPC, RefPtr* arspFaceNode, void* arOutHandle, uint8_t abChargen, uint8_t abPrepareForShaders, void* apPendingHeadData)
+void CreateHeadHelper(TESNPC* apNPC, NiPointer_BSFaceGenNiNode* arspFaceNode, void* arOutHandle, uint8_t abChargen, uint8_t abPrepareForShaders, void* apPendingHeadData)
 {
     TESRace* settings = apNPC->pFormRace;
     uint32_t flags = settings->Data_iFlags;
@@ -1775,16 +1775,16 @@ void CreateHeadHelper(TESNPC* apNPC, RefPtr* arspFaceNode, void* arOutHandle, ui
         }
         if (BSFaceGenManager_CheckNPCUsesPreCalcFace(object) && state == 0)
         {
-            BSFaceGenNiNode* temp = arspFaceNode->object;
+            BSFaceGenNiNode* temp = arspFaceNode->m_pObject;
             if (temp != 0)
                 _InterlockedIncrement(&temp->m_uiRefCount);
             NiObjectGarbage_Add(&temp);
             if (temp != 0)
                 ReleaseRef(temp);
-            BSFaceGenNiNode* next = arspFaceNode->object;
+            BSFaceGenNiNode* next = arspFaceNode->m_pObject;
             if (next != 0)
             {
-                arspFaceNode->object = 0;
+                arspFaceNode->m_pObject = 0;
                 ReleaseRef(next);
             }
             return;
@@ -1909,10 +1909,10 @@ namespace ns_BSFaceGenManager_lambda_57a542ab_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1922,10 +1922,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BSFaceGenManager_lambda_57a542ab_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -1981,10 +1981,10 @@ namespace ns_BSFaceGenManager_lambda_77ea9c85_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_TRI;
@@ -1994,10 +1994,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(DispatchSink* sink, Recor
 bool BSFaceGenManager_lambda_77ea9c85_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_TRI;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -2082,11 +2082,11 @@ struct ApplyCharGenMorphFunctor {
     float fModifierValue;
 };
 struct TargetArray {
-    Target** data;
+    Target** pBuffer;
     uint64_t pad08;
-    uint32_t size;
-    Target** begin() { Target** p = 0; if (size) p = data; return p; }
-    Target** end() { Target** p = 0; if (size) p = data + size; return p; }
+    uint32_t iSize;
+    Target** begin() { Target** p = 0; if (iSize) p = pBuffer; return p; }
+    Target** end() { Target** p = 0; if (iSize) p = pBuffer + iSize; return p; }
 };
 struct Holder {
     uint64_t pad00;
@@ -2148,42 +2148,42 @@ void TESNPC_ForEachHeadPart_ApplyCharGenMorphFunctor(int64_t self,uint64_t *t)
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_6a6bb7de {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-struct QueueNode {
+struct BSResource_Entry {
     uint8_t field_00[0x18];
-    QueueNode* next;
+    BSResource_Entry* pNext;
 };
 
-struct QueueSlot {
-    long lock;
-    QueueNode* head;
-    QueueNode** tail;
+struct BSResource_EntryQueue {
+    long Lock;
+    BSResource_Entry* pHead;
+    BSResource_Entry** ppTail;
 };
 
-struct SlotRing {
-    QueueSlot slots[32];
-    long cursor;
+struct BSResource_EntryBucketQueue {
+    BSResource_EntryQueue Buckets[32];
+    long uiStep;
 };
 
 struct NodeSink {
     void* target;
 };
 
-void BSResource_EntryDBBase_ReleaseEntry_TRI(void* target, QueueNode* node, uint32_t index);
+void BSResource_EntryDBBase_ReleaseEntry_TRI(void* target, BSResource_Entry* node, uint32_t index);
 
 // Takes the next slot of a ring, pops one node under that slot's lock and hands it on; repeats while nodes remain.
-void BSResource_EntryBucketQueue_Process_lambda_6a6bb7de(SlotRing* ring, NodeSink* aFunctor)
+void BSResource_EntryBucketQueue_Process_lambda_6a6bb7de(BSResource_EntryBucketQueue* ring, NodeSink* aFunctor)
 {
     long oldValue;
     do {
-        oldValue = ring->cursor;
-    } while (_InterlockedCompareExchange(&ring->cursor, (oldValue + 1) & 0x1f, oldValue) != oldValue);
+        oldValue = ring->uiStep;
+    } while (_InterlockedCompareExchange(&ring->uiStep, (oldValue + 1) & 0x1f, oldValue) != oldValue);
 
     uint32_t index = oldValue;
-    QueueSlot* slot = &ring->slots[index];
-    QueueNode* node = 0;
+    BSResource_EntryQueue* slot = &ring->Buckets[index];
+    BSResource_Entry* node = 0;
     for (;;) {
         unsigned int spins = 0;
-        while (_InterlockedCompareExchange(&slot->lock, 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&slot->Lock, 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -2192,20 +2192,20 @@ void BSResource_EntryBucketQueue_Process_lambda_6a6bb7de(SlotRing* ring, NodeSin
             }
         }
         _mm_mfence();
-        QueueNode* first = slot->head;
+        BSResource_Entry* first = slot->pHead;
         bool found;
         if (first) {
             node = first;
-            slot->head = first->next;
-            first->next = 0;
+            slot->pHead = first->pNext;
+            first->pNext = 0;
             found = true;
-            if (!slot->head)
-                slot->tail = &slot->head;
+            if (!slot->pHead)
+                slot->ppTail = &slot->pHead;
         } else {
             found = false;
         }
         _mm_mfence();
-        _InterlockedExchange(&slot->lock, 0);
+        _InterlockedExchange(&slot->Lock, 0);
         if (!found)
             break;
         BSResource_EntryDBBase_ReleaseEntry_TRI(aFunctor->target, node, index);
@@ -2274,15 +2274,15 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_43311f41(Group* se
 
 // @f4 0x14067c5c0  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_77ea9c85 {
-struct RefTarget {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    volatile uint32_t flags;
+struct BSResource_Entry {
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 struct Slot {
-    RefTarget* target;
+    BSResource_Entry* target;
     uint32_t field_08;
     uint32_t field_0c;
     uint32_t next;
@@ -2310,7 +2310,7 @@ struct SlotTable {
 };
 
 extern char* BSTSingletonSDMBase_pinstanceS_TRI;
-void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* owner, RefTarget* target);
+void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* owner, BSResource_Entry* target);
 
 // Releases every used slot of the table in chain order and returns the remaining count.
 int BSQueuedResourceCollection_ProcessBusyHandles_lambda_77ea9c85(SlotTable* table)
@@ -2319,16 +2319,16 @@ int BSQueuedResourceCollection_ProcessBusyHandles_lambda_77ea9c85(SlotTable* tab
     uint32_t index = head;
     if (index != 0xffffffff) {
         do {
-            RefTarget* first = table->slots.at(index)->target;
+            BSResource_Entry* first = table->slots.at(index)->target;
             if (first) {
-                uint32_t firstKind = first->flags & 0x70000000;
+                uint32_t firstKind = first->Ctrl & 0x70000000;
                 if (firstKind == 0x10000000 || firstKind == 0x20000000) {
-                    RefTarget* target = table->slots.at(index)->target;
+                    BSResource_Entry* target = table->slots.at(index)->target;
                     char* owner = BSTSingletonSDMBase_pinstanceS_TRI;
-                    uint32_t kind = target->flags & 0x70000000;
+                    uint32_t kind = target->Ctrl & 0x70000000;
                     if (kind == 0x10000000 || kind == 0x20000000) {
                         BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(owner + 0x100, target);
-                        target->flags;
+                        target->Ctrl;
                     }
                 }
             }
@@ -2483,17 +2483,17 @@ extern const unsigned char BSTCommonStaticMessageQueue_vftable_BSFaceGenManager[
 void BSTLocklessQueue_ObjQueueBase_ctor_BSFaceGenManager(void* queueBuffer);
 
 // BSTCommonStaticMessageQueue<BSFaceGenManager::PendingCustomizationData,128>  // src: PDB 1.10.155
-struct BSTCommonStaticMessageQueue_ctor_BSFaceGenManager
+struct BSTCommonStaticMessageQueue
 {
     const void* vftable;                 // +0x00
     char gap0[0x78];                     // +0x08
     unsigned char QueueBuffer[0x3000];   // +0x80
     void* pLLQueue;                      // +0x3080
 
-    BSTCommonStaticMessageQueue_ctor_BSFaceGenManager();
+    BSTCommonStaticMessageQueue();
 };
 
-BSTCommonStaticMessageQueue_ctor_BSFaceGenManager::BSTCommonStaticMessageQueue_ctor_BSFaceGenManager()
+BSTCommonStaticMessageQueue::BSTCommonStaticMessageQueue()
 {
     unsigned char* queueBuffer = QueueBuffer;
     vftable = BSTCommonStaticMessageQueue_vftable_BSFaceGenManager;
@@ -2539,59 +2539,59 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_BSFaceGenManager(void* apThis)
 // @f4 0x14067caf0  bscore/bstlocklessqueue.h:386
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSFaceGenManager {
 struct PendingCustomizationData {
-  void *actor, *head, *face, *geometry, *material;
+  void *pNPC, *spGeom, *spPendingHeadData, *pOnFinish, *pOnFinishData;
   unsigned short index;
-  bool pending;
-  void *task;
+  bool bBlocking;
+  void *spFaceGenData;
   PendingCustomizationData()
-      : actor(0), head(0), face(0), geometry(0), material(0), index(0),
-        pending(false), task(0) {}
+      : pNPC(0), spGeom(0), spPendingHeadData(0), pOnFinish(0), pOnFinishData(0), index(0),
+        bBlocking(false), spFaceGenData(0) {}
 };
 
-struct CustomizationQueue {
-  PendingCustomizationData *entries[256];
-  __declspec(align(128)) volatile unsigned start;
-  __declspec(align(128)) volatile unsigned fetched;
-  __declspec(align(128)) volatile unsigned end;
-  __declspec(align(128)) volatile unsigned allocated;
+struct BSTLocklessQueue_PtrMultiProdCons {
+  PendingCustomizationData *QueueA[256];
+  __declspec(align(128)) volatile unsigned uiQueueStart;
+  __declspec(align(128)) volatile unsigned uiQueueFetched;
+  __declspec(align(128)) volatile unsigned uiQueueEnd;
+  __declspec(align(128)) volatile unsigned uiQueueAlloced;
 
-  CustomizationQueue &initialize() {
-    memset(entries, 0, sizeof(entries));
-    start = 0;
-    end = 0;
-    fetched = 0;
-    allocated = 0;
+  BSTLocklessQueue_PtrMultiProdCons &initialize() {
+    memset(QueueA, 0, sizeof(QueueA));
+    uiQueueStart = 0;
+    uiQueueEnd = 0;
+    uiQueueFetched = 0;
+    uiQueueAlloced = 0;
     return *this;
   }
 };
-extern void BSTLocklessQueue_PtrMultiProdCons_Add_BSFaceGenManager(CustomizationQueue *, PendingCustomizationData *);
+extern void BSTLocklessQueue_PtrMultiProdCons_Add_BSFaceGenManager(BSTLocklessQueue_PtrMultiProdCons *, PendingCustomizationData *);
 
-struct PendingCustomizationPool {
-  PendingCustomizationData records[128];
-  CustomizationQueue queued, free;
-  PendingCustomizationPool();
+struct BSTLocklessQueue_ObjQueueBase {
+  PendingCustomizationData ObjectA[128];
+  BSTLocklessQueue_PtrMultiProdCons Queued, Free;
+  BSTLocklessQueue_ObjQueueBase();
 };
 
 // src: reasoned from the FaceGen static message queue and its free-entry ring.
-PendingCustomizationPool::PendingCustomizationPool() {
-  queued.initialize();
-  free.initialize();
+BSTLocklessQueue_ObjQueueBase::BSTLocklessQueue_ObjQueueBase() {
+  Queued.initialize();
+  Free.initialize();
   for (unsigned i = 0; i < 128; ++i)
-    BSTLocklessQueue_PtrMultiProdCons_Add_BSFaceGenManager(&free, &records[i]);
+    BSTLocklessQueue_PtrMultiProdCons_Add_BSFaceGenManager(&Free, &ObjectA[i]);
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSFaceGenManager
 
 // @f4 0x14067cd00  bscore/bstlocklessqueue.h:193
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
-    char data[0x800];
-    uint32_t count800;
+    char QueueA[0x800];
+    uint32_t uiQueueStart;
     char unknown804[0x7c];
-    uint32_t count880;
+    uint32_t uiQueueFetched;
     char unknown884[0x7c];
-    uint32_t count900;
+    uint32_t uiQueueEnd;
     char unknown904[0x7c];
-    uint32_t count980;
+    uint32_t uiQueueAlloced;
 
     Buffers* BSTLocklessQueue_PtrMultiProdCons_ctor_BSFaceGenManager();
 };
@@ -2599,11 +2599,11 @@ struct Buffers {
 // Starts with a cleared buffer and every counter at zero.
 Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_BSFaceGenManager()
 {
-    memset(data, 0, sizeof(data));
-    count800 = 0;
-    count900 = 0;
-    count880 = 0;
-    count980 = 0;
+    memset(QueueA, 0, sizeof(QueueA));
+    uiQueueStart = 0;
+    uiQueueEnd = 0;
+    uiQueueFetched = 0;
+    uiQueueAlloced = 0;
     return this;
 }
 
@@ -2621,7 +2621,7 @@ struct QueuedHandles {
     uint8_t unk8c[0x34];
     uint32_t queueSize;
     uint32_t unkc4;
-    int32_t unkc8;
+    int32_t BusyList;
 };
 
 // vtables of the collection base and of BSFaceGenDB::TRI::QueuedHandles (primary, PostFlushNotify) (src: RTTI)
@@ -2642,7 +2642,7 @@ QueuedHandles* ConstructBSFaceGenDB_TRI_QueuedHandles(QueuedHandles* handles, vo
     handles->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_BSFaceGenDB_TRI_IEntryDB;
     handles->queueState = 0x80000000;
     BSTArrayBase_ctor(&handles->queueSize);
-    handles->unkc8 = -1;
+    handles->BusyList = -1;
     handles->vtable = BSFaceGenDB_TRI_QueuedHandles_vftable_QueuedFile;
     handles->postFlushNotifyVtable = BSFaceGenDB_TRI_QueuedHandles_vftable_BSResource;
     return handles;
@@ -2675,11 +2675,11 @@ void QueuedFile_QueueMe(BSFaceGenDB::TRI::QueuedHandles* handles) throw();
 template <class Handles>
 struct QueuedResourcePtr
 {
-    Handles* handles;
+    Handles* pPtr;
 
     ~QueuedResourcePtr() throw()
     {
-        Handles* current = handles;
+        Handles* current = pPtr;
         if (current && _InterlockedDecrement(&current->references) == 0)
             delete current;
     }
@@ -2691,11 +2691,11 @@ class BSAutoQueuedResourceCollection
 public:
     __forceinline virtual ~BSAutoQueuedResourceCollection() throw()
     {
-        if (queue.handles)
-            QueuedFile_QueueMe(queue.handles);
+        if (spCollection.pPtr)
+            QueuedFile_QueueMe(spCollection.pPtr);
     }
 
-    QueuedResourcePtr<Handles> queue;
+    QueuedResourcePtr<Handles> spCollection;
     void BSAutoQueuedResourceCollection_BSFaceGenDB_TRI_QueuedHandles_dtor();
 };
 
@@ -2715,7 +2715,7 @@ struct QueuedFileMember60
 {
 	void* m_unk00;
 	void* m_unk08;
-	void* m_unk10;
+	void* pNext;
 	void* m_unk18;
 	void* m_unk20;
 };
@@ -2746,12 +2746,12 @@ void BSResource_IEntryDB_PostFlushNotify_dtor(QueuedFileMember60* a_member);
 struct QueuedFileParts
 {
 	QueuedFileMember60 m_member60;   // 00
-	QueuedFileMember88 m_member88;   // 28
+	QueuedFileMember88 HandlesA_ExtendedBuffer;   // 28
 	QueuedFileMemberC0 m_memberC0;   // 60
 
 	void Teardown()
 	{
-		BSTArray_Clear_BSFaceGenDB(&m_member88, true);
+		BSTArray_Clear_BSFaceGenDB(&HandlesA_ExtendedBuffer, true);
 		BSTArrayBase_dtor(&m_memberC0);
 		BSResource_IEntryDB_PostFlushNotify_dtor(&m_member60);
 	}
@@ -2794,65 +2794,65 @@ struct QueueElem {
     }
 };
 
-struct QueuePage {
-    QueueElem items[128];
-    QueuePage* next;
+struct BSTObjectArena_Page {
+    QueueElem cBuffer[128];
+    BSTObjectArena_Page* pNext;
 };
 
-struct PagedQueue {
-    QueuePage* headPage;
-    QueuePage** tailNextPtr;
-    QueuePage* tailPage;
-    QueuePage* freePages;
-    QueueElem* writePtr;
-    QueueElem* readPtr;
-    uint32_t count;
+struct BSTObjectArena {
+    BSTObjectArena_Page* pHead;
+    BSTObjectArena_Page** ppTail;
+    BSTObjectArena_Page* pCurr;
+    BSTObjectArena_Page* pAvail;
+    QueueElem* pCurrAddPos;
+    QueueElem* pCurrHeadPos;
+    uint32_t Size;
 
     void ReleaseHeadPage(bool freeMem);
 };
 
-extern void BSTObjectArenaHeapAlloc_Deallocate(PagedQueue* queue, QueuePage* page);
+extern void BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena* queue, BSTObjectArena_Page* page);
 
-inline void PagedQueue::ReleaseHeadPage(bool freeMem) {
-    QueuePage* next = headPage->next;
-    if (headPage == tailPage) {
-        writePtr = 0;
-        readPtr = 0;
-        tailNextPtr = &headPage;
-        tailPage = 0;
+inline void BSTObjectArena::ReleaseHeadPage(bool freeMem) {
+    BSTObjectArena_Page* next = pHead->pNext;
+    if (pHead == pCurr) {
+        pCurrAddPos = 0;
+        pCurrHeadPos = 0;
+        ppTail = &pHead;
+        pCurr = 0;
     } else {
-        readPtr = next->items;
+        pCurrHeadPos = next->cBuffer;
     }
     if (freeMem) {
-        BSTObjectArenaHeapAlloc_Deallocate(this, headPage);
+        BSTObjectArenaHeapAlloc_Deallocate(this, pHead);
     } else {
-        headPage->next = freePages;
-        freePages = headPage;
+        pHead->pNext = pAvail;
+        pAvail = pHead;
     }
-    headPage = next;
+    pHead = next;
 }
 
 // src: reasoned name (destroy object-destructed paged queue entries and release all pages)
-void DestroyPagedQueue(PagedQueue* q) {
-    while (q->count != 0) {
-        q->readPtr->~QueueElem();
-        ++q->readPtr;
-        if (q->readPtr >= q->headPage->items + 128) {
+void DestroyPagedQueue(BSTObjectArena* q) {
+    while (q->Size != 0) {
+        q->pCurrHeadPos->~QueueElem();
+        ++q->pCurrHeadPos;
+        if (q->pCurrHeadPos >= q->pHead->cBuffer + 128) {
             q->ReleaseHeadPage(true);
         }
-        --q->count;
+        --q->Size;
     }
-    while (q->headPage != 0) {
+    while (q->pHead != 0) {
         q->ReleaseHeadPage(true);
     }
-    q->tailPage = 0;
-    q->writePtr = 0;
-    q->readPtr = 0;
-    q->tailNextPtr = &q->headPage;
-    while (q->freePages != 0) {
-        QueuePage* next = q->freePages->next;
-        BSTObjectArenaHeapAlloc_Deallocate(q, q->freePages);
-        q->freePages = next;
+    q->pCurr = 0;
+    q->pCurrAddPos = 0;
+    q->pCurrHeadPos = 0;
+    q->ppTail = &q->pHead;
+    while (q->pAvail != 0) {
+        BSTObjectArena_Page* next = q->pAvail->pNext;
+        BSTObjectArenaHeapAlloc_Deallocate(q, q->pAvail);
+        q->pAvail = next;
     }
 }
 }   // namespace ns_BSTObjectArena_dtor_BSFaceGenManager
@@ -2884,16 +2884,16 @@ struct FaceGenData
 
 void BSFaceGenUtils_FaceGenData_dtor(FaceGenData* state);
 
-struct StatePointer
+struct BSTSmartPointer_BSFaceGenUtils_FaceGenData
 {
-    FaceGenData* state;
+    FaceGenData* pPtr;
 
     void BSTSmartPointer_dtor_BSFaceGenUtils();
 };
 
-void StatePointer::BSTSmartPointer_dtor_BSFaceGenUtils()
+void BSTSmartPointer_BSFaceGenUtils_FaceGenData::BSTSmartPointer_dtor_BSFaceGenUtils()
 {
-    FaceGenData* shared = state;
+    FaceGenData* shared = pPtr;
     if (shared && !_InterlockedDecrement(&shared->uiRefCount))
     {
         BSFaceGenUtils_FaceGenData_dtor(shared);
@@ -2963,7 +2963,7 @@ struct SmallAllocator {
 // A small array of handles.  src: reasoned name
 struct HandleArray {
     ~HandleArray() { BSTArray_Clear_BSFaceGenDB(this, true); }
-    SmallAllocator allocator;
+    SmallAllocator ExtendedBuffer;
     ArrayBase base;
 };
 
@@ -2974,7 +2974,7 @@ struct QueuedHandles : QueueBase, LockBase {
         QueueBase::vtable = BSFaceGenDB_TRI_QueuedHandles_vftable_QueuedFile;
         LockBase::vtable = BSFaceGenDB_TRI_QueuedHandles_vftable_BSResource;
     }
-    HandleArray handles;
+    HandleArray HandlesA;
 };
 
 void BSFaceGenDB_TRI_QueuedHandles_dtor(QueuedHandles* self)
@@ -2985,30 +2985,30 @@ void BSFaceGenDB_TRI_QueuedHandles_dtor(QueuedHandles* self)
 
 // @f4 0x14067d260  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSFaceGenManager {
-struct Counted {
-    uint32_t refCount;
+struct BSFaceGenUtils_FaceGenData {
+    uint32_t uiRefCount;
 };
 
-struct Handle {
-    Counted* pointer;
+struct BSTSmartPointer_BSFaceGenUtils_FaceGenData {
+    BSFaceGenUtils_FaceGenData* pPtr;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 
-void BSFaceGenUtils_FaceGenData_dtor(Counted* object);
+void BSFaceGenUtils_FaceGenData_dtor(BSFaceGenUtils_FaceGenData* object);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
-Handle* BSTSmartPointer_operator_assign_BSFaceGenManager(Handle* handle, Handle* aRhs)
+BSTSmartPointer_BSFaceGenUtils_FaceGenData* BSTSmartPointer_operator_assign_BSFaceGenManager(BSTSmartPointer_BSFaceGenUtils_FaceGenData* handle, BSTSmartPointer_BSFaceGenUtils_FaceGenData* aRhs)
 {
-    Counted* incoming = aRhs->pointer;
-    Counted* previous = handle->pointer;
+    BSFaceGenUtils_FaceGenData* incoming = aRhs->pPtr;
+    BSFaceGenUtils_FaceGenData* previous = handle->pPtr;
     if (incoming != previous) {
         if (incoming)
-            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->refCount));
-        handle->pointer = incoming;
-        if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount)) == 0) {
+            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
+        handle->pPtr = incoming;
+        if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
             BSFaceGenUtils_FaceGenData_dtor(previous);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3058,25 +3058,25 @@ namespace ns_BSTSmartPointer_operator_assign_TRI_QueuedHandles {
 struct IOTask {
     virtual ~IOTask();
     char unknown008[0x28];
-    volatile long refCount;
+    volatile long iRefCount;
 };
 
 // A counted pointer.  src: modding community (BSTSmartPointer)
-struct RefPtr {
-    IOTask* object;
+struct BSTSmartPointer {
+    IOTask* pPtr;
 
-    RefPtr* BSTSmartPointer_operator_assign_TRI_QueuedHandles(IOTask* other);
+    BSTSmartPointer* BSTSmartPointer_operator_assign_TRI_QueuedHandles(IOTask* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_TRI_QueuedHandles(IOTask* apRhs)
+BSTSmartPointer* BSTSmartPointer::BSTSmartPointer_operator_assign_TRI_QueuedHandles(IOTask* apRhs)
 {
-    IOTask* old = object;
+    IOTask* old = pPtr;
     if (apRhs != old) {
         if (apRhs)
-            _InterlockedIncrement(&apRhs->refCount);
-        object = apRhs;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
+            _InterlockedIncrement(&apRhs->iRefCount);
+        pPtr = apRhs;
+        if (old && _InterlockedDecrement(&old->iRefCount) == 0)
             delete old;
     }
     return this;
@@ -3094,21 +3094,21 @@ struct NiRefObject {
     long m_uiRefCount;                       // 0x08
 };
 
-struct RefCell42a {
-    NiRefObject* held;              // 0x00
+struct NiPointer_BSFaceGenModel {
+    NiRefObject* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSFaceGenModel_operator_assign_BSFaceGenManager(RefCell42a* self, NiRefObject* apObject)
+NiPointer_BSFaceGenModel* NiPointer_BSFaceGenModel_operator_assign_BSFaceGenManager(NiPointer_BSFaceGenModel* self, NiRefObject* apObject)
 {
-    NiRefObject* ptmp = self->held;
+    NiRefObject* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
@@ -3131,21 +3131,21 @@ struct NiRefObject {
     long m_uiRefCount;                       // 0x08
 };
 
-struct RefCell42a {
-    NiRefObject* held;              // 0x00
+struct NiPointer_BSFaceGenNiNode {
+    NiRefObject* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSFaceGenNiNode_operator_assign(RefCell42a* self, NiRefObject* apObject)
+NiPointer_BSFaceGenNiNode* NiPointer_BSFaceGenNiNode_operator_assign(NiPointer_BSFaceGenNiNode* self, NiRefObject* apObject)
 {
-    NiRefObject* ptmp = self->held;
+    NiRefObject* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
@@ -3205,7 +3205,7 @@ public:
 
 	long DecRefCount()
 	{
-		long count = _InterlockedDecrement(&m_refCount);
+		long count = _InterlockedDecrement(&iRefCount);
 		if (count == 0) {
 			DeletingDestructor(1);
 		}
@@ -3217,7 +3217,7 @@ public:
 	void*         pRight;       // 18
 	void*         ppRoot;       // 20
 	void*         uiParentAndBlack;       // 28
-	volatile long m_refCount;  // 30
+	volatile long iRefCount;  // 30
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -3251,7 +3251,7 @@ NiPointer<IOTask>& LazyObjectOwner67d4d0::BSAutoQueuedResourceCollection_operato
 		IOTask* old = m_object.m_object;
 		if (object != old) {
 			if (object) {
-				_InterlockedIncrement(&object->m_refCount);
+				_InterlockedIncrement(&object->iRefCount);
 			}
 			m_object.m_object = object;
 			if (old) {
@@ -3269,19 +3269,19 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 extern "C" void BSFaceGenManager_ApplyCharGenMorphToHeadPart(void* a, void* b, void* c, void* d, float e);
 
 struct ApplyCharGenMorphFunctor_operator_call_Struct {
-    void* unk00;
-    uint64_t unk08;
-    void* unk10;
-    float unk18;
+    void* pHeadNode;
+    uint64_t pNPC;
+    void* sMorphName;
+    float fModifierValue;
 };
 
 extern "C" int ApplyCharGenMorphFunctor_operator_call(ApplyCharGenMorphFunctor_operator_call_Struct* self, void* apPart)
 {
     if (apPart != nullptr) {
-        float f = self->unk18;
-        void* r9 = self->unk10;
+        float f = self->fModifierValue;
+        void* r9 = self->sMorphName;
         void* r8 = apPart;
-        void* rdx = self->unk00;
+        void* rdx = self->pHeadNode;
         void* rcx = BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
         BSFaceGenManager_ApplyCharGenMorphToHeadPart(rcx, rdx, r8, r9, f);
     }
@@ -3382,13 +3382,13 @@ extern "C" void QueuedFile_QueueMe(void* handles);
 struct IOTask {
     virtual ~IOTask();
     uint8_t pad08[0x28];
-    volatile long refCount;
+    volatile long iRefCount;
 };
 
 // Queued resource collection (QueuedHandles of TRI of BSFaceGenDB): vtable at 0, handle block at 8.
-struct QueuedCollection {
+struct BSAutoQueuedResourceCollection_BSFaceGenDB_TRI_QueuedHandles {
     void* vtbl;
-    IOTask* handles;
+    IOTask* spCollection;
 
     void* DeletingDtor(uint32_t flags);
 };
@@ -3403,14 +3403,14 @@ static inline void* GetMemMgr() {
 // Releases the queued handles, drops the handle block reference and
 // optionally frees the collection itself.
 // src: reasoned name
-void* QueuedCollection::DeletingDtor(uint32_t flags)
+void* BSAutoQueuedResourceCollection_BSFaceGenDB_TRI_QueuedHandles::DeletingDtor(uint32_t flags)
 {
     vtbl = BSAutoQueuedResourceCollection_BSFaceGenDB_TRI_QueuedHandles_vftable;
-    if (handles) {
-        QueuedFile_QueueMe(handles);
+    if (spCollection) {
+        QueuedFile_QueueMe(spCollection);
     }
-    IOTask* block = handles;
-    if (block && _InterlockedDecrement(&block->refCount) == 0) {
+    IOTask* block = spCollection;
+    if (block && _InterlockedDecrement(&block->iRefCount) == 0) {
         delete block;
     }
     if (flags & 1) {
@@ -3463,8 +3463,8 @@ struct PostFlushNotify {
 };
 
 // src: PC_PDB_2019 HandlesA, a two-slot small array of handle entries
-struct HandleArray {
-    ~HandleArray() throw() {
+struct BSTArray {
+    ~BSTArray() throw() {
         BSTArray_Clear_BSFaceGenDB(this, true);
         BSTArrayBase_dtor(&count);
     }
@@ -3481,8 +3481,8 @@ struct HandleArray {
 // src: PC_PDB_2019 BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>,2>
 struct FaceQueuedCollection : QueuedFile, PostFlushNotify {
     __forceinline ~FaceQueuedCollection() throw() {}
-    HandleArray handles;
-    uint32_t busyList;
+    BSTArray HandlesA;
+    uint32_t BusyList;
 };
 
 static inline void HeapFree(void* block) {
@@ -3812,7 +3812,7 @@ struct SmallAllocator {
 // A small array of handles.  src: reasoned name
 struct HandleArray {
     ~HandleArray() { BSTArray_Clear_BSFaceGenDB(this, true); }
-    SmallAllocator allocator;
+    SmallAllocator ExtendedBuffer;
     ArrayBase base;
 };
 
@@ -3823,7 +3823,7 @@ struct QueuedHandles : QueueBase, LockBase {
         QueueBase::vtable = BSFaceGenDB_TRI_QueuedHandles_vftable_QueuedFile;
         LockBase::vtable = BSFaceGenDB_TRI_QueuedHandles_vftable_BSResource;
     }
-    HandleArray handles;
+    HandleArray HandlesA;
 };
 
 // Destroys the queue and, when asked, frees its memory.
@@ -3844,18 +3844,18 @@ namespace ns_BSTObjectArena_Add_BSFaceGenManager {
 extern "C" void* BSTObjectArena_Reserve_BSFaceGenManager(void* self);
 extern "C" void BSFaceGenManager_PendingCustomizationData_ctor(void* self, void* arg);
 
-struct Cls {
+struct BSTObjectArena {
     uint8_t unk00[0x30];
-    uint32_t count;
+    uint32_t Size;
 };
 
-extern "C" uint32_t BSTObjectArena_Add_BSFaceGenManager(Cls* self, void* arElem)
+extern "C" uint32_t BSTObjectArena_Add_BSFaceGenManager(BSTObjectArena* self, void* arElem)
 {
     void* p = BSTObjectArena_Reserve_BSFaceGenManager(self);
     if (p != nullptr) {
         BSFaceGenManager_PendingCustomizationData_ctor(p, arElem);
     }
-    return self->count - 1;
+    return self->Size - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_BSFaceGenManager
 
@@ -3864,41 +3864,41 @@ namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSFaceGenManager {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
 // Lock-free ring of 256 pointers with separate reserve and publish cursors.
-struct LockFreePointerRing {
-    void* slots[256];
+struct BSTLocklessQueue_PtrMultiProdCons {
+    void* QueueA[256];
     char pad800[0x80];
-    volatile long readIndex;
+    volatile long uiQueueFetched;
     char pad884[0x7c];
-    volatile long publishIndex;
+    volatile long uiQueueEnd;
     char pad904[0x7c];
-    volatile long reserveIndex;
+    volatile long uiQueueAlloced;
 };
 
 // src: reasoned name (reserves a slot, stores the item, then advances the publish cursor over filled slots)
-void PushPointer(LockFreePointerRing* ring, void* apElement)
+void PushPointer(BSTLocklessQueue_PtrMultiProdCons* ring, void* apElement)
 {
-    long i = ring->reserveIndex;
+    long i = ring->uiQueueAlloced;
     for (;;) {
-        if (((ring->readIndex ^ (i + 1)) & 0xff) == 0) {
+        if (((ring->uiQueueFetched ^ (i + 1)) & 0xff) == 0) {
             Sleep(0);
-            i = ring->reserveIndex;
+            i = ring->uiQueueAlloced;
             continue;
         }
-        if (_InterlockedCompareExchange(&ring->reserveIndex, i + 1, i) == i) {
+        if (_InterlockedCompareExchange(&ring->uiQueueAlloced, i + 1, i) == i) {
             break;
         }
-        i = ring->reserveIndex;
+        i = ring->uiQueueAlloced;
     }
-    ring->slots[i & 0xff] = apElement;
-    long j = ring->publishIndex;
-    while (ring->slots[j & 0xff]) {
-        if (ring->publishIndex == ring->reserveIndex) {
+    ring->QueueA[i & 0xff] = apElement;
+    long j = ring->uiQueueEnd;
+    while (ring->QueueA[j & 0xff]) {
+        if (ring->uiQueueEnd == ring->uiQueueAlloced) {
             break;
         }
-        if (_InterlockedCompareExchange(&ring->publishIndex, j + 1, j) != j) {
+        if (_InterlockedCompareExchange(&ring->uiQueueEnd, j + 1, j) != j) {
             break;
         }
-        j = ring->publishIndex;
+        j = ring->uiQueueEnd;
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSFaceGenManager
@@ -3914,66 +3914,66 @@ struct QueueElem {
     }
 };
 
-struct QueuePage {
-    QueueElem items[128];
-    QueuePage* next;
+struct BSTObjectArena_Page {
+    QueueElem cBuffer[128];
+    BSTObjectArena_Page* pNext;
 };
 
-struct PagedQueue {
-    QueuePage* headPage;
-    QueuePage** tailNextPtr;
-    QueuePage* tailPage;
-    QueuePage* freePages;
-    QueueElem* writePtr;
-    QueueElem* readPtr;
-    uint32_t count;
+struct BSTObjectArena {
+    BSTObjectArena_Page* pHead;
+    BSTObjectArena_Page** ppTail;
+    BSTObjectArena_Page* pCurr;
+    BSTObjectArena_Page* pAvail;
+    QueueElem* pCurrAddPos;
+    QueueElem* pCurrHeadPos;
+    uint32_t Size;
 
     void ReleaseHeadPage(bool freeMem);
 };
 
-extern void BSTObjectArenaHeapAlloc_Deallocate(PagedQueue* queue, QueuePage* page);
+extern void BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena* queue, BSTObjectArena_Page* page);
 
-inline void PagedQueue::ReleaseHeadPage(bool freeMem) {
-    QueuePage* next = headPage->next;
-    if (headPage == tailPage) {
-        writePtr = 0;
-        readPtr = 0;
-        tailNextPtr = &headPage;
-        tailPage = 0;
+inline void BSTObjectArena::ReleaseHeadPage(bool freeMem) {
+    BSTObjectArena_Page* next = pHead->pNext;
+    if (pHead == pCurr) {
+        pCurrAddPos = 0;
+        pCurrHeadPos = 0;
+        ppTail = &pHead;
+        pCurr = 0;
     } else {
-        readPtr = next->items;
+        pCurrHeadPos = next->cBuffer;
     }
     if (freeMem) {
-        BSTObjectArenaHeapAlloc_Deallocate(this, headPage);
+        BSTObjectArenaHeapAlloc_Deallocate(this, pHead);
     } else {
-        headPage->next = freePages;
-        freePages = headPage;
+        pHead->pNext = pAvail;
+        pAvail = pHead;
     }
-    headPage = next;
+    pHead = next;
 }
 
 // src: reasoned name (clear object-destructed paged queue entries and optionally release page pool)
-void ClearPagedQueue(PagedQueue* q, bool abFreeMemory) {
-    while (q->count != 0) {
-        q->readPtr->~QueueElem();
-        ++q->readPtr;
-        if (q->readPtr >= q->headPage->items + 128) {
+void ClearPagedQueue(BSTObjectArena* q, bool abFreeMemory) {
+    while (q->Size != 0) {
+        q->pCurrHeadPos->~QueueElem();
+        ++q->pCurrHeadPos;
+        if (q->pCurrHeadPos >= q->pHead->cBuffer + 128) {
             q->ReleaseHeadPage(abFreeMemory);
         }
-        --q->count;
+        --q->Size;
     }
-    while (q->headPage != 0) {
+    while (q->pHead != 0) {
         q->ReleaseHeadPage(abFreeMemory);
     }
-    q->tailPage = 0;
-    q->writePtr = 0;
-    q->readPtr = 0;
-    q->tailNextPtr = &q->headPage;
+    q->pCurr = 0;
+    q->pCurrAddPos = 0;
+    q->pCurrHeadPos = 0;
+    q->ppTail = &q->pHead;
     if (abFreeMemory) {
-        while (q->freePages != 0) {
-            QueuePage* next = q->freePages->next;
-            BSTObjectArenaHeapAlloc_Deallocate(q, q->freePages);
-            q->freePages = next;
+        while (q->pAvail != 0) {
+            BSTObjectArena_Page* next = q->pAvail->pNext;
+            BSTObjectArenaHeapAlloc_Deallocate(q, q->pAvail);
+            q->pAvail = next;
         }
     }
 }
@@ -3985,16 +3985,16 @@ namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSFaceGenManager {
 // +0x880, +0x900 and +0x980).
 // src: reasoned (name unknown)
 
-struct Object {
+struct BSTLocklessQueue_PtrMultiProdCons {
     void BSTLocklessQueue_PtrMultiProdCons_Clear_BSFaceGenManager();
 
-    uint64_t         table[0x100];  // 000
+    uint64_t         QueueA[0x100];  // 000
     Bucket buckets[4];    // 800
 };
 
-void Object::BSTLocklessQueue_PtrMultiProdCons_Clear_BSFaceGenManager()
+void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Clear_BSFaceGenManager()
 {
-    memset(table, 0, sizeof(table));
+    memset(QueueA, 0, sizeof(QueueA));
     buckets[0].count = 0;
     buckets[2].count = 0;
     buckets[1].count = 0;
@@ -4007,25 +4007,25 @@ namespace ns_BSTObjectArena_ClearFront_BSFaceGenManager {
 extern "C" void BSFaceGenManager_PendingCustomizationData_dtor(void* self);
 extern "C" void BSTObjectArena_RemoveHeadPage_BSFaceGenManager(void* self, uint8_t flag);
 
-struct BSTObjectArena_ClearFront_BSFaceGenManager_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint32_t unk30;
+struct BSTObjectArena {
+    uint64_t pHead;
+    uint64_t ppTail;
+    uint64_t pCurr;
+    uint64_t pAvail;
+    uint64_t pCurrAddPos;
+    uint64_t pCurrHeadPos;
+    uint32_t Size;
 };
 
-extern "C" void BSTObjectArena_ClearFront_BSFaceGenManager(BSTObjectArena_ClearFront_BSFaceGenManager_Struct* self, uint8_t abFreeMemory)
+extern "C" void BSTObjectArena_ClearFront_BSFaceGenManager(BSTObjectArena* self, uint8_t abFreeMemory)
 {
-    BSFaceGenManager_PendingCustomizationData_dtor(reinterpret_cast<void*>(self->unk28));
-    uint64_t limit = self->unk00 + 0x1C00;
-    self->unk28 += 0x38;
-    if (self->unk28 >= limit) {
+    BSFaceGenManager_PendingCustomizationData_dtor(reinterpret_cast<void*>(self->pCurrHeadPos));
+    uint64_t limit = self->pHead + 0x1C00;
+    self->pCurrHeadPos += 0x38;
+    if (self->pCurrHeadPos >= limit) {
         BSTObjectArena_RemoveHeadPage_BSFaceGenManager(self, abFreeMemory);
     }
-    --self->unk30;
+    --self->Size;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_BSFaceGenManager
 
@@ -4082,22 +4082,22 @@ struct UnkSlotArray
 struct UnkSlotList
 {
     unsigned long long unk00;
-    unsigned long long unk08;
-    unsigned long long unk10;
-    unsigned long long unk18;
-    unsigned long long unk20;
-    unsigned long long unk28;
+    unsigned long long iKey;
+    unsigned long long pLeft;
+    unsigned long long pRight;
+    unsigned long long ppRoot;
+    unsigned long long uiParentAndBlack;
     unsigned long long unk30;
     unsigned long long unk38;
     unsigned long long unk40;
-    unsigned long long unk48;
-    unsigned long long unk50;
+    unsigned long long spParent;
+    unsigned long long pChildren;
     unsigned long long unk58;
     unsigned long long unk60;
     unsigned long long unk68;
-    unsigned long long unk70;
-    int count;                // 0x78
-    unsigned int unk7C;
+    unsigned long long pNext;
+    int uiBusyCount;                // 0x78
+    unsigned int ePreviousPriority;
     unsigned long long unk80;
     UnkSlotArray slots;       // 0x88
     unsigned long long unk98;
@@ -4106,14 +4106,14 @@ struct UnkSlotList
     unsigned long long unkB0;
     unsigned long long unkB8;
     unsigned long long unkC0;
-    unsigned int head;        // 0xC8
+    unsigned int BusyList;        // 0xC8
 };
 
 // Unlinks every slot whose target is missing or not in state 1 or 2; returns the remaining count.
 int BSQueuedResourceCollection_DoGetBusyHandleCount_BSFaceGenDB(UnkSlotList* list)
 {
-    unsigned int* link = &list->head;
-    for (unsigned int index = list->head; index != 0xFFFFFFFF; index = *link)
+    unsigned int* link = &list->BusyList;
+    for (unsigned int index = list->BusyList; index != 0xFFFFFFFF; index = *link)
     {
         UnkTarget* target = list->slots.Slots()[index].target;
         if (target)
@@ -4126,9 +4126,9 @@ int BSQueuedResourceCollection_DoGetBusyHandleCount_BSFaceGenDB(UnkSlotList* lis
             }
         }
         *link = list->slots.Slots()[index].next;
-        --list->count;
+        --list->uiBusyCount;
     }
-    return list->count;
+    return list->uiBusyCount;
 }
 
 // @f4 0x14067dfe0  bsmain/BSQueuedResourceCollection.h:213
@@ -4193,16 +4193,16 @@ template<class Database, unsigned Capacity>
 class BSQueuedResourceCollection {
 public:
     virtual void GenerateKey();
-    QueueKey key;
+    QueueKey iKey;
 };
 
 // src: PC_PDB_2019 0x14067e050
 template<>
 void BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>, 2>::GenerateKey() {
     const unsigned int sequence = _InterlockedIncrement(&IOTask_iStaticCounter);
-    const unsigned char priority = key.parts.priority;
+    const unsigned char priority = iKey.parts.priority;
     const unsigned int serial = _InterlockedIncrement(&IOTask_iStaticOffset);
-    key.value = static_cast<unsigned short>(sequence) + ((uint64_t(4) << 48) + ((int64_t(serial) << 16) + (uint64_t(priority) << 56)));
+    iKey.value = static_cast<unsigned short>(sequence) + ((uint64_t(4) << 48) + ((int64_t(serial) << 16) + (uint64_t(priority) << 56)));
 }
 }   // namespace ns_BSQueuedResourceCollection_GenerateKey_BSFaceGenDB
 
@@ -4223,39 +4223,39 @@ void NiGeometryDataIteratorNiPoint3::NiGeometryDataIteratorNiPoint3_Get_BSFaceGe
 // @f4 0x14067e0c0  gamebryo/corelibs/nimain/nigeometrydataiterators.h:359
 struct TargetData
 {
-    uint32_t val00;
-    uint32_t val04;
-    uint32_t val08;
+    uint32_t x;
+    uint32_t y;
+    uint32_t z;
 };
 
 struct Context
 {
-    uint64_t base;
-    uint64_t array_ptr;
+    uint64_t m_pvCurrentPosition;
+    uint64_t m_iStride;
 };
 
 extern "C" void NiGeometryDataIteratorNiPoint3_Get_int64(Context* self, uint64_t iIndex, TargetData* kValue)
 {
-    uint64_t* array = (uint64_t*)self->array_ptr;
-    uint64_t pcPosition = self->base + (iIndex * self->array_ptr);
+    uint64_t* array = (uint64_t*)self->m_iStride;
+    uint64_t pcPosition = self->m_pvCurrentPosition + (iIndex * self->m_iStride);
 
     uint32_t* pfStoredVal = (uint32_t*)pcPosition;
 
-    kValue->val00 = pfStoredVal[0];
-    kValue->val04 = pfStoredVal[1];
-    kValue->val08 = pfStoredVal[2];
+    kValue->x = pfStoredVal[0];
+    kValue->y = pfStoredVal[1];
+    kValue->z = pfStoredVal[2];
 }
 
 // @f4 0x14067e0f0  shared/facegen/BSFaceGenModel.h:144
 struct BSFaceGenModel {
     uint64_t unk00;
     uint64_t unk08;
-    uint8_t unk10;
+    void* spMeshData;
     void* GetModelMeshData();
 };
 
 void* BSFaceGenModel::GetModelMeshData() {
-    return &unk10;
+    return &spMeshData;
 }
 
 // @f4 0x14067e100  bscore/bstlocklessqueue.h:211
@@ -4265,15 +4265,15 @@ struct BSTLocklessQueue_PtrMultiProdCons_GetNumElements_BSFaceGenManager_Ring
     int32_t BSTLocklessQueue_PtrMultiProdCons_GetNumElements_BSFaceGenManager() const;
 
     uint8_t  unk00[0x800];
-    volatile uint32_t readPos;  // 0x800
+    volatile uint32_t uiQueueStart;  // 0x800
     uint8_t  unkPad[0xfc];
-    volatile uint32_t writePos; // 0x900
+    volatile uint32_t uiQueueEnd; // 0x900
 };
 
 int32_t BSTLocklessQueue_PtrMultiProdCons_GetNumElements_BSFaceGenManager_Ring::BSTLocklessQueue_PtrMultiProdCons_GetNumElements_BSFaceGenManager() const
 {
-    uint32_t write = writePos;
-    uint32_t read = readPos;
+    uint32_t write = uiQueueEnd;
+    uint32_t read = uiQueueStart;
     int32_t r = (uint8_t)read;
     int32_t w = (uint8_t)write;
     if (w >= r)
@@ -4288,15 +4288,15 @@ struct BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_BSFaceGenManager_Ring
     int32_t BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_BSFaceGenManager() const;
 
     uint8_t  unk00[0x2400];
-    volatile uint32_t readPos;  // 0x2400
+    volatile uint32_t Queued_uiQueueStart;  // 0x2400
     uint8_t  unkPad[0xfc];
-    volatile uint32_t writePos; // 0x2500
+    volatile uint32_t Queued_uiQueueEnd; // 0x2500
 };
 
 int32_t BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_BSFaceGenManager_Ring::BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_BSFaceGenManager() const
 {
-    uint32_t write = writePos;
-    uint32_t read = readPos;
+    uint32_t write = Queued_uiQueueEnd;
+    uint32_t read = Queued_uiQueueStart;
     int32_t r = (uint8_t)read;
     int32_t w = (uint8_t)write;
     if (w >= r)
@@ -4355,48 +4355,48 @@ int32_t BSTLocklessQueue_LocklessQueueSize(int32_t a, int32_t b, int32_t size)
 
 // @f4 0x14067e1c0  gamebryo/corelibs/nimain/nitconvertingstrideiterator.h:170
 struct ObjectWithValues {
-  uint64_t value0;
-  uint64_t value8;
+  uint64_t m_pvCurrentPosition;
+  uint64_t m_iStride;
 };
 
 uint64_t NiTConvertingStrideIterator_NiPoint3_Next(ObjectWithValues *object) {
-  uint64_t value = object->value8;
-  object->value0 += value;
+  uint64_t value = object->m_iStride;
+  object->m_pvCurrentPosition += value;
   return value;
 }
 
 // @f4 0x14067e1d0  bscore/bstlocklessqueue.h:289
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSFaceGenManager {
 // Lock-free ring of 256 pointers: reader reserve and publish cursors, writer publish cursor.  src: reasoned (layout from use; push side 0x140186f80)
-struct LockFreePointerRing {
-    void* slots[256];
-    volatile long readReserveIndex;
+struct BSTLocklessQueue_PtrMultiProdCons {
+    void* QueueA[256];
+    volatile long uiQueueStart;
     char pad804[0x7c];
-    volatile long readIndex;
+    volatile long uiQueueFetched;
     char pad884[0x7c];
-    volatile long publishIndex;
+    volatile long uiQueueEnd;
 };
 
 // src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
-void* PopPointer(LockFreePointerRing* ring)
+void* PopPointer(BSTLocklessQueue_PtrMultiProdCons* ring)
 {
-    long i = ring->readReserveIndex;
+    long i = ring->uiQueueStart;
     for (;;) {
-        if (i == ring->publishIndex)
+        if (i == ring->uiQueueEnd)
             return 0;
-        if (_InterlockedCompareExchange(&ring->readReserveIndex, i + 1, i) == i)
+        if (_InterlockedCompareExchange(&ring->uiQueueStart, i + 1, i) == i)
             break;
-        i = ring->readReserveIndex;
+        i = ring->uiQueueStart;
     }
-    void* pelement = ring->slots[i & 0xff];
-    ring->slots[i & 0xff] = 0;
-    long j = ring->readIndex;
-    while (!ring->slots[ring->readIndex & 0xff]) {
-        if (ring->readIndex == ring->readReserveIndex)
+    void* pelement = ring->QueueA[i & 0xff];
+    ring->QueueA[i & 0xff] = 0;
+    long j = ring->uiQueueFetched;
+    while (!ring->QueueA[ring->uiQueueFetched & 0xff]) {
+        if (ring->uiQueueFetched == ring->uiQueueStart)
             break;
-        if (_InterlockedCompareExchange(&ring->readIndex, j + 1, j) != j)
+        if (_InterlockedCompareExchange(&ring->uiQueueFetched, j + 1, j) != j)
             break;
-        j = ring->readIndex;
+        j = ring->uiQueueFetched;
     }
     return pelement;
 }
@@ -4458,14 +4458,14 @@ extern "C" PendingCustomizationData* BSFaceGenManager_PendingCustomizationData_c
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BSFaceGenManager(unsigned char* arQueue, PendingCustomizationData* apNode);
 
 // BSTCommonStaticMessageQueue<PendingCustomizationData,128>  // src: PDB 1.10.155
-struct StaticMessageQueue
+struct BSTCommonStaticMessageQueue
 {
     unsigned char pad[0x3080];
     unsigned char* pLLQueue;
 };
 
 // BSTCommonStaticMessageQueue<...>::Push  // src: PDB 1.10.155
-extern "C" bool BSTCommonStaticMessageQueue_Push_BSFaceGenManager(StaticMessageQueue* this_, const PendingCustomizationData* aMessage)
+extern "C" bool BSTCommonStaticMessageQueue_Push_BSFaceGenManager(BSTCommonStaticMessageQueue* this_, const PendingCustomizationData* aMessage)
 {
     unsigned char* queues = this_->pLLQueue;
     PendingCustomizationData* node = BSTLocklessQueue_PtrMultiProdCons_Next_BSFaceGenManager(queues + 0x2600);
@@ -4483,23 +4483,23 @@ extern "C" bool BSTCommonStaticMessageQueue_Push_BSFaceGenManager(StaticMessageQ
 struct Inner
 {
     unsigned char pad00[0x2400];
-    volatile unsigned int f2400;
+    volatile unsigned int Queued_uiQueueStart;
     unsigned char pad01[0x2500 - 0x2404];
-    volatile unsigned int f2500;
+    volatile unsigned int Queued_uiQueueEnd;
 };
 
 struct Outer
 {
     unsigned char pad00[0x3080];
-    Inner* inner;
+    Inner* pLLQueue;
 };
 
-// Wrap-around byte distance from f2400 to f2500 (result in 0..255).
+// Wrap-around byte distance from Queued_uiQueueStart to Queued_uiQueueEnd (result in 0..255).
 int BSTCommonStaticMessageQueue_QCount(Outer* self)
 {
-    Inner* p = self->inner;
-    int a = p->f2500;
-    int b = p->f2400;
+    Inner* p = self->pLLQueue;
+    int a = p->Queued_uiQueueEnd;
+    int b = p->Queued_uiQueueStart;
     b &= 0xFF;
     a &= 0xFF;
     if (a >= b)
@@ -4511,21 +4511,21 @@ int BSTCommonStaticMessageQueue_QCount(Outer* self)
 namespace ns_BSTObjectArena_QEmpty_BSFaceGenManager {
 // BSTObjectArena_QEmpty_BSFaceGenManager: whether the 32-bit value at +0x30 is zero.
 // src: reasoned (name unknown)
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint32_t value;  // 30
+struct BSTObjectArena {
+    uint64_t pHead;  // 00
+    uint64_t ppTail;  // 08
+    uint64_t pCurr;  // 10
+    uint64_t pAvail;  // 18
+    uint64_t pCurrAddPos;  // 20
+    uint64_t pCurrHeadPos;  // 28
+    uint32_t Size;  // 30
 
     bool BSTObjectArena_QEmpty_BSFaceGenManager();
 };
 
-bool Object::BSTObjectArena_QEmpty_BSFaceGenManager()
+bool BSTObjectArena::BSTObjectArena_QEmpty_BSFaceGenManager()
 {
-    return value == 0;
+    return Size == 0;
 }
 }   // namespace ns_BSTObjectArena_QEmpty_BSFaceGenManager
 
@@ -4543,27 +4543,27 @@ void* TESNPC::QFaceDetails() { return pHeadRelatedData ? *(void**)(pHeadRelatedD
 
 // @f4 0x14067e3a0  bscore/BSTObjectArena.h:562
 struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
+    uint64_t pHead;
+    uint64_t ppTail;
+    uint64_t pCurr;
+    uint64_t pAvail;
+    uint64_t pCurrAddPos;
+    void* pCurrHeadPos;
 };
 
 void* BSTObjectArena_QFront(UnkObject* self) {
-    return self->unk28;
+    return self->pCurrHeadPos;
 }
 
 // @f4 0x14067e3b0  bscore/BSTObjectArena.h:154
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint8_t unknown0[48];
-    int value;
+    int Size;
 };
 
 // Reads the value through argument 1.
-int BSTObjectArena_QSize_BSFaceGenManager(Owner* p) { return p->value; }
+int BSTObjectArena_QSize_BSFaceGenManager(Owner* p) { return p->Size; }
 
 // @f4 0x14067e3c0  shared/tesforms/character/BGSHeadPart.h:131
 // Reasoned: bit 5 of the signed flag byte at 0x70.
@@ -4572,12 +4572,12 @@ struct BGSHeadPart_QUseBodyTexture_Object
     uint32_t BGSHeadPart_QUseBodyTexture() const;
 
     uint8_t unk00[0x70];
-    char    flags; // 0x70
+    char    cFlags; // 0x70
 };
 
 uint32_t BGSHeadPart_QUseBodyTexture_Object::BGSHeadPart_QUseBodyTexture() const
 {
-    return ((uint32_t)flags & 0x20) >> 5;
+    return ((uint32_t)cFlags & 0x20) >> 5;
 }
 
 // @f4 0x14067e3d0  bssystem/BSTSmartPointer.h:468
@@ -4586,13 +4586,13 @@ namespace ns_BSTSmartPointerGamebryoRefCount_BSFaceGenDB_TRI_QueuedHandles_Relea
 struct QueuedHandles {
     virtual ~QueuedHandles();
     char unknown008[0x28];
-    volatile long refCount;
+    volatile long iRefCount;
 };
 
 // Drops one reference to the object.
 void BSTSmartPointerGamebryoRefCount_BSFaceGenDB_TRI_QueuedHandles_Release(QueuedHandles* apPtr)
 {
-    if (apPtr && _InterlockedDecrement(&apPtr->refCount) == 0)
+    if (apPtr && _InterlockedDecrement(&apPtr->iRefCount) == 0)
         delete apPtr;
 }
 }   // namespace ns_BSTSmartPointerGamebryoRefCount_BSFaceGenDB_TRI_QueuedHandles_Release
@@ -4685,42 +4685,42 @@ struct Blk132 {
 extern void* BSTObjectArenaHeapAlloc_Allocate(void*, size_t);
 
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSTObjectArena {
 public:
     char pad1[8];           // Q4 debt (0x00-0x07)
-    Blk132** f08;           // +0x08 tail-link pointer
-    Blk132* f10;            // +0x10 current block
-    Blk132* f18;            // +0x18 freelist head
-    void* f20;              // +0x20 cursor
-    void* f28;              // +0x28 first block
-    uint32_t f30;           // +0x30 count
+    Blk132** ppTail;           // +0x08 tail-link pointer
+    Blk132* pCurr;            // +0x10 current block
+    Blk132* pAvail;            // +0x18 freelist head
+    void* pCurrAddPos;              // +0x20 cursor
+    void* pCurrHeadPos;              // +0x28 first block
+    uint32_t Size;           // +0x30 count
 
     void* BSTObjectArena_Reserve_BSFaceGenManager();
 };
 
-void* Cls::BSTObjectArena_Reserve_BSFaceGenManager()
+void* BSTObjectArena::BSTObjectArena_Reserve_BSFaceGenManager()
 {
-    if (f10 == 0 || f20 == (void*)((char*)f10 + 0x1c00)) {
-        Blk132* b = f18;
+    if (pCurr == 0 || pCurrAddPos == (void*)((char*)pCurr + 0x1c00)) {
+        Blk132* b = pAvail;
         if (b) {
-            f18 = b->next;
+            pAvail = b->next;
         } else {
             b = (Blk132*)BSTObjectArenaHeapAlloc_Allocate(this, sizeof(Blk132));
         }
         if (b) {
             b->next = 0;
-            *f08 = b;
-            f08 = &b->next;
+            *ppTail = b;
+            ppTail = &b->next;
         }
-        f10 = b;
-        f20 = b;
-        if (f28 == 0) {
-            f28 = b;
+        pCurr = b;
+        pCurrAddPos = b;
+        if (pCurrHeadPos == 0) {
+            pCurrHeadPos = b;
         }
     }
-    void* cur = f20;
-    f30++;
-    f20 = (char*)cur + 0x38;
+    void* cur = pCurrAddPos;
+    Size++;
+    pCurrAddPos = (char*)cur + 0x38;
     return cur;
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSFaceGenManager
@@ -4732,16 +4732,16 @@ extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BSFaceGenManager(void* rin
 extern "C" void BSFaceGenManager_PendingCustomizationData_operator_assign(void* a, void* b);
 extern "C" void BSFaceGenManager_PendingCustomizationData_dtor(void* a);
 
-struct Cls {
+struct BSTCommonStaticMessageQueue {
     uint8_t unk00[0x3080];
-    uint8_t* unk3080;
+    uint8_t* pLLQueue;
 };
 
-extern "C" bool BSTCommonStaticMessageQueue_TryPop_BSFaceGenManager(Cls* self, void* aMessage)
+extern "C" bool BSTCommonStaticMessageQueue_TryPop_BSFaceGenManager(BSTCommonStaticMessageQueue* self, void* aMessage)
 {
     void* rbx;
-    if (self->unk3080 != nullptr) {
-        rbx = BSTLocklessQueue_PtrMultiProdCons_Next_BSFaceGenManager(self->unk3080 + 0x1c00);
+    if (self->pLLQueue != nullptr) {
+        rbx = BSTLocklessQueue_PtrMultiProdCons_Next_BSFaceGenManager(self->pLLQueue + 0x1c00);
     } else {
         rbx = nullptr;
     }
@@ -4749,7 +4749,7 @@ extern "C" bool BSTCommonStaticMessageQueue_TryPop_BSFaceGenManager(Cls* self, v
     if (bresult) {
         BSFaceGenManager_PendingCustomizationData_operator_assign(aMessage, rbx);
         BSFaceGenManager_PendingCustomizationData_dtor(rbx);
-        BSTLocklessQueue_PtrMultiProdCons_Add_BSFaceGenManager(self->unk3080 + 0x2600, rbx);
+        BSTLocklessQueue_PtrMultiProdCons_Add_BSFaceGenManager(self->pLLQueue + 0x2600, rbx);
     }
     return bresult;
 }
@@ -4761,20 +4761,20 @@ extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next_BSFaceGenManager(void* s
 extern "C" void* BSFaceGenManager_PendingCustomizationData_ctor(void* self, void* arg);
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BSFaceGenManager(void* self, void* arg);
 
-struct Cls {
+struct BSTCommonStaticMessageQueue {
     uint8_t unk00[0x3080];
-    uint8_t* unk3080;
+    uint8_t* pLLQueue;
 };
 
-extern "C" bool BSTCommonStaticMessageQueue_TryPush_BSFaceGenManager(Cls* self, void* aMessage)
+extern "C" bool BSTCommonStaticMessageQueue_TryPush_BSFaceGenManager(BSTCommonStaticMessageQueue* self, void* aMessage)
 {
-    void* rax = BSTLocklessQueue_PtrMultiProdCons_Next_BSFaceGenManager(self->unk3080 + 0x2600);
+    void* rax = BSTLocklessQueue_PtrMultiProdCons_Next_BSFaceGenManager(self->pLLQueue + 0x2600);
     bool bresult = rax != nullptr;
     if (bresult) {
         if (rax != nullptr) {
             rax = BSFaceGenManager_PendingCustomizationData_ctor(rax, aMessage);
         }
-        BSTLocklessQueue_PtrMultiProdCons_Add_BSFaceGenManager(self->unk3080 + 0x1c00, rax);
+        BSTLocklessQueue_PtrMultiProdCons_Add_BSFaceGenManager(self->pLLQueue + 0x1c00, rax);
     }
     return bresult;
 }

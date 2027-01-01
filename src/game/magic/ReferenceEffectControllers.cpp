@@ -871,7 +871,7 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 struct NiAVObject {
     void* vtable;
-    volatile long refCount;
+    volatile long m_uiRefCount;
     uint8_t pad10[0x18];
     uint8_t pad28[4];
     uint32_t flags;
@@ -893,8 +893,8 @@ class OwnedController {
 public:
     void* vtable;
     uint64_t pShader;
-    BGSArtObject* art;
-    NiAVObject* refObject;
+    BGSArtObject* pArt;
+    NiAVObject* spAttachRootOverride;
     uint64_t handles;
     uint8_t unk28;
 };
@@ -917,11 +917,11 @@ OwnedCameraEffectController::OwnedCameraEffectController(BGSArtObject* apArt, bo
     uint8_t inherit = abInheritRotation;
 
     base->vtable = &OwnedController_vftable;
-    base->art = apArt;
+    base->pArt = apArt;
     (&base->pShader)[0] = 0;
-    base->refObject = ref;
+    base->spAttachRootOverride = ref;
     if (ref)
-        _InterlockedIncrement(&ref->refCount);
+        _InterlockedIncrement(&ref->m_uiRefCount);
     base->handles = 0;
 
     BSPointerHandle created;
@@ -971,14 +971,14 @@ bool OwnedCameraEffectController::GetClearWhenCellIsUnloaded() const
 // @f4 0x140c7d690  game/magic/ReferenceEffectControllers.cpp:262
 struct CameraEffectSaveBuffer {
     char base[8];
-    unsigned char* data;
-    unsigned int capacity;
-    unsigned int used;
+    unsigned char* Buffer;
+    unsigned int iBufferSize;
+    unsigned int iBufferPosition;
 };
 
 struct OwnedCameraEffect {
     char base[0x28];
-    unsigned char state;
+    unsigned char bInheritRotation;
 };
 
 extern void BGSSaveGameBuffer_ExpandBuffer(CameraEffectSaveBuffer*, unsigned int);
@@ -986,13 +986,13 @@ extern void OwnedController_SaveGame(OwnedCameraEffect*, CameraEffectSaveBuffer*
 
 void OwnedCameraEffectController_SaveGame(OwnedCameraEffect* effect, CameraEffectSaveBuffer* buffer)
 {
-    const unsigned char state = effect->state;
-    const unsigned int next = buffer->used + 1;
-    if (next > buffer->capacity)
+    const unsigned char state = effect->bInheritRotation;
+    const unsigned int next = buffer->iBufferPosition + 1;
+    if (next > buffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(buffer, next);
 
-    buffer->data[buffer->used] = state;
-    buffer->used = next;
+    buffer->Buffer[buffer->iBufferPosition] = state;
+    buffer->iBufferPosition = next;
     OwnedController_SaveGame(effect, buffer);
 }
 
@@ -1044,7 +1044,7 @@ void ReferenceEffectController::ActiveEffectReferenceEffectController_dtor()
 namespace ns_ActiveEffectReferenceEffectController_SetTarget {
 // A 32-bit object handle.  src: reasoned name
 struct Handle {
-    uint32_t value;
+    uint32_t iBits;
 };
 
 
@@ -1116,7 +1116,7 @@ namespace ns_ActiveEffectReferenceEffectController_GetElapsedTime {
 struct ActiveEffect
 {
     uint8_t unk00[0x78];
-    float value; // 0x78
+    float fElapsedSeconds; // 0x78
 };
 
 struct ActiveEffectReferenceEffectController
@@ -1130,7 +1130,7 @@ struct ActiveEffectReferenceEffectController
 // Returns the inner object's value.
 float ActiveEffectReferenceEffectController::ActiveEffectReferenceEffectController_GetElapsedTime() const
 {
-    return pEffect->value;
+    return pEffect->fElapsedSeconds;
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_GetElapsedTime
 
@@ -1215,7 +1215,7 @@ class TESForm
 {
 public:
     char pad00[0x1A];
-    uint8_t formType;           // 0x1A
+    uint8_t cFormType;           // 0x1A
 };
 
 class Actor
@@ -1352,17 +1352,17 @@ public:
     bool GetUseSourcePosition();
 
     void* vtable;                       // 0x00
-    ActiveEffect* effect;     // 0x08
+    ActiveEffect* pEffect;     // 0x08
 };
 
 // Virtual slot 6: the effect is active for its (form type 0x41) base object, its target is in state 2 and it has data.
 bool ActiveEffectReferenceEffectController::GetUseSourcePosition()
 {
-    TESForm* form = effect->GetVisualsTarget();
+    TESForm* form = pEffect->GetVisualsTarget();
     TESForm* typed = 0;
-    if (form && form->formType == 0x41)
+    if (form && form->cFormType == 0x41)
         typed = form;
-    if (effect->ActiveEffect_IsCaster(typed) && effect->target->GetCastingType() == 2 && effect->data)
+    if (pEffect->ActiveEffect_IsCaster(typed) && pEffect->target->GetCastingType() == 2 && pEffect->data)
         return true;
     return false;
 }
@@ -1381,10 +1381,10 @@ class ActiveEffect
 public:
     virtual ~ActiveEffect();
 
-    bool IsFlagSet(uint32_t bit) const { return ((flags >> bit) & 1) != 0; }
+    bool IsFlagSet(uint32_t bit) const { return ((uiFlags >> bit) & 1) != 0; }
 
     unsigned char unknown008[0x7C];
-    uint32_t flags;   // 084
+    uint32_t uiFlags;   // 084
 };
 
 // src: RTTI (ActiveEffectReferenceEffectController); the owner field is named in our own words
@@ -1393,19 +1393,19 @@ class ActiveEffectReferenceEffectController : public ReferenceEffectController
 public:
     bool GetNoInitialFlare();
 
-    ActiveEffect* effect;   // 008
+    ActiveEffect* pEffect;   // 008
 };
 
 bool ActiveEffectReferenceEffectController::GetNoInitialFlare()
 {
-    return effect->IsFlagSet(4);
+    return pEffect->IsFlagSet(4);
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_GetNoInitialFlare
 
 // @f4 0x140c7d940  game/magic/ReferenceEffectControllers.cpp:491
 namespace ns_ActiveEffectReferenceEffectController_GetEffectPersists {
 struct ActiveEffectReferenceEffectController;
-struct Result0;
+struct EffectSetting;
 
 struct ActiveEffectReferenceEffectController
 {
@@ -1413,25 +1413,25 @@ struct ActiveEffectReferenceEffectController
 	unsigned __int64 pEffect;
 };
 
-struct Result0
+struct EffectSetting
 {
 	char pad00[0x70];
-	unsigned int u70;
+	unsigned int data_iFlags;
 };
 
-Result0* ActiveEffect_QEffectSetting(unsigned __int64);
+EffectSetting* ActiveEffect_QEffectSetting(unsigned __int64);
 
 unsigned int ActiveEffectReferenceEffectController_GetEffectPersists(const ActiveEffectReferenceEffectController* apThis)
 {
-	Result0* r0 = ActiveEffect_QEffectSetting(apThis->pEffect);
-	return (r0->u70 >> 0xc) & 1;
+	EffectSetting* r0 = ActiveEffect_QEffectSetting(apThis->pEffect);
+	return (r0->data_iFlags >> 0xc) & 1;
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_GetEffectPersists
 
 // @f4 0x140c7d970  game/magic/ReferenceEffectControllers.cpp:507
 namespace ns_ActiveEffectReferenceEffectController_GetGoryVisuals {
 struct ActiveEffectReferenceEffectController;
-struct Result0;
+struct EffectSetting;
 
 struct ActiveEffectReferenceEffectController
 {
@@ -1439,18 +1439,18 @@ struct ActiveEffectReferenceEffectController
 	unsigned __int64 pEffect;
 };
 
-struct Result0
+struct EffectSetting
 {
 	char pad00[0x70];
-	unsigned int u70;
+	unsigned int data_iFlags;
 };
 
-Result0* ActiveEffect_QEffectSetting(unsigned __int64);
+EffectSetting* ActiveEffect_QEffectSetting(unsigned __int64);
 
 unsigned int ActiveEffectReferenceEffectController_GetGoryVisuals(const ActiveEffectReferenceEffectController* apThis)
 {
-	Result0* r0 = ActiveEffect_QEffectSetting(apThis->pEffect);
-	return (r0->u70 >> 0xe) & 1;
+	EffectSetting* r0 = ActiveEffect_QEffectSetting(apThis->pEffect);
+	return (r0->data_iFlags >> 0xe) & 1;
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_GetGoryVisuals
 
@@ -1531,7 +1531,7 @@ public:
     EffectSetting* ActiveEffect_QEffectSetting() const;   // the effect's base object
 
     unsigned char unknown008[0x7C];
-    uint32_t flags;   // 084
+    uint32_t uiFlags;   // 084
 };
 
 // src: RTTI (ActiveEffectReferenceEffectController); the owner field is named in our own words
@@ -1540,13 +1540,13 @@ class ActiveEffectReferenceEffectController : public ReferenceEffectController
 public:
     BGSArtObject* GetHitEffectArt();
 
-    ActiveEffect* effect;   // 008
+    ActiveEffect* pEffect;   // 008
 };
 
 BGSArtObject* ActiveEffectReferenceEffectController::GetHitEffectArt()
 {
-    ActiveEffect* owner = effect;
-    uint32_t flags = owner->flags;
+    ActiveEffect* owner = pEffect;
+    uint32_t flags = owner->uiFlags;
     if (!IsBitSet(flags, 2))
         return owner->ActiveEffect_QEffectSetting()->GetHitEffectArt(IsBitSet(flags, 12));
     return NULL;
@@ -1577,7 +1577,7 @@ public:
     EffectSetting* ActiveEffect_QEffectSetting() const;   // the effect's base object
 
     unsigned char unknown008[0x7C];
-    uint32_t flags;   // 084
+    uint32_t uiFlags;   // 084
 };
 
 // src: RTTI (ActiveEffectReferenceEffectController); the owner field is named in our own words
@@ -1586,13 +1586,13 @@ class ActiveEffectReferenceEffectController : public ReferenceEffectController
 public:
     TESEffectShader* GetHitEffectShader();
 
-    ActiveEffect* effect;   // 008
+    ActiveEffect* pEffect;   // 008
 };
 
 TESEffectShader* ActiveEffectReferenceEffectController::GetHitEffectShader()
 {
-    ActiveEffect* owner = effect;
-    uint32_t flags = owner->flags;
+    ActiveEffect* owner = pEffect;
+    uint32_t flags = owner->uiFlags;
     if (!IsBitSet(flags, 1))
         return owner->ActiveEffect_QEffectSetting()->GetEffectShader(IsBitSet(flags, 12));
     return NULL;
@@ -1610,7 +1610,7 @@ bool ActiveEffectReferenceEffectController_GetManagerHandlesSaveLoad(const Activ
 // @f4 0x140c7dae0  game/magic/ReferenceEffectControllers.cpp:551
 namespace ns_ActiveEffectReferenceEffectController_EffectShouldFaceTarget {
 struct ActiveEffectReferenceEffectController;
-struct Entry;
+struct EffectSetting;
 struct Node;
 
 class ActiveEffect;
@@ -1622,10 +1622,10 @@ struct ActiveEffectReferenceEffectController
     ActiveEffect* pEffect;
 };
 
-struct Entry
+struct EffectSetting
 {
     uint8_t unknown000[0x138];
-    Node* unknown138;
+    Node* data_pHitVisuals;
 };
 
 struct Node
@@ -1634,12 +1634,12 @@ struct Node
     uint8_t unknown030;
 };
 
-Entry* ActiveEffect_QEffectSetting(void*);  // ActiveEffect::QEffectSetting (src: PDB 1.10.155)
+EffectSetting* ActiveEffect_QEffectSetting(void*);  // ActiveEffect::QEffectSetting (src: PDB 1.10.155)
 
 // src: PDB 1.10.155 (function name, class names)
 bool ActiveEffectReferenceEffectController::EffectShouldFaceTarget()
 {
-    Entry* entry;
+    EffectSetting* entry;
 
     if (this->pEffect != NULL)
     {
@@ -1647,10 +1647,10 @@ bool ActiveEffectReferenceEffectController::EffectShouldFaceTarget()
         if (entry != NULL)
         {
             entry = ActiveEffect_QEffectSetting(this->pEffect);
-            if (entry->unknown138 != 0)
+            if (entry->data_pHitVisuals != 0)
             {
                 entry = ActiveEffect_QEffectSetting(this->pEffect);
-                if ((entry->unknown138->unknown030 & 1) != 0)
+                if ((entry->data_pHitVisuals->unknown030 & 1) != 0)
                 {
                     return true;
                 }
@@ -1671,7 +1671,7 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    volatile long handleRefCount;  // 08
+    volatile long m_uiRefCount;  // 08
 };
 
 // src: modding community (TESObjectREFR: its BSHandleRefObject base at +0x20)
@@ -1681,15 +1681,15 @@ struct TESObjectREFR {
 };
 
 // src: modding community (an NiPointer to a reference: releasing it drops the handle reference count)
-struct EffectTargetPointer {
-    TESObjectREFR* object;
+struct BSPointerHandleSmartPointer {
+    TESObjectREFR* m_pObject;
 
     // src: modding community (the reference's handle reference released without clearing the pointer)
     void Release()
     {
-        if (object) {
-            NiRefObject* ref = &object->handleRef;
-            if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
+        if (m_pObject) {
+            NiRefObject* ref = &m_pObject->handleRef;
+            if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3FF) == 0) {
                 ref->DeleteThis();
             }
         }
@@ -1717,18 +1717,18 @@ struct ActiveEffectReferenceEffectController {
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;  // the null reference handle
-bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const EffectRefHandle& handle, EffectTargetPointer& reference) throw();  // looks the handle up (modding community: LookupREFRByHandle)
+bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const EffectRefHandle& handle, BSPointerHandleSmartPointer& reference) throw();  // looks the handle up (modding community: LookupREFRByHandle)
 
 // src: RTTI (slot 24 of ActiveEffectReferenceEffectController's vtable); the function's name is not known. Returns
 // the reference the effect is on, looked up from the effect's target handle (the null handle without an effect).
 TESObjectREFR* ActiveEffectReferenceEffectController_GetFacingTarget(const ActiveEffectReferenceEffectController* controller)
 {
     EffectRefHandle handle = controller->pEffect ? EffectRefHandle(controller->pEffect->hCaster) : EffectRefHandle(BSUntypedPointerHandle_21_5_hNull);
-    EffectTargetPointer sptarget;
-    sptarget.object = 0;
+    BSPointerHandleSmartPointer sptarget;
+    sptarget.m_pObject = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(handle, sptarget);
     sptarget.Release();
-    return sptarget.object;
+    return sptarget.m_pObject;
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_GetFacingTarget
 
@@ -1739,23 +1739,23 @@ struct TargetStruct
     uint32_t unk04;
     uint32_t unk08;
     uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
+    uint32_t WindPoint_x;
+    uint32_t WindPoint_y;
+    uint32_t WindPoint_z;
 };
 
 struct SourceStruct
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
+    uint32_t x;
+    uint32_t y;
+    uint32_t z;
 };
 
 extern "C" void ActiveEffectReferenceEffectController_SetWindPoint(TargetStruct* dest, SourceStruct* aPoint)
 {
-    dest->unk10 = aPoint->unk00;
-    dest->unk14 = aPoint->unk04;
-    dest->unk18 = aPoint->unk08;
+    dest->WindPoint_x = aPoint->x;
+    dest->WindPoint_y = aPoint->y;
+    dest->WindPoint_z = aPoint->z;
 }
 
 // @f4 0x140c7dbe0  game/magic/ReferenceEffectControllers.cpp:564
@@ -1763,11 +1763,11 @@ namespace ns_ActiveEffectReferenceEffectController_GetWindPoint {
 struct ActiveEffectReferenceEffectController {
     uint64_t unk00;
     uint64_t pEffect;
-    uint8_t unk10;
+    unsigned char WindPoint[0xc];
 };
 
 void* ActiveEffectReferenceEffectController_GetWindPoint(ActiveEffectReferenceEffectController* self) {
-    return &self->unk10;
+    return self->WindPoint;
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_GetWindPoint
 
@@ -1826,11 +1826,11 @@ public:
 class ActiveEffect
 {
 public:
-    MagicTarget* GetTarget() const { return target; }
+    MagicTarget* GetTarget() const { return pTarget; }
 
 private:
     char pad[0x58];
-    MagicTarget* target;
+    MagicTarget* pTarget;
 };
 
 class ActiveEffectReferenceEffectController
@@ -1839,15 +1839,15 @@ public:
     virtual bool GetAllowNo3D() const;
 
 private:
-    ActiveEffect* effect;
+    ActiveEffect* pEffect;
 };
 
 // src: PC_PDB_2019 0x140c7dbf0
 bool ActiveEffectReferenceEffectController::GetAllowNo3D() const
 {
-    if (effect && effect->GetTarget())
+    if (pEffect && pEffect->GetTarget())
     {
-        TESObjectREFR* target = effect->GetTarget()->GetTargetStatsObject();
+        TESObjectREFR* target = pEffect->GetTarget()->GetTargetStatsObject();
         if (!target)
             return false;
         if (target->Get3D())
@@ -1879,21 +1879,21 @@ void ActiveEffectReferenceEffectController::LoadGame(BGSLoadGameBuffer* apLoadGa
 
 // @f4 0x140c7dcd0  game/magic/ReferenceEffectControllers.cpp:633
 namespace ns_WeaponEnchantmentController_ctor {
-struct Inner
+struct BGSReferenceEffect
 {
     char pad00[0x20];
-    void* field20;          // 0x20
-    void* field28;          // 0x28
+    void* tData_pArtObject;          // 0x20
+    void* tData_pEffectShader;          // 0x28
 };
 
-struct Object
+struct EffectSetting
 {
     char pad00[0xb0];
-    void* fieldB0;          // 0xb0
+    void* data_pEnchantEffect;          // 0xb0
     char padb8[0x130 - 0xb8];
-    void* field130;         // 0x130
+    void* data_pEnchantEffectArt;         // 0x130
     char pad138[8];
-    Inner* inner; // 0x140
+    BGSReferenceEffect* data_pEnchantVisuals; // 0x140
 };
 
 class Actor
@@ -2044,7 +2044,7 @@ public:
     virtual bool Is3rdPersonVisible();    // 0x470
 };
 
-Object* MagicItem_GetAVEffect(void* handle) throw();
+EffectSetting* MagicItem_GetAVEffect(void* handle) throw();
 
 extern Actor* TESObjectREFR_pPlayerRefr;
 
@@ -2054,22 +2054,22 @@ public:
     WeaponEnchantmentController(void* owner, Actor* actor, void* handle);
     virtual ~WeaponEnchantmentController();
 
-    void* owner;            // 0x08
-    Actor* actor; // 0x10
-    void* value18;          // 0x18
-    void* value20;          // 0x20
-    void* value28;          // 0x28
-    void* value30;          // 0x30
-    bool flag38;            // 0x38
+    void* pCaster;            // 0x08
+    Actor* pTarget; // 0x10
+    void* pShader;          // 0x18
+    void* pArt;          // 0x20
+    void* pAttachRoot;          // 0x28
+    void* pLastWeapon;          // 0x30
+    bool bFirstPerson;            // 0x38
 };
 
 WeaponEnchantmentController::WeaponEnchantmentController(void* apCaster, Actor* apTarget, void* arSpell)
-    : owner(apCaster), actor(apTarget), value28(0), value30(0)
+    : pCaster(apCaster), pTarget(apTarget), pAttachRoot(0), pLastWeapon(0)
 {
-    Object* object = MagicItem_GetAVEffect(arSpell);
-    value18 = object ? (object->inner ? object->inner->field28 : object->fieldB0) : 0;
-    value20 = object ? (object->inner ? object->inner->field20 : object->field130) : 0;
-    flag38 = apTarget && apTarget == TESObjectREFR_pPlayerRefr && apTarget->Is3rdPersonVisible();
+    EffectSetting* object = MagicItem_GetAVEffect(arSpell);
+    pShader = object ? (object->data_pEnchantVisuals ? object->data_pEnchantVisuals->tData_pEffectShader : object->data_pEnchantEffect) : 0;
+    pArt = object ? (object->data_pEnchantVisuals ? object->data_pEnchantVisuals->tData_pArtObject : object->data_pEnchantEffectArt) : 0;
+    bFirstPerson = apTarget && apTarget == TESObjectREFR_pPlayerRefr && apTarget->Is3rdPersonVisible();
 }
 }   // namespace ns_WeaponEnchantmentController_ctor
 
@@ -2138,23 +2138,23 @@ namespace ns_WeaponEnchantmentController_GetAttachRoot {
 namespace MagicSystem { enum CastingSource { kCastingSource_Default = 0 }; }
 
 
-class RefObj {
+class TBO_InstanceData {
 public:
     void** vptr;
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 template <class T> class BGSObjectInstanceT {
 public:
-    T*       ptr;      // +0x00
-    RefObj*  refObj;   // +0x08
+    T*       pObject;      // +0x00
+    TBO_InstanceData*  spInstanceData;   // +0x08
     ~BGSObjectInstanceT()
     {
-        RefObj* r = refObj;
-        if (r && _InterlockedDecrement(&r->refCount) == 0)
-            ((void (*)(RefObj*, unsigned int))r->vptr[0])(r, 1);
+        TBO_InstanceData* r = spInstanceData;
+        if (r && _InterlockedDecrement(&r->uiRefCount) == 0)
+            ((void (*)(TBO_InstanceData*, unsigned int))r->vptr[0])(r, 1);
     }
-    operator T*() const { return ptr; }
+    operator T*() const { return pObject; }
 };
 
 
@@ -2631,7 +2631,7 @@ namespace ns_ReferenceEffectControllers_lambda_6c8ebaaf_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -2643,11 +2643,11 @@ bool ReferenceEffectControllers_lambda_6c8ebaaf_operator_call(void* context, Ent
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -2783,43 +2783,43 @@ void* ScalarDeletingDestructor(WeaponEnchantmentController* object, unsigned int
 
 // @f4 0x140c7e8f0  bscore/BSSimpleList.inl:125
 namespace ns_BSSimpleList_ReferenceEffect_Remove {
-struct ListNode {
-    void* item;
-    ListNode* next;
+struct BSSimpleList_ReferenceEffect_ptr {
+    void* m_item;
+    BSSimpleList_ReferenceEffect_ptr* m_pkNext;
 };
 
-void BSSimpleList_ReferenceEffect_dtor(ListNode* node);
+void BSSimpleList_ReferenceEffect_dtor(BSSimpleList_ReferenceEffect_ptr* node);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-typedef void (*NodeCallback)(ListNode* node, void* context);
+typedef void (*NodeCallback)(BSSimpleList_ReferenceEffect_ptr* node, void* context);
 
 // Removes the first node holding the given item from a singly linked list whose head node is embedded.
-void BSSimpleList_ReferenceEffect_Remove(ListNode* list, void** itemPointer, NodeCallback apDeallocateFn, void* apArg)
+void BSSimpleList_ReferenceEffect_Remove(BSSimpleList_ReferenceEffect_ptr* list, void** itemPointer, NodeCallback apDeallocateFn, void* apArg)
 {
     void* item = *itemPointer;
     if (item == 0)
         return;
-    ListNode* second = list->next;
-    if (second == 0 && list->item == 0)
+    BSSimpleList_ReferenceEffect_ptr* second = list->m_pkNext;
+    if (second == 0 && list->m_item == 0)
         return;
-    ListNode* previous = list;
-    ListNode* pkFirst = list;
+    BSSimpleList_ReferenceEffect_ptr* previous = list;
+    BSSimpleList_ReferenceEffect_ptr* pkFirst = list;
     do {
-        if (pkFirst->item == item)
+        if (pkFirst->m_item == item)
             break;
         previous = pkFirst;
-        pkFirst = pkFirst->next;
+        pkFirst = pkFirst->m_pkNext;
     } while (pkFirst);
     if (pkFirst == 0)
         return;
     if (pkFirst == list) {
         if (second) {
-            list->next = second->next;
-            list->item = second->item;
-            second->next = 0;
+            list->m_pkNext = second->m_pkNext;
+            list->m_item = second->m_item;
+            second->m_pkNext = 0;
             if (apDeallocateFn) {
                 apDeallocateFn(second, apArg);
                 return;
@@ -2829,10 +2829,10 @@ void BSSimpleList_ReferenceEffect_Remove(ListNode* list, void** itemPointer, Nod
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, second, false);
         } else {
-            list->item = 0;
+            list->m_item = 0;
         }    } else {
-        previous->next = pkFirst->next;
-        pkFirst->next = 0;
+        previous->m_pkNext = pkFirst->m_pkNext;
+        pkFirst->m_pkNext = 0;
         if (apDeallocateFn) {
             apDeallocateFn(pkFirst, apArg);
             return;

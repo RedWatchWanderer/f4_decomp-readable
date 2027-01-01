@@ -10,7 +10,7 @@ class NiAVObject {
 public:
     virtual ~NiAVObject();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 };
 
 extern NiAVObject *BGSTerrainManager_spLODObjectRoot, *BGSTerrainManager_spLODLandRoot, *BGSTerrainManager_spLODRoot;
@@ -92,7 +92,7 @@ BGSTerrainManager::~BGSTerrainManager() {
     NiAVObject* old = BGSTerrainManager_spLODRoot;
     if (old) {
         BGSTerrainManager_spLODRoot = 0;
-        unsigned remaining = _InterlockedDecrement(&old->refCount);
+        unsigned remaining = _InterlockedDecrement(&old->m_uiRefCount);
         if (remaining == 0)
             old->DeleteThis();
     }

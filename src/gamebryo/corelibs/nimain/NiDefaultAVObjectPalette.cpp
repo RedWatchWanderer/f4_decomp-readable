@@ -142,35 +142,35 @@ public:
     virtual NiNode* IsNode();
 
     uint64_t unk08;
-    NameString* name;
+    NameString* m_kName;
 };
 
 class NiNode : public NiAVObject {
 public:
     struct ChildArray {
-        NiAVObject* GetAt(uint32_t index) const { return data[index]; }
-        uint16_t GetSize() const { return size; }
+        NiAVObject* GetAt(uint32_t index) const { return m_pBase[index]; }
+        uint16_t GetSize() const { return m_usSize; }
 
         void* vtable;
-        NiAVObject** data;
-        uint16_t capacity;
-        uint16_t size;
+        NiAVObject** m_pBase;
+        uint16_t m_usMaxSize;
+        uint16_t m_usSize;
     };
 
     uint8_t unk018[0x108];
-    ChildArray children;
+    ChildArray m_kChildren;
 };
 
 // Visits the names of the object and its whole subtree.
 void RecurseAndRemoveObjectsFromPalette(NiAVObject* apObj3D, NiDefaultAVObjectPalette* apPalette) {
     if (apObj3D && apPalette) {
-        if (BSFixedString_QString(reinterpret_cast<NameString*>(&apObj3D->name))) {
-            apPalette->VisitName(reinterpret_cast<NameString*>(&apObj3D->name), 0);
+        if (BSFixedString_QString(reinterpret_cast<NameString*>(&apObj3D->m_kName))) {
+            apPalette->VisitName(reinterpret_cast<NameString*>(&apObj3D->m_kName), 0);
         }
         NiNode* pnode = apObj3D->IsNode();
         if (pnode) {
-            for (uint32_t i = 0; i < pnode->children.GetSize(); ++i) {
-                RecurseAndRemoveObjectsFromPalette(pnode->children.GetAt(i), apPalette);
+            for (uint32_t i = 0; i < pnode->m_kChildren.GetSize(); ++i) {
+                RecurseAndRemoveObjectsFromPalette(pnode->m_kChildren.GetAt(i), apPalette);
             }
         }
     }
@@ -276,7 +276,7 @@ struct ScatterKernel
     void* pTerminator;
 };
 
-struct ScatterBase
+struct BSTDefaultScatterTable_BSFixedString_NiAVObject_ptr
 {
     ScatterKernel m_kernel;
     unsigned char m_heap[7];
@@ -327,7 +327,7 @@ private:
     }
 
     unsigned char m_hashTraits[8];
-    ScatterBase m_table;
+    BSTDefaultScatterTable_BSFixedString_NiAVObject_ptr m_table;
     NiAVObject* m_pkScene;
 };
 
@@ -431,56 +431,56 @@ class BSFixedString {
 public:
     BSFixedString(const char* string);
     ~BSFixedString();
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-    const char* data;
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
+    const char* pData;
 };
 
-struct ScatterTableEntry
+struct BSTScatterTableEntry_BSFixedString_NiAVObject_ptr
 {
-    BSFixedString key;
-    uint64_t value;
-    ScatterTableEntry* next;
+    BSFixedString Key;
+    uint64_t Value;
+    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pNext;
 };
 
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    ScatterTableEntry* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pTerminator;
 };
 
 // src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, hands the value out, unlinks and destroys the entry)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const BSFixedString* arKey, uint64_t** arFunctor)
+bool ScatterTable_Remove(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* apTable, uint32_t auiHashValue, const BSFixedString* arKey, uint64_t** arFunctor)
 {
     bool bresult = false;
     if (apTable) {
-        ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry* previous = 0;
+        BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* entry = &apTable[auiHashValue & (table->uiSize - 1)];
+        if (entry->pNext) {
+            BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* previous = 0;
             do {
-                if (entry->key == *arKey) {
+                if (entry->Key == *arKey) {
                     bresult = true;
-                    **arFunctor = entry->value;
-                    ScatterTableEntry* next = entry->next;
-                    if (next == table->sentinel) {
+                    **arFunctor = entry->Value;
+                    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* next = entry->pNext;
+                    if (next == table->pTerminator) {
                         if (previous)
-                            previous->next = table->sentinel;
-                        entry->next = 0;
-                        entry->key.~BSFixedString();
+                            previous->pNext = table->pTerminator;
+                        entry->pNext = 0;
+                        entry->Key.~BSFixedString();
                     } else {
-                        entry->next = 0;
-                        entry->key.~BSFixedString();
+                        entry->pNext = 0;
+                        entry->Key.~BSFixedString();
                         memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
+                        next->pNext = 0;
                     }
-                    ++table->free;
+                    ++table->uiFree;
                 } else {
                     previous = entry;
-                    entry = entry->next;
+                    entry = entry->pNext;
                 }
-            } while (!bresult && entry != table->sentinel);
+            } while (!bresult && entry != table->pTerminator);
         }
     }
     return bresult;
@@ -489,38 +489,38 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 
 // @f4 0x141bc0a60  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_NiDefaultAVObjectPalette {
-struct Node {
-    uint64_t key;
-    uint64_t val;
-    Node* next;
+struct BSTScatterTableEntry_BSFixedString_NiAVObject_ptr {
+    uint64_t Key;
+    uint64_t Value;
+    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pNext;
 };
 
-struct Map {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t unk08;
-    Node* end;
+    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pTerminator;
 
-    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_NiDefaultAVObjectPalette(Node* buckets, uint32_t hash, const BSFixedString* key, uint64_t* outVal);
+    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_NiDefaultAVObjectPalette(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* buckets, uint32_t hash, const BSFixedString* key, uint64_t* outVal);
 };
 
-bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_NiDefaultAVObjectPalette(Node* apTable, uint32_t auiHashValue, const BSFixedString* aKey, uint64_t* aValue) {
-    Node* found = 0;
+bool BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_NiDefaultAVObjectPalette(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* apTable, uint32_t auiHashValue, const BSFixedString* aKey, uint64_t* aValue) {
+    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* found = 0;
     if (apTable) {
-        Node* nd = &apTable[(capacity - 1) & auiHashValue];
-        if (nd && nd->next) {
+        BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* nd = &apTable[(uiSize - 1) & auiHashValue];
+        if (nd && nd->pNext) {
             do {
-                if (nd->key == reinterpret_cast<uint64_t>(aKey->pData)) {
+                if (nd->Key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = nd;
                     break;
                 }
-                nd = nd->next;
-            } while (nd && nd != end);
+                nd = nd->pNext;
+            } while (nd && nd != pTerminator);
         }
     }
     bool ok = (found != 0);
     if (ok) {
-        *aValue = found->val;
+        *aValue = found->Value;
     }
     return ok;
 }
@@ -528,11 +528,11 @@ bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVOb
 
 // @f4 0x141bc0ad0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSFixedString_NiAVObject {
-struct TableEntry
+struct BSTScatterTableEntry_BSFixedString_NiAVObject_ptr
 {
     void* key;
-    void* value;
-    TableEntry* next;
+    void* Value;
+    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pNext;
 };
 
 struct ScatterTable
@@ -541,18 +541,18 @@ struct ScatterTable
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t freeHint;
-    TableEntry* chainEnd;
+    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* chainEnd;
     void* allocator;
-    TableEntry* entries;
+    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* entries;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSFixedString_dtor(TableEntry* entry);
+void BSFixedString_dtor(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* entry);
 
-inline void FreeEntries(TableEntry* entries)
+inline void FreeEntries(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* entries)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -561,7 +561,7 @@ inline void FreeEntries(TableEntry* entries)
 
 void BSTScatterTableBase_KillTable_BSFixedString_NiAVObject(ScatterTable* table, void (*aFunctor)(void** key, void** value), bool abFreeMemory)
 {
-    TableEntry* pentry = table->entries;
+    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pentry = table->entries;
     if (pentry)
     {
         uint32_t uisize = table->capacity;
@@ -570,10 +570,10 @@ void BSTScatterTableBase_KillTable_BSFixedString_NiAVObject(ScatterTable* table,
             do
             {
                 --uisize;
-                if (pentry->next)
+                if (pentry->pNext)
                 {
-                    aFunctor(&pentry->key, &pentry->value);
-                    pentry->next = 0;
+                    aFunctor(&pentry->key, &pentry->Value);
+                    pentry->pNext = 0;
                     BSFixedString_dtor(pentry);
                 }
                 ++pentry;
@@ -604,14 +604,14 @@ struct Slot {
     void* field_10;
 };
 
-struct Container {
+struct BSTScatterTableBase {
     uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
-    void* field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
     void* field_18;
-    Slot* data;
+    Slot* pTable;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -621,11 +621,11 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
-void BSTScatterTableBase_KillTable_BSFixedString_char(Container* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
+void BSTScatterTableBase_KillTable_BSFixedString_char(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
 {
-    Slot* slot = container->data;
+    Slot* slot = container->pTable;
     if (slot) {
-        uint32_t uisize = container->count;
+        uint32_t uisize = container->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
@@ -638,18 +638,18 @@ void BSTScatterTableBase_KillTable_BSFixedString_char(Container* container, void
             } while (uisize != 0);
         }
         if (abFreeMemory) {
-            void* memory = container->data;
+            void* memory = container->pTable;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-            container->count = 0;
-            container->data = 0;
+            container->uiSize = 0;
+            container->pTable = 0;
         }
     } else {
-        container->count = 0;
+        container->uiSize = 0;
     }
-    container->field_08 = container->count;
-    container->field_0c = container->count;
+    container->uiFree = container->uiSize;
+    container->uiLastFree = container->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSFixedString_char
 
@@ -661,19 +661,19 @@ class BSFixedString
 public:
 	BSFixedString(const BSFixedString& a_other) throw();
 
-	const char* m_data;
+	const char* pData;
 };
 
 // One slot of a scatter table keyed by an engine string: key, value, next in chain (the sentinel ends a chain,
 // null marks a free slot).
-struct ScatterEntry
+struct BSTScatterTableEntry_BSFixedString_NiAVObject_ptr
 {
-	BSFixedString m_key;           // 00
-	void* m_value;                 // 08
-	ScatterEntry* m_next;     // 10
+	BSFixedString Key;           // 00
+	void* Value;                 // 08
+	BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pNext;     // 10
 
-	ScatterEntry(const BSFixedString& a_key, void* const& a_value, ScatterEntry* a_next) :
-		m_key(a_key), m_value(a_value), m_next(a_next)
+	BSTScatterTableEntry_BSFixedString_NiAVObject_ptr(const BSFixedString& a_key, void* const& a_value, BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* a_next) :
+		Key(a_key), Value(a_value), pNext(a_next)
 	{
 	}
 };
@@ -682,7 +682,7 @@ struct ScatterEntry
 void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
 
 // Builds an entry in place (null-tested) from its next link, key and value.
-void BSTScatterTableKernel_ConstructEntry_BSFixedString_NiAVObject(ScatterEntry* a_entry, ScatterEntry* a_next, const BSFixedString& a_key, void* const& a_value);
+void BSTScatterTableKernel_ConstructEntry_BSFixedString_NiAVObject(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* a_entry, BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* a_next, const BSFixedString& a_key, void* const& a_value);
 
 struct ScatterTable
 {
@@ -690,56 +690,56 @@ struct ScatterTable
 	uint32_t m_size;               // 04
 	uint32_t m_free;               // 08
 	uint32_t m_lastFree;           // 0C
-	ScatterEntry* m_eolPtr;   // 10
+	BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* m_eolPtr;   // 10
 
-	ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSFixedString_NiAVObject(ScatterEntry* a_entries);
+	BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* BSTScatterTableKernel_GetNewEntry_BSFixedString_NiAVObject(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* a_entries);
 
 	// The entry holding the key in the chain that starts at a_start, or null.
-	ScatterEntry* Find(ScatterEntry* a_start, const BSFixedString& a_key) const
+	BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* Find(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* a_start, const BSFixedString& a_key) const
 	{
-		ScatterEntry* iter = a_start;
+		BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* iter = a_start;
 		do {
-			if (iter->m_key.m_data == a_key.m_data) {
+			if (iter->Key.pData == a_key.pData) {
 				return iter;
 			}
-			iter = iter->m_next;
+			iter = iter->pNext;
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_NoOpPreviousValueFunctor(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_NoOpPreviousValueFunctor(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
 	if (a_entries) {
-		ScatterEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
-		if (!entry->m_next) {
-			new (entry) ScatterEntry(aKey, aValue, m_eolPtr);
+		BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* entry = &a_entries[auiHashValue & (m_size - 1)];
+		if (!entry->pNext) {
+			new (entry) BSTScatterTableEntry_BSFixedString_NiAVObject_ptr(aKey, aValue, m_eolPtr);
 			--m_free;
 			inserted = true;
 		} else {
-			ScatterEntry* found = Find(entry, aKey);
+			BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* found = Find(entry, aKey);
 			if (found) {
-				found->m_value = aValue;
+				found->Value = aValue;
 				inserted = true;
 			} else {
-				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedString_NiAVObject(a_entries);
+				BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedString_NiAVObject(a_entries);
 				if (freeEntry) {
 					unsigned int hash;
-					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
-					ScatterEntry* home = &a_entries[hash & (m_size - 1)];
+					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->Key.pData, 0);
+					BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_BSFixedString_NiAVObject(freeEntry, entry->m_next, aKey, aValue);
-						entry->m_next = freeEntry;
+						BSTScatterTableKernel_ConstructEntry_BSFixedString_NiAVObject(freeEntry, entry->pNext, aKey, aValue);
+						entry->pNext = freeEntry;
 					} else {
-						ScatterEntry* prev = home;
-						while (prev->m_next != entry) {
-							prev = prev->m_next;
+						BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* prev = home;
+						while (prev->pNext != entry) {
+							prev = prev->pNext;
 						}
-						memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-						prev->m_next = freeEntry;
+						memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr), entry, sizeof(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr));
+						prev->pNext = freeEntry;
 						BSTScatterTableKernel_ConstructEntry_BSFixedString_NiAVObject(entry, m_eolPtr, aKey, aValue);
 					}
 					inserted = true;
@@ -759,19 +759,19 @@ class BSFixedString
 public:
 	BSFixedString(const BSFixedString& a_other) throw();
 
-	const char* m_data;
+	const char* pData;
 };
 
 // One slot of a scatter table keyed by an engine string: key, value, next in chain (the sentinel ends a chain,
 // null marks a free slot).
-struct ScatterEntry
+struct BSTScatterTableEntry_BSFixedString_char_ptr
 {
-	BSFixedString m_key;           // 00
-	void* m_value;                 // 08
-	ScatterEntry* m_next;     // 10
+	BSFixedString Key;           // 00
+	void* Value;                 // 08
+	BSTScatterTableEntry_BSFixedString_char_ptr* pNext;     // 10
 
-	ScatterEntry(const BSFixedString& a_key, void* const& a_value, ScatterEntry* a_next) :
-		m_key(a_key), m_value(a_value), m_next(a_next)
+	BSTScatterTableEntry_BSFixedString_char_ptr(const BSFixedString& a_key, void* const& a_value, BSTScatterTableEntry_BSFixedString_char_ptr* a_next) :
+		Key(a_key), Value(a_value), pNext(a_next)
 	{
 	}
 };
@@ -780,7 +780,7 @@ struct ScatterEntry
 void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
 
 // Builds an entry in place (null-tested) from its next link, key and value.
-void BSTScatterTableKernel_ConstructEntry_BSFixedString_char(ScatterEntry* a_entry, ScatterEntry* a_next, const BSFixedString& a_key, void* const& a_value);
+void BSTScatterTableKernel_ConstructEntry_BSFixedString_char(BSTScatterTableEntry_BSFixedString_char_ptr* a_entry, BSTScatterTableEntry_BSFixedString_char_ptr* a_next, const BSFixedString& a_key, void* const& a_value);
 
 struct ScatterTable
 {
@@ -788,56 +788,56 @@ struct ScatterTable
 	uint32_t m_size;               // 04
 	uint32_t m_free;               // 08
 	uint32_t m_lastFree;           // 0C
-	ScatterEntry* m_eolPtr;   // 10
+	BSTScatterTableEntry_BSFixedString_char_ptr* m_eolPtr;   // 10
 
-	ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSFixedString_char(ScatterEntry* a_entries);
+	BSTScatterTableEntry_BSFixedString_char_ptr* BSTScatterTableKernel_GetNewEntry_BSFixedString_char(BSTScatterTableEntry_BSFixedString_char_ptr* a_entries);
 
 	// The entry holding the key in the chain that starts at a_start, or null.
-	ScatterEntry* Find(ScatterEntry* a_start, const BSFixedString& a_key) const
+	BSTScatterTableEntry_BSFixedString_char_ptr* Find(BSTScatterTableEntry_BSFixedString_char_ptr* a_start, const BSFixedString& a_key) const
 	{
-		ScatterEntry* iter = a_start;
+		BSTScatterTableEntry_BSFixedString_char_ptr* iter = a_start;
 		do {
-			if (iter->m_key.m_data == a_key.m_data) {
+			if (iter->Key.pData == a_key.pData) {
 				return iter;
 			}
-			iter = iter->m_next;
+			iter = iter->pNext;
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_BSFixedString_char_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSFixedString_char_NoOpPreviousValueFunctor(BSTScatterTableEntry_BSFixedString_char_ptr* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_char_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_char_NoOpPreviousValueFunctor(BSTScatterTableEntry_BSFixedString_char_ptr* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
 	if (a_entries) {
-		ScatterEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
-		if (!entry->m_next) {
-			new (entry) ScatterEntry(aKey, aValue, m_eolPtr);
+		BSTScatterTableEntry_BSFixedString_char_ptr* entry = &a_entries[auiHashValue & (m_size - 1)];
+		if (!entry->pNext) {
+			new (entry) BSTScatterTableEntry_BSFixedString_char_ptr(aKey, aValue, m_eolPtr);
 			--m_free;
 			inserted = true;
 		} else {
-			ScatterEntry* found = Find(entry, aKey);
+			BSTScatterTableEntry_BSFixedString_char_ptr* found = Find(entry, aKey);
 			if (found) {
-				found->m_value = aValue;
+				found->Value = aValue;
 				inserted = true;
 			} else {
-				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedString_char(a_entries);
+				BSTScatterTableEntry_BSFixedString_char_ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedString_char(a_entries);
 				if (freeEntry) {
 					unsigned int hash;
-					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
-					ScatterEntry* home = &a_entries[hash & (m_size - 1)];
+					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->Key.pData, 0);
+					BSTScatterTableEntry_BSFixedString_char_ptr* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_BSFixedString_char(freeEntry, entry->m_next, aKey, aValue);
-						entry->m_next = freeEntry;
+						BSTScatterTableKernel_ConstructEntry_BSFixedString_char(freeEntry, entry->pNext, aKey, aValue);
+						entry->pNext = freeEntry;
 					} else {
-						ScatterEntry* prev = home;
-						while (prev->m_next != entry) {
-							prev = prev->m_next;
+						BSTScatterTableEntry_BSFixedString_char_ptr* prev = home;
+						while (prev->pNext != entry) {
+							prev = prev->pNext;
 						}
-						memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-						prev->m_next = freeEntry;
+						memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSFixedString_char_ptr), entry, sizeof(BSTScatterTableEntry_BSFixedString_char_ptr));
+						prev->pNext = freeEntry;
 						BSTScatterTableKernel_ConstructEntry_BSFixedString_char(entry, m_eolPtr, aKey, aValue);
 					}
 					inserted = true;
@@ -939,24 +939,24 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* manager, void* state);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
-struct Entry {
-    uint64_t field_00;
-    uint64_t field_08;
-    void* field_10;
+struct BSTScatterTableEntry_BSFixedString_NiAVObject_ptr {
+    uint64_t Key;
+    uint64_t Value;
+    void* pNext;
 };
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t field_00;
-    uint32_t count;
-    uint32_t capacity;
-    uint32_t mask;
-    void* field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
     uint64_t field_18;
-    Entry* entries;
+    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pTable;
 };
 
 // Constructs a table with a power-of-two capacity and an entry array.
-Table* BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(Table* table, uint32_t auiSize)
+BSTScatterTableBase* BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, uint32_t auiSize)
 {
     uint32_t capacity;
     if (auiSize != 0) {
@@ -970,25 +970,25 @@ Table* BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(Table* t
     } else {
         capacity = 0;
     }
-    table->count = capacity;
-    table->capacity = capacity;
-    table->mask = capacity;
-    table->field_10 = &BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject;
-    Entry* entries;
+    table->uiSize = capacity;
+    table->uiFree = capacity;
+    table->uiLastFree = capacity;
+    table->pTerminator = &BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject;
+    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* entries;
     if (auiSize != 0) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        entries = static_cast<Entry*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, capacity * sizeof(Entry), 0, false));
+        entries = static_cast<BSTScatterTableEntry_BSFixedString_NiAVObject_ptr*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, capacity * sizeof(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr), 0, false));
     } else {
         entries = 0;
     }
-    table->entries = entries;
+    table->pTable = entries;
     if (auiSize != 0 && entries != 0) {
-        uint32_t remaining = table->count;
+        uint32_t remaining = table->uiSize;
         if (remaining != 0) {
-            Entry* entry = entries;
+            BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* entry = entries;
             do {
-                entry->field_10 = 0;
+                entry->pNext = 0;
                 --remaining;
                 ++entry;
             } while (remaining != 0);
@@ -1000,11 +1000,11 @@ Table* BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(Table* t
 
 // @f4 0x141bc1250  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_char_ctor {
-struct BSTScatterTableDefaultKVStorage_BSFixedString { char pad00[0x8]; const char* Value; };   // the members used here
+struct BSTScatterTableDefaultKVStorage_BSFixedString_char_ptr { char pad00[0x8]; const char* Value; };   // the members used here
 
 void BSFixedString_ctor_2(void*, void*, void*);
 
-void* BSTScatterTableDefaultKVStorage_BSFixedString_char_ctor(BSTScatterTableDefaultKVStorage_BSFixedString* apArg1, void* aKey, void* aValue)
+void* BSTScatterTableDefaultKVStorage_BSFixedString_char_ctor(BSTScatterTableDefaultKVStorage_BSFixedString_char_ptr* apArg1, void* aKey, void* aValue)
 {
     BSFixedString_ctor_2(apArg1, aKey, aValue);
     apArg1->Value = reinterpret_cast<const char*>(*(void**)(aValue));
@@ -1018,18 +1018,18 @@ extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
 }
 
-struct PairItem {
+struct BSTScatterTableEntry_BSFixedString_char_ptr {
     const char* name;
-    uint64_t val;
-    uint64_t unk10;
+    uint64_t Value;
+    uint64_t pNext;
 
-    PairItem* BSTScatterTableEntry_ctor_BSFixedString_char(uint64_t a, const void* s, const uint64_t& v);
+    BSTScatterTableEntry_BSFixedString_char_ptr* BSTScatterTableEntry_ctor_BSFixedString_char(uint64_t a, const void* s, const uint64_t& v);
 };
 
-PairItem* PairItem::BSTScatterTableEntry_ctor_BSFixedString_char(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
+BSTScatterTableEntry_BSFixedString_char_ptr* BSTScatterTableEntry_BSFixedString_char_ptr::BSTScatterTableEntry_ctor_BSFixedString_char(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
     BSFixedString_ctor_2(&name, aKey);
-    val = aValue;
-    unk10 = apNext;
+    Value = aValue;
+    pNext = apNext;
     return this;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_BSFixedString_char
@@ -1098,14 +1098,14 @@ struct TableEntry
     TableEntry* next;
 };
 
-struct EntryTable
+struct BSTScatterTableBase
 {
     uint32_t unknown000;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint8_t unknown010[0x10];
-    TableEntry* entries;
+    TableEntry* pTable;
 };
 
 struct MemoryPool;
@@ -1126,12 +1126,12 @@ inline void FreeMemory(void* memory)
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
-void BSTScatterTableBase_dtor_BSFixedString_NiAVObject(EntryTable* table)
+void BSTScatterTableBase_dtor_BSFixedString_NiAVObject(BSTScatterTableBase* table)
 {
-    TableEntry* entry = table->entries;
+    TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->capacity;
+        uint32_t remaining = table->uiSize;
         while (remaining-- > 0)
         {
             if (entry->next != NULL)
@@ -1143,17 +1143,17 @@ void BSTScatterTableBase_dtor_BSFixedString_NiAVObject(EntryTable* table)
             ++entry;
         }
 
-        FreeMemory(table->entries);
-        table->capacity = 0;
-        table->freeCount = 0;
-        table->entries = NULL;
-        table->lastFree = 0;
+        FreeMemory(table->pTable);
+        table->uiSize = 0;
+        table->uiFree = 0;
+        table->pTable = NULL;
+        table->uiLastFree = 0;
     }
     else
     {
-        table->capacity = 0;
-        table->freeCount = 0;
-        table->lastFree = 0;
+        table->uiSize = 0;
+        table->uiFree = 0;
+        table->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSFixedString_NiAVObject
@@ -1167,14 +1167,14 @@ struct TableEntry
     TableEntry* next;
 };
 
-struct EntryTable
+struct BSTScatterTableBase
 {
     uint32_t unknown000;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint8_t unknown010[0x10];
-    TableEntry* entries;
+    TableEntry* pTable;
 };
 
 struct MemoryPool;
@@ -1195,12 +1195,12 @@ inline void FreeMemory(void* memory)
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
-void BSTScatterTableBase_dtor_BSFixedString_char(EntryTable* table)
+void BSTScatterTableBase_dtor_BSFixedString_char(BSTScatterTableBase* table)
 {
-    TableEntry* entry = table->entries;
+    TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->capacity;
+        uint32_t remaining = table->uiSize;
         while (remaining-- > 0)
         {
             if (entry->next != NULL)
@@ -1212,17 +1212,17 @@ void BSTScatterTableBase_dtor_BSFixedString_char(EntryTable* table)
             ++entry;
         }
 
-        FreeMemory(table->entries);
-        table->capacity = 0;
-        table->freeCount = 0;
-        table->entries = NULL;
-        table->lastFree = 0;
+        FreeMemory(table->pTable);
+        table->uiSize = 0;
+        table->uiFree = 0;
+        table->pTable = NULL;
+        table->uiLastFree = 0;
     }
     else
     {
-        table->capacity = 0;
-        table->freeCount = 0;
-        table->lastFree = 0;
+        table->uiSize = 0;
+        table->uiFree = 0;
+        table->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSFixedString_char
@@ -1375,21 +1375,21 @@ namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_char {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 
-struct Target {
+struct BSTScatterTableEntry_BSFixedString_char_ptr {
     BSFixedString str;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Value;
+    uint64_t pNext;
 };
 
-extern "C" void BSTScatterTableKernel_ConstructEntry_BSFixedString_char(Target* apEntry, uint64_t apNext, const void* aKey, const uint64_t* aValue)
+extern "C" void BSTScatterTableKernel_ConstructEntry_BSFixedString_char(BSTScatterTableEntry_BSFixedString_char_ptr* apEntry, uint64_t apNext, const void* aKey, const uint64_t* aValue)
 {
     if (apEntry == nullptr) {
         return;
     }
     BSFixedString_ctor_2(&apEntry->str, aKey);
     uint64_t v = *aValue;
-    apEntry->unk10 = apNext;
-    apEntry->unk08 = v;
+    apEntry->pNext = apNext;
+    apEntry->Value = v;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_char
 
@@ -1436,37 +1436,37 @@ namespace ns_NiDefaultAVObjectPalette_GetAVObject {
 namespace BSStringPool { struct Entry; }
 namespace BSCRC32 { void GenerateCRC(uint32_t&, uint64_t, uint32_t); }
 
-struct PaletteEntry
+struct BSTScatterTableEntry_BSFixedString_NiAVObject_ptr
 {
-    BSFixedString key;
-    NiAVObject* value;
-    PaletteEntry* next;
+    BSFixedString Key;
+    NiAVObject* Value;
+    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pNext;
 };
 
-struct PaletteMap
+struct BSTHashMap_BSFixedString_NiAVObject_ptr_BSTDefaultScatterTable
 {
     uint64_t unk00;
     uint32_t unk08;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    PaletteEntry* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pTerminator;
     uint64_t unk20;
-    PaletteEntry* entries;
+    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pTable;
 
-    const PaletteEntry* GetAt(const PaletteEntry* table, uint32_t hash, const BSFixedString& key) const
+    const BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* GetAt(const BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* table, uint32_t hash, const BSFixedString& key) const
     {
-        const PaletteEntry* result = 0;
+        const BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* result = 0;
         if (table) {
-            const PaletteEntry* entry = &table[hash & (capacity - 1)];
-            if (entry && entry->next) {
+            const BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* entry = &table[hash & (uiSize - 1)];
+            if (entry && entry->pNext) {
                 do {
-                    if (entry->key.pData == key.pData) {
+                    if (entry->Key.pData == key.pData) {
                         result = entry;
                         break;
                     }
-                    entry = entry->next;
-                } while (entry && entry != sentinel);
+                    entry = entry->pNext;
+                } while (entry && entry != pTerminator);
             }
         }
         return result;
@@ -1477,7 +1477,7 @@ class NiDefaultAVObjectPalette : public NiAVObjectPalette
 {
 public:
     virtual NiAVObject* GetAVObject(const BSFixedString& arName);
-    PaletteMap m_kHash;
+    BSTHashMap_BSFixedString_NiAVObject_ptr_BSTDefaultScatterTable m_kHash;
     NiAVObject* m_pkScene;
 };
 
@@ -1488,9 +1488,9 @@ NiAVObject* NiDefaultAVObjectPalette::GetAVObject(const BSFixedString& arName)
     if (arName.QString()) {
         uint32_t hash;
         BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(arName.pData), 0);
-        const PaletteEntry* entry = m_kHash.GetAt(m_kHash.entries, hash, arName);
+        const BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* entry = m_kHash.GetAt(m_kHash.pTable, hash, arName);
         if (entry)
-            result = entry->value;
+            result = entry->Value;
     }
     return result;
 }
@@ -1500,23 +1500,23 @@ NiAVObject* NiDefaultAVObjectPalette::GetAVObject(const BSFixedString& arName)
 namespace ns_BSTHashMapBase_GetAt_NiAVObject_BSTScatterTableHeapAllocator {
 void BSFixedString_operator_assign(void* source, void* target);
 
-struct TargetData
+struct BSTScatterTableEntry_BSFixedString_NiAVObject_ptr
 {
     uint8_t unknown000[8];
-    void* unknown008;
+    void* Value;
 };
 
-struct HandleData
+struct BSTScatterTableBase_ConstIterator
 {
-    TargetData* target;
+    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pCurr;
 };
 
-void BSTHashMapBase_GetAt_NiAVObject_BSTScatterTableHeapAllocator(void* object, HandleData* aWhere, void* aKey, void** aValue)
+void BSTHashMapBase_GetAt_NiAVObject_BSTScatterTableHeapAllocator(void* object, BSTScatterTableBase_ConstIterator* aWhere, void* aKey, void** aValue)
 {
-    if (aWhere->target != NULL)
+    if (aWhere->pCurr != NULL)
     {
-        BSFixedString_operator_assign(aKey, aWhere->target);
-        *aValue = aWhere->target->unknown008;
+        BSFixedString_operator_assign(aKey, aWhere->pCurr);
+        *aValue = aWhere->pCurr->Value;
     }
 }
 }   // namespace ns_BSTHashMapBase_GetAt_NiAVObject_BSTScatterTableHeapAllocator
@@ -1525,42 +1525,42 @@ void BSTHashMapBase_GetAt_NiAVObject_BSTScatterTableHeapAllocator(void* object, 
 namespace ns_BSTHashMapBase_GetAt_char_BSTScatterTableHeapAllocator {
 void BSFixedString_operator_assign(void* source, void* target);
 
-struct TargetData
+struct BSTScatterTableEntry_BSFixedString_char_ptr
 {
     uint8_t unknown000[8];
-    void* unknown008;
+    void* Value;
 };
 
-struct HandleData
+struct BSTScatterTableBase_ConstIterator
 {
-    TargetData* target;
+    BSTScatterTableEntry_BSFixedString_char_ptr* pCurr;
 };
 
-void BSTHashMapBase_GetAt_char_BSTScatterTableHeapAllocator(void* object, HandleData* aWhere, void* aKey, void** aValue)
+void BSTHashMapBase_GetAt_char_BSTScatterTableHeapAllocator(void* object, BSTScatterTableBase_ConstIterator* aWhere, void* aKey, void** aValue)
 {
-    if (aWhere->target != NULL)
+    if (aWhere->pCurr != NULL)
     {
-        BSFixedString_operator_assign(aKey, aWhere->target);
-        *aValue = aWhere->target->unknown008;
+        BSFixedString_operator_assign(aKey, aWhere->pCurr);
+        *aValue = aWhere->pCurr->Value;
     }
 }
 }   // namespace ns_BSTHashMapBase_GetAt_char_BSTScatterTableHeapAllocator
 
 // @f4 0x141bc1e60  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_NiDefaultAVObjectPalette_2 {
-struct HashTable {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    TableEntry* sentinel;
+    TableEntry* pTerminator;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_NiDefaultAVObjectPalette_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_NiDefaultAVObjectPalette_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
+TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_NiDefaultAVObjectPalette_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
+        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
         if (entry && entry->next) {
             uint64_t k = aKey;
             do {
@@ -1569,7 +1569,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixed
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != sentinel);
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -1580,23 +1580,23 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixed
 namespace ns_BSTScatterTableBase_GetAtImpl_NiAVObject_ConstIterator {
 void BSFixedString_operator_assign(void* source, void* target);
 
-struct TargetData
+struct BSTScatterTableEntry_BSFixedString_NiAVObject_ptr
 {
     uint8_t unknown000[8];
-    void* unknown008;
+    void* Value;
 };
 
-struct HandleData
+struct BSTScatterTableBase_ConstIterator
 {
-    TargetData* target;
+    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pCurr;
 };
 
-void BSTScatterTableBase_GetAtImpl_NiAVObject_ConstIterator(void* object, HandleData* aWhere, void* aKey, void** aValue)
+void BSTScatterTableBase_GetAtImpl_NiAVObject_ConstIterator(void* object, BSTScatterTableBase_ConstIterator* aWhere, void* aKey, void** aValue)
 {
-    if (aWhere->target != NULL)
+    if (aWhere->pCurr != NULL)
     {
-        BSFixedString_operator_assign(aKey, aWhere->target);
-        *aValue = aWhere->target->unknown008;
+        BSFixedString_operator_assign(aKey, aWhere->pCurr);
+        *aValue = aWhere->pCurr->Value;
     }
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_NiAVObject_ConstIterator
@@ -1605,24 +1605,24 @@ void BSTScatterTableBase_GetAtImpl_NiAVObject_ConstIterator(void* object, Handle
 namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_NiAVObject {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-struct HashMap
+struct BSTScatterTableBase
 {
     uint32_t unk00;
-    uint32_t capacity;
-    uint32_t unk08;
-    uint32_t unk0C;
-    HashEntry* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    HashEntry* pTerminator;
     uint64_t unk18;
-    HashEntry* entries;
+    HashEntry* pTable;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BSFixedString_NiAVObject(HashMap* map, const BSFixedString* aKey, uint64_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_BSFixedString_NiAVObject(BSTScatterTableBase* map, const BSFixedString* aKey, uint64_t* aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
     HashEntry* found = nullptr;
-    if (map->entries) {
-        HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
+    if (map->pTable) {
+        HashEntry* entry = &map->pTable[hash & (map->uiSize - 1)];
         if (entry && entry->next) {
             do {
                 if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
@@ -1630,7 +1630,7 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_NiAVObject(HashMap* map, const 
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != map->sentinel);
+            } while (entry && entry != map->pTerminator);
         }
     }
     bool result = found != nullptr;
@@ -1645,23 +1645,23 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_NiAVObject(HashMap* map, const 
 namespace ns_BSTScatterTableBase_GetAtImpl_char_ConstIterator {
 void BSFixedString_operator_assign(void* source, void* target);
 
-struct TargetData
+struct BSTScatterTableEntry_BSFixedString_char_ptr
 {
     uint8_t unknown000[8];
-    void* unknown008;
+    void* Value;
 };
 
-struct HandleData
+struct BSTScatterTableBase_ConstIterator
 {
-    TargetData* target;
+    BSTScatterTableEntry_BSFixedString_char_ptr* pCurr;
 };
 
-void BSTScatterTableBase_GetAtImpl_char_ConstIterator(void* object, HandleData* aWhere, void* aKey, void** aValue)
+void BSTScatterTableBase_GetAtImpl_char_ConstIterator(void* object, BSTScatterTableBase_ConstIterator* aWhere, void* aKey, void** aValue)
 {
-    if (aWhere->target != NULL)
+    if (aWhere->pCurr != NULL)
     {
-        BSFixedString_operator_assign(aKey, aWhere->target);
-        *aValue = aWhere->target->unknown008;
+        BSFixedString_operator_assign(aKey, aWhere->pCurr);
+        *aValue = aWhere->pCurr->Value;
     }
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_char_ConstIterator
@@ -1669,36 +1669,36 @@ void BSTScatterTableBase_GetAtImpl_char_ConstIterator(void* object, HandleData* 
 // @f4 0x141bc1fe0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_NiAVObject {
 // BSTScatterTableEntry<BSFixedString, NiAVObject*>: one slot of the hash table.
-struct BSFixedStringNiAVObjectEntry {
-    void* key;
-    void* value;
-    BSFixedStringNiAVObjectEntry* next;
+struct BSTScatterTableEntry_BSFixedString_NiAVObject_ptr {
+    void* Key;
+    void* Value;
+    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pNext;
 };
 
 // BSTScatterTableKernel for keys BSFixedString and values NiAVObject*: the counts of a hash table.
-struct BSFixedStringNiAVObjectEntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringNiAVObjectEntry* GetNewEntry(BSFixedStringNiAVObjectEntry* entries);
+    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* GetNewEntry(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringNiAVObjectEntry* BSFixedStringNiAVObjectEntryKernel::GetNewEntry(BSFixedStringNiAVObjectEntry* apTable)
+BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* apTable)
 {
-    BSFixedStringNiAVObjectEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* presult = nullptr;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -1707,36 +1707,36 @@ BSFixedStringNiAVObjectEntry* BSFixedStringNiAVObjectEntryKernel::GetNewEntry(BS
 // @f4 0x141bc2040  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_char {
 // BSTScatterTableEntry<BSFixedString, char*>: one slot of the hash table.
-struct BSFixedStringCharEntry {
-    void* key;
-    void* value;
-    BSFixedStringCharEntry* next;
+struct BSTScatterTableEntry_BSFixedString_char_ptr {
+    void* Key;
+    void* Value;
+    BSTScatterTableEntry_BSFixedString_char_ptr* pNext;
 };
 
 // BSTScatterTableKernel for keys BSFixedString and values char*: the counts of a hash table.
-struct BSFixedStringCharEntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCharEntry* GetNewEntry(BSFixedStringCharEntry* entries);
+    BSTScatterTableEntry_BSFixedString_char_ptr* GetNewEntry(BSTScatterTableEntry_BSFixedString_char_ptr* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringCharEntry* BSFixedStringCharEntryKernel::GetNewEntry(BSFixedStringCharEntry* apTable)
+BSTScatterTableEntry_BSFixedString_char_ptr* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry_BSFixedString_char_ptr* apTable)
 {
-    BSFixedStringCharEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    BSTScatterTableEntry_BSFixedString_char_ptr* presult = nullptr;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -1859,21 +1859,21 @@ unsigned int BSTScatterTableKernel_HashToIndex_BSFixedString_char(BSTScatterTabl
 
 // @f4 0x141bc2190  bscore/BSTScatterTable.h:701
 namespace ns_BSTScatterTableKernel_InitializeTable_BSFixedString_NiAVObject {
-struct ArrayObject
+struct BSTScatterTableKernel
 {
     int32_t unk0;
-    int32_t count;
+    int32_t uiSize;
 };
 
-void BSTScatterTableKernel_InitializeTable_BSFixedString_NiAVObject(ArrayObject* obj, void** apTable)
+void BSTScatterTableKernel_InitializeTable_BSFixedString_NiAVObject(BSTScatterTableKernel* obj, void** apTable)
 {
     if (!apTable)
         return;
-    if (obj->count == 0)
+    if (obj->uiSize == 0)
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int uisize = obj->count;
+    int uisize = obj->uiSize;
     while (uisize--)
     {
         *p = nullptr;
@@ -1887,23 +1887,23 @@ namespace ns_BSTScatterTableKernel_InitializeTable_char {
 // BSTScatterTableKernel_InitializeTable_char: clears the pointer at +0x10 of each of the table's entries in the given block.
 // src: reasoned (name unknown)
 
-struct Entry {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    void*    value;  // 10
+struct BSTScatterTableEntry_BSFixedString_char_ptr {
+    uint64_t Key;  // 00
+    uint64_t Value;  // 08
+    void*    pNext;  // 10
 };
-struct Table {
+struct BSTScatterTableKernel {
     uint32_t unk00;  // 00
-    uint32_t count;  // 04
+    uint32_t uiSize;  // 04
 
-    void BSTScatterTableKernel_InitializeTable_char(Entry* a_entries);
+    void BSTScatterTableKernel_InitializeTable_char(BSTScatterTableEntry_BSFixedString_char_ptr* a_entries);
 };
 
-void Table::BSTScatterTableKernel_InitializeTable_char(Entry* apTable)
+void BSTScatterTableKernel::BSTScatterTableKernel_InitializeTable_char(BSTScatterTableEntry_BSFixedString_char_ptr* apTable)
 {
     if (apTable) {
-        for (uint32_t uisize = count; uisize; --uisize, ++apTable) {
-            apTable->value = 0;
+        for (uint32_t uisize = uiSize; uisize; --uisize, ++apTable) {
+            apTable->pNext = 0;
         }
     }
 }
@@ -1945,28 +1945,28 @@ void* BSTScatterTableEntry_QKey_BSFixedString_char(void* object)
 
 // @f4 0x141bc2210  bscore/bsthashmap.h:309
 namespace ns_BSTHashMapBase_QSize_BSFixedString_NiAVObject {
-struct Obj {
+struct BSTHashMapBase {
     char m_pad_0x0[0xc];
-    int m_a;
-    int m_b;
+    int uiSize;
+    int uiFree;
 };
-int BSTHashMapBase_QSize_BSFixedString_NiAVObject(Obj* self) { return self->m_a - self->m_b; }
+int BSTHashMapBase_QSize_BSFixedString_NiAVObject(BSTHashMapBase* self) { return self->uiSize - self->uiFree; }
 }   // namespace ns_BSTHashMapBase_QSize_BSFixedString_NiAVObject
 
 // @f4 0x141bc2220  bscore/BSTScatterTable.h:1243
 namespace ns_BSTScatterTableBase_QSizeImpl_BSFixedString_NiAVObject {
 // A container header: a count at 0x04 and a capacity at 0x08.
-struct ContainerHeader
+struct BSTScatterTableBase
 {
     int unk00;
-    int count;
-    int capacity;
+    int uiSize;
+    int uiFree;
 };
 
 // src: reasoned name (how many slots are still free).
-int BSTScatterTableBase_QSizeImpl_BSFixedString_NiAVObject(ContainerHeader* self)
+int BSTScatterTableBase_QSizeImpl_BSFixedString_NiAVObject(BSTScatterTableBase* self)
 {
-    return self->count - self->capacity;
+    return self->uiSize - self->uiFree;
 }
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_BSFixedString_NiAVObject
 
@@ -2005,46 +2005,46 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BS
 // @f4 0x141bc2250  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_char_QValue {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_BSFixedString_char_QValue(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_char_QValue
 
 // @f4 0x141bc2260  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BSFixedString_char {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_BSFixedString_char(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BSFixedString_char
 
 // @f4 0x141bc2270  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSFixedString_NiAVObject {
 
-struct ScatterEntry
+struct BSTScatterTableEntry_BSFixedString_NiAVObject_ptr
 {
-	void* key;
-	void* value;
-	ScatterEntry* next;
+	void* Key;
+	void* Value;
+	BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pNext;
 };
 
-struct ScatterTable
+struct BSTScatterTableBase
 {
 	uint32_t unk00;
-	uint32_t capacity;
-	uint32_t freeCount;
-	uint32_t freeOffset;
-	ScatterEntry* sentinel;
+	uint32_t uiSize;
+	uint32_t uiFree;
+	uint32_t uiLastFree;
+	BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pTerminator;
 	void* unk18;
-	ScatterEntry* entries;
+	BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pTable;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2054,43 +2054,43 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* entries, uint32_t hash, BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_BSFixedString_NiAVObject(ScatterTable* table)
+void BSTScatterTableBase_Rehash_BSFixedString_NiAVObject(BSTScatterTableBase* table)
 {
-	uint32_t oldCapacity = table->capacity;
-	ScatterEntry* poldTable = table->entries;
+	uint32_t oldCapacity = table->uiSize;
+	BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* poldTable = table->pTable;
 	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	ScatterEntry* entries = static_cast<ScatterEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(ScatterEntry), 0, false));
-	table->capacity = newCapacity;
-	table->freeCount = newCapacity;
-	table->entries = entries;
-	table->freeOffset = newCapacity;
+	BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* entries = static_cast<BSTScatterTableEntry_BSFixedString_NiAVObject_ptr*>(
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr), 0, false));
+	table->uiSize = newCapacity;
+	table->uiFree = newCapacity;
+	table->pTable = entries;
+	table->uiLastFree = newCapacity;
 	if (entries)
 	{
-		ScatterEntry* slot = entries;
+		BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* slot = entries;
 		for (uint32_t n = newCapacity; n != 0; --n)
 		{
-			slot->next = NULL;
+			slot->pNext = NULL;
 			++slot;
 		}
 	}
 	if (!poldTable)
 		return;
-	ScatterEntry* pentry = poldTable;
+	BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pentry = poldTable;
 	uint32_t uioldsize = oldCapacity;
 	while (uioldsize)
 	{
 		--uioldsize;
-		if (pentry->next)
+		if (pentry->pNext)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-			BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
+			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
+			BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_BSTScatterTableHeapAllocator(table, table->pTable, hash, pentry);
 		}
 		++pentry;
 	}
@@ -2103,22 +2103,22 @@ void BSTScatterTableBase_Rehash_BSFixedString_NiAVObject(ScatterTable* table)
 // @f4 0x141bc2380  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSFixedString_char {
 
-struct ScatterEntry
+struct BSTScatterTableEntry_BSFixedString_char_ptr
 {
-	void* key;
-	void* value;
-	ScatterEntry* next;
+	void* Key;
+	void* Value;
+	BSTScatterTableEntry_BSFixedString_char_ptr* pNext;
 };
 
-struct ScatterTable
+struct BSTScatterTableBase
 {
 	uint32_t unk00;
-	uint32_t capacity;
-	uint32_t freeCount;
-	uint32_t freeOffset;
-	ScatterEntry* sentinel;
+	uint32_t uiSize;
+	uint32_t uiFree;
+	uint32_t uiLastFree;
+	BSTScatterTableEntry_BSFixedString_char_ptr* pTerminator;
 	void* unk18;
-	ScatterEntry* entries;
+	BSTScatterTableEntry_BSFixedString_char_ptr* pTable;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2128,43 +2128,43 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BSFixedString_char_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSTScatterTableKernel_SetAt_BSFixedString_char_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, BSTScatterTableEntry_BSFixedString_char_ptr* entries, uint32_t hash, BSTScatterTableEntry_BSFixedString_char_ptr* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_BSFixedString_char(ScatterTable* table)
+void BSTScatterTableBase_Rehash_BSFixedString_char(BSTScatterTableBase* table)
 {
-	uint32_t oldCapacity = table->capacity;
-	ScatterEntry* poldTable = table->entries;
+	uint32_t oldCapacity = table->uiSize;
+	BSTScatterTableEntry_BSFixedString_char_ptr* poldTable = table->pTable;
 	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	ScatterEntry* entries = static_cast<ScatterEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(ScatterEntry), 0, false));
-	table->capacity = newCapacity;
-	table->freeCount = newCapacity;
-	table->entries = entries;
-	table->freeOffset = newCapacity;
+	BSTScatterTableEntry_BSFixedString_char_ptr* entries = static_cast<BSTScatterTableEntry_BSFixedString_char_ptr*>(
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry_BSFixedString_char_ptr), 0, false));
+	table->uiSize = newCapacity;
+	table->uiFree = newCapacity;
+	table->pTable = entries;
+	table->uiLastFree = newCapacity;
 	if (entries)
 	{
-		ScatterEntry* slot = entries;
+		BSTScatterTableEntry_BSFixedString_char_ptr* slot = entries;
 		for (uint32_t n = newCapacity; n != 0; --n)
 		{
-			slot->next = NULL;
+			slot->pNext = NULL;
 			++slot;
 		}
 	}
 	if (!poldTable)
 		return;
-	ScatterEntry* pentry = poldTable;
+	BSTScatterTableEntry_BSFixedString_char_ptr* pentry = poldTable;
 	uint32_t uioldsize = oldCapacity;
 	while (uioldsize)
 	{
 		--uioldsize;
-		if (pentry->next)
+		if (pentry->pNext)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-			BSTScatterTableKernel_SetAt_BSFixedString_char_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
+			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
+			BSTScatterTableKernel_SetAt_BSFixedString_char_BSTScatterTableHeapAllocator(table, table->pTable, hash, pentry);
 		}
 		++pentry;
 	}
@@ -2214,17 +2214,17 @@ namespace ns_BSTScatterTableKernel_RemoveAt_BSFixedString_NiAVObject {
 struct Arg;
 
 // An 8-byte value passed by copy.  src: reasoned name
-struct Value {
-    void* data;
+struct BSTScatterTableKernel_AlwaysMatchExtractValueFunctor {
+    void* pValueStore;
 };
 
-void BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_NiAVObject_AlwaysMatchExtractValueFunctor(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
+void BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_NiAVObject_AlwaysMatchExtractValueFunctor(Arg* a, Arg* b, Arg* c, Arg* d, BSTScatterTableKernel_AlwaysMatchExtractValueFunctor* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_BSFixedString_NiAVObject(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
-    Value functor;
-    functor.data = aValue;
+    BSTScatterTableKernel_AlwaysMatchExtractValueFunctor functor;
+    functor.pValueStore = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_NiAVObject_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BSFixedString_NiAVObject
@@ -2378,34 +2378,34 @@ void NiDefaultAVObjectPalette::SetAVObject(BSFixedString const& arName, NiAVObje
 
 // @f4 0x141bc26d0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_BSTScatterTableHeapAllocator {
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSFixedString_NiAVObject(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSFixedString_NiAVObject(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSFixedString_NiAVObject(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -2417,7 +2417,7 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_BSTScatterTableHeapAll
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -2428,34 +2428,34 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_BSTScatterTableHeapAll
 
 // @f4 0x141bc2820  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_char_BSTScatterTableHeapAllocator {
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSFixedString_char(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSFixedString_char(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSFixedString_char_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSFixedString_char_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSFixedString_char(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -2467,7 +2467,7 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_char_BSTScatterTableHeapAllocator
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -2480,9 +2480,9 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_char_BSTScatterTableHeapAllocator
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiAVObject_BSTScatterTableHeapAllocator {
 struct Entry
 {
-    const void* key;
-    void* value;
-    Entry* next;
+    const void* Key;
+    void* Value;
+    Entry* pNext;
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const void* key, uint32_t seed);
@@ -2573,27 +2573,27 @@ void BSTScatterTableKernel_SetTableCounters_char(ThreeInts* ptr, int auiSize)
 
 // @f4 0x141bc2ac0  bscore/BSTScatterTable.h:1617
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_char_SetValue {
-struct Object {
+struct BSTScatterTableDefaultKVStorage_BSFixedString_char_ptr {
     uint8_t pad0[0x8];
-    void* ptr;
+    void* Value;
 };
 
-void BSTScatterTableDefaultKVStorage_BSFixedString_char_SetValue(Object* obj, void** aValue)
+void BSTScatterTableDefaultKVStorage_BSFixedString_char_SetValue(BSTScatterTableDefaultKVStorage_BSFixedString_char_ptr* obj, void** aValue)
 {
-    obj->ptr = *aValue;
+    obj->Value = *aValue;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_char_SetValue
 
 // @f4 0x141bc2ad0  bscore/BSTScatterTable.h:79
 namespace ns_BSTScatterTableEntry_SetValue_char {
-struct Object {
+struct BSTScatterTableEntry_BSFixedString_char_ptr {
     uint8_t pad0[0x8];
-    void* ptr;
+    void* Value;
 };
 
-void BSTScatterTableEntry_SetValue_char(Object* obj, void** aValue)
+void BSTScatterTableEntry_SetValue_char(BSTScatterTableEntry_BSFixedString_char_ptr* obj, void** aValue)
 {
-    obj->ptr = *aValue;
+    obj->Value = *aValue;
 }
 }   // namespace ns_BSTScatterTableEntry_SetValue_char
 

@@ -17,7 +17,7 @@ struct hclBufferDefinition
 	void** pVtable;
 	unsigned int m_memSizeAndRefCount;
 	char pad0c[0x4];
-	Member10_Object k10;
+	Member10_Object m_name;
 	unsigned int m_type;
 	unsigned int m_subType;
 	unsigned __int64 u20;
@@ -32,7 +32,7 @@ hclBufferDefinition* hclBufferDefinition_ctor(hclBufferDefinition* apThis)
 {
 	apThis->m_memSizeAndRefCount = 0xffff0001;
 	apThis->pVtable = hclBufferDefinition_vftable;
-	hkStringPtr_ctor_char(&apThis->k10, "Unnamed");
+	hkStringPtr_ctor_char(&apThis->m_name, "Unnamed");
 	apThis->m_type = 0;
 	apThis->m_subType = 0xffffffff;
 	apThis->u20 = 0;
@@ -42,42 +42,42 @@ hclBufferDefinition* hclBufferDefinition_ctor(hclBufferDefinition* apThis)
 
 // @f4 0x141f804a0  Havok/cloth/cloth/buffer/hclBufferDefinition.cpp:68
 namespace ns_hclBufferDefinition_checkBufferValidity {
-struct Object;
-struct Object2;
-struct Object3;
+struct hclBuffer;
+struct hkBool;
+struct hclBufferDefinition;
 
-struct Object
+struct hclBuffer
 {
     uint8_t pad0[0x18];
-    unsigned int m18;
+    unsigned int m_positions_m_numElements;
     uint8_t pad1c[0x14];
-    unsigned int m30;
+    unsigned int m_triangles_m_numElements;
     uint8_t pad34[0xc];
-    unsigned int m40;
+    unsigned int m_normals_m_numElements;
     uint8_t pad44[0x14];
-    unsigned int m58;
+    unsigned int m_tangents_m_numElements;
     uint8_t pad5c[0x14];
-    unsigned int m70;
+    unsigned int m_biTangents_m_numElements;
 };
 
-struct Object2
+struct hkBool
 {
-    uint8_t m0;
+    uint8_t m_bool;
 };
 
-struct Object3
+struct hclBufferDefinition
 {
     uint8_t pad0[0x20];
-    unsigned int m20;
-    unsigned int m24;
+    unsigned int m_numVertices;
+    unsigned int m_numTriangles;
 };
 
-Object2* hclBufferDefinition_checkBufferValidity(Object3* apArg1, Object2* __restrict apArg2, Object* buffer)
+hkBool* hclBufferDefinition_checkBufferValidity(hclBufferDefinition* apArg1, hkBool* __restrict apArg2, hclBuffer* buffer)
 {
-    unsigned int value = buffer->m18;
-    unsigned int value2 = buffer->m70;
-    unsigned int value3 = buffer->m58;
-    unsigned int value4 = buffer->m40;
+    unsigned int value = buffer->m_positions_m_numElements;
+    unsigned int value2 = buffer->m_biTangents_m_numElements;
+    unsigned int value3 = buffer->m_tangents_m_numElements;
+    unsigned int value4 = buffer->m_normals_m_numElements;
     unsigned int value5 = value3 > value2 ? value3 : value2;
     if (value4 > value5)
     {
@@ -88,45 +88,45 @@ Object2* hclBufferDefinition_checkBufferValidity(Object3* apArg1, Object2* __res
         value5 = value;
     }
     unsigned int zero = 0;
-    apArg2->m0 = 1;
+    apArg2->m_bool = 1;
     if (value != 0)
     {
         if (value != value5)
         {
-            apArg2->m0 = (uint8_t)zero;
+            apArg2->m_bool = (uint8_t)zero;
         }
     }
     if (value4 != 0)
     {
         if (value4 != value5)
         {
-            apArg2->m0 = (uint8_t)zero;
+            apArg2->m_bool = (uint8_t)zero;
         }
     }
     if (value3 != 0)
     {
         if (value3 != value5)
         {
-            apArg2->m0 = (uint8_t)zero;
+            apArg2->m_bool = (uint8_t)zero;
         }
     }
     if (value2 != 0)
     {
         if (value2 != value5)
         {
-            apArg2->m0 = (uint8_t)zero;
+            apArg2->m_bool = (uint8_t)zero;
         }
     }
-    if (value5 != apArg1->m20)
+    if (value5 != apArg1->m_numVertices)
     {
-        apArg2->m0 = (uint8_t)zero;
+        apArg2->m_bool = (uint8_t)zero;
     }
-    unsigned int value6 = apArg1->m24;
+    unsigned int value6 = apArg1->m_numTriangles;
     if (value6 != 0)
     {
-        if (buffer->m30 != value6)
+        if (buffer->m_triangles_m_numElements != value6)
         {
-            apArg2->m0 = (uint8_t)zero;
+            apArg2->m_bool = (uint8_t)zero;
         }
     }
     return apArg2;
@@ -152,31 +152,31 @@ char* getVectorBuffer(char* object, int slot)
 
 // @f4 0x141f80740  Havok/cloth/cloth/buffer/hclBufferDefinition.cpp:55
 namespace ns_buffersOverlap {
-struct Arg1;
+struct hclVectorBuffer;
 struct Object;
 
-struct Arg1
+struct hclVectorBuffer
 {
-	unsigned __int64 u0;
+	unsigned __int64 m_bufferStart;
 	char pad08[0x4];
-	unsigned char uc;
+	unsigned char m_stride;
 };
 
 struct Object
 {
-	unsigned __int64 u0;
+	unsigned __int64 m_bufferStart;
 	char pad08[0x4];
-	unsigned char uc;
+	unsigned char m_stride;
 };
 
-unsigned char buffersOverlap(Object* bufferA, Arg1* bufferB)
+unsigned char buffersOverlap(Object* bufferA, hclVectorBuffer* bufferB)
 {
-	unsigned __int64 v0 = (unsigned __int64)bufferB->uc + bufferB->u0;
-	if (bufferA->u0 >= (v0))
+	unsigned __int64 v0 = (unsigned __int64)bufferB->m_stride + bufferB->m_bufferStart;
+	if (bufferA->m_bufferStart >= (v0))
 	{
 	return 0;
 	}
-	return bufferB->u0 < ((unsigned __int64)bufferA->uc + bufferA->u0);
+	return bufferB->m_bufferStart < ((unsigned __int64)bufferA->m_stride + bufferA->m_bufferStart);
 }
 }   // namespace ns_buffersOverlap
 
@@ -198,23 +198,23 @@ unsigned char hkEnum_operator_enum_hclBufferLayout_TriangleFormat(const unsigned
 
 // @f4 0x141f80790  Havok/cloth/cloth/buffer/usage/hclBufferUsage.inl:41
 namespace ns_hclBufferUsage_areTrianglesRead {
-struct Object;
-struct Arg1;
+struct hclBufferUsage;
+struct hkBool;
 
-struct Object
+struct hclBufferUsage
 {
 	char pad00[0x4];
-	unsigned char u4;
+	unsigned char m_trianglesRead;
 };
 
-struct Arg1
+struct hkBool
 {
-	unsigned char u0;
+	unsigned char m_bool;
 };
 
-Arg1* hclBufferUsage_areTrianglesRead(Object* apThis, Arg1* apArg1)
+hkBool* hclBufferUsage_areTrianglesRead(hclBufferUsage* apThis, hkBool* apArg1)
 {
-	apArg1->u0 = (unsigned char)apThis->u4;
+	apArg1->m_bool = (unsigned char)apThis->m_trianglesRead;
 	return apArg1;
 }
 }   // namespace ns_hclBufferUsage_areTrianglesRead

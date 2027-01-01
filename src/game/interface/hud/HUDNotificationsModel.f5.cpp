@@ -22,23 +22,23 @@ namespace ns_HUDNotificationsModel_UpdateHUDModel {
 
 namespace nsHUDTypes { struct NotificationInfo; }
 
-struct OptionalString {
-  __declspec(align(8)) char storage[8];
-  bool valid;
-  OptionalString() : valid(false) {}
-  BSFixedString &value() { return *reinterpret_cast<BSFixedString *>(storage); }
+struct BSTOptional_BSFixedString {
+  __declspec(align(8)) char AlignedBuffer[8];
+  bool hasValue;
+  BSTOptional_BSFixedString() : hasValue(false) {}
+  BSFixedString &value() { return *reinterpret_cast<BSFixedString *>(AlignedBuffer); }
   void Set(BSFixedString &&s) {
-    if (valid)
+    if (hasValue)
       value() = std::move(s);
     else {
-      new (storage) BSFixedString(std::move(s));
-      valid = true;
+      new (AlignedBuffer) BSFixedString(std::move(s));
+      hasValue = true;
     }
   }
-  ~OptionalString() {
-    if (valid) {
+  ~BSTOptional_BSFixedString() {
+    if (hasValue) {
       value().~BSFixedString();
-      valid = false;
+      hasValue = false;
     }
   }
 };
@@ -58,7 +58,7 @@ struct ModelQuery {
 typedef Deferred<bool, ModelQuery> Flag;
 typedef Deferred<unsigned, ModelQuery> Count;
 struct TutorialCheck {
-  Flag *tutorialMode, *vaultBoy, *questMode, *vignette, *messageMode, *messages;
+  Flag *isValidTutorialHUDMode, *showingFeaturedItemVaultBoy, *isValidQuestUpdateMode, *currentlyShowingQuestVaultBoy, *isValidMessageMode, *hasHUDMessages;
 };
 // The tutorial check runs once before the queue is read.
 struct TutorialPredicate {
@@ -70,8 +70,8 @@ struct CountCheck {
   Count *count;
 };
 struct CachedTutorial {
-  OptionalString result;
-  OptionalString *message;
+  BSTOptional_BSFixedString result;
+  BSTOptional_BSFixedString *message;
 };
 struct Pending {
   Deferred<bool, CountCheck> *notifications;
@@ -98,7 +98,7 @@ extern BSInputEventQueue *BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 extern float appTimer_fRealTimeDelta;
 // The queue takes the manager at its base address. The manager fills an
 // optional string by reference.
-extern void HelpMessageManager_UpdateHelpMessages(HelpMessageManager *, OptionalString &);
+extern void HelpMessageManager_UpdateHelpMessages(HelpMessageManager *, BSTOptional_BSFixedString &);
 // Both calls receive the tutorial event source as their first argument.
 extern bool BSTValueEventSource_HUDTutorialTextEvent_SetValueIfDifferent(void *, const BSFixedString &);
 extern void BSTValueEventSource_HUDTutorialTextEvent_ClearValue(void *);
@@ -108,17 +108,17 @@ extern void BSTValueEventSource_ShowingExperienceEvent_BroadcastEvent(void *);
 namespace nsLevelUpMenu {
 void TickLevelUpReminder();
 }
-struct StringSource {
+struct BSTValueEventSource_HUDTutorialTextEvent {
   void *source;
   struct {
     const char *text;
     bool valid;
-  } optional;
-  BSSpinLock lock;
+  } OptionalValue;
+  BSSpinLock DataLock;
 };
-struct OptionalBool {
-  bool value, hasValue;
-  bool operator==(bool other) const { return hasValue && value == other; }
+struct BSTOptional_bool {
+  bool AlignedBuffer, hasValue;
+  bool operator==(bool other) const { return hasValue && AlignedBuffer == other; }
   bool Update(bool v) {
     const bool changed = !(*this == v);
     if (changed)
@@ -127,20 +127,20 @@ struct OptionalBool {
   }
   void operator=(bool other) {
     if (hasValue)
-      value = other;
+      AlignedBuffer = other;
     else {
-      new (&value) bool(other);
+      new (&AlignedBuffer) bool(other);
       hasValue = true;
     }
   }
 };
-struct BoolSource {
+struct BSTValueEventSource_ShowingExperienceEvent {
   void *source;
-  OptionalBool optional;
-  BSSpinLock lock;
+  BSTOptional_bool OptionalValue;
+  BSSpinLock DataLock;
   __forceinline bool SetValueIfDifferent(const bool &v) {
-    BSAutoLock<BSSpinLock> guard(lock);
-    const bool changed = optional.Update(v);
+    BSAutoLock<BSSpinLock> guard(DataLock);
+    const bool changed = OptionalValue.Update(v);
     if (changed)
       BSTValueEventSource_ShowingExperienceEvent_BroadcastEvent(this);
     return changed;
@@ -151,7 +151,7 @@ class HUDNotificationsModel {
   void UpdateExperienceMeter();
   bool IsShowingXP() const;
   struct HUDModes {
-    void *modeStorage;
+    void *ValidHUDModesA_pBuffer;
     unsigned modeData[5];
     bool bCanBeVisible;
   };
@@ -160,22 +160,22 @@ class HUDNotificationsModel {
       MessagesModes;
   BSTArray<nsHUDTypes::NotificationInfo, BSTArrayHeapAllocator> NotificationsA;
   BSSpinLock NotificationsArrayLock;
-  StringSource TutorialText;
+  BSTValueEventSource_HUDTutorialTextEvent TutorialText;
   char CurrentObjective[40];
-  StringSource CurrentQuestVaultBoy;
+  BSTValueEventSource_HUDTutorialTextEvent CurrentQuestVaultBoy;
   char CurrentNotification[40];
-  BoolSource ShowingExperience;
+  BSTValueEventSource_ShowingExperienceEvent ShowingExperience;
   char CanShowNextObjective[24], HasHUDMessages[24],
       ShowingFeaturedItemVaultBoy[24];
   struct ManualCountdownTimer {
-    float remaining, original;
-    bool active;
+    float TimeRemaining, CountdownDuration;
+    bool IsActive;
     void Update() {
-      remaining -= appTimer_fRealTimeDelta;
-      if (remaining < 0)
-        remaining = 0;
+      TimeRemaining -= appTimer_fRealTimeDelta;
+      if (TimeRemaining < 0)
+        TimeRemaining = 0;
     }
-    bool Done() const { return active && remaining == 0; }
+    bool Done() const { return IsActive && TimeRemaining == 0; }
   } DisplayTimer, PostDisplayCooldownTimer;
 
 public:
@@ -184,10 +184,10 @@ public:
 // src: PC_PDB_2019 0x140a65430
 void HUDNotificationsModel::UpdateHUDModel() {
   BSAutoLock<BSSpinLock> guard(NotificationsArrayLock);
-  if (QuestUpdateModes.bCanBeVisible && PostDisplayCooldownTimer.active) {
+  if (QuestUpdateModes.bCanBeVisible && PostDisplayCooldownTimer.IsActive) {
     PostDisplayCooldownTimer.Update();
     if (PostDisplayCooldownTimer.Done())
-      PostDisplayCooldownTimer.active = false;
+      PostDisplayCooldownTimer.IsActive = false;
   }
   ModelQuery currentlyShowingQuestVaultBoy(this);
   Flag postDisplayCooldown(this);
@@ -203,7 +203,7 @@ void HUDNotificationsModel::UpdateHUDModel() {
       &isValidMessageMode,     &hasHUDMessages};
   TutorialPredicate canShowTutorialText(canShowTutorialTextFn);
 
-  OptionalString nextHelpMessage;
+  BSTOptional_BSFixedString nextHelpMessage;
   if (HUDNotificationsModel_lambda_00dd95b4_operator_call(&canShowTutorialText.fn)) {
     BSTSingletonSDMBase_pinstanceS_BSInputEventQueue->StartInputProcessing(*BSTSingletonSDMBase_pinstanceS_HelpMessageManager);
     HelpMessageManager_UpdateHelpMessages(BSTSingletonSDMBase_pinstanceS_HelpMessageManager, nextHelpMessage);
@@ -211,8 +211,8 @@ void HUDNotificationsModel::UpdateHUDModel() {
 
   CachedTutorial text;
   text.message = &nextHelpMessage;
-  OptionalString &nextTutorialText = text.result;
-  if (text.message->valid) {
+  BSTOptional_BSFixedString &nextTutorialText = text.result;
+  if (text.message->hasValue) {
     {
       BSFixedString message(text.message->value());
       nextTutorialText.Set(std::move(message));
@@ -221,8 +221,8 @@ void HUDNotificationsModel::UpdateHUDModel() {
   } else {
     bool valid;
     {
-      BSAutoLock<BSSpinLock> lock(TutorialText.lock);
-      valid = TutorialText.optional.valid;
+      BSAutoLock<BSSpinLock> lock(TutorialText.DataLock);
+      valid = TutorialText.OptionalValue.valid;
     }
     if (valid)
       BSTValueEventSource_HUDTutorialTextEvent_ClearValue(&TutorialText);
@@ -298,22 +298,22 @@ public:
     void Remove(uint32_t auiIndex, uint32_t auiCount);
 };
 
-struct QuestVaultBoyData
+struct TESQuest
 {
     char pad00[0xe8];
-    BSFixedString sVaultBoySwf;   // +E8
+    BSFixedString cSWFFile;   // +E8
 };
 
 namespace nsHUDTypes
 {
     struct NotificationInfo
     {
-        BSFixedStringCS sText;                          // +00
-        BSFixedStringCS sTitle;                         // +08
-        BSFixedString sSound;                           // +10
+        BSFixedStringCS Title;                          // +00
+        BSFixedStringCS Prefix;                         // +08
+        BSFixedString strSoundName;                           // +10
         BSTArray<ObjectiveData, BSTArrayHeapAllocator> ObjectivesA;      // +18
         char pad30[0x38 - 0x30];
-        QuestVaultBoyData* pVaultBoy;                   // +38
+        TESQuest* pQuest;                   // +38
     };
 }
 
@@ -396,13 +396,13 @@ struct ManualCountdownTimer
 {
     void Start(float afDuration)
     {
-        bRunning = true;
-        fRemaining = afDuration;
-        fDuration = afDuration;
+        IsActive = true;
+        TimeRemaining = afDuration;
+        CountdownDuration = afDuration;
     }
-    float fRemaining;   // +00
-    float fDuration;    // +04
-    bool bRunning;      // +08
+    float TimeRemaining;   // +00
+    float CountdownDuration;    // +04
+    bool IsActive;      // +08
 };
 
 
@@ -414,7 +414,7 @@ private:
     void UpdateDisplayTimers(unsigned int auiDisplayTime, unsigned int auiCooldownTime);
 
     char pad00[0x98];
-    nsHUDTypes::NotificationInfo* pNotifications;                           // +98 (NotificationsA)
+    nsHUDTypes::NotificationInfo* NotificationsA_pBuffer;                           // +98 (NotificationsA)
     char padA0[0xd8 - 0xa0];
     BSTValueEventSource<HUDObjectiveDisplayEvent> CurrentObjective;         // +D8
     BSTValueEventSource<HUDQuestVaultBoySwfName> CurrentQuestVaultBoy;      // +100
@@ -431,24 +431,24 @@ void HUDNotificationsModel::UpdateQuestVignette_QuestAdded()
 {
     if (!CurrentNotification.HasValue()) {
         HUDNotificationDisplayEvent newData;
-        newData.sText = pNotifications[0].sText;
-        newData.sTitle = pNotifications[0].sTitle;
+        newData.sText = NotificationsA_pBuffer[0].Title;
+        newData.sTitle = NotificationsA_pBuffer[0].Prefix;
         CurrentNotification.SetValue(newData);
-        CurrentQuestVaultBoy.SetValue(pNotifications[0].pVaultBoy->sVaultBoySwf);
-        UIUtils::PlayMenuSound(pNotifications[0].sSound.QString());
+        CurrentQuestVaultBoy.SetValue(NotificationsA_pBuffer[0].pQuest->cSWFFile);
+        UIUtils::PlayMenuSound(NotificationsA_pBuffer[0].strSoundName.QString());
         SyncedEventTimer.Start(uNotificationSyncedXPStartDelayMS_uValue_str * 0.001f);
     }
-    else if (SyncedEventTimer.bRunning && SyncedEventTimer.fRemaining > 0.0f) {
-        SyncedEventTimer.fRemaining -= appTimer_fRealTimeDelta;
-        if (SyncedEventTimer.fRemaining < 0.0f)
-            SyncedEventTimer.fRemaining = 0.0f;
+    else if (SyncedEventTimer.IsActive && SyncedEventTimer.TimeRemaining > 0.0f) {
+        SyncedEventTimer.TimeRemaining -= appTimer_fRealTimeDelta;
+        if (SyncedEventTimer.TimeRemaining < 0.0f)
+            SyncedEventTimer.TimeRemaining = 0.0f;
     }
-    else if (SyncedEventTimer.bRunning && SyncedEventTimer.fRemaining == 0.0f) {
-        if (pNotifications[0].ObjectivesA.size != 0) {
-            DisplayTimer.bRunning = false;
+    else if (SyncedEventTimer.IsActive && SyncedEventTimer.TimeRemaining == 0.0f) {
+        if (NotificationsA_pBuffer[0].ObjectivesA.size != 0) {
+            DisplayTimer.IsActive = false;
             if (CanShowNextObjective.HasValueAndValueIs(true)) {
-                CurrentObjective.SetValue(pNotifications[0].ObjectivesA[0]);
-                pNotifications[0].ObjectivesA.Remove(0, 1);
+                CurrentObjective.SetValue(NotificationsA_pBuffer[0].ObjectivesA[0]);
+                NotificationsA_pBuffer[0].ObjectivesA.Remove(0, 1);
             }
         }
         else {
@@ -499,29 +499,29 @@ public:
     void Remove(uint32_t auiIndex, uint32_t auiCount);
 };
 
-struct QuestVaultBoyData
+struct TESQuest
 {
     char pad00[0xe8];
-    BSFixedString sVaultBoySwf;   // +E8
+    BSFixedString cSWFFile;   // +E8
 };
 
 namespace nsHUDTypes
 {
     struct NotificationInfo
     {
-        BSFixedStringCS sText;                          // +00
-        BSFixedStringCS sTitle;                         // +08
-        BSFixedString sSound;                           // +10
+        BSFixedStringCS Title;                          // +00
+        BSFixedStringCS Prefix;                         // +08
+        BSFixedString strSoundName;                           // +10
         BSTArray<ObjectiveData, BSTArrayHeapAllocator> ObjectivesA;      // +18
         char pad30[0x38 - 0x30];
-        QuestVaultBoyData* pVaultBoy;                   // +38
+        TESQuest* pQuest;                   // +38
     };
 }
 
 struct HUDNotificationDisplayData
 {
-    BSFixedStringCS sTitle;   // +00
-    BSFixedStringCS sText;    // +08
+    BSFixedStringCS PrefixText;   // +00
+    BSFixedStringCS MessageText;    // +08
 };
 
 
@@ -562,17 +562,17 @@ class BSTValueEventSink
 public:
     bool HasValueAndValueIs(const bool& arValue)
     {
-        BSAutoLock<BSSpinLock> kLock(kLock_);
+        BSAutoLock<BSSpinLock> kLock(DataLock);
         bool bResult = false;
-        if (bHasValue)
-            bResult = kValue == arValue;
+        if (EventDataStruct_OptionalValue_hasValue)
+            bResult = EventDataStruct_OptionalValue_AlignedBuffer == arValue;
         return bResult;
     }
     char pad00[8];
-    bool kValue;         // +08
-    bool bHasValue;      // +09
+    bool EventDataStruct_OptionalValue_AlignedBuffer;         // +08
+    bool EventDataStruct_OptionalValue_hasValue;      // +09
     char pad0a[2];
-    BSSpinLock kLock_;   // +0C
+    BSSpinLock DataLock;   // +0C
     char pad14[4];
 };
 
@@ -580,21 +580,21 @@ struct ManualCountdownTimer
 {
     void Start(float afDuration)
     {
-        bRunning = true;
-        fRemaining = afDuration;
-        fDuration = afDuration;
+        IsActive = true;
+        TimeRemaining = afDuration;
+        CountdownDuration = afDuration;
     }
-    bool IsCounting() const { return bRunning && fRemaining > 0.0f; }
-    bool IsDone() const { return bRunning && fRemaining == 0.0f; }
+    bool IsCounting() const { return IsActive && TimeRemaining > 0.0f; }
+    bool IsDone() const { return IsActive && TimeRemaining == 0.0f; }
     void Tick(float afDelta)
     {
-        fRemaining -= afDelta;
-        if (fRemaining < 0.0f)
-            fRemaining = 0.0f;
+        TimeRemaining -= afDelta;
+        if (TimeRemaining < 0.0f)
+            TimeRemaining = 0.0f;
     }
-    float fRemaining;   // +00
-    float fDuration;    // +04
-    bool bRunning;      // +08
+    float TimeRemaining;   // +00
+    float CountdownDuration;    // +04
+    bool IsActive;      // +08
 };
 
 
@@ -606,7 +606,7 @@ private:
     void UpdateDisplayTimers(unsigned int auiDisplayTime, unsigned int auiCooldownTime);
 
     char pad00[0x98];
-    nsHUDTypes::NotificationInfo* pNotifications;                           // +98 (NotificationsA)
+    nsHUDTypes::NotificationInfo* NotificationsA_pBuffer;                           // +98 (NotificationsA)
     char padA0[0xd8 - 0xa0];
     BSTValueEventSource<HUDObjectiveDisplayEvent> CurrentObjective;         // +D8
     BSTValueEventSource<HUDQuestVaultBoySwfName> CurrentQuestVaultBoy;      // +100
@@ -621,19 +621,19 @@ private:
 
 void HUDNotificationsModel::UpdateQuestVignette_QuestFailed()
 {
-    if (pNotifications[0].ObjectivesA.size != 0) {
-        DisplayTimer.bRunning = false;
-        SyncedEventTimer.bRunning = false;
+    if (NotificationsA_pBuffer[0].ObjectivesA.size != 0) {
+        DisplayTimer.IsActive = false;
+        SyncedEventTimer.IsActive = false;
         if (CanShowNextObjective.HasValueAndValueIs(true)) {
-            CurrentObjective.SetValue(pNotifications[0].ObjectivesA[0]);
-            pNotifications[0].ObjectivesA.Remove(0, 1);
+            CurrentObjective.SetValue(NotificationsA_pBuffer[0].ObjectivesA[0]);
+            NotificationsA_pBuffer[0].ObjectivesA.Remove(0, 1);
         }
-        if (pNotifications[0].ObjectivesA.size == 0)
+        if (NotificationsA_pBuffer[0].ObjectivesA.size == 0)
             SyncedEventTimer.Start(uDelayBetweenLastObjectiveAndQuestCompleteOrFailed_uValue_str * 0.001f);
     }
-    else if (!SyncedEventTimer.bRunning) {
-        SyncedEventTimer.fRemaining = 0.0f;
-        SyncedEventTimer.bRunning = true;
+    else if (!SyncedEventTimer.IsActive) {
+        SyncedEventTimer.TimeRemaining = 0.0f;
+        SyncedEventTimer.IsActive = true;
     }
     else if (SyncedEventTimer.IsCounting()) {
         SyncedEventTimer.Tick(appTimer_fRealTimeDelta);
@@ -641,11 +641,11 @@ void HUDNotificationsModel::UpdateQuestVignette_QuestFailed()
     else if (SyncedEventTimer.IsDone()) {
         if (!CurrentNotification.QHasValue()) {
             HUDNotificationDisplayData newData;
-            newData.sText = pNotifications[0].sText;
-            newData.sTitle = pNotifications[0].sTitle;
+            newData.MessageText = NotificationsA_pBuffer[0].Title;
+            newData.PrefixText = NotificationsA_pBuffer[0].Prefix;
             CurrentNotification.SetValue(newData);
-            CurrentQuestVaultBoy.SetValue(pNotifications[0].pVaultBoy->sVaultBoySwf);
-            UIUtils::PlayMenuSound(pNotifications[0].sSound.QString());
+            CurrentQuestVaultBoy.SetValue(NotificationsA_pBuffer[0].pQuest->cSWFFile);
+            UIUtils::PlayMenuSound(NotificationsA_pBuffer[0].strSoundName.QString());
         }
         else {
             UpdateDisplayTimers(uQuestVignetteDisplayTime_Min_uValue_str, uQuestVignetteDisplayTime_Max_uValue_str);

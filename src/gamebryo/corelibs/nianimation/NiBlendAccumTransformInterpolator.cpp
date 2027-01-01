@@ -217,7 +217,7 @@ struct AccumulatedTransform
 {
     float rotation[4];
     float translation[3];
-    float scale;
+    float m_fScale;
 };
 
 struct BlendInterpolator
@@ -360,23 +360,23 @@ struct Entry;
 
 struct Object
 {
-    uint32_t unknown000;
-    uint32_t unknown004;
-    uint32_t unknown008;
-    uint32_t unknown00c;
-    uint32_t unknown010;
-    uint32_t unknown014;
-    uint32_t unknown018;
-    uint32_t unknown01c;
-    uint32_t unknown020;
-    uint32_t unknown024;
-    uint32_t unknown028;
-    uint32_t unknown02c;
-    uint32_t unknown030;
-    uint32_t unknown034;
-    uint32_t unknown038;
-    uint32_t unknown03c;
-    uint32_t unknown040;
+    uint32_t m_fLastTime;
+    uint32_t m_kLastValue_m_kTranslate_x;
+    uint32_t m_kLastValue_m_kTranslate_y;
+    uint32_t m_kLastValue_m_kTranslate_z;
+    uint32_t m_kLastValue_m_kRotate_m_fW;
+    uint32_t m_kLastValue_m_kRotate_m_fX;
+    uint32_t m_kLastValue_m_kRotate_m_fY;
+    uint32_t m_kLastValue_m_kRotate_m_fZ;
+    uint32_t m_kLastValue_m_fScale;
+    uint32_t m_kDeltaValue_m_kTranslate_x;
+    uint32_t m_kDeltaValue_m_kTranslate_y;
+    uint32_t m_kDeltaValue_m_kTranslate_z;
+    uint32_t m_kDeltaValue_m_kRotate_m_fW;
+    uint32_t m_kDeltaValue_m_kRotate_m_fX;
+    uint32_t m_kDeltaValue_m_kRotate_m_fY;
+    uint32_t m_kDeltaValue_m_kRotate_m_fZ;
+    uint32_t m_kDeltaValue_m_fScale;
     uint8_t unknown044[0xc];
     uint32_t unknown050;
     float unknown054;
@@ -394,23 +394,23 @@ struct Object
 
 struct Entry
 {
-    uint32_t unknown000;
-    uint32_t unknown004;
-    uint32_t unknown008;
-    uint32_t unknown00c;
-    uint32_t unknown010;
-    uint32_t unknown014;
-    uint32_t unknown018;
-    uint32_t unknown01c;
-    uint32_t unknown020;
-    uint32_t unknown024;
-    uint32_t unknown028;
-    uint32_t unknown02c;
-    uint32_t unknown030;
-    uint32_t unknown034;
-    uint32_t unknown038;
-    uint32_t unknown03c;
-    uint32_t unknown040;
+    uint32_t m_fLastTime;
+    uint32_t m_kLastValue_m_kTranslate_x;
+    uint32_t m_kLastValue_m_kTranslate_y;
+    uint32_t m_kLastValue_m_kTranslate_z;
+    uint32_t m_kLastValue_m_kRotate_m_fW;
+    uint32_t m_kLastValue_m_kRotate_m_fX;
+    uint32_t m_kLastValue_m_kRotate_m_fY;
+    uint32_t m_kLastValue_m_kRotate_m_fZ;
+    uint32_t m_kLastValue_m_fScale;
+    uint32_t m_kDeltaValue_m_kTranslate_x;
+    uint32_t m_kDeltaValue_m_kTranslate_y;
+    uint32_t m_kDeltaValue_m_kTranslate_z;
+    uint32_t m_kDeltaValue_m_kRotate_m_fW;
+    uint32_t m_kDeltaValue_m_kRotate_m_fX;
+    uint32_t m_kDeltaValue_m_kRotate_m_fY;
+    uint32_t m_kDeltaValue_m_kRotate_m_fZ;
+    uint32_t m_kDeltaValue_m_fScale;
     uint8_t unknown044[0xc];
     uint32_t unknown050;
     float unknown054;
@@ -432,23 +432,23 @@ Object* NiBlendAccumTransformInterpolator_AccumArrayItem_operator_assign(Object*
     float scale;
     float factor;
 
-    object->unknown000 = entry->unknown000;
-    object->unknown004 = entry->unknown004;
-    object->unknown008 = entry->unknown008;
-    object->unknown00c = entry->unknown00c;
-    object->unknown010 = entry->unknown010;
-    object->unknown014 = entry->unknown014;
-    object->unknown018 = entry->unknown018;
-    object->unknown01c = entry->unknown01c;
-    object->unknown020 = entry->unknown020;
-    object->unknown024 = entry->unknown024;
-    object->unknown028 = entry->unknown028;
-    object->unknown02c = entry->unknown02c;
-    object->unknown030 = entry->unknown030;
-    object->unknown034 = entry->unknown034;
-    object->unknown038 = entry->unknown038;
-    object->unknown03c = entry->unknown03c;
-    object->unknown040 = entry->unknown040;
+    object->m_fLastTime = entry->m_fLastTime;
+    object->m_kLastValue_m_kTranslate_x = entry->m_kLastValue_m_kTranslate_x;
+    object->m_kLastValue_m_kTranslate_y = entry->m_kLastValue_m_kTranslate_y;
+    object->m_kLastValue_m_kTranslate_z = entry->m_kLastValue_m_kTranslate_z;
+    object->m_kLastValue_m_kRotate_m_fW = entry->m_kLastValue_m_kRotate_m_fW;
+    object->m_kLastValue_m_kRotate_m_fX = entry->m_kLastValue_m_kRotate_m_fX;
+    object->m_kLastValue_m_kRotate_m_fY = entry->m_kLastValue_m_kRotate_m_fY;
+    object->m_kLastValue_m_kRotate_m_fZ = entry->m_kLastValue_m_kRotate_m_fZ;
+    object->m_kLastValue_m_fScale = entry->m_kLastValue_m_fScale;
+    object->m_kDeltaValue_m_kTranslate_x = entry->m_kDeltaValue_m_kTranslate_x;
+    object->m_kDeltaValue_m_kTranslate_y = entry->m_kDeltaValue_m_kTranslate_y;
+    object->m_kDeltaValue_m_kTranslate_z = entry->m_kDeltaValue_m_kTranslate_z;
+    object->m_kDeltaValue_m_kRotate_m_fW = entry->m_kDeltaValue_m_kRotate_m_fW;
+    object->m_kDeltaValue_m_kRotate_m_fX = entry->m_kDeltaValue_m_kRotate_m_fX;
+    object->m_kDeltaValue_m_kRotate_m_fY = entry->m_kDeltaValue_m_kRotate_m_fY;
+    object->m_kDeltaValue_m_kRotate_m_fZ = entry->m_kDeltaValue_m_kRotate_m_fZ;
+    object->m_kDeltaValue_m_fScale = entry->m_kDeltaValue_m_fScale;
     amount = entry->unknown05c;
     scale = entry->unknown058;
     factor = entry->unknown054;
@@ -475,17 +475,17 @@ Object* NiBlendAccumTransformInterpolator_AccumArrayItem_operator_assign(Object*
 
 // @f4 0x141c29800  gamebryo/corelibs/nimain/NiQuaternion.inl:18
 struct Vector4 {
-    float x;
-    float y;
-    float z;
-    float w;
+    float m_fW;
+    float m_fX;
+    float m_fY;
+    float m_fZ;
 };
 
 void NiQuaternion_ctor(Vector4* destination, float x, float y, float z, float w);
 
 Vector4* NiQuaternion_operator_mul_float(const Vector4* source, Vector4* destination, float scale)
 {
-    NiQuaternion_ctor(destination, source->x * scale, source->y * scale, source->z * scale, source->w * scale);
+    NiQuaternion_ctor(destination, source->m_fW * scale, source->m_fX * scale, source->m_fY * scale, source->m_fZ * scale);
     return destination;
 }
 
@@ -497,10 +497,10 @@ struct Reader;
 // src: reasoned name
 struct LoadTarget {
     unsigned char pad00[4];
-    unsigned char first[0x20];       // 0x04
-    unsigned char second[0x20];      // 0x24
+    unsigned char m_kLastValue[0x20];       // 0x04
+    unsigned char m_kDeltaValue[0x20];      // 0x24
     unsigned char pad44[0x0c];       // 0x44
-    unsigned char third[0x30];       // 0x50
+    unsigned char m_kRefFrame[0x30];       // 0x50
 };
 
 // Reads the first part from the reader.  src: reasoned name
@@ -512,9 +512,9 @@ extern "C" void NiMatrix3_LoadBinary(void* apDest, Reader* apReader);
 // Fills the three parts of the record.  src: reasoned name
 void NiBlendAccumTransformInterpolator_AccumArrayItem_LoadBinary(LoadTarget* self, Reader* kStream)
 {
-    NiQuatTransform_LoadBinary(self->first, kStream);
-    NiQuatTransform_LoadBinary(self->second, kStream);
-    NiMatrix3_LoadBinary(self->third, kStream);
+    NiQuatTransform_LoadBinary(self->m_kLastValue, kStream);
+    NiQuatTransform_LoadBinary(self->m_kDeltaValue, kStream);
+    NiMatrix3_LoadBinary(self->m_kRefFrame, kStream);
 }
 
 // @f4 0x141c29880  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.inl:39

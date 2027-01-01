@@ -142,7 +142,7 @@ struct BSEffectShaderMaterial
     uint8_t pad99[0x7];
     unsigned char ma0; // +0xa0
     uint8_t pada1[0x7];
-    unsigned char ma8; // +0xa8
+    void* strNormalFilename; // +0xa8
 };
 
 struct NiTexture
@@ -225,7 +225,7 @@ void BSEffectShaderMaterial_dtor(BSEffectShaderMaterial* apArg1)
             value7->DeleteThis();
         }
     }
-    BSFixedString_dtor(&apArg1->ma8);
+    BSFixedString_dtor(&apArg1->strNormalFilename);
     BSFixedString_dtor(&apArg1->ma0);
     BSFixedString_dtor(&apArg1->m98);
     BSFixedString_dtor(&apArg1->m90);
@@ -446,21 +446,21 @@ struct BSEffectShaderMaterial
 
 struct StackObj20
 {
-    float m0;
-    float m4;
-    float m8;
-    float mc;
-    float m10;
-    float m14;
-    float m18;
-    float m1c;
-    float m20;
-    float m24;
-    float m28;
-    unsigned char m2c;
-    unsigned char m2d;
-    unsigned char m2e;
-    unsigned char m2f;
+    float kFalloffData_r;
+    float kFalloffData_g;
+    float kFalloffData_b;
+    float kFalloffData_a;
+    float fSoftFalloffDepth;
+    float kBaseColor_r;
+    float kBaseColor_g;
+    float kBaseColor_b;
+    float kBaseColor_a;
+    float fBaseColorScale;
+    float fEnvmapScale;
+    unsigned char ucTextureClampMode;
+    unsigned char ucLightingInfluence;
+    unsigned char ucEnvmapMinLOD;
+    unsigned char ucPadding;
 };
 
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -485,32 +485,32 @@ uint32_t BSEffectShaderMaterial_ComputeCRC32(BSEffectShaderMaterial* apArg1, uin
     BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, text, BSCRC32::FORCE_CASE_UPPER, crc);
     uint8_t b4 = apArg1->ucTextureClampMode;
     float f3c = apArg1->kFalloffData_g;
-    db.m0 = apArg1->kFalloffData_r;
+    db.kFalloffData_r = apArg1->kFalloffData_r;
     float f40 = apArg1->kFalloffData_b;
-    db.m4 = f3c;
-    db.m2c = b4;
+    db.kFalloffData_g = f3c;
+    db.ucTextureClampMode = b4;
     uint8_t b5 = apArg1->ucLightingInfluence;
     float f44 = apArg1->kFalloffData_a;
-    db.m8 = f40;
+    db.kFalloffData_b = f40;
     float f80 = apArg1->fSoftFalloffDepth;
-    db.m2d = b5;
+    db.ucLightingInfluence = b5;
     uint8_t b6 = apArg1->ucEnvmapMinLOD;
-    db.m10 = f80;
+    db.fSoftFalloffDepth = f80;
     float f48 = apArg1->kBaseColor_r;
-    db.mc = f44;
-    db.m2f = 0;
-    db.m2e = b6;
+    db.kFalloffData_a = f44;
+    db.ucPadding = 0;
+    db.ucEnvmapMinLOD = b6;
     float f4c = apArg1->kBaseColor_g;
-    db.m14 = f48;
+    db.kBaseColor_r = f48;
     float f50 = apArg1->kBaseColor_b;
-    db.m18 = f4c;
+    db.kBaseColor_g = f4c;
     float f54 = apArg1->kBaseColor_a;
-    db.m1c = f50;
+    db.kBaseColor_b = f50;
     float f84 = apArg1->fBaseColorScale;
-    db.m20 = f54;
+    db.kBaseColor_a = f54;
     float fb0 = apArg1->fEnvmapScale;
-    db.m24 = f84;
-    db.m28 = fb0;
+    db.fBaseColorScale = f84;
+    db.fEnvmapScale = fb0;
     uint32_t result;
     BSCRC32_GenerateCRC(&result, &db, 0x30, crc);
     return result;

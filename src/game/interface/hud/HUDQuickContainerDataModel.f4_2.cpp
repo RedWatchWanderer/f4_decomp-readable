@@ -235,7 +235,7 @@ template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
-    T* pObject;
+    T* pPtr;
 };
 
 class BSTSmallArrayHeapAllocatorCore
@@ -339,7 +339,7 @@ public:
     public:
         uint8_t aStackHeader[0x10];
         BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> spNextStack;
-        ExtraDataList* pExtra;
+        ExtraDataList* spExtra;
     };
 
     template <class Functor>
@@ -373,8 +373,8 @@ struct QuickContainerStackGrouper
         bool bFound = false;
         for (QuickContainerGroupedStack& rEntry : rGroupedStacks)
         {
-            const ExtraDataList* pOther = rEntry.pStack->pExtra;
-            if (!arStack.pExtra->CompareListForUI(*pOther))
+            const ExtraDataList* pOther = rEntry.pStack->spExtra;
+            if (!arStack.spExtra->CompareListForUI(*pOther))
             {
                 rEntry.aStackIDs.push_back(rStackIndex);
                 bFound = true;
@@ -405,7 +405,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<QuickContainerStackGro
     const QuickContainerStackGrouper& arFunctor) const
 {
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    const Stack* pStack = spStackData.pObject;
+    const Stack* pStack = spStackData.pPtr;
     while (eResult == BSContainer::kContinue)
     {
         if (!pStack)
@@ -413,7 +413,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<QuickContainerStackGro
             break;
         }
         eResult = arFunctor(*pStack);
-        pStack = pStack->spNextStack.pObject;
+        pStack = pStack->spNextStack.pPtr;
     }
     return eResult;
 }

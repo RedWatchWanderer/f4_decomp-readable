@@ -253,9 +253,9 @@ class NiMatrix3
 };
 struct __declspec(align(16)) OBJ_REFR
 {
-    NiPoint3A angle;
-    NiPoint3A location;
-    TESBoundObject *objectReference;
+    NiPoint3A Angle;
+    NiPoint3A Location;
+    TESBoundObject *pObjectReference;
 };
 struct TESFileContainer
 {
@@ -486,14 +486,14 @@ class __declspec(novtable) TESObjectREFR : public TESForm,
     virtual void reservedVirtual195();
     virtual void reservedVirtual196();
     virtual void reservedVirtual197();
-    TESObjectCELL *parentCell;
+    TESObjectCELL *pParentCell;
     OBJ_REFR data;
-    LOADED_REF_DATA* loadedData;
-    BGSInventoryList* inventoryList;
-    BSTSmartPointer<ExtraDataList> extraList;
-    unsigned short refScale;
-    signed char modelState;
-    bool predestroyed;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
+    BSTSmartPointer<ExtraDataList> spExtraList;
+    unsigned short usRefScale;
+    signed char eModelState;
+    bool bPredestroyed;
     void SetLocationOnReference(const NiPoint3 &);
     void SetOrientation(const NiMatrix3 &);
 };
@@ -540,10 +540,10 @@ class BGSSoundTagComponent : public BaseFormComponent
 class TESBoundObject : public TESObject
 {
   public:
-    BOUND_DATA boundData;
-    BGSMod::Template::Items objectTemplate;
-    BGSPreviewTransform previewTransform;
-    BGSSoundTagComponent soundTagComponent;
+    BOUND_DATA BoundData;
+    BGSMod::Template::Items ObjectTemplate;
+    BGSPreviewTransform PreviewTransform;
+    BGSSoundTagComponent SoundTagComponent;
 };
 class TESObjectWEAP : public TESBoundObject
 {
@@ -578,15 +578,15 @@ class TESImageSpaceModifiableForm : public BaseFormComponent
 class BGSExplosionData
 {
   public:
-    TESObjectLIGH *light;
-    BGSSoundDescriptorForm *sound01, *sound02;
-    BGSImpactDataSet *impactDataSet;
-    TESBoundObject *impactPlacedObject;
-    BGSProjectile *spawnProjectile;
-    NiPoint3 projectileVector;
-    float projectileSpread;
-    unsigned int projectileCount;
-    float force, damage, innerRadius, outerRadius, imageSpaceRadius, verticalOffsetMult;
+    TESObjectLIGH *pLight;
+    BGSSoundDescriptorForm *pSound1, *pSound2;
+    BGSImpactDataSet *pImpactDataSet;
+    TESBoundObject *pImpactPlacedObject;
+    BGSProjectile *pSpawnProjectile;
+    NiPoint3 ProjectileVector;
+    float fProjectileSpread;
+    unsigned int uiProjectileCount;
+    float fForce, fDamage, innerRadius, outerRadius, imageSpaceRadius, fVerticalOffsetMult;
     struct {
         unsigned int bPad0 : 1;
         unsigned int bAlwaysUseWorldOrientation : 1;
@@ -595,9 +595,9 @@ class BGSExplosionData
     } flags;
     bool IsAlwaysUseWorldOrientation() const { return flags.bAlwaysUseWorldOrientation; }
     bool IsIgnoreImageSpaceSwap() const { return flags.bIgnoreImageSpaceSwap; }
-    int soundLevel;
-    float placedObjectFadeDelay;
-    int staggerMagnitude;
+    int eSoundLevel;
+    float fPlacedObjectFadeDelay;
+    int eStaggerMagnitude;
 };
 class BGSExplosion : public TESBoundObject,
                      public TESFullName,
@@ -679,24 +679,24 @@ class AlchemyItem;
 class ProjectileLaunchData
 {
   public:
-    NiPoint3 origin, contactNormal;
-    BGSProjectile *projectileBase;
-    TESObjectREFR *shooter;
-    CombatController *shooterCombatController;
-    BGSObjectInstanceT<TESObjectWEAP> fromWeapon;
-    TESAmmo *fromAmmo;
-    unsigned int equipIndex;
-    float zAngle, xAngle, yAngle;
-    TESObjectREFR *homingTarget;
-    TESObjectCELL *parentCell;
-    MagicItem *spell;
-    int castingSource;
-    AlchemyItem* poison;
-    int area;
-    float power, scale, coneOfFireRadiusMult;
-    int targetLimb;
-    bool alwaysHit, noDamageOutsideCombat, autoAim, useOrigin, deferInitialization, tracer, forceConeOfFire,
-        intentionalMiss, allow3D, penetrates, ignoreNearCollisions;
+    NiPoint3 Origin, ContactNormal;
+    BGSProjectile *pProjectileBase;
+    TESObjectREFR *pShooter;
+    CombatController *pShooterCombatController;
+    BGSObjectInstanceT<TESObjectWEAP> FromWeapon;
+    TESAmmo *pFromAmmo;
+    unsigned int EquipIndex;
+    float fZAngle, fXAngle, fYAngle;
+    TESObjectREFR *pHomingTarget;
+    TESObjectCELL *pParentCell;
+    MagicItem *pSpell;
+    int eCastingSource;
+    AlchemyItem* pPoison;
+    int iArea;
+    float fPower, fScale, fConeOfFireRadiusMult;
+    int eTargetLimb;
+    bool bAlwaysHit, bNoDamageOutsideCombat, bAutoAim, bUseOrigin, bDeferInitialization, bTracer, bForceConeOfFire,
+        bIntentionalMiss, bAllow3D, bPenetrates, bIgnoreNearCollisions;
     ProjectileLaunchData();
 };
 class EffectSetting;
@@ -777,9 +777,9 @@ class __declspec(novtable) ExtraMagicCaster : public BSExtraData, public MagicCa
 class NonActorMagicCaster : public ExtraMagicCaster
 {
   public:
-    TESObjectREFR *ref;
-    BSPointerHandle<Actor> blameActor;
-    NonActorMagicCaster(TESObjectREFR *owner) : ref(owner)
+    TESObjectREFR *pCasterObject;
+    BSPointerHandle<Actor> hBlameActor;
+    NonActorMagicCaster(TESObjectREFR *owner) : pCasterObject(owner)
     {
     }
     virtual ~NonActorMagicCaster();
@@ -964,8 +964,8 @@ Explosion::Explosion(SpawnExplosionData &arData)
                 BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModifyProjectileExplosionDamage, pPlayer_2,
                                                 &fDamageMult);
         }
-        fInnerRadius = static_cast<BGSExplosion *>(this->data.objectReference)->data.innerRadius * arData.fScale;
-        fOuterRadius = static_cast<BGSExplosion *>(this->data.objectReference)->data.outerRadius * arData.fScale;
+        fInnerRadius = static_cast<BGSExplosion *>(this->data.pObjectReference)->data.innerRadius * arData.fScale;
+        fOuterRadius = static_cast<BGSExplosion *>(this->data.pObjectReference)->data.outerRadius * arData.fScale;
         if (arData.pEffect && arData.pEffect->GetArea() > 0)
         {
             const float fAreaMult = fMagicUnitsPerFoot_uValue_str;
@@ -973,26 +973,26 @@ Explosion::Explosion(SpawnExplosionData &arData)
             fInnerRadius = fInnerRadius < fOuterRadius ? fInnerRadius : fOuterRadius;
         }
         fImageSpaceRadius =
-            static_cast<BGSExplosion *>(this->data.objectReference)->data.imageSpaceRadius * arData.fScale;
-        if (static_cast<BGSExplosion *>(this->data.objectReference)->data.IsIgnoreImageSpaceSwap())
+            static_cast<BGSExplosion *>(this->data.pObjectReference)->data.imageSpaceRadius * arData.fScale;
+        if (static_cast<BGSExplosion *>(this->data.pObjectReference)->data.IsIgnoreImageSpaceSwap())
             uiFlags |= Explosion_Flags::IGNORE_IS_SWAP;
         else
             uiFlags &= ~Explosion_Flags::IGNORE_IS_SWAP;
-        if (arData.pExplosionBase->data.spawnProjectile && arData.pExplosionBase->data.projectileCount)
+        if (arData.pExplosionBase->data.pSpawnProjectile && arData.pExplosionBase->data.uiProjectileCount)
         {
             ProjectileLaunchData data;
-            data.origin = arData.Origin;
-            data.projectileBase = arData.pExplosionBase->data.spawnProjectile;
-            data.shooter = arData.pOwnerRef;
-            data.parentCell = arData.pCell;
-            data.spell = arData.pSpell;
-            data.autoAim = false;
-            data.useOrigin = true;
-            float x = arData.pExplosionBase->data.projectileVector.x;
-            float z = arData.pExplosionBase->data.projectileVector.z;
-            const float rotMult = DEG_TO_RAD_Explosion * arData.pExplosionBase->data.projectileSpread;
+            data.Origin = arData.Origin;
+            data.pProjectileBase = arData.pExplosionBase->data.pSpawnProjectile;
+            data.pShooter = arData.pOwnerRef;
+            data.pParentCell = arData.pCell;
+            data.pSpell = arData.pSpell;
+            data.bAutoAim = false;
+            data.bUseOrigin = true;
+            float x = arData.pExplosionBase->data.ProjectileVector.x;
+            float z = arData.pExplosionBase->data.ProjectileVector.z;
+            const float rotMult = DEG_TO_RAD_Explosion * arData.pExplosionBase->data.fProjectileSpread;
             NiMatrix3 rot;
-            rot.FromEulerAnglesZXY(this->data.angle.z, this->data.angle.x, this->data.angle.y);
+            rot.FromEulerAnglesZXY(this->data.Angle.z, this->data.Angle.x, this->data.Angle.y);
             NiMatrix3 rot360;
             if (z != 0.0f)
             {
@@ -1005,7 +1005,7 @@ Explosion::Explosion(SpawnExplosionData &arData)
                 rot360.MakeZRotation(arData.pCell ? x : x);
                 rot = rot * rot360;
             }
-            for (unsigned int index = 0; index < arData.pExplosionBase->data.projectileCount; ++index)
+            for (unsigned int index = 0; index < arData.pExplosionBase->data.uiProjectileCount; ++index)
             {
                 NiMatrix3 projectileRot = rot;
                 rot360.MakeXRotation(BSRandom::Float(0.0f, rotMult));
@@ -1013,7 +1013,7 @@ Explosion::Explosion(SpawnExplosionData &arData)
                 rotation.MakeYRotation(BSRandom::Float(0.0f, DEG_360_Explosion));
                 rot360 = rotation * rot360;
                 projectileRot = projectileRot * rot360;
-                projectileRot.ToEulerAnglesZXY(data.zAngle, data.xAngle, data.yAngle);
+                projectileRot.ToEulerAnglesZXY(data.fZAngle, data.fXAngle, data.fYAngle);
                 Projectile::Launch(data);
             }
         }
@@ -1106,34 +1106,34 @@ static_assert(sizeof(BSSimpleList<Explosion::ExplosionTarget *>) == 16,
               "BSSimpleList<Explosion::ExplosionTarget *> size");
 static_assert(offsetof(TESForm, formType) == 26, "TESForm formType offset");
 static_assert(offsetof(NiRefObject, refCount) == 8, "NiRefObject refCount offset");
-static_assert(offsetof(TESObjectREFR, parentCell) == 184, "TESObjectREFR parentCell offset");
+static_assert(offsetof(TESObjectREFR, pParentCell) == 184, "TESObjectREFR parentCell offset");
 static_assert(offsetof(TESObjectREFR, data) == 192, "TESObjectREFR data offset");
-static_assert(offsetof(OBJ_REFR, angle) == 0, "OBJ_REFR angle offset");
-static_assert(offsetof(OBJ_REFR, location) == 16, "OBJ_REFR location offset");
-static_assert(offsetof(OBJ_REFR, objectReference) == 32, "OBJ_REFR objectReference offset");
-static_assert(offsetof(BGSExplosionData, spawnProjectile) == 40, "BGSExplosionData spawnProjectile offset");
-static_assert(offsetof(BGSExplosionData, projectileVector) == 48, "BGSExplosionData projectileVector offset");
-static_assert(offsetof(BGSExplosionData, projectileSpread) == 60, "BGSExplosionData projectileSpread offset");
-static_assert(offsetof(BGSExplosionData, projectileCount) == 64, "BGSExplosionData projectileCount offset");
+static_assert(offsetof(OBJ_REFR, Angle) == 0, "OBJ_REFR angle offset");
+static_assert(offsetof(OBJ_REFR, Location) == 16, "OBJ_REFR location offset");
+static_assert(offsetof(OBJ_REFR, pObjectReference) == 32, "OBJ_REFR objectReference offset");
+static_assert(offsetof(BGSExplosionData, pSpawnProjectile) == 40, "BGSExplosionData spawnProjectile offset");
+static_assert(offsetof(BGSExplosionData, ProjectileVector) == 48, "BGSExplosionData projectileVector offset");
+static_assert(offsetof(BGSExplosionData, fProjectileSpread) == 60, "BGSExplosionData projectileSpread offset");
+static_assert(offsetof(BGSExplosionData, uiProjectileCount) == 64, "BGSExplosionData projectileCount offset");
 static_assert(offsetof(BGSExplosionData, innerRadius) == 76, "BGSExplosionData innerRadius offset");
 static_assert(offsetof(BGSExplosionData, outerRadius) == 80, "BGSExplosionData outerRadius offset");
 static_assert(offsetof(BGSExplosionData, imageSpaceRadius) == 84, "BGSExplosionData imageSpaceRadius offset");
 static_assert(offsetof(BGSExplosionData, flags) == 92, "BGSExplosionData flags offset");
-static_assert(offsetof(ProjectileLaunchData, origin) == 0, "ProjectileLaunchData origin offset");
-static_assert(offsetof(ProjectileLaunchData, projectileBase) == 24, "ProjectileLaunchData projectileBase offset");
-static_assert(offsetof(ProjectileLaunchData, shooter) == 32, "ProjectileLaunchData shooter offset");
-static_assert(offsetof(ProjectileLaunchData, fromWeapon) == 48, "ProjectileLaunchData fromWeapon offset");
-static_assert(offsetof(ProjectileLaunchData, zAngle) == 76, "ProjectileLaunchData zAngle offset");
-static_assert(offsetof(ProjectileLaunchData, xAngle) == 80, "ProjectileLaunchData xAngle offset");
-static_assert(offsetof(ProjectileLaunchData, yAngle) == 84, "ProjectileLaunchData yAngle offset");
-static_assert(offsetof(ProjectileLaunchData, parentCell) == 96, "ProjectileLaunchData parentCell offset");
-static_assert(offsetof(ProjectileLaunchData, spell) == 104, "ProjectileLaunchData spell offset");
-static_assert(offsetof(ProjectileLaunchData, autoAim) == 150, "ProjectileLaunchData autoAim offset");
-static_assert(offsetof(ProjectileLaunchData, useOrigin) == 151, "ProjectileLaunchData useOrigin offset");
+static_assert(offsetof(ProjectileLaunchData, Origin) == 0, "ProjectileLaunchData origin offset");
+static_assert(offsetof(ProjectileLaunchData, pProjectileBase) == 24, "ProjectileLaunchData projectileBase offset");
+static_assert(offsetof(ProjectileLaunchData, pShooter) == 32, "ProjectileLaunchData shooter offset");
+static_assert(offsetof(ProjectileLaunchData, FromWeapon) == 48, "ProjectileLaunchData fromWeapon offset");
+static_assert(offsetof(ProjectileLaunchData, fZAngle) == 76, "ProjectileLaunchData zAngle offset");
+static_assert(offsetof(ProjectileLaunchData, fXAngle) == 80, "ProjectileLaunchData xAngle offset");
+static_assert(offsetof(ProjectileLaunchData, fYAngle) == 84, "ProjectileLaunchData yAngle offset");
+static_assert(offsetof(ProjectileLaunchData, pParentCell) == 96, "ProjectileLaunchData parentCell offset");
+static_assert(offsetof(ProjectileLaunchData, pSpell) == 104, "ProjectileLaunchData spell offset");
+static_assert(offsetof(ProjectileLaunchData, bAutoAim) == 150, "ProjectileLaunchData autoAim offset");
+static_assert(offsetof(ProjectileLaunchData, bUseOrigin) == 151, "ProjectileLaunchData useOrigin offset");
 static_assert(offsetof(BGSObjectInstance, instanceData) == 8, "BGSObjectInstance instanceData offset");
 static_assert(offsetof(TBO_InstanceData, refCount) == 8, "TBO_InstanceData refCount offset");
-static_assert(offsetof(NonActorMagicCaster, ref) == 96, "NonActorMagicCaster ref offset");
-static_assert(offsetof(NonActorMagicCaster, blameActor) == 104, "NonActorMagicCaster blameActor offset");
+static_assert(offsetof(NonActorMagicCaster, pCasterObject) == 96, "NonActorMagicCaster ref offset");
+static_assert(offsetof(NonActorMagicCaster, hBlameActor) == 104, "NonActorMagicCaster blameActor offset");
 static_assert(offsetof(hknpCollisionResult, fraction) == 32, "hknpCollisionResult fraction offset");
 static_assert(offsetof(hknpCollisionResult, queryType) == 88, "hknpCollisionResult queryType offset");
 static_assert(offsetof(hknpCollisionResult, hitResult) == 92, "hknpCollisionResult hitResult offset");

@@ -153,7 +153,7 @@ typedef BSTSmartPointer<Filter> FilterPtr;
 template <class Key, class Value> struct FilterEntry {
     Key key;
     Value value;
-    FilterEntry *next;
+    FilterEntry *pNext;
 };
 
 struct FilterTable;

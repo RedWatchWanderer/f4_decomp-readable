@@ -87,7 +87,7 @@ public:
     TESCustomPackageData* GetCustomPackageData() const;
 
     char pad00[0x70];
-    TESQuest* ownerQuest;  // 70
+    TESQuest* pOwnerQuest;  // 70
 };
 
 
@@ -104,9 +104,9 @@ public:
     void SetProcedureExecState(IProcedureTreeExecState* state);
     void ResetFlagsFromBasePackage();
 
-    BSSpinLock packageLock;          // 00
-    TESPackage* package;             // 08
-    CustomActorPackageData* data;    // 10
+    BSSpinLock PackageLock;          // 00
+    TESPackage* pPackage;             // 08
+    CustomActorPackageData* pData;    // 10
 };
 
 class BGSProcessParams
@@ -115,33 +115,33 @@ public:
     BGSProcessParams(Actor& actor, ActorPackage& package, TESQuest* quest, BGSPackageDataList& packageData,
                      bool resetFlags, IVisitProcedures& visitor, float timeDelta, bool succeeded, bool initOnly);
 
-    Actor* actor;                 // 00
-    TESQuest* quest;              // 08
-    BGSPackageDataList* data;     // 10
-    ActorPackage* package;        // 18
-    IVisitProcedures* visitor;    // 20
-    float timeDelta;              // 28
-    uint32_t level;               // 2c
-    bool succeeded;               // 30
-    bool resetFlags;              // 31
-    bool reprocess;               // 32
-    bool done;                    // 33
-    bool initOnly;                // 34
+    Actor* rProcessingActor;                 // 00
+    TESQuest* pQuest;              // 08
+    BGSPackageDataList* PackageData;     // 10
+    ActorPackage* rActorPackage;        // 18
+    IVisitProcedures* rVisitor;    // 20
+    float fSeconds;              // 28
+    uint32_t eProcessLevel;               // 2c
+    bool bPackageDone;               // 30
+    bool bEvaluateConditions;              // 31
+    bool bContinueProcessing;               // 32
+    bool bProcedureControlsSpeedAtPathEnd;                    // 33
+    bool bLoadIntoFurniture;                // 34
 };
 
 class BGSProcessContext
 {
 public:
     BGSProcessContext(BGSProcessParams& params, IProcedureTreeExecState* execState, bool succeedsPackage) :
-        params(&params), execState(execState), nodeDone(false), nodeSucceeded(false), succeedsPackage(succeedsPackage)
+        rParams(&params), rExecState(execState), bNodeDone(false), bNodeSucceeded(false), bSuccessCompletesPackage(succeedsPackage)
     {
     }
 
-    BGSProcessParams* params;            // 00
-    IProcedureTreeExecState* execState;  // 08
-    bool nodeDone;                       // 10
-    bool nodeSucceeded;                  // 11
-    bool succeedsPackage;                // 12
+    BGSProcessParams* rParams;            // 00
+    IProcedureTreeExecState* rExecState;  // 08
+    bool bNodeDone;                       // 10
+    bool bNodeSucceeded;                  // 11
+    bool bSuccessCompletesPackage;                // 12
 };
 
 class MemoryContextScope
@@ -167,15 +167,15 @@ bool AIProcess::VisitProcedureTree(Actor& arActor, ActorPackage& arActorPack, IV
                                    bool abEvaluateConditions, bool abPackageDone, bool abLoadIntoFurniture)
 {
     MemoryContextScope scope(0x70);
-    arActorPack.packageLock.Lock();
+    arActorPack.PackageLock.Lock();
     bool result = false;
-    TESPackage* ppack = arActorPack.package;
+    TESPackage* ppack = arActorPack.pPackage;
     if (ppack) {
         TESCustomPackageData* pcustomData = ppack->GetCustomPackageData();
         if (pcustomData) {
             const IProcedureTreeItem* tree = pcustomData->GetProcedureTree();
-            if (tree && arActorPack.data) {
-                BGSPackageDataList& packageData = arActorPack.data->packageData;
+            if (tree && arActorPack.pData) {
+                BGSPackageDataList& packageData = arActorPack.pData->packageData;
                 IProcedureTreeExecState* execState = arActorPack.GetProcedureExecState();
                 if (!execState) {
                     execState = tree->CreateExecState();
@@ -184,22 +184,22 @@ bool AIProcess::VisitProcedureTree(Actor& arActor, ActorPackage& arActorPack, IV
                 if (abEvaluateConditions) {
                     arActorPack.ResetFlagsFromBasePackage();
                 }
-                BGSProcessParams processParams(arActor, arActorPack, ppack->ownerQuest, packageData, abEvaluateConditions, arVisitor,
+                BGSProcessParams processParams(arActor, arActorPack, ppack->pOwnerQuest, packageData, abEvaluateConditions, arVisitor,
                                         afSeconds, abPackageDone, abLoadIntoFurniture);
                 BGSProcessContext processContext(processParams, execState, tree->GetSuccessCompletesPackage());
                 uint32_t passes = 0;
                 bool running;
                 do {
-                    processParams.reprocess = false;
+                    processParams.bContinueProcessing = false;
                     tree->Process(processContext);
                     ++passes;
                     running = GetActorPackageThatIsRunning() == &arActorPack;
-                } while (processParams.reprocess && passes < 20 && running);
-                result = running && processParams.succeeded;
+                } while (processParams.bContinueProcessing && passes < 20 && running);
+                result = running && processParams.bPackageDone;
             }
         }
     }
-    arActorPack.packageLock.Unlock();
+    arActorPack.PackageLock.Unlock();
     return result;
 }
 }   // namespace ns_AIProcess_VisitProcedureTree
@@ -243,9 +243,9 @@ public:
 	BSSpinLock PackageLock;        // 00
 	TESPackage* pPackage;          // 08
 	char unk10[0x24 - 0x10];
-	unsigned int uiPackageFlags;   // 24
+	unsigned int iModifiedPackageFlag;   // 24
 
-	bool IsPackageFlagSet(unsigned int auiFlag) const { return (uiPackageFlags >> auiFlag) & 1; }
+	bool IsPackageFlagSet(unsigned int auiFlag) const { return (iModifiedPackageFlag >> auiFlag) & 1; }
 };
 
 // src: PC_PDB_2019 (IVisitProcedures, BGSVisitProceduresInitActorAnimPose)
@@ -636,7 +636,7 @@ public:
 
     uint64_t SourceFiles_pArray;
     uint32_t iFormFlags;
-    uint32_t formID;
+    uint32_t iFormID;
     uint16_t sInGameFormFlags;
     uint8_t formType;
     uint8_t unk1b[5];
@@ -690,9 +690,9 @@ public:
     uint32_t iPackFlags;
     char pad24[0x38 - 0x24];
     PackageLocation* pPackLoc;
-    PackageTarget* pPackTarget;
+    PackageTarget* pPackTarg;
     char pad48[0xc0 - 0x48];
-    int iProcedureType;
+    int ePROCEDURE_TYPE;
 };
 
 class ActorPackage
@@ -1014,12 +1014,12 @@ void AIProcess::CreateFollowforEscort(Actor* apActor, TESPackage* apEscort)
             pPackage->SetPackageLocation(CurrentPackage.pPackage->pPackLoc);
             PackageLocation* pLocation = pPackage->pPackLoc;
             pLocation->SetRadius(apEscort->GetEscortFollowDistance());
-            pPackage->SetPackageTarget(CurrentPackage.pPackage->pPackTarget);
-            pPackage->iProcedureType = 6;
-            pPackage->pPackTarget->SetTargType(PACK_TARG_REFERENCE);
-            pPackage->pPackTarget->SetTargReference(apActor);
-            PackageTarget* pPackTarget = pPackage->pPackTarget;
-            pPackTarget->SetTargValue(apEscort->pPackTarget->GetTargValue());
+            pPackage->SetPackageTarget(CurrentPackage.pPackage->pPackTarg);
+            pPackage->ePROCEDURE_TYPE = 6;
+            pPackage->pPackTarg->SetTargType(PACK_TARG_REFERENCE);
+            pPackage->pPackTarg->SetTargReference(apActor);
+            PackageTarget* pPackTarget = pPackage->pPackTarg;
+            pPackTarget->SetTargValue(apEscort->pPackTarg->GetTargValue());
             pPackage->CopyAllFlags(apEscort);
             AIProcess* ptargetAIProc = pTarget->pCurrentProcess;
             ptargetAIProc->fHourLastProcessed = AIProcess_fCurrentGameHour;
@@ -1065,11 +1065,11 @@ public:
     HandleRefObject handleRef;
 };
 
-class NiPointerTESObjectREFR {
+class BSPointerHandleSmartPointer {
 public:
-    NiPointerTESObjectREFR() : ptr(0) {}
-    ~NiPointerTESObjectREFR() {
-        TESObjectREFR* object = ptr;
+    BSPointerHandleSmartPointer() : m_pObject(0) {}
+    ~BSPointerHandleSmartPointer() {
+        TESObjectREFR* object = m_pObject;
         if (!object) return;
         HandleRefObject* ref = &object->handleRef;
         long previous = _InterlockedExchangeAdd(&ref->refCount, -1);
@@ -1077,7 +1077,7 @@ public:
         if ((previous & 0x3ff) == 0)
             ((void (*)(HandleRefObject*))ref->vtable[1])(ref);
     }
-    TESObjectREFR* ptr;
+    TESObjectREFR* m_pObject;
 };
 
 struct PackageHandle {
@@ -1095,10 +1095,10 @@ public:
 class ActorPackage {
 public:
     char pad0[8];
-    TESPackage* package;
-    ActorPackageData* data;
+    TESPackage* pPackage;
+    ActorPackageData* pData;
     char pad1[4];
-    int flags;
+    int iCurrentProcedureIndex;
     char pad2[16];
 };
 
@@ -1120,7 +1120,7 @@ public:
     virtual void CreateDuplicateForm() = 0;
     virtual bool AddChange(unsigned int) = 0;
     char pad0[0x100 - 8];
-    ExtraDataList* extraDataList;
+    ExtraDataList* spExtraList;
 };
 
 class AIProcess {
@@ -1138,25 +1138,25 @@ public:
 
 void AIProcess::SavePackageToExtraData(Actor* apMob)
 {
-    if (!CurrentPackage.package || TESPackage_GetIsCreated(CurrentPackage.package))
+    if (!CurrentPackage.pPackage || TESPackage_GetIsCreated(CurrentPackage.pPackage))
         return;
 
-    NiPointerTESObjectREFR sptarget;
+    BSPointerHandleSmartPointer sptarget;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&hTarget, &sptarget);
 
     const unsigned char flags = ucLowProcessFlags;
-    ExtraDataList_SetPackageExtra(apMob->extraDataList, CurrentPackage.package, CurrentPackage.flags, hTarget,
+    ExtraDataList_SetPackageExtra(apMob->spExtraList, CurrentPackage.pPackage, CurrentPackage.iCurrentProcedureIndex, hTarget,
                   (flags >> 1) & 1, flags & 1, (flags >> 5) & 1);
 
     apMob->AddChange(0x80000000u);
 
-    ActorPackageData* pinstanceData = CurrentPackage.data;
+    ActorPackageData* pinstanceData = CurrentPackage.pData;
     if (pinstanceData) {
         ActorPackage_StealInstanceData(&CurrentPackage);
-        ActorPackageData* pExtraActorPD = ExtraDataList_GetActorPackageData(apMob->extraDataList);
+        ActorPackageData* pExtraActorPD = ExtraDataList_GetActorPackageData(apMob->spExtraList);
         if (pExtraActorPD)
             delete pExtraActorPD;
-        ExtraDataList_SetActorPackageData(apMob->extraDataList, pinstanceData);
+        ExtraDataList_SetActorPackageData(apMob->spExtraList, pinstanceData);
     }
 }
 }   // namespace ns_AIProcess_SavePackageToExtraData
@@ -1201,8 +1201,8 @@ public:
 
 struct MiddleHighProcessData {
     unsigned char otherData[0x280];
-    BSSpinLock equippedItemsLock;
-    BSTArray<EquippedItem> equippedItems;
+    BSSpinLock EquippedItemsLock;
+    BSTArray<EquippedItem> EquippedItems;
 };
 
 class MiddleLowProcessData;
@@ -1211,30 +1211,30 @@ public:
     BGSObjectInstance GetEquippedItem(const BGSEquipSlot* slot) const;
 private:
     BSSpinLock* AIProcess_GetEquippedItemArrayLock() const;
-    MiddleLowProcessData* lowProcess;
-    MiddleHighProcessData* middleHigh;
+    MiddleLowProcessData* pMiddleLow;
+    MiddleHighProcessData* pMiddleHigh;
 };
 
 // src: PC_PDB_2019 0x140e2bf70
 BGSObjectInstance AIProcess::GetEquippedItem(const BGSEquipSlot* apSlot) const
 {
     BSAutoLock<BSSpinLock> lock(AIProcess_GetEquippedItemArrayLock());
-    MiddleHighProcessData* process = middleHigh;
+    MiddleHighProcessData* process = pMiddleHigh;
     uint32_t match;
     if (process) {
-        const uint32_t count = process->equippedItems.size;
+        const uint32_t count = process->EquippedItems.size;
         match = uint32_t(-1);
         for (uint32_t index = 0; index < count; ++index) {
             if (match != uint32_t(-1))
                 break;
-            const BGSEquipSlot* candidateSlot = process->equippedItems[index].equipSlot;
+            const BGSEquipSlot* candidateSlot = process->EquippedItems[index].equipSlot;
             if (candidateSlot->CheckForSlotConflict(apSlot))
                 match = index;
         }
     } else {
         match = uint32_t(-1);
     }
-    return match != uint32_t(-1) ? (middleHigh->equippedItems.GetData() + match)->item : BGSObjectInstance();
+    return match != uint32_t(-1) ? (pMiddleHigh->EquippedItems.GetData() + match)->item : BGSObjectInstance();
 }
 }   // namespace ns_AIProcess_GetEquippedItem_BGSEquipSlot
 
@@ -1631,7 +1631,7 @@ public:
 
 struct InventoryEvent
 {
-    unsigned int uiType;
+    unsigned int eEvent;
     BGSEquipIndex EquipIndex;
 };
 
@@ -1827,8 +1827,8 @@ struct MiddleHighProcessData
 // What changed in the actor's inventory.
 struct InventoryEvent
 {
-    uint32_t eType;     // +0x00
-    uint32_t uiStackID; // +0x04
+    uint32_t eEvent;     // +0x00
+    uint32_t EquipIndex; // +0x04
 };
 
 class MiddleLowProcessData;
@@ -1866,8 +1866,8 @@ void AIProcess::ClearEquippedItems(Actor* apActor)
         {
             static_cast < EquippedWeaponData * >(rItem.spData.m_pObject)->ReleaseSounds(false);
             InventoryEvent kEvent;
-            kEvent.uiStackID = rItem.uiStackID;
-            kEvent.eType = 0;
+            kEvent.EquipIndex = rItem.uiStackID;
+            kEvent.eEvent = 0;
             AIProcess_NotifyInventoryEvent(kEvent);
         }
     }
@@ -2038,7 +2038,7 @@ TESObjectREFR *GetLocationForPackage(AIProcess *process, Actor *apActor, TESPack
 // @f4 0x140e2d800  game/ai/AIProcess.cpp:3726
 namespace ns_AIProcess_UpdateMiddleLow {
 struct Owner;
-struct Point { float x, y, z; };
+struct NiPoint3 { float x, y, z; };
 class NiRefObject
 {
 public:
@@ -2170,7 +2170,7 @@ struct Actor {
     virtual void QCanUpdateSync(); virtual void GetAllowPromoteToPersistent(); virtual void DoesFloat(); virtual void CheckForCurrentAliasPackage(); virtual void GetCurrentScene(); virtual void SetCurrentScene(); virtual void UpdateInDialogue(); virtual void GetExclusiveBranch();
     virtual void SetExclusiveBranch(); virtual void StopCurrentDialogue(); virtual void FadeCurrentDialogue(); virtual void PauseCurrentDialogue(); virtual void ResumeCurrentDialogue(); virtual void SetActorCause(); virtual void GetActorCause(); virtual void GetActorWidthOrRefDiameter();
     virtual void GetActorHeightOrRefBound();
-    virtual Point* GetRotation(Point*);
+    virtual NiPoint3* GetRotation(NiPoint3*);
 };
 struct TESPackage {
     virtual void V00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent(); virtual void V05(); virtual void V06(); virtual void InitializeData();
@@ -2193,9 +2193,9 @@ struct TESForm {
     virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
     virtual bool UsesHeading();
 };
-struct PackageNode {
-    void* value; PackageNode* next;
-    bool IsEmpty() const { return !next && !value; }
+struct BSSimpleList_ObjectstoAcquire_ptr {
+    void* m_item; BSSimpleList_ObjectstoAcquire_ptr* m_pkNext;
+    bool IsEmpty() const { return !m_pkNext && !m_item; }
 };
 struct ReferenceCounter {
     virtual void Destroy();
@@ -2215,7 +2215,7 @@ struct AIProcess {
     float CurrentPackage_fPackageStartTime;
     char evaluation[0x24];
     int iNumberItemsActivate;
-    PackageNode ObjectList;
+    BSSimpleList_ObjectstoAcquire_ptr ObjectList;
     void UpdateMiddleLow(Actor* actor);
 };
 extern Reference* pPlayer_2;
@@ -2244,8 +2244,8 @@ extern unsigned char Calendar_GetDay(void*);
 extern float TESPackage_GetPackageRadiusActorToLocation(TESPackage*,Actor*,int);
 extern void* TESPackage_GetLocationWorld(TESPackage*,Actor*);
 extern void* TESPackage_GetLocationCell(TESPackage*,Actor*);
-extern Point* TESPackage_GetLocationCoord(TESPackage*,Point*,Actor*);
-extern void Actor_SetPathfindingGoal_NiPoint3(Actor*,Point*,void*,void*,float,void*);
+extern NiPoint3* TESPackage_GetLocationCoord(TESPackage*,NiPoint3*,Actor*);
+extern void Actor_SetPathfindingGoal_NiPoint3(Actor*,NiPoint3*,void*,void*,float,void*);
 extern int Actor_GetProcessLevel(Actor*);
 extern void Actor_SetHeading_float(Actor*,float);
 extern void AIProcess_AddToProcedureIndexRunning(AIProcess*,Actor*,int32_t);
@@ -2278,7 +2278,7 @@ extern void AIProcess_PackageDone(AIProcess*,Actor*,TESPackage*);
 extern bool TESPackage_GetOncePerDay(TESPackage*);
 extern bool TESPackage_GetIsCreated(TESPackage*);
 extern void Actor_SetRunOnceExtraPackage(Actor*,TESPackage*,unsigned char);
-extern void BSSimpleList_ObjectstoAcquire_Remove(PackageNode*,void**,void*,void*);
+extern void BSSimpleList_ObjectstoAcquire_Remove(BSSimpleList_ObjectstoAcquire_ptr*,void**,void*,void*);
 extern void AIProcess_SetProcedureIndexRunning(AIProcess*,int);
 
 static bool AtDestination(TESPackage* package,Actor* actor) {
@@ -2333,7 +2333,7 @@ void AIProcess::UpdateMiddleLow(Actor* actor) {
             switch (Procedure(this,CurrentPackage_pPackage)) {
             case 0: {
                 Reference* target=0;
-                Point points[2];
+                NiPoint3 points[2];
                 if (location) target=PackageLocation_GetLocReference(location);
                 if (!target) target=spgenericloc;
                 if (!AtDestination(CurrentPackage_pPackage,actor) && !Actor_IsPathing(actor)) {
@@ -2442,7 +2442,7 @@ void AIProcess::UpdateMiddleLow(Actor* actor) {
             if (owner) ReleaseOwner(owner,1);
             owner=0;
             while (!ObjectList.IsEmpty()) {
-                void* pobj=ObjectList.value;
+                void* pobj=ObjectList.m_item;
                 if (pobj) ReleaseOwner(static_cast<Owner*>(pobj),1);
                 BSSimpleList_ObjectstoAcquire_Remove(&ObjectList,&pobj,0,0);
             }
@@ -2562,12 +2562,12 @@ public:
 // TESPackage::Load restores the trailing fields individually.
 struct PACKAGE_DATA
 {
-    unsigned int packageFlags; // inferred
-    char packageType; // inferred
-    unsigned char uiUnknown05; // meaning unknown
-    unsigned char uiUnknown06; // meaning unknown
-    unsigned short uiUnknown08; // meaning unknown
-    unsigned short uiUnknown0A; // meaning unknown
+    unsigned int iPackFlags; // inferred
+    char cPackType; // inferred
+    unsigned char cInterruptOverrideType; // meaning unknown
+    unsigned char ucMaxSpeed; // meaning unknown
+    unsigned short iFOBehaviorFlags; // meaning unknown
+    unsigned short iPackageSpecificFlags; // meaning unknown
 };
 
 class TESPackage : public TESForm
@@ -2631,7 +2631,7 @@ extern int iNumberActorsAllowedToFollowPlayer_uValue_str;
 // src: PC_PDB_2019 0x140e2ee10
 void AIProcess::ProcessFollow_Low(Actor* apActor)
 {
-    if (CurrentPackage.pPackage && ((CurrentPackage.pPackage->PackData.packageFlags >> 16) & 1))
+    if (CurrentPackage.pPackage && ((CurrentPackage.pPackage->PackData.iPackFlags >> 16) & 1))
     {
         if (pPlayer_2->IsPlayerFollower(apActor))
             return;
@@ -2650,7 +2650,7 @@ void AIProcess::ProcessFollow_Low(Actor* apActor)
     }
     if (!sptarget || (CurrentPackage.pPackage->pPackLoc &&
         CurrentPackage.pPackage->IsActorAtLocation(apActor, false, -1.0f, false) &&
-        CurrentPackage.pPackage->PackData.packageType == 1))
+        CurrentPackage.pPackage->PackData.cPackType == 1))
     {
         AddToProcedureIndexRunning(apActor, 1);
         if (CurrentPackage.pPackage->GetIsCreated())
@@ -2712,26 +2712,26 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 template <class T>
 class NiPointer {
 public:
-    NiPointer() : ptr(nullptr) {}
+    NiPointer() : m_pObject(nullptr) {}
     NiPointer& operator=(NiPointer&& other)
     {
         if (this != &other) {
-            if (ptr)
-                ptr->DecRefCount();
-            ptr = other.ptr;
-            other.ptr = nullptr;
+            if (m_pObject)
+                m_pObject->DecRefCount();
+            m_pObject = other.m_pObject;
+            other.m_pObject = nullptr;
         }
         return *this;
     }
     ~NiPointer()
     {
-        if (ptr)
-            ptr->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
-    T* get() const { return ptr; }
+    T* get() const { return m_pObject; }
 
 private:
-    T* ptr;
+    T* m_pObject;
 };
 
 template <unsigned IndexBits, unsigned AgeBits>
@@ -2774,11 +2774,11 @@ public:
 
 class TESPackage {
 public:
-    PackageTarget* GetPackageTarget() const { return packageTarget; }
+    PackageTarget* GetPackageTarget() const { return pPackTarg; }
 
 private:
     uint8_t packageData[0x40];
-    PackageTarget* packageTarget;
+    PackageTarget* pPackTarg;
 };
 
 class AIProcess {
@@ -2790,10 +2790,10 @@ private:
     TESObjectREFR* GetLocationForPackage(Actor* actor, TESPackage* package, bool useCurrentLocation);
 
     uint8_t beforeCurrentPackage[0x20];
-    TESPackage* currentPackage;
+    TESPackage* CurrentPackage_pPackage;
     uint8_t beforeFleeHandles[0xbc - 0x28];
-    ObjectRefHandle fleeTarget;
-    ObjectRefHandle fleeLocation;
+    ObjectRefHandle hTarget;
+    ObjectRefHandle hGenericLocation;
 };
 
 extern "C" TESPackage* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(AIProcess* process);
@@ -2803,22 +2803,22 @@ void AIProcess::ProcessFleeNonCombat_Low(Actor* apActor)
 {
     TESPackage* package = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this);
     if (!package)
-        package = currentPackage;
+        package = CurrentPackage_pPackage;
 
     NiPointer<TESObjectREFR> target;
     {
         NiPointer<TESObjectREFR> sptarget;
-        ObjectRefHandleManager::GetSmartPointer(fleeTarget, sptarget);
+        ObjectRefHandleManager::GetSmartPointer(hTarget, sptarget);
         if (!sptarget.get()) {
             SetTargetForPackage(apActor);
-            ObjectRefHandleManager::GetSmartPointer(fleeTarget, sptarget);
+            ObjectRefHandleManager::GetSmartPointer(hTarget, sptarget);
         }
         target = static_cast<NiPointer<TESObjectREFR>&&>(sptarget);
     }
 
-    if (currentPackage) {
-        TESObjectREFR* location = GetLocationForPackage(apActor, currentPackage, false);
-        fleeLocation = ObjectRefHandleManager::GetHandle(location);
+    if (CurrentPackage_pPackage) {
+        TESObjectREFR* location = GetLocationForPackage(apActor, CurrentPackage_pPackage, false);
+        hGenericLocation = ObjectRefHandleManager::GetHandle(location);
     }
 
     if (PackageTarget* packageTarget = package->GetPackageTarget())
@@ -2860,17 +2860,17 @@ public:
 template <class T>
 class NiPointer {
 public:
-    NiPointer() : object(0) {}
+    NiPointer() : m_pObject(0) {}
     ~NiPointer()
     {
-        if (object)
-            object->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
 
-    T* get() const { return object; }
+    T* get() const { return m_pObject; }
 
 private:
-    T* object;
+    T* m_pObject;
 };
 
 template <class T, class Manager>
@@ -2982,8 +2982,8 @@ public:
     unsigned int GetLocationRadius(Actor* actor);
 
     char precedingLocation[0x38];
-    PackageLocation* pLocation;
-    PackageTarget* pTarget;
+    PackageLocation* pPackLoc;
+    PackageTarget* pPackTarg;
 };
 
 class IAIWorldLocation {
@@ -3015,7 +3015,7 @@ public:
 };
 
 struct ActorPackage {
-    char precedingPackage[8];
+    char PackageLock[8];
     TESPackage* pPackage;
     char followingPackage[0x20];
 };
@@ -3073,8 +3073,8 @@ void AIProcess::ProcessGuardStartTravelToLocation(Actor* apActor, GuardActorPack
         world = warnFrom->GetWorldSpace();
         radius = warnFrom->GetRadius();
     } else {
-        PackageLocation* ploc = package->pLocation;
-        PackageTarget* packageTarget = package->pTarget;
+        PackageLocation* ploc = package->pPackLoc;
+        PackageTarget* packageTarget = package->pPackTarg;
         if (ploc && ploc->GetLocType() == kAtEditorLocation) {
             location = NiPoint3(apActor->EditorLocCoord.x, apActor->EditorLocCoord.y, apActor->EditorLocCoord.z);
             cell = apActor->GetEditorLocationInteriorCell();
@@ -3217,8 +3217,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -3255,8 +3255,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_f9601594(manager, &pair);
         }
     }
@@ -3275,8 +3275,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -3313,8 +3313,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_d139ecb7(manager, &pair);
         }
     }
@@ -3333,8 +3333,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -3371,8 +3371,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_207bcdb4(manager, &pair);
         }
     }

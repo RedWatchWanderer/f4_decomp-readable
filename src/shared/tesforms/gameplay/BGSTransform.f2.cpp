@@ -43,7 +43,7 @@ struct NiUpdateData
     float fTime;
     NiCamera* pCamera;
     void* pFlags;
-    unsigned int uiFlags;
+    unsigned int FadeNodeDepth;
 };
 
 class LocalNiAVObject
@@ -70,8 +70,8 @@ class BGSTransform
 {
 public:
     char pad00[0x20];
-    NiPoint3 kPosition;
-    NiPoint3 kRotation;
+    NiPoint3 Data_Position;
+    NiPoint3 Data_Rotation;
     float fScale;
 public:
     void ApplyTo3D(NiAVObject* ap3D);
@@ -82,16 +82,16 @@ void ProcessForwardableRequest(void* a, void* b);
 void BGSTransform::ApplyTo3D(NiAVObject* ap3D)
 {
     if (!ap3D) return;
-    ap3D->m_kLocal.m_Translate = kPosition;
+    ap3D->m_kLocal.m_Translate = Data_Position;
     NiMatrix3 rot;
-    rot.FromEulerAnglesXYZ(kRotation.x, kRotation.y, kRotation.z);
+    rot.FromEulerAnglesXYZ(Data_Rotation.x, Data_Rotation.y, Data_Rotation.z);
     ap3D->m_kLocal.m_Rotate = rot;
     ap3D->m_kLocal.m_fScale = fabsf(fScale);
     bhkNPCollisionObject::ResetSim(ap3D, true);
     NiUpdateData UpdateData;
     UpdateData.pCamera = 0;
     UpdateData.pFlags = 0;
-    UpdateData.uiFlags = 0;
+    UpdateData.FadeNodeDepth = 0;
     UpdateData.fTime = 0.0f;
     ProcessForwardableRequest(ap3D, &UpdateData);
 }

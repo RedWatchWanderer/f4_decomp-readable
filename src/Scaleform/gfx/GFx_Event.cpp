@@ -205,22 +205,22 @@ void* Scaleform_GFx_KeyboardState_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 struct Entry
 {
-    unsigned int ui0;       // +0
-    unsigned short us4;     // +4
+    unsigned int wcharCode;       // +0
+    unsigned short code;     // +4
     char cPad0[2];
-    unsigned int ui8;       // +8
-    unsigned char ucC;      // +0xC
-    unsigned char ucD;      // +0xD
+    unsigned int event;       // +8
+    unsigned char ascii;      // +0xC
+    unsigned char keyMods;      // +0xD
     char cPad1[2];
 };
 
 class Reader
 {
 public:
-    Entry m_aEntries[0x64];    // 0x0
-    char cPad0[4];             // 0x640
-    unsigned int uiIndex;      // 0x644
-    unsigned int uiCount;      // 0x648
+    Entry Buffer[0x64];    // 0x0
+    char PutIdx[4];             // 0x640
+    unsigned int GetIdx;      // 0x644
+    unsigned int Count;      // 0x648
 
     bool ReadEntry(unsigned short* pusVal4, unsigned char* pucValC, unsigned int* puiVal0,
                    unsigned int* puiVal8, layout::KeyModifiers* pucValD);
@@ -229,19 +229,19 @@ public:
 bool Reader::ReadEntry(unsigned short* pusVal4, unsigned char* pucValC, unsigned int* puiVal0,
                        unsigned int* puiVal8, layout::KeyModifiers* pucValD)
 {
-    if (this->uiCount > 0)
+    if (this->Count > 0)
     {
-    *pusVal4 = this->m_aEntries[this->uiIndex].us4;
-    *pucValC = this->m_aEntries[this->uiIndex].ucC;
-    *puiVal0 = this->m_aEntries[this->uiIndex].ui0;
-    *puiVal8 = this->m_aEntries[this->uiIndex].ui8;
+    *pusVal4 = this->Buffer[this->GetIdx].code;
+    *pucValC = this->Buffer[this->GetIdx].ascii;
+    *puiVal0 = this->Buffer[this->GetIdx].wcharCode;
+    *puiVal8 = this->Buffer[this->GetIdx].event;
 
     if (pucValD)
-        pucValD->States = this->m_aEntries[this->uiIndex].ucD;
+        pucValD->States = this->Buffer[this->GetIdx].keyMods;
 
-    this->uiIndex++;
-    this->uiIndex = (this->uiIndex >= 0x64) ? 0 : this->uiIndex;
-    this->uiCount--;
+    this->GetIdx++;
+    this->GetIdx = (this->GetIdx >= 0x64) ? 0 : this->GetIdx;
+    this->Count--;
 
     return true;
     }
@@ -341,7 +341,7 @@ public:
     bool IsKeyDown(int code) const;
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pListener;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -543,8 +543,8 @@ public:
     uint64_t unk648;
     uint64_t unk650;
     uint64_t unk658;
-    uint32_t unk660;
-    uint8_t unk664;
+    uint32_t KeyQueue_Count;
+    uint8_t KeyboardIndex;
     uint8_t Keymap[(KeysCount + 7) / 8];   // 665
 };
 }}
@@ -657,26 +657,26 @@ struct KeyQueue;
 struct KeyQueue
 {
     uint8_t pad0[0x640];
-    unsigned int m640; // +0x640
+    unsigned int PutIdx; // +0x640
     uint8_t pad644[0x4];
-    unsigned int m648; // +0x648
+    unsigned int Count; // +0x648
     void Put(short apArg2, unsigned char apArg3, unsigned long apArg4, int apArg5, unsigned char apArg6);
 };
 
 
 void KeyQueue::Put(short code, unsigned char ascii, unsigned long wcharCode, int event, unsigned char specialKeysState)
 {
-    if (m648 < 0x64)
+    if (Count < 0x64)
     {
-        (*(unsigned short*)((uint8_t*)this + (((unsigned __int64)(unsigned int)m640) + ((unsigned __int64)(unsigned int)m640)) * 8 + 0x4)) = code;
-        (*(unsigned char*)((uint8_t*)this + (((unsigned __int64)(unsigned int)m640) + ((unsigned __int64)(unsigned int)m640)) * 8 + 0xc)) = ascii;
-        (*(int*)((uint8_t*)this + (((unsigned __int64)(unsigned int)m640) + ((unsigned __int64)(unsigned int)m640)) * 8)) = wcharCode;
-        (*(int*)((uint8_t*)this + (((unsigned __int64)(unsigned int)m640) + ((unsigned __int64)(unsigned int)m640)) * 8 + 0x8)) = event;
-        (*(unsigned char*)((uint8_t*)this + (((unsigned __int64)(unsigned int)m640) + ((unsigned __int64)(unsigned int)m640)) * 8 + 0xd)) = specialKeysState;
-        ++m640;
-        int value2 = (m640 >= 0x64 ? 0 : m640);
-        ++m648;
-        m640 = value2;
+        (*(unsigned short*)((uint8_t*)this + (((unsigned __int64)(unsigned int)PutIdx) + ((unsigned __int64)(unsigned int)PutIdx)) * 8 + 0x4)) = code;
+        (*(unsigned char*)((uint8_t*)this + (((unsigned __int64)(unsigned int)PutIdx) + ((unsigned __int64)(unsigned int)PutIdx)) * 8 + 0xc)) = ascii;
+        (*(int*)((uint8_t*)this + (((unsigned __int64)(unsigned int)PutIdx) + ((unsigned __int64)(unsigned int)PutIdx)) * 8)) = wcharCode;
+        (*(int*)((uint8_t*)this + (((unsigned __int64)(unsigned int)PutIdx) + ((unsigned __int64)(unsigned int)PutIdx)) * 8 + 0x8)) = event;
+        (*(unsigned char*)((uint8_t*)this + (((unsigned __int64)(unsigned int)PutIdx) + ((unsigned __int64)(unsigned int)PutIdx)) * 8 + 0xd)) = specialKeysState;
+        ++PutIdx;
+        int value2 = (PutIdx >= 0x64 ? 0 : PutIdx);
+        ++Count;
+        PutIdx = value2;
     }
 }
 }   // namespace ns_Scaleform_GFx_KeyboardState_KeyQueue_Put
@@ -689,7 +689,7 @@ struct KeyQueue
 {
     uint8_t pad0[0x640];
     void* m640; // +0x640
-    int m648; // +0x648
+    int Count; // +0x648
     void ResetState();
 };
 
@@ -698,7 +698,7 @@ void memset_2(KeyQueue*, int, int);
 void KeyQueue::ResetState()
 {
     m640 = 0;
-    m648 = 0;
+    Count = 0;
     memset_2(this, 0, 0x640);
 }
 }   // namespace ns_Scaleform_GFx_KeyboardState_KeyQueue_ResetState
@@ -799,7 +799,7 @@ namespace Scaleform
 class KeyModifiers
 {
 public:
-    uint8_t unknown000;
+    uint8_t States;
 };
 }
 
@@ -883,7 +883,7 @@ namespace Scaleform
     class KeyModifiers
     {
     public:
-        uint8_t unknown000;
+        uint8_t States;
     };
 
     namespace GFx
@@ -932,27 +932,27 @@ void Scaleform::GFx::KeyboardState::SetKeyUp(int code, unsigned char ascii, Scal
 struct Obj
 {
     char pad[16];
-    __int64 f;
+    __int64 pListener;
     void Scaleform_GFx_KeyboardState_SetListener(__int64 v);
 };
 
 void Obj::Scaleform_GFx_KeyboardState_SetListener(__int64 v)
 {
-    f = v;
+    pListener = v;
 }
 
 // @f4 0x1421ad5b0  Scaleform/kernel/sf_keycodes.h:210
 struct FlagsByte
 {
-    uint8_t flags;
+    uint8_t States;
 };
 
 void Scaleform_KeyModifiers_SetNumToggled(FlagsByte* obj, uint8_t set)
 {
     if (set)
-        obj->flags |= 0x10;
+        obj->States |= 0x10;
     else
-        obj->flags &= 0xef;
+        obj->States &= 0xef;
 }
 
 // @f4 0x1421ad5c0  Scaleform/kernel/sf_keycodes.h:211
@@ -984,15 +984,15 @@ namespace Scaleform
 // @f4 0x1421ad5d0  Scaleform/kernel/sf_keycodes.h:206
 struct FlagByte
 {
-    uint8_t flags;
+    uint8_t States;
 };
 
 void Scaleform_KeyModifiers_SetShiftPressed(FlagByte* object, bool set)
 {
     if (set)
-        object->flags |= 1;
+        object->States |= 1;
     else
-        object->flags &= 0xfe;
+        object->States &= 0xfe;
 }
 
 // @f4 0x1421ad5e0  Scaleform/gfx/GFx_Event.cpp:204
@@ -1019,12 +1019,12 @@ class KeyboardState
 public:
     void UpdateListeners(const EventId& event);
     uint8_t unknown000[0x10];
-    ListenerNode* listener;
+    ListenerNode* pListener;
 };
 
 void KeyboardState::UpdateListeners(const EventId& evt)
 {
-    ListenerNode* node = listener;
+    ListenerNode* node = pListener;
     if (node != NULL)
         node->unknown018();
 }

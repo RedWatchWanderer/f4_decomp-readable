@@ -400,7 +400,7 @@ class RaceSubGraphData {
 public:
     void RemoveDataForRace(unsigned int auiRaceFormID);
     void DecrementUseCount();
-    void IncrementUseCount() { ++cUseCount; }
+    void IncrementUseCount() { ++ucUseCount; }
 
     uint64_t unk000;
     uint64_t unk008;
@@ -465,7 +465,7 @@ public:
     uint64_t unk1E0;
     uint64_t unk1E8;
     uint64_t unk1F0;
-    uint8_t cUseCount;
+    uint8_t ucUseCount;
 };
 
 class BGSAnimationSubGraphDataSingleton {
@@ -477,10 +477,10 @@ private:
 
     uint64_t unk00;
     BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> RaceToSubGraphDataIndexMap;
-    RaceSubGraphData* pRaceSubGraphData;
+    RaceSubGraphData* RaceSubGraphDataA_pBuffer;
     uint32_t RaceSubGraphDataA_iAllocSize;
     uint32_t unk44;
-    uint32_t uiRaceSubGraphDataCount;
+    uint32_t RaceSubGraphDataA_iSize;
     uint32_t unk4C;
     BSReadWriteLock DataLock;
 };
@@ -493,14 +493,14 @@ bool BGSAnimationSubGraphDataSingleton::AddMatchedRace(unsigned int auiRaceFormI
 
     unsigned int uiindexToWrite = GetOrCreateSubGraphIndex(auiRaceToMatch, false);
     unsigned int uiindex;
-    if (RaceToSubGraphDataIndexMap.GetAt(auiRaceFormID, uiindex) && uiindex < uiRaceSubGraphDataCount) {
-        pRaceSubGraphData[uiindex].RemoveDataForRace(auiRaceFormID);
-        pRaceSubGraphData[uiindex].DecrementUseCount();
+    if (RaceToSubGraphDataIndexMap.GetAt(auiRaceFormID, uiindex) && uiindex < RaceSubGraphDataA_iSize) {
+        RaceSubGraphDataA_pBuffer[uiindex].RemoveDataForRace(auiRaceFormID);
+        RaceSubGraphDataA_pBuffer[uiindex].DecrementUseCount();
     }
 
     if (uiindexToWrite != 0xffffffff) {
         RaceToSubGraphDataIndexMap.SetAt(auiRaceFormID, uiindexToWrite);
-        pRaceSubGraphData[uiindexToWrite].IncrementUseCount();
+        RaceSubGraphDataA_pBuffer[uiindexToWrite].IncrementUseCount();
     }
     return uiindexToWrite != 0xffffffff;
 }
@@ -735,10 +735,10 @@ private:
 
     uint64_t unk00;
     BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> RaceToSubGraphDataIndexMap;
-    RaceSubGraphData* pRaceSubGraphData;
+    RaceSubGraphData* RaceSubGraphDataA_pBuffer;
     uint32_t RaceSubGraphDataA_iAllocSize;
     uint32_t unk44;
-    uint32_t uiRaceSubGraphDataCount;
+    uint32_t RaceSubGraphDataA_iSize;
     uint32_t unk4C;
     BSReadWriteLock DataLock;
 };
@@ -750,19 +750,19 @@ void BGSAnimationSubGraphDataSingleton::ClearSubGraphData(unsigned int aRaceForm
     BSAutoWriteLock lock(DataLock);
 
     unsigned int uiindex;
-    if (RaceToSubGraphDataIndexMap.RemoveAt(aRaceFormIDC, uiindex) && uiindex < uiRaceSubGraphDataCount) {
-        pRaceSubGraphData[uiindex].RemoveDataForRace(aRaceFormIDC);
-        pRaceSubGraphData[uiindex].DecrementUseCount();
+    if (RaceToSubGraphDataIndexMap.RemoveAt(aRaceFormIDC, uiindex) && uiindex < RaceSubGraphDataA_iSize) {
+        RaceSubGraphDataA_pBuffer[uiindex].RemoveDataForRace(aRaceFormIDC);
+        RaceSubGraphDataA_pBuffer[uiindex].DecrementUseCount();
     }
 }
 }   // namespace ns_BGSAnimationSubGraphDataSingleton_ClearSubGraphData
 
 // @f4 0x1400307b0  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:229
 namespace ns_BGSAnimationSubGraphDataSingleton_GetMatchedSubGraphData {
-struct Slot {
-    uint32_t key;
-    uint32_t index;
-    Slot* next;
+struct BSTScatterTableEntry_unsigned_int_unsigned_int {
+    uint32_t Key;
+    uint32_t Value;
+    BSTScatterTableEntry_unsigned_int_unsigned_int* pNext;
 };
 
 
@@ -770,9 +770,9 @@ struct BGSAnimationSubGraphDataSingleton {
     uint8_t unk00[0x14];
     uint32_t RaceToSubGraphDataIndexMap_uiSize;
     uint64_t unk18;
-    Slot* RaceToSubGraphDataIndexMap_pTerminator;
+    BSTScatterTableEntry_unsigned_int_unsigned_int* RaceToSubGraphDataIndexMap_pTerminator;
     uint64_t unk28;
-    Slot* RaceToSubGraphDataIndexMap_pTable;
+    BSTScatterTableEntry_unsigned_int_unsigned_int* RaceToSubGraphDataIndexMap_pTable;
     RaceSubGraphData* RaceSubGraphDataA_pBuffer;
     uint64_t unk40;
     uint32_t RaceSubGraphDataA_iSize;
@@ -791,16 +791,16 @@ static inline bool Find(BGSAnimationSubGraphDataSingleton* table, uint32_t key, 
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
 
-    Slot* found = 0;
+    BSTScatterTableEntry_unsigned_int_unsigned_int* found = 0;
     if (table->RaceToSubGraphDataIndexMap_pTable) {
-        Slot* slot = &table->RaceToSubGraphDataIndexMap_pTable[hash & (table->RaceToSubGraphDataIndexMap_uiSize - 1)];
-        if (slot && slot->next) {
+        BSTScatterTableEntry_unsigned_int_unsigned_int* slot = &table->RaceToSubGraphDataIndexMap_pTable[hash & (table->RaceToSubGraphDataIndexMap_uiSize - 1)];
+        if (slot && slot->pNext) {
             do {
-                if (slot->key == key) {
+                if (slot->Key == key) {
                     found = slot;
                     break;
                 }
-                slot = slot->next;
+                slot = slot->pNext;
                 if (!slot)
                     break;
             } while (slot != table->RaceToSubGraphDataIndexMap_pTerminator);
@@ -808,7 +808,7 @@ static inline bool Find(BGSAnimationSubGraphDataSingleton* table, uint32_t key, 
     }
     bool any = found != 0;
     if (any)
-        *index = found->index;
+        *index = found->Value;
     return any;
 }
 
@@ -835,31 +835,31 @@ bool BGSAnimationSubGraphDataSingleton::GetMatchedSubGraphData(uint32_t auiRaceF
 
 // @f4 0x1400309c0  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:273
 namespace ns_BGSAnimationSubGraphDataSingleton_HasSubgraphData {
-struct Object {
+struct SubGraphDataArray {
     uint8_t unk00[0x10];
-    uint32_t count;
+    uint32_t iSize;
     uint8_t unk14[0x1c];
 };
 
-struct Block {
-    Object entries[10];
+struct RaceSubGraphData {
+    SubGraphDataArray SubGraphDataArrayA[10];
     uint8_t unk1e0[0x20];
 };
 
-struct Slot {
-    uint32_t key;
-    uint32_t index;
-    Slot* next;
+struct BSTScatterTableEntry_unsigned_int_unsigned_int {
+    uint32_t Key;
+    uint32_t Value;
+    BSTScatterTableEntry_unsigned_int_unsigned_int* pNext;
 };
 
 struct BGSAnimationSubGraphDataSingleton {
     uint8_t unk00[0x14];
     uint32_t RaceToSubGraphDataIndexMap_uiSize;
     uint8_t unk18[8];
-    Slot* RaceToSubGraphDataIndexMap_pTerminator;
+    BSTScatterTableEntry_unsigned_int_unsigned_int* RaceToSubGraphDataIndexMap_pTerminator;
     uint8_t unk28[8];
-    Slot* RaceToSubGraphDataIndexMap_pTable;
-    Block* RaceSubGraphDataA_pBuffer;
+    BSTScatterTableEntry_unsigned_int_unsigned_int* RaceToSubGraphDataIndexMap_pTable;
+    RaceSubGraphData* RaceSubGraphDataA_pBuffer;
     uint8_t unk40[8];
     uint32_t RaceSubGraphDataA_iSize;
     uint8_t unk4c[4];
@@ -882,16 +882,16 @@ static inline bool Find(BGSAnimationSubGraphDataSingleton* table, uint32_t key, 
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
 
-    Slot* found = 0;
+    BSTScatterTableEntry_unsigned_int_unsigned_int* found = 0;
     if (table->RaceToSubGraphDataIndexMap_pTable) {
-        Slot* slot = &table->RaceToSubGraphDataIndexMap_pTable[hash & (table->RaceToSubGraphDataIndexMap_uiSize - 1)];
-        if (slot && slot->next) {
+        BSTScatterTableEntry_unsigned_int_unsigned_int* slot = &table->RaceToSubGraphDataIndexMap_pTable[hash & (table->RaceToSubGraphDataIndexMap_uiSize - 1)];
+        if (slot && slot->pNext) {
             do {
-                if (slot->key == key) {
+                if (slot->Key == key) {
                     found = slot;
                     break;
                 }
-                slot = slot->next;
+                slot = slot->pNext;
                 if (!slot)
                     break;
             } while (slot != table->RaceToSubGraphDataIndexMap_pTerminator);
@@ -900,7 +900,7 @@ static inline bool Find(BGSAnimationSubGraphDataSingleton* table, uint32_t key, 
 
     bool any = found != 0;
     if (any)
-        *indexOut = found->index;
+        *indexOut = found->Value;
     return any;
 }
 
@@ -913,7 +913,7 @@ bool BGSAnimationSubGraphDataSingleton::HasSubgraphData(uint32_t auiRaceFormID, 
         if (index < RaceSubGraphDataA_iSize) {
             uint32_t value = *areRole;
             uint64_t combined = (uint64_t)(value * 2) | (uint64_t)abFirst;
-            result = RaceSubGraphDataA_pBuffer[index].entries[combined].count > 0;
+            result = RaceSubGraphDataA_pBuffer[index].SubGraphDataArrayA[combined].iSize > 0;
         }
     }
     return result;
@@ -1028,18 +1028,18 @@ struct ScopedReadLock {
     }
 };
 
-struct Obj0030bf0 {
+struct BGSAnimationSubGraphDataSingleton {
     uint8_t unk00[0x50];
-    BSReadWriteLock lock50;
+    BSReadWriteLock DataLock;
 };
 
-extern void* BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(Obj0030bf0* self, uint32_t a2, void* a3);
+extern void* BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(BGSAnimationSubGraphDataSingleton* self, uint32_t a2, void* a3);
 extern void SubGraphData_operator_assign(void* a4, void* p);
 
 // src: PC_PDB_2019 0x140030bf0
-bool LocalFn(Obj0030bf0* self, uint32_t auiRaceFormID, void* arIdentifier, void* arSubgraphData) {
+bool LocalFn(BGSAnimationSubGraphDataSingleton* self, uint32_t auiRaceFormID, void* arIdentifier, void* arSubgraphData) {
     bool ok = false;
-    ScopedReadLock guard(&self->lock50);
+    ScopedReadLock guard(&self->DataLock);
     void* pgraphData = BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(self, auiRaceFormID, arIdentifier);
     if (pgraphData) {
         SubGraphData_operator_assign(arSubgraphData, pgraphData);
@@ -1067,40 +1067,40 @@ template <class K, class V>
 class BSTHashMap {
 public:
     struct Entry {
-        K key;          // 00
-        V value;        // 04
+        K Key;          // 00
+        V Value;        // 04
         Entry* pNext;   // 08
     };
     bool GetAt(const K& arKey, V& arValue) const {
         uint32_t uiHash;
         BSCRC32::GenerateCRC(uiHash, arKey, 0);
         Entry* pFound = 0;
-        if (pEntries) {
-            Entry* pEntry = &pEntries[uiHash & (uiCapacity - 1)];
+        if (pTable) {
+            Entry* pEntry = &pTable[uiHash & (uiSize - 1)];
             if (pEntry && pEntry->pNext) {
                 do {
-                    if (pEntry->key == arKey) {
+                    if (pEntry->Key == arKey) {
                         pFound = pEntry;
                         break;
                     }
                     pEntry = pEntry->pNext;
-                } while (pEntry && pEntry != pSentinel);
+                } while (pEntry && pEntry != pTerminator);
             }
         }
         bool bFound = pFound != 0;
         if (bFound)
-            arValue = pFound->value;
+            arValue = pFound->Value;
         return bFound;
     }
 
     uint64_t unk00;
     uint32_t unk08;
-    uint32_t uiCapacity;    // 0c
+    uint32_t uiSize;    // 0c
     uint32_t uiFree;        // 10
-    uint32_t uiGood;        // 14
-    Entry* pSentinel;       // 18
+    uint32_t uiLastFree;        // 14
+    Entry* pTerminator;       // 18
     uint64_t unk20;
-    Entry* pEntries;        // 28
+    Entry* pTable;        // 28
 };
 
 
@@ -1150,7 +1150,7 @@ public:
     BSTArray<unsigned int,SmallRaceArrayAllocator> OwnedRaceA;
     unsigned char ucUseCount;
 };
-struct RaceFunctorClosure { IRaceSubGraphDataFunctor* functor; };
+struct RaceFunctorClosure { IRaceSubGraphDataFunctor* arFunctor; };
 // src: PC_PDB_2019 RaceSubGraphData::ForEachSubGraphData, specialized for this callback.
 extern "C" void RaceSubGraphData_ForEachSubGraphData_lambda_2b465da3(const RaceSubGraphData*, unsigned int, const RaceFunctorClosure*);
 struct RaceIndexEntry {
@@ -1222,24 +1222,24 @@ void BGSAnimationSubGraphDataSingleton::ForEachDataOfRace(unsigned int aRaceForm
 
 // @f4 0x140030e20  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:376
 namespace ns_BGSAnimationSubGraphDataSingleton_ForEachDataOfRace_Role {
-struct Slot {
-    uint32_t key;
-    uint32_t index;
-    Slot* next;
+struct BSTScatterTableEntry_unsigned_int_unsigned_int {
+    uint32_t Key;
+    uint32_t Value;
+    BSTScatterTableEntry_unsigned_int_unsigned_int* pNext;
 };
 
 struct BGSAnimationSubGraphDataSingleton {
     uint8_t unk00[0x14];
     uint32_t RaceToSubGraphDataIndexMap_uiSize;
     uint8_t unk18[8];
-    Slot* RaceToSubGraphDataIndexMap_pTerminator;
+    BSTScatterTableEntry_unsigned_int_unsigned_int* RaceToSubGraphDataIndexMap_pTerminator;
     uint8_t unk28[8];
-    Slot* RaceToSubGraphDataIndexMap_pTable;
+    BSTScatterTableEntry_unsigned_int_unsigned_int* RaceToSubGraphDataIndexMap_pTable;
     uint8_t* RaceSubGraphDataA_pBuffer;
     uint8_t unk40[8];
     uint32_t RaceSubGraphDataA_iSize;
     uint8_t unk4c[4];
-    uint8_t lock[8];
+    uint8_t DataLock[8];
     void ForEachDataOfRace(uint32_t key, uint32_t* values, bool flag, void* extra);
 };
 
@@ -1253,16 +1253,16 @@ static inline bool Find(BGSAnimationSubGraphDataSingleton* table, uint32_t key, 
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
 
-    Slot* found = 0;
+    BSTScatterTableEntry_unsigned_int_unsigned_int* found = 0;
     if (table->RaceToSubGraphDataIndexMap_pTable) {
-        Slot* slot = &table->RaceToSubGraphDataIndexMap_pTable[hash & (table->RaceToSubGraphDataIndexMap_uiSize - 1)];
-        if (slot && slot->next) {
+        BSTScatterTableEntry_unsigned_int_unsigned_int* slot = &table->RaceToSubGraphDataIndexMap_pTable[hash & (table->RaceToSubGraphDataIndexMap_uiSize - 1)];
+        if (slot && slot->pNext) {
             do {
-                if (slot->key == key) {
+                if (slot->Key == key) {
                     found = slot;
                     break;
                 }
-                slot = slot->next;
+                slot = slot->pNext;
                 if (!slot)
                     break;
             } while (slot != table->RaceToSubGraphDataIndexMap_pTerminator);
@@ -1271,7 +1271,7 @@ static inline bool Find(BGSAnimationSubGraphDataSingleton* table, uint32_t key, 
 
     bool any = found != 0;
     if (any)
-        *index = found->index;
+        *index = found->Value;
     return any;
 }
 
@@ -1283,7 +1283,7 @@ struct ReadGuard {
 
 void BGSAnimationSubGraphDataSingleton::ForEachDataOfRace(uint32_t auiRaceFormID, uint32_t* areRole, bool abFirst, void* arFunctor)
 {
-    ReadGuard guard(lock);
+    ReadGuard guard(DataLock);
     uint32_t index;
     if (Find(this, auiRaceFormID, &index)) {
         if (index < RaceSubGraphDataA_iSize) {

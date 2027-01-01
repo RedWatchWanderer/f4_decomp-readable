@@ -65,13 +65,13 @@ class PlayerCharacter
 public:
     virtual ~PlayerCharacter();
 
-    TESFileArray* pSourceFiles;                    // 08
-    uint32_t uiFormFlags;                  // 10
-    uint32_t uiFormID;                     // 14
+    TESFileArray* SourceFiles;                    // 08
+    uint32_t iFormFlags;                  // 10
+    uint32_t iFormID;                     // 14
     uint16_t sInGameFormFlags;             // 18
     uint8_t cFormType;                     // 1a
     void* pHandleRefObjectVtable;          // 20
-    uint32_t uiHandleRefCount;             // 28
+    uint32_t m_uiRefCount;             // 28
     void* pAnimationEventSinkVtable;       // 30
     void* pGraphManagerHolderVtable;       // 38
     void* pKeywordFormBaseVtable;          // 40
@@ -125,8 +125,8 @@ public:
     static void* operator new(size_t auiSize) { return HeapAllocate(auiSize); }
     static void operator delete(void* apMemory);
 
-    uint32_t uiSerializationID;   // 08
-    bool bNew;                    // 0c
+    uint32_t uiId;   // 08
+    bool IsDirtyToGame;                    // 0c
     PipboyValue* pParentValue;    // 10
 };
 
@@ -181,8 +181,8 @@ namespace nsStatsMenuUtils
     public:
         ConditionBoyFunctor();
 
-        uint32_t uiHeadCondition;   // 00
-        uint32_t uiBodyCondition;   // 04
+        uint32_t BodyFlags;   // 00
+        uint32_t HeadFlags;   // 04
     };
 }
 
@@ -229,12 +229,12 @@ void PipboyStatsData::Populate(bool abUpdateUI)
 
     nsStatsMenuUtils::ConditionBoyFunctor conditionBoy;
     {
-        const uint32_t uiValue = conditionBoy.uiHeadCondition;
+        const uint32_t uiValue = conditionBoy.BodyFlags;
         PipboyObject& rStats = rPlayerStatsObject;
         rStats.AddMember(PipboyStatsData_BodyFlagKeySC, new PipboyPrimitiveValue<uint32_t>(uiValue, &rStats));
     }
     {
-        const uint32_t uiValue = conditionBoy.uiBodyCondition;
+        const uint32_t uiValue = conditionBoy.HeadFlags;
         PipboyObject& rStats = rPlayerStatsObject;
         rStats.AddMember(PipboyStatsData_HeadFlagKeySC, new PipboyPrimitiveValue<uint32_t>(uiValue, &rStats));
     }

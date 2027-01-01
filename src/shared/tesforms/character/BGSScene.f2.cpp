@@ -302,9 +302,9 @@ extern const BSTArray<unsigned> &BGSScene_GetActors(const BGSScene *);
 class BGSScene : public TESForm {
   void *keywordInterface;
   struct SceneFlags {
-    unsigned bits;
-    bool Test(unsigned n) const { return (bits >> n) & 1; }
-    void Clear(unsigned n) { bits &= ~(1u << n); }
+    unsigned Flags;
+    bool Test(unsigned n) const { return (Flags >> n) & 1; }
+    void Clear(unsigned n) { Flags &= ~(1u << n); }
   };
   SceneFlags m_uFlags;
   BSTArray<BGSScenePhase *> PhasesA;
@@ -467,7 +467,7 @@ public:
   }
   char referenceState[0x88];
   TESObjectCELL *pParentCell;
-  char rotation[16];
+  char data_Angle[16];
   NiPoint3 location;
   char referenceTail[0x110 - 0xdc];
   bool HasFormFlag(unsigned bit) const { return ((formFlags >> bit) & 1) != 0; }
@@ -483,7 +483,7 @@ public:
   char processState[0x300 - 0x130];
   AIProcess *pCurrentProcess;
   char runtime[0x43c - 0x308];
-  unsigned dialogueFlags;
+  unsigned uiFlags;
   ActorHandle GetActorHandle() throw();
 };
 
@@ -519,16 +519,16 @@ public:
   void SetSceneRandomDialoguePack();
 };
 extern SceneArray<unsigned> const &BGSScene_GetActors(BGSScene const *) throw();
-struct RefPtr {
-  TESObjectREFR *ptr;
-  RefPtr(ObjectHandle const &h);
-  ~RefPtr() {
-    if (ptr)
-      ptr->Release();
+struct NiPointer_TESObjectREFR {
+  TESObjectREFR *m_pObject;
+  NiPointer_TESObjectREFR(ObjectHandle const &h);
+  ~NiPointer_TESObjectREFR() {
+    if (m_pObject)
+      m_pObject->Release();
   }
 };
-extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(ObjectHandle const &, RefPtr &) throw();
-inline RefPtr::RefPtr(const ObjectHandle &handle) : ptr(0) {
+extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(ObjectHandle const &, NiPointer_TESObjectREFR &) throw();
+inline NiPointer_TESObjectREFR::NiPointer_TESObjectREFR(const ObjectHandle &handle) : m_pObject(0) {
   BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, *this);
 }
 extern bool Actor_IsinDialogue(Actor *) throw();
@@ -547,10 +547,10 @@ void BGSScene::SetSceneRandomDialoguePack() {
       pTemplateScene ? BGSScene_GetActors(pTemplateScene) : ActorsA;
   for (auto it = actors.begin(), end = actors.end(); it != end; ++it) {
     if (*it != ~0u) {
-      RefPtr ref(pParentQuest->GetAliasedRef(*it));
-      if (ref.ptr) {
+      NiPointer_TESObjectREFR ref(pParentQuest->GetAliasedRef(*it));
+      if (ref.m_pObject) {
         Actor *actor =
-            ref.ptr->formType == 0x41 ? static_cast<Actor *>(ref.ptr) : 0;
+            ref.m_pObject->formType == 0x41 ? static_cast<Actor *>(ref.m_pObject) : 0;
         if (actor) {
           if (!speaker)
             speaker = actor;
@@ -596,8 +596,8 @@ void BGSScene::SetSceneRandomDialoguePack() {
   else
     m_uFlags |= 1u << 20;
   fRandomSceneTimer = fAIWalkAwayTimerForConversation_uValue_str;
-  speaker->dialogueFlags |= 1;
-  target->dialogueFlags |= 1;
+  speaker->uiFlags |= 1;
+  target->uiFlags |= 1;
 }
 }   // namespace ns_BGSScene_SetSceneRandomDialoguePack
 
@@ -660,10 +660,10 @@ private:
         FindCenterPointFunctor(BGSScene* scene, bool ignoreParentScene);
         BSContainer::ForEachResult operator()(unsigned actorID);
 
-        BGSScene* pScene;
-        NiPoint3 minimum;
-        NiPoint3 maximum;
-        unsigned short actorCount;
+        BGSScene* pParentScene;
+        NiPoint3 MinLocation;
+        NiPoint3 MaxLocation;
+        unsigned short usCount;
         bool bIgnoreParentScene;
     };
 
@@ -690,10 +690,10 @@ extern "C" PlayerCharacter* pPlayer_2;
 extern "C" const NiPoint3 NiPoint3_ZERO;
 
 inline BGSScene::FindCenterPointFunctor::FindCenterPointFunctor(BGSScene* scene, bool ignoreParentScene)
-    : pScene(scene),
-      minimum(FLT_MAX, FLT_MAX, FLT_MAX),
-      maximum(1.17549435e-38f, 1.17549435e-38f, 1.17549435e-38f),
-      actorCount(0),
+    : pParentScene(scene),
+      MinLocation(FLT_MAX, FLT_MAX, FLT_MAX),
+      MaxLocation(1.17549435e-38f, 1.17549435e-38f, 1.17549435e-38f),
+      usCount(0),
       bIgnoreParentScene(ignoreParentScene)
 {
 }
@@ -731,17 +731,17 @@ NiPoint3 BGSScene::FindSceneCenterPoint(bool abIgnoreParentScene)
     FindCenterPointFunctor func(this, abIgnoreParentScene);
     GetActors().ForEach(func);
 
-    NiPoint3 minimum(func.minimum.x, func.minimum.y, func.minimum.z);
+    NiPoint3 minimum(func.MinLocation.x, func.MinLocation.y, func.MinLocation.z);
     NiPoint3 center(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z);
     if (minimum.x == FLT_MAX)
         Assign(minimum, pPlayer_2->Position);
 
-    if (func.actorCount <= 1)
+    if (func.usCount <= 1)
         Assign(center, minimum);
     else
-        Assign(center, (func.maximum + minimum) * 0.5f);
+        Assign(center, (func.MaxLocation + minimum) * 0.5f);
 
-    fMaxREFDistanceCenter = Length(func.maximum - center);
+    fMaxREFDistanceCenter = Length(func.MaxLocation - center);
     return center;
 }
 }   // namespace ns_BGSScene_FindSceneCenterPoint

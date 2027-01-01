@@ -55,9 +55,9 @@ class ActorValueInfo;
 class EffectSetting
 {
 public:
-    bool GetFlag10() const { return ((uiFlags >> 10) & 1) != 0; }
+    bool GetFlag10() const { return ((data_iFlags >> 10) & 1) != 0; }
     char pad00[0x70];
-    unsigned int uiFlags;
+    unsigned int data_iFlags;
     char pad74[0xd8 - 0x74];
     ActorValueInfo* pPrimaryAV;
 };

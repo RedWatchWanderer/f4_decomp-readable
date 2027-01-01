@@ -12,13 +12,13 @@
 #include "types/ContainerItemExtra.h"
 
 // @f4 0x14007e920  shared/extradata/ContainerItemExtra.cpp:38
-struct SE920 { uint64_t z0, z8; float f10; };
+struct SE920 { uint64_t pOwnerForm, z8; float fHealthMult; };
 
 SE920* ContainerItemExtra_ctor(SE920* s)
 {
-    s->z0 = 0;
+    s->pOwnerForm = 0;
     s->z8 = 0;
-    s->f10 = 1.0f;
+    s->fHealthMult = 1.0f;
     return s;
 }
 
@@ -32,16 +32,16 @@ void ContainerItemExtra_dtor()
 extern "C" uint32_t TESFile_GetTESChunk(void*);
 extern "C" void TESFile_GetChunkData_uint(void*, void*, uint32_t);
 struct Parsed { uint32_t a; uint32_t b; float c; };
-struct Out { uint64_t a; uint32_t b; char pad[4]; float c; };
+struct Out { uint64_t pOwnerForm; uint32_t b; char pad[4]; float fHealthMult; };
 bool ContainerItemExtra_Load(Out* out, void* apFile)
 {
     if (!apFile || TESFile_GetTESChunk(apFile) != COED_ID)
         return false;
     Parsed p;
     TESFile_GetChunkData_uint(apFile, &p, 12);
-    out->a = p.a;
+    out->pOwnerForm = p.a;
     out->b = p.b;
-    out->c = p.c;
+    out->fHealthMult = p.c;
     return true;
 }
 
@@ -57,7 +57,7 @@ public:
 
     virtual ~TESForm();
     char pad08[0x1a - 0x8];
-    uint8_t formType;           // 0x1a
+    uint8_t cFormType;           // 0x1a
 };
 
 class TESGlobal : public TESForm
@@ -91,7 +91,7 @@ void FormPair::ContainerItemExtra_InitItem(TESForm* owner)
         first = TESForm_GetFormByNumericID(id);
         if (first)
         {
-            if (first->formType == 0x2d && second)
+            if (first->cFormType == 0x2d && second)
             {
                 id = secondId;
                 TESForm::AddCompileIndex(id, owner->GetFile(-1));
@@ -104,14 +104,14 @@ void FormPair::ContainerItemExtra_InitItem(TESForm* owner)
 }
 
 // @f4 0x14007eac0  shared/extradata/ContainerItemExtra.cpp:174
-struct SEAC0 { void* a; void* b; float c; };
+struct SEAC0 { void* pOwnerForm; void* b; float fHealthMult; };
 
 void ContainerItemExtra_Copy(SEAC0* dst, SEAC0* apCopy)
 {
     if (!apCopy) return;
-    dst->a = apCopy->a;
+    dst->pOwnerForm = apCopy->pOwnerForm;
     dst->b = apCopy->b;
-    dst->c = apCopy->c;
+    dst->fHealthMult = apCopy->fHealthMult;
 }
 
 // @f4 0x14007eb30  shared/extradata/ContainerItemExtra.cpp:210
@@ -156,24 +156,24 @@ TESNPC* ContainerItemExtra::GetOwnerNPC()
 namespace ns_ContainerItemExtra_SetOwnerNPC {
 class TESNPC;
 struct TESForm {
-    void* unk00; void* unk08; unsigned short unk10; unsigned short unk12;
-    unsigned short unk14; unsigned short unk16; unsigned short unk18; unsigned char type;
+    void* unk00; void* SourceFiles; unsigned short unk10; unsigned short unk12;
+    unsigned short unk14; unsigned short unk16; unsigned short sInGameFormFlags; unsigned char cFormType;
 };
-    struct ContainerItemExtra { TESForm* unk00; void* unk08; float unk10;
+    struct ContainerItemExtra { TESForm* pOwnerForm; void* unk08; float fHealthMult;
     void SetOwnerNPC(TESNPC* value);
 };
 void ContainerItemExtra::SetOwnerNPC(TESNPC* apNPC)
 {
-    TESForm* old = unk00;
+    TESForm* old = pOwnerForm;
     if (old) {
-        if (old->type == 0x2d)
-            unk00 = (TESForm*)apNPC;
+        if (old->cFormType == 0x2d)
+            pOwnerForm = (TESForm*)apNPC;
         else {
             unk08 = nullptr;
-            unk00 = (TESForm*)apNPC;
+            pOwnerForm = (TESForm*)apNPC;
         }
     } else {
-        unk00 = (TESForm*)apNPC;
+        pOwnerForm = (TESForm*)apNPC;
     }
 }
 }   // namespace ns_ContainerItemExtra_SetOwnerNPC
@@ -189,7 +189,7 @@ struct TESForm {
     unsigned short unk14;
     unsigned short unk16;
     unsigned short sInGameFormFlags;
-    unsigned char type;
+    unsigned char cFormType;
 };
 struct ContainerItemExtra {
     TESForm* pOwnerForm;
@@ -203,7 +203,7 @@ struct ObjInt {
 };
 void* ContainerItemExtra::GetOwnerGlobal()
 {
-    if (pOwnerForm && pOwnerForm->type == 0x2d)
+    if (pOwnerForm && pOwnerForm->cFormType == 0x2d)
         return pOwnerGlobal;
     return nullptr;
 }
@@ -220,7 +220,7 @@ struct TESForm {
     unsigned short unk14;
     unsigned short unk16;
     unsigned short sInGameFormFlags;
-    unsigned char type;
+    unsigned char cFormType;
 };
 struct ContainerItemExtra {
     TESForm* pOwnerForm;
@@ -234,7 +234,7 @@ struct ObjInt {
 };
 void ContainerItemExtra::SetOwnerGlobal(TESGlobal* apGlobal)
 {
-    if (pOwnerForm && pOwnerForm->type == 0x2d)
+    if (pOwnerForm && pOwnerForm->cFormType == 0x2d)
         pOwnerGlobal = apGlobal;
 }
 }   // namespace ns_ContainerItemExtra_SetOwnerGlobal
@@ -275,24 +275,24 @@ TESFaction* ContainerItemExtra::GetOwnerFaction()
 namespace ns_ContainerItemExtra_SetOwnerFaction {
 class TESFaction;
 struct TESForm {
-    void* unk00; void* unk08; unsigned short unk10; unsigned short unk12;
-    unsigned short unk14; unsigned short unk16; unsigned short unk18; unsigned char type;
+    void* unk00; void* SourceFiles; unsigned short unk10; unsigned short unk12;
+    unsigned short unk14; unsigned short unk16; unsigned short sInGameFormFlags; unsigned char cFormType;
 };
-    struct ContainerItemExtra { TESForm* unk00; void* unk08; float unk10;
+    struct ContainerItemExtra { TESForm* pOwnerForm; void* unk08; float fHealthMult;
     void SetOwnerFaction(TESFaction* value);
 };
 void ContainerItemExtra::SetOwnerFaction(TESFaction* apFaction)
 {
-    TESForm* old = unk00;
+    TESForm* old = pOwnerForm;
     if (old) {
-        if (old->type == 0xe)
-            unk00 = (TESForm*)apFaction;
+        if (old->cFormType == 0xe)
+            pOwnerForm = (TESForm*)apFaction;
         else {
             unk08 = nullptr;
-            unk00 = (TESForm*)apFaction;
+            pOwnerForm = (TESForm*)apFaction;
         }
     } else {
-        unk00 = (TESForm*)apFaction;
+        pOwnerForm = (TESForm*)apFaction;
     }
 }
 }   // namespace ns_ContainerItemExtra_SetOwnerFaction
@@ -303,11 +303,11 @@ class TESFileArray;
 struct TESForm
 {
     const void* vtable;
-    TESFileArray* sourceFiles;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t version;
-    uint8_t formType;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
 struct ContainerItemExtra
@@ -319,7 +319,7 @@ struct ContainerItemExtra
 
 int32_t ContainerItemExtra::GetOwnerFactionRank() const
 {
-    if (pOwnerForm && pOwnerForm->formType == 0x0e)
+    if (pOwnerForm && pOwnerForm->cFormType == 0x0e)
         return iOwnerRank;
     return -1;
 }
@@ -336,7 +336,7 @@ struct TESForm {
     unsigned short unk14;
     unsigned short unk16;
     unsigned short sInGameFormFlags;
-    unsigned char type;
+    unsigned char cFormType;
 };
 struct Obj {
     TESForm* unk00;
@@ -350,7 +350,7 @@ struct ContainerItemExtra {
 };
 void ContainerItemExtra::SetOwnerFactionRank(int aiRank)
 {
-    if (pOwnerForm && pOwnerForm->type == 0xe)
+    if (pOwnerForm && pOwnerForm->cFormType == 0xe)
         iOwnerRank = aiRank;
 }
 }   // namespace ns_ContainerItemExtra_SetOwnerFactionRank
@@ -419,10 +419,10 @@ extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" void MemoryManager_UpdateInitState(void*, void*);
 extern "C" void MemoryManager_Deallocate(void*, void*, void*);
 struct RC { volatile long refs; };
-struct S { void* field0; };
-void BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCount_dtor_ContainerItemExtra(S* self)
+struct BSTSmartPointer_ExtraDataList { void* pPtr; };
+void BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCount_dtor_ContainerItemExtra(BSTSmartPointer_ExtraDataList* self)
 {
-    void* p = self->field0;
+    void* p = self->pPtr;
     if (p && _InterlockedDecrement(&((RC*)p)->refs) == 0) {
         ExtraDataList_dtor(p);
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -456,7 +456,7 @@ namespace ns_BSTSmartPointerIntrusiveRefCount_ExtraDataList_Release_ContainerIte
 class MemoryManager;
 
 struct ExtraDataList {
-    volatile long referenceCount;
+    volatile long uiRefCount;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -469,7 +469,7 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligne
 // src: reasoned name from destroying and freeing the resource after its last reference.
 void ReleaseReferencedResourceStorage(ExtraDataList* apPtr)
 {
-    if (apPtr && _InterlockedDecrement(&apPtr->referenceCount) == 0) {
+    if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         ExtraDataList_dtor(apPtr);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

@@ -14,9 +14,9 @@ struct hknpContactJacobian;
 
 struct hknpSolverInfo {
     unsigned char m_stepState[0x20];
-    hkSimdFloat32 m_stepDeltaTime;
+    hkSimdFloat32 m_deltaTime;
     unsigned char m_solverState[0x60];
-    hkSimdFloat32 m_maxCorrectionVelocity;
+    hkSimdFloat32 m_unitScale;
 };
 
 
@@ -30,7 +30,7 @@ public:
 
 class hknpMotionManager {
 public:
-    unsigned char m_motionSlots[8];
+    unsigned char m_bodyManager[8];
     hkArray<hknpMotion> m_motions;
     unsigned char m_remainingState[0x220];
 };
@@ -215,9 +215,9 @@ namespace ns_hknpContactSolverEvent_calculateToi {
 
 struct hkcdManifold4 {
     int m_numPoints;
-    hkReal m_minDistance;
+    hkReal m_minimumDistance;
     hkVector4f m_normal;
-    hkVector4f m_manifoldVector;
+    hkVector4f m_weldNormal;
     hkVector4f m_distances[1];
     hkVector4f m_positions[4];
 };

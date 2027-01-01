@@ -20,21 +20,21 @@
 
 // @f4 0x1413a4f40  game/script/bindings/BGSAlchemyItemBindings.cpp:20
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 48 as "Potion".  src: STRING "Potion"
 void GameScript_BindAlchemyItemTypeToScript(Holder* holder)
 {
-    holder->sink->Report(48, "Potion");
+    holder->pPtr->Report(48, "Potion");
 }
 
 // @f4 0x1413a5060  game/script/bindings/BGSAlchemyItemBindings.cpp:29
-struct Record { unsigned char unknown[0xb0]; int count; };
+struct Record { unsigned char unknown[0xb0]; int iHostileCount; };
 
 bool GameScript_BindAlchemyItemToScript_mem_Potion_IsHostile_Potion_IsHostile(void*, void*, const Record* self)
 {
-    return self->count > 0;
+    return self->iHostileCount > 0;
 }
 
 // @f4 0x1413a5090  bsmain/BSQueuedResourceCollection.h:216
@@ -100,7 +100,7 @@ namespace ns_BGSAlchemyItemBindings_lambda_0133b0e9_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -112,11 +112,11 @@ bool BGSAlchemyItemBindings_lambda_0133b0e9_operator_call(void* context, Entry**
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -189,17 +189,17 @@ struct AllocationContextScope
 struct NativeAlchemyPredicate
 {
     void** dispatch;
-    uint32_t references;
-    const char* name;
-    const char* scriptClass;
-    const char* stateName;
-    TypeInfo returnType;
-    void* parameters;
+    uint32_t uiRefCount;
+    const char* sName;
+    const char* sObjName;
+    const char* sStateName;
+    TypeInfo kRetType;
+    void* kDescTable_pEntries;
     uint32_t parameterCount;
     uint32_t parameterCapacity;
     uint32_t flags;
-    uint32_t callFlags;
-    const char* documentation;
+    uint32_t uiUserFlags;
+    const char* sDocString;
     AlchemyPredicate predicate;
 
     NativeAlchemyPredicate* BSScript_NativeFunction0_AlchemyItem_bool_ctor(const char* name, const char* scriptClass, AlchemyPredicate callback);
@@ -214,7 +214,7 @@ NativeAlchemyPredicate* NativeAlchemyPredicate::BSScript_NativeFunction0_Alchemy
 
     AllocationContextScope scope;
     scope.Enter();
-    returnType = TypeInfo(TypeInfo::kBoolean);
+    kRetType = TypeInfo(TypeInfo::kBoolean);
     scope.Leave();
     return this;
 }
@@ -283,19 +283,19 @@ struct TypeInfo
 };
 
 // A script variable: a type word and a value word. Releases its contents when it goes out of scope.
-struct VariableCopy
+struct BSScript_Variable
 {
 	enum { kRawTypeBool = 5 };
 
 	// Builds a boolean variable.
-	explicit VariableCopy(int abValue)
+	explicit BSScript_Variable(int abValue)
 	{
 		uiValue = 0;
 		VarType = TypeInfo(kRawTypeBool);
 		SetBool(static_cast<uint8_t>(abValue));
 	}
 
-	~VariableCopy() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+	~BSScript_Variable() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
 
 	// Stores a boolean when the variable has the boolean type.
 	void SetBool(uint8_t abValue)
@@ -305,7 +305,7 @@ struct VariableCopy
 	}
 
 	// Takes over the other variable's contents by exchanging them with its own.
-	VariableCopy& operator=(VariableCopy&& arOther)
+	BSScript_Variable& operator=(BSScript_Variable&& arOther)
 	{
 		std::swap(arOther.VarType, VarType);
 		std::swap(arOther.uiValue, uiValue);
@@ -325,13 +325,13 @@ Actor* BSScript_TypeTraits_AlchemyItem_ExtractFromVariable(const LocalVariable& 
 // Resolves the bound object, calls the native stub on it and stores the boolean result in arRetValue.
 // Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction0_StubHandler_CallStub_AlchemyItem(LocalVariable& arSelf, bool (*apStub)(IVirtualMachine*, unsigned int, Actor*),
-	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, VariableCopy& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Actor* pSelf = BSScript_TypeTraits_AlchemyItem_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine*>(apVM));
 	bool bSuccess = false;
 	if (pSelf) {
 		bSuccess = true;
-		VariableCopy kResult(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf));
+		BSScript_Variable kResult(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -378,13 +378,13 @@ void* UnpackScriptForm(const void* akVar) {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
 bool BSScript_NativeFunction0_AlchemyItem_bool_HasStub(Attached12ed* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 
 // @f4 0x1413a5520  bsscript/bsscripttypetraits.h:94
@@ -403,7 +403,7 @@ struct VirtualMachine;
 // One call frame on a script stack.
 struct StackFrame
 {
-    VMStack* stack;
+    VMStack* rkParent;
 };
 
 typedef bool (*AlchemyItemCallback)();
@@ -412,20 +412,20 @@ uint32_t BSScript_Stack_GetPageForFrame(VMStack* stack, StackFrame* frame);
 bool BSScript_NativeFunction0_StubHandler_CallStub_AlchemyItem(VMValue* result, AlchemyItemCallback callback, VirtualMachine* vm, uint32_t stackID, void* baseValue);
 
 // Papyrus native function binding on an AlchemyItem taking no arguments and returning a bool.
-struct AlchemyItemNativeFunction
+struct BSScript_NativeFunction0_AlchemyItem_bool
 {
     uint8_t pad00[0x50];
-    AlchemyItemCallback callback;  // 0x50
+    AlchemyItemCallback pStub;  // 0x50
 
     bool BSScript_NativeFunction0_AlchemyItem_bool_MarshallAndDispatch(VMValue* result, VirtualMachine* vm, uint32_t stackID, void* baseValue, StackFrame* frame);
 };
 
 // Sets up the frame's arguments (there are none) and invokes the bound callback.
-bool AlchemyItemNativeFunction::BSScript_NativeFunction0_AlchemyItem_bool_MarshallAndDispatch(VMValue* arSelf, VirtualMachine* arVM, uint32_t auiStackID, void* arRetVal,
+bool BSScript_NativeFunction0_AlchemyItem_bool::BSScript_NativeFunction0_AlchemyItem_bool_MarshallAndDispatch(VMValue* arSelf, VirtualMachine* arVM, uint32_t auiStackID, void* arRetVal,
                                               StackFrame* arStackFrame)
 {
-    BSScript_Stack_GetPageForFrame(arStackFrame->stack, arStackFrame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_AlchemyItem(arSelf, callback, arVM, auiStackID, arRetVal);
+    BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_AlchemyItem(arSelf, pStub, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction0_AlchemyItem_bool_MarshallAndDispatch
 

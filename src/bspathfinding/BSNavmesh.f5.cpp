@@ -63,14 +63,14 @@ public:
     void Clear();
     void SetBoundingExtents(const NiPoint3 &aMin, const NiPoint3 &aMax, unsigned int aiNumTriangles);
     NiPoint3 GetGridPosition(unsigned int aiColumn, unsigned int aiRow);
-    BSTArray<unsigned short> &GetCell(unsigned int aiColumn, unsigned int aiRow) { return pGridData[GridSize * aiRow + aiColumn]; }
+    BSTArray<unsigned short> &GetCell(unsigned int aiColumn, unsigned int aiRow) { return GridData[iGridSize * aiRow + aiColumn]; }
 
-    unsigned int GridSize;
+    unsigned int iGridSize;
     float fColumnSectionLen;
     float fRowSectionLen;
     NiPoint3 GridBoundsMin;
     NiPoint3 GridBoundsMax;
-    BSTArray<unsigned short> *pGridData;
+    BSTArray<unsigned short> *GridData;
 };
 
 struct FindTriangleForLocationFilter {
@@ -79,11 +79,11 @@ struct FindTriangleForLocationFilter {
 };
 
 struct FindTriangleForLocationFilterCheckDeltaZ : FindTriangleForLocationFilter {
-    FindTriangleForLocationFilterCheckDeltaZ(float afMaxDeltaZ) : fBestDeltaZ(FLT_MAX), fMaxDeltaZ(afMaxDeltaZ) {}
+    FindTriangleForLocationFilterCheckDeltaZ(float afMaxDeltaZ) : fMaxDistAbove(FLT_MAX), fMaxDistBelow(afMaxDeltaZ) {}
     virtual bool Accept(unsigned short asTriangle, float afDelta);
 
-    float fBestDeltaZ;
-    float fMaxDeltaZ;
+    float fMaxDistAbove;
+    float fMaxDistBelow;
 };
 
 class BSNavmeshMath {
@@ -128,7 +128,7 @@ void BSNavmesh::CreateGrid() {
     MeshGrid.SetBoundingExtents(tempMin, tempMax, uiTriangleCount);
     const float fColumnLen = MeshGrid.fColumnSectionLen;
     const float fRowLen = MeshGrid.fRowSectionLen;
-    unsigned int uiGridSize = MeshGrid.GridSize;
+    unsigned int uiGridSize = MeshGrid.iGridSize;
     for (unsigned int uiTriangle = 0; uiTriangle < uiTriangleCount; ++uiTriangle) {
         const BSNavmeshTriangle &rTriangle = Triangles[(unsigned short)uiTriangle];
         unsigned int vertCell[3][2];
@@ -498,26 +498,26 @@ struct BSTSmartPointerIntrusiveRefCount {
 template <class T, template <class> class RefCount = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : pointer(nullptr) {}
-    BSTSmartPointer(const BSTSmartPointer& other) : pointer(other.pointer) { RefCount<T>::Attach(pointer); }
-    ~BSTSmartPointer() { RefCount<T>::Detach(pointer); }
+    BSTSmartPointer() : pPtr(nullptr) {}
+    BSTSmartPointer(const BSTSmartPointer& other) : pPtr(other.pPtr) { RefCount<T>::Attach(pPtr); }
+    ~BSTSmartPointer() { RefCount<T>::Detach(pPtr); }
 
     BSTSmartPointer& operator=(const BSTSmartPointer& other) {
-        if (pointer != other.pointer) {
+        if (pPtr != other.pPtr) {
             // Q14: Cache the replacement after the identity check.
-            T* current = other.pointer;
+            T* current = other.pPtr;
             RefCount<T>::Attach(current);
-            RefCount<T>::Detach(pointer);
-            pointer = current;
+            RefCount<T>::Detach(pPtr);
+            pPtr = current;
         }
         return *this;
     }
 
-    T* get() const { return pointer; }
+    T* get() const { return pPtr; }
     T* operator->() const { return get(); }
 
 private:
-    T* pointer;
+    T* pPtr;
 };
 
 class BSNavmeshObstacleData : public NiRefObject {
@@ -541,8 +541,8 @@ struct BSNavmeshTriangle {
 };
 
 struct BSNavmeshClosedDoorInfo {
-    BSTSmartPointer<BSPathingDoor> door;
-    uint16_t triangleIndex;
+    BSTSmartPointer<BSPathingDoor> spDoor;
+    uint16_t iTriangleIndex;
 };
 
 class BSNavmeshClosedDoorInfoArray : public NavmeshArray<BSNavmeshClosedDoorInfo, BSTArrayHeapAllocator> {};
@@ -613,8 +613,8 @@ bool BSNavmesh::AddClosedDoor(const BSTSmartPointer<BSPathingDoor>& aspDoor,
         Triangles[overlappedTriangles[index]].flags |= BSNavmeshTriangle::kClosedDoor;
 
         BSNavmeshClosedDoorInfo doorInfo;
-        doorInfo.door = aspDoor;
-        doorInfo.triangleIndex = overlappedTriangles[index];
+        doorInfo.spDoor = aspDoor;
+        doorInfo.iTriangleIndex = overlappedTriangles[index];
 
         // Q14: Keep the array reference local to the duplicate check and insertion.
         BSNavmeshClosedDoorInfoArray& doors = ClosedDoors;
@@ -622,9 +622,9 @@ bool BSNavmesh::AddClosedDoor(const BSTSmartPointer<BSPathingDoor>& aspDoor,
         const uint32_t doorCount = doors.size;
         for (uint32_t doorIndex = 0; doorIndex < doorCount && found == kInvalidArrayIndex; ++doorIndex) {
             const BSNavmeshClosedDoorInfo& existing = doors[doorIndex];
-            const BSPathingDoor* existingDoor = existing.door.get();
-            const uint32_t doorID = doorInfo.door->GetDoorID();
-            if (doorID == existingDoor->GetDoorID() && doorInfo.triangleIndex == existing.triangleIndex) {
+            const BSPathingDoor* existingDoor = existing.spDoor.get();
+            const uint32_t doorID = doorInfo.spDoor->GetDoorID();
+            if (doorID == existingDoor->GetDoorID() && doorInfo.iTriangleIndex == existing.iTriangleIndex) {
                 found = doorIndex;
             }
         }
@@ -685,7 +685,7 @@ class BSNavmeshGrid
 {
 public:
     bool IsTriangleInGridCell(unsigned short triangleIndex, unsigned int cellIndex) const;
-    unsigned int uiGridSize;
+    unsigned int iGridSize;
     float fColumnSectionLen;
     float fRowSectionLen;
     NiPoint3 GridBoundsMin;
@@ -730,7 +730,7 @@ unsigned int BSNavmesh::GetGridIndicesForTriangle(unsigned short ausTriangleInde
     const float originX = grid.GridBoundsMin.x;
     const float invHeight = 1.0f / grid.fRowSectionLen;
     const float invWidth = 1.0f / grid.fColumnSectionLen;
-    const int lastCell = static_cast<int>(grid.uiGridSize) - 1;
+    const int lastCell = static_cast<int>(grid.iGridSize) - 1;
 
     for (size_t remaining = 3; remaining != 0; --remaining, ++vertexIndex)
     {
@@ -750,10 +750,10 @@ unsigned int BSNavmesh::GetGridIndicesForTriangle(unsigned short ausTriangleInde
     {
         for (unsigned int column = minColumn; column < maxColumn + 1; ++column)
         {
-            const unsigned int cell = column + row * grid.uiGridSize;
+            const unsigned int cell = column + row * grid.iGridSize;
             if (grid.IsTriangleInGridCell(ausTriangleIndex, cell))
             {
-                const unsigned int gridSize = grid.uiGridSize;
+                const unsigned int gridSize = grid.iGridSize;
                 new (arGridCells.AddUninitialized()) unsigned int(gridSize * row + column);
             }
         }

@@ -63,10 +63,10 @@ protected:
     void ComputeContactInformation(const NiPoint3& velocity0, const NiPoint3& velocity1) override;
 
 private:
-    const NiBoxBV& box;
-    const NiSphereBV& sphere;
-    float inverseRadiusSquared;
-    NiPoint3 closestPoint;
+    const NiBoxBV& m_kBox;
+    const NiSphereBV& m_kSphere;
+    float m_fInvRadiusSqr;
+    NiPoint3 m_afParameter;
 };
 
 static_assert(sizeof(NiIntersector) == 0x40, "NiIntersector layout");
@@ -150,10 +150,10 @@ public:
 private:
     float Pseudodistance(const NiPoint3& velocity0, const NiPoint3& velocity1, float time) const override;
     void ComputeContactInformation(const NiPoint3& velocity0, const NiPoint3& velocity1) override;
-    const NiBoxBV& box;
-    const NiCapsuleBV& capsule;
-    float inverseRadiusSquared;
-    NiPoint3 closestPoint;
+    const NiBoxBV& m_kBox;
+    const NiCapsuleBV& m_kCapsule;
+    float m_fInvRadiusSqr;
+    NiPoint3 m_afParameter;
 };
 
 static_assert(sizeof(NiIntersector) == 0x40, "NiIntersector layout");

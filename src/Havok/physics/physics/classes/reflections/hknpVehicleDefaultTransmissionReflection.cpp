@@ -93,19 +93,19 @@ public:
     static void operator delete(void*, void*) {}
     hkBaseObject() {}
 };
-struct hkArrayRaw { void* data; int size; int capAndFlags; };
+struct hkArray_float { void* m_data; int m_size; int m_capacityAndFlags; };
 struct hknpVehicleDefaultTransmission {
-    void* vt; int ref; int pad; char pad2[0x18];
-    hkArrayRaw m_gearsRatio;
-    hkArrayRaw m_wheelsTorqueRatio;
+    void* vt; int m_memSizeAndRefCount; int pad; char pad2[0x18];
+    hkArray_float m_gearsRatio;
+    hkArray_float m_wheelsTorqueRatio;
 };
-static void hkArrayClear(hkArrayRaw& a, int elemSize)
+static void hkArrayClear(hkArray_float& a, int elemSize)
 {
-    a.size = 0;
-    if (a.capAndFlags >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a.data, (a.capAndFlags & 0x3fffffff) * elemSize);
-    a.data = 0;
-    a.capAndFlags = 0x80000000;
+    a.m_size = 0;
+    if (a.m_capacityAndFlags >= 0)
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a.m_data, (a.m_capacityAndFlags & 0x3fffffff) * elemSize);
+    a.m_data = 0;
+    a.m_capacityAndFlags = 0x80000000;
 }
 void hknpVehicleDefaultTransmission_dtor(hknpVehicleDefaultTransmission* self)
 {

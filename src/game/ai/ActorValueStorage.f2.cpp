@@ -17,13 +17,13 @@ bool Modifiers_operator_eq(const float* first, const float* arThat)
 struct Modifiers_GetAllZero_Vector
 {
     bool Modifiers_GetAllZero() const;
-    float v[3];
+    float fModifiers[3];
 };
 
 bool Modifiers_GetAllZero_Vector::Modifiers_GetAllZero() const
 {
     bool zero = true;
-    const float* p = v;
+    const float* p = fModifiers;
     for (uint32_t i = 0; i < 3; ++i, ++p)
     {
         if (!zero)

@@ -43,21 +43,21 @@ struct NiBinaryStream
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t absolutePos;
+	size_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiStream
 {
 	char pad000[0x200];
-	uint32_t fileVersion;  // +0x200
+	uint32_t m_uiNifFileVersion;  // +0x200
 	char pad204[0x398 - 0x204];
-	NiBinaryStream* istr;  // +0x398
+	NiBinaryStream* m_pkIstr;  // +0x398
 };
 
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
-	NiBinaryStream* s = stream->istr;
-	s->absolutePos += s->DoRead(value, bytes);
+	NiBinaryStream* s = stream->m_pkIstr;
+	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -65,7 +65,7 @@ void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysSphereEmitter
 {
 	char pad00[0x78];
-	float radius;  // +0x78
+	float m_fEmitterRadius;  // +0x78
 };
 
 void NiPSysVolumeEmitter_LoadBinary(NiPSysSphereEmitter* self, NiStream* stream);
@@ -73,7 +73,7 @@ void NiPSysVolumeEmitter_LoadBinary(NiPSysSphereEmitter* self, NiStream* stream)
 void NiPSysSphereEmitter_LoadBinary(NiPSysSphereEmitter* self, NiStream& kStream)
 {
 	NiPSysVolumeEmitter_LoadBinary(self, &kStream);
-	StreamRead(&kStream, &self->radius, 4);
+	StreamRead(&kStream, &self->m_fEmitterRadius, 4);
 }
 }   // namespace ns_NiPSysSphereEmitter_LoadBinary
 
@@ -105,19 +105,19 @@ struct Stream {
     virtual void Unknown04();
     virtual void Unknown05();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x3a0.  src: reasoned name
 struct File {
     char unknown000[0x3a0];
-    Stream* stream;
+    Stream* m_pkOstr;
 };
 
 // A record with a 4-byte field at +0x78.  src: reasoned name
 struct Record {
     char unknown000[0x78];
-    uint32_t value;
+    uint32_t m_fEmitterRadius;
 
     void NiPSysSphereEmitter_SaveBinary(File* kStream);
 };
@@ -128,8 +128,8 @@ void NiPSysVolumeEmitter_SaveBinary(Record* record, File* file);
 void Record::NiPSysSphereEmitter_SaveBinary(File* kStream)
 {
     NiPSysVolumeEmitter_SaveBinary(this, kStream);
-    Stream* s = kStream->stream;
-    s->position += s->Read(&value, 4);
+    Stream* s = kStream->m_pkOstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&m_fEmitterRadius, 4);
 }
 
 // @f4 0x141c796e0  gamebryo/corelibs/niparticle/NiPSysSphereEmitter.cpp:33
@@ -207,10 +207,10 @@ public:
     NiPSysSphereEmitter();
     virtual ~NiPSysSphereEmitter();
 
-    uint32_t value;  // 78
+    uint32_t m_fEmitterRadius;  // 78
 };
 
-NiPSysSphereEmitter::NiPSysSphereEmitter() : value(0)
+NiPSysSphereEmitter::NiPSysSphereEmitter() : m_fEmitterRadius(0)
 {
 }
 }   // namespace ns_NiPSysSphereEmitter_ctor

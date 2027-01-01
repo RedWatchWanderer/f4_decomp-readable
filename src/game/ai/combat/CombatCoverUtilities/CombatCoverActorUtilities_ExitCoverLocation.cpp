@@ -27,7 +27,7 @@ enum ACTOR_STANCE
 class CombatCoverLocation : public NiRefObject
 {
 public:
-    uintptr_t unk10;
+    uintptr_t CoverEdge_hEdge_pNavMeshInfo;
     uintptr_t unk18;
     uintptr_t unk20;
     uintptr_t unk28;
@@ -39,8 +39,8 @@ public:
     uintptr_t unk58;
     uintptr_t unk60;
     uintptr_t unk68;
-    uintptr_t unk70;
-    uintptr_t unk78;
+    uintptr_t CoverEdgeSegment_fOffsetArray;
+    uintptr_t CoverEdgeSegment_fLOSOffsetArray;
     uintptr_t unk80;
     uintptr_t unk88;
     uintptr_t unk90;
@@ -70,16 +70,16 @@ public:
     uintptr_t unk00;
     uintptr_t unk08;
     uintptr_t unk10;
-    uintptr_t unk18;
+    uintptr_t Map_pTerminator;
     uintptr_t unk20;
-    uintptr_t unk28;
-    uintptr_t unk30;
+    uintptr_t Map_pTable;
+    uintptr_t Lock;
     uintptr_t unk38;
-    uintptr_t unk40;
-    uintptr_t unk48;
-    uintptr_t unk50;
+    uintptr_t pCombatGroup;
+    uintptr_t pCombatState;
+    uintptr_t pCombatInventory;
     CombatBlackboard* pCombatBlackboard;
-    uintptr_t unk60;
+    uintptr_t pBehaviorController;
     uintptr_t unk68;
     unsigned int hLastTarget_iBits;
     COMBAT_STANCE eCurrentStance;

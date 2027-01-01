@@ -171,11 +171,11 @@ static __forceinline hkbBehaviorGraph* getRootBehavior(const hkbContext& context
 }
 
 struct OutputSetup {
-    int m_numPoseLocal, m_numRagdollBones, m_numAttributes, m_numHands, m_numFloatSlots, m_numTracks;
-    hkArray<unsigned> m_enabledTrackWords;
+    int m_numBones, m_numRagdollBones, m_numAttributes, m_numHands, m_numFloatSlots, m_numTracks;
+    hkArray<unsigned> m_enabledTracks_m_storage_m_words;
     int m_numBits;
 
-    OutputSetup() : m_numPoseLocal(0), m_numRagdollBones(0), m_numAttributes(0), m_numHands(0),
+    OutputSetup() : m_numBones(0), m_numRagdollBones(0), m_numAttributes(0), m_numHands(0),
                     m_numFloatSlots(0), m_numTracks(21), m_numBits(0) {}
 };
 
@@ -314,7 +314,7 @@ void hkbPoseMatchingGenerator::activate(const hkbContext& context)
             const hkaSkeleton* animationSkeleton = setup->m_animationSkeleton;
             const int numBones = animationSkeleton->m_bones.getSize();
             OutputSetup outputSetup;
-            outputSetup.m_numPoseLocal = numBones;
+            outputSetup.m_numBones = numBones;
             ScopedOutput output(outputSetup);
 
             const int numChildren = m_children.getSize();

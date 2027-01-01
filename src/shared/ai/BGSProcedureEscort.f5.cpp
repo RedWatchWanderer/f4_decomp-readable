@@ -36,16 +36,16 @@ public:
   void IncRef() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
 };
 struct BSPathingGoal {
-  float fTargetAngle;
+  float TargetPoint_x;
   char facingPoint[8];
   float fTargetAngleTolerance;
   char goalData[0x3b - 0x10];
-  unsigned char flags;
+  unsigned char Location_uiClientData;
   void SetAngleToFace(const float &angle, const float &tolerance) {
-    flags &= ~8;
-    flags |= 4;
+    Location_uiClientData &= ~8;
+    Location_uiClientData |= 4;
     const float limit = tolerance;
-    fTargetAngle = angle;
+    TargetPoint_x = angle;
     if (limit != FLT_MIN)
       fTargetAngleTolerance = limit;
   }
@@ -139,20 +139,20 @@ extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_
 extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const ActorHandle &aHandle, Actor *&spSmartPointerOut);
 class ActorPointer {
 public:
-  Actor *ptr;
+  Actor *m_pObject;
   explicit ActorPointer(ActorHandle &handle) {
     Actor *resolved = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, resolved);
-    ptr = resolved;
+    m_pObject = resolved;
   }
   explicit ActorPointer(const ActorHandle &handle) {
     Actor *resolved = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(handle, resolved);
-    ptr = resolved;
+    m_pObject = resolved;
   }
   ~ActorPointer() {
-    if (ptr)
-      ptr->DecRefCount();
+    if (m_pObject)
+      m_pObject->DecRefCount();
   }
 };
 
@@ -239,8 +239,8 @@ public:
 };
 
 struct CleanUpContext {
-  Actor *pActor;
-  void *pData;
+  Actor *rActor;
+  void *rActorPackage;
 };
 struct BGSProcedureEscortExecState {
   virtual void vf0();
@@ -267,9 +267,9 @@ struct BGSProcessParams {
 };
 class BGSProcessContext {
 public:
-  BGSProcessParams *package;
-  BGSProcedureEscortExecState *state;
-  BGSPackageDataList &Data() const { return *package->data; }
+  BGSProcessParams *rParams;
+  BGSProcedureEscortExecState *rExecState;
+  BGSPackageDataList &Data() const { return *rParams->data; }
   void SetNodeSucceeded();
   void SetNodeFailed();
 };
@@ -313,12 +313,12 @@ protected:
 
 // src: PC_PDB_2019 0x1406ce7c0
 void BGSProcedureEscort::ProcessLow(BGSProcessContext &arContext) const {
-  Actor *pleader = arContext.package->rProcessingActor;
+  Actor *pleader = arContext.rParams->rProcessingActor;
   AIProcess *process = pleader->pCurrentProcess;
   if (!process)
     return;
   TESPackage *package = AIProcess_GetPackageThatIsRunning_2(process);
-  BGSProcedureEscortExecState *state = arContext.state;
+  BGSProcedureEscortExecState *state = arContext.rExecState;
   if (!state->bInitialized)
     InitState(arContext);
   if (!state->pDestination || !state->pDestination->IsValid() || !state->EscortedActorsA.size) {
@@ -353,7 +353,7 @@ void BGSProcedureEscort::ProcessLow(BGSProcessContext &arContext) const {
        iter != end; ++iter) {
     ActorHandle handle(*iter);
     ActorPointer spescortedActor(handle);
-    Actor *pfollower = spescortedActor.ptr;
+    Actor *pfollower = spescortedActor.m_pObject;
     if (!pfollower) {
       EscortedActorArray &actors = state->EscortedActorsA;
       if (actors.size == 1) {
@@ -395,7 +395,7 @@ void BGSProcedureEscort::ProcessLow(BGSProcessContext &arContext) const {
     for (EscortIterator iter = state->EscortedActorsA.begin(), end = state->EscortedActorsA.end();
          iter != end; ++iter) {
       ActorPointer spescortedActor(*iter);
-      Actor *pfollower = spescortedActor.ptr;
+      Actor *pfollower = spescortedActor.m_pObject;
       if (!pfollower)
         continue;
       if (TestFlag(pfollower, 11) || state->pDestination->IsAtLocation(pfollower))
@@ -412,7 +412,7 @@ void BGSProcedureEscort::ProcessLow(BGSProcessContext &arContext) const {
       Actor_StopMoving(pleader, 1.0f);
       arContext.SetNodeSucceeded();
       state->bSucceeded = true;
-      CleanUpContext cleanUpContext = {arContext.package->rProcessingActor, arContext.package->rActorPackage};
+      CleanUpContext cleanUpContext = {arContext.rParams->rProcessingActor, arContext.rParams->rActorPackage};
       state->CleanUp(cleanUpContext);
     }
   } else if (!bsamePath || Actor_IsPathingComplete(pleader)) {

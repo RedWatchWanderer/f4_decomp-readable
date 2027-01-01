@@ -28,11 +28,11 @@ protected:
 	static const TESFileArray* AddNew(TESFile* apFile);
 
 public:
-	TESFile* GetAt(uint32_t auiIndex) const { return pData[auiIndex]; }
-	uint32_t GetSize() const { return uiSize; }
+	TESFile* GetAt(uint32_t auiIndex) const { return pElements[auiIndex]; }
+	uint32_t GetSize() const { return uiNumElements; }
 
-	TESFile** pData;
-	uint32_t uiSize;
+	TESFile** pElements;
+	uint32_t uiNumElements;
 };
 
 class TESFileContainer

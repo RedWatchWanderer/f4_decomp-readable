@@ -36,7 +36,7 @@ public:
 
 namespace {
 struct KeywordStringSearchNode {
-    BSTArray<KeywordStringSearchNode*, BSTArrayHeapAllocator> children;
+    BSTArray<KeywordStringSearchNode*, BSTArrayHeapAllocator> ChildrenA;
 
     static void operator delete(void* memory) {
         MemoryManager::Instance().Deallocate(memory, false);

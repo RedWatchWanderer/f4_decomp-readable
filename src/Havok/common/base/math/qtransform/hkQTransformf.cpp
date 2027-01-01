@@ -126,17 +126,17 @@ namespace ns_hkQTransformf_isOk {
 
 struct hkQTransformf
 {
-    hkQuaternionf rotation;
-    __m128 translation;
+    hkQuaternionf m_rotation;
+    __m128 m_translation;
     bool isOk() const;
 };
 
 
 bool hkQTransformf::isOk() const
 {
-    __m128 ordered = _mm_cmpord_ps(translation, translation);
+    __m128 ordered = _mm_cmpord_ps(m_translation, m_translation);
     int mask = _mm_movemask_ps(ordered);
-    if ((mask & 7) == 7 && rotation.isOk(0.001f))
+    if ((mask & 7) == 7 && m_rotation.isOk(0.001f))
         return true;
     return false;
 }

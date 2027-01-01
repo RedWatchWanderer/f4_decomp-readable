@@ -177,7 +177,7 @@ struct ConstructionInfo
 
 struct LocalBSFixedString
 {
-    const char* data;
+    const char* pData;
 };
 
 struct BShkNonTransformController
@@ -269,9 +269,9 @@ struct ResourceKey;
 
 struct ResourceEntry
 {
-    const ResourceKey* key;
-    Resource* resource;
-    ResourceEntry* next;
+    const ResourceKey* Key;
+    Resource* Value;
+    ResourceEntry* pNext;
 };
 
 struct ResourceTable
@@ -292,23 +292,23 @@ bool ResourceTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStr
     {
         size_t bucket = size_t(capacity - 1) & size_t(hash);
         ResourceEntry* entry = entries + bucket;
-        if (entry && entry->next)
+        if (entry && entry->pNext)
         {
             do
             {
-                if (entry->key == key)
+                if (entry->Key == key)
                 {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
+                entry = entry->pNext;
             } while (entry && entry != chainEnd);
         }
     }
 
     bool present = found != 0;
     if (present)
-        result = found->resource;
+        result = found->Value;
     return present;
 }
 
@@ -332,9 +332,9 @@ void* CreateByName(const BSFixedString& name)
 // @f4 0x1416e6d30  bscore/BSTScatterTable.h:301
 struct HashTable {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t unk08;
-    TableEntry* sentinel;
+    TableEntry* pTerminator;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkNonTransformController_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
@@ -342,7 +342,7 @@ struct HashTable {
 TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkNonTransformController_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
     TableEntry* res = 0;
     if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+        TableEntry* entry = &table[hash & (uiSize - 1)];
         if (entry && entry->next) {
             uint64_t k = key;
             do {
@@ -351,7 +351,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixed
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != sentinel);
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -361,28 +361,28 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixed
 namespace ns_BSTScatterTableBase_GetAtImpl_BShkNonTransformController {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct Entry { uint64_t key; void* value; Entry* next; };
+struct BSTScatterTableEntry { uint64_t Key; void* Value; BSTScatterTableEntry* pNext; };
 
-struct Table {
+struct BSTScatterTableBase {
     uint8_t pad0[0x4];
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad8[0x8];
-    Entry* sentinel;
+    BSTScatterTableEntry* pTerminator;
     uint8_t pad18[0x300];
-    Entry* entries;
+    BSTScatterTableEntry* pTable;
 
-    __forceinline Entry* find(const uint64_t& key)
+    __forceinline BSTScatterTableEntry* find(const uint64_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-        Entry* result = 0;
-        if (entries) {
-            Entry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry* result = 0;
+        if (pTable) {
+            BSTScatterTableEntry* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    if (e->Key == key) { result = e; break; }
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -390,12 +390,12 @@ struct Table {
 };
 
 // src: reasoned name (hash-table get: copies the mapped value out when the key is present)
-bool ScatterTableGet(Table* table, const uint64_t& aKey, void*& aValue)
+bool ScatterTableGet(BSTScatterTableBase* table, const uint64_t& aKey, void*& aValue)
 {
-    Entry* entry = table->find(aKey);
+    BSTScatterTableEntry* entry = table->find(aKey);
     bool found = entry != 0;
     if (found)
-        aValue = entry->value;
+        aValue = entry->Value;
     return found;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BShkNonTransformController
@@ -404,28 +404,28 @@ bool ScatterTableGet(Table* table, const uint64_t& aKey, void*& aValue)
 namespace ns_BSTFactoryManager_GetFactory_BShkNonTransformController {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct Entry { uint64_t key; void* value; Entry* next; };
+struct BSTScatterTableEntry { uint64_t Key; void* Value; BSTScatterTableEntry* pNext; };
 
-struct Table {
+struct BSTStaticHashMapBase_ScatterTableType {
     uint8_t pad0[0x4];
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad8[0x8];
-    Entry* sentinel;
+    BSTScatterTableEntry* pTerminator;
     uint8_t pad18[0x300];
-    Entry* entries;
+    BSTScatterTableEntry* pTable;
 
-    __forceinline Entry* find(const uint64_t& key)
+    __forceinline BSTScatterTableEntry* find(const uint64_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-        Entry* result = 0;
-        if (entries) {
-            Entry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry* result = 0;
+        if (pTable) {
+            BSTScatterTableEntry* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    if (e->Key == key) { result = e; break; }
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -434,16 +434,16 @@ struct Table {
 
 struct Owner {
     uint8_t pad0[0x8];
-    Table table;
+    BSTStaticHashMapBase_ScatterTableType table;
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
 void* ScatterTableFindValue(Owner* table, const uint64_t& arName)
 {
     void* value = 0;
-    Entry* e = table->table.find(arName);
+    BSTScatterTableEntry* e = table->table.find(arName);
     if (e)
-        value = e->value;
+        value = e->Value;
     return value;
 }
 }   // namespace ns_BSTFactoryManager_GetFactory_BShkNonTransformController

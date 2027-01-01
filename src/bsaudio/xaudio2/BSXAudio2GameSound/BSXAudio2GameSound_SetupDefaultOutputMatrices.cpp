@@ -15,7 +15,7 @@ inline void *operator new[](size_t size, SampleHeap) {
 typedef float Sample;
 struct SampleSource {
   char metadata[16];
-  unsigned count;
+  unsigned uiOutputChannels;
 };
 struct SampleParameters;
 extern SampleSource *BSXAudio2GameSound_pAudioImplementation;
@@ -24,20 +24,20 @@ extern const SampleParameters DefaultMonoOutputC, DefaultStereoOutputLeftC, Defa
 unsigned BSXAudio2Audio_QChannelMask(SampleSource *);
 void MixToSpeakerConfig(const SampleParameters *, unsigned, Sample *);
 struct ScratchSamples {
-  Sample *data;
+  Sample *pPtr;
 };
 void MemoryManager_AutoScrapBuffer_ctor_uint64(ScratchSamples *, size_t, unsigned);
 void MemoryManager_AutoScrapBuffer_dtor(ScratchSamples *);
 
 void BSXAudio2GameSound_SetupDefaultOutputMatrices() {
-  unsigned count = BSXAudio2GameSound_pAudioImplementation->count;
+  unsigned count = BSXAudio2GameSound_pAudioImplementation->uiOutputChannels;
   pDefaultMonoOutputMatrix = new (sampleHeap) Sample[count];
   pDefaultStereoOutputMatrix = new (sampleHeap) Sample[count * 2];
   MixToSpeakerConfig(&DefaultMonoOutputC, BSXAudio2Audio_QChannelMask(BSXAudio2GameSound_pAudioImplementation), pDefaultMonoOutputMatrix);
   ScratchSamples buffer;
   MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, sizeof(Sample) * count, 8);
-  Sample *values = buffer.data;
-  MixToSpeakerConfig(&DefaultStereoOutputLeftC, BSXAudio2Audio_QChannelMask(BSXAudio2GameSound_pAudioImplementation), buffer.data);
+  Sample *values = buffer.pPtr;
+  MixToSpeakerConfig(&DefaultStereoOutputLeftC, BSXAudio2Audio_QChannelMask(BSXAudio2GameSound_pAudioImplementation), buffer.pPtr);
   for (unsigned i = 0; i < count; ++i)
     pDefaultStereoOutputMatrix[2 * i] = values[i];
   MixToSpeakerConfig(&DefaultStereoOutputRightC, BSXAudio2Audio_QChannelMask(BSXAudio2GameSound_pAudioImplementation), values);

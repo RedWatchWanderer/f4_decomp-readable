@@ -34,32 +34,32 @@ struct StringPtrStorage
     }
 };
 
-struct RefVariantStorage
+struct hkRefVariant
 {
-    void* m_object;
+    void* m_pntr;
 
-    RefVariantStorage() : m_object(0) {}
-    RefVariantStorage(const hkVariant& value)
+    hkRefVariant() : m_pntr(0) {}
+    hkRefVariant(const hkVariant& value)
     {
         hkRefVariant_ctor(this, &value);
     }
-    RefVariantStorage& operator=(const RefVariantStorage& other)
+    hkRefVariant& operator=(const hkRefVariant& other)
     {
         if (this != &other)
         {
-            hkReferencedObject* object = static_cast<hkReferencedObject*>(other.m_object);
+            hkReferencedObject* object = static_cast<hkReferencedObject*>(other.m_pntr);
             if (object)
                 object->addReference();
-            hkReferencedObject* oldObject = static_cast<hkReferencedObject*>(m_object);
+            hkReferencedObject* oldObject = static_cast<hkReferencedObject*>(m_pntr);
             if (oldObject)
                 oldObject->removeReference();
-            m_object = object;
+            m_pntr = object;
         }
         return *this;
     }
-    ~RefVariantStorage()
+    ~hkRefVariant()
     {
-        hkReferencedObject* object = static_cast<hkReferencedObject*>(m_object);
+        hkReferencedObject* object = static_cast<hkReferencedObject*>(m_pntr);
         if (object)
             object->removeReference();
     }
@@ -77,7 +77,7 @@ namespace hkRootLevelContainer
     public:
         StringPtrStorage m_name;
         StringPtrStorage m_className;
-        RefVariantStorage m_variant;
+        hkRefVariant m_variant;
 
         NamedVariant(const char* name, const hkVariant& value);
     };

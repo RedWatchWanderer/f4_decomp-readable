@@ -187,30 +187,30 @@ void NiOBBNode::ComputeOBB(NiOBBRoot* pRoot, const unsigned short* pTriList, con
 
 // @f4 0x141c04b20  gamebryo/corelibs/nicollision/NiOBBNode.cpp:272
 namespace ns_NiOBBNode_DivideTriangles {
-struct PartitionPoint
+struct NiPoint3
 {
     float x, y, z;
-    PartitionPoint operator-(const PartitionPoint& other) const {
-        PartitionPoint d = *this;
+    NiPoint3 operator-(const NiPoint3& other) const {
+        NiPoint3 d = *this;
         d.x -= other.x;
         d.y -= other.y;
         d.z -= other.z;
         return d;
     }
-    float Dot(const PartitionPoint& other) const { return x * other.x + y * other.y + z * other.z; }
+    float Dot(const NiPoint3& other) const { return x * other.x + y * other.y + z * other.z; }
 };
 
 class NiOBBNode
 {
     virtual ~NiOBBNode();
-    struct Box { PartitionPoint center, axis[3]; } box;
+    struct Box { NiPoint3 m_center, m_basis[3]; } box;
 public:
-    void Split(const PartitionPoint* centroids, int first, int last, const int* triangles,
+    void Split(const NiPoint3* centroids, int first, int last, const int* triangles,
                int& leftEnd, int& rightBegin, int* split) const;
 };
 
 // src: RTTI and the bounding box tree builder
-void NiOBBNode::Split(const PartitionPoint* pCentroid, int i0, int i1, const int* pISplit,
+void NiOBBNode::Split(const NiPoint3* pCentroid, int i0, int i1, const int* pISplit,
                       int& j0, int& j1, int* pOSplit) const
 {
     const int lo = i0;
@@ -218,17 +218,17 @@ void NiOBBNode::Split(const PartitionPoint* pCentroid, int i0, int i1, const int
     j0 = lo - 1;
     j1 = i1 + 1;
     const Box& bounds = box;
-    const PartitionPoint* basis = bounds.axis;
+    const NiPoint3* basis = bounds.m_basis;
     int iAxis, i;
     for (iAxis = 0; iAxis < 3 && (j0 < lo || j1 > i1); ++iAxis) {
         j0 = lo - 1;
         j1 = i1 + 1;
-        const PartitionPoint& origin = bounds.center;
+        const NiPoint3& origin = bounds.m_center;
         for (i = lo; i <= i1; ++i) {
-            const PartitionPoint& splitAxis = basis[iAxis];
+            const NiPoint3& splitAxis = basis[iAxis];
             int k = pISplit[i];
-            const PartitionPoint& point = pCentroid[k];
-            PartitionPoint d = point - origin;
+            const NiPoint3& point = pCentroid[k];
+            NiPoint3 d = point - origin;
             float side = d.Dot(splitAxis);
             if (side > 0.0f)
                 pOSplit[++j0] = k;
@@ -290,17 +290,17 @@ extern NiPoint3 NiPoint3_ZERO; // NiPoint3::ZERO
 struct NiOBBRoot
 {
     uint8_t rootData[0x1c];
-    NiPoint3 m_kVelocity; // +0x1c
+    NiPoint3 m_velocity; // +0x1c
 };
 
 struct NiOBBox
 {
     uint8_t axisData[0x3c];
-    NiPoint3 m_kCenter;   // +0x3c
+    NiPoint3 m_wCenter;   // +0x3c
     uint8_t extentData[0x30];
-    NiOBBRoot* m_pkRoot;  // +0x78
+    NiOBBRoot* m_pRoot;  // +0x78
 
-    NiPoint3 GetCenter() const { return m_kCenter; }
+    NiPoint3 GetCenter() const { return m_wCenter; }
 
     int FindIntersection(const NiOBBox& kBox, float& fTime, NiPoint3& kIntersect);  // FindIntersection
     void ComputeNormal(const NiPoint3& kPoint, NiPoint3& kNormal) const;         // ComputeNormal
@@ -318,12 +318,12 @@ struct NiCollisionGroup
         NiPoint3 kPoint;
         NiPoint3 kNormal0;
         NiPoint3 kNormal1;
-        void* pvCallbackData0;
-        void* pvCallbackData1;
+        void* appkTri1;
+        void* appkTri2;
 
         Intersect()
             : pkRoot0(0), pkRoot1(0), pkObj0(0), pkObj1(0), fTime(0.0f), kPoint(NiPoint3_ZERO),
-              kNormal0(NiPoint3_ZERO), kNormal1(NiPoint3_ZERO), pvCallbackData0(0), pvCallbackData1(0)
+              kNormal0(NiPoint3_ZERO), kNormal1(NiPoint3_ZERO), appkTri1(0), appkTri2(0)
         {
         }
     };
@@ -351,14 +351,14 @@ int NiOBBNode::BoxBoxCollision(NiOBBNode* pTestNode, NiAVObject* pkRoot0, NiAVOb
     intr.pkObj0 = pkObj0;
     intr.pkObj1 = pkObj1;
 
-    const NiPoint3 velocity0 = m_box.m_pkRoot->m_kVelocity;
-    const NiPoint3 velocity1 = pTestNode->m_box.m_pkRoot->m_kVelocity;
+    const NiPoint3 velocity0 = m_box.m_pRoot->m_velocity;
+    const NiPoint3 velocity1 = pTestNode->m_box.m_pRoot->m_velocity;
     int iIntersects;
     if (velocity0.x == NiPoint3_ZERO.x && velocity0.y == NiPoint3_ZERO.y && velocity0.z == NiPoint3_ZERO.z
         && velocity1.x == NiPoint3_ZERO.x && velocity1.y == NiPoint3_ZERO.y && velocity1.z == NiPoint3_ZERO.z)
     {
         intr.fTime = 0.0f;
-        intr.kPoint = (pTestNode->m_box.m_kCenter + m_box.m_kCenter) * 0.5f;
+        intr.kPoint = (pTestNode->m_box.m_wCenter + m_box.m_wCenter) * 0.5f;
         iIntersects = 1;
     }
     else

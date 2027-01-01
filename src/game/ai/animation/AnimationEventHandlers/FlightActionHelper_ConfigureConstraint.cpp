@@ -178,7 +178,7 @@ class NiNode : public NiAVObject {};
 class bhkNPCollisionObject {
 public:
   char collisionData[16];
-  NiAVObject *sceneObject;
+  NiAVObject *m_pkSceneObject;
 };
 class IAnimationGraphManagerHolder {
 public:
@@ -189,14 +189,14 @@ public:
   char referenceState[0x48 - 0x30];
   IAnimationGraphManagerHolder graphManager;
   char cellState[0xb8 - 0x50];
-  TESObjectCELL *parentCell;
+  TESObjectCELL *pParentCell;
 };
 class Actor : public TESObjectREFR {};
 class BSPathingRequest {
 public:
   virtual ~BSPathingRequest();
   virtual unsigned GetType() const;
-  long refCount;
+  long uiRefCount;
 };
 class PathingRequestFlyAction : public BSPathingRequest {
 public:
@@ -206,11 +206,11 @@ public:
   unsigned uiTargetCollisionGroup;
 };
 struct RequestPtr {
-  BSPathingRequest *pObject;
-  RequestPtr() : pObject(0) {}
+  BSPathingRequest *pPtr;
+  RequestPtr() : pPtr(0) {}
   ~RequestPtr() {
-    BSPathingRequest *p = pObject;
-    if (p && !_InterlockedDecrement(&p->refCount))
+    BSPathingRequest *p = pPtr;
+    if (p && !_InterlockedDecrement(&p->uiRefCount))
       delete p;
   }
 };
@@ -252,9 +252,9 @@ bool FlightActionHelper::ConfigureConstraint(Actor &arActor,
                                              bool abAdd) {
   RequestPtr sprequest;
   Actor_GetCurrentPathingRequest(&arActor, &sprequest);
-  if (sprequest.pObject && sprequest.pObject->GetType() == PathingRequestFlyAction_GetClassType()) {
+  if (sprequest.pPtr && sprequest.pPtr->GetType() == PathingRequestFlyAction_GetClassType()) {
     PathingRequestFlyAction *request =
-        static_cast<PathingRequestFlyAction *>(sprequest.pObject);
+        static_cast<PathingRequestFlyAction *>(sprequest.pPtr);
     BSPointerHandleSmartPointer<RefManager> sptarget(request->hTarget);
     TESObjectREFR *target = sptarget;
     if (target) {
@@ -264,14 +264,14 @@ bool FlightActionHelper::ConfigureConstraint(Actor &arActor,
           rootA ? rootA->GetObjectByName(BSFixedString(arPayload)) : 0;
       bhkNPCollisionObject *collisionA = attachA ? bhkNPCollisionObject_GetbhkNPCollisionObject(attachA) : 0;
       bhkWorld *world =
-          arActor.parentCell ? TESObjectCELL_GetbhkWorld(arActor.parentCell) : 0;
+          arActor.pParentCell ? TESObjectCELL_GetbhkWorld(arActor.pParentCell) : 0;
       Actor *actorB =
           target->cFormType == ACHR_ID ? static_cast<Actor *>(target) : 0;
       NiAVObject *pattachNodeB = actorB ? Actor_GetNodeFromBodyPart(actorB, BGSBodyPartDefs::LIMB_FLY_GRAB) : 0;
       bhkNPCollisionObject *collisionB = pattachNodeB ? bhkNPCollisionObject_GetbhkNPCollisionObject(pattachNodeB) : 0;
       if (!collisionB) {
         collisionB = rootB ? bhkUtilFunctions_FindFirstCollisionObject(rootB) : 0;
-        pattachNodeB = collisionB ? collisionB->sceneObject : 0;
+        pattachNodeB = collisionB ? collisionB->m_pkSceneObject : 0;
       }
       if (attachA && pattachNodeB && collisionA && collisionB && world) {
         if (abAdd && actorB) {

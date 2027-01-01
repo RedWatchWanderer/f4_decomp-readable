@@ -120,11 +120,11 @@ struct cacheInfo_t {
   unsigned int size;
 };
 struct cpuInfo_t {
-  int numPhysicalPackages;
-  int numProcessorCores;
-  int numLogicalProcessors;
-  int numNUMANodes;
-  cacheInfo_t cache[3];
+  int processorPackageCount;
+  int processorCoreCount;
+  int logicalProcessorCount;
+  int numaNodeCount;
+  cacheInfo_t cacheLevel[3];
 };
 unsigned int CountSetBits(unsigned __int64 bitMask) throw();
 
@@ -156,27 +156,27 @@ bool GetCPUInfo(cpuInfo_t &cpuInfo) {
   while (byteOffset + sizeof(SYSTEM_LOGICAL_PROCESSOR_INFORMATION) <= length) {
     switch (ptr->Relationship) {
     case 0:
-      cpuInfo.numProcessorCores++;
-      cpuInfo.numLogicalProcessors += CountSetBits(ptr->ProcessorMask);
+      cpuInfo.processorCoreCount++;
+      cpuInfo.logicalProcessorCount += CountSetBits(ptr->ProcessorMask);
       break;
     case 1:
-      cpuInfo.numNUMANodes++;
+      cpuInfo.numaNodeCount++;
       break;
     case 2: {
       CACHE_DESCRIPTOR *Cache = &ptr->Cache;
       if (Cache->Level >= 1 && Cache->Level <= 3) {
         int idx = Cache->Level - 1;
-        if (cpuInfo.cache[idx].count > 0) {
-          cpuInfo.cache[idx].count++;
+        if (cpuInfo.cacheLevel[idx].count > 0) {
+          cpuInfo.cacheLevel[idx].count++;
         } else {
-          cpuInfo.cache[idx].associativity = Cache->Associativity;
-          cpuInfo.cache[idx].lineSize = Cache->LineSize;
-          cpuInfo.cache[idx].size = Cache->Size;
+          cpuInfo.cacheLevel[idx].associativity = Cache->Associativity;
+          cpuInfo.cacheLevel[idx].lineSize = Cache->LineSize;
+          cpuInfo.cacheLevel[idx].size = Cache->Size;
         }
       }
     } break;
     case 3:
-      cpuInfo.numPhysicalPackages++;
+      cpuInfo.processorPackageCount++;
       break;
     }
     byteOffset += sizeof(SYSTEM_LOGICAL_PROCESSOR_INFORMATION);
@@ -283,7 +283,7 @@ namespace BSJobs
     public:
         struct JobInstance
         {
-            void* pJob;
+            void* Function;
             void* pData;
             const char* pName;
         };
@@ -330,7 +330,7 @@ void BSJobs::JobListLocal::InsertSyncPoint(BSJobs::SyncType aeSyncType)
             SignalJobCountA.Add(JobA.GetSize() - LastSignalJob);
             LastSignalJob = JobA.GetSize();
             JobInstance& rJob = JobA[JobA.AddUninitialized_()];
-            rJob.pJob = &BSJobs_JobListLocal_Nop;
+            rJob.Function = &BSJobs_JobListLocal_Nop;
             rJob.pData = &BSJobs_JobListLocal_JOB_SIGNAL;
             rJob.pName = "Signal";
             Flags |= FLAG_SIGNALLED;
@@ -340,7 +340,7 @@ void BSJobs::JobListLocal::InsertSyncPoint(BSJobs::SyncType aeSyncType)
         if (static_cast<unsigned char>(Flags >> 2) & 1)
         {
             JobInstance& rJob = JobA[JobA.AddUninitialized_()];
-            rJob.pJob = &BSJobs_JobListLocal_Nop;
+            rJob.Function = &BSJobs_JobListLocal_Nop;
             rJob.pData = &BSJobs_JobListLocal_JOB_SYNCHRONIZE;
             rJob.pName = "Sync";
             Flags &= ~FLAG_SIGNALLED;

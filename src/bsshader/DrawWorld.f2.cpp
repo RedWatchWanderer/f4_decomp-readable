@@ -71,7 +71,7 @@ struct NiLight : NiAVObject {
   char effects[0x58];
   unsigned char flags;
   char lightData[0x2f];
-  float radius;
+  float m_kSpec_r;
   char directionData[0x34];
   NiPoint3 direction;
 };
@@ -85,18 +85,18 @@ struct BSLight {
   char lightData[0xb0];
   NiLight *light;
 };
-struct LightManager {
+struct ShadowSceneNode {
   char listData[0x180];
   unsigned short count;
   char sceneData[0x86];
-  BSLight *sun;
+  BSLight *pSunShadowLight;
 };
-extern LightManager *DrawWorld_pShadowSceneNode;
+extern ShadowSceneNode *DrawWorld_pShadowSceneNode;
 extern const NiPoint3 NiPoint3_ZERO;
 extern bool BSShaderManager_St_bInterior;
 extern LightNode *BSFadeNode_spNullFadeNode;
-extern BSLight *ShadowSceneNode_GetShadowLight(LightManager *, unsigned);
-extern unsigned BSShaderPropertyLightData_CreateActiveLightList(void *, BSLight **, unsigned, LightManager *,
+extern BSLight *ShadowSceneNode_GetShadowLight(ShadowSceneNode *, unsigned);
+extern unsigned BSShaderPropertyLightData_CreateActiveLightList(void *, BSLight **, unsigned, ShadowSceneNode *,
                               bool);
 
 NiPoint3 DrawWorld_GetWorldLightDirForDecal(NiAVObject *apDecal) {
@@ -104,7 +104,7 @@ NiPoint3 DrawWorld_GetWorldLightDirForDecal(NiAVObject *apDecal) {
 
   result = NiPoint3_ZERO;
   if (!BSShaderManager_St_bInterior) {
-    result = DrawWorld_pShadowSceneNode->sun->light->direction;
+    result = DrawWorld_pShadowSceneNode->pSunShadowLight->light->direction;
   } else {
     BSLight *pplights[8];
     unsigned numLights = 0;
@@ -140,7 +140,7 @@ NiPoint3 DrawWorld_GetWorldLightDirForDecal(NiAVObject *apDecal) {
         diffVect = position;
         diffVect -= source->position;
         const float distSq = diffVect.squaredLength();
-        float radius = source->radius * source->scale;
+        float radius = source->m_kSpec_r * source->scale;
         if (distSq < nearestDistanceSq && distSq < radius * radius) {
           nearestDistanceSq = distSq;
           result = diffVect;

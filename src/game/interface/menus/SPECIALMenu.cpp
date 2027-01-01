@@ -120,12 +120,12 @@ struct EventSinkArray {
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
 class BSTEventSource_140bb86e0 {
 public:
-    BSTEventSource_140bb86e0() : notifying(false) {}
-    EventSourceSpinLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
+    BSTEventSource_140bb86e0() : cNotifying(false) {}
+    EventSourceSpinLock mLock;
+    EventSinkArray pSinksA;
+    EventSinkArray pPendingRegistersA;
+    EventSinkArray pPendingUnregistersA;
+    bool cNotifying;
 };
 
 extern uint32_t S3_SPECIALMenu;
@@ -158,13 +158,13 @@ struct SPECIALMenu {
 };
 
 struct Value {
-    void* object;
-    uint32_t type;
+    void* pObjectInterface;
+    uint32_t Type;
     uint32_t pad0C;
     union {
         uint8_t boolean;
         void* pointer;
-    } data;
+    } mValue;
 };
 
 extern BSFixedString UserEvents_QYButton_YButtonStr;
@@ -188,8 +188,8 @@ bool SPECIALMenu_OnButtonEventRelease(SPECIALMenu* menu, const BSFixedString& ar
 {
     bool handled = true;
     Value editingName;
-    editingName.object = 0;
-    editingName.type = 0;
+    editingName.pObjectInterface = 0;
+    editingName.Type = 0;
     Scaleform_GFx_Value_ObjectInterface_GetMember(menu->MenuObj_pObjectInterface, menu->MenuObj_mValue, "editingName", &editingName, (menu->MenuObj_Type & 0x8F) == 0xA);
 
     if (!(UserEvents_QYButton_local_static_guard & 1)) {
@@ -198,7 +198,7 @@ bool SPECIALMenu_OnButtonEventRelease(SPECIALMenu* menu, const BSFixedString& ar
         atexit_atonexit(&atexit_UserEvents_QYButton_YButtonStr);
     }
     if (arEventName.pData == UserEvents_QYButton_YButtonStr.pData) {
-        if (!editingName.data.boolean)
+        if (!editingName.mValue.boolean)
             SPECIALMenu_ConfirmReset(menu);
     } else {
         if (!(UserEvents_QXButton_local_static_guard & 1)) {
@@ -207,21 +207,21 @@ bool SPECIALMenu_OnButtonEventRelease(SPECIALMenu* menu, const BSFixedString& ar
             atexit_atonexit(&atexit_UserEvents_QXButton_XButtonStr);
         }
         if (arEventName.pData == UserEvents_QXButton_XButtonStr.pData) {
-            if (!editingName.data.boolean)
+            if (!editingName.mValue.boolean)
                 SPECIALMenu_TryAccept(menu);
         } else if (arEventName.pData == UserEvents_QAccept()->pData) {
-            if (!editingName.data.boolean)
+            if (!editingName.mValue.boolean)
                 Scaleform_GFx_Value_ObjectInterface_Invoke(menu->MenuObj_pObjectInterface, menu->MenuObj_mValue, 0, "IncrementPoints", 0, 0, (menu->MenuObj_Type & 0x8F) == 0xA);
         } else if (arEventName.pData == UserEvents_QCancel()->pData) {
-            if (!editingName.data.boolean)
+            if (!editingName.mValue.boolean)
                 Scaleform_GFx_Value_ObjectInterface_Invoke(menu->MenuObj_pObjectInterface, menu->MenuObj_mValue, 0, "DecrementPoints", 0, 0, (menu->MenuObj_Type & 0x8F) == 0xA);
         } else {
             handled = false;
         }
     }
 
-    if ((uint8_t)(editingName.type >> 6) & 1)
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(editingName.object, &editingName, editingName.data.pointer);
+    if ((uint8_t)(editingName.Type >> 6) & 1)
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(editingName.pObjectInterface, &editingName, editingName.mValue.pointer);
 
     return handled;
 }
@@ -435,16 +435,16 @@ public:
     // What the keyboard shows and where its text goes.  src: modding community (CommonLibF4 kbInfo); layout src:
     // reasoned (the stores below)
     struct kbInfo {
-        kbInfo() : startingText(0), doneCallback(0), cancelCallback(0), userParam(0), maxChars(64), screenWidth(0),
-            bReserved(false), bPassword(false) {}
-        const char* startingText;
-        void (*doneCallback)(void* userParam, const char* text);
-        void (*cancelCallback)(void* userParam);
-        void* userParam;
-        unsigned int maxChars;
-        unsigned int screenWidth;
-        bool bReserved;
-        bool bPassword;
+        kbInfo() : pDefault(0), pfCbDone(0), pfCbUserCancel(0), pCbData(0), maxLen(64), vOffset(0),
+            LengthIndicatorVisibility(false), IsPasswordField(false) {}
+        const char* pDefault;
+        void (*pfCbDone)(void* userParam, const char* text);
+        void (*pfCbUserCancel)(void* userParam);
+        void* pCbData;
+        unsigned int maxLen;
+        unsigned int vOffset;
+        bool LengthIndicatorVisibility;
+        bool IsPasswordField;
     };
     virtual ~BSVirtualKeyboardDevice();
     virtual void Poll();
@@ -512,9 +512,9 @@ public:
     bool BSSoundHandle_Stop();
     bool Stop() { return BSSoundHandle_Stop(); }
 
-    uint32_t soundID;
-    bool assumeSuccess;
-    uint8_t state;
+    uint32_t iSoundID;
+    bool bAssumeSuccess;
+    uint8_t eState;
 };
 
 // The character's SPECIAL menu.  src: PC_PDB_2019 (class name); layout src: reasoned (the uses below)
@@ -563,10 +563,10 @@ void SPECIALMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
         BSTSingletonSDMBase_pinstanceS_ControlMap->SetTextEntryMode(true);
         params.pRetVal->SetBoolean(true);
         BSVirtualKeyboardDevice::kbInfo info;
-        info.userParam = this;
-        info.startingText = pPlayer_2->GetNPC()->fullName.GetFullName();
-        info.doneCallback = SPECIALMenu_VirtualKeyboardDone;
-        info.cancelCallback = SPECIALMenu_VirtualKeyboardUserCancelled;
+        info.pCbData = this;
+        info.pDefault = pPlayer_2->GetNPC()->fullName.GetFullName();
+        info.pfCbDone = SPECIALMenu_VirtualKeyboardDone;
+        info.pfCbUserCancel = SPECIALMenu_VirtualKeyboardUserCancelled;
         BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->QVkeyboard()->Start(info);
         break;
     }
@@ -653,7 +653,7 @@ struct TESActorBase {
     void* f120;
     void* strFullName;
 };
-struct Event { void* value; bool flag; };
+struct Event { void* pFullName; bool bCommitted; };
 extern void* pPlayer_2;
 extern __declspec(thread) int etMemContextS;
 TESActorBase* Actor_GetNPC(void*);
@@ -680,16 +680,16 @@ class SPECIALMenu
 public:
     void SetPlayerName(const char* playerName);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
-    uint64_t unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unka0, unka8, unkb0, unkb8;
-    uint64_t unkc0, unkc8, unkd0, unkd8;
-    bool nameEntryDone;     // 0xe0
+    uint64_t unk00, unk08, unk10, unk18, MenuObj_pObjectInterface, unk28, MenuObj_mValue, MenuObj_DataAux, pUIMovie, CustomRendererName, MenuName, unk58;
+    uint64_t unk60, unk68, ShaderFXObjectsA_pBuffer, unk78, unk80, pFilterHolder, pButtonHintBar_mc, CachedColorFXInfosA_pBuffer, unka0, unka8, CachedBackgroundFXInfosA_pBuffer, unkb8;
+    uint64_t unkc0, CachedQuadsLock, MenuHUDMode_AlignedBuffer, unkd8;
+    bool bVirtualKeyboardPendingEvt;     // 0xe0
 };
 
 // Called by the virtual keyboard when the name entry ends; no text means that nothing was entered.
 void SPECIALMenu_VirtualKeyboardDone(SPECIALMenu* apData, const char* apEnteredText)
 {
-    apData->nameEntryDone = true;
+    apData->bVirtualKeyboardPendingEvt = true;
     if (apEnteredText)
         apData->SetPlayerName(apEnteredText);
 }
@@ -711,14 +711,14 @@ void SPECIALMenu_VirtualKeyboardUserCancelled(void* apData)
 // @f4 0x140bb9c40  game/interface/menus/SPECIALMenu.cpp:454
 namespace ns_SPECIALMenu_UpdateMenu {
 struct Movie;
-struct MovieValue;
+struct Scaleform_GFx_Value;
 struct ObjectInterface { void* methods; Movie* movie; };
-bool Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface*, void*, const char*, const MovieValue*, bool);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, MovieValue*, void*);
-bool Scaleform_GFx_Value_ObjectInterface_GetElement(ObjectInterface*, void*, uint32_t, MovieValue*);
+bool Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface*, void*, const char*, const Scaleform_GFx_Value*, bool);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, Scaleform_GFx_Value*, void*);
+bool Scaleform_GFx_Value_ObjectInterface_GetElement(ObjectInterface*, void*, uint32_t, Scaleform_GFx_Value*);
 
-struct MovieValue {
-    ObjectInterface* objectInterface;
+struct Scaleform_GFx_Value {
+    ObjectInterface* pObjectInterface;
     enum ValueType { Undefined, Boolean = 2, UInt = 4, Number = 5, String = 6, Array = 9, DisplayObject = 10, Mask = 0x8f };
     ValueType type;
     union {
@@ -728,111 +728,111 @@ struct MovieValue {
         const char* string;
         const char** managedString;
         void* object;
-    } data;
-    void* movieState;
+    } mValue;
+    void* DataAux;
 
-    MovieValue() : objectInterface(0), type(Undefined) {}
+    Scaleform_GFx_Value() : pObjectInterface(0), type(Undefined) {}
     bool IsManaged() const { return (static_cast<uint8_t>(static_cast<uint32_t>(type) >> 6) & 1) != 0; }
     ValueType Type() const { return static_cast<ValueType>(type & Mask); }
-    void Set(const char* member, MovieValue& value) {
-        Scaleform_GFx_Value_ObjectInterface_SetMember(objectInterface, data.object, member, &value, Type() == DisplayObject);
+    void Set(const char* member, Scaleform_GFx_Value& value) {
+        Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, mValue.object, member, &value, Type() == DisplayObject);
     }
     void Clear() {
         if (IsManaged()) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, data.object);
-            objectInterface = 0;
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.object);
+            pObjectInterface = 0;
         }
         type = Undefined;
     }
     void AssignString(const char* value) {
         Clear();
         type = String;
-        data.string = value;
+        mValue.string = value;
     }
     void AssignUInt(uint32_t value) {
         Clear();
         type = UInt;
-        data.integer = value;
+        mValue.integer = value;
     }
-    bool At(uint32_t index, MovieValue& value) const { return Scaleform_GFx_Value_ObjectInterface_GetElement(objectInterface, data.object, index, &value); }
+    bool At(uint32_t index, Scaleform_GFx_Value& value) const { return Scaleform_GFx_Value_ObjectInterface_GetElement(pObjectInterface, mValue.object, index, &value); }
 };
 
 struct ActorValueInfo;
-struct ActorValues {
-    ActorValueInfo* absorbChance;
-    ActorValueInfo* actionPoints;
-    ActorValueInfo* aggression;
-    ActorValueInfo* agility;
-    ActorValueInfo* aimStability;
-    ActorValueInfo* alchemy;
-    ActorValueInfo* animationMult;
-    ActorValueInfo* armorPerks;
-    ActorValueInfo* assistance;
-    ActorValueInfo* attackDamageMult;
-    ActorValueInfo* blindness;
-    ActorValueInfo* block;
-    ActorValueInfo* bloodyMess;
-    ActorValueInfo* bowSpeedBonus;
-    ActorValueInfo* bowStaggerBonus;
-    ActorValueInfo* brainCondition;
-    ActorValueInfo* carryWeight;
-    ActorValueInfo* charisma;
-    ActorValueInfo* combatHealthRegenMult;
-    ActorValueInfo* confidence;
-    ActorValueInfo* critChance;
-    ActorValueInfo* damageResist;
-    ActorValueInfo* deafness;
-    ActorValueInfo* enchanting;
-    ActorValueInfo* endurance;
-    ActorValueInfo* enduranceCondition;
-    ActorValueInfo* experience;
-    ActorValueInfo* health;
-    ActorValueInfo* healRateMult;
-    ActorValueInfo* idleChatterTimeMin;
-    ActorValueInfo* idleChatterTimeMax;
-    ActorValueInfo* ignoreCrippledLimbs;
-    ActorValueInfo* intelligence;
-    ActorValueInfo* invisibility;
-    ActorValueInfo* kARMA;
-    ActorValueInfo* leftAttackCondition;
-    ActorValueInfo* leftItemCharge;
-    ActorValueInfo* leftMobilityCondition;
-    ActorValueInfo* leftWeaponSpeedMult;
-    ActorValueInfo* lockpicking;
-    ActorValueInfo* luck;
-    ActorValueInfo* mass;
-    ActorValueInfo* meleeDamage;
-    ActorValueInfo* morality;
-    ActorValueInfo* movementNoiseMult;
-    ActorValueInfo* nightEye;
-    ActorValueInfo* perception;
-    ActorValueInfo* perceptionCondition;
-    ActorValueInfo* pickpocket;
-    ActorValueInfo* poisonResist;
-    ActorValueInfo* powerArmorBattery;
-    ActorValueInfo* powerArmorHeadCondition;
-    ActorValueInfo* powerArmorTorsoCondition;
-    ActorValueInfo* powerArmorLeftArmCondition;
-    ActorValueInfo* powerArmorRightArmCondition;
-    ActorValueInfo* powerArmorLeftLegCondition;
-    ActorValueInfo* powerArmorRightLegCondition;
-    ActorValueInfo* radHealthMax;
-    ActorValueInfo* rads;
-    ActorValueInfo* fatigueAPMax;
-    ActorValueInfo* fatigue;
-    ActorValueInfo* reflectDamage;
-    ActorValueInfo* conditionRate;
-    ActorValueInfo* rightAttackCondition;
-    ActorValueInfo* rightItemCharge;
-    ActorValueInfo* rightMobilityCondition;
-    ActorValueInfo* rotationSpeedCondition;
-    ActorValueInfo* shieldPerks;
-    ActorValueInfo* shoutRecoveryMult;
-    ActorValueInfo* sneak;
-    ActorValueInfo* speechcraft;
-    ActorValueInfo* speedMult;
+struct ActorValue {
+    ActorValueInfo* pABSORB_CHANCE;
+    ActorValueInfo* pACTION_POINTS;
+    ActorValueInfo* pAGGRESSION;
+    ActorValueInfo* pAGILITY;
+    ActorValueInfo* pAIM_STABILITY;
+    ActorValueInfo* pALCHEMY;
+    ActorValueInfo* pANIMATION_MULT;
+    ActorValueInfo* pARMOR_PERKS;
+    ActorValueInfo* pASSISTANCE;
+    ActorValueInfo* pATTACK_DAMAGE_MULT;
+    ActorValueInfo* pBLINDNESS;
+    ActorValueInfo* pBLOCK;
+    ActorValueInfo* pBLOODY_MESS;
+    ActorValueInfo* pBOW_SPEED_BONUS;
+    ActorValueInfo* pBOW_STAGGER_BONUS;
+    ActorValueInfo* pBRAIN_CONDITION;
+    ActorValueInfo* pCARRY_WEIGHT;
+    ActorValueInfo* pCHARISMA;
+    ActorValueInfo* pCOMBAT_HEALTH_REGEN_MULT;
+    ActorValueInfo* pCONFIDENCE;
+    ActorValueInfo* pCRITICAL_CHANCE;
+    ActorValueInfo* pDAMAGE_RESISTANCE;
+    ActorValueInfo* pDEAFNESS;
+    ActorValueInfo* pENCHANTING;
+    ActorValueInfo* pENDURANCE;
+    ActorValueInfo* pENDURANCE_CONDITION;
+    ActorValueInfo* pEXPERIENCE;
+    ActorValueInfo* pHEALTH;
+    ActorValueInfo* pHEAL_RATE_MULT;
+    ActorValueInfo* pIDLE_CHATTER_TIME_MIN;
+    ActorValueInfo* pIDLE_CHATTER_TIME_MAX;
+    ActorValueInfo* pIGNORE_CRIPPLED_LIMBS;
+    ActorValueInfo* pINTELLIGENCE;
+    ActorValueInfo* pINVISIBILITY;
+    ActorValueInfo* pKARMA;
+    ActorValueInfo* pLEFT_ATTACK_CONDITION;
+    ActorValueInfo* pLEFT_ITEM_CHARGE;
+    ActorValueInfo* pLEFT_MOBILITY_CONDITION;
+    ActorValueInfo* pLEFT_WEAPON_SPEED_MULT;
+    ActorValueInfo* pLOCKPICKING;
+    ActorValueInfo* pLUCK;
+    ActorValueInfo* pMASS;
+    ActorValueInfo* pMELEE_DAMAGE;
+    ActorValueInfo* pMORALITY;
+    ActorValueInfo* pMOVEMENT_NOISE_MULT;
+    ActorValueInfo* pNIGHT_EYE_BONUS;
+    ActorValueInfo* pPERCEPTION;
+    ActorValueInfo* pPERCEPTION_CONDITION;
+    ActorValueInfo* pPICKPOCKET;
+    ActorValueInfo* pPOISON_RESISTANCE;
+    ActorValueInfo* pPOWER_ARMOR_BATTERY;
+    ActorValueInfo* pPOWER_ARMOR_HEAD_CONDITION;
+    ActorValueInfo* pPOWER_ARMOR_TORSO_CONDITION;
+    ActorValueInfo* pPOWER_ARMOR_LEFT_ARM_CONDITION;
+    ActorValueInfo* pPOWER_ARMOR_RIGHT_ARM_CONDITION;
+    ActorValueInfo* pPOWER_ARMOR_LEFT_LEG_CONDITION;
+    ActorValueInfo* pPOWER_ARMOR_RIGHT_LEG_CONDITION;
+    ActorValueInfo* pRAD_HEALTH_MAX;
+    ActorValueInfo* pRADS;
+    ActorValueInfo* pFATIGUE_AP_MAX;
+    ActorValueInfo* pFATIGUE;
+    ActorValueInfo* pREFLECT_DAMAGE;
+    ActorValueInfo* pRESTORE_CONDITION_RATE;
+    ActorValueInfo* pRIGHT_ATTACK_CONDITION;
+    ActorValueInfo* pRIGHT_ITEM_CHARGE;
+    ActorValueInfo* pRIGHT_MOBILITY_CONDITION;
+    ActorValueInfo* pROTATION_SPEED_CONDITION;
+    ActorValueInfo* pSHIELD_PERKS;
+    ActorValueInfo* pSHOUT_RECOVERY_MULT;
+    ActorValueInfo* pSNEAK;
+    ActorValueInfo* pSPEECHCRAFT;
+    ActorValueInfo* pSPEED_MULT;
     ActorValueInfo* unusedStamina;
-    ActorValueInfo* strength;
+    ActorValueInfo* pSTRENGTH;
 };
 struct ActorValueOwner {
     virtual ~ActorValueOwner();
@@ -850,64 +850,64 @@ struct FullNameMethods {
 struct FullName { FullNameMethods* methods; };
 struct ActorBase { unsigned char actorBaseData[0x120]; FullName name; };
 ActorBase* Actor_GetNPC(Player*);
-ActorValues* BSTSingletonImplicit_ActorValue_QInstance();
-    struct SPECIALMenu { unsigned char menuBase[0xe8]; MovieValue entries;
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
+    struct SPECIALMenu { unsigned char menuBase[0xe8]; Scaleform_GFx_Value DataArray;
     void UpdateMenu();
 };
 
 void SPECIALMenu::UpdateMenu() {
-    if (entries.Type() != MovieValue::Array) return;
-    MovieValue listObj, tempVal;
-    entries.At(0, listObj);
+    if (DataArray.Type() != Scaleform_GFx_Value::Array) return;
+    Scaleform_GFx_Value listObj, tempVal;
+    DataArray.At(0, listObj);
     FullName& name = Actor_GetNPC(pPlayer_2)->name;
     tempVal.AssignString(name.methods->getName(&name));
     listObj.Set("text", tempVal);
-    entries.At(1, listObj);
+    DataArray.At(1, listObj);
     {
         ActorValueOwner& owner = pPlayer_2->values;
-        ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->strength;
+        ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->pSTRENGTH;
         tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseActorValue(stat)));
     }
     listObj.Set("value", tempVal);
-    entries.At(2, listObj);
+    DataArray.At(2, listObj);
     {
         ActorValueOwner& owner = pPlayer_2->values;
-        ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->perception;
+        ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->pPERCEPTION;
         tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseActorValue(stat)));
     }
     listObj.Set("value", tempVal);
-    entries.At(3, listObj);
+    DataArray.At(3, listObj);
     {
         ActorValueOwner& owner = pPlayer_2->values;
-        ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->endurance;
+        ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->pENDURANCE;
         tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseActorValue(stat)));
     }
     listObj.Set("value", tempVal);
-    entries.At(4, listObj);
+    DataArray.At(4, listObj);
     {
         ActorValueOwner& owner = pPlayer_2->values;
-        ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->charisma;
+        ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->pCHARISMA;
         tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseActorValue(stat)));
     }
     listObj.Set("value", tempVal);
-    entries.At(5, listObj);
+    DataArray.At(5, listObj);
     {
         ActorValueOwner& owner = pPlayer_2->values;
-        ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->intelligence;
+        ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->pINTELLIGENCE;
         tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseActorValue(stat)));
     }
     listObj.Set("value", tempVal);
-    entries.At(6, listObj);
+    DataArray.At(6, listObj);
     {
         ActorValueOwner& owner = pPlayer_2->values;
-        ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->agility;
+        ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->pAGILITY;
         tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseActorValue(stat)));
     }
     listObj.Set("value", tempVal);
-    entries.At(7, listObj);
+    DataArray.At(7, listObj);
     {
         ActorValueOwner& owner = pPlayer_2->values;
-        ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->luck;
+        ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->pLUCK;
         tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseActorValue(stat)));
     }
     listObj.Set("value", tempVal);
@@ -923,7 +923,7 @@ struct Object2;
 struct SPECIALMenu
 {
     uint8_t pad0[0x108];
-    unsigned char m108; // +0x108
+    unsigned char hPerkSound[0x8]; // +0x108
     void PlayPerkSound(void* apArg2);
 };
 
@@ -942,11 +942,11 @@ void BSAudioManager_GetSoundHandle(void*, void*, void*, float, int, __int64);
 void SPECIALMenu::PlayPerkSound(void* apArg2)
 {
     Object2* psndDesc = (Object2*)(BGSAudio_GetSoundDescriptor_char(apArg2, apArg2));
-    BSSoundHandle_Stop(&m108);
+    BSSoundHandle_Stop(hPerkSound);
     if (psndDesc != 0)
     {
-        BSAudioManager_GetSoundHandle((BSAudioManager_QInstance()), &m108, &psndDesc->m20, 0.0f, 0x10u, 0);
-        BSSoundHandle_Play(&m108);
+        BSAudioManager_GetSoundHandle((BSAudioManager_QInstance()), hPerkSound, &psndDesc->m20, 0.0f, 0x10u, 0);
+        BSSoundHandle_Play(hPerkSound);
     }
 }
 
@@ -956,11 +956,11 @@ struct BSResourceNiBinaryStream {
         void (*destroy)(BSResourceNiBinaryStream*);
         bool (*valid)(BSResourceNiBinaryStream*);
     } *functions;
-    size_t streamPosition;
-    void* stream;
-    void* buffer;
-    size_t position;
-    unsigned lastError;
+    size_t m_uiAbsoluteCurrentPos;
+    void* spStream;
+    void* pBuffer;
+    size_t uiStreamPos;
+    unsigned eLastError;
     bool valid() { return functions->valid(this); }
     void BSResourceNiBinaryStream_ctor_char(const char* path, bool writeable, void* location, bool flag);
     int GetLine(char* dst, unsigned size, int delimiter);
@@ -1129,17 +1129,17 @@ int32_t Find_SPECIALMenuEvent_NameChangedEvent_ArrayEqualFunctor(BSTPointerArray
 
 // @f4 0x140bbab40  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_SPECIALMenuEvent_NameChangedEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_SPECIALMenuEvent_NameChangedEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_SPECIALMenuEvent_NameChangedEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_SPECIALMenuEvent_NameChangedEvent(BSTArray_BSTEventSink_SPECIALMenuEvent_NameChangedEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -1276,18 +1276,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140BBAD60 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_SPECIALMenuEvent_NameChangedEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140BBAD60();
+    BSTEventSource_SPECIALMenuEvent_NameChangedEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140BBAD60::LockedLists140BBAD60() : flag(false)
+BSTEventSource_SPECIALMenuEvent_NameChangedEvent::BSTEventSource_SPECIALMenuEvent_NameChangedEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_SPECIALMenuEvent_NameChangedEvent_ctor
@@ -1348,20 +1348,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_SPECIALMenuEvent_NameChangedEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_dtor(Object* object) {
+void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_dtor(BSTEventSource_SPECIALMenuEvent_NameChangedEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1371,7 +1371,7 @@ void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1381,7 +1381,7 @@ void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1395,17 +1395,17 @@ void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_dtor(Object* object) {
 // @f4 0x140bbafc0  game/interface/menus/SPECIALMenu.cpp:112
 namespace ns_nsSPECIALMenu_ConfirmResetPointsCallback_operator_call {
 // Scaleform GFx::Value layout: object interface, type tag, object data.
-struct GFxValue {
-    void* objectInterface;
-    unsigned int type;
-    void* data;
+struct Scaleform_GFx_Value {
+    void* pObjectInterface;
+    unsigned int Type;
+    void* mValue;
 
-    bool IsDisplayObject() const { return (type & 0x8f) == 0xa; }
+    bool IsDisplayObject() const { return (Type & 0x8f) == 0xa; }
 };
 
 struct ConfirmResetPointsCallback {
     char base[0x10];
-    GFxValue* root;
+    Scaleform_GFx_Value* rMenuObj;
 };
 
 // GFx::Value::ObjectInterface::Invoke(data, result, name, args, count, isDisplayObject)
@@ -1413,18 +1413,18 @@ extern void Scaleform_GFx_Value_ObjectInterface_Invoke(void* objectInterface, vo
                           const char* name, void* args, size_t count,
                           bool isDisplayObject);
 
-static void Invoke(GFxValue* value, const char* name)
+static void Invoke(Scaleform_GFx_Value* value, const char* name)
 {
-    Scaleform_GFx_Value_ObjectInterface_Invoke(value->objectInterface, value->data, NULL, name, NULL, 0,
+    Scaleform_GFx_Value_ObjectInterface_Invoke(value->pObjectInterface, value->mValue, NULL, name, NULL, 0,
                   value->IsDisplayObject());
 }
 
 void nsSPECIALMenu_ConfirmResetPointsCallback_operator_call(ConfirmResetPointsCallback* callback, bool acButtonPressed)
 {
     if (!acButtonPressed)
-        Invoke(callback->root, "ResetPoints");
+        Invoke(callback->rMenuObj, "ResetPoints");
     else
-        Invoke(callback->root, "CancelReset");
+        Invoke(callback->rMenuObj, "CancelReset");
 }
 }   // namespace ns_nsSPECIALMenu_ConfirmResetPointsCallback_operator_call
 
@@ -1656,59 +1656,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_SPECIALMenuEvent_NameChangedEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_SPECIALMenuEvent_NameChangedEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_SPECIALMenuEvent_NameChangedEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_SPECIALMenuEvent_NameChangedEvent::BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify
 
@@ -1716,47 +1716,47 @@ void Unknown::BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify(const Unkn
 namespace ns_ActorValue_QINTELLIGENCE {
 // ActorValue_QINTELLIGENCE: the pointer at +0x100 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    void*    value;  // 100
+struct ActorValue {
+    uint64_t pABSORB_CHANCE;  // 00
+    uint64_t pACTION_POINTS;  // 08
+    uint64_t pAGGRESSION;  // 10
+    uint64_t pAGILITY;  // 18
+    uint64_t pAIM_STABILITY;  // 20
+    uint64_t pALCHEMY;  // 28
+    uint64_t pANIMATION_MULT;  // 30
+    uint64_t pARMOR_PERKS;  // 38
+    uint64_t pASSISTANCE;  // 40
+    uint64_t pATTACK_DAMAGE_MULT;  // 48
+    uint64_t pBLINDNESS;  // 50
+    uint64_t pBLOCK;  // 58
+    uint64_t pBLOODY_MESS;  // 60
+    uint64_t pBOW_SPEED_BONUS;  // 68
+    uint64_t pBOW_STAGGER_BONUS;  // 70
+    uint64_t pBRAIN_CONDITION;  // 78
+    uint64_t pCARRY_WEIGHT;  // 80
+    uint64_t pCHARISMA;  // 88
+    uint64_t pCOMBAT_HEALTH_REGEN_MULT;  // 90
+    uint64_t pCONFIDENCE;  // 98
+    uint64_t pCRITICAL_CHANCE;  // A0
+    uint64_t pDAMAGE_RESISTANCE;  // A8
+    uint64_t pDEAFNESS;  // B0
+    uint64_t pENCHANTING;  // B8
+    uint64_t pENDURANCE;  // C0
+    uint64_t pENDURANCE_CONDITION;  // C8
+    uint64_t pEXPERIENCE;  // D0
+    uint64_t pHEALTH;  // D8
+    uint64_t pHEAL_RATE_MULT;  // E0
+    uint64_t pIDLE_CHATTER_TIME_MIN;  // E8
+    uint64_t pIDLE_CHATTER_TIME_MAX;  // F0
+    uint64_t pIGNORE_CRIPPLED_LIMBS;  // F8
+    void*    pINTELLIGENCE;  // 100
 };
 
-Inner* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* ActorValue_QINTELLIGENCE()
 {
-    return BSTSingletonImplicit_ActorValue_QInstance()->value;
+    return BSTSingletonImplicit_ActorValue_QInstance()->pINTELLIGENCE;
 }
 }   // namespace ns_ActorValue_QINTELLIGENCE
 
@@ -1804,38 +1804,38 @@ struct PointerArray
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct RegistrationLists
+struct BSTEventSource_SPECIALMenuEvent_NameChangedEvent
 {
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
+	BSSpinLock mLock;
+	PointerArray pSinksA;
+	PointerArray pPendingRegistersA;
+	PointerArray pPendingUnregistersA;
+	uint8_t cNotifying;
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_RegisterSink(RegistrationLists* lists, void* pSink)
+void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_RegisterSink(BSTEventSource_SPECIALMenuEvent_NameChangedEvent* lists, void* pSink)
 {
 	if (!pSink)
 		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(pSink);
+	BSSpinLock_Lock(&lists->mLock, 0);
+	if (lists->cNotifying > 0)
+		lists->pPendingRegistersA.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(pSink);
-	uint32_t index = lists->pending.Find(pSink);
+		lists->pSinksA.AddUnique(pSink);
+	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
 	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	uint32_t count = lists->lock.lockCount;
+		lists->pPendingUnregistersA.RemoveAt(index);
+	uint32_t count = lists->mLock.lockCount;
 	if (count - 1 == 0)
 	{
-		lists->lock.owningThread = 0;
+		lists->mLock.owningThread = 0;
 		_mm_mfence();
-		_InterlockedCompareExchange((long*)&lists->lock.lockCount, 0, count);
+		_InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, count);
 	}
 	else
 	{
-		_InterlockedDecrement((long*)&lists->lock.lockCount);
+		_InterlockedDecrement((long*)&lists->mLock.lockCount);
 	}
 }
 }   // namespace ns_BSTEventSource_SPECIALMenuEvent_NameChangedEvent_RegisterSink
@@ -1868,27 +1868,27 @@ struct ListedObjectArray {
 };
 
 // A lock-guarded set of object lists.
-struct ObjectLists {
-    BSSpinLock lock;
-    ListedObjectArray activeObjects;
-    ListedObjectArray pendingObjects;
-    ListedObjectArray deferredObjects;
-    uint8_t deferring;
+struct BSTEventSource_SPECIALMenuEvent_NameChangedEvent {
+    BSSpinLock mLock;
+    ListedObjectArray pSinksA;
+    ListedObjectArray pPendingRegistersA;
+    ListedObjectArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_RemoveFast_SPECIALMenuEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_UnregisterSink(ObjectLists* lists, ListedObject* pSink)
+void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_UnregisterSink(BSTEventSource_SPECIALMenuEvent_NameChangedEvent* lists, ListedObject* pSink)
 {
     if (!pSink) {
         return;
     }
-    BSSpinLock_Lock(&lists->lock, NULL);
+    BSSpinLock_Lock(&lists->mLock, NULL);
 
     uint32_t index = 0xFFFFFFFF;
-    if (lists->deferring > 0) {
-        ListedObjectArray& deferred = lists->deferredObjects;
+    if (lists->cNotifying > 0) {
+        ListedObjectArray& deferred = lists->pPendingUnregistersA;
         for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
             if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
                 index = i;
@@ -1905,7 +1905,7 @@ void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_UnregisterSink(ObjectLists
             }
         }
     } else {
-        ListedObjectArray& active = lists->activeObjects;
+        ListedObjectArray& active = lists->pSinksA;
         for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
             if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
                 index = i;
@@ -1916,7 +1916,7 @@ void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_UnregisterSink(ObjectLists
         }
     }
 
-    ListedObjectArray& pending = lists->pendingObjects;
+    ListedObjectArray& pending = lists->pPendingRegistersA;
     uint32_t pendingIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
         if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
@@ -1933,13 +1933,13 @@ void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_UnregisterSink(ObjectLists
         --pending.base.size;
     }
 
-    uint32_t lockCount = lists->lock.lockCount;
+    uint32_t lockCount = lists->mLock.lockCount;
     if (lockCount - 1 == 0) {
-        lists->lock.owningThread = 0;
+        lists->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&lists->lock.lockCount, 0, lockCount);
+        _InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, lockCount);
     } else {
-        _InterlockedDecrement((long*)&lists->lock.lockCount);
+        _InterlockedDecrement((long*)&lists->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_SPECIALMenuEvent_NameChangedEvent_UnregisterSink

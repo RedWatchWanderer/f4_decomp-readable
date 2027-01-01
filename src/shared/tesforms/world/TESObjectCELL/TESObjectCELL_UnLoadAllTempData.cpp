@@ -92,7 +92,7 @@ struct CellReference {
 };
 class BSTObjectArenaScrapAlloc {
 public:
-  ScrapHeap *scrapHeap;
+  ScrapHeap *pScrapHeap;
   BSTObjectArenaScrapAlloc() { BSTObjectArenaScrapAllocBase_ctor(this); }
 };
 
@@ -100,8 +100,8 @@ extern void BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_64_d
 
 struct ReferenceArena : BSTObjectArenaScrapAlloc {
   struct Page {
-    CellReference elements[64];
-    Page *next;
+    CellReference cBuffer[64];
+    Page *pNext;
   };
   struct Iterator {
     CellReference *item;
@@ -111,34 +111,34 @@ struct ReferenceArena : BSTObjectArenaScrapAlloc {
     CellReference &operator*() const { return *item; }
     void operator++() {
       ++item;
-      if (item >= page->elements + 64) {
-        page = page->next;
+      if (item >= page->cBuffer + 64) {
+        page = page->pNext;
         if (page)
-          item = page->elements;
+          item = page->cBuffer;
       }
     }
   };
-  Page *head;
-  Page **next;
-  Page *tail;
-  Page *freePages;
-  CellReference *endSlot;
-  CellReference *beginSlot;
+  Page *pHead;
+  Page **ppTail;
+  Page *pCurr;
+  Page *pAvail;
+  CellReference *pCurrAddPos;
+  CellReference *pCurrHeadPos;
   unsigned int size;
 
   ReferenceArena()
-      : head(0), next(&head), tail(0), freePages(0), endSlot(0), beginSlot(0),
+      : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0),
         size(0) {}
   ~ReferenceArena() { BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_64_dtor(this); }
 
   Iterator end() const {
-    CellReference *slot = endSlot;
-    if (tail && slot >= tail->elements + 64 && tail->next)
-      slot = tail->next->elements;
+    CellReference *slot = pCurrAddPos;
+    if (pCurr && slot >= pCurr->cBuffer + 64 && pCurr->pNext)
+      slot = pCurr->pNext->cBuffer;
     return Iterator(slot, 0);
   }
   Iterator begin() const {
-    return beginSlot == endSlot ? end() : Iterator(head ? beginSlot : 0, head);
+    return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? pCurrHeadPos : 0, pHead);
   }
 };
 

@@ -16,24 +16,24 @@ namespace ns_BGSOverridePackCollection_ctor {
 struct BGSOverridePackCollection
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned __int64 u30;
+	unsigned __int64 pSpectatorOverRidePackList;
+	unsigned __int64 pObserveCorpseOverRidePackList;
+	unsigned __int64 pGuardWarnOverRidePackList;
+	unsigned __int64 pEnterCombatOverRidePackList;
+	unsigned __int64 pFollowerCommandPackList;
+	unsigned __int64 pElevatorOverRidePackList;
 };
 extern void* BGSOverridePackCollection_vftable[];
 
 BGSOverridePackCollection* BGSOverridePackCollection_ctor(BGSOverridePackCollection* apThis)
 {
 	apThis->pVtable = BGSOverridePackCollection_vftable;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->u30 = 0;
+	apThis->pSpectatorOverRidePackList = 0;
+	apThis->pObserveCorpseOverRidePackList = 0;
+	apThis->pGuardWarnOverRidePackList = 0;
+	apThis->pEnterCombatOverRidePackList = 0;
+	apThis->pFollowerCommandPackList = 0;
+	apThis->pElevatorOverRidePackList = 0;
 	return apThis;
 }
 }   // namespace ns_BGSOverridePackCollection_ctor
@@ -72,22 +72,22 @@ public:
 
     void InitializeDataComponent();
 
-    BGSListForm* spectatorOverRidePackList;
-    BGSListForm* observeCorpseOverRidePackList;
-    BGSListForm* guardWarnOverRidePackList;
-    BGSListForm* enterCombatOverRidePackList;
-    BGSListForm* followerCommandPackList;
-    BGSListForm* elevatorOverRidePackList;
+    BGSListForm* pSpectatorOverRidePackList;
+    BGSListForm* pObserveCorpseOverRidePackList;
+    BGSListForm* pGuardWarnOverRidePackList;
+    BGSListForm* pEnterCombatOverRidePackList;
+    BGSListForm* pFollowerCommandPackList;
+    BGSListForm* pElevatorOverRidePackList;
 };
 
 void BGSOverridePackCollection::InitializeDataComponent()
 {
-    spectatorOverRidePackList = 0;
-    observeCorpseOverRidePackList = 0;
-    guardWarnOverRidePackList = 0;
-    enterCombatOverRidePackList = 0;
-    followerCommandPackList = 0;
-    elevatorOverRidePackList = 0;
+    pSpectatorOverRidePackList = 0;
+    pObserveCorpseOverRidePackList = 0;
+    pGuardWarnOverRidePackList = 0;
+    pEnterCombatOverRidePackList = 0;
+    pFollowerCommandPackList = 0;
+    pElevatorOverRidePackList = 0;
 }
 }   // namespace ns_BGSOverridePackCollection_InitializeDataComponent
 
@@ -114,12 +114,12 @@ public:
     void ClearDataComponent();
     void CopyComponent(BaseFormComponent* apCopyFC);   // src: CommonLibF4 FormComponents.h (BaseFormComponent slot 06; vtable from the f4decomp symbol map)
 
-    BGSListForm* spectatorOverRidePackList;       // 08
-    BGSListForm* observeCorpseOverRidePackList;   // 10
-    BGSListForm* guardWarnOverRidePackList;       // 18
-    BGSListForm* enterCombatOverRidePackList;     // 20
-    BGSListForm* followerCommandPackList;         // 28
-    BGSListForm* elevatorOverRidePackList;        // 30
+    BGSListForm* pSpectatorOverRidePackList;       // 08
+    BGSListForm* pObserveCorpseOverRidePackList;   // 10
+    BGSListForm* pGuardWarnOverRidePackList;       // 18
+    BGSListForm* pEnterCombatOverRidePackList;     // 20
+    BGSListForm* pFollowerCommandPackList;         // 28
+    BGSListForm* pElevatorOverRidePackList;        // 30
 };
 
 void BGSOverridePackCollection::CopyComponent(BaseFormComponent* apCopyFC)
@@ -127,12 +127,12 @@ void BGSOverridePackCollection::CopyComponent(BaseFormComponent* apCopyFC)
     BGSOverridePackCollection* pcopy = dynamic_cast<BGSOverridePackCollection*>(apCopyFC);
     if (pcopy)
     {
-        spectatorOverRidePackList = pcopy->spectatorOverRidePackList;
-        observeCorpseOverRidePackList = pcopy->observeCorpseOverRidePackList;
-        guardWarnOverRidePackList = pcopy->guardWarnOverRidePackList;
-        enterCombatOverRidePackList = pcopy->enterCombatOverRidePackList;
-        followerCommandPackList = pcopy->followerCommandPackList;
-        elevatorOverRidePackList = pcopy->elevatorOverRidePackList;
+        pSpectatorOverRidePackList = pcopy->pSpectatorOverRidePackList;
+        pObserveCorpseOverRidePackList = pcopy->pObserveCorpseOverRidePackList;
+        pGuardWarnOverRidePackList = pcopy->pGuardWarnOverRidePackList;
+        pEnterCombatOverRidePackList = pcopy->pEnterCombatOverRidePackList;
+        pFollowerCommandPackList = pcopy->pFollowerCommandPackList;
+        pElevatorOverRidePackList = pcopy->pElevatorOverRidePackList;
     }
 }
 
@@ -145,13 +145,13 @@ public:
 class BGSListForm : public TESForm {
 public:
   char formData[24];
-  TESForm **items;
-  unsigned capacity;
+  TESForm **ArrayOfForms_pBuffer;
+  unsigned ArrayOfForms_iAllocSize;
   unsigned allocatorState;
-  unsigned size;
-  bool empty() const { return size == 0; }
-  TESForm **begin() const { return empty() ? 0 : items; }
-  TESForm **end() const { return empty() ? 0 : items + size; }
+  unsigned ArrayOfForms_iSize;
+  bool empty() const { return ArrayOfForms_iSize == 0; }
+  TESForm **begin() const { return empty() ? 0 : ArrayOfForms_pBuffer; }
+  TESForm **end() const { return empty() ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize; }
 };
 struct TESFile;
 extern TESFile *TESForm_GetFile(TESForm *, int);
@@ -414,19 +414,19 @@ int PackListFilterFunc_operator_call(Visitor* a_visitor, ArrayElement* a_element
 struct PointerArray
 {
 	BSTArrayHeapAllocator m_block;   // 00
-	uint32_t m_size;                 // 10
+	uint32_t iSize;                 // 10
 
-	ArrayElement** begin() { if (!m_size) return 0; return static_cast<ArrayElement**>(m_block.data); }
-	ArrayElement** end() { if (!m_size) return 0; return static_cast<ArrayElement**>(m_block.data) + m_size; }
+	ArrayElement** begin() { if (!iSize) return 0; return static_cast<ArrayElement**>(m_block.data); }
+	ArrayElement** end() { if (!iSize) return 0; return static_cast<ArrayElement**>(m_block.data) + iSize; }
 };
 
 struct ArrayOwner
 {
 	void* m_unk00;
-	void* m_unk08;
+	void* SourceFiles;
 	void* m_unk10;
 	void* m_unk18;
-	PointerArray m_elements;   // 20
+	PointerArray ArrayOfForms;   // 20
 
 	void BGSListForm_ForEachInList_PackListFilterFunc(Visitor* a_visitor);
 };
@@ -434,8 +434,8 @@ struct ArrayOwner
 // Offers every element to the visitor (PackListFilterFunc_operator_call) in order, stopping at the first one it declines.
 void ArrayOwner::BGSListForm_ForEachInList_PackListFilterFunc(Visitor* a_visitor)
 {
-	ArrayElement** it = m_elements.begin();
-	ArrayElement** last = m_elements.end();
+	ArrayElement** it = ArrayOfForms.begin();
+	ArrayElement** last = ArrayOfForms.end();
 	for (; it != last; ++it)
 	{
 		if (!PackListFilterFunc_operator_call(a_visitor, *it))
@@ -450,22 +450,22 @@ namespace ns_BGSListForm_ForEachInList_lambda_c1e4796a {
 
 void TESPackage_QInterruptOverrideType(void* item);
 
-struct Array
+struct BSTArray_TESForm_ptr
 {
-    void**   data;     // 0x20
-    uint32_t capacity; // 0x28
+    void**   pBuffer;     // 0x20
+    uint32_t iAllocSize; // 0x28
     uint32_t pad2C;
-    uint32_t size;     // 0x30
+    uint32_t iSize;     // 0x30
 
-    bool empty() const { return size == 0; }
-    void** begin() const { return empty() ? 0 : data; }
-    void** end() const { return empty() ? 0 : data + size; }
+    bool empty() const { return iSize == 0; }
+    void** begin() const { return empty() ? 0 : pBuffer; }
+    void** end() const { return empty() ? 0 : pBuffer + iSize; }
 };
 
 struct BGSListForm
 {
     uint8_t unk00[0x20];
-    Array ArrayOfForms; // 0x20
+    BSTArray_TESForm_ptr ArrayOfForms; // 0x20
 
     void BGSListForm_ForEachInList_lambda_c1e4796a();
 };

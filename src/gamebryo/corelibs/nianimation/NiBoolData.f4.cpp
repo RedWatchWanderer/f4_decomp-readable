@@ -31,14 +31,14 @@ public:
 class NiBoolData : public NiRefObject {
 public:
     __forceinline virtual ~NiBoolData() {
-        if (keys) {
-            void* block = keys - 4;
+        if (m_pkKeys) {
+            void* block = m_pkKeys - 4;
             GetMemoryManager()->Deallocate(block, false);
         }
     }
 
     uint64_t unk10;
-    uint8_t* keys;
+    uint8_t* m_pkKeys;
 };
 
 // Destroys the bool data (non-deleting).

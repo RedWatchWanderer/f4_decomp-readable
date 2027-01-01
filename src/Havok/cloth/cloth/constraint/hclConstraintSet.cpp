@@ -31,7 +31,7 @@ extern "C" hclConstraintSet* hclConstraintSet_ctor_hclConstraintSetType(hclConst
 namespace ns_hclConstraintSet_dtor {
 struct hkStringPtr
 {
-	char data[0x8];
+	char m_stringAndFlag[0x8];
 };
 
 struct hclConstraintSet
@@ -93,12 +93,12 @@ void hclConstraintSet_getTransformSetUsage(hclConstraintSet* object)
 
 // @f4 0x141f78350  Havok/common/base/types/hkBaseTypes.h:753
 struct Self141f78350 {
-    int value;
+    int m_storage;
 };
 
 // src: reasoned - stores a dword and returns the object
 Self141f78350* hkEnum_hclConstraintSetType_unsigned_int_ctor(Self141f78350* self, int value)
 {
-    self->value = value;
+    self->m_storage = value;
     return self;
 }

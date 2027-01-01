@@ -296,13 +296,13 @@ public:
 class ActionOutput
 {
 public:
-    ActionOutput() : eResult(0), pSequence(0), pIdleForm(0), uiSequenceIndex(0) {}
+    ActionOutput() : iResult(0), pSequence(0), pAnimObjIdle(0), uiSequenceIndex(0) {}
 
-    BSFixedString AnimationEvent;
-    BSFixedString TargetAnimationEvent;
-    int eResult;
+    BSFixedString AnimEvent;
+    BSFixedString TargetAnimEvent;
+    int iResult;
     TESIdleForm* pSequence;
-    TESIdleForm* pIdleForm;
+    TESIdleForm* pAnimObjIdle;
     unsigned int uiSequenceIndex;
 };
 
@@ -397,9 +397,9 @@ class TESIdleForm;
 class ActionOutput
 {
 public:
-    BSFixedString strAnimEvent;
-    BSFixedString strTargetAnimEvent;
-    unsigned int uiResult;
+    BSFixedString AnimEvent;
+    BSFixedString TargetAnimEvent;
+    unsigned int iResult;
     TESIdleForm* pSequence;
     TESIdleForm* pAnimObjIdle;
     unsigned int uiSequenceIndex;
@@ -465,9 +465,9 @@ class TESIdleForm;
 class ActionOutput
 {
 public:
-    BSFixedString strAnimEvent;
-    BSFixedString strTargetAnimEvent;
-    unsigned int uiResult;
+    BSFixedString AnimEvent;
+    BSFixedString TargetAnimEvent;
+    unsigned int iResult;
     TESIdleForm* pSequence;
     TESIdleForm* pAnimObjIdle;
     unsigned int uiSequenceIndex;
@@ -540,7 +540,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray unk08;
+    ParameterArray Parameters;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

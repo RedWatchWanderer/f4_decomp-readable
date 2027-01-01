@@ -114,7 +114,7 @@ public:
   AsyncProxy_bnet_AsyncOperationProxy_ctor(const AsyncProxy_bnet_AsyncOperationProxy_ctor& aOther);
 
   char pad00[0x18];
-  uint64_t uiId;
+  uint64_t m_operationId;
 };
 
 AsyncProxy_bnet_AsyncOperationProxy_ctor bnet_Ugc_UploadContentByChunks(void* apAccount, const char* apContentId, const char* apFileName,
@@ -174,11 +174,11 @@ public:
 class BSBNetAccountManager {
 public:
   bool IsLoggedIn(bool abRefresh) const;
-  void* GetAccount() const { return pAccount; }
+  void* GetAccount() const { return upUser_m_ptr; }
 
-  void* pUnk00;    // 0x00
+  void* pParent;    // 0x00
   void* pUnk08;    // 0x08
-  void* pAccount;  // 0x10
+  void* upUser_m_ptr;  // 0x10
 };
 
 typedef std::function<void(BNetResult, uint64_t)> UploadCallback;
@@ -205,9 +205,9 @@ public:
   uint64_t UploadBinaryDataAsync(const char* apContentId, std::unique_ptr<BSStorage> aupSource,
                                  UploadCallback aCallback);
 
-  BSBethesdaPlatform* pPlatform;         // 0x00
+  BSBethesdaPlatform* pParent;         // 0x00
   BSBNetAccountManager* pAccountManager; // 0x08
-  uint64_t uiChunkSize;                  // 0x10
+  uint64_t uiUploadBufferSize;                  // 0x10
 
 private:
   void OnUploadBinaryData(uint64_t auiId, ResultPtr&& aResult, bnet::BNetError aeError,
@@ -217,10 +217,10 @@ private:
 uint64_t BSModsManager::UploadBinaryDataAsync(const char* apContentId, std::unique_ptr<BSStorage> aupSource,
                                               UploadCallback aCallback) {
   uint64_t uirequestId = static_cast<uint64_t>(-1);
-  if (pPlatform && pPlatform->bInitialized && pAccountManager && pAccountManager->IsLoggedIn(true) && apContentId &&
+  if (pParent && pParent->bInitialized && pAccountManager && pAccountManager->IsLoggedIn(true) && apContentId &&
       *apContentId && aupSource.get() && aupSource->GetSize()) {
     uint64_t uiSize = aupSource->GetSize();
-    uint64_t uichunkSize = uiChunkSize;
+    uint64_t uichunkSize = uiUploadBufferSize;
     uint64_t uichunkCount = (uichunkSize - 1 + uiSize) / uichunkSize;
     if (uichunkCount == 1)
       uichunkSize = uiSize;
@@ -232,7 +232,7 @@ uint64_t BSModsManager::UploadBinaryDataAsync(const char* apContentId, std::uniq
         pAccountManager->GetAccount(), apContentId, "Mod.ckm", uichunkCount, upbuffer.get(), uichunkSize, uiSize,
         bnet::CallbackBind<bnet::Callback<ResultPtr, bnet::HttpResponseInfo>, BSModsManager>(
             this, &BSModsManager::OnUploadBinaryData));
-    uirequestId = asyncProxy.uiId;
+    uirequestId = asyncProxy.m_operationId;
     if (uirequestId != static_cast<uint64_t>(-1)) {
       std::unique_ptr<BSPlatform_BSUploadRequest_ctor_bnet_> upuploadRequest(
           new BSPlatform_BSUploadRequest_ctor_bnet_(asyncProxy, aCallback));
@@ -241,7 +241,7 @@ uint64_t BSModsManager::UploadBinaryDataAsync(const char* apContentId, std::uniq
       upuploadRequest->upBuffer = std::move(upbuffer);
       upuploadRequest->uiChunkSize = uichunkSize;
       upuploadRequest->uiChunkCount = uichunkCount;
-      pPlatform->AddRequest(uirequestId, upuploadRequest.release());
+      pParent->AddRequest(uirequestId, upuploadRequest.release());
       BSBNetLogger::SubmitRequestForLogging(uirequestId, "bnet::Ugc::UploadContentByChunks");
     }
   }

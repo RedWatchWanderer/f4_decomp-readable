@@ -13,17 +13,17 @@ void hclConstraintSet_ctor_hclConstraintSetType(void* self, uint32_t type);
 
 extern const void* hclBendLinkConstraintSet_vftable[];
 
-struct LinkArray
+struct hkArray_hclBendLinkConstraintSet_Link
 {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 
     void Init()
     {
-        data = 0;
-        size = 0;
-        capacityAndFlags = static_cast<int32_t>(0x80000000);
+        m_data = 0;
+        m_size = 0;
+        m_capacityAndFlags = static_cast<int32_t>(0x80000000);
     }
 };
 
@@ -32,11 +32,11 @@ class hclBendLinkConstraintSet
 {
 public:
     const void* const* vtable;
-    uint32_t memSizeAndRefCount;
+    uint32_t m_memSizeAndRefCount;
     uint32_t unk0C;
-    const char* name;
-    uint32_t type;
-    LinkArray links;
+    const char* m_name;
+    uint32_t m_type;
+    hkArray_hclBendLinkConstraintSet_Link m_links;
 
     hclBendLinkConstraintSet* hclBendLinkConstraintSet_ctor();
 };
@@ -46,7 +46,7 @@ hclBendLinkConstraintSet* hclBendLinkConstraintSet::hclBendLinkConstraintSet_cto
 {
     hclConstraintSet_ctor_hclConstraintSetType(this, HCL_CONSTRAINTSET_BEND_LINK);
     vtable = hclBendLinkConstraintSet_vftable;
-    links.Init();
+    m_links.Init();
     return this;
 }
 }   // namespace ns_hclBendLinkConstraintSet_ctor

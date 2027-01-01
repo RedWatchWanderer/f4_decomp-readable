@@ -101,23 +101,23 @@ class BSPathingRequest : public BSIntrusiveRefCounted {
 public:
     virtual ~BSPathingRequest();
 
-    uint64_t uiUnknown10, uiUnknown18, uiUnknown20, uiUnknown28, uiUnknown30, uiUnknown38;   // Start
-    uint64_t uiUnknown40, uiUnknown48, uiUnknown50, uiUnknown58, uiUnknown60, uiUnknown68;   // Start, Goal
-    uint64_t uiUnknown70, uiUnknown78, uiUnknown80, uiUnknown88, uiUnknown90, uiUnknown98;   // Goal
+    uint64_t uiUnknown10, uiUnknown18, Start_Location_pNavMesh, Start_Location_pNavMeshes, Start_Location_spCell, uiUnknown38;   // Start
+    uint64_t uiUnknown40, uiUnknown48, uiUnknown50, uiUnknown58, uiUnknown60, Goal_Location_pNavMesh;   // Start, Goal
+    uint64_t Goal_Location_pNavMeshes, Goal_Location_spCell, uiUnknown80, uiUnknown88, uiUnknown90, Restrictions_spAvoidNodeArray;   // Goal
     uint64_t uiUnknownA0, uiUnknownA8, uiUnknownB0, uiUnknownB8;   // Restrictions, SearchParameters
     BSPathingActorAttributes ActorAttributes;
     uint64_t uiUnknownE0, uiUnknownE8, uiUnknownF0, uiUnknownF8;   // ActorAvoidanceParameters
-    uint64_t uiUnknown100;   // spDefaultParameters
+    uint64_t spDefaultParameters;   // spDefaultParameters
     uint64_t uiUnknown108, uiUnknown110, uiUnknown118;   // MeanderSettings
-    uint64_t uiUnknown120, uiUnknown128, uiUnknown130;   // OptionalStartArray
+    uint64_t OptionalStartArray_pBuffer, uiUnknown128, uiUnknown130;   // OptionalStartArray
     uint64_t uiUnknown138;   // the three path idle flags
 };
 
 // Field names and offsets are from the PDB; the members before fTargetHeight are not used here.
 class CombatPathingRequest : public BSPathingRequest {
 public:
-    uint32_t uiUnknown140;   // hActor
-    int32_t iUnknown144;     // Flags
+    uint32_t hActor;   // hActor
+    int32_t Flags;     // Flags
     float fTargetHeight;
 };
 
@@ -130,7 +130,7 @@ public:
     uint64_t uiUnknown80;   // VirtualPathingNodes size
     int iFirstLoadedVirtualNodeIndex;
     int iLastLoadedVirtualNodeIndex;
-    uint64_t uiUnknown90, uiUnknown98, uiUnknownA0;   // CurrentPathingNodes
+    uint64_t CurrentPathingNodes_pBuffer, uiUnknown98, uiUnknownA0;   // CurrentPathingNodes
     float fGoalRadius;
     bool bIncompletePath;
     bool bRequestGoalUnused;
@@ -182,18 +182,18 @@ namespace ns_CombatPathBuilder_CheckNavmeshPath {
 
 struct BSNavmeshTriangle {
   char geometry[0x14];
-  unsigned char uiFlags;
+  unsigned char ucTraversalFlags;
   char tail[3];
 };
 
-class BSNavmeshData {
+class BSNavmesh {
 public:
   char header[0x28];
-  BSNavmeshTriangle *pTriangles;
+  BSNavmeshTriangle *Triangles_pBuffer;
 };
 
 struct BSFastNavmeshTriHandle {
-  BSNavmeshData *pNavMesh;
+  BSNavmesh *pNavMesh;
   unsigned short usTriangle;
 };
 
@@ -251,7 +251,7 @@ struct CheckNavmeshPathFilterBase : BSPathing::CheckLineOfSightFilter {
 };
 
 struct CheckNavmeshPathFilter : CheckNavmeshPathFilterBase {
-  CombatPathingSearchPolicyStandard policy;
+  CombatPathingSearchPolicyStandard Policy;
   ~CheckNavmeshPathFilter() { vtable = BSPathing_CheckLineOfSightFilter_vftable; }
 };
 
@@ -292,15 +292,15 @@ bool CombatPathBuilder::CheckNavmeshPath(BSPathingLocation &arStartLocation,
   BSPathingLocation endPathingLocation;
   BSFastNavmeshTriLocation endLocation;
   CheckNavmeshPathFilter filter;
-  filter.policy.Setup(reinterpret_cast<CombatPathingRequest *>(spRequest));
-  const bool bAllowExtraRaycasts = filter.policy.bAllowExtraRaycasts;
+  filter.Policy.Setup(reinterpret_cast<CombatPathingRequest *>(spRequest));
+  const bool bAllowExtraRaycasts = filter.Policy.bAllowExtraRaycasts;
   const float fRadius = spRequest->fRadius;
   if (BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->CheckLineOfSightRadius(
           arStartLocation, arEndLocation, fRadius, endPathingLocation,
           &filter, 0, bAllowExtraRaycasts)) {
     if (endPathingLocation.GetFastNavMeshTriLocation(endLocation)) {
-      if (endLocation.pNavMesh->pTriangles[endLocation.usTriangle]
-              .uiFlags & 4) {
+      if (endLocation.pNavMesh->Triangles_pBuffer[endLocation.usTriangle]
+              .ucTraversalFlags & 4) {
         float fHeight = BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS->GetHeight(arEndLocation);
         float fMin = arEndLocation.Location.z;
         if (fMin >= fHeight)
@@ -409,12 +409,12 @@ struct BSFastNavmeshTriLocation
 
 struct BSFastNavmeshEdgeHandle
 {
-    BSFastNavmeshEdgeHandle(const BSFastNavmeshTriHandle& triangle, int edge) { Triangle.usTriangle = triangle.usTriangle; Triangle.pNavMesh = triangle.pNavMesh; iEdge = edge; }
+    BSFastNavmeshEdgeHandle(const BSFastNavmeshTriHandle& triangle, int edge) { Triangle.usTriangle = triangle.usTriangle; Triangle.pNavMesh = triangle.pNavMesh; iEdgeIndex = edge; }
     // Q14: builds an edge handle from a navmesh, a triangle index and an edge
-    BSFastNavmeshEdgeHandle(const BSNavmeshInfo* navMesh, unsigned short triangle, int edge) { Triangle.usTriangle = triangle; Triangle.pNavMesh = navMesh; iEdge = edge; }
+    BSFastNavmeshEdgeHandle(const BSNavmeshInfo* navMesh, unsigned short triangle, int edge) { Triangle.usTriangle = triangle; Triangle.pNavMesh = navMesh; iEdgeIndex = edge; }
 
     BSFastNavmeshTriHandle Triangle;   // 0x00
-    int iEdge;   // 0x10
+    int iEdgeIndex;   // 0x10
 };
 
 struct BSFastNavmeshEdgeLocation
@@ -439,7 +439,7 @@ struct FindTriangleForLocationTraversableFilter : public FindTriangleForLocation
     bool Filter(const BSNavmeshInfo* navmesh, unsigned short triangle);
 
     unsigned char ucFlags;   // 0x08
-    float fMinimum;   // 0x0c
+    float fMaxDistBelow;   // 0x0c
     float fMaximum;   // 0x10
 };
 
@@ -545,7 +545,7 @@ class CombatPathBuilder
 public:
     uint64_t unk00;   // 0x00
     uint64_t spRequest_pPtr;   // 0x08
-    BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount> spPath;   // 0x10
+    BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount> spSolution;   // 0x10
 };
 
 
@@ -684,20 +684,20 @@ struct SearchContext
 // Q14: the references captured by the edge test passed to the raycast
 struct MatchingEdgeTest
 {
-    const BSFastNavmeshTriLocation& location;
-    bool& bFound;
-    const BSFastNavmeshTriLocation& lastLocation;
-    SearchContext& context;
-    int& ilastEdge;
+    const BSFastNavmeshTriLocation& arEnd;
+    bool& bresult;
+    const BSFastNavmeshTriLocation& arStart;
+    SearchContext& arFunctor;
+    int& ariLastEdge;
 };
 
 struct BSNavmeshRaycast
 {
-    BSNavmeshRaycast(const BSFastNavmeshEdgeLocation& start, const NiPoint3& end) : pStart(&start), pEnd(&end) {}
+    BSNavmeshRaycast(const BSFastNavmeshEdgeLocation& start, const NiPoint3& end) : rStartLocation(&start), rGoalLocation(&end) {}
     bool Cast(FindMatchingEdgeFunctorUseHandles& functor, MatchingEdgeTest& test, BSFastNavmeshEdgeLocation& start);
 
-    const BSFastNavmeshEdgeLocation* pStart;
-    const NiPoint3* pEnd;
+    const BSFastNavmeshEdgeLocation* rStartLocation;
+    const NiPoint3* rGoalLocation;
 };
 
 class CombatNavmeshSearch : public AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>
@@ -726,7 +726,7 @@ void CombatNavmeshSearch::SetupSearch()
 
     NiPoint3 startLocation = NiPoint3::ZERO;
     float fcurrentParameter = 0.0f;
-    const BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount>& spNewPath = pBuilder->spPath;
+    const BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount>& spNewPath = pBuilder->spSolution;
     spPath->FindClosestPointOnPath(spRequest->StartLocation, 0.0f, fcurrentParameter, startLocation);
 
     uint32_t uiCurrent = fcurrentParameter > 0.0f ? (uint32_t)CeilFloat(fcurrentParameter) : 1;

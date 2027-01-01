@@ -1177,13 +1177,13 @@ struct hknpShapeCollector {
     const hknpShape *m_parentShape;
     hknpShapeKeyPath m_parentShapeKeyPath;
     char m_shapeTagPath[256];
-    int m_numShapeTags;
+    int m_shapeTagPath_m_size;
     hkVector4f m_vertices[40];
     unsigned short m_shapeTags[10], m_trianglesFlags[10];
     float m_convexRadius;
     __declspec(align(16)) unsigned char m_shapeBuffer[2048];
     int m_debugNumShapesStored;
-    hknpShapeCollector(hknpTriangleShape *prototype) : m_numShapeTags(0) { m_triangleShapePrototype = prototype; }
+    hknpShapeCollector(hknpTriangleShape *prototype) : m_shapeTagPath_m_size(0) { m_triangleShapePrototype = prototype; }
 };
 namespace hkcdGsk {
 struct Cache {
@@ -1373,38 +1373,38 @@ public:
     char m_pad[80];
 };
 
-class LocalBuffer;
+class hkLocalBuffer_hknpWeldingUtil_ManifoldData;
 
 class hkLifoAllocator {
 public:
     char m_pad[0x10];
-    int m_maxSize;
-    char* m_current;
+    int m_slabSize;
+    char* m_cur;
     char* m_end;
 
 protected:
     void* allocateFromNewSlab(int nbytes);
 
-    friend void* hkLocalBuffer_hknpWeldingUtil_ManifoldData_ctor(LocalBuffer* self, int capacity, char const* what);
+    friend void* hkLocalBuffer_hknpWeldingUtil_ManifoldData_ctor(hkLocalBuffer_hknpWeldingUtil_ManifoldData* self, int capacity, char const* what);
 };
 
-class LocalBuffer {
+class hkLocalBuffer_hknpWeldingUtil_ManifoldData {
 public:
     ManifoldData* m_data;
     int m_size;
 };
 
-void* hkLocalBuffer_hknpWeldingUtil_ManifoldData_ctor(LocalBuffer* self, int capacity, char const* what) {
+void* hkLocalBuffer_hknpWeldingUtil_ManifoldData_ctor(hkLocalBuffer_hknpWeldingUtil_ManifoldData* self, int capacity, char const* what) {
     hkLifoAllocator* allocator = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = capacity * static_cast<int>(sizeof(ManifoldData));
     int aligned = (bytes + 0x7f) & ~0x7f;
-    char* pointer = allocator->m_current;
+    char* pointer = allocator->m_cur;
     char* newPointer = pointer + aligned;
     ManifoldData* data;
-    if (aligned > allocator->m_maxSize || newPointer > allocator->m_end) {
+    if (aligned > allocator->m_slabSize || newPointer > allocator->m_end) {
         data = static_cast<ManifoldData*>(allocator->allocateFromNewSlab(aligned));
     } else {
-        allocator->m_current = newPointer;
+        allocator->m_cur = newPointer;
         data = reinterpret_cast<ManifoldData*>(pointer);
     }
     self->m_data = data;

@@ -39,9 +39,9 @@ public:
 };
 
 struct CREATURE_SOUND {
-    CREATURE_SOUND() : pSound(0), pKeyword(0) {}
+    CREATURE_SOUND() : pSound(0), pFilterKeyword(0) {}
     BGSSoundDescriptorForm* pSound;
-    BGSKeyword* pKeyword;
+    BGSKeyword* pFilterKeyword;
 };
 
 struct HeapFunctor {
@@ -109,7 +109,7 @@ bool CreatureSounds::LoadCreatureSoundV2(TESFile& arFile, bool& arbSkipChunkAdva
             break;
         case 'K2SC':
             arFile.GetChunkData(&uikeywordID, 4);
-            localCreatureSound.pKeyword = reinterpret_cast<BGSKeyword*>(static_cast<size_t>(uikeywordID));
+            localCreatureSound.pFilterKeyword = reinterpret_cast<BGSKeyword*>(static_cast<size_t>(uikeywordID));
             break;
         default:
             bUnknownChunk = true;
@@ -221,7 +221,7 @@ public:
 
 struct CREATURE_SOUND {
     const BGSSoundDescriptorForm* pSound;
-    const BGSKeyword* pKeyword;
+    const BGSKeyword* pFilterKeyword;
 };
 
 class CreatureSounds {
@@ -244,7 +244,7 @@ const BGSSoundDescriptorForm* CreatureSounds::PickCreatureSound(const BSFixedStr
 
         if (pIter != pEnd) {
             do {
-            const BGSKeyword* pKeyword = pIter->pKeyword;
+            const BGSKeyword* pKeyword = pIter->pFilterKeyword;
             if (pKeyword == apFilterKeyword) {
                 pFilteredSound = pIter->pSound;
                 break;
@@ -286,7 +286,7 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 struct KeywordValue {
     ActorValueInfo* value;
-    BGSKeyword* keyword;
+    BGSKeyword* pFilterKeyword;
 };
 
 struct OwnerRef {
@@ -309,10 +309,10 @@ uint32_t KeywordResolver::CreatureSounds_lambda_4031924e_operator_call(KeywordVa
         entry->value = BGSAudio_GetSoundDescriptor_uint(id);
     }
     form = owner->form;
-    id = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(entry->keyword));
+    id = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(entry->pFilterKeyword));
     if (id && form) {
         TESForm::AddCompileIndex(id, form->GetFile(-1));
-        entry->keyword = dynamic_cast<BGSKeyword*>(TESForm_GetFormByNumericID(id));
+        entry->pFilterKeyword = dynamic_cast<BGSKeyword*>(TESForm_GetFormByNumericID(id));
     }
     return 1;
 }
@@ -637,9 +637,9 @@ struct LocalPinnedArrayAllocator
 };
 
 // BSTArray of NVFlex::Quaternion with NVFlex::PinnedArrayAllocator
-struct QuatArray : public LocalPinnedArrayAllocator
+struct BSTArray_CREATURE_SOUND : public LocalPinnedArrayAllocator
 {
-    unsigned int uiSize;
+    unsigned int iSize;
 
     // SetSize
     bool BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetSize(unsigned int aiNewSize);
@@ -658,19 +658,19 @@ static inline void ConstructItems(LocalQuaternion* apItems, unsigned int auiCoun
     }
 }
 
-bool QuatArray::BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetSize(unsigned int aiNewSize)
+bool BSTArray_CREATURE_SOUND::BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetSize(unsigned int aiNewSize)
 {
     bool bResult = true;
     if (aiNewSize == 0)
     {
         if (pData)
         {
-            uiSize = 0;
+            iSize = 0;
         }
     }
     else
     {
-        unsigned int uiOldSize = uiSize;
+        unsigned int uiOldSize = iSize;
         if (aiNewSize == uiOldSize)
         {
             bResult = true;
@@ -690,7 +690,7 @@ bool QuatArray::BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetSize(unsigned i
                 }
                 if (bResult)
                 {
-                    ConstructItems((LocalQuaternion*)pData + uiSize, aiNewSize - uiSize);
+                    ConstructItems((LocalQuaternion*)pData + iSize, aiNewSize - iSize);
                 }
             }
             else if (aiNewSize >= uiOldSize)
@@ -701,7 +701,7 @@ bool QuatArray::BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetSize(unsigned i
     }
     if (bResult)
     {
-        uiSize = aiNewSize;
+        iSize = aiNewSize;
     }
     return bResult;
 }

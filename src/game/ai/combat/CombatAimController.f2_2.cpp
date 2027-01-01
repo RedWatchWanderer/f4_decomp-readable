@@ -27,7 +27,7 @@ public:
   char formData[0x18];
   BSHandleRefObject handle;
   char referenceState[0xa0];
-  NiPoint3A location;
+  NiPoint3A data_Location;
 };
 class Actor : public TESObjectREFR {
 public:
@@ -54,21 +54,21 @@ template <class T> struct CombatHandlePtrProxy {
 
 typedef CombatHandlePtrProxy<Actor> CombatActorProxy;
 struct CombatActorPtr {
-  Actor *held;
-  Actor *actor;
+  Actor *spObject;
+  Actor *pObject;
 
-  CombatActorPtr(const CombatActorProxy &source) : held(0) {
+  CombatActorPtr(const CombatActorProxy &source) : spObject(0) {
     if (source.handle) {
-      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle.value, held);
-      actor = held;
+      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle.value, spObject);
+      pObject = spObject;
     } else
-      actor = source.direct;
+      pObject = source.direct;
   }
 };
 
 class CombatTargetPtr {
 public:
-  TESObjectREFR *held, *ref;
+  TESObjectREFR *spObject, *pObject;
   Actor *pActor;
   CombatTargetPtr(const CombatTargetPtrProxy &);
 };
@@ -76,8 +76,8 @@ struct CombatController {
   char controllerData[0x50];
   struct Inventory {
     char data[0x1bc];
-    float reach;
-  } *pInventory;
+    float fActorExtents;
+  } *pCombatInventory;
   char state[0x10];
   unsigned hAttacker;
   unsigned hTarget;
@@ -85,13 +85,13 @@ struct CombatController {
   Actor *spCachedAttacker;
 };
 struct CombatFlags {
-  unsigned bits;
-  bool test(unsigned bit) const { return ((bits >> bit) & 1) != 0; }
+  unsigned Flags;
+  bool test(unsigned bit) const { return ((Flags >> bit) & 1) != 0; }
   void set(unsigned bit, bool value) {
     if (value)
-      bits |= 1u << bit;
+      Flags |= 1u << bit;
     else
-      bits &= ~(1u << bit);
+      Flags &= ~(1u << bit);
   }
 };
 extern float AITimer_fTimer;
@@ -104,10 +104,10 @@ public:
   unsigned hTarget, ePriority, eCurrentPriority, uiOwnerID;
   CombatFlags Flags;
   struct Timer {
-    float startTime, targetTime;
+    float fStartTime, fTargetTime;
     void Start(float time) {
-      startTime = AITimer_fTimer;
-      targetTime = time;
+      fStartTime = AITimer_fTimer;
+      fTargetTime = time;
     }
   } UpdateTimer;
   bool HasTargetLOS() const;
@@ -161,17 +161,17 @@ extern float fCombatAimTrackTargetLastKnownThreshold_uValue_str, fCombatAimLastK
 void CombatTrackTargetAimController::Update() {
   CombatActorProxy source(GetAttacker());
   CombatActorPtr spattacker(source);
-  Actor *attacker = spattacker.actor;
-  Actor *held = spattacker.held;
+  Actor *attacker = spattacker.pObject;
+  Actor *held = spattacker.spObject;
   {
     CombatTargetPtr sptarget(GetTarget());
     bool wasTracking = Flags.test(0) && !Flags.test(14);
     Flags.set(0, false);
-    float distance = fMaxDistance + pCombatController->pInventory->reach;
+    float distance = fMaxDistance + pCombatController->pCombatInventory->fActorExtents;
     NiPoint3 targetLocation;
-    if (sptarget.ref &&
+    if (sptarget.pObject &&
         (fMaxDistance == FLT_MAX ||
-         !(CombatUtilities::CalculateDistanceSquared(attacker, sptarget.ref) >=
+         !(CombatUtilities::CalculateDistanceSquared(attacker, sptarget.pObject) >=
            distance * distance))) {
       if (bTrackLastSeen && wasTracking && !HasTargetLOS() &&
           GetTargetLastSeenLocation(targetLocation))
@@ -180,11 +180,11 @@ void CombatTrackTargetAimController::Update() {
         float height = 0;
         if (sptarget.pActor) {
           NiPoint3 los;
-          TESObjectREFR *ref = sptarget.ref;
+          TESObjectREFR *ref = sptarget.pObject;
           height =
               sptarget.pActor->methods->GetLOSLocation(sptarget.pActor, &los, 3)
                   ->z -
-              ref->location.z;
+              ref->data_Location.z;
         }
 
         NiPoint3A offset;
@@ -192,7 +192,7 @@ void CombatTrackTargetAimController::Update() {
         offset.y = 0;
         offset.z = height;
         __declspec(align(16)) float result[4];
-        _mm_store_ps(result, _mm_add_ps(_mm_load_ps(&sptarget.ref->location.x),
+        _mm_store_ps(result, _mm_add_ps(_mm_load_ps(&sptarget.pObject->data_Location.x),
                                         _mm_load_ps(&offset.x)));
         NiPoint3 location = {result[0], result[1], result[2]};
         SetAimLocation(location);
@@ -210,9 +210,9 @@ void CombatTrackTargetAimController::Update() {
       }
     }
     UpdateTimer.Start(fCombatAimTrackTargetUpdateTime_uValue_str);
-    if (sptarget.held) {
-      sptarget.held->handle.release();
-      held = spattacker.held;
+    if (sptarget.spObject) {
+      sptarget.spObject->handle.release();
+      held = spattacker.spObject;
     }
   }
   if (held)

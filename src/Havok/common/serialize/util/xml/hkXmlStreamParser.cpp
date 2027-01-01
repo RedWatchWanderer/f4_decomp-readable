@@ -19,14 +19,14 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0xb0];
-    int mb0; // +0xb0
+    int m_token; // +0xb0
 };
 
 int hkXmlStreamParser_advance_2(void*);
 
 void hkXmlStreamParser_advance(Object* apArg1)
 {
-    apArg1->mb0 = hkXmlStreamParser_advance_2(apArg1);
+    apArg1->m_token = hkXmlStreamParser_advance_2(apArg1);
 }
 
 // @f4 0x141941fd0  Havok/common/serialize/util/xml/hkXmlStreamParser.cpp:250
@@ -341,36 +341,36 @@ hkResult hkXmlStreamParser::getIntAttribute(const char* key, int& value) const
 
 // @f4 0x141942170  Havok/common/serialize/util/xml/hkXmlStreamParser.cpp:547
 namespace ns_hkXmlStreamParser_getRealAttribute {
-struct StringSpan
+struct hkSubString
 {
-    char* begin;
-    char* end;
+    char* m_start;
+    char* m_end;
 };
 
-struct ParseResult
+struct hkResult
 {
-    int status;
+    int m_enum;
 };
 
-ParseResult* hkXmlStreamParser_getValue(void* reader, void* scratch, void* context, StringSpan* span);
-void hkXmlStreamParser_parseReal(ParseResult* result, StringSpan* span, void* arg4);
+hkResult* hkXmlStreamParser_getValue(void* reader, void* scratch, void* context, hkSubString* span);
+void hkXmlStreamParser_parseReal(hkResult* result, hkSubString* span, void* arg4);
 
-ParseResult* hkXmlStreamParser_getRealAttribute(void* reader, ParseResult* result, void* key, void* value)
+hkResult* hkXmlStreamParser_getRealAttribute(void* reader, hkResult* result, void* key, void* value)
 {
     void* scratch;
-    StringSpan subString;
-    subString.begin = 0;
-    subString.end = 0;
+    hkSubString subString;
+    subString.m_start = 0;
+    subString.m_end = 0;
 
-    ParseResult* parsed = hkXmlStreamParser_getValue(reader, &scratch, key, &subString);
-    if (parsed->status == 0 && *subString.begin == '"' && subString.end[-1] == '"')
+    hkResult* parsed = hkXmlStreamParser_getValue(reader, &scratch, key, &subString);
+    if (parsed->m_enum == 0 && *subString.m_start == '"' && subString.m_end[-1] == '"')
     {
-        ++subString.begin;
-        --subString.end;
+        ++subString.m_start;
+        --subString.m_end;
         hkXmlStreamParser_parseReal(result, &subString, value);
         return result;
     }
-    result->status = 1;
+    result->m_enum = 1;
     return result;
 }
 }   // namespace ns_hkXmlStreamParser_getRealAttribute
@@ -382,8 +382,8 @@ namespace ns_hkXmlStreamParser_hasAttribute {
 
 struct SubString
 {
-    unsigned __int64 begin;
-    unsigned __int64 end;
+    unsigned __int64 m_start;
+    unsigned __int64 m_end;
 };
 
 int* hkXmlStreamParser_getValue(void* parser, int* status, const char* key, SubString* subString);
@@ -497,13 +497,13 @@ void hkXmlStreamParser::dumpParse(hkOstream& out)
 // @f4 0x1419423a0  Havok/common/serialize/util/xml/hkXmlStreamParser.cpp:565
 struct Range
 {
-    const char* begin;
-    const char* end;
+    const char* m_start;
+    const char* m_end;
 };
 
 bool* hkXmlStreamParser_needsDecode(bool* result, Range* range)
 {
-    for (const char* p = range->begin, *e = range->end; p < e; ++p)
+    for (const char* p = range->m_start, *e = range->m_end; p < e; ++p)
     {
         if (*p == '&')
         {
@@ -711,15 +711,15 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
 struct SubString
 {
-    int32_t first;
-    int32_t second;
+    int32_t m_start;
+    int32_t m_end;
 };
 
-struct LexemeArray
+struct hkArray_hkXmlStreamParser_SubString
 {
-    SubString* entries;
-    int32_t count;
-    int32_t capacityAndFlags;
+    SubString* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 class hkXmlStreamParser
@@ -733,20 +733,20 @@ public:
     uint8_t unknown074[0x4];
     int32_t unknown078;
     uint8_t unknown07c[0x24];
-    LexemeArray lexemes;
+    hkArray_hkXmlStreamParser_SubString m_lexemes;
 };
 
 void hkXmlStreamParser::_pushLexeme()
 {
-    LexemeArray& array = lexemes;
-    int32_t capacity = array.capacityAndFlags & 0x3fffffff;
-    if (array.count == capacity)
+    hkArray_hkXmlStreamParser_SubString& array = m_lexemes;
+    int32_t capacity = array.m_capacityAndFlags & 0x3fffffff;
+    if (array.m_size == capacity)
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &array, sizeof(SubString));
-    int32_t index = array.count;
-    SubString* entry = array.entries + index;
-    array.count = index + 1;
-    entry->first = m_lex_m_buffer_m_lexemeStart - m_lex_m_buffer_m_bufferStart;
-    entry->second = unknown070 - unknown078 - m_lex_m_buffer_m_bufferStart;
+    int32_t index = array.m_size;
+    SubString* entry = array.m_data + index;
+    array.m_size = index + 1;
+    entry->m_start = m_lex_m_buffer_m_lexemeStart - m_lex_m_buffer_m_bufferStart;
+    entry->m_end = unknown070 - unknown078 - m_lex_m_buffer_m_bufferStart;
 }
 }   // namespace ns_hkXmlStreamParser_pushLexeme
 
@@ -1026,33 +1026,33 @@ struct Token_942c60 {
 struct hkXmlStreamParser {
     char pad[0x10];
     hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> m_map;
-    hkArray<const char*> m_ptrs;
-    hkArray<char> m_buf;
+    hkArray<const char*> m_keys;
+    hkArray<char> m_keyStorage;
     char pad2[0x68 - 0x48];
     int m_lex_m_buffer_m_bufferStart;
     char pad3[0x78 - 0x6c];
     const char* m_lex_m_buffer_m_buffer_m_data;
     char pad4[0xa0 - 0x80];
-    hkArray<Token_942c60> m_tokens;
+    hkArray<Token_942c60> m_lexemes;
 
     void hkXmlStreamParser_extractAttributes();
 };
 
 void hkXmlStreamParser::hkXmlStreamParser_extractAttributes() {
     m_map.clear();
-    m_ptrs.clear();
+    m_keys.clear();
     int totalLen = 0;
-    for (int i = 1; i < m_tokens.getSize(); i += 2) {
-        totalLen += (m_tokens[i].m_end - m_tokens[i].m_start) + 1;
+    for (int i = 1; i < m_lexemes.getSize(); i += 2) {
+        totalLen += (m_lexemes[i].m_end - m_lexemes[i].m_start) + 1;
     }
-    m_buf.setSize(totalLen);
-    char* dst = m_buf.begin();
-    for (int i = 1; i < m_tokens.getSize(); i += 2) {
-        int start = m_tokens[i].m_start;
-        int len = m_tokens[i].m_end - start;
+    m_keyStorage.setSize(totalLen);
+    char* dst = m_keyStorage.begin();
+    for (int i = 1; i < m_lexemes.getSize(); i += 2) {
+        int start = m_lexemes[i].m_start;
+        int len = m_lexemes[i].m_end - start;
         hkString::strNcpy(dst, m_lex_m_buffer_m_buffer_m_data + m_lex_m_buffer_m_bufferStart + start, len);
         dst[len] = '\0';
-        m_ptrs.pushBack(dst);
+        m_keys.pushBack(dst);
         m_map.insert((hkUlong)dst, (hkUlong)(i + 1));
         dst += len + 1;
     }

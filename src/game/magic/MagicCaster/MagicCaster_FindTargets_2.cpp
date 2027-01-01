@@ -228,7 +228,7 @@ class MagicItemDataCollector : public MagicItemTraversalFunctor {
 class BGSProjectile {
   public:
     unsigned char projectileData[0x12c];
-    float fSkillUseMult;
+    float Data_fRelaunchInterval;
 };
 
 class Projectile {
@@ -264,10 +264,10 @@ inline float GetWorldUnitsPerFoot() { return fMagicUnitsPerFoot_uValue_str; }
 class ActorTargetCheck : public ProcessLists::GetActorsFilter {
   public:
     ActorTargetCheck(const NiPoint3 &arOrigin, Actor *apCaster, bool abIgnoreLOS)
-        : pOrigin(&arOrigin), pCaster(apCaster), bIgnoreLOS(abIgnoreLOS) {}
+        : rExplosionLocation(&arOrigin), pCaster(apCaster), bIgnoreLOS(abIgnoreLOS) {}
     virtual bool IsValid(Actor *apActor);
 
-    const NiPoint3 *pOrigin;
+    const NiPoint3 *rExplosionLocation;
     Actor *pCaster;
     bool bIgnoreLOS;
 };
@@ -572,7 +572,7 @@ void MagicCaster::FindTargets(const NiPoint3 &arLocation, Projectile *apProjecti
         skillData.bCustom = false;
         if (pSpell->GetSkillUsageData(skillData) && !skillData.bCustom) {
             if (pSpell->GetCastingType() == MagicSystem::Concentration)
-                skillData.fMagnitude *= apProjectile->GetProjectileBase()->fSkillUseMult;
+                skillData.fMagnitude *= apProjectile->GetProjectileBase()->Data_fRelaunchInterval;
             (*reinterpret_cast<ReferenceDispatch **>(pCasterActor))
                 ->UseSkill(pCasterActor, skillData.pSkill, skillData.fMagnitude, pSpell);
         }

@@ -46,19 +46,19 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Force-loads a resource entry through the model database.  // src: PDB 1.10.155
 extern void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* database, void* entry);
 
-struct ResourceEntryControl {
+struct BSTAtomicValue_unsigned_int {
     volatile unsigned int Value;
 };
 
-struct ModelResourceEntry {
-    char nameId[0xc];
-    ResourceEntryControl Ctrl;
+struct BSResource_Entry {
+    char NameID[0xc];
+    BSTAtomicValue_unsigned_int Ctrl;
 };
 
 // Lambda closure that force-loads eligible model entries (ActorMediator).  // src: PDB 1.10.155
-char ActorMediator_lambda_4b841932_operator_call(void* aHandle, ModelResourceEntry** aEntry)
+char ActorMediator_lambda_4b841932_operator_call(void* aHandle, BSResource_Entry** aEntry)
 {
-    ModelResourceEntry* entry = *aEntry;
+    BSResource_Entry* entry = *aEntry;
     unsigned __int64 instance = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     unsigned int state = entry->Ctrl.Value & 0x70000000u;
     state += 0xF0000000u;
@@ -173,7 +173,7 @@ extern "C" void ActorMediator_DoAction(void* self, void* arg);
 
 struct ActorMediator {
     uint8_t unk00[0x10];
-    void (*unk10)(void*, void*);
+    void (*pCallback)(void*, void*);
 };
 
 extern "C" void ActorMediator_ProcessEvent(ActorMediator* self, void* arEvent, void* apSource)
@@ -183,7 +183,7 @@ extern "C" void ActorMediator_ProcessEvent(ActorMediator* self, void* arEvent, v
         ActorMediator_DoAction(self, pdata);
         delete reinterpret_cast<BGSActionData*>(pdata);
     }
-    void (*fn)(void*, void*) = self->unk10;
+    void (*fn)(void*, void*) = self->pCallback;
     if (fn != nullptr) {
         fn(arEvent, apSource);
     }
@@ -243,7 +243,7 @@ public:
     void ClearAnimEvent();
 
     unsigned char unk00[0x10];
-    unsigned int eSequenceType;
+    unsigned int iResult;
 };
 
 class BGSActionData
@@ -300,7 +300,7 @@ bool ActorMediator::DoActionRunEvent(BGSActionData& arData)
 {
     bool bRunAgain = false;
     if (BGSAnimationSequencer::EvaluateSequence(arData))
-        bRunAgain = arData.kOutput.eSequenceType == 2;
+        bRunAgain = arData.kOutput.iResult == 2;
 
     bool startedSyncScene = false;
     bool bResult = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager->EvaluateAction(arData, startedSyncScene);

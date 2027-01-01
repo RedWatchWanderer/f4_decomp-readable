@@ -148,12 +148,12 @@ extern void BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_dtor(ArmorQueue
 inline ArmorQueue::~ArmorQueue() { BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_dtor(this); }
 namespace BGSCharacterMorph {
 struct Transform {
-  NiPoint3 position, rotation, scale;
+  NiPoint3 kPosition, kRotation, kScale;
 };
 
 struct FacialBoneRegion {
   char regionDefinition[0x88];
-  unsigned uiRegionID;
+  unsigned uiID;
 };
 } // namespace BGSCharacterMorph
 extern const NiPoint3 NiPoint3_ZERO;
@@ -186,19 +186,19 @@ struct CollectUnderarmor {
 };
 
 struct CollectBiped {
-  TESObjectARMO *&underarmor;
-  NiAVObject *&object;
-  ArmorQueue &objects;
+  TESObjectARMO *&punderarmor;
+  NiAVObject *&punderarmorObj;
+  ArmorQueue &armorObjsToScale;
 };
 
 struct ScaleBones {
-  NiAVObject *&underarmorObject;
-  ArmorQueue &objects;
-  const TESNPC *npc;
-  const BoneScaleMap *const &boneScales;
-  const BoneScaleMap *&underarmorScales;
-  bool &adjustNeck;
-  NiPoint3 &adjustment;
+  NiAVObject *&punderarmorObj;
+  ArmorQueue &armorObjsToScale;
+  const TESNPC *__this;
+  const BoneScaleMap *const &apBoneScaleMap;
+  const BoneScaleMap *&punderarmorScales;
+  bool &buseNeckFatAdjustment;
+  NiPoint3 &kneckFatAdjustment;
 };
 
 extern void BipedAnim_ForEachBipedObject_lambda_b806f3b0(BipedAnim *, const CollectBiped &);
@@ -267,10 +267,10 @@ void TESNPC::ScaleSkinBones(ObjectHandle &ahRequester, NiAVObject *apRoot,
     if (region) {
       BGSCharacterMorph::Transform ktransform = {NiPoint3_ZERO, NiPoint3_ZERO,
                                                  NiPoint3_ZERO};
-      GetFacialBoneRegionTransform(region->uiRegionID, ktransform);
-      if (ktransform.position.z > 0)
+      GetFacialBoneRegionTransform(region->uiID, ktransform);
+      if (ktransform.kPosition.z > 0)
         kneckFatAdjustment *=
-            ktransform.position.z * GetFacialBoneMorphIntensity();
+            ktransform.kPosition.z * GetFacialBoneMorphIntensity();
       else
         buseNeckFatAdjustment = false;
     }

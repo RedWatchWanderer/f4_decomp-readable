@@ -60,7 +60,7 @@ public:
                              bool allowPartial) const;
 
     uint8_t requirements[0x40];
-    TESForm* createdObject;
+    TESForm* pCreatedItem;
 };
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -308,7 +308,7 @@ void Workshop::CreateNewReference(const ContextData& arContext, bool abWire) {
 
     bool hasStoredItem;
     if (workshopData) {
-        hasStoredItem = FindDeletedCreatedObject(*workshopData, recipe->createdObject->GetFormID()) != UINT32_MAX ||
+        hasStoredItem = FindDeletedCreatedObject(*workshopData, recipe->pCreatedItem->GetFormID()) != UINT32_MAX ||
                         (selectedForm && workshopData->FindDeletedItem(selectedForm->GetFormID()) != UINT32_MAX);
     } else {
         hasStoredItem = false;
@@ -322,7 +322,7 @@ void Workshop::CreateNewReference(const ContextData& arContext, bool abWire) {
 
     TESForm* base = menuNode->pForm;
     if (!base) {
-        base = recipe->createdObject;
+        base = recipe->pCreatedItem;
         if (base->cFormType == FLST_ID) {
             Workshop_uiCurrentFormListIndex = 0;
             base = static_cast<BGSListForm*>(base)->GetItemAtIndex(0);

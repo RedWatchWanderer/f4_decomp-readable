@@ -97,7 +97,7 @@ namespace ns_CombatBehaviorLowCombat_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -109,11 +109,11 @@ bool CombatBehaviorLowCombat_lambda_4b841932_operator_call(void* context, Entry*
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -140,15 +140,15 @@ struct CombatPath
 
 struct CombatBehaviorPursueTarget
 {
-	CombatPath* path; // NiPointer<CombatPath> spPath, src: PDB 1.10.155
+	CombatPath* spPath; // NiPointer<CombatPath> spPath, src: PDB 1.10.155
     void Update();
 };
 
 // src: PDB 1.10.155 (CombatBehaviorPursueTarget::Update)
 void CombatBehaviorPursueTarget::Update()
 {
-	path->Update();
-	if ((unsigned int)(path->eState - 1) > 3)
+	spPath->Update();
+	if ((unsigned int)(spPath->eState - 1) > 3)
 	{
 		extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 		CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
@@ -366,19 +366,19 @@ namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_Co
 extern "C" void* CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor(void* aSub);
 extern "C" void* CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(void* aSub);
 
-struct Self
+struct CombatBehaviorExpression
 {
-    float (*m_pfn0)(void* a1, void* a2);
+    float (*Value_Value1_Function)(void* a1, void* a2);
     char m_sub8[0x08];
-    float m_f10;
+    float Value_Value2;
 };
 
-int CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorFunc2_TESObjectREFR(Self* self)
+int CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorFunc2_TESObjectREFR(CombatBehaviorExpression* self)
 {
     void* a = CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor((char*)self + 9);
     void* b = CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor((char*)self + 8);
-    float r = self->m_pfn0(b, a);
-    return !(r >= self->m_f10);
+    float r = self->Value_Value1_Function(b, a);
+    return !(r >= self->Value_Value2);
 }
 }   // namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorFunc2_TESObjectREFR
 
@@ -387,16 +387,16 @@ namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_Co
 class CallbackInput;
 
 // src: reasoned layout from this function: an object holding a test callback first
-struct OwnerCallbackHolder {
-    bool (*test)(CallbackInput* input);   // 00
+struct CombatBehaviorExpression {
+    bool (*Value)(CallbackInput* input);   // 00
 };
 
-CallbackInput* CombatBehaviorController_GetCurrentCombatGroup(OwnerCallbackHolder* owner);   // the input for the test
+CallbackInput* CombatBehaviorController_GetCurrentCombatGroup(CombatBehaviorExpression* owner);   // the input for the test
 
 // src: the function's name is not known. Returns the owner's callback applied to CombatBehaviorController_GetCurrentCombatGroup(owner).
-uint32_t CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatGroup(OwnerCallbackHolder* owner)
+uint32_t CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatGroup(CombatBehaviorExpression* owner)
 {
-    return owner->test(CombatBehaviorController_GetCurrentCombatGroup(owner));
+    return owner->Value(CombatBehaviorController_GetCurrentCombatGroup(owner));
 }
 }   // namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatGroup
 
@@ -405,16 +405,16 @@ namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_Co
 class CallbackInput;
 
 // src: reasoned layout from this function: an object holding a test callback first
-struct OwnerCallbackHolder {
-    bool (*test)(CallbackInput* input);   // 00
+struct CombatBehaviorExpression {
+    bool (*Value)(CallbackInput* input);   // 00
 };
 
-CallbackInput* CombatBehaviorController_GetCurrentCombatState(OwnerCallbackHolder* owner);   // the input for the test
+CallbackInput* CombatBehaviorController_GetCurrentCombatState(CombatBehaviorExpression* owner);   // the input for the test
 
 // src: the function's name is not known. Returns the owner's callback applied to CombatBehaviorController_GetCurrentCombatState(owner).
-uint32_t CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatState_bool(OwnerCallbackHolder* owner)
+uint32_t CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatState_bool(CombatBehaviorExpression* owner)
 {
-    return owner->test(CombatBehaviorController_GetCurrentCombatState(owner));
+    return owner->Value(CombatBehaviorController_GetCurrentCombatState(owner));
 }
 }   // namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatState_bool
 
@@ -438,16 +438,16 @@ namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_Co
 class CallbackInput;
 
 // src: reasoned layout from this function: an object holding a test callback first
-struct NegatedCallbackOwner {
-    bool (*test)(CallbackInput* input);   // 00
+struct CombatBehaviorExpression {
+    bool (*Value)(CallbackInput* input);   // 00
 };
 
-CallbackInput* CombatBehaviorController_GetCurrentCombatState(NegatedCallbackOwner* owner);   // the input for the test
+CallbackInput* CombatBehaviorController_GetCurrentCombatState(CombatBehaviorExpression* owner);   // the input for the test
 
 // src: the function's name is not known. Returns 1 when the owner's callback fails for CombatBehaviorController_GetCurrentCombatState(owner), else 0.
-uint32_t CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat(NegatedCallbackOwner* owner)
+uint32_t CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat(CombatBehaviorExpression* owner)
 {
-    return owner->test(CombatBehaviorController_GetCurrentCombatState(owner)) ? 0 : 1;
+    return owner->Value(CombatBehaviorController_GetCurrentCombatState(owner)) ? 0 : 1;
 }
 }   // namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorLowCombat
 
@@ -471,16 +471,16 @@ namespace ns_CombatBehaviorMemberFunc_operator_cast_unsigned_int_unsigned_int_Co
 class CallbackInput;
 
 // src: reasoned layout from this function: an object holding a test callback first
-struct OwnerCallbackHolder {
-    bool (*test)(CallbackInput* input);   // 00
+struct CombatBehaviorMemberFunc_CombatGroup_bool_CombatGroup_void {
+    bool (*Function)(CallbackInput* input);   // 00
 };
 
-CallbackInput* CombatBehaviorController_GetCurrentCombatGroup(OwnerCallbackHolder* owner);   // the input for the test
+CallbackInput* CombatBehaviorController_GetCurrentCombatGroup(CombatBehaviorMemberFunc_CombatGroup_bool_CombatGroup_void* owner);   // the input for the test
 
 // src: the function's name is not known. Returns the owner's callback applied to CombatBehaviorController_GetCurrentCombatGroup(owner).
-uint32_t CombatBehaviorMemberFunc_operator_cast_unsigned_int_unsigned_int_CombatGroup(OwnerCallbackHolder* owner)
+uint32_t CombatBehaviorMemberFunc_operator_cast_unsigned_int_unsigned_int_CombatGroup(CombatBehaviorMemberFunc_CombatGroup_bool_CombatGroup_void* owner)
 {
-    return owner->test(CombatBehaviorController_GetCurrentCombatGroup(owner));
+    return owner->Function(CombatBehaviorController_GetCurrentCombatGroup(owner));
 }
 }   // namespace ns_CombatBehaviorMemberFunc_operator_cast_unsigned_int_unsigned_int_CombatGroup
 
@@ -489,16 +489,16 @@ namespace ns_CombatBehaviorMemberFunc_operator_cast_unsigned_int_unsigned_int_Co
 class CallbackInput;
 
 // src: reasoned layout from this function: an object holding a test callback first
-struct OwnerCallbackHolder {
-    bool (*test)(CallbackInput* input);   // 00
+struct CombatBehaviorMemberFunc_CombatState_bool_CombatState_void {
+    bool (*Function)(CallbackInput* input);   // 00
 };
 
-CallbackInput* CombatBehaviorController_GetCurrentCombatState(OwnerCallbackHolder* owner);   // the input for the test
+CallbackInput* CombatBehaviorController_GetCurrentCombatState(CombatBehaviorMemberFunc_CombatState_bool_CombatState_void* owner);   // the input for the test
 
 // src: the function's name is not known. Returns the owner's callback applied to CombatBehaviorController_GetCurrentCombatState(owner).
-uint32_t CombatBehaviorMemberFunc_operator_cast_unsigned_int_unsigned_int_CombatState(OwnerCallbackHolder* owner)
+uint32_t CombatBehaviorMemberFunc_operator_cast_unsigned_int_unsigned_int_CombatState(CombatBehaviorMemberFunc_CombatState_bool_CombatState_void* owner)
 {
-    return owner->test(CombatBehaviorController_GetCurrentCombatState(owner));
+    return owner->Function(CombatBehaviorController_GetCurrentCombatState(owner));
 }
 }   // namespace ns_CombatBehaviorMemberFunc_operator_cast_unsigned_int_unsigned_int_CombatState
 
@@ -522,16 +522,16 @@ namespace ns_CombatBehaviorUnaryExpression_operator_cast_unsigned_int_unsigned_i
 class CallbackInput;
 
 // src: reasoned layout from this function: an object holding a test callback first
-struct NegatedCallbackOwner {
-    bool (*test)(CallbackInput* input);   // 00
+struct CombatBehaviorUnaryExpression {
+    bool (*Value1)(CallbackInput* input);   // 00
 };
 
-CallbackInput* CombatBehaviorController_GetCurrentCombatState(NegatedCallbackOwner* owner);   // the input for the test
+CallbackInput* CombatBehaviorController_GetCurrentCombatState(CombatBehaviorUnaryExpression* owner);   // the input for the test
 
 // src: the function's name is not known. Returns 1 when the owner's callback fails for CombatBehaviorController_GetCurrentCombatState(owner), else 0.
-uint32_t CombatBehaviorUnaryExpression_operator_cast_unsigned_int_unsigned_int_CombatState(NegatedCallbackOwner* owner)
+uint32_t CombatBehaviorUnaryExpression_operator_cast_unsigned_int_unsigned_int_CombatState(CombatBehaviorUnaryExpression* owner)
 {
-    return owner->test(CombatBehaviorController_GetCurrentCombatState(owner)) ? 0 : 1;
+    return owner->Value1(CombatBehaviorController_GetCurrentCombatState(owner)) ? 0 : 1;
 }
 }   // namespace ns_CombatBehaviorUnaryExpression_operator_cast_unsigned_int_unsigned_int_CombatState
 
@@ -671,9 +671,9 @@ struct Node {
     void* field_30;
 };
 
-struct Owner {
+struct CombatBehaviorTreeNode {
     char field_00[8];
-    FixedString field_08;
+    FixedString Name;
 };
 
 extern Allocator MemoryManager_Instance_cbuffer;
@@ -690,7 +690,7 @@ int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 void CombatBehaviorTree_AddNode(void* result, const char* text, Node* node);
 
 // Builds a node, registers the name on the owner and hands the node to the result.
-void* CombatBehaviorTree_AddValueNodeT_CombatGroup(void* result, const char* apName, void** arValue, Owner* apNode)
+void* CombatBehaviorTree_AddValueNodeT_CombatGroup(void* result, const char* apName, void** arValue, CombatBehaviorTreeNode* apNode)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -706,7 +706,7 @@ void* CombatBehaviorTree_AddValueNodeT_CombatGroup(void* result, const char* apN
         node = 0;
     }
     FixedString string;
-    BSFixedString_operator_assign_2(&apNode->field_08, BSFixedString_ctor_char(&string, apName));
+    BSFixedString_operator_assign_2(&apNode->Name, BSFixedString_ctor_char(&string, apName));
     BSFixedString_dtor(&string);
     char pname[0x104];
     BSsprintf_char_uint64(pname, 0x104, "ValueNode - %s", apName);
@@ -728,9 +728,9 @@ struct Node {
     void* field_30;
 };
 
-struct Owner {
+struct CombatBehaviorTreeNode {
     char field_00[8];
-    FixedString field_08;
+    FixedString Name;
 };
 
 extern Allocator MemoryManager_Instance_cbuffer;
@@ -747,7 +747,7 @@ int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 void CombatBehaviorTree_AddNode(void* result, const char* text, Node* node);
 
 // Builds a node, registers the name on the owner and hands the node to the result.
-void* CombatBehaviorTree_AddValueNodeT_CombatState_bool(void* result, const char* apName, void** arValue, Owner* apNode)
+void* CombatBehaviorTree_AddValueNodeT_CombatState_bool(void* result, const char* apName, void** arValue, CombatBehaviorTreeNode* apNode)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -763,7 +763,7 @@ void* CombatBehaviorTree_AddValueNodeT_CombatState_bool(void* result, const char
         node = 0;
     }
     FixedString string;
-    BSFixedString_operator_assign_2(&apNode->field_08, BSFixedString_ctor_char(&string, apName));
+    BSFixedString_operator_assign_2(&apNode->Name, BSFixedString_ctor_char(&string, apName));
     BSFixedString_dtor(&string);
     char pname[0x104];
     BSsprintf_char_uint64(pname, 0x104, "ValueNode - %s", apName);
@@ -785,9 +785,9 @@ struct Node {
     void* field_30;
 };
 
-struct Owner {
+struct CombatBehaviorTreeNode {
     char field_00[8];
-    FixedString field_08;
+    FixedString Name;
 };
 
 extern Allocator MemoryManager_Instance_cbuffer;
@@ -804,7 +804,7 @@ int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 void CombatBehaviorTree_AddNode(void* result, const char* text, Node* node);
 
 // Builds a node, registers the name on the owner and hands the node to the result.
-void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorUnaryExpression_CombatState(void* result, const char* apName, void** arValue, Owner* apNode)
+void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorUnaryExpression_CombatState(void* result, const char* apName, void** arValue, CombatBehaviorTreeNode* apNode)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -820,7 +820,7 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorUnaryExpression_CombatState
         node = 0;
     }
     FixedString string;
-    BSFixedString_operator_assign_2(&apNode->field_08, BSFixedString_ctor_char(&string, apName));
+    BSFixedString_operator_assign_2(&apNode->Name, BSFixedString_ctor_char(&string, apName));
     BSFixedString_dtor(&string);
     char pname[0x104];
     BSsprintf_char_uint64(pname, 0x104, "ValueNode - %s", apName);
@@ -832,28 +832,28 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorUnaryExpression_CombatState
 // @f4 0x14115d540  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorAttackLow {
 // A growable buffer with its used size at +0x0c.  src: reasoned name
-struct Buffer {
+struct CombatBehaviorStack {
     char unknown000[0xc];
-    uint32_t size;
+    uint32_t uiSize;
 };
 
 // Where a reserved field lives.  src: reasoned name
-struct Cursor {
-    Buffer* buffer;
-    uint32_t offset;
+struct CombatBehaviorStack_ObjectPtr {
+    CombatBehaviorStack* pStack;
+    uint32_t uiPosition;
 };
 
-void CombatBehaviorStack_CheckBuffer(Buffer* buffer, uint32_t size);
+void CombatBehaviorStack_CheckBuffer(CombatBehaviorStack* buffer, uint32_t size);
 
 // Reserves four bytes at the end and returns where they are.
-Cursor* CombatBehaviorStack_Allocate_CombatBehaviorAttackLow(Buffer* buffer, Cursor* out)
+CombatBehaviorStack_ObjectPtr* CombatBehaviorStack_Allocate_CombatBehaviorAttackLow(CombatBehaviorStack* buffer, CombatBehaviorStack_ObjectPtr* out)
 {
-    uint32_t newSize = buffer->size + 4;
+    uint32_t newSize = buffer->uiSize + 4;
     CombatBehaviorStack_CheckBuffer(buffer, newSize);
-    uint32_t offset = buffer->size;
-    out->buffer = buffer;
-    out->offset = offset;
-    buffer->size = newSize;
+    uint32_t offset = buffer->uiSize;
+    out->pStack = buffer;
+    out->uiPosition = offset;
+    buffer->uiSize = newSize;
     return out;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorAttackLow
@@ -868,9 +868,9 @@ struct Iter {
 };
 
 struct Arr {
-    uint8_t* data;
-    uint32_t cap;
-    uint32_t sizeBytes;
+    uint8_t* pBuffer;
+    uint32_t uiBufferSize;
+    uint32_t uiSize;
 
     void CombatBehaviorStack_CheckBuffer(uint32_t newSize);
     Iter CombatBehaviorStack_Allocate_CombatBehaviorPursueTarget();
@@ -878,12 +878,12 @@ struct Arr {
 
 // src: reasoned name (reserve 8 bytes, append element, return iterator)
 Iter Arr::CombatBehaviorStack_Allocate_CombatBehaviorPursueTarget() {
-    uint32_t newSize = sizeBytes + 8;
+    uint32_t newSize = uiSize + 8;
     CombatBehaviorStack_CheckBuffer(newSize);
-    uint32_t oldSize = sizeBytes;
+    uint32_t oldSize = uiSize;
     Iter it(this, oldSize);
-    sizeBytes = newSize;
-    Elem8* p = reinterpret_cast<Elem8*>(data + oldSize);
+    uiSize = newSize;
+    Elem8* p = reinterpret_cast<Elem8*>(pBuffer + oldSize);
     if (p) {
         p->unk00_64 = 0;
     }
@@ -946,10 +946,10 @@ public:
     }
     static void operator delete(void* block);
 
-    const char* name;              // 08 (BSFixedString)
-    CombatBehaviorTreeNode* parent; // 10
-    void* children;                 // 18
-    uint32_t childCount;            // 20
+    const char* Name;              // 08 (BSFixedString)
+    CombatBehaviorTreeNode* pParent; // 10
+    void* pChildArray;                 // 18
+    uint32_t uiChildCount;            // 20
 };
 
 // src: RTTI
@@ -1001,10 +1001,10 @@ public:
     }
     static void operator delete(void* block);
 
-    const char* name;              // 08 (BSFixedString)
-    CombatBehaviorTreeNode* parent; // 10
-    void* children;                 // 18
-    uint32_t childCount;            // 20
+    const char* Name;              // 08 (BSFixedString)
+    CombatBehaviorTreeNode* pParent; // 10
+    void* pChildArray;                 // 18
+    uint32_t uiChildCount;            // 20
 };
 
 // src: RTTI
@@ -1135,9 +1135,9 @@ struct Object
 {
 	void** pVtable;
 	char pad08[0x20];
-	unsigned __int64 u28;
-	unsigned __int64 u30;
-	unsigned __int64 u38;
+	unsigned __int64 pNode;
+	unsigned __int64 Value_Value_Value1;
+	unsigned __int64 Value_Value_Value2_Value_Value1_Function;
 	unsigned __int64 u40;
 	unsigned __int64 u48;
 };
@@ -1156,10 +1156,10 @@ void CombatBehaviorTreeNode_ctor();
 Object* CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorUnaryExpression(Object* apThis, Arg1* arValue, unsigned __int64 apNode)
 {
 	CombatBehaviorTreeNode_ctor();
-	apThis->u28 = apNode;
+	apThis->pNode = apNode;
 	apThis->pVtable = CombatBehaviorTreeValueNodeT_vftable_TESObjectREFR;
-	apThis->u30 = arValue->u0;
-	apThis->u38 = arValue->u8;
+	apThis->Value_Value_Value1 = arValue->u0;
+	apThis->Value_Value_Value2_Value_Value1_Function = arValue->u8;
 	apThis->u40 = arValue->u10;
 	apThis->u48 = arValue->u18;
 	return apThis;
@@ -1171,13 +1171,13 @@ namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatGroup {
 // CombatBehaviorTreeValueNodeT<I, CombatBehaviorExpression<...>>: a behavior tree node that evaluates a bound
 // member-function expression.  src: RTTI
 struct CombatBehaviorExpressionMemberFunc8 {
-    void* function;
+    void* Value;
 };
-struct LocalCombatBehaviorTreeValueNodeT {
+struct CombatBehaviorTreeValueNodeT {
     const void* const* vtable;
     uint8_t node[0x20];
-    void* value;
-    CombatBehaviorExpressionMemberFunc8 expression;
+    void* pNode;
+    CombatBehaviorExpressionMemberFunc8 Value;
 };
 
 // vtable of this CombatBehaviorTreeValueNodeT instantiation (src: RTTI)
@@ -1187,12 +1187,12 @@ void CombatBehaviorTreeNode_ctor(void* node);
 
 // src: RTTI: constructor of
 // ??_7?$CombatBehaviorTreeValueNodeT@IV?$CombatBehaviorExpression@V?$CombatBehaviorMemberFunc@VCombatGroup@@P81@EBA_NXZ@@@@@@6B@
-LocalCombatBehaviorTreeValueNodeT* ConstructCombatBehaviorTreeValueNodeT(LocalCombatBehaviorTreeValueNodeT* object, const CombatBehaviorExpressionMemberFunc8& arValue, void* apNode)
+CombatBehaviorTreeValueNodeT* ConstructCombatBehaviorTreeValueNodeT(CombatBehaviorTreeValueNodeT* object, const CombatBehaviorExpressionMemberFunc8& arValue, void* apNode)
 {
     CombatBehaviorTreeNode_ctor(object);
-    object->value = apNode;
+    object->pNode = apNode;
     object->vtable = CombatBehaviorTreeValueNodeT_vftable_CombatGroup;
-    object->expression = arValue;
+    object->Value = arValue;
     return object;
 }
 }   // namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatGroup
@@ -1202,13 +1202,13 @@ namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatState_bool {
 // CombatBehaviorTreeValueNodeT<I, CombatBehaviorExpression<...>>: a behavior tree node that evaluates a bound
 // member-function expression.  src: RTTI
 struct CombatBehaviorExpressionMemberFunc8 {
-    void* function;
+    void* Value;
 };
-struct LocalCombatBehaviorTreeValueNodeT {
+struct CombatBehaviorTreeValueNodeT {
     const void* const* vtable;
     uint8_t node[0x20];
-    void* value;
-    CombatBehaviorExpressionMemberFunc8 expression;
+    void* pNode;
+    CombatBehaviorExpressionMemberFunc8 Value;
 };
 
 // vtable of this CombatBehaviorTreeValueNodeT instantiation (src: RTTI)
@@ -1218,12 +1218,12 @@ void CombatBehaviorTreeNode_ctor(void* node);
 
 // src: RTTI: constructor of
 // ??_7?$CombatBehaviorTreeValueNodeT@IV?$CombatBehaviorExpression@V?$CombatBehaviorMemberFunc@VCombatState@@P81@EBA_NXZ@@@@@@6B@
-LocalCombatBehaviorTreeValueNodeT* ConstructCombatBehaviorTreeValueNodeT(LocalCombatBehaviorTreeValueNodeT* object, const CombatBehaviorExpressionMemberFunc8& arValue, void* apNode)
+CombatBehaviorTreeValueNodeT* ConstructCombatBehaviorTreeValueNodeT(CombatBehaviorTreeValueNodeT* object, const CombatBehaviorExpressionMemberFunc8& arValue, void* apNode)
 {
     CombatBehaviorTreeNode_ctor(object);
-    object->value = apNode;
+    object->pNode = apNode;
     object->vtable = CombatBehaviorTreeValueNodeT_vftable_CombatState_bool;
-    object->expression = arValue;
+    object->Value = arValue;
     return object;
 }
 }   // namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatState_bool
@@ -1233,14 +1233,14 @@ namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatController {
 // CombatBehaviorTreeValueNodeT<I, CombatBehaviorExpression<...>>: a behavior tree node that evaluates a bound
 // member-function expression.  src: RTTI
 struct CombatBehaviorExpressionMemberFunc16 {
-    void* function;
+    void* Value_Value1_Function;
     uintptr_t adjustor;
 };
-struct LocalCombatBehaviorTreeValueNodeT {
+struct CombatBehaviorTreeValueNodeT {
     const void* const* vtable;
     uint8_t node[0x20];
-    void* value;
-    CombatBehaviorExpressionMemberFunc16 expression;
+    void* pNode;
+    CombatBehaviorExpressionMemberFunc16 Value;
 };
 
 // vtable of this CombatBehaviorTreeValueNodeT instantiation (src: RTTI)
@@ -1250,12 +1250,12 @@ void CombatBehaviorTreeNode_ctor(void* node);
 
 // src: RTTI: constructor of
 // ??_7?$CombatBehaviorTreeValueNodeT@IV?$CombatBehaviorExpression@V?$CombatBehaviorUnaryExpression@V?$CombatBehaviorMemberFunc1@VCombatController@@P81@EBA_NPEAVActor@@@ZVCombatBehaviorAttacker@CombatBehaviorTree@@@@UOpNot@@@@@@@@6B@
-LocalCombatBehaviorTreeValueNodeT* ConstructCombatBehaviorTreeValueNodeT(LocalCombatBehaviorTreeValueNodeT* object, const CombatBehaviorExpressionMemberFunc16& arValue, void* apNode)
+CombatBehaviorTreeValueNodeT* ConstructCombatBehaviorTreeValueNodeT(CombatBehaviorTreeValueNodeT* object, const CombatBehaviorExpressionMemberFunc16& arValue, void* apNode)
 {
     CombatBehaviorTreeNode_ctor(object);
-    object->value = apNode;
+    object->pNode = apNode;
     object->vtable = CombatBehaviorTreeValueNodeT_vftable_CombatController;
-    object->expression = arValue;
+    object->Value = arValue;
     return object;
 }
 }   // namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatController
@@ -1265,13 +1265,13 @@ namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorUnaryExpression_Com
 // CombatBehaviorTreeValueNodeT<I, CombatBehaviorExpression<...>>: a behavior tree node that evaluates a bound
 // member-function expression.  src: RTTI
 struct CombatBehaviorExpressionMemberFunc8 {
-    void* function;
+    void* Value;
 };
-struct LocalCombatBehaviorTreeValueNodeT {
+struct CombatBehaviorTreeValueNodeT {
     const void* const* vtable;
     uint8_t node[0x20];
-    void* value;
-    CombatBehaviorExpressionMemberFunc8 expression;
+    void* pNode;
+    CombatBehaviorExpressionMemberFunc8 Value;
 };
 
 // vtable of this CombatBehaviorTreeValueNodeT instantiation (src: RTTI)
@@ -1281,12 +1281,12 @@ void CombatBehaviorTreeNode_ctor(void* node);
 
 // src: RTTI: constructor of
 // ??_7?$CombatBehaviorTreeValueNodeT@IV?$CombatBehaviorExpression@V?$CombatBehaviorUnaryExpression@V?$CombatBehaviorMemberFunc@VCombatState@@P81@EBA_NXZ@@UOpNot@@@@@@@@6B@
-LocalCombatBehaviorTreeValueNodeT* ConstructCombatBehaviorTreeValueNodeT(LocalCombatBehaviorTreeValueNodeT* object, const CombatBehaviorExpressionMemberFunc8& arValue, void* apNode)
+CombatBehaviorTreeValueNodeT* ConstructCombatBehaviorTreeValueNodeT(CombatBehaviorTreeValueNodeT* object, const CombatBehaviorExpressionMemberFunc8& arValue, void* apNode)
 {
     CombatBehaviorTreeNode_ctor(object);
-    object->value = apNode;
+    object->pNode = apNode;
     object->vtable = CombatBehaviorTreeValueNodeT_vftable_CombatBehaviorUnaryExpression_CombatState;
-    object->expression = arValue;
+    object->Value = arValue;
     return object;
 }
 }   // namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorUnaryExpression_CombatState
@@ -1883,17 +1883,17 @@ namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatGroup {
 class CallbackInput;
 
 // src: reasoned layout from this function: an object holding a test callback at +0x30
-struct CallbackOwner {
+struct CombatBehaviorTreeValueNodeT {
     uint8_t unk00[0x30];
-    bool (*test)(CallbackInput* input);   // 30
+    bool (*Value)(CallbackInput* input);   // 30
 };
 
-CallbackInput* CombatBehaviorController_GetCurrentCombatGroup(CallbackOwner* owner);   // the input for the test
+CallbackInput* CombatBehaviorController_GetCurrentCombatGroup(CombatBehaviorTreeValueNodeT* owner);   // the input for the test
 
 // src: the function's name is not known. Returns the owner's +0x30 callback applied to CombatBehaviorController_GetCurrentCombatGroup(owner).
-uint32_t CombatBehaviorTreeValueNodeT_GetValue_CombatGroup(CallbackOwner* owner)
+uint32_t CombatBehaviorTreeValueNodeT_GetValue_CombatGroup(CombatBehaviorTreeValueNodeT* owner)
 {
-    return owner->test(CombatBehaviorController_GetCurrentCombatGroup(owner));
+    return owner->Value(CombatBehaviorController_GetCurrentCombatGroup(owner));
 }
 }   // namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatGroup
 
@@ -1902,17 +1902,17 @@ namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatState_bool {
 class CallbackInput;
 
 // src: reasoned layout from this function: an object holding a test callback at +0x30
-struct CallbackOwner {
+struct CombatBehaviorTreeValueNodeT {
     uint8_t unk00[0x30];
-    bool (*test)(CallbackInput* input);   // 30
+    bool (*Value)(CallbackInput* input);   // 30
 };
 
-CallbackInput* CombatBehaviorController_GetCurrentCombatState(CallbackOwner* owner);   // the input for the test
+CallbackInput* CombatBehaviorController_GetCurrentCombatState(CombatBehaviorTreeValueNodeT* owner);   // the input for the test
 
 // src: the function's name is not known. Returns the owner's +0x30 callback applied to CombatBehaviorController_GetCurrentCombatState(owner).
-uint32_t CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorMemberFunc_CombatState(CallbackOwner* owner)
+uint32_t CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorMemberFunc_CombatState(CombatBehaviorTreeValueNodeT* owner)
 {
-    return owner->test(CombatBehaviorController_GetCurrentCombatState(owner));
+    return owner->Value(CombatBehaviorController_GetCurrentCombatState(owner));
 }
 }   // namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatState_bool
 
@@ -1973,24 +1973,24 @@ extern "C" void CombatBehaviorStack_CheckBuffer(void* self, uint32_t size);
 extern "C" void* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* self);
 
 struct Cls {
-    void* unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
+    void* Stack_pBuffer;
+    uint32_t Stack_uiBufferSize;
+    uint32_t Stack_uiSize;
     uint8_t unk10[0x110];
-    uint32_t unk120;
+    uint32_t uiStackPosition;
 };
 
 extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_LoadGame(Cls* self, Cls* obj, void* apLoadGameBuffer)
 {
-    uint32_t ebx = obj->unk0c + 8;
+    uint32_t ebx = obj->Stack_uiSize + 8;
     CombatBehaviorStack_CheckBuffer(obj, ebx);
-    uint32_t old = obj->unk0c;
-    obj->unk0c = ebx;
-    uint8_t* rcx = static_cast<uint8_t*>(obj->unk00) + old;
+    uint32_t old = obj->Stack_uiSize;
+    obj->Stack_uiSize = ebx;
+    uint8_t* rcx = static_cast<uint8_t*>(obj->Stack_pBuffer) + old;
     if (rcx != nullptr) {
         *reinterpret_cast<void**>(rcx) = nullptr;
     }
-    uint8_t* rbx = static_cast<uint8_t*>(obj->unk00) + obj->unk120;
+    uint8_t* rbx = static_cast<uint8_t*>(obj->Stack_pBuffer) + obj->uiStackPosition;
     void* rax = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     void* rcx2 = *reinterpret_cast<void**>(rbx);
     if (rcx2 != rax) {
@@ -2056,9 +2056,9 @@ public:
 
 // The behavior thread's node-object storage: each running node's object lives at an offset from the base.
 struct CombatBehaviorThread {
-    char* objectBase;
+    char* Stack_pBuffer;
     uint8_t unknown008[0x118];
-    uint32_t objectOffset;
+    uint32_t uiStackPosition;
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread; // current combat behavior thread
@@ -2074,7 +2074,7 @@ public:
 void CombatBehaviorPursueTargetNode::UpdateObject(CombatBehaviorThread* apThread)
 {
     CombatBehaviorPursueTarget** slot =
-        reinterpret_cast<CombatBehaviorPursueTarget**>(apThread->objectBase + apThread->objectOffset);
+        reinterpret_cast<CombatBehaviorPursueTarget**>(apThread->Stack_pBuffer + apThread->uiStackPosition);
     (*slot)->Update();
     if ((*slot)->state - 1 > 3)
         CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);

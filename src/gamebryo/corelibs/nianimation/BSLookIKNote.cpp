@@ -230,7 +230,7 @@ struct Arg1;
 struct BSLookIKNote
 {
 	char pad00[0x18];
-	unsigned int u18;
+	unsigned int fGain;
 	unsigned int eState;
     void CopyMembers(Arg1* apArg1);
 };
@@ -238,8 +238,8 @@ struct BSLookIKNote
 struct Arg1
 {
 	char pad00[0x18];
-	unsigned int u18;
-	unsigned int u1c;
+	unsigned int fGain;
+	unsigned int eState;
 };
 
 void BSAnimNote_CopyMembers();
@@ -247,9 +247,9 @@ void BSAnimNote_CopyMembers();
 void BSLookIKNote::CopyMembers(Arg1* pDest)
 {
 	BSAnimNote_CopyMembers();
-	pDest->u18 = u18;
+	pDest->fGain = fGain;
 	unsigned int u1c2 = eState;
-	pDest->u1c = u1c2;
+	pDest->eState = u1c2;
 }
 }   // namespace ns_BSLookIKNote_CopyMembers
 
@@ -307,14 +307,14 @@ public:
     virtual void LinkObject(void* stream);
     virtual bool IsEqual(const NiObject* other);
 
-    unsigned int m_noteType;
-    float m_duration;
-    unsigned int m_targetIndex;
-    unsigned int m_flags;
+    unsigned int eType;
+    float fTime;
+    unsigned int fGain;
+    unsigned int eState;
 };
 
 BSLookIKNote::BSLookIKNote(float afTime)
-    : m_noteType(2), m_duration(afTime), m_targetIndex(0), m_flags(0)
+    : eType(2), fTime(afTime), fGain(0), eState(0)
 {
 }
 }   // namespace ns_BSLookIKNote_ctor_float

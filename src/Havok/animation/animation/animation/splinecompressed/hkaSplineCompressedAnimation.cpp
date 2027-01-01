@@ -146,8 +146,8 @@ struct ValidationRecord {
 };
 
 struct ValidationArray {
-    ValidationRecord* records;
-    int count;
+    ValidationRecord* m_parameterPalette_m_data;
+    int m_parameterPalette_m_size;
 };
 
 // The callee writes its result through the second argument and returns that pointer.
@@ -155,9 +155,9 @@ bool* hkaSplineCompressedAnimation_TrackCompressionParams_isOk(ValidationRecord*
 
 bool* hkaSplineCompressedAnimation_PerTrackCompressionParams_isOk(ValidationArray* array, bool* out)
 {
-    for (int i = 0; i < array->count; ++i) {
+    for (int i = 0; i < array->m_parameterPalette_m_size; ++i) {
         bool valid;
-        if (!*hkaSplineCompressedAnimation_TrackCompressionParams_isOk(&array->records[i], &valid)) {
+        if (!*hkaSplineCompressedAnimation_TrackCompressionParams_isOk(&array->m_parameterPalette_m_data[i], &valid)) {
             *out = false;
             return out;
         }

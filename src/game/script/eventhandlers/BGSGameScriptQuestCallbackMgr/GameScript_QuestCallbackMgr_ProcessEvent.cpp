@@ -122,7 +122,7 @@ public:
 };
 struct TESQuestStartStopEvent {
   unsigned uiQuestFormID;
-  bool bStarted, bFailed;
+  bool bQuestStarted, bQuestFailed;
 };
 struct BGSEventProcessedEvent;
 
@@ -254,7 +254,7 @@ typedef BSTThreadScrapFunction<bool(
 struct GameVM {
   char vmState[0xb0];
   BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount>
-      spVM;
+      pImpl;
   void SendEventToObjectAndRelated(unsigned __int64, const BSFixedString &,
                                    const Arguments &, const Filter &,
                                    const Callback &) const;
@@ -264,8 +264,8 @@ extern GameVM *BSTSingletonSDMBase_pinstanceS_GameVM;
 extern const BSFixedString OnQuestShutdownEventC;
 extern TESForm *TESForm_GetFormByNumericID(unsigned);
 struct AliasVisitor {
-  IObjectHandlePolicy &policy;
-  GameVM &vm;
+  IObjectHandlePolicy &rhandlePolicy;
+  GameVM &rgameVM;
 };
 extern unsigned BGSGameScriptQuestCallbackMgr_lambda_718d91b1_operator_call(AliasVisitor *, BGSBaseAlias *);
 
@@ -276,12 +276,12 @@ BSEventNotifyControl GameScript::QuestCallbackMgr::ProcessEvent(
   TESForm *form = TESForm_GetFormByNumericID(aEvt.uiQuestFormID);
   if (form && form->cFormType == QUST_ID) {
     TESQuest *quest = static_cast<TESQuest *>(form);
-    if (!aEvt.bStarted) {
+    if (!aEvt.bQuestStarted) {
       GameVM *rgameVM = BSTSingletonSDMBase_pinstanceS_GameVM;
       BSTSmartPointer<BSScript::IVirtualMachine,
                       BSTSmartPointerIntrusiveRefCount>
           spVM;
-      spVM = rgameVM->spVM;
+      spVM = rgameVM->pImpl;
       BSScript::IVirtualMachine *vm = spVM.ptr;
       IObjectHandlePolicy *policy = vm->methods->GetObjectHandlePolicy(vm);
       unsigned __int64 handle =
@@ -309,7 +309,7 @@ BSEventNotifyControl GameScript::QuestCallbackMgr::ProcessEvent(
     if (kWaitingOnQuestStart.table.GetAt(aEvt.uiQuestFormID, waiting) &&
         waiting.ptr) {
       MemoryContext context;
-      waiting.ptr->ResumeAllScripts(quest, aEvt.bStarted, aEvt.bFailed);
+      waiting.ptr->ResumeAllScripts(quest, aEvt.bQuestStarted, aEvt.bQuestFailed);
       kWaitingOnQuestStart.BSTHashMapBase_Remove_WaitingOnQuestStartScripts(aEvt.uiQuestFormID);
     }
   }

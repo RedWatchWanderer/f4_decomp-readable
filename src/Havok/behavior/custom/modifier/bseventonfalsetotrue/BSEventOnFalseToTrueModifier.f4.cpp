@@ -62,8 +62,8 @@ struct hkRefPtr {
 };
 
 struct hkbEventProperty {
-    int32_t id;          // +0x00
-    hkRefPtr payload;    // +0x08
+    int32_t m_id;          // +0x00
+    hkRefPtr m_payload;    // +0x08
 };
 
 class hkbNode_ctor_ {
@@ -87,58 +87,58 @@ public:
     BSEventOnFalseToTrueModifier(const BSEventOnFalseToTrueModifier& o);
     virtual ~BSEventOnFalseToTrueModifier();
 
-    bool enableEvent1;               // +0x58
-    bool variableToTest1;            // +0x59
-    hkbEventProperty eventToSend1;   // +0x60
-    bool enableEvent2;               // +0x70
-    bool variableToTest2;            // +0x71
-    hkbEventProperty eventToSend2;   // +0x78
-    bool enableEvent3;               // +0x88
-    bool variableToTest3;            // +0x89
-    hkbEventProperty eventToSend3;   // +0x90
-    bool slot1ActivatedLastFrame;    // +0xa0
-    bool slot2ActivatedLastFrame;    // +0xa1
-    bool slot3ActivatedLastFrame;    // +0xa2
+    bool m_bEnableEvent1;               // +0x58
+    bool m_bVariableToTest1;            // +0x59
+    hkbEventProperty m_EventToSend1;   // +0x60
+    bool m_bEnableEvent2;               // +0x70
+    bool m_bVariableToTest2;            // +0x71
+    hkbEventProperty m_EventToSend2;   // +0x78
+    bool m_bEnableEvent3;               // +0x88
+    bool m_bVariableToTest3;            // +0x89
+    hkbEventProperty m_EventToSend3;   // +0x90
+    bool m_bSlot1ActivatedLastFrame;    // +0xa0
+    bool m_bSlot2ActivatedLastFrame;    // +0xa1
+    bool m_bSlot3ActivatedLastFrame;    // +0xa2
 };
 
 BSEventOnFalseToTrueModifier::BSEventOnFalseToTrueModifier(const BSEventOnFalseToTrueModifier& arToCopy)
     : hkbModifier(arToCopy)
 {
-    enableEvent1 = arToCopy.enableEvent1;
-    variableToTest1 = arToCopy.variableToTest1;
-    eventToSend1.id = arToCopy.eventToSend1.id;
-    eventToSend1.payload.pntr = 0;
+    m_bEnableEvent1 = arToCopy.m_bEnableEvent1;
+    m_bVariableToTest1 = arToCopy.m_bVariableToTest1;
+    m_EventToSend1.m_id = arToCopy.m_EventToSend1.m_id;
+    m_EventToSend1.m_payload.pntr = 0;
     {
-        hkReferencedObject* e = arToCopy.eventToSend1.payload.pntr;
+        hkReferencedObject* e = arToCopy.m_EventToSend1.m_payload.pntr;
         if (e)
             AddReference(e);
-        if (eventToSend1.payload.pntr)
-            RemoveReference(eventToSend1.payload.pntr);
-        eventToSend1.payload.pntr = e;
-    }    enableEvent2 = arToCopy.enableEvent2;
-    variableToTest2 = arToCopy.variableToTest2;
-    eventToSend2.id = arToCopy.eventToSend2.id;
-    eventToSend2.payload.pntr = 0;
+        if (m_EventToSend1.m_payload.pntr)
+            RemoveReference(m_EventToSend1.m_payload.pntr);
+        m_EventToSend1.m_payload.pntr = e;
+    }    m_bEnableEvent2 = arToCopy.m_bEnableEvent2;
+    m_bVariableToTest2 = arToCopy.m_bVariableToTest2;
+    m_EventToSend2.m_id = arToCopy.m_EventToSend2.m_id;
+    m_EventToSend2.m_payload.pntr = 0;
     {
-        hkReferencedObject* e = arToCopy.eventToSend2.payload.pntr;
+        hkReferencedObject* e = arToCopy.m_EventToSend2.m_payload.pntr;
         if (e)
             AddReference(e);
-        if (eventToSend2.payload.pntr)
-            RemoveReference(eventToSend2.payload.pntr);
-        eventToSend2.payload.pntr = e;
-    }    enableEvent3 = arToCopy.enableEvent3;
-    variableToTest3 = arToCopy.variableToTest3;
-    eventToSend3.id = arToCopy.eventToSend3.id;
-    eventToSend3.payload.pntr = 0;
+        if (m_EventToSend2.m_payload.pntr)
+            RemoveReference(m_EventToSend2.m_payload.pntr);
+        m_EventToSend2.m_payload.pntr = e;
+    }    m_bEnableEvent3 = arToCopy.m_bEnableEvent3;
+    m_bVariableToTest3 = arToCopy.m_bVariableToTest3;
+    m_EventToSend3.m_id = arToCopy.m_EventToSend3.m_id;
+    m_EventToSend3.m_payload.pntr = 0;
     {
-        hkReferencedObject* e = arToCopy.eventToSend3.payload.pntr;
+        hkReferencedObject* e = arToCopy.m_EventToSend3.m_payload.pntr;
         if (e)
             AddReference(e);
-        if (eventToSend3.payload.pntr)
-            RemoveReference(eventToSend3.payload.pntr);
-        eventToSend3.payload.pntr = e;
+        if (m_EventToSend3.m_payload.pntr)
+            RemoveReference(m_EventToSend3.m_payload.pntr);
+        m_EventToSend3.m_payload.pntr = e;
     }    flags.Or(2);
-    slot1ActivatedLastFrame = false;
-    slot2ActivatedLastFrame = false;
-    slot3ActivatedLastFrame = false;
+    m_bSlot1ActivatedLastFrame = false;
+    m_bSlot2ActivatedLastFrame = false;
+    m_bSlot3ActivatedLastFrame = false;
 }

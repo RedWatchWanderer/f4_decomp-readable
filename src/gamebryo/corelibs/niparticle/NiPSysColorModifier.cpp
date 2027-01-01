@@ -107,13 +107,13 @@ class NiColorData {
 public:
     virtual void Slot0();
     virtual void DeleteThis();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
     uint32_t field0c;
-    uint32_t keyCount;
+    uint32_t m_uiNumKeys;
     uint32_t field14;
-    uint8_t* keys;
+    uint8_t* m_pkKeys;
     uint32_t m_eType;
-    uint8_t keyStride;
+    uint8_t m_ucKeySize;
 };
 
 class NiPSysModifier_ctor_BSFixedString_ {
@@ -127,32 +127,32 @@ public:
     void* field28;
 };
 
-class ColorDataPtr {
+class NiPointer_NiColorData {
 public:
-    ColorDataPtr() : p(0) {}
-    ColorDataPtr& operator=(NiColorData* data) {
-        NiColorData* old = p;
+    NiPointer_NiColorData() : m_pObject(0) {}
+    NiPointer_NiColorData& operator=(NiColorData* data) {
+        NiColorData* old = m_pObject;
         if (old != data) {
             if (data)
-                _InterlockedIncrement((long*)&data->refCount);
-            p = data;
+                _InterlockedIncrement((long*)&data->m_uiRefCount);
+            m_pObject = data;
             if (old) {
-                uint32_t remaining = _InterlockedDecrement((long*)&old->refCount);
+                uint32_t remaining = _InterlockedDecrement((long*)&old->m_uiRefCount);
                 if (remaining == 0)
                     old->DeleteThis();
             }
         }
         return *this;
     }
-    NiColorData* p;
+    NiColorData* m_pObject;
 };
 
 class NiPSysColorModifier : public NiPSysModifier_ctor_BSFixedString_ {
 public:
     virtual void Slot0();
-    ColorDataPtr colorData;
-    uint32_t firstKey;
-    uint32_t lastKey;
+    NiPointer_NiColorData m_spColorData;
+    uint32_t m_fLoKeyTime;
+    uint32_t m_fHiKeyTime;
 public:
     void CopyMembers(NiPSysColorModifier* clone);
 };
@@ -162,17 +162,17 @@ void NiPSysModifier_CopyMembers(NiPSysColorModifier* self, NiPSysColorModifier* 
 void NiPSysColorModifier::CopyMembers(NiPSysColorModifier* pkDest)
 {
     NiPSysModifier_CopyMembers(this, pkDest);
-    pkDest->colorData = colorData.p;
-    pkDest->firstKey = 0;
-    pkDest->lastKey = 0;
-    NiColorData* c = pkDest->colorData.p;
+    pkDest->m_spColorData = m_spColorData.m_pObject;
+    pkDest->m_fLoKeyTime = 0;
+    pkDest->m_fHiKeyTime = 0;
+    NiColorData* c = pkDest->m_spColorData.m_pObject;
     if (c) {
-        uint32_t count = c->keyCount;
-        uint8_t stride = c->keyStride;
-        uint8_t* keys = c->keys;
+        uint32_t count = c->m_uiNumKeys;
+        uint8_t stride = c->m_ucKeySize;
+        uint8_t* keys = c->m_pkKeys;
         if (count) {
-            pkDest->firstKey = *(uint32_t*)keys;
-            pkDest->lastKey = *(uint32_t*)(keys + (count - 1) * stride);
+            pkDest->m_fLoKeyTime = *(uint32_t*)keys;
+            pkDest->m_fHiKeyTime = *(uint32_t*)(keys + (count - 1) * stride);
         }
     }
 }
@@ -198,25 +198,25 @@ void NiPSysColorModifier_LoadBinary(NiPSysColorModifier* self, NiStream* kStream
 struct RefObject_141c6dab0 {
     virtual void unk00();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
     uint32_t unk0c;
-    uint32_t count;
+    uint32_t m_uiNumKeys;
     uint32_t unk14;
-    uint8_t* data;
-    uint32_t unk20;
-    uint8_t stride;
+    uint8_t* m_pkKeys;
+    uint32_t m_eType;
+    uint8_t m_ucKeySize;
 };
 
 struct Owner_141c6dab0 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_kName;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_pkTarget;
     uint64_t unk28;
-    RefObject_141c6dab0* object;
-    uint32_t first;
-    uint32_t last;
+    RefObject_141c6dab0* m_spColorData;
+    uint32_t m_fLoKeyTime;
+    uint32_t m_fHiKeyTime;
 };
 
 void NiPSysModifier_LinkObject(Owner_141c6dab0* owner);
@@ -227,29 +227,29 @@ void NiPSysColorModifier_LinkObject(Owner_141c6dab0* owner, void* kStream)
     NiPSysModifier_LinkObject(owner);
 
     RefObject_141c6dab0* incoming = NiStream_GetObjectFromLinkID(kStream);
-    RefObject_141c6dab0* current = owner->object;
+    RefObject_141c6dab0* current = owner->m_spColorData;
     if (current != incoming) {
         if (incoming != 0)
-            _InterlockedIncrement(&incoming->refCount);
-        owner->object = incoming;
+            _InterlockedIncrement(&incoming->m_uiRefCount);
+        owner->m_spColorData = incoming;
         if (current != 0) {
-            long count0 = _InterlockedDecrement(&current->refCount);
+            long count0 = _InterlockedDecrement(&current->m_uiRefCount);
             if (count0 == 0)
                 current->DeleteThis();
         }
     }
 
-    owner->first = 0;
-    owner->last = 0;
+    owner->m_fLoKeyTime = 0;
+    owner->m_fHiKeyTime = 0;
 
-    RefObject_141c6dab0* obj = owner->object;
+    RefObject_141c6dab0* obj = owner->m_spColorData;
     if (obj != 0) {
-        uint32_t count = obj->count;
-        uint8_t stride = obj->stride;
-        uint8_t* data = obj->data;
+        uint32_t count = obj->m_uiNumKeys;
+        uint8_t stride = obj->m_ucKeySize;
+        uint8_t* data = obj->m_pkKeys;
         if (count != 0) {
-            owner->first = *(uint32_t*)data;
-            owner->last = *(uint32_t*)(data + (count - 1) * stride);
+            owner->m_fLoKeyTime = *(uint32_t*)data;
+            owner->m_fHiKeyTime = *(uint32_t*)(data + (count - 1) * stride);
         }
     }
 }
@@ -298,7 +298,7 @@ public:
 struct NiPSysColorModifier
 {
     uint8_t baseData[0x30];
-    NiObject* colorData;  // 0x30
+    NiObject* m_spColorData;  // 0x30
 
     bool NiPSysColorModifier_RegisterStreamables(NiStream& stream);
 };
@@ -310,8 +310,8 @@ bool NiPSysColorModifier::NiPSysColorModifier_RegisterStreamables(NiStream& kStr
 {
     if (!NiPSysModifier_RegisterStreamables(this, kStream))
         return false;
-    if (colorData)
-        colorData->RegisterStreamables(kStream);
+    if (m_spColorData)
+        m_spColorData->RegisterStreamables(kStream);
     return true;
 }
 }   // namespace ns_NiPSysColorModifier_RegisterStreamables
@@ -352,7 +352,7 @@ public:
     virtual void SaveLinkID(const NiObject* object);
 
     unsigned char unknown008[0x398];
-    NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkOstr;        // src: CommonLibF4 NiStream.h
 };
 
 // src: RTTI (NiPSysModifier)
@@ -370,13 +370,13 @@ public:
     void NiPSysColorModifier_SaveBinary(NiStream& stream);
 
     unsigned char unknown010[0x20];
-    NiColorData* data;
+    NiColorData* m_spColorData;
 };
 
 void NiPSysColorModifier::NiPSysColorModifier_SaveBinary(NiStream& kStream)
 {
     NiPSysModifier::NiPSysModifier_SaveBinary(kStream);
-    kStream.SaveLinkID(data);
+    kStream.SaveLinkID(m_spColorData);
 }
 }   // namespace ns_NiPSysColorModifier_SaveBinary
 
@@ -417,13 +417,13 @@ class NiColorData {
 public:
     virtual void Slot0();
     virtual void DeleteThis();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
     uint32_t field0c;
-    uint32_t keyCount;
+    uint32_t m_uiNumKeys;
     uint32_t field14;
-    uint8_t* keys;
+    uint8_t* m_pkKeys;
     uint32_t m_eType;
-    uint8_t keyStride;
+    uint8_t m_ucKeySize;
 };
 
 class NiPSysModifier_ctor_BSFixedString_ {
@@ -437,50 +437,50 @@ public:
     void* field28;
 };
 
-class ColorDataPtr {
+class NiPointer_NiColorData {
 public:
-    ColorDataPtr() : p(0) {}
-    ColorDataPtr& operator=(NiColorData* data) {
-        NiColorData* old = p;
+    NiPointer_NiColorData() : m_pObject(0) {}
+    NiPointer_NiColorData& operator=(NiColorData* data) {
+        NiColorData* old = m_pObject;
         if (old != data) {
             if (data)
-                _InterlockedIncrement((long*)&data->refCount);
-            p = data;
+                _InterlockedIncrement((long*)&data->m_uiRefCount);
+            m_pObject = data;
             if (old) {
-                if (_InterlockedDecrement((long*)&old->refCount) == 0)
+                if (_InterlockedDecrement((long*)&old->m_uiRefCount) == 0)
                     old->DeleteThis();
             }
         }
         return *this;
     }
-    NiColorData* p;
+    NiColorData* m_pObject;
 };
 
 class NiPSysColorModifier : public NiPSysModifier_ctor_BSFixedString_ {
 public:
     NiPSysColorModifier(const char* name, NiColorData* data) throw();
     virtual void Slot0();
-    ColorDataPtr colorData;
-    uint32_t firstKey;
-    uint32_t lastKey;
+    NiPointer_NiColorData m_spColorData;
+    uint32_t m_fLoKeyTime;
+    uint32_t m_fHiKeyTime;
 };
 
 NiPSysColorModifier::NiPSysColorModifier(const char* pcName, NiColorData* pkColorData) throw()
     : NiPSysModifier_ctor_BSFixedString_(BSFixedString(pcName), 0xbb8)
 {
-    firstKey = 0;
-    lastKey = 0;
-    colorData = pkColorData;
-    firstKey = 0;
-    lastKey = 0;
-    NiColorData* c = colorData.p;
+    m_fLoKeyTime = 0;
+    m_fHiKeyTime = 0;
+    m_spColorData = pkColorData;
+    m_fLoKeyTime = 0;
+    m_fHiKeyTime = 0;
+    NiColorData* c = m_spColorData.m_pObject;
     if (c) {
-        uint32_t count = c->keyCount;
-        uint8_t stride = c->keyStride;
-        uint8_t* keys = c->keys;
+        uint32_t count = c->m_uiNumKeys;
+        uint8_t stride = c->m_ucKeySize;
+        uint8_t* keys = c->m_pkKeys;
         if (count) {
-            firstKey = *(uint32_t*)keys;
-            lastKey = *(uint32_t*)(keys + (count - 1) * stride);
+            m_fLoKeyTime = *(uint32_t*)keys;
+            m_fHiKeyTime = *(uint32_t*)(keys + (count - 1) * stride);
         }
     }
 }
@@ -739,13 +739,13 @@ struct NiPSysColorModifier_SetColorData_RefObj
 {
 	virtual void VFunc00();
 	virtual void DeleteThis();
-	volatile long refCount;	// 0x08
+	volatile long m_uiRefCount;	// 0x08
 	uint32_t unk0C;			// 0x0C
-	uint32_t count;			// 0x10
+	uint32_t m_uiNumKeys;			// 0x10
 	uint32_t unk14;			// 0x14
-	uint8_t *data;			// 0x18
-	uint32_t unk20;			// 0x20
-	uint8_t elementSize;	// 0x24
+	uint8_t *m_pkKeys;			// 0x18
+	uint32_t m_eType;			// 0x20
+	uint8_t m_ucKeySize;	// 0x24
 	uint8_t unk25;			// 0x25
 	uint8_t unk26;			// 0x26
 	uint8_t unk27;			// 0x27
@@ -755,42 +755,42 @@ struct NiPSysColorModifier_SetColorData_Object
 {
 	uint64_t unk00;
 	uint64_t unk08;
-	uint64_t unk10;
+	uint64_t m_kName;
 	uint64_t unk18;
-	uint64_t unk20;
+	uint64_t m_pkTarget;
 	uint64_t unk28;
-	NiPSysColorModifier_SetColorData_RefObj *refObj;	// 0x30
-	uint32_t firstValue;			// 0x38
-	uint32_t lastValue;				// 0x3C
+	NiPSysColorModifier_SetColorData_RefObj *m_spColorData;	// 0x30
+	uint32_t m_fLoKeyTime;			// 0x38
+	uint32_t m_fHiKeyTime;				// 0x3C
 };
 
 void NiPSysColorModifier_SetColorData(NiPSysColorModifier_SetColorData_Object *self, NiPSysColorModifier_SetColorData_RefObj *pkColorData)
 {
-	NiPSysColorModifier_SetColorData_RefObj *oldRef = self->refObj;
+	NiPSysColorModifier_SetColorData_RefObj *oldRef = self->m_spColorData;
 	if (oldRef != pkColorData) {
 		if (pkColorData) {
-			_InterlockedIncrement(&pkColorData->refCount);
+			_InterlockedIncrement(&pkColorData->m_uiRefCount);
 		}
-		self->refObj = pkColorData;
+		self->m_spColorData = pkColorData;
 		if (oldRef) {
-			if (_InterlockedDecrement(&oldRef->refCount) == 0) {
+			if (_InterlockedDecrement(&oldRef->m_uiRefCount) == 0) {
 				oldRef->DeleteThis();
 			}
 		}
 	}
 
-	self->firstValue = 0;
-	self->lastValue = 0;
+	self->m_fLoKeyTime = 0;
+	self->m_fHiKeyTime = 0;
 
-	NiPSysColorModifier_SetColorData_RefObj *cur = self->refObj;
+	NiPSysColorModifier_SetColorData_RefObj *cur = self->m_spColorData;
 	if (cur) {
-		uint32_t count = cur->count;
-		uint8_t stride = cur->elementSize;
-		uint8_t *data = cur->data;
+		uint32_t count = cur->m_uiNumKeys;
+		uint8_t stride = cur->m_ucKeySize;
+		uint8_t *data = cur->m_pkKeys;
 		if (count) {
-			self->firstValue = *(uint32_t *)data;
+			self->m_fLoKeyTime = *(uint32_t *)data;
 			uint32_t lastIndex = count - 1;
-			self->lastValue = *(uint32_t *)(data + lastIndex * stride);
+			self->m_fHiKeyTime = *(uint32_t *)(data + lastIndex * stride);
 		}
 	}
 }

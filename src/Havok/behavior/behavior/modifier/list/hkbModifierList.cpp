@@ -45,7 +45,7 @@ struct hkReferencedObject
     uint16_t m_memSize;
 };
 
-struct ModifierArray
+struct hkArray_hkbModifier_ptr
 {
     hkReferencedObject** m_data;
     int m_size;
@@ -56,7 +56,7 @@ struct hkbModifierList
 {
     virtual ~hkbModifierList();
     uint8_t pad08[0x50];
-    ModifierArray m_modifiers;
+    hkArray_hkbModifier_ptr m_modifiers;
 };
 
 // src: PC_PDB_2019 0x141ef0470
@@ -154,7 +154,7 @@ void hkbModifierList::getChildren(int flags, ChildrenInfo &childrenInfo) {
 // @f4 0x141ef06b0  Havok/behavior/behavior/modifier/list/hkbModifierList.cpp:90
 struct ModifierList {
     uint8_t unk00[0x58];
-    void** modifiers;
+    void** m_modifiers_m_data;
     int count;
 };
 
@@ -165,7 +165,7 @@ bool hkbModifierList_isValid(ModifierList* list, void* unused, void* log)
     int64_t count = list->count;
     int64_t i = 0;
     if (count > 0) {
-        void** modifier = list->modifiers;
+        void** modifier = list->m_modifiers_m_data;
         do {
             if (*modifier == 0) {
                 hkStringPtr_operator_assign_char(log, "There is a null modifier in a modifier list.");
@@ -326,7 +326,7 @@ struct hkbBehaviorGraph
     uint8_t m_isActive;
     uint8_t m_isLinked;
     uint16_t unk1ac;
-    uint8_t flag1ae;
+    uint8_t m_checkNodeValidity;
 };
 
 struct hkbCharacter
@@ -352,7 +352,7 @@ struct hkbCharacter
 
 struct hkbContext
 {
-    hkbCharacter* inner;
+    hkbCharacter* m_character;
     hkbBehaviorGraph* m_rootBehavior;
 };
 
@@ -427,7 +427,7 @@ void hkbModifierList_modifySyncInfo(hkbModifierList* self, hkbContext* arg2, voi
 
         hkbBehaviorGraph* context = arg2->m_rootBehavior;
         if (!context)
-            context = arg2->inner->m_behaviorGraph;
+            context = arg2->m_character->m_behaviorGraph;
         hkbModifier* object = hkbBehaviorGraph_getNodeClone(context, *slot);
 
         if (object->m_enable == 0)
@@ -436,8 +436,8 @@ void hkbModifierList_modifySyncInfo(hkbModifierList* self, hkbContext* arg2, voi
         Local local;
         hkStringPtr_ctor((void*)&local);
 
-        hkbBehaviorGraph* checkContext = arg2->m_rootBehavior ? arg2->m_rootBehavior : arg2->inner->m_behaviorGraph;
-        if (checkContext->flag1ae == 0 || object->isValid(arg2->inner, &local))
+        hkbBehaviorGraph* checkContext = arg2->m_rootBehavior ? arg2->m_rootBehavior : arg2->m_character->m_behaviorGraph;
+        if (checkContext->m_checkNodeValidity == 0 || object->isValid(arg2->m_character, &local))
             object->modifySyncInfo(arg2, syncInfo);
 
         hkStringPtr_dtor((void*)&local);
@@ -763,14 +763,14 @@ namespace ns_hkArray_hkbModifier_hkContainerHeapAllocator_clearAndDeallocate {
 extern char hkContainerHeapAllocator_s_alloc[];
 
 
-class ModifierArray {
+class hkArray_hkbModifier_ptr {
 public:
     void** m_data;
     int m_size;
     int m_capacityAndFlags;
 };
 
-void hkArray_hkbModifier_hkContainerHeapAllocator_clearAndDeallocate(ModifierArray* self) {
+void hkArray_hkbModifier_hkContainerHeapAllocator_clearAndDeallocate(hkArray_hkbModifier_ptr* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         HeapAllocator* allocator = reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc);

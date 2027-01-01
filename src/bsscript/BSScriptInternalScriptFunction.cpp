@@ -14,7 +14,7 @@ class BSFixedString {
 public:
     BSFixedString(const char* text);
     BSFixedString(const BSFixedString& other);
-    void* data;
+    void* pData;
 };
 
 struct CachedString_BSFixedString_ctor {
@@ -86,7 +86,7 @@ class BSFixedString
 public:
 	~BSFixedString();
 
-	void* data;
+	void* pData;
 };
 
 struct VDescTable
@@ -103,16 +103,16 @@ struct ScriptFunction
 {
 	void** pVtable;
 	char pad08[0x8];
-	BSFixedString k10;
-	BSFixedString k18;
-	BSFixedString k20;
+	BSFixedString sName;
+	BSFixedString sObjName;
+	BSFixedString sStateName;
 	char pad28[0x8];
 	VDescTable k30;
 	PackedInstructionStream k48;
-	BSFixedString k60;
-	BSFixedString k68;
+	BSFixedString sDocString;
+	BSFixedString sSourceFilename;
 	char pad70[0x8];
-	unsigned __int64 u78;
+	unsigned __int64 pLineNumbersA;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -125,20 +125,20 @@ void BSScript_Internal_VDescTable_dtor(void*);
 
 void BSScript_Internal_ScriptFunction_dtor(ScriptFunction* apThis)
 {
-	unsigned __int64 u782 = apThis->u78;
+	unsigned __int64 u782 = apThis->pLineNumbersA;
 	apThis->pVtable = BSScript_Internal_ScriptFunction_vftable;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u782, false);
-	apThis->k68.~BSFixedString();
-	apThis->k60.~BSFixedString();
+	apThis->sSourceFilename.~BSFixedString();
+	apThis->sDocString.~BSFixedString();
 	BSScript_ByteCode_PackedInstructionStream_dtor(&apThis->k48);
 	BSScript_Internal_VDescTable_dtor(&apThis->k30);
-	apThis->k20.~BSFixedString();
-	apThis->k18.~BSFixedString();
-	apThis->k10.~BSFixedString();
+	apThis->sStateName.~BSFixedString();
+	apThis->sObjName.~BSFixedString();
+	apThis->sName.~BSFixedString();
 	apThis->pVtable = BSScript_IFunction_vftable;
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_dtor
@@ -148,11 +148,11 @@ namespace ns_BSScript_Internal_ScriptFunction_GetName {
 struct ScriptFunction {
     uint64_t unk00;
     uint64_t unk08;
-    uint8_t unk10;
+    void* sName;
 };
 
 void* BSScript_Internal_ScriptFunction_GetName(ScriptFunction* self) {
-    return &self->unk10;
+    return &self->sName;
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetName
 
@@ -161,12 +161,12 @@ namespace ns_BSScript_Internal_ScriptFunction_GetObjectTypeName {
 struct ScriptFunction {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
+    uint64_t sName;
+    void* sObjName;
 };
 
 void* BSScript_Internal_ScriptFunction_GetObjectTypeName(ScriptFunction* self) {
-    return &self->unk18;
+    return &self->sObjName;
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetObjectTypeName
 
@@ -177,11 +177,11 @@ struct ScriptFunction {
     uint64_t unk08;
     uint64_t sName;
     uint64_t sObjName;
-    uint8_t unk20;
+    void* sStateName;
 };
 
 void* BSScript_Internal_ScriptFunction_GetStateName(ScriptFunction* self) {
-    return &self->unk20;
+    return &self->sStateName;
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetStateName
 
@@ -200,13 +200,13 @@ struct ScriptFunction
     TypeInfo BSScript_Internal_ScriptFunction_GetReturnType() const;
 
     uint8_t unk00[0x28];
-    TypeInfo value; // 0x28
+    TypeInfo kRetType; // 0x28
 };
 
 // Returns a copy of the value.
 TypeInfo ScriptFunction::BSScript_Internal_ScriptFunction_GetReturnType() const
 {
-    return value;
+    return kRetType;
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetReturnType
 
@@ -215,17 +215,17 @@ namespace ns_BSScript_Internal_ScriptFunction_GetParamCount {
 struct ScriptFunction {
     long long unk00;
     long long unk08;
-    long long unk10;
-    long long unk18;
-    long long unk20;
-    long long unk28;
-    long long unk30;
-    unsigned short unk38;
+    long long sName;
+    long long sObjName;
+    long long sStateName;
+    long long kRetType;
+    long long kDescTable_pEntries;
+    unsigned short kDescTable_usParamCount;
 };
 
 unsigned short BSScript_Internal_ScriptFunction_GetParamCount(ScriptFunction* self)
 {
-    return self->unk38;
+    return self->kDescTable_usParamCount;
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetParamCount
 
@@ -258,14 +258,14 @@ public:
     virtual void Unk04();
     virtual int32_t GetParamCount();  // slot 5
     char pad08[0x30];
-    uint16_t first;  // 38
-    uint16_t last;   // 3A
+    uint16_t kDescTable_usParamCount;  // 38
+    uint16_t kDescTable_usTotalEntries;   // 3A
 };
 
 // Slot 5 plus the span last - first.
 int32_t BSScript_Internal_ScriptFunction_GetStackFrameSize(ScriptFunction* object)
 {
-    int32_t span = object->last - object->first;
+    int32_t span = object->kDescTable_usTotalEntries - object->kDescTable_usParamCount;
     return object->GetParamCount() + span;
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetStackFrameSize
@@ -298,13 +298,13 @@ struct ScriptFunction {
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
-    uint16_t unk58;
-    uint8_t unk5A;
+    uint64_t kInstructions_pkInstructions;
+    uint16_t uiFunctionType;
+    uint8_t bStatic;
 };
 
 unsigned int BSScript_Internal_ScriptFunction_GetIsStatic(ScriptFunction* self) {
-    return self->unk5A;
+    return self->bStatic;
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetIsStatic
 
@@ -315,13 +315,13 @@ struct ScriptFunction
     bool BSScript_Internal_ScriptFunction_GetIsEmpty() const;
 
     uint8_t unk00[0x48];
-    uint32_t value; // 0x48
+    uint32_t kInstructions_uiNumInstructionBits; // 0x48
 };
 
 // Compares the field with zero.
 bool ScriptFunction::BSScript_Internal_ScriptFunction_GetIsEmpty() const
 {
-    return value == 0;
+    return kInstructions_uiNumInstructionBits == 0;
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetIsEmpty
 
@@ -329,21 +329,21 @@ bool ScriptFunction::BSScript_Internal_ScriptFunction_GetIsEmpty() const
 struct C {
     long long unk00;
     long long unk08;
-    long long unk10;
-    long long unk18;
-    long long unk20;
-    long long unk28;
-    long long unk30;
+    long long sName;
+    long long sObjName;
+    long long sStateName;
+    long long kRetType;
+    long long kDescTable_pEntries;
     long long unk38;
     long long unk40;
     long long unk48;
-    long long unk50;
-    unsigned short unk58;
+    long long kInstructions_pkInstructions;
+    unsigned short uiFunctionType;
 };
 
 unsigned short BSScript_Internal_ScriptFunction_GetFunctionType(C* self)
 {
-    return self->unk58;
+    return self->uiFunctionType;
 }
 
 // @f4 0x1427acb80  bsscript/BSScriptInternalScriptFunction.cpp:129
@@ -351,17 +351,17 @@ namespace ns_BSScript_Internal_ScriptFunction_GetUserFlags {
 struct ScriptFunction {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
-    int unk40;
+    int uiUserFlags;
 };
 
 int BSScript_Internal_ScriptFunction_GetUserFlags(ScriptFunction* self) {
-    return self->unk40;
+    return self->uiUserFlags;
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetUserFlags
 
@@ -380,11 +380,11 @@ struct ScriptFunction {
     uint64_t unk48;
     uint64_t kInstructions_pkInstructions;
     uint64_t unk58;
-    uint8_t unk60;
+    void* sDocString;
 };
 
 void* BSScript_Internal_ScriptFunction_GetDocString(ScriptFunction* self) {
-    return &self->unk60;
+    return &self->sDocString;
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetDocString
 
@@ -414,9 +414,9 @@ struct TypeInfo {
 
 class Variable {
 public:
-	TypeInfo varType;
-	unsigned long long value;
-	explicit Variable(const TypeInfo& t) : varType(t), value(0) {}
+	TypeInfo VarType;
+	unsigned long long uiValue;
+	explicit Variable(const TypeInfo& t) : VarType(t), uiValue(0) {}
 
 private:
 	friend class Internal::ScriptFunction;
@@ -436,8 +436,8 @@ public:
 
 namespace Internal {
 struct VDescEntry {
-	BSFixedString name;
-	TypeInfo type;
+	BSFixedString First;
+	TypeInfo Second;
 };
 
 extern VDescEntry BSScript_Internal_VDescTable_QEmpty_instance;
@@ -446,14 +446,14 @@ extern void atexit_BSScript_Internal_VDescTable_QEmpty_instance();
 
 class VDescTable {
 public:
-	VDescEntry* entries;
-	unsigned short paramCount;
-	unsigned short totalCount;
+	VDescEntry* pEntries;
+	unsigned short usParamCount;
+	unsigned short usTotalEntries;
 
 	const VDescEntry& Get(unsigned int i) const
 	{
-		if (i < totalCount)
-			return entries[i];
+		if (i < usTotalEntries)
+			return pEntries[i];
 		if (!(BSScript_Internal_VDescTable_QEmpty_local_static_guard & 1)) {
 			BSScript_Internal_VDescTable_QEmpty_local_static_guard |= 1;
 			new (&BSScript_Internal_VDescTable_QEmpty_instance) VDescEntry();
@@ -484,16 +484,16 @@ public:
 void ScriptFunction::InsertLocals(StackFrame& arFrame) const
 {
 	unsigned int uipage = arFrame.rkParent->GetPageForFrame(&arFrame);
-	for (unsigned int uicurLocal = kDescTable.paramCount; uicurLocal < kDescTable.totalCount; ++uicurLocal) {
+	for (unsigned int uicurLocal = kDescTable.usParamCount; uicurLocal < kDescTable.usTotalEntries; ++uicurLocal) {
 		const VDescEntry& entry = kDescTable.Get(uicurLocal);
-		Variable local(entry.type);
+		Variable local(entry.Second);
 		Variable& slot = arFrame.rkParent->GetStackFrameVariable(&arFrame, uicurLocal, uipage);
-		TypeInfo t = local.varType;
-		local.varType = slot.varType;
-		slot.varType = t;
-		unsigned long long v = local.value;
-		local.value = slot.value;
-		slot.value = v;
+		TypeInfo t = local.VarType;
+		local.VarType = slot.VarType;
+		slot.VarType = t;
+		unsigned long long v = local.uiValue;
+		local.uiValue = slot.uiValue;
+		slot.uiValue = v;
 		local.Cleanup();
 	}
 }
@@ -530,23 +530,23 @@ namespace ns_BSScript_Internal_ScriptFunction_GetSourceFilename {
 struct ScriptFunction {
     void* unk00;    // +0x00
     void* unk08;    // +0x08
-    void* unk10;    // +0x10
-    void* unk18;    // +0x18
-    void* unk20;    // +0x20
-    void* unk28;    // +0x28
-    void* unk30;    // +0x30
+    void* sName;    // +0x10
+    void* sObjName;    // +0x18
+    void* sStateName;    // +0x20
+    void* kRetType;    // +0x28
+    void* kDescTable_pEntries;    // +0x30
     void* unk38;    // +0x38
     void* unk40;    // +0x40
     void* unk48;    // +0x48
-    void* unk50;    // +0x50
+    void* kInstructions_pkInstructions;    // +0x50
     void* unk58;    // +0x58
-    void* unk60;    // +0x60
-    uint8_t mem68;  // +0x68
+    void* sDocString;    // +0x60
+    void* sSourceFilename;  // +0x68
 };
 
 void* BSScript_Internal_ScriptFunction_GetSourceFilename(ScriptFunction* self)
 {
-    return &self->mem68;
+    return &self->sSourceFilename;
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetSourceFilename
 
@@ -561,9 +561,9 @@ namespace BSScript
         public:
             int GetInstructionNumberForOffset(uint32_t auiOffset) const;
 
-            uint32_t uiSize;            // 0x00
+            uint32_t uiNumInstructionBits;            // 0x00
             uint32_t pad04;
-            void* pData;                // 0x08
+            void* pkInstructions;                // 0x08
         };
     }
 

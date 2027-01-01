@@ -97,10 +97,10 @@ namespace ns_BGSBodyPart_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -110,10 +110,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BGSBodyPart_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -240,7 +240,7 @@ struct PART_DATA {
     uint32_t fOnCrippleGenericDebrisScale;
     uint32_t attributes[6];
     uint64_t relatedForms[2];
-    uint64_t additionalForm, primaryForm, secondaryForm;
+    uint64_t pOnCrippleImpactDataSet, pActorValue, pArtObject;
     uint32_t fExplosionSpecialDebrisScale;
     unsigned char flags[13];
 
@@ -303,11 +303,11 @@ void PART_DATA::PART_DATA_LoadFrom(ScrapStreamer* reader) {
     typeForms[1] = uidismemberExplosion;
     relatedForms[0] = uidismemberImpactDataSet;
     relatedForms[1] = uiexplosionImpactDataSet;
-    primaryForm = uiactorValue;
-    secondaryForm = uiartObject;
+    pActorValue = uiactorValue;
+    pArtObject = uiartObject;
     extraForms[0] = extraID;
     extraForms[1] = uionCrippleExplosion;
-    additionalForm = uionCrippleImpactDataSet;
+    pOnCrippleImpactDataSet = uionCrippleImpactDataSet;
 }
 }   // namespace ns_PART_DATA_LoadFrom
 
@@ -327,37 +327,37 @@ struct Sub {
     virtual void GetFormComponentType();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
-    uint64_t data08;
-    uint64_t data10;
-    uint64_t data18;
+    uint64_t ExplosionSpecialDebris_cModel;
+    uint64_t ExplosionSpecialDebris_pTexturesA;
+    uint64_t ExplosionSpecialDebris_pMaterialsA;
     uint64_t pAddonsA;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t Data_pExplosionGenericDebris;
+    uint64_t Data_pExplosion;
     uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t Data_pDismemberGenericDebris;
+    uint64_t Data_pDismemberExplosion;
     uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
+    uint64_t Data_pOnCrippleGenericDebris;
+    uint64_t Data_pOnCrippleExplosion;
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    uint64_t unkb8;
+    uint64_t Data_pDismemberImpactDataSet;
+    uint64_t Data_pExplosionImpactDataSet;
+    uint64_t Data_pOnCrippleImpactDataSet;
+    uint64_t Data_pActorValue;
+    uint64_t Data_pArtObject;
     uint64_t unkc0;
     uint64_t unkc8;
     uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
+    uint64_t pDismemberBlood;
+    uint64_t pBloodImpactMaterial;
+    uint64_t pOnCrippleBloodImpactMaterial;
+    uint64_t pMeatCapTextureSet;
+    uint64_t pMeatCollarTextureSet;
 };
 
 struct BGSBodyPart {
@@ -377,8 +377,8 @@ struct BGSBodyPart {
 void BGSBodyPart_dtor(BGSBodyPart* self)
 {
     self->ExplosionSpecialDebris.ClearDataComponent();
-    self->ExplosionSpecialDebris.unkf0 = 0;
-    self->ExplosionSpecialDebris.unkf8 = 0;
+    self->ExplosionSpecialDebris.pMeatCapTextureSet = 0;
+    self->ExplosionSpecialDebris.pMeatCollarTextureSet = 0;
     TESModel_dtor(&self->ExplosionSpecialDebris);
     self->GoreObjectName.~BSFixedString();
     BSFixedStringCS_dtor(&self->PartName);
@@ -474,9 +474,9 @@ class ActorValueInfo : public TESForm {};
 struct PluginFile;
 struct FormSource {
     void* formTable;
-    void* files;
-    uint32_t flags;
-    bool IsDeleted() const { return ((flags >> 3) & 1) != 0; }
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    bool IsDeleted() const { return ((iFormFlags >> 3) & 1) != 0; }
 };
 
 PluginFile* TESForm_GetFile(FormSource* source, int32_t index);
@@ -509,10 +509,10 @@ struct BodyPart {
     DestructionEffect effects[3];
     unsigned char damageSettings[0x18];
     FormReference<BGSImpactDataSet> impactSets[3];
-    FormReference<ActorValueInfo> healthValue;
-    FormReference<BGSArtObject> hitArt;
+    FormReference<ActorValueInfo> Data_pActorValue;
+    FormReference<BGSArtObject> Data_pArtObject;
     unsigned char artSettings[0x18];
-    FormReference<BGSArtObject> replacementArt;
+    FormReference<BGSArtObject> pDismemberBlood;
     FormReference<BGSMaterialType> materials[2];
     FormReference<BGSTextureSet> textures[2];
 };
@@ -533,11 +533,11 @@ void BGSBodyPart_InitItem(BodyPart* part, FormSource* apParentForm)
     part->impactSets[1].Resolve(apParentForm, uitempInt);
     part->materials[0].Resolve(apParentForm, uitempInt);
     part->materials[1].Resolve(apParentForm, uitempInt);
-    part->replacementArt.Resolve(apParentForm, uitempInt);
+    part->pDismemberBlood.Resolve(apParentForm, uitempInt);
     part->textures[0].Resolve(apParentForm, uitempInt);
     part->textures[1].Resolve(apParentForm, uitempInt);
-    part->healthValue.Resolve(apParentForm, uitempInt);
-    part->hitArt.Resolve(apParentForm, uitempInt);
+    part->Data_pActorValue.Resolve(apParentForm, uitempInt);
+    part->Data_pArtObject.Resolve(apParentForm, uitempInt);
 }
 }   // namespace ns_BGSBodyPart_InitItem
 
@@ -545,20 +545,20 @@ void BGSBodyPart_InitItem(BodyPart* part, FormSource* apParentForm)
 struct UnknownData
 {
     uint8_t unknown000[0x170];
-    uint32_t unknown170;
+    uint32_t eAVType;
 };
 
 struct ObjectData
 {
     uint8_t unknown000[0x100];
-    UnknownData* unknown100;
+    UnknownData* Data_pActorValue;
 };
 
 bool BGSBodyPart_IsDamageable(ObjectData* object)
 {
-    UnknownData* data = object->unknown100;
+    UnknownData* data = object->Data_pActorValue;
     bool bresult = false;
-    if (data != nullptr && data->unknown170 == 5)
+    if (data != nullptr && data->eAVType == 5)
         bresult = true;
     return bresult;
 }
@@ -583,7 +583,7 @@ void BGSBodyPart::HideLimb(uint8_t auIndex, NiAVObject* apObj)
 class NiAVObject;
 // The wrapper carrying the value pointer.  src: reasoned name
 struct ValueRef {
-    const uint32_t* m_pValue;   // +0x00
+    const uint32_t* auIndex;   // +0x00
 };
 
 // Runs the operation on the object with the value.  src: traced callee
@@ -596,7 +596,7 @@ void BGSBodyPart::HideOnCrippleGeometry(uint32_t auIndex, NiAVObject* apObj)
         return;
 
     ValueRef ref;
-    ref.m_pValue = &auIndex;
+    ref.auIndex = &auIndex;
 
     BSVisit_TraverseScenegraphGeometries_lambda_85893f47(apObj, &ref);
 }
@@ -710,7 +710,7 @@ public:
     virtual void Slot5();
     virtual void Slot6();
     virtual void* GetModel();    // 0x38
-    uint8_t state[8];               // 0x8
+    uint8_t cModel[8];               // 0x8
 };
 
 void BGSDebris_TestHavokLayer(void* p);
@@ -741,7 +741,7 @@ struct BGSBodyPart
 
 void BGSBodyPart::BGSBodyPart_TestHavokLayer()
 {
-    if (BSFixedString_QLength(provider.state))
+    if (BSFixedString_QLength(provider.cModel))
         BGSDebris_TestHavokLayer_char(provider.GetModel());
     if (Data_pExplosionGenericDebris)
         BGSDebris_TestHavokLayer(Data_pExplosionGenericDebris);
@@ -926,9 +926,9 @@ TESForm* ReferenceEffect_GetTargetActor(TESObjectREFR* reference);
 
 // Collects references of kind 9 with the wanted base form and the holder's parent.
 struct ReferenceCollector {
-    TESForm* const* baseForm;
-    const ParentHolder* holder;
-    ReferenceList* results;
+    TESForm* const* apActor;
+    const ParentHolder* __this;
+    ReferenceList* premoveTempEffectA;
 
     int32_t BGSBodyPart_lambda_7b2d1e90_operator_call(TESObjectREFR* reference);
 };
@@ -936,8 +936,8 @@ struct ReferenceCollector {
 int32_t ReferenceCollector::BGSBodyPart_lambda_7b2d1e90_operator_call(TESObjectREFR* reference) {
     if (reference->GetType() == 9) {
         TESObjectREFR* candidate = reference;
-        if (ReferenceEffect_GetTargetActor(reference) == *baseForm && reference->GetParent() == holder->GetParent())
-            results->BSTList_ModelReferenceEffect_BSTListScrapAllocator_AddFront(&candidate);
+        if (ReferenceEffect_GetTargetActor(reference) == *apActor && reference->GetParent() == __this->GetParent())
+            premoveTempEffectA->BSTList_ModelReferenceEffect_BSTListScrapAllocator_AddFront(&candidate);
     }
     return 1;
 }
@@ -1103,10 +1103,10 @@ struct BSGeometry {
 };
 
 struct Context {
-    uint32_t* unk00;
-    uint32_t* unk08;
-    uint8_t* unk10;
-    uint8_t* unk18;
+    uint32_t* aiShowIndex;
+    uint32_t* aiShowSubindex;
+    uint8_t* abDisableOthers;
+    uint8_t* abRecurse;
 };
 
 int BGSBodyPart_lambda_74dd28ad_operator_call(Context* context, BSGeometry* apGeometry)
@@ -1116,28 +1116,28 @@ int BGSBodyPart_lambda_74dd28ad_operator_call(Context* context, BSGeometry* apGe
         for (uint32_t uisegmentIndex = 0; uisegmentIndex < BSGeometrySegmentData_GetNumSegments(pseg); ++uisegmentIndex) {
             uint32_t uisubSegmentCount = BSGeometrySegmentData_GetSubSegmentCount(pseg, uisegmentIndex);
             if (uisubSegmentCount != 0) {
-                if (uisegmentIndex == *context->unk00) {
+                if (uisegmentIndex == *context->aiShowIndex) {
                     for (uint32_t sub = 0; sub < uisubSegmentCount; ++sub) {
                         uint32_t uiuserIndex = BSGeometrySegmentData_GetUserIndex(pseg, uisegmentIndex, sub);
-                        if (uiuserIndex == *context->unk08)
+                        if (uiuserIndex == *context->aiShowSubindex)
                             BSGeometrySegmentData_EnableSegment(pseg, uisegmentIndex, sub, false);
-                        else if (*context->unk10 != 0 || (*context->unk08 - 100 <= 1 && uiuserIndex == 0x66))
+                        else if (*context->abDisableOthers != 0 || (*context->aiShowSubindex - 100 <= 1 && uiuserIndex == 0x66))
                             BSGeometrySegmentData_DisableSegment(pseg, uisegmentIndex, sub, false);
                     }
-                } else if (*context->unk08 == 100) {
+                } else if (*context->aiShowSubindex == 100) {
                     for (uint32_t sub = 0; sub < uisubSegmentCount; ++sub) {
                         if (BSGeometrySegmentData_GetUserIndex(pseg, uisegmentIndex, sub) == 101)
                             BSGeometrySegmentData_DisableSegment(pseg, uisegmentIndex, sub, false);
                     }
                 }
             } else {
-                if (*context->unk10 != 0)
+                if (*context->abDisableOthers != 0)
                     BSGeometrySegmentData_DisableSegment(pseg, uisegmentIndex, 0xff, true);
             }
         }
     }
     int result = 2;
-    if (*context->unk18 != 0)
+    if (*context->abRecurse != 0)
         result = 0;
     return result;
 }
@@ -1217,10 +1217,10 @@ namespace ns_BGSBodyPart_lambda_52601282_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1230,10 +1230,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BGSBodyPart_lambda_52601282_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -1265,10 +1265,10 @@ namespace ns_BGSBodyPart_lambda_adb759bc_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1278,10 +1278,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BGSBodyPart_lambda_adb759bc_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -1349,12 +1349,12 @@ struct LockedListOwner
     unsigned char pad000[0x118];
     GuardedList list;
     unsigned char pad119[0x17];
-    BSSpinLock lock;
+    BSSpinLock MagicEffectsLock;
 };
 
 void LockedListOwner::ProcessLists_ForEachMagicTempEffect_lambda_7b2d1e90(void* a_arg)
 {
-    ScopedSpinLock locker(&lock);
+    ScopedSpinLock locker(&MagicEffectsLock);
     list.BSTArray_ForEach_lambda_7b2d1e90(a_arg);
 }
 
@@ -1564,28 +1564,28 @@ extern "C" void BSFixedString_ctor(void* pString);
 
 // The object holding five strings.  src: reasoned name
 struct StringOwner {
-    uint64_t m_string00;   // +0x00
-    uint64_t m_string08;   // +0x08
-    uint64_t m_string10;   // +0x10
-    uint64_t m_string18;   // +0x18
-    uint64_t m_string20;   // +0x20
+    uint64_t ChainStart;   // +0x00
+    uint64_t ChainEnd;   // +0x08
+    uint64_t VariableX;   // +0x10
+    uint64_t VariableY;   // +0x18
+    uint64_t VariableZ;   // +0x20
 };
 
 // Constructs the five strings.  src: reasoned name
 StringOwner* BGSBodyPartDefs_HitReactionData_ctor(StringOwner* self)
 {
-    BSFixedString_ctor(&self->m_string00);
-    BSFixedString_ctor(&self->m_string08);
-    BSFixedString_ctor(&self->m_string10);
-    BSFixedString_ctor(&self->m_string18);
-    BSFixedString_ctor(&self->m_string20);
+    BSFixedString_ctor(&self->ChainStart);
+    BSFixedString_ctor(&self->ChainEnd);
+    BSFixedString_ctor(&self->VariableX);
+    BSFixedString_ctor(&self->VariableY);
+    BSFixedString_ctor(&self->VariableZ);
     return self;
 }
 
 // @f4 0x14055e3c0
 namespace ns_BSScrapList_ModelReferenceEffect_dtor {
 class BSTListNode_ModelReferenceEffect;
-struct BSScrapList_ModelReferenceEffect { BSTListNode_ModelReferenceEffect* pList; };   // the members used here
+struct BSScrapList_ModelReferenceEffect_ptr { BSTListNode_ModelReferenceEffect* pList; };   // the members used here
 
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1594,7 +1594,7 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 uint64_t MemoryManager_GetThreadScrapHeap(uint64_t);
 void ScrapHeap_Deallocate(uint64_t, uint64_t);
 
-void BSScrapList_ModelReferenceEffect_dtor(BSScrapList_ModelReferenceEffect* self)
+void BSScrapList_ModelReferenceEffect_dtor(BSScrapList_ModelReferenceEffect_ptr* self)
 
 {
   BSTListNode_ModelReferenceEffect* value1;
@@ -1639,23 +1639,23 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-struct Buffer
+struct BSTList_ModelReferenceEffect_ptr_BSTListScrapAllocator
 {
     void BSTList_ModelReferenceEffect_BSTListScrapAllocator_dtor();
     void BSTList_ModelReferenceEffect_BSTListScrapAllocator_Clear(); // releases the contents
 
-    void* block; // 0x00
+    void* pList; // 0x00
 };
 
 // Releases the contents and returns the block to the thread's scrap heap.
-void Buffer::BSTList_ModelReferenceEffect_BSTListScrapAllocator_dtor()
+void BSTList_ModelReferenceEffect_ptr_BSTListScrapAllocator::BSTList_ModelReferenceEffect_BSTListScrapAllocator_dtor()
 {
     BSTList_ModelReferenceEffect_BSTListScrapAllocator_Clear();
-    void* b = block;
+    void* b = pList;
     if (b)
     {
         MemoryManager_GetThreadScrapHeap(&MemoryManager::GetSingleton())->ScrapHeap_Deallocate(b);
-        block = NULL;
+        pList = NULL;
     }
 }
 }   // namespace ns_BSTList_ModelReferenceEffect_BSTListScrapAllocator_dtor
@@ -1690,35 +1690,35 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, size_t alignment);
 
 
-struct ListNode
+struct BSTListNode_ModelReferenceEffect_ptr
 {
-    ListNode* pNext;      // 0x00
-    ListNode* pPrev;      // 0x08
-    ModelReferenceEffect* value;    // 0x10
+    BSTListNode_ModelReferenceEffect_ptr* pNext;      // 0x00
+    BSTListNode_ModelReferenceEffect_ptr* pPrev;      // 0x08
+    ModelReferenceEffect* Data;    // 0x10
 };
 
-struct List
+struct BSTList_ModelReferenceEffect_ptr_BSTListScrapAllocator
 {
-    ListNode* pHead;      // 0x00
+    BSTListNode_ModelReferenceEffect_ptr* pList;      // 0x00
 };
 
-bool BSTList_ModelReferenceEffect_BSTListScrapAllocator_CreateList(List* list);
+bool BSTList_ModelReferenceEffect_BSTListScrapAllocator_CreateList(BSTList_ModelReferenceEffect_ptr_BSTListScrapAllocator* list);
 
-bool BSTList_ModelReferenceEffect_BSTListScrapAllocator_AddFront(List* list, ModelReferenceEffect* const& aValue)
+bool BSTList_ModelReferenceEffect_BSTListScrapAllocator_AddFront(BSTList_ModelReferenceEffect_ptr_BSTListScrapAllocator* list, ModelReferenceEffect* const& aValue)
 {
     bool result = false;
-    if (list->pHead || BSTList_ModelReferenceEffect_BSTListScrapAllocator_CreateList(list))
+    if (list->pList || BSTList_ModelReferenceEffect_BSTListScrapAllocator_CreateList(list))
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ListNode* pNode = (ListNode*)ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), sizeof(ListNode), 8);
+        BSTListNode_ModelReferenceEffect_ptr* pNode = (BSTListNode_ModelReferenceEffect_ptr*)ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), sizeof(BSTListNode_ModelReferenceEffect_ptr), 8);
         if (pNode)
         {
-            new (&pNode->value) ModelReferenceEffect*(aValue);
-            pNode->pPrev = list->pHead;
-            pNode->pNext = list->pHead->pNext;
-            list->pHead->pNext->pPrev = pNode;
-            list->pHead->pNext = pNode;
+            new (&pNode->Data) ModelReferenceEffect*(aValue);
+            pNode->pPrev = list->pList;
+            pNode->pNext = list->pList->pNext;
+            list->pList->pNext->pPrev = pNode;
+            list->pList->pNext = pNode;
             result = true;
         }
     }
@@ -1752,14 +1752,14 @@ void* BSTListScrapAllocator_ModelReferenceEffect_Allocate()
 // @f4 0x14055e660  bscore/bstlist.inl:970
 namespace ns_BSTList_ModelReferenceEffect_BSTListScrapAllocator_Clear {
 // One node of a circular doubly linked list.  src: reasoned name
-struct ListNode {
-    ListNode* m_pNext;          // 0x00
-    ListNode* m_pPrev;          // 0x08
+struct BSTListNode_ModelReferenceEffect_ptr {
+    BSTListNode_ModelReferenceEffect_ptr* pNext;          // 0x00
+    BSTListNode_ModelReferenceEffect_ptr* pPrev;          // 0x08
 };
 
 // The owner: its head is a sentinel node.  src: reasoned name
-struct ListOwner {
-    ListNode* m_pHead;          // 0x00
+struct BSTList_ModelReferenceEffect_ptr_BSTListScrapAllocator {
+    BSTListNode_ModelReferenceEffect_ptr* pList;          // 0x00
 };
 
 // The memory manager and its thread mode word.  src: reasoned name
@@ -1772,12 +1772,12 @@ extern "C" void ScrapHeap_Deallocate(void* heap, void* block);
 
 // Frees every node of the list and re-links the sentinel to itself.
 // src: reasoned name
-void BSTList_ModelReferenceEffect_BSTListScrapAllocator_Clear(ListOwner* self)
+void BSTList_ModelReferenceEffect_BSTListScrapAllocator_Clear(BSTList_ModelReferenceEffect_ptr_BSTListScrapAllocator* self)
 {
-    if (self->m_pHead != 0) {
-        ListNode* pcurrent = self->m_pHead->m_pNext;
-        while (pcurrent != self->m_pHead) {
-            ListNode* pnext = pcurrent->m_pNext;
+    if (self->pList != 0) {
+        BSTListNode_ModelReferenceEffect_ptr* pcurrent = self->pList->pNext;
+        while (pcurrent != self->pList) {
+            BSTListNode_ModelReferenceEffect_ptr* pnext = pcurrent->pNext;
 
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1786,8 +1786,8 @@ void BSTList_ModelReferenceEffect_BSTListScrapAllocator_Clear(ListOwner* self)
             pcurrent = pnext;
         }
 
-        self->m_pHead->m_pPrev = self->m_pHead;
-        self->m_pHead->m_pNext = self->m_pHead;
+        self->pList->pPrev = self->pList;
+        self->pList->pNext = self->pList;
     }
 }
 }   // namespace ns_BSTList_ModelReferenceEffect_BSTListScrapAllocator_Clear
@@ -1800,120 +1800,120 @@ void BSTList_ModelReferenceEffect_BSTListScrapAllocator_Clear(ListOwner* self)
 // src: the field offsets come from the machine code; the record is not in include/ yet (Q5).
 struct DecalRecord
 {
-    uint32_t    unknown_00;         // 0x00
+    uint32_t    fDamageMult;         // 0x00
     char        unknown_04[4];
-    const void* texture;            // 0x08
-    const void* normal;             // 0x10
-    uint32_t    unknown_18;         // 0x18
+    const void* pExplosionGenericDebris;            // 0x08
+    const void* pExplosion;             // 0x10
+    uint32_t    fExplosionGenericDebrisScale;         // 0x18
     char        unknown_1c[4];
-    const void* unknown_20;         // 0x20
-    const void* unknown_28;         // 0x28
-    uint32_t    unknown_30;         // 0x30
-    uint32_t    unknown_34;         // 0x34
-    uint32_t    unknown_38;         // 0x38
-    uint32_t    unknown_3c;         // 0x3c
-    uint32_t    unknown_40;         // 0x40
-    uint32_t    unknown_44;         // 0x44
-    uint32_t    unknown_48;         // 0x48
+    const void* pDismemberGenericDebris;         // 0x20
+    const void* pDismemberExplosion;         // 0x28
+    uint32_t    fDismemberGenericDebrisScale;         // 0x30
+    uint32_t    kGoreTranslate_x;         // 0x34
+    uint32_t    kGoreTranslate_y;         // 0x38
+    uint32_t    kGoreTranslate_z;         // 0x3c
+    uint32_t    kGoreRotate_x;         // 0x40
+    uint32_t    kGoreRotate_y;         // 0x44
+    uint32_t    kGoreRotate_z;         // 0x48
     char        unknown_4c[4];
-    const void* unknown_50;         // 0x50
-    const void* unknown_58;         // 0x58
-    uint32_t    unknown_60;         // 0x60
-    uint8_t     unknown_64;         // 0x64
-    uint8_t     unknown_65;         // 0x65
-    uint8_t     unknown_66;         // 0x66
-    uint8_t     form_type;          // 0x67
-    uint8_t     unknown_68;         // 0x68
-    uint8_t     unknown_69;         // 0x69
-    uint8_t     unknown_6a;         // 0x6a
-    uint8_t     unknown_6b;         // 0x6b
-    uint8_t     unknown_6c;         // 0x6c
-    uint8_t     unknown_6d;         // 0x6d
-    uint8_t     unknown_6e;         // 0x6e
+    const void* pDismemberImpactDataSet;         // 0x50
+    const void* pExplosionImpactDataSet;         // 0x58
+    uint32_t    fExplosionSpecialDebrisScale;         // 0x60
+    uint8_t     cFlags;         // 0x64
+    uint8_t     cType;         // 0x65
+    uint8_t     cHealthPercent;         // 0x66
+    uint8_t     cActorValue;          // 0x67
+    uint8_t     cToHitChance;         // 0x68
+    uint8_t     cExplosionChance;         // 0x69
+    uint8_t     cDismemberGenericDebrisCount;         // 0x6a
+    uint8_t     cExplosionGenericDebrisCount;         // 0x6b
+    uint8_t     cDismemberDecalCount;         // 0x6c
+    uint8_t     cExplosionDecalCount;         // 0x6d
+    uint8_t     cGeometrySegmentIndex;         // 0x6e
 };
 
 // The object the record is copied into; it is in include/ under its class name, which RTTI does not give for this
 // address, so the fields are laid out here instead (Q5).
 struct DecalState
 {
-    uint32_t    unknown_00;         // 0x00
+    uint32_t    fDamageMult;         // 0x00
     char        unknown_04[4];
-    const void* texture;            // 0x08
-    const void* normal;             // 0x10
-    uint32_t    unknown_18;         // 0x18
+    const void* pExplosionGenericDebris;            // 0x08
+    const void* pExplosion;             // 0x10
+    uint32_t    fExplosionGenericDebrisScale;         // 0x18
     char        unknown_1c[4];
-    const void* unknown_20;         // 0x20
-    const void* unknown_28;         // 0x28
-    uint32_t    unknown_30;         // 0x30
+    const void* pDismemberGenericDebris;         // 0x20
+    const void* pDismemberExplosion;         // 0x28
+    uint32_t    fDismemberGenericDebrisScale;         // 0x30
     char        unknown_34[0x18];
-    uint32_t    unknown_4c;         // 0x4c
-    uint32_t    unknown_50;         // 0x50
-    uint32_t    unknown_54;         // 0x54
-    uint32_t    unknown_58;         // 0x58
-    uint32_t    unknown_5c;         // 0x5c
-    uint32_t    unknown_60;         // 0x60
+    uint32_t    kGoreTranslate_x;         // 0x4c
+    uint32_t    kGoreTranslate_y;         // 0x50
+    uint32_t    kGoreTranslate_z;         // 0x54
+    uint32_t    kGoreRotate_x;         // 0x58
+    uint32_t    kGoreRotate_y;         // 0x5c
+    uint32_t    kGoreRotate_z;         // 0x60
     char        unknown_64[4];
-    const void* unknown_68;         // 0x68
-    const void* unknown_70;         // 0x70
+    const void* pDismemberImpactDataSet;         // 0x68
+    const void* pExplosionImpactDataSet;         // 0x70
     char        unknown_78[8];
-    uintptr_t   form_id;            // 0x80
+    uintptr_t   pActorValue;            // 0x80
     char        unknown_88[8];
-    uint32_t    unknown_90;         // 0x90
-    uint8_t     unknown_94;         // 0x94
-    uint8_t     unknown_95;         // 0x95
-    uint8_t     unknown_96;         // 0x96
-    uint8_t     unknown_97;         // 0x97
-    uint8_t     unknown_98;         // 0x98
+    uint32_t    fExplosionSpecialDebrisScale;         // 0x90
+    uint8_t     cFlags;         // 0x94
+    uint8_t     cType;         // 0x95
+    uint8_t     cHealthPercent;         // 0x96
+    uint8_t     cToHitChance;         // 0x97
+    uint8_t     cExplosionChance;         // 0x98
     char        unknown_99[1];
-    uint8_t     unknown_9a;         // 0x9a
+    uint8_t     cDismemberGenericDebrisCount;         // 0x9a
     char        unknown_9b[1];
-    uint8_t     unknown_9c;         // 0x9c
-    uint8_t     unknown_9d;         // 0x9d
+    uint8_t     cExplosionGenericDebrisCount;         // 0x9c
+    uint8_t     cDismemberDecalCount;         // 0x9d
     char        unknown_9e[1];
-    uint8_t     unknown_9f;         // 0x9f
-    uint8_t     unknown_a0;         // 0xa0
+    uint8_t     cExplosionDecalCount;         // 0x9f
+    uint8_t     cGeometrySegmentIndex;         // 0xa0
 };
 
 // Looks up a form by the decal's form type; its id is the last value the decal keeps.
 struct DecalForm
 {
     char     unknown_00[0x14];
-    uint32_t form_id;               // 0x14
+    uint32_t iFormID;               // 0x14
 };
 
 DecalForm* ActorValue_RemapActorValueIndex(uint8_t formType);
 
 void OLD_PART_DATA_CopyTo(const DecalRecord* record, DecalState* arData)
 {
-    arData->unknown_00 = record->unknown_00;
-    arData->texture = record->texture;
-    arData->normal = record->normal;
-    arData->unknown_18 = record->unknown_18;
-    arData->unknown_20 = record->unknown_20;
-    arData->unknown_28 = record->unknown_28;
-    arData->unknown_30 = record->unknown_30;
-    arData->unknown_4c = record->unknown_34;
-    arData->unknown_50 = record->unknown_38;
-    arData->unknown_54 = record->unknown_3c;
-    arData->unknown_58 = record->unknown_40;
-    arData->unknown_5c = record->unknown_44;
-    arData->unknown_60 = record->unknown_48;
-    arData->unknown_68 = record->unknown_50;
-    arData->unknown_70 = record->unknown_58;
-    arData->unknown_90 = record->unknown_60;
-    arData->unknown_94 = record->unknown_64;
-    arData->unknown_95 = record->unknown_65;
-    arData->unknown_96 = record->unknown_66;
-    arData->unknown_97 = record->unknown_68;
-    arData->unknown_98 = record->unknown_69;
-    arData->unknown_9a = record->unknown_6a;
-    arData->unknown_9c = record->unknown_6b;
-    arData->unknown_9d = record->unknown_6c;
-    arData->unknown_9f = record->unknown_6d;
-    arData->unknown_a0 = record->unknown_6e;
+    arData->fDamageMult = record->fDamageMult;
+    arData->pExplosionGenericDebris = record->pExplosionGenericDebris;
+    arData->pExplosion = record->pExplosion;
+    arData->fExplosionGenericDebrisScale = record->fExplosionGenericDebrisScale;
+    arData->pDismemberGenericDebris = record->pDismemberGenericDebris;
+    arData->pDismemberExplosion = record->pDismemberExplosion;
+    arData->fDismemberGenericDebrisScale = record->fDismemberGenericDebrisScale;
+    arData->kGoreTranslate_x = record->kGoreTranslate_x;
+    arData->kGoreTranslate_y = record->kGoreTranslate_y;
+    arData->kGoreTranslate_z = record->kGoreTranslate_z;
+    arData->kGoreRotate_x = record->kGoreRotate_x;
+    arData->kGoreRotate_y = record->kGoreRotate_y;
+    arData->kGoreRotate_z = record->kGoreRotate_z;
+    arData->pDismemberImpactDataSet = record->pDismemberImpactDataSet;
+    arData->pExplosionImpactDataSet = record->pExplosionImpactDataSet;
+    arData->fExplosionSpecialDebrisScale = record->fExplosionSpecialDebrisScale;
+    arData->cFlags = record->cFlags;
+    arData->cType = record->cType;
+    arData->cHealthPercent = record->cHealthPercent;
+    arData->cToHitChance = record->cToHitChance;
+    arData->cExplosionChance = record->cExplosionChance;
+    arData->cDismemberGenericDebrisCount = record->cDismemberGenericDebrisCount;
+    arData->cExplosionGenericDebrisCount = record->cExplosionGenericDebrisCount;
+    arData->cDismemberDecalCount = record->cDismemberDecalCount;
+    arData->cExplosionDecalCount = record->cExplosionDecalCount;
+    arData->cGeometrySegmentIndex = record->cGeometrySegmentIndex;
 
-    DecalForm* pinfo = ActorValue_RemapActorValueIndex(record->form_type);
-    arData->form_id = pinfo ? pinfo->form_id : 0;
+    DecalForm* pinfo = ActorValue_RemapActorValueIndex(record->cActorValue);
+    arData->pActorValue = pinfo ? pinfo->iFormID : 0;
 }
 
 // @f4 0x14055e800  bscore/bstlist.inl:1057
@@ -1939,8 +1939,8 @@ extern "C" void* ScrapHeap_Allocate(ScrapHeap* pHeap, uint64_t uiBytes, uint32_t
 
 // One self-linked list node.  src: reasoned name
 struct ListNode {
-    ListNode* m_pNext;  // +0x00
-    ListNode* m_pPrev;  // +0x08
+    ListNode* pNext;  // +0x00
+    ListNode* pPrev;  // +0x08
 };
 
 // Allocates a self-linked list head from the thread's scrap heap.
@@ -1955,8 +1955,8 @@ bool BSTList_ModelReferenceEffect_BSTListScrapAllocator_CreateList(ListNode** pp
 
     if (*ppHead != NULL)
     {
-        (*ppHead)->m_pNext = *ppHead;
-        (*ppHead)->m_pPrev = *ppHead;
+        (*ppHead)->pNext = *ppHead;
+        (*ppHead)->pPrev = *ppHead;
     }
 
     return *ppHead != NULL;
@@ -1981,7 +1981,7 @@ struct BSTListNode
 {
     BSTListNode* pNext;
     BSTListNode* pPrev;
-    ModelReferenceEffect* pData;
+    ModelReferenceEffect* Data;
 };
 
 // Intrusive list head, a sentinel node of the same type. // src: PDB 1.10.155
@@ -1999,7 +1999,7 @@ BSTListNode* BSTList_ModelReferenceEffect_BSTListScrapAllocator_CreateNode(BSTLi
         sizeof(BSTListNode), __alignof(BSTListNode));
     if (node)
     {
-        ModelReferenceEffect** ppData = &node->pData;
+        ModelReferenceEffect** ppData = &node->Data;
         if (ppData)
             *ppData = *aP0;
     }

@@ -39,8 +39,8 @@ namespace ns_BGSBttDB_DBTraits_Create {
 extern __declspec(thread) uint32_t etMemContextS;
 
 struct ArgsType {
-    void* p;
-    uint32_t v;
+    void* pNode;
+    uint32_t uiLevel;
 };
 
 void BSResourceNiBinaryStream_ctor_BSTSmartPointer(void* stream, void* a, bool b, bool c);
@@ -69,7 +69,7 @@ void BGSBttDB_DBTraits_Create(void* arspStream, void* b, ArgsType* arArgs, void*
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* block = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x88, 0, false);
     if (block)
-        block = BGSDistantTreeBlock_ctor(block, arArgs->p, arArgs->v);
+        block = BGSDistantTreeBlock_ctor(block, arArgs->pNode, arArgs->uiLevel);
     *arpChunk = block;
     BGSDistantTreeBlock_Read(block, nibinaryStream);
     BGSDistantTreeBlock_OnLoadFinished(*arpChunk);
@@ -482,16 +482,16 @@ class NiUpdateData
 public:
     void Reset()
     {
-        time = 0.0f;
-        firstObject = 0;
+        fTime = 0.0f;
+        pCamera = 0;
         lastObject = 0;
-        flags = 0;
+        FadeNodeDepth = 0;
     }
 
-    float time;
-    NiAVObject* firstObject;
+    float fTime;
+    NiAVObject* pCamera;
     NiAVObject* lastObject;
-    unsigned int flags;
+    unsigned int FadeNodeDepth;
 };
 
 class NiAVObject : public NiObjectNET
@@ -535,9 +535,9 @@ protected:
     NiCollisionObject* collisionObject;
     uint64_t flags;
     void* userData;
-    NiCollisionObject* renderData;
-    void* visibilityData;
-    void* worldBoundData;
+    NiCollisionObject* m_spCollisionObject;
+    void* m_uFlags;
+    void* uiUserData;
 };
 
 class NiNode : public NiAVObject
@@ -612,8 +612,8 @@ class BGSTerrainNode
     BGSDistantTreeBlock* treeBlock;
 
 public:
-    int16_t cellX;
-    int16_t cellY;
+    int16_t sBaseCellX;
+    int16_t sBaseCellY;
 };
 
 // src: PC_PDB_2019 BSTArray allocator and count layout
@@ -648,11 +648,11 @@ private:
     struct InstanceData;
     struct TreeGroup
     {
-        NiPointer<BSMultiStreamInstanceTriShape> shape;
-        BSTArray<InstanceData> instances;
-        unsigned int visibleCount;
-        bool visible;
-        uint8_t typeIndex;
+        NiPointer<BSMultiStreamInstanceTriShape> spGeometry;
+        BSTArray<InstanceData> Instances;
+        unsigned int uiNum;
+        bool bShaderPropertyUpToDate;
+        uint8_t ucTreeType;
     };
 
     struct TreeType
@@ -719,16 +719,16 @@ void BGSDistantTreeBlock::Attach()
         for (unsigned int index = 0; index < TreeGroups.GetSize(); ++index)
         {
             TreeGroup& group = *TreeGroups[index];
-            const TreeType* type = GetTreeType(group.typeIndex);
+            const TreeType* type = GetTreeType(group.ucTreeType);
             BSMultiStreamInstanceTriShape* shape = new (16u) BSMultiStreamInstanceTriShape(type->shape, 0xe1);
-            group.shape = shape;
+            group.spGeometry = shape;
 
             BGSTerrainNode* terrain = pNode;
             NiPoint3 translation;
-            translation.x = static_cast<float>(terrain->cellX) * CELL_WIDTH_FLOAT;
-            translation.y = static_cast<float>(terrain->cellY) * CELL_WIDTH_FLOAT;
+            translation.x = static_cast<float>(terrain->sBaseCellX) * CELL_WIDTH_FLOAT;
+            translation.y = static_cast<float>(terrain->sBaseCellY) * CELL_WIDTH_FLOAT;
             translation.z = 0.0f;
-            shape = group.shape.get();
+            shape = group.spGeometry.get();
             shape->local.translate.x = translation.x;
             shape->local.translate.z = translation.z;
             shape->local.translate.y = translation.y;
@@ -737,19 +737,19 @@ void BGSDistantTreeBlock::Attach()
             shader->SetFlag(0x24, true);
             SetupInstanceVB(group);
 
-            shape = group.shape.get();
+            shape = group.spGeometry.get();
             if (shader)
                 shader->SetupGeometry(shape);
             shape->shaderProperty = shader;
-            group.shape->SetTreeRenderProperty(BGSDistantTreeBlock_spSharedAlpha);
-            BGSTerrainManager_spTreeNode->AttachChild(group.shape.get(), true);
+            group.spGeometry->SetTreeRenderProperty(BGSDistantTreeBlock_spSharedAlpha);
+            BGSTerrainManager_spTreeNode->AttachChild(group.spGeometry.get(), true);
 
             foobar.Reset();
-            group.shape->Update(foobar);
+            group.spGeometry->Update(foobar);
             bar.Reset();
             BGSTerrainManager_spLODRoot->Update(bar);
             foo.Reset();
-            group.shape->Update(foo);
+            group.spGeometry->Update(foo);
         }
         bAttached = true;
     }
@@ -787,27 +787,27 @@ struct NiPoint2 {
 class BGSTerrainNode {
 public:
   char pad00[0x48];
-  short sCellX;
-  short sCellY;
+  short sBaseCellX;
+  short sBaseCellY;
 };
 extern unsigned short BSUtilities_ConvertFloatToHalf(float afValue);
 class BGSDistantTreeBlock {
 public:
   struct InstanceData {
-    unsigned uiFormID;
-    unsigned short usX, usY, usZ;
-    unsigned short usRotZ;
-    unsigned short usScale;
-    unsigned char ucFlags;
+    unsigned id;
+    unsigned short x, y, z;
+    unsigned short fRotZ;
+    unsigned short fScale;
+    unsigned char bHidden;
   };
   struct StoredInstanceData {
     NiPoint2 kPos;
-    float fZ;
+    float Pos_z;
     float fRotZ;
     float fScale;
-    unsigned uiFormID;
-    unsigned uiPad;
-    unsigned char ucFlags;
+    unsigned id;
+    unsigned uiGroup;
+    unsigned char bHidden;
   };
   char pad00[0x78];
   BGSTerrainNode *pNode;
@@ -831,15 +831,15 @@ void BGSDistantTreeBlock::Read(NiBinaryStream &arInputFile) {
     for (unsigned j = 0; j < uisize; ++j) {
       StoredInstanceData stored_instance;
       arInputFile.read(stored_instance);
-      stored_instance.kPos -= NiPoint2(pNode->sCellX * fCELL_SIZE, pNode->sCellY * fCELL_SIZE);
+      stored_instance.kPos -= NiPoint2(pNode->sBaseCellX * fCELL_SIZE, pNode->sBaseCellY * fCELL_SIZE);
       InstanceData instance;
-      instance.usX = BSUtilities_ConvertFloatToHalf(stored_instance.kPos.x);
-      instance.usY = BSUtilities_ConvertFloatToHalf(stored_instance.kPos.y);
-      instance.usZ = BSUtilities_ConvertFloatToHalf(stored_instance.fZ);
-      instance.usScale = BSUtilities_ConvertFloatToHalf(stored_instance.fScale);
-      instance.usRotZ = BSUtilities_ConvertFloatToHalf(stored_instance.fRotZ);
-      instance.uiFormID = stored_instance.uiFormID;
-      instance.ucFlags = stored_instance.ucFlags;
+      instance.x = BSUtilities_ConvertFloatToHalf(stored_instance.kPos.x);
+      instance.y = BSUtilities_ConvertFloatToHalf(stored_instance.kPos.y);
+      instance.z = BSUtilities_ConvertFloatToHalf(stored_instance.Pos_z);
+      instance.fScale = BSUtilities_ConvertFloatToHalf(stored_instance.fScale);
+      instance.fRotZ = BSUtilities_ConvertFloatToHalf(stored_instance.fRotZ);
+      instance.id = stored_instance.id;
+      instance.bHidden = stored_instance.bHidden;
       AddTree(uitype, instance);
     }
   }
@@ -895,14 +895,14 @@ public:
 class BGSDistantTreeBlock {
 public:
     struct TreeType {
-        unsigned int unk00;
-        float unk04;
-        float unk08;
+        unsigned int uiNumber;
+        float fWidth;
+        float fHeight;
         float unk0C;
         float unk10;
         float unk14;
         float unk18;
-        NiPointer<NiRefObject> spUnk20;
+        NiPointer<NiRefObject> spTreeModel;
     };
 
     static void ReadTypes(NiBinaryStream& arInputFile);
@@ -930,17 +930,17 @@ void BGSDistantTreeBlock::ReadTypes(NiBinaryStream& arInputFile)
     arInputFile.Read(&uinumTypes, sizeof(uinumTypes));
     for (unsigned int i = 0; i < uinumTypes; ++i) {
         TreeType newType;
-        arInputFile.Read(&newType.unk00, sizeof(newType.unk00));
-        arInputFile.Read(&newType.unk04, sizeof(float));
-        arInputFile.Read(&newType.unk08, sizeof(float));
+        arInputFile.Read(&newType.uiNumber, sizeof(newType.uiNumber));
+        arInputFile.Read(&newType.fWidth, sizeof(float));
+        arInputFile.Read(&newType.fHeight, sizeof(float));
         arInputFile.Read(&newType.unk0C, sizeof(float));
         arInputFile.Read(&newType.unk10, sizeof(float));
         arInputFile.Read(&newType.unk14, sizeof(float));
         arInputFile.Read(&newType.unk18, sizeof(float));
-        arInputFile.Read(&newType.spUnk20, sizeof(newType.spUnk20));
+        arInputFile.Read(&newType.spTreeModel, sizeof(newType.spTreeModel));
         // Q14: the pointer value stored in the file is meaningless; the bytes are zeroed, then the pointer reset
-        memset(&newType.spUnk20, 0, sizeof(newType.spUnk20));
-        newType.spUnk20 = 0;
+        memset(&newType.spTreeModel, 0, sizeof(newType.spTreeModel));
+        newType.spTreeModel = 0;
         AddType(newType);
     }
 }
@@ -1059,10 +1059,10 @@ extern "C" unsigned MemoryManager_Instance_uiinitFence;                 // Memor
 extern "C" unsigned char BGSDistantTreeBlock_bStaticDataLoaded;            // BGSDistantTreeBlock::bStaticDataLoaded
 
 // NiTFlags<unsigned short>  // src: PDB 1.10.155
-struct NiTFlagsU16
+struct NiTFlags_unsigned_short_NiProperty
 {
-    NiTFlagsU16() {}
-    NiTFlagsU16(unsigned short a) : Flags(a) {}
+    NiTFlags_unsigned_short_NiProperty() {}
+    NiTFlags_unsigned_short_NiProperty(unsigned short a) : Flags(a) {}
     unsigned short Flags;
 };
 
@@ -1090,7 +1090,7 @@ class NiAlphaProperty : public NiProperty
 public:
     __forceinline NiAlphaProperty() : m_uFlags(0xec), m_ucAlphaTestRef(0) {}
 
-    NiTFlagsU16 m_uFlags;               // +0x28
+    NiTFlags_unsigned_short_NiProperty m_uFlags;               // +0x28
      unsigned char  m_ucAlphaTestRef;     // +0x2a
 };
 
@@ -1155,11 +1155,11 @@ struct Stream
 }
 
 // BSTSmartPointer<BSResource::Stream,BSTSmartPointerIntrusiveRefCount>  // src: PDB 1.10.155
-struct BSTSmartPointerStream
+struct BSTSmartPointer_BSResource_Stream
 {
     BSResource::Stream* pPtr;
 
-    BSTSmartPointerStream() : pPtr(nullptr) {}
+    BSTSmartPointer_BSResource_Stream() : pPtr(nullptr) {}
 };
 
 struct BSResourceNiBinaryStream
@@ -1241,9 +1241,9 @@ public:
 
 void BGSTerrainUtils_BuildTreeTypeListFileName(char* apFileName, unsigned aSize, const char* apEditorID);  // BGSTerrainUtils::BuildTreeTypeListFileName
 void BGSTerrainUtils_BuildTreeTextureFileName(char* apFileName, unsigned aSize, const char* apEditorID);  // BGSTerrainUtils::BuildTreeTextureFileName
-int BSResource_GetOrCreateStream(const char* apName, BSTSmartPointerStream* arStream, bool abFlag, void* apExtra);  // BSResource::GetOrCreateStream
+int BSResource_GetOrCreateStream(const char* apName, BSTSmartPointer_BSResource_Stream* arStream, bool abFlag, void* apExtra);  // BSResource::GetOrCreateStream
 void BSTextureDB_Demand(const char* apName, NiPointer<NiTexture>* arTexture, bool abA, bool abB, int aiReadLevel, bool abC, bool abD, bool abE);  // BSTextureDB::Demand
-void BSResourceNiBinaryStream_ctor_BSTSmartPointer(BSResourceNiBinaryStream* self, BSTSmartPointerStream* stream, bool abA, bool abB);  // BSResourceNiBinaryStream::BSResourceNiBinaryStream
+void BSResourceNiBinaryStream_ctor_BSTSmartPointer(BSResourceNiBinaryStream* self, BSTSmartPointer_BSResource_Stream* stream, bool abA, bool abB);  // BSResourceNiBinaryStream::BSResourceNiBinaryStream
 void BGSDistantTreeBlock_ReadTypes(BSResourceNiBinaryStream* stream);  // BGSDistantTreeBlock::ReadTypes
 void MemoryManager_UpdateInitState(void* buffer, void* fence);  // MemoryManager::UpdateInitState
 void* MemoryManager_Allocate(void* pool, unsigned size, int align, bool clear);  // MemoryManager::Allocate
@@ -1263,7 +1263,7 @@ void BGSDistantTreeBlock::AllocateStaticData(TESWorldSpace* apWorld)  // src: PC
     char ptypesFile[272];
     BGSTerrainUtils_BuildTreeTypeListFileName(ptypesFile, 0x104, apWorld->GetFormEditorID());
 
-    BSTSmartPointerStream spstream;
+    BSTSmartPointer_BSResource_Stream spstream;
     if (BSResource_GetOrCreateStream(ptypesFile + 5, &spstream, false, nullptr) == ::BSResource::EC_NONE)
     {
         char ptextureAtlas[272];
@@ -1407,8 +1407,8 @@ public:
     struct InstanceData
     {
         unsigned int id;
-        unsigned short x, y, z, rotation, scale;
-        bool hidden;
+        unsigned short x, y, z, fRotZ, fScale;
+        bool bHidden;
         unsigned char padding;
     };
     struct TreeGroup
@@ -1441,16 +1441,16 @@ void BGSDistantTreeBlock::SetupInstanceVB(TreeGroup& aGroup)
     {
         const InstanceData& instance = aGroup.Instances[i];
         unsigned short* target = data + i * 16;
-        bool hidden = bAllVisible ? false : instance.hidden;
+        bool hidden = bAllVisible ? false : instance.bHidden;
         target[0] = instance.x;
         target[1] = instance.y;
         target[2] = instance.z;
-        target[3] = static_cast<unsigned short>(hidden ? 0u : instance.scale);
-        target[4] = BSUtilities::ConvertFloatToHalf(cosf(BSUtilities::ConvertHalfToFloat(instance.rotation)));
-        target[5] = BSUtilities::ConvertFloatToHalf(sinf(BSUtilities::ConvertHalfToFloat(instance.rotation)));
+        target[3] = static_cast<unsigned short>(hidden ? 0u : instance.fScale);
+        target[4] = BSUtilities::ConvertFloatToHalf(cosf(BSUtilities::ConvertHalfToFloat(instance.fRotZ)));
+        target[5] = BSUtilities::ConvertFloatToHalf(sinf(BSUtilities::ConvertHalfToFloat(instance.fRotZ)));
         target[6] = target[7] = 0;
         memset(target + 7, 0, 8 * sizeof(unsigned short));
-        const float scale = BSUtilities::ConvertHalfToFloat(instance.scale);
+        const float scale = BSUtilities::ConvertHalfToFloat(instance.fScale);
         largestScale = largestScale > scale ? largestScale : scale;
     }
     const TreeTypeData& tree = aGroup.ucTreeType >= BGSDistantTreeBlock_TreeTypes_iSize ? BGSDistantTreeBlock_TreeTypes[0] : BGSDistantTreeBlock_TreeTypes[aGroup.ucTreeType];
@@ -1473,14 +1473,14 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
     uint8_t pad00[0x18];
-    StreamRequest* pNextDead;
+    StreamRequest* pRight; // here a list link: next dead
     uint8_t pad20[0x10];
-    StreamRequest** ppSlot;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 };
 
@@ -1524,13 +1524,13 @@ extern void BSResource_Streamer_ScheduleRequest_BGSDistantTreeBlock(void* stream
 namespace BSResource {
 
 struct Streamer {
-    StreamRequest* aTable[0x800];
+    StreamRequest* pTableA[0x800];
     uint8_t padTable[0x10000];
     uint8_t kQueue[0xe400];
-    LightLock kLock;
+    LightLock SchedProtect;
     uint8_t padLock[0x94];
-    StreamRequest* pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pTombstone;
+    uint32_t TableActive;
 
     bool ConsumeToSchedule(StreamRequest** appDeadHead);
 };
@@ -1538,14 +1538,14 @@ struct Streamer {
 // Drains pending stream requests from the lockless queue and schedules active entries.
 // src: PC_PDB_2019 0x1407b5210
 bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
-    AutoLightLock guard(kLock);
+    AutoLightLock guard(SchedProtect);
     bool bScheduled = false;
 
     for (StreamRequest* preq = BSTLocklessQueue_PtrMultiProdCons_Next_BGSDistantTreeBlock(kQueue); preq != 0; preq = BSTLocklessQueue_PtrMultiProdCons_Next_BGSDistantTreeBlock(kQueue)) {
         _mm_mfence();
         Entry* pEntry = preq->pEntry;
         if (pEntry) {
-            uint32_t state = pEntry->uiState & 0x70000000;
+            uint32_t state = pEntry->Ctrl & 0x70000000;
             if (state != 0x30000000 && state != 0x40000000 && state != 0x50000000) {
                 BSResource_Streamer_ScheduleRequest_BGSDistantTreeBlock(this, preq);
                 uint32_t idx = (uint32_t)(((uintptr_t)preq->pEntry >> 4) & 0x7ff);
@@ -1555,22 +1555,22 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
                     if (probes == 0) {
                         break;
                     }
-                    StreamRequest* cur = aTable[idx];
-                    if (!cur || cur == pSentinel) {
+                    StreamRequest* cur = pTableA[idx];
+                    if (!cur || cur == pTombstone) {
                         slot = idx;
                     }
                     idx = (idx * 5 + 1) & 0x7ff;
                     --probes;
                 } while (slot == 0x800);
                 bScheduled = true;
-                StreamRequest** ppSlot = &aTable[slot];
-                preq->ppSlot = ppSlot;
+                StreamRequest** ppSlot = &pTableA[slot];
+                preq->ppTableSlot = ppSlot;
                 *ppSlot = preq;
-                ++uiActiveCount;
+                ++TableActive;
                 continue;
             }
         }
-        preq->pNextDead = *appDeadHead;
+        preq->pRight = *appDeadHead;
         *appDeadHead = preq;
     }
 
@@ -1602,11 +1602,11 @@ class EntryDB {};
 template <class DBTraitsT, class EntryDBT>
 struct EntryDBTraits {
     struct CArgs {
-        uint64_t a;
-        uint32_t b;
+        uint64_t UserArgs_pNode;
+        uint32_t UserArgs_uiLevel;
         uint32_t pad0c;
-        BSFixedString name;
-        __forceinline CArgs() : a(0), b(0) {}
+        BSFixedString NameText;
+        __forceinline CArgs() : UserArgs_pNode(0), UserArgs_uiLevel(0) {}
     };
 };
 
@@ -1641,11 +1641,11 @@ public:
 
 template <class EntryT, unsigned int N>
 struct EntryBucketQueue {
-    EntryQueue<EntryT> buckets[N];
+    EntryQueue<EntryT> Buckets[N];
     volatile uint32_t uiStep;
     __forceinline void Push(EntryT* pEntry) {
         uint32_t s = uiStep + (N - 1U);
-        buckets[static_cast<size_t>(s) & (N - 1U)].Push(pEntry);
+        Buckets[static_cast<size_t>(s) & (N - 1U)].Push(pEntry);
     }
 };
 
@@ -1681,7 +1681,7 @@ public:
     BSFixedString();
     ~BSFixedString();
     const char* QString() const;
-    void* data;
+    void* pData;
 };
 
 
@@ -1697,14 +1697,14 @@ struct BSTSmartPointerIntrusiveRefCount {
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : _p(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer() {
-        if (_p) {
-            RefManager::Release(_p);
+        if (pPtr) {
+            RefManager::Release(pPtr);
         }
     }
-    T* operator->() const { return _p; }
-    T* _p;
+    T* operator->() const { return pPtr; }
+    T* pPtr;
 };
 
 namespace BSResource {
@@ -1848,7 +1848,7 @@ struct EntryDBBase : public EntryDBBaseUtil, public Traits::UDBTraits {
 
     __declspec(align(128)) uint64_t ECache[16];
     uint64_t EStreamer[17568];
-    EntryBucketQueue<EntryType, 128> LoadQueue;
+    EntryBucketQueue<EntryType, 128> ReleaseQueue;
 
 private:
     bool LoadEntryFromQueue(EntryType* apEntry, const typename Traits::CArgs& arArgs, bool abSkipIfBusy);
@@ -1867,7 +1867,7 @@ bool BSResource::EntryDBBase<
     bool bLoaded = false;
     LoadFromQueueAction eaction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
     if (eaction == ::BSResource::EntryDBBaseUtil_LoadFromQueueAction::LFQA_RELEASE) {
-        LoadQueue.Push(apEntry);
+        ReleaseQueue.Push(apEntry);
     } else if (eaction == kLoad) {
         BSFixedString streamName;
         if (!pName && pcurr->DoGetName(streamName)) {
@@ -1875,7 +1875,7 @@ bool BSResource::EntryDBBase<
         }
         BGSBttDB::DBTraits::Create(pcurr, pName, arArgs.UserArgs, apEntry->Data);
         if (PostLoadEntryFromQueueAction(apEntry) == ::BSResource::EntryDBBaseUtil_LoadFromQueueAction::LFQA_RELEASE) {
-            LoadQueue.Push(apEntry);
+            ReleaseQueue.Push(apEntry);
         }
         bLoaded = true;
     }
@@ -1893,17 +1893,17 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
-    uint64_t uiKey;
+    uint64_t KeyHigh;
     uint64_t pad08;
     StreamRequest* pLeft;
     StreamRequest* pRight;
     uint64_t pad20;
-    uintptr_t uParent;
-    StreamRequest** ppSlot;
+    uintptr_t ParentAndBlack;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 };
 
@@ -1945,9 +1945,9 @@ struct BSFixedString {
 };
 
 struct CArgs {
-    uint64_t f0;
-    uint32_t f8;
-    BSFixedString str;
+    uint64_t UserArgs_pNode;
+    uint32_t UserArgs_uiLevel;
+    BSFixedString NameText;
 };
 
 } // namespace BSResource
@@ -1969,12 +1969,12 @@ struct Streamer {
     uint8_t pad00[0x4000];
     StreamRequest aRequests[1];
     uint8_t padMid[0x183c0];
-    CArgs aArgs[1024];
-    LightLock kLock;
+    CArgs CArgsA[1024];
+    LightLock SchedProtect;
     uint8_t padLock[0x8c];
-    StreamRequest* pBestNode;
-    StreamRequest* volatile pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pLowest;
+    StreamRequest* volatile pTombstone;
+    uint32_t TableActive;
 
     Entry* PopBestRequest(CArgs* apArgs);
 };
@@ -1988,13 +1988,13 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
     BSResource_Streamer_ConsumeToSchedule_BGSDistantTreeBlock(this, &pdead);
     do {
         {
-            AutoLightLock guard(kLock);
+            AutoLightLock guard(SchedProtect);
             StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSDistantTreeBlock(this, &pdead);
             if (pReq) {
                 pResult = pReq->pEntry;
-                *arArgsResult = aArgs[(uint32_t)(pReq - aRequests)];
+                *arArgsResult = CArgsA[(uint32_t)(pReq - aRequests)];
                 pReq->pEntry = 0;
-                if (pReq == pBestNode) {
+                if (pReq == pLowest) {
                     StreamRequest* right = pReq->pRight;
                     StreamRequest* cur = pReq;
                     StreamRequest* next = 0;
@@ -2004,24 +2004,24 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
                             next = next->pLeft;
                         }
                     } else {
-                        StreamRequest* parent = (StreamRequest*)(cur->uParent & ~uintptr_t(1));
+                        StreamRequest* parent = (StreamRequest*)(cur->ParentAndBlack & ~uintptr_t(1));
                         while (parent && !next) {
                             if (parent->pLeft == cur) {
                                 next = parent;
                             } else {
                                 cur = parent;
-                                parent = (StreamRequest*)(parent->uParent & ~uintptr_t(1));
+                                parent = (StreamRequest*)(parent->ParentAndBlack & ~uintptr_t(1));
                             }
                         }
                     }
-                    pBestNode = next;
+                    pLowest = next;
                 }
                 BSTIntrusiveRBTree_Remove_BGSDistantTreeBlock(pReq);
-                StreamRequest** ppSlot = pReq->ppSlot;
-                *ppSlot = pSentinel;
+                StreamRequest** ppSlot = pReq->ppTableSlot;
+                *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppSlot = 0;
-                --uiActiveCount;
+                pReq->ppTableSlot = 0;
+                --TableActive;
                 pdead = pReq;
                 pReq->pRight = oldHead;
             }
@@ -2045,17 +2045,17 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
-    uint64_t uiKey;
+    uint64_t KeyHigh;
     uint64_t pad08;
     StreamRequest* pLeft;
     StreamRequest* pRight;
     uint64_t pad20;
-    uintptr_t uParent;
-    StreamRequest** ppSlot;
+    uintptr_t ParentAndBlack;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 };
 
@@ -2097,9 +2097,9 @@ struct BSFixedString {
 };
 
 struct CArgs {
-    uint64_t f0;
-    uint32_t f8;
-    BSFixedString str;
+    uint64_t UserArgs_pNode;
+    uint32_t UserArgs_uiLevel;
+    BSFixedString NameText;
 };
 
 } // namespace BSResource
@@ -2121,12 +2121,12 @@ struct Streamer {
     uint8_t pad00[0x4000];
     StreamRequest aRequests[1];
     uint8_t padMid[0x183c0];
-    CArgs aArgs[1024];
-    LightLock kLock;
+    CArgs CArgsA[1024];
+    LightLock SchedProtect;
     uint8_t padLock[0x8c];
-    StreamRequest* pBestNode;
-    StreamRequest* volatile pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pLowest;
+    StreamRequest* volatile pTombstone;
+    uint32_t TableActive;
 
     Entry* PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs);
 };
@@ -2140,13 +2140,13 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
     BSResource_Streamer_ConsumeToSchedule_BGSDistantTreeBlock(this, &pdead);
     do {
         {
-            AutoLightLock guard(kLock);
+            AutoLightLock guard(SchedProtect);
             StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSDistantTreeBlock(this, &pdead);
-            if (pReq && (uint32_t)(pReq->uiKey >> 32) <= aPriority) {
+            if (pReq && (uint32_t)(pReq->KeyHigh >> 32) <= aPriority) {
                 pResult = pReq->pEntry;
-                *arArgsResult = aArgs[(uint32_t)(pReq - aRequests)];
+                *arArgsResult = CArgsA[(uint32_t)(pReq - aRequests)];
                 pReq->pEntry = 0;
-                if (pReq == pBestNode) {
+                if (pReq == pLowest) {
                     StreamRequest* right = pReq->pRight;
                     StreamRequest* cur = pReq;
                     StreamRequest* next = 0;
@@ -2156,24 +2156,24 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
                             next = next->pLeft;
                         }
                     } else {
-                        StreamRequest* parent = (StreamRequest*)(cur->uParent & ~uintptr_t(1));
+                        StreamRequest* parent = (StreamRequest*)(cur->ParentAndBlack & ~uintptr_t(1));
                         while (parent && !next) {
                             if (parent->pLeft == cur) {
                                 next = parent;
                             } else {
                                 cur = parent;
-                                parent = (StreamRequest*)(parent->uParent & ~uintptr_t(1));
+                                parent = (StreamRequest*)(parent->ParentAndBlack & ~uintptr_t(1));
                             }
                         }
                     }
-                    pBestNode = next;
+                    pLowest = next;
                 }
                 BSTIntrusiveRBTree_Remove_BGSDistantTreeBlock(pReq);
-                StreamRequest** ppSlot = pReq->ppSlot;
-                *ppSlot = pSentinel;
+                StreamRequest** ppSlot = pReq->ppTableSlot;
+                *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppSlot = 0;
-                --uiActiveCount;
+                pReq->ppTableSlot = 0;
+                --TableActive;
                 pdead = pReq;
                 pReq->pRight = oldHead;
             }
@@ -2223,9 +2223,9 @@ template <class HandleT, uint32_t M>
 struct StreamerTraits {
     struct StreamRequest {
         uint8_t unk00[0x18];
-        StreamRequest* pNext;
+        StreamRequest* pRight; // here a list link: next
         uint8_t unk20[0x18];
-        HandleT hEntry;
+        HandleT pEntry;
     };
 };
 typedef Entry<BGSDistantTreeBlock*, EntryDBTraits<BGSBttDB::DBTraits, EntryDB<BGSBttDB::DBTraits> >::CArgs> TargetEntry;
@@ -2277,8 +2277,8 @@ public:
 
     __forceinline void ReleaseRequestImpl(ReqT* apReq) {
         BSResource::TargetHandle hTmp;
-        hTmp.pEntry = apReq->hEntry.pEntry;
-        apReq->hEntry.pEntry = 0;
+        hTmp.pEntry = apReq->pEntry.pEntry;
+        apReq->pEntry.pEntry = 0;
         uint32_t uiIdx = static_cast<uint32_t>(apReq - aRequests);
         aArgs[uiIdx].~RequestArgs();
         kFreeQueue.Add(apReq);
@@ -2296,7 +2296,7 @@ void BSResource::Streamer<BSResource::TargetHandle, 1024>::ReleaseRequestList(
     typedef BSResource::StreamerTraits<BSResource::TargetHandle, 1024>::StreamRequest ReqT;
     ReqT* pCur = apHead;
     while (pCur) {
-        ReqT* pNext = pCur->pNext;
+        ReqT* pNext = pCur->pRight;
         ReleaseRequestImpl(pCur);
         pCur = pNext;
     }

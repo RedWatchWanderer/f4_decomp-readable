@@ -48,7 +48,7 @@ public:
     BSFixedString();
     ~BSFixedString();
 
-    uint8_t data[0x8];
+    uint8_t pData[0x8];
 };
 
 struct BSResource_RHandleType_BSResource_Entry_NiPointe_7fd5

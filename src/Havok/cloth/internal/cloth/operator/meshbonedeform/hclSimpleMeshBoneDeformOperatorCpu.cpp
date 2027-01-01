@@ -10,7 +10,7 @@ namespace ns_hclSimpleMeshBoneDeformOperator_ctor_hclSimpleMeshBoneDeformOperato
 // src: PC_PDB_2019 0x141ebc6b0
 
 struct hkStringPtr {
-    const char* m_ptr;
+    const char* m_stringAndFlag;
 };
 
 extern "C" {
@@ -29,8 +29,8 @@ struct hkArray {
 class hclOperator : public hkReferencedObject {
 public:
     hkStringPtr m_name;
-    int         m_field18;
-    hclOperator() { hkStringPtr_ctor_char(&m_name, nullptr); m_field18 = 0x11; }
+    int         m_type;
+    hclOperator() { hkStringPtr_ctor_char(&m_name, nullptr); m_type = 0x11; }
     virtual void op() {}
 };
 
@@ -82,29 +82,29 @@ struct TargetBone {
 struct BoneSource {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_clothData;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_simClothInstances_m_data;
     uint64_t unk28;
-    TargetBone** bones;
+    TargetBone** m_buffers_m_data;
 };
 
 struct SimpleMeshBoneDeformOperator {
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t unk08;
+    uint32_t m_memSizeAndRefCount;
     uint32_t unk0c;
     uint32_t unk10;
     uint32_t unk14;
-    uint32_t unk18;
+    uint32_t m_type;
     uint32_t unk1c;
-    int32_t boneIndex;
+    int32_t m_inputBufferIdx;
 };
 
 uint8_t* hclSimpleMeshBoneDeformOperator_spuSupported(SimpleMeshBoneDeformOperator* self, uint8_t* out, BoneSource* source)
 {
-    int32_t index = self->boneIndex;
-    TargetBone** bones = source->bones;
+    int32_t index = self->m_inputBufferIdx;
+    TargetBone** bones = source->m_buffers_m_data;
     TargetBone* bone = bones[index];
     if (bone->unk18 > 0x400u) {
         *out = 0;
@@ -120,7 +120,7 @@ struct Object;
 struct Object
 {
 	char pad00[0x20];
-	unsigned int u20;
+	unsigned int m_inputBufferIdx;
 };
 
 void hclBufferUsageTracker_flagTrianglesRead(unsigned __int64, unsigned int);
@@ -128,8 +128,8 @@ void hclBufferUsageTracker_flagAllVerticesRead(unsigned __int64, unsigned int, u
 
 void hclSimpleMeshBoneDeformOperator_getBufferUsage(Object* apThis, unsigned __int64 auiArg1)
 {
-	hclBufferUsageTracker_flagTrianglesRead(auiArg1, apThis->u20);
-	hclBufferUsageTracker_flagAllVerticesRead(auiArg1, apThis->u20, 0);
+	hclBufferUsageTracker_flagTrianglesRead(auiArg1, apThis->m_inputBufferIdx);
+	hclBufferUsageTracker_flagAllVerticesRead(auiArg1, apThis->m_inputBufferIdx, 0);
 }
 
 // @f4 0x141ebc7c0  Havok/cloth/internal/cloth/operator/meshbonedeform/hclSimpleMeshBoneDeformOperatorCpu.cpp:144
@@ -153,16 +153,16 @@ struct hclSimpleMeshBoneDeformOperator
 {
     uint8_t unknown000[0x24];
     uint32_t m_outputTransformSetIdx;
-    TriangleBonePair* entries;
-    int32_t count;
+    TriangleBonePair* m_triangleBonePairs_m_data;
+    int32_t m_triangleBonePairs_m_size;
 };
 
 void hclSimpleMeshBoneDeformOperator_getTransformSetUsage(const hclSimpleMeshBoneDeformOperator* object, hclTransformSetUsageTracker& tracker)
 {
-    int64_t count = object->count;
+    int64_t count = object->m_triangleBonePairs_m_size;
     for (int64_t index = 0; index < count; ++index)
     {
-        tracker.flagTransformWritten(object->m_outputTransformSetIdx, object->entries[index].m_boneOffset >> 6, (hclTransformSetUsage::Component)::hclTransformSetUsage::COMPONENT_TRANSFORM);
+        tracker.flagTransformWritten(object->m_outputTransformSetIdx, object->m_triangleBonePairs_m_data[index].m_boneOffset >> 6, (hclTransformSetUsage::Component)::hclTransformSetUsage::COMPONENT_TRANSFORM);
     }
 }
 }   // namespace ns_hclSimpleMeshBoneDeformOperator_getTransformSetUsage

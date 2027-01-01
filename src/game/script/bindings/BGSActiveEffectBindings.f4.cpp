@@ -9,15 +9,15 @@
 // @f4 0x141385390  bsscript/bsscripttypetraitsobject.inl:44
 struct _141385390_TypeInfo {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct _141385390_TypePtr {
-    _141385390_TypeInfo* ptr;
-    _141385390_TypePtr() : ptr(0) {}
+    _141385390_TypeInfo* pPtr;
+    _141385390_TypePtr() : pPtr(0) {}
     ~_141385390_TypePtr() {
-        _141385390_TypeInfo* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+        _141385390_TypeInfo* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
     }
@@ -31,8 +31,8 @@ struct _141385390_VarType {
 };
 
 struct _141385390_Variable {
-    _141385390_VarType type;
-    uint64_t value;
+    _141385390_VarType VarType;
+    uint64_t uiValue;
 };
 
 struct _141385390_Policy {
@@ -104,18 +104,18 @@ static inline void InitType_141385390(_141385390_VarType* t) {
 
 static inline void ResetVar_141385390(_141385390_Variable* v, const _141385390_VarType& t) {
     _141385390_Variable old;
-    old.type = v->type;
-    v->type = t;
-    old.value = v->value;
-    v->value = 0;
+    old.VarType = v->VarType;
+    v->VarType = t;
+    old.uiValue = v->uiValue;
+    v->uiValue = 0;
     BSScript_Variable_Cleanup(&old);
 }
 
 // Binds a script object of VM type 0x41 and stores it in the output variable.
 // src: reasoned name
 _141385390_Variable* BindScriptObject_141385390(_141385390_Variable* out, void* obj, _141385390_VM* vm) {
-    InitType_141385390(&out->type);
-    out->value = 0;
+    InitType_141385390(&out->VarType);
+    out->uiValue = 0;
     if (obj) {
         _141385390_VarType vt;
         {
@@ -123,7 +123,7 @@ _141385390_Variable* BindScriptObject_141385390(_141385390_Variable* out, void* 
             _141385390_VarType tmp;
             _141385390_VarType def;
             _141385390_VarType* p;
-            if (vm->ResolveType(0x41, &tp.ptr)) {
+            if (vm->ResolveType(0x41, &tp.pPtr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -153,7 +153,7 @@ _141385390_Variable* BindScriptObject_141385390(_141385390_Variable* out, void* 
 // @f4 0x141385760  bsscript/BSScriptIVirtualMachine.h:548
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     ~BSFixedString();
 };
 
@@ -283,19 +283,19 @@ struct TypeInfo_141385c20
 };
 
 // A script variable: a type word and a value word. Releases its contents when it goes out of scope.
-struct Variable_141385c20
+struct BSScript_Variable
 {
-	~Variable_141385c20() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+	~BSScript_Variable() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
 
 	// Takes over the other variable's contents by exchanging them with its own.
-	Variable_141385c20& operator=(Variable_141385c20&& arOther)
+	BSScript_Variable& operator=(BSScript_Variable&& arOther)
 	{
-		std::swap(arOther.kType, kType);
+		std::swap(arOther.VarType, VarType);
 		std::swap(arOther.uiValue, uiValue);
 		return *this;
 	}
 
-	TypeInfo_141385c20 kType;  // 00
+	TypeInfo_141385c20 VarType;  // 00
 	uint64_t uiValue;          // 08
 };
 
@@ -307,15 +307,15 @@ void* BSScript_Internal_CreateVarFromValue_EffectSetting_BGSActiveEffectBindings
 
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_EffectSetting(Variable_141385c20& arSelf,
+bool BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_EffectSetting(BSScript_Variable& arSelf,
 	Return_141385c20* (*apStub)(IVirtualMachine_141385c20*, unsigned int, Self_141385c20*), VirtualMachine_141385c20* apVM,
-	unsigned int auiStackID, Variable_141385c20& arRetValue)
+	unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_141385c20* self = reinterpret_cast<Self_141385c20*>(BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(*reinterpret_cast<const Variable_141385b80*>(&arSelf), *reinterpret_cast<IVirtualMachine_141385b80*>(apVM)));
 	bool bSuccess = false;
 	if (self) {
 		bSuccess = true;
-		Variable_141385c20 kResult;
+		BSScript_Variable kResult;
 		BSScript_Internal_CreateVarFromValue_EffectSetting_BGSActiveEffectBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_141385c20*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
@@ -330,11 +330,11 @@ struct ObjectTypeInfo {
     long uiRefCount;
 };
 
-struct TypePtr {
-    ObjectTypeInfo* ptr;
-    TypePtr() : ptr(0) {}
-    ~TypePtr() {
-        ObjectTypeInfo* p = ptr;
+struct BSTSmartPointer_BSScript_ObjectTypeInfo {
+    ObjectTypeInfo* pPtr;
+    BSTSmartPointer_BSScript_ObjectTypeInfo() : pPtr(0) {}
+    ~BSTSmartPointer_BSScript_ObjectTypeInfo() {
+        ObjectTypeInfo* p = pPtr;
         if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
@@ -355,16 +355,16 @@ struct IVirtualMachine {
 };
 
 
-extern "C" VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
+extern "C" VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, BSTSmartPointer_BSScript_ObjectTypeInfo* ptr, bool arr);
 
 // Resolves script object type 0x15 with fallback to raw type 1.
 // src: reasoned name
 VarType* ResolveScriptVarType(VarType* out, IVirtualMachine* vm) {
-    TypePtr tp;
+    BSTSmartPointer_BSScript_ObjectTypeInfo tp;
     VarType tmp;
     VarType def;
     VarType* p;
-    if (vm->ResolveType(0x15, &tp.ptr)) {
+    if (vm->ResolveType(0x15, &tp.pPtr)) {
         p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
     } else {
         *(uint64_t*)&def = 0;

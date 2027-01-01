@@ -49,9 +49,9 @@ struct NiPSysTurbulenceFieldModifier
 {
 	void* vtbl;
 	char pad08[0x48];
-	float frequency;       // +0x50
-	float frequencyTimer;  // +0x54
-	float lastUpdateTime;  // +0x58
+	float m_fFrequency;       // +0x50
+	float m_fFrequencyUpdateTime;  // +0x54
+	float m_fLastUpdateTime;  // +0x58
 	uint32_t pad5C;
 };
 
@@ -65,20 +65,20 @@ NiObject* NiPSysTurbulenceFieldModifier_CreateClone(NiPSysTurbulenceFieldModifie
 	if (memory) {
 		NiPSysFieldModifier_ctor(memory);
 		clone = (NiPSysTurbulenceFieldModifier*)memory;
-		clone->frequency = 0.0f;
+		clone->m_fFrequency = 0.0f;
 		clone->vtbl = &NiPSysTurbulenceFieldModifier_vftable;
-		clone->lastUpdateTime = -3.402823466e+38f;
-		clone->frequencyTimer = 10000.0f;
+		clone->m_fLastUpdateTime = -3.402823466e+38f;
+		clone->m_fFrequencyUpdateTime = 10000.0f;
 	} else
 		clone = 0;
 	NiPSysFieldModifier_CopyMembers(self, clone, &kCloning);
-	float frequency = self->frequency;
+	float frequency = self->m_fFrequency;
 	if (!(frequency >= 0.0001f)) {
-		clone->frequency = frequency;
-		clone->frequencyTimer = 10000.0f;
+		clone->m_fFrequency = frequency;
+		clone->m_fFrequencyUpdateTime = 10000.0f;
 	} else {
-		clone->frequency = frequency;
-		clone->frequencyTimer = 1.0f / frequency;
+		clone->m_fFrequency = frequency;
+		clone->m_fFrequencyUpdateTime = 1.0f / frequency;
 	}
 	save.Restore();
 	return (NiObject*)clone;
@@ -98,20 +98,20 @@ struct NiBinaryStream
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual size_t DoRead(void* buffer, size_t bytes);
-    size_t absolutePos;
+    size_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiStream
 {
     char pad000[0x398];
-    NiBinaryStream* istr;
+    NiBinaryStream* m_pkIstr;
 };
 
 struct NiPSysTurbulenceFieldModifier
 {
     char pad00[0x50];
-    float frequency;       // +0x50
-    float frequencyTimer;  // +0x54
+    float m_fFrequency;       // +0x50
+    float m_fFrequencyUpdateTime;  // +0x54
 };
 
 void NiPSysFieldModifier_LoadBinary(NiPSysTurbulenceFieldModifier* self, NiStream* stream);
@@ -119,19 +119,19 @@ void NiPSysFieldModifier_LoadBinary(NiPSysTurbulenceFieldModifier* self, NiStrea
 
 inline void StreamRead(NiStream* stream, float* value)
 {
-    NiBinaryStream* s = stream->istr;
-    s->absolutePos += s->DoRead(value, 4);
+    NiBinaryStream* s = stream->m_pkIstr;
+    s->m_uiAbsoluteCurrentPos += s->DoRead(value, 4);
 }
 
 void NiPSysTurbulenceFieldModifier_LoadBinary(NiPSysTurbulenceFieldModifier* self, NiStream& kStream)
 {
     NiPSysFieldModifier_LoadBinary(self, &kStream);
-    StreamRead(&kStream, &self->frequency);
-    float frequency = self->frequency;
+    StreamRead(&kStream, &self->m_fFrequency);
+    float frequency = self->m_fFrequency;
     if (!(frequency >= 0.0001f))
-        self->frequencyTimer = 10000.0f;
+        self->m_fFrequencyUpdateTime = 10000.0f;
     else
-        self->frequencyTimer = 1.0f / frequency;
+        self->m_fFrequencyUpdateTime = 1.0f / frequency;
 }
 }   // namespace ns_NiPSysTurbulenceFieldModifier_LoadBinary
 
@@ -283,11 +283,11 @@ namespace ns_NiPSysTurbulenceFieldModifier_ProcessClone {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 void NiPSysModifier_ProcessClone(NiObject* self, void* cloning);
 
-struct CloneMap {
+struct NiCloningProcess_TableType_NiObject_ptr_NiObject_ptr {
     struct Entry {
-        NiObject* key;
-        NiObject* value;
-        Entry* next;
+        NiObject* Key;
+        NiObject* Value;
+        Entry* pNext;
     };
 
     bool Lookup(NiObject* k, NiObject*& v) const
@@ -295,41 +295,41 @@ struct CloneMap {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)k, 0);
         Entry* result = 0;
-        if (entries) {
-            Entry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        if (pTable) {
+            Entry* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == k) {
+                    if (e->Key == k) {
                         result = e;
                         break;
                     }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         Entry* e = result;
         bool ok = e != 0;
         if (ok)
-            v = e->value;
+            v = e->Value;
         return ok;
     }
 
     uint32_t pad00;
-    uint32_t capacity;  // +0x04
+    uint32_t uiSize;  // +0x04
     uint64_t pad08;
-    Entry* sentinel;    // +0x10
+    Entry* pTerminator;    // +0x10
     uint64_t pad18;
-    Entry* entries;     // +0x20
+    Entry* pTable;     // +0x20
 };
 
 struct NiCloningProcess {
     void* pad00;
-    CloneMap cloneMap;  // +0x08
+    NiCloningProcess_TableType_NiObject_ptr_NiObject_ptr cloneMap;  // +0x08
 };
 
 struct NiPSysTurbulenceFieldModifier {
     char pad00[0x30];
-    NiObject* fieldObj; // +0x30
+    NiObject* m_pkFieldObj; // +0x30
 };
 
 void NiPSysTurbulenceFieldModifier_ProcessClone(NiPSysTurbulenceFieldModifier* self, NiCloningProcess& kCloning)
@@ -338,10 +338,10 @@ void NiPSysTurbulenceFieldModifier_ProcessClone(NiPSysTurbulenceFieldModifier* s
     NiObject* clone = 0;
     kCloning.cloneMap.Lookup((NiObject*)self, clone);
     NiPSysTurbulenceFieldModifier* dest = (NiPSysTurbulenceFieldModifier*)clone;
-    if (self->fieldObj) {
+    if (self->m_pkFieldObj) {
         NiObject* fieldClone;
-        bool cloned = kCloning.cloneMap.Lookup(self->fieldObj, fieldClone);
-        dest->fieldObj = cloned ? fieldClone : self->fieldObj;
+        bool cloned = kCloning.cloneMap.Lookup(self->m_pkFieldObj, fieldClone);
+        dest->m_pkFieldObj = cloned ? fieldClone : self->m_pkFieldObj;
     }
 }
 }   // namespace ns_NiPSysTurbulenceFieldModifier_ProcessClone
@@ -362,9 +362,9 @@ struct NiPSysTurbulenceFieldModifier
     NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier_ctor();
 
     uint8_t unk08[0x48];
-    float   frequency;      // 0x50
-    float   updateInterval; // 0x54
-    float   lastUpdate;     // 0x58
+    float   m_fFrequency;      // 0x50
+    float   m_fFrequencyUpdateTime; // 0x54
+    float   m_fLastUpdateTime;     // 0x58
 };
 
 // Constructor, written out by hand: base class, vtable, then the members.
@@ -372,9 +372,9 @@ NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::NiPSysTurbulenceFi
 {
     NiPSysFieldModifier_ctor(this);
     this->NiPSysTurbulenceFieldModifier::NiPSysTurbulenceFieldModifier();
-    frequency = 0.0f;
-    lastUpdate = -FLT_MAX;
-    updateInterval = 10000.0f;
+    m_fFrequency = 0.0f;
+    m_fLastUpdateTime = -FLT_MAX;
+    m_fFrequencyUpdateTime = 10000.0f;
     return this;
 }
 }   // namespace ns_NiPSysTurbulenceFieldModifier_ctor

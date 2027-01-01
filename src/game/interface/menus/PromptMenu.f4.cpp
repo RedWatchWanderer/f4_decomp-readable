@@ -480,7 +480,7 @@ protected:
 public:
     BSTArrayHeapAllocator shaderFXObjectsAllocator;
     BSTArrayBase shaderFXObjectsBase;
-    BSGFxShaderFXTarget* filterHolder;
+    BSGFxShaderFXTarget* pFilterHolder;
     ButtonHintBar* pButtonHintBar_mc__Myptr;
     void* CachedColorFXInfosA_pBuffer;
     void* unkA0;
@@ -624,15 +624,15 @@ extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 class IPromptMenuRequest {
 public:
     uint8_t pad00[0x18];
-    BSFixedStringCS message;      // +18
-    float duration;               // +20
+    BSFixedStringCS strPromptMessage;      // +18
+    float MessageDurationSecs;               // +20
 };
 
 // A timer counted down by hand.  src: PC_PDB_2019 (class name); layout src: reasoned
 struct ManualCountdownTimer {
-    float timeLeft;               // +00
-    float duration;               // +04
-    bool running;                 // +08
+    float TimeRemaining;               // +00
+    float CountdownDuration;               // +04
+    bool IsActive;                 // +08
 };
 
 // The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name and virtual order)
@@ -685,13 +685,13 @@ UI_MESSAGE_RESULTS PromptMenu::ProcessMessage(UIMessage& arMessage)
     case kMessage_Reshow:
         AcquireRequestObject(arMessage);
         if (spRequestObj) {
-            Scaleform::GFx::Value arg(spRequestObj->message.QString());
+            Scaleform::GFx::Value arg(spRequestObj->strPromptMessage.QString());
             menuObj.SetMember("message", arg);
             // The timer counts whole milliseconds.
-            float time = static_cast<float>(static_cast<unsigned int>(spRequestObj->duration * 1000.0f)) * 0.001f;
-            DisplayTimer.running = true;
-            DisplayTimer.timeLeft = time;
-            DisplayTimer.duration = time;
+            float time = static_cast<float>(static_cast<unsigned int>(spRequestObj->MessageDurationSecs * 1000.0f)) * 0.001f;
+            DisplayTimer.IsActive = true;
+            DisplayTimer.TimeRemaining = time;
+            DisplayTimer.CountdownDuration = time;
             UpdateVisibility();
         } else {
             UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
@@ -718,8 +718,8 @@ public:
         void ObjectRelease(Value* val, void* data);
     };
 
-    ObjectInterface* objectInterface;
-    uint32_t type;
+    ObjectInterface* pObjectInterface;
+    uint32_t Type;
     union {
         const char* str;
         const char** managedStr;
@@ -727,7 +727,7 @@ public:
     };
 
     bool IsManaged() const {
-        return ((type >> 6) & 1) != 0;
+        return ((Type >> 6) & 1) != 0;
     }
 
     const char* GetString() const {
@@ -739,19 +739,19 @@ public:
 
     __forceinline void SetString(const char* s) {
         if (IsManaged()) {
-            objectInterface->ObjectRelease(this, data);
-            objectInterface = nullptr;
+            pObjectInterface->ObjectRelease(this, data);
+            pObjectInterface = nullptr;
         }
-        type = 6;
+        Type = 6;
         str = s;
     }
 };
 
 struct Params {
-    Value* retVal;
+    Value* pRetVal;
     uint8_t pad08[0x18];
-    Value* args;
-    uint32_t argCount;
+    Value* pArgs;
+    uint32_t ArgCount;
     uint32_t pad2C;
     uint32_t userData;
 };
@@ -760,7 +760,7 @@ struct Params {
 
 class BSFixedStringCS {
 public:
-    const char* data;
+    const char* pData;
     BSFixedStringCS(const char* s);
     ~BSFixedStringCS();
 };
@@ -792,7 +792,7 @@ extern "C" void atexit_PromptMenu_Call_strtemp();
 extern "C" int atexit(void (*func)());
 
 void PromptMenu_Call(PromptMenu* self, Scaleform::GFx::Params& params) {
-    if (params.userData == 0 && params.argCount == 1 && (params.args[0].type & 0x8F) == 6) {
+    if (params.userData == 0 && params.ArgCount == 1 && (params.pArgs[0].Type & 0x8F) == 6) {
         if ((S3_PromptMenu & 1) == 0) {
             S3_PromptMenu |= 1;
             strtemp.data = nullptr;
@@ -800,9 +800,9 @@ void PromptMenu_Call(PromptMenu* self, Scaleform::GFx::Params& params) {
             strtemp.capacity = 0;
             atexit(atexit_PromptMenu_Call_strtemp);
         }
-        BSFixedStringCS strinput(params.args[0].GetString());
+        BSFixedStringCS strinput(params.pArgs[0].GetString());
         UIUtils::GetButtonHTMLFromUserEvent(strinput, strtemp, 0);
-        params.retVal->SetString(strtemp.c_str());
+        params.pRetVal->SetString(strtemp.c_str());
     }
 }
 }   // namespace ns_PromptMenu_Call
@@ -833,7 +833,7 @@ public:
     void BSFixedStringCS_ctor_2(const RefHandle& other);
     void BSFixedStringCS_dtor();
 
-    void* ptr;
+    void* pData;
 };
 
 struct PendingRequest
@@ -846,16 +846,16 @@ template <class T>
 struct Optional
 {
     Optional(const Optional& other) :
-        engaged(false)
+        hasValue(false)
     {
-        if (other.engaged) {
+        if (other.hasValue) {
             new (storage) T(other.Get());
-            engaged = true;
+            hasValue = true;
         }
     }
     ~Optional()
     {
-        if (engaged) {
+        if (hasValue) {
             Get().~T();
         }
     }
@@ -867,13 +867,13 @@ struct Optional
         char storage[sizeof(T)];
         void* alignment;
     };
-    bool engaged;
+    bool hasValue;
 };
 
-struct RequestState
+struct BSTValueEventSink_SaveLoadMessageStringEvent_BSTEventValueData
 {
-    Optional<PendingRequest> request;
-    bool flag;
+    Optional<PendingRequest> OptionalValue;
+    bool EventReceived;
 };
 
 struct BSAutoLock
@@ -902,10 +902,10 @@ public:
     void IMenu_SetMenuCanBeVisible(bool idle);
     void PromptMenu_UpdateVisibility();
 
-    RequestState GetRequestState()
+    BSTValueEventSink_SaveLoadMessageStringEvent_BSTEventValueData GetRequestState()
     {
-        BSAutoLock guard(lock);
-        return state;
+        BSAutoLock guard(SaveLoadMessage_DataLock);
+        return SaveLoadMessage_EventDataStruct;
     }
 
     uint64_t unk00;
@@ -944,13 +944,13 @@ public:
     uint64_t unk108;
     uint64_t unk110;
     uint64_t unk118;
-    RequestState state;
-    BSSpinLock lock;
+    BSTValueEventSink_SaveLoadMessageStringEvent_BSTEventValueData SaveLoadMessage_EventDataStruct;
+    BSSpinLock SaveLoadMessage_DataLock;
 };
 
 void PromptMenu::PromptMenu_UpdateVisibility()
 {
-    const bool idle = !UI_GetMenuOpen_BSTArray(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, &OverridingMenusA_pBuffer) && !GetRequestState().request.engaged;
+    const bool idle = !UI_GetMenuOpen_BSTArray(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, &OverridingMenusA_pBuffer) && !GetRequestState().OptionalValue.hasValue;
     IMenu_SetMenuCanBeVisible(idle);
 }
 }   // namespace ns_PromptMenu_UpdateVisibility
@@ -1015,7 +1015,7 @@ protected:
 public:
     virtual ~UIMessage();
 
-    BSFixedString strMenu;              // 0x08
+    BSFixedString Menu;              // 0x08
     UI_MESSAGE_TYPE eType;              // 0x10
 };
 
@@ -1075,8 +1075,8 @@ struct SmallArray {
 
 struct Container {
     char field_000[8];
-    SmallArray array;
-    BSSpinLock lock;
+    SmallArray MessagesA;
+    BSSpinLock UIMessagesLock;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, int spin);
@@ -1096,11 +1096,11 @@ struct SpinLockGuard {
 // Hands an object to a helper, then appends it to the container's array under the lock.
 void UIMessageQueue_AddMessage_UIMessage(Container* self, void* source, int count, Object** objectSlot)
 {
-    SpinLockGuard guard(&self->lock);
+    SpinLockGuard guard(&self->UIMessagesLock);
     UIMessage_SetMenuAndType(*objectSlot, source, count);
     Object* object = *objectSlot;
     *objectSlot = 0;
-    SmallArray* array = &self->array;
+    SmallArray* array = &self->MessagesA;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512> > functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity & 0x7fffffff, 8);
     Object** data = (array->allocator.capacity & 0x80000000) ? reinterpret_cast<Object**>(&array->allocator.localData) : static_cast<Object**>(array->allocator.heapData);

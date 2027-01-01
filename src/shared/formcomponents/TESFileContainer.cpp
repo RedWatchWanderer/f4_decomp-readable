@@ -122,8 +122,8 @@ struct SourceObject;
 
 // Layout of the input container: pointer array at +0, element count at +8.
 struct SourceArray {
-    SourceObject** objects;
-    uint32_t count;
+    SourceObject** pElements;
+    uint32_t uiNumElements;
 };
 
 // A temporary array built on the stack while the filtered elements are gathered.
@@ -144,7 +144,7 @@ void MemoryManager_AutoScrapBuffer_dtor(void*** holder);
 // interned array object for the collected set (or null when nothing qualified).
 void* TESFileArray_RemoveNonMasters(SourceArray* self)
 {
-    uint32_t n = self->count;
+    uint32_t n = self->uiNumElements;
     if (n != 0) {
         TempArray temp;
         MemoryManager_AutoScrapBuffer_ctor_uint64(&temp.data, (uint64_t)n * 8u, 8u);
@@ -153,8 +153,8 @@ void* TESFileArray_RemoveNonMasters(SourceArray* self)
 
         void* result = nullptr;
         uint32_t kept = 0;
-        for (uint32_t i = 0; i < self->count; ++i) {
-            SourceObject* obj = self->objects[i];
+        for (uint32_t i = 0; i < self->uiNumElements; ++i) {
+            SourceObject* obj = self->pElements[i];
             if (obj != nullptr && TESFile_GetMaster(obj))
                 temp.cur[kept++] = obj;
         }
@@ -184,16 +184,16 @@ struct TESFileArray_IndexInArray_Array
 {
     uint32_t TESFileArray_IndexInArray(void* apFile) const;
 
-    void**   data;  // 0x00
-    uint32_t count; // 0x08
+    void**   pElements;  // 0x00
+    uint32_t uiNumElements; // 0x08
 };
 
 uint32_t TESFileArray_IndexInArray_Array::TESFileArray_IndexInArray(void* apFile) const
 {
     uint32_t I = 0;
-    for (; I < count; ++I)
+    for (; I < uiNumElements; ++I)
     {
-        if (data[I] == apFile)
+        if (pElements[I] == apFile)
             break;
     }
     return I;
@@ -209,8 +209,8 @@ template <class T>
 class BSStaticArray {
 public:
     void SetSize(uint32_t newSize);
-    T* data;
-    uint32_t size;
+    T* pElements;
+    uint32_t uiNumElements;
 };
 
 class TESFileArray : public BSStaticArray<TESFile*> {
@@ -218,18 +218,18 @@ class TESFileArray : public BSStaticArray<TESFile*> {
 
 TESFileArray* TESFileArray_ctor_BSStaticArray(TESFileArray* self, BSStaticArray<TESFile*>* arArray, TESFile* apEnd)
 {
-    self->data = 0;
-    self->size = 0;
-    uint32_t uisize = arArray->size + (apEnd ? 1 : -1);
+    self->pElements = 0;
+    self->uiNumElements = 0;
+    uint32_t uisize = arArray->uiNumElements + (apEnd ? 1 : -1);
     self->SetSize(uisize);
     uint32_t i = 0;
-    for (; i < arArray->size; ++i) {
+    for (; i < arArray->uiNumElements; ++i) {
         if (i >= uisize)
             break;
-        self->data[i] = arArray->data[i];
+        self->pElements[i] = arArray->pElements[i];
     }
     if (apEnd)
-        self->data[i] = apEnd;
+        self->pElements[i] = apEnd;
     return self;
 }
 }   // namespace ns_TESFileArray_ctor_BSStaticArray
@@ -265,8 +265,8 @@ namespace ns_TESFileArray_WouldEqual {
 struct TESFile;
 
 struct TESFileArray {
-    TESFile** data;
-    uint32_t size;
+    TESFile** pElements;
+    uint32_t uiNumElements;
 
     bool WouldEqual(const TESFileArray& arArray, TESFile* apLast) const;
 };
@@ -274,16 +274,16 @@ struct TESFileArray {
 // src: PC_PDB_2019 0x1401510c0
 bool TESFileArray::WouldEqual(const TESFileArray& arArray, TESFile* apLast) const
 {
-    uint32_t otherSize = arArray.size;
-    bool bres = (size - 1 == otherSize);
+    uint32_t otherSize = arArray.uiNumElements;
+    bool bres = (uiNumElements - 1 == otherSize);
     uint32_t I = 0;
     if (bres) {
         while (bres && I < otherSize) {
-            bres = (data[I] == arArray.data[I]);
+            bres = (pElements[I] == arArray.pElements[I]);
             ++I;
         }
         if (bres) {
-            bres = (data[I] == apLast);
+            bres = (pElements[I] == apLast);
         }
     }
     return bres;
@@ -618,23 +618,23 @@ extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t alig
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct BSStaticArray_TESFile_AllocateElements_Struct
+struct BSStaticArray_TESFile_ptr
 {
-    void* data;
-    uint32_t count;
+    void* pElements;
+    uint32_t uiNumElements;
 };
 
-extern "C" void BSStaticArray_TESFile_AllocateElements(BSStaticArray_TESFile_AllocateElements_Struct* self)
+extern "C" void BSStaticArray_TESFile_AllocateElements(BSStaticArray_TESFile_ptr* self)
 {
-    uint32_t count = self->count;
+    uint32_t count = self->uiNumElements;
     if (count != 0) {
         uint64_t uisize = static_cast<uint64_t>(count) << 3;
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        self->data = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uisize, 0, false);
+        self->pElements = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uisize, 0, false);
     } else {
-        self->data = nullptr;
+        self->pElements = nullptr;
     }
 }
 }   // namespace ns_BSStaticArray_TESFile_AllocateElements
@@ -703,28 +703,28 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
-struct Buffer
+struct BSStaticArray_TESFile_ptr
 {
-    void* data;     // 0x00
-    int size;       // 0x08
+    void* pElements;     // 0x00
+    int uiNumElements;       // 0x08
 
     void BSStaticArray_TESFile_AllocateElements();
     void BSStaticArray_TESFile_SetSize(int newSize);
 };
 
-void Buffer::BSStaticArray_TESFile_SetSize(int aiNumElements)
+void BSStaticArray_TESFile_ptr::BSStaticArray_TESFile_SetSize(int aiNumElements)
 {
-    if (aiNumElements != size)
+    if (aiNumElements != uiNumElements)
     {
-        void* old = data;
+        void* old = pElements;
         if (old)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, old, false);
-            data = 0;
+            pElements = 0;
         }
-        size = aiNumElements;
+        uiNumElements = aiNumElements;
         BSStaticArray_TESFile_AllocateElements();
     }
 }

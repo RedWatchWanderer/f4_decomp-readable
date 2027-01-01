@@ -53,6 +53,6 @@ struct BaseMember {void* field0;void hkStringPtr_dtor();};
 struct hclOperator:hkBaseObject {void* field8;BaseMember member;void* field18;virtual ~hclOperator(){member.hkStringPtr_dtor();}};
 struct Entry {unsigned __int64 field0,field8,field10,field18,field20,field28,field30,field38;};
 // src: original RTTI vtable symbols hclSimpleMeshBoneDeformOperator, hclOperator, hkBaseObject.
-struct hclSimpleMeshBoneDeformOperator:hclOperator {void* field20;Array<int> indices;Array<Entry> entries;virtual ~hclSimpleMeshBoneDeformOperator();};
-hclSimpleMeshBoneDeformOperator::~hclSimpleMeshBoneDeformOperator(){entries.Clear(hkContainerHeapAllocator_s_alloc);indices.Clear(hkContainerHeapAllocator_s_alloc);}
+struct hclSimpleMeshBoneDeformOperator:hclOperator {void* field20;Array<int> m_triangleBonePairs;Array<Entry> m_localBoneTransforms;virtual ~hclSimpleMeshBoneDeformOperator();};
+hclSimpleMeshBoneDeformOperator::~hclSimpleMeshBoneDeformOperator(){m_localBoneTransforms.Clear(hkContainerHeapAllocator_s_alloc);m_triangleBonePairs.Clear(hkContainerHeapAllocator_s_alloc);}
 }   // namespace ns_hclSimpleMeshBoneDeformOperator_dtor

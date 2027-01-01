@@ -78,17 +78,17 @@ private:
     EventBinding firstEvent;
     EventBinding secondEvent;
     EventBinding thirdEvent;
-    bool firstWasTrue;
-    bool secondWasTrue;
-    bool thirdWasTrue;
+    bool m_bSlot1ActivatedLastFrame;
+    bool m_bSlot2ActivatedLastFrame;
+    bool m_bSlot3ActivatedLastFrame;
 };
 
 BSEventOnFalseToTrueModifier::BSEventOnFalseToTrueModifier() : hkbModifier(kEventOnFalseToTrue)
 {
     nodeFlags |= kHasInternalState;
-    firstWasTrue = false;
-    secondWasTrue = false;
-    thirdWasTrue = false;
+    m_bSlot1ActivatedLastFrame = false;
+    m_bSlot2ActivatedLastFrame = false;
+    m_bSlot3ActivatedLastFrame = false;
 }
 }   // namespace ns_BSEventOnFalseToTrueModifier_ctor
 
@@ -110,7 +110,7 @@ public:
     virtual ~hkbNode();
 
     char unk08[0x30 - 0x08];
-    uint64_t flags;   // 30
+    uint64_t m_userData;   // 30
     char unk38[0x43 - 0x38];
     uint8_t m_type;   // 43
     char unk44[0x50 - 0x44];
@@ -133,15 +133,15 @@ public:
     virtual ~BSEventOnFalseToTrueModifier();
 
     char unk58[0xa0 - 0x58];
-    bool previousValue1;       // a0
-    bool previousValue2;       // a1
-    bool triggered;            // a2
+    bool m_bSlot1ActivatedLastFrame;       // a0
+    bool m_bSlot2ActivatedLastFrame;       // a1
+    bool m_bSlot3ActivatedLastFrame;            // a2
 };
 
 BSEventOnFalseToTrueModifier::BSEventOnFalseToTrueModifier(hkFinishLoadedObjectFlag flag)
-    : hkbModifier(flag), previousValue1(false), previousValue2(false), triggered(false)
+    : hkbModifier(flag), m_bSlot1ActivatedLastFrame(false), m_bSlot2ActivatedLastFrame(false), m_bSlot3ActivatedLastFrame(false)
 {
-    flags |= 2;
+    m_userData |= 2;
     if (flag.m_finishing)
         m_type = 0x6e;
 }
@@ -207,10 +207,10 @@ struct Object4
 
 struct StackObj20
 {
-    int m0;
+    int m_id;
     bool pad4[0x4];
-    void* m8;
-    void* __restrict m10;
+    void* m_payload;
+    void* __restrict m_sender;
 };
 
 void* hkQueue_hkbEvent_enqueue(void*, void*);
@@ -233,25 +233,25 @@ void BSEventOnFalseToTrueModifier_update(Object4* apArg1, Object* __restrict apA
         if (((!apArg1->ma0 && apArg1->m58) && apArg1->m59 != 0) && apArg1->m60 != -1)
         {
             void* value3 = apArg1->m68;
-            tmp.m0 = apArg1->m60;
-            tmp.m10 = apArg1;
-            tmp.m8 = value3;
+            tmp.m_id = apArg1->m60;
+            tmp.m_sender = apArg1;
+            tmp.m_payload = value3;
             if (0 != value2)
             {
                 auto t1 = apArg1->m60;
                 int result = value2->vf4(((t1)));
-                tmp.m0 = result;
+                tmp.m_id = result;
             }
             hkQueue_hkbEvent_enqueue(value, &tmp);
         }
         if (((0 == apArg1->ma1 && apArg1->m70 != 0) && apArg1->m71 != 0) && apArg1->m78 != -1)
         {
-            tmp.m0 = apArg1->m78;
-            tmp.m10 = apArg1;
-            tmp.m8 = (((apArg1->m80)));
+            tmp.m_id = apArg1->m78;
+            tmp.m_sender = apArg1;
+            tmp.m_payload = (((apArg1->m80)));
             if (value2 != 0)
             {
-                tmp.m0 = (value2->vf4((((&apArg1->m78)[0]))));
+                tmp.m_id = (value2->vf4((((&apArg1->m78)[0]))));
             }
             hkQueue_hkbEvent_enqueue(value, &tmp);
         }
@@ -259,12 +259,12 @@ void BSEventOnFalseToTrueModifier_update(Object4* apArg1, Object* __restrict apA
         {
             int value12;
             value12 = apArg1->m90;
-            tmp.m0 = (&apArg1->m90)[0];
-            tmp.m10 = apArg1;
-            tmp.m8 = (apArg1->m98);
+            tmp.m_id = (&apArg1->m90)[0];
+            tmp.m_sender = apArg1;
+            tmp.m_payload = (apArg1->m98);
             if (value2 != 0)
             {
-                tmp.m0 = (value2->vf4(value12));
+                tmp.m_id = (value2->vf4(value12));
             }
             hkQueue_hkbEvent_enqueue(value, &tmp);
         }
@@ -319,16 +319,16 @@ public:
     virtual bool isValid(void* unused, Report* report);
 
     char pad08[0x60 - 0x8];
-    int event0;             // 0x60
+    int m_EventToSend1_m_id;             // 0x60
     char pad64[0x78 - 0x64];
-    int event1;             // 0x78
+    int m_EventToSend2_m_id;             // 0x78
     char pad7c[0x90 - 0x7c];
-    int event2;             // 0x90
+    int m_EventToSend3_m_id;             // 0x90
 };
 
 bool BSEventOnFalseToTrueModifier::isValid(void* unused, Report* report)
 {
-    if (event0 == -1 && event1 == -1 && event2 == -1)
+    if (m_EventToSend1_m_id == -1 && m_EventToSend2_m_id == -1 && m_EventToSend3_m_id == -1)
         hkStringPtr_operator_assign_char(report, "At least one event has to be valid.");
     return hkStringPtr_getLength(report) == 0;
 }
@@ -380,18 +380,18 @@ struct BSEventOnFalseToTrueModifier
     void hkbNode_dtor();
 
     unsigned char pad00[0x68];
-    Ref16Ptr third;
+    Ref16Ptr m_EventToSend1_m_payload;
     unsigned char pad70[0x10];
-    Ref16Ptr second;
+    Ref16Ptr m_EventToSend2_m_payload;
     unsigned char pad88[0x10];
-    Ref16Ptr first;
+    Ref16Ptr m_EventToSend3_m_payload;
 };
 
 void BSEventOnFalseToTrueModifier::BSEventOnFalseToTrueModifier_dtor()
 {
-    first.Reset();
-    second.Reset();
-    third.Reset();
+    m_EventToSend3_m_payload.Reset();
+    m_EventToSend2_m_payload.Reset();
+    m_EventToSend1_m_payload.Reset();
     hkbNode_dtor();
 }
 }   // namespace ns_BSEventOnFalseToTrueModifier_dtor

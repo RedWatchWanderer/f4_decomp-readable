@@ -45,18 +45,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140446E00 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESExitFurnitureEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140446E00();
+    BSTEventSource_TESExitFurnitureEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140446E00::LockedLists140446E00() : flag(false)
+BSTEventSource_TESExitFurnitureEvent::BSTEventSource_TESExitFurnitureEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESExitFurnitureEvent_ctor
@@ -84,17 +84,17 @@ struct SinkArray {
 };
 
 struct BSTEventSource {
-    EventLock lock;
-    SinkArray sinks;
-    SinkArray addBuffer;
-    SinkArray removeBuffer;
-    bool notifying;
+    EventLock mLock;
+    SinkArray pSinksA;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    bool cNotifying;
 
     BSTEventSource();
 };
 
 BSTEventSource::BSTEventSource() {
-    notifying = false;
+    cNotifying = false;
 }
 }   // namespace ns_BSTEventSource_TESFormDeleteEvent_ctor
 
@@ -125,18 +125,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140446EE0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESFormIDRemapEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140446EE0();
+    BSTEventSource_TESFormIDRemapEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140446EE0::LockedLists140446EE0() : flag(false)
+BSTEventSource_TESFormIDRemapEvent::BSTEventSource_TESFormIDRemapEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESFormIDRemapEvent_ctor
@@ -154,18 +154,18 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class LocalBSTEventSource {
+class BSTEventSource_TESFurnitureEvent {
 public:
-    LocalBSTEventSource();
-    EventSourceSpinLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
+    BSTEventSource_TESFurnitureEvent();
+    EventSourceSpinLock mLock;
+    EventSinkArray pSinksA;
+    EventSinkArray pPendingRegistersA;
+    EventSinkArray pPendingUnregistersA;
+    bool cNotifying;
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
+BSTEventSource_TESFurnitureEvent::BSTEventSource_TESFurnitureEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESFurnitureEvent_ctor
@@ -193,17 +193,17 @@ struct SinkArray {
 };
 
 struct BSTEventSource {
-    EventLock lock;
-    SinkArray sinks;
-    SinkArray addBuffer;
-    SinkArray removeBuffer;
-    bool notifying;
+    EventLock mLock;
+    SinkArray pSinksA;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    bool cNotifying;
 
     BSTEventSource();
 };
 
 BSTEventSource::BSTEventSource() {
-    notifying = false;
+    cNotifying = false;
 }
 }   // namespace ns_BSTEventSource_TESGrabReleaseEvent_ctor
 
@@ -234,18 +234,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESInitScriptEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists();
+    BSTEventSource_TESInitScriptEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists::LockedLists() : flag(false)
+BSTEventSource_TESInitScriptEvent::BSTEventSource_TESInitScriptEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESInitScriptEvent_ctor
@@ -277,18 +277,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists1404470A0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESLimbCrippleEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists1404470A0();
+    BSTEventSource_TESLimbCrippleEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists1404470A0::LockedLists1404470A0() : flag(false)
+BSTEventSource_TESLimbCrippleEvent::BSTEventSource_TESLimbCrippleEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESLimbCrippleEvent_ctor
@@ -316,17 +316,17 @@ struct SinkArray {
 };
 
 struct BSTEventSource {
-    EventLock lock;
-    SinkArray sinks;
-    SinkArray addBuffer;
-    SinkArray removeBuffer;
-    bool notifying;
+    EventLock mLock;
+    SinkArray pSinksA;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    bool cNotifying;
 
     BSTEventSource();
 };
 
 BSTEventSource::BSTEventSource() {
-    notifying = false;
+    cNotifying = false;
 }
 }   // namespace ns_BSTEventSource_TESLoadGameEvent_ctor
 
@@ -343,18 +343,18 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class LocalBSTEventSource {
+class BSTEventSource_TESLocationClearedEvent {
 public:
-    LocalBSTEventSource();
-    EventSourceSpinLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
+    BSTEventSource_TESLocationClearedEvent();
+    EventSourceSpinLock mLock;
+    EventSinkArray pSinksA;
+    EventSinkArray pPendingRegistersA;
+    EventSinkArray pPendingUnregistersA;
+    bool cNotifying;
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
+BSTEventSource_TESLocationClearedEvent::BSTEventSource_TESLocationClearedEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESLocationClearedEvent_ctor
@@ -386,18 +386,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists1404471F0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESLockChangedEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists1404471F0();
+    BSTEventSource_TESLockChangedEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists1404471F0::LockedLists1404471F0() : flag(false)
+BSTEventSource_TESLockChangedEvent::BSTEventSource_TESLockChangedEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESLockChangedEvent_ctor
@@ -425,17 +425,17 @@ struct SinkArray {
 };
 
 struct BSTEventSource {
-    EventLock lock;
-    SinkArray sinks;
-    SinkArray addBuffer;
-    SinkArray removeBuffer;
-    bool notifying;
+    EventLock mLock;
+    SinkArray pSinksA;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    bool cNotifying;
 
     BSTEventSource();
 };
 
 BSTEventSource::BSTEventSource() {
-    notifying = false;
+    cNotifying = false;
 }
 }   // namespace ns_BSTEventSource_TESMagicEffectApplyEvent_ctor
 
@@ -466,18 +466,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists1404472D0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESMagicWardHitEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists1404472D0();
+    BSTEventSource_TESMagicWardHitEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists1404472D0::LockedLists1404472D0() : flag(false)
+BSTEventSource_TESMagicWardHitEvent::BSTEventSource_TESMagicWardHitEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESMagicWardHitEvent_ctor
@@ -509,18 +509,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESObjectLoadedEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists();
+    BSTEventSource_TESObjectLoadedEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists::LockedLists() : flag(false)
+BSTEventSource_TESObjectLoadedEvent::BSTEventSource_TESObjectLoadedEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESObjectLoadedEvent_ctor
@@ -548,17 +548,17 @@ struct SinkArray {
 };
 
 struct BSTEventSource {
-    EventLock lock;
-    SinkArray sinks;
-    SinkArray addBuffer;
-    SinkArray removeBuffer;
-    bool notifying;
+    EventLock mLock;
+    SinkArray pSinksA;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    bool cNotifying;
 
     BSTEventSource();
 };
 
 BSTEventSource::BSTEventSource() {
-    notifying = false;
+    cNotifying = false;
 }
 }   // namespace ns_BSTEventSource_TESObjectREFRTranslationEvent_ctor
 
@@ -575,18 +575,18 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class LocalBSTEventSource {
+class BSTEventSource_TESOnPCDialogueTargetEvent {
 public:
-    LocalBSTEventSource();
-    EventSourceSpinLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
+    BSTEventSource_TESOnPCDialogueTargetEvent();
+    EventSourceSpinLock mLock;
+    EventSinkArray pSinksA;
+    EventSinkArray pPendingRegistersA;
+    EventSinkArray pPendingUnregistersA;
+    bool cNotifying;
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
+BSTEventSource_TESOnPCDialogueTargetEvent::BSTEventSource_TESOnPCDialogueTargetEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESOnPCDialogueTargetEvent_ctor
@@ -618,18 +618,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESOpenCloseEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists();
+    BSTEventSource_TESOpenCloseEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists::LockedLists() : flag(false)
+BSTEventSource_TESOpenCloseEvent::BSTEventSource_TESOpenCloseEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESOpenCloseEvent_ctor
@@ -657,17 +657,17 @@ struct SinkArray {
 };
 
 struct BSTEventSource {
-    EventLock lock;
-    SinkArray sinks;
-    SinkArray addBuffer;
-    SinkArray removeBuffer;
-    bool notifying;
+    EventLock mLock;
+    SinkArray pSinksA;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    bool cNotifying;
 
     BSTEventSource();
 };
 
 BSTEventSource::BSTEventSource() {
-    notifying = false;
+    cNotifying = false;
 }
 }   // namespace ns_BSTEventSource_TESPackageEvent_ctor
 
@@ -698,18 +698,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESPerkEntryRunEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists();
+    BSTEventSource_TESPerkEntryRunEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists::LockedLists() : flag(false)
+BSTEventSource_TESPerkEntryRunEvent::BSTEventSource_TESPerkEntryRunEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESPerkEntryRunEvent_ctor
@@ -727,18 +727,18 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class LocalBSTEventSource {
+class BSTEventSource_TESPickNewIdleEvent {
 public:
-    LocalBSTEventSource();
-    EventSourceSpinLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
+    BSTEventSource_TESPickNewIdleEvent();
+    EventSourceSpinLock mLock;
+    EventSinkArray pSinksA;
+    EventSinkArray pPendingRegistersA;
+    EventSinkArray pPendingUnregistersA;
+    bool cNotifying;
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
+BSTEventSource_TESPickNewIdleEvent::BSTEventSource_TESPickNewIdleEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESPickNewIdleEvent_ctor
@@ -766,17 +766,17 @@ struct SinkArray {
 };
 
 struct BSTEventSource {
-    EventLock lock;
-    SinkArray sinks;
-    SinkArray addBuffer;
-    SinkArray removeBuffer;
-    bool notifying;
+    EventLock mLock;
+    SinkArray pSinksA;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    bool cNotifying;
 
     BSTEventSource();
 };
 
 BSTEventSource::BSTEventSource() {
-    notifying = false;
+    cNotifying = false;
 }
 }   // namespace ns_BSTEventSource_TESPickpocketFailedEvent_ctor
 
@@ -807,18 +807,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists1404476C0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESQuestInitEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists1404476C0();
+    BSTEventSource_TESQuestInitEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists1404476C0::LockedLists1404476C0() : flag(false)
+BSTEventSource_TESQuestInitEvent::BSTEventSource_TESQuestInitEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESQuestInitEvent_ctor
@@ -827,12 +827,12 @@ LockedLists1404476C0::LockedLists1404476C0() : flag(false)
 namespace ns_BSTEventSource_TESQuestStageEvent_ctor {
 struct ArrayStorage
 {
-    void* entries;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t iAllocSize;
 };
 struct ArraySize
 {
-    uint32_t count;
+    uint32_t iSize;
 };
 
 ArrayStorage* BSTArrayHeapAllocator_ctor(ArrayStorage* storage);
@@ -871,13 +871,13 @@ union BSSpinLock
 
 struct GuardedArrays
 {
-    BSSpinLock lock;
-    GuardedArrayStorage pending;
-    GuardedArrayStorage active;
-    GuardedArrayStorage completed;
-    bool updating;
+    BSSpinLock mLock;
+    GuardedArrayStorage pSinksA;
+    GuardedArrayStorage pPendingRegistersA;
+    GuardedArrayStorage pPendingUnregistersA;
+    bool cNotifying;
 
-    __forceinline GuardedArrays() : updating(false) {}
+    __forceinline GuardedArrays() : cNotifying(false) {}
     GuardedArrays* BSTEventSource_TESQuestStageEvent_ctor();
 };
 
@@ -911,17 +911,17 @@ struct SinkArray {
 };
 
 struct BSTEventSource {
-    EventLock lock;
-    SinkArray sinks;
-    SinkArray addBuffer;
-    SinkArray removeBuffer;
-    bool notifying;
+    EventLock mLock;
+    SinkArray pSinksA;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    bool cNotifying;
 
     BSTEventSource();
 };
 
 BSTEventSource::BSTEventSource() {
-    notifying = false;
+    cNotifying = false;
 }
 }   // namespace ns_BSTEventSource_TESQuestStageItemDoneEvent_ctor
 
@@ -938,18 +938,18 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class LocalBSTEventSource {
+class BSTEventSource_TESQuestStartStopEvent {
 public:
-    LocalBSTEventSource();
-    EventSourceSpinLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
+    BSTEventSource_TESQuestStartStopEvent();
+    EventSourceSpinLock mLock;
+    EventSinkArray pSinksA;
+    EventSinkArray pPendingRegistersA;
+    EventSinkArray pPendingUnregistersA;
+    bool cNotifying;
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
+BSTEventSource_TESQuestStartStopEvent::BSTEventSource_TESQuestStartStopEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESQuestStartStopEvent_ctor
@@ -981,18 +981,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESResetEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists();
+    BSTEventSource_TESResetEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists::LockedLists() : flag(false)
+BSTEventSource_TESResetEvent::BSTEventSource_TESResetEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESResetEvent_ctor
@@ -1020,17 +1020,17 @@ struct SinkArray {
 };
 
 struct BSTEventSource {
-    EventLock lock;
-    SinkArray sinks;
-    SinkArray addBuffer;
-    SinkArray removeBuffer;
-    bool notifying;
+    EventLock mLock;
+    SinkArray pSinksA;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    bool cNotifying;
 
     BSTEventSource();
 };
 
 BSTEventSource::BSTEventSource() {
-    notifying = false;
+    cNotifying = false;
 }
 }   // namespace ns_BSTEventSource_TESResolveNPCTemplatesEvent_ctor
 
@@ -1061,18 +1061,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESSceneActionEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists();
+    BSTEventSource_TESSceneActionEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists::LockedLists() : flag(false)
+BSTEventSource_TESSceneActionEvent::BSTEventSource_TESSceneActionEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESSceneActionEvent_ctor
@@ -1101,41 +1101,41 @@ struct BSSpinLock
 
 struct ListenerStorage
 {
-    void* entries;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t iAllocSize;
 };
 
-struct ListenerArray
+struct BSTArray_BSTEventSink_TESSceneEvent__ptr
 {
     ListenerStorage storage;
     uint32_t count;
 };
 
-struct EventSource
+struct BSTEventSource_TESSceneEvent
 {
-    BSSpinLock lock;
-    ListenerArray listeners;
-    ListenerArray pendingAdds;
-    ListenerArray pendingRemoves;
-    bool dispatching;
+    BSSpinLock mLock;
+    BSTArray_BSTEventSink_TESSceneEvent__ptr pSinksA;
+    BSTArray_BSTEventSink_TESSceneEvent__ptr pPendingRegistersA;
+    BSTArray_BSTEventSink_TESSceneEvent__ptr pPendingUnregistersA;
+    bool cNotifying;
 };
 
 void BSTArrayHeapAllocator_ctor(ListenerStorage* storage);
 void BSTArrayBase_ctor(uint32_t* count);
 
-inline void InitializeListeners(ListenerArray& listeners)
+inline void InitializeListeners(BSTArray_BSTEventSink_TESSceneEvent__ptr& listeners)
 {
     BSTArrayHeapAllocator_ctor(&listeners.storage);
     BSTArrayBase_ctor(&listeners.count);
 }
 
-EventSource* BSTEventSource_TESSceneEvent_ctor(EventSource* source)
+BSTEventSource_TESSceneEvent* BSTEventSource_TESSceneEvent_ctor(BSTEventSource_TESSceneEvent* source)
 {
-    source->lock.Reset();
-    InitializeListeners(source->listeners);
-    InitializeListeners(source->pendingAdds);
-    InitializeListeners(source->pendingRemoves);
-    source->dispatching = false;
+    source->mLock.Reset();
+    InitializeListeners(source->pSinksA);
+    InitializeListeners(source->pPendingRegistersA);
+    InitializeListeners(source->pPendingUnregistersA);
+    source->cNotifying = false;
     return source;
 }
 }   // namespace ns_BSTEventSource_TESSceneEvent_ctor
@@ -1163,17 +1163,17 @@ struct SinkArray {
 };
 
 struct BSTEventSource {
-    EventLock lock;
-    SinkArray sinks;
-    SinkArray addBuffer;
-    SinkArray removeBuffer;
-    bool notifying;
+    EventLock mLock;
+    SinkArray pSinksA;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    bool cNotifying;
 
     BSTEventSource();
 };
 
 BSTEventSource::BSTEventSource() {
-    notifying = false;
+    cNotifying = false;
 }
 }   // namespace ns_BSTEventSource_TESScenePhaseEvent_ctor
 
@@ -1204,18 +1204,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140447AB0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESSellEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140447AB0();
+    BSTEventSource_TESSellEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140447AB0::LockedLists140447AB0() : flag(false)
+BSTEventSource_TESSellEvent::BSTEventSource_TESSellEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESSellEvent_ctor
@@ -1247,18 +1247,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140447B20 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESSleepStartEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140447B20();
+    BSTEventSource_TESSleepStartEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140447B20::LockedLists140447B20() : flag(false)
+BSTEventSource_TESSleepStartEvent::BSTEventSource_TESSleepStartEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESSleepStartEvent_ctor
@@ -1290,18 +1290,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140447B90 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESSleepStopEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140447B90();
+    BSTEventSource_TESSleepStopEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140447B90::LockedLists140447B90() : flag(false)
+BSTEventSource_TESSleepStopEvent::BSTEventSource_TESSleepStopEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESSleepStopEvent_ctor
@@ -1333,18 +1333,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140447C00 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESSpellCastEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140447C00();
+    BSTEventSource_TESSpellCastEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140447C00::LockedLists140447C00() : flag(false)
+BSTEventSource_TESSpellCastEvent::BSTEventSource_TESSpellCastEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESSpellCastEvent_ctor
@@ -1376,18 +1376,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140447C70 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESSwitchRaceCompleteEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140447C70();
+    BSTEventSource_TESSwitchRaceCompleteEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140447C70::LockedLists140447C70() : flag(false)
+BSTEventSource_TESSwitchRaceCompleteEvent::BSTEventSource_TESSwitchRaceCompleteEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESSwitchRaceCompleteEvent_ctor
@@ -1419,18 +1419,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140447CE0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESTopicInfoEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140447CE0();
+    BSTEventSource_TESTopicInfoEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140447CE0::LockedLists140447CE0() : flag(false)
+BSTEventSource_TESTopicInfoEvent::BSTEventSource_TESTopicInfoEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESTopicInfoEvent_ctor
@@ -1462,18 +1462,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140447D50 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESTrackedStatsEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140447D50();
+    BSTEventSource_TESTrackedStatsEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140447D50::LockedLists140447D50() : flag(false)
+BSTEventSource_TESTrackedStatsEvent::BSTEventSource_TESTrackedStatsEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESTrackedStatsEvent_ctor
@@ -1505,18 +1505,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140447DC0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESTrapHitEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140447DC0();
+    BSTEventSource_TESTrapHitEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140447DC0::LockedLists140447DC0() : flag(false)
+BSTEventSource_TESTrapHitEvent::BSTEventSource_TESTrapHitEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESTrapHitEvent_ctor
@@ -1548,18 +1548,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140447E30 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESTriggerEnterEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140447E30();
+    BSTEventSource_TESTriggerEnterEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140447E30::LockedLists140447E30() : flag(false)
+BSTEventSource_TESTriggerEnterEvent::BSTEventSource_TESTriggerEnterEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESTriggerEnterEvent_ctor
@@ -1591,18 +1591,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140447EA0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESTriggerEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140447EA0();
+    BSTEventSource_TESTriggerEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140447EA0::LockedLists140447EA0() : flag(false)
+BSTEventSource_TESTriggerEvent::BSTEventSource_TESTriggerEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESTriggerEvent_ctor
@@ -1634,18 +1634,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140447F10 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESTriggerLeaveEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140447F10();
+    BSTEventSource_TESTriggerLeaveEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140447F10::LockedLists140447F10() : flag(false)
+BSTEventSource_TESTriggerLeaveEvent::BSTEventSource_TESTriggerLeaveEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESTriggerLeaveEvent_ctor
@@ -1677,18 +1677,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140447F80 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESUniqueIDChangeEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140447F80();
+    BSTEventSource_TESUniqueIDChangeEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140447F80::LockedLists140447F80() : flag(false)
+BSTEventSource_TESUniqueIDChangeEvent::BSTEventSource_TESUniqueIDChangeEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESUniqueIDChangeEvent_ctor
@@ -1720,18 +1720,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140447FF0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESWaitStartEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140447FF0();
+    BSTEventSource_TESWaitStartEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140447FF0::LockedLists140447FF0() : flag(false)
+BSTEventSource_TESWaitStartEvent::BSTEventSource_TESWaitStartEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESWaitStartEvent_ctor
@@ -1747,7 +1747,7 @@ struct WaitStopSinkArray {
 
 // The lock fields are aliased so the pair can be read back whole after the two
 // count stores, as the real BSSpinLock's volatile count requires.  src: PDB 1.10.155
-struct WaitStopEventSource {
+struct BSTEventSource_TESWaitStopEvent {
     union {
         BSSpinLock mLock;                    // 0x00
         struct {
@@ -1766,7 +1766,7 @@ BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* a);
 BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a);
 
 // BSTEventSource<TESWaitStopEvent>::BSTEventSource<TESWaitStopEvent>.  src: PDB 1.10.155
-WaitStopEventSource* BSTEventSource_TESWaitStopEvent_ctor(WaitStopEventSource* self)
+BSTEventSource_TESWaitStopEvent* BSTEventSource_TESWaitStopEvent_ctor(BSTEventSource_TESWaitStopEvent* self)
 {
     WaitStopSinkArray* pSinks = &self->pSinksA;
     self->mLock.owningThread = 0;
@@ -1810,18 +1810,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists1404480D0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TerminalMenuItemRunEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists1404480D0();
+    BSTEventSource_TerminalMenuItemRunEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists1404480D0::LockedLists1404480D0() : flag(false)
+BSTEventSource_TerminalMenuItemRunEvent::BSTEventSource_TerminalMenuItemRunEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TerminalMenuItemRunEvent_ctor
@@ -1853,18 +1853,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_WorkshopNPCTransferEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists();
+    BSTEventSource_WorkshopNPCTransferEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists::LockedLists() : flag(false)
+BSTEventSource_WorkshopNPCTransferEvent::BSTEventSource_WorkshopNPCTransferEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_WorkshopNPCTransferEvent_ctor
@@ -1896,18 +1896,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists1404481B0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESHitEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists1404481B0();
+    BSTEventSource_TESHitEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists1404481B0::LockedLists1404481B0() : flag(false)
+BSTEventSource_TESHitEvent::BSTEventSource_TESHitEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESHitEvent_ctor
@@ -2009,29 +2009,29 @@ struct NiPointer
 struct BSFixedString
 {
     BSFixedString() { BSFixedString_ctor(this); }
-    const char* data;
+    const char* pData;
 };
 
-struct LocalTESHitEvent : HitData
+struct TESHitEvent : HitData
 {
-    NiPointer<void> target;
-    NiPointer<void> cause;
-    BSFixedString material;
-    uint32_t sourceFormID;
-    uint32_t projectileFormID;
-    bool usesHitData;
+    NiPointer<void> spTarget;
+    NiPointer<void> spCause;
+    BSFixedString Material;
+    uint32_t uiSourceFormID;
+    uint32_t uiProjectileFormID;
+    bool bUsesHitData;
 
-    LocalTESHitEvent(const HitData& hitData);
+    TESHitEvent(const HitData& hitData);
 };
 
-LocalTESHitEvent::LocalTESHitEvent(const HitData& arHitData)
+TESHitEvent::TESHitEvent(const HitData& arHitData)
     : HitData(arHitData)
-    , target(0)
-    , cause(0)
-    , material()
-    , sourceFormID(0)
-    , projectileFormID(0)
-    , usesHitData(true)
+    , spTarget(0)
+    , spCause(0)
+    , Material()
+    , uiSourceFormID(0)
+    , uiProjectileFormID(0)
+    , bUsesHitData(true)
 {
 }
 }   // namespace ns_TESHitEvent_ctor_HitData
@@ -2042,7 +2042,7 @@ class NiRefObject {
 public:
     virtual void FUN_slot0();
     virtual void DeleteThis();
-    volatile long ref;
+    volatile long m_uiRefCount;
 };
 
 struct TESObjectREFR {
@@ -2063,12 +2063,12 @@ TESSleepStartEvent* TESSleepStartEvent_ctor(TESSleepStartEvent* self, float afSt
     self->fDesiredEndTime = afDesiredEndTime;
     self->hBed = first;
     TESObjectREFR* q = *ahBed;
-    if (q) _InterlockedIncrement(&q->sub.ref);
+    if (q) _InterlockedIncrement(&q->sub.m_uiRefCount);
     self->hBed = q;
     TESObjectREFR* r = *ahBed;
     if (r) {
         NiRefObject* s = &r->sub;
-        if (((_InterlockedExchangeAdd(&s->ref, -1) - 1) & 0x3ff) == 0) s->DeleteThis();
+        if (((_InterlockedExchangeAdd(&s->m_uiRefCount, -1) - 1) & 0x3ff) == 0) s->DeleteThis();
     }
     return self;
 }
@@ -2091,9 +2091,9 @@ struct TESObjectREFR
     NiRefObject refCounted;
 };
 
-struct Source
+struct NiPointer_TESObjectREFR
 {
-    TESObjectREFR* object;
+    TESObjectREFR* m_pObject;
 };
 
 struct TESSleepStopEvent
@@ -2103,17 +2103,17 @@ struct TESSleepStopEvent
     TESObjectREFR* hBed;
 };
 
-TESSleepStopEvent& TESSleepStopEvent_ctor(TESSleepStopEvent* result, bool abInterrupted, Source* ahBed)
+TESSleepStopEvent& TESSleepStopEvent_ctor(TESSleepStopEvent* result, bool abInterrupted, NiPointer_TESObjectREFR* ahBed)
 {
     result->bInterrupted = abInterrupted;
-    result->hBed = ahBed->object;
-    TESObjectREFR* object = ahBed->object;
+    result->hBed = ahBed->m_pObject;
+    TESObjectREFR* object = ahBed->m_pObject;
     if (object != NULL)
         _InterlockedIncrement(&object->refCounted.m_uiRefCount);
     result->hBed = object;
-    if (ahBed->object != NULL)
+    if (ahBed->m_pObject != NULL)
     {
-        NiRefObject* counted = &ahBed->object->refCounted;
+        NiRefObject* counted = &ahBed->m_pObject->refCounted;
         long count = _InterlockedDecrement(&counted->m_uiRefCount);
         if ((count & 0x3ff) == 0)
             counted->DeleteThis();
@@ -2128,19 +2128,19 @@ class BSFixedString
 {
 public:
     BSFixedString(const BSFixedString& other);
-    void* data;
+    void* pData;
 };
 
 // Reasoned: constructor (name, value).
-struct TESTrackedStatsEvent_ctor_Entry
+struct TESTrackedStatsEvent
 {
-    TESTrackedStatsEvent_ctor_Entry(const BSFixedString& name, uint32_t value);
+    TESTrackedStatsEvent(const BSFixedString& name, uint32_t value);
 
-    BSFixedString name;  // 0x00
-    uint32_t      value; // 0x08
+    BSFixedString sStat;  // 0x00
+    uint32_t      iValue; // 0x08
 };
 
-TESTrackedStatsEvent_ctor_Entry::TESTrackedStatsEvent_ctor_Entry(const BSFixedString& arStat, uint32_t aiValue) : name(arStat), value(aiValue)
+TESTrackedStatsEvent::TESTrackedStatsEvent(const BSFixedString& arStat, uint32_t aiValue) : sStat(arStat), iValue(aiValue)
 {
 }
 }   // namespace ns_TESTrackedStatsEvent_ctor
@@ -2397,25 +2397,25 @@ void BSTEventSinkBGSOnPlayerModRobotEventPtrArray::BSTArray_dtor_BGSOnPlayerModR
 
 // @f4 0x1404492e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BGSOnPlayerSwimmingEvent {
-struct Arena
+struct BSTArray_BSTEventSink_BGSOnPlayerSwimmingEvent__ptr
 {
-    void* storage;
+    void* pBuffer;
     size_t capacity;
-    uint32_t state;
+    uint32_t iSize;
 };
 
-void BSTArrayHeapAllocator_Deallocate(Arena* arena);
+void BSTArrayHeapAllocator_Deallocate(BSTArray_BSTEventSink_BGSOnPlayerSwimmingEvent__ptr* arena);
 void BSTArrayBase_dtor(uint32_t* state);
-void BSTArrayHeapAllocator_dtor(Arena* arena);
+void BSTArrayHeapAllocator_dtor(BSTArray_BSTEventSink_BGSOnPlayerSwimmingEvent__ptr* arena);
 
-void BSTArray_dtor_BGSOnPlayerSwimmingEvent(Arena* arena)
+void BSTArray_dtor_BGSOnPlayerSwimmingEvent(BSTArray_BSTEventSink_BGSOnPlayerSwimmingEvent__ptr* arena)
 {
-    if (arena->storage)
+    if (arena->pBuffer)
     {
         BSTArrayHeapAllocator_Deallocate(arena);
-        arena->state = 0;
+        arena->iSize = 0;
     }
-    BSTArrayBase_dtor(&arena->state);
+    BSTArrayBase_dtor(&arena->iSize);
     return BSTArrayHeapAllocator_dtor(arena);
 }
 }   // namespace ns_BSTArray_dtor_BGSOnPlayerSwimmingEvent
@@ -4281,22 +4281,22 @@ struct BGSEventProcessedEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
 
 
 // BSTEventSource<BGSEventProcessedEvent>
-struct BGSEventProcessedEventSource {
-    BSSpinLock lock;
-    BGSEventProcessedEventSinkPtrArray sinks;
-    BGSEventProcessedEventSinkPtrArray pendingRegisters;
-    BGSEventProcessedEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_BGSEventProcessedEvent {
+    BSSpinLock mLock;
+    BGSEventProcessedEventSinkPtrArray pSinksA;
+    BGSEventProcessedEventSinkPtrArray pPendingRegistersA;
+    BGSEventProcessedEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_BGSEventProcessedEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void BGSEventProcessedEventSource::BSTEventSource_BGSEventProcessedEvent_dtor()
+void BSTEventSource_BGSEventProcessedEvent::BSTEventSource_BGSEventProcessedEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_BGSEventProcessedEvent_dtor
 
@@ -4336,22 +4336,22 @@ struct BGSLocationLoadedEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
 
 
 // BSTEventSource<BGSLocationLoadedEvent>
-struct BGSLocationLoadedEventSource {
-    BSSpinLock lock;
-    BGSLocationLoadedEventSinkPtrArray sinks;
-    BGSLocationLoadedEventSinkPtrArray pendingRegisters;
-    BGSLocationLoadedEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_BGSLocationLoadedEvent {
+    BSSpinLock mLock;
+    BGSLocationLoadedEventSinkPtrArray pSinksA;
+    BGSLocationLoadedEventSinkPtrArray pPendingRegistersA;
+    BGSLocationLoadedEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_BGSLocationLoadedEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void BGSLocationLoadedEventSource::BSTEventSource_BGSLocationLoadedEvent_dtor()
+void BSTEventSource_BGSLocationLoadedEvent::BSTEventSource_BGSLocationLoadedEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_BGSLocationLoadedEvent_dtor
 
@@ -4391,22 +4391,22 @@ struct BGSOnPlayerCompanionDismissSinkPtrArray : BSTArrayHeapAllocator, BSTArray
 
 
 // BSTEventSource<BGSOnPlayerCompanionDismiss>
-struct BGSOnPlayerCompanionDismissSource {
-    BSSpinLock lock;
-    BGSOnPlayerCompanionDismissSinkPtrArray sinks;
-    BGSOnPlayerCompanionDismissSinkPtrArray pendingRegisters;
-    BGSOnPlayerCompanionDismissSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_BGSOnPlayerCompanionDismiss {
+    BSSpinLock mLock;
+    BGSOnPlayerCompanionDismissSinkPtrArray pSinksA;
+    BGSOnPlayerCompanionDismissSinkPtrArray pPendingRegistersA;
+    BGSOnPlayerCompanionDismissSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_BGSOnPlayerCompanionDismiss_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void BGSOnPlayerCompanionDismissSource::BSTEventSource_BGSOnPlayerCompanionDismiss_dtor()
+void BSTEventSource_BGSOnPlayerCompanionDismiss::BSTEventSource_BGSOnPlayerCompanionDismiss_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerCompanionDismiss_dtor
 
@@ -4446,22 +4446,22 @@ struct BGSOnPlayerCreateRobotEventSinkPtrArray : BSTArrayHeapAllocator, BSTArray
 
 
 // BSTEventSource<BGSOnPlayerCreateRobotEvent>
-struct BGSOnPlayerCreateRobotEventSource {
-    BSSpinLock lock;
-    BGSOnPlayerCreateRobotEventSinkPtrArray sinks;
-    BGSOnPlayerCreateRobotEventSinkPtrArray pendingRegisters;
-    BGSOnPlayerCreateRobotEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_BGSOnPlayerCreateRobotEvent {
+    BSSpinLock mLock;
+    BGSOnPlayerCreateRobotEventSinkPtrArray pSinksA;
+    BGSOnPlayerCreateRobotEventSinkPtrArray pPendingRegistersA;
+    BGSOnPlayerCreateRobotEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_BGSOnPlayerCreateRobotEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void BGSOnPlayerCreateRobotEventSource::BSTEventSource_BGSOnPlayerCreateRobotEvent_dtor()
+void BSTEventSource_BGSOnPlayerCreateRobotEvent::BSTEventSource_BGSOnPlayerCreateRobotEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerCreateRobotEvent_dtor
 
@@ -4501,22 +4501,22 @@ struct BGSOnPlayerEnterVertibirdEventSinkPtrArray : BSTArrayHeapAllocator, BSTAr
 
 
 // BSTEventSource<BGSOnPlayerEnterVertibirdEvent>
-struct BGSOnPlayerEnterVertibirdEventSource {
-    BSSpinLock lock;
-    BGSOnPlayerEnterVertibirdEventSinkPtrArray sinks;
-    BGSOnPlayerEnterVertibirdEventSinkPtrArray pendingRegisters;
-    BGSOnPlayerEnterVertibirdEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_BGSOnPlayerEnterVertibirdEvent {
+    BSSpinLock mLock;
+    BGSOnPlayerEnterVertibirdEventSinkPtrArray pSinksA;
+    BGSOnPlayerEnterVertibirdEventSinkPtrArray pPendingRegistersA;
+    BGSOnPlayerEnterVertibirdEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_BGSOnPlayerEnterVertibirdEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void BGSOnPlayerEnterVertibirdEventSource::BSTEventSource_BGSOnPlayerEnterVertibirdEvent_dtor()
+void BSTEventSource_BGSOnPlayerEnterVertibirdEvent::BSTEventSource_BGSOnPlayerEnterVertibirdEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerEnterVertibirdEvent_dtor
 
@@ -4556,22 +4556,22 @@ struct BGSOnPlayerFallLongDistancesSinkPtrArray : BSTArrayHeapAllocator, BSTArra
 
 
 // BSTEventSource<BGSOnPlayerFallLongDistances>
-struct BGSOnPlayerFallLongDistancesSource {
-    BSSpinLock lock;
-    BGSOnPlayerFallLongDistancesSinkPtrArray sinks;
-    BGSOnPlayerFallLongDistancesSinkPtrArray pendingRegisters;
-    BGSOnPlayerFallLongDistancesSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_BGSOnPlayerFallLongDistances {
+    BSSpinLock mLock;
+    BGSOnPlayerFallLongDistancesSinkPtrArray pSinksA;
+    BGSOnPlayerFallLongDistancesSinkPtrArray pPendingRegistersA;
+    BGSOnPlayerFallLongDistancesSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_BGSOnPlayerFallLongDistances_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void BGSOnPlayerFallLongDistancesSource::BSTEventSource_BGSOnPlayerFallLongDistances_dtor()
+void BSTEventSource_BGSOnPlayerFallLongDistances::BSTEventSource_BGSOnPlayerFallLongDistances_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerFallLongDistances_dtor
 
@@ -4611,22 +4611,22 @@ struct BGSOnPlayerFireWeaponEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayB
 
 
 // BSTEventSource<BGSOnPlayerFireWeaponEvent>
-struct BGSOnPlayerFireWeaponEventSource {
-    BSSpinLock lock;
-    BGSOnPlayerFireWeaponEventSinkPtrArray sinks;
-    BGSOnPlayerFireWeaponEventSinkPtrArray pendingRegisters;
-    BGSOnPlayerFireWeaponEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_BGSOnPlayerFireWeaponEvent {
+    BSSpinLock mLock;
+    BGSOnPlayerFireWeaponEventSinkPtrArray pSinksA;
+    BGSOnPlayerFireWeaponEventSinkPtrArray pPendingRegistersA;
+    BGSOnPlayerFireWeaponEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_BGSOnPlayerFireWeaponEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void BGSOnPlayerFireWeaponEventSource::BSTEventSource_BGSOnPlayerFireWeaponEvent_dtor()
+void BSTEventSource_BGSOnPlayerFireWeaponEvent::BSTEventSource_BGSOnPlayerFireWeaponEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerFireWeaponEvent_dtor
 
@@ -4666,22 +4666,22 @@ struct BGSOnPlayerHealTeammateEventSinkPtrArray : BSTArrayHeapAllocator, BSTArra
 
 
 // BSTEventSource<BGSOnPlayerHealTeammateEvent>
-struct BGSOnPlayerHealTeammateEventSource {
-    BSSpinLock lock;
-    BGSOnPlayerHealTeammateEventSinkPtrArray sinks;
-    BGSOnPlayerHealTeammateEventSinkPtrArray pendingRegisters;
-    BGSOnPlayerHealTeammateEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_BGSOnPlayerHealTeammateEvent {
+    BSSpinLock mLock;
+    BGSOnPlayerHealTeammateEventSinkPtrArray pSinksA;
+    BGSOnPlayerHealTeammateEventSinkPtrArray pPendingRegistersA;
+    BGSOnPlayerHealTeammateEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_BGSOnPlayerHealTeammateEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void BGSOnPlayerHealTeammateEventSource::BSTEventSource_BGSOnPlayerHealTeammateEvent_dtor()
+void BSTEventSource_BGSOnPlayerHealTeammateEvent::BSTEventSource_BGSOnPlayerHealTeammateEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerHealTeammateEvent_dtor
 
@@ -4721,22 +4721,22 @@ struct BGSOnPlayerModArmorWeaponEventSinkPtrArray : BSTArrayHeapAllocator, BSTAr
 
 
 // BSTEventSource<BGSOnPlayerModArmorWeaponEvent>
-struct BGSOnPlayerModArmorWeaponEventSource {
-    BSSpinLock lock;
-    BGSOnPlayerModArmorWeaponEventSinkPtrArray sinks;
-    BGSOnPlayerModArmorWeaponEventSinkPtrArray pendingRegisters;
-    BGSOnPlayerModArmorWeaponEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_BGSOnPlayerModArmorWeaponEvent {
+    BSSpinLock mLock;
+    BGSOnPlayerModArmorWeaponEventSinkPtrArray pSinksA;
+    BGSOnPlayerModArmorWeaponEventSinkPtrArray pPendingRegistersA;
+    BGSOnPlayerModArmorWeaponEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_BGSOnPlayerModArmorWeaponEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void BGSOnPlayerModArmorWeaponEventSource::BSTEventSource_BGSOnPlayerModArmorWeaponEvent_dtor()
+void BSTEventSource_BGSOnPlayerModArmorWeaponEvent::BSTEventSource_BGSOnPlayerModArmorWeaponEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerModArmorWeaponEvent_dtor
 
@@ -4776,22 +4776,22 @@ struct BGSOnPlayerModRobotEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 
 
 // BSTEventSource<BGSOnPlayerModRobotEvent>
-struct BGSOnPlayerModRobotEventSource {
-    BSSpinLock lock;
-    BGSOnPlayerModRobotEventSinkPtrArray sinks;
-    BGSOnPlayerModRobotEventSinkPtrArray pendingRegisters;
-    BGSOnPlayerModRobotEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_BGSOnPlayerModRobotEvent {
+    BSSpinLock mLock;
+    BGSOnPlayerModRobotEventSinkPtrArray pSinksA;
+    BGSOnPlayerModRobotEventSinkPtrArray pPendingRegistersA;
+    BGSOnPlayerModRobotEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_BGSOnPlayerModRobotEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void BGSOnPlayerModRobotEventSource::BSTEventSource_BGSOnPlayerModRobotEvent_dtor()
+void BSTEventSource_BGSOnPlayerModRobotEvent::BSTEventSource_BGSOnPlayerModRobotEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerModRobotEvent_dtor
 
@@ -4831,22 +4831,22 @@ struct BGSOnPlayerSwimmingEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 
 
 // BSTEventSource<BGSOnPlayerSwimmingEvent>
-struct BGSOnPlayerSwimmingEventSource {
-    BSSpinLock lock;
-    BGSOnPlayerSwimmingEventSinkPtrArray sinks;
-    BGSOnPlayerSwimmingEventSinkPtrArray pendingRegisters;
-    BGSOnPlayerSwimmingEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_BGSOnPlayerSwimmingEvent {
+    BSSpinLock mLock;
+    BGSOnPlayerSwimmingEventSinkPtrArray pSinksA;
+    BGSOnPlayerSwimmingEventSinkPtrArray pPendingRegistersA;
+    BGSOnPlayerSwimmingEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_BGSOnPlayerSwimmingEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void BGSOnPlayerSwimmingEventSource::BSTEventSource_BGSOnPlayerSwimmingEvent_dtor()
+void BSTEventSource_BGSOnPlayerSwimmingEvent::BSTEventSource_BGSOnPlayerSwimmingEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerSwimmingEvent_dtor
 
@@ -4886,22 +4886,22 @@ struct BGSOnPlayerUseWorkBenchEventSinkPtrArray : BSTArrayHeapAllocator, BSTArra
 
 
 // BSTEventSource<BGSOnPlayerUseWorkBenchEvent>
-struct BGSOnPlayerUseWorkBenchEventSource {
-    BSSpinLock lock;
-    BGSOnPlayerUseWorkBenchEventSinkPtrArray sinks;
-    BGSOnPlayerUseWorkBenchEventSinkPtrArray pendingRegisters;
-    BGSOnPlayerUseWorkBenchEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_BGSOnPlayerUseWorkBenchEvent {
+    BSSpinLock mLock;
+    BGSOnPlayerUseWorkBenchEventSinkPtrArray pSinksA;
+    BGSOnPlayerUseWorkBenchEventSinkPtrArray pPendingRegistersA;
+    BGSOnPlayerUseWorkBenchEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_BGSOnPlayerUseWorkBenchEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void BGSOnPlayerUseWorkBenchEventSource::BSTEventSource_BGSOnPlayerUseWorkBenchEvent_dtor()
+void BSTEventSource_BGSOnPlayerUseWorkBenchEvent::BSTEventSource_BGSOnPlayerUseWorkBenchEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerUseWorkBenchEvent_dtor
 
@@ -4941,22 +4941,22 @@ struct BGSOnSpeechChallengeAvailableSinkPtrArray : BSTArrayHeapAllocator, BSTArr
 
 
 // BSTEventSource<BGSOnSpeechChallengeAvailable>
-struct BGSOnSpeechChallengeAvailableSource {
-    BSSpinLock lock;
-    BGSOnSpeechChallengeAvailableSinkPtrArray sinks;
-    BGSOnSpeechChallengeAvailableSinkPtrArray pendingRegisters;
-    BGSOnSpeechChallengeAvailableSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_BGSOnSpeechChallengeAvailable {
+    BSSpinLock mLock;
+    BGSOnSpeechChallengeAvailableSinkPtrArray pSinksA;
+    BGSOnSpeechChallengeAvailableSinkPtrArray pPendingRegistersA;
+    BGSOnSpeechChallengeAvailableSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_BGSOnSpeechChallengeAvailable_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void BGSOnSpeechChallengeAvailableSource::BSTEventSource_BGSOnSpeechChallengeAvailable_dtor()
+void BSTEventSource_BGSOnSpeechChallengeAvailable::BSTEventSource_BGSOnSpeechChallengeAvailable_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_BGSOnSpeechChallengeAvailable_dtor
 
@@ -4996,22 +4996,22 @@ struct BGSRadiationDamageEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 
 
 // BSTEventSource<BGSRadiationDamageEvent>
-struct BGSRadiationDamageEventSource {
-    BSSpinLock lock;
-    BGSRadiationDamageEventSinkPtrArray sinks;
-    BGSRadiationDamageEventSinkPtrArray pendingRegisters;
-    BGSRadiationDamageEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_BGSRadiationDamageEvent {
+    BSSpinLock mLock;
+    BGSRadiationDamageEventSinkPtrArray pSinksA;
+    BGSRadiationDamageEventSinkPtrArray pPendingRegistersA;
+    BGSRadiationDamageEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_BGSRadiationDamageEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void BGSRadiationDamageEventSource::BSTEventSource_BGSRadiationDamageEvent_dtor()
+void BSTEventSource_BGSRadiationDamageEvent::BSTEventSource_BGSRadiationDamageEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_BGSRadiationDamageEvent_dtor
 
@@ -5051,22 +5051,22 @@ struct HolotapeChatterEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<HolotapeChatterEvent>
-struct HolotapeChatterEventSource {
-    BSSpinLock lock;
-    HolotapeChatterEventSinkPtrArray sinks;
-    HolotapeChatterEventSinkPtrArray pendingRegisters;
-    HolotapeChatterEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_HolotapeChatterEvent {
+    BSSpinLock mLock;
+    HolotapeChatterEventSinkPtrArray pSinksA;
+    HolotapeChatterEventSinkPtrArray pPendingRegistersA;
+    HolotapeChatterEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_HolotapeChatterEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void HolotapeChatterEventSource::BSTEventSource_HolotapeChatterEvent_dtor()
+void BSTEventSource_HolotapeChatterEvent::BSTEventSource_HolotapeChatterEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_HolotapeChatterEvent_dtor
 
@@ -5106,22 +5106,22 @@ struct HolotapePlayEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<HolotapePlayEvent>
-struct HolotapePlayEventSource {
-    BSSpinLock lock;
-    HolotapePlayEventSinkPtrArray sinks;
-    HolotapePlayEventSinkPtrArray pendingRegisters;
-    HolotapePlayEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_HolotapePlayEvent {
+    BSSpinLock mLock;
+    HolotapePlayEventSinkPtrArray pSinksA;
+    HolotapePlayEventSinkPtrArray pPendingRegistersA;
+    HolotapePlayEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_HolotapePlayEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void HolotapePlayEventSource::BSTEventSource_HolotapePlayEvent_dtor()
+void BSTEventSource_HolotapePlayEvent::BSTEventSource_HolotapePlayEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_HolotapePlayEvent_dtor
 
@@ -5161,22 +5161,22 @@ struct TESActivateEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESActivateEvent>
-struct TESActivateEventSource {
-    BSSpinLock lock;
-    TESActivateEventSinkPtrArray sinks;
-    TESActivateEventSinkPtrArray pendingRegisters;
-    TESActivateEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESActivateEvent {
+    BSSpinLock mLock;
+    TESActivateEventSinkPtrArray pSinksA;
+    TESActivateEventSinkPtrArray pPendingRegistersA;
+    TESActivateEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESActivateEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESActivateEventSource::BSTEventSource_TESActivateEvent_dtor()
+void BSTEventSource_TESActivateEvent::BSTEventSource_TESActivateEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESActivateEvent_dtor
 
@@ -5216,22 +5216,22 @@ struct TESActiveEffectApplyRemoveEventSinkPtrArray : BSTArrayHeapAllocator, BSTA
 
 
 // BSTEventSource<TESActiveEffectApplyRemoveEvent>
-struct TESActiveEffectApplyRemoveEventSource {
-    BSSpinLock lock;
-    TESActiveEffectApplyRemoveEventSinkPtrArray sinks;
-    TESActiveEffectApplyRemoveEventSinkPtrArray pendingRegisters;
-    TESActiveEffectApplyRemoveEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESActiveEffectApplyRemoveEvent {
+    BSSpinLock mLock;
+    TESActiveEffectApplyRemoveEventSinkPtrArray pSinksA;
+    TESActiveEffectApplyRemoveEventSinkPtrArray pPendingRegistersA;
+    TESActiveEffectApplyRemoveEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESActiveEffectApplyRemoveEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESActiveEffectApplyRemoveEventSource::BSTEventSource_TESActiveEffectApplyRemoveEvent_dtor()
+void BSTEventSource_TESActiveEffectApplyRemoveEvent::BSTEventSource_TESActiveEffectApplyRemoveEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESActiveEffectApplyRemoveEvent_dtor
 
@@ -5271,22 +5271,22 @@ struct TESActorLocationChangeEventSinkPtrArray : BSTArrayHeapAllocator, BSTArray
 
 
 // BSTEventSource<TESActorLocationChangeEvent>
-struct TESActorLocationChangeEventSource {
-    BSSpinLock lock;
-    TESActorLocationChangeEventSinkPtrArray sinks;
-    TESActorLocationChangeEventSinkPtrArray pendingRegisters;
-    TESActorLocationChangeEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESActorLocationChangeEvent {
+    BSSpinLock mLock;
+    TESActorLocationChangeEventSinkPtrArray pSinksA;
+    TESActorLocationChangeEventSinkPtrArray pPendingRegistersA;
+    TESActorLocationChangeEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESActorLocationChangeEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESActorLocationChangeEventSource::BSTEventSource_TESActorLocationChangeEvent_dtor()
+void BSTEventSource_TESActorLocationChangeEvent::BSTEventSource_TESActorLocationChangeEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESActorLocationChangeEvent_dtor
 
@@ -5326,22 +5326,22 @@ struct TESBookReadEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESBookReadEvent>
-struct TESBookReadEventSource {
-    BSSpinLock lock;
-    TESBookReadEventSinkPtrArray sinks;
-    TESBookReadEventSinkPtrArray pendingRegisters;
-    TESBookReadEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESBookReadEvent {
+    BSSpinLock mLock;
+    TESBookReadEventSinkPtrArray pSinksA;
+    TESBookReadEventSinkPtrArray pPendingRegistersA;
+    TESBookReadEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESBookReadEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESBookReadEventSource::BSTEventSource_TESBookReadEvent_dtor()
+void BSTEventSource_TESBookReadEvent::BSTEventSource_TESBookReadEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESBookReadEvent_dtor
 
@@ -5381,22 +5381,22 @@ struct TESCellAttachDetachEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 
 
 // BSTEventSource<TESCellAttachDetachEvent>
-struct TESCellAttachDetachEventSource {
-    BSSpinLock lock;
-    TESCellAttachDetachEventSinkPtrArray sinks;
-    TESCellAttachDetachEventSinkPtrArray pendingRegisters;
-    TESCellAttachDetachEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESCellAttachDetachEvent {
+    BSSpinLock mLock;
+    TESCellAttachDetachEventSinkPtrArray pSinksA;
+    TESCellAttachDetachEventSinkPtrArray pPendingRegistersA;
+    TESCellAttachDetachEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESCellAttachDetachEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESCellAttachDetachEventSource::BSTEventSource_TESCellAttachDetachEvent_dtor()
+void BSTEventSource_TESCellAttachDetachEvent::BSTEventSource_TESCellAttachDetachEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESCellAttachDetachEvent_dtor
 
@@ -5436,22 +5436,22 @@ struct TESCellFullyLoadedEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 
 
 // BSTEventSource<TESCellFullyLoadedEvent>
-struct TESCellFullyLoadedEventSource {
-    BSSpinLock lock;
-    TESCellFullyLoadedEventSinkPtrArray sinks;
-    TESCellFullyLoadedEventSinkPtrArray pendingRegisters;
-    TESCellFullyLoadedEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESCellFullyLoadedEvent {
+    BSSpinLock mLock;
+    TESCellFullyLoadedEventSinkPtrArray pSinksA;
+    TESCellFullyLoadedEventSinkPtrArray pPendingRegistersA;
+    TESCellFullyLoadedEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESCellFullyLoadedEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESCellFullyLoadedEventSource::BSTEventSource_TESCellFullyLoadedEvent_dtor()
+void BSTEventSource_TESCellFullyLoadedEvent::BSTEventSource_TESCellFullyLoadedEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESCellFullyLoadedEvent_dtor
 
@@ -5491,22 +5491,22 @@ struct TESCellReadyToApplyDecalsEventSinkPtrArray : BSTArrayHeapAllocator, BSTAr
 
 
 // BSTEventSource<TESCellReadyToApplyDecalsEvent>
-struct TESCellReadyToApplyDecalsEventSource {
-    BSSpinLock lock;
-    TESCellReadyToApplyDecalsEventSinkPtrArray sinks;
-    TESCellReadyToApplyDecalsEventSinkPtrArray pendingRegisters;
-    TESCellReadyToApplyDecalsEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESCellReadyToApplyDecalsEvent {
+    BSSpinLock mLock;
+    TESCellReadyToApplyDecalsEventSinkPtrArray pSinksA;
+    TESCellReadyToApplyDecalsEventSinkPtrArray pPendingRegistersA;
+    TESCellReadyToApplyDecalsEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESCellReadyToApplyDecalsEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESCellReadyToApplyDecalsEventSource::BSTEventSource_TESCellReadyToApplyDecalsEvent_dtor()
+void BSTEventSource_TESCellReadyToApplyDecalsEvent::BSTEventSource_TESCellReadyToApplyDecalsEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESCellReadyToApplyDecalsEvent_dtor
 
@@ -5546,22 +5546,22 @@ struct TESCombatEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESCombatEvent>
-struct TESCombatEventSource {
-    BSSpinLock lock;
-    TESCombatEventSinkPtrArray sinks;
-    TESCombatEventSinkPtrArray pendingRegisters;
-    TESCombatEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESCombatEvent {
+    BSSpinLock mLock;
+    TESCombatEventSinkPtrArray pSinksA;
+    TESCombatEventSinkPtrArray pPendingRegistersA;
+    TESCombatEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESCombatEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESCombatEventSource::BSTEventSource_TESCombatEvent_dtor()
+void BSTEventSource_TESCombatEvent::BSTEventSource_TESCombatEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESCombatEvent_dtor
 
@@ -5601,22 +5601,22 @@ struct TESCommandModeCompleteCommandEventSinkPtrArray : BSTArrayHeapAllocator, B
 
 
 // BSTEventSource<TESCommandModeCompleteCommandEvent>
-struct TESCommandModeCompleteCommandEventSource {
-    BSSpinLock lock;
-    TESCommandModeCompleteCommandEventSinkPtrArray sinks;
-    TESCommandModeCompleteCommandEventSinkPtrArray pendingRegisters;
-    TESCommandModeCompleteCommandEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESCommandModeCompleteCommandEvent {
+    BSSpinLock mLock;
+    TESCommandModeCompleteCommandEventSinkPtrArray pSinksA;
+    TESCommandModeCompleteCommandEventSinkPtrArray pPendingRegistersA;
+    TESCommandModeCompleteCommandEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESCommandModeCompleteCommandEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESCommandModeCompleteCommandEventSource::BSTEventSource_TESCommandModeCompleteCommandEvent_dtor()
+void BSTEventSource_TESCommandModeCompleteCommandEvent::BSTEventSource_TESCommandModeCompleteCommandEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESCommandModeCompleteCommandEvent_dtor
 
@@ -5656,22 +5656,22 @@ struct TESCommandModeEnterEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 
 
 // BSTEventSource<TESCommandModeEnterEvent>
-struct TESCommandModeEnterEventSource {
-    BSSpinLock lock;
-    TESCommandModeEnterEventSinkPtrArray sinks;
-    TESCommandModeEnterEventSinkPtrArray pendingRegisters;
-    TESCommandModeEnterEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESCommandModeEnterEvent {
+    BSSpinLock mLock;
+    TESCommandModeEnterEventSinkPtrArray pSinksA;
+    TESCommandModeEnterEventSinkPtrArray pPendingRegistersA;
+    TESCommandModeEnterEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESCommandModeEnterEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESCommandModeEnterEventSource::BSTEventSource_TESCommandModeEnterEvent_dtor()
+void BSTEventSource_TESCommandModeEnterEvent::BSTEventSource_TESCommandModeEnterEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESCommandModeEnterEvent_dtor
 
@@ -5711,22 +5711,22 @@ struct TESCommandModeExitEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 
 
 // BSTEventSource<TESCommandModeExitEvent>
-struct TESCommandModeExitEventSource {
-    BSSpinLock lock;
-    TESCommandModeExitEventSinkPtrArray sinks;
-    TESCommandModeExitEventSinkPtrArray pendingRegisters;
-    TESCommandModeExitEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESCommandModeExitEvent {
+    BSSpinLock mLock;
+    TESCommandModeExitEventSinkPtrArray pSinksA;
+    TESCommandModeExitEventSinkPtrArray pPendingRegistersA;
+    TESCommandModeExitEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESCommandModeExitEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESCommandModeExitEventSource::BSTEventSource_TESCommandModeExitEvent_dtor()
+void BSTEventSource_TESCommandModeExitEvent::BSTEventSource_TESCommandModeExitEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESCommandModeExitEvent_dtor
 
@@ -5766,22 +5766,22 @@ struct TESCommandModeGiveCommandEventSinkPtrArray : BSTArrayHeapAllocator, BSTAr
 
 
 // BSTEventSource<TESCommandModeGiveCommandEvent>
-struct TESCommandModeGiveCommandEventSource {
-    BSSpinLock lock;
-    TESCommandModeGiveCommandEventSinkPtrArray sinks;
-    TESCommandModeGiveCommandEventSinkPtrArray pendingRegisters;
-    TESCommandModeGiveCommandEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESCommandModeGiveCommandEvent {
+    BSSpinLock mLock;
+    TESCommandModeGiveCommandEventSinkPtrArray pSinksA;
+    TESCommandModeGiveCommandEventSinkPtrArray pPendingRegistersA;
+    TESCommandModeGiveCommandEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESCommandModeGiveCommandEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESCommandModeGiveCommandEventSource::BSTEventSource_TESCommandModeGiveCommandEvent_dtor()
+void BSTEventSource_TESCommandModeGiveCommandEvent::BSTEventSource_TESCommandModeGiveCommandEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESCommandModeGiveCommandEvent_dtor
 
@@ -5821,22 +5821,22 @@ struct TESConsciousnessEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESConsciousnessEvent>
-struct TESConsciousnessEventSource {
-    BSSpinLock lock;
-    TESConsciousnessEventSinkPtrArray sinks;
-    TESConsciousnessEventSinkPtrArray pendingRegisters;
-    TESConsciousnessEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESConsciousnessEvent {
+    BSSpinLock mLock;
+    TESConsciousnessEventSinkPtrArray pSinksA;
+    TESConsciousnessEventSinkPtrArray pPendingRegistersA;
+    TESConsciousnessEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESConsciousnessEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESConsciousnessEventSource::BSTEventSource_TESConsciousnessEvent_dtor()
+void BSTEventSource_TESConsciousnessEvent::BSTEventSource_TESConsciousnessEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESConsciousnessEvent_dtor
 
@@ -5876,22 +5876,22 @@ struct TESContainerChangedEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 
 
 // BSTEventSource<TESContainerChangedEvent>
-struct TESContainerChangedEventSource {
-    BSSpinLock lock;
-    TESContainerChangedEventSinkPtrArray sinks;
-    TESContainerChangedEventSinkPtrArray pendingRegisters;
-    TESContainerChangedEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESContainerChangedEvent {
+    BSSpinLock mLock;
+    TESContainerChangedEventSinkPtrArray pSinksA;
+    TESContainerChangedEventSinkPtrArray pPendingRegistersA;
+    TESContainerChangedEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESContainerChangedEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESContainerChangedEventSource::BSTEventSource_TESContainerChangedEvent_dtor()
+void BSTEventSource_TESContainerChangedEvent::BSTEventSource_TESContainerChangedEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESContainerChangedEvent_dtor
 
@@ -5931,22 +5931,22 @@ struct TESDeathEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESDeathEvent>
-struct TESDeathEventSource {
-    BSSpinLock lock;
-    TESDeathEventSinkPtrArray sinks;
-    TESDeathEventSinkPtrArray pendingRegisters;
-    TESDeathEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESDeathEvent {
+    BSSpinLock mLock;
+    TESDeathEventSinkPtrArray pSinksA;
+    TESDeathEventSinkPtrArray pPendingRegistersA;
+    TESDeathEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESDeathEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESDeathEventSource::BSTEventSource_TESDeathEvent_dtor()
+void BSTEventSource_TESDeathEvent::BSTEventSource_TESDeathEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESDeathEvent_dtor
 
@@ -5986,22 +5986,22 @@ struct TESDeferredKillEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESDeferredKillEvent>
-struct TESDeferredKillEventSource {
-    BSSpinLock lock;
-    TESDeferredKillEventSinkPtrArray sinks;
-    TESDeferredKillEventSinkPtrArray pendingRegisters;
-    TESDeferredKillEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESDeferredKillEvent {
+    BSSpinLock mLock;
+    TESDeferredKillEventSinkPtrArray pSinksA;
+    TESDeferredKillEventSinkPtrArray pPendingRegistersA;
+    TESDeferredKillEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESDeferredKillEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESDeferredKillEventSource::BSTEventSource_TESDeferredKillEvent_dtor()
+void BSTEventSource_TESDeferredKillEvent::BSTEventSource_TESDeferredKillEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESDeferredKillEvent_dtor
 
@@ -6041,22 +6041,22 @@ struct TESDestructionStageChangedEventSinkPtrArray : BSTArrayHeapAllocator, BSTA
 
 
 // BSTEventSource<TESDestructionStageChangedEvent>
-struct TESDestructionStageChangedEventSource {
-    BSSpinLock lock;
-    TESDestructionStageChangedEventSinkPtrArray sinks;
-    TESDestructionStageChangedEventSinkPtrArray pendingRegisters;
-    TESDestructionStageChangedEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESDestructionStageChangedEvent {
+    BSSpinLock mLock;
+    TESDestructionStageChangedEventSinkPtrArray pSinksA;
+    TESDestructionStageChangedEventSinkPtrArray pPendingRegistersA;
+    TESDestructionStageChangedEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESDestructionStageChangedEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESDestructionStageChangedEventSource::BSTEventSource_TESDestructionStageChangedEvent_dtor()
+void BSTEventSource_TESDestructionStageChangedEvent::BSTEventSource_TESDestructionStageChangedEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESDestructionStageChangedEvent_dtor
 
@@ -6096,22 +6096,22 @@ struct TESEnterBleedoutEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESEnterBleedoutEvent>
-struct TESEnterBleedoutEventSource {
-    BSSpinLock lock;
-    TESEnterBleedoutEventSinkPtrArray sinks;
-    TESEnterBleedoutEventSinkPtrArray pendingRegisters;
-    TESEnterBleedoutEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESEnterBleedoutEvent {
+    BSSpinLock mLock;
+    TESEnterBleedoutEventSinkPtrArray pSinksA;
+    TESEnterBleedoutEventSinkPtrArray pPendingRegistersA;
+    TESEnterBleedoutEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESEnterBleedoutEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESEnterBleedoutEventSource::BSTEventSource_TESEnterBleedoutEvent_dtor()
+void BSTEventSource_TESEnterBleedoutEvent::BSTEventSource_TESEnterBleedoutEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESEnterBleedoutEvent_dtor
 
@@ -6151,22 +6151,22 @@ struct TESEnterSneakingEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESEnterSneakingEvent>
-struct TESEnterSneakingEventSource {
-    BSSpinLock lock;
-    TESEnterSneakingEventSinkPtrArray sinks;
-    TESEnterSneakingEventSinkPtrArray pendingRegisters;
-    TESEnterSneakingEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESEnterSneakingEvent {
+    BSSpinLock mLock;
+    TESEnterSneakingEventSinkPtrArray pSinksA;
+    TESEnterSneakingEventSinkPtrArray pPendingRegistersA;
+    TESEnterSneakingEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESEnterSneakingEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESEnterSneakingEventSource::BSTEventSource_TESEnterSneakingEvent_dtor()
+void BSTEventSource_TESEnterSneakingEvent::BSTEventSource_TESEnterSneakingEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESEnterSneakingEvent_dtor
 
@@ -6206,22 +6206,22 @@ struct TESEquipEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESEquipEvent>
-struct TESEquipEventSource {
-    BSSpinLock lock;
-    TESEquipEventSinkPtrArray sinks;
-    TESEquipEventSinkPtrArray pendingRegisters;
-    TESEquipEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESEquipEvent {
+    BSSpinLock mLock;
+    TESEquipEventSinkPtrArray pSinksA;
+    TESEquipEventSinkPtrArray pPendingRegistersA;
+    TESEquipEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESEquipEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESEquipEventSource::BSTEventSource_TESEquipEvent_dtor()
+void BSTEventSource_TESEquipEvent::BSTEventSource_TESEquipEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESEquipEvent_dtor
 
@@ -6261,22 +6261,22 @@ struct TESEscortWaitStartEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 
 
 // BSTEventSource<TESEscortWaitStartEvent>
-struct TESEscortWaitStartEventSource {
-    BSSpinLock lock;
-    TESEscortWaitStartEventSinkPtrArray sinks;
-    TESEscortWaitStartEventSinkPtrArray pendingRegisters;
-    TESEscortWaitStartEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESEscortWaitStartEvent {
+    BSSpinLock mLock;
+    TESEscortWaitStartEventSinkPtrArray pSinksA;
+    TESEscortWaitStartEventSinkPtrArray pPendingRegistersA;
+    TESEscortWaitStartEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESEscortWaitStartEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESEscortWaitStartEventSource::BSTEventSource_TESEscortWaitStartEvent_dtor()
+void BSTEventSource_TESEscortWaitStartEvent::BSTEventSource_TESEscortWaitStartEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESEscortWaitStartEvent_dtor
 
@@ -6316,22 +6316,22 @@ struct TESEscortWaitStopEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
 
 
 // BSTEventSource<TESEscortWaitStopEvent>
-struct TESEscortWaitStopEventSource {
-    BSSpinLock lock;
-    TESEscortWaitStopEventSinkPtrArray sinks;
-    TESEscortWaitStopEventSinkPtrArray pendingRegisters;
-    TESEscortWaitStopEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESEscortWaitStopEvent {
+    BSSpinLock mLock;
+    TESEscortWaitStopEventSinkPtrArray pSinksA;
+    TESEscortWaitStopEventSinkPtrArray pPendingRegistersA;
+    TESEscortWaitStopEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESEscortWaitStopEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESEscortWaitStopEventSource::BSTEventSource_TESEscortWaitStopEvent_dtor()
+void BSTEventSource_TESEscortWaitStopEvent::BSTEventSource_TESEscortWaitStopEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESEscortWaitStopEvent_dtor
 
@@ -6371,22 +6371,22 @@ struct TESExitFurnitureEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESExitFurnitureEvent>
-struct TESExitFurnitureEventSource {
-    BSSpinLock lock;
-    TESExitFurnitureEventSinkPtrArray sinks;
-    TESExitFurnitureEventSinkPtrArray pendingRegisters;
-    TESExitFurnitureEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESExitFurnitureEvent {
+    BSSpinLock mLock;
+    TESExitFurnitureEventSinkPtrArray pSinksA;
+    TESExitFurnitureEventSinkPtrArray pPendingRegistersA;
+    TESExitFurnitureEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESExitFurnitureEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESExitFurnitureEventSource::BSTEventSource_TESExitFurnitureEvent_dtor()
+void BSTEventSource_TESExitFurnitureEvent::BSTEventSource_TESExitFurnitureEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESExitFurnitureEvent_dtor
 
@@ -6426,22 +6426,22 @@ struct TESFormDeleteEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESFormDeleteEvent>
-struct TESFormDeleteEventSource {
-    BSSpinLock lock;
-    TESFormDeleteEventSinkPtrArray sinks;
-    TESFormDeleteEventSinkPtrArray pendingRegisters;
-    TESFormDeleteEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESFormDeleteEvent {
+    BSSpinLock mLock;
+    TESFormDeleteEventSinkPtrArray pSinksA;
+    TESFormDeleteEventSinkPtrArray pPendingRegistersA;
+    TESFormDeleteEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESFormDeleteEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESFormDeleteEventSource::BSTEventSource_TESFormDeleteEvent_dtor()
+void BSTEventSource_TESFormDeleteEvent::BSTEventSource_TESFormDeleteEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESFormDeleteEvent_dtor
 
@@ -6481,22 +6481,22 @@ struct TESFormIDRemapEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESFormIDRemapEvent>
-struct TESFormIDRemapEventSource {
-    BSSpinLock lock;
-    TESFormIDRemapEventSinkPtrArray sinks;
-    TESFormIDRemapEventSinkPtrArray pendingRegisters;
-    TESFormIDRemapEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESFormIDRemapEvent {
+    BSSpinLock mLock;
+    TESFormIDRemapEventSinkPtrArray pSinksA;
+    TESFormIDRemapEventSinkPtrArray pPendingRegistersA;
+    TESFormIDRemapEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESFormIDRemapEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESFormIDRemapEventSource::BSTEventSource_TESFormIDRemapEvent_dtor()
+void BSTEventSource_TESFormIDRemapEvent::BSTEventSource_TESFormIDRemapEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESFormIDRemapEvent_dtor
 
@@ -6536,22 +6536,22 @@ struct TESFurnitureEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESFurnitureEvent>
-struct TESFurnitureEventSource {
-    BSSpinLock lock;
-    TESFurnitureEventSinkPtrArray sinks;
-    TESFurnitureEventSinkPtrArray pendingRegisters;
-    TESFurnitureEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESFurnitureEvent {
+    BSSpinLock mLock;
+    TESFurnitureEventSinkPtrArray pSinksA;
+    TESFurnitureEventSinkPtrArray pPendingRegistersA;
+    TESFurnitureEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESFurnitureEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESFurnitureEventSource::BSTEventSource_TESFurnitureEvent_dtor()
+void BSTEventSource_TESFurnitureEvent::BSTEventSource_TESFurnitureEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESFurnitureEvent_dtor
 
@@ -6591,22 +6591,22 @@ struct TESGrabReleaseEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESGrabReleaseEvent>
-struct TESGrabReleaseEventSource {
-    BSSpinLock lock;
-    TESGrabReleaseEventSinkPtrArray sinks;
-    TESGrabReleaseEventSinkPtrArray pendingRegisters;
-    TESGrabReleaseEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESGrabReleaseEvent {
+    BSSpinLock mLock;
+    TESGrabReleaseEventSinkPtrArray pSinksA;
+    TESGrabReleaseEventSinkPtrArray pPendingRegistersA;
+    TESGrabReleaseEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESGrabReleaseEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESGrabReleaseEventSource::BSTEventSource_TESGrabReleaseEvent_dtor()
+void BSTEventSource_TESGrabReleaseEvent::BSTEventSource_TESGrabReleaseEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESGrabReleaseEvent_dtor
 
@@ -6646,22 +6646,22 @@ struct TESInitScriptEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESInitScriptEvent>
-struct TESInitScriptEventSource {
-    BSSpinLock lock;
-    TESInitScriptEventSinkPtrArray sinks;
-    TESInitScriptEventSinkPtrArray pendingRegisters;
-    TESInitScriptEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESInitScriptEvent {
+    BSSpinLock mLock;
+    TESInitScriptEventSinkPtrArray pSinksA;
+    TESInitScriptEventSinkPtrArray pPendingRegistersA;
+    TESInitScriptEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESInitScriptEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESInitScriptEventSource::BSTEventSource_TESInitScriptEvent_dtor()
+void BSTEventSource_TESInitScriptEvent::BSTEventSource_TESInitScriptEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESInitScriptEvent_dtor
 
@@ -6701,22 +6701,22 @@ struct TESLimbCrippleEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESLimbCrippleEvent>
-struct TESLimbCrippleEventSource {
-    BSSpinLock lock;
-    TESLimbCrippleEventSinkPtrArray sinks;
-    TESLimbCrippleEventSinkPtrArray pendingRegisters;
-    TESLimbCrippleEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESLimbCrippleEvent {
+    BSSpinLock mLock;
+    TESLimbCrippleEventSinkPtrArray pSinksA;
+    TESLimbCrippleEventSinkPtrArray pPendingRegistersA;
+    TESLimbCrippleEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESLimbCrippleEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESLimbCrippleEventSource::BSTEventSource_TESLimbCrippleEvent_dtor()
+void BSTEventSource_TESLimbCrippleEvent::BSTEventSource_TESLimbCrippleEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESLimbCrippleEvent_dtor
 
@@ -6756,22 +6756,22 @@ struct TESLoadGameEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESLoadGameEvent>
-struct TESLoadGameEventSource {
-    BSSpinLock lock;
-    TESLoadGameEventSinkPtrArray sinks;
-    TESLoadGameEventSinkPtrArray pendingRegisters;
-    TESLoadGameEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESLoadGameEvent {
+    BSSpinLock mLock;
+    TESLoadGameEventSinkPtrArray pSinksA;
+    TESLoadGameEventSinkPtrArray pPendingRegistersA;
+    TESLoadGameEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESLoadGameEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESLoadGameEventSource::BSTEventSource_TESLoadGameEvent_dtor()
+void BSTEventSource_TESLoadGameEvent::BSTEventSource_TESLoadGameEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESLoadGameEvent_dtor
 
@@ -6811,22 +6811,22 @@ struct TESLocationClearedEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 
 
 // BSTEventSource<TESLocationClearedEvent>
-struct TESLocationClearedEventSource {
-    BSSpinLock lock;
-    TESLocationClearedEventSinkPtrArray sinks;
-    TESLocationClearedEventSinkPtrArray pendingRegisters;
-    TESLocationClearedEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESLocationClearedEvent {
+    BSSpinLock mLock;
+    TESLocationClearedEventSinkPtrArray pSinksA;
+    TESLocationClearedEventSinkPtrArray pPendingRegistersA;
+    TESLocationClearedEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESLocationClearedEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESLocationClearedEventSource::BSTEventSource_TESLocationClearedEvent_dtor()
+void BSTEventSource_TESLocationClearedEvent::BSTEventSource_TESLocationClearedEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESLocationClearedEvent_dtor
 
@@ -6866,22 +6866,22 @@ struct TESLockChangedEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESLockChangedEvent>
-struct TESLockChangedEventSource {
-    BSSpinLock lock;
-    TESLockChangedEventSinkPtrArray sinks;
-    TESLockChangedEventSinkPtrArray pendingRegisters;
-    TESLockChangedEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESLockChangedEvent {
+    BSSpinLock mLock;
+    TESLockChangedEventSinkPtrArray pSinksA;
+    TESLockChangedEventSinkPtrArray pPendingRegistersA;
+    TESLockChangedEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESLockChangedEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESLockChangedEventSource::BSTEventSource_TESLockChangedEvent_dtor()
+void BSTEventSource_TESLockChangedEvent::BSTEventSource_TESLockChangedEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESLockChangedEvent_dtor
 
@@ -6921,22 +6921,22 @@ struct TESMagicEffectApplyEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 
 
 // BSTEventSource<TESMagicEffectApplyEvent>
-struct TESMagicEffectApplyEventSource {
-    BSSpinLock lock;
-    TESMagicEffectApplyEventSinkPtrArray sinks;
-    TESMagicEffectApplyEventSinkPtrArray pendingRegisters;
-    TESMagicEffectApplyEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESMagicEffectApplyEvent {
+    BSSpinLock mLock;
+    TESMagicEffectApplyEventSinkPtrArray pSinksA;
+    TESMagicEffectApplyEventSinkPtrArray pPendingRegistersA;
+    TESMagicEffectApplyEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESMagicEffectApplyEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESMagicEffectApplyEventSource::BSTEventSource_TESMagicEffectApplyEvent_dtor()
+void BSTEventSource_TESMagicEffectApplyEvent::BSTEventSource_TESMagicEffectApplyEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESMagicEffectApplyEvent_dtor
 
@@ -6976,22 +6976,22 @@ struct TESMagicWardHitEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESMagicWardHitEvent>
-struct TESMagicWardHitEventSource {
-    BSSpinLock lock;
-    TESMagicWardHitEventSinkPtrArray sinks;
-    TESMagicWardHitEventSinkPtrArray pendingRegisters;
-    TESMagicWardHitEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESMagicWardHitEvent {
+    BSSpinLock mLock;
+    TESMagicWardHitEventSinkPtrArray pSinksA;
+    TESMagicWardHitEventSinkPtrArray pPendingRegistersA;
+    TESMagicWardHitEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESMagicWardHitEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESMagicWardHitEventSource::BSTEventSource_TESMagicWardHitEvent_dtor()
+void BSTEventSource_TESMagicWardHitEvent::BSTEventSource_TESMagicWardHitEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESMagicWardHitEvent_dtor
 
@@ -7031,22 +7031,22 @@ struct TESObjectLoadedEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESObjectLoadedEvent>
-struct TESObjectLoadedEventSource {
-    BSSpinLock lock;
-    TESObjectLoadedEventSinkPtrArray sinks;
-    TESObjectLoadedEventSinkPtrArray pendingRegisters;
-    TESObjectLoadedEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESObjectLoadedEvent {
+    BSSpinLock mLock;
+    TESObjectLoadedEventSinkPtrArray pSinksA;
+    TESObjectLoadedEventSinkPtrArray pPendingRegistersA;
+    TESObjectLoadedEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESObjectLoadedEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESObjectLoadedEventSource::BSTEventSource_TESObjectLoadedEvent_dtor()
+void BSTEventSource_TESObjectLoadedEvent::BSTEventSource_TESObjectLoadedEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESObjectLoadedEvent_dtor
 
@@ -7086,22 +7086,22 @@ struct TESObjectREFRTranslationEventSinkPtrArray : BSTArrayHeapAllocator, BSTArr
 
 
 // BSTEventSource<TESObjectREFRTranslationEvent>
-struct TESObjectREFRTranslationEventSource {
-    BSSpinLock lock;
-    TESObjectREFRTranslationEventSinkPtrArray sinks;
-    TESObjectREFRTranslationEventSinkPtrArray pendingRegisters;
-    TESObjectREFRTranslationEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESObjectREFRTranslationEvent {
+    BSSpinLock mLock;
+    TESObjectREFRTranslationEventSinkPtrArray pSinksA;
+    TESObjectREFRTranslationEventSinkPtrArray pPendingRegistersA;
+    TESObjectREFRTranslationEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESObjectREFRTranslationEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESObjectREFRTranslationEventSource::BSTEventSource_TESObjectREFRTranslationEvent_dtor()
+void BSTEventSource_TESObjectREFRTranslationEvent::BSTEventSource_TESObjectREFRTranslationEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESObjectREFRTranslationEvent_dtor
 
@@ -7141,22 +7141,22 @@ struct TESOnPCDialogueTargetEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayB
 
 
 // BSTEventSource<TESOnPCDialogueTargetEvent>
-struct TESOnPCDialogueTargetEventSource {
-    BSSpinLock lock;
-    TESOnPCDialogueTargetEventSinkPtrArray sinks;
-    TESOnPCDialogueTargetEventSinkPtrArray pendingRegisters;
-    TESOnPCDialogueTargetEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESOnPCDialogueTargetEvent {
+    BSSpinLock mLock;
+    TESOnPCDialogueTargetEventSinkPtrArray pSinksA;
+    TESOnPCDialogueTargetEventSinkPtrArray pPendingRegistersA;
+    TESOnPCDialogueTargetEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESOnPCDialogueTargetEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESOnPCDialogueTargetEventSource::BSTEventSource_TESOnPCDialogueTargetEvent_dtor()
+void BSTEventSource_TESOnPCDialogueTargetEvent::BSTEventSource_TESOnPCDialogueTargetEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESOnPCDialogueTargetEvent_dtor
 
@@ -7196,22 +7196,22 @@ struct TESOpenCloseEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESOpenCloseEvent>
-struct TESOpenCloseEventSource {
-    BSSpinLock lock;
-    TESOpenCloseEventSinkPtrArray sinks;
-    TESOpenCloseEventSinkPtrArray pendingRegisters;
-    TESOpenCloseEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESOpenCloseEvent {
+    BSSpinLock mLock;
+    TESOpenCloseEventSinkPtrArray pSinksA;
+    TESOpenCloseEventSinkPtrArray pPendingRegistersA;
+    TESOpenCloseEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESOpenCloseEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESOpenCloseEventSource::BSTEventSource_TESOpenCloseEvent_dtor()
+void BSTEventSource_TESOpenCloseEvent::BSTEventSource_TESOpenCloseEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESOpenCloseEvent_dtor
 
@@ -7251,22 +7251,22 @@ struct TESPackageEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESPackageEvent>
-struct TESPackageEventSource {
-    BSSpinLock lock;
-    TESPackageEventSinkPtrArray sinks;
-    TESPackageEventSinkPtrArray pendingRegisters;
-    TESPackageEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESPackageEvent {
+    BSSpinLock mLock;
+    TESPackageEventSinkPtrArray pSinksA;
+    TESPackageEventSinkPtrArray pPendingRegistersA;
+    TESPackageEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESPackageEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESPackageEventSource::BSTEventSource_TESPackageEvent_dtor()
+void BSTEventSource_TESPackageEvent::BSTEventSource_TESPackageEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESPackageEvent_dtor
 
@@ -7306,22 +7306,22 @@ struct TESPerkEntryRunEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESPerkEntryRunEvent>
-struct TESPerkEntryRunEventSource {
-    BSSpinLock lock;
-    TESPerkEntryRunEventSinkPtrArray sinks;
-    TESPerkEntryRunEventSinkPtrArray pendingRegisters;
-    TESPerkEntryRunEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESPerkEntryRunEvent {
+    BSSpinLock mLock;
+    TESPerkEntryRunEventSinkPtrArray pSinksA;
+    TESPerkEntryRunEventSinkPtrArray pPendingRegistersA;
+    TESPerkEntryRunEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESPerkEntryRunEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESPerkEntryRunEventSource::BSTEventSource_TESPerkEntryRunEvent_dtor()
+void BSTEventSource_TESPerkEntryRunEvent::BSTEventSource_TESPerkEntryRunEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESPerkEntryRunEvent_dtor
 
@@ -7361,22 +7361,22 @@ struct TESPickNewIdleEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESPickNewIdleEvent>
-struct TESPickNewIdleEventSource {
-    BSSpinLock lock;
-    TESPickNewIdleEventSinkPtrArray sinks;
-    TESPickNewIdleEventSinkPtrArray pendingRegisters;
-    TESPickNewIdleEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESPickNewIdleEvent {
+    BSSpinLock mLock;
+    TESPickNewIdleEventSinkPtrArray pSinksA;
+    TESPickNewIdleEventSinkPtrArray pPendingRegistersA;
+    TESPickNewIdleEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESPickNewIdleEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESPickNewIdleEventSource::BSTEventSource_TESPickNewIdleEvent_dtor()
+void BSTEventSource_TESPickNewIdleEvent::BSTEventSource_TESPickNewIdleEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESPickNewIdleEvent_dtor
 
@@ -7416,22 +7416,22 @@ struct TESPickpocketFailedEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 
 
 // BSTEventSource<TESPickpocketFailedEvent>
-struct TESPickpocketFailedEventSource {
-    BSSpinLock lock;
-    TESPickpocketFailedEventSinkPtrArray sinks;
-    TESPickpocketFailedEventSinkPtrArray pendingRegisters;
-    TESPickpocketFailedEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESPickpocketFailedEvent {
+    BSSpinLock mLock;
+    TESPickpocketFailedEventSinkPtrArray pSinksA;
+    TESPickpocketFailedEventSinkPtrArray pPendingRegistersA;
+    TESPickpocketFailedEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESPickpocketFailedEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESPickpocketFailedEventSource::BSTEventSource_TESPickpocketFailedEvent_dtor()
+void BSTEventSource_TESPickpocketFailedEvent::BSTEventSource_TESPickpocketFailedEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESPickpocketFailedEvent_dtor
 
@@ -7471,22 +7471,22 @@ struct TESQuestInitEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESQuestInitEvent>
-struct TESQuestInitEventSource {
-    BSSpinLock lock;
-    TESQuestInitEventSinkPtrArray sinks;
-    TESQuestInitEventSinkPtrArray pendingRegisters;
-    TESQuestInitEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESQuestInitEvent {
+    BSSpinLock mLock;
+    TESQuestInitEventSinkPtrArray pSinksA;
+    TESQuestInitEventSinkPtrArray pPendingRegistersA;
+    TESQuestInitEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESQuestInitEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESQuestInitEventSource::BSTEventSource_TESQuestInitEvent_dtor()
+void BSTEventSource_TESQuestInitEvent::BSTEventSource_TESQuestInitEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESQuestInitEvent_dtor
 
@@ -7526,22 +7526,22 @@ struct TESQuestStageEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESQuestStageEvent>
-struct TESQuestStageEventSource {
-    BSSpinLock lock;
-    TESQuestStageEventSinkPtrArray sinks;
-    TESQuestStageEventSinkPtrArray pendingRegisters;
-    TESQuestStageEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESQuestStageEvent {
+    BSSpinLock mLock;
+    TESQuestStageEventSinkPtrArray pSinksA;
+    TESQuestStageEventSinkPtrArray pPendingRegistersA;
+    TESQuestStageEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESQuestStageEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESQuestStageEventSource::BSTEventSource_TESQuestStageEvent_dtor()
+void BSTEventSource_TESQuestStageEvent::BSTEventSource_TESQuestStageEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESQuestStageEvent_dtor
 
@@ -7581,22 +7581,22 @@ struct TESQuestStageItemDoneEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayB
 
 
 // BSTEventSource<TESQuestStageItemDoneEvent>
-struct TESQuestStageItemDoneEventSource {
-    BSSpinLock lock;
-    TESQuestStageItemDoneEventSinkPtrArray sinks;
-    TESQuestStageItemDoneEventSinkPtrArray pendingRegisters;
-    TESQuestStageItemDoneEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESQuestStageItemDoneEvent {
+    BSSpinLock mLock;
+    TESQuestStageItemDoneEventSinkPtrArray pSinksA;
+    TESQuestStageItemDoneEventSinkPtrArray pPendingRegistersA;
+    TESQuestStageItemDoneEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESQuestStageItemDoneEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESQuestStageItemDoneEventSource::BSTEventSource_TESQuestStageItemDoneEvent_dtor()
+void BSTEventSource_TESQuestStageItemDoneEvent::BSTEventSource_TESQuestStageItemDoneEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESQuestStageItemDoneEvent_dtor
 
@@ -7636,22 +7636,22 @@ struct TESQuestStartStopEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
 
 
 // BSTEventSource<TESQuestStartStopEvent>
-struct TESQuestStartStopEventSource {
-    BSSpinLock lock;
-    TESQuestStartStopEventSinkPtrArray sinks;
-    TESQuestStartStopEventSinkPtrArray pendingRegisters;
-    TESQuestStartStopEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESQuestStartStopEvent {
+    BSSpinLock mLock;
+    TESQuestStartStopEventSinkPtrArray pSinksA;
+    TESQuestStartStopEventSinkPtrArray pPendingRegistersA;
+    TESQuestStartStopEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESQuestStartStopEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESQuestStartStopEventSource::BSTEventSource_TESQuestStartStopEvent_dtor()
+void BSTEventSource_TESQuestStartStopEvent::BSTEventSource_TESQuestStartStopEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESQuestStartStopEvent_dtor
 
@@ -7691,22 +7691,22 @@ struct TESResetEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESResetEvent>
-struct TESResetEventSource {
-    BSSpinLock lock;
-    TESResetEventSinkPtrArray sinks;
-    TESResetEventSinkPtrArray pendingRegisters;
-    TESResetEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESResetEvent {
+    BSSpinLock mLock;
+    TESResetEventSinkPtrArray pSinksA;
+    TESResetEventSinkPtrArray pPendingRegistersA;
+    TESResetEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESResetEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESResetEventSource::BSTEventSource_TESResetEvent_dtor()
+void BSTEventSource_TESResetEvent::BSTEventSource_TESResetEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESResetEvent_dtor
 
@@ -7746,22 +7746,22 @@ struct TESResolveNPCTemplatesEventSinkPtrArray : BSTArrayHeapAllocator, BSTArray
 
 
 // BSTEventSource<TESResolveNPCTemplatesEvent>
-struct TESResolveNPCTemplatesEventSource {
-    BSSpinLock lock;
-    TESResolveNPCTemplatesEventSinkPtrArray sinks;
-    TESResolveNPCTemplatesEventSinkPtrArray pendingRegisters;
-    TESResolveNPCTemplatesEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESResolveNPCTemplatesEvent {
+    BSSpinLock mLock;
+    TESResolveNPCTemplatesEventSinkPtrArray pSinksA;
+    TESResolveNPCTemplatesEventSinkPtrArray pPendingRegistersA;
+    TESResolveNPCTemplatesEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESResolveNPCTemplatesEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESResolveNPCTemplatesEventSource::BSTEventSource_TESResolveNPCTemplatesEvent_dtor()
+void BSTEventSource_TESResolveNPCTemplatesEvent::BSTEventSource_TESResolveNPCTemplatesEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESResolveNPCTemplatesEvent_dtor
 
@@ -7801,22 +7801,22 @@ struct TESSceneActionEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESSceneActionEvent>
-struct TESSceneActionEventSource {
-    BSSpinLock lock;
-    TESSceneActionEventSinkPtrArray sinks;
-    TESSceneActionEventSinkPtrArray pendingRegisters;
-    TESSceneActionEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESSceneActionEvent {
+    BSSpinLock mLock;
+    TESSceneActionEventSinkPtrArray pSinksA;
+    TESSceneActionEventSinkPtrArray pPendingRegistersA;
+    TESSceneActionEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESSceneActionEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESSceneActionEventSource::BSTEventSource_TESSceneActionEvent_dtor()
+void BSTEventSource_TESSceneActionEvent::BSTEventSource_TESSceneActionEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESSceneActionEvent_dtor
 
@@ -7856,22 +7856,22 @@ struct TESSceneEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESSceneEvent>
-struct TESSceneEventSource {
-    BSSpinLock lock;
-    TESSceneEventSinkPtrArray sinks;
-    TESSceneEventSinkPtrArray pendingRegisters;
-    TESSceneEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESSceneEvent {
+    BSSpinLock mLock;
+    TESSceneEventSinkPtrArray pSinksA;
+    TESSceneEventSinkPtrArray pPendingRegistersA;
+    TESSceneEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESSceneEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESSceneEventSource::BSTEventSource_TESSceneEvent_dtor()
+void BSTEventSource_TESSceneEvent::BSTEventSource_TESSceneEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESSceneEvent_dtor
 
@@ -7911,22 +7911,22 @@ struct TESScenePhaseEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESScenePhaseEvent>
-struct TESScenePhaseEventSource {
-    BSSpinLock lock;
-    TESScenePhaseEventSinkPtrArray sinks;
-    TESScenePhaseEventSinkPtrArray pendingRegisters;
-    TESScenePhaseEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESScenePhaseEvent {
+    BSSpinLock mLock;
+    TESScenePhaseEventSinkPtrArray pSinksA;
+    TESScenePhaseEventSinkPtrArray pPendingRegistersA;
+    TESScenePhaseEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESScenePhaseEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESScenePhaseEventSource::BSTEventSource_TESScenePhaseEvent_dtor()
+void BSTEventSource_TESScenePhaseEvent::BSTEventSource_TESScenePhaseEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESScenePhaseEvent_dtor
 
@@ -7966,22 +7966,22 @@ struct TESSellEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESSellEvent>
-struct TESSellEventSource {
-    BSSpinLock lock;
-    TESSellEventSinkPtrArray sinks;
-    TESSellEventSinkPtrArray pendingRegisters;
-    TESSellEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESSellEvent {
+    BSSpinLock mLock;
+    TESSellEventSinkPtrArray pSinksA;
+    TESSellEventSinkPtrArray pPendingRegistersA;
+    TESSellEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESSellEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESSellEventSource::BSTEventSource_TESSellEvent_dtor()
+void BSTEventSource_TESSellEvent::BSTEventSource_TESSellEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESSellEvent_dtor
 
@@ -8021,22 +8021,22 @@ struct TESSleepStartEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESSleepStartEvent>
-struct TESSleepStartEventSource {
-    BSSpinLock lock;
-    TESSleepStartEventSinkPtrArray sinks;
-    TESSleepStartEventSinkPtrArray pendingRegisters;
-    TESSleepStartEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESSleepStartEvent {
+    BSSpinLock mLock;
+    TESSleepStartEventSinkPtrArray pSinksA;
+    TESSleepStartEventSinkPtrArray pPendingRegistersA;
+    TESSleepStartEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESSleepStartEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESSleepStartEventSource::BSTEventSource_TESSleepStartEvent_dtor()
+void BSTEventSource_TESSleepStartEvent::BSTEventSource_TESSleepStartEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESSleepStartEvent_dtor
 
@@ -8076,22 +8076,22 @@ struct TESSleepStopEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESSleepStopEvent>
-struct TESSleepStopEventSource {
-    BSSpinLock lock;
-    TESSleepStopEventSinkPtrArray sinks;
-    TESSleepStopEventSinkPtrArray pendingRegisters;
-    TESSleepStopEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESSleepStopEvent {
+    BSSpinLock mLock;
+    TESSleepStopEventSinkPtrArray pSinksA;
+    TESSleepStopEventSinkPtrArray pPendingRegistersA;
+    TESSleepStopEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESSleepStopEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESSleepStopEventSource::BSTEventSource_TESSleepStopEvent_dtor()
+void BSTEventSource_TESSleepStopEvent::BSTEventSource_TESSleepStopEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESSleepStopEvent_dtor
 
@@ -8131,22 +8131,22 @@ struct TESSpellCastEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESSpellCastEvent>
-struct TESSpellCastEventSource {
-    BSSpinLock lock;
-    TESSpellCastEventSinkPtrArray sinks;
-    TESSpellCastEventSinkPtrArray pendingRegisters;
-    TESSpellCastEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESSpellCastEvent {
+    BSSpinLock mLock;
+    TESSpellCastEventSinkPtrArray pSinksA;
+    TESSpellCastEventSinkPtrArray pPendingRegistersA;
+    TESSpellCastEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESSpellCastEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESSpellCastEventSource::BSTEventSource_TESSpellCastEvent_dtor()
+void BSTEventSource_TESSpellCastEvent::BSTEventSource_TESSpellCastEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESSpellCastEvent_dtor
 
@@ -8186,22 +8186,22 @@ struct TESSwitchRaceCompleteEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayB
 
 
 // BSTEventSource<TESSwitchRaceCompleteEvent>
-struct TESSwitchRaceCompleteEventSource {
-    BSSpinLock lock;
-    TESSwitchRaceCompleteEventSinkPtrArray sinks;
-    TESSwitchRaceCompleteEventSinkPtrArray pendingRegisters;
-    TESSwitchRaceCompleteEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESSwitchRaceCompleteEvent {
+    BSSpinLock mLock;
+    TESSwitchRaceCompleteEventSinkPtrArray pSinksA;
+    TESSwitchRaceCompleteEventSinkPtrArray pPendingRegistersA;
+    TESSwitchRaceCompleteEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESSwitchRaceCompleteEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESSwitchRaceCompleteEventSource::BSTEventSource_TESSwitchRaceCompleteEvent_dtor()
+void BSTEventSource_TESSwitchRaceCompleteEvent::BSTEventSource_TESSwitchRaceCompleteEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESSwitchRaceCompleteEvent_dtor
 
@@ -8241,22 +8241,22 @@ struct TESTopicInfoEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESTopicInfoEvent>
-struct TESTopicInfoEventSource {
-    BSSpinLock lock;
-    TESTopicInfoEventSinkPtrArray sinks;
-    TESTopicInfoEventSinkPtrArray pendingRegisters;
-    TESTopicInfoEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESTopicInfoEvent {
+    BSSpinLock mLock;
+    TESTopicInfoEventSinkPtrArray pSinksA;
+    TESTopicInfoEventSinkPtrArray pPendingRegistersA;
+    TESTopicInfoEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESTopicInfoEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESTopicInfoEventSource::BSTEventSource_TESTopicInfoEvent_dtor()
+void BSTEventSource_TESTopicInfoEvent::BSTEventSource_TESTopicInfoEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESTopicInfoEvent_dtor
 
@@ -8296,22 +8296,22 @@ struct TESTrackedStatsEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESTrackedStatsEvent>
-struct TESTrackedStatsEventSource {
-    BSSpinLock lock;
-    TESTrackedStatsEventSinkPtrArray sinks;
-    TESTrackedStatsEventSinkPtrArray pendingRegisters;
-    TESTrackedStatsEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESTrackedStatsEvent {
+    BSSpinLock mLock;
+    TESTrackedStatsEventSinkPtrArray pSinksA;
+    TESTrackedStatsEventSinkPtrArray pPendingRegistersA;
+    TESTrackedStatsEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESTrackedStatsEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESTrackedStatsEventSource::BSTEventSource_TESTrackedStatsEvent_dtor()
+void BSTEventSource_TESTrackedStatsEvent::BSTEventSource_TESTrackedStatsEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESTrackedStatsEvent_dtor
 
@@ -8351,22 +8351,22 @@ struct TESTrapHitEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESTrapHitEvent>
-struct TESTrapHitEventSource {
-    BSSpinLock lock;
-    TESTrapHitEventSinkPtrArray sinks;
-    TESTrapHitEventSinkPtrArray pendingRegisters;
-    TESTrapHitEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESTrapHitEvent {
+    BSSpinLock mLock;
+    TESTrapHitEventSinkPtrArray pSinksA;
+    TESTrapHitEventSinkPtrArray pPendingRegistersA;
+    TESTrapHitEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESTrapHitEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESTrapHitEventSource::BSTEventSource_TESTrapHitEvent_dtor()
+void BSTEventSource_TESTrapHitEvent::BSTEventSource_TESTrapHitEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESTrapHitEvent_dtor
 
@@ -8406,22 +8406,22 @@ struct TESTriggerEnterEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESTriggerEnterEvent>
-struct TESTriggerEnterEventSource {
-    BSSpinLock lock;
-    TESTriggerEnterEventSinkPtrArray sinks;
-    TESTriggerEnterEventSinkPtrArray pendingRegisters;
-    TESTriggerEnterEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESTriggerEnterEvent {
+    BSSpinLock mLock;
+    TESTriggerEnterEventSinkPtrArray pSinksA;
+    TESTriggerEnterEventSinkPtrArray pPendingRegistersA;
+    TESTriggerEnterEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESTriggerEnterEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESTriggerEnterEventSource::BSTEventSource_TESTriggerEnterEvent_dtor()
+void BSTEventSource_TESTriggerEnterEvent::BSTEventSource_TESTriggerEnterEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESTriggerEnterEvent_dtor
 
@@ -8461,22 +8461,22 @@ struct TESTriggerEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESTriggerEvent>
-struct TESTriggerEventSource {
-    BSSpinLock lock;
-    TESTriggerEventSinkPtrArray sinks;
-    TESTriggerEventSinkPtrArray pendingRegisters;
-    TESTriggerEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESTriggerEvent {
+    BSSpinLock mLock;
+    TESTriggerEventSinkPtrArray pSinksA;
+    TESTriggerEventSinkPtrArray pPendingRegistersA;
+    TESTriggerEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESTriggerEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESTriggerEventSource::BSTEventSource_TESTriggerEvent_dtor()
+void BSTEventSource_TESTriggerEvent::BSTEventSource_TESTriggerEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESTriggerEvent_dtor
 
@@ -8516,22 +8516,22 @@ struct TESTriggerLeaveEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESTriggerLeaveEvent>
-struct TESTriggerLeaveEventSource {
-    BSSpinLock lock;
-    TESTriggerLeaveEventSinkPtrArray sinks;
-    TESTriggerLeaveEventSinkPtrArray pendingRegisters;
-    TESTriggerLeaveEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESTriggerLeaveEvent {
+    BSSpinLock mLock;
+    TESTriggerLeaveEventSinkPtrArray pSinksA;
+    TESTriggerLeaveEventSinkPtrArray pPendingRegistersA;
+    TESTriggerLeaveEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESTriggerLeaveEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESTriggerLeaveEventSource::BSTEventSource_TESTriggerLeaveEvent_dtor()
+void BSTEventSource_TESTriggerLeaveEvent::BSTEventSource_TESTriggerLeaveEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESTriggerLeaveEvent_dtor
 
@@ -8571,22 +8571,22 @@ struct TESUniqueIDChangeEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
 
 
 // BSTEventSource<TESUniqueIDChangeEvent>
-struct TESUniqueIDChangeEventSource {
-    BSSpinLock lock;
-    TESUniqueIDChangeEventSinkPtrArray sinks;
-    TESUniqueIDChangeEventSinkPtrArray pendingRegisters;
-    TESUniqueIDChangeEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESUniqueIDChangeEvent {
+    BSSpinLock mLock;
+    TESUniqueIDChangeEventSinkPtrArray pSinksA;
+    TESUniqueIDChangeEventSinkPtrArray pPendingRegistersA;
+    TESUniqueIDChangeEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESUniqueIDChangeEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESUniqueIDChangeEventSource::BSTEventSource_TESUniqueIDChangeEvent_dtor()
+void BSTEventSource_TESUniqueIDChangeEvent::BSTEventSource_TESUniqueIDChangeEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESUniqueIDChangeEvent_dtor
 
@@ -8626,22 +8626,22 @@ struct TESWaitStartEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESWaitStartEvent>
-struct TESWaitStartEventSource {
-    BSSpinLock lock;
-    TESWaitStartEventSinkPtrArray sinks;
-    TESWaitStartEventSinkPtrArray pendingRegisters;
-    TESWaitStartEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESWaitStartEvent {
+    BSSpinLock mLock;
+    TESWaitStartEventSinkPtrArray pSinksA;
+    TESWaitStartEventSinkPtrArray pPendingRegistersA;
+    TESWaitStartEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESWaitStartEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESWaitStartEventSource::BSTEventSource_TESWaitStartEvent_dtor()
+void BSTEventSource_TESWaitStartEvent::BSTEventSource_TESWaitStartEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESWaitStartEvent_dtor
 
@@ -8681,22 +8681,22 @@ struct TESWaitStopEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESWaitStopEvent>
-struct TESWaitStopEventSource {
-    BSSpinLock lock;
-    TESWaitStopEventSinkPtrArray sinks;
-    TESWaitStopEventSinkPtrArray pendingRegisters;
-    TESWaitStopEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESWaitStopEvent {
+    BSSpinLock mLock;
+    TESWaitStopEventSinkPtrArray pSinksA;
+    TESWaitStopEventSinkPtrArray pPendingRegistersA;
+    TESWaitStopEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESWaitStopEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESWaitStopEventSource::BSTEventSource_TESWaitStopEvent_dtor()
+void BSTEventSource_TESWaitStopEvent::BSTEventSource_TESWaitStopEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESWaitStopEvent_dtor
 
@@ -8736,22 +8736,22 @@ struct TerminalMenuItemRunEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 
 
 // BSTEventSource<TerminalMenuItemRunEvent>
-struct TerminalMenuItemRunEventSource {
-    BSSpinLock lock;
-    TerminalMenuItemRunEventSinkPtrArray sinks;
-    TerminalMenuItemRunEventSinkPtrArray pendingRegisters;
-    TerminalMenuItemRunEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TerminalMenuItemRunEvent {
+    BSSpinLock mLock;
+    TerminalMenuItemRunEventSinkPtrArray pSinksA;
+    TerminalMenuItemRunEventSinkPtrArray pPendingRegistersA;
+    TerminalMenuItemRunEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TerminalMenuItemRunEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TerminalMenuItemRunEventSource::BSTEventSource_TerminalMenuItemRunEvent_dtor()
+void BSTEventSource_TerminalMenuItemRunEvent::BSTEventSource_TerminalMenuItemRunEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TerminalMenuItemRunEvent_dtor
 
@@ -8791,22 +8791,22 @@ struct WorkshopNPCTransferEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 
 
 // BSTEventSource<WorkshopNPCTransferEvent>
-struct WorkshopNPCTransferEventSource {
-    BSSpinLock lock;
-    WorkshopNPCTransferEventSinkPtrArray sinks;
-    WorkshopNPCTransferEventSinkPtrArray pendingRegisters;
-    WorkshopNPCTransferEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_WorkshopNPCTransferEvent {
+    BSSpinLock mLock;
+    WorkshopNPCTransferEventSinkPtrArray pSinksA;
+    WorkshopNPCTransferEventSinkPtrArray pPendingRegistersA;
+    WorkshopNPCTransferEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_WorkshopNPCTransferEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void WorkshopNPCTransferEventSource::BSTEventSource_WorkshopNPCTransferEvent_dtor()
+void BSTEventSource_WorkshopNPCTransferEvent::BSTEventSource_WorkshopNPCTransferEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_WorkshopNPCTransferEvent_dtor
 
@@ -8846,22 +8846,22 @@ struct TESHitEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<TESHitEvent>
-struct TESHitEventSource {
-    BSSpinLock lock;
-    TESHitEventSinkPtrArray sinks;
-    TESHitEventSinkPtrArray pendingRegisters;
-    TESHitEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESHitEvent {
+    BSSpinLock mLock;
+    TESHitEventSinkPtrArray pSinksA;
+    TESHitEventSinkPtrArray pPendingRegistersA;
+    TESHitEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESHitEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESHitEventSource::BSTEventSource_TESHitEvent_dtor()
+void BSTEventSource_TESHitEvent::BSTEventSource_TESHitEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESHitEvent_dtor
 
@@ -8901,7 +8901,7 @@ inline void ReleaseObject(TESObjectREFR* object)
 struct HolotapeChatterEvent
 {
     TESObjectREFR* spRef;       // 0x00
-    FixedString name;           // 0x08
+    FixedString strChatter;           // 0x08
     uint64_t unk10;
     TESObjectREFR* spTapeRef;  // 0x18
 
@@ -8912,7 +8912,7 @@ struct HolotapeChatterEvent
 void HolotapeChatterEvent::HolotapeChatterEvent_dtor()
 {
     ReleaseObject(spTapeRef);
-    BSFixedString_dtor(&name);
+    BSFixedString_dtor(&strChatter);
     ReleaseObject(spRef);
 }
 }   // namespace ns_HolotapeChatterEvent_dtor
@@ -8922,7 +8922,7 @@ namespace ns_HolotapePlayEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 struct TESObjectREFR {
     uint64_t unk00;
@@ -8938,7 +8938,7 @@ struct HolotapePlayEvent {
 static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
-        if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
+        if (((_InterlockedExchangeAdd(&r->m_uiRefCount, -1) - 1) & 0x3ff) == 0) {
             r->DeleteThis();
         }
     }
@@ -8954,7 +8954,7 @@ namespace ns_TESActivateEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 struct TESObjectREFR {
     uint64_t unk00;
@@ -8970,7 +8970,7 @@ struct TESActivateEvent {
 static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
-        if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
+        if (((_InterlockedExchangeAdd(&r->m_uiRefCount, -1) - 1) & 0x3ff) == 0) {
             r->DeleteThis();
         }
     }
@@ -9029,7 +9029,7 @@ namespace ns_TESCombatEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 struct TESObjectREFR {
     uint64_t unk00;
@@ -9045,7 +9045,7 @@ struct TESCombatEvent {
 static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
-        if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
+        if (((_InterlockedExchangeAdd(&r->m_uiRefCount, -1) - 1) & 0x3ff) == 0) {
             r->DeleteThis();
         }
     }
@@ -9061,7 +9061,7 @@ namespace ns_TESCommandModeCompleteCommandEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 struct TESObjectREFR {
     uint64_t unk00;
@@ -9077,7 +9077,7 @@ struct TESCommandModeCompleteCommandEvent {
 static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
-        if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
+        if (((_InterlockedExchangeAdd(&r->m_uiRefCount, -1) - 1) & 0x3ff) == 0) {
             r->DeleteThis();
         }
     }
@@ -9093,7 +9093,7 @@ namespace ns_TESCommandModeGiveCommandEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 struct TESObjectREFR {
     uint64_t unk00;
@@ -9109,7 +9109,7 @@ struct TESCommandModeGiveCommandEvent {
 static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
-        if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
+        if (((_InterlockedExchangeAdd(&r->m_uiRefCount, -1) - 1) & 0x3ff) == 0) {
             r->DeleteThis();
         }
     }
@@ -9179,23 +9179,23 @@ struct TESObjectREFR
     NiRefObject handle;
 };
 
-struct ReferencePointer
+struct NiPointer_TESObjectREFR
 {
-    TESObjectREFR* object;
+    TESObjectREFR* m_pObject;
 
     void Release()
     {
-        if (object)
+        if (m_pObject)
         {
-            object->handle.Release();
+            m_pObject->handle.Release();
         }
     }
 };
 
 struct TESDeferredKillEvent
 {
-    ReferencePointer hActorDying;
-    ReferencePointer hActorKiller;
+    NiPointer_TESObjectREFR hActorDying;
+    NiPointer_TESObjectREFR hActorKiller;
 };
 
 void TESDeferredKillEvent_dtor(TESDeferredKillEvent* references)
@@ -9210,7 +9210,7 @@ namespace ns_TESExitFurnitureEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 struct TESObjectREFR {
     uint64_t unk00;
@@ -9226,7 +9226,7 @@ struct TESExitFurnitureEvent {
 static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
-        if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
+        if (((_InterlockedExchangeAdd(&r->m_uiRefCount, -1) - 1) & 0x3ff) == 0) {
             r->DeleteThis();
         }
     }
@@ -9242,7 +9242,7 @@ namespace ns_TESFurnitureEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 struct TESObjectREFR {
     uint64_t unk00;
@@ -9258,7 +9258,7 @@ struct TESFurnitureEvent {
 static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
-        if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
+        if (((_InterlockedExchangeAdd(&r->m_uiRefCount, -1) - 1) & 0x3ff) == 0) {
             r->DeleteThis();
         }
     }
@@ -9320,7 +9320,7 @@ namespace ns_TESMagicEffectApplyEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 struct TESObjectREFR {
     uint64_t unk00;
@@ -9336,7 +9336,7 @@ struct TESMagicEffectApplyEvent {
 static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
-        if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
+        if (((_InterlockedExchangeAdd(&r->m_uiRefCount, -1) - 1) & 0x3ff) == 0) {
             r->DeleteThis();
         }
     }
@@ -9352,7 +9352,7 @@ namespace ns_TESMagicWardHitEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 struct TESObjectREFR {
     uint64_t unk00;
@@ -9368,7 +9368,7 @@ struct TESMagicWardHitEvent {
 static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
-        if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
+        if (((_InterlockedExchangeAdd(&r->m_uiRefCount, -1) - 1) & 0x3ff) == 0) {
             r->DeleteThis();
         }
     }
@@ -9384,7 +9384,7 @@ namespace ns_TESOpenCloseEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 struct TESObjectREFR {
     uint64_t unk00;
@@ -9400,7 +9400,7 @@ struct TESOpenCloseEvent {
 static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
-        if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
+        if (((_InterlockedExchangeAdd(&r->m_uiRefCount, -1) - 1) & 0x3ff) == 0) {
             r->DeleteThis();
         }
     }
@@ -9416,7 +9416,7 @@ namespace ns_TESPerkEntryRunEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 struct TESObjectREFR {
     uint64_t unk00;
@@ -9432,7 +9432,7 @@ struct TESPerkEntryRunEvent {
 static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
-        if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
+        if (((_InterlockedExchangeAdd(&r->m_uiRefCount, -1) - 1) & 0x3ff) == 0) {
             r->DeleteThis();
         }
     }
@@ -9448,7 +9448,7 @@ namespace ns_TESTopicInfoEvent_dtor {
 struct IEventCallback
 {
     virtual ~IEventCallback();
-    long refCount;
+    long uiRefCount;
 };
 
 struct NiRefObject
@@ -9475,7 +9475,7 @@ void TESTopicInfoEvent_dtor(TESTopicInfoEvent* object)
     IEventCallback* counted = object->pCallback_pPtr;
     if (counted)
     {
-        if (_InterlockedDecrement(&counted->refCount) == 0)
+        if (_InterlockedDecrement(&counted->uiRefCount) == 0)
             delete counted;
     }
     TESObjectREFR* handleOwner = object->hSpeakerRef_m_pObject;
@@ -9493,7 +9493,7 @@ namespace ns_TESTrapHitEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 struct TESObjectREFR {
     uint64_t unk00;
@@ -9509,7 +9509,7 @@ struct TESTrapHitEvent {
 static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
-        if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
+        if (((_InterlockedExchangeAdd(&r->m_uiRefCount, -1) - 1) & 0x3ff) == 0) {
             r->DeleteThis();
         }
     }
@@ -9528,7 +9528,7 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    volatile long packedCount;
+    volatile long m_uiRefCount;
 };
 
 class TESFileArray;
@@ -9542,16 +9542,16 @@ struct TESObjectREFR
     NiRefObject handle;
 };
 
-struct ReferencePtr
+struct NiPointer_TESObjectREFR
 {
-    TESObjectREFR* object;
+    TESObjectREFR* m_pObject;
 
     void Release()
     {
-        if (object)
+        if (m_pObject)
         {
-            NiRefObject& handle = object->handle;
-            const long count = _InterlockedExchangeAdd(&handle.packedCount, -1) - 1;
+            NiRefObject& handle = m_pObject->handle;
+            const long count = _InterlockedExchangeAdd(&handle.m_uiRefCount, -1) - 1;
             if ((count & 0x3ff) == 0)
                 handle.DeleteThis();
         }
@@ -9560,8 +9560,8 @@ struct ReferencePtr
 
 struct TESTriggerEnterEvent
 {
-    ReferencePtr hTrigger;
-    ReferencePtr hActionRef;
+    NiPointer_TESObjectREFR hTrigger;
+    NiPointer_TESObjectREFR hActionRef;
 };
 
 void TESTriggerEnterEvent_dtor(TESTriggerEnterEvent* pair)
@@ -9594,15 +9594,15 @@ struct TESObjectREFR
     NiRefObject handle;
 };
 
-struct ReferencePointer
+struct NiPointer_TESObjectREFR
 {
-    TESObjectREFR* form;
+    TESObjectREFR* m_pObject;
 
     void Release() const
     {
-        if (form)
+        if (m_pObject)
         {
-            NiRefObject* reference = &form->handle;
+            NiRefObject* reference = &m_pObject->handle;
             if ((_InterlockedDecrement(&reference->m_uiRefCount) & 0x3ff) == 0)
                 reference->DeleteThis();
         }
@@ -9611,8 +9611,8 @@ struct ReferencePointer
 
 struct TESTriggerEvent
 {
-    ReferencePointer hTrigger;
-    ReferencePointer hActionRef;
+    NiPointer_TESObjectREFR hTrigger;
+    NiPointer_TESObjectREFR hActionRef;
 };
 
 void TESTriggerEvent_dtor(TESTriggerEvent* pair)
@@ -9627,7 +9627,7 @@ namespace ns_TESTriggerLeaveEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 struct TESObjectREFR {
     uint64_t unk00;
@@ -9643,7 +9643,7 @@ struct TESTriggerLeaveEvent {
 static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
-        if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
+        if (((_InterlockedExchangeAdd(&r->m_uiRefCount, -1) - 1) & 0x3ff) == 0) {
             r->DeleteThis();
         }
     }
@@ -9657,7 +9657,7 @@ void TESTriggerLeaveEvent_dtor(TESTriggerLeaveEvent* p) {
 // @f4 0x14044f400  bssystem/BSTSmartPointer.h:175
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
-    RefObject* object;
+    RefObject* pPtr;
 
     RefPtr* BSTSmartPointer_operator_assign_REFREventCallbacks(RefObject* other);
 };
@@ -9665,11 +9665,11 @@ struct RefPtr {
 // Takes a reference to the new object and releases the old one.
 RefPtr* RefPtr::BSTSmartPointer_operator_assign_REFREventCallbacks(RefObject* other)
 {
-    RefObject* old = object;
+    RefObject* old = pPtr;
     if (other != old) {
         if (other)
             _InterlockedIncrement(&other->refCount);
-        object = other;
+        pPtr = other;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             delete old;
     }

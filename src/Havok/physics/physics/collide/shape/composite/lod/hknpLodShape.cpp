@@ -110,7 +110,7 @@ struct hknpLodShape
     uint8_t pad31[0x2f];
     int m_numLevelsOfDetail; // +0x60
     uint8_t pad64[0x44];
-    unsigned char ma8; // +0xa8
+    unsigned char m_shapes[0x40]; // +0xa8
 };
 
 extern unsigned char hknpLodShape_vftable[];
@@ -122,7 +122,7 @@ void hknpLodShape_dtor(hknpLodShape* apArg1)
 {
     int value = apArg1->m_numLevelsOfDetail;
     apArg1->m0 = hknpLodShape_vftable;
-    hkReferencedObject_removeReferences(&apArg1->ma8, value, 8);
+    hkReferencedObject_removeReferences(apArg1->m_shapes, value, 8);
     hknpSparseCompactMap_unsigned_short_dtor(&apArg1->m30);
     hknpShape_dtor(apArg1);
 }
@@ -181,7 +181,7 @@ extern const __m128 g_vectorfConstants_18_m128_f32_0;
 
 struct hknpBody {
     char pad[0x76];
-    unsigned short m_tim;
+    unsigned short m_maxContactDistance;
 };
 
 struct hknpCdBodyBase {
@@ -209,7 +209,7 @@ public:
 
 int hknpLodShape::selectLevelOfDetail(const hknpSolverInfo& si, const hknpCdBody& partner, int previousLevelOfDetail) const
 {
-    __m128 st = _mm_cvtsi32_ss(_mm_setzero_ps(), partner.m_body->m_tim);
+    __m128 st = _mm_cvtsi32_ss(_mm_setzero_ps(), partner.m_body->m_maxContactDistance);
     __m128 v_tim = _mm_shuffle_ps(st, st, 0);
 
     float f = 0.3f;
@@ -328,9 +328,9 @@ public:
 
     // 30..58: a sparse map the constructor builds in place (0x28 bytes); the last dword is -1 afterwards.
     hkUint64 unk30;
-    hkUint64 unk38;
+    hkUint64 m_edgeWeldingMap_m_primaryKeyToIndex_m_data;
     hkUint64 unk40;
-    hkUint64 unk48;
+    hkUint64 m_edgeWeldingMap_m_valueAndSecondaryKeys_m_data;
     hkUint64 unk50;
     int m_shapeTagCodecInfo;
 };
@@ -341,7 +341,7 @@ public:
     struct LevelOfDetailInfo
     {
         float m_maxDistance;                // 00
-        int m_shapeIndex;                   // 04
+        int m_maxShrink;                   // 04
     };
 
     virtual int calcSize() const;                                                               // 20
@@ -805,16 +805,16 @@ struct Container {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_userData;
+    uint64_t m_properties;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_edgeWeldingMap_m_primaryKeyToIndex_m_data;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_edgeWeldingMap_m_valueAndSecondaryKeys_m_data;
     uint64_t unk50;
     uint64_t unk58;
-    uint32_t count;
+    uint32_t m_numLevelsOfDetail;
     uint32_t unk64;
     uint64_t unk68;
     uint64_t unk70;
@@ -829,15 +829,15 @@ struct Container {
 
 struct Range {
     uint64_t unk00;
-    uint64_t unk08;
-    int32_t limit;
+    uint64_t m_shapeKeyMask;
+    int32_t m_levelOfDetail;
 };
 
 void* hknpLodShape_buildSurfaceGeometry(Container* container, void* result, Range* range, void* extra)
 {
-    int32_t index = (int32_t)container->count - 1;
-    if (range->limit < index)
-        index = range->limit;
+    int32_t index = (int32_t)container->m_numLevelsOfDetail - 1;
+    if (range->m_levelOfDetail < index)
+        index = range->m_levelOfDetail;
 
     IndexedObject* item = container->items[index];
     item->unke0(result, range, extra);

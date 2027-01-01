@@ -65,7 +65,7 @@ struct SCRIPT_REFERENCED_OBJECT
 struct ACTION_OBJECT
 {
     TESForm* pForm;     // 00
-    uint32_t uiFlags;   // 08
+    uint32_t iFlags;   // 08
 };
 
 
@@ -111,7 +111,7 @@ public:
     {
         ACTION_OBJECT* action = GetActionObject(form);
         if (action) {
-            if (action->uiFlags & flag)
+            if (action->iFlags & flag)
                 return true;
         } else {
             AddActionObject(form);

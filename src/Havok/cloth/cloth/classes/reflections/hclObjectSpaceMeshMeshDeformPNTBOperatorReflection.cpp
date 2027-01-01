@@ -64,13 +64,13 @@ hclObjectSpaceMeshMeshDeformPNTBOperator::hclObjectSpaceMeshMeshDeformPNTBOperat
 namespace ns_hkArray_dtor_hclObjectSpaceDeformer_LocalBlockPNTB {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclObjectSpaceDeformer_LocalBlockPNTB {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_dtor_hclObjectSpaceDeformer_LocalBlockPNTB(hkArray48* self) {
+void hkArray_dtor_hclObjectSpaceDeformer_LocalBlockPNTB(hkArray_hclObjectSpaceDeformer_LocalBlockPNTB* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -102,20 +102,20 @@ struct LocalBlockUnpackedPNTB {
 };
 
 // A Havok-style array.  src: modding community (hkArray)
-struct Block1KArray {
-    LocalBlockUnpackedPNTB* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hclObjectSpaceDeformer_LocalBlockUnpackedPNTB {
+    LocalBlockUnpackedPNTB* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 // Empties the array and frees its buffer unless the buffer is not owned.
-void hkArray_dtor_LocalBlockUnpackedPNTB(Block1KArray* array) {
-    array->size = 0;
-    if ((array->capacityAndFlags & 0x80000000) == 0) {
-        ContainerAllocator().bufFree(array->data, (array->capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalBlockUnpackedPNTB)));
+void hkArray_dtor_LocalBlockUnpackedPNTB(hkArray_hclObjectSpaceDeformer_LocalBlockUnpackedPNTB* array) {
+    array->m_size = 0;
+    if ((array->m_capacityAndFlags & 0x80000000) == 0) {
+        ContainerAllocator().bufFree(array->m_data, (array->m_capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalBlockUnpackedPNTB)));
     }
-    array->data = 0;
-    array->capacityAndFlags = 0x80000000;
+    array->m_data = 0;
+    array->m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArray_dtor_hclObjectSpaceDeformer_LocalBlockUnpackedPNTB
 
@@ -203,9 +203,9 @@ struct LargeElement
 // Dynamic array; bit 31 of the capacity word marks storage it does not own.
 struct LargeElementArray
 {
-    LargeElement* data;
-    int size;              // 0x08
-    int capacityAndFlags;  // 0x0c
+    LargeElement* m_data;
+    int m_size;              // 0x08
+    int m_capacityAndFlags;  // 0x0c
 
     void hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNTB_clearAndDeallocate(BufferAllocator* allocator);
 };
@@ -213,11 +213,11 @@ struct LargeElementArray
 // Empties the array and releases its storage when owned, leaving it with no buffer.
 void LargeElementArray::hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNTB_clearAndDeallocate(BufferAllocator* allocator)
 {
-    size = 0;
-    if ((capacityAndFlags & 0x80000000) == 0)
-        allocator->bufFree(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(LargeElement));
-    data = 0;
-    capacityAndFlags = 0x80000000;
+    m_size = 0;
+    if ((m_capacityAndFlags & 0x80000000) == 0)
+        allocator->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(LargeElement));
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 
 // @f4 0x141dfded0  Havok/common/base/container/array/hkarray.inl:169
@@ -260,13 +260,13 @@ void hkArray::hkArrayBase_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUn
 namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockPNTB {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclObjectSpaceDeformer_LocalBlockPNTB {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockPNTB(hkArray48* self) {
+void hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockPNTB(hkArray_hclObjectSpaceDeformer_LocalBlockPNTB* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -293,7 +293,7 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct LocalBlockUnpackedPNTB { char data[1024]; };
 
-struct Arr
+struct hkArray_hclObjectSpaceDeformer_LocalBlockUnpackedPNTB
 {
     LocalBlockUnpackedPNTB* m_data;
     int m_size;
@@ -302,7 +302,7 @@ struct Arr
     void hkArray_clearAndDeallocate_LocalBlockUnpackedPNTB();
 };
 
-void Arr::hkArray_clearAndDeallocate_LocalBlockUnpackedPNTB()
+void hkArray_hclObjectSpaceDeformer_LocalBlockUnpackedPNTB::hkArray_clearAndDeallocate_LocalBlockUnpackedPNTB()
 {
     m_size = 0;
     if ((m_capacityAndFlags & 0x80000000) == 0)

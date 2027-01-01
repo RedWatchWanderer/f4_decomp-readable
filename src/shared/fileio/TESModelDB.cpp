@@ -49,10 +49,10 @@ namespace ns_TESModelDB_QueueTextureSet {
 struct TESModel;
 struct Object2;
 struct Object3;
-struct Object4;
-struct Object5;
+struct BSTSmartPointer;
+struct BSMaterialDB_QueuedHandles;
 struct IOTask;
-struct Object7;
+struct BSTextureDB_QueuedHandles;
 
 struct TESModel
 {
@@ -71,15 +71,15 @@ struct Object3
     unsigned char m80;
 };
 
-struct Object4
+struct BSTSmartPointer
 {
-    Object5* m0;
+    BSMaterialDB_QueuedHandles* pPtr;
 };
 
-struct Object5
+struct BSMaterialDB_QueuedHandles
 {
     uint8_t pad0[0x80];
-    unsigned char m80;
+    unsigned char bWarnOnError;
 };
 
 struct IOTask
@@ -89,41 +89,41 @@ struct IOTask
     int iRefCount;
 };
 
-struct Object7
+struct BSTextureDB_QueuedHandles
 {
-    virtual ~Object7();
+    virtual ~BSTextureDB_QueuedHandles();
     uint8_t pad8[0x28];
     int iRefCount;
 };
 
-struct StackObj20
+struct BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles
 {
     void* m0;
-    IOTask* m8;
-    void* m10;
-    int m18;
+    IOTask* spCollection;
+    void* pParent;
+    int ePriority;
 };
 
-struct StackObj40
+struct BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles
 {
     void* m0;
-    Object7* m8;
-    void* m10;
-    int m18;
+    BSTextureDB_QueuedHandles* spCollection;
+    void* pParent;
+    int ePriority;
 };
 
 extern unsigned char BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_vftable[];
 extern unsigned char BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles_vftable[];
 Object2* BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_operator_arrow(void*, TESModel*, int);
-Object4* BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles_operator_arrow(void*);
+BSTSmartPointer* BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles_operator_arrow(void*);
 void TESModel_QueueMaterials(void*, void*);
 void TESModel_QueueTextures(void*, void*, int);
 void QueuedFile_QueueMe(void*);
 
 void TESModelDB_QueueTextureSet(TESModel* apThis, TESModel* apParent, unsigned int aTextureLoadLevel)
 {
-    StackObj40 queuedtex;
-    StackObj20 queuedmat;
+    BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles queuedtex;
+    BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles queuedmat;
     if (apThis == 0)
         return;
     if (apParent == 0)
@@ -132,27 +132,27 @@ void TESModelDB_QueueTextureSet(TESModel* apThis, TESModel* apParent, unsigned i
     TESModel* model = apParent;
     void* db = apThis;
     unsigned char flags = apParent->mf;
-    (&queuedtex.m8)[0] = 0;
-    (&queuedtex.m10)[0] = model;
+    (&queuedtex.spCollection)[0] = 0;
+    (&queuedtex.pParent)[0] = model;
     (&queuedtex.m0)[0] = BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_vftable;
-    (&queuedtex.m18)[0] = flags;
+    (&queuedtex.ePriority)[0] = flags;
     Object2* result = BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_operator_arrow(&queuedtex, model, level);
     (&result->m0->m80)[0] = 0;
     TESModel_QueueTextures(db, &queuedtex, level);
     unsigned char flags2 = model->mf;
     (&queuedmat.m0)[0] = BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles_vftable;
-    (&queuedmat.m18)[0] = flags2;
-    (&queuedmat.m8)[0] = 0;
-    (&queuedmat.m10)[0] = model;
-    Object4* result3 = BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles_operator_arrow(&queuedmat);
-    (&result3->m0->m80)[0] = 0;
+    (&queuedmat.ePriority)[0] = flags2;
+    (&queuedmat.spCollection)[0] = 0;
+    (&queuedmat.pParent)[0] = model;
+    BSTSmartPointer* result3 = BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles_operator_arrow(&queuedmat);
+    (&result3->pPtr->bWarnOnError)[0] = 0;
     TESModel_QueueMaterials(db, &queuedmat);
-    IOTask* ptr = queuedmat.m8;
+    IOTask* ptr = queuedmat.spCollection;
     (&queuedmat.m0)[0] = BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles_vftable;
     if (ptr != 0)
     {
         QueuedFile_QueueMe(ptr);
-        ptr = queuedmat.m8;
+        ptr = queuedmat.spCollection;
         if (ptr != 0)
         {
             long count0 = _InterlockedDecrement((long*)&ptr->iRefCount);
@@ -163,17 +163,17 @@ void TESModelDB_QueueTextureSet(TESModel* apThis, TESModel* apParent, unsigned i
             }
         }
     }
-    Object7* ptr2 = queuedtex.m8;
+    BSTextureDB_QueuedHandles* ptr2 = queuedtex.spCollection;
     (&queuedtex.m0)[0] = BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_vftable;
     if (ptr2 != 0)
     {
         QueuedFile_QueueMe(ptr2);
-        ptr2 = queuedtex.m8;
+        ptr2 = queuedtex.spCollection;
         if (ptr2 != 0)
         {
             if (_InterlockedDecrement((long*)&ptr2->iRefCount) == 0)
             {
-                Object7* obj2 = ptr2;
+                BSTextureDB_QueuedHandles* obj2 = ptr2;
                 delete obj2;
             }
         }
@@ -217,15 +217,15 @@ extern FileSystem* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 struct RelativeMeshPath
 {
-    char buffer[260];
-    const char* path;
+    char cBuff[260];
+    const char* pName;
 
     explicit RelativeMeshPath(const char* source)
     {
-        path = BSResource_PrepareName(buffer, sizeof(buffer), source, "meshes\\");
+        pName = BSResource_PrepareName(cBuff, sizeof(cBuff), source, "meshes\\");
     }
 
-    const char* GetPath() const { return path; }
+    const char* GetPath() const { return pName; }
 };
 
 bool TESModelDB_ExistsIn(const char* apNameText)
@@ -599,12 +599,12 @@ void MaterialQueueCollection::BSAutoQueuedResourceCollection_BSMaterialDB_Queued
 struct RefObject {
     virtual ~RefObject();
     char unknown008[0x28];
-    volatile long refCount;
+    volatile long iRefCount;
 };
 
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
-    RefObject* object;
+    RefObject* pPtr;
 
     RefPtr* BSTSmartPointer_operator_assign_BSMaterialDB(RefObject* other);
 };
@@ -612,12 +612,12 @@ struct RefPtr {
 // Takes a reference to the new object and releases the old one.
 RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSMaterialDB(RefObject* other)
 {
-    RefObject* old = object;
+    RefObject* old = pPtr;
     if (other != old) {
         if (other)
-            _InterlockedIncrement(&other->refCount);
-        object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
+            _InterlockedIncrement(&other->iRefCount);
+        pPtr = other;
+        if (old && _InterlockedDecrement(&old->iRefCount) == 0)
             delete old;
     }
     return this;
@@ -648,7 +648,7 @@ public:
 
 	long DecRefCount()
 	{
-		long count = _InterlockedDecrement(&m_refCount);
+		long count = _InterlockedDecrement(&iRefCount);
 		if (count == 0) {
 			DeletingDestructor(1);
 		}
@@ -660,7 +660,7 @@ public:
 	void*         pRight;       // 18
 	void*         ppRoot;       // 20
 	void*         uiParentAndBlack;       // 28
-	volatile long m_refCount;  // 30
+	volatile long iRefCount;  // 30
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -694,7 +694,7 @@ NiPointer<IOTask>& LazyObjectOwner137c20::BSAutoQueuedResourceCollection_BSMater
 		IOTask* old = m_object.m_object;
 		if (object != old) {
 			if (object) {
-				_InterlockedIncrement(&object->m_refCount);
+				_InterlockedIncrement(&object->iRefCount);
 			}
 			m_object.m_object = object;
 			if (old) {
@@ -718,24 +718,24 @@ extern "C" char MemoryManager_Instance_cbuffer;
 struct IOTask {
     virtual ~IOTask();
     uint8_t unk08[0x28];
-    volatile long refCount;
+    volatile long iRefCount;
 };
 
-struct Cls {
+struct BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles {
     void* vtable;
-    IOTask* unk08;
+    IOTask* spCollection;
 };
 
-extern "C" Cls* BSAutoQueuedResourceCollection_scalar_deleting_dtor_BSMaterialDB(Cls* self, uint32_t flags)
+extern "C" BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles* BSAutoQueuedResourceCollection_scalar_deleting_dtor_BSMaterialDB(BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles* self, uint32_t flags)
 {
     self->vtable = &BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles_vftable;
-    IOTask* p = self->unk08;
+    IOTask* p = self->spCollection;
     if (p != nullptr) {
         QueuedFile_QueueMe(p);
     }
-    IOTask* q = self->unk08;
+    IOTask* q = self->spCollection;
     if (q != nullptr) {
-        if (_InterlockedDecrement(&q->refCount) == 0) {
+        if (_InterlockedDecrement(&q->iRefCount) == 0) {
             delete q;
         }
     }
@@ -791,23 +791,23 @@ void* TESModelDB_TESProcessor_scalar_deleting_dtor(void* object, unsigned int fl
 
 // @f4 0x140137e50  shared/fileio/TESModelDB.cpp:62
 namespace ns_TESModelDB_TESProcessor_PostCreate {
-struct Object;
-struct Object2;
+struct NiPointer_NiNode;
+struct NiControllerManager;
 struct NiNode;
 struct NiAVObjectPalette;
 struct ArgsType;
 struct Object6;
 struct Object7;
 
-struct Object
+struct NiPointer_NiNode
 {
-    NiNode* m0; // +0x0
+    NiNode* m_pObject; // +0x0
 };
 
-struct Object2
+struct NiControllerManager
 {
     uint8_t pad0[0xc0];
-    NiAVObjectPalette* mc0; // +0xc0
+    NiAVObjectPalette* m_spObjectPalette; // +0xc0
 };
 
 struct NiNode
@@ -821,7 +821,7 @@ struct NiNode
     virtual void* IsFadeNode();
     int m_uiRefCount; // +0x8
     uint8_t padc[0x4];
-    unsigned char m10; // +0x10
+    void* m_kName; // +0x10
 };
 
 struct NiAVObjectPalette
@@ -888,13 +888,13 @@ struct Object7
     int m8; // +0x8
 };
 
-struct StackObj30
+struct NiUpdateData
 {
-    float m0; // +0x0
+    float fTime; // +0x0
     uint8_t pad4[0x4];
-    void* m8; // +0x8
+    void* pCamera; // +0x8
     __int64 m10; // +0x10
-    int m18; // +0x18
+    int FadeNodeDepth; // +0x18
 };
 
 
@@ -902,23 +902,23 @@ extern int uGridsToLoad_uValue_str;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char bRenameModel;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* RemoveEditorMarkers(void*, void*, void*, Object*);
+void* RemoveEditorMarkers(void*, void*, void*, NiPointer_NiNode*);
 void* ConfigureFadeNodeRange(void*, float, int);
 void* MemoryManager_Allocate(void*, int, int, unsigned char);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_QString(void*);
 void* NiAVObject_Update(void*, void*);
-Object2* NiControllerManager_GetNiControllerManager(void*);
-void* BSModelDB_BSModelProcessor_PostCreate(void*, void*, void*, Object*, void*);
+NiControllerManager* NiControllerManager_GetNiControllerManager(void*);
+void* BSModelDB_BSModelProcessor_PostCreate(void*, void*, void*, NiPointer_NiNode*, void*);
 Object7* BSFadeNode_ctor_NiNode(void*, void*);
 void* BSFadeNode_SetLODMultType(void*, int);
 
-void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* apNameText, Object* arNode, Object6* aruiFlags)
+void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* apNameText, NiPointer_NiNode* arNode, Object6* aruiFlags)
 {
-    StackObj30 UpdateData;
+    NiUpdateData UpdateData;
     void* value18;
     void* result;
-    Object2* pman;
+    NiControllerManager* pman;
     void* value6;
     NiAVObjectPalette* value3;
     void* result3;
@@ -936,18 +936,18 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
     void* result11;
     void* result12;
     void* result13;
-    result = RemoveEditorMarkers(arNode->m0, arArgs, apNameText, arNode);
+    result = RemoveEditorMarkers(arNode->m_pObject, arArgs, apNameText, arNode);
     if (bRenameModel != 0)
     {
-        pman = NiControllerManager_GetNiControllerManager(arNode->m0);
-        value6 = pman->mc0;
-        if (pman != 0 && pman->mc0 != 0)
+        pman = NiControllerManager_GetNiControllerManager(arNode->m_pObject);
+        value6 = pman->m_spObjectPalette;
+        if (pman != 0 && pman->m_spObjectPalette != 0)
         {
-            value3 = pman->mc0;
-            result3 = BSFixedString_QString(&arNode->m0->m10);
+            value3 = pman->m_spObjectPalette;
+            result3 = BSFixedString_QString(&arNode->m_pObject->m_kName);
             if (result3 != 0)
             {
-                result4 = value3->SetAVObject(&arNode->m0->m10, 0);
+                result4 = value3->SetAVObject(&arNode->m_pObject->m_kName, 0);
             }
             value6 = value3;
         }
@@ -957,7 +957,7 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
     {
         aruiFlags->m0 = 2;
     }
-    result6 = arNode->m0->IsFadeNode();
+    result6 = arNode->m_pObject->IsFadeNode();
     value17 = (Object7*)result6;
     if ((arArgs->m8 & 0x10) != 0)
     {
@@ -974,23 +974,23 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
         Object7* value13;
         if (result8 != 0)
         {
-            result9 = (Object7*)(BSFadeNode_ctor_NiNode(result8, arNode->m0));
+            result9 = (Object7*)(BSFadeNode_ctor_NiNode(result8, arNode->m_pObject));
             value13 = result9;
         }
         else
         {
             value13 = 0;
         }
-        if (arNode->m0 != (void*)value13)
+        if (arNode->m_pObject != (void*)value13)
         {
-            value15 = arNode->m0;
+            value15 = arNode->m_pObject;
             if (value13 != 0)
             {
-                value14 = arNode->m0;
+                value14 = arNode->m_pObject;
                 _InterlockedIncrement((long*)&value13->m8);
                 value15 = (NiNode*)value14;
             }
-            arNode->m0 = (NiNode*)value13;
+            arNode->m_pObject = (NiNode*)value13;
             if (value15 != 0)
             {
                 long count0 = _InterlockedDecrement((long*)&value15->m_uiRefCount);
@@ -1007,10 +1007,10 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
     {
         value18 = value17;
         L_12a: ;
-        UpdateData.m8 = 0;
+        UpdateData.pCamera = 0;
         UpdateData.m10 = 8;
-        UpdateData.m18 = 0;
-        UpdateData.m0 = 0.0f;
+        UpdateData.FadeNodeDepth = 0;
+        UpdateData.fTime = 0.0f;
         result11 = NiAVObject_Update(value18, &UpdateData);
         result12 = ConfigureFadeNodeRange(value18, (float)((__int64)((unsigned int)uGridsToLoad_uValue_str)), 0);
         result13 = BSFadeNode_SetLODMultType(value18, arArgs->eLODFadeMult);

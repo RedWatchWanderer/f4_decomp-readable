@@ -252,7 +252,7 @@ public:
     virtual void addHit(const hknpCollisionResult&) = 0;
     virtual bool hasHit() const = 0;
     hkUint8 m_hints;
-    hkSimdFloat32 m_earlyOutHitFraction;
+    hkSimdFloat32 m_earlyOutThreshold;
 };
 
 class hknpShapeTagCodec : public hkReferencedObject
@@ -310,9 +310,9 @@ struct QuadTreeWalker
 {
     QuadTreeNode m_stack[48];
     int m_stackSize;
-    const hknpHeightFieldShape* m_shape;
+    const hknpHeightFieldShape* m_hfShape;
     QuadInfo m_quad;
-    const hknpHeightFieldShape* m_storage;
+    const hknpHeightFieldShape* m_eval_m_obj;
     QuadInfo m_cachedQuad;
 
     __forceinline QuadTreeNode* getNextLeafExtendedRay(const hkcdRay&, const hkVector4f&, const hkTransformf&,
@@ -432,10 +432,10 @@ __forceinline QuadTreeNode* QuadTreeWalker::getNextLeafExtendedRay(const hkcdRay
         const int nodeLevel = node.m_level;
         if (nodeLevel == 0)
         {
-            if (node.m_x < m_shape->m_intSizeX && node.m_z < m_shape->m_intSizeZ)
+            if (node.m_x < m_hfShape->m_intSizeX && node.m_z < m_hfShape->m_intSizeZ)
             {
                 const QuadTreeNode& leaf = m_stack[static_cast<size_t>(m_stackSize) - 1];
-                m_storage->getQuadInfoAt(leaf.m_x, leaf.m_z,
+                m_eval_m_obj->getQuadInfoAt(leaf.m_x, leaf.m_z,
                     m_cachedQuad.m_heights, m_cachedQuad.m_shapeTag, m_cachedQuad.m_flip);
                 m_quad.m_heights = m_cachedQuad.m_heights;
                 m_quad.m_shapeTag = m_cachedQuad.m_shapeTag;
@@ -451,8 +451,8 @@ __forceinline QuadTreeNode* QuadTreeWalker::getNextLeafExtendedRay(const hkcdRay
         const hkAabb& bounds = m_stack[m_stackSize - 1].m_aabb;
         heights[0].setAll(bounds.m_min.getComponent<1>());
         heights[1].setAll(bounds.m_max.getComponent<1>());
-        if (nodeLevel - 1 >= m_shape->m_minMaxTreeCoarseness)
-            m_shape->getCoarseMinMax(nodeLevel - 1, node.m_x, node.m_z, heights[0], heights[1]);
+        if (nodeLevel - 1 >= m_hfShape->m_minMaxTreeCoarseness)
+            m_hfShape->getCoarseMinMax(nodeLevel - 1, node.m_x, node.m_z, heights[0], heights[1]);
 
         const QuadTreeNode& top = *(m_stack + m_stackSize - 1);
         const QuadTreeNode& parent = m_stack[m_stackSize - 1];
@@ -499,10 +499,10 @@ template<> void hknpHeightFieldShape_castShape<1>(hknpCollisionQueryContext* que
     extractMask[3].set(hkVector4ComparisonMask::MASK_XZ);
 
     while (const QuadTreeNode* leaf = quadTreeWalker.getNextLeafExtendedRay(ray, rayHalfExtents, targetToWorld,
-        targetShape->m_intToFloatScale, collector->m_earlyOutHitFraction))
+        targetShape->m_intToFloatScale, collector->m_earlyOutThreshold))
     {
         {
-            hkSimdFloat32 earlyOut = collector->m_earlyOutHitFraction;
+            hkSimdFloat32 earlyOut = collector->m_earlyOutThreshold;
             hkAabb expAabb, aabbWs;
             const hkAabb& bounds = leaf->m_aabb;
             const hkVector4f scale = targetShape->m_intToFloatScale;

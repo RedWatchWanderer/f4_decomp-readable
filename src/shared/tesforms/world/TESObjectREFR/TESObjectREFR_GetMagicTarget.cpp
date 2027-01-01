@@ -70,15 +70,15 @@ public:
     BSExtraData* GetByType(unsigned char aucType) const
     {
         BSAutoReadLock kLock(&kExtraRWLock);
-        return kExtraData.GetExtraData(aucType);
+        return ExtraData.GetExtraData(aucType);
     }
     BSExtraData* AddExtra(BSExtraData* apExtra)
     {
         BSAutoWriteLock kLock(&kExtraRWLock);
-        return kExtraData.AddExtra(apExtra);
+        return ExtraData.AddExtra(apExtra);
     }
     unsigned int uiRefCount;   // 0x0
-    BaseExtraList kExtraData;   // 0x8
+    BaseExtraList ExtraData;   // 0x8
     mutable BSReadWriteLock kExtraRWLock;   // 0x20
 };
 

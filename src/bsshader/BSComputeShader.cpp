@@ -96,24 +96,24 @@ extern "C" volatile long NiRefObject_ms_uiObjects;
 
 // A compute shader: base vtable at 0x00, reload interface at 0x10, shader pointer at 0x18 and the
 // member at 0x28.  src: reasoned name
-struct BSComputeShaderObject {
+struct BSComputeShader {
     void* vtable;        // 0x00
     char pad08[8];       // 0x08
     void* reloadVtable;  // 0x10
-    void* shader;        // 0x18
+    void* pFXPFilename;        // 0x18
     char pad20[8];       // 0x20
     char member28[1];    // 0x28
 };
 
 // Tears down the shader, its member, and the reload interface, then returns to the NiRefObject base and
 // drops the live-instance count.  src: reasoned name
-void BSComputeShader_Destroy(BSComputeShaderObject* self)
+void BSComputeShader_Destroy(BSComputeShader* self)
 {
     *(void**)self = BSComputeShader_vftable_NiRefObject;
     self->reloadVtable = BSComputeShader_vftable_BSReloadShaderI;
 
-    if (self->shader != NULL)
-        BSShaderManager_UnregisterShaderLoader(self->shader);
+    if (self->pFXPFilename != NULL)
+        BSShaderManager_UnregisterShaderLoader(self->pFXPFilename);
 
     BSTScatterTableBase_dtor_ComputeShader(self->member28);
 
@@ -126,7 +126,7 @@ void BSComputeShader_Destroy(BSComputeShaderObject* self)
 namespace ns_BSComputeShader_Run {
 // Target: BSComputeShader_Run (100 bytes)
 namespace BSGraphics {
-class ComputeShader { public: unsigned int id; };
+class ComputeShader { public: unsigned int uiID; };
 struct Renderer {
     void RunComputeShader(ComputeShader* shader, unsigned int x, unsigned int y, unsigned int z);
 };
@@ -153,7 +153,7 @@ struct ShaderSet {
             Entry* e = &entries[(unsigned long long)((capacity - 1) & key)];
             if (e && e->next) {
                 do {
-                    if (e->value->id == key) { found = e; break; }
+                    if (e->value->uiID == key) { found = e; break; }
                     e = e->next;
                 } while (e && e != sentinel);
             }
@@ -175,21 +175,21 @@ void ShaderSet::Dispatch(unsigned int auiTechniqueID, unsigned int auiThreadsX, 
 
 // @f4 0x1428dce00  bsshader/BSComputeShader.cpp:106
 namespace ns_BSComputeShader_LoadTechniquesFromStream {
-struct CacheStream {
-  void *resource;
-  bool available;
+struct BSIOStreamTraits {
+  void *spStream;
+  bool bValid;
 };
 struct BSIStream {
   void *owner;
-  CacheStream spStream;
+  BSIOStreamTraits spStream;
 };
-struct ShaderRecord {
-  unsigned id;
+struct BSGraphics_ComputeShader {
+  unsigned uiID;
 };
 struct ShaderSlot {
-  ShaderRecord *value;
+  BSGraphics_ComputeShader *value;
   ShaderSlot *next;
-  void set(ShaderRecord *record, ShaderSlot *link) {
+  void set(BSGraphics_ComputeShader *record, ShaderSlot *link) {
     value = record;
     next = link;
   }
@@ -207,11 +207,11 @@ struct BSComputeShader {
 };
 struct ShaderManager;
 extern ShaderManager BSGraphics_gRenderer;
-extern ShaderRecord *BSGraphics_Renderer_CreateComputeShaderFromStream(ShaderManager *, BSIStream *);
-extern void BSIOStreamTraits_Read(CacheStream *, void *, unsigned);
+extern BSGraphics_ComputeShader *BSGraphics_Renderer_CreateComputeShaderFromStream(ShaderManager *, BSIStream *);
+extern void BSIOStreamTraits_Read(BSIOStreamTraits *, void *, unsigned);
 extern void BSTScatterTableBase_Rehash_ComputeShader(ShaderTable *);
 
-inline bool insertRecord(ShaderTable &table, ShaderRecord *record,
+inline bool insertRecord(ShaderTable &table, BSGraphics_ComputeShader *record,
                          unsigned hash) {
 
   ShaderSlot *entries = table.entries;
@@ -226,7 +226,7 @@ inline bool insertRecord(ShaderTable &table, ShaderRecord *record,
   }
   ShaderSlot *slot = bucket;
   do {
-    if (slot->value->id == record->id) {
+    if (slot->value->uiID == record->uiID) {
       slot->value = record;
       return true;
     }
@@ -243,7 +243,7 @@ inline bool insertRecord(ShaderTable &table, ShaderRecord *record,
       freeSlot = probe;
   } while (!freeSlot);
   table.available = static_cast<unsigned>(remaining - 1);
-  ShaderSlot *home = entries + (size_t(table.capacity - 1) & bucket->value->id);
+  ShaderSlot *home = entries + (size_t(table.capacity - 1) & bucket->value->uiID);
   if (bucket == home) {
     freeSlot->set(record, bucket->next);
     bucket->next = freeSlot;
@@ -260,7 +260,7 @@ inline bool insertRecord(ShaderTable &table, ShaderRecord *record,
 
 unsigned BSComputeShader::LoadTechniquesFromStream(BSIStream *input) {
 
-  if (input->spStream.available) {
+  if (input->spStream.bValid) {
     unsigned version = 0, uinumhs = 0, uinumds = 0, uinumps = 0, uinumcs = 0;
     BSIOStreamTraits_Read(&input->spStream, &version, sizeof(version));
     BSIOStreamTraits_Read(&input->spStream, &uinumhs, sizeof(uinumhs));
@@ -268,11 +268,11 @@ unsigned BSComputeShader::LoadTechniquesFromStream(BSIStream *input) {
     BSIOStreamTraits_Read(&input->spStream, &uinumps, sizeof(uinumps));
     BSIOStreamTraits_Read(&input->spStream, &uinumcs, sizeof(uinumcs));
     for (unsigned i = 0; i < uinumcs; ++i) {
-      ShaderRecord *record = BSGraphics_Renderer_CreateComputeShaderFromStream(&BSGraphics_gRenderer, input);
+      BSGraphics_ComputeShader *record = BSGraphics_Renderer_CreateComputeShaderFromStream(&BSGraphics_gRenderer, input);
       if (!record)
         continue;
       ShaderTable &table = shaders;
-      unsigned hash = record->id;
+      unsigned hash = record->uiID;
       while (!insertRecord(table, record, hash))
         BSTScatterTableBase_Rehash_ComputeShader(&table);
     }

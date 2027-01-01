@@ -35,12 +35,12 @@ public:
     // the two strings match ignoring case.
     bool Equals(const BSFixedString& kOther) const
     {
-        return m_pcData == kOther.m_pcData || _stricmp(QString(), kOther.QString()) == 0;
+        return pData == kOther.pData || _stricmp(QString(), kOther.QString()) == 0;
     }
-    bool operator==(const BSFixedString& kOther) const { return m_pcData == kOther.m_pcData; }
+    bool operator==(const BSFixedString& kOther) const { return pData == kOther.pData; }
     bool operator!=(const BSFixedString& kOther) const { return !(*this == kOther); }
 
-    const char* m_pcData;   // +0x00
+    const char* pData;   // +0x00
 };
 
 
@@ -88,18 +88,18 @@ public:
     public:
         bool operator==(const IDTag& kOther) const
         {
-            return m_kID == kOther.m_kID && m_kName == kOther.m_kName &&
-                   m_kOwnerName == kOther.m_kOwnerName &&
-                   m_kSequenceName == kOther.m_kSequenceName &&
-                   m_kRootName == kOther.m_kRootName;
+            return m_kAVObjectName == kOther.m_kAVObjectName && m_kPropertyType == kOther.m_kPropertyType &&
+                   m_kCtlrType == kOther.m_kCtlrType &&
+                   m_kCtlrID == kOther.m_kCtlrID &&
+                   m_kInterpolatorID == kOther.m_kInterpolatorID;
         }
         bool operator!=(const IDTag& kOther) const { return !(*this == kOther); }
 
-        BSFixedString m_kID;             // +0x00
-        BSFixedString m_kName;           // +0x08
-        BSFixedString m_kOwnerName;      // +0x10
-        BSFixedString m_kSequenceName;   // +0x18
-        BSFixedString m_kRootName;       // +0x20
+        BSFixedString m_kAVObjectName;             // +0x00
+        BSFixedString m_kPropertyType;           // +0x08
+        BSFixedString m_kCtlrType;      // +0x10
+        BSFixedString m_kCtlrID;   // +0x18
+        BSFixedString m_kInterpolatorID;       // +0x20
     };
 
     enum AnimState : int;
@@ -514,24 +514,24 @@ bool NiControllerSequence::StartBlend(NiControllerSequence *pkDestSequence, floa
 
 // @f4 0x141c16020  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:1534
 struct KeyString {
-  const char *entry;
+  const char *pData;
 };
 extern const char *BSFixedString_QString(const KeyString *);
 struct TextKey {
-  float time;
-  KeyString text;
-  const char *name() const { return BSFixedString_QString(&text); }
+  float m_fTime;
+  KeyString m_kText;
+  const char *name() const { return BSFixedString_QString(&m_kText); }
 };
 struct TextKeyData {
   char extraData[0x18];
-  unsigned count;
-  TextKey *keys;
+  unsigned m_uiNumKeys;
+  TextKey *m_pKeys;
 };
 struct Sequence {
   char objectData[0x38];
-  TextKeyData *textKeys;
+  TextKeyData *m_spTextKeys;
   char timingData[8];
-  float start, end;
+  float m_fBeginKeyTime, m_fEndKeyTime;
 };
 extern float NiControllerSequence_ComputeScaledTime(Sequence *, float, bool);
 extern const char *NiControllerSequence_pMorphTag;
@@ -539,8 +539,8 @@ extern unsigned NiControllerSequence_uiMorphTagLen;
 
 float NiControllerSequence_FindCorrespondingMorphFrame(Sequence *target, Sequence *source, float time) {
   float fScaledSourceTime = NiControllerSequence_ComputeScaledTime(source, time, false);
-  unsigned uiNumKeys = source->textKeys->count;
-  TextKey *keys = source->textKeys->keys;
+  unsigned uiNumKeys = source->m_spTextKeys->m_uiNumKeys;
+  TextKey *keys = source->m_spTextKeys->m_pKeys;
   TextKey *first = 0, *before = 0, *after = 0, *last = 0;
   for (unsigned i = 0; i < uiNumKeys; ++i) {
     TextKey *key = &keys[i];
@@ -549,7 +549,7 @@ float NiControllerSequence_FindCorrespondingMorphFrame(Sequence *target, Sequenc
       if (!first)
         first = key;
       last = key;
-      if (fScaledSourceTime > keys[i].time)
+      if (fScaledSourceTime > keys[i].m_fTime)
         before = key;
       else if (!after)
         after = key;
@@ -559,26 +559,26 @@ float NiControllerSequence_FindCorrespondingMorphFrame(Sequence *target, Sequenc
   bool wrapped = false;
   if (after) {
     if (before) {
-      float low = before->time;
-      float high = after->time;
+      float low = before->m_fTime;
+      float high = after->m_fTime;
       phase = (fScaledSourceTime - low) / (high - low);
     } else {
       before = last;
-      float low = (source->start - source->end) + last->time;
-      float high = after->time;
+      float low = (source->m_fBeginKeyTime - source->m_fEndKeyTime) + last->m_fTime;
+      float high = after->m_fTime;
       phase = (fScaledSourceTime - low) / (high - low);
     }
   } else if (before) {
-    float low = before->time;
-    float high = (source->end - source->start) + first->time;
+    float low = before->m_fTime;
+    float high = (source->m_fEndKeyTime - source->m_fBeginKeyTime) + first->m_fTime;
     phase = (fScaledSourceTime - low) / (high - low);
     after = first;
     wrapped = true;
   }
   TextKey *loKey = 0;
   TextKey *hiKey = 0;
-  uiNumKeys = target->textKeys->count;
-  keys = target->textKeys->keys;
+  uiNumKeys = target->m_spTextKeys->m_uiNumKeys;
+  keys = target->m_spTextKeys->m_pKeys;
   bool foundLo = before == 0;
   bool bNextFound = after == 0;
   for (unsigned i = 0; i < uiNumKeys; ++i) {
@@ -595,25 +595,25 @@ float NiControllerSequence_FindCorrespondingMorphFrame(Sequence *target, Sequenc
   }
   float fTargetHi = 0, fTargetLo = 0;
   if (loKey == hiKey) {
-    fTargetLo = loKey->time;
-    fTargetHi = hiKey->time;
+    fTargetLo = loKey->m_fTime;
+    fTargetHi = hiKey->m_fTime;
     if (wrapped)
-      fTargetHi += target->end - target->start;
+      fTargetHi += target->m_fEndKeyTime - target->m_fBeginKeyTime;
     else
-      fTargetLo -= target->end - target->start;
+      fTargetLo -= target->m_fEndKeyTime - target->m_fBeginKeyTime;
   } else {
     if (hiKey)
-      fTargetHi = hiKey->time;
+      fTargetHi = hiKey->m_fTime;
     if (loKey)
-      fTargetLo = loKey->time;
+      fTargetLo = loKey->m_fTime;
     if (fTargetLo > fTargetHi)
-      fTargetHi += target->end - target->start;
+      fTargetHi += target->m_fEndKeyTime - target->m_fBeginKeyTime;
   }
   float fTargetFrame = fTargetLo + (fTargetHi - fTargetLo) * phase;
-  if (fTargetFrame < target->start)
-    fTargetFrame += target->end - target->start;
-  else if (fTargetFrame > target->end)
-    fTargetFrame -= target->end - target->start;
+  if (fTargetFrame < target->m_fBeginKeyTime)
+    fTargetFrame += target->m_fEndKeyTime - target->m_fBeginKeyTime;
+  else if (fTargetFrame > target->m_fEndKeyTime)
+    fTargetFrame -= target->m_fEndKeyTime - target->m_fBeginKeyTime;
   return fTargetFrame;
 }
 

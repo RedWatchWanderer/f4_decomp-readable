@@ -67,7 +67,7 @@ namespace Scaleform
             void* unk08[2];
             const void* const* vfptr18;
             void* unk20[9];
-            unsigned short unk68;
+            unsigned short ClipDepth;
             unsigned short Flags;
             unsigned int unk6c;
             void* unk70[4];
@@ -115,7 +115,7 @@ struct InteractiveObject
     uint8_t pad8[0x10];
     void* m18; // +0x18
     uint8_t pad20[0x90];
-    void* mb0; // +0xb0
+    void* pDefImpl; // +0xb0
 };
 
 extern unsigned char Scaleform_GFx_InteractiveObject_vftable_RefCountBaseWeakSupport[];
@@ -129,9 +129,9 @@ void Scaleform_GFx_InteractiveObject_dtor(InteractiveObject* apArg1)
     apArg1->m0 = Scaleform_GFx_InteractiveObject_vftable_RefCountBaseWeakSupport;
     apArg1->m18 = Scaleform_GFx_InteractiveObject_vftable_LogBase;
     Scaleform_GFx_InteractiveObject_RemoveFromPlayList(apArg1);
-    if (apArg1->mb0 != 0)
+    if (apArg1->pDefImpl != 0)
     {
-        Scaleform_GFx_Resource_Release(apArg1->mb0);
+        Scaleform_GFx_Resource_Release(apArg1->pDefImpl);
     }
     Scaleform_GFx_DisplayObject_dtor(apArg1);
 }
@@ -205,7 +205,7 @@ struct InteractiveObject
     uint8_t pad8[0x10];
     void* m18; // +0x18
     uint8_t pad20[0x90];
-    void* mb0; // +0xb0
+    void* pDefImpl; // +0xb0
 };
 
 struct MemoryHeap
@@ -237,9 +237,9 @@ void* Scaleform_GFx_InteractiveObject_scalar_deleting_dtor(InteractiveObject* ap
     apArg1->m0 = Scaleform_GFx_InteractiveObject_vftable_RefCountBaseWeakSupport;
     apArg1->m18 = Scaleform_GFx_InteractiveObject_vftable_LogBase;
     Scaleform_GFx_InteractiveObject_RemoveFromPlayList(apArg1, apArg2);
-    if (apArg1->mb0 != 0)
+    if (apArg1->pDefImpl != 0)
     {
-        Scaleform_GFx_Resource_Release(apArg1->mb0);
+        Scaleform_GFx_Resource_Release(apArg1->pDefImpl);
     }
     Scaleform_GFx_DisplayObject_dtor(apArg1);
     if ((apArg2 & 1) != 0)
@@ -379,7 +379,7 @@ void InteractiveObject::AddToOptimizedPlayList()
 struct Node
 {
     char m_pad0[0x98];
-    void* m_back;
+    void* pPlayPrev;
 };
 
 struct Holder
@@ -397,35 +397,35 @@ struct Link
 struct Thing
 {
     char m_pad0[0x20];
-    void* m_owner;
+    void* pASRoot;
     char m_pad28[4];
-    int m_index;
+    int Depth;
     char m_pad30[0x3a];
-    unsigned short m_flags;
+    unsigned short Flags;
     char m_pad6c[0x24];
-    void* m_prev;
+    void* pPlayNext;
 };
 
 // src: PC_PDB_2019 0x1422040a0
 void Scaleform_GFx_InteractiveObject_AddToPlayList(Thing* self)
 {
-    unsigned short flags = self->m_flags;
+    unsigned short flags = self->Flags;
     unsigned char low = (unsigned char)(flags >> 4);
     if (low & 1)
         return;
     if (flags & 0x1000)
         return;
-    if (self->m_index < -1)
+    if (self->Depth < -1)
         return;
 
-    Link* link = (Link*)self->m_owner;
+    Link* link = (Link*)self->pASRoot;
     Holder* holder = link->m_holder;
     Node* node = (Node*)holder->m_head;
     if (node)
     {
-        node->m_back = self;
+        node->pPlayPrev = self;
         node = (Node*)holder->m_head;
-        self->m_prev = node;
+        self->pPlayNext = node;
     }
     holder->m_head = self;
 }
@@ -472,25 +472,25 @@ struct Handler
 struct Owner
 {
     uint32_t table[0x1b];
-    uint8_t unk6c;
-    uint8_t selector;
+    uint8_t BlendMode;
+    uint8_t AvmObjOffset;
 };
 
 struct Other
 {
     char pad00[0x50];
-    void* unk50;
+    void* pGeomData;
 };
 
 void Scaleform_GFx_DisplayObjectBase_SetGeomData(void* owner, void* target);
 
 void Scaleform_GFx_InteractiveObject_CloneInternalData(Owner* owner, Other* other)
 {
-    void* target = other->unk50;
+    void* target = other->pGeomData;
     if (target != 0)
         Scaleform_GFx_DisplayObjectBase_SetGeomData(owner, target);
 
-    uint8_t index = owner->selector;
+    uint8_t index = owner->AvmObjOffset;
     if (index != 0)
     {
         Handler* handler = reinterpret_cast<Handler*>(&owner->table[index]);
@@ -871,15 +871,15 @@ struct CursorSource
 struct InteractiveObject
 {
     uint32_t unknown000[0x1b];
-    uint8_t unknown06c;
-    uint8_t unknown06d;
+    uint8_t BlendMode;
+    uint8_t AvmObjOffset;
 };
 
 }}
 
 uint32_t Scaleform_GFx_InteractiveObject_GetCursorType(const Scaleform::GFx::InteractiveObject* const object)
 {
-    uint8_t index = object->unknown06d;
+    uint8_t index = object->AvmObjOffset;
     if (index != 0)
     {
         Scaleform::GFx::CursorSource* source =
@@ -932,7 +932,7 @@ struct InteractiveObject
     uint8_t unknown000[0x38];
     InteractiveObject* parent;
     uint8_t unknown040[0x7e];
-    uint16_t focusGroupMask;
+    uint16_t FocusGroupMask;
 
     unsigned short GetFocusGroupMask(void);
 };
@@ -941,13 +941,13 @@ struct InteractiveObject
 
 unsigned short Scaleform_GFx_InteractiveObject_GetFocusGroupMask_2(const Scaleform::GFx::InteractiveObject* object)
 {
-    unsigned short mask = object->focusGroupMask;
+    unsigned short mask = object->FocusGroupMask;
     if (mask != 0)
         return mask;
     Scaleform::GFx::InteractiveObject* parent = object->parent;
-    if (parent->focusGroupMask == mask && parent->parent != NULL)
-        parent->focusGroupMask = parent->parent->GetFocusGroupMask();
-    return parent->focusGroupMask;
+    if (parent->FocusGroupMask == mask && parent->parent != NULL)
+        parent->FocusGroupMask = parent->parent->GetFocusGroupMask();
+    return parent->FocusGroupMask;
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_GetFocusGroupMask_2
 
@@ -994,13 +994,13 @@ struct InteractiveObject;
 struct InteractiveObject
 {
     uint8_t pad0[0xb0];
-    void* mb0; // +0xb0
+    void* pDefImpl; // +0xb0
 };
 
 
 void* Scaleform_GFx_InteractiveObject_GetResourceMovieDef(InteractiveObject* apArg1)
 {
-    return apArg1->mb0;
+    return apArg1->pDefImpl;
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_GetResourceMovieDef
 
@@ -1014,20 +1014,20 @@ struct Object4;
 struct InteractiveObject
 {
     uint8_t pad0[0x20];
-    ASMovieRootBase* m20; // +0x20
+    ASMovieRootBase* pASRoot; // +0x20
     void GetStringManager();
 };
 
 struct ASMovieRootBase
 {
     uint8_t pad0[0x10];
-    MovieImpl* m10; // +0x10
+    MovieImpl* pMovieImpl; // +0x10
 };
 
 struct MovieImpl
 {
     uint8_t pad0[0x18];
-    Object4* m18; // +0x18
+    Object4* pASMovieRoot; // +0x18
 };
 
 struct Object4
@@ -1098,7 +1098,7 @@ struct Object4
 
 void InteractiveObject::GetStringManager()
 {
-    m20->m10->m18->GetStringManager();
+    pASRoot->pMovieImpl->pASMovieRoot->GetStringManager();
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_GetStringManager
 
@@ -1230,7 +1230,7 @@ struct MaskNode
     uint8_t unk00[0x38];
     MaskNode* parent;
     uint8_t unk40[0xbe - 0x40];
-    uint16_t mask;
+    uint16_t FocusGroupMask;
 };
 
 uint16_t Scaleform_GFx_InteractiveObject_GetFocusGroupMask(MaskNode* node);
@@ -1242,18 +1242,18 @@ bool Scaleform_GFx_InteractiveObject_IsFocusAllowed(MaskNode* node, uint8_t* bas
     uint32_t bit = bytePtr[(size_t)bitIndex + 0x2f54];
 
     MaskNode* current = node;
-    uint16_t mask = current->mask;
+    uint16_t mask = current->FocusGroupMask;
     if (mask == 0)
     {
         MaskNode* parent = current->parent;
         current = parent;
-        if (parent->mask == 0)
+        if (parent->FocusGroupMask == 0)
         {
             MaskNode* grandparent = parent->parent;
             if (grandparent != 0)
-                parent->mask = Scaleform_GFx_InteractiveObject_GetFocusGroupMask(grandparent);
+                parent->FocusGroupMask = Scaleform_GFx_InteractiveObject_GetFocusGroupMask(grandparent);
         }
-        mask = current->mask;
+        mask = current->FocusGroupMask;
     }
 
     return (mask & (1u << bit)) != 0;
@@ -1399,7 +1399,7 @@ class InteractiveObject
 {
 public:
     unsigned char reserved_00[0x20]; // DisplayObject prefix: vtable, refcount, geometry
-    ASMovieRootBase* pASMovieRoot;   // 0x20
+    ASMovieRootBase* pASRoot;   // 0x20
     unsigned char reserved_28[0x68]; // rest of the DisplayObject prefix
     InteractiveObject* pPlayNext;    // 0x90
     InteractiveObject* pPlayPrev;    // 0x98
@@ -1411,7 +1411,7 @@ public:
 // list currently starts at this object.
 bool InteractiveObject::IsInPlayList() const
 {
-    if (pPlayNext || pPlayPrev || pASMovieRoot->pMovieImpl->pPlayListHead == this)
+    if (pPlayNext || pPlayPrev || pASRoot->pMovieImpl->pPlayListHead == this)
         return true;
     return false;
 }
@@ -1488,22 +1488,22 @@ bool Scaleform_GFx_InteractiveObject_IsTabable(const Scaleform::GFx::Interactive
 struct Source
 {
     uint8_t unk000[0xB8];
-    uint32_t flagsB8;
+    uint32_t Flags;
 };
 
 struct Target
 {
     uint8_t unk000[0x2F84];
-    uint32_t flags2F84;
+    uint32_t Flags2;
 };
 
 bool Scaleform_GFx_InteractiveObject_IsValidOptAdvListMember(Source* source, Target* target)
 {
-    uint32_t flags = source->flagsB8;
+    uint32_t flags = source->Flags;
 
     if ((uint8_t)(flags >> 21) & 1)
     {
-        uint32_t targetBits = target->flags2F84 >> 3;
+        uint32_t targetBits = target->Flags2 >> 3;
         uint32_t sourceBits = flags >> 23;
 
         if (!(((uint8_t)targetBits ^ (uint8_t)sourceBits) & 1))
@@ -1516,14 +1516,14 @@ bool Scaleform_GFx_InteractiveObject_IsValidOptAdvListMember(Source* source, Tar
 namespace ns_Scaleform_GFx_InteractiveObject_MoveNameHandle {
 struct InteractiveObject;
 struct CharacterHandle;
-struct Object3;
-struct Object4;
+struct Scaleform_GFx_InteractiveObject;
+struct Scaleform_GFx_CharacterHandle;
 struct MemoryHeap;
 
 struct InteractiveObject
 {
     uint8_t pad0[0x70];
-    CharacterHandle* m70; // +0x70
+    CharacterHandle* pNameHandle; // +0x70
 };
 
 struct CharacterHandle
@@ -1531,17 +1531,17 @@ struct CharacterHandle
     int RefCount; // +0x0
 };
 
-struct Object3
+struct Scaleform_GFx_InteractiveObject
 {
     uint8_t pad0[0x70];
-    Object4* m70; // +0x70
+    Scaleform_GFx_CharacterHandle* pNameHandle; // +0x70
 };
 
-struct Object4
+struct Scaleform_GFx_CharacterHandle
 {
-    int m0; // +0x0
+    int RefCount; // +0x0
     uint8_t pad4[0x4];
-    void* m8; // +0x8
+    void* pCharacter; // +0x8
 };
 
 struct MemoryHeap
@@ -1564,30 +1564,30 @@ struct MemoryHeap
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_CharacterHandle_dtor(void*);
 
-void Scaleform_GFx_InteractiveObject_MoveNameHandle(Object3* apArg1, InteractiveObject* poldChar)
+void Scaleform_GFx_InteractiveObject_MoveNameHandle(Scaleform_GFx_InteractiveObject* apArg1, InteractiveObject* poldChar)
 {
-    if (poldChar->m70 != 0)
+    if (poldChar->pNameHandle != 0)
     {
-        ++poldChar->m70->RefCount;
+        ++poldChar->pNameHandle->RefCount;
     }
-    void* value5 = apArg1->m70;
-    if (apArg1->m70 != 0)
+    void* value5 = apArg1->pNameHandle;
+    if (apArg1->pNameHandle != 0)
     {
-        Object4* value2 = apArg1->m70;
-        --apArg1->m70->m0;
-        if (value2->m0 <= 0)
+        Scaleform_GFx_CharacterHandle* value2 = apArg1->pNameHandle;
+        --apArg1->pNameHandle->RefCount;
+        if (value2->RefCount <= 0)
         {
             Scaleform_GFx_CharacterHandle_dtor(value2);
             Scaleform_Memory_pGlobalHeap->Free(value2);
         }
         value5 = value2;
     }
-    apArg1->m70 = (Object4*)poldChar->m70;
-    void* value9 = poldChar->m70;
-    if (poldChar->m70 != 0)
+    apArg1->pNameHandle = (Scaleform_GFx_CharacterHandle*)poldChar->pNameHandle;
+    void* value9 = poldChar->pNameHandle;
+    if (poldChar->pNameHandle != 0)
     {
-        CharacterHandle* value6 = poldChar->m70;
-        --poldChar->m70->RefCount;
+        CharacterHandle* value6 = poldChar->pNameHandle;
+        --poldChar->pNameHandle->RefCount;
         if (value6->RefCount <= 0)
         {
             Scaleform_GFx_CharacterHandle_dtor(value6);
@@ -1595,10 +1595,10 @@ void Scaleform_GFx_InteractiveObject_MoveNameHandle(Object3* apArg1, Interactive
         }
         value9 = value6;
     }
-    poldChar->m70 = 0;
-    if (apArg1->m70 != 0)
+    poldChar->pNameHandle = 0;
+    if (apArg1->pNameHandle != 0)
     {
-        apArg1->m70->m8 = apArg1;
+        apArg1->pNameHandle->pCharacter = apArg1;
     }
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_MoveNameHandle
@@ -1642,7 +1642,7 @@ struct AvmInteractiveObjBase;
 struct InteractiveObject
 {
     uint8_t pad0[0x6d];
-    unsigned char m6d; // +0x6d
+    unsigned char AvmObjOffset; // +0x6d
 };
 
 struct AvmDisplayObjBase
@@ -1675,9 +1675,9 @@ struct AvmInteractiveObjBase
 
 void Scaleform_GFx_InteractiveObject_OnFocus(InteractiveObject* apArg1, int event, void* oldOrNewFocusCh, unsigned int controllerIdx, int fmt)
 {
-    if (apArg1->m6d != 0)
+    if (apArg1->AvmObjOffset != 0)
     {
-        AvmDisplayObjBase* sub = (AvmDisplayObjBase*)((uint8_t*)apArg1 + ((unsigned __int64)(unsigned int)apArg1->m6d) * 4);
+        AvmDisplayObjBase* sub = (AvmDisplayObjBase*)((uint8_t*)apArg1 + ((unsigned __int64)(unsigned int)apArg1->AvmObjOffset) * 4);
         AvmInteractiveObjBase* result = (AvmInteractiveObjBase*)(sub->ToAvmInteractiveObjBase(event, oldOrNewFocusCh, controllerIdx));
         result->OnFocus(event, oldOrNewFocusCh, controllerIdx, fmt);
     }
@@ -1753,8 +1753,8 @@ void InteractiveObject::RemoveDisplayObject()
 
 // @f4 0x142204ae0  Scaleform/gfx/GFx_InteractiveObject.cpp:231
 // src: reasoned 0x142204ae0
-struct Root_x { char pad[0x2f70]; void* playListHead; char pad2[0x2f80 - 0x2f78]; unsigned int flagsA; unsigned int flagsB; };
-struct Parent_x { char pad[0x10]; Root_x* root; };
+struct Root_x { char pad[0x2f70]; void* pPlayListOptHead; char pad2[0x2f80 - 0x2f78]; unsigned int Flags; unsigned int Flags2; };
+struct Parent_x { char pad[0x10]; Root_x* pMovieImpl; };
 struct IObj_x {
     char pad[0x20];
     Parent_x* parent;
@@ -1766,11 +1766,11 @@ struct IObj_x {
 };
 void Scaleform_GFx_InteractiveObject_RemoveFromOptimizedPlayList(IObj_x* self)
 {
-    Root_x* root = self->parent->root;
+    Root_x* root = self->parent->pMovieImpl;
     unsigned int f = self->flags;
     if ((unsigned char)(f >> 21) & 1) {
-        if (!((unsigned char)(root->flagsA >> 19) & 1)) {
-            unsigned char a = (unsigned char)(root->flagsB >> 3);
+        if (!((unsigned char)(root->Flags >> 19) & 1)) {
+            unsigned char a = (unsigned char)(root->Flags2 >> 3);
             unsigned char b = (unsigned char)(f >> 23);
             if (!((a ^ b) & 1)) {
                 IObj_x* next = self->pPlayNext;
@@ -1778,7 +1778,7 @@ void Scaleform_GFx_InteractiveObject_RemoveFromOptimizedPlayList(IObj_x* self)
                 if (next)
                     next->pPlayPrev = prev;
                 else
-                    root->playListHead = prev;
+                    root->pPlayListOptHead = prev;
                 if (self->pPlayPrev)
                     self->pPlayPrev->pPlayNext = self->pPlayNext;
             }
@@ -1908,7 +1908,7 @@ class InteractiveObject
 {
 public:
     uint8_t unknown000[0xb8];
-    uint32_t unknown0b8;
+    uint32_t Flags;
 };
 
 }
@@ -1916,9 +1916,9 @@ public:
 void Scaleform_GFx_InteractiveObject_SetEnabledFlag(GFx::InteractiveObject* object, bool v)
 {
     if (v)
-        object->unknown0b8 |= 0x10;
+        object->Flags |= 0x10;
     else
-        object->unknown0b8 &= ~0x10u;
+        object->Flags &= ~0x10u;
 }
 
 }

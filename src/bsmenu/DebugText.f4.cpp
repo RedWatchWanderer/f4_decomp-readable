@@ -1086,18 +1086,18 @@ public:
 template <class T>
 class Ptr {
 public:
-    Ptr() : pointer(nullptr) {}
+    Ptr() : pObject(nullptr) {}
 
     ~Ptr() {
-        if (pointer) {
-            pointer->Release();
+        if (pObject) {
+            pObject->Release();
         }
     }
 
-    T* operator->() const { return pointer; }
+    T* operator->() const { return pObject; }
 
 private:
-    T* pointer;
+    T* pObject;
 };
 
 namespace Render {
@@ -1138,15 +1138,15 @@ public:
     enum FontStyleType { Normal };
 
     struct TextParams {
-        unsigned int textColor;
-        Align horizontalAlignment;
-        VAlign verticalAlignment;
-        FontStyleType fontStyle;
-        float fontSize;
-        String fontName;
-        bool underline;
-        bool multiline;
-        bool wordWrap;
+        unsigned int TextColor;
+        Align HAlignment;
+        VAlign VAlignment;
+        FontStyleType FontStyle;
+        float FontSize;
+        String FontName;
+        bool Underline;
+        bool Multiline;
+        bool WordWrap;
     };
 
     const TextParams& GetDefaultTextParams() const;

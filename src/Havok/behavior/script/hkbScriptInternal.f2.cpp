@@ -1051,9 +1051,9 @@ struct ChunkHeader : GenericChunkHeader {};
 struct GarbageCollector
 {
     void writeBarrier(const GenericChunkHeader* chunk, const HksObject* obj);
-    bool isMarking() const { return m_state == 1; }
+    bool isMarking() const { return m_phase == 1; }
     char pad[0x60];
-    unsigned int m_state;
+    unsigned int m_phase;
 };
 
 struct HksGlobal
@@ -1264,14 +1264,14 @@ void MemoryAllocationsByType::print(lua_State* L, const char* filename)
 // @f4 0x141a36d30  Havok/script/vm/virtualmachine/kstable/table.cpp:190
 struct Value
 {
-    uint32_t type;
+    uint32_t t;
     uint32_t unk04;
     float value;
 };
 
 int hkbInternal_hks_toIntIndex(const Value* v)
 {
-    if ((v->type & 0xf) != 3)
+    if ((v->t & 0xf) != 3)
         return -1;
 
     int truncated = (int)v->value;
@@ -2015,13 +2015,13 @@ int math_random(hkbInternal::lua_State * s)
 // @f4 0x141a3c850  Havok/script/vm/virtualmachine/lib/lib-math.cpp:43
 namespace ns_hkbInternal_hks_math_abs {
 // src: PC_PDB_2019 0x141a3c850
-struct TValue { int type; int pad; float n; int pad2; };
-struct lua_State { char pad[0x48]; TValue* top; };
+struct hkbInternal_HksObject { int t; int pad; float n; int pad2; };
+struct lua_State { char pad[0x48]; hkbInternal_HksObject* top; };
 float hkbInternal_luaL_checknumber(lua_State* L, int idx);
 int hkbInternal_hks_math_abs(lua_State* s) {
     float x = hkbInternal_luaL_checknumber(s, 1);
-    TValue* t = s->top;
-    t->type = 3;
+    hkbInternal_HksObject* t = s->top;
+    t->t = 3;
     t->n = fabsf(x);
     s->top = t + 1;
     return 1;
@@ -2034,7 +2034,7 @@ namespace hkbInternal {
 
 struct TValue
 {
-    int tt;                 // 0x00
+    int t;                 // 0x00
     int pad04;
     float number;           // 0x08
     int pad0c;
@@ -2053,7 +2053,7 @@ int math_ceil(lua_State* s)
 {
     float value = ceilf(luaL_checknumber(s, 1));
     TValue* top = s->top;
-    top->tt = 3;
+    top->t = 3;
     top->number = value;
     s->top = top + 1;
     return 1;
@@ -2070,7 +2070,7 @@ namespace hkbInternal {
 
 struct StackValue
 {
-    uint32_t type;
+    uint32_t t;
     uint8_t unknown004[4];
     float number;
     uint8_t unknown00c[4];
@@ -2079,7 +2079,7 @@ struct StackValue
 struct lua_State
 {
     uint8_t unknown000[0x48];
-    StackValue* stack;
+    StackValue* m_apistack_top;
 };
 
 float luaL_checknumber(lua_State* state, int index);
@@ -2090,10 +2090,10 @@ int hkbInternal_hks_math_floor(hkbInternal::lua_State* s)
 {
     float value = hkbInternal::luaL_checknumber(s, 1);
     float pushed = floorf(value);
-    hkbInternal::StackValue* stack = s->stack;
-    stack->type = 3;
+    hkbInternal::StackValue* stack = s->m_apistack_top;
+    stack->t = 3;
     stack->number = pushed;
-    s->stack = stack + 1;
+    s->m_apistack_top = stack + 1;
     return 1;
 }
 }   // namespace ns_hkbInternal_hks_math_floor
@@ -2107,7 +2107,7 @@ namespace hkbInternal
 {
 struct StackValue
 {
-    uint32_t type;
+    uint32_t t;
     uint8_t unknown004[4];
     float number;
     uint8_t unknown00c[4];
@@ -2116,7 +2116,7 @@ struct StackValue
 struct lua_State
 {
     uint8_t unknown000[0x48];
-    StackValue* stack;
+    StackValue* m_apistack_top;
 };
 
 float luaL_checknumber(lua_State* state, int index);
@@ -2125,10 +2125,10 @@ float luaL_checknumber(lua_State* state, int index);
 int hkbInternal_hks_math_sqrt(hkbInternal::lua_State* s)
 {
     float number = sqrtf(hkbInternal::luaL_checknumber(s, 1));
-    hkbInternal::StackValue* stack = s->stack;
-    stack->type = 3;
+    hkbInternal::StackValue* stack = s->m_apistack_top;
+    stack->t = 3;
     stack->number = number;
-    s->stack = stack + 1;
+    s->m_apistack_top = stack + 1;
     return 1;
 }
 }   // namespace ns_hkbInternal_hks_math_sqrt

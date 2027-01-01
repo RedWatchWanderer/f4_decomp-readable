@@ -32,7 +32,7 @@ public:
 
 // A block of 32-bit items with its item count and its capacity, whose top bit
 // says the block is not the array's to free.
-struct ItemArray {
+struct hkArray_hknpBodyId_hkContainerTempAllocator {
     enum { kNotOwned = 0x80000000 };
 
     // Requests room for count items; count comes back as the room really given.
@@ -44,24 +44,24 @@ struct ItemArray {
         return block;
     }
 
-    uint32_t* data;
-    int size;
-    int capacityAndFlags;
+    uint32_t* m_data;
+    int m_size;
+    int m_capacityAndFlags;
 };
 
 // Builds an array of count items in a block from the heap and returns it.
-ItemArray* hkArray_hknpBodyId_hkContainerTempAllocator_ctor(ItemArray* array, int n)
+hkArray_hknpBodyId_hkContainerTempAllocator* hkArray_hknpBodyId_hkContainerTempAllocator_ctor(hkArray_hknpBodyId_hkContainerTempAllocator* array, int n)
 {
-    array->data = 0;
-    array->size = 0;
-    array->capacityAndFlags = static_cast<int>(ItemArray::kNotOwned);
+    array->m_data = 0;
+    array->m_size = 0;
+    array->m_capacityAndFlags = static_cast<int>(hkArray_hknpBodyId_hkContainerTempAllocator::kNotOwned);
     int size = n;
     uint32_t* p = n != 0
-        ? ItemArray::_bufAlloc(*reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<Allocator*>(&hkContainerTempAllocator_s_alloc)), n)
+        ? hkArray_hknpBodyId_hkContainerTempAllocator::_bufAlloc(*reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<Allocator*>(&hkContainerTempAllocator_s_alloc)), n)
         : 0;
-    array->size = size;
-    array->data = p;
-    array->capacityAndFlags = n != 0 ? n : static_cast<int>(ItemArray::kNotOwned);
+    array->m_size = size;
+    array->m_data = p;
+    array->m_capacityAndFlags = n != 0 ? n : static_cast<int>(hkArray_hknpBodyId_hkContainerTempAllocator::kNotOwned);
     return array;
 }
 }   // namespace ns_hkArray_hknpBodyId_hkContainerTempAllocator_ctor
@@ -174,19 +174,19 @@ template <typename T>
 class hkLocalBuffer
 {
 public:
-	T* m_pData;
-	int m_iSize;
+	T* m_data;
+	int m_size;
 
 	hkLocalBuffer(int capacity, const char* what)
 	{
 		hkLifoAllocator* pAlloc = (hkLifoAllocator*)__imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-		m_pData = (T*)pAlloc->allocate(capacity * (int)sizeof(T));
-		m_iSize = capacity;
+		m_data = (T*)pAlloc->allocate(capacity * (int)sizeof(T));
+		m_size = capacity;
 	}
 
 	~hkLocalBuffer()
 	{
-		hkLifoAllocator::free(m_pData, m_iSize * (int)sizeof(T));
+		hkLifoAllocator::free(m_data, m_size * (int)sizeof(T));
 	}
 };
 
@@ -201,9 +201,9 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 struct hkLifoAllocator
 {
     char pad00[0x10];
-    int slabSize;           // 0x10
-    char* cur;              // 0x18
-    char* end;              // 0x20
+    int m_slabSize;           // 0x10
+    char* m_cur;              // 0x18
+    char* m_end;              // 0x20
 };
 
 void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* allocator, int size);
@@ -211,8 +211,8 @@ void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* allocator, int size);
 
 struct hkLocalBuffer
 {
-    KeyCenter2* data;       // 0x00
-    int size;               // 0x08
+    KeyCenter2* m_data;       // 0x00
+    int m_size;               // 0x08
 
     hkLocalBuffer* hkLocalBuffer_KeyCenter2_ctor(int capacity, const char* what);
 };
@@ -221,14 +221,14 @@ hkLocalBuffer* hkLocalBuffer::hkLocalBuffer_KeyCenter2_ctor(int capacity, const 
 {
     hkLifoAllocator* a = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int bytes = (capacity * 16 + 127) & ~127;
-    char* p = a->cur;
+    char* p = a->m_cur;
     char* next = p + bytes;
-    if (bytes > a->slabSize || next > a->end)
+    if (bytes > a->m_slabSize || next > a->m_end)
         p = (char*)hkLifoAllocator_allocateFromNewSlab(a, bytes);
     else
-        a->cur = next;
-    data = (KeyCenter2*)p;
-    size = capacity;
+        a->m_cur = next;
+    m_data = (KeyCenter2*)p;
+    m_size = capacity;
     return this;
 }
 }   // namespace ns_hkLocalBuffer_KeyCenter2_ctor
@@ -354,19 +354,19 @@ template <typename T>
 class hkLocalBuffer
 {
 public:
-	T* m_pData;
-	int m_iSize;
+	T* m_data;
+	int m_size;
 
 	hkLocalBuffer(int capacity, const char* what)
 	{
 		hkLifoAllocator* pAlloc = (hkLifoAllocator*)__imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-		m_pData = (T*)pAlloc->allocate(capacity * (int)sizeof(T));
-		m_iSize = capacity;
+		m_data = (T*)pAlloc->allocate(capacity * (int)sizeof(T));
+		m_size = capacity;
 	}
 
 	~hkLocalBuffer()
 	{
-		hkLifoAllocator::free(m_pData, m_iSize * (int)sizeof(T));
+		hkLifoAllocator::free(m_data, m_size * (int)sizeof(T));
 	}
 };
 
@@ -441,8 +441,8 @@ struct PointQueryVisitor
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
     uint8_t pad11[0xef];
-    unsigned char m100; // +0x100
-    char pad101[0xef];
+    unsigned char m_targetTriangle[0xf0]; // +0x100
+    
     void* m_queryContext_m_dispatcher; // +0x1f0
     void* m_queryContext_m_shapeTagCodec; // +0x1f8
     void* m_queryContext_m_queryTriangle; // +0x200
@@ -459,8 +459,8 @@ void hknpInplaceTriangleShape_ctor(void*, float) throw();
 PointQueryVisitor* PointQueryVisitor_ctor(PointQueryVisitor* __restrict apArg1, void* query, void* bodies, void* intSpaceUtil, void* __restrict collector)
 {
     hknpInplaceTriangleShape_ctor(&apArg1->m10, 0.0f);
-    hknpInplaceTriangleShape_ctor(&apArg1->m100, 0.0f);
-    apArg1->m_queryContext_m_targetTriangle = &apArg1->m100;
+    hknpInplaceTriangleShape_ctor(apArg1->m_targetTriangle, 0.0f);
+    apArg1->m_queryContext_m_targetTriangle = apArg1->m_targetTriangle;
     apArg1->m_queryContext_m_queryTriangle = &apArg1->m10;
     (&apArg1->m_queryContext_m_externallyAllocatedTriangles)[0] = 1;
     apArg1->m_queryContext_m_dispatcher = 0;
@@ -515,43 +515,43 @@ struct Item
     int32_t index;
 };
 
-struct ItemList
+struct hkArrayBase
 {
-    Item** items;
-    int32_t count;
+    Item** m_data;
+    int32_t m_size;
 };
 
-struct Array32
+struct hkInplaceArray_int_128_hkContainerTempAllocator
 {
-    uint32_t* data;
-    int32_t count;
-    uint32_t flags;
-    uint32_t storage[128];
+    uint32_t* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
+    uint32_t m_storage[128];
 };
 
-struct Array8
+struct hkInplaceArray_char_1024_hkContainerTempAllocator
 {
-    uint8_t* data;
-    int32_t count;
-    uint32_t flags;
-    uint8_t storage[1024];
+    uint8_t* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
+    uint8_t m_storage[1024];
 };
 
-struct Array16
+struct hkInplaceArrayAligned16_hkAabb16_64
 {
-    hkAabb16* data;
-    int32_t count;
-    uint32_t flags;
+    hkAabb16* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
     uint64_t unk10;
     uint64_t unk18;
-    hkAabb16 storage[64];
+    hkAabb16 m_storage[64];
 };
 
 struct UpdateHelper
 {
-    Array32 m_idxMap;
-    Array8 m_leafOpened;
-    Array16 m_leafSpace;
+    hkInplaceArray_int_128_hkContainerTempAllocator m_idxMap;
+    hkInplaceArray_char_1024_hkContainerTempAllocator m_leafOpened;
+    hkInplaceArrayAligned16_hkAabb16_64 m_leafSpace;
 };
 
 static inline int32_t ExpandedCapacity(int32_t capacity, int32_t requested)
@@ -560,41 +560,41 @@ static inline int32_t ExpandedCapacity(int32_t capacity, int32_t requested)
     return requested < doubled ? doubled : requested;
 }
 
-UpdateHelper* UpdateHelper_ctor(UpdateHelper* object, int32_t numLeaves, int32_t freeListSize, ItemList* leaves)
+UpdateHelper* UpdateHelper_ctor(UpdateHelper* object, int32_t numLeaves, int32_t freeListSize, hkArrayBase* leaves)
 {
-    object->m_idxMap.flags = 0x80000080;
-    Array8* bytes = &object->m_leafOpened;
-    Array16* entries = &object->m_leafSpace;
-    object->m_idxMap.data = object->m_idxMap.storage;
-    object->m_idxMap.count = 0;
-    bytes->count = 0;
-    bytes->flags = 0x80000400;
-    bytes->data = bytes->storage;
-    entries->count = 0;
-    entries->data = entries->storage;
-    entries->flags = 0x80000040;
+    object->m_idxMap.m_capacityAndFlags = 0x80000080;
+    hkInplaceArray_char_1024_hkContainerTempAllocator* bytes = &object->m_leafOpened;
+    hkInplaceArrayAligned16_hkAabb16_64* entries = &object->m_leafSpace;
+    object->m_idxMap.m_data = object->m_idxMap.m_storage;
+    object->m_idxMap.m_size = 0;
+    bytes->m_size = 0;
+    bytes->m_capacityAndFlags = 0x80000400;
+    bytes->m_data = bytes->m_storage;
+    entries->m_size = 0;
+    entries->m_data = entries->m_storage;
+    entries->m_capacityAndFlags = 0x80000040;
 
     char context;
-    int32_t capacity = (int32_t)(object->m_idxMap.flags & 0x3fffffff);
+    int32_t capacity = (int32_t)(object->m_idxMap.m_capacityAndFlags & 0x3fffffff);
     if (capacity < freeListSize)
         hkArrayUtil_reserve((HashSlot*)&context, &hkContainerTempAllocator_s_alloc, (HashTable*)object, ExpandedCapacity(capacity, freeListSize), 4);
-    object->m_idxMap.count = freeListSize;
+    object->m_idxMap.m_size = freeListSize;
 
-    capacity = (int32_t)(entries->flags & 0x3fffffff);
+    capacity = (int32_t)(entries->m_capacityAndFlags & 0x3fffffff);
     if (capacity < numLeaves)
         hkArrayUtil_reserve((HashSlot*)&context, &hkContainerHeapAllocator_s_alloc, (HashTable*)entries, ExpandedCapacity(capacity, numLeaves), 0x10);
-    entries->count = numLeaves;
+    entries->m_size = numLeaves;
 
-    capacity = (int32_t)(bytes->flags & 0x3fffffff);
+    capacity = (int32_t)(bytes->m_capacityAndFlags & 0x3fffffff);
     if (capacity < numLeaves)
         hkArrayUtil_reserve((HashSlot*)&context, &hkContainerTempAllocator_s_alloc, (HashTable*)bytes, ExpandedCapacity(capacity, numLeaves), 1);
-    bytes->count = numLeaves;
+    bytes->m_size = numLeaves;
 
-    for (int32_t currentIdx = 0; currentIdx < leaves->count; ++currentIdx)
-        object->m_idxMap.data[leaves->items[currentIdx]->index] = currentIdx;
+    for (int32_t currentIdx = 0; currentIdx < leaves->m_size; ++currentIdx)
+        object->m_idxMap.m_data[leaves->m_data[currentIdx]->index] = currentIdx;
 
     for (int64_t currentIdx = 0; currentIdx < numLeaves; ++currentIdx)
-        bytes->data[currentIdx] = 0;
+        bytes->m_data[currentIdx] = 0;
 
     return object;
 }
@@ -607,13 +607,13 @@ struct hkMemoryAllocator;
 
 struct Object
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
-    int m18; // +0x18
-    int m1c; // +0x1c
+    void* m_bpi; // +0x0
+    void* m_bodies; // +0x8
+    void* m_bodyIds_m_data; // +0x10
+    int m_bodyIds_m_size; // +0x18
+    int m_bodyIds_m_capacityAndFlags; // +0x1c
     uint8_t pad20[0x400];
-    unsigned char m420; // +0x420
+    unsigned char m_layerIndices[0x100]; // +0x420
 };
 
 struct hkMemoryAllocator
@@ -630,19 +630,19 @@ void hknpHybridBroadPhaseInternals_assignBodiesToTrees(void*, void*, void*, int,
 
 void DirtyBodyDispatcher_256_dtor(Object* apArg1)
 {
-    if (apArg1->m18 != 0)
+    if (apArg1->m_bodyIds_m_size != 0)
     {
-        hknpHybridBroadPhaseInternals_assignBodiesToTrees(apArg1->m0, apArg1->m10, &apArg1->m420, apArg1->m18, apArg1->m8);
-        apArg1->m18 = 0;
+        hknpHybridBroadPhaseInternals_assignBodiesToTrees(apArg1->m_bpi, apArg1->m_bodyIds_m_data, apArg1->m_layerIndices, apArg1->m_bodyIds_m_size, apArg1->m_bodies);
+        apArg1->m_bodyIds_m_size = 0;
     }
-    int value = apArg1->m1c;
-    apArg1->m18 = 0;
+    int value = apArg1->m_bodyIds_m_capacityAndFlags;
+    apArg1->m_bodyIds_m_size = 0;
     if (value >= 0)
     {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m10, (value & 0x3fffffff) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_bodyIds_m_data, (value & 0x3fffffff) * 4);
     }
-    apArg1->m1c = 0x80000000;
-    (&apArg1->m10)[0] = 0;
+    apArg1->m_bodyIds_m_capacityAndFlags = 0x80000000;
+    (&apArg1->m_bodyIds_m_data)[0] = 0;
 }
 }   // namespace ns_DirtyBodyDispatcher_256_dtor
 

@@ -135,32 +135,32 @@ extern "C" void hkFreeList_freeAll(void*);
 
 struct hkArray
 {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 
     void clearAndDeallocate()
     {
-        size = 0;
-        if (capacityAndFlags >= 0)
+        m_size = 0;
+        if (m_capacityAndFlags >= 0)
         {
-            ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->bufFree(data, (capacityAndFlags & 0x3fffffff) * 8);
+            ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * 8);
         }
-        data = 0;
-        capacityAndFlags = (int32_t)0x80000000;
+        m_data = 0;
+        m_capacityAndFlags = (int32_t)0x80000000;
     }
 };
 
 struct hkTrackerScanSnapshot
 {
     uint8_t pad0[0x10];
-    hkArray m10;
+    hkArray m_blocks;
     uint8_t m20;
     uint8_t pad21[0x6f];
-    hkArray m90;
+    hkArray m_references;
     uint8_t ma0;
     uint8_t pada1[0x9f];
-    int32_t m140;
+    int32_t m_typeText_m_size;
 
     void hkTrackerScanSnapshot_clear();
 };
@@ -168,10 +168,10 @@ struct hkTrackerScanSnapshot
 void hkTrackerScanSnapshot::hkTrackerScanSnapshot_clear()
 {
     hkFreeList_freeAll(&ma0);
-    m90.clearAndDeallocate();
-    m10.clearAndDeallocate();
+    m_references.clearAndDeallocate();
+    m_blocks.clearAndDeallocate();
     hkMapBase_clear_uint64(&m20);
-    m140 = 0;
+    m_typeText_m_size = 0;
 }
 }   // namespace ns_hkTrackerScanSnapshot_clear
 
@@ -249,7 +249,7 @@ struct hkTrackerScanSnapshot {
     char unk00[0x118];
     void* table;
     char unk120[0x8];
-    uint8_t* base;
+    uint8_t* m_traceText_m_data;
     uint8_t* getTraceText(const char* key);
 };
 
@@ -259,7 +259,7 @@ uint8_t* hkTrackerScanSnapshot::getTraceText(const char* addr)
 {
     int index = hkMapBase_getWithDefault_uint64(&this->table, addr, (uint64_t)-1);
     if (index >= 0)
-        return base + index;
+        return m_traceText_m_data + index;
     return 0;
 }
 }   // namespace ns_hkTrackerScanSnapshot_getTraceText
@@ -429,13 +429,13 @@ struct hkReferencedObject { virtual void Delete(unsigned);virtual void slot1();v
  void Drop(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old-1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);if((unsigned short)next==0)Release();}}
 };
 
-struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* v3;void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;struct Array{void* data;int count,capacity;void Clear(int stride){count=0;if(capacity>=0)hkContainerHeapAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*stride);data=0;capacity=0x80000000u;}};
-struct Map{void* data;unsigned size,cap;void hkMapBase_clearAndDeallocate_uint64(Heap*);void hkMapBase_dtor_uint64();void Clear(){hkMapBase_clearAndDeallocate_uint64(&hkContainerHeapAllocator_s_alloc);hkMapBase_dtor_uint64();}};
-struct Snapshot{unsigned long long unk00,unk08,unk10,unk18,unk20,unk28,unk30,unk38,unk40,unk48,unk50,unk58;void hkMemorySnapshot_dtor();};struct FreeList{unsigned long long unk00,unk08,unk10,unk18,unk20,unk28,unk30,unk38,unk40,unk48,unk50,unk58,unk60,unk68;void hkFreeList_freeAllMemory();};
+struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* v3;void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;struct Array{void* m_data;int m_size,m_capacityAndFlags;void Clear(int stride){m_size=0;if(m_capacityAndFlags>=0)hkContainerHeapAllocator_s_alloc.Free(m_data,(m_capacityAndFlags&0x3fffffff)*stride);m_data=0;m_capacityAndFlags=0x80000000u;}};
+struct Map{void* m_map_m_elem;unsigned m_map_m_numElems,m_map_m_hashMod;void hkMapBase_clearAndDeallocate_uint64(Heap*);void hkMapBase_dtor_uint64();void Clear(){hkMapBase_clearAndDeallocate_uint64(&hkContainerHeapAllocator_s_alloc);hkMapBase_dtor_uint64();}};
+struct Snapshot{unsigned long long m_mem,m_allocations_m_data,unk10,m_providers_m_data,unk20,unk28,unk30,unk38,m_callTree_m_nodes_m_data,unk48,m_callTree_m_allocator,unk58;void hkMemorySnapshot_dtor();};struct FreeList{unsigned long long m_free,m_elementSize,m_lastIncrementalBlock,m_activeBlocks,m_freeBlocks,m_blockSize,m_align,m_numBlockElements,m_top,m_blockEnd,m_elementAllocator,m_blockAllocator,m_totalNumElements,m_numFreeElements;void hkFreeList_freeAllMemory();};
 extern void* hkTrackerScanSnapshot_vftable;extern void* hkBaseObject_vftable;
-class hkTrackerScanSnapshot{public:void* vt;unsigned refs,unk0c;Array blocks;Map blockMap;Snapshot snapshot;Array references;FreeList freeList;hkReferencedObject* calculator;Map traceMap;Array trace,type,statistics;~hkTrackerScanSnapshot();void hkTrackerScanSnapshot_clear();};
+class hkTrackerScanSnapshot{public:void* vt;unsigned m_memSizeAndRefCount,unk0c;Array m_blocks;Map m_blockMap;Snapshot m_rawSnapshot;Array m_references;FreeList m_blockFreeList;hkReferencedObject* m_layoutCalc;Map m_traceMap;Array m_traceText,m_typeText,m_memSysStatistics;~hkTrackerScanSnapshot();void hkTrackerScanSnapshot_clear();};
 // src: PC_PDB_2019 0x141aba750
-hkTrackerScanSnapshot::~hkTrackerScanSnapshot(){vt=&hkTrackerScanSnapshot_vftable;hkTrackerScanSnapshot_clear();statistics.Clear(1);type.Clear(1);trace.Clear(1);traceMap.Clear();if(calculator)calculator->Drop();calculator=0;freeList.hkFreeList_freeAllMemory();references.Clear(8);snapshot.hkMemorySnapshot_dtor();blockMap.Clear();blocks.Clear(8);vt=&hkBaseObject_vftable;}
+hkTrackerScanSnapshot::~hkTrackerScanSnapshot(){vt=&hkTrackerScanSnapshot_vftable;hkTrackerScanSnapshot_clear();m_memSysStatistics.Clear(1);m_typeText.Clear(1);m_traceText.Clear(1);m_traceMap.Clear();if(m_layoutCalc)m_layoutCalc->Drop();m_layoutCalc=0;m_blockFreeList.hkFreeList_freeAllMemory();m_references.Clear(8);m_rawSnapshot.hkMemorySnapshot_dtor();m_blockMap.Clear();m_blocks.Clear(8);vt=&hkBaseObject_vftable;}
 }   // namespace ns_hkTrackerScanSnapshot_dtor
 
 // @f4 0x141abaa40  Havok/common/base/memory/tracker/scancalculator/hkTrackerScanSnapshot.cpp:184
@@ -443,8 +443,8 @@ namespace ns_hkTrackerScanSnapshot_calcOrderedTotalUsed {
 struct Block
 {
     uint64_t m_type;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_start;
+    uint64_t m_size;
 };
 
 uint64_t hkTrackerScanSnapshot_calcOrderedTotalUsed(Block** blocks, int numBlocks)
@@ -453,21 +453,21 @@ uint64_t hkTrackerScanSnapshot_calcOrderedTotalUsed(Block** blocks, int numBlock
         return 0;
 
     Block* current = blocks[0];
-    uint64_t total = current->unk10;
+    uint64_t total = current->m_size;
     int i = 1;
     int n = numBlocks;
 
     while (i < n)
     {
         Block* node = blocks[i];
-        uint64_t nodeStart = node->unk08;
-        uint64_t currentStart = current->unk08;
-        if (nodeStart >= currentStart && nodeStart < currentStart + current->unk10)
+        uint64_t nodeStart = node->m_start;
+        uint64_t currentStart = current->m_start;
+        if (nodeStart >= currentStart && nodeStart < currentStart + current->m_size)
         {
         }
         else
         {
-            total += node->unk10;
+            total += node->m_size;
             current = node;
         }
         ++i;
@@ -1058,21 +1058,21 @@ struct HashTable;
 
 struct LocalHashSlot
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
 struct LocalHashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
 LocalHashSlot* hkArrayBase_hkTrackerScanSnapshot_Block_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         const int doubled = count * 2;
@@ -1082,7 +1082,7 @@ LocalHashSlot* hkArrayBase_hkTrackerScanSnapshot_Block_reserve(LocalHashTable* t
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }

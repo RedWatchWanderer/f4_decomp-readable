@@ -88,22 +88,22 @@ struct Matrix3F {
   Matrix3F(const Matrix3F &rhs) { memcpy(M, rhs.M, sizeof(M)); }
 };
 struct Matrix4F {
-  float elements[16];
+  float M[16];
   Matrix4F(float a0, float a1, float a2, float a3, float a4, float a5, float a6,
            float a7, float a8, float a9, float a10, float a11) {
-    elements[0] = a0;
-    elements[1] = a1;
-    elements[2] = a2;
-    elements[3] = a3;
-    elements[4] = a4;
-    elements[5] = a5;
-    elements[6] = a6;
-    elements[7] = a7;
-    elements[8] = a8;
-    elements[9] = a9;
-    elements[10] = a10;
-    elements[11] = a11;
-    memcpy(elements + 12, &xmm_3f800000000000000000000000000000, 16);
+    M[0] = a0;
+    M[1] = a1;
+    M[2] = a2;
+    M[3] = a3;
+    M[4] = a4;
+    M[5] = a5;
+    M[6] = a6;
+    M[7] = a7;
+    M[8] = a8;
+    M[9] = a9;
+    M[10] = a10;
+    M[11] = a11;
+    memcpy(M + 12, &xmm_3f800000000000000000000000000000, 16);
   }
 };
 class DisplayObject {
@@ -142,7 +142,7 @@ void Transform::matrix3DGet(SPtr<Matrix3D> &result) {
                 source.M[1][0], source.M[1][1], source.M[1][2], source.M[1][3],
                 source.M[2][0], source.M[2][1], source.M[2][2], source.M[2][3]);
   for (int i = 0; i < 16; ++i)
-    argv[i].setNumber(mat4.elements[i]);
+    argv[i].setNumber(mat4.M[i]);
   if (Scaleform_GFx_AS3_ASVM_constructInstance(vm, &pmatrix3D, vm->matrixClass, 16, argv))
     pmatrix3D.pObject->pDispObj = pDispObj;
   result.assign(pmatrix3D);

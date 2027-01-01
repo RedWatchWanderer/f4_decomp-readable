@@ -65,11 +65,11 @@ public:
 class ParagraphFormat
 {
 public:
-    ParagraphFormat() { unk00 = 0; RefCount = 1; unk10 = 0; unk18 = 0; unk20 = 0; }
+    ParagraphFormat() { pAllocator = 0; RefCount = 1; pTabStops = 0; unk18 = 0; unk20 = 0; }
 
-    void* unk00;
+    void* pAllocator;
     int RefCount;
-    uint64_t unk10;
+    uint64_t pTabStops;
     uint64_t unk18;
     uint32_t unk20;
 };
@@ -168,9 +168,9 @@ class StyledText
 public:
     struct HTMLImageTagInfo
     {
-        Ptr<ImageBase> pImage;
+        Ptr<ImageBase> pTextImageDesc;
         String Url;
-        uint64_t Size;
+        uint64_t Url_pHeap;
         String Id;
     };
 };

@@ -372,18 +372,18 @@ struct FixedStringBase {
         }
     }
 };
-struct FixedStringTmp : FixedStringBase {
-    size_t len;
-    char inlineBuf[128];
-    FixedStringTmp(const char* s, size_t n) {
-        len = 0;
-        inlineBuf[0] = 0;
+struct bnet__impl__detail_FixedString : FixedStringBase {
+    size_t m_length;
+    char m_buffer[128];
+    bnet__impl__detail_FixedString(const char* s, size_t n) {
+        m_length = 0;
+        m_buffer[0] = 0;
         end = heap;
         bnet_impl_detail_FixedString_Append_128_uint64(this, s, n);
     }
-    ~FixedStringTmp() {}
+    ~bnet__impl__detail_FixedString() {}
     const char* CStr() const {
-        return (static_cast<size_t>(cap - heap) > 0) ? heap : inlineBuf;
+        return (static_cast<size_t>(cap - heap) > 0) ? heap : m_buffer;
     }
 };
 
@@ -409,7 +409,7 @@ void FixedWString::AssignChar(const char* src, size_t srcLen) {
     if (!srcLen) {
         return;
     }
-    FixedStringTmp tmp(src, srcLen);
+    bnet__impl__detail_FixedString tmp(src, srcLen);
     size_t req = bnet_impl_StringUtil_CharToWChar(0, 0, tmp.CStr(), srcLen);
     if (req == static_cast<size_t>(-1)) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 5) {
@@ -544,18 +544,18 @@ struct FixedStringBase {
         }
     }
 };
-struct FixedStringTmp : FixedStringBase {
-    size_t len;
-    char inlineBuf[256];
-    FixedStringTmp(const char* s, size_t n) {
-        len = 0;
-        inlineBuf[0] = 0;
+struct bnet__impl__detail_FixedString : FixedStringBase {
+    size_t m_length;
+    char m_buffer[256];
+    bnet__impl__detail_FixedString(const char* s, size_t n) {
+        m_length = 0;
+        m_buffer[0] = 0;
         end = heap;
         bnet_impl_detail_FixedString_Append_256_uint64(this, s, n);
     }
-    ~FixedStringTmp() {}
+    ~bnet__impl__detail_FixedString() {}
     const char* CStr() const {
-        return (static_cast<size_t>(cap - heap) > 0) ? heap : inlineBuf;
+        return (static_cast<size_t>(cap - heap) > 0) ? heap : m_buffer;
     }
 };
 
@@ -581,7 +581,7 @@ void FixedWString::AssignChar(const char* src, size_t srcLen) {
     if (!srcLen) {
         return;
     }
-    FixedStringTmp tmp(src, srcLen);
+    bnet__impl__detail_FixedString tmp(src, srcLen);
     size_t req = bnet_impl_StringUtil_CharToWChar(0, 0, tmp.CStr(), srcLen);
     if (req == static_cast<size_t>(-1)) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 5) {

@@ -23,13 +23,13 @@ extern "C" {
 
 struct UnkObject {
     uint8_t unk00[0x60];
-    uint32_t unk60;
+    uint32_t m_iFloatsExtraDataIndex;
 };
 
 void NiFloatsExtraDataPoint3Controller_CopyMembers(UnkObject* self, UnkObject* pkDest) {
     NiExtraDataController_CopyMembers(self, pkDest);
-    uint32_t val = self->unk60;
-    pkDest->unk60 = val;
+    uint32_t val = self->m_iFloatsExtraDataIndex;
+    pkDest->m_iFloatsExtraDataIndex = val;
 }
 
 // @f4 0x141c3aaf0  gamebryo/corelibs/nianimation/NiFloatsExtraDataPoint3Controller.cpp:165
@@ -162,12 +162,12 @@ unsigned char ComparedRecord::NiFloatsExtraDataPoint3Controller_IsEqual(const Co
 // @f4 0x141c3abf0  gamebryo/corelibs/nianimation/NiFloatsExtraDataPoint3Controller.cpp:162
 namespace ns_NiFloatsExtraDataPoint3Controller_CreateObject {
 
-struct FloatsExtraDataController
+struct NiFloatsExtraDataPoint3Controller
 {
     const void* dispatch;
     std::aligned_storage<0x58, 8>::type controllerState;
-    int32_t extraDataIndex;
-    FixedString extraDataName;
+    int32_t m_iFloatsExtraDataIndex;
+    FixedString m_kCtlrID;
 };
 
 extern const void* const NiFloatsExtraDataPoint3Controller_vftable[];
@@ -177,7 +177,7 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void NiExtraDataController_ctor(FloatsExtraDataController* controller);
+void NiExtraDataController_ctor(NiFloatsExtraDataPoint3Controller* controller);
 void BSFixedString_ctor(FixedString* name);
 
 struct AllocationContext
@@ -196,21 +196,21 @@ struct AllocationContext
     }
 };
 
-FloatsExtraDataController* NiFloatsExtraDataPoint3Controller_CreateObject()
+NiFloatsExtraDataPoint3Controller* NiFloatsExtraDataPoint3Controller_CreateObject()
 {
     AllocationContext context;
     context.Enter(0x74);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    FloatsExtraDataController* pkObject = static_cast<FloatsExtraDataController*>(
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(FloatsExtraDataController), 0, false));
+    NiFloatsExtraDataPoint3Controller* pkObject = static_cast<NiFloatsExtraDataPoint3Controller*>(
+        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiFloatsExtraDataPoint3Controller), 0, false));
 
     if (pkObject)
     {
         NiExtraDataController_ctor(pkObject);
         pkObject->dispatch = NiFloatsExtraDataPoint3Controller_vftable;
-        pkObject->extraDataIndex = -1;
-        BSFixedString_ctor(&pkObject->extraDataName);
+        pkObject->m_iFloatsExtraDataIndex = -1;
+        BSFixedString_ctor(&pkObject->m_kCtlrID);
         context.Leave();
         return pkObject;
     }
@@ -221,32 +221,32 @@ FloatsExtraDataController* NiFloatsExtraDataPoint3Controller_CreateObject()
 
 // @f4 0x141c3acb0  gamebryo/corelibs/nianimation/NiFloatsExtraDataPoint3Controller.cpp:31
 namespace ns_NiFloatsExtraDataPoint3Controller_ctor_BSFixedString {
-struct Object;
+struct NiFloatsExtraDataPoint3Controller;
 
 struct Member68_Object
 {
-	char data[0x8];
+	char pData[0x8];
 };
 
-struct Object
+struct NiFloatsExtraDataPoint3Controller
 {
 	void** pVtable;
 	char pad08[0x58];
-	unsigned int u60;
+	unsigned int m_iFloatsExtraDataIndex;
 	char pad64[0x4];
-	Member68_Object k68;
+	Member68_Object m_kCtlrID;
 };
 
 extern void* NiFloatsExtraDataPoint3Controller_vftable[];
 void NiExtraDataController_ctor_BSFixedString();
 void BSFixedString_ctor(void*);
 
-Object* NiFloatsExtraDataPoint3Controller_ctor_BSFixedString(Object* apThis, void*, int iFloatsExtraDataIndex)
+NiFloatsExtraDataPoint3Controller* NiFloatsExtraDataPoint3Controller_ctor_BSFixedString(NiFloatsExtraDataPoint3Controller* apThis, void*, int iFloatsExtraDataIndex)
 {
 	NiExtraDataController_ctor_BSFixedString();
-	apThis->u60 = (unsigned int)iFloatsExtraDataIndex;
+	apThis->m_iFloatsExtraDataIndex = (unsigned int)iFloatsExtraDataIndex;
 	apThis->pVtable = NiFloatsExtraDataPoint3Controller_vftable;
-	BSFixedString_ctor(&apThis->k68);
+	BSFixedString_ctor(&apThis->m_kCtlrID);
 	return apThis;
 }
 }   // namespace ns_NiFloatsExtraDataPoint3Controller_ctor_BSFixedString
@@ -278,7 +278,7 @@ struct NiInterpolator {
 struct PointArray {
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t unk08;
+    uint32_t m_uiRefCount;
     uint32_t unk0c;
     uint32_t unk10;
     uint32_t unk14;
@@ -359,15 +359,15 @@ class NiFloatsExtraData;
 float NiFloatsExtraData_GetValue(NiFloatsExtraData* data, uint32_t index);   // the float at that index
 
 // src: Gamebryo (NiPoint3)
-struct NiPoint3Value {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 
-    NiPoint3Value(float px, float py, float pz) throw() : x(px), y(py), z(pz) {}
+    NiPoint3(float px, float py, float pz) throw() : x(px), y(py), z(pz) {}
 };
 
-NiPoint3Interpolator* NiPoint3Interpolator_ctor_NiPoint3(void* memory, const NiPoint3Value& value);   // NiPoint3Interpolator's constructor; returns it
+NiPoint3Interpolator* NiPoint3Interpolator_ctor_NiPoint3(void* memory, const NiPoint3& value);   // NiPoint3Interpolator's constructor; returns it
 
 // src: RTTI (.?AVNiFloatsExtraDataPoint3Controller@@); the fields this function reads
 struct NiFloatsExtraDataPoint3Controller {
@@ -389,7 +389,7 @@ NiPoint3Interpolator* CreatePoseInterpolator(NiFloatsExtraDataPoint3Controller* 
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
     if (memory) {
-        return NiPoint3Interpolator_ctor_NiPoint3(memory, NiPoint3Value(x, y, z));
+        return NiPoint3Interpolator_ctor_NiPoint3(memory, NiPoint3(x, y, z));
     }
     return 0;
 }
@@ -451,15 +451,15 @@ inline bool IsKindOf(const ColorControllerRTTI* rtti, NiInterpolator* object)
 
 float NiFloatsExtraData_GetValue(FloatsExtraDataView* data, int index);           // NiFloatsExtraData::GetValue (modding-community name)
 // src: Gamebryo (NiPoint3)
-struct Point3PoseValue {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 
-    Point3PoseValue(float px, float py, float pz) throw() : x(px), y(py), z(pz) {}
+    NiPoint3(float px, float py, float pz) throw() : x(px), y(py), z(pz) {}
 };
 
-void NiPoint3Interpolator_SetPoseValue(NiInterpolator* interpolator, const Point3PoseValue& value);  // NiPoint3Interpolator::SetPoseValue (modding-community name)
+void NiPoint3Interpolator_SetPoseValue(NiInterpolator* interpolator, const NiPoint3& value);  // NiPoint3Interpolator::SetPoseValue (modding-community name)
 
 // src: modding community (NiInterpController slot 59, overridden by NiFloatsExtraDataPoint3Controller) and RTTI. Gives
 // the interpolator (when it is a NiPoint3Interpolator) the three controlled floats as its pose value.
@@ -476,7 +476,7 @@ void NiFloatsExtraDataPoint3Controller_SynchronizePoseInterpolator(NiFloatsExtra
     float z = NiFloatsExtraData_GetValue(pkFloatsED, controller->m_iFloatsExtraDataIndex + 2);
     float y = NiFloatsExtraData_GetValue(pkFloatsED, controller->m_iFloatsExtraDataIndex + 1);
     float x = NiFloatsExtraData_GetValue(pkFloatsED, controller->m_iFloatsExtraDataIndex);
-    NiPoint3Interpolator_SetPoseValue(pkFloatInterp, Point3PoseValue(x, y, z));
+    NiPoint3Interpolator_SetPoseValue(pkFloatInterp, NiPoint3(x, y, z));
 }
 }   // namespace ns_NiFloatsExtraDataPoint3Controller_SynchronizePoseInterpolator
 
@@ -519,7 +519,7 @@ public:
     ~BSFixedString() throw();
     BSFixedString& operator=(BSFixedString&& arOther) throw();
     const char* QString() const throw();
-    const char* m_data;
+    const char* pData;
 };
 
 void* NiMalloc(size_t stSizeInBytes) throw();
@@ -558,7 +558,7 @@ const char* NiFloatsExtraDataController::GetCtlrID() {
 namespace ns_NiFloatsExtraDataPoint3Controller_ctor {
 struct BSFixedString
 {
-	char data[0x8];
+	char pData[0x8];
 };
 
 struct NiFloatsExtraDataPoint3Controller

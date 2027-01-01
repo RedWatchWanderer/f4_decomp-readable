@@ -41,7 +41,7 @@ namespace ns_BleedoutCameraState_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -53,11 +53,11 @@ bool BleedoutCameraState_lambda_4b841932_operator_call(void* context, Entry** aH
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -79,10 +79,10 @@ struct NiPoint4 {
   }
 };
 struct __declspec(align(16)) NiMatrix3 {
-  NiPoint4 row[3];
+  NiPoint4 m_pEntry[3];
   NiMatrix3 &operator=(const NiMatrix3 &m) {
     for (unsigned i = 0; i < 3; ++i) {
-      row[i] = m.row[i];
+      m_pEntry[i] = m.m_pEntry[i];
     }
     return *this;
   }
@@ -163,7 +163,7 @@ struct NiAVObject
     virtual ~NiAVObject();
     virtual void DeleteThis(); // slot 1
 
-    volatile long refCount; // 0x08
+    volatile long m_uiRefCount; // 0x08
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_VATS; // the player camera
@@ -190,18 +190,18 @@ public:
     virtual void End(); // slot 10
 
     uint8_t                unk008[0x178];
-    NiAVObject* target; // 0x180
+    NiAVObject* spAnimatedBone; // 0x180
     uint8_t                effect[0x10]; // 0x188
 };
 
 // Virtual slot 10: drops the target, resets the camera offset, stops the effect and resets the camera.
 void BleedoutCameraState::End()
 {
-    NiAVObject* old = target;
+    NiAVObject* old = spAnimatedBone;
     if (old)
     {
-        target = NULL;
-        if (_InterlockedDecrement(&old->refCount) == 0)
+        spAnimatedBone = NULL;
+        if (_InterlockedDecrement(&old->m_uiRefCount) == 0)
         {
             old->DeleteThis();
         }
@@ -238,21 +238,21 @@ struct NiPoint4 {
   }
 };
 struct __declspec(align(16)) NiMatrix3 {
-  NiPoint4 row[3];
+  NiPoint4 m_pEntry[3];
   bool operator==(const NiMatrix3 &other) const {
-    return row[0].equals(other.row[0]) && row[1].equals(other.row[1]) &&
-           row[2].equals(other.row[2]);
+    return m_pEntry[0].equals(other.m_pEntry[0]) && m_pEntry[1].equals(other.m_pEntry[1]) &&
+           m_pEntry[2].equals(other.m_pEntry[2]);
   }
   NiMatrix3 &operator=(const NiMatrix3 &m) {
     for (unsigned i = 0; i < 3; ++i) {
-      row[i] = m.row[i];
+      m_pEntry[i] = m.m_pEntry[i];
     }
     return *this;
   }
 };
 extern const NiMatrix3 NiMatrix3_IDENTITY;
 struct NiQuaternion {
-  float w, x, y, z;
+  float m_fW, m_fX, m_fY, m_fZ;
   void FromEulerAnglesXYZ(float pitch, float roll, float yaw);
   void ToRotation(NiMatrix3 &rotation) const;
 };
@@ -283,10 +283,10 @@ struct Actor {
 };
 struct NiUpdateData {
   NiUpdateData()
-      : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
-  float time;
-  NiCamera* camera;
-  unsigned flags, renderObjects, fadeNodeDepth;
+      : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
+  float fTime;
+  NiCamera* pCamera;
+  unsigned Flags, RenderObjects, FadeNodeDepth;
 };
 struct NiTransform {
   NiMatrix3 rotate;
@@ -328,11 +328,11 @@ struct ThirdPersonState : TESCameraState {
 };
 struct BleedoutCameraState : ThirdPersonState {
 
-  NiMatrix3 cameraRotation;
-  float distance, pitch, headingOffset, startHeading;
-  NiNode *targetNode;
-  char blendState[8];
-  bool useActor;
+  NiMatrix3 RotationMtx;
+  float fZoom, fPitch, fYaw, fRandHeading;
+  NiNode *spAnimatedBone;
+  char ActiveSound[8];
+  bool bUseCurrentHeading;
   void Update(BSTSmartPointer<TESCameraState> &);
   bool UpdateTranslation(NiPoint3 &position, const NiMatrix3 &rotation);
 };
@@ -340,26 +340,26 @@ struct BleedoutCameraState : ThirdPersonState {
 void BleedoutCameraState::Update(BSTSmartPointer<TESCameraState> &) {
   bool found = false;
   for (unsigned i = 0; !found && i < 4; ++i) {
-    if (i || cameraRotation == NiMatrix3_IDENTITY) {
+    if (i || RotationMtx == NiMatrix3_IDENTITY) {
       NiQuaternion newRotation;
-      if (!useActor) {
-        newRotation.FromEulerAnglesXYZ(pitch, 0.0f, startHeading + 90.0f * i);
+      if (!bUseCurrentHeading) {
+        newRotation.FromEulerAnglesXYZ(fPitch, 0.0f, fRandHeading + 90.0f * i);
       } else {
         NiPointer<Actor> actor;
         float actorHeading = camera->GetCameraTarget(actor)
                                  ? actor->methods->GetHeading(actor.ptr)
                                  : 0.0f;
-        newRotation.FromEulerAnglesXYZ(pitch, 0.0f, actorHeading + headingOffset);
+        newRotation.FromEulerAnglesXYZ(fPitch, 0.0f, actorHeading + fYaw);
         actor.release();
       }
-      newRotation.ToRotation(cameraRotation);
+      newRotation.ToRotation(RotationMtx);
     }
-    found = UpdateTranslation(position, cameraRotation);
+    found = UpdateTranslation(position, RotationMtx);
   }
   if (found) {
     NiPointer<NiNode> spcameraRoot;
     if (camera->TESCamera_GetCameraRoot(spcameraRoot)) {
-      spcameraRoot->local.rotate = cameraRotation;
+      spcameraRoot->local.rotate = RotationMtx;
       spcameraRoot->local.translate = position;
       NiUpdateData update;
       spcameraRoot->NiAVObject_Update(update);
@@ -396,7 +396,7 @@ struct RefCount {
 
 template <class T> class NiPointer {
 public:
-    T* ptr;
+    T* m_pObject;
 };
 
 class PlayerCamera {
@@ -413,7 +413,7 @@ namespace {
 
 inline void releaseActor(NiPointer<Actor>& p)
 {
-    Actor* actor = p.ptr;
+    Actor* actor = p.m_pObject;
     if (!actor)
         return;
     RefCount* rc = (RefCount*)((char*)actor + 0x20);
@@ -437,8 +437,8 @@ void BleedoutCameraState::UpdateRotation(NiQuaternion& arRotation, float afHeadi
     {
         PlayerCamera* cam = *(PlayerCamera**)(self + 0x18);
         NiPointer<Actor> spTarget;
-        spTarget.ptr = 0;
-        float y = cam->GetCameraTarget(spTarget) ? spTarget.ptr->vtable->getAngle(spTarget.ptr) : 0.0f;
+        spTarget.m_pObject = 0;
+        float y = cam->GetCameraTarget(spTarget) ? spTarget.m_pObject->vtable->getAngle(spTarget.m_pObject) : 0.0f;
         float a = y + *(const float*)(self + 0x178);
         arRotation.FromEulerAnglesXYZ(*(const float*)(self + 0x174), 0.0f, a);
         releaseActor(spTarget);
@@ -498,23 +498,23 @@ namespace ns_BleedoutCameraState_lambda_59ffb4d4_operator_call {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 // src: PDB 1.10.155 - BSResource::Entry ref-count control word
-struct ResourceEntryCtrl {
+struct BSTAtomicValue_unsigned_int {
     volatile unsigned int Value;  // offset 0x0c in ResourceEntry
 };
 
 // src: PDB 1.10.155 - BSResource::Entry<...>
-struct ResourceEntry {
+struct BSResource_Entry {
     char pad0[0x0c];
-    ResourceEntryCtrl Ctrl;
+    BSTAtomicValue_unsigned_int Ctrl;
 };
 
 // src: PDB 1.10.155 - BSResource::EntryDBBase<...>::ForceLoadEntry
-extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* dbBase, ResourceEntry* entry);
+extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* dbBase, BSResource_Entry* entry);
 
 // src: PDB 1.10.155 - <lambda_59ffb4d4bcb008064cf6b854ab424193>::operator()
-char BleedoutCameraState_lambda_59ffb4d4_operator_call(void* aHandle, ResourceEntry** a2)
+char BleedoutCameraState_lambda_59ffb4d4_operator_call(void* aHandle, BSResource_Entry** a2)
 {
-    ResourceEntry* entry = *a2;
+    BSResource_Entry* entry = *a2;
     unsigned __int64 instance = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     unsigned int state = entry->Ctrl.Value & 0x70000000u;
     state += 0xF0000000u;

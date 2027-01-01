@@ -71,12 +71,12 @@ class NiBinaryStream {
 public:
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5();
     virtual unsigned __int64 DoWrite(const void* p, unsigned __int64 n);
-    unsigned __int64 m_pos;
+    unsigned __int64 m_uiAbsoluteCurrentPos;
 };
 class NiStream {
 public:
     char pad[0x3a0];
-    NiBinaryStream* m_pkFile;
+    NiBinaryStream* m_pkOstr;
 };
 class NiExtraData {
 public:
@@ -87,43 +87,43 @@ public:
 class BSPackedCombinedGeomDataExtra : public NiExtraData {
 public:
     virtual void SaveBinary(NiStream& arStream);
-    char mapA[0x30];
-    char mapB[0x30];
+    char DataMap[0x30];
+    char SrcDataMap[0x30];
     char arr[0x10];
-    unsigned int arrSize;
+    unsigned int ShapeDataA_iSize;
     unsigned int padA;
     unsigned __int64 uiVertexDesc;
-    unsigned int f98, f9c, fa0, fa4;
+    unsigned int uiTotalVerts, uiTotalPrims, fa0, fa4;
 };
 extern "C" void BSTScatterTableBase_ForEachImpl_lambda_989cd099(void* map, void* closure);
 
 __forceinline static void StreamWrite(NiStream& s, const void* p, unsigned __int64 n)
 {
-    NiBinaryStream* f = s.m_pkFile;
-    f->m_pos += f->DoWrite(p, n);
+    NiBinaryStream* f = s.m_pkOstr;
+    f->m_uiAbsoluteCurrentPos += f->DoWrite(p, n);
 }
 
 struct SaveClosure {
-    BSPackedCombinedGeomDataExtra* self;
-    NiStream** ps;
+    BSPackedCombinedGeomDataExtra* __this;
+    NiStream** aFunctor;
 };
 
 void BSPackedCombinedGeomDataExtra::SaveBinary(NiStream& arStream)
 {
     NiExtraData::SaveBinary(arStream);
     StreamWrite(arStream, &uiVertexDesc, 8);
-    StreamWrite(arStream, &f98, 4);
-    StreamWrite(arStream, &f9c, 4);
+    StreamWrite(arStream, &uiTotalVerts, 4);
+    StreamWrite(arStream, &uiTotalPrims, 4);
     StreamWrite(arStream, &fa0, 4);
     StreamWrite(arStream, &fa4, 4);
     union { unsigned int count; NiStream* ps; } slot;
-    slot.count = arrSize;
+    slot.count = ShapeDataA_iSize;
     StreamWrite(arStream, &slot.count, 4);
     slot.ps = &arStream;
     SaveClosure c;
-    c.self = this;
-    c.ps = &slot.ps;
-    BSTScatterTableBase_ForEachImpl_lambda_989cd099(&mapB[8], &c);
+    c.__this = this;
+    c.aFunctor = &slot.ps;
+    BSTScatterTableBase_ForEachImpl_lambda_989cd099(&SrcDataMap[8], &c);
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_SaveBinary
 
@@ -222,25 +222,25 @@ bool BSPackedCombinedGeomDataExtra::ShouldUseMergeInstancing() const
 
 // @f4 0x142845580  bsshader/BSPackedCombinedGeomDataExtra.cpp:1540
 namespace ns_BSPackedCombinedGeomDataExtra_CountShapes {
-struct ShapeSrc
+struct BSTArray
 {
     char pad00[0x10];
-    uint32_t uiCount;
+    uint32_t iSize;
 };
 
 struct ShapeData
 {
-    ShapeSrc* pShape;
-    uint32_t uiNum[3];
+    BSTArray* pGeomDataA;
+    uint32_t uiPrims[3];
     char pad14[0x14];
 };
 
-struct ShapeArray
+struct BSTArray_BSPackedCombinedGeomDataExtra_ShapeData
 {
-    ShapeData* data;
-    uint32_t capacity;
+    ShapeData* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad0c;
-    uint32_t size;
+    uint32_t iSize;
     struct iterator
     {
         ShapeData* p;
@@ -249,8 +249,8 @@ struct ShapeArray
         void operator++() { ++p; }
         const ShapeData& operator*() const { return *p; }
     };
-    iterator begin() const { return iterator(!size ? 0 : data); }
-    iterator end() const { return iterator(!size ? 0 : data + size); }
+    iterator begin() const { return iterator(!iSize ? 0 : pBuffer); }
+    iterator end() const { return iterator(!iSize ? 0 : pBuffer + iSize); }
 };
 
 class BSPackedCombinedGeomDataExtra
@@ -259,7 +259,7 @@ public:
     unsigned int CountShapes() const;
 
     char pad00[0x78];
-    ShapeArray ShapeDataA;
+    BSTArray_BSPackedCombinedGeomDataExtra_ShapeData ShapeDataA;
 };
 
 // src: PC_PDB_2019 0x142845580
@@ -270,8 +270,8 @@ unsigned int BSPackedCombinedGeomDataExtra::CountShapes() const
     {
         for (const ShapeData& d : ShapeDataA)
         {
-            if (d.uiNum[i] > 0)
-                uiCount += d.pShape->uiCount;
+            if (d.uiPrims[i] > 0)
+                uiCount += d.pGeomDataA->iSize;
         }
     }
     return uiCount;
@@ -405,9 +405,9 @@ BSPackedSharedGeometryBuilder* BSPackedSharedGeometryBuilder_ctor_BSPackedCombin
 namespace ns_BSPackedSharedGeometryBuilder_dtor {
 typedef unsigned __int64 FilePosition;
 struct BSSystemFile {
-  unsigned state;
-  void setStatus(unsigned code) { state = (state & 0x80000000u) | code; }
-  void *file;
+  unsigned uiFlags;
+  void setStatus(unsigned code) { uiFlags = (uiFlags & 0x80000000u) | code; }
+  void *hFile;
 };
 extern int BSSystemFile_DoWrite(BSSystemFile *, const void *, FilePosition, FilePosition &);
 extern void BSSystemFile_dtor(BSSystemFile *);
@@ -420,54 +420,54 @@ struct PackedGeometry {
   unsigned vertexFormat;
   unsigned char data[1];
 };
-struct GeometryPage {
-  PackedGeometry *entries[1024];
-  GeometryPage *next;
+struct BSTObjectArena_Page {
+  PackedGeometry *cBuffer[1024];
+  BSTObjectArena_Page *pNext;
 };
 struct GeometryCursor {
   PackedGeometry **entry;
-  GeometryPage *page;
-  GeometryCursor(PackedGeometry **p, GeometryPage *owner) : entry(p), page(owner) {}
+  BSTObjectArena_Page *page;
+  GeometryCursor(PackedGeometry **p, BSTObjectArena_Page *owner) : entry(p), page(owner) {}
   void advance() {
     ++entry;
-    if (entry >= page->entries + 1024) {
-      page = page->next;
-      if (page) entry = page->entries;
+    if (entry >= page->cBuffer + 1024) {
+      page = page->pNext;
+      if (page) entry = page->cBuffer;
     }
   }
 };
 struct BSPackedSharedGeometryBuilder {
   const void **methods;
-  GeometryPage *firstPage;
-  void *pageAllocator;
-  GeometryPage *lastPage;
-  void *pageStorage;
-  PackedGeometry **last;
-  PackedGeometry **first;
-  unsigned count;
+  BSTObjectArena_Page *OutputDataA_pHead;
+  void *OutputDataA_ppTail;
+  BSTObjectArena_Page *OutputDataA_pCurr;
+  void *OutputDataA_pAvail;
+  PackedGeometry **OutputDataA_pCurrAddPos;
+  PackedGeometry **OutputDataA_pCurrHeadPos;
+  unsigned OutputDataA_Size;
   char builderState[0x4d];
-  bool skipWrite;
-  BSSystemFile output;
+  bool bReadOnly;
+  BSSystemFile OutFile;
   PackedGeometry **endEntry() const {
-    PackedGeometry **cursor = last;
-    if (lastPage && cursor >= lastPage->entries + 1024 && lastPage->next)
-      cursor = lastPage->next->entries;
+    PackedGeometry **cursor = OutputDataA_pCurrAddPos;
+    if (OutputDataA_pCurr && cursor >= OutputDataA_pCurr->cBuffer + 1024 && OutputDataA_pCurr->pNext)
+      cursor = OutputDataA_pCurr->pNext->cBuffer;
     return cursor;
   }
   GeometryCursor begin() const {
-    return first == last ? GeometryCursor(endEntry(), 0) : GeometryCursor(firstPage ? first : 0, firstPage);
+    return OutputDataA_pCurrHeadPos == OutputDataA_pCurrAddPos ? GeometryCursor(endEntry(), 0) : GeometryCursor(OutputDataA_pHead ? OutputDataA_pCurrHeadPos : 0, OutputDataA_pHead);
   }
   void write(const void *data, FilePosition size, FilePosition &written) {
-    int result = BSSystemFile_DoWrite(&output, data, size, written);
-    output.setStatus(result);
+    int result = BSSystemFile_DoWrite(&OutFile, data, size, written);
+    OutFile.setStatus(result);
   }
 };
 extern void BSStaticTriShapeDB_Builder_dtor(BSPackedSharedGeometryBuilder *);
 void BSPackedSharedGeometryBuilder_dtor(BSPackedSharedGeometryBuilder *builder) {
   builder->methods = BSPackedSharedGeometryBuilder_vftable;
-  if (!builder->skipWrite) {
+  if (!builder->bReadOnly) {
     struct FileHeader { unsigned signature, count; };
-    FileHeader hdr = {0x67737062, builder->count};
+    FileHeader hdr = {0x67737062, builder->OutputDataA_Size};
     FilePosition written = 0;
     builder->write(&hdr, sizeof(hdr), written);
     for (GeometryCursor it = builder->begin(), end(builder->endEntry(), 0);
@@ -480,7 +480,7 @@ void BSPackedSharedGeometryBuilder_dtor(BSPackedSharedGeometryBuilder *builder) 
       builder->write(geometry->data, geometry->dataSize, written);
     }
   }
-  BSSystemFile_dtor(&builder->output);
+  BSSystemFile_dtor(&builder->OutFile);
   BSStaticTriShapeDB_Builder_dtor(builder);
 }
 }   // namespace ns_BSPackedSharedGeometryBuilder_dtor
@@ -668,12 +668,12 @@ extern "C" void BSPackedCombinedGeomDataExtra_dtor(void* self);
 struct BSPackedCombinedSharedGeomDataExtra {
     void* vtable;
     uint8_t unk08[0xa8];
-    void* ptr0b0;
+    void* pGeomDataIDA;
 };
 
 extern "C" void BSPackedCombinedSharedGeomDataExtra_dtor(BSPackedCombinedSharedGeomDataExtra* self)
 {
-    void* p = self->ptr0b0;
+    void* p = self->pGeomDataIDA;
     self->vtable = &BSPackedCombinedSharedGeomDataExtra_vftable;
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -763,7 +763,7 @@ uint32_t BSPackedCombinedGeomDataExtra_lambda_ac2aa2e0_operator_call(Object** ho
 // @f4 0x142846660  bsshader/BSPackedCombinedGeomDataExtra.cpp:92
 struct Data {
     char pad00[0x30];
-    int32_t state;   // 30
+    int32_t uiUniqueCode;   // 30
     char pad34[0x84];
     float weight;    // B8
 };
@@ -833,7 +833,7 @@ void BSShaderProperty_SetMaterial(BSShaderProperty* object, Data* data, bool fla
 void UpdatePropertyMaterialForColor(BSShaderProperty* object)
 {
     if (object->QShader() == 8) {
-        if (object->pMaterial->state == 0) {
+        if (object->pMaterial->uiUniqueCode == 0) {
             BSShaderProperty_SetMaterial(object, object->pMaterial, true);
         }
         object->pMaterial->weight = 1.0f;
@@ -842,41 +842,41 @@ void UpdatePropertyMaterialForColor(BSShaderProperty* object)
 
 // @f4 0x142846710  bsshader/BSPackedCombinedGeomDataExtra.cpp:189
 namespace ns_BSPackedCombinedGeomDataExtra_lambda_5b59a855_operator_call {
-struct MeshStreams {
-  const unsigned char *vertices;
-  const unsigned short *indices;
+struct BSStaticTriShapeDB_CpuBuffer {
+  const unsigned char *pVertexData;
+  const unsigned short *pIndexData;
 };
-struct MeshKey {
-  const MeshStreams *source;
-  unsigned short offset;
+struct MeshOffsetsEntry {
+  const BSStaticTriShapeDB_CpuBuffer *pKey;
+  unsigned short usValue;
 };
-struct MeshIndexNode {
-  MeshKey keys[4];
-  MeshIndexNode *children[5];
-  int used;
+struct BSTBTreePolicy_Node {
+  MeshOffsetsEntry Entries[4];
+  BSTBTreePolicy_Node *pNodes[5];
+  int uiUsedEntries;
 };
-struct MeshInsertResult {
-  MeshKey key;
-  MeshIndexNode *right;
+struct BSTBTreePolicy_EntryAccum {
+  MeshOffsetsEntry Entry;
+  BSTBTreePolicy_Node *pNode;
 };
-struct MeshInsertCount {
-  unsigned short *base;
-  int count;
+struct BSTBTreePolicy_PreviousValueInvokedDetect {
+  unsigned short *rHandler;
+  int uiUniqueKey;
 };
 struct MeshIndex;
-extern MeshIndexNode *BSTObjectArenaScrapAlloc_Allocate(MeshIndex *, unsigned);
-extern bool BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_PreviousValueInvokedDetect(MeshIndex *, MeshIndexNode *, int &,
-                          MeshInsertResult &, const MeshStreams *const &,
-                          const unsigned short *, MeshInsertCount &, bool);
+extern BSTBTreePolicy_Node *BSTObjectArenaScrapAlloc_Allocate(MeshIndex *, unsigned);
+extern bool BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_PreviousValueInvokedDetect(MeshIndex *, BSTBTreePolicy_Node *, int &,
+                          BSTBTreePolicy_EntryAccum &, const BSStaticTriShapeDB_CpuBuffer *const &,
+                          const unsigned short *, BSTBTreePolicy_PreviousValueInvokedDetect &, bool);
 struct MeshIndex {
   void *allocator;
   int size, capacity;
-  MeshIndexNode *root;
-  MeshIndexNode *freeList;
-  MeshIndexNode *allocate() {
-    MeshIndexNode *node = freeList;
+  BSTBTreePolicy_Node *root;
+  BSTBTreePolicy_Node *freeList;
+  BSTBTreePolicy_Node *allocate() {
+    BSTBTreePolicy_Node *node = freeList;
     if (node)
-      freeList = node->children[0];
+      freeList = node->pNodes[0];
     else {
       node = BSTObjectArenaScrapAlloc_Allocate(this, 128);
       capacity += 4;
@@ -884,13 +884,13 @@ struct MeshIndex {
     return node;
   }
 };
-struct MeshInstances {
+struct BSTArray {
   char metadata[0x10];
-  unsigned count;
+  unsigned iSize;
 };
-struct MeshPart {
-  MeshInstances *instances;
-  unsigned triangleCount[3], startIndex[3], vertexCount;
+struct BSPackedCombinedGeomDataExtra_ShapeData {
+  BSTArray *pGeomDataA;
+  unsigned uiPrims[3], uiOffsets[3], uiVerts;
 };
 struct MeshOutput {
   const unsigned *level;
@@ -903,51 +903,51 @@ struct MeshOutput {
   unsigned *indexCount;
   unsigned short **indexOutput;
 };
-unsigned BSPackedCombinedGeomDataExtra_lambda_5b59a855_operator_call(const MeshOutput &out, const MeshStreams *apRendererData,
-                       const MeshPart &part) {
-  if (part.triangleCount[*out.level] > 0) {
+unsigned BSPackedCombinedGeomDataExtra_lambda_5b59a855_operator_call(const MeshOutput &out, const BSStaticTriShapeDB_CpuBuffer *apRendererData,
+                       const BSPackedCombinedGeomDataExtra_ShapeData &part) {
+  if (part.uiPrims[*out.level] > 0) {
     unsigned short base = 0;
-    const unsigned char *vertices = apRendererData->vertices;
-    const unsigned short *indices = apRendererData->indices;
+    const unsigned char *vertices = apRendererData->pVertexData;
+    const unsigned short *indices = apRendererData->pIndexData;
     bool added;
     {
-      const MeshStreams *key = apRendererData;
+      const BSStaticTriShapeDB_CpuBuffer *key = apRendererData;
       const unsigned short *value = out.vertexBase;
       MeshIndex &index = *out.index;
       if (!index.root) {
-        MeshIndexNode *node = index.allocate();
-        node->used = 0;
+        BSTBTreePolicy_Node *node = index.allocate();
+        node->uiUsedEntries = 0;
         index.root = node;
-        node->children[0] = 0;
+        node->pNodes[0] = 0;
       }
-      MeshIndexNode *old = index.root;
+      BSTBTreePolicy_Node *old = index.root;
       int split;
-      MeshInsertResult result;
-      MeshInsertCount count;
-      result.key.source = 0;
-      result.key.offset = 0;
-      result.right = 0;
+      BSTBTreePolicy_EntryAccum result;
+      BSTBTreePolicy_PreviousValueInvokedDetect count;
+      result.Entry.pKey = 0;
+      result.Entry.usValue = 0;
+      result.pNode = 0;
       split = 0;
-      count.base = &base;
-      count.count = 1;
+      count.rHandler = &base;
+      count.uiUniqueKey = 1;
       added =
           BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_PreviousValueInvokedDetect(&index, old, split, result, key, value, count, true);
       if (split) {
-        MeshIndexNode *node = index.allocate();
-        node->used = 1;
-        node->children[0] = old;
-        node->keys[0].source = result.key.source;
-        node->keys[0].offset = result.key.offset;
-        node->children[1] = result.right;
+        BSTBTreePolicy_Node *node = index.allocate();
+        node->uiUsedEntries = 1;
+        node->pNodes[0] = old;
+        node->Entries[0].pKey = result.Entry.pKey;
+        node->Entries[0].usValue = result.Entry.usValue;
+        node->pNodes[1] = result.pNode;
         index.root = node;
       }
-      index.size += count.count;
+      index.size += count.uiUniqueKey;
     }
     bool reused = !added;
     if (!reused)
       base = *out.vertexBase;
-    for (unsigned remaining = part.instances->count; remaining; --remaining) {
-      unsigned n = part.vertexCount;
+    for (unsigned remaining = part.pGeomDataA->iSize; remaining; --remaining) {
+      unsigned n = part.uiVerts;
       if (!reused) {
         unsigned srcBytes = n * *out.sourceStride,
                  dstBytes = n * *out.destStride;
@@ -964,9 +964,9 @@ unsigned BSPackedCombinedGeomDataExtra_lambda_5b59a855_operator_call(const MeshO
         *out.vertexOutput += dstBytes;
         *out.vertexBase += static_cast<unsigned short>(n);
       }
-      unsigned count = part.triangleCount[*out.level] * 3;
+      unsigned count = part.uiPrims[*out.level] * 3;
       *out.indexCount += count;
-      unsigned first = part.startIndex[*out.level];
+      unsigned first = part.uiOffsets[*out.level];
       for (unsigned i = 0; i < count; ++i)
         (*out.indexOutput)[i] =
             static_cast<unsigned short>(indices[first + i] + base);
@@ -981,19 +981,19 @@ unsigned BSPackedCombinedGeomDataExtra_lambda_5b59a855_operator_call(const MeshO
 // @f4 0x142846a60  bsshader/BSPackedCombinedGeomDataExtra.cpp:323
 namespace ns_BSPackedCombinedGeomDataExtra_lambda_53e3c4f4_operator_call {
 struct NiMatrix3 {
-  float entry[3][4];
+  float m_pEntry[3][4];
   NiPoint3 Rotate(const NiPoint3 &v) const {
     NiPoint3 r;
-    r.x = v.x * entry[0][0] + v.y * entry[1][0] + v.z * entry[2][0];
-    r.y = v.x * entry[0][1] + v.y * entry[1][1] + v.z * entry[2][1];
-    r.z = v.x * entry[0][2] + v.y * entry[1][2] + v.z * entry[2][2];
+    r.x = v.x * m_pEntry[0][0] + v.y * m_pEntry[1][0] + v.z * m_pEntry[2][0];
+    r.y = v.x * m_pEntry[0][1] + v.y * m_pEntry[1][1] + v.z * m_pEntry[2][1];
+    r.z = v.x * m_pEntry[0][2] + v.y * m_pEntry[1][2] + v.z * m_pEntry[2][2];
     return r;
   }
 };
 struct NiTransform {
-  NiMatrix3 rotate;
-  NiPoint3 translate;
-  float scale;
+  NiMatrix3 m_Rotate;
+  NiPoint3 m_Translate;
+  float m_fScale;
 };
 struct NiBound {
   NiPoint3 center;
@@ -1017,17 +1017,17 @@ struct ElementArray : BSTArrayHeapAllocator, BSTArrayBase {
     return size == 0 ? 0 : (CombinedElement *)data + size;
   }
 };
-struct Entry {
-  ElementArray *elements;
+struct BSPackedCombinedGeomDataExtra_ShapeData {
+  ElementArray *pGeomDataA;
   unsigned counts[6];
-  unsigned vertexCount;
+  unsigned uiVerts;
   unsigned pad;
 };
-struct Combined {
+struct BSPackedCombinedGeomDataExtra {
   char pad0[0x78];
-  Entry *entries;
+  BSPackedCombinedGeomDataExtra_ShapeData *ShapeDataA_pBuffer;
   char pad1[0x98 - 0x80];
-  unsigned vertexTotal;
+  unsigned uiTotalVerts;
 };
 struct Container {
   char pad[0x180];
@@ -1048,54 +1048,54 @@ struct Vec4 {
 };
 
 struct lambda_53e3c4f4cda987fbc02499e096156eee {
-  Combined *self;
-  unsigned &base;
-  FlagArray &done;
-  bool &haveBound;
+  BSPackedCombinedGeomDataExtra *__this;
+  unsigned &l;
+  FlagArray &added;
+  bool &bfirstBoundMerged;
   NiBound &bound;
-  Container *&container;
-  NiPoint3 *&positions;
-  unsigned &offset;
-  NiPoint3 *&normals;
-  bool &scaleAttr;
-  Vec4 *&attr;
+  Container *&apFadeNode;
+  NiPoint3 *&ppos;
+  unsigned &uivertOffset;
+  NiPoint3 *&pnbt;
+  bool &doColorRemap;
+  Vec4 *&pcolors;
   unsigned operator()(void *__formal, unsigned aIndex) const;
 };
 // src: PC_PDB_2019 0x142846a60
 unsigned lambda_53e3c4f4cda987fbc02499e096156eee::operator()(
     void *__formal, unsigned aIndex) const {
-  Entry &entry = self->entries[aIndex];
-  if (entry.counts[base] > 0 && !done.data[aIndex]) {
-    unsigned count = entry.vertexCount;
-    for (CombinedElement &element : *entry.elements) {
+  BSPackedCombinedGeomDataExtra_ShapeData &entry = __this->ShapeDataA_pBuffer[aIndex];
+  if (entry.counts[l] > 0 && !added.data[aIndex]) {
+    unsigned count = entry.uiVerts;
+    for (CombinedElement &element : *entry.pGeomDataA) {
       CombinedElement *e = &element;
-      if (haveBound) {
+      if (bfirstBoundMerged) {
         NiBound_Merge(&bound, &e->bound);
       } else {
         bound = e->bound;
-        haveBound = true;
+        bfirstBoundMerged = true;
       }
-      if (container)
-        BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_Add(container->bounds, e->bound);
+      if (apFadeNode)
+        BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_Add(apFadeNode->bounds, e->bound);
       float scale = e->scale;
       for (unsigned i = 0; i < count; ++i) {
         NiPoint3 p;
-        NiPoint3_TransformPoint(&positions[offset + i], e->transform, p);
-        positions[offset + i] = p;
-        normals[offset + i] = e->transform.rotate.Rotate(normals[offset + i]);
-        normals[self->vertexTotal + offset + i] =
-            e->transform.rotate.Rotate(normals[self->vertexTotal + offset + i]);
-        normals[offset + 2 * self->vertexTotal + i] =
-            e->transform.rotate.Rotate(normals[offset + 2 * self->vertexTotal + i]);
-        if (scaleAttr) {
-          attr[offset + i].x *= scale;
-          attr[offset + i].y *= scale;
-          attr[offset + i].z *= scale;
+        NiPoint3_TransformPoint(&ppos[uivertOffset + i], e->transform, p);
+        ppos[uivertOffset + i] = p;
+        pnbt[uivertOffset + i] = e->transform.m_Rotate.Rotate(pnbt[uivertOffset + i]);
+        pnbt[__this->uiTotalVerts + uivertOffset + i] =
+            e->transform.m_Rotate.Rotate(pnbt[__this->uiTotalVerts + uivertOffset + i]);
+        pnbt[uivertOffset + 2 * __this->uiTotalVerts + i] =
+            e->transform.m_Rotate.Rotate(pnbt[uivertOffset + 2 * __this->uiTotalVerts + i]);
+        if (doColorRemap) {
+          pcolors[uivertOffset + i].x *= scale;
+          pcolors[uivertOffset + i].y *= scale;
+          pcolors[uivertOffset + i].z *= scale;
         }
       }
-      offset += count;
+      uivertOffset += count;
     }
-    done.data[aIndex] = 1;
+    added.data[aIndex] = 1;
   }
   return 1;
 }
@@ -1111,45 +1111,45 @@ namespace ns_BSPackedCombinedGeomDataExtra_lambda_68707ef3_operator_call {
 class BSStaticTriShapeDB {
 public:
   struct CpuBuffer {
-    const unsigned char *vertices;
-    const unsigned short *indices;
+    const unsigned char *pVertexData;
+    const unsigned short *pIndexData;
   };
 };
 
 struct MeshOffsetsEntry {
-  const void *source;
-  unsigned short offset;
+  const void *pKey;
+  unsigned short usValue;
 };
-struct MeshIndexNode {
-  MeshOffsetsEntry keys[4];
-  MeshIndexNode *children[5];
-  unsigned used;
+struct BSTBTreePolicy_Node {
+  MeshOffsetsEntry Entries[4];
+  BSTBTreePolicy_Node *pNodes[5];
+  unsigned uiUsedEntries;
 };
-struct MeshInsertResult {
-  MeshOffsetsEntry key;
-  MeshIndexNode *right;
+struct BSTBTreePolicy_EntryAccum {
+  MeshOffsetsEntry Entry;
+  BSTBTreePolicy_Node *pNode;
 };
-struct MeshInsertCount {
-  unsigned short *base;
-  unsigned count;
+struct BSTBTreePolicy_PreviousValueInvokedDetect {
+  unsigned short *rHandler;
+  unsigned uiUniqueKey;
 };
 struct MeshIndex;
 class ScrapHeap;
 // Insertion receives the mesh tree node, split accumulator and previous offset
 // by reference or address.
-extern bool BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_PreviousValueInvokedDetect(MeshIndex *, MeshIndexNode *, unsigned &,
-                          MeshInsertResult &, const void *const &,
-                          const unsigned short &, MeshInsertCount &, bool);
+extern bool BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_PreviousValueInvokedDetect(MeshIndex *, BSTBTreePolicy_Node *, unsigned &,
+                          BSTBTreePolicy_EntryAccum &, const void *const &,
+                          const unsigned short &, BSTBTreePolicy_PreviousValueInvokedDetect &, bool);
 struct MeshIndex : BSTObjectArenaScrapAlloc {
   unsigned size, capacity;
-  MeshIndexNode *root;
-  MeshIndexNode *freeList;
-  MeshIndexNode *allocate() {
-    MeshIndexNode *node = freeList;
+  BSTBTreePolicy_Node *root;
+  BSTBTreePolicy_Node *freeList;
+  BSTBTreePolicy_Node *allocate() {
+    BSTBTreePolicy_Node *node = freeList;
     if (node)
-      freeList = node->children[0];
+      freeList = node->pNodes[0];
     else {
-      node = static_cast<MeshIndexNode *>(Allocate(128));
+      node = static_cast<BSTBTreePolicy_Node *>(Allocate(128));
       capacity += 4;
     }
     return node;
@@ -1198,8 +1198,8 @@ public:
     float color;
   };
   struct ShapeData {
-    const BSTArray<GeomData, AlignedAllocator> *instances;
-    unsigned uiLODTris[3], startIndex[3], uiNumVerts;
+    const BSTArray<GeomData, AlignedAllocator> *pGeomDataA;
+    unsigned uiPrims[3], uiOffsets[3], uiVerts;
   };
 };
 class BSMergeInstancedTriShape {
@@ -1233,49 +1233,49 @@ struct lambda_68707ef3a63e0fe12189b6cce3aa0a0d {
 unsigned lambda_68707ef3a63e0fe12189b6cce3aa0a0d::operator()(
     const BSStaticTriShapeDB::CpuBuffer *apRendererData,
     const BSPackedCombinedGeomDataExtra::ShapeData &arShapeData) const {
-  if (arShapeData.uiLODTris[lodIndex] > 0) {
+  if (arShapeData.uiPrims[lodIndex] > 0) {
     unsigned short currentIndexOffset = 0;
-    const unsigned char *vertices = apRendererData->vertices;
-    const unsigned short *indices = apRendererData->indices;
+    const unsigned char *vertices = apRendererData->pVertexData;
+    const unsigned short *indices = apRendererData->pIndexData;
     bool added;
     {
       const void *key = apRendererData;
       const unsigned short &value = currentShapeIndex;
       MeshIndex &index = meshOffsets;
       if (!index.root) {
-        MeshIndexNode *node = index.allocate();
-        node->used = 0;
+        BSTBTreePolicy_Node *node = index.allocate();
+        node->uiUsedEntries = 0;
         index.root = node;
-        node->children[0] = 0;
+        node->pNodes[0] = 0;
       }
-      MeshIndexNode *old = index.root;
+      BSTBTreePolicy_Node *old = index.root;
       unsigned split;
-      MeshInsertResult result;
-      MeshInsertCount count;
-      result.key.source = 0;
-      result.key.offset = 0;
-      result.right = 0;
+      BSTBTreePolicy_EntryAccum result;
+      BSTBTreePolicy_PreviousValueInvokedDetect count;
+      result.Entry.pKey = 0;
+      result.Entry.usValue = 0;
+      result.pNode = 0;
       split = 0;
-      count.base = &currentIndexOffset;
-      count.count = 1;
+      count.rHandler = &currentIndexOffset;
+      count.uiUniqueKey = 1;
       added =
           BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_PreviousValueInvokedDetect(&index, old, split, result, key, value, count, true);
       if (split) {
-        MeshIndexNode *node = index.allocate();
-        node->used = 1;
-        node->children[0] = old;
-        node->keys[0].source = result.key.source;
-        node->keys[0].offset = result.key.offset;
-        node->children[1] = result.right;
+        BSTBTreePolicy_Node *node = index.allocate();
+        node->uiUsedEntries = 1;
+        node->pNodes[0] = old;
+        node->Entries[0].pKey = result.Entry.pKey;
+        node->Entries[0].usValue = result.Entry.usValue;
+        node->pNodes[1] = result.pNode;
         index.root = node;
       }
-      index.size += count.count;
+      index.size += count.uiUniqueKey;
     }
     bool reused = !added;
     if (!reused)
       currentIndexOffset = currentShapeIndex;
 
-    unsigned numVerts = arShapeData.uiNumVerts;
+    unsigned numVerts = arShapeData.uiVerts;
     if (!reused) {
       unsigned bytes = vertexSize * numVerts;
       memcpy_s(pvertexBuffer_current, bytes, vertices, bytes);
@@ -1283,9 +1283,9 @@ unsigned lambda_68707ef3a63e0fe12189b6cce3aa0a0d::operator()(
       currentShapeIndex += static_cast<unsigned short>(numVerts);
     }
     const BSTArray<BSPackedCombinedGeomDataExtra::GeomData, AlignedAllocator>
-        &instances = *arShapeData.instances;
+        &instances = *arShapeData.pGeomDataA;
     const unsigned alignment = bestIndexAlignment;
-    const unsigned triangles = arShapeData.uiLODTris[lodIndex];
+    const unsigned triangles = arShapeData.uiPrims[lodIndex];
     const unsigned padded = ((triangles - 1) / alignment + 1) * alignment;
     const unsigned indexCount = triangles * 3;
     const unsigned paddedCount = padded * 3;
@@ -1297,7 +1297,7 @@ unsigned lambda_68707ef3a63e0fe12189b6cce3aa0a0d::operator()(
       totalIndexBeingCopied += indexCount;
       unsigned bytes = indexCount * 2;
       memcpy_s(pindexBuffer_current, bytes,
-               indices + arShapeData.startIndex[lodIndex], bytes);
+               indices + arShapeData.uiOffsets[lodIndex], bytes);
       for (unsigned j = 0; j < indexCount; ++j)
         pindexBuffer_current[j] += currentIndexOffset;
       pindexBuffer_current += paddedCount;
@@ -1380,19 +1380,19 @@ struct NiBinaryStream {
   template <class T> void writeArray(const T *data, unsigned count) {
     write(data, static_cast<unsigned>(count * sizeof(T)));
   }
-  size_t position;
+  size_t m_uiAbsoluteCurrentPos;
   void write(const void *data, unsigned bytes) {
-    position += writeBytes(data, bytes);
+    m_uiAbsoluteCurrentPos += writeBytes(data, bytes);
   }
 };
 struct NiStream {
   char streamState[0x3a0];
-  NiBinaryStream *output;
+  NiBinaryStream *m_pkOstr;
 };
 struct GeometryWriter {
-  NiStream *stream;
+  NiStream *arStream;
   template <class T> void write(const T &v) {
-    stream->output->write(&v, sizeof(T));
+    arStream->m_pkOstr->write(&v, sizeof(T));
   }
 };
 struct MeshTransform {
@@ -1417,55 +1417,55 @@ struct MeshParts : BSTArrayHeapAllocator, BSTArrayBase {
     return empty() ? 0 : static_cast<MeshPart *>(data) + size;
   }
 };
-struct MeshLevels {
-  MeshParts *parts;
-  unsigned triangles[3], offsets[3], vertexCount;
+struct BSPackedCombinedGeomDataExtra_ShapeData {
+  MeshParts *pGeomDataA;
+  unsigned uiPrims[3], uiOffsets[3], uiVerts;
 };
-struct GeometryData {
-  unsigned __int64 desc;
-  unsigned stride() const { return unsigned((desc << 2) & 0x3c); }
+struct BSGraphics_TriShape {
+  unsigned __int64 uiVertexDesc;
+  unsigned stride() const { return unsigned((uiVertexDesc << 2) & 0x3c); }
 };
-struct MeshView {
-  void *buffer;
+struct BSGraphics_TriShapeDataAccess {
+  void *pQuery;
   char resourceState[24];
-  unsigned indexOffset;
-  char *vertices;
-  const unsigned short *indices;
+  unsigned uiVBSize;
+  char *pData;
+  const unsigned short *pIndices;
   const unsigned short *indexData() const {
-    return buffer ? reinterpret_cast<const unsigned short *>(vertices +
-                                                             indexOffset)
-                  : indices;
+    return pQuery ? reinterpret_cast<const unsigned short *>(pData +
+                                                             uiVBSize)
+                  : pIndices;
   }
 };
 struct GeometryBufferAccess {
-  MeshView *BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(GeometryData *, bool);
-  void BSGraphics_Renderer_ReleaseTriShapeDataAccess(MeshView *);
+  BSGraphics_TriShapeDataAccess *BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(BSGraphics_TriShape *, bool);
+  void BSGraphics_Renderer_ReleaseTriShapeDataAccess(BSGraphics_TriShapeDataAccess *);
 };
 extern GeometryBufferAccess BSGraphics_gRenderer;
-unsigned BSPackedCombinedGeomDataExtra_lambda_af23bc16_operator_call(GeometryWriter *writer, GeometryData *apData,
-                       const MeshLevels *levels) {
+unsigned BSPackedCombinedGeomDataExtra_lambda_af23bc16_operator_call(GeometryWriter *writer, BSGraphics_TriShape *apData,
+                       const BSPackedCombinedGeomDataExtra_ShapeData *levels) {
   unsigned total = 0;
-  writer->write(levels->vertexCount);
+  writer->write(levels->uiVerts);
   unsigned levelCount = 3;
   writer->write(levelCount);
   for (unsigned i = 0; i < 3; ++i) {
-    writer->write(levels->triangles[i]);
-    total += levels->triangles[i];
-    writer->write(levels->offsets[i]);
+    writer->write(levels->uiPrims[i]);
+    total += levels->uiPrims[i];
+    writer->write(levels->uiOffsets[i]);
   }
-  unsigned parts = levels->parts->size;
+  unsigned parts = levels->pGeomDataA->size;
   writer->write(parts);
-  for (MeshPart &part : *levels->parts) {
+  for (MeshPart &part : *levels->pGeomDataA) {
     writer->write(part.id);
-    part.transform.NiTransform_SaveBinary(writer->stream);
-    part.bound.NiBound_SaveBinary(writer->stream);
+    part.transform.NiTransform_SaveBinary(writer->arStream);
+    part.bound.NiBound_SaveBinary(writer->arStream);
   }
-  writer->write(apData->desc);
-  unsigned vertexBytes = apData->stride() * levels->vertexCount;
+  writer->write(apData->uiVertexDesc);
+  unsigned vertexBytes = apData->stride() * levels->uiVerts;
   unsigned indexBytes = total * 3 * sizeof(unsigned short);
-  MeshView *view = BSGraphics_gRenderer.BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(apData, true);
-  writer->stream->output->write(view->vertices, vertexBytes);
-  writer->stream->output->writeArray(
+  BSGraphics_TriShapeDataAccess *view = BSGraphics_gRenderer.BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(apData, true);
+  writer->arStream->m_pkOstr->write(view->pData, vertexBytes);
+  writer->arStream->m_pkOstr->writeArray(
       view->indexData(),
       static_cast<unsigned>(indexBytes / sizeof(unsigned short)));
   BSGraphics_gRenderer.BSGraphics_Renderer_ReleaseTriShapeDataAccess(view);
@@ -1475,36 +1475,36 @@ unsigned BSPackedCombinedGeomDataExtra_lambda_af23bc16_operator_call(GeometryWri
 
 // @f4 0x142847650  bsshader/BSPackedCombinedGeomDataExtra.cpp:1604
 namespace ns_BSPackedCombinedGeomDataExtra_lambda_ca936b57_operator_call {
-struct Inner {
+struct BSPackedCombinedSharedGeomDataExtra {
     uint8_t unknown000[0xb0];
-    void** unknown0b0;
+    void** pGeomDataIDA;
 };
 
 struct Object {
-    void* unknown000;
-    uint8_t* unknown008;
-    Inner* unknown010;
-    uint32_t* unknown018;
+    void* __this;
+    uint8_t* bsuccess;
+    BSPackedCombinedSharedGeomDataExtra* aExtra;
+    uint32_t* offsetIndex;
 };
 
-struct Request {
+struct BSPackedCombinedGeomDataExtra_ShapeData {
     uint8_t unknown000[8];
     uint32_t unknown008;
     uint32_t unknown00c;
     uint32_t unknown010;
     uint8_t unknown014[0xc];
-    uint32_t unknown020;
+    uint32_t uiVerts;
 };
 
 bool BSStaticTriShapeDB_Builder_AddShape_BSGraphics(void* object, void* context, uint32_t value, uint32_t count, void** element);
 
-bool BSPackedCombinedGeomDataExtra_lambda_ca936b57_operator_call(Object* object, void* apShape, const Request* arData)
+bool BSPackedCombinedGeomDataExtra_lambda_ca936b57_operator_call(Object* object, void* apShape, const BSPackedCombinedGeomDataExtra_ShapeData* arData)
 {
     uint32_t numPrims = arData->unknown010 + arData->unknown00c + arData->unknown008;
-    *object->unknown008 = BSStaticTriShapeDB_Builder_AddShape_BSGraphics(object->unknown000, apShape, arData->unknown020,
-        numPrims * 3, &object->unknown010->unknown0b0[*object->unknown018]);
-    ++*object->unknown018;
-    return *object->unknown008 != 0;
+    *object->bsuccess = BSStaticTriShapeDB_Builder_AddShape_BSGraphics(object->__this, apShape, arData->uiVerts,
+        numPrims * 3, &object->aExtra->pGeomDataIDA[*object->offsetIndex]);
+    ++*object->offsetIndex;
+    return *object->bsuccess != 0;
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_lambda_ca936b57_operator_call
 
@@ -1532,20 +1532,20 @@ struct NiBinaryStream {
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
-struct SaveContext {
+struct NiStream {
     uint64_t m_options;
     char field_08[0x398];
-    NiBinaryStream* stream;
+    NiBinaryStream* m_pkOstr;
 
     void Write(const void* source, uint64_t size) {
-        NiBinaryStream* output = stream;
+        NiBinaryStream* output = m_pkOstr;
         output->m_uiAbsoluteCurrentPos += output->Write(source, size);
     }
 };
 
 struct Owner {
-    uint64_t field_00;
-    SaveContext* context;
+    uint64_t __this;
+    NiStream* arStream;
 };
 
 struct ElementTail {
@@ -1568,54 +1568,54 @@ struct Element {
     uint64_t field_58;
 };
 
-struct ElementArray {
-    Element* data;
-    uint32_t capacity;
+struct BSTArray {
+    Element* pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_0c;
-    uint32_t size;
+    uint32_t iSize;
 
-    bool empty() { return size == 0; }
-    Element* begin() { return empty() ? 0 : data; }
-    Element* end() { return empty() ? 0 : data + size; }
+    bool empty() { return iSize == 0; }
+    Element* begin() { return empty() ? 0 : pBuffer; }
+    Element* end() { return empty() ? 0 : pBuffer + iSize; }
 };
 
-struct Record {
-    ElementArray* elements;
-    float first[3];
-    float second[3];
-    uint32_t field_20;
+struct BSPackedCombinedGeomDataExtra_ShapeData {
+    BSTArray* pGeomDataA;
+    float uiPrims[3];
+    float uiOffsets[3];
+    uint32_t uiVerts;
 };
 
-void NiTransform_SaveBinary(Element* element, SaveContext* context);
-void NiBound_SaveBinary(ElementTail* tail, SaveContext* context);
+void NiTransform_SaveBinary(Element* element, NiStream* context);
+void NiBound_SaveBinary(ElementTail* tail, NiStream* context);
 
 // src: reasoned name (the PDB's <lambda_77732676595522dbe41a97ff2e1c5df2>::operator() in BSShader/BSPackedCombinedGeomDataExtra.cpp, which saves one combined-geometry record: level count, bounds axes, elements) 0x1428476f0
-int SaveCombinedGeomRecord(Owner* owner, uint64_t* apData, Record* arData) {
-    Record* r = arData;
-    owner->context->Write(&r->field_20, 4);
+int SaveCombinedGeomRecord(Owner* owner, uint64_t* apData, BSPackedCombinedGeomDataExtra_ShapeData* arData) {
+    BSPackedCombinedGeomDataExtra_ShapeData* r = arData;
+    owner->arStream->Write(&r->uiVerts, 4);
     uint32_t uilevels = 3;
-    owner->context->Write(&uilevels, 4);
+    owner->arStream->Write(&uilevels, 4);
     for (int i = 0; i != 3; ++i) {
-        owner->context->Write(&r->first[i], 4);
-        owner->context->Write(&r->second[i], 4);
+        owner->arStream->Write(&r->uiPrims[i], 4);
+        owner->arStream->Write(&r->uiOffsets[i], 4);
     }
-    uint32_t count = r->elements->size;
-    owner->context->Write(&count, 4);
-    ElementArray* elements = r->elements;
+    uint32_t count = r->pGeomDataA->iSize;
+    owner->arStream->Write(&count, 4);
+    BSTArray* elements = r->pGeomDataA;
     Element* end = 0;
     Element* begin = end;
-    uint64_t size = elements->size;
+    uint64_t size = elements->iSize;
     if ((uint32_t)size != 0) {
-        begin = elements->data;
+        begin = elements->pBuffer;
         end = begin + size;
     }
     for (Element* element = begin; element != end; ++element) {
-        owner->context->Write(&element->value, 4);
-        NiTransform_SaveBinary(element, owner->context);
-        NiBound_SaveBinary(&element->tail, owner->context);
+        owner->arStream->Write(&element->value, 4);
+        NiTransform_SaveBinary(element, owner->arStream);
+        NiBound_SaveBinary(&element->tail, owner->arStream);
     }
     uint64_t* h = apData;
-    owner->context->Write(h, 8);
+    owner->arStream->Write(h, 8);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_lambda_77732676_operator_call
@@ -1737,14 +1737,14 @@ void* BSScrapArray_bool_ctor_BSPackedCombinedGeomDataExtra(void* apThis)
 
 // @f4 0x142847c60  bscore/BSTArray.inl:89
 namespace ns_BSTArray_bool_BSScrapArrayAllocator_ctor_BSPackedCombinedGeomDataExtra {
-struct Object;
+struct BSTArray_bool_BSScrapArrayAllocator;
 struct Localm18;
 
-struct Object
+struct BSTArray_bool_BSScrapArrayAllocator
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned int u10;
+	unsigned __int64 pScrapHeap;
+	unsigned __int64 pBuffer;
+	unsigned int uiAllocSize;
 	char pad14[0x4];
 	Member18_Object k18;
 };
@@ -1752,20 +1752,20 @@ struct Object
 struct Localm18
 {
 	void** pVtable;
-	Object* p8;
+	BSTArray_bool_BSScrapArrayAllocator* p8;
 };
 
 extern void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_ctor(void*);
 unsigned char BSTArrayBase_InitialReserve(void*, void*, unsigned int, unsigned int);
-void BSTArray_bool_BSScrapArrayAllocator_AddN(Object*, void*, unsigned int);
+void BSTArray_bool_BSScrapArrayAllocator_AddN(BSTArray_bool_BSScrapArrayAllocator*, void*, unsigned int);
 
-Object* BSTArray_bool_BSScrapArrayAllocator_ctor_BSPackedCombinedGeomDataExtra(Object* apThis, unsigned int aiReserveSize, unsigned int aiInitialSize, unsigned char aP0)
+BSTArray_bool_BSScrapArrayAllocator* BSTArray_bool_BSScrapArrayAllocator_ctor_BSPackedCombinedGeomDataExtra(BSTArray_bool_BSScrapArrayAllocator* apThis, unsigned int aiReserveSize, unsigned int aiInitialSize, unsigned char aP0)
 {
 	Localm18 kLocalm18;
-	apThis->u0 = 0;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
+	apThis->pScrapHeap = 0;
+	apThis->pBuffer = 0;
+	apThis->uiAllocSize = 0;
 	BSTArrayBase_ctor(&apThis->k18);
 	kLocalm18.p8 = apThis;
 	kLocalm18.pVtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -1863,15 +1863,15 @@ void BoundArray::ConstructItems<const NiBound&>(unsigned aiStartIndex, unsigned 
 
 // @f4 0x142847fd0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_113c176a {
-struct HashEntry {
-    uint64_t key;
-    uint32_t value;
+struct BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int {
+    uint64_t Key;
+    uint32_t Value;
     uint32_t pad0C;
-    HashEntry* next;
+    BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pNext;
 };
 
 struct HashIterator {
-    typedef HashEntry Entry;
+    typedef BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int Entry;
 
     HashIterator(Entry* entries, uint32_t capacity) : current(0), end(0)
     {
@@ -1884,13 +1884,13 @@ struct HashIterator {
         }
     }
 
-    bool OnFreeSlot() const { return current < end && !current->next; }
+    bool OnFreeSlot() const { return current < end && !current->pNext; }
 
     HashIterator& operator++()
     {
         do {
             ++current;
-        } while (current < end && !current->next);
+        } while (current < end && !current->pNext);
         return *this;
     }
 
@@ -1900,30 +1900,30 @@ struct HashIterator {
     Entry* end;
 };
 
-struct HashTable {
-    typedef HashEntry Entry;
+struct BSTScatterTableBase {
+    typedef BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int Entry;
     typedef HashIterator Iterator;
 
-    Iterator begin() const { return Iterator(entries, capacity); }
+    Iterator begin() const { return Iterator(pTable, uiSize); }
     Entry* end() const
     {
-        if (entries) {
-            return entries + capacity;
+        if (pTable) {
+            return pTable + uiSize;
         }
         return 0;
     }
 
     uint32_t unk00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeIndex;
-    Entry* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    Entry* pTerminator;
     uint64_t unk18;
-    Entry* entries;
+    Entry* pTable;
 };
 
 struct Record {
-    uint64_t unk00;
+    uint64_t pGeomDataA;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -1950,46 +1950,46 @@ struct BSPackedCombinedGeomDataExtra {
 };
 
 struct VisitContext {
-    BSPackedCombinedGeomDataExtra* owner;
-    void* target;
+    BSPackedCombinedGeomDataExtra* __this;
+    void* aFunctor;
 };
 
 int BSPackedCombinedGeomDataExtra_lambda_77732676_operator_call(void* target, uint64_t key, Record* record);
 
 // Hands every occupied entry's record to the target until it stops returning 1.
-void BSTScatterTableBase_ForEachImpl_lambda_113c176a(HashTable* table, VisitContext* aFunctor)
+void BSTScatterTableBase_ForEachImpl_lambda_113c176a(BSTScatterTableBase* table, VisitContext* aFunctor)
 {
-    HashTable::Iterator it = table->begin();
-    HashEntry* last = table->end();
+    BSTScatterTableBase::Iterator it = table->begin();
+    BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* last = table->end();
     int result = 1;
     for (; it != last && result == 1; ++it) {
-        uint64_t key = it.current->key;
-        Record* records = aFunctor->owner->ShapeDataA_pBuffer;
-        result = BSPackedCombinedGeomDataExtra_lambda_77732676_operator_call(aFunctor->target, key, &records[it.current->value]);
+        uint64_t key = it.current->Key;
+        Record* records = aFunctor->__this->ShapeDataA_pBuffer;
+        result = BSPackedCombinedGeomDataExtra_lambda_77732676_operator_call(aFunctor->aFunctor, key, &records[it.current->Value]);
     }
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_113c176a
 
 // @f4 0x142848080  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_4b97420e {
-struct Entry {
-    uint64_t key;
-    uint32_t val;
+struct BSTScatterTableEntry {
+    uint64_t Key;
+    uint32_t Value;
     uint32_t padVal;
-    Entry* next;
+    BSTScatterTableEntry* pNext;
 };
 
 struct Iter {
-    Entry* cur;
-    Entry* end;
+    BSTScatterTableEntry* cur;
+    BSTScatterTableEntry* end;
 
-    Iter(Entry* entries, uint32_t cap) : cur(0), end(0) {
+    Iter(BSTScatterTableEntry* entries, uint32_t cap) : cur(0), end(0) {
         if (entries) {
             cur = entries;
             end = entries + cap;
             bool go = true;
             while (go) {
-                if (cur >= end || cur->next) {
+                if (cur >= end || cur->pNext) {
                     go = false;
                 } else {
                     ++cur;
@@ -2001,22 +2001,22 @@ struct Iter {
     void Advance() {
         do {
             ++cur;
-        } while (cur < end && !cur->next);
+        } while (cur < end && !cur->pNext);
     }
 };
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t pad0;
-    uint32_t cap;
+    uint32_t uiSize;
     uint8_t pad1[0x18];
-    Entry* entries;
+    BSTScatterTableEntry* pTable;
 
     Iter Begin() const {
-        return Iter(entries, cap);
+        return Iter(pTable, uiSize);
     }
 
-    Entry* End() const {
-        return entries ? entries + cap : 0;
+    BSTScatterTableEntry* End() const {
+        return pTable ? pTable + uiSize : 0;
     }
 };
 
@@ -2024,28 +2024,28 @@ struct Elem40 {
     uint8_t raw[0x28];
 };
 
-struct Holder {
+struct BSPackedCombinedGeomDataExtra {
     uint8_t pad00[0x78];
-    Elem40* arr;
+    Elem40* ShapeDataA_pBuffer;
 };
 
 struct Visitor {
-    Holder* holder;
-    void* ctx;
+    BSPackedCombinedGeomDataExtra* __this;
+    void* aFunctor;
 };
 
 extern "C" uint32_t __fastcall BSPackedCombinedGeomDataExtra_lambda_68707ef3_operator_call(void* ctx, uint64_t key, Elem40* elem);
 
 // Iterates occupied hash-table entries and invokes the entry visitor.
 // src: reasoned name
-void Traverse(Table* table, Visitor* aFunctor) {
+void Traverse(BSTScatterTableBase* table, Visitor* aFunctor) {
     Iter it = table->Begin();
-    Entry* end = table->End();
+    BSTScatterTableEntry* end = table->End();
     uint32_t cont = 1;
     while (it.cur != end && cont == 1) {
-        Elem40* arr = aFunctor->holder->arr;
-        uint64_t k = it.cur->key;
-        cont = BSPackedCombinedGeomDataExtra_lambda_68707ef3_operator_call(aFunctor->ctx, k, arr + it.cur->val);
+        Elem40* arr = aFunctor->__this->ShapeDataA_pBuffer;
+        uint64_t k = it.cur->Key;
+        cont = BSPackedCombinedGeomDataExtra_lambda_68707ef3_operator_call(aFunctor->aFunctor, k, arr + it.cur->Value);
         it.Advance();
     }
 }
@@ -2133,44 +2133,44 @@ namespace ns_BSTScatterTableBase_ForEachImpl_lambda_989cd099 {
 
 extern "C" int BSPackedCombinedGeomDataExtra_lambda_af23bc16_operator_call(void* a, void* b, uint64_t c);
 
-struct Entry {
-    uint64_t object;
-    uint32_t index;
+struct BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int {
+    uint64_t Key;
+    uint32_t Value;
     uint32_t unk0c;
-    uint64_t handle;
+    uint64_t pNext;
 };
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t unk00;
-    uint32_t count;
+    uint32_t uiSize;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pTerminator;
     uint64_t unk18;
-    Entry* entries;
+    BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pTable;
 };
 
 struct Context {
-    void* provider;
-    void* sink;
+    void* __this;
+    void* aFunctor;
 };
 
-void BSTScatterTableBase_ForEachImpl_lambda_989cd099(Table* table, Context* aFunctor)
+void BSTScatterTableBase_ForEachImpl_lambda_989cd099(BSTScatterTableBase* table, Context* aFunctor)
 {
-    Entry* begin = table->entries;
-    Entry* it = nullptr;
-    Entry* scanEnd = nullptr;
+    BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* begin = table->pTable;
+    BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* it = nullptr;
+    BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* scanEnd = nullptr;
     if (begin)
     {
         it = begin;
-        scanEnd = begin + table->count;
-        while (it < scanEnd && (it->handle == 0 ? (++it, true) : false))
+        scanEnd = begin + table->uiSize;
+        while (it < scanEnd && (it->pNext == 0 ? (++it, true) : false))
         {
         }
     }
 
-    Entry* loopEnd = nullptr;
+    BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* loopEnd = nullptr;
     if (begin)
-        loopEnd = begin + table->count;
+        loopEnd = begin + table->uiSize;
 
     int keepGoing = 1;
     if (it == loopEnd)
@@ -2180,15 +2180,15 @@ process:
     if (keepGoing != 1)
         goto finished;
     {
-        uint64_t object = it->object;
-        uint64_t base = *(uint64_t*)((char*)aFunctor->provider + 0x78);
-        keepGoing = BSPackedCombinedGeomDataExtra_lambda_af23bc16_operator_call(aFunctor->sink, (void*)object, base + (uint64_t)it->index * 40);
+        uint64_t object = it->Key;
+        uint64_t base = *(uint64_t*)((char*)aFunctor->__this + 0x78);
+        keepGoing = BSPackedCombinedGeomDataExtra_lambda_af23bc16_operator_call(aFunctor->aFunctor, (void*)object, base + (uint64_t)it->Value * 40);
     }
 
     do
     {
         ++it;
-    } while (it < scanEnd && it->handle == 0);
+    } while (it < scanEnd && it->pNext == 0);
 
     if (it != loopEnd)
         goto process;
@@ -2481,24 +2481,24 @@ template void BSTScatterTableBase<SrcShapeTraits>::ForEachImpl(const lambda_992e
 
 // @f4 0x1428483a0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_d13fd16f {
-struct Entry {
-    uint64_t key;
-    uint32_t val;
+struct BSTScatterTableEntry {
+    uint64_t Key;
+    uint32_t Value;
     uint32_t padVal;
-    Entry* next;
+    BSTScatterTableEntry* pNext;
 };
 
 struct Iter {
-    Entry* cur;
-    Entry* end;
+    BSTScatterTableEntry* cur;
+    BSTScatterTableEntry* end;
 
-    Iter(Entry* entries, uint32_t cap) : cur(0), end(0) {
+    Iter(BSTScatterTableEntry* entries, uint32_t cap) : cur(0), end(0) {
         if (entries) {
             cur = entries;
             end = entries + cap;
             bool go = true;
             while (go) {
-                if (cur >= end || cur->next) {
+                if (cur >= end || cur->pNext) {
                     go = false;
                 } else {
                     ++cur;
@@ -2510,22 +2510,22 @@ struct Iter {
     void Advance() {
         do {
             ++cur;
-        } while (cur < end && !cur->next);
+        } while (cur < end && !cur->pNext);
     }
 };
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t pad0;
-    uint32_t cap;
+    uint32_t uiSize;
     uint8_t pad1[0x18];
-    Entry* entries;
+    BSTScatterTableEntry* pTable;
 
     Iter Begin() const {
-        return Iter(entries, cap);
+        return Iter(pTable, uiSize);
     }
 
-    Entry* End() const {
-        return entries ? entries + cap : 0;
+    BSTScatterTableEntry* End() const {
+        return pTable ? pTable + uiSize : 0;
     }
 };
 
@@ -2533,28 +2533,28 @@ struct Elem40 {
     uint8_t raw[0x28];
 };
 
-struct Holder {
+struct BSPackedCombinedGeomDataExtra {
     uint8_t pad00[0x78];
-    Elem40* arr;
+    Elem40* ShapeDataA_pBuffer;
 };
 
 struct Visitor {
-    Holder* holder;
-    void* ctx;
+    BSPackedCombinedGeomDataExtra* __this;
+    void* aFunctor;
 };
 
 extern "C" uint32_t __fastcall BSPackedCombinedGeomDataExtra_lambda_5b59a855_operator_call(void* ctx, uint64_t key, Elem40* elem);
 
 // Iterates occupied hash-table entries and invokes the entry visitor.
 // src: reasoned name
-void Traverse(Table* table, Visitor* aFunctor) {
+void Traverse(BSTScatterTableBase* table, Visitor* aFunctor) {
     Iter it = table->Begin();
-    Entry* end = table->End();
+    BSTScatterTableEntry* end = table->End();
     uint32_t cont = 1;
     while (it.cur != end && cont == 1) {
-        Elem40* arr = aFunctor->holder->arr;
-        uint64_t k = it.cur->key;
-        cont = BSPackedCombinedGeomDataExtra_lambda_5b59a855_operator_call(aFunctor->ctx, k, arr + it.cur->val);
+        Elem40* arr = aFunctor->__this->ShapeDataA_pBuffer;
+        uint64_t k = it.cur->Key;
+        cont = BSPackedCombinedGeomDataExtra_lambda_5b59a855_operator_call(aFunctor->aFunctor, k, arr + it.cur->Value);
         it.Advance();
     }
 }
@@ -2563,8 +2563,8 @@ void Traverse(Table* table, Visitor* aFunctor) {
 // @f4 0x142848450  bsshader/BSPackedCombinedGeomDataExtra.h:116
 namespace ns_BSPackedCombinedGeomDataExtra_ForEachShape_lambda_5b59a855 {
 struct Pair {
-    void* object;
-    void* argument;
+    void* __this;
+    void* aFunctor;
 };
 struct BSPackedCombinedGeomDataExtra {
     char pad00[0x20];
@@ -2576,8 +2576,8 @@ void* BSTScatterTableBase_ForEachImpl_lambda_d13fd16f(void* member, Pair* pair);
 void* BSPackedCombinedGeomDataExtra_ForEachShape_lambda_5b59a855(BSPackedCombinedGeomDataExtra* object, void* aFunctor)
 {
     Pair pair;
-    pair.object = object;
-    pair.argument = aFunctor;
+    pair.__this = object;
+    pair.aFunctor = aFunctor;
     return BSTScatterTableBase_ForEachImpl_lambda_d13fd16f(object->member, &pair);
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_ForEachShape_lambda_5b59a855
@@ -2585,8 +2585,8 @@ void* BSPackedCombinedGeomDataExtra_ForEachShape_lambda_5b59a855(BSPackedCombine
 // @f4 0x142848480  bsshader/BSPackedCombinedGeomDataExtra.h:116
 namespace ns_BSPackedCombinedGeomDataExtra_ForEachShape_lambda_68707ef3 {
 struct Pair {
-    void* object;
-    void* argument;
+    void* __this;
+    void* aFunctor;
 };
 struct BSPackedCombinedGeomDataExtra {
     char pad00[0x20];
@@ -2598,8 +2598,8 @@ void* BSTScatterTableBase_ForEachImpl_lambda_4b97420e(void* member, Pair* pair);
 void* BSPackedCombinedGeomDataExtra_ForEachShape_lambda_68707ef3(BSPackedCombinedGeomDataExtra* object, void* aFunctor)
 {
     Pair pair;
-    pair.object = object;
-    pair.argument = aFunctor;
+    pair.__this = object;
+    pair.aFunctor = aFunctor;
     return BSTScatterTableBase_ForEachImpl_lambda_4b97420e(object->member, &pair);
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_ForEachShape_lambda_68707ef3
@@ -2607,8 +2607,8 @@ void* BSPackedCombinedGeomDataExtra_ForEachShape_lambda_68707ef3(BSPackedCombine
 // @f4 0x1428484b0  bsshader/BSPackedCombinedGeomDataExtra.h:121
 namespace ns_BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_77732676 {
 struct Pair {
-    void* object;
-    void* argument;
+    void* __this;
+    void* aFunctor;
 };
 struct BSPackedCombinedGeomDataExtra {
     char pad00[0x50];
@@ -2620,8 +2620,8 @@ void* BSTScatterTableBase_ForEachImpl_lambda_113c176a(void* member, Pair* pair);
 void* BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_77732676(BSPackedCombinedGeomDataExtra* object, void* aFunctor)
 {
     Pair pair;
-    pair.object = object;
-    pair.argument = aFunctor;
+    pair.__this = object;
+    pair.aFunctor = aFunctor;
     return BSTScatterTableBase_ForEachImpl_lambda_113c176a(object->member, &pair);
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_77732676
@@ -2629,8 +2629,8 @@ void* BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_77732676(BSPackedComb
 // @f4 0x1428484e0  bsshader/BSPackedCombinedGeomDataExtra.h:121
 namespace ns_BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_af23bc16 {
 struct Pair {
-    void* object;
-    void* argument;
+    void* __this;
+    void* aFunctor;
 };
 struct BSPackedCombinedGeomDataExtra {
     char pad00[0x50];
@@ -2642,8 +2642,8 @@ void* BSTScatterTableBase_ForEachImpl_lambda_989cd099(void* member, Pair* pair);
 void* BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_af23bc16(BSPackedCombinedGeomDataExtra* object, void* aFunctor)
 {
     Pair pair;
-    pair.object = object;
-    pair.argument = aFunctor;
+    pair.__this = object;
+    pair.aFunctor = aFunctor;
     return BSTScatterTableBase_ForEachImpl_lambda_989cd099(object->member, &pair);
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_af23bc16
@@ -2651,8 +2651,8 @@ void* BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_af23bc16(BSPackedComb
 // @f4 0x142848510  bsshader/BSPackedCombinedGeomDataExtra.h:121
 namespace ns_BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_ca936b57 {
 struct Pair {
-    void* object;
-    void* argument;
+    void* __this;
+    void* aFunctor;
 };
 struct BSPackedCombinedGeomDataExtra {
     char pad00[0x50];
@@ -2664,46 +2664,46 @@ void* BSTScatterTableBase_ForEachImpl_lambda_992ea5f0(void* member, Pair* pair);
 void* BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_ca936b57(BSPackedCombinedGeomDataExtra* object, void* aFunctor)
 {
     Pair pair;
-    pair.object = object;
-    pair.argument = aFunctor;
+    pair.__this = object;
+    pair.aFunctor = aFunctor;
     return BSTScatterTableBase_ForEachImpl_lambda_992ea5f0(object->member, &pair);
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_ca936b57
 
 // @f4 0x142848540  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra {
-struct TableEntry {
-    void* key;
-    uint32_t value;
-    TableEntry* next;
+struct BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int {
+    void* Key;
+    uint32_t Value;
+    BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pNext;
 };
 
-struct Table {
+struct BSTScatterTableKernel {
     uint32_t field_00;
-    uint32_t size;
+    uint32_t uiSize;
     uint64_t field_08;
-    TableEntry* end;
+    BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pTerminator;
 };
 
 // Looks up a key in a chained table and copies the found value out.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra(Table* table, TableEntry* apTable, uint32_t auiHashValue, void** aKey, uint32_t* aValue)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra(BSTScatterTableKernel* table, BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* apTable, uint32_t auiHashValue, void** aKey, uint32_t* aValue)
 {
-    TableEntry* found = 0;
+    BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* found = 0;
     if (apTable) {
-        TableEntry* node = &apTable[(table->size - 1) & auiHashValue];
-        if (node && node->next) {
+        BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* node = &apTable[(table->uiSize - 1) & auiHashValue];
+        if (node && node->pNext) {
             do {
-                if (node->key == *aKey) {
+                if (node->Key == *aKey) {
                     found = node;
                     break;
                 }
-                node = node->next;
-            } while (node && node != table->end);
+                node = node->pNext;
+            } while (node && node != table->pTerminator);
         }
     }
     bool hit = found != 0;
     if (hit) {
-        *aValue = found->value;
+        *aValue = found->Value;
     }
     return hit;
 }
@@ -2721,16 +2721,16 @@ struct MapEntry
 };
 
 // src: reasoned name
-struct HashMap
+struct BSTScatterTableBase
 {
     uint32_t unk00;
-    uint32_t count;                 // 0x04
-    uint32_t unk08;                 // 0x08
-    uint32_t unk0c;                 // 0x0c
+    uint32_t uiSize;                 // 0x04
+    uint32_t uiFree;                 // 0x08
+    uint32_t uiLastFree;                 // 0x0c
     uint32_t unk10;
     uint32_t unk14;
     uint64_t unk18;
-    MapEntry* buckets;    // 0x20
+    MapEntry* pTable;    // 0x20
 };
 
 // The object that receives each entry.  src: reasoned name
@@ -2744,11 +2744,11 @@ void MemoryManager_UpdateInitState(uint64_t* global, int* flag);
 void MemoryManager_Deallocate(uint64_t* global, OwnedObject* block, int mode);
 
 // Hands every chained entry to the owner, then frees the bucket block when asked to.
-void BSTScatterTableBase_KillTable_lambda_39f59bf9(HashMap* map, EntryOwner* aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_lambda_39f59bf9(BSTScatterTableBase* map, EntryOwner* aFunctor, bool abFreeMemory)
 {
-    MapEntry* entry = map->buckets;
+    MapEntry* entry = map->pTable;
     if (entry != 0) {
-        uint32_t uisize = map->count;
+        uint32_t uisize = map->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
@@ -2760,18 +2760,18 @@ void BSTScatterTableBase_KillTable_lambda_39f59bf9(HashMap* map, EntryOwner* aFu
             } while (uisize != 0);
         }
         if (abFreeMemory) {
-            entry = map->buckets;
+            entry = map->pTable;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)entry, false);
-            map->count = 0;
-            map->buckets = 0;
+            map->uiSize = 0;
+            map->pTable = 0;
         }
     } else {
-        map->count = 0;
+        map->uiSize = 0;
     }
-    map->unk08 = map->count;
-    map->unk0c = map->count;
+    map->uiFree = map->uiSize;
+    map->uiLastFree = map->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_39f59bf9
 
@@ -2828,11 +2828,11 @@ struct Killer
     BSPackedCombinedGeomDataExtra* pOwner;
 };
 
-struct Entry
+struct BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int
 {
-    BSGraphics::TriShape* key;
-    unsigned int value;
-    Entry* pNext;
+    BSGraphics::TriShape* Key;
+    unsigned int Value;
+    BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pNext;
 };
 
 struct Table
@@ -2851,13 +2851,13 @@ struct Table
     uint32_t uiFree;
     uint32_t uiLastFree;
     void* unk10;
-    Entry* pSentinel;
-    Entry* pTable;
+    BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pSentinel;
+    BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pTable;
 };
 
 void Table::BSTScatterTableBase_KillTable_lambda_ac2aa2e0(Killer& aFunctor, bool abFreeMemory)
 {
-    Entry* pentry = pTable;
+    BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pentry = pTable;
     if (pentry)
     {
         uint32_t uisize = uiSize;
@@ -2866,7 +2866,7 @@ void Table::BSTScatterTableBase_KillTable_lambda_ac2aa2e0(Killer& aFunctor, bool
             --uisize;
             if (pentry->pNext)
             {
-                aFunctor(pentry->key, pentry->value);
+                aFunctor(pentry->Key, pentry->Value);
                 pentry->pNext = 0;
             }
             ++pentry;
@@ -2889,75 +2889,75 @@ void Table::BSTScatterTableBase_KillTable_lambda_ac2aa2e0(Killer& aFunctor, bool
 
 // @f4 0x142848740  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_NoOpPreviousValueFunctor {
-struct HashEntry
+struct BSTScatterTableEntry
 {
-    uint64_t key;
-    uint32_t value;
-    HashEntry* next;
+    uint64_t Key;
+    uint32_t Value;
+    BSTScatterTableEntry* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry* pTerminator;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSStaticTriShapeDB(HashTable* table, HashEntry* entries);
+extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSStaticTriShapeDB(BSTScatterTableKernel* table, BSTScatterTableEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-inline void Construct(HashEntry* entry, const uint64_t* key, const uint32_t* value, HashEntry* next)
+inline void Construct(BSTScatterTableEntry* entry, const uint64_t* key, const uint32_t* value, BSTScatterTableEntry* next)
 {
-    entry->key = *key;
-    entry->value = *value;
-    entry->next = next;
+    entry->Key = *key;
+    entry->Value = *value;
+    entry->pNext = next;
 }
 
-inline HashEntry* Find(HashTable* table, HashEntry* start, const uint64_t* key)
+inline BSTScatterTableEntry* Find(BSTScatterTableKernel* table, BSTScatterTableEntry* start, const uint64_t* key)
 {
-    HashEntry* entry = start;
+    BSTScatterTableEntry* entry = start;
     do {
-        if (entry->key == *key) {
+        if (entry->Key == *key) {
             return entry;
         }
-        entry = entry->next;
-    } while (entry != table->chainEnd);
+        entry = entry->pNext;
+    } while (entry != table->pTerminator);
     return 0;
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
+bool BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            Construct(phead, aKey, aValue, table->chainEnd);
-            --table->freeCount;
+        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+        if (!phead->pNext) {
+            Construct(phead, aKey, aValue, table->pTerminator);
+            --table->uiFree;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, phead, aKey);
+            BSTScatterTableEntry* found = Find(table, phead, aKey);
             if (found) {
-                found->value = *aValue;
+                found->Value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSStaticTriShapeDB(table, entries);
+                BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSStaticTriShapeDB(table, entries);
                 if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-                    HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
+                    BSTScatterTableEntry* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == home) {
-                        Construct(pentry, aKey, aValue, phead->next);
-                        phead->next = pentry;
+                        Construct(pentry, aKey, aValue, phead->pNext);
+                        phead->pNext = pentry;
                     } else {
-                        while (home->next != phead) {
-                            home = home->next;
+                        while (home->pNext != phead) {
+                            home = home->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->next = pentry;
-                        Construct(phead, aKey, aValue, table->chainEnd);
+                        home->pNext = pentry;
+                        Construct(phead, aKey, aValue, table->pTerminator);
                     }
                     inserted = true;
                 }
@@ -2970,75 +2970,75 @@ bool BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_NoOpPreviousValueF
 
 // @f4 0x1428488b0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSGraphics_TriShape_NoOpPreviousValueFunctor {
-struct HashEntry
+struct BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int
 {
-    uint64_t key;
-    uint32_t value;
-    HashEntry* next;
+    uint64_t Key;
+    uint32_t Value;
+    BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pTerminator;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_TriShape(HashTable* table, HashEntry* entries);
+extern BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* BSTScatterTableKernel_GetNewEntry_TriShape(BSTScatterTableKernel* table, BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-inline void Construct(HashEntry* entry, const uint64_t* key, const uint32_t* value, HashEntry* next)
+inline void Construct(BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* entry, const uint64_t* key, const uint32_t* value, BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* next)
 {
-    entry->key = *key;
-    entry->value = *value;
-    entry->next = next;
+    entry->Key = *key;
+    entry->Value = *value;
+    entry->pNext = next;
 }
 
-inline HashEntry* Find(HashTable* table, HashEntry* start, const uint64_t* key)
+inline BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* start, const uint64_t* key)
 {
-    HashEntry* entry = start;
+    BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* entry = start;
     do {
-        if (entry->key == *key) {
+        if (entry->Key == *key) {
             return entry;
         }
-        entry = entry->next;
-    } while (entry != table->chainEnd);
+        entry = entry->pNext;
+    } while (entry != table->pTerminator);
     return 0;
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSGraphics_TriShape_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
+bool BSTScatterTableKernel_SetAt_BSGraphics_TriShape_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            Construct(phead, aKey, aValue, table->chainEnd);
-            --table->freeCount;
+        BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+        if (!phead->pNext) {
+            Construct(phead, aKey, aValue, table->pTerminator);
+            --table->uiFree;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, phead, aKey);
+            BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* found = Find(table, phead, aKey);
             if (found) {
-                found->value = *aValue;
+                found->Value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_TriShape(table, entries);
+                BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pentry = BSTScatterTableKernel_GetNewEntry_TriShape(table, entries);
                 if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-                    HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
+                    BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == home) {
-                        Construct(pentry, aKey, aValue, phead->next);
-                        phead->next = pentry;
+                        Construct(pentry, aKey, aValue, phead->pNext);
+                        phead->pNext = pentry;
                     } else {
-                        while (home->next != phead) {
-                            home = home->next;
+                        while (home->pNext != phead) {
+                            home = home->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->next = pentry;
-                        Construct(phead, aKey, aValue, table->chainEnd);
+                        home->pNext = pentry;
+                        Construct(phead, aKey, aValue, table->pTerminator);
                     }
                     inserted = true;
                 }
@@ -3127,14 +3127,14 @@ RecordArray* BSTArray_ctor_GeomData(RecordArray* self)
 
 // @f4 0x142848d40  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_GeomData {
-struct BSTArray_GeomData { void* pBuffer; };   // the members used here
+struct BSTArray { void* pBuffer; };   // the members used here
 
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* allocator);
 
 // src: REASONED; Releases the array storage and bases.
-void BSTArray_dtor_GeomData(BSTArray_GeomData* array) {
+void BSTArray_dtor_GeomData(BSTArray* array) {
     auto bytes = reinterpret_cast<unsigned char*>(array);
     if (array->pBuffer) {
         BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
@@ -3148,20 +3148,20 @@ void BSTArray_dtor_GeomData(BSTArray_GeomData* array) {
 // @f4 0x142848f40
 namespace ns_BSTArray_scalar_deleting_dtor_BSPackedCombinedGeomDataExtra {
 // The block of a BSTArray whose allocator is not identified yet (its free and destructor are 0x141b11720 / 0x141b11790).
-struct PooledArrayAllocator {
-    void* data;
-    uint32_t capacity;
+struct BSTArray {
+    void* pBuffer;
+    uint32_t iAllocSize;
 };
 
 // A heap-allocated BSTArray owned through the global pool (twin of 0x140831990 with another allocator type).
 struct PooledArray {
-    PooledArrayAllocator allocator;
+    BSTArray allocator;
     BSTArrayBase count;
 };
 
-void BSTAlignedHeapArrayAllocatorBase_Deallocate(PooledArrayAllocator* allocator);
+void BSTAlignedHeapArrayAllocatorBase_Deallocate(BSTArray* allocator);
 void BSTArrayBase_dtor(BSTArrayBase* array);
-void BSTAlignedHeapArrayAllocatorBase_dtor(PooledArrayAllocator* allocator);
+void BSTAlignedHeapArrayAllocatorBase_dtor(BSTArray* allocator);
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 extern int MemoryManager_Instance_uiinitFence;
@@ -3170,7 +3170,7 @@ extern uint8_t MemoryManager_Instance_cbuffer[];
 // src: reasoned name (scalar deleting destructor of a pooled array)
 PooledArray* DestroyPooledArray(PooledArray* array, uint32_t flags)
 {
-    if (array->allocator.data) {
+    if (array->allocator.pBuffer) {
         BSTAlignedHeapArrayAllocatorBase_Deallocate(&array->allocator);
         array->count.size = 0;
     }
@@ -3262,21 +3262,21 @@ struct NiBound {
     uint32_t m_fRadius;
 };
 
-struct Array {
-    NiBound* m_o0;
-    uint32_t m_o8;
+struct BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator {
+    NiBound* pBuffer;
+    uint32_t iAllocSize;
     uint32_t m_pad;
     uint8_t m_o10;
 };
 
-uint32_t BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_Add(Array* pThis, NiBound* aValue) {
+uint32_t BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_Add(BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator* pThis, NiBound* aValue) {
     Functor functor;
     functor.vftable = &BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
     functor.allocator = pThis;
 
-    uint32_t iindex = BSTArrayBase_AddUninitialized(&pThis->m_o10, &functor, pThis->m_o8, 16);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&pThis->m_o10, &functor, pThis->iAllocSize, 16);
     if (iindex != 0xFFFFFFFF) {
-        NiBound* pElem = pThis->m_o0 + iindex;
+        NiBound* pElem = pThis->pBuffer + iindex;
         if (pElem) {
             pElem->m_kCenter_x = aValue->m_kCenter_x;
             pElem->m_kCenter_y = aValue->m_kCenter_y;
@@ -3361,46 +3361,46 @@ void* BSTScatterTableHeapAllocator_Allocate_TriShape(ArrayAllocator*, uint32_t a
 namespace ns_BSTObjectArena_Begin_Builder {
 struct Page
 {
-    unsigned char data[0x2000];
-    Page* next;
+    unsigned char cBuffer[0x2000];
+    Page* pNext;
 };
 
-class PagedBuffer
+class BSTObjectArena
 {
 public:
     unsigned char* StartPosition() const
     {
-        unsigned char* where = start;
-        if (page && where >= page->data + 0x2000 && page->next)
-            where = page->next->data;
+        unsigned char* where = pCurrAddPos;
+        if (pCurr && where >= pCurr->cBuffer + 0x2000 && pCurr->pNext)
+            where = pCurr->pNext->cBuffer;
         return where;
     }
 
     Position* BSTObjectArena_Begin_Builder(Position* result) const;
 
-    void* owner;
+    void* pHead;
     uint8_t unknown008[0x8];
-    Page* page;
+    Page* pCurr;
     uint8_t unknown018[0x8];
-    unsigned char* start;
-    unsigned char* current;
+    unsigned char* pCurrAddPos;
+    unsigned char* pCurrHeadPos;
 };
 
-Position* PagedBuffer::BSTObjectArena_Begin_Builder(Position* result) const
+Position* BSTObjectArena::BSTObjectArena_Begin_Builder(Position* result) const
 {
-    *result = current == start ? Position(StartPosition(), 0) : Position(owner ? current : 0, owner);
+    *result = pCurrHeadPos == pCurrAddPos ? Position(StartPosition(), 0) : Position(pHead ? pCurrHeadPos : 0, pHead);
     return result;
 }
 }   // namespace ns_BSTObjectArena_Begin_Builder
 
 // @f4 0x142849550  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_GeomData {
-struct BSTArray_GeomData { void* pBuffer; };   // the members used here
+struct BSTArray { void* pBuffer; };   // the members used here
 
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_Clear_BSPackedCombinedGeomDataExtra(BSTArray_GeomData* array, bool abFreeMemory) {
+void BSTArray_Clear_BSPackedCombinedGeomDataExtra(BSTArray* array, bool abFreeMemory) {
     if (array->pBuffer) {
         if (abFreeMemory) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
@@ -3413,19 +3413,19 @@ void BSTArray_Clear_BSPackedCombinedGeomDataExtra(BSTArray_GeomData* array, bool
 
 // @f4 0x1428496a0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra_2 {
-struct HashTable {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    TableEntry* sentinel;
+    TableEntry* pTerminator;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
+TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
+        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
         if (entry && entry->next) {
             uint64_t k = aKey;
             do {
@@ -3434,7 +3434,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGraph
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != sentinel);
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -3501,17 +3501,17 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BSStaticTriShapeDB(HashTable* table
 // @f4 0x142849800  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<BSGraphics::TriShape*, uint>: one slot of the hash table.
 struct BSGraphics_TriShapeUintEntry {
-    void* key;
-    uint32_t value;
-    BSGraphics_TriShapeUintEntry* next;
+    void* Key;
+    uint32_t Value;
+    BSGraphics_TriShapeUintEntry* pNext;
 };
 
 // BSTScatterTableKernel for keys BSGraphics::TriShape* and values uint: the counts of a hash table.
 struct BSGraphics_TriShapeUintEntryKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
     BSGraphics_TriShapeUintEntry* GetNewEntry(BSGraphics_TriShapeUintEntry* apTable);
@@ -3521,15 +3521,15 @@ struct BSGraphics_TriShapeUintEntryKernel {
 BSGraphics_TriShapeUintEntry* BSGraphics_TriShapeUintEntryKernel::GetNewEntry(BSGraphics_TriShapeUintEntry* apTable)
 {
     BSGraphics_TriShapeUintEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -3594,22 +3594,22 @@ bool ReserveAlignedArrayFor60ByteEntries(uint8_t* fields, uint32_t aiReserveSize
 // @f4 0x142849a10  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSStaticTriShapeDB {
 
-struct ScatterEntry
+struct BSTScatterTableEntry
 {
-	void* key;
+	void* Key;
 	void* value;
-	ScatterEntry* next;
+	BSTScatterTableEntry* pNext;
 };
 
-struct ScatterTable
+struct BSTScatterTableBase
 {
 	uint32_t unk00;
-	uint32_t capacity;
-	uint32_t freeCount;
-	uint32_t freeOffset;
-	ScatterEntry* sentinel;
+	uint32_t uiSize;
+	uint32_t uiFree;
+	uint32_t uiLastFree;
+	BSTScatterTableEntry* pTerminator;
 	void* unk18;
-	ScatterEntry* entries;
+	BSTScatterTableEntry* pTable;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3619,43 +3619,43 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, BSTScatterTableEntry* entries, uint32_t hash, BSTScatterTableEntry* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_BSStaticTriShapeDB(ScatterTable* table)
+void BSTScatterTableBase_Rehash_BSStaticTriShapeDB(BSTScatterTableBase* table)
 {
-	uint32_t oldCapacity = table->capacity;
-	ScatterEntry* poldTable = table->entries;
+	uint32_t oldCapacity = table->uiSize;
+	BSTScatterTableEntry* poldTable = table->pTable;
 	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	ScatterEntry* entries = static_cast<ScatterEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(ScatterEntry), 0, false));
-	table->capacity = newCapacity;
-	table->freeCount = newCapacity;
-	table->entries = entries;
-	table->freeOffset = newCapacity;
+	BSTScatterTableEntry* entries = static_cast<BSTScatterTableEntry*>(
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry), 0, false));
+	table->uiSize = newCapacity;
+	table->uiFree = newCapacity;
+	table->pTable = entries;
+	table->uiLastFree = newCapacity;
 	if (entries)
 	{
-		ScatterEntry* slot = entries;
+		BSTScatterTableEntry* slot = entries;
 		for (uint32_t n = newCapacity; n != 0; --n)
 		{
-			slot->next = NULL;
+			slot->pNext = NULL;
 			++slot;
 		}
 	}
 	if (!poldTable)
 		return;
-	ScatterEntry* pentry = poldTable;
+	BSTScatterTableEntry* pentry = poldTable;
 	uint32_t uioldsize = oldCapacity;
 	while (uioldsize)
 	{
 		--uioldsize;
-		if (pentry->next)
+		if (pentry->pNext)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-			BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
+			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
+			BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_BSTScatterTableHeapAllocator(table, table->pTable, hash, pentry);
 		}
 		++pentry;
 	}
@@ -3668,22 +3668,22 @@ void BSTScatterTableBase_Rehash_BSStaticTriShapeDB(ScatterTable* table)
 // @f4 0x142849b20  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_TriShape {
 
-struct ScatterEntry
+struct BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int
 {
-	void* key;
+	void* Key;
 	void* value;
-	ScatterEntry* next;
+	BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pNext;
 };
 
-struct ScatterTable
+struct BSTScatterTableBase
 {
 	uint32_t unk00;
-	uint32_t capacity;
-	uint32_t freeCount;
-	uint32_t freeOffset;
-	ScatterEntry* sentinel;
+	uint32_t uiSize;
+	uint32_t uiFree;
+	uint32_t uiLastFree;
+	BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pTerminator;
 	void* unk18;
-	ScatterEntry* entries;
+	BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pTable;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3693,43 +3693,43 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BSGraphics_TriShape_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSTScatterTableKernel_SetAt_BSGraphics_TriShape_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* entries, uint32_t hash, BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_TriShape(ScatterTable* table)
+void BSTScatterTableBase_Rehash_TriShape(BSTScatterTableBase* table)
 {
-	uint32_t oldCapacity = table->capacity;
-	ScatterEntry* poldTable = table->entries;
+	uint32_t oldCapacity = table->uiSize;
+	BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* poldTable = table->pTable;
 	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	ScatterEntry* entries = static_cast<ScatterEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(ScatterEntry), 0, false));
-	table->capacity = newCapacity;
-	table->freeCount = newCapacity;
-	table->entries = entries;
-	table->freeOffset = newCapacity;
+	BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* entries = static_cast<BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int*>(
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int), 0, false));
+	table->uiSize = newCapacity;
+	table->uiFree = newCapacity;
+	table->pTable = entries;
+	table->uiLastFree = newCapacity;
 	if (entries)
 	{
-		ScatterEntry* slot = entries;
+		BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* slot = entries;
 		for (uint32_t n = newCapacity; n != 0; --n)
 		{
-			slot->next = NULL;
+			slot->pNext = NULL;
 			++slot;
 		}
 	}
 	if (!poldTable)
 		return;
-	ScatterEntry* pentry = poldTable;
+	BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pentry = poldTable;
 	uint32_t uioldsize = oldCapacity;
 	while (uioldsize)
 	{
 		--uioldsize;
-		if (pentry->next)
+		if (pentry->pNext)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-			BSTScatterTableKernel_SetAt_BSGraphics_TriShape_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
+			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
+			BSTScatterTableKernel_SetAt_BSGraphics_TriShape_BSTScatterTableHeapAllocator(table, table->pTable, hash, pentry);
 		}
 		++pentry;
 	}
@@ -3747,14 +3747,14 @@ struct Slot {
     uint64_t link;
 };
 
-struct SlotTable {
+struct BSTScatterTableBase {
     uint32_t field_00;
-    uint32_t capacity;
-    uint32_t field_08;
-    uint32_t field_0c;
-    uint64_t field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    uint64_t pTerminator;
     uint64_t field_18;
-    Slot* slots;
+    Slot* pTable;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -3763,11 +3763,11 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Allocates the slot array of an empty table, sized to a power of two of at least the requested count.
-void BSTScatterTableBase_ReserveImpl_BSStaticTriShapeDB(SlotTable* table, uint32_t auiSize)
+void BSTScatterTableBase_ReserveImpl_BSStaticTriShapeDB(BSTScatterTableBase* table, uint32_t auiSize)
 {
     if (auiSize == 0)
         return;
-    if (table->slots != 0 || table->capacity != 0)
+    if (table->pTable != 0 || table->uiSize != 0)
         return;
     uint32_t size = 1;
     uint32_t steps = 31;
@@ -3779,12 +3779,12 @@ void BSTScatterTableBase_ReserveImpl_BSStaticTriShapeDB(SlotTable* table, uint32
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     Slot* slots = static_cast<Slot*>(MemoryManager_Instance_cbuffer.Allocate(size * sizeof(Slot), 0, false));
-    table->slots = slots;
+    table->pTable = slots;
     if (!slots)
         return;
-    table->capacity = size;
-    table->field_08 = size;
-    table->field_0c = size;
+    table->uiSize = size;
+    table->uiFree = size;
+    table->uiLastFree = size;
     for (; size != 0; --size) {
         slots->link = 0;
         ++slots;
@@ -3815,34 +3815,34 @@ uint64_t BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_SetAllocSize
 
 // @f4 0x142849e10  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_BSTScatterTableHeapAllocator {
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSStaticTriShapeDB(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSStaticTriShapeDB(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSStaticTriShapeDB(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -3854,7 +3854,7 @@ bool BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_BSTScatterTableHea
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -3865,34 +3865,34 @@ bool BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_BSTScatterTableHea
 
 // @f4 0x142849f60  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSGraphics_TriShape_BSTScatterTableHeapAllocator {
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_TriShape(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_TriShape(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSGraphics_TriShape_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSGraphics_TriShape_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_TriShape(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -3904,7 +3904,7 @@ bool BSTScatterTableKernel_SetAt_BSGraphics_TriShape_BSTScatterTableHeapAllocato
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -3949,34 +3949,34 @@ void BSTScatterTableBase_SetAtImpl_BSGraphics_TriShape_uint_BSTScatterTableHeapA
 namespace ns_BSTObjectArena_begin_BSStaticTriShapeDB {
 struct Page
 {
-    unsigned char data[0x2000];
-    Page* next;
+    unsigned char cBuffer[0x2000];
+    Page* pNext;
 };
 
-class PagedBuffer
+class BSTObjectArena
 {
 public:
     unsigned char* StartPosition() const
     {
-        unsigned char* where = start;
-        if (page && where >= page->data + 0x2000 && page->next)
-            where = page->next->data;
+        unsigned char* where = pCurrAddPos;
+        if (pCurr && where >= pCurr->cBuffer + 0x2000 && pCurr->pNext)
+            where = pCurr->pNext->cBuffer;
         return where;
     }
 
     Position* BSTObjectArena_begin_BSStaticTriShapeDB(Position* result) const;
 
-    void* owner;
+    void* pHead;
     uint8_t unknown008[0x8];
-    Page* page;
+    Page* pCurr;
     uint8_t unknown018[0x8];
-    unsigned char* start;
-    unsigned char* current;
+    unsigned char* pCurrAddPos;
+    unsigned char* pCurrHeadPos;
 };
 
-Position* PagedBuffer::BSTObjectArena_begin_BSStaticTriShapeDB(Position* result) const
+Position* BSTObjectArena::BSTObjectArena_begin_BSStaticTriShapeDB(Position* result) const
 {
-    *result = current == start ? Position(StartPosition(), 0) : Position(owner ? current : 0, owner);
+    *result = pCurrHeadPos == pCurrAddPos ? Position(StartPosition(), 0) : Position(pHead ? pCurrHeadPos : 0, pHead);
     return result;
 }
 }   // namespace ns_BSTObjectArena_begin_BSStaticTriShapeDB

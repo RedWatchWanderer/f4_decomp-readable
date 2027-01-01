@@ -106,14 +106,14 @@ struct NiPoint4 {
   }
 };
 struct NiMatrix3 {
-  NiPoint4 rows[3];
+  NiPoint4 m_pEntry[3];
 };
 extern const NiMatrix3 NiMatrix3_IDENTITY;
 class NiAVObject {
 public:
   char objectState[0x30];
-  NiMatrix3 rotation;
-  NiPoint3 translation;
+  NiMatrix3 m_kLocal_m_Rotate;
+  NiPoint3 m_kLocal_m_Translate;
 };
 struct FlexExtAsset;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -134,8 +134,8 @@ struct ModelEntry {
   NiAVObject *model;
 };
 struct ModelQueue {
-  unsigned lock;
-  ModelEntry *head, **tail;
+  unsigned Lock;
+  ModelEntry *pHead, **ppTail;
 };
 extern void BSResource_EntryQueue_Push_NiNode(void *, void *);
 struct ReleaseQueue {
@@ -155,11 +155,11 @@ struct ModelDatabase {
 extern ModelDatabase *BSTSingletonSDMBase_pinstanceS_BSModelDB;
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void *);
 
-struct ModelHandle {
-  ModelEntry *entry;
-  ModelHandle() : entry(0) {}
-  ~ModelHandle() {
-    ModelEntry *current = entry;
+struct BSResource_RHandleType {
+  ModelEntry *pEntry;
+  BSResource_RHandleType() : pEntry(0) {}
+  ~BSResource_RHandleType() {
+    ModelEntry *current = pEntry;
     if (current) {
       ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
       if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(current))
@@ -167,11 +167,11 @@ struct ModelHandle {
     }
   }
 };
-struct ModelArgs {
-  unsigned lod, priority;
+struct BSModelDB_DBTraits_ArgsType {
+  unsigned eLODFadeMult, uiLoadLevel;
   unsigned char useLOD : 1, forceLoad : 1, loadTextures : 1, loadCollision : 1,
       background : 1, postProcess : 1;
-  ModelArgs() : lod(1), priority(0) {
+  BSModelDB_DBTraits_ArgsType() : eLODFadeMult(1), uiLoadLevel(0) {
     useLOD = 1;
     forceLoad = 0;
     loadTextures = 1;
@@ -194,17 +194,17 @@ struct DebrisTemplate {
 // src: PC_PDB_2019 0x14025f660
 DebrisTemplate *LoadDebris(const char *path, float scale,
                            float particleSpacingScale) {
-  ModelArgs argstype;
-  ModelHandle hmodel;
+  BSModelDB_DBTraits_ArgsType argstype;
+  BSResource_RHandleType hmodel;
   int error = BSModelDB_Demand_BSResource(path, &hmodel, &argstype);
   if (!error) {
-    NiAVObject *mesh = hmodel.entry->model;
+    NiAVObject *mesh = hmodel.pEntry->model;
     FlexExtAsset *asset =
         NVFlex_ConvertMeshToFlexAsset(mesh, scale, particleSpacingScale, path);
-    mesh->translation.x = 0;
-    mesh->translation.y = 0;
-    mesh->translation.z = 0;
-    mesh->rotation = NiMatrix3_IDENTITY;
+    mesh->m_kLocal_m_Translate.x = 0;
+    mesh->m_kLocal_m_Translate.y = 0;
+    mesh->m_kLocal_m_Translate.z = 0;
+    mesh->m_kLocal_m_Rotate = NiMatrix3_IDENTITY;
     DebrisTemplate *debris = new (MemoryManager_Allocate(
         GetMemoryManager(), sizeof(DebrisTemplate), 0, false)) DebrisTemplate;
     debris->asset = asset;
@@ -286,16 +286,16 @@ public:
     basic_filebuf *open(const char *filename, int mode, int prot);
 
 private:
-    char _putback_begin[8];
-    char _putback_end[8];
-    const void *_codecvt;
-    C _putback_char;
-    bool _wrote_some;
+    char _Set_eback[8];
+    char _Set_egptr[8];
+    const void *_Pcvt;
+    C _Mychar;
+    bool _Wrotesome;
     char _align_state[2];
-    int _state;
-    bool _close_file;
+    int _State;
+    bool _Closef;
     char _align_file[7];
-    void *_file;
+    void *_Myfile;
 };
 
 template <class C, class T>
@@ -313,26 +313,26 @@ public:
     virtual void _Add_vtordisp2();
 
 private:
-    basic_filebuf<C, T> _filebuffer;
+    basic_filebuf<C, T> _Filebuffer;
 };
 
 template <class C, class T>
 basic_filebuf<C, T>::basic_filebuf() : basic_streambuf<C, T>()
 {
-    this->_close_file = false;
-    this->_wrote_some = false;
+    this->_Closef = false;
+    this->_Wrotesome = false;
     this->_Init();
-    this->_file = 0;
-    this->_state = std_basic_filebuf_char_std_char_traits_char_Init_Stinit;
-    this->_codecvt = 0;
+    this->_Myfile = 0;
+    this->_State = std_basic_filebuf_char_std_char_traits_char_Init_Stinit;
+    this->_Pcvt = 0;
 }
 
 // src: PC_PDB_2019 0x140260a70
 template <class C, class T>
 basic_ofstream<C, T>::basic_ofstream(const char *filename, int mode, int prot)
-    : basic_ostream<C, T>(&this->_filebuffer, false)
+    : basic_ostream<C, T>(&this->_Filebuffer, false)
 {
-    if (this->_filebuffer.open(filename, mode | 2, prot) == 0)
+    if (this->_Filebuffer.open(filename, mode | 2, prot) == 0)
         this->setstate(2, false);
 }
 

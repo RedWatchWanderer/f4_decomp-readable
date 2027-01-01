@@ -8,11 +8,11 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 class TESObjectREFR {
 public:
     uint64_t m_vtable;
-    uint64_t m_unk08;
+    uint64_t SourceFiles;
     uint64_t m_unk10;
     uint64_t m_unk18;
     uint64_t m_unk20;
-    long m_handleRefCount;
+    long m_uiRefCount;
 };
 
 class HitData {
@@ -57,9 +57,9 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& task);
     void QueueHitData(TESObjectREFR* target, const HitData& hit);
 
-    uint64_t m_vtable;
-    uint64_t m_unk08;
-    BSPackedTaskQueue* m_queue;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
+    BSPackedTaskQueue* pActiveQueue;
 };
 
 void TaskQueueInterface::QueueHitData(TESObjectREFR* apTarget, const HitData& arHitData) {
@@ -68,7 +68,7 @@ void TaskQueueInterface::QueueHitData(TESObjectREFR* apTarget, const HitData& ar
     task.type = 6;
     task.target = apTarget;
     if (apTarget) {
-        _InterlockedIncrement(&apTarget->m_handleRefCount);
+        _InterlockedIncrement(&apTarget->m_uiRefCount);
     }
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -81,7 +81,7 @@ void TaskQueueInterface::QueueHitData(TESObjectREFR* apTarget, const HitData& ar
         unsigned long mainThread = TaskQueueInterface_ThreadID;
         if (mainThread != GetCurrentThreadId()) {
             ActiveQueueLock.Lock();
-            bool ok = m_queue->Push(task);
+            bool ok = pActiveQueue->Push(task);
             ActiveQueueLock.Unlock();
             if (ok) {
                 return;

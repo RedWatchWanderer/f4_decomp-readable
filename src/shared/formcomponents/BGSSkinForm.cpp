@@ -19,13 +19,13 @@ void** BGSSkinForm_ctor(void** apThis)
 // @f4 0x1401471f0  shared/formcomponents/BGSSkinForm.cpp:32
 struct Self {
     long long unk00;
-    long long field08;
+    long long pFormSkin;
 };
 
 // src: reasoned — clear a qword field at offset 8
 void BGSSkinForm_InitializeDataComponent(Self* self)
 {
-    self->field08 = 0;
+    self->pFormSkin = 0;
 }
 
 // @f4 0x140147200  shared/formcomponents/BGSSkinForm.cpp:44
@@ -35,7 +35,7 @@ void BGSSkinForm_ClearDataComponent()
 }
 
 // @f4 0x140147210  shared/formcomponents/BGSSkinForm.cpp:73
-class BGSSkinForm:public BaseFormComponent{public:void* skin;void CopyComponent(BaseFormComponent*);};void BGSSkinForm::CopyComponent(BaseFormComponent* value){BGSSkinForm* other=dynamic_cast<BGSSkinForm*>(value);if(other)skin=other->skin;}
+class BGSSkinForm:public BaseFormComponent{public:void* pFormSkin;void CopyComponent(BaseFormComponent*);};void BGSSkinForm::CopyComponent(BaseFormComponent* value){BGSSkinForm* other=dynamic_cast<BGSSkinForm*>(value);if(other)pFormSkin=other->pFormSkin;}
 
 // @f4 0x140147260  shared/formcomponents/BGSSkinForm.cpp:123
 namespace ns_BGSSkinForm_InitComponent {

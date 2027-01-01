@@ -24,11 +24,11 @@ namespace CullingJob
 struct SubGroup;
 }
 
-struct NiAVObjectFlags
+struct NiTFlags_unsigned___int64_NiAVObject
 {
-    uint64_t m_uFlags;
+    uint64_t Flags;
 
-    bool GetBit(uint32_t uiBit) const { return static_cast<bool>((m_uFlags >> uiBit) & 1); }
+    bool GetBit(uint32_t uiBit) const { return static_cast<bool>((Flags >> uiBit) & 1); }
     bool GetAppCulled() const { return GetBit(0); }
     bool GetAlwaysDraw() const { return GetBit(11); }
     bool GetFadeContainer() const { return GetBit(14); }
@@ -53,10 +53,10 @@ public:
     union
     {
         uint64_t uiFlags; // +0x108
-        NiAVObjectFlags kFlags;
+        NiTFlags_unsigned___int64_NiAVObject kFlags;
     };
-    uint8_t boundData[0x118 - 0x110];
-    float fBoundRadius; // +0x118
+    uint8_t uiUserData[0x118 - 0x110];
+    float fFadeAmount; // +0x118
     uint8_t fadeData[0x1a0 - 0x11c];
     float fCurrentFade; // +0x1a0
 
@@ -67,8 +67,8 @@ class NiNode : public NiAVObject
 public:
     struct AddChildrenToP1
     {
-        BSCullingGroup* pGroup;
-        CullingJob::SubGroup** ppSubGroup;
+        BSCullingGroup* __this;
+        CullingJob::SubGroup** apSubGroup;
     };
 
     void ForEachChild(AddChildrenToP1& arFunctor); // ForEachChild
@@ -83,8 +83,8 @@ public:
 
 struct GeometryFlags
 {
-    bool bVisible;
-    bool bPartiallyVisible;
+    bool bCullResults;
+    bool bAlwaysRender;
     uint8_t flagData[3];
 };
 
@@ -116,7 +116,7 @@ void BSCullingGroup::ProcessNodeCuller(BSCuller& arNodeCuller, CullingJob::SubGr
     for (uint32_t i = 0; i < count; ++i)
     {
         NiAVObject* object = arNodeCuller.pObject[i];
-        const bool visible = arNodeCuller.pFlags[i].bPartiallyVisible | arNodeCuller.pFlags[i].bVisible;
+        const bool visible = arNodeCuller.pFlags[i].bAlwaysRender | arNodeCuller.pFlags[i].bCullResults;
         if (bCallFadeNodeOnVisible)
         {
             if (visible)
@@ -146,7 +146,7 @@ void BSCullingGroup::ProcessNodeCuller(BSCuller& arNodeCuller, CullingJob::SubGr
                 (static_cast<uint8_t>(fadeFlags >> 15) & 1) || !BSFadeNode_bFadeEnabled || fadeNode->fCurrentFade > 0.0f;
             if (((static_cast<uint8_t>(fadeFlags >> 11) & 1) || fadeNode->fCurrentAlpha != 0.0f) &&
                 !(static_cast<uint8_t>(fadeFlags) & 1) && hasFade &&
-                fadeNode->fBoundRadius > 0.0f)
+                fadeNode->fFadeAmount > 0.0f)
                 AddP1FadeNode(fadeNode, apSubGroup);
         }
         else
@@ -257,9 +257,9 @@ bool BSCullingProcess::TestBaseVisibility(const NiBound& aBound) const
 struct Controller
 {
     uint8_t unk00[0x160];
-    void* unk160;
-    uint8_t unk168;
-    uint8_t unk169;
+    void* pCamera;
+    uint8_t bUseExistingVis;
+    uint8_t bCallFadeNodeOnVisible;
 };
 
 struct Node
@@ -273,9 +273,9 @@ struct Node
     virtual Node* IsFadeNode();
 
     uint8_t unk08Data[0x100];
-    uint64_t flags;
+    uint64_t m_uFlags;
 
-    inline bool TestFlag(unsigned int bit) const { return (unsigned char)(flags >> bit) & 1; }
+    inline bool TestFlag(unsigned int bit) const { return (unsigned char)(m_uFlags >> bit) & 1; }
 };
 
 struct Item
@@ -294,19 +294,19 @@ struct Item
     uint8_t unkB0[0xC];
     float unkBC;
     uint8_t unkC0[0x48];
-    uint64_t flags;
+    uint64_t m_uFlags;
 };
 
 struct Context
 {
-    Controller* unk00;
-    void** unk08;
+    Controller* __this;
+    void** apSubGroup;
 };
 
 struct Local
 {
-    Controller* unk00;
-    void** unk08;
+    Controller* __this;
+    void** apSubGroup;
 };
 
 extern "C" void BSCullingGroup_AddP1(Controller* controller, Item* item, uint8_t* buffer, int zero, bool first, bool second, void* value);
@@ -318,7 +318,7 @@ extern "C" void NiNode_ForEachChild_lambda_e672c220(Node* node, Local* local);
 // src: PC_PDB_2019 0x141cceab0
 int32_t BSCullingProcess_lambda_e672c220_operator_call(Context* context, Item* apAVObject)
 {
-    uint64_t flags = apAVObject->flags;
+    uint64_t flags = apAVObject->m_uFlags;
     if (((uint8_t)(flags >> 11) & 1) == 0 && 0.0f == apAVObject->unkBC)
         goto done;
     if (flags & 1)
@@ -327,7 +327,7 @@ int32_t BSCullingProcess_lambda_e672c220_operator_call(Context* context, Item* a
     void* source = apAVObject->IsGeometry();
     if (source != 0)
     {
-        BSCullingGroup_AddP1(context->unk00, apAVObject, apAVObject->unkB0, 0, false, false, *context->unk08);
+        BSCullingGroup_AddP1(context->__this, apAVObject, apAVObject->unkB0, 0, false, false, *context->apSubGroup);
         goto done;
     }
 
@@ -340,19 +340,19 @@ int32_t BSCullingProcess_lambda_e672c220_operator_call(Context* context, Item* a
         Node* pfade = pnode->IsFadeNode();
         if (pfade != 0)
         {
-            if (context->unk00->unk169 != 0)
-                BSFadeNode_OnVisible_NiCamera(pfade, context->unk00->unk160, 0);
+            if (context->__this->bCallFadeNodeOnVisible != 0)
+                BSFadeNode_OnVisible_NiCamera(pfade, context->__this->pCamera, 0);
             else
                 BSFadeNode_OnVisibleFadeInOnly(pfade);
-            BSCullingGroup_AddP1FadeNode(context->unk00, pfade, *context->unk08);
+            BSCullingGroup_AddP1FadeNode(context->__this, pfade, *context->apSubGroup);
             goto done;
         }
     }
 
-    void* value = *context->unk08;
+    void* value = *context->apSubGroup;
     Local local;
-    local.unk00 = context->unk00;
-    local.unk08 = &value;
+    local.__this = context->__this;
+    local.apSubGroup = &value;
     NiNode_ForEachChild_lambda_e672c220(pnode, &local);
 done:
     return 1;
@@ -451,8 +451,8 @@ class BSCullingGroup
 public:
     char cPad000[0x160];
     NiCamera* pCamera;      // 0x160
-    bool bUnk168;           // 0x168
-    bool bFullFade;         // 0x169 (reasoned name: chooses OnVisible over OnVisibleFadeInOnly)
+    bool bUseExistingVis;           // 0x168
+    bool bCallFadeNodeOnVisible;         // 0x169 (reasoned name: chooses OnVisible over OnVisibleFadeInOnly)
 };
 
 // The closure of the culling lambda that walks a node's children (captures the culling group and the sub-group by reference).
@@ -461,7 +461,7 @@ struct lambda_e672c220885e0534a75da60652580110
     template <class T>
     BSContainer::ForEachResult operator()(T* apChild) const;
 
-    BSCullingGroup* pThis;
+    BSCullingGroup* __this;
     CullingJob::SubGroup*& rpSubGroup;
 };
 
@@ -495,7 +495,7 @@ inline BSContainer::ForEachResult lambda_e672c220885e0534a75da60652580110::opera
 
     if (apChild->IsGeometry())
     {
-        pThis->AddP1(reinterpret_cast<BSGeometry*>(apChild), apChild->kWorldBound, false, false, false, rpSubGroup);
+        __this->AddP1(reinterpret_cast<BSGeometry*>(apChild), apChild->kWorldBound, false, false, false, rpSubGroup);
         return BSContainer::kContinue;
     }
 
@@ -508,17 +508,17 @@ inline BSContainer::ForEachResult lambda_e672c220885e0534a75da60652580110::opera
         BSFadeNode* pFadeNode = pNode->IsFadeNode();
         if (pFadeNode)
         {
-            if (pThis->bFullFade)
-                pFadeNode->OnVisible(*pThis->pCamera, false);
+            if (__this->bCallFadeNodeOnVisible)
+                pFadeNode->OnVisible(*__this->pCamera, false);
             else
                 pFadeNode->OnVisibleFadeInOnly();
-            pThis->AddP1FadeNode(pFadeNode, rpSubGroup);
+            __this->AddP1FadeNode(pFadeNode, rpSubGroup);
             return BSContainer::kContinue;
         }
     }
 
     CullingJob::SubGroup* pSubGroup = rpSubGroup;
-    lambda_e672c220885e0534a75da60652580110 kChildren = { pThis, pSubGroup };
+    lambda_e672c220885e0534a75da60652580110 kChildren = { __this, pSubGroup };
     pNode->ForEachChild(kChildren);
     return BSContainer::kContinue;
 }

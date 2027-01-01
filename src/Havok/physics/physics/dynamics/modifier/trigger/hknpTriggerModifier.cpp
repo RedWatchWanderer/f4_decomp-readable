@@ -143,12 +143,12 @@ struct hknpBody {
     uint64_t unk00, unk08, m_motion, unk18, unk20, unk28, unk30, unk38;
     uint32_t m_flags;
     uint32_t m_collisionFilterInfo;
-    uint64_t unk48, unk50, unk58;
+    uint64_t m_shape, unk50, unk58;
     hknpBodyId m_id;
 };
 
 struct hknpMaterial {
-    uint64_t unk00, unk08;
+    uint64_t m_name, unk08;
     uint8_t m_triggerType;
 };
 
@@ -177,14 +177,14 @@ struct hknpManifoldCollisionCache {
     uint64_t unk00;
     uint32_t unk08;
     uint16_t m_linearTim;
-    uint16_t m_bodyAndMaterialFlags;
+    uint16_t m_qualityFlagsOrTriggerFlags;
     uint64_t m_motion, unk18;
-    uint8_t unk20, unk21, unk22;
-    uint8_t m_triggerFlags;
-    uint32_t m_disabledModifiers;
-    uint64_t unk28, unk30;
-    uint16_t m_maxNumContacts;
-    uint8_t m_numContacts;
+    uint8_t unk20, unk21, m_manifoldSolverInfo_m_manifoldIndex;
+    uint8_t m_manifoldSolverInfo_m_flags;
+    uint32_t m_collisionFlags;
+    uint64_t m_contactJacobianBlock, unk30;
+    uint16_t m_maxImpulse;
+    uint8_t m_fractionOfClippedImpulseToApply;
 };
 
 struct hknpTriggerEvent : public hkCommand {
@@ -259,15 +259,15 @@ void hknpTriggerModifier::manifoldCreatedCallback(
     ManifoldCreatedCallbackInput* __restrict info)
 {
     hknpManifoldCollisionCache* __restrict cache = info->m_collisionCache;
-    cache->m_bodyAndMaterialFlags |= 4;
+    cache->m_qualityFlagsOrTriggerFlags |= 4;
     if ((cdBodyA.m_body->m_flags | cdBodyB.m_body->m_flags) & 0x10) {
         if (((cdBodyA.m_body->m_flags & 0x10) && cdBodyA.m_material->m_triggerType == ::hknpMaterial::TRIGGER_TYPE_CONTACT_SOLVER) ||
             ((cdBodyB.m_body->m_flags & 0x10) && cdBodyB.m_material->m_triggerType == ::hknpMaterial::TRIGGER_TYPE_CONTACT_SOLVER)) {
-            cache->m_maxNumContacts = 0;
-            cache->m_numContacts = 0;
+            cache->m_maxImpulse = 0;
+            cache->m_fractionOfClippedImpulseToApply = 0;
             return;
         }
-        cache->m_disabledModifiers |= 0x200;
+        cache->m_collisionFlags |= 0x200;
         hknpTriggerEvent event(
             cdBodyA.m_body->m_id,
             cdBodyB.m_body->m_id,
@@ -276,9 +276,9 @@ void hknpTriggerModifier::manifoldCreatedCallback(
             cdBodyA.m_shapeKey,
             cdBodyB.m_shapeKey);
         tl.m_commandWriter->exec(event);
-        cache->m_triggerFlags |= 8;
+        cache->m_manifoldSolverInfo_m_flags |= 8;
     } else {
-        cache->m_disabledModifiers |= 0x200;
+        cache->m_collisionFlags |= 0x200;
     }
 }
 }   // namespace ns_hknpTriggerModifier_manifoldCreatedCallback
@@ -432,13 +432,13 @@ struct hknpManifoldCollisionCache
     unsigned short m_linearTim;
     unsigned short m_qualityFlagsOrTriggerFlags;
     unsigned char getClassType[0x13];
-    unsigned char m_solverFlags;
-    unsigned int m_enabledModifiers;
-    void* m_triggerData;
-    unsigned short m_triggerState;
+    unsigned char m_manifoldSolverInfo_m_flags;
+    unsigned int m_collisionFlags;
+    void* m_contactJacobianBlock;
+    unsigned short m_contactJacobianOffset;
     unsigned char unknown032[6];
-    unsigned short m_maxNumContacts;
-    unsigned char m_numContacts;
+    unsigned short m_maxImpulse;
+    unsigned char m_fractionOfClippedImpulseToApply;
     unsigned char unknown03b[0x15];
 };
 
@@ -507,8 +507,8 @@ void hknpTriggerModifier::manifoldProcessCallback(const hknpSimulationThreadCont
         hknpManifoldCollisionCache* cache = manifold->m_collisionCache;
         if (minimumDistance.isLessZero())
         {
-            cache->m_solverFlags |= hknpManifoldCollisionCache::WAS_TRIGGER_PENETRATING;
-            if (!(cache->m_solverFlags & hknpManifoldCollisionCache::WAS_TRIGGER_ENTERED))
+            cache->m_manifoldSolverInfo_m_flags |= hknpManifoldCollisionCache::WAS_TRIGGER_PENETRATING;
+            if (!(cache->m_manifoldSolverInfo_m_flags & hknpManifoldCollisionCache::WAS_TRIGGER_ENTERED))
             {
                 unsigned int shapeKeyA = cdBodyA.m_shapeKey;
                 unsigned int shapeKeyB = cdBodyB.m_shapeKey;
@@ -516,12 +516,12 @@ void hknpTriggerModifier::manifoldProcessCallback(const hknpSimulationThreadCont
                 std::atomic_signal_fence(std::memory_order_seq_cst); // Q14: ordering fence before the event is filled in
                 hknpTriggerEvent event(cdBodyA.m_body->m_id, shapeKeyA, bodyIdB, shapeKeyB, hknpTriggerEvent::SOURCE_NARROW_PHASE, hknpTriggerEvent::STATUS_ENTERED);
                 tl.m_commandWriter->exec(event);
-                cache->m_solverFlags |= hknpManifoldCollisionCache::WAS_TRIGGER_ENTERED;
+                cache->m_manifoldSolverInfo_m_flags |= hknpManifoldCollisionCache::WAS_TRIGGER_ENTERED;
             }
         }
         else
         {
-            cache->m_solverFlags &= ~static_cast<unsigned char>(hknpManifoldCollisionCache::WAS_TRIGGER_PENETRATING);
+            cache->m_manifoldSolverInfo_m_flags &= ~static_cast<unsigned char>(hknpManifoldCollisionCache::WAS_TRIGGER_PENETRATING);
         }
         distance.setAbs(minimumDistance);
         distance.add(tolerance);
@@ -664,7 +664,7 @@ struct hknpManifoldCollisionCache
     unsigned char unknown000[0xe];
     unsigned short m_qualityFlagsOrTriggerFlags;
     unsigned char getClassType[0x13];
-    unsigned char m_solverFlags;
+    unsigned char m_manifoldSolverInfo_m_flags;
     unsigned char unknown024[0x2c];
 };
 
@@ -679,7 +679,7 @@ public:
 void hknpTriggerModifier::manifoldDestroyedCallback(const hknpSimulationThreadContext& tl, const hknpModifierSharedData& sharedData, const hknpCdBodyBase& cdBodyA,
                                                     const hknpCdBodyBase& cdBodyB, hknpManifoldCollisionCache* cache, hknpCollisionCacheDestructReason::Enum reason)
 {
-    if (cache->m_solverFlags & hknpManifoldCollisionCache::WAS_TRIGGER_ENTERED)
+    if (cache->m_manifoldSolverInfo_m_flags & hknpManifoldCollisionCache::WAS_TRIGGER_ENTERED)
     {
         const unsigned int keyB = (cache->m_qualityFlagsOrTriggerFlags & hknpManifoldCollisionCache::CUSTOM_NO_SHAPE_KEY_IN_CACHE) ? 0xffffffff : cdBodyB.m_shapeKey;
         const unsigned int keyA = (cache->m_qualityFlagsOrTriggerFlags & hknpManifoldCollisionCache::CUSTOM_NO_SHAPE_KEY_IN_CACHE) ? 0xffffffff : cdBodyA.m_shapeKey;
@@ -688,7 +688,7 @@ void hknpTriggerModifier::manifoldDestroyedCallback(const hknpSimulationThreadCo
         tl.m_commandWriter->exec(event);
     }
 
-    cache->m_solverFlags &= ~(hknpManifoldCollisionCache::WAS_TRIGGER_ENTERED | hknpManifoldCollisionCache::WAS_TRIGGER_PENETRATING);
+    cache->m_manifoldSolverInfo_m_flags &= ~(hknpManifoldCollisionCache::WAS_TRIGGER_ENTERED | hknpManifoldCollisionCache::WAS_TRIGGER_PENETRATING);
 }
 }   // namespace ns_hknpTriggerModifier_manifoldDestroyedCallback
 
@@ -764,7 +764,7 @@ struct hknpValidateTriggerEventCommand : public hkCommand
     hknpBodyId m_bodyIdB;
     const hknpContactJacobian* m_contactJacobian;
     unsigned char m_manifoldIndex;
-    unsigned char m_solverType;
+    unsigned char m_contactSolverType;
     unsigned short unk1a;
     unsigned int unk1c;
 };
@@ -928,7 +928,7 @@ void hknpTriggerModifier::postContactSolve(
         command.m_bodyIdB = bodyIdB;
         command.m_contactJacobian = input.m_contactJacobian;
         command.m_manifoldIndex = static_cast<unsigned char>(input.m_manifoldIndex);
-        command.m_solverType = static_cast<unsigned char>(tl.m_contactSolverType);
+        command.m_contactSolverType = static_cast<unsigned char>(tl.m_contactSolverType);
         tl.m_commandWriter->sendCommand(command);
     }
     else if (isInside && !input.m_wasImpulseClipped && !wasEnterEventRaised)

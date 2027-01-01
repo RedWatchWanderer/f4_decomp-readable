@@ -366,7 +366,7 @@ void CreateNS_NiFloatsExtraData_Create(void)
 
 // @f4 0x141bd1ba0  gamebryo/corelibs/nimain/NiFloatsExtraData.inl:18
 namespace ns_NiFloatsExtraData_ctor {
-extern void* NiFloatsExtraData_vftable[];struct NiFloatsExtraData{void* vtable;void* field8;void* field10;unsigned count;void* data;void NiExtraData_ctor();NiFloatsExtraData* NiFloatsExtraData_ctor();};NiFloatsExtraData* NiFloatsExtraData::NiFloatsExtraData_ctor(){NiExtraData_ctor();vtable=NiFloatsExtraData_vftable;data=0;count=0;return this;}
+extern void* NiFloatsExtraData_vftable[];struct NiFloatsExtraData{void* vtable;void* field8;void* m_kName;unsigned m_uiSize;void* m_pfValue;void NiExtraData_ctor();NiFloatsExtraData* NiFloatsExtraData_ctor();};NiFloatsExtraData* NiFloatsExtraData::NiFloatsExtraData_ctor(){NiExtraData_ctor();vtable=NiFloatsExtraData_vftable;m_pfValue=0;m_uiSize=0;return this;}
 }   // namespace ns_NiFloatsExtraData_ctor
 
 // @f4 0x141bd1bd0  gamebryo/corelibs/nimain/NiFloatsExtraData.inl:24

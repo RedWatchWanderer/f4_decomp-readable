@@ -117,10 +117,10 @@ namespace ns_TESConditionFunctions_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -130,10 +130,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool TESConditionFunctions_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -145,16 +145,16 @@ namespace ns_Script_HasBeenEatenConditionFunction {
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -165,9 +165,9 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_HasBeenEaten_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef->AsActor()) {
-        if (arData.m_actionRef) {
-            Actor* actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef->AsActor()) {
+        if (arData.pActionRef) {
+            Actor* actor = arData.pActionRef->AsActor();
             if (actor && actor->GetHasBeenEaten())
                 afReturnValue = 1.0f;
         }
@@ -185,7 +185,7 @@ class TESForm {
 public:
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: TESObjectBOOK (only the flags are used here)
@@ -201,12 +201,12 @@ public:
 class TESObjectREFR : public TESForm {
 public:
     uint8_t pad20[0xe0 - 0x20];
-    TESForm* m_baseObject;              // e0
+    TESForm* data_pObjectReference;              // e0
 };
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -217,9 +217,9 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_HasBeenRead_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        TESForm* base = arData.m_actionRef->m_baseObject;
-        if (base->m_formType == 0x1e)
+    if (arData.pActionRef) {
+        TESForm* base = arData.pActionRef->data_pObjectReference;
+        if (base->cFormType == 0x1e)
             afReturnValue = ((TESObjectBOOK*)base)->HasBeenRead() ? 1.0f : 0.0f;
     }
     if (Script_m_bSystemOutput)
@@ -255,7 +255,7 @@ namespace ns_Script_GetMapMarkerVisibleConditionFunction {
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -266,8 +266,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetMapMarkerVisible_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        MapMarkerData* pmarkerdata = arData.m_actionRef->GetMapMarkerData();
+    if (arData.pActionRef) {
+        MapMarkerData* pmarkerdata = arData.pActionRef->GetMapMarkerData();
         if (pmarkerdata && pmarkerdata->GetVisible()) {
             afReturnValue = 1.0f;
             if (pmarkerdata->GetTravelLoc())
@@ -289,9 +289,9 @@ struct InstanceData;
 class TESObjectREFR {
 public:
     uint8_t pad00[0xe0];
-    TESForm* m_baseObject;              // e0
+    TESForm* data_pObjectReference;              // e0
     uint8_t pad0e8[0x100 - 0xe8];
-    ExtraDataList* m_extraList;         // 100
+    ExtraDataList* spExtraList;         // 100
 };
 
 InstanceData* ExtraDataList_GetInstanceData(ExtraDataList* extra);  // the instance data stored in the extra data
@@ -299,7 +299,7 @@ TESForm* BGSEquipType_GetEquipSlotForForm(TESForm* item, InstanceData* data);  /
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -311,9 +311,9 @@ bool Cmd_GetIsUsedItemEquipType_Eval(ConditionCheckParams& arData, void* apParam
 {
     TESForm* slot = (TESForm*)apParam1;
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        InstanceData* data = ExtraDataList_GetInstanceData(arData.m_actionRef->m_extraList);
-        if (BGSEquipType_GetEquipSlotForForm(arData.m_actionRef->m_baseObject, data) == slot)
+    if (arData.pActionRef) {
+        InstanceData* data = ExtraDataList_GetInstanceData(arData.pActionRef->spExtraList);
+        if (BGSEquipType_GetEquipSlotForForm(arData.pActionRef->data_pObjectReference, data) == slot)
             afReturnValue = 1.0f;
     }
     if (Script_m_bSystemOutput) {
@@ -331,7 +331,7 @@ namespace ns_Script_GetThreatRatioConditionFunction {
 // stand-in: TESObjectREFR (virtuals up to the editor ID getter; only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     virtual ~TESObjectREFR();
     virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent();
@@ -352,13 +352,13 @@ public:
     virtual const char* GetFormEditorID();  // 1d0
 
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -370,8 +370,8 @@ bool Cmd_GetThreatRatio_Eval(ConditionCheckParams& arData, void* apParam1, void*
 {
     afReturnValue = 0;
     Actor* actor = 0;
-    if (arData.m_actionRef)
-        actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef)
+        actor = arData.pActionRef->AsActor();
     Actor* target = (Actor*)apParam1;
     if (actor && target) {
         const float ratio = actor->CalculateCombatStrength(target) / target->CalculateCombatStrength(actor);
@@ -415,7 +415,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -426,8 +426,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetDestructionStage_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = -1.0f;
-    if (arData.m_actionRef)
-        afReturnValue = (float)arData.m_actionRef->BGSDestructibleObjectForm_CalcDestructionStage();
+    if (arData.pActionRef)
+        afReturnValue = (float)arData.pActionRef->BGSDestructibleObjectForm_CalcDestructionStage();
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetDestructionStage >> %.2f", afReturnValue);
     return true;
@@ -438,7 +438,7 @@ bool Cmd_GetDestructionStage_Eval(ConditionCheckParams& arData, void* apParam1, 
 namespace ns_Script_IsPlayerGrabbedRefConditionFunction {
 struct Object;
 struct Object2;
-struct SmartPtr;
+struct BSPointerHandleSmartPointer;
 struct NiRefObject;
 
 struct Object
@@ -452,9 +452,9 @@ struct Object2
     int mb5c; // +0xb5c
 };
 
-struct SmartPtr
+struct BSPointerHandleSmartPointer
 {
-    void* ptr; // +0x0
+    void* m_pObject; // +0x0
 };
 
 struct NiRefObject
@@ -469,13 +469,13 @@ void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 
 bool Script_IsPlayerGrabbedRefConditionFunction(void* arData, void* __restrict apArg2, void* apParam2, Object* afReturnValue)
 {
-    SmartPtr spgrab;
+    BSPointerHandleSmartPointer spgrab;
     int tmp2;
     afReturnValue->m0 = 0;
     tmp2 = pPlayer_2->mb5c;
-    spgrab.ptr = 0;
+    spgrab.m_pObject = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &spgrab, apParam2, afReturnValue);
-    void* grabbed = spgrab.ptr;
+    void* grabbed = spgrab.m_pObject;
     if (apArg2 != 0 && grabbed == apArg2)
     {
         afReturnValue->m0 = 0x3f800000;
@@ -500,42 +500,42 @@ struct WorldSpace;
 struct Location;
 struct ConsoleLog;
 
-struct Reference
+struct TESObjectREFR
 {
     uint8_t baseReference[0xb8];
-    Location* location;
+    Location* pParentCell;
 };
 
-struct ConditionSubject
+struct ConditionCheckParams
 {
-    Reference* reference;
+    TESObjectREFR* pActionRef;
 };
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 EncounterZone* TESObjectCELL_GetEncounterZone(Location* location);
-WorldSpace* TESObjectREFR_GetWorldSpace(Reference* reference);
+WorldSpace* TESObjectREFR_GetWorldSpace(TESObjectREFR* reference);
 EncounterZone* TESWorldSpace_GetEncounterZone(WorldSpace* world);
 void ConsoleLog_PrintLine(ConsoleLog* console, const char* format, ...);
 
-bool Script_GetInZoneConditionFunction(const ConditionSubject& arData, const EncounterZone* apParam1,
+bool Script_GetInZoneConditionFunction(const ConditionCheckParams& arData, const EncounterZone* apParam1,
                     const void*, float* afReturnValue)
 {
     const float outsideZone = 0.0f;
     memcpy(afReturnValue, &outsideZone, sizeof(outsideZone));
     EncounterZone* prefzone = 0;
 
-    if (arData.reference && apParam1)
+    if (arData.pActionRef && apParam1)
     {
-        Location* location = arData.reference->location;
+        Location* location = arData.pActionRef->pParentCell;
         if (location)
         {
             prefzone = TESObjectCELL_GetEncounterZone(location);
         }
         if (!prefzone)
         {
-            WorldSpace* pworld = TESObjectREFR_GetWorldSpace(arData.reference);
+            WorldSpace* pworld = TESObjectREFR_GetWorldSpace(arData.pActionRef);
             if (pworld)
             {
                 prefzone = TESWorldSpace_GetEncounterZone(pworld);
@@ -584,11 +584,11 @@ public:
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -601,7 +601,7 @@ public:
 struct ConditionCheckParams;
 struct Script { static bool GetVelocityConditionFunction(ConditionCheckParams&, void*, void*, float&); };
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 // stand-in: the console log
@@ -619,8 +619,8 @@ bool Script::GetVelocityConditionFunction(ConditionCheckParams& arData, void* ap
     afReturnValue = 0;
     const char axis = (char)(intptr_t)apParam1;
     Actor* pactor = 0;
-    if (arData.m_actionRef)
-        pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef)
+        pactor = arData.pActionRef->AsActor();
     if (pactor) {
         bhkCharacterController* controller = pactor->GetCharController();
         if (controller) {
@@ -735,12 +735,12 @@ public:
 class TESObjectREFR {
 public:
     uint8_t pad00[0xe0];
-    TESForm* m_baseForm;                // e0
+    TESForm* data_pObjectReference;                // e0
 };
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -751,7 +751,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsWaterObject_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef && arData.m_actionRef->m_baseForm->GetWaterType())
+    if (arData.pActionRef && arData.pActionRef->data_pObjectReference->GetWaterType())
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("IsWaterActivator >> %0.2f", afReturnValue);
@@ -783,7 +783,7 @@ class TESObjectREFR : public TESForm
 // src: CommonLibF4 Script.h
 struct ConditionCheckParams
 {
-    TESObjectREFR* actionRef;
+    TESObjectREFR* pActionRef;
     unsigned char unknown008[0x60];
 };
 
@@ -802,10 +802,10 @@ float TESObjectREFR_GetDistanceFromReference(TESObjectREFR* reference, TESObject
 
 bool Script_GetDistanceConditionFunction(ConditionCheckParams& arData, TESObjectREFR* apParam1, void* apParam2, float& afReturnValue)
 {
-    if (arData.actionRef && apParam1)
+    if (arData.pActionRef && apParam1)
     {
-        bool eitherHasFlag14 = arData.actionRef->TestFlag(14) || apParam1->TestFlag(14);
-        afReturnValue = TESObjectREFR_GetDistanceFromReference(arData.actionRef, apParam1, true, eitherHasFlag14);
+        bool eitherHasFlag14 = arData.pActionRef->TestFlag(14) || apParam1->TestFlag(14);
+        afReturnValue = TESObjectREFR_GetDistanceFromReference(arData.pActionRef, apParam1, true, eitherHasFlag14);
     }
     if (Script_m_bSystemOutput)
         ConsoleLog::GetSingleton()->ConsoleLog_PrintLine("GetDistance >> %0.2f", afReturnValue);
@@ -817,7 +817,7 @@ bool Script_GetDistanceConditionFunction(ConditionCheckParams& arData, TESObject
 namespace ns_Script_GetPosConditionFunction {
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -827,7 +827,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: GetPos, condition function)
 bool Cmd_GetPos_Eval(ConditionCheckParams& arData, int32_t apParam1, void* apParam2, float& afReturnValue)
 {
-    TESObjectREFR* ref = arData.m_actionRef;
+    TESObjectREFR* ref = arData.pActionRef;
     if (ref) {
         NiPoint3 position = ref->data.Location;
         switch (apParam1) {
@@ -852,7 +852,7 @@ bool Cmd_GetPos_Eval(ConditionCheckParams& arData, int32_t apParam1, void* apPar
 namespace ns_Script_GetAngleConditionFunction {
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -864,7 +864,7 @@ extern float RAD_TO_DEG_TESConditionFunctions;                         // degree
 // src: string in the executable (console command table: GetAngle, condition function)
 bool Cmd_GetAngle_Eval(ConditionCheckParams& arData, int32_t apParam1, void* apParam2, float& afReturnValue)
 {
-    TESObjectREFR* ref = arData.m_actionRef;
+    TESObjectREFR* ref = arData.pActionRef;
     if (ref) {
         switch (apParam1) {
         case 'X':
@@ -1000,8 +1000,8 @@ public:
 
 
 // What a condition function is run on.
-struct ConditionSubject {
-    TESObjectREFR* reference;
+struct ConditionCheckParams {
+    TESObjectREFR* pActionRef;
 };
 
 void ConsoleLog_PrintLine(ConsoleLog* log, const char* format, ...);
@@ -1012,9 +1012,9 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // Condition function: one coordinate of the subject's starting position; the axis is the letter X, Y or Z.
 // src: STRING "GetStartingPos: %c >> %0.2f"
-bool GetStartingPos(ConditionSubject* arData, void* apParam1, void* apParam2, float* afReturnValue)
+bool GetStartingPos(ConditionCheckParams* arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
-    TESObjectREFR* reference = arData->reference;
+    TESObjectREFR* reference = arData->pActionRef;
     int32_t axis = static_cast<int32_t>(reinterpret_cast<intptr_t>(apParam1));
     if (reference) {
         NiPoint3 pos = reference->GetStartingPosition();
@@ -1159,19 +1159,19 @@ class Actor;
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: TESNPC (the actor base)
 class TESNPC {
 public:
-    bool IsUnique() const { return (m_flags >> 5) & 1; }
+    bool IsUnique() const { return (actorData_iActorBaseFlags >> 5) & 1; }
 
     uint8_t pad00[0x70];
-    uint32_t m_flags;                   // 70
+    uint32_t actorData_iActorBaseFlags;                   // 70
 };
 
 // stand-in: Actor
@@ -1182,7 +1182,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -1192,7 +1192,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: IsUnique, condition function)
 bool Cmd_IsUnique_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    Actor* actor = arData.m_actionRef ? arData.m_actionRef->AsActor() : 0;
+    Actor* actor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
     afReturnValue = 0;
     if (actor && actor->GetActorBase()->IsUnique())
         afReturnValue = 1.0f;
@@ -1420,7 +1420,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -1430,7 +1430,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: GetValue, condition function)
 bool Cmd_GetValue_Eval(ConditionCheckParams& arData, ActorValueInfo* apParam1, void* apParam2, float& afReturnValue)
 {
-    TESObjectREFR* ref = arData.m_actionRef;
+    TESObjectREFR* ref = arData.pActionRef;
     if (ref) {
         float value = apParam1 ? ref->m_actorValueOwner.GetActorValue(*apParam1) : 0.0f;
         afReturnValue = value;
@@ -1451,11 +1451,11 @@ class ActorValueInfo;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor (only the fields used here)
@@ -1468,7 +1468,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 inline Actor* AsActor(TESObjectREFR* ref) { return ref ? ref->AsActor() : 0; }
@@ -1480,7 +1480,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: GetValuePercent, condition function)
 bool Cmd_GetValuePercent_Eval(ConditionCheckParams& arData, ActorValueInfo* apParam1, void* apParam2, float& afReturnValue)
 {
-    Actor* actor = AsActor(arData.m_actionRef);
+    Actor* actor = AsActor(arData.pActionRef);
     afReturnValue = 0;
     if (actor)
         afReturnValue = apParam1 ? actor->GetActorValuePercentage(*apParam1) : 0.0f;
@@ -1548,14 +1548,14 @@ public:
 // stand-in: TESObjectREFR (only the fields used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
-    bool UsesBaseActorValues() const { return (m_formFlags >> 11) & 1; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
+    bool UsesBaseActorValues() const { return (iFormFlags >> 11) & 1; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x10 - 0x08];
-    uint32_t m_formFlags;               // 10
+    uint32_t iFormFlags;               // 10
     uint8_t pad14[0x1a - 0x14];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
     uint8_t pad1B[0x58 - 0x1b];
     ActorValueOwner m_actorValueOwner;  // 58
 };
@@ -1570,7 +1570,7 @@ inline Actor* AsActor(TESObjectREFR* ref) { return ref ? ref->AsActor() : 0; }
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -1580,11 +1580,11 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: GetPermanentValue, condition function)
 bool Cmd_GetPermanentValue_Eval(ConditionCheckParams& arData, ActorValueInfo* apParam1, void* apParam2, float& afReturnValue)
 {
-    Actor* actor = AsActor(arData.m_actionRef);
+    Actor* actor = AsActor(arData.pActionRef);
     afReturnValue = 0;
-    if (arData.m_actionRef && apParam1) {
-        if (!arData.m_actionRef->UsesBaseActorValues())
-            afReturnValue = arData.m_actionRef->m_actorValueOwner.GetPermanentActorValue(*apParam1);
+    if (arData.pActionRef && apParam1) {
+        if (!arData.pActionRef->UsesBaseActorValues())
+            afReturnValue = arData.pActionRef->m_actorValueOwner.GetPermanentActorValue(*apParam1);
         else if (actor)
             afReturnValue = actor->GetActorBase()->m_actorValueOwner.GetPermanentActorValue(*apParam1);
         if (Script_m_bSystemOutput) {
@@ -1649,7 +1649,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -1660,8 +1660,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetBaseValue_Eval(ConditionCheckParams& arData, ActorValueInfo* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        float value = apParam1 ? arData.m_actionRef->m_actorValueOwner.GetBaseActorValue(*apParam1) : 0.0f;
+    if (arData.pActionRef) {
+        float value = apParam1 ? arData.pActionRef->m_actorValueOwner.GetBaseActorValue(*apParam1) : 0.0f;
         afReturnValue = value;
         if (Script_m_bSystemOutput && apParam1) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -1721,11 +1721,11 @@ class TESObjectREFR;
 // stand-in: TESForm (only the form type is used here)
 class TESForm {
 public:
-    TESNPC* AsNPC() { return m_formType == 0x2d ? (TESNPC*)this : 0; }
+    TESNPC* AsNPC() { return cFormType == 0x2d ? (TESNPC*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: TESNPC
@@ -1779,14 +1779,14 @@ public:
     float GetScale();              // the current scale (reference scale times base scale)
 
     uint8_t pad08[0xe0 - 0x08];
-    TESForm* m_baseObject;              // e0
+    TESForm* data_pObjectReference;              // e0
     uint8_t padE8[0x108 - 0xe8];
-    uint16_t m_refScale;                // 108 (percent)
+    uint16_t usRefScale;                // 108 (percent)
 };
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -1796,15 +1796,15 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: GetScale, condition function)
 bool Cmd_GetScale_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    if (arData.m_actionRef) {
-        afReturnValue = arData.m_actionRef->m_refScale * 0.01f;
+    if (arData.pActionRef) {
+        afReturnValue = arData.pActionRef->usRefScale * 0.01f;
         if (Script_m_bSystemOutput) {
-            TESForm* base = arData.m_actionRef->m_baseObject;
-            if (base && base->m_formType == 0x2d) {
-                const float baseScale = ((TESNPC*)base)->GetHeight(arData.m_actionRef, arData.m_actionRef->GetVisualsRace());
+            TESForm* base = arData.pActionRef->data_pObjectReference;
+            if (base && base->cFormType == 0x2d) {
+                const float baseScale = ((TESNPC*)base)->GetHeight(arData.pActionRef, arData.pActionRef->GetVisualsRace());
                 ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                 log->ConsoleLog_PrintLine("GetScale >> ( REF * BASE = CURRENT ) ( %0.2f * %0.2f = %0.2f )", afReturnValue, baseScale,
-                    arData.m_actionRef->GetScale());
+                    arData.pActionRef->GetScale());
             } else {
                 BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetScale >> %0.2f", afReturnValue);
             }
@@ -1841,7 +1841,7 @@ class TESObjectREFR : public TESForm
 // src: CommonLibF4 Script.h
 struct ConditionCheckParams
 {
-    TESObjectREFR* actionRef;
+    TESObjectREFR* pActionRef;
     unsigned char unknown008[0x60];
 };
 
@@ -1868,10 +1868,10 @@ bool Script_IsPendingDisabledReference(TESObjectREFR* reference);
 
 bool Script_GetDisabledConditionFunction(ConditionCheckParams& arData, DisableStateParameter* apParam1, void* apParam2, float& afReturnValue)
 {
-    if (arData.actionRef)
+    if (arData.pActionRef)
     {
         afReturnValue = 0.0f;
-        if ((arData.actionRef->IsDisabled() && !Script_IsPendingEnabledReference(arData.actionRef)) || Script_IsPendingDisabledReference(arData.actionRef))
+        if ((arData.pActionRef->IsDisabled() && !Script_IsPendingEnabledReference(arData.pActionRef)) || Script_IsPendingDisabledReference(arData.pActionRef))
             afReturnValue = 1.0f;
     }
     else if (apParam1)
@@ -1896,7 +1896,7 @@ public:
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
     virtual ~TESObjectREFR();
     virtual void GetFormComponentType();
     virtual void InitializeDataComponent();
@@ -2025,12 +2025,12 @@ public:
     virtual MagicTarget* GetMagicTarget();       // 3e8: the reference as a magic target
 
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -2041,8 +2041,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetDisease_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        MagicTarget* prefMT = arData.m_actionRef->GetMagicTarget();
+    if (arData.pActionRef) {
+        MagicTarget* prefMT = arData.pActionRef->GetMagicTarget();
         if (prefMT && prefMT->IsSpellTypeTarget(MagicSystem::DISEASE))
             afReturnValue = 1.0f;
     }
@@ -2111,7 +2111,7 @@ namespace ns_Script_GetClothingValueConditionFunction {
 class TESForm {
 public:
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: TESObjectREFR
@@ -2119,12 +2119,12 @@ class TESObjectREFR {
 public:
     float Actor_GetClothingValue();              // the value of the clothing the reference is
     uint8_t pad00[0xe0];
-    TESForm* m_baseForm;                // e0
+    TESForm* data_pObjectReference;                // e0
 };
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -2134,8 +2134,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: GetClothingValue, condition function)
 bool Cmd_GetClothingValue_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    TESObjectREFR* ref = arData.m_actionRef;
-    if (ref && ref->m_baseForm->m_formType == 0x2d)
+    TESObjectREFR* ref = arData.pActionRef;
+    if (ref && ref->data_pObjectReference->cFormType == 0x2d)
         afReturnValue = ref->Actor_GetClothingValue();
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetClothingValue >> %0.2f", afReturnValue);
@@ -2187,8 +2187,8 @@ class TESForm {
 public:
   virtual ~TESForm();
   char pad[0x12];
-  unsigned char formType;
-  Actor *AsActor() throw() { return formType == 0x41 ? reinterpret_cast<Actor *>(this) : 0; }
+  unsigned char cFormType;
+  Actor *AsActor() throw() { return cFormType == 0x41 ? reinterpret_cast<Actor *>(this) : 0; }
 };
 
 class Actor : public TESForm {
@@ -2243,17 +2243,17 @@ bool Script::SameFactionConditionFunction(ConditionCheckParams &arData, void *ap
 
 // @f4 0x1404c8750  shared/tesforms/gameplay/TESConditionFunctions.cpp:1274
 namespace ns_Script_SameRaceConditionFunction {
-struct Form
+struct TESBoundObject
 {
     const void* vtable;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formID;
-    uint16_t runtimeFlags;
-    uint8_t type;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
-struct Race : Form {};
+struct Race : TESBoundObject {};
 
 struct RaceComponent
 {
@@ -2262,7 +2262,7 @@ struct RaceComponent
 };
 
 // The actor-base components precede TESNPC's race component.
-struct NPC : Form
+struct NPC : TESBoundObject
 {
     std::aligned_storage<0x48, 8>::type boundObjectData;
     std::aligned_storage<0x68, 8>::type actorBaseData;
@@ -2298,10 +2298,10 @@ struct __declspec(align(16)) ReferenceVector
     float z;
 };
 
-struct ObjectReference : Form
+struct ObjectReference : TESBoundObject
 {
     const void* handleVtable;
-    uint32_t referenceCount;
+    uint32_t m_uiRefCount;
     const void* activeGraphSink;
     const void* animationGraphSink;
     const void* inventoryListSink;
@@ -2309,10 +2309,10 @@ struct ObjectReference : Form
     const void* keywordInterface;
     const void* actorValueInterface;
     ActorValueEventSource actorValueEvents;
-    void* parentCell;
-    ReferenceVector rotation;
-    ReferenceVector position;
-    const Form* baseForm;
+    void* pParentCell;
+    ReferenceVector data_Angle;
+    ReferenceVector data_Location;
+    const TESBoundObject* data_pObjectReference;
 };
 
 struct ConditionTrace;
@@ -2328,13 +2328,13 @@ bool Script_SameRaceConditionFunction(const ObjectReference* const* arData, cons
     const NPC* npc = 0;
     if (const ObjectReference* reference = *arData)
     {
-        const Form* baseForm = reference->baseForm;
-        npc = baseForm->type == 0x2d ? static_cast<const NPC*>(baseForm) : 0;
+        const TESBoundObject* baseForm = reference->data_pObjectReference;
+        npc = baseForm->cFormType == 0x2d ? static_cast<const NPC*>(baseForm) : 0;
     }
     if (apParam1)
     {
-        const Form* baseForm = apParam1->baseForm;
-        otherNPC = baseForm->type == 0x2d ? static_cast<const NPC*>(baseForm) : 0;
+        const TESBoundObject* baseForm = apParam1->data_pObjectReference;
+        otherNPC = baseForm->cFormType == 0x2d ? static_cast<const NPC*>(baseForm) : 0;
     }
     if (npc && otherNPC && npc->raceComponent.race == otherNPC->raceComponent.race)
         *afReturnValue = 1.0f;
@@ -2354,7 +2354,7 @@ class TESNPC;
 class TESForm {
 public:
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: TESNPC
@@ -2366,15 +2366,15 @@ public:
 // stand-in: TESObjectREFR
 class TESObjectREFR : public TESForm {
 public:
-    TESNPC* GetBaseNPC() { return m_baseObject->m_formType == 0x2d ? (TESNPC*)m_baseObject : 0; }
+    TESNPC* GetBaseNPC() { return data_pObjectReference->cFormType == 0x2d ? (TESNPC*)data_pObjectReference : 0; }
 
     uint8_t pad1b[0xe0 - 0x1b];
-    TESForm* m_baseObject;              // e0
+    TESForm* data_pObjectReference;              // e0
 };
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -2385,7 +2385,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_SameSex_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    TESNPC* npc = arData.m_actionRef ? arData.m_actionRef->GetBaseNPC() : 0;
+    TESNPC* npc = arData.pActionRef ? arData.pActionRef->GetBaseNPC() : 0;
     TESObjectREFR* other = (TESObjectREFR*)apParam1;
     TESNPC* otherNPC = other ? other->GetBaseNPC() : 0;
     if (npc && otherNPC && npc->GetSex() == otherNPC->GetSex())
@@ -2436,18 +2436,18 @@ class Actor;
 
 // what a detection check reports
 struct DetectionLevels {
-    int16_t m_visual;                   // 00
-    int16_t m_sound;                    // 02
+    int16_t sVisualLevel;                   // 00
+    int16_t sSoundLevel;                    // 02
 };
 
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 inline Actor* AsActor(TESObjectREFR* ref) { return ref ? ref->AsActor() : 0; }
@@ -2463,7 +2463,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -2477,12 +2477,12 @@ bool Cmd_GetDetected_Eval(ConditionCheckParams& params, void* apParam1, void* ap
     int visual = 0;
     int isoundnumber = 0;
     int light = -1;
-    Actor* pactor = params.m_actionRef ? params.m_actionRef->AsActor() : 0;
+    Actor* pactor = params.pActionRef ? params.pActionRef->AsActor() : 0;
     Actor* pdetector = AsActor((TESObjectREFR*)apParam1);
     if (pactor && pdetector && pactor->m_currentProcess && pdetector->m_currentProcess) {
         const DetectionLevels levels = pactor->RequestDetectionLevels(pdetector, DETECTION_PRIORITY_NORMAL);
-        visual = levels.m_visual;
-        isoundnumber = levels.m_sound;
+        visual = levels.sVisualLevel;
+        isoundnumber = levels.sSoundLevel;
         if (visual > 0 || isoundnumber > 0)
             afReturnValue = 1.0f;
         light = (int)pdetector->m_currentProcess->GetActorLightLevel();
@@ -2500,7 +2500,7 @@ class Actor;
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
     virtual ~TESObjectREFR();
     virtual void GetFormComponentType();
     virtual void InitializeDataComponent();
@@ -2696,7 +2696,7 @@ public:
     virtual bool IsDead(bool notEssential);  // 600: whether the actor is dead
 
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -2706,7 +2706,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -2717,8 +2717,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetDead_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* actor = arData.pActionRef->AsActor();
         if (actor && actor->IsDead(true))
             afReturnValue = 1.0f;
     }
@@ -2735,10 +2735,10 @@ class Actor;
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -2752,7 +2752,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -2763,8 +2763,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetDying_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor && pactor->GetLifeState() == 1)
             afReturnValue = 1.0f;
     }
@@ -2788,7 +2788,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -2799,13 +2799,13 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetComponentCount_Eval(ConditionCheckParams& params, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (!params.m_actionRef->TESObjectREFR_HasContainer()) {
+    if (!params.pActionRef->TESObjectREFR_HasContainer()) {
         if (Script_m_bSystemOutput)
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Calling Reference is not a Container Object");
         return true;
     }
     uint32_t uiretVal = 0;
-    params.m_actionRef->GetItemCount(uiretVal, (BGSComponent*)apParam1, true);
+    params.pActionRef->GetItemCount(uiretVal, (BGSComponent*)apParam1, true);
     afReturnValue = (float)uiretVal;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetComponentCount >> %0.2f", afReturnValue);
@@ -2888,7 +2888,7 @@ namespace ns_Script_GetItemHealthPercentConditionFunction {
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -2899,8 +2899,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetItemHealthPercent_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        const float health = arData.m_actionRef->GetItemHealthPercent();
+    if (arData.pActionRef) {
+        const float health = arData.pActionRef->GetItemHealthPercent();
         afReturnValue = health;
         if (Script_m_bSystemOutput)
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetItemHealthPercent >> %0.2f", health);
@@ -2968,11 +2968,11 @@ public:
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor (only the actor state is used here)
@@ -2984,7 +2984,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -2995,8 +2995,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetSleeping_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* actor = arData.pActionRef->AsActor();
         if (actor) {
             switch (actor->m_actorState.GetSitSleepState()) {
             case 5:
@@ -3044,11 +3044,11 @@ public:
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor (only the actor state is used here)
@@ -3060,7 +3060,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -3071,8 +3071,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetSitting_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* actor = arData.pActionRef->AsActor();
         if (actor) {
             switch (actor->m_actorState.GetSitSleepState()) {
             case 1:
@@ -3108,7 +3108,7 @@ struct NiRefObject
 {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long count;              // 0x08
+    volatile long m_uiRefCount;              // 0x08
 };
 
 struct Reference
@@ -3117,25 +3117,25 @@ struct Reference
     NiRefObject handleRefObject;   // 0x20
 };
 
-struct SmartPtr;
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, SmartPtr& out) throw();
+struct NiPointer_TESObjectREFR;
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, NiPointer_TESObjectREFR& out) throw();
 uint32_t* AIProcess_GetCurrentFurniture(void* process, uint32_t* out) throw();
 
-struct SmartPtr
+struct NiPointer_TESObjectREFR
 {
-    Reference* ptr;
-    SmartPtr() {}
-    SmartPtr& Lookup(const uint32_t* handle)
+    Reference* m_pObject;
+    NiPointer_TESObjectREFR() {}
+    NiPointer_TESObjectREFR& Lookup(const uint32_t* handle)
     {
-        ptr = 0;
+        m_pObject = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, *this);
         return *this;
     }
-    ~SmartPtr()
+    ~NiPointer_TESObjectREFR()
     {
-        if (ptr) {
-            NiRefObject* o = &ptr->handleRefObject;
-            if (((_InterlockedExchangeAdd(&o->count, -1) - 1) & 0x3ff) == 0)
+        if (m_pObject) {
+            NiRefObject* o = &m_pObject->handleRefObject;
+            if (((_InterlockedExchangeAdd(&o->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
                 o->DeleteThis();
         }
     }
@@ -3171,7 +3171,7 @@ bool LocalScript::Script_IsCurrentFurnitureRefConditionFunction(ConditionCheckPa
     uint32_t handle;
     afReturnValue = 0.0f;
     LocalActor* actor = (arData.pActionRef ? AsActor(arData.pActionRef) : 0);
-    if (actor && SmartPtr().Lookup(AIProcess_GetCurrentFurniture(actor->pCurrentProcess, &handle)).ptr == apParam1)
+    if (actor && NiPointer_TESObjectREFR().Lookup(AIProcess_GetCurrentFurniture(actor->pCurrentProcess, &handle)).m_pObject == apParam1)
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("IsCurrentFurnitureRef>> %0.2f", afReturnValue);
@@ -3207,11 +3207,11 @@ class TESForm {
 public:
     virtual ~TESForm();
 
-    TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    FormType formType;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    FormType cFormType;
 };
 
 // src: RTTI and modding community.
@@ -3250,7 +3250,7 @@ public:
 
 // src: modding community, reference handle and its resolved object.
 struct ObjectRefHandle {
-    uint32_t handle;
+    uint32_t iBits;
 };
 
 extern "C" ObjectRefHandle* AIProcess_GetCurrentFurniture(AIProcess* process, ObjectRefHandle& handle);
@@ -3263,7 +3263,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;
 
 // src: reasoned name for the subject of a condition.
 struct ConditionCheckParams {
-    TESObjectREFR* actionRef;
+    TESObjectREFR* pActionRef;
 };
 
 // src: reasoned name for the owner of a resolved furniture reference.
@@ -3290,9 +3290,9 @@ bool IsCurrentFurnitureObj(const ConditionCheckParams& context, const void* argu
 {
     *afReturnValue = 0.0f;
     const TESForm* furniture = static_cast<const TESForm*>(argument);
-    if (context.actionRef) {
-        TESObjectREFR* subjectRef = context.actionRef;
-        Actor* actor = subjectRef->formType == kActorReference ? static_cast<Actor*>(subjectRef) : nullptr;
+    if (context.pActionRef) {
+        TESObjectREFR* subjectRef = context.pActionRef;
+        Actor* actor = subjectRef->cFormType == kActorReference ? static_cast<Actor*>(subjectRef) : nullptr;
         if (actor && actor->currentProcess && furniture) {
             ObjectRefHandle handle;
             ObjectRefHandle* currentFurniture = AIProcess_GetCurrentFurniture(actor->currentProcess, handle);
@@ -3301,7 +3301,7 @@ bool IsCurrentFurnitureObj(const ConditionCheckParams& context, const void* argu
             TESObjectREFR* reference = resolvedFurniture;
             FurnitureReference owner(reference);
             if (reference) {
-                switch (furniture->formType) {
+                switch (furniture->cFormType) {
                 case kFurniture:
                 case kTerminal:
                     if (reference->baseObject != furniture) {
@@ -3334,21 +3334,21 @@ class Actor;
 // stand-in: TESObjectREFR (only the form fields are used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
-    bool GetTalkedToPC() const { return (m_formFlags >> 6) & 1; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
+    bool GetTalkedToPC() const { return (iFormFlags >> 6) & 1; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x10 - 0x08];
-    uint32_t m_formFlags;               // 10 (bit 6 on actors: talked to the player)
+    uint32_t iFormFlags;               // 10 (bit 6 on actors: talked to the player)
     uint8_t pad14[0x1a - 0x14];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 class Actor : public TESObjectREFR {};
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -3359,7 +3359,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetTalkedToPC_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    Actor* pActor = arData.m_actionRef ? arData.m_actionRef->AsActor() : (Actor*)apParam1;
+    Actor* pActor = arData.pActionRef ? arData.pActionRef->AsActor() : (Actor*)apParam1;
     if (pActor && pActor->GetTalkedToPC())
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput)
@@ -3380,9 +3380,9 @@ bool FindPapyrusObjectOnRef(TESObjectREFR* ref, void* quest, void* scriptName, G
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 class TESQuest;
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
     uint8_t pad08[0x10 - 0x08];
-    TESQuest* m_quest;                      // 10
+    TESQuest* pScopeQuest;                      // 10
 };
 
 
@@ -3390,9 +3390,9 @@ struct ConditionCheckParams {
 bool Cmd_HasVMScript_Eval(ConditionCheckParams& arData, void* apParam1, void* param2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef && apParam1) {
+    if (arData.pActionRef && apParam1) {
         void* found;
-        afReturnValue = FindPapyrusObjectOnRef(arData.m_actionRef, arData.m_quest, apParam1, BSFixedString_QEmptyString(), &found) ? 1.0f : 0.0f;
+        afReturnValue = FindPapyrusObjectOnRef(arData.pActionRef, arData.pScopeQuest, apParam1, BSFixedString_QEmptyString(), &found) ? 1.0f : 0.0f;
     }
     return true;
 }
@@ -3586,11 +3586,11 @@ public:
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -3603,7 +3603,7 @@ extern Actor* pPlayer_2;                        // the player
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -3615,8 +3615,8 @@ bool Cmd_GetFactionRankDifference_Eval(ConditionCheckParams& arData, TESForm* ap
 {
     afReturnValue = 0;
     Actor* pact = 0;
-    if (arData.m_actionRef)
-        pact = arData.m_actionRef->AsActor();
+    if (arData.pActionRef)
+        pact = arData.pActionRef->AsActor();
     Actor* other = (Actor*)apParam2;
     if (!pact || !other)
         return true;
@@ -3640,7 +3640,7 @@ namespace ns_Script_GetAlarmedConditionFunction {
 // stand-in: TESPackage (only the package type is used here)
 struct TESPackage {
     uint8_t pad00[0x24];
-    uint8_t m_packageType;              // 24 (0x15: alarm)
+    uint8_t PackData_cPackType;              // 24 (0x15: alarm)
 };
 
 class Actor;
@@ -3648,10 +3648,10 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -3662,7 +3662,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -3673,9 +3673,9 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetAlarmed_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
-        if (pactor && pactor->GetCurrentPackage() && pactor->GetCurrentPackage()->m_packageType == 0x15)
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
+        if (pactor && pactor->GetCurrentPackage() && pactor->GetCurrentPackage()->PackData_cPackType == 0x15)
             afReturnValue = 1.0f;
     }
     if (Script_m_bSystemOutput)
@@ -3710,8 +3710,8 @@ struct Sky
 	uint64_t    unk030;          // 030
 	uint64_t    unk038;          // 038
 	uint64_t    pCurrentClimate;          // 040
-	TESWeather* currentWeather;  // 048
-	TESWeather* lastWeather;     // 050
+	TESWeather* pCurrentWeather;  // 048
+	TESWeather* pLastWeather;     // 050
 	uint64_t pDefaultWeather;  // 058
 	uint64_t pOverrideWeather;  // 060
 	uint64_t pCurrentRegion;  // 068
@@ -3809,7 +3809,7 @@ struct Sky
 	uint64_t unk348;  // 348
 	uint64_t unk350;  // 350
 	uint64_t unk358;  // 358
-	float       transition;      // 360
+	float       fCurrentWeatherPct;      // 360
 };
 
 Sky* Sky_GetInstance();  // Sky singleton
@@ -3820,8 +3820,8 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 bool Script_GetIsPleasantConditionFunction(void* arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
 	Sky* pSky = Sky_GetInstance();
-	*afReturnValue = (pSky->currentWeather && pSky->currentWeather->IsPleasant()) ? pSky->transition : 0.0f;
-	*afReturnValue += (pSky->lastWeather && pSky->lastWeather->IsPleasant()) ? 1.0f - pSky->transition : 0.0f;
+	*afReturnValue = (pSky->pCurrentWeather && pSky->pCurrentWeather->IsPleasant()) ? pSky->fCurrentWeatherPct : 0.0f;
+	*afReturnValue += (pSky->pLastWeather && pSky->pLastWeather->IsPleasant()) ? 1.0f - pSky->fCurrentWeatherPct : 0.0f;
 	if (Script_m_bSystemOutput)
 		BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetIsPleasant >> %0.2f", *afReturnValue);
 	return true;
@@ -3846,10 +3846,10 @@ public:
     static Sky* Sky_GetInstance();        // the singleton
 
     uint8_t pad00[0x48];
-    TESWeather* m_currentWeather;       // 48
-    TESWeather* m_lastWeather;          // 50
+    TESWeather* pCurrentWeather;       // 48
+    TESWeather* pLastWeather;          // 50
     uint8_t pad58[0x360 - 0x58];
-    float m_weatherTransition;          // 360 (0: last weather, 1: current weather)
+    float fCurrentWeatherPct;          // 360 (0: last weather, 1: current weather)
 };
 
 
@@ -3861,8 +3861,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsCloudy_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     Sky* pSky = Sky::Sky_GetInstance();
-    afReturnValue = pSky->m_currentWeather && pSky->m_currentWeather->IsCloudy() ? pSky->m_weatherTransition : 0.0f;
-    afReturnValue = (pSky->m_lastWeather && pSky->m_lastWeather->IsCloudy() ? 1.0f - pSky->m_weatherTransition : 0.0f) + afReturnValue;
+    afReturnValue = pSky->pCurrentWeather && pSky->pCurrentWeather->IsCloudy() ? pSky->fCurrentWeatherPct : 0.0f;
+    afReturnValue = (pSky->pLastWeather && pSky->pLastWeather->IsCloudy() ? 1.0f - pSky->fCurrentWeatherPct : 0.0f) + afReturnValue;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetIsCloudy >> %0.2f", afReturnValue);
     return true;
@@ -3989,7 +3989,7 @@ namespace ns_Script_GetIsCurrentWeatherConditionFunction {
 class TESForm {
 public:
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: BGSListForm
@@ -4001,7 +4001,7 @@ public:
 // stand-in: Sky
 struct Sky {
     uint8_t pad00[0x48];
-    TESForm* m_currentWeather;          // 48
+    TESForm* pCurrentWeather;          // 48
 };
 
 Sky* Sky_GetInstance();                   // the sky singleton
@@ -4016,12 +4016,12 @@ bool Cmd_GetIsCurrentWeather_Eval(ConditionCheckParams& arData, void* apParam1, 
 {
     TESForm* form = (TESForm*)apParam1;
     afReturnValue = 0;
-    TESForm* current = Sky_GetInstance()->m_currentWeather;
+    TESForm* current = Sky_GetInstance()->pCurrentWeather;
     if (form && current) {
-        if (form->m_formType == 0x39) {
+        if (form->cFormType == 0x39) {
             if (form == current)
                 afReturnValue = 1.0f;
-        } else if (form->m_formType == 0x5e && ((BGSListForm*)form)->BGSListForm_GetItemIndex(current) != -1) {
+        } else if (form->cFormType == 0x5e && ((BGSListForm*)form)->BGSListForm_GetItemIndex(current) != -1) {
             afReturnValue = 1.0f;
         }
     }
@@ -4038,11 +4038,11 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor (only the fields used here)
@@ -4057,7 +4057,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 inline Actor* AsActor(TESObjectREFR* ref) { return ref ? ref->AsActor() : 0; }
@@ -4071,8 +4071,8 @@ bool Cmd_GetNoBleedoutRecovery_Eval(ConditionCheckParams& arData, void* apParam1
 {
     afReturnValue = 0;
     Actor* actor = 0;
-    if (arData.m_actionRef)
-        actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef)
+        actor = arData.pActionRef->AsActor();
     afReturnValue = actor && actor->GetNoBleedoutRecovery() ? 1.0f : 0.0f;
     if (actor && Script_m_bSystemOutput) {
         ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -4087,16 +4087,16 @@ namespace ns_Script_CanProduceForWorkshopConditionFunction {
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
     bool Workshop_CanProduce();               // whether the reference can produce resources for a workshop
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -4106,7 +4106,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: CanProduceForWorkshop, condition function)
 bool Cmd_CanProduceForWorkshop_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    afReturnValue = arData.m_actionRef && arData.m_actionRef->Workshop_CanProduce() ? 1.0f : 0.0f;
+    afReturnValue = arData.pActionRef && arData.pActionRef->Workshop_CanProduce() ? 1.0f : 0.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("CanProduceForWorkshop >> %0.f", afReturnValue);
     return true;
@@ -4149,7 +4149,7 @@ class Actor;
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
     virtual ~TESObjectREFR();
     virtual void GetFormComponentType();
     virtual void InitializeDataComponent();
@@ -4415,7 +4415,7 @@ public:
     virtual bool HasBeenAttacked();               // 830: whether the actor has been attacked
 
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -4425,7 +4425,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -4435,8 +4435,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: GetAttacked, condition function)
 bool Cmd_GetAttacked_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor)
             afReturnValue = (float)pactor->HasBeenAttacked();
     }
@@ -4537,10 +4537,10 @@ public:
     virtual void SetAlpha(); virtual void GetAlpha();
     virtual bool IsInCombat();             // whether this reference is in combat
 
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -4562,7 +4562,7 @@ extern CombatManager* BSTSingletonSDMBase_pinstanceS_CombatManager;    // the co
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -4574,8 +4574,8 @@ bool Cmd_GetShouldAttack_Eval(ConditionCheckParams& arData, void* apParam1, void
 {
     int shouldAttack = 0;
     Actor* target = apParam1 ? ((TESObjectREFR*)apParam1)->AsActor() : 0;
-    if (arData.m_actionRef) {
-        Actor* actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* actor = arData.pActionRef->AsActor();
         if (actor && target) {
             if (target->IsInCombat() && target->m_combatGroup) {
                 if (BSTSingletonSDMBase_pinstanceS_CombatManager->GetWantToHelpTarget(actor, target))
@@ -4598,16 +4598,16 @@ namespace ns_Script_IsHostileToActorConditionFunction {
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -4618,8 +4618,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsHostileToActor_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     Actor* target = apParam1 ? ((TESObjectREFR*)apParam1)->AsActor() : 0;
-    if (arData.m_actionRef) {
-        Actor* actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* actor = arData.pActionRef->AsActor();
         if (actor && target)
             afReturnValue = (float)actor->GetHostileToActor(target);
     }
@@ -4707,14 +4707,14 @@ public:
 class TESObjectREFR : public TESForm {
 public:
     uint8_t pad20[0xb8 - 0x20];
-    TESObjectCELL* m_parentCell;        // b8
+    TESObjectCELL* pParentCell;        // b8
     uint8_t padC0[0xe0 - 0xc0];
-    TESForm* m_baseObject;              // e0
+    TESForm* data_pObjectReference;              // e0
 };
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -4728,8 +4728,8 @@ bool Cmd_GetInCell_Eval(ConditionCheckParams& arData, TESForm* apParam1, TESForm
     TESObjectCELL* cell = apParam1 ? apParam1->AsCell() : 0;
     TESObjectREFR* ref = apParam2 ? apParam2->AsReference() : 0;
     if (!ref)
-        ref = arData.m_actionRef;
-    if (ref && cell && ref->m_parentCell == cell)
+        ref = arData.pActionRef;
+    if (ref && cell && ref->pParentCell == cell)
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetInCell >> %0.2f", afReturnValue);
@@ -4766,7 +4766,7 @@ enum class ENUM_FORM_ID
 class TESForm
 {
 public:
-    ENUM_FORM_ID GetFormType() const { return static_cast<ENUM_FORM_ID>(formType); }   // src: CommonLibF4 TESForms.h
+    ENUM_FORM_ID GetFormType() const { return static_cast<ENUM_FORM_ID>(cFormType); }   // src: CommonLibF4 TESForms.h
 
     // True for the form types of placed references: REFR, ACHR, the projectiles and hazards.
     bool IsReferenceType() const
@@ -4790,7 +4790,7 @@ public:
     }
 
     unsigned char unknown000[0x1A];
-    uint8_t formType;                    // src: CommonLibF4 TESForms.h
+    uint8_t cFormType;                    // src: CommonLibF4 TESForms.h
 };
 
 class TESObjectREFR : public TESForm
@@ -4800,7 +4800,7 @@ class TESObjectREFR : public TESForm
 // src: CommonLibF4 Script.h
 struct ConditionCheckParams
 {
-    TESObjectREFR* actionRef;
+    TESObjectREFR* pActionRef;
     unsigned char unknown008[0x60];
 };
 
@@ -4823,7 +4823,7 @@ bool Script_GetInWorldspaceConditionFunction(ConditionCheckParams& arData, TESFo
     afReturnValue = 0.0f;
     TESObjectREFR* reference = apParam2;
     if (!(apParam2 && apParam2->IsReferenceType()))
-        reference = arData.actionRef;
+        reference = arData.pActionRef;
     if (apParam1)
     {
         if (apParam1->GetFormType() == ENUM_FORM_ID::kWRLD)
@@ -4862,7 +4862,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -4874,7 +4874,7 @@ bool Cmd_GetInSameCell_Eval(ConditionCheckParams& arData, TESForm* apParam1, voi
 {
     afReturnValue = 0;
     TESObjectREFR* targetRef = apParam1 ? apParam1->AsReference() : 0;
-    TESObjectCELL* prefcell = arData.m_actionRef ? arData.m_actionRef->pParentCell : 0;
+    TESObjectCELL* prefcell = arData.pActionRef ? arData.pActionRef->pParentCell : 0;
     TESObjectCELL* targetCell = targetRef ? targetRef->pParentCell : 0;
     if (prefcell && targetCell && prefcell == targetCell)
         afReturnValue = 1.0f;
@@ -4892,17 +4892,17 @@ class TESObjectREFR;
 // stand-in: TESForm (only the form type is used here)
 class TESForm {
 public:
-    TESNPC* AsNPC() { return m_formType == 0x2d ? (TESNPC*)this : 0; }
-    TESClass* AsClass() { return m_formType == 0x0d ? (TESClass*)this : 0; }
-    TESObjectCELL* AsCell() { return m_formType == 0x3f ? (TESObjectCELL*)this : 0; }
+    TESNPC* AsNPC() { return cFormType == 0x2d ? (TESNPC*)this : 0; }
+    TESClass* AsClass() { return cFormType == 0x0d ? (TESClass*)this : 0; }
+    TESObjectCELL* AsCell() { return cFormType == 0x3f ? (TESObjectCELL*)this : 0; }
     TESObjectREFR* AsReference() {
-        const int formType = m_formType;
+        const int formType = cFormType;
         return formType >= 0x40 && formType <= 0x49 ? (TESObjectREFR*)this : 0;
     }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: TESNPC (only the class is used here)
@@ -4924,7 +4924,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -4936,8 +4936,8 @@ bool Cmd_GetIsClass_Eval(ConditionCheckParams& arData, TESForm* apParam1, void* 
 {
     afReturnValue = 0;
     TESNPC* npc = 0;
-    if (arData.m_actionRef)
-        npc = arData.m_actionRef->m_baseObject->AsNPC();
+    if (arData.pActionRef)
+        npc = arData.pActionRef->m_baseObject->AsNPC();
     TESClass* cls = apParam1 ? apParam1->AsClass() : 0;
     if (npc && cls && npc->m_class == cls)
         afReturnValue = 1.0f;
@@ -4949,17 +4949,17 @@ bool Cmd_GetIsClass_Eval(ConditionCheckParams& arData, TESForm* apParam1, void* 
 
 // @f4 0x1404cab00  shared/tesforms/gameplay/TESConditionFunctions.cpp:2701
 namespace ns_Script_GetIsRaceConditionFunction {
-struct Form
+struct TESBoundObject
 {
     const void* vtable;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formID;
-    uint16_t runtimeFlags;
-    uint8_t type;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
-struct Race : Form {};
+struct Race : TESBoundObject {};
 
 struct RaceComponent
 {
@@ -4968,7 +4968,7 @@ struct RaceComponent
 };
 
 // The actor-base components precede TESNPC's race component.
-struct NPC : Form
+struct NPC : TESBoundObject
 {
     std::aligned_storage<0x48, 8>::type boundObjectData;
     std::aligned_storage<0x68, 8>::type actorBaseData;
@@ -5004,10 +5004,10 @@ struct __declspec(align(16)) ReferenceVector
     float z;
 };
 
-struct ObjectReference : Form
+struct ObjectReference : TESBoundObject
 {
     const void* handleVtable;
-    uint32_t referenceCount;
+    uint32_t m_uiRefCount;
     const void* activeGraphSink;
     const void* animationGraphSink;
     const void* inventoryListSink;
@@ -5015,10 +5015,10 @@ struct ObjectReference : Form
     const void* keywordInterface;
     const void* actorValueInterface;
     ActorValueEventSource actorValueEvents;
-    void* parentCell;
-    ReferenceVector rotation;
-    ReferenceVector position;
-    const Form* baseForm;
+    void* pParentCell;
+    ReferenceVector data_Angle;
+    ReferenceVector data_Location;
+    const TESBoundObject* data_pObjectReference;
 };
 
 struct ConditionTrace;
@@ -5026,7 +5026,7 @@ extern ConditionTrace* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 void ConsoleLog_PrintLine(ConditionTrace* trace, const char* format, ...);
 
-bool Script_GetIsRaceConditionFunction(const ObjectReference* const* arData, const Form* apParam1, const void*, float* afReturnValue)
+bool Script_GetIsRaceConditionFunction(const ObjectReference* const* arData, const TESBoundObject* apParam1, const void*, float* afReturnValue)
 {
     const uint32_t zero = 0;
     memcpy(afReturnValue, &zero, sizeof(*afReturnValue));
@@ -5034,11 +5034,11 @@ bool Script_GetIsRaceConditionFunction(const ObjectReference* const* arData, con
     const NPC* npc = 0;
     if (const ObjectReference* reference = *arData)
     {
-        const Form* baseForm = reference->baseForm;
-        npc = baseForm->type == 0x2d ? static_cast<const NPC*>(baseForm) : 0;
+        const TESBoundObject* baseForm = reference->data_pObjectReference;
+        npc = baseForm->cFormType == 0x2d ? static_cast<const NPC*>(baseForm) : 0;
     }
     if (apParam1)
-        race = apParam1->type == 0x11 ? static_cast<const Race*>(apParam1) : 0;
+        race = apParam1->cFormType == 0x11 ? static_cast<const Race*>(apParam1) : 0;
     if (npc && race && npc->raceComponent.race == race)
         *afReturnValue = 1.0f;
 
@@ -5073,7 +5073,7 @@ namespace ns_Script_GetIsSexConditionFunction {
 class TESForm {
 public:
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: TESNPC (the actor base)
@@ -5086,12 +5086,12 @@ public:
 class TESObjectREFR {
 public:
     uint8_t pad00[0xe0];
-    TESForm* m_baseForm;                // e0
+    TESForm* data_pObjectReference;                // e0
 };
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -5102,8 +5102,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetIsSex_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        TESNPC* pnpc = arData.m_actionRef->m_baseForm->m_formType == 0x2d ? (TESNPC*)arData.m_actionRef->m_baseForm : 0;
+    if (arData.pActionRef) {
+        TESNPC* pnpc = arData.pActionRef->data_pObjectReference->cFormType == 0x2d ? (TESNPC*)arData.pActionRef->data_pObjectReference : 0;
         if (pnpc && pnpc->GetSex() == (int32_t)(uintptr_t)apParam1)
             afReturnValue = 1.0f;
     }
@@ -5154,38 +5154,38 @@ struct ActorBase : Form {
     TESRace* race;
 };
 
-struct Reference : Form {
+struct TESObjectREFR : Form {
     uint8_t field_1b[0xe0 - 0x1b];
-    Form* baseObject;
+    Form* data_pObjectReference;
 };
 
 struct DiagnosticOutput;
 
-struct ConditionContext {
-    Reference* subject;
+struct ConditionCheckParams {
+    TESObjectREFR* pActionRef;
 };
 
-extern Reference* pIsPlayableRaceRef;
+extern TESObjectREFR* pIsPlayableRaceRef;
 extern float fIsPlayableRace;
 extern DiagnosticOutput* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern void ConsoleLog_PrintLine(DiagnosticOutput*, const char*, ...);
 
-inline ActorBase* GetActorBase(Reference* subject)
+inline ActorBase* GetActorBase(TESObjectREFR* subject)
 {
-    if (subject->baseObject->formType != 0x2d)
+    if (subject->data_pObjectReference->formType != 0x2d)
         return 0;
-    return static_cast<ActorBase*>(subject->baseObject);
+    return static_cast<ActorBase*>(subject->data_pObjectReference);
 }
 
-bool Script_GetIsPlayableRaceConditionFunction(ConditionContext* arData, void*, void*, float* afReturnValue)
+bool Script_GetIsPlayableRaceConditionFunction(ConditionCheckParams* arData, void*, void*, float* afReturnValue)
 {
-    if (pIsPlayableRaceRef == arData->subject) {
+    if (pIsPlayableRaceRef == arData->pActionRef) {
         *afReturnValue = fIsPlayableRace;
     } else {
         *afReturnValue = 0.0f;
-        if (arData->subject) {
-            ActorBase* pnpc = GetActorBase(arData->subject);
+        if (arData->pActionRef) {
+            ActorBase* pnpc = GetActorBase(arData->pActionRef);
             if (pnpc) {
                 TESRace* prace = pnpc->race;
                 if (prace && prace->IsPlayable(0))
@@ -5193,7 +5193,7 @@ bool Script_GetIsPlayableRaceConditionFunction(ConditionContext* arData, void*, 
             }
         }
         float value = *afReturnValue;
-        pIsPlayableRaceRef = arData->subject;
+        pIsPlayableRaceRef = arData->pActionRef;
         fIsPlayableRace = value;
     }
     if (Script_m_bSystemOutput) {
@@ -5222,7 +5222,7 @@ public:
 // stand-in: TESObjectREFR (virtuals up to Actor's faction query; only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     virtual ~TESObjectREFR();
     virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent();
@@ -5295,14 +5295,14 @@ public:
     virtual bool IsInFaction(const TESFaction* faction);   // 850
 
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 class Actor : public TESObjectREFR {};
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 // the last query, kept because conditions often ask the same thing many times in a row
@@ -5319,17 +5319,17 @@ bool Cmd_GetInFaction_Eval(ConditionCheckParams& arData, TESForm* apParam1, void
 {
     afReturnValue = 0;
     TESFaction* faction = apParam1 ? apParam1->AsFaction() : 0;
-    if (arData.m_actionRef == pInFactionRef && faction == pFaction) {
+    if (arData.pActionRef == pInFactionRef && faction == pFaction) {
         afReturnValue = fInFaction;
     } else {
-        if (!arData.m_actionRef)
+        if (!arData.pActionRef)
             return true;
-        Actor* pact = arData.m_actionRef->AsActor();
+        Actor* pact = arData.pActionRef->AsActor();
         if (!pact)
             return true;
         if (pact->IsInFaction(faction))
             afReturnValue = 1.0f;
-        TESObjectREFR* ref = arData.m_actionRef;
+        TESObjectREFR* ref = arData.pActionRef;
         float value = afReturnValue;
         pFaction = faction;
         pInFactionRef = ref;
@@ -5470,10 +5470,10 @@ enum class ENUM_FORM_ID
 class TESForm
 {
 public:
-    ENUM_FORM_ID GetFormType() const { return static_cast<ENUM_FORM_ID>(formType); }   // src: CommonLibF4 TESForms.h
+    ENUM_FORM_ID GetFormType() const { return static_cast<ENUM_FORM_ID>(cFormType); }   // src: CommonLibF4 TESForms.h
 
     unsigned char unknown000[0x1A];
-    uint8_t formType;                    // src: CommonLibF4 TESForms.h
+    uint8_t cFormType;                    // src: CommonLibF4 TESForms.h
 };
 
 class BGSVoiceType;
@@ -5487,7 +5487,7 @@ public:
 // src: CommonLibF4 Script.h
 struct ConditionCheckParams
 {
-    TESObjectREFR* actionRef;
+    TESObjectREFR* pActionRef;
     unsigned char unknown008[0x60];
 };
 
@@ -5509,17 +5509,17 @@ int BGSListForm_GetItemIndex(TESForm* list, BGSVoiceType* form);
 bool Script_GetIsVoiceTypeConditionFunction(ConditionCheckParams& arData, TESForm* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0.0f;
-    if (arData.actionRef)
+    if (arData.pActionRef)
     {
         BGSVoiceType* pcompvoice;
-        if (arData.actionRef == pOPTvoiceref)
+        if (arData.pActionRef == pOPTvoiceref)
         {
             pcompvoice = pOPTvoice;
         }
         else
         {
-            pcompvoice = arData.actionRef->GetVoiceType();
-            pOPTvoiceref = arData.actionRef;
+            pcompvoice = arData.pActionRef->GetVoiceType();
+            pOPTvoiceref = arData.pActionRef;
             pOPTvoice = pcompvoice;
         }
         if (apParam1)
@@ -5733,7 +5733,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -5746,8 +5746,8 @@ bool Cmd_GetIsUsedItem_Eval(ConditionCheckParams& arData, void* apParam1, void* 
     TESForm* item = (TESForm*)apParam1;
     afReturnValue = 0;
     if (item) {
-        if ((item->IsReference() && arData.m_actionRef == (TESObjectREFR*)item)
-                || (item->m_formType == 0x5e && ((BGSListForm*)item)->GetItemIndex(arData.m_actionRef) >= 0))
+        if ((item->IsReference() && arData.pActionRef == (TESObjectREFR*)item)
+                || (item->m_formType == 0x5e && ((BGSListForm*)item)->GetItemIndex(arData.pActionRef) >= 0))
             afReturnValue = 1.0f;
     }
     if (Script_m_bSystemOutput)
@@ -5758,14 +5758,14 @@ bool Cmd_GetIsUsedItem_Eval(ConditionCheckParams& arData, void* apParam1, void* 
 
 // @f4 0x1404cb190  shared/tesforms/gameplay/TESConditionFunctions.cpp:3113
 namespace ns_Script_GetIsUsedItemTypeConditionFunction {
-struct Data {
+struct TESBoundObject {
     uint8_t pad0[0x1a];
-    uint8_t type;
+    uint8_t cFormType;
 };
 
 struct Ref {
     uint8_t pad0[0xe0];
-    Data* data;
+    TESBoundObject* data;
 };
 
 struct IFormFactory {
@@ -5787,7 +5787,7 @@ bool GetIsUsedItemType(Ref** arData, uint64_t apParam1, void* apParam2, float& a
 {
     afReturnValue = 0.0f;
     if (*arData) {
-        IFormFactory* pfactory = IFormFactory_GetFormFactory((*arData)->data->type);
+        IFormFactory* pfactory = IFormFactory_GetFormFactory((*arData)->data->cFormType);
         if (pfactory) {
             if (pfactory->GetObjectType() == (int)apParam1) {
                 afReturnValue = 1.0f;
@@ -5860,7 +5860,7 @@ class TESObjectREFR : public TESForm
 // src: CommonLibF4 Script.h
 struct ConditionCheckParams
 {
-    TESObjectREFR* actionRef;
+    TESObjectREFR* pActionRef;
     unsigned char unknown008[0x60];
 };
 
@@ -5882,7 +5882,7 @@ bool Script_GetIsRefConditionFunction(ConditionCheckParams& arData, TESForm* apP
     TESForm* reference = 0;
     if (apParam1 && apParam1->IsReferenceType())
         reference = apParam1;
-    if (arData.actionRef && reference && arData.actionRef == reference)
+    if (arData.pActionRef && reference && arData.pActionRef == reference)
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput)
         ConsoleLog::GetSingleton()->ConsoleLog_PrintLine("GetIsRef >> %0.2f", afReturnValue);
@@ -5897,10 +5897,10 @@ namespace ns_Script_GetFactionRankConditionFunction {
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
@@ -5918,7 +5918,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -5929,8 +5929,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetFactionRank_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = -1.0f;
-    if (arData.m_actionRef) {
-        Actor* pact = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pact = arData.pActionRef->AsActor();
         if (pact) {
             TESForm* faction = (TESForm*)apParam1;
             if (faction && faction->m_formType == 0xe)
@@ -6028,17 +6028,17 @@ namespace ns_Script_GetLevelConditionFunction {
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
     uint16_t GetCalcLevel(bool adjust);    // the level of a leveled reference
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -6049,9 +6049,9 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetLevel_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
-        afReturnValue = (float)(pactor ? pactor->GetLevel() : arData.m_actionRef->GetCalcLevel(false));
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
+        afReturnValue = (float)(pactor ? pactor->GetLevel() : arData.pActionRef->GetCalcLevel(false));
     }
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetLevel >> %0.2f", afReturnValue);
@@ -6097,16 +6097,16 @@ namespace ns_Script_GetAlertConditionFunction {
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -6117,8 +6117,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetIsAlerted_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor) {
             afReturnValue = (float)pactor->GetAlert();
             if (Script_m_bSystemOutput)
@@ -6132,7 +6132,7 @@ bool Cmd_GetIsAlerted_Eval(ConditionCheckParams& arData, void* apParam1, void* a
 // @f4 0x1404cb5d0  shared/tesforms/gameplay/TESConditionFunctions.cpp:3404
 namespace ns_Script_GetPlayerControlsDisabledConditionFunction {
 struct BSFixedString {
-    void *entry;
+    void *pData;
     void BSFixedString_ctor();
     const char *BSFixedString_QString() const;
     void BSFixedString_dtor();
@@ -6211,11 +6211,11 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor (only the fields used here)
@@ -6229,7 +6229,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -6240,8 +6240,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsWeaponMagicOut_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor) {
             if (pactor->GetWeaponState() >= 3 || pactor->GetWeaponState() == 2)
                 afReturnValue = 1.0f;
@@ -6279,8 +6279,8 @@ struct WeaponForm {
 
 // The query handed to the list owner.  src: reasoned name
 struct ListQuery {
-    float* m_pOut;   // +0x00
-    void** m_pArg;   // +0x08
+    float* afReturnValue;   // +0x00
+    void** pformlist;   // +0x08
 };
 
 // Writes the fraction of the weapon list that matches the argument.
@@ -6296,8 +6296,8 @@ bool Script_IsWeaponInListConditionFunction(WeaponForm** self, void* apParam1, v
         WeaponForm* pactor = form->m_uc1a == 0x41 ? form : NULL;
         if (pactor != NULL && pactor->m_pListOwner300 != NULL && arg != NULL) {
             ListQuery query;
-            query.m_pOut = afReturnValue;
-            query.m_pArg = &arg;
+            query.afReturnValue = afReturnValue;
+            query.pformlist = &arg;
             AIProcess_ForEachEquippedWeapon_lambda_4e813d3c(pactor->m_pListOwner300, &query);
         }
     }
@@ -6424,10 +6424,10 @@ class NiAVObject;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: the node of an actor's skeleton the test uses
@@ -6452,7 +6452,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -6463,7 +6463,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsFacingUp_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    Actor* pactor = arData.m_actionRef ? arData.m_actionRef->AsActor() : 0;
+    Actor* pactor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
     if (pactor) {
         NiAVObject* p3d = pactor->TESObjectREFR_Get3D();
         NiAVObject* proot = pactor->TESObjectREFR_GetActorBone(p3d, FixedStrings_strBip01Spine.BSFixedString_QString());
@@ -6533,11 +6533,11 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor (only the fields used here)
@@ -6551,7 +6551,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -6562,8 +6562,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetKnockedState_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor) {
             switch (pactor->GetKnockState()) {
             case 0:
@@ -6591,11 +6591,11 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor (only the fields used here)
@@ -6609,7 +6609,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -6620,8 +6620,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetKnockStateEnum_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = -1.0f;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor)
             afReturnValue = (float)pactor->GetKnockState();
     }
@@ -6646,37 +6646,37 @@ public:
 struct BGSObjectInstance {
     void BGSObjectInstance_ctor_TESForm(TESForm* object, TBO_InstanceData* data);    // the constructor
 
-    TESForm* m_object;                  // 00
-    TBO_InstanceData* m_instanceData;   // 08
+    TESForm* pObject;                  // 00
+    TBO_InstanceData* spInstanceData;   // 08
 };
 
 // stand-in: the attack data key returned by GetWeaponEquipIndex
-struct AttackStateKey {
-    AttackStateKey(const AttackStateKey& other);
+struct BGSEquipIndex {
+    BGSEquipIndex(const BGSEquipIndex& other);
 
-    uint32_t m_value;                   // 00
+    uint32_t uiIndex;                   // 00
 };
 
 // stand-in: TESObjectREFR (only the form type is used here)
 class Actor;
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
 class Actor : public TESObjectREFR {
 public:
-    AttackStateKey GetWeaponEquipIndex(const BGSObjectInstance& weapon);  // the attack key for a weapon
+    BGSEquipIndex GetWeaponEquipIndex(const BGSObjectInstance& weapon);  // the attack key for a weapon
     int32_t GetAttackState(uint32_t key);                            // the attack state for a key
 };
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -6687,13 +6687,13 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetAttackState_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* actor = arData.pActionRef->AsActor();
         if (actor) {
             BGSObjectInstance weapon;
             weapon.BGSObjectInstance_ctor_TESForm(0, 0);
-            afReturnValue = (float)actor->GetAttackState(actor->GetWeaponEquipIndex(weapon).m_value);
-            TBO_InstanceData* data = weapon.m_instanceData;
+            afReturnValue = (float)actor->GetAttackState(actor->GetWeaponEquipIndex(weapon).uiIndex);
+            TBO_InstanceData* data = weapon.spInstanceData;
             if (data && _InterlockedDecrement(&data->m_refCount) == 0)
                 delete data;
         }
@@ -6725,10 +6725,10 @@ public:
     uint8_t GetFormType() const { return cFormType; }
 
     void* pVtable;
-    TESFileArray* pSourceFiles;
-    uint32_t uiFormFlags;
-    uint32_t uiFormID;
-    uint16_t usInGameFormFlags;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
     uint8_t cFormType;
 };
 
@@ -6761,7 +6761,7 @@ public:
     uint64_t qwReferenceHeader[28]; // not read here
     TESForm* pObjectReference;
     uint64_t qwLocation[3]; // not read here
-    ExtraDataList* pExtraList;
+    ExtraDataList* spExtraList;
 };
 
 class ConsoleLog
@@ -6801,7 +6801,7 @@ bool Script::IsWeaponSkillTypeConditionFunction(ConditionCheckParams& arData, vo
     if (pRef->GetObjectReference()->GetFormType() == TESForm::kWeaponFormType)
     {
         TESObjectWEAP* pweap = static_cast<TESObjectWEAP*>(pRef->GetObjectReference());
-        TBO_InstanceData* pInstanceData = pRef->pExtraList->GetInstanceData();
+        TBO_InstanceData* pInstanceData = pRef->spExtraList->GetInstanceData();
         if (pweap)
         {
             if (apParam1)
@@ -6861,7 +6861,7 @@ enum PackageType : signed char {
 };
 struct TESPackage {
   char formAndPackageFlags[0x24];
-  PackageType type;
+  PackageType PackData_cPackType;
 };
 struct Actor : TESObjectREFR {
   char actorData[0x300 - sizeof(TESObjectREFR)];
@@ -6871,8 +6871,8 @@ struct Actor : TESObjectREFR {
 inline Actor *asActor(TESObjectREFR *ref) {
   return ref->cFormType == ACHR_ID ? static_cast<Actor *>(ref) : 0;
 }
-struct ConditionContext {
-  TESObjectREFR *subject;
+struct ConditionCheckParams {
+  TESObjectREFR *pActionRef;
 };
 struct ConsoleManager {
   void ConsoleLog_PrintLine(const char *, ...);
@@ -6880,13 +6880,13 @@ struct ConsoleManager {
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern ConsoleManager *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 // src: STRING "GetCurrentAIPackage"
-bool GetCurrentAIPackage(const ConditionContext &arData, void *, void *,
+bool GetCurrentAIPackage(const ConditionCheckParams &arData, void *, void *,
                          float &afReturnValue) {
   afReturnValue = 0.0f;
-  if (arData.subject) {
-    Actor *actor = asActor(arData.subject);
+  if (arData.pActionRef) {
+    Actor *actor = asActor(arData.pActionRef);
     if (actor && actor->currentProcess && actor->GetCurrentPackage()) {
-      switch (actor->GetCurrentPackage()->type) {
+      switch (actor->GetCurrentPackage()->PackData_cPackType) {
       case Explore:
         afReturnValue = 0.0f;
         break;
@@ -6995,12 +6995,12 @@ extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 struct TESForm {
     uint64_t vtable;
-    uint64_t SourceFiles_pArray;
-    uint32_t flags;
-    uint32_t formID;
+    uint64_t SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     uint8_t unk18;
     uint8_t unk19;
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 bool Actor_IsWaiting(TESForm* actor);
@@ -7011,7 +7011,7 @@ bool Script_IsWaitingConditionFunction(TESForm** arData, void* apParam1, void* a
     *(uint32_t*)afReturnValue = 0;
     TESForm* form = *arData;
     if (form) {
-        TESForm* actor = form->formType == 0x41 ? form : 0;
+        TESForm* actor = form->cFormType == 0x41 ? form : 0;
         if (actor && Actor_IsWaiting(actor)) {
             *afReturnValue = 1.0f;
         }
@@ -7053,7 +7053,7 @@ class TESForm
 {
 public:
 	enum FormType { kNone };
-	FormType GetFormType() const { return (FormType)formType; }
+	FormType GetFormType() const { return (FormType)cFormType; }
 	bool IsReferenceType() const
 	{
 		switch (GetFormType())
@@ -7069,9 +7069,9 @@ public:
 	uint64_t unk00;     // 00
 	uint64_t SourceFiles_pArray;     // 08
 	uint32_t iFormFlags;     // 10
-	uint32_t formID;    // 14
+	uint32_t iFormID;    // 14
 	uint16_t sInGameFormFlags;     // 18
-	uint8_t  formType;  // 1A
+	uint8_t  cFormType;  // 1A
 };
 
 class Actor : public TESForm {};
@@ -7124,7 +7124,7 @@ bool Script::GetCrimeConditionFunction(ConditionCheckParams& arData, void* apPar
 	TESForm* ref = arData.pActionRef;
 	if (ref)
 	{
-		Actor* actor = ref->formType == 0x41 ? static_cast<Actor*>(ref) : 0;
+		Actor* actor = ref->cFormType == 0x41 ? static_cast<Actor*>(ref) : 0;
 		if (actor && criminal)
 		{
 			bool bFound;
@@ -7149,11 +7149,11 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor (only the fields used here)
@@ -7167,7 +7167,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -7178,8 +7178,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsGuard_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pact = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pact = arData.pActionRef->AsActor();
         if (pact && pact->IsGuard())
             afReturnValue = 1.0f;
     }
@@ -7195,16 +7195,16 @@ namespace ns_Script_GetStaminaPercentageConditionFunction {
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -7214,8 +7214,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: GetStaminaPercentage, condition function)
 bool Cmd_GetStaminaPercentage_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    if (arData.m_actionRef) {
-        Actor* actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* actor = arData.pActionRef->AsActor();
         if (actor) {
             const float stamina = actor->GetStaminaPercentage();
             afReturnValue = stamina;
@@ -7246,7 +7246,7 @@ extern "C" void ConsoleLog_PrintLine(void* logger, const char* format, ...);
 // The form reached through the slot.  src: reasoned name
 struct HealthForm {
     uint8_t pad00[0x1a];
-    uint8_t formType;  // 0x1a
+    uint8_t cFormType;  // 0x1a
 };
 
 // Writes the form's health percentage to the out value.
@@ -7255,7 +7255,7 @@ bool HealthForm_GetPercentage(layout::ConditionCheckParams* arData, void* apPara
 {
     HealthForm* form = (HealthForm*)arData->pActionRef;
     if (form != NULL) {
-        HealthForm* found = form->formType == 0x41 ? form : NULL;
+        HealthForm* found = form->cFormType == 0x41 ? form : NULL;
         if (found != NULL) {
             float value = Actor_GetHealthPercentage(found);
             *afReturnValue = value;
@@ -7275,7 +7275,7 @@ class Actor;
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
     virtual ~TESObjectREFR();
     virtual void GetFormComponentType();
     virtual void InitializeDataComponent();
@@ -7357,7 +7357,7 @@ public:
     virtual bool IsTalking();               // 270: whether the actor is talking
 
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -7367,7 +7367,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -7378,8 +7378,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsTalking_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* actor = arData.pActionRef->AsActor();
         if (actor && actor->IsTalking())
             afReturnValue = 1.0f;
     }
@@ -7393,7 +7393,7 @@ bool Cmd_IsTalking_Eval(ConditionCheckParams& arData, void* apParam1, void* apPa
 namespace ns_Script_GetCurrentAIProcedureConditionFunction {
 struct TESPackage {
   char packageState[0xc0];
-  int procedureTable;
+  int ePROCEDURE_TYPE;
 };
 extern const int *Procedure_Action[];
 struct Actor : TESObjectREFR {
@@ -7404,8 +7404,8 @@ struct Actor : TESObjectREFR {
 inline Actor *asActor(TESObjectREFR *ref) {
   return ref->cFormType == ACHR_ID ? static_cast<Actor *>(ref) : 0;
 }
-struct ConditionContext {
-  TESObjectREFR *subject;
+struct ConditionCheckParams {
+  TESObjectREFR *pActionRef;
 };
 struct ConsoleManager {
   void ConsoleLog_PrintLine(const char *, ...);
@@ -7413,13 +7413,13 @@ struct ConsoleManager {
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern ConsoleManager *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 // src: STRING "GetCurrentAIProcedure"
-bool GetCurrentAIProcedure(const ConditionContext &arData, void *, void *,
+bool GetCurrentAIProcedure(const ConditionCheckParams &arData, void *, void *,
                            float &afReturnValue) {
   afReturnValue = 0.0f;
-  if (arData.subject) {
-    Actor *actor = asActor(arData.subject);
+  if (arData.pActionRef) {
+    Actor *actor = asActor(arData.pActionRef);
     if (actor && actor->currentProcess && actor->GetCurrentPackage()) {
-      int table = actor->GetCurrentPackage()->procedureTable;
+      int table = actor->GetCurrentPackage()->ePROCEDURE_TYPE;
       int index = actor->currentProcess->GetProcedureIndexRunning();
       switch (Procedure_Action[table][index]) {
       case 0:
@@ -7579,16 +7579,16 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: TESPackage
 struct TESPackage {
     uint8_t pad00[0x24];
-    int8_t m_packageType;               // 24
+    int8_t PackData_cPackType;               // 24
     uint8_t pad25[0xcc - 0x25];
     int32_t m_warningLevel;             // cc (trespass packages)
 };
@@ -7615,7 +7615,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -7626,12 +7626,12 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetTrespassWarningLevel_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = -1.0f;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor) {
             TESPackage* pbasepack = pactor->GetCurrentPackage();
             if (pbasepack) {
-                const int type = pbasepack->m_packageType;
+                const int type = pbasepack->PackData_cPackType;
                 if (type != 0xe) {
                     if (type == 0x17)
                         afReturnValue = (float)pbasepack->m_warningLevel;
@@ -7759,16 +7759,16 @@ namespace ns_Script_IsContinuingPackagePCNearConditionFunction {
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -7779,8 +7779,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsContinuingPackagePCNear_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor)
             afReturnValue = (float)pactor->IsContinuingPackageforPC();
     }
@@ -7794,20 +7794,20 @@ bool Cmd_IsContinuingPackagePCNear_Eval(ConditionCheckParams& arData, void* apPa
 namespace ns_Script_CanHaveFlamesConditionFunction {
 
 // stand-in: the flame data a 3D model can have
-struct FlameNodeData {
-    bool CanHaveFlames() const { return (m_flags >> 4) & 1; }
+struct BSXFlags {
+    bool CanHaveFlames() const { return (m_iValue >> 4) & 1; }
 
     uint8_t pad00[0x18];
-    uint32_t m_flags;                   // 18
+    uint32_t m_iValue;                   // 18
 };
 
-FlameNodeData* BSXFlags_Find(NiAVObject* object);   // the flame data of a 3D model
+BSXFlags* BSXFlags_Find(NiAVObject* object);   // the flame data of a 3D model
 
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
     virtual ~TESObjectREFR();
     virtual void GetFormComponentType();
     virtual void InitializeDataComponent();
@@ -7951,12 +7951,12 @@ public:
     virtual NiAVObject* Get3D();        // 460: the reference's 3D
 
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -7967,8 +7967,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_CanHaveFlames_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        FlameNodeData* pbsx = BSXFlags_Find(arData.m_actionRef->Get3D());
+    if (arData.pActionRef) {
+        BSXFlags* pbsx = BSXFlags_Find(arData.pActionRef->Get3D());
         if (pbsx && pbsx->CanHaveFlames())
             afReturnValue = 1.0f;
     }
@@ -8201,16 +8201,16 @@ public:
 };
 
 // stand-in: the package data that names the template a package was made from
-struct PackageTemplateData {
+struct TESCustomPackageData {
     uint8_t pad00[0x30];
-    TESPackage* m_template;             // 30
+    TESPackage* pTemplateParent;             // 30
 };
 
 // stand-in: TESPackage
 class TESPackage : public TESForm {
 public:
     bool GetIsCreated();               // whether the package takes its data from the reference
-    PackageTemplateData* GetCustomPackageData();   // the template data, if any
+    TESCustomPackageData* GetCustomPackageData();   // the template data, if any
 };
 
 TESPackage* ExtraDataList_GetPackageExtra(ExtraDataList* list);     // the package stored in the reference's extra data
@@ -8218,13 +8218,13 @@ TESPackage* ExtraDataList_GetPackageExtra(ExtraDataList* list);     // the packa
 // stand-in: TESObjectREFR (only the form type and the extra data are used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
     uint8_t pad1B[0x100 - 0x1b];
-    ExtraDataList* m_extraList;         // 100
+    ExtraDataList* spExtraList;         // 100
 };
 
 // stand-in: Actor
@@ -8235,7 +8235,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -8247,19 +8247,19 @@ bool Cmd_GetIsCurrentPackage_Eval(ConditionCheckParams& arData, void* apParam1, 
 {
     afReturnValue = 0;
     Actor* actor = 0;
-    if (arData.m_actionRef)
-        actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef)
+        actor = arData.pActionRef->AsActor();
     TESPackage* ppackage = apParam1 ? ((TESForm*)apParam1)->AsPackage() : 0;
     if (actor && ppackage) {
         TESPackage* pactorpack = actor->GetPackageSetAsPcurrent();
         if (pactorpack) {
             if (pactorpack->GetIsCreated()) {
-                TESPackage* ppackageExtra = ExtraDataList_GetPackageExtra(actor->m_extraList);
+                TESPackage* ppackageExtra = ExtraDataList_GetPackageExtra(actor->spExtraList);
                 if (ppackageExtra)
                     pactorpack = ppackageExtra;
             }
             if (pactorpack) {
-                if (pactorpack == ppackage || (pactorpack->GetCustomPackageData() && pactorpack->GetCustomPackageData()->m_template == ppackage))
+                if (pactorpack == ppackage || (pactorpack->GetCustomPackageData() && pactorpack->GetCustomPackageData()->pTemplateParent == ppackage))
                     afReturnValue = 1.0f;
             }
         }
@@ -8350,17 +8350,17 @@ bool Cmd_IsPCAMurderer_Eval(ConditionCheckParams& arData, void* apParam1, void* 
 
 // @f4 0x1404cd420  shared/tesforms/gameplay/TESConditionFunctions.cpp:1035
 namespace ns_Script_GetLockedConditionFunction {
-struct Lock
+struct REFR_LOCK
 {
     char pad00[0x10];
-    uint8_t flags;              // 0x10: bit 0 = locked
+    uint8_t cFlags;              // 0x10: bit 0 = locked
 };
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
-Lock* TESObjectREFR_GetLock(void* reference);
-bool REFR_LOCK_IsBroken(Lock* lock);
+REFR_LOCK* TESObjectREFR_GetLock(void* reference);
+bool REFR_LOCK_IsBroken(REFR_LOCK* lock);
 void ConsoleLog_PrintLine(void* log, const char* format, ...);
 
 // Condition function GetLocked (src: STRING "GetLocked >> %0.f"): 2 when REFR_LOCK_IsBroken accepts the lock,
@@ -8370,12 +8370,12 @@ bool Script_GetLockedConditionFunction(layout::ConditionCheckParams* arData, voi
     *afReturnValue = 0.0f;
     if (arData->pActionRef)
     {
-        Lock* lock = TESObjectREFR_GetLock(arData->pActionRef);
+        REFR_LOCK* lock = TESObjectREFR_GetLock(arData->pActionRef);
         if (lock)
         {
             if (REFR_LOCK_IsBroken(lock))
                 *afReturnValue = 2.0f;
-            else if (lock->flags & 1)
+            else if (lock->cFlags & 1)
                 *afReturnValue = 1.0f;
         }
     }
@@ -8403,7 +8403,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -8414,10 +8414,10 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetLockLevel_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        REFR_LOCK* pLock = arData.m_actionRef->TESObjectREFR_GetLock();
+    if (arData.pActionRef) {
+        REFR_LOCK* pLock = arData.pActionRef->TESObjectREFR_GetLock();
         if (pLock)
-            afReturnValue = (float)pLock->GetLevel(arData.m_actionRef);
+            afReturnValue = (float)pLock->GetLevel(arData.pActionRef);
     }
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetLockLevel >> %0.f", afReturnValue);
@@ -8459,10 +8459,10 @@ namespace ns_Script_GetEquippedConditionFunction {
 // class; the byte at 0x1a is the form-type id the code tests).
 struct TESForm {
     void* vtbl;             // 0x000
-    uint64_t SourceFiles_pArray;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint16_t sInGameFormFlags;
-    uint8_t formType;       // 0x01a, form-type id
+    uint8_t cFormType;       // 0x01a, form-type id
 };
 
 // The vtable slots the function dispatches through.  The byte at 0x170 is the virtual predicate consulted before
@@ -8496,8 +8496,8 @@ extern void BGSListForm_ForEachInList_CheckIfItemIsEquippedFunctor(TESForm* form
 extern bool TESObjectREFR_WearingObject(void* inventory, TESForm* form, int flags);
 
 struct Scratch {
-    float value;
-    void* holder;
+    float fReturn;
+    void* rRef;
 };
 
 bool Script_GetEquippedConditionFunction(ConditionCheckParams& arData, TESForm* apParam1, float apParam2, float* afReturnValue)
@@ -8505,13 +8505,13 @@ bool Script_GetEquippedConditionFunction(ConditionCheckParams& arData, TESForm* 
     *afReturnValue = 0.0f;
     if (arData.pActionRef && apParam1)
     {
-        if (apParam1->formType == 0x5e)
+        if (apParam1->cFormType == 0x5e)
         {
             Scratch func;
-            func.holder = arData.pActionRef;
-            func.value = 0.0f;
-            BGSListForm_ForEachInList_CheckIfItemIsEquippedFunctor(apParam1, &func.value);
-            *afReturnValue = func.value;
+            func.rRef = arData.pActionRef;
+            func.fReturn = 0.0f;
+            BGSListForm_ForEachInList_CheckIfItemIsEquippedFunctor(apParam1, &func.fReturn);
+            *afReturnValue = func.fReturn;
         }
         else
         {
@@ -8536,10 +8536,10 @@ class Actor;
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
@@ -8552,7 +8552,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -8563,8 +8563,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsSwimming_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pact = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pact = arData.pActionRef->AsActor();
         if (pact && pact->m_state.DoGetMoveModeBits(0x400))
             afReturnValue = 1.0f;
     }
@@ -8612,9 +8612,9 @@ namespace ns_Script_IsInListConditionFunction {
 class TESObjectREFR {
 public:
     uint8_t pad000[0xe0];
-    TESForm* m_baseObject;              // 0e0
+    TESForm* data_pObjectReference;              // 0e0
     uint8_t pad0e8[0x100 - 0xe8];
-    ExtraDataList* m_extraList;         // 100
+    ExtraDataList* spExtraList;         // 100
 };
 
 
@@ -8622,7 +8622,7 @@ TESForm* ExtraDataList_GetLevCreaOriginalBase(ExtraDataList* extraList);   // th
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -8634,10 +8634,10 @@ bool Cmd_IsInList_Eval(ConditionCheckParams& arData, void* apParam1, void* apPar
 {
     afReturnValue = 0;
     BGSListForm* list = (BGSListForm*)apParam1;
-    if (arData.m_actionRef && list) {
-        TESForm* form = ExtraDataList_GetLevCreaOriginalBase(arData.m_actionRef->m_extraList);
+    if (arData.pActionRef && list) {
+        TESForm* form = ExtraDataList_GetLevCreaOriginalBase(arData.pActionRef->spExtraList);
         if (!form)
-            form = arData.m_actionRef->m_baseObject;
+            form = arData.pActionRef->data_pObjectReference;
         if (form && list->GetItemIndex(form) >= 0)
             afReturnValue = 1.0f;
     }
@@ -8652,19 +8652,19 @@ namespace ns_Script_GetDestroyedConditionFunction {
 // stand-in: TESObjectREFR (only the form fields used here)
 class TESObjectREFR {
 public:
-    bool IsDestroyed() const { return (m_formFlags >> 23) & 1; }
-    bool IsActor() const { return m_formType == 0x41; }
+    bool IsDestroyed() const { return (iFormFlags >> 23) & 1; }
+    bool IsActor() const { return cFormType == 0x41; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x10 - 0x08];
-    uint32_t m_formFlags;               // 10
+    uint32_t iFormFlags;               // 10
     uint8_t pad14[0x1a - 0x14];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -8675,7 +8675,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetDestroyed_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef && arData.m_actionRef->IsDestroyed())
+    if (arData.pActionRef && arData.pActionRef->IsDestroyed())
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetDestroyed >> %.0f", afReturnValue);
@@ -8819,17 +8819,17 @@ public:
     virtual void GetMagicCaster();
     virtual MagicTarget* GetMagicTarget();       // 3e8 the magic target of the reference
 
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 class Actor : public TESObjectREFR {};
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -8840,8 +8840,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_HasMagicEffect_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* actor = arData.pActionRef->AsActor();
         EffectSetting* effect = (EffectSetting*)apParam1;
         if (actor && effect && actor->GetMagicTarget()->HasEffect(effect))
             afReturnValue = 1.0f;
@@ -8859,7 +8859,7 @@ struct Arg3;
 
 struct Object
 {
-	unsigned __int64 u0;
+	unsigned __int64 pActionRef;
 };
 
 struct Arg3
@@ -8871,12 +8871,12 @@ unsigned char TESObjectREFR_GetAction(unsigned __int64, unsigned int);
 
 unsigned char Script_GetDefaultOpenConditionFunction(Object* arData, void*, void*, Arg3* afReturnValue)
 {
-	if (!arData->u0)
+	if (!arData->pActionRef)
 	{
 	return 0;
 	}
 	afReturnValue->u0 = 0;
-	unsigned char action = TESObjectREFR_GetAction(arData->u0, OBJECT_ACTION_OPEN_BY_DEFAULT);
+	unsigned char action = TESObjectREFR_GetAction(arData->pActionRef, OBJECT_ACTION_OPEN_BY_DEFAULT);
 	unsigned __int64 v0 = action;
 	if ((unsigned char)v0)
 	{
@@ -9028,17 +9028,17 @@ public:
     virtual void GetMagicCaster();
     virtual MagicTarget* GetMagicTarget();       // 3e8 the magic target of the reference
 
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 class Actor : public TESObjectREFR {};
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -9049,8 +9049,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsSpellTarget_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* actor = arData.pActionRef->AsActor();
         MagicItem* spell = (MagicItem*)apParam1;
         if (actor && spell && actor->GetMagicTarget()->IsSpellTarget(spell))
             afReturnValue = 1.0f;
@@ -9068,10 +9068,10 @@ class Actor;
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 class SpellItem;
@@ -9091,7 +9091,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -9102,8 +9102,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetSpellUsageNum_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor && apParam1)
             afReturnValue = pactor->m_spellUsage.MagicTarget_GetUsageMonitorEffectMagnitude((SpellItem*)apParam1);
     }
@@ -9210,8 +9210,8 @@ bool Script::GetTotalPersuasionNumberConditionFunction(ConditionCheckParams& arD
 // @f4 0x1404cdfd0  shared/tesforms/gameplay/TESConditionFunctions.cpp:8521
 namespace ns_Script_HasEquippedSpellConditionFunction {
 
-struct Holder {
-    Form* form;
+struct ConditionCheckParams {
+    Form* pActionRef;
 };
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -9220,13 +9220,13 @@ extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 void ConsoleLog_PrintLine(void* log, const char* format, ...);
 bool Actor_HasCastableSpell(Form* actor);
 
-bool HasEquippedSpell(Holder* arData, uint32_t apParam1, void* apParam2, float& afReturnValue)
+bool HasEquippedSpell(ConditionCheckParams* arData, uint32_t apParam1, void* apParam2, float& afReturnValue)
 {
     Form* pactor = 0;
     afReturnValue = 0.0f;
-    if (arData->form) {
-        if (arData->form->formType == 0x41) {
-            pactor = arData->form;
+    if (arData->pActionRef) {
+        if (arData->pActionRef->formType == 0x41) {
+            pactor = arData->pActionRef;
         }
     }
     if (apParam1 <= 3 && pactor) {
@@ -9320,10 +9320,10 @@ public:
     virtual void ClearAll3DUpdateFlags(); virtual void AdjustItemWeight(); virtual void AddObjecttoContainer(); virtual void GetLookingAtLocation();
     virtual MagicCaster* GetMagicCaster(int32_t source);
 
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -9335,7 +9335,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -9347,7 +9347,7 @@ bool Cmd_GetCurrentCastingType_Eval(ConditionCheckParams& arData, void* apParam1
 {
     const int32_t source = (int32_t)(intptr_t)apParam1;
     afReturnValue = 0;
-    Actor* actor = arData.m_actionRef ? arData.m_actionRef->AsActor() : 0;
+    Actor* actor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
     MagicItem* spell = 0;
     if (actor) {
         spell = actor->GetMagicCaster(source)->m_currentSpell;
@@ -9483,10 +9483,10 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -9498,7 +9498,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -9510,8 +9510,8 @@ bool Cmd_GetCurrentDeliveryType_Eval(ConditionCheckParams& arData, void* apParam
 {
     afReturnValue = 0;
     Actor* pactor = 0;
-    if (arData.m_actionRef)
-        pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef)
+        pactor = arData.pActionRef->AsActor();
     const int32_t source = (int32_t)(intptr_t)apParam1;
     if ((uint32_t)source > 3 || !pactor)
         return false;
@@ -9533,11 +9533,11 @@ class MagicItem;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor (only the fields used here)
@@ -9550,7 +9550,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -9562,8 +9562,8 @@ bool Cmd_IsCurrentSpell_Eval(ConditionCheckParams& arData, int32_t apParam1, Mag
 {
     afReturnValue = 0;
     Actor* actor = 0;
-    if (arData.m_actionRef)
-        actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef)
+        actor = arData.pActionRef->AsActor();
     if (apParam1 >= 0 && apParam1 <= 3 && actor && actor->m_selectedSpells[apParam1] == apParam2)
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput)
@@ -9594,10 +9594,10 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -9609,7 +9609,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -9620,8 +9620,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_SpellHasKeyword_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* actor = arData.pActionRef->AsActor();
         BGSKeyword* keyword = (BGSKeyword*)apParam2;
         if (actor && keyword) {
             MagicItem* spell = actor->m_selectedSpells[(int32_t)(intptr_t)apParam1];
@@ -9948,10 +9948,10 @@ namespace ns_Script_GetIsClassDefaultConditionFunction {
 // stand-in: TESForm (only the form type is used here)
 class TESForm {
 public:
-    TESForm* AsClass() { return m_formType == 0xd ? this : 0; }
+    TESForm* AsClass() { return cFormType == 0xd ? this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: PlayerCharacter
@@ -9998,7 +9998,7 @@ namespace ns_Script_GetGhostConditionFunction {
 struct TESForm
 {
     char pad00[0x1a];
-    uint8_t formType;      // 1a
+    uint8_t cFormType;      // 1a
 };
 
 
@@ -10015,7 +10015,7 @@ bool GetGhost(TESForm** arData, void* apParam1, void* apParam2, float* afReturnV
     if (*arData)
     {
         TESForm* form = *arData;
-        Actor* pactor = form->formType == kFormType_ACHR ? (Actor*)form : NULL;
+        Actor* pactor = form->cFormType == kFormType_ACHR ? (Actor*)form : NULL;
         if (pactor && Actor_GetGhost(pactor))
             *afReturnValue = 1.0f;
     }
@@ -10306,7 +10306,7 @@ extern TESObjectREFR* pPlayer_2;    // the player
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -10317,7 +10317,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetFriendHit_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    Actor* actor = arData.m_actionRef ? arData.m_actionRef->AsActor() : 0;
+    Actor* actor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
     if (actor) {
         const int32_t hits = CountRecentFriendHits(actor->m_extraList);
         afReturnValue = (float)hits;
@@ -10353,14 +10353,14 @@ public:
 
 struct BSFixedString
 {
-    const char* text;
+    const char* pData;
 };
 
 struct FindStatByCRC
 {
     void* vtable;
-    BSFixedString key;
-    uint32_t statId;
+    BSFixedString strResult;
+    uint32_t uiTargetCRC;
 };
 
 extern "C" {
@@ -10390,8 +10390,8 @@ bool Script::GetPCMiscStatConditionFunction(ConditionCheckParams& arData, void* 
     int ival = 0;
     FindStatByCRC crcfinder;
     crcfinder.vtable = MiscStatManager_FindStatByCRC_vftable;
-    BSFixedString_ctor(&crcfinder.key);
-    crcfinder.statId = (uint32_t)(uintptr_t)apParam1;
+    BSFixedString_ctor(&crcfinder.strResult);
+    crcfinder.uiTargetCRC = (uint32_t)(uintptr_t)apParam1;
     MiscStatManager_VisitStats(&crcfinder);
 
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
@@ -10400,7 +10400,7 @@ bool Script::GetPCMiscStatConditionFunction(ConditionCheckParams& arData, void* 
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
 
-    if (crcfinder.key.text != BSFixedString_QEmptyString_empty.text && MiscStatManager_GetValue(&crcfinder.key, &ival)) {
+    if (crcfinder.strResult.pData != BSFixedString_QEmptyString_empty.pData && MiscStatManager_GetValue(&crcfinder.strResult, &ival)) {
         float result = (float)ival;
         afReturnValue = result;
         if (Script_m_bSystemOutput != 0) {
@@ -10411,7 +10411,7 @@ bool Script::GetPCMiscStatConditionFunction(ConditionCheckParams& arData, void* 
             ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Misc stat %d does not exist!", (uint32_t)(uintptr_t)apParam1);
     }
 
-    BSFixedString_dtor(&crcfinder.key);
+    BSFixedString_dtor(&crcfinder.strResult);
     return true;
 }
 }   // namespace ns_Script_GetPCMiscStatConditionFunction
@@ -10419,30 +10419,30 @@ bool Script::GetPCMiscStatConditionFunction(ConditionCheckParams& arData, void* 
 // @f4 0x1404cf660  shared/tesforms/gameplay/TESConditionFunctions.cpp:5586
 namespace ns_Script_GetPairedAnimationConditionFunction {
 // stand-in: ObjectRefHandle (a handle to a reference)
-struct ObjectRefHandle {
-    ObjectRefHandle() : m_handle(0) {}
-    ObjectRefHandle(const ObjectRefHandle& other) : m_handle(other.m_handle) {}
+struct BSPointerHandle_TESObjectREFR {
+    BSPointerHandle_TESObjectREFR() : iBits(0) {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& other) : iBits(other.iBits) {}
 
-    uint32_t m_handle;                  // 00
+    uint32_t iBits;                  // 00
 };
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    ObjectRefHandle TESObjectREFR_GetHandle();    // the reference's handle
+    BSPointerHandle_TESObjectREFR TESObjectREFR_GetHandle();    // the reference's handle
 };
 
 // stand-in: the manager that tracks paired animations
 class PairedAnimationManager {
 public:
-    bool BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(const ObjectRefHandle& handle);  // whether the reference is in a paired animation
+    bool BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(const BSPointerHandle_TESObjectREFR& handle);  // whether the reference is in a paired animation
 };
 
 extern PairedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;      // the paired animation manager
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -10453,7 +10453,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetPairedAnimation_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     PairedAnimationManager* manager = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
-    afReturnValue = (float)manager->BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(arData.m_actionRef->TESObjectREFR_GetHandle());
+    afReturnValue = (float)manager->BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(arData.pActionRef->TESObjectREFR_GetHandle());
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Paired animation = %.02f", afReturnValue);
     return true;
@@ -10467,10 +10467,10 @@ class Actor;
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
@@ -10483,7 +10483,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -10491,8 +10491,8 @@ struct ConditionCheckParams {
 bool Cmd_GetIdleDoneOnce_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor && pactor->m_currentProcess && pactor->m_currentProcess->GetIdleDoneOnce())
             afReturnValue = 1.0f;
     }
@@ -10508,16 +10508,16 @@ class TESFileArray;
 struct TESForm
 {
     void* vtable;
-    TESFileArray* sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
+    TESFileArray* SourceFiles;
+    unsigned int iFormFlags;
+    unsigned int iFormID;
+    unsigned short sInGameFormFlags;
+    unsigned char cFormType;
 };
 
 struct ConditionCheckParams
 {
-    TESForm* subject;
+    TESForm* pActionRef;
 };
 
 bool Actor_HasNoRumors(TESForm* actor);
@@ -10525,10 +10525,10 @@ bool Actor_HasNoRumors(TESForm* actor);
 bool Script_GetNoRumorsConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
     *(unsigned int*)afReturnValue = 0;
-    TESForm* subject = arData.subject;
+    TESForm* subject = arData.pActionRef;
     if (subject)
     {
-        TESForm* actor = subject->formType == 0x41 ? subject : 0;
+        TESForm* actor = subject->cFormType == 0x41 ? subject : 0;
         if (actor && Actor_HasNoRumors(actor))
             *afReturnValue = 1.0f;
     }
@@ -10544,16 +10544,16 @@ class TESFileArray;
 struct TESForm
 {
     void* vtable;
-    TESFileArray* sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
+    TESFileArray* SourceFiles;
+    unsigned int iFormFlags;
+    unsigned int iFormID;
+    unsigned short sInGameFormFlags;
+    unsigned char cFormType;
 };
 
 struct ConditionCheckParams
 {
-    TESForm* subject;
+    TESForm* pActionRef;
 };
 
 bool Actor_IsSeatedOnMount(TESForm* actor);
@@ -10561,10 +10561,10 @@ bool Actor_IsSeatedOnMount(TESForm* actor);
 bool Script_IsActorRidingMountConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
     *(unsigned int*)afReturnValue = 0;
-    TESForm* subject = arData.subject;
+    TESForm* subject = arData.pActionRef;
     if (subject)
     {
-        TESForm* actor = subject->formType == 0x41 ? subject : 0;
+        TESForm* actor = subject->cFormType == 0x41 ? subject : 0;
         if (actor && Actor_IsSeatedOnMount(actor))
             *afReturnValue = 1.0f;
     }
@@ -10580,16 +10580,16 @@ class TESFileArray;
 struct TESForm
 {
     void* vtable;
-    TESFileArray* sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
+    TESFileArray* SourceFiles;
+    unsigned int iFormFlags;
+    unsigned int iFormID;
+    unsigned short sInGameFormFlags;
+    unsigned char cFormType;
 };
 
 struct ConditionCheckParams
 {
-    TESForm* subject;
+    TESForm* pActionRef;
 };
 
 bool Actor_IsBeingRidden(TESForm* actor);
@@ -10597,10 +10597,10 @@ bool Actor_IsBeingRidden(TESForm* actor);
 bool Script_IsActorBeingRiddenConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
     *(unsigned int*)afReturnValue = 0;
-    TESForm* subject = arData.subject;
+    TESForm* subject = arData.pActionRef;
     if (subject)
     {
-        TESForm* actor = subject->formType == 0x41 ? subject : 0;
+        TESForm* actor = subject->cFormType == 0x41 ? subject : 0;
         if (actor && Actor_IsBeingRidden(actor))
             *afReturnValue = 1.0f;
     }
@@ -10617,12 +10617,12 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type and the cell are used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
     uint8_t pad1b[0xb8 - 0x1b];
-    TESObjectCELL* m_parentCell;        // b8
+    TESObjectCELL* pParentCell;        // b8
 };
 
 // stand-in: Actor
@@ -10636,7 +10636,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -10647,10 +10647,10 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsInDangerousWater_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef && arData.m_actionRef->AsActor()) {
-        Actor* pactor = arData.m_actionRef->AsActor();
-        if (pactor && pactor->IsInWater() && pactor->m_parentCell && pactor->m_parentCell->GetWaterType()
-                && pactor->m_parentCell->GetWaterType()->GetDangerous()) {
+    if (arData.pActionRef && arData.pActionRef->AsActor()) {
+        Actor* pactor = arData.pActionRef->AsActor();
+        if (pactor && pactor->IsInWater() && pactor->pParentCell && pactor->pParentCell->GetWaterType()
+                && pactor->pParentCell->GetWaterType()->GetDangerous()) {
             afReturnValue = 1.0f;
         }
     }
@@ -10676,9 +10676,9 @@ namespace ns_Script_IsPlayersLastRiddenMountConditionFunction {
 // Script_IsPlayersLastRiddenMountConditionFunction: condition function: 1.0 when the subject's handle equals the player's
 // current target handle, 0.0 otherwise. Always succeeds.
 
-struct ObjectHandle
+struct BSPointerHandle_TESObjectREFR
 {
-    unsigned int value;
+    unsigned int iBits;
 };
 
 class PlayerCharacter
@@ -10969,24 +10969,24 @@ public:
     virtual void CheckCast();
     virtual void CheckTempModifiers();
     virtual void SetLastRiddenMount();
-    virtual ObjectHandle* GetTargetHandle(ObjectHandle* a_out);
+    virtual BSPointerHandle_TESObjectREFR* GetTargetHandle(BSPointerHandle_TESObjectREFR* a_out);
 };
 
 extern PlayerCharacter* pPlayer_2;
 
 struct ConditionSubject;
 
-ObjectHandle* TESObjectREFR_GetHandle(ConditionSubject* a_subject, ObjectHandle* a_out);
+BSPointerHandle_TESObjectREFR* TESObjectREFR_GetHandle(ConditionSubject* a_subject, BSPointerHandle_TESObjectREFR* a_out);
 
 bool Script_IsPlayersLastRiddenMountConditionFunction(ConditionSubject** a_subject, void* apParam1, void* apParam2, float& a_result)
 {
     float* result = &a_result;
     ConditionSubject** subject = a_subject;
     *result = 0.0f;
-    ObjectHandle targetHandle;
-    ObjectHandle* target = pPlayer_2->GetTargetHandle(&targetHandle);
-    ObjectHandle subjectHandle;
-    if (TESObjectREFR_GetHandle(*subject, &subjectHandle)->value == target->value) {
+    BSPointerHandle_TESObjectREFR targetHandle;
+    BSPointerHandle_TESObjectREFR* target = pPlayer_2->GetTargetHandle(&targetHandle);
+    BSPointerHandle_TESObjectREFR subjectHandle;
+    if (TESObjectREFR_GetHandle(*subject, &subjectHandle)->iBits == target->iBits) {
         *result = 1.0f;
     }
     return true;
@@ -11053,16 +11053,16 @@ namespace ns_Script_IsEssentialConditionFunction {
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -11070,9 +11070,9 @@ struct ConditionCheckParams {
 bool Cmd_IsEssential_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef->AsActor()) {
-        if (arData.m_actionRef) {
-            Actor* pact = arData.m_actionRef->AsActor();
+    if (arData.pActionRef->AsActor()) {
+        if (arData.pActionRef) {
+            Actor* pact = arData.pActionRef->AsActor();
             if (pact && pact->GetEssential(false))
                 afReturnValue = 1.0f;
         }
@@ -11084,7 +11084,7 @@ bool Cmd_IsEssential_Eval(ConditionCheckParams& arData, void* apParam1, void* ap
 // @f4 0x1404cfbe0  shared/tesforms/gameplay/TESConditionFunctions.cpp:5881
 struct FormObject {
     char pad[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 struct FormHolder {
@@ -11096,7 +11096,7 @@ bool FormHolder::Script_IsActorConditionFunction(void* a, void* b, float* result
 {
     *result = 0.0f;
     FormObject* f = form;
-    FormObject* match = f->formType == 0x41 ? f : 0;
+    FormObject* match = f->cFormType == 0x41 ? f : 0;
     if (match)
         *result = 1.0f;
     return true;
@@ -11219,27 +11219,27 @@ struct Form
     uint8_t type;
 };
 
-struct Reference
+struct TESObjectREFR
 {
     uint8_t referenceState[0xe0];
-    Form* baseForm;
+    Form* data_pObjectReference;
 };
 
-struct ConditionSubject
+struct ConditionCheckParams
 {
-    Reference* reference;
+    TESObjectREFR* pActionRef;
 };
 
 const Form* BGSTalkingActivator_GetTempRef(const Form* baseForm);
 
-bool Script_GetTalkingActivatorActorConditionFunction(const ConditionSubject& arData, const Form* apParam1, void*, void* afReturnValue)
+bool Script_GetTalkingActivatorActorConditionFunction(const ConditionCheckParams& arData, const Form* apParam1, void*, void* afReturnValue)
 {
     const float noMatch = 0.0f;
     memcpy(afReturnValue, &noMatch, sizeof(noMatch));
-    Reference* reference = arData.reference;
-    if (reference && reference->baseForm->type == 0x1c)
+    TESObjectREFR* reference = arData.pActionRef;
+    if (reference && reference->data_pObjectReference->type == 0x1c)
     {
-        if (BGSTalkingActivator_GetTempRef(reference->baseForm) == apParam1)
+        if (BGSTalkingActivator_GetTempRef(reference->data_pObjectReference) == apParam1)
         {
             const float match = 1.0f;
             memcpy(afReturnValue, &match, sizeof(match));
@@ -11253,22 +11253,22 @@ bool Script_GetTalkingActivatorActorConditionFunction(const ConditionSubject& ar
 namespace ns_Script_GetHitLocationConditionFunction {
 // stand-in: HitData (what the actor was last hit by)
 struct HitData {
-    bool IsCritical() const { return (m_flags >> 3) & 1; }
+    bool IsCritical() const { return (uiFlags >> 3) & 1; }
 
     uint8_t pad00[0xc4];
-    uint32_t m_flags;                   // c4
+    uint32_t uiFlags;                   // c4
     uint8_t pad0c8[0xd0 - 0xc8];
-    int32_t m_location;                 // d0
+    int32_t eDamageLimb;                 // d0
 };
 class Actor;
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -11279,7 +11279,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -11287,10 +11287,10 @@ struct ConditionCheckParams {
 bool Cmd_GetHitLocation_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = -1.0f;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor && pactor->GetLastHitData())
-            afReturnValue = (float)pactor->GetLastHitData()->m_location;
+            afReturnValue = (float)pactor->GetLastHitData()->eDamageLimb;
     }
     return true;
 }
@@ -11499,10 +11499,10 @@ class Actor;
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -11513,7 +11513,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -11524,9 +11524,9 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetCauseofDeath_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = -1.0f;
-    if (arData.m_actionRef->AsActor()) {
-        if (arData.m_actionRef) {
-            Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef->AsActor()) {
+        if (arData.pActionRef) {
+            Actor* pactor = arData.pActionRef->AsActor();
             if (pactor)
                 afReturnValue = (float)pactor->TESObjectREFR_GetCauseofDeath();
         }
@@ -11542,11 +11542,11 @@ namespace ns_Script_IsLimbGoneConditionFunction {
 struct Form
 {
     const void* vtable;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formID;
-    uint16_t runtimeFlags;
-    uint8_t type;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
 struct Actor : Form {};
@@ -11557,7 +11557,7 @@ bool Script_IsLimbGoneConditionFunction(const Form* const* arData, uint32_t apPa
     memset(afReturnValue, 0, sizeof(*afReturnValue));
     if (const Form* form = *arData)
     {
-        const Actor* actor = form->type == 0x41 ? static_cast<const Actor*>(form) : 0;
+        const Actor* actor = form->cFormType == 0x41 ? static_cast<const Actor*>(form) : 0;
         if (actor && TESObjectREFR_GetDismembered(static_cast<const Actor*>(form), apParam1))
             *afReturnValue = 1.0f;
     }
@@ -11673,10 +11673,10 @@ public:
     virtual void DoMoveToHigh(); virtual void TryMoveToMiddleLow(); virtual void TryChangeSkyCellActorsProcessLevel(); virtual void SetDisplayGeometry();
     virtual void TryUpdateActorLastSeenTime(); virtual void SaveGameTest(); virtual void GetSaveParentCell(); virtual void SetParentCell();
     ObjectRefHandle GetHandle();    // the handle of this reference
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -11690,7 +11690,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -11701,7 +11701,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsKiller_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    Actor* pactor = arData.m_actionRef ? arData.m_actionRef->AsActor() : 0;
+    Actor* pactor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
     TESObjectREFR* killer = (TESObjectREFR*)apParam1;
     if (pactor) {
         if (pactor->IsDead(false) && killer) {
@@ -11734,11 +11734,11 @@ class TESFileArray;
 struct Actor
 {
     const ActorVtable* vtable;
-    TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formId;
-    uint16_t runtimeFlags;
-    uint8_t formType;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 
     ActorProcess* GetProcess() const
     {
@@ -11783,7 +11783,7 @@ bool Script_GetKillerObjectConditionFunction(ConditionCheckParams& arData, const
     Actor* reference = arData.pActionRef;
     if (reference)
     {
-        Actor* pactor = reference->formType == 0x41 ? reference : 0;
+        Actor* pactor = reference->cFormType == 0x41 ? reference : 0;
         if (pactor && pactor->GetProcess() && pactor->vtable->isCombatReady(pactor, false) && apParam1)
         {
             WeaponInstance* instance = ExtraDataList_GetDismembermentExtra(pactor->GetExtraData())->pDeathObject;
@@ -11950,7 +11950,7 @@ struct Arg3;
 
 struct Object
 {
-	unsigned __int64 u0;
+	unsigned __int64 pActionRef;
 };
 
 struct Arg3
@@ -11960,7 +11960,7 @@ struct Arg3
 
 unsigned char Script_ExistsConditionFunction(Object* arData, unsigned __int64 apParam1, void*, Arg3* afReturnValue)
 {
-	unsigned __int64 v0 = arData->u0;
+	unsigned __int64 v0 = arData->pActionRef;
 	if (v0)
 	{
 	if (v0 != apParam1)
@@ -11987,9 +11987,9 @@ bool Script_DoesNotExistConditionFunction(const layout::ConditionCheckParams* ar
 
 // @f4 0x1404d04a0  shared/tesforms/gameplay/TESConditionFunctions.cpp:6309
 namespace ns_Script_GetGroupMemberCountConditionFunction {
-struct ActorStats {
+struct CombatGroup {
     uint8_t unk00[0x30];
-    uint32_t level;
+    uint32_t MemberArray_iSize;
 };
 
 class TESObjectREFR {
@@ -12236,7 +12236,7 @@ public:
     virtual void ReloadWeapon();
     virtual void UseAmmo();
     virtual void CalculateCachedOwnerIsInCombatantFaction();
-    virtual ActorStats* GetStats();
+    virtual CombatGroup* GetStats();
 
     uint8_t unk08[0x12];
     uint8_t formType;
@@ -12251,9 +12251,9 @@ bool Script_GetGroupMemberCountConditionFunction(TESObjectREFR* const& arData, v
     afReturnValue = 0;
     TESObjectREFR* actor = arData ? AsActor(arData) : 0;
     if (actor) {
-        ActorStats* pgroup = actor->GetStats();
+        CombatGroup* pgroup = actor->GetStats();
         if (pgroup) {
-            afReturnValue = static_cast<float>(pgroup->level);
+            afReturnValue = static_cast<float>(pgroup->MemberArray_iSize);
         }
     }
     return true;
@@ -12275,20 +12275,20 @@ struct SourceObject
 {
     SourceVtable* m_pVtable;    // +0x00
     char pad08[0x12];           // +0x08
-    unsigned char m_ucField1A;  // +0x1A
+    unsigned char cFormType;  // +0x1A
 };
 
 // The object that holds the source.  src: reasoned name
 struct ValueOwner
 {
-    SourceObject* m_pField0;  // +0x00
+    SourceObject* pActionRef;  // +0x00
 };
 
 // The record the value is read from.  src: reasoned name
 struct ValueRecord
 {
     char pad0[0x18];
-    unsigned int m_uiField18;  // +0x18
+    unsigned int TargetArray_iSize;  // +0x18
 };
 
 // Reads the source's value into the caller's slot when it is the wanted kind.
@@ -12297,15 +12297,15 @@ bool Script_GetGroupTargetCountConditionFunction(ValueOwner* self, void* aArg2, 
 {
     *(int*)aOut = 0;
 
-    SourceObject* source = self->m_pField0;
+    SourceObject* source = self->pActionRef;
     if (source)
     {
-        SourceObject* pactor = (source->m_ucField1A == 0x41) ? source : NULL;
+        SourceObject* pactor = (source->cFormType == 0x41) ? source : NULL;
         if (pactor)
         {
             ValueRecord* pgroup = (ValueRecord*)pactor->m_pVtable->m_pGetValue(pactor);
             if (pgroup)
-                *aOut = (float)pgroup->m_uiField18;
+                *aOut = (float)pgroup->TargetArray_iSize;
         }
     }
     return true;
@@ -12318,10 +12318,10 @@ class Actor;
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
@@ -12334,7 +12334,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -12342,8 +12342,8 @@ struct ConditionCheckParams {
 bool Cmd_GetPlantedExplosive_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor && pactor->m_currentProcess)
             afReturnValue = (float)pactor->m_currentProcess->GetPlantedExplosive();
     }
@@ -12408,16 +12408,16 @@ namespace ns_Script_GetFactionRelationConditionFunction {
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -12428,8 +12428,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetFactionRelation_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef && arData.m_actionRef->AsActor()) {
-        Actor* actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef && arData.pActionRef->AsActor()) {
+        Actor* actor = arData.pActionRef->AsActor();
         Actor* other = apParam1 ? ((TESObjectREFR*)apParam1)->AsActor() : 0;
         if (actor && other)
             afReturnValue = (float)actor->GetFactionFightReaction(other);
@@ -12447,10 +12447,10 @@ class Actor;
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
@@ -12463,7 +12463,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -12474,8 +12474,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsLastIdlePlayed_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor) {
             if (pactor->m_currentProcess->GetLastIdlePlayed() == apParam1)
                 afReturnValue = 1.0f;
@@ -12493,17 +12493,17 @@ namespace ns_Script_HasPerkConditionFunction {
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -12514,8 +12514,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_HasPerk_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor) {
             const uint32_t uirank = pactor->GetPerkRank((BGSPerk*)apParam1);
             if (Script_m_bSystemOutput)
@@ -12535,11 +12535,11 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor (only the fields used here)
@@ -12553,7 +12553,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -12564,8 +12564,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetPlayerTeammate_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor) {
             if (pactor->IsPlayerTeammate())
                 afReturnValue = 1.0f;
@@ -12616,22 +12616,22 @@ bool Script_GetConcussedConditionFunction(void* arData, void* apParam1, void* ap
 namespace ns_Script_GetLastHitCriticalConditionFunction {
 // stand-in: HitData (what the actor was last hit by)
 struct HitData {
-    bool IsCritical() const { return (m_flags >> 3) & 1; }
+    bool IsCritical() const { return (uiFlags >> 3) & 1; }
 
     uint8_t pad00[0xc4];
-    uint32_t m_flags;                   // c4
+    uint32_t uiFlags;                   // c4
     uint8_t pad0c8[0xd0 - 0xc8];
-    int32_t m_location;                 // d0
+    int32_t eDamageLimb;                 // d0
 };
 class Actor;
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -12642,7 +12642,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -12650,8 +12650,8 @@ struct ConditionCheckParams {
 bool Cmd_GetLastHitCritical_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor && pactor->GetLastHitData())
             afReturnValue = pactor->GetLastHitData()->IsCritical() ? 1.0f : 0.0f;
     }
@@ -12666,10 +12666,10 @@ class Actor;
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -12680,7 +12680,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -12691,8 +12691,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsCombatTarget_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef && arData.m_actionRef->AsActor()) {
-        Actor* actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef && arData.pActionRef->AsActor()) {
+        Actor* actor = arData.pActionRef->AsActor();
         if (actor && actor->IsInCombatWithActor(apParam1))
             afReturnValue = 1.0f;
     }
@@ -12809,13 +12809,13 @@ namespace ns_Script_GetVATSBackRightAreaFreeConditionFunction {
 struct Form
 {
     const void* vtable;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formID;
-    uint16_t runtimeFlags;
-    uint8_t type;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 
-    bool IsActor() const { return type == 0x41; }
+    bool IsActor() const { return cFormType == 0x41; }
 };
 
 struct Actor : Form {};
@@ -12858,10 +12858,10 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -12875,7 +12875,7 @@ extern float DEG_45_TESConditionFunctions;             // VATS back-left camera 
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -12886,9 +12886,9 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetVATSBackLeftAreaFree_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        if (arData.m_actionRef->AsActor())
-            afReturnValue = ((Actor*)arData.m_actionRef)->Actor_GetVATSAreaFree((TESObjectREFR*)apParam1, DEG_180_TESConditionFunctions + DEG_45_TESConditionFunctions);
+    if (arData.pActionRef) {
+        if (arData.pActionRef->AsActor())
+            afReturnValue = ((Actor*)arData.pActionRef)->Actor_GetVATSAreaFree((TESObjectREFR*)apParam1, DEG_180_TESConditionFunctions + DEG_45_TESConditionFunctions);
     }
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("VATSBackLeftAreaFree >> %.2f", afReturnValue);
@@ -12903,10 +12903,10 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -12917,7 +12917,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -12928,9 +12928,9 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetVATSBackAreaFree_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        if (arData.m_actionRef->AsActor())
-            afReturnValue = ((Actor*)arData.m_actionRef)->Actor_GetVATSAreaFree((TESObjectREFR*)apParam1, 3.14159265f);
+    if (arData.pActionRef) {
+        if (arData.pActionRef->AsActor())
+            afReturnValue = ((Actor*)arData.pActionRef)->Actor_GetVATSAreaFree((TESObjectREFR*)apParam1, 3.14159265f);
     }
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("VATSBackAreaFree >> %.2f", afReturnValue);
@@ -12945,10 +12945,10 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -12959,7 +12959,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -12970,9 +12970,9 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetVATSFrontAreaFree_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        if (arData.m_actionRef->AsActor())
-            afReturnValue = ((Actor*)arData.m_actionRef)->GetVATSAreaFree((TESObjectREFR*)apParam1, 0.0f);
+    if (arData.pActionRef) {
+        if (arData.pActionRef->AsActor())
+            afReturnValue = ((Actor*)arData.pActionRef)->GetVATSAreaFree((TESObjectREFR*)apParam1, 0.0f);
     }
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("VATSFrontAreaFree >> %.2f", afReturnValue);
@@ -12987,10 +12987,10 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -13004,7 +13004,7 @@ extern float DEG_270_TESConditionFunctions;             // the VATS angle of the
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -13015,7 +13015,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetVATSRightMinusLeftAreaFree_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    Actor* pactor = arData.m_actionRef ? arData.m_actionRef->AsActor() : 0;
+    Actor* pactor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
     if (pactor) {
         TESObjectREFR* target = (TESObjectREFR*)apParam1;
         afReturnValue = pactor->GetVATSAreaFree(target, DEG_90_TESConditionFunctions) - pactor->GetVATSAreaFree(target, DEG_270_TESConditionFunctions);
@@ -13033,10 +13033,10 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -13047,7 +13047,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -13058,9 +13058,9 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetVATSRightTargetVisible_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        if (arData.m_actionRef->AsActor())
-            afReturnValue = ((Actor*)arData.m_actionRef)->Actor_GetVATSTargetVisible((TESObjectREFR*)apParam1, 1.57079633f);
+    if (arData.pActionRef) {
+        if (arData.pActionRef->AsActor())
+            afReturnValue = ((Actor*)arData.pActionRef)->Actor_GetVATSTargetVisible((TESObjectREFR*)apParam1, 1.57079633f);
     }
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("VATSRightTargetVisible >> %.2f", afReturnValue);
@@ -13075,10 +13075,10 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -13089,7 +13089,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -13100,9 +13100,9 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetVATSLeftTargetVisible_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        if (arData.m_actionRef->AsActor())
-            afReturnValue = ((Actor*)arData.m_actionRef)->Actor_GetVATSTargetVisible((TESObjectREFR*)apParam1, 4.71238898f);
+    if (arData.pActionRef) {
+        if (arData.pActionRef->AsActor())
+            afReturnValue = ((Actor*)arData.pActionRef)->Actor_GetVATSTargetVisible((TESObjectREFR*)apParam1, 4.71238898f);
     }
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("VATSLeftTargetVisible >> %.2f", afReturnValue);
@@ -13117,10 +13117,10 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -13131,7 +13131,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -13142,9 +13142,9 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetVATSBackTargetVisible_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        if (arData.m_actionRef->AsActor())
-            afReturnValue = ((Actor*)arData.m_actionRef)->Actor_GetVATSTargetVisible((TESObjectREFR*)apParam1, 3.14159265f);
+    if (arData.pActionRef) {
+        if (arData.pActionRef->AsActor())
+            afReturnValue = ((Actor*)arData.pActionRef)->Actor_GetVATSTargetVisible((TESObjectREFR*)apParam1, 3.14159265f);
     }
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("VATSBackTargetVisible >> %.2f", afReturnValue);
@@ -13207,10 +13207,10 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -13224,7 +13224,7 @@ extern float DEG_180_TESConditionFunctions;             // VATS camera angle off
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -13235,9 +13235,9 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetVATSBackLeftTargetVisible_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        if (arData.m_actionRef->AsActor())
-            afReturnValue = ((Actor*)arData.m_actionRef)->Actor_GetVATSTargetVisible((TESObjectREFR*)apParam1, DEG_TO_RAD_TESConditionFunctions * 20.0f + DEG_180_TESConditionFunctions);
+    if (arData.pActionRef) {
+        if (arData.pActionRef->AsActor())
+            afReturnValue = ((Actor*)arData.pActionRef)->Actor_GetVATSTargetVisible((TESObjectREFR*)apParam1, DEG_TO_RAD_TESConditionFunctions * 20.0f + DEG_180_TESConditionFunctions);
     }
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("VATSBackLeftTargetVisible >> %.2f", afReturnValue);
@@ -13252,10 +13252,10 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -13266,7 +13266,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -13277,9 +13277,9 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetVATSFrontTargetVisible_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        if (arData.m_actionRef->AsActor())
-            afReturnValue = ((Actor*)arData.m_actionRef)->Actor_GetVATSTargetVisible((TESObjectREFR*)apParam1, 0.0f);
+    if (arData.pActionRef) {
+        if (arData.pActionRef->AsActor())
+            afReturnValue = ((Actor*)arData.pActionRef)->Actor_GetVATSTargetVisible((TESObjectREFR*)apParam1, 0.0f);
     }
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("VATSFrontTargetVisible >> %.2f", afReturnValue);
@@ -13294,10 +13294,10 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -13308,7 +13308,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -13319,9 +13319,9 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetVATSTargetLimbVisible_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        if (arData.m_actionRef->AsActor())
-            afReturnValue = ((Actor*)arData.m_actionRef)->GetVATSTargetLimbVisible((TESObjectREFR*)apParam1) ? 1.0f : 0.0f;
+    if (arData.pActionRef) {
+        if (arData.pActionRef->AsActor())
+            afReturnValue = ((Actor*)arData.pActionRef)->GetVATSTargetLimbVisible((TESObjectREFR*)apParam1) ? 1.0f : 0.0f;
     }
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("VATSTargetLimbVisible >> %.2f", afReturnValue);
@@ -13430,10 +13430,10 @@ class Actor;
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
@@ -13446,7 +13446,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -13457,8 +13457,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetActorStaggerDirection_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor && pactor->m_currentProcess)
             afReturnValue = pactor->m_currentProcess->GetStaggerDirection();
     }
@@ -13475,10 +13475,10 @@ class Actor;
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
@@ -13491,7 +13491,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -13502,8 +13502,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetActorStaggerMagnitude_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor && pactor->m_currentProcess)
             afReturnValue = pactor->m_currentProcess->GetStaggerMagnitude();
     }
@@ -13518,7 +13518,7 @@ namespace ns_Script_GetInventoryValueConditionFunction {
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -13529,12 +13529,12 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetInventoryValue_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        float value = (float)arData.m_actionRef->GetInventoryValue();
+    if (arData.pActionRef) {
+        float value = (float)arData.pActionRef->GetInventoryValue();
         afReturnValue = value;
         if (Script_m_bSystemOutput) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->ConsoleLog_PrintLine("GetInventoryValue '%s' >> %0.2f", arData.m_actionRef->GetFormEditorID(), value);
+            log->ConsoleLog_PrintLine("GetInventoryValue '%s' >> %0.2f", arData.pActionRef->GetFormEditorID(), value);
         }
     }
     return true;
@@ -13577,7 +13577,7 @@ class TESObjectREFR :
 // src: CommonLibF4 Script.h
 struct ConditionCheckParams
 {
-    TESObjectREFR* actionRef;
+    TESObjectREFR* pActionRef;
     unsigned char unknown008[0x60];
 };
 
@@ -13596,7 +13596,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;          // the thread's 
 bool Script_HasKeywordConditionFunction(ConditionCheckParams& arData, BGSKeyword* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0.0f;
-    if (arData.actionRef && apParam1 && arData.actionRef->HasKeyword(apParam1, 0))
+    if (arData.pActionRef && apParam1 && arData.pActionRef->HasKeyword(apParam1, 0))
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput)
         ConsoleLog::GetSingleton()->ConsoleLog_PrintLine("HasKeyword >> %0.2f", afReturnValue);
@@ -13637,11 +13637,11 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor (only the fields used here)
@@ -13655,7 +13655,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -13666,8 +13666,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsCommandedActor_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor && pactor->IsCommandedActor())
             afReturnValue = 1.0f;
     }
@@ -13683,15 +13683,15 @@ struct ConditionCheckParams;
 
 // stand-in: what the form list visitor captures (the condition and its result)
 struct WornHasKeywordCheck {
-    ConditionCheckParams* m_params;     // 00
-    float* m_result;                    // 08
+    ConditionCheckParams* arData;     // 00
+    float* afReturnValue;                    // 08
 };
 
 // stand-in: TESForm (only the form type is used here)
 class TESForm {
 public:
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 void BGSListForm_ForEachInList_lambda_9c3f4dc8(TESForm* list, WornHasKeywordCheck& check);  // checks the keywords of a form list
@@ -13704,7 +13704,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -13716,13 +13716,13 @@ bool Cmd_WornHasKeyword_Eval(ConditionCheckParams& arData, void* apParam1, void*
 {
     afReturnValue = 0;
     TESForm* form = (TESForm*)apParam1;
-    if (arData.m_actionRef && form) {
-        if (form->m_formType == 0x5e) {
+    if (arData.pActionRef && form) {
+        if (form->cFormType == 0x5e) {
             WornHasKeywordCheck check;
-            check.m_params = &arData;
-            check.m_result = &afReturnValue;
+            check.arData = &arData;
+            check.afReturnValue = &afReturnValue;
             BGSListForm_ForEachInList_lambda_9c3f4dc8(form, check);
-        } else if (arData.m_actionRef->WornHasKeyword(form)) {
+        } else if (arData.pActionRef->WornHasKeyword(form)) {
             afReturnValue = 1.0f;
         }
     }
@@ -13744,7 +13744,7 @@ namespace ns_Script_HasRefTypeConditionFunction {
 // src: CommonLibF4 Script.h
 struct ConditionCheckParams
 {
-    TESObjectREFR* actionRef;
+    TESObjectREFR* pActionRef;
     unsigned char unknown008[0x60];
 };
 
@@ -13764,7 +13764,7 @@ bool TESObjectREFR_HasLocationRefType(TESObjectREFR* reference, BGSLocationRefTy
 bool Script_HasRefTypeConditionFunction(ConditionCheckParams& arData, BGSLocationRefType* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0.0f;
-    if (arData.actionRef && apParam1 && TESObjectREFR_HasLocationRefType(arData.actionRef, apParam1))
+    if (arData.pActionRef && apParam1 && TESObjectREFR_HasLocationRefType(arData.pActionRef, apParam1))
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput)
         ConsoleLog::GetSingleton()->ConsoleLog_PrintLine("HasRefType >> %0.2f", afReturnValue);
@@ -13811,7 +13811,7 @@ class BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm
 // src: CommonLibF4 Script.h
 struct ConditionCheckParams
 {
-    TESObjectREFR* actionRef;
+    TESObjectREFR* pActionRef;
     unsigned char unknown008[0x60];
 };
 
@@ -13831,9 +13831,9 @@ BGSLocation* TESObjectREFR_GetCurrentLocation(TESObjectREFR* reference);
 bool Script_LocationHasKeywordConditionFunction(ConditionCheckParams& arData, BGSKeyword* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0.0f;
-    if (arData.actionRef)
+    if (arData.pActionRef)
     {
-        BGSLocation* ploc = TESObjectREFR_GetCurrentLocation(arData.actionRef);
+        BGSLocation* ploc = TESObjectREFR_GetCurrentLocation(arData.pActionRef);
         if (ploc && apParam1 && ploc->HasKeyword(apParam1, 0))
             afReturnValue = 1.0f;
     }
@@ -13878,7 +13878,7 @@ namespace ns_Script_GetCurrentLocationClearedConditionFunction {
 class BGSLocation {
 public:
     uint8_t pad00[0x134];
-    bool m_cleared;                     // 134
+    bool bCleared;                     // 134
 };
 
 // stand-in: TESObjectREFR
@@ -13889,7 +13889,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -13900,9 +13900,9 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetCurrentLocationCleared_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        BGSLocation* ploc = arData.m_actionRef->TESObjectREFR_GetCurrentLocation();
-        if (ploc && ploc->m_cleared)
+    if (arData.pActionRef) {
+        BGSLocation* ploc = arData.pActionRef->TESObjectREFR_GetCurrentLocation();
+        if (ploc && ploc->bCleared)
             afReturnValue = 1.0f;
     }
     if (Script_m_bSystemOutput)
@@ -13916,16 +13916,16 @@ namespace ns_Script_IsInSameSpaceConditionFunction {
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
     bool TESObjectREFR_Util_ExistInSameSpace(TESObjectREFR* other, bool checkPortals);    // whether two references share a space
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -13936,7 +13936,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsInSameSpace_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (apParam1 && arData.m_actionRef && arData.m_actionRef->TESObjectREFR_Util_ExistInSameSpace((TESObjectREFR*)apParam1, true))
+    if (apParam1 && arData.pActionRef && arData.pActionRef->TESObjectREFR_Util_ExistInSameSpace((TESObjectREFR*)apParam1, true))
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("IsInSameSpace >> %0.2f", afReturnValue);
@@ -13949,7 +13949,7 @@ namespace ns_Script_LocationAllowsResetConditionFunction {
 // stand-in: the encounter zone of a location
 struct BGSEncounterZone {
     uint8_t pad00[0x32];
-    uint8_t m_flags;                    // 32: 1 never resets
+    uint8_t Data_cFlags;                    // 32: 1 never resets
 };
 
 // stand-in: BGSLocation
@@ -13966,7 +13966,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -13977,10 +13977,10 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_LocationAllowsReset_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        BGSLocation* ploc = arData.m_actionRef->TESObjectREFR_GetCurrentLocation();
+    if (arData.pActionRef) {
+        BGSLocation* ploc = arData.pActionRef->TESObjectREFR_GetCurrentLocation();
         BGSEncounterZone* zone;
-        if (!ploc || !(zone = ploc->GetEncounterZone(true)) || !(zone->m_flags & 1))
+        if (!ploc || !(zone = ploc->GetEncounterZone(true)) || !(zone->Data_cFlags & 1))
             afReturnValue = 1.0f;
     }
     if (Script_m_bSystemOutput)
@@ -14000,7 +14000,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -14011,7 +14011,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetIsEditorLocation_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (apParam1 && arData.m_actionRef && ((BGSLocation*)apParam1)->BGSLocation_IsRefAtLocation(arData.m_actionRef, true))
+    if (apParam1 && arData.pActionRef && ((BGSLocation*)apParam1)->BGSLocation_IsRefAtLocation(arData.pActionRef, true))
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetIsEditorLoc >> %0.2f", afReturnValue);
@@ -14025,9 +14025,9 @@ struct Location;
 struct Reference;
 struct ConsoleLog;
 
-struct ConditionSubject
+struct ConditionCheckParams
 {
-    Reference* reference;
+    Reference* pActionRef;
 };
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -14036,12 +14036,12 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 bool BGSLocation_IsRefAtLocation(const Location* location, Reference* reference, uint32_t flags);
 void ConsoleLog_PrintLine(ConsoleLog* console, const char* format, ...);
 
-bool Script_GetInCurrentLocationConditionFunction(const ConditionSubject& arData, const Location* apParam1,
+bool Script_GetInCurrentLocationConditionFunction(const ConditionCheckParams& arData, const Location* apParam1,
                     const void*, float* afReturnValue)
 {
     const float outsideLocation = 0.0f;
     memcpy(afReturnValue, &outsideLocation, sizeof(outsideLocation));
-    if (apParam1 && arData.reference && BGSLocation_IsRefAtLocation(apParam1, arData.reference, 0))
+    if (apParam1 && arData.pActionRef && BGSLocation_IsRefAtLocation(apParam1, arData.pActionRef, 0))
     {
         *afReturnValue = 1.0f;
     }
@@ -14201,23 +14201,23 @@ namespace ns_Script_GetIsAliasRefConditionFunction {
 // a_aliasID (passed as a condition parameter) of the quest currently running conditions on this thread, and prints the answer
 // when condition results are being shown.
 
-struct RefHandle
+struct BSPointerHandle_TESObjectREFR
 {
-    RefHandle() : value(0) {}
+    BSPointerHandle_TESObjectREFR() : iBits(0) {}
 
-    unsigned int value;
+    unsigned int iBits;
 };
 
 class TESObjectREFR
 {
 public:
-    RefHandle GetHandle();
+    BSPointerHandle_TESObjectREFR GetHandle();
 };
 
 class TESQuest
 {
 public:
-    bool IsAliasedRef(unsigned int a_aliasID, const RefHandle& a_handle);
+    bool IsAliasedRef(unsigned int a_aliasID, const BSPointerHandle_TESObjectREFR& a_handle);
 };
 
 
@@ -14284,7 +14284,7 @@ bool CompareRefFilteredEditorLocations(TESObjectREFR* ref, TESObjectREFR* other)
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -14295,7 +14295,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_HasSameEditorLocationAsRef_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (CompareRefFilteredEditorLocations(arData.m_actionRef, (TESObjectREFR*)apParam1))
+    if (CompareRefFilteredEditorLocations(arData.pActionRef, (TESObjectREFR*)apParam1))
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("HasSameEditorLocAsRef >> %0.2f", afReturnValue);
@@ -14746,7 +14746,7 @@ namespace ns_Script_IsLinkedToConditionFunction {
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -14757,7 +14757,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsLinkedTo_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef && arData.m_actionRef->GetLinkedRef((BGSKeyword*)apParam2) == apParam1)
+    if (arData.pActionRef && arData.pActionRef->GetLinkedRef((BGSKeyword*)apParam2) == apParam1)
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("IsLinkedTo >> %0.2f", afReturnValue);
@@ -14783,7 +14783,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -14794,8 +14794,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetKeywordDataForCurrentLocation_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        BGSLocation* ploc = arData.m_actionRef->GetCurrentLocation();
+    if (arData.pActionRef) {
+        BGSLocation* ploc = arData.pActionRef->GetCurrentLocation();
         if (ploc)
             afReturnValue = ploc->BGSLocation_GetKeywordData((BGSKeyword*)apParam1);
     }
@@ -14948,10 +14948,10 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -14962,7 +14962,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -14973,8 +14973,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetHighestRelationshipRank_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor) {
             BGSRelationship* pbest = TESNPC_GetBestRelationship(pactor->Actor_GetActorBase());
             if (pbest)
@@ -14994,7 +14994,7 @@ struct TESForm {
     uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint16_t sInGameFormFlags;
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 struct Actor : TESForm {
@@ -15010,8 +15010,8 @@ union ConditionResult {
 };
 
 // What a condition function is run on.
-struct ConditionSubject {
-    TESForm* reference;
+struct ConditionCheckParams {
+    TESForm* pActionRef;
 };
 
 ActorBase* Actor_GetActorBase(Actor* actor);
@@ -15027,12 +15027,12 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // Condition function: the lowest relationship rank of the subject, when it is an actor (form type 0x41).
 // src: STRING "GetLowestRelationshipRank >> %0.2f"
-bool GetLowestRelationshipRank(ConditionSubject* arData, void* apParam1, void* apParam2, ConditionResult* afReturnValue)
+bool GetLowestRelationshipRank(ConditionCheckParams* arData, void* apParam1, void* apParam2, ConditionResult* afReturnValue)
 {
     afReturnValue->bits = 0;
-    TESForm* reference = arData->reference;
+    TESForm* reference = arData->pActionRef;
     if (reference) {
-        Actor* pactor = reference->formType == 0x41 ? static_cast<Actor*>(reference) : 0;
+        Actor* pactor = reference->cFormType == 0x41 ? static_cast<Actor*>(reference) : 0;
         if (pactor) {
             RelationshipHolder* pworst = TESNPC_GetWorstRelationship(Actor_GetActorBase(pactor));
             if (pworst) {
@@ -15054,10 +15054,10 @@ class Actor;
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: TESNPC (the actor base)
@@ -15073,7 +15073,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -15084,8 +15084,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_HasFamilyRelationshipAny_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor) {
             if (TESNPC_HasFamilyRelationship(pactor->Actor_GetActorBase()))
                 afReturnValue = 1.0f;
@@ -15106,10 +15106,10 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -15122,7 +15122,7 @@ bool TESNPC_HasAssociationType(TESNPC* npc, BGSAssociationType* type);  // wheth
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -15133,8 +15133,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_HasAssociationTypeAny_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         BGSAssociationType* type = (BGSAssociationType*)apParam1;
         if (pactor && type) {
             if (TESNPC_HasAssociationType(pactor->Actor_GetActorBase(), type))
@@ -15203,8 +15203,8 @@ struct InstanceDataPointer {
 
 // stand-in: BGSObjectInstance (an object and its instance data)
 struct BGSObjectInstance {
-    TESForm* m_object;                  // 00
-    InstanceDataPointer m_instanceData; // 08
+    TESForm* pObject;                  // 00
+    InstanceDataPointer spInstanceData; // 08
 };
 
 // stand-in: AIProcess (only the equipped item query is used here)
@@ -15216,11 +15216,11 @@ public:
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor (only the process is used here)
@@ -15234,7 +15234,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -15247,11 +15247,11 @@ bool Cmd_GetEquippedItemType_Eval(ConditionCheckParams& arData, void* apParam1, 
     const uint32_t hand = (uint32_t)(uintptr_t)apParam1;
     afReturnValue = 0;
     Actor* actor = 0;
-    if (arData.m_actionRef)
-        actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef)
+        actor = arData.pActionRef->AsActor();
     if (!actor || !actor->m_currentProcess)
         return true;
-    TESForm* item = actor->m_currentProcess->GetEquippedItem(actor->GetMagicEquipSlot(hand)).m_object;
+    TESForm* item = actor->m_currentProcess->GetEquippedItem(actor->GetMagicEquipSlot(hand)).pObject;
     afReturnValue = BGSEquipType_GetEquipTypeID(item);
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("%s hand item type >> %d", hand == 0 ? "Left" : "Right", (int)afReturnValue);
@@ -15289,7 +15289,7 @@ class Actor : public TESObjectREFR
 // src: CommonLibF4 Script.h
 struct ConditionCheckParams
 {
-    TESObjectREFR* actionRef;
+    TESObjectREFR* pActionRef;
     unsigned char unknown008[0x60];
 };
 
@@ -15319,7 +15319,7 @@ static inline Actor* AsActor(TESObjectREFR* reference)
 
 bool Script_GetRelationshipRankConditionFunction(ConditionCheckParams& arData, TESObjectREFR* apParam1, void* apParam2, float& afReturnValue)
 {
-    Actor* actor = AsActor(arData.actionRef);
+    Actor* actor = AsActor(arData.pActionRef);
     if (actor)
     {
         TESNPC* npc = Actor_GetActorBase(actor);
@@ -15387,7 +15387,7 @@ class Actor : public TESObjectREFR {
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -15398,7 +15398,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsInScene_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    Actor* prefActor = arData.m_actionRef->AsActor();
+    Actor* prefActor = arData.pActionRef->AsActor();
     if (prefActor && prefActor->GetCurrentScene()) {
         afReturnValue = 1.0f;
         if (Script_m_bSystemOutput) {
@@ -15460,32 +15460,32 @@ bool Cmd_GetRefTypeAliveCount_Eval(ConditionCheckParams& arData, void* apParam1,
 // @f4 0x1404d35a0  shared/tesforms/gameplay/TESConditionFunctions.cpp:9276
 namespace ns_Script_GetInContainerConditionFunction {
 // stand-in: ObjectRefHandle (a handle to a reference)
-struct ObjectRefHandle {
-    ObjectRefHandle() : m_handle(0) {}
-    ObjectRefHandle(const ObjectRefHandle& other) : m_handle(other.m_handle) {}
-    bool operator==(const ObjectRefHandle& other) const { return m_handle == other.m_handle; }
+struct BSPointerHandle_TESObjectREFR {
+    BSPointerHandle_TESObjectREFR() : iBits(0) {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& other) : iBits(other.iBits) {}
+    bool operator==(const BSPointerHandle_TESObjectREFR& other) const { return iBits == other.iBits; }
 
-    uint32_t m_handle;                  // 00
+    uint32_t iBits;                  // 00
 };
 
 // stand-in: ExtraDataList
 class ExtraDataList {
 public:
-    ObjectRefHandle GetContainerReferenceHandle();    // the handle of the container the reference is in
+    BSPointerHandle_TESObjectREFR GetContainerReferenceHandle();    // the handle of the container the reference is in
 };
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    ObjectRefHandle TESObjectREFR_GetHandle();    // the handle of this reference
+    BSPointerHandle_TESObjectREFR TESObjectREFR_GetHandle();    // the handle of this reference
 
     uint8_t pad000[0x100];
-    ExtraDataList* m_extraList;         // 100
+    ExtraDataList* spExtraList;         // 100
 };
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -15497,8 +15497,8 @@ bool Cmd_GetInContainer_Eval(ConditionCheckParams& arData, void* apParam1, void*
 {
     afReturnValue = 0;
     TESObjectREFR* container = (TESObjectREFR*)apParam1;
-    if (arData.m_actionRef && container) {
-        ExtraDataList* extraList = arData.m_actionRef->m_extraList;
+    if (arData.pActionRef && container) {
+        ExtraDataList* extraList = arData.pActionRef->spExtraList;
         if (extraList->GetContainerReferenceHandle() == container->TESObjectREFR_GetHandle())
             afReturnValue = 1.0f;
         if (Script_m_bSystemOutput)
@@ -15546,7 +15546,7 @@ namespace ns_Script_IsLocAliasLoadedConditionFunction {
 class BGSLocation {
 public:
     uint8_t pad00[0x108];
-    volatile int32_t m_loadedCount;     // 108
+    volatile int32_t iLoadedCount;     // 108
 };
 
 
@@ -15569,7 +15569,7 @@ bool Cmd_IsLocationAliasLoaded_Eval(ConditionCheckParams& arData, void* apParam1
     if (Script_pScopeQuest) {
         BGSLocation* ploc = Script_pScopeQuest->GetAliasedLoc((BGSBaseAlias*)apParam1);
         if (ploc) {
-            if (ploc->m_loadedCount > 0)
+            if (ploc->iLoadedCount > 0)
                 afReturnValue = 1.0f;
             if (Script_m_bSystemOutput)
                 BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Location Loaded >> %.0f", afReturnValue);
@@ -15617,7 +15617,7 @@ namespace ns_Script_GetLocAliasClearedConditionFunction {
 class BGSLocation {
 public:
     uint8_t pad00[0x134];
-    bool m_cleared;                     // 134
+    bool bCleared;                     // 134
 };
 
 
@@ -15640,7 +15640,7 @@ bool Cmd_GetLocationAliasCleared_Eval(ConditionCheckParams& arData, void* apPara
     if (Script_pScopeQuest) {
         BGSLocation* ploc = Script_pScopeQuest->GetAliasedLoc((BGSBaseAlias*)apParam1);
         if (ploc) {
-            if (ploc->m_cleared)
+            if (ploc->bCleared)
                 afReturnValue = 1.0f;
             if (Script_m_bSystemOutput)
                 BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Location Cleared >> %.0f", afReturnValue);
@@ -15795,7 +15795,7 @@ public:
     virtual const char* GetFormEditorID() const;
 
     unsigned char unknown008[0x12];
-    uint8_t formType;                    // src: CommonLibF4 TESForms.h
+    uint8_t cFormType;                    // src: CommonLibF4 TESForms.h
     unsigned char unknown01B[0x5];
 };
 
@@ -15807,7 +15807,7 @@ public:
     unsigned char InitComponent[0xC0];
     Actor* AsActor();
 
-    TESForm* objectReference;            // data.objectReference (src: CommonLibF4 TESObjectREFRs.h)
+    TESForm* data_pObjectReference;            // data.objectReference (src: CommonLibF4 TESObjectREFRs.h)
 };
 
 // src: RTTI (Actor)
@@ -15821,12 +15821,12 @@ public:
 };
 
 // The reference as an actor, or null when it is not one (form type 0x41, ACHR).
-inline Actor* TESObjectREFR::AsActor() { return formType == 0x41 ? static_cast<Actor*>(this) : 0; }
+inline Actor* TESObjectREFR::AsActor() { return cFormType == 0x41 ? static_cast<Actor*>(this) : 0; }
 
 // src: CommonLibF4 Script.h
 struct ConditionCheckParams
 {
-    TESObjectREFR* actionRef;
+    TESObjectREFR* pActionRef;
     unsigned char unknown008[0x60];
 };
 
@@ -15855,7 +15855,7 @@ uint32_t* TESObjectREFR_GetHandle(TESObjectREFR* reference, uint32_t* handle);
 bool Script_InDialogueWithPlayerConditionFunction(ConditionCheckParams& data, void* parameter2, void* parameter1, float& afReturnValue)
 {
     afReturnValue = 0.0f;
-    Actor* actor = data.actionRef->AsActor();
+    Actor* actor = data.pActionRef->AsActor();
     if (actor)
     {
         if (actor->IsInDialogueWithPlayer())
@@ -15870,23 +15870,23 @@ bool Script_InDialogueWithPlayerConditionFunction(ConditionCheckParams& data, vo
                           actor->GetFormEditorID());
         }
     }
-    else if (data.actionRef->objectReference->formType == 0x1C)
+    else if (data.pActionRef->data_pObjectReference->cFormType == 0x1C)
     {
         uint32_t speaker = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->speakerHandle;
         uint32_t handle;
-        if (speaker == *TESObjectREFR_GetHandle(data.actionRef, &handle))
+        if (speaker == *TESObjectREFR_GetHandle(data.pActionRef, &handle))
         {
             afReturnValue = 1.0f;
             if (Script_m_bSystemOutput)
             {
                 ConsoleLog::GetSingleton()->ConsoleLog_PrintLine("Reference %s is in dialogue state with player.",
-                              data.actionRef->GetFormEditorID());
+                              data.pActionRef->GetFormEditorID());
             }
         }
         else if (Script_m_bSystemOutput)
         {
             ConsoleLog::GetSingleton()->ConsoleLog_PrintLine("Reference %s is not in dialogue state with player.",
-                          data.actionRef->GetFormEditorID());
+                          data.pActionRef->GetFormEditorID());
         }
     }
     return true;
@@ -15991,11 +15991,11 @@ namespace ns_Script_GetMovementDirectionConditionFunction {
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
@@ -16003,7 +16003,7 @@ extern float TWOPI_TESConditionFunctions;                         // two pi
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -16013,8 +16013,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: GetMovementDirection, condition function)
 bool Cmd_GetMovementDirection_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor) {
             if (!pactor->GetMoving()) {
                 afReturnValue = 0;
@@ -16049,7 +16049,7 @@ public:
   virtual ~TESForm();
   Actor *AsActor() throw();
   char pad08[0x12];
-  unsigned char formType;
+  unsigned char cFormType;
   char pad1b[5];
 };
 
@@ -16065,7 +16065,7 @@ public:
   unsigned int nFlyState : 3;
 };
 
-inline Actor *TESForm::AsActor() throw() { return formType == 0x41 ? reinterpret_cast<Actor *>(this) : 0; }
+inline Actor *TESForm::AsActor() throw() { return cFormType == 0x41 ? reinterpret_cast<Actor *>(this) : 0; }
 
 struct ConditionCheckParams {
   TESForm *pActionRef;
@@ -16111,16 +16111,16 @@ namespace ns_Script_IsWardStateConditionFunction {
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -16131,7 +16131,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsWardState_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    Actor* actor = arData.m_actionRef ? arData.m_actionRef->AsActor() : 0;
+    Actor* actor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
     const uint32_t wardState = (uint32_t)(uintptr_t)apParam1;
     if (wardState > 2 || !actor)
         return false;
@@ -16150,10 +16150,10 @@ class TESFaction;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -16227,7 +16227,7 @@ extern PlayerCharacter* pPlayer_2;  // the player
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -16238,8 +16238,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetCrimeGold_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* actor = arData.pActionRef->AsActor();
         TESFaction* faction = 0;
         if (apParam1)
             faction = (TESFaction*)apParam1;
@@ -16533,11 +16533,11 @@ bool CanPayCrimeGold(TESObjectREFR** arData, void* apParam1, void* apParam2, Con
 namespace ns_Script_GetCrimeGoldViolentConditionFunction {
 struct TESForm {
     char header[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
-struct ConditionTarget {
-    TESForm* subject;
+struct ConditionCheckParams {
+    TESForm* pActionRef;
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -16860,12 +16860,12 @@ public:
 extern PlayerCharacter* pPlayer_2;
 
 // src: STRING "Actor violent Crime Gold is %.02f "
-bool GetCrimeGoldViolent(ConditionTarget* arData, TESForm* apParam1, void* apParam2, float* afReturnValue)
+bool GetCrimeGoldViolent(ConditionCheckParams* arData, TESForm* apParam1, void* apParam2, float* afReturnValue)
 {
     *afReturnValue = 0;
-    if (arData->subject) {
-        TESForm* form = arData->subject;
-        TESForm* actor = form->formType == 0x41 ? form : 0;
+    if (arData->pActionRef) {
+        TESForm* form = arData->pActionRef;
+        TESForm* actor = form->cFormType == 0x41 ? form : 0;
         TESForm* faction = 0;
         if (apParam1) {
             faction = apParam1;
@@ -16896,10 +16896,10 @@ class TESFaction;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -16996,7 +16996,7 @@ extern PlayerCharacter* pPlayer_2;  // the player
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -17007,8 +17007,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetCrimeGoldNonviolent_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* actor = arData.pActionRef->AsActor();
         TESFaction* faction = 0;
         if (apParam1)
             faction = (TESFaction*)apParam1;
@@ -17032,16 +17032,16 @@ namespace ns_Script_GetIsOwnedByConditionFunction {
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
     bool IsAnOwner(Actor* actor, bool checkFaction, bool checkCrime);  // whether an actor owns the reference
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -17052,7 +17052,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsOwnedBy_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     Actor* owner = apParam1 ? ((TESObjectREFR*)apParam1)->AsActor() : 0;
-    if (arData.m_actionRef && owner && arData.m_actionRef->IsAnOwner(owner, true, true))
+    if (arData.pActionRef && owner && arData.pActionRef->IsAnOwner(owner, true, true))
         afReturnValue = 1.0f;
     else
         afReturnValue = 0;
@@ -17065,9 +17065,9 @@ bool Cmd_IsOwnedBy_Eval(ConditionCheckParams& arData, void* apParam1, void* apPa
 // @f4 0x1404d4b60  shared/tesforms/gameplay/TESConditionFunctions.cpp:9912
 namespace ns_Script_GetIsNullPackageDataConditionFunction {
 
-struct ConditionSubject
+struct ConditionCheckParams
 {
-    TESObjectREFR* subject;
+    TESObjectREFR* pActionRef;
 };
 
 struct PackageData;
@@ -17099,14 +17099,14 @@ PackageData* BGSPackageDataList_GetByUID(PackageDataList* data, uint8_t index);
 BGSPackageDataValidationContext* BGSPackageDataValidationContext_ctor(BGSPackageDataValidationContext* parameters, TESObjectREFR* subject, void* runtimeState);
 void ConsoleLog_PrintLine(Console* console, const char* format, ...);
 
-bool Script_GetIsNullPackageDataConditionFunction(const ConditionSubject* arData, uint8_t apParam1, void*, void* afReturnValue)
+bool Script_GetIsNullPackageDataConditionFunction(const ConditionCheckParams* arData, uint8_t apParam1, void*, void* afReturnValue)
 {
     const float noResult = 0.0f;
     memcpy(afReturnValue, &noResult, sizeof(noResult));
     TESObjectREFR* subject = Script_pScopeActor;
     if (!subject)
     {
-        TESObjectREFR* candidate = arData->subject;
+        TESObjectREFR* candidate = arData->pActionRef;
         if (candidate && candidate->cFormType == ACHR_ID)
         {
             subject = candidate;
@@ -17342,7 +17342,7 @@ struct MovementSpeedSource
 struct ActionReference
 {
     unsigned char reserved0[0x1a];
-    unsigned char formType;  // cFormType; 0x41 marks an Actor
+    unsigned char cFormType;  // cFormType; 0x41 marks an Actor
     unsigned char reserved1[0x10d];
     MovementSpeedSource speedSource;  // +0x128
 };
@@ -17350,7 +17350,7 @@ struct ActionReference
 // ConditionCheckParams layout used here.  // src: PDB 1.10.155
 struct ConditionCheckParams
 {
-    ActionReference* actionRef;
+    ActionReference* pActionRef;
 };
 
 // Script::GetMovementSpeedConditionFunction  // src: PDB 1.10.155
@@ -17361,10 +17361,10 @@ struct Script
 
 bool Script::GetMovementSpeedConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
-    ActionReference* actionRef = arData.actionRef;
+    ActionReference* actionRef = arData.pActionRef;
     if (actionRef)
     {
-        ActionReference* actor = actionRef->formType == 0x41 ? actionRef : nullptr;
+        ActionReference* actor = actionRef->cFormType == 0x41 ? actionRef : nullptr;
         if (actor)
         {
             float speed = actor->speedSource.vtable->getSpeed(&actor->speedSource, apParam1, apParam2);
@@ -17393,11 +17393,11 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor (only the process is used here)
@@ -17411,7 +17411,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -17421,8 +17421,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: GetPathingTargetOffset, condition function)
 bool Cmd_GetPathingTargetOffset_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    if (arData.m_actionRef) {
-        Actor* actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* actor = arData.pActionRef->AsActor();
         if (actor) {
             AIProcess* process = actor->m_currentProcess;
             if (actor->GetProcessLevel() == PROCESS_TYPE_HIGH) {
@@ -17466,11 +17466,11 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor (only the process is used here)
@@ -17484,7 +17484,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -17495,8 +17495,8 @@ extern float RAD_TO_DEG_TESConditionFunctions;                         // degree
 // src: string in the executable (console command table: GetPathingTargetAngleOffset, condition function)
 bool Cmd_GetPathingTargetAngleOffset_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor) {
             AIProcess* pprocess = pactor->m_currentProcess;
             if (pactor->GetProcessLevel() == PROCESS_TYPE_HIGH) {
@@ -17544,11 +17544,11 @@ struct BGSProcess;
 
 struct ActorRef {
     uint64_t unk000;
-    uint64_t unk008;
+    uint64_t SourceFiles;
     uint64_t unk010;
     char unk018;
     char unk019;
-    char formType;   // 0x1a: 0x41 marks an actor reference
+    char cFormType;   // 0x1a: 0x41 marks an actor reference
     char unk01b;
     uint64_t unk020;
     uint64_t unk028;
@@ -17558,27 +17558,27 @@ struct ActorRef {
     uint64_t unk048;
     uint64_t unk050;
     uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk070;
     uint64_t unk078;
-    uint64_t unk080;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk088;
     uint64_t unk090;
-    uint64_t unk098;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk0a0;
     uint64_t unk0a8;
     uint64_t unk0b0;
-    uint64_t unk0b8;
+    uint64_t pParentCell;
     uint64_t unk0c0;
     uint64_t unk0c8;
     uint64_t unk0d0;
     uint64_t unk0d8;
-    uint64_t unk0e0;
+    uint64_t data_pObjectReference;
     uint64_t unk0e8;
-    uint64_t unk0f0;
-    uint64_t unk0f8;
-    uint64_t unk100;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    uint64_t spExtraList;
     uint64_t unk108;
     uint64_t unk110;
     uint64_t unk118;
@@ -17646,7 +17646,7 @@ struct ActorRef {
 };
 
 struct ActionArgs {
-    ActorRef* reference;   // 0x00
+    ActorRef* pActionRef;   // 0x00
 };
 
 extern "C" {
@@ -17657,9 +17657,9 @@ void ConsoleLog_PrintLine(void* log, const char* message);
 
 bool GetPlayerAction(ActionArgs* args, void* unusedA, void* unusedB, float* out)
 {
-    ActorRef* ref = args->reference;
+    ActorRef* ref = args->pActionRef;
     if (ref) {
-        ActorRef* actor = ref->formType == 'A' ? ref : nullptr;
+        ActorRef* actor = ref->cFormType == 'A' ? ref : nullptr;
         if (actor) {
             BGSProcess* process = actor->process;
             if (process) {
@@ -17718,10 +17718,10 @@ class Actor;
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -17735,7 +17735,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -17744,8 +17744,8 @@ bool Cmd_EffectWasDualCast_Eval(ConditionCheckParams& arData, void* apParam1, vo
 {
     arReturnValue = 0;
     Actor* pactor = 0;
-    if (arData.m_actionRef)
-        pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef)
+        pactor = arData.pActionRef->AsActor();
     arReturnValue = pactor && pactor->WasDualCast() ? 1.0f : 0.0f;
     return true;
 }
@@ -17758,10 +17758,10 @@ class Actor;
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 class TESFaction;
@@ -17774,7 +17774,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -17785,8 +17785,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetIsCrimeFaction_Eval(ConditionCheckParams& arData, void* apFaction, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* actor = arData.pActionRef->AsActor();
         if (actor) {
             if (actor->Actor_GetCrimeTrackingFaction() == apFaction)
                 afReturnValue = 1.0f;
@@ -17803,16 +17803,16 @@ namespace ns_Script_GetDaysInJailConditionFunction {
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -17831,8 +17831,8 @@ extern PlayerCharacter* pPlayer_2;              // the player
 bool Cmd_GetDaysInJail_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* actor = arData.pActionRef->AsActor();
         if (actor)
             afReturnValue = (float)pPlayer_2->m_daysInJail;
         if (Script_m_bSystemOutput)
@@ -17911,12 +17911,12 @@ bool Script_IsInFavorStateConditionFunction(ConditionCheckParams& arData, const 
 namespace ns_Script_HasTwoHandedWeaponEquippedConditionFunction {
 // stand-in: what the equipped-item visitor closure captures (the result to set)
 struct TwoHandedCheck {
-    float* m_result;                    // 00
+    float* arReturnValue;                    // 00
 };
 
 // stand-in: the functor handed to the equipped-item visitor
 struct TwoHandedCheckFunctor {
-    TwoHandedCheck* m_check;            // 00
+    TwoHandedCheck* arFunctor;            // 00
 };
 
 // stand-in: AIProcess (the actor's current process)
@@ -17930,10 +17930,10 @@ class Actor;
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -17945,7 +17945,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -17956,13 +17956,13 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_HasTwoHandedWeaponEquipped_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
 {
     result = 0;
-    if (params.m_actionRef) {
-        Actor* actor = params.m_actionRef->AsActor();
+    if (params.pActionRef) {
+        Actor* actor = params.pActionRef->AsActor();
         if (actor && actor->m_currentProcess) {
             TwoHandedCheck check;
-            check.m_result = &result;
+            check.arReturnValue = &result;
             TwoHandedCheckFunctor functor;
-            functor.m_check = &check;
+            functor.arFunctor = &check;
             actor->m_currentProcess->ForEachEquippedItem(0x2b, functor);
         }
     }
@@ -17980,10 +17980,10 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -18002,7 +18002,7 @@ extern PlayerCharacter* pPlayer_2;              // the player
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -18014,8 +18014,8 @@ bool Cmd_GetInfamy_Eval(ConditionCheckParams& arData, void* apParam1, void* apPa
 {
     TESFaction* faction = (TESFaction*)apParam1;
     arReturnValue = 0;
-    if (!faction && arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (!faction && arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor)
             faction = pactor->Actor_GetCrimeTrackingFaction();
     }
@@ -18033,11 +18033,11 @@ namespace ns_Script_GetViolentInfamyConditionFunction {
 class TESFileArray;
 struct TESForm {
     void* vtable;
-    TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
 // The subject of a condition check.
@@ -18058,7 +18058,7 @@ bool Script_GetViolentInfamyConditionFunction(ConditionCheckParams& arData, TESF
     if (!apParam1) {
         TESForm* subject = arData.pActionRef;
         if (subject) {
-            TESForm* reference = subject->formType == 0x41 ? subject : nullptr;
+            TESForm* reference = subject->cFormType == 0x41 ? subject : nullptr;
             if (reference) {
                 apParam1 = Actor_GetCrimeTrackingFaction(reference);
             }
@@ -18120,12 +18120,12 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
     TESFaction* Actor_GetCrimeTrackingFaction();        // the crime faction of the reference
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 const char* TESFullName_GetFullName_TESForm(TESObjectREFR* ref);     // the name of a reference for console output
@@ -18138,7 +18138,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -18150,9 +18150,9 @@ bool Cmd_GetInSharedCrimeFaction_Eval(ConditionCheckParams& arData, void* apPara
 {
     arReturnValue = 0;
     TESObjectREFR* other = (TESObjectREFR*)apParam1;
-    if (!arData.m_actionRef || !other)
+    if (!arData.pActionRef || !other)
         return true;
-    Actor* actor = arData.m_actionRef->AsActor();
+    Actor* actor = arData.pActionRef->AsActor();
     if (!actor)
         return true;
     if (actor->HasFactionThatCaresAboutCrime(other->Actor_GetCrimeTrackingFaction())) {
@@ -18176,10 +18176,10 @@ class Actor;
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
@@ -18192,7 +18192,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -18200,8 +18200,8 @@ struct ConditionCheckParams {
 bool Cmd_IsSmallBump_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pact = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pact = arData.pActionRef->AsActor();
         if (pact && pact->m_currentProcess && pact->m_currentProcess->GetBumped() == BUMP_TYPE_SMALL)
             afReturnValue = 1.0f;
     }
@@ -18217,16 +18217,16 @@ class TESFileArray;
 struct TESForm
 {
     void* vtable;
-    TESFileArray* sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
+    TESFileArray* SourceFiles;
+    unsigned int iFormFlags;
+    unsigned int iFormID;
+    unsigned short sInGameFormFlags;
+    unsigned char cFormType;
 };
 
 struct ConditionCheckParams
 {
-    TESForm* subject;
+    TESForm* pActionRef;
 };
 
 bool Actor_GetTurning(TESForm* actor);
@@ -18234,10 +18234,10 @@ bool Actor_GetTurning(TESForm* actor);
 bool Script_IsRotatingConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
     *(unsigned int*)afReturnValue = 0;
-    TESForm* subject = arData.subject;
+    TESForm* subject = arData.pActionRef;
     if (subject)
     {
-        TESForm* actor = subject->formType == 0x41 ? subject : 0;
+        TESForm* actor = subject->cFormType == 0x41 ? subject : 0;
         if (actor && Actor_GetTurning(actor))
             *afReturnValue = 1.0f;
     }
@@ -18251,16 +18251,16 @@ namespace ns_Script_GetCombatStateConditionFunction {
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -18268,8 +18268,8 @@ struct ConditionCheckParams {
 bool Cmd_GetCombatState_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pact = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pact = arData.pActionRef->AsActor();
         if (pact)
             afReturnValue = (float)pact->GetCombatState();
     }
@@ -18284,10 +18284,10 @@ class Actor;
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -18300,7 +18300,7 @@ extern uint32_t BGSEquipIndex_INVALID;          // the attacking state
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -18308,8 +18308,8 @@ struct ConditionCheckParams {
 bool Cmd_IsAttacking_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor)
             afReturnValue = pactor->IsAttacking(BGSEquipIndex_INVALID) ? 1.0f : 0.0f;
     }
@@ -18324,7 +18324,7 @@ namespace ns_Script_IsPowerAttackingConditionFunction {
 class TESForm {
 public:
     uint8_t pad[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 // The subject the query is run on.
@@ -18340,7 +18340,7 @@ bool Script_IsPowerAttackingConditionFunction(ConditionCheckParams& arData, void
     *(uint32_t*)afReturnValue = 0;
     TESForm* form = arData.pActionRef;
     if (form) {
-        Actor* pactor = form->formType == 0x41 ? (Actor*)form : 0;
+        Actor* pactor = form->cFormType == 0x41 ? (Actor*)form : 0;
         if (pactor)
             *afReturnValue = Actor_IsPowerAttacking(pactor) ? 1.0f : 0.0f;
     }
@@ -18355,20 +18355,20 @@ extern "C" { extern const float real_3f800000; }
 // Node carrying a one-byte type tag at offset 0x1a.
 struct TaggedNode {
     char reserved[0x1a];
-    char typeTag;
+    char cFormType;
 };
 
 // Container whose first member points at the node list head.
 struct TaggedNodeList {
-    TaggedNode* head;
+    TaggedNode* pActionRef;
 };
 
 bool Script_IsMeleeAttackingConditionFunction(TaggedNodeList* arData, void* apParam1, void* apParam2, float* out) {
     float value = 0.0f;
     *out = value;
-    if (arData->head) {
-        TaggedNode* node = arData->head;
-        TaggedNode* pactor = (node->typeTag == 'A') ? node : nullptr;
+    if (arData->pActionRef) {
+        TaggedNode* node = arData->pActionRef;
+        TaggedNode* pactor = (node->cFormType == 'A') ? node : nullptr;
         if (!pactor)
             return true;
         if (Actor_IsMeleeAttacking(pactor))
@@ -18387,7 +18387,7 @@ struct TESForm {
     uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint16_t sInGameFormFlags;
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 struct Actor : TESForm {
@@ -18397,7 +18397,7 @@ struct Actor : TESForm {
 inline Actor* AsActor(TESForm* form) throw()
 {
     if (form) {
-        return form->formType == 0x41 ? static_cast<Actor*>(form) : 0;
+        return form->cFormType == 0x41 ? static_cast<Actor*>(form) : 0;
     }
     return 0;
 }
@@ -18465,16 +18465,16 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 // src: string in the executable (console command table: GetGraphVariableInt, condition function)
 bool Cmd_GetGraphVariableInt_Eval(ConditionCheckParams& params, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (params.m_actionRef && apParam1) {
+    if (params.pActionRef && apParam1) {
         int32_t ival = 0;
-        if (params.m_actionRef->m_animGraphHolder.GetGraphVariableImpl(*(const BSFixedString*)apParam1, ival)) {
+        if (params.pActionRef->m_animGraphHolder.GetGraphVariableImpl(*(const BSFixedString*)apParam1, ival)) {
             afReturnValue = (float)ival;
             return true;
         }
@@ -18606,14 +18606,14 @@ struct TESObjectREFR {
     const void* keywordForm;
     const void* actorValueOwner;
     EventSourceLayout actorValueEvents;
-    TESObjectCELL* parentCell;
-    OBJ_REFR transform;
-    LoadedReferenceData* loadedData;
-    BGSInventoryList* inventoryList;
-    ExtraDataList* extraList;
-    uint16_t scale;
-    int8_t modelState;
-    bool predestroyed;
+    TESObjectCELL* pParentCell;
+    OBJ_REFR data;
+    LoadedReferenceData* pLoadedData;
+    BGSInventoryList* pInventoryList;
+    ExtraDataList* spExtraList;
+    uint16_t usRefScale;
+    int8_t eModelState;
+    bool bPredestroyed;
 };
 
 struct SpellDispelData;
@@ -18654,7 +18654,7 @@ struct Actor : TESObjectREFR {
 };
 
 struct ConditionCheckParams {
-    TESObjectREFR* actionRef;
+    TESObjectREFR* pActionRef;
 };
 
 float AIProcess_GetActivationHeight(AIProcess* process);
@@ -18669,7 +18669,7 @@ static Actor* AsActor(TESObjectREFR* reference)
 extern "C" bool Script_GetActivationHeightConditionFunction(ConditionCheckParams& arData, void*, void*, float& afReturnValue)
 {
     afReturnValue = 0.0f;
-    Actor* pactor = arData.actionRef ? AsActor(arData.actionRef) : nullptr;
+    Actor* pactor = arData.pActionRef ? AsActor(arData.pActionRef) : nullptr;
     if (pactor) {
         AIProcess* process = pactor->currentProcess;
         if (process)
@@ -18701,15 +18701,15 @@ struct SpellItem {
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 // src: string in the executable (console command table: SpellHasCastingPerk, condition function)
 bool Cmd_SpellHasCastingPerk_Eval(ConditionCheckParams& arData, const void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef && apParam1) {
-        const SpellItem* spell = (const SpellItem*)arData.m_actionRef->m_baseObject;
+    if (arData.pActionRef && apParam1) {
+        const SpellItem* spell = (const SpellItem*)arData.pActionRef->m_baseObject;
         if (spell->m_formType == 0x19)
             afReturnValue = spell->m_castingPerk == apParam1 ? 1.0f : 0.0f;
     }
@@ -18794,12 +18794,12 @@ public:
 class TESObjectREFR {
 public:
     uint8_t pad00[0xe0];
-    TESForm* m_baseForm;                // e0
+    TESForm* data_pObjectReference;                // e0
 };
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -18807,8 +18807,8 @@ struct ConditionCheckParams {
 bool Cmd_EPMagic_SpellHasKeyword_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef && arData.m_actionRef->m_baseForm->IsMagicItem() && apParam1)
-        afReturnValue = (float)((MagicItem*)arData.m_actionRef->m_baseForm)->m_keywordForm.HasKeyword((BGSKeyword*)apParam1, 0);
+    if (arData.pActionRef && arData.pActionRef->data_pObjectReference->IsMagicItem() && apParam1)
+        afReturnValue = (float)((MagicItem*)arData.pActionRef->data_pObjectReference)->m_keywordForm.HasKeyword((BGSKeyword*)apParam1, 0);
     return true;
 }
 }   // namespace ns_Script_EPMagic_SpellHasKeywordConditionFunction
@@ -18819,13 +18819,13 @@ namespace ns_Script_EPMagic_SpellHasSkillConditionFunction {
 class ActorValueInfo;
 struct EffectSetting {
     uint8_t pad00[0x80];
-    ActorValueInfo* m_skill;                      // 80: the actor value of the effect's skill
+    ActorValueInfo* data_pAssociatedSkill;                      // 80: the actor value of the effect's skill
 };
 
 // stand-in: EffectItem (an effect of a magic item)
 struct EffectItem {
     uint8_t pad00[0x10];
-    EffectSetting* m_effectSetting;     // 10
+    EffectSetting* pEffectSetting;     // 10
 };
 
 
@@ -18839,12 +18839,12 @@ public:
 class TESObjectREFR {
 public:
     uint8_t pad00[0xe0];
-    TESForm* m_baseForm;                // e0
+    TESForm* data_pObjectReference;                // e0
 };
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -18852,10 +18852,10 @@ struct ConditionCheckParams {
 bool Cmd_EPMagic_SpellHasSkill_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef && arData.m_actionRef->m_baseForm->IsMagicItem() && apParam1)
+    if (arData.pActionRef && arData.pActionRef->data_pObjectReference->IsMagicItem() && apParam1)
     {
-        MagicItem* item = (MagicItem*)arData.m_actionRef->m_baseForm;
-        afReturnValue = item->GetCostliestEffect(MagicSystem::DELIVERY_COUNT, false)->m_effectSetting->m_skill == apParam1 ? 1.0f : 0.0f;
+        MagicItem* item = (MagicItem*)arData.pActionRef->data_pObjectReference;
+        afReturnValue = item->GetCostliestEffect(MagicSystem::DELIVERY_COUNT, false)->pEffectSetting->data_pAssociatedSkill == apParam1 ? 1.0f : 0.0f;
     }
     return true;
 }
@@ -19020,10 +19020,10 @@ class Actor;
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: BGSAttackData
@@ -19045,7 +19045,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -19053,8 +19053,8 @@ struct ConditionCheckParams {
 bool Cmd_IsAttackType_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor) {
             BGSAttackData* attack = pactor->GetCurrentAttackData().m_ptr;
             afReturnValue = (float)(attack && attack->m_attackType == apParam1);
@@ -19072,18 +19072,18 @@ struct ConditionCheckParams
     Actor* pActionRef;
 };
 
-struct Result
+struct BGSVisitProceduresCheckGuardWarnTarget
 {
     char pad00[0x10];
-    uint8_t hit;                // 0x10
+    uint8_t bResult;                // 0x10
     char pad11[0xf];
 };
 
 extern float appTimer_fDelta;
 
-void BGSVisitProceduresCheckGuardWarnTarget_ctor(Result* self);
+void BGSVisitProceduresCheckGuardWarnTarget_ctor(BGSVisitProceduresCheckGuardWarnTarget* self);
 void* AIProcess_GetActorPackageThatIsRunning(void* process);
-void AIProcess_VisitProcedureTree(void* process, Actor* object, void* target, Result* result, float f, bool a, bool b, bool c);
+void AIProcess_VisitProcedureTree(void* process, Actor* object, void* target, BGSVisitProceduresCheckGuardWarnTarget* result, float f, bool a, bool b, bool c);
 
 bool Script_GetIsWarningAboutConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
@@ -19095,7 +19095,7 @@ bool Script_GetIsWarningAboutConditionFunction(ConditionCheckParams& arData, voi
         actor = object->cFormType == ACHR_ID ? object : 0;
     if (actor && apParam1)
     {
-        Result checkWarnTargetVisitor;
+        BGSVisitProceduresCheckGuardWarnTarget checkWarnTargetVisitor;
         BGSVisitProceduresCheckGuardWarnTarget_ctor(&checkWarnTargetVisitor);
         void* pproc = actor->pCurrentProcess;
         if (pproc)
@@ -19104,7 +19104,7 @@ bool Script_GetIsWarningAboutConditionFunction(ConditionCheckParams& arData, voi
             if (pactorPack)
             {
                 AIProcess_VisitProcedureTree(pproc, actor, pactorPack, &checkWarnTargetVisitor, appTimer_fDelta, false, false, true);
-                *afReturnValue = checkWarnTargetVisitor.hit ? 1.0f : 0.0f;
+                *afReturnValue = checkWarnTargetVisitor.bResult ? 1.0f : 0.0f;
             }
         }
     }
@@ -19131,11 +19131,11 @@ class TESNPC : public TESNPCBase, public TESFullName {};
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -19147,7 +19147,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -19159,9 +19159,9 @@ bool Cmd_HasSpell_Eval(ConditionCheckParams& arData, void* apParam1, void* apPar
 {
     afReturnValue = 0;
     TESForm* spell = (TESForm*)apParam1;
-    if (!spell || !arData.m_actionRef)
+    if (!spell || !arData.pActionRef)
         return true;
-    Actor* pactor = arData.m_actionRef->AsActor();
+    Actor* pactor = arData.pActionRef->AsActor();
     if (!pactor)
         return true;
     afReturnValue = pactor->HasSpell(spell) ? 1.0f : 0.0f;
@@ -19180,10 +19180,10 @@ namespace ns_Script_LevelMinusPCLevelConditionFunction {
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
@@ -19194,7 +19194,7 @@ extern PlayerCharacter* pPlayer_2;  // the player
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -19203,8 +19203,8 @@ bool Cmd_LevelMinusPCLevel_Eval(ConditionCheckParams& arData, void* apParam1, vo
 {
     aReturnValue = 0;
     int32_t level = 0;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor)
             level = pactor->GetLevel();
     }
@@ -19220,11 +19220,11 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor (only the fields used here)
@@ -19238,7 +19238,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -19249,8 +19249,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsStaggered_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor && pactor->IsStaggered())
             afReturnValue = 1.0f;
     }
@@ -19267,11 +19267,11 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor (only the fields used here)
@@ -19285,7 +19285,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -19296,8 +19296,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsRecoiling_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor && pactor->IsRecoiling())
             afReturnValue = 1.0f;
     }
@@ -19315,9 +19315,9 @@ struct TESForm
     void* vtable;
     TESFileArray* SourceFiles_pArray;
     uint32_t iFormFlags;
-    uint32_t formID;
+    uint32_t iFormID;
     uint16_t sInGameFormFlags;
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 
@@ -19341,7 +19341,7 @@ bool Script_IsPathingConditionFunction(TESForm** arData, void* apParam1, void* a
     TESForm* form = *arData;
     if (form)
     {
-        Actor* pactor = form->formType == 0x41 ? reinterpret_cast<Actor*>(form) : 0;
+        Actor* pactor = form->cFormType == 0x41 ? reinterpret_cast<Actor*>(form) : 0;
         if (pactor && Actor_IsPathing(pactor))
             afReturnValue->value = 1.0f;
     }
@@ -19358,11 +19358,11 @@ class Actor;
 // stand-in: TESObjectREFR (only the form fields used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
     uint8_t pad1b[0xe0 - 0x1b];
     TESObjectREFR* m_baseObject;        // e0
 };
@@ -19388,16 +19388,16 @@ inline Actor* AsActor(TESObjectREFR* ref)
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 // src: string in the executable (console command table: IsProtected, condition function)
 bool Cmd_IsProtected_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef->AsActor()) {
-        if (arData.m_actionRef) {
-            Actor* pact = arData.m_actionRef->AsActor();
+    if (arData.pActionRef->AsActor()) {
+        if (arData.pActionRef) {
+            Actor* pact = arData.pActionRef->AsActor();
             if (pact && pact->IsProtected())
                 afReturnValue = 1.0f;
         }
@@ -19412,16 +19412,16 @@ namespace ns_Script_GetAllowWorldInteractionsConditionFunction {
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -19432,8 +19432,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetAllowWorldInteractions_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 1.0f;
-    if (arData.m_actionRef) {
-        Actor* actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* actor = arData.pActionRef->AsActor();
         if (actor)
             afReturnValue = actor->ShouldSkipFallOutBehavior(FALLOUT_BEHAVIORS_WORLD_INTERACTIONS) ? 0.0f : 1.0f;
     }
@@ -19448,7 +19448,7 @@ namespace ns_Script_GetCombatGroupMemberCountConditionFunction {
 // stand-in: CombatGroup
 struct CombatGroup {
     uint8_t pad00[0x30];
-    uint32_t m_memberCount;             // 30
+    uint32_t MemberArray_iSize;             // 30
 };
 
 class Actor;
@@ -19456,7 +19456,7 @@ class Actor;
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
     virtual ~TESObjectREFR();
     virtual void GetFormComponentType();
     virtual void InitializeDataComponent();
@@ -19702,7 +19702,7 @@ public:
     virtual CombatGroup* GetCombatGroup();       // 790: the actor's combat group
 
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -19712,7 +19712,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -19723,12 +19723,12 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetCombatGroupMemberCount_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* actor = arData.pActionRef->AsActor();
         if (actor) {
             CombatGroup* pgroup = actor->GetCombatGroup();
             if (pgroup)
-                afReturnValue = (float)pgroup->m_memberCount;
+                afReturnValue = (float)pgroup->MemberArray_iSize;
         }
     }
     if (Script_m_bSystemOutput)
@@ -19744,10 +19744,10 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -19769,7 +19769,7 @@ int32_t BGSRelationship_GetRelationshipValue(int32_t level);   // the relationsh
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -19780,8 +19780,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsInFriendStatewithPlayer_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor && (pactor->Actor_GetBribedbyPlayer() || pactor->Actor_GetIntimidatedbyPlayer()
                 || pPlayer_2->GetRelationshipValue(pactor) >= BGSRelationship_GetRelationshipValue(BGSRelationship::FRIEND)))
             afReturnValue = 1.0f;
@@ -19796,7 +19796,7 @@ bool Cmd_IsInFriendStatewithPlayer_Eval(ConditionCheckParams& arData, void* apPa
 namespace ns_Script_IsBribedConditionFunction {
 struct Form {
     uint8_t pad00[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 extern "C" {
@@ -19807,7 +19807,7 @@ void ConsoleLog_PrintLine(void* logger, const char* fmt, ...);
 }
 
 static inline Form* AsActor(Form* f) {
-    return (f->formType == 0x41) ? f : 0;
+    return (f->cFormType == 0x41) ? f : 0;
 }
 
 // Evaluates condition IsBribed on target actor and writes 0 or 1 float result.
@@ -19832,7 +19832,7 @@ bool EvalCondition(Form** arData, void* apParam1, void* apParam2, float* afRetur
 namespace ns_Script_IsIntimidatedConditionFunction {
 struct Form {
     uint8_t pad00[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 extern "C" {
@@ -19843,7 +19843,7 @@ void ConsoleLog_PrintLine(void* logger, const char* fmt, ...);
 }
 
 static inline Form* AsActor(Form* f) {
-    return (f->formType == 0x41) ? f : 0;
+    return (f->cFormType == 0x41) ? f : 0;
 }
 
 // Evaluates condition Is_Intimidated on target actor and writes 0 or 1 float result.
@@ -19906,16 +19906,16 @@ namespace ns_Script_GetLightLevelConditionFunction {
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -19926,8 +19926,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetLightLevel_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* pactor = arData.pActionRef->AsActor();
         if (pactor)
             afReturnValue = pactor->CalculateNormalizedLightLevel();
     }
@@ -19939,35 +19939,35 @@ bool Cmd_GetLightLevel_Eval(ConditionCheckParams& arData, void* apParam1, void* 
 
 // @f4 0x1404d7df0  shared/tesforms/gameplay/TESConditionFunctions.cpp:12253
 namespace ns_Script_IsUndeadConditionFunction {
-struct Form
+struct TESObjectREFR
 {
     void* vtable;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t id;
-    uint16_t recordFlags;
-    uint8_t type;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
-struct Actor : Form
+struct Actor : TESObjectREFR
 {
 };
 
-struct ConditionSubject
+struct ConditionCheckParams
 {
-    Form* form;
+    TESObjectREFR* pActionRef;
 };
 
 bool Actor_IsUndead(Actor* actor);
 
-bool Script_IsUndeadConditionFunction(const ConditionSubject* arData, const void*, const void*, void* afReturnValue)
+bool Script_IsUndeadConditionFunction(const ConditionCheckParams* arData, const void*, const void*, void* afReturnValue)
 {
     const float zero = 0.0f;
     memcpy(afReturnValue, &zero, sizeof(zero));
-    Form* form = arData->form;
+    TESObjectREFR* form = arData->pActionRef;
     if (form)
     {
-        Actor* pactor = form->type == 0x41 ? static_cast<Actor*>(form) : 0;
+        Actor* pactor = form->cFormType == 0x41 ? static_cast<Actor*>(form) : 0;
         if (pactor && Actor_IsUndead(pactor))
         {
             const float one = 1.0f;
@@ -20035,19 +20035,19 @@ namespace ns_Script_IsUnlockedDoorConditionFunction {
 // A form's type byte; +0x1a is the record type.  src: reasoned name (TESForm layout)
 struct TESForm {
     uint8_t pad00[0x1a];
-    uint8_t formType; // +0x1a
+    uint8_t cFormType; // +0x1a
 };
 
 // A placed reference and the base form it instances.  src: reasoned name (TESObjectREFR layout)
 struct TESObjectREFR {
     uint8_t pad00[0xe0];
-    TESForm* baseForm; // +0xe0
+    TESForm* data_pObjectReference; // +0xe0
 };
 
 // The lock state stored on a reference's extra data.  src: reasoned name
-struct LockState {
+struct REFR_LOCK {
     uint8_t pad00[0x10];
-    uint8_t flags; // +0x10, bit 0 set while the door is locked
+    uint8_t cFlags; // +0x10, bit 0 set while the door is locked
 };
 
 // The scripting log channel.  src: reasoned name
@@ -20072,9 +20072,9 @@ bool IsUnlockedDoor(void* arData, void* apParam1, void* apParam2, float* afRetur
     *(uint32_t*)afReturnValue = 0;
 
     TESObjectREFR* reference = *(TESObjectREFR**)arData;
-    if (reference != NULL && reference->baseForm->formType == 0x20) {
-        LockState* pLock = (LockState*)TESObjectREFR_GetLock(reference);
-        *afReturnValue = (pLock != NULL && (pLock->flags & 1) != 0) ? 0.0f : 1.0f;
+    if (reference != NULL && reference->data_pObjectReference->cFormType == 0x20) {
+        REFR_LOCK* pLock = (REFR_LOCK*)TESObjectREFR_GetLock(reference);
+        *afReturnValue = (pLock != NULL && (pLock->cFlags & 1) != 0) ? 0.0f : 1.0f;
     }
 
     if (Script_m_bSystemOutput != 0)
@@ -20209,7 +20209,7 @@ public:
     virtual void GetSkillUsageData();
     virtual bool IsPoison() const;
 
-    TESFileArray* sourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -20235,7 +20235,7 @@ public:
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
@@ -20366,7 +20366,7 @@ struct TESForm {
     uint64_t SourceFiles_pArray;         // 0x008
     uint64_t unk10;         // 0x010
     uint16_t sInGameFormFlags;         // 0x018
-    uint8_t formType;       // 0x01a, form-type id
+    uint8_t cFormType;       // 0x01a, form-type id
     uint8_t unk1B;          // 0x01b
     uint32_t unk1C;         // 0x01c
     uint64_t unk20;         // 0x020
@@ -20377,27 +20377,27 @@ struct TESForm {
     uint64_t unk48;         // 0x048
     uint64_t unk50;         // 0x050
     uint64_t unk58;         // 0x058
-    uint64_t unk60;         // 0x060
-    uint64_t unk68;         // 0x068
+    uint64_t mLock;         // 0x060
+    uint64_t pSinksA_pBuffer;         // 0x068
     uint64_t unk70;         // 0x070
     uint64_t unk78;         // 0x078
-    uint64_t unk80;         // 0x080
+    uint64_t pPendingRegistersA_pBuffer;         // 0x080
     uint64_t unk88;         // 0x088
     uint64_t unk90;         // 0x090
-    uint64_t unk98;         // 0x098
+    uint64_t pPendingUnregistersA_pBuffer;         // 0x098
     uint64_t unkA0;         // 0x0a0
     uint64_t unkA8;         // 0x0a8
     uint64_t unkB0;         // 0x0b0
-    uint64_t unkB8;         // 0x0b8
+    uint64_t pParentCell;         // 0x0b8
     uint64_t unkC0;         // 0x0c0
     uint64_t unkC8;         // 0x0c8
     uint64_t unkD0;         // 0x0d0
     uint64_t unkD8;         // 0x0d8
-    uint64_t unkE0;         // 0x0e0
+    uint64_t data_pObjectReference;         // 0x0e0
     uint64_t unkE8;         // 0x0e8
-    uint64_t unkF0;         // 0x0f0
-    uint64_t unkF8;         // 0x0f8
-    uint64_t unk100;        // 0x100
+    uint64_t pLoadedData;         // 0x0f0
+    uint64_t pInventoryList;         // 0x0f8
+    uint64_t spExtraList;        // 0x100
     uint64_t unk108;        // 0x108
     uint64_t unk110;        // 0x110
     uint64_t unk118;        // 0x118
@@ -20421,7 +20421,7 @@ bool Script_GetActorStanceConditionFunction(TESForm** arData, uint32_t apParam1,
     TESForm* form = *arData;
     if (form)
     {
-        TESForm* target = form->formType == 0x41 ? form : nullptr;
+        TESForm* target = form->cFormType == 0x41 ? form : nullptr;
         if (target)
             stance = (target->stanceBits >> 11) & 7;
         else
@@ -20443,10 +20443,10 @@ class Actor;
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -20460,7 +20460,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -20471,8 +20471,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetActorGunState_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     Actor* pactor = 0;
-    if (arData.m_actionRef)
-        pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef)
+        pactor = arData.pActionRef->AsActor();
     afReturnValue = (float)(int32_t)(pactor ? pactor->GetGunState() : 0);
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Gun State: %0.f", afReturnValue);
@@ -20487,11 +20487,11 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor (only the voice line length is used here)
@@ -20503,7 +20503,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 inline Actor* AsActor(TESObjectREFR* ref) { return ref ? ref->AsActor() : 0; }
@@ -20515,7 +20515,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: GetVoiceLineLength, condition function)
 bool Cmd_GetVoiceLineLength_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    Actor* pactor = AsActor(arData.m_actionRef);
+    Actor* pactor = AsActor(arData.pActionRef);
     afReturnValue = pactor ? pactor->m_voiceLineLength : 0.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Voice Length: %0.f", afReturnValue);
@@ -20625,7 +20625,7 @@ extern "C" bool Script_ObjectTemplateItemCheckNameConditionFunction(layout::Cond
 struct Script_ObjectTemplateItemGetLevelConditionFunction_Data
 {
     uint8_t unk00[0x32];
-    uint8_t level; // 0x32
+    uint8_t cLevelMin; // 0x32
 };
 
 // Reasoned: condition-style getter: the data's level (0x32 of 0x30) as a float, 0 without data.
@@ -20634,14 +20634,14 @@ struct Script_ObjectTemplateItemGetLevelConditionFunction_Object
     bool Script_ObjectTemplateItemGetLevelConditionFunction(void* apParam1, void* apParam2, float* afReturnValue) const;
 
     uint8_t             unk00[0x30];
-    Script_ObjectTemplateItemGetLevelConditionFunction_Data* data; // 0x30
+    Script_ObjectTemplateItemGetLevelConditionFunction_Data* pObjectTemplateItem; // 0x30
 };
 
 bool Script_ObjectTemplateItemGetLevelConditionFunction_Object::Script_ObjectTemplateItemGetLevelConditionFunction(void* apParam1, void* apParam2, float* afReturnValue) const
 {
     *afReturnValue = 0.0f;
-    if (data)
-        *afReturnValue = (float)data->level;
+    if (pObjectTemplateItem)
+        *afReturnValue = (float)pObjectTemplateItem->cLevelMin;
     return true;
 }
 
@@ -20671,12 +20671,12 @@ namespace MovementLargeDelta
 
     struct IdleSelectionData
     {
-        IdleSelectionData() { kFrom.uiState = 0; kFrom.uiDirection = 0; kTo.uiState = 0; kTo.uiDirection = 0; }
+        IdleSelectionData() { FromState.uiState = 0; FromState.uiDirection = 0; ToState.uiState = 0; ToState.uiDirection = 0; }
 
-        bool operator==(const IdleSelectionData& rhs) const { return kFrom == rhs.kFrom && kTo == rhs.kTo; }
+        bool operator==(const IdleSelectionData& rhs) const { return FromState == rhs.FromState && ToState == rhs.ToState; }
 
-        StateEnums kFrom;
-        StateEnums kTo;
+        StateEnums FromState;
+        StateEnums ToState;
     };
 }
 
@@ -20704,7 +20704,7 @@ public:
 
 struct ConditionCheckParams
 {
-    TESObjectREFR* pSubject;
+    TESObjectREFR* pActionRef;
 };
 
 namespace Script
@@ -20717,14 +20717,14 @@ bool Script::GetMovementIdleMatchesConditionFunction(ConditionCheckParams& arDat
 {
     // the result is cleared as a 32-bit integer zero (as in the game's other condition functions)
     *(uint32_t*)&afReturnValue = 0;
-    TESObjectREFR* pRef = arData.pSubject;
+    TESObjectREFR* pRef = arData.pActionRef;
     Actor* pactor = pRef ? pRef->AsActor() : 0;
     AIProcess* pprocess = pactor ? pactor->GetProcess() : 0;
     if (pprocess && pprocess->ucProcessLevel == PROCESS_TYPE_HIGH)
     {
         MovementLargeDelta::IdleSelectionData idleEnums;
-        MovementLargeDelta_SetFromStateFromUInt32((uint32_t)(uintptr_t)apParam1, idleEnums.kFrom);
-        MovementLargeDelta_SetToStateFromUInt32((uint32_t)(uintptr_t)apParam2, idleEnums.kTo);
+        MovementLargeDelta_SetFromStateFromUInt32((uint32_t)(uintptr_t)apParam1, idleEnums.FromState);
+        MovementLargeDelta_SetToStateFromUInt32((uint32_t)(uintptr_t)apParam2, idleEnums.ToState);
         MovementLargeDelta::IdleSelectionData currentEnums;
         if (pprocess->QPathingIdleSelectionEnums(currentEnums) && currentEnums == idleEnums)
             afReturnValue = 1.0f;
@@ -20891,13 +20891,13 @@ struct Subject {
     uint8_t reserved[0x43c - 0x1b];
     uint32_t flags;
 };
-struct Owner { Subject* subject; };
+struct ConditionCheckParams { Subject* pActionRef; };
 extern "C" __declspec(thread) uint8_t Script_m_bSystemOutput;
 
 // src: string in the executable "GetAngryWithPlayer: %0.f"
-bool GetAngryWithPlayer(Owner* arData, void* apParam1, void* apParam2, float* afReturnValue)
+bool GetAngryWithPlayer(ConditionCheckParams* arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
-    Subject* subject = arData->subject;
+    Subject* subject = arData->pActionRef;
     float value;
     if (subject) {
         Subject* pactor = (subject->kind == 0x41) ? subject : nullptr;
@@ -21010,7 +21010,7 @@ public:
 class TESTopicInfo {
 public:
     uint8_t pad00[0x20];
-    TESTopic* m_challenge;       // 20
+    TESTopic* pParentTopic;       // 20
 };
 
 // stand-in: PlayerCharacter
@@ -21031,7 +21031,7 @@ bool Cmd_GetSpeechChallengeSuccessLevel_Eval(ConditionCheckParams& arData, void*
     afReturnValue = 0;
     TESTopicInfo* pinfo = pPlayer_2->GetChallengeTestInfo();
     if (pinfo)
-        afReturnValue = (float)pinfo->m_challenge->TESTopic_GetTopicChallangeSuccess();
+        afReturnValue = (float)pinfo->pParentTopic->TESTopic_GetTopicChallangeSuccess();
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Success: %0.f", afReturnValue);
     return true;
@@ -21049,26 +21049,26 @@ extern "C" void ConsoleLog_PrintLine(void* sink, const char* format, ...);
 
 struct AimState {
     uint64_t head00;
-    uint64_t head08;
+    uint64_t SourceFiles;
     uint64_t head10;
-    uint16_t head18;
-    char formKind;          // 0x1a
+    uint16_t sInGameFormFlags;
+    char cFormType;          // 0x1a
     char unused1b;
     uint8_t reserved1c[0x118];
     uint32_t aimState;      // 0x134
 };
 
-struct AimContext {
-    AimState* state;        // 0x00
+struct ConditionCheckParams {
+    AimState* pActionRef;        // 0x00
 };
 
-bool GetInIronSights(AimContext* arData, void* apParam1, void* apParam2, float& afReturnValue)
+bool GetInIronSights(ConditionCheckParams* arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     float result;
-    AimState* state = arData->state;
+    AimState* state = arData->pActionRef;
     if (state != nullptr)
     {
-        AimState* pactor = (state->formKind == 'A') ? state : nullptr;
+        AimState* pactor = (state->cFormType == 'A') ? state : nullptr;
         if (pactor != nullptr)
         {
             unsigned phase = ((pactor->aimState >> 14) & 0xf) - 6;
@@ -21102,38 +21102,38 @@ public:
 struct BGSObjectInstance {
     void BGSObjectInstance_ctor_TESForm(TESForm* object, TBO_InstanceData* data);    // the constructor
 
-    TESForm* m_object;                  // 00
-    TBO_InstanceData* m_instanceData;   // 08
+    TESForm* pObject;                  // 00
+    TBO_InstanceData* spInstanceData;   // 08
 };
 
 // stand-in: the attack data key returned by GetWeaponEquipIndex
-struct AttackStateKey {
-    AttackStateKey(const AttackStateKey& other);
+struct BGSEquipIndex {
+    BGSEquipIndex(const BGSEquipIndex& other);
 
-    uint32_t m_value;                   // 00
+    uint32_t uiIndex;                   // 00
 };
 
 // stand-in: TESObjectREFR (only the form type is used here)
 class Actor;
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
 class Actor : public TESObjectREFR {
 public:
-    AttackStateKey GetWeaponEquipIndex(const BGSObjectInstance& weapon);  // the attack key for a weapon
+    BGSEquipIndex GetWeaponEquipIndex(const BGSObjectInstance& weapon);  // the attack key for a weapon
     uint32_t GetCurrentAmmoCount(uint32_t key);                           // the ammo loaded in the weapon for a key
     const char* TESObjectREFR_GetBaseFullName();                                    // the display name
 };
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -21145,13 +21145,13 @@ bool Cmd_GetLoadedAmmoCount_Eval(ConditionCheckParams& arData, void* apParam1, v
 {
     afReturnValue = 0;
     Actor* actor = 0;
-    if (arData.m_actionRef)
-        actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef)
+        actor = arData.pActionRef->AsActor();
     if (actor) {
         BGSObjectInstance weapon;
         weapon.BGSObjectInstance_ctor_TESForm(0, 0);
-        afReturnValue = (float)actor->GetCurrentAmmoCount(actor->GetWeaponEquipIndex(weapon).m_value);
-        TBO_InstanceData* data = weapon.m_instanceData;
+        afReturnValue = (float)actor->GetCurrentAmmoCount(actor->GetWeaponEquipIndex(weapon).uiIndex);
+        TBO_InstanceData* data = weapon.spInstanceData;
         if (data && _InterlockedDecrement(&data->m_refCount) == 0)
             delete data;
     }
@@ -21199,23 +21199,23 @@ class DialogueContext;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
 // stand-in: the dialogue topic a rumor info belongs to
 struct TESTopic {
     uint8_t pad00[0x40];
-    TESQuest* m_ownerQuest;             // 40
+    TESQuest* pOwnerQuest;             // 40
 };
 
 // stand-in: a topic info found for a speaker
 struct TESTopicInfo {
     uint8_t pad00[0x20];
-    TESTopic* m_parentTopic;            // 20
+    TESTopic* pParentTopic;            // 20
 };
 
 // stand-in: the dialogue manager
@@ -21230,7 +21230,7 @@ extern DialogueContext* pPlayer_2;  // the rumor dialogue context
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -21241,12 +21241,12 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_HasValidRumorTopic_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    Actor* actor = arData.m_actionRef ? arData.m_actionRef->AsActor() : 0;
+    Actor* actor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
     if (!actor || !actor->HasNoRumors()) {
-        TESTopicInfo* ptopicinfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->BGSStoryTeller_GetRunningQuestTopicInfo(0, DST_PLAYERDIALOGUE_PLAYER_RUMOR, pPlayer_2, arData.m_actionRef, 0, 0, 0);
+        TESTopicInfo* ptopicinfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->BGSStoryTeller_GetRunningQuestTopicInfo(0, DST_PLAYERDIALOGUE_PLAYER_RUMOR, pPlayer_2, arData.pActionRef, 0, 0, 0);
         if (ptopicinfo) {
             TESQuest* quest = (TESQuest*)apParam1;
-            if (!quest || (ptopicinfo->m_parentTopic && ptopicinfo->m_parentTopic->m_ownerQuest == quest))
+            if (!quest || (ptopicinfo->pParentTopic && ptopicinfo->pParentTopic->pOwnerQuest == quest))
                 afReturnValue = 1.0f;
         }
     }
@@ -21359,16 +21359,16 @@ namespace ns_Script_IsOverEncumberedConditionFunction {
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -21376,8 +21376,8 @@ struct ConditionCheckParams {
 bool Cmd_IsOverEncumbered_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (arData.m_actionRef && arData.m_actionRef->AsActor()) {
-        Actor* pactor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef && arData.pActionRef->AsActor()) {
+        Actor* pactor = arData.pActionRef->AsActor();
         afReturnValue = pactor && pactor->IsOverEncumbered() ? 1.0f : 0.0f;
     }
     return true;
@@ -21391,11 +21391,11 @@ class Actor;
 // stand-in: TESObjectREFR (only the form fields used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
     uint8_t pad1b[0xe0 - 0x1b];
     TESObjectREFR* m_baseObject;        // e0
 };
@@ -21403,21 +21403,21 @@ public:
 // stand-in: the actor's AI process (only the flags used here)
 struct AIProcess {
     uint8_t pad00[0x3c];
-    bool IsRequestingBlockedIdles() const { return (m_flags3C >> 8) & 1; }
+    bool IsRequestingBlockedIdles() const { return (CurrentPackage_iModifiedPackageFlag >> 8) & 1; }
 
-    uint32_t m_flags3C;                 // 3c (bit 8: requesting blocked idles)
+    uint32_t CurrentPackage_iModifiedPackageFlag;                 // 3c (bit 8: requesting blocked idles)
 };
 
 // stand-in: Actor
 class Actor : public TESObjectREFR {
 public:
-    bool IsUnderWater() const { return (m_flags43C >> 31) & 1; }
-    bool IsProtected() const { return (m_flags43C >> 19) & 1; }
+    bool IsUnderWater() const { return (uiFlags >> 31) & 1; }
+    bool IsProtected() const { return (uiFlags >> 19) & 1; }
 
     uint8_t padE8[0x300 - 0xe8];
-    AIProcess* m_currentProcess;        // 300
+    AIProcess* pCurrentProcess;        // 300
     uint8_t pad308[0x43c - 0x308];
-    uint32_t m_flags43C;                // 43c
+    uint32_t uiFlags;                // 43c
 };
 
 // the reference as an actor, or null
@@ -21428,14 +21428,14 @@ inline Actor* AsActor(TESObjectREFR* ref)
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 // src: string in the executable (console command table: IsPackageRequestingBlockedIdles, condition function)
 bool Cmd_IsPackageRequestingBlockedIdles_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    Actor* pactor = AsActor(arData.m_actionRef);
-    if (pactor && pactor->m_currentProcess && pactor->m_currentProcess->IsRequestingBlockedIdles())
+    Actor* pactor = AsActor(arData.pActionRef);
+    if (pactor && pactor->pCurrentProcess && pactor->pCurrentProcess->IsRequestingBlockedIdles())
         afReturnValue = 1.0f;
     return true;
 }
@@ -21444,18 +21444,18 @@ bool Cmd_IsPackageRequestingBlockedIdles_Eval(ConditionCheckParams& arData, void
 // @f4 0x1404d90c0  shared/tesforms/gameplay/TESConditionFunctions.cpp:13345
 namespace ns_Script_IsMyDialogueTargetPlayerConditionFunction {
 // stand-in: ObjectRefHandle (a handle to a reference)
-struct ObjectRefHandle {
-    ObjectRefHandle() : m_handle(0) {}
-    ObjectRefHandle(const ObjectRefHandle& other) : m_handle(other.m_handle) {}
-    bool operator==(const ObjectRefHandle& other) const { return m_handle == other.m_handle; }
+struct BSPointerHandle_TESObjectREFR {
+    BSPointerHandle_TESObjectREFR() : iBits(0) {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& other) : iBits(other.iBits) {}
+    bool operator==(const BSPointerHandle_TESObjectREFR& other) const { return iBits == other.iBits; }
 
-    uint32_t m_handle;                  // 00
+    uint32_t iBits;                  // 00
 };
 
 // stand-in: the dialogue state of a reference
 class DialogueTarget {
 public:
-    ObjectRefHandle BGSScene_GetLastTarget();    // the handle of the reference spoken to
+    BSPointerHandle_TESObjectREFR BGSScene_GetLastTarget();    // the handle of the reference spoken to
 };
 
 // stand-in: TESObjectREFR (virtuals up to 0x2e0)
@@ -21556,11 +21556,11 @@ public:
     virtual DialogueTarget* GetCurrentScene();    // 2e0: the reference's dialogue state
 };
 
-extern ObjectRefHandle hPlayer_2;   // the player's handle
+extern BSPointerHandle_TESObjectREFR hPlayer_2;   // the player's handle
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -21570,7 +21570,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: IsMyDialogueTargetPlayer, condition function)
 bool Cmd_IsMyDialogueTargetPlayer_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    DialogueTarget* pscene = arData.m_actionRef->GetCurrentScene();
+    DialogueTarget* pscene = arData.pActionRef->GetCurrentScene();
     if (pscene && pscene->BGSScene_GetLastTarget() == hPlayer_2)
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput)
@@ -21848,10 +21848,10 @@ namespace ns_Script_IsPlayerRidingConditionFunction {
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
@@ -21862,7 +21862,7 @@ extern PlayerCharacter* pPlayer_2;  // the player
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -21872,7 +21872,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: IsPlayerRiding, condition function)
 bool Cmd_IsPlayerRiding_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    Actor* actor = arData.m_actionRef ? arData.m_actionRef->AsActor() : 0;
+    Actor* actor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
     afReturnValue = actor && actor->IsBeingRiddenBy(pPlayer_2) ? 1.0f : 0.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("IsPlayerRiding>> %0.2f", afReturnValue);
@@ -21887,10 +21887,10 @@ class Actor;
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: the detection data an actor keeps about another
@@ -21913,7 +21913,7 @@ extern PlayerCharacter* pPlayer_2;  // the player
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -21923,8 +21923,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: PlayerVisualDetection, condition function)
 bool Cmd_PlayerVisualDetection_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    if (arData.m_actionRef->AsActor()) {
-        Actor* actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef->AsActor()) {
+        Actor* actor = arData.pActionRef->AsActor();
         DetectionData* detection = actor->Actor_GetDetectionState(pPlayer_2);
         if (detection)
             afReturnValue = (float)detection->m_visualDetection;
@@ -21942,10 +21942,10 @@ class Actor;
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: the detection data an actor keeps about another
@@ -21968,7 +21968,7 @@ extern PlayerCharacter* pPlayer_2;  // the player
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -21978,8 +21978,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: PlayerAudioDetection, condition function)
 bool Cmd_PlayerAudioDetection_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    if (arData.m_actionRef->AsActor()) {
-        Actor* actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef->AsActor()) {
+        Actor* actor = arData.pActionRef->AsActor();
         DetectionData* detection = actor->Actor_GetDetectionState(pPlayer_2);
         if (detection)
             afReturnValue = (float)detection->m_audioDetection;
@@ -22000,11 +22000,11 @@ public:
 
     void DecRefHandle()
     {
-        if ((_InterlockedDecrement(&m_refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 
-    volatile long m_refCount;           // 08
+    volatile long m_uiRefCount;           // 08
 };
 
 // stand-in: the detection data an actor keeps about another actor
@@ -22018,10 +22018,10 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type and the handle refcount are used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
     uint8_t pad1b[0x20 - 0x1b];
     BSHandleRefObject m_handleRefObject;    // 20
 };
@@ -22047,7 +22047,7 @@ inline Actor* LookupActor(const ActorHandle& handle)
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -22057,8 +22057,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: GetCombatVisualDetection, condition function)
 bool Cmd_GetCombatVisualDetection_Eval(ConditionCheckParams& params, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    if (params.m_actionRef->AsActor()) {
-        Actor* actor = params.m_actionRef->AsActor();
+    if (params.pActionRef->AsActor()) {
+        Actor* actor = params.pActionRef->AsActor();
         ActorHandle handle = actor->m_combatTarget;
         Actor* combatTarget = LookupActor(handle);
         if (combatTarget) {
@@ -22079,36 +22079,36 @@ namespace ns_Script_GetCombatAudioDetectionConditionFunction {
 enum { kFormType_ACHR = 0x41 };
 
 
-struct ConditionTarget
+struct ConditionCheckParams
 {
-    TESObjectREFR* subject;
+    TESObjectREFR* pActionRef;
 };
 
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 
-struct RefPointer
+struct NiPointer_Actor
 {
-    RefPointer() : object(0) {}
-    TESObjectREFR* object;
+    NiPointer_Actor() : m_pObject(0) {}
+    TESObjectREFR* m_pObject;
 };
 
 struct ObjectRefHandle
 {
-    uint32_t handle;
+    uint32_t iBits;
 };
 
-void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const ObjectRefHandle& handle, RefPointer& out);
+void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const ObjectRefHandle& handle, NiPointer_Actor& out);
 layout::DetectionState* Actor_GetDetectionState(TESObjectREFR* actor, TESObjectREFR* target);
 void ConsoleLog_PrintLine(ConsoleLog* log, const char* fmt, ...);
 
 static inline TESObjectREFR* GetCombatTarget(TESObjectREFR* actor)
 {
-    RefPointer out;
+    NiPointer_Actor out;
     ObjectRefHandle handle = *(ObjectRefHandle*)((char*)actor + 0x380);
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(handle, out);
-    return out.object;
+    return out.m_pObject;
 }
 
 static inline TESObjectREFR* AsActor(TESObjectREFR* ref)
@@ -22117,11 +22117,11 @@ static inline TESObjectREFR* AsActor(TESObjectREFR* ref)
 }
 
 // src: reasoned name from the "Audio Detection value: %0.f" string the function prints
-bool GetAudioDetectionValue(ConditionTarget* arData, void* apParam1, void* apParam2, float* afReturnValue)
+bool GetAudioDetectionValue(ConditionCheckParams* arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
-    if (AsActor(arData->subject))
+    if (AsActor(arData->pActionRef))
     {
-        TESObjectREFR* actor = AsActor(arData->subject);
+        TESObjectREFR* actor = AsActor(arData->pActionRef);
         TESObjectREFR* ref = GetCombatTarget(actor);
         if (ref)
         {
@@ -22142,16 +22142,16 @@ namespace ns_Script_WouldBeStealingConditionFunction {
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
     bool IsAnOwner(Actor* actor, bool arg2, bool arg3);  // whether the actor may take the reference
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -22162,8 +22162,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_WouldBeStealing_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     TESObjectREFR* item = (TESObjectREFR*)apParam1;
-    if (arData.m_actionRef->AsActor()) {
-        Actor* actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef->AsActor()) {
+        Actor* actor = arData.pActionRef->AsActor();
         if (actor && item && !item->IsAnOwner(actor, true, false))
             afReturnValue = 1.0f;
     }
@@ -22178,10 +22178,10 @@ namespace ns_Script_WouldRefuseCommandConditionFunction {
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: the command type a condition asks about
@@ -22192,7 +22192,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -22202,8 +22202,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: WouldRefuseCommand, condition function)
 bool Cmd_WouldRefuseCommand_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    if (arData.m_actionRef->AsActor()) {
-        Actor* actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef->AsActor()) {
+        Actor* actor = arData.pActionRef->AsActor();
         if (actor && apParam1)
             afReturnValue = (float)((CommandType*)apParam1)->TESObjectREFR_CalculateWouldDoFavor(actor);
     }
@@ -22270,16 +22270,16 @@ namespace ns_Script_IsStartingActionConditionFunction {
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -22289,7 +22289,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: IsStartingAction, condition function)
 bool Cmd_IsStartingAction_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    Actor* actor = arData.m_actionRef ? arData.m_actionRef->AsActor() : 0;
+    Actor* actor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
     afReturnValue = actor && actor->IsStartingAction() ? 1.0f : 0.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("IsStartingAction: %0.f", afReturnValue);
@@ -22303,16 +22303,16 @@ namespace ns_Script_IsMidActionConditionFunction {
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -22322,7 +22322,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: IsMidAction, condition function)
 bool Cmd_IsMidAction_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    Actor* actor = arData.m_actionRef ? arData.m_actionRef->AsActor() : 0;
+    Actor* actor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
     afReturnValue = actor && actor->IsMidAction() ? 1.0f : 0.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("IsMidAction: %0.f", afReturnValue);
@@ -22369,7 +22369,7 @@ float Workshop_GetWorkshopResourceDamage(TESObjectREFR* ref, ActorValueInfo* res
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -22379,16 +22379,16 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: GetWorkshopResourceDamage, condition function)
 bool Cmd_GetWorkshopResourceDamage_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    if (arData.m_actionRef && Workshop_IsWorkshopActi(arData.m_actionRef)) {
+    if (arData.pActionRef && Workshop_IsWorkshopActi(arData.pActionRef)) {
         ActorValueInfo* resource = (ActorValueInfo*)apParam1;
-        const float damage = resource ? Workshop_GetWorkshopResourceDamage(arData.m_actionRef, resource) : 0.0f;
+        const float damage = resource ? Workshop_GetWorkshopResourceDamage(arData.pActionRef, resource) : 0.0f;
         afReturnValue = damage;
         if (Script_m_bSystemOutput && resource) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             log->ConsoleLog_PrintLine("GetWorkshopResourceDamage: %s >> %0.2f", resource->GetFormEditorID(), damage);
         }
-    } else if (Script_m_bSystemOutput && arData.m_actionRef) {
-        TESObjectREFR* ref = arData.m_actionRef;
+    } else if (Script_m_bSystemOutput && arData.pActionRef) {
+        TESObjectREFR* ref = arData.pActionRef;
         const uint32_t formID = ref->m_formID;
         ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
         log->ConsoleLog_PrintLine("GetWorkshopResourceDamage: %s(%08x) is not a Workshop activator.", ref->GetFormEditorID(), formID);
@@ -22406,7 +22406,7 @@ public:
 
     bool IsChargeAttack() const { return (m_flags >> 9) & 1; }
 
-    volatile long m_refCount;           // 08
+    volatile long uiRefCount;           // 08
     uint8_t pad0c[0x110 - 0x0c];
     uint32_t m_flags;                   // 110
 };
@@ -22420,8 +22420,8 @@ public:
 
 // stand-in: BGSObjectInstance (an object with its instance data)
 struct BGSObjectInstance {
-    TESObjectWEAP* m_object;            // 00
-    WeaponInstanceData* m_instanceData; // 08
+    TESObjectWEAP* pObject;            // 00
+    WeaponInstanceData* spInstanceData; // 08
 };
 
 extern uint32_t BGSEquipIndex_DEFAULT;          // the equip slot of the right hand weapon
@@ -22431,10 +22431,10 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -22445,20 +22445,20 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 // src: string in the executable (console command table: IsWeaponChargeAttack, condition function)
 bool Cmd_IsWeaponChargeAttack_Eval(ConditionCheckParams& arData, void* param1, void* param2, float& afReturnValue)
 {
-    if (arData.m_actionRef) {
-        Actor* actor = arData.m_actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* actor = arData.pActionRef->AsActor();
         if (actor) {
             BGSObjectInstance weapon = actor->Actor_GetCurrentWeapon(BGSEquipIndex_DEFAULT);
-            afReturnValue = weapon.m_object && (weapon.m_instanceData ? weapon.m_instanceData->IsChargeAttack()
-                : weapon.m_object->m_weaponData.IsChargeAttack()) ? 1.0f : 0.0f;
-            WeaponInstanceData* instanceData = weapon.m_instanceData;
-            if (instanceData && _InterlockedDecrement(&instanceData->m_refCount) == 0)
+            afReturnValue = weapon.pObject && (weapon.spInstanceData ? weapon.spInstanceData->IsChargeAttack()
+                : weapon.pObject->m_weaponData.IsChargeAttack()) ? 1.0f : 0.0f;
+            WeaponInstanceData* instanceData = weapon.spInstanceData;
+            if (instanceData && _InterlockedDecrement(&instanceData->uiRefCount) == 0)
                 delete instanceData;
         }
     }
@@ -22501,7 +22501,7 @@ class Counted
 public:
     virtual ~Counted();
 
-    volatile long refCount;     // 0x008
+    volatile long uiRefCount;     // 0x008
     char pad00C[0x110 - 0xc];
     uint32_t flags;             // 0x110
 };
@@ -22512,26 +22512,26 @@ struct Primary
     uint32_t flags;             // 0x2A8
 };
 
-struct LookupResult
+struct BGSObjectInstanceT_TESObjectWEAP
 {
-    ~LookupResult()
+    ~BGSObjectInstanceT_TESObjectWEAP()
     {
-        Counted* held = second;
-        if (held && _InterlockedDecrement(&held->refCount) == 0)
+        Counted* held = spInstanceData;
+        if (held && _InterlockedDecrement(&held->uiRefCount) == 0)
             delete held;
     }
 
-    Primary* first;   // 0x00
-    Counted* second;  // 0x08
+    Primary* pObject;   // 0x00
+    Counted* spInstanceData;  // 0x08
 };
 
 class Form_Script_IsWeaponChargingHoldAttackConditionFunction
 {
 public:
-    LookupResult Actor_GetCurrentWeapon(uint32_t key);
+    BGSObjectInstanceT_TESObjectWEAP Actor_GetCurrentWeapon(uint32_t key);
 
     char pad00[0x1a];
-    uint8_t formType;           // 0x1A
+    uint8_t cFormType;           // 0x1A
 };
 
 extern uint32_t BGSEquipIndex_DEFAULT;
@@ -22543,11 +22543,11 @@ bool Script_IsWeaponChargingHoldAttackConditionFunction(Form_Script_IsWeaponChar
     Form_Script_IsWeaponChargingHoldAttackConditionFunction* form = *arData;
     if (form)
     {
-        Form_Script_IsWeaponChargingHoldAttackConditionFunction* actor = form->formType == 0x41 ? form : 0;
+        Form_Script_IsWeaponChargingHoldAttackConditionFunction* actor = form->cFormType == 0x41 ? form : 0;
         if (actor)
         {
-            LookupResult weapon = actor->Actor_GetCurrentWeapon(BGSEquipIndex_DEFAULT);
-            bool set = weapon.first && (weapon.second ? FlagBit11(weapon.second->flags) : FlagBit11(weapon.first->flags));
+            BGSObjectInstanceT_TESObjectWEAP weapon = actor->Actor_GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+            bool set = weapon.pObject && (weapon.spInstanceData ? FlagBit11(weapon.spInstanceData->flags) : FlagBit11(weapon.pObject->flags));
             *afReturnValue = set ? 1.0f : 0.0f;
         }
     }
@@ -22558,25 +22558,25 @@ bool Script_IsWeaponChargingHoldAttackConditionFunction(Form_Script_IsWeaponChar
 // @f4 0x1404d9ea0  shared/tesforms/gameplay/TESConditionFunctions.cpp:13778
 namespace ns_Script_IsEncounterAbovePlayerLevelFunction {
 
-struct ActorBase
+struct BGSEncounterZone
 {
 	uint16_t BGSEncounterZone_GetCalcedZoneLevel();  // calculated level
 
 	uint16_t GetLevel()
 	{
-		uint16_t result = level;
+		uint16_t result = GameData_sZoneLevel;
 		if (!result)
 			result = BGSEncounterZone_GetCalcedZoneLevel();
 		return result;
 	}
 
 	uint8_t  unk00[0x44];
-	uint16_t level;  // 44
+	uint16_t GameData_sZoneLevel;  // 44
 };
 
 struct TESObjectREFR
 {
-	ActorBase* TESObjectREFR_GetEncounterZone();  // actor base
+	BGSEncounterZone* TESObjectREFR_GetEncounterZone();  // actor base
 };
 
 struct PlayerLevelSource
@@ -22594,7 +22594,7 @@ struct ConditionCheckParams
 bool Script_IsEncounterAbovePlayerLevelFunction(ConditionCheckParams& arData, void* a_param1, void* a_param2, float* afReturnValue)
 {
 	if (arData.pActionRef) {
-		ActorBase* pzone = arData.pActionRef->TESObjectREFR_GetEncounterZone();
+		BGSEncounterZone* pzone = arData.pActionRef->TESObjectREFR_GetEncounterZone();
 		*afReturnValue = (pzone && pzone->GetLevel() > pPlayer_2->Actor_GetLevel()) ? 1.0f : 0.0f;
 	}
 	return true;
@@ -22608,7 +22608,7 @@ bool Workshop_IsPowered(TESObjectREFR* ref);             // whether a workshop o
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -22618,11 +22618,11 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: IsPowered, condition function)
 bool Cmd_IsPowered_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    if (arData.m_actionRef) {
-        afReturnValue = Workshop_IsPowered(arData.m_actionRef) ? 1.0f : 0.0f;
+    if (arData.pActionRef) {
+        afReturnValue = Workshop_IsPowered(arData.pActionRef) ? 1.0f : 0.0f;
         if (Script_m_bSystemOutput) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->ConsoleLog_PrintLine("IsPowered: %s >> %0.2f", arData.m_actionRef->GetFormEditorID(), afReturnValue);
+            log->ConsoleLog_PrintLine("IsPowered: %s >> %0.2f", arData.pActionRef->GetFormEditorID(), afReturnValue);
         }
     }
     return true;
@@ -22700,11 +22700,11 @@ class Actor;
 // stand-in: TESObjectREFR (only the form fields used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
     uint8_t pad1b[0xe0 - 0x1b];
     TESObjectREFR* m_baseObject;        // e0
 };
@@ -22730,13 +22730,13 @@ inline Actor* AsActor(TESObjectREFR* ref)
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 // src: string in the executable (console command table: IsUnderWater, condition function)
 bool Cmd_IsUnderWater_Eval(ConditionCheckParams& arData, void* param1, void* param2, float& afReturnValue)
 {
-    Actor* pactor = AsActor(arData.m_actionRef);
+    Actor* pactor = AsActor(arData.pActionRef);
     if (pactor)
         afReturnValue = pactor->IsUnderWater() ? 1.0f : 0.0f;
     return true;
@@ -22750,7 +22750,7 @@ struct TESForm {
     uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint16_t sInGameFormFlags;
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 // The part of an actor that runs its behavior.
@@ -22856,8 +22856,8 @@ struct Actor : TESForm {
 
 
 // What a condition function is run on.
-struct ConditionSubject {
-    TESForm* reference;
+struct ConditionCheckParams {
+    TESForm* pActionRef;
 };
 
 void ConsoleLog_PrintLine(ConsoleLog* log, const char* format, ...);
@@ -22869,11 +22869,11 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 // Condition function: 1 when the subject is an actor (form type 0x41) whose process answers yes to
 // AIProcess_GetPathingRequestedQuickTurn, else 0.  A subject that is missing or not an actor is reported on the console.
 // src: STRING "UseFastTurnInPlaceFunction >> %0.2f"
-bool UseFastTurnInPlaceFunction(ConditionSubject* arData, void* apParam1, void* apParam2, float* afReturnValue)
+bool UseFastTurnInPlaceFunction(ConditionCheckParams* arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
-    TESForm* reference = arData->reference;
+    TESForm* reference = arData->pActionRef;
     if (reference) {
-        Actor* actor = reference->formType == 0x41 ? static_cast<Actor*>(reference) : 0;
+        Actor* actor = reference->cFormType == 0x41 ? static_cast<Actor*>(reference) : 0;
         if (actor) {
             *afReturnValue = actor->process && actor->process->AIProcess_GetPathingRequestedQuickTurn() ? 1.0f : 0.0f;
             if (Script_m_bSystemOutput) {
@@ -22908,11 +22908,11 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor (only the fields used here)
@@ -22926,7 +22926,7 @@ public:
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 inline Actor* AsActor(TESObjectREFR* ref) { return ref ? ref->AsActor() : 0; }
@@ -22938,7 +22938,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: GetReanimating, condition function)
 bool Cmd_GetReanimating_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    Actor* pactor = AsActor(arData.m_actionRef);
+    Actor* pactor = AsActor(arData.pActionRef);
     afReturnValue = pactor && pactor->IsReanimating() ? 1.0f : 0.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetReanimating >> %0.2f", afReturnValue);
@@ -22951,22 +22951,22 @@ namespace ns_Script_IsInRobotWorkbenchConditionFunction {
 class Actor;
 
 // stand-in: ObjectRefHandle (a handle to a reference)
-struct ObjectRefHandle {
-    ObjectRefHandle() : m_handle(0) {}
-    ObjectRefHandle(const ObjectRefHandle& other) : m_handle(other.m_handle) {}
-    bool operator==(const ObjectRefHandle& other) const { return m_handle == other.m_handle; }
+struct BSPointerHandle_TESObjectREFR {
+    BSPointerHandle_TESObjectREFR() : iBits(0) {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& other) : iBits(other.iBits) {}
+    bool operator==(const BSPointerHandle_TESObjectREFR& other) const { return iBits == other.iBits; }
 
-    uint32_t m_handle;                  // 00
+    uint32_t iBits;                  // 00
 };
 
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    ObjectRefHandle GetHandle();    // the handle of this reference
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    BSPointerHandle_TESObjectREFR GetHandle();    // the handle of this reference
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -22975,13 +22975,13 @@ public:
 };
 
 bool BuildABot_QEnabled();                                       // whether the robot workbench menu is open
-ObjectRefHandle BuildABot_QBuildRobot();       // the handle of the robot the workbench edits
+BSPointerHandle_TESObjectREFR BuildABot_QBuildRobot();       // the handle of the robot the workbench edits
 
 extern Actor* TESObjectREFR_pPlayerRefr;                        // the player actor
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
+    TESObjectREFR* pActionRef;         // 00
 };
 
 
@@ -22991,7 +22991,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: IsInRobotWorkbench, condition function)
 bool Cmd_IsInRobotWorkbench_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    Actor* actor = arData.m_actionRef ? arData.m_actionRef->AsActor() : 0;
+    Actor* actor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
     afReturnValue = (BuildABot_QEnabled() && actor && (actor == TESObjectREFR_pPlayerRefr
         || actor->GetHandle() == BuildABot_QBuildRobot())) ? 1.0f : 0.0f;
     if (Script_m_bSystemOutput)

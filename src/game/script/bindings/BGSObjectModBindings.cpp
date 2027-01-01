@@ -47,13 +47,13 @@ bool BGSObjectModBindings_lambda_4b841932_operator_call(void* context, ManagedOb
 
 // @f4 0x14147f7c0  game/script/bindings/BGSObjectModBindings.cpp:18
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 144 as "ObjectMod".  src: STRING "ObjectMod"
 void GameScript_BindObjectModTypeToScript(Holder* holder)
 {
-    holder->sink->Report(144, "ObjectMod");
+    holder->pPtr->Report(144, "ObjectMod");
 }
 
 // @f4 0x142adf160  bsscript/bsscriptconstants.h:46

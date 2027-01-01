@@ -43,8 +43,8 @@ struct IngredientItem {
 };
 
 struct SingletonObj {
-    uint64_t u00, u08, u10, u18, u20;
-    void* unk28;
+    uint64_t pABSORB_CHANCE, pACTION_POINTS, pAGGRESSION, pAGILITY, pAIM_STABILITY;
+    void* pALCHEMY;
 };
 
 extern "C" {
@@ -56,7 +56,7 @@ float MagicItem_GetCost(IngredientItem* self, uint32_t arg);
 
 bool IngredientItem::IngredientItem_GetSkillUsageData(SkillUsageData* arData) {
     if (!IsInvalid()) {
-        arData->pSkill = BSTSingletonImplicit_ActorValue_QInstance()->unk28;
+        arData->pSkill = BSTSingletonImplicit_ActorValue_QInstance()->pALCHEMY;
         float scale = IngredientItem_fSkillUseModifier;
         if (scale == -1.0f) {
             scale = fDefaultIngredientSkillUseModifier_uValue_str;

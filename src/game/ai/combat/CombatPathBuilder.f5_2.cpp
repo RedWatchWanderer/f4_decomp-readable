@@ -66,9 +66,9 @@ public:
 class CombatNavmeshSearch {
 public:
     char searchState[0x178];
-    SearchNodes nodes;
-    SearchLinks links;
-    SearchNodes breakpoints;
+    SearchNodes NodeArray;
+    SearchLinks LinkArray;
+    SearchNodes WaypointArray;
 };
 extern float fCombatPathingTeleportNodeHeightOffset_uValue_str;
 extern const NiPoint3 NiPoint3_ZERO;
@@ -144,19 +144,19 @@ protected:
 // src: PC_PDB_2019 0x1411e46b0
 bool CombatPathBuilder::ConstructPath(const CombatNavmeshSearch *apSearch) {
     bool success = true;
-    NodeArray pathNodeArray(apSearch->nodes);
-    LinkArray pathLinkArray(apSearch->links);
-    if (!apSearch->breakpoints.size) {
+    NodeArray pathNodeArray(apSearch->NodeArray);
+    LinkArray pathLinkArray(apSearch->LinkArray);
+    if (!apSearch->WaypointArray.size) {
         success = CombatPathBuilderUtilities::SmoothPath(this, pathNodeArray, pathNodeArray, pathLinkArray);
     } else {
-        const SearchNodes &breakpoints = apSearch->breakpoints;
+        const SearchNodes &breakpoints = apSearch->WaypointArray;
         unsigned start = 0;
         for (unsigned i = 0; i < breakpoints.size + 1 && success; ++i) {
-            unsigned end = i < breakpoints.size ? Find_CombatNavmeshSearchNode(apSearch->nodes, At(breakpoints, i), 0, EqualNode())
-                                                : apSearch->nodes.size - 1;
+            unsigned end = i < breakpoints.size ? Find_CombatNavmeshSearchNode(apSearch->NodeArray, At(breakpoints, i), 0, EqualNode())
+                                                : apSearch->NodeArray.size - 1;
             success = CombatPathBuilderUtilities::SmoothPath(this, pathNodeArray, pathLinkArray, start, end);
             if (success && i < breakpoints.size) {
-                if (!At(apSearch->links, end).mesh) {
+                if (!At(apSearch->LinkArray, end).mesh) {
                     BSPathingNode_SetActionAtNode(spSolution->back(), new CombatPathMovementMessageEvent<CombatPathTeleportEvent>);
                     BSPathingSolution *solution = spSolution;
                     NiPoint3 raisedFrom = pathNodeArray[end].position + NiPoint3(0, 0, fCombatPathingTeleportNodeHeightOffset_uValue_str);
@@ -180,7 +180,7 @@ bool CombatPathBuilder::ConstructPath(const CombatNavmeshSearch *apSearch) {
                                                      BSNavmesh_QNavmeshInfo(pathNodeArray[end].mesh)));
                         BSPathingLocation_dtor(&loc);
                     }
-                } else if (At(apSearch->links, end).triangle == 0xffff)
+                } else if (At(apSearch->LinkArray, end).triangle == 0xffff)
                     ++end;
                 At(spSolution->CurrentPathingNodes, spSolution->CurrentPathingNodes.size - 1)
                     .Location.uiClientData |= 8;

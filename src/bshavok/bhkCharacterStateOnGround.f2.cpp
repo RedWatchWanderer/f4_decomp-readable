@@ -332,7 +332,7 @@ public:
     bool QFlag(unsigned int auiBit) const { return (iFlags >> auiBit) & 1; }
     hknpCharacterState::hknpCharacterStateType GetWantState() const { return eWantState; }
 
-    hkUint64 unk008; hkUint64 unk010; hkUint64 unk018; hkUint64 unk020; hkUint64 unk028; hkUint64 unk030;
+    hkUint64 unk008; hkUint64 m_pkSceneObject; hkUint64 unk018; hkUint64 spSystem; hkUint64 unk028; hkUint64 unk030;
     hkUint64 unk038; hkUint64 unk040; hkUint64 unk048; hkUint64 unk050; hkUint64 unk058; hkUint64 unk060;
     hkUint64 unk068; hkUint64 unk070; hkUint64 unk078; hkUint64 unk080; hkUint64 unk088; hkUint64 unk090;
     hkUint64 unk098; hkUint64 unk0a0; hkUint64 unk0a8; hkUint64 unk0b0; hkUint64 unk0b8; hkUint64 unk0c0;
@@ -392,9 +392,9 @@ public:
     float fBumpedForce;
     bhkNPCollisionObject* spBumpedBody;             // 3a0
     bhkNPCollisionObject* spBumpedCharCollisionObject;
-    hkUint64 unk3b0; hkUint64 unk3b8; hkUint64 unk3c0; hkUint64 unk3c8; hkUint64 unk3d0; hkUint64 unk3d8;
+    hkUint64 unk3b0; hkUint64 unk3b8; hkUint64 unk3c0; hkUint64 BumpedBodyIdExpirationM_pTerminator; hkUint64 unk3d0; hkUint64 BumpedBodyIdExpirationM_pTable;
     void* pUserData;                // 3e0
-    hkUint64 unk3e8; hkUint64 unk3f0; hkUint64 unk3f8; hkUint64 unk400; hkUint64 unk408; hkUint64 unk410;
+    hkUint64 unk3e8; hkUint64 unk3f0; hkUint64 unk3f8; hkUint64 DamageImpacts_pTerminator; hkUint64 unk408; hkUint64 DamageImpacts_pTable;
     float fMaxSlope;                // 418
     hkUint32 eSupportMaterial;
     hkUint32 eSupportLayer;

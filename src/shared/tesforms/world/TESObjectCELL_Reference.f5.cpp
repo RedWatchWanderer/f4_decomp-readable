@@ -180,14 +180,14 @@ template<class T> struct BSTSmartPointerIntrusiveRefCount;
 template<class T> class BSAnimationGraphManagerPtr
 {
 public:
-    BSAnimationGraphManagerPtr() : pObject(nullptr) {}
+    BSAnimationGraphManagerPtr() : pPtr(nullptr) {}
     ~BSAnimationGraphManagerPtr()
     {
-        T* p = pObject;
+        T* p = pPtr;
         if (p && _InterlockedDecrement(reinterpret_cast<long*>(&p->m_uiRefCount)) == 0)
             delete p;
     }
-    T* pObject;
+    T* pPtr;
 };
 
 class BSAnimationGraphManager
@@ -278,15 +278,15 @@ public:
     virtual void vslot39();
     virtual void AttachChild(NiAVObject* apChild, bool abFirstAvail);
 
-    struct FlagsWrap { uint64_t uiFlags; void Set(uint64_t m) { uiFlags |= m; } bool Get14() const { return ((uiFlags >> 14) & 1) != 0; } };
-    bool GetFlag14() const { return kFlags.Get14(); }
+    struct FlagsWrap { uint64_t Flags; void Set(uint64_t m) { Flags |= m; } bool Get14() const { return ((Flags >> 14) & 1) != 0; } };
+    bool GetFlag14() const { return m_uFlags.Get14(); }
 
     uint8_t pad030[0x8c];
     float fRadius;
     uint8_t pad0c0[0x48];
-    FlagsWrap kFlags;
+    FlagsWrap m_uFlags;
     uint8_t pad110[0x0c];
-    uint8_t cLodLevel;
+    uint8_t eMultType;
     uint8_t pad11d[0x03];
 };
 
@@ -294,9 +294,9 @@ class NiNode : public NiAVObject
 {
 public:
     uint8_t pad120[0x08];
-    NiNode** pChildren;
-    uint16_t usChildrenAlloc;
-    uint16_t usChildrenSize;
+    NiNode** m_kChildren_m_pBase;
+    uint16_t m_kChildren_m_usMaxSize;
+    uint16_t m_kChildren_m_usSize;
     uint32_t pad134;
 };
 
@@ -305,9 +305,9 @@ class BSFadeNode : public NiAVObject
 public:
     uint8_t pad120[0x80];
     float fCurrentFade;
-    float fCurrentFade2;
+    float fCurrentDecalFade;
     uint8_t pad1a8[0x0c];
-    float fCurrentFade3;
+    float fPreviousMaxA;
 };
 
 class BSMultiBoundShape : public NiObject
@@ -373,21 +373,21 @@ class BSMultiBoundNode : public NiNode
 public:
     void SetMultiBound(BSMultiBound* apMultiBound);
     uint8_t pad138[0x08];
-    BSMultiBound* pMultiBound;
+    BSMultiBound* spMultiBound;
 };
 
 class BSPointerAllocator
 {
 public:
     void* Allocate();
-    unsigned int uiCount;
+    unsigned int m_uiCount;
 };
 
 struct PortalListNode
 {
-    PortalListNode* pNext;
-    PortalListNode* pPrev;
-    BSPortal* pItem;
+    PortalListNode* m_pkNext;
+    PortalListNode* m_pkPrev;
+    BSPortal* m_element;
 };
 
 class BSMultiBoundRoom : public BSMultiBoundNode
@@ -395,9 +395,9 @@ class BSMultiBoundRoom : public BSMultiBoundNode
 public:
     BSMultiBoundRoom();
     uint8_t pad148[0x08];
-    PortalListNode* pPortalHead;
-    PortalListNode* pPortalTail;
-    BSPointerAllocator kPortalAlloc;
+    PortalListNode* kPortalList_m_pkHead;
+    PortalListNode* kPortalList_m_pkTail;
+    BSPointerAllocator kPortalList_m_kAllocator;
     uint8_t pad164[0x4c];
 };
 
@@ -408,11 +408,11 @@ public:
     void SetCenter(const NiPoint3& arCenter)
     {
         kCenter = arCenter;
-        bDirty = true;
+        bDirtyVertices = true;
     }
     NiPoint3 kCenter;
     uint8_t pad01c[0x38];
-    bool bDirty;
+    bool bDirtyVertices;
     uint8_t pad055[0x0b];
 };
 
@@ -421,7 +421,7 @@ class BSOcclusionPlane : public BSOcclusionShape
 public:
     void SetHalfExtents(const NiPoint2& arDim)
     {
-        bDirty = true;
+        bDirtyVertices = true;
         kHalfExtents = arDim;
     }
     NiPoint2 kHalfExtents;
@@ -434,7 +434,7 @@ public:
     void SetHalfExtents(const NiPoint3& arRadii)
     {
         kHalfExtents = NiPoint3(arRadii);
-        bDirty = true;
+        bDirtyVertices = true;
     }
     NiPoint3 kHalfExtents;
     uint8_t pad06c[0xc4];
@@ -461,7 +461,7 @@ public:
     void AddRoom(BSMultiBoundRoom* apRoom);
     void AddPortal(BSPortal* apPortal);
     uint8_t pad00[0x70];
-    NiNode* pPortalSharedNode;
+    NiNode* spPortalNodeRoot;
 };
 
 class BGSPrimitive
@@ -473,7 +473,7 @@ public:
     virtual void vslot03();
     virtual BSMultiBoundShape* MakeMultiBoundShape(const NiPoint3& arAngle);
     unsigned int eType;
-    NiPoint3 kRadii;
+    NiPoint3 Radii;
 };
 
 class BGSPrimitivePlane : public BGSPrimitive
@@ -493,9 +493,9 @@ class BSXFlags
 {
 public:
     static BSXFlags* Find(NiObjectNET* apObject);
-    bool GetFlag10() const { return ((uiFlags >> 10) & 1) != 0; }
+    bool GetFlag10() const { return ((m_iValue >> 10) & 1) != 0; }
     uint8_t pad00[0x18];
-    unsigned int uiFlags;
+    unsigned int m_iValue;
 };
 
 class BSExtraData
@@ -508,7 +508,7 @@ public:
 class PortalLinkedRefData
 {
 public:
-    ObjectRefHandle hRoom[2];
+    ObjectRefHandle hLinkedRefs[2];
 };
 
 class ExtraDataList
@@ -574,15 +574,15 @@ public:
 struct LOADED_REF_DATA
 {
     uint8_t pad00[0x20];
-    uint16_t usFlags;
+    uint16_t iFlags;
 };
 
 struct LOADED_CELL_DATA
 {
     uint8_t pad00[0x168];
-    BSTArray<ObjectRefHandle, BSTArrayHeapAllocator> FlightAvoidanceRefsA;
+    BSTArray<ObjectRefHandle, BSTArrayHeapAllocator> FlightAvoidAreasA;
     uint8_t pad180[0x94];
-    bool bDecalsDirty;
+    bool bDecalsQueued;
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -1080,7 +1080,7 @@ namespace
 extern "C" void TES_IncrementPlaceableWaterCount(TES* apTES);
 extern "C" void NiObjectNET_SetName_2(NiObjectNET* apObj, const BSFixedString& arName);
 extern "C" void BSPortal_SetSharedGeometryNode(BSPortal* apPortal, BSPortalSharedNode* apNode);
-struct GraphVisitorStub { bool* pbFound; };
+struct GraphVisitorStub { bool* rFunctor; };
 extern "C" void BSAnimationGraphManager_ForEachAnimationGraph_FindUserControlledClipGenerator(BSAnimationGraphManager* apMgr, GraphVisitorStub& arVisitor);
 
 extern bool bShowMarkersGame_uValue_str;
@@ -1108,7 +1108,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
     {
         bool bshow = true;
         if (apRef->IsFlightAvoidanceArea())
-            pLoadedData->FlightAvoidanceRefsA.Add(apRef->GetHandle());
+            pLoadedData->FlightAvoidAreasA.Add(apRef->GetHandle());
 
         if (!bShowMarkersGame_uValue_str && apRef->IsMarker() && apRef->pObjectReference && apRef->pObjectReference->cFormType != LIGH_ID)
         {
@@ -1126,7 +1126,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
         p3D->SetAppCulled(!bshow);
         BSFadeNode* pFade = p3D->IsFadeNode();
         if (pFade)
-            pFade->kFlags.Set(0x8000000000000ULL);
+            pFade->m_uFlags.Set(0x8000000000000ULL);
     }
 
     if (apRef->IsWater())
@@ -1136,14 +1136,14 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
     if (AsActor(apRef))
     {
         NiNode* pCell3D = Get3D();
-        if (pCell3D && 0 < pCell3D->usChildrenSize)
-            spattach = pCell3D->pChildren[0];
+        if (pCell3D && 0 < pCell3D->m_kChildren_m_usSize)
+            spattach = pCell3D->m_kChildren_m_pBase[0];
     }
     else if (apRef->pObjectReference == pBoundMarker)
     {
         NiNode* pCell3D = Get3D();
-        if (pCell3D && 1 < pCell3D->usChildrenSize)
-            spattach = pCell3D->pChildren[1];
+        if (pCell3D && 1 < pCell3D->m_kChildren_m_usSize)
+            spattach = pCell3D->m_kChildren_m_pBase[1];
     }
     else if (apRef->pObjectReference == pRoomMarker)
     {
@@ -1167,7 +1167,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
             if (!apRef->GetFormFlag14())
             {
                 BSMultiBoundRoom* pRoom = apRef->pExtraList->GetRoom();
-                pRoom->pMultiBound->spShape->SetCenter(apRef->Location);
+                pRoom->spMultiBound->spShape->SetCenter(apRef->Location);
                 GetPortalGraph()->AddRoom(pRoom);
             }
         }
@@ -1190,7 +1190,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
                     BSPortalSharedNode* pSharedNode = new BSPortalSharedNode(pPortal);
                     NiObjectNET_SetName_2(pSharedNode, BSFixedString("Portal Shared Geometry"));
                     BSPortal_SetSharedGeometryNode(pPortal, pSharedNode);
-                    GetPortalGraph()->pPortalSharedNode->AttachChild(pSharedNode, true);
+                    GetPortalGraph()->spPortalNodeRoot->AttachChild(pSharedNode, true);
                     PortalLinkedRefData* pLinked = apRef->pExtraList->GetPortalLinkedRefData();
                     if (pLinked)
                     {
@@ -1198,24 +1198,24 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
                         {
                             const ObjectRefHandle hbad(BSUntypedPointerHandle<21, 5>::hNull);
                             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > splinkedRef(hbad);
-                            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pLinked->hRoom[i], splinkedRef);
+                            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pLinked->hLinkedRefs[i], splinkedRef);
                             if (splinkedRef)
                             {
-                                BSMultiBoundRoom* pRoom = TESObjectREFR::GetMultiBoundRoom(pLinked->hRoom[i]);
+                                BSMultiBoundRoom* pRoom = TESObjectREFR::GetMultiBoundRoom(pLinked->hLinkedRefs[i]);
                                 if (!pRoom)
                                     pRoom = TESObjectREFR::GetMultiBoundRoom(splinkedRef->pExtraList->GetMasterRoom());
                                 if (pRoom)
                                 {
-                                    PortalListNode* pNode = static_cast<PortalListNode*>(pRoom->kPortalAlloc.Allocate());
-                                    pNode->pItem = pPortal;
-                                    pNode->pNext = nullptr;
-                                    pNode->pPrev = pRoom->pPortalTail;
-                                    if (pRoom->pPortalTail)
-                                        pRoom->pPortalTail->pNext = pNode;
+                                    PortalListNode* pNode = static_cast<PortalListNode*>(pRoom->kPortalList_m_kAllocator.Allocate());
+                                    pNode->m_element = pPortal;
+                                    pNode->m_pkNext = nullptr;
+                                    pNode->m_pkPrev = pRoom->kPortalList_m_pkTail;
+                                    if (pRoom->kPortalList_m_pkTail)
+                                        pRoom->kPortalList_m_pkTail->m_pkNext = pNode;
                                     else
-                                        pRoom->pPortalHead = pNode;
-                                    ++pRoom->kPortalAlloc.uiCount;
-                                    pRoom->pPortalTail = pNode;
+                                        pRoom->kPortalList_m_pkHead = pNode;
+                                    ++pRoom->kPortalList_m_kAllocator.m_uiCount;
+                                    pRoom->kPortalList_m_pkTail = pNode;
                                     if (i == 0)
                                         pPortal->pRoom0 = pRoom;
                                     else
@@ -1249,8 +1249,8 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
                 NiPoint3 kradii2;
                 // the PDB lists kradii2 as a stack local; only the pointer form keeps its two stores
                 float* pfRadii = &kradii2.x;
-                pfRadii[0] = pPrim->kRadii.x;
-                pfRadii[2] = pPrim->kRadii.z;
+                pfRadii[0] = pPrim->Radii.x;
+                pfRadii[2] = pPrim->Radii.z;
                 pShape->SetHalfExtents(NiPoint2(pfRadii[0], pfRadii[2]));
             }
             else if (apRef->pExtraList->GetPrimitive()->eType == 1)
@@ -1262,7 +1262,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
                 NiMatrix3 rot;
                 pShape->SetRotation(apRef->GetOrientation(rot));
                 pShape->SetCenter(apRef->Location);
-                pShape->SetHalfExtents(pPrim->kRadii);
+                pShape->SetHalfExtents(pPrim->Radii);
             }
             apRef->RegisterWithPrecomputedVisibility();
         }
@@ -1304,7 +1304,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
                 else
                     AddAnimatedRef(apRef);
                 if (apRef->pLoadedData)
-                    apRef->pLoadedData->usFlags |= 0x20;
+                    apRef->pLoadedData->iFlags |= 0x20;
             }
             else
             {
@@ -1312,7 +1312,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
                 if (!apRef->animGraphHolder.HasAnimationGraphManager())
                 {
                     BSXFlags* pBSX = BSXFlags::Find(apRef->Get3D());
-                    if (!pBSX || (((pBSX->uiFlags & 1) == 0 || !TESObjectREFR::HasTimeControllers(apRef->Get3D(), false)) && !pBSX->GetFlag10()))
+                    if (!pBSX || (((pBSX->m_iValue & 1) == 0 || !TESObjectREFR::HasTimeControllers(apRef->Get3D(), false)) && !pBSX->GetFlag10()))
                     {
                         QueueAnimatedRefOperation(apRef, false);
                         bSkip = true;
@@ -1320,15 +1320,15 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
                     else
                     {
                         if (BGSOpenCloseForm::HasOnlyOpenCloseAnims(apRef) && apRef->pLoadedData)
-                            apRef->pLoadedData->usFlags |= 0x40;
+                            apRef->pLoadedData->iFlags |= 0x40;
                         if (apRef->pLoadedData)
-                            apRef->pLoadedData->usFlags |= 0x20;
+                            apRef->pLoadedData->iFlags |= 0x20;
                     }
                 }
                 else
                 {
                     if (apRef->pLoadedData)
-                        apRef->pLoadedData->usFlags |= 0x20;
+                        apRef->pLoadedData->iFlags |= 0x20;
                 }
                 if (!bSkip)
                 {
@@ -1344,11 +1344,11 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
                         {
                             bool boolFinder = false;
                             GraphVisitorStub hkbgraphVisitor = { &boolFinder };
-                            BSAnimationGraphManager_ForEachAnimationGraph_FindUserControlledClipGenerator(spgraphManager.pObject, hkbgraphVisitor);
+                            BSAnimationGraphManager_ForEachAnimationGraph_FindUserControlledClipGenerator(spgraphManager.pPtr, hkbgraphVisitor);
                             if (boolFinder)
                             {
                                 if (apRef->pLoadedData)
-                                    apRef->pLoadedData->usFlags |= 0x400;
+                                    apRef->pLoadedData->iFlags |= 0x400;
                                 BSExtraData* pExtra = apRef->pExtraList->GetExtraData(EXTRA_HAVOKANIM);
                                 if (pExtra)
                                     pExtra->fValue = 1.0f;
@@ -1414,10 +1414,10 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
                 BSFadeNode* pFade = pThird->IsFadeNode();
                 if (pFade)
                 {
-                    pFade->fCurrentFade3 = 1.0f;
-                    pFade->fCurrentFade2 = 1.0f;
+                    pFade->fPreviousMaxA = 1.0f;
+                    pFade->fCurrentDecalFade = 1.0f;
                     pFade->fCurrentFade = 1.0f;
-                    pFade->kFlags.Set(0x2000000000ULL);
+                    pFade->m_uFlags.Set(0x2000000000ULL);
                 }
             }
             spattach->AttachChild(pPlayer->Get3D(true), true);
@@ -1440,15 +1440,15 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
                 if (pFade)
                 {
                     if (apRef->GetFullLODRef())
-                        pFade->cLodLevel = 10;
+                        pFade->eMultType = 10;
                     bool bFlag = GetFormFlag13();
                     ConfigureFadeNodeRange(*pFade, bFlag ? TESObjectCELL_fSkyCellRefProcessDistanceMult_uValue_str : static_cast<float>(uGridsToLoad_uValue_str), bFlag);
                     if (!AsActor(apRef))
                     {
                         if (2048.0f < pFade->fRadius || apRef->GetVisibleDistant())
-                            pFade->cLodLevel = 6;
-                        else if (pFade->cLodLevel == 6 && (sCellFlags & 1) != 0)
-                            pFade->cLodLevel = 1;
+                            pFade->eMultType = 6;
+                        else if (pFade->eMultType == 6 && (sCellFlags & 1) != 0)
+                            pFade->eMultType = 1;
                     }
                 }
             }
@@ -1458,7 +1458,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
     if (apRef->IsDecalRef() && !apRef->IsCreated())
     {
         AddDecalRef(apRef->GetHandle());
-        pLoadedData->bDecalsDirty = true;
+        pLoadedData->bDecalsQueued = true;
     }
 
     if (tes->IsCellLoaded(this, true))

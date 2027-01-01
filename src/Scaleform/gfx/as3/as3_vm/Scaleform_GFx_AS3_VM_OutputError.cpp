@@ -808,7 +808,7 @@ private:
     bool InDestructor;
     bool LoadingAbcFile;
     StringManager& StringManagerRef;
-    void* pASRefCountCollector;
+    void* GC;
     FlashUI& UI;
     char pad[0x1a8 - 0x28];
     SPtr<Instances::fl::Namespace> PublicNamespace;

@@ -22,9 +22,9 @@ public:
         AutoScrapBuffer(uint64_t size, uint64_t alignment);
         ~AutoScrapBuffer();
 
-        void* GetPtr() const { return pData; }
+        void* GetPtr() const { return pPtr; }
 
-        void* pData;
+        void* pPtr;
     };
 };
 
@@ -79,7 +79,7 @@ public:
     public:
         AutoScrapBuffer(size_t size, size_t alignment);
         ~AutoScrapBuffer();
-        void* pBuffer; // Name inferred: the constructor stores the scrap heap allocation here.
+        void* pPtr; // Name inferred: the constructor stores the scrap heap allocation here.
     };
 };
 
@@ -93,7 +93,7 @@ bool Match(const char* apString, const char* apPattern, unsigned int aFlags)
     const size_t stringSize = strlen(apString) + 1;
     const size_t patternSize = strlen(apPattern) + 1;
     MemoryManager::AutoScrapBuffer buffer(stringSize + patternSize, 8);
-    char* string = static_cast<char*>(buffer.pBuffer);
+    char* string = static_cast<char*>(buffer.pPtr);
     char* cppat = string + stringSize;
     MakeString(string, apString, stringSize, aFlags);
     MakeString(cppat, apPattern, patternSize, aFlags);

@@ -137,8 +137,8 @@ public:
 
 template <class T1, class T2>
 struct BSTTuple {
-    T1 first;
-    T2 second;
+    T1 First;
+    T2 Second;
 };
 
 struct BSAutoMemContext {
@@ -353,7 +353,7 @@ public:
     {
         BSAutoMemContext kMemCtx(0x12);
         kRetType = GetRawType<RetT>::Get(apVM);
-        kDescTable.pEntries[0].second = GetRawType<Arg0>::Get(apVM);
+        kDescTable.pEntries[0].Second = GetRawType<Arg0>::Get(apVM);
     }
 
     virtual ~NativeFunction1();
@@ -378,11 +378,11 @@ struct ObjectTypeInfo {
     long uiRefCount;
 };
 
-struct TypePtr {
-    ObjectTypeInfo* ptr;
-    TypePtr() : ptr(0) {}
-    ~TypePtr() {
-        ObjectTypeInfo* p = ptr;
+struct BSTSmartPointer_BSScript_ObjectTypeInfo {
+    ObjectTypeInfo* pPtr;
+    BSTSmartPointer_BSScript_ObjectTypeInfo() : pPtr(0) {}
+    ~BSTSmartPointer_BSScript_ObjectTypeInfo() {
+        ObjectTypeInfo* p = pPtr;
         if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
@@ -403,16 +403,16 @@ struct IVirtualMachine {
 };
 
 
-extern "C" VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
+extern "C" VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, BSTSmartPointer_BSScript_ObjectTypeInfo* ptr, bool arr);
 
 // Resolves script object type 0x93 with fallback to raw type 1.
 // src: reasoned name
 VarType* ResolveScriptVarType(VarType* out, IVirtualMachine* vm) {
-    TypePtr tp;
+    BSTSmartPointer_BSScript_ObjectTypeInfo tp;
     VarType tmp;
     VarType def;
     VarType* p;
-    if (vm->ResolveType(0x93, &tp.ptr)) {
+    if (vm->ResolveType(0x93, &tp.pPtr)) {
         p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
     } else {
         *(uint64_t*)&def = 0;

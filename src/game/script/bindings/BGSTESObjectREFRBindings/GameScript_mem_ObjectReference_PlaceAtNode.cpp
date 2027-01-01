@@ -72,7 +72,7 @@ struct NiTransform {
 class NiAVObject {
 public:
   char localData[0x70];
-  NiTransform m_world;
+  NiTransform m_kWorld;
 };
 struct SceneMethods {
   void *beforeGet3D[140];
@@ -97,7 +97,7 @@ TESObjectREFR *mem_ObjectReference_PlaceAtNode(BSScript::IVirtualMachine *apVM, 
       NiAVObject *ptemp = BSUtilities_GetObjectByName(ptarget3D, arg1, true, true);
       if (ptemp) {
         NiPoint3 placepos, placerot;
-        NiTransform trans(ptemp->m_world);
+        NiTransform trans(ptemp->m_kWorld);
         placepos.x = trans.m_Translate.x;
         placepos.y = trans.m_Translate.y;
         placepos.z = trans.m_Translate.z;

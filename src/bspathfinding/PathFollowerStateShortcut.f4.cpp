@@ -20,8 +20,8 @@ extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
 extern void* PathFollowerStateShortcut_vftable[];
-struct Object {void** vtable;void* unknown;Ref* ref;void IPathFollowerState_dtor();void PathFollowerStateShortcut_dtor();};
-void Object::PathFollowerStateShortcut_dtor(){vtable=PathFollowerStateShortcut_vftable;{Context context(0x32);if(ref)ref->Drop();ref=0;}if(ref)ref->Drop();ref=0;IPathFollowerState_dtor();}
+struct Object {void** vtable;void* hCastResult;Ref* spCastShape;void IPathFollowerState_dtor();void PathFollowerStateShortcut_dtor();};
+void Object::PathFollowerStateShortcut_dtor(){vtable=PathFollowerStateShortcut_vftable;{Context context(0x32);if(spCastShape)spCastShape->Drop();spCastShape=0;}if(spCastShape)spCastShape->Drop();spCastShape=0;IPathFollowerState_dtor();}
 
 // @f4 0x142569b40  bspathfinding/PathFollowerStateShortcut.cpp:75
 // This unit's copy of the internal-linkage header constant fBS2HkScaleSC (1 / Havok scale), set at startup.
@@ -45,7 +45,7 @@ struct hknpQueryFilterData
 
 struct hknpCollisionQuery
 {
-    hkUint64 uiUnknown00;  // meaning unknown
+    hkUint64 m_filter;  // meaning unknown
     hknpQueryFilterData m_filterData;
     hkPadSpu<hkUint8> m_levelOfDetail;
 };
@@ -120,7 +120,7 @@ void PathFollowerStateShortcut::SubmitTrace(const NiPoint3& arOrigin, const NiPo
 
     hknpShapeCastQuery query;
     query.m_filterData.m_userData = 0;
-    query.uiUnknown00 = 0;
+    query.m_filter = 0;
     query.m_filterData.m_materialId.m_value = hknpMaterialId::InvalidValue;
     query.m_levelOfDetail = 0;
     query.m_shape = spCastShape;

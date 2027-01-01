@@ -94,12 +94,12 @@ struct ReadLock {
 struct Mod;
 struct ModChoiceData {
   Mod *mod;
-  const BGSConstructibleObject *recipe;
-  void *requiredItems;
+  const BGSConstructibleObject *pRecipe;
+  void *pRequiredItems;
   BSTArrayHeapAllocator requiredPerksAllocator;
   BSTArrayBase requiredPerksCount;
   unsigned requiredPerksPadding;
-  unsigned char rank, index;
+  unsigned char cRank, Index;
 };
 class TESBoundObject;
 template <class T> struct EntryArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -133,16 +133,16 @@ struct Mod {
 };
 class ExamineMenu;
 struct ModChoiceVisitor {
-  ExamineMenu *menu;
+  ExamineMenu *__this;
   Value *entryList;
-  void **extra;
-  int *selected;
-  int *index;
-  bool *found;
+  void **pmodextra;
+  int *iselectedIndex;
+  int *iindex;
+  bool *modFound;
 };
 struct ContainerVisitor {
-  BGSInventoryItem *scratch;
-  const ModChoiceVisitor *visitor;
+  BGSInventoryItem *ritem;
+  const ModChoiceVisitor *arFunctor;
 };
 struct CurrentModVisitor {
   ExamineMenu *menu;
@@ -154,14 +154,14 @@ struct RankVisitor {
   const CurrentModVisitor *current;
 };
 struct ModDataVisitor {
-  const RankVisitor *rank;
+  const RankVisitor *arFunctor;
 };
 struct AddModVisitor {
-  Mod **mod;
-  unsigned char *rank;
-  Value *entry;
-  ExamineMenu *menu;
-  bool *found;
+  Mod **pmod;
+  unsigned char *ccurrModRank;
+  Value *tmpObj;
+  ExamineMenu *__this;
+  bool *modFound;
 };
 extern int ExamineMenu_lambda_fe293f0f_operator_call(const ModChoiceVisitor *, ModChoiceData *);
 extern int ExamineMenu_lambda_b7609155_operator_call(const ModChoiceVisitor *, BGSInventoryItem *);

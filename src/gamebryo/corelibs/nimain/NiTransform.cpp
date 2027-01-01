@@ -78,21 +78,21 @@ public:
     void TransformPoints(unsigned short count, const float* input, float* output) const;
 
 private:
-    float m_rotation[3][4];
-    NiPoint3 m_translation;
-    float m_scale;
+    float m_Rotate[3][4];
+    NiPoint3 m_Translate;
+    float m_fScale;
 };
 
 // src: PC_PDB_2019 0x141b8ff80
 void NiTransform::TransformPoints(unsigned short count, const float* input, float* output) const
 {
     for (unsigned short i = 0; i < count; ++i, input += 3, output += 3) {
-        output[0] = (input[0] * m_rotation[0][0] + input[1] * m_rotation[1][0] +
-                     m_rotation[2][0] * input[2]) * m_scale + m_translation.x;
-        output[1] = (input[1] * m_rotation[1][1] + m_rotation[0][1] * input[0] +
-                     m_rotation[2][1] * input[2]) * m_scale + m_translation.y;
-        output[2] = (input[1] * m_rotation[1][2] + input[0] * m_rotation[0][2] +
-                     input[2] * m_rotation[2][2]) * m_scale + m_translation.z;
+        output[0] = (input[0] * m_Rotate[0][0] + input[1] * m_Rotate[1][0] +
+                     m_Rotate[2][0] * input[2]) * m_fScale + m_Translate.x;
+        output[1] = (input[1] * m_Rotate[1][1] + m_Rotate[0][1] * input[0] +
+                     m_Rotate[2][1] * input[2]) * m_fScale + m_Translate.y;
+        output[2] = (input[1] * m_Rotate[1][2] + input[0] * m_Rotate[0][2] +
+                     input[2] * m_Rotate[2][2]) * m_fScale + m_Translate.z;
     }
 }
 
@@ -141,13 +141,13 @@ struct StreamOwner
     uint64_t unk2A0; uint64_t unk2A8; uint64_t unk2B0; uint64_t unk2B8;
     uint64_t unk2C0; uint64_t unk2C8; uint64_t unk2D0; uint64_t unk2D8;
     uint64_t unk2E0; uint64_t unk2E8; uint64_t unk2F0; uint64_t unk2F8;
-    uint64_t unk300; uint64_t unk308; uint64_t unk310; uint64_t unk318;
-    uint64_t unk320; uint64_t unk328; uint64_t unk330; uint64_t unk338;
-    uint64_t unk340; uint64_t unk348; uint64_t unk350; uint64_t unk358;
-    uint64_t unk360; uint64_t unk368; uint64_t unk370; uint64_t unk378;
-    uint64_t unk380; uint64_t unk388; uint64_t unk390;
+    uint64_t unk300; uint64_t unk308; uint64_t m_pkSearchPath; uint64_t unk318;
+    uint64_t m_kObjects_m_pBase; uint64_t unk328; uint64_t unk330; uint64_t unk338;
+    uint64_t m_kObjectSizes_m_pBase; uint64_t unk348; uint64_t unk350; uint64_t unk358;
+    uint64_t m_kTopObjects_m_pBase; uint64_t unk368; uint64_t unk370; uint64_t unk378;
+    uint64_t m_kFixedStrings_m_pBase; uint64_t unk388; uint64_t unk390;
 
-    LoadStream* stream; // +0x398
+    LoadStream* m_pkIstr; // +0x398
 };
 
 // Transform loaded from the cursor: rotation matrix, translation, uniform scale. src: reasoned name
@@ -155,8 +155,8 @@ struct Transform
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22; // +0x00
     float unk24, unk28, unk2C;                          // +0x24
-    float posX, posY, posZ;                             // +0x30
-    float scale;                                        // +0x3C
+    float posX, m_Translate_y, m_Translate_z;                             // +0x30
+    float m_fScale;                                        // +0x3C
 };
 
 // Reads the matrix, translation and scale of a transform from the source cursor.
@@ -165,8 +165,8 @@ void NiTransform_LoadBinary(Transform* self, StreamOwner* src)
 {
     NiMatrix3_LoadBinary(self, src);
     NiPoint3_LoadBinary(&self->posX, src);
-    LoadStream* stream = src->stream;
-    stream->bytesRead += stream->read(&self->scale, 4);
+    LoadStream* stream = src->m_pkIstr;
+    stream->bytesRead += stream->read(&self->m_fScale, 4);
 }
 
 // @f4 0x141b900c0  gamebryo/corelibs/nimain/NiTransform.cpp:99
@@ -190,22 +190,22 @@ struct Stream {
 
 struct Arg {
     uint8_t unk00[0x3a0];
-    Stream* stream;
+    Stream* m_pkOstr;
 };
 
 struct Target {
     uint8_t unk00[0x30];
     uint32_t unk30;
     uint8_t unk34[8];
-    uint32_t unk3c;
+    uint32_t m_fScale;
 };
 
 extern "C" void NiTransform_SaveBinary(Target* self, Arg* arg)
 {
     NiMatrix3_SaveBinary(self);
     NiPoint3_SaveBinary(&self->unk30, arg);
-    Stream* stream = arg->stream;
-    uint64_t written = stream->vtable->func30(stream, &self->unk3c, 4);
+    Stream* stream = arg->m_pkOstr;
+    uint64_t written = stream->vtable->func30(stream, &self->m_fScale, 4);
     stream->offset += written;
 }
 

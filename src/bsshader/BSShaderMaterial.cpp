@@ -32,23 +32,23 @@ public:
     BSShaderMaterial();
 
     virtual ~BSShaderMaterial();
-    NiPoint2 texCoordOffset[2];
-    NiPoint2 texCoordScale[2];
-    int32_t hashKey;
-    uint32_t uniqueCode;
+    NiPoint2 kTexCoordOffset[2];
+    NiPoint2 kTexCoordScale[2];
+    int32_t uiHashKey;
+    uint32_t uiUniqueCode;
 };
 
 // src: modding community (Buffout 4 PDB)
-BSShaderMaterial::BSShaderMaterial() : hashKey(-1), uniqueCode(0)
+BSShaderMaterial::BSShaderMaterial() : uiHashKey(-1), uiUniqueCode(0)
 {
-    texCoordOffset[0].x = 0.0f;
-    texCoordOffset[0].y = 0.0f;
-    texCoordOffset[1].x = 0.0f;
-    texCoordOffset[1].y = 0.0f;
-    texCoordScale[0].x = 1.0f;
-    texCoordScale[1].x = 1.0f;
-    texCoordScale[0].y = 1.0f;
-    texCoordScale[1].y = 1.0f;
+    kTexCoordOffset[0].x = 0.0f;
+    kTexCoordOffset[0].y = 0.0f;
+    kTexCoordOffset[1].x = 0.0f;
+    kTexCoordOffset[1].y = 0.0f;
+    kTexCoordScale[0].x = 1.0f;
+    kTexCoordScale[1].x = 1.0f;
+    kTexCoordScale[0].y = 1.0f;
+    kTexCoordScale[1].y = 1.0f;
 }
 }   // namespace ns_BSShaderMaterial_ctor
 
@@ -184,10 +184,10 @@ public:
 
 struct Localm28
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned int u10;
-	unsigned int u14;
+	unsigned __int64 kTexCoordOffset;
+	unsigned __int64 kTexCoordScale;
+	unsigned int uiUnique;
+	unsigned int uiPadding;
 };
 
 void BSCRC32_GenerateCRC_2(void*, unsigned int, unsigned int);
@@ -196,10 +196,10 @@ void BSCRC32_GenerateCRC(void*, void*, unsigned int, unsigned int);
 unsigned int BSShaderMaterial_ComputeCRC32(BSShaderMaterial* apThis, unsigned int auiUnique)
 {
 	Localm28 db;
-	db.u10 = auiUnique;
-	db.u14 = 0;
-	db.u0 = apThis->uc;
-	db.u8 = apThis->u1c;
+	db.uiUnique = auiUnique;
+	db.uiPadding = 0;
+	db.kTexCoordOffset = apThis->uc;
+	db.kTexCoordScale = apThis->u1c;
 	unsigned int r0 = apThis->GetType();
 	unsigned int uiHash;
 	BSCRC32_GenerateCRC_2(&uiHash, r0, 0);
@@ -221,7 +221,7 @@ void* BSShaderMaterial_GetDefault()
 
 // @f4 0x14283ae00  bsshader/BSShaderMaterial.cpp:30
 namespace ns_BSShaderMaterial_CreateDefault {
-struct StackObj20
+struct BSShaderMaterial
 {
     void* m0; // +0x0
     void* m8; // +0x8
@@ -231,8 +231,8 @@ struct StackObj20
     int m20; // +0x20
     int m24; // +0x24
     int m28; // +0x28
-    unsigned int m2c; // +0x2c
-    int m30; // +0x30
+    unsigned int uiHashKey; // +0x2c
+    int uiUniqueCode; // +0x30
 };
 
 extern unsigned char BSShaderMaterial_vftable[];
@@ -242,15 +242,15 @@ void* BSMaterialManager_RegisterMaterial(void*, void*, int, int);
 
 void BSShaderMaterial_CreateDefault()
 {
-    StackObj20 def;
+    BSShaderMaterial def;
     if (BSShaderMaterial_pDefault == 0)
     {
         def.m8 = 0;
-        def.m30 = 0;
+        def.uiUniqueCode = 0;
         def.m10 = 0;
         def.m0 = BSShaderMaterial_vftable;
         def.m18 = 0;
-        def.m2c = 0xffffffff;
+        def.uiHashKey = 0xffffffff;
         def.m1c = 0x3f800000;
         def.m24 = 0x3f800000;
         def.m20 = 0x3f800000;

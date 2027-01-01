@@ -311,7 +311,7 @@ public:
 
     void AddWaitingScript(unsigned int auiStackID, BSScript::IVirtualMachine* apVM);
 
-    BSTArray<SuspendedScript, BSTArrayHeapAllocator> kWaitingScripts;
+    BSTArray<SuspendedScript, BSTArrayHeapAllocator> kScripts;
 };
 
 }
@@ -388,7 +388,7 @@ extern "C" {
 
 struct SoundCallbackMgr {
     uint8_t unk0[0xc];
-    BSSpinLock m_0c;
+    BSSpinLock kWaitingOnSoundFinishedLock;
     uint8_t unk1[0x10];
     uint32_t kWaitingOnSoundFinished_uiSize;
     uint32_t kWaitingOnSoundFinished_uiFree;
@@ -402,7 +402,7 @@ struct SoundCallbackMgr {
 // src: PC_PDB_2019 0x141356240
 void SoundCallbackMgr::DropAllRunningData() {
     TLSAutoTag tag(0x12);
-    BSAutoLock<BSSpinLock> guard(m_0c);
+    BSAutoLock<BSSpinLock> guard(kWaitingOnSoundFinishedLock);
     Entry* e = kWaitingOnSoundFinished_pTable;
     if (e) {
         uint32_t n = kWaitingOnSoundFinished_uiSize;

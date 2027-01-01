@@ -189,7 +189,7 @@ struct SetQuickkeyCommand
     char pad00[8];
     uint32_t uiId;                        // 0x08
     char pad0c[0x28 - 0x0c];
-    char subject[4];                    // 0x28
+    char uiItemHandleId[4];                    // 0x28
     uint32_t uiInventoryVersion;                      // 0x2c
     char pad30[8];
     uint32_t* StackIds_pBuffer;               // 0x38
@@ -208,9 +208,9 @@ void* SetQuickkeyCommand_DoValidate(SetQuickkeyCommand* self)
     bool ok = self->uiInventoryVersion == PipboyInventoryData_QInventoryVersion(BSTSingletonSDMBase_pinstanceS_PipboyDataManager->key);
     if (ok)
     {
-        if (BGSInventoryInterface_IsValidHandle(self->subject))
+        if (BGSInventoryInterface_IsValidHandle(self->uiItemHandleId))
         {
-            void* pitem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, self->subject);
+            void* pitem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, self->uiItemHandleId);
             for (uint32_t uiindex = 0; uiindex < self->StackIds_iSize && ok; ++uiindex)
             {
                 uint32_t* thresholds = self->StackIds_pBuffer;
@@ -425,7 +425,7 @@ struct PlainArray
 
 struct SetQuickkeyCommand : PipboyCommand
 {
-    PlainArray items;
+    PlainArray StackIds;
 
     void SetQuickkeyCommand_dtor();
 };
@@ -433,7 +433,7 @@ struct SetQuickkeyCommand : PipboyCommand
 // Destructor body: frees the array storage, then runs the PipboyCommand destructor.
 void SetQuickkeyCommand::SetQuickkeyCommand_dtor()
 {
-    items.Destroy();
+    StackIds.Destroy();
     PipboyCommand_dtor();
 }
 }   // namespace ns_SetQuickkeyCommand_dtor

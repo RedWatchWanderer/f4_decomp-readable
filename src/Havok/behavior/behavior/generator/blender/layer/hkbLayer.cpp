@@ -27,7 +27,7 @@ struct hkbLayer
     unsigned int m_cachedBindables_m_capacityAndFlags; // +0x24
     unsigned short m28; // +0x28
     uint8_t pad2a[0x6];
-    void* __restrict m30; // +0x30
+    void* __restrict m_generator; // +0x30
     int m_weight; // +0x38
     uint8_t pad3c[0x4];
     hkbBoneWeightArray* m_boneWeights; // +0x40
@@ -49,7 +49,7 @@ hkbLayer* hkbLayer_ctor(hkbLayer* apArg1)
     apArg1->m_cachedBindables_m_capacityAndFlags = 0x80000000;
     apArg1->m28 = 0;
     (&apArg1->m0)[0] = hkbLayer_vftable;
-    apArg1->m30 = 0;
+    apArg1->m_generator = 0;
     apArg1->m_weight = 0x3f800000;
     apArg1->m_boneWeights = 0;
     apArg1->m48 = 0;

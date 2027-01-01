@@ -64,10 +64,10 @@ public:
 
 class BSModsManager {
     void SubscribeSyncCallback(BNetResult aeRes, uint64_t auiReqId, BNetResult* apOutRes);
-    bool IsReady() const { return pPlatform && pPlatform->bInitialized && pAccountMgr && pAccountMgr->IsLoggedIn(true); }
+    bool IsReady() const { return pParent && pParent->bInitialized && pAccountManager && pAccountManager->IsLoggedIn(true); }
 public:
-    BSBethesdaPlatform* pPlatform;
-    BSBNetAccountManager* pAccountMgr;
+    BSBethesdaPlatform* pParent;
+    BSBNetAccountManager* pAccountManager;
 
     uint64_t SubscribeAsync(const char* apId, Fn_t aCb);
     BNetResult Subscribe(const char* apId);
@@ -79,7 +79,7 @@ BNetResult BSModsManager::Subscribe(const char* apContentId) {
     BNetResult eresult = static_cast<BNetResult>(4);
     if (IsReady()) {
         uint64_t uirequestId = SubscribeAsync(apContentId, std::bind(&BSModsManager::SubscribeSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
-        pPlatform->FlushRequest(uirequestId);
+        pParent->FlushRequest(uirequestId);
         return eresult;
     }
     return static_cast<BNetResult>(7);

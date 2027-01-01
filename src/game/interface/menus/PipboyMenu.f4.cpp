@@ -26,7 +26,7 @@ public:
     BSFixedString(const char* text);
     ~BSFixedString();
 
-    const char* data;
+    const char* pData;
 };
 
 struct Inventory3DManager
@@ -45,9 +45,9 @@ struct MouseEvent
 struct MessageData
 {
     void*       vtable;
-    void*       sender;
+    void*       Menu;
     uint64_t    parameter;
-    MouseEvent* event;           // 18
+    MouseEvent* pString;           // 18
     Inventory3DManager         name;            // 20
     bool        enabled;         // 28
 };
@@ -59,7 +59,7 @@ struct Message
     virtual MessageData* Data();
 
     Inventory3DManager     name;                // 08
-    int32_t type;                // 10
+    int32_t eType;                // 10
 };
 
 struct Value;
@@ -69,59 +69,59 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objInterface, Value
 struct Value
 {
     void*    pObjectInterface;
-    uint32_t type;
+    uint32_t Type;
     union {
         uint32_t uValue;
         double   nValue;
         void*    pData;
-    } value;
-    uint64_t dataAux;            // 18
+    } mValue;
+    uint64_t DataAux;            // 18
 
-    Value(uint32_t v) : pObjectInterface(0), type(4) { value.uValue = v; }
+    Value(uint32_t v) : pObjectInterface(0), Type(4) { mValue.uValue = v; }
 
     ~Value()
     {
         if (IsManagedValue()) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, value.pData);
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.pData);
             pObjectInterface = 0;
         }
-        type = 0;
+        Type = 0;
     }
 
-    bool IsManagedValue() const { return (type & 0x40) != 0; }
-    bool IsDisplayObject() const { return (type & 0x8f) == 0x0a; }
+    bool IsManagedValue() const { return (Type & 0x40) != 0; }
+    bool IsDisplayObject() const { return (Type & 0x8f) == 0x0a; }
 
     bool SetMember(const char* name, const Value& val)
     {
-        return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, value.pData, name, &val, IsDisplayObject());
+        return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, mValue.pData, name, &val, IsDisplayObject());
     }
 };
 
 struct Viewport
 {
-    int32_t  bufferWidth;        // 00
-    int32_t  bufferHeight;       // 04
-    int32_t  left;               // 08
-    int32_t  top;                // 0C
-    int32_t  width;              // 10
-    int32_t  height;             // 14
-    int32_t  scissorLeft;        // 18
-    int32_t  scissorTop;         // 1C
-    int32_t  scissorWidth;       // 20
-    int32_t  scissorHeight;      // 24
-    uint32_t flags;              // 28
-    float    scale;              // 2C
-    float    aspectRatio;        // 30
+    int32_t  BufferWidth;        // 00
+    int32_t  BufferHeight;       // 04
+    int32_t  Left;               // 08
+    int32_t  Top;                // 0C
+    int32_t  Width;              // 10
+    int32_t  Height;             // 14
+    int32_t  ScissorLeft;        // 18
+    int32_t  ScissorTop;         // 1C
+    int32_t  ScissorWidth;       // 20
+    int32_t  ScissorHeight;      // 24
+    uint32_t Flags;              // 28
+    float    Scale;              // 2C
+    float    AspectRatio;        // 30
 
     Viewport()
     {
-        bufferWidth = 0;
-        bufferHeight = 0;
-        left = top = 0;
-        width = height = 1;
-        scissorLeft = scissorTop = scissorWidth = scissorHeight = 0;
-        flags = 0;
-        scale = aspectRatio = 1.0f;
+        BufferWidth = 0;
+        BufferHeight = 0;
+        Left = Top = 0;
+        Width = Height = 1;
+        ScissorLeft = ScissorTop = ScissorWidth = ScissorHeight = 0;
+        Flags = 0;
+        Scale = AspectRatio = 1.0f;
     }
 };
 
@@ -171,7 +171,7 @@ struct Camera
 struct Renderer
 {
     uint8_t pad000[0x1b0];
-    void*   node;                // 1B0
+    void*   spCamera_NativeAspect;                // 1B0
 };
 
 struct PipboyManager
@@ -246,7 +246,7 @@ uint32_t PipboyMenu_ProcessMessage(PipboyMenu* menu, Message* message)
 {
     ContextScope context(66);
     uint32_t result = 2;
-    switch (message->type) {
+    switch (message->eType) {
     case 1:
         UIUtils_KillScreenEffects();
         if (message->Data() && message->Data()->enabled) {
@@ -302,7 +302,7 @@ uint32_t PipboyMenu_ProcessMessage(PipboyMenu* menu, Message* message)
         }
         if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager))
             goto forwardMessage;
-        MouseEvent* pevent = message->Data()->event;
+        MouseEvent* pevent = message->Data()->pString;
         if (pevent->type - 1 > 3)
             goto forwardMessage;
         void* root;
@@ -320,7 +320,7 @@ uint32_t PipboyMenu_ProcessMessage(PipboyMenu* menu, Message* message)
             root = *PowerArmorGeometry_GetPipboyPAGeometry(BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry);
             Renderer* prenderer = Interface3D_Renderer_GetByName(&menu->CustomRendererName);
             if (prenderer)
-                node = prenderer->node;
+                node = prenderer->spCamera_NativeAspect;
             horizontal = fPipboyScreenGlassDepth_PowerArmor_uValue_str;
             vertical = fPipboyScreenGlassRefractStrength_PowerArmor_uValue_str;
         }
@@ -336,8 +336,8 @@ uint32_t PipboyMenu_ProcessMessage(PipboyMenu* menu, Message* message)
                 UIUtils_GetRefractionOffset(&left, &refractOffsetY);
                 Viewport viewport;
                 menu->pUIMovie->GetViewport(&viewport);
-                pevent->x = (left + newX) * viewport.bufferWidth;
-                pevent->y = (refractOffsetY + newY) * viewport.bufferHeight;
+                pevent->x = (left + newX) * viewport.BufferWidth;
+                pevent->y = (refractOffsetY + newY) * viewport.BufferHeight;
                 IMenu_ProcessMessage(menu, message);
             } else if (pevent->type == 3) {
                 pevent->x = 1.17549435e-38f;
@@ -475,14 +475,14 @@ public:
     void SetMapTab(bool isMap);
 
     uint8_t pad000[0xf0];  // src: reasoned (the map object starts at +0xf0)
-    Scaleform::GFx::Value mapObj;
+    Scaleform::GFx::Value DataObj;
 };
 
 // Picks the map tab and tells the map movie.  src: modding community (Buffout 4 PDB)
 void PipboyMenu::SetMapTab(bool isMap)
 {
     StoredTabs_3 = !isMap;
-    mapObj.SetMember("CurrentTab", Scaleform::GFx::Value(StoredTabs_3));
+    DataObj.SetMember("CurrentTab", Scaleform::GFx::Value(StoredTabs_3));
 }
 
 // @f4 0x140b979d0  bsmenu/tmenufactory.h:49

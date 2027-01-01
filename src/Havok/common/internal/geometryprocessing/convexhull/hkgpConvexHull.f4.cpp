@@ -359,15 +359,15 @@ struct hkGeometryProcessing {
 struct Vertex {
     Vertex* m_next;
     char pad[8];
-    hkVector4f m_pos;
+    hkVector4f m_source;
 };
 
 struct hkgpConvexHullImpl {
     char pad[0x30];
-    Vertex* m_head;
-    int m_numVerts;
+    Vertex* m_mesh_m_vertices_m_used;
+    int m_mesh_m_vertices_m_numUsed;
     char pad2[0x78 - 0x3c];
-    hkArray<hkFourTransposedPointsf> m_transposed;
+    hkArray<hkFourTransposedPointsf> m_supportCache;
 };
 
 struct hkgpConvexHull {
@@ -379,15 +379,15 @@ struct hkgpConvexHull {
 
 void hkgpConvexHull::hkgpConvexHull_getSupportingVertex(const hkVector4f& direction, hkVector4f& vertexOut) {
     hkgpConvexHullImpl* inner = m_data;
-    if (inner->m_transposed.isEmpty()) {
+    if (inner->m_supportCache.isEmpty()) {
         hkArray<hkVector4f> verts;
-        hkVector4f* dst = verts.expandBy(inner->m_numVerts);
-        for (Vertex* n = inner->m_head; n; n = n->m_next) {
-            *dst++ = n->m_pos;
+        hkVector4f* dst = verts.expandBy(inner->m_mesh_m_vertices_m_numUsed);
+        for (Vertex* n = inner->m_mesh_m_vertices_m_used; n; n = n->m_next) {
+            *dst++ = n->m_source;
         }
-        hkGeometryProcessing::buildTransposedArray(verts, inner->m_transposed);
+        hkGeometryProcessing::buildTransposedArray(verts, inner->m_supportCache);
     }
-    hkGeometryProcessing::getSupportingVertex(inner->m_transposed, direction, vertexOut);
+    hkGeometryProcessing::getSupportingVertex(inner->m_supportCache, direction, vertexOut);
 }
 }   // namespace ns_hkgpConvexHull_getSupportingVertex
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -406,10 +406,10 @@ class hkgpConvexHullImpl
 {
 public:
     char pad000[0x140];
-    hkTransformf m_inertiaSpace;        // 0x140
-    hkVector4f m_inertiaDiagonal;       // 0x180
+    hkTransformf m_localTransform;        // 0x140
+    hkVector4f m_inertia;       // 0x180
     char pad190[0x1e8 - 0x190];
-    unsigned int m_numVertices;         // 0x1e8
+    unsigned int m_uid;         // 0x1e8
     bool m_hasMassProperties;           // 0x1ec
 };
 
@@ -430,12 +430,12 @@ void hkgpConvexHull::getLocalInertia(hkTransformf& inertiaSpace, hkVector4f& ine
     {
         char assertBuf[0x200];
         hkErrStream ostr(assertBuf, sizeof(assertBuf));
-        ostr << "No mass properties available (" << impl->m_numVertices << ") hkgpConvexHull::buildMassProperties need to be called before this operation.";
+        ostr << "No mass properties available (" << impl->m_uid << ") hkgpConvexHull::buildMassProperties need to be called before this operation.";
         if (hkError::messageError(0x79f9d887, assertBuf, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x16e))
             __debugbreak();
     }
-    inertiaSpace = m_data->m_inertiaSpace;
-    inertiaDiagonal.m_quad = m_data->m_inertiaDiagonal.m_quad;
+    inertiaSpace = m_data->m_localTransform;
+    inertiaDiagonal.m_quad = m_data->m_inertia.m_quad;
 }
 }   // namespace ns_hkgpConvexHull_getLocalInertia
 
@@ -588,15 +588,15 @@ public:
     struct HullVertex
     {
         HullVertex* m_next;
-        HullVertex* m_previous;
+        HullVertex* m_prev;
         hkVector4 m_source;
-        int m_position[3];
+        int m_x[3];
     };
 
     struct Triangle
     {
         Triangle* m_next;
-        Triangle* m_previous;
+        Triangle* m_prev;
         HullVertex* m_vertices[3];
     };
 
@@ -605,33 +605,33 @@ public:
 private:
     __forceinline hkVector4 getPosition(const HullVertex* vertex) const;
 
-    hkgpConvexHullImpl* m_impl;
+    hkgpConvexHullImpl* m_data;
 };
 
 struct hkgpConvexHullImpl
 {
     char m_beforeVertices[0x30];
-    hkgpConvexHull::HullVertex* m_firstVertex;
-    int m_numVertices;
+    hkgpConvexHull::HullVertex* m_mesh_m_vertices_m_used;
+    int m_mesh_m_vertices_m_numUsed;
     char m_beforeTriangles[0x0c];
-    hkgpConvexHull::Triangle* m_firstTriangle;
-    int m_numTriangles;
+    hkgpConvexHull::Triangle* m_mesh_m_triangles_m_used;
+    int m_mesh_m_triangles_m_numUsed;
     char m_beforeDomain[0xbc];
-    hkVector4 m_domainOrigin;
-    hkVector4 m_domainScale;
-    hkVector4 m_inverseDomainScale;
+    hkVector4 m_origin;
+    hkVector4 m_scale;
+    hkVector4 m_scaleInv;
     char m_beforeDimension[0xa0];
-    int m_dimension;
+    int m_dimensions;
 };
 
 __forceinline hkVector4 hkgpConvexHull::getPosition(const HullVertex* vertex) const
 {
     hkIntVector quantized;
-    quantized.set(vertex->m_position[0], vertex->m_position[1], vertex->m_position[2], 0);
+    quantized.set(vertex->m_x[0], vertex->m_x[1], vertex->m_x[2], 0);
     hkVector4 position;
     quantized.convertS32ToF32(position);
     position.zeroComponent<3>();
-    position.setAddMul(m_impl->m_domainOrigin, position, m_impl->m_inverseDomainScale);
+    position.setAddMul(m_data->m_origin, position, m_data->m_scaleInv);
     return position;
 }
 
@@ -639,15 +639,15 @@ __forceinline hkVector4 hkgpConvexHull::getPosition(const HullVertex* vertex) co
 void hkgpConvexHull::generateGeometry(Inputs inputs, hkGeometry& geometry, int material, bool planarTwoSided) const
 {
     const bool useSource = inputs == SOURCE;
-    switch (m_impl->m_dimension) {
+    switch (m_data->m_dimensions) {
     case 3: {
         const int firstVertex = geometry.m_vertices.getSize();
         hkPointerMap<const HullVertex*, int> indices;
-        hkVector4* positions = geometry.m_vertices.expandBy(m_impl->m_numVertices);
-        hkGeometry::Triangle* triangles = geometry.m_triangles.expandBy(m_impl->m_numTriangles);
-        indices.reserve(m_impl->m_numVertices);
+        hkVector4* positions = geometry.m_vertices.expandBy(m_data->m_mesh_m_vertices_m_numUsed);
+        hkGeometry::Triangle* triangles = geometry.m_triangles.expandBy(m_data->m_mesh_m_triangles_m_numUsed);
+        indices.reserve(m_data->m_mesh_m_vertices_m_numUsed);
 
-        for (const HullVertex* vertex = m_impl->m_firstVertex; vertex; vertex = vertex->m_next) {
+        for (const HullVertex* vertex = m_data->m_mesh_m_vertices_m_used; vertex; vertex = vertex->m_next) {
             indices.insert(vertex, firstVertex + indices.getSize());
             if (useSource) {
                 *positions++ = vertex->m_source;
@@ -656,7 +656,7 @@ void hkgpConvexHull::generateGeometry(Inputs inputs, hkGeometry& geometry, int m
             }
         }
 
-        for (const Triangle* face = m_impl->m_firstTriangle; face; face = face->m_next) {
+        for (const Triangle* face = m_data->m_mesh_m_triangles_m_used; face; face = face->m_next) {
             triangles->m_a = indices.getWithDefault(face->m_vertices[0], -1);
             triangles->m_b = indices.getWithDefault(face->m_vertices[1], -1);
             triangles->m_c = indices.getWithDefault(face->m_vertices[2], -1);
@@ -669,11 +669,11 @@ void hkgpConvexHull::generateGeometry(Inputs inputs, hkGeometry& geometry, int m
         const int firstVertex = geometry.m_vertices.getSize();
         hkArray<int> indices;
         const int sides = planarTwoSided ? 2 : 1;
-        hkVector4* positions = geometry.m_vertices.expandBy(m_impl->m_numVertices);
-        hkGeometry::Triangle* triangles = geometry.m_triangles.expandBy((m_impl->m_numVertices - 2) * sides);
-        indices.reserve(m_impl->m_numVertices);
+        hkVector4* positions = geometry.m_vertices.expandBy(m_data->m_mesh_m_vertices_m_numUsed);
+        hkGeometry::Triangle* triangles = geometry.m_triangles.expandBy((m_data->m_mesh_m_vertices_m_numUsed - 2) * sides);
+        indices.reserve(m_data->m_mesh_m_vertices_m_numUsed);
 
-        for (const HullVertex* vertex = m_impl->m_firstVertex; vertex; vertex = vertex->m_next) {
+        for (const HullVertex* vertex = m_data->m_mesh_m_vertices_m_used; vertex; vertex = vertex->m_next) {
             indices.pushBackUnchecked(firstVertex + indices.getSize());
             if (useSource) {
                 *positions++ = vertex->m_source;
@@ -750,15 +750,15 @@ public:
         void *vtable;
         int referenceInfo[2];
         struct VertexList {
-            void *allocator;
-            Vertex *first;
-            int count;
-        } vertices;
+            void *m_allocator;
+            Vertex *m_used;
+            int m_numUsed;
+        } m_vertices;
         struct TriangleList {
-            void *allocator;
-            Triangle *first;
-            int count;
-        } triangles;
+            void *m_allocator;
+            Triangle *m_used;
+            int m_numUsed;
+        } m_triangles;
     } m_mesh;
     hkArray<Vertex> m_pendings;
     hkArray<hkVector4f> m_planes;
@@ -803,7 +803,7 @@ void hkgpConvexHullImpl::buildBevelPlanes<hkgpConvexHullImpl::PositionAsTransfor
         return;
     hkSimdFloat32 limit;
     limit.setFromFloat(maxCosAngle);
-    for (const Triangle *tri = m_mesh.triangles.first; tri; tri = tri->m_next) {
+    for (const Triangle *tri = m_mesh.m_triangles.m_used; tri; tri = tri->m_next) {
         for (int i = 0; i < 3; ++i) {
             const Vertex *start = tri->m_vertices[i], *end = tri->end(i);
             const Triangle *other = tri->neighbor(i);
@@ -832,7 +832,7 @@ void hkgpConvexHullImpl::buildBevelPlanes<hkgpConvexHullImpl::PositionAsTransfor
                 if (plane.normalizeIfNotZero<3>()) {
                     plane.setW(plane.dot<3>(worldPosition(*start)));
                     if (m_config.m_ensurePlaneEnclosing) {
-                        for (Vertex *v = m_mesh.vertices.first; v; v = v->m_next) {
+                        for (Vertex *v = m_mesh.m_vertices.m_used; v; v = v->m_next) {
                             hkSimdFloat32 d;
                             d.setMax(plane.getW(), plane.dot<3>(worldPosition(*v)));
                             plane.setW(d);
@@ -897,7 +897,7 @@ public:
             hkInt64 m_d;
             int m_index;
         } m_plane;
-        int m_id, m_index;
+        int m_pid, m_index;
     };
     struct SortedTriangle {
         Triangle *m_triangle;
@@ -1703,15 +1703,15 @@ public:
     void *vtable;
     int referenceInfo[2];
     struct VertexList {
-      void *allocator;
-      HullVertex *first;
-      int count;
-    } vertices;
+      void *m_allocator;
+      HullVertex *m_used;
+      int m_numUsed;
+    } m_vertices;
     struct TriangleList {
-      void *allocator;
-      HullTriangle *first;
-      int count;
-    } triangles;
+      void *m_allocator;
+      HullTriangle *m_used;
+      int m_numUsed;
+    } m_triangles;
   } m_mesh;
   hkArray<HullVertex> m_pendings;
   hkArray<hkVector4f> m_planes;
@@ -1734,7 +1734,7 @@ hkSimdFloat32 hkgpConvexHullImpl::getEdgeLengths() const {
   length.setZero();
   switch (m_dimensions) {
   case 1: {
-    const HullVertex *v = m_mesh.vertices.first;
+    const HullVertex *v = m_mesh.m_vertices.m_used;
     hkVector4f delta;
     delta.setSub(v->m_source, v->m_next->m_source);
     length = delta.length<3>();
@@ -1742,8 +1742,8 @@ hkSimdFloat32 hkgpConvexHullImpl::getEdgeLengths() const {
   }
   case 2: {
     hkArray<hkVector4f> vertices;
-    hkVector4f *out = vertices.expandBy(m_mesh.vertices.count);
-    for (const HullVertex *v = m_mesh.vertices.first; v; v = v->m_next)
+    hkVector4f *out = vertices.expandBy(m_mesh.m_vertices.m_numUsed);
+    for (const HullVertex *v = m_mesh.m_vertices.m_used; v; v = v->m_next)
       *out++ = v->m_source;
     for (int j = vertices.getSize() - 1, i = 0; i < vertices.getSize();
          j = i++) {
@@ -1755,7 +1755,7 @@ hkSimdFloat32 hkgpConvexHullImpl::getEdgeLengths() const {
     break;
   }
   case 3:
-    for (const HullTriangle *tri = m_mesh.triangles.first; tri;
+    for (const HullTriangle *tri = m_mesh.m_triangles.m_used; tri;
          tri = tri->m_next) {
       for (int i = 0; i < 3; ++i) {
         const hkUlong &link = tri->m_links[i];
@@ -1954,15 +1954,15 @@ public:
     void *vtable;
     int referenceInfo[2];
     struct VertexList {
-      void *allocator;
-      HullVertex *first;
-      int count;
-    } vertices;
+      void *m_allocator;
+      HullVertex *m_used;
+      int m_numUsed;
+    } m_vertices;
     struct TriangleList {
       void *allocator;
       HullTriangle *first;
       int count;
-    } triangles;
+    } m_triangles;
   } m_mesh;
   hkArray<HullVertex> m_pendings;
   hkArray<hkVector4f> m_planes;
@@ -1986,16 +1986,16 @@ hkSimdFloat32 hkgpConvexHullImpl::getSpan(const hkVector4f& axis, hkSimdFloat32&
   negAxis.setNeg<4>(axis);
     if (!m_supportCache.getSize()) {
       hkArray<hkVector4f> vertices;
-      hkVector4f *out = vertices.expandBy(m_mesh.vertices.count);
-      for (const HullVertex *v = m_mesh.vertices.first; v; v = v->m_next)
+      hkVector4f *out = vertices.expandBy(m_mesh.m_vertices.m_numUsed);
+      for (const HullVertex *v = m_mesh.m_vertices.m_used; v; v = v->m_next)
         *out++ = v->m_source;
       hkGeometryProcessing::buildTransposedArray(vertices, m_supportCache);
     }
   hkGeometryProcessing::getSupportingVertex(m_supportCache, axis, maxSv);
     if (!m_supportCache.getSize()) {
       hkArray<hkVector4f> vertices;
-      hkVector4f *out = vertices.expandBy(m_mesh.vertices.count);
-      for (const HullVertex *v = m_mesh.vertices.first; v; v = v->m_next)
+      hkVector4f *out = vertices.expandBy(m_mesh.m_vertices.m_numUsed);
+      for (const HullVertex *v = m_mesh.m_vertices.m_used; v; v = v->m_next)
         *out++ = v->m_source;
       hkGeometryProcessing::buildTransposedArray(vertices, m_supportCache);
     }
@@ -2024,7 +2024,7 @@ struct hkGeometryProcessing {
 struct Vertex {
     Vertex* m_next;
     char pad[8];
-    hkVector4f m_pos;
+    hkVector4f m_source;
 };
 
 struct hkgpConvexHullImpl {
@@ -2032,21 +2032,21 @@ struct hkgpConvexHullImpl {
     Vertex* m_mesh_m_vertices_m_used;
     int m_mesh_m_vertices_m_numUsed;
     char pad2[0x78 - 0x3c];
-    hkArray<hkFourTransposedPointsf> m_transposed;
+    hkArray<hkFourTransposedPointsf> m_supportCache;
 
     void hkgpConvexHullImpl_getSupportingVertex(const hkVector4f& dir, hkVector4f& out);
 };
 
 void hkgpConvexHullImpl::hkgpConvexHullImpl_getSupportingVertex(const hkVector4f& direction, hkVector4f& vertexOut) {
-    if (m_transposed.isEmpty()) {
+    if (m_supportCache.isEmpty()) {
         hkArray<hkVector4f> vertices;
         hkVector4f* dst = vertices.expandBy(m_mesh_m_vertices_m_numUsed);
         for (Vertex* n = m_mesh_m_vertices_m_used; n; n = n->m_next) {
-            *dst++ = n->m_pos;
+            *dst++ = n->m_source;
         }
-        hkGeometryProcessing::buildTransposedArray(vertices, m_transposed);
+        hkGeometryProcessing::buildTransposedArray(vertices, m_supportCache);
     }
-    hkGeometryProcessing::getSupportingVertex(m_transposed, direction, vertexOut);
+    hkGeometryProcessing::getSupportingVertex(m_supportCache, direction, vertexOut);
 }
 }   // namespace ns_hkgpConvexHullImpl_getSupportingVertex
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -2098,12 +2098,12 @@ public:
       void *allocator;
       HullVertex *first;
       int count;
-    } vertices;
+    } m_vertices;
     struct TriangleList {
-      void *allocator;
-      Triangle *first;
-      int count;
-    } triangles;
+      void *m_allocator;
+      Triangle *m_used;
+      int m_numUsed;
+    } m_triangles;
   } m_mesh;
   hkArray<HullVertex> m_pendings;
   hkArray<hkVector4f> m_planes;
@@ -2151,7 +2151,7 @@ bool hkgpConvexHullImpl::isPointInside(const hkVector4f &point, bool usePlanes,
     xi.store<3>(x.m_x);
     if (outside)
       return false;
-    for (const Triangle *t = m_mesh.triangles.first; t; t = t->m_next) {
+    for (const Triangle *t = m_mesh.m_triangles.m_used; t; t = t->m_next) {
       if (t->m_plane.side(x) > 0)
         return false;
     }
@@ -2311,14 +2311,14 @@ public:
     };
 
     char m_pad0[0x30];
-    Vertex* m_firstVertex;   // 0x30 m_mesh.m_vertices.m_used
-    int m_numVertices;       // 0x38 m_mesh.m_vertices.m_numUsed
+    Vertex* m_mesh_m_vertices_m_used;   // 0x30 m_mesh.m_vertices.m_used
+    int m_mesh_m_vertices_m_numUsed;       // 0x38 m_mesh.m_vertices.m_numUsed
     uint8_t m_pad1[0x110 - 0x3c];
     hkVector4f m_origin;     // 0x110
     hkVector4f m_scale;      // 0x120
     int8_t m_pad2[0x1f0 - 0x130];
 
-    VertexIterator getVertexIterator() const { return VertexIterator(m_firstVertex); }
+    VertexIterator getVertexIterator() const { return VertexIterator(m_mesh_m_vertices_m_used); }
     Vertex transform(const hkVector4f& x) const;
     void rebuildDomainParameters(const hkVector4f* points, const int numPoints);
     void refitDomainFromSources();
@@ -2346,8 +2346,8 @@ inline hkgpConvexHullImpl::Vertex hkgpConvexHullImpl::transform(const hkVector4f
 void hkgpConvexHullImpl::refitDomainFromSources()
 {
     hkArray<hkVector4f> points;
-    hkVector4f* p = points.expandBy(m_numVertices);
-    for (Vertex* v = m_firstVertex; v; v = v->next())
+    hkVector4f* p = points.expandBy(m_mesh_m_vertices_m_numUsed);
+    for (Vertex* v = m_mesh_m_vertices_m_used; v; v = v->next())
     {
         *p++ = v->m_source;
     }

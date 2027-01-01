@@ -50,7 +50,7 @@ public:
 
 struct DrawTextManagerImpl {
     unsigned char managerState[0x28];
-    FontManagerStates* pFontManagerStates;
+    FontManagerStates* pFontStates;
 };
 
 class DrawTextManagerRefCount {
@@ -73,7 +73,7 @@ void DrawTextManager::CheckFontStatesChange()
     const StateRef<FontProvider> provider(GetStateAddRef(State_FontProvider));
     const StateRef<FontMap> map(GetStateAddRef(State_FontMap));
     const StateRef<FontLib> library(GetStateAddRef(State_FontLib));
-    pImpl->pFontManagerStates->CheckStateChange(library.GetPtr(), map.GetPtr(), provider.GetPtr(), translator.GetPtr());
+    pImpl->pFontStates->CheckStateChange(library.GetPtr(), map.GetPtr(), provider.GetPtr(), translator.GetPtr());
 }
 }
 }
@@ -211,9 +211,9 @@ public:
 class DrawTextManagerImpl
 {
 public:
-    Render::TreeContainer* pRoot;
+    Render::TreeContainer* pRootNode;
     char pad[0x38 - 8];
-    DrawTextManager::TextParams DefaultParams;
+    DrawTextManager::TextParams DefaultTextParams;
 };
 
 // src: PC_PDB_2019 0x1422eb040
@@ -223,13 +223,13 @@ DrawText* DrawTextManager::CreateHtmlText(const String& str, const Render::Rect<
     DrawTextImpl* ptext = mem ? new (mem) DrawTextImpl(this) : 0;
     ptext->SetRect(viewRect);
     if (!ptxtParams)
-        ptxtParams = &pImpl->DefaultParams;
+        ptxtParams = &pImpl->DefaultTextParams;
     SetTextParams(ptext->pTextNode->GetDocView(), *ptxtParams, 0, 0);
     ptext->SetHtmlText(str);
     if (depth == (unsigned)-1)
-        pImpl->pRoot->Add(ptext->pTextNode);
+        pImpl->pRootNode->Add(ptext->pTextNode);
     else
-        pImpl->pRoot->Insert(depth, ptext->pTextNode);
+        pImpl->pRootNode->Insert(depth, ptext->pTextNode);
     return ptext;
 }
 
@@ -312,10 +312,10 @@ public:
 };
 
 class DrawTextImpl : public DrawText {
-    DrawTextManager* pManager;
+    DrawTextManager* pDrawTextCtxt;
 
 public:
-    Render::TreeText* pText;
+    Render::TreeText* pTextNode;
 
 private:
     MemoryHeap* pHeap;
@@ -345,11 +345,11 @@ private:
 
 class DrawTextManagerImpl {
 public:
-    Render::TreeContainer* pRoot;
+    Render::TreeContainer* pRootNode;
     unsigned char otherState[0x30];
     struct DefaultParamsStorage {
         unsigned __int64 data[5];
-    } DefaultParams;
+    } DefaultTextParams;
 };
 }
 }
@@ -364,13 +364,13 @@ DrawText* DrawTextManager::CreateHtmlText(const wchar_t* pwstr, const Render::Re
     DrawTextImpl* drawText = new (pHeap->Alloc(sizeof(DrawTextImpl), nullptr)) DrawTextImpl(this);
     drawText->SetRect(viewRect);
     if (!ptxtParams)
-        ptxtParams = reinterpret_cast<const TextParams*>(&pImpl->DefaultParams);
-    SetTextParams(drawText->pText->GetDocView(), *ptxtParams, nullptr, nullptr);
+        ptxtParams = reinterpret_cast<const TextParams*>(&pImpl->DefaultTextParams);
+    SetTextParams(drawText->pTextNode->GetDocView(), *ptxtParams, nullptr, nullptr);
     drawText->SetHtmlText(pwstr, size_t(-1));
     if (depth == unsigned(-1))
-        pImpl->pRoot->Add(reinterpret_cast<Render::TreeNode*>(drawText->pText));
+        pImpl->pRootNode->Add(reinterpret_cast<Render::TreeNode*>(drawText->pTextNode));
     else
-        pImpl->pRoot->Insert(depth, reinterpret_cast<Render::TreeNode*>(drawText->pText));
+        pImpl->pRootNode->Insert(depth, reinterpret_cast<Render::TreeNode*>(drawText->pTextNode));
     return drawText;
 }
 
@@ -473,7 +473,7 @@ public:
 
     void* pDrawTextCtxt;           // 10
     Render::TreeText* pTextNode;   // 18
-    void* pDocView;                // 20
+    void* pHeap;                // 20
 };
 
 // src: PC_PDB_2019 (Scaleform::GFx::DrawTextManagerImpl)
@@ -670,9 +670,9 @@ public:
 class DrawTextManagerImpl
 {
 public:
-    Render::TreeContainer* pRoot;
+    Render::TreeContainer* pRootNode;
     char pad[0x38 - 8];
-    DrawTextManager::TextParams DefaultParams;
+    DrawTextManager::TextParams DefaultTextParams;
 };
 
 // src: PC_PDB_2019 0x1422eb640
@@ -683,12 +683,12 @@ DrawText* DrawTextManager::CreateText(const wchar_t* pwstr, const Render::Rect<f
     ptext->SetRect(viewRect);
     ptext->SetText(pwstr, (size_t)-1);
     if (!ptxtParams)
-        ptxtParams = &pImpl->DefaultParams;
+        ptxtParams = &pImpl->DefaultTextParams;
     SetTextParams(ptext->pTextNode->GetDocView(), *ptxtParams, 0, 0);
     if (depth == (unsigned)-1)
-        pImpl->pRoot->Add(ptext->pTextNode);
+        pImpl->pRootNode->Add(ptext->pTextNode);
     else
-        pImpl->pRoot->Insert(depth, ptext->pTextNode);
+        pImpl->pRootNode->Insert(depth, ptext->pTextNode);
     return ptext;
 }
 

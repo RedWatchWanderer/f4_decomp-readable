@@ -303,7 +303,7 @@ struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class RefMan>
 class BSTSmartPointer {
 public:
-    T* ptr;
+    T* pPtr;
 };
 typedef BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> InputLayerPtr;
 extern bool BSInputEnableManager_GetLayerFromIDAlways(BSInputEnableManager* self, unsigned auiLayerID, InputLayerPtr& arpNewLayer);
@@ -394,9 +394,9 @@ void DialogueCameraState::Begin() {
         BSInputEnableManager_GetLayerFromIDAlways(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, iInputLayerID_2, spInputLayer);
     else
         BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, spInputLayer, "DialogueCamera Input Layer");
-    if (spInputLayer.ptr) {
-        iInputLayerID_2 = spInputLayer.ptr->uiLayerID;
-        BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, spInputLayer.ptr->uiLayerID, 0xd40, false, UserEvents::SENDER_MENU);
+    if (spInputLayer.pPtr) {
+        iInputLayerID_2 = spInputLayer.pPtr->uiLayerID;
+        BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, spInputLayer.pPtr->uiLayerID, 0xd40, false, UserEvents::SENDER_MENU);
     }
 }
 }   // namespace ns_DialogueCameraState_Begin
@@ -584,7 +584,7 @@ void PlayerCharacter_StopDialogueCamera(DialogueCameraManager* camera, bool enab
 
 struct DialogueCameraState {
     char unknown[0x218];
-    bool acceptInput;
+    bool bPlayerControlsReenabled;
 
     void HandleEvent(const MouseMoveEvent* input);
     void UpdatePlayerInput();
@@ -592,7 +592,7 @@ struct DialogueCameraState {
 
 void DialogueCameraState::HandleEvent(const MouseMoveEvent* apEvent)
 {
-    if (apEvent && acceptInput) {
+    if (apEvent && bPlayerControlsReenabled) {
         const float fthreshhold = fDialogueCameraMouseMoveExit_uValue_str;
         if (static_cast<float>(abs(apEvent->iMouseInputX)) > fthreshhold ||
             static_cast<float>(abs(apEvent->iMouseInputY)) > fthreshhold) {
@@ -611,13 +611,13 @@ public:
     void DialogueCameraState_GetTranslation(NiPoint3* arTranslation) const;
 
     char unk000[0x200];
-    NiPoint3 position;  // 200
+    NiPoint3 CamTranslation;  // 200
 };
 
 // Copies the position out.
 void PositionedObject::DialogueCameraState_GetTranslation(NiPoint3* arTranslation) const
 {
-    *arTranslation = position;
+    *arTranslation = CamTranslation;
 }
 
 // @f4 0x14083b070  game/ai/camera/DialogueCameraState.cpp:1085
@@ -647,13 +647,13 @@ public:
     void DialogueCameraState_SetCameraTranslation(const NiPoint3& arTranslation);
 
     char unk000[0x200];
-    NiPoint3 position;  // 200
+    NiPoint3 CamTranslation;  // 200
 };
 
 // Sets the position.
 void PositionedTarget::DialogueCameraState_SetCameraTranslation(const NiPoint3& arTranslation)
 {
-    position = arTranslation;
+    CamTranslation = arTranslation;
 }
 
 // @f4 0x14083b0c0  game/ai/camera/DialogueCameraState.cpp:1099
@@ -663,7 +663,7 @@ public:
     virtual ~HandleRefObject();
     virtual void DeleteThis();
 
-    volatile long handleRefCount;  // 08
+    volatile long m_uiRefCount;  // 08
 };
 
 // src: modding community (TESObjectREFR: its BSHandleRefObject base at +0x20)
@@ -675,7 +675,7 @@ struct HandleTargetReference {
 // src: reasoned name. An object holding a reference at +0x180.
 struct ReferenceHolder180 {
     char unk000[0x180];
-    HandleTargetReference* reference;  // 180
+    HandleTargetReference* spDialogueTarget;  // 180
 };
 
 // src: reasoned name (an NiPointer<TESObjectREFR> assignment, written out). Takes a reference to the new object,
@@ -683,15 +683,15 @@ struct ReferenceHolder180 {
 void DialogueCameraState_SetCameraTarget(ReferenceHolder180* holder, HandleTargetReference* const* source)
 {
     HandleTargetReference* object = *source;
-    HandleTargetReference* old = holder->reference;
+    HandleTargetReference* old = holder->spDialogueTarget;
     if (old != object) {
         if (object) {
-            _InterlockedIncrement(&object->handleRef.handleRefCount);
+            _InterlockedIncrement(&object->handleRef.m_uiRefCount);
         }
-        holder->reference = object;
+        holder->spDialogueTarget = object;
         if (old) {
             HandleRefObject* ref = &old->handleRef;
-            if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
+            if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3FF) == 0) {
                 ref->DeleteThis();
             }
         }
@@ -722,26 +722,26 @@ void DialogueCameraState::SetPlayOpening(bool abPlayOpening)
 // src: reasoned name. An object with a uint8_t field at +0x21b.
 struct FieldHolder_u8_21b {
     char unk00[0x21b];
-    uint8_t field;  // 21b
+    uint8_t bEnteredFrom1stP;  // 21b
 };
 
 // src: reasoned name (one instance of a field setter). Stores the value into the field.
 void DialogueCameraState_SetEnteredFrom1stP(FieldHolder_u8_21b* holder, uint8_t abEnteredFrom1stP)
 {
-    holder->field = abEnteredFrom1stP;
+    holder->bEnteredFrom1stP = abEnteredFrom1stP;
 }
 
 // @f4 0x14083b140  game/ai/camera/DialogueCameraState.cpp:1144
 // src: reasoned name. An object with a uint8_t field at +0x21c.
 struct FieldHolder_u8_21c {
     char unk00[0x21c];
-    uint8_t field;  // 21c
+    uint8_t bAllow1stP;  // 21c
 };
 
 // src: reasoned name (one instance of a field setter). Stores the value into the field.
 void DialogueCameraState_SetAllow1stP(FieldHolder_u8_21c* holder, uint8_t abAllow1stP)
 {
-    holder->field = abAllow1stP;
+    holder->bAllow1stP = abAllow1stP;
 }
 
 // @f4 0x14083b150  game/ai/camera/DialogueCameraState.cpp:1153
@@ -1001,17 +1001,17 @@ void DialogueCameraState_CheckClearData()
 
 // @f4 0x14083b340  game/ai/camera/DialogueCameraState.cpp:1598
 namespace ns_DialogueCameraState_ForceBackToLastSpeaker {
-struct ParentedRecord;
-char* ParentedRecord_GetRootBlock(ParentedRecord* record) throw();
+struct BGSScene;
+char* ParentedRecord_GetRootBlock(BGSScene* record) throw();
 
-struct ParentedRecord
+struct BGSScene
 {
     char pad00[0xa8];
-    void* table;        // 0xa8
+    void* pParentQuest;        // 0xa8
 };
 
 int TESQuest_GetFormIDAliasID(void* table, uint32_t key) throw();
-void BGSScene_SetLastSpeakerID(ParentedRecord* record, uint32_t index) throw();
+void BGSScene_SetLastSpeakerID(BGSScene* record, uint32_t index) throw();
 
 class Manager
 {
@@ -1108,29 +1108,29 @@ public:
     virtual void GetAllowPromoteToPersistent();
     virtual void DoesFloat();
     virtual void CheckForCurrentAliasPackage();
-    virtual ParentedRecord* GetCurrentScene();
+    virtual BGSScene* GetCurrentScene();
 
     char pad08[0xd70 - 0x08];
-    ParentedRecord* fallback;     // 0xd70
+    BGSScene* fallback;     // 0xd70
 };
 
-void BGSScene_SetLastTarget(ParentedRecord* record, Manager* manager) throw();
+void BGSScene_SetLastTarget(BGSScene* record, Manager* manager) throw();
 
 extern Manager* pPlayer_2;
 
-struct Target
+struct DialogueCameraState
 {
     char pad000[0x13c];
-    uint32_t value;         // 0x13c
+    uint32_t fCameraMinTimer;         // 0x13c
     char pad140[0x21a - 0x140];
-    uint8_t dirty;          // 0x21a
+    uint8_t bChangedSpeakerAndListener;          // 0x21a
 };
 
 
-void DialogueCameraState_ForceBackToLastSpeaker(Target* self, uint32_t aiFormID) throw()
+void DialogueCameraState_ForceBackToLastSpeaker(DialogueCameraState* self, uint32_t aiFormID) throw()
 {
     Manager* manager = pPlayer_2;
-    ParentedRecord* pscene;
+    BGSScene* pscene;
     if (manager->GetCurrentScene())
         pscene = manager->GetCurrentScene();
     else
@@ -1138,15 +1138,15 @@ void DialogueCameraState_ForceBackToLastSpeaker(Target* self, uint32_t aiFormID)
     if (pscene) {
         uint32_t uisceneID = (uint32_t)-1;
         if (aiFormID)
-            uisceneID = TESQuest_GetFormIDAliasID(pscene->table, aiFormID);
+            uisceneID = TESQuest_GetFormIDAliasID(pscene->pParentQuest, aiFormID);
         if (uisceneID == (uint32_t)-1)
             BGSScene_SetLastSpeakerID(pscene, **(uint32_t**)ParentedRecord_GetRootBlock(pscene));
         else
             BGSScene_SetLastSpeakerID(pscene, uisceneID);
         BGSScene_SetLastTarget(pscene, pPlayer_2);
     }
-    self->value = 0;
-    self->dirty = 1;
+    self->fCameraMinTimer = 0;
+    self->bChangedSpeakerAndListener = 1;
 }
 }   // namespace ns_DialogueCameraState_ForceBackToLastSpeaker
 
@@ -1237,9 +1237,9 @@ class TESObjectREFR {
 public:
   ReferenceMethods *methods;
   char formState[0x12];
-  unsigned char formType;
+  unsigned char cFormType;
   Actor *asActor() {
-    return formType == 0x41 ? reinterpret_cast<Actor *>(this) : 0;
+    return cFormType == 0x41 ? reinterpret_cast<Actor *>(this) : 0;
   }
 };
 enum BodyPart { Torso, Head1, Eye, LookAt, FlyGrab, Head2 };
@@ -1252,7 +1252,7 @@ extern BSFixedString FixedStrings_strLookAtNode;
 class BGSCameraShot {
 public:
   char shotForm[0x64];
-  int locationMode, targetMode;
+  int Data_eLocation, Data_eTarget;
 };
 extern void BGSCameraShot_SetCameraLocation(BGSCameraShot *, NiAVObject *);
 extern void BGSCameraShot_SetCameraLocationRef(BGSCameraShot *, TESObjectREFR *);
@@ -1298,7 +1298,7 @@ void DialogueCameraState::SetCameraLocationAndTarget(
           BSUtilities_GetObjectByName(ptarget3d, FixedStrings_strLookAtNode, true, true);
     }
   }
-  switch (apCamera->locationMode) {
+  switch (apCamera->Data_eLocation) {
   case 0:
     if (pprimaryTorso)
       BGSCameraShot_SetCameraLocation(apCamera, pprimaryTorso);
@@ -1320,7 +1320,7 @@ void DialogueCameraState::SetCameraLocationAndTarget(
       BGSCameraShot_SetCameraLocationRef(apCamera, apLocationRef);
     break;
   }
-  switch (apCamera->targetMode) {
+  switch (apCamera->Data_eTarget) {
   case 0:
     if (locationHead)
       BGSCameraShot_SetCameraTarget(apCamera, locationHead);
@@ -1359,13 +1359,13 @@ public:
     };
 
     uint8_t formFields[0x60];
-    CAMERA_SHOT_DATA action;
+    CAMERA_SHOT_DATA Data_eCameraAction;
     uint8_t shotFields[0x8];
-    uint32_t flags;
+    uint32_t Data_iFlags;
     uint8_t timingFields[0x10];
-    float minimumDuration;
+    float Data_fMinTime;
     uint8_t cameraFields[0x1c];
-    TESCondition conditions;
+    TESCondition Conditions;
 };
 
 typedef BSSimpleList<BGSCameraShot*> CameraShotList;
@@ -1375,8 +1375,8 @@ public:
     BGSCameraPath* GetCameraPathToPlay(TESObjectREFR* subject, TESObjectREFR* target);
 
     uint8_t formFields[0x20];
-    TESCondition conditions;
-    CameraShotList shots;
+    TESCondition Conditions;
+    CameraShotList ShotList;
 };
 
 
@@ -1392,40 +1392,40 @@ protected:
 private:
     void ClearCameraPathFields()
     {
-        currentShot = nullptr;
-        shotTimeRemaining = 0.0f;
-        minimumTimeRemaining = 0.0f;
-        cameraPath = nullptr;
-        cameraList = nullptr;
+        pCamera = nullptr;
+        fCameraTimer = 0.0f;
+        fCameraMinTimer = 0.0f;
+        pCameraPath = nullptr;
+        pCameraList = nullptr;
     }
 
     uint8_t thirdPersonState[0x138];
-    float shotTimeRemaining;
-    float minimumTimeRemaining;
-    CameraShotList* cameraList;
-    BGSCameraShot* currentShot;
-    BGSCameraShot* previousShots[4];
+    float fCameraTimer;
+    float fCameraMinTimer;
+    CameraShotList* pCameraList;
+    BGSCameraShot* pCamera;
+    BGSCameraShot* pLastCameraA[4];
     uint8_t cameraTargetFields[0x10];
-    TESObjectREFR* conditionTarget;
+    TESObjectREFR* spDialogueTarget;
     uint8_t participantFields[0x10];
-    TESObjectREFR* conditionSubject;
+    TESObjectREFR* spDialoguePrimary;
     uint8_t dialogueFields[0x28];
-    BGSCameraPath* cameraPath;
-    CAMERA_SHOT_DATA previousAction;
-    CAMERA_SHOT_DATA action;
+    BGSCameraPath* pCameraPath;
+    CAMERA_SHOT_DATA eDialogueCameraAction;
+    CAMERA_SHOT_DATA eDialogueNewCameraAction;
 };
 
 // src: shared symbol map
 bool DialogueCameraState::UseNextCamera()
 {
-    const TESCondition* pathConditions = cameraPath ? &cameraPath->conditions : nullptr;
-    if (pathConditions && !pathConditions->IsTrue(conditionSubject, conditionTarget)) {
+    const TESCondition* pathConditions = pCameraPath ? &pCameraPath->Conditions : nullptr;
+    if (pathConditions && !pathConditions->IsTrue(spDialoguePrimary, spDialogueTarget)) {
         FindNewCameraList();
     }
 
-    CameraShotList* head = cameraList;
-    const CAMERA_SHOT_DATA shotAction = action;
-    BGSCameraShot* lastShot = previousShots[shotAction];
+    CameraShotList* head = pCameraList;
+    const CAMERA_SHOT_DATA shotAction = eDialogueNewCameraAction;
+    BGSCameraShot* lastShot = pLastCameraA[shotAction];
     CameraShotList* entry = head;
     BGSCameraShot* nextShot = nullptr;
     bool switched = false;
@@ -1438,7 +1438,7 @@ bool DialogueCameraState::UseNextCamera()
                 }
                 if (entry) {
                     nextShot = entry->m_item;
-                    if (nextShot && nextShot->action > shotAction) {
+                    if (nextShot && nextShot->Data_eCameraAction > shotAction) {
                         nextShot = nullptr;
                         entry = head;
                     }
@@ -1447,79 +1447,79 @@ bool DialogueCameraState::UseNextCamera()
             }
             entry = entry->m_pkNext;
         }
-        currentShot = nullptr;
+        pCamera = nullptr;
     }
 
 skipUnavailableShots:
     while (entry && nextShot &&
-           (nextShot->action != action || !nextShot->conditions.IsTrue(conditionSubject, conditionTarget))) {
+           (nextShot->Data_eCameraAction != eDialogueNewCameraAction || !nextShot->Conditions.IsTrue(spDialoguePrimary, spDialogueTarget))) {
         entry = entry->m_pkNext;
         if (entry) {
             nextShot = entry->m_item;
         } else {
-            entry = cameraList;
+            entry = pCameraList;
             nextShot = nullptr;
         }
     }
 
     if (!entry) {
-        entry = cameraList;
+        entry = pCameraList;
     }
     if (entry) {
         BGSCameraShot* selectedShot;
         do {
             selectedShot = entry->m_item;
-            if (selectedShot && selectedShot->action == action &&
-                selectedShot->conditions.IsTrue(conditionSubject, conditionTarget)) {
+            if (selectedShot && selectedShot->Data_eCameraAction == eDialogueNewCameraAction &&
+                selectedShot->Conditions.IsTrue(spDialoguePrimary, spDialogueTarget)) {
                 break;
             }
             entry = entry->m_pkNext;
             selectedShot = nullptr;
         } while (entry);
 
-        if (selectedShot || (nextShot && nextShot->action == action)) {
-            if (currentShot) {
-                currentShot->FreeCamera();
-                currentShot = nullptr;
+        if (selectedShot || (nextShot && nextShot->Data_eCameraAction == eDialogueNewCameraAction)) {
+            if (pCamera) {
+                pCamera->FreeCamera();
+                pCamera = nullptr;
             }
-            currentShot = selectedShot ? selectedShot : nextShot;
-            if (currentShot) {
-                if (currentShot->minimumDuration > minimumTimeRemaining) {
-                    minimumTimeRemaining = currentShot->minimumDuration;
+            pCamera = selectedShot ? selectedShot : nextShot;
+            if (pCamera) {
+                if (pCamera->Data_fMinTime > fCameraMinTimer) {
+                    fCameraMinTimer = pCamera->Data_fMinTime;
                 }
-                const uint8_t shotFlags = static_cast<uint8_t>(currentShot->flags >> BGSCameraShot::kForceFirstPerson);
+                const uint8_t shotFlags = static_cast<uint8_t>(pCamera->Data_iFlags >> BGSCameraShot::kForceFirstPerson);
                 if (shotFlags & 1) {
                     BSTSingletonSDMBase_pinstanceS_PlayerCamera->Force1stPerson();
                 }
             }
             switched = true;
         }
-    } else if (currentShot && !currentShot->IsInitialized()) {
-        currentShot->FreeCamera();
-        currentShot = nullptr;
+    } else if (pCamera && !pCamera->IsInitialized()) {
+        pCamera->FreeCamera();
+        pCamera = nullptr;
     }
 
-    if (!currentShot || currentShot->action != action) {
+    if (!pCamera || pCamera->Data_eCameraAction != eDialogueNewCameraAction) {
         BGSCameraPath* defaultPath = FailSafeCameraPath_DO_pForm;
-        BGSCameraPath* savedPath = cameraPath;
-        CameraShotList* savedList = cameraList;
-        if (currentShot) {
-            currentShot->FreeCamera();
+        BGSCameraPath* savedPath = pCameraPath;
+        CameraShotList* savedList = pCameraList;
+        if (pCamera) {
+            pCamera->FreeCamera();
         }
         if (btryFailSafe) {
             ClearCameraPathFields();
             if (!defaultPath) {
                 goto rememberShot;
             }
-            TESObjectREFR* target = conditionTarget;
-            TESObjectREFR* subject = conditionSubject;
+            TESObjectREFR* target = spDialogueTarget;
+            TESObjectREFR* subject = spDialoguePrimary;
             btryFailSafe = false;
-            cameraPath = defaultPath->GetCameraPathToPlay(subject, target);
-            cameraList = &cameraPath->shots;
+            pCameraPath = defaultPath->GetCameraPathToPlay(subject, target);
+            pCameraList = &pCameraPath->ShotList;
             if (UseNextCamera()) {
-                currentShot->FreeCamera();
-                cameraPath = savedPath;
-                cameraList = savedList;
+                pCamera->FreeCamera();
+                pCameraPath = savedPath;
+                pCameraList = savedList;
                 switched = true;
             }
             btryFailSafe = true;
@@ -1529,7 +1529,7 @@ skipUnavailableShots:
     }
 
 rememberShot:
-    previousShots[action] = currentShot;
+    pLastCameraA[eDialogueNewCameraAction] = pCamera;
     return switched;
 }
 }   // namespace ns_DialogueCameraState_UseNextCamera
@@ -1547,7 +1547,7 @@ class BGSCameraPath {
     uint64_t Conditions_pHead;
 
 public:
-    BSSimpleList<BGSCameraShot*> cameraShots;
+    BSSimpleList<BGSCameraShot*> ShotList;
 };
 
 // src: PC_PDB_2019 0x1404a21f0
@@ -1796,7 +1796,7 @@ bool DialogueCameraState::FindNewCameraList()
     }
 
     if (pCameraPath) {
-        pCameraList = &pCameraPath->cameraShots;
+        pCameraList = &pCameraPath->ShotList;
     } else {
         pCameraList = nullptr;
     }
@@ -1968,14 +1968,14 @@ void DialogueCameraState::DialogueCameraState_ClearData() {
 }   // namespace ns_DialogueCameraState_ClearData
 
 // @f4 0x14083c1c0  game/ai/camera/DialogueCameraState.cpp:1027
-struct Node { char pad[0x24]; uint32_t flags; };
-struct Inner { char pad[0x58]; void* handle; };
+struct Node { char pad[0x24]; uint32_t uiFlags; };
+struct Inner { char pad[0x58]; void* pFormImageSpaceModifying; };
 
 struct Owner {
     char pad0[0x148];
-    Inner* inner;
+    Inner* pCamera;
     char pad1[0x170 - 0x150];
-    Node* node;
+    Node* pImagespaceMod;
 
     void DialogueCameraState_StartCameraImagespaceMod(void* arg);
 };
@@ -1992,12 +1992,12 @@ static Node* CreateNode(void* handle, void* arg)
 }
 void Owner::DialogueCameraState_StartCameraImagespaceMod(void* arg)
 {
-    if (node) {
-        ImageSpaceModifierInstanceForm_StartTransition(node, inner->handle, fVATSImageSpaceTransitionTime_uValue_str, 1.0f, arg);
+    if (pImagespaceMod) {
+        ImageSpaceModifierInstanceForm_StartTransition(pImagespaceMod, pCamera->pFormImageSpaceModifying, fVATSImageSpaceTransitionTime_uValue_str, 1.0f, arg);
     } else {
-        node = CreateNode(inner->handle, arg);
-        if (node)
-            node->flags |= 1;
+        pImagespaceMod = CreateNode(pCamera->pFormImageSpaceModifying, arg);
+        if (pImagespaceMod)
+            pImagespaceMod->uiFlags |= 1;
     }
 }
 
@@ -2005,10 +2005,10 @@ void Owner::DialogueCameraState_StartCameraImagespaceMod(void* arg)
 namespace ns_DialogueCameraState_UpdatePlayerInput {
 
 // src: reasoned name
-struct Actor {
+struct DialogueCameraState {
     unsigned char pad00[0xc0];
-    float pitch;      // 0xc0
-    float yaw;        // 0xc4
+    float FreeRotation_x;      // 0xc0
+    float FreeRotation_y;        // 0xc4
     unsigned char padC8[0x20c - 0xc8];
     float x;          // 0x20c
     float y;          // 0x210
@@ -2030,7 +2030,7 @@ inline float Abs(float value)
 }
 
 // src: reasoned name
-void DialogueCameraState_UpdatePlayerInput(Actor* self)
+void DialogueCameraState_UpdatePlayerInput(DialogueCameraState* self)
 {
     NiPoint3* pTarget = Actor_GetLocationOnActor(pPlayer_2);
     float dx = self->x - pTarget->x;
@@ -2042,7 +2042,7 @@ void DialogueCameraState_UpdatePlayerInput(Actor* self)
         PlayerCharacter_StopDialogueCamera(pPlayer_2, false, false);
 
     float fthreshhold = DEG_TO_RAD_DialogueCameraState * fDialogueCameraPlayerRotDeltaExit_uValue_str;
-    if (Abs(self->yaw) > fthreshhold || Abs(self->pitch) > fthreshhold)
+    if (Abs(self->FreeRotation_y) > fthreshhold || Abs(self->FreeRotation_x) > fthreshhold)
         PlayerCharacter_StopDialogueCamera(pPlayer_2, bPlayerInputThisFrame == 0, false);
 }
 }   // namespace ns_DialogueCameraState_UpdatePlayerInput
@@ -2208,7 +2208,7 @@ namespace ns_DialogueCameraState_lambda_6ba8fdd5_helper_func_cdecl {
 struct StatefulObject
 {
     unsigned char pad00[0xc];
-    volatile unsigned int stateFlags;
+    volatile unsigned int Ctrl;
 };
 
 struct ObjectQueue
@@ -2226,10 +2226,10 @@ extern ObjectManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 inline void QueueIfPending(StatefulObject* a_object, ObjectManager* a_manager)
 {
-    unsigned int state = a_object->stateFlags & 0x70000000;
+    unsigned int state = a_object->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         a_manager->queue.BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(a_object);
-        state = a_object->stateFlags;
+        state = a_object->Ctrl;
     }
 }
 
@@ -2305,7 +2305,7 @@ extern "C" void* BSInputEventUser_vftable;
 
 struct NiAVObject {
     void** vtable;
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct ThirdPersonState {
@@ -2321,7 +2321,7 @@ extern "C" void ThirdPersonState_dtor(ThirdPersonState* self)
     self->vtable = &ThirdPersonState_vftable;
     NiAVObject* ref = self->spAnimatedBone_m_pObject;
     if (ref != nullptr) {
-        if (_InterlockedDecrement(&ref->refCount) == 0) {
+        if (_InterlockedDecrement(&ref->m_uiRefCount) == 0) {
             reinterpret_cast<void(*)(NiAVObject*)>(ref->vtable[1])(ref);
         }
     }
@@ -2337,7 +2337,7 @@ class NiRefObject
 public:
     virtual void v0();
     virtual void DeleteThis();
-    volatile long refCount;     // 0x08
+    volatile long m_uiRefCount;     // 0x08
 };
 
 struct Target
@@ -2350,22 +2350,22 @@ struct Ref
 {
     Ref* BSPointerHandleSmartPointer_operator_assign_TESObjectREFR_NiPointer(Ref* source);
 
-    Target* ptr;
+    Target* m_pObject;
 };
 
 Ref* Ref::BSPointerHandleSmartPointer_operator_assign_TESObjectREFR_NiPointer(Ref* aPtr)
 {
-    Target* newObj = aPtr->ptr;
-    Target* old = ptr;
+    Target* newObj = aPtr->m_pObject;
+    Target* old = m_pObject;
     if (old != newObj)
     {
         if (newObj)
-            _InterlockedIncrement(&newObj->counted.refCount);
-        ptr = newObj;
+            _InterlockedIncrement(&newObj->counted.m_uiRefCount);
+        m_pObject = newObj;
         if (old)
         {
             NiRefObject* c = &old->counted;
-            if (((_InterlockedExchangeAdd(&c->refCount, -1) - 1) & 0x3ff) == 0)
+            if (((_InterlockedExchangeAdd(&c->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
                 c->DeleteThis();
         }
     }

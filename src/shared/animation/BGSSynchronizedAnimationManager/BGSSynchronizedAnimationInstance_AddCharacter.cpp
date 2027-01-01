@@ -44,7 +44,7 @@ struct SubgraphIdentifier
     // Q14: the constructor's out-of-line body is called through its address name
     SubgraphIdentifier() { SubgraphIdentifier_ctor_BSSubGraphDataTypes(this); }
 
-    uint64_t uiIdentifier;
+    uint64_t ulIdentifier;
 };
 
 // Stand-in: the transform with the copy the game's code inlines (scale reset, then the rows moved whole).
@@ -71,11 +71,11 @@ namespace BGSSynchronizedAnimationManager
 {
     struct SceneEventData
     {
-        SceneEventData() : Transform(NiTransform_IDENTITY), uiCRC(0) {}
+        SceneEventData() : Transform(NiTransform_IDENTITY), uiLinkCRC(0) {}
 
         NiTransform Transform;  // 00
-        unsigned int uiCRC;     // 40
-        BSFixedString Name;     // 48
+        unsigned int uiLinkCRC;     // 40
+        BSFixedString BehaviorGraphName;     // 48
     };
 }
 
@@ -140,19 +140,19 @@ public:
         const Page* pPage;
     };
 
-    BSTObjectArena() : pHead(0), ppNext(&pHead), pTail(0), pFree(0), pEnd(0), pBegin(0), uiSize(0) {}
+    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
     ~BSTObjectArena();
 
-    bool empty() const { return uiSize == 0; }
+    bool empty() const { return Size == 0; }
 
     const_iterator end() const
     {
-        const T* pPos = pEnd;
-        if (pTail && reinterpret_cast<const char*>(pEnd) >= pTail->cBuffer + sizeof(pTail->cBuffer) && pTail->pNext)
-            pPos = reinterpret_cast<const T*>(pTail->pNext);
+        const T* pPos = pCurrAddPos;
+        if (pCurr && reinterpret_cast<const char*>(pCurrAddPos) >= pCurr->cBuffer + sizeof(pCurr->cBuffer) && pCurr->pNext)
+            pPos = reinterpret_cast<const T*>(pCurr->pNext);
         return const_iterator(pPos, 0);
     }
-    const_iterator begin() const { return pBegin == pEnd ? end() : const_iterator(pHead ? pBegin : 0, pHead); }
+    const_iterator begin() const { return pCurrHeadPos == pCurrAddPos ? end() : const_iterator(pHead ? pCurrHeadPos : 0, pHead); }
 
     void push_back(const T& arItem) { new (AllocateItem()) T(arItem); }
 
@@ -160,9 +160,9 @@ private:
     // Q14: the page set-up split into small inline helpers
     Page* GetFreePage()
     {
-        Page* pPage = pFree;
+        Page* pPage = pAvail;
         if (pPage)
-            pFree = pPage->pNext;
+            pAvail = pPage->pNext;
         else
             pPage = static_cast<Page*>(this->AllocatePage(sizeof(Page)));
         return pPage;
@@ -173,34 +173,34 @@ private:
         if (pPage)
         {
             pPage->pNext = 0;
-            *ppNext = pPage;
-            ppNext = &pPage->pNext;
+            *ppTail = pPage;
+            ppTail = &pPage->pNext;
         }
         else
         {
             pPage = 0;
         }
-        pTail = pPage;
-        if (!pBegin)
-            pBegin = reinterpret_cast<T*>(pPage);
-        pEnd = reinterpret_cast<T*>(pPage);
+        pCurr = pPage;
+        if (!pCurrHeadPos)
+            pCurrHeadPos = reinterpret_cast<T*>(pPage);
+        pCurrAddPos = reinterpret_cast<T*>(pPage);
     }
     T* AllocateItem()
     {
-        if (!pTail || reinterpret_cast<char*>(pEnd) == pTail->cBuffer + sizeof(pTail->cBuffer))
+        if (!pCurr || reinterpret_cast<char*>(pCurrAddPos) == pCurr->cBuffer + sizeof(pCurr->cBuffer))
             AddPage();
-        ++uiSize;
-        return pEnd++;
+        ++Size;
+        return pCurrAddPos++;
     }
 
 private:
     Page* pHead;    // 08
-    Page** ppNext;  // 10
-    Page* pTail;    // 18
-    Page* pFree;    // 20
-    T* pEnd;        // 28
-    T* pBegin;      // 30
-    unsigned int uiSize;  // 38
+    Page** ppTail;  // 10
+    Page* pCurr;    // 18
+    Page* pAvail;    // 20
+    T* pCurrAddPos;        // 28
+    T* pCurrHeadPos;      // 30
+    unsigned int Size;  // 38
 };
 
 template <int SIZE>

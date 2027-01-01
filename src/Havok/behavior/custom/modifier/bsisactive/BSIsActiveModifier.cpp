@@ -19,7 +19,7 @@ struct BSIsActiveModifier
     uint8_t pad51[0x7];
     void* m58; // +0x58
     uint8_t m_bIsActive4_m_bool;
-    uint8_t m60_hi; // +0x60
+    uint8_t m_bInvertActive4; // +0x60
     BSIsActiveModifier();
 };
 
@@ -32,7 +32,7 @@ BSIsActiveModifier::BSIsActiveModifier()
     this->m_enable_m_bool = 1;
     (&this->m0)[0] = BSIsActiveModifier_vftable;
     (&this->m58)[0] = 0;
-    this->m_bIsActive4_m_bool = 0x0; this->m60_hi = 0x0;
+    this->m_bIsActive4_m_bool = 0x0; this->m_bInvertActive4 = 0x0;
     (&this->m_userData)[0] |= 2;
 }
 }   // namespace ns_BSIsActiveModifier_ctor
@@ -204,18 +204,18 @@ struct BSIsActiveModifier
 struct Arg1
 {
 	char pad00[0x50];
-	unsigned char u50;
+	unsigned char m_enable;
 	char pad51[0x7];
-	unsigned char u58;
-	unsigned char u59;
-	unsigned char u5a;
-	unsigned char u5b;
-	unsigned char u5c;
-	unsigned char u5d;
-	unsigned char u5e;
-	unsigned char u5f;
-	unsigned char u60;
-	unsigned char u61;
+	unsigned char m_bIsActive0;
+	unsigned char m_bInvertActive0;
+	unsigned char m_bIsActive1;
+	unsigned char m_bInvertActive1;
+	unsigned char m_bIsActive2;
+	unsigned char m_bInvertActive2;
+	unsigned char m_bIsActive3;
+	unsigned char m_bInvertActive3;
+	unsigned char m_bIsActive4;
+	unsigned char m_bInvertActive4;
 };
 
 extern void* hkbModifier_vftable[];
@@ -226,18 +226,18 @@ BSIsActiveModifier* BSIsActiveModifier_ctor(BSIsActiveModifier* apThis, Arg1* ar
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->m_enable = (unsigned char)arToCopy->u50;
+	apThis->m_enable = (unsigned char)arToCopy->m_enable;
 	apThis->pVtable = BSIsActiveModifier_vftable;
-	apThis->m_bIsActive0 = (unsigned char)arToCopy->u58;
-	apThis->m_bInvertActive0 = (unsigned char)arToCopy->u59;
-	apThis->m_bIsActive1 = (unsigned char)arToCopy->u5a;
-	apThis->m_bInvertActive1 = (unsigned char)arToCopy->u5b;
-	apThis->m_bIsActive2 = (unsigned char)arToCopy->u5c;
-	apThis->m_bInvertActive2 = (unsigned char)arToCopy->u5d;
-	apThis->m_bIsActive3 = (unsigned char)arToCopy->u5e;
-	apThis->m_bInvertActive3 = (unsigned char)arToCopy->u5f;
-	apThis->m_bIsActive4 = (unsigned char)arToCopy->u60;
-	unsigned char u612 = arToCopy->u61;
+	apThis->m_bIsActive0 = (unsigned char)arToCopy->m_bIsActive0;
+	apThis->m_bInvertActive0 = (unsigned char)arToCopy->m_bInvertActive0;
+	apThis->m_bIsActive1 = (unsigned char)arToCopy->m_bIsActive1;
+	apThis->m_bInvertActive1 = (unsigned char)arToCopy->m_bInvertActive1;
+	apThis->m_bIsActive2 = (unsigned char)arToCopy->m_bIsActive2;
+	apThis->m_bInvertActive2 = (unsigned char)arToCopy->m_bInvertActive2;
+	apThis->m_bIsActive3 = (unsigned char)arToCopy->m_bIsActive3;
+	apThis->m_bInvertActive3 = (unsigned char)arToCopy->m_bInvertActive3;
+	apThis->m_bIsActive4 = (unsigned char)arToCopy->m_bIsActive4;
+	unsigned char u612 = arToCopy->m_bInvertActive4;
 	apThis->m_userData = apThis->m_userData | 2;
 	apThis->m_bInvertActive4 = (unsigned char)u612;
 	return apThis;

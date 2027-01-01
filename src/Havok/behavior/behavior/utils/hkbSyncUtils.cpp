@@ -59,7 +59,7 @@ extern DWORD hkMemoryRouter_s_memoryRouter;  // TLS slot of the memory router  s
 struct hkLocalPointerMap {
     char pad[0x10];
     void* m_storage;
-    int m_sizeInBytes;
+    int m_numData;
 
     void* init(void* buf, int bytes);   // src: reasoned
     hkLocalPointerMap* hkLocalPointerMap_int_int_hkContainerHeapAllocator_ctor(int numKeys);
@@ -70,10 +70,10 @@ void hkMapBase_init_uint64(void* self, void* buf, int bytes);
 hkLocalPointerMap* hkLocalPointerMap::hkLocalPointerMap_int_int_hkContainerHeapAllocator_ctor(int numKeys)
 {
     int bytes = hkMapBase_getSizeInBytesFor(numKeys);
-    m_sizeInBytes = bytes;
+    m_numData = bytes;
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     m_storage = stack->fastBlockAlloc(bytes);
-    hkMapBase_init_uint64(this, m_storage, m_sizeInBytes);
+    hkMapBase_init_uint64(this, m_storage, m_numData);
     return this;
 }
 }   // namespace ns_hkLocalPointerMap_int_int_hkContainerHeapAllocator_ctor
@@ -256,23 +256,23 @@ namespace ns_hkArrayBase_hkbGenerator_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkbGenerator_ptr
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkbGenerator_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkbGenerator_reserve(hkArrayBase_hkbGenerator_ptr* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -282,7 +282,7 @@ LocalHashSlot* hkArrayBase_hkbGenerator_reserve(LocalHashTable* table, LocalHash
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -293,23 +293,23 @@ namespace ns_hkArrayBase_hkbGeneratorSyncInfo_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkbGeneratorSyncInfo_ptr
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkbGeneratorSyncInfo_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkbGeneratorSyncInfo_reserve(hkArrayBase_hkbGeneratorSyncInfo_ptr* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -319,7 +319,7 @@ LocalHashSlot* hkArrayBase_hkbGeneratorSyncInfo_reserve(LocalHashTable* table, L
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }

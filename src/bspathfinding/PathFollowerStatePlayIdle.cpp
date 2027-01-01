@@ -79,7 +79,7 @@ void MovementCorrection_Read(unsigned char* correction, BSPathingStreamRead* str
 void IdleResultMovementData_Read(unsigned char* idleData, BSPathingStreamRead* stream);   // IdleResultMovementData::Read // src: PDB 1.10.155
 
 struct PathIdleData { // src: PDB 1.10.155
-    unsigned int m_uiRefCount;       // 0x0, BSIntrusiveRefCounted
+    unsigned int uiRefCount;       // 0x0, BSIntrusiveRefCounted
     unsigned char Correction[0x9c];  // 0x4
     unsigned char IdleData[0xe0];    // 0xa0
     float StrafingZAngle;            // 0x180
@@ -164,7 +164,7 @@ void PathFollowerStatePlayIdle_Init(void* object, void* arData, void* aspIdleDat
 // @f4 0x142567df0  bspathfinding/PathFollowerStatePlayIdle.cpp:160
 namespace ns_PathFollowerStatePlayIdle_OnPlayIdleResult {
 struct Counted_142568a00 {
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(Counted_142568a00* object);  // drops one reference
@@ -284,7 +284,7 @@ struct PathIdleData
 {
     long uiRefCount;
     uint8_t unk04[0x174];
-    uint8_t unk178;
+    uint32_t IdleData_IdleFormID;
 };
 
 struct PathFollowerStatePlayIdle
@@ -328,7 +328,7 @@ void PathFollowerStatePlayIdle_LoadGame(PathFollowerStatePlayIdle* target, BSPat
             target->spIdleData = fresh;
             BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(old);
         }
-        source->unk60(&target->spIdleData->unk178);
+        source->unk60(&target->spIdleData->IdleData_IdleFormID);
     }
     uint32_t value;
     source->unk20(&value);
@@ -360,28 +360,28 @@ namespace ns_BSTSmartPointer_operator_assign_PathFollowerStatePlayIdle {
 // Counted-pointer assignment: when the object changes, adds a reference to the new one (count at +0x00), stores it
 // and releases the old one.
 
-struct CountedData
+struct PathIdleData
 {
-	long refCount;  // 00
+	long uiRefCount;  // 00
 };
 
-void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(CountedData* a_object);
+void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(PathIdleData* a_object);
 
-struct CountedDataPtr
+struct BSTSmartPointer_PathIdleData
 {
-	CountedDataPtr* BSTSmartPointer_operator_assign_PathFollowerStatePlayIdle(const CountedDataPtr& a_rhs);
+	BSTSmartPointer_PathIdleData* BSTSmartPointer_operator_assign_PathFollowerStatePlayIdle(const BSTSmartPointer_PathIdleData& a_rhs);
 
-	CountedData* ptr;  // 00
+	PathIdleData* pPtr;  // 00
 };
 
-CountedDataPtr* CountedDataPtr::BSTSmartPointer_operator_assign_PathFollowerStatePlayIdle(const CountedDataPtr& aRhs)
+BSTSmartPointer_PathIdleData* BSTSmartPointer_PathIdleData::BSTSmartPointer_operator_assign_PathFollowerStatePlayIdle(const BSTSmartPointer_PathIdleData& aRhs)
 {
-	CountedData* object = aRhs.ptr;
-	CountedData* old = ptr;
+	PathIdleData* object = aRhs.pPtr;
+	PathIdleData* old = pPtr;
 	if (object != old) {
 		if (object)
-			_InterlockedIncrement(&object->refCount);
-		ptr = object;
+			_InterlockedIncrement(&object->uiRefCount);
+		pPtr = object;
 		BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(old);
 	}
 	return this;

@@ -76,12 +76,12 @@ struct ContainerMessage {
     virtual ContainerMessageData* QData();
 
     char unknown[8];
-    uint32_t type;
+    uint32_t eType;
 };
 
 struct ContainerMenuBase {
     char unknown[0x40];
-    ContainerMovie* movie;
+    ContainerMovie* pUIMovie;
 
     int IMenu_ProcessMessage(ContainerMessage* message);
 };
@@ -92,12 +92,12 @@ int IMenu_ProcessScaleformEvent(ContainerMenuBase* menu, ContainerMovie* movie,
 
 int ContainerMenuBase::IMenu_ProcessMessage(ContainerMessage* message)
 {
-    switch (message->type) {
+    switch (message->eType) {
     case 1:
     case 3:
         return UIMR_HANDLED;
     case 5: {
-        ContainerMovie* view = movie;
+        ContainerMovie* view = pUIMovie;
         ContainerMessageData* data = message->QData();
         return IMenu_ProcessScaleformEvent(this, view, data);
     }
@@ -149,22 +149,22 @@ public:
     void AdvanceMovie(float timeDelta, uint32_t currentTime);
 
     char unk00[0x40];
-    Movie* uiMovie;
+    Movie* pUIMovie;
     char unk48[0x14];
-    volatile long advanceWithoutRenderCount;
-    bool passesTopMenuTest;
-    bool menuCanBeVisible;
-    bool hasQuadsForCustomRenderer;
-    bool hasDoneFirstAdvanceMovie;
+    volatile long AdvanceWithoutRenderCount;
+    bool bPassesTopMenuTest;
+    bool bMenuCanBeVisible;
+    bool bHasQuadsForCumstomRenderer;
+    bool bHasDoneFirstAdvanceMovie;
 };
 
 // Advances the menu's movie by the frame time and counts the advance until the next render.  src: modding community (F4SE 0.6.23)
 void GameMenuBase::AdvanceMovie(float afTimeDelta, uint32_t currentTime)
 {
-    if (uiMovie) {
-        _InterlockedIncrement(&advanceWithoutRenderCount);
-        uiMovie->Advance(afTimeDelta, 2, true);
-        hasDoneFirstAdvanceMovie = true;
+    if (pUIMovie) {
+        _InterlockedIncrement(&AdvanceWithoutRenderCount);
+        pUIMovie->Advance(afTimeDelta, 2, true);
+        bHasDoneFirstAdvanceMovie = true;
     }
 }
 }   // namespace ns_IMenu_AdvanceMovie
@@ -220,7 +220,7 @@ void IMenu::DoAdvanceMovie(uint32_t afTimeDelta)
 // @f4 0x14210f0d0  bsmenu/IMenu.cpp:413
 namespace ns_IMenu_OnSetSafeRect {
 
-struct SafeRect
+struct Scaleform_Render_Rect_float
 {
     float x1;
     float y1;
@@ -260,7 +260,7 @@ struct Value
 struct GFxMovieVTable
 {
     char pad[0x98];
-    void (*GetSafeRect)(void* movie, SafeRect* rect);
+    void (*GetSafeRect)(void* movie, Scaleform_Render_Rect_float* rect);
 };
 
 struct GFxMovie
@@ -272,7 +272,7 @@ struct IMenu
 {
     char pad0[0x20];
     Value MenuObj;       // +0x20
-    void* pUIMovieObject;   // +0x40
+    void* pUIMovie;   // +0x40
     void OnSetSafeRect();
 };
 
@@ -283,9 +283,9 @@ extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* pObjectI
 // IMenu::OnSetSafeRect (src: PDB 1.10.155)
 void IMenu::OnSetSafeRect()
 {
-    SafeRect safeRect;
+    Scaleform_Render_Rect_float safeRect;
 
-    GFxMovie* movie = (GFxMovie*)pUIMovieObject;
+    GFxMovie* movie = (GFxMovie*)pUIMovie;
     if (movie == nullptr)
         return;
 
@@ -410,7 +410,7 @@ class UI {
 public:
     bool GetMenuOpen(const BSFixedString& aMenuName);
     char pad00[0x24a];
-    bool bFlag24a;
+    bool bFreezeFrameScreenshotReady;
 };
 
 namespace InterfaceStrings {
@@ -459,7 +459,7 @@ bool IMenu::PassesRenderConditionText(MENU_RENDER_CONTEXT aeReason, const BSFixe
             bpassesTest = true;
             if (UI_UseFreezeFrameDuringGamePause(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)) {
                 UI* pUI = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-                if (pUI->GetMenuOpen(InterfaceStrings::QPauseMenu()) && (uiMenuFlags & 0x2000000) > 0 && !BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->bFlag24a)
+                if (pUI->GetMenuOpen(InterfaceStrings::QPauseMenu()) && (uiMenuFlags & 0x2000000) > 0 && !BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->bFreezeFrameScreenshotReady)
                     bpassesTest = false;
             }
         } else {
@@ -510,13 +510,13 @@ extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 }
 
 struct Handle {
-    void* p;
+    void* pData;
     Handle(const Handle& o)
     {
-        if (o.p) {
-            Scaleform_RefCountImpl_AddRef(o.p);
+        if (o.pData) {
+            Scaleform_RefCountImpl_AddRef(o.pData);
         }
-        p = o.p;
+        pData = o.pData;
     }
 };
 
@@ -603,13 +603,13 @@ struct IMenu_IsShutdownRenderingComplete_Owner
     bool IMenu_IsShutdownRenderingComplete();
 
     uint8_t               unk00[0x40];
-    IMenu_IsShutdownRenderingComplete_Check* check; // 0x40
+    IMenu_IsShutdownRenderingComplete_Check* pUIMovie; // 0x40
 };
 
 bool IMenu_IsShutdownRenderingComplete_Owner::IMenu_IsShutdownRenderingComplete()
 {
-    if (check)
-        return check->IsShutdownRenderingComplete();
+    if (pUIMovie)
+        return pUIMovie->IsShutdownRenderingComplete();
     return true;
 }
 
@@ -638,9 +638,9 @@ namespace ns_IMenu_OnMenuStackChanged {
 // A pooled string (one pointer); equal strings share one entry.  src: Fallout 3 twin (BSFixedString)
 class BSFixedString {
 public:
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
-    void* data;
+    void* pData;
 };
 
 const BSFixedString& InterfaceStrings_QPauseMenu();
@@ -664,17 +664,17 @@ public:
     void OnMenuStackChanged(const BSFixedString& menuName, bool onStack);
 
     char unk08[0x50];
-    uint32_t menuFlags;
+    uint32_t uiMenuFlags;
     uint32_t AdvanceWithoutRenderCount_Value;
-    bool passesTopMenuTest;
+    bool bPassesTopMenuTest;
 };
 
 // Re-evaluates whether the menu passes the top-menu test after the menu stack changed, and reacts if that changed.  src: modding community (F4SE 0.6.23)
 void GameMenuBase::OnMenuStackChanged(const BSFixedString& arTopMenuName, bool abPassesTopMenuTest)
 {
-    bool bCalculatedPassesTopMenuTest = abPassesTopMenuTest || (arTopMenuName == InterfaceStrings_QPauseMenu() && (menuFlags & 0x200000) > 0);
-    if (passesTopMenuTest != bCalculatedPassesTopMenuTest) {
-        passesTopMenuTest = bCalculatedPassesTopMenuTest;
+    bool bCalculatedPassesTopMenuTest = abPassesTopMenuTest || (arTopMenuName == InterfaceStrings_QPauseMenu() && (uiMenuFlags & 0x200000) > 0);
+    if (bPassesTopMenuTest != bCalculatedPassesTopMenuTest) {
+        bPassesTopMenuTest = bCalculatedPassesTopMenuTest;
         OnMenuDisplayStateChanged();
     }
 }
@@ -784,13 +784,13 @@ struct IMenu_IsMenuDisplayEnabled_Object
     bool IMenu_IsMenuDisplayEnabled() const;
 
     uint8_t unk00[0x60];
-    bool    first;  // 0x60
-    bool    second; // 0x61
+    bool    bPassesTopMenuTest;  // 0x60
+    bool    bMenuCanBeVisible; // 0x61
 };
 
 bool IMenu_IsMenuDisplayEnabled_Object::IMenu_IsMenuDisplayEnabled() const
 {
-    if (first && second)
+    if (bPassesTopMenuTest && bMenuCanBeVisible)
         return true;
     return false;
 }
@@ -802,16 +802,16 @@ public:
     bool CanAdvanceMovie(bool abPauseMenuShowing);
 
     char unk00[0x58];
-    uint32_t flags;
+    uint32_t uiMenuFlags;
     uint32_t AdvanceWithoutRenderCount_Value;
     uint32_t unk60;
-    uint8_t depth;
+    uint8_t ucDepthPriority;
 };
 
 // Whether the menu's movie runs: always when not paused, else for deep menus or menus flagged to run while paused.  src: modding community (F4SE 0.6.23)
 bool GameMenuBase::CanAdvanceMovie(bool abPauseMenuShowing)
 {
-    return !abPauseMenuShowing || depth >= 11 || (flags & 0x100000) > 0;
+    return !abPauseMenuShowing || ucDepthPriority >= 11 || (uiMenuFlags & 0x100000) > 0;
 }
 
 // @f4 0x14210f6c0  bsmenu/IMenu.cpp:106
@@ -833,14 +833,14 @@ public:
     void IMenu_SetMenuCanBeVisible(bool abMenuCanBeVisible);
 
     uint8_t unk08[0x59];
-    bool    flag; // 0x61
+    bool    bMenuCanBeVisible; // 0x61
 };
 
 void IMenu_SetMenuCanBeVisible_Object::IMenu_SetMenuCanBeVisible(bool abMenuCanBeVisible)
 {
-    if (flag != abMenuCanBeVisible)
+    if (bMenuCanBeVisible != abMenuCanBeVisible)
     {
-        flag = abMenuCanBeVisible;
+        bMenuCanBeVisible = abMenuCanBeVisible;
         OnFlagChanged(abMenuCanBeVisible);
     }
 }
@@ -1011,18 +1011,18 @@ struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 
 // A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Render_ContextImpl_DisplayHandle {
+    Object* pData;
 
-    ObjectPtr* Scaleform_Render_ContextImpl_DisplayHandle_ctor_IMenu(const ObjectPtr& other);
+    Scaleform_Render_ContextImpl_DisplayHandle* Scaleform_Render_ContextImpl_DisplayHandle_ctor_IMenu(const Scaleform_Render_ContextImpl_DisplayHandle& other);
 };
 
 // Copies the other pointer, taking a reference.
-ObjectPtr* ObjectPtr::Scaleform_Render_ContextImpl_DisplayHandle_ctor_IMenu(const ObjectPtr& other)
+Scaleform_Render_ContextImpl_DisplayHandle* Scaleform_Render_ContextImpl_DisplayHandle::Scaleform_Render_ContextImpl_DisplayHandle_ctor_IMenu(const Scaleform_Render_ContextImpl_DisplayHandle& other)
 {
-    if (other.object)
-        Scaleform_RefCountImpl_AddRef(other.object);
-    object = other.object;
+    if (other.pData)
+        Scaleform_RefCountImpl_AddRef(other.pData);
+    pData = other.pData;
     return this;
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_DisplayHandle_ctor_IMenu
@@ -1033,18 +1033,18 @@ struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 
 // A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Ptr_Scaleform_Render_ContextImpl_RTHandle_HandleData {
+    Object* pObject;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_ContextImpl_RTHandle_HandleData_ctor(const ObjectPtr& other);
+    Scaleform_Ptr_Scaleform_Render_ContextImpl_RTHandle_HandleData* Scaleform_Ptr_Scaleform_Render_ContextImpl_RTHandle_HandleData_ctor(const Scaleform_Ptr_Scaleform_Render_ContextImpl_RTHandle_HandleData& other);
 };
 
 // Copies the other pointer, taking a reference.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_ContextImpl_RTHandle_HandleData_ctor(const ObjectPtr& src)
+Scaleform_Ptr_Scaleform_Render_ContextImpl_RTHandle_HandleData* Scaleform_Ptr_Scaleform_Render_ContextImpl_RTHandle_HandleData::Scaleform_Ptr_Scaleform_Render_ContextImpl_RTHandle_HandleData_ctor(const Scaleform_Ptr_Scaleform_Render_ContextImpl_RTHandle_HandleData& src)
 {
-    if (src.object)
-        Scaleform_RefCountImpl_AddRef(src.object);
-    object = src.object;
+    if (src.pObject)
+        Scaleform_RefCountImpl_AddRef(src.pObject);
+    pObject = src.pObject;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_ContextImpl_RTHandle_HandleData_ctor

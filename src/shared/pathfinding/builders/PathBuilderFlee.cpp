@@ -55,11 +55,11 @@ struct Element38
 {
 	uint64_t unk00;  // 00
 	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	uint64_t unk20;  // 20
+	uint64_t Location_pNavMesh;  // 10
+	uint64_t Location_pNavMeshes;  // 18
+	uint64_t Location_spCell;  // 20
 	uint64_t unk28;  // 28
-	uint64_t unk30;  // 30
+	uint64_t spActionAtNode;  // 30
 };
 
 void BSVirtualPathingNode_ctor_NiPoint3_BSNavmeshInfo(Element38* a_element, void* a_first, void* a_second);  // element constructor

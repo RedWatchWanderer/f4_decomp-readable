@@ -734,7 +734,7 @@ namespace Scaleform
         class FilterPrimitive : public CacheablePrimitive
         {
         public:
-            Ptr<FilterSet> Filters;  // 50
+            Ptr<FilterSet> pFilters;  // 50
         };
 
         // Bundle's own destructor (a vftable store, then its members and base) is written out in the
@@ -787,17 +787,17 @@ extern Counted* Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle;      // empt
 
 struct Handle
 {
-    Counted** slot;
+    Counted** pHandle;
 
-    Handle(const Handle& other) throw() : slot(other.slot)
+    Handle(const Handle& other) throw() : pHandle(other.pHandle)
     {
-        if (slot != &Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle)
-            ++(*slot)->refs;
+        if (pHandle != &Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle)
+            ++(*pHandle)->refs;
     }
     ~Handle() throw()
     {
-        if (slot != &Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle)
-            ((MatrixPoolImpl::DataHeader*)*slot)->Release();
+        if (pHandle != &Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle)
+            ((MatrixPoolImpl::DataHeader*)*pHandle)->Release();
     }
 };
 
@@ -806,7 +806,7 @@ class Node
 public:
     virtual void v0();
     virtual int GetType();                  // slot 1
-    Node* next;                   // 0x08
+    Node* pNext;                   // 0x08
     char pad10[0x98 - 0x10];
     Handle handle;                // 0x98
 };
@@ -815,7 +815,7 @@ class TreeCacheNode
 {
 public:
     char pad00[0x38];
-    Node* first;                  // 0x38
+    Node* Effects;                  // 0x38
 };
 
 class BundleEntry
@@ -846,12 +846,12 @@ public:
 void BlendModeBundle::InsertEntry(unsigned __int64 index, BundleEntry* entry)
 {
     Bundle::InsertEntry(index, entry);
-    Node* node = entry->pSourceNode->first;
+    Node* node = entry->pSourceNode->Effects;
     while (node)
     {
         if (node->GetType() == 1)
             break;
-        node = node->next;
+        node = node->pNext;
     }
     Handle handle(node->handle);
     Scaleform_Render_CacheablePrimitive_Insert(Prim, index, &handle);

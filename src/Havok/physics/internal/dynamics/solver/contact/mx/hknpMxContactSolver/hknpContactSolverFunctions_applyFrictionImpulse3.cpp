@@ -11,7 +11,7 @@ struct hknpContactFrictionJacobian
     hkFloat32 m_frictionRadius[1];                      // 0x0c
     hkFloat32 m_frictionRhs[3];                         // 0x10
     hkFloat32 m_maxFrictionImpulse[1];                  // 0x1c
-    hkHalf m_deltaFrictionRhs[3];                       // 0x20
+    hkHalf m_deltaFictionRhs[3];                       // 0x20
     hkHalf m_padding;                                   // 0x26
     __declspec(align(16)) hkHalf m_friction01Lin0[8];   // 0x30
     hkHalf m_friction0Ang01[8];                         // 0x40

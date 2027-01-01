@@ -51,7 +51,7 @@ struct Asset
 
 struct AssetRegistry
 {
-    void* registryState;
+    void* pRootLocation;
 };
 
 struct AssetManager
@@ -261,7 +261,7 @@ namespace ns_ReferenceEffect_ClearTarget {
 class BSUntypedPointerHandle
 {
 public:
-    uint32_t _handle;
+    uint32_t iBits;
 };
 
 template <class T>
@@ -289,12 +289,12 @@ public:
     void ClearTarget();
 
     unsigned char unknown010[0x28];
-    ObjectRefHandle unknown038;   // 038
+    ObjectRefHandle hTarget;   // 038
 };
 
 void ReferenceEffect::ClearTarget()
 {
-    unknown038 = BSUntypedPointerHandle_21_5_hNull;
+    hTarget = BSUntypedPointerHandle_21_5_hNull;
 }
 }   // namespace ns_ReferenceEffect_ClearTarget
 
@@ -390,11 +390,11 @@ public:
                 SaveDataEndian(&aValue, sizeof(T), sizeof(T), 0);
             } else {
                 const T copy = aValue;
-                const uint32_t uiSize = m_size + sizeof(T);
-                if (uiSize > m_capacity)
+                const uint32_t uiSize = iBufferPosition + sizeof(T);
+                if (uiSize > iBufferSize)
                     ExpandBuffer(uiSize);
-                *(T*)(m_buffer + m_size) = copy;
-                m_size = uiSize;
+                *(T*)(Buffer + iBufferPosition) = copy;
+                iBufferPosition = uiSize;
             }
         }
     }
@@ -403,9 +403,9 @@ protected:
     void ExpandBuffer(uint32_t auiSize);
 
 public:
-    char* m_buffer;         // 08
-    uint32_t m_capacity;    // 10
-    uint32_t m_size;        // 14
+    char* Buffer;         // 08
+    uint32_t iBufferSize;    // 10
+    uint32_t iBufferPosition;        // 14
 };
 
 // src: PC_PDB_2019 (vtable slots from the code)
@@ -767,7 +767,7 @@ class NiAVObject
 {
 public:
     char pad[0xb0];
-    NiPoint3 m_kWorldTranslate; // +0xb0
+    NiPoint3 m_kWorldBound_m_kCenter; // +0xb0
 };
 
 class TESObjectREFR
@@ -994,7 +994,7 @@ void ReferenceEffect::GetAimVectorEndpoint(TESObjectREFR* apReference, NiPoint3&
         {
             NiAVObject* pref3D = apReference->Get3D();
             if (pref3D)
-                arEndPointOut = pref3D->m_kWorldTranslate;
+                arEndPointOut = pref3D->m_kWorldBound_m_kCenter;
         }
         else if (!pactor->IsDead(false))
         {
@@ -1032,14 +1032,14 @@ struct Listener {
 
 struct Owner {
     uint8_t unk00[0x30];
-    Listener* listener;
+    Listener* pController;
 };
 
 // Tells the owner's listener, if it has one, that the owner changed.
 void ReferenceEffect_HandleDeferredDeleteImpl(Owner* owner)
 {
-    if (owner->listener)
-        owner->listener->RemoveHitEffect(owner);
+    if (owner->pController)
+        owner->pController->RemoveHitEffect(owner);
 }
 
 // @f4 0x140c7c7f0  game/magic/ReferenceEffect.cpp:48
@@ -1059,25 +1059,25 @@ struct ReferenceEffect_ClearController_Sub {
 
 struct ReferenceEffect_ClearController_Struct {
     uint64_t unk00[6];
-    ReferenceEffect_ClearController_Sub* unk30;
+    ReferenceEffect_ClearController_Sub* pController;
     uint64_t unk38;
-    uint8_t unk40;
-    uint8_t unk41;
+    uint8_t bFinished;
+    uint8_t bOwnController;
 };
 
 extern "C" void ReferenceEffect_ClearController(ReferenceEffect_ClearController_Struct* self)
 {
-    ReferenceEffect_ClearController_Sub* sub = self->unk30;
+    ReferenceEffect_ClearController_Sub* sub = self->pController;
     if (sub != nullptr) {
         sub->RemoveHitEffect(self);
-        if (self->unk41 != 0) {
-            ReferenceEffect_ClearController_Sub* sub2 = self->unk30;
+        if (self->bOwnController != 0) {
+            ReferenceEffect_ClearController_Sub* sub2 = self->pController;
             if (sub2 != nullptr) {
                 delete sub2;
             }
         }
     }
-    self->unk30 = nullptr;
+    self->pController = nullptr;
 }
 
 // @f4 0x140c7c960  bsmain/BSQueuedResourceCollection.h:216
@@ -1294,11 +1294,11 @@ class __declspec(novtable) NiObject : public NiRefObject {};
 
 class __declspec(novtable) BSTempEffect : public NiObject {
 public:
-    float lifetime;
-    TESObjectCELL* cell;
-    float age;
-    bool initialized;
-    unsigned effectID;
+    float fLifetime;
+    TESObjectCELL* pCell;
+    float fAge;
+    bool bInitialized;
+    unsigned uiEffectID;
 public:
     virtual ~BSTempEffect();
     BSTempEffect(TESObjectCELL* parent, float duration) { BSTempEffect_ctor_TESObjectCELL(this, parent, duration); }
@@ -1316,7 +1316,7 @@ class ReferenceEffect : public BSTempEffect {
     bool finished, ownController;
 public:
     ReferenceEffect() : BSTempEffect(0, 0.0f), controller(0),
-                        finished(false), ownController(false) { lifetime = FLT_MAX; }
+                        finished(false), ownController(false) { fLifetime = FLT_MAX; }
     virtual ~ReferenceEffect();
 };
 class ITempEffectFactory {
@@ -1380,17 +1380,17 @@ struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pCell;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t pController;
     uint64_t unk38;
-    uint8_t unk40;
-    uint8_t unk41;
+    uint8_t bFinished;
+    uint8_t bOwnController;
 };
 
 unsigned int ReferenceEffect_QOwnController(UnkObject* self) {
-    return self->unk41;
+    return self->bOwnController;
 }
 
 // @f4 0x140c7ce00  game/magic/ReferenceEffect.h:150
@@ -1400,18 +1400,18 @@ struct FlagObject
     void *unk00;
     void *unk08;
     void *unk10;
-    void *unk18;
+    void *pCell;
     void *unk20;
     void *unk28;
-    void *unk30;
+    void *pController;
     void *unk38;
-    unsigned char unk40;
-    unsigned char unk41;
+    unsigned char bFinished;
+    unsigned char bOwnController;
 };
 
 void ReferenceEffect_SetOwnController(FlagObject *self, unsigned char abOwn)
 {
-    self->unk41 = abOwn;
+    self->bOwnController = abOwn;
 }
 
 // @f4 0x140c7ce10  game/magic/ReferenceEffect.h:127

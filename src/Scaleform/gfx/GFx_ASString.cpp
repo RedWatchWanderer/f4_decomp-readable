@@ -616,11 +616,11 @@ void HashSetType::add<KeyType>(void* pmemAddr, const KeyType& key, Scaleform::UP
 namespace ns_Scaleform_HashSetBase_findIndexCore_ASStringKey {
 struct ASStringKey { const char* pStr; char pad08[0x8]; unsigned __int64 Length; };   // the members used here
 struct TableType { char pad00[0x8]; unsigned __int64 SizeMask; };   // the members used here
-struct HashSetBase_ASStringNode { TableType* pTable; };   // the members used here
+struct Scaleform_HashSetBase { TableType* pTable; };   // the members used here
 
 __int64 strncmp_2(__int64, __int64, __int64, __int64);
 
-__int64 Scaleform_HashSetBase_findIndexCore_ASStringKey(HashSetBase_ASStringNode* obj, ASStringKey* obj2, __int64 value)
+__int64 Scaleform_HashSetBase_findIndexCore_ASStringKey(Scaleform_HashSetBase* obj, ASStringKey* obj2, __int64 value)
 {
     TableType* ptr;
     __int64 ptr2;
@@ -677,9 +677,9 @@ struct Buffer
     Element elements[1];
 };
 
-struct Object
+struct Scaleform_HashSet
 {
-    Buffer* buffer;
+    Buffer* pTable;
 };
 
 struct MemoryHeap
@@ -701,19 +701,19 @@ struct MemoryHeap
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_HashSet_dtor_ASStringNode_324(Object* object)
+void Scaleform_HashSet_dtor_ASStringNode_324(Scaleform_HashSet* object)
 {
-    if (object->buffer != NULL)
+    if (object->pTable != NULL)
     {
-        uint64_t count = object->buffer->count;
+        uint64_t count = object->pTable->count;
         for (uint64_t i = 0; i <= count; ++i)
         {
-            if (object->buffer->elements[i].unknown000 != -2)
-                object->buffer->elements[i].unknown000 = -2;
+            if (object->pTable->elements[i].unknown000 != -2)
+                object->pTable->elements[i].unknown000 = -2;
         }
-        Buffer* buffer = object->buffer;
+        Buffer* buffer = object->pTable;
         Scaleform_Memory_pGlobalHeap->Free(buffer);
-        object->buffer = NULL;
+        object->pTable = NULL;
     }
 }
 }   // namespace ns_Scaleform_HashSet_dtor_ASStringNode_324
@@ -733,9 +733,9 @@ struct Buffer
     Element elements[1];
 };
 
-struct Object
+struct Scaleform_HashSetBase
 {
-    Buffer* buffer;
+    Buffer* pTable;
 };
 
 struct MemoryHeap
@@ -757,19 +757,19 @@ struct MemoryHeap
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_HashSetBase_dtor_ASStringNode_ASStringNodeHashFunc(Object* object)
+void Scaleform_HashSetBase_dtor_ASStringNode_ASStringNodeHashFunc(Scaleform_HashSetBase* object)
 {
-    if (object->buffer != NULL)
+    if (object->pTable != NULL)
     {
-        uint64_t count = object->buffer->count;
+        uint64_t count = object->pTable->count;
         for (uint64_t i = 0; i <= count; ++i)
         {
-            if (object->buffer->elements[i].unknown000 != -2)
-                object->buffer->elements[i].unknown000 = -2;
+            if (object->pTable->elements[i].unknown000 != -2)
+                object->pTable->elements[i].unknown000 = -2;
         }
-        Buffer* buffer = object->buffer;
+        Buffer* buffer = object->pTable;
         Scaleform_Memory_pGlobalHeap->Free(buffer);
-        object->buffer = NULL;
+        object->pTable = NULL;
     }
 }
 }   // namespace ns_Scaleform_HashSetBase_dtor_ASStringNode_ASStringNodeHashFunc
@@ -789,9 +789,9 @@ struct Buffer
     Element elements[1];
 };
 
-struct Object
+struct Scaleform_HashSetUncachedLH
 {
-    Buffer* buffer;
+    Buffer* pTable;
 };
 
 struct MemoryHeap
@@ -813,46 +813,46 @@ struct MemoryHeap
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_HashSetUncachedLH_dtor_ASStringNode(Object* object)
+void Scaleform_HashSetUncachedLH_dtor_ASStringNode(Scaleform_HashSetUncachedLH* object)
 {
-    if (object->buffer != NULL)
+    if (object->pTable != NULL)
     {
-        uint64_t count = object->buffer->count;
+        uint64_t count = object->pTable->count;
         for (uint64_t i = 0; i <= count; ++i)
         {
-            if (object->buffer->elements[i].unknown000 != -2)
-                object->buffer->elements[i].unknown000 = -2;
+            if (object->pTable->elements[i].unknown000 != -2)
+                object->pTable->elements[i].unknown000 = -2;
         }
-        Buffer* buffer = object->buffer;
+        Buffer* buffer = object->pTable;
         Scaleform_Memory_pGlobalHeap->Free(buffer);
-        object->buffer = NULL;
+        object->pTable = NULL;
     }
 }
 }   // namespace ns_Scaleform_HashSetUncachedLH_dtor_ASStringNode
 
 // @f4 0x1421ab6b0  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_GFx_LogState_operator_assign_GFx_ASString {
-struct Object;
+struct Scaleform_Ptr_Scaleform_GFx_LogState;
 
-struct Object
+struct Scaleform_Ptr_Scaleform_GFx_LogState
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_LogState_operator_assign_GFx_ASString(Object* apArg1, void* psrc)
+void* Scaleform_Ptr_Scaleform_GFx_LogState_operator_assign_GFx_ASString(Scaleform_Ptr_Scaleform_GFx_LogState* apArg1, void* psrc)
 {
     if (psrc != 0)
     {
         Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->pObject != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m0);
+        Scaleform_RefCountImpl_Release(apArg1->pObject);
     }
-    apArg1->m0 = psrc;
+    apArg1->pObject = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_LogState_operator_assign_GFx_ASString
@@ -938,43 +938,43 @@ bool operator==(ASStringNode* pnode, const ASStringKey& str)
 
 // @f4 0x1421ab780  Scaleform/gfx/GFx_ASString.cpp:262
 namespace ns_Scaleform_GFx_ASString_operator_add {
-struct Object;
-struct Object2;
+struct Scaleform_GFx_ASString;
+struct Scaleform_GFx_ASStringNode;
 struct Object3;
 struct Object4;
 
-struct Object
+struct Scaleform_GFx_ASString
 {
-    Object2* m0;
+    Scaleform_GFx_ASStringNode* pNode;
 };
 
-struct Object2
+struct Scaleform_GFx_ASStringNode
 {
-    void* m0;
-    void* m8;
+    void* pData;
+    void* pManager;
     uint8_t pad10[0x10];
-    int m20;
+    int Size;
 };
 
 struct Object3
 {
-    void* m0;
+    void* pNode;
 };
 
 struct Object4
 {
     uint8_t pad0[0x18];
-    int m18;
+    int RefCount;
 };
 
 Object4* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64(void*, void*, uint64_t, void*, uint64_t);
 
-void* Scaleform_GFx_ASString_operator_add(Object* apArg1, Object3* apArg2, Object* str)
+void* Scaleform_GFx_ASString_operator_add(Scaleform_GFx_ASString* apArg1, Object3* apArg2, Scaleform_GFx_ASString* str)
 {
-    auto t1 = apArg1->m0->m8;
-    void* result = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64(t1, (&apArg1->m0->m0)[0], (uint64_t)(uint32_t)apArg1->m0->m20, str->m0->m0, (uint64_t)(uint32_t)str->m0->m20);
-    apArg2->m0 = result;
-    ++((Object4*)result)->m18;
+    auto t1 = apArg1->pNode->pManager;
+    void* result = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64(t1, (&apArg1->pNode->pData)[0], (uint64_t)(uint32_t)apArg1->pNode->Size, str->pNode->pData, (uint64_t)(uint32_t)str->pNode->Size);
+    apArg2->pNode = result;
+    ++((Object4*)result)->RefCount;
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_ASString_operator_add
@@ -1038,46 +1038,46 @@ namespace Scaleform
 
 // @f4 0x1421ab810  Scaleform/gfx/GFx_ASString.cpp:42
 namespace ns_Scaleform_GFx_ASString_operator_lt {
-struct Object;
+struct Scaleform_GFx_ASString;
 struct Object2;
-struct Object3;
+struct Scaleform_GFx_ASStringNode;
 struct Object4;
 
-struct Object
+struct Scaleform_GFx_ASString
 {
-    Object4* m0; // +0x0
+    Object4* pNode; // +0x0
 };
 
 struct Object2
 {
-    Object3* m0; // +0x0
+    Scaleform_GFx_ASStringNode* pNode; // +0x0
 };
 
-struct Object3
+struct Scaleform_GFx_ASStringNode
 {
-    void* m0; // +0x0
+    void* pData; // +0x0
     uint8_t pad8[0x18];
-    unsigned int m20; // +0x20
+    unsigned int Size; // +0x20
 };
 
 struct Object4
 {
-    void* m0; // +0x0
+    void* pData; // +0x0
     uint8_t pad8[0x18];
-    unsigned int m20; // +0x20
+    unsigned int Size; // +0x20
 };
 
 int memcmp_2(void*, void*, int);
 
-bool Scaleform_GFx_ASString_operator_lt(Object* apArg1, Object2* str)
+bool Scaleform_GFx_ASString_operator_lt(Scaleform_GFx_ASString* apArg1, Object2* str)
 {
-    if (apArg1->m0 == (void*)str->m0)
+    if (apArg1->pNode == (void*)str->pNode)
     {
         return false;
     }
-    int value = str->m0->m20;
-    int value2 = apArg1->m0->m20;
-    int result = memcmp_2(apArg1->m0->m0, str->m0->m0, (apArg1->m0->m20 < str->m0->m20 ? apArg1->m0->m20 : str->m0->m20));
+    int value = str->pNode->Size;
+    int value2 = apArg1->pNode->Size;
+    int result = memcmp_2(apArg1->pNode->pData, str->pNode->pData, (apArg1->pNode->Size < str->pNode->Size ? apArg1->pNode->Size : str->pNode->Size));
     if (result != 0)
     {
         return ((int)result < 0);
@@ -1285,9 +1285,9 @@ struct ASStringManager
     virtual void vf9();
     virtual void* vf10(unsigned __int64, int);
     uint8_t pad8[0x10];
-    MemoryHeap* m18;
+    MemoryHeap* pHeap;
     uint8_t pad20[0x10];
-    void* m30;
+    void* pFreeTextBuffers;
     void* AllocTextBuffer(unsigned __int64 apArg2);
 };
 
@@ -1312,22 +1312,22 @@ void* ASStringManager::AllocTextBuffer(unsigned __int64 length)
 {
     if ((length) < 0x10)
     {
-        if (m30 == 0)
+        if (pFreeTextBuffers == 0)
         {
             Scaleform_GFx_ASStringManager_AllocateTextBuffers(this, length);
         }
         void* result = 0;
-        void* entry = m30;
+        void* entry = pFreeTextBuffers;
         if (entry != 0)
         {
             result = entry;
-            (&m30)[0] = *(void**)entry;
+            (&pFreeTextBuffers)[0] = *(void**)entry;
         }
         return result;
     }
     else
     {
-        return m18->DestroyArena(length + 1, 0);
+        return pHeap->DestroyArena(length + 1, 0);
     }
 }
 }   // namespace ns_Scaleform_GFx_ASStringManager_AllocTextBuffer
@@ -1361,27 +1361,27 @@ struct Node
 struct ASStringManager
 {
     uint8_t unk00[0x18];
-    MemoryHeap* allocator;
-    Node* unk20;
-    Node* unk28;
+    MemoryHeap* pHeap;
+    Node* pFreeStringNodes;
+    Node* pStringNodePages;
 };
 
 void Scaleform_GFx_ASStringManager_AllocateStringNodes(ASStringManager* owner)
 {
-    Node* block = (Node*)owner->allocator->unk50(0x13e0, 0);
+    Node* block = (Node*)owner->pHeap->unk50(0x13e0, 0);
     if (block == 0)
         return;
 
-    block->unk13d8 = owner->unk28;
-    owner->unk28 = block;
+    block->unk13d8 = owner->pStringNodePages;
+    owner->pStringNodePages = block;
 
     Node* node = block;
     for (uint32_t i = 0; i < 0x7f; ++i)
     {
         node->unk00 = 0;
         node->owner = owner;
-        node->unk10 = owner->unk20;
-        owner->unk20 = node;
+        node->unk10 = owner->pFreeStringNodes;
+        owner->pFreeStringNodes = node;
         node = (Node*)((uint8_t*)node + 0x28);
     }
 }
@@ -1402,7 +1402,7 @@ struct TextPage {
     struct Entry { Entry* pNext; unsigned char pad[8]; };
     Entry Entries[126];
     TextPage* pNext;
-    void* pRaw;
+    void* pMem;
 };
 class ASStringManager {
     unsigned char pad0[0x18];
@@ -1418,7 +1418,7 @@ void ASStringManager::AllocateTextBuffers()
     void* raw = pHeap->Alloc(0x7f8, 0);
     TextPage* page = (TextPage*)(((uintptr_t)raw + 7) & ~(uintptr_t)7);
     if (!page) return;
-    page->pRaw = raw;
+    page->pMem = raw;
     page->pNext = pTextBufferPages;
     pTextBufferPages = page;
     TextPage::Entry* e = page->Entries;
@@ -1446,58 +1446,58 @@ void ASStringManager::AllocateTextBuffers()
 // @f4 0x1421abb80  Scaleform/gfx/GFx_ASString.cpp:250
 namespace ns_Scaleform_GFx_ASString_Append {
 struct ASString;
-struct Object2;
+struct Scaleform_GFx_ASString;
 struct ASStringNode;
-struct Object4;
+struct Scaleform_GFx_ASStringNode;
 struct Object5;
 
 struct ASString
 {
-    ASStringNode* m0; // +0x0
+    ASStringNode* pNode; // +0x0
 };
 
-struct Object2
+struct Scaleform_GFx_ASString
 {
-    Object4* m0; // +0x0
+    Scaleform_GFx_ASStringNode* pNode; // +0x0
 };
 
 struct ASStringNode
 {
-    void* m0; // +0x0
+    void* pData; // +0x0
     uint8_t pad8[0x18];
-    unsigned int m20; // +0x20
+    unsigned int Size; // +0x20
 };
 
-struct Object4
+struct Scaleform_GFx_ASStringNode
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* pData; // +0x0
+    void* pManager; // +0x8
     uint8_t pad10[0x8];
-    int m18; // +0x18
+    int RefCount; // +0x18
     uint8_t pad1c[0x4];
-    int m20; // +0x20
+    int Size; // +0x20
 };
 
 struct Object5
 {
     uint8_t pad0[0x18];
-    int m18; // +0x18
+    int RefCount; // +0x18
 };
 
 Object5* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64(void*, void*, int, void*, __int64);
 void* Scaleform_GFx_ASStringNode_ReleaseNode(void*);
 
-void Scaleform_GFx_ASString_Append(Object2* apArg1, ASString* str)
+void Scaleform_GFx_ASString_Append(Scaleform_GFx_ASString* apArg1, ASString* str)
 {
-    auto t1 = apArg1->m0->m8;
-    Object5* result = (Object5*)(Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64(t1, apArg1->m0->m0, apArg1->m0->m20, str->m0->m0, str->m0->m20));
-    ++result->m18;
-    void* value2 = apArg1->m0;
-    if (--apArg1->m0->m18 == 0)
+    auto t1 = apArg1->pNode->pManager;
+    Object5* result = (Object5*)(Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64(t1, apArg1->pNode->pData, apArg1->pNode->Size, str->pNode->pData, str->pNode->Size));
+    ++result->RefCount;
+    void* value2 = apArg1->pNode;
+    if (--apArg1->pNode->RefCount == 0)
     {
         Scaleform_GFx_ASStringNode_ReleaseNode(value2);
     }
-    apArg1->m0 = (Object4*)result;
+    apArg1->pNode = (Scaleform_GFx_ASStringNode*)result;
 }
 }   // namespace ns_Scaleform_GFx_ASString_Append
 
@@ -1509,18 +1509,18 @@ struct Object3;
 
 struct ASString
 {
-    ASStringNode* m0;
+    ASStringNode* pNode;
     void Append(void* apArg2, uint64_t apArg3);
 };
 
 struct ASStringNode
 {
-    void* m0;
-    void* m8;
+    void* pData;
+    void* pManager;
     uint8_t pad10[0x8];
-    int m18;
+    int RefCount;
     uint8_t pad1c[0x4];
-    unsigned int m20;
+    unsigned int Size;
 };
 
 struct Object3
@@ -1534,71 +1534,71 @@ void Scaleform_GFx_ASStringNode_ReleaseNode(void*);
 
 void ASString::Append(void* str, uint64_t len)
 {
-    void* hoist0 = m0->m8;
-    Object3* result = (Object3*)(Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64(hoist0, m0->m0, m0->m20, str, len));
+    void* hoist0 = pNode->pManager;
+    Object3* result = (Object3*)(Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64(hoist0, pNode->pData, pNode->Size, str, len));
     ++result->m18;
-    void* value2 = m0;
-    if (--m0->m18 == 0)
+    void* value2 = pNode;
+    if (--pNode->RefCount == 0)
     {
         Scaleform_GFx_ASStringNode_ReleaseNode(value2);
-        m0 = (ASStringNode*)result;
+        pNode = (ASStringNode*)result;
         return;
     }
-    m0 = (ASStringNode*)result;
+    pNode = (ASStringNode*)result;
 }
 }   // namespace ns_Scaleform_GFx_ASString_Append_char
 
 // @f4 0x1421abcd0  Scaleform/gfx/GFx_ASString.cpp:268
 namespace ns_Scaleform_GFx_ASConstString_AppendStringNode {
 struct ASConstString;
-struct Object2;
-struct Object3;
+struct Scaleform_GFx_ASConstString;
+struct Scaleform_GFx_ASStringNode;
 struct ASStringNode;
 struct Object5;
 
 struct ASConstString
 {
-    Object3* m0; // +0x0
-    Object5* AppendStringNode(Object2* apArg2);
+    Scaleform_GFx_ASStringNode* pNode; // +0x0
+    Object5* AppendStringNode(Scaleform_GFx_ASConstString* apArg2);
 };
 
-struct Object2
+struct Scaleform_GFx_ASConstString
 {
-    ASStringNode* m0; // +0x0
+    ASStringNode* pNode; // +0x0
 };
 
-struct Object3
+struct Scaleform_GFx_ASStringNode
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* pData; // +0x0
+    void* pManager; // +0x8
     uint8_t pad10[0xc];
-    int m1c; // +0x1c
-    int m20; // +0x20
+    int HashFlags; // +0x1c
+    int Size; // +0x20
 };
 
 struct ASStringNode
 {
-    void* m0; // +0x0
+    void* pData; // +0x0
     uint8_t pad8[0x14];
-    int m1c; // +0x1c
-    unsigned int m20; // +0x20
+    int HashFlags; // +0x1c
+    unsigned int Size; // +0x20
 };
 
 struct Object5
 {
     uint8_t pad0[0x1c];
-    int m1c; // +0x1c
+    int HashFlags; // +0x1c
 };
 
 Object5* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64(void*, void*, int, void*, __int64);
 
-Object5* ASConstString::AppendStringNode(Object2* str)
+Object5* ASConstString::AppendStringNode(Scaleform_GFx_ASConstString* str)
 {
-    void* hoist0 = m0->m8;
-    Object5* result = (Object5*)(Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64(hoist0, m0->m0, m0->m20, str->m0->m0, str->m0->m20));
-    if ((m0->m1c & 0x8000000) != 0 && (str->m0->m1c & 0x8000000) != 0)
+    void* hoist0 = pNode->pManager;
+    Object5* result = (Object5*)(Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64(hoist0, pNode->pData, pNode->Size, str->pNode->pData, str->pNode->Size));
+    if ((pNode->HashFlags & 0x8000000) != 0 && (str->pNode->HashFlags & 0x8000000) != 0)
     {
-        result->m1c |= 0x8000000;
+        result->HashFlags |= 0x8000000;
     }
     return result;
 }
@@ -1619,9 +1619,9 @@ struct Buffer
     Element elements[1];
 };
 
-struct Object
+struct Scaleform_HashSetBase
 {
-    Buffer* buffer;
+    Buffer* pTable;
 };
 
 struct MemoryHeap
@@ -1643,19 +1643,19 @@ struct MemoryHeap
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_HashSetBase_Clear_ASStringNodeHashFunc_324(Object* object)
+void Scaleform_HashSetBase_Clear_ASStringNodeHashFunc_324(Scaleform_HashSetBase* object)
 {
-    if (object->buffer != NULL)
+    if (object->pTable != NULL)
     {
-        uint64_t count = object->buffer->count;
+        uint64_t count = object->pTable->count;
         for (uint64_t i = 0; i <= count; ++i)
         {
-            if (object->buffer->elements[i].unknown000 != -2)
-                object->buffer->elements[i].unknown000 = -2;
+            if (object->pTable->elements[i].unknown000 != -2)
+                object->pTable->elements[i].unknown000 = -2;
         }
-        Buffer* buffer = object->buffer;
+        Buffer* buffer = object->pTable;
         Scaleform_Memory_pGlobalHeap->Free(buffer);
-        object->buffer = NULL;
+        object->pTable = NULL;
     }
 }
 }   // namespace ns_Scaleform_HashSetBase_Clear_ASStringNode_ASStringNodeHashFunc
@@ -1758,7 +1758,7 @@ struct ASStringNode
 // src: reasoned field names for the data, hash and length of a string lookup.
 struct ASStringKey
 {
-    const char* pData;
+    const char* pStr;
     size_t Hash;
     size_t Length;
 };
@@ -1864,7 +1864,7 @@ ASStringNode* ASStringManager::CreateConstStringNode(
     const unsigned long ConstData = 0x40000000; // src: reasoned name for the constant-data flag.
 
     ASStringKey key;
-    key.pData = pstr;
+    key.pStr = pstr;
     const size_t hash = String::BernsteinHashFunctionCIS(pstr, length, 5381) & HashMask;
     key.Hash = hash;
     key.Length = length;
@@ -3003,11 +3003,11 @@ struct ASStringManager
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-    uint64_t unk28;
-    ASStringNode* unk30;
+    uint64_t StringSet;
+    uint64_t pHeap;
+    void* pFreeStringNodes;
+    uint64_t pStringNodePages;
+    ASStringNode* pFreeTextBuffers;
     void FreeStringNode(ASStringNode* node);
 };
 
@@ -3039,8 +3039,8 @@ void ASStringManager::FreeStringNode(ASStringNode* pnode)
         {
             if (pnode->unk20 < 0x10)
             {
-                old->pData = unk30;
-                unk30 = old;
+                old->pData = pFreeTextBuffers;
+                pFreeTextBuffers = old;
             }
             else
             {
@@ -3051,8 +3051,8 @@ void ASStringManager::FreeStringNode(ASStringNode* pnode)
         pnode->pData = 0;
     }
 
-    pnode->unk10 = unk20;
-    unk20 = pnode;
+    pnode->unk10 = pFreeStringNodes;
+    pFreeStringNodes = pnode;
 }
 }   // namespace ns_Scaleform_GFx_ASStringManager_FreeStringNode
 
@@ -3329,9 +3329,9 @@ struct ASStringManager
 {
     char pad0[0x10];           // +0x00
     char hashset[0x10];        // +0x10
-    ASStringNode* pAllocList;  // +0x20
+    ASStringNode* pFreeStringNodes;  // +0x20
     char pad1[0x08];           // +0x28
-    void* pFreeList;           // +0x30
+    void* pFreeTextBuffers;           // +0x30
 };
 
 struct ASStringNode
@@ -3379,8 +3379,8 @@ void Scaleform::GFx::ASStringNode::ReleaseNode()
             if (Size < 0x10)
             {
                 // Push the small buffer onto the manager's free list at +0x30.
-                *(void**)buf = mgr2->pFreeList;
-                mgr2->pFreeList = buf;
+                *(void**)buf = mgr2->pFreeTextBuffers;
+                mgr2->pFreeTextBuffers = buf;
             }
             else
             {
@@ -3393,8 +3393,8 @@ void Scaleform::GFx::ASStringNode::ReleaseNode()
     }
 
     // Unlink from the manager's allocation list at +0x20.
-    pNextAlloc = mgr2->pAllocList;
-    mgr2->pAllocList = this;
+    pNextAlloc = mgr2->pFreeStringNodes;
+    mgr2->pFreeStringNodes = this;
 }
 }   // namespace ns_Scaleform_GFx_ASStringNode_ReleaseNode
 
@@ -3503,8 +3503,8 @@ void Scaleform_String_operator_assign_char(void* string, const char* text);
 struct ASStringManager
 {
     char unk00[0x90];
-    void* object;
-    char text[0x08];
+    void* pLog;
+    char FileName[0x08];
     void SetLeakReportLog(void* object, const char* text);
 };
 
@@ -3513,12 +3513,12 @@ void ASStringManager::SetLeakReportLog(void* plog, const char* pfilename)
     if (plog != 0)
         Scaleform_RefCountImpl_AddRef(plog);
 
-    if (this->object != 0)
-        Scaleform_RefCountImpl_Release(this->object);
+    if (this->pLog != 0)
+        Scaleform_RefCountImpl_Release(this->pLog);
 
     const char* source = pfilename != 0 ? pfilename : "";
-    this->object = plog;
-    Scaleform_String_operator_assign_char(this->text, source);
+    this->pLog = plog;
+    Scaleform_String_operator_assign_char(this->FileName, source);
 }
 }   // namespace ns_Scaleform_GFx_ASStringManager_SetLeakReportLog
 
@@ -3595,8 +3595,8 @@ namespace Scaleform
 
 struct DataHolder
 {
-    void* unk00;
-    void* unk08;
+    void* pData;
+    void* pManager;
     void* unk10;
 
     void Scaleform_GFx_ASStringNode_ResolveLowercase_Impl();
@@ -3604,20 +3604,20 @@ struct DataHolder
 
 struct Wrapper
 {
-    DataHolder* data;
+    DataHolder* pNode;
 };
 
 void* Scaleform_GFx_ASConstString_ToLowerNode(Wrapper* wrapper)
 {
-    DataHolder* data = wrapper->data;
+    DataHolder* data = wrapper->pNode;
     if (data->unk10 == 0)
         data->Scaleform_GFx_ASStringNode_ResolveLowercase_Impl();
 
-    data = wrapper->data;
+    data = wrapper->pNode;
     if (data->unk10 != 0)
         return data->unk10;
 
-    return (uint8_t*)data->unk08 + 0x40;
+    return (uint8_t*)data->pManager + 0x40;
 }
 
 // @f4 0x1421acdb0  Scaleform/gfx/GFx_ASString.cpp:212

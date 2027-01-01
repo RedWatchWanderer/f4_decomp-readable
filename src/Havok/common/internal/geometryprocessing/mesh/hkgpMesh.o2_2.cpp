@@ -206,7 +206,7 @@ struct hkgpMeshBase
     {
         MeshVertex* m_next;
         MeshVertex* m_prev;
-        hkVector4f m_originalPosition;
+        hkVector4f m_source;
         hkVector4f m_position;
     };
 
@@ -218,10 +218,10 @@ struct hkgpMeshBase
         hkUlong m_links[3];
         hkVector4f m_plane;
         int m_partId;
-        int m_flags;
+        int m_planeId;
         int m_material;
-        void* m_userData;
-        hkUlong m_treeIndex;
+        void* m_tag;
+        hkUlong m_leafIdx;
     };
 };
 
@@ -280,9 +280,9 @@ void hkgpMesh::rebuildTrianglesTree(float margin)
                 const hkSimdFloat32 half = hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>();
                 volume.expandBy(diagonal * half * relativePadding);
             }
-            triangle->m_treeIndex = tree.insert(volume, reinterpret_cast<hkUlong>(triangle));
+            triangle->m_leafIdx = tree.insert(volume, reinterpret_cast<hkUlong>(triangle));
         } else {
-            triangle->m_treeIndex = 0;
+            triangle->m_leafIdx = 0;
         }
     }
 

@@ -223,7 +223,7 @@ struct GetCurrentPositionFunctor
 };
 
 // BSTInterpolator<float,EaseOutInterpolator,GetCurrentPositionFunctor>  src: PDB 1.10.155
-struct FloatAnimationInterpolator
+struct BSTInterpolator
 {
     // Begins the interpolation afStartPercent into its duration, so the clock is wound back that far.
     // src: PDB 1.10.155
@@ -299,8 +299,8 @@ protected:
     char pad00[0x20];                                            // 0x00
     Value MenuObj;                                            // 0x20
     char pad38[0x2D0];                                           // 0x38
-    FloatAnimationInterpolator UpDownGlassAnimationInterpolator;  // 0x308
-    FloatAnimationInterpolator LeftRightGlassAnimationInterpolator[4];  // 0x320
+    BSTInterpolator UpDownGlassAnimationInterpolator;  // 0x308
+    BSTInterpolator LeftRightGlassAnimationInterpolator[4];  // 0x320
     WorkshopMenuGeometry* spDisplayGeometry;                      // 0x380
     char pad388[0x98];                                            // 0x388
     double LastBudget;                                            // 0x420
@@ -373,9 +373,9 @@ template <class T, class Interp, class Functor> class BSTInterpolator
 public:
 	T Start;
 	T End;
-	T Current;
-	T Elapsed;
-	T Duration;
+	T Finish;
+	T fDuration;
+	T fStartTime;
 	T Delay;
 };
 
@@ -392,10 +392,10 @@ public:
 // src: PC_PDB_2019 0x140bf5d80
 void WorkshopMenu::ConvertToPlacedRowColumn(unsigned short auiRow, unsigned short auiCurrentColum, unsigned short& auiPlacedRow, unsigned short& auiPlacedColumn)
 {
-	auiPlacedRow = (fabsf(UpDownGlassAnimationInterpolator.Current - 1.0f) <= 0.01f ? 2 : 1) - Workshop_uiCurrentRow + auiRow;
+	auiPlacedRow = (fabsf(UpDownGlassAnimationInterpolator.Finish - 1.0f) <= 0.01f ? 2 : 1) - Workshop_uiCurrentRow + auiRow;
 	unsigned int uiselectedIndexOffset = 0;
 	Workshop::GetSelectedWorkshopMenuNode(auiRow, uiselectedIndexOffset);
-	unsigned short uiColumns = (auiRow == Workshop_uiCurrentRow && LeftRightGlassAnimationInterpolator[auiPlacedRow].Duration != 0.0f && fabsf(LeftRightGlassAnimationInterpolator[auiPlacedRow].Current) > 0.01f) ? 6 : 5;
+	unsigned short uiColumns = (auiRow == Workshop_uiCurrentRow && LeftRightGlassAnimationInterpolator[auiPlacedRow].fStartTime != 0.0f && fabsf(LeftRightGlassAnimationInterpolator[auiPlacedRow].Finish) > 0.01f) ? 6 : 5;
 	auiPlacedColumn = uiColumns - uiselectedIndexOffset + auiCurrentColum;
 }
 }   // namespace ns_WorkshopMenu_ConvertToPlacedRowColumn
@@ -505,20 +505,20 @@ bool WorkshopMenu_lambda_09f6a210_operator_call(RowPredicate* self, BaseLoadedIn
 namespace ns_WorkshopMenu_lambda_1292e8de_operator_call {
 struct TESForm {
   char formFields[0x1a];
-  unsigned char formType;
+  unsigned char cFormType;
 };
 struct FormManager;
 extern bool TESForm_IsCreated(TESForm *);
 extern FormManager *BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 extern void BGSCreatedObjectManager_IncrementRef(FormManager *, TESForm *);
-struct SceneObject {
+struct NiAVObject {
   void *methods;
-  long references;
+  long m_uiRefCount;
 };
 struct DisplayItem {
   TESForm *form;
   void *model;
-  SceneObject *scene;
+  NiAVObject *scene;
   void *geometry;
   void *controller;
   float translation[3], scale, tilt, unused, rotation;
@@ -529,18 +529,18 @@ struct DisplaySlot : DisplayItem {
   void *displayState;
   void *itemData;
 };
-struct ItemDisplay {
+struct WorkshopMenu {
   char menu[0x160];
-  DisplaySlot *items;
+  DisplaySlot *DisplayItemModelsA_pBuffer;
   char settings[0x1a8];
-  float scroll;
+  float UpDownGlassAnimationInterpolator_Finish;
 };
 struct DisplayVisitor {
-  ItemDisplay *display;
-  unsigned *selected;
+  WorkshopMenu *__this;
+  unsigned *uiindex;
 };
 extern int BSsprintf_char_uint64(char *, size_t, const char *, ...);
-extern void WorkshopMenu_SetPositionRotationAndStoredItemCount(ItemDisplay *, void *, SceneObject *, unsigned,
+extern void WorkshopMenu_SetPositionRotationAndStoredItemCount(WorkshopMenu *, void *, NiAVObject *, unsigned,
                           unsigned, float);
 extern void BaseLoadedInventoryModel_dtor(DisplayItem *);
 extern float TWOPI_WorkshopMenu, fWorkshopRotateSpeed_uValue_str, appTimer_fDelta;
@@ -548,25 +548,25 @@ int WorkshopMenu_lambda_1292e8de_operator_call(DisplayVisitor *visit, const Disp
   char tmp[260] = "\0";
   BSsprintf_char_uint64(tmp, sizeof(tmp), "Row%u_%02u", (unsigned)aItem.row,
                 (unsigned)aItem.column);
-  bool shifted = fabsf(visit->display->scroll) > 0.01f;
+  bool shifted = fabsf(visit->__this->UpDownGlassAnimationInterpolator_Finish) > 0.01f;
   unsigned row = aItem.row;
   if (((shifted && row < 3) || (!shifted && row < 2)) &&
       ((shifted && row > 1) || (!shifted && row > 0))) {
-    unsigned selected = *visit->selected;
-    if (selected != ~0u && visit->display->items[selected].id == aItem.id) {
+    unsigned selected = *visit->uiindex;
+    if (selected != ~0u && visit->__this->DisplayItemModelsA_pBuffer[selected].id == aItem.id) {
       DisplayItem item;
-      const DisplayItem &o = visit->display->items[selected];
+      const DisplayItem &o = visit->__this->DisplayItemModelsA_pBuffer[selected];
 
       item.form = o.form;
       TESForm *sourceForm = o.form;
       if (sourceForm && TESForm_IsCreated(sourceForm) &&
-          sourceForm->formType == 0x30)
+          sourceForm->cFormType == 0x30)
         BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, sourceForm);
       item.model = o.model;
       item.scene = o.scene;
-      SceneObject *instance = o.scene;
+      NiAVObject *instance = o.scene;
       if (instance)
-        _InterlockedIncrement(&instance->references);
+        _InterlockedIncrement(&instance->m_uiRefCount);
       item.scene = instance;
       item.geometry = o.geometry;
       item.controller = o.controller;
@@ -582,7 +582,7 @@ int WorkshopMenu_lambda_1292e8de_operator_call(DisplayVisitor *visit, const Disp
       item.row = o.row;
 
       float period = TWOPI_WorkshopMenu;
-      float &rotation = visit->display->items[*visit->selected].rotation;
+      float &rotation = visit->__this->DisplayItemModelsA_pBuffer[*visit->uiindex].rotation;
       rotation += appTimer_fDelta * fWorkshopRotateSpeed_uValue_str;
       item.rotation = rotation;
       if (period >= 0) {
@@ -591,11 +591,11 @@ int WorkshopMenu_lambda_1292e8de_operator_call(DisplayVisitor *visit, const Disp
         else if (item.rotation < 0)
           item.rotation = fmodf(item.rotation, period) + period;
       }
-      WorkshopMenu_SetPositionRotationAndStoredItemCount(visit->display, item.model, item.scene, item.row,
+      WorkshopMenu_SetPositionRotationAndStoredItemCount(visit->__this, item.model, item.scene, item.row,
                     item.column, item.rotation);
       BaseLoadedInventoryModel_dtor(&item);
     } else
-      WorkshopMenu_SetPositionRotationAndStoredItemCount(visit->display, aItem.model, aItem.scene, aItem.row,
+      WorkshopMenu_SetPositionRotationAndStoredItemCount(visit->__this, aItem.model, aItem.scene, aItem.row,
                     aItem.column, aItem.rotation);
   }
   return BSContainer::Continue;

@@ -33,11 +33,11 @@ struct FreeCameraSetting {
     void* vtable;
     float value;   // 08
     uint32_t pad0C;
-    const char* name;  // 10
+    const char* pKey;  // 10
 };
 
 // src: modding community (NiPoint2)
-struct FreeCameraPoint2 {
+struct BSTPoint2_float_BSTPointDefaultOps_float {
     float x;
     float y;
 };
@@ -47,7 +47,7 @@ extern FreeCameraSetting fMovementAxisDeadzone_G;  // the second one
 extern float fFreeCameraTriggerDeadzone_G_uValue_str;              // the first setting's free-camera value
 extern float fSavedTriggerDeadzone;              // the saved values, restored when the camera ends
 extern float fSavedMovementDeadzone;
-extern FreeCameraPoint2 BSTPoint2_float_BSTPointDefaultOps_float_ZERO;   // NiPoint2::ZERO
+extern BSTPoint2_float_BSTPointDefaultOps_float BSTPoint2_float_BSTPointDefaultOps_float_ZERO;   // NiPoint2::ZERO
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;              // the player controls
 
 void SettingHandlerMap_SettingUpdated(FreeCameraSetting* setting);              // reports a changed setting
@@ -56,7 +56,7 @@ void BSInputEnableManager_ForceUserEventEnabled(void* controls, int context, boo
 // src: RTTI (.?AVFreeCameraState@@, a TESCameraState); fields from this function
 struct FreeCameraState {
     uint8_t unk00[0x3c];
-    FreeCameraPoint2 UpDown;  // 3C
+    BSTPoint2_float_BSTPointDefaultOps_float UpDown;  // 3C
     uint8_t unk44[0x10];
     uint16_t iWorldZDirection;             // 54
 };
@@ -114,15 +114,15 @@ public:
     void GetRotation(void* rotation);
 
     uint8_t unk00[0x34];
-    float   yaw;   // 0x34
-    float   pitch; // 0x38
+    float   Rotation_x;   // 0x34
+    float   Rotation_y; // 0x38
 };
 
 // Virtual slot 12: the camera rotation from its pitch and yaw.
 void FreeCameraState::GetRotation(void* arRotation)
 {
     NiMatrix3 rotMat;
-    NiMatrix3_FromEulerAnglesZXY(&rotMat, pitch, yaw, 0.0f);
+    NiMatrix3_FromEulerAnglesZXY(&rotMat, Rotation_y, Rotation_x, 0.0f);
     NiQuaternion_FromRotation(arRotation, &rotMat);
 }
 }   // namespace ns_FreeCameraState_GetRotation
@@ -267,10 +267,10 @@ public:
         kRight = 0xC,
     };
 
-    THUMBSTICK_ID thumbstick;
-    bool handled;
-    float x;
-    float y;
+    THUMBSTICK_ID iIDCode;
+    bool bDisabled;
+    float fXValue;
+    float fYValue;
 };
 
 class FreeCameraState {
@@ -291,19 +291,19 @@ private:
     };
 
     char cameraState[0x3c];
-    NiPoint2 moveInput;
-    NiPoint2 lookInput;
+    NiPoint2 LeftThumbstick;
+    NiPoint2 RightThumbstick;
 };
 
 // src: PC_PDB_2019 0x141245870
 void FreeCameraState::HandleEvent(const ThumbstickEvent* apEvent) {
     if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->useGamepadForFreeCamera) {
-        switch (apEvent->thumbstick) {
+        switch (apEvent->iIDCode) {
         case ThumbstickEvent::kLeft:
-            moveInput = NiPoint2(apEvent->x, apEvent->y);
+            LeftThumbstick = NiPoint2(apEvent->fXValue, apEvent->fYValue);
             break;
         case ThumbstickEvent::kRight:
-            lookInput = NiPoint2(apEvent->x, apEvent->y);
+            RightThumbstick = NiPoint2(apEvent->fXValue, apEvent->fYValue);
             break;
         }
     }

@@ -32,16 +32,16 @@ class TESUseWeaponPackageData : public TESPackageData {
 public:
     virtual ~TESUseWeaponPackageData();
 
-    UseWeaponData* weaponData;
-    PackageLocation* target;
+    UseWeaponData* pAttackTarget;
+    PackageLocation* pTargetLocation;
 };
 
 TESUseWeaponPackageData::~TESUseWeaponPackageData() {
-    if (UseWeaponData* data = weaponData) {
+    if (UseWeaponData* data = pAttackTarget) {
         PackageTarget_dtor(data);
         GetMemoryManager().Deallocate(data, false);
     }
-    weaponData = 0;
-    delete target;
-    target = 0;
+    pAttackTarget = 0;
+    delete pTargetLocation;
+    pTargetLocation = 0;
 }

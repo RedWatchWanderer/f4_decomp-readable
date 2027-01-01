@@ -209,9 +209,9 @@ class BGSSaveLoadChangesMap
 public:
     struct Entry
     {
-        unsigned int key;
+        unsigned int Key;
         unsigned int pad004;
-        BGSFormChanges value;
+        BGSFormChanges Value;
         Entry* pNext;
     };
 
@@ -225,19 +225,19 @@ public:
 
     struct Iterator
     {
-        Iterator() : pos(0), end(0) {}
-        Iterator(Entry* pCur, Entry* pEnd) : pos(pCur), end(pEnd) {}
-        bool AtEmpty() const { return pos < end && pos->pNext == 0; }
+        Iterator() : pCurr(0), end(0) {}
+        Iterator(Entry* pCur, Entry* pEnd) : pCurr(pCur), end(pEnd) {}
+        bool AtEmpty() const { return pCurr < end && pCurr->pNext == 0; }
         Iterator& operator++()
         {
             do
             {
-                ++pos;
-            } while (pos < end && pos->pNext == 0);
+                ++pCurr;
+            } while (pCurr < end && pCurr->pNext == 0);
             return *this;
         }
-        bool operator!=(const Iterator& kOther) const { return pos != kOther.pos; }
-        Entry* pos;
+        bool operator!=(const Iterator& kOther) const { return pCurr != kOther.pCurr; }
+        Entry* pCurr;
         Entry* end;
     };
 
@@ -247,9 +247,9 @@ public:
         if (pTable)
         {
             it.end = pTable + uiSize;
-            it.pos = pTable;
+            it.pCurr = pTable;
             while (it.AtEmpty())
-                ++it.pos;
+                ++it.pCurr;
         }
         return it;
     }
@@ -264,10 +264,10 @@ public:
     }
     void GetNextPos(Iterator& it, unsigned int& aiFormID, BGSFormChanges& aChanges)
     {
-        if (it.pos)
+        if (it.pCurr)
         {
-            aiFormID = it.pos->key;
-            aChanges = it.pos->value;
+            aiFormID = it.pCurr->Key;
+            aChanges = it.pCurr->Value;
         }
         ++it;
     }

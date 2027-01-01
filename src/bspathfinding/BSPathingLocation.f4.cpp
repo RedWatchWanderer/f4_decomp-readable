@@ -90,8 +90,8 @@ public:
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:
     virtual ~BSNavmesh();
-    BSTArray<BSNavmeshVertex> vertices;
-    BSTArray<BSNavmeshTriangle> triangles;
+    BSTArray<BSNavmeshVertex> Vertices;
+    BSTArray<BSNavmeshTriangle> Triangles;
 };
 
 class BSNavmeshInfo {
@@ -100,13 +100,13 @@ public:
 };
 
 struct BSFastNavmeshTriHandle {
-    BSNavmesh* mesh;
-    uint16_t triangleIndex;
+    BSNavmesh* pNavMesh;
+    uint16_t usTriangle;
 };
 
 struct BSFastNavmeshTriLocation {
     BSFastNavmeshTriHandle handle;
-    NiPoint3 position;
+    NiPoint3 Location;
 };
 
 class BSPathingLocation {
@@ -115,12 +115,12 @@ public:
     bool GetFastNavMeshTriLocation(BSFastNavmeshTriLocation& location) const
     {
         bool found = false;
-        if (navmeshInfo && triangleIndex != 0xffff) {
+        if (pNavMesh && usTriangle != 0xffff) {
             BSTSmartPointer<BSNavmesh> mesh;
-            if (navmeshInfo->GetNavMesh(mesh)) {
-                location.handle.mesh = mesh.get();
-                location.handle.triangleIndex = triangleIndex;
-                location.position = position;
+            if (pNavMesh->GetNavMesh(mesh)) {
+                location.handle.pNavMesh = mesh.get();
+                location.handle.usTriangle = usTriangle;
+                location.Location = Location;
                 found = true;
             }
         }
@@ -129,23 +129,23 @@ public:
 
 private:
     enum { kIgnoreCell = 2 };
-    NiPoint3 position;
-    const BSNavmeshInfo* navmeshInfo;
-    const BSTArray<const BSNavmeshInfo*>* navmeshInfos;
-    BSTSmartPointer<BSPathingCell> cell;
-    uint16_t triangleIndex;
-    uint8_t flags;
+    NiPoint3 Location;
+    const BSNavmeshInfo* pNavMesh;
+    const BSTArray<const BSNavmeshInfo*>* pNavMeshes;
+    BSTSmartPointer<BSPathingCell> spCell;
+    uint16_t usTriangle;
+    uint8_t uiFlags;
 };
 
 // src: PC_PDB_2019 0x14248a8d0
 bool BSPathingLocation::GetIsValid() const
 {
     bool valid = false;
-    if ((flags & kIgnoreCell) > 0u || (cell && cell->IsValid())) {
+    if ((uiFlags & kIgnoreCell) > 0u || (spCell && spCell->IsValid())) {
         BSFastNavmeshTriLocation triLoc;
-        if (GetFastNavMeshTriLocation(triLoc) && triLoc.handle.mesh &&
-            triLoc.handle.mesh->triangles.size > triLoc.handle.triangleIndex) {
-            const BSNavmeshTriangle& triangle = triLoc.handle.mesh->triangles[triLoc.handle.triangleIndex];
+        if (GetFastNavMeshTriLocation(triLoc) && triLoc.handle.pNavMesh &&
+            triLoc.handle.pNavMesh->Triangles.size > triLoc.handle.usTriangle) {
+            const BSNavmeshTriangle& triangle = triLoc.handle.pNavMesh->Triangles[triLoc.handle.usTriangle];
             if (!triangle.IsDisabled()) {
                 const uint16_t first = triangle.vertices[0];
                 const uint16_t second = triangle.vertices[1];
@@ -153,9 +153,9 @@ bool BSPathingLocation::GetIsValid() const
                 const float maxAbove = 180.0f;
                 const float maxBelow = 64.0f;
                 float deltaHeight = FLT_MAX;
-                const BSNavmeshVertex* vertices = static_cast<const BSNavmeshVertex*>(triLoc.handle.mesh->vertices.data);
+                const BSNavmeshVertex* vertices = static_cast<const BSNavmeshVertex*>(triLoc.handle.pNavMesh->Vertices.data);
                 if (BSNavmeshMath::IsPointInsideTriangle(vertices[first].position, vertices[second].position,
-                        vertices[third].position, triLoc.position, deltaHeight, maxAbove, maxBelow))
+                        vertices[third].position, triLoc.Location, deltaHeight, maxAbove, maxBelow))
                     valid = true;
             }
         }
@@ -181,14 +181,14 @@ struct ScrapGrowth {
 struct BSNavmeshInfo {
   char locationAndDoors[24];
   unsigned *pAdjacentMeshesA;
-  unsigned *dynamicMeshes;
-  unsigned dynamicCapacity;
+  unsigned *AdjacentDynamicMeshesA_pBuffer;
+  unsigned AdjacentDynamicMeshesA_iAllocSize;
   unsigned dynamicReserved;
-  unsigned dynamicCount;
+  unsigned AdjacentDynamicMeshesA_iSize;
   unsigned arrayReserved;
   unsigned short usConnectedDoorCount, usAdjacentMeshCount;
   unsigned short adjacentCount() const {
-    return (unsigned short)(usAdjacentMeshCount + dynamicCount);
+    return (unsigned short)(usAdjacentMeshCount + AdjacentDynamicMeshesA_iSize);
   }
   unsigned adjacentID(unsigned short i) const {
     unsigned id = 0;
@@ -197,8 +197,8 @@ struct BSNavmeshInfo {
         id = pAdjacentMeshesA[i];
     } else {
       i -= usAdjacentMeshCount;
-      if (i < dynamicCount)
-        id = dynamicMeshes[i];
+      if (i < AdjacentDynamicMeshesA_iSize)
+        id = AdjacentDynamicMeshesA_pBuffer[i];
     }
     return id;
   }
@@ -290,7 +290,7 @@ bool BSPathingLocation::AreAllMeshesReachable() const {
           Mesh node = static_cast<Mesh *>(reachableMeshes.data)[i];
           const BSNavmeshInfo &info = *node;
           const unsigned short edges =
-              (unsigned short)(info.usAdjacentMeshCount + info.dynamicCount);
+              (unsigned short)(info.usAdjacentMeshCount + info.AdjacentDynamicMeshesA_iSize);
           for (unsigned short j = 0; j < edges; ++j) {
             BSNavmeshInfoMap *map = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
             Mesh mesh = map->GetNavMeshInfo(node->adjacentID(j));

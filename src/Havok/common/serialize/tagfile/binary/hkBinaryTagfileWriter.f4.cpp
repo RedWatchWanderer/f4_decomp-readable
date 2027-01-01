@@ -73,16 +73,16 @@ struct ObjectInfo {
   int classIndex, flags;
 };
 class Writer {
-  hkOArchive m_archive;
-  StringMap m_classes, m_strings;
-  int m_nextClass;
+  hkOArchive m_oa;
+  StringMap m_writtenStrings, m_doneClasses;
+  int m_currentRememberTag;
   ObjectMap m_objects;
-  hkArray<char, TempMemory> m_buffer;
-  hkArray<ObjectInfo, TempMemory> m_infos;
+  hkArray<char, TempMemory> m_bitfieldBuf;
+  hkArray<ObjectInfo, TempMemory> m_details;
   hkTagfileWriter::AddDataObjectListener *m_listener;
-  ObjectMap m_replacements;
-  hkArray<void *, TempMemory> m_referenced;
-  void *m_world;
+  ObjectMap m_listenerCache_m_indexFromHandle;
+  hkArray<void *, TempMemory> m_listenerCache_m_cachedObjects;
+  void *m_log;
   const hkTagfileWriter::Options &m_options;
 
 public:
@@ -93,15 +93,15 @@ public:
 Writer::Writer(hkStreamWriter *sw,
                hkTagfileWriter::AddDataObjectListener *listener,
                const hkTagfileWriter::Options &options)
-    : m_archive(sw, false), m_nextClass(1), m_listener(listener), m_world(0),
+    : m_oa(sw, false), m_currentRememberTag(1), m_listener(listener), m_log(0),
       m_options(options) {
-  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&m_strings, reinterpret_cast<hkUlong>(""), 0);
-  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&m_classes, reinterpret_cast<hkUlong>(""), 0);
+  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&m_doneClasses, reinterpret_cast<hkUlong>(""), 0);
+  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&m_writtenStrings, reinterpret_cast<hkUlong>(""), 0);
   hkDataObject_Handle nullObject = {0, 0};
   hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(&m_objects, hkContainerHeapAllocator::s_alloc, nullObject, 0);
-  m_buffer.reserve(512);
-  m_infos.reserve(128);
-  ObjectInfo &info = m_infos.expandOne();
+  m_bitfieldBuf.reserve(512);
+  m_details.reserve(128);
+  ObjectInfo &info = m_details.expandOne();
   info.handle = nullObject;
   info.classIndex = -1;
   info.flags = 0;
@@ -665,18 +665,18 @@ namespace
 				if (m_listener && !object.isNull())
 				{
 					hkDataObject_Handle h = object.getHandle();
-					int index = m_handleToIndex.getWithDefault(h, -1);
+					int index = m_indexFromHandle.getWithDefault(h, -1);
 					if (index != -1)
 					{
-						return hkDataObject(m_objects[index]->getImplementation());
+						return hkDataObject(m_cachedObjects[index]->getImplementation());
 					}
 				}
 				return hkDataObject(object);
 			}
 
 			void* m_listener;
-			hkMapBase<hkDataObject_Handle, int, HandleOps> m_handleToIndex;
-			hkArrayBase<hkDataObject*> m_objects;
+			hkMapBase<hkDataObject_Handle, int, HandleOps> m_indexFromHandle;
+			hkArrayBase<hkDataObject*> m_cachedObjects;
 		};
 
 		void writeInt(hkInt64 value);
@@ -2973,18 +2973,18 @@ namespace
 				if (m_listener && !object.isNull())
 				{
 					hkDataObject_Handle h = object.getHandle();
-					int index = m_handleToIndex.getWithDefault(h, -1);
+					int index = m_indexFromHandle.getWithDefault(h, -1);
 					if (index != -1)
 					{
-						return hkDataObject(m_objects[index]->getImplementation());
+						return hkDataObject(m_cachedObjects[index]->getImplementation());
 					}
 				}
 				return hkDataObject(object);
 			}
 
 			void* m_listener;
-			hkMapBase<hkDataObject_Handle, int, HandleOps> m_handleToIndex;
-			hkArrayBase<hkDataObject*> m_objects;
+			hkMapBase<hkDataObject_Handle, int, HandleOps> m_indexFromHandle;
+			hkArrayBase<hkDataObject*> m_cachedObjects;
 		};
 
 		void writeInt(hkInt64 value);

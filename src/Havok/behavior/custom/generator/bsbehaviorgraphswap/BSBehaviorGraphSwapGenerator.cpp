@@ -39,7 +39,7 @@ public:
     virtual ~hkbNode();
 
     char unk08[0x30 - 0x08];
-    uint64_t flags;   // 30
+    uint64_t m_userData;   // 30
     char unk38[0x50 - 0x38];
 };
 
@@ -56,10 +56,10 @@ class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode
 {
 public:
-    hkbGenerator(int nodeType) : hkbNode(nodeType), m_syncInfo(0) { flags |= 1; }
+    hkbGenerator(int nodeType) : hkbNode(nodeType), m_syncInfo(0) { m_userData |= 1; }
     virtual ~hkbGenerator();
 
-    hkbGeneratorPartitionInfo unk50;          // 50
+    hkbGeneratorPartitionInfo m_partitionInfo;          // 50
     hkbGeneratorSyncInfo* m_syncInfo;                    // 78
 };
 
@@ -71,10 +71,10 @@ public:
     virtual ~BSBehaviorGraphSwapGenerator();
 
     char unk80[0x90 - 0x80];
-    hkbGenerator* swapGenerator;            // 90
+    hkbGenerator* m_pDefaultGenerator;            // 90
 };
 
-BSBehaviorGraphSwapGenerator::BSBehaviorGraphSwapGenerator() : hkbGenerator(0x16), swapGenerator(0)
+BSBehaviorGraphSwapGenerator::BSBehaviorGraphSwapGenerator() : hkbGenerator(0x16), m_pDefaultGenerator(0)
 {
 }
 }   // namespace ns_BSBehaviorGraphSwapGenerator_ctor
@@ -252,7 +252,7 @@ struct ChildrenInfo {
 
 struct Node {
     uint8_t pad00[0x90];
-    void* m_child;
+    void* m_pDefaultGenerator;
 
     void getChildren(int flags, ChildrenInfo& childrenInfo);
 };
@@ -261,9 +261,9 @@ struct Node {
 // src: PC_PDB_2019 0x1418a4910
 void Node::getChildren(int flags, ChildrenInfo& childrenInfo) {
     (void)flags;
-    if (m_child != 0) {
+    if (m_pDefaultGenerator != 0) {
         childrenInfo.m_childInfos->setSize(1);
-        childrenInfo.m_childInfos->m_data[0].m_node = m_child;
+        childrenInfo.m_childInfos->m_data[0].m_node = m_pDefaultGenerator;
         childrenInfo.m_childInfos->m_data[0].m_syncToParent = 1;
     }
 }

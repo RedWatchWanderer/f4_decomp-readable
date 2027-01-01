@@ -95,7 +95,7 @@ public:
 };
 
 struct ActiveEffectIcon {
-  unsigned uiFrame;
+  unsigned eIcon;
   int eColor;
 };
 enum EffectIconColor {};
@@ -108,32 +108,32 @@ struct PlayerActiveEffectIcons {
 };
 
 template <class T> struct BSTOptional {
-  BSTOptional(const BSTOptional& o) throw() : engaged(false) {
-    if (o.engaged) {
-      new (storage) T(*reinterpret_cast<const T*>(o.storage));
-      engaged = true;
+  BSTOptional(const BSTOptional& o) throw() : hasValue(false) {
+    if (o.hasValue) {
+      new (AlignedBuffer) T(*reinterpret_cast<const T*>(o.AlignedBuffer));
+      hasValue = true;
     }
   }
-  T* operator->() throw() { return reinterpret_cast<T*>(storage); }
-  __declspec(align(8)) char storage[sizeof(T)];
-  bool engaged;
+  T* operator->() throw() { return reinterpret_cast<T*>(AlignedBuffer); }
+  __declspec(align(8)) char AlignedBuffer[sizeof(T)];
+  bool hasValue;
 };
 
 template <class T> struct BSTValueEventSinkData {
-  BSTOptional<T> value;
-  bool changed;
+  BSTOptional<T> OptionalValue;
+  bool EventReceived;
 };
 
 template <class E> class BSTValueEventSink : public BSTEventSink<E> {
 public:
   __forceinline BSTValueEventSinkData<PlayerActiveEffectIcons> ConsumeData() throw() {
-    BSAutoLock<BSSpinLock> locker(lock);
-    BSTValueEventSinkData<PlayerActiveEffectIcons> copy(data);
-    data.changed = false;
+    BSAutoLock<BSSpinLock> locker(DataLock);
+    BSTValueEventSinkData<PlayerActiveEffectIcons> copy(EventDataStruct);
+    EventDataStruct.EventReceived = false;
     return copy;
   }
-  BSTValueEventSinkData<PlayerActiveEffectIcons> data;
-  BSSpinLock lock;
+  BSTValueEventSinkData<PlayerActiveEffectIcons> EventDataStruct;
+  BSSpinLock DataLock;
 };
 
 class BSGFxObject {
@@ -193,17 +193,17 @@ void HUDActiveEffectsDisplay::UpdateDisplayObject()
 {
   HUDComponentBase::UpdateDisplayObject();
   BSTValueEventSinkData<PlayerActiveEffectIcons> sinkCopy(CurrentActiveEffectIcons.ConsumeData());
-  if (sinkCopy.changed) {
-    bool bhasIcons = sinkCopy.value.engaged && sinkCopy.value->HasIcons();
+  if (sinkCopy.EventReceived) {
+    bool bhasIcons = sinkCopy.OptionalValue.hasValue && sinkCopy.OptionalValue->HasIcons();
     SetWidgetDisplayEnabled(bhasIcons);
     BSScrapArray<ActiveEffectIcon> effectIconsA;
     if (bhasIcons)
-      sinkCopy.value->GetIconArray(effectIconsA);
+      sinkCopy.OptionalValue->GetIconArray(effectIconsA);
     for (unsigned int i = 0; i < ActiveEffectClipsA.size; ++i) {
       BSGFxShaderFXTarget* pclip = ActiveEffectClipsA[i].get();
       if (i < effectIconsA.size) {
         ActiveEffectIcon& icon = effectIconsA[effectIconsA.size - i - 1];
-        pclip->SetMemberUInt("IconFrame", icon.uiFrame);
+        pclip->SetMemberUInt("IconFrame", icon.eIcon);
         SetIconColor(*pclip, (EffectIconColor)icon.eColor);
       } else {
         pclip->SetMemberUInt("IconFrame", 1);
@@ -712,24 +712,24 @@ void BSTGlobalEvent_RegisterSink_PlayerActiveEffectIconsEvent(RegistryListener* 
 // @f4 0x140a07aa0  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_ActiveEffectIcon_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSScrapArray_ActiveEffectIcon {
 public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
+    void* pScrapHeap;          // +0x00
+    void* pBuffer;          // +0x08
+    uint32_t uiAllocSize;       // +0x10
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSScrapArray_ActiveEffectIcon_ctor();
+    BSScrapArray_ActiveEffectIcon* BSScrapArray_ActiveEffectIcon_ctor();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSScrapArray_ActiveEffectIcon_ctor()
+BSScrapArray_ActiveEffectIcon* BSScrapArray_ActiveEffectIcon::BSScrapArray_ActiveEffectIcon_ctor()
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&f18);
     return this;
 }
@@ -766,24 +766,24 @@ Obj* BSTArray_ctor_BSTValueRequestEvent_PlayerActiveEffectIconsEvent(Obj* self)
 // @f4 0x140a07b10  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSTArray_ActiveEffectIcon_BSScrapArrayAllocator {
 public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
+    void* pScrapHeap;          // +0x00
+    void* pBuffer;          // +0x08
+    uint32_t uiAllocSize;       // +0x10
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_ctor();
+    BSTArray_ActiveEffectIcon_BSScrapArrayAllocator* BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_ctor();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_ctor()
+BSTArray_ActiveEffectIcon_BSScrapArrayAllocator* BSTArray_ActiveEffectIcon_BSScrapArrayAllocator::BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_ctor()
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&f18);
     return this;
 }
@@ -830,18 +830,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A07B90 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_PlayerActiveEffectIconsEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A07B90();
+    BSTEventSource_PlayerActiveEffectIconsEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A07B90::LockedLists140A07B90() : flag(false)
+BSTEventSource_PlayerActiveEffectIconsEvent::BSTEventSource_PlayerActiveEffectIconsEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_PlayerActiveEffectIconsEvent_ctor
@@ -873,18 +873,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A07C00 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSTValueRequestEvent_PlayerActiveEffectIconsEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A07C00();
+    BSTEventSource_BSTValueRequestEvent_PlayerActiveEffectIconsEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A07C00::LockedLists140A07C00() : flag(false)
+BSTEventSource_BSTValueRequestEvent_PlayerActiveEffectIconsEvent::BSTEventSource_BSTValueRequestEvent_PlayerActiveEffectIconsEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerActiveEffectIconsEvent_ctor
@@ -929,12 +929,12 @@ public: // members
     BSTValueEventSink_PlayerActiveEffectIconsEvent();
 
     SinkVtableSlot vtable;
-    uint8_t value[0x20];
+    uint8_t EventDataStruct_OptionalValue_AlignedBuffer[0x20];
     SinkFlag hasValue;
     uint8_t pad29[7];
-    SinkFlag pending;
+    SinkFlag EventDataStruct_EventReceived;
     uint8_t pad31[7];
-    SinkLock lock;
+    SinkLock DataLock;
 };
 
 // the value event source and the value request source this sink registers with, created on first use
@@ -1050,20 +1050,20 @@ public:
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;  // Scaleform::Memory::pGlobalHeap (reasoned name)
 
 // src: reasoned name (Scaleform::ArrayDataBase): the block of items and how many there are.
-struct ScaleformArrayData {
-    void* data;     // 00
-    uint64_t size;  // 08
+struct Scaleform_ArrayCPP_Scaleform_GFx_MemberValue_2 {
+    void* Data_Data;     // 00
+    uint64_t Data_Size;  // 08
 };
 
 void Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(void* items, uint64_t count);  // destroys count items
 
 // src: reasoned name (Scaleform::ArrayDataBase<T>::~ArrayDataBase, one instance of the template, written out as a
 // free function). Destroys the items, then frees the block to the global heap when there is one.
-void Scaleform_ArrayCPP_dtor_MemberValue(ScaleformArrayData* array)
+void Scaleform_ArrayCPP_dtor_MemberValue(Scaleform_ArrayCPP_Scaleform_GFx_MemberValue_2* array)
 {
-    Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(array->data, array->size);
-    if (array->data) {
-        Scaleform_Memory_pGlobalHeap->Free(array->data);
+    Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(array->Data_Data, array->Data_Size);
+    if (array->Data_Data) {
+        Scaleform_Memory_pGlobalHeap->Free(array->Data_Data);
     }
 }
 }   // namespace ns_Scaleform_ArrayCPP_dtor_MemberValue
@@ -1092,20 +1092,20 @@ public:
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;  // Scaleform::Memory::pGlobalHeap (reasoned name)
 
 // src: reasoned name (Scaleform::ArrayDataBase): the block of items and how many there are.
-struct ScaleformArrayData {
-    void* data;     // 00
-    uint64_t size;  // 08
+struct Scaleform_ArrayData {
+    void* Data;     // 00
+    uint64_t Size;  // 08
 };
 
 void Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(void* items, uint64_t count);  // destroys count items
 
 // src: reasoned name (Scaleform::ArrayDataBase<T>::~ArrayDataBase, one instance of the template, written out as a
 // free function). Destroys the items, then frees the block to the global heap when there is one.
-void Scaleform_ArrayData_dtor_MemberValue(ScaleformArrayData* array)
+void Scaleform_ArrayData_dtor_MemberValue(Scaleform_ArrayData* array)
 {
-    Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(array->data, array->size);
-    if (array->data) {
-        Scaleform_Memory_pGlobalHeap->Free(array->data);
+    Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(array->Data, array->Size);
+    if (array->Data) {
+        Scaleform_Memory_pGlobalHeap->Free(array->Data);
     }
 }
 }   // namespace ns_Scaleform_ArrayData_dtor_MemberValue
@@ -1134,20 +1134,20 @@ public:
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;  // Scaleform::Memory::pGlobalHeap (reasoned name)
 
 // src: reasoned name (Scaleform::ArrayDataBase): the block of items and how many there are.
-struct ScaleformArrayData {
-    void* data;     // 00
-    uint64_t size;  // 08
+struct Scaleform_ArrayDataBase {
+    void* Data;     // 00
+    uint64_t Size;  // 08
 };
 
 void Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(void* items, uint64_t count);  // destroys count items
 
 // src: reasoned name (Scaleform::ArrayDataBase<T>::~ArrayDataBase, one instance of the template, written out as a
 // free function). Destroys the items, then frees the block to the global heap when there is one.
-void Scaleform_ArrayDataBase_dtor_MemberValue(ScaleformArrayData* array)
+void Scaleform_ArrayDataBase_dtor_MemberValue(Scaleform_ArrayDataBase* array)
 {
-    Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(array->data, array->size);
-    if (array->data) {
-        Scaleform_Memory_pGlobalHeap->Free(array->data);
+    Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(array->Data, array->Size);
+    if (array->Data) {
+        Scaleform_Memory_pGlobalHeap->Free(array->Data);
     }
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_MemberValue
@@ -1228,23 +1228,23 @@ void BSTEventSinkBSTValueRequestEventPlayerActiveEffectIconsEventPtrArray::BSTAr
 
 // @f4 0x140a081e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_ActiveEffectIcon_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_ActiveEffectIcon_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_dtor()
+void BSTArray_ActiveEffectIcon_BSScrapArrayAllocator::BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -1298,7 +1298,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_PlayerActiveEffectIconsEvent
 {
     void *unk00;
     ArrayStub first;
@@ -1320,7 +1320,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_PlayerActiveEffectIconsEvent_dtor()
+void BSTEventSource_PlayerActiveEffectIconsEvent::BSTEventSource_PlayerActiveEffectIconsEvent_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -1343,11 +1343,11 @@ extern "C" {
     void BSTArrayHeapAllocator_dtor(ArrayStorage*);
 }
 
-struct ArrayGroup {
+struct BSTEventSource_BSTValueRequestEvent_PlayerActiveEffectIconsEvent {
     void* dispatch;
-    ArrayStorage primary;
-    ArrayStorage secondary;
-    ArrayStorage pending;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 inline void DestroyArray(ArrayStorage& storage)
@@ -1360,11 +1360,11 @@ inline void DestroyArray(ArrayStorage& storage)
     BSTArrayHeapAllocator_dtor(&storage);
 }
 
-void BSTEventSource_BSTValueRequestEvent_PlayerActiveEffectIconsEvent_dtor(ArrayGroup* group)
+void BSTEventSource_BSTValueRequestEvent_PlayerActiveEffectIconsEvent_dtor(BSTEventSource_BSTValueRequestEvent_PlayerActiveEffectIconsEvent* group)
 {
-    DestroyArray(group->pending);
-    DestroyArray(group->secondary);
-    DestroyArray(group->primary);
+    DestroyArray(group->pPendingUnregistersA);
+    DestroyArray(group->pPendingRegistersA);
+    DestroyArray(group->pSinksA);
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerActiveEffectIconsEvent_dtor
 
@@ -1771,8 +1771,8 @@ public:
 };
 
 // src: reasoned name (a unique-pointer holder: one owned object).
-struct OwnedObjectHolder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 };
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -1782,10 +1782,10 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 
 // src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one owned object, written out).
 // Deletes the object, and returns the holder's memory to the engine heap when bit 0 of flags is set.
-OwnedObjectHolder* std_unique_ptr_scalar_deleting_dtor_BSGFxShaderFXTarget(OwnedObjectHolder* holder, uint32_t flags)
+std_unique_ptr_BSGFxShaderFXTarget* std_unique_ptr_scalar_deleting_dtor_BSGFxShaderFXTarget(std_unique_ptr_BSGFxShaderFXTarget* holder, uint32_t flags)
 {
-    if (holder->object) {
-        delete holder->object;
+    if (holder->_Myptr) {
+        delete holder->_Myptr;
     }
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1840,10 +1840,10 @@ public:
         void ObjectRelease(Value* value, void* object);
     };
 
-    ObjectInterface* pObj;    // +0x00
-    unsigned int     flags;   // +0x08
+    ObjectInterface* pObjectInterface;    // +0x00
+    unsigned int     Type;   // +0x08
     unsigned int     pad0;    // +0x0c
-    void*            handle;  // +0x10
+    void*            mValue;  // +0x10
 };
 
 // The string node whose low pointer bits tag the value.
@@ -1875,13 +1875,13 @@ void* Scaleform_GFx_MemberValue_scalar_deleting_dtor(void* pthis, unsigned int f
     char* self = (char*)pthis;
     Scaleform::GFx::Value* val = (Scaleform::GFx::Value*)(self + 8);
 
-    unsigned int tf = val->flags;
+    unsigned int tf = val->Type;
     if (((tf >> 6) & 1) ? true : false)
     {
-        val->pObj->ObjectRelease(val, val->handle);
-        val->pObj = 0;
+        val->pObjectInterface->ObjectRelease(val, val->mValue);
+        val->pObjectInterface = 0;
     }
-    val->flags = 0;
+    val->Type = 0;
 
     Scaleform::GFx::StringNode* node =
         (Scaleform::GFx::StringNode*)(*(unsigned __int64*)self & ~3ULL);
@@ -2183,14 +2183,14 @@ struct BSGFxShaderFXTarget
     virtual void unknown000(int value) = 0;
 };
 
-struct PointerArray
+struct BSTArray
 {
-    BSGFxShaderFXTarget** elements;
+    BSGFxShaderFXTarget** pBuffer;
 };
 
-void BSTArray_DestructItems_unique_ptr_BSGFxShaderFXTarget(PointerArray* array, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_DestructItems_unique_ptr_BSGFxShaderFXTarget(BSTArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSGFxShaderFXTarget** current = array->elements + aiStartIndex;
+    BSGFxShaderFXTarget** current = array->pBuffer + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         BSGFxShaderFXTarget* object = *current;
@@ -2419,59 +2419,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_BSTValueRequestEvent_PlayerActiveEffectIconsEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSTValueRequestEvent_PlayerActiveEffectIconsEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_BSTValueRequestEvent_PlayerActiveEffectIconsEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BSTValueRequestEvent_PlayerActiveEffectIconsEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_PlayerActiveEffectIconsEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSTValueRequestEvent_PlayerActiveEffectIconsEvent::BSTEventSource_BSTValueRequestEvent_PlayerActiveEffectIconsEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerActiveEffectIconsEvent_Notify
 
@@ -2609,13 +2609,13 @@ StaticObject* BSTSingletonSDMOpStaticBuffer_QBuffer_BSTValueRequestEvent()
 // src: reasoned name. An object with a uint8_t field at +0x28.
 struct FieldHolder_u8_28 {
     char unk00[0x28];
-    uint8_t field;  // 28
+    uint8_t EventReceived;  // 28
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
 uint8_t BSTValueEventSink_BSTEventValueData_QEventReceived(const FieldHolder_u8_28* holder)
 {
-    return holder->field;
+    return holder->EventReceived;
 }
 
 // @f4 0x140a09620  bscore/BSTValueEvent.h:136
@@ -2629,30 +2629,30 @@ void* BSTValueEvent_PlayerActiveEffectIcons_QEventValue(void* object)
 // @f4 0x140a09630  bscore/BSTOptional.h:337
 namespace ns_BSTOptional_PlayerActiveEffectIcons_QHasValue {
 // src: reasoned name. An object with a uint8_t field at +0x20.
-struct FieldHolder_u8_20 {
+struct BSTOptional_PlayerActiveEffectIcons {
     char unk00[0x20];
-    uint8_t field;  // 20
+    uint8_t hasValue;  // 20
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-uint8_t BSTOptional_PlayerActiveEffectIcons_QHasValue(const FieldHolder_u8_20* holder)
+uint8_t BSTOptional_PlayerActiveEffectIcons_QHasValue(const BSTOptional_PlayerActiveEffectIcons* holder)
 {
-    return holder->field;
+    return holder->hasValue;
 }
 }   // namespace ns_BSTOptional_PlayerActiveEffectIcons_QHasValue
 
 // @f4 0x140a09640  bscore/BSTValueEvent.h:174
 namespace ns_BSTValueEventSink_BSTEventValueData_QHasValue {
 // src: reasoned name. An object with a uint8_t field at +0x20.
-struct FieldHolder_u8_20 {
+struct BSTValueEventSink_PlayerActiveEffectIconsEvent_BSTEventValueData {
     char unk00[0x20];
-    uint8_t field;  // 20
+    uint8_t OptionalValue_hasValue;  // 20
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-uint8_t BSTValueEventSink_BSTEventValueData_QHasValue(const FieldHolder_u8_20* holder)
+uint8_t BSTValueEventSink_BSTEventValueData_QHasValue(const BSTValueEventSink_PlayerActiveEffectIconsEvent_BSTEventValueData* holder)
 {
-    return holder->field;
+    return holder->OptionalValue_hasValue;
 }
 }   // namespace ns_BSTValueEventSink_BSTEventValueData_QHasValue
 
@@ -2793,22 +2793,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_PlayerActiveEffectIconsEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_PlayerActiveEffectIconsEvent_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_PlayerActiveEffectIconsEvent_RegisterSink(BSTEventSource_PlayerActiveEffectIconsEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -2838,10 +2838,10 @@ void BSTEventSource_PlayerActiveEffectIconsEvent_RegisterSink(EventSinkLists* so
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingUnregistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_PlayerActiveEffectIconsEvent_RegisterSink
 
@@ -2966,11 +2966,11 @@ struct BSTEventSink;
 // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     void UnregisterSink(BSTEventSink* sink);
 };
@@ -2980,25 +2980,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTEventSink_PlayerActiveEffectIconsEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_PlayerActiveEffectIconsEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_PlayerActiveEffectIconsEvent_UnregisterSink
 

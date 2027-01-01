@@ -47,10 +47,10 @@ namespace ns_BGSBodyPartData_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -60,10 +60,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BGSBodyPartData_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -129,13 +129,13 @@ public:
     uint64_t pAddonsA;
     uint64_t unk48;
     uint64_t unk50;
-    BGSBodyPart* parts[26];  // 58
+    BGSBodyPart* pPartArray[26];  // 58
 };
 
 // Empties the body part table.
 void BGSBodyPartData::InitializeData()
 {
-    memset(parts, 0, sizeof(parts));
+    memset(pPartArray, 0, sizeof(pPartArray));
 }
 }   // namespace ns_BGSBodyPartData_InitializeData
 
@@ -171,9 +171,9 @@ public:
     bool GetChunkData(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -343,10 +343,10 @@ public:
     bool Load(TESFile* file);                            // loads the part from its chunks
 
     uint8_t pad000[0x18];
-    HitReactionData m_names[5];   // 018
+    HitReactionData RuntimeHitReactionData[5];   // 018
     uint8_t pad040[0x114 - 0x40];
-    uint8_t m_flags;                // 114
-    uint8_t m_type;                 // 115
+    uint8_t Data_cFlags;                // 114
+    uint8_t Data_cType;                 // 115
     uint8_t pad116[0x150 - 0x116];
 };
 
@@ -356,8 +356,8 @@ class BGSBodyPartData : public TESForm, public TESModel, public BGSPreloadable
 public:
     bool Load(TESFile* file);
 
-    BGSBodyPart* m_parts[26];               // 058
-    HitReactionData m_names[5];           // 128
+    BGSBodyPart* pPartArray[26];               // 058
+    HitReactionData DefaultHitReactionData[5];           // 128
 };
 
 // src: RTTI (BGSBodyPartData vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
@@ -376,9 +376,9 @@ bool BGSBodyPartData::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -419,22 +419,22 @@ bool BGSBodyPartData::Load(TESFile* apFile)
             if (next == CHUNK_RAGA || next == CHUNK_PNAM || next == CHUNK_BPNN || next == CHUNK_BPTN)
                 skipNext = true;
             if (ppart) {
-                const uint32_t type = ppart->m_type;
+                const uint32_t type = ppart->Data_cType;
                 if (type <= 25) {
-                    BGSBodyPart* old = m_parts[type];
+                    BGSBodyPart* old = pPartArray[type];
                     if (old) {
                         old->BGSBodyPart_dtor();
                         GetMemoryManager().Deallocate(old, false);
                     }
-                    m_parts[type] = ppart;
+                    pPartArray[type] = ppart;
                 }
             }
-            if ((ppart->m_flags & 2) && (ppart->m_flags & 4)) {
-                m_names[0].BSFixedString_operator_assign(ppart->m_names[0]);
-                m_names[1].BSFixedString_operator_assign(ppart->m_names[1]);
-                m_names[2].BSFixedString_operator_assign(ppart->m_names[2]);
-                m_names[3].BSFixedString_operator_assign(ppart->m_names[3]);
-                m_names[4].BSFixedString_operator_assign(ppart->m_names[4]);
+            if ((ppart->Data_cFlags & 2) && (ppart->Data_cFlags & 4)) {
+                DefaultHitReactionData[0].BSFixedString_operator_assign(ppart->RuntimeHitReactionData[0]);
+                DefaultHitReactionData[1].BSFixedString_operator_assign(ppart->RuntimeHitReactionData[1]);
+                DefaultHitReactionData[2].BSFixedString_operator_assign(ppart->RuntimeHitReactionData[2]);
+                DefaultHitReactionData[3].BSFixedString_operator_assign(ppart->RuntimeHitReactionData[3]);
+                DefaultHitReactionData[4].BSFixedString_operator_assign(ppart->RuntimeHitReactionData[4]);
             }
             break;
         }
@@ -495,7 +495,7 @@ void BGSBodyPart_dtor(Entry* entry);
 struct BGSBodyPartData
 {
     char pad00[0x58];
-    Entry* entries[26];   // 0x58
+    Entry* pPartArray[26];   // 0x58
 
     void BGSBodyPartData_ClearParts();
 };
@@ -504,7 +504,7 @@ void BGSBodyPartData::BGSBodyPartData_ClearParts()
 {
     for (int i = 0; i < 26; ++i)
     {
-        Entry* entry = entries[i];
+        Entry* entry = pPartArray[i];
         if (entry)
         {
             BGSBodyPart_dtor(entry);
@@ -512,7 +512,7 @@ void BGSBodyPartData::BGSBodyPartData_ClearParts()
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(entry, false);
         }
-        entries[i] = 0;
+        pPartArray[i] = 0;
     }
 }
 }   // namespace ns_BGSBodyPartData_ClearParts
@@ -645,7 +645,7 @@ struct BGSBodyPart
 struct BGSBodyPartData
 {
     uint8_t registryState[0x58];
-    BGSBodyPart* categories[26];
+    BGSBodyPart* pPartArray[26];
     void AddBodyPart(BGSBodyPart* data);
 };
 
@@ -664,7 +664,7 @@ void BGSBodyPartData::AddBodyPart(BGSBodyPart* apPart)
         const uint32_t category = apPart->Data_cType;
         if (category <= 25)
         {
-            BGSBodyPart* previous = categories[category];
+            BGSBodyPart* previous = pPartArray[category];
             if (previous)
             {
                 BGSBodyPart_dtor(previous);
@@ -674,7 +674,7 @@ void BGSBodyPartData::AddBodyPart(BGSBodyPart* apPart)
                 }
                 MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, previous, false);
             }
-            categories[category] = apPart;
+            pPartArray[category] = apPart;
         }
     }
 }
@@ -885,10 +885,10 @@ namespace ns_BGSBodyPartData_lambda_0d6aa625_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -898,10 +898,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BGSBodyPartData_lambda_0d6aa625_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -1214,13 +1214,13 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSBodyPartData, kBPTD>*)
 
 // @f4 0x140560180  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSBodyPartData_96_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSBodyPartData_96 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSBodyPartData_96_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSBodyPartData_96_GetFormName(ConcreteFormFactory_BGSBodyPartData_96* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSBodyPartData_96_GetFormName
 
@@ -1234,13 +1234,13 @@ int ConcreteObjectFormFactory_BGSBodyPartData_96_40_0_GetObjectCategory()
 
 // @f4 0x1405601a0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSBodyPartData_96_40_0_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSBodyPartData_96_40_0 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSBodyPartData_96_40_0_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSBodyPartData_96_40_0_GetObjectName(ConcreteObjectFormFactory_BGSBodyPartData_96_40_0* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSBodyPartData_96_40_0_GetObjectName
 
@@ -1301,12 +1301,12 @@ struct BGSBodyPart {
     uint64_t NodeName;
     uint64_t TargetName;
     uint64_t HitReactionVariablePrefix;
-    uint8_t unk18;
+    unsigned char RuntimeHitReactionData[0x28];
     void* QHitReactionData();
 };
 
 void* BGSBodyPart::QHitReactionData() {
-    return &unk18;
+    return RuntimeHitReactionData;
 }
 }   // namespace ns_BGSBodyPart_QHitReactionData
 

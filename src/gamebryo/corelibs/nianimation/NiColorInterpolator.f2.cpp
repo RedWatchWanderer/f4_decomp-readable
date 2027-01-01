@@ -25,7 +25,7 @@ public:
     float b;  // 20
     float a;  // 24
 
-    NiColorData* keyData; // 28
+    NiColorData* m_spColorData; // 28
 };
 
 bool NiKeyBasedInterpolator_IsEqual(NiColorInterpolator* interpolator, NiColorInterpolator* other);  // NiKeyBasedInterpolator::IsEqual
@@ -40,10 +40,10 @@ bool IsEqual(NiColorInterpolator* interpolator, NiColorInterpolator* pkObject)
         interpolator->a != pkObject->a) {
         return false;
     }
-    if ((interpolator->keyData && !pkObject->keyData) || (!interpolator->keyData && pkObject->keyData)) {
+    if ((interpolator->m_spColorData && !pkObject->m_spColorData) || (!interpolator->m_spColorData && pkObject->m_spColorData)) {
         return false;
     }
-    if (interpolator->keyData && !interpolator->keyData->IsEqual(pkObject->keyData)) {
+    if (interpolator->m_spColorData && !interpolator->m_spColorData->IsEqual(pkObject->m_spColorData)) {
         return false;
     }
     return true;

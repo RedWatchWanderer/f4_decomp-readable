@@ -44,18 +44,18 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -89,12 +89,12 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 
@@ -115,11 +115,11 @@ struct CombatController {
   char controllerData[0x40];
   CombatGroup* pCombatGroup;
   CombatState *pCombatState;
-  CombatInventory* pInventory;
+  CombatInventory* pCombatInventory;
   char movementData[0x10];
   ActorHandle hAttacker, hTarget;
   char areaData[0x88];
-  CombatArea* spCombatArea;
+  CombatArea* pActiveCombatArea;
   char actorData[0x78];
   Actor *spCachedAttacker, *spCachedTarget;
 };
@@ -129,15 +129,15 @@ struct ActorSource {
   ActorSource(Actor *a, ActorHandle h)
       : direct(a), handle(a ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &src) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(const ActorSource &src) {
     if (src.handle.value) {
-      ActorHandleManager::GetSmartPointer(src.handle, held);
-      actor = held.ptr;
+      ActorHandleManager::GetSmartPointer(src.handle, spObject);
+      pObject = spObject.m_pObject;
     } else
-      actor = src.direct;
+      pObject = src.direct;
   }
 };
 extern float Actor_GetAimHeading(Actor const *self);
@@ -212,11 +212,11 @@ CombatSuppressiveFireRequest::CombatSuppressiveFireRequest(
   if (arActor.pCombatController &&
       CombatState_GetTargetLastSuspectedLocation(arActor.pCombatController->pCombatState, targetLocation)) {
     CombatController *controller = arActor.pCombatController;
-    ActorRef sptarget(
+    CombatHandlePtr_Actor sptarget(
         ActorSource(controller->spCachedTarget, controller->hTarget));
-    if (Actor_IsPointInAimCone(sptarget.actor, ActorLocation,
+    if (Actor_IsPointInAimCone(sptarget.pObject, ActorLocation,
                       DEG_1_CombatTacticalUtilities * fCombatCoverFlankTargetAimCone_uValue_str) &&
-        !Actor_IsPointInAimCone(sptarget.actor, arDestination,
+        !Actor_IsPointInAimCone(sptarget.pObject, arDestination,
                        fCombatCoverFlankTargetAimAngle_uValue_str * DEG_1_CombatTacticalUtilities * 2.0f)) {
       eType = CombatSuppressiveFireBehavior_TYPE::FLANK;
     } else {

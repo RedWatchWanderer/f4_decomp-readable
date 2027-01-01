@@ -374,9 +374,9 @@ struct ChildLink
 struct Node
 {
     uint8_t pad0[0x40];
-    PtrArray children;  // +0x40
+    PtrArray pTextures;  // +0x40
     uint8_t pad58[0x4c];
-    uint32_t first;     // +0xa4
+    uint32_t iNbOutput;     // +0xa4
 };
 
 struct ImageSpaceEffect
@@ -398,8 +398,8 @@ void ImageSpaceEffect::ApplyEffectTextures(uint32_t aiEffectIndex)
     Node* peffect = (Node*)pEffectList.base[aiEffectIndex];
     ChildLink* links = (ChildLink*)pEffectInputs.base[aiEffectIndex];
     uint32_t* ioutputs = (uint32_t*)pEffectOutput.base[aiEffectIndex];
-    uint32_t ioutputcount = peffect->first;
-    int32_t itexturecount = peffect->children.maxSize;
+    uint32_t ioutputcount = peffect->iNbOutput;
+    int32_t itexturecount = peffect->pTextures.maxSize;
     for (int32_t i = ioutputcount; i < itexturecount; ++i)
     {
         ChildLink* link = &links[i - ioutputcount];
@@ -407,7 +407,7 @@ void ImageSpaceEffect::ApplyEffectTextures(uint32_t aiEffectIndex)
         {
             int32_t arg = link->arg;
             void* object = pTextures.base[link->object];
-            peffect->children.SetAt(i, object);
+            peffect->pTextures.SetAt(i, object);
             if (object)
                 ImageSpaceTexture_SetFilterMode(object, arg);
         }
@@ -415,7 +415,7 @@ void ImageSpaceEffect::ApplyEffectTextures(uint32_t aiEffectIndex)
     for (uint32_t i = 0; i < ioutputcount; ++i)
     {
         void* object = pTextures.base[ioutputs[i]];
-        peffect->children.SetAt(i, object);
+        peffect->pTextures.SetAt(i, object);
         if (object)
             ImageSpaceTexture_SetFilterMode(object, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     }
@@ -511,7 +511,7 @@ struct ImageSpaceEffect
 struct Target
 {
     uint8_t pad0[0xa4];
-    uint32_t dirty;   // +0xa4
+    uint32_t iNbOutput;   // +0xa4
 };
 
 extern void* MemoryManager_Instance_cbuffer;
@@ -532,7 +532,7 @@ void ImageSpaceEffect_SetEffect(ImageSpaceEffect* owner, uint32_t aiEffectIndex,
     }
     *rec = aiOutput;
     owner->pEffectOutput.SetAt(aiEffectIndex, rec);
-    apEffect->dirty = 1;
+    apEffect->iNbOutput = 1;
 }
 }   // namespace ns_ImageSpaceEffect_SetEffect
 
@@ -584,7 +584,7 @@ struct ImageSpaceEffect
 struct Target
 {
     uint8_t pad0[0xa4];
-    uint32_t dirty;   // +0xa4
+    uint32_t iNbOutput;   // +0xa4
 };
 
 extern void* MemoryManager_Instance_cbuffer;
@@ -606,7 +606,7 @@ void ImageSpaceEffect_SetEffect_2(ImageSpaceEffect* owner, uint32_t aiEffectInde
     piOutputTex[0] = aiOutput1;
     piOutputTex[1] = aiOutput2;
     owner->pEffectOutput.SetAt(aiEffectIndex, piOutputTex);
-    apEffect->dirty = 2;
+    apEffect->iNbOutput = 2;
 }
 }   // namespace ns_ImageSpaceEffect_SetEffect_2
 
@@ -658,7 +658,7 @@ struct ImageSpaceEffect
 struct Target
 {
     uint8_t pad0[0xa4];
-    uint32_t dirty;   // +0xa4
+    uint32_t iNbOutput;   // +0xa4
 };
 
 extern void* MemoryManager_Instance_cbuffer;
@@ -681,7 +681,7 @@ void ImageSpaceEffect_SetEffect_3(ImageSpaceEffect* owner, uint32_t aiEffectInde
     piOutputTex[1] = aiOutput2;
     piOutputTex[2] = aiOutput3;
     owner->pEffectOutput.SetAt(aiEffectIndex, piOutputTex);
-    apEffect->dirty = 3;
+    apEffect->iNbOutput = 3;
 }
 }   // namespace ns_ImageSpaceEffect_SetEffect_3
 
@@ -733,7 +733,7 @@ struct ImageSpaceEffect
 struct Target
 {
     uint8_t pad0[0xa4];
-    uint32_t dirty;   // +0xa4
+    uint32_t iNbOutput;   // +0xa4
 };
 
 extern void* MemoryManager_Instance_cbuffer;
@@ -757,7 +757,7 @@ void ImageSpaceEffect_SetEffect_4(ImageSpaceEffect* owner, uint32_t aiEffectInde
     piOutputTex[2] = aiOutput3;
     piOutputTex[3] = aiOutput4;
     owner->pEffectOutput.SetAt(aiEffectIndex, piOutputTex);
-    apEffect->dirty = 4;
+    apEffect->iNbOutput = 4;
 }
 }   // namespace ns_ImageSpaceEffect_SetEffect_4
 
@@ -1037,7 +1037,7 @@ struct EffectInput
 };
 
 // NiTArray<EffectInput*> layout  // src: PDB 1.10.155
-struct EffectInputArray
+struct NiTPrimitiveArray_ImageSpaceEffect_EffectInput_ptr
 {
     void* vftable;              // +0
     EffectInput** m_pBase;      // +8
@@ -1054,11 +1054,11 @@ struct ImageSpaceEffect
     bool bIsActive;                    // +8
     bool bParamsChanged;               // +9
     char pad0[6];                      // +0xA
-    EffectInputArray pEffectList;      // +0x10
-    EffectInputArray pEffectParamList; // +0x28
-    EffectInputArray pTextures;        // +0x40
-    EffectInputArray pVSTextures;      // +0x58
-    EffectInputArray pEffectInputs;    // +0x70
+    NiTPrimitiveArray_ImageSpaceEffect_EffectInput_ptr pEffectList;      // +0x10
+    NiTPrimitiveArray_ImageSpaceEffect_EffectInput_ptr pEffectParamList; // +0x28
+    NiTPrimitiveArray_ImageSpaceEffect_EffectInput_ptr pTextures;        // +0x40
+    NiTPrimitiveArray_ImageSpaceEffect_EffectInput_ptr pVSTextures;      // +0x58
+    NiTPrimitiveArray_ImageSpaceEffect_EffectInput_ptr pEffectInputs;    // +0x70
     void SetEffectInputs(unsigned int aiEffectIndex, int aiInput1, int aiInput2, int aiInput3, int aiInput4, int aiInput5, int aiFilterMode1, int aiFilterMode2, int aiFilterMode3, int aiFilterMode4, int aiFilterMode5);
 };
 
@@ -1155,13 +1155,13 @@ public:
                          BSGraphics::TextureFilterMode aiFilterMode6);
 
     void* m_pVTable;                                                     // 0x00
-    bool m_bIsActive;                                                    // 0x08
-    bool m_bParamsChanged;                                               // 0x09
-    NiTPrimitiveArray<ImageSpaceEffect*> m_EffectList;                   // 0x10
-    NiTPrimitiveArray<ImageSpaceEffectParam*> m_EffectParamList;         // 0x28
-    NiTPrimitiveArray<ImageSpaceTexture*> m_Textures;                    // 0x40
-    NiTPrimitiveArray<ImageSpaceTexture*> m_VSTextures;                  // 0x58
-    NiTPrimitiveArray<EffectInput*> m_EffectInputs;                      // 0x70
+    bool bIsActive;                                                    // 0x08
+    bool bParamsChanged;                                               // 0x09
+    NiTPrimitiveArray<ImageSpaceEffect*> pEffectList;                   // 0x10
+    NiTPrimitiveArray<ImageSpaceEffectParam*> pEffectParamList;         // 0x28
+    NiTPrimitiveArray<ImageSpaceTexture*> pTextures;                    // 0x40
+    NiTPrimitiveArray<ImageSpaceTexture*> pVSTextures;                  // 0x58
+    NiTPrimitiveArray<EffectInput*> pEffectInputs;                      // 0x70
 };
 
 void ImageSpaceEffect::SetEffectInputs(int aiEffectIndex, int aiInput1, int aiInput2, int aiInput3, int aiInput4,
@@ -1192,17 +1192,17 @@ void ImageSpaceEffect::SetEffectInputs(int aiEffectIndex, int aiInput1, int aiIn
 
     unsigned int uiIndex = (unsigned int)aiEffectIndex;
 
-    if (uiIndex >= (unsigned int)m_EffectInputs.m_usSize)
+    if (uiIndex >= (unsigned int)pEffectInputs.m_usSize)
     {
-        m_EffectInputs.m_usSize = (uint16_t)(uiIndex + 1);
-        ++m_EffectInputs.m_usESize;
+        pEffectInputs.m_usSize = (uint16_t)(uiIndex + 1);
+        ++pEffectInputs.m_usESize;
     }
-    else if (m_EffectInputs.m_pBase[uiIndex] == nullptr)
+    else if (pEffectInputs.m_pBase[uiIndex] == nullptr)
     {
-        ++m_EffectInputs.m_usESize;
+        ++pEffectInputs.m_usESize;
     }
 
-    m_EffectInputs.m_pBase[uiIndex] = piinputtex;
+    pEffectInputs.m_pBase[uiIndex] = piinputtex;
 }
 }   // namespace ns_ImageSpaceEffect_SetEffectInputs_6
 
@@ -1389,7 +1389,7 @@ void ImageSpaceEffectOption::Render(BSTriShape* apGeometry, ImageSpaceEffectPara
 // @f4 0x1428cf600  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_int_NiTMallocInterface_int_ctor {
 // NiTArray<int*, NiTMallocInterface<int*>> (Gamebryo array of 8-byte int* elements: base, max size, size, used size, grow-by).  src: RTTI
-struct NiTArray_int {
+struct NiTArray_int_ptr_NiTMallocInterface_int {
     const void* const* vtable;
     void** m_pBase;
     uint16_t m_usMaxSize;
@@ -1404,7 +1404,7 @@ extern const void* const NiTArray_int_NiTMallocInterface_int_vftable[];
 void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTArray<int*, NiTMallocInterface<int*>>(maxSize, growBy)
-NiTArray_int* ConstructNiTArray_int(NiTArray_int* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
+NiTArray_int_ptr_NiTMallocInterface_int* ConstructNiTArray_int(NiTArray_int_ptr_NiTMallocInterface_int* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_int_NiTMallocInterface_int_vftable;
     array->m_usMaxSize = uiMaxSize;
@@ -1423,7 +1423,7 @@ NiTArray_int* ConstructNiTArray_int(NiTArray_int* array, uint16_t uiMaxSize, uin
 // @f4 0x1428cf650  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_ctor_ImageSpaceEffect {
 // NiTArray<ImageSpaceEffect::EffectInput*, NiTMallocInterface<ImageSpaceEffect::EffectInput*>> (Gamebryo array of 8-byte ImageSpaceEffect::EffectInput* elements: base, max size, size, used size, grow-by).  src: RTTI
-struct NiTArray_ImageSpaceEffectEffectInput {
+struct NiTArray {
     const void* const* vtable;
     void** m_pBase;
     uint16_t m_usMaxSize;
@@ -1438,7 +1438,7 @@ extern const void* const NiTArray_vftable_ImageSpaceEffect[];
 void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTArray<ImageSpaceEffect::EffectInput*, NiTMallocInterface<ImageSpaceEffect::EffectInput*>>(maxSize, growBy)
-NiTArray_ImageSpaceEffectEffectInput* ConstructNiTArray_ImageSpaceEffectEffectInput(NiTArray_ImageSpaceEffectEffectInput* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
+NiTArray* ConstructNiTArray_ImageSpaceEffectEffectInput(NiTArray* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_vftable_ImageSpaceEffect;
     array->m_usMaxSize = uiMaxSize;
@@ -1457,7 +1457,7 @@ NiTArray_ImageSpaceEffectEffectInput* ConstructNiTArray_ImageSpaceEffectEffectIn
 // @f4 0x1428cf6a0  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_ctor_ImageSpaceEffectParam {
 // NiTArray<ImageSpaceEffectParam*, NiTMallocInterface<ImageSpaceEffectParam*>> (Gamebryo array of 8-byte ImageSpaceEffectParam* elements: base, max size, size, used size, grow-by).  src: RTTI
-struct NiTArray_ImageSpaceEffectParam {
+struct NiTArray {
     const void* const* vtable;
     void** m_pBase;
     uint16_t m_usMaxSize;
@@ -1472,7 +1472,7 @@ extern const void* const NiTArray_vftable_ImageSpaceEffectParam[];
 void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTArray<ImageSpaceEffectParam*, NiTMallocInterface<ImageSpaceEffectParam*>>(maxSize, growBy)
-NiTArray_ImageSpaceEffectParam* ConstructNiTArray_ImageSpaceEffectParam(NiTArray_ImageSpaceEffectParam* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
+NiTArray* ConstructNiTArray_ImageSpaceEffectParam(NiTArray* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_vftable_ImageSpaceEffectParam;
     array->m_usMaxSize = uiMaxSize;
@@ -1491,7 +1491,7 @@ NiTArray_ImageSpaceEffectParam* ConstructNiTArray_ImageSpaceEffectParam(NiTArray
 // @f4 0x1428cf6f0  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_ctor {
 // NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*>> (Gamebryo array of 8-byte ImageSpaceTexture* elements: base, max size, size, used size, grow-by).  src: RTTI
-struct NiTArray_ImageSpaceTexture {
+struct NiTArray {
     const void* const* vtable;
     void** m_pBase;
     uint16_t m_usMaxSize;
@@ -1506,7 +1506,7 @@ extern const void* const NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpac
 void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*>>(maxSize, growBy)
-NiTArray_ImageSpaceTexture* ConstructNiTArray_ImageSpaceTexture(NiTArray_ImageSpaceTexture* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
+NiTArray* ConstructNiTArray_ImageSpaceTexture(NiTArray* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_vftable;
     array->m_usMaxSize = uiMaxSize;
@@ -1526,7 +1526,7 @@ NiTArray_ImageSpaceTexture* ConstructNiTArray_ImageSpaceTexture(NiTArray_ImageSp
 namespace ns_NiTPrimitiveArray_int_ctor {
 // NiTPrimitiveArray<int*>, a NiTArray<int*, NiTMallocInterface<int*>> (Gamebryo array of 8-byte elements: base, max size, size, used size,
 // grow-by).  src: RTTI
-struct NiTPrimitiveArray_int {
+struct NiTPrimitiveArray_int_ptr {
     const void* const* vtable;
     void** m_pBase;
     uint16_t m_usMaxSize;
@@ -1542,7 +1542,7 @@ extern const void* const NiTPrimitiveArray_int_vftable[];
 void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTPrimitiveArray<int*>(maxSize, growBy) (base constructor inlined)
-NiTPrimitiveArray_int* ConstructNiTPrimitiveArray_int(NiTPrimitiveArray_int* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
+NiTPrimitiveArray_int_ptr* ConstructNiTPrimitiveArray_int(NiTPrimitiveArray_int_ptr* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_int_NiTMallocInterface_int_vftable;
     array->m_usMaxSize = uiMaxSize;
@@ -1563,7 +1563,7 @@ NiTPrimitiveArray_int* ConstructNiTPrimitiveArray_int(NiTPrimitiveArray_int* arr
 namespace ns_NiTPrimitiveArray_ImageSpaceEffect_EffectInput_ctor {
 // NiTPrimitiveArray<ImageSpaceEffect::EffectInput*>, a NiTArray<ImageSpaceEffect::EffectInput*, NiTMallocInterface<ImageSpaceEffect::EffectInput*>> (Gamebryo array of 8-byte elements: base, max size, size, used size,
 // grow-by).  src: RTTI
-struct NiTPrimitiveArray_ImageSpaceEffectEffectInput {
+struct NiTPrimitiveArray_ImageSpaceEffect_EffectInput_ptr {
     const void* const* vtable;
     void** m_pBase;
     uint16_t m_usMaxSize;
@@ -1579,7 +1579,7 @@ extern const void* const NiTPrimitiveArray_ImageSpaceEffect_EffectInput_vftable[
 void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTPrimitiveArray<ImageSpaceEffect::EffectInput*>(maxSize, growBy) (base constructor inlined)
-NiTPrimitiveArray_ImageSpaceEffectEffectInput* ConstructNiTPrimitiveArray_ImageSpaceEffectEffectInput(NiTPrimitiveArray_ImageSpaceEffectEffectInput* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
+NiTPrimitiveArray_ImageSpaceEffect_EffectInput_ptr* ConstructNiTPrimitiveArray_ImageSpaceEffectEffectInput(NiTPrimitiveArray_ImageSpaceEffect_EffectInput_ptr* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_vftable_ImageSpaceEffect;
     array->m_usMaxSize = uiMaxSize;
@@ -1600,7 +1600,7 @@ NiTPrimitiveArray_ImageSpaceEffectEffectInput* ConstructNiTPrimitiveArray_ImageS
 namespace ns_NiTPrimitiveArray_ImageSpaceEffectParam_ctor {
 // NiTPrimitiveArray<ImageSpaceEffectParam*>, a NiTArray<ImageSpaceEffectParam*, NiTMallocInterface<ImageSpaceEffectParam*>> (Gamebryo array of 8-byte elements: base, max size, size, used size,
 // grow-by).  src: RTTI
-struct NiTPrimitiveArray_ImageSpaceEffectParam {
+struct NiTPrimitiveArray_ImageSpaceEffectParam_ptr {
     const void* const* vtable;
     void** m_pBase;
     uint16_t m_usMaxSize;
@@ -1616,7 +1616,7 @@ extern const void* const NiTPrimitiveArray_ImageSpaceEffectParam_vftable[];
 void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTPrimitiveArray<ImageSpaceEffectParam*>(maxSize, growBy) (base constructor inlined)
-NiTPrimitiveArray_ImageSpaceEffectParam* ConstructNiTPrimitiveArray_ImageSpaceEffectParam(NiTPrimitiveArray_ImageSpaceEffectParam* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
+NiTPrimitiveArray_ImageSpaceEffectParam_ptr* ConstructNiTPrimitiveArray_ImageSpaceEffectParam(NiTPrimitiveArray_ImageSpaceEffectParam_ptr* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_vftable_ImageSpaceEffectParam;
     array->m_usMaxSize = uiMaxSize;
@@ -1637,7 +1637,7 @@ NiTPrimitiveArray_ImageSpaceEffectParam* ConstructNiTPrimitiveArray_ImageSpaceEf
 namespace ns_NiTPrimitiveArray_ImageSpaceTexture_ctor {
 // NiTPrimitiveArray<ImageSpaceTexture*>, a NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*>> (Gamebryo array of 8-byte elements: base, max size, size, used size,
 // grow-by).  src: RTTI
-struct NiTPrimitiveArray_ImageSpaceTexture {
+struct NiTPrimitiveArray_ImageSpaceTexture_ptr {
     const void* const* vtable;
     void** m_pBase;
     uint16_t m_usMaxSize;
@@ -1653,7 +1653,7 @@ extern const void* const NiTPrimitiveArray_ImageSpaceTexture_vftable[];
 void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTPrimitiveArray<ImageSpaceTexture*>(maxSize, growBy) (base constructor inlined)
-NiTPrimitiveArray_ImageSpaceTexture* ConstructNiTPrimitiveArray_ImageSpaceTexture(NiTPrimitiveArray_ImageSpaceTexture* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
+NiTPrimitiveArray_ImageSpaceTexture_ptr* ConstructNiTPrimitiveArray_ImageSpaceTexture(NiTPrimitiveArray_ImageSpaceTexture_ptr* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_vftable;
     array->m_usMaxSize = uiMaxSize;
@@ -1739,19 +1739,19 @@ void* MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 void NiFree_NiMemoryDefines(void* memory);
 
 // The parameter array: its vtable and the block it owns.
-class NiTArray_ImageSpaceEffectParam {
+class NiTArray {
 public:
     void** vftable;
-    void* base;
+    void* m_pBase;
 };
 
 // src: RTTI (?$NiTArray@PEAVImageSpaceEffectParam@@V?$NiTMallocInterface@PEAVImageSpaceEffectParam@@@@,
 // virtual function slot 0). The array's deleting destructor: rebind the vtable, release the block, then release
 // the array itself when the caller asked for it.
-void* NiTArray_ImageSpaceEffectParam_Delete(NiTArray_ImageSpaceEffectParam* array, uint32_t flags)
+void* NiTArray_ImageSpaceEffectParam_Delete(NiTArray* array, uint32_t flags)
 {
     array->vftable = NiTArray_vftable_ImageSpaceEffectParam;
-    NiFree_NiMemoryDefines(array->base);
+    NiFree_NiMemoryDefines(array->m_pBase);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1800,18 +1800,18 @@ void NiFree_NiMemoryDefines(void* elements);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t options);
 
-struct NiTPrimitiveIntPointerArray
+struct NiTPrimitiveArray_int_ptr
 {
     const void* dispatch;
-    int32_t** elements;
+    int32_t** m_pBase;
 
-    NiTPrimitiveIntPointerArray* NiTPrimitiveArray_int_scalar_deleting_dtor(uint32_t deleteFlags);
+    NiTPrimitiveArray_int_ptr* NiTPrimitiveArray_int_scalar_deleting_dtor(uint32_t deleteFlags);
 };
 
-NiTPrimitiveIntPointerArray* NiTPrimitiveIntPointerArray::NiTPrimitiveArray_int_scalar_deleting_dtor(uint32_t deleteFlags)
+NiTPrimitiveArray_int_ptr* NiTPrimitiveArray_int_ptr::NiTPrimitiveArray_int_scalar_deleting_dtor(uint32_t deleteFlags)
 {
     dispatch = NiTArray_int_NiTMallocInterface_int_vftable;
-    NiFree_NiMemoryDefines(elements);
+    NiFree_NiMemoryDefines(m_pBase);
     if (deleteFlags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1949,50 +1949,50 @@ namespace ns_NiTArray_int_NiTMallocInterface_int_SetSize {
 // block is reallocated, and the vacated slots of the new block are nulled.
 // count tracks the number of non-null entries in the array.
 
-struct PointerArray
+struct NiTArray_int_ptr_NiTMallocInterface_int
 {
     void* vtable;
-    void** data;
-    uint16_t capacity;
-    uint16_t size;
-    uint16_t count;
+    void** m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
+    uint16_t m_usESize;
 };
 
 void* NiMalloc_uint64(size_t size);
 void NiFree_NiMemoryDefines(void* memory);
 
-void NiTArray_int_NiTMallocInterface_int_SetSize(PointerArray* array, uint16_t uiMaxSize)
+void NiTArray_int_NiTMallocInterface_int_SetSize(NiTArray_int_ptr_NiTMallocInterface_int* array, uint16_t uiMaxSize)
 {
-    if (uiMaxSize == array->capacity)
+    if (uiMaxSize == array->m_usMaxSize)
         return;
 
-    if (uiMaxSize < array->size)
+    if (uiMaxSize < array->m_usSize)
     {
-        for (uint16_t i = uiMaxSize; i < array->size; ++i)
+        for (uint16_t i = uiMaxSize; i < array->m_usSize; ++i)
         {
-            if (array->data[i])
+            if (array->m_pBase[i])
             {
-                array->data[i] = 0;
-                --array->count;
+                array->m_pBase[i] = 0;
+                --array->m_usESize;
             }
         }
-        array->size = uiMaxSize;
+        array->m_usSize = uiMaxSize;
     }
 
-    void** pSaveBase = array->data;
-    array->capacity = uiMaxSize;
+    void** pSaveBase = array->m_pBase;
+    array->m_usMaxSize = uiMaxSize;
 
     if (uiMaxSize != 0)
     {
-        array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
-        for (uint16_t i = 0; i < array->size; ++i)
-            array->data[i] = pSaveBase[i];
-        for (uint16_t j = array->size; j < array->capacity; ++j)
-            array->data[j] = 0;
+        array->m_pBase = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
+        for (uint16_t i = 0; i < array->m_usSize; ++i)
+            array->m_pBase[i] = pSaveBase[i];
+        for (uint16_t j = array->m_usSize; j < array->m_usMaxSize; ++j)
+            array->m_pBase[j] = 0;
     }
     else
     {
-        array->data = 0;
+        array->m_pBase = 0;
     }
 
     NiFree_NiMemoryDefines(pSaveBase);
@@ -2005,50 +2005,50 @@ namespace ns_NiTArray_SetSize_ImageSpaceEffect {
 // block is reallocated, and the vacated slots of the new block are nulled.
 // count tracks the number of non-null entries in the array.
 
-struct PointerArray
+struct NiTArray
 {
     void* vtable;
-    void** data;
-    uint16_t capacity;
-    uint16_t size;
-    uint16_t count;
+    void** m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
+    uint16_t m_usESize;
 };
 
 void* NiMalloc_uint64(size_t size);
 void NiFree_NiMemoryDefines(void* memory);
 
-void NiTArray_SetSize_ImageSpaceEffect(PointerArray* array, uint16_t uiMaxSize)
+void NiTArray_SetSize_ImageSpaceEffect(NiTArray* array, uint16_t uiMaxSize)
 {
-    if (uiMaxSize == array->capacity)
+    if (uiMaxSize == array->m_usMaxSize)
         return;
 
-    if (uiMaxSize < array->size)
+    if (uiMaxSize < array->m_usSize)
     {
-        for (uint16_t i = uiMaxSize; i < array->size; ++i)
+        for (uint16_t i = uiMaxSize; i < array->m_usSize; ++i)
         {
-            if (array->data[i])
+            if (array->m_pBase[i])
             {
-                array->data[i] = 0;
-                --array->count;
+                array->m_pBase[i] = 0;
+                --array->m_usESize;
             }
         }
-        array->size = uiMaxSize;
+        array->m_usSize = uiMaxSize;
     }
 
-    void** pSaveBase = array->data;
-    array->capacity = uiMaxSize;
+    void** pSaveBase = array->m_pBase;
+    array->m_usMaxSize = uiMaxSize;
 
     if (uiMaxSize != 0)
     {
-        array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
-        for (uint16_t i = 0; i < array->size; ++i)
-            array->data[i] = pSaveBase[i];
-        for (uint16_t j = array->size; j < array->capacity; ++j)
-            array->data[j] = 0;
+        array->m_pBase = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
+        for (uint16_t i = 0; i < array->m_usSize; ++i)
+            array->m_pBase[i] = pSaveBase[i];
+        for (uint16_t j = array->m_usSize; j < array->m_usMaxSize; ++j)
+            array->m_pBase[j] = 0;
     }
     else
     {
-        array->data = 0;
+        array->m_pBase = 0;
     }
 
     NiFree_NiMemoryDefines(pSaveBase);
@@ -2061,50 +2061,50 @@ namespace ns_NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_SetSi
 // block is reallocated, and the vacated slots of the new block are nulled.
 // count tracks the number of non-null entries in the array.
 
-struct PointerArray
+struct NiTArray
 {
     void* vtable;
-    void** data;
-    uint16_t capacity;
-    uint16_t size;
-    uint16_t count;
+    void** m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
+    uint16_t m_usESize;
 };
 
 void* NiMalloc_uint64(size_t size);
 void NiFree_NiMemoryDefines(void* memory);
 
-void NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_SetSize(PointerArray* array, uint16_t uiMaxSize)
+void NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_SetSize(NiTArray* array, uint16_t uiMaxSize)
 {
-    if (uiMaxSize == array->capacity)
+    if (uiMaxSize == array->m_usMaxSize)
         return;
 
-    if (uiMaxSize < array->size)
+    if (uiMaxSize < array->m_usSize)
     {
-        for (uint16_t i = uiMaxSize; i < array->size; ++i)
+        for (uint16_t i = uiMaxSize; i < array->m_usSize; ++i)
         {
-            if (array->data[i])
+            if (array->m_pBase[i])
             {
-                array->data[i] = 0;
-                --array->count;
+                array->m_pBase[i] = 0;
+                --array->m_usESize;
             }
         }
-        array->size = uiMaxSize;
+        array->m_usSize = uiMaxSize;
     }
 
-    void** pSaveBase = array->data;
-    array->capacity = uiMaxSize;
+    void** pSaveBase = array->m_pBase;
+    array->m_usMaxSize = uiMaxSize;
 
     if (uiMaxSize != 0)
     {
-        array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
-        for (uint16_t i = 0; i < array->size; ++i)
-            array->data[i] = pSaveBase[i];
-        for (uint16_t j = array->size; j < array->capacity; ++j)
-            array->data[j] = 0;
+        array->m_pBase = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
+        for (uint16_t i = 0; i < array->m_usSize; ++i)
+            array->m_pBase[i] = pSaveBase[i];
+        for (uint16_t j = array->m_usSize; j < array->m_usMaxSize; ++j)
+            array->m_pBase[j] = 0;
     }
     else
     {
-        array->data = 0;
+        array->m_pBase = 0;
     }
 
     NiFree_NiMemoryDefines(pSaveBase);
@@ -2117,50 +2117,50 @@ namespace ns_NiTArray_SetSize_ImageSpaceEffectParam {
 // block is reallocated, and the vacated slots of the new block are nulled.
 // count tracks the number of non-null entries in the array.
 
-struct PointerArray
+struct NiTArray
 {
     void* vtable;
-    void** data;
-    uint16_t capacity;
-    uint16_t size;
-    uint16_t count;
+    void** m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
+    uint16_t m_usESize;
 };
 
 void* NiMalloc_uint64(size_t size);
 void NiFree_NiMemoryDefines(void* memory);
 
-void NiTArray_SetSize_ImageSpaceEffectParam(PointerArray* array, uint16_t uiMaxSize)
+void NiTArray_SetSize_ImageSpaceEffectParam(NiTArray* array, uint16_t uiMaxSize)
 {
-    if (uiMaxSize == array->capacity)
+    if (uiMaxSize == array->m_usMaxSize)
         return;
 
-    if (uiMaxSize < array->size)
+    if (uiMaxSize < array->m_usSize)
     {
-        for (uint16_t i = uiMaxSize; i < array->size; ++i)
+        for (uint16_t i = uiMaxSize; i < array->m_usSize; ++i)
         {
-            if (array->data[i])
+            if (array->m_pBase[i])
             {
-                array->data[i] = 0;
-                --array->count;
+                array->m_pBase[i] = 0;
+                --array->m_usESize;
             }
         }
-        array->size = uiMaxSize;
+        array->m_usSize = uiMaxSize;
     }
 
-    void** pSaveBase = array->data;
-    array->capacity = uiMaxSize;
+    void** pSaveBase = array->m_pBase;
+    array->m_usMaxSize = uiMaxSize;
 
     if (uiMaxSize != 0)
     {
-        array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
-        for (uint16_t i = 0; i < array->size; ++i)
-            array->data[i] = pSaveBase[i];
-        for (uint16_t j = array->size; j < array->capacity; ++j)
-            array->data[j] = 0;
+        array->m_pBase = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
+        for (uint16_t i = 0; i < array->m_usSize; ++i)
+            array->m_pBase[i] = pSaveBase[i];
+        for (uint16_t j = array->m_usSize; j < array->m_usMaxSize; ++j)
+            array->m_pBase[j] = 0;
     }
     else
     {
-        array->data = 0;
+        array->m_pBase = 0;
     }
 
     NiFree_NiMemoryDefines(pSaveBase);

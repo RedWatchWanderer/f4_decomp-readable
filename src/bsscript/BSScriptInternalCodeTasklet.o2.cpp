@@ -48,13 +48,13 @@ struct CodeTasklet {
 };
 
 struct NameHolder {
-    CodeTasklet* context;
+    CodeTasklet* __this;
 };
 
 struct MessageObject {
     void* vtable;
-    NameHolder* holder;
-    FixedString message;
+    NameHolder* Functor;
+    FixedString sCachedValue;
 };
 
 extern FixedString BSFixedString_QEmptyString_empty;
@@ -74,12 +74,12 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_2694ca28_GetErrorMs
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
+    if (cached->sCachedValue.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->pStack, "Cannot remove values from an array with a negative index", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
-        BSFixedString_operator_shl(&cached->message, buffer);
+        BSScript_FormatError_Stack(cached->Functor->__this->pStack, "Cannot remove values from an array with a negative index", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
+        BSFixedString_operator_shl(&cached->sCachedValue, buffer);
     }
-    return BSFixedString_operator_assign(arMessage, &cached->message);
+    return BSFixedString_operator_assign(arMessage, &cached->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2694ca28_GetErrorMsg
 
@@ -95,11 +95,11 @@ struct BSFixedString
 struct ErrorFormatter;
 struct ScriptExecutionState;
 
-struct ScriptErrorContext
+struct BSScript_Internal_CodeTasklet
 {
-    virtual ~ScriptErrorContext();
+    virtual ~BSScript_Internal_CodeTasklet();
     ScriptExecutionState* state;
-    ErrorFormatter* formatter;
+    ErrorFormatter* pStack;
 };
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
@@ -127,22 +127,22 @@ inline const BSFixedString& EmptyMessage()
 struct CachedErrorMessage
 {
     virtual ~CachedErrorMessage();
-    ScriptErrorContext* const* context;
-    BSFixedString message;
+    BSScript_Internal_CodeTasklet* const* Functor;
+    BSFixedString sCachedValue;
 
     BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_2a657124_GetErrorMsg(BSFixedString* output);
 };
 
 BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_2a657124_GetErrorMsg(BSFixedString* arMessage)
 {
-    if (message.pData == EmptyMessage().pData)
+    if (sCachedValue.pData == EmptyMessage().pData)
     {
         char buffer[1024];
-        BSScript_FormatError_Stack((*context)->formatter, "Cannot add values to an array with a negative or zero count", BSScript::ErrorLogger::ERR_ERROR, buffer, sizeof(buffer));
-        BSFixedString_operator_shl(&message, buffer);
+        BSScript_FormatError_Stack((*Functor)->pStack, "Cannot add values to an array with a negative or zero count", BSScript::ErrorLogger::ERR_ERROR, buffer, sizeof(buffer));
+        BSFixedString_operator_shl(&sCachedValue, buffer);
     }
 
-    return BSFixedString_operator_assign(arMessage, &message);
+    return BSFixedString_operator_assign(arMessage, &sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2a657124_GetErrorMsg
 
@@ -155,13 +155,13 @@ struct CodeTasklet {
 };
 
 struct NameHolder {
-    CodeTasklet* context;
+    CodeTasklet* __this;
 };
 
 struct MessageObject {
     void* vtable;
-    NameHolder* holder;
-    FixedString message;
+    NameHolder* Functor;
+    FixedString sCachedValue;
 };
 
 extern FixedString BSFixedString_QEmptyString_empty;
@@ -181,12 +181,12 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_31d42345_GetErrorMs
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
+    if (cached->sCachedValue.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->pStack, "Cannot create a struct into a non-struct variable", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
-        BSFixedString_operator_shl(&cached->message, buffer);
+        BSScript_FormatError_Stack(cached->Functor->__this->pStack, "Cannot create a struct into a non-struct variable", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
+        BSFixedString_operator_shl(&cached->sCachedValue, buffer);
     }
-    return BSFixedString_operator_assign(arMessage, &cached->message);
+    return BSFixedString_operator_assign(arMessage, &cached->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_31d42345_GetErrorMsg
 
@@ -199,14 +199,14 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
     BSFixedString& operator=(const char* string);
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-    const char* data;
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
+    const char* pData;
 };
 
-struct ErrorMessageSource {
+struct BSScript_Internal_CodeTasklet {
     void* unk00;
     void* unk08;
-    void* translator;
+    void* pStack;
 };
 
 extern void BSScript_FormatError_Stack(void* translator, const char* key, int flags, char* buffer, int bufferSize);
@@ -221,8 +221,8 @@ class CachedErrorMessage {
 public:
     void GetMessage(BSFixedString* out);
     void* vtable;
-    ErrorMessageSource** source;
-    BSFixedString message;
+    BSScript_Internal_CodeTasklet** Functor;
+    BSFixedString sCachedValue;
 };
 
 // src: reasoned name ("Boolean values cannot be greater than another")
@@ -233,12 +233,12 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
         BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
-    if (message == BSFixedString_QEmptyString_empty) {
+    if (sCachedValue == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_Stack((*source)->translator, "Boolean values cannot be greater than another", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
-        message = buffer;
+        BSScript_FormatError_Stack((*Functor)->pStack, "Boolean values cannot be greater than another", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
+        sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &message);
+    BSFixedString_operator_assign(arMessage, &sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_37c06a68_GetErrorMsg
 
@@ -277,7 +277,7 @@ extern unsigned BSFixedString_QEmptyString_local_static_guard;                //
 class BSFixedString
 {
 public:
-	const char* _data;
+	const char* pData;
 };
 
 extern BSFixedString BSFixedString_QEmptyString_empty;           // the shared empty script string
@@ -329,7 +329,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_3961a85e_GetErrorMsg(Cached
 	{
 		char apOut[1024];
 
-		if (apError->sCachedValue._data == BSFixedString_QEmptyString_empty._data)
+		if (apError->sCachedValue.pData == BSFixedString_QEmptyString_empty.pData)
 		{
 			BSScript_FormatError_Stack(apError->Functor->__this->pStack, "Array remove count must be an integer", BSScript::ErrorLogger::ERR_ERROR, apOut, 0x400);
 			BSFixedString_operator_shl(&apError->sCachedValue, apOut);
@@ -375,14 +375,14 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
     BSFixedString& operator=(const char* string);
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-    const char* data;
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
+    const char* pData;
 };
 
-struct ErrorMessageSource {
+struct BSScript_Internal_CodeTasklet {
     void* unk00;
     void* unk08;
-    void* translator;
+    void* pStack;
 };
 
 extern void BSScript_FormatError_Stack(void* translator, const char* key, int flags, char* buffer, int bufferSize);
@@ -397,8 +397,8 @@ class CachedErrorMessage {
 public:
     void GetMessage(BSFixedString* out);
     void* vtable;
-    ErrorMessageSource** source;
-    BSFixedString message;
+    BSScript_Internal_CodeTasklet** Functor;
+    BSFixedString sCachedValue;
 };
 
 // src: reasoned name ("Struct values cannot be less than another")
@@ -409,12 +409,12 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
         BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
-    if (message == BSFixedString_QEmptyString_empty) {
+    if (sCachedValue == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_Stack((*source)->translator, "Struct values cannot be less than another", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
-        message = buffer;
+        BSScript_FormatError_Stack((*Functor)->pStack, "Struct values cannot be less than another", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
+        sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &message);
+    BSFixedString_operator_assign(arMessage, &sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3d8bdbfe_GetErrorMsg
 
@@ -427,13 +427,13 @@ struct CodeTasklet {
 };
 
 struct NameHolder {
-    CodeTasklet* context;
+    CodeTasklet* __this;
 };
 
 struct MessageObject {
     void* vtable;
-    NameHolder* holder;
-    FixedString message;
+    NameHolder* Functor;
+    FixedString sCachedValue;
 };
 
 extern FixedString BSFixedString_QEmptyString_empty;
@@ -453,12 +453,12 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_3ec8a23c_GetErrorMs
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
+    if (cached->sCachedValue.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->pStack, "Variable isn't a struct and therefore has no member variables", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
-        BSFixedString_operator_shl(&cached->message, buffer);
+        BSScript_FormatError_Stack(cached->Functor->__this->pStack, "Variable isn't a struct and therefore has no member variables", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
+        BSFixedString_operator_shl(&cached->sCachedValue, buffer);
     }
-    return BSFixedString_operator_assign(arMessage, &cached->message);
+    return BSFixedString_operator_assign(arMessage, &cached->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3ec8a23c_GetErrorMsg
 
@@ -517,13 +517,13 @@ struct CodeTasklet {
 };
 
 struct NameHolder {
-    CodeTasklet* context;
+    CodeTasklet* __this;
 };
 
 struct MessageObject {
     void* vtable;
-    NameHolder* holder;
-    FixedString message;
+    NameHolder* Functor;
+    FixedString sCachedValue;
 };
 
 extern FixedString BSFixedString_QEmptyString_empty;
@@ -543,12 +543,12 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_55b0c554_GetErrorMs
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
+    if (cached->sCachedValue.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->pStack, "Cannot access a member variable of a non-struct variable", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
-        BSFixedString_operator_shl(&cached->message, buffer);
+        BSScript_FormatError_Stack(cached->Functor->__this->pStack, "Cannot access a member variable of a non-struct variable", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
+        BSFixedString_operator_shl(&cached->sCachedValue, buffer);
     }
-    return BSFixedString_operator_assign(arMessage, &cached->message);
+    return BSFixedString_operator_assign(arMessage, &cached->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_55b0c554_GetErrorMsg
 
@@ -561,14 +561,14 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
     BSFixedString& operator=(const char* string);
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-    const char* data;
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
+    const char* pData;
 };
 
-struct ErrorMessageSource {
+struct BSScript_Internal_CodeTasklet {
     void* unk00;
     void* unk08;
-    void* translator;
+    void* pStack;
 };
 
 extern void BSScript_FormatError_Stack(void* translator, const char* key, int flags, char* buffer, int bufferSize);
@@ -583,8 +583,8 @@ class CachedErrorMessage {
 public:
     void GetMessage(BSFixedString* out);
     void* vtable;
-    ErrorMessageSource** source;
-    BSFixedString message;
+    BSScript_Internal_CodeTasklet** Functor;
+    BSFixedString sCachedValue;
 };
 
 // src: reasoned name ("Boolean values cannot be less than another")
@@ -595,12 +595,12 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
         BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
-    if (message == BSFixedString_QEmptyString_empty) {
+    if (sCachedValue == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_Stack((*source)->translator, "Boolean values cannot be less than another", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
-        message = buffer;
+        BSScript_FormatError_Stack((*Functor)->pStack, "Boolean values cannot be less than another", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
+        sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &message);
+    BSFixedString_operator_assign(arMessage, &sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5752f5e0_GetErrorMsg
 
@@ -642,11 +642,11 @@ struct BSFixedString
 struct ErrorFormatter;
 struct ScriptExecutionState;
 
-struct ScriptErrorContext
+struct BSScript_Internal_CodeTasklet
 {
-    virtual ~ScriptErrorContext();
+    virtual ~BSScript_Internal_CodeTasklet();
     ScriptExecutionState* state;
-    ErrorFormatter* formatter;
+    ErrorFormatter* pStack;
 };
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
@@ -674,22 +674,22 @@ inline const BSFixedString& EmptyMessage()
 struct CachedErrorMessage
 {
     virtual ~CachedErrorMessage();
-    ScriptErrorContext* const* context;
-    BSFixedString message;
+    BSScript_Internal_CodeTasklet* const* Functor;
+    BSFixedString sCachedValue;
 
     BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_65e3ac93_GetErrorMsg(BSFixedString* output);
 };
 
 BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_65e3ac93_GetErrorMsg(BSFixedString* arMessage)
 {
-    if (message.pData == EmptyMessage().pData)
+    if (sCachedValue.pData == EmptyMessage().pData)
     {
         char buffer[1024];
-        BSScript_FormatError_Stack((*context)->formatter, "Arrays cannot be greater than another", BSScript::ErrorLogger::ERR_ERROR, buffer, sizeof(buffer));
-        BSFixedString_operator_shl(&message, buffer);
+        BSScript_FormatError_Stack((*Functor)->pStack, "Arrays cannot be greater than another", BSScript::ErrorLogger::ERR_ERROR, buffer, sizeof(buffer));
+        BSFixedString_operator_shl(&sCachedValue, buffer);
     }
 
-    return BSFixedString_operator_assign(arMessage, &message);
+    return BSFixedString_operator_assign(arMessage, &sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_65e3ac93_GetErrorMsg
 
@@ -702,13 +702,13 @@ struct CodeTasklet {
 };
 
 struct NameHolder {
-    CodeTasklet* context;
+    CodeTasklet* __this;
 };
 
 struct MessageObject {
     void* vtable;
-    NameHolder* holder;
-    FixedString message;
+    NameHolder* Functor;
+    FixedString sCachedValue;
 };
 
 extern FixedString BSFixedString_QEmptyString_empty;
@@ -728,12 +728,12 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_6cc2429a_GetErrorMs
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
+    if (cached->sCachedValue.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->pStack, "Cannot create an array into a non-array variable", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
-        BSFixedString_operator_shl(&cached->message, buffer);
+        BSScript_FormatError_Stack(cached->Functor->__this->pStack, "Cannot create an array into a non-array variable", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
+        BSFixedString_operator_shl(&cached->sCachedValue, buffer);
     }
-    return BSFixedString_operator_assign(arMessage, &cached->message);
+    return BSFixedString_operator_assign(arMessage, &cached->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_6cc2429a_GetErrorMsg
 
@@ -746,14 +746,14 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
     BSFixedString& operator=(const char* string);
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-    const char* data;
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
+    const char* pData;
 };
 
-struct ErrorMessageSource {
+struct BSScript_Internal_CodeTasklet {
     void* unk00;
     void* unk08;
-    void* translator;
+    void* pStack;
 };
 
 extern void BSScript_FormatError_Stack(void* translator, const char* key, int flags, char* buffer, int bufferSize);
@@ -768,8 +768,8 @@ class CachedErrorMessage {
 public:
     void GetMessage(BSFixedString* out);
     void* vtable;
-    ErrorMessageSource** source;
-    BSFixedString message;
+    BSScript_Internal_CodeTasklet** Functor;
+    BSFixedString sCachedValue;
 };
 
 // src: reasoned name ("Array remove position must be an integer")
@@ -780,12 +780,12 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
         BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
-    if (message == BSFixedString_QEmptyString_empty) {
+    if (sCachedValue == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_Stack((*source)->translator, "Array remove position must be an integer", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
-        message = buffer;
+        BSScript_FormatError_Stack((*Functor)->pStack, "Array remove position must be an integer", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
+        sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &message);
+    BSFixedString_operator_assign(arMessage, &sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_713d9943_GetErrorMsg
 
@@ -798,14 +798,14 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
     BSFixedString& operator=(const char* string);
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-    const char* data;
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
+    const char* pData;
 };
 
-struct ErrorMessageSource {
+struct BSScript_Internal_CodeTasklet {
     void* unk00;
     void* unk08;
-    void* translator;
+    void* pStack;
 };
 
 extern void BSScript_FormatError_Stack(void* translator, const char* key, int flags, char* buffer, int bufferSize);
@@ -820,8 +820,8 @@ class CachedErrorMessage {
 public:
     void GetMessage(BSFixedString* out);
     void* vtable;
-    ErrorMessageSource** source;
-    BSFixedString message;
+    BSScript_Internal_CodeTasklet** Functor;
+    BSFixedString sCachedValue;
 };
 
 // src: reasoned name ("Variable isn't an array and cannot be searched")
@@ -832,12 +832,12 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
         BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
-    if (message == BSFixedString_QEmptyString_empty) {
+    if (sCachedValue == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_Stack((*source)->translator, "Variable isn't an array and cannot be searched", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
-        message = buffer;
+        BSScript_FormatError_Stack((*Functor)->pStack, "Variable isn't an array and cannot be searched", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
+        sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &message);
+    BSFixedString_operator_assign(arMessage, &sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_71627b81_GetErrorMsg
 
@@ -850,14 +850,14 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
     BSFixedString& operator=(const char* string);
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-    const char* data;
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
+    const char* pData;
 };
 
-struct ErrorMessageSource {
+struct BSScript_Internal_CodeTasklet {
     void* unk00;
     void* unk08;
-    void* translator;
+    void* pStack;
 };
 
 extern void BSScript_FormatError_Stack(void* translator, const char* key, int flags, char* buffer, int bufferSize);
@@ -872,8 +872,8 @@ class CachedErrorMessage {
 public:
     void GetMessage(BSFixedString* out);
     void* vtable;
-    ErrorMessageSource** source;
-    BSFixedString message;
+    BSScript_Internal_CodeTasklet** Functor;
+    BSFixedString sCachedValue;
 };
 
 // src: reasoned name ("Boolean values cannot be less than another")
@@ -884,12 +884,12 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
         BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
-    if (message == BSFixedString_QEmptyString_empty) {
+    if (sCachedValue == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_Stack((*source)->translator, "Boolean values cannot be less than another", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
-        message = buffer;
+        BSScript_FormatError_Stack((*Functor)->pStack, "Boolean values cannot be less than another", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
+        sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &message);
+    BSFixedString_operator_assign(arMessage, &sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_732bf4c6_GetErrorMsg
 
@@ -902,7 +902,7 @@ extern unsigned BSFixedString_QEmptyString_local_static_guard;                //
 class BSFixedString
 {
 public:
-	const char* _data;
+	const char* pData;
 };
 
 extern BSFixedString BSFixedString_QEmptyString_empty;           // the shared empty script string
@@ -954,7 +954,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_7aeb830e_GetErrorMsg(Cached
 	{
 		char apOut[1024];
 
-		if (apError->sCachedValue._data == BSFixedString_QEmptyString_empty._data)
+		if (apError->sCachedValue.pData == BSFixedString_QEmptyString_empty.pData)
 		{
 			BSScript_FormatError_Stack(apError->Functor->__this->pStack, "Arrays cannot be greater than another", BSScript::ErrorLogger::ERR_ERROR, apOut, 0x400);
 			BSFixedString_operator_shl(&apError->sCachedValue, apOut);
@@ -974,14 +974,14 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
     BSFixedString& operator=(const char* string);
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-    const char* data;
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
+    const char* pData;
 };
 
-struct ErrorMessageSource {
+struct BSScript_Internal_CodeTasklet {
     void* unk00;
     void* unk08;
-    void* translator;
+    void* pStack;
 };
 
 extern void BSScript_FormatError_Stack(void* translator, const char* key, int flags, char* buffer, int bufferSize);
@@ -996,8 +996,8 @@ class CachedErrorMessage {
 public:
     void GetMessage(BSFixedString* out);
     void* vtable;
-    ErrorMessageSource** source;
-    BSFixedString message;
+    BSScript_Internal_CodeTasklet** Functor;
+    BSFixedString sCachedValue;
 };
 
 // src: reasoned name ("Cannot compare non-identical types")
@@ -1008,12 +1008,12 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
         BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
-    if (message == BSFixedString_QEmptyString_empty) {
+    if (sCachedValue == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_Stack((*source)->translator, "Cannot compare non-identical types", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
-        message = buffer;
+        BSScript_FormatError_Stack((*Functor)->pStack, "Cannot compare non-identical types", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
+        sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &message);
+    BSFixedString_operator_assign(arMessage, &sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7b19da4d_GetErrorMsg
 
@@ -1052,14 +1052,14 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
     BSFixedString& operator=(const char* string);
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-    const char* data;
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
+    const char* pData;
 };
 
-struct ErrorMessageSource {
+struct BSScript_Internal_CodeTasklet {
     void* unk00;
     void* unk08;
-    void* translator;
+    void* pStack;
 };
 
 extern void BSScript_FormatError_Stack(void* translator, const char* key, int flags, char* buffer, int bufferSize);
@@ -1074,8 +1074,8 @@ class CachedErrorMessage {
 public:
     void GetMessage(BSFixedString* out);
     void* vtable;
-    ErrorMessageSource** source;
-    BSFixedString message;
+    BSScript_Internal_CodeTasklet** Functor;
+    BSFixedString sCachedValue;
 };
 
 // src: reasoned name ("Cannot set an object to a non-string state")
@@ -1086,12 +1086,12 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
         BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
-    if (message == BSFixedString_QEmptyString_empty) {
+    if (sCachedValue == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_Stack((*source)->translator, "Cannot set an object to a non-string state", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
-        message = buffer;
+        BSScript_FormatError_Stack((*Functor)->pStack, "Cannot set an object to a non-string state", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
+        sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &message);
+    BSFixedString_operator_assign(arMessage, &sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_82350808_GetErrorMsg
 
@@ -1108,7 +1108,7 @@ extern void BSFixedString_operator_shl(void*, const char*);
 extern void BSFixedString_operator_assign(void*, void*);
 
 struct Str {
-    void* ptr;
+    void* pData;
 };
 
 struct CodeTasklet {
@@ -1117,13 +1117,13 @@ struct CodeTasklet {
 };
 
 struct Holder {
-    CodeTasklet* node;
+    CodeTasklet* __this;
 };
 
 struct Self {
     char pad00[8];
-    Holder* holder;
-    Str str;
+    Holder* Functor;
+    Str sCachedValue;
 };
 
 struct BSFixedString {
@@ -1139,14 +1139,14 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_87f131a2_GetErrorMsg(Self* 
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
     }
 
-    if (self->str.ptr == BSFixedString_QEmptyString_empty) {
+    if (self->sCachedValue.pData == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        CodeTasklet* node = self->holder->node;
+        CodeTasklet* node = self->Functor->__this;
         BSScript_FormatError_Stack(node->pStack, "Self variable is read-only, cannot assign a value to it", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
-        BSFixedString_operator_shl(&self->str, buffer);
+        BSFixedString_operator_shl(&self->sCachedValue, buffer);
     }
 
-    BSFixedString_operator_assign(arMessage, &self->str);
+    BSFixedString_operator_assign(arMessage, &self->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_87f131a2_GetErrorMsg
 
@@ -1159,14 +1159,14 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
     BSFixedString& operator=(const char* string);
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-    const char* data;
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
+    const char* pData;
 };
 
-struct ErrorMessageSource {
+struct BSScript_Internal_CodeTasklet {
     void* unk00;
     void* unk08;
-    void* translator;
+    void* pStack;
 };
 
 extern void BSScript_FormatError_Stack(void* translator, const char* key, int flags, char* buffer, int bufferSize);
@@ -1181,8 +1181,8 @@ class CachedErrorMessage {
 public:
     void GetMessage(BSFixedString* out);
     void* vtable;
-    ErrorMessageSource** source;
-    BSFixedString message;
+    BSScript_Internal_CodeTasklet** Functor;
+    BSFixedString sCachedValue;
 };
 
 // src: reasoned name ("Arrays cannot be less than another")
@@ -1193,25 +1193,25 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
         BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
-    if (message == BSFixedString_QEmptyString_empty) {
+    if (sCachedValue == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_Stack((*source)->translator, "Arrays cannot be less than another", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
-        message = buffer;
+        BSScript_FormatError_Stack((*Functor)->pStack, "Arrays cannot be less than another", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
+        sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &message);
+    BSFixedString_operator_assign(arMessage, &sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_8862c08c_GetErrorMsg
 
 // @f4 0x142785ed0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_8f75d074_GetErrorMsg {
-struct BSFixedString { const char* value; };
-struct CodeTasklet { void* context; void* source; void* arguments; };
-struct ErrorSource { CodeTasklet* details; };
+struct BSFixedString { const char* pData; };
+struct CodeTasklet { void* context; void* source; void* pStack; };
+struct ErrorSource { CodeTasklet* __this; };
 struct CachedErrorMessage
 {
     void* dispatch;
-    ErrorSource* source;
-    BSFixedString message;
+    ErrorSource* Functor;
+    BSFixedString sCachedValue;
 
     BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_8f75d074_GetErrorMsg(BSFixedString* result);
 };
@@ -1233,13 +1233,13 @@ BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lamb
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    if (message.value == BSFixedString_QEmptyString_empty.value)
+    if (sCachedValue.pData == BSFixedString_QEmptyString_empty.pData)
     {
         char buffer[1024];
-        BSScript_FormatError_Stack(source->details->arguments, "Variable isn't an array and cannot be inserted into", BSScript::ErrorLogger::ERR_ERROR, buffer, sizeof(buffer));
-        BSFixedString_operator_shl(&message, buffer);
+        BSScript_FormatError_Stack(Functor->__this->pStack, "Variable isn't an array and cannot be inserted into", BSScript::ErrorLogger::ERR_ERROR, buffer, sizeof(buffer));
+        BSFixedString_operator_shl(&sCachedValue, buffer);
     }
-    return BSFixedString_operator_assign(arMessage, &message);
+    return BSFixedString_operator_assign(arMessage, &sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_8f75d074_GetErrorMsg
 
@@ -1252,14 +1252,14 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
     BSFixedString& operator=(const char* string);
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-    const char* data;
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
+    const char* pData;
 };
 
-struct ErrorMessageSource {
+struct BSScript_Internal_CodeTasklet {
     void* unk00;
     void* unk08;
-    void* translator;
+    void* pStack;
 };
 
 extern void BSScript_FormatError_Stack(void* translator, const char* key, int flags, char* buffer, int bufferSize);
@@ -1274,8 +1274,8 @@ class CachedErrorMessage {
 public:
     void GetMessage(BSFixedString* out);
     void* vtable;
-    ErrorMessageSource** source;
-    BSFixedString message;
+    BSScript_Internal_CodeTasklet** Functor;
+    BSFixedString sCachedValue;
 };
 
 // src: reasoned name ("Array size must be an integer")
@@ -1286,12 +1286,12 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
         BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
-    if (message == BSFixedString_QEmptyString_empty) {
+    if (sCachedValue == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_Stack((*source)->translator, "Array size must be an integer", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
-        message = buffer;
+        BSScript_FormatError_Stack((*Functor)->pStack, "Array size must be an integer", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
+        sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &message);
+    BSFixedString_operator_assign(arMessage, &sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_8faa52d4_GetErrorMsg
 
@@ -1308,8 +1308,8 @@ struct BSFixedString
 struct CachedErrorMessage
 {
     const void* dispatch;
-    ErrorContext* context;
-    BSFixedString message;
+    ErrorContext* Functor;
+    BSFixedString sCachedValue;
 
     BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_9685fa74_GetErrorMsg(BSFixedString* output);
 };
@@ -1331,9 +1331,9 @@ BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lamb
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    if (message.pData == BSFixedString_QEmptyString_empty.pData)
-        BSScriptInternalCodeTasklet_lambda_9685fa74_operator_call(context, &message);
-    return BSFixedString_operator_assign(arMessage, &message);
+    if (sCachedValue.pData == BSFixedString_QEmptyString_empty.pData)
+        BSScriptInternalCodeTasklet_lambda_9685fa74_operator_call(Functor, &sCachedValue);
+    return BSFixedString_operator_assign(arMessage, &sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_9685fa74_GetErrorMsg
 
@@ -1346,14 +1346,14 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
     BSFixedString& operator=(const char* string);
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-    const char* data;
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
+    const char* pData;
 };
 
-struct ErrorMessageSource {
+struct BSScript_Internal_CodeTasklet {
     void* unk00;
     void* unk08;
-    void* translator;
+    void* pStack;
 };
 
 extern void BSScript_FormatError_Stack(void* translator, const char* key, int flags, char* buffer, int bufferSize);
@@ -1368,8 +1368,8 @@ class CachedErrorMessage {
 public:
     void GetMessage(BSFixedString* out);
     void* vtable;
-    ErrorMessageSource** source;
-    BSFixedString message;
+    BSScript_Internal_CodeTasklet** Functor;
+    BSFixedString sCachedValue;
 };
 
 // src: reasoned name ("Cannot compare non-identical types")
@@ -1380,12 +1380,12 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
         BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
-    if (message == BSFixedString_QEmptyString_empty) {
+    if (sCachedValue == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_Stack((*source)->translator, "Cannot compare non-identical types", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
-        message = buffer;
+        BSScript_FormatError_Stack((*Functor)->pStack, "Cannot compare non-identical types", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
+        sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &message);
+    BSFixedString_operator_assign(arMessage, &sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_99f4dfdd_GetErrorMsg
 
@@ -1424,14 +1424,14 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
     BSFixedString& operator=(const char* string);
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-    const char* data;
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
+    const char* pData;
 };
 
-struct ErrorMessageSource {
+struct BSScript_Internal_CodeTasklet {
     void* unk00;
     void* unk08;
-    void* translator;
+    void* pStack;
 };
 
 extern void BSScript_FormatError_Stack(void* translator, const char* key, int flags, char* buffer, int bufferSize);
@@ -1446,8 +1446,8 @@ class CachedErrorMessage {
 public:
     void GetMessage(BSFixedString* out);
     void* vtable;
-    ErrorMessageSource** source;
-    BSFixedString message;
+    BSScript_Internal_CodeTasklet** Functor;
+    BSFixedString sCachedValue;
 };
 
 // src: reasoned name ("Array insert position must be an integer")
@@ -1458,12 +1458,12 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
         BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
-    if (message == BSFixedString_QEmptyString_empty) {
+    if (sCachedValue == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_Stack((*source)->translator, "Array insert position must be an integer", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
-        message = buffer;
+        BSScript_FormatError_Stack((*Functor)->pStack, "Array insert position must be an integer", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
+        sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &message);
+    BSFixedString_operator_assign(arMessage, &sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b223b0b0_GetErrorMsg
 
@@ -1503,18 +1503,18 @@ struct BSFixedString
     StringEntry* pData;
 };
 
-struct ScriptErrorContext
+struct BSScript_Internal_CodeTasklet
 {
     void* vtable;
     void* scriptState;
-    ErrorFormatter* formatter;
+    ErrorFormatter* pStack;
 };
 
 struct CachedErrorMessage
 {
     void* vtable;
-    ScriptErrorContext** context;
-    BSFixedString message;
+    BSScript_Internal_CodeTasklet** Functor;
+    BSFixedString sCachedValue;
 
     BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_b32fc1ec_GetErrorMsg(BSFixedString* output);
 };
@@ -1538,13 +1538,13 @@ BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lamb
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    if (message.pData == BSFixedString_QEmptyString_empty.pData)
+    if (sCachedValue.pData == BSFixedString_QEmptyString_empty.pData)
     {
         char buffer[1024];
-        BSScript_FormatError_Stack((*context)->formatter, "Array start index must be an integer", BSScript::ErrorLogger::ERR_ERROR, buffer, sizeof(buffer));
-        BSFixedString_operator_shl(&message, buffer);
+        BSScript_FormatError_Stack((*Functor)->pStack, "Array start index must be an integer", BSScript::ErrorLogger::ERR_ERROR, buffer, sizeof(buffer));
+        BSFixedString_operator_shl(&sCachedValue, buffer);
     }
-    return BSFixedString_operator_assign(arMessage, &message);
+    return BSFixedString_operator_assign(arMessage, &sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b32fc1ec_GetErrorMsg
 
@@ -1584,18 +1584,18 @@ struct BSFixedString
     StringEntry* pData;
 };
 
-struct ScriptErrorContext
+struct BSScript_Internal_CodeTasklet
 {
     void* vtable;
     void* scriptState;
-    ErrorFormatter* formatter;
+    ErrorFormatter* pStack;
 };
 
 struct CachedErrorMessage
 {
     void* vtable;
-    ScriptErrorContext** context;
-    BSFixedString message;
+    BSScript_Internal_CodeTasklet** Functor;
+    BSFixedString sCachedValue;
 
     BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_c27e0645_GetErrorMsg(BSFixedString* output);
 };
@@ -1619,13 +1619,13 @@ BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lamb
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    if (message.pData == BSFixedString_QEmptyString_empty.pData)
+    if (sCachedValue.pData == BSFixedString_QEmptyString_empty.pData)
     {
         char buffer[1024];
-        BSScript_FormatError_Stack((*context)->formatter, "Type of element to find doesn't match array element type", BSScript::ErrorLogger::ERR_ERROR, buffer, sizeof(buffer));
-        BSFixedString_operator_shl(&message, buffer);
+        BSScript_FormatError_Stack((*Functor)->pStack, "Type of element to find doesn't match array element type", BSScript::ErrorLogger::ERR_ERROR, buffer, sizeof(buffer));
+        BSFixedString_operator_shl(&sCachedValue, buffer);
     }
-    return BSFixedString_operator_assign(arMessage, &message);
+    return BSFixedString_operator_assign(arMessage, &sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c27e0645_GetErrorMsg
 
@@ -1664,13 +1664,13 @@ struct CodeTasklet {
 };
 
 struct NameHolder {
-    CodeTasklet* context;
+    CodeTasklet* __this;
 };
 
 struct MessageObject {
     void* vtable;
-    NameHolder* holder;
-    FixedString message;
+    NameHolder* Functor;
+    FixedString sCachedValue;
 };
 
 extern FixedString BSFixedString_QEmptyString_empty;
@@ -1690,12 +1690,12 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_c940b58b_GetErrorMs
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
+    if (cached->sCachedValue.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->pStack, "Variable isn't an array of structs and cannot be searched", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
-        BSFixedString_operator_shl(&cached->message, buffer);
+        BSScript_FormatError_Stack(cached->Functor->__this->pStack, "Variable isn't an array of structs and cannot be searched", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
+        BSFixedString_operator_shl(&cached->sCachedValue, buffer);
     }
-    return BSFixedString_operator_assign(arMessage, &cached->message);
+    return BSFixedString_operator_assign(arMessage, &cached->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c940b58b_GetErrorMsg
 
@@ -1734,13 +1734,13 @@ struct CodeTasklet {
 };
 
 struct NameHolder {
-    CodeTasklet* context;
+    CodeTasklet* __this;
 };
 
 struct MessageObject {
     void* vtable;
-    NameHolder* holder;
-    FixedString message;
+    NameHolder* Functor;
+    FixedString sCachedValue;
 };
 
 extern FixedString BSFixedString_QEmptyString_empty;
@@ -1760,12 +1760,12 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_de09c78a_GetErrorMs
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
+    if (cached->sCachedValue.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->pStack, "Cannot insert a value into an array with a negative index", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
-        BSFixedString_operator_shl(&cached->message, buffer);
+        BSScript_FormatError_Stack(cached->Functor->__this->pStack, "Cannot insert a value into an array with a negative index", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
+        BSFixedString_operator_shl(&cached->sCachedValue, buffer);
     }
-    return BSFixedString_operator_assign(arMessage, &cached->message);
+    return BSFixedString_operator_assign(arMessage, &cached->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_de09c78a_GetErrorMsg
 
@@ -1799,14 +1799,14 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_df72233b_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e6f311dd_GetErrorMsg {
 // The interned string this unit builds and returns.  src: reasoned name (BSFixedString)
 struct BSFixedString {
-    const char* data;  // +0x00
+    const char* pData;  // +0x00
 };
 
 // The reporter: the object that owns the diagnostic message.  src: reasoned name
 struct ErrorContext {
     char pad00[0x08];
-    void** provider;        // +0x08
-    BSFixedString message;  // +0x10
+    void** Functor;        // +0x08
+    BSFixedString sCachedValue;  // +0x10
 };
 
 // The "array element index must be an integer" text.  src: string in the executable
@@ -1847,15 +1847,15 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_e6f311dd_GetErrorMsg(ErrorC
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
 
-    if (self->message.data == BSFixedString_QEmptyString_empty)
+    if (self->sCachedValue.pData == BSFixedString_QEmptyString_empty)
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(*reinterpret_cast<void**>(static_cast<char*>(*self->provider) + 0x10),
+        BSScript_FormatError_Stack(*reinterpret_cast<void**>(static_cast<char*>(*self->Functor) + 0x10),
                       "Array element index must be an integer", BSScript::ErrorLogger::ERR_ERROR, buffer, sizeof(buffer));
-        BSFixedString_operator_shl(&self->message, buffer);
+        BSFixedString_operator_shl(&self->sCachedValue, buffer);
     }
 
-    BSFixedString_operator_assign(arMessage, &self->message);
+    BSFixedString_operator_assign(arMessage, &self->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e6f311dd_GetErrorMsg
 
@@ -1868,13 +1868,13 @@ struct CodeTasklet {
 };
 
 struct NameHolder {
-    CodeTasklet* context;
+    CodeTasklet* __this;
 };
 
 struct CachedErrorMessage {
     void* vtable;
-    NameHolder* holder;
-    FixedString message;
+    NameHolder* Functor;
+    FixedString sCachedValue;
 };
 
 extern FixedString BSFixedString_QEmptyString_empty;
@@ -1894,12 +1894,12 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_e70861b1_GetErrorMs
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
+    if (cached->sCachedValue.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->pStack, "Variable isn't an array and cannot be removed from", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
-        BSFixedString_operator_shl(&cached->message, buffer);
+        BSScript_FormatError_Stack(cached->Functor->__this->pStack, "Variable isn't an array and cannot be removed from", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
+        BSFixedString_operator_shl(&cached->sCachedValue, buffer);
     }
-    return BSFixedString_operator_assign(arMessage, &cached->message);
+    return BSFixedString_operator_assign(arMessage, &cached->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e70861b1_GetErrorMsg
 
@@ -1938,13 +1938,13 @@ struct CodeTasklet {
 };
 
 struct NameHolder {
-    CodeTasklet* context;
+    CodeTasklet* __this;
 };
 
 struct MessageObject {
     void* vtable;
-    NameHolder* holder;
-    FixedString message;
+    NameHolder* Functor;
+    FixedString sCachedValue;
 };
 
 extern FixedString BSFixedString_QEmptyString_empty;
@@ -1964,12 +1964,12 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_fffb0ebd_GetErrorMs
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
+    if (cached->sCachedValue.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->pStack, "Variable isn't an array and cannot be removed from", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
-        BSFixedString_operator_shl(&cached->message, buffer);
+        BSScript_FormatError_Stack(cached->Functor->__this->pStack, "Variable isn't an array and cannot be removed from", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
+        BSFixedString_operator_shl(&cached->sCachedValue, buffer);
     }
-    return BSFixedString_operator_assign(arMessage, &cached->message);
+    return BSFixedString_operator_assign(arMessage, &cached->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_fffb0ebd_GetErrorMsg
 
@@ -2091,7 +2091,7 @@ namespace ns_BSScript_Stack_QReturnValue {
 struct Variable {
     uint32_t type;   // 00
     char pad04[4];
-    void* data;      // 08
+    void* uiValue;      // 08
 };
 struct Object {
     char pad00[0x70];
@@ -2104,7 +2104,7 @@ Variable* BSScript_Stack_QReturnValue(Object* object, Variable* value)
 {
     *reinterpret_cast<uint64_t*>(value) = 0;
     value->type = 0;
-    value->data = 0;
+    value->uiValue = 0;
     BSScript_Variable_Assign(value, object->member);
     return value;
 }
@@ -2168,26 +2168,26 @@ namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_RemoveLast {
 struct Entry {
     char data[0x10];
 };
-struct Array {
-    Entry* data;  // 00
+struct BSTArray_BSScript_Variable {
+    Entry* pBuffer;  // 00
     char pad08[8];
-    uint32_t count;         // 10
+    uint32_t iSize;         // 10
 };
 void BSScript_Variable_Cleanup(Entry* entry);
 
 // Destroys the last entry and drops it.
-void BSTArray_BSScript_Variable_BSTArrayHeapAllocator_RemoveLast(Array* array)
+void BSTArray_BSScript_Variable_BSTArrayHeapAllocator_RemoveLast(BSTArray_BSScript_Variable* array)
 {
-    BSScript_Variable_Cleanup(&array->data[array->count - 1]);
-    --array->count;
+    BSScript_Variable_Cleanup(&array->pBuffer[array->iSize - 1]);
+    --array->iSize;
 }
 }   // namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_RemoveLast
 
 // @f4 0x1427876b0  bsscript/BSScriptArray.h:95
 namespace ns_BSScript_Array_RemoveLastElement {
 struct ScriptValue {
-    uint64_t type;
-    uint64_t payload;
+    uint64_t VarType;
+    uint64_t uiValue;
 };
 
 void BSScript_Variable_Cleanup(ScriptValue*);
@@ -2257,10 +2257,10 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's four captures.
 struct ScriptArrayCallbackImpl4 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
-    void* capture2;
-    void* capture3;
+    void* _Callee__Object_ivarIndex;
+    void* _Callee__Object_bsearchForNone;
+    void* _Callee__Object___this;
+    void* _Callee__Object_elementToFindVar;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -2276,10 +2276,10 @@ ScriptArrayCallbackImpl4* ThreadScrapFunction_14bc8f35_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_14bc8f35;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
-        copy->capture2 = impl->capture2;
-        copy->capture3 = impl->capture3;
+        copy->_Callee__Object_ivarIndex = impl->_Callee__Object_ivarIndex;
+        copy->_Callee__Object_bsearchForNone = impl->_Callee__Object_bsearchForNone;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->_Callee__Object_elementToFindVar = impl->_Callee__Object_elementToFindVar;
     }
     return copy;
 }
@@ -2313,9 +2313,9 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's three captures.
 struct ScriptArrayCallbackImpl3 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
-    void* capture2;
+    void* _Callee__Object_bsearchForNone;
+    void* _Callee__Object___this;
+    void* _Callee__Object_elementToFindVar;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -2331,9 +2331,9 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_16114c1d_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_16114c1d;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
-        copy->capture2 = impl->capture2;
+        copy->_Callee__Object_bsearchForNone = impl->_Callee__Object_bsearchForNone;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->_Callee__Object_elementToFindVar = impl->_Callee__Object_elementToFindVar;
     }
     return copy;
 }
@@ -2367,8 +2367,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_destIndexVar;
+    void* _Callee__Object___this;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -2384,8 +2384,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_4651b87c_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_4651b87c;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_destIndexVar = impl->_Callee__Object_destIndexVar;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
     }
     return copy;
 }
@@ -2529,8 +2529,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_memberArg;
+    void* _Callee__Object___this;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -2546,8 +2546,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_b39e6330_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_b39e6330;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_memberArg = impl->_Callee__Object_memberArg;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
     }
     return copy;
 }
@@ -2700,7 +2700,7 @@ struct Lambda14bc8f35FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda14bc8f35FuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object_ivarIndex;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -2750,7 +2750,7 @@ struct Lambda16114c1dFuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda16114c1dFuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object_bsearchForNone;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -2800,7 +2800,7 @@ struct Lambda4651b87cFuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda4651b87cFuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object_destIndexVar;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -2950,7 +2950,7 @@ struct Lambdab39e6330FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambdab39e6330FuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object_memberArg;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -3116,17 +3116,17 @@ struct BindLambda
     void* std_Func_impl_Do_call_lambda_4651b87c(void* variable);
 
     void*           vtable;
-    Form* form; // 0x08
-    void*           vm;   // 0x10
+    Form* _Callee__Object_destIndexVar; // 0x08
+    void*           _Callee__Object___this;   // 0x10
 };
 
 // The std::function call: binds the variable to the captured form (id 0 unless the form is of kind 3).
 void* BindLambda::std_Func_impl_Do_call_lambda_4651b87c(void* variable)
 {
-    Form* f = form;
+    Form* f = _Callee__Object_destIndexVar;
     uint32_t formID = BSScript_TypeInfo_GetRawType(f) == BSScript::TypeInfo_RawType::INT ? f->formID : 0;
     void* result = NULL;
-    BSScript_Internal_CodeTasklet_GetArrayElement(vm, variable, formID, &result);
+    BSScript_Internal_CodeTasklet_GetArrayElement(_Callee__Object___this, variable, formID, &result);
     return result;
 }
 
@@ -3174,7 +3174,7 @@ public:
     ~BSFixedString() throw();
 
 private:
-    void* m_data;
+    void* pData;
 };
 
 // Builds the default (empty) string.  src: traced callee
@@ -3189,8 +3189,8 @@ extern "C" void BSScript_Internal_CodeTasklet_GetStructVariable(void* table, voi
 // The object that owns the name source and the lookup table.  src: reasoned name
 struct NameOwner {
     char pad00[8];
-    void* source;   // +0x08
-    void* table;    // +0x10
+    void* _Callee__Object_memberArg;   // +0x08
+    void* _Callee__Object___this;    // +0x10
 };
 
 // Resolves a key to the record stored under its name.  src: reasoned name
@@ -3201,10 +3201,10 @@ void* std_Func_impl_Do_call_lambda_b39e6330(NameOwner* self, void* _V0)
         BSFixedString name;
         BSFixedString_ctor(&name);
 
-        BSScript_ByteCode_Argument_GetStringLiteral(self->source, &name);
+        BSScript_ByteCode_Argument_GetStringLiteral(self->_Callee__Object_memberArg, &name);
 
         result = NULL;
-        BSScript_Internal_CodeTasklet_GetStructVariable(self->table, _V0, &name, &result);
+        BSScript_Internal_CodeTasklet_GetStructVariable(self->_Callee__Object___this, _V0, &name, &result);
     }
 
     return result;
@@ -3255,12 +3255,12 @@ public:
 
     void* vtable;
     uint8_t pad8[0x10];
-    void* reference;
+    void* _Impl;
 };
 
 bool NiRefObject::IsNull()
 {
-    return reference == 0;
+    return _Impl == 0;
 }
 }   // namespace ns_std_Func_class_Empty_BSScript_Variable_BSScriptInternalCodeTasklet
 
@@ -3272,12 +3272,12 @@ public:
 
     void* vtable;
     uint8_t pad8[0x10];
-    void* reference;
+    void* _Impl;
 };
 
 bool NiRefObject::std_Func_class_Empty_Variable()
 {
-    return reference == 0;
+    return _Impl == 0;
 }
 }   // namespace ns_std_Func_class_Empty_BSScript_Variable_BSScriptInternalCodeTasklet_2
 
@@ -3479,52 +3479,52 @@ void* std_Func_impl_Get_lambda_d2f89bfd(UnkObject* self) {
 
 // @f4 0x1427881c0  VC/functional:515
 namespace ns_std_Func_class_Local_BSScript_Variable_BSScriptInternalCodeTasklet {
-class NiPointer {
+class std__Func_class {
 public:
     bool std_Func_class_Local_BSScript_Variable_BSScriptInternalCodeTasklet();
 
     void* vtable;
     uint8_t pad8[0x10];
-    void* pointer;
+    void* _Impl;
 };
 
-bool NiPointer::std_Func_class_Local_BSScript_Variable_BSScriptInternalCodeTasklet()
+bool std__Func_class::std_Func_class_Local_BSScript_Variable_BSScriptInternalCodeTasklet()
 {
-    return pointer == this;
+    return _Impl == this;
 }
 }   // namespace ns_std_Func_class_Local_BSScript_Variable_BSScriptInternalCodeTasklet
 
 // @f4 0x1427881d0  VC/functional:515
 namespace ns_std_Func_class_Local_BSScript_Variable_BSScriptInternalCodeTasklet_2 {
-class NiPointer {
+class std__Func_class {
 public:
     bool std_Func_class_Local_BSScript_Variable_BSScriptInternalCodeTasklet_2();
 
     void* vtable;
     uint8_t pad8[0x10];
-    void* pointer;
+    void* _Impl;
 };
 
-bool NiPointer::std_Func_class_Local_BSScript_Variable_BSScriptInternalCodeTasklet_2()
+bool std__Func_class::std_Func_class_Local_BSScript_Variable_BSScriptInternalCodeTasklet_2()
 {
-    return pointer == this;
+    return _Impl == this;
 }
 }   // namespace ns_std_Func_class_Local_BSScript_Variable_BSScriptInternalCodeTasklet_2
 
 // @f4 0x1427881e0  VC/functional:515
 namespace ns_std_Func_class_Local_bool_Variable {
-class NiPointer {
+class std__Func_class {
 public:
     bool std_Func_class_Local_bool_Variable();
 
     void* vtable;
     uint8_t pad8[0x10];
-    void* pointer;
+    void* _Impl;
 };
 
-bool NiPointer::std_Func_class_Local_bool_Variable()
+bool std__Func_class::std_Func_class_Local_bool_Variable()
 {
-    return pointer == this;
+    return _Impl == this;
 }
 }   // namespace ns_std_Func_class_Local_bool_Variable
 
@@ -3556,10 +3556,10 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's four captures.
 struct ScriptArrayCallbackImpl4 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
-    void* capture2;
-    void* capture3;
+    void* _Callee__Object_ivarIndex;
+    void* _Callee__Object_bsearchForNone;
+    void* _Callee__Object___this;
+    void* _Callee__Object_elementToFindVar;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -3575,10 +3575,10 @@ ScriptArrayCallbackImpl4* ThreadScrapFunction_14bc8f35_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_14bc8f35;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
-        copy->capture2 = impl->capture2;
-        copy->capture3 = impl->capture3;
+        copy->_Callee__Object_ivarIndex = impl->_Callee__Object_ivarIndex;
+        copy->_Callee__Object_bsearchForNone = impl->_Callee__Object_bsearchForNone;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->_Callee__Object_elementToFindVar = impl->_Callee__Object_elementToFindVar;
     }
     return copy;
 }
@@ -3612,9 +3612,9 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's three captures.
 struct ScriptArrayCallbackImpl3 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
-    void* capture2;
+    void* _Callee__Object_bsearchForNone;
+    void* _Callee__Object___this;
+    void* _Callee__Object_elementToFindVar;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -3630,9 +3630,9 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_16114c1d_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_16114c1d;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
-        copy->capture2 = impl->capture2;
+        copy->_Callee__Object_bsearchForNone = impl->_Callee__Object_bsearchForNone;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->_Callee__Object_elementToFindVar = impl->_Callee__Object_elementToFindVar;
     }
     return copy;
 }
@@ -3666,8 +3666,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_destIndexVar;
+    void* _Callee__Object___this;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -3683,8 +3683,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_4651b87c_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_4651b87c;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_destIndexVar = impl->_Callee__Object_destIndexVar;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
     }
     return copy;
 }
@@ -3828,8 +3828,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_memberArg;
+    void* _Callee__Object___this;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -3845,8 +3845,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_b39e6330_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_b39e6330;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_memberArg = impl->_Callee__Object_memberArg;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
     }
     return copy;
 }
@@ -4057,20 +4057,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSScript_Variable_BSScriptInternalCodeTasklet(OwnerBlock239D* self)
+void std_Func_class_Tidy_BSScript_Variable_BSScriptInternalCodeTasklet(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->_Delete_this(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_Tidy_BSScript_Variable_BSScriptInternalCodeTasklet
@@ -4090,20 +4090,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSScript_Variable_BSScriptInternalCodeTasklet_2(OwnerBlock239D* self)
+void std_Func_class_Tidy_BSScript_Variable_BSScriptInternalCodeTasklet_2(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->_Delete_this(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_Tidy_BSScript_Variable_BSScriptInternalCodeTasklet_2
@@ -4123,20 +4123,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_bool_Variable(OwnerBlock239D* self)
+void std_Func_class_Tidy_bool_Variable(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_Tidy_bool_Variable

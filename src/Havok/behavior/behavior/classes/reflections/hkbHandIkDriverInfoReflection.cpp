@@ -229,7 +229,7 @@ struct Hand
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    void* threadState;
+    void* m_localFrameName;
 };
 
 struct hkMemoryAllocator
@@ -257,7 +257,7 @@ struct ThreadContext
 
 Hand* hkbHandIkDriverInfo_Hand_scalar_deleting_dtor(Hand* task, uint32_t flags)
 {
-    hkStringPtr_dtor(&task->threadState);
+    hkStringPtr_dtor(&task->m_localFrameName);
 
     if ((flags & 1) != 0 && task != 0)
     {
@@ -361,7 +361,7 @@ namespace hkbHandIkDriverInfo
     struct Hand
     {
         uint8_t unknown000[0x58];
-        hkStringPtr unknown058;
+        hkStringPtr m_localFrameName;
     };
 }
 
@@ -369,16 +369,16 @@ template <class T>
 class hkArrayBase
 {
 public:
-    T* data;
-    int count;
+    T* m_data;
+    int m_size;
 };
 
 void hkArrayBase_hkbHandIkDriverInfo_Hand_clear(hkArrayBase<hkbHandIkDriverInfo::Hand>* object)
 {
-    hkbHandIkDriverInfo::Hand* items = object->data;
-    for (int index = object->count - 1; index >= 0; --index)
-        items[index].unknown058.~hkStringPtr();
-    object->count = 0;
+    hkbHandIkDriverInfo::Hand* items = object->m_data;
+    for (int index = object->m_size - 1; index >= 0; --index)
+        items[index].m_localFrameName.~hkStringPtr();
+    object->m_size = 0;
 }
 }   // namespace ns_hkArrayBase_hkbHandIkDriverInfo_Hand_clear
 

@@ -71,10 +71,10 @@ struct OptionalCount {
 
 struct FixedText {
     void *allocator;
-    size_t size;
-    char buffer[256];
-    FixedText(const char *s) : size(0) {
-        buffer[0] = 0;
+    size_t m_length;
+    char m_buffer[256];
+    FixedText(const char *s) : m_length(0) {
+        m_buffer[0] = 0;
         bnet_impl_detail_FixedString_Append_char_256_0_uint64(this, s, bnet_impl_StringUtil_CodePointLength_char(s));
     }
 };
@@ -121,8 +121,8 @@ class BNetOption {
     bool m_enableSimulatedNetworkFailures;
     double m_requestFailureRate, m_requestDelayRate;
     struct Bounds {
-        double min, max;
-        Bounds(double lo, double hi) : min(lo), max(hi) {}
+        double m_minimumRequestDelay, m_maximumRequestDelay;
+        Bounds(double lo, double hi) : m_minimumRequestDelay(lo), m_maximumRequestDelay(hi) {}
     } bounds;
     OptionalCount GetHttpRequestTimeout() const;
 };
@@ -316,7 +316,7 @@ Network::Network(ConnectionInfo &&connectionInfo, const BNetOption &config, SDKI
       enableCallbacks(config.m_ignoreSslCertificate), startTicks(_Xtime_get_ticks()),
       endpoint(config.persistentUserIdText), simulateFailures(config.m_enableSimulatedNetworkFailures),
       requestFailureRate(config.m_requestFailureRate), requestDelayRate(config.m_requestDelayRate),
-      bounds(config.bounds.min, config.bounds.max) {
+      bounds(config.bounds.m_minimumRequestDelay, config.bounds.m_maximumRequestDelay) {
     stopping.reset();
     stopped.reset();
     workers.checkErrors(errors, errorsLock);
@@ -620,20 +620,20 @@ namespace _detail {
 template <class T, int N, int B1, int B2, class TAllocator>
 class FixedString {
 public:
-    FixedString() : uiLength(0) { acBuffer[0] = 0; }
+    FixedString() : uiLength(0) { m_buffer[0] = 0; }
     FixedString(FixedString&& arOther) : uiLength(0) {
-        acBuffer[0] = 0;
-        Append(arOther.acBuffer, arOther.uiLength);
+        m_buffer[0] = 0;
+        Append(arOther.m_buffer, arOther.uiLength);
         arOther.Clear();
     }
     FixedString& operator=(const FixedString& arOther) {
         Clear();
-        Append(arOther.acBuffer, arOther.uiLength);
+        Append(arOther.m_buffer, arOther.uiLength);
         return *this;
     }
     void Clear() {
         uiLength = 0;
-        acBuffer[0] = 0;
+        m_buffer[0] = 0;
     }
 
 private:
@@ -641,7 +641,7 @@ private:
 
     unsigned __int64 uiReserved;
     unsigned __int64 uiLength;
-    T acBuffer[N];
+    T m_buffer[N];
 };
 
 // Appends text, keeping what does not fit out and the terminator in place.
@@ -657,9 +657,9 @@ void FixedString<T, N, B1, B2, TAllocator>::Append(const T* apText, unsigned __i
         return;
     const unsigned __int64 uiFree = N - 1 - uiLength;
     const unsigned __int64 uiCopy = std::min(uiFree, auiLength);
-    memcpy(acBuffer + uiLength, apText, uiCopy);
+    memcpy(m_buffer + uiLength, apText, uiCopy);
     uiLength += uiCopy;
-    acBuffer[uiLength] = 0;
+    m_buffer[uiLength] = 0;
 }
 
 }  // namespace _detail

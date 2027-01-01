@@ -60,21 +60,21 @@ struct Traits {
   unsigned TraitsType;
   struct VM {
     char fields[48];
-    void *heap;
+    void *MHeap;
   };
   VM *pVM;
 };
 struct FlowPtr {
-  EventDispatcher *object;
-  FlowPtr() : object(0) {}
+  EventDispatcher *pObject;
+  FlowPtr() : pObject(0) {}
   ~FlowPtr();
 };
 struct CaptureArray {
-  void *heap;
-  size_t Size, Capacity;
+  void *pHeap;
+  size_t Size, Reserved;
   FlowPtr Static[32];
   FlowPtr *Data;
-  CaptureArray(void *h) : heap(h), Size(0), Capacity(32), Data(Static) {}
+  CaptureArray(void *h) : pHeap(h), Size(0), Reserved(32), Data(Static) {}
   ~CaptureArray() { Scaleform_ArrayStaticBuff_Clear(this); }
 };
 class EventDispatcher {
@@ -100,10 +100,10 @@ public:
   void *pDispObj;
 };
 inline FlowPtr::~FlowPtr() {
-  EventDispatcher *p = object;
+  EventDispatcher *p = pObject;
   if (p) {
     if (reinterpret_cast<size_t>(p) & 1)
-      object =
+      pObject =
           reinterpret_cast<EventDispatcher *>(reinterpret_cast<size_t>(p) - 1);
     else if (p->RefCount & 0x3fffff) {
       --p->RefCount;
@@ -121,7 +121,7 @@ void EventDispatcher::willTrigger(bool &result, const ASString &type) {
     return;
   const unsigned trait = pTraits->TraitsType;
   if (trait >= 17 && trait <= 29 && pTraits->isInstance()) {
-    CaptureArray captureArray(pTraits->pVM->heap);
+    CaptureArray captureArray(pTraits->pVM->MHeap);
     Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CaptureEventFlow(this, static_cast<DisplayEventDispatcher *>(this)->pDispObj,
                   &captureArray);
     const size_t count = captureArray.Size;
@@ -129,7 +129,7 @@ void EventDispatcher::willTrigger(bool &result, const ASString &type) {
     if (count) {
       FlowPtr *data = captureArray.Data;
       do {
-        EventDispatcher *object = data[i].object;
+        EventDispatcher *object = data[i].pObject;
         if (object->HasEventHandler(type, true)) {
           result = true;
           break;

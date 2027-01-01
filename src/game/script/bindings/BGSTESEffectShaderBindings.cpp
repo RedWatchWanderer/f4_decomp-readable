@@ -166,13 +166,13 @@ void BSScript::Logger::GameScript_mem_EffectShader_Stop(uint32_t auiStackID, voi
 
 // @f4 0x1413e9210  game/script/bindings/BGSTESEffectShaderBindings.cpp:69
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 88 as "EffectShader".  src: STRING "EffectShader"
 void GameScript_BindTESEffectShaderTypeToScript(Holder* holder)
 {
-    holder->sink->Report(88, "EffectShader");
+    holder->pPtr->Report(88, "EffectShader");
 }
 
 // @f4 0x1413e9380  bsmain/BSQueuedResourceCollection.h:216
@@ -224,10 +224,10 @@ namespace ns_BGSTESEffectShaderBindings_lambda_405d0fc3_helper_func_cdecl {
 // An entry of the store. Only the kind word this unit reads is named; the
 // entry's class sits in bits 28-30 of that word.
 struct StoreEntry {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t kind;   // 0x0c
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    uint32_t Ctrl;   // 0x0c
 };
 
 // The global store the entry is filed in. Only the table that starts at 0x100
@@ -256,12 +256,12 @@ bool BGSTESEffectShaderBindings_lambda_405d0fc3_helper_func_cdecl(StoreEntry** a
     EntryStore* store = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     StoreEntry* entry = *aHandle;
 
-    switch (entry->kind & 0x70000000u) {
+    switch (entry->Ctrl & 0x70000000u) {
     case 0x10000000u:
     case 0x20000000u:
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&store->table, entry);
-        if (entry->kind & 0x70000000u) {
-            if (entry->kind)
+        if (entry->Ctrl & 0x70000000u) {
+            if (entry->Ctrl)
                 return true;
         }
         break;
@@ -399,10 +399,10 @@ public:
 
     union D
     {
-        D() : complexTypeInfo(0) {}
+        D() : uData(0) {}
 
         uint32_t rawType;
-        void* complexTypeInfo;
+        void* uData;
     } data;
 };
 
@@ -413,25 +413,25 @@ void BSScript_Variable_Cleanup(Variable* variable);                          // 
 class Variable
 {
 public:
-    Variable() : varType(0) { value.p = 0; }
-    Variable(const Variable& source) : varType(0) { value.p = 0; BSScript_Variable_Assign(this, &source); }
+    Variable() : VarType(0) { uiValue.p = 0; }
+    Variable(const Variable& source) : VarType(0) { uiValue.p = 0; BSScript_Variable_Assign(this, &source); }
     ~Variable() { BSScript_Variable_Cleanup(this); }
 
     void Swap(Variable& other)
     {
-        TypeInfo type = varType;
-        varType = other.varType;
-        other.varType = type;
-        void* p = value.p;
-        value.p = other.value.p;
-        other.value.p = p;
+        TypeInfo type = VarType;
+        VarType = other.VarType;
+        other.VarType = type;
+        void* p = uiValue.p;
+        uiValue.p = other.uiValue.p;
+        other.uiValue.p = p;
     }
 
-    TypeInfo varType;
+    TypeInfo VarType;
     union
     {
         void* p;
-    } value;
+    } uiValue;
 };
 
 extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;   // guard bit of the empty value
@@ -476,14 +476,14 @@ struct TESEffectShader; // src: PDB 1.10.155
 
 struct Variable // src: PDB 1.10.155
 {
-    unsigned __int64 typeInfo;
+    unsigned __int64 VarType;
 };
 
 struct BSScriptObject // src: PDB 1.10.155
 {
 };
 
-struct ObjectReference // src: PDB 1.10.155
+struct BSTSmartPointer_BSScript_Object // src: PDB 1.10.155
 {
     BSScriptObject* pPtr;
 };
@@ -494,7 +494,7 @@ extern unsigned __int64 BSScript_Object_pHandlePolicy;
 extern int BSScript_TypeInfo_GetRawType(const void* aTypeInfo);
 
 // BSScript::Variable::AsObjectReference  // src: PDB 1.10.155
-extern ObjectReference* BSScript_Variable_AsObjectReference(Variable* aVar);
+extern BSTSmartPointer_BSScript_Object* BSScript_Variable_AsObjectReference(Variable* aVar);
 
 // BSScript::Object::GetHandle  // src: PDB 1.10.155
 extern unsigned __int64 BSScript_Object_GetHandle(BSScriptObject* aObject);
@@ -521,7 +521,7 @@ struct IObjectHandlePolicyVtbl
 TESEffectShader* BSScript_TypeTraits_TESEffectShader_ExtractFromVariable(Variable* akVar, void* arVM)
 {
     TESEffectShader* result = nullptr;
-    bool isObject = BSScript_TypeInfo_GetRawType(&akVar->typeInfo) == BSScript::TypeInfo_RawType::OBJECT;
+    bool isObject = BSScript_TypeInfo_GetRawType(&akVar->VarType) == BSScript::TypeInfo_RawType::OBJECT;
     if (isObject & isObject)
     {
         BSScriptObject* object = BSScript_Variable_AsObjectReference(akVar)->pPtr;
@@ -559,12 +559,12 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    BSFile* handle;
+    BSFile* pStub;
 };
 
 bool TESFile::BSScript_NativeFunction1_TESEffectShader_void_TESObjectREFR_HasStub()
 {
-    return handle != 0;
+    return pStub != 0;
 }
 }   // namespace ns_BSScript_NativeFunction1_TESEffectShader_void_TESObjectREFR_HasStub
 
@@ -578,12 +578,12 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    BSFile* handle;
+    BSFile* pStub;
 };
 
 bool TESFile::BSScript_NativeFunction2_HasStub_TESEffectShader()
 {
-    return handle != 0;
+    return pStub != 0;
 }
 }   // namespace ns_BSScript_NativeFunction2_HasStub_TESEffectShader
 
@@ -613,14 +613,14 @@ class Stack;
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
+    Stack* rkParent;
+    StackFrame* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
+    uint32_t uiIP;
+    uint64_t kSelf_VarType;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 // A native Papyrus function with one argument.  src: RTTI (BSScript::NativeFunction1<Base, R, A1>)
@@ -634,15 +634,15 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    Callback callback;
+    uint64_t sDocString;
+    Callback pStub;
 };
 
 }  // namespace BSScript
@@ -660,9 +660,9 @@ template <class Base, class R, class A1>
 bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    A1 p1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint), arVM) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_TESEffectShader(arSelf, callback, p1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    A1 p1 = 0 < arStackFrame.uiSize ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint), arVM) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_TESEffectShader(arSelf, pStub, p1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<TESEffectShader, void, TESObjectREFR*>::MarshallAndDispatch(
@@ -683,7 +683,7 @@ class Stack;
 
 class Variable {
 public:
-    uint64_t type;
+    uint64_t VarType;
     union {
         int32_t i;
         uint32_t u;
@@ -691,20 +691,20 @@ public:
         bool b;
         void* p;
         uint64_t raw;
-    } value;
+    } uiValue;
 };
 
 class StackFrame {
 public:
-    Stack* parent;
-    void* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
+    Stack* rkParent;
+    void* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
     void* instructions;
     uint32_t instructionCount;
     uint32_t ip;
-    uint64_t extra;
-    uint32_t size;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 } // namespace BSScript
@@ -718,7 +718,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESEffectShader(BSScript::Var
 }
 
 static inline float UnpackFloat(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::FLOAT ? v->value.f : 0.0f;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::FLOAT ? v->uiValue.f : 0.0f;
 }
 
 namespace BSScript {
@@ -730,7 +730,7 @@ public:
     bool MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result, const StackFrame& frame) const;
 
     uint64_t vtable_placeholder[9];
-    void* callback;
+    void* pStub;
 };
 
 } // namespace BSScript
@@ -743,10 +743,10 @@ bool BSScript::NativeFunction2<TESEffectShader, void, TESObjectREFR*, float>::Ma
     BSScript::Variable& arRetVal,
     const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    TESObjectREFR* p1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint), arVM) : nullptr;
-    float p2 = 1 < arStackFrame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, uipageHint)) : 0.0f;
-    return BSScript_NativeFunction2_StubHandler_CallStub_TESEffectShader(arSelf, callback, p1, p2, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    TESObjectREFR* p1 = 0 < arStackFrame.uiSize ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint), arVM) : nullptr;
+    float p2 = 1 < arStackFrame.uiSize ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 1, uipageHint)) : 0.0f;
+    return BSScript_NativeFunction2_StubHandler_CallStub_TESEffectShader(arSelf, pStub, p1, p2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_TESEffectShader
 

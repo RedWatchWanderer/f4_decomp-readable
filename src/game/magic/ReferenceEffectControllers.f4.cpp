@@ -232,10 +232,10 @@ namespace ns_OwnedController_UpdateAttachRootOverride {
 
 
 class IntrusiveSharedObject;
-class IntrusiveObjectPtr
+class NiPointer_NiAVObject
 {
 public:
-    IntrusiveObjectPtr& operator=(IntrusiveSharedObject* p);
+    NiPointer_NiAVObject& operator=(IntrusiveSharedObject* p);
     IntrusiveSharedObject* m_pObject;
 };
 
@@ -247,9 +247,9 @@ class DismemberedLimb
 {
 public:
     char pad00[0x24];
-    uint8_t eLimb;          // 0x24
+    uint8_t cLimb;          // 0x24
     char pad25[3];
-    bool bAttached;         // 0x28
+    bool bDisintegrationEffect;         // 0x28
 };
 
 
@@ -258,9 +258,9 @@ class ExtraDismemberedLimbs : public BSExtraData
 public:
     DismemberedLimb* GetDismemberedLimb(BGSBodyPartDefs::LIMB_ENUM aeLimb) const;
     char pad18[0x30 - 0x18];
-    int iCount;             // 0x30
+    int DismemberedLimbs_iSize;             // 0x30
     char pad34[0x44 - 0x34];
-    BGSBodyPartDefs::LIMB_ENUM eLimb;   // 0x44
+    BGSBodyPartDefs::LIMB_ENUM eLastHitLimb;   // 0x44
 };
 
 class ExtraDataList
@@ -332,7 +332,7 @@ protected:
 
     TESEffectShader* pShader;               // 0x08
     BGSArtObject* pArt;                     // 0x10
-    IntrusiveObjectPtr spAttachRootOverride;    // 0x18
+    NiPointer_NiAVObject spAttachRootOverride;    // 0x18
 };
 
 // src: PC_PDB_2019 0x140c7d460
@@ -346,13 +346,13 @@ void OwnedController::UpdateAttachRootOverride()
         if (pActor)
         {
             ExtraDismemberedLimbs* pdismemberExtra = pActor->pExtraList->GetDismembermentExtra();
-            if (pdismemberExtra && pdismemberExtra->iCount == 1 && pProcess)
+            if (pdismemberExtra && pdismemberExtra->DismemberedLimbs_iSize == 1 && pProcess)
             {
-                DismemberedLimb* pLimb = pdismemberExtra->GetDismemberedLimb(pdismemberExtra->eLimb);
+                DismemberedLimb* pLimb = pdismemberExtra->GetDismemberedLimb(pdismemberExtra->eLastHitLimb);
                 if (pLimb)
                 {
-                    pLimb->bAttached = true;
-                    spAttachRootOverride = (IntrusiveSharedObject*)pProcess->GetDamageNode((BGSBodyPartDefs::LIMB_ENUM)pLimb->eLimb);
+                    pLimb->bDisintegrationEffect = true;
+                    spAttachRootOverride = (IntrusiveSharedObject*)pProcess->GetDamageNode((BGSBodyPartDefs::LIMB_ENUM)pLimb->cLimb);
                 }
             }
         }
@@ -498,19 +498,19 @@ class RefCounted {
 public:
     virtual ~RefCounted();
 
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 struct LookupResult {
     __forceinline ~LookupResult() {
-        RefCounted* current = owner;
-        if (current && _InterlockedDecrement(&current->refCount) == 0) {
+        RefCounted* current = spInstanceData;
+        if (current && _InterlockedDecrement(&current->uiRefCount) == 0) {
             delete current;
         }
     }
 
-    uint64_t value;
-    RefCounted* owner;
+    uint64_t pObject;
+    RefCounted* spInstanceData;
 };
 
 struct Process;
@@ -523,5 +523,5 @@ uint64_t GetWeaponHelper(ActorHandle* actor, void* unused) {
     uint32_t handle;
     uint32_t id = *TESObjectREFR_GetEquipIndex(actor, &handle, Actor_GetMagicEquipSlot(actor));
     LookupResult result;
-    return Actor_GetCurrentWeapon(actor, &result, id)->value;
+    return Actor_GetCurrentWeapon(actor, &result, id)->pObject;
 }

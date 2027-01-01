@@ -94,21 +94,21 @@ public:
 };
 
 struct INSTANCE_FILTER {
-    INSTANCE_FILTER() : levelOverride(0), tierStartLevel(0), altLevelsPerTier(0), epic(false) {}
+    INSTANCE_FILTER() : uiLevelOverride(0), cTierStartLevel(0), cAltLevelsPerTier(0), bEpic(false) {}
     INSTANCE_FILTER &operator=(const INSTANCE_FILTER &arOther) {
-        levelOverride = arOther.levelOverride;
-        tierStartLevel = arOther.tierStartLevel;
-        altLevelsPerTier = arOther.altLevelsPerTier;
-        keywordChances = arOther.keywordChances;
-        epic = arOther.epic;
+        uiLevelOverride = arOther.uiLevelOverride;
+        cTierStartLevel = arOther.cTierStartLevel;
+        cAltLevelsPerTier = arOther.cAltLevelsPerTier;
+        KeywordChanceA = arOther.KeywordChanceA;
+        bEpic = arOther.bEpic;
         return *this;
     }
 
-    unsigned levelOverride;
-    unsigned char tierStartLevel;
-    unsigned char altLevelsPerTier;
-    bool epic;
-    KeywordChances keywordChances;
+    unsigned uiLevelOverride;
+    unsigned char cTierStartLevel;
+    unsigned char cAltLevelsPerTier;
+    bool bEpic;
+    KeywordChances KeywordChanceA;
 };
 
 struct CALCED_OBJECT {
@@ -129,8 +129,8 @@ struct LEVELED_OBJECT {
 
 class TESGlobal : public TESForm {
 public:
-    char globalData[0x10];
-    float value;
+    char cFormEditorID[0x10];
+    float fValue;
 };
 
 namespace BSRandom {
@@ -139,7 +139,7 @@ unsigned UnsignedInt(unsigned aMax);
 }
 
 struct KeywordChanceApplier {
-    INSTANCE_FILTER *pFilter;
+    INSTANCE_FILTER *arFilter;
 };
 extern void BGSTypedFormValuePair_ForEachPair_lambda_41c785e8(KeywordChanceApplier *self, void *apKeywordChances);
 
@@ -278,7 +278,7 @@ void TESLeveledList::CalculateCurrentFormList(unsigned short asLevel, unsigned s
             if (BSRandom::UnsignedInt(0, 100) >= ucChanceNone) {
                 {
                     KeywordChanceApplier applier;
-                    applier.pFilter = instancefilter;
+                    applier.arFilter = instancefilter;
                     BGSTypedFormValuePair_ForEachPair_lambda_41c785e8(&applier, pKeywordChanceA);
                 }
                 TESGlobal *pSpecial = GetSpecialGlobal();
@@ -286,9 +286,9 @@ void TESLeveledList::CalculateCurrentFormList(unsigned short asLevel, unsigned s
                     int itargetlevel = asLevel;
                     unsigned uiRoll = BSRandom::UnsignedInt(100);
                     unsigned short usplayerLevel = Actor_GetLevel(pPlayer_2);
-                    if (uiRoll < static_cast<unsigned>(pSpecial->value)) {
+                    if (uiRoll < static_cast<unsigned>(pSpecial->fValue)) {
                         RunEpicAdjustment(usplayerLevel, itargetlevel, *instancefilter);
-                        instancefilter->epic = true;
+                        instancefilter->bEpic = true;
                         asLevel = static_cast<unsigned short>(itargetlevel);
                     }
                 }
@@ -318,7 +318,7 @@ void TESLeveledList::CalculateCurrentFormList(unsigned short asLevel, unsigned s
                                 pSubList->CalculateCurrentFormList(asLevel, usCount, tempcalcA, aeAllBelowForce,
                                                                    abClampToPlayer, &localfilter2, apOverrideName);
                             } else if (pForm->IsBoundObject()) {
-                                instancefilter->levelOverride = asLevel;
+                                instancefilter->uiLevelOverride = asLevel;
                                 TESLeveledList *pAdded =
                                     AddCalcedObject(tempcalcA, static_cast<TESBoundObject *>(pForm), usCount, pExtra,
                                                     instancefilter, apOverrideName);

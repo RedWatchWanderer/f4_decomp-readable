@@ -39,7 +39,7 @@ public:
 
 
 struct NiQuaternion {
-    float w;
+    float m_fW;
     float x;
     float y;
     float z;
@@ -48,17 +48,17 @@ struct NiQuaternion {
         x = rotation.m_vec(0);
         y = rotation.m_vec(1);
         z = rotation.m_vec(2);
-        w = rotation.m_vec(3);
+        m_fW = rotation.m_vec(3);
     }
 };
 
 struct AnimationBoneTransformData {
-    BSTArray<hkQsTransformf> transforms;
+    BSTArray<hkQsTransformf> TransformArray;
 };
 
 struct AnimationBoneTransform {
-    NiQuaternion rotation;
-    NiPoint3 translation;
+    NiQuaternion Rotation;
+    NiPoint3 Translation;
 };
 
 namespace AnimationStanceDataUtils {
@@ -67,16 +67,16 @@ void ConvertTransformData(const AnimationBoneTransformData& arTransformData, Ani
 {
     hkQsTransformf transform;
     transform.setIdentity();
-    auto bone = arTransformData.transforms.begin();
-    const auto end = arTransformData.transforms.end();
+    auto bone = arTransformData.TransformArray.begin();
+    const auto end = arTransformData.TransformArray.end();
     for (; bone != end; ++bone)
         transform.setMulEq(*bone);
 
     const hkVector4f& translation = transform.getTranslation();
-    arTransform.translation.x = translation.getComponent(0).getReal();
-    arTransform.translation.y = translation.getComponent(1).getReal();
-    arTransform.translation.z = translation.getComponent(2).getReal();
-    arTransform.rotation.Set(transform.getRotation());
+    arTransform.Translation.x = translation.getComponent(0).getReal();
+    arTransform.Translation.y = translation.getComponent(1).getReal();
+    arTransform.Translation.z = translation.getComponent(2).getReal();
+    arTransform.Rotation.Set(transform.getRotation());
 }
 }
 #pragma pop_macro("HK_MASKTOCMP_F")

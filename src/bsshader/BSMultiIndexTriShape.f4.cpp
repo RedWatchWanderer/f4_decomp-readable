@@ -125,9 +125,9 @@ public:
     CloneScatterTable kCloneMap;
     uint64_t uiUnknown30;   // meaning unknown
     CloneScatterTable kProcessedMap;
-    uint32_t uiCopyType;
-    uint8_t ucCloneBehavior;
-    NiPoint3 kScale;
+    uint32_t m_eCopyType;
+    uint8_t m_cAppendChar;
+    NiPoint3 Scale;
 };
 
 
@@ -195,9 +195,9 @@ BSMultiIndexTriShape::BSMultiIndexTriShape(BSTriShape* apTriShape)
     kclone.kProcessedMap.uiFreeIdx = 0;
     kclone.kProcessedMap.pEndOfList = &BSTScatterTableKernel_deadbeef_NiObject_bool_256;
     kclone.kProcessedMap.pStorage = 0;
-    kclone.uiCopyType = NiObjectNET_ms_eCopyType;
-    kclone.ucCloneBehavior = NiObjectNET_ms_cAppendCharacter;
-    kclone.kScale = NiPoint3(NiPoint3_UNIT_ALL, NiPoint3_UNIT_ALL_y, NiPoint3_UNIT_ALL_z);
+    kclone.m_eCopyType = NiObjectNET_ms_eCopyType;
+    kclone.m_cAppendChar = NiObjectNET_ms_cAppendCharacter;
+    kclone.Scale = NiPoint3(NiPoint3_UNIT_ALL, NiPoint3_UNIT_ALL_y, NiPoint3_UNIT_ALL_z);
 
     apTriShape->CopyMembers(this, kclone);
     spAdditionalShaderProperty = 0;

@@ -221,7 +221,7 @@ extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 class BSAudioManager {
 public:
     uint8_t pad000[0x210];
-    float masterVolume;   // +210
+    float fMasterVolume;   // +210
 };
 // BSAudioManager::QPlatformInstance  // src: PC_PDB_2019 0x141ac9a70
 BSAudioManager* BSAudioManager_QInstance();
@@ -245,11 +245,11 @@ namespace nsStartMenu_Settings {
     // (the movie and the options array)
     class MarkAsShownFunctor {
     public:
-        MarkAsShownFunctor(Scaleform::GFx::Movie* movie, Scaleform::GFx::Value& options) : movie(movie), options(&options) {}
+        MarkAsShownFunctor(Scaleform::GFx::Movie* movie, Scaleform::GFx::Value& options) : rUIMovie(movie), rEntryList(&options) {}
         // src: PC_PDB_2019 (bound name)
         BSContainer::ForEachResult operator()(TESForm* form);
-        Scaleform::GFx::Movie* movie;
-        Scaleform::GFx::Value* options;
+        Scaleform::GFx::Movie* rUIMovie;
+        Scaleform::GFx::Value* rEntryList;
     };
 }
 
@@ -258,7 +258,7 @@ namespace nsStartMenu_Settings {
 class StartMenuBase {
 public:
     uint8_t pad000[0x40];
-    Scaleform::GFx::Movie* uiMovie;   // +40
+    Scaleform::GFx::Movie* pUIMovie;   // +40
 protected:
     void SendAudioOptions(Scaleform::GFx::Value& arOptionArray);
 };
@@ -268,14 +268,14 @@ void StartMenuBase::SendAudioOptions(Scaleform::GFx::Value& arOptionArray)
 {
     Scaleform::GFx::Value masterVolObj;
     if (arOptionArray.GetElement(0, &masterVolObj)) {
-        float volume = BSAudioUtil::AudioVolumeToSlider(BSAudioManager_QInstance()->masterVolume);
+        float volume = BSAudioUtil::AudioVolumeToSlider(BSAudioManager_QInstance()->fMasterVolume);
         masterVolObj.SetMember("ID", Scaleform::GFx::Value(27u));
         masterVolObj.SetMember("value", Scaleform::GFx::Value(volume));
         masterVolObj.SetMember("defaultVal", Scaleform::GFx::Value(1.0));
     }
     TESDataHandler* dataHandler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     if (dataHandler) {
-        nsStartMenu_Settings::MarkAsShownFunctor func(uiMovie, arOptionArray);
+        nsStartMenu_Settings::MarkAsShownFunctor func(pUIMovie, arOptionArray);
         dataHandler->ForEachFormOfType(ENUM_FORM_ID(134), func);
     }
 }

@@ -40,10 +40,10 @@ namespace ns_BGSNote_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -53,10 +53,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BGSNote_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -138,14 +138,14 @@ public:
         BGSSoundDescriptorForm* noteSound;
         size_t noteFormID;
     };
-    int8_t type;
-    bool hasBeenRead;
+    int8_t cType;
+    bool bHasBeenRead;
 };
 
 void BGSNote::InitializeData()
 {
-    type = 1;
-    hasBeenRead = false;
+    cType = 1;
+    bHasBeenRead = false;
     noteSound = 0;
 }
 }   // namespace ns_BGSNote_InitializeData
@@ -182,7 +182,7 @@ class BSFixedString
 public:
     BSFixedString& operator=(const char* apString);
 
-    const char* m_pData;
+    const char* pData;
 };
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -199,35 +199,35 @@ public:
     void SetNoteType(NOTE_TYPE aeVal);
 
     uint64_t m_unk00;
-    uint64_t m_unk08;
+    uint64_t SourceFiles;
     uint64_t m_unk10;
     uint64_t m_unk18;
     uint64_t m_unk20;
     uint64_t m_unk28;
     uint64_t m_unk30;
-    uint64_t m_unk38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t m_unk40;
     uint64_t m_unk48;
     uint64_t m_unk50;
-    uint64_t m_unk58;
-    uint64_t m_unk60;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
     uint64_t m_unk68;
     uint64_t m_unk70;
     uint64_t m_unk78;
     uint64_t m_unk80;
     uint64_t m_unk88;
-    uint64_t m_unk90;
-    uint64_t m_unk98;
-    uint64_t m_unkA0;
-    uint64_t m_unkA8;
+    uint64_t cModel;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t m_unkB0;
     uint64_t m_unkB8;
-    uint64_t m_unkC0;
+    uint64_t strFullName;
     uint64_t m_unkC8;
-    uint64_t m_unkD0;
+    uint64_t TextureName;
     uint64_t m_unkD8;
-    uint64_t m_unkE0;
-    uint64_t m_unkE8;
+    uint64_t pPickupSound;
+    uint64_t pPutdownSound;
     BSFixedString ProgramFile;
     uint64_t uiNoteFormID;
     char cType;
@@ -413,8 +413,8 @@ class BGSLoadFormBuffer
 {
 public:
     unsigned char unknown000[0x40];
-    uint32_t changeFlags;           // 040: the changes this load restores
-    uint32_t revertedChangeFlags;   // 044: the changes a revert undoes
+    uint32_t iChangeFlags;           // 040: the changes this load restores
+    uint32_t iOldChangeFlags;   // 044: the changes a revert undoes
 };
 
 // src: RTTI (TESForm)
@@ -440,14 +440,14 @@ public:
     void LoadGame(BGSLoadFormBuffer* buffer);   // LoadGame
 
     unsigned char unknown020[0xE1];
-    bool hasBeenRead;   // 101
+    bool bHasBeenRead;   // 101
 };
 
 void BGSNote::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESForm::LoadGame(apLoadGameBuffer);
-    if (apLoadGameBuffer->changeFlags & kNoteRead)
-        hasBeenRead = true;
+    if (apLoadGameBuffer->iChangeFlags & kNoteRead)
+        bHasBeenRead = true;
 }
 }   // namespace ns_BGSNote_LoadGame
 
@@ -461,7 +461,7 @@ struct UpdateContext
 struct UpdateHandler
 {
     unsigned char state[0x101];
-    bool active;
+    bool bHasBeenRead;
 };
 
 void TESForm_Revert(UpdateHandler* handler, const UpdateContext& update);
@@ -470,7 +470,7 @@ void BGSNote_Revert(UpdateHandler* handler, const UpdateContext& update)
 {
     TESForm_Revert(handler, update);
     if ((update.flags & 0x80000000u) != 0)
-        handler->active = false;
+        handler->bHasBeenRead = false;
 }
 
 // @f4 0x14056ec10  shared/tesforms/character/BGSBaseAlias.h:166
@@ -573,10 +573,10 @@ namespace ns_BGSNote_lambda_77649cd6_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -586,10 +586,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BGSNote_lambda_77649cd6_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -803,13 +803,13 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSNote, kNOTE>*)
 
 // @f4 0x14056f180  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSNote_50_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSNote_50 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSNote_50_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSNote_50_GetFormName(ConcreteFormFactory_BGSNote_50* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSNote_50_GetFormName
 
@@ -836,13 +836,13 @@ OBJECT_CATEGORY_TYPE GetObjectCategory(const BGSNoteObjectFactory*)
 
 // @f4 0x14056f1a0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSNote_50_54_1_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSNote_50_54_1 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSNote_50_54_1_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSNote_50_54_1_GetObjectName(ConcreteObjectFormFactory_BGSNote_50_54_1* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSNote_50_54_1_GetObjectName
 

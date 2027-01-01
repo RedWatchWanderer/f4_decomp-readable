@@ -300,11 +300,11 @@ struct Lambda2Impl
 
 struct BoundArgsLambda
 {
-    GameScript::InventoryEventHandler* pThis;
+    GameScript::InventoryEventHandler* _Myfun___this;
     TESForm* const* pbaseObj;
-    const TESContainerChangedEvent* pEvt;
+    const TESContainerChangedEvent* _Myfun_arEvt;
     TESObjectREFR** pitemReference;
-    TESObjectREFR* pOtherContainer;
+    TESObjectREFR* _Mybargs__Myfirst;
     void* pad28;
 };
 

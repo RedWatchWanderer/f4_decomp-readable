@@ -66,8 +66,8 @@ struct hkcdStaticMeshTreeBase
     };
 
     char m_nodes[0x10];                                        // 0x00
-    hkVector4f m_domainMin;                                    // 0x10
-    hkVector4f m_domainMax;                                    // 0x20
+    hkVector4f m_domain_m_min;                                    // 0x10
+    hkVector4f m_domain_m_max;                                    // 0x20
     int m_numPrimitiveKeys;                                    // 0x30
     int m_bitsPerKey;                                          // 0x34
     unsigned int m_maxKeyValue;                                // 0x38

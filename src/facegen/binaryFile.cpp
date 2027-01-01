@@ -84,33 +84,33 @@ FutBinaryFileC::FutBinaryFileC(
 
 // @f4 0x14292def0  facegen/binaryFile.cpp:44
 namespace ns_FutBinaryFileC_changeFileId {
-struct Str {
+struct std_basic_string_char {
     union { void* p; char buf[0x10]; };
-    uint64_t size;   // +0x10
-    uint64_t cap;    // +0x18
+    uint64_t _Mysize;   // +0x10
+    uint64_t _Myres;    // +0x18
 };
 
 class _iobuf;
 struct FutBinaryFileC {
     char pad[0x28];
-    Str fileId;         // +0x28
+    std_basic_string_char fileId;         // +0x28
     _iobuf* fptr;   // +0x48
-    void changeFileId(Str* other);
+    void changeFileId(std_basic_string_char* other);
 };
 
 void fr2Assert(const char*, int);
-void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(Str*, const Str*, uint64_t, uint64_t);
+void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(std_basic_string_char*, const std_basic_string_char*, uint64_t, uint64_t);
 
-void FutBinaryFileC::changeFileId(Str* newFileId)
+void FutBinaryFileC::changeFileId(std_basic_string_char* newFileId)
 {
-    if (newFileId->size != 8)
+    if (newFileId->_Mysize != 8)
         fr2Assert("binaryFile.cpp", 0x2d);
     if (fptr != 0)
         fr2Assert("binaryFile.cpp", 0x2e);
-    Str* s = &fileId;
+    std_basic_string_char* s = &fileId;
     if (s != newFileId)
         std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(s, newFileId, 0, (uint64_t)-1);
-    if (s->cap >= 0x10)
+    if (s->_Myres >= 0x10)
         ((char*)s->p)[5] = '0';
     else
         s->buf[5] = '0';
@@ -120,24 +120,24 @@ void FutBinaryFileC::changeFileId(Str* newFileId)
 // @f4 0x14292ea50  facegen/binaryFile.cpp:270
 namespace ns_FutBinaryFileC_writeHeader {
 // Stand-in for the VS2012 std::string layout; the copy constructor's assign is called by address.
-struct GameString
+struct std_basic_string_char
 {
-	GameString(const GameString& a_rhs)
+	std_basic_string_char(const std_basic_string_char& a_rhs)
 	{
 		reserved = 15;
-		size = 0;
-		buffer[0] = 0;
+		_Mysize = 0;
+		_Bx[0] = 0;
 		std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(a_rhs, 0, static_cast<uint64_t>(-1));
 	}
 
-	GameString& std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(const GameString& a_rhs, uint64_t a_pos, uint64_t a_count);  // assign
+	std_basic_string_char& std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(const std_basic_string_char& a_rhs, uint64_t a_pos, uint64_t a_count);  // assign
 
-	char     buffer[16];  // 00
-	uint64_t size;        // 10
+	char     _Bx[16];  // 00
+	uint64_t _Mysize;        // 10
 	uint64_t reserved;    // 18
 };
 
-void futSetLastError(int32_t a_level, GameString a_fileName);  // report a file error
+void futSetLastError(int32_t a_level, std_basic_string_char a_fileName);  // report a file error
 
 // src: RTTI owner (FutBinaryFileC, virtual function slot 5) - writes a_count items; on failure reports and closes.
 class FutBinaryFileC
@@ -155,20 +155,20 @@ public:
 	virtual void seek();
 	virtual void Close();  // 50
 
-	GameString fileName;  // 08
+	std_basic_string_char m_fname;  // 08
 	uint64_t   unk28;     // 28
 	uint64_t   unk30;     // 30
 	uint64_t   fileId__Mysize;     // 38
 	uint64_t   fileId__Myres;     // 40
-	FILE*      file;      // 48
+	FILE*      fptr;      // 48
 };
 
 bool FutBinaryFileC::Write(const void* data, uint32_t size, uint32_t num)
 {
-	if (!file)
+	if (!fptr)
 		return false;
-	if (fwrite(data, size, num, file) != num) {
-		futSetLastError(FUTERR_FILE_WRITE_ERROR, fileName);
+	if (fwrite(data, size, num, fptr) != num) {
+		futSetLastError(FUTERR_FILE_WRITE_ERROR, m_fname);
 		Close();
 		return false;
 	}
@@ -252,26 +252,26 @@ void FutBinaryFileC_read(__int64 self)
 // @f4 0x14292ebb0  facegen/binaryFile.cpp:346
 namespace ns_FutBinaryFileC_seek {
 // The runtime library's narrow string (16-byte inline buffer, size, capacity).
-struct FileName {
+struct std_basic_string_char {
 	union {
 		char buffer[16];
 		char* pointer;
-	} text;
-	size_t size;
-	size_t capacity;
+	} _Bx;
+	size_t _Mysize;
+	size_t _Myres;
 
-	FileName(const FileName& other)
+	std_basic_string_char(const std_basic_string_char& other)
 	{
-		capacity = 15;
-		size = 0;
-		text.buffer[0] = 0;
+		_Myres = 15;
+		_Mysize = 0;
+		_Bx.buffer[0] = 0;
 		std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(other, 0, static_cast<size_t>(-1));
 	}
 
-	FileName& std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(const FileName& other, size_t position, size_t count);
+	std_basic_string_char& std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(const std_basic_string_char& other, size_t position, size_t count);
 };
 
-void futSetLastError(int code, FileName message);
+void futSetLastError(int code, std_basic_string_char message);
 
 class FutBinaryFileC
 {
@@ -288,21 +288,21 @@ public:
 	virtual bool seek(long offset);
 	virtual void Close();
 
-	FileName name;  // 0x08
+	std_basic_string_char m_fname;  // 0x08
 	uint64_t unk28;
 	uint64_t unk30;
 	uint64_t fileId__Mysize;
 	uint64_t fileId__Myres;
-	FILE* file;  // 0x48
+	FILE* fptr;  // 0x48
 };
 
 // Moves to an absolute offset; on failure records error 7 with the file's name and closes the file.
 bool FutBinaryFileC::seek(long offsetFromBeginning)
 {
-	if (!file)
+	if (!fptr)
 		return false;
-	if (fseek(file, offsetFromBeginning, SEEK_SET) != 0) {
-		futSetLastError(FUTERR_FILE_SEEK_ERROR, name);
+	if (fseek(fptr, offsetFromBeginning, SEEK_SET) != 0) {
+		futSetLastError(FUTERR_FILE_SEEK_ERROR, m_fname);
 		Close();
 		return false;
 	}
@@ -314,25 +314,25 @@ bool FutBinaryFileC::seek(long offsetFromBeginning)
 struct Object {
     char pad00[8];
     char name[0x40];  // 08
-    FILE* file;       // 48
+    FILE* fptr;       // 48
 };
 void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(void* name, const char* text, uint32_t length);
 
 // Closes the file (when open) and clears the name.
 void FutBinaryFileC_close(Object* object)
 {
-    if (object->file) {
-        fclose(object->file);
+    if (object->fptr) {
+        fclose(object->fptr);
     }
     std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(object->name, "", 0);
-    object->file = 0;
+    object->fptr = 0;
 }
 
 // @f4 0x14292ec80  facegen/file_ptr.hpp:81
 // A file handle owner.
 struct FileHolder
 {
-	FILE* m_file;  // 00
+	FILE* fPtr;  // 00
 
 	void file_ptr_dtor();
 };
@@ -340,17 +340,17 @@ struct FileHolder
 // Closes the file when one is open.
 void FileHolder::file_ptr_dtor()
 {
-	if (m_file)
-		fclose(m_file);
+	if (fPtr)
+		fclose(fPtr);
 }
 
 // @f4 0x14292eca0  facegen/file_ptr.hpp:45
 struct UnkObject {
-    void* unk00;
+    void* fPtr;
 };
 
 void* file_ptr_operator_cast_iobuf(UnkObject* self) {
-    return self->unk00;
+    return self->fPtr;
 }
 
 // @f4 0x14292ecb0  facegen/file_ptr.hpp:107

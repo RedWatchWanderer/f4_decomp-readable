@@ -91,7 +91,7 @@ class Counted {
 public:
     virtual void Slot00();
     virtual void DeleteThis();
-    volatile long refCount;  // 08
+    volatile long m_uiRefCount;  // 08
 };
 
 // src: reasoned; releases the held reference (a smart-pointer reset). Name unknown.
@@ -100,7 +100,7 @@ void BSModelDB_DBTraits_Destroy(Counted** arpNode)
     Counted* object = *arpNode;
     if (object) {
         *arpNode = 0;
-        if (_InterlockedDecrement(&object->refCount) == 0) {
+        if (_InterlockedDecrement(&object->m_uiRefCount) == 0) {
             object->DeleteThis();
         }
     }
@@ -108,25 +108,25 @@ void BSModelDB_DBTraits_Destroy(Counted** arpNode)
 
 // @f4 0x141c8dc20  bsmain/BSModelDB.cpp:255
 namespace ns_BSModelDB_DBTraits_IsReleasable {
-struct Object;
-struct Object2;
+struct NiPointer_NiNode;
+struct NiNode;
 
-struct Object
+struct NiPointer_NiNode
 {
-    Object2* m0; // +0x0
+    NiNode* m_pObject; // +0x0
 };
 
-struct Object2
+struct NiNode
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 extern __declspec(thread) unsigned char BSModelDB_bForceRelease;
 
-bool BSModelDB_DBTraits_IsReleasable(void* apArg1, Object* arspNode)
+bool BSModelDB_DBTraits_IsReleasable(void* apArg1, NiPointer_NiNode* arspNode)
 {
-    if ((BSModelDB_bForceRelease == 0 && arspNode->m0 != 0) && arspNode->m0->m8 != 1)
+    if ((BSModelDB_bForceRelease == 0 && arspNode->m_pObject != 0) && arspNode->m_pObject->m_uiRefCount != 1)
     {
         return false;
     }
@@ -385,9 +385,9 @@ namespace BSResource
     {
         explicit ID(const char* name);
 
-        unsigned int file;
-        unsigned int extension;
-        unsigned int directory;
+        unsigned int uiFile;
+        unsigned int uiExt;
+        unsigned int uiDir;
     };
 
     // src: PC_PDB_2019
@@ -396,8 +396,8 @@ namespace BSResource
     // src: reasoned from the prepared name and its backing storage
     struct NameContext
     {
-        char buffer[260];
-        const char* name;
+        char cBuff[260];
+        const char* pName;
     };
 
     // src: PC_PDB_2019
@@ -480,15 +480,15 @@ namespace BSModelDB
         if (apNameText && *apNameText)
         {
             BSResource::NameContext ctx;
-            ctx.name = BSResource::PrepareName(ctx.buffer, sizeof(ctx.buffer), apNameText, "meshes\\");
-            BSResource::ID id(ctx.name);
+            ctx.pName = BSResource::PrepareName(ctx.cBuff, sizeof(ctx.cBuff), apNameText, "meshes\\");
+            BSResource::ID id(ctx.pName);
 
             const bool useName = BSModelDB_bCreateIfNotExist;
             if (useName)
             {
                 // Q14: Fetch the singleton before constructing the name-based ID.
                 BSResource::ModelDatabase* database = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-                const char* name = ctx.name;
+                const char* name = ctx.pName;
                 result = database->requests.Request(name, BSResource::ID(name), arResult, useName, auiPriority, arArgs);
                 // Q14: Compare the request status with the representation of the busy code.
                 const BSResource::ErrorCode busy = BSResource::kBusy;
@@ -705,20 +705,20 @@ struct LocalEntryDB
 
 extern LocalEntryDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;     // BSResource::EntryDB<BSModelDB::DBTraits>::pinstance
 
-struct Ctx
+struct BSModelDB_NameContext
 {
-    char buffer[0x104];
-    const char* pcName;
+    char cBuff[0x104];
+    const char* pName;
 };
 
 bool BSModelDB_GetCached(const char* apNameText, BSResource::RHandleType& arResult)
 {
     if (apNameText && *apNameText)
     {
-        Ctx ctx;
-        ctx.pcName = BSResource::PrepareName(ctx.buffer, sizeof(ctx.buffer), apNameText, "meshes\\");
+        BSModelDB_NameContext ctx;
+        ctx.pName = BSResource::PrepareName(ctx.cBuff, sizeof(ctx.cBuff), apNameText, "meshes\\");
         LocalEntryDB* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-        BSResource::Entry* entry = BSResource_REntryCache_AcquireIfAvail_NiNode(&db->cache, BSResource::ID(ctx.pcName));
+        BSResource::Entry* entry = BSResource_REntryCache_AcquireIfAvail_NiNode(&db->cache, BSResource::ID(ctx.pName));
         bool found = entry != 0;
         if (arResult.pEntry == entry)
             BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(&arResult, 0);
@@ -918,7 +918,7 @@ struct SmallAllocator {
 // A small array of handles.  src: reasoned name
 struct HandleArray {
     ~HandleArray() { BSTArray_Clear_BSModelDB_48(this, true); }
-    SmallAllocator allocator;
+    SmallAllocator ExtendedBuffer;
     ArrayBase base;
 };
 
@@ -929,7 +929,7 @@ struct QueuedHandles : QueueBase, LockBase {
         QueueBase::vtable = BSModelDB_QueuedHandles_vftable_QueuedFile;
         LockBase::vtable = BSModelDB_QueuedHandles_vftable_BSResource;
     }
-    HandleArray handles;
+    HandleArray HandlesA;
 };
 
 void BSModelDB_QueuedHandles_dtor(QueuedHandles* self)
@@ -940,10 +940,10 @@ void BSModelDB_QueuedHandles_dtor(QueuedHandles* self)
 
 // @f4 0x141c8ea70  bsmain/BSModelDB.cpp:595
 namespace ns_BSModelDB_QueuedHandles_AddRequestList {
-struct PathNode
+struct BSSimpleList_char_ptr
 {
-    const char* path;
-    PathNode* next;
+    const char* m_item;
+    BSSimpleList_char_ptr* m_pkNext;
 };
 
 struct PathResolver;
@@ -951,7 +951,7 @@ struct ResolveContext;
 
 void BSModelDB_QueuedHandles_AddRequest(PathResolver* resolver, const char* path, ResolveContext* context);
 
-void BSModelDB_QueuedHandles_AddRequestList(PathResolver* resolver, const PathNode* arModelList, const char* apBasePath,
+void BSModelDB_QueuedHandles_AddRequestList(PathResolver* resolver, const BSSimpleList_char_ptr* arModelList, const char* apBasePath,
                   ResolveContext* arArgs)
 {
     if (arModelList)
@@ -959,7 +959,7 @@ void BSModelDB_QueuedHandles_AddRequestList(PathResolver* resolver, const PathNo
         char pfullName[260];
         do
         {
-            const char* pfileName = arModelList->path;
+            const char* pfileName = arModelList->m_item;
             if (pfileName)
             {
                 if (apBasePath)
@@ -970,7 +970,7 @@ void BSModelDB_QueuedHandles_AddRequestList(PathResolver* resolver, const PathNo
                 }
                 BSModelDB_QueuedHandles_AddRequest(resolver, pfileName, arArgs);
             }
-            arModelList = arModelList->next;
+            arModelList = arModelList->m_pkNext;
         } while (arModelList);
     }
 }
@@ -986,7 +986,7 @@ void BSModelDB_QueuedHandles_OnErrorImpl(QueuedActor*)
 // @f4 0x141c8eb30  bsmain/BSModelDB.cpp:628
 struct ModelAnimationHandles {
     char base[0x78];
-    unsigned int pendingRequests;
+    unsigned int uiBusyCount;
 };
 
 extern void BSQueuedResourceCollection_ProcessBusyHandles_lambda_01b159ed(ModelAnimationHandles*, unsigned int*);
@@ -995,7 +995,7 @@ bool BSModelDB_QueuedHandles_TryCompleteTask(ModelAnimationHandles* handles)
 {
     unsigned int previousState;
     BSQueuedResourceCollection_ProcessBusyHandles_lambda_01b159ed(handles, &previousState);
-    handles->pendingRequests = 0;
+    handles->uiBusyCount = 0;
     return true;
 }
 
@@ -1063,28 +1063,28 @@ public:
 };
 
 
-struct ModelEntry
+struct BSResource_Entry
 {
     bool IsValid() const
     {
-        unsigned int uiState = uiCtrl.value & 0x70000000u;
+        unsigned int uiState = Ctrl.value & 0x70000000u;
         return !((uiState + 0xD0000000u) & 0xEFFFFFFFu);
     }
 
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    BSTAtomicValue<volatile long> uiCtrl;
+    unsigned int NameID_uiFile;
+    unsigned int NameID_uiExt;
+    unsigned int NameID_uiDir;
+    BSTAtomicValue<volatile long> Ctrl;
     unsigned int unk10;
     unsigned int unk14;
     void* pNext;
-    void* pData;
-    long lUserFlags;
+    void* Data;
+    long UserFlags;
 };
 
-struct ModelHandle
+struct BSResource_RHandleType
 {
-    ModelEntry* pEntry;
+    BSResource_Entry* pEntry;
 };
 
 struct ArgsType
@@ -1094,16 +1094,16 @@ struct ArgsType
     unsigned char bPrepareAfterLoad : 1;
 };
 
-void BSModelDB_Prepare(ModelHandle& arHandle, const ArgsType& arArgs)
+void BSModelDB_Prepare(BSResource_RHandleType& arHandle, const ArgsType& arArgs)
 {
     if (!arArgs.bPrepareAfterLoad)
         return;
-    ModelEntry* pEntry = arHandle.pEntry;
+    BSResource_Entry* pEntry = arHandle.pEntry;
     if (!pEntry->IsValid())
         return;
 
     BSSafeSleep sleeper;
-    unsigned int uiState = pEntry->lUserFlags;
+    unsigned int uiState = pEntry->UserFlags;
     for (;;)
     {
         switch (uiState)
@@ -1112,20 +1112,20 @@ void BSModelDB_Prepare(ModelHandle& arHandle, const ArgsType& arArgs)
             pEntry = arHandle.pEntry;
             if (pEntry->IsValid())
             {
-                uiState = _InterlockedCompareExchange(&pEntry->lUserFlags, 1, 0);
+                uiState = _InterlockedCompareExchange(&pEntry->UserFlags, 1, 0);
                 if (uiState != 0)
                     continue;
             }
             pEntry = arHandle.pEntry;
             if (pEntry->IsValid())
-                _InterlockedCompareExchange(&pEntry->lUserFlags, 2, 1);
+                _InterlockedCompareExchange(&pEntry->UserFlags, 2, 1);
             _mm_mfence();
             return;
         case 1:
             sleeper.DoSleep();
             pEntry = arHandle.pEntry;
             if (pEntry->IsValid())
-                uiState = pEntry->lUserFlags;
+                uiState = pEntry->UserFlags;
             else
                 uiState = 0;
             break;
@@ -1501,8 +1501,8 @@ struct EntryDBBase
 
 struct Query
 {
-    Entry  *m_pEntry;                   // +0x00
-    Entry **m_ppOut;                    // +0x08
+    Entry  *aFunctor;                   // +0x00
+    Entry **h;                    // +0x08
 };
 
 struct Lock
@@ -1510,23 +1510,23 @@ struct Lock
     char m_pad[0x80];
 };
 
-struct HolderA
+struct BSResource_EntryDBBase
 {
     char  m_pad00[0x80];
-    Lock  m_lock;                       // +0x80
+    Lock  ECache;                       // +0x80
 
     void Release(Entry *apEntry);
 };
 
-void HolderA::Release(Entry *aFunctor)
+void BSResource_EntryDBBase::Release(Entry *aFunctor)
 {
     Entry *h = 0;
 
     Query query;
-    query.m_pEntry = aFunctor;
-    query.m_ppOut  = &h;
+    query.aFunctor = aFunctor;
+    query.h  = &h;
 
-    BSResource_REntryCache_ForEach_lambda_cdbd77e4(&m_lock, &query);
+    BSResource_REntryCache_ForEach_lambda_cdbd77e4(&ECache, &query);
 
     if (h)
     {
@@ -1553,20 +1553,20 @@ static __forceinline long Cas(volatile long* p, volatile long d, volatile long e
     return _InterlockedCompareExchange(p, d, e);
 }
 
-struct Lock;
+struct BSResource_REntryCache;
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-    void __fastcall BSResource_REntryCache_ForEachImpl_lambda_bfaa8ed0(Lock* self, void* arg);
+    void __fastcall BSResource_REntryCache_ForEachImpl_lambda_bfaa8ed0(BSResource_REntryCache* self, void* arg);
 }
 
-struct Lock {
-    VolInt lock;
+struct BSResource_REntryCache {
+    VolInt Ctrl;
 
     __forceinline void LockRead() {
         uint32_t spins = 0;
-        int32_t cur = lock.v & 0x7FFFFFFF;
-        long prev = Cas(&lock.v, cur + 1, cur);
+        int32_t cur = Ctrl.v & 0x7FFFFFFF;
+        long prev = Cas(&Ctrl.v, cur + 1, cur);
         while (prev != cur) {
             if (prev < 0) {
                 if (spins < 10000) {
@@ -1575,11 +1575,11 @@ struct Lock {
                 } else {
                     Sleep(1);
                 }
-                cur = lock.v & 0x7FFFFFFF;
+                cur = Ctrl.v & 0x7FFFFFFF;
             } else {
                 cur = prev & 0x7FFFFFFF;
             }
-            prev = Cas(&lock.v, cur + 1, cur);
+            prev = Cas(&Ctrl.v, cur + 1, cur);
         }
     }
 
@@ -1588,10 +1588,10 @@ struct Lock {
     void WithReadLock(void* arg);
 };
 
-void Lock::WithReadLock(void* arFunctor) {
+void BSResource_REntryCache::WithReadLock(void* arFunctor) {
     LockRead();
     BSResource_REntryCache_ForEachImpl_lambda_bfaa8ed0(this, arFunctor);
-    _InterlockedDecrement(&lock.v);
+    _InterlockedDecrement(&Ctrl.v);
 }
 }   // namespace ns_BSResource_REntryCache_ForEach_lambda_bfaa8ed0
 
@@ -1601,20 +1601,20 @@ static __forceinline long Cas(volatile long* p, volatile long d, volatile long e
     return _InterlockedCompareExchange(p, d, e);
 }
 
-struct Lock;
+struct BSResource_REntryCache;
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-    void __fastcall BSResource_REntryCache_ForEachImpl_lambda_cdbd77e4(Lock* self, void* arg);
+    void __fastcall BSResource_REntryCache_ForEachImpl_lambda_cdbd77e4(BSResource_REntryCache* self, void* arg);
 }
 
-struct Lock {
-    VolInt lock;
+struct BSResource_REntryCache {
+    VolInt Ctrl;
 
     __forceinline void LockRead() {
         uint32_t spins = 0;
-        int32_t cur = lock.v & 0x7FFFFFFF;
-        long prev = Cas(&lock.v, cur + 1, cur);
+        int32_t cur = Ctrl.v & 0x7FFFFFFF;
+        long prev = Cas(&Ctrl.v, cur + 1, cur);
         while (prev != cur) {
             if (prev < 0) {
                 if (spins < 10000) {
@@ -1623,11 +1623,11 @@ struct Lock {
                 } else {
                     Sleep(1);
                 }
-                cur = lock.v & 0x7FFFFFFF;
+                cur = Ctrl.v & 0x7FFFFFFF;
             } else {
                 cur = prev & 0x7FFFFFFF;
             }
-            prev = Cas(&lock.v, cur + 1, cur);
+            prev = Cas(&Ctrl.v, cur + 1, cur);
         }
     }
 
@@ -1636,10 +1636,10 @@ struct Lock {
     void WithReadLock(void* arg);
 };
 
-void Lock::WithReadLock(void* arFunctor) {
+void BSResource_REntryCache::WithReadLock(void* arFunctor) {
     LockRead();
     BSResource_REntryCache_ForEachImpl_lambda_cdbd77e4(this, arFunctor);
-    _InterlockedDecrement(&lock.v);
+    _InterlockedDecrement(&Ctrl.v);
 }
 }   // namespace ns_BSResource_REntryCache_ForEach_lambda_cdbd77e4
 
@@ -1651,15 +1651,15 @@ struct StatefulObject {
     volatile long flags;
 };
 
-struct StatefulObjectArray {
+struct BSResource_REntryCache {
     uint64_t unknown00;
-    StatefulObject** data;
-    uint32_t size;
+    StatefulObject** ppTable;
+    uint32_t TableSize;
 };
 
 struct VisitContext {
-    void* target;
-    void* extra;
+    void* aFunctor;
+    void* h;
 };
 
 inline long AtomicCompareExchange(volatile long* dest, volatile long exchange, volatile long comparand)
@@ -1689,17 +1689,17 @@ uint32_t BSModelDB_OutputModelInfoFunctor_operator_call(void* target, StatefulOb
 extern StatefulObject BSResource_REntryCache_deadbeef_NiNode;
 
 // src: reasoned name (acquires a reference on each loaded element via its state/refcount word, then hands it to the visitor pair until one returns non-1)
-void VisitAcquiredStatefulObjects(StatefulObjectArray* objects, VisitContext* arFunctor)
+void VisitAcquiredStatefulObjects(BSResource_REntryCache* objects, VisitContext* arFunctor)
 {
     uint32_t result = 1;
-    for (uint32_t ui = 0; ui < objects->size; ++ui) {
+    for (uint32_t ui = 0; ui < objects->TableSize; ++ui) {
         if (result != 1)
             break;
-        StatefulObject* object = objects->data[ui];
+        StatefulObject* object = objects->ppTable[ui];
         if (object && object != &BSResource_REntryCache_deadbeef_NiNode && TryAcquire(object)) {
-            StatefulObject* current = objects->data[ui];
-            BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(arFunctor->extra, current);
-            result = BSModelDB_OutputModelInfoFunctor_operator_call(arFunctor->target, current, arFunctor->extra);
+            StatefulObject* current = objects->ppTable[ui];
+            BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(arFunctor->h, current);
+            result = BSModelDB_OutputModelInfoFunctor_operator_call(arFunctor->aFunctor, current, arFunctor->h);
         }
     }
 }
@@ -1707,14 +1707,14 @@ void VisitAcquiredStatefulObjects(StatefulObjectArray* objects, VisitContext* ar
 
 // @f4 0x141c8f700  bsresource/bsresourceentrycache.h:218
 namespace ns_BSResource_REntryCache_ForEachImpl_lambda_cdbd77e4 {
-struct StreamedResource {
+struct BSResource_Entry {
     char pad00[0xc];
-    volatile uint32_t stateFlags;
+    volatile uint32_t Ctrl;
 };
 
 struct ResourceSlotTable {
     void* unk00;
-    StreamedResource** slots;
+    BSResource_Entry** slots;
     uint32_t slotCount;
 
     void CopyLoadedResources(ResourceSlotTable* target);
@@ -1725,20 +1725,20 @@ inline uint32_t AtomicCompareExchange(volatile uint32_t* dest, volatile uint32_t
     return _InterlockedCompareExchange((long*)dest, exchange, comparand);
 }
 
-extern StreamedResource BSResource_REntryCache_deadbeef_NiNode;
-extern void BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(StreamedResource** dest, StreamedResource* resource);
+extern BSResource_Entry BSResource_REntryCache_deadbeef_NiNode;
+extern void BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(BSResource_Entry** dest, BSResource_Entry* resource);
 
 // src: reasoned name
 void ResourceSlotTable::CopyLoadedResources(ResourceSlotTable* arFunctor)
 {
     for (uint32_t ui = 0; ui < slotCount; ++ui) {
-        StreamedResource* resource = slots[ui];
+        BSResource_Entry* resource = slots[ui];
         if (resource && resource != &BSResource_REntryCache_deadbeef_NiNode) {
-            StreamedResource* acquired = 0;
-            uint32_t flags = resource->stateFlags;
+            BSResource_Entry* acquired = 0;
+            uint32_t flags = resource->Ctrl;
             uint32_t state = flags & 0x70000000;
             while (state == 0x30000000 || state == 0x40000000) {
-                uint32_t prev = AtomicCompareExchange(&resource->stateFlags, flags + 1, flags);
+                uint32_t prev = AtomicCompareExchange(&resource->Ctrl, flags + 1, flags);
                 if (prev == flags)
                     acquired = resource;
                 flags = prev;
@@ -1759,19 +1759,19 @@ extern "C" void (__stdcall* const imp_Sleep)(unsigned long milliseconds);
 struct QueueEntry {  // src: reasoned name from the intrusive next link
     uintptr_t payloadWord0;
     uintptr_t payloadWord1;
-    uintptr_t payloadWord2;
-    QueueEntry* next;
+    uintptr_t pStream;
+    QueueEntry* pNext;
 };
 
 struct WorkQueue {  // src: reasoned name from the lock and linked-list endpoints
-    long lock;
-    QueueEntry* head;
-    QueueEntry** tail;
+    long Lock;
+    QueueEntry* pHead;
+    QueueEntry** ppTail;
 };
 
 struct WorkQueueRing {  // src: reasoned name from the wrapping queue index
-    WorkQueue queues[512];
-    unsigned long nextQueue;
+    WorkQueue Buckets[512];
+    unsigned long uiStep;
 };
 
 void BSResource_EntryDBBase_ReleaseEntry_BSModelDB(void* context, QueueEntry* entry, unsigned long queueIndex);
@@ -1780,15 +1780,15 @@ void BSResource_EntryDBBase_ReleaseEntry_BSModelDB(void* context, QueueEntry* en
 void DrainNextWorkQueue(WorkQueueRing* ring, void** context) {
     unsigned long queueIndex;
     do {
-        queueIndex = ring->nextQueue;
-    } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&ring->nextQueue),
+        queueIndex = ring->uiStep;
+    } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&ring->uiStep),
                                          (queueIndex + 1) & 511, queueIndex) != queueIndex);
 
-    WorkQueue& bucket = ring->queues[queueIndex];
+    WorkQueue& bucket = ring->Buckets[queueIndex];
     QueueEntry* entry = nullptr;
     for (;;) {
         unsigned int attempts = 0;
-        while (_InterlockedCompareExchange(&bucket.lock, 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&bucket.Lock, 1, 0) != 0) {
             if (attempts < 10000) {
                 ++attempts;
                 imp_Sleep(0);
@@ -1799,20 +1799,20 @@ void DrainNextWorkQueue(WorkQueueRing* ring, void** context) {
 
         _mm_mfence();
         bool removed;
-        QueueEntry* head = bucket.head;
+        QueueEntry* head = bucket.pHead;
         if (head) {
             entry = head;
-            bucket.head = head->next;
-            head->next = nullptr;
+            bucket.pHead = head->pNext;
+            head->pNext = nullptr;
             removed = true;
-            if (!bucket.head) {
-                bucket.tail = &bucket.head;
+            if (!bucket.pHead) {
+                bucket.ppTail = &bucket.pHead;
             }
         } else {
             removed = false;
         }
         _mm_mfence();
-        _InterlockedExchange(&bucket.lock, 0);
+        _InterlockedExchange(&bucket.Lock, 0);
 
         if (!removed) {
             return;
@@ -1824,14 +1824,14 @@ void DrainNextWorkQueue(WorkQueueRing* ring, void** context) {
 // @f4 0x141c8f8d0  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_01b159ed {
 // src: reasoned from the reference count and queued load state.
-struct ModelResource {
+struct BSResource_Entry {
     const void* vtable;
-    uint32_t referenceCount;
-    volatile uint32_t state;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 
     bool IsQueued() const
     {
-        return IsQueued(state);
+        return IsQueued(Ctrl);
     }
 
     static bool IsQueued(uint32_t state)
@@ -1852,7 +1852,7 @@ struct BSQueuedResourceCollectionBase {
 // src: PC_PDB_2019 0x1402e5f40
 struct BSQueuedResourceCollection : BSQueuedResourceCollectionBase {
     struct HandleEntry {
-        ModelResource* resource;
+        BSResource_Entry* resource;
         uint64_t key;
         uint32_t next;
         uint32_t generation;
@@ -1932,28 +1932,28 @@ private:
 struct LoadArguments : CArgs {
     LoadArguments() : CArgs(NULL, true, false, true, false, true) {}
 
-    BSFixedString name;
+    BSFixedString NameText;
 };
 
-struct ModelLoadQueue;
+struct BSResource_EntryDBBase;
 
-extern "C" ModelResource* BSResource_Streamer_PopMatchingEntry_NiNode(void* streamer, const ModelResource* resource, LoadArguments& args);
-extern "C" bool BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(ModelLoadQueue* database, ModelResource* resource, const LoadArguments& args,
+extern "C" BSResource_Entry* BSResource_Streamer_PopMatchingEntry_NiNode(void* streamer, const BSResource_Entry* resource, LoadArguments& args);
+extern "C" bool BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(BSResource_EntryDBBase* database, BSResource_Entry* resource, const LoadArguments& args,
                             bool background);
 
 // src: reasoned from the database and streamer calls.
-struct ModelLoadQueue {
-    __forceinline uint32_t LoadIfQueued(ModelResource* resource)
+struct BSResource_EntryDBBase {
+    __forceinline uint32_t LoadIfQueued(BSResource_Entry* resource)
     {
-        const uint32_t state = resource->state;
-        if (ModelResource::IsQueued(state)) {
+        const uint32_t state = resource->Ctrl;
+        if (BSResource_Entry::IsQueued(state)) {
             {
                 LoadArguments args;
                 if (BSResource_Streamer_PopMatchingEntry_NiNode(&streamer, resource, args)) {
                     BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(this, resource, args, false);
                 }
             }
-            return resource->state;
+            return resource->Ctrl;
         }
         return state;
     }
@@ -1965,7 +1965,7 @@ struct ModelLoadQueue {
 // src: reasoned from the database and streamer calls.
 struct ModelDatabase {
     std::aligned_storage<0x100, 8>::type registry;
-    ModelLoadQueue entryDatabase;
+    BSResource_EntryDBBase entryDatabase;
 };
 
 extern "C" ModelDatabase* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1976,7 +1976,7 @@ uint32_t BSQueuedResourceCollection::ProcessBusyHandles()
     uint32_t index = BusyList;
     if (index != UINT32_MAX) {
         do {
-            ModelResource* resource = HandlesA.Entries()[index].resource;
+            BSResource_Entry* resource = HandlesA.Entries()[index].resource;
             if (resource && resource->IsQueued()) {
                 resource = HandlesA.Entries()[index].resource;
                 ModelDatabase* database = BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -2233,11 +2233,11 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_NiNode(void* apThis)
 
 // @f4 0x141c8fe40  bscore/bstlocklessqueue.h:386
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_NiNode {
-struct Entry {
-    int64_t f00;
-    int64_t f08;
+struct BSResource_StreamerTraits_StreamRequest {
+    int64_t KeyHigh;
+    int64_t KeyLow;
     uint64_t f10[6];
-    Entry() : f00(-1), f08(-1) {
+    BSResource_StreamerTraits_StreamRequest() : KeyHigh(-1), KeyLow(-1) {
         f10[0] = 0;
         f10[1] = 0;
         f10[2] = 0;
@@ -2247,41 +2247,41 @@ struct Entry {
     }
 };
 
-struct Ring {
-    void* buf[8192];
-    volatile long f10000;
+struct BSTLocklessQueue_PtrMultiProdCons {
+    void* QueueA[8192];
+    volatile long uiQueueStart;
     uint8_t pad0[0x7c];
-    volatile long f10080;
+    volatile long uiQueueFetched;
     uint8_t pad1[0x7c];
-    volatile long f10100;
+    volatile long uiQueueEnd;
     uint8_t pad2[0x7c];
-    volatile long f10180;
+    volatile long uiQueueAlloced;
     uint8_t pad3[0x7c];
 
-    Ring() {
-        memset(buf, 0, sizeof(buf));
-        f10000 = 0;
-        f10100 = 0;
-        f10080 = 0;
-        f10180 = 0;
+    BSTLocklessQueue_PtrMultiProdCons() {
+        memset(QueueA, 0, sizeof(QueueA));
+        uiQueueStart = 0;
+        uiQueueEnd = 0;
+        uiQueueFetched = 0;
+        uiQueueAlloced = 0;
     }
 };
 
-extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_NiNode(Ring* r, Entry* e);
+extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_NiNode(BSTLocklessQueue_PtrMultiProdCons* r, BSResource_StreamerTraits_StreamRequest* e);
 
-struct LockFreeEntryMap {
-    Entry entries[4096];
-    Ring ring1;
-    Ring ring2;
+struct BSTLocklessQueue_ObjQueueBase {
+    BSResource_StreamerTraits_StreamRequest ObjectA[4096];
+    BSTLocklessQueue_PtrMultiProdCons Queued;
+    BSTLocklessQueue_PtrMultiProdCons Free;
 
-    LockFreeEntryMap();
+    BSTLocklessQueue_ObjQueueBase();
 };
 
 // Initializes the lock-free entry map and enqueues all 4096 free entries.
 // src: reasoned name
-LockFreeEntryMap::LockFreeEntryMap() {
+BSTLocklessQueue_ObjQueueBase::BSTLocklessQueue_ObjQueueBase() {
     for (int i = 0; i < 4096; ++i) {
-        BSTLocklessQueue_PtrMultiProdCons_Add_NiNode(&ring2, &entries[i]);
+        BSTLocklessQueue_PtrMultiProdCons_Add_NiNode(&Free, &ObjectA[i]);
     }
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_NiNode
@@ -2289,14 +2289,14 @@ LockFreeEntryMap::LockFreeEntryMap() {
 // @f4 0x141c90020  bscore/bstlocklessqueue.h:193
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
-    char data[0x10000];
-    uint32_t count10000;
+    char QueueA[0x10000];
+    uint32_t uiQueueStart;
     char unknown10004[0x7c];
-    uint32_t count10080;
+    uint32_t uiQueueFetched;
     char unknown10084[0x7c];
-    uint32_t count10100;
+    uint32_t uiQueueEnd;
     char unknown10104[0x7c];
-    uint32_t count10180;
+    uint32_t uiQueueAlloced;
 
     Buffers* BSTLocklessQueue_PtrMultiProdCons_ctor_NiNode();
 };
@@ -2304,11 +2304,11 @@ struct Buffers {
 // Starts with a cleared buffer and every counter at zero.
 Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_NiNode()
 {
-    memset(data, 0, sizeof(data));
-    count10000 = 0;
-    count10100 = 0;
-    count10080 = 0;
-    count10180 = 0;
+    memset(QueueA, 0, sizeof(QueueA));
+    uiQueueStart = 0;
+    uiQueueEnd = 0;
+    uiQueueFetched = 0;
+    uiQueueAlloced = 0;
     return this;
 }
 
@@ -2319,37 +2319,37 @@ namespace ns_BSResource_REntryCache_ctor_NiNode {
 
 void* BSResource_DAP_Allocate(uint32_t size);
 
-struct Atomic32
+struct BSTAtomicValue_unsigned_int
 {
-    volatile uint32_t v;
-    Atomic32& operator=(const Atomic32& o) { v = o.v; return *this; }
+    volatile uint32_t Value;
+    BSTAtomicValue_unsigned_int& operator=(const BSTAtomicValue_unsigned_int& o) { Value = o.Value; return *this; }
 };
 
 struct REntryCache
 {
     REntryCache* BSResource_REntryCache_ctor_NiPointer();
 
-    Atomic32 lock;        // 0x00
-    void* buckets;                  // 0x08
-    uint32_t capacity;              // 0x10
-    uint32_t tombstones;            // 0x14
-    uint32_t count;                 // 0x18
-    uint32_t growAt;                // 0x1c
-    uint32_t unk20;                 // 0x20
+    BSTAtomicValue_unsigned_int Ctrl;        // 0x00
+    void* ppTable;                  // 0x08
+    uint32_t TableSize;              // 0x10
+    uint32_t TombstoneCount;            // 0x14
+    uint32_t Active;                 // 0x18
+    uint32_t MaxActive;                // 0x1c
+    uint32_t Misses;                 // 0x20
 };
 
 REntryCache* REntryCache::BSResource_REntryCache_ctor_NiPointer()
 {
-    Atomic32 zeroLock;
-    zeroLock.v = 0;
-    lock = zeroLock;
+    BSTAtomicValue_unsigned_int zeroLock;
+    zeroLock.Value = 0;
+    Ctrl = zeroLock;
     void* mem = BSResource_DAP_Allocate(0x200);
-    capacity = 0x40;
-    tombstones = 0;
-    count = 0;
-    buckets = mem;
-    growAt = 0x10;
-    unk20 = 0;
+    TableSize = 0x40;
+    TombstoneCount = 0;
+    Active = 0;
+    ppTable = mem;
+    MaxActive = 0x10;
+    Misses = 0;
     memset(mem, 0, 0x200);
     return this;
 }
@@ -2374,11 +2374,11 @@ struct FixedStringSlot
 };
 
 // The table payload at +0x100 of the store.  src: reasoned name
-struct EntryDBPayload
+struct BSResource_EntryDBBase
 {
     uint8_t m_kMember00[0x80];           // 0x00000
     uint8_t m_kSub80[8];                 // 0x00080
-    void* m_pField88;                    // 0x00088
+    void* ECache_ppTable;                    // 0x00088
     uint8_t m_auGap90[0x70510 - 0x90];   // 0x00090
     FixedStringSlot m_auStrings[0x1000]; // 0x70510
     uint8_t m_auGapStrings[0xF0];        // 0x88510
@@ -2391,7 +2391,7 @@ struct ModelEntryDB
 {
     void* m_pVtable;             // 0x0000
     uint8_t m_auGap0008[0xF8];   // 0x0008
-    EntryDBPayload m_kPayload;   // 0x0100
+    BSResource_EntryDBBase m_kPayload;   // 0x0100
 };
 
 // src: reasoned name — releases the store's buckets and strings.
@@ -2399,7 +2399,7 @@ void BSResource_EntryDB_BSModelDB_DBTraits_dtor(ModelEntryDB* self)
 {
     self->m_pVtable = BSResource_EntryDB_BSModelDB_DBTraits_vftable;
 
-    EntryDBPayload* base = &self->m_kPayload;
+    BSResource_EntryDBBase* base = &self->m_kPayload;
 
     BSResource_EntryDBBase_EmptyLoadQueue_BSModelDB(base->m_kMember00);
 
@@ -2419,7 +2419,7 @@ void BSResource_EntryDB_BSModelDB_DBTraits_dtor(ModelEntryDB* self)
     }
 
     BSResource_REntryCache_Clear_NiNode(base->m_kSub80);
-    BSResource_DAP_Deallocate(base->m_pField88);
+    BSResource_DAP_Deallocate(base->ECache_ppTable);
 
     return BSResource_IEntryDB_dtor(self);
 }
@@ -2434,7 +2434,7 @@ extern "C" void BSResource_DAP_Deallocate(void* self);
 struct Cls {
     uint8_t unk00[0x80];
     uint8_t unk80[8];
-    void* unk88;
+    void* ECache_ppTable;
     uint8_t unk90[0x88480];
     uint8_t strings[0x18 * 0x1000];
 };
@@ -2456,19 +2456,19 @@ extern "C" void BSResource_EntryDBBase_dtor_BSModelDB(Cls* self)
 
 // @f4 0x141c90360  bsresource/bsresourceentrycache.h:346
 namespace ns_BSResource_REntryCache_dtor_NiNode {
-class NiAVObject {
+class BSResource_REntryCache {
 public:
     uint8_t pad0[0x8];
-    void* unk8;
+    void* ppTable;
 };
 
-void BSResource_REntryCache_Clear_NiNode(NiAVObject* object);
+void BSResource_REntryCache_Clear_NiNode(BSResource_REntryCache* object);
 void BSResource_DAP_Deallocate(void* unk8);
 
-void BSResource_REntryCache_dtor_NiNode(NiAVObject* object)
+void BSResource_REntryCache_dtor_NiNode(BSResource_REntryCache* object)
 {
     BSResource_REntryCache_Clear_NiNode(object);
-    BSResource_DAP_Deallocate(object->unk8);
+    BSResource_DAP_Deallocate(object->ppTable);
 }
 }   // namespace ns_BSResource_REntryCache_dtor_NiNode
 
@@ -2516,41 +2516,41 @@ class NiRefObject
 public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    uint32_t refCount;           // 0x08
+    uint32_t m_uiRefCount;           // 0x08
     char pad0c[4];
-    char name[8];                     // 0x10 (BSFixedString)
+    char m_kName[8];                     // 0x10 (BSFixedString)
     char pad18[0x6c - 0x18];
-    float value;                      // 0x6c
+    float m_kLocal_m_fScale;                      // 0x6c
 };
 
 struct Owner
 {
     NiRefObject* unused00;
     char pad[0x20 - 8];
-    NiRefObject* node;      // 0x20
+    NiRefObject* Data;      // 0x20
 };
 
 struct Reporter
 {
-    void* callback;                   // 0x00
-    char text[0x184];                 // 0x08
-    uint32_t threshold;               // 0x18c
+    void* pStream;                   // 0x00
+    char cTextLine[0x184];                 // 0x08
+    uint32_t uiMinReferences;               // 0x18c
 
     int BSModelDB_OutputModelInfoFunctor_operator_call(void* unused, Owner** ownerPtr);
 };
 
 int Reporter::BSModelDB_OutputModelInfoFunctor_operator_call(void* unused, Owner** aHandle)
 {
-    NiRefObject* node = (*aHandle)->node;
+    NiRefObject* node = (*aHandle)->Data;
     if (node)
-        _InterlockedIncrement((long*)&node->refCount);
-    if (node->refCount > threshold) {
-        const char* name = BSFixedString_QString(node->name);
-        FormatTextBuffer(text, 0x184, "\t%4u\t%s\t%.02f\r\n", node->refCount, name ? name : "unnamed node", (double)node->value);
-        if (callback)
-            NiBinaryStream_PutS(callback, text);
+        _InterlockedIncrement((long*)&node->m_uiRefCount);
+    if (node->m_uiRefCount > uiMinReferences) {
+        const char* name = BSFixedString_QString(node->m_kName);
+        FormatTextBuffer(cTextLine, 0x184, "\t%4u\t%s\t%.02f\r\n", node->m_uiRefCount, name ? name : "unnamed node", (double)node->m_kLocal_m_fScale);
+        if (pStream)
+            NiBinaryStream_PutS(pStream, cTextLine);
     }
-    if (AtomicDecrement((long*)&node->refCount) == 0)
+    if (AtomicDecrement((long*)&node->m_uiRefCount) == 0)
         node->DeleteThis();
     return BSContainer::Continue;
 }
@@ -2585,20 +2585,20 @@ static __forceinline long Cas(volatile long* p, volatile long d, volatile long e
     return _InterlockedCompareExchange(p, d, e);
 }
 
-struct Lock;
+struct BSResource_REntryCache;
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-    void* __fastcall BSResource_REntryCache_AcquireIfAvailImpl_NiNode(Lock* self, void* arg);
+    void* __fastcall BSResource_REntryCache_AcquireIfAvailImpl_NiNode(BSResource_REntryCache* self, void* arg);
 }
 
-struct Lock {
-    VolInt lock;
+struct BSResource_REntryCache {
+    VolInt Ctrl;
 
     __forceinline void LockRead() {
         uint32_t spins = 0;
-        int32_t cur = lock.v & 0x7FFFFFFF;
-        long prev = Cas(&lock.v, cur + 1, cur);
+        int32_t cur = Ctrl.v & 0x7FFFFFFF;
+        long prev = Cas(&Ctrl.v, cur + 1, cur);
         while (prev != cur) {
             if (prev < 0) {
                 if (spins < 10000) {
@@ -2607,11 +2607,11 @@ struct Lock {
                 } else {
                     Sleep(1);
                 }
-                cur = lock.v & 0x7FFFFFFF;
+                cur = Ctrl.v & 0x7FFFFFFF;
             } else {
                 cur = prev & 0x7FFFFFFF;
             }
-            prev = Cas(&lock.v, cur + 1, cur);
+            prev = Cas(&Ctrl.v, cur + 1, cur);
         }
     }
 
@@ -2625,17 +2625,17 @@ struct Lock {
 };
 
 #ifdef __clang__
-void* Lock::WithReadLock(void* arg) {
+void* BSResource_REntryCache::WithReadLock(void* arg) {
     LockRead();
     void* entry = BSResource_REntryCache_AcquireIfAvailImpl_NiNode(this, arg);
-    _InterlockedDecrement(&lock.v);
+    _InterlockedDecrement(&Ctrl.v);
     return entry;
 }
 #else
-void Lock::WithReadLock(void* arg) {
+void BSResource_REntryCache::WithReadLock(void* arg) {
     LockRead();
     BSResource_REntryCache_AcquireIfAvailImpl_NiNode(this, arg);
-    _InterlockedDecrement(&lock.v);
+    _InterlockedDecrement(&Ctrl.v);
 }
 #endif
 }   // namespace ns_BSResource_REntryCache_AcquireIfAvail_NiNode

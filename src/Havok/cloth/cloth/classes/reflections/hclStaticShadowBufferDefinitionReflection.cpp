@@ -80,7 +80,7 @@ void* getVtablehclStaticShadowBufferDefinition()
 namespace ns_hclStaticShadowBufferDefinition_ctor_hkFinishLoadedObjectFlag {
 struct hkStringPtr
 {
-	char data[0x8];
+	char m_stringAndFlag[0x8];
 };
 
 struct hclStaticShadowBufferDefinition
@@ -104,7 +104,7 @@ hclStaticShadowBufferDefinition* hclStaticShadowBufferDefinition_ctor_hkFinishLo
 
 // @f4 0x141e02be0
 namespace ns_hclStaticShadowBufferDefinition_dtor {
-struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* v3;void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;extern void* hkBaseObject_vftable[];struct Array{void* data;int count,capacity;void Clear(int stride){count=0;if(capacity>=0)hkContainerHeapAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*stride);data=0;capacity=0x80000000u;}};struct Part{void* data;void hkStringPtr_dtor();};struct hclStaticShadowBufferDefinition{void* vtable;void* field8;Part part;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;Array a,b,c,d,e;void hclStaticShadowBufferDefinition_dtor();};void hclStaticShadowBufferDefinition::hclStaticShadowBufferDefinition_dtor(){e.Clear(2);d.Clear(16);c.Clear(16);b.Clear(16);a.Clear(16);part.hkStringPtr_dtor();vtable=hkBaseObject_vftable;}
+struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* v3;void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;extern void* hkBaseObject_vftable[];struct Array{void* m_data;int m_size,m_capacityAndFlags;void Clear(int stride){m_size=0;if(m_capacityAndFlags>=0)hkContainerHeapAllocator_s_alloc.Free(m_data,(m_capacityAndFlags&0x3fffffff)*stride);m_data=0;m_capacityAndFlags=0x80000000u;}};struct Part{void* m_stringAndFlag;void hkStringPtr_dtor();};struct hclStaticShadowBufferDefinition{void* vtable;void* field8;Part m_name;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;Array m_staticPositions,m_staticNormals,m_staticTangents,m_staticBiTangents,m_triangleIndices;void hclStaticShadowBufferDefinition_dtor();};void hclStaticShadowBufferDefinition::hclStaticShadowBufferDefinition_dtor(){m_triangleIndices.Clear(2);m_staticBiTangents.Clear(16);m_staticTangents.Clear(16);m_staticNormals.Clear(16);m_staticPositions.Clear(16);m_name.hkStringPtr_dtor();vtable=hkBaseObject_vftable;}
 }   // namespace ns_hclStaticShadowBufferDefinition_dtor
 
 // @f4 0x141e02d50  Havok/cloth/cloth/buffer/staticshadow/hclStaticShadowBufferDefinition.h:22

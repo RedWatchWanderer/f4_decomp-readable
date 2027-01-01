@@ -11,7 +11,7 @@ public:
     ~BSFixedString() throw();
 
 private:
-    const char* data; // src: reasoned from the interned string representation
+    const char* pData; // src: reasoned from the interned string representation
 };
 
 
@@ -28,12 +28,12 @@ class EntryDB;
 template <class Traits, class DB>
 struct EntryDBTraits {
     struct CArgs {
-        uint64_t data;
-        BSFixedString name;
-        BSFixedString extension;
+        uint64_t UserArgs_pLoadedToken;
+        BSFixedString UserArgs_DBDataType;
+        BSFixedString NameText;
 
         explicit CArgs(const BSFixedString& resourceName)
-            : data(0), name(resourceName), extension()
+            : UserArgs_pLoadedToken(0), UserArgs_DBDataType(resourceName), NameText()
         {
         }
     };
@@ -44,12 +44,12 @@ template <class Data, class Args>
 class Entry {
 public:
     uint64_t unknown00;
-    uint32_t uiTimestamp;
-    volatile uint32_t flags;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 
     bool IsBusy() const
     {
-        uint32_t state = flags & 0x70000000u;
+        uint32_t state = Ctrl & 0x70000000u;
         state += 0xF0000000u;
         return (state & ~0x10000000u) == 0;
     }
@@ -213,7 +213,7 @@ struct BSQueuedResourceCollectionBase {
     uint64_t unknown68;
     uint64_t pNext;
 
-    uint32_t busyCount;
+    uint32_t uiBusyCount;
     uint32_t ePreviousPriority;
     uint64_t unknown80;
 };
@@ -246,15 +246,15 @@ uint32_t HkxQueuedResourceCollection::BSQueuedResourceCollection_ProcessBusyHand
                         BSResource::HkxTraits::CArgs args(hkxDBDataName);
                         database->loader.LoadQueuedEntry(entry, args);
                     }
-                    (void)entry->flags;
+                    (void)entry->Ctrl;
                 }
             }
 
             const uint32_t next = HandlesA[index].nextBusy;
             (&BusyList)[0] = next;
-            --busyCount;
+            --uiBusyCount;
             index = next;
         } while (index != endOfList);
     }
-    return busyCount;
+    return uiBusyCount;
 }

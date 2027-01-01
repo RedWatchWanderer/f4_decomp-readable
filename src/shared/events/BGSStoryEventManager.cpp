@@ -33,9 +33,9 @@ namespace ns_BGSRegisteredStoryEvent_ctor_char {
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* aSub, void* a2, void* a3);
 
 // The sub-record.  src: reasoned name
-struct Sub
+struct BSStringT_char_1
 {
-    void* m_p0;           // 0x00
+    void* pString;           // 0x00
     unsigned int m_u8;    // 0x08
 };
 
@@ -45,7 +45,7 @@ struct BGSRegisteredStoryEvent
     unsigned int uiUniqueID;    // 0x00
     char pad004[0x04];
     void* pMemberArray;           // 0x08
-    Sub Name;            // 0x10
+    BSStringT_char_1 Name;            // 0x10
     unsigned char bImmediate;  // 0x20
 };
 
@@ -55,8 +55,8 @@ BGSRegisteredStoryEvent* BGSRegisteredStoryEvent_ctor(BGSRegisteredStoryEvent* s
 {
     self->uiUniqueID = auiUniqueID;
     self->pMemberArray = apMemberArray;
-    Sub* sub = &self->Name;
-    sub->m_p0 = NULL;
+    BSStringT_char_1* sub = &self->Name;
+    sub->pString = NULL;
     sub->m_u8 = 0;
     self->bImmediate = abImmediate;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(sub, apName, 0);
@@ -91,30 +91,30 @@ struct BGSStoryEventMember
     uint8_t unknown008[0x10];
 };
 
-struct EntryArray
+struct BSTArray_BGSStoryEventMember
 {
-    BGSStoryEventMember* entries;
+    BGSStoryEventMember* pBuffer;
     uint8_t unknown008[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 struct BGSRegisteredStoryEvent
 {
     uint8_t unknown000[0x8];
-    EntryArray* pMemberArray;
+    BSTArray_BGSStoryEventMember* pMemberArray;
     BGSStoryEventMember* GetMemberByID(uint32_t value);
 };
 
 BGSStoryEventMember* BGSRegisteredStoryEvent::GetMemberByID(uint32_t auiMemberID)
 {
-    EntryArray* array = pMemberArray;
+    BSTArray_BGSStoryEventMember* array = pMemberArray;
     if (array)
     {
-        uint32_t count = array->count;
+        uint32_t count = array->iSize;
         uint32_t index = 0;
         if (count != 0)
         {
-            BGSStoryEventMember* entry = array->entries;
+            BGSStoryEventMember* entry = array->pBuffer;
             do
             {
                 if (entry->uiUniqueID == auiMemberID)
@@ -504,33 +504,33 @@ unsigned int BGSStoryEventManager::GetEventIndex(unsigned int auiUniqueID) const
 
 // @f4 0x1407ed300  shared/events/BGSStoryEventManager.cpp:143
 namespace ns_BGSStoryEventManager_GetEventMemberIndex {
-struct Elem {
+struct BGSStoryEventMember {
     uint32_t pad;
-    uint32_t key;
-    uint32_t rest[4];
+    uint32_t uiUniqueID;
+    uint32_t Name[4];
 };
-struct ElemArray {
-    Elem *data;
-    uint32_t capacity;
+struct BSTArray_BGSStoryEventMember {
+    BGSStoryEventMember *pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad;
-    uint32_t size;
+    uint32_t iSize;
 };
-struct Slot {
+struct BGSRegisteredStoryEvent {
     uint64_t pad;
-    ElemArray *array;
+    BSTArray_BGSStoryEventMember *pMemberArray;
     uint64_t rest[3];
 };
 struct BGSStoryEventManager {
-    Slot *slots;
+    BGSRegisteredStoryEvent *RegisteredEventArray_pBuffer;
     int BGSStoryEventManager_GetEventMemberIndex(uint32_t index, uint32_t key);
 };
 int BGSStoryEventManager::BGSStoryEventManager_GetEventMemberIndex(uint32_t auiEventIndex, uint32_t auiMemberUniqueID) {
     int result = -1;
-    ElemArray *arr = slots[auiEventIndex].array;
-    for (uint32_t i = 0; i < arr->size; ++i) {
+    BSTArray_BGSStoryEventMember *arr = RegisteredEventArray_pBuffer[auiEventIndex].pMemberArray;
+    for (uint32_t i = 0; i < arr->iSize; ++i) {
         if (result != -1)
             break;
-        if (arr->data[i].key == auiMemberUniqueID)
+        if (arr->pBuffer[i].uiUniqueID == auiMemberUniqueID)
             result = i;
     }
     return result;
@@ -541,7 +541,7 @@ int BGSStoryEventManager::BGSStoryEventManager_GetEventMemberIndex(uint32_t auiE
 struct BGSStoryEventManager_GetEventMemberArray_Entry
 {
     uint64_t unk00;
-    void*    object; // 0x08
+    void*    pMemberArray; // 0x08
     uint8_t  unk10[0x18];
 };
 
@@ -549,12 +549,12 @@ struct BGSStoryEventManager_GetEventMemberArray_Entry
 struct BGSStoryEventManager_GetEventMemberArray_Array
 {
     void* BGSStoryEventManager_GetEventMemberArray(uint32_t index) const;
-    BGSStoryEventManager_GetEventMemberArray_Entry* data;
+    BGSStoryEventManager_GetEventMemberArray_Entry* RegisteredEventArray_pBuffer;
 };
 
 void* BGSStoryEventManager_GetEventMemberArray_Array::BGSStoryEventManager_GetEventMemberArray(uint32_t index) const
 {
-    return data[index].object;
+    return RegisteredEventArray_pBuffer[index].pMemberArray;
 }
 
 // @f4 0x1407ed570  shared/events/BGSStoryEventManager.cpp:296
@@ -645,19 +645,19 @@ namespace ns_BGSStoryEventManager_SaveGame {
 struct BGSSaveGameBuffer
 {
     char pad00[8];
-    char* data;                 // 0x08
+    char* Buffer;                 // 0x08
     uint32_t iBufferSize;          // 0x10
-    uint32_t size;              // 0x14
+    uint32_t iBufferPosition;              // 0x14
 
     void BGSSaveGameBuffer_ExpandBuffer(uint32_t newSize) throw();   // grow
 
     void Write32(const uint32_t& v)
     {
-        uint32_t newSize = size + 4;
+        uint32_t newSize = iBufferPosition + 4;
         if (newSize > iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(newSize);
-        *(uint32_t*)(data + size) = v;
-        size = newSize;
+        *(uint32_t*)(Buffer + iBufferPosition) = v;
+        iBufferPosition = newSize;
     }
 };
 
@@ -672,12 +672,12 @@ struct Elem
 
 void BGSStoryEvent_SaveGame(Elem* elem, BGSSaveGameBuffer* stream) throw();
 
-struct Array
+struct BSTArray_BGSStoryEvent
 {
-    Elem* data;       // 0x00
-    uint32_t capacity;          // 0x08
+    Elem* pBuffer;       // 0x00
+    uint32_t iAllocSize;          // 0x08
     uint32_t pad0c;
-    uint32_t size;              // 0x10
+    uint32_t iSize;              // 0x10
 };
 
 class BGSStoryEventManager
@@ -686,19 +686,19 @@ public:
     void BGSStoryEventManager_SaveGame(BGSSaveGameBuffer* stream);
 
     char pad00[0x48];
-    Array items;      // 0x48
+    BSTArray_BGSStoryEvent EventArray;      // 0x48
 };
 
 void BGSStoryEventManager::BGSStoryEventManager_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     uint32_t tag = BGSStoryEvent_uiNextID;
     apSaveGameBuffer->Write32(tag);
-    Array* arr = &items;
-    uint32_t n = arr ? items.size : 0;
+    BSTArray_BGSStoryEvent* arr = &EventArray;
+    uint32_t n = arr ? EventArray.iSize : 0;
     BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, n);
     size_t offset = 0;
     for (uint32_t i = 0; i < n; ++i, offset += sizeof(Elem))
-        BGSStoryEvent_SaveGame((Elem*)((char*)arr->data + offset), apSaveGameBuffer);
+        BGSStoryEvent_SaveGame((Elem*)((char*)arr->pBuffer + offset), apSaveGameBuffer);
 }
 }   // namespace ns_BGSStoryEventManager_SaveGame
 
@@ -796,7 +796,7 @@ struct BGSStoryEventManager
     uint8_t unk00[0x48];
     RecordArray array;
     uint8_t unk58[8];
-    BSSpinLock lock;
+    BSSpinLock EventArrayLock;
 
     uint32_t BGSStoryEventManager_AddEvent(uint32_t key, void* extra);
 };
@@ -839,10 +839,10 @@ uint32_t BGSStoryEventManager::BGSStoryEventManager_AddEvent(uint32_t auiIndex, 
 {
     AllocationContextScope scope;
     scope.Enter(0x6c);
-    BSSpinLock_Lock(&lock, 0);
+    BSSpinLock_Lock(&EventArrayLock, 0);
     uint32_t index = BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Add_unsigned_int_void(&array, auiIndex, apEvent);
     uint32_t result = BGSStoryEvent_AssignNextID(&array.records[index]);
-    ReleaseLock(&lock);
+    ReleaseLock(&EventArrayLock);
     scope.Leave();
     return result;
 }
@@ -946,21 +946,21 @@ bool BGSStoryEventManager_lambda_a786b224_helper_func_cdecl(void* const& aHandle
 // @f4 0x1407edbc0  bscore/BSTArray.inl:1366
 // A record in the table walked below.
 struct TableEntry {
-    uint32_t id;
-    uint32_t slot;
-    void* links[6];
+    uint32_t uiID;
+    uint32_t uiIndex;
+    void* MemberArray[6];
 };
 
 // The table header: its first field points at the records.
 struct TableHeader {
-    TableEntry* entries;
+    TableEntry* pBuffer;
 };
 
 void BGSStoryEvent_ctor_uint(TableEntry* entry, uint32_t a4, void* a5);
 
 // Visits a run of table records, skipping an absent table position.
 void BSTArray_ConstructItems_BGSStoryEventManager(TableHeader* table, uint32_t first, uint32_t count, uint32_t aP0, void* aP1) {
-    TableEntry* entry = table->entries + first;
+    TableEntry* entry = table->pBuffer + first;
     for (uint32_t i = 0; i < count; ++i, ++entry) {
         if (entry)
             BGSStoryEvent_ctor_uint(entry, aP0, aP1);
@@ -1024,22 +1024,22 @@ void BSTArrayHeapAllocator_ctor(void* allocator);
 // A string that owns its characters.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 class BSStringT {
 public:
-    BSStringT() : data(0), length(0), capacity(0) {}
-    BSStringT(const BSStringT& other) : data(0), length(0), capacity(0) { BSStringT_char_1_DynamicMemoryManagementPol_Set(other.c_str(), 0); }
+    BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
+    BSStringT(const BSStringT& other) : pString(0), sLen(0), sMaxLen(0) { BSStringT_char_1_DynamicMemoryManagementPol_Set(other.c_str(), 0); }
     BSStringT& operator=(const BSStringT& other)
     {
         BSStringT_char_1_DynamicMemoryManagementPol_Set(other.c_str(), 0);
         return *this;
     }
 
-    const char* c_str() const { return data ? data : ""; }
+    const char* c_str() const { return pString ? pString : ""; }
 
     // BSStringT<char,-1,DynamicMemoryManagementPol>::Set  // src: modding community (Buffout 4 PDB)
     void BSStringT_char_1_DynamicMemoryManagementPol_Set(const char* text, uint64_t length);
 
-    char* data;
-    uint16_t length;
-    uint16_t capacity;
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 };
 
 // A story event type that scripts registered.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
@@ -1047,14 +1047,14 @@ class BGSRegisteredStoryEvent {
 public:
     BGSRegisteredStoryEvent(BGSRegisteredStoryEvent& other);
 
-    uint32_t eventID;
-    void* keyword;
-    BSStringT name;
-    bool enabled;
+    uint32_t uiUniqueID;
+    void* pMemberArray;
+    BSStringT Name;
+    bool bImmediate;
 };
 
 // src: modding community (Buffout 4 PDB)
-BGSRegisteredStoryEvent::BGSRegisteredStoryEvent(BGSRegisteredStoryEvent& other) : eventID(other.eventID), keyword(other.keyword), name(other.name), enabled(other.enabled)
+BGSRegisteredStoryEvent::BGSRegisteredStoryEvent(BGSRegisteredStoryEvent& other) : uiUniqueID(other.uiUniqueID), pMemberArray(other.pMemberArray), Name(other.Name), bImmediate(other.bImmediate)
 {
 }
 }   // namespace ns_BGSRegisteredStoryEvent_ctor_BGSStoryEventManager

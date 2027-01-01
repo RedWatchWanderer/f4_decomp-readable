@@ -37,7 +37,7 @@ class bhkWorld
 {
     std::aligned_storage<0x60, 8>::type worldState;
 public:
-    hknpWorld* world;
+    hknpWorld* spWorldNP;
 };
 
 class TESObjectCELL
@@ -71,7 +71,7 @@ namespace NVFlex
                 bhkWorld* havokWorld = cell->GetHavokWorld();
                 if (havokWorld)
                 {
-                    const hknpWorld* world = havokWorld->world;
+                    const hknpWorld* world = havokWorld->spWorldNP;
                     if (world)
                     {
                         const hkIntSpaceUtil& intSpace = world->m_intSpaceUtil;

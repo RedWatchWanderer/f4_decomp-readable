@@ -97,7 +97,7 @@ namespace ns_BGSProcedureForceGreet_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -109,11 +109,11 @@ bool BGSProcedureForceGreet_lambda_4b841932_operator_call(void* context, Entry**
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -156,13 +156,13 @@ void BGSLoadGameBuffer_LoadStringA_BSFixedString(LocalBGSLoadGameBuffer* apBuffe
 // BSCRC32::GenerateCRC
 void BSCRC32_GenerateCRC_uint64(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
 
-class LocalBSFixedString
+class BSFixedString
 {
 public:
-    LocalBSFixedString() { BSFixedString_ctor(this); }
-    ~LocalBSFixedString() { BSFixedString_dtor(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
+    ~BSFixedString() { BSFixedString_dtor(this); }
 
-    const char* m_pData;
+    const char* pData;
 };
 
 class IProcedureTreeExecState
@@ -186,7 +186,7 @@ struct LocalIBSTCreator
 
 struct FactoryEntry
 {
-    LocalBSFixedString key;
+    BSFixedString key;
     LocalIBSTCreator* value;
     FactoryEntry* next;
 };
@@ -194,9 +194,9 @@ struct FactoryEntry
 class LocalBSTFactoryManager
 {
 public:
-    const FactoryEntry* FindEntry(const LocalBSFixedString& arKey, unsigned int& uiHash) const
+    const FactoryEntry* FindEntry(const BSFixedString& arKey, unsigned int& uiHash) const
     {
-        BSCRC32_GenerateCRC_uint64(uiHash, (unsigned __int64)arKey.m_pData, 0);
+        BSCRC32_GenerateCRC_uint64(uiHash, (unsigned __int64)arKey.pData, 0);
         const FactoryEntry* pEntry = 0;
         if (m_pTable)
         {
@@ -207,7 +207,7 @@ public:
                 {
                     do
                     {
-                        if (pEntry->key.m_pData == arKey.m_pData)
+                        if (pEntry->key.pData == arKey.pData)
                             return pEntry;
                         pEntry = pEntry->next;
                     }
@@ -235,7 +235,7 @@ public:
 // BSTSingletonImplicit<BSTFactoryManager<BSFixedString,IBSTCreator<IProcedureTreeExecState>,256,BSTSingletonImplicit>>::QInstance
 LocalBSTFactoryManager& BSTSingletonImplicit_QInstance_IProcedureTreeExecState() throw();
 
-extern LocalBSFixedString BGSTypedItem_TypeName_BGSProcedureDialogueActivateExecState;
+extern BSFixedString BGSTypedItem_TypeName_BGSProcedureDialogueActivateExecState;
 
 struct BGSProcedureForceGreet { void* pad[7]; IProcedureTreeExecState* BGSProcedureForceGreet_CreateExecState(); };
 IProcedureTreeExecState* BGSProcedureForceGreet::BGSProcedureForceGreet_CreateExecState()
@@ -471,15 +471,15 @@ struct HandleEntry
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-struct ObjectRefHandle
+struct BSPointerHandle_Actor
 {
-    unsigned int uiHandle;
+    unsigned int iBits;
     bool IsValid() const
     {
-        unsigned int idx = uiHandle & 0x1fffff;
+        unsigned int idx = iBits & 0x1fffff;
         HandleEntry& e = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[idx];
         unsigned int bits = e.uiBits;
-        if ((bits & 0x4000000) && !((uiHandle ^ bits) & 0x3e00000))
+        if ((bits & 0x4000000) && !((iBits ^ bits) & 0x3e00000))
             return (e.pObject->uiHandleBits >> 11) == idx;
         return false;
     }
@@ -491,7 +491,7 @@ class BGSProcedureDialogueActivateExecState
 {
 public:
     char pad00[0x20];
-    ObjectRefHandle hActorToSpeakTo;  // 0x20
+    BSPointerHandle_Actor hActorToSpeakTo;  // 0x20
 };
 
 void BGSProcedureDialogueActivateExecState_Process(BGSProcedureDialogueActivateExecState* pState, BGSProcessContext& arContext);
@@ -499,14 +499,14 @@ void BGSProcedureDialogueActivateExecState_Process(BGSProcedureDialogueActivateE
 
 struct BGSProcessParams
 {
-    Actor* pOwner;
+    Actor* rProcessingActor;
 };
 
 class BGSProcessContext
 {
 public:
-    BGSProcessParams* pParams;
-    BGSProcedureDialogueActivateExecState* pExecState;
+    BGSProcessParams* rParams;
+    BGSProcedureDialogueActivateExecState* rExecState;
 };
 
 class BGSProcedureForceGreet
@@ -527,9 +527,9 @@ public:
 
 void BGSProcedureForceGreet::BGSProcedureForceGreet_Process(BGSProcessContext& arContext)
 {
-    if (arContext.pParams->pOwner->pCurrentProcess)
+    if (arContext.rParams->rProcessingActor->pCurrentProcess)
     {
-        BGSProcedureDialogueActivateExecState* rexecState = arContext.pExecState;
+        BGSProcedureDialogueActivateExecState* rexecState = arContext.rExecState;
         if (rexecState->hActorToSpeakTo.IsValid())
         {
             BGSProcedureDialogueActivateExecState_Process(rexecState, arContext);
@@ -580,7 +580,7 @@ inline void BSFixedString::Assign( const char* text )
 struct ProcedureFactoryTable // src: reasoned
 {
     uint8_t headerBytes[0x1818];
-    void*   entries;
+    void*   pTable;
 };
 
 template <class Key, class Base, unsigned int Capacity>
@@ -631,7 +631,7 @@ void RegisterProcedureForceGreetFactory() // src: RTTI
         BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes.data, 0 );
         uint32_t hash = crc;
         bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes, &self, &existing ) )
+        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes, &self, &existing ) )
         {
             BSTScatterTableBase_Rehash_IProcedure( table );
         }
@@ -688,10 +688,10 @@ struct Val {
     }
 };
 
-struct Entry {
-    const char* key;
-    Val* val;
-    Entry* next;
+struct BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr {
+    const char* Key;
+    Val* Value;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* pNext;
 };
 
 extern "C" {
@@ -699,45 +699,45 @@ extern "C" {
     void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, const char* key, uint32_t seed);
 }
 
-struct Table {
+struct BSTFactoryManager {
     uint8_t unk00[0x0c];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t sentinelIdx;
-    Entry* sentinel;
+    uint32_t Factories_uiSize;
+    uint32_t Factories_uiFree;
+    uint32_t Factories_uiLastFree;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTerminator;
     uint8_t unk20[0x1820 - 0x20];
-    Entry* entries;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTable;
 
-    Entry* Find(uint32_t h, const BSFixedString& key) {
-        Entry* res = 0;
-        if (entries) {
-            Entry* cur = &entries[h & (capacity - 1)];
-            if (cur && cur->next) {
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Find(uint32_t h, const BSFixedString& key) {
+        BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* res = 0;
+        if (Factories_pTable) {
+            BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* cur = &Factories_pTable[h & (Factories_uiSize - 1)];
+            if (cur && cur->pNext) {
                 do {
-                    if (cur->key == key.data) {
+                    if (cur->Key == key.data) {
                         res = cur;
                         break;
                     }
-                    cur = cur->next;
-                } while (cur && cur != sentinel);
+                    cur = cur->pNext;
+                } while (cur && cur != Factories_pTerminator);
             }
         }
         return res;
     }
 };
 
-extern "C" Table* BSTSingletonImplicit_QInstance_IProcedure();
+extern "C" BSTFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 
 // Looks up a named entry in the scatter table and destroys its bound object.
 // src: reasoned name
 void DestroyNamedEntry() {
-    Table* tbl = BSTSingletonImplicit_QInstance_IProcedure();
+    BSTFactoryManager* tbl = BSTSingletonImplicit_QInstance_IProcedure();
     const BSFixedString& k = BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes;
     uint32_t h;
     BSCRC32_GenerateCRC_uint64(&h, k.data, 0);
-    Entry* found = tbl->Find(h, k);
-    if (found && found->val) {
-        Obj* obj = found->val->GetObj();
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* found = tbl->Find(h, k);
+    if (found && found->Value) {
+        Obj* obj = found->Value->GetObj();
         if (obj) {
             obj->Destroy();
         }
@@ -1045,7 +1045,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray  params;  // 08
+    ParameterArray  Parameters;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -1311,12 +1311,12 @@ bool BGSProcedureForceGreet::IsForceGreet()
 // @f4 0x1406e19e0  shared/ai/BGSPackageDataTopic.h:65
 struct UnkObject {
     uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
+    uint64_t NameAndFlags;
+    unsigned char Data[0x8];
 };
 
 void* BGSPackageDataTopic_QData(UnkObject* self) {
-    return &self->unk10;
+    return self->Data;
 }
 
 // @f4 0x1406e19f0  shared/ai/BGSProcedure.h:342
@@ -1411,7 +1411,7 @@ struct FlagSetter
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pInputLayer;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
@@ -1419,13 +1419,13 @@ struct FlagSetter
     uint64_t unk48;
     uint64_t unk50;
     uint16_t unk58;
-    uint8_t value;   // 0x5a
+    uint8_t bForceCameraRotationonStart;   // 0x5a
 };
 
 // Stores a byte into the object's field at 0x5a.
 void MenuTopicManager_SetForceCameraRotation(FlagSetter* target, uint8_t abFlag)
 {
-    target->value = abFlag;
+    target->bForceCameraRotationonStart = abFlag;
 }
 
 // @f4 0x142a5bbc0  bsmain/bspointerhandlemanager.h:615

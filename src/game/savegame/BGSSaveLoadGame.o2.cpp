@@ -333,14 +333,14 @@ struct ReferenceInitialData {
     bool GetLocationCellAndWorld(TESObjectCELL*& arpCell, TESWorldSpace*& arpWorld);
     bool GetOriginalLocationCellAndWorld(TESObjectCELL*& arpCell, TESWorldSpace*& arpWorld);
 
-    unsigned int iLocationFormID;
-    unsigned int iBaseFormID;
-    unsigned int uiUnk08;
-    int iCellX;
-    int iCellY;
+    unsigned int iLocationID;
+    unsigned int iBoundID;
+    unsigned int iOriginalLocationID;
+    int iOriginalCellX;
+    int iOriginalCellY;
     NiPoint3 Location;
     NiPoint3 Angle;
-    unsigned char cFlags;
+    unsigned char cCreatedReferenceFlags;
 };
 
 class BGSUnloadedFormBuffer {
@@ -362,7 +362,7 @@ class BGSSaveLoadFormInfo {
 public:
     ENUM_FORM_ID GetFormType();
 
-    unsigned char cInfo;
+    unsigned char cData;
 };
 
 class BGSLoadFormData {
@@ -439,7 +439,7 @@ unsigned int BGSSaveLoadGame::CheckInitialData(BGSSaveLoadFile* apFile, BGSLoadF
             if (pForm) {
                 pRef = pForm->IsReference();
                 if (einitialDataType == INITIAL_DATA_CREATED
-                    && (!pRef || pRef->IsFlagSet(5) || static_cast<TESForm*>(ResolveExtraOrBaseReferenceData(pRef))->iFormID != refData.iBaseFormID)) {
+                    && (!pRef || pRef->IsFlagSet(5) || static_cast<TESForm*>(ResolveExtraOrBaseReferenceData(pRef))->iFormID != refData.iBoundID)) {
                     ClearForm(pForm);
                     apLoadFormData->pForm = 0;
                     apLoadFormData->iOldChangeFlags = 0;
@@ -451,7 +451,7 @@ unsigned int BGSSaveLoadGame::CheckInitialData(BGSSaveLoadFile* apFile, BGSLoadF
             TESWorldSpace* pworld = 0;
             refData.GetLocationCellAndWorld(pcell, pworld);
             bool bHasLocation = pcell || pworld;
-            bool bpersistent = (refData.cFlags & 2) || apLoadFormData->iChangeFlags.IsSet(25) || (pRef && pRef->GetPermanentlyPersistent());
+            bool bpersistent = (refData.cCreatedReferenceFlags & 2) || apLoadFormData->iChangeFlags.IsSet(25) || (pRef && pRef->GetPermanentlyPersistent());
             if (bHasLocation && ((pcell && tes_2->IsCellLoaded(pcell, false)) || bpersistent)) {
                 if (einitialDataType == INITIAL_DATA_CREATED) {
                     if (pForm) {
@@ -473,21 +473,21 @@ unsigned int BGSSaveLoadGame::CheckInitialData(BGSSaveLoadFile* apFile, BGSLoadF
                         ReconstructForms.AddReference(pcell, iformID, 0);
                         apLoadFormData->usFlags |= 0xa;
                     } else {
-                        ReconstructForms.AddReference(pworld, refData.iCellX, refData.iCellY, iformID, 0);
+                        ReconstructForms.AddReference(pworld, refData.iOriginalCellX, refData.iOriginalCellY, iformID, 0);
                         apLoadFormData->usFlags |= 0xa;
                     }
                 }
             } else if (!pRef || (!bpersistent && pRef != pPlayer_2)) {
                 if (pcell && ((pcell->cCellFlags & 1) || pcell->IsFlagSet(13))) {
-                    ReferencesMap.AddReference(refData.iLocationFormID, iformID);
+                    ReferencesMap.AddReference(refData.iLocationID, iformID);
                     if (einitialDataType == INITIAL_DATA_MOVED)
                         ReferencesMap.AddMovedReference(iformID);
                 } else if (pworld) {
-                    ReferencesMap.AddReference(refData.iLocationFormID, iformID, refData.Location);
+                    ReferencesMap.AddReference(refData.iLocationID, iformID, refData.Location);
                     if (einitialDataType == INITIAL_DATA_MOVED)
                         ReferencesMap.AddMovedReference(iformID);
                 } else {
-                    SaveGameWarning("CELLS: Worldspace or Cell %08X could not be found while loading a %s reference.  Its loading will be skipped.", refData.iLocationFormID, einitialDataType == INITIAL_DATA_CREATED ? "created" : "moved");
+                    SaveGameWarning("CELLS: Worldspace or Cell %08X could not be found while loading a %s reference.  Its loading will be skipped.", refData.iLocationID, einitialDataType == INITIAL_DATA_CREATED ? "created" : "moved");
                     apLoadFormData->usFlags |= 1;
                 }
                 if (pRef) {

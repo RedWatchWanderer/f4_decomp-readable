@@ -68,7 +68,7 @@ public:
 	bool FindTargetReservations(BSPointerHandle<Actor> ahActor, unsigned int auiCount, BSScrapArray<CombatTargetLocationAngle>& arAngleArray) const;
 
 	unsigned int uiTargetID;
-	BSTArray<unsigned int> ReservationArray;
+	BSTArray<unsigned int> ArcArray;
 };
 
 template <class Key, class Value, template <class, class> class Storage>
@@ -267,7 +267,7 @@ public:
 	CombatTargetLocation* ReserveTarget(BSPointerHandle<Actor> ahActor, const CombatTargetLocationAngle& arAngle, const NiPoint3& arLocationOffset);
 
 	unsigned int uiTargetID;
-	BSTArray<unsigned int> ReservationArray;
+	BSTArray<unsigned int> ArcArray;
 };
 
 template <class Key, class Value, template <class, class> class Storage>
@@ -511,7 +511,7 @@ public:
 	bool UnreserveTarget(CombatTargetLocation* apTargetLocation);
 
 	unsigned int uiTargetID;
-	BSTArray<unsigned int> ReservationArray;
+	BSTArray<unsigned int> ArcArray;
 };
 
 template <class Key, class Value, template <class, class> class Storage>
@@ -787,7 +787,7 @@ public:
 	bool ReserveTarget(CombatTargetLocation* apTargetLocation);
 
 	unsigned int uiTargetID;
-	BSTArray<unsigned int> ReservationArray;
+	BSTArray<unsigned int> ArcArray;
 };
 
 template <class Key, class Value, template <class, class> class Storage>

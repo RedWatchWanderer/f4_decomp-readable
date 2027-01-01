@@ -43,8 +43,8 @@ struct hkOArchive
     void* m0; // +0x0
     unsigned int m8; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    unsigned char m18; // +0x18
+    void* m_writer; // +0x10
+    unsigned char m_byteSwap; // +0x18
 };
 
 struct Object2
@@ -87,8 +87,8 @@ hkOArchive* hkOArchive_ctor_hkArray(hkOArchive* apArg1, void* arr, unsigned char
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hkOArchive_vftable;
-    (&apArg1->m10)[0] = 0;
-    apArg1->m18 = bs;
+    (&apArg1->m_writer)[0] = 0;
+    apArg1->m_byteSwap = bs;
     Object2* result = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter, arr, bs));
     void* result2 = result->m58->blockAlloc(0 + 0x28);
     void* value4 = 0;
@@ -97,11 +97,11 @@ hkOArchive* hkOArchive_ctor_hkArray(hkOArchive* apArg1, void* arr, unsigned char
         void* result3 = hkArrayStreamWriter_ctor(result2, arr, 0 + 1);
         value4 = result3;
     }
-    if (apArg1->m10 != 0 && apArg1->m10 != value4)
+    if (apArg1->m_writer != 0 && apArg1->m_writer != value4)
     {
-        HkRemoveReference(apArg1->m10);
+        HkRemoveReference(apArg1->m_writer);
     }
-    apArg1->m10 = value4;
+    apArg1->m_writer = value4;
     return apArg1;
 }
 }   // namespace ns_hkOArchive_ctor_hkArray
@@ -442,48 +442,48 @@ void hkOArchive::writeRaw()
 struct hkOArchive
 {
     uint8_t pad0[0x18];       // 0x00
-    uint8_t byteSwap;         // 0x18
+    uint8_t m_byteSwap;         // 0x18
     void setByteSwap(int on);
 };
 
 void hkOArchive::setByteSwap(int on)
 {
-    byteSwap = (uint8_t)on;
+    m_byteSwap = (uint8_t)on;
 }
 
 // @f4 0x1417c5ed0  Havok/common/base/system/io/oarchive/hkOArchive.cpp:272
 namespace ns_hkOArchive_getByteSwap {
-struct Object;
-struct Object2;
+struct hkOArchive;
+struct hkBool;
 
-struct Object
+struct hkOArchive
 {
     uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
+    unsigned char m_byteSwap; // +0x18
 };
 
-struct Object2
+struct hkBool
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 
-Object2* hkOArchive_getByteSwap(Object* apArg1, Object2* apArg2)
+hkBool* hkOArchive_getByteSwap(hkOArchive* apArg1, hkBool* apArg2)
 {
-    apArg2->m0 = apArg1->m18;
+    apArg2->m_bool = apArg1->m_byteSwap;
     return apArg2;
 }
 }   // namespace ns_hkOArchive_getByteSwap
 
 // @f4 0x1417c5ee0  Havok/common/base/system/io/oarchive/hkOArchive.cpp:277
 namespace ns_hkOArchive_isOk {
-struct Object;
+struct hkOArchive;
 struct hkStreamWriter;
 
-struct Object
+struct hkOArchive
 {
     uint8_t pad0[0x10];
-    hkStreamWriter* m10; // +0x10
+    hkStreamWriter* m_writer; // +0x10
 };
 
 struct hkStreamWriter
@@ -496,9 +496,9 @@ struct hkStreamWriter
 };
 
 
-void* hkOArchive_isOk(Object* apArg1, void* apArg2)
+void* hkOArchive_isOk(hkOArchive* apArg1, void* apArg2)
 {
-    apArg1->m10->isOk(apArg2);
+    apArg1->m_writer->isOk(apArg2);
     return apArg2;
 }
 }   // namespace ns_hkOArchive_isOk

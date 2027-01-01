@@ -1365,25 +1365,25 @@ public:
 };
 class Actor : public TESObjectREFR {
 public:
-    uint64_t unk110, unk118, unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178, unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8, unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238, unk240, unk248, unk250, unk258, unk260, unk268, unk270, unk278, unk280, unk288, unk290, unk298, unk2a0, unk2a8, unk2b0, unk2b8, unk2c0, unk2c8, unk2d0, unk2d8, unk2e0, unk2e8, unk2f0, unk2f8;
+    uint64_t unk110, pPostUpdateDispelList, unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178, unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8, unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238, unk240, unk248, unk250, unk258, unk260, unk268, unk270, unk278, unk280, unk288, unk290, unk298, unk2a0, unk2a8, unk2b0, unk2b8, unk2c0, unk2c8, unk2d0, unk2d8, unk2e0, unk2e8, pEditorLocForm, pEditorLocation;
     AIProcess* pCurrentProcess;
     SEX GetAnimationSex() const;
 };
 class BSFurnitureMarker {
 public:
-    NiPoint3 position;
-    BGSKeyword* actorKeyword;
-    float heading;
-    unsigned allowedAnimations;
+    NiPoint3 Position;
+    BGSKeyword* pActorMustHaveKeyword;
+    float Heading;
+    unsigned AllowedAnimations;
 };
 class TESFurniture {
 public:
     const BSFurnitureMarker* GetMarker(unsigned);
 };
-struct FurnitureHandle {
-    unsigned bits;
-    FurnitureHandle() {}
-    explicit FurnitureHandle(unsigned value) : bits(value) {}
+struct BSPointerHandle_TESObjectREFR {
+    unsigned iBits;
+    BSPointerHandle_TESObjectREFR() {}
+    explicit BSPointerHandle_TESObjectREFR(unsigned value) : iBits(value) {}
 };
 struct HandleEntry {
     unsigned int iHandleEntryBits;
@@ -1393,12 +1393,12 @@ struct HandleEntry {
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 // The object a handle refers to (GetSmartPointer of the handle manager).
 // @f4-second-body 0x14000ac90
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const FurnitureHandle& arHandle, NiPointer<TESObjectREFR>& arspSmartPointerOut)
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle_TESObjectREFR& arHandle, NiPointer<TESObjectREFR>& arspSmartPointerOut)
 {
-    if (arHandle.bits)
+    if (arHandle.iBits)
     {
-        const unsigned int uiEntryIndex = arHandle.bits & 0x1fffff;
-        const unsigned int uiEntryAge = arHandle.bits & 0x3e00000;
+        const unsigned int uiEntryIndex = arHandle.iBits & 0x1fffff;
+        const unsigned int uiEntryAge = arHandle.iBits & 0x3e00000;
         const HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
         arspSmartPointerOut = static_cast<TESObjectREFR*>(static_cast<BSHandleRefObject*>(rEntry.spPointer));
         if (!rEntry.IsValid(uiEntryAge) || (arspSmartPointerOut->m_uiRefCount >> 11) != uiEntryIndex)
@@ -1412,7 +1412,7 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
     }
     return arspSmartPointerOut != 0;
 }
-extern "C" FurnitureHandle* AIProcess_GetOccupiedFurniture(AIProcess*, FurnitureHandle*);
+extern "C" BSPointerHandle_TESObjectREFR* AIProcess_GetOccupiedFurniture(AIProcess*, BSPointerHandle_TESObjectREFR*);
 extern "C" unsigned AIProcess_GetOccupiedFurnitureMarkerID(AIProcess*);
 extern "C" const BGSKeyword* InteractionUtils_GetFurnitureAllowExitThroughGeometryKeyword();
 template <class T>
@@ -1442,8 +1442,8 @@ public:
 };
 extern const BSFixedString FixedStrings_strSyncFootLeftEvent, FixedStrings_strSyncFootRightEvent;
 struct EVENT_COLLECT_FILTER {
-    unsigned animationFilter;
-    bool defaultCheckConditions;
+    unsigned AnimationFilter;
+    bool bDefaultCheckConditions;
     explicit EVENT_COLLECT_FILTER(unsigned);
 };
 class BGSAnimationSubGraphDataSingleton {
@@ -1476,12 +1476,12 @@ namespace InteractionUtils {
 }
 class BSPathingLocation {
 public:
-    NiPoint3 position;
-    const BSNavmeshInfo* navMesh;
-    const void* navMeshes;
-    BSPathingCell* cell;
-    unsigned short triangle;
-    unsigned char flags;
+    NiPoint3 Location;
+    const BSNavmeshInfo* pNavMesh;
+    const void* pNavMeshes;
+    BSPathingCell* spCell;
+    unsigned short usTriangle;
+    unsigned char uiFlags;
     unsigned char clientData;
     ~BSPathingLocation();
     BSPathingLocation& operator=(const BSPathingLocation&);
@@ -1495,19 +1495,19 @@ class BSPathingRequest {
 public:
     uint64_t unk000, unk008;
     BSPathingLocation start;
-    float startAngle;
+    float Start_Tangent;
     uint32_t unk044;
     uint64_t unk048, unk050;
-    NiPoint3 goal;
+    NiPoint3 Goal_Location_Location;
     uint32_t unk064;
-    uint64_t unk068, unk070, unk078;
+    uint64_t Goal_Location_pNavMesh, Goal_Location_pNavMeshes, Goal_Location_spCell;
     uint16_t Goal_Location_usTriangle;
     unsigned char requestFlags;
     uint8_t Goal_Location_uiClientData;
-    uint32_t unk084, unk088;
-    float goalRadius;
-    uint64_t unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8, unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8,
-        unk100, unk108, unk110, unk118, unk120, unk128, unk130;
+    uint32_t unk084, Goal_fZDelta;
+    float Goal_fGoalRadius;
+    uint64_t unk090, Restrictions_spAvoidNodeArray, unk0a0, unk0a8, unk0b0, unk0b8, unk0c0, unk0c8, ActorAttributes_spLockData, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8,
+        spDefaultParameters, unk108, unk110, unk118, OptionalStartArray_pBuffer, unk128, unk130;
     bool useImmediateStart, useFurnitureExit;
     void AddOptionalStart(const BSPathingLocation& arLocation, bool abUseAngle, float afAngle, bool abWalk);
     void SetStart(const BSPathingLocation& location)
@@ -1518,7 +1518,7 @@ public:
     }
     void SetStartAngle(float afAngle)
     {
-        startAngle = afAngle;
+        Start_Tangent = afAngle;
         unsigned char& flags = start.clientData;
         flags &= ~2;
         flags |= 1;
@@ -1528,8 +1528,8 @@ struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class Policy>
 class BSTSmartPointer {
 public:
-    T* pointer;
-    T* operator->() const { return pointer; }
+    T* pPtr;
+    T* operator->() const { return pPtr; }
 };
 class ActorMover {
 public:
@@ -1543,9 +1543,9 @@ void ActorMover::AddFurnitureExitOptionalPathStarts(
     bool abPreferWalkingExits)
 {
     AIProcess* const pProcess = arActor.pCurrentProcess;
-    FurnitureHandle hOccupied;
-    FurnitureHandle hFurniture(pProcess ? FurnitureHandle(*AIProcess_GetOccupiedFurniture(pProcess, &hOccupied)) :
-                                          FurnitureHandle(BSUntypedPointerHandle_21_5_hNull));
+    BSPointerHandle_TESObjectREFR hOccupied;
+    BSPointerHandle_TESObjectREFR hFurniture(pProcess ? BSPointerHandle_TESObjectREFR(*AIProcess_GetOccupiedFurniture(pProcess, &hOccupied)) :
+                                          BSPointerHandle_TESObjectREFR(BSUntypedPointerHandle_21_5_hNull));
     NiPointer<TESObjectREFR> spfurniture;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(hFurniture, spfurniture);
     if (!spfurniture)
@@ -1562,7 +1562,7 @@ void ActorMover::AddFurnitureExitOptionalPathStarts(
     const BSFurnitureMarker* pMarker;
     if (spfurniture->IsFurniture() && (pFurniture = spfurniture->baseFurniture) != 0 &&
         (pMarker = pFurniture->GetMarker(AIProcess_GetOccupiedFurnitureMarkerID(pProcess))) != 0) {
-        EVENT_COLLECT_FILTER filter(pMarker->allowedAnimations);
+        EVENT_COLLECT_FILTER filter(pMarker->AllowedAnimations);
         {
         NiTransform furnXForm;
         furnXForm.m_Rotate.MakeZRotation(spfurniture->angle.z);
@@ -1587,8 +1587,8 @@ void ActorMover::AddFurnitureExitOptionalPathStarts(
             }
             for (unsigned i = 0; i < exitData.size; ++i) {
                 NiTransform markerXForm;
-                markerXForm.m_Translate = pMarker->position;
-                markerXForm.m_Rotate.MakeZRotation(pMarker->heading);
+                markerXForm.m_Translate = pMarker->Position;
+                markerXForm.m_Rotate.MakeZRotation(pMarker->Heading);
                 markerXForm.m_fScale = 1.0f;
                 float fendTime = 0.0f;
                 NiPoint3 endPoint(NiPoint3::ZERO);
@@ -1614,10 +1614,10 @@ void ActorMover::AddFurnitureExitOptionalPathStarts(
                 if (AnimationSystemUtils::GetEventTimeFromClipData(exitData[i].clips, FixedStrings_strSyncFootLeftEvent, funused, false) ||
                     AnimationSystemUtils::GetEventTimeFromClipData(exitData[i].clips, FixedStrings_strSyncFootRightEvent, funused, false)) {
                     bWalks = true;
-                    const BSPathingRequest* pRequest = aspRequest.pointer;
-                    const float fdx = pRequest->goal.x - pRequest->start.position.x;
-                    const float fdy = pRequest->goal.y - pRequest->start.position.y;
-                    const float fdist = idleXForm.m_Translate.Length() + pRequest->goalRadius;
+                    const BSPathingRequest* pRequest = aspRequest.pPtr;
+                    const float fdx = pRequest->Goal_Location_Location.x - pRequest->start.Location.x;
+                    const float fdy = pRequest->Goal_Location_Location.y - pRequest->start.Location.y;
+                    const float fdist = idleXForm.m_Translate.Length() + pRequest->Goal_fGoalRadius;
                     if (fdist * fdist >= fdy * fdy + fdx * fdx) {
                         bUseStart = false;
                         if (!bNeedStart)
@@ -1631,7 +1631,7 @@ void ActorMover::AddFurnitureExitOptionalPathStarts(
                 }
                 if (!spfurniture->keywords.HasKeyword(InteractionUtils_GetFurnitureAllowExitThroughGeometryKeyword(), 0)) {
                     // Q14: the point is converted to its unaligned type before it is assigned
-                    startPt = NiPoint3(furnXForm * pMarker->position);
+                    startPt = NiPoint3(furnXForm * pMarker->Position);
                     if (InteractionUtils::SphereCast(startPt, endPointXForm.m_Translate, false, *spfurniture,
                             arActor.GetActorWidthOrRefDiameter(), 0.0f, false, 0, false))
                         continue;

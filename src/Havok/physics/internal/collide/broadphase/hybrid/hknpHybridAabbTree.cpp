@@ -503,14 +503,14 @@ public:
     virtual void bufFree(void* p, int size);
 };
 
-class InplaceArray {
+class hkInplaceArray {
 public:
     void** m_data;
     int m_size;
     int m_capacityAndFlags;
 };
 
-void hkInplaceArray_dtor_hknpHybridAabbTree(InplaceArray* self) {
+void hkInplaceArray_dtor_hknpHybridAabbTree(hkInplaceArray* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
@@ -615,11 +615,11 @@ protected:
     void *m_cur; char pad2[8];
     void *m_firstNonLifoEnd;
 };
-struct hkLocalArrayStub {
+struct hkLocalArray_hkAabb16 {
     char *m_data; int m_size; int m_capacityAndFlags; char *m_localMemory; int m_initialCapacity;
-    ~hkLocalArrayStub();
+    ~hkLocalArray_hkAabb16();
 };
-hkLocalArrayStub::~hkLocalArrayStub()
+hkLocalArray_hkAabb16::~hkLocalArray_hkAabb16()
 {
     if (m_localMemory == m_data) m_size = 0;
     int numBytes = (m_initialCapacity * (1 << 4) + 127) & ~127;
@@ -940,44 +940,44 @@ struct Entry
     __m128 unk10;
 };
 
-struct EntryArray
+struct hkArrayBase_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16
 {
-    Entry* data;
-    int32_t size;
-    uint32_t sizeAndFlags;
+    Entry* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayBase_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16_pushBack(EntryArray* array, hkMemoryAllocator& alloc, const Entry* t)
+void hkArrayBase_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16_pushBack(hkArrayBase_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16* array, hkMemoryAllocator& alloc, const Entry* t)
 {
-    if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil::_reserveMore(alloc, array, 0x20);
 
-    Entry* slot = array->data + array->size;
+    Entry* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
         slot->unk00 = t->unk00;
         slot->unk10 = t->unk10;
     }
 
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArrayBase_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16_pushBack
 
 // @f4 0x141917320  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_LeafData {
-struct HashTable
+struct hkArrayBase
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
+void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArrayBase* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_reserve_LeafData(HashTable* table, HashSlot* slot, void* alloc, int n)
+HashSlot* hkArrayBase_reserve_LeafData(hkArrayBase* table, HashSlot* slot, void* alloc, int n)
 {
-    const int capacity = table->count & 0x3FFFFFFF;
+    const int capacity = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (capacity < n)
     {
         const int cap2 = capacity * 2;
@@ -998,23 +998,23 @@ namespace ns_hkArrayBase_reserve_hknpHybridAabbTree {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_reserve_hknpHybridAabbTree(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_reserve_hknpHybridAabbTree(hkArrayBase* table, hkResult* slot, void* alloc, int n)
 {
-    const int capacity = table->count & 0x3FFFFFFF;
+    const int capacity = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (capacity < n)
     {
         const int cap2 = capacity * 2;
@@ -1024,7 +1024,7 @@ LocalHashSlot* hkArrayBase_reserve_hknpHybridAabbTree(LocalHashTable* table, Loc
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -1247,21 +1247,21 @@ template<> void hknpHybridAabbTree<hkUint32, hkUint32, hkAabb16>::clear() {
 
 // @f4 0x141918600  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridAabbTree.cpp:1135
 namespace ns_hknpHybridAabbTree_NodeManager_clear {
-struct Object;
+struct hknpHybridAabbTree_NodeManager;
 
-struct Object
+struct hknpHybridAabbTree_NodeManager
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_nodes_m_size; // +0x8
     uint8_t padc[0xc];
-    int m18; // +0x18
+    int m_freeList_m_size; // +0x18
 };
 
 
-int hknpHybridAabbTree_NodeManager_clear(Object* apArg1)
+int hknpHybridAabbTree_NodeManager_clear(hknpHybridAabbTree_NodeManager* apArg1)
 {
-    apArg1->m8 = 0;
-    apArg1->m18 = 0;
+    apArg1->m_nodes_m_size = 0;
+    apArg1->m_freeList_m_size = 0;
     return 0;
 }
 }   // namespace ns_hknpHybridAabbTree_NodeManager_clear
@@ -1512,7 +1512,7 @@ struct hkArray {
     int m_capacityAndFlags;
 };
 
-struct StackArray {
+struct hkInplaceArray {
     const void** m_data;
     int m_size;
     int m_capacityAndFlags;
@@ -1538,7 +1538,7 @@ struct __declspec(align(8)) hknpHybridAabbTree {
         if (root == nullptr)
             return;
 
-        StackArray stack;
+        hkInplaceArray stack;
         stack.m_storage[0] = root;
         stack.m_data = stack.m_storage;
         stack.m_capacityAndFlags = 0x80000080;
@@ -1987,29 +1987,29 @@ struct Entry
     __m128 unk10;
 };
 
-struct EntryArray
+struct hkArray_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16
 {
-    Entry* data;
-    int32_t size;
-    uint32_t capacity;
+    Entry* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, void*, int);
 
-void hkArray_pushBack_OptimizeStruct(EntryArray* array, const Entry* e)
+void hkArray_pushBack_OptimizeStruct(hkArray_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16* array, const Entry* e)
 {
-    if (array->size == (int32_t)(array->capacity & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
 
-    Entry* slot = array->data + array->size;
+    Entry* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
         slot->unk00 = e->unk00;
         slot->unk10 = e->unk10;
     }
 
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArray_pushBack_OptimizeStruct
 
@@ -2027,7 +2027,7 @@ class hknpHybridAabbTree
 public:
     struct Node
     {
-        TAabb m_aabb;
+        TAabb m_volume;
         TValue m_data[4];
     };
 
@@ -2150,7 +2150,7 @@ public:
         void reserve(unsigned int numNodes);
 
         hkArray<Node> m_nodes;     // src: reasoned name
-        hkArray<int> m_freeNodes;  // src: reasoned name
+        hkArray<int> m_freeList;  // src: reasoned name
     };
 };
 
@@ -2161,9 +2161,9 @@ void hknpHybridAabbTree<KeyType, IndexType, AabbType>::NodeManager::reserve(unsi
     const int currentSize = m_nodes.getSize();
     if (currentSize < int(size)) {
         m_nodes.setSize(size);
-        m_freeNodes.reserve(size);
+        m_freeList.reserve(size);
         for (int i = int(size) - 1; i >= currentSize; i--) {
-            m_freeNodes.pushBackUnchecked(i);
+            m_freeList.pushBackUnchecked(i);
         }
     }
 }
@@ -2178,10 +2178,10 @@ struct hkAabb16;
 template <class T0, class T1, class T2>
 struct hknpHybridAabbTree {
     struct NodeManager {
-        char m_space[8];
-        unsigned int m_base;
+        char m_nodes_m_data[8];
+        unsigned int m_nodes_m_size;
         char m_space2[0xc];
-        unsigned int m_field18;
+        unsigned int m_freeList_m_size;
         void reserve(unsigned int);
         void reserveFreeListBy(unsigned int count);
     };
@@ -2190,10 +2190,10 @@ struct hknpHybridAabbTree {
 typedef hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::NodeManager Manager;
 
 void Manager::reserveFreeListBy(unsigned int incSize) {
-    unsigned int current = m_field18;
+    unsigned int current = m_freeList_m_size;
     if (current >= incSize)
         return;
-    unsigned int delta = m_base - current + incSize;
+    unsigned int delta = m_nodes_m_size - current + incSize;
     reserve(delta);
 }
 }   // namespace ns_hknpHybridAabbTree_NodeManager_reserveFreeListBy

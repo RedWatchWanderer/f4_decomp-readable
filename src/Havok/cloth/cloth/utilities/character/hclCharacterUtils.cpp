@@ -92,7 +92,7 @@ template <typename T, typename A>
 struct hkArray {
     T* m_data;
     int m_size;
-    int m_capacity;
+    int m_capacityAndFlags;
 };
 
 class hclSimClothData;
@@ -229,9 +229,9 @@ struct hclClothInstance {
 };
 
 struct LocalObject {
-    __m128 unk00;
-    __m128 unk10;
-    __m128 unk20;
+    __m128 m_translation;
+    __m128 m_rotation;
+    __m128 m_scale;
 };
 
 void hclCharacterUtils_calculateWorldDelta(void* first, void* second, float value, float factor, LocalObject* out);
@@ -263,7 +263,7 @@ void hclCharacterUtils_transferMotion_hclSimClothInstance_float(void* simClothIn
 namespace ns_hclCharacterUtils_transferMotionPrevBufferOnly {
 // 16-byte vector transformed by the element pass.
 struct hkVector4f {
-    float v[4];
+    float m_quad[4];
 };
 
 // 48-byte affine transform produced by the setup pass.
@@ -279,9 +279,9 @@ struct hclSimClothData {
 
 struct hclSimClothInstance {
     char pad0[0x10];
-    hclSimClothData* counts;
+    hclSimClothData* m_simClothData;
     char pad18[0x10];
-    hkVector4f* elements;
+    hkVector4f* m_particlePositionsPrevious_m_data;
 };
 
 // Computes a transform from the inputs and writes it to the out parameter.
@@ -295,9 +295,9 @@ void hclCharacterUtils_transferMotionPrevBufferOnly(hclSimClothInstance* simClot
     __declspec(align(16)) Transform worldDelta;
     hclCharacterUtils_calculateWorldDelta(previousLocation, newLocation, blendAmountTranslation, blendAmountRotation, &worldDelta);
 
-    uint32_t count = simClothInstance->counts->m_particleDatas_m_size;
+    uint32_t count = simClothInstance->m_simClothData->m_particleDatas_m_size;
     for (int i = 0; (uint32_t)i < count; ++i) {
-        hkVector4f* element = &simClothInstance->elements[i];
+        hkVector4f* element = &simClothInstance->m_particlePositionsPrevious_m_data[i];
         hkVector4f_setTransformedPos_hkQsTransformf(element, &worldDelta, element);
     }
 }
@@ -306,32 +306,32 @@ void hclCharacterUtils_transferMotionPrevBufferOnly(hclSimClothInstance* simClot
 // @f4 0x141dde3d0  Havok/cloth/cloth/utilities/character/hclCharacterUtils.cpp:283
 namespace ns_hclCharacterUtils_resetPreviousTransferMotionTransform_hkTransformf {
 struct hkTransformf {
-    __m128 unk00;
-    __m128 unk10;
-    __m128 unk20;
-    __m128 unk30;
+    __m128 m_rotation_m_col0;
+    __m128 m_rotation_m_col1;
+    __m128 m_rotation_m_col2;
+    __m128 m_translation;
 };
 
 struct hclSimClothInstance {
     uint8_t unk00[0x120];
-    hkTransformf data;
+    hkTransformf m_previousTransferWorldFromModel;
 };
 
-struct FlagResult {
+struct hclSimClothData_OverridableSimulationInfo {
     uint8_t unk00[0x1e];
-    uint8_t allowed;
+    uint8_t m_transferMotionEnabled;
 };
 
 struct ErrorContext {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_writer;
     uint64_t unk18;
     char message[0x200];
 };
 
 
-FlagResult* hclSimClothInstance_getSimulationInfo(hclSimClothInstance* target);
+hclSimClothData_OverridableSimulationInfo* hclSimClothInstance_getSimulationInfo(hclSimClothInstance* target);
 void hkErrStream_ctor(ErrorContext* context, char* message, uint32_t capacity);
 void hkOstream_operator_shl_char_2(ErrorContext* context, const char* text);
 void hkError_messageWarning(uint32_t id, char* message, const char* file, uint32_t line);
@@ -339,8 +339,8 @@ void hkErrStream_dtor(ErrorContext* context);
 
 void hclCharacterUtils_resetPreviousTransferMotionTransform_hkTransformf(hclSimClothInstance* simClothInstance, const hkTransformf* previousTransform)
 {
-    if (hclSimClothInstance_getSimulationInfo(simClothInstance)->allowed) {
-        simClothInstance->data = *previousTransform;
+    if (hclSimClothInstance_getSimulationInfo(simClothInstance)->m_transferMotionEnabled) {
+        simClothInstance->m_previousTransferWorldFromModel = *previousTransform;
         return;
     }
 
@@ -368,26 +368,26 @@ void hkErrStream_dtor(hkOstream* stream) throw();
 struct Info
 {
     char pad00[0x1e];
-    char flag;                      // 0x1e
+    char m_transferMotionEnabled;                      // 0x1e
 };
 
 struct hclSimClothData
 {
     char pad00[0x150];
-    int32_t index;                  // 0x150
-    int32_t subIndex;               // 0x154
+    int32_t m_transferMotionData_m_transformSetIndex;                  // 0x150
+    int32_t m_transferMotionData_m_transformIndex;               // 0x154
 };
 
 struct hclTransformSet
 {
     char pad00[0x10];
-    char* items;                    // 0x10
+    char* m_transforms_m_data;                    // 0x10
 };
 
 struct hclSimClothInstance
 {
     char pad00[0x10];
-    hclSimClothData* node;           // 0x10
+    hclSimClothData* m_simClothData;           // 0x10
     char pad18[0x120 - 0x18];
     char target[1];                 // 0x120
 };
@@ -405,10 +405,10 @@ struct hclClothInstance
 
 void hclClothInstance::hclCharacterUtils_resetPreviousTransferMotionTransform_hclClothInstance(hclSimClothInstance* simClothInstance)
 {
-    if (hclSimClothInstance_getSimulationInfo(simClothInstance)->flag)
+    if (hclSimClothInstance_getSimulationInfo(simClothInstance)->m_transferMotionEnabled)
     {
-        hclSimClothData* node = simClothInstance->node;
-        hkTransformf_set4x4ColumnMajor(simClothInstance->target, m_transformSets_m_data[node->index]->items + (int64_t)node->subIndex * 64);
+        hclSimClothData* node = simClothInstance->m_simClothData;
+        hkTransformf_set4x4ColumnMajor(simClothInstance->target, m_transformSets_m_data[node->m_transferMotionData_m_transformSetIndex]->m_transforms_m_data + (int64_t)node->m_transferMotionData_m_transformIndex * 64);
     }
     else
     {
@@ -434,7 +434,7 @@ template <class T>
 struct hkArrayT {
     T* m_data;      // +0
     int m_size;     // +8
-    int m_capacity; // +12
+    int m_capacityAndFlags; // +12
 };
 
 class hclClothData;
@@ -508,31 +508,31 @@ struct ElementTable
 {
 	void* unk00;
 	void* unk08;
-	void* unk10;
-	void* unk18;
+	void* m_name;
+	void* m_simClothDatas_m_data;
 	void* unk20;
-	void* unk28;
+	void* m_bufferDefinitions_m_data;
 	void* unk30;
-	void* unk38;
+	void* m_transformSetDefinitions_m_data;
 	void* unk40;
-	void* unk48;
+	void* m_operators_m_data;
 	void* unk50;
-	Element** elements;
+	Element** m_clothStateDatas_m_data;
 };
 
 struct Cursor
 {
 	void* unk00;
 	void* unk08;
-	ElementTable* table;
-	int32_t index;
+	ElementTable* m_clothData;
+	int32_t m_currentState;
 };
 
 hkBool hclCharacterUtils_getTransformSetTransformUsage_hclClothState(Element* a_element, void* a_first, void* a_second, void* a_third, void* a_fourth);
 
 hkBool hclCharacterUtils_getTransformSetTransformUsage_hclClothInstance(Cursor* a_cursor, void* a_first, void* a_second, void* a_third, void* a_fourth)
 {
-	bool result = hclCharacterUtils_getTransformSetTransformUsage_hclClothState(a_cursor->table->elements[a_cursor->index], a_first, a_second, a_third, a_fourth);
+	bool result = hclCharacterUtils_getTransformSetTransformUsage_hclClothState(a_cursor->m_clothData->m_clothStateDatas_m_data[a_cursor->m_currentState], a_first, a_second, a_third, a_fourth);
 	return result;
 }
 
@@ -656,9 +656,9 @@ struct ConstraintEntry {
 
 struct hclSimClothData {
     char pad0[0x40];
-    hkUint32 m_numParticles; // +0x40
+    hkUint32 m_particleDatas_m_size; // +0x40
     char pad44[0x74];
-    hkArray<ConstraintSet*> m_constraintSets; // +0xb8, size +0xc0
+    hkArray<ConstraintSet*> m_staticConstraintSets; // +0xb8, size +0xc0
 };
 
 class hclSimClothInstance {
@@ -687,15 +687,15 @@ public:
 };
 
 void hclSimClothInstance::hclCharacterUtils_teleport_hclSimClothInstance(const hkQsTransformf& worldDelta, hkBool repositionCollidables) {
-    hkUint32 numParticles = m_data->m_numParticles;
+    hkUint32 numParticles = m_data->m_particleDatas_m_size;
     for (hkUint32 i = 0; i < numParticles; ++i) {
         m_positions[i].setTransformedPos(worldDelta, m_positions[i]);
         m_prevPositions[i].setTransformedPos(worldDelta, m_prevPositions[i]);
     }
     m_worldFromSimCloth.setMul(worldDelta, m_worldFromSimCloth);
 
-    for (int i = 0; i < m_data->m_constraintSets.getSize(); ++i) {
-        const ConstraintSet* cs = m_data->m_constraintSets[i];
+    for (int i = 0; i < m_data->m_staticConstraintSets.getSize(); ++i) {
+        const ConstraintSet* cs = m_data->m_staticConstraintSets[i];
         if (cs->m_type == 6) {
             ConstraintEntry::State* st = findState(i);
             st->m_transform.setMul(worldDelta, st->m_transform);
@@ -730,7 +730,7 @@ namespace ns_hkBitFieldImpl_inplaceBitwiseOp_hclCharacterUtils {
 // src: reasoned name. Combines two int arrays element by element through a binary function, in place, last
 // element first: a[i] = op(a[i], b[i]) for every index of b (Havok-style array: data pointer, then int size).
 
-struct IntArray
+struct hkBitFieldBase
 {
     int* m_data;
     int m_size;
@@ -739,7 +739,7 @@ struct IntArray
 
 typedef int (*IntBinaryOp)(int lhs, int rhs);
 
-void CombineIntArrays(IntArray& ret, const IntArray& a, IntBinaryOp op)
+void CombineIntArrays(hkBitFieldBase& ret, const hkBitFieldBase& a, IntBinaryOp op)
 {
     int* dst = ret.m_data;
     const int* src = a.m_data;

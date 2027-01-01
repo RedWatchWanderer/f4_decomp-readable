@@ -169,14 +169,14 @@ struct LocalMapCamera {
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t spCameraRoot;  // 20
-    TESCameraState* inner;  // 28
+    TESCameraState* spCurrentState;  // 28
 
     void LocalMapCamera_Reset();
 };
 
 void LocalMapCamera::LocalMapCamera_Reset()
 {
-    inner->Begin();
+    spCurrentState->Begin();
 }
 }   // namespace ns_LocalMapCamera_Reset
 
@@ -218,8 +218,8 @@ namespace ns_LocalMapCamera_FocusOnPosition {
 struct DefaultState
 {
     uint8_t unknown000[0x28];
-    Vector3 position;
-    Vector3 delta;
+    Vector3 InitialPosition;
+    Vector3 Translation;
 };
 
 struct LocalMapCamera
@@ -232,12 +232,12 @@ struct LocalMapCamera
 void LocalMapCamera::FocusOnPosition(const Vector3* arFocusPos)
 {
     DefaultState* offset010 = spDefaultState;
-    float dz = arFocusPos->z - offset010->position.z;
-    float dx = arFocusPos->x - offset010->position.x;
-    float dy = arFocusPos->y - offset010->position.y;
-    offset010->delta.z = dz;
-    offset010->delta.x = dx;
-    offset010->delta.y = dy;
+    float dz = arFocusPos->z - offset010->InitialPosition.z;
+    float dx = arFocusPos->x - offset010->InitialPosition.x;
+    float dy = arFocusPos->y - offset010->InitialPosition.y;
+    offset010->Translation.z = dz;
+    offset010->Translation.x = dx;
+    offset010->Translation.y = dy;
 }
 }   // namespace ns_LocalMapCamera_FocusOnPosition
 
@@ -457,7 +457,7 @@ struct DefaultState {
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
-    float    value;  // 40
+    float    fZoom;  // 40
 };
 
 struct LocalMapCamera {
@@ -478,7 +478,7 @@ struct LocalMapCamera {
 
 void LocalMapCamera::LocalMapCamera_SetZoom(float afZoom)
 {
-    spDefaultState->value = afZoom;
+    spDefaultState->fZoom = afZoom;
 }
 }   // namespace ns_LocalMapCamera_SetZoom
 
@@ -495,33 +495,33 @@ struct GridCellArray;
 struct NiNode
 {
     void** vtbl;             // +0x0
-    long refCount;           // +0x8
+    long m_uiRefCount;           // +0x8
     uint8_t pad0c[0x24];
     NiTransform m_kLocal;    // +0x30
     uint8_t pad70[0x4c];
     float m_fBoundRadius;    // +0xbc
     uint8_t padc0[0x48];
-    uint64_t m_uiFlags;      // +0x108
+    uint64_t m_uFlags;      // +0x108
 };
 
 struct TESObjectCELL
 {
     uint8_t pad0[0x44];
-    uint8_t flags;           // +0x44
+    uint8_t cCellState;           // +0x44
 };
 
 struct GridCellArray
 {
     uint8_t pad0[0x10];
-    uint32_t count;          // +0x10
+    uint32_t iDimension;          // +0x10
 };
 
 struct TES
 {
     uint8_t pad0[0x18];
-    GridCellArray* grid;     // +0x18
+    GridCellArray* pGridCellA;     // +0x18
     uint8_t pad20[0x38];
-    TESObjectCELL* currentCell; // +0x58
+    TESObjectCELL* pInteriorCell; // +0x58
 };
 
 struct BuildOverlayFunctor
@@ -536,8 +536,8 @@ struct BuildOverlayFunctor
 struct LocalMapRenderer
 {
     uint8_t pad0[0x1d8];
-    NiPoint3 CameraMaxExtent;    // +0x1d8
-    NiPoint3 CameraMinExtent;    // +0x1e4
+    NiPoint3 Camera_MaxExtent;    // +0x1d8
+    NiPoint3 Camera_MinExtent;    // +0x1e4
     uint8_t pad1f0[0xb8];
     NiNode* spFogOfWarOverlay;   // +0x2a8
     void SetupFogOfWar();
@@ -561,30 +561,30 @@ void LocalMapRenderer::SetupFogOfWar()
     if (old != node)
     {
         if (node != 0)
-            _InterlockedIncrement(&node->refCount);
+            _InterlockedIncrement(&node->m_uiRefCount);
         spFogOfWarOverlay = node;
         if (old != 0)
         {
-            unsigned int count = (unsigned int)_InterlockedDecrement(&old->refCount);
+            unsigned int count = (unsigned int)_InterlockedDecrement(&old->m_uiRefCount);
             if (count == 0)
                 ((void (*)(NiNode*))old->vtbl[1])(old);
         }
     }
 
     NiNode* overlay = spFogOfWarOverlay;
-    overlay->m_uiFlags |= 0x800;
+    overlay->m_uFlags |= 0x800;
     overlay->m_fBoundRadius = 1.0f;
 
     TES* tes = (TES*)tes_2;
-    TESObjectCELL* cell = tes->currentCell;
+    TESObjectCELL* cell = tes->pInteriorCell;
     bool hasCell = cell != 0;
     BuildOverlayFunctor builder;
     builder.pparent = spFogOfWarOverlay;
     builder.ussampleDensity = hasCell ? 0x20 : 0x10;
     if (hasCell)
     {
-        builder.minExtent = CameraMinExtent;
-        builder.maxExtent = CameraMaxExtent;
+        builder.minExtent = Camera_MinExtent;
+        builder.maxExtent = Camera_MaxExtent;
     }
     if (cell != 0)
     {
@@ -592,31 +592,31 @@ void LocalMapRenderer::SetupFogOfWar()
     }
     else
     {
-        GridCellArray* grid = tes->grid;
+        GridCellArray* grid = tes->pGridCellA;
         int keep = 1;
-        for (uint32_t y = 0; y < grid->count; ++y)
+        for (uint32_t y = 0; y < grid->iDimension; ++y)
         {
             if (keep != 1)
                 break;
-            for (uint32_t x = 0; x < grid->count; ++x)
+            for (uint32_t x = 0; x < grid->iDimension; ++x)
             {
                 if (keep != 1)
                     break;
                 TESObjectCELL* gridCell = *(TESObjectCELL**)GridCellArray_Get(grid, y, x);
-                if (gridCell != 0 && gridCell->flags == 8)
+                if (gridCell != 0 && gridCell->cCellState == 8)
                     keep = BuildOverlayFunctor_operator_call(&builder, gridCell);
             }
         }
         if (keep == 1)
         {
             TESObjectCELL* sky = (TESObjectCELL*)TES_GetSkyCell(tes);
-            if (sky != 0 && sky->flags == 8)
+            if (sky != 0 && sky->cCellState == 8)
                 BuildOverlayFunctor_operator_call(&builder, sky);
         }
     }
 
     NiPoint3 translate = spFogOfWarOverlay->m_kLocal.m_Translate;
-    translate.z = (CameraMinExtent.z + CameraMaxExtent.z) * 0.5f;
+    translate.z = (Camera_MinExtent.z + Camera_MaxExtent.z) * 0.5f;
     spFogOfWarOverlay->m_kLocal.m_Translate = translate;
 
     NiUpdateData upd = { 0.0f, 0, 0, 0, 0 };
@@ -655,7 +655,7 @@ extern float NiPoint3_ZERO_z;
 }
 
 // LocalMapCamera's default local-map view state.  src: RTTI (virtual function slot 9)
-class LocalMapCamera {
+class LocalMapCamera_DefaultState {
 public:
     void DefaultState();
 
@@ -663,21 +663,21 @@ private:
     uint64_t unk00; // 0x00
     uint64_t unk08; // 0x08
     uint64_t unk10; // 0x10
-    uint64_t unk18; // 0x18
+    uint64_t rCamera; // 0x18
     uint64_t spCameraRoot_m_pObject; // 0x20
     uint64_t spCurrentState_pPtr; // 0x28
-    uint32_t unk30; // 0x30
-    float zoom;     // 0x34
-    float yaw;      // 0x38
-    float pitch;    // 0x3c
-    float blend;    // 0x40
+    uint32_t InitialPosition_z; // 0x30
+    float Translation_x;     // 0x34
+    float Translation_y;      // 0x38
+    float Translation_z;    // 0x3c
+    float fZoom;    // 0x40
 };
 
-void LocalMapCamera::DefaultState() {
-    zoom = NiPoint3_ZERO;
-    yaw = NiPoint3_ZERO_y;
-    pitch = NiPoint3_ZERO_z;
-    float& blendRef = blend;
+void LocalMapCamera_DefaultState::DefaultState() {
+    Translation_x = NiPoint3_ZERO;
+    Translation_y = NiPoint3_ZERO_y;
+    Translation_z = NiPoint3_ZERO_z;
+    float& blendRef = fZoom;
     blendRef = 0.5f;
 }
 }   // namespace ns_LocalMapCamera_DefaultState_Begin
@@ -1037,20 +1037,20 @@ namespace ns_BSTObjectArena_ForEach_lambda_596895a1 {
 
 struct TESObjectCELL;
 
-struct SceneBlock {
-    TESObjectCELL* cells[32];
-    SceneBlock* next;
+struct BSTObjectArena_Page {
+    TESObjectCELL* cBuffer[32];
+    BSTObjectArena_Page* pNext;
 };
 
-struct SceneArena {
-    void* owner;
-    SceneBlock* currentBlock;
-    void* heap;
-    void* scrap;
-    void* ring;
-    void* freeList;
-    TESObjectCELL** cursor;
-    unsigned int remaining;
+struct BSTObjectArena_TESObjectCELL_ptr_BSTObjectArenaScrapAlloc_32 {
+    void* pScrapHeap;
+    BSTObjectArena_Page* pHead;
+    void* ppTail;
+    void* pCurr;
+    void* pAvail;
+    void* pCurrAddPos;
+    TESObjectCELL** pCurrHeadPos;
+    unsigned int Size;
 };
 
 struct AccumulateSceneFunctor {
@@ -1064,12 +1064,12 @@ inline int AccumulateSceneFunctor::operator()(TESObjectCELL* cell)
     return AccumulateSceneFunctor_operator_call(this, cell);
 }
 
-int BSTObjectArena_ForEach_lambda_596895a1(SceneArena* arena, AccumulateSceneFunctor* aFunctor)
+int BSTObjectArena_ForEach_lambda_596895a1(BSTObjectArena_TESObjectCELL_ptr_BSTObjectArenaScrapAlloc_32* arena, AccumulateSceneFunctor* aFunctor)
 {
-    SceneBlock* pcurr = arena->currentBlock;
-    unsigned int uinumObj = arena->remaining;
-    TESObjectCELL** pobj = arena->cursor;
-    TESObjectCELL** pend = pcurr->cells + 32;
+    BSTObjectArena_Page* pcurr = arena->pHead;
+    unsigned int uinumObj = arena->Size;
+    TESObjectCELL** pobj = arena->pCurrHeadPos;
+    TESObjectCELL** pend = pcurr->cBuffer + 32;
     int keepGoing = 1;
 
     while (uinumObj != 0) {
@@ -1079,10 +1079,10 @@ int BSTObjectArena_ForEach_lambda_596895a1(SceneArena* arena, AccumulateSceneFun
         keepGoing = aFunctor->operator()(*pobj);
         ++pobj;
         if (pobj >= pend) {
-            pcurr = pcurr->next;
+            pcurr = pcurr->pNext;
             if (pcurr) {
-                pobj = pcurr->cells;
-                pend = pcurr->cells + 32;
+                pobj = pcurr->cBuffer;
+                pend = pcurr->cBuffer + 32;
             }
         }
     }
@@ -1142,7 +1142,7 @@ struct Unknown_Lambda {
 
 // BSTObjectArena<TESObjectCELL*, BSTObjectArenaScrapAlloc, 32>: objects kept in pages of 32.
 // src: PC_PDB_2019 0x1401def90
-class Unknown_Arena : public BSTObjectArenaScrapAlloc {
+class BSTObjectArena_TESObjectCELL_ptr_BSTObjectArenaScrapAlloc_32 : public BSTObjectArenaScrapAlloc {
 public:
     // src: PC_PDB_2019 (BSTObjectArena<...>::Page)
     struct Page {
@@ -1183,7 +1183,7 @@ public:
     uint32_t Size;
 };
 
-BSContainer::ForEachResult Unknown_Arena::BSTObjectArena_ForEach_lambda_74ce9d00(const Unknown_Lambda& aFunctor) const
+BSContainer::ForEachResult BSTObjectArena_TESObjectCELL_ptr_BSTObjectArenaScrapAlloc_32::BSTObjectArena_ForEach_lambda_74ce9d00(const Unknown_Lambda& aFunctor) const
 {
     Iterator iter(pHead, pCurrHeadPos);
     uint32_t count = Size;
@@ -1303,7 +1303,7 @@ enum ForEachResult { kStop = 0, kContinue = 1 };
 
 struct AccumulateSceneFunctor
 {
-    char data[8];
+    char Renderer[8];
 };
 
 class TESObjectCELL
@@ -1364,7 +1364,7 @@ enum ForEachResult { kStop = 0, kContinue = 1 };
 
 struct BuildOverlayFunctor
 {
-    char data[8];
+    char pparent[8];
 };
 
 class TESObjectCELL
@@ -1521,7 +1521,7 @@ uint64_t * AccumulateSceneFunctor_ctor(AccumulateSceneFunctor* self,uint64_t arR
 // @f4 0x1401df570  shared/misc/LocalMap.cpp:60
 struct SourceObject
 {
-    long refCount;
+    long m_uiRefCount;
     uint8_t unknown00C[0xFC];
     uint8_t flagState;
 
@@ -1575,17 +1575,17 @@ struct SourceObject
 
 struct TargetObject
 {
-    uint8_t unknown000;
+    uint8_t bOriginalState;
     uint8_t unknown001[7];
-    SourceObject* unknown008;
+    SourceObject* spObject;
 };
 
 TargetObject* ScopedCull_ctor(TargetObject* object, SourceObject* source, uint8_t flag)
 {
-    object->unknown008 = source;
+    object->spObject = source;
     if (source != NULL)
-        _InterlockedIncrement(&source->refCount);
-    object->unknown000 = source->flagState & 1;
+        _InterlockedIncrement(&source->m_uiRefCount);
+    object->bOriginalState = source->flagState & 1;
     source->SetAppCulled(flag);
     return object;
 }
@@ -1693,19 +1693,19 @@ struct DefaultState
     long uiRefCount;
 };
 
-struct RefPointerSlot
+struct BSTSmartPointer_LocalMapCamera_DefaultState
 {
-    DefaultState* pointer;
+    DefaultState* pPtr;
 };
 
-RefPointerSlot* BSTSmartPointer_operator_assign_LocalMapCamera(RefPointerSlot* self, DefaultState* apRhs)
+BSTSmartPointer_LocalMapCamera_DefaultState* BSTSmartPointer_operator_assign_LocalMapCamera(BSTSmartPointer_LocalMapCamera_DefaultState* self, DefaultState* apRhs)
 {
-    DefaultState* previous = self->pointer;
+    DefaultState* previous = self->pPtr;
     if (apRhs != previous)
     {
         if (apRhs != NULL)
             _InterlockedIncrement(&apRhs->uiRefCount);
-        self->pointer = apRhs;
+        self->pPtr = apRhs;
         if (previous != NULL)
         {
             if (_InterlockedDecrement(&previous->uiRefCount) == 0)
@@ -1725,19 +1725,19 @@ struct TESCameraState
     long uiRefCount;
 };
 
-struct RefPointerSlot
+struct BSTSmartPointer_TESCameraState
 {
-    TESCameraState* pointer;
+    TESCameraState* pPtr;
 };
 
-RefPointerSlot* BSTSmartPointer_operator_assign_LocalMap(RefPointerSlot* self, TESCameraState* apRhs)
+BSTSmartPointer_TESCameraState* BSTSmartPointer_operator_assign_LocalMap(BSTSmartPointer_TESCameraState* self, TESCameraState* apRhs)
 {
-    TESCameraState* previous = self->pointer;
+    TESCameraState* previous = self->pPtr;
     if (apRhs != previous)
     {
         if (apRhs != NULL)
             _InterlockedIncrement(&apRhs->uiRefCount);
-        self->pointer = apRhs;
+        self->pPtr = apRhs;
         if (previous != NULL)
         {
             if (_InterlockedDecrement(&previous->uiRefCount) == 0)
@@ -1759,21 +1759,21 @@ struct NiRefObject {
     long m_uiRefCount;                       // 0x08
 };
 
-struct RefCell42a {
-    NiRefObject* held;              // 0x00
+struct NiPointer_BSShaderAccumulator {
+    NiRefObject* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSShaderAccumulator_operator_assign(RefCell42a* self, NiRefObject* apObject)
+NiPointer_BSShaderAccumulator* NiPointer_BSShaderAccumulator_operator_assign(NiPointer_BSShaderAccumulator* self, NiRefObject* apObject)
 {
-    NiRefObject* ptmp = self->held;
+    NiRefObject* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
@@ -1796,21 +1796,21 @@ struct NiRefObject {
     long m_uiRefCount;                       // 0x08
 };
 
-struct RefCell42a {
-    NiRefObject* held;              // 0x00
+struct NiPointer_NiCamera {
+    NiRefObject* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiCamera_operator_assign(RefCell42a* self, NiRefObject* apObject)
+NiPointer_NiCamera* NiPointer_NiCamera_operator_assign(NiPointer_NiCamera* self, NiRefObject* apObject)
 {
-    NiRefObject* ptmp = self->held;
+    NiRefObject* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
@@ -1834,33 +1834,33 @@ void *NiPointer_BSShaderAccumulator_operator_cast_BSShaderAccumulator(void **sel
 namespace ns_BSTSmartPointer_operator_arrow_LocalMapCamera {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
-    uint64_t value;
+    uint64_t pPtr;
 };
 
 // Reads the value through argument 1.
-uint64_t BSTSmartPointer_operator_arrow_LocalMapCamera(Owner* p) { return p->value; }
+uint64_t BSTSmartPointer_operator_arrow_LocalMapCamera(Owner* p) { return p->pPtr; }
 }   // namespace ns_BSTSmartPointer_operator_arrow_LocalMapCamera
 
 // @f4 0x1401df920  bssystem/BSTSmartPointer.h:255
 namespace ns_BSTSmartPointer_operator_arrow_TESCameraState {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
-    uint64_t value;
+    uint64_t pPtr;
 };
 
 // Reads the value through argument 1.
-uint64_t BSTSmartPointer_operator_arrow_TESCameraState(Owner* p) { return p->value; }
+uint64_t BSTSmartPointer_operator_arrow_TESCameraState(Owner* p) { return p->pPtr; }
 }   // namespace ns_BSTSmartPointer_operator_arrow_TESCameraState
 
 // @f4 0x1401df930  gamebryo/corelibs/nimain/nismartpointer.h:137
 namespace ns_NiPointer_BSShaderAccumulator_operator_arrow {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
-    uint64_t value;
+    uint64_t m_pObject;
 };
 
 // Reads the value through argument 1.
-uint64_t NiPointer_BSShaderAccumulator_operator_arrow(Owner* p) { return p->value; }
+uint64_t NiPointer_BSShaderAccumulator_operator_arrow(Owner* p) { return p->m_pObject; }
 }   // namespace ns_NiPointer_BSShaderAccumulator_operator_arrow
 
 // @f4 0x1401df940  shared/misc/LocalMap.cpp:337
@@ -1882,7 +1882,7 @@ class NiAVObject
 public:
     virtual ~NiAVObject();
 
-    bool GetAppCulled() const { return (uiFlags & 1) != 0; }
+    bool GetAppCulled() const { return (m_uFlags & 1) != 0; }
 
     // vtable slots 1..44 are not used here
     virtual void DeleteThis(); virtual void GetRTTI(); virtual void Slot03(); virtual void Slot04(); virtual void IsSwitchNode();
@@ -1897,7 +1897,7 @@ public:
     virtual void SetAppCulled(bool abAppCulled);   // 45
 
     char unk08[0x108 - 0x08];
-    unsigned long long uiFlags;   // 108
+    unsigned long long m_uFlags;   // 108
 };
 
 // src: PC_PDB_2019 (NiNode, reduced: its child array)
@@ -1906,15 +1906,15 @@ class NiNode : public NiAVObject
 public:
     NiAVObject* GetAt(unsigned int uiIndex) const
     {
-        if (uiIndex < usSize)
-            return ppChildren[uiIndex];
+        if (uiIndex < m_kChildren_m_usSize)
+            return m_kChildren_m_pBase[uiIndex];
         return 0;
     }
 
     char unk110[0x128 - 0x110];
-    NiAVObject** ppChildren;   // 128
-    unsigned short usMaxSize;  // 130
-    unsigned short usSize;     // 132
+    NiAVObject** m_kChildren_m_pBase;   // 128
+    unsigned short m_kChildren_m_usMaxSize;  // 130
+    unsigned short m_kChildren_m_usSize;     // 132
 };
 
 // src: PC_PDB_2019 (BSCullingProcess, reduced)
@@ -2178,31 +2178,31 @@ extern "C" __declspec(thread) void* BSGraphics_pCurContext;
 extern "C" void* BSGraphics_pDefaultContext;
 
 // The settings sub-object.  src: reasoned name
-struct Obj
+struct BSGraphics_RendererShadowState
 {
-    unsigned int m_uFlags;   // 0x00
+    unsigned int uiDirty;   // 0x00
     char pad004[0xcc];
-    int m_iMode;             // 0xd0
+    int eAlphaBlendWriteMode;             // 0xd0
 };
 
 // The settings of the current object.  src: reasoned name
-__forceinline Obj* GetSettings()
+__forceinline BSGraphics_RendererShadowState* GetSettings()
 {
     char* base = (char*)BSGraphics_pCurContext;
     if (base)
-        return (Obj*)(base + 0x1b70);
-    return (Obj*)((char*)BSGraphics_pDefaultContext + 0x1b70);
+        return (BSGraphics_RendererShadowState*)(base + 0x1b70);
+    return (BSGraphics_RendererShadowState*)((char*)BSGraphics_pDefaultContext + 0x1b70);
 }
 
 // Sets the mode on the current object, marking it dirty.
 // src: reasoned name
 void BSGraphics_Renderer_AlphaBlendStateSetWriteMode(void* self, int aeMode)
 {
-    Obj* rshadowState = GetSettings();
-    if (rshadowState->m_iMode != aeMode)
+    BSGraphics_RendererShadowState* rshadowState = GetSettings();
+    if (rshadowState->eAlphaBlendWriteMode != aeMode)
     {
-        rshadowState->m_uFlags |= 0x10;
-        rshadowState->m_iMode = aeMode;
+        rshadowState->uiDirty |= 0x10;
+        rshadowState->eAlphaBlendWriteMode = aeMode;
     }
 }
 }   // namespace ns_BSGraphics_Renderer_AlphaBlendStateSetWriteMode
@@ -2215,69 +2215,69 @@ void TESCameraState_Begin()
 
 // @f4 0x1401e0380  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Clear {
-struct Block {
-    void* items[32];
-    Block* next;
+struct BSTObjectArena_Page {
+    void* cBuffer[32];
+    BSTObjectArena_Page* pNext;
 };
 
-struct BlockList {
-    uint64_t field_00;
-    Block* head;
-    Block** headSlot;
-    Block* current;
-    Block* freeList;
-    void** field_28;
-    void** cursor;
-    uint32_t count;
+struct BSTObjectArena_TESObjectCELL_ptr_BSTObjectArenaScrapAlloc_32 {
+    uint64_t pScrapHeap;
+    BSTObjectArena_Page* pHead;
+    BSTObjectArena_Page** ppTail;
+    BSTObjectArena_Page* pCurr;
+    BSTObjectArena_Page* pAvail;
+    void** pCurrAddPos;
+    void** pCurrHeadPos;
+    uint32_t Size;
 };
 
-void BSTObjectArenaScrapAlloc_Deallocate(BlockList* list, Block* block);
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena_TESObjectCELL_ptr_BSTObjectArenaScrapAlloc_32* list, BSTObjectArena_Page* block);
 
-inline void DiscardBlock(BlockList* list, Block* block, Block* next, bool release)
+inline void DiscardBlock(BSTObjectArena_TESObjectCELL_ptr_BSTObjectArenaScrapAlloc_32* list, BSTObjectArena_Page* block, BSTObjectArena_Page* next, bool release)
 {
-    if (block == list->current) {
-        list->field_28 = 0;
-        list->cursor = 0;
-        list->headSlot = &list->head;
-        list->current = 0;
+    if (block == list->pCurr) {
+        list->pCurrAddPos = 0;
+        list->pCurrHeadPos = 0;
+        list->ppTail = &list->pHead;
+        list->pCurr = 0;
     } else {
-        list->cursor = reinterpret_cast<void**>(next);
+        list->pCurrHeadPos = reinterpret_cast<void**>(next);
     }
     if (release) {
         BSTObjectArenaScrapAlloc_Deallocate(list, block);
     } else {
-        block->next = list->freeList;
-        list->freeList = list->head;
+        block->pNext = list->pAvail;
+        list->pAvail = list->pHead;
     }
-    list->head = next;
+    list->pHead = next;
 }
 
 // Releases the chained blocks of a list, optionally freeing them.
-void BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Clear(BlockList* list, bool abFreeMemory)
+void BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Clear(BSTObjectArena_TESObjectCELL_ptr_BSTObjectArenaScrapAlloc_32* list, bool abFreeMemory)
 {
-    if (list->count != 0) {
+    if (list->Size != 0) {
         do {
-            Block* block = list->head;
-            list->cursor += 1;
-            if (list->cursor >= block->items + 32)
-                DiscardBlock(list, block, block->next, abFreeMemory);
-            --list->count;
-        } while (list->count != 0);
+            BSTObjectArena_Page* block = list->pHead;
+            list->pCurrHeadPos += 1;
+            if (list->pCurrHeadPos >= block->cBuffer + 32)
+                DiscardBlock(list, block, block->pNext, abFreeMemory);
+            --list->Size;
+        } while (list->Size != 0);
     }
-    if (list->head != 0) {
+    if (list->pHead != 0) {
         do {
-            DiscardBlock(list, list->head, list->head->next, abFreeMemory);
-        } while (list->head != 0);
+            DiscardBlock(list, list->pHead, list->pHead->pNext, abFreeMemory);
+        } while (list->pHead != 0);
     }
-    list->current = 0;
-    list->field_28 = 0;
-    list->cursor = 0;
-    list->headSlot = &list->head;
+    list->pCurr = 0;
+    list->pCurrAddPos = 0;
+    list->pCurrHeadPos = 0;
+    list->ppTail = &list->pHead;
     if (abFreeMemory) {
-        while (list->freeList != 0) {
-            Block* next = list->freeList->next;
-            BSTObjectArenaScrapAlloc_Deallocate(list, list->freeList);
-            list->freeList = next;
+        while (list->pAvail != 0) {
+            BSTObjectArena_Page* next = list->pAvail->pNext;
+            BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
+            list->pAvail = next;
         }
     }
 }
@@ -2289,57 +2289,57 @@ namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_ClearFront
 // used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
 // when that block was also the last. The pool is a private stand-in.
 
-struct SlotBlock
+struct BSTObjectArena_Page
 {
-    void* slots[32];
-    SlotBlock* next;
+    void* cBuffer[32];
+    BSTObjectArena_Page* pNext;
 };
 
-struct SlotPool
+struct BSTObjectArena_TESObjectCELL_ptr_BSTObjectArenaScrapAlloc_32
 {
     void BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_ClearFront(bool releaseBlock);
 
     uint8_t unknown000[8];
-    SlotBlock* head;
-    SlotBlock** tail;
-    SlotBlock* current;
-    SlotBlock* freeBlocks;
-    void** writeCursor;
-    void** readCursor;
-    uint32_t count;
+    BSTObjectArena_Page* pHead;
+    BSTObjectArena_Page** ppTail;
+    BSTObjectArena_Page* pCurr;
+    BSTObjectArena_Page* pAvail;
+    void** pCurrAddPos;
+    void** pCurrHeadPos;
+    uint32_t Size;
 };
 
-void BSTObjectArenaScrapAlloc_Deallocate(SlotPool* pool, SlotBlock* block);
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena_TESObjectCELL_ptr_BSTObjectArenaScrapAlloc_32* pool, BSTObjectArena_Page* block);
 
-void SlotPool::BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_ClearFront(bool abFreeMemory)
+void BSTObjectArena_TESObjectCELL_ptr_BSTObjectArenaScrapAlloc_32::BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_ClearFront(bool abFreeMemory)
 {
-    ++readCursor;
-    if (readCursor >= head->slots + 32)
+    ++pCurrHeadPos;
+    if (pCurrHeadPos >= pHead->cBuffer + 32)
     {
-        SlotBlock* next = head->next;
-        if (head == current)
+        BSTObjectArena_Page* next = pHead->pNext;
+        if (pHead == pCurr)
         {
-            tail = &head;
-            writeCursor = 0;
-            readCursor = 0;
-            current = 0;
+            ppTail = &pHead;
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            pCurr = 0;
         }
         else
         {
-            readCursor = next->slots;
+            pCurrHeadPos = next->cBuffer;
         }
         if (abFreeMemory)
         {
-            BSTObjectArenaScrapAlloc_Deallocate(this, head);
+            BSTObjectArenaScrapAlloc_Deallocate(this, pHead);
         }
         else
         {
-            head->next = freeBlocks;
-            freeBlocks = head;
+            pHead->pNext = pAvail;
+            pAvail = pHead;
         }
-        head = next;
+        pHead = next;
     }
-    --count;
+    --Size;
 }
 }   // namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_ClearFront
 
@@ -2347,9 +2347,9 @@ void SlotPool::BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_ClearFro
 namespace ns_BSGraphics_Renderer_DepthStencilStateSetDepthMode {
 struct Renderer;
 
-struct RenderState
+struct BSGraphics_RendererShadowState
 {
-    uint32_t dirtyFlags;
+    uint32_t uiDirty;
 
     uint32_t& CachedMode()
     {
@@ -2360,10 +2360,10 @@ struct RenderState
 
 struct RenderContext
 {
-    RenderState& State()
+    BSGraphics_RendererShadowState& State()
     {
         const size_t stateOffset = 0x1b70;
-        return *reinterpret_cast<RenderState*>(reinterpret_cast<char*>(this) + stateOffset);
+        return *reinterpret_cast<BSGraphics_RendererShadowState*>(reinterpret_cast<char*>(this) + stateOffset);
     }
 };
 
@@ -2373,11 +2373,11 @@ extern RenderContext* BSGraphics_pDefaultContext;
 void BSGraphics_Renderer_DepthStencilStateSetDepthMode(Renderer*, uint32_t aeMode)
 {
     RenderContext* context = BSGraphics_pCurContext;
-    RenderState& rshadowState = context ? context->State() : BSGraphics_pDefaultContext->State();
+    BSGraphics_RendererShadowState& rshadowState = context ? context->State() : BSGraphics_pDefaultContext->State();
     if (rshadowState.CachedMode() != aeMode)
     {
         const uint32_t modeChanged = 4;
-        rshadowState.dirtyFlags |= modeChanged;
+        rshadowState.uiDirty |= modeChanged;
         rshadowState.CachedMode() = aeMode;
     }
 }
@@ -2434,10 +2434,10 @@ namespace ns_ShadowSceneNode_GetDisableLightUpdate {
 struct ShadowSceneNode {
     uintptr_t unk000;
     uintptr_t unk008;
-    uintptr_t unk010;
-    uintptr_t unk018;
-    uintptr_t unk020;
-    uintptr_t unk028;
+    uintptr_t m_kName;
+    uintptr_t m_spControllers;
+    uintptr_t pExtra;
+    uintptr_t m_pkParent;
     uintptr_t unk030;
     uintptr_t unk038;
     uintptr_t unk040;
@@ -2464,41 +2464,41 @@ struct ShadowSceneNode {
     uintptr_t unk0e8;
     uintptr_t unk0f0;
     uintptr_t unk0f8;
-    uintptr_t unk100;
-    uintptr_t unk108;
-    uintptr_t unk110;
+    uintptr_t m_spCollisionObject;
+    uintptr_t m_uFlags;
+    uintptr_t uiUserData;
     uintptr_t unk118;
     uintptr_t unk120;
-    uintptr_t unk128;
+    uintptr_t m_kChildren_m_pBase;
     uintptr_t unk130;
     uintptr_t unk138;
     uintptr_t unk140;
     uintptr_t unk148;
     uintptr_t unk150;
-    uintptr_t unk158;
+    uintptr_t lLightList_pBuffer;
     uintptr_t unk160;
     uintptr_t unk168;
-    uintptr_t unk170;
+    uintptr_t lShadowLightList_pBuffer;
     uintptr_t unk178;
     uintptr_t unk180;
-    uintptr_t unk188;
+    uintptr_t lAmbientLightList_pBuffer;
     uintptr_t unk190;
     uintptr_t unk198;
-    uintptr_t unk1a0;
+    uintptr_t lLightQueueAdd_pBuffer;
     uintptr_t unk1a8;
     uintptr_t unk1b0;
-    uintptr_t unk1b8;
+    uintptr_t lLightQueueRemove_pBuffer;
     uintptr_t unk1c0;
     uintptr_t unk1c8;
-    uintptr_t unk1d0;
-    uintptr_t unk1d8;
+    uintptr_t SSNLightQueueCrit;
+    uintptr_t DecalList_pBuffer;
     uintptr_t unk1e0;
     uintptr_t unk1e8;
     uintptr_t unk1f0;
-    uintptr_t unk1f8;
-    uintptr_t unk200;
-    uintptr_t unk208;
-    uintptr_t unk210;
+    uintptr_t pSunLight;
+    uintptr_t pCloudSunLight;
+    uintptr_t pSunShadowLight;
+    uintptr_t pLocalSunLight;
     uintptr_t unk218;
     uint32_t AverageLightPos_z;
     uint8_t cSceneGraphIndex;
@@ -2549,11 +2549,11 @@ uint32_t BSFadeNode_GetFadeEnabled()
 namespace ns_BSTSmartPointer_GetPtr_LocalMapCamera {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
-    uint64_t value;
+    uint64_t pPtr;
 };
 
 // Reads the value through argument 1.
-uint64_t BSTSmartPointer_GetPtr_LocalMapCamera(Owner* p) { return p->value; }
+uint64_t BSTSmartPointer_GetPtr_LocalMapCamera(Owner* p) { return p->pPtr; }
 }   // namespace ns_BSTSmartPointer_GetPtr_LocalMapCamera
 
 // @f4 0x1401e0690  bsgraphics/win32/BSGraphicsRenderer.inl:61
@@ -2575,9 +2575,9 @@ uint64_t BSGraphics_GetRendererShadowState()
 
 // @f4 0x1401e06c0  shared/camera/TESCameraState.h:40
 struct CameraRotation {
-    uint32_t x;
-    uint32_t y;
-    uint32_t z;
+    uint32_t m_fW;
+    uint32_t m_fX;
+    uint32_t m_fY;
     uint32_t w;
 };
 
@@ -2588,9 +2588,9 @@ extern uint32_t NiQuaternion_ZERO_m_fZ;
 
 void TESCameraState_GetRotation(const void*, CameraRotation* arRotation)
 {
-    arRotation->x = NiQuaternion_ZERO;
-    arRotation->y = NiQuaternion_ZERO_m_fX;
-    arRotation->z = NiQuaternion_ZERO_m_fY;
+    arRotation->m_fW = NiQuaternion_ZERO;
+    arRotation->m_fX = NiQuaternion_ZERO_m_fX;
+    arRotation->m_fY = NiQuaternion_ZERO_m_fY;
     arRotation->w = NiQuaternion_ZERO_m_fZ;
 }
 
@@ -3169,9 +3169,9 @@ struct BuildOverlayFunctor
 
 struct Arg2
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
+	unsigned int x;
+	unsigned int y;
+	unsigned int z;
 };
 
 void BuildOverlayFunctor::SetExtents(const NiPoint3& aMin, Arg2* aMax)
@@ -3179,9 +3179,9 @@ void BuildOverlayFunctor::SetExtents(const NiPoint3& aMin, Arg2* aMax)
 	minExtent_x = aMin.x;
 	minExtent_y = aMin.y;
 	minExtent_z = aMin.z;
-	maxExtent_x = aMax->u0;
-	maxExtent_y = aMax->u4;
-	unsigned int v0 = aMax->u8;
+	maxExtent_x = aMax->x;
+	maxExtent_y = aMax->y;
+	unsigned int v0 = aMax->z;
 	maxExtent_z = v0;
 }
 }   // namespace ns_BuildOverlayFunctor_SetExtents
@@ -3397,14 +3397,14 @@ struct DefaultState {
     uint64_t unk10;  // 10
     uint64_t rCamera;  // 18
     uint64_t unk20;  // 20
-    Point3 point;  // 28
+    Point3 InitialPosition;  // 28
 
     void LocalMapCamera_DefaultState_SetInitialPosition(const Point3& a_point);
 };
 
 void DefaultState::LocalMapCamera_DefaultState_SetInitialPosition(const Point3& arInitialPos)
 {
-    point = arInitialPos;
+    InitialPosition = arInitialPos;
 }
 }   // namespace ns_LocalMapCamera_DefaultState_SetInitialPosition
 
@@ -3533,14 +3533,14 @@ struct DefaultState {
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
     uint32_t InitialPosition_z;  // 30
-    Point3 point;  // 34
+    Point3 Translation;  // 34
 
     void LocalMapCamera_DefaultState_SetTranslation(const Point3& a_point);
 };
 
 void DefaultState::LocalMapCamera_DefaultState_SetTranslation(const Point3& arTranslation)
 {
-    point = arTranslation;
+    Translation = arTranslation;
 }
 }   // namespace ns_LocalMapCamera_DefaultState_SetTranslation
 

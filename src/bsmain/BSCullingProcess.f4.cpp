@@ -36,10 +36,10 @@ class NiNode;
 class NiFrustumPlanes
 {
 public:
-    float m_aafPlanes[6][4];           // 0x00
+    float m_akCullingPlanes[6][4];           // 0x00
     unsigned int m_uiActivePlanes;     // 0x60
     unsigned int m_uiBasePlaneStates;  // 0x64
-    unsigned char m_ucPad[8];          // 0x68
+    unsigned char m_Pad[8];          // 0x68
 
     NiFrustumPlanes& operator=(const NiFrustumPlanes& akOther);
 };
@@ -107,7 +107,7 @@ class BSCullingProcess : public NiCullingProcess
 public:
     virtual void Process(const NiCamera* apCamera, NiAVObject* apScene, NiVisibleArray* apVisibleSet);
 
-    BSTHashMapStorage roomSharedMap;        // 0x120
+    BSTHashMapStorage kRoomSharedMap;        // 0x120
     BSPortalGraphEntry* pPortalGraphEntry;  // 0x150
     int kCullMode;                          // 0x158
     int eTypeStackA[10];                    // 0x15C
@@ -467,7 +467,7 @@ extern "C" __declspec(dllimport) int __stdcall ResetEvent(void *hEvent);
 
 
 struct BSEventFlag {
-  void *handle;
+  void *hEvent;
 };
 
 
@@ -533,9 +533,9 @@ private:
 namespace CullingJob {
 struct SubGroupAlloc {};
 struct SubGroup {
-  SubGroup() : pCurrent(0) {}
-  BSTObjectArena<BSCuller, SubGroupAlloc, 1> kCullers;
-  BSCuller *pCurrent;
+  SubGroup() : pCurP1(0) {}
+  BSTObjectArena<BSCuller, SubGroupAlloc, 1> kP1GeomCuller;
+  BSCuller *pCurP1;
 };
 } // namespace CullingJob
 
@@ -561,7 +561,7 @@ public:
   void AddJob(void (*aFunction)(void *), void *apData, const char *apName);
   void Submit(JobList *apWaitForJobList, bool abSingleThreaded);
 
-  void *pImpl;
+  void *pJob;
 };
 } // namespace BSJobs
 
@@ -607,8 +607,8 @@ class BatchCull : public BSTSingletonSDM<BatchCull, BSTSingletonSDMOpStaticBuffe
 public:
   struct BatchParam {
     BSCullingGroup *pGroup;
-    NiCamera *pCamera;
-    const NiPlane *pPlanes;
+    NiCamera *pCustomCamera;
+    const NiPlane *pCustomClipPlanes;
     char cullParameters[0x4c];
     bool bUseExistingVis;
     bool bFirstStageOnly;
@@ -617,8 +617,8 @@ public:
     SubGroup *pSubGroup;
     BSCuller *pCuller;
     BSCullingGroup *pGroup;
-    NiCamera *pCamera;
-    const NiPlane *pPlanes;
+    NiCamera *pCustomCamera;
+    const NiPlane *pCustomClipPlanes;
   };
 
   void EndBatch();
@@ -634,8 +634,8 @@ private:
       if (culler.uiSize) {
         CullParam &cull = CullParamA.AddUninitialized();
         cull.pCuller = &culler;
-        cull.pCamera = param.pCamera;
-        cull.pPlanes = param.pPlanes;
+        cull.pCustomCamera = param.pCustomCamera;
+        cull.pCustomClipPlanes = param.pCustomClipPlanes;
         BatchList.AddJob(BatchProcessCuller, &cull, 0);
       }
     }
@@ -669,8 +669,8 @@ void BatchCull::EndBatch() {
             CullParam &cull = CullParamA.AddUninitialized();
             cull.pCuller = &culler;
             cull.pGroup = param.pGroup;
-            cull.pCamera = param.pCamera;
-            cull.pPlanes = param.pPlanes;
+            cull.pCustomCamera = param.pCustomCamera;
+            cull.pCustomClipPlanes = param.pCustomClipPlanes;
             cull.pSubGroup = param.pGroup->kP1SubGroupA.Add();
             BatchList.AddJob(BatchProcessNodeCuller, &cull, 0);
           }
@@ -686,8 +686,8 @@ void BatchCull::EndBatch() {
             CullParam &cull = CullParamA.AddUninitialized();
             cull.pCuller = &culler;
             cull.pGroup = param.pGroup;
-            cull.pCamera = param.pCamera;
-            cull.pPlanes = param.pPlanes;
+            cull.pCustomCamera = param.pCustomCamera;
+            cull.pCustomClipPlanes = param.pCustomClipPlanes;
             cull.pSubGroup = &*subGroup;
             BatchList.AddJob(BatchProcessNodeCuller, &cull, 0);
             ++subGroup;
@@ -713,7 +713,7 @@ void BatchCull::EndBatch() {
     BatchList.InsertSyncPoint(BSJobs::kSyncEnd);
     BatchList.AddJob(BatchAccum, &param, 0);
   }
-  ResetEvent(BatchCompleteEvent.handle);
+  ResetEvent(BatchCompleteEvent.hEvent);
   BatchList.Submit(0, false);
 }
 } // namespace CullingJob

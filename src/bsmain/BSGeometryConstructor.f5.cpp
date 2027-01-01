@@ -37,12 +37,12 @@ public:
 class BSCylinderConstructor : public BSShapeConstructor {
 public:
     BSCylinderConstructor(float afRadius1, float afRadius2, float afHeight, unsigned int auiSegments = 36)
-        : fRadius1(afRadius1), fRadius2(afRadius2), fHeight(afHeight), uiSegments(auiSegments), bTube(0) {}
+        : fTopRadius(afRadius1), fBottomRadius(afRadius2), fHeight(afHeight), uiSlices(auiSegments), bTube(0) {}
 
-    float fRadius1;         // +0x08
-    float fRadius2;         // +0x0c
+    float fTopRadius;         // +0x08
+    float fBottomRadius;         // +0x0c
     float fHeight;          // +0x10
-    unsigned int uiSegments;// +0x14
+    unsigned int uiSlices;// +0x14
     uint8_t bTube;          // +0x18
 };
 
@@ -94,12 +94,12 @@ public:
 class BSCylinderConstructor : public BSShapeConstructor {
 public:
     BSCylinderConstructor(float afRadius1, float afRadius2, float afHeight, unsigned int auiSegments = 36)
-        : fRadius1(afRadius1), fRadius2(afRadius2), fHeight(afHeight), uiSegments(auiSegments), bTube(0) {}
+        : fTopRadius(afRadius1), fBottomRadius(afRadius2), fHeight(afHeight), uiSlices(auiSegments), bTube(0) {}
 
-    float fRadius1;         // +0x08
-    float fRadius2;         // +0x0c
+    float fTopRadius;         // +0x08
+    float fBottomRadius;         // +0x0c
     float fHeight;          // +0x10
-    unsigned int uiSegments;// +0x14
+    unsigned int uiSlices;// +0x14
     uint8_t bTube;          // +0x18
 };
 
@@ -151,11 +151,11 @@ public:
 class BSCapsuleConstructor : public BSShapeConstructor {
 public:
     BSCapsuleConstructor(float afRadius, float afLength, unsigned int auiSegments = 36)
-        : fRadius(afRadius), fLength(afLength), uiSegments(auiSegments) {}
+        : fRadius(afRadius), fHeight(afLength), uiSlices(auiSegments) {}
 
     float fRadius;         // +0x08
-    float fLength;         // +0x0c
-    unsigned int uiSegments; // +0x10
+    float fHeight;         // +0x0c
+    unsigned int uiSlices; // +0x10
     unsigned int unk14;      // +0x14
 
     float unk18;             // +0x18

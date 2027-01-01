@@ -312,14 +312,14 @@ namespace ns_hkThreadLocalData_hkMonitorStream_ctor {
 extern "C" __declspec(dllimport) unsigned long __stdcall TlsAlloc();
 
 // src: reasoned layout: a thread-local slot index
-struct TlsSlot {
-    unsigned long index;  // 00
+struct hkThreadLocalData_hkMonitorStream_ptr {
+    unsigned long m_slotID;  // 00
 };
 
 // src: Windows import (TlsAlloc); allocates the slot index and returns the object. Name unknown.
-TlsSlot* hkThreadLocalData_hkMonitorStream_ctor(TlsSlot* slot)
+hkThreadLocalData_hkMonitorStream_ptr* hkThreadLocalData_hkMonitorStream_ctor(hkThreadLocalData_hkMonitorStream_ptr* slot)
 {
-    slot->index = TlsAlloc();
+    slot->m_slotID = TlsAlloc();
     return slot;
 }
 }   // namespace ns_hkThreadLocalData_hkMonitorStream_ctor

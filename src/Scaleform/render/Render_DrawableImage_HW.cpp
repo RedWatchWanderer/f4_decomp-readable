@@ -4716,9 +4716,9 @@ class DrawableImage
     // Unresolved fields preceding Transparent.
     uint64_t unknown00;
     uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
+    uint64_t pTexture;
+    uint64_t pUpdateSync;
+    uint64_t pInverseMatrix;
     uint64_t unknown28;
     uint64_t unknown30;
     uint64_t unknown38;

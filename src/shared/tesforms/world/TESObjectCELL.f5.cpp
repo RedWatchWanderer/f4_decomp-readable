@@ -138,16 +138,16 @@ public:
     NiUpdateData(float afTime, uint32_t auiFlags)
         : fTime(afTime)
         , pCamera(0)
-        , uiFlags(auiFlags)
-        , uiUnk14(0)
-        , uiUnk18(0)
+        , Flags(auiFlags)
+        , RenderObjects(0)
+        , FadeNodeDepth(0)
     {}
 
     float fTime;
     NiCamera* pCamera;
-    uint32_t uiFlags;
-    uint32_t uiUnk14;
-    uint32_t uiUnk18;
+    uint32_t Flags;
+    uint32_t RenderObjects;
+    uint32_t FadeNodeDepth;
 };
 
 class NiObject : public NiRefObject {
@@ -270,11 +270,11 @@ namespace BSRandom {
 
 namespace CELLJobs {
     struct AnimatedRefJobData {
-        NiPointer<NiAVObject> spObject;
+        NiPointer<NiAVObject> sp3D;
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;
-        float fDelta;
+        float fTime;
         uint32_t uiFlags;
-        bool bUpdate;
+        bool bAllowTransformUpdates;
     };
 
     void TransUpdateWithParticlesAndMorphs(const AnimatedRefJobData& arData, NiUpdateData& arUpdateData);
@@ -300,15 +300,15 @@ extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPr
 void CELLJobs::PostRenderUpdateJob(void* apData) {
     uint32_t uiIndex = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(apData));
     AnimatedRefJobData& rJobData = CELLJobs_AnimatedRefJobDataA[uiIndex];
-    NiAVObject* p3d = rJobData.spObject;
+    NiAVObject* p3d = rJobData.sp3D;
     if (!p3d) {
         return;
     }
 
-    NiUpdateData updateData(rJobData.fDelta, rJobData.uiFlags | 0x100);
+    NiUpdateData updateData(rJobData.fTime, rJobData.uiFlags | 0x100);
     updateData.pCamera = Main_WorldRootCamera();
 
-    if (rJobData.uiFlags != 0 || rJobData.bUpdate) {
+    if (rJobData.uiFlags != 0 || rJobData.bAllowTransformUpdates) {
         BSScrapArray<BSTTuple<NiPointer<bhkNPCollisionObjectBase>, uint32_t> > deferredTransChangeCmdA;
         TESObjectREFR_BeginDeferredTransChangeCallback(deferredTransChangeCmdA);
         hknpBSWorld::DeferPhysicsCommands(true);
@@ -378,7 +378,7 @@ void CELLJobs::PostRenderUpdateJob(void* apData) {
         }
     }
 
-    rJobData.spObject = 0;
+    rJobData.sp3D = 0;
 }
 }   // namespace ns_CELLJobs_PostRenderUpdateJob
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -617,14 +617,14 @@ public:
     void *vtable;
     BaseExtraList extra;
     char pad[0x20 - 0x8 - sizeof(BaseExtraList)];
-    BSReadWriteLock lock;
+    BSReadWriteLock ExtraRWLock;
 };
 
 class TESForm {
 public:
     virtual ~TESForm();
     char pad[0x1a - 8];
-    unsigned char formType;
+    unsigned char cFormType;
     char pad2[5];
 };
 
@@ -743,9 +743,9 @@ public:
     char pad3[0xd0 - 0x30];
     NiPoint3 location;
     char pad4[0xe0 - 0xdc];
-    TESForm *baseForm;
+    TESForm *data_pObjectReference;
     char pad5[0x100 - 0xe8];
-    ExtraDataList *extraList;
+    ExtraDataList *spExtraList;
 };
 
 class EXTERIOR_DATA {
@@ -761,40 +761,40 @@ public:
     void DetermineCOCPlacement(NiPoint3 &aOutPos, NiPoint3 &aOutRot) { TESObjectCELL_DetermineCOCPlacement(this, aOutPos, aOutRot); }
 
     char pad0[0x40];
-    unsigned short cellFlags;
+    unsigned short sCellFlags;
     char pad1[0x50 - 0x42];
     EXTERIOR_DATA *data;
     char pad2[0x70 - 0x58];
-    TESObjectREFR **objectData;
-    unsigned capacity;
+    TESObjectREFR **ReferencesA_pBuffer;
+    unsigned ReferencesA_iAllocSize;
     char pad3[4];
-    unsigned objectCount;
+    unsigned ReferencesA_iSize;
 };
 
 // src: PC_PDB_2019 0x1403c8e70
 class lambda_0bbbdb01fe527af4f8a3021ca0316068 {
 public:
-    TESObjectCELL *cell;
-    unsigned &count;
-    NiPoint3 &minExtent;
-    NiPoint3 &maxExtent;
+    TESObjectCELL *__this;
+    unsigned &processedRefCount;
+    NiPoint3 &minLocation;
+    NiPoint3 &maxLocation;
     void operator()(bool aOnlyCheckStatic) const;
 };
 
 void lambda_0bbbdb01fe527af4f8a3021ca0316068::operator()(bool aOnlyCheckStatic) const {
-    for (int i = cell->objectCount - 1; i >= 0; --i) {
-        TESObjectREFR *ref = cell->objectData[i];
+    for (int i = __this->ReferencesA_iSize - 1; i >= 0; --i) {
+        TESObjectREFR *ref = __this->ReferencesA_pBuffer[i];
         if (!ref)
             continue;
         ref->IncRefCount();
-        TESForm *base = ref->baseForm;
+        TESForm *base = ref->data_pObjectReference;
         if (base) {
-        unsigned type = base->formType;
-        if (type != 0x22 && type != 0x2d && type != 0x2e && (!aOnlyCheckStatic || base->formType == 0x24)) {
+        unsigned type = base->cFormType;
+        if (type != 0x22 && type != 0x2d && type != 0x2e && (!aOnlyCheckStatic || base->cFormType == 0x24)) {
         bool outside = false;
-        if (count > 0) {
-            NiPoint3 &mn = minExtent;
-            NiPoint3 &mx = maxExtent;
+        if (processedRefCount > 0) {
+            NiPoint3 &mn = minLocation;
+            NiPoint3 &mx = maxLocation;
             NiPoint3 d = (mx + mn) * 0.5f - ref->location;
             if (fabsf(d.x) > fIntHavokWorldSizeSC || fabsf(d.y) > fIntHavokWorldSizeSC || fabsf(d.z) > fIntHavokWorldSizeSC)
                 outside = true;
@@ -804,15 +804,15 @@ void lambda_0bbbdb01fe527af4f8a3021ca0316068::operator()(bool aOnlyCheckStatic) 
             good = false;
             bool hasExtra;
             {
-                ExtraDataList *list = ref->extraList;
-                BSAutoReadLock guard(&list->lock);
+                ExtraDataList *list = ref->spExtraList;
+                BSAutoReadLock guard(&list->ExtraRWLock);
                 hasExtra = list->extra.HasExtra(0xe);
             }
             if (hasExtra) {
                 ref->SetLocationOnReference(ref->GetStartingLocation());
                 if (outside) {
-                    NiPoint3 &mn = minExtent;
-                    NiPoint3 &mx = maxExtent;
+                    NiPoint3 &mn = minLocation;
+                    NiPoint3 &mx = maxLocation;
                     NiPoint3 &p = ref->location;
                     NiPoint3 d = (mx + mn) * 0.5f - p;
                     outside = fabsf(d.x) > fIntHavokWorldSizeSC || fabsf(d.y) > fIntHavokWorldSizeSC || fabsf(d.z) > fIntHavokWorldSizeSC;
@@ -821,18 +821,18 @@ void lambda_0bbbdb01fe527af4f8a3021ca0316068::operator()(bool aOnlyCheckStatic) 
             }
         }
         if (good) {
-            minExtent.x = minExtent.x < ref->location.x ? minExtent.x : ref->location.x;
-            minExtent.y = minExtent.y < ref->location.y ? minExtent.y : ref->location.y;
-            minExtent.z = minExtent.z < ref->location.z ? minExtent.z : ref->location.z;
-            maxExtent.x = maxExtent.x > ref->location.x ? maxExtent.x : ref->location.x;
-            maxExtent.y = maxExtent.y > ref->location.y ? maxExtent.y : ref->location.y;
-            maxExtent.z = maxExtent.z > ref->location.z ? maxExtent.z : ref->location.z;
-            ++count;
+            minLocation.x = minLocation.x < ref->location.x ? minLocation.x : ref->location.x;
+            minLocation.y = minLocation.y < ref->location.y ? minLocation.y : ref->location.y;
+            minLocation.z = minLocation.z < ref->location.z ? minLocation.z : ref->location.z;
+            maxLocation.x = maxLocation.x > ref->location.x ? maxLocation.x : ref->location.x;
+            maxLocation.y = maxLocation.y > ref->location.y ? maxLocation.y : ref->location.y;
+            maxLocation.z = maxLocation.z > ref->location.z ? maxLocation.z : ref->location.z;
+            ++processedRefCount;
         } else {
-            TESObjectCELL *c = cell;
+            TESObjectCELL *c = __this;
             float cx;
             float cy;
-            if (!(c->cellFlags & 1) && c->data) {
+            if (!(c->sCellFlags & 1) && c->data) {
                 cx = c->data->x;
                 cy = c->data->y;
             } else {
@@ -844,9 +844,9 @@ void lambda_0bbbdb01fe527af4f8a3021ca0316068::operator()(bool aOnlyCheckStatic) 
             pos.y = cy + real_45000000;
             pos.z = 0.0f;
             NiPoint3 rot;
-            if (!(c->cellFlags & 1))
+            if (!(c->sCellFlags & 1))
                 TESObjectLAND_GetLandHeight_NiPoint3(c->GetLand(), pos, pos.z);
-            if (!bDefaultCOCPlacement_uValue_str || (c->cellFlags & 1))
+            if (!bDefaultCOCPlacement_uValue_str || (c->sCellFlags & 1))
                 c->DetermineCOCPlacement(pos, rot);
             ref->SetLocationOnReference(pos);
         }

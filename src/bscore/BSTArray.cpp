@@ -18,12 +18,12 @@
 
 // @f4 0x141b10d00  bscore/BSTArray.cpp:505
 struct Integer {
-    int value;
+    int iSize;
 };
 
 Integer* BSTArrayBase_ctor(Integer* integer)
 {
-    integer->value = 0;
+    integer->iSize = 0;
     return integer;
 }
 
@@ -222,9 +222,9 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct BSScrapArrayAllocator {
-    void* heap;
-    void* data;
-    uint32_t count;
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 extern "C" bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* self, uint32_t auiMinNewSize, uint32_t auiElemSize)
@@ -233,11 +233,11 @@ extern "C" bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* self, uint
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    self->heap = heap;
+    self->pScrapHeap = heap;
     void* data = ScrapHeap_Allocate(heap, auiMinNewSize * auiElemSize, 8);
-    self->data = data;
+    self->pBuffer = data;
     if (data != nullptr) {
-        self->count = auiMinNewSize;
+        self->uiAllocSize = auiMinNewSize;
         return true;
     }
     return false;
@@ -474,8 +474,8 @@ void ScrapHeap_Deallocate(void*, void*);
 }
 
 struct ScrapAlloc {
-    void* heap;
-    void* data;
+    void* pScrapHeap;
+    void* pBuffer;
     uint32_t capacity;
 };
 
@@ -484,27 +484,27 @@ extern "C" bool BSTAlignedScrapArrayAllocatorBase_Reallocate(ScrapAlloc* self, u
     uint32_t newCap = (doubled > minCap) ? doubled : minCap;
     bool bres;
 
-    if (!self->data) {
+    if (!self->pBuffer) {
         uint32_t allocCap = (newCap > 4) ? newCap : 4;
-        self->data = ScrapHeap_Allocate(self->heap, allocCap * elemSize, align);
-        if (self->data) {
+        self->pBuffer = ScrapHeap_Allocate(self->pScrapHeap, allocCap * elemSize, align);
+        if (self->pBuffer) {
             self->capacity = allocCap;
         }
-        bres = (self->data != 0);
+        bres = (self->pBuffer != 0);
     } else {
-        void* pnewBuffer = ScrapHeap_Allocate(self->heap, newCap * elemSize, align);
+        void* pnewBuffer = ScrapHeap_Allocate(self->pScrapHeap, newCap * elemSize, align);
         bres = (pnewBuffer != 0);
         if (bres) {
             if (frontCount) {
                 uint32_t bytes = frontCount * elemSize;
-                memmove_s(pnewBuffer, bytes, self->data, bytes);
+                memmove_s(pnewBuffer, bytes, self->pBuffer, bytes);
             }
             if (backCount) {
                 uint32_t bytes = backCount * elemSize;
-                memmove_s((char*)pnewBuffer + (frontCount + gapCount) * elemSize, bytes, (char*)self->data + frontCount * elemSize, bytes);
+                memmove_s((char*)pnewBuffer + (frontCount + gapCount) * elemSize, bytes, (char*)self->pBuffer + frontCount * elemSize, bytes);
             }
-            ScrapHeap_Deallocate(self->heap, self->data);
-            self->data = pnewBuffer;
+            ScrapHeap_Deallocate(self->pScrapHeap, self->pBuffer);
+            self->pBuffer = pnewBuffer;
             self->capacity = newCap;
         }
     }

@@ -83,7 +83,7 @@ public:
     // One point of a strip (184 bytes, see UpdatePoints); type and field names are guesses.
     struct StripPoint
     {
-        NiPoint3 kPosition;
+        NiPoint3 kPoint;
         NiPoint3 kUnknown0C;   // meaning unknown
         NiPoint3 kUnknown18;   // meaning unknown
         NiPoint3 kUnknown24;   // meaning unknown
@@ -92,27 +92,27 @@ public:
         NiPoint3 kUnknown48;   // meaning unknown
         NiPoint3 kUnknown54;   // meaning unknown
         NiPoint3 kUnknown60;   // meaning unknown
-        NiPoint3 kUnknown6C;   // meaning unknown
+        NiPoint3 kDir;   // meaning unknown
         NiPoint3 kUnknown78;   // meaning unknown
         NiPoint3 kUnknown84;   // meaning unknown
-        NiPoint3 kUnknown90;   // meaning unknown
+        NiPoint3 kVelocity;   // meaning unknown
         NiColorA kColor;
-        float fUnknownAC;      // meaning unknown
-        float fUnknownB0;      // meaning unknown
-        float fTime;
+        float fSize;      // meaning unknown
+        float fRadii;      // meaning unknown
+        float fBirthTime;
     };
 
     // Field names are guesses (from CreatePointData, GetPointCount and UpdatePoints).
     struct StripData
     {
-        StripPoint* pPoints;
-        int iPointCount;
-        int iUnknown0C;        // meaning unknown
-        int iMaxPointCount;
-        int iUnknown14;        // meaning unknown
-        int iUnknown18;        // meaning unknown
-        float fLastUpdateTime;
-        float fUnknown20;      // meaning unknown
+        StripPoint* pPointList;
+        int usPointCount;
+        int usHighestPointCount;        // meaning unknown
+        int usMaxPointCount;
+        int iFirstIndex;        // meaning unknown
+        int iLastIndex;        // meaning unknown
+        float fLastTime;
+        float fTimeOfLastNewSegment;      // meaning unknown
     };
 
     void CopyMembers(BSStripPSysData* pkDest, NiCloningProcess& kCloning);
@@ -140,14 +140,14 @@ void BSStripPSysData::CopyMembers(BSStripPSysData* pkDest, NiCloningProcess& kCl
     StripData* pnewStripList = (StripData*)NiMalloc(usmaxNumParticles * sizeof(StripData));
     for (unsigned int i = 0; i < usmaxNumParticles; i++)
     {
-        pnewStripList[i].fLastUpdateTime = pStripList[i].fLastUpdateTime;
-        pnewStripList[i].iPointCount = pStripList[i].iPointCount;
-        pnewStripList[i].iUnknown0C = pStripList[i].iUnknown0C;
-        pnewStripList[i].iMaxPointCount = pStripList[i].iMaxPointCount;
-        pnewStripList[i].iUnknown14 = pStripList[i].iUnknown14;
-        pnewStripList[i].iUnknown18 = pStripList[i].iUnknown18;
-        pnewStripList[i].pPoints = (StripPoint*)NiMalloc(pnewStripList[i].iMaxPointCount * sizeof(StripPoint));
-        memcpy(pnewStripList[i].pPoints, pStripList[i].pPoints, pStripList[i].iPointCount * sizeof(StripPoint));
+        pnewStripList[i].fLastTime = pStripList[i].fLastTime;
+        pnewStripList[i].usPointCount = pStripList[i].usPointCount;
+        pnewStripList[i].usHighestPointCount = pStripList[i].usHighestPointCount;
+        pnewStripList[i].usMaxPointCount = pStripList[i].usMaxPointCount;
+        pnewStripList[i].iFirstIndex = pStripList[i].iFirstIndex;
+        pnewStripList[i].iLastIndex = pStripList[i].iLastIndex;
+        pnewStripList[i].pPointList = (StripPoint*)NiMalloc(pnewStripList[i].usMaxPointCount * sizeof(StripPoint));
+        memcpy(pnewStripList[i].pPointList, pStripList[i].pPointList, pStripList[i].usPointCount * sizeof(StripPoint));
     }
     pkDest->pStripList = pnewStripList;
 }
@@ -169,7 +169,7 @@ public:
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual size_t DoRead(void* pvBuffer, size_t uiSize);
-    size_t m_uiBytesRead;
+    size_t m_uiAbsoluteCurrentPos;
 };
 
 class NiStream
@@ -177,12 +177,12 @@ class NiStream
 public:
     void Read(void* pvBuffer, size_t uiSize)
     {
-        NiBinaryStream* pkReader = m_pkReader;
-        pkReader->m_uiBytesRead += pkReader->DoRead(pvBuffer, uiSize);
+        NiBinaryStream* pkReader = m_pkIstr;
+        pkReader->m_uiAbsoluteCurrentPos += pkReader->DoRead(pvBuffer, uiSize);
     }
 private:
     uint8_t m_pad[0x398];
-    NiBinaryStream* m_pkReader;
+    NiBinaryStream* m_pkIstr;
 };
 
 class NiPSysData
@@ -207,12 +207,12 @@ public:
 protected:
     void CreatePointData(uint16_t usCount);
     uint8_t m_pad18[0xB0 - 0x18];
-    StripData* m_pkPointData;
-    uint32_t m_uiDataFlags;
-    uint32_t m_uiDataCount;
-    float m_fPointSpacing;
-    uint16_t m_usPointCount;
-    uint8_t m_ucStripFlags;
+    StripData* pStripList;
+    uint32_t fStartCapSize;
+    uint32_t fEndCapSize;
+    float fPointAge;
+    uint16_t usMaxPointCount;
+    uint8_t bDoZPrePass;
 };
 
 extern void* NiMalloc(size_t uiSize);
@@ -221,17 +221,17 @@ void BSStripPSysData::LoadBinary(NiStream& kStream)
 {
     NiPSysData::LoadBinary(kStream);
 
-    kStream.Read(&m_usPointCount, 2);
-    kStream.Read(&m_uiDataFlags, 4);
-    kStream.Read(&m_uiDataCount, 4);
-    kStream.Read(&m_ucStripFlags, 1);
+    kStream.Read(&usMaxPointCount, 2);
+    kStream.Read(&fStartCapSize, 4);
+    kStream.Read(&fEndCapSize, 4);
+    kStream.Read(&bDoZPrePass, 1);
 
     uint16_t usmaxNumParticles = m_usNumVertices;
 
-    m_fPointSpacing = (float)m_usPointCount * (1.0f / 60.0f);
-    m_usPointCount += 3;
+    fPointAge = (float)usMaxPointCount * (1.0f / 60.0f);
+    usMaxPointCount += 3;
 
-    m_pkPointData = (StripData*)NiMalloc(sizeof(StripData) * usmaxNumParticles);
+    pStripList = (StripData*)NiMalloc(sizeof(StripData) * usmaxNumParticles);
     CreatePointData(usmaxNumParticles);
 }
 }   // namespace ns_BSStripPSysData_LoadBinary
@@ -266,29 +266,29 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
 struct PairStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    PairBinaryStream* m_pkIstr;   // 398
+    PairBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    PairBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->DoWrite(&value, sizeof(T));
+    PairBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVBSStripPSysData@@); the fields this function streams
@@ -299,28 +299,28 @@ struct BSStripPSysDataStreamView {
     void* unk18;
     void* unk20;
     void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
-    void* unk70;
+    void* m_pkRotations;
+    void* pPositions;
+    void* pColors;
+    void* m_pfRadii;
+    void* m_pfSizes;
+    void* m_pfRotationAngles;
+    void* m_pkRotationAxes;
+    void* m_pkSubTextureOffsets;
+    void* m_pucTextureIndices;
     void* unk78;
     void* unk80;
     void* unk88;
-    void* unk90;
-    void* unk98;
+    void* m_pkParticleInfo;
+    void* m_pfRotationSpeeds;
     void* unkA0;
     void* unkA8;
-    void* unkB0;
-    uint32_t valueB8;  // B8
-    uint32_t valueBC;  // BC
-    uint32_t unkC0;
-    uint16_t valueC4;  // C4
-    uint8_t valueC6;  // C6
+    void* pStripList;
+    uint32_t fStartCapSize;  // B8
+    uint32_t fEndCapSize;  // BC
+    uint32_t fPointAge;
+    uint16_t usMaxPointCount;  // C4
+    uint8_t bDoZPrePass;  // C6
 };
 
 void NiPSysData_SaveBinary(BSStripPSysDataStreamView* object, PairStream& stream);  // the base class's SaveBinary
@@ -330,10 +330,10 @@ void NiPSysData_SaveBinary(BSStripPSysDataStreamView* object, PairStream& stream
 void SaveBinary(BSStripPSysDataStreamView* object, PairStream& kStream)
 {
     NiPSysData_SaveBinary(object, kStream);
-    PairSaveBinary(kStream, object->valueC4);
-    PairSaveBinary(kStream, object->valueB8);
-    PairSaveBinary(kStream, object->valueBC);
-    PairSaveBinary(kStream, object->valueC6);
+    PairSaveBinary(kStream, object->usMaxPointCount);
+    PairSaveBinary(kStream, object->fStartCapSize);
+    PairSaveBinary(kStream, object->fEndCapSize);
+    PairSaveBinary(kStream, object->bDoZPrePass);
 }
 
 // @f4 0x141c7d750  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:103
@@ -361,15 +361,15 @@ class BSStripPSysData : public NiPSysData
 public:
     virtual ~BSStripPSysData() throw();
 
-    StripData* strips;            // 0xb0
+    StripData* pStripList;            // 0xb0
 };
 
 BSStripPSysData::~BSStripPSysData() throw()
 {
     uint32_t count = activeCount;
     for (uint32_t i = 0; i < count; ++i)
-        NiFree(strips[i].pPointList);
-    NiFree(strips);
+        NiFree(pStripList[i].pPointList);
+    NiFree(pStripList);
 }
 }   // namespace ns_BSStripPSysData_dtor
 
@@ -392,7 +392,7 @@ public:
     uint64_t unk08;
     uint16_t unk10;
     uint16_t m_usVertices;
-    uint16_t particleCount;
+    uint16_t m_usActive;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -412,51 +412,51 @@ public:
     uint64_t m_pfRotationSpeeds;
     uint64_t unkA0;
     uint64_t unkA8;
-    StripData* particles;
+    StripData* pStripList;
 };
 
 void NiPSysData_RemoveParticle(BSStripPSysData* self, uint16_t index);
 
 // Removes the strip particle at index, reusing the last slot.
 void BSStripPSysData_RemoveParticle(BSStripPSysData* self, uint16_t ausParticle) {
-    if (self->particles[ausParticle].usPointCount > 1)
+    if (self->pStripList[ausParticle].usPointCount > 1)
         return;
-    uint16_t uslastParticle = self->particleCount - 1;
+    uint16_t uslastParticle = self->m_usActive - 1;
     NiPSysData_RemoveParticle(self, ausParticle);
     if (ausParticle == uslastParticle)
         return;
-    StripData koldParticle = self->particles[ausParticle];
-    self->particles[ausParticle] = self->particles[uslastParticle];
-    self->particles[uslastParticle] = koldParticle;
+    StripData koldParticle = self->pStripList[ausParticle];
+    self->pStripList[ausParticle] = self->pStripList[uslastParticle];
+    self->pStripList[uslastParticle] = koldParticle;
 }
 }   // namespace ns_BSStripPSysData_RemoveParticle
 
 // @f4 0x141c7d8b0  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:517
 struct Cls {
     uint8_t unk00[0xb0];
-    uint8_t* unk_b0;
+    uint8_t* pStripList;
     uint8_t unk_b8[0xc];
-    uint16_t unk_c4;
+    uint16_t usMaxPointCount;
 };
 
 extern "C" void BSStripPSysData_InitializePoint(Cls* self, uint16_t ausParticle)
 {
     uint32_t r9d = 0;
     uint64_t r8 = static_cast<uint64_t>(ausParticle) * 5;
-    uint8_t* rax = self->unk_b0;
+    uint8_t* rax = self->pStripList;
     *reinterpret_cast<uint32_t*>(rax + r8 * 8 + 8) = r9d;
-    rax = self->unk_b0;
+    rax = self->pStripList;
     *reinterpret_cast<uint32_t*>(rax + r8 * 8 + 0xc) = r9d;
-    rax = self->unk_b0;
-    uint16_t edx = self->unk_c4;
+    rax = self->pStripList;
+    uint16_t edx = self->usMaxPointCount;
     *reinterpret_cast<uint32_t*>(rax + r8 * 8 + 0x10) = edx;
-    rax = self->unk_b0;
+    rax = self->pStripList;
     *reinterpret_cast<uint32_t*>(rax + r8 * 8 + 0x1c) = 0xff7fffff;
-    rax = self->unk_b0;
+    rax = self->pStripList;
     *reinterpret_cast<uint32_t*>(rax + r8 * 8 + 0x14) = 0xffffffff;
-    rax = self->unk_b0;
+    rax = self->pStripList;
     *reinterpret_cast<uint32_t*>(rax + r8 * 8 + 0x18) = r9d;
-    rax = self->unk_b0;
+    rax = self->pStripList;
     *reinterpret_cast<uint32_t*>(rax + r8 * 8 + 0x20) = r9d;
 }
 
@@ -488,21 +488,21 @@ unsigned short BSStripPSysData::GetPointCount(unsigned short ausParticle) const
 // src: reasoned name
 struct SubBound {
     uint8_t pad00[0x0c];
-    int32_t value;     // +0x0c
+    int32_t usHighestPointCount;     // +0x0c
     uint8_t pad10[0x18];
 };
 
 // An owner holding the record array at +0xb0.  src: reasoned name
 struct BoundOwner {
     uint8_t pad00[0xb0];
-    SubBound* bounds;  // +0xb0
+    SubBound* pStripList;  // +0xb0
 };
 
 // Maps a record's integer value to a 0..1 ratio.  src: reasoned name
 float BSStripPSysData_GetTexCoordDelta(BoundOwner* self, uint16_t ausParticle)
 {
     float scale = 1.0f;
-    return scale / ((float)self->bounds[ausParticle].value - scale);
+    return scale / ((float)self->pStripList[ausParticle].usHighestPointCount - scale);
 }
 
 // @f4 0x141c7df30  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:553
@@ -668,12 +668,12 @@ struct Inner
 struct Outer
 {
     uint8_t unknown000[0xb0];
-    Inner** unknown0b0;
+    Inner** pStripList;
 };
 
 float BSStripPSysData_GetPointRadii(const Outer* object, uint16_t ausParticle, uint16_t ausPoint)
 {
-    return object->unknown0b0[ausParticle * 5][ausPoint].unknown0b0;
+    return object->pStripList[ausParticle * 5][ausPoint].unknown0b0;
 }
 
 // @f4 0x141c7e060  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:693
@@ -707,19 +707,19 @@ struct Element_141c7e090 {
 };
 
 struct Group_141c7e090 {
-    Element_141c7e090* elements;  // 00
+    Element_141c7e090* pPointList;  // 00
     char unk08[0x20];
 };
 
 struct Owner_141c7e090 {
     char unk00[0xb0];
-    Group_141c7e090* groups;  // b0
+    Group_141c7e090* pStripList;  // b0
 };
 
 // src: reasoned; the address of the +0x78 data of element `ausPoint` in group `ausParticle`. Name unknown.
 void* BSStripPSysData_GetPointNorms(Owner_141c7e090* owner, unsigned short ausParticle, unsigned short ausPoint)
 {
-    return owner->groups[ausParticle].elements[ausPoint].data;
+    return owner->pStripList[ausParticle].pPointList[ausPoint].data;
 }
 
 // @f4 0x141c7e0c0  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:93
@@ -729,22 +729,22 @@ extern "C" void* BSStripPSysData_vftable;
 struct BSStripPSysData_141c7e0c0 {
     void* vtable;
     uint8_t unk08[0xa8];
-    uint64_t unk0b0;
+    uint64_t pStripList;
     uint64_t unk0b8;
-    uint32_t unk0c0;
-    uint16_t unk0c4;
-    uint8_t unk0c6;
+    uint32_t fPointAge;
+    uint16_t usMaxPointCount;
+    uint8_t bDoZPrePass;
 };
 
 extern "C" BSStripPSysData_141c7e0c0* BSStripPSysData_ctor(BSStripPSysData_141c7e0c0* self)
 {
     NiPSysData_ctor(self);
     self->vtable = &BSStripPSysData_vftable;
-    self->unk0b0 = 0;
+    self->pStripList = 0;
     self->unk0b8 = 0;
-    self->unk0c0 = 0;
-    self->unk0c4 = 0;
-    self->unk0c6 = 0;
+    self->fPointAge = 0;
+    self->usMaxPointCount = 0;
+    self->bDoZPrePass = 0;
     return self;
 }
 
@@ -783,35 +783,35 @@ void* BSStripPSysData_scalar_deleting_dtor(void* apArg1, int apArg2)
 void* NiMalloc_uint64(uint64_t bytes);
 
 struct Block_141c7e940 {
-    void* data;         // 0x00
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t stride;    // 0x10
-    uint32_t unk14;
-    uint32_t unk18;
-    float unk1c;
-    uint32_t unk20;
+    void* pPointList;         // 0x00
+    uint32_t usPointCount;
+    uint32_t usHighestPointCount;
+    uint32_t usMaxPointCount;    // 0x10
+    uint32_t iFirstIndex;
+    uint32_t iLastIndex;
+    float fLastTime;
+    uint32_t fTimeOfLastNewSegment;
     uint32_t unk24;
 };
 
 struct Particles_141c7e940 {
     uint8_t unk00[0xb0];
-    Block_141c7e940* blocks;    // 0xb0
+    Block_141c7e940* pStripList;    // 0xb0
     uint8_t unkb8[0xc];
-    uint16_t stride;            // 0xc4
+    uint16_t usMaxPointCount;            // 0xc4
 };
 
 void BSStripPSysData_CreatePointData(Particles_141c7e940* self, uint16_t ausMaxNumParticles)
 {
     for (uint16_t ui = 0; ui < ausMaxNumParticles; ui++) {
-        self->blocks[ui].data = NiMalloc_uint64((uint64_t)self->stride * 0xb8);
-        self->blocks[ui].unk08 = 0;
-        self->blocks[ui].unk0c = 0;
-        self->blocks[ui].stride = self->stride;
-        self->blocks[ui].unk1c = -FLT_MAX;
-        self->blocks[ui].unk14 = 0xffffffff;
-        self->blocks[ui].unk18 = 0;
-        self->blocks[ui].unk20 = 0;
+        self->pStripList[ui].pPointList = NiMalloc_uint64((uint64_t)self->usMaxPointCount * 0xb8);
+        self->pStripList[ui].usPointCount = 0;
+        self->pStripList[ui].usHighestPointCount = 0;
+        self->pStripList[ui].usMaxPointCount = self->usMaxPointCount;
+        self->pStripList[ui].fLastTime = -FLT_MAX;
+        self->pStripList[ui].iFirstIndex = 0xffffffff;
+        self->pStripList[ui].iLastIndex = 0;
+        self->pStripList[ui].fTimeOfLastNewSegment = 0;
     }
 }
 
@@ -839,48 +839,48 @@ struct BSStripPSysData_StripData_IncFirstIndex_Ring
     void BSStripPSysData_StripData_IncFirstIndex();
 
     uint8_t unk00[0x10];
-    int32_t size;  // 0x10
-    int32_t index; // 0x14
+    int32_t usMaxPointCount;  // 0x10
+    int32_t iFirstIndex; // 0x14
 };
 
 void BSStripPSysData_StripData_IncFirstIndex_Ring::BSStripPSysData_StripData_IncFirstIndex()
 {
-    int32_t next = (index + 1) % size;
+    int32_t next = (iFirstIndex + 1) % usMaxPointCount;
     if (next < 0)
-        next += size;
-    index = next;
+        next += usMaxPointCount;
+    iFirstIndex = next;
 }
 
 // @f4 0x141c7ea70  gamebryo/corelibs/niparticle/BSStripPSysData.h:155
 struct Ring_141c7ea70 {
     char unk00[0x10];
-    int count;    // 10
-    int unk14;    // 14
-    int current;  // 18
+    int usMaxPointCount;    // 10
+    int iFirstIndex;    // 14
+    int iLastIndex;  // 18
 };
 
 // src: reasoned; advances the ring position by one, wrapping at the count. Name unknown.
 void BSStripPSysData_StripData_IncLastIndex(Ring_141c7ea70* ring)
 {
-    int next = (ring->current + 1) % ring->count;
+    int next = (ring->iLastIndex + 1) % ring->usMaxPointCount;
     if (next < 0) {
-        next += ring->count;
+        next += ring->usMaxPointCount;
     }
-    ring->current = next;
+    ring->iLastIndex = next;
 }
 
 // @f4 0x141c7ea90  gamebryo/corelibs/niparticle/BSStripPSysData.h:145
 struct Ring_141c7ea90 {
     char unk00[0x10];
-    int count;  // 10
+    int usMaxPointCount;  // 10
 };
 
 // src: reasoned; the ring position before the index, wrapping at the count. Name unknown.
 int BSStripPSysData_StripData_PrevIndex(const Ring_141c7ea90* ring, int aiIndex)
 {
-    int previous = (aiIndex - 1) % ring->count;
+    int previous = (aiIndex - 1) % ring->usMaxPointCount;
     if (previous < 0) {
-        previous += ring->count;
+        previous += ring->usMaxPointCount;
     }
     return previous;
 }

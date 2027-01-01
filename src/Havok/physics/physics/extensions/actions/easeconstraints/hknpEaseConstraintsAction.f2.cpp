@@ -6,9 +6,9 @@ class hkContext;
 
 // Havok array header: data, size, capacity and flags.
 struct hkArrayHeader {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 void hknpEaseConstraintsAction_restoreLimits(hkContext* context, hkArrayHeader* first, hkArrayHeader* second);

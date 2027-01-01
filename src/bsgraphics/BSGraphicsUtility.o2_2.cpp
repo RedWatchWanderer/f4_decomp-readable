@@ -14,7 +14,7 @@ enum BSVisitControl { Continue = 0, Stop = 1 };
 }
 
 struct Visitor {
-    int32_t* counter;
+    int32_t* apuiCombinedCount;
     BSVisit::BSVisitControl operator()(struct BSGeometry* geom);
 };
 
@@ -42,7 +42,7 @@ struct NiAVObject {
 };
 
 BSVisit::BSVisitControl Visitor::operator()(BSGeometry* geom) {
-    if (geom->GetGeometryData()) ++(*counter);
+    if (geom->GetGeometryData()) ++(*apuiCombinedCount);
     return BSVisit::Continue;
 }BSVisit::BSVisitControl BSVisit_TraverseScenegraphGeometries_lambda_4716c5ec(NiAVObject* apAVObject, Visitor& visitor) {
     BSVisit::BSVisitControl result = BSVisit::Continue;

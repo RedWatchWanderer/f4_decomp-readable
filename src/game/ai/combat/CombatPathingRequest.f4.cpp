@@ -187,13 +187,13 @@ public:
 
     void SetHeading(float heading)
     {
-        SetHeadingValue(targetHeading, headingFlags, heading);
+        SetHeadingValue(Tangent, Location_uiClientData, heading);
     }
 
     void ClearHeading()
     {
-        headingFlags &= ~(kUseHeading | kUseRelativeHeading);
-        targetHeading = FLT_MAX;
+        Location_uiClientData &= ~(kUseHeading | kUseRelativeHeading);
+        Tangent = FLT_MAX;
     }
 
 private:
@@ -206,9 +206,9 @@ private:
 
     enum { kUseHeading = 1, kUseRelativeHeading = 2 };
     uint8_t precedingHeadingFlags[0x2b];
-    uint8_t headingFlags;
+    uint8_t Location_uiClientData;
     uint8_t precedingHeading[4];
-    float targetHeading;
+    float Tangent;
     uint8_t locationData[4];
 };
 
@@ -322,7 +322,7 @@ public:
     template <class T2, class A2>
     bool AppendTo(BSTArray<T2, A2>& arDest) const;
 
-    uint32_t uiSize;
+    uint32_t iSize;
 };
 
 namespace CombatMathUtilities
@@ -342,7 +342,7 @@ namespace CombatMathUtilities
         uint32_t FindShapeIndex(unsigned short ausID) const
         {
             uint32_t uiIndex = 0xFFFFFFFF;
-            const uint32_t uiCount = kShapes.uiSize;
+            const uint32_t uiCount = kShapes.iSize;
             for (uint32_t i = 0; i < uiCount && uiIndex == 0xFFFFFFFF; ++i)
             {
                 if (kShapes.QData()[i].usID == ausID)
@@ -496,7 +496,7 @@ public:
     CombatPathingSearchArea();
     virtual void Unk00();
     virtual void DeleteThis();
-    volatile long refCount;   // +0x08
+    volatile long m_uiRefCount;   // +0x08
     CombatMathUtilities::ShapeCollection shapes; // +0x10
     unsigned char padTail[8];
 };
@@ -510,10 +510,10 @@ void CombatPathingRequest::AddPreferredSearchArea(CombatMathUtilities::GenericSh
         CombatPathingSearchArea* previous = spSearchArea;
         if (previous != created) {
             if (created)
-                _InterlockedIncrement(&created->refCount);
+                _InterlockedIncrement(&created->m_uiRefCount);
             spSearchArea = created;
             if (previous) {
-                if (_InterlockedDecrement(&previous->refCount) == 0)
+                if (_InterlockedDecrement(&previous->m_uiRefCount) == 0)
                     previous->DeleteThis();
             }
         }
@@ -582,7 +582,7 @@ private:
     uint8_t m_unknown008[0x160];
     ElementArray64 m_locations;    // 0x168
     uint8_t m_unknown178[0x20];    // 0x178
-    uint32_t m_field198;           // 0x198
+    uint32_t uiChosenGoal;           // 0x198
 };
 
 // src: PC_PDB_2019 0x1411eef20
@@ -603,7 +603,7 @@ void CombatPathingRequestMultiGoal::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer
         apLoadGameBuffer->LoadDataEndian(&location.m_field38, 4, 4);
     }
 
-    apLoadGameBuffer->LoadDataEndian(&m_field198, 4, 4);
+    apLoadGameBuffer->LoadDataEndian(&uiChosenGoal, 4, 4);
 }
 }   // namespace ns_CombatPathingRequestMultiGoal_LoadGame
 
@@ -642,17 +642,17 @@ public:
     CombatPathingDebugData(const BSFixedString& arName);
     virtual ~CombatPathingDebugData();
 
-    DebugArray kArray;
-    CombatPathingRequest* pUnk28;
+    DebugArray PathDataArray;
+    CombatPathingRequest* spRequest;
     struct Named {
-        Named(const BSFixedString& arName) : uiUnk30(0), kName(arName) {}
-        uint32_t uiUnk30;
-        BSFixedString kName;
+        Named(const BSFixedString& arName) : Flags(0), Name(arName) {}
+        uint32_t Flags;
+        BSFixedString Name;
     } kNamed;
 };
 
 // src: PC_PDB_2019 0x1411ef140
-CombatPathingDebugData::CombatPathingDebugData(const BSFixedString& arName) : pUnk28(0), kNamed(arName)
+CombatPathingDebugData::CombatPathingDebugData(const BSFixedString& arName) : spRequest(0), kNamed(arName)
 {
 }
 }   // namespace ns_CombatPathingDebugData_ctor
@@ -777,8 +777,8 @@ struct Lambda { void* pCapture; };
 
 template <class F> struct MapVisitor
 {
-    BSContainer::ForEachResult* peResult;
-    F* pFunctor;
+    BSContainer::ForEachResult* eresult;
+    F* arFunctor;
 };
 
 class AvoidNodeMap
@@ -797,7 +797,7 @@ class StaticAvoidNodeManager
 public:
     char pad00[0x20];
     AvoidNodeMap kAvoidNodes; // +0x20
-    BSSpinLock kLock;                   // +0x48
+    BSSpinLock Lock;                   // +0x48
     template <class F> BSContainer::ForEachResult ForEachAvoidNode(F& aFunctor);
 };
 
@@ -806,7 +806,7 @@ template <class F> BSContainer::ForEachResult StaticAvoidNodeManager::ForEachAvo
     BSContainer::ForEachResult eresult = BSContainer::kContinue;
     if (kAvoidNodes.size())
     {
-        BSAutoLock<BSSpinLock> kLocker(kLock);
+        BSAutoLock<BSSpinLock> kLocker(Lock);
         MapVisitor<F> kVisitor = { &eresult, &aFunctor };
         kAvoidNodes.BSTScatterTableBase_ForEachImpl_lambda_e605f7e8(kVisitor);
     }
@@ -1287,7 +1287,7 @@ class BSFixedString {
 public:
     BSFixedString(const char*);
     BSFixedString(const BSFixedString&);
-    const char* data;
+    const char* pData;
 };
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence, BSFixedString_QEmptyString_local_static_guard;

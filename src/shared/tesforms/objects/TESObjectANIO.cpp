@@ -19,7 +19,7 @@ struct TESObjectANIO
     uint8_t pad28[0x38];
     unsigned char m60; // +0x60
     uint8_t pad61[0x7];
-    unsigned char m68; // +0x68
+    void* UnloadEventName; // +0x68
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -41,7 +41,7 @@ void* TESObjectANIO_ctor(TESObjectANIO* apArg1)
     apArg1->m0 = TESObjectANIO_vftable_TESForm;
     apArg1->m20 = TESObjectANIO_vftable_BGSModelMaterialSwap;
     BSFixedString_ctor(&apArg1->m60);
-    BSFixedString_ctor(&apArg1->m68);
+    BSFixedString_ctor(&apArg1->UnloadEventName);
     apArg1->cFormType = 0x56;
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
@@ -49,7 +49,7 @@ void* TESObjectANIO_ctor(TESObjectANIO* apArg1)
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign(&apArg1->m68, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&apArg1->UnloadEventName, BSFixedString_QEmptyString_empty);
     return apArg1;
 }
 }   // namespace ns_TESObjectANIO_ctor
@@ -247,13 +247,13 @@ class TESObjectANIO;
 struct ModelComponent
 {
     const void* dispatchTable;
-    StringEntry* meshPath;
-    void* textureData;
-    void* modelData;
-    void* textureSwaps;
+    StringEntry* cModel;
+    void* pTexturesA;
+    void* pMaterialsA;
+    void* pAddonsA;
     uint32_t textureSwapCount;
     uint32_t modelFlags;
-    MaterialSwap* materialSwap;
+    MaterialSwap* pSwapForm;
     void* modelCache;
 };
 
@@ -276,19 +276,19 @@ public:
     {
         model.dispatchTable = &TESObjectANIO_vftable_BGSModelMaterialSwap;
         TESForm_ClearData(this);
-        BSFixedString_dtor(&animationName);
-        BSFixedString_dtor(&attachmentName);
+        BSFixedString_dtor(&UnloadEventName);
+        BSFixedString_dtor(&cFormEditorID);
         BGSModelMaterialSwap_dtor(&model);
         TESForm_dtor(this);
     }
 
-    TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formId;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     uint64_t formState;
     ModelComponent model;
-    StringEntry* attachmentName;
-    StringEntry* animationName;
+    StringEntry* cFormEditorID;
+    StringEntry* UnloadEventName;
 };
 
 TESObjectANIO* TESObjectANIO_scalar_deleting_dtor(TESObjectANIO* object, uint32_t flags)
@@ -375,14 +375,14 @@ struct TESObjectANIO;
 struct TESObjectANIO
 {
     uint8_t pad0[0x60];
-    unsigned char m60; // +0x60
+    void* cFormEditorID; // +0x60
 };
 
 int BSFixedString_QLength(void*);
 
 void TESObjectANIO_GetFormEditorIDLength(TESObjectANIO* apArg1)
 {
-    BSFixedString_QLength(&apArg1->m60);
+    BSFixedString_QLength(&apArg1->cFormEditorID);
 }
 }   // namespace ns_TESObjectANIO_GetFormEditorIDLength
 
@@ -398,13 +398,13 @@ ENUM_FORM_ID GetTESObjectANIOFactoryFormID(const IFormFactory*)
 
 // @f4 0x14032dcd0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESObjectANIO_86_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_TESObjectANIO_86 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_TESObjectANIO_86_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_TESObjectANIO_86_GetFormName(ConcreteFormFactory_TESObjectANIO_86* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectANIO_86_GetFormName
 
@@ -420,13 +420,13 @@ OBJECT_CATEGORY_TYPE GetTESObjectANIOFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x14032dcf0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESObjectANIO_86_28_4_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_TESObjectANIO_86_28_4 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_TESObjectANIO_86_28_4_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_TESObjectANIO_86_28_4_GetObjectName(ConcreteObjectFormFactory_TESObjectANIO_86_28_4* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectANIO_86_28_4_GetObjectName
 

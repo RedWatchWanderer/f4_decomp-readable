@@ -25,15 +25,15 @@ public:
 
 struct BSTHashMap_unsigned___int64_ID3D11InputLayout_BS_851f
 {
-    BSTHashMap_unsigned___int64_ID3D11InputLayout_BS_851f(void* aunk18) : unk0C(0), unk10(0), unk14(0), unk18(aunk18), unk28(0) {}
+    BSTHashMap_unsigned___int64_ID3D11InputLayout_BS_851f(void* aunk18) : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(aunk18), pTable(0) {}
 
     uint8_t pad00[0xc];
-    uint32_t unk0C;   // 0C
-    uint32_t unk10;   // 10
-    uint32_t unk14;   // 14
-    void* unk18;   // 18
+    uint32_t uiSize;   // 0C
+    uint32_t uiFree;   // 10
+    uint32_t uiLastFree;   // 14
+    void* pTerminator;   // 18
     uint8_t pad20[0x8];
-    uint64_t unk28;   // 28
+    uint64_t pTable;   // 28
 };
 
 namespace BSGraphics {

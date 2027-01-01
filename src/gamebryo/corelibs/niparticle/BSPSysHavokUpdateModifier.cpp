@@ -141,14 +141,14 @@ public:
 
 	void*                  unk00;     // 00
 	void*                  unk08;     // 08
-	void*                  unk10;     // 10
+	void*                  m_kName;     // 10
 	void*                  unk18;     // 18
-	void*                  unk20;     // 20
+	void*                  m_pkTarget;     // 20
 	void*                  unk28;     // 28
 	void*                  unk30;     // 30
-	void*                  unk38;     // 38
+	void*                  m_kMeshes_m_pBase;     // 38
 	void*                  unk40;     // 40
-	void*                  unk48;     // 48
+	void*                  pCollisionObjectHandler;     // 48
 	NiPointer<NiRefObject> m_object;  // 50
 };
 
@@ -202,16 +202,16 @@ struct BSPSysHavokUpdateModifier
     bool NiPSysMeshUpdateModifier_RegisterStreamables(Event* event); // the base class handler
 
     uint8_t             unk00[0x50];
-    NiPSysRotationModifier* listener; // 0x50
+    NiPSysRotationModifier* spRotationModifier; // 0x50
 };
 
 // Runs the base handler and, when it accepts, passes the event to the listener.
 bool BSPSysHavokUpdateModifier::BSPSysHavokUpdateModifier_RegisterStreamables(Event* arStream)
 {
     bool breturn = NiPSysMeshUpdateModifier_RegisterStreamables(arStream);
-    if (breturn && listener)
+    if (breturn && spRotationModifier)
     {
-        listener->RegisterStreamables(arStream);
+        spRotationModifier->RegisterStreamables(arStream);
     }
     return breturn;
 }
@@ -260,7 +260,7 @@ public:
     virtual void SaveLinkID(const NiObject* object);
 
     unsigned char unknown008[0x398];
-    NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkOstr;        // src: CommonLibF4 NiStream.h
 };
 
 // src: RTTI (NiPSysMeshUpdateModifier)
@@ -282,13 +282,13 @@ public:
     void SaveBinary(NiStream& stream);
 
     unsigned char unknown010[0x40];
-    NiPSysModifier* modifier;
+    NiPSysModifier* spRotationModifier;
 };
 
 void BSPSysHavokUpdateModifier::SaveBinary(NiStream& arStream)
 {
     NiPSysMeshUpdateModifier::SaveBinary(arStream);
-    arStream.SaveLinkID(modifier);
+    arStream.SaveLinkID(spRotationModifier);
 }
 }   // namespace ns_BSPSysHavokUpdateModifier_SaveBinary
 
@@ -433,9 +433,9 @@ void BSPSysHavokUpdateModifier_SetCollisionObjectHandler(layout::BSPSysHavokUpda
 namespace ns_BSPSysHavokUpdateModifier_Update {
 // src: modding community (Gamebryo NiUpdateData: time, culler, flags)
 struct NiUpdateData {
-    float time;        // 00
+    float fTime;        // 00
     uint32_t unk04;
-    NiCamera* culler;      // 08
+    NiCamera* pCamera;      // 08
     uint64_t flags;    // 10
     uint32_t FadeNodeDepth;    // 18
 };
@@ -588,8 +588,8 @@ bool Update(BSPSysHavokUpdateModifier* modifier, float afTime, ParticleData* apD
         ParticleRecord* particle = &apData->particles[i];
         NiAVObject* mesh = apData->meshes->children[i];
         NiUpdateData updateData;
-        updateData.time = particle->age;
-        updateData.culler = 0;
+        updateData.fTime = particle->age;
+        updateData.pCamera = 0;
         updateData.flags = 1;
         updateData.FadeNodeDepth = 0;
         mesh->Update(updateData, 0);
@@ -696,14 +696,14 @@ public:
 class NiParticleInfo
 {
 public:
-    NiPoint3 velocity;  // name is a guess: passed on as the linear velocity
-    float uiUnknown0C;  // meaning unknown
-    float uiUnknown10;  // meaning unknown
-    float uiUnknown14;  // meaning unknown
-    unsigned short uiUnknown18; // meaning unknown
-    unsigned short uiUnknown1A; // meaning unknown
-    unsigned short uiUnknown1C;   // meaning unknown
-    unsigned short uiUnknown1E;   // meaning unknown
+    NiPoint3 m_kVelocity;  // name is a guess: passed on as the linear velocity
+    float m_fAge;  // meaning unknown
+    float m_fLifeSpan;  // meaning unknown
+    float m_fLastUpdate;  // meaning unknown
+    unsigned short m_usGeneration; // meaning unknown
+    unsigned short m_usCode; // meaning unknown
+    unsigned short sSubTexFrame;   // meaning unknown
+    unsigned short sSubTexFrameCount;   // meaning unknown
 };
 
 class NiParticlesData : public NiObject
@@ -786,7 +786,7 @@ void BSPSysHavokUpdateModifier::Initialize(NiPSysData* apData, unsigned short au
 {
     NiPSysMeshUpdateModifier::Initialize(apData, ausNewParticle, apVerts);
     NiAVObject* pmesh = static_cast<NiMeshPSysData*>(apData)->m_spParticleMeshes.m_pObject->m_kChildren.m_pBase[ausNewParticle].m_pObject;
-    const NiPoint3& velocity = apData->m_pkParticleInfo[ausNewParticle].velocity;
+    const NiPoint3& velocity = apData->m_pkParticleInfo[ausNewParticle].m_kVelocity;
     pmesh->m_kLocal.m_Translate = apVerts[ausNewParticle];
     pmesh->m_kLocal.m_Rotate = NiMatrix3_IDENTITY;
     NiPoint3 linearVelocity;
@@ -1104,26 +1104,26 @@ OwnedRef** NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateMod
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateModifier_2(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -1162,7 +1162,7 @@ class BSPSysHavokUpdateModifier
 {
 public:
     const void* const* vtable;  // 0x00
-    uint64_t unk08, unk10, unk18, unk20, unk28;
+    uint64_t unk08, m_kName, unk18, m_pkTarget, unk28;
     const void* const* unk30;
     void* m_kMeshes_m_pBase;
     uint64_t unk40;
@@ -1225,18 +1225,18 @@ struct C {
     long long unk18;
     long long unk20;
     long long unk28;
-    long long unk30;
-    long long unk38;
-    long long unk40;
-    long long unk48;
-    long long unk50;
-    long long unk58;
-    void* unk60;
+    long long m_pkRotations;
+    long long pPositions;
+    long long pColors;
+    long long m_pfRadii;
+    long long m_pfSizes;
+    long long m_pfRotationAngles;
+    void* m_pkRotationAxes;
 };
 
 void* NiParticlesData_GetRotationAxes(C* self)
 {
-    return self->unk60;
+    return self->m_pkRotationAxes;
 }
 
 // @f4 0x141c610a0  gamebryo/corelibs/niparticle/NiPSysData.inl:26
@@ -1255,7 +1255,7 @@ void* NiPSysData::GetRotationSpeeds()
 
 // @f4 0x141c610b0  gamebryo/corelibs/niparticle/NiParticleInfo.h:58
 struct NiParticleInfo {
-    void* f000; int f008;
+    void* f000; int m_kVelocity_z;
     float m_fAge;
     float QAge();
 };
@@ -1282,7 +1282,7 @@ public:
     virtual void Unk00();
     virtual void DeleteThis();  // 08
 
-        volatile long refCount;  // 08
+        volatile long m_uiRefCount;  // 08
 };
 
 struct Object {
@@ -1293,7 +1293,7 @@ struct Object {
 
 void Object::NiPointer_NiPSysRotationModifier_Release(NiPSysRotationModifier* apObject)
 {
-    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+    if (apObject && _InterlockedDecrement(&apObject->m_uiRefCount) == 0) {
         apObject->DeleteThis();
     }
 }
@@ -1302,7 +1302,7 @@ void Object::NiPointer_NiPSysRotationModifier_Release(NiPSysRotationModifier* ap
 // @f4 0x141c610f0  gamebryo/corelibs/niparticle/NiParticleInfo.h:74
 namespace ns_NiParticleInfo_SetLastUpdate {
 struct NiParticleInfo {
-    void* f000; void* f008; int f010;
+    void* f000; void* f008; int m_fLifeSpan;
     float m_fLastUpdate;
     void SetLastUpdate(float value);
 };

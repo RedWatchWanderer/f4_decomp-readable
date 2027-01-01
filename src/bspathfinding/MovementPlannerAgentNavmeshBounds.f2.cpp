@@ -41,9 +41,9 @@ struct PathPoint {
   float dot(const PathPoint &v) const { return x * v.x + y * v.y + z * v.z; }
 };
 struct PathProjection {
-  float distance, lastDistance;
-  unsigned index, lastEdge;
-  bool firstFront, lastFront;
+  float fRetFirstIntersection, fRetLastIntersection;
+  unsigned uiRetFirstIntersectionEdge, uiRetLastIntersectionEdge;
+  bool bRetFirstIntersectionSign, bRetLastIntersectionSign;
 };
 struct Outline {
   PathPoint lowerBound, upperBound;
@@ -90,17 +90,17 @@ bool PathBoundary::MovementPlannerAgentNavmeshBounds_CheckVelocity(const PathPoi
       PathProjection hit;
       PathPoint end = origin + direction;
       at(i).VelocityObstacle_Polygon_CheckRay_bool(origin, end, true, hit);
-      clear = hit.distance > reach;
+      clear = hit.fRetFirstIntersection > reach;
       if (!clear) {
-        const PathPoint &a = at(i).points()[hit.index];
-        const PathPoint &b = at(i).points()[hit.index + 1];
+        const PathPoint &a = at(i).points()[hit.uiRetFirstIntersectionEdge];
+        const PathPoint &b = at(i).points()[hit.uiRetFirstIntersectionEdge + 1];
         PathPoint closest = origin;
         BSNavmeshMath_ProjectPointOntoLine(origin, a, b, closest, 0);
         closest -= origin;
         float distance = closest.normalize();
         float along = closest.dot(direction);
         if (along > 0.0f && !(distance / along > reach)) {
-          float side = hit.distance > 0.0f || hit.distance == -FLT_MAX
+          float side = hit.fRetFirstIntersection > 0.0f || hit.fRetFirstIntersection == -FLT_MAX
                            ? offset
                            : -offset;
           clear = MovementPlannerAgentNavmeshBounds_CheckPathAgainstPolygon(origin, side, at(i));
@@ -166,19 +166,19 @@ class CheckPathAgainstPolygonFunctor {
 public:
     CheckPathAgainstPolygonFunctor(const BSPathingSolution& arPath, float afStartParameter, float afMaxDist, float afIterationDistance);
 
-    Unknown_Array points;
-    const BSPathingSolution* path;
+    Unknown_Array Locations;
+    const BSPathingSolution* rPath;
     bool bResult;
 };
 
 CheckPathAgainstPolygonFunctor::CheckPathAgainstPolygonFunctor(const BSPathingSolution& arPath, float afStartParameter, float afMaxDist, float afIterationDistance)
-    : points(static_cast<uint32_t>(fabsf(afMaxDist) / afIterationDistance) + 2), path(&arPath), bResult(false)
+    : Locations(static_cast<uint32_t>(fabsf(afMaxDist) / afIterationDistance) + 2), rPath(&arPath), bResult(false)
 {
     uint32_t count = static_cast<uint32_t>(fabsf(afMaxDist) / afIterationDistance);
-    path->ComputeLocationFromParameter(afStartParameter, points.AddItem());
+    rPath->ComputeLocationFromParameter(afStartParameter, Locations.AddItem());
     float ft = afStartParameter;
     for (uint32_t i = 0; i < count + 1; ++i) {
-        arPath.FindPointOnPath(ft, afIterationDistance, afMaxDist > 0.0f, ft,points.AddItem(), 1.0f);
+        arPath.FindPointOnPath(ft, afIterationDistance, afMaxDist > 0.0f, ft,Locations.AddItem(), 1.0f);
     }
 }
 }   // namespace ns_CheckPathAgainstPolygonFunctor_ctor

@@ -41,10 +41,10 @@ struct DDSFileImageSource {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint8_t flag38;
+    uint64_t pFile;
+    uint64_t FilePos;
+    uint64_t FileLen;
+    uint8_t ImageDesc;
     uint8_t unk39;
     uint8_t unk3a;
     uint8_t unk3b;
@@ -53,15 +53,15 @@ struct DDSFileImageSource {
     DDSHeaderInfo field4c;
     DDSHeaderInfo field54;
     DDSHeaderInfo field5c;
-    uint8_t field64;
-    uint8_t field65;
-    uint8_t field66;
-    uint8_t field67;
-    uint8_t field68;
+    uint8_t HeaderInfo_DDSFmt_HasAlpha;
+    uint8_t HeaderInfo_DDSFmt_ShiftR;
+    uint8_t HeaderInfo_DDSFmt_ShiftG;
+    uint8_t HeaderInfo_DDSFmt_ShiftB;
+    uint8_t HeaderInfo_DDSFmt_ShiftA;
     uint8_t unk69;
     uint8_t unk6a;
     uint8_t unk6b;
-    uint8_t field6c;
+    uint8_t HeaderInfo_OppositeEndian;
 };
 
 void Scaleform_Render_FileImageSource_ctor(DDSFileImageSource* object, void* arg1, void* arg2, uint32_t arg3);
@@ -69,19 +69,19 @@ void Scaleform_Render_FileImageSource_ctor(DDSFileImageSource* object, void* arg
 DDSFileImageSource* Scaleform_Render_DDS_DDSFileImageSource_ctor(DDSFileImageSource* object, void* file, void* format)
 {
     Scaleform_Render_FileImageSource_ctor(object, file, format, 0);
-    object->flag38 = 0;
+    object->ImageDesc = 0;
     object->vtable = &Scaleform_Render_DDS_DDSFileImageSource_vftable;
     object->field4c = 1;
     object->field3c = 0;
     object->field44 = 0;
     object->field5c = 0;
     object->field54 = 0;
-    uint8_t value = object->field68;
-    object->field64 = 0;
-    object->field67 = value;
-    object->field66 = value;
-    object->field65 = value;
-    (&object->field6c)[0] = 0;
+    uint8_t value = object->HeaderInfo_DDSFmt_ShiftA;
+    object->HeaderInfo_DDSFmt_HasAlpha = 0;
+    object->HeaderInfo_DDSFmt_ShiftB = value;
+    object->HeaderInfo_DDSFmt_ShiftG = value;
+    object->HeaderInfo_DDSFmt_ShiftR = value;
+    (&object->HeaderInfo_OppositeEndian)[0] = 0;
     return object;
 }
 }   // namespace ns_Scaleform_Render_DDS_DDSFileImageSource_ctor
@@ -147,16 +147,16 @@ void** Scaleform_Render_DDS_FileReader_scalar_deleting_dtor(void** apThis, unsig
 
 // @f4 0x142420750  Scaleform/render/imagefiles/DDS_ImageReader.cpp:121
 struct BitWidths {
-    uint32_t unk00;
-    uint32_t field04;
-    uint32_t field08;
-    uint32_t field0c;
-    uint32_t field10;
-    uint8_t unk14;
-    uint8_t width15;
-    uint8_t width16;
-    uint8_t width17;
-    uint8_t width18;
+    uint32_t RGBBitCount;
+    uint32_t RBitMask;
+    uint32_t GBitMask;
+    uint32_t BBitMask;
+    uint32_t ABitMask;
+    uint8_t HasAlpha;
+    uint8_t ShiftR;
+    uint8_t ShiftG;
+    uint8_t ShiftB;
+    uint8_t ShiftA;
 };
 
 static inline uint32_t bit_width(uint32_t value)
@@ -190,10 +190,10 @@ static inline uint32_t bit_width(uint32_t value)
 
 void Scaleform_Render_DDS_DDSDescr_CalcShifts(BitWidths* self)
 {
-    self->width15 = (uint8_t)bit_width(self->field04);
-    self->width16 = (uint8_t)bit_width(self->field08);
-    self->width17 = (uint8_t)bit_width(self->field0c);
-    self->width18 = (uint8_t)bit_width(self->field10);
+    self->ShiftR = (uint8_t)bit_width(self->RBitMask);
+    self->ShiftG = (uint8_t)bit_width(self->GBitMask);
+    self->ShiftB = (uint8_t)bit_width(self->BBitMask);
+    self->ShiftA = (uint8_t)bit_width(self->ABitMask);
 }
 
 // @f4 0x142420ae0  Scaleform/render/imagefiles/dds_imagefile.h:33
@@ -208,12 +208,12 @@ struct Record
 {
     int unk00;
     int unk04;
-    int unk08;
+    int RefCount;
     int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
+    int Format;
+    int Size_Width;
+    int Size_Height;
+    int Use;
     int unk20;
     int unk24;
     int unk28;
@@ -221,15 +221,15 @@ struct Record
     int unk30;
     int unk34;
     int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
+    int HeaderInfo_Width;
+    int HeaderInfo_Height;
+    int HeaderInfo_Pitch;
+    int HeaderInfo_Format;
+    int HeaderInfo_MipmapCount;
 };
 int Scaleform_Render_DDS_DDSFileImageSource_GetMipmapCount(const Record* record)
 {
-    return record->unk4c;
+    return record->HeaderInfo_MipmapCount;
 }
 
 // @f4 0x142420b00  Scaleform/render/imagefiles/DDS_ImageReader.cpp:183
@@ -237,17 +237,17 @@ namespace ns_Scaleform_Render_DDS_Image_ParseDDSHeader {
 namespace Scaleform { namespace Render { namespace DDS {
 
 struct ImageInfo {
-    unsigned width;
-    unsigned height;
-    unsigned pitch;
-    unsigned format;
-    unsigned mipCount;
-    unsigned bitCount;
-    unsigned maskR;
-    unsigned maskG;
-    unsigned maskB;
-    unsigned maskA;
-    bool hasAlphaMask;
+    unsigned Width;
+    unsigned Height;
+    unsigned Pitch;
+    unsigned Format;
+    unsigned MipmapCount;
+    unsigned DDSFmt_RGBBitCount;
+    unsigned DDSFmt_RBitMask;
+    unsigned DDSFmt_GBitMask;
+    unsigned DDSFmt_BBitMask;
+    unsigned DDSFmt_ABitMask;
+    bool DDSFmt_HasAlpha;
 };
 
 // src: PC_PDB_2019 0x142420b00
@@ -257,20 +257,20 @@ bool Image_ParseDDSHeader(ImageInfo* pinfo, const unsigned* buf, const void** pd
     unsigned flags = *buf++;
     unsigned height = *buf++;
     if (flags & 2)
-        pinfo->height = height;
+        pinfo->Height = height;
     unsigned width = *buf++;
     if (flags & 4)
-        pinfo->width = width;
+        pinfo->Width = width;
     unsigned pitch = *buf++;
     unsigned hasPitch = flags & 8;
     if (hasPitch)
-        pinfo->pitch = pitch;
+        pinfo->Pitch = pitch;
     else if (flags & 0x80000)
-        pinfo->pitch = (pitch / pinfo->height) * 4;
+        pinfo->Pitch = (pitch / pinfo->Height) * 4;
     cur += 5;
     unsigned mips = *cur++;
     if (flags & 0x20000)
-        pinfo->mipCount = mips;
+        pinfo->MipmapCount = mips;
     if (flags & 0x1000) {
         cur += 11;
         unsigned pfSize = *cur++;
@@ -280,48 +280,48 @@ bool Image_ParseDDSHeader(ImageInfo* pinfo, const unsigned* buf, const void** pd
         unsigned fourCC = *cur++;
         if (pfFlags & 4) {
             if (fourCC == 0x35545844)
-                pinfo->format = 0x34;
+                pinfo->Format = 0x34;
             else if (fourCC == 0x33545844)
-                pinfo->format = 0x33;
+                pinfo->Format = 0x33;
             else if (fourCC == 0x31545844)
-                pinfo->format = 0x32;
+                pinfo->Format = 0x32;
             else if ((fourCC - 0x32545844 & 0xFDFFFFFF) == 0)
                 return false;
             else if (fourCC == 0x30315844)
-                pinfo->format = 0x35;
+                pinfo->Format = 0x35;
             else
                 return false;
             cur += 5;
         } else if ((pfFlags & 0x40) || (pfFlags & 2)) {
             unsigned bits = *cur++;
-            pinfo->bitCount = bits;
+            pinfo->DDSFmt_RGBBitCount = bits;
             switch (bits) {
             case 8:
                 if (!(pfFlags & 2))
                     return false;
-                pinfo->format = 9;
+                pinfo->Format = 9;
                 break;
             case 24:
-                pinfo->format = 3;
+                pinfo->Format = 3;
                 break;
             case 32:
-                pinfo->format = 1;
+                pinfo->Format = 1;
                 break;
             default:
                 return false;
             }
             if (!hasPitch)
-                pinfo->pitch = (bits >> 3) * pinfo->width;
-            pinfo->maskR = *cur++;
-            pinfo->maskG = *cur++;
-            pinfo->maskB = *cur++;
+                pinfo->Pitch = (bits >> 3) * pinfo->Width;
+            pinfo->DDSFmt_RBitMask = *cur++;
+            pinfo->DDSFmt_GBitMask = *cur++;
+            pinfo->DDSFmt_BBitMask = *cur++;
             unsigned a = *cur++;
             if (pfFlags & 1) {
-                pinfo->maskA = a;
-                pinfo->hasAlphaMask = true;
+                pinfo->DDSFmt_ABitMask = a;
+                pinfo->DDSFmt_HasAlpha = true;
             }
         }
-        if (pinfo->format == 0)
+        if (pinfo->Format == 0)
             return false;
     } else {
         cur += 19;
@@ -337,29 +337,29 @@ bool Image_ParseDDSHeader(ImageInfo* pinfo, const unsigned* buf, const void** pd
 // @f4 0x142420d20  Scaleform/render/imagefiles/DDS_ImageReader.cpp:328
 struct Shifts {
     uint8_t unk00[0x14];
-    uint8_t hasAlpha;
-    uint8_t s15;
-    uint8_t s16;
-    uint8_t s17;
-    uint8_t s18;
+    uint8_t HasAlpha;
+    uint8_t ShiftR;
+    uint8_t ShiftG;
+    uint8_t ShiftB;
+    uint8_t ShiftA;
 };
 
 bool Scaleform_Render_DDS_ProcessUDDSData(uint8_t* buf, size_t size, uint32_t mode, const Shifts* sh) {
     if (mode == 3) {
         for (uint32_t i = 0; (size_t)i < size; i += 3) {
             uint32_t v = ((uint32_t)buf[i + 2] << 16) | ((uint32_t)buf[i + 1] << 8) | buf[i];
-            buf[i + 2] = (uint8_t)(v >> sh->s17);
-            buf[i + 1] = (uint8_t)(v >> sh->s16);
-            buf[i] = (uint8_t)(v >> sh->s15);
+            buf[i + 2] = (uint8_t)(v >> sh->ShiftB);
+            buf[i + 1] = (uint8_t)(v >> sh->ShiftG);
+            buf[i] = (uint8_t)(v >> sh->ShiftR);
         }
     } else if (mode == 1) {
         for (uint32_t i = 0; (size_t)i < size; i += 4) {
             uint32_t v = ((uint32_t)buf[i + 3] << 24) | ((uint32_t)buf[i + 2] << 16) | ((uint32_t)buf[i + 1] << 8) | buf[i];
-            buf[i + 2] = (uint8_t)(v >> sh->s17);
-            buf[i + 1] = (uint8_t)(v >> sh->s16);
-            buf[i] = (uint8_t)(v >> sh->s15);
-            if (sh->hasAlpha) {
-                buf[i + 3] = (uint8_t)(v >> sh->s18);
+            buf[i + 2] = (uint8_t)(v >> sh->ShiftB);
+            buf[i + 1] = (uint8_t)(v >> sh->ShiftG);
+            buf[i] = (uint8_t)(v >> sh->ShiftR);
+            if (sh->HasAlpha) {
+                buf[i + 3] = (uint8_t)(v >> sh->ShiftA);
             } else {
                 buf[i + 3] = 0xFF;
             }

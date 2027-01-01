@@ -33,10 +33,10 @@ struct TGAFileImageSource
 {
 	char* p0;
 	char pad08[0x30];
-	unsigned int u38;
-	unsigned char u3c;
+	unsigned int SourceFormat;
+	unsigned char ImageDesc;
 	char pad3d[0x3];
-	unsigned __int64 u40;
+	unsigned __int64 pColorMap;
 };
 
 extern char Scaleform_Render_TGA_TGAFileImageSource_vftable[];
@@ -46,9 +46,9 @@ TGAFileImageSource* Scaleform_Render_TGA_TGAFileImageSource_ctor(TGAFileImageSou
 {
 	Scaleform_Render_FileImageSource_ctor(apThis, file, format, 0);
 	apThis->p0 = Scaleform_Render_TGA_TGAFileImageSource_vftable;
-	apThis->u38 = 0;
-	apThis->u3c = 0;
-	apThis->u40 = 0;
+	apThis->SourceFormat = 0;
+	apThis->ImageDesc = 0;
+	apThis->pColorMap = 0;
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_TGA_TGAFileImageSource_ctor
@@ -59,7 +59,7 @@ namespace ns_Scaleform_Render_TGA_TGAFileImageSource_dtor {
 struct TGAFileImageSource
 {
     uint8_t unk00[0x40];
-    RefCountedBlock* block;
+    RefCountedBlock* pColorMap;
 };
 
 struct MemoryHeap
@@ -85,7 +85,7 @@ void Scaleform_Render_FileImageSource_dtor(TGAFileImageSource* owner);
 
 void Scaleform_Render_TGA_TGAFileImageSource_dtor(TGAFileImageSource* owner)
 {
-    RefCountedBlock* block = owner->block;
+    RefCountedBlock* block = owner->pColorMap;
     if (block != 0)
     {
         if (_InterlockedDecrement(&block->refCount) == 0)
@@ -341,16 +341,16 @@ bool Scaleform_Render_ImageFileReader_IsReader()
 // @f4 0x14241ffb0  Scaleform/render/imagefiles/Render_ImageFileUtil.h:173
 struct UnknownData
 {
-    uint32_t unknown000;
-    uint32_t unknown004;
-    uint32_t unknown008;
+    uint32_t ReadFormat;
+    uint32_t ConvertSourceFormat;
+    uint32_t Width;
     uint32_t unknown00c;
-    void* unknown010;
+    void* pReadScanline;
 };
 
 bool Scaleform_Render_ImageScanlineBufferImpl_IsValid(const UnknownData* object)
 {
-    if (object->unknown000 != 0 && object->unknown008 != 0 && object->unknown010 != NULL)
+    if (object->ReadFormat != 0 && object->Width != 0 && object->pReadScanline != NULL)
         return true;
     return false;
 }

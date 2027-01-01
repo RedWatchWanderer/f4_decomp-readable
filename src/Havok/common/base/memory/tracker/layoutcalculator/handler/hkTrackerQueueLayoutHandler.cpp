@@ -91,62 +91,62 @@ unsigned __int64 hkTrackerQueueLayoutHandler_getSize(const void* node, void* cal
 // @f4 0x141ac56d0  Havok/common/base/container/queue/hkqueue.inl:215
 namespace ns_hkQueue_unsigned_char_getHead {
 // src: PC_PDB_2019 0x141ac56d0
-struct hkQueue_unsigned_char_getHead
+struct hkQueue_unsigned_char
 {
     uint8_t pad0[0xc];   // 0x00
-    int value;                // 0xc
+    int m_head;                // 0xc
     int get() const;
 };
 
-int hkQueue_unsigned_char_getHead::get() const
+int hkQueue_unsigned_char::get() const
 {
-    return value;
+    return m_head;
 }
 }   // namespace ns_hkQueue_unsigned_char_getHead
 
 // @f4 0x141ac56e0  Havok/common/base/container/queue/hkqueue.inl:56
 namespace ns_hkQueue_unsigned_char_getCapacity {
 // src: PC_PDB_2019 0x141ac56e0  int hkQueue<unsigned char>::getCapacity() const
-struct hkArrayBase
+struct hkQueue_unsigned_char
 {
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
+    void** m_data;              // 0x00
+    int m_capacity;                 // 0x08
     int hkQueue_unsigned_char_getCapacity() const;
 };
 
-int hkArrayBase::hkQueue_unsigned_char_getCapacity() const
+int hkQueue_unsigned_char::hkQueue_unsigned_char_getCapacity() const
 {
-    return size;
+    return m_capacity;
 }
 }   // namespace ns_hkQueue_unsigned_char_getCapacity
 
 // @f4 0x141ac56f0  Havok/common/base/container/queue/hkqueue.inl:62
 namespace ns_hkQueue_unsigned_char_getData {
 // src: PC_PDB_2019 0x141ac56f0
-struct hkQueue_unsigned_char_getData
+struct hkQueue_unsigned_char
 {
-    void* ptr;                // 0x00
+    void* m_data;                // 0x00
     void* getPtr() const;
 };
 
-void* hkQueue_unsigned_char_getData::getPtr() const
+void* hkQueue_unsigned_char::getPtr() const
 {
-    return ptr;
+    return m_data;
 }
 }   // namespace ns_hkQueue_unsigned_char_getData
 
 // @f4 0x141ac5700  Havok/common/base/container/queue/hkqueue.inl:49
 namespace ns_hkQueue_unsigned_char_getSize {
 // src: PC_PDB_2019 0x141ac5700  int hkQueue<unsigned char>::getSize() const
-struct hkQueue_unsigned_char_getSize
+struct hkQueue_unsigned_char
 {
     uint8_t pad0[0x14];   // 0x00
-    int value;                // 0x14
+    int m_elementsInUse;                // 0x14
     int get() const;
 };
 
-int hkQueue_unsigned_char_getSize::get() const
+int hkQueue_unsigned_char::get() const
 {
-    return value;
+    return m_elementsInUse;
 }
 }   // namespace ns_hkQueue_unsigned_char_getSize

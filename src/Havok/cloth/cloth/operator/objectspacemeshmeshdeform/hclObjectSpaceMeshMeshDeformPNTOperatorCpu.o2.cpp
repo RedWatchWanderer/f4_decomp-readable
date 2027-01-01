@@ -35,8 +35,8 @@ struct Mid : public Base {
 };
 
 struct LocalOp : public Mid {
-    Arr a1;
-    Arr a2;
+    Arr m_localPNTs;
+    Arr m_localUnpackedPNTs;
 
     // Constructs mesh operator with identifier, empty arrays, and operator name.
     // src: reasoned name
@@ -94,8 +94,8 @@ struct PositionNormalTangentBlock { float values[192]; };
 
 struct hclObjectSpaceMeshMeshDeformPNTOperator : DeformOperator
 {
-    DeformationBuffer<PositionNormalBlock> positionNormalBlocks;
-    DeformationBuffer<PositionNormalTangentBlock> positionNormalTangentBlocks;
+    DeformationBuffer<PositionNormalBlock> m_localPNTs;
+    DeformationBuffer<PositionNormalTangentBlock> m_localUnpackedPNTs;
 
     void hclObjectSpaceMeshMeshDeformPNTOperator_dtor();
 };
@@ -103,8 +103,8 @@ struct hclObjectSpaceMeshMeshDeformPNTOperator : DeformOperator
 void hclObjectSpaceMeshMeshDeformPNTOperator::hclObjectSpaceMeshMeshDeformPNTOperator_dtor()
 {
     dispatch = hclObjectSpaceMeshMeshDeformPNTOperator_vftable;
-    positionNormalTangentBlocks.ClearAndDeallocate();
-    positionNormalBlocks.ClearAndDeallocate();
+    m_localUnpackedPNTs.ClearAndDeallocate();
+    m_localPNTs.ClearAndDeallocate();
     hclObjectSpaceMeshMeshDeformOperator_dtor(this);
 }
 }   // namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_dtor
@@ -137,10 +137,10 @@ void hclObjectSpaceDeformer_flagVerticesWritten(void* deformer, UsageCollector* 
 // Stand-in for hclObjectSpaceMeshMeshDeformPNTOperator.
 struct MeshDeformOperator {
     char pad00[0x20];
-    uint32_t inputBuffer;   // 20
-    uint32_t outputBuffer;  // 24
+    uint32_t m_inputBufferIdx;   // 20
+    uint32_t m_outputBufferIdx;  // 24
     char pad28[0x28];
-    char deformer[0x10];    // 50
+    char m_objectSpaceDeformer_m_fourBlendEntries[0x10];    // 50
 
     void hclObjectSpaceMeshMeshDeformPNTOperator_getBufferUsage(UsageCollector* collector);
 };
@@ -149,11 +149,11 @@ struct MeshDeformOperator {
 // (input buffer, then position, normal and tangent of the output buffer).
 void MeshDeformOperator::hclObjectSpaceMeshMeshDeformPNTOperator_getBufferUsage(UsageCollector* collector)
 {
-    hclBufferUsageTracker_flagTrianglesRead(collector, inputBuffer);
-    hclBufferUsageTracker_flagAllVerticesRead(collector, inputBuffer, hclBufferUsage::COMPONENT_POSITION);
-    hclObjectSpaceDeformer_flagVerticesWritten(deformer, collector, outputBuffer, hclBufferUsage::COMPONENT_POSITION);
-    hclObjectSpaceDeformer_flagVerticesWritten(deformer, collector, outputBuffer, hclBufferUsage::COMPONENT_NORMAL);
-    hclObjectSpaceDeformer_flagVerticesWritten(deformer, collector, outputBuffer, hclBufferUsage::COMPONENT_TANGENT);
+    hclBufferUsageTracker_flagTrianglesRead(collector, m_inputBufferIdx);
+    hclBufferUsageTracker_flagAllVerticesRead(collector, m_inputBufferIdx, hclBufferUsage::COMPONENT_POSITION);
+    hclObjectSpaceDeformer_flagVerticesWritten(m_objectSpaceDeformer_m_fourBlendEntries, collector, m_outputBufferIdx, hclBufferUsage::COMPONENT_POSITION);
+    hclObjectSpaceDeformer_flagVerticesWritten(m_objectSpaceDeformer_m_fourBlendEntries, collector, m_outputBufferIdx, hclBufferUsage::COMPONENT_NORMAL);
+    hclObjectSpaceDeformer_flagVerticesWritten(m_objectSpaceDeformer_m_fourBlendEntries, collector, m_outputBufferIdx, hclBufferUsage::COMPONENT_TANGENT);
 }
 
 // @f4 0x141eb97b0  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPNTOperatorCpu.cpp:46
@@ -190,29 +190,29 @@ struct MeshObject
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_name;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_inputTrianglesSubset_m_data;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t m_triangleFromMeshTransforms_m_data;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t m_objectSpaceDeformer_m_fourBlendEntries_m_data;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t m_objectSpaceDeformer_m_threeBlendEntries_m_data;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t m_objectSpaceDeformer_m_twoBlendEntries_m_data;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t m_objectSpaceDeformer_m_oneBlendEntries_m_data;
     uint64_t unk88;
-    uint64_t unk90;
+    uint64_t m_objectSpaceDeformer_m_controlBytes_m_data;
     uint64_t unk98;
     uint64_t unkA0;
-    void* unkA8;
-    int32_t unkB0;
-    uint32_t unkB4;
-    void* unkB8;
+    void* m_localPNTs_m_data;
+    int32_t m_localPNTs_m_size;
+    uint32_t m_localPNTs_m_capacityAndFlags;
+    void* m_localUnpackedPNTs_m_data;
 };
 
 struct FlagsObject
@@ -258,9 +258,9 @@ void hclObjectSpaceMeshMeshDeformPNTOperator_executeCpu(MeshObject* mesh, void* 
     code += (bufferOut->unk20 & 1) << 8;
     code += bufferOut->unk60 & 1;
 
-    if (mesh->unkB0 > 0)
+    if (mesh->m_localPNTs_m_size > 0)
     {
-        void* data = mesh->unkA8;
+        void* data = mesh->m_localPNTs_m_data;
         switch (code)
         {
         case 0x100:
@@ -279,7 +279,7 @@ void hclObjectSpaceMeshMeshDeformPNTOperator_executeCpu(MeshObject* mesh, void* 
     }
     else
     {
-        void* data = mesh->unkB8;
+        void* data = mesh->m_localUnpackedPNTs_m_data;
         switch (code)
         {
         case 0x100:

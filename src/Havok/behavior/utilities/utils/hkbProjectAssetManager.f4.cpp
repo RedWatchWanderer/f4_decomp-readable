@@ -141,13 +141,13 @@ hkbProjectAssetManager::~hkbProjectAssetManager() {
 namespace ns_hkbProjectAssetManager_createCharacter {
 extern hkContainerHeapAllocator::Allocator hkContainerTempAllocator_s_alloc;
 inline hkMemoryAllocator &getTempAllocator() { return hkContainerTempAllocator_s_alloc; }
-class PathBuf;
-extern void hkStringBuf_ctor_char(PathBuf *self, const char *s) throw();
-extern void hkStringBuf_append(PathBuf *self, const char *s, int len) throw();
-class PathBuf {
+class hkStringBuf;
+extern void hkStringBuf_ctor_char(hkStringBuf *self, const char *s) throw();
+extern void hkStringBuf_append(hkStringBuf *self, const char *s, int len) throw();
+class hkStringBuf {
 public:
-  PathBuf(const char *s) throw() { hkStringBuf_ctor_char(this, s); }
-  ~PathBuf() throw() {
+  hkStringBuf(const char *s) throw() { hkStringBuf_ctor_char(this, s); }
+  ~hkStringBuf() throw() {
     m_size = 0;
     if (m_capacityAndFlags >= 0) {
       getTempAllocator().bufFree(m_data, m_capacityAndFlags & 0x3fffffff);
@@ -158,13 +158,13 @@ public:
   char *m_data;
   int m_size;
   int m_capacityAndFlags;
-  char m_inplace[128];
+  char m_string_m_storage[128];
 };
 
 template <class Ops, class A> class hkCachedHashMap {
 public:
   hkUlong getWithDefault(hkUlong key, hkUlong def) const;
-  hkUlong m_mapState[3];
+  hkUlong m_map[3];
 };
 template <typename V, typename A> class hkStringMap {};
 
@@ -182,7 +182,7 @@ class hkbSymbolIdMap;
 
 struct hkbUtils {
   struct NodeBehaviorPair {
-    void *m_node;
+    void *m_nodeTemplate;
     hkbBehaviorGraph *m_behavior;
   };
 };
@@ -218,7 +218,7 @@ class hkaSkeletonMapper;
 class hkbCharacterSetup : public hkReferencedObject {
 public:
   char m_pad[0x10];
-  hkaSkeleton *m_skeleton;
+  hkaSkeleton *m_animationSkeleton;
   hkaSkeletonMapper* m_ragdollToAnimationSkeletonMapper;
   hkaSkeletonMapper* m_animationToRagdollSkeletonMapper;
   char m_pad2[0x40 - 0x38];
@@ -234,7 +234,7 @@ struct hkbCharacterStringDataArrays {
 class hkbBehaviorGraph : public hkReferencedObject {
 public:
   char m_pad[0x1ab - 0x10];
-  hkBool m_isTemplate;
+  hkBool m_isLinked;
   hkbBehaviorGraph *cloneShallow(hkbGenerator *optionalRootGenerator);
   void initializeMirroredEventMapping(const hkStringMap<int, hkContainerHeapAllocator> &nameToIdMap,
                                       const hkArray<hkStringPtr> &mirrorStringA,
@@ -347,7 +347,7 @@ hkbCharacter *hkbProjectAssetManager::createCharacter(
   hkbCharacterSetup *setup = characterInfo->m_characterSetup;
   hkbCharacterData *characterData = setup->m_data;
   hkbBehaviorGraph *behavior = (hkbBehaviorGraph *)m_behaviorGraphs.getWithDefault((hkUlong)behaviorName, 0);
-  hkaSkeleton *skeleton = setup->m_skeleton;
+  hkaSkeleton *skeleton = setup->m_animationSkeleton;
   if (!projectData || !characterData || !behavior || !skeleton) return 0;
 
   hkbCharacter *character = new hkbCharacter(characterCapabilities);
@@ -373,7 +373,7 @@ hkbCharacter *hkbProjectAssetManager::createCharacter(
     hkbBehaviorLinkingUtils::linkClipBindings(stringData, behavior, clipsFailingToBind);
   } else {
     hkbProjectStringData *stringDataP = projectData->m_stringData;
-    PathBuf animationPath(stringDataP->m_rootPath.cString());
+    hkStringBuf animationPath(stringDataP->m_rootPath.cString());
     animationPath.append(stringDataP->m_animationPath.cString());
     hkbBehaviorLoadingUtils::loadClips(stringData, bindingSet, *m_behaviorAssetLoader, behavior, *skeleton,
                                        animationPath.cString(), annotationToEventIdMap, assetsToLoad,
@@ -386,7 +386,7 @@ hkbCharacter *hkbProjectAssetManager::createCharacter(
   bool linked = false;
   if (world) {
     unlinkBehavior(behavior);
-    if (!behavior->m_isTemplate) {
+    if (!behavior->m_isLinked) {
       world->link(character, behavior);
       linked = true;
     }
@@ -431,7 +431,7 @@ public:
     char *m_data;
     int m_size;
     int m_capacityAndFlags;
-    char m_inplace[128];
+    char m_string_m_storage[128];
 };
 
 class hkbProjectAssetManager {
@@ -498,7 +498,7 @@ public:
   char *m_data;
   int m_string_m_size;
   int m_string_m_capacityAndFlags;
-  char m_inplace[128];
+  char m_string_m_storage[128];
 };
 // src: PC_PDB_2019 0x1419928c0
 bool hkbProjectAssetManager_isPathAbsolute(const char *filePath) {
@@ -519,13 +519,13 @@ bool hkbProjectAssetManager_isPathAbsolute(const char *filePath) {
 namespace ns_hkbProjectAssetManager_loadOrUnloadAnimationsInternal {
 extern hkContainerHeapAllocator::Allocator hkContainerTempAllocator_s_alloc;
 inline hkMemoryAllocator &getTempAllocator() { return hkContainerTempAllocator_s_alloc; }
-class PathBuf;
-extern void hkStringBuf_ctor_char(PathBuf *self, const char *s) throw();
-extern void hkStringBuf_append(PathBuf *self, const char *s, int len) throw();
-class PathBuf {
+class hkStringBuf;
+extern void hkStringBuf_ctor_char(hkStringBuf *self, const char *s) throw();
+extern void hkStringBuf_append(hkStringBuf *self, const char *s, int len) throw();
+class hkStringBuf {
 public:
-  PathBuf(const char *s) throw() { hkStringBuf_ctor_char(this, s); }
-  ~PathBuf() throw() {
+  hkStringBuf(const char *s) throw() { hkStringBuf_ctor_char(this, s); }
+  ~hkStringBuf() throw() {
     m_size = 0;
     if (m_capacityAndFlags >= 0) {
       getTempAllocator().bufFree(m_data, m_capacityAndFlags & 0x3fffffff);
@@ -536,7 +536,7 @@ public:
   char *m_data;
   int m_size;
   int m_capacityAndFlags;
-  char m_inplace[128];
+  char m_string_m_storage[128];
 };
 
 template <class T>
@@ -596,7 +596,7 @@ struct hkbCharacterData {
 class hkbCharacterSetup {
 public:
   char m_pad[0x20];
-  hkaSkeleton *m_skeleton;
+  hkaSkeleton *m_animationSkeleton;
   char m_pad2[0x38 - 0x28];
   hkbAnimationBindingSet *m_animationBindingSet;
   hkbCharacterData *m_data;
@@ -683,14 +683,14 @@ void hkbProjectAssetManager::loadOrUnloadAnimationsInternal(
   if (!info || (info->m_characters.getSize() == 0 && !m_managementMode))
     return;
   const hkbProjectStringData *projectStringData = projectData->m_stringData;
-  PathBuf animationPath(projectStringData->m_rootPath.cString());
+  hkStringBuf animationPath(projectStringData->m_rootPath.cString());
   animationPath.append(projectStringData->m_animationPath.cString());
   const hkbCharacterStringData *stringData = characterSetup->m_data->m_stringData;
   hkLocalArray<hkBool> updatedBindingIndices(animationBindingSet->m_bindings.getSize());
   hkBool bindingsUpdated;
   if (loadAssets) {
     hkbBehaviorLinkingUtils::initAnimationBindingSet(stringData, animationBindingSet);
-    const hkaSkeleton &skeleton = *characterSetup->m_skeleton;
+    const hkaSkeleton &skeleton = *characterSetup->m_animationSkeleton;
     bindingsUpdated = hkbBehaviorLoadingUtils::loadAnimations(
         stringData, animationBindingSet, *m_behaviorAssetLoader, skeleton, animationPath.cString(),
         annotationToEventIdMap, animationAssetsToLoadOrUnload, &m_animationAssetsToLoadCountMap,
@@ -757,10 +757,10 @@ class hkbProjectAssetManager
 
     struct AnimationBindingSetInfo
     {
-        void* characterData;
-        int characterCount;
-        unsigned int characterCapacity;
-        CharacterInfo* characterInfo;
+        void* m_characters_m_data;
+        int m_characters_m_size;
+        unsigned int m_characters_m_capacityAndFlags;
+        CharacterInfo* m_characterInfo;
     };
 
     AnimationBindingSetInfo* getAnimationBindingSetInfo(hkbAnimationBindingSet* animationBindingSet);
@@ -794,15 +794,15 @@ hkbProjectAssetManager::AnimationBindingSetInfo* hkbProjectAssetManager::accessA
         info = static_cast<AnimationBindingSetInfo*>(memory->allocator->blockAlloc(sizeof(AnimationBindingSetInfo)));
         if (info != nullptr)
         {
-            info->characterData = nullptr;
-            info->characterCount = 0;
-            info->characterCapacity = 0x80000000u;
+            info->m_characters_m_data = nullptr;
+            info->m_characters_m_size = 0;
+            info->m_characters_m_capacityAndFlags = 0x80000000u;
         }
         else
         {
             info = nullptr;
         }
-        info->characterInfo = characterInfo;
+        info->m_characterInfo = characterInfo;
         m_animationBindingSetInfos.insert(hkContainerHeapAllocator_s_alloc, reinterpret_cast<uint64_t>(animationBindingSet),
                                           reinterpret_cast<uint64_t>(info));
     }

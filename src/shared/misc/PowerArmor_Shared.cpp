@@ -55,14 +55,14 @@ struct MaskResponder14b5 {
 
 struct FlagHolder14b5 {
     unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int PowerArmor_Shared_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
+        MaskResponder14b5* responder = self->__this;
         unsigned char* flags = self->flags;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
@@ -87,8 +87,8 @@ public:
 };
 
 struct Callback {
-    bool*              result;   // 00
-    Checker* checker;  // 08
+    bool*              bres;   // 00
+    Checker* __this;  // 08
 
     uint32_t PowerArmor_Shared_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
@@ -96,7 +96,7 @@ struct Callback {
 uint32_t Callback::PowerArmor_Shared_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
-        *result &= checker->Unk04(a_item);
+        *bres &= __this->Unk04(a_item);
     }
     return 1;
 }
@@ -192,7 +192,7 @@ char* PowerArmor_GetPreventArmorDamageKeyword()
 // @f4 0x1401e2a90  shared/misc/PowerArmor_Shared.cpp:126
 struct Object {
     uint8_t unk00[0x1a];
-    uint8_t type;
+    uint8_t cFormType;
 };
 
 extern Object* PowerArmor_PreventExitTriggerKeywordDO_SC_pForm;
@@ -201,7 +201,7 @@ extern Object* PowerArmor_PreventExitTriggerKeywordDO_SC_pForm;
 Object* PowerArmor_GetPreventExitTriggerKeyword()
 {
     Object* object = PowerArmor_PreventExitTriggerKeywordDO_SC_pForm;
-    if (object && object->type == 4)
+    if (object && object->cFormType == 4)
         return object;
     return nullptr;
 }

@@ -278,14 +278,14 @@ namespace ns_TESBipedModelForm_GetFormAsBipedModel {
 struct ArmorFormView14014d840 {
     void* vtable;
     char unk08[0x12];
-    uint8_t formType;
+    uint8_t cFormType;
     char unk1b[0xad];
     char armorComponent[8];
 };
 
 // src: reasoned name (checks form type 0x1D, ARMO, and returns its component at 0xC8)
 void* GetArmorComponentFromForm(ArmorFormView14014d840* apForm) {
-    if (apForm && apForm->formType == 0x1d)
+    if (apForm && apForm->cFormType == 0x1d)
         return apForm->armorComponent;
     return 0;
 }
@@ -412,7 +412,7 @@ extern "C" void* TESBipedModelForm_GetWorldModel(void* apObj, void* apRef)
 namespace ns_TESBipedModelForm_GetWorldTESModel_TESForm {
 struct BSFixedString
 {
-    const void* data;
+    const void* pData;
 
     uint32_t BSFixedString_QLength() const;
 };
@@ -436,7 +436,7 @@ class TESBipedModelForm
 public:
     virtual ~TESBipedModelForm();
 
-    BGSModelMaterialSwap models[2];
+    BGSModelMaterialSwap worldModel[2];
 };
 
 class TESNPC
@@ -458,12 +458,12 @@ BGSModelMaterialSwap* TESBipedModelForm_GetWorldTESModel_TESForm(TESForm* apObj,
     if (!pbipedModel)
         return 0;
     if (!apRef)
-        return &pbipedModel->models[0];
+        return &pbipedModel->worldModel[0];
     TESNPC* pownerNPC = apRef->TESObjectREFR_GetOwnerAsNPC();
     int esex = pownerNPC ? pownerNPC->TESActorBase_GetSex() : SEX_MALE;
-    if (pbipedModel->models[esex].cModel.BSFixedString_QLength() == 0 && esex == SEX_FEMALE)
+    if (pbipedModel->worldModel[esex].cModel.BSFixedString_QLength() == 0 && esex == SEX_FEMALE)
         esex = SEX_MALE;
-    return &pbipedModel->models[esex];
+    return &pbipedModel->worldModel[esex];
 }
 }   // namespace ns_TESBipedModelForm_GetWorldTESModel_TESForm
 
@@ -541,7 +541,7 @@ public:
     virtual void Copy(TESModel* source);
     virtual const char* GetModel();
 
-    BSFixedString name;  // +0x08
+    BSFixedString cModel;  // +0x08
     uint64_t pTexturesA;      // +0x10
     uint64_t pMaterialsA;      // +0x18
     uint64_t pAddonsA;      // +0x20
@@ -554,8 +554,8 @@ public:
 class BGSMaterialSwap;
 class BGSModelMaterialSwap : public TESModel {
 public:
-    BGSMaterialSwap* materialSwap;       // +0x30
-    float materialSwapScale;  // +0x38
+    BGSMaterialSwap* pSwapForm;       // +0x30
+    float fColorRemappingIndex;  // +0x38
 };
 
 
@@ -564,7 +564,7 @@ class TESBipedModelForm : public BaseFormComponent {
 public:
     const char* GetModelName(int index);
 
-    BGSModelMaterialSwap models[2];  // +0x08
+    BGSModelMaterialSwap worldModel[2];  // +0x08
 };
 
 // src: reasoned name (length of an engine string)
@@ -574,12 +574,12 @@ int BSFixedString_QLength(const BSFixedString* value);
 // male one.
 const char* TESBipedModelForm::GetModelName(int aeSex)
 {
-    if (!BSFixedString_QLength(&models[aeSex].name)) {
+    if (!BSFixedString_QLength(&worldModel[aeSex].cModel)) {
         if (aeSex == SEX_FEMALE) {
             aeSex = SEX_MALE;
         }
     }
-    return models[aeSex].GetModel();
+    return worldModel[aeSex].GetModel();
 }
 }   // namespace ns_TESBipedModelForm_GetWorldModel_SEX
 
@@ -844,7 +844,7 @@ struct BGSMessageIcon;
 struct BGSMessageIcon
 {
     uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
+    void* Icon_TextureName; // +0x10
     void GetMessageIconTextureNameLength();
 };
 
@@ -852,7 +852,7 @@ int BSFixedString_QLength(void*);
 
 void BGSMessageIcon::GetMessageIconTextureNameLength()
 {
-    BSFixedString_QLength(&m10);
+    BSFixedString_QLength(&Icon_TextureName);
 }
 }   // namespace ns_BGSMessageIcon_GetMessageIconTextureNameLength
 
@@ -863,7 +863,7 @@ struct TESTexture;
 struct TESTexture
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    void* TextureName; // +0x8
     void GetTextureNameLength();
 };
 
@@ -871,7 +871,7 @@ int BSFixedString_QLength(void*);
 
 void TESTexture::GetTextureNameLength()
 {
-    BSFixedString_QLength(&m8);
+    BSFixedString_QLength(&TextureName);
 }
 }   // namespace ns_TESTexture_GetTextureNameLength_TESBipedModelForm
 

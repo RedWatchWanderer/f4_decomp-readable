@@ -117,7 +117,7 @@ public:
   };
   struct Tracks {
     int m_numBytes, m_numTracks;
-    char masterAlignment[8];
+    char m_masterHeader_m_unused[8];
     TrackHeader m_trackHeaders[1];
   } *m_tracks;
   bool hasTrack(int id) const {
@@ -216,13 +216,13 @@ struct hkbCharacterController
 struct hkbCharacterControllerDriver
 {
     uint8_t unknown000[0x10];
-    hkbCharacterController* controller;
+    hkbCharacterController* m_controller;
     bool isIntegratedWithPhysics() const;
 };
 
 bool hkbCharacterControllerDriver::isIntegratedWithPhysics() const
 {
-    hkbCharacterController* controller = this->controller;
+    hkbCharacterController* controller = this->m_controller;
     if (controller != NULL && controller->isIntegratedWithPhysics())
         return true;
     return false;
@@ -278,7 +278,7 @@ struct Word50Holder
 {
     uint64_t unk00; // 000
     uint64_t unk08; // 008
-    uint64_t unk10; // 010
+    uint64_t m_controller; // 010
     uint64_t unk18; // 018
     uint64_t unk20; // 020
     uint64_t unk28; // 028
@@ -352,7 +352,7 @@ void hkbCharacterControllerDriver::hkbCharacterControllerDriver_reset()
 
 // @f4 0x14198c580  Havok/behavior/behavior/driver/charactercontroller/hkbCharacterControllerDriver.cpp:54
 namespace ns_hkbCharacterControllerDriver_createController {
-struct hkbCharacterControllerSetup { char pad[0x20]; void *m_marker; };
+struct hkbCharacterControllerSetup { char pad[0x20]; void *m_controllerCinfo; };
 struct hkbCharacterControllerInstanceSetup {
     const class hkbContext *m_context;
     const hkQsTransformf *m_initialTransform;
@@ -364,9 +364,9 @@ public:
     virtual void v0(); virtual void v1(); virtual void getClassType(); virtual void deleteThisReferencedObject(); virtual void createRagdollInterface();
     virtual hkbCharacterController *createCharacterController(const hkbCharacterControllerSetup &setup, const hkbCharacterControllerInstanceSetup &instanceSetup) const;
 };
-struct hkbCharacterDataX { char pad[0x10]; hkbCharacterControllerSetup m_controllerSetup; };
-struct hkbCharacterSetupX { char pad[0x40]; hkbCharacterDataX *m_data; };
-class hkbCharacter { public: char pad[0x78]; hkbCharacterSetupX *m_setup; };
+struct hkbCharacterData { char pad[0x10]; hkbCharacterControllerSetup m_characterControllerSetup; };
+struct hkbCharacterSetup { char pad[0x40]; hkbCharacterData *m_data; };
+class hkbCharacter { public: char pad[0x78]; hkbCharacterSetup *m_setup; };
 class hkbContext {
 public:
     hkbCharacter *m_character;
@@ -391,13 +391,13 @@ void hkbCharacterControllerDriver::createController(hkbPhysicsInterface *physics
     m_isSupported = true;
     m_supportingNormal.setZero();
     hkbCharacter *character = context.m_character;
-    if (character->m_setup && character->m_setup->m_data && character->m_setup->m_data->m_controllerSetup.m_marker && physicsInterface) {
+    if (character->m_setup && character->m_setup->m_data && character->m_setup->m_data->m_characterControllerSetup.m_controllerCinfo && physicsInterface) {
         const hkVector4f &worldUp = context.getWorldUpWS();
         hkbCharacterControllerInstanceSetup instanceSetup;
         instanceSetup.m_initialTransform = &initialTransform;
         instanceSetup.m_context = &context;
         instanceSetup.m_worldUp = &worldUp;
-        const hkbCharacterControllerSetup &controllerSetup = character->m_setup->m_data->m_controllerSetup;
+        const hkbCharacterControllerSetup &controllerSetup = character->m_setup->m_data->m_characterControllerSetup;
         m_controller.setAndDontIncrementRefCount(physicsInterface->createCharacterController(controllerSetup, instanceSetup));
     }
 }

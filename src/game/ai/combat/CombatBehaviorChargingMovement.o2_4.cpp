@@ -46,9 +46,9 @@ public:
     // One problematic target and the time it stays flagged (8 bytes).  src: PC_PDB_2019 (CombatProblematicTargets::Target)
     class Target {
     public:
-        Target(BSPointerHandle<TESObjectREFR> ahTarget) : hTarget(ahTarget), fTimer(fCombatChargingProblematicTargetIgnoreSeconds_uValue_str) {}
+        Target(BSPointerHandle<TESObjectREFR> ahTarget) : hTarget(ahTarget), TimeStamp(fCombatChargingProblematicTargetIgnoreSeconds_uValue_str) {}
         BSPointerHandle<TESObjectREFR> hTarget;
-        float fTimer;
+        float TimeStamp;
     };
 };
 
@@ -117,10 +117,10 @@ public:
     float fDistance;            // +0x20
     unsigned short usUserData;  // +0x24
     unsigned char ucGoalIndex;  // +0x26
-    unsigned char ucFlags;      // +0x27
+    unsigned char Flags;      // +0x27
 
     CombatNavmeshSearchNode() {}
-    CombatNavmeshSearchNode(const CombatNavmeshSearchNode& a) : BSFastNavmeshTriLocation(a), fDistance(a.fDistance), usUserData(a.usUserData), ucGoalIndex(a.ucGoalIndex), ucFlags(a.ucFlags) {}
+    CombatNavmeshSearchNode(const CombatNavmeshSearchNode& a) : BSFastNavmeshTriLocation(a), fDistance(a.fDistance), usUserData(a.usUserData), ucGoalIndex(a.ucGoalIndex), Flags(a.Flags) {}
 };
 
 // A pair of values.  src: PC_PDB_2019 (BSTTuple<T1, T2>)
@@ -328,12 +328,12 @@ public:
     float fDistance;            // +0x20
     unsigned short usUserData;  // +0x24
     unsigned char ucGoalIndex;  // +0x26
-    unsigned char ucFlags;      // +0x27
+    unsigned char Flags;      // +0x27
 
     CombatNavmeshSearchNode() {}
     CombatNavmeshSearchNode(const BSFastNavmeshTriLocation& arLocation, bool abPreferred)
         : BSFastNavmeshTriLocation(arLocation), fDistance(0.0f), usUserData(0), ucGoalIndex(0),
-          ucFlags(abPreferred ? FLAG_PREFERRED : 0)
+          Flags(abPreferred ? FLAG_PREFERRED : 0)
     {
     }
 };
@@ -402,8 +402,8 @@ public:
     float GetHeuristic(const CombatNavmeshSearchNode& arNode) const { return 0.0f; }
 
     CombatNavmeshSearch* pSearch;                // +0x00
-    NiPoint3 kValidLocation;      // +0x08
-    float fValidDistance;         // +0x14
+    NiPoint3 StartLocation;      // +0x08
+    float GoalLocation_x;         // +0x14
 };
 
 class CombatPathingSearchPolicyWithdraw

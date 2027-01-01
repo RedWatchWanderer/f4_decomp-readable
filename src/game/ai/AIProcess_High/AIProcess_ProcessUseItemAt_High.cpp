@@ -735,7 +735,7 @@ public:
     TESPackageData* pPackData;      // 0x30
     PackageLocation* pPackLoc;      // 0x38
     PackageTarget* pPackTarg;       // 0x40
-    uint8_t DoGetMovementRotation[0x8];
+    uint8_t pIdleCollection[0x8];
     PackageSchedule packSched;      // 0x50
     uint8_t unknown05c[0xc0 - 0x5c];
     PACKAGE_PROCEDURE_TYPE ePROCEDURE_TYPE; // 0xc0

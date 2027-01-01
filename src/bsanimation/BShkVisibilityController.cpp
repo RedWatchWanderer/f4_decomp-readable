@@ -422,11 +422,11 @@ void BSTDerivedCreator_Destroy_BShkVisibilityController(void*, BShkNonTransformC
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
-    void* unk10;
+    void* spTarget;
 };
 
 void* BShkVisibilityController_QAVObjectTarget(UnkObject* self) {
-    return self->unk10;
+    return self->spTarget;
 }
 
 // @f4 0x142ae1290  bsanimation/BShkVisibilityController.cpp:48

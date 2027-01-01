@@ -354,13 +354,13 @@ ENUM_FORM_ID GetPackInFactoryFormID(const IFormFactory*)
 
 // @f4 0x1402f9540  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSPackIn_139_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSPackIn_139 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSPackIn_139_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSPackIn_139_GetFormName(ConcreteFormFactory_BGSPackIn_139* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSPackIn_139_GetFormName
 
@@ -378,13 +378,13 @@ OBJECT_CATEGORY_TYPE GetPackInFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x1402f9560  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSPackIn_139_103_4_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSPackIn_139_103_4 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSPackIn_139_103_4_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSPackIn_139_103_4_GetObjectName(ConcreteObjectFormFactory_BGSPackIn_139_103_4* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSPackIn_139_103_4_GetObjectName
 

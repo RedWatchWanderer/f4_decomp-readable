@@ -61,11 +61,11 @@ public:
     void setInverseMatrices(int startIndex, const hkMatrix4f* matrices, int numMatrices);
 
     hkMatrix4f* m_matrices;             // 0x10
-    int m_matricesSize;
-    int m_matricesCapacity;
+    int m_matrices_m_size;
+    int m_matrices_m_capacityAndFlags;
     hkMatrix4f* m_inverseMatrices;      // 0x20
-    int m_inverseMatricesSize;          // 0x28
-    int m_inverseMatricesCapacity;
+    int m_inverseMatrices_m_size;          // 0x28
+    int m_inverseMatrices_m_capacityAndFlags;
 };
 
 inline void memCpy16(hkVector4f* dst, const hkVector4f* src, int numQuads)
@@ -85,7 +85,7 @@ inline void memCpy16(hkVector4f* dst, const hkVector4f* src, int numQuads)
 // src: PC_PDB_2019 0x141ab6df0
 void hkIndexedTransformSet::setInverseMatrices(int startIndex, const hkMatrix4f* matrices, int numMatrices)
 {
-    if (m_inverseMatricesSize > 0 && numMatrices > 0)
+    if (m_inverseMatrices_m_size > 0 && numMatrices > 0)
     {
         hkVector4f* dst = (hkVector4f*)(m_inverseMatrices + startIndex);
         memCpy16(dst, (const hkVector4f*)matrices, (int)(numMatrices * (sizeof(hkMatrix4f) / sizeof(hkVector4f))));
@@ -354,40 +354,40 @@ struct HashTable;
 
 struct LocalHashSlot
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
 struct LocalHashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
 LocalHashSlot* hkArrayBase_hkMeshBoneIndexMapping_reserveExactly(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
         hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 0x10);
     else
-        slot->value = 0;
+        slot->m_enum = 0;
     return slot;
 }
 
 // @f4 0x141ab8060  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_hkMatrix4f_reserveExactly {
 // src: placeholder name hkArrayBase_hkMatrix4f_reserveExactly (the real member is an hkArray method; shape and callee from local disassembly)
-struct hkResult { int res; hkResult(int r) : res(r) {} };
+struct hkResult { int m_enum; hkResult(int r) : m_enum(r) {} };
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
-struct hkArrayStub {
-    void *data; int size; int capacityAndFlags;
+struct hkArrayBase_hkMatrix4f {
+    void *m_data; int m_size; int m_capacityAndFlags;
     hkResult hkArrayBase_hkMatrix4f_reserveExactly(hkMemoryAllocator &allocator, int numElem);
 };
-hkResult hkArrayStub::hkArrayBase_hkMatrix4f_reserveExactly(hkMemoryAllocator &alloc, int n)
+hkResult hkArrayBase_hkMatrix4f::hkArrayBase_hkMatrix4f_reserveExactly(hkMemoryAllocator &alloc, int n)
 {
-    if ((capacityAndFlags & 0x3fffffff) < n)
+    if ((m_capacityAndFlags & 0x3fffffff) < n)
         return hkArrayUtil::_reserve(alloc, this, n, 64);
     return hkResult(0);
 }
@@ -396,15 +396,15 @@ hkResult hkArrayStub::hkArrayBase_hkMatrix4f_reserveExactly(hkMemoryAllocator &a
 // @f4 0x141ab80b0  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_hkStringPtr_reserveExactly {
 // src: placeholder name hkArrayBase_hkStringPtr_reserveExactly (the real member is an hkArray method; shape and callee from local disassembly)
-struct hkResult { int res; hkResult(int r) : res(r) {} };
+struct hkResult { int m_enum; hkResult(int r) : m_enum(r) {} };
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
-struct hkArrayStub {
-    void *data; int size; int capacityAndFlags;
+struct hkArrayBase_hkStringPtr {
+    void *m_data; int m_size; int m_capacityAndFlags;
     hkResult hkArrayBase_hkStringPtr_reserveExactly(hkMemoryAllocator &allocator, int numElem);
 };
-hkResult hkArrayStub::hkArrayBase_hkStringPtr_reserveExactly(hkMemoryAllocator &alloc, int n)
+hkResult hkArrayBase_hkStringPtr::hkArrayBase_hkStringPtr_reserveExactly(hkMemoryAllocator &alloc, int n)
 {
-    if ((capacityAndFlags & 0x3fffffff) < n)
+    if ((m_capacityAndFlags & 0x3fffffff) < n)
         return hkArrayUtil::_reserve(alloc, this, n, 8);
     return hkResult(0);
 }

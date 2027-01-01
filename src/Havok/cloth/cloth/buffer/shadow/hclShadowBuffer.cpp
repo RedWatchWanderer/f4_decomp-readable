@@ -20,15 +20,15 @@ public:
             uint16_t m_memSizeAndFlags;
         };
         long m_memSizeAndRefCount;
-    } m_ref;
+    } m_memSizeAndRefCount;
     uint32_t pad0c;
     char pad10[0x10];
     uint32_t m_numVertices;
     uint32_t m_numTriangles;
     char pad28[0x20];
     uint16_t* m_triangleIndices;
-    uint32_t m_triangleIndicesSize;
-    uint32_t m_triangleIndicesCap;
+    uint32_t m_triangleIndices_m_size;
+    uint32_t m_triangleIndices_m_capacityAndFlags;
     bool m_shadowPositions;
     bool m_shadowNormals;
     bool m_shadowTangents;
@@ -41,7 +41,7 @@ struct hclTriangleBuffer {
     uint16_t* m_bufferStart;
     uint32_t m_numElements;
     volatile uint8_t m_stride;
-    volatile uint8_t m_format;
+    volatile uint8_t m_use16BitsIndices;
     uint8_t pad0e[2];
 };
 
@@ -51,11 +51,11 @@ public:
     virtual ~hclBuffer();
 
     uint64_t pad08;
-    void* m_positionsData;
-    uint32_t m_positionsCount;
-    uint8_t m_positionsStride;
+    void* m_positions_m_bufferStart;
+    uint32_t m_positions_m_numElements;
+    uint8_t m_positions_m_stride;
     uint8_t pad1d[3];
-    uint32_t m_positionsSlot;
+    uint32_t m_positions_m_flags;
     uint32_t pad24;
     hclTriangleBuffer m_triangles;
     hclVectorBuffer m_normals;
@@ -75,25 +75,25 @@ public:
 // src: PC_PDB_2019 0x141fadfa0
 hclShadowBuffer::hclShadowBuffer(const hclShadowBufferDefinition* bufferDefinition)
     : hclBuffer(), m_definition(bufferDefinition) {
-    if (bufferDefinition->m_ref.m_memSizeAndFlags != 0) {
+    if (bufferDefinition->m_memSizeAndRefCount.m_memSizeAndFlags != 0) {
         long oldVal;
         long newVal;
         do {
-            oldVal = bufferDefinition->m_ref.m_memSizeAndRefCount;
+            oldVal = bufferDefinition->m_memSizeAndRefCount.m_memSizeAndRefCount;
             newVal = oldVal ^ ((oldVal ^ (oldVal + 1)) & 0xFFFF);
-        } while (_InterlockedCompareExchange(&bufferDefinition->m_ref.m_memSizeAndRefCount, newVal, oldVal) != oldVal);
+        } while (_InterlockedCompareExchange(&bufferDefinition->m_memSizeAndRefCount.m_memSizeAndRefCount, newVal, oldVal) != oldVal);
     }
 
     uint32_t numVertices = bufferDefinition->m_numVertices;
 
     if (bufferDefinition->m_shadowPositions) {
-        m_positionsData = 0;
-        m_positionsCount = numVertices;
-        m_positionsStride = 16;
-        m_positionsSlot = 1;
+        m_positions_m_bufferStart = 0;
+        m_positions_m_numElements = numVertices;
+        m_positions_m_stride = 16;
+        m_positions_m_flags = 1;
     } else {
-        m_positionsData = 0;
-        m_positionsCount = 0;
+        m_positions_m_bufferStart = 0;
+        m_positions_m_numElements = 0;
     }
 
     if (bufferDefinition->m_shadowNormals) {
@@ -131,7 +131,7 @@ hclShadowBuffer::hclShadowBuffer(const hclShadowBufferDefinition* bufferDefiniti
         m_triangles.m_stride = 6;
         m_triangles.m_bufferStart = triangleIndices;
         m_triangles.m_numElements = bufferDefinition->m_numTriangles;
-        m_triangles.m_format = 1;
+        m_triangles.m_use16BitsIndices = 1;
     } else {
         m_triangles.m_numElements = 0;
         m_triangles.m_bufferStart = 0;
@@ -151,13 +151,13 @@ public:
     virtual ~hclShadowBuffer();
 
     char data[0x108];
-    hkReferencedObject* m_buffer; // 110
+    hkReferencedObject* m_definition; // 110
 };
 
 // src: RTTI hclShadowBuffer
 hclShadowBuffer::~hclShadowBuffer()
 {
-    m_buffer->removeReference();
+    m_definition->removeReference();
     hclBuffer_dtor(this);
 }
 }   // namespace ns_hclShadowBuffer_dtor
@@ -165,16 +165,16 @@ hclShadowBuffer::~hclShadowBuffer()
 // @f4 0x141fae120  Havok/cloth/cloth/buffer/shadow/hclShadowBuffer.cpp:101
 struct Layout {
     char pad00[0x20];
-    int32_t count;
+    int32_t m_numVertices;
     char pad24[0x34];
-    uint8_t c58; uint8_t c59; uint8_t c5a; uint8_t c5b;
+    uint8_t m_shadowPositions; uint8_t m_shadowNormals; uint8_t m_shadowTangents; uint8_t m_shadowBiTangents;
 };
-struct Owner { char pad00[0x110]; Layout* layout; };
+struct Owner { char pad00[0x110]; Layout* m_definition; };
 int32_t hclShadowBuffer_getRuntimeBufferSize(Owner* self)
 {
-    Layout* layout = self->layout;
-    uint8_t selected = (layout->c5b != 0) + (layout->c5a != 0) + (layout->c59 != 0) + (layout->c58 != 0);
-    uint32_t block = ((layout->count << 4) + 0x7f) & 0xffffff80;
+    Layout* layout = self->m_definition;
+    uint8_t selected = (layout->m_shadowBiTangents != 0) + (layout->m_shadowTangents != 0) + (layout->m_shadowNormals != 0) + (layout->m_shadowPositions != 0);
+    uint32_t block = ((layout->m_numVertices << 4) + 0x7f) & 0xffffff80;
     return (int32_t)(selected * block);
 }
 

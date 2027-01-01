@@ -120,8 +120,8 @@ namespace BSContainer {
 
 // The lambda in PowerArmor.cpp that removes the first component of the armor's recipe (its own name cannot be spelled).
 struct lambda_5211d43015a6aeaf6b12b8eacc684276 {
-    TESForm*& rpArmor;
-    bool& rbFound;
+    TESForm*& pmod;
+    bool& bfound;
     TESObjectREFR*& rpContainer;
 
     BSContainer::ForEachResult operator()(TESForm* apForm) const throw();
@@ -132,8 +132,8 @@ BSContainer::ForEachResult lambda_5211d43015a6aeaf6b12b8eacc684276::operator()(T
 {
     if (apForm && apForm->cFormType == 0x8F && !((uint8_t)(apForm->iFormFlags >> 5) & 1)) {
         BGSConstructibleObject* pRecipe = static_cast<BGSConstructibleObject*>(apForm);
-        if (pRecipe->pCreatedItem && pRecipe->pCreatedItem->iFormID == rpArmor->iFormID) {
-            rbFound = true;
+        if (pRecipe->pCreatedItem && pRecipe->pCreatedItem->iFormID == pmod->iFormID) {
+            bfound = true;
             if (TESForm* pItem = PowerArmor::GetFirstRequiredItem(*pRecipe)) {
                 RemoveItemData data(pItem, 1);
                 data.kStackData.Add(0);
@@ -141,6 +141,6 @@ BSContainer::ForEachResult lambda_5211d43015a6aeaf6b12b8eacc684276::operator()(T
             }
         }
     }
-    return rbFound ? BSContainer::kStop : BSContainer::kContinue;
+    return bfound ? BSContainer::kStop : BSContainer::kContinue;
 }
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

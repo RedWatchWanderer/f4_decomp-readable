@@ -32,12 +32,12 @@ public:
 extern "C" void BSTArrayBase_dtor(void*);
 
 struct SmallArrBase {
-    BSTSmallArrayHeapAllocatorCore alloc;
+    BSTSmallArrayHeapAllocatorCore ExtendedBuffer;
     BSTArrayBase base;
 
     void Clear() {
-        if (alloc.GetData()) {
-            alloc.Deallocate();
+        if (ExtendedBuffer.GetData()) {
+            ExtendedBuffer.Deallocate();
             base.size = 0;
         }
     }
@@ -61,10 +61,10 @@ namespace TESAudio {
         virtual ~ScriptedMusicState();
 
         uint64_t pad08;
-        SmallArrBase arr10;
+        SmallArrBase CurrentTypesA;
     };
 
     ScriptedMusicState::~ScriptedMusicState() {
-        arr10.Clear();
+        CurrentTypesA.Clear();
     }
 }

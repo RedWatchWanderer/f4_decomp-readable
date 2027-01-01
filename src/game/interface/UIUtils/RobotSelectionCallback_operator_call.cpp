@@ -403,7 +403,7 @@ struct RobotSelectionCallback {
     virtual void operator()(char acButtonPressed);
     uint8_t pad08[0x8];
     Actor** robots;
-    uint32_t robotCapacity;
+    uint32_t NearbyRobots_iAllocSize;
     uint32_t pad1c;
     uint32_t robotCount;
     uint32_t pad24;

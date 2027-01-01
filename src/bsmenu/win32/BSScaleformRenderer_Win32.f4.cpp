@@ -668,7 +668,7 @@ public:
 struct BSScaleformRenderer
 {
     char pad00[0x60];
-    HAL* target;   // 0x60
+    HAL* spRenderConfig;   // 0x60
 
     void BSScaleformRenderer_BeginFrame();
 };
@@ -676,7 +676,7 @@ struct BSScaleformRenderer
 void BSScaleformRenderer::BSScaleformRenderer_BeginFrame()
 {
     MemoryScope scope(0x45);
-    target->BeginFrame();
+    spRenderConfig->BeginFrame();
 }
 }   // namespace ns_BSScaleformRenderer_BeginFrame
 
@@ -703,7 +703,7 @@ extern void* Scaleform_Render_Renderer2D_GetContextNotify(void* apRenderer);
 struct BSScaleformRenderer
 {
     char pad[0x58];
-    void* pRenderer; // Scaleform::Ptr<Render::Renderer2D>::pObject  // src: PDB 1.10.155
+    void* spRenderer; // Scaleform::Ptr<Render::Renderer2D>::pObject  // src: PDB 1.10.155
 
     // BSScaleformRenderer::DisplayMovie  // src: PDB 1.10.155
     bool DisplayMovie(void* apDisplayHandle, bool abRenderMenu);
@@ -724,12 +724,12 @@ bool BSScaleformRenderer::DisplayMovie(void* arDisplayHandle, bool abRenderMenu)
 
     BSGraphics_CheckCurrentThread();
 
-    void* contextNotify = Scaleform_Render_Renderer2D_GetContextNotify(pRenderer);
+    void* contextNotify = Scaleform_Render_Renderer2D_GetContextNotify(spRenderer);
     bool captured = Scaleform_Render_ContextImpl_RTHandle_NextCapture(arDisplayHandle, contextNotify);
 
     if (captured && abRenderMenu)
     {
-        void* renderer = pRenderer;
+        void* renderer = spRenderer;
         void* renderEntry = Scaleform_Render_ContextImpl_RTHandle_GetRenderEntry(arDisplayHandle);
         Scaleform_Render_Renderer2D_Display(renderer, renderEntry);
     }
@@ -785,9 +785,9 @@ private:
     RenderTargetData(RenderBuffer*, ID3D11View*, DepthStencilBuffer*, ID3D11View*);
 
     const void* vtable;
-    RenderBuffer* buffer;
-    DepthStencilBuffer* depthStencil;
-    void* auxiliaryData;
+    RenderBuffer* pBuffer;
+    DepthStencilBuffer* pDepthStencilBuffer;
+    void* CacheID;
     ID3D11View* renderTargetView;
     ID3D11View* depthStencilView;
 };
@@ -811,9 +811,9 @@ void RenderTargetData::UpdateData(RenderBuffer* buffer, ID3D11View* prt, DepthSt
                 data->depthStencilView->Release();
             if (pdsb)
                 pdsb->AddRef();
-            if (data->depthStencil)
-                data->depthStencil->Release();
-            data->depthStencil = pdsb;
+            if (data->pDepthStencilBuffer)
+                data->pDepthStencilBuffer->Release();
+            data->pDepthStencilBuffer = pdsb;
             data->depthStencilView = pdss;
             data->renderTargetView = prt;
         }

@@ -484,7 +484,7 @@ private:
 
 public:
     enum { kActor = 0x41 };
-    uint8_t formType;
+    uint8_t cFormType;
 
 private:
     char precedingKeywordForm[0x35];
@@ -497,23 +497,23 @@ private:
     char precedingBaseObject[0x80];
 
 public:
-    TESBoundObject* baseObject;
+    TESBoundObject* data_pObjectReference;
 
 private:
     char precedingExtraList[0x18];
 
 public:
-    ExtraDataList* extraList;
+    ExtraDataList* spExtraList;
 
     bool IsDead(bool checkPending) const { return functions->IsDead(this, checkPending); }
     bool IsFurniture() const;
     TESBoundObject* GetBaseObject() const
     {
-        const TESObjectREFR* actor = formType == kActor ? this : nullptr;
+        const TESObjectREFR* actor = cFormType == kActor ? this : nullptr;
         if (actor) {
             return static_cast<TESBoundObject*>(ResolveExtraOrBaseReferenceData(this));
         }
-        return baseObject;
+        return data_pObjectReference;
     }
     BSExtraData* GetExtraData(uint8_t) const;
 };
@@ -565,7 +565,7 @@ bool CanProduce(TESObjectREFR& arRefr)
     bool canSupplyResources;
     bool canProduce = !ItemNeedsRepair(&arRefr);
     if (canProduce && arRefr.keywords.HasKeyword(WorkShopObject_DO_pForm, nullptr)) {
-        const TESObjectREFR* actor = static_cast<const TESObjectREFR*>(ResolveType41FormFromExtraData(arRefr.extraList));
+        const TESObjectREFR* actor = static_cast<const TESObjectREFR*>(ResolveType41FormFromExtraData(arRefr.spExtraList));
         canProduce = actor && !actor->IsDead(false);
     }
 
@@ -582,7 +582,7 @@ bool CanProduce(TESObjectREFR& arRefr)
         if (arRefr.actorValues.GetBaseActorValue(powerRequired) != 0.0f) {
             return false;
         }
-        TESObjectREFR* pworkshop = arRefr.extraList->GetLinkedRef(Workshop_WorkshopItemKeyword_pForm, true);
+        TESObjectREFR* pworkshop = arRefr.spExtraList->GetLinkedRef(Workshop_WorkshopItemKeyword_pForm, true);
         if (!pworkshop) {
             return false;
         }
@@ -632,20 +632,20 @@ struct ActorValueOwner
 
 struct ResourceDamageVisitor
 {
-    float* pResult;
-    const ActorValueInfo* pResource;
+    float* fresult;
+    const ActorValueInfo* arResource;
 };
 
 struct TESObjectREFR
 {
     void* formVtable;                        // +0x00 TESForm
-    void* sourceFiles;                       // +0x08
-    uint32_t formFlags;                      // +0x10
-    uint32_t formID;                         // +0x14
-    uint16_t inGameFormFlags;                // +0x18
-    uint8_t formType;                        // +0x1a
+    void* SourceFiles;                       // +0x08
+    uint32_t iFormFlags;                      // +0x10
+    uint32_t iFormID;                         // +0x14
+    uint16_t sInGameFormFlags;                // +0x18
+    uint8_t cFormType;                        // +0x1a
     void* handleRefVtable;                   // +0x20
-    uint32_t handleRefCount;                 // +0x28
+    uint32_t m_uiRefCount;                 // +0x28
     void* activateEventSinkVtable;           // +0x30
     void* deathEventSinkVtable;              // +0x38
     void* stopHitEventSinkVtable;            // +0x40
@@ -653,7 +653,7 @@ struct TESObjectREFR
     void* animGraphHolderVtable;             // +0x50
     ActorValueOwner actorValues;   // +0x58
     uint8_t referenceState[0xa0];            // +0x60
-    void* extraList;                         // +0x100
+    void* spExtraList;                         // +0x100
 };
 
 extern void* Workshop_WorkshopItemKeyword_pForm;
@@ -666,9 +666,9 @@ float Workshop_GetWorkshopResourceDamage(TESObjectREFR& arWorkshop, const ActorV
     if (arWorkshop.actorValues.GetBaseActorValue(arResource) != 0.0f)
     {
         ResourceDamageVisitor visitor;
-        visitor.pResult = &fresult;
-        visitor.pResource = &arResource;
-        ExtraDataList_ForEachLinkedRefChild_lambda_cd295c8a(arWorkshop.extraList, &visitor, Workshop_WorkshopItemKeyword_pForm);
+        visitor.fresult = &fresult;
+        visitor.arResource = &arResource;
+        ExtraDataList_ForEachLinkedRefChild_lambda_cd295c8a(arWorkshop.spExtraList, &visitor, Workshop_WorkshopItemKeyword_pForm);
     }
     return fresult;
 }
@@ -1027,9 +1027,9 @@ struct ReferenceTable
 struct SnapPoint
 {
     char objectHeader[0x10];
-    BSFixedString name;
-    NiQuaternion rotation;
-    NiPoint3 position;
+    BSFixedString Name;
+    NiQuaternion Rot;
+    NiPoint3 Pos;
 };
 
 namespace BSContainer
@@ -1051,18 +1051,18 @@ extern const float real_3c23d70a;
 
 struct lambda_251b328ca0810e9aa5057e781d3511e9
 {
-    TESObjectREFR* refr;
-    TESObjectREFR* const* pSourceRefr;
-    SnapPoint* const* pSourceSnap;
-    bool* pConnected;
-    SnapPoint* const* pItemSnap;
-    int* pNameMatches;
-    const NiMatrix3* pItemRot;
-    const NiPoint3* pItemEuler;
-    bool* pResult;
-    const float* pMaxDistSq;
-    bhkWorld* const* ppWorld;
-    int* pRejectedMatches;
+    TESObjectREFR* arTarget;
+    TESObjectREFR* const* apSnappedItem;
+    SnapPoint* const* arspSnappedToPoint;
+    bool* bfoundTargetPoint;
+    SnapPoint* const* arspItemSnapPoint;
+    int* uiMatchingPoints;
+    const NiMatrix3* ktargetRotateM;
+    const NiPoint3* kitemRotate;
+    bool* bresult;
+    const float* fradiusSquared;
+    bhkWorld* const* pphysicsWorld;
+    int* uiRejectedPoints;
     // The argument holds one pointer, read through the incoming reference.
     BSContainer::ForEachResult operator()(SnapPoint* const& arspTargetSnapPoint) const;
 };
@@ -1071,18 +1071,18 @@ struct lambda_251b328ca0810e9aa5057e781d3511e9
 BSContainer::ForEachResult lambda_251b328ca0810e9aa5057e781d3511e9::operator()(
     SnapPoint* const& arspTargetSnapPoint) const
 {
-    if (refr == *pSourceRefr && arspTargetSnapPoint == *pSourceSnap)
+    if (arTarget == *apSnappedItem && arspTargetSnapPoint == *arspSnappedToPoint)
     {
-        *pConnected = true;
+        *bfoundTargetPoint = true;
     }
-    else if (ConnectPointNamesMatch(&(*pItemSnap)->name, &arspTargetSnapPoint->name))
+    else if (ConnectPointNamesMatch(&(*arspItemSnapPoint)->Name, &arspTargetSnapPoint->Name))
     {
-        ++*pNameMatches;
-        const SnapPoint* item = *pItemSnap;
-        const NiPoint3& targetPoint = arspTargetSnapPoint->position;
-        NiPoint3 diff = item->position - targetPoint;
-        const ReferenceTable* table = *reinterpret_cast<const ReferenceTable* const*>(refr);
-        const NiTransform& world = table->Get3D(refr)->world;
+        ++*uiMatchingPoints;
+        const SnapPoint* item = *arspItemSnapPoint;
+        const NiPoint3& targetPoint = arspTargetSnapPoint->Pos;
+        NiPoint3 diff = item->Pos - targetPoint;
+        const ReferenceTable* table = *reinterpret_cast<const ReferenceTable* const*>(arTarget);
+        const NiTransform& world = table->Get3D(arTarget)->world;
         __declspec(align(16)) NiPoint3A translate;
         translate.x = world.m_Translate.x;
         translate.y = world.m_Translate.y;
@@ -1102,13 +1102,13 @@ BSContainer::ForEachResult lambda_251b328ca0810e9aa5057e781d3511e9::operator()(
         targetPointWS.y = _mm_cvtss_f32(_mm_shuffle_ps(ws, ws, 0x55));
         targetPointWS.z = _mm_cvtss_f32(_mm_shuffle_ps(ws, ws, 0xaa));
         NiMatrix3 targetPointRotLS;
-        arspTargetSnapPoint->rotation.ToRotation(targetPointRotLS);
+        arspTargetSnapPoint->Rot.ToRotation(targetPointRotLS);
         {
             NiMatrix3 targetPointRotateWS;
             const AxisValue first = _mm_load_ps(targetPointRotLS.m_pEntry[0].m_pt);
-            const AxisValue xAxis = _mm_load_ps(pItemRot->m_pEntry[0].m_pt);
-            const AxisValue yAxis = _mm_load_ps(pItemRot->m_pEntry[1].m_pt);
-            const AxisValue zAxis = _mm_load_ps(pItemRot->m_pEntry[2].m_pt);
+            const AxisValue xAxis = _mm_load_ps(ktargetRotateM->m_pEntry[0].m_pt);
+            const AxisValue yAxis = _mm_load_ps(ktargetRotateM->m_pEntry[1].m_pt);
+            const AxisValue zAxis = _mm_load_ps(ktargetRotateM->m_pEntry[2].m_pt);
             const AxisValue second = _mm_load_ps(targetPointRotLS.m_pEntry[1].m_pt);
             const AxisValue& firstY = first.splat<1>();
             const AxisValue& firstX = first.splat<0>();
@@ -1133,16 +1133,16 @@ BSContainer::ForEachResult lambda_251b328ca0810e9aa5057e781d3511e9::operator()(
         NiMatrix3 itemRotInv;
         targetPointRotLS.Inverse(itemRotInv);
         NiMatrix3 diffRot;
-        diffRot = product(itemRotInv, *pItemRot);
+        diffRot = product(itemRotInv, *ktargetRotateM);
         NiPoint3 eulerDiff;
         diffRot.ToEulerAnglesZXY(eulerDiff.z, eulerDiff.x, eulerDiff.y);
-        *pResult = diff.Dot(diff) <= *pMaxDistSq &&
-                   fabsf(eulerDiff.z - DEG_180_Workshop - pItemEuler->z) < real_3c23d70a &&
-                   !GetSnappedReference_Workshop(*refr, targetPointWS, **ppWorld, 4.0f);
-        if (!*pResult)
-            ++*pRejectedMatches;
+        *bresult = diff.Dot(diff) <= *fradiusSquared &&
+                   fabsf(eulerDiff.z - DEG_180_Workshop - kitemRotate->z) < real_3c23d70a &&
+                   !GetSnappedReference_Workshop(*arTarget, targetPointWS, **pphysicsWorld, 4.0f);
+        if (!*bresult)
+            ++*uiRejectedPoints;
     }
-    return *pResult ? BSContainer::kStop : BSContainer::kContinue;
+    return *bresult ? BSContainer::kStop : BSContainer::kContinue;
 }
 }   // namespace ns_Workshop_lambda_251b328c_operator_call
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -1165,10 +1165,10 @@ public:
 
 struct lambda_0c7c8bb89cd00506b9e868a4b338ae87
 {
-    const bool& useScaledCount;
+    const bool& abRepair;
     TESObjectREFR* const& inventory;
-    unsigned char& hasMaterials;
-    unsigned int& buildLimit;
+    unsigned char& bhasAll;
+    unsigned int& uiminimumBuildCount;
 
     unsigned int operator()(TESForm* apForm, unsigned int auiCount) const;
 };
@@ -1177,7 +1177,7 @@ struct lambda_0c7c8bb89cd00506b9e868a4b338ae87
 unsigned int lambda_0c7c8bb89cd00506b9e868a4b338ae87::operator()(TESForm* apForm, unsigned int auiCount) const
 {
     unsigned int requiredCount;
-    if (useScaledCount) {
+    if (abRepair) {
         float minimum = 1.0f;
         float scaledCount = static_cast<float>(auiCount) * Workshop_fWorkshopRepairComponentMult_uValue_str;
         if (scaledCount >= minimum)
@@ -1199,16 +1199,16 @@ unsigned int lambda_0c7c8bb89cd00506b9e868a4b338ae87::operator()(TESForm* apForm
             uihas += inventory->GetComponentItemCount(static_cast<BGSComponent*>(apForm), true);
 
         if (uihas < requiredCount) {
-            hasMaterials = static_cast<unsigned char>(unavailable);
+            bhasAll = static_cast<unsigned char>(unavailable);
         } else {
             const float ratio = static_cast<float>(uihas) / static_cast<float>(requiredCount);
             unsigned int affordable = static_cast<unsigned int>(floorf(ratio));
-            if (buildLimit < affordable)
-                affordable = buildLimit;
-            buildLimit = affordable;
+            if (uiminimumBuildCount < affordable)
+                affordable = uiminimumBuildCount;
+            uiminimumBuildCount = affordable;
         }
     }
-    return hasMaterials != unavailable;
+    return bhasAll != unavailable;
 }
 }   // namespace ns_Workshop_lambda_0c7c8bb8_operator_call
 
@@ -1233,20 +1233,20 @@ float SplineUtils_GetSplineSlack(float afLengthSquared)
 
 // @f4 0x140200590  shared/misc/Workshop.cpp:1576
 namespace ns_Workshop_lambda_7cb17451_operator_call {
-struct MarkerPoint {
+struct NiPoint3 {
   float x, y, z;
-  MarkerPoint() {}
-  MarkerPoint(float a, float b, float c) : x(a), y(b), z(c) {}
-  MarkerPoint &operator=(const MarkerPoint &rhs) {
+  NiPoint3() {}
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3 &operator=(const NiPoint3 &rhs) {
     x = rhs.x;
     y = rhs.y;
     z = rhs.z;
     return *this;
   }
 };
-struct __declspec(align(16)) MarkerVector : MarkerPoint {
-  MarkerVector(float a, float b, float c) : MarkerPoint(a, b, c) {}
-  MarkerVector(const MarkerPoint &p) : MarkerPoint(p.x, p.y, p.z) {}
+struct __declspec(align(16)) MarkerVector : NiPoint3 {
+  MarkerVector(float a, float b, float c) : NiPoint3(a, b, c) {}
+  MarkerVector(const NiPoint3 &p) : NiPoint3(p.x, p.y, p.z) {}
   MarkerVector(__m128 v) { _mm_store_ps(&x, v); }
   MarkerVector operator+(const MarkerVector &p) const {
     return _mm_add_ps(packed(), p.packed());
@@ -1256,95 +1256,95 @@ struct __declspec(align(16)) MarkerVector : MarkerPoint {
   }
   __m128 packed() const { return _mm_load_ps(&x); }
 };
-struct __declspec(align(16)) MarkerMatrix {
-  float rotation[3][4];
-  MarkerVector operator*(const MarkerPoint &v) const {
+struct __declspec(align(16)) NiMatrix3 {
+  float m_pEntry[3][4];
+  MarkerVector operator*(const NiPoint3 &v) const {
     return MarkerVector(
-        v.x * rotation[0][0] + v.y * rotation[1][0] + v.z * rotation[2][0],
-        v.x * rotation[0][1] + v.y * rotation[1][1] + v.z * rotation[2][1],
-        v.x * rotation[0][2] + v.y * rotation[1][2] + v.z * rotation[2][2]);
+        v.x * m_pEntry[0][0] + v.y * m_pEntry[1][0] + v.z * m_pEntry[2][0],
+        v.x * m_pEntry[0][1] + v.y * m_pEntry[1][1] + v.z * m_pEntry[2][1],
+        v.x * m_pEntry[0][2] + v.y * m_pEntry[1][2] + v.z * m_pEntry[2][2]);
   }
 };
-struct MarkerTransform {
-  MarkerMatrix rotation;
-  MarkerPoint translation;
-  float scale;
-  MarkerPoint apply(const MarkerPoint &v) const {
-    return (rotation * v) * scale + MarkerVector(translation);
+struct NiTransform {
+  NiMatrix3 m_Rotate;
+  NiPoint3 m_Translate;
+  float m_fScale;
+  NiPoint3 apply(const NiPoint3 &v) const {
+    return (m_Rotate * v) * m_fScale + MarkerVector(m_Translate);
   }
-  MarkerVector NiTransform_operator_mul_NiPoint3(const MarkerPoint &) const;
+  MarkerVector NiTransform_operator_mul_NiPoint3(const NiPoint3 &) const;
 };
-struct MarkerNode {
+struct NiNode {
   char sceneState[0x70];
-  MarkerTransform world;
+  NiTransform m_kWorld;
 };
 struct SceneOwner;
 struct SceneOwnerMethods {
   void *baseMethods[4];
-  MarkerNode *(*getNode)(SceneOwner *);
+  NiNode *(*getNode)(SceneOwner *);
 };
 struct SceneOwner {
   SceneOwnerMethods *methods;
 };
-struct MarkerForm {
+struct TESObjectREFR {
   char formState[0x1a];
-  unsigned char type;
+  unsigned char cFormType;
 };
-struct MarkerActor : MarkerForm {
+struct MarkerActor : TESObjectREFR {
   enum { FormType = 65 };
 };
 struct Marker {
   void *methods;
-  void *parentName;
-  void *type;
-  float orientation[4];
-  MarkerPoint position;
+  void *ParentName;
+  void *Name;
+  float Rot[4];
+  NiPoint3 Pos;
 };
 struct MarkerSearch {
-  bool *present;
+  bool *arHasLinks;
   SceneOwner **owner;
-  MarkerForm **reference;
-  MarkerTransform *transform;
-  MarkerPoint *point;
-  float *closestSquared;
-  unsigned *exclude;
+  TESObjectREFR **apRef;
+  NiTransform *transf;
+  NiPoint3 *arContactPoint;
+  float *closest;
+  unsigned *aPreviousLinkType;
   bool *found;
-  unsigned *closestType;
+  unsigned *arLinkType;
 };
 extern void *FixedStrings_strWorkshopPowerInputString;
 extern void *FixedStrings_strWorkshopPowerOutputString;
 extern void *FixedStrings_strWorkshopSnapPointString;
 void *BSFixedString_QString(void **);
-MarkerNode *BSConnectPoint_Parent_FindParent(Marker *, MarkerNode *, void *, MarkerNode *);
+NiNode *BSConnectPoint_Parent_FindParent(Marker *, NiNode *, void *, NiNode *);
 unsigned Workshop_lambda_7cb17451_operator_call(MarkerSearch *search, Marker *const &snapPoint) {
-  unsigned linkType = snapPoint->type == FixedStrings_strWorkshopPowerInputString   ? 1
-                  : snapPoint->type == FixedStrings_strWorkshopPowerOutputString ? 2
+  unsigned linkType = snapPoint->Name == FixedStrings_strWorkshopPowerInputString   ? 1
+                  : snapPoint->Name == FixedStrings_strWorkshopPowerOutputString ? 2
                                                   : 0;
-  if (linkType || snapPoint->type == FixedStrings_strWorkshopSnapPointString) {
-    *search->present = true;
-    MarkerNode *root = (*search->owner)->methods->getNode(*search->owner);
-    MarkerForm *form = *search->reference;
-    MarkerActor *actor = form->type == MarkerActor::FormType
+  if (linkType || snapPoint->Name == FixedStrings_strWorkshopSnapPointString) {
+    *search->arHasLinks = true;
+    NiNode *root = (*search->owner)->methods->getNode(*search->owner);
+    TESObjectREFR *form = *search->apRef;
+    MarkerActor *actor = form->cFormType == MarkerActor::FormType
                              ? static_cast<MarkerActor *>(form)
                              : 0;
-    MarkerPoint snapLocationWS;
+    NiPoint3 snapLocationWS;
     if (actor && root) {
-      MarkerNode *parent =
-          BSConnectPoint_Parent_FindParent(snapPoint, root, BSFixedString_QString(&snapPoint->parentName), 0);
+      NiNode *parent =
+          BSConnectPoint_Parent_FindParent(snapPoint, root, BSFixedString_QString(&snapPoint->ParentName), 0);
       if (parent)
-        snapLocationWS = parent->world.NiTransform_operator_mul_NiPoint3(snapPoint->position);
+        snapLocationWS = parent->m_kWorld.NiTransform_operator_mul_NiPoint3(snapPoint->Pos);
     } else
-      snapLocationWS = search->transform->apply(snapPoint->position);
-    const MarkerPoint &point = *search->point;
+      snapLocationWS = search->transf->apply(snapPoint->Pos);
+    const NiPoint3 &point = *search->arContactPoint;
     float dx = point.x - snapLocationWS.x;
     float dy = point.y - snapLocationWS.y;
     float dz = point.z - snapLocationWS.z;
     float distance = dx * dx + dy * dy + dz * dz;
-    if (distance < *search->closestSquared &&
-        (!linkType || linkType != *search->exclude)) {
+    if (distance < *search->closest &&
+        (!linkType || linkType != *search->aPreviousLinkType)) {
       *search->found = true;
-      *search->closestType = linkType;
-      *search->closestSquared = distance;
+      *search->arLinkType = linkType;
+      *search->closest = distance;
     }
   }
   return BSContainer::Continue;
@@ -1394,7 +1394,7 @@ public:
     virtual bool AddChange(uint32_t flags);
 
     char unk08[0xf8];
-    SceneNode* node;
+    SceneNode* spExtraList;
 };
 
 extern float fWorkshopWireMaxLength_uValue_str; // longest span
@@ -1429,7 +1429,7 @@ bool SplineUtils_UpdateSpline(Linker* linker, TESObjectREFR& arSpline, Path* arE
     if (squaredLimit != 0.0f)
         ratio = 1.0f - (squaredLimit - squaredLength) / squaredLimit;
     float scale = (fWorkshopSplineMaxSlack_uValue_str - fWorkshopSplineMinSlack_uValue_str) * ratio + fWorkshopSplineMinSlack_uValue_str;
-    ExtraDataList_SetBendableSplineInfo(arSpline.node, 0, &scale, &halfExtents3, 0);
+    ExtraDataList_SetBendableSplineInfo(arSpline.spExtraList, 0, &scale, &halfExtents3, 0);
     TaskQueueInterface_QueueRebuildBendableSpline(TaskQueueInterface_pInstance, &arSpline, true, 0);
     arSpline.AddChange(0x80000000);
     return !(linker && Workshop_CheckSplineIntersections(linker, &arSpline, arEndpoint0, arEndpoint1)) && Workshop_IsSplineValid(&arSpline);
@@ -1486,12 +1486,12 @@ struct Stage1Probe {
     virtual bool GetFormComponentType(void* a, void* b);
 };
 
-struct Stage0Owner {
+struct ActorValue {
     char pad_000[0x400];
-    void* field_400;
+    void* pWORKSHOP_POWER_CONNECTION;
 };
 
-Stage0Owner* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 class TESObjectREFR {
 public:
@@ -1504,8 +1504,8 @@ public:
 
 bool TESObjectREFR::PowerUtils_ItemIsPowerConnection()
 {
-    Stage0Owner* owner = BSTSingletonImplicit_ActorValue_QInstance();
-    float v = probe_58.GetFormComponentType(owner->field_400);
+    ActorValue* owner = BSTSingletonImplicit_ActorValue_QInstance();
+    float v = probe_58.GetFormComponentType(owner->pWORKSHOP_POWER_CONNECTION);
     if (v != 0.0f || probe_50.GetFormComponentType(PowerUtils_PowerConnectionKeyword_pForm, nullptr)) {
         return true;
     }
@@ -1700,31 +1700,31 @@ extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 
 struct Cls {
-    uint8_t* flag;
+    uint8_t* foundConnector;
 };
 
-struct Arg {
-    uint32_t unk00;
-    uint32_t unk04;
+struct PowerUtils_GridConnection {
+    uint32_t uiConnection;
+    uint32_t uiConnector;
 };
 
-extern "C" bool Workshop_lambda_188a7328_operator_call(Cls* self, Arg* arGridConnection)
+extern "C" bool Workshop_lambda_188a7328_operator_call(Cls* self, PowerUtils_GridConnection* arGridConnection)
 {
-    uint8_t* p = self->flag;
-    *p = (arGridConnection->unk04 != 0);
-    if (*self->flag == 0) {
-        void* rdi = TESForm_GetFormByNumericID(arGridConnection->unk00);
+    uint8_t* p = self->foundConnector;
+    *p = (arGridConnection->uiConnector != 0);
+    if (*self->foundConnector == 0) {
+        void* rdi = TESForm_GetFormByNumericID(arGridConnection->uiConnection);
         if (rdi != nullptr) {
             void* rax = BSTSingletonImplicit_ActorValue_QInstance();
             void** vtbl = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(rdi) + 0x58);
             void* rdx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x3f8);
             float f = reinterpret_cast<float(*)(void*, void*)>(vtbl[1])(reinterpret_cast<uint8_t*>(rdi) + 0x58, rdx);
             if (f != 0.0f) {
-                *self->flag = 1;
+                *self->foundConnector = 1;
             }
         }
     }
-    return *self->flag == 0;
+    return *self->foundConnector == 0;
 }
 }   // namespace ns_Workshop_lambda_188a7328_operator_call
 
@@ -1801,13 +1801,13 @@ struct ActorTurret
 
 struct PowerOnEvent
 {
-    void* pItem;
-    void* pPowerSource;
+    void* spItem;
+    void* spPowerSource;
 };
 
 struct PowerOffEvent
 {
-    void* pReference;
+    void* spItem;
 };
 } // namespace
 
@@ -1849,13 +1849,13 @@ void UpdateReferencePower(TESObjectREFR& arReference, bool abDeactivated) // src
         if (abDeactivated)
         {
             PowerOffEvent offEvent;
-            offEvent.pReference = ref;
+            offEvent.spItem = ref;
             _InterlockedIncrement(&ref->handleRef.m_uiRefCount);
             void* source = Workshop_QSource_Workshop_PowerOffEvent();
             BSTEventSource_Workshop_PowerOffEvent_Notify(source, &offEvent);
-            if (offEvent.pReference != nullptr)
+            if (offEvent.spItem != nullptr)
             {
-                BSHandleRefObject* handle = (BSHandleRefObject*)((char*)offEvent.pReference + 0x20);
+                BSHandleRefObject* handle = (BSHandleRefObject*)((char*)offEvent.spItem + 0x20);
                 if ((_InterlockedDecrement(&handle->m_uiRefCount) & 0x3ff) == 0)
                     handle->DeleteThis();
             }
@@ -1864,20 +1864,20 @@ void UpdateReferencePower(TESObjectREFR& arReference, bool abDeactivated) // src
         else
         {
             PowerOnEvent onEvent;
-            onEvent.pItem = ref;
+            onEvent.spItem = ref;
             _InterlockedIncrement(&ref->handleRef.m_uiRefCount);
-            onEvent.pPowerSource = nullptr;
+            onEvent.spPowerSource = nullptr;
             void* source = Workshop_QSource_Workshop_PowerOnEvent();
             BSTEventSource_Workshop_PowerOnEvent_Notify(source, &onEvent);
-            if (onEvent.pPowerSource != nullptr)
+            if (onEvent.spPowerSource != nullptr)
             {
-                BSHandleRefObject* handle = (BSHandleRefObject*)((char*)onEvent.pPowerSource + 0x20);
+                BSHandleRefObject* handle = (BSHandleRefObject*)((char*)onEvent.spPowerSource + 0x20);
                 if ((_InterlockedDecrement(&handle->m_uiRefCount) & 0x3ff) == 0)
                     handle->DeleteThis();
             }
-            if (onEvent.pItem != nullptr)
+            if (onEvent.spItem != nullptr)
             {
-                BSHandleRefObject* handle = (BSHandleRefObject*)((char*)onEvent.pItem + 0x20);
+                BSHandleRefObject* handle = (BSHandleRefObject*)((char*)onEvent.spItem + 0x20);
                 if ((_InterlockedDecrement(&handle->m_uiRefCount) & 0x3ff) == 0)
                     handle->DeleteThis();
             }
@@ -2338,19 +2338,19 @@ struct Owner
 
 struct Context
 {
-    Owner* owner;         // 0x00
-    bool* negate;                   // 0x08
+    Owner* arTurret;         // 0x00
+    bool* destroyed;                   // 0x08
 };
 
 int Workshop_lambda_fda6ddcd_operator_call(Context* ctx, void* arInfo)
 {
-    float value = ctx->owner->target.GetValue();
+    float value = ctx->arTurret->target.GetValue();
     if (value != 0.0f)
     {
-        if (*ctx->negate)
-            ctx->owner->target.Subtract(2, arInfo, -value);
+        if (*ctx->destroyed)
+            ctx->arTurret->target.Subtract(2, arInfo, -value);
         else
-            ctx->owner->target.Add(arInfo, value);
+            ctx->arTurret->target.Add(arInfo, value);
     }
     return BSContainer::Continue;
 }
@@ -2389,20 +2389,20 @@ public:
 struct ResetDamageVisitor {
     int Workshop_lambda_73807de3_operator_call(const ActorValueInfo& arInfo) const;
 
-    ObjectReference& ref;
-    const bool& clearDamage;
-    const bool& restoreDamage;
+    ObjectReference& arReference;
+    const bool& aDestroyed;
+    const bool& aRepaired;
 };
 
 int ResetDamageVisitor::Workshop_lambda_73807de3_operator_call(const ActorValueInfo& arInfo) const
 {
-    float fbase = ref.GetActorValueOwner().GetBaseActorValue(arInfo);
+    float fbase = arReference.GetActorValueOwner().GetBaseActorValue(arInfo);
     if (fbase != 0.0f) {
-        float damage = ref.GetActorValueOwner().GetModifier(ACTOR_VALUE_MODIFIER_DAMAGE, arInfo);
-        if (clearDamage && damage == 0.0f) {
-            ref.GetActorValueOwner().ModActorValue(ACTOR_VALUE_MODIFIER_DAMAGE, arInfo, -fbase);
-        } else if (restoreDamage && damage < 0.0f) {
-            ref.GetActorValueOwner().RestoreActorValue(arInfo, 1.0f - damage);
+        float damage = arReference.GetActorValueOwner().GetModifier(ACTOR_VALUE_MODIFIER_DAMAGE, arInfo);
+        if (aDestroyed && damage == 0.0f) {
+            arReference.GetActorValueOwner().ModActorValue(ACTOR_VALUE_MODIFIER_DAMAGE, arInfo, -fbase);
+        } else if (aRepaired && damage < 0.0f) {
+            arReference.GetActorValueOwner().RestoreActorValue(arInfo, 1.0f - damage);
         }
     }
     return BSContainer::Continue;
@@ -2477,24 +2477,24 @@ inline bool CanClampActor(const TESObjectREFR* apRef) {
 
 
 struct WorkshopValueVisitor {
-    NiPointer<TESObjectREFR>& rpSource;
-    NiPointer<TESObjectREFR>& rpTarget;
+    NiPointer<TESObjectREFR>& spitem;
+    NiPointer<TESObjectREFR>& __this;
 
     BSContainer::ForEachResult Workshop_lambda_b030d93a_operator_call(const ActorValueInfo& arInfo) const;
 };
 
 // src: PC_PDB_2019 0x140210840
 BSContainer::ForEachResult WorkshopValueVisitor::Workshop_lambda_b030d93a_operator_call(const ActorValueInfo& arInfo) const {
-    float fbase = rpSource->GetBaseActorValue(arInfo);
-    if (rpSource->AsActor() && CanClampActor(rpSource)) {
+    float fbase = spitem->GetBaseActorValue(arInfo);
+    if (spitem->AsActor() && CanClampActor(spitem)) {
         if (&arInfo == WorkshopPopulation_DO_pForm && fbase > 1.0f) {
             fbase = 1.0f;
         }
     }
     if (fbase != 0.0f) {
-        rpTarget->ModBaseActorValue(arInfo, fbase);
-        if (!Workshop::CanProduce(*rpSource)) {
-            rpTarget->ModActorValue(kAVMod_Damage, arInfo, -fbase);
+        __this->ModBaseActorValue(arInfo, fbase);
+        if (!Workshop::CanProduce(*spitem)) {
+            __this->ModActorValue(kAVMod_Damage, arInfo, -fbase);
         }
     }
     return BSContainer::kContinue;
@@ -2581,8 +2581,8 @@ PowerGrid* Workshop_ExtraData_GetPowerGrid(WorkshopExtraData* pExtraData, TESObj
 
 struct WorkshopLambda
 {
-    bool* pResult;
-    WorkshopExtraData** ppExtraData;
+    bool* allReceiversPowered;
+    WorkshopExtraData** pworkbenchExtra;
     int Workshop_lambda_62556a53_operator_call(const uint32_t& arhItem) const throw();
 };
 
@@ -2600,12 +2600,12 @@ int WorkshopLambda::Workshop_lambda_62556a53_operator_call(const uint32_t& arhIt
             const ActorValueInfo& info = *BSTSingletonImplicit_ActorValue_QInstance().pPowerRequired;
             if (owner->GetBaseActorValue(info) > 0.0f)
             {
-                bool hasGrid = Workshop_ExtraData_GetPowerGrid(*ppExtraData, *spitem) != 0;
-                *pResult &= hasGrid;
+                bool hasGrid = Workshop_ExtraData_GetPowerGrid(*pworkbenchExtra, *spitem) != 0;
+                *allReceiversPowered &= hasGrid;
             }
         }
     }
-    return *pResult ? 1 : 0;
+    return *allReceiversPowered ? 1 : 0;
 }
 }   // namespace ns_Workshop_lambda_62556a53_operator_call
 
@@ -2639,7 +2639,7 @@ public:
 class Owner
 {
 public:
-    TESObjectREFR** unk00;
+    TESObjectREFR** sproot;
 };
 
 typedef void* (*GetFn)(TESObjectREFR*);
@@ -2662,7 +2662,7 @@ int Workshop_lambda_d1f6400f_operator_call(Owner* owner, TESObjectREFR* apRefr)
     }
     if (!((GetFn)apRefr->vtable[0x460 / 8])(apRefr))
         return BSContainer::Continue;
-    TESObjectREFR* cur = *owner->unk00;
+    TESObjectREFR* cur = *owner->sproot;
     if (cur == apRefr)
         return BSContainer::Continue;
     if (cur && !Workshop::CheckSplineConnectionDistance(*cur, *apRefr))
@@ -2760,7 +2760,7 @@ namespace ns_Workshop_CheckPlayerPosition {
 
 namespace Workshop {
 struct BuildableAreaEvent {
-    bool outsideBuildableArea;
+    bool bExit;
 };
 }
 
@@ -3097,9 +3097,9 @@ struct AdjacencyTable {
 };
 
 struct ConnectionVisitor {
-  const TESObjectREFR *pOther;
-  bool *pDirectConnection;
-  bool *pResult;
+  const TESObjectREFR *arRefr0;
+  bool *directConnection;
+  bool *result;
 };
 struct ReverseConnectionVisitor {
   const TESObjectREFR *pOther;
@@ -3168,18 +3168,18 @@ extern float Workshop_fPointInFrustumRadius_uValue_str; // Placement frustum mar
 namespace Workshop {
 struct PlacementItemData {
     char precedingData[0x80];
-    float groundOffset;
-    float baseHeightOffset;
+    float SinkDepth;
+    float ZOffset;
     char placementOptions[0x2D];
-    bool clampUpToGround;
-    bool raiseOnly;
+    bool ClampUp;
+    bool ForwardCast;
 };
 
 struct GroundInfo {
     char precedingData[0x38];
-    float groundHeight;
+    float GroundHeight;
     char groundHitData[0x1C];
-    bool offsetClampingBlocked;
+    bool SinkValid;
 
     bool ClampToGround(const PlacementItemData& item, NiPoint3& position, bool force);
 };
@@ -3187,30 +3187,30 @@ struct GroundInfo {
 // src: PC_PDB_2019 0x140240360
 bool GroundInfo::ClampToGround(const PlacementItemData& arItemData, NiPoint3& arLocation, bool aAlwaysDrop)
 {
-    if (arItemData.clampUpToGround) {
-        if (arLocation.z - arItemData.baseHeightOffset >= groundHeight) {
+    if (arItemData.ClampUp) {
+        if (arLocation.z - arItemData.ZOffset >= GroundHeight) {
             return false;
         }
-        arLocation.z = groundHeight + arItemData.baseHeightOffset;
+        arLocation.z = GroundHeight + arItemData.ZOffset;
         return false;
     }
 
-    if (arItemData.groundOffset != 0.0f && offsetClampingBlocked) {
+    if (arItemData.SinkDepth != 0.0f && SinkValid) {
         return false;
     }
 
-    if (groundHeight > -FLT_MAX) {
-        if (!aAlwaysDrop && arLocation.z - arItemData.baseHeightOffset - groundHeight > fHk2BSScaleSC_Workshop * Workshop_fDropModeCastDist_uValue_str) {
+    if (GroundHeight > -FLT_MAX) {
+        if (!aAlwaysDrop && arLocation.z - arItemData.ZOffset - GroundHeight > fHk2BSScaleSC_Workshop * Workshop_fDropModeCastDist_uValue_str) {
             return false;
         }
 
         NiPoint3 grounded;
-        grounded.z = groundHeight + arItemData.baseHeightOffset;
+        grounded.z = GroundHeight + arItemData.ZOffset;
         grounded.x = arLocation.x;
         grounded.y = arLocation.y;
         if (aAlwaysDrop || !(fabsf(arLocation.z - grounded.z) >= 10.0f) ||
             PointInFrustum(grounded, Main_WorldRootCamera(), Workshop_fPointInFrustumRadius_uValue_str)) {
-            if (!arItemData.raiseOnly || grounded.z > arLocation.z) {
+            if (!arItemData.ForwardCast || grounded.z > arLocation.z) {
                 arLocation.z = grounded.z;
                 return true;
             }
@@ -3558,24 +3558,24 @@ struct MatchingConnectPoint
     char pad00[8];
     ParentPointer spConnectPoint;     // 0x08
     char pad10[0x10];
-    NiTransform SnapPointTransf;        // 0x20
+    NiTransform ConnectPointTransf;        // 0x20
     float fDistance;                            // 0x60
     char pad64[0xc];
 };
 
-struct CandidateArray
+struct BSTArray_Workshop_MatchingConnectPoint_ptr
 {
-    MatchingConnectPoint** data;
-    uint32_t capacity;
+    MatchingConnectPoint** pBuffer;
+    uint32_t iAllocSize;
     char pad0c[4];
-    uint32_t size;
+    uint32_t iSize;
     char pad14[0xc];
 };
 
 struct hknpClosestConnectPointCollector
 {
     char pad000[0x420];
-    CandidateArray CandidatesA;                 // 0x420
+    BSTArray_Workshop_MatchingConnectPoint_ptr CandidatesA;                 // 0x420
     MatchingConnectPoint ClosestConnectPoint;   // 0x440
 
     bool Workshop_hknpClosestConnectPointCollector_getClosestSnapPointTransf(NiTransform& arTransfOut, ParentPointer& arClosestItemPoint, unsigned int aCandidateIndex) const;
@@ -3587,13 +3587,13 @@ bool hknpClosestConnectPointCollector::Workshop_hknpClosestConnectPointCollector
     if (3.402823466e+38f != ClosestConnectPoint.fDistance)
     {
         const MatchingConnectPoint* point;
-        if (aCandidateIndex == 0 || aCandidateIndex > CandidatesA.size)
+        if (aCandidateIndex == 0 || aCandidateIndex > CandidatesA.iSize)
             point = &ClosestConnectPoint;
         else
-            point = CandidatesA.data[aCandidateIndex - 1];
+            point = CandidatesA.pBuffer[aCandidateIndex - 1];
         if (point)
         {
-            arTransfOut = point->SnapPointTransf;
+            arTransfOut = point->ConnectPointTransf;
             BSTSmartPointer_operator_assign_Workshop(&arClosestItemPoint, &point->spConnectPoint);
             result = true;
         }

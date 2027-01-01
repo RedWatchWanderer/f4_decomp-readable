@@ -344,11 +344,11 @@ struct hknpFirstPersonGun
 
 struct hknpWorld;
 
-struct ProjectileArray
+struct hkArray_hknpGunProjectile_ptr
 {
-    void* data;
-    uint32_t size;
-    uint32_t capacity;
+    void* m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 struct hknpProjectileGun : hknpFirstPersonGun
@@ -357,7 +357,7 @@ struct hknpProjectileGun : hknpFirstPersonGun
     float m_reloadTime;
     float m_reload;
     uint8_t pad4c[4];
-    ProjectileArray m_projectiles;
+    hkArray_hknpGunProjectile_ptr m_projectiles;
     hknpWorld* m_npWorld;
 
     hknpProjectileGun(hknpWorld* npWorld);
@@ -371,9 +371,9 @@ hknpProjectileGun::hknpProjectileGun(hknpWorld* npWorld)
     m_reloadTime = 0.3f;
     vtable = hknpProjectileGun_vftable;
     m_reload = 0.0f;
-    (&m_projectiles.capacity)[0] = 0x80000000u;
-    m_projectiles.data = nullptr;
-    (&m_projectiles.size)[0] = 0;
+    (&m_projectiles.m_capacityAndFlags)[0] = 0x80000000u;
+    m_projectiles.m_data = nullptr;
+    (&m_projectiles.m_size)[0] = 0;
     m_npWorld = npWorld;
     void* signal = hknpWorld_getEventSignal(npWorld, hknpEventType::CONTACT_IMPULSE);
     hkSignal2_subscribe_hknpProjectileGun(signal, this, hknpProjectileGun_onContactImpulseEvent, "ProjectileGun");
@@ -493,15 +493,15 @@ public:
     struct Data
     {
         uint8_t unknown008[0x40];
-        float timeRemaining;
+        float m_reload;
     };
     Data data;
 };
 
 void hknpProjectileGun_stepGun(hknpProjectileGun* object, float timeStep, hknpWorld* world, hknpBodyId characterBody, const hkTransformf& viewTransform, bool fire, bool fireRmb)
 {
-    if (object->data.timeRemaining > 0.0f)
-        object->data.timeRemaining -= timeStep;
+    if (object->data.m_reload > 0.0f)
+        object->data.m_reload -= timeStep;
     object->onUpdate(timeStep, world, characterBody, viewTransform, fire, fireRmb);
 }
 }   // namespace ns_hknpProjectileGun_stepGun
@@ -562,7 +562,7 @@ void hknpProjectileGun::onUpdate(float timeStep, hknpWorld*, hknpBodyId,
 
 // @f4 0x141f8ccd0  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:291
 namespace ns_hknpProjectileGun_onContactImpulseEvent {
-struct hknpBodyId { unsigned int m_serialAndIndex; };
+struct hknpBodyId { unsigned int m_value; };
 
 struct hknpEvent
 {
@@ -595,7 +595,7 @@ public:
 	void onContactImpulseEvent(const hknpEventHandlerInput& input, const hknpEvent& event);
 	uint8_t unk00[0x50];
 	hkArray<hknpGunProjectile*> m_projectiles;  // 50
-	hknpWorld* m_world;                      // 60
+	hknpWorld* m_npWorld;                      // 60
 };
 
 // src: PC_PDB_2019 0x141f8ccd0
@@ -605,9 +605,9 @@ void hknpProjectileGun::onContactImpulseEvent(const hknpEventHandlerInput&, cons
 	const hknpBodyId bodyIdB = event.m_bodyIds[1];
 	for (int i = m_projectiles.m_size - 1; i >= 0; i--) {
 		hknpGunProjectile* projectile = m_projectiles.m_data[i];
-		const unsigned int id = projectile->m_bodyId.m_serialAndIndex;
-		if (!(projectile->m_flags & hknpGunProjectile_Flags::DESTROYED) && (id == bodyIdA.m_serialAndIndex || id == bodyIdB.m_serialAndIndex))
-			projectile->onHit(m_world, event);
+		const unsigned int id = projectile->m_bodyId.m_value;
+		if (!(projectile->m_flags & hknpGunProjectile_Flags::DESTROYED) && (id == bodyIdA.m_value || id == bodyIdB.m_value))
+			projectile->onHit(m_npWorld, event);
 	}
 }
 }   // namespace ns_hknpProjectileGun_onContactImpulseEvent
@@ -639,23 +639,23 @@ public:
     float m_reloadTime;
     float m_reload;
     int pad4c;
-    hknpGunProjectile** m_projectilesData;
-    int m_projectilesSize;
-    int m_projectilesCap;
+    hknpGunProjectile** m_projectiles_m_data;
+    int m_projectiles_m_size;
+    int m_projectiles_m_capacityAndFlags;
     hknpWorld* m_npWorld;
 };
 
 // src: PC_PDB_2019 0x141f8cd60
 void hknpProjectileGun::clearProjectiles()
 {
-    int n = m_projectilesSize;
+    int n = m_projectiles_m_size;
     for (int i = 0; i < n; i++)
     {
-        hknpGunProjectile* p = m_projectilesData[i];
+        hknpGunProjectile* p = m_projectiles_m_data[i];
         p->destroy(m_npWorld);
         p->removeReference();
     }
-    m_projectilesSize = 0;
+    m_projectiles_m_size = 0;
 }
 }   // namespace ns_hknpProjectileGun_clearProjectiles
 
@@ -676,7 +676,7 @@ class hknpGunProjectile {
 public:
     void destroy(hknpWorld* world);
     uint8_t m_pad[0x18];
-    float m_destroyTime;   // 18
+    float m_existenceTime;   // 18
 };
 class hknpProjectileGun {
 public:
@@ -694,7 +694,7 @@ public:
     uint64_t unk40;
     uint64_t unk48;
     hkArray<hknpGunProjectile*, hkContainerHeapAllocator> m_projectiles;   // 50
-    hknpWorld* m_world;                                                     // 60
+    hknpWorld* m_npWorld;                                                     // 60
 };
 
 // src: PC_PDB_2019 0x141f8ce10
@@ -702,8 +702,8 @@ void hknpProjectileGun::destroyAgedProjectiles(float time) {
     int n = m_projectiles.getSize();
     for (int i = 0; i < n; i++) {
         hknpGunProjectile* p = m_projectiles[i];
-        if (!(time >= p->m_destroyTime))
-            p->destroy(m_world);
+        if (!(time >= p->m_existenceTime))
+            p->destroy(m_npWorld);
     }
 }
 }   // namespace ns_hknpProjectileGun_destroyAgedProjectiles
@@ -889,20 +889,20 @@ template <class T>
 struct hkArray {
     __forceinline void pushBack(const T& value);
 
-    T* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+    T* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 void hkArrayUtil_reserveMore(hkContainerHeapAllocator* allocator, void* array, int32_t elementSize);
 
 template <class T>
 __forceinline void hkArray<T>::pushBack(const T& value) {
-    if (size == (capacityAndFlags & 0x3fffffff)) {
+    if (m_size == (m_capacityAndFlags & 0x3fffffff)) {
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, this, sizeof(T));
     }
-    data[size] = value;
-    ++size;
+    m_data[m_size] = value;
+    ++m_size;
 }
 
 struct hkpWorld;
@@ -912,13 +912,13 @@ struct hknpProjectileGun {
     void hknpProjectileGun_addProjectile(hkpWorld* world, hkReferencedObject* object);
 
     uint8_t unk00[0x50];
-    hkArray<hkReferencedObject*> objects;
+    hkArray<hkReferencedObject*> m_projectiles;
 };
 
 // Adds a reference to object, stores it and registers it with the world.
 void hknpProjectileGun::hknpProjectileGun_addProjectile(hkpWorld* npWorld, hkReferencedObject* proj) {
     proj->addReference();
-    objects.pushBack(proj);
+    m_projectiles.pushBack(proj);
     hknpGunProjectile_addToWorld(proj, npWorld);
 }
 }   // namespace ns_hknpProjectileGun_addProjectile
@@ -1042,23 +1042,23 @@ template SignalType::Slot* SignalType::hkSignal2_subscribe_hknpProjectileGun<hkn
 
 // @f4 0x141f8d250  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpGunProjectile_hkContainerHeapAllocator_dtor {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hknpGunProjectile_ptr {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hknpGunProjectile_hkContainerHeapAllocator_dtor(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkArray_hknpGunProjectile_hkContainerHeapAllocator_dtor(hkArray_hknpGunProjectile_ptr* array) {
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 8);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 8);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_hknpGunProjectile_hkContainerHeapAllocator_dtor
 
@@ -1269,21 +1269,21 @@ struct hkMemoryAllocator
     virtual void bufAlloc();
     virtual void bufFree(void*, int);
 };
-struct Array
+struct hkArrayBase_hknpGunProjectile_ptr
 {
-    Element* data;
-    int count;
-    int capacity;
+    Element* m_data;
+    int m_size;
+    int m_capacityAndFlags;
     void hkArrayBase_hknpGunProjectile_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hknpGunProjectile_clearAndDeallocate(hkMemoryAllocator& alloc)
+void hkArrayBase_hknpGunProjectile_ptr::hkArrayBase_hknpGunProjectile_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
-    count = 0;
-    if ((capacity & 0x80000000) == 0)
-        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
-    data = 0;
-    capacity = 0x80000000;
+    m_size = 0;
+    if ((m_capacityAndFlags & 0x80000000) == 0)
+        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArrayBase_hknpGunProjectile_clearAndDeallocate
 
@@ -1296,14 +1296,14 @@ template<class T> inline void ConstructWithCopy(T* destination, int count, const
 }
 struct Allocator;
 extern void hkArrayUtil_reserveMore(Allocator&, void*, int);
-struct Array {
- Element* data; int count; int capacity;
+struct hkArrayBase_hknpGunProjectile_ptr {
+ Element* m_data; int m_size; int m_capacityAndFlags;
  void hkArrayBase_hknpGunProjectile_pushBack(Allocator& allocator, const Element& value);
 };
-void Array::hkArrayBase_hknpGunProjectile_pushBack(Allocator& alloc, const Element& t) {
- if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
- ConstructWithCopy(data+count,1,t);
- ++count;
+void hkArrayBase_hknpGunProjectile_ptr::hkArrayBase_hknpGunProjectile_pushBack(Allocator& alloc, const Element& t) {
+ if(m_size==(m_capacityAndFlags&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
+ ConstructWithCopy(m_data+m_size,1,t);
+ ++m_size;
 }
 }   // namespace ns_hkArrayBase_hknpGunProjectile_pushBack
 
@@ -1331,23 +1331,23 @@ void hkArrayBase_hknpGunProjectile_clear(uint32_t* fields) {
 
 // @f4 0x141f8d5d0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hknpGunProjectile_hkContainerHeapAllocator_clearAndDeallocate {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hknpGunProjectile_ptr {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hknpGunProjectile_hkContainerHeapAllocator_clearAndDeallocate(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkArray_hknpGunProjectile_hkContainerHeapAllocator_clearAndDeallocate(hkArray_hknpGunProjectile_ptr* array) {
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 8);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 8);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_hknpGunProjectile_hkContainerHeapAllocator_clearAndDeallocate
 
@@ -1371,8 +1371,8 @@ void hknpProjectileGun_onGunFired() {
 }
 
 // @f4 0x141f8d6e0  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.h:87
-struct Obj { char pad[16]; unsigned char f; void hknpGunProjectile_onHit(void*, const void*); };
-void Obj::hknpGunProjectile_onHit(void*, const void*) { f |= 2; }
+struct Obj { char pad[16]; unsigned char m_flags; void hknpGunProjectile_onHit(void*, const void*); };
+void Obj::hknpGunProjectile_onHit(void*, const void*) { m_flags |= 2; }
 
 // @f4 0x141f8d6f0  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.h:90
 // Empty stub: returns immediately without touching any state.

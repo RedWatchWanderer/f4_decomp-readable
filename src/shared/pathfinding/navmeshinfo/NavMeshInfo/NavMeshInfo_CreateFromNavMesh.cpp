@@ -208,11 +208,11 @@ struct BSNavmeshTriangle {
 };
 struct BSNavmeshTriangleEdgePortal {
   unsigned OtherMeshID;
-  unsigned short Triangle;
+  unsigned short sTriangle;
   char EdgeIndex;
 };
 struct BSNavmeshEdgeExtraInfo {
-  int Type;
+  int eType;
   BSNavmeshTriangleEdgePortal Portal;
 };
 struct BSNavmeshTriangleDoorPortal {
@@ -304,7 +304,7 @@ void NavMeshInfo::CreateFromNavMesh(const NavMesh &arNavmesh) {
       bool preferred = triangle.bPreferred;
       for (int edge = 0; edge < 3; ++edge) {
         const BSNavmeshEdgeExtraInfo *info = arNavmesh.GetEdgeExtraInfo(triangle, edge);
-        if (info && info->Type != 1) {
+        if (info && info->eType != 1) {
           const BSNavmeshTriangleEdgePortal *portal = &info->Portal;
           if (BSNavmeshTriangleEdgePortal_IsValid(portal) && portal->OtherMeshID != NavMeshID) {
             BSTSmartPointer<NavMesh> spOtherMesh;

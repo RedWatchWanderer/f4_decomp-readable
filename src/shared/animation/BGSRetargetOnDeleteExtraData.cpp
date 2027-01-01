@@ -50,13 +50,13 @@ bool BGSRetargetOnDeleteExtraData_IsCloneable()
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
-    uint8_t unk1C;
+    uint64_t m_kName;
+    uint32_t hObjectToRetarget;
+    uint8_t bShouldRetarget;
 };
 
 void BGSRetargetOnDeleteExtraData_SkipRetarget(UnkObject* self) {
-    self->unk1C = 0;
+    self->bShouldRetarget = 0;
 }
 
 // @f4 0x1400372a0  bsmain/BSQueuedResourceCollection.h:216

@@ -151,7 +151,7 @@ struct Arg2 {
 
 struct Host {
     uint64_t unk00[10];
-    uint64_t unk50;
+    uint64_t m_kModifierName;
 };
 
 extern "C" bool NiPSysModifierCtlr_InterpTargetIsCorrectType(Host* self, Arg2* arg2);
@@ -164,7 +164,7 @@ bool NiPSysEmitterSpeedCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pkTarget
         Item** pItem = &n->item;
         n = n->next;
         Item* item = *pItem;
-        if (item && item->unk10 == self->unk50) {
+        if (item && item->unk10 == self->m_kModifierName) {
             for (RTTI* r = item->GetRTTI(); r; r = r->base) {
                 if (r == (RTTI*)NiPSysEmitter_ms_RTTI) {
                     return true;
@@ -189,13 +189,13 @@ struct NiPSysEmitterSpeedCtlr
     void NiPSysEmitterSpeedCtlr_GetTargetFloatValue(uint32_t* value) const;
 
     uint8_t unk00[0x58];
-    Inner* inner; // 0x58
+    Inner* m_pkModifier; // 0x58
 };
 
 // Copies the inner object's value out.
 void NiPSysEmitterSpeedCtlr::NiPSysEmitterSpeedCtlr_GetTargetFloatValue(uint32_t* fValue) const
 {
-    *fValue = inner->value;
+    *fValue = m_pkModifier->value;
 }
 }   // namespace ns_NiPSysEmitterSpeedCtlr_GetTargetFloatValue
 
@@ -206,9 +206,9 @@ namespace ns_NiPSysEmitterSpeedCtlr_SetTargetFloatValue {
 struct Inner {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+    uint64_t m_kName;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t m_pkTarget;  // 20
     uint64_t unk28;  // 28
     uint32_t unk30;  // 30
     float    value;  // 34
@@ -226,14 +226,14 @@ struct NiPSysEmitterSpeedCtlr {
     uint64_t m_spNext;  // 40
     uint64_t m_spInterpolator;  // 48
     uint64_t m_kModifierName;  // 50
-    Inner* inner;  // 58
+    Inner* m_pkModifier;  // 58
 
     void NiPSysEmitterSpeedCtlr_SetTargetFloatValue(float a_value);
 };
 
 void NiPSysEmitterSpeedCtlr::NiPSysEmitterSpeedCtlr_SetTargetFloatValue(float fValue)
 {
-    inner->value = fValue;
+    m_pkModifier->value = fValue;
 }
 }   // namespace ns_NiPSysEmitterSpeedCtlr_SetTargetFloatValue
 
@@ -296,20 +296,20 @@ const NiRTTI* NiPSysEmitterSpeedCtlr::GetRTTI() const
 struct C {
     long long unk00;
     long long unk08;
-    long long unk10;
+    long long m_kName;
     long long unk18;
-    long long unk20;
+    long long m_pkTarget;
     long long unk28;
     unsigned char pad30;
     unsigned char pad31;
     unsigned char pad32;
     unsigned char pad33;
-    float unk34;
+    float m_fSpeed;
 };
 
 float NiPSysEmitter_GetSpeed(C* self)
 {
-    return self->unk34;
+    return self->m_fSpeed;
 }
 
 // @f4 0x141c71c30  gamebryo/corelibs/niparticle/NiPSysEmitter.inl:21

@@ -255,10 +255,10 @@ public:
 };
 extern const RefHandle BSUntypedPointerHandle_21_5_hNull;
 struct PowerLinkEndpoints {
-  RefHandle *hendpoint1;
-  unsigned *linkType1;
-  RefHandle *hendpoint2;
-  unsigned *linkType2;
+  RefHandle *arhSplineAttachPoint0;
+  unsigned *arLinkType0;
+  RefHandle *arhSplineAttachPoint1;
+  unsigned *arLinkType1;
 };
 // The visitor receives four references in capture order.
 extern void ExtraDataList_ForEachPowerLink_lambda_f072903c(ExtraDataList *, PowerLinkEndpoints &);
@@ -358,11 +358,11 @@ void CheckPowerConnection(ExtraData &arExtra, TESObjectREFR &arConnection) {
     unsigned linkType1 = 0;
     unsigned linkType2 = 0;
     PowerLinkEndpoints visit;
-    visit.hendpoint1 = &hsplineAttachPoint1;
+    visit.arhSplineAttachPoint0 = &hsplineAttachPoint1;
     ExtraDataList *links = pwire->spExtraList.pPtr;
-    visit.linkType1 = &linkType1;
-    visit.hendpoint2 = &hsplineAttachPoint2;
-    visit.linkType2 = &linkType2;
+    visit.arLinkType0 = &linkType1;
+    visit.arhSplineAttachPoint1 = &hsplineAttachPoint2;
+    visit.arLinkType1 = &linkType2;
     ExtraDataList_ForEachPowerLink_lambda_f072903c(links, visit);
     RefrPointer spendPoint1(hsplineAttachPoint1);
     RefrPointer spendPoint2(hsplineAttachPoint2);

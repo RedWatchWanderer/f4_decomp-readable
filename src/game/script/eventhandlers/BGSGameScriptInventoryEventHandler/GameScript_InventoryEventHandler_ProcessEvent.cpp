@@ -17,12 +17,12 @@ class GameVM;
 struct TESEquipEvent;
 
 struct HolotapeChatterEvent {
-  TESForm *chatterForm;
-  void *first;
+  TESForm *spRef;
+  void *strChatter;
   void *second;
-  TESForm *form;
-  unsigned targetFormID;
-  unsigned short effectID;
+  TESForm *spTapeRef;
+  unsigned uiTapeBaseID;
+  unsigned short usTapeUniqueID;
 };
 
 namespace BSScript {
@@ -35,15 +35,15 @@ public:
 } // namespace BSScript
 
 template <class T> class ScriptPointer {
-  T *ptr;
+  T *pPtr;
   static void ReleaseIfSet(T *p) {
     if (p && p->DecRefCount() == 0)
       delete p;
   }
 
 public:
-  ScriptPointer() : ptr(0) {}
-  ~ScriptPointer() { ReleaseIfSet(ptr); }
+  ScriptPointer() : pPtr(0) {}
+  ~ScriptPointer() { ReleaseIfSet(pPtr); }
 };
 typedef ScriptPointer<BSScript::IStackCallbackFunctor> Callback;
 
@@ -100,9 +100,9 @@ struct FuncImpl {
   }
 };
 struct ScrapFunction {
-  void *space[3];
-  FuncImpl *impl;
-  ScrapFunction() : impl(0) {}
+  void *Functor__Space[3];
+  FuncImpl *Functor__Impl;
+  ScrapFunction() : Functor__Impl(0) {}
   template <class A>
   ScrapFunction(std::allocator_arg_t, const A &ax, const Closure &c) {
     ResetAlloc(c, ax);
@@ -111,20 +111,20 @@ struct ScrapFunction {
   template <class A> void DoAlloc(const Closure &c, A ax) {
     void *vptr = 0;
     FuncImpl *ptr = 0;
-    if (sizeof(FuncImpl) <= sizeof(space)) {
-      vptr = &space;
+    if (sizeof(FuncImpl) <= sizeof(Functor__Space)) {
+      vptr = &Functor__Space;
       ptr = ::new (vptr) FuncImpl(c);
     } else {
       typename A::template rebind<FuncImpl>::other al = ax;
       vptr = al.allocate(1);
       ptr = ::new (vptr) FuncImpl(c, al);
     }
-    impl = ptr;
+    Functor__Impl = ptr;
   }
   ~ScrapFunction() {
-    if (impl) {
-      impl->DeleteThis(impl != reinterpret_cast<FuncImpl *>(this));
-      impl = 0;
+    if (Functor__Impl) {
+      Functor__Impl->DeleteThis(Functor__Impl != reinterpret_cast<FuncImpl *>(this));
+      Functor__Impl = 0;
     }
   }
 };
@@ -192,25 +192,25 @@ InventoryEventHandler::ProcessEvent(const HolotapeChatterEvent &arEvt,
                                     BSTEventSource<HolotapeChatterEvent> *) {
   ScriptContext context;
   {
-    VMHandle handle = rHandlePolicy.GetHandle(arEvt.chatterForm->cFormType,
-                                              arEvt.chatterForm);
+    VMHandle handle = rHandlePolicy.GetHandle(arEvt.spRef->cFormType,
+                                              arEvt.spRef);
     ScrapFunction filter;
     Closure c = {&arEvt, this};
     ScrapFunction args(std::allocator_arg, BSTThreadScrapSTLAllocator<void>(), c);
     GameVM_SendEventToObjectAndRelated(&rGameVM, handle, sOnHolotapeChatterEventC, args, filter, Callback());
   }
-  if (arEvt.effectID || arEvt.form) {
-    bool hasEffect = arEvt.effectID != 0;
+  if (arEvt.usTapeUniqueID || arEvt.spTapeRef) {
+    bool hasEffect = arEvt.usTapeUniqueID != 0;
     if (hasEffect) {
-      VMHandle effect = GameScript_HandlePolicy_GetHandleForInventoryID(arEvt.effectID, arEvt.targetFormID);
+      VMHandle effect = GameScript_HandlePolicy_GetHandleForInventoryID(arEvt.usTapeUniqueID, arEvt.uiTapeBaseID);
       ScrapFunction filter;
       Closure c = {&arEvt, this};
       ScrapFunction args(std::allocator_arg, BSTThreadScrapSTLAllocator<void>(), c);
       pVM->SendEvent(effect, sOnHolotapeChatterEventC, args, filter, Callback());
     }
-    if (arEvt.form) {
+    if (arEvt.spTapeRef) {
       VMHandle handle =
-          rHandlePolicy.GetHandle(arEvt.form->cFormType, arEvt.form);
+          rHandlePolicy.GetHandle(arEvt.spTapeRef->cFormType, arEvt.spTapeRef);
       if (hasEffect) {
         ScrapFunction filter;
         Closure c = {&arEvt, this};

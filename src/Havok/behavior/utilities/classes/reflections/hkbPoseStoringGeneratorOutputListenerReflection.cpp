@@ -198,7 +198,7 @@ struct StoredPose {
     const void* const* vtable;
     uint64_t unk08;
     uint64_t m_node;
-    hkQsTransformf* entries;
+    hkQsTransformf* m_pose_m_data;
     uint32_t m_pose_m_size;
     int32_t m_pose_m_capacityAndFlags;
 };
@@ -211,9 +211,9 @@ void hkbPoseStoringGeneratorOutputListener_StoredPose_dtor(StoredPose* object)
         uint32_t entryCount = static_cast<uint32_t>(object->m_pose_m_capacityAndFlags) & 0x3fffffffu;
         uint32_t bytes = entryCount * 48;
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->bufFree(object->entries, bytes);
+        allocator->bufFree(object->m_pose_m_data, bytes);
     }
-    object->entries = 0;
+    object->m_pose_m_data = 0;
     object->m_pose_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     object->vtable = reinterpret_cast<const void* const*>(&hkBaseObject_vftable);
 }

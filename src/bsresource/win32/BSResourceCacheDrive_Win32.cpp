@@ -36,7 +36,7 @@ public:
 extern "C" __declspec(dllimport) int __stdcall FileTimeToLocalFileTime(const void* lpFileTime, void* lpLocalFileTime);
 extern "C" __declspec(dllimport) int __stdcall FileTimeToSystemTime(const void* lpFileTime, void* lpSystemTime);
 
-struct CacheDriveLocalSystemTime
+struct _SYSTEMTIME
 {
     uint16_t wYear;
     uint16_t wMonth;
@@ -53,8 +53,8 @@ bool BSResource::CacheDrive::Task::InfoEqual(const BSResource::Info& arLhs, cons
 {
     const BSResource::Info* rhs = &arRhs;
     uint8_t localTime[8];
-    CacheDriveLocalSystemTime lhs;
-    CacheDriveLocalSystemTime rhsTime;
+    _SYSTEMTIME lhs;
+    _SYSTEMTIME rhsTime;
 
     FileTimeToLocalFileTime(&arLhs.ModifyTime, localTime);
     FileTimeToSystemTime(localTime, &lhs);

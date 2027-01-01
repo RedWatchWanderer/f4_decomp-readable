@@ -18,7 +18,7 @@ public:
     uint32_t Type;
     uint32_t unk0c;
     void* mValue;
-    uint8_t HasLooped[0x8];
+    uint8_t DataAux[0x8];
 };
 
 
@@ -43,7 +43,7 @@ struct PointerArray
     BSTArrayBase base;
 };
 
-struct DisplayInfo
+struct Scaleform_Render_Rect_float
 {
     float unk00;
     float unk04;
@@ -72,7 +72,7 @@ struct Movie
     virtual void GetViewScaleMode();
     virtual void SetViewAlignment();
     virtual void GetViewAlignment();
-    virtual void GetVisibleFrameRect(DisplayInfo* info);
+    virtual void GetVisibleFrameRect(Scaleform_Render_Rect_float* info);
 };
 
 struct Timer
@@ -86,13 +86,13 @@ struct HUDCrosshair
     Value value;
     uint8_t GotoLabeledFrame[0x28];
     void* eventSinkVtable;
-    uint8_t GetASTimerMs[0x38];
+    uint8_t ShaderFX[0x38];
     PointerArray ShaderFXObjectsA;
     uint8_t unka8[0x50];
     FXCrosshairBase CrosshairBase_mc;
     CrosshairModeSink CrosshairModeEvent;
     RolloverSink RolloverIsCrime;
-    BSFixedStringCS fixedString;
+    BSFixedStringCS CurrentReticleState;
     uint64_t TopLeft;
     uint64_t BottomRight;
     float fScreenWidth;
@@ -158,7 +158,7 @@ HUDCrosshair* HUDCrosshair_ctor(HUDCrosshair* self, const Value& arFlashObject, 
         BSFixedStringCS_ctor_char(&NoneStr, "None");
         atexit_atonexit(atexit_nsFlashCrosshair_QCSNone_NoneStr);
     }
-    BSFixedStringCS_ctor_2(&self->fixedString, &NoneStr);
+    BSFixedStringCS_ctor_2(&self->CurrentReticleState, &NoneStr);
 
     uint64_t scaleBase = BSGraphics_gState_uiScreenWidth;
     float scale = static_cast<float>(scaleBase);
@@ -181,7 +181,7 @@ HUDCrosshair* HUDCrosshair_ctor(HUDCrosshair* self, const Value& arFlashObject, 
     self->CrosshairSettingEnabled = bCrosshairEnabled_uValue_str;
 
     Movie* movie = BSGFxObject_GetParentMovie(&self->value);
-    DisplayInfo visibleRect;
+    Scaleform_Render_Rect_float visibleRect;
     movie->GetVisibleFrameRect(&visibleRect);
     NiPoint2 bottomRight = { visibleRect.unk08, visibleRect.unk0c };
     NiPoint2 topLeft = { visibleRect.unk00, visibleRect.unk04 };

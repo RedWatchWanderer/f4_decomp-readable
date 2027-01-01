@@ -41,10 +41,10 @@ template <class T, class Policy>
 class BSTSmartPointer
 {
 public:
-    ~BSTSmartPointer()      { Policy::ReleaseReader(pObject); }
-    T& operator*() const    { return *pObject; }
+    ~BSTSmartPointer()      { Policy::ReleaseReader(pPtr); }
+    T& operator*() const    { return *pPtr; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 namespace BSModelDB
@@ -382,10 +382,10 @@ public:
     lambda_94f3b8e40301ab4a3ff1ae6b97e1f822(
         BSTSmartPointer<BSResource::SDirectory2::Cursor,
             BSResource::SDirectory2::ReaderHandlePolicy>& arReader)
-        : pReader(&arReader) { }
+        : hr(&arReader) { }
 
     BSTSmartPointer<BSResource::SDirectory2::Cursor,
-        BSResource::SDirectory2::ReaderHandlePolicy>* pReader;
+        BSResource::SDirectory2::ReaderHandlePolicy>* hr;
 };
 
 namespace
@@ -394,12 +394,12 @@ namespace
     {
         NameContext(const char* apName)
         {
-            pFullName = BSResource::PrepareName(cName,
-                static_cast<unsigned int>(sizeof(cName)), apName, "meshes\\");
+            pName = BSResource::PrepareName(cBuff,
+                static_cast<unsigned int>(sizeof(cBuff)), apName, "meshes\\");
         }
 
-        char cName[260];
-        const char* pFullName;
+        char cBuff[260];
+        const char* pName;
     };
 }
 
@@ -446,7 +446,7 @@ void BGSQueuedGrassModelHandles::AddRequest(TESGrass* apGrass,
     TESModelDB::QueueTextureSet(apGrass, this, arArgs.uiLoadLevel);
 
     NameContext ctx(apGrass->GetModel());
-    BSResource::ID grassID(ctx.pFullName);
+    BSResource::ID grassID(ctx.pName);
     BSResource::ID cellGrassID(grassID.uiFile, grassID.uiExt, CellGrassDir_uiDir);
 
     BSResource::EntryDB<BSModelDB::DBTraits>* pDB = BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -680,19 +680,19 @@ public:
 };
 
 struct CreateGrassParams {
-  int iCellX;                   // 0x00
-  int iCellY;                   // 0x04
-  unsigned uiQuad;              // 0x08
+  int iCellx;                   // 0x00
+  int iCelly;                   // 0x04
+  unsigned iBlock;              // 0x08
   TESObjectLAND *pLand;         // 0x10
-  NiPoint3 *pCenter;            // 0x18
-  GrassParam *pParam;           // 0x20
-  GrassAreaData *pArea;         // 0x28
-  float fWaterRange;               // 0x30
-  int iWaterState;                // 0x34
-  float fWaterLevel;           // 0x38
+  NiPoint3 *pCoord;            // 0x18
+  GrassParam *pGrassParam;           // 0x20
+  GrassAreaData *pfDensityA;         // 0x28
+  float fHeightLimit;               // 0x30
+  int eWaterState;                // 0x34
+  float fCellWaterHeight;           // 0x38
   unsigned uiMinSlope;    // 0x3c
   unsigned uiMaxSlope;    // 0x40
-  int iSeed;                    // 0x44
+  int RandomSeed;                    // 0x44
 };
 
 class BGSGrassManager : public BSTSingletonSDM<BGSGrassManager, BSTSingletonSDMOpStaticBuffer> {
@@ -778,27 +778,27 @@ void BGSGrassManager::AddCellGrass(TESObjectCELL &arCell, volatile bool *abCance
                       Append(*pgrassdata, pcelldata);
                     }
                     CreateGrassParams params;
-                    params.iCellX = icellx;
-                    params.iCellY = icelly;
-                    params.uiQuad = uiquad;
+                    params.iCellx = icellx;
+                    params.iCelly = icelly;
+                    params.iBlock = uiquad;
                     params.pLand = pland;
-                    params.pCenter = &centcoord;
-                    params.pParam = &pparam[i];
-                    params.pArea = &pparam[i].Area;
-                    params.fWaterRange = 0.0f;
-                    params.iWaterState = 8;
-                    params.fWaterLevel = arCell.GetExteriorWaterHeight();
+                    params.pCoord = &centcoord;
+                    params.pGrassParam = &pparam[i];
+                    params.pfDensityA = &pparam[i].Area;
+                    params.fHeightLimit = 0.0f;
+                    params.eWaterState = 8;
+                    params.fCellWaterHeight = arCell.GetExteriorWaterHeight();
                     params.uiMinSlope = 0;
                     params.uiMaxSlope = 0;
-                    params.iSeed = iseed;
+                    params.RandomSeed = iseed;
                     TESGrass *pgrass = TESForm_GetFormByNumericID(pparam[i].iGrassID);
                     if (pgrass) {
                       unsigned short distance = pgrass->vtable->GetDistanceFromWaterLevel(pgrass);
                       const TESGrass::Virtuals *water = pgrass->vtable;
-                      params.fWaterRange = static_cast<float>(distance);
+                      params.fHeightLimit = static_cast<float>(distance);
                       int state = water->GetUnderwaterState(pgrass);
                       const TESGrass::Virtuals *slope = pgrass->vtable;
-                      params.iWaterState = state;
+                      params.eWaterState = state;
                       params.uiMinSlope = slope->GetMinSlope(pgrass);
                       params.uiMaxSlope = pgrass->vtable->GetMaxSlope(pgrass);
                     }
@@ -920,9 +920,9 @@ static __forceinline void eraseSwap(BSTArray<T, BSTArrayHeapAllocator> &array, u
 }
 
 struct CellGrassData {
-    unsigned __int64 key;
+    unsigned __int64 uiGrassTypeKey;
     char instanceData[16];
-    BSTArray<unsigned, BSTArrayHeapAllocator> handles;
+    BSTArray<unsigned, BSTArrayHeapAllocator> HandleA;
 };
 
 extern BSTArray<CellGrassData *, BSTArrayHeapAllocator> *ExtraDataList_GetGrassHandleArray(ExtraDataList *, bool);
@@ -959,8 +959,8 @@ class BSMultiStreamInstanceTriShape : public BSInstanceTriShape {
 extern void BSMultiStreamInstanceTriShape_RemoveFromGroupAttachQueue(BSMultiStreamInstanceTriShape *);
 struct ModelEntry;
 struct GrassType {
-    BSMultiStreamInstanceTriShape *shape;
-    ModelEntry *modelEntry;
+    BSMultiStreamInstanceTriShape *pTriShape;
+    ModelEntry *hCellGrassModel;
     ~GrassType();
     static void operator delete(void *p) { freeGrassMemory(p); }
 };
@@ -998,7 +998,7 @@ extern ModelDatabase *BSTSingletonSDMBase_pinstanceS_BSModelDB;
 extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
 
 inline GrassType::~GrassType() {
-    ModelEntry *entry = modelEntry;
+    ModelEntry *entry = hCellGrassModel;
     if (entry) {
         ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry))
@@ -1125,11 +1125,11 @@ void BGSGrassManager::RemoveCellGrass(TESObjectCELL &arCell) {
         for (unsigned i = 0; i < records->size; ++i) {
             CellGrassData *record = static_cast<CellGrassData **>(records->data)[i];
             GrassType *ptype = 0;
-            if (GrassTypeMap.get(record->key, &ptype)) {
-                BSMultiStreamInstanceTriShape *shape = ptype->shape;
+            if (GrassTypeMap.get(record->uiGrassTypeKey, &ptype)) {
+                BSMultiStreamInstanceTriShape *shape = ptype->pTriShape;
                 if (shape) {
-                    for (unsigned j = 0; j < record->handles.size; ++j)
-                        shape->removeHandle(static_cast<unsigned *>(record->handles.data)[j]);
+                    for (unsigned j = 0; j < record->HandleA.size; ++j)
+                        shape->removeHandle(static_cast<unsigned *>(record->HandleA.data)[j]);
                     if (!shape->instanceCount) {
                         {
                             BSAutoLock<BSNonReentrantSpinLock, QueueLockPolicy> guard(
@@ -1144,12 +1144,12 @@ void BGSGrassManager::RemoveCellGrass(TESObjectCELL &arCell) {
                             }
                         }
                         BSMultiStreamInstanceTriShape_RemoveFromGroupAttachQueue(shape);
-                        GrassTypeMap.remove(record->key, &ptype);
+                        GrassTypeMap.remove(record->uiGrassTypeKey, &ptype);
                         delete ptype;
                     }
                 }
             }
-            BSMultiStreamInstanceTriShape_RemoveFromGroupAttachQueue_BSTArray(&record->handles);
+            BSMultiStreamInstanceTriShape_RemoveFromGroupAttachQueue_BSTArray(&record->HandleA);
             CellGrassData_dtor(record);
             freeGrassMemory(record);
         }
@@ -1206,11 +1206,11 @@ struct AllocationContextScope
     }
 };
 
-struct GrassTypeMapEntry
+struct BSTScatterTableEntry_unsigned___int64_GrassType_ptr
 {
-    uint64_t key;
-    GrassType* value;
-    GrassTypeMapEntry* pNext;
+    uint64_t Key;
+    GrassType* Value;
+    BSTScatterTableEntry_unsigned___int64_GrassType_ptr* pNext;
 };
 
 struct GrassTypeMapTable
@@ -1219,9 +1219,9 @@ struct GrassTypeMapTable
     uint32_t uiSize;
     uint32_t uiFreeCount;
     uint32_t uiFreeOffset;
-    const GrassTypeMapEntry* pSentinel;
+    const BSTScatterTableEntry_unsigned___int64_GrassType_ptr* pSentinel;
     uint64_t uiAllocatorPad;
-    GrassTypeMapEntry* pEntries;
+    BSTScatterTableEntry_unsigned___int64_GrassType_ptr* pEntries;
 };
 
 struct AttachQueueArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -1250,19 +1250,19 @@ void BGSGrassManager::Clear()
 
     spGrassNode->DetachAllChildren();
 
-    GrassTypeMapEntry* pEntries = GrassTypeMap.pEntries;
+    BSTScatterTableEntry_unsigned___int64_GrassType_ptr* pEntries = GrassTypeMap.pEntries;
     if (pEntries)
     {
         uint32_t uiRemaining = GrassTypeMap.uiSize;
         if (uiRemaining)
         {
-            GrassTypeMapEntry* pEntry = pEntries;
+            BSTScatterTableEntry_unsigned___int64_GrassType_ptr* pEntry = pEntries;
             do
             {
                 --uiRemaining;
                 if (pEntry->pNext)
                 {
-                    GrassType* pGrass = pEntry->value;
+                    GrassType* pGrass = pEntry->Value;
                     if (pGrass)
                     {
                         GrassType_scalar_deleting_dtor(pGrass, 1);
@@ -1605,9 +1605,9 @@ struct EntryDB {
 using namespace BSResource;
 using BSResource::SDirectory2::Cursor;
 extern EntryDB *BSTSingletonSDMBase_pinstanceS_BSModelDB;
-struct Reader {
-  Cursor *pCursor;
-  ~Reader();
+struct BSTSmartPointer {
+  Cursor *pPtr;
+  ~BSTSmartPointer();
 };
 
 struct ArgsType {
@@ -1628,14 +1628,14 @@ public:
 // AcquireIfExist receives the embedded cache and the resource ID.
 extern ResourceEntry *BSResource_REntryCache_AcquireIfExist_NiNode(Cache *cache, const ID &id);
 // GetReader returns a single cursor with ownership transferred to the caller.
-extern Reader BSResource_SDirectory2_GetReader();
+extern BSTSmartPointer BSResource_SDirectory2_GetReader();
 namespace BSResource {
 namespace SDirectory2 {
 bool Exists(Cursor &cursor, const ID &id);
 }
 } // namespace BSResource
 extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(Cursor *cursor);
-inline Reader::~Reader() { BSResource_SDirectory2_HandlePolicy_ReleaseReader(pCursor); }
+inline BSTSmartPointer::~BSTSmartPointer() { BSResource_SDirectory2_HandlePolicy_ReleaseReader(pPtr); }
 // The handle assignment and database methods receive the object first.
 // RequestEntryAction writes its action through a 32-bit reference.
 extern EntryHandle &BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(EntryHandle *self, ResourceEntry *entry);
@@ -1649,9 +1649,9 @@ extern ErrorCode BSResource_EntryDBBase_DemandEntry_BSModelDB(EntryDBBase *self,
 static __forceinline ResourceEntry *AcquireEntry(Cache &cache, const ID &id) {
   ResourceEntry *entry = BSResource_REntryCache_AcquireIfExist_NiNode(&cache, id);
   if (!entry) {
-    Reader reader = BSResource_SDirectory2_GetReader();
-    if (SDirectory2::Exists(*reader.pCursor, id)) {
-      entry = BSResource_REntryCache_Acquire_lambda_94f3b8e4(&cache, id, CursorInitializer(reader.pCursor));
+    BSTSmartPointer reader = BSResource_SDirectory2_GetReader();
+    if (SDirectory2::Exists(*reader.pPtr, id)) {
+      entry = BSResource_REntryCache_Acquire_lambda_94f3b8e4(&cache, id, CursorInitializer(reader.pPtr));
     }
   }
   return entry;
@@ -1976,8 +1976,8 @@ namespace BSResource {
 
     template <class D, class DB> struct EntryDBTraits {
         struct CArgs {
-            typename D::ArgsType kArgs;
-            BSFixedString strName;
+            typename D::ArgsType UserArgs;
+            BSFixedString NameText;
         };
     };
 
@@ -2070,8 +2070,8 @@ namespace ns_BSResource_EntryDBBase_QueueToStreamer_BSModelDB {
 // it the search should honour.
 struct ArgsType
 {
-    uint32_t formId;
-    uint32_t fileId;
+    uint32_t eLODFadeMult;
+    uint32_t uiLoadLevel;
     unsigned char formIdGiven : 1;
     unsigned char fileIdGiven : 1;
     unsigned char nameGiven : 1;
@@ -2082,23 +2082,23 @@ struct ArgsType
 
 // What the extra-data searches take: that identity with the interned name built in the inline
 // storage at +0x10, which the searches read through the pointer they are handed.
-class ExtraKey
+class BSResource_EntryDBTraits_CArgs
 {
 public:
-    uint32_t formId;
-    uint32_t fileId;
+    uint32_t UserArgs_eLODFadeMult;
+    uint32_t UserArgs_uiLoadLevel;
     unsigned char formIdGiven : 1;
     unsigned char fileIdGiven : 1;
     unsigned char nameGiven : 1;
     unsigned char ownerGiven : 1;
     unsigned char countGiven : 1;
     unsigned char kindGiven : 1;
-    uint64_t name;
+    uint64_t NameText;
 };
 
 
 // The owner being searched; its extra-data list sits at +0x100.
-class Owner
+class BSResource_EntryDBBase
 {
 public:
     char unknown00[0x100];
@@ -2106,28 +2106,28 @@ public:
 };
 
 // The other half of the key: whatever the caller's record belongs to.
-class OwnerKey
+class BSResource_Entry
 {
 public:
     char unknown00[0xc];
-    uint32_t kindFlags;
+    uint32_t Ctrl;
 };
 
-extern bool BSResource_Streamer_Request_NiNode(ExtraDataList* extraDataList, OwnerKey* key, uint32_t count, ExtraKey* search);
-extern bool BSResource_EntryDBBase_PopIfSameOrBetter_BSModelDB(Owner* owner, uint32_t index, bool first);
-extern void BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(Owner* owner, OwnerKey* key, ExtraKey* search, bool notify);
+extern bool BSResource_Streamer_Request_NiNode(ExtraDataList* extraDataList, BSResource_Entry* key, uint32_t count, BSResource_EntryDBTraits_CArgs* search);
+extern bool BSResource_EntryDBBase_PopIfSameOrBetter_BSModelDB(BSResource_EntryDBBase* owner, uint32_t index, bool first);
+extern void BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(BSResource_EntryDBBase* owner, BSResource_Entry* key, BSResource_EntryDBTraits_CArgs* search, bool notify);
 
 // BSResource_EntryDBBase_QueueToStreamer_BSModelDB  // src: unknown
-int BSResource_EntryDBBase_QueueToStreamer_BSModelDB(Owner* owner, const char* apNameText, OwnerKey* apEntry, uint32_t aPriority, const ArgsType* arUserArgs)
+int BSResource_EntryDBBase_QueueToStreamer_BSModelDB(BSResource_EntryDBBase* owner, const char* apNameText, BSResource_Entry* apEntry, uint32_t aPriority, const ArgsType* arUserArgs)
 {
     uint64_t nameStorage;
-    ExtraKey cargs;
-    ExtraKey* search = &cargs;
+    BSResource_EntryDBTraits_CArgs cargs;
+    BSResource_EntryDBTraits_CArgs* search = &cargs;
 
     BSFixedString* interned = new (&nameStorage) BSFixedString(apNameText);
 
-    search->formId = arUserArgs->formId;
-    search->fileId = arUserArgs->fileId;
+    search->UserArgs_eLODFadeMult = arUserArgs->eLODFadeMult;
+    search->UserArgs_uiLoadLevel = arUserArgs->uiLoadLevel;
     search->formIdGiven = arUserArgs->formIdGiven;
     search->fileIdGiven = arUserArgs->fileIdGiven;
     search->nameGiven = arUserArgs->nameGiven;
@@ -2135,7 +2135,7 @@ int BSResource_EntryDBBase_QueueToStreamer_BSModelDB(Owner* owner, const char* a
     search->countGiven = arUserArgs->countGiven;
     search->kindGiven = arUserArgs->kindGiven;
 
-    new (&search->name) BSFixedString(*interned);
+    new (&search->NameText) BSFixedString(*interned);
     ((BSFixedString*)&nameStorage)->~BSFixedString();
 
     uint32_t index = aPriority != 0 ? aPriority - 1 : 0;
@@ -2149,11 +2149,11 @@ int BSResource_EntryDBBase_QueueToStreamer_BSModelDB(Owner* owner, const char* a
         }
 
         BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(owner, apEntry, search, false);
-        result = (apEntry->kindFlags & 0x70000000) != 0x30000000;
+        result = (apEntry->Ctrl & 0x70000000) != 0x30000000;
     }
 
 found:
-    ((BSFixedString*)&search->name)->~BSFixedString();
+    ((BSFixedString*)&search->NameText)->~BSFixedString();
     return result;
 }
 }   // namespace ns_BSResource_EntryDBBase_QueueToStreamer_BSModelDB

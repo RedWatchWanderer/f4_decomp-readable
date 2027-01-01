@@ -77,13 +77,13 @@ public:
 };
 extern void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator *);
 struct BSScrapNavmeshInfoPath {
-  BSScrapArray<const BSNavmeshInfo *> meshes;
-  BSScrapArray<BSPathingDoor *> doors;
+  BSScrapArray<const BSNavmeshInfo *> Infos;
+  BSScrapArray<BSPathingDoor *> Doors;
   BSScrapNavmeshInfoPath();
   __forceinline ~BSScrapNavmeshInfoPath() {
-    if (doors.Data()) {
-      BSPathingDoor **p = doors.Data();
-      unsigned count = doors.base.size;
+    if (Doors.Data()) {
+      BSPathingDoor **p = Doors.Data();
+      unsigned count = Doors.base.size;
       if (count) {
         size_t remaining = count;
         do {
@@ -93,15 +93,15 @@ struct BSScrapNavmeshInfoPath {
           ++p;
         } while (--remaining);
       }
-      BSScrapArrayAllocator_Deallocate(&doors);
-      doors.base.size = 0;
+      BSScrapArrayAllocator_Deallocate(&Doors);
+      Doors.base.size = 0;
     }
-    BSTArrayBase_dtor(&doors.base);
-    if (meshes.Data()) {
-      BSScrapArrayAllocator_Deallocate(&meshes);
-      meshes.base.size = 0;
+    BSTArrayBase_dtor(&Doors.base);
+    if (Infos.Data()) {
+      BSScrapArrayAllocator_Deallocate(&Infos);
+      Infos.base.size = 0;
     }
-    BSTArrayBase_dtor(&meshes.base);
+    BSTArrayBase_dtor(&Infos.base);
   }
 };
 class BSNavmeshInfoSearch {
@@ -130,9 +130,9 @@ struct Kernel {
   void *sentinel;
   void *allocatorState;
   struct Entry {
-    const BSNavmeshInfo *key;
-    unsigned value;
-    Entry *next;
+    const BSNavmeshInfo *Key;
+    unsigned Value;
+    Entry *pNext;
   } *entries;
 
   __forceinline void Clear() {
@@ -140,9 +140,9 @@ struct Kernel {
     if (entry) {
       unsigned count = capacity;
       while (count--) {
-        if (entry->next) {
-          BSTScatterTableKernel_NoOpFunctor_BSNavmeshInfo_uint(entry->key, entry->value);
-          entry->next = 0;
+        if (entry->pNext) {
+          BSTScatterTableKernel_NoOpFunctor_BSNavmeshInfo_uint(entry->Key, entry->Value);
+          entry->pNext = 0;
         }
         ++entry;
       }
@@ -202,7 +202,7 @@ void BSPrecomputedNavmeshInfoPathMap::PrecomputePaths(
         if (BSNavmeshInfoSearch_Pathfind(&search, 0, startLocation, start,
                           goal->ApproxLocation, goal, tempPath, BSPathing_DOOR_LOCK_DISPOSITION::DOOR_LOCK_DISPOSITION_NORMAL, false)) {
           Path *path = new Path();
-          BSTArray_CopyTo_BSPrecomputedNavmeshInfoPath(&tempPath.meshes, path);
+          BSTArray_CopyTo_BSPrecomputedNavmeshInfoPath(&tempPath.Infos, path);
           AllPaths[i * InfoToIndexMap.Count() + j] = path;
         }
       }

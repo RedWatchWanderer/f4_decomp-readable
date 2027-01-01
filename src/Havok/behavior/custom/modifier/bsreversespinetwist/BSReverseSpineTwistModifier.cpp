@@ -114,13 +114,13 @@ struct BSReverseSpineTwistModifier
 {
 	void** pVtable;
 	char pad08[0x48];
-	unsigned char u50;
+	unsigned char m_enable;
 	char pad51[0x7];
 	Member58_Object k58;
 	BSSpringState kd0;
-	unsigned __int64 ue8;
-	unsigned int uf0;
-	unsigned int uf4;
+	unsigned __int64 m_parentOfBone0ToCOMIndices_m_data;
+	unsigned int m_parentOfBone0ToCOMIndices_m_size;
+	unsigned int m_parentOfBone0ToCOMIndices_m_capacityAndFlags;
 };
 
 struct hkBool
@@ -131,7 +131,7 @@ struct hkBool
 struct Arg1
 {
 	char pad00[0x50];
-	unsigned char u50;
+	unsigned char m_enable;
 	char pad51[0x7];
 	hkBool k58;
 };
@@ -146,12 +146,12 @@ BSReverseSpineTwistModifier* BSReverseSpineTwistModifier_ctor(BSReverseSpineTwis
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->u50 = (unsigned char)mod->u50;
+	apThis->m_enable = (unsigned char)mod->m_enable;
 	apThis->pVtable = BSReverseSpineTwistModifier_vftable;
 	BSSpringState_ctor_BSReverseSpineTwistModifier(&apThis->kd0);
-	apThis->ue8 = 0;
-	apThis->uf0 = 0;
-	apThis->uf4 = 0x80000000;
+	apThis->m_parentOfBone0ToCOMIndices_m_data = 0;
+	apThis->m_parentOfBone0ToCOMIndices_m_size = 0;
+	apThis->m_parentOfBone0ToCOMIndices_m_capacityAndFlags = 0x80000000;
 	hkString_memCpy(&apThis->k58, &mod->k58, 0x8c);
 	return apThis;
 }
@@ -291,9 +291,9 @@ public:
 
 private:
     char m_springZ[0x18];
-    short* m_parentOfBone0ToCOMIndicesData;
-    int m_parentOfBone0ToCOMIndicesSize;
-    int m_parentOfBone0ToCOMIndicesCapacity;
+    short* m_parentOfBone0ToCOMIndices_m_data;
+    int m_parentOfBone0ToCOMIndices_m_size;
+    int m_parentOfBone0ToCOMIndices_m_capacityAndFlags;
     char m_trailing[8];
 };
 
@@ -302,9 +302,9 @@ BSReverseSpineTwistModifier::BSReverseSpineTwistModifier(hkFinishLoadedObjectFla
     : hkbNode(flag)
 {
     BSSpringState_ctor_BSReverseSpineTwistModifier(m_springZ);
-    m_parentOfBone0ToCOMIndicesCapacity = static_cast<int>(0x80000000u);
-    m_parentOfBone0ToCOMIndicesData = nullptr;
-    m_parentOfBone0ToCOMIndicesSize = 0;
+    m_parentOfBone0ToCOMIndices_m_capacityAndFlags = static_cast<int>(0x80000000u);
+    m_parentOfBone0ToCOMIndices_m_data = nullptr;
+    m_parentOfBone0ToCOMIndices_m_size = 0;
     if (flag.m_finishing)
         m_nodeFlags = 0x78;
 }
@@ -407,7 +407,7 @@ void BSReverseSpineTwistModifier_operator_delete(void* p, hk_size_t nbytes)
 namespace ns_BSReverseSpineTwistModifier_scalar_deleting_dtor {
 // Reference: saved FNV hkawaveletcompressedanimationclass.cpp ClearAndNotify; sibling task-0850 TLS/callback binding reviewed read-only.
 struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void bufFree(void*,unsigned);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct Array {unsigned short* data;int count;unsigned capacity;void Clear(hkMemoryAllocator* allocator){unsigned cap=capacity;count=0;if((cap&0x80000000)==0)allocator->bufFree(data,(cap&0x3fffffff)*2);data=0;capacity=0x80000000;}};
+struct hkArray_short {unsigned short* m_data;int m_size;unsigned m_capacityAndFlags;void Clear(hkMemoryAllocator* allocator){unsigned cap=m_capacityAndFlags;m_size=0;if((cap&0x80000000)==0)allocator->bufFree(m_data,(cap&0x3fffffff)*2);m_data=0;m_capacityAndFlags=0x80000000;}};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
 struct Callback{virtual void slot0();virtual void blockAlloc();virtual void blockFree(void*,unsigned);};
 struct ThreadData{
@@ -453,6 +453,6 @@ void* fieldc8;
 void* fieldd0;
 void* fieldd8;
 void* fielde0;
-Array array;void hkbNode_dtor();BSReverseSpineTwistModifier* BSReverseSpineTwistModifier_scalar_deleting_dtor(unsigned);};
-BSReverseSpineTwistModifier* BSReverseSpineTwistModifier::BSReverseSpineTwistModifier_scalar_deleting_dtor(unsigned flags){array.Clear(&hkContainerHeapAllocator_s_alloc);hkbNode_dtor();if(flags&1){unsigned bytes=size==0xffff?0x100:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->blockFree(this,bytes);}return this;}
+hkArray_short m_parentOfBone0ToCOMIndices;void hkbNode_dtor();BSReverseSpineTwistModifier* BSReverseSpineTwistModifier_scalar_deleting_dtor(unsigned);};
+BSReverseSpineTwistModifier* BSReverseSpineTwistModifier::BSReverseSpineTwistModifier_scalar_deleting_dtor(unsigned flags){m_parentOfBone0ToCOMIndices.Clear(&hkContainerHeapAllocator_s_alloc);hkbNode_dtor();if(flags&1){unsigned bytes=size==0xffff?0x100:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->blockFree(this,bytes);}return this;}
 }   // namespace ns_BSReverseSpineTwistModifier_scalar_deleting_dtor

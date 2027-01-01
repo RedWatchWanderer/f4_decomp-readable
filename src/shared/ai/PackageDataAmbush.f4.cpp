@@ -15,11 +15,11 @@ class TESAmbushPackageData : public TESPackageData {
 public:
     virtual ~TESAmbushPackageData();
 
-    PackageLocation* owned;
+    PackageLocation* pAmbushLocation;
 };
 
 // src: RTTI (TESAmbushPackageData vtable, then the TESPackageData base's)
 TESAmbushPackageData::~TESAmbushPackageData()
 {
-    delete owned;
+    delete pAmbushLocation;
 }

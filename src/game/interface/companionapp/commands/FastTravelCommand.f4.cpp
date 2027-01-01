@@ -132,18 +132,18 @@ inline void FreeHeapMemory(void* memory)
 class BSStringT
 {
 public:
-    BSStringT() : data(0), size(0), capacity(0) {}
+    BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
     ~BSStringT()
     {
-        if (data)
-            FreeHeapMemory(data);
+        if (pString)
+            FreeHeapMemory(pString);
     }
 
     void Set(const char* text, uint32_t maxLength);
 
-    char* data;
-    uint16_t size;
-    uint16_t capacity;
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 };
 
 extern const char* sNoFastTravelSurvivalModeOfferToPlaceMarker_uValue_str;

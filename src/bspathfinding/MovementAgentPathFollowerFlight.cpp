@@ -127,7 +127,7 @@ extern uint64_t IMovementPlannerAgent_StageString;
 extern uint64_t IMovementHandlerAgent_StageString;
 
 struct TypedObject {
-    uint64_t typeId;
+    uint64_t pData;
 };
 
 struct ObjectWithDataA {
@@ -136,17 +136,17 @@ struct ObjectWithDataA {
 
 void* MovementAgentPathFollowerFlight_GetPipelineStageInterface(void* object, const TypedObject* arStage)
 {
-    if (arStage->typeId == IMovementPathManagerAgent_StageString) {
+    if (arStage->pData == IMovementPathManagerAgent_StageString) {
         if (object == 0)
             return 0;
         return (uint8_t*)object + 0x30;
     }
-    if (arStage->typeId == IMovementPlannerAgent_StageString) {
+    if (arStage->pData == IMovementPlannerAgent_StageString) {
         if (object == 0)
             return 0;
         return (uint8_t*)object + 0x28;
     }
-    if (arStage->typeId == IMovementHandlerAgent_StageString) {
+    if (arStage->pData == IMovementHandlerAgent_StageString) {
         if (object == 0)
             return 0;
         return (uint8_t*)object + 0x38;
@@ -454,8 +454,8 @@ public:
     void BSReadWriteLock_LockForWrite() throw();     // LockForWrite
     void UnlockWrite() throw();
 
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
+    uint32_t uiWriterThread;
+    volatile uint32_t uiLock;
 };
 
 struct BSAutoWriteLock
@@ -682,23 +682,23 @@ class BSPathingRequest {
 public:
     virtual ~BSPathingRequest();
 
-    volatile long refCount;  // 08
+    volatile long uiRefCount;  // 08
 };
 
 // src: modding community (BSTSmartPointer: assignment takes the new reference first, deletes the old object at zero)
-struct FlightPathPointer {
-    BSPathingRequest* object;
+struct BSTSmartPointer_BSPathingRequest {
+    BSPathingRequest* pPtr;
 
-    FlightPathPointer& operator=(const FlightPathPointer& other) throw()
+    BSTSmartPointer_BSPathingRequest& operator=(const BSTSmartPointer_BSPathingRequest& other) throw()
     {
-        BSPathingRequest* next = other.object;
-        BSPathingRequest* old = object;
+        BSPathingRequest* next = other.pPtr;
+        BSPathingRequest* old = pPtr;
         if (next != old) {
             if (next) {
-                _InterlockedIncrement(&next->refCount);
+                _InterlockedIncrement(&next->uiRefCount);
             }
-            object = next;
-            if (old && _InterlockedDecrement(&old->refCount) == 0) {
+            pPtr = next;
+            if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
                 delete old;
             }
         }
@@ -708,12 +708,12 @@ struct FlightPathPointer {
 
 // src: RTTI (slot 6 of MovementAgentPathFollowerFlight's vtable); the function's name is not known. Under the
 // follower's read lock, copies its path into the output and reports whether there is one.
-bool MovementAgentPathFollowerFlight_GetCurrentRequest(MovementAgentPathFollowerFlight* follower, FlightPathPointer& arspRetRequest)
+bool MovementAgentPathFollowerFlight_GetCurrentRequest(MovementAgentPathFollowerFlight* follower, BSTSmartPointer_BSPathingRequest& arspRetRequest)
 {
     BSAutoReadLock locker(&follower->lock);
-    FlightPathPointer& current = reinterpret_cast<FlightPathPointer&>(follower->path);
+    BSTSmartPointer_BSPathingRequest& current = reinterpret_cast<BSTSmartPointer_BSPathingRequest&>(follower->path);
     arspRetRequest = current;
-    return current.object != 0;
+    return current.pPtr != 0;
 }
 }   // namespace ns_MovementAgentPathFollowerFlight_GetCurrentRequest
 
@@ -731,11 +731,11 @@ struct ReadLockScope
     BSReadWriteLock* lock;
 };
 
-struct PathPointer
+struct BSTSmartPointer_BSPathingSolution
 {
-    void* object;
+    void* pPtr;
 
-    PathPointer& BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(const PathPointer& other);
+    BSTSmartPointer_BSPathingSolution& BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(const BSTSmartPointer_BSPathingSolution& other);
 };
 
 class MovementAgentPathFollowerFlight
@@ -746,20 +746,20 @@ public:
     uint64_t unk08;
     uint64_t pMovementState;
     uint64_t unk18;
-    PathPointer path;
+    BSTSmartPointer_BSPathingSolution path;
     uint64_t unk28[10];
     BSReadWriteLock pathLock;
 
-    bool GetCurrentPath(PathPointer& out);
+    bool GetCurrentPath(BSTSmartPointer_BSPathingSolution& out);
 };
 
 // Copies the current path out under the read lock; true when one is set.
-bool MovementAgentPathFollowerFlight::GetCurrentPath(PathPointer& aspRetPath)
+bool MovementAgentPathFollowerFlight::GetCurrentPath(BSTSmartPointer_BSPathingSolution& aspRetPath)
 {
     ReadLockScope scope = { &pathLock };
     scope.lock->BSReadWriteLock_LockForRead();
     aspRetPath.BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(path);
-    bool result = path.object != 0;
+    bool result = path.pPtr != 0;
     if (scope.lock)
         scope.lock->BSReadWriteLock_UnlockRead();
     return result;
@@ -876,14 +876,14 @@ public:
 // src: RTTI (.?AVMovementAgentPathFollowerFlight@@); fields from this function
 struct MovementAgentPathFollowerFlightLoadView {
     uint8_t unk00[0x50];
-    uint32_t unk50;         // 50
-    float unk54;            // 54
+    uint32_t State_ePathFollowerState;         // 50
+    float State_fCurveDistanceTraveled;            // 54
     uint8_t unk58[8];       // 58 (a handle)
     uint8_t unk60[8];       // 60 (a handle)
-    float unk68;            // 68
-    float unk6C;            // 6C
-    uint32_t unk70;         // 70
-    uint32_t unk74;         // 74
+    float fApproximateSolutionDistance;            // 68
+    float fSolutionDistanceTraveled;            // 6C
+    uint32_t uiCurPathNodeIndex;         // 70
+    uint32_t uiLastPathNodeIndex;         // 74
     uint8_t unk78[0x48];    // 78
     uint8_t unkC0[8];       // C0
 };
@@ -898,15 +898,15 @@ void MovementAgentPathFollowerFlight_LoadGame(MovementAgentPathFollowerFlightLoa
     {
         uint32_t value;
         stream->ReadUInt32(&value);
-        agent->unk50 = value;
+        agent->State_ePathFollowerState = value;
     }
-    stream->ReadFloat(&agent->unk68);
-    stream->ReadFloat(&agent->unk6C);
+    stream->ReadFloat(&agent->fApproximateSolutionDistance);
+    stream->ReadFloat(&agent->fSolutionDistanceTraveled);
     stream->ReadHandle(agent->unk58);
     stream->ReadFormHandle(agent->unk60);
-    stream->ReadFloat(&agent->unk54);
-    stream->ReadUInt32(&agent->unk70);
-    stream->ReadUInt32(&agent->unk74);
+    stream->ReadFloat(&agent->State_fCurveDistanceTraveled);
+    stream->ReadUInt32(&agent->uiCurPathNodeIndex);
+    stream->ReadUInt32(&agent->uiLastPathNodeIndex);
     ReadBezierCurve(stream, agent->unk78);
     BSPathingFaceTarget_Read(agent->unkC0, stream);
 }
@@ -1564,34 +1564,34 @@ struct Record
 {
     int unk00;
     int unk04;
-    int unk08;
+    int PointsA_iAllocSize;
     int unk0c;
-    int unk10;
+    int PointsA_iSize;
 };
 int BSBezierCurve_QNumPoints(const Record* record)
 {
-    return record->unk10;
+    return record->PointsA_iSize;
 }
 
 // @f4 0x142542680  bsmain/BSBezierCurve.h:109
 // One 0x0c-byte entry of the array.
 struct ArrayEntry
 {
-    unsigned int m_a;  // 0x00
-    unsigned int m_b;  // 0x04
-    unsigned int m_c;  // 0x08
+    unsigned int x;  // 0x00
+    unsigned int y;  // 0x04
+    unsigned int z;  // 0x08
 };
 
 // The array header: the entry block lives behind the first pointer.
 struct EntryArray
 {
-    ArrayEntry* m_entries;  // 0x00
+    ArrayEntry* PointsA_pBuffer;  // 0x00
 };
 
 // Returns the entry at the given index.
 ArrayEntry* BSBezierCurve_QPoint(EntryArray* self, unsigned int index)
 {
-    return &self->m_entries[index];
+    return &self->PointsA_pBuffer[index];
 }
 
 // @f4 0x142542690  bssystem/BSTSmartPointer.h:428
@@ -1599,12 +1599,12 @@ struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long uiRefCount;
 };
 
 void BSTSmartPointerIntrusiveRefCount_MovementMessageWarpToLocation_Release(RefCounted* apObject)
 {
-	if (apObject && _InterlockedDecrement(&apObject->iRefCount) == 0)
+	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
 		apObject->Dtor(1);
 }
 

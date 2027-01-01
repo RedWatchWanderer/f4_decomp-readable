@@ -77,10 +77,10 @@ public:
 template <class T> class NiPointer
 {
 public:
-    NiPointer() : ptr(0) {}
+    NiPointer() : m_pObject(0) {}
 
 private:
-    T* ptr;
+    T* m_pObject;
 };
 
 namespace BSResource {
@@ -95,18 +95,18 @@ BSResource::ErrorCode RequestPreload(unsigned int formID, int x, int y, TESWorld
 struct CELL_LOAD_DATA
 {
     CELL_LOAD_DATA(TESWorldSpace* worldSpace, int x, int y, bool deferReferences, bool loadImmediately)
-        : worldSpace(worldSpace), cell(0), x(x), y(y), state(0), deferReferences(deferReferences),
-          interior(false), loadImmediately(loadImmediately)
+        : pWorld(worldSpace), pCell(0), iX(x), iY(y), uiState(0), bFull3D(deferReferences),
+          bInterior(false), bPreload(loadImmediately)
     {}
 
-    TESWorldSpace* worldSpace;
-    TESObjectCELL* cell;
-    int x;
-    int y;
-    long state;
-    bool deferReferences;
-    bool interior;
-    bool loadImmediately;
+    TESWorldSpace* pWorld;
+    TESObjectCELL* pCell;
+    int iX;
+    int iY;
+    long uiState;
+    bool bFull3D;
+    bool bInterior;
+    bool bPreload;
 };
 
 class CellLoaderTask : public IOTask
@@ -119,24 +119,24 @@ public:
     void GenerateKey() override;
 
 private:
-    CELL_LOAD_DATA loadData;
-    ExteriorCellLoader* loader;
-    NiPointer<QueuedFile> preloadRequest;
+    CELL_LOAD_DATA CellData;
+    ExteriorCellLoader* pLoader;
+    NiPointer<QueuedFile> spAuxLoadTask;
 };
 
 // src: PC_PDB_2019 0x140391390
 CellLoaderTask::CellLoaderTask(ExteriorCellLoader* loader, int x, int y, TESWorldSpace* worldSpace,
                                bool deferReferences, IO_TASK_PRIORITY priority, bool loadImmediately)
     : IOTask(priority, true),
-      loadData(worldSpace, x, y, deferReferences, loadImmediately),
-      loader(loader),
-      preloadRequest()
+      CellData(worldSpace, x, y, deferReferences, loadImmediately),
+      pLoader(loader),
+      spAuxLoadTask()
 {
     const unsigned int key = (static_cast<unsigned int>(x) << 16) | static_cast<uint16_t>(y);
     TESObjectCELL* pcell = worldSpace->GetCellFromKey(key);
     if (!pcell || !pcell->GetFile() || pcell->GetFile()->GetMaster()) {
         BGSCombinedCellGeometryDB::RequestPreload(worldSpace->GetFormID(), x, y, worldSpace,
-                                                  preloadRequest, priority);
+                                                  spAuxLoadTask, priority);
     }
 }
 }   // namespace ns_CellLoaderTask_ctor_int
@@ -205,9 +205,9 @@ class TESFileArray;
 class TESObjectCELL {
 public:
     void* pUnknown00;
-    TESFileArray* pUnknown08;
-    unsigned int uiUnknown10;
-    unsigned int uiFormID;
+    TESFileArray* SourceFiles;
+    unsigned int iFormFlags;
+    unsigned int iFormID;
 };
 
 class ExteriorCellLoader {
@@ -222,7 +222,7 @@ public:
 bool ExteriorCellLoader::CellIsQueued(TESObjectCELL* apInterior) const {
     if (apInterior) {
         BSAutoReadLock kLock(&MapLock);
-        return QueuedCellMap.Find(apInterior->uiFormID) != nullptr;
+        return QueuedCellMap.Find(apInterior->iFormID) != nullptr;
     }
     return false;
 }
@@ -1389,7 +1389,7 @@ template <class T, class Allocator, int PageSize>
 class BSTObjectArena : private Allocator {
 public:
   struct Page {
-    char buffer[sizeof(T) * PageSize];
+    char cBuffer[sizeof(T) * PageSize];
     Page *pNext;
   };
 
@@ -1409,7 +1409,7 @@ public:
     const_iterator &operator++() {
       ++pPos;
       if (reinterpret_cast<const char *>(pPos) >=
-          pPage->buffer + sizeof(pPage->buffer)) {
+          pPage->cBuffer + sizeof(pPage->cBuffer)) {
         pPage = pPage->pNext;
         if (pPage)
           pPos = reinterpret_cast<const T *>(pPage);
@@ -1419,34 +1419,34 @@ public:
   };
 
   BSTObjectArena()
-      : pHead(0), ppNext(&pHead), pTail(0), pFree(0), pEnd(0), pBegin(0),
-        uiSize(0) {}
+      : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0),
+        Size(0) {}
   ~BSTObjectArena();
 
   const_iterator end() const {
-    const T *pPos = pEnd;
-    if (pTail &&
-        reinterpret_cast<const char *>(pEnd) >=
-            pTail->buffer + sizeof(pTail->buffer) &&
-        pTail->pNext)
-      pPos = reinterpret_cast<const T *>(pTail->pNext);
+    const T *pPos = pCurrAddPos;
+    if (pCurr &&
+        reinterpret_cast<const char *>(pCurrAddPos) >=
+            pCurr->cBuffer + sizeof(pCurr->cBuffer) &&
+        pCurr->pNext)
+      pPos = reinterpret_cast<const T *>(pCurr->pNext);
     return const_iterator(pPos, 0);
   }
   const_iterator begin() const {
-    return pBegin == pEnd ? end() : const_iterator(pHead ? pBegin : 0, pHead);
+    return pCurrHeadPos == pCurrAddPos ? end() : const_iterator(pHead ? pCurrHeadPos : 0, pHead);
   }
 
 private:
   __forceinline Page *AllocatePage() {
-    Page *pPage = pFree;
+    Page *pPage = pAvail;
     if (pPage)
-      pFree = pPage->pNext;
+      pAvail = pPage->pNext;
     else
       pPage = static_cast<Page *>(this->Allocate(sizeof(Page)));
     if (pPage) {
       pPage->pNext = 0;
-      *ppNext = pPage;
-      ppNext = &pPage->pNext;
+      *ppTail = pPage;
+      ppTail = &pPage->pNext;
       return pPage;
     } else {
       return 0;
@@ -1455,31 +1455,31 @@ private:
 
 public:
   __forceinline void push_back(const T &arItem) {
-    if (!pTail || reinterpret_cast<char *>(pEnd) ==
-                      pTail->buffer + sizeof(pTail->buffer)) {
+    if (!pCurr || reinterpret_cast<char *>(pCurrAddPos) ==
+                      pCurr->cBuffer + sizeof(pCurr->cBuffer)) {
       Page *pPage = AllocatePage();
       if (pPage)
-        pTail = pPage;
+        pCurr = pPage;
       else
-        pTail = 0;
-      if (!pBegin)
-        pBegin = reinterpret_cast<T *>(pTail);
-      pEnd = reinterpret_cast<T *>(pTail);
+        pCurr = 0;
+      if (!pCurrHeadPos)
+        pCurrHeadPos = reinterpret_cast<T *>(pCurr);
+      pCurrAddPos = reinterpret_cast<T *>(pCurr);
     }
-    ++uiSize;
-    T *pItem = pEnd++;
+    ++Size;
+    T *pItem = pCurrAddPos++;
     if (pItem)
       new (pItem) T(arItem);
   }
 
 private:
   Page *pHead;
-  Page **ppNext;
-  Page *pTail;
-  Page *pFree;
-  T *pEnd;
-  T *pBegin;
-  unsigned uiSize;
+  Page **ppTail;
+  Page *pCurr;
+  Page *pAvail;
+  T *pCurrAddPos;
+  T *pCurrHeadPos;
+  unsigned Size;
 };
 typedef NiPointer<CellLoaderTask> TaskPtr;
 typedef BSTObjectArena<TaskPtr, BSTObjectArenaScrapAlloc, 64> TaskArena;
@@ -1679,8 +1679,8 @@ public:
 
 template <class K, class V>
 struct BSTScatterTableEntry {
-    K key;
-    V value;
+    K Key;
+    V Value;
     BSTScatterTableEntry* pNext;
 
     ~BSTScatterTableEntry() {
@@ -1724,9 +1724,9 @@ public:
     __forceinline Iterator begin() {
         EntryType* pFirst = 0;
         EntryType* pBound = 0;
-        if (pEntries) {
-            pBound = pEntries + uiSize;
-            pFirst = pEntries;
+        if (pTable) {
+            pBound = pTable + uiSize;
+            pFirst = pTable;
             while (IsEmpty(pFirst, pBound)) {
                 ++pFirst;
             }
@@ -1735,7 +1735,7 @@ public:
     }
 
     __forceinline Iterator end() {
-        EntryType* pBound = pEntries ? pEntries + uiSize : 0;
+        EntryType* pBound = pTable ? pTable + uiSize : 0;
         return Iterator(pBound, pBound);
     }
 
@@ -1745,28 +1745,28 @@ public:
         if (pEntry) {
             EntryType* pNext = pEntry->pNext;
             if (pNext) {
-                if (pNext == pSentinel) {
+                if (pNext == pTerminator) {
                     unsigned int uiHash;
-                    BSCRC32::GenerateCRC(uiHash, pEntry->key, 0);
-                    EntryType* pBucket = pEntries + (uiHash & (uiSize - 1));
+                    BSCRC32::GenerateCRC(uiHash, pEntry->Key, 0);
+                    EntryType* pBucket = pTable + (uiHash & (uiSize - 1));
                     if (pBucket != pEntry) {
                         while (pBucket->pNext != pEntry) {
                             pBucket = pBucket->pNext;
                         }
-                        pBucket->pNext = pSentinel;
+                        pBucket->pNext = pTerminator;
                     }
                     pNext = pEntry;
                     pNextCurr = pEntry + 1;
                 } else {
-                    pEntry->key = pNext->key;
-                    pEntry->value = pNext->value;
+                    pEntry->Key = pNext->Key;
+                    pEntry->Value = pNext->Value;
                     pEntry->pNext = pNext->pNext;
                     if (pNext < pEntry) {
                         pNextCurr = pEntry + 1;
                     }
                 }
                 pNext->~EntryType();
-                ++uiFreeCount;
+                ++uiFree;
             }
             while (IsEmpty(pNextCurr, arIter.pEnd)) {
                 ++pNextCurr;
@@ -1778,11 +1778,11 @@ public:
     uint64_t pad00;
     uint32_t pad08;
     uint32_t uiSize;
-    uint32_t uiFreeCount;
+    uint32_t uiFree;
     uint32_t uiLastFree;
-    EntryType* pSentinel;
+    EntryType* pTerminator;
     uint64_t pad20;
-    EntryType* pEntries;
+    EntryType* pTable;
 };
 
 struct BSAutoWriteLock {
@@ -1815,7 +1815,7 @@ void ExteriorCellLoader::PostProcessCompletedTasks() {
     bExteriorCellIteration = true;
     while (iter != kEnd) {
         if (iter.pCurr) {
-            spTask = iter.pCurr->value.m_pObject;
+            spTask = iter.pCurr->Value.m_pObject;
         }
         unsigned int uiPrev = (unsigned int)_InterlockedCompareExchange((long*)&spTask->CellData.uiState, 3, 2);
         switch (uiPrev) {

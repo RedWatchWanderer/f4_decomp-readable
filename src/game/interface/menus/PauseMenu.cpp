@@ -123,7 +123,7 @@ struct PauseMenu;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct Scaleform_GFx_Value;
 struct Object6;
 struct Object7;
 struct Object8;
@@ -174,12 +174,12 @@ struct Object4
     unsigned char m8;
 };
 
-struct Object5
+struct Scaleform_GFx_Value
 {
-    void* m0;
-    volatile unsigned int m8;
+    void* pObjectInterface;
+    volatile unsigned int Type;
     uint8_t padc[0x4];
-    void* m10;
+    void* mValue;
 };
 
 struct Object6
@@ -236,7 +236,7 @@ void* Inventory3DManager_SetAllRenderingDisabled(int);
 void* UISaveLoadManager_Shutdown(void*);
 void* Rumble_AutoRumblePause_dtor(void*);
 void* ControlMap_PopInputContext(void*, int);
-void* Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void*, Object5*, void*);
+void* Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void*, Scaleform_GFx_Value*, void*);
 
 void PauseMenu_dtor(PauseMenu* apThis)
 {
@@ -261,14 +261,14 @@ void PauseMenu_dtor(PauseMenu* apThis)
     }
     void* result6 = HUDMode_QPauseMode();
     SendHUDMessage_PopHudMode(result6);
-    Object5* sub = (Object5*)&apThis->m200;
-    uint8_t flags = (uint8_t)(sub->m8 >> 6);
+    Scaleform_GFx_Value* sub = (Scaleform_GFx_Value*)&apThis->m200;
+    uint8_t flags = (uint8_t)(sub->Type >> 6);
     if ((flags & 1) != 0)
     {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(sub->m0, sub, sub->m10);
-        sub->m0 = 0;
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(sub->pObjectInterface, sub, sub->mValue);
+        sub->pObjectInterface = 0;
     }
-    sub->m8 = 0;
+    sub->Type = 0;
     ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_PAUSEMENU);
     Rumble_AutoRumblePause_dtor(&apThis->RumbleLock);
     if (apThis->pHelpScrollDown__Myptr != 0)
@@ -691,7 +691,7 @@ struct TlsGuard
 struct PauseMenu
 {
     uint8_t pad[0x20];
-    Value movie;
+    Value MenuObj;
 
     void PauseMenu_CheckIfSaveLoadPossible();
 };
@@ -705,14 +705,14 @@ void PauseMenu::PauseMenu_CheckIfSaveLoadPossible()
     {
         TlsGuard guard(0x42);
 
-        movie.Invoke("afterSaveLoadCheck", 0, params, 2);
+        MenuObj.Invoke("afterSaveLoadCheck", 0, params, 2);
 
         if (bStroud_uValue_str != 0 && StartMenuBase_DLC_DataVersion >= 1)
         {
             uint32_t isurvivalDenied = 0;
             MiscStatManager_QueryStat(&TESTrackedEvents_strSurvivalDenied, &isurvivalDenied);
             Value val(isurvivalDenied == 0);
-            movie.SetMember("isSurvivalAvailable", val);
+            MenuObj.SetMember("isSurvivalAvailable", val);
             val.Destroy();
         }
     }
@@ -794,18 +794,18 @@ extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern "C" Main* appMain;
 
 // The object being shut down: a completion byte at 0x261.  src: reasoned name
-struct ShutdownTarget {
+struct PauseMenu {
     char pad00[0x261];
-    uint8_t field261;  // 0x261
+    uint8_t HideScreen3D;  // 0x261
 };
 
 // Records the clean-shutdown banner, stops the object and flushes the streaming manager.  src: reasoned name
-void PerformCleanShutdown(ShutdownTarget* self)
+void PerformCleanShutdown(PauseMenu* self)
 {
     Main_SendUptimeEvent("SHUTDOWN CLEAN");
 
     Main_bGameSystemsShouldUpdate[0] = 0;
-    self->field261 = 0;
+    self->HideScreen3D = 0;
     IMenu_SetMenuCanBeVisible(self, 0);
 
     if (bSaveGameOnQuitToMainMenu_uValue_str[0] != 0 && pSaveLoadManager != NULL && BGSSaveLoadManager_IsSavingAllowed(pSaveLoadManager))
@@ -836,9 +836,9 @@ namespace BSContainer {
 namespace nsPauseMenu {
     class PopulateHelpFunctor {
     public:
-        void* unk00;
-        void* unk08;
-        uint32_t unk10;
+        void* rMovie;
+        void* rHelpTopicList;
+        uint32_t uiHelpIndex;
 
         BSContainer::ForEachResult operator()(TESForm* form);
     };
@@ -876,7 +876,7 @@ extern "C" bool BSInputDeviceManager_IsGamepadConnected(void*);
 
 struct Value {
     uint64_t pad00;
-    uint32_t flags08;
+    uint32_t Type;
 };
 
 struct PauseMenu {
@@ -888,11 +888,11 @@ struct PauseMenu {
 void PauseMenu::PopulateHelpTopics(Value* arHelpList) {
     int32_t objIdx = BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) ? 0xE5 : 0xE4;
     FormList* list = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().objects[objIdx];
-    if (list && (arHelpList->flags08 & 0x8F) == 9) {
+    if (list && (arHelpList->Type & 0x8F) == 9) {
         nsPauseMenu::PopulateHelpFunctor func;
-        func.unk00 = pUIMovie;
-        func.unk08 = arHelpList;
-        func.unk10 = 0;
+        func.rMovie = pUIMovie;
+        func.rHelpTopicList = arHelpList;
+        func.uiHelpIndex = 0;
         TESForm** it = list->forms.begin();
         TESForm** end = list->forms.end();
         for (; it != end; ++it) {
@@ -991,7 +991,7 @@ struct DefaultObjects
 struct PauseMenu
 {
     uint8_t pad0[0x40];
-    Movie* movie;
+    Movie* pUIMovie;
     void GetHelpText(unsigned int auiIndex, void* apReturnVal);
 };
 
@@ -1018,7 +1018,7 @@ void PauseMenu::GetHelpText(unsigned int auiIndex, void* apReturnVal)
             void* messtext[1];
             BSFixedString_ctor(messtext);
             BGSMessage_GetConvertedDescription(phelpTopic, messtext);
-            Movie* m = movie;
+            Movie* m = pUIMovie;
             UIUtils_CreateManagedString(m, apReturnVal, BSFixedString_QString(messtext));
             BSFixedString_dtor(messtext);
         }
@@ -1034,15 +1034,15 @@ struct TBO_InstanceData
     long uiRefCount;
 };
 
-struct LocalState
+struct BGSObjectInstance
 {
-    uint64_t unk00;
-    TBO_InstanceData* ref;
+    uint64_t pObject;
+    TBO_InstanceData* spInstanceData;
 };
 
 struct HugeObject;
 
-typedef void (*BigVtableFunc)(HugeObject*, LocalState*);
+typedef void (*BigVtableFunc)(HugeObject*, BGSObjectInstance*);
 
 struct HugeObject
 {
@@ -1069,7 +1069,7 @@ extern "C" uint8_t nsPauseMenu_QueueSurvivalForceSave;
 extern "C" TargetObject* SettingT_INIPrefSettingCollection_pCollection;
 
 extern "C" void PlayerCharacter_SetDifficultyLevel(HugeObject*, uint32_t, uint32_t, uint8_t);
-extern "C" void BGSObjectInstance_ctor_TESForm(LocalState*, uint32_t, uint32_t);
+extern "C" void BGSObjectInstance_ctor_TESForm(BGSObjectInstance*, uint32_t, uint32_t);
 extern "C" void SettingT_INIPrefSettingCollection_InitCollection();
 extern "C" void* InterfaceStrings_QRefreshMenu();
 extern "C" void* InterfaceStrings_QPauseMenu();
@@ -1081,11 +1081,11 @@ void SetToSurvivalConfirm(uint8_t acButtonPressed)
     {
         PlayerCharacter_SetDifficultyLevel(pPlayer_2, DIFFICULTY_TRUE_SURVIVAL, 0, acButtonPressed);
 
-        LocalState local;
+        BGSObjectInstance local;
         BGSObjectInstance_ctor_TESForm(&local, 0, 0);
         pPlayer_2->unk00[0x960 / 8](pPlayer_2, &local);
 
-        TBO_InstanceData* ref = local.ref;
+        TBO_InstanceData* ref = local.spInstanceData;
         if (ref != 0 && _InterlockedDecrement(&ref->uiRefCount) == 0)
             ref->unk00(1);
 
@@ -1249,9 +1249,9 @@ namespace ns_PauseMenu_lambda_34ce40a1_helper_func_cdecl {
 struct ResourceEntry
 {
     uint8_t pad00[0xc];
-    volatile uint32_t stateFlags;  // 0x0c
+    volatile uint32_t Ctrl;  // 0x0c
 
-    uint32_t GetState() const { return stateFlags & 0x70000000; }
+    uint32_t GetState() const { return Ctrl & 0x70000000; }
 };
 
 struct ResourceQueue;
@@ -1417,21 +1417,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -1444,12 +1444,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_25(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Value_25(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_25
 
@@ -1459,21 +1459,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -1486,12 +1486,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_33(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Value_33(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_33
 
@@ -1501,21 +1501,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -1528,12 +1528,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_43(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Value_43(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_43
 
@@ -1543,21 +1543,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -1570,12 +1570,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_45(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Value_45(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_45
 
@@ -1585,21 +1585,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -1612,12 +1612,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_48(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Value_48(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_48
 
@@ -1627,21 +1627,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -1654,12 +1654,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_55(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Value_55(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_55
 
@@ -1715,7 +1715,7 @@ class BSFixedString
 public:
 	~BSFixedString();
 
-	void* data;
+	void* pData;
 };
 
 struct BSUIMessageData
@@ -2081,9 +2081,9 @@ struct TBO_InstanceData {
 };
 
 // The 16-byte smart pointer built on the stack.  src: reasoned name
-struct Local {
-    void* field0;         // +0x00
-    TBO_InstanceData* field8;   // +0x08
+struct BGSObjectInstance {
+    void* pObject;         // +0x00
+    TBO_InstanceData* spInstanceData;   // +0x08
 };
 
 // The INI preference collection singleton.  src: RTTI
@@ -2125,11 +2125,11 @@ void ExitSurvivalModeCallback_operator_call(ExitSurvivalModeCallback* self, bool
         void* second = InterfaceStrings_QPauseMenu();
         BSUIMessageData_SendUIStringMessage(second, UIMT_UPDATE, first);
 
-        Local local;
+        BGSObjectInstance local;
         BGSObjectInstance_ctor_TESForm(&local, 0, 0);
         pPlayer_2->Call(&local);
 
-        TBO_InstanceData* ref = local.field8;
+        TBO_InstanceData* ref = local.spInstanceData;
         if (ref != NULL) {
             if (_InterlockedDecrement((long*)((char*)ref + 8)) == 0)
                 ref->Release(1);
@@ -2217,8 +2217,8 @@ public:
 struct MenuMovie;
 
 struct Value {
-    void* objectInterface;
-    uint32_t type;
+    void* pObjectInterface;
+    uint32_t Type;
     union {
         const char* stringValue;
         uint32_t uintValue;
@@ -2226,15 +2226,15 @@ struct Value {
     };
     uint64_t DataAux;
 
-    bool IsManaged() const { return (type >> 6) & 1; }
-    Value() : objectInterface(0), type(0) {}
-    explicit Value(const char* text) : objectInterface(0), type(6) { stringValue = text; }
-    explicit Value(uint32_t number) : objectInterface(0), type(4) { uintValue = number; }
+    bool IsManaged() const { return (Type >> 6) & 1; }
+    Value() : pObjectInterface(0), Type(0) {}
+    explicit Value(const char* text) : pObjectInterface(0), Type(6) { stringValue = text; }
+    explicit Value(uint32_t number) : pObjectInterface(0), Type(4) { uintValue = number; }
 };
-struct ValueArray {
-    void* arrayInterface;
+struct Scaleform_GFx_Value {
+    void* pObjectInterface;
     uint64_t field_08;
-    uint64_t arrayData;
+    uint64_t mValue;
 };
 
 struct ListEntry {
@@ -2242,10 +2242,10 @@ struct ListEntry {
     detail::BSFixedString<char, true> text;
 };
 
-struct ListBuilder {
-    MenuMovie* movie;
-    ValueArray* items;
-    uint32_t nextIndex;
+struct nsPauseMenu_PopulateHelpFunctor {
+    MenuMovie* rMovie;
+    Scaleform_GFx_Value* rHelpTopicList;
+    uint32_t uiHelpIndex;
 };
 
 const char* GetTextAfterLocalizationId(const detail::BSFixedString<char, true>& text);
@@ -2254,29 +2254,29 @@ void Scaleform_GFx_Value_ObjectInterface_SetMember(void* objectInterface, uint64
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objectInterface, Value* value, uint64_t data);
 void Scaleform_GFx_Value_ObjectInterface_PushBack(void* arrayInterface, uint64_t arrayData, const Value* value);
 
-int nsPauseMenu_PopulateHelpFunctor_operator_call(ListBuilder* builder, ListEntry* apForm)
+int nsPauseMenu_PopulateHelpFunctor_operator_call(nsPauseMenu_PopulateHelpFunctor* builder, ListEntry* apForm)
 {
     Value newTopic;
-    Scaleform_GFx_Movie_CreateObject(builder->movie, &newTopic, 0, 0, 0);
+    Scaleform_GFx_Movie_CreateObject(builder->rMovie, &newTopic, 0, 0, 0);
 
     {
         Value value(GetTextAfterLocalizationId(apForm->text));
-        Scaleform_GFx_Value_ObjectInterface_SetMember(newTopic.objectInterface, newTopic.mValue, "text", &value, (newTopic.type & 0x8f) == 0xa);
+        Scaleform_GFx_Value_ObjectInterface_SetMember(newTopic.pObjectInterface, newTopic.mValue, "text", &value, (newTopic.Type & 0x8f) == 0xa);
         if (value.IsManaged()) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.objectInterface, &value, value.mValue);
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.pObjectInterface, &value, value.mValue);
         }
     }
     {
-        Value value(builder->nextIndex++);
-        Scaleform_GFx_Value_ObjectInterface_SetMember(newTopic.objectInterface, newTopic.mValue, "index", &value, (newTopic.type & 0x8f) == 0xa);
+        Value value(builder->uiHelpIndex++);
+        Scaleform_GFx_Value_ObjectInterface_SetMember(newTopic.pObjectInterface, newTopic.mValue, "index", &value, (newTopic.Type & 0x8f) == 0xa);
         if (value.IsManaged()) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.objectInterface, &value, value.mValue);
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.pObjectInterface, &value, value.mValue);
         }
     }
 
-    Scaleform_GFx_Value_ObjectInterface_PushBack(builder->items->arrayInterface, builder->items->arrayData, &newTopic);
+    Scaleform_GFx_Value_ObjectInterface_PushBack(builder->rHelpTopicList->pObjectInterface, builder->rHelpTopicList->mValue, &newTopic);
     if (newTopic.IsManaged()) {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(newTopic.objectInterface, &newTopic, newTopic.mValue);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(newTopic.pObjectInterface, &newTopic, newTopic.mValue);
     }
     return BSContainer::Continue;
 }
@@ -2284,16 +2284,16 @@ int nsPauseMenu_PopulateHelpFunctor_operator_call(ListBuilder* builder, ListEntr
 
 // @f4 0x140b81770  game/interface/menus/PauseMenu.cpp:121
 namespace ns_nsPauseMenu_UserDisengagedCallback_operator_call {
-struct Result0;
+struct BSSystemUtility;
 
-struct Result0
+struct BSSystemUtility
 {
 	char pad00[0xe4];
-	unsigned char ue4;
+	unsigned char UserEngaged;
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-Result0* BSSystemUtility_QInstance();
+BSSystemUtility* BSSystemUtility_QInstance();
 unsigned __int64 InterfaceStrings_QPauseMenu();
 unsigned char UI_GetMenuOpen_BSFixedString(unsigned __int64, unsigned __int64);
 void PauseMenu_TogglePauseMenu();
@@ -2302,9 +2302,9 @@ void BSUIMessageData_SendUIStringMessage(unsigned __int64, unsigned int, unsigne
 
 void nsPauseMenu_UserDisengagedCallback_operator_call()
 {
-	Result0* instance = BSSystemUtility_QInstance();
-	instance->ue4 = 0;
-	Result0* v0 = instance;
+	BSSystemUtility* instance = BSSystemUtility_QInstance();
+	instance->UserEngaged = 0;
+	BSSystemUtility* v0 = instance;
 	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 pauseMenu = InterfaceStrings_QPauseMenu();
 	unsigned __int64 v2 = pauseMenu;

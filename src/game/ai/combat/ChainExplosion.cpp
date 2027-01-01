@@ -373,7 +373,7 @@ namespace ns_ChainExplosion_lambda_96ff5686_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -385,11 +385,11 @@ bool ChainExplosion_lambda_96ff5686_operator_call(void* context, Entry** aHandle
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -458,17 +458,17 @@ int32_t Find_BeamProjectileImpactEvent_ArrayEqualFunctor(BSTPointerArray* array,
 
 // @f4 0x140d214f0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BeamProjectileImpactEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_BeamProjectileImpactEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BeamProjectileImpactEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BeamProjectileImpactEvent(BSTArray_BSTEventSink_BeamProjectileImpactEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -549,7 +549,7 @@ namespace ns_BGSLoadGameBuffer_LoadFormID_Projectile_BSUntypedPointerHandle_21_5
 struct TESObjectREFR
 {
     char unk00[0x28];
-    unsigned int flags28;
+    unsigned int m_uiRefCount;
 };
 
 // The game's own type descriptors: TESForm (the source type) and the target type.
@@ -572,7 +572,7 @@ bool BGSLoadGameBuffer_LoadFormID_Projectile_BSUntypedPointerHandle_21_5(void* a
     bool ok = BGSLoadGameBuffer_LoadFormID(a_object, &id);
     TESObjectREFR* ref = (TESObjectREFR*)RTDynamicCast(
         TESForm_GetFormByNumericID(id), 0, TESForm_RTTI_Type_Descriptor, Projectile_RTTI_Type_Descriptor, 0);
-    if (ref && (ref->flags28 & 0x3ff) == 0) {
+    if (ref && (ref->m_uiRefCount & 0x3ff) == 0) {
         dst->iBits = BSUntypedPointerHandle_21_5_hNull_address;
         return ok;
     }
@@ -872,13 +872,13 @@ struct HandleEntry {
 
 struct BSHandleRefObject {
     uint8_t pad00[0x08];
-    uint32_t uiRefCount;
+    uint32_t m_uiRefCount;
 
-    bool IsHandleValid() const { return ((uiRefCount >> 10) & 1) != 0; }
-    uint32_t GetHandleEntryIndex() const { return uiRefCount >> 11; }
+    bool IsHandleValid() const { return ((m_uiRefCount >> 10) & 1) != 0; }
+    uint32_t GetHandleEntryIndex() const { return m_uiRefCount >> 11; }
     void SetHandleEntryIndex(uint32_t idx) {
-        uiRefCount &= 0x3FFu;
-        uiRefCount |= (idx << 11) | 0x400u;
+        m_uiRefCount &= 0x3FFu;
+        m_uiRefCount |= (idx << 11) | 0x400u;
     }
 };
 
@@ -957,14 +957,14 @@ namespace ns_BSPointerHandleManagerInterface_Projectile_HandleManager_GetHandle 
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull_address;
 extern "C" void BSPointerHandleManagerInterface_Projectile_HandleManager_CreateHandle(void* self);
 
-struct Param {
+struct Projectile {
     uint8_t unk00[0x28];
-    uint32_t unk28;
+    uint32_t m_uiRefCount;
 };
 
-extern "C" uint32_t* BSPointerHandleManagerInterface_Projectile_HandleManager_GetHandle(uint32_t* self, Param* apPtr)
+extern "C" uint32_t* BSPointerHandleManagerInterface_Projectile_HandleManager_GetHandle(uint32_t* self, Projectile* apPtr)
 {
-    if (apPtr != nullptr && (apPtr->unk28 & 0x3FF) == 0) {
+    if (apPtr != nullptr && (apPtr->m_uiRefCount & 0x3FF) == 0) {
         *self = BSUntypedPointerHandle_21_5_hNull_address;
         return self;
     }
@@ -1017,22 +1017,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_BeamProjectileImpactEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_BeamProjectileImpactEvent_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_BeamProjectileImpactEvent_RegisterSink(BSTEventSource_BeamProjectileImpactEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -1062,10 +1062,10 @@ void BSTEventSource_BeamProjectileImpactEvent_RegisterSink(EventSinkLists* sourc
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingUnregistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BeamProjectileImpactEvent_RegisterSink
 
@@ -1151,11 +1151,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock              lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t                 notifying;
+    BSSpinLock              mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t                 cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -1166,25 +1166,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BeamProjectileImpactEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BeamProjectileImpactEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_BeamProjectileImpactEvent_UnregisterSink
 

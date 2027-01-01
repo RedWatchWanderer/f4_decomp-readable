@@ -553,7 +553,7 @@ struct TextureRef {
 };
 
 extern TextureRef BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject, BSGraphics_gState_pDefaultTextureBlack_m_pObject, BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject, BSGraphics_gState_pDefaultTextureNormalMap_m_pObject, BSGraphics_gState_pDefaultTextureWhite_m_pObject;
-struct TextureName { const char* text; };
+struct TextureName { const char* pData; };
 extern unsigned BSFixedString_QLength(const TextureName*);
 
 struct EffectMaterial {
@@ -590,9 +590,9 @@ struct BSGeometry : SceneObject {
 
 struct BSEffectShaderProperty {
     char propertyData[0x30];
-    uint64_t flags;
+    uint64_t ulFlags;
     char renderData[0x20];
-    EffectMaterial* material;
+    EffectMaterial* pMaterial;
 };
 extern void BSShaderProperty_SetFlag(BSEffectShaderProperty*, unsigned, bool);
 
@@ -600,27 +600,27 @@ bool BSEffectShaderProperty_SetupGeometry(BSEffectShaderProperty* property, BSGe
     MemoryContext context(28);
     // The vertex-color attribute is present when its offset is nonzero.
     BSShaderProperty_SetFlag(property, 37, apGeometry->attributeOffset(5) != 0);
-    if ((property->flags & (uint64_t(1) << 62)) > 0 &&
-        !(property->material->lightingInfluence * (1.0f / 255.0f) > 0.0f))
+    if ((property->ulFlags & (uint64_t(1) << 62)) > 0 &&
+        !(property->pMaterial->lightingInfluence * (1.0f / 255.0f) > 0.0f))
         BSShaderProperty_SetFlag(property, 62, false);
 
     for (SceneObject* node = apGeometry; node->parent; node = node->parent) {
         if (node->isFadeBoundary() && node->methods->asFadeNode(node))
             break;
     }
-    if ((property->flags & 128) > 0 && apGeometry->methods->asParticlesGeometry(apGeometry))
+    if ((property->ulFlags & 128) > 0 && apGeometry->methods->asParticlesGeometry(apGeometry))
         BSShaderProperty_SetFlag(property, 7, false);
 
-    if (BSFixedString_QLength(&property->material->names[0]) && !property->material->textures[0].value)
-        property->material->textures[0] = BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject;
-    if (BSFixedString_QLength(&property->material->names[1]) && !property->material->textures[1].value)
-        property->material->textures[1] = BSGraphics_gState_pDefaultTextureBlack_m_pObject;
-    if (BSFixedString_QLength(&property->material->names[2]) && !property->material->textures[2].value)
-        property->material->textures[2] = BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
-    if (BSFixedString_QLength(&property->material->names[4]) && !property->material->textures[4].value)
-        property->material->textures[4] = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
-    if (BSFixedString_QLength(&property->material->names[3]) && !property->material->textures[3].value)
-        property->material->textures[3] = BSGraphics_gState_pDefaultTextureWhite_m_pObject;
+    if (BSFixedString_QLength(&property->pMaterial->names[0]) && !property->pMaterial->textures[0].value)
+        property->pMaterial->textures[0] = BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject;
+    if (BSFixedString_QLength(&property->pMaterial->names[1]) && !property->pMaterial->textures[1].value)
+        property->pMaterial->textures[1] = BSGraphics_gState_pDefaultTextureBlack_m_pObject;
+    if (BSFixedString_QLength(&property->pMaterial->names[2]) && !property->pMaterial->textures[2].value)
+        property->pMaterial->textures[2] = BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
+    if (BSFixedString_QLength(&property->pMaterial->names[4]) && !property->pMaterial->textures[4].value)
+        property->pMaterial->textures[4] = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
+    if (BSFixedString_QLength(&property->pMaterial->names[3]) && !property->pMaterial->textures[3].value)
+        property->pMaterial->textures[3] = BSGraphics_gState_pDefaultTextureWhite_m_pObject;
     context.restore();
     return true;
 }
@@ -812,7 +812,7 @@ namespace ns_BSEffectShaderProperty_DetermineTechniqueID {
 struct EffectTexture;
 struct TextureNameEntry;
 struct TextureName {
-  const TextureNameEntry *entry;
+  const TextureNameEntry *pData;
 };
 extern unsigned BSFixedString_QLength(const TextureName *);
 extern EffectTexture *BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject;
@@ -829,12 +829,12 @@ struct BSParticleShaderCubeEmitter {
 };
 struct BSEffectShaderProperty {
   char property[0x30];
-  unsigned __int64 flags;
+  unsigned __int64 ulFlags;
   char shaderData[0x20];
-  EffectMaterial *material;
+  EffectMaterial *pMaterial;
   char effectData[0x10];
-  BSParticleShaderCubeEmitter *controller;
-  bool has(unsigned bit) const { return (flags & (1ull << bit)) > 0; }
+  BSParticleShaderCubeEmitter *pEnvCubeEmitter;
+  bool has(unsigned bit) const { return (ulFlags & (1ull << bit)) > 0; }
 };
 struct EffectType;
 extern const EffectType BSStripParticleSystem_ms_RTTI; // RTTI for BSStripParticleSystem.
@@ -882,9 +882,9 @@ unsigned BSEffectShaderProperty_DetermineTechniqueID(const BSEffectShaderPropert
                        BSGeometry *apGeom, NiAlphaProperty *apAlpha) {
   bool bvertexcolors = property->has(37);
   bool benvmap = property->has(7);
-  bool btexcoord = BSFixedString_QLength(&property->material->baseTextureName) ||
-                  (property->material->baseTexture &&
-                   property->material->baseTexture != BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject);
+  bool btexcoord = BSFixedString_QLength(&property->pMaterial->baseTextureName) ||
+                  (property->pMaterial->baseTexture &&
+                   property->pMaterial->baseTexture != BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject);
   bool bskinned = property->has(1);
   bool bfalloff = property->has(6);
   bool bRGBfalloff = property->has(8);
@@ -903,19 +903,19 @@ unsigned BSEffectShaderProperty_DetermineTechniqueID(const BSEffectShaderPropert
   bool bprojectedUV = property->has(23);
   bool bsoft = property->has(30);
   bool bgray2color = property->has(4) &&
-                        BSFixedString_QLength(&property->material->paletteTextureName);
+                        BSFixedString_QLength(&property->pMaterial->paletteTextureName);
   bool bgray2alpha = property->has(5) &&
-                        BSFixedString_QLength(&property->material->paletteTextureName);
+                        BSFixedString_QLength(&property->pMaterial->paletteTextureName);
   bool bskyobject = property->has(45);
   bool bpipboy =
       (property->has(60) && !property->has(61)) || property->has(55);
   bool bparticledistortion = bparticles &&
-                    BSFixedString_QLength(&property->material->maskTextureName) &&
-                    BSFixedString_QLength(&property->material->environmentTextureName);
+                    BSFixedString_QLength(&property->pMaterial->maskTextureName) &&
+                    BSFixedString_QLength(&property->pMaterial->environmentTextureName);
   bool beye = property->has(17);
   bool benvcuberain = false, benvcubesnow = false;
-  if (property->controller) {
-    if (property->controller->uiEmitterType == 3)
+  if (property->pEnvCubeEmitter) {
+    if (property->pEnvCubeEmitter->uiEmitterType == 3)
       benvcubesnow = true;
     else
       benvcuberain = true;
@@ -1079,8 +1079,8 @@ namespace ns_NiStreamLoadBinary_NiColorA {
 class NiStream {
 public:
     uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
+    NiBinaryStream* m_pkIstr;
+    NiBinaryStream* m_pkOstr;
 };
 
 
@@ -1101,32 +1101,32 @@ void NiBinaryStreamLoad(NiBinaryStream& stream, T* values, uint32_t count)
 template <class T>
 void NiStreamSaveBinary(NiStream& stream, T* values, uint32_t count)
 {
-    NiBinaryStreamSave(*stream.output, values, count);
+    NiBinaryStreamSave(*stream.m_pkOstr, values, count);
 }
 
 template <class T>
 void NiStreamLoadBinary(NiStream& stream, T* values, uint32_t count)
 {
-    NiBinaryStreamLoad(*stream.input, values, count);
+    NiBinaryStreamLoad(*stream.m_pkIstr, values, count);
 }
 
 template <class T>
 void NiStreamSaveBinary(NiStream& stream, T& value)
 {
-    NiBinaryStreamSave(*stream.output, &value, 1);
+    NiBinaryStreamSave(*stream.m_pkOstr, &value, 1);
 }
 
 template <class T>
 void NiStreamLoadBinary(NiStream& stream, T& value)
 {
-    NiBinaryStreamLoad(*stream.input, &value, 1);
+    NiBinaryStreamLoad(*stream.m_pkIstr, &value, 1);
 }
 
 // Reads one value from the object file's input stream.  src: modding community (Buffout 4 PDB)
 template <>
 void NiStreamLoadBinary<NiColorA>(NiStream& kStream, NiColorA& value)
 {
-    NiBinaryStreamLoad(*kStream.input, &value, 1);
+    NiBinaryStreamLoad(*kStream.m_pkIstr, &value, 1);
 }
 }   // namespace ns_NiStreamLoadBinary_NiColorA
 
@@ -1150,14 +1150,14 @@ struct NiBinaryStream
 struct NiStream
 {
     uint8_t pad000[0x3a0];
-    NiBinaryStream* writer;  // 0x3a0
+    NiBinaryStream* m_pkOstr;  // 0x3a0
 };
 
 
 // Writes the colour's 16 bytes to the stream.
 void NiStreamSaveBinary_NiColorA(NiStream& kStream, const NiColorA& value)
 {
-    NiBinaryStream* writer = kStream.writer;
+    NiBinaryStream* writer = kStream.m_pkOstr;
     writer->m_uiAbsoluteCurrentPos += writer->Write(&value, sizeof(NiColorA));
 }
 }   // namespace ns_NiStreamSaveBinary_NiColorA
@@ -1374,13 +1374,13 @@ struct BSEffectShaderProperty
     void* BSEffectShaderProperty_GetBaseTexture() const;
 
     uint8_t unk00[0x58];
-    Inner* inner; // 0x58
+    Inner* pMaterial; // 0x58
 };
 
 // Returns the inner object's value.
 void* BSEffectShaderProperty::BSEffectShaderProperty_GetBaseTexture() const
 {
-    return inner->value;
+    return pMaterial->value;
 }
 }   // namespace ns_BSEffectShaderProperty_GetBaseTexture
 
@@ -1484,7 +1484,7 @@ bool NiStream::IsFlagSet(uint32_t aFlags)
 // An object with packed flags at +0x108.  src: reasoned name
 struct Flags {
     char unknown000[0x108];
-    uint64_t bits;
+    uint64_t m_uFlags;
 
     uint32_t BSFadeNode_IsMeshLODLevelChanged() const;
 };
@@ -1492,7 +1492,7 @@ struct Flags {
 // The 1-bit field at bit 31.
 uint32_t Flags::BSFadeNode_IsMeshLODLevelChanged() const
 {
-    return (bits >> 31) & 1;
+    return (m_uFlags >> 31) & 1;
 }
 
 // @f4 0x1427cc090  bsshader/BSShaderAccumulator.h:144
@@ -1526,13 +1526,13 @@ struct BSEffectShaderProperty
     void* BSEffectShaderProperty_QBaseTexture() const;
 
     uint8_t unk00[0x58];
-    Inner* inner; // 0x58
+    Inner* pMaterial; // 0x58
 };
 
 // Returns the inner object's value.
 void* BSEffectShaderProperty::BSEffectShaderProperty_QBaseTexture() const
 {
-    return inner->value;
+    return pMaterial->value;
 }
 }   // namespace ns_BSEffectShaderProperty_QBaseTexture
 
@@ -1550,13 +1550,13 @@ struct BSEffectShaderProperty
     void* BSEffectShaderProperty_QEnvMap() const;
 
     uint8_t unk00[0x58];
-    Inner* inner; // 0x58
+    Inner* pMaterial; // 0x58
 };
 
 // Returns the inner object's value.
 void* BSEffectShaderProperty::BSEffectShaderProperty_QEnvMap() const
 {
-    return inner->value;
+    return pMaterial->value;
 }
 }   // namespace ns_BSEffectShaderProperty_QEnvMap
 
@@ -1574,13 +1574,13 @@ struct BSEffectShaderProperty
     void* BSEffectShaderProperty_QEnvMapMask() const;
 
     uint8_t unk00[0x58];
-    Inner* inner; // 0x58
+    Inner* pMaterial; // 0x58
 };
 
 // Returns the inner object's value.
 void* BSEffectShaderProperty::BSEffectShaderProperty_QEnvMapMask() const
 {
-    return inner->value;
+    return pMaterial->value;
 }
 }   // namespace ns_BSEffectShaderProperty_QEnvMapMask
 
@@ -1598,13 +1598,13 @@ struct BSEffectShaderProperty
     void* BSEffectShaderProperty_QGrayscaleTexture() const;
 
     uint8_t unk00[0x58];
-    Inner* inner; // 0x58
+    Inner* pMaterial; // 0x58
 };
 
 // Returns the inner object's value.
 void* BSEffectShaderProperty::BSEffectShaderProperty_QGrayscaleTexture() const
 {
-    return inner->value;
+    return pMaterial->value;
 }
 }   // namespace ns_BSEffectShaderProperty_QGrayscaleTexture
 
@@ -1639,13 +1639,13 @@ struct BSEffectShaderProperty
     float BSEffectShaderProperty_QMaterialAlpha() const;
 
     uint8_t unk00[0x58];
-    Inner* inner; // 0x58
+    Inner* pMaterial; // 0x58
 };
 
 // Returns the inner object's value.
 float BSEffectShaderProperty::BSEffectShaderProperty_QMaterialAlpha() const
 {
-    return inner->value;
+    return pMaterial->value;
 }
 }   // namespace ns_BSEffectShaderProperty_QMaterialAlpha
 
@@ -1663,13 +1663,13 @@ struct BSEffectShaderProperty
     void* BSEffectShaderProperty_QNormalMap() const;
 
     uint8_t unk00[0x58];
-    Inner* inner; // 0x58
+    Inner* pMaterial; // 0x58
 };
 
 // Returns the inner object's value.
 void* BSEffectShaderProperty::BSEffectShaderProperty_QNormalMap() const
 {
-    return inner->value;
+    return pMaterial->value;
 }
 }   // namespace ns_BSEffectShaderProperty_QNormalMap
 
@@ -1690,8 +1690,8 @@ struct Inner {
 };
 
 struct BSEffectShaderProperty {
-    long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48;
-    long long unk50;
+    long long unk00, unk08, m_kName, m_spControllers, pExtra, unk28, ulFlags, kRenderPassList, kDebugRenderPassList, pFadeNode;
+    long long pEffectData;
     Inner* pMaterial; // 0x58
     float QSoftFalloffDepth();
 };

@@ -85,7 +85,7 @@ extern const void *BSNavmeshSearchMaxCostFilters_vftable[];
 struct BSNavmeshSearchMaxCostFilters {
   const void *vtable;
   uint8_t baseState[0x1B8];
-  float maximumCost;
+  float MaxCostFilter;
 };
 extern void *BSNavmeshSearchFilters_ctor(void *storage, const void *settings,
                           void *context, void *policy);
@@ -93,7 +93,7 @@ extern void *BSNavmeshSearchFilters_ctor(void *storage, const void *settings,
 BSNavmeshSearchMaxCostFilters *InitializeNavmeshMaximumCost(
     BSNavmeshSearchMaxCostFilters *filters, const void *settings,
     void *context, void *policy, float maximumCost) {
-  float* tail = &filters->maximumCost;
+  float* tail = &filters->MaxCostFilter;
   BSNavmeshSearchFilters_ctor(filters, settings, context, policy);
   filters->vtable = BSNavmeshSearchMaxCostFilters_vftable;
   *tail = maximumCost;
@@ -190,10 +190,10 @@ struct PoolRoot
 
 struct BlockPool
 {
-    uint32_t count;
+    uint32_t uiActiveEntry;
     uint8_t unknown004[0x4];
-    PoolRoot root;
-    PoolBlock* blocks;
+    PoolRoot pRoot;
+    PoolBlock* pAvailNodes;
 };
 
 struct Outer
@@ -209,10 +209,10 @@ void BSTHashMapBase_Clear_BSFastNavmeshTriLocation(Outer* object, bool abFreeMem
 {
     BlockPool* pool = &object->pool;
     uint32_t scratch;
-    BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(pool, &pool->root, &scratch, abFreeMemory);
+    BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(pool, &pool->pRoot, &scratch, abFreeMemory);
     if (abFreeMemory)
     {
-        PoolBlock* block = pool->blocks;
+        PoolBlock* block = pool->pAvailNodes;
         if (block)
         {
             do
@@ -223,7 +223,7 @@ void BSTHashMapBase_Clear_BSFastNavmeshTriLocation(Outer* object, bool abFreeMem
             } while (block);
         }
     }
-    pool->count = 0;
+    pool->uiActiveEntry = 0;
 }
 
 // @f4 0x14078cca0  bspathfinding/astarsearch.h:297
@@ -238,7 +238,7 @@ public:
 
     struct Node
     {
-        E EntryA[kMaxEntries];
+        E Entries[kMaxEntries];
         Node* ChildA[kMaxEntries + 1];
         uint32_t uiCount;
     };
@@ -251,7 +251,7 @@ public:
     {
         NoOpFunctor functor;
         ClearNode(&pRoot, functor, abFree);
-        uiSize = 0;
+        uiActiveEntry = 0;
     }
 
 private:
@@ -259,7 +259,7 @@ private:
     void ClearNode(Node** appNode, F& arFunctor, bool abFree);
 
 public:
-    uint32_t uiSize;
+    uint32_t uiActiveEntry;
     uint32_t uiCapacity;
     Node* pRoot;
     Node* pFreeList;
@@ -315,13 +315,13 @@ public:
 
     virtual ~AStarSearch();
 
-    uint32_t uiSearchState;                 // 0x08 (AStarSearchBase)
+    uint32_t uiRefCount;                 // 0x08 (AStarSearchBase)
     char NodeHeap[0x38];                    // 0x10 AStarNodeHeap<L,E,512>
     void* pNodeMapUnknown;                  // 0x48 BSTBTree (8 bytes before its policy; not modelled)
     NodeMapPolicy AStarNodeMap;             // 0x50
-    float fSearchQueueBest;                 // 0x68 AStarQueue<L,E>
+    float SearchQueue_fMaxFitness;                 // 0x68 AStarQueue<L,E>
     uint32_t uiSearchQueuePad;
-    char SearchQueueData[0xa0];             // 0x70
+    char SearchQueue_Buckets[0xa0];             // 0x70
     AStarNode<L, E>* pBestNodeSoFar;        // 0x110
     AStarNode<L, E>* pLastSearchedNode;     // 0x118
     AStarNode<L, E>* pStartAStarNode;       // 0x120
@@ -332,7 +332,7 @@ template <>
 void AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::ClearSearchData()
 {
     AStarNodeMap.Clear();
-    memset(SearchQueueData, 0, sizeof(SearchQueueData));
+    memset(SearchQueue_Buckets, 0, sizeof(SearchQueue_Buckets));
     pBestNodeSoFar = 0;
     pLastSearchedNode = 0;
     pStartAStarNode = 0;

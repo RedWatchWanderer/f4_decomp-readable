@@ -84,7 +84,7 @@ public:
 	BGSTerrainManager* GetTerrainManager(bool abArg);
 
 	char pad_0000[0x88];
-	unsigned char uiFlags88;   // 0x88
+	unsigned char cFlags;   // 0x88
 };
 
 
@@ -95,7 +95,7 @@ public:
 	TESObjectCELL* GetCurrentCell();
 
 	char pad_0000[0x58];
-	TESObjectCELL* m_pField58;   // 0x58
+	TESObjectCELL* pInteriorCell;   // 0x58
 };
 
 
@@ -129,10 +129,10 @@ public:
 void JobListManager::UpdatePartialBGSTerrainManager(void* __formal)
 {
 	bool bFixedWorldspace = false;
-	if (!tes_2->m_pField58)
+	if (!tes_2->pInteriorCell)
 	{
 		TESWorldSpace* pTESWorldSpace = tes_2->GetWorldSpace();
-		if (pTESWorldSpace && (pTESWorldSpace->uiFlags88 & 0x40) != 0)
+		if (pTESWorldSpace && (pTESWorldSpace->cFlags & 0x40) != 0)
 			bFixedWorldspace = true;
 	}
 
@@ -247,10 +247,10 @@ extern "C" unsigned int JobListManager_DynamicJobListIndex;
 extern "C" void** JobListManager_pJobListA;
 extern "C" float Main_fFrameAnimTime;
 struct RunAnimationsParams {
-    float fTime;
-    float fZero;
-    void* pUnk;
-    void* pJobList;
+    float fDeltaTime;
+    float fElapsedTime;
+    void* pAnimJobList;
+    void* pPostRenderJobList;
 };
 extern "C" void BSJobs_JobList_InsertSyncPoint(void* jobList, int syncType);
 extern "C" void QueueDeferredCells(const RunAnimationsParams& params);
@@ -262,10 +262,10 @@ void JobListManager_FillDynamicJobList(void*) {
     BSJobs_JobList_InsertSyncPoint(plist, BSJobs::SYNC_SIGNAL);
     {
         RunAnimationsParams params;
-        params.pUnk = 0;
-        params.fZero = 0.0f;
-        params.fTime = Main_fFrameAnimTime;
-        params.pJobList = plist;
+        params.pAnimJobList = 0;
+        params.fElapsedTime = 0.0f;
+        params.fDeltaTime = Main_fFrameAnimTime;
+        params.pPostRenderJobList = plist;
         QueueDeferredCells(params);
     }
     BSJobs_JobList_InsertSyncPoint(plist, BSJobs::SYNC_SYNCHRONIZE);
@@ -532,7 +532,7 @@ namespace ns_JobListManager_lambda_3cee8ed9_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -544,11 +544,11 @@ bool JobListManager_lambda_3cee8ed9_operator_call(void* context, Entry** aHandle
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -692,7 +692,7 @@ namespace ns_JobListManager_lambda_442e2362_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_ModelDB;
@@ -704,11 +704,11 @@ bool JobListManager_lambda_442e2362_operator_call(void* context, Entry** aHandle
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_ModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

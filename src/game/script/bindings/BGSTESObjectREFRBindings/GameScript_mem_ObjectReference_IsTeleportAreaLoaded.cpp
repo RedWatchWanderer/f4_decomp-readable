@@ -30,7 +30,7 @@ class TESObjectCELL
 public:
     bool HasLoadedCombinedObjects() const;
     void QueueCombinedObjectArt();
-    bool IsInterior() const { return (cellFlags & 1) != 0; }
+    bool IsInterior() const { return (sCellFlags & 1) != 0; }
 
     void* vtbl;
     uint64_t SourceFiles_pArray;
@@ -38,9 +38,9 @@ public:
     uint64_t unk18;
     uint64_t unk20;
     uint64_t strFullName_StringData_pData;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint16_t cellFlags; // 0x40, bit 0 = interior
+    uint64_t GrassCreateLock;
+    uint64_t GrassTaskLock;
+    uint16_t sCellFlags; // 0x40, bit 0 = interior
 };
 
 class GridCellArray;
@@ -53,7 +53,7 @@ public:
     void* vtbl;
     uint64_t unk08;
     uint64_t pGridDistantA;
-    GridCellArray* pGridCells; // 0x18
+    GridCellArray* pGridCellA; // 0x18
 };
 
 class ModelLoader
@@ -74,8 +74,8 @@ DoorTeleportData* TESObjectREFR_GetTeleport(const TESObjectREFR* refr);
 // What GridCellArray::ForEachCell is handed here: the two locals its callback updates.
 struct LoadedCellCounter
 {
-    bool* allLoaded;     // cleared when a grid cell is not loaded yet
-    unsigned int* count; // raised for every grid cell that is fully loaded
+    bool* bretval;     // cleared when a grid cell is not loaded yet
+    unsigned int* uicount; // raised for every grid cell that is fully loaded
 };
 
 void GridCellArray_ForEachCell_lambda_c1995f41(GridCellArray* cells, LoadedCellCounter& functor);
@@ -144,9 +144,9 @@ bool mem_ObjectReference_IsTeleportAreaLoaded(BSScript::IVirtualMachine* apVM, u
                 unsigned int uicount = 0;
                 // Q14: the grid is read between the two captures, the order the game stores them in.
                 LoadedCellCounter functor;
-                functor.allLoaded = &bretval;
-                GridCellArray* cells = tes_2->pGridCells;
-                functor.count = &uicount;
+                functor.bretval = &bretval;
+                GridCellArray* cells = tes_2->pGridCellA;
+                functor.uicount = &uicount;
                 GridCellArray_ForEachCell_lambda_c1995f41(cells, functor);
                 bretval = bretval && uicount == uGridsToLoad.uValue.u * uGridsToLoad.uValue.u &&
                           GetOutstandingLoadingWork() == 0;

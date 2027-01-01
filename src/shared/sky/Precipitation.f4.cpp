@@ -28,8 +28,8 @@ extern "C" void BSResource_EntryQueue_Push_NiTexture(void* apQueue, TextureEntry
 struct TextureEntryQueue
 {
     uint64_t m_kHead;
-    uint64_t m_kTail;
-    uint64_t m_kLock;
+    uint64_t pHead;
+    uint64_t ppTail;
 
     void Push(TextureEntry* apEntry)
     {
@@ -228,14 +228,14 @@ class NiPlane
 {
   public:
     NiPlane();
-    NiPoint3 normal;
-    float constant;
+    NiPoint3 m_kNormal;
+    float m_fConstant;
     NiPlane& operator=(const NiPlane& other)
     {
-        normal.x = other.normal.x;
-        normal.y = other.normal.y;
-        normal.z = other.normal.z;
-        constant = other.constant;
+        m_kNormal.x = other.m_kNormal.x;
+        m_kNormal.y = other.m_kNormal.y;
+        m_kNormal.z = other.m_kNormal.z;
+        m_fConstant = other.m_fConstant;
         return *this;
     }
 };

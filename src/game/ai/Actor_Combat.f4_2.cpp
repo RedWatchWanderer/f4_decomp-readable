@@ -309,11 +309,11 @@ private:
 
 template <class T> class NiPointer {
 public:
-    NiPointer() : ptr(0) {}
-    ~NiPointer() { if (ptr) ptr->DecRefCount(); }
-    T* get() const { return ptr; }
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
+    T* get() const { return m_pObject; }
 private:
-    T* ptr;
+    T* m_pObject;
 };
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -400,23 +400,23 @@ public:
 
 class CachedValues {
     unsigned char beforeCachedFlags[0x28];
-    uint32_t cachedFlags;
-    uint32_t validFlags;
+    uint32_t uiBooleanValues;
+    uint32_t iFlags;
 public:
     void SetOwnerIsInCombatantFaction(bool combatant) {
         if (combatant)
-            cachedFlags |= 8;
+            uiBooleanValues |= 8;
         else
-            cachedFlags &= ~8u;
-        validFlags |= 0x08000000u;
+            uiBooleanValues &= ~8u;
+        iFlags |= 0x08000000u;
     }
 };
 
 class AIProcess {
     unsigned char beforeCachedValues[0x58];
 public:
-    CachedValues* cachedValues;
-    CachedValues* GetCachedValues() const { return cachedValues; }
+    CachedValues* pCachedValues;
+    CachedValues* GetCachedValues() const { return pCachedValues; }
 };
 
 class Actor : public TESObjectREFR {
@@ -427,16 +427,16 @@ protected:
     void IntegrateFactionArrays(BSTSmallArray<TESFaction*, 128>& factions) const;
 private:
     unsigned char beforeActorFlags[0x2a0];
-    uint32_t actorFlags;
+    uint32_t m_uFlags;
     unsigned char beforeProcess[0x2c];
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
     unsigned char beforeCommandFlags[0x136];
     uint8_t commandFlags;
     CachedValues* GetCachedValues() const {
-        const AIProcess* process = currentProcess;
+        const AIProcess* process = pCurrentProcess;
         return process ? process->GetCachedValues() : 0;
     }
-    bool IsPlayerTeammate() const { return (actorFlags >> 26 & 1) != 0; }
+    bool IsPlayerTeammate() const { return (m_uFlags >> 26 & 1) != 0; }
 };
 
 class PlayerCharacter : public Actor {};

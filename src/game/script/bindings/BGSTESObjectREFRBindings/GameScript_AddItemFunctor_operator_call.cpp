@@ -262,7 +262,7 @@ public:
     unsigned int bFlag0134 : 1;      // 134
     WEAPON_STATE uiWeaponState : 3;
     char pad_138[0x1c8];
-    AIProcess* currentProcess;   // 300
+    AIProcess* pCurrentProcess;   // 300
 };
 
 // TESForm::GetFormByNumericID (static; the shared TESForm.h does not declare it)
@@ -335,7 +335,7 @@ BSScript::Variable GameScript::AddItemFunctor::operator()()
                 pform = pitemRef->data.pObjectReference;
             if (pactor && static_cast<int>(pactor->GetWeaponState()) >= 3 && (pform->cFormType == 0x2b || pform->cFormType == 0x2c))
             {
-                uupdate3DModel = pactor->currentProcess->GetAll3DUpdateFlags();
+                uupdate3DModel = pactor->pCurrentProcess->GetAll3DUpdateFlags();
                 pcurrentWeapon = pactor->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
             }
             if (usUniqueID)
@@ -366,8 +366,8 @@ BSScript::Variable GameScript::AddItemFunctor::operator()()
                 BGSObjectInstanceT<TESObjectWEAP> pbestWeap = pactor->GetBestWeapon(static_cast<COMBAT_WEAPON_TYPE>(7), static_cast<WEAPON_TYPE>(-1), false, 0);
                 if (pbestWeap.pObject == pcurrentWeapon.pObject && pbestWeap.spInstanceData.pPtr == pcurrentWeapon.spInstanceData.pPtr)
                 {
-                    pactor->currentProcess->ClearAll3DUpdateFlags();
-                    pactor->currentProcess->Set3DUpdateFlag(static_cast<RESET_3D_FLAGS>(uupdate3DModel));
+                    pactor->pCurrentProcess->ClearAll3DUpdateFlags();
+                    pactor->pCurrentProcess->Set3DUpdateFlag(static_cast<RESET_3D_FLAGS>(uupdate3DModel));
                 }
             }
         }

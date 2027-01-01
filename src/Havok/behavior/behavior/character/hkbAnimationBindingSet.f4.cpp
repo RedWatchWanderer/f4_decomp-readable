@@ -72,7 +72,7 @@ class hkbAnimationBindingWithTriggers : public hkReferencedObject {
 public:
     hkRefPtr<hkbAnimationBinding> m_binding;
     hkArray<hkbTrigger> m_triggers;
-    hkStringPtr m_animationPath;
+    hkStringPtr m_name;
 
     virtual ~hkbAnimationBindingWithTriggers();
 };

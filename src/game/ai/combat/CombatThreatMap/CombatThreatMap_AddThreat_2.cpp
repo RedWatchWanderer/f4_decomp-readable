@@ -265,12 +265,12 @@ public:
 
 class TESObjectREFR {
 public:
-    unsigned int GetFormID() const { return formID; }
+    unsigned int GetFormID() const { return iFormID; }
 
     uint64_t unk00;
     uint64_t SourceFiles_pArray;
     uint32_t iFormFlags;
-    uint32_t formID;
+    uint32_t iFormID;
 };
 
 class CombatThreatData {
@@ -326,9 +326,9 @@ typedef BSTFactoryManager<unsigned int, IBSTCreator<CombatObjectBase>, 512, BSTS
 IBSTCreator<CombatObjectBase>* BSTFactoryManager_GetFactory_CombatObjectBase(CombatObjectFactoryManager& manager, const unsigned int& type);   // GetFactory
 
 struct AITimeStamp {
-    AITimeStamp(float time) : fTime(time) {}
+    AITimeStamp(float time) : fTimeStamp(time) {}
 
-    float fTime;
+    float fTimeStamp;
 };
 
 extern float AITimer_fTimer;   // the current AI time

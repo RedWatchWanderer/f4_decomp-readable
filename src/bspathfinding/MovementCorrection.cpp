@@ -30,24 +30,24 @@ namespace ns_MovementCorrection_ctor_2 {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
 struct MovementCorrection {
-    uint32_t f00;
+    uint32_t eCorrectionType;
     uint8_t unk04[0x78];
-    uint32_t f7c;
-    uint32_t f80;
-    uint32_t f84;
-    uint32_t f88;
-    uint32_t f8c;
+    uint32_t fCorrectionStartTime;
+    uint32_t fCorrectionEndTime;
+    uint32_t fCorrectionStartRotateTime;
+    uint32_t fCorrectionEndRotateTime;
+    uint32_t fTotalTime;
 };
 
 extern "C" MovementCorrection* MovementCorrection_ctor_2(MovementCorrection* dst, const MovementCorrection& arCorrection)
 {
-    dst->f00 = arCorrection.f00;
-    dst->f7c = arCorrection.f7c;
-    dst->f80 = arCorrection.f80;
-    dst->f84 = arCorrection.f84;
-    dst->f88 = arCorrection.f88;
-    dst->f8c = arCorrection.f8c;
-    memcpy_s(&dst->f00 + 1, 0x78, &arCorrection.f00 + 1, 0x78);
+    dst->eCorrectionType = arCorrection.eCorrectionType;
+    dst->fCorrectionStartTime = arCorrection.fCorrectionStartTime;
+    dst->fCorrectionEndTime = arCorrection.fCorrectionEndTime;
+    dst->fCorrectionStartRotateTime = arCorrection.fCorrectionStartRotateTime;
+    dst->fCorrectionEndRotateTime = arCorrection.fCorrectionEndRotateTime;
+    dst->fTotalTime = arCorrection.fTotalTime;
+    memcpy_s(&dst->eCorrectionType + 1, 0x78, &arCorrection.eCorrectionType + 1, 0x78);
     return dst;
 }
 }   // namespace ns_MovementCorrection_ctor_2
@@ -56,25 +56,25 @@ extern "C" MovementCorrection* MovementCorrection_ctor_2(MovementCorrection* dst
 namespace ns_MovementCorrection_operator_assign {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
-struct Cls {
-    uint32_t f00;
+struct MovementCorrection {
+    uint32_t eCorrectionType;
     uint8_t unk04[0x78];
-    uint32_t f7c;
-    uint32_t f80;
-    uint32_t f84;
-    uint32_t f88;
-    uint32_t f8c;
+    uint32_t fCorrectionStartTime;
+    uint32_t fCorrectionEndTime;
+    uint32_t fCorrectionStartRotateTime;
+    uint32_t fCorrectionEndRotateTime;
+    uint32_t fTotalTime;
 };
 
-extern "C" Cls* MovementCorrection_operator_assign(Cls* dst, Cls* arCorrection)
+extern "C" MovementCorrection* MovementCorrection_operator_assign(MovementCorrection* dst, MovementCorrection* arCorrection)
 {
-    dst->f00 = arCorrection->f00;
-    dst->f7c = arCorrection->f7c;
-    dst->f80 = arCorrection->f80;
-    dst->f84 = arCorrection->f84;
-    dst->f88 = arCorrection->f88;
-    dst->f8c = arCorrection->f8c;
-    memcpy_s(&dst->f00 + 1, 0x78, &arCorrection->f00 + 1, 0x78);
+    dst->eCorrectionType = arCorrection->eCorrectionType;
+    dst->fCorrectionStartTime = arCorrection->fCorrectionStartTime;
+    dst->fCorrectionEndTime = arCorrection->fCorrectionEndTime;
+    dst->fCorrectionStartRotateTime = arCorrection->fCorrectionStartRotateTime;
+    dst->fCorrectionEndRotateTime = arCorrection->fCorrectionEndRotateTime;
+    dst->fTotalTime = arCorrection->fTotalTime;
+    memcpy_s(&dst->eCorrectionType + 1, 0x78, &arCorrection->eCorrectionType + 1, 0x78);
     return dst;
 }
 }   // namespace ns_MovementCorrection_operator_assign
@@ -89,11 +89,11 @@ struct IdleResultMovementData {
     NiPoint3 p4; float pad4;
     NiPoint3 p5; float pad5;
     char pad6[0xa0 - 0x60];
-    uint32_t fTotalTime;
-    float fStartTime;
-    float fEndTime;
-    float fStartRotTime;
-    float fEndRotTime;
+    uint32_t MovementData_fDuration;
+    float MovementData_fTweenStart;
+    float MovementData_fTweenEnd;
+    float MovementData_fRotationTweenStart;
+    float MovementData_fRotationTweenEnd;
 };
 class MovementCorrection {
 public:
@@ -118,11 +118,11 @@ void MovementCorrection::SetupCorrectionTargetPosVelAndIdle(const IdleResultMove
     Parameters[7] = arTargetRotSpeed;
     Parameters[8] = arAnimData.p4;
     Parameters[9] = arAnimData.p5;
-    fCorrectionStartTime = arAnimData.fStartTime;
-    fCorrectionEndTime = arAnimData.fEndTime;
-    fCorrectionStartRotateTime = arAnimData.fStartRotTime;
-    fCorrectionEndRotateTime = arAnimData.fEndRotTime;
-    uint32_t t = arAnimData.fTotalTime;
+    fCorrectionStartTime = arAnimData.MovementData_fTweenStart;
+    fCorrectionEndTime = arAnimData.MovementData_fTweenEnd;
+    fCorrectionStartRotateTime = arAnimData.MovementData_fRotationTweenStart;
+    fCorrectionEndRotateTime = arAnimData.MovementData_fRotationTweenEnd;
+    uint32_t t = arAnimData.MovementData_fDuration;
     eCorrectionType = MovementCorrection_CORRECTION_TYPE::CORRECTION_TYPE_TARGET_POS_VEL_AND_IDLE;
     fTotalTime = t;
 }
@@ -145,14 +145,14 @@ struct SourceTransform
     float pad0c;
     Point3 direction;       // 0x10
     uint8_t pad1c[0x84];
-    float scale;            // 0xa0
+    float MovementData_fDuration;            // 0xa0
     Quaternion rotation;    // 0xa4
 };
 
 // A typed shape record built from a source transform and two endpoints.
 struct ShapeRecord
 {
-    uint32_t type;
+    uint32_t eCorrectionType;
     Point3 start;           // 0x04
     Point3 end;             // 0x10
     uint8_t pad1c[0xc];
@@ -160,7 +160,7 @@ struct ShapeRecord
     Point3 direction;       // 0x34
     uint8_t pad40[0x3c];
     Quaternion rotation;    // 0x7c
-    float scale;            // 0x8c
+    float fTotalTime;            // 0x8c
 };
 
 // Fills the record as a type-2 shape between start and end.
@@ -171,8 +171,8 @@ void MovementCorrection_SetupCorrectionFixedDelta(ShapeRecord* record, const Sou
     record->origin = arAnimData->origin;
     record->direction = arAnimData->direction;
     record->rotation = arAnimData->rotation;
-    record->scale = arAnimData->scale;
-    record->type = 2;
+    record->fTotalTime = arAnimData->MovementData_fDuration;
+    record->eCorrectionType = 2;
 }
 
 // @f4 0x142537000  bspathfinding/MovementCorrection.cpp:146
@@ -184,11 +184,11 @@ struct IdleResultMovementData {
     NiPoint3 p4; float pad4;
     NiPoint3 p5; float pad5;
     char pad6[0xa0 - 0x60];
-    uint32_t fTotalTime;
-    float fStartTime;
-    float fEndTime;
-    float fStartRotTime;
-    float fEndRotTime;
+    uint32_t MovementData_fDuration;
+    float MovementData_fTweenStart;
+    float MovementData_fTweenEnd;
+    float MovementData_fRotationTweenStart;
+    float MovementData_fRotationTweenEnd;
 };
 class MovementCorrection {
 public:
@@ -213,21 +213,21 @@ void MovementCorrection::SetupCorrectionUpdateToFaceTarget(const IdleResultMovem
     Parameters[7] = arTargetRotSpeed;
     Parameters[8] = arAnimData.p4;
     Parameters[9] = arAnimData.p5;
-    fCorrectionStartTime = arAnimData.fStartTime;
-    fCorrectionEndTime = arAnimData.fEndTime;
-    fCorrectionStartRotateTime = arAnimData.fStartRotTime;
-    fCorrectionEndRotateTime = arAnimData.fEndRotTime;
-    uint32_t t = arAnimData.fTotalTime;
+    fCorrectionStartTime = arAnimData.MovementData_fTweenStart;
+    fCorrectionEndTime = arAnimData.MovementData_fTweenEnd;
+    fCorrectionStartRotateTime = arAnimData.MovementData_fRotationTweenStart;
+    fCorrectionEndRotateTime = arAnimData.MovementData_fRotationTweenEnd;
+    uint32_t t = arAnimData.MovementData_fDuration;
     eCorrectionType = MovementCorrection_CORRECTION_TYPE::CORRECTION_TYPE_UPDATE_TO_FACE_TARGET;
     fTotalTime = t;
 }
 
 // @f4 0x142537130  bspathfinding/MovementCorrection.cpp:168
 struct Obj {
-    int m_value;
+    int eCorrectionType;
 };
 
-void MovementCorrection_ClearCorrection(Obj* self) { self->m_value = 0; }
+void MovementCorrection_ClearCorrection(Obj* self) { self->eCorrectionType = 0; }
 
 // @f4 0x142537140  bspathfinding/MovementCorrection.cpp:178
 bool MovementCorrection_ComputeCorrectionTargetPosVelAndIdle(void* object, void* first, void* second);
@@ -251,11 +251,11 @@ bool MovementCorrection_ComputeCorrection(uint32_t* object, void* arState, void*
 struct Cls_142537170 {
     uint8_t unk00[0xc];
     float f0c[28];
-    float f7c;
-    float f80;
-    float f84;
-    float f88;
-    float f8c;
+    float fCorrectionStartTime;
+    float fCorrectionEndTime;
+    float fCorrectionStartRotateTime;
+    float fCorrectionEndRotateTime;
+    float fTotalTime;
 };
 
 struct Vtbl_142537170 {
@@ -280,15 +280,15 @@ extern "C" void MovementCorrection_Write(Cls_142537170* self, void* arStream)
         p += 3;
     }
     Vtbl_142537170* v = *reinterpret_cast<Vtbl_142537170**>(arStream);
-    v->fn08(arStream, self->f7c);
+    v->fn08(arStream, self->fCorrectionStartTime);
     v = *reinterpret_cast<Vtbl_142537170**>(arStream);
-    v->fn08(arStream, self->f80);
+    v->fn08(arStream, self->fCorrectionEndTime);
     v = *reinterpret_cast<Vtbl_142537170**>(arStream);
-    v->fn08(arStream, self->f8c);
+    v->fn08(arStream, self->fTotalTime);
     v = *reinterpret_cast<Vtbl_142537170**>(arStream);
-    v->fn08(arStream, self->f84);
+    v->fn08(arStream, self->fCorrectionStartRotateTime);
     v = *reinterpret_cast<Vtbl_142537170**>(arStream);
-    v->fn08(arStream, self->f88);
+    v->fn08(arStream, self->fCorrectionEndRotateTime);
 }
 
 // @f4 0x142537250  bspathfinding/MovementCorrection.cpp:399
@@ -322,7 +322,7 @@ struct MovementCorrection
     uint8_t pad85[0x3];
     unsigned char m88; // +0x88
     uint8_t pad89[0x3];
-    unsigned char m8c; // +0x8c
+    float fTotalTime; // +0x8c
 };
 
 
@@ -346,24 +346,24 @@ void MovementCorrection::Read(BSPathingStreamRead& arStream)
     } while ((cur2) != 0);
     arStream.vf1(&this->m7c);
     arStream.vf1(&this->m80);
-    arStream.vf1(&this->m8c);
+    arStream.vf1(&this->fTotalTime);
     arStream.vf1(&this->m84);
     arStream.vf1(&this->m88);
 }
 }   // namespace ns_MovementCorrection_Read
 
 // @f4 0x142537330  bspathfinding/MovementCorrection.cpp:421
-struct Source_142537330 { int value0, value1, value2; };
-struct Target_142537330 { int status, value0, value1, value2; };
+struct Source_142537330 { int x, y, z; };
+struct Target_142537330 { int eCorrectionType, value0, value1, value2; };
 
 bool MovementCorrection_SetTargetLocation(Target_142537330* self, const Source_142537330* arTargetLocation)
 {
-    bool ok = (self->status == 1 || self->status == 3);
+    bool ok = (self->eCorrectionType == 1 || self->eCorrectionType == 3);
     if (ok)
     {
-        self->value0 = arTargetLocation->value0;
-        self->value1 = arTargetLocation->value1;
-        self->value2 = arTargetLocation->value2;
+        self->value0 = arTargetLocation->x;
+        self->value1 = arTargetLocation->y;
+        self->value2 = arTargetLocation->z;
     }
     return ok;
 }

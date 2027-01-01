@@ -31,10 +31,10 @@ namespace ns_BSFaceGenMorph_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -44,10 +44,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BSFaceGenMorph_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -105,13 +105,13 @@ public:
 template <typename T>
 struct CSArray
 {
-    T* data;
+    T* pBuffer;
     uint64_t capacity;
-    uint32_t count;
+    uint32_t iSize;
 
     const T* Data() const
     {
-        return count ? data : 0;
+        return iSize ? pBuffer : 0;
     }
 };
 
@@ -135,7 +135,7 @@ void ApplyStatisticalMorphToGeometry(
     CompactingStore::Accessor whichMeshAccess;
     const unsigned int* pIdxList = apMorph->vtxIdxList.Data();
     unsigned int uiFirst = apMorph->firstVtxOffset;
-    for (unsigned int i = 0; i < apMorph->vtxIdxList.count; ++i)
+    for (unsigned int i = 0; i < apMorph->vtxIdxList.iSize; ++i)
     {
         unsigned int uiIdx = pIdxList[i];
         apVerts[uiIdx] += (apMorphVerts[i + uiFirst] - apMorphVerts[uiIdx]) * afModifierValue;
@@ -172,8 +172,8 @@ struct HeadMorph {
   MorphIndexArray indices;
 };
 struct MorphAccess {
-  void *owner;
-  void *data;
+  void *pStoreBlock;
+  void *pAddress;
 };
 extern void CompactingStore_Accessor_ctor(MorphAccess *);
 extern void CompactingStore_Accessor_dtor(MorphAccess *);

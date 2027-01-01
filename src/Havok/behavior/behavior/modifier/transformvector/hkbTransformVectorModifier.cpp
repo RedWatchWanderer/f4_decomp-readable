@@ -19,12 +19,12 @@ struct hkbTransformVectorModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0xf];
-    __m128 m60; // +0x60
-    __m128 m70; // +0x70
-    __m128 m80; // +0x80
-    __m128 m90; // +0x90
+    __m128 m_rotation; // +0x60
+    __m128 m_translation; // +0x70
+    __m128 m_vectorIn; // +0x80
+    __m128 m_vectorOut; // +0x90
     int ma0; // +0xa0
 };
 
@@ -37,12 +37,12 @@ void hkbNode_ctor_hkbNodeType(void*, int);
 void* hkbTransformVectorModifier_ctor(hkbTransformVectorModifier* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, HKB_NODE_TYPE_TRANSFORM_VECTOR_MODIFIER);
-    apArg1->m50 = 1;
+    apArg1->m_enable = 1;
     apArg1->m0 = hkbTransformVectorModifier_vftable;
-    apArg1->m60 = g_vectorfConstants_32_m128_f32_0;
-    apArg1->m70 = g_vectorfConstants_2_m128_f32_0;
-    apArg1->m80 = g_vectorfConstants_2_m128_f32_0;
-    apArg1->m90 = g_vectorfConstants_2_m128_f32_0;
+    apArg1->m_rotation = g_vectorfConstants_32_m128_f32_0;
+    apArg1->m_translation = g_vectorfConstants_2_m128_f32_0;
+    apArg1->m_vectorIn = g_vectorfConstants_2_m128_f32_0;
+    apArg1->m_vectorOut = g_vectorfConstants_2_m128_f32_0;
     (&apArg1->ma0)[0] = 0x10000;
     return apArg1;
 }
@@ -69,22 +69,22 @@ struct Data {
     uint32_t unk24;
     uint32_t unk28;
     uint32_t unk2c;
-    __m128 vec;
+    __m128 m_vectorOut;
     uint32_t unk40;
 };
 
 struct hkbTransformVectorModifier {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_userData;
+    uint64_t m_name;
     uint64_t unk40;
-    uint64_t unk48;
-    uint8_t flag;
+    uint64_t m_nodeInfo;
+    uint8_t m_enable;
     uint8_t unk51;
     uint16_t unk52;
     uint32_t unk54;
@@ -96,10 +96,10 @@ void* hkbTransformVectorModifier_ctor_2(hkbTransformVectorModifier* dest, const 
 {
     hkbNode_ctor(dest, &that);
     dest->vtable = &hkbModifier_vftable;
-    dest->flag = that.flag;
+    dest->m_enable = that.m_enable;
     dest->vtable = &hkbTransformVectorModifier_vftable;
     hkString_memCpy(&dest->data, &that.data, 0x44);
-    dest->data.vec = _mm_setzero_ps();
+    dest->data.m_vectorOut = _mm_setzero_ps();
     return dest;
 }
 }   // namespace ns_hkbTransformVectorModifier_ctor_2
@@ -156,14 +156,14 @@ void hkbTransformVectorModifier_cloneNode(uint64_t self)
 namespace ns_hkbTransformVectorModifier_modify {
 struct hkbTransformVectorModifier {
     char pad00[0xa3];
-    uint8_t flag;
+    uint8_t m_computeOnModify;
 };
 
 void hkbTransformVectorModifierUtils_modifyInternal(hkbTransformVectorModifier* object);
 
 void hkbTransformVectorModifier_modify(hkbTransformVectorModifier* object)
 {
-    if (object->flag != 0)
+    if (object->m_computeOnModify != 0)
         hkbTransformVectorModifierUtils_modifyInternal(object);
 }
 }   // namespace ns_hkbTransformVectorModifier_modify
@@ -182,11 +182,11 @@ public:
     virtual ~hkbNode();
 
     void* m_unk08;
-    hkbVariableBindingSet* m_unk10;
+    hkbVariableBindingSet* m_variableBindingSet;
     void* m_unk18[4];
     void* m_name;
     unsigned char m_unk40[3];
-    unsigned char m_nodeType;
+    unsigned char m_type;
 };
 
 class hkbModifier : public hkbNode
@@ -216,7 +216,7 @@ hkbTransformVectorModifier::hkbTransformVectorModifier(hkFinishLoadedObjectFlag 
     : hkbModifier(flag)
 {
     if (flag.m_finishing)
-        m_nodeType = 0x5A;
+        m_type = 0x5A;
 }
 
 // @f4 0x141ef65a0  Havok/behavior/behavior/modifier/transformvector/hkbTransformVectorModifier.h:23

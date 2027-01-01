@@ -318,7 +318,7 @@ struct NiPointer {
 };
 
 struct Closure {
-    void* pOwner;
+    void* arFunctor;
 };
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t& ahRef, TESObjectREFR*& aspOut);
@@ -330,7 +330,7 @@ int BGSProcedureUseWeapon_lambda_4a9527d0_operator_call(Closure* apThis, int, co
     NiPointer<TESObjectREFR> spref;
     spref.m_pObject = raw;
     if (spref.m_pObject) {
-        return BGSProcedureUseWeapon_lambda_36a9ba64_operator_call(apThis->pOwner, spref.m_pObject);
+        return BGSProcedureUseWeapon_lambda_36a9ba64_operator_call(apThis->arFunctor, spref.m_pObject);
     }
     return BSContainer::Continue;
 }
@@ -539,7 +539,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    UnkList unk08;
+    UnkList Parameters;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

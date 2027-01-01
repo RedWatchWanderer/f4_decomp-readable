@@ -168,8 +168,8 @@ struct BSAnimNote
 struct Arg1
 {
 	char pad00[0x10];
-	unsigned int u10;
-	unsigned int u14;
+	unsigned int eType;
+	unsigned int fTime;
 };
 
 void NiObject_CopyMembers();
@@ -177,9 +177,9 @@ void NiObject_CopyMembers();
 void BSAnimNote::CopyMembers(Arg1* pDest)
 {
 	NiObject_CopyMembers();
-	pDest->u10 = u10;
+	pDest->eType = u10;
 	unsigned int u142 = fTime;
-	pDest->u14 = u142;
+	pDest->fTime = u142;
 }
 }   // namespace ns_BSAnimNote_CopyMembers
 
@@ -296,7 +296,7 @@ class BSAnimNote {
 public:
     virtual ~BSAnimNote();
 
-    volatile long refCount;  // 08
+    volatile long m_uiRefCount;  // 08
 };
 
 BSAnimNote* NiStream_GetObjectFromLinkID(NiStream& stream);  // NiStream::GetObjectFromLinkID
@@ -307,8 +307,8 @@ public:
     virtual ~BSAnimNotes();
 
     void* unk08;
-    BSAnimNote** notes;   // 10
-    uint16_t noteCount;   // 18
+    BSAnimNote** NoteA;   // 10
+    uint16_t usNumNotes;   // 18
 };
 
 void NiObject_LinkObject(BSAnimNotes* notes, NiStream& stream);  // NiObject::LinkObject
@@ -318,9 +318,9 @@ void NiObject_LinkObject(BSAnimNotes* notes, NiStream& stream);  // NiObject::Li
 void LinkObject(BSAnimNotes* notes, NiStream& arStream)
 {
     NiObject_LinkObject(notes, arStream);
-    for (int i = 0; i < notes->noteCount; ++i) {
-        notes->notes[i] = NiStream_GetObjectFromLinkID(arStream);
-        _InterlockedIncrement(&notes->notes[i]->refCount);
+    for (int i = 0; i < notes->usNumNotes; ++i) {
+        notes->NoteA[i] = NiStream_GetObjectFromLinkID(arStream);
+        _InterlockedIncrement(&notes->NoteA[i]->m_uiRefCount);
     }
 }
 }   // namespace ns_BSAnimNotes_LinkObject
@@ -403,7 +403,7 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
@@ -418,14 +418,14 @@ template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
     NiBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
     NiBinaryStream* output = stream.output;
-    output->bytesDone += output->DoWrite(&value, sizeof(T));
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
 }
 
 class NiObject;
@@ -447,7 +447,7 @@ public:
     virtual void SaveLinkID(NiObject* object);  // slot 11
 
     uint8_t unk008[0x3a0 - 8];
-    NiBinaryStream* output;  // 3A0
+    NiBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: RTTI (.?AVBSAnimNotes@@, a NiObject); fields from this function
@@ -455,7 +455,7 @@ struct BSAnimNotes {
     void* vtable;
     void* unk08;
     NiObject** NoteA;      // 10
-    uint16_t noteCount;    // 18
+    uint16_t usNumNotes;    // 18
 };
 
 void NiObject_SaveBinary(BSAnimNotes* notes, NiStream& stream);  // NiObject::SaveBinary
@@ -465,9 +465,9 @@ void NiObject_SaveBinary(BSAnimNotes* notes, NiStream& stream);  // NiObject::Sa
 void SaveBinary(BSAnimNotes* notes, NiStream& arStream)
 {
     NiObject_SaveBinary(notes, arStream);
-    NiBinaryStream* output = arStream.output;
-    output->bytesDone += output->DoWrite(&notes->noteCount, sizeof(notes->noteCount));
-    for (unsigned int ui = 0; ui < notes->noteCount; ++ui) {
+    NiBinaryStream* output = arStream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(&notes->usNumNotes, sizeof(notes->usNumNotes));
+    for (unsigned int ui = 0; ui < notes->usNumNotes; ++ui) {
         arStream.SaveLinkID(notes->NoteA[ui]);
     }
 }
@@ -627,19 +627,19 @@ class BSAnimNotes : public NiRefObject
 public:
     virtual ~BSAnimNotes() throw();
 
-    BSAnimNote** notes;   // 0x10
-    uint16_t count;       // 0x18
+    BSAnimNote** NoteA;   // 0x10
+    uint16_t usNumNotes;       // 0x18
 };
 
 BSAnimNotes::~BSAnimNotes() throw()
 {
-    for (uint32_t ui = 0; ui < count; ++ui)
+    for (uint32_t ui = 0; ui < usNumNotes; ++ui)
     {
-        BSAnimNote* note = notes[ui];
+        BSAnimNote* note = NoteA[ui];
         if (note)
             delete note;
     }
-    BSAnimNote** data = notes;
+    BSAnimNote** data = NoteA;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(data, false);

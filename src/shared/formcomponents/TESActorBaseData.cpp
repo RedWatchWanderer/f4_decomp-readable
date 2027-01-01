@@ -84,16 +84,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int TESActorBaseData_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -114,15 +114,15 @@ struct Checker {
 
 // A callback's captured state: where the combined answer goes, and the checker.  src: reasoned name
 struct CheckAll {
-    bool* result;
-    Checker* checker;
+    bool* bres;
+    Checker* __this;
 };
 
 // Folds the checker's answer for the item into the result; always continues.
 int TESActorBaseData_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* item)
 {
     if (item)
-        *state->result &= state->checker->Check(item);
+        *state->bres &= state->__this->Check(item);
     return 1;
 }
 
@@ -236,9 +236,9 @@ struct AllocatorFunctor {
     void* m_o08;
 };
 
-struct Elem16 {
-    uint64_t m_o00;
-    uint8_t m_o08;
+struct FACTION_RANK {
+    uint64_t pFaction;
+    uint8_t cRank;
     uint8_t m_o09[7];
 };
 
@@ -246,15 +246,15 @@ void FactionUtil_CopyFactionArray(void* arDest, BSTArray_FACTION_RANK* arFaction
     char* dst = (char*)arDest;
     BSTArray_FACTION_RANK* src = arFactionsA;
     uint32_t count = src->iSize;
-    Elem16* end = nullptr;
-    Elem16* begin = nullptr;
+    FACTION_RANK* end = nullptr;
+    FACTION_RANK* begin = nullptr;
     if (count != 0) {
-        begin = reinterpret_cast<Elem16*>(src->pBuffer);
+        begin = reinterpret_cast<FACTION_RANK*>(src->pBuffer);
         end = begin + count;
     }
 
-    for (Elem16* it = begin; it != end; ++it) {
-        if (it->m_o08 == 0xff) {
+    for (FACTION_RANK* it = begin; it != end; ++it) {
+        if (it->cRank == 0xff) {
             continue;
         }
 
@@ -271,7 +271,7 @@ void FactionUtil_CopyFactionArray(void* arDest, BSTArray_FACTION_RANK* arFaction
             uint64_t* base = (*(uint32_t*)dst & 0x80000000u) ? (uint64_t*)(dst + 8) : *(uint64_t**)(dst + 8);
             uint64_t* elem = base + idx;
             if (elem != nullptr) {
-                *elem = it->m_o00;
+                *elem = it->pFaction;
             }
         }
     }
@@ -307,11 +307,11 @@ public:
     TESActorBaseData();
     virtual ~TESActorBaseData();
 
-    uint32_t flags;             // 0x08
-    uint16_t low;               // 0x0c
-    uint16_t high;              // 0x0e
+    uint32_t actorData_iActorBaseFlags;             // 0x08
+    uint16_t actorData_sXPValueOffset;               // 0x0c
+    uint16_t actorData_sLevel;              // 0x0e
     uint32_t pad10;
-    uint16_t level;             // 0x14
+    uint16_t actorData_usBaseDisposition;             // 0x14
     uint32_t pad16;
     uint16_t pad1a;
     uint32_t pad1c;
@@ -321,17 +321,17 @@ public:
     uint64_t pad38;
     uint64_t pad40;
     uint64_t pad48;
-    LocalBSTArray<void*> array;    // 0x50
+    LocalBSTArray<void*> FactionsA;    // 0x50
 };
 #pragma pack(pop)
 
 TESActorBaseData::TESActorBaseData()
 {
-    flags = 0;
-    low = 0;
-    high = 1;
+    actorData_iActorBaseFlags = 0;
+    actorData_sXPValueOffset = 0;
+    actorData_sLevel = 1;
     pad10 = 0;
-    level = TESActorBaseData_iBaseDisposition_uValue_str;
+    actorData_usBaseDisposition = TESActorBaseData_iBaseDisposition_uValue_str;
     pad28 = 0;
     pad20 = 0;
     pad30 = 0;
@@ -396,10 +396,10 @@ struct BSTArrayHeapAllocator
     uint32_t iAllocSize;
 };
 
-struct FactionRanks
+struct BSTArray_FACTION_RANK
 {
     BSTArrayHeapAllocator storage;
-    uint32_t count;
+    uint32_t iSize;
     void Clear();
 };
 
@@ -425,7 +425,7 @@ struct TESActorBaseData
     void* ppTemplateFormA;
     TESGlobal* pLegendChance;
     TESForm* pLegendTemplate;
-    FactionRanks factions;
+    BSTArray_FACTION_RANK FactionsA;
 
     void TESActorBaseData_ClearDataComponent();
 };
@@ -443,18 +443,18 @@ inline void FreeTemplateForms(void* forms)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, forms, false);
 }
 
-inline void FactionRanks::Clear()
+inline void BSTArray_FACTION_RANK::Clear()
 {
     if (storage.pBuffer)
     {
         BSTArrayHeapAllocator_Deallocate(&storage);
-        count = 0;
+        iSize = 0;
     }
 }
 
 void TESActorBaseData::TESActorBaseData_ClearDataComponent()
 {
-    factions.Clear();
+    FactionsA.Clear();
     FreeTemplateForms(ppTemplateFormA);
     ppTemplateFormA = 0;
 }
@@ -466,13 +466,13 @@ class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  const TESFileArray* sourceFiles;
-  unsigned flags, formID;
-  unsigned short changeFlags;
-  unsigned char formType;
+  const TESFileArray* SourceFiles;
+  unsigned iFormFlags, iFormID;
+  unsigned short sInGameFormFlags;
+  unsigned char cFormType;
   bool isActorTemplate() const {
     enum { NPC = 45, LeveledNPC = 46 };
-    return formType == NPC || formType == LeveledNPC;
+    return cFormType == NPC || cFormType == LeveledNPC;
   }
 };
 class TESGlobal : public TESForm {};
@@ -549,18 +549,18 @@ inline bool linkTemplate(TESForm *&form, TESForm *owner, unsigned &id) {
 class TESActorBaseData {
 public:
   virtual ~TESActorBaseData();
-  unsigned actorBaseFlags;
-  short xpOffset;
-  unsigned short level, minLevel, maxLevel, disposition, templateFlags;
-  short bleedoutOverride;
-  int changeFlags;
-  TESLevItem *deathItem;
-  BGSVoiceType *voiceType;
-  TESForm *baseTemplateForm;
-  TESForm **templateForms;
-  TESGlobal *legendChance;
-  TESForm *legendTemplate;
-  FactionRanks factions;
+  unsigned actorData_iActorBaseFlags;
+  short actorData_sXPValueOffset;
+  unsigned short actorData_sLevel, actorData_usCalcLevelMin, actorData_usCalcLevelMax, actorData_usBaseDisposition, actorData_sTemplateUseFlags;
+  short actorData_sBleedoutOverride;
+  int iChangeFlags;
+  TESLevItem *pDeathItem;
+  BGSVoiceType *pVoiceType;
+  TESForm *pBaseTemplateForm;
+  TESForm **ppTemplateFormA;
+  TESGlobal *pLegendChance;
+  TESForm *pLegendTemplate;
+  FactionRanks FactionsA;
 
   void InitComponent(TESForm *owner);
 };
@@ -569,7 +569,7 @@ public:
 void TESActorBaseData::InitComponent(TESForm *owner) {
   MemoryContext context(98);
   TESFile *file = owner ? TESForm_GetFile(owner, -1) : 0;
-  for (FactionIterator it = factions.begin(); it != factions.end();) {
+  for (FactionIterator it = FactionsA.begin(); it != FactionsA.end();) {
     if (it->faction) {
       unsigned factionID = storedID(it->faction);
       TESForm_AddCompileIndex(factionID, file);
@@ -579,28 +579,28 @@ void TESActorBaseData::InitComponent(TESForm *owner) {
         continue;
       }
     }
-    it = factions.erase(it.value);
+    it = FactionsA.erase(it.value);
   }
 
   unsigned tempID;
-  linkFile(voiceType, file, tempID);
-  linkFile(deathItem, file, tempID);
-  if (linkTemplate(baseTemplateForm, owner, tempID) && baseTemplateForm &&
-      !baseTemplateForm->isActorTemplate())
-    baseTemplateForm = 0;
-  if (linkTemplate(legendTemplate, owner, tempID) && legendTemplate &&
-      !legendTemplate->isActorTemplate())
-    legendTemplate = 0;
-  tempID = storedID(legendChance);
+  linkFile(pVoiceType, file, tempID);
+  linkFile(pDeathItem, file, tempID);
+  if (linkTemplate(pBaseTemplateForm, owner, tempID) && pBaseTemplateForm &&
+      !pBaseTemplateForm->isActorTemplate())
+    pBaseTemplateForm = 0;
+  if (linkTemplate(pLegendTemplate, owner, tempID) && pLegendTemplate &&
+      !pLegendTemplate->isActorTemplate())
+    pLegendTemplate = 0;
+  tempID = storedID(pLegendChance);
   if (tempID && owner) {
     TESForm_AddCompileIndex(tempID, TESForm_GetFile(owner, -1));
-    legendChance = dynamic_cast<TESGlobal *>(TESForm_GetFormByNumericID(tempID));
+    pLegendChance = dynamic_cast<TESGlobal *>(TESForm_GetFormByNumericID(tempID));
   }
-  if (templateForms) {
+  if (ppTemplateFormA) {
     for (unsigned i = 0; i < 13; ++i) {
-      if (linkTemplate(templateForms[i], owner, tempID) && templateForms[i] &&
-          !templateForms[i]->isActorTemplate())
-        templateForms[i] = 0;
+      if (linkTemplate(ppTemplateFormA[i], owner, tempID) && ppTemplateFormA[i] &&
+          !ppTemplateFormA[i]->isActorTemplate())
+        ppTemplateFormA[i] = 0;
     }
   }
   context.restore();
@@ -619,17 +619,17 @@ struct FlaggedRecord
     const void* dispatch;
     void* owner;
     uint32_t identifier;
-    uint16_t state;
-    uint16_t flags;
+    uint16_t actorData_usBaseDisposition;
+    uint16_t actorData_sTemplateUseFlags;
 };
 
 void TESActorBaseData_SetCopiedTemplate(FlaggedRecord* record, bool abVal)
 {
     const uint16_t enabledMask = 0x8000;
     if (abVal)
-        record->flags |= enabledMask;
+        record->actorData_sTemplateUseFlags |= enabledMask;
     else
-        record->flags &= static_cast<uint16_t>(~enabledMask);
+        record->actorData_sTemplateUseFlags &= static_cast<uint16_t>(~enabledMask);
 }
 
 // @f4 0x140148820  shared/formcomponents/TESActorBaseData.cpp:251
@@ -663,13 +663,13 @@ struct TESActorBaseData_GetTemplateUseFlag_Object
     bool TESActorBaseData_GetTemplateUseFlag(int32_t aeFlag) const;
 
     uint8_t  unk00[0x16];
-    uint16_t flags; // 0x16
+    uint16_t actorData_sTemplateUseFlags; // 0x16
 };
 
 bool TESActorBaseData_GetTemplateUseFlag_Object::TESActorBaseData_GetTemplateUseFlag(int32_t aeFlag) const
 {
     if (aeFlag >= 0)
-        return (flags & (uint16_t)(1 << aeFlag)) ? true : false;
+        return (actorData_sTemplateUseFlags & (uint16_t)(1 << aeFlag)) ? true : false;
     return true;
 }
 
@@ -920,28 +920,28 @@ bool TESActorBaseData::TESActorBaseData_GetUsesTemplate()
 struct AttachedObject
 {
     uint8_t headerData[0x1a];
-    uint8_t type;  // 0x1a
+    uint8_t cFormType;  // 0x1a
 };
 
 // Container with one primary attachment and thirteen masked slots.
 struct AttachmentSet
 {
     uint8_t headerData[0x16];
-    uint16_t count;                // 0x16
+    uint16_t actorData_sTemplateUseFlags;                // 0x16
     uint8_t pad[0x18];
-    AttachedObject* primary;       // 0x30
-    AttachedObject** slots;        // 0x38
+    AttachedObject* pBaseTemplateForm;       // 0x30
+    AttachedObject** ppTemplateFormA;        // 0x38
 };
 
 // True when the primary (for an all-slots mask) or any slot selected by mask holds a type 0x2e object.
 bool TESActorBaseData_IsTemplateLeveled(const AttachmentSet* set, uint32_t mask)
 {
-    if (set->count)
+    if (set->actorData_sTemplateUseFlags)
     {
-        if (mask == 0xffffffff && set->primary && set->primary->type == 0x2e)
+        if (mask == 0xffffffff && set->pBaseTemplateForm && set->pBaseTemplateForm->cFormType == 0x2e)
             return true;
 
-        AttachedObject** slots = set->slots;
+        AttachedObject** slots = set->ppTemplateFormA;
         bool found = false;
         if (slots)
         {
@@ -951,7 +951,7 @@ bool TESActorBaseData_IsTemplateLeveled(const AttachmentSet* set, uint32_t mask)
             {
                 if (found)
                     break;
-                found = (mask & bit) > 0 && *slots && (*slots)->type == 0x2e;
+                found = (mask & bit) > 0 && *slots && (*slots)->cFormType == 0x2e;
                 bit = _rotl(bit, 1);
                 ++slots;
             }
@@ -1039,7 +1039,7 @@ void NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_SetAt(void* map, void
 void TESActorBaseData_lambda_8357fd8f_operator_call(bool** result, void* form);
 void NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll(void* map);
 
-struct Actor
+struct TESActorBase
 {
     uint64_t unk00;
     uint64_t SourceFiles_pArray;
@@ -1048,20 +1048,20 @@ struct Actor
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
     uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
     uint64_t pPendingRegistersA_pBuffer;
-    uint64_t unk88;
-    uint64_t unk90;
-    void* templateForm;
-    void** templates;
+    uint64_t pDeathItem;
+    uint64_t pVoiceType;
+    void* pBaseTemplateForm;
+    void** ppTemplateFormA;
 };
 
 struct MapItem
@@ -1083,7 +1083,7 @@ struct MapObject
     MapVTable* vtable;
 };
 
-bool TESActorBaseData_HasCircularTemplateHierarchy(Actor* apBase)
+bool TESActorBaseData_HasCircularTemplateHierarchy(TESActorBase* apBase)
 {
     uint64_t slot = 0;
     uint32_t flags = S8_TESActorBaseData;
@@ -1103,24 +1103,24 @@ bool TESActorBaseData_HasCircularTemplateHierarchy(Actor* apBase)
 
     bool bretval = false;
 
-    if (apBase->templateForm == 0 && apBase->templates == 0)
+    if (apBase->pBaseTemplateForm == 0 && apBase->ppTemplateFormA == 0)
         return false;
 
     ++icalldepth;
     NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_SetAt(&checkedmap, apBase, true);
 
     bool* checktemplatefunc = &bretval;
-    if (apBase->templateForm != 0)
-        TESActorBaseData_lambda_8357fd8f_operator_call(&checktemplatefunc, apBase->templateForm);
+    if (apBase->pBaseTemplateForm != 0)
+        TESActorBaseData_lambda_8357fd8f_operator_call(&checktemplatefunc, apBase->pBaseTemplateForm);
 
-    if (apBase->templates != 0)
+    if (apBase->ppTemplateFormA != 0)
     {
         MapObject* map = reinterpret_cast<MapObject*>(&checkedmap);
         uint64_t remaining = 13;
 
         while (remaining != 0)
         {
-            void* templ = apBase->templates[slot];
+            void* templ = apBase->ppTemplateFormA[slot];
             if (templ != 0)
             {
                 uint32_t itemIndex = map->vtable->getIndex(map, templ);
@@ -1133,14 +1133,14 @@ bool TESActorBaseData_HasCircularTemplateHierarchy(Actor* apBase)
                         if (item->value != 0)
                             bretval = true;
                         else
-                            bretval = TESActorBaseData_HasCircularTemplateHierarchy(reinterpret_cast<Actor*>(templ));
+                            bretval = TESActorBaseData_HasCircularTemplateHierarchy(reinterpret_cast<TESActorBase*>(templ));
                         break;
                     }
                     item = item->next;
                 }
 
                 if (item == 0)
-                    bretval = TESActorBaseData_HasCircularTemplateHierarchy(reinterpret_cast<Actor*>(templ));
+                    bretval = TESActorBaseData_HasCircularTemplateHierarchy(reinterpret_cast<TESActorBase*>(templ));
             }
 
             ++slot;
@@ -1166,7 +1166,7 @@ bool TESActorBaseData_HasCircularTemplateHierarchy(Actor* apBase)
 namespace ns_TESActorBaseData_IsActorBaseInTemplateHierarchy {
 struct Node {
     uint8_t unk00[0x1a];
-    uint8_t type;
+    uint8_t cFormType;
 };
 
 struct TESActorBase {
@@ -1184,7 +1184,7 @@ bool TESActorBaseData_IsActorBaseInTemplateHierarchy(Node* apCheckBase, TESActor
     if (child != 0) {
         if (child == apCheckBase) {
             found = true;
-        } else if (child->type == 0x2d) {
+        } else if (child->cFormType == 0x2d) {
             found = TESActorBaseData_IsActorBaseInTemplateHierarchy(apCheckBase, (TESActorBase*)child);
         }
     }
@@ -1196,7 +1196,7 @@ bool TESActorBaseData_IsActorBaseInTemplateHierarchy(Node* apCheckBase, TESActor
             if (slot != 0) {
                 if (slot == apCheckBase) {
                     found = true;
-                } else if (slot->type == 0x2d) {
+                } else if (slot->cFormType == 0x2d) {
                     found = TESActorBaseData_IsActorBaseInTemplateHierarchy(apCheckBase, (TESActorBase*)slot);
                 }
             }
@@ -1295,12 +1295,12 @@ public:
 struct TESActorBaseData_SetFlags_Part
 {
     uint64_t unk00;
-    uint32_t value; // 0x08
+    uint32_t actorData_iActorBaseFlags; // 0x08
 };
 
 void TESActorBaseData_SetFlags(TESActorBaseData_SetFlags_Part* part, uint32_t value)
 {
-    part->value = value;
+    part->actorData_iActorBaseFlags = value;
     TESActorBaseData_SetFlags_Outer* outer = reinterpret_cast<TESActorBaseData_SetFlags_Outer*>(reinterpret_cast<char*>(part) - 0x68);
     if (outer)
         outer->Notify(2);
@@ -1335,7 +1335,7 @@ class TESActorBaseData {
 public:
     virtual ~TESActorBaseData();
     void SetFlag(uint32_t mask, bool value, bool notify);
-    uint32_t flags;  // +0x08
+    uint32_t actorData_iActorBaseFlags;  // +0x08
 };
 
 class TESNPC : public TESForm, public TESActorBaseData {
@@ -1351,7 +1351,7 @@ extern BGSSaveLoadGame* pSaveLoadGame;
 // src: RTTI (class names); reasoned name for the member
 void TESActorBaseData::SetFlag(uint32_t aiFlag, bool abVal, bool abAddChange)
 {
-    bool current = (flags & aiFlag) != 0;
+    bool current = (actorData_iActorBaseFlags & aiFlag) != 0;
     if (current != abVal) {
         if (aiFlag == 1) {
             TESForm* pform = dynamic_cast<TESForm*>(this);
@@ -1374,9 +1374,9 @@ void TESActorBaseData::SetFlag(uint32_t aiFlag, bool abVal, bool abAddChange)
         }
     }
     if (abVal)
-        flags |= aiFlag;
+        actorData_iActorBaseFlags |= aiFlag;
     else
-        flags &= ~aiFlag;
+        actorData_iActorBaseFlags &= ~aiFlag;
 }
 }   // namespace ns_TESActorBaseData_SetFlagBit
 
@@ -1397,11 +1397,11 @@ struct PlayerCharacter
 struct TESActorBaseData
 {
     void* vtable;                             // 0x00
-    uint32_t flags;                           // 0x08
+    uint32_t actorData_iActorBaseFlags;                           // 0x08
     uint16_t actorData_sXPValueOffset;                           // 0x0c
-    uint16_t level;                           // 0x0e
-    uint16_t calcMinLevel;                    // 0x10
-    uint16_t calcMaxLevel;                    // 0x12
+    uint16_t actorData_sLevel;                           // 0x0e
+    uint16_t actorData_usCalcLevelMin;                    // 0x10
+    uint16_t actorData_usCalcLevelMax;                    // 0x12
 
     unsigned short GetLevel() const;
 };
@@ -1418,8 +1418,8 @@ struct TESNPC : TESNpcHead, TESActorBaseData
 
 unsigned short TESActorBaseData::GetLevel() const
 {
-    const bool pcLevelMult = ((this->flags >> 7) & 1) != 0;
-    unsigned short level = this->level;
+    const bool pcLevelMult = ((this->actorData_iActorBaseFlags >> 7) & 1) != 0;
+    unsigned short level = this->actorData_sLevel;
 
     if (pcLevelMult) {
         float mult = (float)level * 0.001f;
@@ -1427,15 +1427,15 @@ unsigned short TESActorBaseData::GetLevel() const
         TESNPC* npc = pPlayer_2->actorBase;
         TESActorBaseData* base = npc;
         if (base != 0) {
-            level = (unsigned short)((float)base->level * mult);
+            level = (unsigned short)((float)base->actorData_sLevel * mult);
         }
 
-        if (this->calcMinLevel != 0 && level < this->calcMinLevel) {
-            return this->calcMinLevel;
+        if (this->actorData_usCalcLevelMin != 0 && level < this->actorData_usCalcLevelMin) {
+            return this->actorData_usCalcLevelMin;
         }
 
-        if (this->calcMaxLevel != 0 && level > this->calcMaxLevel) {
-            level = this->calcMaxLevel;
+        if (this->actorData_usCalcLevelMax != 0 && level > this->actorData_usCalcLevelMax) {
+            level = this->actorData_usCalcLevelMax;
         }
     }
 
@@ -1633,16 +1633,16 @@ struct TESFaction // src: reasoned
     }
 };
 
-struct ObjectByteEntry // src: reasoned
+struct FACTION_RANK // src: reasoned
 {
-    TESFaction* object;
-    uint8_t value;
+    TESFaction* pFaction;
+    uint8_t cRank;
 };
 
 struct TESActorBaseData // src: reasoned
 {
     uint64_t unk00[10];
-    ObjectByteEntry* FactionsA_pBuffer;
+    FACTION_RANK* FactionsA_pBuffer;
     uint32_t FactionsA_iAllocSize;
     uint32_t unk5C;
     uint32_t FactionsA_iSize;
@@ -1652,12 +1652,12 @@ struct TESActorBaseData // src: reasoned
         return FactionsA_iSize == 0;
     }
 
-    ObjectByteEntry* begin() const
+    FACTION_RANK* begin() const
     {
         return empty() ? nullptr : FactionsA_pBuffer;
     }
 
-    ObjectByteEntry* end() const
+    FACTION_RANK* end() const
     {
         return empty() ? nullptr : ( FactionsA_pBuffer + FactionsA_iSize );
     }
@@ -1667,14 +1667,14 @@ struct TESActorBaseData // src: reasoned
 
 uint8_t TESActorBaseData::TESActorBaseData_GetFactionRank( const TESFaction* apFactionC, bool abPC ) const
 {
-    ObjectByteEntry* it = begin();
-    ObjectByteEntry* last = end();
+    FACTION_RANK* it = begin();
+    FACTION_RANK* last = end();
     while ( it != last )
     {
-        TESFaction* obj = it->object;
+        TESFaction* obj = it->pFaction;
         if ( apFactionC == obj && ( !abPC || !obj->HasFlag2() ) )
         {
-            return it->value;
+            return it->cRank;
         }
         ++it;
     }
@@ -1820,12 +1820,12 @@ private:
 
 #pragma pack(push, 1)
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
-    unsigned char header[3];
-    unsigned int changeFlags;
+    unsigned char Header_FormIDIndex[3];
+    unsigned int Header_iChangeFlags;
 
 public:
     enum ChangeFlag { kActorBaseData = 1, kFactions = 6 };
-    bool HasChange(ChangeFlag change) const { return (changeFlags >> change & 1) != 0; }
+    bool HasChange(ChangeFlag change) const { return (Header_iChangeFlags >> change & 1) != 0; }
 };
 #pragma pack(pop)
 
@@ -1848,7 +1848,7 @@ public:
 private:
     ACTOR_BASE_DATA actorData;
     unsigned char beforeFactions[0x50 - 8 - sizeof(ACTOR_BASE_DATA)];
-    BSTArray<FACTION_RANK> factions;
+    BSTArray<FACTION_RANK> FactionsA;
 };
 
 // src: PC_PDB_2019 0x140149cf0
@@ -1858,10 +1858,10 @@ void TESActorBaseData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
         apSaveGameBuffer->SaveDataEndian(&actorData, sizeof(actorData), 1, 0);
 
     if (apSaveGameBuffer->HasChange(BGSSaveFormBuffer::kFactions)) {
-        const unsigned int count = &factions ? factions.size : 0;
+        const unsigned int count = &FactionsA ? FactionsA.size : 0;
         apSaveGameBuffer->SaveVariableSizedValue(count);
         for (unsigned int index = 0; index < count; ++index) {
-            const FACTION_RANK& rank = factions[index];
+            const FACTION_RANK& rank = FactionsA[index];
             apSaveGameBuffer->SaveFormID(rank.faction, 0);
             apSaveGameBuffer->SaveByte(static_cast<unsigned char>(rank.rank));
         }
@@ -2016,15 +2016,15 @@ void TESActorBaseData::SetPCFactionFlags(PC_FACTION_FLAG aeflag)
 
 // @f4 0x14014a1e0  shared/formcomponents/TESActorBaseData.cpp:2934
 namespace ns_TESActorBaseData_IsInFaction {
-struct Entry {
-    uint64_t key;
-    int8_t value;
+struct FACTION_RANK {
+    uint64_t pFaction;
+    int8_t cRank;
     char pad[7];
 };
 
 struct TESActorBaseData {
     char pad[0x50];
-    Entry* FactionsA_pBuffer;
+    FACTION_RANK* FactionsA_pBuffer;
     uint32_t FactionsA_iAllocSize;
     uint32_t pad2;
     uint32_t FactionsA_iSize;
@@ -2033,8 +2033,8 @@ struct TESActorBaseData {
 
 bool TESActorBaseData::IsInFaction(uint64_t apFaction)
 {
-    Entry* last = 0;
-    Entry* it = last;
+    FACTION_RANK* last = 0;
+    FACTION_RANK* it = last;
     uint32_t n = FactionsA_iSize;
     if (n != 0) {
         it = FactionsA_pBuffer;
@@ -2042,8 +2042,8 @@ bool TESActorBaseData::IsInFaction(uint64_t apFaction)
     }
     bool found = false;
     for (; it != last; ++it) {
-        if (apFaction == it->key) {
-            found = it->value > -1;
+        if (apFaction == it->pFaction) {
+            found = it->cRank > -1;
             break;
         }
     }
@@ -2063,9 +2063,9 @@ struct TlsState {
 // The object whose field is cleared.  src: reasoned name
 struct GuardObject {
     uint8_t m_pad00[0x50];
-    void* m_pField50;      // +0x50
+    void* FactionsA_pBuffer;      // +0x50
     uint8_t m_pad58[8];
-    uint32_t m_uField60;   // +0x60
+    uint32_t FactionsA_iSize;   // +0x60
 };
 
 // Guards the thread-local state while clearing the field.  src: reasoned name
@@ -2075,8 +2075,8 @@ void TESActorBaseData_ClearFactions(GuardObject* self)
     state.m_uSaved = etMemContextS;
     etMemContextS = 0x62;
 
-    if (self->m_pField50)
-        self->m_uField60 = 0;
+    if (self->FactionsA_pBuffer)
+        self->FactionsA_iSize = 0;
 
     etMemContextS = state.m_uSaved;
 }
@@ -2199,7 +2199,7 @@ struct FormMap
 
 struct FormQuery
 {
-    bool* result;
+    bool* bretval;
 };
 
 extern FormMap checkedmap;
@@ -2208,9 +2208,9 @@ bool TESActorBaseData_HasCircularTemplateHierarchy(TESForm* form);
 void TESActorBaseData_lambda_8357fd8f_operator_call(FormQuery* query, TESForm* apTemplate)
 {
     if (checkedmap.HasTrueValue(apTemplate))
-        *query->result = true;
+        *query->bretval = true;
     else
-        *query->result = TESActorBaseData_HasCircularTemplateHierarchy(apTemplate);
+        *query->bretval = TESActorBaseData_HasCircularTemplateHierarchy(apTemplate);
 }
 }   // namespace ns_TESActorBaseData_lambda_8357fd8f_operator_call
 
@@ -2542,7 +2542,7 @@ namespace ns_Find_TESFaction_BSTSmallArrayHeapAllocator_1024_TESFaction {
 struct TESFaction;  // src: PDB 1.10.155
 
 // BSTArray<TESFaction*, BSTSmallArrayHeapAllocator<1024>> // src: PDB 1.10.155
-struct BSTArray_TESFaction_1024 {
+struct BSTArray_TESFaction_ptr_BSTSmallArrayHeapAllocator_1024 {
     union {
         struct {
             uint32_t uiAllocSize : 31;
@@ -2554,13 +2554,13 @@ struct BSTArray_TESFaction_1024 {
         } Core;
         unsigned char BufferSpaceExtension[1032];
     } ExtendedBuffer;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 // Find<TESFaction*, BSTSmallArrayHeapAllocator<1024>, TESFaction*>  // src: PDB 1.10.155
-int Find_TESFaction_BSTSmallArrayHeapAllocator_1024_TESFaction(const BSTArray_TESFaction_1024* arArray, TESFaction* const* arValue)
+int Find_TESFaction_BSTSmallArrayHeapAllocator_1024_TESFaction(const BSTArray_TESFaction_ptr_BSTSmallArrayHeapAllocator_1024* arArray, TESFaction* const* arValue)
 {
-    uint32_t iSize = arArray->size;
+    uint32_t iSize = arArray->iSize;
     int result = -1;
     uint32_t i = 0;
 
@@ -2586,38 +2586,38 @@ done:
 
 // @f4 0x14014abc0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData {
-struct Node {
-    uint64_t key;
-    uint64_t val;
-    Node* next;
+struct BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr {
+    uint64_t Key;
+    uint64_t Value;
+    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* pNext;
 };
 
-struct Map {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t unk08;
-    Node* end;
+    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* pTerminator;
 
-    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
+    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData(BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
 };
 
-bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData(Node* apTable, uint32_t auiHashValue, const uint64_t* aKey, uint64_t* aValue) {
-    Node* found = 0;
+bool BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData(BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* apTable, uint32_t auiHashValue, const uint64_t* aKey, uint64_t* aValue) {
+    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* found = 0;
     if (apTable) {
-        Node* nd = &apTable[(capacity - 1) & auiHashValue];
-        if (nd && nd->next) {
+        BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* nd = &apTable[(uiSize - 1) & auiHashValue];
+        if (nd && nd->pNext) {
             do {
-                if (nd->key == *aKey) {
+                if (nd->Key == *aKey) {
                     found = nd;
                     break;
                 }
-                nd = nd->next;
-            } while (nd && nd != end);
+                nd = nd->pNext;
+            } while (nd && nd != pTerminator);
         }
     }
     bool ok = (found != 0);
     if (ok) {
-        *aValue = found->val;
+        *aValue = found->Value;
     }
     return ok;
 }
@@ -2697,43 +2697,43 @@ bool IsInArray_TESFaction_BSTSmallArrayHeapAllocator_1024_TESFaction(uint8_t* ar
 // @f4 0x14014ada0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_TESLevCharacter {
 extern "C" void ScrapHeap_Deallocate(void* alloc, void* ptr);
-struct Entry {
+struct BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr {
     uint64_t key;
-    uint64_t val;
-    Entry* next;
+    uint64_t Value;
+    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* pNext;
 };
-struct Map {
+struct BSTScatterTableBase {
     uint32_t u0;
-    uint32_t cap;
-    uint32_t freeCount;
-    uint32_t cursor;
-    uint64_t u10;
-    void* alloc;
-    Entry* entries;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    uint64_t pTerminator;
+    void* pThreadScrapHeap;
+    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* pTable;
 };
 typedef void (*DestroyFn)(void*, void*);
-void BSTScatterTableBase_KillTable_TESLevCharacter(Map* m, DestroyFn aFunctor, bool abFreeMemory) {
-    Entry* pentry = m->entries;
+void BSTScatterTableBase_KillTable_TESLevCharacter(BSTScatterTableBase* m, DestroyFn aFunctor, bool abFreeMemory) {
+    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* pentry = m->pTable;
     if (pentry) {
-        uint32_t uisize = m->cap;
+        uint32_t uisize = m->uiSize;
         while (uisize) {
             --uisize;
-            if (pentry->next) {
-                aFunctor(&pentry->key, &pentry->val);
-                pentry->next = 0;
+            if (pentry->pNext) {
+                aFunctor(&pentry->key, &pentry->Value);
+                pentry->pNext = 0;
             }
             ++pentry;
         }
         if (abFreeMemory) {
-            ScrapHeap_Deallocate(m->alloc, m->entries);
-            m->cap = 0;
-            m->entries = 0;
+            ScrapHeap_Deallocate(m->pThreadScrapHeap, m->pTable);
+            m->uiSize = 0;
+            m->pTable = 0;
         }
     } else {
-        m->cap = 0;
+        m->uiSize = 0;
     }
-    m->freeCount = m->cap;
-    m->cursor = m->cap;
+    m->uiFree = m->uiSize;
+    m->uiLastFree = m->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_TESLevCharacter
 
@@ -2942,20 +2942,20 @@ extern uint32_t BSTScatterTableKernel_deadbeef_TESLevCharacter;
 extern void MemoryManager_UpdateInitState(MemoryManager* mgr, int32_t* initFlag);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, uint32_t align);
 
-struct ScrapEntry {
+struct BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr {
     uint64_t payload[2];
-    ScrapEntry* next;
+    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* pNext;
 };
 
 struct ScrapStorage {
-    ScrapHeap* heap;
-    ScrapEntry* entries;
+    ScrapHeap* pThreadScrapHeap;
+    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* pTable;
 
     ScrapStorage() {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        heap = MemoryManager_Instance_cbuffer.GetThreadScrapHeap();
+        pThreadScrapHeap = MemoryManager_Instance_cbuffer.GetThreadScrapHeap();
     }
 };
 
@@ -2968,10 +2968,10 @@ struct ScrapTable {
     ScrapStorage storage;
 
     void ClearEntries() {
-        ScrapEntry* e = storage.entries;
+        BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* e = storage.pTable;
         if (e != 0) {
             for (uint32_t n = capacity; n != 0; --n, ++e) {
-                e->next = 0;
+                e->pNext = 0;
             }
         }
     }
@@ -3000,8 +3000,8 @@ ScrapTable::ScrapTable(uint32_t auiSize)
       sentinel(&BSTScatterTableKernel_deadbeef_TESLevCharacter),
       lastFreeIndex(capacity)
 {
-    storage.entries = auiSize != 0
-        ? static_cast<ScrapEntry*>(ScrapHeap_Allocate(storage.heap, static_cast<size_t>(capacity) * sizeof(ScrapEntry), 0x10))
+    storage.pTable = auiSize != 0
+        ? static_cast<BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr*>(ScrapHeap_Allocate(storage.pThreadScrapHeap, static_cast<size_t>(capacity) * sizeof(BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr), 0x10))
         : 0;
     if (auiSize != 0) {
         ClearEntries();
@@ -3088,28 +3088,28 @@ namespace ns_NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_ctor {
 extern "C" void *NiMalloc_uint64(unsigned int bytes);
 extern "C" char NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_vftable;
 
-struct MapStub
+struct NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool
 {
     void *vtable;
-    unsigned int bucketCount;
+    unsigned int m_uiHashSize;
     unsigned int pad0c;
-    void *buckets;
-    unsigned int size;
+    void *m_ppkHashTable;
+    unsigned int m_kAllocator;
 
     // src: RTTI vtable ??_7?$NiTMapBase@V?$NiTPointerAllocator@_K@@PEBVNiObject@@I@@6B@ - stores the table vtable,
     // allocates the bucket array and clears it.
-    MapStub *NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_ctor(unsigned int buckets_);
+    NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool *NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_ctor(unsigned int buckets_);
 };
 
-MapStub *MapStub::NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_ctor(unsigned int uiHashSize)
+NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool *NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool::NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_ctor(unsigned int uiHashSize)
 {
-    this->bucketCount = uiHashSize;
+    this->m_uiHashSize = uiHashSize;
     this->vtable = &NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_vftable;
-    this->size = 0;
+    this->m_kAllocator = 0;
 
     void *table = NiMalloc_uint64(uiHashSize * 8);
-    this->buckets = table;
-    memset(table, 0, (size_t)this->bucketCount * 8);
+    this->m_ppkHashTable = table;
+    memset(table, 0, (size_t)this->m_uiHashSize * 8);
 
     return this;
 }
@@ -3118,11 +3118,11 @@ MapStub *MapStub::NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_ctor(uns
 // @f4 0x14014b430  bscore/BSTArray.inl:155
 namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_dtor {
 // Heap storage of an array: the element buffer and its capacity.
-struct ArrayStorage
+struct BSTArray_CALCED_OBJECT_BSScrapArrayAllocator
 {
     void* reserved00;
-    void* data;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t reserved14;
 
     void BSScrapArrayAllocator_Deallocate();
@@ -3131,7 +3131,7 @@ struct ArrayStorage
 // Element count of an array.
 struct ArrayCount
 {
-    uint32_t size;
+    uint32_t iSize;
     uint32_t reserved04;
 
     void BSTArrayBase_dtor();
@@ -3140,15 +3140,15 @@ struct ArrayCount
 // Array owned by each element; released when the element is destroyed.
 struct OwnedArray
 {
-    ArrayStorage storage;
+    BSTArray_CALCED_OBJECT_BSScrapArrayAllocator storage;
     ArrayCount count;
 
     void Release()
     {
-        if (storage.data)
+        if (storage.pBuffer)
         {
             storage.BSScrapArrayAllocator_Deallocate();
-            count.size = 0;
+            count.iSize = 0;
         }
         count.BSTArrayBase_dtor();
     }
@@ -3182,7 +3182,7 @@ struct ArrayElement
 
 struct ElementArray
 {
-    ArrayStorage storage;
+    BSTArray_CALCED_OBJECT_BSScrapArrayAllocator storage;
     ArrayCount count;
 
     void BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_dtor();
@@ -3190,10 +3190,10 @@ struct ElementArray
 
 void ElementArray::BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_dtor()
 {
-    ArrayElement* element = static_cast<ArrayElement*>(storage.data);
+    ArrayElement* element = static_cast<ArrayElement*>(storage.pBuffer);
     if (element)
     {
-        const uint32_t size = count.size;
+        const uint32_t size = count.iSize;
         if (size)
         {
             size_t remaining = size;
@@ -3204,7 +3204,7 @@ void ElementArray::BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_dtor()
             } while (--remaining);
         }
         storage.BSScrapArrayAllocator_Deallocate();
-        count.size = 0;
+        count.iSize = 0;
     }
     count.BSTArrayBase_dtor();
 }
@@ -3218,25 +3218,25 @@ struct Entry {
     void* field_10;
 };
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
-    void* field_10;
-    void* allocator;
-    Entry* entries;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
+    void* pThreadScrapHeap;
+    Entry* pTable;
 };
 
 void BSTScatterTableKernel_NoOpFunctor_TESLevCharacter(void* entry, void* field);
 void ScrapHeap_Deallocate(void* allocator, void* memory);
 
 // Generic: releases the entries of a table and its storage, then clears the table.
-void BSTScatterTableBase_dtor_TESLevCharacter(Table* table)
+void BSTScatterTableBase_dtor_TESLevCharacter(BSTScatterTableBase* table)
 {
-    Entry* entry = table->entries;
+    Entry* entry = table->pTable;
     if (entry) {
-        uint32_t remaining = table->count;
+        uint32_t remaining = table->uiSize;
         if (remaining != 0) {
             do {
                 --remaining;
@@ -3247,23 +3247,23 @@ void BSTScatterTableBase_dtor_TESLevCharacter(Table* table)
                 ++entry;
             } while (remaining != 0);
         }
-        ScrapHeap_Deallocate(table->allocator, table->entries);
-        table->count = 0;
-        table->field_08 = 0;
-        table->entries = 0;
-        table->field_0c = 0;
+        ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
+        table->uiSize = 0;
+        table->uiFree = 0;
+        table->pTable = 0;
+        table->uiLastFree = 0;
         return;
     }
-    table->count = 0;
-    table->field_08 = 0;
-    table->field_0c = 0;
+    table->uiSize = 0;
+    table->uiFree = 0;
+    table->uiLastFree = 0;
 }
 }   // namespace ns_BSTScatterTableBase_dtor_TESLevCharacter
 
 // @f4 0x14014b5e0  gamebryo/corelibs/nimain/nitmap.inl:17
 namespace ns_NiTMap_TESForm_bool_dtor {
 // NiTMap<TESForm*, bool> (Gamebryo hash map; hash table at +0x10).  src: RTTI
-struct NiTMap_TESForm_bool {
+struct NiTMap_TESForm_ptr_bool {
     const void* const* vtable;
     uint32_t m_uiHashSize;
     void** m_ppkHashTable;
@@ -3273,12 +3273,12 @@ struct NiTMap_TESForm_bool {
 extern const void* const NiTMap_TESForm_bool_vftable[];
 extern const void* const NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_vftable[];
 // RemoveAll of this map type
-void NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll(NiTMap_TESForm_bool* map);
+void NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll(NiTMap_TESForm_ptr_bool* map);
 // NiFree
 void NiFree_NiMemoryDefines(void* memory);
 
 // src: RTTI: destructor of NiTMap<TESForm*, bool> (NiTMapBase destructor inlined)
-void DestroyNiTMap_TESForm_bool(NiTMap_TESForm_bool* map)
+void DestroyNiTMap_TESForm_bool(NiTMap_TESForm_ptr_bool* map)
 {
     map->vtable = NiTMap_TESForm_bool_vftable;
     NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll(map);
@@ -3337,12 +3337,12 @@ struct CALCED_OBJECT {
 
     uint8_t unk00[0x18];
     ContainerItemExtra member;
-    ScrapArray<void*> items;
+    ScrapArray<void*> InstanceFilter_KeywordChanceA;
 };
 
 // Destroys the scrap array and the member at +0x18.
 void CALCED_OBJECT::CALCED_OBJECT_dtor() {
-    items.Destroy();
+    InstanceFilter_KeywordChanceA.Destroy();
     member.ContainerItemExtra_dtor();
 }
 }   // namespace ns_CALCED_OBJECT_dtor
@@ -3412,19 +3412,19 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // BSTScatterTableEntry<TESLevCharacter*, TESForm*>: one slot of the hash table.
-struct TESLevCharacterTESFormEntry {
-    void* key;
-    void* value;
-    TESLevCharacterTESFormEntry* next;
+struct BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr {
+    void* Key;
+    void* Value;
+    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* pNext;
 
     // BSTScatterTableEntry::`scalar deleting destructor'  // src: modding community (Buffout 4 PDB)
-    TESLevCharacterTESFormEntry* BSTScatterTableEntry_scalar_deleting_dtor_TESLevCharacter(uint32_t flags);
+    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* BSTScatterTableEntry_scalar_deleting_dtor_TESLevCharacter(uint32_t flags);
 };
 
 // Destroys the entry (it only clears its link) and frees it when bit 0 of flags is set.
-TESLevCharacterTESFormEntry* TESLevCharacterTESFormEntry::BSTScatterTableEntry_scalar_deleting_dtor_TESLevCharacter(uint32_t flags)
+BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr::BSTScatterTableEntry_scalar_deleting_dtor_TESLevCharacter(uint32_t flags)
 {
-    next = nullptr;
+    pNext = nullptr;
     if (flags & 1) {
         GetMemoryManager().MemoryManager_Deallocate(this, false);
     }
@@ -3465,35 +3465,35 @@ namespace ns_NiTMapBase_scalar_deleting_dtor_TESForm {
 struct MemoryManager;
 struct FormMapEntry;
 
-struct FormMap
+struct NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool
 {
     const void* const* vtable;
-    uint32_t bucketCount;
-    FormMapEntry** buckets;
-    uint32_t entryCount;
+    uint32_t m_uiHashSize;
+    FormMapEntry** m_ppkHashTable;
+    uint32_t m_kAllocator;
 };
 
 extern const void* const NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_vftable[];
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll(FormMap* map);
+void NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll(NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool* map);
 void NiFree_NiMemoryDefines(void* memory);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-inline void FreeMap(FormMap* map)
+inline void FreeMap(NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool* map)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, map, false);
 }
 
-FormMap* NiTMapBase_scalar_deleting_dtor_TESForm(FormMap* map, uint32_t deletionFlags)
+NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool* NiTMapBase_scalar_deleting_dtor_TESForm(NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool* map, uint32_t deletionFlags)
 {
     map->vtable = NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_vftable;
     NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll(map);
-    NiFree_NiMemoryDefines(map->buckets);
+    NiFree_NiMemoryDefines(map->m_ppkHashTable);
     if (deletionFlags & 1)
         FreeMap(map);
     return map;
@@ -3612,13 +3612,13 @@ uint32_t Array::BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_AddUninitial
 
 // @f4 0x14014ba90  bscore/BSTArray.h:838
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1024_Allocate {
-struct Obj {
+struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1024 {
     char m_pad_0x0[0x8];
-    void* m_value;
+    void* pAllocator;
 };
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1024_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 1024); }
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1024_Allocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1024* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 1024); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1024_Allocate
 
 // @f4 0x14014baa0  bscore/bstscraphashmap.h:38
@@ -3627,11 +3627,11 @@ extern "C" {
 }
 
 struct TargetObject {
-    void* ptr;
+    void* pThreadScrapHeap;
 };
 
 void BSTScatterTableScrapAllocator_Allocate(TargetObject* rcx, uint32_t auiCount) {
-    void* rcx_val = rcx->ptr;
+    void* rcx_val = rcx->pThreadScrapHeap;
     uint64_t rdx = (uint64_t)auiCount;
     rdx = (rdx + rdx * 2) << 3;
     uint32_t r8 = 0x10;
@@ -3671,11 +3671,11 @@ void* DFALL_NiTMapItem_TESForm_bool_Allocate()
 // @f4 0x14014bb10  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_Clear {
 // Heap storage of an array: the element buffer and its capacity.
-struct ArrayStorage
+struct BSTArray_CALCED_OBJECT_BSScrapArrayAllocator
 {
     void* reserved00;
-    void* data;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t reserved14;
 
     void BSScrapArrayAllocator_Deallocate();
@@ -3684,7 +3684,7 @@ struct ArrayStorage
 // Element count of an array.
 struct ArrayCount
 {
-    uint32_t size;
+    uint32_t iSize;
     uint32_t reserved04;
 
     void BSTArrayBase_dtor();
@@ -3693,15 +3693,15 @@ struct ArrayCount
 // Array owned by each element; released when the element is destroyed.
 struct OwnedArray
 {
-    ArrayStorage storage;
+    BSTArray_CALCED_OBJECT_BSScrapArrayAllocator storage;
     ArrayCount count;
 
     void Release()
     {
-        if (storage.data)
+        if (storage.pBuffer)
         {
             storage.BSScrapArrayAllocator_Deallocate();
-            count.size = 0;
+            count.iSize = 0;
         }
         count.BSTArrayBase_dtor();
     }
@@ -3735,7 +3735,7 @@ struct ArrayElement
 
 struct ElementArray
 {
-    ArrayStorage storage;
+    BSTArray_CALCED_OBJECT_BSScrapArrayAllocator storage;
     ArrayCount count;
 
     void BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_Clear(bool freeStorage);
@@ -3744,10 +3744,10 @@ struct ElementArray
 // Releases every element and empties the array; freeStorage also returns the element buffer.
 void ElementArray::BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
-    ArrayElement* elements = static_cast<ArrayElement*>(storage.data);
+    ArrayElement* elements = static_cast<ArrayElement*>(storage.pBuffer);
     if (elements)
     {
-        uint32_t size = count.size;
+        uint32_t size = count.iSize;
         for (uint32_t index = 0; index < size; ++index)
         {
             elements[index].Release();
@@ -3756,7 +3756,7 @@ void ElementArray::BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_Clear(bool abFre
         {
             storage.BSScrapArrayAllocator_Deallocate();
         }
-        count.size = 0;
+        count.iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_Clear
@@ -3790,7 +3790,7 @@ void TESActorBaseData_CopyFromTemplateForms()
 // @f4 0x14014bbe0  bscore/BSTArray.h:847
 struct Self {
     long long unk00;
-    void* ptr;
+    void* pAllocator;
 };
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* p);
@@ -3798,7 +3798,7 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* p);
 // src: reasoned — tail-call BSTSmallArrayHeapAllocatorCore_Deallocate with the pointer field at offset 8
 void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1024_Deallocate(Self* self)
 {
-    BSTSmallArrayHeapAllocatorCore_Deallocate(self->ptr);
+    BSTSmallArrayHeapAllocatorCore_Deallocate(self->pAllocator);
 }
 
 // @f4 0x14014bbf0  bscore/bstscraphashmap.h:43
@@ -3836,9 +3836,9 @@ namespace ns_NiTMap_TESForm_bool_DeleteItem {
 
 template<class Key, class Value>
 struct NiTMapItem {
-    NiTMapItem* next;
-    Key key;
-    Value value;
+    NiTMapItem* m_pkNext;
+    Key m_key;
+    Value m_val;
 };
 
 template<class Key, class Value> class NiTMap;
@@ -3857,7 +3857,7 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool ali
 // RTTI: NiTMap<TESForm*, bool>, slot 6 (free_value).
 void NiTMap<TESForm*, bool>::DeleteItem(NiTMapItem<TESForm*, bool>* pkItem)
 {
-    pkItem->value = false;
+    pkItem->m_val = false;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkItem, false);
@@ -3894,12 +3894,12 @@ extern void ContainerItemExtra_dtor(ContainerItemExtra*) throw();
 class ContainerItemExtra {
 public:
     ~ContainerItemExtra() { ContainerItemExtra_dtor(this); }
-    TESForm* ownerForm;
+    TESForm* pOwnerForm;
     union {
         TESGlobal* ownerGlobal;
         int ownerRank;
     } conditional;
-    float healthMult;
+    float fHealthMult;
 };
 
 template<class T, class U> struct BSTTuple {
@@ -3935,19 +3935,19 @@ void BSTArray<CALCED_OBJECT, BSScrapArrayAllocator>::DestructItems(
 
 // @f4 0x14014bd30  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2 {
-struct HashTable {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    TableEntry* sentinel;
+    TableEntry* pTerminator;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
+TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
+        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
         if (entry && entry->next) {
             uint64_t k = aKey;
             do {
@@ -3956,7 +3956,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLevC
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != sentinel);
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -3965,20 +3965,20 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLevC
 
 // @f4 0x14014bd90  gamebryo/corelibs/nimain/nitmapbase.inl:148
 namespace ns_NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_GetAt {
-struct Cls {
+struct NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool {
     void** vtable;
     uint8_t unk08[8];
-    void** buckets;
+    void** m_ppkHashTable;
 };
 
-extern "C" bool NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_GetAt(Cls* self, void* key, uint8_t* val)
+extern "C" bool NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_GetAt(NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool* self, void* key, uint8_t* val)
 {
-    uint32_t uiIndex = reinterpret_cast<uint32_t(*)(Cls*)>(self->vtable[1])(self);
-    void* pkItem = self->buckets[uiIndex];
+    uint32_t uiIndex = reinterpret_cast<uint32_t(*)(NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool*)>(self->vtable[1])(self);
+    void* pkItem = self->m_ppkHashTable[uiIndex];
     if (pkItem != nullptr) {
         do {
             void* value = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pkItem) + 8);
-            if (reinterpret_cast<bool(*)(Cls*, void*, void*)>(self->vtable[2])(self, key, value)) {
+            if (reinterpret_cast<bool(*)(NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool*, void*, void*)>(self->vtable[2])(self, key, value)) {
                 *val = *(reinterpret_cast<uint8_t*>(pkItem) + 0x10);
                 return true;
             }
@@ -3994,49 +3994,49 @@ namespace ns_BSTScatterTableBase_GetAtImpl_TESLevCharacter {
 void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
 // One chained entry of the map: the key, the value and the next entry.
-struct HashEntry {
-    const void *key;    // +0x00
-    uint64_t value;     // +0x08
-    HashEntry *next;    // +0x10
+struct BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr {
+    const void *Key;    // +0x00
+    uint64_t Value;     // +0x08
+    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr *pNext;    // +0x10
 };
 
 // The map: a bucket array of chained entries plus the end marker it stops at.
-struct HashTable {
+struct BSTScatterTableBase {
     uint32_t unk000;      // +0x00
-    uint32_t mask;        // +0x04
-    uint32_t unk008;      // +0x08
-    uint32_t unk00c;      // +0x0c
-    HashEntry *end;       // +0x10
-    uint64_t unk018;      // +0x18
-    HashEntry *buckets;   // +0x20
+    uint32_t uiSize;        // +0x04
+    uint32_t uiFree;      // +0x08
+    uint32_t uiLastFree;      // +0x0c
+    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr *pTerminator;       // +0x10
+    uint64_t pThreadScrapHeap;      // +0x18
+    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr *pTable;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_TESLevCharacter(HashTable *table, const void **aKey, uint64_t *aValue)
+bool BSTScatterTableBase_GetAtImpl_TESLevCharacter(BSTScatterTableBase *table, const void **aKey, uint64_t *aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
 
-    HashEntry *found = 0;
-    HashEntry *buckets = table->buckets;
+    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr *found = 0;
+    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr *buckets = table->pTable;
     if (buckets) {
-        uint64_t index = (table->mask - 1) & (uint64_t)hash;
-        HashEntry *entry = &buckets[index];
-        if (entry && entry->next) {
+        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
+        BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr *entry = &buckets[index];
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->Key == *aKey) {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
+                entry = entry->pNext;
                 if (!entry)
                     break;
-            } while (entry != table->end);
+            } while (entry != table->pTerminator);
         }
     }
 
     bool result = found != 0;
     if (result)
-        *aValue = found->value;
+        *aValue = found->Value;
 
     return result;
 }
@@ -4049,12 +4049,12 @@ struct TESActorBaseData_GetInvulnerable_Object
     bool TESActorBaseData_GetInvulnerable() const;
 
     uint64_t unk00;
-    int32_t  flags; // 0x08
+    int32_t  actorData_iActorBaseFlags; // 0x08
 };
 
 bool TESActorBaseData_GetInvulnerable_Object::TESActorBaseData_GetInvulnerable() const
 {
-    return (flags & (int32_t)0x80000000) != 0;
+    return (actorData_iActorBaseFlags & (int32_t)0x80000000) != 0;
 }
 
 // @f4 0x14014bf10  shared/formcomponents/TESActorBaseData.h:298
@@ -4104,36 +4104,36 @@ unsigned int TESActorBaseData::GetLevelExact() {
 // @f4 0x14014bf30  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_TESLevCharacter {
 // BSTScatterTableEntry<TESLevCharacter*, TESForm*>: one slot of the hash table.
-struct TESLevCharacterTESFormEntry {
-    void* key;
-    void* value;
-    TESLevCharacterTESFormEntry* next;
+struct BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr {
+    void* Key;
+    void* Value;
+    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* pNext;
 };
 
 // BSTScatterTableKernel for keys TESLevCharacter* and values TESForm*: the counts of a hash table.
-struct TESLevCharacterTESFormEntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    TESLevCharacterTESFormEntry* BSTScatterTableKernel_GetNewEntry_TESLevCharacter(TESLevCharacterTESFormEntry* entries);
+    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* BSTScatterTableKernel_GetNewEntry_TESLevCharacter(BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-TESLevCharacterTESFormEntry* TESLevCharacterTESFormEntryKernel::BSTScatterTableKernel_GetNewEntry_TESLevCharacter(TESLevCharacterTESFormEntry* apTable)
+BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_TESLevCharacter(BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* apTable)
 {
-    TESLevCharacterTESFormEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* presult = nullptr;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -4317,11 +4317,11 @@ void* Cls::BSTSmallArrayHeapAllocator_1024_QBuffer_TESActorBaseData_2()
 struct Record
 {
     unsigned __int64 unk00;
-    unsigned int flags;
+    unsigned int actorData_iActorBaseFlags;
 };
 unsigned char TESActorBaseData_QCalcForAllTemplates(const Record* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 9);
+    unsigned char bits = static_cast<unsigned char>(record->actorData_iActorBaseFlags >> 9);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 
@@ -4353,24 +4353,24 @@ void* BSTScatterTableKernel_QTerminatorAddr_TESLevCharacter()
 // @f4 0x14014c1f0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_TESLevCharacter_TESForm_QValue {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_TESLevCharacter_TESForm_QValue(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_TESLevCharacter_TESForm_QValue
 
 // @f4 0x14014c200  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_TESLevCharacter {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_TESLevCharacter(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_TESLevCharacter
 
@@ -4389,62 +4389,62 @@ unsigned int TESActorBaseData::QXPValueOffset() {
 // @f4 0x14014c280  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_TESLevCharacter {
 // Element of the hashed array (0x18 bytes).
-struct Node {
-    void* key;
-    void* f08;
-    void* f10;
+struct BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr {
+    void* Key;
+    void* Value;
+    void* pNext;
 };
 
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSTScatterTableBase {
 public:
     uint32_t unk00;         // +0x00
-    uint32_t f04;           // +0x04 count
-    uint32_t f08;           // +0x08
-    uint32_t f0c;           // +0x0c
+    uint32_t uiSize;           // +0x04 count
+    uint32_t uiFree;           // +0x08
+    uint32_t uiLastFree;           // +0x0c
     uint32_t unk10;         // +0x10
     uint32_t unk14;         // +0x14
-    void* f18;              // +0x18 allocator context
-    Node* f20;     // +0x20 data
+    void* pThreadScrapHeap;              // +0x18 allocator context
+    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* pTable;     // +0x20 data
 
     void BSTScatterTableBase_Rehash_TESLevCharacter();
 };
 
 extern void* ScrapHeap_Allocate(void*, uint64_t, int);
 extern void BSCRC32_GenerateCRC_uint64(int*, void*, int);
-extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2(Cls*, Node*, int, Node*);
+extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2(BSTScatterTableBase*, BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr*, int, BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr*);
 extern void ScrapHeap_Deallocate(void*, void*);
 
-void Cls::BSTScatterTableBase_Rehash_TESLevCharacter()
+void BSTScatterTableBase::BSTScatterTableBase_Rehash_TESLevCharacter()
 {
-    uint32_t count = f04;
-    Node* old = f20;
+    uint32_t count = uiSize;
+    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* old = pTable;
     uint32_t cap = count ? count * 2 : 8;
-    Node* data = (Node*)ScrapHeap_Allocate(f18, (uint64_t)cap * sizeof(Node), 16);
-    f04 = cap;
-    f08 = cap;
-    f20 = data;
-    f0c = cap;
+    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* data = (BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)cap * sizeof(BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr), 16);
+    uiSize = cap;
+    uiFree = cap;
+    pTable = data;
+    uiLastFree = cap;
     if (data) {
-        Node* q = data;
+        BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* q = data;
         for (uint32_t i = cap; i != 0; --i) {
-            q->f10 = 0;
+            q->pNext = 0;
             ++q;
         }
     }
     if (old) {
-        Node* p = old;
+        BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* p = old;
         uint32_t i = count;
         while (i != 0) {
             --i;
-            if (p->f10) {
+            if (p->pNext) {
                 int h;
-                BSCRC32_GenerateCRC_uint64(&h, p->key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2(this, f20, h, p);
+                BSCRC32_GenerateCRC_uint64(&h, p->Key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2(this, pTable, h, p);
             }
             ++p;
         }
-        ScrapHeap_Deallocate(f18, old);
+        ScrapHeap_Deallocate(pThreadScrapHeap, old);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_TESLevCharacter
@@ -4452,27 +4452,27 @@ void Cls::BSTScatterTableBase_Rehash_TESLevCharacter()
 // @f4 0x14014c350  gamebryo/corelibs/nimain/nitmapbase.inl:130
 namespace ns_NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll {
 // src: New Vegas Hash-map clear; second address reference.
-struct MapEntry
+struct NiTMapItem_TESForm_ptr_bool
 {
-    MapEntry* next;
+    NiTMapItem_TESForm_ptr_bool* m_pkNext;
 };
-struct PointerMap
+struct NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool
 {
     virtual void vf00();
     virtual void KeyToHashIndex();
     virtual void IsKeysEqual();
     virtual void SetValue();
-    virtual void ClearValue(MapEntry*);
+    virtual void ClearValue(NiTMapItem_TESForm_ptr_bool*);
     virtual void NewItem();
-    virtual void DeleteItem(MapEntry*);
+    virtual void DeleteItem(NiTMapItem_TESForm_ptr_bool*);
 
     unsigned int m_uiHashSize;
-    MapEntry** m_ppkHashTable;
+    NiTMapItem_TESForm_ptr_bool** m_ppkHashTable;
     int m_kAllocator_m_uiCount;
 
     void __thiscall NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll();
 };
-void __thiscall PointerMap::NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll()
+void __thiscall NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool::NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll()
 {
     unsigned int i;
 
@@ -4480,8 +4480,8 @@ void __thiscall PointerMap::NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_boo
     {
         while (this->m_ppkHashTable[i] != 0)
         {
-            MapEntry* pkSave = this->m_ppkHashTable[i];
-            this->m_ppkHashTable[i] = this->m_ppkHashTable[i]->next;
+            NiTMapItem_TESForm_ptr_bool* pkSave = this->m_ppkHashTable[i];
+            this->m_ppkHashTable[i] = this->m_ppkHashTable[i]->m_pkNext;
             this->ClearValue(pkSave);
             this->DeleteItem(pkSave);
         }
@@ -4565,9 +4565,9 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_T
 // @f4 0x14014c640  gamebryo/corelibs/nimain/nitmapbase.inl:53
 namespace ns_NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_SetAt {
 // Reference: FNV nitmapbase.cpp insertion; target key is 64-bit and value is one byte.
-struct Node {Node* next;unsigned __int64 key;unsigned char value;};
-struct Map {virtual void slot0();virtual unsigned int Hash(unsigned __int64);virtual bool Equals(unsigned __int64,unsigned __int64);virtual void Initialize(Node*,unsigned __int64,unsigned char);virtual void ClearValue();virtual Node* Allocate();unsigned int buckets;Node** table;unsigned int count;void NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_SetAt(unsigned __int64,unsigned char);};
-void Map::NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_SetAt(unsigned __int64 key,unsigned char val){unsigned int uiIndex=Hash(key);Node* pkItem=table[uiIndex];while(pkItem){if(Equals(key,pkItem->key)){pkItem->value=val;return;}pkItem=pkItem->next;}pkItem=Allocate();Initialize(pkItem,key,val);pkItem->next=table[uiIndex];table[uiIndex]=pkItem;++count;}
+struct NiTMapItem_TESForm_ptr_bool {NiTMapItem_TESForm_ptr_bool* m_pkNext;unsigned __int64 m_key;unsigned char m_val;};
+struct NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool {virtual void slot0();virtual unsigned int Hash(unsigned __int64);virtual bool Equals(unsigned __int64,unsigned __int64);virtual void Initialize(NiTMapItem_TESForm_ptr_bool*,unsigned __int64,unsigned char);virtual void ClearValue();virtual NiTMapItem_TESForm_ptr_bool* Allocate();unsigned int m_uiHashSize;NiTMapItem_TESForm_ptr_bool** m_ppkHashTable;unsigned int m_kAllocator;void NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_SetAt(unsigned __int64,unsigned char);};
+void NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool::NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_SetAt(unsigned __int64 key,unsigned char val){unsigned int uiIndex=Hash(key);NiTMapItem_TESForm_ptr_bool* pkItem=m_ppkHashTable[uiIndex];while(pkItem){if(Equals(key,pkItem->m_key)){pkItem->m_val=val;return;}pkItem=pkItem->m_pkNext;}pkItem=Allocate();Initialize(pkItem,key,val);pkItem->m_pkNext=m_ppkHashTable[uiIndex];m_ppkHashTable[uiIndex]=pkItem;++m_kAllocator;}
 }   // namespace ns_NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_SetAt
 
 // @f4 0x14014c710  bscore/BSTScatterTable.h:1077
@@ -4593,14 +4593,14 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESLevCharacter_TESForm
 struct NiTMapItemStore
 {
     char pad[8];
-    void* value;
-    uint8_t flag;
+    void* m_key;
+    uint8_t m_val;
 };
 
 void NiTMapBase_VDFALL_VNiTMapItem_PEAVTESForm_vf3(void* self, NiTMapItemStore* pkItem, void* key, bool val)
 {
-    pkItem->value = key;
-    pkItem->flag = val;
+    pkItem->m_key = key;
+    pkItem->m_val = val;
 }
 
 // @f4 0x1429ab260  bsmain/bspointerhandlemanager.h:615
@@ -5237,19 +5237,19 @@ void atexit_FallBackLeveledActorBase() { BGSDefaultObject_dtor(&FallBackLeveledA
 namespace ns_atexit_TESActorBaseData_HasCircularTemplateHierarchy_checkedmap {
 struct MapNode;
 
-struct FormMap
+struct NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool
 {
     const void* dispatch;
-    uint32_t bucketCount;
-    MapNode** buckets;
-    uint32_t entryCount;
+    uint32_t m_uiHashSize;
+    MapNode** m_ppkHashTable;
+    uint32_t m_kAllocator;
 };
 
-extern FormMap checkedmap;
+extern NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool checkedmap;
 extern const void* const NiTMap_TESForm_bool_vftable[];
 extern const void* const NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_vftable[];
 
-void NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll(FormMap* map);
+void NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll(NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool* map);
 void NiFree_NiMemoryDefines(MapNode** buckets);
 
 void atexit_TESActorBaseData_HasCircularTemplateHierarchy_checkedmap()
@@ -5258,6 +5258,6 @@ void atexit_TESActorBaseData_HasCircularTemplateHierarchy_checkedmap()
     NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll(&checkedmap);
     checkedmap.dispatch = NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_vftable;
     NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll(&checkedmap);
-    return NiFree_NiMemoryDefines(checkedmap.buckets);
+    return NiFree_NiMemoryDefines(checkedmap.m_ppkHashTable);
 }
 }   // namespace ns_atexit_TESActorBaseData_HasCircularTemplateHierarchy_checkedmap

@@ -116,21 +116,21 @@ struct NiBinaryStream
 	virtual void v03();
 	virtual void v04();
 	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t absolutePos;
+	size_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiStream
 {
 	char pad000[0x200];
-	uint32_t fileVersion;  // +0x200
+	uint32_t m_uiNifFileVersion;  // +0x200
 	char pad204[0x398 - 0x204];
-	NiBinaryStream* istr;  // +0x398
+	NiBinaryStream* m_pkIstr;  // +0x398
 };
 
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
-	NiBinaryStream* s = stream->istr;
-	s->absolutePos += s->DoRead(value, bytes);
+	NiBinaryStream* s = stream->m_pkIstr;
+	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -138,9 +138,9 @@ void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysCollider
 {
 	char pad00[0x10];
-	float bounce;         // +0x10
-	bool spawnOnCollide;  // +0x14
-	bool dieOnCollide;    // +0x15
+	float m_fBounce;         // +0x10
+	bool m_bSpawnOnCollide;  // +0x14
+	bool m_bDieOnCollide;    // +0x15
 };
 
 void NiObject_LoadBinary(NiPSysCollider* self, NiStream* stream);
@@ -148,13 +148,13 @@ void NiObject_LoadBinary(NiPSysCollider* self, NiStream* stream);
 void NiPSysCollider_LoadBinary(NiPSysCollider* self, NiStream& stream)
 {
 	NiObject_LoadBinary(self, &stream);
-	StreamRead(&stream, &self->bounce, 4);
+	StreamRead(&stream, &self->m_fBounce, 4);
 	char spawn;
 	StreamRead(&stream, &spawn, 1);
-	self->spawnOnCollide = spawn != 0;
+	self->m_bSpawnOnCollide = spawn != 0;
 	char die;
 	StreamRead(&stream, &die, 1);
-	self->dieOnCollide = die != 0;
+	self->m_bDieOnCollide = die != 0;
 	NiStream_ReadLinkID(&stream);
 	NiStream_ReadLinkID(&stream);
 	NiStream_ReadLinkID(&stream);
@@ -218,11 +218,11 @@ struct NiPSysCollider_RegisterStreamables_Struct {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_pkSpawnModifier;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    NiPSysCollider_RegisterStreamables_Sub* unk38;
+    uint64_t m_pkManager;
+    NiPSysCollider_RegisterStreamables_Sub* m_spNext;
 };
 
 extern "C" bool NiPSysCollider_RegisterStreamables(NiPSysCollider_RegisterStreamables_Struct* self, void* arg)
@@ -230,7 +230,7 @@ extern "C" bool NiPSysCollider_RegisterStreamables(NiPSysCollider_RegisterStream
     if (!NiObject_RegisterStreamables(self, arg)) {
         return false;
     }
-    NiPSysCollider_RegisterStreamables_Sub* sub = self->unk38;
+    NiPSysCollider_RegisterStreamables_Sub* sub = self->m_spNext;
     if (sub != nullptr) {
         typedef void (*VFunc)(NiPSysCollider_RegisterStreamables_Sub*, void*);
         VFunc func = *reinterpret_cast<VFunc*>(reinterpret_cast<uint8_t*>(sub->vtable) + 0xE8);
@@ -253,7 +253,7 @@ struct ColSink {
     virtual void unused5() = 0;
     virtual size_t DoWrite(const void* data, size_t size) = 0;
 
-    size_t count; // +0x08
+    size_t m_uiAbsoluteCurrentPos; // +0x08
 };
 
 // The serialization context object (the second argument). src: virtual call at +0x58.
@@ -272,27 +272,27 @@ struct ColContext {
     virtual void SaveLinkID(void* object) = 0;
 
     char pad08[0x398];
-    ColSink* sink; // +0x3a0
+    ColSink* m_pkOstr; // +0x3a0
 };
 
 // NiPSysCollider stand-in, only the fields this routine touches.
 struct Collider {
     char pad00[0x10];
-    int f10;
-    unsigned char b14;
-    unsigned char b15;
+    int m_fBounce;
+    unsigned char m_bSpawnOnCollide;
+    unsigned char m_bDieOnCollide;
     char pad16[2];
-    void* p18;
+    void* m_pkSpawnModifier;
     char pad20[0x10];
-    void* p30;
-    void* p38;
+    void* m_pkManager;
+    void* m_spNext;
 };
 
 extern "C" void NiObject_SaveBinary(void* a, void* b);
 
 inline void WriteByte(ColSink* sink, unsigned char value)
 {
-    sink->count += sink->DoWrite(&value, 1);
+    sink->m_uiAbsoluteCurrentPos += sink->DoWrite(&value, 1);
 }
 
 void NiPSysCollider_SaveBinary(Collider* self, ColContext* ctx)
@@ -301,15 +301,15 @@ void NiPSysCollider_SaveBinary(Collider* self, ColContext* ctx)
 
     NiObject_SaveBinary(self, ctx);
 
-    sink = ctx->sink;
-    sink->count += sink->DoWrite(&self->f10, 4);
+    sink = ctx->m_pkOstr;
+    sink->m_uiAbsoluteCurrentPos += sink->DoWrite(&self->m_fBounce, 4);
 
-    WriteByte(ctx->sink, self->b14);
-    WriteByte(ctx->sink, self->b15);
+    WriteByte(ctx->m_pkOstr, self->m_bSpawnOnCollide);
+    WriteByte(ctx->m_pkOstr, self->m_bDieOnCollide);
 
-    ctx->SaveLinkID(self->p18);
-    ctx->SaveLinkID(self->p30);
-    ctx->SaveLinkID(self->p38);
+    ctx->SaveLinkID(self->m_pkSpawnModifier);
+    ctx->SaveLinkID(self->m_pkManager);
+    ctx->SaveLinkID(self->m_spNext);
 }
 
 // @f4 0x141c81020  gamebryo/corelibs/niparticle/NiPSysCollider.cpp:46
@@ -557,30 +557,30 @@ extern void NiObject_ProcessClone(NiObject *self, NiCloningProcess &kCloning);
 class NiCloningProcess {
 public:
   struct Node {
-    NiObject *key;
-    NiObject *value;
-    Node *next;
+    NiObject *Key;
+    NiObject *Value;
+    Node *pNext;
   };
   void *allocator;
-  unsigned flags, capacity, freeCount, lastFree;
-  Node *sentinel;
+  unsigned flags, m_kCloneMap_uiSize, m_kCloneMap_uiFree, m_kCloneMap_uiLastFree;
+  Node *m_kCloneMap_pTerminator;
   void *allocStorage;
-  Node *entries;
+  Node *m_kCloneMap_pTable;
 
   Node *Find(NiObject *const &key) const {
     unsigned hash;
     BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(key), 0);
     Node *found = 0;
-    if (entries) {
-      Node *node = entries + (hash & (capacity - 1));
-      if (node && node->next) {
+    if (m_kCloneMap_pTable) {
+      Node *node = m_kCloneMap_pTable + (hash & (m_kCloneMap_uiSize - 1));
+      if (node && node->pNext) {
         do {
-          if (node->key == key) {
+          if (node->Key == key) {
             found = node;
             break;
           }
-          node = node->next;
-        } while (node && node != sentinel);
+          node = node->pNext;
+        } while (node && node != m_kCloneMap_pTerminator);
       }
     }
     return found;
@@ -589,7 +589,7 @@ public:
     Node *found = Find(key);
     bool exists = found != 0;
     if (exists)
-      value = found->value;
+      value = found->Value;
     return exists;
   }
 };
@@ -647,11 +647,11 @@ protected:
 
 struct NiPoint3
 {
-    NiPoint3(const NiPoint3& a) : unk00(a.unk00), unk04(a.unk04), unk08(a.unk08) {}
+    NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
 
-    float unk00;
-    float unk04;
-    float unk08;
+    float x;
+    float y;
+    float z;
 };
 
 struct NiPointer_NiPSysCollider
@@ -708,25 +708,25 @@ public:
     NiPSysCollider() throw();
     virtual ~NiPSysCollider();
 
-    float bounce;           // 0x10
-    bool spawnOnCollide;    // 0x14
-    bool dieOnCollide;      // 0x15
-    NiPSysSpawnModifier* spawnModifier;    // 0x18
-    float normal[3];        // 0x20
+    float m_fBounce;           // 0x10
+    bool m_bSpawnOnCollide;    // 0x14
+    bool m_bDieOnCollide;      // 0x15
+    NiPSysSpawnModifier* m_pkSpawnModifier;    // 0x18
+    float m_kCollisionPoint[3];        // 0x20
     uint32_t pad2c;         // 0x2c
-    NiPSysColliderManager* manager;          // 0x30
-    NiPSysCollider* next;             // 0x38
+    NiPSysColliderManager* m_pkManager;          // 0x30
+    NiPSysCollider* m_spNext;             // 0x38
 };
 
 NiPSysCollider::NiPSysCollider() throw()
-    : bounce(1.0f), spawnOnCollide(false), dieOnCollide(false), spawnModifier(0)
+    : m_fBounce(1.0f), m_bSpawnOnCollide(false), m_bDieOnCollide(false), m_pkSpawnModifier(0)
 {
-    normal[0] = NiPoint3_ZERO;
-    normal[1] = NiPoint3_ZERO_y;
-    normal[2] = NiPoint3_ZERO_z;
+    m_kCollisionPoint[0] = NiPoint3_ZERO;
+    m_kCollisionPoint[1] = NiPoint3_ZERO_y;
+    m_kCollisionPoint[2] = NiPoint3_ZERO_z;
     pad2c = 0;
-    manager = 0;
-    next = 0;
+    m_pkManager = 0;
+    m_spNext = 0;
 }
 
 // @f4 0x141c813c0

@@ -10,13 +10,13 @@
 // @f4 0x14014d290  shared/formcomponents/TESAttackDamageForm.cpp:35
 struct Self14014d290 {
     void* f000;
-    unsigned short value;
+    unsigned short usAttackDamage;
 };
 
 // src: reasoned - clears the word at 0x8
 void TESAttackDamageForm_InitializeDataComponent(Self14014d290* self)
 {
-    self->value = 0;
+    self->usAttackDamage = 0;
 }
 
 // @f4 0x14014d2a0  shared/formcomponents/TESAttackDamageForm.cpp:43

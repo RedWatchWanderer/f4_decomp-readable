@@ -45,9 +45,9 @@ struct BSPathBuilder {
 };
 
 struct VirtualNodeSegment {
-    uint32_t start;
-    uint32_t end;
-    uint8_t flag;
+    uint32_t iFirstVirtualNode;
+    uint32_t iLastVirtualNode;
+    uint8_t bHasNavMeshes;
     uint8_t unk09[3];
 };
 void* BSTArrayBase_ctor(BSTArrayBase*);
@@ -93,19 +93,19 @@ bool BSPathBuilder::BuildDetailedPathForLoadedVirtualNodes()
         {
             VirtualNodeSegment* data = static_cast<VirtualNodeSegment*>(segments.allocator.pBuffer);
             VirtualNodeSegment* segment = &data[i];
-            if (segment->flag == 0)
+            if (segment->bHasNavMeshes == 0)
                 goto straightPath;
             if (i == 0)
                 goto navMeshPath;
-            if (data[i - 1].flag == 0)
+            if (data[i - 1].bHasNavMeshes == 0)
                 goto navMeshPath;
             if (!detailed)
                 goto setWaypointFlag;
         navMeshPath:
             {
                 IPathBuilderTracker* tracker = GetTracker(this);
-                IPathBuilderTracker_Message(tracker, "Using navmeshes to build detailed path between virtual nodes %d through %d", segment->start, segment->end);
-                if (BSPathBuilder_BuildNavMeshPathForVirtualNodes(this, segment->start, segment->end))
+                IPathBuilderTracker_Message(tracker, "Using navmeshes to build detailed path between virtual nodes %d through %d", segment->iFirstVirtualNode, segment->iLastVirtualNode);
+                if (BSPathBuilder_BuildNavMeshPathForVirtualNodes(this, segment->iFirstVirtualNode, segment->iLastVirtualNode))
                     continue;
                 if (!detailed)
                     goto failure;
@@ -113,8 +113,8 @@ bool BSPathBuilder::BuildDetailedPathForLoadedVirtualNodes()
         straightPath:
             {
                 IPathBuilderTracker* tracker = GetTracker(this);
-                IPathBuilderTracker_Warning(tracker, "Using dummy nodes to build detailed path between virtual nodes %d through %d", segment->start, segment->end);
-                if (!BSPathBuilder_BuildStraightPathForVirtualNodes(this, segment->start, segment->end))
+                IPathBuilderTracker_Warning(tracker, "Using dummy nodes to build detailed path between virtual nodes %d through %d", segment->iFirstVirtualNode, segment->iLastVirtualNode);
+                if (!BSPathBuilder_BuildStraightPathForVirtualNodes(this, segment->iFirstVirtualNode, segment->iLastVirtualNode))
                     goto failure;
             }
         }

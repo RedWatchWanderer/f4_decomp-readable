@@ -229,7 +229,7 @@ namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_uint_bool {
 // src: PC_PDB_2019 0x141721780
 
 // One cached animation graph variable and its current value.
-class BSAnimationGraphVariable
+class hkbVariableValue
 {
 public:
     int m_value; // 0x00
@@ -242,13 +242,13 @@ public:
 
 private:
     unsigned char unknown_00[0x18];          // 0x00: cache state
-    BSAnimationGraphVariable** m_pVariables; // 0x18
+    hkbVariableValue** VariableQuickLookupA_pBuffer; // 0x18
 };
 
 // Reads the variable at an index; false when the cache has no entry there.
 bool BSAnimationGraphVariableCache::GetGraphVariable(unsigned int aGraphVarId, bool& arOut) const
 {
-    BSAnimationGraphVariable* pVariable = m_pVariables[aGraphVarId];
+    hkbVariableValue* pVariable = VariableQuickLookupA_pBuffer[aGraphVarId];
     if (pVariable)
     {
         arOut = pVariable->m_value != 0;
@@ -429,26 +429,26 @@ struct Object
 
 void BSFixedString_ctor_2(void* destination, const Object* source);
 
-struct Slot
+struct AnimVariableCacheInfo
 {
-    void* unk00;
-    void* unk08;
+    void* VariableName;
+    void* pVariable;
 };
 
-struct Owner
+struct BSTArray_AnimVariableCacheInfo
 {
-    Slot* slots;
+    AnimVariableCacheInfo* pBuffer;
 };
 
-void BSTArray_ConstructItems_AnimVariableCacheInfo(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount, const Object* aP0, void* aP1)
+void BSTArray_ConstructItems_AnimVariableCacheInfo(BSTArray_AnimVariableCacheInfo* owner, uint32_t aiStartIndex, uint32_t aiCount, const Object* aP0, void* aP1)
 {
-    Slot* ploc = &owner->slots[aiStartIndex];
+    AnimVariableCacheInfo* ploc = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (ploc != 0)
         {
             BSFixedString_ctor_2(ploc, aP0);
-            ploc->unk08 = aP1;
+            ploc->pVariable = aP1;
         }
         ++ploc;
     }
@@ -560,13 +560,13 @@ void* AnimVariableCacheInfo_ctor(AnimVariableCacheInfo* apArg1, void* arVariable
 
 // @f4 0x141722190  bscore/BSTArray.inl:155
 namespace ns_BSTArray_hkbVariableValue_BSTArrayHeapAllocator_dtor {
-struct BSTArray_hkbVariableValue { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+struct BSTArray_hkbVariableValue_ptr { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
 
 extern void BSTArrayBase_dtor(uint64_t);
 extern void BSTArrayHeapAllocator_Deallocate(void);
 extern void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_hkbVariableValue_BSTArrayHeapAllocator_dtor(BSTArray_hkbVariableValue* self)
+void BSTArray_hkbVariableValue_BSTArrayHeapAllocator_dtor(BSTArray_hkbVariableValue_ptr* self)
 {
   if (self->pBuffer != 0) {
     BSTArrayHeapAllocator_Deallocate();
@@ -852,18 +852,18 @@ void BSFixedString_dtor(OwnedObject*);
 
 struct Entry
 {
-    void* unk00;
-    void* unk08;
+    void* VariableName;
+    void* pVariable;
 };
 
-struct Owner
+struct BSTArray_AnimVariableCacheInfo
 {
-    Entry* entries;
+    Entry* pBuffer;
 };
 
-void BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_DestructItems(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_DestructItems(BSTArray_AnimVariableCacheInfo* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* ploc = &owner->entries[aiStartIndex];
+    Entry* ploc = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         BSFixedString_dtor((OwnedObject*)ploc);

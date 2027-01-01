@@ -32,26 +32,26 @@ typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 template <class T> class NiPointer
 {
   public:
-    T *ptr;
-    NiPointer() : ptr(nullptr)
+    T *m_pObject;
+    NiPointer() : m_pObject(nullptr)
     {
     }
     void Swap(NiPointer &other)
     {
-        T *old = ptr;
-        ptr = other.ptr;
-        other.ptr = old;
+        T *old = m_pObject;
+        m_pObject = other.m_pObject;
+        other.m_pObject = old;
     }
-    T *operator->() const { return ptr; }
-    operator T *() const { return ptr; }
+    T *operator->() const { return m_pObject; }
+    operator T *() const { return m_pObject; }
     NiPointer &operator=(const NiPointer &other)
     {
-        if (ptr != other.ptr)
+        if (m_pObject != other.m_pObject)
         {
-            T *previous = ptr;
-            if (other.ptr)
-                other.ptr->IncRefCount();
-            ptr = other.ptr;
+            T *previous = m_pObject;
+            if (other.m_pObject)
+                other.m_pObject->IncRefCount();
+            m_pObject = other.m_pObject;
             if (previous)
                 previous->DecRefCount();
         }
@@ -59,12 +59,12 @@ template <class T> class NiPointer
     }
     NiPointer &operator=(T *incoming)
     {
-        T *previous = ptr;
+        T *previous = m_pObject;
         if (previous != incoming)
         {
             if (incoming)
                 incoming->IncRefCount();
-            ptr = incoming;
+            m_pObject = incoming;
             if (previous)
                 previous->DecRefCount();
         }
@@ -72,8 +72,8 @@ template <class T> class NiPointer
     }
     ~NiPointer()
     {
-        if (ptr)
-            ptr->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
 
   private:
@@ -108,7 +108,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(Handle &handle
         reference = static_cast<T *>(entry.object);
         if (!(entry.state & (1u << 26)) ||
             (entry.state & 0x3e00000) != generation ||
-            (reference.ptr->BSHandleRefObject::m_uiRefCount >> 11) != index)
+            (reference.m_pObject->BSHandleRefObject::m_uiRefCount >> 11) != index)
         {
             handle.iBits = 0;
             reference = nullptr;
@@ -118,7 +118,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(Handle &handle
     {
         reference = nullptr;
     }
-    return reference.ptr != nullptr;
+    return reference.m_pObject != nullptr;
 }
 
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefHandles;
@@ -140,7 +140,7 @@ class TESPackage : public TESForm
 {
 public:
     unsigned char pad20[0x4];
-    unsigned char ucPackType;    // 0x24
+    unsigned char PackData_cPackType;    // 0x24
     unsigned char pad25[0x13];
     PackageLocation* pPackLoc;   // 0x38
     PackageTarget* pPackTarg;    // 0x40
@@ -299,7 +299,7 @@ bool AIProcess_ProcessEscortOneHour_MiddleHigh(AIProcess* apProcess, Actor* apAc
         pTargetActor = AsActor(sptarget);
     if (pTargetActor && sptarget != apActor) {
         TESPackage* prun = pTargetActor->pCurrentProcess->CurrentPackage.pPackage;
-        if (pTargetActor != pPlayer_2 && (!prun || (prun->ucPackType != 1 && !TESPackage_GetIsCreated(prun)))) {
+        if (pTargetActor != pPlayer_2 && (!prun || (prun->PackData_cPackType != 1 && !TESPackage_GetIsCreated(prun)))) {
             AIProcess_SetProcedureIndexRunning(apProcess, 0);
             return false;
         }

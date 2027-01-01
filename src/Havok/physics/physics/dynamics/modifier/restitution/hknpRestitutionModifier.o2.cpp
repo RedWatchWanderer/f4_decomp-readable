@@ -47,7 +47,7 @@ struct RestitutionData {
 struct hknpManifoldCollisionCache {
   unsigned m_bodyA, m_bodyB;
   unsigned char m_type, m_sizeDiv16, m_scratch, m_propertyOffsetDiv16;
-  unsigned short m_linearTim, m_qualityFlags;
+  unsigned short m_linearTim, m_qualityFlagsOrTriggerFlags;
   unsigned char m_vertexIds[4], m_dimAb, m_propertyKeysUsed;
   unsigned short m_shapeBmaterialId;
   unsigned m_propertyOffsets, m_separatingNormal;

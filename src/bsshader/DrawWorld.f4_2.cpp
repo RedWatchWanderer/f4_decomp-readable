@@ -74,8 +74,8 @@ public:
     void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
     unsigned char pad_0000[0x11c];
-    bool bByte11C;
-    bool bByte11D;
+    bool m_bCameraRelatedUpdates;
+    bool bUpdateAccumulateFlag;
     unsigned char pad_011e[0x150 - 0x11e];
     BSPortalGraphEntry* pPortalGraphEntry;
     unsigned char pad_0158[0x228 - 0x158];
@@ -152,10 +152,10 @@ void DrawWorld::Init()
     BSPortalGraphEntry* pEntry = new BSPortalGraphEntry;
     DrawWorld_pDrawWorldGeomListCullProc0->pPortalGraphEntry = pEntry;
     DrawWorld_pDrawWorldGeomListCullProc1->pPortalGraphEntry = pEntry;
-    DrawWorld_pDrawWorldGeomListCullProc0->bByte11C = true;
-    DrawWorld_pDrawWorldGeomListCullProc1->bByte11C = true;
-    DrawWorld_pDrawWorldGeomListCullProc0->bByte11D = true;
-    DrawWorld_pDrawWorldGeomListCullProc1->bByte11D = true;
+    DrawWorld_pDrawWorldGeomListCullProc0->m_bCameraRelatedUpdates = true;
+    DrawWorld_pDrawWorldGeomListCullProc1->m_bCameraRelatedUpdates = true;
+    DrawWorld_pDrawWorldGeomListCullProc0->bUpdateAccumulateFlag = true;
+    DrawWorld_pDrawWorldGeomListCullProc1->bUpdateAccumulateFlag = true;
 
     DrawWorld_sp1stPersonCamera = new NiCamera;
 

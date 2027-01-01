@@ -310,17 +310,17 @@ hkbnpRagdollSkeletonRemapData::hkbnpRagdollSkeletonRemapData(const BSTScrapHashM
 
 // @f4 0x1417351e0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_short_NoOpPreviousValueFunctor {
-struct ScatterEntry {
-    int16_t key;
-    int16_t value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry_short_short {
+    int16_t Key;
+    int16_t Value;
+    BSTScatterTableEntry_short_short* pNext;
 
-    ScatterEntry(const int16_t& newKey, const int16_t& newValue, ScatterEntry* nextEntry)
-        : key(newKey), value(newValue), next(nextEntry) {}
+    BSTScatterTableEntry_short_short(const int16_t& newKey, const int16_t& newValue, BSTScatterTableEntry_short_short* nextEntry)
+        : Key(newKey), Value(newValue), pNext(nextEntry) {}
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_short_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry_short_short* BSTScatterTableKernel_GetNewEntry_short_BSTScatterTableHeapAllocator(ScatterTable* table, BSTScatterTableEntry_short_short* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 struct ScatterTable {
@@ -328,46 +328,46 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry_short_short* sentinel;
 
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const int16_t* key, const int16_t* value);
+    bool SetAt(BSTScatterTableEntry_short_short* entries, uint32_t hash, const int16_t* key, const int16_t* value);
 };
 
 // src: PC_PDB_2019 0x1417351e0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const int16_t* aKey, const int16_t* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_short_short* entries, uint32_t auiHashValue, const int16_t* aKey, const int16_t* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry_short_short* entry = &entries[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
+            new (entry) BSTScatterTableEntry_short_short(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry_short_short* cur = entry;
             do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
+                if (cur->Key == *aKey) {
+                    cur->Value = *aValue;
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_short_BSTScatterTableHeapAllocator(this, entries);
+                BSTScatterTableEntry_short_short* freeEntry = BSTScatterTableKernel_GetNewEntry_short_BSTScatterTableHeapAllocator(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, (uint16_t)entry->key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    BSCRC32_GenerateCRC_2(&existingHash, (uint16_t)entry->Key, 0);
+                    BSTScatterTableEntry_short_short* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                        new (freeEntry) BSTScatterTableEntry_short_short(*aKey, *aValue, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
-                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_short_short), entry, sizeof(BSTScatterTableEntry_short_short));
+                        home->pNext = freeEntry;
+                        new (entry) BSTScatterTableEntry_short_short(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }

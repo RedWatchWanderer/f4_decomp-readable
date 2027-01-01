@@ -35,13 +35,13 @@ namespace AsyncStream
 class PacketAlignedBuffer
 {
 public:
-    PacketAlignedBuffer(void* apBuffer, uint32_t auiSize) : uiStart(0), uiBufferSize(auiSize), pBuffer(apBuffer), uiRead(0), pCurrent(apBuffer) {}
+    PacketAlignedBuffer(void* apBuffer, uint32_t auiSize) : uiResultOffset(0), uiBufferSize(auiSize), pPacketBuffer(apBuffer), uiRead(0), pDataStart(apBuffer) {}
 
-    uint64_t uiStart;        // 00
+    uint64_t uiResultOffset;        // 00
     uint32_t uiBufferSize;   // 08
-    void* pBuffer;           // 10
+    void* pPacketBuffer;           // 10
     uint64_t uiRead;         // 18
-    void* pCurrent;          // 20
+    void* pDataStart;          // 20
 };
 }
 }

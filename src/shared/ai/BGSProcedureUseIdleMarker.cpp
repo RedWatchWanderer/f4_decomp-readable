@@ -73,10 +73,10 @@ bool BGSProcedureUseIdleMarker_lambda_3917b636_operator_call(lambda_3917b636* ke
 namespace ns_BGSProcedureUseIdleMarker_lambda_4b841932_operator_call {
 // A record whose top flag bits give its kind.
 struct Record {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 
@@ -90,10 +90,10 @@ bool BGSProcedureUseIdleMarker_lambda_4b841932_operator_call(void* unused, Recor
 {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -140,7 +140,7 @@ struct HandleEntry
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];     // the reference handle table
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle / ObjectRefHandle)
-struct ObjectRefHandle
+struct BSPointerHandle_TESObjectREFR
 {
     enum
     {
@@ -150,18 +150,18 @@ struct ObjectRefHandle
         INDEX_SHIFT = 11
     };
 
-    ObjectRefHandle() : uiHandle(0) {}
+    BSPointerHandle_TESObjectREFR() : iBits(0) {}
 
     bool IsValid() const
     {
-        uint32_t index = uiHandle & INDEX_MASK;
+        uint32_t index = iBits & INDEX_MASK;
         HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-        if ((entry.uiFlags & (1 << ACTIVE_BIT)) && !((uiHandle ^ entry.uiFlags) & AGE_MASK))
+        if ((entry.uiFlags & (1 << ACTIVE_BIT)) && !((iBits ^ entry.uiFlags) & AGE_MASK))
             return (entry.pPointer->uiRefCount >> INDEX_SHIFT) == index;
         return false;
     }
 
-    uint32_t uiHandle;
+    uint32_t iBits;
 };
 
 
@@ -179,7 +179,7 @@ class BGSProcedureUseIdleMarkerExecState : public IProcedureTreeExecState
 {
 public:
     char unk08[0x18 - 0x08];
-    ObjectRefHandle hIdleMarker;    // 18
+    BSPointerHandle_TESObjectREFR hIdleMarker;    // 18
 };
 
 // src: PC_PDB_2019 (BGSProcessContext)
@@ -200,10 +200,10 @@ void* PackageDataArray_GetAt(void* apArray, unsigned int auiIndex, void* apPacka
 // Reasoned: the context a target is evaluated in (the acting actor and its package data).
 struct AITargetContext
 {
-    AITargetContext(Actor* apActor, void* apPackageData) : pActor(apActor), pPackageData(apPackageData) {}
+    AITargetContext(Actor* apActor, void* apPackageData) : rUser(apActor), pQuest(apPackageData) {}
 
-    Actor* pActor;          // 00
-    void* pPackageData;     // 08
+    Actor* rUser;          // 00
+    void* pQuest;     // 08
 };
 
 // src: PC_PDB_2019 (IAITarget, reduced; IPackageData sits at +8)
@@ -215,7 +215,7 @@ public:
     virtual void GetAsPackageLocation();
     virtual void IsRefAtLocation();
     // Reasoned: the reference the target resolves to in the given context (virtual slot 4).
-    virtual ObjectRefHandle GetTargetRef(const AITargetContext& arContext) const;
+    virtual BSPointerHandle_TESObjectREFR GetTargetRef(const AITargetContext& arContext) const;
 };
 
 class IAITarget : public IAITargetBase, public IPackageData
@@ -410,7 +410,7 @@ inline void BSFixedString::Assign( const char* text )
 struct ProcedureFactoryTable // src: reasoned
 {
     uint8_t headerBytes[0x1818];
-    void*   entries;
+    void*   pTable;
 };
 
 template <class Key, class Base, unsigned int Capacity>
@@ -462,7 +462,7 @@ void RegisterProcedureUseIdleMarkerFactory() // src: RTTI
         BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes.data, 0 );
         uint32_t hash = crc;
         bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes, &self, &existing ) )
+        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes, &self, &existing ) )
         {
             BSTScatterTableBase_Rehash_IProcedure( table );
         }
@@ -486,18 +486,18 @@ template <class T> struct BSTSmartPointer
 {
     void reset()
     {
-        if (pObject)
+        if (pPtr)
         {
-            T* pOld = pObject;
-            pObject = 0;
+            T* pOld = pPtr;
+            pPtr = 0;
             if (_InterlockedDecrement(&pOld->uiRefCount) == 0)
                 pOld->DeleteThis(1);
         }
     }
-    T* pObject;
+    T* pPtr;
 };
 
-struct ObjectHandle { uint32_t uiHandle; };
+struct ObjectHandle { uint32_t iBits; };
 
 class BGSProcedureUseIdleMarkerExecState
 {
@@ -505,30 +505,30 @@ public:
     void Init(const ObjectHandle& ahTarget, bool abSkipMovement);
 
     char pad0[0x10];
-    bool bInitialized;
+    bool bNewPackage;
     char pad11[7];
     ObjectHandle hTarget;
     uint32_t pad1c;
     struct MarkerRef
     {
-        void* pMarker;
-        int32_t iIndex;
-        void Clear() { iIndex = -1; pMarker = 0; }
+        void* pCurrentIdle;
+        int32_t iPackageIdleNumber;
+        void Clear() { iPackageIdleNumber = -1; pCurrentIdle = 0; }
     } kMarker;
-    BSTSmartPointer<BSIntrusiveRefCounted> spIdle;
+    BSTSmartPointer<BSIntrusiveRefCounted> spPathRequest;
     uint32_t pad38;
-    uint32_t uiState;
+    uint32_t PathingFailedCounter;
     bool bSkipMovement;
 };
 
 // src: PC_PDB_2019 0x1407098a0
 void BGSProcedureUseIdleMarkerExecState::Init(const ObjectHandle& ahTarget, bool abSkipMovement)
 {
-    bInitialized = true;
+    bNewPackage = true;
     hTarget = ahTarget;
     kMarker.Clear();
-    spIdle.reset();
-    uiState = 0;
+    spPathRequest.reset();
+    PathingFailedCounter = 0;
     bSkipMovement = abSkipMovement;
 }
 }   // namespace ns_BGSProcedureUseIdleMarkerExecState_Init
@@ -592,19 +592,19 @@ class Actor : public TESObjectREFR
 {
 public:
     char pad00[0x300];
-    AIProcess* process;                      // 0x300
+    AIProcess* pCurrentProcess;                      // 0x300
 };
 
 class BGSProcessParams
 {
 public:
-    Actor* actor;                       // 0x00
+    Actor* rProcessingActor;                       // 0x00
 };
 
 class BGSProcessContext
 {
 public:
-    BGSProcessParams* params;           // 0x00
+    BGSProcessParams* rParams;           // 0x00
 };
 
 class BGSProcedureUseIdleMarkerExecState;
@@ -624,9 +624,9 @@ public:
 
 void BGSProcedureUseIdleMarkerExecState::Process(BGSProcessContext& arContext)
 {
-    Actor* ractor = arContext.params->actor;
+    Actor* ractor = arContext.rParams->rProcessingActor;
     hActorRef = ractor->GetHandle();
-    if (ractor->process)
+    if (ractor->pCurrentProcess)
     {
         switch (Actor_GetProcessLevel(ractor))
         {
@@ -707,18 +707,18 @@ struct TESObjectREFR
     Process* data_pObjectReference;     // 0xe0
 };
 
-struct RefPtr
+struct BSPointerHandleSmartPointer
 {
-    RefPtr() throw() : ptr(0) {}
-    ~RefPtr() throw()
+    BSPointerHandleSmartPointer() throw() : m_pObject(0) {}
+    ~BSPointerHandleSmartPointer() throw()
     {
-        if (ptr)
-            ptr->handle.Release();
+        if (m_pObject)
+            m_pObject->handle.Release();
     }
-    TESObjectREFR* ptr;
+    TESObjectREFR* m_pObject;
 };
 
-bool __declspec(noalias) BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t* handle, RefPtr* out) throw();
+bool __declspec(noalias) BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t* handle, BSPointerHandleSmartPointer* out) throw();
 
 extern "C" float AITimer_fTimer;     // current game time
 
@@ -751,22 +751,22 @@ public:
 
 int BGSProcedureUseIdleMarkerExecState::ProcessEvent(TESPickNewIdleEvent* arEvt, void* __formal)
 {
-    RefPtr spactor;
+    BSPointerHandleSmartPointer spactor;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&markerHandle, &spactor);
-    TESObjectREFR* markerRef = spactor.ptr;
+    TESObjectREFR* markerRef = spactor.m_pObject;
     if (markerRef)
     {
         if (markerRef == arEvt->spSubject)
         {
-            RefPtr sptarget;
+            BSPointerHandleSmartPointer sptarget;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&actorHandle, &sptarget);
             float gameTime;
-                    if (sptarget.ptr && nextTime > -FLT_MAX && !(nextTime - (gameTime = _mm_cvtss_f32(_mm_load_ss(&AITimer_fTimer))) > 0.0f))
+                    if (sptarget.m_pObject && nextTime > -FLT_MAX && !(nextTime - (gameTime = _mm_cvtss_f32(_mm_load_ss(&AITimer_fTimer))) > 0.0f))
             {
                 TESObjectREFR* furniture = markerRef->cFormType == ACHR_ID ? markerRef : 0;
                 if (furniture)
                 {
-                    float idleMarkTimer = sptarget.ptr->data_pObjectReference ? sptarget.ptr->data_pObjectReference->delay : 0.0f;
+                    float idleMarkTimer = sptarget.m_pObject->data_pObjectReference ? sptarget.m_pObject->data_pObjectReference->delay : 0.0f;
                     std::atomic_signal_fence(std::memory_order_seq_cst);
                     nextTime = (idleMarkTimer > 0.0f ? idleMarkTimer : -1.0f) + gameTime;
                 }
@@ -805,7 +805,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 // src: symbol map (BSPointerHandle<TESObjectREFR>)
 struct ObjectRefHandle
 {
-    uint32_t m_handle;
+    uint32_t iBits;
 };
 
 // src: symbol map (BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer)
@@ -926,7 +926,7 @@ struct AITimeStamp
 {
     void SaveGame(BGSSaveGameBuffer* buffer) const;
 
-    float m_time;
+    float fTimeStamp;
 };
 
 // src: RTTI (TESIdleForm)
@@ -1154,7 +1154,7 @@ struct AITimeStamp
 {
     void LoadGame(BGSLoadGameBuffer* buffer);
 
-    float m_time;
+    float fTimeStamp;
 };
 
 
@@ -1272,9 +1272,9 @@ public:
 
 template <class T> class NiPointer {
 public:
-    T* ptr;
-    NiPointer() throw() : ptr(0) {}
-    ~NiPointer() throw() { if (ptr) ptr->DecRefCount(); }
+    T* m_pObject;
+    NiPointer() throw() : m_pObject(0) {}
+    ~NiPointer() throw() { if (m_pObject) m_pObject->DecRefCount(); }
 };
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -1319,9 +1319,9 @@ public:
 class Actor : public TESObjectREFR {
 public:
     char actorData[0x2d0 - 0xe8];
-    unsigned uiFlags2d0;                    // 0x2d0
+    unsigned m_uFlags;                    // 0x2d0
     char pad2d4[0x300 - 0x2d4];
-    AIProcess* currentProcess;              // 0x300
+    AIProcess* pCurrentProcess;              // 0x300
 };
 
 extern bool Actor_GetCurrentPathingRequest(const Actor* self, BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& aspRetPathingSolution) throw();
@@ -1331,7 +1331,7 @@ extern bool Actor_IsPathingComplete(const Actor* self) throw();
 
 class BGSProcessContext {
 public:
-    struct Data { Actor* pActor; }* pData;
+    struct Data { Actor* rProcessingActor; }* rParams;
     void SetNodeFailed() throw();
 };
 
@@ -1360,18 +1360,18 @@ protected:
 // src: PC_PDB_2019 0x140709e50
 void BGSProcedureUseIdleMarkerExecState::ProcessHigh(BGSProcessContext& arContext)
 {
-    Actor* ractor = arContext.pData->pActor;
-    ractor->uiFlags2d0 &= ~0x400000u;
+    Actor* ractor = arContext.rParams->rProcessingActor;
+    ractor->m_uFlags &= ~0x400000u;
     if (bNewPackage)
         bNewPackage = false;
-    AIProcess* pproc = ractor->currentProcess;
+    AIProcess* pproc = ractor->pCurrentProcess;
     if (!pproc) {
         arContext.SetNodeFailed();
         return;
     }
     NiPointer<TESObjectREFR> sptarget;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
-    if (sptarget.ptr && sptarget.ptr->pObjectReference && sptarget.ptr->pObjectReference->formType == 0x31) {
+    if (sptarget.m_pObject && sptarget.m_pObject->pObjectReference && sptarget.m_pObject->pObjectReference->formType == 0x31) {
         pproc->SetTarget(ractor, hTarget);
         BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spactorCurrentRequest;
         Actor_GetCurrentPathingRequest(ractor, spactorCurrentRequest);
@@ -1447,10 +1447,10 @@ struct Val {
     }
 };
 
-struct Entry {
-    const char* key;
-    Val* val;
-    Entry* next;
+struct BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr {
+    const char* Key;
+    Val* Value;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* pNext;
 };
 
 extern "C" {
@@ -1458,45 +1458,45 @@ extern "C" {
     void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, const char* key, uint32_t seed);
 }
 
-struct Table {
+struct BSTFactoryManager {
     uint8_t unk00[0x0c];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t sentinelIdx;
-    Entry* sentinel;
+    uint32_t Factories_uiSize;
+    uint32_t Factories_uiFree;
+    uint32_t Factories_uiLastFree;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTerminator;
     uint8_t unk20[0x1820 - 0x20];
-    Entry* entries;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTable;
 
-    Entry* Find(uint32_t h, const BSFixedString& key) {
-        Entry* res = 0;
-        if (entries) {
-            Entry* cur = &entries[h & (capacity - 1)];
-            if (cur && cur->next) {
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Find(uint32_t h, const BSFixedString& key) {
+        BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* res = 0;
+        if (Factories_pTable) {
+            BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* cur = &Factories_pTable[h & (Factories_uiSize - 1)];
+            if (cur && cur->pNext) {
                 do {
-                    if (cur->key == key.data) {
+                    if (cur->Key == key.data) {
                         res = cur;
                         break;
                     }
-                    cur = cur->next;
-                } while (cur && cur != sentinel);
+                    cur = cur->pNext;
+                } while (cur && cur != Factories_pTerminator);
             }
         }
         return res;
     }
 };
 
-extern "C" Table* BSTSingletonImplicit_QInstance_IProcedure();
+extern "C" BSTFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 
 // Looks up a named entry in the scatter table and destroys its bound object.
 // src: reasoned name
 void DestroyNamedEntry() {
-    Table* tbl = BSTSingletonImplicit_QInstance_IProcedure();
+    BSTFactoryManager* tbl = BSTSingletonImplicit_QInstance_IProcedure();
     const BSFixedString& k = BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes;
     uint32_t h;
     BSCRC32_GenerateCRC_uint64(&h, k.data, 0);
-    Entry* found = tbl->Find(h, k);
-    if (found && found->val) {
-        Obj* obj = found->val->GetObj();
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* found = tbl->Find(h, k);
+    if (found && found->Value) {
+        Obj* obj = found->Value->GetObj();
         if (obj) {
             obj->Destroy();
         }
@@ -1537,7 +1537,7 @@ namespace ns_BGSProcedureUseIdleMarker_lambda_fdd39f85_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1549,11 +1549,11 @@ bool BGSProcedureUseIdleMarker_lambda_fdd39f85_operator_call(void* context, Entr
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1806,7 +1806,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray  params;  // 08
+    ParameterArray  Parameters;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -1855,7 +1855,7 @@ class ArrayBase_BSTArrayBase_ctor
 public:
     ArrayBase_BSTArrayBase_ctor();
 
-    uint32_t size;
+    uint32_t iSize;
 };
 
 bool BSTArrayBase_InitialReserve(ArrayBase_BSTArrayBase_ctor* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -1870,10 +1870,10 @@ public:
 
 ScrapArray::ScrapArray(uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
-    base.size = 0;
+    base.iSize = 0;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
     if (BSTArrayBase_InitialReserve(&base, functor, aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize, 8) && aiInitialSize)
-        base.size = aiInitialSize;
+        base.iSize = aiInitialSize;
 }
 }   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_ctor_BGSProcedureUseIdleMarker
 
@@ -1957,23 +1957,23 @@ void TESIdleFormPtrArrayScrap::BSScrapArray_TESIdleForm_dtor_BGSProcedureUseIdle
 
 // @f4 0x14070b1b0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_dtor_BGSProcedureUseIdleMarker {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_TESIdleForm_ptr_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_TESIdleForm_BSScrapArrayAllocator_dtor_BGSProcedureUseIdleMarker();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_TESIdleForm_ptr_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_TESIdleForm_BSScrapArrayAllocator_dtor_BGSProcedureUseIdleMarker()
+void BSTArray_TESIdleForm_ptr_BSScrapArrayAllocator::BSTArray_TESIdleForm_BSScrapArrayAllocator_dtor_BGSProcedureUseIdleMarker()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -2408,14 +2408,14 @@ void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseIdleMarkerPar
 
 // @f4 0x14070b7f0  shared/formcomponents/BGSIdleCollection.h:105
 struct Self {
-    void* f000; void* f008; void* f010;
-    float value;
+    void* f000; void* f008; void* pIdleArray;
+    float fTimerCheckForIdle;
 };
 
 // src: reasoned - field accessor at offset 0x18
 float BGSIdleCollection_QTimerCheckForIdle(Self* self)
 {
-    return self->value;
+    return self->fTimerCheckForIdle;
 }
 
 // @f4 0x14070b800  shared/ai/BGSProcedure.h:313

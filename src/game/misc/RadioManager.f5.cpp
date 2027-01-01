@@ -440,17 +440,17 @@ public:
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 
-struct FloatIntEntry {
-    float key;
-    int value;
-    FloatIntEntry* pNext;
+struct BSTScatterTableEntry_float_int {
+    float Key;
+    int Value;
+    BSTScatterTableEntry_float_int* pNext;
 };
 
 
 struct FloatIntMap;
-bool BSTScatterTableKernel_SetAt_float_int_NoOpPreviousValueFunctor(FloatIntMap* apThis, FloatIntEntry* apEntries, unsigned int auiCRC, const float& arKey, const int& arValue,
+bool BSTScatterTableKernel_SetAt_float_int_NoOpPreviousValueFunctor(FloatIntMap* apThis, BSTScatterTableEntry_float_int* apEntries, unsigned int auiCRC, const float& arKey, const int& arValue,
                    NoOpPreviousValueFunctor& arFunctor);
-bool BSTScatterTableKernel_ConditionalRemoveAt_float_int(FloatIntMap* apThis, FloatIntEntry* apEntries, unsigned int auiCRC, const float& arKey,
+bool BSTScatterTableKernel_ConditionalRemoveAt_float_int(FloatIntMap* apThis, BSTScatterTableEntry_float_int* apEntries, unsigned int auiCRC, const float& arKey,
                    AlwaysMatchFunctor& arFunctor);
 void BSTScatterTableBase_Rehash_float_int(FloatIntMap* apThis);
 void BSCRC32_GenerateCRC_2(unsigned int& arCRC, unsigned int auiData, unsigned int auiSeed);
@@ -464,12 +464,12 @@ struct FloatIntMap {
     }
     __forceinline bool GetAtHashed(unsigned int uiCRC, const float& arKey, int& arValue)
     {
-        FloatIntEntry* pResult = 0;
+        BSTScatterTableEntry_float_int* pResult = 0;
         if (pEntries) {
-            FloatIntEntry* pEntry = &pEntries[uiCRC & (uiSize - 1)];
+            BSTScatterTableEntry_float_int* pEntry = &pEntries[uiCRC & (uiSize - 1)];
             if (pEntry && pEntry->pNext) {
                 do {
-                    if (arKey == pEntry->key) {
+                    if (arKey == pEntry->Key) {
                         pResult = pEntry;
                         break;
                     }
@@ -479,7 +479,7 @@ struct FloatIntMap {
         }
         bool bResult = pResult != 0;
         if (bResult)
-            arValue = pResult->value;
+            arValue = pResult->Value;
         return bResult;
     }
     __forceinline bool GetAt(const float& arKey, int& arValue)
@@ -505,9 +505,9 @@ struct FloatIntMap {
     unsigned int uiSize;          // 0x04
     unsigned int uiFree;          // 0x08
     unsigned int uiLastFree;      // 0x0c
-    FloatIntEntry* pSentinel;     // 0x10
+    BSTScatterTableEntry_float_int* pSentinel;     // 0x10
     void* pAllocPad;              // 0x18
-    FloatIntEntry* pEntries;      // 0x20
+    BSTScatterTableEntry_float_int* pEntries;      // 0x20
 };
 
 struct PipboyFrequencyDetectionEvent {
@@ -516,8 +516,8 @@ struct PipboyFrequencyDetectionEvent {
 };
 
 struct PipboyTransmitterDetectionEvent {
-    TESObjectREFR* pRef;
-    bool bDetected;
+    TESObjectREFR* rTransmitter;
+    bool Detected;
 };
 
 struct RadioState {
@@ -529,9 +529,9 @@ struct RadioState {
 
 struct TransmitterData {
     char pad00[0x30];
-    ObjectRefHandle hTransmitter;   // 0x30
-    ObjectRefHandle hSource;        // 0x34
-    float fFrequency;               // 0x38
+    ObjectRefHandle hRef;   // 0x30
+    ObjectRefHandle hRepeaterSource;        // 0x34
+    float fFreq;               // 0x38
 };
 
 __declspec(noalias) bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ObjectRefHandle& arHandle, NiPointer<TESObjectREFR>& arSmartPointer);
@@ -556,18 +556,18 @@ extern SettingT<GameSettingCollection> sRadioStationDefaultName;
 void RemoveDetectedTransmitter(const TransmitterData& arTransData)
 {
     NiPointer<TESObjectREFR> sptransRef;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(arTransData.hTransmitter, sptransRef);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(arTransData.hRef, sptransRef);
     NiPointer<TESObjectREFR> spsourceRef;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(arTransData.hSource, spsourceRef);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(arTransData.hRepeaterSource, spsourceRef);
 
     int itransCount;
-    if (PlayerFreqsMap_at_8.GetAt(arTransData.fFrequency, itransCount)) {
+    if (PlayerFreqsMap_at_8.GetAt(arTransData.fFreq, itransCount)) {
         --itransCount;
         if (itransCount > 0) {
-            PlayerFreqsMap_at_8.SetAt(arTransData.fFrequency, itransCount);
+            PlayerFreqsMap_at_8.SetAt(arTransData.fFreq, itransCount);
         } else {
-            PlayerFreqsMap_at_8.RemoveAt(arTransData.fFrequency);
-            TESObjectREFR* spRef = arTransData.hSource.iBits ? spsourceRef : sptransRef;
+            PlayerFreqsMap_at_8.RemoveAt(arTransData.fFreq);
+            TESObjectREFR* spRef = arTransData.hRepeaterSource.iBits ? spsourceRef : sptransRef;
             if (!bFirstUpdate) {
                 const char* pName = 0;
                 if (spRef)
@@ -579,27 +579,27 @@ void RemoveDetectedTransmitter(const TransmitterData& arTransData)
                 SendHUDMessage_ShowRadioMessage(acBuffer);
             }
             PipboyFrequencyDetectionEvent kFreqEvent;
-            kFreqEvent.fFrequency = arTransData.fFrequency;
+            kFreqEvent.fFrequency = arTransData.fFreq;
             kFreqEvent.bDetected = false;
             BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_Notify(&PipboyFrequencyDetectionEventSource, kFreqEvent);
             RadioState* pRadio = pPipboyReceiver;
-            if (pRadio && pRadio->bEnabled && pRadio->fFrequency == arTransData.fFrequency) {
+            if (pRadio && pRadio->bEnabled && pRadio->fFrequency == arTransData.fFreq) {
                 RadioManager_EnablePlayerRadio(false, true);
                 LastDeactivateWasAuto = true;
             }
         }
         if (sptransRef) {
             PipboyTransmitterDetectionEvent kEvent;
-            kEvent.pRef = sptransRef;
-            kEvent.bDetected = false;
+            kEvent.rTransmitter = sptransRef;
+            kEvent.Detected = false;
             BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_Notify(&PipboyTransmitterDetectionEventSource, kEvent);
         }
         if (spsourceRef) {
-            bool bOther = IsAnyOtherDetected(arTransData.hTransmitter, arTransData.hSource);
+            bool bOther = IsAnyOtherDetected(arTransData.hRef, arTransData.hRepeaterSource);
             if (!bOther) {
                 PipboyTransmitterDetectionEvent kEvent;
-                kEvent.pRef = spsourceRef;
-                kEvent.bDetected = bOther;
+                kEvent.rTransmitter = spsourceRef;
+                kEvent.Detected = bOther;
                 BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_Notify(&PipboyTransmitterDetectionEventSource, kEvent);
             }
         }
@@ -634,12 +634,12 @@ public:
 // src: reasoned name (the members: the frequency first, the rest cleared on construction)
 struct RADIO_DATA
 {
-    RADIO_DATA() : fFrequency(0.0f), fRange(0.0f), uiFlags(0), bValid(false) {}
+    RADIO_DATA() : fRadioStation(0.0f), fMinWeakSignalRange(0.0f), fMaxWeakSignalRange(0), bIgnoreDistanceCheck(false) {}
 
-    float fFrequency;           // 00
-    float fRange;               // 04
-    uint32_t uiFlags;           // 08
-    bool bValid;                // 0c
+    float fRadioStation;           // 00
+    float fMinWeakSignalRange;               // 04
+    uint32_t fMaxWeakSignalRange;           // 08
+    bool bIgnoreDistanceCheck;                // 0c
 };
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
@@ -719,7 +719,7 @@ struct RangeInfo
     uint64_t unk28;             // 28
     uint64_t unk30;             // 30
     uint32_t BestSignalLevel;             // 38
-    bool bInRange;              // 3c
+    bool BestInOuterRadius;              // 3c
 };
 
 // src: PC_PDB_2019 (`anonymous namespace'::TransmitterData)
@@ -733,8 +733,8 @@ struct TransmitterData
     uint64_t unk20;                         // 20
     uint64_t SceneMap_pTable;                         // 28
     uint32_t hRef_iBits;                         // 30
-    BSPointerHandle<TESObjectREFR> hOwner;  // 34
-    float fFrequency;                       // 38
+    BSPointerHandle<TESObjectREFR> hRepeaterSource;  // 34
+    float fFreq;                       // 38
 };
 
 // src: PC_PDB_2019 (`anonymous namespace'::ReceiverData)
@@ -750,11 +750,11 @@ struct ReceiverData
     uint64_t RangeMap_pTerminator;             // 18
     uint64_t unk20;             // 20
     uint64_t RangeMap_pTable;             // 28
-    uint64_t unk30;             // 30
+    uint64_t hStatic;             // 30
     uint64_t unk38;             // 38
     uint64_t pOutputModel;             // 40
     uint32_t fTunedFreq;             // 48
-    float fFrequency;           // 4c
+    float fCurrFreq;           // 4c
 };
 
 namespace BGSAudio
@@ -782,7 +782,7 @@ BSContainer::ForEachResult lambda_a8e809a9ecab1717c29c694da8329b76::operator()(
     const BSPointerHandle<TESObjectREFR>& ahTransRef, TransmitterData* apTransData) const
 {
     // How far the transmitter's frequency lies from the receiver's.
-    float fDelta = fabsf(pReceiver->fFrequency - apTransData->fFrequency);
+    float fDelta = fabsf(pReceiver->fCurrFreq - apTransData->fFreq);
     // Only a gap within the limit that beats the closest one so far is considered.
     if (fDelta <= BGSAudio::QDefaultSpeedOfSound() && fDelta < fBestDelta) {
         RADIO_DATA radioData;
@@ -798,10 +798,10 @@ BSContainer::ForEachResult lambda_a8e809a9ecab1717c29c694da8329b76::operator()(
         }
         // The receiver must be in range of the transmitter; then it becomes the closest one.
         if (bHasData) {
-            RangeInfo* pInfo = pReceiver->UpdateRangeInfo(ahTransRef, radioData, apTransData->hOwner, 0);
-            if (pInfo->bInRange) {
+            RangeInfo* pInfo = pReceiver->UpdateRangeInfo(ahTransRef, radioData, apTransData->hRepeaterSource, 0);
+            if (pInfo->BestInOuterRadius) {
                 fBestDelta = fDelta;
-                fBestFrequency = apTransData->fFrequency;
+                fBestFrequency = apTransData->fFreq;
             }
         }
     }
@@ -837,12 +837,12 @@ public:
 // src: reasoned name (the members: the frequency first, the rest cleared on construction)
 struct RADIO_DATA
 {
-    RADIO_DATA() : fFrequency(0.0f), fRange(0.0f), uiFlags(0), bValid(false) {}
+    RADIO_DATA() : fRadioStation(0.0f), fMinWeakSignalRange(0.0f), fMaxWeakSignalRange(0), bIgnoreDistanceCheck(false) {}
 
-    float fFrequency;           // 00
-    float fRange;               // 04
-    uint32_t uiFlags;           // 08
-    bool bValid;                // 0c
+    float fRadioStation;           // 00
+    float fMinWeakSignalRange;               // 04
+    uint32_t fMaxWeakSignalRange;           // 08
+    bool bIgnoreDistanceCheck;                // 0c
 };
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
@@ -918,7 +918,7 @@ float BGSAudio_QPipboyRadioMaxFrequency();
 // src: reasoned name (the closure of the channel purge: the transmitter's handle, captured by reference)
 struct OuterCtx
 {
-    const BSPointerHandle<TESObjectREFR>* pTransRef;
+    const BSPointerHandle<TESObjectREFR>* ahTransRef;
 };
 
 // src: reasoned name (the transmitter's table of scene channels)
@@ -943,7 +943,7 @@ struct RangeInfo
     uint64_t unk28;             // 28
     uint64_t unk30;             // 30
     uint32_t BestSignalLevel;             // 38
-    bool bInRange;              // 3c
+    bool BestInOuterRadius;              // 3c
 };
 
 // src: PC_PDB_2019 (`anonymous namespace'::TransmitterData)
@@ -957,10 +957,10 @@ struct TransmitterData
     uint64_t unk20;                         // 20
     uint64_t SceneMap_pTable;                         // 28
     uint32_t hRef_iBits;                         // 30
-    BSPointerHandle<TESObjectREFR> hOwner;  // 34
+    BSPointerHandle<TESObjectREFR> hRepeaterSource;  // 34
     uint32_t fFreq;                         // 38
     uint16_t usRegCount;                         // 3c
-    bool bDetected;                         // 3e
+    bool bPlayerDetected;                         // 3e
 };
 
 // src: PC_PDB_2019 (`anonymous namespace'::ReceiverData)
@@ -1001,14 +1001,14 @@ BSContainer::ForEachResult lambda_298336ac02bbcee4c6be3e113868cced::operator()(
             bHasData = spref->GetTransmitterData(radioData);
         }
         if (bHasData) {
-            float fFrequency = radioData.fFrequency;
+            float fFrequency = radioData.fRadioStation;
             // Only frequencies the Pipboy can tune to are detected.
             if (fFrequency >= BGSAudio_QPipboyRadioMinFrequency() && fFrequency <= BGSAudio_QPipboyRadioMaxFrequency()) {
-                bool bWasDetected = apTransData->bDetected;
+                bool bWasDetected = apTransData->bPlayerDetected;
                 RangeInfo* pInfo =
-                    pPipboyReceiver->UpdateRangeInfo(ahTransRef, radioData, apTransData->hOwner, 0);
-                if (bWasDetected != pInfo->bInRange) {
-                    apTransData->bDetected = pInfo->bInRange;
+                    pPipboyReceiver->UpdateRangeInfo(ahTransRef, radioData, apTransData->hRepeaterSource, 0);
+                if (bWasDetected != pInfo->BestInOuterRadius) {
+                    apTransData->bPlayerDetected = pInfo->BestInOuterRadius;
                     if (bWasDetected)
                         RemoveDetectedTransmitter(apTransData);
                     else
@@ -1019,7 +1019,7 @@ BSContainer::ForEachResult lambda_298336ac02bbcee4c6be3e113868cced::operator()(
     }
     // Drop the channels that no longer play anything.
     OuterCtx ctx;
-    ctx.pTransRef = &ahTransRef;
+    ctx.ahTransRef = &ahTransRef;
     apTransData->channels.PurgeEmptyChannels(&ctx);
     return BSContainer::kContinue;
 }
@@ -1337,12 +1337,12 @@ class TESBoundObject;
 // known yet).
 struct RADIO_DATA
 {
-    RADIO_DATA() : fValue0(0.0f), fValue1(0.0f), fValue2(0.0f), bFlag(false) {}
+    RADIO_DATA() : fRadioStation(0.0f), fMinWeakSignalRange(0.0f), fMaxWeakSignalRange(0.0f), bIgnoreDistanceCheck(false) {}
 
-    float fValue0;
-    float fValue1;
-    float fValue2;
-    bool bFlag;
+    float fRadioStation;
+    float fMinWeakSignalRange;
+    float fMaxWeakSignalRange;
+    bool bIgnoreDistanceCheck;
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -1410,71 +1410,71 @@ BSContainer::ForEachResult VisitTransmittersOnFrequencyLambda::operator()(BSPoin
 
 // @f4 0x140ccc2d0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_float_int_NoOpPreviousValueFunctor {
-struct ScatterEntry {
-    float key;
-    uint32_t val;
-    ScatterEntry* next;
-    __forceinline ScatterEntry(float k, const uint32_t& v, ScatterEntry* n)
-        : key(k), val(v), next(n) {}
+struct BSTScatterTableEntry_float_int {
+    float Key;
+    uint32_t Value;
+    BSTScatterTableEntry_float_int* pNext;
+    __forceinline BSTScatterTableEntry_float_int(float k, const uint32_t& v, BSTScatterTableEntry_float_int* n)
+        : Key(k), Value(v), pNext(n) {}
 };
 
 extern "C" {
-    ScatterEntry* BSTScatterTableKernel_GetNewEntry_float_int(void* table, ScatterEntry* entries);
+    BSTScatterTableEntry_float_int* BSTScatterTableKernel_GetNewEntry_float_int(void* table, BSTScatterTableEntry_float_int* entries);
     void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t keyBits, uint32_t seed);
 }
 
-struct ScatterTable {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
+    uint32_t uiSize;
+    uint32_t uiFree;
     uint32_t pad0c;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry_float_int* pTerminator;
 
     // Inserts or updates a float-keyed entry in the scatter table, resolving bucket collisions.
     // src: PC_PDB_2019 0x140ccc2d0
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const float& key, const uint32_t& val, void* functor);
+    bool SetAt(BSTScatterTableEntry_float_int* entries, uint32_t hash, const float& key, const uint32_t& val, void* functor);
 };
 
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const float& aKey, const uint32_t& aValue, void* arPreviousValueHandler) {
+bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry_float_int* entries, uint32_t auiHashValue, const float& aKey, const uint32_t& aValue, void* arPreviousValueHandler) {
     (void)arPreviousValueHandler;
     bool inserted = false;
     if (entries) {
-        ScatterEntry* slot = &entries[(capacity - 1) & auiHashValue];
-        if (!slot->next) {
-            new (slot) ScatterEntry(aKey, aValue, sentinel);
-            --freeCount;
+        BSTScatterTableEntry_float_int* slot = &entries[(uiSize - 1) & auiHashValue];
+        if (!slot->pNext) {
+            new (slot) BSTScatterTableEntry_float_int(aKey, aValue, pTerminator);
+            --uiFree;
             inserted = true;
         } else {
-            ScatterEntry* cur = slot;
+            BSTScatterTableEntry_float_int* cur = slot;
             float k = aKey;
             bool found = false;
             do {
-                if (cur->key == k) {
-                    cur->val = aValue;
+                if (cur->Key == k) {
+                    cur->Value = aValue;
                     found = true;
                     break;
                 }
-                cur = cur->next;
-            } while (cur != sentinel);
+                cur = cur->pNext;
+            } while (cur != pTerminator);
             if (found) {
                 inserted = true;
             } else {
-                ScatterEntry* spare = BSTScatterTableKernel_GetNewEntry_float_int(this, entries);
+                BSTScatterTableEntry_float_int* spare = BSTScatterTableKernel_GetNewEntry_float_int(this, entries);
                 if (spare) {
                     uint32_t homeHash;
-                    BSCRC32_GenerateCRC_2(&homeHash, *reinterpret_cast<const uint32_t*>(&slot->key), 0);
-                    ScatterEntry* home = &entries[(capacity - 1) & homeHash];
+                    BSCRC32_GenerateCRC_2(&homeHash, *reinterpret_cast<const uint32_t*>(&slot->Key), 0);
+                    BSTScatterTableEntry_float_int* home = &entries[(uiSize - 1) & homeHash];
                     if (slot == home) {
-                        new (spare) ScatterEntry(aKey, aValue, slot->next);
-                        slot->next = spare;
+                        new (spare) BSTScatterTableEntry_float_int(aKey, aValue, slot->pNext);
+                        slot->pNext = spare;
                     } else {
-                        ScatterEntry* prev = home;
-                        while (prev->next != slot) {
-                            prev = prev->next;
+                        BSTScatterTableEntry_float_int* prev = home;
+                        while (prev->pNext != slot) {
+                            prev = prev->pNext;
                         }
-                        memcpy_s(spare, sizeof(ScatterEntry), slot, sizeof(ScatterEntry));
-                        prev->next = spare;
-                        new (slot) ScatterEntry(aKey, aValue, sentinel);
+                        memcpy_s(spare, sizeof(BSTScatterTableEntry_float_int), slot, sizeof(BSTScatterTableEntry_float_int));
+                        prev->pNext = spare;
+                        new (slot) BSTScatterTableEntry_float_int(aKey, aValue, pTerminator);
                     }
                     inserted = true;
                 }

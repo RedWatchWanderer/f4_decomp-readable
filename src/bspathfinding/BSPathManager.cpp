@@ -87,16 +87,16 @@ bool BSPathManagerUtils::QIsTaskletThread()
 // @f4 0x1424a4430  bspathfinding/BSPathManager.cpp:69
 struct TargetStruct
 {
-    int32_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    int32_t msgType;
+    uint64_t spRequest;
+    uint64_t spSolution;
 };
 
 extern "C" TargetStruct* BSActorPathingMessage_ctor_BSPathManager(TargetStruct* self)
 {
-    self->unk00 = -1;
-    self->unk08 = 0;
-    self->unk10 = 0;
+    self->msgType = -1;
+    self->spRequest = 0;
+    self->spSolution = 0;
 
     return self;
 }
@@ -143,39 +143,39 @@ BSActorPathingMessage* BSActorPathingMessage_ctor_PATHING_MESSAGE_TYPE(BSActorPa
 struct RefCountedA
 {
     void* vtable;
-    long refCount;
+    long uiRefCount;
 };
 
 struct RefCountedB
 {
-    long refCount;
+    long uiRefCount;
 };
 
 struct SourceData
 {
-    uint32_t value;
-    RefCountedA* first;
-    RefCountedB* second;
+    uint32_t msgType;
+    RefCountedA* spRequest;
+    RefCountedB* spSolution;
 };
 
 struct DestData
 {
-    uint32_t value;
-    RefCountedA* first;
-    RefCountedB* second;
+    uint32_t msgType;
+    RefCountedA* spRequest;
+    RefCountedB* spSolution;
 };
 
 DestData* BSActorPathingMessage_ctor_BSPathManager_2(DestData* dest, const SourceData* aMsg)
 {
-    dest->value = aMsg->value;
-    dest->first = aMsg->first;
-    RefCountedA* first = aMsg->first;
+    dest->msgType = aMsg->msgType;
+    dest->spRequest = aMsg->spRequest;
+    RefCountedA* first = aMsg->spRequest;
     if (first)
-        _InterlockedIncrement(&first->refCount);
-    dest->second = aMsg->second;
-    RefCountedB* second = aMsg->second;
+        _InterlockedIncrement(&first->uiRefCount);
+    dest->spSolution = aMsg->spSolution;
+    RefCountedB* second = aMsg->spSolution;
     if (second)
-        _InterlockedIncrement(&second->refCount);
+        _InterlockedIncrement(&second->uiRefCount);
     return dest;
 }
 
@@ -184,28 +184,28 @@ extern "C" void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPat
 
 struct RefCounted {
     void** vtable;
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 struct Cls {
-    uint32_t unk00;
+    uint32_t msgType;
     uint32_t pad04;
-    RefCounted* ptr08;
+    RefCounted* spRequest;
     uint8_t unk10[0x10];
 };
 
 extern "C" Cls* BSActorPathingMessage_operator_assign(Cls* self, Cls* other)
 {
-    self->unk00 = other->unk00;
-    RefCounted* src = other->ptr08;
-    RefCounted* dst = self->ptr08;
+    self->msgType = other->msgType;
+    RefCounted* src = other->spRequest;
+    RefCounted* dst = self->spRequest;
     if (src != dst) {
         if (src != nullptr) {
-            _InterlockedIncrement(&src->refCount);
+            _InterlockedIncrement(&src->uiRefCount);
         }
-        self->ptr08 = src;
+        self->spRequest = src;
         if (dst != nullptr) {
-            if (_InterlockedDecrement(&dst->refCount) == 0) {
+            if (_InterlockedDecrement(&dst->uiRefCount) == 0) {
                 delete reinterpret_cast<BSPathingRequest*>(dst);
             }
         }
@@ -230,16 +230,16 @@ struct LockGuard {
 
 struct BSActorPathingMessageQueue {
     uint8_t unk00[8];
-    uint8_t sub8[0x28];
-    BSSpinLock lock;
+    uint8_t MessagesA[0x28];
+    BSSpinLock MessagesALock;
     bool Push(void* arg);
 };
 
 extern "C" void BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Add(void* sub, void* arg);
 
 bool BSActorPathingMessageQueue::Push(void* arMessage) {
-    LockGuard guard(&lock);
-    BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Add(sub8, arMessage);
+    LockGuard guard(&MessagesALock);
+    BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Add(MessagesA, arMessage);
     return true;
 }
 }   // namespace ns_BSActorPathingMessageQueue_Push
@@ -298,18 +298,18 @@ struct BSActorPathingMessageQueue
     void* unk00;
     Inner inner;
     uint8_t unk09[0x30 - 0x09];
-    BSSpinLock lock;
+    BSSpinLock MessagesALock;
 
     bool BSActorPathingMessageQueue_TryPush(void* argument);
 };
 
 bool BSActorPathingMessageQueue::BSActorPathingMessageQueue_TryPush(void* arMessage)
 {
-    bool locked = TryLock(lock);
+    bool locked = TryLock(MessagesALock);
     if (locked)
     {
         inner.BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Add(arMessage);
-        Unlock(lock);
+        Unlock(MessagesALock);
     }
     return locked;
 }
@@ -367,7 +367,7 @@ public:
 
 struct BSPathManager
 {
-    PathManagerImpl* worker;
+    PathManagerImpl* pImpl;
 
     void BSPathManager_Release();
 };
@@ -376,14 +376,14 @@ struct BSPathManager
 void BSPathManager::BSPathManager_Release()
 {
     ScopedMemoryContext context(0x4a);
-    PathManagerImpl* w = worker;
+    PathManagerImpl* w = pImpl;
     w->Server_bOpen = false;
     SetEvent(w->Server_HaveWork);
     w->Server_bShutdown = true;
     SetEvent(w->Server_HaveWork);
     WaitForSingleObjectEx(w->Server_WorkComplete, 0xffffffff, 0);
-    delete worker;
-    worker = 0;
+    delete pImpl;
+    pImpl = 0;
 }
 }   // namespace ns_BSPathManager_Release
 
@@ -424,13 +424,13 @@ struct BSPathManager
 {
     bool BSPathManager_DrawPath_NiAVObject(void* block, bool useFirst);
 
-    PathManagerImpl* allocators;
+    PathManagerImpl* pImpl;
 };
 
 bool BSPathManager::BSPathManager_DrawPath_NiAVObject(void* aspNode, bool abDraw)
 {
     MemoryContextScope scope(8);
-    BlockAllocator& allocator = abDraw ? allocators->first : allocators->second;
+    BlockAllocator& allocator = abDraw ? pImpl->first : pImpl->second;
     allocator.ReleaseBlock(aspNode);
     return true;
 }
@@ -456,7 +456,7 @@ struct PathManagerImpl
 
 struct BSPathManager
 {
-    PathManagerImpl* pools;
+    PathManagerImpl* pImpl;
 
     bool BSPathManager_DrawPath_NiNode(void* block, bool usePrimary);
 };
@@ -465,7 +465,7 @@ bool BSPathManager::BSPathManager_DrawPath_NiNode(void* aspNode, bool abDraw)
 {
     SavedContext saved = { etMemContextS };
     etMemContextS = 8;
-    Pool* pool = abDraw ? &pools->primary : &pools->secondary;
+    Pool* pool = abDraw ? &pImpl->primary : &pImpl->secondary;
     pool->Push(aspNode);
     etMemContextS = saved.value;
     return true;
@@ -544,16 +544,16 @@ struct MemoryContextScope
 struct Target;
 void PathManagerImpl_Update(Target* target, void* argument) throw();
 
-struct Owner
+struct BSPathManager
 {
     void Run(void* argument);
-    Target* target;   // 0
+    Target* pImpl;   // 0
 };
 
-void Owner::Run(void* apPhysicsPathingJobList)
+void BSPathManager::Run(void* apPhysicsPathingJobList)
 {
     MemoryContextScope scope(0x4a);
-    PathManagerImpl_Update(target, apPhysicsPathingJobList);
+    PathManagerImpl_Update(pImpl, apPhysicsPathingJobList);
 }
 }   // namespace ns_BSPathManager_Update
 
@@ -561,56 +561,56 @@ void Owner::Run(void* apPhysicsPathingJobList)
 // The object reached through the owner's first pointer field.
 struct InnerObject {
     void* unk00;
-    void* unk08;
+    void* Server_CriticalSection_CriticalSection_DebugInfo;
     void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
+    void* Server_CriticalSection_CriticalSection_OwningThread;
+    void* Server_CriticalSection_CriticalSection_LockSemaphore;
+    void* Server_CriticalSection_CriticalSection_SpinCount;
+    void* Server_m_ThreadHandle;
+    void* Server_m_ParentHandle;
     void* unk40;
     void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
+    void* Server_pHead;
+    void* Server_ppTail;
+    void* Server_HaveWork;
+    void* Server_WorkComplete;
     void* unk70;
     void* unk78;
-    void* unk80;
+    void* TaskletsCompleteQueue_pBuffer;
     void* unk88;
     void* unk90;
-    uint32_t unk98;
+    uint32_t eState;
 };
 
 // The owner of that object.
 struct OuterObject {
-    InnerObject* inner;
+    InnerObject* pImpl;
 };
 
 // True when the inner object's state word equals two.
 bool BSPathManager_QPaused(OuterObject* self)
 {
-    InnerObject* inner = self->inner;
-    return inner->unk98 == 2;
+    InnerObject* inner = self->pImpl;
+    return inner->eState == 2;
 }
 
 // @f4 0x1424a51a0  bspathfinding/BSPathManager.cpp:1915
 struct BSPathManager_QIdle_Data
 {
     uint8_t  unk00[0x98];
-    uint32_t count; // 0x98
+    uint32_t eState; // 0x98
 };
 
 // Reasoned: whether the referenced data's count is 0.
 struct BSPathManager_QIdle_Ref
 {
-    BSPathManager_QIdle_Data* data;
+    BSPathManager_QIdle_Data* pImpl;
     bool BSPathManager_QIdle() const;
 };
 
 bool BSPathManager_QIdle_Ref::BSPathManager_QIdle() const
 {
-    return data->count == 0;
+    return pImpl->eState == 0;
 }
 
 // @f4 0x1424a5260  bspathfinding/BSPathManager.cpp:1955
@@ -661,23 +661,23 @@ class PathingTaskData {
 public:
     PathingTaskData();
 
-    uint32_t state;
-    BSPathingRequest* request;
-    BSPathingSolution* messageQueue;
-    IPathBuilder* path;
-    PathingTaskData* searcher;
+    uint32_t uiRefCount;
+    BSPathingRequest* spRequest;
+    BSPathingSolution* spSolution;
+    IPathBuilder* pPathBuilder;
+    PathingTaskData* pNext;
     BSReadWriteLock lock;
-    BSTArray startNodes;
-    BSTArray goalNodes;
-    BSActorPathingMessageQueue* result;
+    BSTArray RayCastRequests;
+    BSTArray RayCastPaths;
+    BSActorPathingMessageQueue* spMessageQueue;
     uint32_t flags;
-    bool done;
-    bool cancelled;
+    bool bAttachFailed;
+    bool bFirstOfJobBatch;
 };
 
 // src: modding community (Buffout 4 PDB)
-PathingTaskData::PathingTaskData() : state(0), request(0), messageQueue(0), path(0), searcher(0), result(0), flags(0),
-    done(false), cancelled(false)
+PathingTaskData::PathingTaskData() : uiRefCount(0), spRequest(0), spSolution(0), pPathBuilder(0), pNext(0), spMessageQueue(0), flags(0),
+    bAttachFailed(false), bFirstOfJobBatch(false)
 {
     ++ActivePathingTaskDatas;
 }
@@ -711,7 +711,7 @@ extern uint32_t ActivePathingTaskDatas;
 
 // A counted pointer.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 struct BSTSmartPointer {
-    void* object;
+    void* pPtr;
 };
 
 // One path request and the state of its search.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
@@ -724,23 +724,23 @@ public:
     // PathingTaskData::SetRequest  // src: modding community (Buffout 4 PDB)
     void PathingTaskData_Setup(BSTSmartPointer& request, BSTSmartPointer& messageQueue);
 
-    uint32_t state;
-    BSPathingRequest* request;
-    BSPathingSolution* messageQueue;
-    IPathBuilder* path;
-    PathingTaskData* searcher;
+    uint32_t uiRefCount;
+    BSPathingRequest* spRequest;
+    BSPathingSolution* spSolution;
+    IPathBuilder* pPathBuilder;
+    PathingTaskData* pNext;
     BSReadWriteLock lock;
-    BSTArray startNodes;
-    BSTArray goalNodes;
-    BSActorPathingMessageQueue* result;
+    BSTArray RayCastRequests;
+    BSTArray RayCastPaths;
+    BSActorPathingMessageQueue* spMessageQueue;
     uint32_t flags;
-    bool done;
-    bool cancelled;
+    bool bAttachFailed;
+    bool bFirstOfJobBatch;
 };
 
 // src: modding community (Buffout 4 PDB)
-PathingTaskData::PathingTaskData(BSTSmartPointer& request, BSTSmartPointer& messageQueue) : state(0), request(0), messageQueue(0), path(0), searcher(0), result(0), flags(0),
-    done(false), cancelled(false)
+PathingTaskData::PathingTaskData(BSTSmartPointer& request, BSTSmartPointer& messageQueue) : uiRefCount(0), spRequest(0), spSolution(0), pPathBuilder(0), pNext(0), spMessageQueue(0), flags(0),
+    bAttachFailed(false), bFirstOfJobBatch(false)
 {
     ++ActivePathingTaskDatas;
     PathingTaskData_Setup(request, messageQueue);
@@ -753,64 +753,64 @@ class BSPathingRequest {
 public:
     virtual ~BSPathingRequest();
 
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 struct BSActorPathingMessageQueue {
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 void BSActorPathingMessageQueue_scalar_deleting_dtor(BSActorPathingMessageQueue* set, uint32_t flags);
 
-struct PropertyPointer {
-    PropertyPointer& operator=(const PropertyPointer& other) {
-        BSPathingRequest* incoming = other.object;
-        BSPathingRequest* old = object;
+struct BSTSmartPointer_BSPathingRequest {
+    BSTSmartPointer_BSPathingRequest& operator=(const BSTSmartPointer_BSPathingRequest& other) {
+        BSPathingRequest* incoming = other.pPtr;
+        BSPathingRequest* old = pPtr;
         if (incoming != old) {
             if (incoming) {
-                _InterlockedIncrement(&incoming->refCount);
+                _InterlockedIncrement(&incoming->uiRefCount);
             }
-            object = incoming;
-            if (old && _InterlockedDecrement(&old->refCount) == 0) {
+            pPtr = incoming;
+            if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
                 delete old;
             }
         }
         return *this;
     }
 
-    BSPathingRequest* object;
+    BSPathingRequest* pPtr;
 };
 
-struct TexturePointer {
-    TexturePointer& operator=(const TexturePointer& other) {
-        BSActorPathingMessageQueue* incoming = other.object;
-        BSActorPathingMessageQueue* old = object;
+struct BSTSmartPointer_BSActorPathingMessageQueue {
+    BSTSmartPointer_BSActorPathingMessageQueue& operator=(const BSTSmartPointer_BSActorPathingMessageQueue& other) {
+        BSActorPathingMessageQueue* incoming = other.pPtr;
+        BSActorPathingMessageQueue* old = pPtr;
         if (incoming != old) {
             if (incoming) {
-                _InterlockedIncrement(&incoming->refCount);
+                _InterlockedIncrement(&incoming->uiRefCount);
             }
-            object = incoming;
-            if (old && _InterlockedDecrement(&old->refCount) == 0) {
+            pPtr = incoming;
+            if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
                 BSActorPathingMessageQueue_scalar_deleting_dtor(old, 1);
             }
         }
         return *this;
     }
 
-    BSActorPathingMessageQueue* object;
+    BSActorPathingMessageQueue* pPtr;
 };
 
 struct PathingTaskData {
-    void PathingTaskData_Setup(const PropertyPointer& newProperty, const TexturePointer& newTextures);
+    void PathingTaskData_Setup(const BSTSmartPointer_BSPathingRequest& newProperty, const BSTSmartPointer_BSActorPathingMessageQueue& newTextures);
 
     uint64_t unk00;
-    PropertyPointer spRequest;
+    BSTSmartPointer_BSPathingRequest spRequest;
     uint8_t unk10[0x50];
-    TexturePointer spMessageQueue;
+    BSTSmartPointer_BSActorPathingMessageQueue spMessageQueue;
 };
 
 // Sets both the shader property and the texture set.
-void PathingTaskData::PathingTaskData_Setup(const PropertyPointer& aspRequest, const TexturePointer& aspMessageQueue) {
+void PathingTaskData::PathingTaskData_Setup(const BSTSmartPointer_BSPathingRequest& aspRequest, const BSTSmartPointer_BSActorPathingMessageQueue& aspMessageQueue) {
     spRequest = aspRequest;
     spMessageQueue = aspMessageQueue;
 }
@@ -877,31 +877,31 @@ struct LocalBSAutoLock
     BSSpinLock* lock;
 };
 
-struct StatefulObject
+struct PathManagerImpl
 {
     void Request();
 
     char unk00[0x98];
-    int32_t state;        // 98
-    int32_t stateData;    // 9c
+    int32_t eState;        // 98
+    int32_t iPauseRetryCount;    // 9c
     char unka0[0xb0 - 0xa0];
-    BSSpinLock lock;      // b0
-    int32_t requests;     // b8
+    BSSpinLock UpdateSpinLock;      // b0
+    int32_t uiRequestPauseCount;     // b8
 };
 
-void StatefulObject::Request()
+void PathManagerImpl::Request()
 {
-    LocalBSAutoLock locker(&lock);
-    switch (state) {
+    LocalBSAutoLock locker(&UpdateSpinLock);
+    switch (eState) {
     case 0:
-        state = 1;
-        stateData = 0;
+        eState = 1;
+        iPauseRetryCount = 0;
         break;
     case 3:
-        state = 2;
+        eState = 2;
         break;
     }
-    ++requests;
+    ++uiRequestPauseCount;
 }
 }   // namespace ns_PathManagerImpl_RequestPause
 
@@ -943,9 +943,9 @@ struct PathManagerImpl
     void PathManagerImpl_Update(void* arg) throw();
 
     char pad00[0x98];
-    int state;              // 0x98
+    int eState;              // 0x98
     char pad9c[0xb0 - 0x9c];
-    BSSpinLock lock;        // 0xb0
+    BSSpinLock UpdateSpinLock;        // 0xb0
 };
 
 struct Spinner
@@ -966,10 +966,10 @@ struct Spinner
 
 void PathManagerImpl::PathManagerImpl_Pause() throw()
 {
-    BSAutoLock guard(&lock);
+    BSAutoLock guard(&UpdateSpinLock);
     PathManagerImpl_RequestPause();
     Spinner spinner;
-    while (state != 2)
+    while (eState != 2)
     {
         PathManagerImpl_Update(0);
         spinner.Yield();
@@ -1021,29 +1021,29 @@ struct PathManagerImpl
     bool PathManagerImpl_Resume();
 
     char pad00[0x98];
-    int state;         // 0x98
+    int eState;         // 0x98
     char pad9c[0xb0 - 0x9c];
-    BSSpinLock lock;            // 0xb0
+    BSSpinLock UpdateSpinLock;            // 0xb0
     int uiRequestPauseCount;               // 0xb8
 };
 
 bool PathManagerImpl::PathManagerImpl_Resume()
 {
-    BSAutoLock guard(&lock);
+    BSAutoLock guard(&UpdateSpinLock);
     bool bresumed = --uiRequestPauseCount == 0;
     if (bresumed)
     {
-        switch (state)
+        switch (eState)
         {
         case 1:
-            state = 0;
+            eState = 0;
             break;
         case 2:
-            state = 3;
+            eState = 3;
             break;
         }
         SpinWait wait;
-        while (state != 0)
+        while (eState != 0)
         {
             PathManagerImpl_Update(this, 0);
             wait.Yield();
@@ -1216,23 +1216,23 @@ namespace
     {
         // BSThread base (0x00-0x50)
         void* pThreadVtbl;              // 0x00
-        void* pCSDebugInfo;             // 0x08 (CRITICAL_SECTION)
-        long lCSLockCount;              // 0x10
-        long lCSRecursionCount;         // 0x14
-        void* hCSOwningThread;          // 0x18
-        void* hCSLockSemaphore;         // 0x20
-        unsigned __int64 uiCSSpinCount; // 0x28
-        void* hThread;                  // 0x30
-        void* hMainThread;              // 0x38
-        unsigned int uiThreadID;        // 0x40
-        unsigned int uiMainThreadID;    // 0x44
-        bool bInitialized;              // 0x48
-        PathingTaskData* pTaskHead;
-        PathingTaskData** ppTaskTail;
-        void* hWakeEvent;           // 0x60
-        void* hCompletionEvent;     // 0x68
-        BSNonReentrantSpinLock kTaskLock;
-        bool bAttachOpen;           // 0x74
+        void* CriticalSection_CriticalSection_DebugInfo;             // 0x08 (CRITICAL_SECTION)
+        long CriticalSection_CriticalSection_LockCount;              // 0x10
+        long CriticalSection_CriticalSection_RecursionCount;         // 0x14
+        void* CriticalSection_CriticalSection_OwningThread;          // 0x18
+        void* CriticalSection_CriticalSection_LockSemaphore;         // 0x20
+        unsigned __int64 CriticalSection_CriticalSection_SpinCount; // 0x28
+        void* m_ThreadHandle;                  // 0x30
+        void* m_ParentHandle;              // 0x38
+        unsigned int m_ThreadID;        // 0x40
+        unsigned int m_ParentID;    // 0x44
+        bool bThreadIsActive;              // 0x48
+        PathingTaskData* pHead;
+        PathingTaskData** ppTail;
+        void* HaveWork;           // 0x60
+        void* WorkComplete;     // 0x68
+        BSNonReentrantSpinLock QueueProtect;
+        bool bOpen;           // 0x74
 
         void WaitForCompletion(bool abPoll)
         {
@@ -1243,8 +1243,8 @@ namespace
                 do
                 {
                     {
-                        BSAutoLock<BSNonReentrantSpinLock, BSAutoLockSpinPolicy> kLocker(kTaskLock);
-                        PathingTaskData* pTask = pTaskHead;
+                        BSAutoLock<BSNonReentrantSpinLock, BSAutoLockSpinPolicy> kLocker(QueueProtect);
+                        PathingTaskData* pTask = pHead;
                         bHasTask = pTask != 0;
                         spTask = pTask;
                         if (bHasTask)
@@ -1252,12 +1252,12 @@ namespace
                             _InterlockedDecrement((long*)(&pTask->uiRefCount));
                             if (pTask->pNext)
                             {
-                                pTaskHead = pTask->pNext;
+                                pHead = pTask->pNext;
                             }
                             else
                             {
-                                pTaskHead = 0;
-                                ppTaskTail = &pTaskHead;
+                                pHead = 0;
+                                ppTail = &pHead;
                             }
                         }
                     }
@@ -1267,15 +1267,15 @@ namespace
             }
             else
             {
-                WaitForSingleObjectEx(hCompletionEvent, 0xFFFFFFFF, 0);
+                WaitForSingleObjectEx(WorkComplete, 0xFFFFFFFF, 0);
             }
         }
         void OpenAttach()
         {
-            if (!bAttachOpen)
+            if (!bOpen)
             {
-                ResetEvent(hCompletionEvent);
-                bAttachOpen = true;
+                ResetEvent(WorkComplete);
+                bOpen = true;
             }
         }
     };
@@ -1333,8 +1333,8 @@ void PathManagerImpl::CancelCurrentPathsAndPause() throw()
 {
     BSAutoLock<BSSpinLock> kUpdateLock(UpdateSpinLock);
 
-    Server.bAttachOpen = false;
-    SetEvent(Server.hWakeEvent);
+    Server.bOpen = false;
+    SetEvent(Server.HaveWork);
     bCancelPaths = true;
     Server.WaitForCompletion(false);
     ProcessTaskletMessages();
@@ -1412,13 +1412,13 @@ struct PathManagerImpl {
     uint8_t unk00[0x98];
     uint32_t eState;
     uint32_t iPauseRetryCount;
-    BSSpinLock lock;
+    BSSpinLock TaskCountLock;
     uint32_t iCurrentTaskCount;
     bool TaskTryLock();
 };
 
 bool PathManagerImpl::TaskTryLock() {
-    LockGuard guard(&lock);
+    LockGuard guard(&TaskCountLock);
     bool bret = (eState == PathManagerImpl_PATH_MANAGER_STATE::PATH_MANAGER_STATE_IDLE);
     if (bret) {
         ++iCurrentTaskCount;
@@ -1443,13 +1443,13 @@ struct LockGuard {
 
 struct PathManagerImpl {
     uint8_t unk00[0xa0];
-    BSSpinLock lock;
+    BSSpinLock TaskCountLock;
     int32_t iCurrentTaskCount;
     void TaskUnlock();
 };
 
 void PathManagerImpl::TaskUnlock() {
-    LockGuard guard(&lock);
+    LockGuard guard(&TaskCountLock);
     --iCurrentTaskCount;
 }
 }   // namespace ns_PathManagerImpl_TaskUnlock
@@ -1538,20 +1538,20 @@ inline TickTimer& GetTimer()
 // The object whose pending work is flushed before the timer is read.
 struct TimedOwner {
     void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
+    void* spRequest;
+    void* spSolution;
+    void* pPathBuilder;
+    void* pNext;
     void* unk28;
-    void* unk30;
+    void* RayCastRequests_pBuffer;
     void* unk38;
     void* unk40;
-    void* unk48;
+    void* RayCastPaths_pBuffer;
     void* unk50;
     void* unk58;
-    void* unk60;
-    bool unk68;
-    bool unk69;
+    void* spMessageQueue;
+    bool bWaitingForRayCasts;
+    bool bWaitingForHavokPath;
 };
 
 void PathingTaskData_ProcessPhysicsPathingTask(TimedOwner* owner);
@@ -1560,7 +1560,7 @@ void PathingTaskData_ProcessPhysicsPathingTask(TimedOwner* owner);
 int BSPathManager_lambda_51e1baeb_operator_call(void*, void*, TimedOwner** aspTaskData)
 {
     TimedOwner* owner = *aspTaskData;
-    if (owner->unk68 || owner->unk69) {
+    if (owner->bWaitingForRayCasts || owner->bWaitingForHavokPath) {
         PathingTaskData_ProcessPhysicsPathingTask(owner);
     }
     return !GetTimer().IsExpired();
@@ -1624,11 +1624,11 @@ namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_PathingTaskData {
 // Releases the entry's value object.  src: reasoned (call on removal)
 extern void BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(void* value);
 
-struct ScatterTableEntry
+struct BSTScatterTableEntry
 {
-    uint64_t key;
-    void* value;
-    ScatterTableEntry* next;
+    uint64_t Key;
+    void* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 struct ScatterTable
@@ -1637,36 +1637,36 @@ struct ScatterTable
     uint32_t capacity;
     uint32_t free;
     uint32_t good;
-    ScatterTableEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
 };
 
 // src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, unlinks and destroys the entry)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* arKey)
+bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* arKey)
 {
     bool bresult = false;
     if (apTable) {
-        ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry* previous = 0;
+        BSTScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (entry->pNext) {
+            BSTScatterTableEntry* previous = 0;
             do {
-                if (entry->key == *arKey) {
+                if (entry->Key == *arKey) {
                     bresult = true;
-                    ScatterTableEntry* next = entry->next;
+                    BSTScatterTableEntry* next = entry->pNext;
                     if (next == table->sentinel) {
                         if (previous)
-                            previous->next = table->sentinel;
-                        entry->next = 0;
-                        BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(entry->value);
+                            previous->pNext = table->sentinel;
+                        entry->pNext = 0;
+                        BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(entry->Value);
                     } else {
-                        entry->next = 0;
-                        BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(entry->value);
+                        entry->pNext = 0;
+                        BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(entry->Value);
                         memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
+                        next->pNext = 0;
                     }
                     ++table->free;
                 } else {
                     previous = entry;
-                    entry = entry->next;
+                    entry = entry->pNext;
                 }
             } while (!bresult && entry != table->sentinel);
         }
@@ -1705,16 +1705,16 @@ struct BSPathingNode
     uint32_t Tangent_z;
 };
 
-struct StyleArray
+struct BSTArray_BSPathingNode_BSScrapArrayAllocator
 {
-    void* heap;
-    BSPathingNode* entries;
+    void* pScrapHeap;
+    BSPathingNode* pBuffer;
 };
 
 
-void BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator(StyleArray* array, uint32_t aiStartIndex, uint32_t aiCount, const BSPathingNode& aP0)
+void BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator(BSTArray_BSPathingNode_BSScrapArrayAllocator* array, uint32_t aiStartIndex, uint32_t aiCount, const BSPathingNode& aP0)
 {
-    BSPathingNode* destination = array->entries + aiStartIndex;
+    BSPathingNode* destination = array->pBuffer + aiStartIndex;
     if (aiCount != 0)
     {
         size_t remaining = aiCount;
@@ -1943,9 +1943,9 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    T* operator->() const { return object; }
+    T* operator->() const { return pPtr; }
 
-    T* object;
+    T* pPtr;
 };
 
 namespace {
@@ -1959,12 +1959,12 @@ public:
 
 // A hash table: pathing requests to their tasks.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
-class TaskTable {
+class BSTScatterTableBase {
 public:
     struct Entry {
-        BSPathingRequest* key;
-        BSTSmartPointer<PathingTaskData> value;
-        Entry* next;
+        BSPathingRequest* Key;
+        BSTSmartPointer<PathingTaskData> Value;
+        Entry* pNext;
     };
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_0e022c9fd02e0c8f945772d4ffe4a671_>  // src: modding community (Buffout 4 PDB)
@@ -1972,9 +1972,9 @@ public:
     void BSTScatterTableBase_ForEachImpl_lambda_0e022c9f(F& functor);
 
     uint32_t pad00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad08[0x18];
-    Entry* entries;
+    Entry* pTable;
 };
 
 // _lambda_0e022c9fd02e0c8f945772d4ffe4a671_: attaches each task whose flags allow it (its type has no name in C++).
@@ -1992,29 +1992,29 @@ struct AttachReadyTasks {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void TaskTable::BSTScatterTableBase_ForEachImpl_lambda_0e022c9f<AttachReadyTasks>(AttachReadyTasks& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_0e022c9f<AttachReadyTasks>(AttachReadyTasks& functor)
 {
     Entry* entry = 0;
     Entry* last = 0;
-    if (entries) {
-        last = entries + capacity;
-        entry = entries;
+    if (pTable) {
+        last = pTable + uiSize;
+        entry = pTable;
         bool found = false;
         while (!found && entry < last) {
-            if (entry->next) {
+            if (entry->pNext) {
                 found = true;
             } else {
                 ++entry;
             }
         }
     }
-    Entry* stop = entries ? entries + capacity : 0;
+    Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::kContinue;
     while (entry != stop && result == BSContainer::kContinue) {
-        result = functor(entry->key, entry->value);
+        result = functor(entry->Key, entry->Value);
         do {
             ++entry;
-        } while (entry < last && !entry->next);
+        } while (entry < last && !entry->pNext);
     }
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_0e022c9f
@@ -2029,8 +2029,8 @@ struct BSPathingRequest;
 
 struct PathingTaskData {
     unsigned char pad[0x68];
-    unsigned char flag68;
-    unsigned char flag69;
+    unsigned char bWaitingForRayCasts;
+    unsigned char bWaitingForHavokPath;
 };
 
 extern "C" {
@@ -2052,7 +2052,7 @@ struct PathingFunctor {
 BSContainer::ForEachResult PathingFunctor::operator()(BSPathingRequest* const&, PathingTaskData* const& aValue) const
 {
     PathingTaskData* object = aValue;
-    if (object->flag68 != 0 || object->flag69 != 0)
+    if (object->bWaitingForRayCasts != 0 || object->bWaitingForHavokPath != 0)
         PathingTaskData_ProcessPhysicsPathingTask(object);
 
     if ((BSPathManager_QInstance_local_static_guard & 1) == 0)
@@ -2069,41 +2069,41 @@ BSContainer::ForEachResult PathingFunctor::operator()(BSPathingRequest* const&, 
     return *(unsigned char const*)&e ? BSContainer::kStop : BSContainer::kContinue;
 }
 
-struct Entry {
-    BSPathingRequest* key;
-    PathingTaskData* value;
-    Entry* next;
+struct BSTScatterTableEntry {
+    BSPathingRequest* Key;
+    PathingTaskData* Value;
+    BSTScatterTableEntry* pNext;
 };
 
-struct Table {
+struct BSTScatterTableBase {
     unsigned char pad0[4];
     unsigned int uiSize;
     unsigned char pad1[0x18];
-    Entry* pTable;
+    BSTScatterTableEntry* pTable;
 };
 
 // src: PC_PDB_2019 0x1424a8cf0
-void BSTScatterTableBase_ForEachImpl_lambda_51e1baeb(Table const* self, PathingFunctor const& aFunctor)
+void BSTScatterTableBase_ForEachImpl_lambda_51e1baeb(BSTScatterTableBase const* self, PathingFunctor const& aFunctor)
 {
-    Entry* p = 0;
-    Entry* end1 = 0;
+    BSTScatterTableEntry* p = 0;
+    BSTScatterTableEntry* end1 = 0;
     if (self->pTable) {
         end1 = self->pTable + self->uiSize;
         p = self->pTable;
         bool done = false;
         do {
             if (p >= end1) { done = true; break; }
-            if (p->next != 0) { done = true; break; }
+            if (p->pNext != 0) { done = true; break; }
             p += 1;
         } while (!done);
     }
-    Entry* end2 = self->pTable ? self->pTable + self->uiSize : 0;
+    BSTScatterTableEntry* end2 = self->pTable ? self->pTable + self->uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::kContinue;
     if (p != end2) {
         do {
             if (result != BSContainer::kContinue) break;
-            result = aFunctor(p->key, p->value);
-            do { p += 1; } while (p < end1 && p->next == 0);
+            result = aFunctor(p->Key, p->Value);
+            do { p += 1; } while (p < end1 && p->pNext == 0);
         } while (p != end2);
     }
 }
@@ -2159,10 +2159,10 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    T* operator->() const { return object; }
-    operator T*() const { return object; }
+    T* operator->() const { return pPtr; }
+    operator T*() const { return pPtr; }
 
-    T* object;
+    T* pPtr;
 };
 
 // A request for a path.  src: modding community (Buffout 4 PDB, name)
@@ -2192,12 +2192,12 @@ public:
 
 // A hash table: pathing requests to their tasks.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
-class TaskTable {
+class BSTScatterTableBase {
 public:
     struct Entry {
-        BSPathingRequest* key;
-        BSTSmartPointer<PathingTaskData> value;
-        Entry* next;
+        BSPathingRequest* Key;
+        BSTSmartPointer<PathingTaskData> Value;
+        Entry* pNext;
     };
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_86052b62d1e7bb4edac03888b0675c35_>  // src: modding community (Buffout 4 PDB)
@@ -2205,9 +2205,9 @@ public:
     void BSTScatterTableBase_ForEachImpl_lambda_86052b62(F& functor);
 
     uint32_t pad00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad08[0x18];
-    Entry* entries;
+    Entry* pTable;
 };
 
 // _lambda_86052b62d1e7bb4edac03888b0675c35_: adds a physics job for each task whose flags ask for one (its type has no name in C++).
@@ -2228,29 +2228,29 @@ struct AddPhysicsJobs {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void TaskTable::BSTScatterTableBase_ForEachImpl_lambda_86052b62<AddPhysicsJobs>(AddPhysicsJobs& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_86052b62<AddPhysicsJobs>(AddPhysicsJobs& functor)
 {
     Entry* entry = 0;
     Entry* last = 0;
-    if (entries) {
-        last = entries + capacity;
-        entry = entries;
+    if (pTable) {
+        last = pTable + uiSize;
+        entry = pTable;
         bool found = false;
         while (!found && entry < last) {
-            if (entry->next) {
+            if (entry->pNext) {
                 found = true;
             } else {
                 ++entry;
             }
         }
     }
-    Entry* stop = entries ? entries + capacity : 0;
+    Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::kContinue;
     while (entry != stop && result == BSContainer::kContinue) {
-        result = functor(entry->key, entry->value);
+        result = functor(entry->Key, entry->Value);
         do {
             ++entry;
-        } while (entry < last && !entry->next);
+        } while (entry < last && !entry->pNext);
     }
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_86052b62
@@ -2289,47 +2289,47 @@ bool BSTScatterTableKernel_GetAt_BSPathingRequest_PathingTaskData_NoOpPreviousVa
 // @f4 0x1424a8f50  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSPathManager {
 struct ScatterValue {
-    void* object;
+    void* pPtr;
 };
 
 void BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveRefCount_BSPathManager(ScatterValue& out, const ScatterValue* value);
 
-struct ScatterEntry {
-    uint64_t key;
-    ScatterValue value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry {
+    uint64_t Key;
+    ScatterValue Value;
+    BSTScatterTableEntry* pNext;
 };
 
-struct ScatterTable {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-    ScatterEntry* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry* pTerminator;
 
-    bool GetImpl(ScatterEntry* entries, uint32_t hash, const uint64_t& key, ScatterValue& out);
+    bool GetImpl(BSTScatterTableEntry* entries, uint32_t hash, const uint64_t& key, ScatterValue& out);
 };
 
 // src: reasoned name (scatter-table lookup that copies the value out when the key is found)
-bool ScatterTable::GetImpl(ScatterEntry* apTable, uint32_t auiHashValue, const uint64_t& aKey,
+bool BSTScatterTableKernel::GetImpl(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t& aKey,
                                     ScatterValue& aValue)
 {
-    ScatterEntry* result = 0;
+    BSTScatterTableEntry* result = 0;
     if (apTable) {
-        ScatterEntry* e = &apTable[auiHashValue & (capacity - 1)];
-        if (e && e->next) {
+        BSTScatterTableEntry* e = &apTable[auiHashValue & (uiSize - 1)];
+        if (e && e->pNext) {
             do {
-                if (e->key == aKey) {
+                if (e->Key == aKey) {
                     result = e;
                     break;
                 }
-                e = e->next;
-            } while (e && e != sentinel);
+                e = e->pNext;
+            } while (e && e != pTerminator);
         }
     }
     bool found = result != 0;
     if (found)
-        BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveRefCount_BSPathManager(aValue, &result->value);
+        BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveRefCount_BSPathManager(aValue, &result->Value);
     return found;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSPathManager
@@ -2347,10 +2347,10 @@ void MemoryManager_UpdateInitState(void*, int*);
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-struct MapEntry {
-    void* key;                 // 0x00
-    void* value;               // 0x08
-    MapEntry* next;  // 0x10
+struct BSTScatterTableEntry {
+    void* Key;                 // 0x00
+    void* Value;               // 0x08
+    BSTScatterTableEntry* pNext;  // 0x10
 };
 
 struct HashMap {
@@ -2361,29 +2361,29 @@ struct HashMap {
     uint32_t unk10;                // 0x10
     uint32_t unk14;                // 0x14
     void* allocator;               // 0x18
-    MapEntry* buckets;   // 0x20
+    BSTScatterTableEntry* buckets;   // 0x20
 };
 
-typedef void (*EntryCallback)(MapEntry* entry, void** value);
+typedef void (*EntryCallback)(BSTScatterTableEntry* entry, void** value);
 
 int BSTScatterTableBase_KillTable_BSPathingRequest_PathingTaskData(HashMap* map, EntryCallback aFunctor, bool abFreeMemory)
 {
-    MapEntry* entry = map->buckets;
+    BSTScatterTableEntry* entry = map->buckets;
     if (entry != 0) {
         uint32_t uisize = map->count;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->next != 0) {
-                    aFunctor(entry, &entry->value);
-                    entry->next = 0;
-                    BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(entry->value);
+                if (entry->pNext != 0) {
+                    aFunctor(entry, &entry->Value);
+                    entry->pNext = 0;
+                    BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(entry->Value);
                 }
                 ++entry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
-            MapEntry* released = map->buckets;
+            BSTScatterTableEntry* released = map->buckets;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
@@ -2414,10 +2414,10 @@ void MemoryManager_UpdateInitState(void*, int*);
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-struct MapEntry {
-    void* key;                 // 0x00
-    void* value;               // 0x08
-    MapEntry* next;  // 0x10
+struct BSTScatterTableEntry {
+    void* Key;                 // 0x00
+    void* Value;               // 0x08
+    BSTScatterTableEntry* pNext;  // 0x10
 };
 
 struct HashMap {
@@ -2428,27 +2428,27 @@ struct HashMap {
     uint32_t unk10;                // 0x10
     uint32_t unk14;                // 0x14
     void* allocator;               // 0x18
-    MapEntry* buckets;   // 0x20
+    BSTScatterTableEntry* buckets;   // 0x20
 };
 
 int BSTScatterTableBase_KillTable_ClearDataMapFunctor(HashMap* map, void* aFunctor, bool abFreeMemory)
 {
-    MapEntry* entry = map->buckets;
+    BSTScatterTableEntry* entry = map->buckets;
     if (entry != 0) {
         uint32_t uisize = map->count;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->next != 0) {
-                    ClearDataMapFunctor_operator_call(aFunctor, entry->key, &entry->value);
-                    entry->next = 0;
-                    BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(entry->value);
+                if (entry->pNext != 0) {
+                    ClearDataMapFunctor_operator_call(aFunctor, entry->Key, &entry->Value);
+                    entry->pNext = 0;
+                    BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(entry->Value);
                 }
                 ++entry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
-            MapEntry* released = map->buckets;
+            BSTScatterTableEntry* released = map->buckets;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
@@ -2474,17 +2474,17 @@ void MemoryManager_UpdateInitState(MemoryManager* mm, uint32_t* state);
 void PathingTaskData_dtor(RefObj* obj);
 }
 
-struct SmartPtr {
-    RefObj* ptr;
+struct BSTSmartPointer_PathingTaskData {
+    RefObj* pPtr;
 
-    __forceinline SmartPtr& operator=(const SmartPtr& other) {
-        RefObj* old = ptr;
-        RefObj* p = other.ptr;
+    __forceinline BSTSmartPointer_PathingTaskData& operator=(const BSTSmartPointer_PathingTaskData& other) {
+        RefObj* old = pPtr;
+        RefObj* p = other.pPtr;
         if (p != old) {
             if (p) {
                 _InterlockedIncrement(&p->refCount);
             }
-            ptr = p;
+            pPtr = p;
             if (old && _InterlockedDecrement(&old->refCount) == 0) {
                 PathingTaskData_dtor(old);
                 if (MemoryManager_Instance_uiinitFence != 2) {
@@ -2496,24 +2496,24 @@ struct SmartPtr {
         return *this;
     }
 
-    SmartPtr(const SmartPtr& other) : ptr(other.ptr) {
-        if (other.ptr) {
-            _InterlockedIncrement(&other.ptr->refCount);
+    BSTSmartPointer_PathingTaskData(const BSTSmartPointer_PathingTaskData& other) : pPtr(other.pPtr) {
+        if (other.pPtr) {
+            _InterlockedIncrement(&other.pPtr->refCount);
         }
     }
 };
 
-struct ScatterEntry {
-    uint64_t key;
-    SmartPtr value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry {
+    uint64_t Key;
+    BSTSmartPointer_PathingTaskData Value;
+    BSTScatterTableEntry* pNext;
 
-    ScatterEntry(const uint64_t& newKey, const SmartPtr& newValue, ScatterEntry* nextEntry)
-        : key(newKey), value(newValue), next(nextEntry) {}
+    BSTScatterTableEntry(const uint64_t& newKey, const BSTSmartPointer_PathingTaskData& newValue, BSTScatterTableEntry* nextEntry)
+        : Key(newKey), Value(newValue), pNext(nextEntry) {}
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_PathingTaskData(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_PathingTaskData(ScatterTable* table, BSTScatterTableEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct ScatterTable {
@@ -2521,47 +2521,47 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
 
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const SmartPtr* value);
+    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const uint64_t* key, const BSTSmartPointer_PathingTaskData* value);
 };
 
 // src: PC_PDB_2019 0x1424a9180
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const SmartPtr* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const BSTSmartPointer_PathingTaskData* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
+            new (entry) BSTScatterTableEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry* cur = entry;
             do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
+                if (cur->Key == *aKey) {
+                    cur->Value = *aValue;
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_PathingTaskData(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_PathingTaskData(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
+                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                        new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
-                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
+                        home->pNext = freeEntry;
+                        new (entry) BSTScatterTableEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -2644,24 +2644,24 @@ struct MessageQueue {
 
 // A static message queue that keeps a pointer to its own inline storage.
 // src: reasoned name
-struct StaticMessageQueue {
+struct BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256 {
     void* vfptr;             // +0x00
     char pad08[0x78];        // +0x08
-    MessageQueue queue;      // +0x80
-    MessageQueue* pQueue;    // +0x2c80
+    MessageQueue QueueBuffer;      // +0x80
+    MessageQueue* pLLQueue;    // +0x2c80
 };
 
 // src: reasoned name
-StaticMessageQueue* BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_ctor(StaticMessageQueue* self)
+BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256* BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_ctor(BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256* self)
 {
     self->vfptr = BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_vftable;
 
-    MessageQueue* queue = &self->queue;
+    MessageQueue* queue = &self->QueueBuffer;
     if (queue != NULL) {
         BSTLocklessQueue_ObjQueueBase_ctor_NiAVObject_512(queue);
-        self->pQueue = queue;
+        self->pLLQueue = queue;
     } else {
-        self->pQueue = NULL;
+        self->pLLQueue = NULL;
     }
 
     return self;
@@ -2779,14 +2779,14 @@ ObjQueueBase<
 // @f4 0x1424a9860  bscore/bstlocklessqueue.h:193
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
-    char data[0x1000];
-    uint32_t count1000;
+    char QueueA[0x1000];
+    uint32_t uiQueueStart;
     char unknown1004[0x7c];
-    uint32_t count1080;
+    uint32_t uiQueueFetched;
     char unknown1084[0x7c];
-    uint32_t count1100;
+    uint32_t uiQueueEnd;
     char unknown1104[0x7c];
-    uint32_t count1180;
+    uint32_t uiQueueAlloced;
 
     Buffers* BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_ctor();
 };
@@ -2794,11 +2794,11 @@ struct Buffers {
 // Starts with a cleared buffer and every counter at zero.
 Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_ctor()
 {
-    memset(data, 0, sizeof(data));
-    count1000 = 0;
-    count1100 = 0;
-    count1080 = 0;
-    count1180 = 0;
+    memset(QueueA, 0, sizeof(QueueA));
+    uiQueueStart = 0;
+    uiQueueEnd = 0;
+    uiQueueFetched = 0;
+    uiQueueAlloced = 0;
     return this;
 }
 
@@ -3020,16 +3020,16 @@ public:
 
 
 // Two hundred and fifty-six reference-counted pointers; BSTLocklessQueue_ObjQueueBase_dtor_NiAVObject_512 releases them last to first.
-struct PointerArray256
+struct BSTLocklessQueue_ObjQueueBase
 {
-	NiPointer<NiRefObject> m_items[256];  // 000
+	NiPointer<NiRefObject> ObjectA[256];  // 000
 
 	void BSTLocklessQueue_ObjQueueBase_dtor_NiAVObject_512();
 };
 
-void PointerArray256::BSTLocklessQueue_ObjQueueBase_dtor_NiAVObject_512()
+void BSTLocklessQueue_ObjQueueBase::BSTLocklessQueue_ObjQueueBase_dtor_NiAVObject_512()
 {
-	NiPointer<NiRefObject>* item = m_items + 256;
+	NiPointer<NiRefObject>* item = ObjectA + 256;
 	for (int i = 255; i >= 0; --i) {
 		--item;
 		item->Release();
@@ -3046,15 +3046,15 @@ extern "C" void BSThread_dtor(void* self);
 struct PathManagerServer {
     void* vtable;
     uint64_t unk08[11];
-    void* handle60;
-    void* handle68;
+    void* HaveWork;
+    void* WorkComplete;
 };
 
 extern "C" void PathManagerServer_dtor(PathManagerServer* self)
 {
     self->vtable = &PathManagerServer_vftable;
-    reinterpret_cast<void(__stdcall*)(void*)>(imp_CloseHandle)(self->handle68);
-    reinterpret_cast<void(__stdcall*)(void*)>(imp_CloseHandle)(self->handle60);
+    reinterpret_cast<void(__stdcall*)(void*)>(imp_CloseHandle)(self->WorkComplete);
+    reinterpret_cast<void(__stdcall*)(void*)>(imp_CloseHandle)(self->HaveWork);
     BSThread_dtor(self);
 }
 }   // namespace ns_PathManagerServer_dtor
@@ -3064,7 +3064,7 @@ namespace ns_BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntr
 
 
 // src: PDB 1.10.155 (BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRefCount>)
-struct BSTSmartPointerPathingTaskData
+struct BSTSmartPointer_PathingTaskData
 {
     PathingTaskData* pPtr;
 };
@@ -3077,7 +3077,7 @@ void MemoryManager_UpdateInitState(void* apBuffer, unsigned int* apInitState);
 void MemoryManager_Deallocate(void* apBuffer, void* apMemory, bool abUnk);
 
 // BSTSmartPointer<PathingTaskData,BSTSmartPointerIntrusiveRefCount>::operator=  // src: PDB 1.10.155
-BSTSmartPointerPathingTaskData* BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveRefCount_BSPathManager(BSTSmartPointerPathingTaskData* self, const BSTSmartPointerPathingTaskData* aRhs)
+BSTSmartPointer_PathingTaskData* BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveRefCount_BSPathManager(BSTSmartPointer_PathingTaskData* self, const BSTSmartPointer_PathingTaskData* aRhs)
 {
     if (aRhs->pPtr != self->pPtr)
     {

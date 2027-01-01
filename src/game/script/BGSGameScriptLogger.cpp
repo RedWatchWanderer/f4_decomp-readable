@@ -44,15 +44,15 @@ public:
     virtual ~Logger() throw();
 
     uint8_t m_auUnk008[0x98];
-    BSFixedString m_kName;  // 0xA0
-    void* m_pBuffer;        // 0xA8
+    BSFixedString sLogFolder;  // 0xA0
+    void* pLog;        // 0xA8
 };
 }
 
 // Frees the log buffer and the name.  src: reasoned name
 GameScript::Logger::~Logger() throw()
 {
-    void* pBuffer = m_pBuffer;
+    void* pBuffer = pLog;
     if (pBuffer != NULL)
     {
         BSLog_dtor(pBuffer);
@@ -62,7 +62,7 @@ GameScript::Logger::~Logger() throw()
 }   // namespace ns_GameScript_Logger_dtor
 
 // @f4 0x14131bb70  game/script/BGSGameScriptLogger.cpp:25
-struct Obj { uint8_t unknown0[0x28]; uint32_t f28; };
+struct Obj { uint8_t unknown0[0x28]; uint32_t uiBufferSizeC; };
 Obj* GameScript_Logger_GetLog();
 void BSLog_FlushBuffer(Obj* p, uint32_t v, bool flag);
 // Resolves the current object and forwards it with its field set.
@@ -70,7 +70,7 @@ void GameScript_Logger_Flush()
 {
     Obj* plog = GameScript_Logger_GetLog();
     if (plog)
-        BSLog_FlushBuffer(plog, plog->f28, true);
+        BSLog_FlushBuffer(plog, plog->uiBufferSizeC, true);
 }
 
 // @f4 0x14131bba0  game/script/BGSGameScriptLogger.cpp:35
@@ -96,7 +96,7 @@ public:
 
 // The eight bytes of a name string.  src: reasoned name
 struct NameHolder {
-    char m_aucData[8];
+    char pData[8];
 };
 
 // The object that supplies the name.  src: reasoned name
@@ -141,29 +141,29 @@ void* MemoryManager_Allocate(LocalMemoryManager* pool, size_t size, uint32_t ali
 const char* BSFixedString_QString(void** str);
 void* BSLog_ctor(void* mem, const char* path, const char* name, bool flag, uint32_t type, uint32_t flags);
 
-struct LazyResourceOwner {
+struct GameScript_Logger {
     char unk00[0x60];
-    void* path;
+    void* sLogName;
     char unk68[0x38];
-    void* name;
-    void* resource;
+    void* sLogFolder;
+    void* pLog;
     void* GetResource();
 };
 
 // src: reasoned name (creates the 0x58-byte resource on first use from the stored strings)
-void* LazyResourceOwner::GetResource()
+void* GameScript_Logger::GetResource()
 {
     void* result = 0;
     if (bVMEnableLogging_uValue_str) {
-        if (!resource) {
+        if (!pLog) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
             if (mem)
-                result = BSLog_ctor(mem, BSFixedString_QString(&path), BSFixedString_QString(&name), true, 4, 0x800);
-            resource = result;
+                result = BSLog_ctor(mem, BSFixedString_QString(&sLogName), BSFixedString_QString(&sLogFolder), true, 4, 0x800);
+            pLog = result;
         }
-        result = resource;
+        result = pLog;
     }
     return result;
 }

@@ -94,15 +94,15 @@ public:
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
+    uint64_t RecoilSpring_Position;
+    uint64_t RecoilSpring_Velocity;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
+    uint64_t TargetRecoilRad;
+    uint64_t CurrentRecoilRad;
+    uint64_t PrevRecoilRad;
+    uint64_t PreShotAimRad;
     uint64_t rActor;
     uint64_t unk90;
     uint64_t unk98;
@@ -248,9 +248,9 @@ public:
 class BSSoundHandle
 {
 public:
-    BSSoundHandle() : uiSoundID(0xffffffff), bAssumeSuccess(false), eState(0) {}
+    BSSoundHandle() : iSoundID(0xffffffff), bAssumeSuccess(false), eState(0) {}
 
-    uint32_t uiSoundID;
+    uint32_t iSoundID;
     bool bAssumeSuccess;
     uint8_t eState;
 };
@@ -442,7 +442,7 @@ class TESPackage : public TESForm
 {
 public:
     unsigned char pad_020[0x0a];
-    unsigned short usFlags; // 0x2a
+    unsigned short PackData_iPackageSpecificFlags; // 0x2a
 };
 
 class ProcessLists
@@ -520,7 +520,7 @@ void AIProcess::EvaluateOrderAcquireList_MiddleHigh(EvaluateForAcquire_Results& 
     bool bAllowSteal;
     bool bAllowKill;
     if (pPackage) {
-        unsigned short usFlags = pPackage->usFlags;
+        unsigned short usFlags = pPackage->PackData_iPackageSpecificFlags;
         bAllowBuy = ((usFlags >> 8) & 1) != 0;
         bAllowSteal = ((usFlags >> 10) & 1) != 0;
         bAllowKill = ((usFlags >> 9) & 1) != 0;

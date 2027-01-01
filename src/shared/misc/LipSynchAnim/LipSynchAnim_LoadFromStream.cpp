@@ -105,8 +105,8 @@ namespace BSExternalAudioIO
     };
 }
 // The two 12-byte wire-header names/field names are inferred, not claimed as PDB type names.
-struct LipContainerHeader { unsigned int magic,version,lipSize; };
-struct LipDataHeader { unsigned int version,size,flags; };
+struct LipContainerHeader { unsigned int uiMagic,uiVersion,uiLipSize; };
+struct LipDataHeader { unsigned int iVersion,iSize,iFlags; };
 class LipSynchAnim
 {
 public:
@@ -139,9 +139,9 @@ LipSynchAnim* LipSynchAnim::LoadFromStream(BSIStream& arStream)
     arStream.Read(&lvHead,sizeof(lvHead));
     unsigned int streamBytes=arStream.GetSize();
     unsigned int lipStart=0;
-    if(lvHead.magic==0x455a5546 || lvHead.magic==0x46555a45)
+    if(lvHead.uiMagic==0x455a5546 || lvHead.uiMagic==0x46555a45)
     {
-        streamBytes=lvHead.lipSize;
+        streamBytes=lvHead.uiLipSize;
         lipStart=sizeof(lvHead);
     }
     else arStream.Seek(0,static_cast<BSResource::SeekMode>(0));
@@ -149,10 +149,10 @@ LipSynchAnim* LipSynchAnim::LoadFromStream(BSIStream& arStream)
     {
         LipDataHeader LHead;
         arStream.Read(&LHead,sizeof(LHead));
-        unsigned int version=LHead.version;
+        unsigned int version=LHead.iVersion;
         if(version!=0x334d4f54)
         {
-            if(!(LHead.flags&8)) LHead.flags|=4;
+            if(!(LHead.iFlags&8)) LHead.iFlags|=4;
             if(version!=1)
             {
                 --streamBytes;
@@ -175,25 +175,25 @@ LipSynchAnim* LipSynchAnim::LoadFromStream(BSIStream& arStream)
                         nIndex+=2;
                     }
                 }
-                LHead.version=1;
-                LHead.size=ibufferSize;
-                const bool flag4=(LHead.flags&4)!=0;
-                LHead.flags=1|(static_cast<unsigned int>(flag4)<<2);
+                LHead.iVersion=1;
+                LHead.iSize=ibufferSize;
+                const bool flag4=(LHead.iFlags&4)!=0;
+                LHead.iFlags=1|(static_cast<unsigned int>(flag4)<<2);
                 arStream.Seek(lipStart,static_cast<BSResource::SeekMode>(0));
                 if(!buffer.pPtr) delete[] raw;
             }
             else streamBytes-=sizeof(LHead);
-            char* data=new char[LHead.size+16];
+            char* data=new char[LHead.iSize+16];
             bool decoded=true;
-            if(LHead.flags&1)
+            if(LHead.iFlags&1)
             {
-                decoded=Decompress(arStream,data,streamBytes,LHead.size);
+                decoded=Decompress(arStream,data,streamBytes,LHead.iSize);
                 if(!decoded) delete[] data;
             }
-            else arStream.Read(data,LHead.size);
+            else arStream.Read(data,LHead.iSize);
             if(decoded && data)
             {
-                result=Scatter(data,LHead.size,(LHead.flags&4)!=0,(LHead.flags&8)!=0);
+                result=Scatter(data,LHead.iSize,(LHead.iFlags&4)!=0,(LHead.iFlags&8)!=0);
                 delete[] data;
             }
         }
@@ -212,14 +212,14 @@ LipSynchAnim* LipSynchAnim::LoadFromStream(BSIStream& arStream)
         }
         if(result) result->uiVersionNumber=version;
     }
-    if(lvHead.magic==0x455a5546 || lvHead.magic==0x46555a45)
+    if(lvHead.uiMagic==0x455a5546 || lvHead.uiMagic==0x46555a45)
     {
         if(!result)
         {
             result=new LipSynchAnim();
             if(!result) return 0;
         }
-        result->VoiceData.uiStreamOffset=lvHead.lipSize+lipStart;
+        result->VoiceData.uiStreamOffset=lvHead.uiLipSize+lipStart;
         result->VoiceData.uiBufferSize=arStream.GetSize()-result->VoiceData.uiStreamOffset;
         result->VoiceData.pBuffer=new char[result->VoiceData.uiBufferSize];
         arStream.Seek(result->VoiceData.uiStreamOffset,static_cast<BSResource::SeekMode>(0));

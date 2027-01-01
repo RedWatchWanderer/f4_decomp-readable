@@ -38,7 +38,7 @@ public:
     float GetKerningAdjustment(unsigned int lastCode, unsigned int thisCode) const;
 
     void* vtable;
-    int32_t refCount;
+    int32_t RefCount;
     PathDataDecoder<ContainerType> Decoder;    // 0x10
     unsigned int NumGlyphs;                    // 0x18
     unsigned int GlyphInfoTablePos;            // 0x1C

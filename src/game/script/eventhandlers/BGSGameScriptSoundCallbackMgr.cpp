@@ -19,7 +19,7 @@ namespace ns_GameScript_SoundCallbackMgr_ctor {
 // Empty scatter table stored in the callback manager. Only its footprint and the
 // fields the constructor clears are needed here.
 // src: PDB 1.10.155 BSTScatterTable<unsigned int,BSTSmartPointer<GameScript::SoundMgrInternal::WaitingOnSoundScripts,...>,...>
-struct ScatterTable
+struct BSTDefaultScatterTable
 {
     char gapKernel;                 // 0x20
     unsigned int uiSize;            // 0x24
@@ -38,9 +38,9 @@ struct SoundCallbackMgr
 {
     const unsigned char* vftable;   // 0x00
     char gap8[4];                   // 0x08
-    volatile BSSpinLock lock;       // 0x0c
+    volatile BSSpinLock kWaitingOnSoundFinishedLock;       // 0x0c
     char gap14[0xc];                // 0x14
-    ScatterTable waitingSounds;     // 0x20
+    BSTDefaultScatterTable waitingSounds;     // 0x20
 
     SoundCallbackMgr();             // src: PDB 1.10.155 GameScript::SoundCallbackMgr::SoundCallbackMgr
 };
@@ -62,9 +62,9 @@ SoundCallbackMgr::SoundCallbackMgr()
     else
         BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr = nullptr;
     vftable = GameScript_SoundCallbackMgr_vftable;
-    lock.owningThread = 0;
-    lock.lockCount = 0;
-    (void)lock;
+    kWaitingOnSoundFinishedLock.owningThread = 0;
+    kWaitingOnSoundFinishedLock.lockCount = 0;
+    (void)kWaitingOnSoundFinishedLock;
     waitingSounds.uiSize = 0;
     waitingSounds.uiFree = 0;
     waitingSounds.pTerminator = BSTScatterTableKernel_deadbeef_SoundMgrInternal;
@@ -120,17 +120,17 @@ void GameScript::SoundCallbackMgr::GameScript_SoundCallbackMgr_dtor()
 namespace ns_GameScript_SoundCallbackMgr_SaveGame {
 enum StorageError { Written, NoSpace };
 typedef unsigned __int64 StorageSize;
-struct ScratchMemory {
-  char *memory;
-  char *data() const { return memory; }
+struct MemoryManager_AutoScrapBuffer {
+  char *pPtr;
+  char *data() const { return pPtr; }
 };
 struct StreamBuffer {
-  StorageSize capacity;
-  ScratchMemory storage;
-  char *cursor;
-  StorageSize used() const { return cursor - storage.data(); }
-  StorageSize remaining() const { return capacity - used(); }
-  void rewind() { cursor = storage.data(); }
+  StorageSize Capacity;
+  MemoryManager_AutoScrapBuffer Buffer;
+  char *pHead;
+  StorageSize used() const { return pHead - Buffer.data(); }
+  StorageSize remaining() const { return Capacity - used(); }
+  void rewind() { pHead = Buffer.data(); }
 };
 struct BSStorage;
 extern StorageError BSStorage_PrepareStreamBuffer(BSStorage *, StorageSize);
@@ -150,8 +150,8 @@ struct BSStorage {
       error = BSStorage_PrepareStreamBuffer(this, sizeof(T));
       if (error == Written) {
         StreamBuffer *active = buffer;
-        *reinterpret_cast<T *>(active->cursor) = value;
-        active->cursor += sizeof(T);
+        *reinterpret_cast<T *>(active->pHead) = value;
+        active->pHead += sizeof(T);
       }
     } else {
       error = write(sizeof(T), &value);
@@ -240,7 +240,7 @@ inline StorageError flush(BSStorage *output) {
   if (output->buffer->used()) {
     output->buffered = false;
     error =
-        output->write(output->buffer->used(), output->buffer->storage.data());
+        output->write(output->buffer->used(), output->buffer->Buffer.data());
     output->buffered = true;
     output->buffer->rewind();
   }
@@ -275,8 +275,8 @@ bool SoundCallbackMgr::SaveGame(BSStorage& output) {
           error = reserve(sizeof(value));
           if (error == Written) {
             StreamBuffer *active = output.buffer;
-            *reinterpret_cast<unsigned *>(active->cursor) = value;
-            active->cursor += sizeof(value);
+            *reinterpret_cast<unsigned *>(active->pHead) = value;
+            active->pHead += sizeof(value);
           }
         } else
           error = output.write(sizeof(value), &value);
@@ -329,9 +329,9 @@ struct Object7;
 struct WaitingOnSoundScripts
 {
     uint8_t pad0[0x8];
-    Object5* m8;
+    Object5* kScripts_pBuffer;
     uint8_t pad10[0x8];
-    unsigned int m18;
+    unsigned int kScripts_iSize;
     void ResumeAllScripts(void* apArg2);
 };
 
@@ -405,7 +405,7 @@ struct Object4
 struct Object5
 {
     uint8_t pad0[0x8];
-    unsigned char m8;
+    void* pVM;
 };
 
 struct Object6
@@ -424,22 +424,22 @@ void BSTArrayHeapAllocator_Deallocate(Object4*);
 
 void WaitingOnSoundScripts::ResumeAllScripts(void* akRetVal)
 {
-    for (unsigned int index = 0; index < m18; ++index)
+    for (unsigned int index = 0; index < kScripts_iSize; ++index)
     {
-        Object2* sub = (Object2*)((uint8_t*)m8 + (((unsigned __int64)index) << 4));
+        Object2* sub = (Object2*)((uint8_t*)kScripts_pBuffer + (((unsigned __int64)index) << 4));
         sub->m8->ReturnFromLatent(sub->m0, akRetVal);
     }
-    Object6* value12 = (Object6*)m8;
-    Object4* value13 = (Object4*)&m8;
+    Object6* value12 = (Object6*)kScripts_pBuffer;
+    Object4* value13 = (Object4*)&kScripts_pBuffer;
     unsigned __int64 value14 = (unsigned __int64)this;
-    if (m8 != 0)
+    if (kScripts_pBuffer != 0)
     {
-        Object4* sub2 = (Object4*)&m8;
-        Object6* value10 = (Object6*)m8;
+        Object4* sub2 = (Object4*)&kScripts_pBuffer;
+        Object6* value10 = (Object6*)kScripts_pBuffer;
         unsigned __int64 value11 = (unsigned __int64)this;
         if (sub2->m10 != 0)
         {
-            void* value5 = &m8->m8;
+            void* value5 = &kScripts_pBuffer->pVM;
             int value6 = sub2->m10;
             Object6* cur2 = (Object6*)value5;
             unsigned __int64 cur3 = (unsigned int)value6;
@@ -471,10 +471,10 @@ void WaitingOnSoundScripts::ResumeAllScripts(void* akRetVal)
 // @f4 0x1413566c0  bscore/BSTScatterTable.h:606
 struct HandleMapEntry
 {
-    uint32_t key;
+    uint32_t Key;
     uint32_t pad04;
-    void* value;
-    HandleMapEntry* next;
+    void* Value;
+    HandleMapEntry* pNext;
 };
 
 struct HandleMap
@@ -494,25 +494,25 @@ bool RemoveHandleMapEntryByKey(HandleMap* map, HandleMapEntry* entries, uint32_t
     bool removed = false;
     if (entries) {
         HandleMapEntry* entry = &entries[hash & (map->capacity - 1)];
-        if (entry->next) {
+        if (entry->pNext) {
             HandleMapEntry* previous = 0;
             do {
-                if (entry->key == *key) {
+                if (entry->Key == *key) {
                     removed = true;
-                    HandleMapEntry* next = entry->next;
+                    HandleMapEntry* next = entry->pNext;
                     if (next == map->sentinel) {
                         if (previous)
-                            previous->next = map->sentinel;
+                            previous->pNext = map->sentinel;
                         BSTScatterTableEntry_scalar_deleting_dtor_SoundMgrInternal(entry, 0);
                     } else {
                         BSTScatterTableEntry_scalar_deleting_dtor_SoundMgrInternal(entry, 0);
                         memcpy_s(entry, sizeof(HandleMapEntry), next, sizeof(HandleMapEntry));
-                        next->next = 0;
+                        next->pNext = 0;
                     }
                     ++map->freeCount;
                 } else {
                     previous = entry;
-                    entry = entry->next;
+                    entry = entry->pNext;
                 }
             } while (!removed && entry != map->sentinel);
         }
@@ -553,18 +553,18 @@ int BSTScatterTableBase_ForEachImpl_SoundMgrInternal(EntryTable* table, void* co
 
 // @f4 0x141356860  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptSoundCallbackMgr {
-struct Entry {
-    uint32_t key;
+struct BSTScatterTableEntry {
+    uint32_t Key;
     uint32_t unk04;
-    uint8_t value[0x8];
-    Entry* next;
+    uint8_t Value[0x8];
+    BSTScatterTableEntry* pNext;
 };
 
-struct Table {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t unk08[0x8];
-    Entry* sentinel;
+    BSTScatterTableEntry* pTerminator;
 };
 
 struct Result;
@@ -572,25 +572,25 @@ struct Result;
 void BSTSmartPointer_operator_assign_SoundMgrInternal(Result* result, void* value);
 
 // Finds the key in the hash table and, when present, copies its value into result.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptSoundCallbackMgr(Table* table, Entry* apTable, uint32_t auiHashValue, const uint32_t* aKey,
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptSoundCallbackMgr(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey,
                    Result* aValue)
 {
-    Entry* found = nullptr;
+    BSTScatterTableEntry* found = nullptr;
     if (apTable) {
-        Entry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry && entry->next) {
+        BSTScatterTableEntry* entry = &apTable[auiHashValue & (table->uiSize - 1)];
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->Key == *aKey) {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != table->sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != table->pTerminator);
         }
     }
     bool present = found != nullptr;
     if (present)
-        BSTSmartPointer_operator_assign_SoundMgrInternal(aValue, found->value);
+        BSTSmartPointer_operator_assign_SoundMgrInternal(aValue, found->Value);
     return present;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptSoundCallbackMgr
@@ -603,13 +603,13 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct BSTScatterTableBase {
     uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint8_t unk10[0x10];
-    void* unk20;
+    void* pTable;
 };
 
 struct Entry {
@@ -622,13 +622,13 @@ struct Ref {
     volatile long refCount;
 };
 
-extern "C" uint32_t BSTScatterTableBase_KillTable_SoundMgrInternal(Cls* self, void (*aFunctor)(void*, void**), uint8_t abFreeMemory)
+extern "C" uint32_t BSTScatterTableBase_KillTable_SoundMgrInternal(BSTScatterTableBase* self, void (*aFunctor)(void*, void**), uint8_t abFreeMemory)
 {
-    void* pentry = self->unk20;
+    void* pentry = self->pTable;
     uint32_t r14 = 0;
     uint8_t r12 = abFreeMemory;
     if (pentry != nullptr) {
-        uint32_t uisize = self->unk04;
+        uint32_t uisize = self->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
@@ -651,20 +651,20 @@ extern "C" uint32_t BSTScatterTableBase_KillTable_SoundMgrInternal(Cls* self, vo
             } while (uisize != 0);
         }
         if (r12 != 0) {
-            void* rbx = self->unk20;
+            void* rbx = self->pTable;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
-            self->unk04 = r14;
-            self->unk20 = nullptr;
+            self->uiSize = r14;
+            self->pTable = nullptr;
         }
     } else {
-        self->unk04 = r14;
+        self->uiSize = r14;
     }
-    uint32_t eax = self->unk04;
-    self->unk08 = eax;
-    self->unk0c = eax;
+    uint32_t eax = self->uiSize;
+    self->uiFree = eax;
+    self->uiLastFree = eax;
     return eax;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_SoundMgrInternal
@@ -672,7 +672,7 @@ extern "C" uint32_t BSTScatterTableBase_KillTable_SoundMgrInternal(Cls* self, vo
 // @f4 0x1413569e0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptSoundCallbackMgr {
 struct WaitingOnSoundScripts {
-    volatile long refCount;
+    volatile long uiRefCount;
     uint32_t unk04;
     uint64_t member08;
 };
@@ -684,18 +684,18 @@ void MemoryManager_UpdateInitState(MemoryManager* mm, uint32_t* state);
 void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(uint64_t* m);
 }
 
-struct SmartPtr {
-    WaitingOnSoundScripts* ptr;
+struct BSTSmartPointer {
+    WaitingOnSoundScripts* pPtr;
 
-    __forceinline SmartPtr& operator=(const SmartPtr& other) {
-        WaitingOnSoundScripts* old = ptr;
-        WaitingOnSoundScripts* p = other.ptr;
+    __forceinline BSTSmartPointer& operator=(const BSTSmartPointer& other) {
+        WaitingOnSoundScripts* old = pPtr;
+        WaitingOnSoundScripts* p = other.pPtr;
         if (p != old) {
             if (p) {
-                _InterlockedIncrement(&p->refCount);
+                _InterlockedIncrement(&p->uiRefCount);
             }
-            ptr = p;
-            if (old && _InterlockedDecrement(&old->refCount) == 0) {
+            pPtr = p;
+            if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
                 BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(&old->member08);
                 if (MemoryManager_Instance_uiinitFence != 2) {
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -706,24 +706,24 @@ struct SmartPtr {
         return *this;
     }
 
-    SmartPtr(const SmartPtr& other) : ptr(other.ptr) {
-        if (other.ptr) {
-            _InterlockedIncrement(&other.ptr->refCount);
+    BSTSmartPointer(const BSTSmartPointer& other) : pPtr(other.pPtr) {
+        if (other.pPtr) {
+            _InterlockedIncrement(&other.pPtr->uiRefCount);
         }
     }
 };
 
-struct ScatterEntry {
-    uint32_t key;
-    SmartPtr value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry {
+    uint32_t Key;
+    BSTSmartPointer Value;
+    BSTScatterTableEntry* pNext;
 
-    ScatterEntry(const uint32_t& newKey, const SmartPtr& newValue, ScatterEntry* nextEntry)
-        : key(newKey), value(newValue), next(nextEntry) {}
+    BSTScatterTableEntry(const uint32_t& newKey, const BSTSmartPointer& newValue, BSTScatterTableEntry* nextEntry)
+        : Key(newKey), Value(newValue), pNext(nextEntry) {}
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_SoundMgrInternal(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_SoundMgrInternal(ScatterTable* table, BSTScatterTableEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 struct ScatterTable {
@@ -731,47 +731,47 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
 
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const SmartPtr* value);
+    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const uint32_t* key, const BSTSmartPointer* value);
 };
 
 // src: PC_PDB_2019 0x1413569e0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const SmartPtr* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const BSTSmartPointer* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
+            new (entry) BSTScatterTableEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry* cur = entry;
             do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
+                if (cur->Key == *aKey) {
+                    cur->Value = *aValue;
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_SoundMgrInternal(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_SoundMgrInternal(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
+                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                        new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
-                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
+                        home->pNext = freeEntry;
+                        new (entry) BSTScatterTableEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -788,22 +788,22 @@ struct Key {
     uint32_t value;
 };
 
-struct Object {
+struct BSTScatterTableBase {
     char field_00[0x20];
-    void* field_20;
+    void* pTable;
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptSoundCallbackMgr(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_SoundMgrInternal(Object* object);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptSoundCallbackMgr(BSTScatterTableBase* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_SoundMgrInternal(BSTScatterTableBase* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptSoundCallbackMgr(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptSoundCallbackMgr(BSTScatterTableBase* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
     BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptSoundCallbackMgr(object, object->field_20, value, aKey, aValue, arPreviousValue))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptSoundCallbackMgr(object, object->pTable, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_SoundMgrInternal(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptSoundCallbackMgr
@@ -830,8 +830,8 @@ struct Array
 // A 32-bit value followed by a BSTArray.
 struct CountedArray
 {
-	int32_t         m_value;  // 00
-	Array m_array;  // 08
+	int32_t         uiRefCount;  // 00
+	Array kScripts;  // 08
 
 	CountedArray* GameScript_SoundMgrInternal_WaitingOnSoundScripts_ctor();
 };
@@ -839,8 +839,8 @@ struct CountedArray
 // Constructor: the value cleared, then the empty array.
 CountedArray* CountedArray::GameScript_SoundMgrInternal_WaitingOnSoundScripts_ctor()
 {
-	m_value = 0;
-	m_array.Init();
+	uiRefCount = 0;
+	kScripts.Init();
 	return this;
 }
 
@@ -890,25 +890,25 @@ struct SharedPayload
 
 struct WaitingOnSoundScripts
 {
-    long refCount;
+    long uiRefCount;
     unsigned char pad04[0x4];
     SharedPayload payload;
 };
 
-struct SharedHandle
+struct BSTScatterTableEntry
 {
     void BSTScatterTableEntry_dtor_SoundMgrInternal();
 
     void* unk00;
-    WaitingOnSoundScripts* block;
-    void* cached;
+    WaitingOnSoundScripts* Value;
+    void* pNext;
 };
 
-void SharedHandle::BSTScatterTableEntry_dtor_SoundMgrInternal()
+void BSTScatterTableEntry::BSTScatterTableEntry_dtor_SoundMgrInternal()
 {
-    WaitingOnSoundScripts* shared = block;
-    cached = 0;
-    if (shared && _InterlockedDecrement(&shared->refCount) == 0) {
+    WaitingOnSoundScripts* shared = Value;
+    pNext = 0;
+    if (shared && _InterlockedDecrement(&shared->uiRefCount) == 0) {
         shared->payload.BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor();
         if (MemoryManager_Instance_uiinitFence.state != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -971,35 +971,35 @@ struct ObjectMember
 
 void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(ObjectMember* member);   // the member's destructor
 
-struct CountedObject
+struct GameScript_SoundMgrInternal_WaitingOnSoundScripts
 {
-    ~CountedObject() { BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(&member); }
+    ~GameScript_SoundMgrInternal_WaitingOnSoundScripts() { BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(&member); }
 
     static void operator delete(void* pointer) { GetMemoryManager().Deallocate(pointer, false); }
 
-    long refCount;
+    long uiRefCount;
     uint8_t unknown004[0x4];
     ObjectMember member;
 };
 
-class CountedPointer
+class BSTSmartPointer
 {
 public:
-    CountedPointer& BSTSmartPointer_operator_assign_SoundMgrInternal(const CountedPointer& other);
+    BSTSmartPointer& BSTSmartPointer_operator_assign_SoundMgrInternal(const BSTSmartPointer& other);
 
-    CountedObject* _ptr;
+    GameScript_SoundMgrInternal_WaitingOnSoundScripts* pPtr;
 };
 
-CountedPointer& CountedPointer::BSTSmartPointer_operator_assign_SoundMgrInternal(const CountedPointer& aRhs)
+BSTSmartPointer& BSTSmartPointer::BSTSmartPointer_operator_assign_SoundMgrInternal(const BSTSmartPointer& aRhs)
 {
-    CountedObject* ptr = aRhs._ptr;
-    CountedObject* old = _ptr;
+    GameScript_SoundMgrInternal_WaitingOnSoundScripts* ptr = aRhs.pPtr;
+    GameScript_SoundMgrInternal_WaitingOnSoundScripts* old = pPtr;
     if (ptr != old)
     {
         if (ptr)
-            _InterlockedIncrement(&ptr->refCount);
-        _ptr = ptr;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
+            _InterlockedIncrement(&ptr->uiRefCount);
+        pPtr = ptr;
+        if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
             delete old;
     }
     return *this;
@@ -1140,15 +1140,15 @@ struct SharedValueArray {
     BSTArrayBase elements;
 };
 
-struct SharedValueArrayControl {
-    volatile long referenceCount;
+struct GameScript_SoundMgrInternal_WaitingOnSoundScripts {
+    volatile long uiRefCount;
     SharedValueArray array;
 };
 
-struct SharedValueArrayOwner {
+struct BSTScatterTableEntry {
     void* unknown00;
-    SharedValueArrayControl* control;
-    void* value;
+    GameScript_SoundMgrInternal_WaitingOnSoundScripts* Value;
+    void* pNext;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1159,11 +1159,11 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from releasing the shared array before optionally freeing its owner.
-SharedValueArrayOwner* DestroySharedValueArrayOwner(SharedValueArrayOwner* owner, uint32_t flags)
+BSTScatterTableEntry* DestroySharedValueArrayOwner(BSTScatterTableEntry* owner, uint32_t flags)
 {
-    SharedValueArrayControl* control = owner->control;
-    owner->value = nullptr;
-    if (control && _InterlockedDecrement(&control->referenceCount) == 0) {
+    GameScript_SoundMgrInternal_WaitingOnSoundScripts* control = owner->Value;
+    owner->pNext = nullptr;
+    if (control && _InterlockedDecrement(&control->uiRefCount) == 0) {
         BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(&control->array);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1247,7 +1247,7 @@ struct EntryObject
 {
     virtual ~EntryObject();
 
-    long refCount;
+    long uiRefCount;
 };
 
 struct EntryObjectPtr
@@ -1255,21 +1255,21 @@ struct EntryObjectPtr
     explicit EntryObjectPtr(EntryObject* a_object) throw() : ptr(a_object)
     {
         if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+            _InterlockedIncrement(&ptr->uiRefCount);
         }
     }
 
     EntryObjectPtr(const EntryObjectPtr& a_other) throw() : ptr(a_other.ptr)
     {
         if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+            _InterlockedIncrement(&ptr->uiRefCount);
         }
     }
 
     ~EntryObjectPtr() throw()
     {
         EntryObject* held = ptr;
-        if (held && _InterlockedDecrement(&held->refCount) == 0) {
+        if (held && _InterlockedDecrement(&held->uiRefCount) == 0) {
             delete held;
         }
     }
@@ -1302,7 +1302,7 @@ struct KeyedEntryList
 void KeyedEntryList::GameScript_SoundMgrInternal_WaitingOnSoundScripts_AddWaitingScript(unsigned int a_key, EntryObject* a_object)
 {
     if (a_object) {
-        _InterlockedIncrement(&a_object->refCount);
+        _InterlockedIncrement(&a_object->uiRefCount);
     }
     {
         KeyedEntryArray* list = &entries;
@@ -1313,11 +1313,11 @@ void KeyedEntryList::GameScript_SoundMgrInternal_WaitingOnSoundScripts_AddWaitin
             entry->key = a_key;
             entry->object.ptr = a_object;
             if (a_object) {
-                _InterlockedIncrement(&a_object->refCount);
+                _InterlockedIncrement(&a_object->uiRefCount);
             }
         }
     }
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
+    if (a_object && _InterlockedDecrement(&a_object->uiRefCount) == 0) {
         delete a_object;
     }
 }
@@ -1364,35 +1364,35 @@ void BSTScatterTableHeapAllocator_Deallocate_SoundMgrInternal(void*, void* apBlo
 
 // @f4 0x141357630  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptSoundCallbackMgr_2 {
-struct TableEntry {
-    uint32_t key;
+struct BSTScatterTableEntry {
+    uint32_t Key;
     uint32_t pad04;
-    uint64_t value;
-    TableEntry* next;
+    uint64_t Value;
+    BSTScatterTableEntry* pNext;
 };
 
-struct HashTable {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    TableEntry* sentinel;
+    BSTScatterTableEntry* pTerminator;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptSoundCallbackMgr_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
+    BSTScatterTableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptSoundCallbackMgr_2(BSTScatterTableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptSoundCallbackMgr_2(TableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    TableEntry* res = 0;
+BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptSoundCallbackMgr_2(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
+    BSTScatterTableEntry* res = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
-        if (entry && entry->next) {
+        BSTScatterTableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
+        if (entry && entry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->key == k) {
+                if (entry->Key == k) {
                     res = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -1401,48 +1401,48 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmar
 
 // @f4 0x141357690  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_SoundMgrInternal {
-struct HashEntry
+struct BSTScatterTableEntry
 {
-    uint32_t key;
-    uintptr_t value;
-    HashEntry* next;
+    uint32_t Key;
+    uintptr_t Value;
+    BSTScatterTableEntry* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableBase
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry* pTerminator;
     uint64_t field_18;
-    HashEntry* entries;
+    BSTScatterTableEntry* pTable;
 };
 
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 extern void BSTSmartPointer_operator_assign_SoundMgrInternal(void* destination, uintptr_t* source);
 
 // Looks up a key in a chained scatter table and copies the value out if it is present.
-bool BSTScatterTableBase_GetAtImpl_SoundMgrInternal(HashTable* table, const uint32_t* aKey, void* aValue)
+bool BSTScatterTableBase_GetAtImpl_SoundMgrInternal(BSTScatterTableBase* table, const uint32_t* aKey, void* aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-    HashEntry* found = 0;
-    if (table->entries) {
-        HashEntry* entry = &table->entries[size_t(hash) & (table->capacity - 1)];
-        if (entry && entry->next) {
+    BSTScatterTableEntry* found = 0;
+    if (table->pTable) {
+        BSTScatterTableEntry* entry = &table->pTable[size_t(hash) & (table->uiSize - 1)];
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->Key == *aKey) {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != table->chainEnd);
+                entry = entry->pNext;
+            } while (entry && entry != table->pTerminator);
         }
     }
     bool present = found != 0;
     if (present) {
-        BSTSmartPointer_operator_assign_SoundMgrInternal(aValue, &found->value);
+        BSTSmartPointer_operator_assign_SoundMgrInternal(aValue, &found->Value);
     }
     return present;
 }
@@ -1451,17 +1451,17 @@ bool BSTScatterTableBase_GetAtImpl_SoundMgrInternal(HashTable* table, const uint
 // @f4 0x141357730  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<uint, BSTSmartPointer<GameScript::SoundMgrInternal::WaitingOnSoundScripts,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct UintBSTSmartPointerGameScript_SoundMgrInternal_WaitingOnSoundScriptsBSTSmartPointerIntrusiveRefCountEntry {
-    uint32_t key;
-    void* value;
-    UintBSTSmartPointerGameScript_SoundMgrInternal_WaitingOnSoundScriptsBSTSmartPointerIntrusiveRefCountEntry* next;
+    uint32_t Key;
+    void* Value;
+    UintBSTSmartPointerGameScript_SoundMgrInternal_WaitingOnSoundScriptsBSTSmartPointerIntrusiveRefCountEntry* pNext;
 };
 
 // BSTScatterTableKernel for keys uint and values BSTSmartPointer<GameScript::SoundMgrInternal::WaitingOnSoundScripts,BSTSmartPointerIntrusiveRefCount>: the counts of a hash table.
 struct UintBSTSmartPointerGameScript_SoundMgrInternal_WaitingOnSoundScriptsBSTSmartPointerIntrusiveRefCountEntryKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
     UintBSTSmartPointerGameScript_SoundMgrInternal_WaitingOnSoundScriptsBSTSmartPointerIntrusiveRefCountEntry* GetNewEntry(UintBSTSmartPointerGameScript_SoundMgrInternal_WaitingOnSoundScriptsBSTSmartPointerIntrusiveRefCountEntry* apTable);
@@ -1471,15 +1471,15 @@ struct UintBSTSmartPointerGameScript_SoundMgrInternal_WaitingOnSoundScriptsBSTSm
 UintBSTSmartPointerGameScript_SoundMgrInternal_WaitingOnSoundScriptsBSTSmartPointerIntrusiveRefCountEntry* UintBSTSmartPointerGameScript_SoundMgrInternal_WaitingOnSoundScriptsBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(UintBSTSmartPointerGameScript_SoundMgrInternal_WaitingOnSoundScriptsBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
     UintBSTSmartPointerGameScript_SoundMgrInternal_WaitingOnSoundScriptsBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -1543,21 +1543,21 @@ void* BSTScatterTableEntry_QKey_SoundMgrInternal(void* value)
 // @f4 0x141357880  bscore/bsthashmap.h:309
 struct Obj {
     char m_pad_0x0[0xc];
-    int m_a;
-    int m_b;
+    int uiSize;
+    int uiFree;
 };
-int BSTHashMapBase_QSize_SoundMgrInternal(Obj* self) { return self->m_a - self->m_b; }
+int BSTHashMapBase_QSize_SoundMgrInternal(Obj* self) { return self->uiSize - self->uiFree; }
 
 // @f4 0x141357890  bscore/BSTScatterTable.h:1243
 struct Record
 {
     unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
+    unsigned int uiSize;
+    unsigned int uiFree;
 };
 unsigned int BSTScatterTableBase_QSizeImpl_SoundMgrInternal(const Record* record)
 {
-    return record->unk04 - record->unk08;
+    return record->uiSize - record->uiFree;
 }
 
 // @f4 0x1413578a0  game/script/eventhandlers/BGSGameScriptSoundCallbackMgr.cpp:85
@@ -1586,11 +1586,11 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_So
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_SoundMgrInternal {
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_SoundMgrInternal(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_SoundMgrInternal
 
@@ -1598,11 +1598,11 @@ void* BSTScatterTableDefaultKVStorage_QValue_SoundMgrInternal(UnkObject* self) {
 namespace ns_BSTScatterTableEntry_QValue_SoundMgrInternal {
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_SoundMgrInternal(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_SoundMgrInternal
 
@@ -1620,12 +1620,12 @@ void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bo
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 
-struct Entry_BSTScatterTableBase_Rehash_SoundMgrInternal
+struct BSTScatterTableEntry
 {
-    unsigned int key;
+    unsigned int Key;
     unsigned int pad04;
-    void* value;
-    Entry_BSTScatterTableBase_Rehash_SoundMgrInternal* next;
+    void* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 struct Table_BSTScatterTableBase_Rehash_SoundMgrInternal
@@ -1636,20 +1636,20 @@ struct Table_BSTScatterTableBase_Rehash_SoundMgrInternal
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_SoundMgrInternal* entries;
+    BSTScatterTableEntry* entries;
 };
 
-void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptSoundCallbackMgr_2(Table_BSTScatterTableBase_Rehash_SoundMgrInternal* table, Entry_BSTScatterTableBase_Rehash_SoundMgrInternal* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_SoundMgrInternal* source);
+void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptSoundCallbackMgr_2(Table_BSTScatterTableBase_Rehash_SoundMgrInternal* table, BSTScatterTableEntry* entries, unsigned int hash, BSTScatterTableEntry* source);
 
 void BSTScatterTableBase_Rehash_SoundMgrInternal(Table_BSTScatterTableBase_Rehash_SoundMgrInternal* table)
 {
     unsigned int uioldsize = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_SoundMgrInternal* poldTable = table->entries;
+    BSTScatterTableEntry* poldTable = table->entries;
     unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_SoundMgrInternal* entries = (Entry_BSTScatterTableBase_Rehash_SoundMgrInternal*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_SoundMgrInternal), 0, false);
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -1659,21 +1659,21 @@ void BSTScatterTableBase_Rehash_SoundMgrInternal(Table_BSTScatterTableBase_Rehas
     {
         for (unsigned int n = newCapacity; n; --n)
         {
-            entries->next = 0;
+            entries->pNext = 0;
             ++entries;
         }
     }
 
     if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_SoundMgrInternal* pentry = poldTable;
+        BSTScatterTableEntry* pentry = poldTable;
         while (uioldsize)
         {
             --uioldsize;
-            if (pentry->next)
+            if (pentry->pNext)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSCRC32_GenerateCRC_2(&hash, pentry->Key, 0);
                 BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptSoundCallbackMgr_2(table, table->entries, hash, pentry);
             }
             ++pentry;
@@ -1704,14 +1704,14 @@ public:
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
     }
 
-    volatile long refCount;     // 0x00
+    volatile long uiRefCount;     // 0x00
     char pad04[4];
     char member08[0x10];        // 0x08
 };
 
 void BSTSmartPointerIntrusiveRefCount_Release_SoundMgrInternal(WaitingOnSoundScripts* apPtr)
 {
-    if (apPtr && _InterlockedDecrement(&apPtr->refCount) == 0)
+    if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0)
     {
         BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(apPtr->member08);
         delete apPtr;
@@ -1762,58 +1762,58 @@ uintptr_t BSTScatterTableKernel_Remove_SoundMgrInternal(void* self, void* apTabl
 
 // @f4 0x141357ab0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_SoundMgrInternal {
-struct UnkMap
+struct BSTScatterTableBase
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pTerminator;
     uint64_t unk18;
-    void* entries;
+    void* pTable;
 };
 
 void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
-void* BSTScatterTableKernel_ConditionalRemoveAt_SoundMgrInternal(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
+void* BSTScatterTableKernel_ConditionalRemoveAt_SoundMgrInternal(BSTScatterTableBase* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
 
-void* BSTScatterTableBase_RemoveImpl_SoundMgrInternal(UnkMap* map, const uint32_t* aKey)
+void* BSTScatterTableBase_RemoveImpl_SoundMgrInternal(BSTScatterTableBase* map, const uint32_t* aKey)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
     bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_SoundMgrInternal(map, map->entries, hash, aKey, &found);
+    return BSTScatterTableKernel_ConditionalRemoveAt_SoundMgrInternal(map, map->pTable, hash, aKey, &found);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_SoundMgrInternal
 
 // @f4 0x141357b10  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptSoundCallbackMgr_2 {
 
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_SoundMgrInternal(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_SoundMgrInternal(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptSoundCallbackMgr_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptSoundCallbackMgr_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_SoundMgrInternal(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -1825,7 +1825,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }

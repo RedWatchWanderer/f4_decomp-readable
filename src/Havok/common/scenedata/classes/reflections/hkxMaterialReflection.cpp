@@ -410,12 +410,12 @@ struct hkReferencedObject {
     };
 };
 
-struct hkRefPtr {
+struct hkxMaterial_TextureStage {
     hkReferencedObject* m_pntr;
-    ~hkRefPtr();
+    ~hkxMaterial_TextureStage();
 };
 
-hkRefPtr::~hkRefPtr() {
+hkxMaterial_TextureStage::~hkxMaterial_TextureStage() {
     hkReferencedObject* ptr = m_pntr;
     if (ptr && ptr->m_memSizeAndFlags != 0) {
         long oldVal;
@@ -691,7 +691,7 @@ namespace hkxMaterial
     struct TextureStage
     {
         hkRefPtr<hkReferencedObject> m_texture;
-        hkUint32 m_usage;
+        hkUint32 m_usageHint;
         hkUint32 m_padding;
     };
 }

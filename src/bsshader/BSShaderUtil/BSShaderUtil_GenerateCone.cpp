@@ -34,15 +34,15 @@ public:
 
 class NiBound {
 public:
-  NiPoint3 center;
+  NiPoint3 m_kCenter;
   union {
     float fRadius;
     int iRadius;
   };
   void ComputeFromData(int quantity, const NiPoint3 *points);
-  NiBound() : center(NiPoint3_ZERO), iRadius(0) {}
+  NiBound() : m_kCenter(NiPoint3_ZERO), iRadius(0) {}
   void SetCenterAndRadius(const NiPoint3 &c, float r) {
-    center = c;
+    m_kCenter = c;
     fRadius = r;
   }
 };
@@ -120,12 +120,12 @@ class BSTriShape : public BSGeometry {
 public:
   const BSTriShapeMethods *methods;
   char geometryData[0x118];
-  NiBound bound;
-  NiPointer<NiProperty> properties[2];
+  NiBound kModelBound;
+  NiPointer<NiProperty> spProperties[2];
   void SetEffect(NiProperty *property) {
     if (property)
       property->methods->attach(property, this);
-    properties[1] = property;
+    spProperties[1] = property;
   }
 };
 namespace BSGraphics { namespace Utility {
@@ -191,7 +191,7 @@ BSGeometry *BSShaderUtil::GenerateCone(float afRadiusNear, float afRadiusFar,
       triangles, indices, vertices, points, 0, 0, 0, 0, 0, colors, 0, 0, 0, 0, 0, false);
   NiBound frustumbound;
   frustumbound.ComputeFromData(segments * 2, points);
-  ptrishape->bound.SetCenterAndRadius(frustumbound.center, frustumbound.fRadius);
+  ptrishape->kModelBound.SetCenterAndRadius(frustumbound.m_kCenter, frustumbound.fRadius);
   delete[] points;
   delete[] colors;
   delete[] indices;

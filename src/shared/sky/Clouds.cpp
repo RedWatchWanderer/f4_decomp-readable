@@ -21,16 +21,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int Clouds_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -51,15 +51,15 @@ struct Checker {
 
 // A callback's captured state: where the combined answer goes, and the checker.  src: reasoned name
 struct CheckAll {
-    bool* result;
-    Checker* checker;
+    bool* bres;
+    Checker* __this;
 };
 
 // Folds the checker's answer for the item into the result; always continues.
 int Clouds_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* item)
 {
     if (item)
-        *state->result &= state->checker->Check(item);
+        *state->bres &= state->__this->Check(item);
     return 1;
 }
 
@@ -77,8 +77,8 @@ int Clouds_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* 
 struct EntryQueue
 {
     void* pFirst;    // 0x00
-    void* pLast;     // 0x08
-    void* pEnd;      // 0x10
+    void* pHead;     // 0x08
+    void* ppTail;      // 0x10
 };
 
 // The texture entry database: its ring of recycle queues and the index of the
@@ -236,10 +236,10 @@ namespace ns_Clouds_lambda_4fa8d12b_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -249,10 +249,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool Clouds_lambda_4fa8d12b_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -372,17 +372,17 @@ struct RefCountedObject
 struct SlotTable
 {
     uint8_t unk00[0x10];
-    RefCountedObject* slots[0x20];
+    RefCountedObject* spClouds[0x20];
 };
 
 void Clouds_ZeroGeo(SlotTable* table)
 {
     for (int i = 0; i < 0x20; ++i)
     {
-        RefCountedObject* object = table->slots[i];
+        RefCountedObject* object = table->spClouds[i];
         if (object != 0)
         {
-            table->slots[i] = 0;
+            table->spClouds[i] = 0;
             long count0 = _InterlockedDecrement(&object->refCount);
             if (count0 == 0)
                 object->Release();

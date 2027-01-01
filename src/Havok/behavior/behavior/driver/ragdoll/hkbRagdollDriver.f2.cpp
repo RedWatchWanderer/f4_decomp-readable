@@ -135,7 +135,7 @@ protected:
   hkBool m_wroteTransformToCharacter;
   hkQsTransformf m_lastWorldFromModel;
   char m_worldFromModelModeDataInternal[6];
-  signed char m_worldFromModelMode;
+  signed char m_worldFromModelModeDataInternal_m_mode;
   char m_pad;
   char m_attachedRigidBodyToIndexMap[16];
   hkbCharacter *m_character;
@@ -167,7 +167,7 @@ void hkbRagdollDriver::updateRagdollPoseWS(const hkbContext &context, float time
                                    : oneF;
   scalePose(false, numBones, poseWS, m_ragdollPoseWS, 1.0f);
   hkQsTransformf worldFromModel = m_character->worldFromModel();
-  if (m_worldFromModelMode == 4) {
+  if (m_worldFromModelModeDataInternal_m_mode == 4) {
     hkQsTransformf ragdollWorldFromModel;
     ragdollWorldFromModel.setIdentity();
     hkReferencedObject *rigidBody = m_ragdollInterface->getRigidBodyOfBone(0);

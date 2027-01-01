@@ -75,9 +75,9 @@ void* hkInspectProcess_getConsumableCommands(hkInspectProcess* apArg1, Object* c
 // @f4 0x141a8dfb0  Havok/common/visualize/process/hkInspectProcess.cpp:132
 namespace ns_hkInspectProcess_step {
 struct Builder {
-    void* unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
+    void* m_map_m_elem;
+    uint32_t m_map_m_numElems;
+    uint32_t m_map_m_hashMod;
 };
 
 struct Object {
@@ -299,11 +299,11 @@ protected:
 class hkVisualDebugger
 {
 public:
-    const hkVtableClassRegistry* getVtableClassRegistry() const { return m_registry; }
+    const hkVtableClassRegistry* getVtableClassRegistry() const { return m_classReg; }
 
 private:
     uint64_t debuggerState[0x70 / sizeof(uint64_t)];
-    const hkVtableClassRegistry* m_registry;
+    const hkVtableClassRegistry* m_classReg;
 };
 
 class hkPlatformObjectWriter
@@ -339,7 +339,7 @@ public:
 private:
     struct ObjectPair
     {
-        const void* object;
+        const void* obj;
         const hkClass* klass;
     };
 
@@ -438,7 +438,7 @@ public:
     void* m_vtable;                         // 00 (hkReferencedObject)
     unsigned int m_memSizeAndRefCount;      // 08
     void* m_processVtable;                  // 10 (hkProcess base)
-    bool m_selected;                        // 18
+    bool m_selectable;                        // 18
     hkDisplaySerializeIStream* m_inStream;                       // 20
     hkOArchive* m_outStream;                // 28
     hkDebugDisplayHandler* m_displayHandler;                 // 30
@@ -496,8 +496,8 @@ struct hkVisualDebugger : hkReferencedObject {
     void addTrackedObjectCallback(void (*callback)(void*, const void*, char, uint64_t, void*), void* owner);
 };
 void myTrackedObjectCallback(void*, const void*, char, uint64_t, void*);
-struct hkProcessContext { void* methods; hkVisualDebugger* owner; };
-struct Contexts { hkProcessContext** data; int size; int capacity; };
+struct hkProcessContext { void* methods; hkVisualDebugger* m_owner; };
+struct hkArray_hkProcessContext_ptr { hkProcessContext** m_data; int m_size; int m_capacityAndFlags; };
 struct Cache { Cache* hkPlatformObjectWriter_Cache_ctor(); char entries[64]; };
 struct hkMemoryAllocator { virtual void release(); virtual void* blockAlloc(int bytes); };
 struct Router { char localStorage[0x58]; hkMemoryAllocator* heap; };
@@ -511,22 +511,22 @@ struct ObjectArray {
 struct hkInspectProcess : hkReferencedObject, hkProcess {
     virtual void release();
     virtual void step();
-    ObjectArray objects;
-    hkVisualDebugger* debugger;
-    Cache* cache;
-    hkInspectProcess(const Contexts& contexts);
+    ObjectArray m_autoUpdateList;
+    hkVisualDebugger* m_vdb;
+    Cache* m_cache;
+    hkInspectProcess(const hkArray_hkProcessContext_ptr& contexts);
 };
 
 // src: PC_PDB_2019 0x141a8e430
-hkInspectProcess::hkInspectProcess(const Contexts& contexts) {
-    debugger = contexts.size > 0 ? contexts.data[0]->owner : 0;
-    if (debugger) {
-        debugger->addReference();
-        debugger->addTrackedObjectCallback(myTrackedObjectCallback, this);
+hkInspectProcess::hkInspectProcess(const hkArray_hkProcessContext_ptr& contexts) {
+    m_vdb = contexts.m_size > 0 ? contexts.m_data[0]->m_owner : 0;
+    if (m_vdb) {
+        m_vdb->addReference();
+        m_vdb->addTrackedObjectCallback(myTrackedObjectCallback, this);
     }
     Router* router = static_cast<Router*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     Cache* memory = static_cast<Cache*>(router->heap->blockAlloc(sizeof(Cache)));
-    cache = memory ? memory->hkPlatformObjectWriter_Cache_ctor() : 0;
+    m_cache = memory ? memory->hkPlatformObjectWriter_Cache_ctor() : 0;
 }
 }   // namespace ns_hkInspectProcess_ctor
 
@@ -920,14 +920,14 @@ namespace ns_hkArrayBase_hkInspectProcess_ObjectPair_getSize {
 // src: PC_PDB_2019 0x141a8ec40  int hkArrayBase<hkInspectProcess::ObjectPair>::getSize() const
 struct hkArrayBase
 {
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
+    void** m_data;              // 0x00
+    int m_size;                 // 0x08
     int getSize() const;
 };
 
 int hkArrayBase::getSize() const
 {
-    return size;
+    return m_size;
 }
 }   // namespace ns_hkArrayBase_hkInspectProcess_ObjectPair_getSize
 

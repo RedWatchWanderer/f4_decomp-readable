@@ -25,7 +25,7 @@ struct BSStorage {
 
 struct TrackedStatsEventHandler {
     uint64_t unk00[3];
-    BSSpinLock lock_18;
+    BSSpinLock TrackedStatsLock;
     uint64_t sub_20;
 };
 
@@ -44,7 +44,7 @@ struct LockGuard {
 };
 
 bool __fastcall GameScript_TrackedStatsEventHandler_LoadGame(TrackedStatsEventHandler* self, void* aSaveLoadInterface, void* aHandleReaderWriter, uint16_t ver, BSStorage* aStorage, void* arDataValid) {
-    LockGuard guard(&self->lock_18);
+    LockGuard guard(&self->TrackedStatsLock);
     if (ver <= 0xb) {
         uint32_t tmpCount;
         int err = aStorage->Read(4, &tmpCount);
@@ -137,22 +137,22 @@ struct Unknown_EntryArray
     BSTArrayBase base;
 };
 
-class Unknown_List
+class GameScript_Internal_StatsEventList
 {
 public:
     void SetValue(const Unknown_Ref& key, uint32_t value);
 
     uint64_t unk00;
-    Unknown_EntryArray entries;
+    Unknown_EntryArray Objects;
 };
 
-void Unknown_List::SetValue(const Unknown_Ref& aspObject, uint32_t aThreshold)
+void GameScript_Internal_StatsEventList::SetValue(const Unknown_Ref& aspObject, uint32_t aThreshold)
 {
-    uint32_t index = entries.Find(aspObject);
+    uint32_t index = Objects.Find(aspObject);
     if (index != 0xFFFFFFFF) {
-        static_cast<Unknown_Entry*>(entries.allocator.data)[index].value = aThreshold;
+        static_cast<Unknown_Entry*>(Objects.allocator.data)[index].value = aThreshold;
     } else {
-        entries.Add(Unknown_Entry(Unknown_Ref(aspObject.object), aThreshold));
+        Objects.Add(Unknown_Entry(Unknown_Ref(aspObject.object), aThreshold));
     }
 }
 }   // namespace ns_GameScript_Internal_StatsEventList_Register
@@ -587,7 +587,7 @@ namespace GameScript
                 return MemoryManager::Instance().Allocate(auiSize, 0, false);
             }
 
-            StatsEventEntryArray kRegistrations;
+            StatsEventEntryArray Objects;
         };
     }
 }
@@ -606,9 +606,9 @@ struct StatsEventMapTable
     struct Entry
     {
         Entry(const BSFixedString& arKey, const StatsEventListPtr& arValue, Entry* apNext)
-            : key(arKey), value(arValue), pNext(apNext) {}
-        BSFixedString key;
-        StatsEventListPtr value;
+            : Key(arKey), Value(arValue), pNext(apNext) {}
+        BSFixedString Key;
+        StatsEventListPtr Value;
         Entry* pNext;
     };
 
@@ -624,7 +624,7 @@ struct StatsEventMapTable
             {
                 do
                 {
-                    if (pEntry->key.pData == arKey.pData)
+                    if (pEntry->Key.pData == arKey.pData)
                     {
                         pFound = pEntry;
                         break;
@@ -635,7 +635,7 @@ struct StatsEventMapTable
         }
         bool bFound = pFound != 0;
         if (bFound)
-            arValue = pFound->value;
+            arValue = pFound->Value;
         return bFound;
     }
 
@@ -656,10 +656,10 @@ struct StatsEventMapTable
         Entry* pCurrent = pEntry;
         do
         {
-            if (pCurrent->key.pData == arKey.pData)
+            if (pCurrent->Key.pData == arKey.pData)
             {
-                arFunctor(pCurrent->value);
-                pCurrent->value = arValue;
+                arFunctor(pCurrent->Value);
+                pCurrent->Value = arValue;
                 return true;
             }
             pCurrent = pCurrent->pNext;
@@ -669,7 +669,7 @@ struct StatsEventMapTable
         if (!pNew)
             return false;
         unsigned int uiExistingHash;
-        BSCRC32::GenerateCRC(uiExistingHash, *reinterpret_cast<const unsigned __int64*>(&pEntry->key), 0);
+        BSCRC32::GenerateCRC(uiExistingHash, *reinterpret_cast<const unsigned __int64*>(&pEntry->Key), 0);
         Entry* pHome = &apEntries[uiExistingHash & (uiCapacity - 1)];
         if (pEntry == pHome)
         {
@@ -917,13 +917,13 @@ struct SmartPtr {
     }
 };
 
-struct ScatterEntry {
-    BSFixedString key;
-    SmartPtr value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry {
+    BSFixedString Key;
+    SmartPtr Value;
+    BSTScatterTableEntry* pNext;
 
-    __forceinline ~ScatterEntry() {
-        next = 0;
+    __forceinline ~BSTScatterTableEntry() {
+        pNext = 0;
     }
 };
 
@@ -932,36 +932,36 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
 
-    bool ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const BSFixedString* key, AlwaysMatch* pred);
+    bool ConditionalRemoveAt(BSTScatterTableEntry* entries, uint32_t hash, const BSFixedString* key, AlwaysMatch* pred);
 };
 
 // src: PC_PDB_2019 0x141476c20
-bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashValue, const BSFixedString* arKey, AlwaysMatch* arFunctor) {
+bool ScatterTable::ConditionalRemoveAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSFixedString* arKey, AlwaysMatch* arFunctor) {
     bool removed = false;
     if (apTable) {
-        ScatterEntry* cur = &apTable[auiHashValue & (capacity - 1)];
-        if (cur->next) {
-            ScatterEntry* prev = 0;
+        BSTScatterTableEntry* cur = &apTable[auiHashValue & (capacity - 1)];
+        if (cur->pNext) {
+            BSTScatterTableEntry* prev = 0;
             do {
-                if (cur->key.pData == arKey->pData) {
-                    ScatterEntry* next = cur->next;
+                if (cur->Key.pData == arKey->pData) {
+                    BSTScatterTableEntry* next = cur->pNext;
                     removed = true;
                     if (next == sentinel) {
                         if (prev) {
-                            prev->next = sentinel;
+                            prev->pNext = sentinel;
                         }
-                        cur->~ScatterEntry();
+                        cur->~BSTScatterTableEntry();
                     } else {
-                        cur->~ScatterEntry();
-                        memcpy_s(cur, sizeof(ScatterEntry), next, sizeof(ScatterEntry));
-                        next->next = 0;
+                        cur->~BSTScatterTableEntry();
+                        memcpy_s(cur, sizeof(BSTScatterTableEntry), next, sizeof(BSTScatterTableEntry));
+                        next->pNext = 0;
                     }
                     ++freeCount;
                 } else {
                     prev = cur;
-                    cur = cur->next;
+                    cur = cur->pNext;
                 }
             } while (!removed && cur != sentinel);
         }

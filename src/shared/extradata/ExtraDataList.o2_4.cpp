@@ -59,20 +59,20 @@ public:
 class TESObjectREFR {
 public:
     uint8_t unk00[0xe0];
-    TESForm* pBaseObject;
+    TESForm* data_pObjectReference;
     uint8_t unke8[0x100 - 0xe8];
-    ExtraDataList* pExtraList;
+    ExtraDataList* spExtraList;
 };
 
 // src: PC_PDB_2019 0x14008d110
 bool ExtraDataList::GetIsPlayableDroppedWeapon(const TESObjectREFR& arDroppedItem)
 {
-    TESForm* pBase = arDroppedItem.pBaseObject;
+    TESForm* pBase = arDroppedItem.data_pObjectReference;
     if (pBase && pBase->cFormType == kFormType_WEAP) {
         const TESObjectWEAP* pWeapon = static_cast<const TESObjectWEAP*>(pBase);
         if (pWeapon->cType != TESObjectWEAP::kType_Grenade) {
             const TESObjectWEAP::InstanceData* pData =
-                reinterpret_cast<const TESObjectWEAP::InstanceData*>(arDroppedItem.pExtraList->GetInstanceData());
+                reinterpret_cast<const TESObjectWEAP::InstanceData*>(arDroppedItem.spExtraList->GetInstanceData());
             const bool bNotPlayable = pData ? pData->IsNotPlayable() : pWeapon->kWeaponData.IsNotPlayable();
             if (!bNotPlayable) {
                 return true;
@@ -92,7 +92,7 @@ public:
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 // ExtraDataList::GetByType (bound in the shared symbol map)

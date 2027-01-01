@@ -49,19 +49,19 @@ struct InterfaceObject
 
 struct Context
 {
-    InterfaceObject* object;
-    void* unk08;
+    InterfaceObject* m_impl;
+    void* m_handle;
 };
 
 uint64_t hkDataObject_Value_getType(Context* context)
 {
-    InterfaceObject* object = context->object;
+    InterfaceObject* object = context->m_impl;
     ArgumentList args;
     args.first = 0;
     args.second = 0;
     args.third = 0;
     args.fourth = 0;
-    object->getMemberInfo(context->unk08, &args);
+    object->getMemberInfo(context->m_handle, &args);
     return args.third;
 }
 

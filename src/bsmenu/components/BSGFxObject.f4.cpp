@@ -955,18 +955,18 @@ public:
         kManagedBit = 0x40
     };
 
-    Value() : objectInterface(0), type(0) {}
+    Value() : pObjectInterface(0), Type(0) {}
     Value(const Value& other);
     ~Value();
     Value& operator=(const Value& other);
 
-    bool IsManaged() const { return (type & kManagedBit) != 0; }
-    bool IsDisplayObject() const { return (type & kTypeMask) == kDisplayObject; }
+    bool IsManaged() const { return (Type & kManagedBit) != 0; }
+    bool IsDisplayObject() const { return (Type & kTypeMask) == kDisplayObject; }
 
-    ObjectInterface* objectInterface;  // 00
-    uint32_t type;                     // 08
-    union ValueUnion { void* data; double number; } value;  // 10
-    uint64_t dataAux;                  // 18
+    ObjectInterface* pObjectInterface;  // 00
+    uint32_t Type;                     // 08
+    union ValueUnion { void* data; double number; } mValue;  // 10
+    uint64_t DataAux;                  // 18
 };
 } }
 
@@ -975,22 +975,22 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Scaleform::GFx::Value::Ob
 bool Scaleform_GFx_Value_ObjectInterface_GetMember(Scaleform::GFx::Value::ObjectInterface* objectInterface, void* data, const char* name, Scaleform::GFx::Value* result, bool isDisplayObject);
 
 inline Scaleform::GFx::Value::Value(const Value& other) :
-    objectInterface(0),
-    type(other.type),
-    value(other.value),
-    dataAux(other.dataAux)
+    pObjectInterface(0),
+    Type(other.Type),
+    mValue(other.mValue),
+    DataAux(other.DataAux)
 {
     if (other.IsManaged()) {
-        objectInterface = other.objectInterface;
-        Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(objectInterface, this, value.data);
+        pObjectInterface = other.pObjectInterface;
+        Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(pObjectInterface, this, mValue.data);
     }
 }
 
 inline Scaleform::GFx::Value::~Value()
 {
     if (IsManaged()) {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, value.data);
-        objectInterface = 0;
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.data);
+        pObjectInterface = 0;
     }
 }
 
@@ -998,15 +998,15 @@ inline Scaleform::GFx::Value& Scaleform::GFx::Value::operator=(const Value& othe
 {
     if (this != &other) {
         if (IsManaged()) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, value.data);
-            objectInterface = 0;
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.data);
+            pObjectInterface = 0;
         }
-        type = other.type;
-        value = other.value;
-        dataAux = other.dataAux;
+        Type = other.Type;
+        mValue = other.mValue;
+        DataAux = other.DataAux;
         if (other.IsManaged()) {
-            objectInterface = other.objectInterface;
-            Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(objectInterface, this, value.data);
+            pObjectInterface = other.pObjectInterface;
+            Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(pObjectInterface, this, mValue.data);
         }
     }
     return *this;
@@ -1021,7 +1021,7 @@ Scaleform::GFx::Value BSGFxObject_AcquireFlashObjectByMemberName(const Scaleform
     FormatTextBuffer(szWritableBuffer, 260, "%s.", apRelativePathToMember);
     char* pContext = 0;
     for (char* szTok = strtok_s(szWritableBuffer, ".", &pContext); szTok; szTok = strtok_s(0, ".", &pContext)) {
-        Scaleform_GFx_Value_ObjectInterface_GetMember(gfxParent.objectInterface, gfxParent.value.data, szTok, &result, gfxParent.IsDisplayObject());
+        Scaleform_GFx_Value_ObjectInterface_GetMember(gfxParent.pObjectInterface, gfxParent.mValue.data, szTok, &result, gfxParent.IsDisplayObject());
         gfxParent = result;
     }
     return result;

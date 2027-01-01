@@ -82,9 +82,9 @@ struct SaveFile;
 
 struct SaveBuffer {
     void* vtbl;
-    char* data;
-    uint32_t capacity;
-    uint32_t position;
+    char* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
     uint64_t unk18;
 };
 void BGSSaveGameBuffer_ctor(SaveBuffer* buffer);
@@ -106,7 +106,7 @@ uint32_t BGSSaveLoadGlobalData_SaveGlobalDataRange(SaveFile* apFile, uint32_t fi
         if (BGSSaveLoadGlobalData_SaveGlobalData_BGSSaveGameBuffer(type, &saveGameBuffer)) {
             SaveGameDataToFileFunction(apFile, &type, 4);
             BGSSaveGameBuffer_Save(&saveGameBuffer, apFile);
-            saveGameBuffer.position = 0;
+            saveGameBuffer.iBufferPosition = 0;
         } else if (type == 1001 || type == 9) {
             SaveGameDataToFileFunction(apFile, &type, 4);
             uint32_t size = 0;
@@ -1201,9 +1201,9 @@ class TESForm {
 public:
     virtual void Destroy();
     char formHeader[0xc];
-    unsigned formId;
-    unsigned short changeFlags;
-    unsigned char formType;
+    unsigned iFormID;
+    unsigned short sInGameFormFlags;
+    unsigned char cFormType;
 };
 class TESWorldSpace : public TESForm {
 public:
@@ -1214,18 +1214,18 @@ class TESObjectCELL : public TESForm {};
 class TESObjectREFR : public TESForm {
 public:
     char referenceData[0x28 - sizeof(TESForm)];
-    unsigned handleCount;
+    unsigned m_uiRefCount;
     char referenceState[0x8c];
-    TESObjectCELL* parentCell;
+    TESObjectCELL* pParentCell;
     Position rotation;
     unsigned transformFlags;
     Position position;
 };
-struct WorldManager {
+struct TES {
     char state[0x48];
-    int gridX, gridY;
+    int iCurrentGridX, iCurrentGridY;
     char gridState[8];
-    void* bufferedCell;
+    void* pInteriorCell;
 };
 struct SaveGameManager { char state[0x360]; unsigned flags; };
 struct CellEvent { unsigned playerHandle, cellId, flags; };
@@ -1236,7 +1236,7 @@ struct BGSPlayerMusicChanger {
 struct LoadBuffer;
 struct DataHandler;
 struct LocationManager;
-extern WorldManager* tes_2;
+extern TES* tes_2;
 extern TESObjectREFR* pPlayer_2;
 extern DataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern SaveGameManager* pSaveLoadGame;
@@ -1248,7 +1248,7 @@ extern unsigned BSUntypedPointerHandle_21_5_hNull;
 void BGSLoadGameBuffer_LoadDataEndian(LoadBuffer*, void*, unsigned size, unsigned alignment);
 void BGSLoadGameBuffer_LoadFormID(LoadBuffer*, unsigned* id);
 TESForm* TESForm_GetFormByNumericID(unsigned id);
-void TES_SetWorldSpace(WorldManager*, TESWorldSpace*, bool);
+void TES_SetWorldSpace(TES*, TESWorldSpace*, bool);
 void PlayerCharacter_PositionPlayer(TESObjectREFR*, Position*, Position*, TESObjectCELL*, bool);
 void PlayerCharacter_PositionPlayerExterior(TESObjectREFR*, Position*, Position*, TESWorldSpace*, bool);
 bool TESWorldSpace_GetHasBorderRegion(TESWorldSpace*);
@@ -1256,14 +1256,14 @@ bool TESWorldSpace_IsPointInBorderRegion(TESWorldSpace*, Position*);
 bool TESWorldSpace_IsCoordValidForFixedWorld(TESWorldSpace*, Position*);
 TESObjectCELL* TESWorldSpace_GetCellFromKey(TESWorldSpace*, unsigned grid);
 void PlayerCharacter_ClearCellsIfTargetNotLoaded(TESObjectREFR*, TESObjectCELL*, TESWorldSpace*);
-void TES_UpdateCurrentGridCell(WorldManager*, Position*, unsigned, unsigned);
+void TES_UpdateCurrentGridCell(TES*, Position*, unsigned, unsigned);
 TESObjectCELL* TESDataHandler_GetCellFromCellCoord(DataHandler*, int x, int y, TESWorldSpace*, bool create);
 void* TESObjectCELL_Get3D(TESObjectCELL*);
 void TESObjectCELL_RemoveReference(TESObjectCELL*, TESObjectREFR*);
-void TES_LeaveInterior(WorldManager*, Position*);
+void TES_LeaveInterior(TES*, Position*);
 BGSPlayerMusicChanger* BSTSingletonImplicit_BGSPlayerMusicChanger_QInstance();
 void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(unsigned* handle, TESObjectREFR*);
-void TES_ClearAllCells(WorldManager*, bool enable, bool force);
+void TES_ClearAllCells(TES*, bool enable, bool force);
 TESWorldSpace* TESObjectREFR_GetWorldSpace(TESObjectREFR*);
 TESObjectCELL* TESWorldSpace_LoadCell(TESWorldSpace*, int x, int y);
 TESObjectCELL* TESDataHandler_NewCell(DataHandler*, int x, int y, unsigned flags, TESWorldSpace*);
@@ -1296,22 +1296,22 @@ void BGSSaveLoadGlobalData_LoadLocationData(LoadBuffer* apLoadGameBuffer)
     TESForm* location = ReadForm(apLoadGameBuffer);
     Position playerLocation;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &playerLocation, sizeof(playerLocation), 4);
-    if (location && location->formType == 0x3f) {
+    if (location && location->cFormType == 0x3f) {
         if (ptesWorldSpace) TES_SetWorldSpace(tes_2, ptesWorldSpace, true);
         TESObjectCELL* cell = static_cast<TESObjectCELL*>(location);
-        if (pPlayer_2->parentCell != cell)
+        if (pPlayer_2->pParentCell != cell)
             PlayerCharacter_PositionPlayer(pPlayer_2, &playerLocation, &pPlayer_2->rotation, cell, false);
-        tes_2->gridX = icurrentGridX;
-        tes_2->gridY = icurrentGridY;
+        tes_2->iCurrentGridX = icurrentGridX;
+        tes_2->iCurrentGridY = icurrentGridY;
     } else {
-        if (location && location->formType == 0x4a) {
+        if (location && location->cFormType == 0x4a) {
             TESWorldSpace* world = static_cast<TESWorldSpace*>(location);
             if (ptesWorldSpace) {
                 TES_SetWorldSpace(tes_2, ptesWorldSpace, true);
-                tes_2->bufferedCell = 0;
+                tes_2->pInteriorCell = 0;
                 if (ptesWorldSpace->worldFlags & 0x40) {
-                    tes_2->gridX = 0x7fffffff;
-                    tes_2->gridY = 0x7fffffff;
+                    tes_2->iCurrentGridX = 0x7fffffff;
+                    tes_2->iCurrentGridY = 0x7fffffff;
                 }
             }
             if (!TESWorldSpace_GetHasBorderRegion(world) || !bEnableBorderRegion_uValue_str ||
@@ -1326,15 +1326,15 @@ void BGSSaveLoadGlobalData_LoadLocationData(LoadBuffer* apLoadGameBuffer)
                 short y = GridCoordinate(playerLocation.y);
                 TESObjectCELL* cell = TESDataHandler_GetCellFromCellCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, x, y, world, false);
                 if (!cell || !TESObjectCELL_Get3D(cell)) {
-                    if (pPlayer_2->parentCell) TESObjectCELL_RemoveReference(pPlayer_2->parentCell, pPlayer_2);
+                    if (pPlayer_2->pParentCell) TESObjectCELL_RemoveReference(pPlayer_2->pParentCell, pPlayer_2);
                     TES_LeaveInterior(tes_2, &origin);
                     cell = TESDataHandler_GetCellFromCellCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, x, y, world, true);
                 }
                 if (cell) {
                     BGSPlayerMusicChanger* queue = BSTSingletonImplicit_BGSPlayerMusicChanger_QInstance();
-                    unsigned cellId = cell->formId;
+                    unsigned cellId = cell->iFormID;
                     unsigned handle;
-                    if (pPlayer_2 && !(pPlayer_2->handleCount & 0x3ff))
+                    if (pPlayer_2 && !(pPlayer_2->m_uiRefCount & 0x3ff))
                         handle = BSUntypedPointerHandle_21_5_hNull;
                     else {
                         unsigned playerHandle;
@@ -1351,13 +1351,13 @@ void BGSSaveLoadGlobalData_LoadLocationData(LoadBuffer* apLoadGameBuffer)
             }
         }
         pSaveLoadGame->flags |= 0x40;
-        if (pPlayer_2->parentCell) TESObjectCELL_RemoveReference(pPlayer_2->parentCell, pPlayer_2);
+        if (pPlayer_2->pParentCell) TESObjectCELL_RemoveReference(pPlayer_2->pParentCell, pPlayer_2);
         TES_ClearAllCells(tes_2, false, false);
         TESObjectREFR* pref = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(strtol(sSaveGameSafeMarkerID_uValue_str, 0, 16)));
         if (pref) {
             Position start = { pref->position.x, pref->position.y, pref->position.z };
             Position rotation = { pref->rotation.x, pref->rotation.y, pref->rotation.z };
-            TESObjectCELL* cell = pref->parentCell;
+            TESObjectCELL* cell = pref->pParentCell;
             TESWorldSpace* world = TESObjectREFR_GetWorldSpace(pref);
             if (world) {
                 PlayerCharacter_PositionPlayerExterior(pPlayer_2, &start, &rotation, world, true);
@@ -1398,8 +1398,8 @@ struct Manager;
 
 struct Request
 {
-    Object* object;   // 00
-    uint32_t result;           // 08
+    Object* apSaveGameBuffer;   // 00
+    uint32_t uiSaveGameCount;           // 08
 };
 
 extern Manager* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -1414,10 +1414,10 @@ void BGSSaveLoadGlobalData_SaveGlobals(Object* apSaveGameBuffer)
     uint32_t result;
     {
         Request func;
-        func.object = apSaveGameBuffer;
-        func.result = 0;
+        func.apSaveGameBuffer = apSaveGameBuffer;
+        func.uiSaveGameCount = 0;
         TESDataHandler_ForEachFormOfType_SaveGlobalsFunctor(BSTSingletonSDMBase_pinstanceS_TESDataHandler, GLOB_ID, &func);
-        result = func.result;
+        result = func.uiSaveGameCount;
     }
     BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, result, uisaveGameBufferPos);
 }
@@ -1564,7 +1564,7 @@ public:
 };
 class ImageSpaceModifierInstanceForm : public ImageSpaceModifierInstance {
 public:
-  TESForm *pImod;    // +0x28
+  TESForm *pImageSpaceMod;    // +0x28
 };
 
 class ImageSpaceManager {
@@ -1597,7 +1597,7 @@ void BGSSaveLoadGlobalData::SaveEffects(BGSSaveGameBuffer *apSaveGameBuffer)
         apSaveGameBuffer->Save(&fimodAge, sizeof(fimodAge));
         unsigned uiflags = pinstanceForm->uiFlags;
         apSaveGameBuffer->Save(&uiflags, sizeof(uiflags));
-        BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, pinstanceForm->pImod, 0);
+        BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, pinstanceForm->pImageSpaceMod, 0);
         ++uicount;
       }
     }
@@ -1611,13 +1611,13 @@ void BGSSaveLoadGlobalData::SaveEffects(BGSSaveGameBuffer *apSaveGameBuffer)
 // @f4 0x140ce6a90  game/savegame/BGSSaveLoadGlobalData.cpp:969
 namespace ns_BGSSaveLoadGlobalData_LoadEffects {
 class BGSLoadGameBuffer;
-struct Object;
+struct ImageSpaceModifierInstanceForm;
 
-struct Object
+struct ImageSpaceModifierInstanceForm
 {
     uint8_t pad0[0x20];
-    float m20; // +0x20
-    int m24; // +0x24
+    float fAge; // +0x20
+    int uiFlags; // +0x24
 };
 
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
@@ -1625,9 +1625,9 @@ extern unsigned char TESImageSpaceModifier_RTTI_Type_Descriptor[];
 extern unsigned char ImageSpaceModifierInstanceForm_fCrossFadeDuration[];
 extern unsigned char ImageSpaceModifierInstanceForm_fCrossFadeAge[];
 void* TESForm_GetFormByNumericID(int);
-Object* ImageSpaceModifierInstanceForm_Trigger(void*, float, int);
-void* ImageSpaceModifierInstanceForm_SetCrossFadeFromSaveGame(Object*);
-void* ImageSpaceModifierInstanceForm_SetPreviousCrossFadeFromSaveGame(Object*);
+ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm_Trigger(void*, float, int);
+void* ImageSpaceModifierInstanceForm_SetCrossFadeFromSaveGame(ImageSpaceModifierInstanceForm*);
+void* ImageSpaceModifierInstanceForm_SetPreviousCrossFadeFromSaveGame(ImageSpaceModifierInstanceForm*);
 void* BGSLoadGameBuffer_LoadFormID(void*, void*);
 int BGSLoadGameBuffer_LoadVariableSizedValue(void*);
 void* BGSLoadGameBuffer_LoadDataEndian(void*, void*, int, int);
@@ -1658,11 +1658,11 @@ void BGSSaveLoadGlobalData_LoadEffects(BGSLoadGameBuffer* apLoadGameBuffer)
                 void* pmod = RTDynamicCast(result6, 0, TESForm_RTTI_Type_Descriptor, TESImageSpaceModifier_RTTI_Type_Descriptor, 0);
                 if (pmod != 0)
                 {
-                    Object* pinstance = (Object*)(ImageSpaceModifierInstanceForm_Trigger(pmod, (*(float*)&fstrength), 0));
+                    ImageSpaceModifierInstanceForm* pinstance = (ImageSpaceModifierInstanceForm*)(ImageSpaceModifierInstanceForm_Trigger(pmod, (*(float*)&fstrength), 0));
                     if (pinstance != 0)
                     {
-                        pinstance->m20 = (*(float*)&fage);
-                        pinstance->m24 = uiflags;
+                        pinstance->fAge = (*(float*)&fage);
+                        pinstance->uiFlags = uiflags;
                         if ((uiflags & 2) != 0)
                         {
                             ImageSpaceModifierInstanceForm_SetCrossFadeFromSaveGame(pinstance);
@@ -1907,10 +1907,10 @@ uint32_t BSCRC32_CRC_TESGlobal_BSIntToType(uint64_t* aData, uint32_t aInitialVal
 // @f4 0x140ce71c0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESGlobal_BSTScatterTableScrapAllocator {
 // Bucket of a scatter table keyed by an 8-byte value.
-struct ScatterTableEntry64 {
-    uint64_t key;
+struct BSTScatterTableEntry_TESGlobal_ptr_bool {
+    uint64_t Key;
     uint64_t value;
-    ScatterTableEntry64* next;
+    BSTScatterTableEntry_TESGlobal_ptr_bool* pNext;
 };
 
 // Scatter table header; the entry storage is passed separately.
@@ -1919,35 +1919,35 @@ struct ScatterTable64 {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t pad0C;
-    ScatterTableEntry64* sentinel;
+    BSTScatterTableEntry_TESGlobal_ptr_bool* sentinel;
 };
 
 // src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* arKey)
+bool ScatterTable64_Remove(ScatterTable64* table, BSTScatterTableEntry_TESGlobal_ptr_bool* apTable, uint32_t auiHashValue, const uint64_t* arKey)
 {
     bool removed = false;
     if (apTable) {
-        ScatterTableEntry64* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry64* prev = 0;
+        BSTScatterTableEntry_TESGlobal_ptr_bool* entry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (entry->pNext) {
+            BSTScatterTableEntry_TESGlobal_ptr_bool* prev = 0;
             do {
-                if (entry->key == *arKey) {
-                    ScatterTableEntry64* next = entry->next;
+                if (entry->Key == *arKey) {
+                    BSTScatterTableEntry_TESGlobal_ptr_bool* next = entry->pNext;
                     removed = true;
                     if (next == table->sentinel) {
                         if (prev) {
-                            prev->next = table->sentinel;
+                            prev->pNext = table->sentinel;
                         }
-                        entry->next = 0;
+                        entry->pNext = 0;
                     } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(ScatterTableEntry64), next, sizeof(ScatterTableEntry64));
-                        next->next = 0;
+                        entry->pNext = 0;
+                        memcpy_s(entry, sizeof(BSTScatterTableEntry_TESGlobal_ptr_bool), next, sizeof(BSTScatterTableEntry_TESGlobal_ptr_bool));
+                        next->pNext = 0;
                     }
                     ++table->freeCount;
                 } else {
                     prev = entry;
-                    entry = entry->next;
+                    entry = entry->pNext;
                 }
             } while (!removed && entry != table->sentinel);
         }
@@ -2068,14 +2068,14 @@ public:
     void TESDataHandler_ForEachFormOfType_RevertGlobalsFunctor(ENUM_FORM_ID type, F& functor);
 
     uint8_t pad00[0x68];
-    BSTArray<TESForm*, BSTArrayHeapAllocator> formArrays[0x9f];
+    BSTArray<TESForm*, BSTArrayHeapAllocator> pFormArrayA[0x9f];
 };
 
 // Calls the functor on each form of one type until it says to stop.
 template <>
 void TESDataHandler::TESDataHandler_ForEachFormOfType_RevertGlobalsFunctor<RevertGlobalsFunctor>(ENUM_FORM_ID type, RevertGlobalsFunctor& functor)
 {
-    for (TESForm*& form : formArrays[type]) {
+    for (TESForm*& form : pFormArrayA[type]) {
         if (form && functor(form) == BSContainer::kStop) {
             break;
         }
@@ -2117,7 +2117,7 @@ class TESGlobal : public TESForm
 {
 public:
     // Names inferred from the editor ID and float value record chunks.
-    BSStringT<char, -1, DynamicMemoryManagementPol> formEditorID;
+    BSStringT<char, -1, DynamicMemoryManagementPol> cFormEditorID;
     float fValue;
     bool IsConstant() const { return (iFormFlags & 0x40) != 0; } // name inferred
 };
@@ -2202,43 +2202,43 @@ template void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID, SaveGlobalsFunctor
 // @f4 0x140ce7430  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_TESGlobal_BSTScatterTableScrapAllocator {
 extern "C" void ScrapHeap_Deallocate(void* alloc, void* ptr);
-struct Entry {
+struct BSTScatterTableEntry_TESGlobal_ptr_bool {
     uint64_t key;
     uint64_t val;
-    Entry* next;
+    BSTScatterTableEntry_TESGlobal_ptr_bool* pNext;
 };
-struct Map {
+struct BSTScatterTableBase {
     uint32_t u0;
-    uint32_t cap;
-    uint32_t freeCount;
-    uint32_t cursor;
-    uint64_t u10;
-    void* alloc;
-    Entry* entries;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    uint64_t pTerminator;
+    void* pThreadScrapHeap;
+    BSTScatterTableEntry_TESGlobal_ptr_bool* pTable;
 };
 typedef void (*DestroyFn)(void*, void*);
-void BSTScatterTableBase_KillTable_TESGlobal_BSTScatterTableScrapAllocator(Map* m, DestroyFn aFunctor, bool abFreeMemory) {
-    Entry* pentry = m->entries;
+void BSTScatterTableBase_KillTable_TESGlobal_BSTScatterTableScrapAllocator(BSTScatterTableBase* m, DestroyFn aFunctor, bool abFreeMemory) {
+    BSTScatterTableEntry_TESGlobal_ptr_bool* pentry = m->pTable;
     if (pentry) {
-        uint32_t uisize = m->cap;
+        uint32_t uisize = m->uiSize;
         while (uisize) {
             --uisize;
-            if (pentry->next) {
+            if (pentry->pNext) {
                 aFunctor(&pentry->key, &pentry->val);
-                pentry->next = 0;
+                pentry->pNext = 0;
             }
             ++pentry;
         }
         if (abFreeMemory) {
-            ScrapHeap_Deallocate(m->alloc, m->entries);
-            m->cap = 0;
-            m->entries = 0;
+            ScrapHeap_Deallocate(m->pThreadScrapHeap, m->pTable);
+            m->uiSize = 0;
+            m->pTable = 0;
         }
     } else {
-        m->cap = 0;
+        m->uiSize = 0;
     }
-    m->freeCount = m->cap;
-    m->cursor = m->cap;
+    m->uiFree = m->uiSize;
+    m->uiLastFree = m->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_TESGlobal_BSTScatterTableScrapAllocator
 
@@ -2264,75 +2264,75 @@ bool BGSLoadGameBuffer_LoadFormID_TESImageSpaceModifier(Reader* reader, TESImage
 
 // @f4 0x140ce7530  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_TESGlobal_bool_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor {
-struct HashEntry
+struct BSTScatterTableEntry_TESGlobal_ptr_bool
 {
-    uint64_t key;
-    uint8_t value;
-    HashEntry* next;
+    uint64_t Key;
+    uint8_t Value;
+    BSTScatterTableEntry_TESGlobal_ptr_bool* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_TESGlobal_ptr_bool* pTerminator;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESGlobal_bool(HashTable* table, HashEntry* entries);
+extern BSTScatterTableEntry_TESGlobal_ptr_bool* BSTScatterTableKernel_GetNewEntry_TESGlobal_bool(BSTScatterTableKernel* table, BSTScatterTableEntry_TESGlobal_ptr_bool* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-inline void Fill(HashEntry* entry, HashEntry* next, const uint64_t* key, const uint8_t* value)
+inline void Fill(BSTScatterTableEntry_TESGlobal_ptr_bool* entry, BSTScatterTableEntry_TESGlobal_ptr_bool* next, const uint64_t* key, const uint8_t* value)
 {
-    entry->key = *key;
-    entry->value = *value;
-    entry->next = next;
+    entry->Key = *key;
+    entry->Value = *value;
+    entry->pNext = next;
 }
 
-inline HashEntry* Find(HashTable* table, HashEntry* start, const uint64_t* key)
+inline BSTScatterTableEntry_TESGlobal_ptr_bool* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_TESGlobal_ptr_bool* start, const uint64_t* key)
 {
-    HashEntry* entry = start;
+    BSTScatterTableEntry_TESGlobal_ptr_bool* entry = start;
     do {
-        if (entry->key == *key) {
+        if (entry->Key == *key) {
             return entry;
         }
-        entry = entry->next;
-    } while (entry != table->chainEnd);
+        entry = entry->pNext;
+    } while (entry != table->pTerminator);
     return 0;
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_TESGlobal_bool_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint8_t* aValue)
+bool BSTScatterTableKernel_SetAt_TESGlobal_bool_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_TESGlobal_ptr_bool* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint8_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            Fill(phead, table->chainEnd, aKey, aValue);
-            --table->freeCount;
+        BSTScatterTableEntry_TESGlobal_ptr_bool* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+        if (!phead->pNext) {
+            Fill(phead, table->pTerminator, aKey, aValue);
+            --table->uiFree;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, phead, aKey);
+            BSTScatterTableEntry_TESGlobal_ptr_bool* found = Find(table, phead, aKey);
             if (found) {
-                found->value = *aValue;
+                found->Value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_TESGlobal_bool(table, entries);
+                BSTScatterTableEntry_TESGlobal_ptr_bool* pentry = BSTScatterTableKernel_GetNewEntry_TESGlobal_bool(table, entries);
                 if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-                    HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
+                    BSTScatterTableEntry_TESGlobal_ptr_bool* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == home) {
-                        Fill(pentry, phead->next, aKey, aValue);
-                        phead->next = pentry;
+                        Fill(pentry, phead->pNext, aKey, aValue);
+                        phead->pNext = pentry;
                     } else {
-                        while (home->next != phead) {
-                            home = home->next;
+                        while (home->pNext != phead) {
+                            home = home->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->next = pentry;
-                        Fill(phead, table->chainEnd, aKey, aValue);
+                        home->pNext = pentry;
+                        Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -2368,25 +2368,25 @@ void MemoryManager_UpdateInitState(char* storage, int* flag);
 uint64_t MemoryManager_GetThreadScrapHeap(char* storage);
 
 struct Handle {
-    uint64_t value;
-    uint64_t extra;
+    uint64_t pThreadScrapHeap;
+    uint64_t pTable;
 };
 
-struct Entry {
+struct BSTDefaultScrapScatterTable_TESGlobal_ptr_bool {
     int field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    uint32_t field_0c;
-    const void* field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    const void* pTerminator;
     Handle handle;
 };
 
-Entry* BSTDefaultScrapScatterTable_TESGlobal_bool_ctor(Entry* entry)
+BSTDefaultScrapScatterTable_TESGlobal_ptr_bool* BSTDefaultScrapScatterTable_TESGlobal_bool_ctor(BSTDefaultScrapScatterTable_TESGlobal_ptr_bool* entry)
 {
-    entry->field_10 = BSTScatterTableKernel_deadbeef_TESGlobal_bool;
-    entry->field_04 = 0;
-    entry->field_08 = 0;
-    entry->field_0c = 0;
+    entry->pTerminator = BSTScatterTableKernel_deadbeef_TESGlobal_bool;
+    entry->uiSize = 0;
+    entry->uiFree = 0;
+    entry->uiLastFree = 0;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -2433,25 +2433,25 @@ void MemoryManager_UpdateInitState(char* storage, int* flag);
 uint64_t MemoryManager_GetThreadScrapHeap(char* storage);
 
 struct Handle {
-    uint64_t value;
-    uint64_t extra;
+    uint64_t pThreadScrapHeap;
+    uint64_t pTable;
 };
 
-struct Entry {
+struct BSTScatterTableBase {
     int field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    uint32_t field_0c;
-    const void* field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    const void* pTerminator;
     Handle handle;
 };
 
-Entry* BSTScatterTableBase_ctor_TESGlobal(Entry* entry)
+BSTScatterTableBase* BSTScatterTableBase_ctor_TESGlobal(BSTScatterTableBase* entry)
 {
-    entry->field_10 = BSTScatterTableKernel_deadbeef_TESGlobal_bool;
-    entry->field_04 = 0;
-    entry->field_08 = 0;
-    entry->field_0c = 0;
+    entry->pTerminator = BSTScatterTableKernel_deadbeef_TESGlobal_bool;
+    entry->uiSize = 0;
+    entry->uiFree = 0;
+    entry->uiLastFree = 0;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -2518,25 +2518,25 @@ struct Entry {
     void* field_10;
 };
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
-    void* field_10;
-    void* allocator;
-    Entry* entries;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
+    void* pThreadScrapHeap;
+    Entry* pTable;
 };
 
 void BSTScatterTableKernel_NoOpFunctor_TESGlobal_bool(void* entry, void* field);
 void ScrapHeap_Deallocate(void* allocator, void* memory);
 
 // Generic: releases the entries of a table and its storage, then clears the table.
-void BSTScatterTableBase_dtor_TESGlobal_bool(Table* table)
+void BSTScatterTableBase_dtor_TESGlobal_bool(BSTScatterTableBase* table)
 {
-    Entry* entry = table->entries;
+    Entry* entry = table->pTable;
     if (entry) {
-        uint32_t remaining = table->count;
+        uint32_t remaining = table->uiSize;
         if (remaining != 0) {
             do {
                 --remaining;
@@ -2547,16 +2547,16 @@ void BSTScatterTableBase_dtor_TESGlobal_bool(Table* table)
                 ++entry;
             } while (remaining != 0);
         }
-        ScrapHeap_Deallocate(table->allocator, table->entries);
-        table->count = 0;
-        table->field_08 = 0;
-        table->entries = 0;
-        table->field_0c = 0;
+        ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
+        table->uiSize = 0;
+        table->uiFree = 0;
+        table->pTable = 0;
+        table->uiLastFree = 0;
         return;
     }
-    table->count = 0;
-    table->field_08 = 0;
-    table->field_0c = 0;
+    table->uiSize = 0;
+    table->uiFree = 0;
+    table->uiLastFree = 0;
 }
 }   // namespace ns_BSTScatterTableBase_dtor_TESGlobal_bool
 
@@ -2571,12 +2571,12 @@ struct PointerTableEntry {
 // src: reasoned name; storage used by the insertion and growth operations.
 struct PointerTable {
     uint64_t hashPolicy;
-    uint32_t capacity;
-    uint32_t freeCount;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint32_t freeOffset;
     uint32_t generation;
-    void* sentinel;
-    void* entries;
+    void* pThreadScrapHeap;
+    void* pTable;
 };
 
 // src: reasoned name; the table follows the owning object's header.
@@ -2587,7 +2587,7 @@ struct PointerTableOwner {
 
 // src: reasoned name; indirect access to the table owner.
 struct PointerTableHandle {
-    PointerTableOwner* owner;
+    PointerTableOwner* rGlobalsMap;
 };
 
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* value, uint32_t seed);
@@ -2601,13 +2601,13 @@ uint32_t AddToGlobalsMapFunctor_operator_call(PointerTableHandle* handle, void* 
     PointerTableEntry pglobal;
     pglobal.value = value;
     if (value) {
-        PointerTable* table = &handle->owner->table;
+        PointerTable* table = &handle->rGlobalsMap->table;
         bool insert = true;
         uint32_t hashValue;
         bool position;
         BSCRC32_GenerateCRC_uint64(&hashValue, value, 0);
         uint32_t hash = hashValue;
-        while (!BSTScatterTableKernel_SetAt_TESGlobal_bool_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(table, table->entries, hash, &pglobal, &insert, &position)) {
+        while (!BSTScatterTableKernel_SetAt_TESGlobal_bool_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(table, table->pTable, hash, &pglobal, &insert, &position)) {
             BSTScatterTableBase_Rehash_TESGlobal_bool(table);
         }
     }
@@ -2633,7 +2633,7 @@ namespace ns_SaveGlobalsFunctor_operator_call {
 struct Object
 {
     uint8_t pad0[0x10]; // +0x0
-    uint32_t flags; // +0x10
+    uint32_t iFormFlags; // +0x10
     uint8_t pad14[0x1c]; // +0x14
     float fvalue; // +0x30
 };
@@ -2642,14 +2642,14 @@ struct Buffer
 {
     uint8_t pad0[8]; // +0x0
     void* data; // +0x8
-    uint32_t capacity; // +0x10
-    uint32_t pos; // +0x14
+    uint32_t iBufferSize; // +0x10
+    uint32_t iBufferPosition; // +0x14
 };
 
 struct Functor
 {
-    Buffer* buffer; // +0x0
-    uint32_t count; // +0x8
+    Buffer* apSaveGameBuffer; // +0x0
+    uint32_t uiSaveGameCount; // +0x8
 };
 
 struct FloatHolder
@@ -2662,23 +2662,23 @@ void* BGSSaveGameBuffer_ExpandBuffer(void*, int);
 
 int SaveGlobalsFunctor_operator_call(Functor* self, Object* apForm)
 {
-    unsigned int rawflags = apForm->flags;
+    unsigned int rawflags = apForm->iFormFlags;
     unsigned int shifted = rawflags >> (unsigned char)6;
     unsigned char bit = (unsigned char)((unsigned char)shifted & (unsigned char)1);
     if (bit == 0)
     {
-        BGSSaveGameBuffer_SaveFormID_TESForm(self->buffer, apForm, 0);
+        BGSSaveGameBuffer_SaveFormID_TESForm(self->apSaveGameBuffer, apForm, 0);
         float fvalue = apForm->fvalue;
         FloatHolder holder;
         holder.value = fvalue;
-        Buffer* buffer = self->buffer;
-        uint32_t newpos = buffer->pos + 4;
-        if (newpos > buffer->capacity)
+        Buffer* buffer = self->apSaveGameBuffer;
+        uint32_t newpos = buffer->iBufferPosition + 4;
+        if (newpos > buffer->iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(buffer, (int)newpos);
-        uint32_t pos = buffer->pos;
+        uint32_t pos = buffer->iBufferPosition;
         *(float*)(pos + (uintptr_t)buffer->data) = fvalue;
-        buffer->pos = newpos;
-        ++self->count;
+        buffer->iBufferPosition = newpos;
+        ++self->uiSaveGameCount;
     }
     return BSContainer::Continue;
 }
@@ -2710,17 +2710,17 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TESGlobal_bool(void** self, uint
 // @f4 0x140ce7ea0  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<TESGlobal*, bool>: one slot of the hash table.
 struct TESGlobalBoolEntry {
-    void* key;
-    bool value;
-    TESGlobalBoolEntry* next;
+    void* Key;
+    bool Value;
+    TESGlobalBoolEntry* pNext;
 };
 
 // BSTScatterTableKernel for keys TESGlobal* and values bool: the counts of a hash table.
 struct TESGlobalBoolEntryKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
     TESGlobalBoolEntry* GetNewEntry(TESGlobalBoolEntry* apTable);
@@ -2730,15 +2730,15 @@ struct TESGlobalBoolEntryKernel {
 TESGlobalBoolEntry* TESGlobalBoolEntryKernel::GetNewEntry(TESGlobalBoolEntry* apTable)
 {
     TESGlobalBoolEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -2770,13 +2770,13 @@ struct C {
     long long unk00;
     long long unk08;
     long long unk10;
-    long long unk18;
-    float unk20;
+    long long spTarget;
+    float fAge;
 };
 
 float ImageSpaceModifierInstance_QAge(C* self)
 {
-    return self->unk20;
+    return self->fAge;
 }
 
 // @f4 0x140ce7fd0  shared/tesforms/world/ImageSpaceModifierInstance.h:101
@@ -2784,18 +2784,18 @@ struct UnknownRecord
 {
     int unk00;
     int unk04;
-    int unk08;
+    int m_uiRefCount;
     int unk0c;
-    int unk10;
+    int fStrength;
     int unk14;
     int unk18;
     int unk1c;
-    int unk20;
-    int unk24;
+    int fAge;
+    int uiFlags;
 };
 int ImageSpaceModifierInstance_QFlags(const UnknownRecord* record)
 {
-    return record->unk24;
+    return record->uiFlags;
 }
 
 // @f4 0x140ce7fe0  bscore/BSTScatterTable.h:1615
@@ -2860,13 +2860,13 @@ bool ImageSpaceModifierInstance_QPermanent(const Record* record)
 // @f4 0x140ce8010  shared/tesforms/world/ImageSpaceModifierInstance.h:66
 struct Self {
     void* f000; void* f008;
-    float value;
+    float fStrength;
 };
 
 // src: reasoned - field accessor at offset 0x10
 float ImageSpaceModifierInstance_QStrength(Self* self)
 {
-    return self->value;
+    return self->fStrength;
 }
 
 // @f4 0x140ce8020  bscore/BSTScatterTable.h:163
@@ -2887,87 +2887,87 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_TE
 
 // @f4 0x140ce8030  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_TESGlobal_bool_QValue {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+struct BSTScatterTableDefaultKVStorage_TESGlobal_ptr_bool {
+    uint64_t Key;
+    uint8_t Value;
 };
 
-void* BSTScatterTableDefaultKVStorage_TESGlobal_bool_QValue(UnkObject* self) {
-    return &self->unk08;
+void* BSTScatterTableDefaultKVStorage_TESGlobal_bool_QValue(BSTScatterTableDefaultKVStorage_TESGlobal_ptr_bool* self) {
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_TESGlobal_bool_QValue
 
 // @f4 0x140ce8040  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_TESGlobal_bool {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+struct BSTScatterTableEntry_TESGlobal_ptr_bool {
+    uint64_t Key;
+    uint8_t Value;
 };
 
-void* BSTScatterTableEntry_QValue_TESGlobal_bool(UnkObject* self) {
-    return &self->unk08;
+void* BSTScatterTableEntry_QValue_TESGlobal_bool(BSTScatterTableEntry_TESGlobal_ptr_bool* self) {
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_TESGlobal_bool
 
 // @f4 0x140ce8050  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_TESGlobal_bool {
 // Element of the hashed array (0x18 bytes).
-struct Node {
-    void* key;
+struct BSTScatterTableEntry_TESGlobal_ptr_bool {
+    void* Key;
     void* f08;
-    void* f10;
+    void* pNext;
 };
 
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSTScatterTableBase {
 public:
     uint32_t unk00;         // +0x00
-    uint32_t f04;           // +0x04 count
-    uint32_t f08;           // +0x08
-    uint32_t f0c;           // +0x0c
+    uint32_t uiSize;           // +0x04 count
+    uint32_t uiFree;           // +0x08
+    uint32_t uiLastFree;           // +0x0c
     uint32_t unk10;         // +0x10
     uint32_t unk14;         // +0x14
-    void* f18;              // +0x18 allocator context
-    Node* f20;     // +0x20 data
+    void* pThreadScrapHeap;              // +0x18 allocator context
+    BSTScatterTableEntry_TESGlobal_ptr_bool* pTable;     // +0x20 data
 
     void BSTScatterTableBase_Rehash_TESGlobal_bool();
 };
 
 extern void* ScrapHeap_Allocate(void*, uint64_t, int);
 extern void BSCRC32_GenerateCRC_uint64(int*, void*, int);
-extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESGlobal(Cls*, Node*, int, Node*);
+extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESGlobal(BSTScatterTableBase*, BSTScatterTableEntry_TESGlobal_ptr_bool*, int, BSTScatterTableEntry_TESGlobal_ptr_bool*);
 extern void ScrapHeap_Deallocate(void*, void*);
 
-void Cls::BSTScatterTableBase_Rehash_TESGlobal_bool()
+void BSTScatterTableBase::BSTScatterTableBase_Rehash_TESGlobal_bool()
 {
-    uint32_t count = f04;
-    Node* old = f20;
+    uint32_t count = uiSize;
+    BSTScatterTableEntry_TESGlobal_ptr_bool* old = pTable;
     uint32_t cap = count ? count * 2 : 8;
-    Node* data = (Node*)ScrapHeap_Allocate(f18, (uint64_t)cap * sizeof(Node), 16);
-    f04 = cap;
-    f08 = cap;
-    f20 = data;
-    f0c = cap;
+    BSTScatterTableEntry_TESGlobal_ptr_bool* data = (BSTScatterTableEntry_TESGlobal_ptr_bool*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)cap * sizeof(BSTScatterTableEntry_TESGlobal_ptr_bool), 16);
+    uiSize = cap;
+    uiFree = cap;
+    pTable = data;
+    uiLastFree = cap;
     if (data) {
-        Node* q = data;
+        BSTScatterTableEntry_TESGlobal_ptr_bool* q = data;
         for (uint32_t i = cap; i != 0; --i) {
-            q->f10 = 0;
+            q->pNext = 0;
             ++q;
         }
     }
     if (old) {
-        Node* p = old;
+        BSTScatterTableEntry_TESGlobal_ptr_bool* p = old;
         uint32_t i = count;
         while (i != 0) {
             --i;
-            if (p->f10) {
+            if (p->pNext) {
                 int h;
-                BSCRC32_GenerateCRC_uint64(&h, p->key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESGlobal(this, f20, h, p);
+                BSCRC32_GenerateCRC_uint64(&h, p->Key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESGlobal(this, pTable, h, p);
             }
             ++p;
         }
-        ScrapHeap_Deallocate(f18, old);
+        ScrapHeap_Deallocate(pThreadScrapHeap, old);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_TESGlobal_bool
@@ -3033,34 +3033,34 @@ bool BSTScatterTableBase_RemoveImpl_TESGlobal_BSTScatterTableScrapAllocator(Hash
 
 // @f4 0x140ce8200  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESGlobal {
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_TESGlobal_bool(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_TESGlobal_bool(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESGlobal(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESGlobal(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_TESGlobal_bool(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -3072,7 +3072,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESGlobal(ScatterTable* t
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }

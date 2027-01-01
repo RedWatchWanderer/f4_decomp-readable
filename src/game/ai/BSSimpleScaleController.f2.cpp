@@ -33,10 +33,10 @@ struct ScaledObject {
     float unk54;
     float unk58;
     float unk5C;
-    float unk60;
-    float unk64;
-    float unk68;
-    float scale;  // 6C
+    float m_kLocal_m_Translate_x;
+    float m_kLocal_m_Translate_y;
+    float m_kLocal_m_Translate_z;
+    float m_kLocal_m_fScale;  // 6C
 };
 
 // src: RTTI (.?AVBSSimpleScaleController@@); fields from this function
@@ -74,9 +74,9 @@ void Update(BSSimpleScaleController* controller)
         return;
     }
     if (controller->endTime == controller->startTime) {
-        ptarget->scale = fabsf(controller->endScale);
+        ptarget->m_kLocal_m_fScale = fabsf(controller->endScale);
     } else {
         float t = (now - controller->startTime) / (controller->endTime - controller->startTime);
-        ptarget->scale = fabsf(t * (controller->endScale - controller->startScale) + controller->startScale);
+        ptarget->m_kLocal_m_fScale = fabsf(t * (controller->endScale - controller->startScale) + controller->startScale);
     }
 }

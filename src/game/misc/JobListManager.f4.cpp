@@ -358,8 +358,8 @@ public:
 
 struct BSEventFlag
 {
-    BSEventFlag(int manualReset, int initialState) : handle(CreateEventA(0, manualReset, initialState, 0)) {}
-    void* handle;
+    BSEventFlag(int manualReset, int initialState) : hEvent(CreateEventA(0, manualReset, initialState, 0)) {}
+    void* hEvent;
 };
 
 namespace JobListManager {

@@ -461,7 +461,7 @@ public:
     char m_pad14[0x28 - 0x14];
     Listener* m_listener;                   // +0x28
     char m_pad30[0x68 - 0x30];
-    hkArray<ContactPointInfo, hkContainerHeapAllocator> m_contactPointInfo;  // +0x68
+    hkArray<ContactPointInfo, hkContainerHeapAllocator> m_manifold;  // +0x68
     char m_pad78[0x80 - 0x78];
 };
 
@@ -502,7 +502,7 @@ namespace bhkCharRigidBodyManager
     struct ThreadLocalCharRBDeferredCmds
     {
         char pad0[0x18];
-        BSTArray<DeferredContact, BSTAlignedHeapArrayAllocator<16> > Contacts;  // +0x18
+        BSTArray<DeferredContact, BSTAlignedHeapArrayAllocator<16> > AddConstraintImmCmdA;  // +0x18
     };
 }
 
@@ -514,12 +514,12 @@ public:
 
     __forceinline void QueueContact(const ContactPointInfo& arInfo, hknpSolverData* apCollideOut, float afFriction)
     {
-        pDeferredCommands->Contacts.Add(bhkCharRigidBodyManager::DeferredContact(arInfo, apCollideOut, m_bodyId, afFriction));
+        pDeferredCommands->AddConstraintImmCmdA.Add(bhkCharRigidBodyManager::DeferredContact(arInfo, apCollideOut, m_bodyId, afFriction));
     }
 
     __forceinline void QueueContact(const ContactPointInfo& arInfo, hknpSolverData* apCollideOut)
     {
-        pDeferredCommands->Contacts.Add(bhkCharRigidBodyManager::DeferredContact(arInfo, apCollideOut, m_bodyId));
+        pDeferredCommands->AddConstraintImmCmdA.Add(bhkCharRigidBodyManager::DeferredContact(arInfo, apCollideOut, m_bodyId));
     }
 
     hkArray<ContactPointInfo, hkContainerHeapAllocator> StairContactA;        // +0x80
@@ -537,9 +537,9 @@ void hknpBSCharacterRigidBody::BetweenPhysicsCollideAndSolve(hknpWorld*, hknpSol
     blockingMaterial.m_dynamicFriction.setZero();
     blockingMaterial.m_staticFriction.setZero();
 
-    for (int i = 0; i < m_contactPointInfo.getSize(); ++i)
+    for (int i = 0; i < m_manifold.getSize(); ++i)
     {
-        const ContactPointInfo& info = m_contactPointInfo[i];
+        const ContactPointInfo& info = m_manifold[i];
         if (info.m_contactType == 1)
             QueueContact(info, apCollideOut, 0.0f);
     }
@@ -550,7 +550,7 @@ void hknpBSCharacterRigidBody::BetweenPhysicsCollideAndSolve(hknpWorld*, hknpSol
         const ContactPointInfo& info = arNewContacts[i];
         if (m_listener && !m_listener->filterContactPoint(this, info))
             continue;
-        m_contactPointInfo.pushBack(info);
+        m_manifold.pushBack(info);
         QueueContact(info, apCollideOut);
     }
 }
@@ -563,8 +563,8 @@ namespace ns_bhkCharacterRigidBody_dtor {
 extern long NiRefObject_ms_uiObjects;extern unsigned bhkCharacterRigidBody_uiCountS;
 class NiRefObject{public:virtual ~NiRefObject(){_InterlockedDecrement(&NiRefObject_ms_uiObjects);}long refs;unsigned fC;};class NiObject:public NiRefObject{public:virtual ~NiObject(){}};
 class hkReferencedObject{public:virtual void slot0();virtual void slot1();virtual void getClassType();virtual void Release();union Count{long bits;struct{unsigned short references,size;}words;struct{unsigned references:16;unsigned size:16;}fields;}count;void hknpCharacterRigidBody_setListener(void*);void AddReference(){if(count.words.size){long before,after;do{before=count.bits;Count next;next.bits=before;++next.fields.references;after=next.bits;}while(_InterlockedCompareExchange(&count.bits,after,before)!=before);}}void RemoveReference(){if(count.words.size){long before,after;do{before=count.bits;Count next;next.bits=before;--next.fields.references;after=next.bits;}while(_InterlockedCompareExchange(&count.bits,after,before)!=before);if((unsigned short)after==0)Release();}}};
-template<class T>class hkRefPtr{public:T*value;void Reset(){if(value)value->RemoveReference();value=0;}~hkRefPtr(){Reset();}};class bhkCharacterRigidBody:public NiObject{public:hkRefPtr<hkReferencedObject>spCharRigidObject;virtual ~bhkCharacterRigidBody();};
-bhkCharacterRigidBody::~bhkCharacterRigidBody(){if(spCharRigidObject.value)spCharRigidObject.value->hknpCharacterRigidBody_setListener(0);spCharRigidObject.Reset();--bhkCharacterRigidBody_uiCountS;}
+template<class T>class hkRefPtr{public:T*m_pntr;void Reset(){if(m_pntr)m_pntr->RemoveReference();m_pntr=0;}~hkRefPtr(){Reset();}};class bhkCharacterRigidBody:public NiObject{public:hkRefPtr<hkReferencedObject>spCharRigidObject;virtual ~bhkCharacterRigidBody();};
+bhkCharacterRigidBody::~bhkCharacterRigidBody(){if(spCharRigidObject.m_pntr)spCharRigidObject.m_pntr->hknpCharacterRigidBody_setListener(0);spCharRigidObject.Reset();--bhkCharacterRigidBody_uiCountS;}
 }   // namespace ns_bhkCharacterRigidBody_dtor
 
 // @f4 0x141e1e8c0  bshavok/bhkCharacterRigidBody.cpp:54
@@ -594,7 +594,7 @@ private:
     std::aligned_storage<0x90, 16>::type m_characterState; // src: reasoned opaque character state
 
 public:
-    bhkCharacterRigidBody* m_owner; // src: reasoned from the back pointer set during initialization
+    bhkCharacterRigidBody* m_userData; // src: reasoned from the back pointer set during initialization
 
 private:
     std::aligned_storage<0x10, 16>::type m_extensionState; // src: reasoned opaque derived state
@@ -641,7 +641,7 @@ void bhkCharacterRigidBody::Init(const bhkCharacterRigidBodyCinfo& arInfo)
     AutoMemContext context(MEM_CONTEXT_CHARACTER_RIGID_BODY);
 
     hknpBSCharacterRigidBody* pnprigidBody = new hknpBSCharacterRigidBody(arInfo);
-    pnprigidBody->m_owner = this;
+    pnprigidBody->m_userData = this;
     spCharRigidObject.setAndDontIncrementRefCount(pnprigidBody);
 }
 }   // namespace ns_bhkCharacterRigidBody_Init

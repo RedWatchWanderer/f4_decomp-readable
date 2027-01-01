@@ -215,7 +215,7 @@ class BSHandleRefObject {
     }
 };
 
-struct ObjectRefHandle {
+struct BSPointerHandle_TESObjectREFR {
     unsigned int iBits;
 };
 
@@ -323,13 +323,13 @@ class hknpCharacterContext {
 
 class bhkCharacterStateChangeEvent {
   public:
-    hknpCharacterState::hknpCharacterStateType eOldState;
-    hknpCharacterState::hknpCharacterStateType eNewState;
+    hknpCharacterState::hknpCharacterStateType eFromState;
+    hknpCharacterState::hknpCharacterStateType eToState;
 };
 
 class bhkNPCollisionObject : public NiRefObject {
   public:
-    NiAVObject *m_pSceneObject; // 0x10
+    NiAVObject *m_pkSceneObject; // 0x10
     CFilter GetCollisionFilterInfo() const;
     bool GetTransform(hkTransformf &arTransf) const;
     bool SetTransform(const hkTransformf &arTransf);
@@ -486,22 +486,22 @@ class NiUpdateData {
 // Q14: constructor initializes closure fields directly, eliminating 5 assignment temps so fWater stays in Pool #1.
 struct DeadHavokParams {
     bhkWorld *pWorld;
-    unsigned int uiGroup;
-    bool bFlag;
+    unsigned int uigroup;
+    bool applyVelToActorWithoutPose;
     hkVector4f *pInitialVel;
     NiUpdateData *pNiUpdateData;
     DeadHavokParams(bhkWorld *w, unsigned int g, bool f, hkVector4f *v, NiUpdateData *u)
-        : pWorld(w), uiGroup(g), bFlag(f), pInitialVel(v), pNiUpdateData(u) {}
+        : pWorld(w), uigroup(g), applyVelToActorWithoutPose(f), pInitialVel(v), pNiUpdateData(u) {}
 };
 
 struct LiveHavokParams {
-    int *pMotionPropId;
-    int *pDefaultLayer;
-    unsigned int *pDefaultActorGroup;
-    bool *pRagdollWithNoInitialPose;
-    NiUpdateData *pNiUpdateData;
-    hkVector4f *pInitialVel;
-    void *pWorldBase;
+    int *motionPropId;
+    int *edefaultLayer;
+    unsigned int *defaultActorGroup;
+    bool *ragdollWithNoInitialPose;
+    NiUpdateData *updateData;
+    hkVector4f *initialVel;
+    void *bodyManager;
 };
 
 struct EmptyInteractionLambda {};
@@ -532,7 +532,7 @@ extern void BSTEventSource_bhkCharacterMoveFinishEvent_RegisterSink(void *self, 
 extern void BSTEventSource_bhkCharacterStateChangeEvent_RegisterSink(void *self, void *pSink);
 extern void BSTEventSource_bhkCharacterStateChangeEvent_Notify(void *self, const bhkCharacterStateChangeEvent &arEvent);
 extern void BipedAnim_InitHavok(BipedAnim *&apBiped, int aeBipedObject, NiAVObject *ap3d);
-extern ObjectRefHandle *AIProcess_GetOccupiedFurniture(const AIProcess *self, ObjectRefHandle *apRet);
+extern BSPointerHandle_TESObjectREFR *AIProcess_GetOccupiedFurniture(const AIProcess *self, BSPointerHandle_TESObjectREFR *apRet);
 struct HandleEntry {
     unsigned int iHandleEntryBits;
     NiPointer<BSHandleRefObject> spPointer;
@@ -540,7 +540,7 @@ struct HandleEntry {
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 // @f4-second-body 0x14000ac90
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ObjectRefHandle &aHandle, NiPointer<TESObjectREFR> &spOut) {
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle_TESObjectREFR &aHandle, NiPointer<TESObjectREFR> &spOut) {
     const unsigned int iBits = aHandle.iBits;
     if (iBits) {
         const unsigned int iIndex = iBits & 0x1fffff;
@@ -654,20 +654,20 @@ static __forceinline void ForEachAnimationGraph(Holder &arHolder, RagdollSystemU
 // Our helper name: starts the live-actor Havok setup with its closure.
 static __forceinline void InitLiveHavok(NiAVObject *apRoot, int *apMotionPropId, int *apLayer, unsigned int *apGroup, bool *apNoPose, NiUpdateData *apUpdate, hkVector4f *apVel, void *apWorldBase) {
     LiveHavokParams params;
-    params.pMotionPropId = apMotionPropId;
-    params.pDefaultLayer = apLayer;
-    params.pDefaultActorGroup = apGroup;
-    params.pRagdollWithNoInitialPose = apNoPose;
-    params.pNiUpdateData = apUpdate;
-    params.pInitialVel = apVel;
-    params.pWorldBase = apWorldBase;
+    params.motionPropId = apMotionPropId;
+    params.edefaultLayer = apLayer;
+    params.defaultActorGroup = apGroup;
+    params.ragdollWithNoInitialPose = apNoPose;
+    params.updateData = apUpdate;
+    params.initialVel = apVel;
+    params.bodyManager = apWorldBase;
     BSVisit_TraverseScenegraphNPCollision_lambda_547add61(apRoot, &params);
 }
 
 // Our helper name: the reference for the furniture the process is using.
 static __forceinline NiPointer<TESObjectREFR> GetCurrentFurniture(const AIProcess *apProcess) {
-    ObjectRefHandle hFurniture;
-    ObjectRefHandle *pHandle = AIProcess_GetOccupiedFurniture(apProcess, &hFurniture);
+    BSPointerHandle_TESObjectREFR hFurniture;
+    BSPointerHandle_TESObjectREFR *pHandle = AIProcess_GetOccupiedFurniture(apProcess, &hFurniture);
     NiPointer<TESObjectREFR> spRef;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(*pHandle, spRef);
     return spRef;
@@ -823,7 +823,7 @@ void Actor::InitHavok() {
         pPoseBound->SetTransform(poseBoundTransf);
     }
 
-    NiAVObject *pOldNiObj = pCharCtrl->m_pSceneObject;
+    NiAVObject *pOldNiObj = pCharCtrl->m_pkSceneObject;
     bool bShouldRagdoll = ShouldBeRagdolled();
     BSTSmartPointer<bhkRagdollPenetrationUtil> spragdollPenUtil;
     if (bShouldRagdoll && pCurrentProcess && pCurrentProcess->GetRagdollPenetrationUtil(spragdollPenUtil)) {
@@ -918,8 +918,8 @@ void Actor::InitHavok() {
     hknpCharacterState::hknpCharacterStateType eNewState = pCharCtrl->Context.getState();
     if (eOldState != hknpCharacterState::HK_CHARACTER_INVALID && eOldState != eNewState) {
         bhkCharacterStateChangeEvent stateChange;
-        stateChange.eOldState = eOldState;
-        stateChange.eNewState = eNewState;
+        stateChange.eFromState = eOldState;
+        stateChange.eToState = eNewState;
         BSTEventSource_bhkCharacterStateChangeEvent_Notify(pCharCtrl->stateChangeSource, stateChange);
     }
 
@@ -1467,23 +1467,23 @@ struct MovementHandlerOutputDataSmallDelta {
 };
 
 struct MovementTweenerOutputData {
-    MovementTweenerOutputData() : additiveVelocity(NiPoint3_ZERO), additiveRotation(NiPoint3_ZERO) {}
+    MovementTweenerOutputData() : Velocity(NiPoint3_ZERO), RotationSpeed(NiPoint3_ZERO) {}
 
-    NiPoint3 additiveVelocity;
-    NiPoint3 additiveRotation;
+    NiPoint3 Velocity;
+    NiPoint3 RotationSpeed;
 };
 
 struct ActorMovementData {
     ActorMovementData()
-        : movementAngles(NiPoint3_ZERO), rotationSpeed(NiPoint3_ZERO), speed(0.0f), additiveVelocity(NiPoint3_ZERO),
-          additiveRotation(NiPoint3_ZERO)
+        : HandlerData_MovementRotation(NiPoint3_ZERO), HandlerData_RotationSpeed(NiPoint3_ZERO), HandlerData_fMovementSpeed(0.0f), TweenerData_Velocity(NiPoint3_ZERO),
+          TweenerData_RotationSpeed(NiPoint3_ZERO)
     {}
 
-    NiPoint3A movementAngles;
-    NiPoint3A rotationSpeed;
-    float speed;
-    __declspec(align(16)) NiPoint3 additiveVelocity;
-    NiPoint3 additiveRotation;
+    NiPoint3A HandlerData_MovementRotation;
+    NiPoint3A HandlerData_RotationSpeed;
+    float HandlerData_fMovementSpeed;
+    __declspec(align(16)) NiPoint3 TweenerData_Velocity;
+    NiPoint3 TweenerData_RotationSpeed;
 };
 
 extern const BSFixedString FixedStrings_strSpeed;
@@ -1704,15 +1704,15 @@ void Actor::UpdateMovement_Primary(float afTimeDelta)
             if (pCurrentProcess)
                 pCurrentProcess->SetAnimationSpeed(data.speed);
             GetMovementVirtuals().ModifyMovementData(this, afTimeDelta, moveDelta, angleDelta);
-            moveDelta += tweenerOutput.additiveVelocity * afTimeDelta;
-            angleDelta += tweenerOutput.additiveRotation * afTimeDelta;
+            moveDelta += tweenerOutput.Velocity * afTimeDelta;
+            angleDelta += tweenerOutput.RotationSpeed * afTimeDelta;
         } else {
             ActorMovementData moveData;
-            moveData.movementAngles = data.movementAngles;
-            moveData.rotationSpeed = data.rotationSpeed;
-            moveData.speed = data.speed;
-            moveData.additiveVelocity = tweenerOutput.additiveVelocity;
-            moveData.additiveRotation = tweenerOutput.additiveRotation;
+            moveData.HandlerData_MovementRotation = data.movementAngles;
+            moveData.HandlerData_RotationSpeed = data.rotationSpeed;
+            moveData.HandlerData_fMovementSpeed = data.speed;
+            moveData.TweenerData_Velocity = tweenerOutput.Velocity;
+            moveData.TweenerData_RotationSpeed = tweenerOutput.RotationSpeed;
             pCurrentProcess->SetMovementOutputData(moveData);
         }
     } else if (bknockDownDelta) {
@@ -1743,16 +1743,16 @@ public:
 };
 class __declspec(align(16)) NiMatrix3 {
 public:
-    NiPoint4 entry[3];
+    NiPoint4 m_pEntry[3];
 };
 
 extern void DirectX_XMScalarSinCos(float *pSin, float *pCos, float Value) throw();
 extern const __m128 DirectX_g_XMNegateX;
 extern const __m128 DirectX_g_XMIdentityR2;
 static inline void XMStoreFloat3x4A(NiMatrix3 *pDestination, const XMMATRIX &M) {
-    _mm_store_ps(&pDestination->entry[0].v.x, M.r[0]);
-    _mm_store_ps(&pDestination->entry[1].v.x, M.r[1]);
-    _mm_store_ps(&pDestination->entry[2].v.x, M.r[2]);
+    _mm_store_ps(&pDestination->m_pEntry[0].v.x, M.r[0]);
+    _mm_store_ps(&pDestination->m_pEntry[1].v.x, M.r[1]);
+    _mm_store_ps(&pDestination->m_pEntry[2].v.x, M.r[2]);
 }
 static inline XMMATRIX XMMatrixRotationZ(float Angle) {
     float fSinAngle, fCosAngle;
@@ -1788,14 +1788,14 @@ public:
 };
 
 template <class T> struct BSTSmartPointer {
-    T *pObject;
-    BSTSmartPointer() : pObject(0) {}
+    T *pPtr;
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer() {
-        T *p = pObject;
+        T *p = pPtr;
         if (p && _InterlockedDecrement(&p->uiRefCount) == 0)
             delete p;
     }
-    T *operator->() const { return pObject; }
+    T *operator->() const { return pPtr; }
 };
 
 class AIProcess;
@@ -1812,10 +1812,10 @@ extern void AIProcess_SetDyingTimer(AIProcess *self, float afTimer) throw();
 extern float fDyingTimer_uValue_str;
 
 struct RagdollInstantData {
-    Actor *pActor;
-    bool b0;
-    bool b1;
-    bool b2;
+    Actor *pTarget;
+    bool bChangeMotionOnAttachments;
+    bool bSetUnlockedBoneConstraintsEnabled;
+    bool bWarnOnFailure;
 };
 extern void Actor_RagdollInstant(Actor *self, const RagdollInstantData &arData) throw();
 
@@ -1855,7 +1855,7 @@ void Actor::PotentiallyFixRagdollState() {
         if (p3dObj) {
             BSTSmartPointer<bhkRagdollPenetrationUtil> spragdollPenUtil;
             if (pCurrentProcess && AIProcess_GetRagdollPenetrationUtil(pCurrentProcess, spragdollPenUtil))
-                bhkRagdollPenetrationUtil_Initialize(spragdollPenUtil.pObject, p3dObj, GetCollisionGroup());
+                bhkRagdollPenetrationUtil_Initialize(spragdollPenUtil.pPtr, p3dObj, GetCollisionGroup());
             vtable->SetLifeState(this, 1);
             bhkNPCollisionObject *controller = pCurrentProcess ? AIProcess_GetCharController(pCurrentProcess) : 0;
             if (controller)
@@ -1865,10 +1865,10 @@ void Actor::PotentiallyFixRagdollState() {
             vtable->AddChange(this, 4);
             AIProcess_ComputeLastTimeProcessed(pCurrentProcess);
             RagdollInstantData data;
-            data.b0 = false;
-            data.b1 = false;
-            data.b2 = true;
-            data.pActor = this;
+            data.bChangeMotionOnAttachments = false;
+            data.bSetUnlockedBoneConstraintsEnabled = false;
+            data.bWarnOnFailure = true;
+            data.pTarget = this;
             Actor_RagdollInstant(this, data);
             AIProcess_SetDyingTimer(pCurrentProcess, fDyingTimer_uValue_str);
             m_uFlags &= ~0x800u;
@@ -1901,12 +1901,12 @@ class NiAVObject
 public:
     struct NiUpdateData
     {
-        NiUpdateData(float afTime, unsigned int auiFlags) : fTime(afTime), pCamera(0), uiFlags(auiFlags), uiUpdateFlags(0), uiRenderObjects(0) {}
+        NiUpdateData(float afTime, unsigned int auiFlags) : fTime(afTime), pCamera(0), Flags(auiFlags), RenderObjects(0), FadeNodeDepth(0) {}
         float fTime;                    // 00
         NiCamera* pCamera;              // 08
-        unsigned int uiFlags;           // 10
-        unsigned int uiUpdateFlags;     // 14
-        unsigned int uiRenderObjects;   // 18
+        unsigned int Flags;           // 10
+        unsigned int RenderObjects;     // 14
+        unsigned int FadeNodeDepth;   // 18
     };
     void Update(NiUpdateData& arData);   // Update
 };
@@ -1924,7 +1924,7 @@ public:
     char cPad00[0x40];
     unsigned int eMode;         // 40
     char cPad44[0x90 - 0x44];
-    Actor* pTarget;             // 90
+    Actor* spVATSTarget;             // 90
 };
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;     // VATS::pinstanceS
 
@@ -1932,12 +1932,12 @@ class bhkCharacterController
 {
 public:
     char cPad000[0x37c];
-    float fFallDistance;        // 37c
+    float fLODDistance;        // 37c
 };
 
 struct UpdateMuzzleFlashLambda
 {
-    Actor* pActor;
+    Actor* __this;
 };
 
 class AIProcess
@@ -1949,7 +1949,7 @@ public:
     int ForEachMuzzleFlash(UpdateMuzzleFlashLambda& arFunctor);   // ForEachMuzzleFlash<lambda>
 
     char cPad00[0xdf];
-    unsigned char cProcessLevel;    // df
+    unsigned char ucProcessLevel;    // df
 };
 
 class ActorState
@@ -2003,7 +2003,7 @@ class TESRace
 {
 public:
     char cPad000[0x1ac];
-    unsigned int eSize;         // 1ac
+    unsigned int Data_eRaceSize;         // 1ac
 };
 
 class GameFlags
@@ -2334,13 +2334,13 @@ class Actor : public TESObjectREFR
 {
 public:
     void UpdateAnimationMovement(float afDelta);
-    int GetProcessLevel() const { return currentProcess ? currentProcess->cProcessLevel : -1; }
+    int GetProcessLevel() const { return pCurrentProcess ? pCurrentProcess->ucProcessLevel : -1; }
 
     ActorState kActorState;         // 128
     char cPad138[0x2d0 - 0x138];
-    unsigned int uiActorFlags;      // 2d0
+    unsigned int m_uFlags;      // 2d0
     char cPad2d4[0x300 - 0x2d4];
-    AIProcess* currentProcess;      // 300
+    AIProcess* pCurrentProcess;      // 300
     char cPad308[0x418 - 0x308];
     TESRace* pRace;                 // 418
 };
@@ -2352,22 +2352,22 @@ void Actor::UpdateAnimationMovement(float afDelta)
                           (kActorState.GetKnockState() == KNOCK_STATE_NORMAL || kActorState.GetKnockState() == KNOCK_STATE_DOWN) && kActorState.DoGetSitSleepState() != 7;
     float fDelta = appTimer_fDelta;
     VATS* pVATS = BSTSingletonSDMBase_pinstanceS_VATS;
-    if (pVATS->eMode == 1 && this == pVATS->pTarget)
+    if (pVATS->eMode == 1 && this == pVATS->spVATSTarget)
         fDelta *= pVATS->GetUpdateMult(this);
     if (bCanMove && GetProcessLevel() == PROCESS_TYPE_HIGH)
     {
-        bhkCharacterController* pcon = currentProcess->AIProcess_GetCharController();
-        if (pcon && pcon->fFallDistance >= 0.0f &&
-            !(pcon->fFallDistance > (pRace->eSize == 3 ? fAIMaxLargeCreatureHeadTrackDistance_uValue_str : fAIMaxHeadTrackDistanceFromPC_uValue_str)))
+        bhkCharacterController* pcon = pCurrentProcess->AIProcess_GetCharController();
+        if (pcon && pcon->fLODDistance >= 0.0f &&
+            !(pcon->fLODDistance > (pRace->Data_eRaceSize == 3 ? fAIMaxLargeCreatureHeadTrackDistance_uValue_str : fAIMaxHeadTrackDistanceFromPC_uValue_str)))
             UpdateMovement(fDelta, false);
-        else if (currentProcess->GetLookAt())
-            currentProcess->DisableLookAt(this);
+        else if (pCurrentProcess->GetLookAt())
+            pCurrentProcess->DisableLookAt(this);
     }
 
     MemoryContextScope kScope(0x65);
     if (!pSaveLoadGame->QFlag1())
     {
-        uiActorFlags |= 1;
+        m_uFlags |= 1;
     }
     else
     {
@@ -2378,7 +2378,7 @@ void Actor::UpdateAnimationMovement(float afDelta)
             kData.pCamera = Main::WorldRootCamera();
             p3D->Update(kData);
             UpdateMuzzleFlashLambda kLambda = { this };
-            currentProcess->ForEachMuzzleFlash(kLambda);
+            pCurrentProcess->ForEachMuzzleFlash(kLambda);
         }
     }
 }
@@ -2696,7 +2696,7 @@ public:
     ~BSFixedString();
 
 private:
-    const char* data;
+    const char* pData;
 };
 
 class BSScrapArrayAllocator
@@ -2759,10 +2759,10 @@ struct __declspec(align(16)) IdleMovementData
 
 struct IdleResultMovementData : IdleMovementData
 {
-    IdleResultMovementData() : idleFormID(0) {}
+    IdleResultMovementData() : IdleFormID(0) {}
 
-    BSFixedString idleName;
-    unsigned int idleFormID;
+    BSFixedString DynamicAnimationFilename;
+    unsigned int IdleFormID;
 };
 
 
@@ -2770,9 +2770,9 @@ class TESIdleForm : public TESForm
 {
 public:
     unsigned char conditionsAndIdleLinks[0x28];
-    BSFixedString animEvent;
-    BSFixedString animGraphName;
-    BSFixedString formEditorID;
+    BSFixedString BehaviorGraphName;
+    BSFixedString AnimEventName;
+    BSFixedString AnimFileName;
 };
 
 
@@ -2797,8 +2797,8 @@ bool Actor::SetupTweenerForNextIdleTargetLocAndOrient(const TESIdleForm& arIdle,
 {
     BSScrapArray<AnimationSystemUtils::UtilsClipData> clipData;
     IdleResultMovementData idleData;
-    return AnimationSystemUtils::GetStoredClipInfoFromEvent(arSubGraphID, arIdle.animGraphName, arIdle.animEvent, clipData) &&
-           MovementTweenerAnimationUtils::GetAnimationMovementData(*this, arIdle.GetFormID(), arIdle.formEditorID, clipData,
+    return AnimationSystemUtils::GetStoredClipInfoFromEvent(arSubGraphID, arIdle.AnimEventName, arIdle.BehaviorGraphName, clipData) &&
+           MovementTweenerAnimationUtils::GetAnimationMovementData(*this, arIdle.GetFormID(), arIdle.AnimFileName, clipData,
                                                                   idleData, true) &&
            SetupTweenerForNextIdleTargetLocAndOrient(&idleData, arTargetLocation, arTargetOrient);
 }
@@ -2821,21 +2821,21 @@ public:
         const __m128 x = _mm_shuffle_ps(vector, vector, _MM_SHUFFLE(0, 0, 0, 0));
         const __m128 y = _mm_shuffle_ps(vector, vector, _MM_SHUFFLE(1, 1, 1, 1));
         const __m128 z = _mm_shuffle_ps(vector, vector, _MM_SHUFFLE(2, 2, 2, 2));
-        const __m128 xTerm = _mm_mul_ps(x, columns[0]);
-        const __m128 yTerm = _mm_mul_ps(y, columns[1]);
-        const __m128 zTerm = _mm_mul_ps(z, columns[2]);
+        const __m128 xTerm = _mm_mul_ps(x, m_pEntry[0]);
+        const __m128 yTerm = _mm_mul_ps(y, m_pEntry[1]);
+        const __m128 zTerm = _mm_mul_ps(z, m_pEntry[2]);
         const __m128 transformed = _mm_add_ps(_mm_add_ps(yTerm, xTerm), zTerm);
         return NiPoint3(transformed);
     }
 
 private:
-    __m128 columns[3];
+    __m128 m_pEntry[3];
 };
 
 struct IdleResultMovementData {
     char beforeTranslation[0x30];
     __m128 translation;
-    char beforeRotation[0x10];
+    char MovementData_StartRotSpeed[0x10];
     NiPoint3 rotation;
 };
 
@@ -2873,11 +2873,11 @@ class MovementControllerNPC : public IMovementControllerRegisterInterface {};
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
 public:
-    bool HasValue() const { return pointer != nullptr; }
-    T* operator->() const { return pointer; }
+    bool HasValue() const { return pPtr != nullptr; }
+    T* operator->() const { return pPtr; }
 
 private:
-    T* pointer;
+    T* pPtr;
 };
 
 class IMovementState {
@@ -2901,7 +2901,7 @@ private:
     char beforeActorState[0x128];
     ActorState actorState;
     char beforeMovementController[0x318 - 0x130];
-    BSTSmartPointer<MovementControllerNPC> movementController;
+    BSTSmartPointer<MovementControllerNPC> spMovementController;
 };
 
 // src: PC_PDB_2019 0x140db8c40
@@ -2909,8 +2909,8 @@ bool Actor::SetupTweenerForNextIdleTargetLocAndOrient(IdleResultMovementData* ap
                                                     const NiPoint3& arTargetOrient)
 {
     bool success = false;
-    if (movementController.HasValue() && apIdleData) {
-        IMovementInterface* movementInterface = movementController->GetInterface(IMovementSetTweener_TypeString);
+    if (spMovementController.HasValue() && apIdleData) {
+        IMovementInterface* movementInterface = spMovementController->GetInterface(IMovementSetTweener_TypeString);
         if (IMovementSetTweener* tweener = static_cast<IMovementSetTweener*>(movementInterface)) {
             NiMatrix3 currentCCOrient;
             actorState.GetCCRotation(currentCCOrient);
@@ -3023,11 +3023,11 @@ public:
 
     class SetFlagFunctor : public StackDataWriteFunctor {
     public:
-        SetFlagFunctor(uint32_t auiFlag, bool abSet) : uiFlag(auiFlag), bSet(abSet) {}
+        SetFlagFunctor(uint32_t auiFlag, bool abSet) : eFlag(auiFlag), bSetting(abSet) {}
         virtual void Write();
 
-        uint32_t uiFlag;      // 10
-        bool bSet;            // 14
+        uint32_t eFlag;      // 10
+        bool bSetting;            // 14
     };
 };
 
@@ -3209,7 +3209,7 @@ public:
 class Actor {
 public:
     char pad00[0xb8];
-    TESObjectCELL* parentCell;  // 0xb8
+    TESObjectCELL* pParentCell;  // 0xb8
 
     bool IsSkinnedToLimb(NiAVObject* object, unsigned char partType);  // src: PC_PDB_2019 0x140d9cc00
 };
@@ -3289,29 +3289,29 @@ extern char BSFlattenedBoneTree_ms_RTTI;       // RTTI of the objects this visit
 class NiCloningProcess {
 public:
     NiCloningProcess()
-        : cloneMap(&BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256), processMap(&BSTScatterTableKernel_deadbeef_NiObject_bool_256), copyType(NiObjectNET_ms_eCopyType), appendChar(NiObjectNET_ms_cAppendCharacter)
+        : m_kCloneMap(&BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256), m_kProcessMap(&BSTScatterTableKernel_deadbeef_NiObject_bool_256), m_eCopyType(NiObjectNET_ms_eCopyType), m_cAppendChar(NiObjectNET_ms_cAppendCharacter)
     {
-        scaleZ = 1.0f;
-        scaleY = 1.0f;
-        scaleX = 1.0f;
+        Scale_z = 1.0f;
+        Scale_y = 1.0f;
+        Scale_x = 1.0f;
     }
 
-    HashMap<NiObject*, NiObject*> cloneMap;  // 0x00
-    HashMap<NiObject*, bool> processMap;     // 0x30
-    uint32_t copyType;                                 // 0x60
-    char appendChar;                                   // 0x64
-    float scaleX;                                      // 0x68
-    float scaleY;                                      // 0x6c
-    float scaleZ;                                      // 0x70
+    HashMap<NiObject*, NiObject*> m_kCloneMap;  // 0x00
+    HashMap<NiObject*, bool> m_kProcessMap;     // 0x30
+    uint32_t m_eCopyType;                                 // 0x60
+    char m_cAppendChar;                                   // 0x64
+    float Scale_x;                                      // 0x68
+    float Scale_y;                                      // 0x6c
+    float Scale_z;                                      // 0x70
 };
 
 // Captures of the visitor that moves each cloned piece into the havok world of the new skeleton.
 struct GeometryVisitor {
-    bhkWorld* world;
-    NiNode* sourceRoot;
-    NiNode* skeleton;
+    bhkWorld* pw;
+    NiNode* pactorRoot;
+    NiNode* apReplacementLimb;
     NiCloningProcess* cloneProcess;
-    void* extra;
+    void* brefreshClothExtraDataCache;
 };
 
 void BSVisit_TraverseScenegraphGeometries_lambda_dd887424(NiAVObject* root, GeometryVisitor& visitor) throw();
@@ -3319,7 +3319,7 @@ void BGSBodyPart_HideLimb(unsigned char partType, NiAVObject* object) throw();
 
 struct BodyPart {
     char pad00[0x120];
-    unsigned char partType;  // 0x120
+    unsigned char Data_cGeometrySegmentIndex;  // 0x120
 };
 
 enum VisitControl {
@@ -3329,66 +3329,66 @@ enum VisitControl {
 
 // Captures of the dismemberment visitor.
 struct Closure {
-    NiAVObject** skipObject;      // 0x00
-    Actor* actor;                 // 0x08
-    BodyPart** part;    // 0x10
-    bool* hideOnly;               // 0x18
-    bool* cripple;                // 0x20
-    int* meatcap;                 // 0x28
-    NiNode** sourceRoot;          // 0x30
-    NiNode** skeleton;            // 0x38
-    void* extra;                  // 0x40
+    NiAVObject** pclonedLimbRoot;      // 0x00
+    Actor* __this;                 // 0x08
+    BodyPart** pbodyPart;    // 0x10
+    bool* abExplosion;               // 0x18
+    bool* boldDismember;                // 0x20
+    int* aeLimbIndex;                 // 0x28
+    NiNode** pactorRoot;          // 0x30
+    NiNode** apReplacementLimb;            // 0x38
+    void* brefreshClothExtraDataCache;                  // 0x40
 };
 
 // src: PC_PDB_2019 0x140dca5c0
 VisitControl Actor_lambda_b643950f_operator_call(Closure* self, NiAVObject* pobj)
 {
-    if (pobj == *self->skipObject) {
+    if (pobj == *self->pclonedLimbRoot) {
         return kVisitContinue;
     }
     if (pobj && pobj->vtbl->GetRTTI(pobj) == &BSFlattenedBoneTree_ms_RTTI) {
         return kVisitContinue;
     }
-    if (!self->actor->IsSkinnedToLimb(pobj, (*self->part)->partType)) {
+    if (!self->__this->IsSkinnedToLimb(pobj, (*self->pbodyPart)->Data_cGeometrySegmentIndex)) {
         return kVisitContinue;
     }
 
     NiControllerManager* manager = NiControllerManager::GetNiControllerManager(pobj);
-    if (*self->hideOnly) {
-        if (*self->cripple) {
-            BGSBodyPart_HideLimb((*self->part)->partType, pobj);
-            if (*self->meatcap != 0) {
-                BGSBodyPart::HideShowMeatcap(pobj, (*self->part)->partType, 0x65, false, false);
+    if (*self->abExplosion) {
+        if (*self->boldDismember) {
+            BGSBodyPart_HideLimb((*self->pbodyPart)->Data_cGeometrySegmentIndex, pobj);
+            if (*self->aeLimbIndex != 0) {
+                BGSBodyPart::HideShowMeatcap(pobj, (*self->pbodyPart)->Data_cGeometrySegmentIndex, 0x65, false, false);
             }
         }
-        if (*self->meatcap == 0) {
+        if (*self->aeLimbIndex == 0) {
             pobj->vtbl->SetAppCulled(pobj, true);
         }
-    } else if (*self->cripple && !manager) {
+    } else if (*self->boldDismember && !manager) {
         NiCloningProcess cloneProcess;
         NiAVObject* pcloneSkin = (NiAVObject*)pobj->Clone(cloneProcess);
         BSClothUtils::RemoveClothFromWorld(*pobj);
 
         bhkWorld* world = 0;
-        TESObjectCELL* cell = self->actor->parentCell;
+        TESObjectCELL* cell = self->__this->pParentCell;
         if (cell) {
             world = cell->GetHavokWorld();
         }
         GeometryVisitor visitor;
-        visitor.world = world;
-        visitor.sourceRoot = *self->sourceRoot;
-        visitor.skeleton = *self->skeleton;
+        visitor.pw = world;
+        visitor.pactorRoot = *self->pactorRoot;
+        visitor.apReplacementLimb = *self->apReplacementLimb;
         visitor.cloneProcess = &cloneProcess;
-        visitor.extra = self->extra;
+        visitor.brefreshClothExtraDataCache = self->brefreshClothExtraDataCache;
         BSVisit_TraverseScenegraphGeometries_lambda_dd887424(pcloneSkin, visitor);
 
-        BGSBodyPart_HideLimb((*self->part)->partType, pobj);
-        BGSBodyPart::ShowLimb((*self->part)->partType, pcloneSkin);
-        BipedAnim::AddMissingBones(*self->skeleton, pcloneSkin, *self->sourceRoot);
-        (*self->skeleton)->vtbl->AttachChild(*self->skeleton, pcloneSkin, true);
-        BipedAnim::AttachToSkeleton(*self->skeleton, pcloneSkin, *self->skeleton, false);
-        BGSBodyPart::HideShowMeatcap(pcloneSkin, (*self->part)->partType, 0x64, false, false);
-        BGSBodyPart::HideShowMeatcap(pobj, (*self->part)->partType, 0x65, false, false);
+        BGSBodyPart_HideLimb((*self->pbodyPart)->Data_cGeometrySegmentIndex, pobj);
+        BGSBodyPart::ShowLimb((*self->pbodyPart)->Data_cGeometrySegmentIndex, pcloneSkin);
+        BipedAnim::AddMissingBones(*self->apReplacementLimb, pcloneSkin, *self->pactorRoot);
+        (*self->apReplacementLimb)->vtbl->AttachChild(*self->apReplacementLimb, pcloneSkin, true);
+        BipedAnim::AttachToSkeleton(*self->apReplacementLimb, pcloneSkin, *self->apReplacementLimb, false);
+        BGSBodyPart::HideShowMeatcap(pcloneSkin, (*self->pbodyPart)->Data_cGeometrySegmentIndex, 0x64, false, false);
+        BGSBodyPart::HideShowMeatcap(pobj, (*self->pbodyPart)->Data_cGeometrySegmentIndex, 0x65, false, false);
     }
     return kVisitContinue;
 }
@@ -3429,20 +3429,20 @@ struct RotationMatrix {
   }
 };
 struct NiMatrix3 {
-  __declspec(align(16)) float rows[3][4];
+  __declspec(align(16)) float m_pEntry[3][4];
   void makeZRotation(float angle) {
     RotationMatrix m = RotationMatrix::aroundZ(angle);
-    _mm_store_ps(rows[0], m.r[0]);
-    _mm_store_ps(rows[1], m.r[1]);
-    _mm_store_ps(rows[2], m.r[2]);
+    _mm_store_ps(m_pEntry[0], m.r[0]);
+    _mm_store_ps(m_pEntry[1], m.r[1]);
+    _mm_store_ps(m_pEntry[2], m.r[2]);
   }
 };
 struct BSHandleRefObject {
   virtual void destroy();
   virtual void deleteThis();
-  volatile long count;
+  volatile long m_uiRefCount;
   void release() {
-    long refs = _InterlockedDecrement(&count);
+    long refs = _InterlockedDecrement(&m_uiRefCount);
     if (!(refs & 0x3ff))
       deleteThis();
   }
@@ -3457,30 +3457,30 @@ struct TESObjectREFR {
   char formState[0x18];
   BSHandleRefObject ref;
   char objectState[0xa0];
-  NiPoint3A position;
+  NiPoint3A data_Location;
 };
 struct Actor : TESObjectREFR {};
-struct RefPointer {
-  TESObjectREFR *ptr;
-  RefPointer() : ptr(0) {}
-  ~RefPointer() {
-    if (ptr)
-      ptr->ref.release();
+struct NiPointer_TESObjectREFR {
+  TESObjectREFR *m_pObject;
+  NiPointer_TESObjectREFR() : m_pObject(0) {}
+  ~NiPointer_TESObjectREFR() {
+    if (m_pObject)
+      m_pObject->ref.release();
   }
   void set(TESObjectREFR *other) {
-    if (ptr == other)
+    if (m_pObject == other)
       return;
-    TESObjectREFR *old = ptr;
+    TESObjectREFR *old = m_pObject;
     if (other)
-      _InterlockedIncrement(&other->ref.count);
-    ptr = other;
+      _InterlockedIncrement(&other->ref.m_uiRefCount);
+    m_pObject = other;
     if (old)
       old->ref.release();
   }
 };
 struct PlayerCamera {
   bool QCameraEquals(unsigned);
-  void GetDialogueCameraPrimary(RefPointer &);
+  void GetDialogueCameraPrimary(NiPointer_TESObjectREFR &);
 };
 struct PlayerSingleton {
   char state[0x38];
@@ -3494,22 +3494,22 @@ void CalcCameraShotDirection(NiPoint3A &arDirection, Actor *apFrom,
                              TESObjectREFR *apTarget, float afModAngleRad) {
   if (apFrom) {
     NiMatrix3 rot;
-    RefPointer spprimaryCameraRef;
+    NiPointer_TESObjectREFR spprimaryCameraRef;
     if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(12))
       BSTSingletonSDMBase_pinstanceS_PlayerCamera->GetDialogueCameraPrimary(spprimaryCameraRef);
     else
       spprimaryCameraRef.set(pCameraPathManager->player);
-    if (spprimaryCameraRef.ptr == apFrom && apTarget && apFrom != apTarget) {
-      NiPoint3A vecFromPrimary = apTarget->position - apFrom->position;
+    if (spprimaryCameraRef.m_pObject == apFrom && apTarget && apFrom != apTarget) {
+      NiPoint3A vecFromPrimary = apTarget->data_Location - apFrom->data_Location;
       rot.makeZRotation(-(vecFromPrimary.NiPoint3_GetZAngleFromVector() + afModAngleRad));
-    } else if (apTarget && spprimaryCameraRef.ptr == apTarget &&
+    } else if (apTarget && spprimaryCameraRef.m_pObject == apTarget &&
                apFrom != apTarget) {
-      NiPoint3A vecToPrimary = apTarget->position - apFrom->position;
+      NiPoint3A vecToPrimary = apTarget->data_Location - apFrom->data_Location;
       rot.makeZRotation(-(vecToPrimary.NiPoint3_GetZAngleFromVector() - afModAngleRad));
     } else {
       rot.makeZRotation(-(apFrom->methods->heading(apFrom) + afModAngleRad));
     }
-    arDirection.point = _mm_load_ps(rot.rows[1]);
+    arDirection.point = _mm_load_ps(rot.m_pEntry[1]);
   } else
     arDirection.set(NiPoint3_ZERO);
 }
@@ -3590,7 +3590,7 @@ public:
     virtual ~NiCollisionObject();
 
     uint32_t m_uiRefCount;    // 08
-    NiAVObject* pSceneObject; // 10
+    NiAVObject* m_pkSceneObject; // 10
 };
 
 class bhkPhysicsSystem;
@@ -3795,7 +3795,7 @@ BSContainer::ForEachResult ProcessDamageImpactsVisitor::operator()(bhkNPCollisio
 {
     if (apData)
     {
-        NiAVObject* pav = apData->spColObj ? apData->spColObj->pSceneObject : 0;
+        NiAVObject* pav = apData->spColObj ? apData->spColObj->m_pkSceneObject : 0;
         NiPointer<TESObjectREFR> spRef;
         NiPointer<TESObjectREFR> spgrab;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(

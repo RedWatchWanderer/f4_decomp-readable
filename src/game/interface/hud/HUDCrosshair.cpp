@@ -79,9 +79,9 @@ public:
 
 struct HUDCrosshair {
     char base[0x600];
-    BSFixedStringCS name;
+    BSFixedStringCS CurrentReticleState;
     char reserved[0x24];
-    bool state;
+    bool CrosshairSettingEnabled;
 };
 
 extern bool bCrosshairEnabled_uValue_str;
@@ -96,13 +96,13 @@ extern void HUDCrosshair_UpdateSpreadReticleRadius(HUDCrosshair*) throw();
 
 void HUDCrosshair_UpdateDisplayObject(HUDCrosshair* crosshair)
 {
-    if (crosshair->state != bCrosshairEnabled_uValue_str) {
-        crosshair->state = bCrosshairEnabled_uValue_str;
+    if (crosshair->CrosshairSettingEnabled != bCrosshairEnabled_uValue_str) {
+        crosshair->CrosshairSettingEnabled = bCrosshairEnabled_uValue_str;
         HUDComponentBase_SetWidgetDisplayEnabled(crosshair, bCrosshairEnabled_uValue_str);
     }
 
     BSFixedStringCS name;
-    BSFixedStringCS_ctor_2(&name, &crosshair->name);
+    BSFixedStringCS_ctor_2(&name, &crosshair->CurrentReticleState);
     HUDCrosshair_UpdateCrosshairColor(crosshair);
     HUDCrosshair_UpdateCrosshairAlpha(crosshair);
     HUDComponentBase_UpdateDisplayObject(crosshair);
@@ -741,18 +741,18 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class LocalBSTEventSource {
+class BSTEventSource_HUDRolloverIsCrime {
 public:
-    LocalBSTEventSource();
-    EventSourceSpinLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
+    BSTEventSource_HUDRolloverIsCrime();
+    EventSourceSpinLock mLock;
+    EventSinkArray pSinksA;
+    EventSinkArray pPendingRegistersA;
+    EventSinkArray pPendingUnregistersA;
+    bool cNotifying;
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
+BSTEventSource_HUDRolloverIsCrime::BSTEventSource_HUDRolloverIsCrime() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_HUDRolloverIsCrime_ctor
@@ -770,18 +770,18 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class LocalBSTEventSource {
+class BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime {
 public:
-    LocalBSTEventSource();
-    EventSourceSpinLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
+    BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime();
+    EventSourceSpinLock mLock;
+    EventSinkArray pSinksA;
+    EventSinkArray pPendingRegistersA;
+    EventSinkArray pPendingUnregistersA;
+    bool cNotifying;
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
+BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime::BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime_ctor
@@ -803,11 +803,11 @@ public: // members
     BSTValueEventSink_HUDRolloverIsCrime();
 
     SinkVtableSlot vtable;
-    uint8_t value[1];
+    uint8_t EventDataStruct_OptionalValue_AlignedBuffer[1];
     SinkFlag hasValue;
-    SinkFlag pending;
+    SinkFlag EventDataStruct_EventReceived;
     uint8_t pad0b[1];
-    SinkLock lock;
+    SinkLock DataLock;
 };
 
 // the value event source and the value request source this sink registers with, created on first use
@@ -902,7 +902,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_HUDRolloverIsCrime
 {
     void *unk00;
     ArrayStub first;
@@ -924,7 +924,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_HUDRolloverIsCrime_dtor()
+void BSTEventSource_HUDRolloverIsCrime::BSTEventSource_HUDRolloverIsCrime_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -943,7 +943,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime
 {
     void *unk00;
     ArrayStub first;
@@ -965,7 +965,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime_dtor()
+void BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime::BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -978,7 +978,7 @@ namespace ns_BSTValueEventSink_HUDRolloverIsCrime_dtor {
 // BSTValueEventSink<HUDRolloverIsCrime>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_HUDRolloverIsCrime {
     const void* const* vtable;
-    bool value;
+    bool EventDataStruct_OptionalValue_AlignedBuffer;
     bool hasValue;
 };
 
@@ -1470,13 +1470,13 @@ namespace ns_BSTValueEventSink_HUDRolloverIsCrime_CopyEventData {
 // BSSpinLock::Lock  // src: PDB 1.10.155
 extern void BSSpinLock_Lock(BSSpinLock* apLock, const char* apId);
 
-struct BSTOptionalBool {
-    char value;
+struct BSTOptional_bool {
+    char AlignedBuffer;
     bool hasValue;
 };
 
 struct BSTEventValueData {
-    BSTOptionalBool OptionalValue;
+    BSTOptional_bool OptionalValue;
     bool EventReceived;
 };
 
@@ -1496,7 +1496,7 @@ BSTEventValueData* BSTValueEventSink::CopyEventData(BSTEventValueData* result, i
     result->OptionalValue.hasValue = false;
     if (EventDataStruct.OptionalValue.hasValue)
     {
-        result->OptionalValue.value = EventDataStruct.OptionalValue.value;
+        result->OptionalValue.AlignedBuffer = EventDataStruct.OptionalValue.AlignedBuffer;
         std::atomic_signal_fence(std::memory_order_seq_cst);
         result->OptionalValue.hasValue = true;
     }
@@ -1574,24 +1574,24 @@ class BSTValueEventSink {
 public:
     // The latest value and whether an event came in since it was last read.  src: modding community (Buffout 4 PDB)
     struct BSTEventValueData {
-        BSTOptional<typename BSTValueEventValue<Event>::Type> optionalValue;
-        bool eventReceived;
+        BSTOptional<typename BSTValueEventValue<Event>::Type> OptionalValue;
+        bool EventReceived;
     };
 
     virtual ~BSTValueEventSink();
 
     BSTEventValueData CopyEventData();
 
-    BSTEventValueData eventData;
-    BSSpinLock dataLock;
+    BSTEventValueData EventDataStruct;
+    BSSpinLock DataLock;
 };
 
 // A copy of the event data, taken under the lock.  src: modding community (Buffout 4 PDB)
 template <>
 BSTValueEventSink<PlayerCrosshairModeEvent>::BSTEventValueData BSTValueEventSink<PlayerCrosshairModeEvent>::CopyEventData()
 {
-    BSAutoLock locker(dataLock);
-    return eventData;
+    BSAutoLock locker(DataLock);
+    return EventDataStruct;
 }
 }   // namespace ns_BSTValueEventSink_PlayerCrosshairModeEvent_CopyEventData_HUDCrosshair
 
@@ -1813,59 +1813,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime::BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime_Notify
 
@@ -1900,19 +1900,19 @@ public:
 template <class Event>
 struct ValueEventSinkFields {
     void* vtable;                      // 00
-    OptionalEventValue<Event> value;   // 08
-    bool changed;                      // 0A
+    OptionalEventValue<Event> EventDataStruct_OptionalValue;   // 08
+    bool EventDataStruct_EventReceived;                      // 0A
     char pad0B;                        // 0B
-    BSSpinLock lock;                   // 0C
+    BSSpinLock DataLock;                   // 0C
 };
 
 // src: reasoned name (BSTValueEventSink<HUDRolloverIsCrime>, called from its ProcessEvent at 0x140a265e0). Stores the value
 // sent and marks it changed, under the sink's lock.
 void BSTValueEventSink_HUDRolloverIsCrime_OnEventReceived(ValueEventSinkFields<HUDRolloverIsCrime>* sink, const OptionalEventValue<HUDRolloverIsCrime>* arRHS)
 {
-    BSAutoSpinLock locker(&sink->lock);
-    sink->value = *arRHS;
-    sink->changed = true;
+    BSAutoSpinLock locker(&sink->DataLock);
+    sink->EventDataStruct_OptionalValue = *arRHS;
+    sink->EventDataStruct_EventReceived = true;
 }
 }   // namespace ns_BSTValueEventSink_HUDRolloverIsCrime_OnEventReceived
 
@@ -2023,25 +2023,25 @@ struct EntryList
 
 // Keeps pointers in three lists behind a spin lock: the active list, the
 // alternate list used while the flag is set, and the list of pending entries.
-struct EntryQueue
+struct BSTEventSource_HUDRolloverIsCrime
 {
-    BSSpinLock lock;         // 00
+    BSSpinLock mLock;         // 00
     EntryList current;       // 08
     EntryList alternate;     // 20
-    EntryList pending;       // 38
-    uint8_t useAlternate;    // 50
+    EntryList pPendingUnregistersA;       // 38
+    uint8_t cNotifying;    // 50
 };
 
 // Waits for the lock and takes it.
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 
-void BSTEventSource_HUDRolloverIsCrime_RegisterSink(EntryQueue* queue, void* pSink)
+void BSTEventSource_HUDRolloverIsCrime_RegisterSink(BSTEventSource_HUDRolloverIsCrime* queue, void* pSink)
 {
     if (!pSink)
         return;
 
-    BSSpinLock_Lock(&queue->lock, 0);
-    if (queue->useAlternate > 0)
+    BSSpinLock_Lock(&queue->mLock, 0);
+    if (queue->cNotifying > 0)
     {
         EntryList* list = &queue->alternate;
         uint32_t index = (uint32_t)-1;
@@ -2084,7 +2084,7 @@ void BSTEventSource_HUDRolloverIsCrime_RegisterSink(EntryQueue* queue, void* pSi
         }
     }
 
-    EntryList& pending = queue->pending;
+    EntryList& pending = queue->pPendingUnregistersA;
     uint32_t pendingCount = pending.base.size;
     uint32_t pendingIndex = (uint32_t)-1;
     for (uint32_t i = 0; i < pendingCount && pendingIndex == (uint32_t)-1; ++i)
@@ -2101,16 +2101,16 @@ void BSTEventSource_HUDRolloverIsCrime_RegisterSink(EntryQueue* queue, void* pSi
         --pending.base.size;
     }
 
-    uint32_t lockCount = queue->lock.lockCount;
+    uint32_t lockCount = queue->mLock.lockCount;
     if (lockCount - 1 == 0)
     {
-        queue->lock.owningThread = 0;
+        queue->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&queue->lock.lockCount, 0, lockCount);
+        _InterlockedCompareExchange((long*)&queue->mLock.lockCount, 0, lockCount);
     }
     else
     {
-        _InterlockedDecrement((long*)&queue->lock.lockCount);
+        _InterlockedDecrement((long*)&queue->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_HUDRolloverIsCrime_RegisterSink
@@ -2219,11 +2219,11 @@ struct BSTEventSink;
 // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     void UnregisterSink(BSTEventSink* sink);
 };
@@ -2233,25 +2233,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTEventSink_HUDRolloverIsCrime(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_HUDRolloverIsCrime(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_HUDRolloverIsCrime_UnregisterSink
 

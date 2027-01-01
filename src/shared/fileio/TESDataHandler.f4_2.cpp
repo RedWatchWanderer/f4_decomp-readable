@@ -302,10 +302,10 @@ class TESFileArray;
 class TESForm {
   public:
     virtual ~TESForm();
-    TESFileArray* sourceFiles;
-    uint32_t flags, id;
-    uint16_t revision;
-    uint8_t formType;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags, iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
     FormDispatch *dispatch() { return *reinterpret_cast<FormDispatch **>(this); }
     void SetID(uint32_t id) { dispatch()->setFormID(this, id, true); }
     void SetEditorID(const char *name) { dispatch()->setEditorID(this, name); }
@@ -340,13 +340,13 @@ struct DataHandler {
     uint8_t formLists[0x758];
     FormArray<TESForm *> worlds;
 };
-struct NamedFormTable {
+struct BSTScatterTableBase {
     uint8_t metadata[0x20];
-    void *entries;
+    void *pTable;
 };
 struct NamedFormMap {
     void *dispatch;
-    NamedFormTable table;
+    BSTScatterTableBase table;
 };
 struct StoryTree {
     void *state[2];
@@ -671,7 +671,7 @@ void InitializeDefaultForms(DataHandler *handler) {
         pDoorMarker->SetEditorID("DoorMarker");
         reinterpret_cast<FormWithModel<0x68> *>(pDoorMarker)->model.Set("MarkerTeleport.nif");
         pDoorMarker->Initialize();
-        pDoorMarker->flags |= 0x800000;
+        pDoorMarker->iFormFlags |= 0x800000;
         TESDataHandler_AddFormToDataHandler(handler, pDoorMarker);
     }
     TESForm *defaultWorld = dynamic_cast<TESWorldSpace *>(TESForm_GetFormByNumericID(0x3c));
@@ -699,7 +699,7 @@ void InitializeDefaultForms(DataHandler *handler) {
         pBoundMarker->SetEditorID("MultiBoundMarker");
         reinterpret_cast<FormWithModel<0x68> *>(pBoundMarker)->model.Set("");
         pBoundMarker->Initialize();
-        pBoundMarker->flags |= 0x800000;
+        pBoundMarker->iFormFlags |= 0x800000;
         TESDataHandler_AddFormToDataHandler(handler, pBoundMarker);
     }
     pPlaneMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x17));
@@ -710,7 +710,7 @@ void InitializeDefaultForms(DataHandler *handler) {
         pPlaneMarker->SetEditorID("PlaneMarker");
         reinterpret_cast<FormWithModel<0x68> *>(pPlaneMarker)->model.Set("");
         pPlaneMarker->Initialize();
-        pPlaneMarker->flags |= 0x800000;
+        pPlaneMarker->iFormFlags |= 0x800000;
         TESDataHandler_AddFormToDataHandler(handler, pPlaneMarker);
     }
     pRoomMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x1f));
@@ -721,7 +721,7 @@ void InitializeDefaultForms(DataHandler *handler) {
         pRoomMarker->SetEditorID("RoomMarker");
         reinterpret_cast<FormWithModel<0x68> *>(pRoomMarker)->model.Set("");
         pRoomMarker->Initialize();
-        pRoomMarker->flags |= 0x800000;
+        pRoomMarker->iFormFlags |= 0x800000;
         TESDataHandler_AddFormToDataHandler(handler, pRoomMarker);
     }
     pPortalMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x20));
@@ -732,7 +732,7 @@ void InitializeDefaultForms(DataHandler *handler) {
         pPortalMarker->SetEditorID("PortalMarker");
         reinterpret_cast<FormWithModel<0x68> *>(pPortalMarker)->model.Set("");
         pPortalMarker->Initialize();
-        pPortalMarker->flags |= 0x800000;
+        pPortalMarker->iFormFlags |= 0x800000;
         TESDataHandler_AddFormToDataHandler(handler, pPortalMarker);
     }
     pCollisionMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x21));
@@ -743,7 +743,7 @@ void InitializeDefaultForms(DataHandler *handler) {
         pCollisionMarker->SetEditorID("CollisionMarker");
         reinterpret_cast<FormWithModel<0x68> *>(pCollisionMarker)->model.Set("");
         pCollisionMarker->Initialize();
-        pCollisionMarker->flags |= 0x800000;
+        pCollisionMarker->iFormFlags |= 0x800000;
         TESDataHandler_AddFormToDataHandler(handler, pCollisionMarker);
     }
     pLODClipVolume = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x23));
@@ -754,7 +754,7 @@ void InitializeDefaultForms(DataHandler *handler) {
         pLODClipVolume->SetEditorID("LODClipVolume");
         reinterpret_cast<FormWithModel<0x68> *>(pLODClipVolume)->model.Set("");
         pLODClipVolume->Initialize();
-        pLODClipVolume->flags |= 0x800000;
+        pLODClipVolume->iFormFlags |= 0x800000;
         TESDataHandler_AddFormToDataHandler(handler, pLODClipVolume);
     }
     pXMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x3b));
@@ -765,7 +765,7 @@ void InitializeDefaultForms(DataHandler *handler) {
         pXMarker->SetEditorID("XMarker");
         reinterpret_cast<FormWithModel<0x68> *>(pXMarker)->model.Set("MarkerX.nif");
         pXMarker->Initialize();
-        pXMarker->flags |= 0x800000;
+        pXMarker->iFormFlags |= 0x800000;
         TESDataHandler_AddFormToDataHandler(handler, pXMarker);
     }
     pXMarkerHeading = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x34));
@@ -776,7 +776,7 @@ void InitializeDefaultForms(DataHandler *handler) {
         pXMarkerHeading->SetEditorID("XMarkerHeading");
         reinterpret_cast<FormWithModel<0x68> *>(pXMarkerHeading)->model.Set("MarkerXHeading.nif");
         pXMarkerHeading->Initialize();
-        pXMarkerHeading->flags |= 0x800000;
+        pXMarkerHeading->iFormFlags |= 0x800000;
         TESDataHandler_AddFormToDataHandler(handler, pXMarkerHeading);
     }
     pCOCMarkerHeading = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x32));
@@ -787,7 +787,7 @@ void InitializeDefaultForms(DataHandler *handler) {
         pCOCMarkerHeading->SetEditorID("COCMarkerHeading");
         reinterpret_cast<FormWithModel<0x68> *>(pCOCMarkerHeading)->model.Set("MarkerCOCHeading.nif");
         pCOCMarkerHeading->Initialize();
-        pCOCMarkerHeading->flags |= 0x800000;
+        pCOCMarkerHeading->iFormFlags |= 0x800000;
         TESDataHandler_AddFormToDataHandler(handler, pCOCMarkerHeading);
     }
     pMapMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x10));
@@ -798,7 +798,7 @@ void InitializeDefaultForms(DataHandler *handler) {
         pMapMarker->SetEditorID("MapMarker");
         reinterpret_cast<FormWithModel<0x68> *>(pMapMarker)->model.Set("Marker_Map.NIF");
         pMapMarker->Initialize();
-        pMapMarker->flags |= 0x800000;
+        pMapMarker->iFormFlags |= 0x800000;
         TESDataHandler_AddFormToDataHandler(handler, pMapMarker);
     }
     pTravelMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(2));
@@ -809,7 +809,7 @@ void InitializeDefaultForms(DataHandler *handler) {
         pTravelMarker->SetEditorID("TravelMarker");
         reinterpret_cast<FormWithModel<0x68> *>(pTravelMarker)->model.Set("Marker_Travel.nif");
         pTravelMarker->Initialize();
-        pTravelMarker->flags |= 0x800000;
+        pTravelMarker->iFormFlags |= 0x800000;
         TESDataHandler_AddFormToDataHandler(handler, pTravelMarker);
     }
     pNorthMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(3));
@@ -820,7 +820,7 @@ void InitializeDefaultForms(DataHandler *handler) {
         pNorthMarker->SetEditorID("NorthMarker");
         reinterpret_cast<FormWithModel<0x68> *>(pNorthMarker)->model.Set("Marker_North.nif");
         pNorthMarker->Initialize();
-        pNorthMarker->flags |= 0x800000;
+        pNorthMarker->iFormFlags |= 0x800000;
         TESDataHandler_AddFormToDataHandler(handler, pNorthMarker);
     }
     pJailMarker = dynamic_cast<TESObjectDOOR *>(TESForm_GetFormByNumericID(4));
@@ -831,7 +831,7 @@ void InitializeDefaultForms(DataHandler *handler) {
         pJailMarker->SetEditorID("PrisonMarker");
         reinterpret_cast<FormWithModel<0x78> *>(pJailMarker)->model.Set("Marker_Prison.nif");
         pJailMarker->Initialize();
-        pJailMarker->flags |= 0x800000;
+        pJailMarker->iFormFlags |= 0x800000;
         TESDataHandler_AddFormToDataHandler(handler, pJailMarker);
     }
     pTempleMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(6));
@@ -842,7 +842,7 @@ void InitializeDefaultForms(DataHandler *handler) {
         pTempleMarker->SetEditorID("TempleMarker");
         reinterpret_cast<FormWithModel<0x68> *>(pTempleMarker)->model.Set("Marker_Temple.nif");
         pTempleMarker->Initialize();
-        pTempleMarker->flags |= 0x800000;
+        pTempleMarker->iFormFlags |= 0x800000;
         TESDataHandler_AddFormToDataHandler(handler, pTempleMarker);
     }
     pHolyMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(5));
@@ -853,7 +853,7 @@ void InitializeDefaultForms(DataHandler *handler) {
         pHolyMarker->SetEditorID("DivineMarker");
         reinterpret_cast<FormWithModel<0x68> *>(pHolyMarker)->model.Set("Marker_Divine.nif");
         pHolyMarker->Initialize();
-        pHolyMarker->flags |= 0x800000;
+        pHolyMarker->iFormFlags |= 0x800000;
         TESDataHandler_AddFormToDataHandler(handler, pHolyMarker);
     }
     pWaterCurrentMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x62));
@@ -864,7 +864,7 @@ void InitializeDefaultForms(DataHandler *handler) {
         pWaterCurrentMarker->SetEditorID("WaterCurrentMarker");
         reinterpret_cast<FormWithModel<0x68> *>(pWaterCurrentMarker)->model.Set("");
         pWaterCurrentMarker->Initialize();
-        pWaterCurrentMarker->flags |= 0x800000;
+        pWaterCurrentMarker->iFormFlags |= 0x800000;
         TESDataHandler_AddFormToDataHandler(handler, pWaterCurrentMarker);
     }
     pCellWaterCurrentMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x61));
@@ -875,7 +875,7 @@ void InitializeDefaultForms(DataHandler *handler) {
         pCellWaterCurrentMarker->SetEditorID("CellWaterCurrentMarker");
         reinterpret_cast<FormWithModel<0x68> *>(pCellWaterCurrentMarker)->model.Set("");
         pCellWaterCurrentMarker->Initialize();
-        pCellWaterCurrentMarker->flags |= 0x800000;
+        pCellWaterCurrentMarker->iFormFlags |= 0x800000;
         TESDataHandler_AddFormToDataHandler(handler, pCellWaterCurrentMarker);
     }
     pWaterCurrentZoneMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0xc4));
@@ -886,7 +886,7 @@ void InitializeDefaultForms(DataHandler *handler) {
         pWaterCurrentZoneMarker->SetEditorID("WaterCurrentZoneMarker");
         reinterpret_cast<FormWithModel<0x68> *>(pWaterCurrentZoneMarker)->model.Set("");
         pWaterCurrentZoneMarker->Initialize();
-        pWaterCurrentZoneMarker->flags |= 0x800000;
+        pWaterCurrentZoneMarker->iFormFlags |= 0x800000;
         TESDataHandler_AddFormToDataHandler(handler, pWaterCurrentZoneMarker);
     }
     pSplineEndpointMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0xc2));
@@ -897,7 +897,7 @@ void InitializeDefaultForms(DataHandler *handler) {
         pSplineEndpointMarker->SetEditorID("SplineEndpointMarker");
         reinterpret_cast<FormWithModel<0x68> *>(pSplineEndpointMarker)->model.Set("SplineMarker.nif");
         pSplineEndpointMarker->Initialize();
-        pSplineEndpointMarker->flags |= 0x800000;
+        pSplineEndpointMarker->iFormFlags |= 0x800000;
         TESDataHandler_AddFormToDataHandler(handler, pSplineEndpointMarker);
     }
     pSplineLinkKeyword = dynamic_cast<BGSKeyword *>(TESForm_GetFormByNumericID(0xc1));
@@ -1100,7 +1100,7 @@ void InitializeDefaultForms(DataHandler *handler) {
         pLightBoxMarker->SetEditorID("LightBox");
         reinterpret_cast<FormWithModel<0x68> *>(pLightBoxMarker)->model.Set("");
         pLightBoxMarker->Initialize();
-        pLightBoxMarker->flags |= 0x800000;
+        pLightBoxMarker->iFormFlags |= 0x800000;
         TESDataHandler_AddFormToDataHandler(handler, pLightBoxMarker);
     }
     const char *phelpMessageEditorIDs[32] = {0,
@@ -1214,12 +1214,12 @@ void InitializeDefaultForms(DataHandler *handler) {
         NamedFormMap *map = TESForm_pAllFormsByEditorID;
         const char *key;
         const char **interned = BSFixedString_ctor_char(&key, "PlayCredits");
-        NamedFormTable *table = &map->table;
+        BSTScatterTableBase *table = &map->table;
         uint32_t hash;
         bool inserted;
         BSCRC32_GenerateCRC_uint64(&hash, *interned, 0);
         const uint32_t keyHash = hash;
-        while (!BSTScatterTableKernel_SetAt_BSFixedString_TESForm_NoOpPreviousValueFunctor(table, table->entries, keyHash, interned, &value, &inserted))
+        while (!BSTScatterTableKernel_SetAt_BSFixedString_TESForm_NoOpPreviousValueFunctor(table, table->pTable, keyHash, interned, &value, &inserted))
             BSTScatterTableBase_Rehash_BSFixedString_TESForm(table);
         BSFixedString_dtor(&key);
         TESDataHandler_AddFormToDataHandler(handler, pPlayCredits);
@@ -1265,18 +1265,18 @@ void BGSStoryManagerNodeBase_InitializeData(void* self);   // BGSStoryManagerNod
 extern void* BGSStoryManagerNodeBase_vftable[];     // BGSStoryManagerNodeBase vftable
 extern void* BGSStoryManagerBranchNode_vftable[];     // BGSStoryManagerBranchNode vftable
 
-struct LocalTESForm
+struct TESForm
 {
-    LocalTESForm(void** vtbl)
+    TESForm(void** vtbl)
     {
         TESForm_ctor(this);
         vftable = vtbl;
     }
-    ~LocalTESForm();
+    ~TESForm();
 
     void** vftable;
     uint8_t pad08[0x12];
-    uint8_t formType;    // 1A
+    uint8_t cFormType;    // 1A
     uint8_t pad1B[5];
 };
 
@@ -1285,7 +1285,7 @@ struct LocalTESCondition
     LocalTESCondition() { TESCondition_ctor(this); }
     ~LocalTESCondition();
 
-    void* head;
+    void* pHead;
 };
 
 struct NodeArray
@@ -1305,28 +1305,28 @@ struct NodeArray
     BSTArrayBase base;
 };
 
-struct LocalBGSStoryManagerNodeBase : LocalTESForm
+struct BGSStoryManagerNodeBase : TESForm
 {
-    LocalBGSStoryManagerNodeBase(void** vtbl) : LocalTESForm(BGSStoryManagerNodeBase_vftable), unk20(0)
+    BGSStoryManagerNodeBase(void** vtbl) : TESForm(BGSStoryManagerNodeBase_vftable), iLastVisitorID(0)
     {
         BGSStoryManagerNodeBase_InitializeData(this);
         vftable = vtbl;
     }
 
-    uint32_t unk20;
+    uint32_t iLastVisitorID;
     uint8_t pad24[0x1C];
-    LocalTESCondition conditions;   // 40
+    LocalTESCondition Conditions;   // 40
 };
 
-struct LocalBGSStoryManagerBranchNode : LocalBGSStoryManagerNodeBase
+struct LocalBGSStoryManagerBranchNode : BGSStoryManagerNodeBase
 {
     LocalBGSStoryManagerBranchNode();
 
-    NodeArray children;   // 48
+    NodeArray Children;   // 48
 };
 
-LocalBGSStoryManagerBranchNode::LocalBGSStoryManagerBranchNode() : LocalBGSStoryManagerNodeBase(BGSStoryManagerBranchNode_vftable)
+LocalBGSStoryManagerBranchNode::LocalBGSStoryManagerBranchNode() : BGSStoryManagerNodeBase(BGSStoryManagerBranchNode_vftable)
 {
-    formType = 0x74;
+    cFormType = 0x74;
 }
 }   // namespace ns_BGSStoryManagerBranchNode_ctor

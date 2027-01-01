@@ -44,28 +44,28 @@ struct NiPoint4 {
 };
 
 struct NiTransform {
-    NiPoint4 rotate[3];
-    NiPoint3 translate;
-    float scale;
+    NiPoint4 m_Rotate[3];
+    NiPoint3 m_Translate;
+    float m_fScale;
 };
 
 class NiCamera {
 public:
     char pad[0x70];
-    NiTransform world;
+    NiTransform m_kWorld;
     bool WorldPtToScreenPt3(const NiPoint3& kPt, float& fBx, float& fBy, float& fBz, float fZeroTolerance) const;
 };
 
 class NiLight {
 public:
     char pad[0x70];
-    NiTransform world;
+    NiTransform m_kWorld;
     char pad2[0x138 - 0xb0];
-    float radius;
+    float m_kSpec_r;
 };
 
 struct BSLensFlareRenderData {
-    float radius;
+    float FadeDistRadiusScale;
 };
 
 class BSLight {
@@ -121,10 +121,10 @@ void BSImagespaceShaderLensFlare::SetupVisLightData(const NiCamera& arCamera) {
     NumLensFlareLights = 0;
     if (BSImagespaceShaderLensFlare_pSolarLensFlare_DO) {
         NiPoint3 lensFlareOrigin;
-        lensFlareOrigin = BSImagespaceShaderLensFlare_SunPos + arCamera.world.translate;
+        lensFlareOrigin = BSImagespaceShaderLensFlare_SunPos + arCamera.m_kWorld.m_Translate;
         NiColorA col = NiColorA_BLACK;
         if (BSImagespaceShaderLensFlare_SunColor_a > 0.0f && arCamera.WorldPtToScreenPt3(lensFlareOrigin, col.r, col.g, col.b, 1.0e-5f)) {
-            NiPoint3 camDir(arCamera.world.rotate[0].x, arCamera.world.rotate[0].y, arCamera.world.rotate[0].z);
+            NiPoint3 camDir(arCamera.m_kWorld.m_Rotate[0].x, arCamera.m_kWorld.m_Rotate[0].y, arCamera.m_kWorld.m_Rotate[0].z);
             camDir.Unitize();
             NiPoint3 sunDir = BSImagespaceShaderLensFlare_SunPos;
             sunDir.Unitize();
@@ -151,14 +151,14 @@ void BSImagespaceShaderLensFlare::SetupVisLightData(const NiCamera& arCamera) {
         if (needsfreeindexcount < 15) {
             NiLight* nilight = light->spLight;
             BSLensFlareRenderData* flare = light->pLensFlare;
-            NiPoint3 lensFlareOrigin = nilight->world.translate;
+            NiPoint3 lensFlareOrigin = nilight->m_kWorld.m_Translate;
             NiColorA col = NiColorA_BLACK;
             if (arCamera.WorldPtToScreenPt3(lensFlareOrigin, col.r, col.g, col.b, 1.0e-5f)) {
-                NiPoint3 camDir(arCamera.world.rotate[0].x, arCamera.world.rotate[0].y, arCamera.world.rotate[0].z);
+                NiPoint3 camDir(arCamera.m_kWorld.m_Rotate[0].x, arCamera.m_kWorld.m_Rotate[0].y, arCamera.m_kWorld.m_Rotate[0].z);
                 camDir.Unitize();
-                NiPoint3 lightVec = lensFlareOrigin - arCamera.world.translate;
+                NiPoint3 lightVec = lensFlareOrigin - arCamera.m_kWorld.m_Translate;
                 float distance = lightVec.Length();
-                float t = (distance - nilight->radius * flare->radius);
+                float t = (distance - nilight->m_kSpec_r * flare->FadeDistRadiusScale);
                 if (!(t > 0.0f))
                     t = 0.0f;
                 t = t / fLensFlareFalloffRange_uValue_str;
@@ -257,30 +257,30 @@ struct NiPoint4 {
 };
 
 struct NiTransform {
-    NiPoint4 rotate[3];
-    NiPoint3 translate;
-    float scale;
+    NiPoint4 m_Rotate[3];
+    NiPoint3 m_Translate;
+    float m_fScale;
 };
 
 class NiCamera {
 public:
     char pad[0x70];
-    NiTransform world;
+    NiTransform m_kWorld;
     bool WorldPtToScreenPt3(const NiPoint3& kPt, float& fBx, float& fBy, float& fBz, float fZeroTolerance) const;
 };
 
 class NiLight {
 public:
     char pad[0x70];
-    NiTransform world;
+    NiTransform m_kWorld;
     char pad2[0x12c - 0xb0];
-    NiColor diffuse;
-    float radius;
+    NiColor m_kDiff;
+    float m_kSpec_r;
 };
 
 struct BSLensFlareRenderData {
-    float radius;
-    float colorLerp;
+    float FadeDistRadiusScale;
+    float ColorInfluence;
 };
 
 class BSLight {
@@ -290,7 +290,7 @@ public:
     char pad1[0xb8 - 0xa8];
     NiLight* spLight;
     char pad2[0x180 - 0xc0];
-    unsigned lightType;
+    unsigned kShape;
     char pad3[0x188 - 0x184];
     BSLensFlareRenderData* pLensFlare;
 };
@@ -350,19 +350,19 @@ bool BSImagespaceShaderLensFlare::SetupLensFlare(const NiCamera& arCamera, const
 
     NiPoint3 lensFlareOrigin;
     if (bSun) {
-        lensFlareOrigin = BSImagespaceShaderLensFlare_SunPos + arCamera.world.translate;
+        lensFlareOrigin = BSImagespaceShaderLensFlare_SunPos + arCamera.m_kWorld.m_Translate;
         fAlpha_2 = BSImagespaceShaderLensFlare_SunColor_a;
     } else {
-        lensFlareOrigin = nilight->world.translate;
+        lensFlareOrigin = nilight->m_kWorld.m_Translate;
         fAlpha_2 = 1.0f;
     }
 
-    NiColor kColor = apLight->spLight->diffuse;
+    NiColor kColor = apLight->spLight->m_kDiff;
     NiColor kDiff;
     kDiff = Sub(kColor, NiColor_WHITE);
     NiColor kRes;
     kRes = NiColor(NiColor_WHITE.r, NiColor_WHITE.g, NiColor_WHITE.b);
-    kDiff *= plensflare->colorLerp;
+    kDiff *= plensflare->ColorInfluence;
     kRes += kDiff;
     InfluencedColor = kRes;
 
@@ -371,13 +371,13 @@ bool BSImagespaceShaderLensFlare::SetupLensFlare(const NiCamera& arCamera, const
         if (bSun)
             fz = 1.0f;
 
-        NiPoint3 worldDir(arCamera.world.rotate[0].x, arCamera.world.rotate[0].y, arCamera.world.rotate[0].z);
+        NiPoint3 worldDir(arCamera.m_kWorld.m_Rotate[0].x, arCamera.m_kWorld.m_Rotate[0].y, arCamera.m_kWorld.m_Rotate[0].z);
         worldDir.Unitize();
 
-        NiPoint3 dir = bSun ? BSImagespaceShaderLensFlare_SunPos : lensFlareOrigin - arCamera.world.translate;
+        NiPoint3 dir = bSun ? BSImagespaceShaderLensFlare_SunPos : lensFlareOrigin - arCamera.m_kWorld.m_Translate;
         if (!bSun) {
             float distance = dir.Length();
-            float t = distance - nilight->radius * plensflare->radius;
+            float t = distance - nilight->m_kSpec_r * plensflare->FadeDistRadiusScale;
             if (!(t > 0.0f))
                 t = 0.0f;
             t = t / fLensFlareFalloffRange_uValue_str;
@@ -385,8 +385,8 @@ bool BSImagespaceShaderLensFlare::SetupLensFlare(const NiCamera& arCamera, const
                 t = 1.0f;
             float fade = 1.0f - t;
             fAlpha_2 = fade;
-            if (apLight->lightType == 6) {
-                NiPoint3 lightDir(-nilight->world.rotate[0].x, -nilight->world.rotate[0].y, -nilight->world.rotate[0].z);
+            if (apLight->kShape == 6) {
+                NiPoint3 lightDir(-nilight->m_kWorld.m_Rotate[0].x, -nilight->m_kWorld.m_Rotate[0].y, -nilight->m_kWorld.m_Rotate[0].z);
                 dir.Unitize();
                 float d = Clamp01(dir.Dot(lightDir));
                 float d2 = Clamp01(apLight->spotFalloff);

@@ -22,15 +22,15 @@ public:
 };
 namespace Scaleform { namespace GFx { class Value { char state[32]; }; } }
 namespace UIUtils { void SetText(Scaleform::GFx::Value&,const char*,bool,bool); }
-struct CachedLabel {
+struct BSTOptional_BSFixedStringCS {
     BSFixedStringCS label;
-    bool present;
+    bool hasValue;
     bool Set(const BSFixedStringCS& incoming) {
-        unsigned unchanged = present && label.data == incoming.data ? 1u : 0u;
+        unsigned unchanged = hasValue && label.data == incoming.data ? 1u : 0u;
         bool changed = !static_cast<unsigned char>(unchanged);
         if (changed) {
-            if (present) label = incoming;
-            else { new (&label) BSFixedStringCS(incoming); present = true; }
+            if (hasValue) label = incoming;
+            else { new (&label) BSFixedStringCS(incoming); hasValue = true; }
         }
         return changed;
     }
@@ -39,13 +39,13 @@ class HUDMeterBase {
     char meterState[0x100];
     Scaleform::GFx::Value text;
     char otherValues[0x210-sizeof(Scaleform::GFx::Value)];
-    CachedLabel cached;
+    BSTOptional_BSFixedStringCS CurrentLabelText;
 protected:
     void SetLabel(const char*,bool);
 };
 void HUDMeterBase::SetLabel(const char* apLabel,bool aUpperCase) {
     BSFixedStringCS nextLabel(apLabel);
-    if (cached.Set(nextLabel)) UIUtils::SetText(text,cached.label.QString(),false,aUpperCase);
+    if (CurrentLabelText.Set(nextLabel)) UIUtils::SetText(text,CurrentLabelText.label.QString(),false,aUpperCase);
 }
 }   // namespace ns_HUDMeterBase_SetLabel
 
@@ -195,7 +195,7 @@ public:
     // BSGFxObject::Invoke  src: PC_PDB_2019 (bound name)
     bool Invoke(const char* name, Scaleform::GFx::Value* result, const Scaleform::GFx::Value* args, uint32_t argCount);
 
-    uint8_t displayData[0x18];
+    uint8_t pFunctionsA[0x18];
 };
 
 // A display object of a movie.  src: PC_PDB_2019 (class name); layout src: reasoned (the vtable store at +0, the

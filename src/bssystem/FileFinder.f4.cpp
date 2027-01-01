@@ -111,8 +111,8 @@ public:
     unsigned __int64 m_uiPos;
     unsigned __int64 m_uiCurrentFilePos;
     char* m_pBuffer;
-    unsigned int m_uiFlags;
-    void* m_hFile;
+    unsigned int m_kSystemFile_uiFlags;
+    void* m_kSystemFile_hFile;
     OpenMode m_eMode;
     bool m_bGood;
 };

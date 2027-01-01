@@ -644,23 +644,23 @@ template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
-	explicit BSTSmartPointer(T* apObject) : pObject(apObject)
+	explicit BSTSmartPointer(T* apObject) : pPtr(apObject)
 	{
-		if (pObject)
+		if (pPtr)
 		{
-			_InterlockedIncrement(&pObject->uiRefCount);
+			_InterlockedIncrement(&pPtr->uiRefCount);
 		}
 	}
 	~BSTSmartPointer()
 	{
-		T* object = pObject;
+		T* object = pPtr;
 		if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
 		{
 			delete object;
 		}
 	}
 
-	T* pObject;
+	T* pPtr;
 };
 
 class VatsEffectControl
@@ -797,7 +797,7 @@ template <class T>
 class BSPointerHandle
 {
 public:
-    unsigned int uiHandle;
+    unsigned int iBits;
 };
 
 __declspec(noalias) bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle<TESObjectREFR>& arHandle, NiPointer<TESObjectREFR>& arSmartPointer);
@@ -856,7 +856,7 @@ struct ModIndexCollector
 
 struct ModIndexVisitor
 {
-    ModIndexCollector* pCollector;
+    ModIndexCollector* arFunctor;
 };
 
 class BGSObjectInstanceExtra_ForEachModIndexData_lambda_89f2ec48_ : public BGSObjectInstanceExtra
@@ -1087,14 +1087,14 @@ struct BSReadLockPolicy
 class ExtraDataList
 {
 public:
-    uint32_t refCount;
-    BaseExtraList extraData;
-    mutable BSReadWriteLock lock;
+    uint32_t uiRefCount;
+    BaseExtraList ExtraData;
+    mutable BSReadWriteLock ExtraRWLock;
 
     BSExtraData* GetExtraData(uint8_t type) const
     {
-        BSAutoLock<BSReadWriteLock, BSReadLockPolicy> readLock(lock);
-        return extraData.GetExtraData(type);
+        BSAutoLock<BSReadWriteLock, BSReadLockPolicy> readLock(ExtraRWLock);
+        return ExtraData.GetExtraData(type);
     }
 };
 
@@ -1239,7 +1239,7 @@ struct NiNode {
 };
 struct NiAVObject {
   char base[0x28];
-  NiNode *parent;
+  NiNode *m_pkParent;
 };
 struct ChunkQueueCopy : ChunkQueue<NiAVObject *> {
   ~ChunkQueueCopy();
@@ -1259,10 +1259,10 @@ template <class A, class B> struct BSTTuple {
 namespace BuildABot {
 typedef BSTTuple<const BGSMod::Attachment::Mod *, unsigned char> ModAndIndex;
 struct CollectModNodes {
-  BGSObjectInstanceExtra *&extra;
-  const ModAndIndex &mod;
-  ChunkQueueCopy &geometry;
-  LocalChunkQueue &fadeNodes;
+  BGSObjectInstanceExtra *&apObjectInstanceExtra;
+  const ModAndIndex &arModAndIdx;
+  ChunkQueueCopy &modGeomA;
+  LocalChunkQueue &fadeNodeA;
 };
 void BSVisit_TraverseScenegraphAVObjects_lambda_0d46497f(NiAVObject *, const CollectModNodes &);
 // src: PC_PDB_2019 0x1409eb8a0
@@ -1277,8 +1277,8 @@ void DetachMod3d(NiAVObject *ap3d,
     BSVisit_TraverseScenegraphAVObjects_lambda_0d46497f(ap3d, visitor);
   }
   for (NiAVObject *object : modGeomA) {
-    if (object->parent)
-      object->parent->detach(object);
+    if (object->m_pkParent)
+      object->m_pkParent->detach(object);
   }
   for (BSFadeNode *node : fadeNodeA)
     node->UpdateGeomArray(-1);
@@ -1326,8 +1326,8 @@ public:
 class ExtraDataList {
 public:
     void* pVTable;
-    BaseExtraList kExtraData;
-    BSReadWriteLock kExtraRWLock;
+    BaseExtraList ExtraData;
+    BSReadWriteLock ExtraRWLock;
 };
 
 namespace BGSMod {
@@ -1560,8 +1560,8 @@ namespace BuildABot {
         BGSObjectInstanceExtra* pInstanceExtra;
         {
             ExtraDataList* pList = arRobot.spExtraList;
-            BSAutoReadLock locker(&pList->kExtraRWLock);
-            pInstanceExtra = reinterpret_cast<BGSObjectInstanceExtra*>(pList->kExtraData.GetExtraData(EXTRA_OBJECTINSTANCE));
+            BSAutoReadLock locker(&pList->ExtraRWLock);
+            pInstanceExtra = reinterpret_cast<BGSObjectInstanceExtra*>(pList->ExtraData.GetExtraData(EXTRA_OBJECTINSTANCE));
         }
         bool bChanged = false;
         for (ModAndIdx* it = arModAndIdxA.begin().pItem; it != arModAndIdxA.end().pItem; ++it) {
@@ -2130,23 +2130,23 @@ namespace Attachment {
 class Mod {
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t cModel;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t pSwapForm;
     uint64_t unk80;
-    uint64_t unk88;
+    uint64_t pBuffer;
     uint64_t unk90;
     uint64_t unk98;
     BGSTypedKeywordValueArray attachParents;
@@ -2169,29 +2169,29 @@ class ModTreeNode {
 public:
     __forceinline void SelectMod(uint32_t index)
     {
-        modIndex = index;
-        ClearArray(children, true);
-        const BGSMod::Attachment::Mod*& selected = mods[modIndex];
+        SelectedModIdx = index;
+        ClearArray(ChildrenA, true);
+        const BGSMod::Attachment::Mod*& selected = AvailableModA[SelectedModIdx];
         if (selected) {
-            if (parent && parent->attachIndex)
-                attachIndex = parent->attachIndex;
+            if (pParent && pParent->ucIndex)
+                ucIndex = pParent->ucIndex;
             const BGSMod::Attachment::Mod* mod = selected;
             if (mod) {
                 for (uint32_t i = 0; i < mod->attachParents.QSize(); ++i) {
                     BGSKeyword* keyword = BGSKeyword::GetTypedKeywordByIndex(BGSKeyword::KEYWORD_ATTACH_POINT, mod->attachParents[i]);
                     if (keyword)
-                        AddChild(*keyword, attachIndex, true);
+                        AddChild(*keyword, ucIndex, true);
                 }
             }
         }
     }
-    uint64_t unk00;
-    BSTArray<ModTreeNode*, BSTArrayHeapAllocator> children;
-    BSTArray<const BGSMod::Attachment::Mod*, BSTArrayHeapAllocator> mods;
-    ModTreeNode* parent;
-    uint64_t unk40;
-    uint32_t modIndex;
-    unsigned char attachIndex;
+    uint64_t Name;
+    BSTArray<ModTreeNode*, BSTArrayHeapAllocator> ChildrenA;
+    BSTArray<const BGSMod::Attachment::Mod*, BSTArrayHeapAllocator> AvailableModA;
+    ModTreeNode* pParent;
+    uint64_t pKeyword;
+    uint32_t SelectedModIdx;
+    unsigned char ucIndex;
 };
 
 void AttemptRemovedModsAttach(BGSObjectInstanceExtra* apObjectInstanceExtra);
@@ -2200,11 +2200,11 @@ void AttemptRemovedModsAttach(BGSObjectInstanceExtra* apObjectInstanceExtra);
 inline ModTreeNode* FindModTreeNode(ModTreeNode& node, const BGSMod::Attachment::Mod* mod, unsigned char attachIndex)
 {
     ModTreeNode* found = 0;
-    if (node.attachIndex == attachIndex && node.mods.Find(mod) != 0xffffffff)
+    if (node.ucIndex == attachIndex && node.AvailableModA.Find(mod) != 0xffffffff)
         return &node;
-    for (uint32_t i = 0; i < node.children.QSize() && !found; ++i) {
-        if (node.children[i])
-            found = FindModTreeNode(*node.children[i], mod, attachIndex);
+    for (uint32_t i = 0; i < node.ChildrenA.QSize() && !found; ++i) {
+        if (node.ChildrenA[i])
+            found = FindModTreeNode(*node.ChildrenA[i], mod, attachIndex);
     }
     return found;
 }
@@ -2231,8 +2231,8 @@ void BuildABot::AttemptRemovedModsAttach(BGSObjectInstanceExtra* apObjectInstanc
                 ModTreeNode* node = FindModTreeNode(*root, mod, tempModAndIdxForRemovalA[i].second);
                 if (node && root != node) {
                     attached = true;
-                    uint32_t index = node->mods.Find(mod);
-                    if (index != 0xffffffff && index != node->modIndex)
+                    uint32_t index = node->AvailableModA.Find(mod);
+                    if (index != 0xffffffff && index != node->SelectedModIdx)
                         node->SelectMod(index);
                     if (apObjectInstanceExtra)
                         apObjectInstanceExtra->AddMod(*tempModAndIdxForRemovalA[i].first, tempModAndIdxForRemovalA[i].second, 1, true);
@@ -2259,7 +2259,7 @@ BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* process);
 EquippedItemArray* AIProcess_GetEquippedItemArray(AIProcess* process);
 
 struct HintFinder {
-    bool* found;
+    bool* hasEquippedWeapWithHint;
 };
 void BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_0180d530(EquippedItemArray* items, HintFinder* functor);
 
@@ -2293,9 +2293,9 @@ struct InstanceDispatch {
 class TBO_InstanceData {
 public:
     InstanceDispatch* methods;
-    volatile long references;
+    volatile long uiRefCount;
     void release() {
-        if (_InterlockedDecrement(&references) == 0)
+        if (_InterlockedDecrement(&uiRefCount) == 0)
             methods->destroy(this, 1);
     }
 };
@@ -2303,10 +2303,10 @@ class BGSObjectInstance {
 public:
     BGSObjectInstance(TESForm*, TBO_InstanceData*);
     ~BGSObjectInstance() {
-        if (data) data->release();
+        if (spInstanceData) spInstanceData->release();
     }
-    TESForm* form;
-    TBO_InstanceData* data;
+    TESForm* pObject;
+    TBO_InstanceData* spInstanceData;
 };
 class ActorEquipManager {
 public:
@@ -2314,13 +2314,13 @@ public:
 };
 extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 struct EquipVisitor {
-    Actor* actor;
+    Actor* arRobot;
     int BuildABot_lambda_5340594c_operator_call(TESForm* form) const;
 };
 // src: PC_PDB_2019 0x1409edb70
 int EquipVisitor::BuildABot_lambda_5340594c_operator_call(TESForm* apObj) const {
     BGSObjectInstance object(apObj, 0);
-    BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(actor, object, 0, 1, 0, false, false, false, true, false);
+    BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(arRobot, object, 0, 1, 0, false, false, false, true, false);
     return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_5340594c_operator_call

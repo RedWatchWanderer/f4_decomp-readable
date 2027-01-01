@@ -12,12 +12,12 @@
 // @f4 0x141ab9c30  Havok/common/base/reflection/typetree/hkTrackerTypeTreeNode.cpp:24
 struct StateHolder
 {
-    uint32_t state;
+    uint32_t m_type;
 };
 
 bool* hkTrackerTypeTreeNode_isNamedType(StateHolder* holder, bool* out)
 {
-    uint32_t state = holder->state;
+    uint32_t state = holder->m_type;
     if ((state - 0x10) <= 2 || state == 3)
         *out = true;
     else
@@ -40,7 +40,7 @@ public:
 class hkSubString
 {
 public:
-    const char* m_string;
+    const char* m_start;
     int m_length;
 
     hkBool operator==(char const* str) const;

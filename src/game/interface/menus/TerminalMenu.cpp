@@ -92,7 +92,7 @@ namespace ns_TerminalMenu_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -104,11 +104,11 @@ bool TerminalMenu_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -161,22 +161,22 @@ namespace ns_TerminalMenu_dtor {
 
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
 };
 
 class Value {
 public:
-    void* object;
-    uint32_t flags;
+    void* pObjectInterface;
+    uint32_t Type;
     uint8_t pad0c[4];
-    void* unk10;
+    void* mValue;
     uint8_t unk18[8];
 };
 
 class IntrusiveHandle {
 public:
     virtual void release(int flags) = 0;
-    volatile long refCount;
+    volatile long uiRefCount;
     uint8_t pad0c[4];
     uint32_t state;
     void* payload;
@@ -212,17 +212,17 @@ class TerminalMenu : public GameMenuBase {
 public:
     virtual ~TerminalMenu() throw();
 
-    BSFixedString menuName;                 // 0x48
+    BSFixedString CustomRendererName;                 // 0x48
     uint8_t pad50[0x90];
-    Value values[6];               // 0xe0
+    Value gfxMenuElements[6];               // 0xe0
     BSTArrayHeapAllocator alloc1a0;
     BSTArrayBase base1b0;
     uint8_t culled1b8[0x18];
     BSTArrayHeapAllocator alloc1d0;
     BSTArrayBase base1e0;
     uint8_t map1e8[0x30];
-    IntrusiveHandle* handle;                // 0x218
-    uint8_t display220[8];
+    IntrusiveHandle* spTerminalRunResultsCallback;                // 0x218
+    uint8_t DisplayImage_spGamebryoTexture[8];
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
@@ -257,7 +257,7 @@ extern "C" void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 
 static inline void ReleaseHandle(IntrusiveHandle* handle, int flags)
 {
-    if (handle && _InterlockedDecrement(&handle->refCount) == 0)
+    if (handle && _InterlockedDecrement(&handle->uiRefCount) == 0)
         handle->release(flags);
 }
 
@@ -286,13 +286,13 @@ TerminalMenu::~TerminalMenu()
 {
     int32_t negativeOne = -1;
 
-    IntrusiveHandle* first = this->handle;
+    IntrusiveHandle* first = this->spTerminalRunResultsCallback;
     first->state = (uint32_t)negativeOne;
     first->payload = 0;
-    IntrusiveHandle* handle = this->handle;
+    IntrusiveHandle* handle = this->spTerminalRunResultsCallback;
     if (handle) {
-        this->handle = 0;
-        if (_InterlockedDecrement(&handle->refCount) == 0)
+        this->spTerminalRunResultsCallback = 0;
+        if (_InterlockedDecrement(&handle->uiRefCount) == 0)
             handle->release((int)(negativeOne + 2));
     }
 
@@ -311,8 +311,8 @@ TerminalMenu::~TerminalMenu()
     TerminalMenuUtils_pDefaultTerminalObj = 0;
     TerminalMenuUtils_pTerminalObj = 0;
 
-    Renderer* prenderer = Interface3D_Renderer_GetByName(this->menuName);
-    if (prenderer && this->menuName.data == InterfaceStrings_QTerminalMenu().data) {
+    Renderer* prenderer = Interface3D_Renderer_GetByName(this->CustomRendererName);
+    if (prenderer && this->CustomRendererName.pData == InterfaceStrings_QTerminalMenu().pData) {
         Interface3D_Renderer_Release(prenderer);
     } else {
         const BSFixedString& overrideName = InterfaceStrings_QTerminalRenderOverride();
@@ -322,8 +322,8 @@ TerminalMenu::~TerminalMenu()
 
     uint8_t globalBit = (uint8_t)(HackingGame_TerminalMenuObj_Type >> 6);
     if (globalBit & 1) {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(HackingGame_TerminalMenuObj.object, &HackingGame_TerminalMenuObj, HackingGame_TerminalMenuObj_mValue_IValue);
-        HackingGame_TerminalMenuObj.object = 0;
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(HackingGame_TerminalMenuObj.pObjectInterface, &HackingGame_TerminalMenuObj, HackingGame_TerminalMenuObj_mValue_IValue);
+        HackingGame_TerminalMenuObj.pObjectInterface = 0;
     }
 
     void* pending = TerminalMenuUtils_pHolotapeMovie;
@@ -339,7 +339,7 @@ TerminalMenu::~TerminalMenu()
     BSFixedString_dtor(&buttons);
 
     BSScaleformExternalTexture_dtor((void*)((char*)this + 0x220));
-    ReleaseHandle(this->handle, 1);
+    ReleaseHandle(this->spTerminalRunResultsCallback, 1);
 
     BSTScatterTableBase_dtor_TerminalMenu((void*)((char*)this + 0x1f0));
     DestroyArray(&this->alloc1d0, &this->base1e0);
@@ -348,17 +348,17 @@ TerminalMenu::~TerminalMenu()
     DestroyArrayDerived(&this->alloc1a0);
 
     int index = 5;
-    Value* value = this->values + 6;
+    Value* value = this->gfxMenuElements + 6;
     do {
-        uint32_t flags = (value - 1)->flags;
+        uint32_t flags = (value - 1)->Type;
         --value;
         uint8_t bit = (uint8_t)(flags >> 6);
         if (bit & 1) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value->object, value, value->unk10);
-            value->object = 0;
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value->pObjectInterface, value, value->mValue);
+            value->pObjectInterface = 0;
         }
         --index;
-        value->flags = 0;
+        value->Type = 0;
     } while (index >= 0);
 }
 }   // namespace ns_TerminalMenu_dtor
@@ -631,7 +631,7 @@ struct BGSNote;
 struct ExtraDataList;
 struct ExtraTextDisplayData;
 
-struct BSString
+struct BSStringT_char_1
 {
     char* pString;
     uint16_t sLen;
@@ -641,7 +641,7 @@ struct BSString
 struct BGSTerminal
 {
     char unk00[0x1d8];
-    BSString WelcomeText;
+    BSStringT_char_1 WelcomeText;
 };
 
 struct DataHolder
@@ -658,7 +658,7 @@ struct GlobalObject
     ExtraDataList* pExtraList;
 };
 
-struct GFxValue
+struct Scaleform_GFx_Value
 {
     void* pObjectInterface;
     uint32_t Type;
@@ -668,7 +668,7 @@ struct GFxValue
     bool IsStringManaged() const;
 };
 
-inline bool GFxValue::IsStringManaged() const
+inline bool Scaleform_GFx_Value::IsStringManaged() const
 {
     return ((Type >> 6) & 1) != 0;
 }
@@ -704,13 +704,13 @@ void MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer*);
 void MemoryManager_UpdateInitState(void*, unsigned int*);
 void MemoryManager_Deallocate(void*, void*, bool);
 BGSTerminal* BGSNote_GetNoteTerminal(BGSNote*);
-const char* BGSLocalizedString_QString(const BSString*);
-bool BSStringT_char_1_DynamicMemoryManagementPol_Set(BSString*, const char*, uint64_t);
+const char* BGSLocalizedString_QString(const BSStringT_char_1*);
+bool BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT_char_1*, const char*, uint64_t);
 ExtraTextDisplayData* ExtraDataList_GetTextData(ExtraDataList*);
-void ExtraTextDisplayData_ReplaceTagsInString(ExtraTextDisplayData*, BSString*);
+void ExtraTextDisplayData_ReplaceTagsInString(ExtraTextDisplayData*, BSStringT_char_1*);
 void TerminalMenu_SetElementVisibility(TerminalMenu*, uint32_t, bool);
-void Scaleform_GFx_Value_ObjectInterface_SetMember(void*, void*, const char*, const GFxValue&, bool);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void*, GFxValue*, const char*);
+void Scaleform_GFx_Value_ObjectInterface_SetMember(void*, void*, const char*, const Scaleform_GFx_Value&, bool);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void*, Scaleform_GFx_Value*, const char*);
 }
 
 void TerminalMenu::SetWelcomeText() // src: PC_PDB_2019 0x140bc95b0
@@ -737,7 +737,7 @@ void TerminalMenu::SetWelcomeText() // src: PC_PDB_2019 0x140bc95b0
     const char* localized = BGSLocalizedString_QString(&ptopLevel->WelcomeText);
 
     int64_t v = 0;
-    BSString strwelcomeText;
+    BSStringT_char_1 strwelcomeText;
     strwelcomeText.pString = nullptr;
     strwelcomeText.sLen = 0;
     strwelcomeText.sMaxLen = 0;
@@ -788,7 +788,7 @@ void TerminalMenu::SetWelcomeText() // src: PC_PDB_2019 0x140bc95b0
     if (strwelcomeText.pString != nullptr)
         displayString = strwelcomeText.pString;
 
-    GFxValue value;
+    Scaleform_GFx_Value value;
     value.pObjectInterface = nullptr;
     value.Type = 6;
     value.pString = displayString;
@@ -1019,7 +1019,7 @@ struct TerminalOwner
 struct MenuItem
 {
     uint64_t ItemText;
-    detail::BSFixedString<char, true> text;
+    detail::BSFixedString<char, true> ResponseText;
     uint64_t unSelectionResult;
     uint64_t Conditions;
     uint16_t usID;
@@ -1044,7 +1044,7 @@ struct TerminalTextMap
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pTerminator;
     uint64_t unk18;
 };
 
@@ -1079,7 +1079,7 @@ struct TerminalMenu
     uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unk0b8;
     uint64_t unk0c0;
-    uint64_t unk0c8;
+    uint64_t CachedQuadsLock;
     uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unk0d8;
     uint64_t unk0e0;
@@ -1117,15 +1117,15 @@ struct TerminalMenu
     uint64_t unk1e0;
     uint64_t unk1e8;
     TerminalTextMap textMap;      // 1f0
-    uint64_t textMapKey;          // 210
-    TerminalSoundState* soundState; // 218
+    uint64_t LastSelectionMap_pTable;          // 210
+    TerminalSoundState* spTerminalRunResultsCallback; // 218
     uint64_t DisplayImage_spGamebryoTexture_m_pObject;
     uint64_t unk228;
     uint64_t DisplayImage_TexturePath_pData;
-    uint64_t unk238;
-    uint32_t state;               // 240
+    uint64_t hCharScrollLoop;
+    uint32_t eMode;               // 240
     uint32_t unk244;
-    uint64_t nextUpdateTime;      // 248
+    uint64_t uiSoundMark;      // 248
     void OnMenuItemPress();
 };
 
@@ -1155,27 +1155,27 @@ void TerminalMenu::OnMenuItemPress()
     uiselectedIndex = TerminalMenu_GetSelectedIndex(this);
     if (uiselectedIndex < itemCount.size) {
         uint64_t selected = uiselectedIndex;
-        TerminalSoundState* sound = soundState;
+        TerminalSoundState* sound = spTerminalRunResultsCallback;
         MenuItem* ritem = static_cast<TerminalMenuItem*>(items.data)[selected].entry;
         sound->unk10 = TerminalMenuUtils_GetCorrespondingMode(BGSTerminal_MenuItem_GetResultType(ritem, 0));
         sound->time18 = appTimer_uiLastTime + 5000;
         TerminalOwner* owner = static_cast<TerminalMenuItem*>(items.data)[selected].owner;
-        TESObjectREFR_Events_SendTerminalMenuItemRun(owner ? owner->formID : TerminalMenuUtils_pTerminalObj->formID, ritem->usID, TerminalMenuUtils_spTerminalRef, &soundState);
+        TESObjectREFR_Events_SendTerminalMenuItemRun(owner ? owner->formID : TerminalMenuUtils_pTerminalObj->formID, ritem->usID, TerminalMenuUtils_spTerminalRef, &spTerminalRunResultsCallback);
         UIUtils_PlayMenuSound_char("UITerminalCharEnter");
         UIUtils_PlayMenuSound_char("UITerminalHardDriveA");
         UIUtils_PlayMenuSound_char("UITerminalHardDriveB");
-        nextUpdateTime = appTimer_uiLastTime + 500;
-        if (!BGSLocalizedString_QEmpty(ritem->text)) {
-            TerminalMenu_SetResponseText(this, GetTextAfterLocalizationId(ritem->text), 5000);
+        uiSoundMark = appTimer_uiLastTime + 500;
+        if (!BGSLocalizedString_QEmpty(ritem->ResponseText)) {
+            TerminalMenu_SetResponseText(this, GetTextAfterLocalizationId(ritem->ResponseText), 5000);
         }
         key = TerminalMenuUtils_pTerminalObj;
         BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(key), 0);
         uint32_t keyHash = hash;
-        while (!BSTScatterTableKernel_SetAt_TerminalMenu(&textMap, textMapKey, keyHash, &key, &uiselectedIndex, &result)) {
+        while (!BSTScatterTableKernel_SetAt_TerminalMenu(&textMap, LastSelectionMap_pTable, keyHash, &key, &uiselectedIndex, &result)) {
             BSTScatterTableBase_Rehash_TerminalMenu(&textMap);
         }
         TerminalMenu_ActivateList(this, 0);
-        state = 7;
+        eMode = 7;
         TerminalMenu_UpdateBackButtonText(this);
     }
 }
@@ -1264,13 +1264,13 @@ extern void* MemoryManager_Allocate(MemoryManager* self, unsigned __int64 aSize,
 extern void BSTArrayBase_ctor(BSTArrayBase* self) throw();
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self) throw();
 
-struct ObjectRefHandle
+struct BSPointerHandle_TESObjectREFR
 {
-    ObjectRefHandle() throw() : iBits(0) {}
+    BSPointerHandle_TESObjectREFR() throw() : iBits(0) {}
     uint32_t iBits;
 };
 
-extern BGSNote* TerminalMenuUtils_GetCurrentHolotape_BSPointerHandle(ObjectRefHandle& arhHolotapeOriginalRef, unsigned int& aruiCurrentHolotapeBaseID, unsigned short& arusCurrentHolotapeRefID) throw();
+extern BGSNote* TerminalMenuUtils_GetCurrentHolotape_BSPointerHandle(BSPointerHandle_TESObjectREFR& arhHolotapeOriginalRef, unsigned int& aruiCurrentHolotapeBaseID, unsigned short& arusCurrentHolotapeRefID) throw();
 
 namespace SendHUDMessage
 {
@@ -1279,10 +1279,10 @@ void ShowHUDMessage(const char* apcMessageA, const char* apcSoundA, bool abThrot
 
 struct BSScrapArrayAllocator
 {
-    BSScrapArrayAllocator() throw() : pScrapHeap(0), pData(0), uiCapacity(0) {}
+    BSScrapArrayAllocator() throw() : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {}
     ScrapHeap* pScrapHeap;
-    void* pData;
-    uint32_t uiCapacity;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 struct ButtonArray : BSScrapArrayAllocator
@@ -1400,7 +1400,7 @@ public:
 bool TerminalMenu::OnHolotapeActivate()
 {
     unsigned short usRefID;
-    ObjectRefHandle hHolotape;
+    BSPointerHandle_TESObjectREFR hHolotape;
     unsigned int uiBaseID;
     if (TerminalMenuUtils_GetCurrentHolotape_BSPointerHandle(hHolotape, uiBaseID, usRefID)) {
         RemoveHolotape();
@@ -1672,8 +1672,8 @@ class TESObjectREFR
 {
 public:
     char pad00[0x14];
-    unsigned int flags;
-    unsigned int GetFlags() const { return flags; }
+    unsigned int iFormID;
+    unsigned int GetFlags() const { return iFormID; }
 };
 
 class BGSTerminal
@@ -1862,18 +1862,18 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct WordBucket {
     void HackingGame_WordBucket_Shuffle();
 
-    void* unk00;
-    PointerArray items;
+    void* uiID;
+    PointerArray DataA;
 };
 
 // Shuffles the items: each one changes places with one picked by the number routine.
 void WordBucket::HackingGame_WordBucket_Shuffle()
 {
-    for (uint32_t iword1 = 0; iword1 < items.size; ++iword1) {
-        uint32_t iword2 = BSRandom_UnsignedInt_uint(items.size);
+    for (uint32_t iword1 = 0; iword1 < DataA.size; ++iword1) {
+        uint32_t iword2 = BSRandom_UnsignedInt_uint(DataA.size);
         if (iword1 != iword2) {
-            void*& first = items[iword1];
-            void*& second = items[iword2];
+            void*& first = DataA[iword1];
+            void*& second = DataA[iword2];
             void* saved = first;
             first = second;
             second = saved;
@@ -2288,13 +2288,13 @@ namespace ns_TerminalMenu_lambda_2ad3bb42_helper_func_cdecl {
 // TerminalMenu_lambda_2ad3bb42_helper_func_cdecl: compares two objects by the value at +0x08 (difference of the two).
 // src: reasoned (name unknown)
 struct WordMapping {
-    uint64_t unk00;  // 00
-    int32_t  key;    // 08
+    uint64_t strWord;  // 00
+    int32_t  uiPosition;    // 08
 };
 
 int32_t TerminalMenu_lambda_2ad3bb42_helper_func_cdecl(const WordMapping* arLhs, const WordMapping* arRhs)
 {
-    return arLhs->key - arRhs->key;
+    return arLhs->uiPosition - arRhs->uiPosition;
 }
 }   // namespace ns_TerminalMenu_lambda_2ad3bb42_helper_func_cdecl
 
@@ -2337,19 +2337,19 @@ extern "C" bool BGSInventoryItem_IsQuestObject(void* self, uint32_t flags);
 
 struct Obj {
     uint8_t unk00[0x260];
-    uint8_t unk260;
+    uint8_t bAutoEjectHolotapeOnExit;
 };
 
-struct Param {
-    void* unk00;
+struct BGSInventoryItem {
+    void* pObject;
 };
 
-extern "C" int32_t TerminalMenu_lambda_bab6dcab_operator_call(Obj** self, Param* arItem)
+extern "C" int32_t TerminalMenu_lambda_bab6dcab_operator_call(Obj** self, BGSInventoryItem* arItem)
 {
-    void* p = arItem->unk00;
+    void* p = arItem->pObject;
     if (p != nullptr && *(reinterpret_cast<uint8_t*>(p) + 0x1A) == 0x32) {
         if (BGSInventoryItem_IsQuestObject(arItem, 0)) {
-            (*self)->unk260 = 1;
+            (*self)->bAutoEjectHolotapeOnExit = 1;
             return BSContainer::Stop;
         }
     }
@@ -2367,28 +2367,28 @@ struct TESForm
     uint16_t unk14;
     uint16_t unk16;
     uint16_t sInGameFormFlags;
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
-struct NamedNode
+struct PipboyPrimitiveValue_unsigned_int
 {
     void* unk00;
     void* unk08;
-    void* unk10;
-    uint32_t value;
+    void* pParentValue;
+    uint32_t Value;
 };
 
 struct ValueHolder
 {
-    NamedNode* node;
+    PipboyPrimitiveValue_unsigned_int* node;
 };
 
-struct NamedEntry
+struct PipboyArray
 {
     void* unk00;
     void* unk08;
-    void* unk10;
-    ValueHolder* holder;
+    void* pParentValue;
+    ValueHolder* Elements_pBuffer;
 };
 
 struct Element;
@@ -2396,23 +2396,23 @@ struct Element;
 struct SearchContext
 {
     void* unk00;
-    void* unk08;
+    void* Menu;
     void* unk10;
-    void* unk18;
-    void* unk20;
+    void* pString;
+    void* FixedString;
     int32_t id;
 };
 
-struct SearchResult
+struct TESObjectREFR_RemoveItemData
 {
     void* unk00;
     void* unk08;
     void* unk10;
     void* unk18;
-    TESForm* form;
-    uint32_t count;
-    uint32_t kind;
-    void* unk30;
+    TESForm* pObject;
+    uint32_t iNumber;
+    uint32_t eReason;
+    void* pOtherContainer;
 };
 
 struct FormMap;
@@ -2423,15 +2423,15 @@ extern FormMap* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern void* TerminalMenuUtils_spTerminalRef;
 
 int32_t PipboyValue_GetId(Element* element);
-NamedNode* PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(Element* element, const void* name);
-NamedEntry* PipboyObject_GetMember_PipboyArray_PipboyLogMenu(Element* element, const void* name);
+PipboyPrimitiveValue_unsigned_int* PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(Element* element, const void* name);
+PipboyArray* PipboyObject_GetMember_PipboyArray_PipboyLogMenu(Element* element, const void* name);
 TESForm** BGSInventoryInterface_RequestInventoryItem(FormMap* map, const uint32_t* key);
-void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Add(SearchResult* result, const uint32_t* value);
+void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Add(TESObjectREFR_RemoveItemData* result, const uint32_t* value);
 
 struct FindFormVisitor
 {
-    SearchContext** context;
-    SearchResult* result;
+    SearchContext** pmessageData;
+    TESObjectREFR_RemoveItemData* removeData;
 
     int TerminalMenu_lambda_2b4f0ff9_operator_call(Element* element);
 };
@@ -2439,21 +2439,21 @@ struct FindFormVisitor
 int FindFormVisitor::TerminalMenu_lambda_2b4f0ff9_operator_call(Element* element)
 {
     int visit = 1;
-    if (element && PipboyValue_GetId(element) == (*context)->id)
+    if (element && PipboyValue_GetId(element) == (*pmessageData)->id)
     {
-        uint32_t key = PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(element, &PipboyInventoryData_HandleIDKeySC)->value;
-        NamedEntry* entry = PipboyObject_GetMember_PipboyArray_PipboyLogMenu(element, &PipboyInventoryData_StackIDKeySC);
+        uint32_t key = PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(element, &PipboyInventoryData_HandleIDKeySC)->Value;
+        PipboyArray* entry = PipboyObject_GetMember_PipboyArray_PipboyLogMenu(element, &PipboyInventoryData_StackIDKeySC);
         if (entry)
         {
             TESForm** found = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &key);
-            uint32_t uistackID = entry->holder->node->value;
-            if (found && (*found)->formType == 0x32)
+            uint32_t uistackID = entry->Elements_pBuffer->node->Value;
+            if (found && (*found)->cFormType == 0x32)
             {
-                result->form = *found;
-                result->count = 1;
-                result->kind = 4;
-                BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Add(result, &uistackID);
-                result->unk30 = TerminalMenuUtils_spTerminalRef;
+                removeData->pObject = *found;
+                removeData->iNumber = 1;
+                removeData->eReason = 4;
+                BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Add(removeData, &uistackID);
+                removeData->pOtherContainer = TerminalMenuUtils_spTerminalRef;
             }
         }
         visit = 0;
@@ -2520,7 +2520,7 @@ struct NiAVObject {
 
     uint32_t m_uiRefCount;
     uint32_t unk0c;
-    BSFixedString nameSlot;
+    BSFixedString m_kName;
 };
 
 struct EntryArray {
@@ -2528,34 +2528,34 @@ struct EntryArray {
     BSTArrayBase base;
 };
 
-struct Holder {
+struct TerminalMenu {
     uint64_t unk000;
     uint64_t unk008;
     uint64_t unk010;
     uint64_t unk018;
-    uint64_t unk020;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk058;
     uint64_t unk060;
     uint64_t unk068;
-    uint64_t unk070;
+    uint64_t ShaderFXObjectsA_pBuffer;
     uint64_t unk078;
     uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
+    uint64_t pFilterHolder;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unk0a0;
     uint64_t unk0a8;
-    uint64_t unk0b0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unk0b8;
     uint64_t unk0c0;
-    uint64_t unk0c8;
-    uint64_t unk0d0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unk0d8;
     uint64_t unk0e0;
     uint64_t unk0e8;
@@ -2581,22 +2581,22 @@ struct Holder {
     uint64_t unk188;
     uint64_t unk190;
     uint64_t unk198;
-    uint64_t unk1a0;
+    uint64_t MenuItemList_pBuffer;
     uint64_t unk1a8;
     uint64_t unk1b0;
     EntryArray array;
 };
 
 struct Registry {
-    Holder* holder;
-    NiAVObject** screen;
+    TerminalMenu* __this;
+    NiAVObject** pscreen;
 };
 
 int TerminalMenu_lambda_a6a7630a_operator_call(Registry* self, NiAVObject* apObject)
 {
     int status = 0;
     bool bcull = false;
-    const char* name = apObject->nameSlot.QString();
+    const char* name = apObject->m_kName.QString();
 
     for (const char** it = TerminalMenuUtils_pTerminalCullObjNames; it != TerminalMenuUtils_pTerminalCullObjNames + 2; ++it) {
         if (BSstrempty(name))
@@ -2605,7 +2605,7 @@ int TerminalMenu_lambda_a6a7630a_operator_call(Registry* self, NiAVObject* apObj
         if (bcull) {
             apObject->SetAppCulled(true);
 
-            Holder* holder = self->holder;
+            TerminalMenu* holder = self->__this;
             EntryArray* array = &holder->array;
             uint32_t index = array->base.AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&array->allocator), array->allocator.capacity, sizeof(void*));
             if (index != 0xFFFFFFFF) {
@@ -2621,7 +2621,7 @@ int TerminalMenu_lambda_a6a7630a_operator_call(Registry* self, NiAVObject* apObj
     }
 
     if (!bcull && strcmp(name, "Screen:0") == 0)
-        *self->screen = apObject;
+        *self->pscreen = apObject;
     return status;
 }
 }   // namespace ns_TerminalMenu_lambda_a6a7630a_operator_call
@@ -2632,80 +2632,80 @@ struct ConditionList;
 struct ConditionReference;
 struct PlayerCharacter;
 
-struct NamedEntry
+struct BGSTerminal_BodyTextItem
 {
-    void* entryType;
-    ConditionList* conditions;
+    void* ItemText;
+    ConditionList* Conditions;
 };
 
 extern PlayerCharacter* pPlayer_2;
 extern ConditionReference* TerminalMenuUtils_spTerminalRef;
 
 bool TESCondition_IsTrue_TESObjectREFR(ConditionList** conditions, ConditionReference* reference, PlayerCharacter* player);
-const char* BGSLocalizedString_QString(NamedEntry* entry);
+const char* BGSLocalizedString_QString(BGSTerminal_BodyTextItem* entry);
 
 struct EligibleNameVisitor
 {
-    const char** name;
+    const char** pbodyText;
 
-    uint32_t TerminalMenu_lambda_de62e156_operator_call(NamedEntry* entry);
+    uint32_t TerminalMenu_lambda_de62e156_operator_call(BGSTerminal_BodyTextItem* entry);
 };
 
-uint32_t EligibleNameVisitor::TerminalMenu_lambda_de62e156_operator_call(NamedEntry* arItem)
+uint32_t EligibleNameVisitor::TerminalMenu_lambda_de62e156_operator_call(BGSTerminal_BodyTextItem* arItem)
 {
-    if (TESCondition_IsTrue_TESObjectREFR(&arItem->conditions, TerminalMenuUtils_spTerminalRef, pPlayer_2))
-        *name = BGSLocalizedString_QString(arItem);
-    return *name == 0;
+    if (TESCondition_IsTrue_TESObjectREFR(&arItem->Conditions, TerminalMenuUtils_spTerminalRef, pPlayer_2))
+        *pbodyText = BGSLocalizedString_QString(arItem);
+    return *pbodyText == 0;
 }
 }   // namespace ns_TerminalMenu_lambda_de62e156_operator_call
 
 // @f4 0x140bce770  game/interface/menus/TerminalMenu.cpp:2289
 namespace ns_TerminalMenu_lambda_8a3e806b_operator_call {
 // src: reasoned (ForEach lambda body as free function)
-struct Entry16 { void* pad; void* key; };
+struct TerminalMenu_ListItem { void* pad; void* pTerminal; };
 
-struct OwnerStub {
+struct TerminalMenu {
     char pad[0x1a0];
-    Entry16* data;
+    TerminalMenu_ListItem* MenuItemList_pBuffer;
     char pad2[0x1b0 - 0x1a8];
-    unsigned int count;
+    unsigned int MenuItemList_iSize;
 };
 
 struct CompStub { void* pad; void* target; };
-struct FormStub {
+struct TESObjectREFR {
     char pad0[0x10];
-    unsigned int flags;
+    unsigned int iFormFlags;
     char pad1[0xe0 - 0x14];
-    void* pComponents;
+    void* data_pObjectReference;
 };
 
 struct TargetStub { char pad[0x1b8]; };
 
 struct LambdaClosure {
-    OwnerStub* pOwner;
+    TerminalMenu* __this;
     void* unused;
-    TargetStub** pOut;
-    void* pInner;
+    TargetStub** psourceTerminal;
+    void* populateFunc;
 };
 
 CompStub* TESForm_GetFormComponent_2(void* components, unsigned int type);
 void BSTArray_ForEach_lambda_592d46bb(void* array, void* inner);
 
-int TerminalMenu_lambda_8a3e806b_operator_call(LambdaClosure* self, void* unusedArg, FormStub* apLinkedRef) {
-    if (apLinkedRef && !((unsigned char)(apLinkedRef->flags >> 11) & 1)) {
-        CompStub* comp = TESForm_GetFormComponent_2(apLinkedRef->pComponents, 0x52544e43);
+int TerminalMenu_lambda_8a3e806b_operator_call(LambdaClosure* self, void* unusedArg, TESObjectREFR* apLinkedRef) {
+    if (apLinkedRef && !((unsigned char)(apLinkedRef->iFormFlags >> 11) & 1)) {
+        CompStub* comp = TESForm_GetFormComponent_2(apLinkedRef->data_pObjectReference, 0x52544e43);
         if (comp) {
             void* p = comp->target;
             if (p) {
-                OwnerStub* owner = self->pOwner;
+                TerminalMenu* owner = self->__this;
                 int idx = -1;
-                unsigned int n = owner->count;
+                unsigned int n = owner->MenuItemList_iSize;
                 for (unsigned int i = 0; i < n && idx == -1; ++i) {
-                    if (owner->data[i].key == p) idx = i;
+                    if (owner->MenuItemList_pBuffer[i].pTerminal == p) idx = i;
                 }
                 if (idx == -1) {
-                    *self->pOut = (TargetStub*)p;
-                    BSTArray_ForEach_lambda_592d46bb((char*)*self->pOut + 0x1b8, self->pInner);
+                    *self->psourceTerminal = (TargetStub*)p;
+                    BSTArray_ForEach_lambda_592d46bb((char*)*self->psourceTerminal + 0x1b8, self->populateFunc);
                 }
             }
         }
@@ -2755,11 +2755,11 @@ class TESForm
 public:
     virtual ~TESForm();
 
-    const TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    FormType formType;
+    const TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    FormType cFormType;
 };
 
 // src: PC_PDB_2019 (BGSInventoryItem accessors) and modding community (stack layout)
@@ -2771,15 +2771,15 @@ public:
     public:
         virtual ~Stack();
 
-        uint32_t refCount;
-        Stack* nextStack;
-        ExtraDataList* extra;
+        uint32_t uiRefCount;
+        Stack* spNextStack;
+        ExtraDataList* spExtra;
     };
 
     const Stack* GetStackAt(uint32_t index) const;
     const char* GetDisplayFullName(const ExtraDataList& extra) const;
 
-    TESForm* form;
+    TESForm* pObject;
 };
 
 class BGSInventoryInterface
@@ -2813,8 +2813,8 @@ struct lambda_3b6d3d398dc710432da1801cf3e1cafb
 {
     int operator()(PipboyObject* apEntry) const;
 
-    HolotapeNames& names;
-    HolotapeList*& list;
+    HolotapeNames& ButtonA;
+    HolotapeList*& pholotapeSelectionPostProcessor;
 };
 
 extern "C" const BSFixedString PipboyInventoryData_HandleIDKeySC; // Inventory handle member
@@ -2831,13 +2831,13 @@ int lambda_3b6d3d398dc710432da1801cf3e1cafb::operator()(PipboyObject* apEntry) c
             const uint32_t stackIndex =
                 static_cast<const PipboyPrimitiveValue<uint32_t>*>(stackIndices->elements[0])->value;
             const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(handleID);
-            if (item && item->form->formType == kFormTypeHolotape) {
+            if (item && item->pObject->cFormType == kFormTypeHolotape) {
                 const BGSInventoryItem::Stack* stack = item->GetStackAt(stackIndex);
                 if (stack) {
-                    names.Add(item->GetDisplayFullName(*stack->extra));
+                    ButtonA.Add(item->GetDisplayFullName(*stack->spExtra));
 
                     const uint32_t entryID = apEntry->GetId();
-                    BSTArray<uint32_t, BSTArrayHeapAllocator>& entryIDs = list->entryIDs;
+                    BSTArray<uint32_t, BSTArrayHeapAllocator>& entryIDs = pholotapeSelectionPostProcessor->entryIDs;
                     const uint32_t capacity = entryIDs.capacity;
                     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&entryIDs);
                     const uint32_t index =
@@ -2921,7 +2921,7 @@ namespace ns_TerminalMenu_lambda_8d316100_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -2933,11 +2933,11 @@ bool TerminalMenu_lambda_8d316100_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -3144,9 +3144,9 @@ class BGSNote : public TESBoundObject {};
 class ContainerObject
 {
 public:
-    int32_t count;
-    TESBoundObject* obj;
-    ContainerItemExtra* itemExtra;
+    int32_t i_count;
+    TESBoundObject* pObj;
+    ContainerItemExtra* pItemExtra;
 };
 
 template <unsigned IndexBits, unsigned AgeBits>
@@ -3191,8 +3191,8 @@ struct BGSInventoryItem
         uint16_t flags;
     };
 
-    TESBoundObject* object;
-    BSTSmartPointer<Stack> stackData;
+    TESBoundObject* pObject;
+    BSTSmartPointer<Stack> spStackData;
 };
 
 namespace BSContainer
@@ -3202,16 +3202,16 @@ enum ForEachResult { kStop, kContinue };
 
 struct TerminalNoteResult
 {
-    BGSNote** note;
-    unsigned short* uniqueID;
-    unsigned* baseID;
-    BSPointerHandle<TESObjectREFR>* originalReference;
+    BGSNote** pterminalHolotape;
+    unsigned short* arusCurrentHolotapeRefID;
+    unsigned* aruiCurrentHolotapeBaseID;
+    BSPointerHandle<TESObjectREFR>* arhHolotapeOriginalRef;
 };
 
 struct TerminalNoteVisitor
 {
-    BGSInventoryItem* item;
-    TerminalNoteResult* output;
+    BGSInventoryItem* ritem;
+    TerminalNoteResult* arFunctor;
 
     BSContainer::ForEachResult TerminalMenu_lambda_8ca1b96e_operator_call(const ContainerObject* containerObject) const;
 };
@@ -3222,19 +3222,19 @@ BSContainer::ForEachResult TerminalNoteVisitor::TerminalMenu_lambda_8ca1b96e_ope
     BSContainer::ForEachResult status = BSContainer::kContinue;
     if (apContObj)
     {
-        BGSInventoryItem& entry = *item;
-        const unsigned count = static_cast<unsigned>(apContObj->count);
-        entry.object = apContObj->obj;
-        if (entry.stackData.get())
-            entry.stackData->count = count < 1u ? 1u : count;
+        BGSInventoryItem& entry = *ritem;
+        const unsigned count = static_cast<unsigned>(apContObj->i_count);
+        entry.pObject = apContObj->pObj;
+        if (entry.spStackData.get())
+            entry.spStackData->count = count < 1u ? 1u : count;
 
-        BGSInventoryItem& savedEntry = *item;
-        TerminalNoteResult& result = *output;
-        if (savedEntry.object && savedEntry.object->formType == TESForm::kNote)
+        BGSInventoryItem& savedEntry = *ritem;
+        TerminalNoteResult& result = *arFunctor;
+        if (savedEntry.pObject && savedEntry.pObject->formType == TESForm::kNote)
         {
-            *result.note = static_cast<BGSNote*>(savedEntry.object);
-            savedEntry.stackData->extra->GetUniqueID(*result.uniqueID, *result.baseID);
-            *result.originalReference = savedEntry.stackData.get()->extra.get()->GetOriginalReference();
+            *result.pterminalHolotape = static_cast<BGSNote*>(savedEntry.pObject);
+            savedEntry.spStackData->extra->GetUniqueID(*result.arusCurrentHolotapeRefID, *result.aruiCurrentHolotapeBaseID);
+            *result.arhHolotapeOriginalRef = savedEntry.spStackData.get()->extra.get()->GetOriginalReference();
         }
         status = BSContainer::kStop;
     }
@@ -3245,77 +3245,77 @@ BSContainer::ForEachResult TerminalNoteVisitor::TerminalMenu_lambda_8ca1b96e_ope
 // @f4 0x140bcf0a0  shared/tesforms/world/TESObjectREFR.h:1042
 namespace ns_TerminalMenu_lambda_4ef44d26_operator_call {
 struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
-struct Object5;
+struct ContainerObject;
+struct BGSInventoryItem;
+struct BGSInventoryItem_Stack;
+struct TESBoundObject;
 struct Object6;
-struct Object7;
+struct TerminalMenu;
 
 struct Object
 {
-    Object3* m0;
-    Object6* m8;
+    BGSInventoryItem* ritem;
+    Object6* arFunctor;
 };
 
-struct Object2
+struct ContainerObject
 {
-    int m0;
+    int i_count;
     uint8_t pad4[0x4];
-    void* m8;
+    void* pObj;
 };
 
-struct Object3
+struct BGSInventoryItem
 {
-    Object5* m0;
-    Object4* m8;
+    TESBoundObject* pObject;
+    BGSInventoryItem_Stack* spStackData;
 };
 
-struct Object4
+struct BGSInventoryItem_Stack
 {
     uint8_t pad0[0x20];
-    int m20;
+    int uiCount;
 };
 
-struct Object5
+struct TESBoundObject
 {
     uint8_t pad0[0x1a];
-    unsigned char m1a;
+    unsigned char cFormType;
 };
 
 struct Object6
 {
-    Object7* m0;
+    TerminalMenu* __this;
 };
 
-struct Object7
+struct TerminalMenu
 {
     uint8_t pad0[0x260];
-    unsigned char m260;
+    unsigned char bAutoEjectHolotapeOnExit;
 };
 
 unsigned char BGSInventoryItem_IsQuestObject(void*, unsigned int);
 
-int TerminalMenu_lambda_4ef44d26_operator_call(Object* apArg1, Object2* apContObj)
+int TerminalMenu_lambda_4ef44d26_operator_call(Object* apArg1, ContainerObject* apContObj)
 {
     int value9 = 1;
     if (apContObj != 0)
     {
-        Object3* value = apArg1->m0;
-        int value2 = apContObj->m0;
-        value->m0 = (Object5*)apContObj->m8;
-        if (value->m8 != 0)
+        BGSInventoryItem* value = apArg1->ritem;
+        int value2 = apContObj->i_count;
+        value->pObject = (TESBoundObject*)apContObj->pObj;
+        if (value->spStackData != 0)
         {
-            value->m8->m20 = ((unsigned int)value2 < 1 ? 1 : value2);
+            value->spStackData->uiCount = ((unsigned int)value2 < 1 ? 1 : value2);
         }
-        Object3* value3 = apArg1->m0;
-        Object6* value4 = apArg1->m8;
+        BGSInventoryItem* value3 = apArg1->ritem;
+        Object6* value4 = apArg1->arFunctor;
         int value7 = 1;
-        if (value3->m0 != 0 && value3->m0->m1a == 0x32)
+        if (value3->pObject != 0 && value3->pObject->cFormType == 0x32)
         {
             if ((BGSInventoryItem_IsQuestObject(value3, 0)) != 0)
             {
-                value4->m0->m260 = 1;
+                value4->__this->bAutoEjectHolotapeOnExit = 1;
                 value7 = 0;
             }
         }
@@ -3400,7 +3400,7 @@ uint32_t PointerPairArray::BSTArray_Add_TerminalMenu(void* aP0, void* aP1)
 
 // @f4 0x140bcf2d0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Add_unsigned_int64 {
-struct BSTArray_WordBucket { void* pBuffer; unsigned int iAllocSize; };   // the members used here
+struct BSTArray_HackingGame_WordBucket { void* pBuffer; unsigned int iAllocSize; };   // the members used here
 
 extern void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern void* BSTArrayBase_IAllocatorFunctor_vftable;
@@ -3414,7 +3414,7 @@ struct Functor {
     void* m_o08;
 };
 
-uint32_t BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Add_unsigned_int64(BSTArray_WordBucket* self, uint64_t aP0) {
+uint32_t BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Add_unsigned_int64(BSTArray_HackingGame_WordBucket* self, uint64_t aP0) {
     uint32_t cap = self->iAllocSize;
 
     Functor functor;
@@ -3450,7 +3450,7 @@ namespace ns_ArrayBuildHeap_BSFixedStringCS_lambda_1c934802_BSScrapArrayAllocato
 struct BSTArray
 {
     uint8_t pad0[0x8];
-    BSFixedStringCS* data;
+    BSFixedStringCS* pBuffer;
 };
 
 struct Lambda {};
@@ -3464,24 +3464,24 @@ void ArrayBuildHeap_BSFixedStringCS_lambda_1c934802_BSScrapArrayAllocator(BSTArr
 {
     unsigned int start = auiStart * 2 + 1;
     BSFixedStringCS temp;
-    BSFixedStringCS_ctor_2(&temp, &arArray.data[auiStart]);
+    BSFixedStringCS_ctor_2(&temp, &arArray.pBuffer[auiStart]);
 
     while (start < auiEnd)
     {
         if (start + 1 < auiEnd)
         {
-            BSFixedStringCS* data = arArray.data;
+            BSFixedStringCS* data = arArray.pBuffer;
             if ((int)(BSFixedStringCS_QLength(&data[start]) - BSFixedStringCS_QLength(&data[start + 1])) < 0)
                 start = start + 1;
         }
-        uint32_t childLength = BSFixedStringCS_QLength(&arArray.data[start]);
+        uint32_t childLength = BSFixedStringCS_QLength(&arArray.pBuffer[start]);
         if ((int)(childLength - BSFixedStringCS_QLength(&temp)) < 0)
             break;
-        BSFixedStringCS_operator_assign(&arArray.data[auiStart], &arArray.data[start]);
+        BSFixedStringCS_operator_assign(&arArray.pBuffer[auiStart], &arArray.pBuffer[start]);
         auiStart = start;
         start = start * 2 + 1;
     }
-    BSFixedStringCS_operator_assign(&arArray.data[auiStart], &temp);
+    BSFixedStringCS_operator_assign(&arArray.pBuffer[auiStart], &temp);
     BSFixedStringCS_dtor(&temp);
 }
 }   // namespace ns_ArrayBuildHeap_BSFixedStringCS_lambda_1c934802_BSScrapArrayAllocator
@@ -3547,14 +3547,14 @@ struct Entry32
     uint8_t unk18[0x8];
 };
 
-struct Owner32
+struct BSTArray_HackingGame_WordBucket
 {
-    Entry32* entries;
+    Entry32* pBuffer;
 };
 
-void BSTArray_ConstructItems_HackingGame(Owner32* owner, uint32_t aiStartIndex, uint32_t aiCount, void* aP0)
+void BSTArray_ConstructItems_HackingGame(BSTArray_HackingGame_WordBucket* owner, uint32_t aiStartIndex, uint32_t aiCount, void* aP0)
 {
-    Entry32* entry = &owner->entries[aiStartIndex];
+    Entry32* entry = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (entry)
@@ -3572,15 +3572,15 @@ void BSTArray_ConstructItems_HackingGame(Owner32* owner, uint32_t aiStartIndex, 
 namespace ns_Find_TerminalMenu {
 struct Entry
 {
-    uint64_t unknown000;
-    uint64_t value;
+    uint64_t rMenuItem;
+    uint64_t pTerminal;
 };
 
-struct Object
+struct BSTArray_TerminalMenu_ListItem
 {
-    Entry* entries;
+    Entry* pBuffer;
     uint8_t unknown008[8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 struct SearchValue
@@ -3588,15 +3588,15 @@ struct SearchValue
     uint64_t value;
 };
 
-int Find_TerminalMenu(Object* arArray, SearchValue* arValue, uint32_t aiStartIndex)
+int Find_TerminalMenu(BSTArray_TerminalMenu_ListItem* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     int result = -1;
     while (aiStartIndex < count)
     {
         if (result != -1)
             break;
-        if (arArray->entries[aiStartIndex].value == arValue->value)
+        if (arArray->pBuffer[aiStartIndex].pTerminal == arValue->value)
             result = (int)aiStartIndex;
         ++aiStartIndex;
     }
@@ -3606,22 +3606,22 @@ int Find_TerminalMenu(Object* arArray, SearchValue* arValue, uint32_t aiStartInd
 
 // @f4 0x140bcf720  bscore/bstarrayalg.h:197
 namespace ns_Find_HackingGame {
-struct Entry
+struct HackingGame_WordBucket
 {
-    uint64_t first;
+    uint64_t uiID;
     uint8_t unknown008[0x18];
 };
 
-struct Object
+struct BSTArray_HackingGame_WordBucket
 {
-    Entry* entries;
+    HackingGame_WordBucket* pBuffer;
     uint8_t unknown008[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
-int Find_HackingGame(Object* arArray, const uint32_t& arValue, uint32_t aiStartIndex)
+int Find_HackingGame(BSTArray_HackingGame_WordBucket* arArray, const uint32_t& arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     int result = -1;
     if (aiStartIndex < count)
     {
@@ -3629,7 +3629,7 @@ int Find_HackingGame(Object* arArray, const uint32_t& arValue, uint32_t aiStartI
         {
             if (result != -1)
                 break;
-            if (arArray->entries[aiStartIndex].first == arValue)
+            if (arArray->pBuffer[aiStartIndex].uiID == arValue)
                 result = aiStartIndex;
             ++aiStartIndex;
         } while (aiStartIndex < count);
@@ -3640,15 +3640,15 @@ int Find_HackingGame(Object* arArray, const uint32_t& arValue, uint32_t aiStartI
 
 // @f4 0x140bcf770  bscore/bstarrayalg.h:220
 struct Find_HackingGame_WordBucket_BSTArrayHeapAllocator_unsigned_int_Struct {
-    uint64_t unk00;
+    uint64_t pBuffer;
     uint64_t unk08;
-    uint32_t unk10;
+    uint32_t iSize;
     uint32_t unk14;
 };
 
 extern "C" uint32_t Find_HackingGame_WordBucket_BSTArrayHeapAllocator_unsigned_int(Find_HackingGame_WordBucket_BSTArrayHeapAllocator_unsigned_int_Struct* self, uint32_t* key)
 {
-    uint32_t count = self->unk10;
+    uint32_t count = self->iSize;
     uint32_t index = 0xFFFFFFFF;
     uint32_t i = 0;
     if (count != 0) {
@@ -3657,7 +3657,7 @@ extern "C" uint32_t Find_HackingGame_WordBucket_BSTArrayHeapAllocator_unsigned_i
             if (index != 0xFFFFFFFF) {
                 break;
             }
-            uint64_t* data = reinterpret_cast<uint64_t*>(self->unk00);
+            uint64_t* data = reinterpret_cast<uint64_t*>(self->pBuffer);
             uint32_t value = *key;
             if (*(uint64_t*)(reinterpret_cast<uint8_t*>(data) + offset) == value) {
                 index = i;
@@ -3760,7 +3760,7 @@ struct ReadLockGuard {
 struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
-    ReadWriteLock lock;  // 78
+    ReadWriteLock RWLock;  // 78
 
     void BGSInventoryList_ForEach_lambda_0be2aa1e(void* argument);
 };
@@ -3770,7 +3770,7 @@ void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0be2aa1e(voi
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0be2aa1e on the items under the read lock.
 void BGSInventoryList::BGSInventoryList_ForEach_lambda_0be2aa1e(void* arFunctor)
 {
-    ReadLockGuard guard(&lock);
+    ReadLockGuard guard(&RWLock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0be2aa1e(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_0be2aa1e
@@ -3814,21 +3814,21 @@ public:
     uint32_t TerminalMenu_lambda_592d46bb_operator_call(Element* element);
 };
 
-class ElementArray
+class BSTArray_BGSTerminal_MenuItem
 {
 public:
     uint32_t BSTArray_ForEach_lambda_592d46bb(Visitor* visitor);
 
-    Element* data;
+    Element* pBuffer;
     uint8_t unknown008[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
-uint32_t ElementArray::BSTArray_ForEach_lambda_592d46bb(Visitor* functor)
+uint32_t BSTArray_BGSTerminal_MenuItem::BSTArray_ForEach_lambda_592d46bb(Visitor* functor)
 {
     uint32_t result = 1;
-    Element* begin = count == 0 ? 0 : data;
-    Element* end = count == 0 ? 0 : data + count;
+    Element* begin = iSize == 0 ? 0 : pBuffer;
+    Element* end = iSize == 0 ? 0 : pBuffer + iSize;
     for (Element* element = begin; element != end; ++element)
     {
         result = functor->TerminalMenu_lambda_592d46bb_operator_call(element);
@@ -3880,7 +3880,7 @@ public:
     struct LinkedRef
     {
         BGSKeyword* pKeyword;
-        unsigned __int64 uiRefData;
+        unsigned __int64 pREFR;
     };
 protected:
     TESObjectREFR* GetReferenceFromData(const LinkedRef& arData, bool abLoad) const;
@@ -3940,53 +3940,53 @@ template BSContainer::ForEachResult LinkedRefArray<ExtraLinkedRef::LinkedRef, BS
 
 // @f4 0x140bcfb90  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bab6dcab {
-struct Form
+struct TESBoundObject
 {
     char pad[0x1a];
-    uint8_t type;               // 0x1a
+    uint8_t cFormType;               // 0x1a
 };
 
-struct Entry
+struct BGSInventoryItem
 {
-    Form* form;
-    void* extra;
+    TESBoundObject* pObject;
+    void* spStackData;
 };
 
 struct Target
 {
     char pad[0x260];
-    uint8_t flag;               // 0x260
+    uint8_t bAutoEjectHolotapeOnExit;               // 0x260
 };
 
-bool BGSInventoryItem_IsQuestObject(Entry* entry, void* arg) throw();
+bool BGSInventoryItem_IsQuestObject(BGSInventoryItem* entry, void* arg) throw();
 
-struct List
+struct BSTArray_BGSInventoryItem
 {
-    Entry* data;      // 0x00
-    uint32_t capacity;          // 0x08
+    BGSInventoryItem* pBuffer;      // 0x00
+    uint32_t iAllocSize;          // 0x08
     uint32_t pad0c;
-    uint32_t size;              // 0x10
+    uint32_t iSize;              // 0x10
 
-    Entry* begin() { return size == 0 ? 0 : data; }
-    Entry* end() { return size == 0 ? 0 : data + size; }
+    BGSInventoryItem* begin() { return iSize == 0 ? 0 : pBuffer; }
+    BGSInventoryItem* end() { return iSize == 0 ? 0 : pBuffer + iSize; }
 };
 
-static int Visit(Entry* it, Target** target)
+static int Visit(BGSInventoryItem* it, Target** target)
 {
     int result = 1;
-    Form* form = it->form;
-    if (form && form->type == 0x32 && BGSInventoryItem_IsQuestObject(it, 0))
+    TESBoundObject* form = it->pObject;
+    if (form && form->cFormType == 0x32 && BGSInventoryItem_IsQuestObject(it, 0))
     {
-        (*target)->flag = (uint8_t)result;
+        (*target)->bAutoEjectHolotapeOnExit = (uint8_t)result;
         result = 0;
     }
     return result;
 }
 
-int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bab6dcab(List* list, Target** functor)
+int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bab6dcab(BSTArray_BGSInventoryItem* list, Target** functor)
 {
-    Entry* it = list->begin();
-    Entry* last = list->end();
+    BGSInventoryItem* it = list->begin();
+    BGSInventoryItem* last = list->end();
     int result = 1;
     for (; it != last; ++it)
     {
@@ -4013,7 +4013,7 @@ struct ReadLockGuard {
 struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
-    ReadWriteLock lock;  // 78
+    ReadWriteLock RWLock;  // 78
 
     void BGSInventoryList_ForEach_lambda_bab6dcab(void* argument);
 };
@@ -4023,7 +4023,7 @@ void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bab6dcab(voi
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bab6dcab on the items under the read lock.
 void BGSInventoryList::BGSInventoryList_ForEach_lambda_bab6dcab(void* arFunctor)
 {
-    ReadLockGuard guard(&lock);
+    ReadLockGuard guard(&RWLock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bab6dcab(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_bab6dcab
@@ -4212,8 +4212,8 @@ class TESBoundObject;
 // src: PC_PDB_2019 (ContainerObject)
 struct ContainerObject
 {
-    int32_t count;              // 00
-    TESBoundObject* pObject;    // 08
+    int32_t i_count;              // 00
+    TESBoundObject* pObj;    // 08
 };
 
 // src: PC_PDB_2019 (BGSInventoryItem)
@@ -4244,7 +4244,7 @@ struct MatchContainerObject
 {
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem) const
     {
-        rbFound = arItem.pObject == rpWanted->pObject;
+        rbFound = arItem.pObject == rpWanted->pObj;
         return rbFound ? BSContainer::kStop : BSContainer::kContinue;
     }
 
@@ -4260,7 +4260,7 @@ struct ForEachContainerObjectMatch
         BSContainer::ForEachResult eResult = BSContainer::kContinue;
         if (apObject)
         {
-            rItem.SetFromContainerObject(apObject->pObject, apObject->count);
+            rItem.SetFromContainerObject(apObject->pObj, apObject->i_count);
             eResult = rMatch(rItem);
         }
         return eResult;
@@ -4320,7 +4320,7 @@ public:
  bool IsQuestObject(unsigned int)const;
  TESBoundObject* pObject;BSTSmartPointer<Stack> spStackData;
 };
-class ContainerObject {public:unsigned int uiCount;TESBoundObject* pObject;};
+class ContainerObject {public:unsigned int i_count;TESBoundObject* pObj;};
 class TESContainer:public BaseFormComponent {
 public:ContainerObject** pContainerObjectsA;unsigned int uiNumContainerObjects;
  template<class F>BSContainer::ForEachResult ForEachContainerObject(const F&);
@@ -4343,9 +4343,9 @@ struct ContainerQuestHolotapeVisitor {
  BSContainer::ForEachResult operator()(const ContainerObject* entry)const {
   BSContainer::ForEachResult result=BSContainer::kContinue;
   if(entry) {
-   unsigned int count=entry->uiCount;
+   unsigned int count=entry->i_count;
    BGSInventoryItem& current=item;
-   current.pObject=entry->pObject;
+   current.pObject=entry->pObj;
    if(current.spStackData.pPtr)current.spStackData.pPtr->uiCount=count<1?1:count;
    result=functor(item);
   }
@@ -4386,7 +4386,7 @@ public:
  };
  TESBoundObject* pObject;BSTSmartPointer<Stack> spStackData;
 };
-class ContainerObject {public:unsigned int uiCount;TESBoundObject* pObject;};
+class ContainerObject {public:unsigned int i_count;TESBoundObject* pObj;};
 class TESContainer:public BaseFormComponent {
 public:ContainerObject** pContainerObjectsA;unsigned int uiNumContainerObjects;
  template<class F>BSContainer::ForEachResult ForEachContainerObject(const F&);
@@ -4410,9 +4410,9 @@ struct ContainerTerminalVisitor {
  BSContainer::ForEachResult operator()(const ContainerObject* entry)const {
   BSContainer::ForEachResult result=BSContainer::kContinue;
   if(entry) {
-   unsigned int count=entry->uiCount;
+   unsigned int count=entry->i_count;
    BGSInventoryItem& current=item;
-   current.pObject=entry->pObject;
+   current.pObject=entry->pObj;
    if(current.spStackData.pPtr)current.spStackData.pPtr->uiCount=count<1?1:count;
    result=functor(item);
   }
@@ -4547,9 +4547,9 @@ struct ExtraLinkedRef
 
 struct CallArgs
 {
-    void* unknown000;
-    void* unknown008;
-    uint8_t* flagPtr;
+    void* arFunc;
+    void* __this;
+    uint8_t* abWarn;
 };
 
 void BSTArray_ForEach_lambda_9adff059(void* object, CallArgs* args);
@@ -4557,45 +4557,45 @@ void BSTArray_ForEach_lambda_9adff059(void* object, CallArgs* args);
 void ExtraLinkedRef::ForEachPair(void* arFunc, uint8_t abWarn)
 {
     CallArgs args;
-    args.unknown000 = arFunc;
-    args.unknown008 = this;
-    args.flagPtr = &abWarn;
+    args.arFunc = arFunc;
+    args.__this = this;
+    args.abWarn = &abWarn;
     BSTArray_ForEach_lambda_9adff059(&unknown018, &args);
 }
 }   // namespace ns_ExtraLinkedRef_ForEachPair_lambda_8a3e806b
 
 // @f4 0x140bd03d0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_TerminalMenu {
-struct Entry {
-    uint64_t key;
-    uint32_t value;
+struct BSTScatterTableEntry_void_ptr_unsigned_int {
+    uint64_t Key;
+    uint32_t Value;
     uint32_t pad;
-    Entry* next;
+    BSTScatterTableEntry_void_ptr_unsigned_int* pNext;
 };
-struct Table {
+struct BSTScatterTableKernel {
     uint32_t pad0;
-    uint32_t cap;
+    uint32_t uiSize;
     void* pad8;
-    Entry* sentinel;
+    BSTScatterTableEntry_void_ptr_unsigned_int* pTerminator;
 };
-bool BSTScatterTableKernel_GetAt_TerminalMenu(Table* t, Entry* apTable, uint32_t auiHashValue, uint64_t* aKey, uint32_t* aValue) {
-    Entry* found = 0;
+bool BSTScatterTableKernel_GetAt_TerminalMenu(BSTScatterTableKernel* t, BSTScatterTableEntry_void_ptr_unsigned_int* apTable, uint32_t auiHashValue, uint64_t* aKey, uint32_t* aValue) {
+    BSTScatterTableEntry_void_ptr_unsigned_int* found = 0;
     if (apTable) {
-        Entry* e = &apTable[auiHashValue & (t->cap - 1)];
-        if (e && e->next) {
+        BSTScatterTableEntry_void_ptr_unsigned_int* e = &apTable[auiHashValue & (t->uiSize - 1)];
+        if (e && e->pNext) {
             uint64_t k = *aKey;
             do {
-                if (e->key == k) {
+                if (e->Key == k) {
                     found = e;
                     break;
                 }
-                e = e->next;
-            } while (e && e != t->sentinel);
+                e = e->pNext;
+            } while (e && e != t->pTerminator);
         }
     }
     bool ok = (found != 0);
     if (ok) {
-        *aValue = found->value;
+        *aValue = found->Value;
     }
     return ok;
 }
@@ -4608,27 +4608,27 @@ struct SortEntry
     uint8_t unknown000[0x10];
 };
 
-struct SortArray
+struct BSTArray_HackingGame_WordMapping
 {
-    SortEntry& operator[](uint32_t index) { return entries[index]; }
+    SortEntry& operator[](uint32_t index) { return pBuffer[index]; }
 
-    SortEntry* entries;
+    SortEntry* pBuffer;
     uint8_t unknown008[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
-void ArrayBuildHeap_HackingGame(SortArray* array, int index, uint32_t count, void* compare);
+void ArrayBuildHeap_HackingGame(BSTArray_HackingGame_WordMapping* array, int index, uint32_t count, void* compare);
 void BSTArrayInternal_SwapElements(void* first, void* second, void* scratch, uint32_t size);
 
 // Heap sort: builds the heap, then moves the largest entry to the end one at a time.
-void HeapSort_HackingGame_WordMapping_lambda_2ad3bb42_BSTArrayHeapAllocator(SortArray* arArray, void* arFunctor)
+void HeapSort_HackingGame_WordMapping_lambda_2ad3bb42_BSTArrayHeapAllocator(BSTArray_HackingGame_WordMapping* arArray, void* arFunctor)
 {
-    if (arArray->count > 1)
+    if (arArray->iSize > 1)
     {
-        for (int i = static_cast<int>(arArray->count / 2) - 1; i >= 0; --i)
-            ArrayBuildHeap_HackingGame(arArray, i, arArray->count, arFunctor);
+        for (int i = static_cast<int>(arArray->iSize / 2) - 1; i >= 0; --i)
+            ArrayBuildHeap_HackingGame(arArray, i, arArray->iSize, arFunctor);
 
-        for (int last = arArray->count - 1; last > 0; --last)
+        for (int last = arArray->iSize - 1; last > 0; --last)
         {
             SortEntry scratch;
             BSTArrayInternal_SwapElements(&(*arArray)[0], &(*arArray)[last], &scratch, sizeof(SortEntry));
@@ -4655,19 +4655,19 @@ struct HeapSortArray
 	void HeapSort_BSFixedStringCS_lambda_1c934802_BSScrapArrayAllocator(void* arFunctor);
 	void ArrayBuildHeap_BSFixedStringCS_lambda_1c934802_BSScrapArrayAllocator(int32_t a_start, int32_t a_end, void* a_compare);
 
-	uint64_t unk00;   // 00
+	uint64_t pScrapHeap;   // 00
 	void** data;      // 08
 	uint64_t unk10;   // 10
-	uint32_t count;   // 18
+	uint32_t iSize;   // 18
 };
 
 void HeapSortArray::HeapSort_BSFixedStringCS_lambda_1c934802_BSScrapArrayAllocator(void* arFunctor)
 {
-	uint32_t size = count;
+	uint32_t size = iSize;
 	if (size > 1) {
 		for (int32_t i = static_cast<int32_t>(size >> 1) - 1; i >= 0; --i)
-			ArrayBuildHeap_BSFixedStringCS_lambda_1c934802_BSScrapArrayAllocator(i, count, arFunctor);
-		for (int32_t i = count - 1; i > 0; --i) {
+			ArrayBuildHeap_BSFixedStringCS_lambda_1c934802_BSScrapArrayAllocator(i, iSize, arFunctor);
+		for (int32_t i = iSize - 1; i > 0; --i) {
 			Swap(data[0], data[i]);
 			ArrayBuildHeap_BSFixedStringCS_lambda_1c934802_BSScrapArrayAllocator(0, i, arFunctor);
 		}
@@ -4731,75 +4731,75 @@ void BSTScatterTableBase_KillTable_TerminalMenu(PoolOwner* owner, void (*aFuncto
 
 // @f4 0x140bd0820  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_TerminalMenu {
-struct HashEntry
+struct BSTScatterTableEntry_void_ptr_unsigned_int
 {
-    uint64_t key;
-    uint32_t value;
-    HashEntry* next;
+    uint64_t Key;
+    uint32_t Value;
+    BSTScatterTableEntry_void_ptr_unsigned_int* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_void_ptr_unsigned_int* pTerminator;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_TerminalMenu(HashTable* table, HashEntry* entries);
+extern BSTScatterTableEntry_void_ptr_unsigned_int* BSTScatterTableKernel_GetNewEntry_TerminalMenu(BSTScatterTableKernel* table, BSTScatterTableEntry_void_ptr_unsigned_int* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-inline void Construct(HashEntry* entry, const uint64_t* key, const uint32_t* value, HashEntry* next)
+inline void Construct(BSTScatterTableEntry_void_ptr_unsigned_int* entry, const uint64_t* key, const uint32_t* value, BSTScatterTableEntry_void_ptr_unsigned_int* next)
 {
-    entry->key = *key;
-    entry->value = *value;
-    entry->next = next;
+    entry->Key = *key;
+    entry->Value = *value;
+    entry->pNext = next;
 }
 
-inline HashEntry* Find(HashTable* table, HashEntry* start, const uint64_t* key)
+inline BSTScatterTableEntry_void_ptr_unsigned_int* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_void_ptr_unsigned_int* start, const uint64_t* key)
 {
-    HashEntry* entry = start;
+    BSTScatterTableEntry_void_ptr_unsigned_int* entry = start;
     do {
-        if (entry->key == *key) {
+        if (entry->Key == *key) {
             return entry;
         }
-        entry = entry->next;
-    } while (entry != table->chainEnd);
+        entry = entry->pNext;
+    } while (entry != table->pTerminator);
     return 0;
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_TerminalMenu(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
+bool BSTScatterTableKernel_SetAt_TerminalMenu(BSTScatterTableKernel* table, BSTScatterTableEntry_void_ptr_unsigned_int* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            Construct(phead, aKey, aValue, table->chainEnd);
-            --table->freeCount;
+        BSTScatterTableEntry_void_ptr_unsigned_int* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+        if (!phead->pNext) {
+            Construct(phead, aKey, aValue, table->pTerminator);
+            --table->uiFree;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, phead, aKey);
+            BSTScatterTableEntry_void_ptr_unsigned_int* found = Find(table, phead, aKey);
             if (found) {
-                found->value = *aValue;
+                found->Value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_TerminalMenu(table, entries);
+                BSTScatterTableEntry_void_ptr_unsigned_int* pentry = BSTScatterTableKernel_GetNewEntry_TerminalMenu(table, entries);
                 if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-                    HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
+                    BSTScatterTableEntry_void_ptr_unsigned_int* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == home) {
-                        Construct(pentry, aKey, aValue, phead->next);
-                        phead->next = pentry;
+                        Construct(pentry, aKey, aValue, phead->pNext);
+                        phead->pNext = pentry;
                     } else {
-                        while (home->next != phead) {
-                            home = home->next;
+                        while (home->pNext != phead) {
+                            home = home->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->next = pentry;
-                        Construct(phead, aKey, aValue, table->chainEnd);
+                        home->pNext = pentry;
+                        Construct(phead, aKey, aValue, table->pTerminator);
                     }
                     inserted = true;
                 }
@@ -4878,24 +4878,24 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_a6a7630a(TraversalNode* apAVObjec
 // @f4 0x140bd0b30  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BSFixedStringCS_ctor_TerminalMenu {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSScrapArray_BSFixedStringCS {
 public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
+    void* pScrapHeap;          // +0x00
+    void* pBuffer;          // +0x08
+    uint32_t uiAllocSize;       // +0x10
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSScrapArray_BSFixedStringCS_ctor();
+    BSScrapArray_BSFixedStringCS* BSScrapArray_BSFixedStringCS_ctor();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSScrapArray_BSFixedStringCS_ctor()
+BSScrapArray_BSFixedStringCS* BSScrapArray_BSFixedStringCS::BSScrapArray_BSFixedStringCS_ctor()
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&f18);
     return this;
 }
@@ -4946,24 +4946,24 @@ Obj* BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_ctor(Obj* self)
 // @f4 0x140bd0be0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSFixedStringCS_BSScrapArrayAllocator_ctor_TerminalMenu {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSTArray_BSFixedStringCS_BSScrapArrayAllocator {
 public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
+    void* pScrapHeap;          // +0x00
+    void* pBuffer;          // +0x08
+    uint32_t uiAllocSize;       // +0x10
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSTArray_BSFixedStringCS_BSScrapArrayAllocator_ctor();
+    BSTArray_BSFixedStringCS_BSScrapArrayAllocator* BSTArray_BSFixedStringCS_BSScrapArrayAllocator_ctor();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSTArray_BSFixedStringCS_BSScrapArrayAllocator_ctor()
+BSTArray_BSFixedStringCS_BSScrapArrayAllocator* BSTArray_BSFixedStringCS_BSScrapArrayAllocator::BSTArray_BSFixedStringCS_BSScrapArrayAllocator_ctor()
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&f18);
     return this;
 }
@@ -5156,7 +5156,7 @@ HolotapeSelectionCallback::HolotapeSelectionCallback()
 namespace ns_HackingGame_WordBucket_ctor {
 struct WordBucket
 {
-    void* unknown000;
+    void* uiID;
     Task task;
 };
 
@@ -5166,7 +5166,7 @@ void BSTArrayBase_ctor(uint64_t* state);
 WordBucket* HackingGame_WordBucket_ctor(WordBucket* object, void* auiID)
 {
     Task* task = &object->task;
-    object->unknown000 = auiID;
+    object->uiID = auiID;
     BSTArrayHeapAllocator_ctor(task);
     BSTArrayBase_ctor(&task->state);
     return object;
@@ -5194,7 +5194,7 @@ namespace ns_HackingGame_WordMapping_ctor_BSFixedStringCS {
 
 struct WordMapping
 {
-    FixedString name;
+    FixedString strWord;
     uint32_t uiPosition;
     bool bRemoved;
 };
@@ -5203,7 +5203,7 @@ FixedString* BSFixedStringCS_ctor_2(FixedString* destination, const FixedString&
 
 WordMapping* HackingGame_WordMapping_ctor_BSFixedStringCS(WordMapping* entry, const FixedString& arWord, uint32_t auiPosition)
 {
-    BSFixedStringCS_ctor_2(&entry->name, arWord);
+    BSFixedStringCS_ctor_2(&entry->strWord, arWord);
     entry->uiPosition = auiPosition;
     entry->bRemoved = false;
     return entry;
@@ -5330,10 +5330,10 @@ void BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_dtor(void* apArg1)
 
 // @f4 0x140bd1390  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_TerminalMenu {
-struct Entry {
-    void* value;
+struct BSTScatterTableEntry_void_ptr_unsigned_int {
+    void* Key;
     void* owner;
-    void* data;
+    void* pNext;
 };
 
 struct Collection {
@@ -5343,10 +5343,10 @@ struct Collection {
     uint32_t flags;
     void* first;
     void* second;
-    Entry* entries;
+    BSTScatterTableEntry_void_ptr_unsigned_int* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_TerminalMenu(Entry* entry, void** owner);
+void BSTScatterTableKernel_NoOpFunctor_TerminalMenu(BSTScatterTableEntry_void_ptr_unsigned_int* entry, void** owner);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
@@ -5355,17 +5355,17 @@ void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
 void BSTScatterTableBase_dtor_TerminalMenu(Collection* object)
 {
-    Entry* entry = object->entries;
+    BSTScatterTableEntry_void_ptr_unsigned_int* entry = object->entries;
     if (entry) {
         uint32_t count = object->size;
         while (count-- != 0) {
-            if (entry->data) {
+            if (entry->pNext) {
                 BSTScatterTableKernel_NoOpFunctor_TerminalMenu(entry, &entry->owner);
-                entry->data = 0;
+                entry->pNext = 0;
             }
             ++entry;
         }
-        Entry* memory = object->entries;
+        BSTScatterTableEntry_void_ptr_unsigned_int* memory = object->entries;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
@@ -5416,20 +5416,20 @@ struct Arr {
     }
 };
 
-struct ExtraObj {
+struct TerminalMenuUtils_HolotapeSelectionCallback {
     void* vtbl;
     uint64_t pad08[1];
-    Arr arr;
+    Arr HolotapeObjectsA;
 
     // Releases array storage and restores the base vtable.
     // src: reasoned name
-    ~ExtraObj();
+    ~TerminalMenuUtils_HolotapeSelectionCallback();
 };
 
-ExtraObj::~ExtraObj() {
-    arr.Clear();
-    BSTArrayBase_dtor(&arr.base);
-    BSTArrayHeapAllocator_dtor(&arr.alloc);
+TerminalMenuUtils_HolotapeSelectionCallback::~TerminalMenuUtils_HolotapeSelectionCallback() {
+    HolotapeObjectsA.Clear();
+    BSTArrayBase_dtor(&HolotapeObjectsA.base);
+    BSTArrayHeapAllocator_dtor(&HolotapeObjectsA.alloc);
     vtbl = IMessageBoxCallback_vftable;
 }
 }   // namespace ns_TerminalMenuUtils_HolotapeSelectionCallback_dtor
@@ -5535,9 +5535,9 @@ public:
     void HandleHolotapeSelection(signed char index);
 
     uint32_t unk00[4];      // 0x00
-    int32_t* selections;    // 0x10
+    int32_t* HolotapeObjectsA_pBuffer;    // 0x10
     uint32_t unk18[2];      // 0x18
-    uint32_t count;         // 0x20
+    uint32_t HolotapeObjectsA_iSize;         // 0x20
 };
 
 }
@@ -5551,9 +5551,9 @@ void BSUIMessageData_SendUIMessage(void* target, uint32_t type, int32_t value);
 void TerminalMenuUtils::HolotapeSelectionCallback::HandleHolotapeSelection(signed char acButtonPressed)
 {
     uint32_t slot = (uint32_t)acButtonPressed;
-    if (slot >= this->count)
+    if (slot >= this->HolotapeObjectsA_iSize)
         return;
-    int32_t* selections = this->selections;
+    int32_t* selections = this->HolotapeObjectsA_pBuffer;
     BSUIMessageData_SendUIMessage(InterfaceStrings_QTerminalMenu(), UIMT_USER_EVENT, selections[slot]);
 }
 }   // namespace ns_TerminalMenuUtils_HolotapeSelectionCallback_operator_call
@@ -5594,15 +5594,15 @@ bool __fastcall BSStringT_char_21_FixedLengthMemoryManagementPol_Set(void* self,
 
 struct LocalBSStringT {
     uint8_t kBuf[0x18];
-    char* pData;
-    uint16_t usLen;
-    uint16_t usMax;
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 
     uint32_t Length() const {
-        if (usLen == 0xffff) {
-            return static_cast<uint32_t>(strlen(pData));
+        if (sLen == 0xffff) {
+            return static_cast<uint32_t>(strlen(pString));
         }
-        return usLen;
+        return sLen;
     }
 
     LocalBSStringT& Append(const char* apStr);
@@ -5614,26 +5614,26 @@ LocalBSStringT& LocalBSStringT::Append(const char* apStr) {
     if (apStr) {
         size_t addLen = strlen(apStr);
         size_t newLen = static_cast<size_t>(Length()) + addLen;
-        size_t maxLen = usMax;
+        size_t maxLen = sMaxLen;
         if (newLen >= maxLen) {
-            BSStringT_char_21_FixedLengthMemoryManagementPol_Set(this, pData, newLen);
-            maxLen = usMax;
+            BSStringT_char_21_FixedLengthMemoryManagementPol_Set(this, pString, newLen);
+            maxLen = sMaxLen;
             size_t cap = maxLen - 1;
             newLen = (newLen < cap) ? newLen : cap;
             addLen = newLen - Length();
         }
-        if (pData) {
+        if (pString) {
             uint32_t curLen = Length();
             size_t remain = maxLen - curLen;
-            char* dst = pData + curLen;
+            char* dst = pString + curLen;
             size_t dstSize = (remain < addLen) ? remain : addLen;
-            if (apStr + addLen > dst && pData + dstSize > apStr) {
+            if (apStr + addLen > dst && pString + dstSize > apStr) {
                 memmove_s(dst, dstSize, apStr, addLen);
             } else {
                 memcpy_s(dst, dstSize, apStr, addLen);
             }
-            pData[newLen] = 0;
-            usLen = static_cast<uint16_t>(newLen <= 0xffff ? newLen : 0xffff);
+            pString[newLen] = 0;
+            sLen = static_cast<uint16_t>(newLen <= 0xffff ? newLen : 0xffff);
         } else {
             BSStringT_char_21_FixedLengthMemoryManagementPol_Set(this, apStr, 0);
         }
@@ -5912,9 +5912,9 @@ struct WordMapping {
     unsigned char bRemoved;
 };
 
-struct Struct {
-    WordMapping* m_o00;
-    unsigned int m_o08;
+struct BSTArray_HackingGame_WordMapping {
+    WordMapping* pBuffer;
+    unsigned int iAllocSize;
     unsigned int m_o0c;
     char m_o10[1];
 };
@@ -5924,13 +5924,13 @@ struct Functor {
     void* m_o08;
 };
 
-unsigned int BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_Add(Struct* pThis, WordMapping* amValue) {
+unsigned int BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_Add(BSTArray_HackingGame_WordMapping* pThis, WordMapping* amValue) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_o08 = pThis;
-    unsigned int idx = BSTArrayBase_AddUninitialized(pThis->m_o10, &functor, pThis->m_o08, 0x10);
+    unsigned int idx = BSTArrayBase_AddUninitialized(pThis->m_o10, &functor, pThis->iAllocSize, 0x10);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
-    WordMapping* elem = pThis->m_o00 + idx;
+    WordMapping* elem = pThis->pBuffer + idx;
     if (elem) {
         BSFixedStringCS_ctor_2(elem, amValue);
         elem->uiPosition = amValue->uiPosition;
@@ -5946,23 +5946,23 @@ extern "C" void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern "C" void* BSTArrayBase_IAllocatorFunctor_vftable;
 extern "C" void BSFixedStringCS_ctor_2(void* dst, void* src);
 
-struct Cls {
-    void* data;
-    uint32_t capacity;
+struct BSTArray_BSFixedStringCS {
+    void* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad0c;
     uint32_t size;
     uint32_t pad14;
 };
 
-extern "C" uint32_t BSTArray_BSFixedStringCS_BSTArrayHeapAllocator_Add(Cls* self, void* aValue)
+extern "C" uint32_t BSTArray_BSFixedStringCS_BSTArrayHeapAllocator_Add(BSTArray_BSFixedStringCS* self, void* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(self));
     functor.allocator = reinterpret_cast<BSTArrayHeapAllocator*>(self);
     *reinterpret_cast<void**>(&functor) = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    uint32_t index = reinterpret_cast<BSTArrayBase*>(&self->size)->AddUninitialized(functor, self->capacity, 8);
+    uint32_t index = reinterpret_cast<BSTArrayBase*>(&self->size)->AddUninitialized(functor, self->iAllocSize, 8);
     *reinterpret_cast<void**>(&functor) = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xFFFFFFFFU) {
-        void* slot = reinterpret_cast<uint8_t*>(self->data) + static_cast<uint64_t>(index) * 8;
+        void* slot = reinterpret_cast<uint8_t*>(self->pBuffer) + static_cast<uint64_t>(index) * 8;
         if (slot != nullptr) {
             BSFixedStringCS_ctor_2(slot, aValue);
         }
@@ -5973,12 +5973,12 @@ extern "C" uint32_t BSTArray_BSFixedStringCS_BSTArrayHeapAllocator_Add(Cls* self
 
 // @f4 0x140bd1ea0  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Add {
-struct BSTObjectArena_BSFixedStringCS { char pad00[0x38]; unsigned int Size; };   // the members used here
+struct BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32 { char pad00[0x38]; unsigned int Size; };   // the members used here
 
 uint64_t BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Reserve();
 uint64_t BSFixedStringCS_ctor_2(uint64_t, uint64_t);
 
-uint32_t BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Add(BSTObjectArena_BSFixedStringCS* self, uint64_t arElem)
+uint32_t BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Add(BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32* self, uint64_t arElem)
 {
     const uint64_t callResult1 = BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Reserve();
     if (callResult1 == 0) {
@@ -6200,16 +6200,16 @@ struct Elem {
     uint64_t v0;
     uint64_t v1;
 };
-struct Arr {
-    Elem* data;
-    uint32_t cap;
+struct BSTArray_HackingGame_WordMapping {
+    Elem* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk14;
-    uint32_t size;
+    uint32_t iSize;
 };
-void BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_Clear(Arr* arr, bool abFreeMemory) {
-    Elem* p = arr->data;
+void BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_Clear(BSTArray_HackingGame_WordMapping* arr, bool abFreeMemory) {
+    Elem* p = arr->pBuffer;
     if (p) {
-        uint32_t n = arr->size;
+        uint32_t n = arr->iSize;
         if (n) {
             uint64_t cnt = n;
             do {
@@ -6221,7 +6221,7 @@ void BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_Clear(Arr* arr, bool
         if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate(arr);
         }
-        arr->size = 0;
+        arr->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_Clear
@@ -6231,18 +6231,18 @@ namespace ns_BSTArray_BSFixedStringCS_BSTArrayHeapAllocator_Clear {
 extern "C" void BSFixedStringCS_dtor(void*);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void*);
 struct Elem {
-    uint64_t v0;
+    uint64_t pData;
 };
-struct Arr {
-    Elem* data;
-    uint32_t cap;
+struct BSTArray_BSFixedStringCS {
+    Elem* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk14;
-    uint32_t size;
+    uint32_t iSize;
 };
-void BSTArray_BSFixedStringCS_BSTArrayHeapAllocator_Clear(Arr* arr, bool abFreeMemory) {
-    Elem* p = arr->data;
+void BSTArray_BSFixedStringCS_BSTArrayHeapAllocator_Clear(BSTArray_BSFixedStringCS* arr, bool abFreeMemory) {
+    Elem* p = arr->pBuffer;
     if (p) {
-        uint32_t n = arr->size;
+        uint32_t n = arr->iSize;
         if (n) {
             uint64_t cnt = n;
             do {
@@ -6254,21 +6254,21 @@ void BSTArray_BSFixedStringCS_BSTArrayHeapAllocator_Clear(Arr* arr, bool abFreeM
         if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate(arr);
         }
-        arr->size = 0;
+        arr->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_BSFixedStringCS_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140bd2280  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Clear {
-struct BSTArray_WordBucket { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+struct BSTArray_HackingGame_WordBucket { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
 
 void BSFixedStringCS_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Clear(BSTArray_WordBucket* self,char abFreeMemory)
+void BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Clear(BSTArray_HackingGame_WordBucket* self,char abFreeMemory)
 
 {
   int64_t value1;
@@ -6323,36 +6323,36 @@ struct Item {
 };
 
 struct Page {
-    Item items[32];
-    Page* next;
+    Item cBuffer[32];
+    Page* pNext;
 };
 
-struct ChunkQueue {
-    uint64_t unk00;
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    Item* headPtr;
-    Item* curItem;
-    uint32_t count;
+struct BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32 {
+    uint64_t pScrapHeap;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    Item* pCurrAddPos;
+    Item* pCurrHeadPos;
+    uint32_t Size;
 
     void PopFrontPage(Page* cur, Page* next, bool freePages) {
-        if (cur == tail) {
-            headPtr = NULL;
-            curItem = NULL;
-            tailNext = &head;
-            tail = NULL;
+        if (cur == pCurr) {
+            pCurrAddPos = NULL;
+            pCurrHeadPos = NULL;
+            ppTail = &pHead;
+            pCurr = NULL;
         } else {
-            curItem = next->items;
+            pCurrHeadPos = next->cBuffer;
         }
         if (freePages) {
             BSTObjectArenaScrapAlloc_Deallocate(this, cur);
         } else {
-            cur->next = freeList;
-            freeList = head;
+            cur->pNext = pAvail;
+            pAvail = pHead;
         }
-        head = next;
+        pHead = next;
     }
 
     void Clear(bool freePages);
@@ -6360,28 +6360,28 @@ struct ChunkQueue {
 
 // Destroys remaining items and clears or frees backing queue pages.
 // src: reasoned name
-void ChunkQueue::Clear(bool abFreeMemory) {
-    while (count != 0) {
-        curItem->~Item();
-        Page* cur = head;
-        ++curItem;
-        if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next, abFreeMemory);
+void BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32::Clear(bool abFreeMemory) {
+    while (Size != 0) {
+        pCurrHeadPos->~Item();
+        Page* cur = pHead;
+        ++pCurrHeadPos;
+        if (pCurrHeadPos >= &cur->cBuffer[32]) {
+            PopFrontPage(cur, cur->pNext, abFreeMemory);
         }
-        --count;
+        --Size;
     }
-    while (head != NULL) {
-        PopFrontPage(head, head->next, abFreeMemory);
+    while (pHead != NULL) {
+        PopFrontPage(pHead, pHead->pNext, abFreeMemory);
     }
-    tail = NULL;
-    headPtr = NULL;
-    curItem = NULL;
-    tailNext = &head;
+    pCurr = NULL;
+    pCurrAddPos = NULL;
+    pCurrHeadPos = NULL;
+    ppTail = &pHead;
     if (abFreeMemory) {
-        while (freeList != NULL) {
-            Page* next = freeList->next;
-            BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
-            freeList = next;
+        while (pAvail != NULL) {
+            Page* next = pAvail->pNext;
+            BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
+            pAvail = next;
         }
     }
 }
@@ -6392,28 +6392,28 @@ namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_ClearFro
 extern "C" void BSFixedStringCS_dtor(void* self);
 extern "C" void BSTObjectArena_RemoveHeadPage_BSFixedStringCS(void* self, uint8_t flag);
 
-struct BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_ClearFront_Struct
+struct BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint32_t unk38;
+    uint64_t pScrapHeap;
+    uint64_t pHead;
+    uint64_t ppTail;
+    uint64_t pCurr;
+    uint64_t pAvail;
+    uint64_t pCurrAddPos;
+    uint64_t pCurrHeadPos;
+    uint32_t Size;
     uint32_t unk3c;
 };
 
-extern "C" void BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_ClearFront(BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_ClearFront_Struct* self, uint8_t abFreeMemory)
+extern "C" void BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_ClearFront(BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32* self, uint8_t abFreeMemory)
 {
-    BSFixedStringCS_dtor((void*)self->unk30);
-    uint64_t limit = self->unk08 + 0x100;
-    self->unk30 += 8;
-    if (self->unk30 >= limit) {
+    BSFixedStringCS_dtor((void*)self->pCurrHeadPos);
+    uint64_t limit = self->pHead + 0x100;
+    self->pCurrHeadPos += 8;
+    if (self->pCurrHeadPos >= limit) {
         BSTObjectArena_RemoveHeadPage_BSFixedStringCS(self, abFreeMemory);
     }
-    --self->unk38;
+    --self->Size;
 }
 }   // namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_ClearFront
 
@@ -6582,18 +6582,18 @@ void BSFixedStringCS_dtor(void* entry);
 
 struct Entry
 {
-    void* unk00;
+    void* strWord;
     void* unk08;
 };
 
-struct Owner
+struct BSTArray_HackingGame_WordMapping
 {
-    Entry* entries;
+    Entry* pBuffer;
 };
 
-void BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_DestructItems(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_DestructItems(BSTArray_HackingGame_WordMapping* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* ploc = &owner->entries[aiStartIndex];
+    Entry* ploc = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         BSFixedStringCS_dtor(ploc);
@@ -6608,7 +6608,7 @@ class BSFixedStringCS;
 extern void BSFixedStringCS_dtor(BSFixedStringCS* string);
 
 class BSFixedStringCS {
-    const char* text;
+    const char* pData;
 public:
     ~BSFixedStringCS() { BSFixedStringCS_dtor(this); }
 };
@@ -6637,7 +6637,7 @@ extern void BSTArrayBase_dtor(BSTArrayBase*);
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 
 class BSFixedStringCS {
-    const char* data;
+    const char* pData;
 public:
     ~BSFixedStringCS() { BSFixedStringCS_dtor(this); }
 };
@@ -6679,19 +6679,19 @@ template void BSTArray<HackingGame::WordBucket, BSTArrayHeapAllocator>::Destruct
 
 // @f4 0x140bd2970  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_TerminalMenu_2 {
-struct HashTable {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    TableEntry* sentinel;
+    TableEntry* pTerminator;
 
     TableEntry* BSTScatterTableKernel_GetAt_TerminalMenu_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_TerminalMenu_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
+TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_TerminalMenu_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
+        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
         if (entry && entry->next) {
             uint64_t k = aKey;
             do {
@@ -6700,7 +6700,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_TerminalMenu_2(TableEntry* ap
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != sentinel);
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -6742,11 +6742,11 @@ bool BSTScatterTableBase_GetAtImpl_TerminalMenu(uint8_t* self, const uint64_t* k
 namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_TerminalRunResultsCallback {
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    unsigned char pType[0x50];
 };
 
 void* REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_TerminalRunResultsCallback(UnkObject* self) {
-    return &self->unk08;
+    return self->pType;
 }
 }   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_TerminalRunResultsCallback
 
@@ -6809,36 +6809,36 @@ uint32_t HackingGame_GetLockedOut()
 // @f4 0x140bd2ae0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_TerminalMenu {
 // BSTScatterTableEntry<void*, uint>: one slot of the hash table.
-struct VoidUintEntry {
-    void* key;
-    uint32_t value;
-    VoidUintEntry* next;
+struct BSTScatterTableEntry_void_ptr_unsigned_int {
+    void* Key;
+    uint32_t Value;
+    BSTScatterTableEntry_void_ptr_unsigned_int* pNext;
 };
 
 // BSTScatterTableKernel for keys void* and values uint: the counts of a hash table.
-struct VoidUintEntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    VoidUintEntry* GetNewEntry(VoidUintEntry* entries);
+    BSTScatterTableEntry_void_ptr_unsigned_int* GetNewEntry(BSTScatterTableEntry_void_ptr_unsigned_int* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-VoidUintEntry* VoidUintEntryKernel::GetNewEntry(VoidUintEntry* apTable)
+BSTScatterTableEntry_void_ptr_unsigned_int* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry_void_ptr_unsigned_int* apTable)
 {
-    VoidUintEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    BSTScatterTableEntry_void_ptr_unsigned_int* presult = nullptr;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -6846,7 +6846,7 @@ VoidUintEntry* VoidUintEntryKernel::GetNewEntry(VoidUintEntry* apTable)
 
 // @f4 0x140bd2b40  shared/tesforms/world/TESObjectREFR_Events.h:108
 namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_TerminalRunResultsCallback {
-struct UnkObject {
+struct REFREventCallbacks_ConcreteEventCallbackFactory {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -6858,11 +6858,11 @@ struct UnkObject {
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    void* unk58;
+    void* pNext;
 };
 
-void* REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_TerminalRunResultsCallback(UnkObject* self) {
-    return self->unk58;
+void* REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_TerminalRunResultsCallback(REFREventCallbacks_ConcreteEventCallbackFactory* self) {
+    return self->pNext;
 }
 }   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_TerminalRunResultsCallback
 
@@ -6897,13 +6897,13 @@ uint32_t HackingGame_GetPositionDirty()
 // @f4 0x140bd2b80  bssystem/BSTSmartPointer.h:76
 namespace ns_BSTSmartPointer_GetPtr_REFREventCallbacks {
 // Stand-in for the object whose first pointer field at 0x00 is read.
-struct UnkObject {
-    void* unk00;
+struct BSTSmartPointer_REFREventCallbacks_IEventCallback {
+    void* pPtr;
 };
 
-void* BSTSmartPointer_GetPtr_REFREventCallbacks(UnkObject* self)
+void* BSTSmartPointer_GetPtr_REFREventCallbacks(BSTSmartPointer_REFREventCallbacks_IEventCallback* self)
 {
-    return self->unk00;
+    return self->pPtr;
 }
 }   // namespace ns_BSTSmartPointer_GetPtr_REFREventCallbacks
 
@@ -6988,7 +6988,7 @@ void BSTScatterTableKernel_NoOpFunctor_TerminalMenu()
 
 // @f4 0x140bd2d20  bscore/BSTObjectArena.h:66
 struct BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_PageEnd_Object {
-    uint8_t base[0x100];
+    uint8_t cBuffer[0x100];
     uint8_t member[1];
 };
 
@@ -7027,12 +7027,12 @@ bool TerminalRunResultsCallback::TerminalRunResultsCallback_QActive()
 namespace ns_BGSTerminal_BodyTextItem_QConditions {
 struct BodyTextItem {
     uint64_t ItemText;
-    uint8_t unk08;
+    void* Conditions;
     void* QConditions();
 };
 
 void* BodyTextItem::QConditions() {
-    return &unk08;
+    return &Conditions;
 }
 }   // namespace ns_BGSTerminal_BodyTextItem_QConditions
 
@@ -7042,12 +7042,12 @@ struct MenuItem {
     uint64_t ItemText;
     uint64_t ResponseText;
     uint64_t unSelectionResult;
-    uint8_t unk18;
+    void* Conditions;
     void* QConditions();
 };
 
 void* MenuItem::QConditions() {
-    return &unk18;
+    return &Conditions;
 }
 }   // namespace ns_BGSTerminal_MenuItem_QConditions
 
@@ -7057,14 +7057,14 @@ class NiAVObject {
 public:
     bool BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_QEmpty();
 
-    void* vtable;
+    void* pScrapHeap;
     uint8_t pad8[0x30];
-    uint32_t flags;
+    uint32_t Size;
 };
 
 bool NiAVObject::BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_QEmpty()
 {
-    return flags == 0;
+    return Size == 0;
 }
 }   // namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_QEmpty
 
@@ -7103,7 +7103,7 @@ struct BGSTerminal;
 struct BGSTerminal
 {
     uint8_t pad0[0x1d0];
-    unsigned char m8; // +0x8
+    void* HeaderTextOverride; // +0x8
     void QHeaderTextOverride();
 };
 
@@ -7111,7 +7111,7 @@ void BGSLocalizedString_QString(void*);
 
 void BGSTerminal::QHeaderTextOverride()
 {
-    BGSLocalizedString_QString(&m8);
+    BGSLocalizedString_QString(&HeaderTextOverride);
 }
 }   // namespace ns_BGSTerminal_QHeaderTextOverride
 
@@ -7150,7 +7150,7 @@ struct NamedString {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    const char* text;
+    const char* pString;
     uint16_t length;
 };
 
@@ -7158,23 +7158,23 @@ struct NamedString {
 size_t BSStringT_char_21_FixedLengthMemoryManagementPol_QLength(NamedString* self)
 {
     if (self->length == 0xffff)
-        return (uint32_t)strlen(self->text);
+        return (uint32_t)strlen(self->pString);
     return self->length;
 }
 
 // @f4 0x140bd2e50  bscore/bsstring.h:516
 namespace ns_BSStringT_char_21_FixedLengthMemoryManagementPol_QMaxLength {
-struct UnkObject {
+struct BSStringT_char_21_FixedLengthMemoryManagementPol {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint16_t unk20;
-    uint16_t unk22;
+    uint64_t pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 };
 
-unsigned int BSStringT_char_21_FixedLengthMemoryManagementPol_QMaxLength(UnkObject* self) {
-    return self->unk22;
+unsigned int BSStringT_char_21_FixedLengthMemoryManagementPol_QMaxLength(BSStringT_char_21_FixedLengthMemoryManagementPol* self) {
+    return self->sMaxLen;
 }
 }   // namespace ns_BSStringT_char_21_FixedLengthMemoryManagementPol_QMaxLength
 
@@ -7198,41 +7198,41 @@ unsigned int MenuItem::QPapyrusID() {
 namespace ns_BGSTerminal_MenuItem_QResponseText {
 struct MenuItem {
     uint64_t ItemText;
-    uint8_t unk08;
+    void* ResponseText;
     void* QResponseText();
 };
 
 void* MenuItem::QResponseText() {
-    return &unk08;
+    return &ResponseText;
 }
 }   // namespace ns_BGSTerminal_MenuItem_QResponseText
 
 // @f4 0x140bd2e80  bscore/BSTObjectArena.h:154
 namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_QSize {
 // Stand-in for the object whose 32-bit field at 0x38 is read.
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint32_t unk38;
+struct BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32 {
+    uint64_t pScrapHeap;
+    uint64_t pHead;
+    uint64_t ppTail;
+    uint64_t pCurr;
+    uint64_t pAvail;
+    uint64_t pCurrAddPos;
+    uint64_t pCurrHeadPos;
+    uint32_t Size;
 };
 
-uint32_t BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_QSize(UnkObject* self)
+uint32_t BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_QSize(BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32* self)
 {
-    return self->unk38;
+    return self->Size;
 }
 }   // namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_QSize
 
 // @f4 0x140bd2e90  bscore/bsstring.h:698
 namespace ns_BSStringT_char_21_FixedLengthMemoryManagementPol_QString {
-struct BSStringT_char { char pad00[0x18]; char* pString; };   // the members used here
+struct BSStringT_char_21_FixedLengthMemoryManagementPol { char pad00[0x18]; char* pString; };   // the members used here
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSStringT_char_21_FixedLengthMemoryManagementPol_QString(BSStringT_char* self)
+char* BSStringT_char_21_FixedLengthMemoryManagementPol_QString(BSStringT_char_21_FixedLengthMemoryManagementPol* self)
 {
     char* value1 = self->pString;
     char* value2 = value1 != 0 ? value1 : "";
@@ -7259,24 +7259,24 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Te
 // @f4 0x140bd2ec0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_void_unsigned_int_QValue {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    uint32_t Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_void_unsigned_int_QValue(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_void_unsigned_int_QValue
 
 // @f4 0x140bd2ed0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_TerminalMenu {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    uint32_t Value;
 };
 
 void* BSTScatterTableEntry_QValue_TerminalMenu(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_TerminalMenu
 
@@ -7287,7 +7287,7 @@ struct BGSTerminal;
 struct BGSTerminal
 {
     uint8_t pad0[0x1d8];
-    unsigned char m8; // +0x8
+    void* WelcomeText; // +0x8
     void QWelcomeText();
 };
 
@@ -7295,7 +7295,7 @@ void BGSLocalizedString_QString(void*);
 
 void BGSTerminal::QWelcomeText()
 {
-    BGSLocalizedString_QString(&m8);
+    BGSLocalizedString_QString(&WelcomeText);
 }
 }   // namespace ns_BGSTerminal_QWelcomeText
 

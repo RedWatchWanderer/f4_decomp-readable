@@ -127,7 +127,7 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct RefCounted {
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 extern "C" void BSPrecomputedVisibility_BSVisDB_DBTraits_Destroy(RefCounted** arpVisData)
@@ -137,7 +137,7 @@ extern "C" void BSPrecomputedVisibility_BSVisDB_DBTraits_Destroy(RefCounted** ar
         return;
     }
     *arpVisData = nullptr;
-    if (_InterlockedDecrement(&obj->refCount) != 0) {
+    if (_InterlockedDecrement(&obj->uiRefCount) != 0) {
         return;
     }
     BSPrecomputedVisibility_CellVisibilityData_dtor(obj);
@@ -341,7 +341,7 @@ namespace BSResource
 
         ID NameID;
         BSTAtomicValue<volatile unsigned int> Ctrl;
-        BSTSmartPointer<Stream> spStream;
+        BSTSmartPointer<Stream> pStream;
     };
 
     template <class Storage, class Args>
@@ -352,7 +352,7 @@ namespace BSResource
             : EntryBase(arID),
               pNext(0),
               Data(),
-              uiUserFlags(0)
+              UserFlags(0)
         {
         }
 
@@ -363,7 +363,7 @@ namespace BSResource
 
         Entry* pNext;
         Storage Data;
-        unsigned int uiUserFlags;
+        unsigned int UserFlags;
     };
 
     struct DAP
@@ -450,11 +450,11 @@ namespace BSResource
 
         BSTAtomicValue<volatile unsigned int> Ctrl;
         EntryType** ppTable;
-        unsigned int uiTableSize;
-        unsigned int uiTombstoneCount;
-        unsigned int uiActive;
-        unsigned int uiMaxActive;
-        unsigned int uiMisses;
+        unsigned int TableSize;
+        unsigned int TombstoneCount;
+        unsigned int Active;
+        unsigned int MaxActive;
+        unsigned int Misses;
     };
 }
 
@@ -521,7 +521,7 @@ struct VisAcquireFunc
 
     void operator()(VisEntry& arEntry) const
     {
-        BSResource::SDirectory2::Retrieve(*spReader.pPtr, arEntry.spStream);
+        BSResource::SDirectory2::Retrieve(*spReader.pPtr, arEntry.pStream);
     }
 };
 
@@ -556,36 +556,36 @@ VisEntry* BSResource_REntryCache_Acquire_lambda_fdd9da55(VisCache* self, const B
             _mm_mfence();
             self->Ctrl.decrement();
         }
-        else if (ppSlot && self->uiActive + 1 < self->uiMaxActive)
+        else if (ppSlot && self->Active + 1 < self->MaxActive)
         {
             if (!self->TryAcquireWriteOrResetCtrl(kSpins))
                 continue;
             pResult = BSResource_REntryCache_Create_BSPrecomputedVisibility(self, arID);
             arFunctor(*pResult);
-            if (self->uiTableSize > 32 && self->uiTombstoneCount > self->uiTableSize / 2)
+            if (self->TableSize > 32 && self->TombstoneCount > self->TableSize / 2)
             {
                 BSResource_REntryCache_RemoveTombstones_BSPrecomputedVisibility(self);
-                VisCache::insert(self->ppTable, self->uiTableSize, pResult);
+                VisCache::insert(self->ppTable, self->TableSize, pResult);
             }
             else
             {
                 *ppSlot = pResult;
-                self->uiTombstoneCount -= uiReused;
+                self->TombstoneCount -= uiReused;
             }
-            ++self->uiActive;
-            ++self->uiMisses;
+            ++self->Active;
+            ++self->Misses;
             self->Ctrl.releaseWriter(0);
         }
         else
         {
             if (!self->TryAcquireWriteOrResetCtrl(kSpins))
                 continue;
-            const unsigned int uiOldSize = self->uiTableSize;
+            const unsigned int uiOldSize = self->TableSize;
             const unsigned int uiCount = uiOldSize << 1;
             VisEntry** ppSlots = static_cast<VisEntry**>(
                 BSResource_DAP_Allocate(uiCount * static_cast<unsigned int>(sizeof(VisEntry*))));
             memset(ppSlots, 0, static_cast<size_t>(uiCount) * sizeof(*ppSlots));
-            for (unsigned int i = 0; i < self->uiTableSize; ++i)
+            for (unsigned int i = 0; i < self->TableSize; ++i)
             {
                 VisEntry* const& pCur = self->ppTable[i];
                 if (pCur && pCur != &BSResource_REntryCache_deadbeef_BSPrecomputedVisibility)
@@ -595,13 +595,13 @@ VisEntry* BSResource_REntryCache_Acquire_lambda_fdd9da55(VisCache* self, const B
             arFunctor(*pResult);
             VisCache::insert(ppSlots, uiCount, pResult);
             BSResource_DAP_Deallocate(self->ppTable);
-            self->uiTableSize = uiCount;
+            self->TableSize = uiCount;
             self->ppTable = ppSlots;
-            self->uiTombstoneCount = 0;
+            self->TombstoneCount = 0;
             unsigned int uiLimit = uiCount * 2 / 3;
-            self->uiMaxActive = uiLimit < 16 ? 16 : uiLimit;
-            ++self->uiActive;
-            ++self->uiMisses;
+            self->MaxActive = uiLimit < 16 ? 16 : uiLimit;
+            ++self->Active;
+            ++self->Misses;
             self->Ctrl.releaseWriter(0);
         }
     } while (!pResult);
@@ -832,9 +832,9 @@ template <typename T, typename RefCountPolicy = BSTSmartPointerIntrusiveRefCount
 class BSTSmartPointer
 {
 public:
-    ~BSTSmartPointer() { RefCountPolicy::Release(pObject); }
-    T& operator*() const { return *pObject; }
-    T* pObject;
+    ~BSTSmartPointer() { RefCountPolicy::Release(pPtr); }
+    T& operator*() const { return *pPtr; }
+    T* pPtr;
 };
 
 namespace BSResource
@@ -916,7 +916,7 @@ public:
     template <typename Functor>
     EntryType* Acquire(const ID& arID, const Functor& arFunctor) throw()
     {
-        while ((uiCtrl & 0x80000000u) != 0)
+        while ((Ctrl & 0x80000000u) != 0)
         {
             EntryType** ppEarly = Search(arID, 0);
             if (ppEarly && *ppEarly)
@@ -929,7 +929,7 @@ public:
         {
             return *ppSlot;
         }
-        if (uiCount + 1 >= uiCapacity)
+        if (Active + 1 >= MaxActive)
         {
             EntryType* pFallback = Create(arID);
             if (pFallback)
@@ -953,12 +953,12 @@ public:
         return 0;
     }
 
-    uint32_t uiCtrl;
+    uint32_t Ctrl;
     uint32_t unk04;
-    uint64_t unk08;
+    uint64_t ppTable;
     uint64_t unk10;
-    uint32_t uiCount;
-    uint32_t uiCapacity;
+    uint32_t Active;
+    uint32_t MaxActive;
 
 private:
     EntryType** Search(const ID& arID, const EntryType* const apSentinel) const throw();
@@ -1587,42 +1587,42 @@ const uintptr_t* FindNextTreeNodeWithParentTagAt28(const uintptr_t* node) {
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_30730e65 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-struct QueueNode {
+struct BSResource_Entry {
     uint8_t field_00[0x18];
-    QueueNode* next;
+    BSResource_Entry* pNext;
 };
 
-struct QueueSlot {
-    long lock;
-    QueueNode* head;
-    QueueNode** tail;
+struct BSResource_EntryQueue {
+    long Lock;
+    BSResource_Entry* pHead;
+    BSResource_Entry** ppTail;
 };
 
-struct SlotRing {
-    QueueSlot slots[32];
-    long cursor;
+struct BSResource_EntryBucketQueue {
+    BSResource_EntryQueue Buckets[32];
+    long uiStep;
 };
 
 struct NodeSink {
     void* target;
 };
 
-void BSResource_EntryDBBase_ReleaseEntry_BSPrecomputedVisibility(void* target, QueueNode* node, uint32_t index);
+void BSResource_EntryDBBase_ReleaseEntry_BSPrecomputedVisibility(void* target, BSResource_Entry* node, uint32_t index);
 
 // Takes the next slot of a ring, pops one node under that slot's lock and hands it on; repeats while nodes remain.
-void BSResource_EntryBucketQueue_Process_lambda_30730e65(SlotRing* ring, NodeSink* aFunctor)
+void BSResource_EntryBucketQueue_Process_lambda_30730e65(BSResource_EntryBucketQueue* ring, NodeSink* aFunctor)
 {
     long oldValue;
     do {
-        oldValue = ring->cursor;
-    } while (_InterlockedCompareExchange(&ring->cursor, (oldValue + 1) & 0x1f, oldValue) != oldValue);
+        oldValue = ring->uiStep;
+    } while (_InterlockedCompareExchange(&ring->uiStep, (oldValue + 1) & 0x1f, oldValue) != oldValue);
 
     uint32_t index = oldValue;
-    QueueSlot* slot = &ring->slots[index];
-    QueueNode* node = 0;
+    BSResource_EntryQueue* slot = &ring->Buckets[index];
+    BSResource_Entry* node = 0;
     for (;;) {
         unsigned int spins = 0;
-        while (_InterlockedCompareExchange(&slot->lock, 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&slot->Lock, 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -1631,20 +1631,20 @@ void BSResource_EntryBucketQueue_Process_lambda_30730e65(SlotRing* ring, NodeSin
             }
         }
         _mm_mfence();
-        QueueNode* first = slot->head;
+        BSResource_Entry* first = slot->pHead;
         bool found;
         if (first) {
             node = first;
-            slot->head = first->next;
-            first->next = 0;
+            slot->pHead = first->pNext;
+            first->pNext = 0;
             found = true;
-            if (!slot->head)
-                slot->tail = &slot->head;
+            if (!slot->pHead)
+                slot->ppTail = &slot->pHead;
         } else {
             found = false;
         }
         _mm_mfence();
-        _InterlockedExchange(&slot->lock, 0);
+        _InterlockedExchange(&slot->Lock, 0);
         if (!found)
             break;
         BSResource_EntryDBBase_ReleaseEntry_BSPrecomputedVisibility(aFunctor->target, node, index);
@@ -1908,41 +1908,41 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
 
 // @f4 0x1427b7990  bscore/bstintrusiverbtree.h:436
 struct TaggedTreeNo {
-    uintptr_t unknown00;
-    uintptr_t unknown08;
-    TaggedTreeNo* left;
-    TaggedTreeNo* right;
-    uintptr_t unknown20;
-    uintptr_t parentAndColor;
+    uintptr_t KeyHigh;
+    uintptr_t KeyLow;
+    TaggedTreeNo* pLeft;
+    TaggedTreeNo* pRight;
+    uintptr_t ppRoot;
+    uintptr_t ParentAndBlack;
 };
 
 // src: reasoned name from rotating the right child up while preserving the parent color bit.
 void RotateTaggedTreeLeft(TaggedTreeNo*& root, TaggedTreeNo* node)
 {
     const uintptr_t colorMask = 1;
-    TaggedTreeNo* pivot = node->right;
-    TaggedTreeNo* parent = reinterpret_cast<TaggedTreeNo*>(node->parentAndColor & ~colorMask);
-    TaggedTreeNo* middle = pivot->left;
+    TaggedTreeNo* pivot = node->pRight;
+    TaggedTreeNo* parent = reinterpret_cast<TaggedTreeNo*>(node->ParentAndBlack & ~colorMask);
+    TaggedTreeNo* middle = pivot->pLeft;
 
-    pivot->left = node;
-    node->parentAndColor &= colorMask;
-    node->parentAndColor |= reinterpret_cast<uintptr_t>(pivot);
-    node->right = middle;
+    pivot->pLeft = node;
+    node->ParentAndBlack &= colorMask;
+    node->ParentAndBlack |= reinterpret_cast<uintptr_t>(pivot);
+    node->pRight = middle;
     if (middle) {
-        middle->parentAndColor &= colorMask;
-        middle->parentAndColor |= reinterpret_cast<uintptr_t>(node);
+        middle->ParentAndBlack &= colorMask;
+        middle->ParentAndBlack |= reinterpret_cast<uintptr_t>(node);
     }
 
     if (!parent) {
         root = pivot;
-    } else if (parent->left == node) {
-        parent->left = pivot;
+    } else if (parent->pLeft == node) {
+        parent->pLeft = pivot;
     } else {
-        parent->right = pivot;
+        parent->pRight = pivot;
     }
 
-    pivot->parentAndColor &= colorMask;
-    pivot->parentAndColor |= reinterpret_cast<uintptr_t>(parent);
+    pivot->ParentAndBlack &= colorMask;
+    pivot->ParentAndBlack |= reinterpret_cast<uintptr_t>(parent);
 }
 
 // @f4 0x1427b7a00  bscore/bstintrusiverbtree.h:436
@@ -1994,17 +1994,17 @@ struct StreamBase {
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct BSResource_Entry {
     char unknown000[0x10];
-    StreamBase* part;
+    StreamBase* pStream;
 
     void* BSResource_StreamRequestGetStreamKey_BSPrecomputedVisibility();
 };
 
 // The part's value, or null when there is no part.
-void* Owner::BSResource_StreamRequestGetStreamKey_BSPrecomputedVisibility()
+void* BSResource_Entry::BSResource_StreamRequestGetStreamKey_BSPrecomputedVisibility()
 {
-    return part ? part->DoGetKey() : 0;
+    return pStream ? pStream->DoGetKey() : 0;
 }
 }   // namespace ns_BSResource_StreamRequestGetStreamKey_BSPrecomputedVisibility
 
@@ -2154,15 +2154,15 @@ struct Streamer {
 };
 
 struct EntryDBBase {
-    void* p0;
-    uint32_t ui8;
-    uint8_t bC;
+    void* pRootLocation;
+    uint32_t ResourcePriorityBase;
+    uint8_t bAllowDeadLoadSkipping;
     uint8_t pad0d[0x73];
     REntryCache kCache;
     uint8_t padA8[0x58];
-    Streamer kStreamer;
-    Queue aQueues[32];
-    uint32_t uiCur;
+    Streamer EStreamer;
+    Queue ReleaseQueue_Buckets[32];
+    uint32_t ReleaseQueue_uiStep;
 
     EntryDBBase();
 };
@@ -2170,7 +2170,7 @@ struct EntryDBBase {
 // Initializes the resource entry database, hash table, streamer, and release queues.
 // src: PC_PDB_2019 0x1427b7c20
 EntryDBBase::EntryDBBase()
-    : p0(0), ui8(8), bC(0), uiCur(0)
+    : pRootLocation(0), ResourcePriorityBase(8), bAllowDeadLoadSkipping(0), ReleaseQueue_uiStep(0)
 {
 }
 
@@ -2190,37 +2190,37 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_BSPrecomputedVisibility(void* apThi
 namespace VisibilityStreaming {
 
 struct StreamRequest {
-    unsigned __int64 keyHigh, keyLow;
-    StreamRequest *left, *right, **root;
-    unsigned __int64 parentAndBlack;
-    StreamRequest** tableSlot;
+    unsigned __int64 KeyHigh, KeyLow;
+    StreamRequest *pLeft, *pRight, **ppRoot;
+    unsigned __int64 ParentAndBlack;
+    StreamRequest** ppTableSlot;
     void* entry;
-    StreamRequest() : keyHigh(-1), keyLow(-1), left(0), right(0), root(0),
-        parentAndBlack(0), tableSlot(0), entry(0) {}
+    StreamRequest() : KeyHigh(-1), KeyLow(-1), pLeft(0), pRight(0), ppRoot(0),
+        ParentAndBlack(0), ppTableSlot(0), entry(0) {}
 };
 
 struct PointerQueue {
-    StreamRequest* entries[128];
-    __declspec(align(128)) volatile unsigned start;
-    __declspec(align(128)) volatile unsigned fetched;
-    __declspec(align(128)) volatile unsigned end;
-    __declspec(align(128)) volatile unsigned allocated;
+    StreamRequest* QueueA[128];
+    __declspec(align(128)) volatile unsigned uiQueueStart;
+    __declspec(align(128)) volatile unsigned uiQueueFetched;
+    __declspec(align(128)) volatile unsigned uiQueueEnd;
+    __declspec(align(128)) volatile unsigned uiQueueAlloced;
 
     PointerQueue() {
-        memset(entries, 0, sizeof(entries));
-        start = 0;
-        end = 0;
-        fetched = 0;
-        allocated = 0;
+        memset(QueueA, 0, sizeof(QueueA));
+        uiQueueStart = 0;
+        uiQueueEnd = 0;
+        uiQueueFetched = 0;
+        uiQueueAlloced = 0;
     }
 };
 
 extern void BSTLocklessQueue_PtrMultiProdCons_Add_BSPrecomputedVisibility(PointerQueue*, StreamRequest*);
 
 struct VisibilityRequestQueue {
-    StreamRequest storage[64];
+    StreamRequest ObjectA[64];
     PointerQueue queued;
-    PointerQueue free;
+    PointerQueue Free;
 
     VisibilityRequestQueue();
 };
@@ -2228,7 +2228,7 @@ struct VisibilityRequestQueue {
 // src: INFERRED fixed storage and paired producer-consumer queues
 VisibilityRequestQueue::VisibilityRequestQueue() {
     for (unsigned i = 0; i < 64; ++i)
-        BSTLocklessQueue_PtrMultiProdCons_Add_BSPrecomputedVisibility(&free, &storage[i]);
+        BSTLocklessQueue_PtrMultiProdCons_Add_BSPrecomputedVisibility(&Free, &ObjectA[i]);
 }
 
 }
@@ -2256,33 +2256,33 @@ struct CounterInit {
     CounterInit(uint32_t v) : value(v) {}
 };
 // A counter shared between threads.  src: reasoned name
-struct Counter {
-    volatile uint32_t value;
-    Counter(const CounterInit& init) : value(init.value) {}
+struct BSTAtomicValue_unsigned_int {
+    volatile uint32_t Value;
+    BSTAtomicValue_unsigned_int(const CounterInit& init) : Value(init.value) {}
 };
 // A table of 0x40 eight-byte slots.  src: reasoned name
-struct SlotTable {
-    Counter counter;
-    void** slots;
-    uint32_t capacity;
-    uint32_t unknown014;
-    uint32_t count;
-    uint32_t growBy;
-    uint32_t unknown020;
+struct BSResource_REntryCache {
+    BSTAtomicValue_unsigned_int Ctrl;
+    void** ppTable;
+    uint32_t TableSize;
+    uint32_t TombstoneCount;
+    uint32_t Active;
+    uint32_t MaxActive;
+    uint32_t Misses;
 
-    SlotTable();
+    BSResource_REntryCache();
 };
 
-SlotTable::SlotTable()
-    : counter(CounterInit(0))
+BSResource_REntryCache::BSResource_REntryCache()
+    : Ctrl(CounterInit(0))
 {
-    slots = (void**)BSResource_DAP_Allocate(0x200);
-    capacity = 0x40;
-    unknown014 = 0;
-    count = 0;
-    growBy = 0x10;
-    unknown020 = 0;
-    memset(slots, 0, 0x200);
+    ppTable = (void**)BSResource_DAP_Allocate(0x200);
+    TableSize = 0x40;
+    TombstoneCount = 0;
+    Active = 0;
+    MaxActive = 0x10;
+    Misses = 0;
+    memset(ppTable, 0, 0x200);
 }
 }   // namespace ns_BSResource_REntryCache_ctor_BSPrecomputedVisibility
 
@@ -2290,7 +2290,7 @@ SlotTable::SlotTable()
 namespace ns_BSResource_Streamer_ctor_BSPrecomputedVisibility {
 // One eight-byte slot of the element arrays.  src: reasoned name
 struct Element {
-    void* data; // +0x00
+    void* pData; // +0x00
 };
 
 // An array entry: a key word and the element it owns.  src: reasoned name
@@ -2300,32 +2300,32 @@ struct Entry {
 };
 
 // A pair of handles, -1 while unset.  src: reasoned name
-struct HandlePair {
-    int64_t first;  // +0x00
-    int64_t second; // +0x08
+struct BSResource_StreamerTraits_StreamRequest {
+    int64_t KeyHigh;  // +0x00
+    int64_t KeyLow; // +0x08
 };
 
 // The object being initialised.  src: reasoned name
-struct BigObject {
-    uint8_t buffer[0x400]; // +0x0000
+struct BSResource_Streamer {
+    uint8_t pTableA[0x400]; // +0x0000
     uint8_t sub[0x400];    // +0x0400
     uint8_t gap0800[0x2000 - 0x800];
-    Entry entries[64];   // +0x2000
-    uint32_t field2400;  // +0x2400
+    Entry CArgsA[64];   // +0x2000
+    uint32_t SchedProtect;  // +0x2400
     uint8_t pad2404[0x2440 - 0x2404];
-    HandlePair handles; // +0x2440
-    void* list0;        // +0x2450
-    void* list1;        // +0x2458
-    void* list2;        // +0x2460
-    void* list3;        // +0x2468
-    void* list4;        // +0x2470
-    void* list5;        // +0x2478
-    uint32_t field2480; // +0x2480
+    BSResource_StreamerTraits_StreamRequest handles; // +0x2440
+    void* RescheduleSearchRequest_pLeft;        // +0x2450
+    void* RescheduleSearchRequest_pRight;        // +0x2458
+    void* RescheduleSearchRequest_ppRoot;        // +0x2460
+    void* RescheduleSearchRequest_ParentAndBlack;        // +0x2468
+    void* RescheduleSearchRequest_ppTableSlot;        // +0x2470
+    void* RescheduleSearchRequest_pEntry;        // +0x2478
+    uint32_t IDGen; // +0x2480
     uint8_t pad2484[4];
-    void* field2488;  // +0x2488
-    void* field2490;  // +0x2490
-    void* classDesc;  // +0x2498
-    uint32_t field24a0; // +0x24a0
+    void* pRoot;  // +0x2488
+    void* pLowest;  // +0x2490
+    void* pTombstone;  // +0x2498
+    uint32_t TableActive; // +0x24a0
 };
 
 // Initialises the array member at +0x400.  src: reasoned name
@@ -2339,40 +2339,40 @@ extern "C" uint8_t BSResource_Streamer_deadbeef_BSPrecomputedVisibility[];
 
 // Builds the object: the two element arrays, the bookkeeping fields, the class
 // descriptor and finally the zeroed buffer.  src: reasoned name
-BigObject* InitBigObject(BigObject* self)
+BSResource_Streamer* InitBigObject(BSResource_Streamer* self)
 {
     BSTLocklessQueue_ObjQueueBase_ctor_BSPrecomputedVisibility(self->sub);
 
-    Entry* entry = self->entries;
+    Entry* entry = self->CArgsA;
     int32_t i = 63;
     do {
         BSFixedString_ctor(&entry->value);
         ++entry;
     } while (--i >= 0);
 
-    self->field2400 = 0;
-    self->list0 = NULL;
-    self->list1 = NULL;
-    self->list2 = NULL;
-    self->list3 = NULL;
-    self->list4 = NULL;
-    self->list5 = NULL;
+    self->SchedProtect = 0;
+    self->RescheduleSearchRequest_pLeft = NULL;
+    self->RescheduleSearchRequest_pRight = NULL;
+    self->RescheduleSearchRequest_ppRoot = NULL;
+    self->RescheduleSearchRequest_ParentAndBlack = NULL;
+    self->RescheduleSearchRequest_ppTableSlot = NULL;
+    self->RescheduleSearchRequest_pEntry = NULL;
 
-    HandlePair* handles = &self->handles;
-    handles->first = -1;
-    handles->second = -1;
+    BSResource_StreamerTraits_StreamRequest* handles = &self->handles;
+    handles->KeyHigh = -1;
+    handles->KeyLow = -1;
 
-    self->classDesc = BSResource_Streamer_deadbeef_BSPrecomputedVisibility;
+    self->pTombstone = BSResource_Streamer_deadbeef_BSPrecomputedVisibility;
 
-    self->field2480 = 0;
-    self->field2488 = NULL;
-    self->field2490 = NULL;
-    self->field24a0 = 0;
+    self->IDGen = 0;
+    self->pRoot = NULL;
+    self->pLowest = NULL;
+    self->TableActive = 0;
 
-    self->handles.first = 0;
-    self->handles.second = 0;
+    self->handles.KeyHigh = 0;
+    self->handles.KeyLow = 0;
 
-    memset(self->buffer, 0, sizeof(self->buffer));
+    memset(self->pTableA, 0, sizeof(self->pTableA));
 
     return self;
 }
@@ -2411,75 +2411,75 @@ void* BSResource_EntryDBTraits_CArgs_ctor_BSPrecomputedVisibility_BSVisDB_BSVisD
 
 // @f4 0x1427b81b0  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_BSPrecomputedVisibility {
-struct QueueBlock {
-    void* items[128];
-    QueueBlock* next; // +0x400
+struct BSTObjectArena_Page {
+    void* cBuffer[128];
+    BSTObjectArena_Page* pNext; // +0x400
 };
 
-struct BlockQueue;
-void BSTObjectArenaScrapAlloc_Deallocate(BlockQueue* queue, QueueBlock* block);
-void BSTObjectArenaScrapAllocBase_dtor(BlockQueue* queue);
+struct BSTObjectArena;
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* queue, BSTObjectArena_Page* block);
+void BSTObjectArenaScrapAllocBase_dtor(BSTObjectArena* queue);
 
-struct BlockQueue {
-    void ReleaseBlock(QueueBlock* block)
+struct BSTObjectArena {
+    void ReleaseBlock(BSTObjectArena_Page* block)
     {
-        QueueBlock* next = block->next;
-        if (block == tail) {
-            readBlock = 0;
-            cursor = 0;
-            tailLink = &head;
-            tail = 0;
+        BSTObjectArena_Page* next = block->pNext;
+        if (block == pCurr) {
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
         } else {
-            cursor = (char*)next;
+            pCurrHeadPos = (char*)next;
         }
         BSTObjectArenaScrapAlloc_Deallocate(this, block);
-        head = next;
+        pHead = next;
     }
 
     void ReleaseHead()
     {
-        QueueBlock* next = head->next;
-        if (head == tail) {
-            readBlock = 0;
-            cursor = 0;
-            tailLink = &head;
-            tail = 0;
+        BSTObjectArena_Page* next = pHead->pNext;
+        if (pHead == pCurr) {
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
         } else {
-            cursor = (char*)next;
+            pCurrHeadPos = (char*)next;
         }
-        BSTObjectArenaScrapAlloc_Deallocate(this, head);
-        head = next;
+        BSTObjectArenaScrapAlloc_Deallocate(this, pHead);
+        pHead = next;
     }
 
-    void* allocator;        // +0x00
-    QueueBlock* head;       // +0x08
-    QueueBlock** tailLink;  // +0x10
-    QueueBlock* tail;       // +0x18
-    QueueBlock* freeBlocks; // +0x20
-    void* readBlock;        // +0x28
-    char* cursor;           // +0x30
-    uint32_t count;         // +0x38
+    void* pScrapHeap;        // +0x00
+    BSTObjectArena_Page* pHead;       // +0x08
+    BSTObjectArena_Page** ppTail;  // +0x10
+    BSTObjectArena_Page* pCurr;       // +0x18
+    BSTObjectArena_Page* pAvail; // +0x20
+    void* pCurrAddPos;        // +0x28
+    char* pCurrHeadPos;           // +0x30
+    uint32_t Size;         // +0x38
 };
 
-void BSTObjectArena_dtor_BSPrecomputedVisibility(BlockQueue* queue)
+void BSTObjectArena_dtor_BSPrecomputedVisibility(BSTObjectArena* queue)
 {
-    while (queue->count) {
-        QueueBlock* block = queue->head;
-        queue->cursor += 8;
-        if (queue->cursor >= (char*)&block->next)
+    while (queue->Size) {
+        BSTObjectArena_Page* block = queue->pHead;
+        queue->pCurrHeadPos += 8;
+        if (queue->pCurrHeadPos >= (char*)&block->pNext)
             queue->ReleaseBlock(block);
-        --queue->count;
+        --queue->Size;
     }
-    while (queue->head)
+    while (queue->pHead)
         queue->ReleaseHead();
-    queue->tail = 0;
-    queue->readBlock = 0;
-    queue->cursor = 0;
-    queue->tailLink = &queue->head;
-    while (queue->freeBlocks) {
-        QueueBlock* next = queue->freeBlocks->next;
-        BSTObjectArenaScrapAlloc_Deallocate(queue, queue->freeBlocks);
-        queue->freeBlocks = next;
+    queue->pCurr = 0;
+    queue->pCurrAddPos = 0;
+    queue->pCurrHeadPos = 0;
+    queue->ppTail = &queue->pHead;
+    while (queue->pAvail) {
+        BSTObjectArena_Page* next = queue->pAvail->pNext;
+        BSTObjectArenaScrapAlloc_Deallocate(queue, queue->pAvail);
+        queue->pAvail = next;
     }
     BSTObjectArenaScrapAllocBase_dtor(queue);
 }
@@ -2561,10 +2561,10 @@ namespace ns_BSResource_EntryDBBase_dtor_BSPrecomputedVisibility {
 struct Entry {
     char data[0x10];
 };
-struct Object {
+struct BSResource_EntryDBBase {
     char pad00[0x80];
     char member[8];                 // 80
-    void* child;                    // 88
+    void* ECache_ppTable;                    // 88
     char pad90[0x2078];
     Entry entries[64];    // 2108
 };
@@ -2573,7 +2573,7 @@ void BSResource_REntryCache_Clear_BSPrecomputedVisibility(void* member);
 void BSResource_DAP_Deallocate(void* child);
 
 // Releases the 64 entries at +0x2108 (last first), then the member at +0x80 and the child at +0x88.
-void BSResource_EntryDBBase_dtor_BSPrecomputedVisibility(Object* object)
+void BSResource_EntryDBBase_dtor_BSPrecomputedVisibility(BSResource_EntryDBBase* object)
 {
     int count = 63;
     Entry* entry = object->entries + 64;
@@ -2582,25 +2582,25 @@ void BSResource_EntryDBBase_dtor_BSPrecomputedVisibility(Object* object)
         BSFixedString_dtor(entry);
     } while (--count >= 0);
     BSResource_REntryCache_Clear_BSPrecomputedVisibility(object->member);
-    BSResource_DAP_Deallocate(object->child);
+    BSResource_DAP_Deallocate(object->ECache_ppTable);
 }
 }   // namespace ns_BSResource_EntryDBBase_dtor_BSPrecomputedVisibility
 
 // @f4 0x1427b8460  bsresource/bsresourceentrycache.h:346
 namespace ns_BSResource_REntryCache_dtor_BSPrecomputedVisibility {
-class NiAVObject {
+class BSResource_REntryCache {
 public:
     uint8_t pad0[0x8];
-    void* unk8;
+    void* ppTable;
 };
 
-void BSResource_REntryCache_Clear_BSPrecomputedVisibility(NiAVObject* object);
+void BSResource_REntryCache_Clear_BSPrecomputedVisibility(BSResource_REntryCache* object);
 void BSResource_DAP_Deallocate(void* unk8);
 
-void BSResource_REntryCache_dtor_BSPrecomputedVisibility(NiAVObject* object)
+void BSResource_REntryCache_dtor_BSPrecomputedVisibility(BSResource_REntryCache* object)
 {
     BSResource_REntryCache_Clear_BSPrecomputedVisibility(object);
-    BSResource_DAP_Deallocate(object->unk8);
+    BSResource_DAP_Deallocate(object->ppTable);
 }
 }   // namespace ns_BSResource_REntryCache_dtor_BSPrecomputedVisibility
 
@@ -2629,38 +2629,38 @@ void BSResource_Streamer_dtor_BSPrecomputedVisibility(Object* object)
 
 // @f4 0x1427b84d0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSVisDB {
-struct ShaderResource
+struct BSPrecomputedVisibility_CellVisibilityData
 {
-    volatile long references;
+    volatile long uiRefCount;
 };
 
 struct ResourcePointer
 {
-    ShaderResource* resource;
+    BSPrecomputedVisibility_CellVisibilityData* resource;
 
-    ResourcePointer& BSTSmartPointer_operator_assign_BSVisDB(ShaderResource* replacement);
+    ResourcePointer& BSTSmartPointer_operator_assign_BSVisDB(BSPrecomputedVisibility_CellVisibilityData* replacement);
 };
 
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void BSPrecomputedVisibility_CellVisibilityData_dtor(ShaderResource* resource);
+void BSPrecomputedVisibility_CellVisibilityData_dtor(BSPrecomputedVisibility_CellVisibilityData* resource);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, uint32_t options);
 
-ResourcePointer& ResourcePointer::BSTSmartPointer_operator_assign_BSVisDB(ShaderResource* apRhs)
+ResourcePointer& ResourcePointer::BSTSmartPointer_operator_assign_BSVisDB(BSPrecomputedVisibility_CellVisibilityData* apRhs)
 {
-    ShaderResource* previous = resource;
+    BSPrecomputedVisibility_CellVisibilityData* previous = resource;
     if (apRhs != previous)
     {
         if (apRhs)
         {
-            _InterlockedIncrement(&apRhs->references);
+            _InterlockedIncrement(&apRhs->uiRefCount);
         }
         resource = apRhs;
 
-        if (previous && !_InterlockedDecrement(&previous->references))
+        if (previous && !_InterlockedDecrement(&previous->uiRefCount))
         {
             BSPrecomputedVisibility_CellVisibilityData_dtor(previous);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -2760,7 +2760,7 @@ struct Storage
 struct Heap
 {
     uint8_t unknown000[8];
-    uint8_t unknown008;
+    void* NameText;
 };
 
 extern "C" void* BSFixedString_operator_assign(void* destination, void* source, Heap* heap);
@@ -2768,7 +2768,7 @@ extern "C" void* BSFixedString_operator_assign(void* destination, void* source, 
 void* BSResource_Streamer_AcquireEntry_BSPrecomputedVisibility(uint8_t* begin, uint8_t* apReq, Heap* arArgs)
 {
     void* target = ((Node*)apReq)->target;
-    BSFixedString_operator_assign(&arArgs->unknown008, &((Storage*)begin)->entries[(uint32_t)((apReq - begin - 0x400) >> 6)], arArgs);
+    BSFixedString_operator_assign(&arArgs->NameText, &((Storage*)begin)->entries[(uint32_t)((apReq - begin - 0x400) >> 6)], arArgs);
     ((Node*)apReq)->target = nullptr;
     return target;
 }
@@ -2834,8 +2834,8 @@ struct ID
 
 struct Entry
 {
-    ID key;                // 00
-    volatile long refCount; // 0C
+    ID NameID;                // 00
+    volatile long Ctrl; // 0C
 };
 
 extern Entry BSResource_REntryCache_deadbeef_BSPrecomputedVisibility;
@@ -2848,8 +2848,8 @@ Entry* BSResource_REntryCache_AcquireIfExistImpl_BSPrecomputedVisibility(void* a
     Entry** slot = BSResource_REntryCache_Search_BSPrecomputedVisibility(a_map, arID, &BSResource_REntryCache_deadbeef_BSPrecomputedVisibility);
     if (slot) {
         Entry* pentry = *slot;
-        if (pentry && pentry != &BSResource_REntryCache_deadbeef_BSPrecomputedVisibility && pentry->key == *arID) {
-            _InterlockedIncrement(&pentry->refCount);
+        if (pentry && pentry != &BSResource_REntryCache_deadbeef_BSPrecomputedVisibility && pentry->NameID == *arID) {
+            _InterlockedIncrement(&pentry->Ctrl);
             _mm_mfence();
             result = pentry;
         }
@@ -2908,13 +2908,13 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 
 struct BSSafeSleep
 {
-	unsigned int uiCount;
+	unsigned int uiCounter;
 
 	void Wait()
 	{
-		if (uiCount < 10000)
+		if (uiCounter < 10000)
 		{
-			++uiCount;
+			++uiCounter;
 			Sleep(0);
 		}
 		else
@@ -2944,9 +2944,9 @@ uint32_t BSTObjectArena_Add_BSPrecomputedVisibility(PointerBlockPool* pool, void
 
 // @f4 0x1427b8a50  bscore/bstlocklessqueue.h:218
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSPrecomputedVisibility {
-struct LockFreeQueue {
-    void* items[0x80];
-    volatile long readHead;
+struct BSTLocklessQueue_PtrMultiProdCons {
+    void* QueueA[0x80];
+    volatile long uiQueueStart;
     uint32_t pad00;
     uint64_t gap1_00;
     uint64_t gap1_01;
@@ -2963,7 +2963,7 @@ struct LockFreeQueue {
     uint64_t gap1_12;
     uint64_t gap1_13;
     uint64_t gap1_14;
-    volatile long readTail;
+    volatile long uiQueueFetched;
     uint32_t pad01;
     uint64_t gap2_00;
     uint64_t gap2_01;
@@ -2980,7 +2980,7 @@ struct LockFreeQueue {
     uint64_t gap2_12;
     uint64_t gap2_13;
     uint64_t gap2_14;
-    volatile long writeTail;
+    volatile long uiQueueEnd;
     uint32_t pad02;
     uint64_t gap3_00;
     uint64_t gap3_01;
@@ -2997,34 +2997,34 @@ struct LockFreeQueue {
     uint64_t gap3_12;
     uint64_t gap3_13;
     uint64_t gap3_14;
-    volatile long writeHead;
+    volatile long uiQueueAlloced;
 
     void BSTLocklessQueue_PtrMultiProdCons_Add_BSPrecomputedVisibility(void* item);
 };
 
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
-void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSPrecomputedVisibility(void* apElement) {
+void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BSPrecomputedVisibility(void* apElement) {
     long i;
-    for (i = writeHead; ; i = writeHead) {
-        if (((readTail ^ (i + 1)) & 0x7f) == 0) {
+    for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
+        if (((uiQueueFetched ^ (i + 1)) & 0x7f) == 0) {
             Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, i + 1, i) == i) {
+        } else if (_InterlockedCompareExchange(&uiQueueAlloced, i + 1, i) == i) {
             break;
         }
     }
-    items[i & 0x7f] = apElement;
-    long j = writeTail;
-    if (items[j & 0x7f]) {
+    QueueA[i & 0x7f] = apElement;
+    long j = uiQueueEnd;
+    if (QueueA[j & 0x7f]) {
         do {
-            if (writeTail == writeHead) {
+            if (uiQueueEnd == uiQueueAlloced) {
                 break;
             }
-            if (_InterlockedCompareExchange(&writeTail, j + 1, j) != j) {
+            if (_InterlockedCompareExchange(&uiQueueEnd, j + 1, j) != j) {
                 break;
             }
-            j = writeTail;
-        } while (items[j & 0x7f]);
+            j = uiQueueEnd;
+        } while (QueueA[j & 0x7f]);
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSPrecomputedVisibility
@@ -3102,7 +3102,7 @@ struct QueueSlot {
     }
 };
 
-struct BucketQueue {
+struct BSResource_EntryBucketQueue {
     QueueSlot Buckets[32];
     volatile uint32_t uiStep;
 
@@ -3114,7 +3114,7 @@ struct BucketQueue {
 
 struct EntryDBBase {
     uint64_t aHeader[1216];
-    BucketQueue CancelQueue;
+    BSResource_EntryBucketQueue ReleaseQueue;
 
     void CancelEntry(EntryNode* apEntry);
 };
@@ -3122,7 +3122,7 @@ struct EntryDBBase {
 // src: PC_PDB_2019 0x1427b8c10
 void EntryDBBase::CancelEntry(EntryNode* apEntry) {
     if (BSResource_EntryDBBaseUtil_TryFailEntryAction(apEntry) == BSResource::EntryDBBaseUtil_TryFailAction::TFA_RELEASE) {
-        CancelQueue.Push(apEntry);
+        ReleaseQueue.Push(apEntry);
     }
 }
 }   // namespace ns_BSResource_EntryDBBase_CancelEntry_BSPrecomputedVisibility
@@ -3148,70 +3148,70 @@ void BSResource_EntryDB_BSPrecomputedVisibility_BSVisDB_DBTraits_CancelLoads(Obj
 // @f4 0x1427b8c70  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_BSPrecomputedVisibility {
 // One block of the arena: 128 slots, then the link to the next block.
-struct ArenaPage
+struct BSTObjectArena_Page
 {
-    void* slots[128];
-    ArenaPage* next;
+    void* cBuffer[128];
+    BSTObjectArena_Page* pNext;
 };
 
-struct ObjectArena
+struct BSTObjectArena
 {
-    void* unknown00;
-    ArenaPage* head;        // 08: oldest block
-    ArenaPage** tailLink;   // 10
-    ArenaPage* current;     // 18: block being filled
-    ArenaPage* freePages;   // 20
-    void** writePos;        // 28
-    void** readPos;         // 30
-    uint32_t count;         // 38
+    void* pScrapHeap;
+    BSTObjectArena_Page* pHead;        // 08: oldest block
+    BSTObjectArena_Page** ppTail;   // 10
+    BSTObjectArena_Page* pCurr;     // 18: block being filled
+    BSTObjectArena_Page* pAvail;   // 20
+    void** pCurrAddPos;        // 28
+    void** pCurrHeadPos;         // 30
+    uint32_t Size;         // 38
 };
 
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* arena, BSTObjectArena_Page* page);
 
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next, bool release)
+inline void ReleaseHead(BSTObjectArena* arena, BSTObjectArena_Page* page, BSTObjectArena_Page* next, bool release)
 {
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
+    if (page == arena->pCurr) {
+        arena->pCurrAddPos = 0;
+        arena->pCurrHeadPos = 0;
+        arena->ppTail = &arena->pHead;
+        arena->pCurr = 0;
     } else {
-        arena->readPos = next->slots;
+        arena->pCurrHeadPos = next->cBuffer;
     }
     if (release) {
         BSTObjectArenaScrapAlloc_Deallocate(arena, page);
     } else {
-        page->next = arena->freePages;
-        arena->freePages = arena->head;
+        page->pNext = arena->pAvail;
+        arena->pAvail = arena->pHead;
     }
-    arena->head = next;
+    arena->pHead = next;
 }
 
 // Drops every queued slot; blocks are freed when release is set, else kept on the spare list.
-void BSTObjectArena_Clear_BSPrecomputedVisibility(ObjectArena* arena, bool abFreeMemory)
+void BSTObjectArena_Clear_BSPrecomputedVisibility(BSTObjectArena* arena, bool abFreeMemory)
 {
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 128) {
-            ArenaPage* next = page->next;
+    while (arena->Size) {
+        BSTObjectArena_Page* page = arena->pHead;
+        ++arena->pCurrHeadPos;
+        if (arena->pCurrHeadPos >= page->cBuffer + 128) {
+            BSTObjectArena_Page* next = page->pNext;
             ReleaseHead(arena, page, next, abFreeMemory);
         }
-        --arena->count;
+        --arena->Size;
     }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next, abFreeMemory);
+    while (arena->pHead) {
+        BSTObjectArena_Page* next = arena->pHead->pNext;
+        ReleaseHead(arena, arena->pHead, next, abFreeMemory);
     }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
+    arena->pCurr = 0;
+    arena->pCurrAddPos = 0;
+    arena->pCurrHeadPos = 0;
+    arena->ppTail = &arena->pHead;
     if (abFreeMemory) {
-    while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
+    while (arena->pAvail) {
+        BSTObjectArena_Page* next = arena->pAvail->pNext;
+        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
+        arena->pAvail = next;
     }
     }
 }
@@ -3235,13 +3235,13 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 
 struct BSSafeSleep
 {
-	unsigned int uiCount;
+	unsigned int uiCounter;
 
 	void Wait()
 	{
-		if (uiCount < 10000)
+		if (uiCounter < 10000)
 		{
-			++uiCount;
+			++uiCounter;
 			Sleep(0);
 		}
 		else
@@ -3249,28 +3249,28 @@ struct BSSafeSleep
 	}
 };
 
-struct Ctrl
+struct BSTAtomicValue_unsigned_int
 {
-	volatile long iValue;
+	volatile long Value;
 
 	long CompareExchange(volatile long aiComparand, volatile long aiExchange)
 	{
-		return _InterlockedCompareExchange(&iValue, aiExchange, aiComparand);
+		return _InterlockedCompareExchange(&Value, aiExchange, aiComparand);
 	}
 
 	long Exchange(volatile long aiValue)
 	{
-		return _InterlockedExchange(&iValue, aiValue);
+		return _InterlockedExchange(&Value, aiValue);
 	}
 };
 
-struct Cache
+struct BSResource_REntryCache
 {
-	Ctrl kCtrl;
-	void** ppEntries;
-	unsigned int uiCount;
-	unsigned int uiA;
-	unsigned int uiB;
+	BSTAtomicValue_unsigned_int kCtrl;
+	void** ppTable;
+	unsigned int TableSize;
+	unsigned int TombstoneCount;
+	unsigned int Active;
 
 	void AcquireWriteCtrl(BSSafeSleep& arSleep)
 	{
@@ -3286,15 +3286,15 @@ struct Cache
 	}
 };
 
-void BSResource_REntryCache_Clear_BSPrecomputedVisibility(Cache* apThis)
+void BSResource_REntryCache_Clear_BSPrecomputedVisibility(BSResource_REntryCache* apThis)
 {
 	BSSafeSleep sleeper;
-	sleeper.uiCount = 0;
+	sleeper.uiCounter = 0;
 	apThis->AcquireWriteCtrl(sleeper);
-	for (unsigned int ui = 0; ui < apThis->uiCount; ++ui)
-		apThis->ppEntries[ui] = 0;
-	apThis->uiA = 0;
-	apThis->uiB = 0;
+	for (unsigned int ui = 0; ui < apThis->TableSize; ++ui)
+		apThis->ppTable[ui] = 0;
+	apThis->TombstoneCount = 0;
+	apThis->Active = 0;
 	apThis->ReleaseWriteCtrl();
 }
 }   // namespace ns_BSResource_REntryCache_Clear_BSPrecomputedVisibility
@@ -3305,51 +3305,51 @@ namespace ns_BSTObjectArena_ClearFront_BSPrecomputedVisibility {
 // used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
 // when that block was also the last. The pool is a private stand-in.
 
-struct SlotPool
+struct BSTObjectArena
 {
     void BSTObjectArena_ClearFront_BSPrecomputedVisibility(bool releaseBlock);
 
     uint8_t unknown000[8];
-    SlotBlock* head;
-    SlotBlock** tail;
-    SlotBlock* current;
-    SlotBlock* freeBlocks;
-    void** writeCursor;
-    void** readCursor;
-    uint32_t count;
+    SlotBlock* pHead;
+    SlotBlock** ppTail;
+    SlotBlock* pCurr;
+    SlotBlock* pAvail;
+    void** pCurrAddPos;
+    void** pCurrHeadPos;
+    uint32_t Size;
 };
 
-void BSTObjectArenaScrapAlloc_Deallocate(SlotPool* pool, SlotBlock* block);
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* pool, SlotBlock* block);
 
-void SlotPool::BSTObjectArena_ClearFront_BSPrecomputedVisibility(bool abFreeMemory)
+void BSTObjectArena::BSTObjectArena_ClearFront_BSPrecomputedVisibility(bool abFreeMemory)
 {
-    ++readCursor;
-    if (readCursor >= head->slots + 128)
+    ++pCurrHeadPos;
+    if (pCurrHeadPos >= pHead->slots + 128)
     {
-        SlotBlock* next = head->next;
-        if (head == current)
+        SlotBlock* next = pHead->next;
+        if (pHead == pCurr)
         {
-            tail = &head;
-            writeCursor = 0;
-            readCursor = 0;
-            current = 0;
+            ppTail = &pHead;
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            pCurr = 0;
         }
         else
         {
-            readCursor = next->slots;
+            pCurrHeadPos = next->slots;
         }
         if (abFreeMemory)
         {
-            BSTObjectArenaScrapAlloc_Deallocate(this, head);
+            BSTObjectArenaScrapAlloc_Deallocate(this, pHead);
         }
         else
         {
-            head->next = freeBlocks;
-            freeBlocks = head;
+            pHead->next = pAvail;
+            pAvail = pHead;
         }
-        head = next;
+        pHead = next;
     }
-    --count;
+    --Size;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_BSPrecomputedVisibility
 
@@ -3358,9 +3358,9 @@ namespace ns_BSResource_REntryCache_Create_BSPrecomputedVisibility {
 struct MemoryManager;
 struct Triple
 {
-    uint32_t first;
-    uint32_t second;
-    uint32_t third;
+    uint32_t uiFile;
+    uint32_t uiExt;
+    uint32_t uiDir;
 };
 
 struct ID
@@ -3371,9 +3371,9 @@ struct ID
 struct Entry;
 struct EntryStorage
 {
-    void* storageOwner;
-    Entry* entries;
-    uint32_t count;
+    void* pNext;
+    Entry* Data;
+    uint32_t UserFlags;
 };
 
 struct ExtendedRecord
@@ -3399,9 +3399,9 @@ ExtendedRecord* BSResource_REntryCache_Create_BSPrecomputedVisibility(const void
     if (record)
     {
         BSResource_EntryBase_ctor_BSResourceEntryDB(&record->header, arID);
-        record->entries.storageOwner = 0;
-        record->entries.entries = 0;
-        record->entries.count = 0;
+        record->entries.pNext = 0;
+        record->entries.Data = 0;
+        record->entries.UserFlags = 0;
         return record;
     }
     return 0;
@@ -3591,8 +3591,8 @@ void BSResource_EntryDB_FlushReleases_BSPrecomputedVisibility(void* base)
 
 // @f4 0x1427b9540  bsresource/BSResourceEntryDB.h:795
 namespace ns_BSResource_EntryDBBase_GetEntry_BSPrecomputedVisibility {
-struct Handle {
-    void* value;
+struct BSTSmartPointer {
+    void* pPtr;
 };
 
 struct Owner {
@@ -3603,9 +3603,9 @@ struct Owner {
 extern void* BSResource_REntryCache_Acquire_BSPrecomputedVisibility_CellVisibilityData(char* table, void* key, void (*callback)());
 extern void BSResource_REntryCache_NoOpFunctor_BSPrecomputedVisibility();
 extern void* BSResource_REntryCache_AcquireIfExist_BSPrecomputedVisibility(char* table, void* key);
-extern void BSResource_SDirectory2_GetReader(Handle* handle);
+extern void BSResource_SDirectory2_GetReader(BSTSmartPointer* handle);
 extern bool BSResource_SDirectory2_Exists(void* value, void* key);
-extern void* BSResource_REntryCache_Acquire_lambda_fdd9da55(char* table, void* key, Handle** handle);
+extern void* BSResource_REntryCache_Acquire_lambda_fdd9da55(char* table, void* key, BSTSmartPointer** handle);
 extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* value);
 
 // Finds or creates an entry and stores it through the output pointer.
@@ -3617,13 +3617,13 @@ bool BSResource_EntryDBBase_GetEntry_BSPrecomputedVisibility(Owner* owner, void*
     } else {
         pentry = BSResource_REntryCache_AcquireIfExist_BSPrecomputedVisibility(&owner->table, arNameID);
         if (!pentry) {
-            Handle handle;
+            BSTSmartPointer handle;
             BSResource_SDirectory2_GetReader(&handle);
-            if (BSResource_SDirectory2_Exists(handle.value, arNameID)) {
-                Handle* createStream = &handle;
+            if (BSResource_SDirectory2_Exists(handle.pPtr, arNameID)) {
+                BSTSmartPointer* createStream = &handle;
                 pentry = BSResource_REntryCache_Acquire_lambda_fdd9da55(&owner->table, arNameID, &createStream);
             }
-            BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle.value);
+            BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle.pPtr);
         }
     }
     *output = pentry;
@@ -3860,34 +3860,34 @@ void BSResource_EntryDBBSPrecomputedVisibility_BSVisDB_DBTraitsSDMBase::KillSDM(
 // @f4 0x1427b9a70  bscore/bstlocklessqueue.h:289
 // Lock-free ring of 128 pointers: reader reserve and publish cursors, writer publish cursor.  src: reasoned (layout from use; push side 0x140186f80)
 struct LockFreePointerRing {
-    void* slots[128];
-    volatile long readReserveIndex;
+    void* QueueA[128];
+    volatile long uiQueueStart;
     char pad804[0x7c];
-    volatile long readIndex;
+    volatile long uiQueueFetched;
     char pad884[0x7c];
-    volatile long publishIndex;
+    volatile long uiQueueEnd;
 };
 
 // src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
 void* PopPointer(LockFreePointerRing* ring)
 {
-    long i = ring->readReserveIndex;
+    long i = ring->uiQueueStart;
     for (;;) {
-        if (i == ring->publishIndex)
+        if (i == ring->uiQueueEnd)
             return 0;
-        if (_InterlockedCompareExchange(&ring->readReserveIndex, i + 1, i) == i)
+        if (_InterlockedCompareExchange(&ring->uiQueueStart, i + 1, i) == i)
             break;
-        i = ring->readReserveIndex;
+        i = ring->uiQueueStart;
     }
-    void* pelement = ring->slots[i & 0x7f];
-    ring->slots[i & 0x7f] = 0;
-    long j = ring->readIndex;
-    while (!ring->slots[ring->readIndex & 0x7f]) {
-        if (ring->readIndex == ring->readReserveIndex)
+    void* pelement = ring->QueueA[i & 0x7f];
+    ring->QueueA[i & 0x7f] = 0;
+    long j = ring->uiQueueFetched;
+    while (!ring->QueueA[ring->uiQueueFetched & 0x7f]) {
+        if (ring->uiQueueFetched == ring->uiQueueStart)
             break;
-        if (_InterlockedCompareExchange(&ring->readIndex, j + 1, j) != j)
+        if (_InterlockedCompareExchange(&ring->uiQueueFetched, j + 1, j) != j)
             break;
-        j = ring->readIndex;
+        j = ring->uiQueueFetched;
     }
     return pelement;
 }
@@ -3958,7 +3958,7 @@ struct EntryDBTraits
     {
         CArgs() {}
         void* unknown;
-        BSFixedString name;
+        BSFixedString NameText;
     };
 };
 
@@ -4038,56 +4038,56 @@ bool EntryDBBase<LocalTraits>::PopIfSameOrBetter(unsigned int aPriority, bool ab
 
 // @f4 0x1427b9fc0  bsresource/bsresourcestreamer.h:273
 namespace ns_BSResource_Streamer_PruneHeadProcessed_BSPrecomputedVisibility {
-struct TrackedTreeObj {
-    uint32_t fields0[3];
-    uint32_t flags;
+struct BSResource_Entry {
+    uint32_t NameID[3];
+    uint32_t Ctrl;
 };
 
-struct TaggedRBNode {
+struct BSResource_StreamerTraits_StreamRequest {
     uint64_t fields0[2];
-    TaggedRBNode* left;
-    TaggedRBNode* right;
-    uint64_t keyValue;
-    uintptr_t parentAndColor;
-    void** backPtr;
-    TrackedTreeObj* obj;
+    BSResource_StreamerTraits_StreamRequest* pLeft;
+    BSResource_StreamerTraits_StreamRequest* pRight;
+    uint64_t ppRoot;
+    uintptr_t ParentAndBlack;
+    void** ppTableSlot;
+    BSResource_Entry* pEntry;
 
-    TaggedRBNode* GetParent() const {
-        return reinterpret_cast<TaggedRBNode*>(parentAndColor & ~static_cast<uintptr_t>(1));
+    BSResource_StreamerTraits_StreamRequest* GetParent() const {
+        return reinterpret_cast<BSResource_StreamerTraits_StreamRequest*>(ParentAndBlack & ~static_cast<uintptr_t>(1));
     }
 };
 
-struct RBTreeOwner {
+struct BSResource_Streamer {
     uint8_t headerData[0x2490];
-    TaggedRBNode* minNode;
-    void* sentinel;
-    uint32_t count;
+    BSResource_StreamerTraits_StreamRequest* pLowest;
+    void* pTombstone;
+    uint32_t TableActive;
 };
 
-extern void BSTIntrusiveRBTree_Remove_BSPrecomputedVisibility(TaggedRBNode* node);
+extern void BSTIntrusiveRBTree_Remove_BSPrecomputedVisibility(BSResource_StreamerTraits_StreamRequest* node);
 
 // src: reasoned name (prune expired RB-tree front entries onto free list)
-TaggedRBNode* PruneExpiredTreeNodes(RBTreeOwner* owner, TaggedRBNode** appDeadHead) {
-    TaggedRBNode* cur = owner->minNode;
+BSResource_StreamerTraits_StreamRequest* PruneExpiredTreeNodes(BSResource_Streamer* owner, BSResource_StreamerTraits_StreamRequest** appDeadHead) {
+    BSResource_StreamerTraits_StreamRequest* cur = owner->pLowest;
     while (cur != 0) {
-        TrackedTreeObj* obj = cur->obj;
+        BSResource_Entry* obj = cur->pEntry;
         if (obj != 0) {
-            uint32_t st = obj->flags & 0x70000000u;
+            uint32_t st = obj->Ctrl & 0x70000000u;
             if (st != 0x30000000u && st != 0x40000000u && st != 0x50000000u) {
                 break;
             }
         }
-        TaggedRBNode* child = cur;
-        TaggedRBNode* next = 0;
-        if (cur->right != 0) {
-            next = cur->right;
-            while (next->left != 0) {
-                next = next->left;
+        BSResource_StreamerTraits_StreamRequest* child = cur;
+        BSResource_StreamerTraits_StreamRequest* next = 0;
+        if (cur->pRight != 0) {
+            next = cur->pRight;
+            while (next->pLeft != 0) {
+                next = next->pLeft;
             }
         } else {
-            TaggedRBNode* parent = cur->GetParent();
+            BSResource_StreamerTraits_StreamRequest* parent = cur->GetParent();
             while (parent != 0 && next == 0) {
-                if (parent->left == child) {
+                if (parent->pLeft == child) {
                     next = parent;
                 } else {
                     child = parent;
@@ -4095,14 +4095,14 @@ TaggedRBNode* PruneExpiredTreeNodes(RBTreeOwner* owner, TaggedRBNode** appDeadHe
                 }
             }
         }
-        if (cur == owner->minNode) {
-            owner->minNode = next;
+        if (cur == owner->pLowest) {
+            owner->pLowest = next;
         }
         BSTIntrusiveRBTree_Remove_BSPrecomputedVisibility(cur);
-        *cur->backPtr = owner->sentinel;
-        cur->backPtr = 0;
-        --owner->count;
-        cur->right = *appDeadHead;
+        *cur->ppTableSlot = owner->pTombstone;
+        cur->ppTableSlot = 0;
+        --owner->TableActive;
+        cur->pRight = *appDeadHead;
         *appDeadHead = cur;
         cur = next;
     }
@@ -4116,7 +4116,7 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct BSFixedString {
@@ -4125,7 +4125,7 @@ struct BSFixedString {
 
 struct CArgs {
     uint64_t pad0;
-    BSFixedString str;
+    BSFixedString NameText;
 };
 
 } // namespace BSResource
@@ -4156,7 +4156,7 @@ uint32_t EntryDBBase::QueueToStreamer(const char* apNameText, Entry* apEntry, ui
 
     CArgs cargs;
 
-    BSFixedString_ctor_2(&cargs.str, pTmp);
+    BSFixedString_ctor_2(&cargs.NameText, pTmp);
     BSFixedString_dtor(&tmp);
 
     uint32_t minPrio = aPriority ? (aPriority - 1) : 0;
@@ -4164,12 +4164,12 @@ uint32_t EntryDBBase::QueueToStreamer(const char* apNameText, Entry* apEntry, ui
     while (!BSResource_Streamer_Request_BSPrecomputedVisibility(kStreamer, apEntry, aPriority, &cargs)) {
         if (!BSResource_EntryDBBase_PopIfSameOrBetter_BSPrecomputedVisibility(this, minPrio, true)) {
             BSResource_EntryDBBase_LoadEntryFromQueue_BSPrecomputedVisibility(this, apEntry, &cargs, 0);
-            res = ((apEntry->uiState & 0x70000000u) != 0x30000000u) ? 1u : 0u;
+            res = ((apEntry->Ctrl & 0x70000000u) != 0x30000000u) ? 1u : 0u;
             break;
         }
     }
 
-    BSFixedString_dtor(&cargs.str);
+    BSFixedString_dtor(&cargs.NameText);
     return res;
 }
 
@@ -4178,74 +4178,74 @@ uint32_t EntryDBBase::QueueToStreamer(const char* apNameText, Entry* apEntry, ui
 
 // @f4 0x1427ba510  bscore/bstintrusiverbtree.h:204
 namespace ns_BSTIntrusiveRBTree_Remove_BSPrecomputedVisibility {
-struct TaggedRBNode {
-    uint64_t entryField0;
-    uint64_t entryField1;
-    TaggedRBNode* left;
-    TaggedRBNode* right;
-    TaggedRBNode** rootPtr;
-    uintptr_t parentAndColor;
+struct BSResource_StreamerTraits_StreamRequest {
+    uint64_t KeyHigh;
+    uint64_t KeyLow;
+    BSResource_StreamerTraits_StreamRequest* pLeft;
+    BSResource_StreamerTraits_StreamRequest* pRight;
+    BSResource_StreamerTraits_StreamRequest** ppRoot;
+    uintptr_t ParentAndBlack;
 
-    TaggedRBNode* GetParent() const {
-        return reinterpret_cast<TaggedRBNode*>(parentAndColor & ~static_cast<uintptr_t>(1));
+    BSResource_StreamerTraits_StreamRequest* GetParent() const {
+        return reinterpret_cast<BSResource_StreamerTraits_StreamRequest*>(ParentAndBlack & ~static_cast<uintptr_t>(1));
     }
-    void SetParent(TaggedRBNode* p) {
-        parentAndColor &= static_cast<uintptr_t>(1);
-        parentAndColor |= reinterpret_cast<uintptr_t>(p);
+    void SetParent(BSResource_StreamerTraits_StreamRequest* p) {
+        ParentAndBlack &= static_cast<uintptr_t>(1);
+        ParentAndBlack |= reinterpret_cast<uintptr_t>(p);
     }
     bool IsBlack() const {
-        return (parentAndColor & 1) != 0;
+        return (ParentAndBlack & 1) != 0;
     }
     bool IsRed() const {
-        return (~parentAndColor & 1) != 0;
+        return (~ParentAndBlack & 1) != 0;
     }
     void SetBlack(bool b) {
         if (b) {
-            parentAndColor |= 1;
+            ParentAndBlack |= 1;
         } else {
-            parentAndColor &= ~static_cast<uintptr_t>(1);
+            ParentAndBlack &= ~static_cast<uintptr_t>(1);
         }
     }
     void SetBlackMasked(bool b) {
-        uintptr_t v = parentAndColor;
+        uintptr_t v = ParentAndBlack;
         if (b) {
             v |= 1;
         } else {
             v &= ~static_cast<uintptr_t>(1);
         }
-        parentAndColor = v;
+        ParentAndBlack = v;
     }
 };
 
-extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BSVisDB(TaggedRBNode** rootPtr, TaggedRBNode*& x, TaggedRBNode*& xParent);
-extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BSVisDB_2(TaggedRBNode** rootPtr, TaggedRBNode*& x, TaggedRBNode*& xParent);
+extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BSVisDB(BSResource_StreamerTraits_StreamRequest** rootPtr, BSResource_StreamerTraits_StreamRequest*& x, BSResource_StreamerTraits_StreamRequest*& xParent);
+extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BSVisDB_2(BSResource_StreamerTraits_StreamRequest** rootPtr, BSResource_StreamerTraits_StreamRequest*& x, BSResource_StreamerTraits_StreamRequest*& xParent);
 
 // src: reasoned name (intrusive red-black tree node unlink with bit-0 color tag)
-void UnlinkTaggedRBNode(TaggedRBNode* node) {
+void UnlinkTaggedRBNode(BSResource_StreamerTraits_StreamRequest* node) {
     bool isBlack = node->IsBlack();
-    TaggedRBNode** rootPtr = node->rootPtr;
-    TaggedRBNode* x;
-    TaggedRBNode* pparent;
-    TaggedRBNode* y = node;
-    TaggedRBNode* cx;
-    TaggedRBNode* cp;
+    BSResource_StreamerTraits_StreamRequest** rootPtr = node->ppRoot;
+    BSResource_StreamerTraits_StreamRequest* x;
+    BSResource_StreamerTraits_StreamRequest* pparent;
+    BSResource_StreamerTraits_StreamRequest* y = node;
+    BSResource_StreamerTraits_StreamRequest* cx;
+    BSResource_StreamerTraits_StreamRequest* cp;
 
-    TaggedRBNode* left = node->left;
-    TaggedRBNode* right = 0;
+    BSResource_StreamerTraits_StreamRequest* left = node->pLeft;
+    BSResource_StreamerTraits_StreamRequest* right = 0;
     if (left == 0) {
-        cx = node->right;
+        cx = node->pRight;
         x = cx;
     } else {
-        right = node->right;
+        right = node->pRight;
         if (right == 0) {
             cx = left;
             x = cx;
         } else {
             y = right;
-            while (y->left != 0) {
-                y = y->left;
+            while (y->pLeft != 0) {
+                y = y->pLeft;
             }
-            cx = y->right;
+            cx = y->pRight;
             x = cx;
         }
     }
@@ -4257,17 +4257,17 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
             cx->SetParent(cp);
         }
         if (cp != 0) {
-            if (node == cp->left) {
-                cp->left = cx;
+            if (node == cp->pLeft) {
+                cp->pLeft = cx;
             } else {
-                cp->right = cx;
+                cp->pRight = cx;
             }
         } else {
             *rootPtr = cx;
         }
     } else {
         left->SetParent(y);
-        y->left = left;
+        y->pLeft = left;
         if (right == y) {
             cp = y;
             pparent = cp;
@@ -4277,16 +4277,16 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
             if (cx != 0) {
                 cx->SetParent(cp);
             }
-            cp->left = cx;
-            y->right = right;
+            cp->pLeft = cx;
+            y->pRight = right;
             right->SetParent(y);
         }
-        TaggedRBNode* nodeParent = node->GetParent();
+        BSResource_StreamerTraits_StreamRequest* nodeParent = node->GetParent();
         if (nodeParent != 0) {
-            if (node == nodeParent->left) {
-                nodeParent->left = y;
+            if (node == nodeParent->pLeft) {
+                nodeParent->pLeft = y;
             } else {
-                nodeParent->right = y;
+                nodeParent->pRight = y;
             }
         } else {
             *rootPtr = y;
@@ -4300,7 +4300,7 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
     if (isBlack) {
         bool done = false;
         while (!done && cx != *rootPtr && (cx == 0 || cx->IsBlack())) {
-            if (cx == cp->left) {
+            if (cx == cp->pLeft) {
                 done = BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BSVisDB(rootPtr, x, pparent);
             } else {
                 done = BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BSVisDB_2(rootPtr, x, pparent);
@@ -4327,34 +4327,34 @@ struct Entry
     Entry* parent;
 };
 
-struct List
+struct BSTObjectArena
 {
     uint8_t unknown000[0x8];
-    Entry* head;
-    Entry** headLink;
-    Entry* tail;
-    Entry* unknown020;
-    Entry* unknown028;
-    Entry* unknown030;
+    Entry* pHead;
+    Entry** ppTail;
+    Entry* pCurr;
+    Entry* pAvail;
+    Entry* pCurrAddPos;
+    Entry* pCurrHeadPos;
 };
 
-void BSTObjectArenaScrapAlloc_Deallocate(List* list, Entry* entry);
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* list, Entry* entry);
 
-void BSTObjectArena_RemoveHeadPage_BSPrecomputedVisibility(List* list, bool abFreeMemory)
+void BSTObjectArena_RemoveHeadPage_BSPrecomputedVisibility(BSTObjectArena* list, bool abFreeMemory)
 {
-    Entry** headLink = &list->head;
+    Entry** headLink = &list->pHead;
     Entry* head = *headLink;
     Entry* parent = head->parent;
-    if (head == list->tail)
+    if (head == list->pCurr)
     {
-        list->headLink = headLink;
-        list->unknown028 = NULL;
-        list->unknown030 = NULL;
-        list->tail = NULL;
+        list->ppTail = headLink;
+        list->pCurrAddPos = NULL;
+        list->pCurrHeadPos = NULL;
+        list->pCurr = NULL;
     }
     else
     {
-        list->unknown030 = parent;
+        list->pCurrHeadPos = parent;
     }
     if (abFreeMemory)
     {
@@ -4363,11 +4363,11 @@ void BSTObjectArena_RemoveHeadPage_BSPrecomputedVisibility(List* list, bool abFr
     }
     else
     {
-        Entry* stored = list->unknown020;
+        Entry* stored = list->pAvail;
         head->parent = stored;
         Entry* previousHead = *headLink;
         *headLink = parent;
-        list->unknown020 = previousHead;
+        list->pAvail = previousHead;
     }
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BSPrecomputedVisibility
@@ -4380,22 +4380,22 @@ extern "C" void BSTObjectArena_dtor_BSPrecomputedVisibility(void* q);
 extern "C" uint8_t BSResource_REntryCache_deadbeef_BSPrecomputedVisibility;
 
 struct Entry {
-    uint32_t hash;
+    uint32_t NameID_uiFile;
 };
 
-struct BSTScatterTable {
+struct BSResource_REntryCache {
     uint64_t f00;
-    Entry** buckets;
-    uint32_t bucketCount;
-    uint32_t freeSlots;
-    uint32_t count;
+    Entry** ppTable;
+    uint32_t TableSize;
+    uint32_t TombstoneCount;
+    uint32_t Active;
 
     void RehashClearTombstones();
 };
 
 struct Page {
-    Entry* items[128];
-    Page* next;
+    Entry* cBuffer[128];
+    Page* pNext;
 };
 
 struct Iter {
@@ -4406,82 +4406,82 @@ struct Iter {
     bool operator!=(const Iter& o) const { return cur != o.cur; }
     void operator++() {
         ++cur;
-        if (cur >= page->items + 128) {
-            page = page->next;
+        if (cur >= page->cBuffer + 128) {
+            page = page->pNext;
             if (page) {
-                cur = page->items;
+                cur = page->cBuffer;
             }
         }
     }
 };
 
 struct Alloc {
-    uint64_t m_addr;
+    uint64_t pScrapHeap;
     Alloc() { BSTObjectArenaScrapAllocBase_ctor(this); }
 };
 
-struct ChunkQueue {
+struct BSTObjectArena {
     Alloc alloc;
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    Entry** tailEnd;
-    Entry** headPtr;
-    uint32_t count;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    Entry** pCurrAddPos;
+    Entry** pCurrHeadPos;
+    uint32_t Size;
 
-    ChunkQueue()
+    BSTObjectArena()
         : alloc()
-        , head(NULL)
-        , tailNext(&head)
-        , tail(NULL)
-        , freeList(NULL)
-        , tailEnd(NULL)
-        , headPtr(NULL)
-        , count(0) {
+        , pHead(NULL)
+        , ppTail(&pHead)
+        , pCurr(NULL)
+        , pAvail(NULL)
+        , pCurrAddPos(NULL)
+        , pCurrHeadPos(NULL)
+        , Size(0) {
     }
 
-    ~ChunkQueue() {
+    ~BSTObjectArena() {
         BSTObjectArena_dtor_BSPrecomputedVisibility(this);
     }
 
     Entry** AllocSlot() {
-        if (!tail || tailEnd == tail->items + 128) {
-            Page* page = freeList;
+        if (!pCurr || pCurrAddPos == pCurr->cBuffer + 128) {
+            Page* page = pAvail;
             if (page) {
-                freeList = page->next;
+                pAvail = page->pNext;
             } else {
                 page = (Page*)BSTObjectArenaScrapAlloc_Allocate(this, sizeof(Page));
             }
             if (page) {
-                page->next = NULL;
-                *tailNext = page;
-                tailNext = &page->next;
-                tail = page;
+                page->pNext = NULL;
+                *ppTail = page;
+                ppTail = &page->pNext;
+                pCurr = page;
             } else {
-                tail = NULL;
+                pCurr = NULL;
             }
-            if (!headPtr) {
-                headPtr = (Entry**)tail;
+            if (!pCurrHeadPos) {
+                pCurrHeadPos = (Entry**)pCurr;
             }
-            tailEnd = tail->items;
+            pCurrAddPos = pCurr->cBuffer;
         }
-        ++count;
-        return tailEnd++;
+        ++Size;
+        return pCurrAddPos++;
     }
 
     Entry** EndPtr() const {
-        Entry** e = tailEnd;
-        if (tail && e >= tail->items + 128 && tail->next) {
-            e = tail->next->items;
+        Entry** e = pCurrAddPos;
+        if (pCurr && e >= pCurr->cBuffer + 128 && pCurr->pNext) {
+            e = pCurr->pNext->cBuffer;
         }
         return e;
     }
 
     Iter Begin() const {
-        return (headPtr == tailEnd)
+        return (pCurrHeadPos == pCurrAddPos)
             ? Iter(EndPtr(), NULL)
-            : Iter(head ? headPtr : NULL, head);
+            : Iter(pHead ? pCurrHeadPos : NULL, pHead);
     }
 
     Iter End() const {
@@ -4491,11 +4491,11 @@ struct ChunkQueue {
 
 // Rehashes table buckets to purge tombstone sentinels using a temporary chunk queue.
 // src: reasoned name
-void BSTScatterTable::RehashClearTombstones() {
-    if (count != 0) {
-        ChunkQueue arena;
-        for (uint32_t i = 0; i < bucketCount; ++i) {
-            Entry* const* slot = &buckets[i];
+void BSResource_REntryCache::RehashClearTombstones() {
+    if (Active != 0) {
+        BSTObjectArena arena;
+        for (uint32_t i = 0; i < TableSize; ++i) {
+            Entry* const* slot = &ppTable[i];
             Entry* e = *slot;
             if (e && e != (Entry*)&BSResource_REntryCache_deadbeef_BSPrecomputedVisibility) {
                 Entry** dst = arena.AllocSlot();
@@ -4505,16 +4505,16 @@ void BSTScatterTable::RehashClearTombstones() {
             }
         }
 
-        memset(buckets, 0, (size_t)bucketCount * 8);
-        freeSlots = 0;
+        memset(ppTable, 0, (size_t)TableSize * 8);
+        TombstoneCount = 0;
 
         Iter it = arena.Begin();
         Iter end = arena.End();
         while (it != end) {
             Entry* e = *it.cur;
-            uint32_t mask = bucketCount - 1;
-            Entry** b = buckets;
-            uint32_t idx = e->hash & mask;
+            uint32_t mask = TableSize - 1;
+            Entry** b = ppTable;
+            uint32_t idx = e->NameID_uiFile & mask;
             uint32_t probes = mask;
             do {
                 if (!b[idx]) {
@@ -4527,8 +4527,8 @@ void BSTScatterTable::RehashClearTombstones() {
             ++it;
         }
     } else {
-        memset(buckets, 0, (size_t)bucketCount * 8);
-        freeSlots = 0;
+        memset(ppTable, 0, (size_t)TableSize * 8);
+        TombstoneCount = 0;
     }
 }
 }   // namespace ns_BSResource_REntryCache_RemoveTombstones_BSPrecomputedVisibility
@@ -4618,15 +4618,15 @@ struct StreamBase {
 };
 
 // Holder of an optional provider at +0x10.
-struct Binding {
+struct BSResource_Entry {
     uint64_t m_memberPath_m_stringAndFlag;
     uint64_t m_memberClass;
-    StreamBase* provider;
+    StreamBase* pStream;
 };
 
-struct NameSource {
+struct BSResource_EntryDBTraits_CArgs {
     uint64_t field_00;
-    BSFixedString name;
+    BSFixedString NameText;
 };
 
 struct Element {
@@ -4634,54 +4634,54 @@ struct Element {
     BSFixedString name;
 };
 
-struct Entry {
-    uint64_t key;
-    uint64_t value;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint64_t field_20;
-    uint64_t field_28;
-    uint64_t field_30;
-    Binding* binding;
+struct BSResource_StreamerTraits_StreamRequest {
+    uint64_t KeyHigh;
+    uint64_t KeyLow;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t ParentAndBlack;
+    uint64_t ppTableSlot;
+    BSResource_Entry* pEntry;
 };
 
 struct Table {
     uint64_t field_00;
 };
 
-struct Registry {
+struct BSResource_Streamer {
     uint8_t pad_0000[0x400];
-    Entry entries[0x40];
+    BSResource_StreamerTraits_StreamRequest Queue_ObjectA[0x40];
     Table table;
     uint8_t pad_1408[0x1a00 - 0x1408];
     void* pool;
     uint8_t pad_1a08[0x2000 - 0x1a08];
     Element elements[0x48];
-    uint32_t counter;
+    uint32_t IDGen;
 };
 
-Entry* BSTLocklessQueue_PtrMultiProdCons_Next_BSPrecomputedVisibility(void* pool);
-void BSTLocklessQueue_PtrMultiProdCons_Add_BSPrecomputedVisibility(Table* table, Entry* entry);
+BSResource_StreamerTraits_StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BSPrecomputedVisibility(void* pool);
+void BSTLocklessQueue_PtrMultiProdCons_Add_BSPrecomputedVisibility(Table* table, BSResource_StreamerTraits_StreamRequest* entry);
 void BSFixedString_ctor_2(BSFixedString* destination, const BSFixedString* source);
 
-bool BSResource_Streamer_Request_BSPrecomputedVisibility(Registry* registry, Binding* apEntry, uint32_t aPriority, NameSource* arArgs)
+bool BSResource_Streamer_Request_BSPrecomputedVisibility(BSResource_Streamer* registry, BSResource_Entry* apEntry, uint32_t aPriority, BSResource_EntryDBTraits_CArgs* arArgs)
 {
-    Entry* entry = BSTLocklessQueue_PtrMultiProdCons_Next_BSPrecomputedVisibility(&registry->pool);
+    BSResource_StreamerTraits_StreamRequest* entry = BSTLocklessQueue_PtrMultiProdCons_Next_BSPrecomputedVisibility(&registry->pool);
     if (entry == nullptr) {
         return false;
     }
-    Element* element = &registry->elements[static_cast<uint32_t>(entry - registry->entries)];
+    Element* element = &registry->elements[static_cast<uint32_t>(entry - registry->Queue_ObjectA)];
     if (element != nullptr) {
-        BSFixedString_ctor_2(&element->name, &arArgs->name);
+        BSFixedString_ctor_2(&element->name, &arArgs->NameText);
     }
-    uint32_t serial = static_cast<uint32_t>(_InterlockedExchangeAdd(&registry->counter, 1)) + 1;
-    uint64_t result = apEntry->provider != nullptr ? apEntry->provider->DoGetKey() : 0;
+    uint32_t serial = static_cast<uint32_t>(_InterlockedExchangeAdd(&registry->IDGen, 1)) + 1;
+    uint64_t result = apEntry->pStream != nullptr ? apEntry->pStream->DoGetKey() : 0;
     uint64_t key = (static_cast<uint64_t>(aPriority) << 32) | (result >> 32);
     uint64_t value = ((result & 0xffffffff) << 32) | serial;
-    entry->binding = apEntry;
-    entry->field_30 = 0;
-    entry->key = key;
-    entry->value = value;
+    entry->pEntry = apEntry;
+    entry->ppTableSlot = 0;
+    entry->KeyHigh = key;
+    entry->KeyLow = value;
     BSTLocklessQueue_PtrMultiProdCons_Add_BSPrecomputedVisibility(&registry->table, entry);
     return true;
 }
@@ -4712,40 +4712,40 @@ namespace PrecomputedVisibilityStreaming {
 enum { RequestCapacity = 64, TableCapacity = 2 * RequestCapacity };
 
 struct ResourceEntry {
-    unsigned file, extension, directory;
-    volatile unsigned control;
+    unsigned NameID_uiFile, NameID_uiExt, NameID_uiDir;
+    volatile unsigned Ctrl;
     bool queued() const {
-        unsigned state = control & 0x70000000;
+        unsigned state = Ctrl & 0x70000000;
         return state != 0x30000000 && state != 0x40000000 && state != 0x50000000;
     }
 };
 
 struct StreamRequest {
-    uint64_t keyHigh, keyLow;
-    unsigned priority() const { return unsigned(keyHigh >> 32); }
+    uint64_t KeyHigh, KeyLow;
+    unsigned priority() const { return unsigned(KeyHigh >> 32); }
     void setPriority(unsigned value) {
-        keyHigh = (keyHigh & 0xffffffffULL) | (uint64_t(value) << 32);
+        KeyHigh = (KeyHigh & 0xffffffffULL) | (uint64_t(value) << 32);
     }
 
-    StreamRequest *left, *right, **root;
-    uintptr_t parentAndBlack;
-    StreamRequest** slot;
-    ResourceEntry* entry;
+    StreamRequest *pLeft, *pRight, **ppRoot;
+    uintptr_t ParentAndBlack;
+    StreamRequest** ppTableSlot;
+    ResourceEntry* pEntry;
 
     StreamRequest* parent() const {
-        return reinterpret_cast<StreamRequest*>(parentAndBlack & ~uintptr_t(1));
+        return reinterpret_cast<StreamRequest*>(ParentAndBlack & ~uintptr_t(1));
     }
     StreamRequest* successor() {
         StreamRequest* child = this;
         StreamRequest* result = 0;
-        if (right) {
-            result = right;
-            while (result->left) {
-                result = result->left;
+        if (pRight) {
+            result = pRight;
+            while (result->pLeft) {
+                result = result->pLeft;
             }
         } else {
             for (StreamRequest* up = parent(); up && !result;) {
-                if (up->left == child) {
+                if (up->pLeft == child) {
                     result = up;
                 } else {
                     child = up;
@@ -4755,7 +4755,7 @@ struct StreamRequest {
         }
         return result;
     }
-    bool active() const { return entry && entry->queued(); }
+    bool active() const { return pEntry && pEntry->queued(); }
 };
 
 struct RequestList {
@@ -4764,7 +4764,7 @@ struct RequestList {
     void push(StreamRequest* r) {
         StreamRequest* previous = head;
         head = r;
-        r->right = previous;
+        r->pRight = previous;
     }
 };
 
@@ -4782,17 +4782,17 @@ struct SpinWait {
 };
 
 struct BSNonReentrantSpinLock {
-    long value;
+    long uiLock;
     void acquire() {
         SpinWait spin;
-        while (_InterlockedCompareExchange(&value, 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&uiLock, 1, 0) != 0) {
             spin.wait();
         }
         _mm_mfence();
     }
     void release() {
         _mm_mfence();
-        _InterlockedExchange(&value, 0);
+        _InterlockedExchange(&uiLock, 0);
     }
 };
 
@@ -4807,19 +4807,19 @@ struct QueueGuard {
 };
 
 struct IncomingQueue {
-    StreamRequest* entries[TableCapacity];
-    __declspec(align(128)) volatile unsigned start;
-    __declspec(align(128)) volatile unsigned fetched;
-    __declspec(align(128)) volatile unsigned end;
-    __declspec(align(128)) volatile unsigned allocated;
+    StreamRequest* QueueA[TableCapacity];
+    __declspec(align(128)) volatile unsigned uiQueueStart;
+    __declspec(align(128)) volatile unsigned uiQueueFetched;
+    __declspec(align(128)) volatile unsigned uiQueueEnd;
+    __declspec(align(128)) volatile unsigned uiQueueAlloced;
 };
 
 struct StreamRequestKey {
     const StreamRequest* req;
     StreamRequestKey(const StreamRequest* p) : req(p) {}
     bool operator<(const StreamRequestKey& other) const {
-        return (req->keyHigh < other.req->keyHigh) |
-               ((req->keyHigh == other.req->keyHigh) & (req->keyLow < other.req->keyLow));
+        return (req->KeyHigh < other.req->KeyHigh) |
+               ((req->KeyHigh == other.req->KeyHigh) & (req->KeyLow < other.req->KeyLow));
     }
 };
 struct Streamer;
@@ -4831,35 +4831,35 @@ extern StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BSPrecomputedVisibi
 extern void BSResource_Streamer_ReleaseRequestList_BSPrecomputedVisibility(Streamer*, StreamRequest**);
 
 struct Streamer {
-    StreamRequest* slots[TableCapacity];
-    StreamRequest requestPool[RequestCapacity];
-    IncomingQueue incoming, freeRequests;
-    unsigned char arguments[RequestCapacity][16];
-    BSNonReentrantSpinLock lock;
-    __declspec(align(64)) StreamRequest searchRequest;
-    unsigned idGen;
-    StreamRequest *root, *first, *removed;
-    unsigned count;
+    StreamRequest* pTableA[TableCapacity];
+    StreamRequest Queue_ObjectA[RequestCapacity];
+    IncomingQueue Queue_Queued, Queue_Free;
+    unsigned char CArgsA[RequestCapacity][16];
+    BSNonReentrantSpinLock SchedProtect;
+    __declspec(align(64)) StreamRequest RescheduleSearchRequest;
+    unsigned IDGen;
+    StreamRequest *pRoot, *pLowest, *pTombstone;
+    unsigned TableActive;
 
     static StreamRequestKey keyFor(const StreamRequest* node) {
         return node ? StreamRequestKey(node) : StreamRequestKey(&BSResource_StreamerTraits_MaxKeyValue_BSPrecomputedVisibility);
     }
     void insert(StreamRequest* item) {
-        if (keyFor(item) < keyFor(first)) {
-            first = item;
+        if (keyFor(item) < keyFor(pLowest)) {
+            pLowest = item;
         }
         StreamRequest* result;
-        BSTIntrusiveRBTree_Insert_BSPrecomputedVisibility(&root, item, &result);
+        BSTIntrusiveRBTree_Insert_BSPrecomputedVisibility(&pRoot, item, &result);
     }
     void retire(StreamRequest* item, RequestList& discard) {
-        StreamRequest* const& tombstone = removed;
-        StreamRequest** slot = item->slot;
+        StreamRequest* const& tombstone = pTombstone;
+        StreamRequest** slot = item->ppTableSlot;
         *slot = tombstone;
         StreamRequest* previous = discard.head;
-        item->slot = 0;
-        --count;
+        item->ppTableSlot = 0;
+        --TableActive;
         discard.head = item;
-        item->right = previous;
+        item->pRight = previous;
     }
     unsigned findFreeSlot(unsigned probe) const {
         unsigned slot = TableCapacity;
@@ -4868,7 +4868,7 @@ struct Streamer {
             if (!remaining) {
                 break;
             }
-            if (!slots[probe] || slots[probe] == removed) {
+            if (!pTableA[probe] || pTableA[probe] == pTombstone) {
                 slot = probe;
             }
             --remaining;
@@ -4878,10 +4878,10 @@ struct Streamer {
     }
     void indexRequest(StreamRequest* item) {
         unsigned slot =
-            findFreeSlot((reinterpret_cast<uintptr_t>(item->entry) >> 4) & (TableCapacity - 1));
-        item->slot = &slots[slot];
-        *item->slot = item;
-        ++count;
+            findFreeSlot((reinterpret_cast<uintptr_t>(item->pEntry) >> 4) & (TableCapacity - 1));
+        item->ppTableSlot = &pTableA[slot];
+        *item->ppTableSlot = item;
+        ++TableActive;
     }
 };
 
@@ -4890,19 +4890,19 @@ struct Streamer {
 void BSResource_Streamer_Reschedule_BSPrecomputedVisibility(Streamer* queue, unsigned aOld, unsigned aNew) {
     RequestList discard;
     {
-        QueueGuard guard(queue->lock);
-        queue->searchRequest.setPriority(aNew + 1);
+        QueueGuard guard(queue->SchedProtect);
+        queue->RescheduleSearchRequest.setPriority(aNew + 1);
         StreamRequest* pending = 0;
-        StreamRequest* item = BSTIntrusiveRBTree_Search_BSPrecomputedVisibility(queue->root, &queue->searchRequest);
+        StreamRequest* item = BSTIntrusiveRBTree_Search_BSPrecomputedVisibility(queue->pRoot, &queue->RescheduleSearchRequest);
         while (item && item->priority() <= aOld) {
             StreamRequest* next = item->successor();
-            if (item == queue->first) {
-                queue->first = next;
+            if (item == queue->pLowest) {
+                queue->pLowest = next;
             }
             BSTIntrusiveRBTree_Remove_BSPrecomputedVisibility(item);
             if (item->active()) {
                 item->setPriority(aNew);
-                item->right = pending;
+                item->pRight = pending;
                 pending = item;
             } else {
                 queue->retire(item, discard);
@@ -4911,11 +4911,11 @@ void BSResource_Streamer_Reschedule_BSPrecomputedVisibility(Streamer* queue, uns
         }
         StreamRequest* node = pending;
         while (node) {
-            StreamRequest* next = node->right;
+            StreamRequest* next = node->pRight;
             queue->insert(node);
             node = next;
         }
-        while (StreamRequest* entry = BSTLocklessQueue_PtrMultiProdCons_Next_BSPrecomputedVisibility(&queue->incoming)) {
+        while (StreamRequest* entry = BSTLocklessQueue_PtrMultiProdCons_Next_BSPrecomputedVisibility(&queue->Queue_Queued)) {
             _mm_mfence();
             if (entry->active()) {
                 unsigned priority = entry->priority();
@@ -4938,41 +4938,41 @@ void BSResource_Streamer_Reschedule_BSPrecomputedVisibility(Streamer* queue, uns
 
 // @f4 0x1427bb0a0  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_BSPrecomputedVisibility {
-struct SlotQueue {
+struct BSTObjectArena {
     char pad[0x10];
-    SlotBlock** linkTail;
-    SlotBlock* current;
-    SlotBlock* spare;
-    void** cursor;
-    SlotBlock* first;
-    unsigned int count;
+    SlotBlock** ppTail;
+    SlotBlock* pCurr;
+    SlotBlock* pAvail;
+    void** pCurrAddPos;
+    SlotBlock* pCurrHeadPos;
+    unsigned int Size;
 };
 
-void* BSTObjectArenaScrapAlloc_Allocate(SlotQueue* queue, unsigned long long size);
+void* BSTObjectArenaScrapAlloc_Allocate(BSTObjectArena* queue, unsigned long long size);
 
-void** BSTObjectArena_Reserve_BSPrecomputedVisibility(SlotQueue* queue)
+void** BSTObjectArena_Reserve_BSPrecomputedVisibility(BSTObjectArena* queue)
 {
-    if (queue->current == 0 || queue->cursor == queue->current->slots + 128) {
-        SlotBlock* block = queue->spare;
+    if (queue->pCurr == 0 || queue->pCurrAddPos == queue->pCurr->slots + 128) {
+        SlotBlock* block = queue->pAvail;
         if (block != 0) {
-            queue->spare = block->next;
+            queue->pAvail = block->next;
         } else {
             block = static_cast<SlotBlock*>(BSTObjectArenaScrapAlloc_Allocate(queue, sizeof(SlotBlock)));
         }
         if (block != 0) {
             block->next = 0;
-            *queue->linkTail = block;
-            queue->linkTail = &block->next;
+            *queue->ppTail = block;
+            queue->ppTail = &block->next;
         }
-        queue->current = block;
-        queue->cursor = block->slots;
-        if (queue->first == 0) {
-            queue->first = block;
+        queue->pCurr = block;
+        queue->pCurrAddPos = block->slots;
+        if (queue->pCurrHeadPos == 0) {
+            queue->pCurrHeadPos = block;
         }
     }
-    void** slot = queue->cursor;
-    ++queue->count;
-    queue->cursor = slot + 1;
+    void** slot = queue->pCurrAddPos;
+    ++queue->Size;
+    queue->pCurrAddPos = slot + 1;
     return slot;
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSPrecomputedVisibility
@@ -4988,10 +4988,10 @@ struct TreeKey
 struct TreeNode
 {
 	TreeKey key;
-	TreeNode* left;
-	TreeNode* right;
-	TreeNode* parent;
-	uint64_t color;
+	TreeNode* pLeft;
+	TreeNode* pRight;
+	TreeNode* ppRoot;
+	uint64_t ParentAndBlack;
 };
 
 // Shared sentinel node that stands in for null children.
@@ -5032,43 +5032,43 @@ void BSResource_Streamer_ScheduleRequest_BSPrecomputedVisibility(char* owner, Tr
 
 // @f4 0x1427bb1c0  bsresource/bsresourcestreamer.h:311
 namespace ns_BSResource_Streamer_ScheduleRequestList_BSPrecomputedVisibility {
-struct TreeNode {
-    uint64_t keyHi;
-    uint64_t keyLo;
-    void* parent;
-    TreeNode* next;
+struct BSResource_StreamerTraits_StreamRequest {
+    uint64_t KeyHigh;
+    uint64_t KeyLow;
+    void* pLeft;
+    BSResource_StreamerTraits_StreamRequest* pRight; // here a list link: next
 };
 
 struct NodePtr {
-    TreeNode* p;
-    NodePtr(TreeNode* x) : p(x) {}
+    BSResource_StreamerTraits_StreamRequest* p;
+    NodePtr(BSResource_StreamerTraits_StreamRequest* x) : p(x) {}
     NodePtr(const NodePtr& o) : p(o.p) {}
 };
 
-extern TreeNode BSResource_StreamerTraits_MaxKeyValue_BSPrecomputedVisibility;
-extern "C" void BSTIntrusiveRBTree_Insert_BSPrecomputedVisibility(void* tree, TreeNode* node, TreeNode** outInserted);
+extern BSResource_StreamerTraits_StreamRequest BSResource_StreamerTraits_MaxKeyValue_BSPrecomputedVisibility;
+extern "C" void BSTIntrusiveRBTree_Insert_BSPrecomputedVisibility(void* tree, BSResource_StreamerTraits_StreamRequest* node, BSResource_StreamerTraits_StreamRequest** outInserted);
 
-struct Owner {
+struct BSResource_Streamer {
     uint8_t headerBlock[0x2488];
-    void* treeRoot;
-    TreeNode* minNode;
+    void* pRoot;
+    BSResource_StreamerTraits_StreamRequest* pLowest;
 };
 
-static inline bool KeyLess(const TreeNode* a, const TreeNode* b) {
-    return static_cast<bool>((a->keyHi < b->keyHi) | ((a->keyHi == b->keyHi) & (a->keyLo < b->keyLo)));
+static inline bool KeyLess(const BSResource_StreamerTraits_StreamRequest* a, const BSResource_StreamerTraits_StreamRequest* b) {
+    return static_cast<bool>((a->KeyHigh < b->KeyHigh) | ((a->KeyHigh == b->KeyHigh) & (a->KeyLow < b->KeyLow)));
 }
 
 // src: reasoned name (splice singly-linked node list into intrusive 128-bit key-ordered tree at offset 0x2488)
-void SpliceListToTree(Owner* owner, TreeNode** apHead) {
-    TreeNode* node = *apHead;
+void SpliceListToTree(BSResource_Streamer* owner, BSResource_StreamerTraits_StreamRequest** apHead) {
+    BSResource_StreamerTraits_StreamRequest* node = *apHead;
     while (node != 0) {
-        TreeNode* next = node->next;
-        NodePtr curMin = owner->minNode ? NodePtr(owner->minNode) : NodePtr(&BSResource_StreamerTraits_MaxKeyValue_BSPrecomputedVisibility);
+        BSResource_StreamerTraits_StreamRequest* next = node->pRight;
+        NodePtr curMin = owner->pLowest ? NodePtr(owner->pLowest) : NodePtr(&BSResource_StreamerTraits_MaxKeyValue_BSPrecomputedVisibility);
         if (KeyLess(node, curMin.p)) {
-            owner->minNode = node;
+            owner->pLowest = node;
         }
-        TreeNode* inserted;
-        BSTIntrusiveRBTree_Insert_BSPrecomputedVisibility(&owner->treeRoot, node, &inserted);
+        BSResource_StreamerTraits_StreamRequest* inserted;
+        BSTIntrusiveRBTree_Insert_BSPrecomputedVisibility(&owner->pRoot, node, &inserted);
         node = next;
     }
     *apHead = 0;
@@ -5078,30 +5078,30 @@ void SpliceListToTree(Owner* owner, TreeNode** apHead) {
 // @f4 0x1427bb280  bscore/bstintrusiverbtree.h:349
 namespace ns_BSTIntrusiveRBTree_Search_BSPrecomputedVisibility {
 struct TreeKey {
-    uint64_t high;
-    uint64_t low;
+    uint64_t KeyHigh;
+    uint64_t KeyLow;
 };
 
 inline bool operator<(const TreeKey& x, const TreeKey& y)
 {
-    bool sameHigh = x.high == y.high;
-    bool lowLess = x.low < y.low;
-    bool highLess = x.high < y.high;
+    bool sameHigh = x.KeyHigh == y.KeyHigh;
+    bool lowLess = x.KeyLow < y.KeyLow;
+    bool highLess = x.KeyHigh < y.KeyHigh;
     return sameHigh & lowLess | highLess;
 }
 
 inline bool operator>(const TreeKey& x, const TreeKey& y)
 {
-    bool sameHigh = x.high == y.high;
-    bool lowMore = x.low > y.low;
-    bool highMore = x.high > y.high;
+    bool sameHigh = x.KeyHigh == y.KeyHigh;
+    bool lowMore = x.KeyLow > y.KeyLow;
+    bool highMore = x.KeyHigh > y.KeyHigh;
     return sameHigh & lowMore | highMore;
 }
 
-struct TreeNode {
+struct BSResource_StreamerTraits_StreamRequest {
     TreeKey key;      // +0x00
-    TreeNode* left;   // +0x10
-    TreeNode* right;  // +0x18
+    BSResource_StreamerTraits_StreamRequest* pLeft;   // +0x10
+    BSResource_StreamerTraits_StreamRequest* pRight;  // +0x18
 };
 
 extern TreeKey BSResource_StreamerTraits_MaxKeyValue_BSPrecomputedVisibility;
@@ -5111,14 +5111,14 @@ struct KeyRef {
     const TreeKey* key;
 };
 
-TreeNode* BSTIntrusiveRBTree_Search_BSPrecomputedVisibility(TreeNode* apTreeRoot, const TreeKey* const& arKey)
+BSResource_StreamerTraits_StreamRequest* BSTIntrusiveRBTree_Search_BSPrecomputedVisibility(BSResource_StreamerTraits_StreamRequest* apTreeRoot, const TreeKey* const& arKey)
 {
-    TreeNode* pbestNode = 0;
+    BSResource_StreamerTraits_StreamRequest* pbestNode = 0;
     KeyRef kbest(&BSResource_StreamerTraits_MaxKeyValue_BSPrecomputedVisibility);
     while (apTreeRoot) {
         const TreeKey& key = *arKey;
-        bool sameHigh = kbest.key->high == key.high;
-        bool sameLow = kbest.key->low == key.low;
+        bool sameHigh = kbest.key->KeyHigh == key.KeyHigh;
+        bool sameLow = kbest.key->KeyLow == key.KeyLow;
         if (sameHigh & sameLow)
             break;
         const KeyRef& ref = apTreeRoot ? KeyRef(&apTreeRoot->key) : KeyRef(&BSResource_StreamerTraits_MaxKeyValue_BSPrecomputedVisibility);
@@ -5127,9 +5127,9 @@ TreeNode* BSTIntrusiveRBTree_Search_BSPrecomputedVisibility(TreeNode* apTreeRoot
             kbest = ref;
         }
         if (key < *ref.key)
-            apTreeRoot = apTreeRoot->left;
+            apTreeRoot = apTreeRoot->pLeft;
         else if (key > *ref.key)
-            apTreeRoot = apTreeRoot->right;
+            apTreeRoot = apTreeRoot->pRight;
     }
     return pbestNode;
 }
@@ -5144,11 +5144,11 @@ struct HashKey
     unsigned int extra;  // 08
 };
 
-struct HashTable
+struct BSResource_REntryCache
 {
     void* m_flags;            // 00
-    HashKey** entries;      // 08
-    unsigned int capacity;  // 10
+    HashKey** ppTable;      // 08
+    unsigned int TableSize;  // 10
 };
 
 static unsigned long long CombineKey(const HashKey* key)
@@ -5156,14 +5156,14 @@ static unsigned long long CombineKey(const HashKey* key)
     return ((unsigned long long)key->high << 32) | key->low;
 }
 
-HashKey** BSResource_REntryCache_Search_BSPrecomputedVisibility(HashTable* table, const HashKey* arID, HashKey* apTombstone)
+HashKey** BSResource_REntryCache_Search_BSPrecomputedVisibility(BSResource_REntryCache* table, const HashKey* arID, HashKey* apTombstone)
 {
-    unsigned int toexamine = table->capacity;
+    unsigned int toexamine = table->TableSize;
     unsigned int mask = toexamine - 1;
     HashKey** result = 0;
     unsigned int index = arID->low & mask;
     do {
-        HashKey** slot = &table->entries[index];
+        HashKey** slot = &table->ppTable[index];
         HashKey* entry = *slot;
         if (entry == 0) {
             if (result == 0) {
@@ -5195,17 +5195,17 @@ namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSPrecomputedVisi
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 union LockVal {
-    volatile long raw;
+    volatile long Ctrl;
 };
 
 bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSPrecomputedVisibility(LockVal* lockVal, BSSafeSleep* arSleeper) {
     LockVal desired;
-    desired.raw = static_cast<long>(0x80000000u);
+    desired.Ctrl = static_cast<long>(0x80000000u);
     LockVal expected;
-    expected.raw = 1;
-    bool ok = (_InterlockedCompareExchange(&lockVal->raw, desired.raw, expected.raw) == 1);
+    expected.Ctrl = 1;
+    bool ok = (_InterlockedCompareExchange(&lockVal->Ctrl, desired.Ctrl, expected.Ctrl) == 1);
     if (!ok) {
-        _InterlockedDecrement(&lockVal->raw);
+        _InterlockedDecrement(&lockVal->Ctrl);
         if (arSleeper->uiCounter < 10000) {
             ++(arSleeper->uiCounter);
             Sleep(0);
@@ -5221,18 +5221,18 @@ bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSPrecomputedVisibility(L
 
 // @f4 0x1427bb6d0  bsresource/bsresourcestreamer.h:352
 namespace ns_BSResource_Streamer_UnscheduleRequest_BSPrecomputedVisibility {
-struct Object {
+struct BSResource_Streamer {
     char pad00[0x2490];
-    void* current;  // 2490
+    void* pLowest;  // 2490
 };
 void* BSTIntrusiveRBTree_Iterate_BSPrecomputedVisibility(void* item);
 void BSTIntrusiveRBTree_Remove_BSPrecomputedVisibility(void* item);
 
 // Moves the current item on (BSTIntrusiveRBTree_Iterate_BSPrecomputedVisibility) when it is item, then runs BSTIntrusiveRBTree_Remove_BSPrecomputedVisibility on item.
-void BSResource_Streamer_UnscheduleRequest_BSPrecomputedVisibility(Object* object, void* apReq)
+void BSResource_Streamer_UnscheduleRequest_BSPrecomputedVisibility(BSResource_Streamer* object, void* apReq)
 {
-    if (apReq == object->current) {
-        object->current = BSTIntrusiveRBTree_Iterate_BSPrecomputedVisibility(apReq);
+    if (apReq == object->pLowest) {
+        object->pLowest = BSTIntrusiveRBTree_Iterate_BSPrecomputedVisibility(apReq);
     }
     BSTIntrusiveRBTree_Remove_BSPrecomputedVisibility(apReq);
 }

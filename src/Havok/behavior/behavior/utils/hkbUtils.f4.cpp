@@ -171,7 +171,7 @@ public:
   char m_pad[0xc0];
   hkbNode *m_rootGenerator;
   char m_pad2[0x18];
-  hkArray<hkbNodeInfo *> *m_templates;
+  hkArray<hkbNodeInfo *> *m_activeNodes;
 };
 
 static __forceinline hkVtableClassRegistry *vtableRegistry() throw() {
@@ -189,7 +189,7 @@ void hkbUtils_collectNodesByClass(const hkClass &klass, hkbNode *rootNode, const
                    hkArray<hkbNode *, hkContainerTempAllocator> &nodeTemplates)
 {
   if ((flags & 1) && rootBehavior && (!rootNode || rootNode == rootBehavior->m_rootGenerator)) {
-    hkArray<hkbNodeInfo *> *all = rootBehavior->m_templates;
+    hkArray<hkbNodeInfo *> *all = rootBehavior->m_activeNodes;
     const int numNodes = all->getSize();
     for (int i = 0; i < numNodes; i++) {
       hkbNode *n = (*all)[i]->m_nodeTemplate;
@@ -406,8 +406,8 @@ class hkbUtils
 public:
 	struct NodeBehaviorPair
 	{
-		__forceinline NodeBehaviorPair(hkbNode* node, const hkbBehaviorGraph* behavior) : m_node(node), m_behavior(behavior) {}
-		hkbNode* m_node;
+		__forceinline NodeBehaviorPair(hkbNode* node, const hkbBehaviorGraph* behavior) : m_nodeTemplate(node), m_behavior(behavior) {}
+		hkbNode* m_nodeTemplate;
 		const hkbBehaviorGraph* m_behavior;
 	};
 private:
@@ -473,22 +473,22 @@ public:
 		int iSize = (numBytes + 0x7F) & ~0x7F;
 		hkLifoAllocator* pAlloc = (hkLifoAllocator*)__imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
 		int iSize16 = (iSize + 0xF) & ~0xF;
-		if (iSize <= pAlloc->m_iBlockSize
-			&& (char*)p + iSize16 == pAlloc->m_pCur
-			&& pAlloc->m_pBlockStart != p)
+		if (iSize <= pAlloc->m_slabSize
+			&& (char*)p + iSize16 == pAlloc->m_cur
+			&& pAlloc->m_firstNonLifoEnd != p)
 		{
-			pAlloc->m_pCur = (char*)p;
+			pAlloc->m_cur = (char*)p;
 			return;
 		}
 		pAlloc->slowBlockFree(p, iSize16);
 	}
 
 	char m_pad0[0x10];
-	int m_iBlockSize;
+	int m_slabSize;
 	char m_pad1[4];
-	char* m_pCur;
-	char* m_pBlockEnd;
-	void* m_pBlockStart;
+	char* m_cur;
+	char* m_end;
+	void* m_firstNonLifoEnd;
 
 protected:
 	void slowBlockFree(void* p, int numBytes);
@@ -509,13 +509,13 @@ template <typename K, typename V, typename OPS>
 class hkLocalPointerMap : public hkMapBase<K, V, OPS>
 {
 public:
-	void* m_pStorage;
-	int m_iNumBytes;
+	void* m_data;
+	int m_numData;
 
 	~hkLocalPointerMap()
 	{
 		this->clearAndDeallocate(hkContainerHeapAllocator_s_alloc);
-		hkLifoAllocator::free(m_pStorage, m_iNumBytes);
+		hkLifoAllocator::free(m_data, m_numData);
 		this->clearAndDeallocate(hkContainerHeapAllocator_s_alloc);
 	}
 };

@@ -155,15 +155,15 @@ public:
 class hclObjectSpaceMeshMeshDeformOperator : public hclOperator
 {
 public:
-    hkArray<uint16_t> triangleIndices;
-    hkArray<DeformVertex> vertices;
+    hkArray<uint16_t> m_inputTrianglesSubset;
+    hkArray<DeformVertex> m_triangleFromMeshTransforms;
     hclObjectSpaceDeformer buffer;
 
     __forceinline virtual ~hclObjectSpaceMeshMeshDeformOperator() throw()
     {
         hclObjectSpaceDeformer_dtor(&buffer);
-        vertices.Clear();
-        triangleIndices.Clear();
+        m_triangleFromMeshTransforms.Clear();
+        m_inputTrianglesSubset.Clear();
     }
 };
 
@@ -202,19 +202,19 @@ public:
     hkBool spuSupported(const hclClothInstance& table);
 
     char pad08[0x20 - 0x8];
-    int index;                  // 0x20
+    int m_inputBufferIdx;                  // 0x20
     char pad24[0x38 - 0x24];
-    int count;                  // 0x38
+    int m_inputTrianglesSubset_m_size;                  // 0x38
 };
 
 hkBool hclObjectSpaceMeshMeshDeformOperator::spuSupported(const hclClothInstance& clothInstance)
 {
-    if (count > 0x400)
+    if (m_inputTrianglesSubset_m_size > 0x400)
         return false;
-    const hclBuffer* item = clothInstance.m_buffers_m_data[index];
+    const hclBuffer* item = clothInstance.m_buffers_m_data[m_inputBufferIdx];
     if (item->m_positions_m_numElements > 0x400)
         return false;
-    if (count == 0)
+    if (m_inputTrianglesSubset_m_size == 0)
         return item->m_triangles_m_numElements <= 0x400;
     return true;
 }

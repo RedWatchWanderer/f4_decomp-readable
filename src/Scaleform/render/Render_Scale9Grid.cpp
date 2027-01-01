@@ -23,24 +23,24 @@ struct Alloc {
 
 extern "C" extern Alloc* Scaleform_Memory_pGlobalHeap;
 
-struct Buf {
-    uint64_t unk00;
-    uint64_t size;
+struct Scaleform_ArrayStaticBuffPOD {
+    uint64_t pHeap;
+    uint64_t Size;
     uint8_t unk10[0x8];
-    uint8_t inlineBuf[0x360];
-    uint8_t* ptr;
+    uint8_t Static[0x360];
+    uint8_t* Data;
 
     // Frees heap-backed buffer if out-of-line and resets cursor to inline storage.
     // src: reasoned name
     void Reset();
 };
 
-void Buf::Reset() {
-    if (ptr != inlineBuf) {
-        Scaleform_Memory_pGlobalHeap->Free(ptr);
+void Scaleform_ArrayStaticBuffPOD::Reset() {
+    if (Data != Static) {
+        Scaleform_Memory_pGlobalHeap->Free(Data);
     }
-    ptr = inlineBuf;
-    size = 0;
+    Data = Static;
+    Size = 0;
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_dtor_Scale9GridTess
 
@@ -199,30 +199,30 @@ extern "C" void* Scaleform_Memory_pGlobalHeap;
 
 // The object whose inline buffer is at 0x18 and whose data pointer is at 0x378.
 // src: reasoned name
-struct InlineBuffer
+struct Scaleform_ArrayStaticBuffPOD
 {
-    uint8_t m_auGap00[8];
-    uint64_t m_uField08;           // 0x08
-    uint8_t m_auGap10[8];
-    uint8_t m_auInline18[0x360];   // 0x18
-    void* m_pField378;             // 0x378
+    uint8_t pHeap[8];
+    uint64_t Size;           // 0x08
+    uint8_t Reserved[8];
+    uint8_t Static[0x360];   // 0x18
+    void* Data;             // 0x378
 };
 
 // src: reasoned name — frees the heap block and resets the pointer to the inline buffer.
-void Scaleform_ArrayStaticBuffPOD_Clear_Scale9GridTess(InlineBuffer* self)
+void Scaleform_ArrayStaticBuffPOD_Clear_Scale9GridTess(Scaleform_ArrayStaticBuffPOD* self)
 {
-    uint8_t* inlineBuffer = self->m_auInline18;
-    if (self->m_pField378 != inlineBuffer)
+    uint8_t* inlineBuffer = self->Static;
+    if (self->Data != inlineBuffer)
     {
         void* manager = Scaleform_Memory_pGlobalHeap;
         void** vtable = *(void***)manager;
         typedef void (__fastcall * FreeFn)(void*, void*);
         FreeFn freeFn = (FreeFn)vtable[0x60 / sizeof(void*)];
-        freeFn(manager, self->m_pField378);
+        freeFn(manager, self->Data);
     }
 
-    self->m_pField378 = inlineBuffer;
-    self->m_uField08 = 0;
+    self->Data = inlineBuffer;
+    self->Size = 0;
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_Clear_Scale9GridTess
 
@@ -640,14 +640,14 @@ struct Member70_Object
 struct Object
 {
 	char pad00[0x10];
-	unsigned int u10;
-	unsigned int u14;
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
-	unsigned int u24;
-	unsigned int u28;
-	unsigned int u2c;
+	unsigned int S9Rect_x1;
+	unsigned int S9Rect_y1;
+	unsigned int S9Rect_x2;
+	unsigned int S9Rect_y2;
+	unsigned int Bounds_x1;
+	unsigned int Bounds_y1;
+	unsigned int Bounds_x2;
+	unsigned int Bounds_y2;
 	char pad30[0xc];
 	unsigned int u3c;
 	char pad40[0xc];
@@ -680,14 +680,14 @@ void Scaleform_Render_MeshKey_CalcMatrixKey(void*, void*, unsigned int);
 
 void Scaleform_Render_Scale9GridData_MakeMeshKey(Object* apThis, Arg1* apArg1)
 {
-	apArg1->u0 = apThis->u10;
-	apArg1->u4 = apThis->u14;
-	apArg1->u8 = apThis->u18;
-	apArg1->uc = apThis->u1c;
-	apArg1->u10 = apThis->u20;
-	apArg1->u14 = apThis->u24;
-	apArg1->u18 = apThis->u28;
-	apArg1->u1c = apThis->u2c;
+	apArg1->u0 = apThis->S9Rect_x1;
+	apArg1->u4 = apThis->S9Rect_y1;
+	apArg1->u8 = apThis->S9Rect_x2;
+	apArg1->uc = apThis->S9Rect_y2;
+	apArg1->u10 = apThis->Bounds_x1;
+	apArg1->u14 = apThis->Bounds_y1;
+	apArg1->u18 = apThis->Bounds_x2;
+	apArg1->u1c = apThis->Bounds_y2;
 	Scaleform_Render_MeshKey_CalcMatrixKey(&apThis->k70, &apArg1->k20, 0);
 	apArg1->u2c = apThis->u3c;
 	unsigned int u4c2 = apThis->u4c;
@@ -928,7 +928,7 @@ struct Rect_float
 
 struct Matrix2x4_float
 {
-	float m[8];
+	float M[8];
 };
 
 struct Scale9GridInfo
@@ -954,8 +954,8 @@ unsigned int Scaleform::Render::Scale9GridInfo::Transform(float* x, float* y) co
 {
 	float px = x[0];
 	float py = y[0];
-	x[0] = py * ShapeMatrix.m[1] + px * ShapeMatrix.m[0] + ShapeMatrix.m[3];
-	y[0] = py * ShapeMatrix.m[5] + px * ShapeMatrix.m[4] + ShapeMatrix.m[7];
+	x[0] = py * ShapeMatrix.M[1] + px * ShapeMatrix.M[0] + ShapeMatrix.M[3];
+	y[0] = py * ShapeMatrix.M[5] + px * ShapeMatrix.M[4] + ShapeMatrix.M[7];
 
 	unsigned int code = 0;
 	float tx = x[0];
@@ -966,13 +966,13 @@ unsigned int Scaleform::Render::Scale9GridInfo::Transform(float* x, float* y) co
 	code = (code << 1) | (unsigned int)(tx > ResultingGrid.right);
 
 	const Matrix2x4_float& m = ResultingMatrices[codeToMtx_Render_Scale9Grid[code]];
-	x[0] = ty * m.m[1] + tx * m.m[0] + m.m[3];
-	y[0] = ty * m.m[5] + tx * m.m[4] + m.m[7];
+	x[0] = ty * m.M[1] + tx * m.M[0] + m.M[3];
+	y[0] = ty * m.M[5] + tx * m.M[4] + m.M[7];
 
 	tx = x[0];
 	ty = y[0];
-	x[0] = ty * InverseMatrix.m[1] + tx * InverseMatrix.m[0] + InverseMatrix.m[3];
-	y[0] = ty * InverseMatrix.m[5] + tx * InverseMatrix.m[4] + InverseMatrix.m[7];
+	x[0] = ty * InverseMatrix.M[1] + tx * InverseMatrix.M[0] + InverseMatrix.M[3];
+	y[0] = ty * InverseMatrix.M[5] + tx * InverseMatrix.M[4] + InverseMatrix.M[7];
 	return code;
 }
 }   // namespace ns_Scaleform_Render_Scale9GridInfo_Transform
@@ -1106,15 +1106,15 @@ struct Entry
 {
     float x;                  // 0x00
     float y;                  // 0x04
-    float z;                  // 0x08
-    float w;                  // 0x0c
+    float u;                  // 0x08
+    float v;                  // 0x0c
 };
 
 // The destination list.
 struct Self
 {
-    Entry entries[24];        // 0x000
-    uint32_t count;           // 0x180
+    Entry Vertices[24];        // 0x000
+    uint32_t VerCount;           // 0x180
 };
 
 // The other list's owner.
@@ -1123,9 +1123,9 @@ struct Other;
 // The three-component key appended to the other list.
 struct Point
 {
-    int32_t first;            // 0x00
-    int32_t second;           // 0x04
-    float third;              // 0x08
+    int32_t AreaCode;            // 0x00
+    int32_t VerIdx;           // 0x04
+    float Slope;              // 0x08
 };
 
 extern "C" void Scaleform_ArrayStaticBuffPOD_PushBack_Scale9GridTess(Other* other, Point* point);
@@ -1134,17 +1134,17 @@ extern "C" void Scaleform_ArrayStaticBuffPOD_PushBack_Scale9GridTess(Other* othe
 extern "C" void Scaleform_Render_Scale9GridTess_addVertex(Self* self, Other* other, float x, float y, float z, float w, int32_t id)
 {
     Point point;
-    point.first = id;
-    point.second = self->count;
-    point.third = 0.0f;
+    point.AreaCode = id;
+    point.VerIdx = self->VerCount;
+    point.Slope = 0.0f;
     Scaleform_ArrayStaticBuffPOD_PushBack_Scale9GridTess(other, &point);
 
-    Entry* entry = &self->entries[self->count];
+    Entry* entry = &self->Vertices[self->VerCount];
     entry->x = x;
     entry->y = y;
-    entry->z = z;
-    entry->w = w;
-    ++self->count;
+    entry->u = z;
+    entry->v = w;
+    ++self->VerCount;
 }
 
 // @f4 0x14236cf90  Scaleform/render/Render_Scale9Grid.cpp:396
@@ -1248,14 +1248,14 @@ namespace ns_Scaleform_Render_Scale9GridTess_cmpSlopes {
 struct TmpVertexType
 {
 	void* unk00;
-	float m_key;
+	float Slope;
 
 	bool Scaleform_Render_Scale9GridTess_cmpSlopes(const TmpVertexType& a_other) const;
 };
 
 bool TmpVertexType::Scaleform_Render_Scale9GridTess_cmpSlopes(const TmpVertexType& b) const
 {
-	return b.m_key > m_key;
+	return b.Slope > Slope;
 }
 }   // namespace ns_Scaleform_Render_Scale9GridTess_cmpSlopes
 

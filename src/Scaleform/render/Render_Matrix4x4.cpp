@@ -404,20 +404,20 @@ void Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix2x4(float* out, const
 // @f4 0x142325df0  Scaleform/render/Render_Matrix4x4.cpp:721
 struct TransformMatrix
 {
-    __m128 row[4];
+    __m128 M[4];
 };
 
 struct AffineMatrix
 {
-    __m128 row[3];
+    __m128 M[3];
 };
 
 inline __m128 TransformRow(__m128 row, const TransformMatrix& right)
 {
-    const __m128 x = _mm_mul_ps(_mm_shuffle_ps(row, row, _MM_SHUFFLE(0, 0, 0, 0)), right.row[0]);
-    const __m128 y = _mm_mul_ps(_mm_shuffle_ps(row, row, _MM_SHUFFLE(1, 1, 1, 1)), right.row[1]);
-    const __m128 z = _mm_mul_ps(_mm_shuffle_ps(row, row, _MM_SHUFFLE(2, 2, 2, 2)), right.row[2]);
-    const __m128 w = _mm_mul_ps(_mm_shuffle_ps(row, row, _MM_SHUFFLE(3, 3, 3, 3)), right.row[3]);
+    const __m128 x = _mm_mul_ps(_mm_shuffle_ps(row, row, _MM_SHUFFLE(0, 0, 0, 0)), right.M[0]);
+    const __m128 y = _mm_mul_ps(_mm_shuffle_ps(row, row, _MM_SHUFFLE(1, 1, 1, 1)), right.M[1]);
+    const __m128 z = _mm_mul_ps(_mm_shuffle_ps(row, row, _MM_SHUFFLE(2, 2, 2, 2)), right.M[2]);
+    const __m128 w = _mm_mul_ps(_mm_shuffle_ps(row, row, _MM_SHUFFLE(3, 3, 3, 3)), right.M[3]);
     return _mm_add_ps(_mm_add_ps(_mm_add_ps(y, x), z), w);
 }
 
@@ -425,8 +425,8 @@ void Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix3x4_2(TransformMatrix
 {
     const AffineMatrix left = leftMatrix;
     const TransformMatrix right = rightMatrix;
-    _mm_store_ps(reinterpret_cast<float*>(&destination->row[0]), TransformRow(left.row[0], right));
-    _mm_store_ps(reinterpret_cast<float*>(&destination->row[1]), TransformRow(left.row[1], right));
-    destination->row[2] = TransformRow(left.row[2], right);
-    _mm_store_ps(reinterpret_cast<float*>(&destination->row[3]), right.row[3]);
+    _mm_store_ps(reinterpret_cast<float*>(&destination->M[0]), TransformRow(left.M[0], right));
+    _mm_store_ps(reinterpret_cast<float*>(&destination->M[1]), TransformRow(left.M[1], right));
+    destination->M[2] = TransformRow(left.M[2], right);
+    _mm_store_ps(reinterpret_cast<float*>(&destination->M[3]), right.M[3]);
 }

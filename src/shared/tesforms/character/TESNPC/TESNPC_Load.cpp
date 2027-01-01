@@ -46,7 +46,7 @@ struct OldActorBaseData
     unsigned short sLevel;                // 0x08
     unsigned short usCalcLevelMin;        // 0x0a
     unsigned short usCalcLevelMax;        // 0x0c
-    unsigned short usSpeedMultiplier;     // 0x0e
+    unsigned short usSpeedMult;     // 0x0e
     unsigned short usBaseDisposition;     // 0x10
     unsigned short sTemplateUseFlags;     // 0x12
     short sHealthOffset;                  // 0x14
@@ -119,7 +119,7 @@ private:
 struct ContainerObject
 {
     void* storage[2];
-    ContainerItemExtra* pExtra;
+    ContainerItemExtra* pItemExtra;
 };
 
 // ---- maps
@@ -133,11 +133,11 @@ struct MorphTransform
 {
     MorphTransform()
     {
-        position.x = NiPoint3_ZERO.x; position.y = NiPoint3_ZERO.y; position.z = NiPoint3_ZERO.z;
-        rotation.x = NiPoint3_ZERO.x; rotation.y = NiPoint3_ZERO.y; rotation.z = NiPoint3_ZERO.z;
-        scale.x = NiPoint3_ZERO.x; scale.y = NiPoint3_ZERO.y; scale.z = NiPoint3_ZERO.z;
+        kPosition.x = NiPoint3_ZERO.x; kPosition.y = NiPoint3_ZERO.y; kPosition.z = NiPoint3_ZERO.z;
+        kRotation.x = NiPoint3_ZERO.x; kRotation.y = NiPoint3_ZERO.y; kRotation.z = NiPoint3_ZERO.z;
+        kScale.x = NiPoint3_ZERO.x; kScale.y = NiPoint3_ZERO.y; kScale.z = NiPoint3_ZERO.z;
     }
-    MorphPoint position, rotation, scale;
+    MorphPoint kPosition, kRotation, kScale;
 };
 
 inline unsigned HashKey(const unsigned& key)
@@ -376,11 +376,11 @@ public:
     void* pFormRace;                      // 0x1b8
     unsigned char overridePack[0x38];     // 0x1c0
     void* forcedLocRefTable;              // 0x1f8
-    void* forcedLocRefForm;               // 0x200
+    void* pForcedType;               // 0x200
     void* nativeTerminalTable;            // 0x208
-    void* nativeTerminalForm;             // 0x210
+    void* pTerminal;             // 0x210
     void* eventSink;                      // 0x218
-    unsigned char attachParents[0x18];    // 0x220
+    unsigned char AttachParents[0x18];    // 0x220
     NPC_DATA data;                        // 0x238
     void* pCl;                            // 0x240
     HeadRelatedData* pHeadRelatedData;    // 0x248
@@ -389,9 +389,9 @@ public:
     unsigned iFileOffset;                 // 0x260
     TESRace* pOriginalRace;                  // 0x268
     TESNPC* pFaceNPC;                     // 0x270
-    float fMorphWeightX;                  // 0x278
-    float fMorphWeightY;                  // 0x27c
-    float fMorphWeightZ;                  // 0x280
+    float MorphWeight_x;                  // 0x278
+    float MorphWeight_y;                  // 0x27c
+    float MorphWeight_z;                  // 0x280
     float fHeight;                        // 0x284
     float fHeightMax;                     // 0x288
     CreatureSounds* pCreatureSounds;      // 0x290
@@ -428,13 +428,13 @@ public:
     bool GetChunkData(void* destination, unsigned size);
 
     unsigned char state[0x70];
-    char fileName[260];                   // 0x070
+    char m_Filename[260];                   // 0x070
     unsigned char gap174[0x13c];
-    unsigned short version;               // 0x2b0
+    unsigned short m_currentform_sFormVersion;               // 0x2b0
     unsigned char gap2b2[6];
-    unsigned chunkSize;                   // 0x2b8
-    unsigned fileSize;                    // 0x2bc
-    unsigned recordOffset;                // 0x2c0
+    unsigned m_actualChunkSize;                   // 0x2b8
+    unsigned m_filesize;                    // 0x2bc
+    unsigned m_fileoffset;                // 0x2c0
 };
 
 // The player, as far as this function knows it.
@@ -497,10 +497,10 @@ extern "C" void* operator_new_array(size_t);
 class ActorValueInfo : public TESForm
 {
 public:
-    bool IsUnused() const { return ((uiFlags >> 1) & 1) != 0; }
+    bool IsUnused() const { return ((uFlags >> 1) & 1) != 0; }
     unsigned char storage[0x14c];
-    unsigned uiFlags;                     // 0x16c
-    unsigned uiType;                      // 0x170
+    unsigned uFlags;                     // 0x16c
+    unsigned eAVType;                      // 0x170
 };
 struct FormList { TESForm** pForms; uint64_t uiCapacity; unsigned uiCount; };
 struct FormLists { unsigned char storage[0x68]; FormList lists[1]; };
@@ -509,13 +509,13 @@ extern "C" FormLists* BSTSingletonSDMBase_pinstanceS_TESDataHandler;           /
 // Copies the skills of an old record, in the order of their forms.
 struct SkillSetter
 {
-    SkillSetter(TESNPC* npc, const OldNPCData& oldData, unsigned& skill) : pNPC(npc), pData(&oldData), pSkill(&skill) {}
-    void operator()(const ActorValueInfo& info) const { pNPC->properties.SetPropertyValue(info, static_cast<float>(pData->skills[(*pSkill)++])); }
-    TESNPC* pNPC;
+    SkillSetter(TESNPC* npc, const OldNPCData& oldData, unsigned& skill) : __this(npc), pData(&oldData), pSkill(&skill) {}
+    void operator()(const ActorValueInfo& info) const { __this->properties.SetPropertyValue(info, static_cast<float>(pData->skills[(*pSkill)++])); }
+    TESNPC* __this;
     const OldNPCData* pData;
     unsigned* pSkill;
 };
-template <class T> struct ActorValueVisitor { const unsigned* pType; const T* pVisitor; };
+template <class T> struct ActorValueVisitor { const unsigned* aeType; const T* arFunctor; };
 extern "C" void TESDataHandler_ForEachFormOfType_lambda_42c641d7(FormLists* handler, int formType, const ActorValueVisitor<SkillSetter>& visitor)
 {
     const FormList& list = handler->lists[formType];
@@ -523,9 +523,9 @@ extern "C" void TESDataHandler_ForEachFormOfType_lambda_42c641d7(FormLists* hand
     TESForm** const last = list.uiCount ? list.pForms + list.uiCount : nullptr;
     for (TESForm** form = first; form != last; ++form) {
         if (const ActorValueInfo* info = static_cast<const ActorValueInfo*>(*form)) {
-            const unsigned type = *visitor.pType;
-            if ((type == 10 || info->uiType == type) && !info->IsUnused())
-                (*visitor.pVisitor)(*info);
+            const unsigned type = *visitor.aeType;
+            if ((type == 10 || info->eAVType == type) && !info->IsUnused())
+                (*visitor.arFunctor)(*info);
         }
     }
 }
@@ -543,19 +543,19 @@ public:
     ~ChunkStream() { BSStreamer_ScrapAllocator_Free(); }
     void BSStreamer_ScrapAllocator_Allocate();
     void BSStreamer_ScrapAllocator_Free();
-    void* pData;
+    void* BufferA;
     unsigned uiSize;
     unsigned pad0c;
-    void* pRead;
+    void* pLoc;
     unsigned short usVersion;
 };
 extern "C" void FACTION_RANK_LoadFrom(FACTION_RANK&, const ChunkStream&);
 __forceinline bool GetChunkDataStructStream(TESFile* apFile, FACTION_RANK& destination)
 {
-    ChunkStream stream(apFile->chunkSize);
-    stream.pRead = stream.pData;
-    stream.usVersion = apFile->version;
-    if (!apFile->GetChunkData(stream.pData, stream.uiSize))
+    ChunkStream stream(apFile->m_actualChunkSize);
+    stream.pLoc = stream.BufferA;
+    stream.usVersion = apFile->m_currentform_sFormVersion;
+    if (!apFile->GetChunkData(stream.BufferA, stream.uiSize))
         return false;
     FACTION_RANK_LoadFrom(destination, stream);
     return true;
@@ -564,7 +564,7 @@ __forceinline bool GetChunkDataStructStream(TESFile* apFile, FACTION_RANK& desti
 __forceinline bool TESNPC::UsesOwnTints(TESFile* apFile) const
 {
     return actorBaseData.actorData.HasOwnFace() || !BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str
-        || (apFile->GetCompileIndex() && !BSGameDataSystemUtility_IsDLCMasterOrCCFile(apFile->fileName));
+        || (apFile->GetCompileIndex() && !BSGameDataSystemUtility_IsDLCMasterOrCCFile(apFile->m_Filename));
 }
 
 class HeadPartScrap : public BSScrapArrayAllocator, public BSTArrayBase
@@ -616,7 +616,7 @@ bool TESNPC::Load(TESFile* apFile)
     if (static_cast<unsigned char>(apFile->GetTESForm()) != NPC__ID)
         return false;
 
-    iFileOffset = apFile->recordOffset;
+    iFileOffset = apFile->m_fileoffset;
     TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, false);
 
@@ -695,9 +695,9 @@ bool TESNPC::Load(TESFile* apFile)
         case 'DIDE':
         {
             MemoryContextScope context(98);
-            MemoryManager::AutoScrapBuffer buffer(apFile->chunkSize, 8);
+            MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize, 8);
             char* name = static_cast<char*>(buffer.pPtr);
-            apFile->GetChunkData(name, apFile->chunkSize);
+            apFile->GetChunkData(name, apFile->m_actualChunkSize);
             SetFormEditorID(name);
             break;
         }
@@ -824,7 +824,7 @@ bool TESNPC::Load(TESFile* apFile)
             break;
         }
         case 'MAND':
-            if (apFile->version < 0x47) {
+            if (apFile->m_currentform_sFormVersion < 0x47) {
                 OldNPCData olddata;
                 apFile->GetChunkData(&olddata, sizeof(olddata));
                 data.sAutoCalcHealth = olddata.sHealth;
@@ -888,7 +888,7 @@ bool TESNPC::Load(TESFile* apFile)
             break;
         }
         case 'MANF':
-            if (apFile->chunkSize >= 2) {
+            if (apFile->m_actualChunkSize >= 2) {
                 unsigned short sdeprecated;
                 apFile->GetChunkData(&sdeprecated, sizeof(sdeprecated));
             }
@@ -897,7 +897,7 @@ bool TESNPC::Load(TESFile* apFile)
         {
             unsigned uiid = 0;
             apFile->GetChunkData(&uiid, sizeof(uiid));
-            nativeTerminalForm = AsPointer<void>(uiid);
+            pTerminal = AsPointer<void>(uiid);
             break;
         }
         case 'OLPS':
@@ -934,7 +934,7 @@ bool TESNPC::Load(TESFile* apFile)
         {
             unsigned uiid = 0;
             apFile->GetChunkData(&uiid, sizeof(uiid));
-            forcedLocRefForm = AsPointer<void>(uiid);
+            pForcedType = AsPointer<void>(uiid);
             break;
         }
         case 'PCTS':
@@ -944,7 +944,7 @@ bool TESNPC::Load(TESFile* apFile)
             BGSOverridePackCollection_LoadOverridePack(overridePack, apFile);
             break;
         case 'DGPA': case 'RPPA':
-            BGSAttachParentArray_Load_TESFile(attachParents, apFile, this);
+            BGSAttachParentArray_Load_TESFile(AttachParents, apFile, this);
             break;
         case 'DEOC': case 'OTNC': case 'TCOC':
         {
@@ -968,8 +968,8 @@ bool TESNPC::Load(TESFile* apFile)
             }
             case 'DEOC':
                 if (plastloaded_TESNPC) {
-                    plastloaded_TESNPC->pExtra = new ContainerItemExtra();
-                    plastloaded_TESNPC->pExtra->Load(apFile);
+                    plastloaded_TESNPC->pItemExtra = new ContainerItemExtra();
+                    plastloaded_TESNPC->pItemExtra->Load(apFile);
                     plastloaded_TESNPC = nullptr;
                 }
                 break;
@@ -980,7 +980,7 @@ bool TESNPC::Load(TESFile* apFile)
             properties.Load(apFile);
             break;
         case 'SBCA':
-            if (apFile->version < 0x47) {
+            if (apFile->m_currentform_sFormVersion < 0x47) {
                 OldActorBaseData oldData;
                 apFile->GetChunkData(&oldData, sizeof(oldData));
                 actorBaseData.actorData.iActorBaseFlags = oldData.iActorBaseFlags;
@@ -993,7 +993,7 @@ bool TESNPC::Load(TESFile* apFile)
                 actorBaseData.actorData.usCalcLevelMin = oldData.usCalcLevelMin;
                 properties.SetPropertyValue(QActorValue(0xd8), static_cast<float>(oldData.sHealthOffset));
                 properties.SetPropertyValue(QActorValue(8), static_cast<float>(oldData.sActionPointsOffset));
-                properties.SetPropertyValue(QActorValue(0x238), static_cast<float>(oldData.usSpeedMultiplier));
+                properties.SetPropertyValue(QActorValue(0x238), static_cast<float>(oldData.usSpeedMult));
             } else {
                 apFile->GetChunkData(&actorBaseData.actorData, sizeof(actorBaseData.actorData));
             }
@@ -1007,7 +1007,7 @@ bool TESNPC::Load(TESFile* apFile)
             break;
         }
         case 'TGWM':
-            apFile->GetChunkData(&fMorphWeightX, 12);
+            apFile->GetChunkData(&MorphWeight_x, 12);
             break;
         case 'TFOS':
         {
@@ -1026,7 +1026,7 @@ bool TESNPC::Load(TESFile* apFile)
         case 'TDIA':
         {
             AIDATA kAIData;
-            if (apFile->version < 0x1d) {
+            if (apFile->m_currentform_sFormVersion < 0x1d) {
                 OldAIData olddata;
                 apFile->GetChunkData(&olddata, sizeof(olddata));
                 kAIData.cAggression = olddata.cAggression;
@@ -1040,9 +1040,9 @@ bool TESNPC::Load(TESFile* apFile)
             } else {
                 apFile->GetChunkData(&kAIData, sizeof(kAIData));
             }
-            if (apFile->version < 4 && kAIData.cAggression > 1)
+            if (apFile->m_currentform_sFormVersion < 4 && kAIData.cAggression > 1)
                 ++kAIData.cAggression;
-            if (apFile->version < 6) {
+            if (apFile->m_currentform_sFormVersion < 6) {
                 switch (kAIData.cAggression) {
                 case 1:
                     kAIData.cAggression = 0;
@@ -1068,9 +1068,9 @@ bool TESNPC::Load(TESFile* apFile)
                     break;
                 }
             }
-            if (apFile->version < 7)
+            if (apFile->m_currentform_sFormVersion < 7)
                 kAIData.cConfidence = 4 - kAIData.cConfidence;
-            if (apFile->version < 0x21) {
+            if (apFile->m_currentform_sFormVersion < 0x21) {
                 kAIData.uiAggroRadius.values[1] = kAIData.uiAggroRadius.values[0];
                 kAIData.uiAggroRadius.values[2] = kAIData.uiAggroRadius.values[0] >> 2;
                 kAIData.uiAggroRadius.values[0] = 0;
@@ -1118,12 +1118,12 @@ bool TESNPC::Load(TESFile* apFile)
         {
             float maxMorphWeightDeprecated[3];
             apFile->GetChunkData(maxMorphWeightDeprecated, sizeof(maxMorphWeightDeprecated));
-            if (!IsNearlyEqual(fMorphWeightX, maxMorphWeightDeprecated[0], 0.001f))
-                fMorphWeightX = FLT_MAX;
-            if (!IsNearlyEqual(fMorphWeightY, maxMorphWeightDeprecated[1], 0.001f))
-                fMorphWeightY = FLT_MAX;
-            if (!IsNearlyEqual(fMorphWeightZ, maxMorphWeightDeprecated[2], 0.001f))
-                fMorphWeightZ = FLT_MAX;
+            if (!IsNearlyEqual(MorphWeight_x, maxMorphWeightDeprecated[0], 0.001f))
+                MorphWeight_x = FLT_MAX;
+            if (!IsNearlyEqual(MorphWeight_y, maxMorphWeightDeprecated[1], 0.001f))
+                MorphWeight_y = FLT_MAX;
+            if (!IsNearlyEqual(MorphWeight_z, maxMorphWeightDeprecated[2], 0.001f))
+                MorphWeight_z = FLT_MAX;
             break;
         }
         case 'TSTF':

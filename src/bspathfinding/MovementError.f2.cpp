@@ -24,11 +24,11 @@ namespace ns_MovementErrorTracker_AddFrame {
 
 // Layout from PC_PDB_2019 (52 bytes).
 struct MovementErrorFrame {
-    NiPoint3 predictedLocation;
-    NiPoint3 actualLocation;
-    NiPoint3 predictedDisplacement;
-    NiPoint3 actualDisplacement;
-    float frameDelta;
+    NiPoint3 PredictedLocation;
+    NiPoint3 ActualLocation;
+    NiPoint3 PredictedDisplacement;
+    NiPoint3 ActualDisplacement;
+    float fFrameDelta;
 };
 
 class MovementErrorTracker {
@@ -55,7 +55,7 @@ void MovementErrorTracker::AddFrame(NiPoint3 const& arPredictedLocation, NiPoint
 {
     const MovementErrorFrame* frames = static_cast<const MovementErrorFrame*>(Frames.data);
     // Q14: The previous sample in the frame buffer is separate from the running totals.
-    const NiPoint3* __restrict lastPos = &frames[ErrorFrameCurrentIndex].actualLocation;
+    const NiPoint3* __restrict lastPos = &frames[ErrorFrameCurrentIndex].ActualLocation;
     MovementErrorFrame newFrame = {
         arPredictedLocation,
         arActualLocation,
@@ -64,18 +64,18 @@ void MovementErrorTracker::AddFrame(NiPoint3 const& arPredictedLocation, NiPoint
         afFrameDelta
     };
 
-    fTotalTime += newFrame.frameDelta;
-    fTotalError += (newFrame.predictedLocation - newFrame.actualLocation).Length();
-    fTotalErrorXY += (newFrame.predictedLocation - newFrame.actualLocation).XYLength();
+    fTotalTime += newFrame.fFrameDelta;
+    fTotalError += (newFrame.PredictedLocation - newFrame.ActualLocation).Length();
+    fTotalErrorXY += (newFrame.PredictedLocation - newFrame.ActualLocation).XYLength();
     // Q14: Sum the squared components in Y, X, Z order for MSVC 2012.
     fTotalPredictedDisplacement += sqrtf(
-        newFrame.predictedDisplacement.y * newFrame.predictedDisplacement.y +
-        newFrame.predictedDisplacement.x * newFrame.predictedDisplacement.x +
-        newFrame.predictedDisplacement.z * newFrame.predictedDisplacement.z);
+        newFrame.PredictedDisplacement.y * newFrame.PredictedDisplacement.y +
+        newFrame.PredictedDisplacement.x * newFrame.PredictedDisplacement.x +
+        newFrame.PredictedDisplacement.z * newFrame.PredictedDisplacement.z);
     fTotalActualDisplacement += sqrtf(
-        newFrame.actualDisplacement.y * newFrame.actualDisplacement.y +
-        newFrame.actualDisplacement.x * newFrame.actualDisplacement.x +
-        newFrame.actualDisplacement.z * newFrame.actualDisplacement.z);
+        newFrame.ActualDisplacement.y * newFrame.ActualDisplacement.y +
+        newFrame.ActualDisplacement.x * newFrame.ActualDisplacement.x +
+        newFrame.ActualDisplacement.z * newFrame.ActualDisplacement.z);
 
     AddNewFrameInternal(newFrame);
 }
@@ -163,14 +163,14 @@ struct Vec3
 
 struct Seg
 {
-    Vec3 a;
-    Vec3 b;
+    Vec3 PredictedLocation;
+    Vec3 ActualLocation;
 };
 
 float MovementErrorFrame_GetErrorAmount(Seg *self)
 {
-    Vec3 a = self->a;
-    Vec3 b = self->b;
+    Vec3 a = self->PredictedLocation;
+    Vec3 b = self->ActualLocation;
 
     float dx = a.x - b.x;
     float dy = a.y - b.y;

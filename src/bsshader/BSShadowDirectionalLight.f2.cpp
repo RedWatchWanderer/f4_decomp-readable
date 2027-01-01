@@ -19,18 +19,18 @@ struct __declspec(align(16)) ClipVector {
 };
 extern const __m128 DirectX_g_XMInfinity;
 struct ClipPlane {
-  float x, y, z, distance;
+  float x, y, z, m_fConstant;
   ClipPlane &operator=(const ClipPlane &other) {
     x = other.x;
     y = other.y;
     z = other.z;
-    distance = other.distance;
+    m_fConstant = other.m_fConstant;
     return *this;
   }
 };
 struct ClipVolume {
-  ClipPlane planes[6];
-  unsigned active;
+  ClipPlane m_akCullingPlanes[6];
+  unsigned m_uiActivePlanes;
 };
 extern ClipPlane *NiPlane_ctor_NiPoint3_2(ClipPlane *, const ClipVector &,
                                 const ClipVector &, const ClipVector &);
@@ -51,7 +51,7 @@ void BSShadowDirectionalLight_ComputeCullingPlanesFromHull(void *, ClipVolume &a
                    const unsigned *pHullSegmentIndices, unsigned auiHullIndexCount,
                    const ClipVector &arProjectionDir, const ClipVector &arCameraPosition,
                    unsigned auiMaxDepthIndex) {
-  aPlanes.active = NVAPI_INACTIVE;
+  aPlanes.m_uiActivePlanes = NVAPI_INACTIVE;
   float fpsegmentlength[5];
   unsigned shortest = 0;
   ClipPlane plane;
@@ -77,15 +77,15 @@ void BSShadowDirectionalLight_ComputeCullingPlanesFromHull(void *, ClipVolume &a
       if (length < fpsegmentlength[shortest])
         shortest = uiplane;
 
-      aPlanes.planes[uiplane] =
+      aPlanes.m_akCullingPlanes[uiplane] =
           *NiPlane_ctor_NiPoint3_2(&plane, apFrustumCorners[pHullSegmentIndices[i]] + arCameraPosition,
                          apFrustumCorners[pHullSegmentIndices[(i + 1) % auiHullIndexCount]] + arCameraPosition,
                          apFrustumCorners[pHullSegmentIndices[i]] + arCameraPosition - arProjectionDir);
-      aPlanes.active |= 1u << uiplane;
+      aPlanes.m_uiActivePlanes |= 1u << uiplane;
     }
   }
   unsigned cap = i < 5 ? i : 5;
-  aPlanes.planes[cap] =
+  aPlanes.m_akCullingPlanes[cap] =
       *NiPlane_ctor_NiPoint3(&plane, -arProjectionDir, apFrustumCorners[auiMaxDepthIndex] + arCameraPosition);
-  aPlanes.active |= 1u << cap;
+  aPlanes.m_uiActivePlanes |= 1u << cap;
 }

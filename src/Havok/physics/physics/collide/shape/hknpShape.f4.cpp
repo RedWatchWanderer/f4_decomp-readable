@@ -127,7 +127,7 @@ class hkBlockStreamBase
 
 			__forceinline void* begin() { return m_data; }
 
-			hkUint32 m_numElementsAndBytes;
+			hkUint32 m_numElementsAndBytesUsed;
 			hkUint32 m_blockIndexInStream;
 			Block* m_next;
 			Stream* m_blockStream;
@@ -230,7 +230,7 @@ class __declspec(align(16)) hknpShape : public hkReferencedObject
 			int m_numSpheres;
 			hkReal m_spheresRadius;
 			hkReal m_maxDistance;
-			int m_flags;
+			int m_levelOfDetail;
 		};
 
 		struct SdfContactPoint
@@ -380,10 +380,10 @@ struct hknpShapeCollector
 	{
 		m_shapeOut = 0;
 		m_parentShape = 0;
-		m_shapeKeyPath.reset();
+		m_parentShapeKeyPath.reset();
 		m_transformOut = transform;
 		m_scaleOut = hkVector4::getConstant<HK_QUADREAL_1>();
-		m_parents.m_size = 0;
+		m_shapeTagPath.m_size = 0;
 		m_transformModifiedFlags = IDENTITY_SCALE;
 		if (transform.getRotation().isApproximatelyEqualSimd(hkMatrix3::getIdentity(), hkSimdReal::getConstant<HK_QUADREAL_EPS>()))
 		{
@@ -395,7 +395,7 @@ struct hknpShapeCollector
 		}
 		for (int i = 0; i < numShapes; i++)
 		{
-			m_shapeTagsOut[i] = 0xffff;
+			m_shapeTags[i] = 0xffff;
 		}
 	}
 
@@ -404,7 +404,7 @@ struct hknpShapeCollector
 		if (m_transformModifiedFlags & TRIANGLES_OUT)
 		{
 			hknpTriangleShape* triangle = m_triangleShapePrototype;
-			const hkUint16 flags = m_shapeFlagsOut[index];
+			const hkUint16 flags = m_trianglesFlags[index];
 			const hkcdVertex& a = m_verticesOut[index * 4 + 0];
 			const hkcdVertex& b = m_verticesOut[index * 4 + 1];
 			const hkcdVertex& c = m_verticesOut[index * 4 + 2];
@@ -442,7 +442,7 @@ struct hknpShapeCollector
 			}
 			m_shapeOut = triangle;
 		}
-		m_shapeTagOut = m_shapeTagsOut[index];
+		m_shapeTagOut = m_shapeTags[index];
 	}
 
 	hkTransform m_transformOut;
@@ -452,19 +452,19 @@ struct hknpShapeCollector
 	hknpShapeTag m_shapeTagOut;
 	hknpTriangleShape* m_triangleShapePrototype;
 	const hknpShape* m_parentShape;
-	hknpShapeKeyPath m_shapeKeyPath;
+	hknpShapeKeyPath m_parentShapeKeyPath;
 	struct ParentStack
 	{
 		__forceinline ParentStack() : m_size(0) {}
 
-		Parent m_entries[MAX_NUM_PARENTS];
+		Parent m_data[MAX_NUM_PARENTS];
 		int m_size;
 	};
 
-	ParentStack m_parents;
+	ParentStack m_shapeTagPath;
 	hkcdVertex m_verticesOut[MAX_NUM_SHAPES * 4];
-	hknpShapeTag m_shapeTagsOut[MAX_NUM_SHAPES];
-	hkUint16 m_shapeFlagsOut[MAX_NUM_SHAPES];
+	hknpShapeTag m_shapeTags[MAX_NUM_SHAPES];
+	hkUint16 m_trianglesFlags[MAX_NUM_SHAPES];
 	hkReal m_convexRadiusOut;
 	__declspec(align(16)) hkUint8 m_scaledConvexShapeBuffer[0x810];
 };
@@ -510,7 +510,7 @@ __forceinline int hknpShapeUtil::_getSignedDistanceContactsImpl(const hknpShape*
 		query.m_sphereCenters = vertices;
 		query.m_spheresRadius = queryShape->m_convexRadius;
 		query.m_numSpheres = numVertices;
-		query.m_flags = 0;
+		query.m_levelOfDetail = 0;
 		sdfShape->getSignedDistances(query, contacts);
 
 		for (int i = 0; i < numVertices; i++)
@@ -682,7 +682,7 @@ class hkBlockStreamBase
 
 			__forceinline void* begin() { return m_data; }
 
-			hkUint32 m_numElementsAndBytes;
+			hkUint32 m_numElementsAndBytesUsed;
 			hkUint32 m_blockIndexInStream;
 			Block* m_next;
 			Stream* m_blockStream;
@@ -785,7 +785,7 @@ class __declspec(align(16)) hknpShape : public hkReferencedObject
 			int m_numSpheres;
 			hkReal m_spheresRadius;
 			hkReal m_maxDistance;
-			int m_flags;
+			int m_levelOfDetail;
 		};
 
 		struct SdfContactPoint
@@ -801,11 +801,11 @@ class __declspec(align(16)) hknpShape : public hkReferencedObject
 
 		struct GetShapeKeysConfig
 		{
-			__forceinline GetShapeKeysConfig() : m_shapeKeyMask(0), m_flags(0) {}
+			__forceinline GetShapeKeysConfig() : m_mask(0), m_levelOfDetail(0) {}
 
-			hknpShapeKeyPath m_shapeKeyPath;
-			const hknpShapeKeyMask* m_shapeKeyMask;
-			int m_flags;
+			hknpShapeKeyPath m_parentShapeKeyPath;
+			const hknpShapeKeyMask* m_mask;
+			int m_levelOfDetail;
 		};
 
 		virtual int getType() const;
@@ -935,10 +935,10 @@ struct hknpShapeCollector
 	{
 		m_shapeOut = 0;
 		m_parentShape = 0;
-		m_shapeKeyPath.reset();
+		m_parentShapeKeyPath.reset();
 		m_transformOut = transform;
 		m_scaleOut = hkVector4::getConstant<HK_QUADREAL_1>();
-		m_parents.m_size = 0;
+		m_shapeTagPath.m_size = 0;
 		m_transformModifiedFlags = IDENTITY_SCALE;
 		if (transform.getRotation().isApproximatelyEqualSimd(hkMatrix3::getIdentity(), hkSimdReal::getConstant<HK_QUADREAL_EPS>()))
 		{
@@ -950,7 +950,7 @@ struct hknpShapeCollector
 		}
 		for (int i = 0; i < numShapes; i++)
 		{
-			m_shapeTagsOut[i] = 0xffff;
+			m_shapeTags[i] = 0xffff;
 		}
 	}
 
@@ -959,7 +959,7 @@ struct hknpShapeCollector
 		if (m_transformModifiedFlags & TRIANGLES_OUT)
 		{
 			hknpTriangleShape* triangle = m_triangleShapePrototype;
-			const hkUint16 flags = m_shapeFlagsOut[index];
+			const hkUint16 flags = m_trianglesFlags[index];
 			const hkcdVertex& a = m_verticesOut[index * 4 + 0];
 			const hkcdVertex& b = m_verticesOut[index * 4 + 1];
 			const hkcdVertex& c = m_verticesOut[index * 4 + 2];
@@ -997,7 +997,7 @@ struct hknpShapeCollector
 			}
 			m_shapeOut = triangle;
 		}
-		m_shapeTagOut = m_shapeTagsOut[index];
+		m_shapeTagOut = m_shapeTags[index];
 	}
 
 	hkTransform m_transformOut;
@@ -1007,28 +1007,28 @@ struct hknpShapeCollector
 	hknpShapeTag m_shapeTagOut;
 	hknpTriangleShape* m_triangleShapePrototype;
 	const hknpShape* m_parentShape;
-	hknpShapeKeyPath m_shapeKeyPath;
+	hknpShapeKeyPath m_parentShapeKeyPath;
 	struct ParentStack
 	{
 		__forceinline ParentStack() : m_size(0) {}
 
-		Parent m_entries[MAX_NUM_PARENTS];
+		Parent m_data[MAX_NUM_PARENTS];
 		int m_size;
 	};
 
-	ParentStack m_parents;
+	ParentStack m_shapeTagPath;
 	hkcdVertex m_verticesOut[MAX_NUM_SHAPES * 4];
-	hknpShapeTag m_shapeTagsOut[MAX_NUM_SHAPES];
-	hkUint16 m_shapeFlagsOut[MAX_NUM_SHAPES];
+	hknpShapeTag m_shapeTags[MAX_NUM_SHAPES];
+	hkUint16 m_trianglesFlags[MAX_NUM_SHAPES];
 	hkReal m_convexRadiusOut;
 	__declspec(align(16)) hkUint8 m_scaledConvexShapeBuffer[0x810];
 };
 
 struct hknpShapeCollectorWithInplaceTriangle : public hknpShapeCollector
 {
-	__forceinline hknpShapeCollectorWithInplaceTriangle() : hknpShapeCollector(m_inplaceTriangle.getTriangleShape()) {}
+	__forceinline hknpShapeCollectorWithInplaceTriangle() : hknpShapeCollector(m_inplaceTriangleShape.getTriangleShape()) {}
 
-	hknpInplaceTriangleShape m_inplaceTriangle;
+	hknpInplaceTriangleShape m_inplaceTriangleShape;
 };
 
 // "Unhandled query shape dispatch type" and the hknpShapeUtil.inl source path.
@@ -1065,7 +1065,7 @@ int hknpShapeUtil::_getSignedDistanceContactsImpl(const hknpShape* sdfShape, con
 		query.m_sphereCenters = vertices;
 		query.m_spheresRadius = queryShape->m_convexRadius;
 		query.m_numSpheres = numVertices;
-		query.m_flags = 0;
+		query.m_levelOfDetail = 0;
 		sdfShape->getSignedDistances(query, contacts);
 
 		for (int i = 0; i < numVertices; i++)
@@ -1166,7 +1166,7 @@ class hkBlockStreamBase
 
 			__forceinline void* begin() { return m_data; }
 
-			hkUint32 m_numElementsAndBytes;
+			hkUint32 m_numElementsAndBytesUsed;
 			hkUint32 m_blockIndexInStream;
 			Block* m_next;
 			Stream* m_blockStream;
@@ -1269,7 +1269,7 @@ class __declspec(align(16)) hknpShape : public hkReferencedObject
 			int m_numSpheres;
 			hkReal m_spheresRadius;
 			hkReal m_maxDistance;
-			int m_flags;
+			int m_levelOfDetail;
 		};
 
 		struct SdfContactPoint
@@ -1419,10 +1419,10 @@ struct hknpShapeCollector
 	{
 		m_shapeOut = 0;
 		m_parentShape = 0;
-		m_shapeKeyPath.reset();
+		m_parentShapeKeyPath.reset();
 		m_transformOut = transform;
 		m_scaleOut = hkVector4::getConstant<HK_QUADREAL_1>();
-		m_parents.m_size = 0;
+		m_shapeTagPath.m_size = 0;
 		m_transformModifiedFlags = IDENTITY_SCALE;
 		if (transform.getRotation().isApproximatelyEqualSimd(hkMatrix3::getIdentity(), hkSimdReal::getConstant<HK_QUADREAL_EPS>()))
 		{
@@ -1434,7 +1434,7 @@ struct hknpShapeCollector
 		}
 		for (int i = 0; i < numShapes; i++)
 		{
-			m_shapeTagsOut[i] = 0xffff;
+			m_shapeTags[i] = 0xffff;
 		}
 	}
 
@@ -1443,7 +1443,7 @@ struct hknpShapeCollector
 		if (m_transformModifiedFlags & TRIANGLES_OUT)
 		{
 			hknpTriangleShape* triangle = m_triangleShapePrototype;
-			const hkUint16 flags = m_shapeFlagsOut[index];
+			const hkUint16 flags = m_trianglesFlags[index];
 			const hkcdVertex& a = m_verticesOut[index * 4 + 0];
 			const hkcdVertex& b = m_verticesOut[index * 4 + 1];
 			const hkcdVertex& c = m_verticesOut[index * 4 + 2];
@@ -1481,7 +1481,7 @@ struct hknpShapeCollector
 			}
 			m_shapeOut = triangle;
 		}
-		m_shapeTagOut = m_shapeTagsOut[index];
+		m_shapeTagOut = m_shapeTags[index];
 	}
 
 	hkTransform m_transformOut;
@@ -1491,19 +1491,19 @@ struct hknpShapeCollector
 	hknpShapeTag m_shapeTagOut;
 	hknpTriangleShape* m_triangleShapePrototype;
 	const hknpShape* m_parentShape;
-	hknpShapeKeyPath m_shapeKeyPath;
+	hknpShapeKeyPath m_parentShapeKeyPath;
 	struct ParentStack
 	{
 		__forceinline ParentStack() : m_size(0) {}
 
-		Parent m_entries[MAX_NUM_PARENTS];
+		Parent m_data[MAX_NUM_PARENTS];
 		int m_size;
 	};
 
-	ParentStack m_parents;
+	ParentStack m_shapeTagPath;
 	hkcdVertex m_verticesOut[MAX_NUM_SHAPES * 4];
-	hknpShapeTag m_shapeTagsOut[MAX_NUM_SHAPES];
-	hkUint16 m_shapeFlagsOut[MAX_NUM_SHAPES];
+	hknpShapeTag m_shapeTags[MAX_NUM_SHAPES];
+	hkUint16 m_trianglesFlags[MAX_NUM_SHAPES];
 	hkReal m_convexRadiusOut;
 	__declspec(align(16)) hkUint8 m_scaledConvexShapeBuffer[0x810];
 };
@@ -1548,7 +1548,7 @@ __forceinline int hknpShapeUtil::_getSignedDistanceContactsImpl(const hknpShape*
 		query.m_sphereCenters = vertices;
 		query.m_spheresRadius = queryShape->m_convexRadius;
 		query.m_numSpheres = numVertices;
-		query.m_flags = 0;
+		query.m_levelOfDetail = 0;
 		sdfShape->getSignedDistances(query, contacts);
 
 		for (int i = 0; i < numVertices; i++)

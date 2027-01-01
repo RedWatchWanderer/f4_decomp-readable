@@ -84,10 +84,10 @@ struct SCRIPT_WORD
 // SCRIPT_HEADER has 20 bytes in ScriptCompileData. The reference count is at +4.
 struct SCRIPT_HEADER
 {
-    unsigned int uiUnknown0;  // meaning unknown
-    unsigned int uiUnknown4;  // meaning unknown
-    unsigned int uiUnknown8;  // meaning unknown
-    unsigned int uiUnknownC;  // meaning unknown
+    unsigned int variableCount;  // meaning unknown
+    unsigned int refObjectCount;  // meaning unknown
+    unsigned int dataSize;  // meaning unknown
+    unsigned int m_uiLastID;  // meaning unknown
     unsigned int uiUnknown10;  // meaning unknown
 };
 
@@ -187,7 +187,7 @@ bool ScriptCompileData::GetReferencedObject(SCRIPT_WORD* apCurrentWord, bool abA
     }
 
     pRefObj->cEditorID.Set(apCurrentWord->pText);
-    ++header.uiUnknown4;
+    ++header.refObjectCount;
 
     BSSimpleList<SCRIPT_REFERENCED_OBJECT*>* pTail = &listRefObjects;
     while (pTail->m_pkNext)
@@ -203,7 +203,7 @@ bool ScriptCompileData::GetReferencedObject(SCRIPT_WORD* apCurrentWord, bool abA
     }
     // Q14: Set the result before copying the count into the word.
     bSuccess = true;
-    apCurrentWord->uiRefObjectIndex = header.uiUnknown4;
+    apCurrentWord->uiRefObjectIndex = header.refObjectCount;
 Complete:
     return bSuccess;
 }

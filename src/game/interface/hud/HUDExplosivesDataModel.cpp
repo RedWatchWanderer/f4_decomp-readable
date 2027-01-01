@@ -73,14 +73,14 @@ struct MaskResponder14b5 {
 
 struct FlagHolder14b5 {
     unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int HUDExplosivesDataModel_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
+        MaskResponder14b5* responder = self->__this;
         unsigned char* flags = self->flags;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
@@ -103,8 +103,8 @@ public:
 
 // src: reasoned name. A visitor that ANDs the tester's answer for every item into a result flag.
 struct AllTestVisitorS4 {
-    bool* result;           // 00
-    AllTestTesterS4* tester;  // 08
+    bool* bres;           // 00
+    AllTestTesterS4* __this;  // 08
 };
 
 // src: reasoned name (one instance of a visitor template). ANDs the tester's answer for a non-null item into the
@@ -112,7 +112,7 @@ struct AllTestVisitorS4 {
 uint32_t HUDExplosivesDataModel_lambda_8070c6ed_operator_call(AllTestVisitorS4* visitor, void* unused, AllTestItem* item)
 {
     if (item) {
-        *visitor->result &= visitor->tester->Test(item);
+        *visitor->bres &= visitor->__this->Test(item);
     }
     return 1;
 }
@@ -276,7 +276,7 @@ int HUDExplosivesDataModel_lambda_e0dea8c4_operator_call(void* target, Item* ite
 
 struct Holder
 {
-    void* target;   // 0x00
+    void* arFunctor;   // 0x00
 
     int HUDExplosivesDataModel_lambda_598f664a_operator_call(Item* item);
 };
@@ -284,7 +284,7 @@ struct Holder
 int Holder::HUDExplosivesDataModel_lambda_598f664a_operator_call(Item* aspProjectile)
 {
     if (Projectile_Manager_IsProjectileCellAttached(aspProjectile))
-        return HUDExplosivesDataModel_lambda_e0dea8c4_operator_call(target, aspProjectile);
+        return HUDExplosivesDataModel_lambda_e0dea8c4_operator_call(arFunctor, aspProjectile);
     return BSContainer::Continue;
 }
 }   // namespace ns_HUDExplosivesDataModel_lambda_598f664a_operator_call
@@ -329,23 +329,23 @@ namespace ns_ArrayQuickSortRecursive_HUDExplosiveIndicatorData {
 class SortCompare10;
 
 // src: reasoned name. A sorted array whose 32-bit count is at +0x10.
-struct SortedArray10 {
+struct BSTArray_HUDExplosiveIndicatorData {
     char unk00[0x10];
-    uint32_t count;  // 10
+    uint32_t iSize;  // 10
 };
 
-uint32_t ArrayPartitionRecursive_HUDExplosiveIndicatorData(SortedArray10* array, SortCompare10* compare, uint32_t low, uint32_t high);  // partitions
+uint32_t ArrayPartitionRecursive_HUDExplosiveIndicatorData(BSTArray_HUDExplosiveIndicatorData* array, SortCompare10* compare, uint32_t low, uint32_t high);  // partitions
 
 // src: reasoned name (one instance of a quicksort template). Sorts [low, high]: partitions, sorts the lower part
 // recursively and continues with the upper part in place.
-void ArrayQuickSortRecursive_HUDExplosiveIndicatorData(SortedArray10* arArray, SortCompare10* arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex)
+void ArrayQuickSortRecursive_HUDExplosiveIndicatorData(BSTArray_HUDExplosiveIndicatorData* arArray, SortCompare10* arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
         uint32_t pivotPosition = ArrayPartitionRecursive_HUDExplosiveIndicatorData(arArray, arFunctor, aiLowIndex, aiHighIndex);
         if (pivotPosition > 0) {
             ArrayQuickSortRecursive_HUDExplosiveIndicatorData(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (pivotPosition >= arArray->count - 1) {
+        if (pivotPosition >= arArray->iSize - 1) {
             break;
         }
         aiLowIndex = pivotPosition + 1;
@@ -455,17 +455,17 @@ int32_t Find_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_ArrayEqualFuncto
 
 // @f4 0x140a31d40  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_ExplosiveIndicatorResultEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_ExplosiveIndicatorResultEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_ExplosiveIndicatorResultEvent(BSTArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -493,17 +493,17 @@ int32_t Find_ExplosiveIndicatorResultEvent_ArrayEqualFunctor(BSTPointerArray* ar
 
 // @f4 0x140a31de0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_ExplosiveIndicatorResultEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_ExplosiveIndicatorResultEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_ExplosiveIndicatorResultEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_ExplosiveIndicatorResultEvent(BSTArray_BSTEventSink_ExplosiveIndicatorResultEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -703,14 +703,14 @@ struct LoadedReferenceMap
 {
     void LoadedReferenceMap_ForEachRef_lambda_28899d4a(void* a_item);
 
-    ReadWriteLock lock;
+    ReadWriteLock Lock;
     unsigned char pad08[8];
     ItemList items;
 };
 
 void LoadedReferenceMap::LoadedReferenceMap_ForEachRef_lambda_28899d4a(void* arFunctor)
 {
-    ScopedLock locker(&lock);
+    ScopedLock locker(&Lock);
     void* item = arFunctor;
     items.BSTScatterTableBase_ForEachImpl_lambda_261214bc(&item);
 }
@@ -1108,18 +1108,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A326F0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A326F0();
+    BSTEventSource();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A326F0::LockedLists140A326F0() : flag(false)
+BSTEventSource::BSTEventSource() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_ctor
@@ -1151,18 +1151,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A32760 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_ExplosiveIndicatorResultEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A32760();
+    BSTEventSource_ExplosiveIndicatorResultEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A32760::LockedLists140A32760() : flag(false)
+BSTEventSource_ExplosiveIndicatorResultEvent::BSTEventSource_ExplosiveIndicatorResultEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_ExplosiveIndicatorResultEvent_ctor
@@ -1230,7 +1230,7 @@ struct EventSink {
 
 struct EventSource : EventSink, PadBase {
     uint8_t pad_mid[0x7];
-    LockFields lock;
+    LockFields DataLock;
     EventSource();
 };
 
@@ -1250,7 +1250,7 @@ EventSource::EventSource()
 namespace ns_ExplosiveIndicatorResultEvent_ctor {
 // src: reasoned name. An optional value constructed in place, with its flag at +0x18.
 struct ExplosiveIndicatorResultEvent {
-    char value[0x18];  // 00
+    char OptionalValue_AlignedBuffer[0x18];  // 00
     bool OptionalValue_hasValue;       // 18
 };
 
@@ -1369,7 +1369,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource
 {
     void *unk00;
     ArrayStub first;
@@ -1391,7 +1391,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_dtor()
+void BSTEventSource::BSTEventSource_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -1410,7 +1410,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_ExplosiveIndicatorResultEvent
 {
     void *unk00;
     ArrayStub first;
@@ -1432,7 +1432,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_ExplosiveIndicatorResultEvent_dtor()
+void BSTEventSource_ExplosiveIndicatorResultEvent::BSTEventSource_ExplosiveIndicatorResultEvent_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -1450,23 +1450,23 @@ struct PlainHeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name. An optional BSTArray: the array and whether there is one.
-struct OptionalHeapArray {
-    PlainHeapArray array;  // 00
-    bool present;          // 18
+struct BSTOptional_HUDExplosiveIndicatorDataArray {
+    PlainHeapArray AlignedBuffer;  // 00
+    bool hasValue;          // 18
 };
 
 // src: reasoned name (one instance of an optional reset template). Destroys the held array (freeing its block)
 // and clears the flag.
-void BSTOptional_HUDExplosiveIndicatorDataArray_dtor(OptionalHeapArray* optional)
+void BSTOptional_HUDExplosiveIndicatorDataArray_dtor(BSTOptional_HUDExplosiveIndicatorDataArray* optional)
 {
-    if (optional->present) {
-        if (optional->array.data) {
-            optional->array.Deallocate();
-            optional->array.size = 0;
+    if (optional->hasValue) {
+        if (optional->AlignedBuffer.data) {
+            optional->AlignedBuffer.Deallocate();
+            optional->AlignedBuffer.size = 0;
         }
-        BSTArrayBase_dtor(&optional->array);
-        BSTArrayHeapAllocator_dtor(&optional->array);
-        optional->present = false;
+        BSTArrayBase_dtor(&optional->AlignedBuffer);
+        BSTArrayHeapAllocator_dtor(&optional->AlignedBuffer);
+        optional->hasValue = false;
     }
 }
 }   // namespace ns_BSTOptional_HUDExplosiveIndicatorDataArray_dtor
@@ -1481,23 +1481,23 @@ struct PlainHeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name. An optional BSTArray: the array and whether there is one.
-struct OptionalHeapArray {
-    PlainHeapArray array;  // 00
-    bool present;          // 18
+struct BSTValueEvent_HUDExplosiveIndicatorDataArray {
+    PlainHeapArray OptionalValue_AlignedBuffer;  // 00
+    bool OptionalValue_hasValue;          // 18
 };
 
 // src: reasoned name (one instance of an optional reset template). Destroys the held array (freeing its block)
 // and clears the flag.
-void BSTValueEvent_HUDExplosiveIndicatorDataArray_dtor(OptionalHeapArray* optional)
+void BSTValueEvent_HUDExplosiveIndicatorDataArray_dtor(BSTValueEvent_HUDExplosiveIndicatorDataArray* optional)
 {
-    if (optional->present) {
-        if (optional->array.data) {
-            optional->array.Deallocate();
-            optional->array.size = 0;
+    if (optional->OptionalValue_hasValue) {
+        if (optional->OptionalValue_AlignedBuffer.data) {
+            optional->OptionalValue_AlignedBuffer.Deallocate();
+            optional->OptionalValue_AlignedBuffer.size = 0;
         }
-        BSTArrayBase_dtor(&optional->array);
-        BSTArrayHeapAllocator_dtor(&optional->array);
-        optional->present = false;
+        BSTArrayBase_dtor(&optional->OptionalValue_AlignedBuffer);
+        BSTArrayHeapAllocator_dtor(&optional->OptionalValue_AlignedBuffer);
+        optional->OptionalValue_hasValue = false;
     }
 }
 }   // namespace ns_BSTValueEvent_HUDExplosiveIndicatorDataArray_dtor
@@ -1673,19 +1673,19 @@ void BSTEventSource_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_dtor(BSSp
 
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>: a global singleton that is
 // torn down when the singleton manager is killed.
-class ExplosiveIndicatorEventSource : public BSTEventSink<BSTGlobalEvent::KillSDMEvent>
+class BSTGlobalEvent_EventSource : public BSTEventSink<BSTGlobalEvent::KillSDMEvent>
 {
 public:
-    ExplosiveIndicatorEventSource* BSTGlobalEvent_EventSource_scalar_deleting_dtor_ExplosiveIndicatorResultEvent(uint32_t flags);
+    BSTGlobalEvent_EventSource* BSTGlobalEvent_EventSource_scalar_deleting_dtor_ExplosiveIndicatorResultEvent(uint32_t flags);
 
     uint64_t unk08;
     BSSpinLock source;  // 0x10
 };
 
-extern ExplosiveIndicatorEventSource* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent;
+extern BSTGlobalEvent_EventSource* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent;
 
 // Deleting destructor: destroys the source, then the sink base, clears the singleton, and frees the object when asked to.
-ExplosiveIndicatorEventSource* ExplosiveIndicatorEventSource::BSTGlobalEvent_EventSource_scalar_deleting_dtor_ExplosiveIndicatorResultEvent(uint32_t flags)
+BSTGlobalEvent_EventSource* BSTGlobalEvent_EventSource::BSTGlobalEvent_EventSource_scalar_deleting_dtor_ExplosiveIndicatorResultEvent(uint32_t flags)
 {
     BSTEventSource_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_dtor(&source);
     this->BSTEventSink<BSTGlobalEvent::KillSDMEvent>::~BSTEventSink();
@@ -2065,23 +2065,23 @@ struct PlainHeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name. An optional BSTArray: the array and whether there is one.
-struct OptionalHeapArray {
-    PlainHeapArray array;  // 00
-    bool present;          // 18
+struct BSTOptional_HUDExplosiveIndicatorDataArray {
+    PlainHeapArray AlignedBuffer;  // 00
+    bool hasValue;          // 18
 };
 
 // src: reasoned name (one instance of an optional reset template). Destroys the held array (freeing its block)
 // and clears the flag.
-void BSTOptional_HUDExplosiveIndicatorDataArray_ClearValue(OptionalHeapArray* optional)
+void BSTOptional_HUDExplosiveIndicatorDataArray_ClearValue(BSTOptional_HUDExplosiveIndicatorDataArray* optional)
 {
-    if (optional->present) {
-        if (optional->array.data) {
-            optional->array.Deallocate();
-            optional->array.size = 0;
+    if (optional->hasValue) {
+        if (optional->AlignedBuffer.data) {
+            optional->AlignedBuffer.Deallocate();
+            optional->AlignedBuffer.size = 0;
         }
-        BSTArrayBase_dtor(&optional->array);
-        BSTArrayHeapAllocator_dtor(&optional->array);
-        optional->present = false;
+        BSTArrayBase_dtor(&optional->AlignedBuffer);
+        BSTArrayHeapAllocator_dtor(&optional->AlignedBuffer);
+        optional->hasValue = false;
     }
 }
 }   // namespace ns_BSTOptional_HUDExplosiveIndicatorDataArray_ClearValue
@@ -2114,9 +2114,9 @@ struct PlainHeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name. An optional BSTArray: the array and whether there is one (+0x18).
-struct OptionalPlainHeapArray {
-    PlainHeapArray array;  // 00
-    bool present;          // 18
+struct BSTOptional_HUDExplosiveIndicatorDataArray {
+    PlainHeapArray AlignedBuffer;  // 00
+    bool hasValue;          // 18
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);                  // BSTArrayBase's destructor
@@ -2124,16 +2124,16 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);  // BSTArrayH
 
 // src: reasoned name (one instance of an optional's destructor, written out as a free function). Frees the
 // array's block, runs its base destructors and marks the optional empty.
-void BSTOptional_HUDExplosiveIndicatorDataArray_DestructValue(OptionalPlainHeapArray* optional)
+void BSTOptional_HUDExplosiveIndicatorDataArray_DestructValue(BSTOptional_HUDExplosiveIndicatorDataArray* optional)
 {
-    PlainHeapArray* array = &optional->array;
+    PlainHeapArray* array = &optional->AlignedBuffer;
     if (array->data) {
         array->Deallocate();
         array->size = 0;
     }
     BSTArrayBase_dtor(array);
     BSTArrayHeapAllocator_dtor(array);
-    optional->present = false;
+    optional->hasValue = false;
 }
 }   // namespace ns_BSTOptional_HUDExplosiveIndicatorDataArray_DestructValue
 
@@ -2395,59 +2395,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_ExplosiveIndicatorResultEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ExplosiveIndicatorResultEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_ExplosiveIndicatorResultEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_ExplosiveIndicatorResultEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_ExplosiveIndicatorResultEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ExplosiveIndicatorResultEvent::BSTEventSource_ExplosiveIndicatorResultEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_ExplosiveIndicatorResultEvent_Notify
 
@@ -2574,46 +2574,46 @@ namespace ns_BSTValueEventSource_ExplosiveIndicatorResultEvent_QHasValue {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name); // lock
 
 // Holds a spin lock until released.
-struct Locker
+struct BSAutoLock_BSSpinLock_BSAutoLockDefaultPolicy
 {
-    Locker(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, NULL); }
+    BSAutoLock_BSSpinLock_BSAutoLockDefaultPolicy(BSSpinLock* lock) : pLock(lock) { BSSpinLock_Lock(lock, NULL); }
     void Release()
     {
-        if (lock)
+        if (pLock)
         {
-            uint32_t count = lock->lockCount;
+            uint32_t count = pLock->lockCount;
             uint32_t remaining = count - 1;
             if (remaining == 0)
             {
-                lock->owningThread = remaining;
+                pLock->owningThread = remaining;
                 _mm_mfence();
-                _InterlockedCompareExchange((long*)&lock->lockCount, remaining, count);
+                _InterlockedCompareExchange((long*)&pLock->lockCount, remaining, count);
             }
             else
             {
-                _InterlockedDecrement((long*)&lock->lockCount);
+                _InterlockedDecrement((long*)&pLock->lockCount);
             }
         }
     }
 
-    BSSpinLock* lock;
+    BSSpinLock* pLock;
 };
 
-struct Owner
+struct BSTValueEventSource_ExplosiveIndicatorResultEvent
 {
     bool BSTValueEventSource_ExplosiveIndicatorResultEvent_QHasValue();
 
     uint8_t    unk00[0x20];
-    bool       flag; // 0x20
+    bool       OptionalValue_hasValue; // 0x20
     uint8_t    pad21[7];
-    BSSpinLock lock; // 0x28
+    BSSpinLock DataLock; // 0x28
 };
 
 // Reads the flag under the lock.
-bool Owner::BSTValueEventSource_ExplosiveIndicatorResultEvent_QHasValue()
+bool BSTValueEventSource_ExplosiveIndicatorResultEvent::BSTValueEventSource_ExplosiveIndicatorResultEvent_QHasValue()
 {
-    Locker locker(&lock);
-    bool result = flag;
+    BSAutoLock_BSSpinLock_BSAutoLockDefaultPolicy locker(&DataLock);
+    bool result = OptionalValue_hasValue;
     locker.Release();
     return result;
 }
@@ -2647,22 +2647,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_RegisterSink_ExplosiveIndicatorResultEvent(EventSinkLists* source, void* pSink)
+void BSTEventSource_RegisterSink_ExplosiveIndicatorResultEvent(BSTEventSource* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -2692,19 +2692,19 @@ void BSTEventSource_RegisterSink_ExplosiveIndicatorResultEvent(EventSinkLists* s
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    uint32_t count = source->lock.lockCount;
+        source->pPendingUnregistersA.RemoveAt(index);
+    uint32_t count = source->mLock.lockCount;
     if (count - 1 == 0)
     {
-        source->lock.owningThread = 0;
+        source->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&source->lock.lockCount, 0, count);
+        _InterlockedCompareExchange((long*)&source->mLock.lockCount, 0, count);
     }
     else
     {
-        _InterlockedDecrement((long*)&source->lock.lockCount);
+        _InterlockedDecrement((long*)&source->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_RegisterSink_ExplosiveIndicatorResultEvent
@@ -2774,8 +2774,8 @@ struct Elem {
     Elem() : a(0), b(0), c(0) {}
 };
 
-struct Arr : public BSTArrayHeapAllocator {
-    uint32_t uiSize;
+struct BSTArray_HUDExplosiveIndicatorData : public BSTArrayHeapAllocator {
+    uint32_t iSize;
 
     __forceinline void ConstructRange(uint32_t start, uint32_t count) {
         Elem* p = reinterpret_cast<Elem*>(data) + start;
@@ -2790,30 +2790,30 @@ struct Arr : public BSTArrayHeapAllocator {
 
 // Resizes the BSTArray to auiNewSize elements, growing storage and default-initializing new entries.
 // src: PC_PDB_2019 0x140a34440
-bool Arr::SetSize(uint32_t aiNewSize) {
+bool BSTArray_HUDExplosiveIndicatorData::SetSize(uint32_t aiNewSize) {
     bool bResult = true;
     if (aiNewSize == 0) {
         if (data) {
-            uiSize = 0;
+            iSize = 0;
         }
-    } else if (aiNewSize == uiSize) {
+    } else if (aiNewSize == iSize) {
         bResult = true;
     } else {
         if (aiNewSize > capacity) {
             if (capacity == 0) {
                 bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(Elem));
             } else {
-                bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, uiSize, 0, 0, sizeof(Elem));
+                bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, iSize, 0, 0, sizeof(Elem));
             }
             if (bResult) {
-                ConstructRange(uiSize, aiNewSize - uiSize);
+                ConstructRange(iSize, aiNewSize - iSize);
             }
-        } else if (aiNewSize >= uiSize) {
-            ConstructRange(uiSize, aiNewSize - uiSize);
+        } else if (aiNewSize >= iSize) {
+            ConstructRange(iSize, aiNewSize - iSize);
         }
     }
     if (bResult) {
-        uiSize = aiNewSize;
+        iSize = aiNewSize;
     }
     return bResult;
 }
@@ -2870,21 +2870,21 @@ public:
 };
 
 // src: reasoned name. An object whose value at +8 is guarded by the lock at +0x28.
-struct LockedValueOwner28 {
+struct BSTValueEventSource_ExplosiveIndicatorResultEvent {
     void* vtable;          // 00
-    char value[0x20];      // 08
-    BSSpinLock lock;       // 28
+    char OptionalValue[0x20];      // 08
+    BSSpinLock DataLock;       // 28
 };
 
 bool BSTOptional_HUDExplosiveIndicatorDataArray_SetValueIfDifferent(void* value, const void* newValue) throw();  // stores the value; whether it changed
-void BSTValueEventSource_ExplosiveIndicatorResultEvent_BroadcastEvent(LockedValueOwner28* owner) throw();          // tells the owner's listeners
+void BSTValueEventSource_ExplosiveIndicatorResultEvent_BroadcastEvent(BSTValueEventSource_ExplosiveIndicatorResultEvent* owner) throw();          // tells the owner's listeners
 
 // src: reasoned name (one instance of a template). Under the lock, stores the value and, when it changed, tells
 // the listeners; returns whether it changed.
-bool BSTValueEventSource_ExplosiveIndicatorResultEvent_SetValueIfDifferent(LockedValueOwner28* owner, const void* arValue)
+bool BSTValueEventSource_ExplosiveIndicatorResultEvent_SetValueIfDifferent(BSTValueEventSource_ExplosiveIndicatorResultEvent* owner, const void* arValue)
 {
-    BSAutoSpinLock locker(&owner->lock);
-    bool changed = BSTOptional_HUDExplosiveIndicatorDataArray_SetValueIfDifferent(owner->value, arValue);
+    BSAutoSpinLock locker(&owner->DataLock);
+    bool changed = BSTOptional_HUDExplosiveIndicatorDataArray_SetValueIfDifferent(owner->OptionalValue, arValue);
     if (changed) {
         BSTValueEventSource_ExplosiveIndicatorResultEvent_BroadcastEvent(owner);
     }
@@ -2900,17 +2900,17 @@ struct SwappedItemC {
 };
 
 // src: reasoned name. The array's block of 0xc-byte items.
-struct SwappedItemArrayC {
-    SwappedItemC* items;  // 00
+struct BSTArray_HUDExplosiveIndicatorData {
+    SwappedItemC* pBuffer;  // 00
 };
 
 void BSTArrayInternal_SwapElements(void* first, void* second, void* scratch, uint32_t size);  // swaps two blocks of the size
 
 // src: reasoned name (one instance of a swap template). Swaps the items at the two indices through a scratch item.
-void BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_Swap(SwappedItemArrayC* array, uint32_t aiIndex1, uint32_t aiIndex2)
+void BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_Swap(BSTArray_HUDExplosiveIndicatorData* array, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     SwappedItemC scratch;
-    BSTArrayInternal_SwapElements(&array->items[aiIndex1], &array->items[aiIndex2], &scratch, sizeof(SwappedItemC));
+    BSTArrayInternal_SwapElements(&array->pBuffer[aiIndex1], &array->pBuffer[aiIndex2], &scratch, sizeof(SwappedItemC));
 }
 }   // namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_Swap
 
@@ -3006,11 +3006,11 @@ struct BSTEventSink;
 // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     void UnregisterSink(BSTEventSink* sink);
 };
@@ -3020,25 +3020,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTValueRequestEvent_ExplosiveIndicatorResultEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTValueRequestEvent_ExplosiveIndicatorResultEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_ExplosiveIndicatorResultEvent
 

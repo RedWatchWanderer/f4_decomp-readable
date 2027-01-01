@@ -1251,7 +1251,7 @@ public:
 
     void* m_allocator;
     void* m_numTotalElements;
-    void* m_unknown10;
+    void* m_blockStreamPpu;
     void* m_unknown18;
     hkArray<Block*, hkContainerHeapAllocator> m_blocks;
 };

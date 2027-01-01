@@ -204,21 +204,21 @@ struct PhysicsConfiguration
     BufferConfiguration bodyBuffer;
     BufferConfiguration motionBuffer;
     BufferConfiguration constraintBuffer;
-    void* bufferAllocator;
-    ResourceReference collisionFilter;
-    ResourceReference collisionDispatcher;
-    ResourceReference simulationAllocator;
-    bool useSleeping;
-    uint32_t cellCount;
-    __m128 gravity;
-    bool enableContactCache;
-    bool enableIslandSimulation;
-    uint8_t simulationMode;
-    __m128 broadPhaseMinimum;
-    __m128 broadPhaseMaximum;
-    ResourceReference broadPhase;
-    ResourceReference shapeManager;
-    ResourceReference materialLibrary;
+    void* m_persistentStreamAllocator;
+    ResourceReference m_materialLibrary;
+    ResourceReference m_motionPropertiesLibrary;
+    ResourceReference m_qualityLibrary;
+    bool m_simulationType;
+    uint32_t m_numSplitterCells;
+    __m128 m_gravity;
+    bool m_enableContactCaching;
+    bool m_mergeEventsBeforeDispatch;
+    uint8_t m_leavingBroadPhaseBehavior;
+    __m128 m_broadPhaseAabb_m_min;
+    __m128 m_broadPhaseAabb_m_max;
+    ResourceReference m_broadPhaseConfig;
+    ResourceReference m_collisionFilter;
+    ResourceReference m_shapeTagCodec;
 
     PhysicsConfiguration* hknpWorldCinfo_ctor_2(const PhysicsConfiguration& source);
 };
@@ -228,12 +228,12 @@ void hknpWorldCinfo_operator_assign(PhysicsConfiguration* configuration, const P
 
 PhysicsConfiguration* PhysicsConfiguration::hknpWorldCinfo_ctor_2(const PhysicsConfiguration& source)
 {
-    collisionFilter = ResourceReference();
-    collisionDispatcher = ResourceReference();
-    simulationAllocator = ResourceReference();
-    broadPhase = ResourceReference();
-    shapeManager = ResourceReference();
-    materialLibrary = ResourceReference();
+    m_materialLibrary = ResourceReference();
+    m_motionPropertiesLibrary = ResourceReference();
+    m_qualityLibrary = ResourceReference();
+    m_broadPhaseConfig = ResourceReference();
+    m_collisionFilter = ResourceReference();
+    m_shapeTagCodec = ResourceReference();
     hknpWorldCinfo_ctor(this);
     hknpWorldCinfo_operator_assign(this, source);
     return this;
@@ -252,8 +252,8 @@ struct Ref_hknpWorldCinfo_dtor {
  void Drop() { if(flags) { long old,next; do { old=refs; next=(old&0xffff0000)|((old-1)&0xffff); } while(_InterlockedCompareExchange(&refs,next,old)!=old); if((unsigned short)next==0) Release(); } }
 };
 inline void Reset(Ref_hknpWorldCinfo_dtor*& ptr) { if(ptr)ptr->Drop();ptr=0; }
-struct Object_hknpWorldCinfo_dtor { char first[0x38]; Ref_hknpWorldCinfo_dtor* p38; Ref_hknpWorldCinfo_dtor* p40; Ref_hknpWorldCinfo_dtor* p48; char middle[0x50]; Ref_hknpWorldCinfo_dtor* pa0; Ref_hknpWorldCinfo_dtor* pa8; Ref_hknpWorldCinfo_dtor* pb0; void hknpWorldCinfo_dtor(); };
-void Object_hknpWorldCinfo_dtor::hknpWorldCinfo_dtor() { Reset(pb0);Reset(pa8);Reset(pa0);Reset(p48);Reset(p40);Reset(p38); }
+struct Object_hknpWorldCinfo_dtor { char first[0x38]; Ref_hknpWorldCinfo_dtor* m_materialLibrary; Ref_hknpWorldCinfo_dtor* m_motionPropertiesLibrary; Ref_hknpWorldCinfo_dtor* m_qualityLibrary; char middle[0x50]; Ref_hknpWorldCinfo_dtor* m_broadPhaseConfig; Ref_hknpWorldCinfo_dtor* m_collisionFilter; Ref_hknpWorldCinfo_dtor* m_shapeTagCodec; void hknpWorldCinfo_dtor(); };
+void Object_hknpWorldCinfo_dtor::hknpWorldCinfo_dtor() { Reset(m_shapeTagCodec);Reset(m_collisionFilter);Reset(m_broadPhaseConfig);Reset(m_qualityLibrary);Reset(m_motionPropertiesLibrary);Reset(m_materialLibrary); }
 
 // @f4 0x1416a4190  Havok/physics/physics/dynamics/world/hknpWorldCinfo.cpp:84
 namespace ns_hknpWorldCinfo_operator_assign {
@@ -291,8 +291,8 @@ void hknpWorldCinfo::operator=(const hknpWorldCinfo& other) {
 // @f4 0x1416a44e0  Havok/physics/physics/dynamics/world/hknpWorldCinfo.cpp:104
 struct hknpWorldCinfo {
     __m128 kPad00[8];
-    __m128 kBroadPhaseMin;
-    __m128 kBroadPhaseMax;
+    __m128 m_broadPhaseAabb_m_min;
+    __m128 m_broadPhaseAabb_m_max;
 
     void setBroadPhaseSize(float afSide);
 };
@@ -302,17 +302,17 @@ void hknpWorldCinfo::setBroadPhaseSize(float afSide)
 {
     float fHalf = afSide * 0.5f;
     float fNegHalf = -fHalf;
-    kBroadPhaseMin = _mm_setr_ps(fNegHalf, fNegHalf, fNegHalf, 0.0f);
-    kBroadPhaseMax = _mm_setr_ps(fHalf, fHalf, fHalf, 0.0f);
+    m_broadPhaseAabb_m_min = _mm_setr_ps(fNegHalf, fNegHalf, fNegHalf, 0.0f);
+    m_broadPhaseAabb_m_max = _mm_setr_ps(fHalf, fHalf, fHalf, 0.0f);
 }
 
 // @f4 0x1416a4540  Havok/physics/physics/dynamics/world/hknpWorldCinfo.cpp:111
 struct QualitySettings
 {
     uint8_t unk00[0xc4];
-    float unkC4;
-    float unkC8;
-    int32_t unkCC;
+    float m_solverTau;
+    float m_solverDamp;
+    int32_t m_solverIterations;
 };
 
 void hknpWorldCinfo_setSolverType(QualitySettings* settings, int level)
@@ -320,49 +320,49 @@ void hknpWorldCinfo_setSolverType(QualitySettings* settings, int level)
     switch (level - 1)
     {
     case 0:
-        settings->unkC4 = 0.3f;
-        settings->unkC8 = 0.9f;
-        settings->unkCC = 2;
+        settings->m_solverTau = 0.3f;
+        settings->m_solverDamp = 0.9f;
+        settings->m_solverIterations = 2;
         return;
     case 1:
-        settings->unkC4 = 0.6f;
-        settings->unkC8 = 1.0f;
-        settings->unkCC = 2;
+        settings->m_solverTau = 0.6f;
+        settings->m_solverDamp = 1.0f;
+        settings->m_solverIterations = 2;
         return;
     case 2:
-        settings->unkCC = 2;
-        settings->unkC4 = 0.9f;
-        settings->unkC8 = 1.1f;
+        settings->m_solverIterations = 2;
+        settings->m_solverTau = 0.9f;
+        settings->m_solverDamp = 1.1f;
         return;
     case 3:
-        settings->unkC4 = 0.3f;
-        settings->unkC8 = 0.9f;
-        settings->unkCC = 4;
+        settings->m_solverTau = 0.3f;
+        settings->m_solverDamp = 0.9f;
+        settings->m_solverIterations = 4;
         return;
     case 4:
-        settings->unkC4 = 0.6f;
-        settings->unkC8 = 1.0f;
-        settings->unkCC = 4;
+        settings->m_solverTau = 0.6f;
+        settings->m_solverDamp = 1.0f;
+        settings->m_solverIterations = 4;
         return;
     case 5:
-        settings->unkCC = 4;
-        settings->unkC4 = 0.9f;
-        settings->unkC8 = 1.1f;
+        settings->m_solverIterations = 4;
+        settings->m_solverTau = 0.9f;
+        settings->m_solverDamp = 1.1f;
         return;
     case 6:
-        settings->unkC4 = 0.3f;
-        settings->unkC8 = 0.9f;
-        settings->unkCC = 8;
+        settings->m_solverTau = 0.3f;
+        settings->m_solverDamp = 0.9f;
+        settings->m_solverIterations = 8;
         return;
     case 7:
-        settings->unkC4 = 0.6f;
-        settings->unkC8 = 1.0f;
-        settings->unkCC = 8;
+        settings->m_solverTau = 0.6f;
+        settings->m_solverDamp = 1.0f;
+        settings->m_solverIterations = 8;
         return;
     case 8:
-        settings->unkCC = 8;
-        settings->unkC4 = 0.9f;
-        settings->unkC8 = 1.1f;
+        settings->m_solverIterations = 8;
+        settings->m_solverTau = 0.9f;
+        settings->m_solverDamp = 1.1f;
         return;
     }
 }
@@ -563,22 +563,22 @@ static inline uint16_t DecRef(RefCountedObject* obj)
 }
 
 struct RefPtr {
-    RefCountedObject* object;
+    RefCountedObject* m_pntr;
 };
 
 void hkRefPtr_hknpBroadPhaseConfig_operator_assign_hknpWorldCinfo(RefPtr* self, RefPtr* other)
 {
-    RefCountedObject* incoming = other->object;
+    RefCountedObject* incoming = other->m_pntr;
     if (incoming && incoming->flags) {
         IncRef(incoming);
     }
-    RefCountedObject* old = self->object;
+    RefCountedObject* old = self->m_pntr;
     if (old && old->flags) {
         if (DecRef(old) == 0) {
             old->deleteThisReferencedObject();
         }
     }
-    self->object = other->object;
+    self->m_pntr = other->m_pntr;
 }
 
 // @f4 0x1416a4910  Havok/common/base/types/hkrefptr.inl:109

@@ -479,18 +479,18 @@ public:
     bool NiPathInterpolator_RegisterStreamables(NiStream& stream);
 
     unsigned char unknown010[0x18];
-    NiPosData* posData;
-    NiFloatData* floatData;
+    NiPosData* m_spPathData;
+    NiFloatData* m_spPctData;
 };
 
 bool NiPathInterpolator::NiPathInterpolator_RegisterStreamables(NiStream& kStream)
 {
     if (!NiKeyBasedInterpolator::NiKeyBasedInterpolator_RegisterStreamables(kStream))
         return false;
-    if (posData)
-        posData->RegisterStreamables(kStream);
-    if (floatData)
-        floatData->RegisterStreamables(kStream);
+    if (m_spPathData)
+        m_spPathData->RegisterStreamables(kStream);
+    if (m_spPctData)
+        m_spPctData->RegisterStreamables(kStream);
     return true;
 }
 }   // namespace ns_NiPathInterpolator_RegisterStreamables
@@ -810,7 +810,7 @@ namespace ns_NiPathInterpolator_dtor {
 struct NiRefObject {
     virtual void UnusedSlot() = 0;   // vtable slot 0
     virtual void DeleteThis() = 0;      // vtable slot 1
-    volatile long count;             // +0x08
+    volatile long m_uiRefCount;             // +0x08
 };
 
 // Destroyed object: the vtable lives at +0x00, the intrusive pointers at
@@ -821,9 +821,9 @@ struct NiPathInterpolator {
     uint64_t unk10;          // +0x10
     uint64_t unk18;          // +0x18
     uint64_t unk20;          // +0x20
-    NiRefObject* path;           // +0x28
-    NiRefObject* keys;           // +0x30
-    void* buffer;            // +0x38
+    NiRefObject* m_spPathData;           // +0x28
+    NiRefObject* m_spPctData;           // +0x30
+    void* m_pfPartialLength;            // +0x38
 };
 
 extern "C" {
@@ -838,35 +838,35 @@ void NiPathInterpolator_Destroy(NiPathInterpolator* self)
 {
     self->vtable = NiPathInterpolator_vftable;
 
-    NiRefObject* old = self->path;
+    NiRefObject* old = self->m_spPathData;
     if (old)
     {
-        self->path = nullptr;
-        long remaining = _InterlockedDecrement(&old->count);
+        self->m_spPathData = nullptr;
+        long remaining = _InterlockedDecrement(&old->m_uiRefCount);
         if (remaining == 0)
             old->DeleteThis();
     }
-    old = self->keys;
+    old = self->m_spPctData;
     if (old)
     {
-        self->keys = nullptr;
-        long remaining = _InterlockedDecrement(&old->count);
+        self->m_spPctData = nullptr;
+        long remaining = _InterlockedDecrement(&old->m_uiRefCount);
         if (remaining == 0)
             old->DeleteThis();
     }
-    NiFree_NiMemoryDefines(self->buffer);
+    NiFree_NiMemoryDefines(self->m_pfPartialLength);
 
-    old = self->keys;
+    old = self->m_spPctData;
     if (old)
     {
-        long remaining = _InterlockedDecrement(&old->count);
+        long remaining = _InterlockedDecrement(&old->m_uiRefCount);
         if (remaining == 0)
             old->DeleteThis();
     }
-    old = self->path;
+    old = self->m_spPathData;
     if (old)
     {
-        long remaining = _InterlockedDecrement(&old->count);
+        long remaining = _InterlockedDecrement(&old->m_uiRefCount);
         if (remaining == 0)
             old->DeleteThis();
     }
@@ -901,7 +901,7 @@ struct NiPathInterpolator
 struct Object2
 {
     void* m0; // +0x0
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
     uint8_t padc[0x4];
     int m10; // +0x10
     uint8_t pad14[0x4];
@@ -956,7 +956,7 @@ void NiPathInterpolator::ReplacePctKeys(NiFloatKey* pkKeys, unsigned int uiNumKe
             if (value5 != 0)
             {
                 void* value6 = m_spPctData;
-                _InterlockedIncrement((long*)&value5->m8);
+                _InterlockedIncrement((long*)&value5->m_uiRefCount);
                 value7 = (NiFloatData*)value6;
             }
             m_spPctData = (NiFloatData*)value5;
@@ -982,7 +982,7 @@ extern void NiFree_NiMemoryDefines(void* ptr);
 
 struct NiPosData {
     uint8_t baseData[0x10];
-    uint32_t numKeys;
+    uint32_t m_uiNumKeys;
 };
 
 class NiFloatData;
@@ -1002,7 +1002,7 @@ public:
 float NiPathInterpolator::GetTotalPathLength() const
 {
     if (m_fTotalLength < 0.0f) {
-        uint32_t uiNumPathKeys = m_spPathData ? m_spPathData->numKeys : 0;
+        uint32_t uiNumPathKeys = m_spPathData ? m_spPathData->m_uiNumKeys : 0;
         NiFree_NiMemoryDefines(m_pfPartialLength);
         m_pfPartialLength = static_cast<float*>(NiMalloc_uint64(static_cast<size_t>(uiNumPathKeys) * sizeof(float)));
         m_pfPartialLength[0] = 0.0f;
@@ -1032,11 +1032,11 @@ namespace ns_NiPathInterpolator_GetKeyCount {
 // with the size in bytes of one key after them (our own words).
 struct KeyGroup
 {
-    uint32_t numKeys;
+    uint32_t m_uiNumKeys;
     unsigned char unknown04[0x4];
-    void* keys;
-    uint32_t interpolation;
-    uint8_t keySize;
+    void* m_pkKeys;
+    uint32_t m_eType;
+    uint8_t m_ucKeySize;
 };
 
 // src: RTTI (NiPosData); its key group as nif.xml names it (Data)
@@ -1061,20 +1061,20 @@ public:
     uint32_t NiPathInterpolator_GetKeyCount(uint16_t channel) const;
 
     unsigned char unknown010[0x18];
-    NiPosData* pathData;        // 028
-    NiFloatData* percentData;   // 030
+    NiPosData* m_spPathData;        // 028
+    NiFloatData* m_spPctData;   // 030
 };
 
 uint32_t NiPathInterpolator::NiPathInterpolator_GetKeyCount(uint16_t usChannel) const
 {
     if (usChannel == 0)
     {
-        if (pathData)
-            return pathData->data.numKeys;
+        if (m_spPathData)
+            return m_spPathData->data.m_uiNumKeys;
     }
-    else if (usChannel == 1 && percentData)
+    else if (usChannel == 1 && m_spPctData)
     {
-        return percentData->data.numKeys;
+        return m_spPctData->data.m_uiNumKeys;
     }
     return 0;
 }
@@ -1091,11 +1091,11 @@ namespace ns_NiPathInterpolator_GetKeyType {
 // with the size in bytes of one key after them (our own words).
 struct KeyGroup
 {
-    uint32_t numKeys;
+    uint32_t m_uiNumKeys;
     unsigned char unknown04[0x4];
-    void* keys;
-    uint32_t interpolation;
-    uint8_t keySize;
+    void* m_pkKeys;
+    uint32_t m_eType;
+    uint8_t m_ucKeySize;
 };
 
 // src: RTTI (NiPosData); its key group as nif.xml names it (Data)
@@ -1120,20 +1120,20 @@ public:
     uint32_t NiPathInterpolator_GetKeyType(uint16_t channel) const;
 
     unsigned char unknown010[0x18];
-    NiPosData* pathData;        // 028
-    NiFloatData* percentData;   // 030
+    NiPosData* m_spPathData;        // 028
+    NiFloatData* m_spPctData;   // 030
 };
 
 uint32_t NiPathInterpolator::NiPathInterpolator_GetKeyType(uint16_t usChannel) const
 {
     if (usChannel == 0)
     {
-        if (pathData)
-            return pathData->data.interpolation;
+        if (m_spPathData)
+            return m_spPathData->data.m_eType;
     }
-    else if (usChannel == 1 && percentData)
+    else if (usChannel == 1 && m_spPctData)
     {
-        return percentData->data.interpolation;
+        return m_spPctData->data.m_eType;
     }
     return NiAnimationKey::NOINTERP;
 }
@@ -1181,11 +1181,11 @@ class NiAnimationKey;
 // with the size in bytes of one key after them (our own words).
 struct KeyGroup
 {
-    uint32_t numKeys;
+    uint32_t m_uiNumKeys;
     unsigned char unknown04[0x4];
-    void* keys;
-    uint32_t interpolation;
-    uint8_t keySize;
+    void* m_pkKeys;
+    uint32_t m_eType;
+    uint8_t m_ucKeySize;
 };
 
 // src: RTTI (NiPosData); its key group as nif.xml names it (Data)
@@ -1210,20 +1210,20 @@ public:
     void* NiPathInterpolator_GetKeyArray(uint16_t channel) const;
 
     unsigned char unknown010[0x18];
-    NiPosData* pathData;        // 028
-    NiFloatData* percentData;   // 030
+    NiPosData* m_spPathData;        // 028
+    NiFloatData* m_spPctData;   // 030
 };
 
 void* NiPathInterpolator::NiPathInterpolator_GetKeyArray(uint16_t usChannel) const
 {
     if (usChannel == 0)
     {
-        if (pathData)
-            return pathData->data.keys;
+        if (m_spPathData)
+            return m_spPathData->data.m_pkKeys;
     }
-    else if (usChannel == 1 && percentData)
+    else if (usChannel == 1 && m_spPctData)
     {
-        return percentData->data.keys;
+        return m_spPctData->data.m_pkKeys;
     }
     return NULL;
 }
@@ -1240,11 +1240,11 @@ namespace ns_NiPathInterpolator_GetKeyStride {
 // with the size in bytes of one key after them (our own words).
 struct KeyGroup
 {
-    uint32_t numKeys;
+    uint32_t m_uiNumKeys;
     unsigned char unknown04[0x4];
-    void* keys;
-    uint32_t interpolation;
-    uint8_t keySize;
+    void* m_pkKeys;
+    uint32_t m_eType;
+    uint8_t m_ucKeySize;
 };
 
 // src: RTTI (NiPosData); its key group as nif.xml names it (Data)
@@ -1269,20 +1269,20 @@ public:
     uint8_t NiPathInterpolator_GetKeyStride(uint16_t channel) const;
 
     unsigned char unknown010[0x18];
-    NiPosData* pathData;        // 028
-    NiFloatData* percentData;   // 030
+    NiPosData* m_spPathData;        // 028
+    NiFloatData* m_spPctData;   // 030
 };
 
 uint8_t NiPathInterpolator::NiPathInterpolator_GetKeyStride(uint16_t usChannel) const
 {
     if (usChannel == 0)
     {
-        if (pathData)
-            return pathData->data.keySize;
+        if (m_spPathData)
+            return m_spPathData->data.m_ucKeySize;
     }
-    else if (usChannel == 1 && percentData)
+    else if (usChannel == 1 && m_spPctData)
     {
-        return percentData->data.keySize;
+        return m_spPctData->data.m_ucKeySize;
     }
     return 0;
 }
@@ -1339,14 +1339,14 @@ public:
     void NiPathInterpolator_GuaranteeTimeRange(float start, float end);
 
     unsigned char unknown010[0x18];
-    NiPosData* pathData;        // 028
-    NiFloatData* percentData;   // 030
+    NiPosData* m_spPathData;        // 028
+    NiFloatData* m_spPctData;   // 030
 };
 
 void NiPathInterpolator::NiPathInterpolator_GuaranteeTimeRange(float fStartTime, float fEndTime)
 {
-    if (percentData)
-        NiFloatData_GuaranteeKeysAtStartAndEnd(percentData, fStartTime, fEndTime);
+    if (m_spPctData)
+        NiFloatData_GuaranteeKeysAtStartAndEnd(m_spPctData, fStartTime, fEndTime);
 }
 }   // namespace ns_NiPathInterpolator_GuaranteeTimeRange
 
@@ -1420,17 +1420,17 @@ public:
     void NiPathInterpolator_ProcessClone(NiCloningProcess& cloning);
 
     unsigned char unknown010[0x18];
-    NiPosData* posData;
-    NiFloatData* floatData;
+    NiPosData* m_spPathData;
+    NiFloatData* m_spPctData;
 };
 
 void NiPathInterpolator::NiPathInterpolator_ProcessClone(NiCloningProcess& kCloning)
 {
     NiObject::NiObject_ProcessClone(kCloning);
-    if (posData)
-        posData->ProcessClone(kCloning);
-    if (floatData)
-        floatData->ProcessClone(kCloning);
+    if (m_spPathData)
+        m_spPathData->ProcessClone(kCloning);
+    if (m_spPctData)
+        m_spPctData->ProcessClone(kCloning);
 }
 }   // namespace ns_NiPathInterpolator_ProcessClone
 
@@ -1689,14 +1689,14 @@ struct PositionTrackingStream {
     typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
 
     const Transfer* dispatch;
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
 };
 
 // src: reasoned name from transferring four bytes and advancing by the actual transfer count.
 void TransferStreamWord(PositionTrackingStream* os, void* value)
 {
     const size_t transferred = os->dispatch[6](os, value, 4);
-    os->position += transferred;
+    os->m_uiAbsoluteCurrentPos += transferred;
 }
 
 // @f4 0x141c23580  gamebryo/corelibs/nimain/NiStream.inl:22
@@ -1826,11 +1826,11 @@ struct NiPosData
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned int u10;
+	unsigned int m_uiNumKeys;
 	char pad14[0x4];
-	unsigned __int64 u18;
-	unsigned int u20;
-	unsigned char u24;
+	unsigned __int64 m_pkKeys;
+	unsigned int m_eType;
+	unsigned char m_ucKeySize;
 };
 extern void* NiPosData_vftable[];
 void NiObject_ctor(NiPosData* apThis);
@@ -1839,10 +1839,10 @@ NiPosData* NiPosData_ctor(NiPosData* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = NiPosData_vftable;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u24 = 0;
+	apThis->m_uiNumKeys = 0;
+	apThis->m_pkKeys = 0;
+	apThis->m_eType = 0;
+	apThis->m_ucKeySize = 0;
 	return apThis;
 }
 }   // namespace ns_NiPosData_ctor
@@ -1854,26 +1854,26 @@ NiPosData* NiPosData_ctor(NiPosData* apThis)
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiPosData_operator_assign_NiPathInterpolator(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -1958,7 +1958,7 @@ const NiRTTI* NiPosData::GetRTTI() const
 // @f4 0x141c23a70  gamebryo/corelibs/nianimation/NiPathInterpolator.inl:138
 namespace ns_NiPathInterpolator_GetSmoothing {
 struct NiPathInterpolator {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040;
+    void* f000; void* f008; void* f010; void* f018; void* f020; void* m_spPathData; void* m_spPctData; void* m_pfPartialLength; void* f040;
     float m_fSmoothing;
     float GetSmoothing();
 };
@@ -1980,32 +1980,32 @@ float NiAnimationKey_GetTime(const float* value)
 // @f4 0x141c23a90  gamebryo/corelibs/nianimation/NiQuatTransform.inl:177
 struct Quaternion
 {
-    float w;
+    float m_kTranslate_x;
     float x;
-    float y;
-    float z;
+    float m_kTranslate_z;
+    float m_kRotate_m_fW;
 };
 
 struct AnimationTransform
 {
     Quaternion rotation;
     Point3 translation;
-    float scale;
+    float m_fScale;
 };
 
 void NiQuatTransform_MakeInvalid(AnimationTransform* transform)
 {
     const float invalid = -FLT_MAX;
-    transform->rotation.w = invalid;
+    transform->rotation.m_kTranslate_x = invalid;
     transform->translation.x = invalid;
-    transform->scale = invalid;
+    transform->m_fScale = invalid;
 }
 
 // @f4 0x141c23ab0  gamebryo/corelibs/nimain/nismartpointer.h:82
 // A reference-counted object: vtable pointer at offset 0, 32-bit refcount at offset 8.
 struct RefCounted {
     void** vtable;
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 // NiPointer_NiPosData_Release: release a reference.  When the count reaches zero, dispatch the
@@ -2014,7 +2014,7 @@ void NiPointer_NiPosData_Release(void*, RefCounted* apObject)
 {
     if (!apObject)
         return;
-    if (_InterlockedDecrement(&apObject->refCount) != 0)
+    if (_InterlockedDecrement(&apObject->m_uiRefCount) != 0)
         return;
     typedef void (*DestroyFn)(RefCounted*);
     ((DestroyFn)apObject->vtable[1])(apObject);

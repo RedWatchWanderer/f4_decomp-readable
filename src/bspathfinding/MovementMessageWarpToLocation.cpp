@@ -65,22 +65,22 @@ public:
     char pad[0x30];
 };
 
-struct Vec3 { float x, y, z; };
+struct NiPoint3 { float x, y, z; };
 
 // src: RTTI (class name)
 class MovementMessageWarpToLocation : public Header
 {
 public:
-    MovementMessageWarpToLocation(void* unused, const Vec3* pos) throw();
+    MovementMessageWarpToLocation(void* unused, const NiPoint3* pos) throw();
     virtual void v0();
 
-    BSPathingLocation member;    // 0x10
+    BSPathingLocation Location;    // 0x10
     float x;                        // 0x40
     float y;
     float z;
 };
 
-MovementMessageWarpToLocation::MovementMessageWarpToLocation(void* arLocation, const Vec3* arEulerAngles) throw()
+MovementMessageWarpToLocation::MovementMessageWarpToLocation(void* arLocation, const NiPoint3* arEulerAngles) throw()
 {
     x = arEulerAngles->x;
     y = arEulerAngles->y;
@@ -330,7 +330,7 @@ extern const uint8_t AutoRegisterPathing_vftable_MovementMessageWarpToLocation;
 
 struct FactoryManager {
     uint8_t field_0[0x618];
-    void* registry;
+    void* pTable;
 };
 
 struct FactoryInstance {
@@ -357,7 +357,7 @@ Factory* AutoRegisterPathing_ctor_MovementMessageWarpToLocation(Factory* factory
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->pTable, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_MovementMessage(manager);
     }
     factory->vtable = &AutoRegisterPathing_vftable_MovementMessageWarpToLocation;

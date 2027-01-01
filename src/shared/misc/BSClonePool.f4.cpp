@@ -60,20 +60,20 @@ public:
     class ClonePool;
 
     struct PoolEntry {
-        uint64_t key;
-        ClonePool* value;
-        PoolEntry* next;
+        uint64_t Key;
+        ClonePool* Value;
+        PoolEntry* pNext;
     };
 
     struct PoolMap {
         uint64_t pad00;
         uint32_t pad08;
-        uint32_t size;
-        uint32_t freeCount;
-        uint32_t lastFree;
-        PoolEntry* sentinel;
+        uint32_t uiSize;
+        uint32_t uiFree;
+        uint32_t uiLastFree;
+        PoolEntry* pTerminator;
         uint64_t pad20;
-        PoolEntry* entries;
+        PoolEntry* pTable;
 
         struct Iterator {
             PoolEntry* cur;
@@ -85,7 +85,7 @@ public:
             Iterator& operator++() {
                 do {
                     ++cur;
-                } while (cur < end && !cur->next);
+                } while (cur < end && !cur->pNext);
                 return *this;
             }
 
@@ -94,12 +94,12 @@ public:
 
         Iterator Begin() const {
             Iterator it;
-            if (entries) {
-                it.cur = entries;
-                it.end = entries + size;
+            if (pTable) {
+                it.cur = pTable;
+                it.end = pTable + uiSize;
                 bool found = false;
                 while (!found && it.cur < it.end) {
-                    if (it.cur->next) {
+                    if (it.cur->pNext) {
                         found = true;
                     } else {
                         ++it.cur;
@@ -110,8 +110,8 @@ public:
         }
 
         Iterator End() const {
-            if (entries) {
-                return Iterator(entries + size, entries + size);
+            if (pTable) {
+                return Iterator(pTable + uiSize, pTable + uiSize);
             }
             return Iterator(0, 0);
         }
@@ -125,7 +125,7 @@ public:
 
 private:
     uint64_t pad00;
-    PoolMap pools;
+    PoolMap Pools;
     BSNonReentrantSpinLock lock;
 };
 
@@ -136,9 +136,9 @@ void BSClonePools::Update()
     BSAutoLock<BSNonReentrantSpinLock> guard(lock);
     UpdateFunctor fn;
     uint32_t res = 1;
-    for (PoolMap::Iterator it = pools.Begin(), end = pools.End(); it != end && res == 1; ++it)
+    for (PoolMap::Iterator it = Pools.Begin(), end = Pools.End(); it != end && res == 1; ++it)
     {
-        res = fn.BSClonePool_lambda_0c6397cb_operator_call(it.cur->key, it.cur->value);
+        res = fn.BSClonePool_lambda_0c6397cb_operator_call(it.cur->Key, it.cur->Value);
     }
 }
 }   // namespace ns_BSClonePools_Update
@@ -160,17 +160,17 @@ struct SpinWait {
 };
 
 struct BSNonReentrantSpinLock {
-  long value;
+  long uiLock;
   void acquire() {
     SpinWait spin;
-    while (_InterlockedCompareExchange(&value, 1, 0) != 0) {
+    while (_InterlockedCompareExchange(&uiLock, 1, 0) != 0) {
       spin.wait();
     }
     _mm_mfence();
   }
   void release() {
     _mm_mfence();
-    _InterlockedExchange(&value, 0);
+    _InterlockedExchange(&uiLock, 0);
   }
 };
 
@@ -205,28 +205,28 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 
 template <class T, template <class> class Policy> class BSTSmartPointer {
 public:
-  T *ptr;
-  BSTSmartPointer() : ptr(0) {}
-  BSTSmartPointer(const BSTSmartPointer &p) : ptr(p.ptr) {
-    if (ptr)
-      _InterlockedIncrement(&ptr->refCount);
+  T *pPtr;
+  BSTSmartPointer() : pPtr(0) {}
+  BSTSmartPointer(const BSTSmartPointer &p) : pPtr(p.pPtr) {
+    if (pPtr)
+      _InterlockedIncrement(&pPtr->refCount);
   }
-  ~BSTSmartPointer() { Policy<T>::Release(ptr); }
+  ~BSTSmartPointer() { Policy<T>::Release(pPtr); }
   void assign(T *p) {
-    T *old = ptr;
+    T *old = pPtr;
     if (old != p) {
       if (p)
         _InterlockedIncrement(&p->refCount);
-      ptr = p;
+      pPtr = p;
       Policy<T>::Release(old);
     }
   }
   BSTSmartPointer &operator=(const BSTSmartPointer &p) {
-    if (ptr != p.ptr) {
+    if (pPtr != p.pPtr) {
       BSTSmartPointer copy(p);
-      T *old = ptr;
-      ptr = copy.ptr;
-      copy.ptr = old;
+      T *old = pPtr;
+      pPtr = copy.pPtr;
+      copy.pPtr = old;
     }
     return *this;
   }
@@ -234,7 +234,7 @@ public:
     assign(p);
     return *this;
   }
-  T *operator->() const { return ptr; }
+  T *operator->() const { return pPtr; }
 };
 
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
@@ -503,36 +503,36 @@ public:
 };
 
 // A pool of clones of one object.
-class Unknown_Pool {
+class BSClonePools_ClonePool {
 public:
     uint64_t unk00;
     Unknown_Array kAvailable;
     Unknown_Array kInUse;
-    NiObject* spSource;
+    NiObject* spBaseObject;
     uint32_t uiPoolSize;
 };
 
 // Holds a reference to a pool.  src: PC_PDB_2019 BSTSmartPointer
-struct Unknown_PoolPtr {
-    Unknown_Pool* operator->() const { return pObject; }
+struct BSTSmartPointer_BSClonePools_ClonePool {
+    BSClonePools_ClonePool* operator->() const { return pPtr; }
 
-    Unknown_Pool* pObject;
+    BSClonePools_ClonePool* pPtr;
 };
 
 class Unknown_Key;
 
 // The lambda that fills a clone pool up to its size.  src: PC_PDB_2019 0x1401caaa0 (a lambda's operator())
 struct Unknown_Lambda {
-    uint32_t BSClonePool_lambda_0c6397cb_operator_call(const Unknown_Key& akKey, const Unknown_PoolPtr& aspPool) const;
+    uint32_t BSClonePool_lambda_0c6397cb_operator_call(const Unknown_Key& akKey, const BSTSmartPointer_BSClonePools_ClonePool& aspPool) const;
 };
 
-uint32_t Unknown_Lambda::BSClonePool_lambda_0c6397cb_operator_call(const Unknown_Key&, const Unknown_PoolPtr& aspPool) const
+uint32_t Unknown_Lambda::BSClonePool_lambda_0c6397cb_operator_call(const Unknown_Key&, const BSTSmartPointer_BSClonePools_ClonePool& aspPool) const
 {
     uint32_t uiCount = aspPool->kInUse.size + aspPool->kAvailable.size;
     while (uiCount < aspPool->uiPoolSize) {
         NiCloningProcess process;
-        Unknown_Pool* pPool = aspPool.pObject;
-        pPool->kAvailable.Add(pPool->spSource->Clone(process));
+        BSClonePools_ClonePool* pPool = aspPool.pPtr;
+        pPool->kAvailable.Add(pPool->spBaseObject->Clone(process));
         ++uiCount;
     }
     return BSContainer::Continue;
@@ -582,57 +582,57 @@ struct SubList {
 };
 
 struct ClonePool {
-    volatile long refCount;
+    volatile long uiRefCount;
     uint32_t unk04;
-    SubList listA;
-    SubList listB;
-    NiPtr niObj;
+    SubList AvailableClones;
+    SubList UsedClones;
+    NiPtr spBaseObject;
 };
 
-struct SmartPtr {
-    ClonePool* ptr;
-    __forceinline ~SmartPtr() {
-        ClonePool* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+struct BSTSmartPointer_BSClonePools_ClonePool {
+    ClonePool* pPtr;
+    __forceinline ~BSTSmartPointer_BSClonePools_ClonePool() {
+        ClonePool* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->~ClonePool();
             BSFree(p);
         }
     }
 };
 
-struct ScatterEntry {
-    uint64_t key;
-    SmartPtr value;
-    ScatterEntry* next;
-    __forceinline ~ScatterEntry() {
-        next = 0;
+struct BSTScatterTableEntry {
+    uint64_t Key;
+    BSTSmartPointer_BSClonePools_ClonePool Value;
+    BSTScatterTableEntry* pNext;
+    __forceinline ~BSTScatterTableEntry() {
+        pNext = 0;
     }
 };
 
-typedef void (*Callback)(const uint64_t&, const SmartPtr&);
+typedef void (*Callback)(const uint64_t&, const BSTSmartPointer_BSClonePools_ClonePool&);
 
 struct ScatterTableBase {
     uint32_t flagsOrReserved;
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
     uint64_t unk18;
-    ScatterEntry* entries;
+    BSTScatterTableEntry* entries;
 
     void KillTable(Callback fn, bool freeMem);
 };
 
 // src: PC_PDB_2019 0x1401cafe0
 void ScatterTableBase::KillTable(Callback aFunctor, bool abFreeMemory) {
-    ScatterEntry* pentry = entries;
+    BSTScatterTableEntry* pentry = entries;
     if (pentry) {
         uint32_t uisize = capacity;
         while (uisize) {
             --uisize;
-            if (pentry->next) {
-                aFunctor(pentry->key, pentry->value);
-                pentry->~ScatterEntry();
+            if (pentry->pNext) {
+                aFunctor(pentry->Key, pentry->Value);
+                pentry->~BSTScatterTableEntry();
             }
             ++pentry;
         }
@@ -674,12 +674,12 @@ public:
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
     }
 
-    volatile long refCount;   // 0x08
+    volatile long m_uiRefCount;   // 0x08
 };
 
 struct NiPointer
 {
-    NiRefObject* object;
+    NiRefObject* m_pObject;
 };
 
 // src: RTTI (BSCloneReserver, virtual slot 0: deleting destructor)
@@ -688,17 +688,17 @@ class BSCloneReserver : public NiRefObject
 public:
     virtual ~BSCloneReserver()
     {
-        if (object.object && count && BSTSingletonSDMBase_pinstanceS_BSClonePools)
-            BSClonePools_KillClones(BSTSingletonSDMBase_pinstanceS_BSClonePools, object.object, count);
-        NiRefObject* held = object.object;
-        if (held && _InterlockedDecrement(&held->refCount) == 0)
+        if (spModel.m_pObject && iCloneCount && BSTSingletonSDMBase_pinstanceS_BSClonePools)
+            BSClonePools_KillClones(BSTSingletonSDMBase_pinstanceS_BSClonePools, spModel.m_pObject, iCloneCount);
+        NiRefObject* held = spModel.m_pObject;
+        if (held && _InterlockedDecrement(&held->m_uiRefCount) == 0)
             held->DeleteThis();
     }
 
     void* BSCloneReserver_scalar_deleting_dtor(uint32_t flags);
 
-    NiPointer object;   // 0x10
-    uint32_t count;               // 0x18
+    NiPointer spModel;   // 0x10
+    uint32_t iCloneCount;               // 0x18
 };
 
 // Destroys the reserver (returning its reserved clones to the pool) and frees it when bit 0 is set.

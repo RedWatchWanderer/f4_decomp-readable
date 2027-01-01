@@ -46,8 +46,8 @@ public:
 	static void* operator new(size_t auiSize) { return AllocateFromHeap(auiSize); }
 	static void operator delete(void* apMemory);
 
-	uint32_t uiID;
-	bool bIsDirty;
+	uint32_t uiId;
+	bool IsDirtyToGame;
 	PipboyValue* pParentValue;
 };
 

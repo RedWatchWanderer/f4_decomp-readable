@@ -133,11 +133,11 @@ struct hknpShapeQueryInfo {
         hkReal m_convexRadius;
         hkUint32 m_convexRadiusRaw;
     };                                        // 0x30
-    hkUint32 m_isScaled;                      // 0x34
-    hknpShape::ScaleMode m_scaleMode;         // 0x38
+    hkUint32 m_shapeIsScaled;                      // 0x34
+    hknpShape::ScaleMode m_shapeScaleMode;         // 0x38
     hkUint32 m_pad3c;                         // 0x3c
-    hkVector4f m_scale;                       // 0x40
-    hkVector4f m_offset;                      // 0x50
+    hkVector4f m_shapeScale;                       // 0x40
+    hkVector4f m_shapeScaleOffset;                      // 0x50
 
     __forceinline hknpShapeQueryInfo()
         : m_shapeKeyPath()
@@ -150,10 +150,10 @@ struct hknpShapeQueryInfo {
         m_shapeKeyPath = o.m_shapeKeyPath;
         m_shapeToWorld = o.m_shapeToWorld;
         m_shapeKeyMask = nullptr;
-        m_isScaled = o.m_isScaled;
-        m_scaleMode = o.m_scaleMode;
-        m_scale = o.m_scale;
-        m_offset = o.m_offset;
+        m_shapeIsScaled = o.m_shapeIsScaled;
+        m_shapeScaleMode = o.m_shapeScaleMode;
+        m_shapeScale = o.m_shapeScale;
+        m_shapeScaleOffset = o.m_shapeScaleOffset;
         m_convexRadiusRaw = o.m_convexRadiusRaw;
         return *this;
     }
@@ -502,11 +502,11 @@ __forceinline void processClosestLeaf(
     const hkUint32 flags = instance.getFlags();
     childInfo.m_convexRadius = childShape->m_convexRadius;
     if ((flags & 8) != 0) {
-        childInfo.m_scale = instance.m_scale;
-        childInfo.m_isScaled = 1;
+        childInfo.m_shapeScale = instance.m_scale;
+        childInfo.m_shapeIsScaled = 1;
         const hknpShape::ScaleMode mode = static_cast<hknpShape::ScaleMode>((~(flags >> 5)) & 1);
-        childInfo.m_scaleMode = mode;
-        childInfo.m_offset.setZero();
+        childInfo.m_shapeScaleMode = mode;
+        childInfo.m_shapeScaleOffset.setZero();
         if ((childShape->m_flags & 1) != 0) {
             const hknpConvexShape* convex = static_cast<const hknpConvexShape*>(childShape);
             hknpShapeUtil::calcScalingParameters(
@@ -514,9 +514,9 @@ __forceinline void processClosestLeaf(
                 convex->m_vertices.begin(),
                 convex->m_numVertices,
                 mode,
-                &childInfo.m_scale,
+                &childInfo.m_shapeScale,
                 &childInfo.m_convexRadius,
-                &childInfo.m_offset);
+                &childInfo.m_shapeScaleOffset);
         }
     }
 

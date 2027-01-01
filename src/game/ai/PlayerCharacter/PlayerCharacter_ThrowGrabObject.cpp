@@ -12,7 +12,7 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "types/TESCamera.h"
 struct hknpBodyId {
-  int value;
+  int m_value;
 };
 class hknpBody {
 public:
@@ -35,7 +35,7 @@ public:
   };
   const hknpBody &getBody(hknpBodyId id) {
     ReadAccess access(safety);
-    const hknpBody &body = bodies[id.value];
+    const hknpBody &body = bodies[id.m_value];
     return body;
   }
   const hkVector4f &getBodyLinearVelocity(hknpBodyId) const;

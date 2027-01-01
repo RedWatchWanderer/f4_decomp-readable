@@ -244,26 +244,26 @@ public:
     bool AiFormulas_GetInDetectionExterior();
 
     uint8_t               unk000[0xb8];
-    TESObjectCELL* loaded; // 0xb8
+    TESObjectCELL* pParentCell; // 0xb8
 };
 
 struct WorldSpace
 {
     uint8_t unk000[0x190];
-    void*   unk190; // 0x190
+    void*   pLightingTemplate; // 0x190
 };
 
 bool TESObjectREFR::AiFormulas_GetInDetectionExterior()
 {
     bool result = true;
-    if (loaded)
+    if (pParentCell)
     {
-        result = !loaded->loaded3D;
+        result = !pParentCell->loaded3D;
     }
     if (result)
     {
         WorldSpace* pworld = (WorldSpace*)GetWorldspace();
-        result = !pworld || !pworld->unk190;
+        result = !pworld || !pworld->pLightingTemplate;
     }
     return result;
 }
@@ -312,25 +312,25 @@ class TBO_InstanceData
 {
 public:
     virtual ~TBO_InstanceData();
-    volatile long refCount;     // 0x08
+    volatile long uiRefCount;     // 0x08
 };
 
-class Handle_BGSObjectInstance_ctor_TESForm
+class BGSObjectInstance
 {
 public:
-    Handle_BGSObjectInstance_ctor_TESForm(void* source, void* flags) throw();
-    ~Handle_BGSObjectInstance_ctor_TESForm() throw()
+    BGSObjectInstance(void* source, void* flags) throw();
+    ~BGSObjectInstance() throw()
     {
-        TBO_InstanceData* p = object;
-        if (p && _InterlockedDecrement(&p->refCount) == 0)
+        TBO_InstanceData* p = spInstanceData;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0)
             delete p;
     }
 
     void* unused;
-    TBO_InstanceData* object;  // 0x08
+    TBO_InstanceData* spInstanceData;  // 0x08
 };
 
-void BGSEntryPoint_HandleEntryPoint(uint32_t id, void* context, Handle_BGSObjectInstance_ctor_TESForm* handle, float* value) throw();
+void BGSEntryPoint_HandleEntryPoint(uint32_t id, void* context, BGSObjectInstance* handle, float* value) throw();
 
 float AiFormulas_GetSpeechChallangeXP(uint32_t kind, TESObjectREFR* apRefTarget)
 {
@@ -348,7 +348,7 @@ float AiFormulas_GetSpeechChallangeXP(uint32_t kind, TESObjectREFR* apRefTarget)
         value = fAVDCharismaXPHard_uValue_str;
         break;
     }
-    Handle_BGSObjectInstance_ctor_TESForm instance(apRefTarget, 0);
+    BGSObjectInstance instance(apRefTarget, 0);
     BGSEntryPoint_HandleEntryPoint(0x79, pPlayer_2, &instance, &value);
     return value;
 }
@@ -671,7 +671,7 @@ extern "C" float AiFormulas_AVDeriveMeleeDamage(void* apActor)
 struct Primary
 {
     char pad[0x418];
-    char* component;
+    char* pRace;
 };
 
 bool AVDeriveRegenRate_CheckException_Actor_ActorValueInfo(Primary* self);
@@ -684,7 +684,7 @@ float AiFormulas_AVDeriveRegenRate(void* secondary, void* arg)
     {
         Primary* pactor = (Primary*)((char*)secondary - 0x58);
         if (pactor && !AVDeriveRegenRate_CheckException_Actor_ActorValueInfo(pactor))
-            result = BGSPropertySheet_GetPropertyValue(pactor->component + 0xa8, arg);
+            result = BGSPropertySheet_GetPropertyValue(pactor->pRace + 0xa8, arg);
     }
     return result;
 }
@@ -950,10 +950,10 @@ namespace ns_AiFormulas_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -963,10 +963,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool AiFormulas_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -981,16 +981,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int AiFormulas_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -1011,15 +1011,15 @@ struct Checker {
 
 // A callback's captured state: where the combined answer goes, and the checker.  src: reasoned name
 struct CheckAll {
-    bool* result;
-    Checker* checker;
+    bool* bres;
+    Checker* __this;
 };
 
 // Folds the checker's answer for the item into the result; always continues.
 int AiFormulas_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* item)
 {
     if (item)
-        *state->result &= state->checker->Check(item);
+        *state->bres &= state->__this->Check(item);
     return 1;
 }
 
@@ -1159,10 +1159,10 @@ namespace ns_AiFormulas_lambda_7acc6c16_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1172,10 +1172,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool AiFormulas_lambda_7acc6c16_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -1348,35 +1348,35 @@ void QuickSort_FollowerDist(SortList* arArray, void* arFunctor)
 namespace ns_QuickSort_FollowerDist_BSScrapArrayAllocator {
 
 // An array sorted in place; the element count sits at +0x18.  src: reasoned name
-struct SortedArray {
+struct BSTArray_FollowerDist_BSScrapArrayAllocator {
     char unknown000[0x18];
-    uint32_t size;
+    uint32_t iSize;
 
     void QuickSort_FollowerDist_BSScrapArrayAllocator();
 };
 
-uint32_t ArrayPartitionRecursive_FollowerDist(SortedArray* array, Less* less, uint32_t low, uint32_t high);
-void ArrayQuickSortRecursive_FollowerDist(SortedArray* array, Less* less, uint32_t low, uint32_t high);
+uint32_t ArrayPartitionRecursive_FollowerDist(BSTArray_FollowerDist_BSScrapArrayAllocator* array, Less* less, uint32_t low, uint32_t high);
+void ArrayQuickSortRecursive_FollowerDist(BSTArray_FollowerDist_BSScrapArrayAllocator* array, Less* less, uint32_t low, uint32_t high);
 
 // Quick-sorts the whole array with the given ordering: partition, then sort each side.  src: reasoned name
 template <class Compare>
-inline void SortAll(SortedArray* array, Compare* compare)
+inline void SortAll(BSTArray_FollowerDist_BSScrapArrayAllocator* array, Compare* compare)
 {
-    uint32_t count = array->size;
+    uint32_t count = array->iSize;
     if (count > 1) {
         uint32_t high = count - 1;
         if (0 < high) {
             uint32_t pivot = ArrayPartitionRecursive_FollowerDist(array, compare, 0, high);
             if (0 < pivot)
                 ArrayQuickSortRecursive_FollowerDist(array, compare, 0, pivot - 1);
-            if (pivot < array->size - 1)
+            if (pivot < array->iSize - 1)
                 ArrayQuickSortRecursive_FollowerDist(array, compare, pivot + 1, high);
         }
     }
 }
 
 // Sorts the whole array.
-void SortedArray::QuickSort_FollowerDist_BSScrapArrayAllocator()
+void BSTArray_FollowerDist_BSScrapArrayAllocator::QuickSort_FollowerDist_BSScrapArrayAllocator()
 {
     SortAll(this, &Less());
 }
@@ -1401,22 +1401,22 @@ class BSScrapArrayAllocator {
 extern void BSTArrayBase_ctor(BSTArrayBase*);
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor&, uint32_t, uint32_t);
 
-class Owner : public BSScrapArrayAllocator {
+class BSTArray_FollowerDist_BSScrapArrayAllocator : public BSScrapArrayAllocator {
 public:
-    uint64_t f00;
-    uint64_t f08;
-    uint32_t f10;
+    uint64_t pScrapHeap;
+    uint64_t pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unk14;
     BSTArrayBase base;
 
-    Owner* BSTArray_FollowerDist_BSScrapArrayAllocator_ctor(uint32_t a2, uint32_t a3);
+    BSTArray_FollowerDist_BSScrapArrayAllocator* BSTArray_FollowerDist_BSScrapArrayAllocator_ctor(uint32_t a2, uint32_t a3);
 };
 
-Owner* Owner::BSTArray_FollowerDist_BSScrapArrayAllocator_ctor(uint32_t aiReserveSize, uint32_t aiInitialSize)
+BSTArray_FollowerDist_BSScrapArrayAllocator* BSTArray_FollowerDist_BSScrapArrayAllocator::BSTArray_FollowerDist_BSScrapArrayAllocator_ctor(uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&base);
     uint32_t cap = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
     base.size = 0;
@@ -1453,23 +1453,23 @@ void FollowerDistArrayScrap::BSScrapArray_FollowerDist_dtor()
 
 // @f4 0x14065ea00  bscore/BSTArray.inl:155
 namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_FollowerDist_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_FollowerDist_BSScrapArrayAllocator_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_FollowerDist_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_FollowerDist_BSScrapArrayAllocator_dtor()
+void BSTArray_FollowerDist_BSScrapArrayAllocator::BSTArray_FollowerDist_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -1532,13 +1532,13 @@ extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 
 // Stand-ins (Q5 flagged until include/ has the classes).
 struct Base {
-    uint32_t size;          // +0x00
+    uint32_t iSize;          // +0x00
 };
 
 class Cls {
 public:
-    void* unk00;            // +0x00
-    void* unk08;            // +0x08
+    void* pScrapHeap;            // +0x00
+    void* pBuffer;            // +0x08
     void* unk10;            // +0x10
     Base f18;      // +0x18
 
@@ -1556,12 +1556,12 @@ void Cls::BSTArray_FollowerDist_BSScrapArrayAllocator_InitialSetup(uint32_t aiRe
 {
     FunctorF functor;
     functor.owner = this;
-    f18.size = 0;
+    f18.iSize = 0;
     functor.vtbl = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     uint32_t m = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
     bool ok = BSTArrayBase_InitialReserve(&f18, &functor, m, 0x18);
     if (ok && aiInitialSize != 0) {
-        f18.size = aiInitialSize;
+        f18.iSize = aiInitialSize;
     }
 }
 }   // namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_InitialSetup
@@ -1588,39 +1588,39 @@ void* ActorValue_QAGILITY(LookupSource* source)
 namespace ns_ActorValue_QENDURANCE {
 // ActorValue_QENDURANCE: the pointer at +0xC0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    void*    value;  // C0
+struct ActorValue {
+    uint64_t pABSORB_CHANCE;  // 00
+    uint64_t pACTION_POINTS;  // 08
+    uint64_t pAGGRESSION;  // 10
+    uint64_t pAGILITY;  // 18
+    uint64_t pAIM_STABILITY;  // 20
+    uint64_t pALCHEMY;  // 28
+    uint64_t pANIMATION_MULT;  // 30
+    uint64_t pARMOR_PERKS;  // 38
+    uint64_t pASSISTANCE;  // 40
+    uint64_t pATTACK_DAMAGE_MULT;  // 48
+    uint64_t pBLINDNESS;  // 50
+    uint64_t pBLOCK;  // 58
+    uint64_t pBLOODY_MESS;  // 60
+    uint64_t pBOW_SPEED_BONUS;  // 68
+    uint64_t pBOW_STAGGER_BONUS;  // 70
+    uint64_t pBRAIN_CONDITION;  // 78
+    uint64_t pCARRY_WEIGHT;  // 80
+    uint64_t pCHARISMA;  // 88
+    uint64_t pCOMBAT_HEALTH_REGEN_MULT;  // 90
+    uint64_t pCONFIDENCE;  // 98
+    uint64_t pCRITICAL_CHANCE;  // A0
+    uint64_t pDAMAGE_RESISTANCE;  // A8
+    uint64_t pDEAFNESS;  // B0
+    uint64_t pENCHANTING;  // B8
+    void*    pENDURANCE;  // C0
 };
 
-Inner* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* ActorValue_QENDURANCE()
 {
-    return BSTSingletonImplicit_ActorValue_QInstance()->value;
+    return BSTSingletonImplicit_ActorValue_QInstance()->pENDURANCE;
 }
 }   // namespace ns_ActorValue_QENDURANCE
 
@@ -1628,75 +1628,75 @@ void* ActorValue_QENDURANCE()
 namespace ns_ActorValue_QFATIGUE {
 // ActorValue_QFATIGUE: the pointer at +0x1E0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
-    uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
-    uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
-    void*    value;  // 1E0
+struct ActorValue {
+    uint64_t pABSORB_CHANCE;  // 00
+    uint64_t pACTION_POINTS;  // 08
+    uint64_t pAGGRESSION;  // 10
+    uint64_t pAGILITY;  // 18
+    uint64_t pAIM_STABILITY;  // 20
+    uint64_t pALCHEMY;  // 28
+    uint64_t pANIMATION_MULT;  // 30
+    uint64_t pARMOR_PERKS;  // 38
+    uint64_t pASSISTANCE;  // 40
+    uint64_t pATTACK_DAMAGE_MULT;  // 48
+    uint64_t pBLINDNESS;  // 50
+    uint64_t pBLOCK;  // 58
+    uint64_t pBLOODY_MESS;  // 60
+    uint64_t pBOW_SPEED_BONUS;  // 68
+    uint64_t pBOW_STAGGER_BONUS;  // 70
+    uint64_t pBRAIN_CONDITION;  // 78
+    uint64_t pCARRY_WEIGHT;  // 80
+    uint64_t pCHARISMA;  // 88
+    uint64_t pCOMBAT_HEALTH_REGEN_MULT;  // 90
+    uint64_t pCONFIDENCE;  // 98
+    uint64_t pCRITICAL_CHANCE;  // A0
+    uint64_t pDAMAGE_RESISTANCE;  // A8
+    uint64_t pDEAFNESS;  // B0
+    uint64_t pENCHANTING;  // B8
+    uint64_t pENDURANCE;  // C0
+    uint64_t pENDURANCE_CONDITION;  // C8
+    uint64_t pEXPERIENCE;  // D0
+    uint64_t pHEALTH;  // D8
+    uint64_t pHEAL_RATE_MULT;  // E0
+    uint64_t pIDLE_CHATTER_TIME_MIN;  // E8
+    uint64_t pIDLE_CHATTER_TIME_MAX;  // F0
+    uint64_t pIGNORE_CRIPPLED_LIMBS;  // F8
+    uint64_t pINTELLIGENCE;  // 100
+    uint64_t pINVISIBILITY;  // 108
+    uint64_t pKARMA;  // 110
+    uint64_t pLEFT_ATTACK_CONDITION;  // 118
+    uint64_t pLEFT_ITEM_CHARGE;  // 120
+    uint64_t pLEFT_MOBILITY_CONDITION;  // 128
+    uint64_t pLEFT_WEAPON_SPEED_MULT;  // 130
+    uint64_t pLOCKPICKING;  // 138
+    uint64_t pLUCK;  // 140
+    uint64_t pMASS;  // 148
+    uint64_t pMELEE_DAMAGE;  // 150
+    uint64_t pMORALITY;  // 158
+    uint64_t pMOVEMENT_NOISE_MULT;  // 160
+    uint64_t pNIGHT_EYE_BONUS;  // 168
+    uint64_t pPERCEPTION;  // 170
+    uint64_t pPERCEPTION_CONDITION;  // 178
+    uint64_t pPICKPOCKET;  // 180
+    uint64_t pPOISON_RESISTANCE;  // 188
+    uint64_t pPOWER_ARMOR_BATTERY;  // 190
+    uint64_t pPOWER_ARMOR_HEAD_CONDITION;  // 198
+    uint64_t pPOWER_ARMOR_TORSO_CONDITION;  // 1A0
+    uint64_t pPOWER_ARMOR_LEFT_ARM_CONDITION;  // 1A8
+    uint64_t pPOWER_ARMOR_RIGHT_ARM_CONDITION;  // 1B0
+    uint64_t pPOWER_ARMOR_LEFT_LEG_CONDITION;  // 1B8
+    uint64_t pPOWER_ARMOR_RIGHT_LEG_CONDITION;  // 1C0
+    uint64_t pRAD_HEALTH_MAX;  // 1C8
+    uint64_t pRADS;  // 1D0
+    uint64_t pFATIGUE_AP_MAX;  // 1D8
+    void*    pFATIGUE;  // 1E0
 };
 
-Inner* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* ActorValue_QFATIGUE()
 {
-    return BSTSingletonImplicit_ActorValue_QInstance()->value;
+    return BSTSingletonImplicit_ActorValue_QInstance()->pFATIGUE;
 }
 }   // namespace ns_ActorValue_QFATIGUE
 
@@ -1704,73 +1704,73 @@ void* ActorValue_QFATIGUE()
 namespace ns_ActorValue_QRADS {
 // ActorValue_QRADS: the pointer at +0x1D0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
-    uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
-    uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    void*    value;  // 1D0
+struct ActorValue {
+    uint64_t pABSORB_CHANCE;  // 00
+    uint64_t pACTION_POINTS;  // 08
+    uint64_t pAGGRESSION;  // 10
+    uint64_t pAGILITY;  // 18
+    uint64_t pAIM_STABILITY;  // 20
+    uint64_t pALCHEMY;  // 28
+    uint64_t pANIMATION_MULT;  // 30
+    uint64_t pARMOR_PERKS;  // 38
+    uint64_t pASSISTANCE;  // 40
+    uint64_t pATTACK_DAMAGE_MULT;  // 48
+    uint64_t pBLINDNESS;  // 50
+    uint64_t pBLOCK;  // 58
+    uint64_t pBLOODY_MESS;  // 60
+    uint64_t pBOW_SPEED_BONUS;  // 68
+    uint64_t pBOW_STAGGER_BONUS;  // 70
+    uint64_t pBRAIN_CONDITION;  // 78
+    uint64_t pCARRY_WEIGHT;  // 80
+    uint64_t pCHARISMA;  // 88
+    uint64_t pCOMBAT_HEALTH_REGEN_MULT;  // 90
+    uint64_t pCONFIDENCE;  // 98
+    uint64_t pCRITICAL_CHANCE;  // A0
+    uint64_t pDAMAGE_RESISTANCE;  // A8
+    uint64_t pDEAFNESS;  // B0
+    uint64_t pENCHANTING;  // B8
+    uint64_t pENDURANCE;  // C0
+    uint64_t pENDURANCE_CONDITION;  // C8
+    uint64_t pEXPERIENCE;  // D0
+    uint64_t pHEALTH;  // D8
+    uint64_t pHEAL_RATE_MULT;  // E0
+    uint64_t pIDLE_CHATTER_TIME_MIN;  // E8
+    uint64_t pIDLE_CHATTER_TIME_MAX;  // F0
+    uint64_t pIGNORE_CRIPPLED_LIMBS;  // F8
+    uint64_t pINTELLIGENCE;  // 100
+    uint64_t pINVISIBILITY;  // 108
+    uint64_t pKARMA;  // 110
+    uint64_t pLEFT_ATTACK_CONDITION;  // 118
+    uint64_t pLEFT_ITEM_CHARGE;  // 120
+    uint64_t pLEFT_MOBILITY_CONDITION;  // 128
+    uint64_t pLEFT_WEAPON_SPEED_MULT;  // 130
+    uint64_t pLOCKPICKING;  // 138
+    uint64_t pLUCK;  // 140
+    uint64_t pMASS;  // 148
+    uint64_t pMELEE_DAMAGE;  // 150
+    uint64_t pMORALITY;  // 158
+    uint64_t pMOVEMENT_NOISE_MULT;  // 160
+    uint64_t pNIGHT_EYE_BONUS;  // 168
+    uint64_t pPERCEPTION;  // 170
+    uint64_t pPERCEPTION_CONDITION;  // 178
+    uint64_t pPICKPOCKET;  // 180
+    uint64_t pPOISON_RESISTANCE;  // 188
+    uint64_t pPOWER_ARMOR_BATTERY;  // 190
+    uint64_t pPOWER_ARMOR_HEAD_CONDITION;  // 198
+    uint64_t pPOWER_ARMOR_TORSO_CONDITION;  // 1A0
+    uint64_t pPOWER_ARMOR_LEFT_ARM_CONDITION;  // 1A8
+    uint64_t pPOWER_ARMOR_RIGHT_ARM_CONDITION;  // 1B0
+    uint64_t pPOWER_ARMOR_LEFT_LEG_CONDITION;  // 1B8
+    uint64_t pPOWER_ARMOR_RIGHT_LEG_CONDITION;  // 1C0
+    uint64_t pRAD_HEALTH_MAX;  // 1C8
+    void*    pRADS;  // 1D0
 };
 
-Inner* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* ActorValue_QRADS()
 {
-    return BSTSingletonImplicit_ActorValue_QInstance()->value;
+    return BSTSingletonImplicit_ActorValue_QInstance()->pRADS;
 }
 }   // namespace ns_ActorValue_QRADS
 
@@ -1778,88 +1778,88 @@ void* ActorValue_QRADS()
 namespace ns_ActorValue_QSTRENGTH {
 // ActorValue_QSTRENGTH: the pointer at +0x248 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
-    uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
-    uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
-    uint64_t unk1E0;  // 1E0
-    uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
-    uint64_t unk240;  // 240
-    void*    value;  // 248
+struct ActorValue {
+    uint64_t pABSORB_CHANCE;  // 00
+    uint64_t pACTION_POINTS;  // 08
+    uint64_t pAGGRESSION;  // 10
+    uint64_t pAGILITY;  // 18
+    uint64_t pAIM_STABILITY;  // 20
+    uint64_t pALCHEMY;  // 28
+    uint64_t pANIMATION_MULT;  // 30
+    uint64_t pARMOR_PERKS;  // 38
+    uint64_t pASSISTANCE;  // 40
+    uint64_t pATTACK_DAMAGE_MULT;  // 48
+    uint64_t pBLINDNESS;  // 50
+    uint64_t pBLOCK;  // 58
+    uint64_t pBLOODY_MESS;  // 60
+    uint64_t pBOW_SPEED_BONUS;  // 68
+    uint64_t pBOW_STAGGER_BONUS;  // 70
+    uint64_t pBRAIN_CONDITION;  // 78
+    uint64_t pCARRY_WEIGHT;  // 80
+    uint64_t pCHARISMA;  // 88
+    uint64_t pCOMBAT_HEALTH_REGEN_MULT;  // 90
+    uint64_t pCONFIDENCE;  // 98
+    uint64_t pCRITICAL_CHANCE;  // A0
+    uint64_t pDAMAGE_RESISTANCE;  // A8
+    uint64_t pDEAFNESS;  // B0
+    uint64_t pENCHANTING;  // B8
+    uint64_t pENDURANCE;  // C0
+    uint64_t pENDURANCE_CONDITION;  // C8
+    uint64_t pEXPERIENCE;  // D0
+    uint64_t pHEALTH;  // D8
+    uint64_t pHEAL_RATE_MULT;  // E0
+    uint64_t pIDLE_CHATTER_TIME_MIN;  // E8
+    uint64_t pIDLE_CHATTER_TIME_MAX;  // F0
+    uint64_t pIGNORE_CRIPPLED_LIMBS;  // F8
+    uint64_t pINTELLIGENCE;  // 100
+    uint64_t pINVISIBILITY;  // 108
+    uint64_t pKARMA;  // 110
+    uint64_t pLEFT_ATTACK_CONDITION;  // 118
+    uint64_t pLEFT_ITEM_CHARGE;  // 120
+    uint64_t pLEFT_MOBILITY_CONDITION;  // 128
+    uint64_t pLEFT_WEAPON_SPEED_MULT;  // 130
+    uint64_t pLOCKPICKING;  // 138
+    uint64_t pLUCK;  // 140
+    uint64_t pMASS;  // 148
+    uint64_t pMELEE_DAMAGE;  // 150
+    uint64_t pMORALITY;  // 158
+    uint64_t pMOVEMENT_NOISE_MULT;  // 160
+    uint64_t pNIGHT_EYE_BONUS;  // 168
+    uint64_t pPERCEPTION;  // 170
+    uint64_t pPERCEPTION_CONDITION;  // 178
+    uint64_t pPICKPOCKET;  // 180
+    uint64_t pPOISON_RESISTANCE;  // 188
+    uint64_t pPOWER_ARMOR_BATTERY;  // 190
+    uint64_t pPOWER_ARMOR_HEAD_CONDITION;  // 198
+    uint64_t pPOWER_ARMOR_TORSO_CONDITION;  // 1A0
+    uint64_t pPOWER_ARMOR_LEFT_ARM_CONDITION;  // 1A8
+    uint64_t pPOWER_ARMOR_RIGHT_ARM_CONDITION;  // 1B0
+    uint64_t pPOWER_ARMOR_LEFT_LEG_CONDITION;  // 1B8
+    uint64_t pPOWER_ARMOR_RIGHT_LEG_CONDITION;  // 1C0
+    uint64_t pRAD_HEALTH_MAX;  // 1C8
+    uint64_t pRADS;  // 1D0
+    uint64_t pFATIGUE_AP_MAX;  // 1D8
+    uint64_t pFATIGUE;  // 1E0
+    uint64_t pREFLECT_DAMAGE;  // 1E8
+    uint64_t pRESTORE_CONDITION_RATE;  // 1F0
+    uint64_t pRIGHT_ATTACK_CONDITION;  // 1F8
+    uint64_t pRIGHT_ITEM_CHARGE;  // 200
+    uint64_t pRIGHT_MOBILITY_CONDITION;  // 208
+    uint64_t pROTATION_SPEED_CONDITION;  // 210
+    uint64_t pSHIELD_PERKS;  // 218
+    uint64_t pSHOUT_RECOVERY_MULT;  // 220
+    uint64_t pSNEAK;  // 228
+    uint64_t pSPEECHCRAFT;  // 230
+    uint64_t pSPEED_MULT;  // 238
+    uint64_t pSTAMINA;  // 240
+    void*    pSTRENGTH;  // 248
 };
 
-Inner* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* ActorValue_QSTRENGTH()
 {
-    return BSTSingletonImplicit_ActorValue_QInstance()->value;
+    return BSTSingletonImplicit_ActorValue_QInstance()->pSTRENGTH;
 }
 }   // namespace ns_ActorValue_QSTRENGTH
 
@@ -1910,18 +1910,18 @@ struct Entry
     uint8_t unknown000[0x18];
 };
 
-struct Container
+struct BSTArray_FollowerDist_BSScrapArrayAllocator
 {
     uint8_t unknown000[8];
-    Entry* entries;
+    Entry* pBuffer;
 };
 
 void BSTArrayInternal_SwapElements(const Entry* first, const Entry* second, uint8_t* result, uint32_t size);
 
-void BSTArray_FollowerDist_BSScrapArrayAllocator_Swap(Container* object, uint32_t aiIndex1, uint32_t aiIndex2)
+void BSTArray_FollowerDist_BSScrapArrayAllocator_Swap(BSTArray_FollowerDist_BSScrapArrayAllocator* object, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     uint8_t result[0x18];
-    BSTArrayInternal_SwapElements(&object->entries[aiIndex1], &object->entries[aiIndex2], result, 0x18);
+    BSTArrayInternal_SwapElements(&object->pBuffer[aiIndex1], &object->pBuffer[aiIndex2], result, 0x18);
 }
 }   // namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_Swap
 

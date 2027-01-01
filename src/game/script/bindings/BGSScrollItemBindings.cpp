@@ -68,7 +68,7 @@ struct Type1_10;
 
 struct Member18_Object
 {
-	char data[0x4];
+	char iBits[0x4];
 };
 
 struct Member1c_Object
@@ -79,7 +79,7 @@ struct Member1c_Object
 struct Object
 {
 	char pad00[0x10];
-	Type1_10* p10;
+	Type1_10* pScroll;
 	Member18_Object k18;
 	Member1c_Object k1c;
 };
@@ -87,7 +87,7 @@ struct Object
 struct Type1_10
 {
 	char pad00[0x14];
-	unsigned int u14;
+	unsigned int iFormID;
 };
 
 unsigned char GameScript_WriteFormIDToSave(unsigned __int64, unsigned int);
@@ -95,12 +95,12 @@ unsigned char GameScript_SaveObjectReferenceHandle(unsigned __int64, void*);
 
 unsigned char GameScript_ScrollCastFunctor_SaveImpl(Object* apThis, unsigned __int64 arStorage)
 {
-	Type1_10* p102 = apThis->p10;
+	Type1_10* p102 = apThis->pScroll;
 	unsigned int formID;
 	formID = 0;
 	if (p102)
 	{
-	formID = p102->u14;
+	formID = p102->iFormID;
 	}
 	unsigned char retVal = GameScript_WriteFormIDToSave(arStorage, formID);
 	unsigned __int64 v3;
@@ -144,7 +144,7 @@ struct IVirtualMachine
 {
     virtual ~IVirtualMachine();
 
-    long referenceCount;
+    long uiRefCount;
 };
 
 struct ScriptSystem
@@ -165,10 +165,10 @@ struct ScrollCastFunctor
 {
     void* vtable;
     uint64_t stackId;
-    TESForm* scroll;
+    TESForm* pScroll;
     uint32_t caster;
     uint32_t target;
-    IVirtualMachine* state;
+    IVirtualMachine* pVM;
 
     bool ReadPayload(SaveReader* reader, bool* resolved);
     bool LoadImpl(SaveReader* reader, LoadContext* context, bool& resolved);
@@ -186,7 +186,7 @@ __forceinline bool ScrollCastFunctor::ReadPayload(SaveReader* reader, bool* reso
         if (form && form->formType == 0x1a)
         {
             isScroll = true;
-            scroll = form;
+            pScroll = form;
         }
         else
         {
@@ -202,13 +202,13 @@ bool ScrollCastFunctor::LoadImpl(SaveReader* aStorage, LoadContext*, bool& arDat
 {
     const bool loaded = ReadPayload(aStorage, &arDataValid);
     IVirtualMachine* replacement = BSTSingletonSDMBase_pinstanceS_GameVM->State();
-    IVirtualMachine* previous = state;
+    IVirtualMachine* previous = pVM;
     if (replacement != previous)
     {
         if (replacement)
-            _InterlockedIncrement(&replacement->referenceCount);
-        state = replacement;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0)
+            _InterlockedIncrement(&replacement->uiRefCount);
+        pVM = replacement;
+        if (previous && _InterlockedDecrement(&previous->uiRefCount) == 0)
             delete previous;
     }
     return loaded;
@@ -242,17 +242,17 @@ struct TESObjectREFR;
 
 struct DelayFunctor {
     void* vtable;
-    long refCount;
+    long uiRefCount;
 };
 
-struct FunctorPointer {
-    DelayFunctor* ptr;
-    FunctorPointer(DelayFunctor* p) : ptr(p) {
-        if (p) _InterlockedIncrement(&p->refCount);
+struct BSTSmartPointer_GameScript_DelayFunctor {
+    DelayFunctor* pPtr;
+    BSTSmartPointer_GameScript_DelayFunctor(DelayFunctor* p) : pPtr(p) {
+        if (p) _InterlockedIncrement(&p->uiRefCount);
     }
-    ~FunctorPointer() {
-        DelayFunctor* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_GameScript_DelayFunctor() {
+        DelayFunctor* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             void** vt = static_cast<void**>(p->vtable);
             (reinterpret_cast<void (__fastcall *)(DelayFunctor*, int)>(vt[0]))(p, 1);
         }
@@ -300,7 +300,7 @@ bool latentMem_Scroll_Cast(BSScript::IVirtualMachine* apVM, unsigned int auiStac
         functor = nullptr;
     }
 
-    FunctorPointer smartPtr(reinterpret_cast<DelayFunctor*>(functor));
+    BSTSmartPointer_GameScript_DelayFunctor smartPtr(reinterpret_cast<DelayFunctor*>(functor));
     return GameVM_QueueRenderSafeCall(BSTSingletonSDMBase_pinstanceS_GameVM, &smartPtr);
 }
 
@@ -310,13 +310,13 @@ bool latentMem_Scroll_Cast(BSScript::IVirtualMachine* apVM, unsigned int auiStac
 
 // @f4 0x1413e5e80  game/script/bindings/BGSScrollItemBindings.cpp:175
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 26 as "Scroll".  src: STRING "Scroll"
 void GameScript_BindScrollItemTypeToScript(Holder* holder)
 {
-    holder->sink->Report(26, "Scroll");
+    holder->pPtr->Report(26, "Scroll");
 }
 
 // @f4 0x1413e5fc0  bsmain/BSQueuedResourceCollection.h:216
@@ -519,9 +519,9 @@ public:
 
     const void* vtable;
     char header[0x20];
-    TypeInfo latentReturnType;
+    TypeInfo kRetType;
     char unk30[0x12];
-    bool isLatent;
+    bool bLatent;
 };
 }
 
@@ -536,8 +536,8 @@ ScrollItemLatentNativeFunction2::ScrollItemLatentNativeFunction2(const char* asN
     BSScript_NativeFunction2_ctor_ScrollItem(this, asName, asObjName, apStub, apVM);
     vtable = &BSScript_NativeLatentFunction2_vftable_ScrollItem;
     apVM = TypeInfo(0); // the forwarded argument is dead here and holds the latent return type
-    latentReturnType = apVM;
-    isLatent = true;
+    kRetType = apVM;
+    bLatent = true;
 }
 }
 }   // namespace ns_BSScript_NativeLatentFunction2_ctor_ScrollItem
@@ -569,7 +569,7 @@ namespace ns_GameScript_ScrollCastFunctor_dtor {
 // An object holding a counted pointer at +0x20.  src: reasoned name
 struct ScrollCastFunctor {
     char unknown000[0x20];
-    RefObject* object;
+    RefObject* pVM;
 
     void GameScript_ScrollCastFunctor_dtor();
 };
@@ -579,7 +579,7 @@ void GameScript_DelayFunctor_dtor(ScrollCastFunctor* holder);
 // Drops the held reference, then finishes the teardown.
 void ScrollCastFunctor::GameScript_ScrollCastFunctor_dtor()
 {
-    if (RefObject* held = object) {
+    if (RefObject* held = pVM) {
         if (_InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -743,36 +743,36 @@ struct TypeInfo
 };
 
 // A script variable: a type word and a value word. Releases its contents when it goes out of scope.
-struct VariableCopy
+struct BSScript_Variable
 {
 	enum { kRawTypeBool = 5 };
 
 	// Builds a boolean variable.
-	explicit VariableCopy(int abValue)
+	explicit BSScript_Variable(int abValue)
 	{
 		uiValue = 0;
-		kType = TypeInfo(kRawTypeBool);
+		VarType = TypeInfo(kRawTypeBool);
 		SetBool(static_cast<uint8_t>(abValue));
 	}
 
-	~VariableCopy() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+	~BSScript_Variable() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
 
 	// Stores a boolean when the variable has the boolean type.
 	void SetBool(uint8_t abValue)
 	{
-		if (kType.BSScript_TypeInfo_GetRawType() == kRawTypeBool)
+		if (VarType.BSScript_TypeInfo_GetRawType() == kRawTypeBool)
 			uiValue = abValue != 0;
 	}
 
 	// Takes over the other variable's contents by exchanging them with its own.
-	VariableCopy& operator=(VariableCopy&& arOther)
+	BSScript_Variable& operator=(BSScript_Variable&& arOther)
 	{
-		std::swap(arOther.kType, kType);
+		std::swap(arOther.VarType, VarType);
 		std::swap(arOther.uiValue, uiValue);
 		return *this;
 	}
 
-	TypeInfo kType;  // 00
+	TypeInfo VarType;  // 00
 	uint64_t uiValue;          // 08
 };
 
@@ -785,13 +785,13 @@ Actor* BSScript_TypeTraits_ScrollItem_ExtractFromVariable(const LocalVariable& a
 bool BSScript_NativeFunction2_StubHandler_CallStub_ScrollItem(LocalVariable& arSelf,
 	bool (*apStub)(IVirtualMachine*, unsigned int, Actor*, Param1*, Param2*),
 	Param1* p1, Param2* p2,
-	VirtualMachine* apVM, unsigned int auiStackID, VariableCopy& arRetValue)
+	VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Actor* pSelf = BSScript_TypeTraits_ScrollItem_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine*>(apVM));
 	bool bSuccess = false;
 	if (pSelf) {
 		bSuccess = true;
-		VariableCopy kResult(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf, p1, p2));
+		BSScript_Variable kResult(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf, p1, p2));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -1032,12 +1032,12 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    BSFile* handle;
+    BSFile* pStub;
 };
 
 bool TESFile::BSScript_NativeFunction2_HasStub_ScrollItem()
 {
-    return handle != 0;
+    return pStub != 0;
 }
 
 // @f4 0x1413e6a50  game/script/bindings/BGSScrollItemBindings.cpp:42
@@ -1072,7 +1072,7 @@ class Stack;
 
 class Variable {
 public:
-    uint64_t type;
+    uint64_t VarType;
     union {
         int32_t i;
         uint32_t u;
@@ -1080,20 +1080,20 @@ public:
         bool b;
         void* p;
         uint64_t raw;
-    } value;
+    } uiValue;
 };
 
 class StackFrame {
 public:
-    Stack* parent;
-    void* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
+    Stack* rkParent;
+    void* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
     void* instructions;
     uint32_t instructionCount;
     uint32_t ip;
-    uint64_t extra;
-    uint32_t size;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 } // namespace BSScript
@@ -1114,7 +1114,7 @@ public:
     bool MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result, const StackFrame& frame) const;
 
     uint64_t vtable_placeholder[9];
-    void* callback;
+    void* pStub;
 };
 
 } // namespace BSScript
@@ -1127,10 +1127,10 @@ bool BSScript::NativeFunction2<ScrollItem, bool, TESObjectREFR*, TESObjectREFR*>
     BSScript::Variable& arRetVal,
     const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    TESObjectREFR* p1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint), arVM) : nullptr;
-    TESObjectREFR* p2 = 1 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, uipageHint), arVM) : nullptr;
-    return BSScript_NativeFunction2_StubHandler_CallStub_ScrollItem(arSelf, callback, p1, p2, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    TESObjectREFR* p1 = 0 < arStackFrame.uiSize ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint), arVM) : nullptr;
+    TESObjectREFR* p2 = 1 < arStackFrame.uiSize ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 1, uipageHint), arVM) : nullptr;
+    return BSScript_NativeFunction2_StubHandler_CallStub_ScrollItem(arSelf, pStub, p1, p2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_ScrollItem
 

@@ -90,33 +90,33 @@ extern "C" void* hkContainerHeapAllocator_s_alloc;
 extern "C" void hkbBlendingTransitionEffect_deactivate(void*, void*);
 
 struct hkArray {
-    hkQsTransformf* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+    hkQsTransformf* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 
     void clear()
     {
-        size = 0;
-        if (capacityAndFlags >= 0) {
-            ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->bufFree(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(hkQsTransformf));
+        m_size = 0;
+        if (m_capacityAndFlags >= 0) {
+            ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(hkQsTransformf));
         }
-        data = 0;
-        capacityAndFlags = (int32_t)0x80000000;
+        m_data = 0;
+        m_capacityAndFlags = (int32_t)0x80000000;
     }
 };
 
 struct hkbExtrapolatingTransitionEffect {
     uint8_t pad0[0x270];
-    hkArray arr1;
-    hkArray arr2;
+    hkArray m_pose;
+    hkArray m_additivePose;
 
     void hkbExtrapolatingTransitionEffect_deactivate(void* ctx);
 };
 
 void hkbExtrapolatingTransitionEffect::hkbExtrapolatingTransitionEffect_deactivate(void* context)
 {
-    arr1.clear();
-    arr2.clear();
+    m_pose.clear();
+    m_additivePose.clear();
     hkbBlendingTransitionEffect_deactivate(this, context);
 }
 }   // namespace ns_hkbExtrapolatingTransitionEffect_deactivate
@@ -153,12 +153,12 @@ struct hkbExtrapolatingTransitionEffect
     uint8_t pad0[0x50];
     unsigned char m50; // +0x50
     uint8_t pad51[0x47];
-    void* m98; // +0x98
-    void* ma0; // +0xa0
+    void* m_fromGenerator; // +0x98
+    void* m_toGenerator; // +0xa0
     uint8_t pada8[0x140];
     unsigned char m1e8; // +0x1e8
     uint8_t pad1e9[0x9f];
-    int m288; // +0x288
+    int m_additivePose_m_size; // +0x288
 };
 
 struct hkbContext
@@ -185,9 +185,9 @@ void hkbGenerator_computePartitionInfo(void*, void*, void*);
 void hkbExtrapolatingTransitionEffect_computePartitionInfo(hkbExtrapolatingTransitionEffect* apArg1, void* activeChildren, hkbContext* context)
 {
     hkbGenerator_computePartitionInfo(apArg1, activeChildren, context);
-    if (apArg1->m98 != apArg1->ma0)
+    if (apArg1->m_fromGenerator != apArg1->m_toGenerator)
     {
-        if (apArg1->m288 > 0)
+        if (apArg1->m_additivePose_m_size > 0)
         {
             hkbGeneratorPartitionInfo_mergePartitionInfos(&apArg1->m50, context->m_character->m_setup->m_animationSkeleton, &apArg1->m1e8);
         }
@@ -202,13 +202,13 @@ struct hkbExtrapolatingTransitionEffect;
 struct hkbExtrapolatingTransitionEffect
 {
     uint8_t pad0[0x2a4];
-    unsigned char m2a4; // +0x2a4
+    unsigned char m_isFromGeneratorActive; // +0x2a4
 };
 
 
 bool hkbExtrapolatingTransitionEffect_canRecycleOutput(const hkbExtrapolatingTransitionEffect* apArg1)
 {
-    return (apArg1->m2a4 != 0);
+    return (apArg1->m_isFromGeneratorActive != 0);
 }
 }   // namespace ns_hkbExtrapolatingTransitionEffect_canRecycleOutput
 
@@ -220,24 +220,24 @@ namespace ns_hkbExtrapolatingTransitionEffect_isDone {
 struct hkbExtrapolatingTransitionEffect
 {
     uint8_t unk000[0x98];
-    void* boundObject98;
-    void* boundObjectA0;
+    void* m_fromGenerator;
+    void* m_toGenerator;
     uint8_t unkA8[0x130 - 0xA8];
-    float unk130;
-    float unk134;
+    float m_timeRemaining;
+    float m_timeInTransition;
     uint8_t unk138[0x2A4 - 0x138];
-    uint8_t flag2A4;
+    uint8_t m_isFromGeneratorActive;
 };
 
 bool hkbExtrapolatingTransitionEffect_isDone(hkbExtrapolatingTransitionEffect* effect)
 {
-    if (effect->unk134 <= 0.0f)
+    if (effect->m_timeInTransition <= 0.0f)
         goto LABEL_FALSE;
-    if (effect->boundObject98 != effect->boundObjectA0)
+    if (effect->m_fromGenerator != effect->m_toGenerator)
     {
-        if (!(effect->unk130 <= 0.0f))
+        if (!(effect->m_timeRemaining <= 0.0f))
             goto LABEL_FALSE;
-        if (effect->flag2A4 != 0)
+        if (effect->m_isFromGeneratorActive != 0)
             goto LABEL_FALSE;
     }
     return true;
@@ -268,7 +268,7 @@ public:
 class hkbNode {
     char m_pad[0x43];
 public:
-    char m_tag;
+    char m_type;
     char m_pad2[0x34];
     hkbGeneratorSyncInfo* m_syncInfo;
 };
@@ -290,7 +290,7 @@ hkbGeneratorSyncInfo const& hkbExtrapolatingTransitionEffect::getFromGeneratorSy
 {
     if (m_isFromGeneratorActive != 0) {
         hkbNode* node = m_fromGenerator;
-        unsigned char tag = static_cast<unsigned char>(node->m_tag - '0');
+        unsigned char tag = static_cast<unsigned char>(node->m_type - '0');
         hkbGeneratorSyncInfo* syncInfo;
         if (tag <= 15)
             syncInfo = node->m_syncInfo;

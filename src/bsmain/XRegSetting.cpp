@@ -59,7 +59,7 @@ struct RegSettingCollection
     uint64_t unkF8;
     uint64_t unk100;
     uint64_t unk108;
-    HKEY key;
+    HKEY pHandle;
 };
 
 uint32_t Setting_DataSize(Setting* value);
@@ -72,11 +72,11 @@ bool RegSettingCollection_WriteSetting(RegSettingCollection* keyObj, Setting& ar
 
     if (pkey != 0)
     {
-        bool bopen = (keyObj->key == 0);
+        bool bopen = (keyObj->pHandle == 0);
         if (bopen)
             keyObj->Open(true);
 
-        if (keyObj->key != 0)
+        if (keyObj->pHandle != 0)
         {
             uint32_t isize = Setting_DataSize(&arSetting);
             uint32_t dwtype = Setting_DataType(pkey);
@@ -87,7 +87,7 @@ bool RegSettingCollection_WriteSetting(RegSettingCollection* keyObj, Setting& ar
                 ptempKey[0] = 's';
                 pkey = ptempKey;
             }
-            bres = RegSetValueExA(keyObj->key, pkey, 0, dwtype, (const BYTE*)&arSetting.uValue, isize) == ERROR_SUCCESS;
+            bres = RegSetValueExA(keyObj->pHandle, pkey, 0, dwtype, (const BYTE*)&arSetting.uValue, isize) == ERROR_SUCCESS;
         }
 
         if (bopen)
@@ -102,7 +102,7 @@ bool RegSettingCollection_WriteSetting(RegSettingCollection* keyObj, Setting& ar
 struct RegSettingCollection {
     void* vtable;
     char keyName[264];
-    HKEY handle;
+    HKEY pHandle;
     bool Open(bool bWrite);
 };
 bool RegSettingCollection::Open(bool bWrite)
@@ -110,9 +110,9 @@ bool RegSettingCollection::Open(bool bWrite)
     DWORD dwthrowAway;
     bool bres = false;
     if (bWrite)
-        bres = RegCreateKeyExA(HKEY_LOCAL_MACHINE, keyName, 0, 0, 0, KEY_ALL_ACCESS, 0, &handle, &dwthrowAway) == 0;
+        bres = RegCreateKeyExA(HKEY_LOCAL_MACHINE, keyName, 0, 0, 0, KEY_ALL_ACCESS, 0, &pHandle, &dwthrowAway) == 0;
     else
-        bres = RegOpenKeyExA(HKEY_LOCAL_MACHINE, keyName, 0, KEY_ALL_ACCESS, &handle) == 0;
+        bres = RegOpenKeyExA(HKEY_LOCAL_MACHINE, keyName, 0, KEY_ALL_ACCESS, &pHandle) == 0;
     return bres;
 }
 

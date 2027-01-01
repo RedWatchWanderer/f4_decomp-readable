@@ -83,7 +83,7 @@ public:
     uint64_t unk0f0;
     uint64_t unk0f8;
     uint64_t m_spCollisionObject_m_pObject;
-    uint64_t uiFlags;                              // +0x108
+    uint64_t m_uFlags;                              // +0x108
     uint64_t uiUserData;
     uint64_t unk118;
     uint64_t unk120;
@@ -919,7 +919,7 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float afWindMagnitude, 
     }
 
     BSTriShape* pnewGeometry = BSGraphics::Utility::CreateTriShape(2000, pIndices, 4000, pPositions, pTexCoords, pColors, 0, 0, 0, 0, 0, 0, 0, 0, 0, false);
-    pnewGeometry->uiFlags |= 0x800;
+    pnewGeometry->m_uFlags |= 0x800;
     pnewGeometry->fAlpha = 1.0f;
 
     MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pPositions);

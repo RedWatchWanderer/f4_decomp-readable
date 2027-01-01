@@ -9,12 +9,12 @@
 // @f4 0x141f77f60  Havok/physics/constraint/data/wheelfriction/hkpWheelFrictionConstraintData.cpp:29
 struct Object {
     uint8_t unk00[0xd8];
-    void* unkD8;
+    void* m_atoms_m_friction_m_axle;
 };
 
 bool* hkpWheelFrictionConstraintData_isValid(Object* object, bool* out)
 {
-    *out = object->unkD8 != 0;
+    *out = object->m_atoms_m_friction_m_axle != 0;
     return out;
 }
 
@@ -45,15 +45,15 @@ class hkpConstraintData
 public:
     struct RuntimeInfo
     {
-        uint32_t unknown000;
-        uint32_t unknown004;
+        uint32_t m_sizeOfExternalRuntime;
+        uint32_t m_numSolverResults;
     };
 };
 
 void hkpWheelFrictionConstraintData_getRuntimeInfo(const hkpWheelFrictionConstraintData* object, hkBool wantRuntime, hkpConstraintData::RuntimeInfo& infoOut)
 {
-    infoOut.unknown004 = 0;
-    infoOut.unknown000 = (wantRuntime != 0);
+    infoOut.m_numSolverResults = 0;
+    infoOut.m_sizeOfExternalRuntime = (wantRuntime != 0);
 }
 }   // namespace ns_hkpWheelFrictionConstraintData_getRuntimeInfo
 

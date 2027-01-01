@@ -22,9 +22,9 @@ struct hkbEvent {
 class hkbEventQueue {
 public:
   hkbEvent *m_data;
-  int m_capacity, m_head, m_tail, m_numElements;
+  int m_capacity, m_head, m_tail, m_queue_m_elementsInUse;
   hkbEventQueue()
-      : m_data(0), m_capacity(0), m_head(0), m_tail(0), m_numElements(0) {}
+      : m_data(0), m_capacity(0), m_head(0), m_tail(0), m_queue_m_elementsInUse(0) {}
   ~hkbEventQueue() {
     if (m_capacity)
       hkMemHeapBlockFree(m_data, m_capacity);
@@ -32,13 +32,13 @@ public:
   void clear() {
     m_head = 0;
     m_tail = 0;
-    m_numElements = 0;
+    m_queue_m_elementsInUse = 0;
   }
   hkbEvent dequeue() {
     hkbEvent e = m_data[m_head];
     if (++m_head == m_capacity)
       m_head = 0;
-    --m_numElements;
+    --m_queue_m_elementsInUse;
     return e;
   }
   void enqueueAll(hkbEventQueue &);
@@ -180,7 +180,7 @@ void BShkbAnimationGraph::UseContextEventQueue(const hkbContext &arContext,
   hkbEventQueue heqtempQueue;
   if (sphkbBehaviorGraph->m_isActive) {
     BSAutoLock<BSSpinLock> lock(SwapDataLock);
-    for (unsigned short us = 0; queue->m_numElements && us < 5; ++us) {
+    for (unsigned short us = 0; queue->m_queue_m_elementsInUse && us < 5; ++us) {
       if (apEventQueue)
         heqtempQueue.enqueueAll(*queue);
       hkbUtils::removeDuplicateEvents(*queue);
@@ -189,9 +189,9 @@ void BShkbAnimationGraph::UseContextEventQueue(const hkbContext &arContext,
     }
   } else if (apEventQueue)
     heqtempQueue.enqueueAll(*queue);
-  if (queue->m_numElements)
+  if (queue->m_queue_m_elementsInUse)
     queue->clear();
-  while (heqtempQueue.m_numElements && apEventQueue) {
+  while (heqtempQueue.m_queue_m_elementsInUse && apEventQueue) {
     hkbEvent hetempEvent = heqtempQueue.dequeue();
     if (static_cast<unsigned>(hetempEvent.m_id) < pProjectDBData->EventNamesA.size) {
       BSFixedString payload(

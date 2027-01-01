@@ -232,7 +232,7 @@ struct BGSProcessParams {
 };
 class BGSProcessContext {
 public:
-  BGSProcessParams *pData;
+  BGSProcessParams *rParams;
 };
 class IPackageDataAIWorldLocationHandle;
 class BGSProcedureTravelExecState {
@@ -261,7 +261,7 @@ extern bool Actor_SetPathfindingGoal_BSTSmartPointer(Actor *, const RequestPtr<B
 
 // src: PC_PDB_2019 0x140703940
 void BGSProcedureTravelExecState::ProcessNonHighFlight(BGSProcessContext &arContext) {
-  Actor *ractor = arContext.pData->rProcessingActor;
+  Actor *ractor = arContext.rParams->rProcessingActor;
   RequestPtr<BSPathingRequest> spcurRequest;
   Actor_GetCurrentPathingRequest(ractor, spcurRequest);
   if (spRequest.ptr && spRequest.ptr == spcurRequest.ptr) {
@@ -353,9 +353,9 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 struct SmartPtr;
 bool ResolveHandle(const unsigned *, SmartPtr &);
 struct SmartPtr {
-    TESObjectREFR *p;
-    __forceinline SmartPtr(const unsigned *ahHandle) : p(0) { ResolveHandle(ahHandle, *this); }
-    ~SmartPtr() { if (p) p->DecRefCount(); }
+    TESObjectREFR *m_pObject;
+    __forceinline SmartPtr(const unsigned *ahHandle) : m_pObject(0) { ResolveHandle(ahHandle, *this); }
+    ~SmartPtr() { if (m_pObject) m_pObject->DecRefCount(); }
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -489,8 +489,8 @@ class BGSProcessContext {
 public:
     void SetNodeSucceeded();
     struct ActorData {
-        Actor *pActor;
-    } *pData;
+        Actor *rProcessingActor;
+    } *rParams;
 };
 
 class BGSProcedureBase {
@@ -530,7 +530,7 @@ extern float fAIMoveDistanceToRecalcTravelPath_uValue_str;
 
 // src: PC_PDB_2019 0x140703d40
 void BGSProcedureTravelExecState::ProcessMiddleHigh(BGSProcessContext &arContext, bool abRideHorse) {
-    Actor *pActor = arContext.pData->pActor;
+    Actor *pActor = arContext.rParams->rProcessingActor;
     bNewPackage = false;
     AIProcess *process = pActor->process;
     if (!process || !AIProcess_GetPackageThatIsRunning_2(process))
@@ -584,8 +584,8 @@ void BGSProcedureTravelExecState::ProcessMiddleHigh(BGSProcessContext &arContext
             }
             SmartPtr spdestRef(pDestination->GetAsRef().Raw());
             Actor *pTargetActor = 0;
-            if (spdestRef.p)
-                pTargetActor = spdestRef.p->formType == 0x41 ? static_cast<Actor *>(spdestRef.p) : 0;
+            if (spdestRef.m_pObject)
+                pTargetActor = spdestRef.m_pObject->formType == 0x41 ? static_cast<Actor *>(spdestRef.m_pObject) : 0;
             bool bTargetIsActor;
             if (pTargetActor) bTargetIsActor = true; else bTargetIsActor = false;
             const NiPoint3 &loc = pDestination->GetLocationCoord();
@@ -1029,7 +1029,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray unk08;
+    ParameterArray Parameters;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

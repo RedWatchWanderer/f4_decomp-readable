@@ -1776,7 +1776,7 @@ public:
 
 class hknpMotionManager {
 public:
-    unsigned char m_motionSlots[8];
+    unsigned char m_bodyManager[8];
     hkArray<hknpMotion> m_motions;
     unsigned char m_remainingState[0x30];
 };
@@ -3370,15 +3370,15 @@ struct hknpBodyId
 
 struct hknpCollisionFlags
 {
-    unsigned int m_value;
+    unsigned int m_storage;
 
-    unsigned int get() { m_value &= 0xfffffff0u; return m_value; }
+    unsigned int get() { m_storage &= 0xfffffff0u; return m_storage; }
 };
 
 struct hknpBody
 {
     unsigned char m_padding00_40[0x40];
-    unsigned int m_collisionFlags;
+    unsigned int m_flags;
     unsigned char m_padding44_90[0x90 - 0x44];
 };
 
@@ -3435,7 +3435,7 @@ public:
     unsigned char m_base[0x10];
     hknpBodyManager m_bodyManager;
     unsigned char m_mid[0x178 - 0x10 - sizeof(hknpBodyManager)];
-    hknpBroadPhase* m_signal;
+    hknpBroadPhase* m_broadPhase;
     unsigned char m_mid2[0x538 - 0x178 - sizeof(hknpBroadPhase*)];
     hkSignal2<hknpWorld*, hknpBodyId> m_bodySpuFlagsChangedSignal;
     unsigned char m_mid3[0x690 - 0x538 - sizeof(hkSignal2<hknpWorld*, hknpBodyId>)];
@@ -3451,11 +3451,11 @@ void hknpWorld::enableBodyFlags(hknpBodyId bodyId, hknpCollisionFlags enabledFla
     hknpWriteAccessGuard guard(m_threadSafetyCheck);
     unsigned int enabled = enabledFlags.get();
     hknpBody& body = m_bodyManager.m_bodies[bodyId.m_value];
-    unsigned int oldFlags = body.m_collisionFlags;
+    unsigned int oldFlags = body.m_flags;
     if ((oldFlags & enabled) != enabled)
     {
-        body.m_collisionFlags = oldFlags | enabled;
-        m_signal->fire(&bodyId, 1);
+        body.m_flags = oldFlags | enabled;
+        m_broadPhase->fire(&bodyId, 1);
         if (cacheBehavior == REBUILD_CACHES)
             rebuildBodyCollisionCaches(bodyId);
         m_bodySpuFlagsChangedSignal.fire(this, bodyId);
@@ -3472,15 +3472,15 @@ struct hknpBodyId
 
 struct hknpCollisionFlags
 {
-    unsigned int m_value;
+    unsigned int m_storage;
 
-    unsigned int get() { m_value &= 0xfffffff0u; return m_value; }
+    unsigned int get() { m_storage &= 0xfffffff0u; return m_storage; }
 };
 
 struct hknpBody
 {
     unsigned char m_padding00_40[0x40];
-    unsigned int m_collisionFlags;
+    unsigned int m_flags;
     unsigned char m_padding44_90[0x90 - 0x44];
 };
 
@@ -3537,7 +3537,7 @@ public:
     unsigned char m_base[0x10];
     hknpBodyManager m_bodyManager;
     unsigned char m_mid[0x178 - 0x10 - sizeof(hknpBodyManager)];
-    hknpBroadPhase* m_signal;
+    hknpBroadPhase* m_broadPhase;
     unsigned char m_mid2[0x538 - 0x178 - sizeof(hknpBroadPhase*)];
     hkSignal2<hknpWorld*, hknpBodyId> m_bodySpuFlagsChangedSignal;
     unsigned char m_mid3[0x690 - 0x538 - sizeof(hkSignal2<hknpWorld*, hknpBodyId>)];
@@ -3553,11 +3553,11 @@ void hknpWorld::disableBodyFlags(hknpBodyId bodyId, hknpCollisionFlags disabledF
     hknpWriteAccessGuard guard(m_threadSafetyCheck);
     unsigned int disabled = disabledFlags.get();
     hknpBody& body = m_bodyManager.m_bodies[bodyId.m_value];
-    unsigned int oldFlags = body.m_collisionFlags;
+    unsigned int oldFlags = body.m_flags;
     if (oldFlags & disabled)
     {
-        body.m_collisionFlags = oldFlags & ~disabled;
-        m_signal->fire(&bodyId, 1);
+        body.m_flags = oldFlags & ~disabled;
+        m_broadPhase->fire(&bodyId, 1);
         if (cacheBehavior == REBUILD_CACHES)
             rebuildBodyCollisionCaches(bodyId);
         m_bodySpuFlagsChangedSignal.fire(this, bodyId);
@@ -5324,7 +5324,7 @@ protected:
     // src: PC_PDB_2019 0x1414b98c0 (body of the kept copy)
     __forceinline void setScheduledBodyFlags(hknpBodyId bodyId, ScheduledBodyFlags flags)
     {
-        int& changeIndex = m_bodyIdToScheduledBodyChange[bodyId.value()];
+        int& changeIndex = m_scheduledBodyChangeIndices[bodyId.value()];
         ScheduledBodyChange* change;
         if (changeIndex != 0x7fffffff)
         {
@@ -5342,13 +5342,13 @@ protected:
 
 public:
     hknpWorld* m_world;                                        // 0x00
-    hknpMotionManager* m_unk08;                                        // 0x08
+    hknpMotionManager* m_motionManager;                                        // 0x08
     hkArray<hknpBody> m_bodies;                           // 0x10
     hkUint8 m_pad20[0x28 - 0x20];
-    hkArray<hkAabb16> m_aabbs;                            // 0x28
+    hkArray<hkAabb16> m_previousAabbs;                            // 0x28
     hkUint8 m_pad38[0x88 - 0x38];
     hkArray<ScheduledBodyChange> m_scheduledBodyChanges;  // 0x88
-    hkArray<int> m_bodyIdToScheduledBodyChange;           // 0x98
+    hkArray<int> m_scheduledBodyChangeIndices;           // 0x98
 };
 
 struct hknpDeactivationState
@@ -5434,7 +5434,7 @@ void hknpWorld::rebuildBodyCollisionCaches(hknpBodyId bodyId)
     }
 
     // Q14: __restrict on the AABB pointer tells the optimizer the stores cannot alias bodyId or body.m_flags
-    hkAabb16* __restrict aabb = &m_bodyManager.m_aabbs[bodyId.value()];
+    hkAabb16* __restrict aabb = &m_bodyManager.m_previousAabbs[bodyId.value()];
     if (!hkAabb16_isEmpty(*aabb))
     {
         hkAabb16_setEmpty(aabb);
@@ -5538,7 +5538,7 @@ protected:
     // src: PC_PDB_2019 0x1414b98c0 (the body of the kept copy)
     __forceinline void setScheduledBodyFlags(hknpBodyId bodyId, ScheduledBodyFlags flags)
     {
-        int& changeIndex = m_bodyIdToScheduledBodyChange[bodyId.value()];
+        int& changeIndex = m_scheduledBodyChangeIndices[bodyId.value()];
         ScheduledBodyChange* change;
         if (changeIndex != 0x7fffffff)
         {
@@ -5556,11 +5556,11 @@ protected:
 
 public:
     hknpWorld* m_world;                                        // 0x00
-    hknpMotionManager* m_unk08;                                        // 0x08
+    hknpMotionManager* m_motionManager;                                        // 0x08
     hkArray<hknpBody> m_bodies;                           // 0x10
     hkUint8 m_pad20[0x88 - 0x20];
     hkArray<ScheduledBodyChange> m_scheduledBodyChanges;  // 0x88
-    hkArray<int> m_bodyIdToScheduledBodyChange;           // 0x98
+    hkArray<int> m_scheduledBodyChangeIndices;           // 0x98
 };
 
 // src: reasoned (one 16-byte entry per motion in the deactivation manager)

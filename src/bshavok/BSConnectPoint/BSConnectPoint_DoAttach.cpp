@@ -25,18 +25,18 @@ class NiNode : public NiAVObject
 class NiControllerSequence : public NiRefObject
 {
   public:
-    BSFixedString name;
+    BSFixedString m_kName;
     char playbackData[0x48];
-    class NiControllerManager* owner;
+    class NiControllerManager* m_pkOwner;
 };
 class NiControllerManager
 {
   public:
     char controllerData[0x50];
-    NiControllerSequence** sequences;
-    unsigned short capacity, size;
+    NiControllerSequence** m_kSequenceArray_m_pBase;
+    unsigned short m_kSequenceArray_m_usMaxSize, size;
     char animationData[0xc0 - 0x5c];
-    NiDefaultAVObjectPalette* palette;
+    NiDefaultAVObjectPalette* m_spObjectPalette;
     static NiControllerManager* GetNiControllerManager(const NiObjectNET*);
     NiControllerManager(NiAVObject*, bool);
     static void* operator new(size_t);
@@ -53,14 +53,14 @@ namespace BSConnectPoint
 {
 struct ConnectData
 {
-    NiNode* target;
-    NiNode* source;
-    const char* suffix;
-    unsigned id;
-    NiNode* GetSource() const { return source; }
-    NiNode* GetTarget() const { return target; }
-    const char* GetSuffix() const { return suffix; }
-    unsigned char GetIndex() const { return !suffix ? 0 : (unsigned char)_strtoi64(suffix, 0, 10); }
+    NiNode* pParent;
+    NiNode* pChild;
+    const char* pSuffix;
+    unsigned uiSourceFormID;
+    NiNode* GetSource() const { return pChild; }
+    NiNode* GetTarget() const { return pParent; }
+    const char* GetSuffix() const { return pSuffix; }
+    unsigned char GetIndex() const { return !pSuffix ? 0 : (unsigned char)_strtoi64(pSuffix, 0, 10); }
 };
 class Parent : public BSIntrusiveRefCounted
 {
@@ -154,9 +154,9 @@ class ConnectPointName
 };
 struct SearchChild
 {
-    const ConnectData& data;
-    ParentPtr& parent;
-    Parents*& parents;
+    const ConnectData& arData;
+    ParentPtr& spparent;
+    Parents*& pparents;
 };
 class ChildOrigin : public NiRefObject
 {
@@ -226,7 +226,7 @@ bool DoAttach(const ConnectData& arData, const Children& arChildren)
             if (arChildren.bSkinned && root)
             {
                 unsigned char index = arData.GetIndex();
-                SkinAttach(arData.GetSource(), root, arData.id, index);
+                SkinAttach(arData.GetSource(), root, arData.uiSourceFormID, index);
                 attached = true;
             }
             Parent* parent = spparent.pPtr;
@@ -268,12 +268,12 @@ bool DoAttach(const ConnectData& arData, const Children& arChildren)
                     to = new NiControllerManager(root, false);
                 for (unsigned i = 0; i < from->size; ++i)
                 {
-                    NiControllerSequence* seq = from->sequences[i];
-                    seq->owner = 0;
-                    to->AddSequence(seq, seq->name, true);
+                    NiControllerSequence* seq = from->m_kSequenceArray_m_pBase[i];
+                    seq->m_pkOwner = 0;
+                    to->AddSequence(seq, seq->m_kName, true);
                 }
-                if (to->palette)
-                    RecurseAndAddObjectsToPalette(arData.GetSource(), to->palette);
+                if (to->m_spObjectPalette)
+                    RecurseAndAddObjectsToPalette(arData.GetSource(), to->m_spObjectPalette);
             }
         }
         ReleaseParent(spparent);

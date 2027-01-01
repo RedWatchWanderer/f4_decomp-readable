@@ -11,8 +11,8 @@ namespace AS3
 
 struct RootDesc
 {
-    void* pObject;          // 0x00
-    unsigned int Count;     // 0x08
+    void* pRootHead;          // 0x00
+    unsigned int nRoots;     // 0x08
     unsigned int Unk0C;     // 0x0C
 };
 
@@ -31,7 +31,7 @@ unsigned __int64 RefCountCollector<N>::GetRootsCount(unsigned int uptoGen) const
 {
     unsigned __int64 total = 0;
     for (unsigned int i = 0; i <= uptoGen; ++i)
-        total += Roots[i].Count;
+        total += Roots[i].nRoots;
     return total;
 }
 

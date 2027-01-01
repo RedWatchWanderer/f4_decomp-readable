@@ -14133,16 +14133,16 @@ extern "C" void BSTaskletManager_dtor(void* self);
 struct BSWin32TaskletManager {
     void* vtable;
     uint8_t unk08[0x78];
-    uint8_t critSection[0x28];
+    uint8_t QueueLock[0x28];
     uint8_t unkA8[0x400];
-    void* handle;
+    void* StartSemaphore;
 };
 
 extern "C" void BSWin32TaskletManager_dtor(BSWin32TaskletManager* self)
 {
     self->vtable = &BSWin32TaskletManager_vftable;
-    reinterpret_cast<void(__stdcall*)(void*)>(imp_CloseHandle)(self->handle);
-    reinterpret_cast<void(__stdcall*)(void*)>(imp_DeleteCriticalSection)(self->critSection);
+    reinterpret_cast<void(__stdcall*)(void*)>(imp_CloseHandle)(self->StartSemaphore);
+    reinterpret_cast<void(__stdcall*)(void*)>(imp_DeleteCriticalSection)(self->QueueLock);
     BSTaskletManager_dtor(self);
 }
 }   // namespace ns_BSWin32TaskletManager_dtor
@@ -14151,22 +14151,22 @@ extern "C" void BSWin32TaskletManager_dtor(BSWin32TaskletManager* self)
 struct ThreadGroup
 {
     void* field00;
-    char field08;
-    bool active;
+    char bAvailable;
+    bool bSignaled;
     unsigned short field0a;
     unsigned int field0c;
-    void* field10;
+    void* InstanceSema_hSemaphore;
     void* field18;
-    HANDLE event;
-    unsigned int field28;
-    unsigned int count;
+    HANDLE hInitThreadHandle;
+    unsigned int uiNumThreads;
+    unsigned int uiNumThreadsCreated;
     HANDLE threads[9];
-    bool stop;
-    void* field080;
+    bool bTerminated;
+    void* QueueLock_CriticalSection_DebugInfo;
     void* field088;
-    void* field090;
-    void* field098;
-    void* field0a0;
+    void* QueueLock_CriticalSection_OwningThread;
+    void* QueueLock_CriticalSection_LockSemaphore;
+    void* QueueLock_CriticalSection_SpinCount;
     void* field0a8;
     void* field0b0;
     void* field0b8;
@@ -14295,21 +14295,21 @@ struct ThreadGroup
     void* field490;
     void* field498;
     void* field4a0;
-    HANDLE semaphore;
+    HANDLE StartSemaphore;
     void BSWin32TaskletManager_ShutdownAllTasks();
 };
 void ThreadGroup::BSWin32TaskletManager_ShutdownAllTasks()
 {
-    stop=true;
-    if(active)
+    bTerminated=true;
+    if(bSignaled)
     {
-        for(unsigned int i=0;i<count;++i)
-            ReleaseSemaphore(semaphore,1,0);
-        WaitForMultipleObjects(count,threads,TRUE,INFINITE);
+        for(unsigned int i=0;i<uiNumThreadsCreated;++i)
+            ReleaseSemaphore(StartSemaphore,1,0);
+        WaitForMultipleObjects(uiNumThreadsCreated,threads,TRUE,INFINITE);
     }
-    for(unsigned int i=0;i<count;++i)
+    for(unsigned int i=0;i<uiNumThreadsCreated;++i)
         CloseHandle(threads[i]);
-    CloseHandle(event);
+    CloseHandle(hInitThreadHandle);
 }
 
 // @f4 0x141b6bd70  bssystem/win32/BSWin32TaskletManager.cpp:425
@@ -14332,11 +14332,11 @@ public:
     virtual void Process();
     virtual void OnComplete();
 
-    bool bRequeue;
+    bool bYielding;
     BSWin32TaskletGroupData* pGroupData;
-    bool bCheckReady;
-    volatile long lState;
-    BSWin32TaskletData* pNext;
+    bool bRunOnStartup;
+    volatile long TaskDataLock;
+    BSWin32TaskletData* pLink;
 };
 
 class BSWin32TaskletGroupData {
@@ -14390,7 +14390,7 @@ void BSWin32TaskletManager::ProcessTasklet(BSWin32TaskletGroupData* apGroupData,
         BSWin32TaskletData*& rpHead = pQueueHead[i];
         pTaskData = rpHead;
         if (pTaskData) {
-            rpHead = pTaskData->pNext;
+            rpHead = pTaskData->pLink;
             pGroupData = pTaskData->pGroupData;
             break;
         }
@@ -14399,21 +14399,21 @@ void BSWin32TaskletManager::ProcessTasklet(BSWin32TaskletGroupData* apGroupData,
 
     if (pTaskData && pGroupData) {
         if (apGroupData && apGroupData != pGroupData) {
-            pTaskData->bRequeue = true;
+            pTaskData->bYielding = true;
         } else if (!pGroupData->bCancelled) {
-            if (!pTaskData->bCheckReady || pTaskData->OnStartup()) {
-                pTaskData->bCheckReady = false;
+            if (!pTaskData->bRunOnStartup || pTaskData->OnStartup()) {
+                pTaskData->bRunOnStartup = false;
                 pTaskData->Process();
             }
         }
 
-        if (pTaskData->bRequeue && !pGroupData->bCancelled) {
+        if (pTaskData->bYielding && !pGroupData->bCancelled) {
             QueueTaskData(*pTaskData);
         } else {
             pTaskData->OnComplete();
             pTaskData->pGroupData = NULL;
             _mm_mfence();
-            _InterlockedExchange(&pTaskData->lState, 0);
+            _InterlockedExchange(&pTaskData->TaskDataLock, 0);
             pGroupData->SignalTaskCompletion();
         }
     }
@@ -14427,14 +14427,14 @@ struct BSWin32TaskletManager_IsTaskletThread_Object
     bool BSWin32TaskletManager_IsTaskletThread(int32_t auiThreadID) const;
 
     uint8_t unk00[0x60];
-    int32_t values[6]; // 0x60
+    int32_t dwThreadIDs[6]; // 0x60
 };
 
 bool BSWin32TaskletManager_IsTaskletThread_Object::BSWin32TaskletManager_IsTaskletThread(int32_t auiThreadID) const
 {
     for (uint32_t i = 0; i < 6; ++i)
     {
-        if (values[i] == auiThreadID)
+        if (dwThreadIDs[i] == auiThreadID)
             return true;
     }
     return false;
@@ -14468,7 +14468,7 @@ bool BSWin32TaskletManager_CreateTaskGroupData(BSWin32TaskletManager* manager, B
 namespace ns_BSWin32TaskletManager_OpenTaskGroupData {
 struct Tasklet {
     void* unk00;
-    unsigned char unk08, unk09, unk0a, unk0b;
+    unsigned char bComplete, unk09, unk0a, unk0b;
     unsigned int unk0c;
     HANDLE event;
     CRITICAL_SECTION lock;
@@ -14487,7 +14487,7 @@ char BSWin32TaskletManager::OpenTaskGroupData(Tasklet* apGroupData)
         WaitForSingleObject(apGroupData->event, 0);
         result = 1;
         apGroupData->active = result;
-        apGroupData->unk08 = 0;
+        apGroupData->bComplete = 0;
         apGroupData->unk41 = 1;
         apGroupData->unk42 = 0;
         apGroupData->unk48 = 0;
@@ -14625,10 +14625,10 @@ void BGSProcedureRangeCreator::BSWin32TaskletManager_DestroyTaskGroupData(BGSPro
 // @f4 0x141b6c100  bssystem/win32/BSWin32TaskletManager.cpp:159
 namespace ns_BSWin32TaskletManager_QueueTaskData {
 // src: FNV BSConsoleFileCache priority-bucket insertion; target uses semaphore without extra counter increment.
-struct Inner{unsigned field0;unsigned field4;unsigned field8;unsigned fieldc;unsigned field10;unsigned field14;unsigned field18;unsigned field1c;unsigned field20;unsigned field24;unsigned field28;unsigned field2c;unsigned field30;unsigned field34;unsigned field38;unsigned field3c;unsigned field40;unsigned priority;};
-struct BSWin32TaskletData{void* field0;unsigned char state;Inner* inner;void* field18;BSWin32TaskletData* next;};
-struct BSWin32TaskletManager{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;CRITICAL_SECTION lock;BSWin32TaskletData* heads[64];BSWin32TaskletData** tails[64];HANDLE semaphore;bool BSWin32TaskletManager_QueueTaskData(BSWin32TaskletData*);};
-bool BSWin32TaskletManager::BSWin32TaskletManager_QueueTaskData(BSWin32TaskletData* arData){Inner* initial=arData->inner;bool result;if(initial){EnterCriticalSection(&lock);Inner* inner=arData->inner;unsigned uiPriority=inner->priority;if(uiPriority>=64)uiPriority=63;if(!heads[uiPriority])tails[uiPriority]=&heads[uiPriority];*tails[uiPriority]=arData;tails[uiPriority]=&arData->next;arData->next=0;arData->state=0;LeaveCriticalSection(&lock);ReleaseSemaphore(semaphore,1,0);result=true;}else result=false;return result;}
+struct BSWin32TaskletGroupData{unsigned field0;unsigned field4;unsigned field8;unsigned fieldc;unsigned field10;unsigned field14;unsigned field18;unsigned field1c;unsigned GroupDataLock_CriticalSection_LockCount;unsigned GroupDataLock_CriticalSection_RecursionCount;unsigned field28;unsigned field2c;unsigned field30;unsigned field34;unsigned field38;unsigned field3c;unsigned field40;unsigned uiPriority;};
+struct BSWin32TaskletData{void* field0;unsigned char bYielding;BSWin32TaskletGroupData* pGroupData;void* field18;BSWin32TaskletData* pLink;};
+struct BSWin32TaskletManager{void* field0;void* field8;void* InstanceSema_hSemaphore;void* field18;void* hInitThreadHandle;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;CRITICAL_SECTION QueueLock;BSWin32TaskletData* pQueueHead[64];BSWin32TaskletData** ppQueueTail[64];HANDLE StartSemaphore;bool BSWin32TaskletManager_QueueTaskData(BSWin32TaskletData*);};
+bool BSWin32TaskletManager::BSWin32TaskletManager_QueueTaskData(BSWin32TaskletData* arData){BSWin32TaskletGroupData* initial=arData->pGroupData;bool result;if(initial){EnterCriticalSection(&QueueLock);BSWin32TaskletGroupData* inner=arData->pGroupData;unsigned uiPriority=inner->uiPriority;if(uiPriority>=64)uiPriority=63;if(!pQueueHead[uiPriority])ppQueueTail[uiPriority]=&pQueueHead[uiPriority];*ppQueueTail[uiPriority]=arData;ppQueueTail[uiPriority]=&arData->pLink;arData->pLink=0;arData->bYielding=0;LeaveCriticalSection(&QueueLock);ReleaseSemaphore(StartSemaphore,1,0);result=true;}else result=false;return result;}
 }   // namespace ns_BSWin32TaskletManager_QueueTaskData
 
 // @f4 0x141b6c1d0  bssystem/win32/BSWin32TaskletManager.cpp:396
@@ -14656,14 +14656,14 @@ private:
 struct BSTaskletGroupData
 {
     uint8_t unk00[0x10];
-    void* semaphore;
-    uint8_t lock[0x28];
-    uint8_t unk40;
-    uint8_t flag41;
-    uint8_t flag42;
+    void* CompletionSemaphore;
+    uint8_t GroupDataLock[0x28];
+    uint8_t bAttached;
+    uint8_t bAllowTaskAttach;
+    uint8_t bCancelled;
     uint8_t unk43[0x5];
-    uint32_t limit48;
-    uint32_t count4c;
+    uint32_t uiAttached;
+    uint32_t uiCompleted;
 };
 
 class BSWin32TaskletData
@@ -14721,7 +14721,7 @@ void BSWin32TaskletManager::ProcessQueue()
 
             if (node && group && proceed)
             {
-                if (group->flag42 == zero)
+                if (group->bCancelled == zero)
                 {
                     if (node->bRunOnStartup == zero || node->OnStartup())
                     {
@@ -14730,19 +14730,19 @@ void BSWin32TaskletManager::ProcessQueue()
                     }
                 }
 
-                if (node->bYielding == zero || group->flag42 != zero)
+                if (node->bYielding == zero || group->bCancelled != zero)
                 {
                     node->OnComplete();
                     node->pGroupData = 0;
                     _mm_mfence();
                     _InterlockedExchange((long*)&node->TaskDataLock_uiLock, (long)zero);
-                    EnterCriticalSection((CRITICAL_SECTION*)&group->lock);
-                    ++group->count4c;
-                    uint32_t count = group->count4c;
-                    bool signal = (group->flag41 == zero && count == group->limit48);
-                    LeaveCriticalSection((CRITICAL_SECTION*)&group->lock);
+                    EnterCriticalSection((CRITICAL_SECTION*)&group->GroupDataLock);
+                    ++group->uiCompleted;
+                    uint32_t count = group->uiCompleted;
+                    bool signal = (group->bAllowTaskAttach == zero && count == group->uiAttached);
+                    LeaveCriticalSection((CRITICAL_SECTION*)&group->GroupDataLock);
                     if (signal)
-                        ReleaseSemaphore(group->semaphore, 1, 0);
+                        ReleaseSemaphore(group->CompletionSemaphore, 1, 0);
                 }
                 else
                 {
@@ -14788,7 +14788,7 @@ extern "C" __declspec(dllimport) __declspec(noreturn) void __stdcall ExitThread(
 struct BSWin32TaskletManager {
     char pad0[0x10];
     void* InstanceSema_hSemaphore;           // 0x10
-    volatile long pending;      // 0x18
+    volatile long InstanceSema_iCount;      // 0x18
     char pad1[0x2c - 0x1c];
     uint32_t uiNumThreadsCreated;             // 0x2c
     void* threads[1];           // 0x30
@@ -14797,7 +14797,7 @@ struct BSWin32TaskletManager {
 void BSWin32TaskletManager_ThreadInitProc(BSWin32TaskletManager* apThis)
 {
     if (WaitForSingleObject(apThis->InstanceSema_hSemaphore, 0xffffffff) == 0)
-        _InterlockedDecrement(&apThis->pending);
+        _InterlockedDecrement(&apThis->InstanceSema_iCount);
     for (uint32_t i = 0; i < apThis->uiNumThreadsCreated; ++i)
         ResumeThread(apThis->threads[i]);
     ExitThread(0);
@@ -14949,15 +14949,15 @@ void* BSWin32TaskletManager_scalar_deleting_dtor(BSWin32TaskletManager* apArg1, 
 
 // @f4 0x141b6c5d0  bssystem/win32/BSWin32TaskletGroupData.h:63
 // src: FNV BSConsoleFileCache CompleteTask; target semaphore signaling after lock release.
-struct Completion{void* field0;void* field8;HANDLE semaphore;CRITICAL_SECTION lock;unsigned char field40;bool pending;unsigned short field42;unsigned field44;unsigned count,completed;void BSWin32TaskletGroupData_SignalTaskCompletion();};
-void Completion::BSWin32TaskletGroupData_SignalTaskCompletion(){EnterCriticalSection(&lock);++completed;bool done=!pending && completed==count;LeaveCriticalSection(&lock);if(done)ReleaseSemaphore(semaphore,1,0);}
+struct Completion{void* field0;void* field8;HANDLE CompletionSemaphore;CRITICAL_SECTION GroupDataLock;unsigned char bAttached;bool bAllowTaskAttach;unsigned short field42;unsigned field44;unsigned uiAttached,uiCompleted;void BSWin32TaskletGroupData_SignalTaskCompletion();};
+void Completion::BSWin32TaskletGroupData_SignalTaskCompletion(){EnterCriticalSection(&GroupDataLock);++uiCompleted;bool done=!bAllowTaskAttach && uiCompleted==uiAttached;LeaveCriticalSection(&GroupDataLock);if(done)ReleaseSemaphore(CompletionSemaphore,1,0);}
 
 // @f4 0x141b6c640  bscore/win32/bssemaphore_win32.inl:111
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long milliseconds);
 
 struct BSCountedSemaphore {
     void* hSemaphore;             // 00
-    volatile long count;      // 08
+    volatile long iCount;      // 08
     void Wait();
 };
 
@@ -14965,6 +14965,6 @@ struct BSCountedSemaphore {
 void BSCountedSemaphore::Wait()
 {
     if (WaitForSingleObject(hSemaphore, 0xffffffff) == 0) {
-        _InterlockedDecrement(&count);
+        _InterlockedDecrement(&iCount);
     }
 }

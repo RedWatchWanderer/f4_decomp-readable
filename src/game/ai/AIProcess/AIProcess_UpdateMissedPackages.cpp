@@ -245,7 +245,7 @@ public:
 };
 struct AIWorldLocationContext
 {
-    Actor* pActor;
+    Actor* rUser;
     BGSPackageDataList* pData;
     TESQuest* pQuest;
 };
@@ -506,7 +506,7 @@ void AIProcess::UpdateMissedPackages(Actor* apActor, bool abActionflag)
                         } else if (handle) {
                             ActorPackageData* packageData = GetActorPackageThatIsRunning()->pData;
                             AIWorldLocationContext locContext;
-                            locContext.pActor = apActor;
+                            locContext.rUser = apActor;
                             locContext.pData = &packageData->data;
                             locContext.pQuest = pack->pOwningQuest;
                             location = handle->AllocateLocation(locContext);

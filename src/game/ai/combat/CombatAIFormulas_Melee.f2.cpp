@@ -17,15 +17,15 @@ extern float AITimer_fTimer;
 
 class AITimeStamp {
 public:
-  float fTime;
-  float GetAge() const { return AITimer_fTimer - fTime; }
+  float fTimeStamp;
+  float GetAge() const { return AITimer_fTimer - fTimeStamp; }
 };
 class CombatState {
 public:
   char stateData[0x58];
-  AITimeStamp LastAttackTimeStamp;
+  AITimeStamp fLastAttackTimeStamp;
   char moreState[0x64 - 0x5c];
-  AITimeStamp TargetIncapacitatedTimeStamp;
+  AITimeStamp fLastIncapacitatedTimeStamp;
 };
 class CombatController {
 public:
@@ -35,16 +35,16 @@ public:
 class TESRace {
 public:
   char raceComponents[0x1d8];
-  unsigned flags;
-  bool HasFlag(unsigned bit) const { return ((flags >> bit) & 1) != 0; }
+  unsigned Data_uiFlags2;
+  bool HasFlag(unsigned bit) const { return ((Data_uiFlags2 >> bit) & 1) != 0; }
 };
 class TESCombatStyle {
 public:
   char formData[0x50];
-  float fMeleeAttackIncapacitatedMult;
-  float fMeleeAttackIncapacitatedMultMin;
+  float MeleeData_fAttackIncapacitatedMult;
+  float MeleeData_fPowerAttackIncapacitatedMult;
   char moreData[0x74 - 0x58];
-  float fMeleeAttackRecentlyIncapacitatedMult;
+  float MeleeData_fAttackWhenIncapacitatedMult;
 };
 class TESObjectREFR {};
 class Actor : public TESObjectREFR {
@@ -103,7 +103,7 @@ float CombatAIFormulas::CalcMeleeAttackChance(Actor *apActor, Actor *apTarget) {
                                 fCombatAttackChanceMax.uValue.f);
   if (CombatUtilities_IsTargetIncapacitated(apTarget)) {
     TESCombatStyle *pcombatStyle = apActor->GetCombatStyle();
-    fChance *= Max(pcombatStyle->fMeleeAttackIncapacitatedMult, pcombatStyle->fMeleeAttackIncapacitatedMultMin);
+    fChance *= Max(pcombatStyle->MeleeData_fAttackIncapacitatedMult, pcombatStyle->MeleeData_fPowerAttackIncapacitatedMult);
   } else if (apActor->GetBlocking()) {
     unsigned eState = apTarget->GetMeleeAttackState();
     if (eState - 1 <= 1)
@@ -113,13 +113,13 @@ float CombatAIFormulas::CalcMeleeAttackChance(Actor *apActor, Actor *apTarget) {
                                fCombatAttackChanceBlockingMultMin.uValue.f);
   }
   if (apActor->pCombatController) {
-    AITimeStamp incapacitated = apActor->pCombatController->pCombatState->TargetIncapacitatedTimeStamp;
+    AITimeStamp incapacitated = apActor->pCombatController->pCombatState->fLastIncapacitatedTimeStamp;
     if (incapacitated.GetAge() < fCombatAttackWhenIncapacitatedTimeLimit.uValue.f)
-      fChance *= apActor->GetCombatStyle()->fMeleeAttackRecentlyIncapacitatedMult;
+      fChance *= apActor->GetCombatStyle()->MeleeData_fAttackWhenIncapacitatedMult;
   }
   fChance *= GetCrippledMult(apActor);
   if (apActor->pCombatController) {
-    AITimeStamp lastAttack = apActor->pCombatController->pCombatState->LastAttackTimeStamp;
+    AITimeStamp lastAttack = apActor->pCombatController->pCombatState->fLastAttackTimeStamp;
     float flastAttackTime = lastAttack.GetAge();
     float fBonusTime = fCombatAttackChanceLastAttackBonusTime.uValue.f;
     flastAttackTime = flastAttackTime < fBonusTime ? flastAttackTime : fBonusTime;
@@ -152,16 +152,16 @@ float CombatAIFormulas_CalcDefensiveMult(Actor* apActor);
 
 struct AITimeStamp
 {
-    float fTime;
+    float fTimeStamp;
 };
 
 struct CombatState
 {
     char pad00[0x64];
-    AITimeStamp stamp;  // 0x64
+    AITimeStamp fLastIncapacitatedTimeStamp;  // 0x64
 };
 
-inline float TimeSince(AITimeStamp ts) { return AITimer_fTimer - ts.fTime; }
+inline float TimeSince(AITimeStamp ts) { return AITimer_fTimer - ts.fTimeStamp; }
 
 struct CombatController
 {
@@ -189,7 +189,7 @@ float CombatAIFormulas::CalcBlockAttackChance(Actor* apActor)
     float fchance = LerpByFactor(CombatAIFormulas_CalcDefensiveMult(apActor), fCombatBlockAttackChanceMin_uValue_str, fCombatBlockAttackChanceMax_uValue_str);
     if (apActor->pCombatController)
     {
-        float fElapsed = TimeSince(apActor->pCombatController->pCombatState->stamp);
+        float fElapsed = TimeSince(apActor->pCombatController->pCombatState->fLastIncapacitatedTimeStamp);
         if (fElapsed < fCombatBlockWhenIncapacitatedTimeLimit_uValue_str)
             fchance *= apActor->GetCombatStyle()->fMult;
     }
@@ -229,7 +229,7 @@ struct CombatState
 struct ShieldInstanceData
 {
     void** vtable;
-    long refCount;
+    long uiRefCount;
 };
 
 struct ShieldInstanceRef
@@ -261,7 +261,7 @@ float CombatAIFormulas::CalcBlockChance(Actor* apActor)
     ShieldInstanceData* instanceData = currentShield.spInstanceData.pPtr;
     bool noShield = shield->pObject == nullptr;
 
-    if (instanceData != nullptr && _InterlockedDecrement(&instanceData->refCount) == 0)
+    if (instanceData != nullptr && _InterlockedDecrement(&instanceData->uiRefCount) == 0)
     {
         reinterpret_cast<void (__fastcall *)(ShieldInstanceData*, unsigned int)>(instanceData->vtable[0])(instanceData, 1);
     }
@@ -298,26 +298,26 @@ extern float fCombatBlockWhenIncapacitatedTimeLimit_uValue_str; // 1.0 (seconds)
 struct CombatState
 {
     uint8_t             unk00[0x64];
-    AITimeStamp lastHit; // 0x64
+    AITimeStamp fLastIncapacitatedTimeStamp; // 0x64
 };
 
 struct CombatController
 {
     uint8_t              unk00[0x48];
-    CombatState* state; // 0x48
+    CombatState* pCombatState; // 0x48
 };
 
-struct CombatAIFormulas_CalcParryChance_Settings
+struct TESCombatStyle
 {
     uint8_t unk00[0x70];
-    float   scale; // 0x70
+    float   MeleeData_fBlockWhenIncapacitatedMult; // 0x70
 };
 
 // Reasoned: a factor from 0 to 1, scaled down for one second after the last hit.
 struct Actor
 {
     float                   CombatAIFormulas_CalcDefensiveMult();
-    CombatAIFormulas_CalcParryChance_Settings* Actor_GetCombatStyle();
+    TESCombatStyle* Actor_GetCombatStyle();
     float                   CombatAIFormulas_CalcParryChance();
 
     uint8_t             unk000[0x328];
@@ -329,9 +329,9 @@ float Actor::CombatAIFormulas_CalcParryChance()
     float fchance = LerpByFactor(CombatAIFormulas_CalcDefensiveMult(), fCombatParryChanceMin_uValue_str, fCombatParryChanceMax_uValue_str);
     if (pCombatController)
     {
-        AITimeStamp stamp = pCombatController->state->lastHit;
+        AITimeStamp stamp = pCombatController->pCombatState->fLastIncapacitatedTimeStamp;
         if (AITimer_fTimer - stamp.fTimeStamp < fCombatBlockWhenIncapacitatedTimeLimit_uValue_str)
-            fchance *= Actor_GetCombatStyle()->scale;
+            fchance *= Actor_GetCombatStyle()->MeleeData_fBlockWhenIncapacitatedMult;
     }
     return fchance;
 }

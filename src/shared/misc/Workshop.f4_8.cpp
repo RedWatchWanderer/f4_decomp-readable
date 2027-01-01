@@ -106,8 +106,8 @@ public:
   unsigned char m_type;
 };
 struct CFilter {
-  unsigned value;
-  CFilter() : value(0) {}
+  unsigned uiFilter;
+  CFilter() : uiFilter(0) {}
 };
 class hknpBSCustomCollisionFilter : public hknpCollisionFilter {
 public:
@@ -286,7 +286,7 @@ void GatherPotentialConnectionsAroundRadiator(
     hknpBSCustomCollisionFilter customFilter;
     customFilter.CollideAgainstLayers = 6;
     customFilter.IgnoreNoCollisionFlag = false;
-    customFilter.CustomFilter.value = 6 << 16;
+    customFilter.CustomFilter.uiFilter = 6 << 16;
     query.m_filterData.m_collisionFilterInfo = hknpBSCustomCollisionFilter_QueryFilterValueSC;
     query.m_filter = &customFilter;
     hkTransformf worldTransf;

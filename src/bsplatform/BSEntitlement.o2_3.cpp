@@ -61,53 +61,53 @@ struct HeapAllocator : std::allocator<T>
 };
 
 // Growable character buffer with a small inline store, used as a heap element.
-struct SmallBuffer
+struct bnet__impl__detail_FixedString
 {
-    std::vector<char, HeapAllocator<char> > heapStore;
-    uint64_t length;
+    std::vector<char, HeapAllocator<char> > m_dynamicBuffer;
+    uint64_t m_length;
     char local[16];
 
-    const char* Data() const { return heapStore.capacity() != 0 ? heapStore.data() : local; }
+    const char* Data() const { return m_dynamicBuffer.capacity() != 0 ? m_dynamicBuffer.data() : local; }
 
     void Reset()
     {
-        length = 0;
+        m_length = 0;
         local[0] = 0;
-        heapStore.clear();
+        m_dynamicBuffer.clear();
     }
 
-    SmallBuffer& operator=(SmallBuffer&& other);
+    bnet__impl__detail_FixedString& operator=(bnet__impl__detail_FixedString&& other);
 };
 
-void bnet_impl_detail_FixedString_Append_10_uint64(SmallBuffer* buffer, const char* text, uint64_t length);
+void bnet_impl_detail_FixedString_Append_10_uint64(bnet__impl__detail_FixedString* buffer, const char* text, uint64_t length);
 int bnet_impl_StringUtil_Compare_char_uint64(const char* lhs, const char* rhs, uint64_t count);
 
-inline SmallBuffer& SmallBuffer::operator=(SmallBuffer&& other)
+inline bnet__impl__detail_FixedString& bnet__impl__detail_FixedString::operator=(bnet__impl__detail_FixedString&& other)
 {
     Reset();
-    if (other.heapStore.capacity() != 0) {
-        heapStore = std::move(other.heapStore);
-        length = other.length;
+    if (other.m_dynamicBuffer.capacity() != 0) {
+        m_dynamicBuffer = std::move(other.m_dynamicBuffer);
+        m_length = other.m_length;
     } else {
-        bnet_impl_detail_FixedString_Append_10_uint64(this, other.local, other.length);
+        bnet_impl_detail_FixedString_Append_10_uint64(this, other.local, other.m_length);
     }
     other.Reset();
     return *this;
 }
 
-inline bool operator<(const SmallBuffer& lhs, const SmallBuffer& rhs)
+inline bool operator<(const bnet__impl__detail_FixedString& lhs, const bnet__impl__detail_FixedString& rhs)
 {
-    return bnet_impl_StringUtil_Compare_char_uint64(lhs.Data(), rhs.Data(), std::min(lhs.length + 1, rhs.length + 1)) < 0;
+    return bnet_impl_StringUtil_Compare_char_uint64(lhs.Data(), rhs.Data(), std::min(lhs.m_length + 1, rhs.m_length + 1)) < 0;
 }
 
 // Sift a value up from the hole toward the top of a binary heap (std::_Push_heap).
-void std_Push_heap_FixedString(SmallBuffer* heap, int64_t hole, int64_t top, SmallBuffer* value)
+void std_Push_heap_FixedString(bnet__impl__detail_FixedString* heap, int64_t hole, int64_t top, bnet__impl__detail_FixedString* value)
 {
     for (int64_t parent = (hole - 1) / 2; top < hole && heap[parent] < *value; parent = (hole - 1) / 2) {
-        heap[hole] = static_cast<SmallBuffer&&>(heap[parent]);
+        heap[hole] = static_cast<bnet__impl__detail_FixedString&&>(heap[parent]);
         hole = parent;
     }
-    heap[hole] = static_cast<SmallBuffer&&>(*value);
+    heap[hole] = static_cast<bnet__impl__detail_FixedString&&>(*value);
 }
 }   // namespace ns_std_Push_heap_FixedString
 

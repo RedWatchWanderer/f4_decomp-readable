@@ -71,10 +71,10 @@ public:
 };
 
 struct IntersectionData {
-  NiPoint3 kCenter;
-  NiPoint3 kD;
-  NiTrigon kTri;
-  float fSqrRadius, fTriParm0, fTriParm1;
+  NiPoint3 m_kCenter;
+  NiPoint3 m_kVelocity;
+  NiTrigon m_kTri;
+  float m_fRSqr, m_fT0, m_fT1;
 };
 
 // src: PC_PDB_2019 0x141bf1540
@@ -85,49 +85,49 @@ bool NiSphereBV::SphereTriFindIntersect(float fTime, const NiBoundingVolume &kAB
                                         NiPoint3 &kNormal1) {
   const NiSphereBV &kSphereABV = static_cast<const NiSphereBV &>(kABV0);
   IntersectionData kData;
-  kData.kCenter = kSphereABV.m_kSphere.m_kCenter;
-  kData.fSqrRadius = kSphereABV.m_kSphere.m_fRadius * kSphereABV.m_kSphere.m_fRadius;
-  kData.kTri.m_kOrigin = kVert0;
-  kData.kTri.m_kEdge0 = kVert1 - kVert0;
-  kData.kTri.m_kEdge1 = kVert2 - kVert0;
+  kData.m_kCenter = kSphereABV.m_kSphere.m_kCenter;
+  kData.m_fRSqr = kSphereABV.m_kSphere.m_fRadius * kSphereABV.m_kSphere.m_fRadius;
+  kData.m_kTri.m_kOrigin = kVert0;
+  kData.m_kTri.m_kEdge0 = kVert1 - kVert0;
+  kData.m_kTri.m_kEdge1 = kVert2 - kVert0;
 
-  float fSqrDist = NiSqrDistance::Compute(kData.kCenter, kData.kTri, kData.fTriParm0, kData.fTriParm1);
-  if (fSqrDist - kData.fSqrRadius <= 0.0f) {
+  float fSqrDist = NiSqrDistance::Compute(kData.m_kCenter, kData.m_kTri, kData.m_fT0, kData.m_fT1);
+  if (fSqrDist - kData.m_fRSqr <= 0.0f) {
     // The sphere already touches the triangle.
     fIntrTime = 0.0f;
-    kIntrPt = kData.kTri.GetPoint(kData.fTriParm0, kData.fTriParm1);
+    kIntrPt = kData.m_kTri.GetPoint(kData.m_fT0, kData.m_fT1);
     if (bCalcNormals) {
-      kNormal1 = kData.kTri.GetNormal();
+      kNormal1 = kData.m_kTri.GetNormal();
       kNormal0 = -kNormal1;
     }
     return true;
   }
 
-  kData.kD = kV0 - kV1;
-  if (!(kData.kD.Dot(kData.kD) * fTime > 1e-5f))
+  kData.m_kVelocity = kV0 - kV1;
+  if (!(kData.m_kVelocity.Dot(kData.m_kVelocity) * fTime > 1e-5f))
     return false;
 
-  NiPoint3 kTriNormal = -kData.kTri.m_kEdge0.Cross(kData.kTri.m_kEdge1);
-  const NiPoint3 &kCenter = kData.kCenter;
+  NiPoint3 kTriNormal = -kData.m_kTri.m_kEdge0.Cross(kData.m_kTri.m_kEdge1);
+  const NiPoint3 &kCenter = kData.m_kCenter;
   float fNdotC = kTriNormal.Dot(kCenter);
-  float fNormRadiusSqr = kTriNormal.Dot(kTriNormal) * kData.fSqrRadius;
+  float fNormRadiusSqr = kTriNormal.Dot(kTriNormal) * kData.m_fRSqr;
   float fNdotT = kTriNormal.Dot(kVert0);
   float fDistSphereTri = fNdotC - fNdotT;
   if (fDistSphereTri * fDistSphereTri > fNormRadiusSqr) {
     kTriNormal.Unitize();
     NiPoint3 kSurfacePt;
     if (fNdotC > fNdotT) {
-      if (kData.kD.Dot(kTriNormal) >= 0.0f)
+      if (kData.m_kVelocity.Dot(kTriNormal) >= 0.0f)
         return false;
       kSurfacePt = kCenter - kSphereABV.m_kSphere.m_fRadius * kTriNormal;
     } else {
-      if (kData.kD.Dot(kTriNormal) <= 0.0f)
+      if (kData.m_kVelocity.Dot(kTriNormal) <= 0.0f)
         return false;
       kSurfacePt = kCenter + kSphereABV.m_kSphere.m_fRadius * kTriNormal;
     }
     float fPlaneEnd = kVert0.Dot(kTriNormal) + 0.001f;
     if (kSurfacePt.Dot(kTriNormal) > fPlaneEnd) {
-      float fEnd = (kSurfacePt + kData.kD * fTime).Dot(kTriNormal);
+      float fEnd = (kSurfacePt + kData.m_kVelocity * fTime).Dot(kTriNormal);
       if (fEnd > fPlaneEnd)
         return false;
     }

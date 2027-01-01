@@ -69,35 +69,35 @@ public:
     hkUint64 unk18;   // 0x18
     hkUint64 unk20;   // 0x20
     hkUint64 unk28;   // 0x28
-    hkUint64 unk30;   // 0x30
+    hkUint64 m_name;   // 0x30
     hkArray<ParticleData> m_particleDatas;   // 0x38
-    hkUint64 unk48;   // 0x48
+    hkUint64 m_fixedParticles_m_data;   // 0x48
     hkUint64 unk50;   // 0x50
-    hkUint64 unk58;   // 0x58
+    hkUint64 m_triangleIndices_m_data;   // 0x58
     hkUint64 unk60;   // 0x60
-    hkUint64 unk68;   // 0x68
+    hkUint64 m_triangleFlips_m_data;   // 0x68
     hkUint64 unk70;   // 0x70
     hkUint64 unk78;   // 0x78
     hkUint64 unk80;   // 0x80
-    hkUint64 unk88;   // 0x88
+    hkUint64 m_collidableTransformMap_m_transformIndices_m_data;   // 0x88
     hkUint64 unk90;   // 0x90
-    hkUint64 unk98;   // 0x98
+    hkUint64 m_collidableTransformMap_m_offsets_m_data;   // 0x98
     hkUint64 unkA0;   // 0xa0
-    hkUint64 unkA8;   // 0xa8
+    hkUint64 m_perInstanceCollidables_m_data;   // 0xa8
     hkUint64 unkB0;   // 0xb0
-    hkUint64 unkB8;   // 0xb8
+    hkUint64 m_staticConstraintSets_m_data;   // 0xb8
     hkUint64 unkC0;   // 0xc0
-    hkUint64 unkC8;   // 0xc8
+    hkUint64 m_antiPinchConstraintSets_m_data;   // 0xc8
     hkUint64 unkD0;   // 0xd0
-    hkUint64 unkD8;   // 0xd8
+    hkUint64 m_simClothPoses_m_data;   // 0xd8
     hkUint64 unkE0;   // 0xe0
-    hkUint64 unkE8;   // 0xe8
+    hkUint64 m_actions_m_data;   // 0xe8
     hkUint64 unkF0;   // 0xf0
-    hkUint64 unkF8;   // 0xf8
+    hkUint64 m_staticCollisionMasks_m_data;   // 0xf8
     hkUint64 unk100;   // 0x100
-    hkUint64 unk108;   // 0x108
+    hkUint64 m_perParticlePinchDetectionEnabledFlags_m_data;   // 0x108
     hkUint64 unk110;   // 0x110
-    hkUint64 unk118;   // 0x118
+    hkUint64 m_collidablePinchingDatas_m_data;   // 0x118
     hkUint64 unk120;   // 0x120
     hkUint64 unk128;   // 0x128
     hkUint64 unk130;   // 0x130

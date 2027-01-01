@@ -48,17 +48,17 @@ struct hkbMirrorModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0x7];
-    unsigned char m58; // +0x58
+    unsigned char m_isAdditive; // +0x58
 };
 
 struct Object2
 {
     uint8_t pad0[0x50];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0x7];
-    unsigned char m58; // +0x58
+    unsigned char m_isAdditive; // +0x58
 };
 
 extern unsigned char hkbModifier_vftable[];
@@ -69,9 +69,9 @@ void* hkbMirrorModifier_ctor_2(hkbMirrorModifier* apArg1, Object2* mod)
 {
     hkbNode_ctor(apArg1, mod);
     apArg1->m0 = hkbModifier_vftable;
-    apArg1->m50 = mod->m50;
+    apArg1->m_enable = mod->m_enable;
     apArg1->m0 = hkbMirrorModifier_vftable;
-    apArg1->m58 = mod->m58;
+    apArg1->m_isAdditive = mod->m_isAdditive;
     return apArg1;
 }
 }   // namespace ns_hkbMirrorModifier_ctor_2

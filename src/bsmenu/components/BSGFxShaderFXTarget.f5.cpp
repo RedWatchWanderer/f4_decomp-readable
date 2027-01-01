@@ -34,7 +34,7 @@ struct GFxValue {
   void *pObjectInterface;
   unsigned Type;
   void *pData;
-  void *auxiliary;
+  void *DataAux;
   GFxValue() : pObjectInterface(0), Type(0) {}
   bool managed() const { return (Type >> 6) & 1; }
   ~GFxValue() {

@@ -41,7 +41,7 @@
 namespace ns_BSMeshCombiner_AddLODTriShape {
 struct BSMeshLODTriShape {
     uint8_t unk00[0x170];
-    uint32_t counts[3];
+    uint32_t uiNumPrimitivesA[3];
 };
 
 void BSMeshCombiner_AddTriShape(void* a, BSMeshLODTriShape* ctx, uint8_t flag, uint16_t index, int slot, uint32_t count, void* arg, int* out);
@@ -52,7 +52,7 @@ void BSMeshCombiner_AddLODTriShape(BSMeshCombiner* a, BSMeshLODTriShape* apShape
     uint16_t total = 0;
     uint32_t l = 0;
     while (l < 3) {
-        uint32_t uicount = apShape->counts[l];
+        uint32_t uicount = apShape->uiNumPrimitivesA[l];
         if (uicount != 0) {
             BSMeshCombiner_AddTriShape(a, apShape, abPreserveMarkers, total, (int)uicount, l, apRootLeafAnim, &addindex);
         }
@@ -71,9 +71,9 @@ struct Local8;
 
 struct Localm28
 {
-	unsigned __int64 u0;
-	void* p8;
-	void* p10;
+	unsigned __int64 __this;
+	void* abPreserveMarkers;
+	void* uitotal;
 };
 
 struct Local8
@@ -87,9 +87,9 @@ unsigned int BSMeshCombiner_AddAllMeshes(unsigned __int64 auiArg0, unsigned __in
 {
 	Localm28 kLocalm28;
 	Local8 kLocal8;
-	kLocalm28.u0 = auiArg0;
-	kLocalm28.p8 = &abPreserveMarkers;
-	kLocalm28.p10 = &kLocal8;
+	kLocalm28.__this = auiArg0;
+	kLocalm28.abPreserveMarkers = &abPreserveMarkers;
+	kLocalm28.uitotal = &kLocal8;
 	kLocal8.u0 = 0;
 	BSVisit_TraverseScenegraphAVObjects_lambda_54fc6ccb(apObject, &kLocalm28);
 	return kLocal8.u0;
@@ -140,14 +140,14 @@ public:
     };
 
     char pad10[0x28 - sizeof(NiRefObject)];
-    unsigned short usFlags;
-    unsigned char ucTestRef;
+    unsigned short m_uFlags;
+    unsigned char m_ucAlphaTestRef;
 
-    bool GetAlphaBlending() const { return (usFlags & 0x1) != 0; }
-    AlphaFunction GetSrcBlendMode() const { return static_cast<AlphaFunction>((usFlags >> 1) & 0xf); }
-    AlphaFunction GetDestBlendMode() const { return static_cast<AlphaFunction>((usFlags >> 5) & 0xf); }
-    bool GetAlphaTesting() const { return ((usFlags >> 9) & 0x1) != 0; }
-    TestFunction GetTestMode() const { return static_cast<TestFunction>((usFlags >> 10) & 0x7); }
+    bool GetAlphaBlending() const { return (m_uFlags & 0x1) != 0; }
+    AlphaFunction GetSrcBlendMode() const { return static_cast<AlphaFunction>((m_uFlags >> 1) & 0xf); }
+    AlphaFunction GetDestBlendMode() const { return static_cast<AlphaFunction>((m_uFlags >> 5) & 0xf); }
+    bool GetAlphaTesting() const { return ((m_uFlags >> 9) & 0x1) != 0; }
+    TestFunction GetTestMode() const { return static_cast<TestFunction>((m_uFlags >> 10) & 0x7); }
 };
 
 class BSTriShape : public NiRefObject {
@@ -179,7 +179,7 @@ bool BSMeshCombiner::MaterialsCompatible(const BSTriShape* apShape0, const BSTri
         if (palpha0->GetAlphaTesting() != palpha1->GetAlphaTesting())
             return false;
         if (palpha0->GetAlphaTesting() &&
-            (palpha0->ucTestRef != palpha1->ucTestRef || palpha0->GetTestMode() != palpha1->GetTestMode()))
+            (palpha0->m_ucAlphaTestRef != palpha1->m_ucAlphaTestRef || palpha0->GetTestMode() != palpha1->GetTestMode()))
             return false;
         if (palpha0->GetAlphaBlending() != palpha1->GetAlphaBlending())
             return false;
@@ -224,31 +224,31 @@ public:
 class BSTriShape : public NiAVObject
 {
 public:
-    BSFixedString kName;
-    NiTimeController* pControllers;
-    NiExtraDataContainer* pExtraData;
+    BSFixedString m_kName;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
     uint64_t m_pkParent;
     void* pParent;
     uint64_t unk38;
     NiTransform kLocal;
     NiTransform kWorld;
-    NiTransform kPreviousWorld;
+    NiTransform m_kPreviousWorld;
     NiPoint3 kWorldBoundCenter;
     float fWorldBoundRadius;
     uint64_t uiUserData;
     uint64_t unk118;
-    NiPoint3 kModelBoundCenter;
+    NiPoint3 kModelBound_m_kCenter;
     float fModelBoundRadius;
     void* pAlphaProperty;
     void* pShaderProperty;
-    void* pSkinInstance;
+    void* spSkinInstance;
     void* pRendererData;
     uint64_t uiVertexDesc;
     uint8_t ucType;
-    uint8_t bRegistered;
+    uint8_t Registered;
     uint16_t unk15A;
     uint32_t unk15C;
-    uint32_t uiNumTriangles;
+    uint32_t TriangleCount;
 };
 
 
@@ -261,19 +261,19 @@ public:
 
 struct BSMeshCombiner_LeafGeometryVisitor
 {
-    bool& rbFlag;
-    BSLeafAnimNode*& rpAnimNode;
-    BSMeshCombiner* const& rpCombiner;
-    uint32_t& ruiCount;
+    bool& abPreserveMarkers;
+    BSLeafAnimNode*& pAnimNode;
+    BSMeshCombiner* const& __this;
+    uint32_t& uitotal;
 };
 
 BSVisit::BSVisitControl BSVisit_TraverseScenegraphGeometries_lambda_3b1d1956(BSLeafAnimNode* apNode, const BSMeshCombiner_LeafGeometryVisitor& arVisitor);
 
 struct lambda_54fc6ccbc9d5f7f52cf768c3a8d4082c
 {
-    BSMeshCombiner* pCombiner;
-    bool& rbFlag;
-    uint32_t& ruiCount;
+    BSMeshCombiner* __this;
+    bool& abPreserveMarkers;
+    uint32_t& uitotal;
 
     BSVisit::BSVisitControl operator()(NiAVObject* ap3D) const;
 };
@@ -287,7 +287,7 @@ BSVisit::BSVisitControl lambda_54fc6ccbc9d5f7f52cf768c3a8d4082c::operator()(NiAV
         if (BSLeafAnimNode* pAnimNode = pFadeNode->IsLeafAnimNode())
         {
             eRet = BSVisit::BSVisitControl_StopRecurse;
-            BSMeshCombiner_LeafGeometryVisitor kVisitor = { rbFlag, pAnimNode, pCombiner, ruiCount };
+            BSMeshCombiner_LeafGeometryVisitor kVisitor = { abPreserveMarkers, pAnimNode, __this, uitotal };
             BSVisit_TraverseScenegraphGeometries_lambda_3b1d1956(pAnimNode, kVisitor);
         }
     }
@@ -295,13 +295,13 @@ BSVisit::BSVisitControl lambda_54fc6ccbc9d5f7f52cf768c3a8d4082c::operator()(NiAV
     {
         if (pTriShape->ucType == 5)
         {
-            pCombiner->AddLODTriShape(reinterpret_cast<BSMeshLODTriShape*>(pTriShape), rbFlag, 0);
+            __this->AddLODTriShape(reinterpret_cast<BSMeshLODTriShape*>(pTriShape), abPreserveMarkers, 0);
         }
         else
         {
-            pCombiner->AddTriShape(pTriShape, rbFlag, 0, pTriShape->uiNumTriangles, 0, 0, 0);
+            __this->AddTriShape(pTriShape, abPreserveMarkers, 0, pTriShape->TriangleCount, 0, 0, 0);
         }
-        ++ruiCount;
+        ++uitotal;
     }
     return eRet;
 }
@@ -328,20 +328,20 @@ void BSMeshCombiner_AddLODTriShape(Handler* handler, BSMeshLODTriShape* target, 
 void BSMeshCombiner_AddTriShape(Handler* handler, BSMeshLODTriShape* target, uint8_t mode, void* arg, uint32_t amount, uint32_t zero, void* extra, void* none);
 
 struct Captures {
-    uint8_t* mode;
-    void** arg;
-    Handler** handler;
-    int* counter;
+    uint8_t* abPreserveMarkers;
+    void** pAnimNode;
+    Handler** __this;
+    int* uitotal;
 };
 
 int BSMeshCombiner_lambda_3b1d1956_operator_call(Captures* c, NiObject* apGeometry) {
     BSMeshLODTriShape* target = apGeometry->IsTriShape();
     if (target) {
         if (target->ucType == 5)
-            BSMeshCombiner_AddLODTriShape(*c->handler, target, *c->mode, *c->arg);
+            BSMeshCombiner_AddLODTriShape(*c->__this, target, *c->abPreserveMarkers, *c->pAnimNode);
         else
-            BSMeshCombiner_AddTriShape(*c->handler, target, *c->mode, 0, target->TriangleCount, 0, *c->arg, 0);
-        ++*c->counter;
+            BSMeshCombiner_AddTriShape(*c->__this, target, *c->abPreserveMarkers, 0, target->TriangleCount, 0, *c->pAnimNode, 0);
+        ++*c->uitotal;
     }
     return BSVisit::Continue;
 }
@@ -466,31 +466,31 @@ void BSTBTreePolicy_ClearEachImpl_MeshOffsetsEntry(void* self, void* arFunctor, 
 
 // @f4 0x14283ebd0  bscore/bstbtree.h:1145
 namespace ns_BSTBTreePolicy_ClearNode_BSTriShape {
-struct TreeNode;
+struct BSTBTreePolicy_Node;
 
-struct TreeOwner {
+struct BSTBTreePolicy {
     char field_00[0xc];
-    int total;
+    int uiAllocatedSize;
     char field_10[8];
-    TreeNode* free_list;
+    BSTBTreePolicy_Node* pAvailNodes;
 };
 
-struct TreeNode {
+struct BSTBTreePolicy_Node {
     char field_00[0x30];
-    TreeNode* children[7];
-    unsigned int count;
+    BSTBTreePolicy_Node* pNodes[7];
+    unsigned int uiUsedEntries;
 };
 
-extern void BSTObjectArenaScrapAlloc_Deallocate(TreeOwner* owner, TreeNode* node);
+extern void BSTObjectArenaScrapAlloc_Deallocate(BSTBTreePolicy* owner, BSTBTreePolicy_Node* node);
 
 // Recursively releases a node and its children, either freeing or recycling it.
-void BSTBTreePolicy_ClearNode_BSTriShape(TreeOwner* owner, TreeNode** appNode, void* arFunctor, bool abFreeMemory)
+void BSTBTreePolicy_ClearNode_BSTriShape(BSTBTreePolicy* owner, BSTBTreePolicy_Node** appNode, void* arFunctor, bool abFreeMemory)
 {
-    TreeNode* pnode = *appNode;
+    BSTBTreePolicy_Node* pnode = *appNode;
     if (pnode != 0) {
-        unsigned int uientry = pnode->count;
+        unsigned int uientry = pnode->uiUsedEntries;
         if (uientry != 0) {
-            TreeNode** ppcurr = pnode->children;
+            BSTBTreePolicy_Node** ppcurr = pnode->pNodes;
             do {
                 BSTBTreePolicy_ClearNode_BSTriShape(owner, ppcurr, arFunctor, abFreeMemory);
                 ++ppcurr;
@@ -500,11 +500,11 @@ void BSTBTreePolicy_ClearNode_BSTriShape(TreeOwner* owner, TreeNode** appNode, v
         }
         if (abFreeMemory) {
             BSTObjectArenaScrapAlloc_Deallocate(owner, pnode);
-            owner->total -= 6;
+            owner->uiAllocatedSize -= 6;
         } else {
-            pnode->children[0] = owner->free_list;
-            pnode->count = 0;
-            owner->free_list = pnode;
+            pnode->pNodes[0] = owner->pAvailNodes;
+            pnode->uiUsedEntries = 0;
+            owner->pAvailNodes = pnode;
         }
     }
     *appNode = 0;
@@ -519,26 +519,26 @@ struct Node {
         Node* children[5];
         Node* next;
     };
-    uint32_t count;
+    uint32_t uiUsedEntries;
 };
 
-struct Tree;
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(Tree* self, void* node);
+struct BSTBTreePolicy;
+extern "C" void BSTObjectArenaScrapAlloc_Deallocate(BSTBTreePolicy* self, void* node);
 
-struct Tree {
-    uint64_t unk00;
-    uint32_t size;
-    int32_t cap;
-    Node* root;
-    Node* freeList;
+struct BSTBTreePolicy {
+    uint64_t pScrapHeap;
+    uint32_t uiActiveEntry;
+    int32_t uiAllocatedSize;
+    Node* pRoot;
+    Node* pAvailNodes;
 
     void BSTBTreePolicy_ClearNode_MeshOffsetsEntry(Node*& nodeRef, void* scratch, bool releaseMem);
 };
 
-void Tree::BSTBTreePolicy_ClearNode_MeshOffsetsEntry(Node*& appNode, void* arFunctor, bool abFreeMemory) {
+void BSTBTreePolicy::BSTBTreePolicy_ClearNode_MeshOffsetsEntry(Node*& appNode, void* arFunctor, bool abFreeMemory) {
     Node* pnode = appNode;
     if (pnode != nullptr) {
-        uint32_t uientry = pnode->count;
+        uint32_t uientry = pnode->uiUsedEntries;
         if (uientry != 0) {
             Node** p = pnode->children;
             do {
@@ -549,13 +549,13 @@ void Tree::BSTBTreePolicy_ClearNode_MeshOffsetsEntry(Node*& appNode, void* arFun
         }
         if (abFreeMemory) {
             BSTObjectArenaScrapAlloc_Deallocate(this, pnode);
-            cap -= 4;
+            uiAllocatedSize -= 4;
             appNode = nullptr;
             return;
         }
-        pnode->next = freeList;
-        pnode->count = 0;
-        freeList = pnode;
+        pnode->next = pAvailNodes;
+        pnode->uiUsedEntries = 0;
+        pAvailNodes = pnode;
         appNode = nullptr;
         return;
     }
@@ -643,92 +643,92 @@ namespace ns_BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_PreviousValueInv
 typedef unsigned __int64 Key;
 typedef unsigned short Value;
 struct MeshOffsetsEntry {
-  Key key;
-  Value value;
-  MeshOffsetsEntry() : key(0), value(0) {}
-  MeshOffsetsEntry(const MeshOffsetsEntry &rhs) : key(rhs.key), value(rhs.value) {}
+  Key pKey;
+  Value usValue;
+  MeshOffsetsEntry() : pKey(0), usValue(0) {}
+  MeshOffsetsEntry(const MeshOffsetsEntry &rhs) : pKey(rhs.pKey), usValue(rhs.usValue) {}
 };
-struct TreePage {
-  MeshOffsetsEntry records[4];
-  TreePage *children[5];
-  unsigned count;
+struct BSTBTreePolicy_Node {
+  MeshOffsetsEntry Entries[4];
+  BSTBTreePolicy_Node *pNodes[5];
+  unsigned uiUsedEntries;
 };
 struct Tree;
-struct Promotion {
-  MeshOffsetsEntry entry;
-  TreePage *right;
-  Promotion() : right(0) {}
+struct BSTBTreePolicy_EntryAccum {
+  MeshOffsetsEntry Entry;
+  BSTBTreePolicy_Node *pNode;
+  BSTBTreePolicy_EntryAccum() : pNode(0) {}
 };
-struct InsertResult {
-  Value *previous;
-  unsigned added;
+struct BSTBTreePolicy_PreviousValueInvokedDetect {
+  Value *rHandler;
+  unsigned uiUniqueKey;
 };
-extern void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_MeshOffsetsEntry(Promotion *, TreePage *, unsigned);
-extern void BSTBTreePolicy_MoveToNode_MeshOffsetsEntry(TreePage *, unsigned, TreePage *, unsigned, unsigned);
-extern TreePage *BSTBTreePolicy_NewNode_MeshOffsetsEntry(Tree *);
-inline void putEntry(TreePage *page, unsigned index, const Promotion &p) {
-  new (page->records + index) MeshOffsetsEntry(p.entry);
-  page->children[index + 1] = p.right;
+extern void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_MeshOffsetsEntry(BSTBTreePolicy_EntryAccum *, BSTBTreePolicy_Node *, unsigned);
+extern void BSTBTreePolicy_MoveToNode_MeshOffsetsEntry(BSTBTreePolicy_Node *, unsigned, BSTBTreePolicy_Node *, unsigned, unsigned);
+extern BSTBTreePolicy_Node *BSTBTreePolicy_NewNode_MeshOffsetsEntry(Tree *);
+inline void putEntry(BSTBTreePolicy_Node *page, unsigned index, const BSTBTreePolicy_EntryAccum &p) {
+  new (page->Entries + index) MeshOffsetsEntry(p.Entry);
+  page->pNodes[index + 1] = p.pNode;
 }
-extern void BSTBTreePolicy_ShiftRight_MeshOffsetsEntry(TreePage *, unsigned, unsigned);
+extern void BSTBTreePolicy_ShiftRight_MeshOffsetsEntry(BSTBTreePolicy_Node *, unsigned, unsigned);
 // src: the key length, paired records, child array, and median split.
-bool BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_PreviousValueInvokedDetect(Tree *tree, TreePage *apNode, unsigned &aruiHeightModified,
-                   Promotion &arAccum, const Key &arKey, const Value &arValue,
-                   InsertResult &arPreviousValue, bool abRequireUnique) {
+bool BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_PreviousValueInvokedDetect(Tree *tree, BSTBTreePolicy_Node *apNode, unsigned &aruiHeightModified,
+                   BSTBTreePolicy_EntryAccum &arAccum, const Key &arKey, const Value &arValue,
+                   BSTBTreePolicy_PreviousValueInvokedDetect &arPreviousValue, bool abRequireUnique) {
   unsigned index = 0;
-  unsigned count = apNode->count;
+  unsigned count = apNode->uiUsedEntries;
   unsigned first = 0, last = count;
   if (count) {
     do {
       unsigned mid = (first + last) / 2;
-      if (arKey <= apNode->records[mid].key)
+      if (arKey <= apNode->Entries[mid].pKey)
         last = mid;
       else
         first = mid + 1;
     } while (first < last);
-    if (last < count && apNode->records[last].key == arKey) {
-      *arPreviousValue.previous = apNode->records[last].value;
-      arPreviousValue.added = 0;
+    if (last < count && apNode->Entries[last].pKey == arKey) {
+      *arPreviousValue.rHandler = apNode->Entries[last].usValue;
+      arPreviousValue.uiUniqueKey = 0;
       if (!abRequireUnique) {
-        apNode->records[last].value = arValue;
+        apNode->Entries[last].usValue = arValue;
         return true;
       }
       return false;
     }
   }
-  Promotion accum;
-  if (apNode->children[last]) {
-    bool success = BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_PreviousValueInvokedDetect(tree, apNode->children[last], aruiHeightModified, accum, arKey,
+  BSTBTreePolicy_EntryAccum accum;
+  if (apNode->pNodes[last]) {
+    bool success = BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_PreviousValueInvokedDetect(tree, apNode->pNodes[last], aruiHeightModified, accum, arKey,
                                  arValue, arPreviousValue, abRequireUnique);
     if (!aruiHeightModified)
       return success;
   } else {
-    accum.entry.key = arKey;
-    accum.entry.value = arValue;
+    accum.Entry.pKey = arKey;
+    accum.Entry.usValue = arValue;
     aruiHeightModified = 1;
   }
   if (count < 4) {
     BSTBTreePolicy_ShiftRight_MeshOffsetsEntry(apNode, last, count);
     putEntry(apNode, last, accum);
-    apNode->count = count + 1;
+    apNode->uiUsedEntries = count + 1;
     aruiHeightModified = 0;
   } else {
-    TreePage *right = BSTBTreePolicy_NewNode_MeshOffsetsEntry(tree);
+    BSTBTreePolicy_Node *right = BSTBTreePolicy_NewNode_MeshOffsetsEntry(tree);
     if (last < 2) {
       BSTBTreePolicy_EntryAccum_AdoptNodeEntry_MeshOffsetsEntry(&arAccum, apNode, 1);
       unsigned move = 1 - last;
       if (move) {
         size_t bytes = move * sizeof(MeshOffsetsEntry);
-        memmove_s(apNode->records + last + 1, bytes, apNode->records + last, bytes);
-        bytes = move * sizeof(TreePage *);
-        memmove_s(apNode->children + 2 + last, bytes, apNode->children + 1 + last,
+        memmove_s(apNode->Entries + last + 1, bytes, apNode->Entries + last, bytes);
+        bytes = move * sizeof(BSTBTreePolicy_Node *);
+        memmove_s(apNode->pNodes + 2 + last, bytes, apNode->pNodes + 1 + last,
                   bytes);
       }
       putEntry(apNode, last, accum);
-      memcpy_s(right->records, 2 * sizeof(MeshOffsetsEntry), apNode->records + 2,
+      memcpy_s(right->Entries, 2 * sizeof(MeshOffsetsEntry), apNode->Entries + 2,
                2 * sizeof(MeshOffsetsEntry));
-      memcpy_s(right->children + 1, 2 * sizeof(TreePage *), apNode->children + 3,
-               2 * sizeof(TreePage *));
+      memcpy_s(right->pNodes + 1, 2 * sizeof(BSTBTreePolicy_Node *), apNode->pNodes + 3,
+               2 * sizeof(BSTBTreePolicy_Node *));
     } else {
       unsigned distance = last - 2;
       if (distance) {
@@ -741,10 +741,10 @@ bool BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_PreviousValueInvokedDete
       if (index < 2)
         BSTBTreePolicy_MoveToNode_MeshOffsetsEntry(right, index, apNode, 2 + index, 2 - index);
     }
-    apNode->count = 2;
-    right->count = 2;
-    right->children[0] = arAccum.right;
-    arAccum.right = right;
+    apNode->uiUsedEntries = 2;
+    right->uiUsedEntries = 2;
+    right->pNodes[0] = arAccum.pNode;
+    arAccum.pNode = right;
   }
   return true;
 }
@@ -892,55 +892,55 @@ struct Node {
     Node* f30;    // +0x30
     void* f38;            // +0x38
     char pad40[0x28];     // +0x40 .. +0x67 (Q4 debt)
-    int f68;              // +0x68
+    int uiUsedEntries;              // +0x68
 };
 
-struct Cls {
+struct BSTBTreePolicy {
     char pad00[0x08];     // Q4 debt
-    int f8;               // +0x08
-    int fc;               // +0x0c
+    int uiActiveEntry;               // +0x08
+    int uiAllocatedSize;               // +0x0c
     char pad10[0x08];     // Q4 debt
-    Node* f18;   // +0x18
+    Node* pAvailNodes;   // +0x18
 };
 
-struct LocalA {
-    void* f0;
-    void* f8;
+struct BSTBTreePolicy_EntryAccum {
+    void* Entry;
+    void* pNode;
 };
 
-struct LocalS {
-    uint64_t f0;
-    int f8;
+struct BSTBTreePolicy_PreviousValueInvokedDetect {
+    uint64_t rHandler;
+    int uiUniqueKey;
 };
 
-extern bool BSTBTreePolicy_InsertEntry_BSTriShape_PreviousValueInvokedDetect(Cls*, Node*, int*, LocalA*, void*, void*, LocalS*, bool);
-extern void* BSTObjectArenaScrapAlloc_Allocate(Cls*, int);
+extern bool BSTBTreePolicy_InsertEntry_BSTriShape_PreviousValueInvokedDetect(BSTBTreePolicy*, Node*, int*, BSTBTreePolicy_EntryAccum*, void*, void*, BSTBTreePolicy_PreviousValueInvokedDetect*, bool);
+extern void* BSTObjectArenaScrapAlloc_Allocate(BSTBTreePolicy*, int);
 
-bool BSTBTreePolicy_InsertEntry_BSTriShape_BSTScrapSet(Cls* self, Node** arpNode, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
+bool BSTBTreePolicy_InsertEntry_BSTriShape_BSTScrapSet(BSTBTreePolicy* self, Node** arpNode, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
 {
     Node* cur = *arpNode;
-    LocalA accum;
-    accum.f8 = 0;
+    BSTBTreePolicy_EntryAccum accum;
+    accum.pNode = 0;
     int status = 0;
-    LocalS pvhid;
-    pvhid.f0 = arPreviousValue;
-    pvhid.f8 = 1;
+    BSTBTreePolicy_PreviousValueInvokedDetect pvhid;
+    pvhid.rHandler = arPreviousValue;
+    pvhid.uiUniqueKey = 1;
     bool ok = BSTBTreePolicy_InsertEntry_BSTriShape_PreviousValueInvokedDetect(self, cur, &status, &accum, arKey, arValue, &pvhid, abRequireUnique);
     if (status != 0) {
-        Node* n = self->f18;
+        Node* n = self->pAvailNodes;
         if (n != 0) {
-            self->f18 = n->f30;
+            self->pAvailNodes = n->f30;
         } else {
             n = (Node*)BSTObjectArenaScrapAlloc_Allocate(self, 0x80);
-            self->fc += 6;
+            self->uiAllocatedSize += 6;
         }
-        n->f68 = 1;
+        n->uiUsedEntries = 1;
         n->f30 = cur;
-        n->f00 = accum.f0;
-        n->f38 = accum.f8;
+        n->f00 = accum.Entry;
+        n->f38 = accum.pNode;
         *arpNode = n;
     }
-    self->f8 += pvhid.f8;
+    self->uiActiveEntry += pvhid.uiUniqueKey;
     return ok;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_BSTriShape_BSTScrapSet
@@ -952,39 +952,39 @@ extern "C" void BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_BSTObjectAren
                               unsigned long long a4, unsigned long long a5, bool a6);
 
 // Pool node handed out by the allocator; links via the next pointer.
-struct PoolNode {
+struct BSTBTreePolicy_Node {
     char pad_a[0x40];
-    PoolNode *next;
+    BSTBTreePolicy_Node *next;
     char pad_b[0x20];
-    unsigned int state;
+    unsigned int uiUsedEntries;
 };
 
 // Owner holding the active slot and the free list head.
-struct SlotPool {
+struct BSTBTreePolicy {
     char pad_a[0xc];
-    unsigned int node_count;
-    PoolNode *slot;
-    PoolNode *free_list;
+    unsigned int uiAllocatedSize;
+    BSTBTreePolicy_Node *pRoot;
+    BSTBTreePolicy_Node *pAvailNodes;
 };
 
 // Acquires the pool slot from the free list or a fresh allocation,
 // then forwards the arguments to the per-type handler.
 // src: reasoned name
-void AcquireSlotAndDispatch(SlotPool *pool, unsigned long long arKey,
+void AcquireSlotAndDispatch(BSTBTreePolicy *pool, unsigned long long arKey,
                              unsigned long long arValue, unsigned long long arPreviousValue, bool abRequireUnique) {
-    if (pool->slot == 0) {
-        PoolNode *node = pool->free_list;
+    if (pool->pRoot == 0) {
+        BSTBTreePolicy_Node *node = pool->pAvailNodes;
         if (node != 0) {
-            pool->free_list = node->next;
+            pool->pAvailNodes = node->next;
         } else {
-            node = (PoolNode *)BSTObjectArenaScrapAlloc_Allocate(pool, 0x80);
-            pool->node_count += 0x4;
+            node = (BSTBTreePolicy_Node *)BSTObjectArenaScrapAlloc_Allocate(pool, 0x80);
+            pool->uiAllocatedSize += 0x4;
         }
-        node->state = 0;
-        pool->slot = node;
+        node->uiUsedEntries = 0;
+        pool->pRoot = node;
         node->next = 0;
     }
-    BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_BSTObjectArenaScrapAlloc(pool, (void *)&pool->slot, arKey, arValue, arPreviousValue, abRequireUnique);
+    BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_BSTObjectArenaScrapAlloc(pool, (void *)&pool->pRoot, arKey, arValue, arPreviousValue, abRequireUnique);
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_MeshOffsetsEntry
 
@@ -994,35 +994,35 @@ struct Node {
     char field_00[0x30];
     Node* next;
     char field_38[0x30];
-    uint32_t field_68;
+    uint32_t uiUsedEntries;
 };
 
-struct Pool {
+struct BSTBTreePolicy {
     char field_00[0xc];
-    uint32_t count;
-    Node* root;
-    Node* freeList;
+    uint32_t uiAllocatedSize;
+    Node* pRoot;
+    Node* pAvailNodes;
 };
 
-Node* BSTObjectArenaScrapAlloc_Allocate(Pool* pool, uint32_t size);
-bool BSTBTreePolicy_InsertEntry_BSTriShape_BSTScrapSet(Pool* pool, Node** slot, void* first, void* second, void* third, bool flag);
+Node* BSTObjectArenaScrapAlloc_Allocate(BSTBTreePolicy* pool, uint32_t size);
+bool BSTBTreePolicy_InsertEntry_BSTriShape_BSTScrapSet(BSTBTreePolicy* pool, Node** slot, void* first, void* second, void* third, bool flag);
 
 // Creates the root node from the free list (or a fresh allocation) when absent, then forwards the arguments.
-bool BSTBTreePolicy_InsertEntryAtRoot_BSTriShape(Pool* pool, void* arKey, void* arValue, void* arPreviousValue, bool abRequireUnique)
+bool BSTBTreePolicy_InsertEntryAtRoot_BSTriShape(BSTBTreePolicy* pool, void* arKey, void* arValue, void* arPreviousValue, bool abRequireUnique)
 {
-    if (!pool->root) {
-        Node* node = pool->freeList;
+    if (!pool->pRoot) {
+        Node* node = pool->pAvailNodes;
         if (node) {
-            pool->freeList = node->next;
+            pool->pAvailNodes = node->next;
         } else {
             node = BSTObjectArenaScrapAlloc_Allocate(pool, 0x80);
-            pool->count += 6;
+            pool->uiAllocatedSize += 6;
         }
-        node->field_68 = 0;
-        pool->root = node;
+        node->uiUsedEntries = 0;
+        pool->pRoot = node;
         node->next = 0;
     }
-    return BSTBTreePolicy_InsertEntry_BSTriShape_BSTScrapSet(pool, &pool->root, arKey, arValue, arPreviousValue, abRequireUnique);
+    return BSTBTreePolicy_InsertEntry_BSTriShape_BSTScrapSet(pool, &pool->pRoot, arKey, arValue, arPreviousValue, abRequireUnique);
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_BSTriShape
 
@@ -1177,9 +1177,9 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    NiAVObject** children;    // 0x128
-    uint16_t capacity;              // 0x130
-    uint16_t count;                 // 0x132
+    NiAVObject** m_kChildren_m_pBase;    // 0x128
+    uint16_t m_kChildren_m_usMaxSize;              // 0x130
+    uint16_t m_kChildren_m_usSize;                 // 0x132
 };
 
 // Visits one leaf; 1 stops the walk.
@@ -1193,11 +1193,11 @@ int BSVisit_TraverseScenegraphGeometries_lambda_3b1d1956(NiAVObject* apAVObject,
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
             econtrol = BSMeshCombiner_lambda_3b1d1956_operator_call(visitor, pgeom);
         } else if (Node* pnode = apAVObject->IsNode()) {
-            uint32_t icount = pnode->count;
+            uint32_t icount = pnode->m_kChildren_m_usSize;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (econtrol == BSVisit::Stop)
                     break;
-                NiAVObject* child = pnode->children[i];
+                NiAVObject* child = pnode->m_kChildren_m_pBase[i];
                 econtrol = BSVisit_TraverseScenegraphGeometries_lambda_3b1d1956(child, visitor);
             }
         }
@@ -1268,17 +1268,17 @@ extern "C" void BSTObjectArenaScrapAllocBase_ctor(void* self);
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void* self, unsigned int size);
 
 // Layout of the object this routine constructs.
-struct Self {
-    void* field00;
-    int field08;
-    int field0C;
-    void* field10;
-    void* field18;
+struct BSTBTree {
+    void* pScrapHeap;
+    int uiActiveEntry;
+    int uiAllocatedSize;
+    void* pRoot;
+    void* pAvailNodes;
 };
 
 // Stand-in layout of the allocated block, with named fields at the two offsets
 // this routine initializes.
-struct AllocBlock {
+struct BSTBTreePolicy_Node {
     void* unk00;
     void* unk08;
     void* unk10;
@@ -1292,19 +1292,19 @@ struct AllocBlock {
     void* unk50;
     void* unk58;
     void* unk60;
-    int field68;
+    int uiUsedEntries;
 };
 
-Self* BSTBTree_ctor_MeshOffsetsEntry(Self* self) {
+BSTBTree* BSTBTree_ctor_MeshOffsetsEntry(BSTBTree* self) {
     BSTObjectArenaScrapAllocBase_ctor(self);
-    self->field0C = 4;
-    self->field08 = 0;
-    self->field10 = nullptr;
-    self->field18 = nullptr;
-    AllocBlock* block = (AllocBlock*)BSTObjectArenaScrapAlloc_Allocate(self, 0x80);
-    block->field68 = 0;
+    self->uiAllocatedSize = 4;
+    self->uiActiveEntry = 0;
+    self->pRoot = nullptr;
+    self->pAvailNodes = nullptr;
+    BSTBTreePolicy_Node* block = (BSTBTreePolicy_Node*)BSTObjectArenaScrapAlloc_Allocate(self, 0x80);
+    block->uiUsedEntries = 0;
     block->field40 = nullptr;
-    self->field10 = block;
+    self->pRoot = block;
     return self;
 }
 }   // namespace ns_BSTBTree_ctor_MeshOffsetsEntry
@@ -1336,29 +1336,29 @@ struct Node {
     char pad0[0x40];
     void* f40;
     char pad1[0x20];
-    int f68;
+    int uiUsedEntries;
 };
 
-struct Table {
+struct BSTBTreePolicy {
     void BSTObjectArenaScrapAllocBase_ctor() throw();
     Node* BSTObjectArenaScrapAlloc_Allocate(uint32_t size) throw();
     char pad[8];
-    int f8;
-    int fc;
-    Node* f10;
-    void* f18;
+    int uiActiveEntry;
+    int uiAllocatedSize;
+    Node* pRoot;
+    void* pAvailNodes;
 };
 
-Table* BSTBTreePolicy_ctor_MeshOffsetsEntry(Table* self) {
+BSTBTreePolicy* BSTBTreePolicy_ctor_MeshOffsetsEntry(BSTBTreePolicy* self) {
     self->BSTObjectArenaScrapAllocBase_ctor();
-    self->fc = 4;
-    self->f8 = 0;
-    self->f10 = 0;
-    self->f18 = 0;
+    self->uiAllocatedSize = 4;
+    self->uiActiveEntry = 0;
+    self->pRoot = 0;
+    self->pAvailNodes = 0;
     Node* n = self->BSTObjectArenaScrapAlloc_Allocate(0x80);
-    n->f68 = 0;
+    n->uiUsedEntries = 0;
     n->f40 = 0;
-    self->f10 = n;
+    self->pRoot = n;
     return self;
 }
 }   // namespace ns_BSTBTreePolicy_ctor_MeshOffsetsEntry
@@ -1386,75 +1386,75 @@ BlockTree* BSTHashMapBase_ctor_BSTriShape(BlockTree* tree)
 
 // @f4 0x14283fd60  bscore/bsthashmap.h:151
 namespace ns_BSTHashMapBase_ctor_MeshOffsetsEntry {
-struct Result
+struct BSTBTreePolicy_Node
 {
     uint8_t unknown000[0x40];
     void* unknown040;
     uint8_t unknown048[0x20];
-    uint32_t unknown068;
+    uint32_t uiUsedEntries;
 };
 
-struct Object
+struct BSTHashMapBase
 {
     uint8_t unknown000[0x8];
-    uint32_t unknown008;
-    uint32_t unknown00c;
-    Result* unknown010;
-    void* unknown018;
+    uint32_t uiActiveEntry;
+    uint32_t uiAllocatedSize;
+    BSTBTreePolicy_Node* pRoot;
+    void* pAvailNodes;
 };
 
-void BSTObjectArenaScrapAllocBase_ctor(Object* object);
-Result* BSTObjectArenaScrapAlloc_Allocate(Object* object, uint32_t size);
+void BSTObjectArenaScrapAllocBase_ctor(BSTHashMapBase* object);
+BSTBTreePolicy_Node* BSTObjectArenaScrapAlloc_Allocate(BSTHashMapBase* object, uint32_t size);
 
-Object* BSTHashMapBase_ctor_MeshOffsetsEntry(Object* object)
+BSTHashMapBase* BSTHashMapBase_ctor_MeshOffsetsEntry(BSTHashMapBase* object)
 {
     BSTObjectArenaScrapAllocBase_ctor(object);
-    object->unknown00c = 4;
-    object->unknown008 = 0;
-    object->unknown010 = nullptr;
-    object->unknown018 = nullptr;
-    Result* result = BSTObjectArenaScrapAlloc_Allocate(object, 0x80);
-    result->unknown068 = 0;
+    object->uiAllocatedSize = 4;
+    object->uiActiveEntry = 0;
+    object->pRoot = nullptr;
+    object->pAvailNodes = nullptr;
+    BSTBTreePolicy_Node* result = BSTObjectArenaScrapAlloc_Allocate(object, 0x80);
+    result->uiUsedEntries = 0;
     result->unknown040 = nullptr;
-    object->unknown010 = result;
+    object->pRoot = result;
     return object;
 }
 }   // namespace ns_BSTHashMapBase_ctor_MeshOffsetsEntry
 
 // @f4 0x14283feb0  bscore/bstscrapset.h:48
 namespace ns_BSTScrapSet_BSTriShape_ctor {
-struct PoolBlockHeader
+struct BSTBTreePolicy_Node
 {
     char pad00[0x30];
     void* next;
     char pad38[0x30];
-    int used;
+    int uiUsedEntries;
 };
 
-struct BlockPool
+struct BSTScrapSet_BSTriShape_ptr
 {
-    void* vtable;
-    int count;
-    int kind;
-    PoolBlockHeader* head;
-    void* tail;
+    void* Map_pScrapHeap;
+    int Map_uiActiveEntry;
+    int Map_uiAllocatedSize;
+    BSTBTreePolicy_Node* Map_pRoot;
+    void* Map_pAvailNodes;
 };
 
-void BSTObjectArenaScrapAllocBase_ctor(BlockPool* pool);
-PoolBlockHeader* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, int size);
+void BSTObjectArenaScrapAllocBase_ctor(BSTScrapSet_BSTriShape_ptr* pool);
+BSTBTreePolicy_Node* BSTObjectArenaScrapAlloc_Allocate(BSTScrapSet_BSTriShape_ptr* pool, int size);
 
 // src: reasoned name (initializes pool fields then allocates the first block)
-BlockPool* InitBlockPoolWithFirstBlock(BlockPool* pool)
+BSTScrapSet_BSTriShape_ptr* InitBlockPoolWithFirstBlock(BSTScrapSet_BSTriShape_ptr* pool)
 {
     BSTObjectArenaScrapAllocBase_ctor(pool);
-    pool->kind = 6;
-    pool->count = 0;
-    pool->head = 0;
-    pool->tail = 0;
-    PoolBlockHeader* block = BSTObjectArenaScrapAlloc_Allocate(pool, 0x80);
-    block->used = 0;
+    pool->Map_uiAllocatedSize = 6;
+    pool->Map_uiActiveEntry = 0;
+    pool->Map_pRoot = 0;
+    pool->Map_pAvailNodes = 0;
+    BSTBTreePolicy_Node* block = BSTObjectArenaScrapAlloc_Allocate(pool, 0x80);
+    block->uiUsedEntries = 0;
     block->next = 0;
-    pool->head = block;
+    pool->Map_pRoot = block;
     return pool;
 }
 }   // namespace ns_BSTScrapSet_BSTriShape_ctor
@@ -1534,16 +1534,16 @@ class BSPackedCombinedGeomDataExtra : public NiExtraData
 {
 public:
     BSPackedCombinedGeomDataExtra();
-    ScatterTable kTableA;
-    ScatterTable kTableB;
-    Array kArray;
+    ScatterTable DataMap;
+    ScatterTable SrcDataMap;
+    Array ShapeDataA;
     PtrPair kPtrPair;
     void* pFieldA0;
-    FlagByte kFlag;
+    FlagByte bOwnShapeData;
 };
 
 BSPackedCombinedGeomDataExtra::BSPackedCombinedGeomDataExtra()
-    : NiExtraData(BSPackedCombinedGeomDataExtra_TagS), kTableA(&BSTScatterTableKernel_deadbeef_BSStaticTriShapeDB), kTableB(&BSTScatterTableKernel_deadbeef_TriShape)
+    : NiExtraData(BSPackedCombinedGeomDataExtra_TagS), DataMap(&BSTScatterTableKernel_deadbeef_BSStaticTriShapeDB), SrcDataMap(&BSTScatterTableKernel_deadbeef_TriShape)
 {
     pFieldA0 = nullptr;
 }
@@ -1554,15 +1554,15 @@ namespace ns_BSMeshCombiner_DescEntry_ctor {
 // src: PC_PDB_2019 0x14283ffe0
 void BSTArrayBase_ctor(void* self);
 void BSTArrayHeapAllocator_ctor(void* self);
-struct Alloc { uint64_t x; };
+struct Alloc { uint64_t pBuffer; };
 struct ArrayBase { uint64_t x; };
 struct Elem { Alloc alloc; uint64_t pad; ArrayBase base; };
 struct DescEntry {
     uint64_t uldesc;
     Elem shapes[3];
     uint32_t uiNumVerts;
-    float fExtra[2];
-    bool bHasExtra;
+    float fExtraLeafAnimData[2];
+    bool bHasExtraLeafAnimData;
     DescEntry();
 };
 DescEntry::DescEntry()
@@ -1575,9 +1575,9 @@ DescEntry::DescEntry()
         ++p;
     }
     uiNumVerts = 0;
-    bHasExtra = false;
-    fExtra[0] = 0;
-    fExtra[1] = 0;
+    bHasExtraLeafAnimData = false;
+    fExtraLeafAnimData[0] = 0;
+    fExtraLeafAnimData[1] = 0;
 }
 }   // namespace ns_BSMeshCombiner_DescEntry_ctor
 
@@ -1616,28 +1616,28 @@ struct Node {
         void* children[7];
         Node* next;
     };
-    uint32_t count;
+    uint32_t uiUsedEntries;
 };
 
-struct Tree;
-extern "C" void BSTBTreePolicy_ClearNode_BSTriShape(Tree* self, void** child, void* scratch, bool flag);
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(Tree* self, void* node);
-extern "C" void BSTObjectArenaScrapAllocBase_dtor(Tree* self);
+struct BSTBTreePolicy;
+extern "C" void BSTBTreePolicy_ClearNode_BSTriShape(BSTBTreePolicy* self, void** child, void* scratch, bool flag);
+extern "C" void BSTObjectArenaScrapAlloc_Deallocate(BSTBTreePolicy* self, void* node);
+extern "C" void BSTObjectArenaScrapAllocBase_dtor(BSTBTreePolicy* self);
 
-struct Tree {
-    uint64_t unk00;
-    uint32_t size;
-    int32_t cap;
-    Node* root;
-    Node* freeList;
+struct BSTBTreePolicy {
+    uint64_t pScrapHeap;
+    uint32_t uiActiveEntry;
+    int32_t uiAllocatedSize;
+    Node* pRoot;
+    Node* pAvailNodes;
 
     void BSTBTreePolicy_dtor_BSTriShape();
 };
 
-void Tree::BSTBTreePolicy_dtor_BSTriShape() {
-    Node* r = root;
+void BSTBTreePolicy::BSTBTreePolicy_dtor_BSTriShape() {
+    Node* r = pRoot;
     if (r != nullptr) {
-        uint32_t n = r->count;
+        uint32_t n = r->uiUsedEntries;
         if (n != 0) {
             void** p = r->children;
             uint32_t scratch;
@@ -1648,16 +1648,16 @@ void Tree::BSTBTreePolicy_dtor_BSTriShape() {
             BSTBTreePolicy_ClearNode_BSTriShape(this, p, &scratch, true);
         }
         BSTObjectArenaScrapAlloc_Deallocate(this, r);
-        cap -= 6;
+        uiAllocatedSize -= 6;
     }
-    root = nullptr;
+    pRoot = nullptr;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    for (Node* cur = freeList; cur != nullptr; ) {
+    for (Node* cur = pAvailNodes; cur != nullptr; ) {
         Node* p = cur;
         cur = cur->next;
         BSTObjectArenaScrapAlloc_Deallocate(this, p);
     }
-    size = 0;
+    uiActiveEntry = 0;
     BSTObjectArenaScrapAllocBase_dtor(this);
 }
 }   // namespace ns_BSTBTreePolicy_dtor_BSTriShape
@@ -1670,28 +1670,28 @@ struct Node {
         void* children[5];
         Node* next;
     };
-    uint32_t count;
+    uint32_t uiUsedEntries;
 };
 
-struct Tree;
-extern "C" void BSTBTreePolicy_ClearNode_MeshOffsetsEntry(Tree* self, void** child, void* scratch, bool flag);
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(Tree* self, void* node);
-extern "C" void BSTObjectArenaScrapAllocBase_dtor(Tree* self);
+struct BSTBTreePolicy;
+extern "C" void BSTBTreePolicy_ClearNode_MeshOffsetsEntry(BSTBTreePolicy* self, void** child, void* scratch, bool flag);
+extern "C" void BSTObjectArenaScrapAlloc_Deallocate(BSTBTreePolicy* self, void* node);
+extern "C" void BSTObjectArenaScrapAllocBase_dtor(BSTBTreePolicy* self);
 
-struct Tree {
-    uint64_t unk00;
-    uint32_t size;
-    int32_t cap;
-    Node* root;
-    Node* freeList;
+struct BSTBTreePolicy {
+    uint64_t pScrapHeap;
+    uint32_t uiActiveEntry;
+    int32_t uiAllocatedSize;
+    Node* pRoot;
+    Node* pAvailNodes;
 
     void BSTBTreePolicy_dtor_MeshOffsetsEntry();
 };
 
-void Tree::BSTBTreePolicy_dtor_MeshOffsetsEntry() {
-    Node* r = root;
+void BSTBTreePolicy::BSTBTreePolicy_dtor_MeshOffsetsEntry() {
+    Node* r = pRoot;
     if (r != nullptr) {
-        uint32_t n = r->count;
+        uint32_t n = r->uiUsedEntries;
         if (n != 0) {
             void** p = r->children;
             uint32_t scratch;
@@ -1702,16 +1702,16 @@ void Tree::BSTBTreePolicy_dtor_MeshOffsetsEntry() {
             BSTBTreePolicy_ClearNode_MeshOffsetsEntry(this, p, &scratch, true);
         }
         BSTObjectArenaScrapAlloc_Deallocate(this, r);
-        cap -= 4;
+        uiAllocatedSize -= 4;
     }
-    root = nullptr;
+    pRoot = nullptr;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    for (Node* cur = freeList; cur != nullptr; ) {
+    for (Node* cur = pAvailNodes; cur != nullptr; ) {
         Node* p = cur;
         cur = cur->next;
         BSTObjectArenaScrapAlloc_Deallocate(this, p);
     }
-    size = 0;
+    uiActiveEntry = 0;
     BSTObjectArenaScrapAllocBase_dtor(this);
 }
 }   // namespace ns_BSTBTreePolicy_dtor_MeshOffsetsEntry
@@ -1844,7 +1844,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSStaticTriShapeDB(OwnedObject* 
 
 // @f4 0x1428407d0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TriShape {
-struct BSTScatterTableEntry_TriShape { char pad00[0x10]; BSTScatterTableEntry_TriShape* pNext; };   // the members used here
+struct BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int { char pad00[0x10]; BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pNext; };   // the members used here
 
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1860,7 +1860,7 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_TriShape(BSTScatterTableEntry_TriShape* self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_TriShape(BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* self, uint32_t flags) {
     self->pNext = nullptr;
     if (flags & 1) {
         HeapFree(reinterpret_cast<void**>(self));
@@ -2020,10 +2020,10 @@ struct Object
 
 struct ShapeEntry
 {
-	BSTriShape* p0;
-	unsigned short u8;
+	BSTriShape* spShape;
+	unsigned short uiOffset;
 	char pad0a[0x2];
-	unsigned int uc;
+	unsigned int uiPrimCount;
 };
 
 struct Elem2_0
@@ -2037,7 +2037,7 @@ struct Elem2_0
 struct BSTriShape
 {
 	char pad00[0x8];
-	volatile long u8;
+	volatile long m_uiRefCount;
 };
 
 unsigned int BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_Add(Object* apThis, ShapeEntry* aValue)
@@ -2051,15 +2051,15 @@ unsigned int BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_Add(Object
 	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
-	v2->p0 = aValue->p0;
-	BSTriShape* v3 = aValue->p0;
+	v2->p0 = aValue->spShape;
+	BSTriShape* v3 = aValue->spShape;
 	if (v3)
 	{
-	_InterlockedIncrement(&v3->u8);
+	_InterlockedIncrement(&v3->m_uiRefCount);
 	}
 	v2->p0 = v3;
-	v2->u8 = (unsigned short)aValue->u8;
-	v2->uc = aValue->uc;
+	v2->u8 = (unsigned short)aValue->uiOffset;
+	v2->uc = aValue->uiPrimCount;
 	}
 	}
 	return v1;
@@ -2108,39 +2108,39 @@ extern "C" __declspec(dllimport) int __stdcall memcpy_s(void* destination, uint6
 
 struct Output
 {
-    uint64_t unknown000;
-    uint64_t unknown008;
+    uint64_t Entry;
+    uint64_t pNode;
 };
 
-struct SourceTable
+struct BSTBTreePolicy_Node
 {
-    uint64_t unknown000[6];
+    uint64_t Entries[6];
     uint64_t unknown030[2];
 };
 
-void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSTriShape(Output* output, SourceTable* apNode, uint32_t auiIndex)
+void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSTriShape(Output* output, BSTBTreePolicy_Node* apNode, uint32_t auiIndex)
 {
-    memcpy_s(output, 8, &apNode->unknown000[auiIndex], 8);
-    output->unknown008 = apNode->unknown030[auiIndex + 1];
+    memcpy_s(output, 8, &apNode->Entries[auiIndex], 8);
+    output->pNode = apNode->unknown030[auiIndex + 1];
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSTriShape
 
 // @f4 0x142840b60  bscore/bstbtree.h:151
 namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_MeshOffsetsEntry {
-struct Source {
-    char items[4][0x10];  // 00
-    void* extras[5];      // 40
+struct BSTBTreePolicy_Node {
+    char Entries[4][0x10];  // 00
+    void* pNodes[5];      // 40
 };
-struct Object {
-    char item[0x10];  // 00
-    void* extra;      // 10
+struct BSTBTreePolicy_EntryAccum {
+    char Entry[0x10];  // 00
+    void* pNode;      // 10
 };
 
 // Copies item index of the source and the extra after it.
-void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_MeshOffsetsEntry(Object* object, const Source* apNode, uint32_t auiIndex)
+void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_MeshOffsetsEntry(BSTBTreePolicy_EntryAccum* object, const BSTBTreePolicy_Node* apNode, uint32_t auiIndex)
 {
-    memcpy_s(object->item, 0x10, apNode->items[auiIndex], 0x10);
-    object->extra = apNode->extras[auiIndex + 1];
+    memcpy_s(object->Entry, 0x10, apNode->Entries[auiIndex], 0x10);
+    object->pNode = apNode->pNodes[auiIndex + 1];
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_MeshOffsetsEntry
 
@@ -2311,32 +2311,32 @@ void BSTBTreePolicy_DeleteNode_BSTriShape(layout::BSTBTreePolicy_BSTriShape* apA
 
 // @f4 0x142840eb0  bscore/bstbtree.h:1122
 namespace ns_BSTBTreePolicy_DeleteNode_MeshOffsetsEntry {
-struct Item {
+struct BSTBTreePolicy_Node {
     char pad00[0x40];
-    Item* next;  // 40
+    BSTBTreePolicy_Node* next;  // 40
     char pad48[0x20];
-    uint32_t state;        // 68
+    uint32_t uiUsedEntries;        // 68
 };
-struct Pool {
+struct BSTBTreePolicy {
     char pad00[0xc];
-    int32_t used;              // 0C
+    int32_t uiAllocatedSize;              // 0C
     char pad10[8];
-    Item* free;      // 18
+    BSTBTreePolicy_Node* pAvailNodes;      // 18
 };
-void BSTObjectArenaScrapAlloc_Deallocate(Pool* pool, Item* item);
+void BSTObjectArenaScrapAlloc_Deallocate(BSTBTreePolicy* pool, BSTBTreePolicy_Node* item);
 
 // Returns the item: released through BSTObjectArenaScrapAlloc_Deallocate when discarding, else pushed on the free list.
-void BSTBTreePolicy_DeleteNode_MeshOffsetsEntry(Pool* pool, Item* apNode, bool abFreeMemory)
+void BSTBTreePolicy_DeleteNode_MeshOffsetsEntry(BSTBTreePolicy* pool, BSTBTreePolicy_Node* apNode, bool abFreeMemory)
 {
     if (abFreeMemory) {
         BSTObjectArenaScrapAlloc_Deallocate(pool, apNode);
-        pool->used -= 4;
+        pool->uiAllocatedSize -= 4;
         return;
     }
-    Item* head = pool->free;
-    apNode->state = 0;
+    BSTBTreePolicy_Node* head = pool->pAvailNodes;
+    apNode->uiUsedEntries = 0;
     apNode->next = head;
-    pool->free = apNode;
+    pool->pAvailNodes = apNode;
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_MeshOffsetsEntry
 
@@ -2390,20 +2390,20 @@ struct NarrowPart
     uint8_t unknown000[0x8];
 };
 
-struct EntrySet
+struct BSTBTreePolicy_Node
 {
-    void BSTBTreePolicy_MoveToNode_MeshOffsetsEntry(uint32_t index, const EntrySet& source, uint32_t sourceIndex, uint32_t count);
+    void BSTBTreePolicy_MoveToNode_MeshOffsetsEntry(uint32_t index, const BSTBTreePolicy_Node& source, uint32_t sourceIndex, uint32_t count);
 
-    MeshOffsetsEntry wide[4];
+    MeshOffsetsEntry Entries[4];
     uint8_t unknown040[0x8];
     NarrowPart narrow[4];
 };
 
-void EntrySet::BSTBTreePolicy_MoveToNode_MeshOffsetsEntry(uint32_t auiDestIndex, const EntrySet& apSourceNode, uint32_t auiSourceIndex, uint32_t auiCount)
+void BSTBTreePolicy_Node::BSTBTreePolicy_MoveToNode_MeshOffsetsEntry(uint32_t auiDestIndex, const BSTBTreePolicy_Node& apSourceNode, uint32_t auiSourceIndex, uint32_t auiCount)
 {
     if (auiCount)
     {
-        memcpy_s(&wide[auiDestIndex], auiCount * sizeof(MeshOffsetsEntry), &apSourceNode.wide[auiSourceIndex], auiCount * sizeof(MeshOffsetsEntry));
+        memcpy_s(&Entries[auiDestIndex], auiCount * sizeof(MeshOffsetsEntry), &apSourceNode.Entries[auiSourceIndex], auiCount * sizeof(MeshOffsetsEntry));
         memcpy_s(&narrow[auiDestIndex], auiCount * sizeof(NarrowPart), &apSourceNode.narrow[auiSourceIndex], auiCount * sizeof(NarrowPart));
     }
 }
@@ -2658,48 +2658,48 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Tr
 // @f4 0x142841220  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSStaticTriShapeDB {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    uint32_t Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_BSStaticTriShapeDB(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSStaticTriShapeDB
 
 // @f4 0x142841230  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_BSGraphics_TriShape_unsigned_int_QValue {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    uint32_t Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_BSGraphics_TriShape_unsigned_int_QValue(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSGraphics_TriShape_unsigned_int_QValue
 
 // @f4 0x142841240  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BSStaticTriShapeDB {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    uint32_t Value;
 };
 
 void* BSTScatterTableEntry_QValue_BSStaticTriShapeDB(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BSStaticTriShapeDB
 
 // @f4 0x142841250  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_TriShape {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    uint32_t Value;
 };
 
 void* BSTScatterTableEntry_QValue_TriShape(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_TriShape
 
@@ -2776,71 +2776,71 @@ void BSTHashMapBase_SetAtIfNotPresent_ushort(void* first, void* aKey, void* aVal
 
 // @f4 0x1428412d0  bscore/bstbtree.h:291
 namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_BSTriShape_BSTScrapSet {
-struct TreeNode {
-    uint64_t keys[6];
-    TreeNode* children[7];
-    uint32_t keyCount;
+struct BSTBTreePolicy_Node {
+    uint64_t Entries[6];
+    BSTBTreePolicy_Node* pNodes[7];
+    uint32_t uiUsedEntries;
 };
 
-struct TreeSplit {
-    uint64_t key;
-    TreeNode* right;
-    TreeSplit() : right(0) {}
+struct BSTBTreePolicy_EntryAccum {
+    uint64_t Entry;
+    BSTBTreePolicy_Node* pNode;
+    BSTBTreePolicy_EntryAccum() : pNode(0) {}
 };
 
-struct TreePosition {
-    uint8_t* slot;
-    uint32_t added;
-    TreePosition(uint8_t* where) : slot(where), added(1) {}
+struct BSTBTreePolicy_PreviousValueInvokedDetect {
+    uint8_t* rHandler;
+    uint32_t uiUniqueKey;
+    BSTBTreePolicy_PreviousValueInvokedDetect(uint8_t* where) : rHandler(where), uiUniqueKey(1) {}
 };
 
-struct Tree;
-void* BSTObjectArenaScrapAlloc_Allocate(Tree* tree, uint32_t blockSize);
-bool BSTBTreePolicy_InsertEntry_BSTriShape_PreviousValueInvokedDetect(Tree* tree, TreeNode* node, uint32_t& splitNeeded,
-                   TreeSplit& split, const uint64_t& key, const uint64_t& value,
-                   TreePosition& position, bool replace);
+struct BSTBTreePolicy;
+void* BSTObjectArenaScrapAlloc_Allocate(BSTBTreePolicy* tree, uint32_t blockSize);
+bool BSTBTreePolicy_InsertEntry_BSTriShape_PreviousValueInvokedDetect(BSTBTreePolicy* tree, BSTBTreePolicy_Node* node, uint32_t& splitNeeded,
+                   BSTBTreePolicy_EntryAccum& split, const uint64_t& key, const uint64_t& value,
+                   BSTBTreePolicy_PreviousValueInvokedDetect& position, bool replace);
 
-struct Tree {
-    uint64_t unk00;
-    uint32_t count;
-    uint32_t capacity;
-    TreeNode* root;
-    TreeNode* freeList;
+struct BSTBTreePolicy {
+    uint64_t pScrapHeap;
+    uint32_t uiActiveEntry;
+    uint32_t uiAllocatedSize;
+    BSTBTreePolicy_Node* pRoot;
+    BSTBTreePolicy_Node* pAvailNodes;
 
-    TreeNode* AllocNode() {
-        TreeNode* node = freeList;
+    BSTBTreePolicy_Node* AllocNode() {
+        BSTBTreePolicy_Node* node = pAvailNodes;
         if (node) {
-            freeList = node->children[0];
+            pAvailNodes = node->pNodes[0];
         } else {
-            node = (TreeNode*)BSTObjectArenaScrapAlloc_Allocate(this, 0x80);
-            capacity += 6;
+            node = (BSTBTreePolicy_Node*)BSTObjectArenaScrapAlloc_Allocate(this, 0x80);
+            uiAllocatedSize += 6;
         }
         return node;
     }
 };
 
-bool BSTBTreePolicy_SetAtIfNotPresentImpl_BSTriShape_BSTScrapSet(Tree* tree, const uint64_t& arKey, const uint64_t& arValue) {
-    if (tree->root == 0) {
-        TreeNode* first = tree->AllocNode();
-        first->keyCount = 0;
-        tree->root = first;
-        first->children[0] = 0;
+bool BSTBTreePolicy_SetAtIfNotPresentImpl_BSTriShape_BSTScrapSet(BSTBTreePolicy* tree, const uint64_t& arKey, const uint64_t& arValue) {
+    if (tree->pRoot == 0) {
+        BSTBTreePolicy_Node* first = tree->AllocNode();
+        first->uiUsedEntries = 0;
+        tree->pRoot = first;
+        first->pNodes[0] = 0;
     }
-    TreeNode* oldRoot = tree->root;
-    TreeSplit split;
+    BSTBTreePolicy_Node* oldRoot = tree->pRoot;
+    BSTBTreePolicy_EntryAccum split;
     uint32_t splitNeeded = 0;
     uint8_t found;
-    TreePosition position(&found);
+    BSTBTreePolicy_PreviousValueInvokedDetect position(&found);
     bool inserted = BSTBTreePolicy_InsertEntry_BSTriShape_PreviousValueInvokedDetect(tree, oldRoot, splitNeeded, split, arKey, arValue, position, true);
     if (splitNeeded) {
-        TreeNode* newRoot = tree->AllocNode();
-        newRoot->keyCount = 1;
-        newRoot->children[0] = oldRoot;
-        newRoot->keys[0] = split.key;
-        newRoot->children[1] = split.right;
-        tree->root = newRoot;
+        BSTBTreePolicy_Node* newRoot = tree->AllocNode();
+        newRoot->uiUsedEntries = 1;
+        newRoot->pNodes[0] = oldRoot;
+        newRoot->Entries[0] = split.Entry;
+        newRoot->pNodes[1] = split.pNode;
+        tree->pRoot = newRoot;
     }
-    tree->count += position.added;
+    tree->uiActiveEntry += position.uiUniqueKey;
     return inserted;
 }
 }   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_BSTriShape_BSTScrapSet
@@ -2864,26 +2864,26 @@ namespace ns_BSTBTreePolicy_ShiftRight_MeshOffsetsEntry {
 
 // A four-entry node of the tree: the entries, the child pointers and the live
 // entry count.  src: reasoned name
-struct TreeNode
+struct BSTBTreePolicy_Node
 {
-    MeshOffsetsEntry m_kEntries[4];  // 0x00
-    void* m_apChildren[5];    // 0x40
-    uint32_t m_uCount;        // 0x68
+    MeshOffsetsEntry Entries[4];  // 0x00
+    void* pNodes[5];    // 0x40
+    uint32_t uiUsedEntries;        // 0x68
 };
 
 // Opens one slot at pos: the entries from pos on and the child pointers from
 // pos+1 on move one place to the right.  src: reasoned name
-void BSTBTreePolicy_ShiftRight_MeshOffsetsEntry(TreeNode* apNode, uint32_t auiStart, uint32_t auiEnd)
+void BSTBTreePolicy_ShiftRight_MeshOffsetsEntry(BSTBTreePolicy_Node* apNode, uint32_t auiStart, uint32_t auiEnd)
 {
     uint32_t n = auiEnd - auiStart;
     if (n == 0)
         return;
 
-    memmove_s(&apNode->m_kEntries[auiStart] + 1, n * sizeof(MeshOffsetsEntry),
-              &apNode->m_kEntries[auiStart], n * sizeof(MeshOffsetsEntry));
+    memmove_s(&apNode->Entries[auiStart] + 1, n * sizeof(MeshOffsetsEntry),
+              &apNode->Entries[auiStart], n * sizeof(MeshOffsetsEntry));
 
-    void** child = apNode->m_apChildren + auiStart + 1;
-    void** dest = apNode->m_apChildren + auiStart + 2;
+    void** child = apNode->pNodes + auiStart + 1;
+    void** dest = apNode->pNodes + auiStart + 2;
     memmove_s(dest, n * sizeof(void*), child, n * sizeof(void*));
 }
 }   // namespace ns_BSTBTreePolicy_ShiftRight_MeshOffsetsEntry

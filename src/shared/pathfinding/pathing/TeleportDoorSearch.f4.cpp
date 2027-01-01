@@ -58,23 +58,23 @@ public:
 struct TeleportDoorSearch
 {
     uint8_t pad000[0x1C0];
-    BSPathingLockData* pChecker;
+    BSPathingLockData* pLockData;
 };
 
 struct TeleportDoorSearchClosure
 {
-    TeleportDoorSearch* pSearch;
+    TeleportDoorSearch* __this;
     bool TeleportDoorSearch_lambda_61c32295_operator_call(uint32_t aID) const;
 };
 
 bool TeleportDoorSearchClosure::TeleportDoorSearch_lambda_61c32295_operator_call(uint32_t aID) const
 {
     bool bResult = false;
-    if (pSearch->pChecker)
+    if (__this->pLockData)
     {
         BSPathfindingTemporary<PathingDoor> pathingDoor(aID);
         BSTSmartPointer<PathingDoor> sppathingDoor(&pathingDoor);
-        bResult = pSearch->pChecker->CanTraverse(sppathingDoor);
+        bResult = __this->pLockData->CanTraverse(sppathingDoor);
     }
     return bResult;
 }

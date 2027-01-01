@@ -26,7 +26,7 @@ namespace hkbInternal
         struct ActivationRecord
         {
             HksObject* m_base;
-            const void* m_returnPC;
+            const void* m_returnAddress;
             int m_tailcallDepth;
             unsigned int m_numExpectedReturns;
         };

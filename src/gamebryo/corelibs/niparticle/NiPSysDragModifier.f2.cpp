@@ -114,7 +114,7 @@ class NiPSysModifier {
 class NiPSysData {
   public:
     unsigned char geometryState[0x14];
-    unsigned short m_usActiveCount;
+    unsigned short m_usActive;
     unsigned char particleState[0x7a];
     NiParticleInfo *m_pkParticleInfo;
 };
@@ -169,13 +169,13 @@ static __forceinline NiTransform ToParticleSpace(NiAVObject *dragObject, NiAVObj
 // src: PC_PDB_2019 0x141c6f420
 bool NiPSysDragModifier::Update(float fTime, NiPSysData *pkData, NiPoint3 *apVerts, NiPoint3 *,
                                 NiColorA *) {
-    if (m_fPercentage > 0.0f && pkData->m_usActiveCount > 0 && m_pkDragObj) {
+    if (m_fPercentage > 0.0f && pkData->m_usActive > 0 && m_pkDragObj) {
         NiTransform kDragToPSys = ToParticleSpace(m_pkDragObj, m_pkTarget);
         NiPoint3 kDir = kDragToPSys.m_Rotate * m_kDragAxis;
         kDir.Unitize();
         float fDirLenSq = kDir.Dot(kDir);
         float fSpan = m_fFalloff - m_fRange;
-        for (unsigned short i = 0; i < pkData->m_usActiveCount; ++i) {
+        for (unsigned short i = 0; i < pkData->m_usActive; ++i) {
             NiPoint3 kDelta = apVerts[i];
             kDelta -= kDragToPSys.m_Translate;
             NiParticleInfo &kInfo = pkData->m_pkParticleInfo[i];

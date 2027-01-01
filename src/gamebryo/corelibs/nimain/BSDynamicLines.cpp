@@ -74,14 +74,14 @@ class NiBinaryStream
 {
 public:
     void* vtable;
-    uint64_t position; // src: PDB 1.10.155 -- m_uiAbsoluteCurrentPos at +8
+    uint64_t m_uiAbsoluteCurrentPos; // src: PDB 1.10.155 -- m_uiAbsoluteCurrentPos at +8
 };
 
 class NiStream
 {
 public:
     uint8_t pad0[0x398];
-    NiBinaryStream* inputStream; // src: PDB 1.10.155 -- m_pkIstr
+    NiBinaryStream* m_pkIstr; // src: PDB 1.10.155 -- m_pkIstr
 };
 
 class BSGeometry
@@ -127,9 +127,9 @@ void BSDynamicLines::LoadBinary(NiStream& kStream)
 {
     BSGeometry::LoadBinary(kStream);
 
-    NiBinaryStream* stream = kStream.inputStream;
+    NiBinaryStream* stream = kStream.m_pkIstr;
     uint64_t read = ((::NiBinaryStream *)stream)->DoRead((void *)((void*)&uiDynamicDataSize), 4);
-    stream->position += read;
+    stream->m_uiAbsoluteCurrentPos += read;
 
     uint32_t size = uiDynamicDataSize;
     if (size != uiDynamicDataSizeCurrent)
@@ -141,9 +141,9 @@ void BSDynamicLines::LoadBinary(NiStream& kStream)
     void* data = pDynamicData;
     uiDynamicDataSize = size;
 
-    stream = kStream.inputStream;
+    stream = kStream.m_pkIstr;
     read = ((::NiBinaryStream *)stream)->DoRead(data, size);
-    stream->position += read;
+    stream->m_uiAbsoluteCurrentPos += read;
 
     IRendererResourceManager* manager = (IRendererResourceManager*)IRendererResourceManager_pInstance;
     void** vtable = manager->vtable;
@@ -181,7 +181,7 @@ namespace ns_BSDynamicLines_SaveBinary {
 struct BSDynamicLines
 {
     uint8_t unk000[0x170];
-    uint32_t lineCount;  // 0x170
+    uint32_t uiDynamicDataSize;  // 0x170
 
     void BSDynamicLines_SaveBinary(NiStream& stream);
 };
@@ -192,7 +192,7 @@ void BSGeometry_SaveBinary(BSDynamicLines* object, NiStream* stream);
 void BSDynamicLines::BSDynamicLines_SaveBinary(NiStream& kStream)
 {
     BSGeometry_SaveBinary(this, &kStream);
-    kStream.m_pkOstr->Write(&lineCount, 4);
+    kStream.m_pkOstr->Write(&uiDynamicDataSize, 4);
 }
 }   // namespace ns_BSDynamicLines_SaveBinary
 
@@ -293,7 +293,7 @@ BSDynamicLines::BSDynamicLines()
 struct Object_142976db0 {
     char pad00[0x174];
     char lock[0xc];   // 174
-    void* value;      // 180
+    void* pDynamicData;      // 180
 };
 void BSSpinLock_Lock(void* lock, uint32_t value);
 
@@ -301,7 +301,7 @@ void BSSpinLock_Lock(void* lock, uint32_t value);
 void* BSDynamicLines_LockDynamicData(Object_142976db0* object)
 {
     BSSpinLock_Lock(object->lock, 0);
-    return object->value;
+    return object->pDynamicData;
 }
 
 // @f4 0x142976de0  gamebryo/corelibs/nimain/BSDynamicLines.cpp:81
@@ -309,14 +309,14 @@ void* BSDynamicLines_LockDynamicData(Object_142976db0* object)
 struct LockOwner
 {
     char pad0[0x174];
-    BSSpinLock m_lock;  // +0x174
+    BSSpinLock DynamicDataAccessSpinLock;  // +0x174
 };
 
 // Releases the lock, taking the owning-thread field with the last count.
 // src: reasoned name
 void BSDynamicLines_UnlockDynamicData(LockOwner* self)
 {
-    BSSpinLock* lock = &self->m_lock;
+    BSSpinLock* lock = &self->DynamicDataAccessSpinLock;
     uint32_t oldCount = lock->lockCount;
     uint32_t newCount = oldCount - 1;
     if (newCount == 0) {
@@ -382,12 +382,12 @@ class BSDynamicLines
 public:
     void UpdateDynamicPositions(NiPoint3* apPositions, bool abComputeBound);
 
-    unsigned int GetDynamicVertexSize() const { return (unsigned int)(vertexDesc >> 2) & 0x3c; }
+    unsigned int GetDynamicVertexSize() const { return (unsigned int)(uiVertexDesc >> 2) & 0x3c; }
 
     char unk000[0x120];
     NiBound kModelBound;            // +120
     char unk130[0x20];
-    uint64_t vertexDesc;            // +150
+    uint64_t uiVertexDesc;            // +150
     char unk158[0xa];
     uint16_t usVertexCount;         // +162
     char unk164[0x1c];
@@ -514,15 +514,15 @@ void* field128;
 void* field130;
 void* field138;
 void* spSkinInstance_m_pObject;
-void* resource;
+void* pRendererData;
 void* uiVertexDesc;
 void* field158;
 void* field160;
 void* field168;
 void* field170;
 void* field178;
-void* buffer;void BSGeometry_SetRendererData(void*);void BSLines_dtor();BSDynamicLines* BSDynamicLines_scalar_deleting_dtor(unsigned);};
-BSDynamicLines* BSDynamicLines::BSDynamicLines_scalar_deleting_dtor(unsigned flags){vtable=BSDynamicLines_vftable;if(buffer)NiFree(buffer);if(resource){IRendererResourceManager_pInstance->DecRefDynamicLines(resource);BSGeometry_SetRendererData(0);}BSLines_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,true);}return this;}
+void* pDynamicData;void BSGeometry_SetRendererData(void*);void BSLines_dtor();BSDynamicLines* BSDynamicLines_scalar_deleting_dtor(unsigned);};
+BSDynamicLines* BSDynamicLines::BSDynamicLines_scalar_deleting_dtor(unsigned flags){vtable=BSDynamicLines_vftable;if(pDynamicData)NiFree(pDynamicData);if(pRendererData){IRendererResourceManager_pInstance->DecRefDynamicLines(pRendererData);BSGeometry_SetRendererData(0);}BSLines_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,true);}return this;}
 }   // namespace ns_BSDynamicLines_scalar_deleting_dtor
 
 // @f4 0x142977140  gamebryo/corelibs/nimain/BSDynamicLines.h:30

@@ -55,14 +55,14 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 namespace BSTextureDB {
 struct NameContext {
     char buffer[264];
-    const char *name;
+    const char *pName;
     NameContext(const char *);
     ~NameContext();
 };
 } // namespace BSTextureDB
 namespace BSResource {
 struct ID {
-    unsigned directory, file, extension;
+    unsigned uiFile, uiExt, uiDir;
     ID(const char *);
 };
 } // namespace BSResource
@@ -91,7 +91,7 @@ extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(TextureEntry *);
 extern void BSResource_EntryQueue_Push_NiTexture(void *, TextureEntry *);
 struct CreateTexture {
     BSResource::ErrorCode &ec;
-    const BSFixedString &filename;
+    const BSFixedString &arFilename;
     const BSResource::ID &id;
 };
 namespace BSResource {
@@ -145,9 +145,9 @@ extern BSGraphics::Texture *BSGraphics_gState_pDefaultImagespaceLUT;
 // The closure passes the three captured references through its first argument.
 // @f4-second-body 0x1427e16d0
 void ImageSpaceManager_lambda_f7114b51_operator_call(CreateTexture *create, TexturePtr &arspTexture) {
-    Assign(arspTexture, NiTexture::CreateEmpty(create->filename, false, false));
+    Assign(arspTexture, NiTexture::CreateEmpty(create->arFilename, false, false));
     BSResource::StreamHandle spstream;
-    create->ec = BSResource_GetOrCreateStream(create->filename.QString(), spstream, false, 0);
+    create->ec = BSResource_GetOrCreateStream(create->arFilename.QString(), spstream, false, 0);
     if (!create->ec) {
         BSResourceNiBinaryStream stream(spstream, false, false);
         NiTexture *texture = arspTexture.m_pObject;
@@ -163,8 +163,8 @@ struct TextureDB {
     char cache[0x22700 - 0x180];
     struct Queue {
         size_t lock;
-        TextureEntry *head;
-        TextureEntry **tail;
+        TextureEntry *pHead;
+        TextureEntry **ppTail;
     };
     struct ReleaseQueueSet {
         Queue Buckets[64];
@@ -199,7 +199,7 @@ BSResource::ErrorCode ImageSpaceManager::GetOrCreateLUTDataTexture(TexturePtr &a
                                                                    const BSFixedString &arFilename) {
     BSResource::ErrorCode ec;
     BSTextureDB::NameContext ctx(arFilename.QString());
-    BSResource::ID id(ctx.name);
+    BSResource::ID id(ctx.pName);
     TextureHandle handle;
     int result = 8;
     TextureEntry *entry = BSResource_REntryCache_Acquire_NiTexture_BSTextureDB(BSTSingletonSDMBase_pinstanceS_BSTextureDB->cache, id, BSResource_REntryCache_NoOpFunctor_NiTexture);

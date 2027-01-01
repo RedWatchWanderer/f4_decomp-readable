@@ -34,8 +34,8 @@ public:
 
 class TESPackage : public TESForm {
 public:
-  unsigned packFlags;
-  unsigned char packType;
+  unsigned PackData_iPackFlags;
+  unsigned char PackData_cPackType;
   char pad25[0x13];
   PackageLocation *pPackLoc;
   NiPoint3 const GetSearchLocationCoord(Actor *apActor);
@@ -51,12 +51,12 @@ typedef BSTArray<ObjectstoAcquire, BSScrapArrayAllocator> AcquireArray;
 extern void BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_Clear(AcquireArray *self, bool abFreeMemory);
 struct EvaluateForAcquire_Results {
   Actor *pActor;
-  AIProcess* pReserved;
-  int eObjectType;
-  TESForm *pObject;
-  TESForm *pKeyword;
+  AIProcess* pProcess;
+  int eFormType;
+  TESForm *pObjecttoAcquire;
+  TESForm *pFactionToAcquire;
   AcquireArray objects;
-  EvaluateForAcquire_Results() : pActor(0), pReserved(0), eObjectType(0), pObject(0), pKeyword(0) {}
+  EvaluateForAcquire_Results() : pActor(0), pProcess(0), eFormType(0), pObjecttoAcquire(0), pFactionToAcquire(0) {}
   ~EvaluateForAcquire_Results() { BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_Clear(&objects, true); }
 };
 
@@ -204,7 +204,7 @@ TESObjectREFR *SetTargetData(AIProcess *self, Actor *apActor, TESPackage *apPack
     NiPointer<TESObjectREFR> sptarget;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->hTarget, sptarget);
     TESObjectREFR *plocationRef;
-    if (apPackage->packType != 2 && apPackage->pPackLoc)
+    if (apPackage->PackData_cPackType != 2 && apPackage->pPackLoc)
       plocationRef = PackageLocation_GetLocReference(apPackage->pPackLoc);
     else
       plocationRef = apActor;
@@ -245,29 +245,29 @@ TESObjectREFR *SetTargetData(AIProcess *self, Actor *apActor, TESPackage *apPack
                 ++self->sFormListNumb;
               }
               TESForm *pitem = BGSListForm_GetItemAtFormListIndex(self->pTargetFormList, self->sFormListNumb);
-              results.eObjectType = 0;
-              results.pObject = pitem ? pitem : results.pObject;
+              results.eFormType = 0;
+              results.pObjecttoAcquire = pitem ? pitem : results.pObjecttoAcquire;
             } else if (pobject->cFormType == FACT_ID) {
-              results.pKeyword = pobject;
-              results.eObjectType = 0x19;
+              results.pFactionToAcquire = pobject;
+              results.eFormType = 0x19;
             } else if (PackageTarget_GetTargObject(ptarg) && PackageTarget_GetTargObject(ptarg)->IsBoundObject()) {
-              results.pObject = PackageTarget_GetTargObject(ptarg);
-              results.eObjectType = 0;
+              results.pObjecttoAcquire = PackageTarget_GetTargObject(ptarg);
+              results.eFormType = 0;
             }
           } else if (etargType == 2) {
-            results.pObject = 0;
-            results.eObjectType = PackageTarget_GetTargObjectType(ptarg);
-            self->pMiddleHigh->eAcquireObjectType = results.eObjectType;
+            results.pObjecttoAcquire = 0;
+            results.eFormType = PackageTarget_GetTargObjectType(ptarg);
+            self->pMiddleHigh->eAcquireObjectType = results.eFormType;
           }
           bool bsearch = true;
-          if (!results.pObject) {
-            switch (results.eObjectType) {
+          if (!results.pObjecttoAcquire) {
+            switch (results.eFormType) {
             case 21:
             case 22:
             case 23:
             case 24:
-              Actor_FindASpellToUse(apActor, results.eObjectType, false, 0);
-              self->pMiddleHigh->eAcquireObjectType = results.eObjectType;
+              Actor_FindASpellToUse(apActor, results.eFormType, false, 0);
+              self->pMiddleHigh->eAcquireObjectType = results.eFormType;
               bsearch = false;
               break;
             case 0: {
@@ -284,8 +284,8 @@ TESObjectREFR *SetTargetData(AIProcess *self, Actor *apActor, TESPackage *apPack
             case 19:
             case 20:
               if (!apActor->IsInCombat()) {
-                AIProcess_BuildMultiTargetObjectList(self, apActor, plocationRef, results.eObjectType);
-                self->pMiddleHigh->eAcquireObjectType = results.eObjectType;
+                AIProcess_BuildMultiTargetObjectList(self, apActor, plocationRef, results.eFormType);
+                self->pMiddleHigh->eAcquireObjectType = results.eFormType;
                 bsearch = false;
               }
               break;
@@ -316,9 +316,9 @@ TESObjectREFR *SetTargetData(AIProcess *self, Actor *apActor, TESPackage *apPack
                             AIProcessPriv::EvaluateReferenceforAcquire,
                             reinterpret_cast<__int64>(&results));
             }
-            results.eObjectType = 0;
-            results.pObject = 0;
-            results.pKeyword = 0;
+            results.eFormType = 0;
+            results.pObjecttoAcquire = 0;
+            results.pFactionToAcquire = 0;
             AIProcess_EvaluateOrderAcquireList_MiddleHigh(self, results);
           }
           self->iNumberItemsActivate = TESPackage_GetInitialTargetCount(apPackage);

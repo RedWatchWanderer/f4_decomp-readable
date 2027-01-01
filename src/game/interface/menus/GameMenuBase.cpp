@@ -81,9 +81,9 @@ void BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(ButtonHintBar* apTarget, int a
 void ButtonHintBar_SetIsTopButtonBar(ButtonHintBar* apBar, bool abTop);
 
 
-struct ShaderFXArray {
-    BSGFxShaderFXTarget** data;
-    uint32_t capacity;
+struct BSTArray_BSGFxShaderFXTarget_ptr {
+    BSGFxShaderFXTarget** pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad0C;
     BSTArrayBase base;
 };
@@ -92,7 +92,7 @@ struct GameMenuBase {
     char pad00[0x58];
     uint32_t uiMenuFlags;
     char pad5C[0x14];
-    ShaderFXArray ShaderFXObjectsA;
+    BSTArray_BSGFxShaderFXTarget_ptr ShaderFXObjectsA;
     BSGFxShaderFXTarget* pFilterHolder;
     ButtonHintBar* pButtonHintBar_mc;
     void SetUpButtonBar(BSGFxShaderFXTarget& arParentObject, const char* apButtonBarPath, int aeColorType);
@@ -109,11 +109,11 @@ void GameMenuBase::SetUpButtonBar(BSGFxShaderFXTarget& arParentObject, const cha
         BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pButtonHintBar_mc, aeColorType, 1.0f);
     }
     BSGFxShaderFXTarget* target = reinterpret_cast<BSGFxShaderFXTarget*>(pButtonHintBar_mc);
-    ShaderFXArray* arr = &ShaderFXObjectsA;
+    BSTArray_BSGFxShaderFXTarget_ptr* arr = &ShaderFXObjectsA;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(arr));
-    uint32_t index = arr->base.AddUninitialized(functor, arr->capacity, 8);
+    uint32_t index = arr->base.AddUninitialized(functor, arr->iAllocSize, 8);
     if (index != 0xffffffff) {
-        BSGFxShaderFXTarget** slot = &arr->data[index];
+        BSGFxShaderFXTarget** slot = &arr->pBuffer[index];
         if (slot != NULL) {
             *slot = target;
         }
@@ -270,19 +270,19 @@ public:
     void SetViewportRect(const NiRect<float>& rect);
 
     char unk00[0x40];
-    Movie* uiMovie;
-    BSFixedString customRendererName;
+    Movie* pUIMovie;
+    BSFixedString CustomRendererName;
     char unk50[0x8];
-    uint32_t menuFlags;
+    uint32_t uiMenuFlags;
 };
 
 // Passes the menu's viewport to its custom 3D renderer, for menus that render through one.  src: modding community (F4SE 0.6.23)
 void GameMenuBase::SetViewportRect(const NiRect<float>& arViewportRect)
 {
-    if (uiMovie && (menuFlags & 0x8000) > 0) {
-        Interface3D::Renderer* renderer = Interface3D_Renderer_GetByName(&customRendererName);
+    if (pUIMovie && (uiMenuFlags & 0x8000) > 0) {
+        Interface3D::Renderer* renderer = Interface3D_Renderer_GetByName(&CustomRendererName);
         if (renderer) {
-            Interface3D_Renderer_SetViewport(renderer, uiMovie, arViewportRect);
+            Interface3D_Renderer_SetViewport(renderer, pUIMovie, arViewportRect);
         }
     }
 }
@@ -394,16 +394,16 @@ public:
     void OnMenuDisplayStateChanged();
 
     char unk00[0x58];
-    uint32_t menuFlags;
+    uint32_t uiMenuFlags;
     char unk5C[0x34];
-    ButtonHintBar* buttonHintBar;
+    ButtonHintBar* pButtonHintBar_mc;
 };
 
 // Shows the button hint bar while the menu is shown with button hints, and hides it otherwise.  src: modding community (F4SE 0.6.23)
 void GameMenuBase::OnMenuDisplayStateChanged()
 {
-    if (buttonHintBar) {
-        ButtonHintBar_SetIsTopButtonBar(buttonHintBar, (menuFlags & 0x80000) > 0 && (menuFlags & 0x40) > 0 && IMenu_IsMenuDisplayEnabled(this));
+    if (pButtonHintBar_mc) {
+        ButtonHintBar_SetIsTopButtonBar(pButtonHintBar_mc, (uiMenuFlags & 0x80000) > 0 && (uiMenuFlags & 0x40) > 0 && IMenu_IsMenuDisplayEnabled(this));
     }
 }
 }   // namespace ns_GameMenuBase_OnMenuDisplayStateChanged
@@ -442,7 +442,7 @@ void SendHUDMessage_PushHudMode(BSFixedString* hudMode);
 // An optional value: the value, then whether it is set.  src: modding community (F4SE BSTOptional)
 template <class T>
 struct BSTOptional {
-    T value;
+    T AlignedBuffer;
     bool hasValue;
 };
 
@@ -452,15 +452,15 @@ public:
     void OnAddedToMenuStack();
 
     char unk00[0xd0];
-    BSTOptional<BSFixedString> menuHUDMode;
+    BSTOptional<BSFixedString> MenuHUDMode;
 };
 
 // Runs the menu's own handling, then switches the HUD to the menu's HUD mode if it has one.  src: modding community (F4SE 0.6.23)
 void GameMenuBase::OnAddedToMenuStack()
 {
     IMenu_OnAddedToMenuStack(this);
-    if (menuHUDMode.hasValue) {
-        SendHUDMessage_PushHudMode(&menuHUDMode.value);
+    if (MenuHUDMode.hasValue) {
+        SendHUDMessage_PushHudMode(&MenuHUDMode.AlignedBuffer);
     }
 }
 }   // namespace ns_GameMenuBase_OnAddedToMenuStack
@@ -475,7 +475,7 @@ void SendHUDMessage_PopHudMode(BSFixedString* hudMode);
 // An optional value: the value, then whether it is set.  src: modding community (F4SE BSTOptional)
 template <class T>
 struct BSTOptional {
-    T value;
+    T AlignedBuffer;
     bool hasValue;
 };
 
@@ -485,15 +485,15 @@ public:
     void OnRemovedFromMenuStack();
 
     char unk00[0xd0];
-    BSTOptional<BSFixedString> menuHUDMode;
+    BSTOptional<BSFixedString> MenuHUDMode;
 };
 
 // Runs the menu's own handling, then takes the menu's HUD mode off the HUD if it has one.  src: modding community (F4SE 0.6.23)
 void GameMenuBase::OnRemovedFromMenuStack()
 {
     IMenu_OnRemovedFromMenuStack(this);
-    if (menuHUDMode.hasValue) {
-        SendHUDMessage_PopHudMode(&menuHUDMode.value);
+    if (MenuHUDMode.hasValue) {
+        SendHUDMessage_PopHudMode(&MenuHUDMode.AlignedBuffer);
     }
 }
 }   // namespace ns_GameMenuBase_OnRemovedFromMenuStack
@@ -560,7 +560,7 @@ struct Base {
 };
 
 struct Ptr {
-    Base* p;
+    Base* _Myptr;
 
     // src: reasoned name
     Ptr* __fastcall MoveAssign(Ptr* rhs);
@@ -568,14 +568,14 @@ struct Ptr {
 
 Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
     if (this != rhs) {
-        Base* np = rhs->p;
-        rhs->p = 0;
-        Base* cur = p;
+        Base* np = rhs->_Myptr;
+        rhs->_Myptr = 0;
+        Base* cur = _Myptr;
         if (np != cur) {
             if (cur) {
                 delete cur;
             }
-            p = np;
+            _Myptr = np;
         }
     }
     return this;
@@ -694,20 +694,20 @@ void BSTOptional_HUDModeType_Create(void* param) {
 // @f4 0x140b32fb0  bscore/BSTOptional.h:368
 namespace ns_BSTOptional_HUDModeType_DestructValue {
 // An object with a byte flag at +0x8.  src: reasoned name
-struct Object {
+struct BSTOptional_HUDModeType {
     char unknown000[0x8];
-    uint8_t flag;
+    uint8_t hasValue;
 
     void BSTOptional_HUDModeType_DestructValue();
 };
 
-void BSFixedString_dtor(Object* object);
+void BSFixedString_dtor(BSTOptional_HUDModeType* object);
 
 // Runs the shared step, then sets the flag to 0.
-void Object::BSTOptional_HUDModeType_DestructValue()
+void BSTOptional_HUDModeType::BSTOptional_HUDModeType_DestructValue()
 {
     BSFixedString_dtor(this);
-    flag = 0;
+    hasValue = 0;
 }
 }   // namespace ns_BSTOptional_HUDModeType_DestructValue
 

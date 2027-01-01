@@ -553,7 +553,7 @@ protected:
 class RefrInteraction : public SyncQueueObj {
 public:
     BSPointerHandle<Actor> hActor;
-    BSPointerHandle<TESObjectREFR> hTarget;
+    BSPointerHandle<TESObjectREFR> hTargetRefr;
     bool bSynced;
 };
 
@@ -577,7 +577,7 @@ bool MountInteraction::DesyncImpl(bool abEventSent, bool abDeleting)
     }
     if (!abEventSent) {
         NiPointer<TESObjectREFR> spmount;
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, spmount);
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTargetRefr, spmount);
         BSTSmartPointer<BSAnimationGraphManager> spmountGraphManager;
         BSTSmartPointer<BSAnimationGraphManager> spmyGraphManager;
         if (sprider && spmount && spmount->GetAnimationGraphManager(spmountGraphManager)
@@ -670,23 +670,23 @@ protected:
 template <class T>
 class NiPointer {
 public:
-    NiPointer() : object(nullptr) {}
+    NiPointer() : m_pObject(nullptr) {}
 
     void Release()
     {
-        if (object)
-            object->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
 
     void ReleaseKnownReference()
     {
-        object->DecRefCount();
+        m_pObject->DecRefCount();
     }
 
-    T* get() const { return object; }
+    T* get() const { return m_pObject; }
 
 private:
-    T* object;
+    T* m_pObject;
 };
 
 template <class T, class Manager>
@@ -1119,7 +1119,7 @@ public:
     bool GetTargetAsActor(NiPointer<Actor>& arspActor) const
     {
         NiPointer<TESObjectREFR> sptarget;
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTargetRefr, sptarget);
         arspActor = NiPointer<Actor>(sptarget
             ? (sptarget->cFormType == FORM_TYPE_ACHR ? static_cast<Actor*>(static_cast<TESObjectREFR*>(sptarget)) : 0)
             : 0);
@@ -1127,7 +1127,7 @@ public:
     }
 
     BSPointerHandle<Actor> hActor;           // +10, name is a guess
-    BSPointerHandle<TESObjectREFR> hTarget;  // +14, name is a guess
+    BSPointerHandle<TESObjectREFR> hTargetRefr;  // +14, name is a guess
 };
 
 class MountInteraction : public RefrInteraction
@@ -1651,7 +1651,7 @@ public:
     virtual ~NiAVObject();
 
     void* pName;                // +08 guess (NiObjectNET)
-    void* pControllers;         // +10 guess (NiObjectNET)
+    void* m_kName;         // +10 guess (NiObjectNET)
     NiTimeController* pExtra;               // +18 guess (NiObjectNET)
     uint64_t uiUnknown20;       // meaning unknown (NiObjectNET)
     NiNode* m_pkParent;         // +28

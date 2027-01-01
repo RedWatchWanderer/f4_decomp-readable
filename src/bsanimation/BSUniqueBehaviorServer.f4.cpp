@@ -525,10 +525,10 @@ uint32_t BSTArray<LoadedBehavior, BSScrapArrayAllocator>::Add(const LoadedBehavi
 namespace ns_UniqueBehaviorServerHelper_GetUniqueBehaviors {
 class hkbBehaviorGraph : public hkReferencedObject {};
 struct LoadedBehavior {
-  hkbBehaviorGraph *behavior;
+  hkbBehaviorGraph *spLoadedBehavior;
   ~LoadedBehavior() {
-    if (behavior)
-      behavior->removeReference();
+    if (spLoadedBehavior)
+      spLoadedBehavior->removeReference();
   }
 };
 template <class T, unsigned N> class BSTSmallArray;
@@ -713,14 +713,14 @@ void UniqueBehaviorServerHelper::GetUniqueBehaviors(
   for (unsigned i = 0; i < behaviorToMakeUniqueA.count.size; ++i) {
     BehaviorGraphData counts = {0, 1};
     hkRefPtr<hkbBehaviorGraph> unique;
-    if (UniqueBehaviorMap.kernel.get(behaviorToMakeUniqueA.data[i].behavior,
+    if (UniqueBehaviorMap.kernel.get(behaviorToMakeUniqueA.data[i].spLoadedBehavior,
                                      counts) &&
         !counts.returned) {
       MemoryContext context(0x7a);
       LoadedBehavior &loaded = behaviorToMakeUniqueA.data[i];
       unique.setAndDontIncrementRefCount(
-          hkbBehaviorGraph_cloneDeep(loaded.behavior, false, true, false, 0, 0, 0, 0));
-      hkbBehaviorGraph *value = behaviorToMakeUniqueA.data[i].behavior;
+          hkbBehaviorGraph_cloneDeep(loaded.spLoadedBehavior, false, true, false, 0, 0, 0, 0));
+      hkbBehaviorGraph *value = behaviorToMakeUniqueA.data[i].spLoadedBehavior;
       hkbBehaviorGraph *key = unique.val();
       BehaviorKernel<hkbBehaviorGraph *> &kernel =
           UniqueBehaviorToOriginalMap.kernel;
@@ -729,13 +729,13 @@ void UniqueBehaviorServerHelper::GetUniqueBehaviors(
       while (!BSTScatterTableKernel_SetAt_hkbBehaviorGraph_NoOpPreviousValueFunctor(&kernel, kernel.entries, hash, key, value, replace))
         BSTScatterTableBase_Rehash_hkbBehaviorGraph_BSTScatterTableHeapAllocator(&kernel);
     } else {
-      unique = behaviorToMakeUniqueA.data[i].behavior;
+      unique = behaviorToMakeUniqueA.data[i].spLoadedBehavior;
       counts.returned = 0;
     }
     if (unique)
       BSTArray_Add_LoadedBehavior(&arBehaviorToMakeUniqueA, unique);
     ++counts.count;
-    hkbBehaviorGraph *graph = behaviorToMakeUniqueA.data[i].behavior;
+    hkbBehaviorGraph *graph = behaviorToMakeUniqueA.data[i].spLoadedBehavior;
     UniqueBehaviorMap.kernel.SetAt(graph, counts);
   }
 }

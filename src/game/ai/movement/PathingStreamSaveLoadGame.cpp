@@ -110,12 +110,12 @@ struct PathingStreamLoadGame_GetDynamicDataVersionNumber_Owner
     uint32_t PathingStreamLoadGame_GetDynamicDataVersionNumber();
 
     uint64_t              unk00;
-    PathingStreamLoadGame_GetDynamicDataVersionNumber_Check* check; // 0x08
+    PathingStreamLoadGame_GetDynamicDataVersionNumber_Check* apLoadGameBuffer; // 0x08
 };
 
 uint32_t PathingStreamLoadGame_GetDynamicDataVersionNumber_Owner::PathingStreamLoadGame_GetDynamicDataVersionNumber()
 {
-    return check->GetVersion();
+    return apLoadGameBuffer->GetVersion();
 }
 
 // @f4 0x140f3fb10  game/ai/movement/PathingStreamSaveLoadGame.cpp:68
@@ -482,22 +482,22 @@ struct PathingStreamSaveGame {
     void* apSaveGameBuffer;
 };
 
-struct Inner {
+struct BGSSaveGameBuffer {
     uint64_t unk00;
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
 extern "C" bool PathingStreamSaveGame_DoWrite_bool(PathingStreamSaveGame* self, bool aBool)
 {
-    Inner* inner = static_cast<Inner*>(self->apSaveGameBuffer);
-    uint32_t newSize = inner->size + 1;
-    if (newSize > inner->capacity) {
+    BGSSaveGameBuffer* inner = static_cast<BGSSaveGameBuffer*>(self->apSaveGameBuffer);
+    uint32_t newSize = inner->iBufferPosition + 1;
+    if (newSize > inner->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(inner, newSize);
     }
-    inner->data[inner->size] = aBool;
-    inner->size = newSize;
+    inner->Buffer[inner->iBufferPosition] = aBool;
+    inner->iBufferPosition = newSize;
     return true;
 }
 }   // namespace ns_PathingStreamSaveGame_DoWrite_bool
@@ -511,22 +511,22 @@ struct PathingStreamSaveGame {
     void* apSaveGameBuffer;
 };
 
-struct Inner {
+struct BGSSaveGameBuffer {
     uint64_t unk00;
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
 extern "C" bool PathingStreamSaveGame_DoWrite_char(PathingStreamSaveGame* self, char aChar)
 {
-    Inner* inner = static_cast<Inner*>(self->apSaveGameBuffer);
-    uint32_t newSize = inner->size + 1;
-    if (newSize > inner->capacity) {
+    BGSSaveGameBuffer* inner = static_cast<BGSSaveGameBuffer*>(self->apSaveGameBuffer);
+    uint32_t newSize = inner->iBufferPosition + 1;
+    if (newSize > inner->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(inner, newSize);
     }
-    inner->data[inner->size] = aChar;
-    inner->size = newSize;
+    inner->Buffer[inner->iBufferPosition] = aChar;
+    inner->iBufferPosition = newSize;
     return true;
 }
 }   // namespace ns_PathingStreamSaveGame_DoWrite_char
@@ -540,20 +540,20 @@ struct Buffer
 {
     uint8_t pad0[8];      // 0x00
     unsigned char* data;  // 0x08
-    uint32_t capacity;    // 0x10
-    uint32_t count;       // 0x14
+    uint32_t iBufferSize;    // 0x10
+    uint32_t iBufferPosition;       // 0x14
 };
-struct PathingStreamSaveGame { uint8_t pad[8]; Buffer* buf; };
+struct PathingStreamSaveGame { uint8_t pad[8]; Buffer* apSaveGameBuffer; };
 
 bool PathingStreamSaveGame_DoWrite_uchar(PathingStreamSaveGame* self, unsigned char aByte)
 {
-    Buffer* b = self->buf;
-    uint32_t n = b->count + 1;
-    if (n > b->capacity)
+    Buffer* b = self->apSaveGameBuffer;
+    uint32_t n = b->iBufferPosition + 1;
+    if (n > b->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(b, n);
-    uint32_t pos = b->count;
+    uint32_t pos = b->iBufferPosition;
     b->data[pos] = aByte;
-    b->count = n;
+    b->iBufferPosition = n;
     return true;
 }
 }   // namespace ns_PathingStreamSaveGame_DoWrite_uchar
@@ -567,24 +567,24 @@ struct PathingStreamSaveGame {
     void* apSaveGameBuffer;
 };
 
-struct Inner {
+struct BGSSaveGameBuffer {
     uint64_t unk00;
-    uint16_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint16_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
 extern "C" bool PathingStreamSaveGame_DoWrite_short(PathingStreamSaveGame* self, short aShort)
 {
-    Inner* inner = static_cast<Inner*>(self->apSaveGameBuffer);
-    uint32_t newSize = inner->size + 2;
-    if (newSize > inner->capacity) {
+    BGSSaveGameBuffer* inner = static_cast<BGSSaveGameBuffer*>(self->apSaveGameBuffer);
+    uint32_t newSize = inner->iBufferPosition + 2;
+    if (newSize > inner->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(inner, newSize);
     }
-    uint32_t size = inner->size;
-    uint16_t* data = inner->data;
+    uint32_t size = inner->iBufferPosition;
+    uint16_t* data = inner->Buffer;
     *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(data) + size) = aShort;
-    inner->size = newSize;
+    inner->iBufferPosition = newSize;
     return true;
 }
 }   // namespace ns_PathingStreamSaveGame_DoWrite_short
@@ -603,14 +603,14 @@ struct BGSSaveGameBuffer {
 // PathingStreamSaveGame (src: RTTI).  The array lives at offset 8.
 struct PathingStreamSaveGame {
     void* reserved;
-    BGSSaveGameBuffer* array;
+    BGSSaveGameBuffer* apSaveGameBuffer;
 };
 
 // Grows the array block to hold at least the given number of bytes.
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* array, uint32_t minBytes);
 
 bool PathingStreamSaveGame_DoWrite_ushort(PathingStreamSaveGame* self, uint16_t aShort) {
-    BGSSaveGameBuffer* a = self->array;
+    BGSSaveGameBuffer* a = self->apSaveGameBuffer;
     uint32_t newUsed = a->iBufferPosition + 2;
     if (newUsed > a->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(a, newUsed);
@@ -915,20 +915,20 @@ public:
     virtual void SelectIdleResultIncRef();
 };
 
-class VirtualRefPointer
+class BSTSmartPointer_IMovementPlayIdleResult
 {
 public:
-    IMovementPlayIdleResult* ptr;
+    IMovementPlayIdleResult* pPtr;
 
-    VirtualRefPointer(const VirtualRefPointer& other);
+    BSTSmartPointer_IMovementPlayIdleResult(const BSTSmartPointer_IMovementPlayIdleResult& other);
 };
 
 // src: reasoned name (copy constructor of a smart pointer whose object counts references through virtuals)
-VirtualRefPointer::VirtualRefPointer(const VirtualRefPointer& aRhs)
+BSTSmartPointer_IMovementPlayIdleResult::BSTSmartPointer_IMovementPlayIdleResult(const BSTSmartPointer_IMovementPlayIdleResult& aRhs)
 {
-    ptr = aRhs.ptr;
-    if (aRhs.ptr)
-        aRhs.ptr->SelectIdleResultIncRef();
+    pPtr = aRhs.pPtr;
+    if (aRhs.pPtr)
+        aRhs.pPtr->SelectIdleResultIncRef();
 }
 }   // namespace ns_BSTSmartPointer_ctor_PathingStreamSaveLoadGame
 
@@ -947,41 +947,41 @@ public:
     virtual int SelectIdleResultDecRef();
 };
 
-struct IdleResultPtr
+struct BSTSmartPointer_IMovementPlayIdleResult
 {
     IMovementPlayIdleResult* pPtr;
 };
 
-struct IdleResultTuple
+struct BSTTuple
 {
-    IMovementPlayIdleResult* first;
-    IMovementPlayIdleResult* second;
+    IMovementPlayIdleResult* First;
+    IMovementPlayIdleResult* Second;
 };
 
-struct IdleResultArray
+struct BSTArray
 {
-    void* heap;                         // 0x00
-    IdleResultTuple* data;    // 0x08
-    uint32_t capacity;                  // 0x10
+    void* pScrapHeap;                         // 0x00
+    BSTTuple* pBuffer;    // 0x08
+    uint32_t uiAllocSize;                  // 0x10
     uint32_t pad14;
     BSTArrayBase base;                  // 0x18
 };
 
 // BSTArray Add of a pointer key and an intrusive smart pointer passed by value
-uint32_t BSTArray_Add_IMovementPlayIdleResult(IdleResultArray* array, IMovementPlayIdleResult* aP0, IdleResultPtr* aP1)
+uint32_t BSTArray_Add_IMovementPlayIdleResult(BSTArray* array, IMovementPlayIdleResult* aP0, BSTSmartPointer_IMovementPlayIdleResult* aP1)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(
         reinterpret_cast<BSScrapArrayAllocator*>(array));
-    uint32_t index = array->base.AddUninitialized(functor, array->capacity, sizeof(IdleResultTuple));
+    uint32_t index = array->base.AddUninitialized(functor, array->uiAllocSize, sizeof(BSTTuple));
     if (index != 0xffffffff)
     {
         IMovementPlayIdleResult* tmp = aP1->pPtr;
         if (tmp)
             tmp->SelectIdleResultIncRef();
-        IdleResultTuple temp;
-        temp.first = aP0;
-        temp.second = tmp;
-        IdleResultTuple* slot = array->data + index;
+        BSTTuple temp;
+        temp.First = aP0;
+        temp.Second = tmp;
+        BSTTuple* slot = array->pBuffer + index;
         if (slot)
         {
             *slot = temp;
@@ -1010,26 +1010,26 @@ extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 // A reference-counted object.  src: reasoned name
 struct BSPathingSolution
 {
-    volatile long m_uRefCount;  // 0x00
+    volatile long uiRefCount;  // 0x00
 };
 
 // A smart pointer to a reference-counted object.  src: reasoned name
-struct SmartPointer
+struct BSTSmartPointer_BSPathingSolution
 {
-    BSPathingSolution* m_pObject;  // 0x00
+    BSPathingSolution* pPtr;  // 0x00
 
-    SmartPointer(const SmartPointer& other) : m_pObject(other.m_pObject)
+    BSTSmartPointer_BSPathingSolution(const BSTSmartPointer_BSPathingSolution& other) : pPtr(other.pPtr)
     {
-        if (other.m_pObject)
-            _InterlockedIncrement(&other.m_pObject->m_uRefCount);
+        if (other.pPtr)
+            _InterlockedIncrement(&other.pPtr->uiRefCount);
     }
 
-    ~SmartPointer()
+    ~BSTSmartPointer_BSPathingSolution()
     {
-        BSPathingSolution* object = m_pObject;
+        BSPathingSolution* object = pPtr;
         if (object)
         {
-            if (_InterlockedDecrement(&object->m_uRefCount) == 0)
+            if (_InterlockedDecrement(&object->uiRefCount) == 0)
             {
                 BSPathingSolution_dtor(object);
                 if (MemoryManager_Instance_uiinitFence != 2)
@@ -1041,32 +1041,32 @@ struct SmartPointer
 };
 
 // One array element.  src: reasoned name
-struct Element
+struct BSTTuple
 {
-    void* m_pValue;         // 0x00
-    SmartPointer m_kPointer; // 0x08
+    void* First;         // 0x00
+    BSTSmartPointer_BSPathingSolution Second; // 0x08
 
-    Element(void* value, const SmartPointer& pointer)
-        : m_pValue(value), m_kPointer(pointer)
+    BSTTuple(void* value, const BSTSmartPointer_BSPathingSolution& pointer)
+        : First(value), Second(pointer)
     {
     }
 };
 
 // The array object.  src: reasoned name
-struct ElementArray
+struct BSTArray
 {
-    uint8_t m_auGap00[8];
-    Element* m_pData;  // 0x08
+    uint8_t pScrapHeap[8];
+    BSTTuple* pBuffer;  // 0x08
 };
 
 // src: reasoned name — fills the array with element copies.
-void BSTArray_ConstructItems_BSPathingSolution(ElementArray* self, uint32_t aiStartIndex, uint32_t aiCount,
-                   void* aP0, SmartPointer aP1)
+void BSTArray_ConstructItems_BSPathingSolution(BSTArray* self, uint32_t aiStartIndex, uint32_t aiCount,
+                   void* aP0, BSTSmartPointer_BSPathingSolution aP1)
 {
-    Element* element = &self->m_pData[aiStartIndex];
+    BSTTuple* element = &self->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        new (element) Element(aP0, aP1);
+        new (element) BSTTuple(aP0, aP1);
         ++element;
     }
 }
@@ -1075,17 +1075,17 @@ void BSTArray_ConstructItems_BSPathingSolution(ElementArray* self, uint32_t aiSt
 // @f4 0x140f40890  bscore/BSTScatterTable.h:342
 struct TableEntry
 {
-	uint32_t key;
-	void* value;
-	TableEntry* next;
+	uint32_t Key;
+	void* Value;
+	TableEntry* pNext;
 };
 
 struct TableHeader
 {
 	uint32_t unk00;
-	uint32_t capacity;
+	uint32_t uiSize;
 	uint64_t unk08;
-	TableEntry* sentinel;
+	TableEntry* pTerminator;
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
@@ -1094,23 +1094,23 @@ bool BSTScatterTableKernel_GetAt_PathingStreamSaveLoadGame(TableHeader* table, T
 	TableEntry* found = NULL;
 	if (entries)
 	{
-		TableEntry* entry = &entries[hash & (table->capacity - 1)];
-		if (entry && entry->next)
+		TableEntry* entry = &entries[hash & (table->uiSize - 1)];
+		if (entry && entry->pNext)
 		{
 			do
 			{
-				if (entry->key == *key)
+				if (entry->Key == *key)
 				{
 					found = entry;
 					break;
 				}
-				entry = entry->next;
-			} while (entry && entry != table->sentinel);
+				entry = entry->pNext;
+			} while (entry && entry != table->pTerminator);
 		}
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*value = found->value;
+		*value = found->Value;
 	return ok;
 }
 
@@ -1153,20 +1153,20 @@ public:
     virtual void SelectIdleResultIncRef();
 };
 
-class VirtualRefPointer
+class BSTSmartPointer_IMovementPlayIdleResult
 {
 public:
-    IMovementPlayIdleResult* ptr;
+    IMovementPlayIdleResult* pPtr;
 
-    VirtualRefPointer(const VirtualRefPointer& other);
+    BSTSmartPointer_IMovementPlayIdleResult(const BSTSmartPointer_IMovementPlayIdleResult& other);
 };
 
 // src: reasoned name (copy constructor of a smart pointer whose object counts references through virtuals)
-VirtualRefPointer::VirtualRefPointer(const VirtualRefPointer& aRhs)
+BSTSmartPointer_IMovementPlayIdleResult::BSTSmartPointer_IMovementPlayIdleResult(const BSTSmartPointer_IMovementPlayIdleResult& aRhs)
 {
-    ptr = aRhs.ptr;
-    if (aRhs.ptr)
-        aRhs.ptr->SelectIdleResultIncRef();
+    pPtr = aRhs.pPtr;
+    if (aRhs.pPtr)
+        aRhs.pPtr->SelectIdleResultIncRef();
 }
 }   // namespace ns_BSTSmartPointer_ctor_PathingStreamSaveLoadGame_2
 
@@ -1440,14 +1440,14 @@ void* CreateByName(const BSFixedString& arIdentifier)
 // @f4 0x140f40fd0  bspathfinding/bstpathingsmartpointermap.h:104
 struct Cls {
     uint8_t unk00[8];
-    void** data;
+    void** PointerTupleArray_pBuffer;
     uint8_t unk10[8];
-    uint32_t count;
+    uint32_t PointerTupleArray_iSize;
 };
 
 extern "C" bool BSTPathingSmartPointerMap_GetAt_BSPathingRequest(Cls* self, void** key, void** out)
 {
-    uint32_t count = self->count;
+    uint32_t count = self->PointerTupleArray_iSize;
     uint32_t idx = 0xFFFFFFFF;
     uint32_t i = 0;
     if (count != 0) {
@@ -1456,7 +1456,7 @@ extern "C" bool BSTPathingSmartPointerMap_GetAt_BSPathingRequest(Cls* self, void
             if (idx != 0xFFFFFFFF) {
                 break;
             }
-            void* item = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->data) + off);
+            void* item = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->PointerTupleArray_pBuffer) + off);
             if (*key == item) {
                 idx = i;
             }
@@ -1466,7 +1466,7 @@ extern "C" bool BSTPathingSmartPointerMap_GetAt_BSPathingRequest(Cls* self, void
     }
     bool bret = idx != 0xFFFFFFFF;
     if (bret) {
-        void** arr = self->data;
+        void** arr = self->PointerTupleArray_pBuffer;
         uint64_t slot = static_cast<uint64_t>(idx) * 2 + 1;
         void* newPtr = arr[slot];
         void* oldPtr = *out;
@@ -1497,37 +1497,37 @@ public:
 
 void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(BSTSmartPointerPathingSolution* self, const BSTSmartPointerPathingSolution* other);
 
-struct PointerTuple
+struct BSTTuple
 {
-    BSPathingSolution* first;
-    BSTSmartPointerPathingSolution second;
+    BSPathingSolution* First;
+    BSTSmartPointerPathingSolution Second;
 };
 
-class PathingMap
+class BSTPathingSmartPointerMap
 {
 public:
     bool GetAt(BSPathingSolution* const& arpPtr1, BSTSmartPointerPathingSolution& aspPtr2) const;
 
-    void* heap;                         // 0x00
-    PointerTuple* data;       // 0x08
-    uint32_t capacity;                  // 0x10
+    void* PointerTupleArray_pScrapHeap;                         // 0x00
+    BSTTuple* PointerTupleArray_pBuffer;       // 0x08
+    uint32_t PointerTupleArray_uiAllocSize;                  // 0x10
     uint32_t pad14;
-    uint32_t size;                      // 0x18
+    uint32_t PointerTupleArray_iSize;                      // 0x18
 };
 
-bool PathingMap::GetAt(BSPathingSolution* const& arpPtr1, BSTSmartPointerPathingSolution& aspPtr2) const
+bool BSTPathingSmartPointerMap::GetAt(BSPathingSolution* const& arpPtr1, BSTSmartPointerPathingSolution& aspPtr2) const
 {
     uint32_t found = 0xffffffff;
-    for (uint32_t i = 0; i < size; ++i)
+    for (uint32_t i = 0; i < PointerTupleArray_iSize; ++i)
     {
         if (found != 0xffffffff)
             break;
-        if (arpPtr1 == data[i].first)
+        if (arpPtr1 == PointerTupleArray_pBuffer[i].First)
             found = i;
     }
     bool result = found != 0xffffffff;
     if (result)
-        BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&aspPtr2, &data[found].second);
+        BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&aspPtr2, &PointerTupleArray_pBuffer[found].Second);
     return result;
 }
 }   // namespace ns_BSTPathingSmartPointerMap_GetAt_BSPathingSolution
@@ -1542,40 +1542,40 @@ struct IMovementPlayIdleResult
     virtual uint32_t SelectIdleResultDecRef();
 };
 
-struct Reference
+struct BSTSmartPointer_IMovementPlayIdleResult
 {
-    IMovementPlayIdleResult* object;
+    IMovementPlayIdleResult* pPtr;
 
     void Assign(IMovementPlayIdleResult* replacement)
     {
-        IMovementPlayIdleResult* previous = object;
+        IMovementPlayIdleResult* previous = pPtr;
         if (replacement != previous)
         {
             if (replacement)
                 replacement->SelectIdleResultIncRef();
-            object = replacement;
+            pPtr = replacement;
             if (previous && !previous->SelectIdleResultDecRef())
                 delete previous;
         }
     }
 };
 
-struct Entry
+struct BSTTuple
 {
-    const void* key;
-    Reference value;
+    const void* First;
+    BSTSmartPointer_IMovementPlayIdleResult Second;
 };
 
-struct EntryArray
+struct BSTPathingSmartPointerMap
 {
-    void* allocator;
-    Entry* entries;
+    void* PointerTupleArray_pScrapHeap;
+    BSTTuple* PointerTupleArray_pBuffer;
     size_t capacity;
-    uint32_t count;
+    uint32_t PointerTupleArray_iSize;
 
     bool Find(const void* const& key, uint32_t& index) const
     {
-        const uint32_t length = count;
+        const uint32_t length = PointerTupleArray_iSize;
         index = static_cast<uint32_t>(-1);
         uint32_t current = 0;
         if (length)
@@ -1584,7 +1584,7 @@ struct EntryArray
             {
                 if (index != static_cast<uint32_t>(-1))
                     break;
-                if (key == entries[current].key)
+                if (key == PointerTupleArray_pBuffer[current].First)
                     index = current;
                 ++current;
             } while (current < length);
@@ -1593,12 +1593,12 @@ struct EntryArray
     }
 };
 
-bool BSTPathingSmartPointerMap_GetAt_IMovementPlayIdleResult(const EntryArray* array, const void* const& arpPtr1, Reference& aspPtr2)
+bool BSTPathingSmartPointerMap_GetAt_IMovementPlayIdleResult(const BSTPathingSmartPointerMap* array, const void* const& arpPtr1, BSTSmartPointer_IMovementPlayIdleResult& aspPtr2)
 {
     uint32_t index;
     const bool bret = array->Find(arpPtr1, index);
     if (bret)
-        aspPtr2.Assign(array->entries[index].value.object);
+        aspPtr2.Assign(array->PointerTupleArray_pBuffer[index].Second.pPtr);
     return bret;
 }
 }   // namespace ns_BSTPathingSmartPointerMap_GetAt_IMovementPlayIdleResult
@@ -1606,40 +1606,40 @@ bool BSTPathingSmartPointerMap_GetAt_IMovementPlayIdleResult(const EntryArray* a
 // @f4 0x140f411b0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_PathingStreamSaveLoadGame_2 {
 // One entry of the hash map: key, value, chain link.
-struct Entry {
-    uint32_t key;            // 00
-    void* value;             // 08
-    Entry* next;    // 10 (null when the slot is empty)
+struct BSTScatterTableEntry {
+    uint32_t Key;            // 00
+    void* Value;             // 08
+    BSTScatterTableEntry* pNext;    // 10 (null when the slot is empty)
 };
 
 // A BSTScatterTable keyed by uint32_t.
-struct ScatterTable {
+struct BSTScatterTableKernel {
     char pad00[4];
-    uint32_t capacity;          // 04
+    uint32_t uiSize;          // 04
     char pad08[8];
-    Entry* sentinel;   // 10 (end of chain)
+    BSTScatterTableEntry* pTerminator;   // 10 (end of chain)
 
-    Entry* BSTScatterTableKernel_GetAt_PathingStreamSaveLoadGame_2(Entry* entries, uint32_t hash, const uint32_t& key);
+    BSTScatterTableEntry* BSTScatterTableKernel_GetAt_PathingStreamSaveLoadGame_2(BSTScatterTableEntry* entries, uint32_t hash, const uint32_t& key);
 };
 
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
-Entry* ScatterTable::BSTScatterTableKernel_GetAt_PathingStreamSaveLoadGame_2(Entry* apTable, uint32_t aHashValue, const uint32_t& aKey)
+BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_PathingStreamSaveLoadGame_2(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey)
 {
-    Entry* result = NULL;
+    BSTScatterTableEntry* result = NULL;
     if (apTable != NULL)
     {
-        Entry* entry = &apTable[aHashValue & (capacity - 1)];
-        if (entry != NULL && entry->next != NULL)
+        BSTScatterTableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
+        if (entry != NULL && entry->pNext != NULL)
         {
             do
             {
-                if (entry->key == aKey)
+                if (entry->Key == aKey)
                 {
                     result = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry != NULL && entry != sentinel);
+                entry = entry->pNext;
+            } while (entry != NULL && entry != pTerminator);
         }
     }
     return result;
@@ -1683,28 +1683,28 @@ bool BSTScatterTableBase_GetAtImpl_BSPathingSolution(const layout::BSTScatterTab
 namespace ns_BSTFactoryManager_GetFactory_BSPathingSolution {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
-struct ScatterEntry { uint32_t key; void* value; ScatterEntry* next; };
+struct BSTScatterTableEntry { uint32_t Key; void* Value; BSTScatterTableEntry* pNext; };
 
-struct ScatterTable {
+struct BSTStaticHashMapBase_ScatterTableType {
     uint32_t pad0;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad8[8];
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* pTerminator;
     uint8_t pad18[0x600];
-    ScatterEntry* entries;
+    BSTScatterTableEntry* pTable;
 
-    __forceinline ScatterEntry* find(const uint32_t& key)
+    __forceinline BSTScatterTableEntry* find(const uint32_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
-        ScatterEntry* result = 0;
-        if (entries) {
-            ScatterEntry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry* result = 0;
+        if (pTable) {
+            BSTScatterTableEntry* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    if (e->Key == key) { result = e; break; }
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -1713,16 +1713,16 @@ struct ScatterTable {
 
 struct Owner {
     uint8_t pad0[0x8];
-    ScatterTable table;
+    BSTStaticHashMapBase_ScatterTableType table;
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
 void* ScatterTableFindValue(Owner* self, const uint32_t& arName)
 {
     void* value = 0;
-    ScatterEntry* e = self->table.find(arName);
+    BSTScatterTableEntry* e = self->table.find(arName);
     if (e)
-        value = e->value;
+        value = e->Value;
     return value;
 }
 }   // namespace ns_BSTFactoryManager_GetFactory_BSPathingSolution
@@ -1819,7 +1819,7 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 namespace ns_BSTPathingFactoryManager_Read_BSPathingRequest {
 struct BSPathingRequest {
     void (**vtbl)(void);
-    volatile long refCount;
+    volatile long uiRefCount;
 
     __forceinline void Read(BSStream* stream) {
         ((void (*)(BSPathingRequest*, BSStream*))vtbl[4])(this, stream);
@@ -1869,18 +1869,18 @@ struct FactoryManager {
     }
 };
 
-struct SmartPtr {
-    BSPathingRequest* ptr;
+struct BSTSmartPointer_BSPathingRequest {
+    BSPathingRequest* pPtr;
 
     __forceinline void Assign(BSPathingRequest* p) {
-        BSPathingRequest* old = ptr;
+        BSPathingRequest* old = pPtr;
         if (p != old) {
             if (p) {
-                _InterlockedIncrement(&p->refCount);
+                _InterlockedIncrement(&p->uiRefCount);
             }
-            ptr = p;
+            pPtr = p;
             if (old) {
-                if (_InterlockedDecrement(&old->refCount) == 0) {
+                if (_InterlockedDecrement(&old->uiRefCount) == 0) {
                     old->Delete();
                 }
             }
@@ -1888,10 +1888,10 @@ struct SmartPtr {
     }
 
     __forceinline void Clear() {
-        if (ptr != 0) {
-            BSPathingRequest* old = ptr;
-            ptr = 0;
-            if (old && (_InterlockedExchangeAdd(&old->refCount, -1) - 1) == 0) {
+        if (pPtr != 0) {
+            BSPathingRequest* old = pPtr;
+            pPtr = 0;
+            if (old && (_InterlockedExchangeAdd(&old->uiRefCount, -1) - 1) == 0) {
                 old->Delete();
             }
         }
@@ -1904,7 +1904,7 @@ void BSCRC32_GenerateCRC_2(uint32_t& outCrc, uint32_t val, uint32_t seed);
 }
 
 // src: PC_PDB_2019 0x140f414f0
-bool LocalRead(BSStream* stream, SmartPtr& aspRetObject) {
+bool LocalRead(BSStream* stream, BSTSmartPointer_BSPathingRequest& aspRetObject) {
     uint32_t typeId;
     stream->ReadU32(typeId);
     if (typeId != 0) {
@@ -1917,7 +1917,7 @@ bool LocalRead(BSStream* stream, SmartPtr& aspRetObject) {
             created = e->creator->Create();
         }
         aspRetObject.Assign(created);
-        aspRetObject.ptr->Read(stream);
+        aspRetObject.pPtr->Read(stream);
     } else {
         aspRetObject.Clear();
     }
@@ -1964,8 +1964,8 @@ struct Manager {
     Entry* entries;
 };
 
-struct SmartPointer {
-    BSPathingSolution* object;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 };
 
 extern unsigned char MemoryManager_Instance_minus_10[];
@@ -1976,21 +1976,21 @@ extern unsigned char cbuffer_1136[];
 extern "C" {
 Manager& BSTSingletonImplicit_QInstance_BSPathingSolution();
 void BSCRC32_GenerateCRC_2(uint32_t&, uint32_t, uint32_t);
-void BSTSmartPointer_operator_assign_BSPathingSolution_BGSProcedureRange(SmartPointer*, BSPathingSolution*);
+void BSTSmartPointer_operator_assign_BSPathingSolution_BGSProcedureRange(BSTSmartPointer_BSPathingSolution*, BSPathingSolution*);
 void BSPathingSolution_Read(BSPathingSolution*, BSPathingStreamRead*);
 void BSPathingSolution_dtor(BSPathingSolution*);
 void MemoryManager_UpdateInitState(uint64_t*, int*);
 void MemoryManager_Deallocate(uint64_t*, BSPathingSolution*, int);
 }
 void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t type, uint32_t seed);
-void BSTSmartPointer_operator_assign_BSPathingSolution_BGSProcedureRange(SmartPointer* pointer, BSPathingSolution* value);
+void BSTSmartPointer_operator_assign_BSPathingSolution_BGSProcedureRange(BSTSmartPointer_BSPathingSolution* pointer, BSPathingSolution* value);
 void BSPathingSolution_Read(BSPathingSolution* solution, BSPathingStreamRead* stream);
 void BSPathingSolution_dtor(BSPathingSolution* solution);
 void MemoryManager_UpdateInitState(uint64_t* allocator, int* state);
 void MemoryManager_Deallocate(uint64_t* allocator, BSPathingSolution* object, int flags);
 
 // src: PC_PDB_2019 0x140f41610
-bool BSTPathingFactoryManager_Read_BSPathingSolution(BSPathingStreamRead* arStream, SmartPointer* aspRetObject)
+bool BSTPathingFactoryManager_Read_BSPathingSolution(BSPathingStreamRead* arStream, BSTSmartPointer_BSPathingSolution* aspRetObject)
 {
     uint32_t itype;
     arStream->unk20(itype);
@@ -2031,14 +2031,14 @@ bool BSTPathingFactoryManager_Read_BSPathingSolution(BSPathingStreamRead* arStre
         }
 
         BSTSmartPointer_operator_assign_BSPathingSolution_BGSProcedureRange(aspRetObject, found);
-        BSPathingSolution_Read(aspRetObject->object, arStream);
+        BSPathingSolution_Read(aspRetObject->pPtr, arStream);
         return true;
     }
 
-    if (aspRetObject->object != nullptr)
+    if (aspRetObject->pPtr != nullptr)
     {
-        BSPathingSolution* previous = aspRetObject->object;
-        (&aspRetObject->object)[0] = nullptr;
+        BSPathingSolution* previous = aspRetObject->pPtr;
+        (&aspRetObject->pPtr)[0] = nullptr;
         if (previous != nullptr)
         {
             if (_InterlockedDecrement(&previous->uiRefCount) == 0)
@@ -2069,25 +2069,25 @@ struct BSPathingRequest
 };
 
 // A pointer that keeps its object alive.  src: reasoned name
-struct RefPtr
+struct BSTSmartPointer_BSPathingRequest
 {
-    BSPathingRequest* m_pObject;
+    BSPathingRequest* pPtr;
 
-    RefPtr(const RefPtr& rhs) : m_pObject(rhs.m_pObject)
+    BSTSmartPointer_BSPathingRequest(const BSTSmartPointer_BSPathingRequest& rhs) : pPtr(rhs.pPtr)
     {
-        if (m_pObject)
-            _InterlockedIncrement(&m_pObject->uiRefCount);
+        if (pPtr)
+            _InterlockedIncrement(&pPtr->uiRefCount);
     }
 
-    RefPtr& operator=(const RefPtr& rhs)
+    BSTSmartPointer_BSPathingRequest& operator=(const BSTSmartPointer_BSPathingRequest& rhs)
     {
-        BSPathingRequest* p = rhs.m_pObject;
-        BSPathingRequest* old = m_pObject;
+        BSPathingRequest* p = rhs.pPtr;
+        BSPathingRequest* old = pPtr;
         if (p == old)
             return *this;
         if (p)
             _InterlockedIncrement(&p->uiRefCount);
-        m_pObject = p;
+        pPtr = p;
         if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
         {
             void (**vt)(void*, int) = old->m_pVtable;
@@ -2098,39 +2098,39 @@ struct RefPtr
 };
 
 // One key/value entry.  src: reasoned name
-struct Element
+struct BSTTuple
 {
-    BSPathingRequest* m_pKey;  // 0x00
-    RefPtr m_pValue;    // 0x08
+    BSPathingRequest* First;  // 0x00
+    BSTSmartPointer_BSPathingRequest Second;    // 0x08
 };
 
 // src: reasoned name — a keyed array.
-struct Map
+struct BSTPathingSmartPointerMap
 {
-    uint8_t m_auGap00[8];
-    Element* m_pData;      // 0x08
-    uint32_t m_uCapacity;  // 0x10
+    uint8_t PointerTupleArray_pScrapHeap[8];
+    BSTTuple* PointerTupleArray_pBuffer;      // 0x08
+    uint32_t PointerTupleArray_uiAllocSize;  // 0x10
     uint8_t m_auGap14[4];
-    uint32_t m_uSize;      // 0x18
+    uint32_t PointerTupleArray_iSize;      // 0x18
 };
 
 // src: reasoned name — sets the value for a key, appending when absent.
-void BSTPathingSmartPointerMap_SetAt_BSPathingRequest(Map* self, BSPathingRequest** arpPtr1, RefPtr* aspPtr2)
+void BSTPathingSmartPointerMap_SetAt_BSPathingRequest(BSTPathingSmartPointerMap* self, BSPathingRequest** arpPtr1, BSTSmartPointer_BSPathingRequest* aspPtr2)
 {
     uint32_t found = (uint32_t)-1;
-    for (uint32_t i = 0; i < self->m_uSize && found == (uint32_t)-1; ++i)
+    for (uint32_t i = 0; i < self->PointerTupleArray_iSize && found == (uint32_t)-1; ++i)
     {
-        if (*arpPtr1 == self->m_pData[i].m_pKey)
+        if (*arpPtr1 == self->PointerTupleArray_pBuffer[i].First)
             found = i;
     }
 
     if (found != (uint32_t)-1)
     {
-        self->m_pData[found].m_pValue = *aspPtr2;
+        self->PointerTupleArray_pBuffer[found].Second = *aspPtr2;
     }
     else
     {
-        RefPtr temp = *aspPtr2;
+        BSTSmartPointer_BSPathingRequest temp = *aspPtr2;
         BSTArray_Add_BSPathingRequest(self, *arpPtr1, &temp);
     }
 }
@@ -2139,34 +2139,34 @@ void BSTPathingSmartPointerMap_SetAt_BSPathingRequest(Map* self, BSPathingReques
 // @f4 0x140f41bf0  bspathfinding/bstpathingsmartpointermap.h:118
 namespace ns_BSTPathingSmartPointerMap_SetAt_BSPathingSolution {
 struct RefObject {
-    long refCount;
+    long uiRefCount;
 };
 
-struct Entry {
-    uint64_t key;
-    RefObject* value;
+struct BSTTuple {
+    uint64_t First;
+    RefObject* Second;
 };
 
-struct Container {
-    uint64_t unk00;
-    Entry* entries;
+struct BSTPathingSmartPointerMap {
+    uint64_t PointerTupleArray_pScrapHeap;
+    BSTTuple* PointerTupleArray_pBuffer;
     uint64_t unk10;
-    uint32_t count;
+    uint32_t PointerTupleArray_iSize;
 };
 
 extern "C" void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(RefObject** slot, RefObject** value);
-extern "C" void BSTArray_Add_BSPathingSolution(Container* container, uint64_t key, RefObject** value);
+extern "C" void BSTArray_Add_BSPathingSolution(BSTPathingSmartPointerMap* container, uint64_t key, RefObject** value);
 
 // src: PC_PDB_2019 0x140f41bf0
-void BSTPathingSmartPointerMap_SetAt_BSPathingSolution(Container* container, uint64_t* arpPtr1, RefObject** aspPtr2)
+void BSTPathingSmartPointerMap_SetAt_BSPathingSolution(BSTPathingSmartPointerMap* container, uint64_t* arpPtr1, RefObject** aspPtr2)
 {
-    uint32_t count = container->count;
+    uint32_t count = container->PointerTupleArray_iSize;
     uint32_t found = UINT32_MAX;
     uint32_t index = 0;
     while (index < count) {
         if (found != UINT32_MAX)
             break;
-        uint64_t currentKey = container->entries[index].key;
+        uint64_t currentKey = container->PointerTupleArray_pBuffer[index].First;
         if (*arpPtr1 == currentKey)
             found = index;
         ++index;
@@ -2174,11 +2174,11 @@ void BSTPathingSmartPointerMap_SetAt_BSPathingSolution(Container* container, uin
     if (found == UINT32_MAX) {
         RefObject* object = *aspPtr2;
         if (object)
-            _InterlockedIncrement(&object->refCount);
+            _InterlockedIncrement(&object->uiRefCount);
         BSTArray_Add_BSPathingSolution(container, *arpPtr1, &object);
         return;
     }
-    return BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&container->entries[found].value, aspPtr2);
+    return BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&container->PointerTupleArray_pBuffer[found].Second, aspPtr2);
 }
 }   // namespace ns_BSTPathingSmartPointerMap_SetAt_BSPathingSolution
 
@@ -2192,69 +2192,69 @@ struct IMovementPlayIdleResult
     virtual uint32_t Release() throw();
 };
 
-struct ValuePointer
+struct BSTSmartPointer_IMovementPlayIdleResult
 {
-    IMovementPlayIdleResult* object;
+    IMovementPlayIdleResult* pPtr;
 
-    ValuePointer(const ValuePointer& other) throw() : object(other.object)
+    BSTSmartPointer_IMovementPlayIdleResult(const BSTSmartPointer_IMovementPlayIdleResult& other) throw() : pPtr(other.pPtr)
     {
-        if (object)
-            object->AddRef();
+        if (pPtr)
+            pPtr->AddRef();
     }
 
-    ~ValuePointer() throw();
+    ~BSTSmartPointer_IMovementPlayIdleResult() throw();
 
     void Assign(IMovementPlayIdleResult* replacement) throw()
     {
-        IMovementPlayIdleResult* previous = object;
+        IMovementPlayIdleResult* previous = pPtr;
         if (replacement != previous)
         {
             if (replacement)
                 replacement->AddRef();
-            object = replacement;
+            pPtr = replacement;
             if (previous && previous->Release() == 0)
                 delete previous;
         }
     }
 };
 
-struct Entry
+struct BSTTuple
 {
-    const void* key;
-    ValuePointer value;
+    const void* First;
+    BSTSmartPointer_IMovementPlayIdleResult Second;
 };
 
-struct ValueTable
+struct BSTPathingSmartPointerMap
 {
-    void* scratchHeap;
-    Entry* entries;
-    uint32_t capacity;
+    void* PointerTupleArray_pScrapHeap;
+    BSTTuple* PointerTupleArray_pBuffer;
+    uint32_t PointerTupleArray_uiAllocSize;
     uint32_t growth;
-    uint32_t count;
+    uint32_t PointerTupleArray_iSize;
 
     uint32_t Find(const void* const& key) const
     {
         uint32_t position = UINT32_MAX;
-        const uint32_t length = count;
+        const uint32_t length = PointerTupleArray_iSize;
         for (uint32_t index = 0; index < length; ++index)
         {
             if (position != UINT32_MAX)
                 break;
-            if (key == entries[index].key)
+            if (key == PointerTupleArray_pBuffer[index].First)
                 position = index;
         }
         return position;
     }
 
-    uint32_t BSTArray_Add_IMovementPlayIdleResult(const void* key, ValuePointer value);
-    void BSTPathingSmartPointerMap_SetAt_IMovementPlayIdleResult(const void* const& key, const ValuePointer& value);
+    uint32_t BSTArray_Add_IMovementPlayIdleResult(const void* key, BSTSmartPointer_IMovementPlayIdleResult value);
+    void BSTPathingSmartPointerMap_SetAt_IMovementPlayIdleResult(const void* const& key, const BSTSmartPointer_IMovementPlayIdleResult& value);
 };
 
-void ValueTable::BSTPathingSmartPointerMap_SetAt_IMovementPlayIdleResult(const void* const& arpPtr1, const ValuePointer& aspPtr2)
+void BSTPathingSmartPointerMap::BSTPathingSmartPointerMap_SetAt_IMovementPlayIdleResult(const void* const& arpPtr1, const BSTSmartPointer_IMovementPlayIdleResult& aspPtr2)
 {
     const uint32_t position = Find(arpPtr1);
     if (position != UINT32_MAX)
-        entries[position].value.Assign(aspPtr2.object);
+        PointerTupleArray_pBuffer[position].Second.Assign(aspPtr2.pPtr);
     else
         BSTArray_Add_IMovementPlayIdleResult(arpPtr1, aspPtr2);
 }

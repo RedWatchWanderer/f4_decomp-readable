@@ -284,7 +284,7 @@ public:
     void SetFlag(unsigned int auiFlag, bool abValue);
     void SetMaterial(BSShaderMaterial* apMaterial, bool abUnique);
 
-    uint64_t uiFlags;          // 0x30
+    uint64_t ulFlags;          // 0x30
     uint64_t kRenderPassList_pPassList;            // 0x38
     uint64_t kDebugRenderPassList_pPassList;            // 0x40
     uint64_t pFadeNode;            // 0x48
@@ -386,7 +386,7 @@ public:
     uint64_t unk178;           // 0x178
     uint64_t unk180;           // 0x180
     uint64_t unk188;           // 0x188
-    float fGrassRadius;        // 0x190
+    float fMaxFar;        // 0x190
     unsigned int unk194;       // 0x194
     uint64_t pfInstanceDataBuffer;           // 0x198
     uint64_t unk1a0;           // 0x1a0
@@ -439,28 +439,28 @@ extern const NiPoint3 NiPoint3_UNIT_ALL;
 class NiCloningProcess
 {
 public:
-    NiCloningProcess() : m_eCopyType(NiObjectNET_ms_eCopyType), m_cAppendChar(NiObjectNET_ms_cAppendCharacter), m_kScale(NiPoint3_UNIT_ALL) {}
+    NiCloningProcess() : m_eCopyType(NiObjectNET_ms_eCopyType), m_cAppendChar(NiObjectNET_ms_cAppendCharacter), Scale(NiPoint3_UNIT_ALL) {}
 
-    BSTHashMap<NiCloneMapTable> m_pkCloneMap;       // 0x0
-    BSTHashMap<NiProcessMapTable> m_pkProcessMap;   // 0x30
+    BSTHashMap<NiCloneMapTable> m_kCloneMap;       // 0x0
+    BSTHashMap<NiProcessMapTable> m_kProcessMap;   // 0x30
     unsigned int m_eCopyType;  // 0x60
     char m_cAppendChar;        // 0x64
-    NiPoint3 m_kScale;         // 0x68
+    NiPoint3 Scale;         // 0x68
 };
 
 namespace BSResource
 {
     struct ModelEntry : public EntryBase
     {
-        NiPointer<NiNode> spData;   // 0x20
-        unsigned int uiPostProcessState;   // 0x28
+        NiPointer<NiNode> Data;   // 0x20
+        unsigned int UserFlags;   // 0x28
     };
 
     struct ModelEntryQueue
     {
         uint64_t unk00;        // 0x0
-        uint64_t unk08;        // 0x8
-        uint64_t unk10;        // 0x10
+        uint64_t pHead;        // 0x8
+        uint64_t ppTail;        // 0x10
     };
 
     struct ModelEntryDB
@@ -532,14 +532,14 @@ struct GrassType
 
     GrassType() {}
 
-    BSInstanceTriShape* pShape;   // 0x0
-    ModelHandle hModel;        // 0x8
+    BSInstanceTriShape* pTriShape;   // 0x0
+    ModelHandle hCellGrassModel;        // 0x8
 };
 
 struct GrassTypeEntry
 {
-    unsigned __int64 uiKey;    // 0x0
-    GrassType* pValue;         // 0x8
+    unsigned __int64 Key;    // 0x0
+    GrassType* Value;         // 0x8
     GrassTypeEntry* pNext;     // 0x10
 };
 
@@ -551,10 +551,10 @@ void BSTScatterTableBase_Rehash_GrassType(GrassTypeTable* apTable);
 struct GrassTypeTable
 {
     unsigned int unk00;        // 0x0
-    unsigned int uiCapacity;   // 0x4
+    unsigned int uiSize;   // 0x4
     unsigned int uiFree;       // 0x8
-    unsigned int uiGood;       // 0xc
-    GrassTypeEntry* pSentinel;   // 0x10
+    unsigned int uiLastFree;       // 0xc
+    GrassTypeEntry* pTerminator;   // 0x10
     uint64_t unk18;            // 0x18
     GrassTypeEntry* pTable;    // 0x20
 
@@ -570,23 +570,23 @@ struct GrassTypeTable
         GrassTypeEntry* pEntry = 0;
         if (pTable)
         {
-            GrassTypeEntry* pIter = &pTable[uiHash & (uiCapacity - 1)];
+            GrassTypeEntry* pIter = &pTable[uiHash & (uiSize - 1)];
             if (pIter && pIter->pNext != pEntry)
             {
                 do
                 {
-                    if (pIter->uiKey == arKey)
+                    if (pIter->Key == arKey)
                     {
                         pEntry = pIter;
                         break;
                     }
                     pIter = pIter->pNext;
-                } while (pIter && pIter != pSentinel);
+                } while (pIter && pIter != pTerminator);
             }
         }
         bool bFound = pEntry != 0;
         if (bFound)
-            arValue = pEntry->pValue;
+            arValue = pEntry->Value;
         return bFound;
     }
     // Q14: the map insert is inline in the game; forced so the large caller inlines it and keeps SetAt as a call
@@ -608,12 +608,12 @@ bool BSTScatterTableKernel_SetAt_uint64_GrassType_NoOpPreviousValueFunctor(Grass
     if (apEntries)
     {
 
-        GrassTypeEntry* pEntry = &apEntries[auiHash & (apTable->uiCapacity - 1)];
+        GrassTypeEntry* pEntry = &apEntries[auiHash & (apTable->uiSize - 1)];
         if (!pEntry->pNext)
         {
-            pEntry->uiKey = arKey;
-            pEntry->pNext = apTable->pSentinel;
-            pEntry->pValue = arValue;
+            pEntry->Key = arKey;
+            pEntry->pNext = apTable->pTerminator;
+            pEntry->Value = arValue;
             --apTable->uiFree;
             return true;
         }
@@ -621,24 +621,24 @@ bool BSTScatterTableKernel_SetAt_uint64_GrassType_NoOpPreviousValueFunctor(Grass
         GrassTypeEntry* pIter = pEntry;
         do
         {
-            if (pIter->uiKey == arKey)
+            if (pIter->Key == arKey)
             {
-                pIter->pValue = arValue;
+                pIter->Value = arValue;
                 return true;
             }
             pIter = pIter->pNext;
-        } while (pIter != apTable->pSentinel);
+        } while (pIter != apTable->pTerminator);
 
         GrassTypeEntry* pFree = BSTScatterTableKernel_GetNewEntry_GrassType(apTable, apEntries);
         if (!pFree)
             return false;
 
-        GrassTypeEntry* pHome = &apEntries[GrassTypeTable::CalculateHash(pEntry->uiKey) & (apTable->uiCapacity - 1)];
+        GrassTypeEntry* pHome = &apEntries[GrassTypeTable::CalculateHash(pEntry->Key) & (apTable->uiSize - 1)];
         if (pHome == pEntry)
         {
-            pFree->uiKey = arKey;
+            pFree->Key = arKey;
             pFree->pNext = pEntry->pNext;
-            pFree->pValue = arValue;
+            pFree->Value = arValue;
             pEntry->pNext = pFree;
         }
         else
@@ -648,9 +648,9 @@ bool BSTScatterTableKernel_SetAt_uint64_GrassType_NoOpPreviousValueFunctor(Grass
                 pPrev = pPrev->pNext;
             memcpy_s(pFree, sizeof(GrassTypeEntry), pEntry, sizeof(GrassTypeEntry));
             pPrev->pNext = pFree;
-            pEntry->uiKey = arKey;
-            pEntry->pNext = apTable->pSentinel;
-            pEntry->pValue = arValue;
+            pEntry->Key = arKey;
+            pEntry->pNext = apTable->pTerminator;
+            pEntry->Value = arValue;
         }
         return true;
     }
@@ -713,11 +713,11 @@ BSInstanceTriShape* BGSGrassManager::LoadGrassType(GrassParam* apParam, int aiGr
     if (!GrassTypeMap.kTable.GetAt(cellGrassID, ptype))
     {
         ptype = new GrassType;
-        ptype->pShape = 0;
+        ptype->pTriShape = 0;
         GrassTypeMap.kTable.Insert(key.uiKey, ptype);
     }
 
-    if (!ptype->hModel.QLoaded() && !ptype->hModel.QFailed())
+    if (!ptype->hCellGrassModel.QLoaded() && !ptype->hCellGrassModel.QFailed())
     {
         NiPointer<BSTriShape> spShape;
         ModelHandle hmodel;
@@ -725,16 +725,16 @@ BSInstanceTriShape* BGSGrassManager::LoadGrassType(GrassParam* apParam, int aiGr
         if (BGSGrassManagerDemandGrassModel(BSResource::ID(grassID, CellGrassDir_uiDir), hmodel) == BSResource::EC_NONE)
         {
             BSResource::ModelEntry* pEntry = hmodel.pEntry;
-            NiNode* pNode = pEntry->spData;
+            NiNode* pNode = pEntry->Data;
             if (pNode)
             {
-                unsigned int uiState = ModelHandle::IsLoaded(pEntry) ? hmodel.pEntry->uiPostProcessState : 0;
+                unsigned int uiState = ModelHandle::IsLoaded(pEntry) ? hmodel.pEntry->UserFlags : 0;
                 bool bCreate;
                 for (;;)
                 {
                     if (uiState == 0)
                     {
-                        if (!ModelHandle::IsLoaded(pEntry) || (uiState = _InterlockedCompareExchange(reinterpret_cast<long*>(&hmodel.pEntry->uiPostProcessState), 1, 0)) == 0)
+                        if (!ModelHandle::IsLoaded(pEntry) || (uiState = _InterlockedCompareExchange(reinterpret_cast<long*>(&hmodel.pEntry->UserFlags), 1, 0)) == 0)
                         {
                             bCreate = true;
                             break;
@@ -753,45 +753,45 @@ BSInstanceTriShape* BGSGrassManager::LoadGrassType(GrassParam* apParam, int aiGr
                     NiObject* pEffect = pSource->spEffectState;
                     BSMultiStreamInstanceTriShape* pInstance = new BSMultiStreamInstanceTriShape(pSource, 0);
                     spShape = pInstance;
-                    static_cast<BSMultiStreamInstanceTriShape*>(static_cast<BSTriShape*>(spShape))->fGrassRadius = fGrassRadius;
+                    static_cast<BSMultiStreamInstanceTriShape*>(static_cast<BSTriShape*>(spShape))->fMaxFar = fGrassRadius;
                     BSGrassShaderProperty* pShader = new BSGrassShaderProperty;
                     NiObjectNET_SetName(pShader, pSourceShader->m_kName);
                     pShader->pMaterial->SetTexture(pSourceShader->pMaterial->spTexture);
                     pShader->SetClampMode(pSourceShader->pMaterial->uiClampMode);
                     pShader->SetMaterial(pSourceShader->pMaterial, false);
-                    pShader->uiFlags = pSourceShader->uiFlags;
+                    pShader->ulFlags = pSourceShader->ulFlags;
                     *pShader->pFadeColor = *pSourceShader->pFadeColor;
                     pShader->fEmitColorScale = pSourceShader->fEmitColorScale;
                     spShape->AttachProperty(pShader);
                     spShape->SetEffectState(pEffect);
                     pNode->SetAt(0, spShape);
                     if (ModelHandle::IsLoaded(pEntry))
-                        _InterlockedCompareExchange(reinterpret_cast<long*>(&hmodel.pEntry->uiPostProcessState), 2, 1);
-                    ptype->hModel.Move(hmodel);
+                        _InterlockedCompareExchange(reinterpret_cast<long*>(&hmodel.pEntry->UserFlags), 2, 1);
+                    ptype->hCellGrassModel.Move(hmodel);
                 }
                 else
                 {
                     spShape = static_cast<BSTriShape*>(pNode->GetAt(0));
-                    ptype->hModel.Move(hmodel);
+                    ptype->hCellGrassModel.Move(hmodel);
                 }
                 if (spShape)
                 {
                     NiCloningProcess kclone;
-                    ptype->pShape = static_cast<BSInstanceTriShape*>(spShape->CreateClone(kclone));
-                    BSShaderProperty* pShader = ptype->pShape->spShaderProperty;
+                    ptype->pTriShape = static_cast<BSInstanceTriShape*>(spShape->CreateClone(kclone));
+                    BSShaderProperty* pShader = ptype->pTriShape->spShaderProperty;
                     pShader->SetMaterial(spShape->spShaderProperty->pMaterial, true);
                     pShader->fWavePeriod = apParam->fWavePeriod;
                     pShader->SetFlag(0x2a, apParam->bVertexLighting);
                     pShader->SetFlag(0x2b, apParam->bUniformScaing);
                     pShader->SetFlag(0x2c, apParam->bFitToSlope);
-                    ptype->pShape->m_kLocal.m_Translate = NiPoint3(static_cast<float>(aiGrassX * 0xc000), static_cast<float>(aiGrassY * 0xc000), 0.0f);
-                    ptype->pShape->UpdateWorldData(0);
-                    ptype->pShape->UpdateWorldData(0);
+                    ptype->pTriShape->m_kLocal.m_Translate = NiPoint3(static_cast<float>(aiGrassX * 0xc000), static_cast<float>(aiGrassY * 0xc000), 0.0f);
+                    ptype->pTriShape->UpdateWorldData(0);
+                    ptype->pTriShape->UpdateWorldData(0);
                     BSAutoLock<BSNonReentrantSpinLock> kQueueLock(AttachQueueLock);
-                    BSTArray_Add_BSInstanceTriShape(&AttachQueue, ptype->pShape);
+                    BSTArray_Add_BSInstanceTriShape(&AttachQueue, ptype->pTriShape);
                 }
             }
         }
     }
-    return ptype->pShape;
+    return ptype->pTriShape;
 }

@@ -51,24 +51,24 @@ PairB220* BGSProcedurePlayIdle_lambda_3763db3e_ctor(PairB220* self, void* first,
 namespace ns_BGSProcedurePlayIdle_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
-struct Node
+struct BSModelDB_HandleListHead_HandleList
 {
-    void* first;
+    void* hHandle;
 };
 
 struct Holder
 {
-    Node* m_node;
+    BSModelDB_HandleListHead_HandleList* m_node;
     void** m_slot;
 
-    bool BGSProcedurePlayIdle_lambda_3763db3e_operator_call(Node* other);
+    bool BGSProcedurePlayIdle_lambda_3763db3e_operator_call(BSModelDB_HandleListHead_HandleList* other);
 };
 
-bool Holder::BGSProcedurePlayIdle_lambda_3763db3e_operator_call(Node* arEntry)
+bool Holder::BGSProcedurePlayIdle_lambda_3763db3e_operator_call(BSModelDB_HandleListHead_HandleList* arEntry)
 {
     void* f = BSTSmartPointerPrivate_IfHelperDummy;
-    void* a = m_node->first == nullptr ? nullptr : f;
-    void* b = arEntry->first == nullptr ? nullptr : f;
+    void* a = m_node->hHandle == nullptr ? nullptr : f;
+    void* b = arEntry->hHandle == nullptr ? nullptr : f;
     if (b == a)
         *m_slot = arEntry;
     return *m_slot == nullptr;
@@ -149,9 +149,9 @@ void BGSProcedurePlayIdle_InitActorLocation()
 // @f4 0x140012ac0  shared/ai/BGSProcedurePlayIdle.cpp:106
 namespace ns_BGSProcedurePlayIdle_Process {
 class BGSProcedurePlayIdle;
-struct Entry {
+struct Actor {
     char pad[0x300];
-    void* f300;
+    void* pCurrentProcess;
 };
 
 struct Out {
@@ -160,18 +160,18 @@ struct Out {
 };
 
 void* TESObjectREFR_GetHandle(void*, void*);
-uint32_t Actor_GetProcessLevel(Entry*);
+uint32_t Actor_GetProcessLevel(Actor*);
 void BGSProcedurePlayIdle_ProcessHigh(void*, void*);
 
 void BGSProcedurePlayIdle_Process(void* self, layout::BGSProcessContext* arContext)
 {
     layout::BGSProcessParams* p0 = reinterpret_cast<layout::BGSProcessParams*>(arContext->rParams);
     Out* rexecState = (Out*)arContext->rExecState;
-    Entry* ractor = reinterpret_cast<Entry*>(p0->rProcessingActor);
+    Actor* ractor = reinterpret_cast<Actor*>(p0->rProcessingActor);
     char tmp[8];
     void* r = TESObjectREFR_GetHandle(ractor, tmp);
     rexecState->f10 = *(uint32_t*)r;
-    if (ractor->f300 && Actor_GetProcessLevel(ractor) <= 1)
+    if (ractor->pCurrentProcess && Actor_GetProcessLevel(ractor) <= 1)
         BGSProcedurePlayIdle_ProcessHigh(self, arContext);
 }
 }   // namespace ns_BGSProcedurePlayIdle_Process
@@ -214,7 +214,7 @@ inline void BSFixedString::Assign( const char* text )
 struct ProcedureFactoryTable // src: reasoned
 {
     uint8_t headerBytes[0x1818];
-    void*   entries;
+    void*   pTable;
 };
 
 template <class Key, class Base, unsigned int Capacity>
@@ -265,7 +265,7 @@ void RegisterProcedurePlayIdleFactory() // src: RTTI
         BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedurePlayIdleParamTypes.data, 0 );
         uint32_t hash = crc;
         bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedurePlayIdleParamTypes, &self, &existing ) )
+        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedurePlayIdleParamTypes, &self, &existing ) )
         {
             BSTScatterTableBase_Rehash_IProcedure( table );
         }
@@ -330,13 +330,13 @@ extern "C" void AIProcess_StopCurrentIdle(void* p, void* inner, int zero, bool o
 
 struct Outer
 {
-    void* data;
+    void* rActor;
 };
 
 struct Inner
 {
     uint8_t pad[0x300];
-    void* obj;
+    void* pCurrentProcess;
 };
 
 class Caller
@@ -347,8 +347,8 @@ public:
 
 void Caller::BGSProcedurePlayIdleExecState_CleanUp(Outer* self)
 {
-    Inner* ractor = reinterpret_cast<Inner*>(self->data);
-    void* pproc = ractor->obj;
+    Inner* ractor = reinterpret_cast<Inner*>(self->rActor);
+    void* pproc = ractor->pCurrentProcess;
     if (!pproc)
         return;
     AIProcess_StopCurrentIdle(pproc, ractor, 0, true);
@@ -511,10 +511,10 @@ struct Val {
     }
 };
 
-struct Entry {
-    const char* key;
-    Val* val;
-    Entry* next;
+struct BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr {
+    const char* Key;
+    Val* Value;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* pNext;
 };
 
 extern "C" {
@@ -522,45 +522,45 @@ extern "C" {
     void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, const char* key, uint32_t seed);
 }
 
-struct Table {
+struct BSTFactoryManager {
     uint8_t unk00[0x0c];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t sentinelIdx;
-    Entry* sentinel;
+    uint32_t Factories_uiSize;
+    uint32_t Factories_uiFree;
+    uint32_t Factories_uiLastFree;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTerminator;
     uint8_t unk20[0x1820 - 0x20];
-    Entry* entries;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTable;
 
-    Entry* Find(uint32_t h, const BSFixedString& key) {
-        Entry* res = 0;
-        if (entries) {
-            Entry* cur = &entries[h & (capacity - 1)];
-            if (cur && cur->next) {
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Find(uint32_t h, const BSFixedString& key) {
+        BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* res = 0;
+        if (Factories_pTable) {
+            BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* cur = &Factories_pTable[h & (Factories_uiSize - 1)];
+            if (cur && cur->pNext) {
                 do {
-                    if (cur->key == key.data) {
+                    if (cur->Key == key.data) {
                         res = cur;
                         break;
                     }
-                    cur = cur->next;
-                } while (cur && cur != sentinel);
+                    cur = cur->pNext;
+                } while (cur && cur != Factories_pTerminator);
             }
         }
         return res;
     }
 };
 
-extern "C" Table* BSTSingletonImplicit_QInstance_IProcedure();
+extern "C" BSTFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 
 // Looks up a named entry in the scatter table and destroys its bound object.
 // src: reasoned name
 void DestroyNamedEntry() {
-    Table* tbl = BSTSingletonImplicit_QInstance_IProcedure();
+    BSTFactoryManager* tbl = BSTSingletonImplicit_QInstance_IProcedure();
     const BSFixedString& k = BGSProcedureTyped_ProcedureTypeName_kProcedurePlayIdleParamTypes;
     uint32_t h;
     BSCRC32_GenerateCRC_uint64(&h, k.data, 0);
-    Entry* found = tbl->Find(h, k);
-    if (found && found->val) {
-        Obj* obj = found->val->GetObj();
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* found = tbl->Find(h, k);
+    if (found && found->Value) {
+        Obj* obj = found->Value->GetObj();
         if (obj) {
             obj->Destroy();
         }
@@ -731,19 +731,19 @@ namespace BSRandom {
     uint32_t UnsignedInt(uint32_t max);
 }
 
-struct Array18 {
+struct BSTArray_unsigned_int_BSScrapArrayAllocator {
     uint64_t pad00;
-    uint32_t* data;
+    uint32_t* pBuffer;
     uint64_t pad10;
-    uint32_t size;
+    uint32_t iSize;
 };
 
-extern "C" void Shuffle_unsigned_int_BSScrapArrayAllocator(Array18* arArray) {
-    if (arArray->size > 1) {
-        for (uint32_t i = arArray->size - 1; i > 0; --i) {
+extern "C" void Shuffle_unsigned_int_BSScrapArrayAllocator(BSTArray_unsigned_int_BSScrapArrayAllocator* arArray) {
+    if (arArray->iSize > 1) {
+        for (uint32_t i = arArray->iSize - 1; i > 0; --i) {
             uint32_t uirandomIndex = BSRandom::UnsignedInt(i + 1);
-            uint32_t* a = &arArray->data[i];
-            uint32_t* b = &arArray->data[uirandomIndex];
+            uint32_t* a = &arArray->pBuffer[i];
+            uint32_t* b = &arArray->pBuffer[uirandomIndex];
             uint32_t tmp = *a;
             *a = *b;
             *b = tmp;
@@ -852,7 +852,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray  params;  // 08
+    ParameterArray  Parameters;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -922,26 +922,26 @@ namespace ns_ActionOutput_ctor {
 extern "C" void BSFixedString_ctor(void *obj);
 
 // src: reasoned name - constructs the two leading sub-objects and zeroes the trailing count/pointer fields.
-struct ObjStub
+struct ActionOutput
 {
-    void *member0;
-    void *member8;
-    unsigned int field10;
-    void *field18;
-    void *field20;
-    unsigned int field28;
+    void *AnimEvent;
+    void *TargetAnimEvent;
+    unsigned int iResult;
+    void *pSequence;
+    void *pAnimObjIdle;
+    unsigned int uiSequenceIndex;
 
     void *InitializeMembers();
 };
 
-void *ObjStub::InitializeMembers()
+void *ActionOutput::InitializeMembers()
 {
     BSFixedString_ctor(this);
-    BSFixedString_ctor(&this->member8);
-    this->field10 = 0;
-    this->field18 = 0;
-    this->field20 = 0;
-    this->field28 = 0;
+    BSFixedString_ctor(&this->TargetAnimEvent);
+    this->iResult = 0;
+    this->pSequence = 0;
+    this->pAnimObjIdle = 0;
+    this->uiSequenceIndex = 0;
     return this;
 }
 }   // namespace ns_ActionOutput_ctor
@@ -1007,19 +1007,19 @@ class TESObjectREFR;
 // addr: 0x140013d50
 // src: reasoned constructor sequence with a staged subobject address
 
-struct Sub { uint64_t data; };
+struct Sub { uint64_t pData; };
 
 struct TESActionData {
     void* vtable;
-    uint64_t f08, f10, f18, f20;
-    Sub sub28;
-    Sub sub30;
-    int f38;
-    void* f40;
-    void* f48;
-    int f50;
+    uint64_t spRef, spTargetRef, pAction, f20;
+    Sub AnimEvent;
+    Sub TargetAnimEvent;
+    int iResult;
+    void* pSequence;
+    void* pAnimObjIdle;
+    int uiSequenceIndex;
     int f54;
-    int f58;
+    int uiFlags;
 };
 
 extern void ActionInput_ctor(void*, void*, void*, void*, void*, int);
@@ -1031,12 +1031,12 @@ TESActionData* TESActionData_ctor_ActionInput(TESActionData* self, void* aePrior
     arr[0] = (void*)((char*)self + 0x28);
     ActionInput_ctor(self, aePriority, apRef, apAction, apTargetRef, aActionData);
     BSFixedString_ctor(arr[0]);
-    BSFixedString_ctor(&self->sub30);
-    self->f38 = 0;
-    self->f40 = 0;
-    self->f48 = 0;
-    self->f50 = 0;
-    self->f58 = 0;
+    BSFixedString_ctor(&self->TargetAnimEvent);
+    self->iResult = 0;
+    self->pSequence = 0;
+    self->pAnimObjIdle = 0;
+    self->uiSequenceIndex = 0;
+    self->uiFlags = 0;
     self->vtable = TESActionData_vftable;
     return self;
 }
@@ -1067,25 +1067,25 @@ void UintArrayScrap::BSScrapArray_unsigned_int_dtor()
 
 // @f4 0x140013e40  bscore/BSTArray.inl:155
 namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_dtor {
-struct Holder
+struct BSTArray_unsigned_int_BSScrapArrayAllocator
 {
     uint8_t unknown000[0x8];
-    void* resource;
+    void* pBuffer;
     uint8_t unknown010[0x8];
-    uint32_t value;
+    uint32_t iSize;
 };
 
-void BSScrapArrayAllocator_Deallocate(Holder* holder);
+void BSScrapArrayAllocator_Deallocate(BSTArray_unsigned_int_BSScrapArrayAllocator* holder);
 void BSTArrayBase_dtor(uint32_t* value);
 
-void BSTArray_unsigned_int_BSScrapArrayAllocator_dtor(Holder* holder)
+void BSTArray_unsigned_int_BSScrapArrayAllocator_dtor(BSTArray_unsigned_int_BSScrapArrayAllocator* holder)
 {
-    if (holder->resource != NULL)
+    if (holder->pBuffer != NULL)
     {
         BSScrapArrayAllocator_Deallocate(holder);
-        holder->value = 0;
+        holder->iSize = 0;
     }
-    BSTArrayBase_dtor(&holder->value);
+    BSTArrayBase_dtor(&holder->iSize);
 }
 }   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_dtor
 
@@ -1096,12 +1096,12 @@ void BSFixedString_dtor(void* object);
 struct ActionOutput
 {
     uint8_t unknown000[0x8];
-    uint8_t unknown008;
+    void* TargetAnimEvent;
 };
 
 void ActionOutput_dtor(ActionOutput* object)
 {
-    BSFixedString_dtor(&object->unknown008);
+    BSFixedString_dtor(&object->TargetAnimEvent);
     BSFixedString_dtor(object);
 }
 }   // namespace ns_ActionOutput_dtor
@@ -1419,25 +1419,25 @@ void* BGSProcedurePlayIdleExecState_scalar_deleting_dtor(void* self, uint32_t fl
 
 // @f4 0x140014410  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_Clear {
-struct Object
+struct BSTArray_unsigned_int_BSScrapArrayAllocator
 {
     uint8_t unknown000[0x8];
-    void* data;
+    void* pBuffer;
     uint8_t unknown010[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
-void BSScrapArrayAllocator_Deallocate(Object* object);
+void BSScrapArrayAllocator_Deallocate(BSTArray_unsigned_int_BSScrapArrayAllocator* object);
 
-void BSTArray_unsigned_int_BSScrapArrayAllocator_Clear(Object* object, bool abFreeMemory)
+void BSTArray_unsigned_int_BSScrapArrayAllocator_Clear(BSTArray_unsigned_int_BSScrapArrayAllocator* object, bool abFreeMemory)
 {
-    if (object->data != NULL)
+    if (object->pBuffer != NULL)
     {
         if (abFreeMemory)
         {
             BSScrapArrayAllocator_Deallocate(object);
         }
-        object->count = 0;
+        object->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_Clear
@@ -1445,23 +1445,23 @@ void BSTArray_unsigned_int_BSScrapArrayAllocator_Clear(Object* object, bool abFr
 // @f4 0x140014450  shared/misc/BGSActionData.h:130
 class C {
 public:
-    void* f0;
-    void* f8;
-    int f10;
+    void* AnimEvent;
+    void* TargetAnimEvent;
+    int iResult;
     char pad14[4];
-    void* f18;
+    void* pSequence;
     char pad20[8];
-    int f28;
+    int uiSequenceIndex;
 };
 void BSFixedString_operator_assign(void* a, void* b);
 
 void ActionOutput_CopyTo(C* src, C* arDest)
 {
     BSFixedString_operator_assign(arDest, src);
-    arDest->f10 = src->f10;
-    int t = src->f28;
-    arDest->f18 = src->f18;
-    arDest->f28 = t;
+    arDest->iResult = src->iResult;
+    int t = src->uiSequenceIndex;
+    arDest->pSequence = src->pSequence;
+    arDest->uiSequenceIndex = t;
 }
 
 // @f4 0x140014490  shared/misc/BGSActionData.h:172
@@ -1604,13 +1604,13 @@ struct Record
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
+    unsigned int iFormFlags;
+    unsigned int iFormID;
     unsigned int unk18;
     unsigned int unk1c;
     unsigned int unk20;
     unsigned int unk24;
-    unsigned int unk28;
+    unsigned int m_uiRefCount;
     unsigned int unk2c;
     unsigned int unk30;
     unsigned int unk34;
@@ -1648,13 +1648,13 @@ struct Record
     unsigned int unkb4;
     unsigned int unkb8;
     unsigned int unkbc;
-    unsigned int unkc0;
-    unsigned int unkc4;
-    unsigned int unkc8;
+    unsigned int data_Angle_x;
+    unsigned int data_Angle_y;
+    unsigned int data_Angle_z;
     unsigned int unkcc;
-    unsigned int unkd0;
-    unsigned int unkd4;
-    unsigned int unkd8;
+    unsigned int data_Location_x;
+    unsigned int data_Location_y;
+    unsigned int data_Location_z;
     unsigned int unkdc;
     unsigned int unke0;
     unsigned int unke4;
@@ -1780,11 +1780,11 @@ struct Record
     unsigned int unk2c4;
     unsigned int unk2c8;
     unsigned int unk2cc;
-    unsigned int unk2d0;
+    unsigned int m_uFlags;
 };
 bool Actor_GetBit(const Record* record, unsigned int mask)
 {
-    return (record->unk2d0 & mask) != 0;
+    return (record->m_uFlags & mask) != 0;
 }
 
 // @f4 0x1400146c0  shared/ai/IPackageData.h:148
@@ -1856,10 +1856,10 @@ void* BGSPackageDataTypeCheckTargetSelector::BGSPackageDataTypeCheck_GetTypeName
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_kName;
+    uint64_t m_spControllers;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -2078,13 +2078,13 @@ unsigned int RandomUnsignedInt(unsigned int aiMax)
 // @f4 0x140014950  shared/misc/BGSActionData.h:111
 struct DwordSlot {                    // Q5 debt
     char pad0000[0x10];
-    unsigned int value;               // 0x10
+    unsigned int iResult;               // 0x10
 };
 
 // Stores the caller's word into the slot.
 void ActionOutput_SetResult(DwordSlot* slot, unsigned int aiInt)
 {
-    slot->value = aiInt;
+    slot->iResult = aiInt;
 }
 
 // @f4 0x140014960  shared/misc/BGSActionData.h:126
@@ -2099,12 +2099,12 @@ void ActionOutput_SetSequence(void *obj, uint64_t apSeq, uint32_t auiIndex)
 struct ElementList
 {
     char pad[8];
-    uint32_t* elements;
+    uint32_t* pBuffer;
 };
 
 void BSTArray_unsigned_int_BSScrapArrayAllocator_Swap(ElementList* self, uint32_t aiIndex1, uint32_t aiIndex2)
 {
-    uint32_t* elements = self->elements;
+    uint32_t* elements = self->pBuffer;
     uint32_t* leftSlot = &elements[aiIndex1];
     uint32_t* rightSlot = &elements[aiIndex2];
     uint32_t value = *leftSlot;
@@ -2122,45 +2122,45 @@ void BSTArrayInternal_SwapItems_unsigned_int_4_Swap(int* apItem1, int* apItem2)
 
 // @f4 0x1400149a0  bscore/BSTArray.inl:286
 namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_begin {
-struct Descriptor
+struct BSTArray_unsigned_int_BSScrapArrayAllocator
 {
     char pad0[8];
-    void* value;
+    void* pBuffer;
     char pad1[8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
-void** BSTArray_unsigned_int_BSScrapArrayAllocator_begin(Descriptor* self, void** out)
+void** BSTArray_unsigned_int_BSScrapArrayAllocator_begin(BSTArray_unsigned_int_BSScrapArrayAllocator* self, void** out)
 {
-    if (self->count == 0)
+    if (self->iSize == 0)
     {
         *out = nullptr;
         return out;
     }
-    *out = self->value;
+    *out = self->pBuffer;
     return out;
 }
 }   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_begin
 
 // @f4 0x1400149c0  bscore/BSTArray.inl:308
 namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_end {
-struct Descriptor
+struct BSTArray_unsigned_int_BSScrapArrayAllocator
 {
     char pad0[8];
-    void* value;
+    void* pBuffer;
     char pad1[8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
-void** BSTArray_unsigned_int_BSScrapArrayAllocator_end(Descriptor* self, void** out)
+void** BSTArray_unsigned_int_BSScrapArrayAllocator_end(BSTArray_unsigned_int_BSScrapArrayAllocator* self, void** out)
 {
-    uint32_t count = self->count;
+    uint32_t count = self->iSize;
     if (count == 0)
     {
         *out = nullptr;
         return out;
     }
-    *out = (char*)self->value + (uint64_t)count * 4;
+    *out = (char*)self->pBuffer + (uint64_t)count * 4;
     return out;
 }
 }   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_end

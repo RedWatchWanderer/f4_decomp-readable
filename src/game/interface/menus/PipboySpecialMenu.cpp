@@ -26,7 +26,7 @@ void BSResource_Streamer_RescheduleEntry_NiNode(ResourceQueue* queue, ResourceEn
 
 struct ResourceVisitor
 {
-    uint32_t priority;
+    uint32_t aeNewPriority;
 
     bool PipboySpecialMenu_lambda_3917b636_operator_call(ResourceEntry* const& entry) const;
 };
@@ -34,7 +34,7 @@ struct ResourceVisitor
 bool ResourceVisitor::PipboySpecialMenu_lambda_3917b636_operator_call(ResourceEntry* const& aHandle) const
 {
     if (aHandle)
-        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->Queue(), aHandle, priority);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->Queue(), aHandle, aeNewPriority);
     return false;
 }
 }   // namespace ns_PipboySpecialMenu_lambda_3917b636_operator_call
@@ -172,7 +172,7 @@ extern "C" void PipboySpecialMenu_lambda_6d65ffce_operator_call(void* self, void
 
 struct ObjectWithValue28 {
     uint64_t unk00[20];
-    void* unkA0;
+    void* rSpecialsArray;
 };
 
 struct SubObject {
@@ -182,43 +182,43 @@ struct SubObject {
 
 extern "C" void PipboySpecialData_ForEachSpecial_lambda_6d65ffce(ObjectWithValue28* self, void* arFunc)
 {
-    uint32_t count = PipboyArray_GetSize(self->unkA0);
+    uint32_t count = PipboyArray_GetSize(self->rSpecialsArray);
     uint32_t i = 0;
     if (count != 0) {
         do {
-            SubObject* obj = static_cast<SubObject*>(self->unkA0);
+            SubObject* obj = static_cast<SubObject*>(self->rSpecialsArray);
             void* item = obj->unk18[i];
             PipboySpecialMenu_lambda_6d65ffce_operator_call(arFunc, item);
             ++i;
-        } while (i < PipboyArray_GetSize(self->unkA0));
+        } while (i < PipboyArray_GetSize(self->rSpecialsArray));
     }
 }
 
 // @f4 0x140b9e3f0  game/interface/PipboyObject.h:126
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
+struct ScatterEntry { uint64_t Key; void* Value; ScatterEntry* pNext; };
 
 struct ScatterTable {
     uint32_t pad0;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad8[8];
-    ScatterEntry* sentinel;
+    ScatterEntry* pTerminator;
     uint8_t pad18[8];
-    ScatterEntry* entries;
+    ScatterEntry* pTable;
 
     __forceinline ScatterEntry* find(const uint64_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
         ScatterEntry* result = 0;
-        if (entries) {
-            ScatterEntry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        if (pTable) {
+            ScatterEntry* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    if (e->Key == key) { result = e; break; }
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -236,7 +236,7 @@ void* ScatterTableFindValue(Owner* self, const uint64_t& key)
     void* value = 0;
     ScatterEntry* e = self->table.find(key);
     if (e)
-        value = e->value;
+        value = e->Value;
     return value;
 }
 

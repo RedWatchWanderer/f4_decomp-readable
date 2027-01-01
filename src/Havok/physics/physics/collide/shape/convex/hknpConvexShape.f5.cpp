@@ -49,19 +49,19 @@ class hknpConvexShape
 public:
     struct BuildConfig
     {
-        hkReal m_convexHullSimplificationTolerance;
-        bool m_shrinkByConvexRadius;
-        int m_convexHullFlags;
-        bool m_buildConvexHull;
+        hkReal m_simplificationTolerance;
+        bool m_shrinkByRadius;
+        int m_featurePreservationFactor;
+        bool m_buildFaces;
         bool m_buildMassProperties;
-        int m_massQuality;
+        int m_massConfig_m_quality;
         hkReal m_inertiaFactor;
         hkReal m_massOrNegativeDensity;
         const hkTransformf* m_extraTransform;
         int m_sizeOfBaseClass;
         int m_maxNumVertices;
-        bool m_fallbackToConvexShape;
-        bool m_warnOnInvalidHull;
+        bool m_checkForDegenerateFaces;
+        bool m_verbose;
     };
 
     static hknpConvexShape* createFromVertices(
@@ -90,7 +90,7 @@ hknpConvexShape* hknpConvexShape::createFromCylinder(
 
     // The generated vertices already account for the convex margin.
     BuildConfig conf = config;
-    conf.m_shrinkByConvexRadius = false;
+    conf.m_shrinkByRadius = false;
     return createFromVertices(
         hkStridedVertices(reinterpret_cast<const hkReal*>(vertices.begin()), vertices.getSize(), sizeof(hkVector4f)),
         radius,

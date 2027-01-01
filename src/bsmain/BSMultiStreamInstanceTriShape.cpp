@@ -227,20 +227,20 @@ public:
     void* unk180;
     void* unk188;
     void* unk190;
-    uint16_t* instanceData;   // 198 (room for 0x20000 values)
-    uint32_t instanceCount;   // 1A0
-    uint32_t instanceStride;  // 1A4 (values per instance)
+    uint16_t* pfInstanceDataBuffer;   // 198 (room for 0x20000 values)
+    uint32_t uiCurrentGroupInstanceCount;   // 1A0
+    uint32_t uiCurrentGroupFloatsPerInstance;  // 1A4 (values per instance)
 };
 
 // src: RTTI (slot 67 of BSMultiStreamInstanceTriShape's vtable) and a reasoned name. Appends count instances to the
 // instance buffer when they still fit in it.
 void AddInstances(BSMultiStreamInstanceTriShape* shape, uint32_t auiInstanceCount, const void* apfInstanceData)
 {
-    uint32_t used = shape->instanceCount * shape->instanceStride;
-    uint32_t bytes = shape->instanceStride * auiInstanceCount * 2;
+    uint32_t used = shape->uiCurrentGroupInstanceCount * shape->uiCurrentGroupFloatsPerInstance;
+    uint32_t bytes = shape->uiCurrentGroupFloatsPerInstance * auiInstanceCount * 2;
     if ((size_t)bytes + (size_t)used * 2 < 0x40000) {
-        memcpy_s(shape->instanceData + used, (int)(0x20000 - used) * 2, apfInstanceData, bytes);
-        shape->instanceCount += auiInstanceCount;
+        memcpy_s(shape->pfInstanceDataBuffer + used, (int)(0x20000 - used) * 2, apfInstanceData, bytes);
+        shape->uiCurrentGroupInstanceCount += auiInstanceCount;
     }
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_AddInstances
@@ -248,10 +248,10 @@ void AddInstances(BSMultiStreamInstanceTriShape* shape, uint32_t auiInstanceCoun
 // @f4 0x141cc3650  bsmain/BSMultiStreamInstanceTriShape.cpp:235
 struct Obj {
     char m_pad_0x0[0x198];
-    void* m_value;
+    void* pfInstanceDataBuffer;
 };
 
-bool BSMultiStreamInstanceTriShape_GetIsAddingInstances(Obj* self) { return self->m_value != 0; }
+bool BSMultiStreamInstanceTriShape_GetIsAddingInstances(Obj* self) { return self->pfInstanceDataBuffer != 0; }
 
 // @f4 0x141cc4400  bsmain/BSMultiStreamInstanceTriShape.cpp:518
 namespace ns_BSMultiStreamInstanceTriShape_RemoveGroup {
@@ -371,31 +371,31 @@ struct Item {
     uint32_t unk4c;
 };
 
-struct Out {
-    float f00;
-    float f04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    uint32_t u18;
-    uint32_t u1c;
-    uint32_t u20;
+struct BSMultiStreamInstanceTriShape_GroupHeader {
+    float BoundCenter_x;
+    float BoundCenter_y;
+    float BoundCenter_z;
+    float BoundExtent_x;
+    float BoundExtent_y;
+    float BoundExtent_z;
+    uint32_t uiTriangleCount;
+    uint32_t uiInstanceCount;
+    uint32_t uiFloatsPerInstance;
 };
 
 extern "C" void BSMultiStreamInstanceTriShape_SaveGroup(BSMultiStreamInstanceTriShape* self, uint32_t auiIndex, void* apOStream, uint32_t auiFloatsPerInstance)
 {
     Item* item = static_cast<Item*>(self->GroupsA_pBuffer[auiIndex]);
-    Out gh;
-    gh.f00 = item->f20;
-    gh.f04 = item->f24;
-    gh.f08 = item->f28;
-    gh.f0c = item->f30;
-    gh.f10 = item->f34;
-    gh.f14 = item->f38;
-    gh.u20 = auiFloatsPerInstance;
-    gh.u1c = item->unk4c;
-    gh.u18 = item->unk48;
+    BSMultiStreamInstanceTriShape_GroupHeader gh;
+    gh.BoundCenter_x = item->f20;
+    gh.BoundCenter_y = item->f24;
+    gh.BoundCenter_z = item->f28;
+    gh.BoundExtent_x = item->f30;
+    gh.BoundExtent_y = item->f34;
+    gh.BoundExtent_z = item->f38;
+    gh.uiFloatsPerInstance = auiFloatsPerInstance;
+    gh.uiInstanceCount = item->unk4c;
+    gh.uiTriangleCount = item->unk48;
     BSIOStreamTraits_Write(static_cast<uint8_t*>(apOStream) + 8, &gh, 0x24, auiFloatsPerInstance);
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_SaveGroup

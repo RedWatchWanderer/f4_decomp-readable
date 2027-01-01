@@ -130,27 +130,27 @@ struct NodeRef {
     const Ptr* pSecond;
 };
 
-struct HashNode {
+struct Scaleform_StringLH_HashNode {
     StringLH First;
     Ptr Second;
 
-    __forceinline HashNode() {}
-    __forceinline HashNode(const HashNode& o) {
+    __forceinline Scaleform_StringLH_HashNode() {}
+    __forceinline Scaleform_StringLH_HashNode(const Scaleform_StringLH_HashNode& o) {
         Scaleform_StringLH_CopyConstructHelper(&First, o.First);
         if (o.Second.pObject) { ++o.Second.pObject->refCount; }
         Second.pObject = o.Second.pObject;
     }
-    __forceinline HashNode(const NodeRef& o) {
+    __forceinline Scaleform_StringLH_HashNode(const NodeRef& o) {
         Scaleform_StringLH_CopyConstructHelper(&First, *o.pFirst);
         if (o.pSecond->pObject) { ++o.pSecond->pObject->refCount; }
         Second.pObject = o.pSecond->pObject;
     }
-    __forceinline HashNode& operator=(const HashNode& o) {
+    __forceinline Scaleform_StringLH_HashNode& operator=(const Scaleform_StringLH_HashNode& o) {
         Scaleform_String_operator_assign_SF_String(&First, o.First);
         Second = o.Second;
         return *this;
     }
-    __forceinline HashNode& operator=(const NodeRef& o) {
+    __forceinline Scaleform_StringLH_HashNode& operator=(const NodeRef& o) {
         Scaleform_String_operator_assign_SF_String(&First, *o.pFirst);
         Second = *o.pSecond;
         return *this;
@@ -163,7 +163,7 @@ extern void Scaleform_HashsetCachedNodeEntry_ctor_StringLH_HashNode(Entry* dst, 
 struct Entry {
     intptr_t NextInChain;
     uintptr_t CachedHash;
-    HashNode Value;
+    Scaleform_StringLH_HashNode Value;
 
     __forceinline Entry(const Entry& e) {
         Scaleform_HashsetCachedNodeEntry_ctor_StringLH_HashNode(this, e);
@@ -180,13 +180,13 @@ struct HashSetBase {
     __forceinline Entry& E(uintptr_t index) {
         return *(((Entry*)(pTable + 1)) + index);
     }
-    void add(void* pmemAddr, const HashNode& key, uintptr_t hashValue);
+    void add(void* pmemAddr, const Scaleform_StringLH_HashNode& key, uintptr_t hashValue);
 };
 
 extern void Scaleform_HashSetBase_CheckExpand_ImageDesc(HashSetBase* self, void* pmemAddr);
 
 // src: PC_PDB_2019 0x14228ebe0
-void HashSetBase::add(void* pmemAddr, const HashNode& key, uintptr_t hashValue) {
+void HashSetBase::add(void* pmemAddr, const Scaleform_StringLH_HashNode& key, uintptr_t hashValue) {
     Scaleform_HashSetBase_CheckExpand_ImageDesc(this, pmemAddr);
     hashValue &= pTable->SizeMask;
     pTable->EntryCount++;
@@ -1170,7 +1170,7 @@ protected:
     unsigned               MaxLength;
     unsigned               MaxVScroll[2];
     Ptr<EditorKitBase>     pEditorKit;
-    UByte                  FilterData[0x130 - 0xe0]; // TextFilter Filter
+    UByte                  Filter[0x130 - 0xe0]; // TextFilter Filter
     Ptr<Log>               pLog;
     UInt32                 BorderColor, BackgroundColor;
     UInt16                 FormatCounter;
@@ -1241,7 +1241,7 @@ class CharacterDef : public Resource
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_TextFieldDef.h, TextFieldDef
 struct TextFieldDef : public CharacterDef
 {
-    void*           pFontHandle[2];  // ResourcePtr<FontResource> pFont
+    void*           pFont[2];  // ResourcePtr<FontResource> pFont
     ResourceId      FontId;
     StringLH        FontClass;
     Render::RectF   TextRect;
@@ -1956,31 +1956,31 @@ struct UrlString {
   }
 };
 struct TextFormat {
-  void *methods;
-  int refs;
+  void *pAllocator;
+  int RefCount;
   char fields[20];
   UrlString url;
   char style[0x4a - 0x28];
-  unsigned short flags;
+  unsigned short PresentMask;
 };
 extern void Scaleform_Render_Text_TextFormat_dtor(TextFormat *);
 struct StyledTextRun {
-  void *text;
-  size_t index, length;
-  TextFormat *format;
+  void *pText;
+  size_t Index, Length;
+  TextFormat *pFormat;
 };
 struct TextBuffer {
-  void *data;
-  size_t size;
+  void *pText;
+  size_t Size;
 };
 struct FormatRunIterator {
-  StyledTextRun run;
+  StyledTextRun PlaceHolder;
   char state[24];
-  TextBuffer *buffer;
-  size_t index;
+  TextBuffer *pText;
+  size_t CurTextIndex;
   ~FormatRunIterator() {
-    TextFormat *f = run.format;
-    if (f && !--f->refs) {
+    TextFormat *f = PlaceHolder.pFormat;
+    if (f && !--f->RefCount) {
       Scaleform_Render_Text_TextFormat_dtor(f);
       Scaleform_Memory_pGlobalHeap->Free(f);
     }
@@ -1988,24 +1988,24 @@ struct FormatRunIterator {
 };
 struct Paragraph {
   char layout[0x38];
-  size_t start;
+  size_t StartIndex;
 };
 extern void Scaleform_Render_Text_Paragraph_GetIterator(Paragraph *, FormatRunIterator *);
 extern const StyledTextRun &Scaleform_Render_Text_Paragraph_FormatRunIterator_operator_mul(FormatRunIterator *);
 extern void Scaleform_Render_Text_Paragraph_FormatRunIterator_operator_inc(FormatRunIterator *);
 struct StyledText : RefObject {
-  char document[8];
-  Paragraph **paragraphs;
+  char pTextAllocator[8];
+  Paragraph **Paragraphs_Data_Data;
   unsigned count;
 };
 extern StyledText *Scaleform_Render_Text_StyledText_CopyStyledText(StyledText *, size_t, size_t);
-struct UrlRange {
-  size_t start, length;
-  StyledText *text;
+struct Scaleform_RangeData {
+  size_t Index, Length;
+  StyledText *Data_SavedFmt;
   unsigned HitCount, OverCount;
-  ~UrlRange() {
-    if (text)
-      Scaleform_RefCountNTSImpl_Release(text);
+  ~Scaleform_RangeData() {
+    if (Data_SavedFmt)
+      Scaleform_RefCountNTSImpl_Release(Data_SavedFmt);
   }
 };
 struct ZoneArray {
@@ -2014,10 +2014,10 @@ struct ZoneArray {
 };
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_TextField(ZoneArray *, const void *, size_t);
 extern void Scaleform_RangeDataArray_ExpandRange_GFx(ZoneArray *, __int64, size_t);
-extern void Scaleform_RangeDataArray_SetRange_GFx_TextField(ZoneArray *, const UrlRange &);
-struct Holder {
+extern void Scaleform_RangeDataArray_SetRange_GFx_TextField(ZoneArray *, const Scaleform_RangeData &);
+struct Scaleform_GFx_TextField_CSSHolderBase {
   void *methods;
-  ZoneArray zones;
+  ZoneArray UrlZones;
   struct MouseStateType {
     unsigned UrlZoneIndex;
     bool OverBit, HitBit;
@@ -2025,54 +2025,54 @@ struct Holder {
 };
 struct DocView {
   char view[16];
-  StyledText *text;
-  StyledText *GetStyledText() const { return text; }
+  StyledText *pDocument;
+  StyledText *GetStyledText() const { return pDocument; }
 };
 struct TextField {
   char display[0xe0];
-  DocView *doc;
+  DocView *pDocument;
   char state[0x20];
-  Holder *css;
+  Scaleform_GFx_TextField_CSSHolderBase *pCSSData_pObject;
     void CollectUrlZones();
 };
 // Rebuild the clickable URL ranges from the document's format runs.
 void TextField::CollectUrlZones() {
-  if (!css)
+  if (!pCSSData_pObject)
     return;
-  memset(css->MouseState, 0, sizeof(css->MouseState));
-  ZoneArray &zones = css->zones;
+  memset(pCSSData_pObject->MouseState, 0, sizeof(pCSSData_pObject->MouseState));
+  ZoneArray &zones = pCSSData_pObject->UrlZones;
   Scaleform_ArrayDataBase_ResizeNoConstruct_TextField(&zones, &zones, 0);
-  StyledText *doc = this->doc->GetStyledText();
+  StyledText *doc = this->pDocument->GetStyledText();
   UrlString currentUrl;
   Scaleform_String_ctor_SF_String_2(&currentUrl);
   size_t start = 0, length = 0;
   unsigned count = doc->count;
   for (unsigned i = 0; i < count; ++i) {
-    Paragraph *para = i < doc->count ? doc->paragraphs[i] : 0;
+    Paragraph *para = i < doc->count ? doc->Paragraphs_Data_Data[i] : 0;
     FormatRunIterator it;
     Scaleform_Render_Text_Paragraph_GetIterator(para, &it);
-    for (; it.index < it.buffer->size; Scaleform_Render_Text_Paragraph_FormatRunIterator_operator_inc(&it)) {
-      size_t pos = Scaleform_Render_Text_Paragraph_FormatRunIterator_operator_mul(&it).index + para->start;
-      TextFormat *format = Scaleform_Render_Text_Paragraph_FormatRunIterator_operator_mul(&it).format;
-      if (!(format->flags & 256) || !Scaleform_String_GetLength(&format->url))
+    for (; it.CurTextIndex < it.pText->Size; Scaleform_Render_Text_Paragraph_FormatRunIterator_operator_inc(&it)) {
+      size_t pos = Scaleform_Render_Text_Paragraph_FormatRunIterator_operator_mul(&it).Index + para->StartIndex;
+      TextFormat *format = Scaleform_Render_Text_Paragraph_FormatRunIterator_operator_mul(&it).pFormat;
+      if (!(format->PresentMask & 256) || !Scaleform_String_GetLength(&format->url))
         continue;
       if (!currentUrl.empty()) {
         if (pos == start + length &&
             !strcmp(currentUrl.data()->text,
-                    Scaleform_Render_Text_Paragraph_FormatRunIterator_operator_mul(&it).format->url.data()->text))
-          length += Scaleform_Render_Text_Paragraph_FormatRunIterator_operator_mul(&it).length;
+                    Scaleform_Render_Text_Paragraph_FormatRunIterator_operator_mul(&it).pFormat->url.data()->text))
+          length += Scaleform_Render_Text_Paragraph_FormatRunIterator_operator_mul(&it).Length;
         else {
           StyledText *copy =
-              Scaleform_Render_Text_StyledText_CopyStyledText(this->doc->GetStyledText(), start, start + length);
-          ZoneArray &zones = css->zones;
+              Scaleform_Render_Text_StyledText_CopyStyledText(this->pDocument->GetStyledText(), start, start + length);
+          ZoneArray &zones = pCSSData_pObject->UrlZones;
           Scaleform_RangeDataArray_ExpandRange_GFx(&zones, start, length);
           {
-            UrlRange range;
-            range.start = start;
-            range.length = length;
+            Scaleform_RangeData range;
+            range.Index = start;
+            range.Length = length;
             if (copy)
               ++copy->refs;
-            range.text = copy;
+            range.Data_SavedFmt = copy;
             range.HitCount = 0;
             range.OverCount = 0;
             Scaleform_RangeDataArray_SetRange_GFx_TextField(&zones, range);
@@ -2084,23 +2084,23 @@ void TextField::CollectUrlZones() {
       }
       if (currentUrl.empty()) {
         start = pos;
-        length = Scaleform_Render_Text_Paragraph_FormatRunIterator_operator_mul(&it).length;
-        Scaleform_String_operator_assign_SF_String(&currentUrl, Scaleform_Render_Text_Paragraph_FormatRunIterator_operator_mul(&it).format->url);
+        length = Scaleform_Render_Text_Paragraph_FormatRunIterator_operator_mul(&it).Length;
+        Scaleform_String_operator_assign_SF_String(&currentUrl, Scaleform_Render_Text_Paragraph_FormatRunIterator_operator_mul(&it).pFormat->url);
       }
     }
   }
   if (!currentUrl.empty()) {
     StyledText *copy =
-        Scaleform_Render_Text_StyledText_CopyStyledText(this->doc->GetStyledText(), start, start + length);
-    ZoneArray &zones = css->zones;
+        Scaleform_Render_Text_StyledText_CopyStyledText(this->pDocument->GetStyledText(), start, start + length);
+    ZoneArray &zones = pCSSData_pObject->UrlZones;
     Scaleform_RangeDataArray_ExpandRange_GFx(&zones, start, length);
     {
-      UrlRange range;
-      range.start = start;
-      range.length = length;
+      Scaleform_RangeData range;
+      range.Index = start;
+      range.Length = length;
       if (copy)
         ++copy->refs;
-      range.text = copy;
+      range.Data_SavedFmt = copy;
       range.HitCount = 0;
       range.OverCount = 0;
       Scaleform_RangeDataArray_SetRange_GFx_TextField(&zones, range);
@@ -2396,9 +2396,9 @@ struct ImagePtr {
 };
 
 struct Elem {
-    ImagePtr img;
+    ImagePtr pTextImageDesc;
     String s08;
-    uint64_t f10;
+    uint64_t Url_pHeap;
     String s18;
     uint64_t f20[4];
 };
@@ -2523,7 +2523,7 @@ public:
     void* pOwnerDefImpl;
     volatile unsigned ResourceCount;      // +0x08
     ResourceBindData* volatile pResources;   // +0x10
-    char Lock[0x40 - 0x18];
+    char ResourceLock[0x40 - 0x18];
     volatile bool Frozen;                 // +0x40 (set by the loading thread when binding completes)
 };
 
@@ -3824,57 +3824,57 @@ namespace ns_Scaleform_GFx_TextField_SetTextColor {
 struct Manager;
 struct Outer;
 
-struct StyledText {
+struct Scaleform_Render_Text_DocView_DocumentText {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    void* data;
+    uint64_t pTextAllocator;
+    uint64_t Paragraphs_Data_Data;
+    uint64_t Paragraphs_Data_Size;
+    uint64_t Paragraphs_Data_Policy;
+    uint64_t pDefaultParagraphFormat;
+    void* pDefaultTextFormat;
 };
 
 struct DocView {
     uint64_t unk00;
     uint64_t unk08;
-    StyledText* sub;
+    Scaleform_Render_Text_DocView_DocumentText* pDocument;
 };
 
 struct TextField {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pWeakProxy;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pASRoot;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pRenNode;
+    uint64_t pGeomData;
+    uint64_t pPerspectiveData;
+    uint64_t pIndXFormData;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t pNameHandle;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pScrollRect;
     uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPlayNext;
+    uint64_t pPlayPrev;
     uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t pPlayPrevOpt;
+    uint64_t pDefImpl;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    DocView* component;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint32_t unkf8;
-    uint32_t flags;
+    uint64_t pDisplayCallback;
+    uint64_t DisplayCallbackUserPtr;
+    uint64_t pDef;
+    DocView* pDocument;
+    uint64_t pBinding;
+    uint64_t pFilters;
+    uint32_t Alignment;
+    uint32_t Flags;
     void SetTextColor(unsigned long rgb);
 };
 
@@ -3903,48 +3903,48 @@ void Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(void* state, void* source)
 void Scaleform_Render_Text_TextFormat_dtor(void* state);
 void Scaleform_Render_Text_DocView_SetTextFormat(DocView* component, void* state, uint32_t arg3, int64_t arg4);
 void Scaleform_Render_Text_TextFormat_operator_assign(void* state, void* data);
-void Scaleform_Render_Text_StyledText_SetDefaultTextFormat(StyledText* sub, void* state);
+void Scaleform_Render_Text_StyledText_SetDefaultTextFormat(Scaleform_Render_Text_DocView_DocumentText* sub, void* state);
 void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(Outer*);
 void* Scaleform_Render_TreeText_NotifyLayoutChanged(void*);
 
-struct ColorState {
-    ColorState(void* source) { Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(this, source); }
-    ~ColorState() { Scaleform_Render_Text_TextFormat_dtor(this); }
+struct Scaleform_Render_Text_TextFormat {
+    Scaleform_Render_Text_TextFormat(void* source) { Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(this, source); }
+    ~Scaleform_Render_Text_TextFormat() { Scaleform_Render_Text_TextFormat_dtor(this); }
 
-    uint64_t unk00;
+    uint64_t pAllocator;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t FontList_pHeap;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint32_t color;
+    uint64_t Url_pHeap;
+    uint64_t pImageDesc;
+    uint64_t pFontHandle;
+    uint32_t ColorV;
     uint32_t unk44;
     uint16_t unk48;
-    uint16_t flags;
+    uint16_t PresentMask;
 };
 
-static inline void UpdateColor(ColorState* state, uint32_t rgb)
+static inline void UpdateColor(Scaleform_Render_Text_TextFormat* state, uint32_t rgb)
 {
-    uint32_t color = state->color;
-    state->flags |= 1;
-    state->color = (color & 0xff000000) | (rgb & 0xffffff);
+    uint32_t color = state->ColorV;
+    state->PresentMask |= 1;
+    state->ColorV = (color & 0xff000000) | (rgb & 0xffffff);
 }
 
 void TextField::SetTextColor(unsigned long rgb)
 {
-    ColorState colorTextFmt((*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->GetAllocHeap(this));
+    Scaleform_Render_Text_TextFormat colorTextFmt((*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->GetAllocHeap(this));
 
     UpdateColor(&colorTextFmt, rgb);
-    Scaleform_Render_Text_DocView_SetTextFormat(component, &colorTextFmt, 0, -1);
+    Scaleform_Render_Text_DocView_SetTextFormat(pDocument, &colorTextFmt, 0, -1);
 
-    Scaleform_Render_Text_TextFormat_operator_assign(&colorTextFmt, component->sub->data);
+    Scaleform_Render_Text_TextFormat_operator_assign(&colorTextFmt, pDocument->pDocument->pDefaultTextFormat);
 
     UpdateColor(&colorTextFmt, rgb);
-    Scaleform_Render_Text_StyledText_SetDefaultTextFormat(component->sub, &colorTextFmt);
+    Scaleform_Render_Text_StyledText_SetDefaultTextFormat(pDocument->pDocument, &colorTextFmt);
 
-    flags |= 0x10000;
+    Flags |= 0x10000;
     Scaleform_Render_TreeText_NotifyLayoutChanged(Scaleform_GFx_DisplayObjectBase_GetRenderNode(reinterpret_cast<Outer*>(this)));
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetTextColor
@@ -3982,14 +3982,14 @@ struct MovieHolder
 struct MovieRoot
 {
     char pad00[0x10];
-    MovieHolder* pMovie;                // 0x10
+    MovieHolder* pMovieImpl;                // 0x10
 };
 
 class TextField
 {
 public:
     char pad00[0x20];
-    MovieRoot* pRoot;                   // 0x20
+    MovieRoot* pASRoot;                   // 0x20
     char pad28[0x130 - 0x28];
 
     class TextDocumentListener
@@ -3999,7 +3999,7 @@ public:
 
         void* vptr;
         char pad08[0x10 - 0x08];
-        unsigned char Flags;            // 0x10
+        unsigned char HandlersMask;            // 0x10
     };
     TextDocumentListener TextDocListener;   // 0x130
 };
@@ -4019,16 +4019,16 @@ struct TranslatorPtr
 void TextField::TextDocumentListener::TranslatorChanged()
 {
     TextField* field = (TextField*)((char*)this - 0x130);
-    TranslatorPtr ptr(field->pRoot->pMovie->source.GetTranslator(1));
+    TranslatorPtr ptr(field->pASRoot->pMovieImpl->source.GetTranslator(1));
     Translator* trans = ptr.p;
     if (trans && trans->WordWrapping)
-        Flags |= 1;
+        HandlersMask |= 1;
     else
-        Flags &= 0xfe;
+        HandlersMask &= 0xfe;
     if (trans && (bool)((trans->GetCaps() >> 2) & 1))
-        Flags |= 0x10;
+        HandlersMask |= 0x10;
     else
-        Flags &= 0xef;
+        HandlersMask &= 0xef;
 }
 
 } }
@@ -4348,17 +4348,17 @@ class DocView {
 public:
     struct LineFormatDesc {
         const wchar_t* pParaText;
-        size_t ParaTextLength;
+        size_t ParaTextLen;
         float* pWidths;
-        size_t LineStart;
+        size_t LineStartPos;
         size_t NumCharsInLine;
-        float VisibleWidth;
-        float LineWidth;
-        float LineWidthBeforeWrap;
-        float DashWidth;
-        bool Hyphenate;
-        size_t WrapPoint;
-        bool UseDash;
+        float VisibleRectWidth;
+        float CurrentLineWidth;
+        float LineWidthBeforeWordWrap;
+        float DashSymbolWidth;
+        bool Alignment;
+        size_t ProposedWordWrapPoint;
+        bool UseHyphenation;
     };
 
     class DocumentListener : public RefCountVImpl {
@@ -4379,17 +4379,17 @@ class Translator : public State {
 public:
     struct LineFormatDesc {
         const wchar_t* pParaText;
-        size_t ParaTextLength;
+        size_t ParaTextLen;
         float* pWidths;
-        size_t LineStart;
+        size_t LineStartPos;
         size_t NumCharsInLine;
-        float VisibleWidth;
-        float LineWidth;
-        float LineWidthBeforeWrap;
-        float DashWidth;
-        bool Hyphenate;
-        size_t WrapPoint;
-        bool UseDash;
+        float VisibleRectWidth;
+        float CurrentLineWidth;
+        float LineWidthBeforeWordWrap;
+        float DashSymbolWidth;
+        bool Alignment;
+        size_t ProposedWordWrapPoint;
+        bool UseHyphenation;
     };
 
     class TranslateInfo;
@@ -4443,23 +4443,23 @@ bool TextField::TextDocumentListener::View_OnLineFormat(Render::Text::DocView&, 
     if (translator.GetPtr()) {
         const float twipsToPixels = 0.05f;
         Translator::LineFormatDesc tdesc;
-        tdesc.LineStart = desc.LineStart;
-        tdesc.LineWidth = desc.LineWidth * twipsToPixels;
+        tdesc.LineStartPos = desc.LineStartPos;
+        tdesc.CurrentLineWidth = desc.CurrentLineWidth * twipsToPixels;
         tdesc.pWidths = desc.pWidths;
-        tdesc.DashWidth = desc.DashWidth * twipsToPixels;
+        tdesc.DashSymbolWidth = desc.DashSymbolWidth * twipsToPixels;
         tdesc.pParaText = desc.pParaText;
         tdesc.NumCharsInLine = desc.NumCharsInLine;
-        tdesc.LineWidthBeforeWrap = desc.LineWidthBeforeWrap * twipsToPixels;
-        tdesc.ParaTextLength = desc.ParaTextLength;
-        tdesc.VisibleWidth = desc.VisibleWidth * twipsToPixels;
-        tdesc.WrapPoint = desc.WrapPoint;
-        tdesc.UseDash = desc.UseDash;
-        tdesc.Hyphenate = desc.Hyphenate;
+        tdesc.LineWidthBeforeWordWrap = desc.LineWidthBeforeWordWrap * twipsToPixels;
+        tdesc.ParaTextLen = desc.ParaTextLen;
+        tdesc.VisibleRectWidth = desc.VisibleRectWidth * twipsToPixels;
+        tdesc.ProposedWordWrapPoint = desc.ProposedWordWrapPoint;
+        tdesc.UseHyphenation = desc.UseHyphenation;
+        tdesc.Alignment = desc.Alignment;
         for (size_t i = 0; i < tdesc.NumCharsInLine; ++i)
             desc.pWidths[i] *= twipsToPixels;
         if (translator->OnWordWrapping(&tdesc)) {
-            desc.WrapPoint = tdesc.WrapPoint;
-            desc.UseDash = tdesc.UseDash;
+            desc.ProposedWordWrapPoint = tdesc.ProposedWordWrapPoint;
+            desc.UseHyphenation = tdesc.UseHyphenation;
             return true;
         }
     }

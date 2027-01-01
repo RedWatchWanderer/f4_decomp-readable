@@ -118,13 +118,13 @@ public:
 namespace TESObjectACTIDefs {
 // src: PC_PDB_2019 (TESObjectACTIDefs::RadioReceiverData)
 struct RadioReceiverData {
-    RadioReceiverData() : pStation(0), uiFrequency(0), fVolume(1.0f), bActive(true), bInRange(false) {}
+    RadioReceiverData() : pOutputOverride(0), fFrequency(0), fVolume(1.0f), bActive(true), NoStatic(false) {}
 
-    void* pStation;
-    unsigned int uiFrequency;
+    void* pOutputOverride;
+    unsigned int fFrequency;
     float fVolume;
     bool bActive;
-    bool bInRange;
+    bool NoStatic;
 };
 }
 

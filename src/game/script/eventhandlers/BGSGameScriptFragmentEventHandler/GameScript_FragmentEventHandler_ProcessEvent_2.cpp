@@ -153,10 +153,10 @@ struct Callback {
   struct EventCallback {
     virtual ~EventCallback();
     long refs;
-  } *ptr;
-  Callback() : ptr(0) {}
+  } *pPtr;
+  Callback() : pPtr(0) {}
   ~Callback() {
-    EventCallback *held = ptr;
+    EventCallback *held = pPtr;
     if (held && !_InterlockedDecrement(&held->refs))
       delete held;
   }

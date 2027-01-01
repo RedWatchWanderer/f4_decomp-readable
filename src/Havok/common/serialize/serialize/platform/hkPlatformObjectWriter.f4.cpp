@@ -151,8 +151,8 @@ public:
                    hkFlags<ObjectCopierFlagBits, unsigned int> flags);
 
 private:
-    hkStructureLayout m_platformLayout;   // 0x10
-    hkStructureLayout m_hostLayout;       // 0x14
+    hkStructureLayout m_layoutIn;   // 0x10
+    hkStructureLayout m_layoutOut;       // 0x14
     unsigned int m_flags;                 // 0x18
 };
 
@@ -219,7 +219,7 @@ class hkRelocationInfo {
 public: hkRelocationInfo():m_pool(0) {} ~hkRelocationInfo();
 };
 class hkOffsetOnlyStreamWriter:public hkStreamWriter {
-    int position, end;
+    int m_offset, m_eofOffset;
 public: hkOffsetOnlyStreamWriter(); virtual hkBool isOk() const; virtual int write(const void*,int);
     virtual hkResult seek(int,SeekWhence);
 };

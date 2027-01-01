@@ -204,10 +204,10 @@ struct BSTSmartPointerIntrusiveRefCount {
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : ptr(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     // src: PC_PDB_2019 (bound name)
     const BSTSmartPointer& operator=(T* object);
-    T* ptr;
+    T* pPtr;
 };
 
 // The extra data of a form or reference.  src: PC_PDB_2019 (class name)
@@ -385,16 +385,16 @@ struct ModChoiceData
     void* pMod; // +0x0
     void* pRecipe; // +0x8
     void* pRequiredItems; // +0x10
-    RequiredPerksArray requiredPerksA; // +0x18
+    RequiredPerksArray RequiredPerksA; // +0x18
     uint8_t cRank; // +0x30
-    uint8_t index; // +0x31
+    uint8_t Index; // +0x31
 };
 
 ModChoiceData::ModChoiceData(void* apRecipe, void* apMod, uint8_t acRank, uint8_t aIndex)
     : pMod(apMod), pRecipe(apRecipe), pRequiredItems(nullptr)
 {
     cRank = acRank;
-    index = aIndex;
+    Index = aIndex;
     if (pRecipe != nullptr)
     {
         BGSConstructibleObject_CalcRequiredItemListForTier(pRecipe, &pRequiredItems, cRank);

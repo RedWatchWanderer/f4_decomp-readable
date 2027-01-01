@@ -282,7 +282,7 @@ public:
         return uiindex < pInventoryList->DataA.size ? &pInventoryList->DataA[uiindex] : 0;
     }
     struct RemoveItemData {
-        BSTSmallArray<unsigned int, 4> StackData;   // 0x0
+        BSTSmallArray<unsigned int, 4> StackDataA;   // 0x0
         TESBoundObject* pObject;                    // 0x20
         int iNumber;                                // 0x28
         unsigned int eReason;                       // 0x2c
@@ -547,9 +547,9 @@ ObjectRefHandle TESObjectREFR::RemoveItem(RemoveItemData& arData) {
                 int icount = BGSInventoryItem_SumStackCounts(pitem);
                 arData.iNumber = arData.iNumber < icount ? arData.iNumber : icount;
                 while (arData.iNumber > 0) {
-                    if (arData.StackData.size && uiindex >= arData.StackData.size)
+                    if (arData.StackDataA.size && uiindex >= arData.StackDataA.size)
                         break;
-                    unsigned int uistackID = uiindex < arData.StackData.size ? arData.StackData[uiindex] : 0;
+                    unsigned int uistackID = uiindex < arData.StackDataA.size ? arData.StackDataA[uiindex] : 0;
                     const BGSInventoryItem::Stack* pstack = BGSInventoryItem_GetStackAt(pitem, uistackID);
                     if (!pstack)
                         break;
@@ -652,7 +652,7 @@ ObjectRefHandle TESObjectREFR::RemoveItem(RemoveItemData& arData) {
                         if (uniqueID)
                             TESObjectREFR_Events_SendUniqueIDChange(uniqueID, baseID, 0, 0, arData.pObject->iFormID);
                     }
-                    bool bmanualMerge = arData.StackData.size && ++uiindex < arData.StackData.size && static_cast<unsigned int>(arData.iNumber) > pstack->uiCount;
+                    bool bmanualMerge = arData.StackDataA.size && ++uiindex < arData.StackDataA.size && static_cast<unsigned int>(arData.iNumber) > pstack->uiCount;
                     arData.iNumber -= BGSInventoryList_RemoveFromItem(pInventoryList, arData.pObject, uistackID, uinumber, bmanualMerge);
                 }
                 SendUIMessage_SendInventoryUpdateMessage(GetHandle(this), arData.pObject);

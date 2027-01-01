@@ -239,11 +239,11 @@ struct ImageSpaceEffectOwner
 
 
     char pad00[0x10];
-    NiTArray<ImageSpaceEffect*, NiTMallocInterface<ImageSpaceEffect*> > effects;  // 0x10
-    NiPointer<NiRefObject> ptr28;    // 0x28
-    NiPointer<NiRefObject> ptr30;    // 0x30
-    NiPointer<NiRefObject> ptr38;    // 0x38
-    NiPointer<NiRefObject> ptr40;    // 0x40
+    NiTArray<ImageSpaceEffect*, NiTMallocInterface<ImageSpaceEffect*> > pEffectList;  // 0x10
+    NiPointer<NiRefObject> spScreenTriShape;    // 0x28
+    NiPointer<NiRefObject> spScreenTriShapeColors;    // 0x30
+    NiPointer<NiRefObject> spDynamicScreenTriShape;    // 0x38
+    NiPointer<NiRefObject> spPartialScreenTriShape;    // 0x40
     char pad48[0x130 - 0x48];
     Member_ImageSpaceLUTData_dtor tail;                           // 0x130
 };
@@ -350,12 +350,12 @@ struct ImageSpaceManager_IsEffectActive_List
     bool ImageSpaceManager_IsEffectActive(uint32_t aiEffect);
 
     uint8_t               unk00[0x18];
-    ImageSpaceManager_IsEffectActive_Item** items; // 0x18
+    ImageSpaceManager_IsEffectActive_Item** pEffectList_m_pBase; // 0x18
 };
 
 bool ImageSpaceManager_IsEffectActive_List::ImageSpaceManager_IsEffectActive(uint32_t aiEffect)
 {
-    if (ImageSpaceManager_IsEffectActive_Item* peffect = items[aiEffect])
+    if (ImageSpaceManager_IsEffectActive_Item* peffect = pEffectList_m_pBase[aiEffect])
         return peffect->IsActive();
     return false;
 }
@@ -429,19 +429,19 @@ struct ResetOwner {
     void ImageSpaceManager_ReloadShaders();
 
     uint8_t unk00[0x18];
-    ResetContainer* container;
+    ResetContainer* pEffectList_m_pBase;
 };
 
 // Resets every element, then the two fixed ones.
 void ResetOwner::ImageSpaceManager_ReloadShaders() {
     for (uint32_t i = 0; i < 0xa0; ++i) {
-        ResetInterface* item = container->items[i];
+        ResetInterface* item = pEffectList_m_pBase->items[i];
         if (item) {
             static_cast<Resettable*>(item)->Reset(false);
         }
     }
-    static_cast<Resettable*>(container->first)->Reset(false);
-    static_cast<Resettable*>(container->second)->Reset(false);
+    static_cast<Resettable*>(pEffectList_m_pBase->first)->Reset(false);
+    static_cast<Resettable*>(pEffectList_m_pBase->second)->Reset(false);
 }
 
 // @f4 0x1427da0a0  bsshader/ImageSpaceManager.cpp:956
@@ -485,13 +485,13 @@ class ImageSpaceTexture {
 public:
     ~ImageSpaceTexture();
 
-    bool bFlag0;        // +0x00
-    NiTexture* pPtr8;        // +0x08
+    bool bForceAniso;        // +0x00
+    NiTexture* pTexture;        // +0x08
     int64_t iHandle10;  // +0x10
-    int iField18;       // +0x18
-    int iField1c;       // +0x1c
-    int iField20;       // +0x20
-    bool bFlag24;       // +0x24
+    int iStencilBuffer;       // +0x18
+    int iFilterMode;       // +0x1c
+    int iClampMode;       // +0x20
+    bool AcquiredTarget;       // +0x24
 };
 
 void ImageSpaceTexture_SetTextureRenderTarget(ImageSpaceTexture* p, int target);
@@ -502,12 +502,12 @@ public:
     virtual void Render(BSTriShape* shape, ImageSpaceEffectParam* param) = 0;
     void SetTexture(int index, ImageSpaceTexture* texture, BSGraphics::TextureFilterMode filter);
     char pad[0xa0];
-    bool bDynamic;              // +0xa8
+    bool bUseDynamicResolution;              // +0xa8
 };
 
-struct EffectArray {
+struct NiTPrimitiveArray_ImageSpaceEffect_ptr {
     void* unused;
-    ImageSpaceEffect** data;    // +8
+    ImageSpaceEffect** m_pBase;    // +8
     void* pad;
 };
 
@@ -523,8 +523,8 @@ public:
     enum ImageSpaceEffectEnum : int { EFFECT_NONE = 0 };
     void RenderEffect(ImageSpaceEffectEnum aiEffect, int aiDestTarget, ImageSpaceEffectParam* apParam);
 
-    int scissor[4];                          // 0x00
-    EffectArray pEffectList;                 // 0x10 (data at 0x18)
+    int ScissorRect[4];                          // 0x00
+    NiTPrimitiveArray_ImageSpaceEffect_ptr pEffectList;                 // 0x10 (data at 0x18)
     BSTriShape* spScreenTriShape;            // 0x28
     BSTriShape* spScreenTriShapeColors;      // 0x30
     BSTriShape* spDynamicScreenTriShape;     // 0x38
@@ -537,17 +537,17 @@ void ImageSpaceManager::RenderEffect(ImageSpaceEffectEnum aiEffect, int aiDestTa
                                      ImageSpaceEffectParam* apParam) {
     TlsGuard guard;
 
-    ImageSpaceEffect* pEffect = pEffectList.data[(unsigned int)aiEffect];
+    ImageSpaceEffect* pEffect = pEffectList.m_pBase[(unsigned int)aiEffect];
 
     __declspec(align(8)) unsigned char destStorage[0x28];
     ImageSpaceTexture& dest = reinterpret_cast<ImageSpaceTexture&>(destStorage);
-    dest.bFlag0 = false;
-    dest.pPtr8 = nullptr;
+    dest.bForceAniso = false;
+    dest.pTexture = nullptr;
     dest.iHandle10 = -1;
-    dest.iField18 = -1;
-    dest.iField1c = 0;
-    dest.iField20 = 0;
-    dest.bFlag24 = false;
+    dest.iStencilBuffer = -1;
+    dest.iFilterMode = 0;
+    dest.iClampMode = 0;
+    dest.AcquiredTarget = false;
     ImageSpaceTexture_SetTextureRenderTarget(&dest, aiDestTarget);
 
     if (pEffect) {
@@ -555,7 +555,7 @@ void ImageSpaceManager::RenderEffect(ImageSpaceEffectEnum aiEffect, int aiDestTa
 
         BSTriShape** shape = bEnablePartialRender
             ? &spPartialScreenTriShape
-            : ((pEffect->bDynamic && BSGraphics_gRenderTargetManager_bUseDynamicResolutionViewportAsDefaultViewport)
+            : ((pEffect->bUseDynamicResolution && BSGraphics_gRenderTargetManager_bUseDynamicResolutionViewportAsDefaultViewport)
                 ? &spDynamicScreenTriShape
                 : &spScreenTriShape);
 
@@ -622,13 +622,13 @@ void ImageSpaceManager_Copy(int auiSrc, void* auiDst)
 
 // @f4 0x1427da930  bsshader/ImageSpaceManager.cpp:1075
 namespace ns_ImageSpaceManager_Gamma {
-struct Type;
+struct ImageSpaceManager;
 struct Type1_18;
 
-struct Type
+struct ImageSpaceManager
 {
 	char pad00[0x18];
-	Type1_18* p18;
+	Type1_18* pEffectList_m_pBase;
 };
 
 struct Type1_18
@@ -637,14 +637,14 @@ struct Type1_18
 };
 
 extern __declspec(thread) unsigned int etMemContextS;
-extern Type* ImageSpaceManager_pInstance;
-void ImageSpaceManager_RenderEffect_ImageSpaceEffect(Type*, unsigned __int64, unsigned int, unsigned int, unsigned __int64);
+extern ImageSpaceManager* ImageSpaceManager_pInstance;
+void ImageSpaceManager_RenderEffect_ImageSpaceEffect(ImageSpaceManager*, unsigned __int64, unsigned int, unsigned int, unsigned __int64);
 
 void ImageSpaceManager_Gamma(int auiSrc, int auiDst, bool abResizeToFullResolution)
 {
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x1f;
-	ImageSpaceManager_RenderEffect_ImageSpaceEffect(ImageSpaceManager_pInstance, ImageSpaceManager_pInstance->p18->a0[(unsigned __int64)((unsigned char)abResizeToFullResolution ? 0x10 : 0xe)], (unsigned int)auiSrc, (unsigned int)auiDst, 0);
+	ImageSpaceManager_RenderEffect_ImageSpaceEffect(ImageSpaceManager_pInstance, ImageSpaceManager_pInstance->pEffectList_m_pBase->a0[(unsigned __int64)((unsigned char)abResizeToFullResolution ? 0x10 : 0xe)], (unsigned int)auiSrc, (unsigned int)auiDst, 0);
 	etMemContextS = v0;
 }
 }   // namespace ns_ImageSpaceManager_Gamma
@@ -653,13 +653,13 @@ void ImageSpaceManager_Gamma(int auiSrc, int auiDst, bool abResizeToFullResoluti
 // ImageSpaceManager_SetBaseData: 8-byte field setter at offset 0x60.
 // src: reasoned â€” plain qword setter shape.
 struct Self {
-    void* f00; void* f08; void* f10; void* f18; void* f20; void* f28;
-    void* f30; void* f38; void* f40; void* f48; void* f50; void* f58;
-    long long value;
+    void* f00; void* f08; void* f10; void* pEffectList_m_pBase; void* f20; void* spScreenTriShape;
+    void* spScreenTriShapeColors; void* spDynamicScreenTriShape; void* spPartialScreenTriShape; void* f48; void* f50; void* f58;
+    long long pBaseData;
 };
 
 void ImageSpaceManager_SetBaseData(Self* self, long long apBaseData) {
-    self->value = apBaseData;
+    self->pBaseData = apBaseData;
 }
 
 // @f4 0x1427daa80  bsshader/ImageSpaceManager.cpp:1416
@@ -747,14 +747,14 @@ namespace ns_ImageSpaceManager_PushEOFData {
 extern char PushedData[];
 struct ImageSpaceManager {
     char pad00[0x80];
-    char block[0xb0];  // 80
+    char kCurrentEOFData[0xb0];  // 80
     void PushEOFData();
 };
 
 // Copies the 0xb0-byte block at +0x80 into the global at 0x146722150.
 void ImageSpaceManager::PushEOFData()
 {
-    memcpy_s(PushedData, 0xB0, block, 0xB0);
+    memcpy_s(PushedData, 0xB0, kCurrentEOFData, 0xB0);
 }
 }   // namespace ns_ImageSpaceManager_PushEOFData
 
@@ -803,7 +803,7 @@ struct ImageSpaceManager;
 struct ImageSpaceManager
 {
     uint8_t pad0[0x80];
-    unsigned char m80; // +0x80
+    unsigned char kCurrentEOFData[0xb0]; // +0x80
     void FinishApplyModifiers();
 };
 
@@ -811,7 +811,7 @@ void ImageSpaceData_NormalizeColors(void*);
 
 void ImageSpaceManager::FinishApplyModifiers()
 {
-    ImageSpaceData_NormalizeColors(&m80);
+    ImageSpaceData_NormalizeColors(kCurrentEOFData);
 }
 }   // namespace ns_ImageSpaceManager_FinishApplyModifiers
 
@@ -845,30 +845,30 @@ struct BSFixedString
     void* pData;
 };
 
-struct Resolved
+struct NiTexture
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_kName;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    void* value;
+    uint64_t m_pkPrev;
+    uint64_t m_pkNext;
+    uint64_t spStream;
+    void* pRendererTexture;
 };
 
 extern void* BSGraphics_gState_pDefaultImagespaceLUT;
 
 void BSFixedString_operator_assign(BSFixedString* a_dst, const BSFixedString* a_src);
 int BSFixedString_QLength(const BSFixedString* a_handle);
-void ImageSpaceManager_GetOrCreateLUTDataTexture(Resolved** a_dst, const BSFixedString* a_src);
+void ImageSpaceManager_GetOrCreateLUTDataTexture(NiTexture** a_dst, const BSFixedString* a_src);
 
 struct ImageSpaceLUTData
 {
-    BSFixedString handles[4];
-    uint32_t flags[4];
-    Resolved* resolved[4];
-    void* values[4];
+    BSFixedString pFilenameA[4];
+    uint32_t fWeightA[4];
+    NiTexture* spTextureA[4];
+    void* pTextureA[4];
 };
 
 ImageSpaceLUTData* ImageSpaceLUTData_ctor(ImageSpaceLUTData* a_this);
@@ -944,13 +944,13 @@ void ImageSpaceManager::SetOverrideLUTData(const ImageSpaceLUTData* apLUTData)
             ImageSpaceLUTData* mem = (ImageSpaceLUTData*)MemoryManager_Instance_cbuffer.Allocate(sizeof(ImageSpaceLUTData), 0, false);
             pOverrideLUTData = mem ? ImageSpaceLUTData_ctor(mem) : 0;
             for (uint32_t i = 0; i < 4; ++i) {
-                pOverrideLUTData->flags[i] = apLUTData->flags[i];
-                BSFixedString_operator_assign(&pOverrideLUTData->handles[i], &apLUTData->handles[i]);
-                if (BSFixedString_QLength(&apLUTData->handles[i])) {
-                    ImageSpaceManager_GetOrCreateLUTDataTexture(&pOverrideLUTData->resolved[i], &apLUTData->handles[i]);
-                    pOverrideLUTData->values[i] = pOverrideLUTData->resolved[i]->value;
+                pOverrideLUTData->fWeightA[i] = apLUTData->fWeightA[i];
+                BSFixedString_operator_assign(&pOverrideLUTData->pFilenameA[i], &apLUTData->pFilenameA[i]);
+                if (BSFixedString_QLength(&apLUTData->pFilenameA[i])) {
+                    ImageSpaceManager_GetOrCreateLUTDataTexture(&pOverrideLUTData->spTextureA[i], &apLUTData->pFilenameA[i]);
+                    pOverrideLUTData->pTextureA[i] = pOverrideLUTData->spTextureA[i]->pRendererTexture;
                 } else {
-                    pOverrideLUTData->values[i] = BSGraphics_gState_pDefaultImagespaceLUT;
+                    pOverrideLUTData->pTextureA[i] = BSGraphics_gState_pDefaultImagespaceLUT;
                 }
             }
         } else {
@@ -1020,29 +1020,29 @@ template <size_t Size> struct ScreenShader : ShaderState, ImageSpaceEffect {
 };
 template <class T> struct EffectArray {
     void *arrayVtable;
-    T *effects;
-    uint16_t capacity, size, used, growBy;
+    T *m_pBase;
+    uint16_t m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
     void SetAt(unsigned index, const T &element) {
-        if (index >= size) {
-            size = static_cast<uint16_t>(index + 1);
+        if (index >= m_usSize) {
+            m_usSize = static_cast<uint16_t>(index + 1);
             if (element != T(0))
-                used++;
+                m_usESize++;
         } else {
             if (element != T(0)) {
-                if (effects[index] == T(0))
-                    used++;
+                if (m_pBase[index] == T(0))
+                    m_usESize++;
             } else {
-                if (effects[index] != T(0))
-                    used--;
+                if (m_pBase[index] != T(0))
+                    m_usESize--;
             }
         }
-        effects[index] = element;
+        m_pBase[index] = element;
     }
 };
 struct ImageSpaceManager {
-    void *managerState[2];
-    EffectArray<ImageSpaceEffect *> effects;
-    void Set(unsigned index, ImageSpaceEffect *effect) { effects.SetAt(index, effect); }
+    void *ScissorRect[2];
+    EffectArray<ImageSpaceEffect *> pEffectList;
+    void Set(unsigned index, ImageSpaceEffect *effect) { pEffectList.SetAt(index, effect); }
     void InitEffects();
 };
 void ImageSpaceEffectScalableAmbientObscuranceCS_Init();
@@ -1907,33 +1907,33 @@ struct ImageSpaceEffectTable {
     // src: reasoned name
     void SetAt(uint32_t index, ImageSpaceEffect* effect)
     {
-        if (index >= size) {
-            size = (uint16_t)(index + 1);
-        } else if (entries[index] != 0) {
-            --used;
+        if (index >= m_usSize) {
+            m_usSize = (uint16_t)(index + 1);
+        } else if (m_pBase[index] != 0) {
+            --m_usESize;
         }
         if (effect != 0) {
-            ++used;
+            ++m_usESize;
         }
-        entries[index] = effect;
+        m_pBase[index] = effect;
     }
 
-    ImageSpaceEffect* operator[](uint32_t index) const { return entries[index]; }
+    ImageSpaceEffect* operator[](uint32_t index) const { return m_pBase[index]; }
 
     // src: reasoned name
     void Clear()
     {
-        for (uint16_t i = 0; i < size; ++i) {
-            entries[i] = 0;
+        for (uint16_t i = 0; i < m_usSize; ++i) {
+            m_pBase[i] = 0;
         }
-        size = 0;
-        used = 0;
+        m_usSize = 0;
+        m_usESize = 0;
     }
 
-    ImageSpaceEffect** entries;
-    uint16_t unk08;
-    uint16_t size;  // src: reasoned name
-    uint16_t used;  // src: reasoned name
+    ImageSpaceEffect** m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;  // src: reasoned name
+    uint16_t m_usESize;  // src: reasoned name
 };
 
 class ImageSpaceManager {
@@ -2274,8 +2274,8 @@ struct BSResourceNiBinaryStream {
 };
 
 struct Lambda {
-    int* errorCode;
-    BSFixedString* textureName;
+    int* ec;
+    BSFixedString* arFilename;
 };
 
 extern char BSGraphics_gRenderer;
@@ -2292,7 +2292,7 @@ void BSGraphics_Renderer_IncRef_Texture(void* renderer, void* texture);
 // src: PC_PDB_2019 0x1427e16d0
 void ImageSpaceManager_lambda_f7114b51_operator_call(Lambda* self, NiTexture** arspTexture)
 {
-    NiTexture* incoming = NiTexture_CreateEmpty(self->textureName, false, false);
+    NiTexture* incoming = NiTexture_CreateEmpty(self->arFilename, false, false);
 
     NiTexture* previous = *arspTexture;
     if (previous != incoming) {
@@ -2307,10 +2307,10 @@ void ImageSpaceManager_lambda_f7114b51_operator_call(Lambda* self, NiTexture** a
     }
 
     Stream* spstream = 0;
-    const char* filename = BSFixedString_QString(self->textureName);
+    const char* filename = BSFixedString_QString(self->arFilename);
     int code = BSResource_GetOrCreateStream(filename, &spstream, false, 0);
-    *self->errorCode = code;
-    if (*self->errorCode == 0) {
+    *self->ec = code;
+    if (*self->ec == 0) {
         BSResourceNiBinaryStream stream;
         BSResourceNiBinaryStream_ctor_BSTSmartPointer(&stream, &spstream, false, false);
         NiTexture* texture = *arspTexture;
@@ -2601,30 +2601,30 @@ struct EffectArrayDispatch;
 extern const EffectArrayDispatch NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_vftable;
 void* NiMalloc_uint64(size_t size);
 
-struct EffectArray {
+struct NiTArray {
     const EffectArrayDispatch* dispatch;
-    ImageSpaceEffect** elements;
-    uint16_t capacity;
-    uint16_t size;
+    ImageSpaceEffect** m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
     uint16_t filled;
-    uint16_t growBy;
+    uint16_t m_usGrowBy;
 
-    EffectArray* NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_ctor(uint16_t initialCapacity, uint16_t growth);
+    NiTArray* NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_ctor(uint16_t initialCapacity, uint16_t growth);
 };
 
-EffectArray* EffectArray::NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_ctor(uint16_t uiMaxSize, uint16_t uiGrowBy)
+NiTArray* NiTArray::NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_ctor(uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
-    capacity = uiMaxSize;
+    m_usMaxSize = uiMaxSize;
     dispatch = &NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_vftable;
-    size = 0;
+    m_usSize = 0;
     filled = 0;
-    growBy = uiGrowBy;
+    m_usGrowBy = uiGrowBy;
     if (uiMaxSize) {
-        elements = static_cast<ImageSpaceEffect**>(
-            NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * sizeof(*elements)));
+        m_pBase = static_cast<ImageSpaceEffect**>(
+            NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * sizeof(*m_pBase)));
         return this;
     }
-    elements = 0;
+    m_pBase = 0;
     return this;
 }
 }   // namespace ns_NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_ctor
@@ -2633,7 +2633,7 @@ EffectArray* EffectArray::NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpac
 namespace ns_NiTPrimitiveArray_ImageSpaceEffect_ctor {
 // NiTPrimitiveArray<ImageSpaceEffect*>, a NiTArray<ImageSpaceEffect*, NiTMallocInterface<ImageSpaceEffect*>> (Gamebryo array of 8-byte elements: base, max size, size, used size,
 // grow-by).  src: RTTI
-struct NiTPrimitiveArray_ImageSpaceEffect {
+struct NiTPrimitiveArray_ImageSpaceEffect_ptr {
     const void* const* vtable;
     void** m_pBase;
     uint16_t m_usMaxSize;
@@ -2649,7 +2649,7 @@ extern const void* const NiTPrimitiveArray_ImageSpaceEffect_vftable[];
 void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTPrimitiveArray<ImageSpaceEffect*>(maxSize, growBy) (base constructor inlined)
-NiTPrimitiveArray_ImageSpaceEffect* ConstructNiTPrimitiveArray_ImageSpaceEffect(NiTPrimitiveArray_ImageSpaceEffect* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
+NiTPrimitiveArray_ImageSpaceEffect_ptr* ConstructNiTPrimitiveArray_ImageSpaceEffect(NiTPrimitiveArray_ImageSpaceEffect_ptr* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_vftable;
     array->m_usMaxSize = uiMaxSize;
@@ -10482,8 +10482,8 @@ public:
     void**   imageSpaceVtable;  // 0x118, the ImageSpaceEffect part
     uint8_t  unk120[0x38];
     BSImagespaceShaderHUDGlassClear_Member member; // 0x158
-    const char* className;      // 0x1c8
-    const char* shaderName;     // 0x1d0
+    const char* pTechniqueName;      // 0x1c8
+    const char* pFXFilename;     // 0x1d0
     uint32_t    uiVersion;
 };
 
@@ -10495,8 +10495,8 @@ BSImagespaceShaderHUDGlassClear* BSImagespaceShaderHUDGlassClear::BSImagespaceSh
     reloadVtable = BSImagespaceShaderHUDGlassClear_vftable_BSReloadShaderI;
     imageSpaceVtable = BSImagespaceShaderHUDGlassClear_vftable;
     member.NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(1);
-    className = "BSImagespaceShaderHUDGlasslear";
-    shaderName = "ISHUDGlass";
+    pTechniqueName = "BSImagespaceShaderHUDGlasslear";
+    pFXFilename = "ISHUDGlass";
     uiVersion = 0;
     BSImagespaceShader_Initialize();
     return this;
@@ -10597,7 +10597,7 @@ private:
         }
     };
     Geometry markers;
-    Geometry glass;
+    Geometry kColor;
 };
 
 extern const struct ShaderVirtualTable BSImagespaceShaderHUDGlassMarkers_vftable_NiRefObject;
@@ -10611,7 +10611,7 @@ BSImagespaceShaderHUDGlassMarkers* BSImagespaceShaderHUDGlassMarkers::Initialize
     markers.Reset();
     reloadShader.reloadInterface = &BSImagespaceShaderHUDGlassMarkers_vftable_BSReloadShaderI;
     effectInterface = &BSImagespaceShaderHUDGlassMarkers_vftable;
-    glass.Reset();
+    kColor.Reset();
 
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&passes, 2);
     shaderName = "BSImagespaceShaderHUDGlassMarkers";
@@ -11484,14 +11484,14 @@ public:
     const unsigned char* imageSpaceEffectVtable;
     unsigned char imageSpaceEffectTail[0x38];
     unsigned char textures[0x70];
-    const char* techniqueName;
-    const char* fxFilename;
-    uint32_t version;
-    unsigned char minTempRegisters;
+    const char* pTechniqueName;
+    const char* pFXFilename;
+    uint32_t uiVersion;
+    unsigned char ucMinTempRegisters;
     unsigned char versionTail[0x1b];
-    GameArray<const char*, BSTArrayHeapAllocator> pixelConstantNames;
+    GameArray<const char*, BSTArrayHeapAllocator> PixelConstantNamesA;
     GameArray<const char*, BSTArrayHeapAllocator> textureNames;
-    unsigned char tail[0x18];
+    unsigned char VSTextureNamesA[0x18];
 };
 
 BSImagespaceShaderPipboyScreen::BSImagespaceShaderPipboyScreen() {
@@ -11503,11 +11503,11 @@ BSImagespaceShaderPipboyScreen::BSImagespaceShaderPipboyScreen() {
     imageSpaceEffectVtable = BSImagespaceShaderPipboyScreen_vftable;
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(textures, 4);
 
-    uint32_t size = pixelConstantNames.base.size;
-    fxFilename = programName;
-    GameArray<const char*, BSTArrayHeapAllocator>* array = &pixelConstantNames;
-    techniqueName = "BSImagespaceShaderPipboyScreen";
-    uint32_t capacity = pixelConstantNames.capacity;
+    uint32_t size = PixelConstantNamesA.base.size;
+    pFXFilename = programName;
+    GameArray<const char*, BSTArrayHeapAllocator>* array = &PixelConstantNamesA;
+    pTechniqueName = "BSImagespaceShaderPipboyScreen";
+    uint32_t capacity = PixelConstantNamesA.capacity;
     uint32_t newCapacity = size + 4;
     if (capacity > newCapacity) {
         newCapacity = capacity;
@@ -11524,8 +11524,8 @@ BSImagespaceShaderPipboyScreen::BSImagespaceShaderPipboyScreen() {
     array->Add("Scanlines");
     array->Add("VScan");
 
-    minTempRegisters = 13;
-    version = 2;
+    ucMinTempRegisters = 13;
+    uiVersion = 2;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderPipboyScreen_ctor
@@ -12508,15 +12508,15 @@ public:
     uint64_t unknown1C0;
 
     // src: Reasoned from the shader identifiers and the constant and texture names.
-    const char* className;
-    const char* techniqueName;
-    uint32_t passCount;
-    uint8_t shaderVariant;
+    const char* pTechniqueName;
+    const char* pFXFilename;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint64_t VertexConstantNamesA_pBuffer;
     uint64_t unknown1E8;
     uint64_t unknown1F0;
-    ShaderNameArray constantNames;
-    ShaderNameArray textureNames;
+    ShaderNameArray PixelConstantNamesA;
+    ShaderNameArray TextureNamesA;
 };
 
 extern const void* const BSImagespaceShaderTemporalAAPowerArmorPipboy_vftable_NiRefObject[];
@@ -12536,26 +12536,26 @@ BSImagespaceShaderTemporalAAPowerArmorPipboy* BSImagespaceShaderTemporalAAPowerA
     effectVtable = BSImagespaceShaderTemporalAAPowerArmorPipboy_vftable;
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&effectInputs, 7);
 
-    className = "BSImagespaceShaderTemporalAAPowerArmorPipboy";
-    techniqueName = "ISTemporalAA";
-    uint32_t constantCount = constantNames.entries.size + 7;
-    uint32_t constantCapacity = constantNames.heap.capacity;
-    constantNames.Reserve(constantCapacity > constantCount ? constantCapacity : constantCount);
-    constantNames.PushBack("InverseSize_MaxUV");
-    constantNames.PushBack("UVOffset_SampleWeight8_Zero");
-    constantNames.PushBack("SampleWeights0123");
-    constantNames.PushBack("SampleWeights4567");
-    constantNames.PushBack("LowFrequency_HighFrequency_Sharpen_Overlay");
-    constantNames.PushBack("PreviousInverseSize_PreviousMaxUV");
+    pTechniqueName = "BSImagespaceShaderTemporalAAPowerArmorPipboy";
+    pFXFilename = "ISTemporalAA";
+    uint32_t constantCount = PixelConstantNamesA.entries.size + 7;
+    uint32_t constantCapacity = PixelConstantNamesA.heap.capacity;
+    PixelConstantNamesA.Reserve(constantCapacity > constantCount ? constantCapacity : constantCount);
+    PixelConstantNamesA.PushBack("InverseSize_MaxUV");
+    PixelConstantNamesA.PushBack("UVOffset_SampleWeight8_Zero");
+    PixelConstantNamesA.PushBack("SampleWeights0123");
+    PixelConstantNamesA.PushBack("SampleWeights4567");
+    PixelConstantNamesA.PushBack("LowFrequency_HighFrequency_Sharpen_Overlay");
+    PixelConstantNamesA.PushBack("PreviousInverseSize_PreviousMaxUV");
 
-    textureNames.PushBack("source");
-    textureNames.PushBack("accumulationBuffer");
-    textureNames.PushBack("motionBuffer");
-    textureNames.PushBack("depthBuffer");
-    textureNames.PushBack("effectMask");
+    TextureNamesA.PushBack("source");
+    TextureNamesA.PushBack("accumulationBuffer");
+    TextureNamesA.PushBack("motionBuffer");
+    TextureNamesA.PushBack("depthBuffer");
+    TextureNamesA.PushBack("effectMask");
 
-    shaderVariant = 4;
-    passCount = 1;
+    ucMinTempRegisters = 4;
+    uiVersion = 1;
     BSImagespaceShader_Initialize(this);
     return this;
 }
@@ -12821,11 +12821,11 @@ struct NameArray : BSTArrayHeapAllocator, NameArrayBase {
 // Fixed table of shader resource slots with a 16-bit count.
 struct ShaderSlotTable {
     void* unk00;
-    void** slots;
-    uint16_t count;
-    uint16_t capacity;
-    uint16_t used;
-    uint16_t unk16;
+    void** m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
+    uint16_t m_usESize;
+    uint16_t m_usGrowBy;
     void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(uint16_t newCount);
 };
 
@@ -12879,7 +12879,7 @@ public:
     uint64_t unk140;
     uint64_t pEffectParamList_m_pBase;
     uint64_t unk150;
-    ShaderSlotTable slots;
+    ShaderSlotTable pTextures;
     uint64_t unk170;
     uint64_t pVSTextures_m_pBase;
     uint64_t unk180;
@@ -12891,15 +12891,15 @@ public:
     uint64_t unk1B0;
     uint64_t unk1B8;
     uint64_t unk1C0;
-    const char* shaderName;
-    const char* techniqueName;
+    const char* pTechniqueName;
+    const char* pFXFilename;
     uint32_t uiVersion;
     uint32_t unk1DC;
     uint64_t VertexConstantNamesA_pBuffer;
     uint64_t unk1E8;
     uint64_t unk1F0;
-    NameArray constants;
-    NameArray textures;
+    NameArray PixelConstantNamesA;
+    NameArray TextureNamesA;
     uint64_t VSTextureNamesA_pBuffer;
     uint64_t unk230;
     uint64_t unk238;
@@ -12917,15 +12917,15 @@ BSImagespaceShaderVLSSliceCoord* BSImagespaceShaderVLSSliceCoord::BSImagespaceSh
     reloadShaderVtable = BSImagespaceShaderVLSSliceCoord_vftable_BSReloadShaderI;
     pLight = 0;
     imageSpaceEffectVtable = BSImagespaceShaderVLSSliceCoord_vftable;
-    slots.NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(3);
-    shaderName = "BSImagespaceShaderVLSSliceCoord";
-    techniqueName = "ISVLS_Coord";
-    uint32_t count = constants.size + 2;
-    constants.SetCapacity(constants.capacity > count ? constants.capacity : count);
-    constants.PushBack("islightonscreen_znear_zfar");
-    constants.PushBack("lightscreenpos_numslice_numsampperslice");
-    textures.PushBack("Image");
-    textures.PushBack("Depth");
+    pTextures.NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(3);
+    pTechniqueName = "BSImagespaceShaderVLSSliceCoord";
+    pFXFilename = "ISVLS_Coord";
+    uint32_t count = PixelConstantNamesA.size + 2;
+    PixelConstantNamesA.SetCapacity(PixelConstantNamesA.capacity > count ? PixelConstantNamesA.capacity : count);
+    PixelConstantNamesA.PushBack("islightonscreen_znear_zfar");
+    PixelConstantNamesA.PushBack("lightscreenpos_numslice_numsampperslice");
+    TextureNamesA.PushBack("Image");
+    TextureNamesA.PushBack("Depth");
     uiVersion = 1;
     BSImagespaceShader_Initialize();
     return this;
@@ -18239,8 +18239,8 @@ enum ConstantGroupLevel
 struct RendererShadowState
 {
     char unk000[0x620];
-    ID3D11Buffer* VSConstantBuffers[3];   // 620
-    ID3D11Buffer* PSConstantBuffers[3];   // 638
+    ID3D11Buffer* pVertexConstantBuffer[3];   // 620
+    ID3D11Buffer* pPixelConstantBuffer[3];   // 638
 };
 
 // The renderer context; the shadow state sits at +0x1b70.
@@ -18281,17 +18281,17 @@ void Renderer::ApplyConstantGroupVSPS(ConstantGroup* apConstantGroupVS, Constant
 {
     CheckCurrentThread();
     RendererShadowState* rshadowState = GetCurrentShadowState();
-    if (aeLevel >= ::BSGraphics::CONSTANT_GROUP_LEVEL_COUNT || apConstantGroupVS->pBuffer != rshadowState->VSConstantBuffers[aeLevel])
+    if (aeLevel >= ::BSGraphics::CONSTANT_GROUP_LEVEL_COUNT || apConstantGroupVS->pBuffer != rshadowState->pVertexConstantBuffer[aeLevel])
     {
         BSGraphics_pContext->VSSetConstantBuffers(aeLevel, 1, &apConstantGroupVS->pBuffer);
         if (aeLevel < ::BSGraphics::CONSTANT_GROUP_LEVEL_COUNT)
-            rshadowState->VSConstantBuffers[aeLevel] = apConstantGroupVS->pBuffer;
+            rshadowState->pVertexConstantBuffer[aeLevel] = apConstantGroupVS->pBuffer;
     }
-    if (aeLevel >= ::BSGraphics::CONSTANT_GROUP_LEVEL_COUNT || apConstantGroupPS->pBuffer != rshadowState->PSConstantBuffers[aeLevel])
+    if (aeLevel >= ::BSGraphics::CONSTANT_GROUP_LEVEL_COUNT || apConstantGroupPS->pBuffer != rshadowState->pPixelConstantBuffer[aeLevel])
     {
         BSGraphics_pContext->PSSetConstantBuffers(aeLevel, 1, &apConstantGroupPS->pBuffer);
         if (aeLevel < ::BSGraphics::CONSTANT_GROUP_LEVEL_COUNT)
-            rshadowState->PSConstantBuffers[aeLevel] = apConstantGroupPS->pBuffer;
+            rshadowState->pPixelConstantBuffer[aeLevel] = apConstantGroupPS->pBuffer;
     }
 }
 
@@ -18309,19 +18309,19 @@ void ImageSpaceEffect_BorrowTextures(BSImagespaceShaderVatsTargetDebug*)
 
 // @f4 0x142801c60  bsgraphics/win32/BSGraphicsRenderer.inl:1336
 namespace ns_BSGraphics_Renderer_ClearTextureStencil {
-struct RenderState {
-    uint32_t flags;             // 0x00
+struct BSGraphics_RendererShadowState {
+    uint32_t uiDirty;             // 0x00
     char pad04[0x10];
-    uint32_t dirty;             // 0x14
+    uint32_t uiPSTextureDirty;             // 0x14
     char pad18[0x11];
-    uint8_t clean;              // 0x29
+    uint8_t bReadOnlyStencil;              // 0x29
     char pad2a[0x3e0 - 0x2a];
     void* values[32];           // 0x3e0
 };
 
 struct Context {
     char pad[0x1b70];
-    RenderState state;
+    BSGraphics_RendererShadowState state;
 };
 
 extern __declspec(thread) Context* BSGraphics_pCurContext;
@@ -18329,12 +18329,12 @@ extern Context* BSGraphics_pDefaultContext;
 
 void BSGraphics_Renderer_ClearTextureStencil(void* unused, uint32_t auiStage)
 {
-    RenderState& rshadowState = BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
+    BSGraphics_RendererShadowState& rshadowState = BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
     if (rshadowState.values[auiStage] != 0) {
         rshadowState.values[auiStage] = 0;
-        rshadowState.clean = 0;
-        rshadowState.dirty |= 1 << auiStage;
-        rshadowState.flags |= 1;
+        rshadowState.bReadOnlyStencil = 0;
+        rshadowState.uiPSTextureDirty |= 1 << auiStage;
+        rshadowState.uiDirty |= 1;
     }
 }
 }   // namespace ns_BSGraphics_Renderer_ClearTextureStencil
@@ -18551,15 +18551,15 @@ ShaderMacro* BSImagespaceShaderAmbientOcclusion_GetImagespaceFXMacros(BSImagespa
 namespace ns_BSImagespaceShaderAmbientOcclusionBlur_GetImagespaceFXMacros {
 class BSImagespaceShaderAmbientOcclusionBlur;
 struct ShaderMacro {
-    void* first;
-    void* second;
+    void* Name;
+    void* Definition;
 };
 
 // src: reasoned - zero-initialises a two-pointer object and returns it.
 ShaderMacro* BSImagespaceShaderAmbientOcclusionBlur_GetImagespaceFXMacros(BSImagespaceShaderAmbientOcclusionBlur* self, ShaderMacro* apMacros)
 {
-    apMacros->first = 0;
-    apMacros->second = 0;
+    apMacros->Name = 0;
+    apMacros->Definition = 0;
     return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderAmbientOcclusionBlur_GetImagespaceFXMacros
@@ -19122,8 +19122,8 @@ const char** BuildStringDescriptor(const void*, const char** apMacros) {
 namespace ns_BSImagespaceShaderBrightPassBlur3_GetImagespaceFXMacros {
 // A shader preprocessor define (D3D_SHADER_MACRO layout).
 struct ShaderMacro {
-    const char* name;
-    const char* definition;
+    const char* Name;
+    const char* Definition;
 };
 
 // Stand-in for BSImagespaceShaderBrightPassBlur3.
@@ -19134,39 +19134,39 @@ struct BSImagespaceShaderBrightPassBlur3 {
 // src: RTTI - BSImagespaceShaderBrightPassBlur3, virtual function slot 17: the shader's defines, null-terminated.
 ShaderMacro* BSImagespaceShaderBrightPassBlur3::BSImagespaceShaderBrightPassBlur3_GetImagespaceFXMacros(ShaderMacro* apMacros)
 {
-    apMacros[0].name = "TEXTAP";
-    apMacros[0].definition = "3";
-    apMacros[1].name = "BRIGHTPASS";
-    apMacros[1].definition = "";
-    apMacros[2].name = NULL;
-    apMacros[2].definition = NULL;
+    apMacros[0].Name = "TEXTAP";
+    apMacros[0].Definition = "3";
+    apMacros[1].Name = "BRIGHTPASS";
+    apMacros[1].Definition = "";
+    apMacros[2].Name = NULL;
+    apMacros[2].Definition = NULL;
     return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBrightPassBlur3_GetImagespaceFXMacros
 
 // @f4 0x142802630  bsshader/shaders/bsimagespaceshaderblur.h:672
 namespace ns_BSImagespaceShaderBrightPassBlur5_GetImagespaceFXMacros {
-struct ShaderDefine
+struct BSGraphics_ShaderMacro
 {
-    const char* name;
-    const char* definition;
+    const char* Name;
+    const char* Definition;
 };
 
 
 struct ImageSpaceShaderTechnique
 {
-    ShaderDefine* GetDefines(ShaderDefine* defines);
+    BSGraphics_ShaderMacro* GetDefines(BSGraphics_ShaderMacro* defines);
 };
 
 // src: reasoned name (fills the shader define list ending in a null entry)
-ShaderDefine* ImageSpaceShaderTechnique::GetDefines(ShaderDefine* apMacros)
+BSGraphics_ShaderMacro* ImageSpaceShaderTechnique::GetDefines(BSGraphics_ShaderMacro* apMacros)
 {
-    apMacros[0].name = "TEXTAP";
-    apMacros[0].definition = "5";
-    apMacros[1].name = "BRIGHTPASS";
-    apMacros[1].definition = "";
-    apMacros[2].name = 0;
-    apMacros[2].definition = 0;
+    apMacros[0].Name = "TEXTAP";
+    apMacros[0].Definition = "5";
+    apMacros[1].Name = "BRIGHTPASS";
+    apMacros[1].Definition = "";
+    apMacros[2].Name = 0;
+    apMacros[2].Definition = 0;
     return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderBrightPassBlur5_GetImagespaceFXMacros
@@ -19557,15 +19557,15 @@ Descriptor* BSImagespaceShaderCopyWaterMask_GetImagespaceFXMacros(Describer* des
 namespace ns_BSImagespaceShaderDepthOfField_GetImagespaceFXMacros {
 class BSImagespaceShaderDepthOfField;
 struct ShaderMacro {
-    void* first;
-    void* second;
+    void* Name;
+    void* Definition;
 };
 
 // src: reasoned - zero-initialises a two-pointer object and returns it.
 ShaderMacro* BSImagespaceShaderDepthOfField_GetImagespaceFXMacros(BSImagespaceShaderDepthOfField* self, ShaderMacro* apMacros)
 {
-    apMacros->first = 0;
-    apMacros->second = 0;
+    apMacros->Name = 0;
+    apMacros->Definition = 0;
     return apMacros;
 }
 }   // namespace ns_BSImagespaceShaderDepthOfField_GetImagespaceFXMacros

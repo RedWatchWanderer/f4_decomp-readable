@@ -447,7 +447,7 @@ struct Arg1;
 
 struct Object
 {
-	unsigned int u0;
+	unsigned int auiEventCount;
 };
 
 struct Arg1
@@ -469,7 +469,7 @@ void BSThreadStages_lambda_5ca19904_operator_call(Object* apThis, Arg1* rse)
 	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
 	if (r1)
 	{
-	unsigned __int64 r2 = BSThreadStages_ctor(r1, apThis->u0);
+	unsigned __int64 r2 = BSThreadStages_ctor(r1, apThis->auiEventCount);
 	rse->u0 = r2;
 	return;
 	}
@@ -481,20 +481,20 @@ void BSThreadStages_lambda_5ca19904_operator_call(Object* apThis, Arg1* rse)
 namespace ns_BSThreadStages_lambda_d32747a9_operator_call {
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* handle);
 
-struct BSThreadStages_lambda_d32747a9_operator_call_Array {
-    void** data;
-    uint32_t size;
+struct BSThreadStages {
+    void** pElements;
+    uint32_t uiNumElements;
     uint32_t pad0c;
 };
 
-extern "C" void BSThreadStages_lambda_d32747a9_operator_call(void* self, BSThreadStages_lambda_d32747a9_operator_call_Array** rValue)
+extern "C" void BSThreadStages_lambda_d32747a9_operator_call(void* self, BSThreadStages** rValue)
 {
-    BSThreadStages_lambda_d32747a9_operator_call_Array* arr = *rValue;
+    BSThreadStages* arr = *rValue;
     if (arr == nullptr) {
         return;
     }
-    for (uint32_t i = 0; i < arr->size; ++i) {
-        ResetEvent(arr->data[i]);
+    for (uint32_t i = 0; i < arr->uiNumElements; ++i) {
+        ResetEvent(arr->pElements[i]);
     }
 }
 }   // namespace ns_BSThreadStages_lambda_d32747a9_operator_call
@@ -526,18 +526,18 @@ void BSThreadStages_lambda_d32747a9_helper_func_cdecl(const Owner* rValue)
 
 // @f4 0x141b636a0  bssystem/win32/bsthreadstages_win32.inl:55
 struct Container {
-    void** data;
-    uint32_t size;
+    void** pElements;
+    uint32_t uiNumElements;
 };
 
 extern "C" void BSThreadStages_ForEach_void_cdecl_void(Container* self, void (*aFunc)(void*))
 {
     uint32_t I = 0;
-    if (self->size > 0) {
+    if (self->uiNumElements > 0) {
         do {
-            aFunc(&self->data[I]);
+            aFunc(&self->pElements[I]);
             ++I;
-        } while (I < self->size);
+        } while (I < self->uiNumElements);
     }
 }
 
@@ -724,22 +724,22 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-struct OwnedBuffer
+struct BSStaticArray_void_ptr
 {
-    void* data;
+    void* pElements;
 
     void BSStaticArray_void_dtor();
 };
 
-void OwnedBuffer::BSStaticArray_void_dtor()
+void BSStaticArray_void_ptr::BSStaticArray_void_dtor()
 {
-    void* buffer = data;
+    void* buffer = pElements;
     if (buffer)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buffer, false);
-        data = 0;
+        pElements = 0;
     }
 }
 }   // namespace ns_BSStaticArray_void_dtor
@@ -814,19 +814,19 @@ inline void* Allocate(size_t size)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-struct PointerBlock
+struct BSStaticArray_BSThreadStages_ptr
 {
-    void** data;        // 0x00
-    uint32_t count;     // 0x08
+    void** pElements;        // 0x00
+    uint32_t uiNumElements;     // 0x08
 };
 
 // Allocates room for count pointers (null when count is 0).
-void BSStaticArray_BSThreadStages_AllocateElements(PointerBlock* block)
+void BSStaticArray_BSThreadStages_AllocateElements(BSStaticArray_BSThreadStages_ptr* block)
 {
-    if (block->count)
-        block->data = (void**)Allocate(block->count * sizeof(void*));
+    if (block->uiNumElements)
+        block->pElements = (void**)Allocate(block->uiNumElements * sizeof(void*));
     else
-        block->data = 0;
+        block->pElements = 0;
 }
 }   // namespace ns_BSStaticArray_BSThreadStages_AllocateElements
 
@@ -837,23 +837,23 @@ extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t alig
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct BSStaticArray_TESFile_AllocateElements_Struct
+struct BSStaticArray_void_ptr
 {
-    void* data;
-    uint32_t count;
+    void* pElements;
+    uint32_t uiNumElements;
 };
 
-extern "C" void BSStaticArray_void_AllocateElements(BSStaticArray_TESFile_AllocateElements_Struct* self)
+extern "C" void BSStaticArray_void_AllocateElements(BSStaticArray_void_ptr* self)
 {
-    uint32_t count = self->count;
+    uint32_t count = self->uiNumElements;
     if (count != 0) {
         uint64_t uisize = static_cast<uint64_t>(count) << 3;
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        self->data = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uisize, 0, false);
+        self->pElements = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uisize, 0, false);
     } else {
-        self->data = nullptr;
+        self->pElements = nullptr;
     }
 }
 }   // namespace ns_BSStaticArray_void_AllocateElements

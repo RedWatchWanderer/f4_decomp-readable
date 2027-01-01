@@ -12,7 +12,7 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    const char* data;
+    const char* pData;
 };
 
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<32> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -576,7 +576,7 @@ void BSTArrayBase_dtor(BSTArrayBase* apBase);
 class BSFixedString {
 public:
     ~BSFixedString();
-    const char* data;
+    const char* pData;
 };
 
 template <uint32_t BufferSize>
@@ -674,7 +674,7 @@ bool BSPathingStreamWrite::Write(const T& arValue)
 
 class BSPathingStreamSimpleBufferWrite : public BSPathingStreamWrite {
 public:
-    BSPathingStreamSimpleBufferWrite(char* apBuffer, uint32_t auiSize) : pBuffer(apBuffer), pCurrent(apBuffer), uiSize(auiSize) {}
+    BSPathingStreamSimpleBufferWrite(char* apBuffer, uint32_t auiSize) : pBuffer(apBuffer), pPointer(apBuffer), uiBufferSize(auiSize) {}
 
     virtual bool WriteString(const BSFixedString& arValue);
     virtual bool WriteFloat(float afValue);
@@ -683,8 +683,8 @@ public:
     virtual bool WriteUInt32(uint32_t auiValue);
 
     char* pBuffer;
-    char* pCurrent;
-    uint32_t uiSize;
+    char* pPointer;
+    uint32_t uiBufferSize;
 };
 
 class MovementPathManagerArbiter { public: static const BSFixedString& QClassArbiterType(); };
@@ -745,7 +745,7 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    const char* data;
+    const char* pData;
 };
 
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -2110,7 +2110,7 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    const char* data;
+    const char* pData;
 };
 
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -2376,7 +2376,7 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    const char* data;
+    const char* pData;
 };
 
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -2928,7 +2928,7 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    const char* data;
+    const char* pData;
 };
 
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<1024> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -3020,7 +3020,7 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    const char* data;
+    const char* pData;
 };
 
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<1024> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -3112,7 +3112,7 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    const char* data;
+    const char* pData;
 };
 
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<256> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI

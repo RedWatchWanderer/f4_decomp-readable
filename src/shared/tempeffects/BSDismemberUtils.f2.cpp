@@ -40,27 +40,27 @@ struct __declspec(align(16)) NiPoint3A {
     }
 };
 struct VertexData {
-    NiColorA color, boneWeights;
-    NiPoint3A position, normal, tangent, bitangent;
-    __declspec(align(16)) NiPoint2 uv, uv2;
-    __declspec(align(16)) BoneIndices bones;
-    __declspec(align(16)) VertexIndex sourceIndex, meshIndex;
-    __declspec(align(16)) float attribute;
+    NiColorA Color, BoneWeights;
+    NiPoint3A Position, Normal, Binormal, Tangent;
+    __declspec(align(16)) NiPoint2 TexCoord0, TexCoord1;
+    __declspec(align(16)) BoneIndices uiBoneIndex;
+    __declspec(align(16)) VertexIndex uiOriginalIndex, uiMyIndex;
+    __declspec(align(16)) float fEyeData;
 
     VertexData() {
-        color = NiColorA_WHITE;
+        Color = NiColorA_WHITE;
         {
             NiColorA zero = {0.0f, 0.0f, 0.0f, 0.0f};
-            boneWeights = zero;
+            BoneWeights = zero;
         }
-        bitangent.direction = NiPoint3_ZERO;
-        tangent = bitangent;
-        normal = bitangent;
-        position = bitangent;
+        Tangent.direction = NiPoint3_ZERO;
+        Binormal = Tangent;
+        Normal = Tangent;
+        Position = Tangent;
 
-        uv = uv2 = NiPoint2_ZERO;
-        memset(bones.components, 0, sizeof(bones.components));
-        memset(&attribute, 0, sizeof(attribute));
+        TexCoord0 = TexCoord1 = NiPoint2_ZERO;
+        memset(uiBoneIndex.components, 0, sizeof(uiBoneIndex.components));
+        memset(&fEyeData, 0, sizeof(fEyeData));
     }
 };
 struct EdgeIntersect {
@@ -80,8 +80,8 @@ struct MeatCapData {
     unsigned meshState, edgeCount;
 };
 struct SplittingPlane {
-    NiPoint3 normal;
-    float distance;
+    NiPoint3 m_kNormal;
+    float m_fConstant;
 };
 extern SplittingPlane *NiPlane_ctor_NiPoint3(SplittingPlane *, const NiPoint3 &, const NiPoint3 &);
 extern float BSDismember_EdgePlaneIntersect(const SplittingPlane &, const VertexData &, const VertexData &,
@@ -90,15 +90,15 @@ extern void BSDismember_StoreTriData(VertexData &, VertexData &, VertexData &, M
                           unsigned char);
 extern void BSDismember_VertexData_dtor(VertexData *);
 static inline FaceKey faceOf(const VertexData &a, const VertexData &b, const VertexData &c) {
-    return (((FaceKey(c.sourceIndex) << 16) | b.sourceIndex) << 16) | a.sourceIndex;
+    return (((FaceKey(c.uiOriginalIndex) << 16) | b.uiOriginalIndex) << 16) | a.uiOriginalIndex;
 }
 static inline VertexIndex lower(VertexIndex a, VertexIndex b) { return a < b ? a : b; }
 static inline VertexIndex higher(VertexIndex a, VertexIndex b) { return a > b ? a : b; }
 static inline void reuseEdge(MeatCapData &mesh, unsigned i, const VertexData &a,
                              const VertexData &b, VertexData &result, FaceKey face) {
-    if (mesh.edges[i].low == lower(a.sourceIndex, b.sourceIndex) &&
-        mesh.edges[i].high == higher(a.sourceIndex, b.sourceIndex)) {
-        result.meshIndex = mesh.edges[i].vertex;
+    if (mesh.edges[i].low == lower(a.uiOriginalIndex, b.uiOriginalIndex) &&
+        mesh.edges[i].high == higher(a.uiOriginalIndex, b.uiOriginalIndex)) {
+        result.uiMyIndex = mesh.edges[i].vertex;
         if (mesh.edges[i].count) {
             mesh.edges[i].faces[mesh.edges[i].count] = face;
             ++mesh.edges[i].count;
@@ -108,8 +108,8 @@ static inline void reuseEdge(MeatCapData &mesh, unsigned i, const VertexData &a,
 static inline void reusePosition(MeatCapData &mesh, VertexIndex i, VertexData &result,
                                  float &fraction, float epsilon, const VertexData &a,
                                  const VertexData &b, const VertexData &c) {
-    if (result.position.near(mesh.positions[mesh.edges[i].vertex], epsilon)) {
-        result.meshIndex = mesh.edges[i].vertex;
+    if (result.Position.near(mesh.positions[mesh.edges[i].vertex], epsilon)) {
+        result.uiMyIndex = mesh.edges[i].vertex;
         if (mesh.edges[i].count) {
             mesh.edges[i].faces[mesh.edges[i].count] = faceOf(a, b, c);
             ++mesh.edges[i].count;
@@ -125,8 +125,8 @@ void BSDismember_DoFacePlaneCut(const __m128 &arCutPos, const __m128 &arCutNorma
     NiPlane_ctor_NiPoint3(&cutplane, *reinterpret_cast<const NiPoint3 *>(&n),
                   *reinterpret_cast<const NiPoint3 *>(&p));
     VertexData eV0, eV1, eV2;
-    eV0.sourceIndex = eV1.sourceIndex = eV2.sourceIndex = 0xffff;
-    eV0.meshIndex = eV1.meshIndex = eV2.meshIndex = 0xffff;
+    eV0.uiOriginalIndex = eV1.uiOriginalIndex = eV2.uiOriginalIndex = 0xffff;
+    eV0.uiMyIndex = eV1.uiMyIndex = eV2.uiMyIndex = 0xffff;
     const FaceKey face = faceOf(arV0, arV1, arV2);
     for (unsigned i = 0; i < apMeatCapData.edgeCount; ++i) {
         reuseEdge(apMeatCapData, i, arV0, arV1, eV0, face);
@@ -134,11 +134,11 @@ void BSDismember_DoFacePlaneCut(const __m128 &arCutPos, const __m128 &arCutNorma
         reuseEdge(apMeatCapData, i, arV2, arV0, eV2, face);
     }
     float u = FLT_MAX, fisect1 = FLT_MAX, fisect2 = FLT_MAX;
-    if (eV0.meshIndex == 0xffff)
+    if (eV0.uiMyIndex == 0xffff)
         u = BSDismember_EdgePlaneIntersect(cutplane, arV0, arV1, eV0);
-    if (eV1.meshIndex == 0xffff)
+    if (eV1.uiMyIndex == 0xffff)
         fisect1 = BSDismember_EdgePlaneIntersect(cutplane, arV1, arV2, eV1);
-    if (eV2.meshIndex == 0xffff)
+    if (eV2.uiMyIndex == 0xffff)
         fisect2 = BSDismember_EdgePlaneIntersect(cutplane, arV2, arV0, eV2);
     for (VertexIndex i = 0; i < apMeatCapData.edgeCount; ++i) {
         const float epsilon = 0.01f;
@@ -151,9 +151,9 @@ void BSDismember_DoFacePlaneCut(const __m128 &arCutPos, const __m128 &arCutNorma
     BSDismember_StoreTriData(eV2, eV1, arV2, apMeatCapData, 4);
     BSDismember_StoreTriData(eV0, eV1, eV2, apMeatCapData, 4);
     if (u != FLT_MAX) {
-        apMeatCapData.edges[apMeatCapData.edgeCount].low = lower(arV0.sourceIndex, arV1.sourceIndex);
-        apMeatCapData.edges[apMeatCapData.edgeCount].high = higher(arV0.sourceIndex, arV1.sourceIndex);
-        apMeatCapData.edges[apMeatCapData.edgeCount].vertex = eV0.meshIndex;
+        apMeatCapData.edges[apMeatCapData.edgeCount].low = lower(arV0.uiOriginalIndex, arV1.uiOriginalIndex);
+        apMeatCapData.edges[apMeatCapData.edgeCount].high = higher(arV0.uiOriginalIndex, arV1.uiOriginalIndex);
+        apMeatCapData.edges[apMeatCapData.edgeCount].vertex = eV0.uiMyIndex;
         if (u >= 0 && u <= 1) {
             apMeatCapData.edges[apMeatCapData.edgeCount].faces[apMeatCapData.edges[apMeatCapData.edgeCount].count] = faceOf(arV0, arV1, arV2);
             ++apMeatCapData.edges[apMeatCapData.edgeCount].count;
@@ -161,9 +161,9 @@ void BSDismember_DoFacePlaneCut(const __m128 &arCutPos, const __m128 &arCutNorma
         ++apMeatCapData.edgeCount;
     }
     if (fisect1 != FLT_MAX) {
-        apMeatCapData.edges[apMeatCapData.edgeCount].low = lower(arV1.sourceIndex, arV2.sourceIndex);
-        apMeatCapData.edges[apMeatCapData.edgeCount].high = higher(arV1.sourceIndex, arV2.sourceIndex);
-        apMeatCapData.edges[apMeatCapData.edgeCount].vertex = eV1.meshIndex;
+        apMeatCapData.edges[apMeatCapData.edgeCount].low = lower(arV1.uiOriginalIndex, arV2.uiOriginalIndex);
+        apMeatCapData.edges[apMeatCapData.edgeCount].high = higher(arV1.uiOriginalIndex, arV2.uiOriginalIndex);
+        apMeatCapData.edges[apMeatCapData.edgeCount].vertex = eV1.uiMyIndex;
         if (fisect1 >= 0 && fisect1 <= 1) {
             apMeatCapData.edges[apMeatCapData.edgeCount].faces[apMeatCapData.edges[apMeatCapData.edgeCount].count] = faceOf(arV0, arV1, arV2);
             ++apMeatCapData.edges[apMeatCapData.edgeCount].count;
@@ -171,9 +171,9 @@ void BSDismember_DoFacePlaneCut(const __m128 &arCutPos, const __m128 &arCutNorma
         ++apMeatCapData.edgeCount;
     }
     if (fisect2 != FLT_MAX) {
-        apMeatCapData.edges[apMeatCapData.edgeCount].low = lower(arV2.sourceIndex, arV0.sourceIndex);
-        apMeatCapData.edges[apMeatCapData.edgeCount].high = higher(arV2.sourceIndex, arV0.sourceIndex);
-        apMeatCapData.edges[apMeatCapData.edgeCount].vertex = eV2.meshIndex;
+        apMeatCapData.edges[apMeatCapData.edgeCount].low = lower(arV2.uiOriginalIndex, arV0.uiOriginalIndex);
+        apMeatCapData.edges[apMeatCapData.edgeCount].high = higher(arV2.uiOriginalIndex, arV0.uiOriginalIndex);
+        apMeatCapData.edges[apMeatCapData.edgeCount].vertex = eV2.uiMyIndex;
         if (fisect2 >= 0 && fisect2 <= 1) {
             apMeatCapData.edges[apMeatCapData.edgeCount].faces[apMeatCapData.edges[apMeatCapData.edgeCount].count] = faceOf(arV0, arV1, arV2);
             ++apMeatCapData.edges[apMeatCapData.edgeCount].count;

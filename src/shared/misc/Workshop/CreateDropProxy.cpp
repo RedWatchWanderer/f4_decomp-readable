@@ -146,10 +146,10 @@ struct hknpCompoundShapeCinfo
 
     const hknpShapeInstance* m_instances;  // 0x00
     int m_numInstances;                    // 0x08
-    int m_instanceCapacity;                // 0x0c
+    int m_capacity;                // 0x0c
     bool m_isMutable;                      // 0x10
     const void* m_massConfig;              // 0x18
-    hkUint64 m_unk20;                      // 0x20
+    hkUint64 m_instanceIdsOut;                      // 0x20
 };
 
 class hknpDynamicCompoundShape : public hknpShape
@@ -530,9 +530,9 @@ public:
         const hkTransformf& queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* hitCollector,
         hknpCollisionQueryCollector* startPointCollector) const;
 
-    int m_shapeTypeToDispatchType[NUM_SHAPE_TYPES];
-    DispatchTable<ClosestPointsFunc> m_closestPointsFuncs;
-    DispatchTable<ShapeCastFunc> m_shapeCastFuncs;
+    int m_baseTypeMap[NUM_SHAPE_TYPES];
+    DispatchTable<ClosestPointsFunc> m_closestPointsDispatchTable;
+    DispatchTable<ShapeCastFunc> m_shapeCastDispatchTable;
 };
 
 // Q14: Reconstruct the inlined dispatcher for the all-types mask passed by CreateDropProxy.
@@ -562,7 +562,7 @@ public:
             case 11: type = Dispatcher::SCALED_CONVEX; break;
             default: type = Dispatcher::NUM_DISPATCH_TYPES; break;
             }
-            m_shapeTypeToDispatchType[i] = type;
+            m_baseTypeMap[i] = type;
         }
 
         for (int i = 0; i < Dispatcher::NUM_DISPATCH_TYPES; i++)
@@ -570,128 +570,128 @@ public:
             for (int j = 0; j < Dispatcher::NUM_DISPATCH_TYPES; j++)
             {
                 if (Dispatcher::isEnabled(enabledTypes, (1 << i) | (1 << j)))
-                    m_closestPointsFuncs.m_table[i][j] = notImplementedClosestPoints_Workshop;
+                    m_closestPointsDispatchTable.m_table[i][j] = notImplementedClosestPoints_Workshop;
             }
-            m_closestPointsFuncs.m_table[i][Dispatcher::NONE] = nopClosestPoints_Workshop;
-            m_closestPointsFuncs.m_table[Dispatcher::NONE][i] = nopClosestPoints_Workshop;
+            m_closestPointsDispatchTable.m_table[i][Dispatcher::NONE] = nopClosestPoints_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::NONE][i] = nopClosestPoints_Workshop;
         }
         if (Dispatcher::isEnabled(enabledTypes, 1 << Dispatcher::CONVEX))
         {
-            m_closestPointsFuncs.m_table[Dispatcher::CONVEX][Dispatcher::CONVEX] = anon::hknpClosestPointFuncs::convexVsConvex;
+            m_closestPointsDispatchTable.m_table[Dispatcher::CONVEX][Dispatcher::CONVEX] = anon::hknpClosestPointFuncs::convexVsConvex;
         }
         if (Dispatcher::isEnabled(enabledTypes, (1 << Dispatcher::CONVEX) | (1 << Dispatcher::COMPRESSED_MESH)))
         {
-            m_closestPointsFuncs.m_table[Dispatcher::CONVEX][Dispatcher::COMPRESSED_MESH] = hknpClosestPointFuncs_convexVsCompressedMesh_Workshop;
-            m_closestPointsFuncs.m_table[Dispatcher::COMPRESSED_MESH][Dispatcher::CONVEX] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsCompressedMesh_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::CONVEX][Dispatcher::COMPRESSED_MESH] = hknpClosestPointFuncs_convexVsCompressedMesh_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::COMPRESSED_MESH][Dispatcher::CONVEX] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsCompressedMesh_Workshop;
         }
         if (Dispatcher::isEnabled(enabledTypes, (1 << Dispatcher::CONVEX) | (1 << Dispatcher::EXTERN_MESH)))
         {
-            m_closestPointsFuncs.m_table[Dispatcher::CONVEX][Dispatcher::EXTERN_MESH] = hknpClosestPointFuncs_convexVsExternMesh_Workshop;
-            m_closestPointsFuncs.m_table[Dispatcher::EXTERN_MESH][Dispatcher::CONVEX] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsExternMesh_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::CONVEX][Dispatcher::EXTERN_MESH] = hknpClosestPointFuncs_convexVsExternMesh_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::EXTERN_MESH][Dispatcher::CONVEX] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsExternMesh_Workshop;
         }
         if (Dispatcher::isEnabled(enabledTypes, (1 << Dispatcher::CONVEX) | (1 << Dispatcher::STATIC_COMPOUND)))
         {
-            m_closestPointsFuncs.m_table[Dispatcher::CONVEX][Dispatcher::STATIC_COMPOUND] = hknpClosestPointFuncs_convexVsStaticCompound_Workshop;
-            m_closestPointsFuncs.m_table[Dispatcher::STATIC_COMPOUND][Dispatcher::CONVEX] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsStaticCompound_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::CONVEX][Dispatcher::STATIC_COMPOUND] = hknpClosestPointFuncs_convexVsStaticCompound_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::STATIC_COMPOUND][Dispatcher::CONVEX] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsStaticCompound_Workshop;
         }
         if (Dispatcher::isEnabled(enabledTypes, (1 << Dispatcher::CONVEX) | (1 << Dispatcher::DYNAMIC_COMPOUND)))
         {
-            m_closestPointsFuncs.m_table[Dispatcher::CONVEX][Dispatcher::DYNAMIC_COMPOUND] = hknpClosestPointFuncs_convexVsDynamicCompound_Workshop;
-            m_closestPointsFuncs.m_table[Dispatcher::DYNAMIC_COMPOUND][Dispatcher::CONVEX] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsDynamicCompound_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::CONVEX][Dispatcher::DYNAMIC_COMPOUND] = hknpClosestPointFuncs_convexVsDynamicCompound_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::DYNAMIC_COMPOUND][Dispatcher::CONVEX] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsDynamicCompound_Workshop;
         }
         if (Dispatcher::isEnabled(enabledTypes, (1 << Dispatcher::CONVEX) | (1 << Dispatcher::HEIGHT_FIELD)))
         {
-            m_closestPointsFuncs.m_table[Dispatcher::CONVEX][Dispatcher::HEIGHT_FIELD] = hknpClosestPointFuncs_convexVsHeightField_Workshop;
-            m_closestPointsFuncs.m_table[Dispatcher::HEIGHT_FIELD][Dispatcher::CONVEX] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsHeightField_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::CONVEX][Dispatcher::HEIGHT_FIELD] = hknpClosestPointFuncs_convexVsHeightField_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::HEIGHT_FIELD][Dispatcher::CONVEX] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsHeightField_Workshop;
         }
         if (Dispatcher::isEnabled(enabledTypes, 1 << Dispatcher::COMPRESSED_MESH))
         {
-            m_closestPointsFuncs.m_table[Dispatcher::COMPRESSED_MESH][Dispatcher::COMPRESSED_MESH] = hknpClosestPointFuncs_compressedMeshVsCompressedMesh_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::COMPRESSED_MESH][Dispatcher::COMPRESSED_MESH] = hknpClosestPointFuncs_compressedMeshVsCompressedMesh_Workshop;
         }
         if (Dispatcher::isEnabled(enabledTypes, (1 << Dispatcher::COMPRESSED_MESH) | (1 << Dispatcher::HEIGHT_FIELD)))
         {
-            m_closestPointsFuncs.m_table[Dispatcher::HEIGHT_FIELD][Dispatcher::COMPRESSED_MESH] = hknpClosestPointFuncs_heightFieldVsCompressedMesh_Workshop;
-            m_closestPointsFuncs.m_table[Dispatcher::COMPRESSED_MESH][Dispatcher::HEIGHT_FIELD] = hknpClosestPointFuncs_getClosestPointsFlipped_heightFieldVsCompressedMesh_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::HEIGHT_FIELD][Dispatcher::COMPRESSED_MESH] = hknpClosestPointFuncs_heightFieldVsCompressedMesh_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::COMPRESSED_MESH][Dispatcher::HEIGHT_FIELD] = hknpClosestPointFuncs_getClosestPointsFlipped_heightFieldVsCompressedMesh_Workshop;
         }
         if (Dispatcher::isEnabled(enabledTypes, 1 << Dispatcher::HEIGHT_FIELD))
         {
-            m_closestPointsFuncs.m_table[Dispatcher::HEIGHT_FIELD][Dispatcher::HEIGHT_FIELD] = hknpClosestPointFuncs_heightFieldVsHeightfield_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::HEIGHT_FIELD][Dispatcher::HEIGHT_FIELD] = hknpClosestPointFuncs_heightFieldVsHeightfield_Workshop;
         }
         if (Dispatcher::isEnabled(enabledTypes, 1 << Dispatcher::EXTERN_MESH))
         {
-            m_closestPointsFuncs.m_table[Dispatcher::EXTERN_MESH][Dispatcher::EXTERN_MESH] = hknpClosestPointFuncs_externMeshVsShape_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::EXTERN_MESH][Dispatcher::EXTERN_MESH] = hknpClosestPointFuncs_externMeshVsShape_Workshop;
         }
         if (Dispatcher::isEnabled(enabledTypes, (1 << Dispatcher::COMPRESSED_MESH) | (1 << Dispatcher::EXTERN_MESH)))
         {
-            m_closestPointsFuncs.m_table[Dispatcher::EXTERN_MESH][Dispatcher::COMPRESSED_MESH] = hknpClosestPointFuncs_externMeshVsShape_Workshop;
-            m_closestPointsFuncs.m_table[Dispatcher::COMPRESSED_MESH][Dispatcher::EXTERN_MESH] = hknpClosestPointFuncs_getClosestPointsFlipped_externMeshVsShape_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::EXTERN_MESH][Dispatcher::COMPRESSED_MESH] = hknpClosestPointFuncs_externMeshVsShape_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::COMPRESSED_MESH][Dispatcher::EXTERN_MESH] = hknpClosestPointFuncs_getClosestPointsFlipped_externMeshVsShape_Workshop;
         }
         if (Dispatcher::isEnabled(enabledTypes, (1 << Dispatcher::EXTERN_MESH) | (1 << Dispatcher::HEIGHT_FIELD)))
         {
-            m_closestPointsFuncs.m_table[Dispatcher::EXTERN_MESH][Dispatcher::HEIGHT_FIELD] = hknpClosestPointFuncs_externMeshVsShape_Workshop;
-            m_closestPointsFuncs.m_table[Dispatcher::HEIGHT_FIELD][Dispatcher::EXTERN_MESH] = hknpClosestPointFuncs_getClosestPointsFlipped_externMeshVsShape_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::EXTERN_MESH][Dispatcher::HEIGHT_FIELD] = hknpClosestPointFuncs_externMeshVsShape_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::HEIGHT_FIELD][Dispatcher::EXTERN_MESH] = hknpClosestPointFuncs_getClosestPointsFlipped_externMeshVsShape_Workshop;
         }
         if (Dispatcher::isEnabled(enabledTypes, (1 << Dispatcher::COMPRESSED_MESH) | (1 << Dispatcher::STATIC_COMPOUND)))
         {
-            m_closestPointsFuncs.m_table[Dispatcher::STATIC_COMPOUND][Dispatcher::COMPRESSED_MESH] = hknpClosestPointFuncs_compoundVsShape_Workshop;
-            m_closestPointsFuncs.m_table[Dispatcher::COMPRESSED_MESH][Dispatcher::STATIC_COMPOUND] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::STATIC_COMPOUND][Dispatcher::COMPRESSED_MESH] = hknpClosestPointFuncs_compoundVsShape_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::COMPRESSED_MESH][Dispatcher::STATIC_COMPOUND] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop;
         }
         if (Dispatcher::isEnabled(enabledTypes, (1 << Dispatcher::EXTERN_MESH) | (1 << Dispatcher::STATIC_COMPOUND)))
         {
-            m_closestPointsFuncs.m_table[Dispatcher::STATIC_COMPOUND][Dispatcher::EXTERN_MESH] = hknpClosestPointFuncs_compoundVsShape_Workshop;
-            m_closestPointsFuncs.m_table[Dispatcher::EXTERN_MESH][Dispatcher::STATIC_COMPOUND] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::STATIC_COMPOUND][Dispatcher::EXTERN_MESH] = hknpClosestPointFuncs_compoundVsShape_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::EXTERN_MESH][Dispatcher::STATIC_COMPOUND] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop;
         }
         if (Dispatcher::isEnabled(enabledTypes, (1 << Dispatcher::STATIC_COMPOUND) | (1 << Dispatcher::HEIGHT_FIELD)))
         {
-            m_closestPointsFuncs.m_table[Dispatcher::STATIC_COMPOUND][Dispatcher::HEIGHT_FIELD] = hknpClosestPointFuncs_compoundVsShape_Workshop;
-            m_closestPointsFuncs.m_table[Dispatcher::HEIGHT_FIELD][Dispatcher::STATIC_COMPOUND] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::STATIC_COMPOUND][Dispatcher::HEIGHT_FIELD] = hknpClosestPointFuncs_compoundVsShape_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::HEIGHT_FIELD][Dispatcher::STATIC_COMPOUND] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop;
         }
         if (Dispatcher::isEnabled(enabledTypes, 1 << Dispatcher::STATIC_COMPOUND))
         {
-            m_closestPointsFuncs.m_table[Dispatcher::STATIC_COMPOUND][Dispatcher::STATIC_COMPOUND] = hknpClosestPointFuncs_compoundVsCompound_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::STATIC_COMPOUND][Dispatcher::STATIC_COMPOUND] = hknpClosestPointFuncs_compoundVsCompound_Workshop;
         }
         if (Dispatcher::isEnabled(enabledTypes, (1 << Dispatcher::STATIC_COMPOUND) | (1 << Dispatcher::DYNAMIC_COMPOUND)))
         {
-            m_closestPointsFuncs.m_table[Dispatcher::STATIC_COMPOUND][Dispatcher::DYNAMIC_COMPOUND] = hknpClosestPointFuncs_compoundVsCompound_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::STATIC_COMPOUND][Dispatcher::DYNAMIC_COMPOUND] = hknpClosestPointFuncs_compoundVsCompound_Workshop;
         }
         if (Dispatcher::isEnabled(enabledTypes, (1 << Dispatcher::COMPRESSED_MESH) | (1 << Dispatcher::DYNAMIC_COMPOUND)))
         {
-            m_closestPointsFuncs.m_table[Dispatcher::DYNAMIC_COMPOUND][Dispatcher::COMPRESSED_MESH] = hknpClosestPointFuncs_compoundVsShape_Workshop;
-            m_closestPointsFuncs.m_table[Dispatcher::COMPRESSED_MESH][Dispatcher::DYNAMIC_COMPOUND] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::DYNAMIC_COMPOUND][Dispatcher::COMPRESSED_MESH] = hknpClosestPointFuncs_compoundVsShape_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::COMPRESSED_MESH][Dispatcher::DYNAMIC_COMPOUND] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop;
         }
         if (Dispatcher::isEnabled(enabledTypes, (1 << Dispatcher::EXTERN_MESH) | (1 << Dispatcher::DYNAMIC_COMPOUND)))
         {
-            m_closestPointsFuncs.m_table[Dispatcher::DYNAMIC_COMPOUND][Dispatcher::EXTERN_MESH] = hknpClosestPointFuncs_compoundVsShape_Workshop;
-            m_closestPointsFuncs.m_table[Dispatcher::EXTERN_MESH][Dispatcher::DYNAMIC_COMPOUND] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::DYNAMIC_COMPOUND][Dispatcher::EXTERN_MESH] = hknpClosestPointFuncs_compoundVsShape_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::EXTERN_MESH][Dispatcher::DYNAMIC_COMPOUND] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop;
         }
         if (Dispatcher::isEnabled(enabledTypes, (1 << Dispatcher::STATIC_COMPOUND) | (1 << Dispatcher::DYNAMIC_COMPOUND)))
         {
-            m_closestPointsFuncs.m_table[Dispatcher::DYNAMIC_COMPOUND][Dispatcher::STATIC_COMPOUND] = hknpClosestPointFuncs_compoundVsCompound_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::DYNAMIC_COMPOUND][Dispatcher::STATIC_COMPOUND] = hknpClosestPointFuncs_compoundVsCompound_Workshop;
         }
         if (Dispatcher::isEnabled(enabledTypes, 1 << Dispatcher::DYNAMIC_COMPOUND))
         {
-            m_closestPointsFuncs.m_table[Dispatcher::DYNAMIC_COMPOUND][Dispatcher::DYNAMIC_COMPOUND] = hknpClosestPointFuncs_compoundVsCompound_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::DYNAMIC_COMPOUND][Dispatcher::DYNAMIC_COMPOUND] = hknpClosestPointFuncs_compoundVsCompound_Workshop;
         }
         if (Dispatcher::isEnabled(enabledTypes, (1 << Dispatcher::DYNAMIC_COMPOUND) | (1 << Dispatcher::HEIGHT_FIELD)))
         {
-            m_closestPointsFuncs.m_table[Dispatcher::DYNAMIC_COMPOUND][Dispatcher::HEIGHT_FIELD] = hknpClosestPointFuncs_compoundVsShape_Workshop;
-            m_closestPointsFuncs.m_table[Dispatcher::HEIGHT_FIELD][Dispatcher::DYNAMIC_COMPOUND] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::DYNAMIC_COMPOUND][Dispatcher::HEIGHT_FIELD] = hknpClosestPointFuncs_compoundVsShape_Workshop;
+            m_closestPointsDispatchTable.m_table[Dispatcher::HEIGHT_FIELD][Dispatcher::DYNAMIC_COMPOUND] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop;
         }
-        _initializeUnwrapClosestPointsFunctions(enabledTypes, m_closestPointsFuncs);
+        _initializeUnwrapClosestPointsFunctions(enabledTypes, m_closestPointsDispatchTable);
 
         for (int i = 0; i < Dispatcher::NUM_DISPATCH_TYPES; i++)
         {
             for (int j = 0; j < Dispatcher::NUM_DISPATCH_TYPES; j++)
             {
                 if (Dispatcher::isEnabled(enabledTypes, (1 << i) | (1 << j)))
-                    m_shapeCastFuncs.m_table[i][j] = notImplementedShapeCast_Workshop;
+                    m_shapeCastDispatchTable.m_table[i][j] = notImplementedShapeCast_Workshop;
             }
-            m_shapeCastFuncs.m_table[i][Dispatcher::NONE] = nopShapeCast_Workshop;
-            m_shapeCastFuncs.m_table[Dispatcher::NONE][i] = nopShapeCast_Workshop;
+            m_shapeCastDispatchTable.m_table[i][Dispatcher::NONE] = nopShapeCast_Workshop;
+            m_shapeCastDispatchTable.m_table[Dispatcher::NONE][i] = nopShapeCast_Workshop;
         }
         if (Dispatcher::isEnabled(enabledTypes, 1 << Dispatcher::CONVEX))
         {
-            m_shapeCastFuncs.m_table[Dispatcher::CONVEX][Dispatcher::CONVEX] = hknpCastShapeFuncs_castShapeConvex_Workshop;
+            m_shapeCastDispatchTable.m_table[Dispatcher::CONVEX][Dispatcher::CONVEX] = hknpCastShapeFuncs_castShapeConvex_Workshop;
         }
         if (Dispatcher::isEnabled(enabledTypes, 1 << Dispatcher::HEIGHT_FIELD))
         {
@@ -699,11 +699,11 @@ public:
             {
                 if (i == Dispatcher::CONVEX && Dispatcher::isEnabled(enabledTypes, (1 << Dispatcher::CONVEX) | (1 << Dispatcher::HEIGHT_FIELD)))
                 {
-                    m_shapeCastFuncs.m_table[Dispatcher::HEIGHT_FIELD][Dispatcher::CONVEX] = hknpCastShapeFuncs_shapeCastFlipped_hknpHeightFieldShape_Workshop;
+                    m_shapeCastDispatchTable.m_table[Dispatcher::HEIGHT_FIELD][Dispatcher::CONVEX] = hknpCastShapeFuncs_shapeCastFlipped_hknpHeightFieldShape_Workshop;
                 }
                 if (Dispatcher::isEnabled(enabledTypes, (1 << i) | (1 << Dispatcher::HEIGHT_FIELD)))
                 {
-                    m_shapeCastFuncs.m_table[i][Dispatcher::HEIGHT_FIELD] = hknpCastShapeFuncs_castShapeFunc_hknpHeightFieldShape_Workshop;
+                    m_shapeCastDispatchTable.m_table[i][Dispatcher::HEIGHT_FIELD] = hknpCastShapeFuncs_castShapeFunc_hknpHeightFieldShape_Workshop;
                 }
             }
         }
@@ -713,11 +713,11 @@ public:
             {
                 if (i == Dispatcher::CONVEX && Dispatcher::isEnabled(enabledTypes, (1 << Dispatcher::CONVEX) | (1 << Dispatcher::COMPRESSED_MESH)))
                 {
-                    m_shapeCastFuncs.m_table[Dispatcher::COMPRESSED_MESH][Dispatcher::CONVEX] = hknpCastShapeFuncs_shapeCastFlipped_hknpCompressedMeshShape_Workshop;
+                    m_shapeCastDispatchTable.m_table[Dispatcher::COMPRESSED_MESH][Dispatcher::CONVEX] = hknpCastShapeFuncs_shapeCastFlipped_hknpCompressedMeshShape_Workshop;
                 }
                 if (Dispatcher::isEnabled(enabledTypes, (1 << i) | (1 << Dispatcher::COMPRESSED_MESH)))
                 {
-                    m_shapeCastFuncs.m_table[i][Dispatcher::COMPRESSED_MESH] = hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_Workshop;
+                    m_shapeCastDispatchTable.m_table[i][Dispatcher::COMPRESSED_MESH] = hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_Workshop;
                 }
             }
         }
@@ -727,11 +727,11 @@ public:
             {
                 if (i == Dispatcher::CONVEX && Dispatcher::isEnabled(enabledTypes, (1 << Dispatcher::CONVEX) | (1 << Dispatcher::EXTERN_MESH)))
                 {
-                    m_shapeCastFuncs.m_table[Dispatcher::EXTERN_MESH][Dispatcher::CONVEX] = hknpCastShapeFuncs_shapeCastFlipped_hknpExternMeshShape_Workshop;
+                    m_shapeCastDispatchTable.m_table[Dispatcher::EXTERN_MESH][Dispatcher::CONVEX] = hknpCastShapeFuncs_shapeCastFlipped_hknpExternMeshShape_Workshop;
                 }
                 if (Dispatcher::isEnabled(enabledTypes, (1 << i) | (1 << Dispatcher::EXTERN_MESH)))
                 {
-                    m_shapeCastFuncs.m_table[i][Dispatcher::EXTERN_MESH] = hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_Workshop;
+                    m_shapeCastDispatchTable.m_table[i][Dispatcher::EXTERN_MESH] = hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_Workshop;
                 }
             }
         }
@@ -741,11 +741,11 @@ public:
             {
                 if (i == Dispatcher::CONVEX && Dispatcher::isEnabled(enabledTypes, (1 << Dispatcher::CONVEX) | (1 << Dispatcher::STATIC_COMPOUND)))
                 {
-                    m_shapeCastFuncs.m_table[Dispatcher::STATIC_COMPOUND][Dispatcher::CONVEX] = hknpCastShapeFuncs_shapeCastFlipped_hknpStaticCompoundShape_Workshop;
+                    m_shapeCastDispatchTable.m_table[Dispatcher::STATIC_COMPOUND][Dispatcher::CONVEX] = hknpCastShapeFuncs_shapeCastFlipped_hknpStaticCompoundShape_Workshop;
                 }
                 if (Dispatcher::isEnabled(enabledTypes, (1 << i) | (1 << Dispatcher::STATIC_COMPOUND)))
                 {
-                    m_shapeCastFuncs.m_table[i][Dispatcher::STATIC_COMPOUND] = hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_Workshop;
+                    m_shapeCastDispatchTable.m_table[i][Dispatcher::STATIC_COMPOUND] = hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_Workshop;
                 }
             }
         }
@@ -755,15 +755,15 @@ public:
             {
                 if (i == Dispatcher::CONVEX && Dispatcher::isEnabled(enabledTypes, (1 << Dispatcher::CONVEX) | (1 << Dispatcher::DYNAMIC_COMPOUND)))
                 {
-                    m_shapeCastFuncs.m_table[Dispatcher::DYNAMIC_COMPOUND][Dispatcher::CONVEX] = hknpCastShapeFuncs_shapeCastFlipped_hknpDynamicCompoundShape_Workshop;
+                    m_shapeCastDispatchTable.m_table[Dispatcher::DYNAMIC_COMPOUND][Dispatcher::CONVEX] = hknpCastShapeFuncs_shapeCastFlipped_hknpDynamicCompoundShape_Workshop;
                 }
                 if (Dispatcher::isEnabled(enabledTypes, (1 << i) | (1 << Dispatcher::DYNAMIC_COMPOUND)))
                 {
-                    m_shapeCastFuncs.m_table[i][Dispatcher::DYNAMIC_COMPOUND] = hknpCastShapeFuncs_castShapeFunc_hknpDynamicCompoundShape_Workshop;
+                    m_shapeCastDispatchTable.m_table[i][Dispatcher::DYNAMIC_COMPOUND] = hknpCastShapeFuncs_castShapeFunc_hknpDynamicCompoundShape_Workshop;
                 }
             }
         }
-        _initializeUnwrapShapeCastFunctions(enabledTypes, m_shapeCastFuncs);
+        _initializeUnwrapShapeCastFunctions(enabledTypes, m_shapeCastDispatchTable);
     }
     static bool isEnabled(hkUint32 enabledTypes, hkUint32 typeBits) { return (enabledTypes & typeBits) == typeBits; }
 
@@ -1045,7 +1045,7 @@ void CreateDropProxy(const DropBodyArena& arDropBodyA, bool abCastUpward, float 
                     hknpCompoundShapeCinfo csInfo;
                     csInfo.m_instances = shapeInstanceA.begin();
                     csInfo.m_numInstances = shapeInstanceA.getSize();
-                    csInfo.m_instanceCapacity = shapeInstanceA.getSize();
+                    csInfo.m_capacity = shapeInstanceA.getSize();
                     if (!arDropProxyA[uiIndex])
                         arDropProxyA[uiIndex] = new hknpDynamicCompoundShape(csInfo);
                     else

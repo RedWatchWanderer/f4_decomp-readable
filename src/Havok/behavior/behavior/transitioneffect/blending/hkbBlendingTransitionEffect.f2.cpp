@@ -47,11 +47,11 @@ public:
     hkVector4f m_toRot;                              // 0xf0
     hkVector4f m_lastPos;                            // 0x100
     hkVector4f m_lastRot;                            // 0x110
-    uint64_t m_poseItems;                            // 0x120
+    uint64_t m_characterPoseAtBeginningOfTransition_m_data;                            // 0x120
     uint64_t m_poseSize;                             // 0x128
     float m_timeRemaining;                           // 0x130
     float m_timeInTransition;                        // 0x134
-    int8_t m_toGeneratorSelfTransitionMode;          // 0x138
+    int8_t m_toGeneratorSelfTranstitionMode;          // 0x138
     bool m_initializeCharacterPose;                  // 0x139
     bool m_alignThisFrame;                           // 0x13a
     bool m_alignmentFinished;                        // 0x13b
@@ -95,15 +95,15 @@ struct hkbCharacterSetupData {
   char pad0[0x34];
   short m_poseOffset;
 };
-struct hkbCharacterAnimInfo {
+struct hkbCharacterSetup {
   char pad[0x20];
-  hkaSkeleton *m_skeleton;
+  hkaSkeleton *m_animationSkeleton;
 };
 struct hkbCharacterData {
   char pad0[0x30];
   hkbCharacterSetupData **m_setup;
   char pad1[0x40];
-  hkbCharacterAnimInfo *m_anim;
+  hkbCharacterSetup *m_anim;
 };
 class hkbContext {
 public:
@@ -138,7 +138,7 @@ void hkbBlendingTransitionEffect::update(const hkbContext &context,
   m_timeInTransition += timestep;
   m_timeRemaining -= timestep;
   if (m_initializeCharacterPose && m_characterPoseAtBeginningOfTransition.getSize() == 0) {
-    int numBones = context.m_character->m_anim->m_skeleton->m_bones.getSize();
+    int numBones = context.m_character->m_anim->m_animationSkeleton->m_bones.getSize();
     m_characterPoseAtBeginningOfTransition.reserveExactly(numBones);
     m_characterPoseAtBeginningOfTransition.append(
         reinterpret_cast<const hkQsTransformf *>(
@@ -277,11 +277,11 @@ namespace ns_hkbBlendingTransitionEffect_hasToGeneratorBeenActivatedInThisFrame 
 struct hkbBlendingTransitionEffect
 {
     uint8_t unknown000[0x134];
-    float timeInTransition;
+    float m_timeInTransition;
 };
 
 bool hkbBlendingTransitionEffect_hasToGeneratorBeenActivatedInThisFrame(const hkbBlendingTransitionEffect* object)
 {
-    return object->timeInTransition == 0.0f;
+    return object->m_timeInTransition == 0.0f;
 }
 }   // namespace ns_hkbBlendingTransitionEffect_hasToGeneratorBeenActivatedInThisFrame

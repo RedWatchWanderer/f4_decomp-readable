@@ -112,10 +112,10 @@ bool BGSProcedureFind_lambda_3917b636_operator_call(lambda_3917b636* key, layout
 namespace ns_BGSProcedureFind_lambda_4b841932_operator_call {
 // A record whose top flag bits give its kind.
 struct Record {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 
@@ -129,10 +129,10 @@ bool BGSProcedureFind_lambda_4b841932_operator_call(void* unused, Record** aHand
 {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -161,14 +161,14 @@ struct Arg1;
 struct Arg1
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
+	unsigned __int64 rExecState;
 };
 
 void BGSProcedureBase_AllocateLocation(unsigned __int64, Arg1*, unsigned int, unsigned __int64);
 
 void BGSProcedureFind_InitExecState(unsigned __int64 auiArg0, Arg1* arContext)
 {
-	BGSProcedureBase_AllocateLocation(auiArg0, arContext, 0, arContext->u8 + 8);
+	BGSProcedureBase_AllocateLocation(auiArg0, arContext, 0, arContext->rExecState + 8);
 }
 
 // @f4 0x1406d1b90  shared/ai/BGSProcedureFind.cpp:138
@@ -294,7 +294,7 @@ inline void BSFixedString::Assign( const char* text )
 struct ProcedureFactoryTable // src: reasoned
 {
     uint8_t headerBytes[0x1818];
-    void*   entries;
+    void*   pTable;
 };
 
 template <class Key, class Base, unsigned int Capacity>
@@ -345,7 +345,7 @@ void RegisterProcedureFindFactory() // src: RTTI
         BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureFindParamTypes.data, 0 );
         uint32_t hash = crc;
         bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureFindParamTypes, &self, &existing ) )
+        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureFindParamTypes, &self, &existing ) )
         {
             BSTScatterTableBase_Rehash_IProcedure( table );
         }
@@ -381,13 +381,13 @@ void* BSTFactoryManager_GetFactory_IAIWorldLocation(void* a, void* b);
 
 struct State {
     void* unk00;
-    void* held;
+    void* pLocation;
 };
 
 // src: RTTI
 void BGSProcedureFindExecState_Unk2(State* self)
 {
-    void* obj = self->held;
+    void* obj = self->pLocation;
     if (obj) {
         void* result = (void *)(&((IAIWorldLocation *)obj)->QType());
         void* a = BSTSingletonImplicit_QInstance_IAIWorldLocation();
@@ -396,9 +396,9 @@ void BGSProcedureFindExecState_Unk2(State* self)
             void** vt2 = *(void***)b;
             ((void(__fastcall*)(void*, void*))vt2[2])(b, obj);
         }
-        self->held = nullptr;
+        self->pLocation = nullptr;
     } else {
-        self->held = nullptr;
+        self->pLocation = nullptr;
     }
 }
 
@@ -720,7 +720,7 @@ struct Part {
 // An object with an optional part at +0x8.  src: reasoned name
 struct Owner {
     char unknown000[0x8];
-    Part* part;
+    Part* pLocation;
 
     void BGSProcedureFindExecState_InitLoadGame(Arg* apLoadGameBuffer);
 };
@@ -728,8 +728,8 @@ struct Owner {
 // Forwards the argument to the part, if there is one.
 void Owner::BGSProcedureFindExecState_InitLoadGame(Arg* apLoadGameBuffer)
 {
-    if (part)
-        part->InitLoadGame(apLoadGameBuffer);
+    if (pLocation)
+        pLocation->InitLoadGame(apLoadGameBuffer);
 }
 
 // @f4 0x1406d2af0  game/ai/AIProcess.h:1380
@@ -825,10 +825,10 @@ struct Val {
     }
 };
 
-struct Entry {
-    const char* key;
-    Val* val;
-    Entry* next;
+struct BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr {
+    const char* Key;
+    Val* Value;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* pNext;
 };
 
 extern "C" {
@@ -836,45 +836,45 @@ extern "C" {
     void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, const char* key, uint32_t seed);
 }
 
-struct Table {
+struct BSTFactoryManager {
     uint8_t unk00[0x0c];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t sentinelIdx;
-    Entry* sentinel;
+    uint32_t Factories_uiSize;
+    uint32_t Factories_uiFree;
+    uint32_t Factories_uiLastFree;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTerminator;
     uint8_t unk20[0x1820 - 0x20];
-    Entry* entries;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTable;
 
-    Entry* Find(uint32_t h, const BSFixedString& key) {
-        Entry* res = 0;
-        if (entries) {
-            Entry* cur = &entries[h & (capacity - 1)];
-            if (cur && cur->next) {
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Find(uint32_t h, const BSFixedString& key) {
+        BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* res = 0;
+        if (Factories_pTable) {
+            BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* cur = &Factories_pTable[h & (Factories_uiSize - 1)];
+            if (cur && cur->pNext) {
                 do {
-                    if (cur->key == key.data) {
+                    if (cur->Key == key.data) {
                         res = cur;
                         break;
                     }
-                    cur = cur->next;
-                } while (cur && cur != sentinel);
+                    cur = cur->pNext;
+                } while (cur && cur != Factories_pTerminator);
             }
         }
         return res;
     }
 };
 
-extern "C" Table* BSTSingletonImplicit_QInstance_IProcedure();
+extern "C" BSTFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 
 // Looks up a named entry in the scatter table and destroys its bound object.
 // src: reasoned name
 void DestroyNamedEntry() {
-    Table* tbl = BSTSingletonImplicit_QInstance_IProcedure();
+    BSTFactoryManager* tbl = BSTSingletonImplicit_QInstance_IProcedure();
     const BSFixedString& k = BGSProcedureTyped_ProcedureTypeName_kProcedureFindParamTypes;
     uint32_t h;
     BSCRC32_GenerateCRC_uint64(&h, k.data, 0);
-    Entry* found = tbl->Find(h, k);
-    if (found && found->val) {
-        Obj* obj = found->val->GetObj();
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* found = tbl->Find(h, k);
+    if (found && found->Value) {
+        Obj* obj = found->Value->GetObj();
         if (obj) {
             obj->Destroy();
         }
@@ -1064,8 +1064,8 @@ class ContainerObjectLambda
 public:
     BSContainer::ForEachResult BGSProcedureFind_lambda_c4051fff_operator_call(const ContainerObject* apObject) const;
 
-    BGSInventoryItem& rScratchItem;
-    ValidateAndAddToObjectListFunctor& rFunctor;
+    BGSInventoryItem& ritem;
+    ValidateAndAddToObjectListFunctor& arFunctor;
 };
 
 // src: PC_PDB_2019 0x1406d31e0
@@ -1074,12 +1074,12 @@ BSContainer::ForEachResult ContainerObjectLambda::BGSProcedureFind_lambda_c4051f
     BSContainer::ForEachResult eResult = BSContainer::Continue;
     if (apContObj)
     {
-        BGSInventoryItem& rItem = rScratchItem;
+        BGSInventoryItem& rItem = ritem;
         const unsigned int uiCount = apContObj->uiCount;
         rItem.pObject = apContObj->pObject;
         if (rItem.pStackData)
             rItem.pStackData->iCount = uiCount < 1 ? 1 : uiCount;
-        eResult = rFunctor(rScratchItem);
+        eResult = arFunctor(ritem);
     }
     return eResult;
 }
@@ -1167,8 +1167,8 @@ class TESBoundObject;
 // An item in an inventory.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (16 bytes)
 struct BGSInventoryItem {
 
-    TESBoundObject* object;
-    void* stacks;
+    TESBoundObject* pObject;
+    void* spStackData;
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -1181,7 +1181,7 @@ struct ValidateAndAddToObjectListFunctor {
 
     BSContainer::ForEachResult operator()(BGSInventoryItem& item)
     {
-        TESBoundObject* object = item.object;
+        TESBoundObject* object = item.pObject;
         if (ValidateAndAddToObjectListFunctor_ValidateAndAddToObjectList(object, HasIndexedStackActivity(&item, 0)) && stopAtFirst) {
             return BSContainer::kStop;
         }
@@ -1222,7 +1222,7 @@ struct ReadLockGuard {
 struct Collection {
     char pad00[0x58];
     char items[0x20];             // 58
-    ReadWriteLock lock;  // 78
+    ReadWriteLock RWLock;  // 78
 
     void BGSInventoryList_ForEach_ValidateAndAddToObjectListFunctor(void* argument);
 };
@@ -1232,7 +1232,7 @@ void BSTArray_ForEach_ValidateAndAddToObjectListFunctor(void* items, void* argum
 // Run BSTArray_ForEach_ValidateAndAddToObjectListFunctor on the items under the read lock.
 void Collection::BGSInventoryList_ForEach_ValidateAndAddToObjectListFunctor(void* argument)
 {
-    ReadLockGuard guard(&lock);
+    ReadLockGuard guard(&RWLock);
     BSTArray_ForEach_ValidateAndAddToObjectListFunctor(items, argument);
 }
 
@@ -1266,7 +1266,7 @@ public:
     uint64_t pCandidateRef;
     uint64_t rPackTarget;
     uint64_t rObjectList;
-    uint8_t flag;
+    uint8_t bStopAfterFirstFind;
 };
 
 struct TESContainer {
@@ -1276,8 +1276,8 @@ struct TESContainer {
 };
 
 struct Wrapper {
-    BGSInventoryItem* context;
-    ValidateAndAddToObjectListFunctor* state;
+    BGSInventoryItem* ritem;
+    ValidateAndAddToObjectListFunctor* arFunctor;
 };
 
 bool HasIndexedStackActivity(const void* apContext, unsigned int auiFlags);
@@ -1289,7 +1289,7 @@ struct Visitor {
     {
         uint32_t result = 1;
         if (element != 0) {
-            BGSInventoryItem* ctx = captures->context;
+            BGSInventoryItem* ctx = captures->ritem;
             TESBoundObject* pointer = element->pObj;
             uint32_t value = element->i_count;
             ctx->pObject = pointer;
@@ -1298,11 +1298,11 @@ struct Visitor {
                 uint32_t limited = value < 1u ? 1u : value;
                 holder->uiCount = limited;
             }
-            BGSInventoryItem* ctx2 = captures->context;
-            ValidateAndAddToObjectListFunctor* state = captures->state;
+            BGSInventoryItem* ctx2 = captures->ritem;
+            ValidateAndAddToObjectListFunctor* state = captures->arFunctor;
             TESBoundObject* current = ctx2->pObject;
             bool check = HasIndexedStackActivity(ctx2, 0);
-            if (!state->ValidateAndAddToObjectList(current, check) || state->flag == 0)
+            if (!state->ValidateAndAddToObjectList(current, check) || state->bStopAfterFirstFind == 0)
                 result = 1;
             else
                 result = 0;
@@ -1439,7 +1439,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray  params;  // 08
+    ParameterArray  Parameters;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -1519,17 +1519,17 @@ namespace ns_ValidateAndAddToObjectListFunctor_operator_call {
 extern "C" uint8_t BGSInventoryItem_IsEquipped_uint(void* self, uint32_t flags);
 extern "C" bool ValidateAndAddToObjectListFunctor_ValidateAndAddToObjectList(void* self, void* a, uint8_t b);
 
-struct Cls {
+struct ValidateAndAddToObjectListFunctor {
     uint8_t unk00[0x20];
-    uint8_t f20;
+    uint8_t bStopAfterFirstFind;
 };
 
-extern "C" uint32_t ValidateAndAddToObjectListFunctor_operator_call(Cls* self, BGSInventoryItem* arItem)
+extern "C" uint32_t ValidateAndAddToObjectListFunctor_operator_call(ValidateAndAddToObjectListFunctor* self, BGSInventoryItem* arItem)
 {
     void* rbx = arItem->pObject;
     uint8_t al = BGSInventoryItem_IsEquipped_uint(arItem, 0);
     if (ValidateAndAddToObjectListFunctor_ValidateAndAddToObjectList(self, rbx, al)) {
-        if (self->f20 != 0) {
+        if (self->bStopAfterFirstFind != 0) {
             return BSContainer::Stop;
         }
     }
@@ -1899,37 +1899,37 @@ void BGSProcessContext::SetContinueProcessing(bool abContinue)
 // An object with a byte field at 0x32; the words below it are not read here.
 struct SetterTarget
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t rProcessingActor;
+    uint64_t pQuest;
+    uint64_t PackageData;
+    uint64_t rActorPackage;
+    uint64_t rVisitor;
     uint64_t unk28;
     uint16_t unk30;
-    uint8_t value;   // 0x32
+    uint8_t bContinueProcessing;   // 0x32
 };
 
 // Stores a byte into the object's field at 0x32.
 void BGSProcessParams_SetContinueProcessing(SetterTarget* target, uint8_t abContinue)
 {
-    target->value = abContinue;
+    target->bContinueProcessing = abContinue;
 }
 
 // @f4 0x1406d3c00  shared/ai/BGSProcedureFind.cpp:254
 // An object with a byte field at 0x20; the words below it are not read here.
 struct ByteFieldObject
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint8_t value;   // 0x20
+    uint64_t rActor;
+    uint64_t pCandidateRef;
+    uint64_t rPackTarget;
+    uint64_t rObjectList;
+    uint8_t bStopAfterFirstFind;   // 0x20
 };
 
 // Stores a byte into the object's field at 0x20.
 void ValidateAndAddToObjectListFunctor_SetStopAfterFirstFind(ByteFieldObject* target, uint8_t abSetting)
 {
-    target->value = abSetting;
+    target->bStopAfterFirstFind = abSetting;
 }
 
 // @f4 0x142a59d80  bsmain/bspointerhandlemanager.h:615

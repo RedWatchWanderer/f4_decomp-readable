@@ -280,7 +280,7 @@ __m128 hkMath_cos_hknpConvexShape(float r)
 
 // @f4 0x14164d000  Havok/common/base/math/vector/mx/hkmxvectorfutil.inl:1154
 struct Matrix4 {
-    __m128 rows[4];
+    __m128 m_vec[4];
 };
 
 __forceinline __m128 Transform(const __m128& v, const __m128& a0, const __m128& a1, const __m128& a2) {
@@ -289,17 +289,17 @@ __forceinline __m128 Transform(const __m128& v, const __m128& a0, const __m128& 
 
 // out = rows of b transformed by the 3x3 part of a.
 void hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirectionH_hknpConvexShape(const Matrix4* a, const Matrix4* b, Matrix4* out) {
-    __m128 a0 = a->rows[0];
-    __m128 a1 = a->rows[1];
-    __m128 a2 = a->rows[2];
-    __m128 b0 = b->rows[0];
-    __m128 b1 = b->rows[1];
-    __m128 b2 = b->rows[2];
-    __m128 b3 = b->rows[3];
-    out->rows[0] = Transform(b0, a0, a1, a2);
-    out->rows[1] = Transform(b1, a0, a1, a2);
-    out->rows[2] = Transform(b2, a0, a1, a2);
-    out->rows[3] = Transform(b3, a0, a1, a2);
+    __m128 a0 = a->m_vec[0];
+    __m128 a1 = a->m_vec[1];
+    __m128 a2 = a->m_vec[2];
+    __m128 b0 = b->m_vec[0];
+    __m128 b1 = b->m_vec[1];
+    __m128 b2 = b->m_vec[2];
+    __m128 b3 = b->m_vec[3];
+    out->m_vec[0] = Transform(b0, a0, a1, a2);
+    out->m_vec[1] = Transform(b1, a0, a1, a2);
+    out->m_vec[2] = Transform(b2, a0, a1, a2);
+    out->m_vec[3] = Transform(b3, a0, a1, a2);
 }
 
 // @f4 0x14164d0f0  Havok/physics/physics/collide/shape/convex/hknpConvexShape.cpp:49
@@ -591,8 +591,8 @@ public:
 
     void* m_field0;
     void* m_field1;
-    void* m_field2;
-    hkRefCountedProperties* m_field3;
+    void* m_userData;
+    hkRefCountedProperties* m_properties;
     void* m_field4;
     hkRelArray m_vertices;
 };
@@ -685,7 +685,7 @@ struct FilterInput {
     hkUint64 m_body;
     hkUint64 m_rootShape;
     hkUint64 m_parentShape;
-    hkUint32 m_shapeKeyPath;
+    hkUint32 m_shapeKey;
     unsigned char pad2c[4];
     const void* m_shape;
 };
@@ -749,7 +749,7 @@ void hknpScaledConvexShapeBase::hknpConvexShape_queryAabbImpl(hknpCollisionQuery
     shapeFilterInputA.m_body = *(const hkUint64*)&queryShapeInfo;
     shapeFilterInputA.m_rootShape = *(const hkUint64*)((const char*)&queryShapeInfo + 8);
     shapeFilterInputA.m_parentShape = *(const hkUint64*)((const char*)&queryShapeInfo + 0x10);
-    shapeFilterInputA.m_shapeKeyPath = *(const hkUint32*)((const char*)&queryShapeInfo + 0x18);
+    shapeFilterInputA.m_shapeKey = *(const hkUint32*)((const char*)&queryShapeInfo + 0x18);
     shapeFilterInputA.m_shape = 0;
 
     shapeFilterInputB.m_materialId = targetShapeFilterData.m_materialId;
@@ -758,7 +758,7 @@ void hknpScaledConvexShapeBase::hknpConvexShape_queryAabbImpl(hknpCollisionQuery
     shapeFilterInputB.m_body = *(const hkUint64*)&targetShapeInfo;
     shapeFilterInputB.m_rootShape = *(const hkUint64*)((const char*)&targetShapeInfo + 8);
     shapeFilterInputB.m_parentShape = *(const hkUint64*)((const char*)&targetShapeInfo + 0x10);
-    shapeFilterInputB.m_shapeKeyPath = *(const hkUint32*)((const char*)&targetShapeInfo + 0x18);
+    shapeFilterInputB.m_shapeKey = *(const hkUint32*)((const char*)&targetShapeInfo + 0x18);
     shapeFilterInputB.m_shape = this;
 
     if (!dispatcher->isCollisionEnabled(5, true, shapeFilterInputA, shapeFilterInputB))
@@ -1009,7 +1009,7 @@ void hknpConvexShape::buildMassProperties(const MassConfig& massConfig, hkDiagon
 // @f4 0x141651250  Havok/physics/physics/collide/shape/convex/hknpConvexShape.cpp:80
 namespace ns_hknpConvexShape_buildSurfaceGeometry {
 struct BuildConfig {
-    unsigned int flags;
+    unsigned int m_enum;
 };
 
 struct Geometry {

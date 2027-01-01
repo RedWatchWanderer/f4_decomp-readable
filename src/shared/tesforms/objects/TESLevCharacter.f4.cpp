@@ -104,36 +104,36 @@ inline MemoryManager& MemoryManager::GetSingleton()
 // One slot of the table (24 bytes; the array keeps its count in front, so the slot has a destructor).
 struct TESLeveledList_AllocateNewLeveledListArray_Slot
 {
-    TESLeveledList_AllocateNewLeveledListArray_Slot() : unk00(NULL), unk08(NULL), unk10(0x10001), unk14(0) {}
+    TESLeveledList_AllocateNewLeveledListArray_Slot() : pForm(NULL), pItemExtra(NULL), unk10(0x10001), cChanceNone(0) {}
     ~TESLeveledList_AllocateNewLeveledListArray_Slot() {}
 
     static void* operator new[](size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
     static void  operator delete[](void*) {}
 
-    void*    unk00;
-    void*    unk08;
+    void*    pForm;
+    void*    pItemExtra;
     uint32_t unk10;
-    uint8_t  unk14;
+    uint8_t  cChanceNone;
 };
 
 // Reasoned: allocates the slot table on first use.
 struct TESLeveledList_AllocateNewLeveledListArray_Table
 {
     uint8_t             unk00[0x18];
-    TESLeveledList_AllocateNewLeveledListArray_Slot* slots;     // 0x18
+    TESLeveledList_AllocateNewLeveledListArray_Slot* pLeveledListA;     // 0x18
     uint8_t             unk20[9];
-    uint8_t             slotCount; // 0x29
+    uint8_t             ucBaseListCount; // 0x29
 
     void TESLeveledList_AllocateNewLeveledListArray(uint8_t count);
 };
 
 void TESLeveledList_AllocateNewLeveledListArray_Table::TESLeveledList_AllocateNewLeveledListArray(uint8_t count)
 {
-    if (!slots)
+    if (!pLeveledListA)
     {
-        slots = new TESLeveledList_AllocateNewLeveledListArray_Slot[count];
-        memset(slots, 0, count * sizeof(TESLeveledList_AllocateNewLeveledListArray_Slot));
-        slotCount = count;
+        pLeveledListA = new TESLeveledList_AllocateNewLeveledListArray_Slot[count];
+        memset(pLeveledListA, 0, count * sizeof(TESLeveledList_AllocateNewLeveledListArray_Slot));
+        ucBaseListCount = count;
     }
 }
 

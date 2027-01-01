@@ -40,7 +40,7 @@ public:
         return invInertia.getComponent<3>();
     }
 
-    hkVector4f       m_centerOfMass;      // 0x00
+    hkVector4f       m_centerOfMassAndMassFactor;      // 0x00
     hkQuaternionf    m_orientation;       // 0x10
     hkHalf           m_inverseInertia[4]; // 0x20
     unsigned char    unk28[0x18];
@@ -99,10 +99,10 @@ class hknpVehicleInstance : public hkReferencedObject
 public:
 
     // src: PC_PDB_2019 (kept copy 0x141f95060)
-    const hkTransformf& getChassisTransform() const { return m_world->getBody(m_body).getTransform(); }
+    const hkTransformf& getChassisTransform() const { return m_world->getBody(m_bodyId).getTransform(); }
 
     hkUlong          m_userData;             // 0x10 (hknpAction)
-    hknpBodyId       m_body;                 // 0x18
+    hknpBodyId       m_bodyId;                 // 0x18
     hknpWorld*       m_world;                // 0x20
     hknpVehicleData* m_data;                 // 0x28
 };
@@ -146,7 +146,7 @@ void hknpVehicleDefaultAerodynamics::calcAerodynamics(const hkReal deltaTime, co
 
     // Q14: the body of hknpVehicleInstance::getChassisMotion (kept copy 0x141f94fd0) written out: the game inlines it
     // here, a one-file /Ob1 build keeps the call
-    const hknpBody& chassis = vehicle->m_world->getBody(vehicle->m_body);
+    const hknpBody& chassis = vehicle->m_world->getBody(vehicle->m_bodyId);
     const hknpMotion& motion = vehicle->m_world->getMotion(chassis.m_motionId);
     const hkSimdFloat32 forwardVelocity = forwardDir.dot<3>(motion.getLinearVelocity());
 
@@ -193,15 +193,15 @@ float hknpVehicleDefaultAerodynamics::calcAerodynamicDrag(float forwardSpeed) co
 struct RatioSource
 {
     unsigned char m_state[0x10];
-    float m_a;
-    float m_b;
+    float m_airDensity;
+    float m_frontalArea;
     unsigned char m_gap[4];
-    float m_c;
+    float m_liftCoefficient;
 };
 
 float hknpVehicleDefaultAerodynamics_calcAerodynamicLift(const RatioSource* self, float x)
 {
-    return self->m_a * 0.5f * self->m_c * self->m_b * x * x;
+    return self->m_airDensity * 0.5f * self->m_liftCoefficient * self->m_frontalArea * x * x;
 }
 
 // @f4 0x141f95a50  Havok/physics/physics/extensions/vehicle/aerodynamics/hknpVehicleAerodynamics.h:48
@@ -210,14 +210,14 @@ struct Object;
 struct Object
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
 };
 
 extern unsigned char hknpVehicleAerodynamics_vftable[];
 
 Object* hknpVehicleAerodynamics_ctor_hknpVehicleDefaultAerodynamics(Object* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hknpVehicleAerodynamics_vftable;
     return apArg1;
 }

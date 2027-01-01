@@ -28,10 +28,10 @@ namespace hkBlockStreamBase
 class Writer
 {
 public:
-    void* m_blockAllocator;        // 0x00
+    void* m_blockStream;        // 0x00
     void* m_currentBlock;          // 0x08 Block*
-    int m_currentBlockOffset;      // 0x10
-    int m_currentBlockEntryCount;  // 0x14
+    int m_currentByteLocation;      // 0x10
+    int m_currentBlockNumElems;  // 0x14
 
 protected:
     void* allocateAndAccessNewBlock();
@@ -54,7 +54,7 @@ public:
 void hknpSignedDistanceFieldCollisionCache::construct(hknpWorld const& world, hknpBody const& bodyA, hknpBody const& bodyB, hknpCollisionCacheWriter* cacheWriterInOut)
 {
     hkBlockStreamBase::Writer* writer = &cacheWriterInOut->m_writer;
-    int offset = writer->m_currentBlockOffset;
+    int offset = writer->m_currentByteLocation;
     int nextOffset = offset + 0x50;
     void* __restrict dst;
     if (nextOffset <= 0xfe0)
@@ -72,8 +72,8 @@ void hknpSignedDistanceFieldCollisionCache::construct(hknpWorld const& world, hk
     *(unsigned int*)((unsigned char*)dst + 8) = 0x505;
     *(unsigned int*)((unsigned char*)dst + 0xc) = 0;
     unsigned int idB = bodyB.m_id.m_value;
-    writer->m_currentBlockOffset += 0x50;
-    ++writer->m_currentBlockEntryCount;
+    writer->m_currentByteLocation += 0x50;
+    ++writer->m_currentBlockNumElems;
     unsigned int* pB = (unsigned int*)dst + 1;
     *pB = idB;
     *(void**)((unsigned char*)dst + 0x20) = 0;

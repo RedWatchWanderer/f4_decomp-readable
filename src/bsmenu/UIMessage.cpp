@@ -34,7 +34,7 @@ class BSFixedString
 {
 public:
     ~BSFixedString();
-    void* data;
+    void* pData;
 };
 
 // src: RTTI
@@ -44,13 +44,13 @@ public:
     void UIMessage_dtor(); // destructor
 
     void**        vtable; // 0x00
-    BSFixedString menu;   // 0x08
+    BSFixedString Menu;   // 0x08
 };
 
 void UIMessage::UIMessage_dtor()
 {
     vtable = UIMessage_vftable;
-    menu.~BSFixedString();
+    Menu.~BSFixedString();
 }
 }   // namespace ns_UIMessage_dtor
 
@@ -60,17 +60,17 @@ struct Object;
 struct Object
 {
 	char pad00[0x8];
-	Member8_Object k8;
-	unsigned int u10;
+	Member8_Object Menu;
+	unsigned int eType;
 };
 
 unsigned __int64 BSFixedString_operator_assign(void*);
 
 void UIMessage_SetMenuAndType(Object* apThis, void*, unsigned int aeType)
 {
-	unsigned __int64 r0 = BSFixedString_operator_assign(&apThis->k8);
+	unsigned __int64 r0 = BSFixedString_operator_assign(&apThis->Menu);
 	unsigned __int64 v0 = r0;
-	apThis->u10 = (unsigned int)aeType;
+	apThis->eType = (unsigned int)aeType;
 }
 
 // @f4 0x1420502b0  bsmenu/UIMessage.cpp:27

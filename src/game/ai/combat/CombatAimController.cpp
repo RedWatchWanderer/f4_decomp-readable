@@ -257,20 +257,20 @@ struct CombatAimController {
     void CombatAimController_SetAim(const NiPoint3& position);
 
     uint8_t unk00[0x18];
-    NiPoint3 position;
+    NiPoint3 AimLocation;
     uint8_t unk24[0x10];
-    volatile uint32_t flags;
+    volatile uint32_t Flags;
     float UpdateTimer_fStartTime;
     float UpdateTimer_fTargetTime;
 };
 
 // Sets a new target position and restarts the timer.
 void CombatAimController::CombatAimController_SetAim(const NiPoint3& arAimLocation) {
-    position = arAimLocation;
+    AimLocation = arAimLocation;
     float now = AITimer_fTimer;
     UpdateTimer_fTargetTime = 0.0f;
     UpdateTimer_fStartTime = now;
-    flags |= 1;
+    Flags |= 1;
 }
 }   // namespace ns_CombatAimController_SetAim
 
@@ -288,19 +288,19 @@ public:
     unsigned int unk0c;
     unsigned int unk10;
     unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
-    unsigned int unk20;
-    unsigned int unk24;
-    unsigned int unk28;
-    unsigned int unk2c;
-    unsigned int unk30;
-    unsigned int flags;
+    unsigned int AimLocation_x;
+    unsigned int AimLocation_y;
+    unsigned int AimLocation_z;
+    unsigned int hTarget;
+    unsigned int ePriority;
+    unsigned int eCurrentPriority;
+    unsigned int uiOwnerID;
+    unsigned int Flags;
 };
 
 void FlagWordHolder::CombatAimController_ClearAim()
 {
-    flags &= 0xfffffffe;
+    Flags &= 0xfffffffe;
 }
 
 // @f4 0x140fef520  game/ai/combat/CombatAimController.cpp:210
@@ -385,8 +385,8 @@ public:
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceState[0xb8 - 0x30];
-  TESObjectCELL *parentCell;
-  char transformState[0x10];
+  TESObjectCELL *pParentCell;
+  char data_Angle[0x10];
 };
 enum DETECTION_PRIORITY { DETECTION_PRIORITY_LOW = 0, DETECTION_PRIORITY_HIGH = 3 };
 class Actor : public TESObjectREFR {
@@ -455,28 +455,28 @@ struct ActorSource {
   ActorSource(Actor *ptr, ActorHandle h) throw()
       : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &source) throw() {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(const ActorSource &source) throw() {
     if (source.handle.value) {
-      ActorManager::GetSmartPointer(source.handle, held);
-      actor = held.ptr;
+      ActorManager::GetSmartPointer(source.handle, spObject);
+      pObject = spObject.ptr;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
 class CombatTargetPtr {
 public:
-  NiPointer<TESObjectREFR> held;
-  TESObjectREFR *ref;
+  NiPointer<TESObjectREFR> spObject;
+  TESObjectREFR *pObject;
   Actor *pActor;
   CombatTargetPtr(const CombatTargetPtrProxy &) throw();
 };
 struct CombatController {
   char controllerData[0x48];
-  CombatState *pTargetInfo;
+  CombatState *pCombatState;
   char moreData[0x18];
   ActorHandle hAttacker;
   unsigned hTarget;
@@ -505,14 +505,14 @@ public:
 bool CombatAimController::HasTargetLOS() const {
   bool bresult;
   if (hTarget && !(pCombatController && pCombatController->hTarget == hTarget)) {
-    ActorRef spattacker(GetAttacker());
+    CombatHandlePtr_Actor spattacker(GetAttacker());
     CombatTargetPtr sptarget(GetTarget());
-    if (spattacker.actor && sptarget.ref && sptarget.pActor)
-      bresult = spattacker.actor->Request360LOS(sptarget.pActor, DETECTION_PRIORITY_HIGH);
+    if (spattacker.pObject && sptarget.pObject && sptarget.pActor)
+      bresult = spattacker.pObject->Request360LOS(sptarget.pActor, DETECTION_PRIORITY_HIGH);
     else
       bresult = true;
   } else {
-    bresult = pCombatController->pTargetInfo->bTarget360LOS;
+    bresult = pCombatController->pCombatState->bTarget360LOS;
   }
   return bresult;
 }
@@ -570,7 +570,7 @@ public:
 };
 
 // Attacker handle with its cached smart pointer.  // src: PDB 1.10.155
-struct CombatHandlePtrActor
+struct CombatHandlePtr_Actor
 {
     Actor* spObject;
     Actor* pObject;
@@ -620,7 +620,7 @@ bool CombatAimController::IsTargetObstructed() const  // src: PC_PDB_2019 0x140f
     }
     else
     {
-        CombatHandlePtrActor spattacker;
+        CombatHandlePtr_Actor spattacker;
         Actor* heldActor = nullptr;
         AttackerProxy* pProxy;
         if (pCombatController != nullptr)
@@ -688,22 +688,22 @@ namespace ns_CombatAimController_GetTargetLastVisibleLocation {
 struct NiRefObject {
   virtual ~NiRefObject();
   virtual void destroy();
-  volatile long count;
+  volatile long m_uiRefCount;
   void release() {
-    if (!(_InterlockedDecrement(&count) & 0x3ff))
+    if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
       destroy();
   }
 };
 struct AITimeStamp {
-  float time;
+  float fTimeStamp;
 };
 enum DETECTION_PRIORITY { DETECTION_PRIORITY_COMBAT = 3 };
 class DetectionState {
 public:
   char stateData[0x1c];
-  NiPoint3 location;
+  NiPoint3 LastVisibleLocation;
   char timeData[0x18];
-  AITimeStamp fLastSeenTime;
+  AITimeStamp fLast360LOSTimeStamp;
 };
 class TESObjectREFR {
 public:
@@ -733,28 +733,28 @@ struct ActorSource {
   ActorSource(Actor *a, const ActorHandle &h)
       : direct(a), handle(a ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  Actor *held;
-  Actor *actor;
-  ActorRef(const ActorSource &source) : held(0) {
+struct CombatHandlePtr_Actor {
+  Actor *spObject;
+  Actor *pObject;
+  CombatHandlePtr_Actor(const ActorSource &source) : spObject(0) {
     if (source.handle) {
-      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle.value, held);
-      actor = held;
+      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle.value, spObject);
+      pObject = spObject;
     } else
-      actor = source.direct;
+      pObject = source.direct;
   }
 };
 class CombatTargetPtr {
 public:
-  TESObjectREFR *held, *ref;
+  TESObjectREFR *spObject, *pObject;
   Actor *pActor;
   CombatTargetPtr(const CombatTargetPtrProxy &);
 
 };
 struct CombatState {
   char stateData[0x3c];
-  NiPoint3 lastVisibleLocation;
-  AITimeStamp fLastVisibleTimeStamp;
+  NiPoint3 TargetLastVisibleLocation;
+  AITimeStamp fTargetLastSeenTimeStamp;
 };
 struct CombatController {
   char controllerData[0x48];
@@ -786,7 +786,7 @@ public:
 extern const float fCombatAimLastSeenLocationTimeLimit_uValue_str;
 extern float AITimer_fTimer;
 static inline bool IsStale(AITimeStamp stamp) {
-  return AITimer_fTimer - stamp.time >= fCombatAimLastSeenLocationTimeLimit_uValue_str;
+  return AITimer_fTimer - stamp.fTimeStamp >= fCombatAimLastSeenLocationTimeLimit_uValue_str;
 }
 // src: PC_PDB_2019 0x140ff01f0
 bool CombatAimController::GetTargetLastVisibleLocation(
@@ -794,27 +794,27 @@ bool CombatAimController::GetTargetLastVisibleLocation(
   bool found = false;
   if (!hTarget || (pCombatController && pCombatController->hTarget == hTarget)) {
     CombatState *state = pCombatController->pCombatState;
-    if (!IsStale(state->fLastVisibleTimeStamp)) {
-      arLocation = state->lastVisibleLocation;
+    if (!IsStale(state->fTargetLastSeenTimeStamp)) {
+      arLocation = state->TargetLastVisibleLocation;
       found = true;
     }
   } else {
-    ActorRef spattacker(GetAttacker());
-    Actor *held = spattacker.held;
-    Actor *attacker = spattacker.actor;
+    CombatHandlePtr_Actor spattacker(GetAttacker());
+    Actor *held = spattacker.spObject;
+    Actor *attacker = spattacker.pObject;
     {
       CombatTargetPtr sptarget(GetTarget());
-      if (attacker && sptarget.ref) {
+      if (attacker && sptarget.pObject) {
         DetectionState *state = attacker->RequestDetectionState(
             sptarget.pActor, DETECTION_PRIORITY_COMBAT);
-        if (!sptarget.pActor || (state && !IsStale(state->fLastSeenTime))) {
-          arLocation = state ? state->location : sptarget.ref->location;
+        if (!sptarget.pActor || (state && !IsStale(state->fLast360LOSTimeStamp))) {
+          arLocation = state ? state->LastVisibleLocation : sptarget.pObject->location;
           found = true;
         }
       }
-      if (sptarget.held) {
-        sptarget.held->handle.release();
-        held = spattacker.held;
+      if (sptarget.spObject) {
+        sptarget.spObject->handle.release();
+        held = spattacker.spObject;
       }
     }
     if (held)
@@ -948,35 +948,35 @@ void CombatController_AddAimController(CombatController* controller, CombatAimCo
 class CombatAimController : public NiRefObject {
 public:
     CombatAimController(const CombatAimController& other) throw()
-        : combatController(other.combatController),
-          aimLocation(other.aimLocation),
-          target(other.target),
-          priority(other.priority),
-          currentPriority(other.currentPriority),
-          ownerID(other.ownerID),
-          flags(other.flags),
-          updateTimer(other.updateTimer)
+        : pCombatController(other.pCombatController),
+          AimLocation(other.AimLocation),
+          hTarget(other.hTarget),
+          ePriority(other.ePriority),
+          eCurrentPriority(other.eCurrentPriority),
+          uiOwnerID(other.uiOwnerID),
+          Flags(other.Flags),
+          UpdateTimer(other.UpdateTimer)
     {
     }
 
     CombatAimController* Clone();
 
-    CombatController* combatController;
-    NiPoint3 aimLocation;
-    uint32_t target;
-    uint32_t priority;
-    uint32_t currentPriority;
-    uint32_t ownerID;
-    uint32_t flags;
-    uint64_t updateTimer;
+    CombatController* pCombatController;
+    NiPoint3 AimLocation;
+    uint32_t hTarget;
+    uint32_t ePriority;
+    uint32_t eCurrentPriority;
+    uint32_t uiOwnerID;
+    uint32_t Flags;
+    uint64_t UpdateTimer;
 };
 
 // Makes a copy of this controller and registers it with the same combat controller.
 CombatAimController* CombatAimController::Clone()
 {
     CombatAimController* paimController = new CombatAimController(*this);
-    if (paimController->combatController) {
-        CombatController_AddAimController(paimController->combatController, paimController);
+    if (paimController->pCombatController) {
+        CombatController_AddAimController(paimController->pCombatController, paimController);
     }
     return paimController;
 }
@@ -1093,20 +1093,20 @@ public:
     template <class T>
     void WriteValue(T aValue)
     {
-        const uint32_t uiSize = m_size + sizeof(T);
-        if (uiSize > m_capacity)
+        const uint32_t uiSize = iBufferPosition + sizeof(T);
+        if (uiSize > iBufferSize)
             ExpandBuffer(uiSize);
-        *(T*)(m_buffer + m_size) = aValue;
-        m_size = uiSize;
+        *(T*)(Buffer + iBufferPosition) = aValue;
+        iBufferPosition = uiSize;
     }
 
 protected:
     void ExpandBuffer(uint32_t auiSize);
 
 public:
-    char* m_buffer;         // 08
-    uint32_t m_capacity;    // 10
-    uint32_t m_size;        // 14
+    char* Buffer;         // 08
+    uint32_t iBufferSize;    // 10
+    uint32_t iBufferPosition;        // 14
 };
 
 // src: PC_PDB_2019
@@ -1220,7 +1220,7 @@ struct CombatAimController
     void* vtable;
     void* unknown08;
     CombatController* pCombatController;
-    uint8_t position[12];
+    uint8_t AimLocation[12];
     uint32_t hTarget;
     uint32_t ePriority;
     uint32_t eCurrentPriority;
@@ -1236,7 +1236,7 @@ void CombatAimController::CombatAimController_LoadGame(SaveStream* apLoadGameBuf
 {
     CombatObjectT_LoadGame_CombatObject(this, apLoadGameBuffer);
     pCombatController = 0;
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, position, 12, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, AimLocation, 12, 4);
     BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &hTarget);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &ePriority, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &eCurrentPriority, 4, 4);
@@ -1286,8 +1286,8 @@ extern "C" void CombatAimController_ctor(void* self, void* owner, int32_t mode);
 struct CombatTrackTargetAimController {
     void* vtable;           // 0x00
     uint8_t pad008[0x38];   // 0x08
-    float value;            // 0x40
-    uint8_t enabled;        // 0x44
+    float fMaxDistance;            // 0x40
+    uint8_t bTrackLastSeen;        // 0x44
 };
 
 // Builds the tracking aim controller.  src: reasoned name
@@ -1296,8 +1296,8 @@ CombatTrackTargetAimController* CombatTrackTargetAimController_ctor(CombatTrackT
 {
     CombatAimController_ctor(self, apCombatController, aePriority);
     self->vtable = CombatTrackTargetAimController_vftable;
-    self->value = afMaxDistance;
-    self->enabled = abTrackLastSeen;
+    self->fMaxDistance = afMaxDistance;
+    self->bTrackLastSeen = abTrackLastSeen;
     return self;
 }
 }   // namespace ns_CombatTrackTargetAimController_ctor
@@ -1331,14 +1331,14 @@ private:
 class CombatAimController : public NiRefObject {
 public:
     CombatAimController(const CombatAimController& other)
-        : NiRefObject(other), owner(other.owner), AimLocation_x(other.AimLocation_x), AimLocation_y(other.AimLocation_y),
+        : NiRefObject(other), pCombatController(other.pCombatController), AimLocation_x(other.AimLocation_x), AimLocation_y(other.AimLocation_y),
           AimLocation_z(other.AimLocation_z), hTarget_iBits(other.hTarget_iBits), ePriority(other.ePriority),
           eCurrentPriority(other.eCurrentPriority), uiOwnerID(other.uiOwnerID), Flags_Flags(other.Flags_Flags),
           unknown38(other.unknown38)
     {}
 
 protected:
-    AimControllerOwner* owner;
+    AimControllerOwner* pCombatController;
 
 private:
     uint32_t AimLocation_x;
@@ -1374,8 +1374,8 @@ CombatTrackTargetAimController* CombatTrackTargetAimController::Clone()
 
     void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(*this), 0, false);
     CombatTrackTargetAimController* clone = storage ? ::new (storage) CombatTrackTargetAimController(*this) : nullptr;
-    if (clone->owner) {
-        CombatController_AddAimController(clone->owner, clone);
+    if (clone->pCombatController) {
+        CombatController_AddAimController(clone->pCombatController, clone);
     }
     return clone;
 }
@@ -1441,7 +1441,7 @@ struct Member44_Object
 struct CombatTrackTargetAimController
 {
 	char pad00[0x40];
-	Member40_Object k40;
+	Member40_Object fMaxDistance;
 	Member44_Object k44;
 };
 
@@ -1451,7 +1451,7 @@ void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, uns
 void CombatTrackTargetAimController_LoadGame(CombatTrackTargetAimController* apThis, unsigned __int64 apLoadGameBuffer)
 {
 	CombatAimController_LoadGame();
-	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k40, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->fMaxDistance, 4, 4);
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k44, 1, 1);
 }
 }   // namespace ns_CombatTrackTargetAimController_LoadGame
@@ -1488,11 +1488,11 @@ public:
     uint64_t reserved4;
     uint64_t reserved5;
     uint32_t uiOwnerID;
-    uint32_t uiFlags;
+    uint32_t Flags;
     uint32_t UpdateTimer_fStartTime;
     uint32_t UpdateTimer_fTargetTime;
     float fMaxDistance;
-    uint8_t bFlag;
+    uint8_t bTrackLastSeen;
     uint8_t pad45[0x3];
     float fMinDistance;
 
@@ -1502,11 +1502,11 @@ public:
 CombatMeleeAimController* CombatMeleeAimController::CombatMeleeAimController_ctor(CombatController* apCombatController, uint32_t aePriority, float afMinDistance, float afMaxDistance)
 {
     CombatAimController_ctor(this, apCombatController, aePriority);
-    bFlag = 0;
+    bTrackLastSeen = 0;
     fMinDistance = afMinDistance;
     fMaxDistance = afMaxDistance;
     ((void**)this)[0] = CombatMeleeAimController_vftable;
-    uiFlags |= 0x804u;
+    Flags |= 0x804u;
     return this;
 }
 }   // namespace ns_CombatMeleeAimController_ctor
@@ -1519,7 +1519,7 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    volatile long handleRefCount;  // 08
+    volatile long m_uiRefCount;  // 08
 };
 
 // src: modding community (TESObjectREFR: its BSHandleRefObject base at +0x20)
@@ -1529,17 +1529,17 @@ struct MeleeReference {
 };
 
 // src: reasoned layout from CombatTargetPtr_ctor: the target (a held reference, then two plain pointers)
-struct MeleeTarget {
-    MeleeReference* held;      // 00 (holds a handle reference)
-    MeleeReference* actor;     // 08
-    MeleeReference* other;     // 10
+struct CombatTargetPtr {
+    MeleeReference* spObject;      // 00 (holds a handle reference)
+    MeleeReference* pObject;     // 08
+    MeleeReference* pActor;     // 10
 
     // src: modding community (the held reference released by hand)
     void Release() throw()
     {
-        if (held) {
-            NiRefObject* ref = &held->handleRef;
-            if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
+        if (spObject) {
+            NiRefObject* ref = &spObject->handleRef;
+            if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3FF) == 0) {
                 ref->DeleteThis();
             }
         }
@@ -1560,18 +1560,18 @@ public:
 };
 
 MeleeTargetData* CombatAimController_GetTarget(CombatMeleeAimController* controller, MeleeTargetData* data) throw();  // fills the target data; returns it
-void CombatTargetPtr_ctor(MeleeTarget* target, MeleeTargetData* data) throw();                                     // builds the target from it
+void CombatTargetPtr_ctor(CombatTargetPtr* target, MeleeTargetData* data) throw();                                     // builds the target from it
 
 // src: RTTI (slot 9 of CombatMeleeAimController's vtable); the function's name is not known. Builds the current
 // target and, when it has an actor, returns slot 8's answer for the actor's data at +0xD0; true otherwise.
 bool CombatMeleeAimController_CheckAim(CombatMeleeAimController* controller, void* arLocation)
 {
     MeleeTargetData data;
-    MeleeTarget sptarget;
+    CombatTargetPtr sptarget;
     CombatTargetPtr_ctor(&sptarget, CombatAimController_GetTarget(controller, &data));
     bool bresult;
-    if (sptarget.actor) {
-        bresult = controller->CheckAim(arLocation, reinterpret_cast<char*>(sptarget.actor) + 0xd0);
+    if (sptarget.pObject) {
+        bresult = controller->CheckAim(arLocation, reinterpret_cast<char*>(sptarget.pObject) + 0xd0);
     } else {
         bresult = true;
     }
@@ -1816,20 +1816,20 @@ struct CombatMeleeAimController
 struct Object2
 {
     uint8_t pad0[0x10];
-    void* m10;
-    int m18;
-    int m1c;
-    int m20;
-    int m24;
-    int m28;
-    int m2c;
-    int m30;
-    int m34;
+    void* pCombatController;
+    int AimLocation_x;
+    int AimLocation_y;
+    int AimLocation_z;
+    int hTarget;
+    int ePriority;
+    int eCurrentPriority;
+    int uiOwnerID;
+    int Flags;
     void* m38;
-    int m40;
-    uint8_t m44;
+    int fMaxDistance;
+    uint8_t bTrackLastSeen;
     uint8_t pad45[0x3];
-    int m48;
+    int fMinDistance;
 };
 
 CombatMeleeAimController* CombatMeleeAimController_Clone(Object2* apArg1)
@@ -1846,21 +1846,21 @@ CombatMeleeAimController* CombatMeleeAimController_Clone(Object2* apArg1)
         clone->m_uiRefCount = 0;
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
         clone->m0 = CombatAimController_vftable;
-        clone->pCombatController = apArg1->m10;
-        clone->AimLocation_x = apArg1->m18;
-        clone->AimLocation_y = apArg1->m1c;
-        clone->AimLocation_z = apArg1->m20;
-        clone->hTarget = apArg1->m24;
-        clone->ePriority = apArg1->m28;
-        clone->eCurrentPriority = apArg1->m2c;
-        clone->uiOwnerID = apArg1->m30;
-        clone->Flags = apArg1->m34;
+        clone->pCombatController = apArg1->pCombatController;
+        clone->AimLocation_x = apArg1->AimLocation_x;
+        clone->AimLocation_y = apArg1->AimLocation_y;
+        clone->AimLocation_z = apArg1->AimLocation_z;
+        clone->hTarget = apArg1->hTarget;
+        clone->ePriority = apArg1->ePriority;
+        clone->eCurrentPriority = apArg1->eCurrentPriority;
+        clone->uiOwnerID = apArg1->uiOwnerID;
+        clone->Flags = apArg1->Flags;
         clone->UpdateTimer = apArg1->m38;
         clone->m0 = CombatTrackTargetAimController_vftable;
-        clone->fMaxDistance = apArg1->m40;
-        clone->bTrackLastSeen = apArg1->m44;
+        clone->fMaxDistance = apArg1->fMaxDistance;
+        clone->bTrackLastSeen = apArg1->bTrackLastSeen;
         clone->m0 = CombatMeleeAimController_vftable;
-        clone->fMinDistance = apArg1->m48;
+        clone->fMinDistance = apArg1->fMinDistance;
         result = clone;
     }
     else
@@ -1887,22 +1887,22 @@ struct CombatMeleeAimController {
 
 struct BGSSaveGameBuffer {
     uint8_t unk00[8];
-    void* data;
-    uint32_t capacity;
-    uint32_t size;
+    void* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
 extern "C" void CombatMeleeAimController_SaveGame(CombatMeleeAimController* self, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatTrackTargetAimController_SaveGame(self);
     float value = self->fMinDistance;
-    uint32_t newSize = apSaveGameBuffer->size + 4;
-    if (newSize > apSaveGameBuffer->capacity) {
+    uint32_t newSize = apSaveGameBuffer->iBufferPosition + 4;
+    if (newSize > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
     }
-    uint32_t index = apSaveGameBuffer->size;
-    *reinterpret_cast<float*>(static_cast<uint8_t*>(apSaveGameBuffer->data) + index) = value;
-    apSaveGameBuffer->size = newSize;
+    uint32_t index = apSaveGameBuffer->iBufferPosition;
+    *reinterpret_cast<float*>(static_cast<uint8_t*>(apSaveGameBuffer->Buffer) + index) = value;
+    apSaveGameBuffer->iBufferPosition = newSize;
 }
 }   // namespace ns_CombatMeleeAimController_SaveGame
 
@@ -1928,7 +1928,7 @@ struct Member48_Object
 struct CombatMeleeAimController
 {
 	char pad00[0x40];
-	Member40_Object k40;
+	Member40_Object fMaxDistance;
 	Member44_Object k44;
 	Member48_Object k48;
 };
@@ -1939,7 +1939,7 @@ void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, uns
 void CombatMeleeAimController_LoadGame(CombatMeleeAimController* apThis, unsigned __int64 apLoadGameBuffer)
 {
 	CombatAimController_LoadGame();
-	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k40, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->fMaxDistance, 4, 4);
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k44, 1, 1);
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k48, 4, 4);
 }
@@ -2051,24 +2051,24 @@ struct CombatRange
 {
     bool InRangeSquared(float distSq, float radius) const
     {
-        float minDist = radius + fMin;
-        float maxDist = radius + fMax;
+        float minDist = radius + fMinRange;
+        float maxDist = radius + fMaxRange;
         return distSq >= minDist * minDist && distSq <= maxDist * maxDist;
     }
-    float fMin;     // 0xac
-    float fMax;     // 0xb0
+    float fMinRange;     // 0xac
+    float fMaxRange;     // 0xb0
 };
 
-struct ActorData
+struct CombatInventory
 {
     char pad00[0x1bc];
-    float fRadius;          // 0x1bc
+    float fActorExtents;          // 0x1bc
 };
 
 struct CombatActor
 {
     char pad00[0x50];
-    ActorData* pData;       // 0x50
+    CombatInventory* pData;       // 0x50
 };
 
 class CombatAimController
@@ -2125,9 +2125,9 @@ bool CombatProjectileAimController::CheckRange()
 {
     if (fTimeToUpdate < AITimer_fTimer)
         UpdateAim();
-    float factorExtents = pActor->pData->fRadius;
-    float maxDist = factorExtents + Range.fMax;
-    float minDist = factorExtents + Range.fMin;
+    float factorExtents = pActor->pData->fActorExtents;
+    float maxDist = factorExtents + Range.fMaxRange;
+    float minDist = factorExtents + Range.fMinRange;
     float distSq = AnticipatedLocation.GetSquaredDistance(TargetLocation);
     return distSq >= minDist * minDist && !(distSq > maxDist * maxDist);
 }
@@ -2178,7 +2178,7 @@ public:
     unsigned char pad3c[0x24];
     NiPoint3 range;
     unsigned char pad61[0xb];
-    unsigned char bounds[0x8];
+    unsigned char AnticipatedAimAngles[0x8];
     InterpValue value;
 };
 
@@ -2187,7 +2187,7 @@ void CombatProjectileAimController::CombatProjectileAimController_CheckFiringArc
     if (AITimer_fTimer > UpdateTimer_fStartTime) {
         Refresh();
     }
-    float fanticipatedHeading = range.ActorUtils_GetActorAimHeading(bounds);
+    float fanticipatedHeading = range.ActorUtils_GetActorAimHeading(AnticipatedAimAngles);
     value.CombatUtilities_CheckFiringArc(target, fanticipatedHeading, DEG_1_CombatAimController * afMaxAngle);
 }
 }   // namespace ns_CombatProjectileAimController_CheckFiringArc
@@ -2272,14 +2272,14 @@ public:
     void* unk78;
     void* unk80;
     uint32_t TargetLocation_z;
-    NiPoint3 aimOffset;  // 8C
+    NiPoint3 TargetLocationOffset;  // 8C
 };
 
 // src: RTTI (slot 6 of CombatProjectileAimController's vtable) and a reasoned name. Aims at the given point shifted by
 // the controller's aim offset, with no limit on the vertical spread.
 void AimAtOffset(CombatProjectileAimController* controller, void* arStance, void* arLocation, const NiPoint3& arTargetLocation)
 {
-    controller->CheckExactAim(arStance, arLocation, NiPoint3(0.0f, 0.0f, FLT_MAX), arTargetLocation + controller->aimOffset);
+    controller->CheckExactAim(arStance, arLocation, NiPoint3(0.0f, 0.0f, FLT_MAX), arTargetLocation + controller->TargetLocationOffset);
 }
 }   // namespace ns_CombatProjectileAimController_CheckAim_ActorStance_NiPoint3_CombatAimController_2
 
@@ -2316,12 +2316,12 @@ public:
     void Apply();
 
     char pad00[0x34];
-    unsigned int m_flags;   // +0x34
+    unsigned int Flags;   // +0x34
 };
 
 void FlagWordOwner::Apply()
 {
-    m_flags &= 0xffffffbf;
+    Flags &= 0xffffffbf;
 }
 
 // @f4 0x140ff2ff0  game/ai/combat/CombatAimController.cpp:1337
@@ -2449,22 +2449,22 @@ public:
       return;
     }
     const float x = point->x, y = point->y, z = point->z;
-    unsigned end = uiBufferPosition + size;
-    if (end > uiBufferSize) ExpandBuffer(end);
-    NiPoint3 *destination = reinterpret_cast<NiPoint3 *>(pBuffer + uiBufferPosition);
+    unsigned end = iBufferPosition + size;
+    if (end > iBufferSize) ExpandBuffer(end);
+    NiPoint3 *destination = reinterpret_cast<NiPoint3 *>(pBuffer + iBufferPosition);
     destination->x = x;
     destination->y = y;
     destination->z = z;
-    uiBufferPosition = end;
+    iBufferPosition = end;
   }
   template <class T> void SaveData(const T *apData, unsigned auiSize, unsigned aiUnusuedMetaDataArg = 0) {
     if (auiSize == sizeof(T)) {
       T value = *apData;
-      unsigned end = uiBufferPosition + sizeof(T);
-      if (end > uiBufferSize)
+      unsigned end = iBufferPosition + sizeof(T);
+      if (end > iBufferSize)
         ExpandBuffer(end);
-      *reinterpret_cast<T *>(pBuffer + uiBufferPosition) = value;
-      uiBufferPosition = end;
+      *reinterpret_cast<T *>(pBuffer + iBufferPosition) = value;
+      iBufferPosition = end;
     } else {
       SaveDataEndian(apData, auiSize, sizeof(T), aiUnusuedMetaDataArg);
     }
@@ -2475,18 +2475,18 @@ protected:
 
 public:
   char *pBuffer;
-  unsigned uiBufferSize;
-  unsigned uiBufferPosition;
+  unsigned iBufferSize;
+  unsigned iBufferPosition;
 };
 
 class BGSProjectile : public TESForm {};
 class CombatRange {
-    float minimum, maximum;
+    float fMinRange, fMaxRange;
 public:
     void SaveGame(BGSSaveGameBuffer *) const;
 };
 class AITimeStamp {
-    float time;
+    float fTimeStamp;
 public:
     void SaveGame(BGSSaveGameBuffer *) const;
 };
@@ -2540,10 +2540,10 @@ void CombatProjectileAimController::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer
 namespace ns_CombatProjectileAimController_LoadGame {
 // src: checked FO4 field-buffer reference; target RTTI identifies BGSProjectile and TESForm. Full field order and widths independently mapped.
 struct BGSLoadGameBuffer{void BGSLoadGameBuffer_LoadFormID(unsigned*);void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadStringA_BSFixedString(void*);};class BGSProjectile:public TESForm{};TESForm* TESForm_GetFormByNumericID(unsigned);
-struct Point{float x,y,z;};struct Range{float first,last;void CombatRange_LoadGame(BGSLoadGameBuffer*);};struct Scalar{unsigned value;unsigned field4;void AITimeStamp_LoadGame(BGSLoadGameBuffer*);};
-struct CombatProjectileAimController{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;BGSProjectile* projectile;unsigned field48,field4c,field50;Point field54,field60;float field6c,field70;Point field74,field80,field8c,field98;unsigned fielda4,fielda8;Range fieldac;unsigned fieldb4;void* fieldb8;Scalar fieldc0;void* fieldc8;void CombatAimController_LoadGame(BGSLoadGameBuffer*);void CombatProjectileAimController_LoadGame(BGSLoadGameBuffer*);};
-void CombatProjectileAimController::CombatProjectileAimController_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer){CombatAimController_LoadGame(apLoadGameBuffer);{unsigned id=0;apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID(&id);projectile=dynamic_cast<BGSProjectile*>(TESForm_GetFormByNumericID(id));}
-apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field48,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field4c,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field50,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field54,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field60,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field6c,8,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field74,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field80,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field8c,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field98,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldb4,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fielda4,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fielda8,4,4);fieldac.CombatRange_LoadGame(apLoadGameBuffer);fieldc0.AITimeStamp_LoadGame(apLoadGameBuffer);apLoadGameBuffer->BGSLoadGameBuffer_LoadStringA_BSFixedString(&fieldc8);}
+struct Point{float x,y,z;};struct Range{float fMinRange,fMaxRange;void CombatRange_LoadGame(BGSLoadGameBuffer*);};struct Scalar{unsigned fBlockedTimeStamp;unsigned field4;void AITimeStamp_LoadGame(BGSLoadGameBuffer*);};
+struct CombatProjectileAimController{void* field0;void* field8;void* pCombatController;void* field18;void* field20;void* field28;void* field30;void* field38;BGSProjectile* pProjectile;unsigned fProjectileSpeed,fProjectileRadius,fProjectileDelay;Point AnticipatedLocation,AnticipatedRotation;float field6c,AnticipatedAimAngles_y;Point AnticipatedFireLocation,TargetLocation,TargetLocationOffset,AimOffset;unsigned fImpactTime,fFireTime;Range fieldac;unsigned fAimVariance;void* spFireNode;Scalar fieldc0;void* FireNodeName;void CombatAimController_LoadGame(BGSLoadGameBuffer*);void CombatProjectileAimController_LoadGame(BGSLoadGameBuffer*);};
+void CombatProjectileAimController::CombatProjectileAimController_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer){CombatAimController_LoadGame(apLoadGameBuffer);{unsigned id=0;apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID(&id);pProjectile=dynamic_cast<BGSProjectile*>(TESForm_GetFormByNumericID(id));}
+apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fProjectileSpeed,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fProjectileRadius,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fProjectileDelay,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&AnticipatedLocation,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&AnticipatedRotation,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field6c,8,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&AnticipatedFireLocation,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&TargetLocation,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&TargetLocationOffset,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&AimOffset,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fAimVariance,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fImpactTime,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fFireTime,4,4);fieldac.CombatRange_LoadGame(apLoadGameBuffer);fieldc0.AITimeStamp_LoadGame(apLoadGameBuffer);apLoadGameBuffer->BGSLoadGameBuffer_LoadStringA_BSFixedString(&FireNodeName);}
 }   // namespace ns_CombatProjectileAimController_LoadGame
 
 // @f4 0x140ff3700  game/ai/combat/CombatAimController.cpp:1433
@@ -2769,8 +2769,8 @@ struct CombatProjectileAimController {
   char controller[0x34];
   unsigned Flags;
   char targetData[0x3c];
-  NiPoint3 origin, target;
-  char trackingData[0xc];
+  NiPoint3 AnticipatedFireLocation, TargetLocation;
+  char TargetLocationOffset[0xc];
   NiPoint3 AimOffset;
   char varianceState[0x10];
   float fAimVariance;
@@ -2786,7 +2786,7 @@ void CombatProjectileAimController::CalculateAimOffset(Actor *apTarget, const Ni
     return;
   float faimLocationVarianceMult = pCombatAimProjectileVarianceMultArray[aeLOSLocation]->value;
   if (aeLOSLocation && !hasFlag(15) &&
-      (target - origin).lengthSquared() >
+      (TargetLocation - AnticipatedFireLocation).lengthSquared() >
           fCombatAimProjectileAdjacentLocationDistance_uValue_str * fCombatAimProjectileAdjacentLocationDistance_uValue_str) {
     int eadjacentLOSLocation = ACTOR_LOS_LOCATION_TORSO;
     if (aeLOSLocation == ACTOR_LOS_LOCATION_TORSO)
@@ -2818,9 +2818,9 @@ extern "C" void CombatAimController_ctor(void* self, void* owner, uint32_t mode)
 extern "C" void CombatDisableAimController_SetAttackingDisabled(void* self, bool active);
 
 // The option bits a combat command is created with.  src: reasoned name
-struct CommandOptions
+struct CombatFlagsT_int
 {
-    uint32_t bits;  // 0x00
+    uint32_t Flags;  // 0x00
 };
 
 // An aim controller that disables aiming while it is active.  src: RTTI
@@ -2829,19 +2829,19 @@ struct CombatDisableAimController
 {
     void* vtable;             // 0x00
     uint8_t base008[0x2c];    // 0x08  the CombatAimController part
-    uint32_t flags;           // 0x34
+    uint32_t Flags;           // 0x34
 
-    CombatDisableAimController(void* owner, uint32_t mode, CommandOptions options);
+    CombatDisableAimController(void* owner, uint32_t mode, CombatFlagsT_int options);
 };
 
 // src: RTTI (??_7CombatDisableAimController@@6B@)
 CombatDisableAimController::CombatDisableAimController(void* apCombatController, uint32_t aePriority,
-                                                       CommandOptions aFlags)
+                                                       CombatFlagsT_int aFlags)
 {
     CombatAimController_ctor(this, apCombatController, aePriority);
     this->vtable = &CombatDisableAimController_vftable;
-    this->flags |= aFlags.bits | 0x11;
-    if ((this->flags & 0x80000000u) != 0)
+    this->Flags |= aFlags.Flags | 0x11;
+    if ((this->Flags & 0x80000000u) != 0)
         CombatDisableAimController_SetAttackingDisabled(this, true);
 }
 }   // namespace ns_CombatDisableAimController_ctor
@@ -2853,9 +2853,9 @@ struct CombatAimController
 {
     const void* dispatch;
     uintptr_t referenceState;
-    CombatAimState* aimState;
+    CombatAimState* pCombatController;
     uint8_t controllerState[0x1c];
-    uint32_t flags;
+    uint32_t Flags;
 };
 
 extern const void* CombatDisableAimController_vftable[];
@@ -2869,13 +2869,13 @@ void CombatObjectBase_dtor(CombatAimController* controller);
 void CombatDisableAimController_dtor(CombatAimController* controller)
 {
     controller->dispatch = CombatDisableAimController_vftable;
-    if (controller->flags & 0x80000000u)
+    if (controller->Flags & 0x80000000u)
     {
         CombatDisableAimController_SetAttackingDisabled(controller, 0);
     }
 
     controller->dispatch = CombatAimController_vftable;
-    CombatAimState* aimState = controller->aimState;
+    CombatAimState* aimState = controller->pCombatController;
     if (aimState)
     {
         CombatController_RemoveAimController(aimState, controller);
@@ -2958,7 +2958,7 @@ public:
     // src: reasoned name (the actor this controller fights for)
     CombatHandlePtr<Actor> GetAttackerPtr() const
     {
-        return CombatHandlePtr<Actor>(pAttacker, hAttacker);
+        return CombatHandlePtr<Actor>(spCachedAttacker, hAttacker);
     }
 
     uint64_t unk0;                      // 0
@@ -2967,7 +2967,7 @@ public:
     uint64_t Map_pTerminator;                     // 18
     uint64_t unk20;                     // 20
     uint64_t Map_pTable;                     // 28
-    uint64_t unk30;                     // 30
+    uint64_t Lock;                     // 30
     uint64_t unk38;                     // 38
     uint64_t pCombatGroup;                     // 40
     uint64_t pCombatState;                     // 48
@@ -2979,7 +2979,7 @@ public:
     uint64_t unk70;                     // 70
     uint64_t unk78;                     // 78
     uint64_t pCurrentCombatStyle;                     // 80
-    uint64_t unk88;                     // 88
+    uint64_t UpdateTimer;                     // 88
     uint64_t unk90;                     // 90
     uint64_t AimControllerArray_pBuffer;                     // 98
     uint64_t unka0;                     // a0
@@ -3009,7 +3009,7 @@ public:
     uint64_t unk160;                    // 160
     uint64_t BehaviorTreeMap_pTable;                    // 168
     uint64_t unk170;                    // 170
-    Actor* pAttacker;                   // 178
+    Actor* spCachedAttacker;                   // 178
 };
 
 // src: PC_PDB_2019 (CombatAimController)
@@ -3045,11 +3045,11 @@ public:
     // src: PC_PDB_2019 0x140ff4d90
     void SetAttackingDisabled(bool abDisabled);
 
-    uint32_t uiDisabledState;           // 28
-    uint32_t uiCurrentState;            // 2c
+    uint32_t ePriority;           // 28
+    uint32_t eCurrentPriority;            // 2c
     uint32_t uiOwnerID;                     // 30
-    uint32_t uiFlags;                   // 34
-    AITimer Timer;                      // 38
+    uint32_t Flags;                   // 34
+    AITimer UpdateTimer;                      // 38
 };
 
 // src: reasoned name (the current game time)
@@ -3084,9 +3084,9 @@ public:
 void CombatDisableAimController::Update()
 {
     // Restart the timer now.
-    Timer.Start(AITimer_fTimer);
+    UpdateTimer.Start(AITimer_fTimer);
     // Q14: the flag is tested as a shifted byte; 'uiFlags & 0x40000000' tests the dword in place.
-    if ((uint8_t)(uiFlags >> 30) & 1) {
+    if ((uint8_t)(Flags >> 30) & 1) {
         // Look up the actor this controller's combat controller fights for.
         CombatController* pController = pCombatController;
         CombatHandlePtrProxy<Actor> spattacker(pController ? pController->GetAttackerPtr() : CombatHandlePtr<Actor>());
@@ -3096,10 +3096,10 @@ void CombatDisableAimController::Update()
         // Aiming stays enabled while the attacker is attacking; otherwise take the disabled state.
         uint32_t uiState = 0;
         if (!spattacker.GetPointer()->IsAttacking(BGSEquipIndex_INVALID))
-            uiState = uiDisabledState;
-        uiCurrentState = uiState;
+            uiState = ePriority;
+        eCurrentPriority = uiState;
         // Let the attacker attack again if attacking was disabled.
-        if (uiFlags & 0x80000000)
+        if (Flags & 0x80000000)
             SetAttackingDisabled(false);
         if (pLookedUp)
             pLookedUp->DecRefCount();
@@ -3138,7 +3138,7 @@ uint32_t CombatDisableAimController_GetObjectType(void)
 // @f4 0x140ff4ed0  game/ai/combat/CombatAimController.cpp:1573
 namespace ns_CombatMatchTargetAimController_ctor {
 struct CombatMatchTargetAimController;
-struct Arg2;
+struct BSPointerHandle_Actor;
 
 struct CombatMatchTargetAimController
 {
@@ -3147,19 +3147,19 @@ struct CombatMatchTargetAimController
 	unsigned int hTarget;
 };
 
-struct Arg2
+struct BSPointerHandle_Actor
 {
-	unsigned int u0;
+	unsigned int iBits;
 };
 
 extern void* CombatMatchTargetAimController_vftable[];
 void CombatAimController_ctor(CombatMatchTargetAimController*, unsigned __int64, unsigned int);
 
-CombatMatchTargetAimController* CombatMatchTargetAimController_ctor(CombatMatchTargetAimController* apThis, unsigned __int64 apCombatController, Arg2* ahTarget, unsigned int aePriority)
+CombatMatchTargetAimController* CombatMatchTargetAimController_ctor(CombatMatchTargetAimController* apThis, unsigned __int64 apCombatController, BSPointerHandle_Actor* ahTarget, unsigned int aePriority)
 {
 	CombatAimController_ctor(apThis, apCombatController, (unsigned int)aePriority);
 	apThis->pVtable = CombatMatchTargetAimController_vftable;
-	apThis->hTarget = ahTarget->u0;
+	apThis->hTarget = ahTarget->iBits;
 	return apThis;
 }
 }   // namespace ns_CombatMatchTargetAimController_ctor
@@ -3430,12 +3430,12 @@ extern TESForm* TESForm_GetFormByNumericID(unsigned);
 struct CombatProjectileDebugData {
     void* methods;
     void* owner;
-    Samples traces;
+    Samples ProjectileArray;
     NiPoint3 points[13];
     NiPoint2 pairs[3];
     float values[4];
     unsigned reference;
-    float time;
+    float fTimeStamp;
 };
 extern void CombatObjectT_LoadGame_CombatObject(CombatProjectileDebugData*, Reader*);
 static inline Trace* InitializeTrace(Trace* trace)
@@ -3506,11 +3506,11 @@ void CombatProjectileDebugData_LoadGame(CombatProjectileDebugData* data, Reader*
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->values[2], 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->values[3], 4, 4);
     BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &data->reference);
-    AITimeStamp_LoadGame(&data->time, apLoadGameBuffer);
+    AITimeStamp_LoadGame(&data->fTimeStamp, apLoadGameBuffer);
     unsigned count = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-    BSTArray_SetSize_CombatProjectileDebugData(&data->traces, count);
+    BSTArray_SetSize_CombatProjectileDebugData(&data->ProjectileArray, count);
     for (unsigned i = 0; i < count; ++i) {
-        Trace*& trace = static_cast<Trace**>(data->traces.storage.data)[i];
+        Trace*& trace = static_cast<Trace**>(data->ProjectileArray.storage.data)[i];
         trace = NewTrace();
         unsigned segmentCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
         ResizeSegments(trace->segments, segmentCount);
@@ -3560,11 +3560,11 @@ int CombatAimController_lambda_c801f881_operator_call(Target** slot)
 extern "C" void* TESObjectREFR_GetWorldLocation(void* self, void* out);
 
 struct Out {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
+    uint32_t Point_x;
+    uint32_t Point_y;
+    uint32_t Point_z;
     uint32_t unk0c;
-    uint64_t unk10;
+    uint64_t pSpace;
 };
 
 extern "C" bool GetWorldLocation(void* apRef, Out* arWorldLoc)
@@ -3572,12 +3572,12 @@ extern "C" bool GetWorldLocation(void* apRef, Out* arWorldLoc)
     uint8_t buf[0x20];
     void* result = TESObjectREFR_GetWorldLocation(apRef, buf);
     uint8_t* src = reinterpret_cast<uint8_t*>(result);
-    arWorldLoc->unk00 = *reinterpret_cast<uint32_t*>(src);
-    arWorldLoc->unk04 = *reinterpret_cast<uint32_t*>(src + 4);
+    arWorldLoc->Point_x = *reinterpret_cast<uint32_t*>(src);
+    arWorldLoc->Point_y = *reinterpret_cast<uint32_t*>(src + 4);
     uint32_t v = *reinterpret_cast<uint32_t*>(src + 8);
     uint64_t q = *reinterpret_cast<uint64_t*>(src + 0x10);
-    arWorldLoc->unk10 = q;
-    arWorldLoc->unk08 = v;
+    arWorldLoc->pSpace = q;
+    arWorldLoc->Point_z = v;
     return true;
 }
 
@@ -3645,7 +3645,7 @@ namespace ns_CombatAimController_lambda_a11ccb61_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -3657,11 +3657,11 @@ bool CombatAimController_lambda_a11ccb61_operator_call(void* context, Entry** aH
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -3717,7 +3717,7 @@ namespace ns_CombatAimController_lambda_f2ad5247_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -3729,11 +3729,11 @@ bool CombatAimController_lambda_f2ad5247_operator_call(void* context, Entry** aH
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -3822,24 +3822,24 @@ extern "C" {
 }
 
 struct TargetObject {
-    float unk_field_0;
-    uint32_t unk_field_4;
+    float fDistanceSquared;
+    uint32_t fOffsetDistance;
 };
 
 void* CombatUtilities_CheckDistance_TESObjectREFR_NiPoint3(TargetObject* self, void* param_rdx, void* arArg2) {
     void* param_rax = *(void**)param_rdx;
     float result_xmm0 = CombatUtilities_CalculateDistanceSquared_NiPoint3(param_rax, arArg2);
-    self->unk_field_4 = 0;
-    self->unk_field_0 = result_xmm0;
+    self->fOffsetDistance = 0;
+    self->fDistanceSquared = result_xmm0;
     return self;
 }
 
 // @f4 0x140ff6480  game/ai/combat/CombatUtilities.h:209
 namespace ns_CombatUtilities_CheckDistance_CombatHandlePtr_Actor_CombatTargetPtr {
-struct Pair
+struct CombatUtilities_CheckDistanceProxy
 {
-    float value;
-    uint32_t extra;
+    float fDistanceSquared;
+    uint32_t fOffsetDistance;
 };
 
 struct Node
@@ -3850,11 +3850,11 @@ struct Node
 
 float CombatUtilities_CalculateDistanceSquared_TESObjectREFR(void* a, void* b);
 
-Pair* CombatUtilities_CheckDistance_CombatHandlePtr_Actor_CombatTargetPtr(Pair* out, Node* arArg1, Node* arArg2)
+CombatUtilities_CheckDistanceProxy* CombatUtilities_CheckDistance_CombatHandlePtr_Actor_CombatTargetPtr(CombatUtilities_CheckDistanceProxy* out, Node* arArg1, Node* arArg2)
 {
     float v = CombatUtilities_CalculateDistanceSquared_TESObjectREFR(arArg1->data, arArg2->data);
-    out->extra = 0;
-    out->value = v;
+    out->fOffsetDistance = 0;
+    out->fDistanceSquared = v;
     return out;
 }
 }   // namespace ns_CombatUtilities_CheckDistance_CombatHandlePtr_Actor_CombatTargetPtr
@@ -3893,9 +3893,9 @@ namespace ns_BGSSaveGameBuffer_SaveSimpleData_NiPoint2 {
 struct BGSSaveGameBuffer
 {
     void* allocator;
-    unsigned char* data;
-    uint32_t capacity;
-    uint32_t size;
+    unsigned char* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t capacity);
@@ -3903,11 +3903,11 @@ void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t capacity
 
 void BGSSaveGameBuffer_SaveSimpleData_NiPoint2(BGSSaveGameBuffer* buffer, NiPoint2 aData)
 {
-    const uint32_t newSize = buffer->size + sizeof(aData);
-    if (newSize > buffer->capacity)
+    const uint32_t newSize = buffer->iBufferPosition + sizeof(aData);
+    if (newSize > buffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(buffer, newSize);
-    memcpy(buffer->data + buffer->size, &aData, sizeof(aData));
-    buffer->size = newSize;
+    memcpy(buffer->Buffer + buffer->iBufferPosition, &aData, sizeof(aData));
+    buffer->iBufferPosition = newSize;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_NiPoint2
 
@@ -3915,7 +3915,7 @@ void BGSSaveGameBuffer_SaveSimpleData_NiPoint2(BGSSaveGameBuffer* buffer, NiPoin
 namespace ns_AutoRegisterCombatObject_CombatAimController_ctor {
 struct Manager {
     char field_0000[0x3018];
-    void* table;
+    void* pTable;
 };
 
 struct Holder {
@@ -3950,7 +3950,7 @@ Registrant* AutoRegisterCombatObject_CombatAimController_ctor(Registrant* object
     Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->pTable, id, &key, &target, &extra)) {
         BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatAimController_vftable;
@@ -3962,7 +3962,7 @@ Registrant* AutoRegisterCombatObject_CombatAimController_ctor(Registrant* object
 namespace ns_AutoRegisterCombatObject_CombatDisableAimController_ctor {
 struct Manager {
     char field_0000[0x3018];
-    void* table;
+    void* pTable;
 };
 
 struct Holder {
@@ -3997,7 +3997,7 @@ Registrant* AutoRegisterCombatObject_CombatDisableAimController_ctor(Registrant*
     Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->pTable, id, &key, &target, &extra)) {
         BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatDisableAimController_vftable;
@@ -4009,7 +4009,7 @@ Registrant* AutoRegisterCombatObject_CombatDisableAimController_ctor(Registrant*
 namespace ns_AutoRegisterCombatObject_CombatMatchTargetAimController_ctor {
 struct Manager {
     char field_0000[0x3018];
-    void* table;
+    void* pTable;
 };
 
 struct Holder {
@@ -4044,7 +4044,7 @@ Registrant* AutoRegisterCombatObject_CombatMatchTargetAimController_ctor(Registr
     Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->pTable, id, &key, &target, &extra)) {
         BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatMatchTargetAimController_vftable;
@@ -4056,7 +4056,7 @@ Registrant* AutoRegisterCombatObject_CombatMatchTargetAimController_ctor(Registr
 namespace ns_AutoRegisterCombatObject_CombatMeleeAimController_ctor {
 struct Manager {
     char field_0000[0x3018];
-    void* table;
+    void* pTable;
 };
 
 struct Holder {
@@ -4091,7 +4091,7 @@ Registrant* AutoRegisterCombatObject_CombatMeleeAimController_ctor(Registrant* o
     Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->pTable, id, &key, &target, &extra)) {
         BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatMeleeAimController_vftable;
@@ -4103,7 +4103,7 @@ Registrant* AutoRegisterCombatObject_CombatMeleeAimController_ctor(Registrant* o
 namespace ns_AutoRegisterCombatObject_CombatProjectileAimController_ctor {
 struct Manager {
     char field_0000[0x3018];
-    void* table;
+    void* pTable;
 };
 
 struct Holder {
@@ -4138,7 +4138,7 @@ Registrant* AutoRegisterCombatObject_CombatProjectileAimController_ctor(Registra
     Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->pTable, id, &key, &target, &extra)) {
         BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatProjectileAimController_vftable;
@@ -4150,7 +4150,7 @@ Registrant* AutoRegisterCombatObject_CombatProjectileAimController_ctor(Registra
 namespace ns_AutoRegisterCombatObject_CombatProjectileDebugData_ctor {
 struct Manager {
     char field_0000[0x3018];
-    void* table;
+    void* pTable;
 };
 
 struct Holder {
@@ -4185,7 +4185,7 @@ Registrant* AutoRegisterCombatObject_CombatProjectileDebugData_ctor(Registrant* 
     Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->pTable, id, &key, &target, &extra)) {
         BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatProjectileDebugData_vftable;
@@ -4201,9 +4201,9 @@ struct CombatFactoryRegistration
 };
 struct FactoryEntry
 {
-    uint32_t key;
-    CombatFactoryRegistration* creator;
-    FactoryEntry* next;
+    uint32_t Key;
+    CombatFactoryRegistration* Value;
+    FactoryEntry* pNext;
 };
 
 struct FactoryTable
@@ -5174,7 +5174,7 @@ class BSFixedString
 public:
     BSFixedString() { BSFixedString_ctor(this); }
 
-    const char* data;
+    const char* pData;
 };
 
 // src: RTTI (NiRefObject)
@@ -5426,14 +5426,14 @@ class CombatProjectileDebugData : public CombatDebugData
 public:
     virtual ~CombatProjectileDebugData();
 
-    EntryArray entries;   // 10
+    EntryArray ProjectileArray;   // 10
 };
 
 CombatProjectileDebugData::~CombatProjectileDebugData()
 {
     DeleteEntries visitor;
-    entries.BSTArray_ForEach_CombatProjectileDebugData(visitor);
-    entries.clear();
+    ProjectileArray.BSTArray_ForEach_CombatProjectileDebugData(visitor);
+    ProjectileArray.clear();
 }
 }   // namespace ns_CombatProjectileDebugData_dtor
 
@@ -5461,17 +5461,17 @@ extern "C" void CombatTrackTargetAimController_dtor(CombatTrackTargetAimControll
 
 // @f4 0x140ff7d10  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_operator_call_CombatProjectileDebugData {
-struct Object;
+struct CombatProjectileDebugData_ProjectileData;
 struct Object2;
 struct NiRefObject;
 
-struct Object
+struct CombatProjectileDebugData_ProjectileData
 {
-    void* m0; // +0x0
+    void* LocationArray_pBuffer; // +0x0
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int LocationArray_iSize; // +0x10
     uint8_t pad14[0x4];
-    Object2* m18; // +0x18
+    Object2* spProjectile; // +0x18
 };
 
 struct Object2
@@ -5483,7 +5483,7 @@ struct Object2
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void* DeleteThis(Object*);
+    virtual void* DeleteThis(CombatProjectileDebugData_ProjectileData*);
     int m_uiRefCount; // +0x8
 };
 
@@ -5496,25 +5496,25 @@ void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
 
-int BSContainer_ArrayElementDeleter_operator_call_CombatProjectileDebugData(void* apArg1, Object* apThing)
+int BSContainer_ArrayElementDeleter_operator_call_CombatProjectileDebugData(void* apArg1, CombatProjectileDebugData_ProjectileData* apThing)
 {
     if (apThing != 0)
     {
-        if (apThing->m18 != 0)
+        if (apThing->spProjectile != 0)
         {
-            NiRefObject* sub = (NiRefObject*)&apThing->m18->m20;
+            NiRefObject* sub = (NiRefObject*)&apThing->spProjectile->m20;
             long result = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
             if (((result - 1) & 0x3ff) == 0)
             {
                 sub->DeleteThis(apThing);
             }
         }
-        if (apThing->m0 != 0)
+        if (apThing->LocationArray_pBuffer != 0)
         {
             BSTArrayHeapAllocator_Deallocate(apThing);
-            apThing->m10 = 0;
+            apThing->LocationArray_iSize = 0;
         }
-        BSTArrayBase_dtor(&apThing->m10);
+        BSTArrayBase_dtor(&apThing->LocationArray_iSize);
         BSTArrayHeapAllocator_dtor(apThing);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
@@ -7321,11 +7321,11 @@ class CombatAimController : public CombatAimControllerBase
 public:
     ~CombatAimController() throw()
     {
-        if (target)
-            CombatController_RemoveAimController(target, this);
+        if (pCombatController)
+            CombatController_RemoveAimController(pCombatController, this);
     }
 
-    CombatAimTarget* target;  // 0x10
+    CombatAimTarget* pCombatController;  // 0x10
 };
 
 // Aim controller that matches the target's aim.
@@ -7395,17 +7395,17 @@ void BSFixedString_dtor(void* string);         // BSFixedString destructor
 struct NiAVObject {
     virtual void DeleteThis0();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct CombatProjectileAimController {
     const void* vtable;
     void* unk08;
-    CombatController* registration;
+    CombatController* pCombatController;
     uint8_t unk18[0xb8 - 0x18];
-    NiAVObject* target;
+    NiAVObject* spFireNode;
     uint8_t unkc0[8];
-    uint8_t name[8];
+    uint8_t FireNodeName[8];
 };
 
 void CombatController_RemoveAimController(void* registration, CombatProjectileAimController* controller);
@@ -7415,14 +7415,14 @@ void CombatObjectBase_dtor(CombatProjectileAimController* controller);
 CombatProjectileAimController* CombatProjectileAimController_ScalarDeletingDestructor(
     CombatProjectileAimController* controller, uint32_t flags)
 {
-    BSFixedString_dtor(controller->name);
-    NiAVObject* target = controller->target;
-    if (target && _InterlockedDecrement(&target->refCount) == 0) {
+    BSFixedString_dtor(controller->FireNodeName);
+    NiAVObject* target = controller->spFireNode;
+    if (target && _InterlockedDecrement(&target->m_uiRefCount) == 0) {
         target->DeleteThis();
     }
     controller->vtable = &CombatAimController_vftable;
-    if (controller->registration) {
-        CombatController_RemoveAimController(controller->registration, controller);
+    if (controller->pCombatController) {
+        CombatController_RemoveAimController(controller->pCombatController, controller);
     }
     controller->vtable = &CombatAimControllerBase_vftable;
     CombatObjectBase_dtor(controller);
@@ -7492,11 +7492,11 @@ struct CombatAimController : CombatAimControllerBase
 {
     virtual ~CombatAimController() throw()
     {
-        if (m_p10)
-            CombatController_RemoveAimController(m_p10, this);
+        if (pCombatController)
+            CombatController_RemoveAimController(pCombatController, this);
     }
 
-    CombatController* m_p10;
+    CombatController* pCombatController;
 };
 
 struct CombatTrackTargetAimController : CombatAimController
@@ -7958,7 +7958,7 @@ struct AimPosition
 struct CombatAimObject
 {
     const void* vftable;
-    unsigned int refCount;
+    unsigned int m_uiRefCount;
     unsigned char pad0[4];
     void* combatController;
     AimPosition aimLocation;
@@ -7987,7 +7987,7 @@ void* CombatAimObject::operator new(size_t size)
 CombatAimObject::CombatAimObject()
 {
     vftable = NiRefObject_vftable;
-    refCount = 0;
+    m_uiRefCount = 0;
     _InterlockedIncrement((long*)&NiRefObject_ms_uiObjects);
     targetHandle = 0;
     flags = 0;
@@ -8366,45 +8366,45 @@ namespace ns_CombatAimController_GetAttacker {
 // Returns the owner's (+0x10) linked object (+0x178) paired with an ID: the shared ID BSUntypedPointerHandle_21_5_hNull when there is
 // a linked object, otherwise the owner's own value (+0x68); an empty pair without an owner. Real names unknown.
 
-struct LocalID
+struct BSPointerHandle_Actor
 {
-    LocalID(uint32_t value_) : value(value_) {}
-    LocalID(const LocalID& other) : value(other.value) {}
+    BSPointerHandle_Actor(uint32_t value_) : iBits(value_) {}
+    BSPointerHandle_Actor(const BSPointerHandle_Actor& other) : iBits(other.iBits) {}
 
-    uint32_t value;
+    uint32_t iBits;
 };
 
-extern const LocalID BSUntypedPointerHandle_21_5_hNull;
+extern const BSPointerHandle_Actor BSUntypedPointerHandle_21_5_hNull;
 
 struct Pair
 {
     Pair() : object(0), id(0) {}
-    Pair(void* object_, LocalID fallbackID) : object(object_), id(object_ ? BSUntypedPointerHandle_21_5_hNull : fallbackID) {}
+    Pair(void* object_, BSPointerHandle_Actor fallbackID) : object(object_), id(object_ ? BSUntypedPointerHandle_21_5_hNull : fallbackID) {}
     Pair(const Pair& other) : object(other.object), id(other.id) {}
 
     void* object;   // 00
-    LocalID id;   // 08
+    BSPointerHandle_Actor id;   // 08
 };
 
-struct Owner
+struct CombatController
 {
     char unk000[0x68];
-    LocalID id;          // 068
+    BSPointerHandle_Actor hAttacker;          // 068
     char unk06c[0x178 - 0x6c];
-    void* linked;            // 178
+    void* spCachedAttacker;            // 178
 };
 
-struct Holder
+struct CombatAimController
 {
     Pair GetPair() const;
 
     char unk00[0x10];
-    Owner* owner;   // 10
+    CombatController* pCombatController;   // 10
 };
 
-Pair Holder::GetPair() const
+Pair CombatAimController::GetPair() const
 {
-    Pair result = owner ? Pair(owner->linked, owner->id) : Pair();
+    Pair result = pCombatController ? Pair(pCombatController->spCachedAttacker, pCombatController->hAttacker) : Pair();
     return result;
 }
 }   // namespace ns_CombatAimController_GetAttacker
@@ -8549,11 +8549,11 @@ struct CombatAimController {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t pCombatController;
-    uint8_t unk18;
+    unsigned char AimLocation[0xc];
 };
 
 void* CombatAimController_GetTargetLocation(CombatAimController* self) {
-    return &self->unk18;
+    return self->AimLocation;
 }
 }   // namespace ns_CombatAimController_GetTargetLocation
 
@@ -8563,11 +8563,11 @@ namespace ns_CombatProjectileAimController_GetTargetLocation {
 // src: reasoned â€” field-address return via a named trailing member.
 class BGSProjectile;
 struct CombatProjectileAimController {
-    void* f00; void* f08; void* f10; void* f18; void* f20; void* f28; void* f30; void* f38;
+    void* f00; void* f08; void* pCombatController; void* f18; void* f20; void* f28; void* f30; void* f38;
     BGSProjectile* pProjectile; void* f48; void* f50; void* f58; void* f60; void* f68; void* f70; void* f78;
-    char value80;
+    unsigned char TargetLocation[0xc];
 };
-void* CombatProjectileAimController_GetTargetLocation(CombatProjectileAimController* self) { return &self->value80; }
+void* CombatProjectileAimController_GetTargetLocation(CombatProjectileAimController* self) { return self->TargetLocation; }
 }   // namespace ns_CombatProjectileAimController_GetTargetLocation
 
 // @f4 0x140ff9250  game/savegame/buffers/BGSLoadGameBuffer.h:89
@@ -8599,7 +8599,7 @@ Actor* CombatTargetPtr::QActor() {
 
 // @f4 0x140ff9270  game/ai/combat/CombatInventory.h:133
 struct CombatInventory {
-    CombatController* pCombatController; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160; void* f168; void* f170; void* f178; void* f180; void* f188; void* f190; void* f198; void* f1a0; void* f1a8; void* f1b0; int f1b8;
+    CombatController* pCombatController; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* PrimaryItemArray_pBuffer; void* f0b8; void* f0c0; void* SecondaryItemArray_pBuffer; void* f0d0; void* f0d8; void* pEquipSlotArray; void* f0e8; void* f0f0; void* f0f8; void* ItemDataMap_Map_pTerminator; void* f108; void* ItemDataMap_Map_pTable; void* DefaultEquipmentArray_pBuffer; void* f120; void* f128; void* DesiredEquipment_ItemArray_pBuffer; void* f138; void* f140; void* f148; void* f150; void* f158; void* CurrentEquipment_ItemArray_pBuffer; void* f168; void* f170; void* f178; void* f180; void* f188; void* EquippedItemArray_pBuffer; void* f198; void* f1a0; void* f1a8; void* f1b0; int fOptimalMaxRange;
     float fActorExtents;
     float QActorExtents();
 };
@@ -8613,7 +8613,7 @@ float CombatInventory::QActorExtents()
 // @f4 0x140ff9280  game/ai/combat/CombatAimController.h:88
 namespace ns_CombatAimController_QEquipIndex {
 struct Object;
-struct Arg1;
+struct BGSEquipIndex;
 
 struct Object
 {
@@ -8621,14 +8621,14 @@ struct Object
 	unsigned char u30;
 };
 
-struct Arg1
+struct BGSEquipIndex
 {
-	unsigned int u0;
+	unsigned int uiIndex;
 };
 
-Arg1* CombatAimController_QEquipIndex(Object* apThis, Arg1* apArg1)
+BGSEquipIndex* CombatAimController_QEquipIndex(Object* apThis, BGSEquipIndex* apArg1)
 {
-	apArg1->u0 = apThis->u30;
+	apArg1->uiIndex = apThis->u30;
 	return apArg1;
 }
 }   // namespace ns_CombatAimController_QEquipIndex
@@ -8639,19 +8639,19 @@ struct FlagHolder
     uint32_t unk00;
     uint32_t unk04;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pCombatController;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint32_t unk30;
-    uint32_t flags;
+    uint32_t uiOwnerID;
+    uint32_t Flags;
 
     bool CombatAimController_QFlags(uint32_t aFlags) const;
 };
 
 bool FlagHolder::CombatAimController_QFlags(uint32_t aFlags) const
 {
-    return (flags & aFlags) == aFlags;
+    return (Flags & aFlags) == aFlags;
 }
 
 // @f4 0x140ff92a0  game/ai/combat/CombatState.h:103
@@ -8676,20 +8676,20 @@ struct UnknownRecord
 {
     int unk00;
     int unk04;
-    int unk08;
+    int UnreachableTargetArray_iAllocSize;
     int unk0c;
-    int unk10;
+    int UnreachableTargetArray_iSize;
     int unk14;
     int unk18;
     int unk1c;
     int unk20;
     int unk24;
     int unk28;
-    int unk2c;
+    int eTargetLOSLocation;
 };
 int CombatState_QTargetLOSLocation(const UnknownRecord* record)
 {
-    return record->unk2c;
+    return record->eTargetLOSLocation;
 }
 
 // @f4 0x140ff92c0  game/ai/combat/CombatState.h:110
@@ -8701,12 +8701,12 @@ struct CombatState {
     uint64_t pCombatController;
     uint64_t unk20;
     uint64_t unk28;
-    uint8_t unk30;
+    unsigned char TargetLastSeenLocation[0xc];
     void* QTargetLastSeenLocation();
 };
 
 void* CombatState::QTargetLastSeenLocation() {
-    return &unk30;
+    return TargetLastSeenLocation;
 }
 }   // namespace ns_CombatState_QTargetLastSeenLocation
 
@@ -8721,12 +8721,12 @@ struct CombatState {
     uint64_t unk28;
     uint64_t unk30;
     uint32_t TargetLastSeenLocation_z;
-    uint8_t unk3C;
+    unsigned char TargetLastVisibleLocation[0xc];
     void* QTargetLastVisibleLocation();
 };
 
 void* CombatState::QTargetLastVisibleLocation() {
-    return &unk3C;
+    return TargetLastVisibleLocation;
 }
 }   // namespace ns_CombatState_QTargetLastVisibleLocation
 
@@ -8758,8 +8758,8 @@ public:
 
     void* vtable;                     // 0x00
     char* pBuffer;                    // 0x08
-    unsigned int uiBufferSize;        // 0x10
-    unsigned int uiBufferPosition;    // 0x14
+    unsigned int iBufferSize;        // 0x10
+    unsigned int iBufferPosition;    // 0x14
 };
 
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, unsigned int newSize);  // ExpandBuffer
@@ -8771,11 +8771,11 @@ void BGSSaveGameBuffer::SaveData(const NiPoint2* apData, unsigned int auiSize, u
     if (auiSize == sizeof(NiPoint2))
     {
         NiPoint2 point = *apData;
-        unsigned int newPosition = uiBufferPosition + auiSize;
-        if (newPosition > uiBufferSize)
+        unsigned int newPosition = iBufferPosition + auiSize;
+        if (newPosition > iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(this, newPosition);
-        *(NiPoint2*)(pBuffer + uiBufferPosition) = point;
-        uiBufferPosition = newPosition;
+        *(NiPoint2*)(pBuffer + iBufferPosition) = point;
+        iBufferPosition = newPosition;
     }
     else
     {

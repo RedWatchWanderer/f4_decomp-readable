@@ -156,7 +156,7 @@ struct NavGrid { char data[48]; };
 class BSNavmesh {
 public:
     virtual ~BSNavmesh();
-    long refCount;
+    long uiRefCount;
     NavArray<NavVertex> Vertices;
     NavArray<NavTriangle> Triangles;
     NavArray<NavEdge> ExtraEdgeInfo;

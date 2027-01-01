@@ -29,7 +29,7 @@ namespace ns_SFRenderBufferManager_EndFrame {
 // the render-mode flags live at offset 0x20.
 struct SFRenderBufferManager {
     uint8_t reserved[0x20];
-    uint64_t flags;
+    uint64_t ReuseLimit;
 };
 
 // Scaleform::Render::RBGenericImpl::RenderBufferManager::EndFrame
@@ -47,7 +47,7 @@ void SFRenderBufferManager_EndFrame(SFRenderBufferManager* self)
     // Only query the UI instance once it is initialized and present.
     int useLargeCache = bScaleformLargeCacheModeAllowed_uValue_str != 0 && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer != nullptr
                      && UI_QUseLargeCacheRenderMode(static_cast<const uint32_t*>(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer));
-    self->flags = static_cast<uint8_t>(useLargeCache) ? 0xFD8000u : 0u;
+    self->ReuseLimit = static_cast<uint8_t>(useLargeCache) ? 0xFD8000u : 0u;
 }
 }   // namespace ns_SFRenderBufferManager_EndFrame
 
@@ -132,10 +132,10 @@ struct Base {
 };
 struct Obj {
     char m_pad[0x60];
-    Base* m_obj;
+    Base* spRenderConfig;
 };
 
-void BSScaleformRenderer_GetTextureManager(Obj* self) { self->m_obj->GetTextureManager(); }
+void BSScaleformRenderer_GetTextureManager(Obj* self) { self->spRenderConfig->GetTextureManager(); }
 
 // @f4 0x1422e72a0
 namespace ns_SFRenderBufferManager_scalar_deleting_dtor {

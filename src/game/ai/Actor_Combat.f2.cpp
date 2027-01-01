@@ -59,10 +59,10 @@ float Actor::GetDamagePerSecond(ValueSource* apTarget)
 
 // @f4 0x140dfea20  game/ai/Actor_Combat.cpp:3277
 namespace ns_Actor_CalculateCombatStrength {
-struct Item
+struct ActorKnowledge
 {
     char pad00[0x20];
-    float value;                // 0x20
+    float fDamagePerSecond;                // 0x20
 };
 
 struct Source
@@ -83,7 +83,7 @@ class Actor
 public:
     float Actor_CalculateCombatStrength(Actor* key);
 
-    Item* Actor_CreateActorKnowledge(void* key);
+    ActorKnowledge* Actor_CreateActorKnowledge(void* key);
     float Actor_CalculateDamagePerSecond(void* key);
     float CachedUtils_GetCachedDPS();
 
@@ -92,17 +92,17 @@ public:
 };
 
 Source* BSTSingletonImplicit_ActorValue_QInstance();
-float ActorKnowledge_CalculateDamagePerSecond(Item* item);
+float ActorKnowledge_CalculateDamagePerSecond(ActorKnowledge* item);
 
 float Actor::Actor_CalculateCombatStrength(Actor* apTarget)
 {
     float base;
     if (apTarget)
     {
-        Item* item = Actor_CreateActorKnowledge(apTarget);
+        ActorKnowledge* item = Actor_CreateActorKnowledge(apTarget);
         if (item)
         {
-            base = item->value;
+            base = item->fDamagePerSecond;
             if (base == -FLT_MAX)
                 base = ActorKnowledge_CalculateDamagePerSecond(item);
         }
@@ -193,7 +193,7 @@ public:
     char pad08[0x40];
     IAnimationGraphManagerHolder kGraphHolder;  // +0x48
     char pad49[0x87];
-    NiPoint3A kLocation;                        // +0xd0
+    NiPoint3A data_Location;                        // +0xd0
 };
 
 class Actor : public TESObjectREFR
@@ -216,7 +216,7 @@ void Actor::SetHitDirection(TESObjectREFR* apSource)
         float fDirection = 0.0f;
         if (apSource)
         {
-            NiPoint3 vec = apSource->kLocation - kLocation;
+            NiPoint3 vec = apSource->data_Location - data_Location;
             if (vec.x != 0.0f || vec.y != 0.0f)
             {
                 float fangle = vec.GetZAngleFromVector();
@@ -253,11 +253,11 @@ struct BSHandleRefObjectVtbl {
 };
 struct BSHandleRefObject {
     const BSHandleRefObjectVtbl* vtable;
-    long refCount;
+    long m_uiRefCount;
 
     void DecRefCount()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
             vtable->DeleteThis(this);
     }
 };
@@ -271,7 +271,7 @@ struct ReferenceVtbl {
 struct TESObjectREFR {
     const ReferenceVtbl* vtable;     // 0x00
     char pad08[0x12];
-    unsigned char formType;          // 0x1a
+    unsigned char cFormType;          // 0x1a
     char pad1b[0x05];
     BSHandleRefObject handleRefObject; // 0x20
 };
@@ -302,22 +302,22 @@ struct Actor : TESObjectREFR {
     char pad60[0xb0];
     MagicTarget magicTarget;              // 0x110 src: PDB 1.10.155
     char pad118[0x1e8];
-    AIProcess* currentProcess;            // 0x300 src: PDB 1.10.155
+    AIProcess* pCurrentProcess;            // 0x300 src: PDB 1.10.155
     char pad308[0x20];
-    CombatController* combatController;   // 0x328 src: PDB 1.10.155
+    CombatController* pCombatController;   // 0x328 src: PDB 1.10.155
     char pad330[0x50];
-    unsigned int combatTargetHandle;      // 0x380 src: reasoned
+    unsigned int hCurrentCombatTarget;      // 0x380 src: reasoned
 };
 
 
 struct BGSAttackData {
     char pad00[0x20];
-    MagicItem* attackSpell;   // 0x20 src: PDB 1.10.155
-    unsigned int flags;       // 0x28
+    MagicItem* Data_pAttackSpell;   // 0x20 src: PDB 1.10.155
+    unsigned int Data_uiFlags;       // 0x28
 
     bool IsPowerAttack() const  // src: reasoned
     {
-        return ((flags >> 2) & 1) != 0;
+        return ((Data_uiFlags >> 2) & 1) != 0;
     }
 };
 
@@ -331,13 +331,13 @@ struct TBO_InstanceData {
 };
 
 // A weapon and its instance data.  src: PDB 1.10.155 (BGSObjectInstanceT<TESObjectWEAP>)
-struct WeaponInstance {
-    TESObjectWEAP* object;
-    TBO_InstanceData* instanceData;
+struct BGSObjectInstanceT_TESObjectWEAP {
+    TESObjectWEAP* pObject;
+    TBO_InstanceData* spInstanceData;
 
     void Release()
     {
-        TBO_InstanceData* data = instanceData;
+        TBO_InstanceData* data = spInstanceData;
         if (data != nullptr && _InterlockedDecrement(&data->refCount) == 0)
             data->vtable->Destroy(data, 1);
     }
@@ -350,13 +350,13 @@ struct VATSCommand {
 
 struct VATS {
     char pad00[0x40];
-    int mode;                   // 0x40
+    int eMode;                   // 0x40
     char pad44[0x54];
-    Actor* attacker;            // 0x98
+    Actor* spVATSAttacker;            // 0x98
 };
 
 // A counted reference to a reference, released by hand.  src: PDB 1.10.155 (NiPointer<TESObjectREFR>)
-struct ReferencePointer {
+struct NiPointer_TESObjectREFR {
     TESObjectREFR* m_pObject;
 
     void Release()
@@ -375,18 +375,18 @@ struct BGSDefaultObjectManager {
 
 // Visits every high process actor that the sweep attack reaches.  src: PDB 1.10.155
 struct SweepAttackFunctor {
-    Actor* attacker;
-    Actor* primaryTarget;
-    BGSAttackData* attackData;
-    BGSEquipIndex equipIndex;
-    float reach;
+    Actor* pAttacker;
+    Actor* pPrimaryTarget;
+    BGSAttackData* pAttackData;
+    BGSEquipIndex EquipIndex;
+    float fAttackReach;
 };
 
 class BSScrapArrayAllocator {
 public:
-    ScrapHeap* scrapHeap;
-    void* data;
-    unsigned int capacity;
+    ScrapHeap* pScrapHeap;
+    void* pBuffer;
+    unsigned int uiAllocSize;
 };
 
 // The projectiles the attack fired.  src: PDB 1.10.155 (BSScrapArray<NiPointer<Projectile> >)
@@ -400,9 +400,9 @@ struct WeaponFiredEvent {
 };
 
 BGSAttackData** AIProcess_GetAttackData(AIProcess* process);
-void Actor_GetCurrentItem_TESObjectWEAP_43(Actor* actor, WeaponInstance* out, BGSEquipIndex equipIndex);
+void Actor_GetCurrentItem_TESObjectWEAP_43(Actor* actor, BGSObjectInstanceT_TESObjectWEAP* out, BGSEquipIndex equipIndex);
 ActorValueInfo* Actor_GetActionCostActorValue(Actor* actor);
-float CombatFormulas_CalcAttackActionPointsDrain(ActorValueOwner* owner, BGSAttackData* attackData, WeaponInstance* weapon);
+float CombatFormulas_CalcAttackActionPointsDrain(ActorValueOwner* owner, BGSAttackData* attackData, BGSObjectInstanceT_TESObjectWEAP* weapon);
 float Actor_GetRestoreActorValueRate(Actor* actor, ActorValueInfo* info);
 void AIProcess_SetRegenDelay(AIProcess* process, ActorValueInfo* info, float delay);
 BGSDefaultObjectManager* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
@@ -417,12 +417,12 @@ void Actor_SetActionSoundValue(Actor* actor, int soundLevel);
 bool VATS_GetCurrentAction(VATS* vats, VATSCommand** command);
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(unsigned int* handle, TESObjectREFR** out);
 void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(VATSCommand* command);
-Actor* Actor_FindMeleeTarget(Actor* actor, WeaponInstance* weapon);
+Actor* Actor_FindMeleeTarget(Actor* actor, BGSObjectInstanceT_TESObjectWEAP* weapon);
 bool Actor_GetGhost(Actor* actor);
 Actor* Actor_ObjectHit(Actor* actor, BGSEquipIndex equipIndex);
 unsigned int* TESObjectREFR_GetHandle(TESObjectREFR* ref, unsigned int* out);
-void BGSEntryPoint_HandleEntryPoint(int entryPoint, Actor* actor, WeaponInstance* weapon, float* value);
-float Actor_GetAttackReach(Actor* actor, WeaponInstance* weapon);
+void BGSEntryPoint_HandleEntryPoint(int entryPoint, Actor* actor, BGSObjectInstanceT_TESObjectWEAP* weapon, float* value);
+float Actor_GetAttackReach(Actor* actor, BGSObjectInstanceT_TESObjectWEAP* weapon);
 void ProcessLists_ForHighProcessArray_SweepAttackFunctor(ProcessLists* lists, SweepAttackFunctor* functor);
 void Actor_CombatHit(Actor* actor, Actor* target, BGSEquipIndex equipIndex, void* hitData);
 void Actor_DispelAlteredStates(Actor* actor, int archetype);
@@ -430,8 +430,8 @@ void Actor_DoCombatSpellApply(Actor* actor, MagicItem* spell, TESObjectREFR* tar
 void CombatController_PerformedMeleeAttack(CombatController* controller, Actor* target);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* functor, unsigned int count, unsigned int itemSize);
-struct ReferencePointer;
-void WeaponFiredEvent_ctor(WeaponFiredEvent* event, WeaponInstance* weapon, ReferencePointer* firingActor, ProjectileArray* projectiles);
+struct NiPointer_TESObjectREFR;
+void WeaponFiredEvent_ctor(WeaponFiredEvent* event, BGSObjectInstanceT_TESObjectWEAP* weapon, NiPointer_TESObjectREFR* firingActor, ProjectileArray* projectiles);
 void TESObjectWEAP_SendWeaponFiredEvent(WeaponFiredEvent* event);
 void WeaponFiredEvent_dtor(WeaponFiredEvent* event);
 void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* allocator);
@@ -455,11 +455,11 @@ struct BSTArrayAllocatorFunctor<BSScrapArrayAllocator> : BSTArrayBase::IAllocato
 
 void Actor_DoMeleeAttack(Actor* actor, BGSEquipIndex aEquipIndex, bool abInCombatAttack)
 {
-    if (actor->currentProcess == nullptr)
+    if (actor->pCurrentProcess == nullptr)
         return;
 
-    BGSAttackData** attackData = AIProcess_GetAttackData(actor->currentProcess);
-    WeaponInstance weapon;
+    BGSAttackData** attackData = AIProcess_GetAttackData(actor->pCurrentProcess);
+    BGSObjectInstanceT_TESObjectWEAP weapon;
     Actor_GetCurrentItem_TESObjectWEAP_43(actor, &weapon, aEquipIndex);
 
     if (*attackData != nullptr && !actor->magicTarget.vtable->IsInvulnerable(&actor->magicTarget)) {
@@ -470,9 +470,9 @@ void Actor_DoMeleeAttack(Actor* actor, BGSEquipIndex aEquipIndex, bool abInComba
         if (drain > 0.0f) {
             float before = actor->actorValueOwner.vtable->GetActorValue(&actor->actorValueOwner, ravToDrain);
             actor->actorValueOwner.vtable->ModActorValue(&actor->actorValueOwner, 2, ravToDrain, -drain);
-            if (!(actor->actorValueOwner.vtable->GetActorValue(&actor->actorValueOwner, ravToDrain) > 0.0f) && actor->currentProcess != nullptr) {
+            if (!(actor->actorValueOwner.vtable->GetActorValue(&actor->actorValueOwner, ravToDrain) > 0.0f) && actor->pCurrentProcess != nullptr) {
                 float rate = Actor_GetRestoreActorValueRate(actor, ravToDrain);
-                AIProcess_SetRegenDelay(actor->currentProcess, ravToDrain, (drain - before) / rate);
+                AIProcess_SetRegenDelay(actor->pCurrentProcess, ravToDrain, (drain - before) / rate);
                 Actor_PerformAction_BGSAction(actor, BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->objects[39], nullptr);
                 Actor_PerformAction_BGSAction(actor, BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->objects[35], nullptr);
                 Actor_PerformAction_BGSAction(actor, BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->objects[42], nullptr);
@@ -485,34 +485,34 @@ void Actor_DoMeleeAttack(Actor* actor, BGSEquipIndex aEquipIndex, bool abInComba
     }
 
     int soundLevel;
-    if (weapon.object != nullptr)
-        soundLevel = TESObjectWEAP_GetSoundLevelValue(weapon.object, weapon.instanceData);
+    if (weapon.pObject != nullptr)
+        soundLevel = TESObjectWEAP_GetSoundLevelValue(weapon.pObject, weapon.spInstanceData);
     else
         soundLevel = TESNPC_GetSoundLevelValue(Actor_GetNPC(actor));
     Actor_SetActionSoundValue(actor, soundLevel);
 
     if (abInCombatAttack) {
         Actor* target = nullptr;
-        if (BSTSingletonSDMBase_pinstanceS_VATS->mode != 0 && BSTSingletonSDMBase_pinstanceS_VATS->attacker != nullptr && actor == BSTSingletonSDMBase_pinstanceS_VATS->attacker) {
+        if (BSTSingletonSDMBase_pinstanceS_VATS->eMode != 0 && BSTSingletonSDMBase_pinstanceS_VATS->spVATSAttacker != nullptr && actor == BSTSingletonSDMBase_pinstanceS_VATS->spVATSAttacker) {
             VATSCommand* spcommand = nullptr;
             if (VATS_GetCurrentAction(BSTSingletonSDMBase_pinstanceS_VATS, &spcommand)) {
                 TESObjectREFR* sptarget = nullptr;
                 BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&spcommand->targetHandle, &sptarget);
                 if (sptarget != nullptr) {
                     BSHandleRefObject* targetRefCount = &sptarget->handleRefObject;
-                    if (sptarget->formType == 0x41)
+                    if (sptarget->cFormType == 0x41)
                         target = static_cast<Actor*>(sptarget);
                     targetRefCount->DecRefCount();
                 }
             }
             BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(spcommand);
         }
-        if (target == nullptr && BSTSingletonSDMBase_pinstanceS_VATS->mode == 0)
+        if (target == nullptr && BSTSingletonSDMBase_pinstanceS_VATS->eMode == 0)
             target = Actor_FindMeleeTarget(actor, &weapon);
         if (target == nullptr || Actor_GetGhost(target)) {
             target = Actor_ObjectHit(actor, aEquipIndex);
             if (actor != TESObjectREFR_pPlayerRefr && target != nullptr) {
-                unsigned int combatTarget = actor->combatTargetHandle;
+                unsigned int combatTarget = actor->hCurrentCombatTarget;
                 unsigned int targetHandle;
                 if (*TESObjectREFR_GetHandle(target, &targetHandle) != combatTarget)
                     target = nullptr;
@@ -525,14 +525,14 @@ void Actor_DoMeleeAttack(Actor* actor, BGSEquipIndex aEquipIndex, bool abInComba
         BGSEntryPoint_HandleEntryPoint(50, actor, &weapon, &fsweep);
         if (fsweep != 0.0f) {
             SweepAttackFunctor visitor;
-            visitor.attackData = *attackData;
-            visitor.equipIndex = aEquipIndex;
-            visitor.attacker = actor;
-            visitor.primaryTarget = target;
+            visitor.pAttackData = *attackData;
+            visitor.EquipIndex = aEquipIndex;
+            visitor.pAttacker = actor;
+            visitor.pPrimaryTarget = target;
             {
-                WeaponInstance currentWeapon;
+                BGSObjectInstanceT_TESObjectWEAP currentWeapon;
                 Actor_GetCurrentItem_TESObjectWEAP_43(actor, &currentWeapon, aEquipIndex);
-                visitor.reach = Actor_GetAttackReach(actor, &currentWeapon);
+                visitor.fAttackReach = Actor_GetAttackReach(actor, &currentWeapon);
                 currentWeapon.Release();
             }
             ProcessLists_ForHighProcessArray_SweepAttackFunctor(BSTSingletonSDMBase_pinstanceS_ProcessLists, &visitor);
@@ -543,31 +543,31 @@ void Actor_DoMeleeAttack(Actor* actor, BGSEquipIndex aEquipIndex, bool abInComba
             Actor_DispelAlteredStates(actor, EffectArchetypes::ARCHETYPE_NONE);
         } else {
             Actor_PerformAction_BGSAction(actor, ActionAttackMissed_pForm, nullptr);
-            if (*attackData != nullptr && (*attackData)->attackSpell != nullptr)
-                Actor_DoCombatSpellApply(actor, (*attackData)->attackSpell, nullptr);
+            if (*attackData != nullptr && (*attackData)->Data_pAttackSpell != nullptr)
+                Actor_DoCombatSpellApply(actor, (*attackData)->Data_pAttackSpell, nullptr);
         }
-        if (actor->combatController != nullptr)
-            CombatController_PerformedMeleeAttack(actor->combatController, target);
+        if (actor->pCombatController != nullptr)
+            CombatController_PerformedMeleeAttack(actor->pCombatController, target);
 
         ProjectileArray projectilesFiredA;
-        projectilesFiredA.allocator.scrapHeap = nullptr;
-        projectilesFiredA.allocator.data = nullptr;
-        projectilesFiredA.allocator.capacity = 0;
+        projectilesFiredA.allocator.pScrapHeap = nullptr;
+        projectilesFiredA.allocator.pBuffer = nullptr;
+        projectilesFiredA.allocator.uiAllocSize = 0;
         BSTArrayBase_ctor(&projectilesFiredA.base);
         BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&projectilesFiredA.allocator);
         BSTArrayBase_InitialReserve(&projectilesFiredA.base, &functor, 0, 8);
 
         WeaponFiredEvent weapFiredEvt;
-        ReferencePointer firingActor;
+        NiPointer_TESObjectREFR firingActor;
         firingActor.m_pObject = actor;
-        _InterlockedIncrement(&actor->handleRefObject.refCount);
+        _InterlockedIncrement(&actor->handleRefObject.m_uiRefCount);
         WeaponFiredEvent_ctor(&weapFiredEvt, &weapon, &firingActor, &projectilesFiredA);
         firingActor.Release();
         TESObjectWEAP_SendWeaponFiredEvent(&weapFiredEvt);
         WeaponFiredEvent_dtor(&weapFiredEvt);
 
-        if (projectilesFiredA.allocator.data != nullptr) {
-            TESObjectREFR** fired = static_cast<TESObjectREFR**>(projectilesFiredA.allocator.data);
+        if (projectilesFiredA.allocator.pBuffer != nullptr) {
+            TESObjectREFR** fired = static_cast<TESObjectREFR**>(projectilesFiredA.allocator.pBuffer);
             unsigned int count = projectilesFiredA.base.size;
             for (unsigned int i = 0; i < count; ++i) {
                 if (fired[i] != nullptr)
@@ -634,11 +634,11 @@ public:
 class ActorStance
 {
 public:
-    explicit ActorStance(unsigned char aeStance) : eStance(aeStance), eSubStance(0), bFlag(0) {}
+    explicit ActorStance(unsigned char aeStance) : ucStance(aeStance), ucStanceModifier(0), bMirrored(0) {}
 
-    unsigned char eStance;      // 00
-    unsigned char eSubStance;   // 01
-    unsigned char bFlag;        // 02
+    unsigned char ucStance;      // 00
+    unsigned char ucStanceModifier;   // 01
+    unsigned char bMirrored;        // 02
 };
 
 // src: PC_PDB_2019 (AIProcess, reduced)

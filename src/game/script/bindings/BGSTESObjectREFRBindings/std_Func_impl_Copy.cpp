@@ -19,21 +19,21 @@ struct Allocator
 };
 struct Lambda
 {
-	void* f0;
-	void* f8;
+	void* _Object_arg1;
+	void* _Object_apSelf;
 };
 struct FuncImpl
 {
 	void** vptr;
-	Lambda kCallable;
-	Allocator kAlloc;
-	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_lambda_2836ae45), kCallable(a) {}
+	Lambda _Callee;
+	Allocator _Myal;
+	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_lambda_2836ae45), _Callee(a) {}
 };
 
 void* std_Func_impl_Copy_lambda_2836ae45(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
 		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }

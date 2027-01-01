@@ -317,7 +317,7 @@ class BGSObjectInstanceT
 public:
     ~BGSObjectInstanceT()
     {
-        TBO_InstanceData* const pData = pInstanceData;
+        TBO_InstanceData* const pData = spInstanceData;
         if (pData &&
             _InterlockedDecrement(reinterpret_cast<long*>(&pData->uiRefCount)) == 0)
         {
@@ -326,7 +326,7 @@ public:
     }
 
     T* pObject;                     // +0x00
-    TBO_InstanceData* pInstanceData;// +0x08
+    TBO_InstanceData* spInstanceData;// +0x08
 
 private:
     BGSObjectInstanceT(const BGSObjectInstanceT&);
@@ -580,14 +580,14 @@ public:
     virtual void Unk241();
 
     // The record header flags: bit 5 is the deleted record, bit 11 the initially disabled one.
-    bool QDeleted() const { return (uiFormFlags >> 5 & 1) != 0; }
-    bool QInitiallyDisabled() const { return (uiFormFlags >> 0xb & 1) != 0; }
+    bool QDeleted() const { return (iFormFlags >> 5 & 1) != 0; }
+    bool QInitiallyDisabled() const { return (iFormFlags >> 0xb & 1) != 0; }
     unsigned int GetFormID() const { return iFormID; }
 
-    TESFileArray* pSourceFiles;                     // +0x08
-    unsigned int uiFormFlags;               // +0x10
+    TESFileArray* SourceFiles;                     // +0x08
+    unsigned int iFormFlags;               // +0x10
     unsigned int iFormID;                  // +0x14
-    unsigned short usInGameFormFlags;       // +0x18
+    unsigned short sInGameFormFlags;       // +0x18
     unsigned char cFormType;                // +0x1a
 };
 
@@ -869,11 +869,11 @@ public:
     virtual void GetPathRequest();
     virtual BSPathingRequest* QPathingRequest();
 
-    unsigned int uiRequestID;                           // +0x010
+    unsigned int hActor;                           // +0x010
     int eState;                                // +0x014
     bool IsActive() const { return eState >= 1 && eState <= 4; }
     bool IsFailed() const { return eState == ::CombatPath::FAILED; }
-    unsigned int eSearchState;                          // +0x018
+    unsigned int eLastState;                          // +0x018
 };
 
 // src: PC_PDB_2019 ActionInput  (shared/misc/bgsactiondata.h)
@@ -950,7 +950,7 @@ public:
     void Ascend();                                          // 0x1410c7be0
 
     std::aligned_storage<0x158, 8>::type ThreadData;        // +0x000
-    CombatBehaviorController* pContextData;                // +0x158
+    CombatBehaviorController* pController;                // +0x158
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -1101,28 +1101,28 @@ public:
 
     static ActorHandle GetAttackerHandle()
     {
-        return CombatBehaviorController_pCurrentThread->pContextData->pCombatController->hAttacker;
+        return CombatBehaviorController_pCurrentThread->pController->pCombatController->hAttacker;
     }
     static Actor* GetCachedAttacker()
     {
-        return CombatBehaviorController_pCurrentThread->pContextData->pCombatController->spCachedAttacker;
+        return CombatBehaviorController_pCurrentThread->pController->pCombatController->spCachedAttacker;
     }
     static ActorHandle GetTargetHandle()
     {
-        return CombatBehaviorController_pCurrentThread->pContextData->pCombatController->hTarget;
+        return CombatBehaviorController_pCurrentThread->pController->pCombatController->hTarget;
     }
     static Actor* GetCachedTarget()
     {
-        return CombatBehaviorController_pCurrentThread->pContextData->pCombatController->spCachedTarget;
+        return CombatBehaviorController_pCurrentThread->pController->pCombatController->spCachedTarget;
     }
     static CombatHandlePtrProxy<Actor> GetAttacker()
     {
-        CombatController* const pContext = CombatBehaviorController_pCurrentThread->pContextData->pCombatController;
+        CombatController* const pContext = CombatBehaviorController_pCurrentThread->pController->pCombatController;
         return CombatHandlePtrProxy<Actor>(pContext->spCachedAttacker, pContext->hAttacker);
     }
     static CombatHandlePtrProxy<Actor> GetTarget()
     {
-        CombatController* const pContext = CombatBehaviorController_pCurrentThread->pContextData->pCombatController;
+        CombatController* const pContext = CombatBehaviorController_pCurrentThread->pController->pCombatController;
         return CombatHandlePtrProxy<Actor>(pContext->spCachedTarget, pContext->hTarget);
     }
 

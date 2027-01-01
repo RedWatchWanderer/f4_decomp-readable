@@ -124,25 +124,25 @@ public:
     PathManagerImpl();
 
 private:
-    PathManagerServer server;
-    InitializingSpinLock pendingResourcesLock;
-    PendingResourceList pendingResources;
+    PathManagerServer Server;
+    InitializingSpinLock TaskletsCompleteQueueLock;
+    PendingResourceList TaskletsCompleteQueue;
     uint64_t pauseRequests;
-    InitializingSpinLock taskletLock;
-    uint32_t activeTasklets;
-    bool taskletsPaused;
-    InitializingSpinLock queueLock;
-    uint32_t pendingPathRequests;
-    BSTCommonStaticMessageQueue<NiPointer<NiAVObject>, 256> pendingSceneObjects;
-    BSTCommonStaticMessageQueue<NiPointer<NiAVObject>, 256> finishedSceneObjects;
-    BSReadWriteLock taskLock;
+    InitializingSpinLock TaskCountLock;
+    uint32_t iCurrentTaskCount;
+    bool bCancelPaths;
+    InitializingSpinLock UpdateSpinLock;
+    uint32_t uiRequestPauseCount;
+    BSTCommonStaticMessageQueue<NiPointer<NiAVObject>, 256> PathsToDraw;
+    BSTCommonStaticMessageQueue<NiPointer<NiAVObject>, 256> PathsToRemove;
+    BSReadWriteLock RequestDataMapLock;
     uint64_t taskTableAlignment;
     ActivePathTasks activeTasks;
 };
 
 // src: PC_PDB_2019 0x1424a6ba0
 PathManagerImpl::PathManagerImpl()
-    : pendingResourcesLock(InitializingSpinLock()), pauseRequests(0), taskletLock(InitializingSpinLock()),
-      activeTasklets(0), taskletsPaused(false), queueLock(InitializingSpinLock()), pendingPathRequests(0)
+    : TaskletsCompleteQueueLock(InitializingSpinLock()), pauseRequests(0), TaskCountLock(InitializingSpinLock()),
+      iCurrentTaskCount(0), bCancelPaths(false), UpdateSpinLock(InitializingSpinLock()), uiRequestPauseCount(0)
 {
 }

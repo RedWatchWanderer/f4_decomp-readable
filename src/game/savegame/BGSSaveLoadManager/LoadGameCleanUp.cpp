@@ -58,8 +58,8 @@ public:
 };
 
 struct InventoryEntry {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pObject;
+    uint64_t spStackData;
 };
 
 class BGSInventoryList {
@@ -224,8 +224,8 @@ struct GameVM {
 };
 
 struct FindRefFunctor {
-    TESObjectREFR* refer;
-    uint8_t found;
+    TESObjectREFR* rRef;
+    uint8_t bFound;
     uint32_t uiStackID;
 };
 
@@ -381,8 +381,8 @@ void LoadGameCleanUp()
                         bool bAdd = true;
                         if (spcontainer) {
                             FindRefFunctor functor;
-                            functor.refer = ref;
-                            functor.found = 0;
+                            functor.rRef = ref;
+                            functor.bFound = 0;
                             functor.uiStackID = 0;
 
                             BGSInventoryList* invList = spcontainer->pInventoryList;
@@ -401,7 +401,7 @@ void LoadGameCleanUp()
                                     TESContainer_ForEachContainerObject_lambda_18238e6a(cont, &ctx);
                                 }
                             }
-                            if (functor.found)
+                            if (functor.bFound)
                                 bAdd = false;
                         }
                         if (bAdd) {

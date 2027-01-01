@@ -125,14 +125,14 @@ struct EventSlot {
 
 struct HUDRolloverModel {
     char base[0x20];
-    char rolloverData[0x288];
+    char QuickContainerModel[0x288];
     EventSlot<10, 2> pickRef;
     char pickState[0x378 - 0x2bc];
     EventSlot<16, 8> extraData;
     EventSlot<10, 2> hudReinitialized;
     char reinitializeState[4];
-    EventSlot<0x48, 8> viewCaster;
-    EventSlot<0x20, 8> autoLoadDoor;
+    EventSlot<0x48, 8> ViewCasterUpdate;
+    EventSlot<0x20, 8> AutoLoadDoorRollover;
     EventSlot<16, 4> commandType;
     char commandState[4];
     EventSlot<16, 4> multiActivate;
@@ -148,7 +148,7 @@ struct HUDRolloverModel {
     EventSlot<10, 2> pipboyActive;
 };
 
-struct PipboyLightEvent { bool enabled, hasValue; };
+struct PipboyLightEvent { bool OptionalValue_AlignedBuffer, hasValue; };
 struct GlobalEvents { char base[16]; char sources; };
 struct LightSource { char base[16]; char listeners; };
 struct PlayerCharacter;
@@ -166,9 +166,9 @@ void BSTEventSource_PipboyLightEvent_Notify(void*, const PipboyLightEvent&);
 // src: HUDRolloverModel and its event sink RTTI, including the Pipboy light event source.
 void UpdateRolloverChanges(HUDRolloverModel& hud) {
     bool pick = hud.pickRef.Consume();
-    bool door = hud.autoLoadDoor.Consume();
+    bool door = hud.AutoLoadDoorRollover.Consume();
     bool command = hud.commandType.Consume();
-    bool view = hud.viewCaster.Consume();
+    bool view = hud.ViewCasterUpdate.Consume();
     bool activate = hud.multiActivate.Consume();
     bool companion = hud.companionMenu.Consume();
     bool reinitialized = hud.hudReinitialized.Consume();
@@ -179,7 +179,7 @@ void UpdateRolloverChanges(HUDRolloverModel& hud) {
     bool changed = pick || door || command || view || activate || companion || reinitialized ||
                    inventory || container || suppress || pipboy;
     if (changed)
-        HUDQuickContainerDataModel_UpdateHUDModel(hud.rolloverData);
+        HUDQuickContainerDataModel_UpdateHUDModel(hud.QuickContainerModel);
     bool extra = hud.extraData.Consume();
     if (changed || extra)
         HUDRolloverModel_DoUpdateActivatePrompt(&hud);
@@ -211,7 +211,7 @@ public:
     virtual ~InputEvent();
 
     int eDevice;
-    int deviceID;
+    int _DeviceID;
     INPUT_EVENT_TYPE eEventType;
     InputEvent* pNext;
     unsigned int uiTimeCode;
@@ -352,29 +352,29 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Sub {
+struct BSTValueEventSource_HUDCommmandModeEvent {
     uint8_t unk00[8];
-    uint8_t flag8;
-    uint8_t flag9;
+    uint8_t OptionalValue_AlignedBuffer;
+    uint8_t OptionalValue_hasValue;
     uint8_t unka[2];
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
 struct HUDRolloverModel {
     uint8_t unk00[0x4f8];
-    Sub InHUDCommandMode;
+    BSTValueEventSource_HUDCommmandModeEvent InHUDCommandMode;
 };
 
-extern "C" void BSTValueEventSource_HUDCommmandModeEvent_BroadcastEvent(Sub* sub);
+extern "C" void BSTValueEventSource_HUDCommmandModeEvent_BroadcastEvent(BSTValueEventSource_HUDCommmandModeEvent* sub);
 
 uint32_t HUDRolloverModel_ProcessEvent_TESCommandModeEnterEvent(HUDRolloverModel* self) {
-    Sub* sub = &self->InHUDCommandMode;
-    LockGuard guard(&sub->lock);
-    if (sub->flag9) {
-        sub->flag8 = 1;
+    BSTValueEventSource_HUDCommmandModeEvent* sub = &self->InHUDCommandMode;
+    LockGuard guard(&sub->DataLock);
+    if (sub->OptionalValue_hasValue) {
+        sub->OptionalValue_AlignedBuffer = 1;
     } else {
-        sub->flag8 = 1;
-        sub->flag9 = 1;
+        sub->OptionalValue_AlignedBuffer = 1;
+        sub->OptionalValue_hasValue = 1;
     }
     BSTValueEventSource_HUDCommmandModeEvent_BroadcastEvent(sub);
     return Continue;
@@ -386,7 +386,7 @@ namespace ns_HUDRolloverModel_ProcessEvent_TESCommandModeExitEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, uint8_t flag);
 void BSTValueEventSource_HUDCommmandModeEvent_BroadcastEvent(void* object);
 
-struct LockedState {
+struct BSTValueEventSource_HUDCommmandModeEvent {
     uint8_t unk00;
     uint8_t unk01;
     uint8_t unk02;
@@ -395,33 +395,33 @@ struct LockedState {
     uint8_t unk05;
     uint8_t unk06;
     uint8_t unk07;
-    uint8_t flag08;
-    uint8_t flag09;
+    uint8_t OptionalValue_AlignedBuffer;
+    uint8_t OptionalValue_hasValue;
     uint8_t unk0a;
     uint8_t unk0b;
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
 struct HUDRolloverModel {
     uint8_t unk000[0x4f0];
-    LockedState state;
+    BSTValueEventSource_HUDCommmandModeEvent state;
 };
 
 int HUDRolloverModel_ProcessEvent_TESCommandModeExitEvent(HUDRolloverModel* owner)
 {
-    LockedState* state = &owner->state;
-    BSSpinLock* lock = &state->lock;
+    BSTValueEventSource_HUDCommmandModeEvent* state = &owner->state;
+    BSSpinLock* lock = &state->DataLock;
 
     BSSpinLock_Lock(lock, 0);
 
-    if (state->flag09 != 0)
+    if (state->OptionalValue_hasValue != 0)
     {
-        state->flag08 = 0;
+        state->OptionalValue_AlignedBuffer = 0;
     }
     else
     {
-        state->flag08 = 0;
-        state->flag09 = 1;
+        state->OptionalValue_AlignedBuffer = 0;
+        state->OptionalValue_hasValue = 1;
     }
 
     BSTValueEventSource_HUDCommmandModeEvent_BroadcastEvent(state);
@@ -514,15 +514,15 @@ extern TaskManager* pPlayer_2;  // the object the event is sent to
 void BGSEntryPoint_HandleEntryPoint(uint32_t event, TaskManager* target, void* subject, void* result);  // sends the event
 
 // src: reasoned name. What event 0x51 fills: a pointer and a word.
-struct EventAnswer51 {
-    void* object;    // 00
+struct BSStringT_char_1 {
+    void* pString;    // 00
     uint32_t value;  // 08
 };
 
 // src: reasoned name (a getter returning a small struct). Asks for the answer about the subject with event 0x51.
-EventAnswer51* EntryPoint_GetPerkActivateText(EventAnswer51* answer, void* arPickRefInstance)
+BSStringT_char_1* EntryPoint_GetPerkActivateText(BSStringT_char_1* answer, void* arPickRefInstance)
 {
-    answer->object = 0;
+    answer->pString = 0;
     answer->value = 0;
     BGSEntryPoint_HandleEntryPoint(0x51, pPlayer_2, arPickRefInstance, answer);
     return answer;
@@ -543,13 +543,13 @@ void BSTValueEventSink_ViewCasterUpdateEvent_CopyEventData(const void* value, Co
 
 // src: reasoned name. Holds the source.
 struct ValueSourceHolder3B0 {
-    ValueSource3B0* source;  // 00
+    ValueSource3B0* __this;  // 00
 };
 
 // src: reasoned name (one instance of a by-value getter). Fills out from the held source's value and returns it.
 CopiedValue* HUDRolloverModel_lambda_59617e42_operator_call(const ValueSourceHolder3B0* holder, CopiedValue* out)
 {
-    BSTValueEventSink_ViewCasterUpdateEvent_CopyEventData(holder->source->value, out);
+    BSTValueEventSink_ViewCasterUpdateEvent_CopyEventData(holder->__this->value, out);
     return out;
 }
 }   // namespace ns_HUDRolloverModel_lambda_59617e42_operator_call
@@ -568,13 +568,13 @@ void BSTValueEventSink_RolloverSuppressedEvent_CopyEventData(const void* value, 
 
 // src: reasoned name. Holds the source.
 struct ValueSourceHolder4C8 {
-    ValueSource4C8* source;  // 00
+    ValueSource4C8* __this;  // 00
 };
 
 // src: reasoned name (one instance of a by-value getter). Fills out from the held source's value and returns it.
 CopiedValue* HUDRolloverModel_lambda_6888dd3e_operator_call(const ValueSourceHolder4C8* holder, CopiedValue* out)
 {
-    BSTValueEventSink_RolloverSuppressedEvent_CopyEventData(holder->source->value, out);
+    BSTValueEventSink_RolloverSuppressedEvent_CopyEventData(holder->__this->value, out);
     return out;
 }
 }   // namespace ns_HUDRolloverModel_lambda_6888dd3e_operator_call
@@ -638,11 +638,11 @@ struct Object;
 struct Type1_0;
 struct Localm58;
 struct Type3_50;
-struct Arg1;
+struct ViewCasterData;
 
 struct Object
 {
-	Type1_0* p0;
+	Type1_0* viewCasterEvent;
 };
 
 struct Type1_0
@@ -676,36 +676,36 @@ struct Type3_50
 	Member3b0_Type3_50 k3b0;
 };
 
-struct Arg1
+struct ViewCasterData
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned int u20;
+	unsigned int hActivatePickRef;
+	unsigned int hMagnetismRef;
+	unsigned int hTelekinesisPickRef;
+	unsigned int hDialoguePickRef;
+	unsigned __int64 pAVObject;
+	unsigned __int64 pShapeCastAVObject;
+	unsigned int uiCollisionGroup;
 };
 
 void BSTValueEventSink_ViewCasterUpdateEvent_CopyEventData(void*, void*);
 void BSTOptional_SetValue(Type1_0*, void*);
 
-Arg1* HUDRolloverModel_lambda_e27444fe_operator_call(Object* apThis, Arg1* apArg1)
+ViewCasterData* HUDRolloverModel_lambda_e27444fe_operator_call(Object* apThis, ViewCasterData* apArg1)
 {
 	Localm58 kLocalm58;
-	Type1_0* v0 = apThis->p0;
+	Type1_0* v0 = apThis->viewCasterEvent;
 	if (!v0->u48)
 	{
 	BSTValueEventSink_ViewCasterUpdateEvent_CopyEventData(&v0->p50->k3b0, &kLocalm58);
 	BSTOptional_SetValue(v0, &kLocalm58);
 	}
-	apArg1->u0 = v0->u0;
-	apArg1->u4 = v0->u4;
-	apArg1->u8 = v0->u8;
-	apArg1->uc = v0->uc;
-	apArg1->u10 = v0->u10;
-	apArg1->u18 = v0->u18;
-	apArg1->u20 = v0->u20;
+	apArg1->hActivatePickRef = v0->u0;
+	apArg1->hMagnetismRef = v0->u4;
+	apArg1->hTelekinesisPickRef = v0->u8;
+	apArg1->hDialoguePickRef = v0->uc;
+	apArg1->pAVObject = v0->u10;
+	apArg1->pShapeCastAVObject = v0->u18;
+	apArg1->uiCollisionGroup = v0->u20;
 	return apArg1;
 }
 }   // namespace ns_HUDRolloverModel_lambda_e27444fe_operator_call
@@ -715,11 +715,11 @@ namespace ns_HUDRolloverModel_lambda_cd9435bf_operator_call {
 class LookupGetterKey;
 
 // src: reasoned name. The record the lookup returns; the getter reads its 32-bit field at +0x0.
-struct LookupGetterRecord {
-    uint32_t field;  // 0
+struct ViewCasterData {
+    uint32_t hActivatePickRef;  // 0
 };
 
-LookupGetterRecord* BSTCachedCalculation_lambda_e27444fe_operator_call(LookupGetterKey* key);  // finds the record for the key
+ViewCasterData* BSTCachedCalculation_lambda_e27444fe_operator_call(LookupGetterKey* key);  // finds the record for the key
 
 // src: reasoned name. The 32-bit value handed back.
 struct LookupGetterValue {
@@ -731,14 +731,14 @@ class LookupGetter {
 public:
     LookupGetterValue HUDRolloverModel_lambda_cd9435bf_operator_call();
 
-    LookupGetterKey* key;  // 00
+    LookupGetterKey* currentVCData;  // 00
 };
 
 // Looks the key up and returns the record's field at +0x0.
 LookupGetterValue LookupGetter::HUDRolloverModel_lambda_cd9435bf_operator_call()
 {
     LookupGetterValue result;
-    result.value = BSTCachedCalculation_lambda_e27444fe_operator_call(key)->field;
+    result.value = BSTCachedCalculation_lambda_e27444fe_operator_call(currentVCData)->hActivatePickRef;
     return result;
 }
 }   // namespace ns_HUDRolloverModel_lambda_cd9435bf_operator_call
@@ -748,12 +748,12 @@ namespace ns_HUDRolloverModel_lambda_f242fd34_operator_call {
 extern "C" void* BSTCachedCalculation_lambda_e27444fe_operator_call(void* self);
 
 struct Cls {
-    void* unk00;
+    void* currentVCData;
 };
 
 extern "C" uint32_t* HUDRolloverModel_lambda_f242fd34_operator_call(Cls* self, uint32_t* out)
 {
-    void* result = BSTCachedCalculation_lambda_e27444fe_operator_call(self->unk00);
+    void* result = BSTCachedCalculation_lambda_e27444fe_operator_call(self->currentVCData);
     std::atomic_signal_fence(std::memory_order_seq_cst);
     uint32_t value = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(result) + 8);
     *out = value;
@@ -766,12 +766,12 @@ namespace ns_HUDRolloverModel_lambda_bcc29f0d_operator_call {
 extern "C" void* BSTCachedCalculation_lambda_e27444fe_operator_call(void* self);
 
 struct Cls {
-    void* unk00;
+    void* currentVCData;
 };
 
 extern "C" uint32_t* HUDRolloverModel_lambda_bcc29f0d_operator_call(Cls* self, uint32_t* out)
 {
-    void* result = BSTCachedCalculation_lambda_e27444fe_operator_call(self->unk00);
+    void* result = BSTCachedCalculation_lambda_e27444fe_operator_call(self->currentVCData);
     std::atomic_signal_fence(std::memory_order_seq_cst);
     uint32_t value = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(result) + 0xc);
     *out = value;
@@ -850,7 +850,7 @@ public:
 // src: modding community (BSPointerHandle<T>)
 struct ObjectRefHandle
 {
-    uint32_t handle;
+    uint32_t iBits;
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const ObjectRefHandle& handle, NiPointer<TESObjectREFR>& refr);   // GetSmartPointer
@@ -860,47 +860,47 @@ template <class T>
 struct BSTOptional
 {
     bool has_value() const { return hasValue; }
-    T& value() { return storedValue; }
+    T& value() { return AlignedBuffer; }
 
     BSTOptional& operator=(const T& newValue)
     {
-        storedValue = newValue;
+        AlignedBuffer = newValue;
         if (!hasValue)
             hasValue = true;
         return *this;
     }
 
-    T storedValue;   // 00
+    T AlignedBuffer;   // 00
     bool hasValue;   // 04
 };
 
-struct Target
+struct ViewCasterData
 {
     char unk00[0x08];
-    ObjectRefHandle handle;   // 08
+    ObjectRefHandle hTelekinesisPickRef;   // 08
 };
 
 struct Source;
-Target* BSTCachedCalculation_lambda_e27444fe_operator_call(Source* source);
+ViewCasterData* BSTCachedCalculation_lambda_e27444fe_operator_call(Source* source);
 
 struct Cache
 {
     BSTOptional<ObjectRefHandle> handle;   // 00
-    Source* source;                        // 08
+    Source* Functor;                        // 08
 };
 
 struct Getter
 {
     NiPointer<TESObjectREFR> GetReference() const;
 
-    Cache* cache;   // 00
+    Cache* htelekinesisPickRef;   // 00
 };
 
 NiPointer<TESObjectREFR> Getter::GetReference() const
 {
-    Cache* data = cache;
+    Cache* data = htelekinesisPickRef;
     if (!data->handle.has_value())
-        data->handle = BSTCachedCalculation_lambda_e27444fe_operator_call(data->source)->handle;
+        data->handle = BSTCachedCalculation_lambda_e27444fe_operator_call(data->Functor)->hTelekinesisPickRef;
     NiPointer<TESObjectREFR> refr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(data->handle.value(), refr);
     return refr;
@@ -927,7 +927,7 @@ public:
 // src: modding community (BSPointerHandle<T>)
 struct ObjectRefHandle
 {
-    uint32_t handle;
+    uint32_t iBits;
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const ObjectRefHandle& handle, NiPointer<TESObjectREFR>& refr);   // GetSmartPointer
@@ -937,47 +937,47 @@ template <class T>
 struct BSTOptional
 {
     bool has_value() const { return hasValue; }
-    T& value() { return storedValue; }
+    T& value() { return AlignedBuffer; }
 
     BSTOptional& operator=(const T& newValue)
     {
-        storedValue = newValue;
+        AlignedBuffer = newValue;
         if (!hasValue)
             hasValue = true;
         return *this;
     }
 
-    T storedValue;   // 00
+    T AlignedBuffer;   // 00
     bool hasValue;   // 04
 };
 
-struct Target
+struct ViewCasterData
 {
     char unk00[0x0c];
-    ObjectRefHandle handle;   // 0c
+    ObjectRefHandle hDialoguePickRef;   // 0c
 };
 
 struct Source;
-Target* BSTCachedCalculation_lambda_e27444fe_operator_call(Source* source);
+ViewCasterData* BSTCachedCalculation_lambda_e27444fe_operator_call(Source* source);
 
 struct Cache
 {
     BSTOptional<ObjectRefHandle> handle;   // 00
-    Source* source;                        // 08
+    Source* Functor;                        // 08
 };
 
 struct Getter
 {
     NiPointer<TESObjectREFR> GetReference() const;
 
-    Cache* cache;   // 00
+    Cache* hdialoguePickRef;   // 00
 };
 
 NiPointer<TESObjectREFR> Getter::GetReference() const
 {
-    Cache* data = cache;
+    Cache* data = hdialoguePickRef;
     if (!data->handle.has_value())
-        data->handle = BSTCachedCalculation_lambda_e27444fe_operator_call(data->source)->handle;
+        data->handle = BSTCachedCalculation_lambda_e27444fe_operator_call(data->Functor)->hDialoguePickRef;
     NiPointer<TESObjectREFR> refr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(data->handle.value(), refr);
     return refr;
@@ -1000,20 +1000,20 @@ struct Obj {
 };
 
 struct Outer {
-    Obj* unk00;
-    void* unk08;
+    Obj* viewCasterEvent;
+    void* spplayerActivatePickRef;
 };
 
 extern "C" bool HUDRolloverModel_lambda_a41a3c1f_operator_call(Outer* self)
 {
-    Obj* obj = self->unk00;
+    Obj* obj = self->viewCasterEvent;
     if (obj->unk48 == 0) {
         uint8_t buf[0x50];
         BSTValueEventSink_ViewCasterUpdateEvent_CopyEventData(static_cast<uint8_t*>(obj->unk50) + 0x3b0, buf);
         BSTOptional_SetValue(obj, buf);
     }
     if (obj->unk38 != 0) {
-        void* p = BSTCachedCalculation_lambda_18a986fe_operator_call(self->unk08);
+        void* p = BSTCachedCalculation_lambda_18a986fe_operator_call(self->spplayerActivatePickRef);
         if (*reinterpret_cast<void**>(p) != nullptr) {
             return true;
         }
@@ -1038,20 +1038,20 @@ struct Obj {
 };
 
 struct Outer {
-    Obj* unk00;
-    void* unk08;
+    Obj* viewCasterEvent;
+    void* sptelekinesisPickRef;
 };
 
 extern "C" bool HUDRolloverModel_lambda_a39b6857_operator_call(Outer* self)
 {
-    Obj* obj = self->unk00;
+    Obj* obj = self->viewCasterEvent;
     if (obj->unk48 == 0) {
         uint8_t buf[0x50];
         BSTValueEventSink_ViewCasterUpdateEvent_CopyEventData(static_cast<uint8_t*>(obj->unk50) + 0x3b0, buf);
         BSTOptional_SetValue(obj, buf);
     }
     if (obj->unk38 != 0) {
-        void* p = BSTCachedCalculation_lambda_38c007ce_operator_call(self->unk08);
+        void* p = BSTCachedCalculation_lambda_38c007ce_operator_call(self->sptelekinesisPickRef);
         if (*reinterpret_cast<void**>(p) != nullptr) {
             return true;
         }
@@ -1086,8 +1086,8 @@ struct Target {
 };
 
 struct Context {
-    Target* target;   // 0x00
-    void* lookup;               // 0x08
+    Target* viewCasterEvent;   // 0x00
+    void* spdialoguePickRef;               // 0x08
 };
 
 void BSTValueEventSink_ViewCasterUpdateEvent_CopyEventData(Inner* src, Buffer* out);
@@ -1096,14 +1096,14 @@ void** BSTCachedCalculation_lambda_ce70b206_operator_call(void* lookup);
 
 bool HUDRolloverModel_lambda_51191e85_operator_call(Context* ctx)
 {
-    Target* t = ctx->target;
+    Target* t = ctx->viewCasterEvent;
     if (!t->filled) {
         Buffer buf;
         BSTValueEventSink_ViewCasterUpdateEvent_CopyEventData(&t->source->inner, &buf);
         BSTOptional_SetValue(t, &buf);
     }
     if (t->ready) {
-        void** r = BSTCachedCalculation_lambda_ce70b206_operator_call(ctx->lookup);
+        void** r = BSTCachedCalculation_lambda_ce70b206_operator_call(ctx->spdialoguePickRef);
         if (*r)
             return true;
     }
@@ -1212,9 +1212,9 @@ bool HUDRolloverModel_lambda_a41a3c1f_operator_call(const void* apCalculation);
 bool HUDRolloverModel_lambda_a39b6857_operator_call(const void* apCalculation);
 bool HUDRolloverModel_lambda_51191e85_operator_call(const void* apCalculation);
 
-struct ConditionA { typedef bool result_type; void* pCapture; bool operator()() const { return HUDRolloverModel_lambda_a41a3c1f_operator_call(this); } };
-struct ConditionB { typedef bool result_type; void* pCapture; bool operator()() const { return HUDRolloverModel_lambda_a39b6857_operator_call(this); } };
-struct ConditionC { typedef bool result_type; void* pCapture; bool operator()() const { return HUDRolloverModel_lambda_51191e85_operator_call(this); } };
+struct ConditionA { typedef bool result_type; void* viewCasterEvent; bool operator()() const { return HUDRolloverModel_lambda_a41a3c1f_operator_call(this); } };
+struct ConditionB { typedef bool result_type; void* viewCasterEvent; bool operator()() const { return HUDRolloverModel_lambda_a39b6857_operator_call(this); } };
+struct ConditionC { typedef bool result_type; void* viewCasterEvent; bool operator()() const { return HUDRolloverModel_lambda_51191e85_operator_call(this); } };
 
 struct CasterHandle
 {
@@ -1239,12 +1239,12 @@ struct ActivateHandle
 
 struct RolloverRefLambda
 {
-    BSTCachedCalculation<ConditionA>*     pConditionA;   // 00
-    BSTCachedCalculation<CasterHandle>*   pCaster;       // 08
-    BSTCachedCalculation<ConditionB>*     pConditionB;   // 10
-    BSTCachedCalculation<TargetHandle>*   pTarget;       // 18
-    BSTCachedCalculation<ConditionC>*     pConditionC;   // 20
-    BSTCachedCalculation<ActivateHandle>* pActivate;     // 28
+    BSTCachedCalculation<ConditionA>*     hasPlayerActivatePickRef;   // 00
+    BSTCachedCalculation<CasterHandle>*   hplayerActivatePickRef;       // 08
+    BSTCachedCalculation<ConditionB>*     hasTelekinesisPickRef;   // 10
+    BSTCachedCalculation<TargetHandle>*   htelekinesisPickRef;       // 18
+    BSTCachedCalculation<ConditionC>*     hasDialoguePickRef;   // 20
+    BSTCachedCalculation<ActivateHandle>* hdialoguePickRef;     // 28
 
     ObjectRefHandle HUDRolloverModel_lambda_f68d4242_operator_call() const;
 };
@@ -1253,12 +1253,12 @@ struct RolloverRefLambda
 ObjectRefHandle RolloverRefLambda::HUDRolloverModel_lambda_f68d4242_operator_call() const
 {
     ObjectRefHandle hResult;
-    if ((*pConditionA)())
-        hResult = (*pCaster)();
-    else if ((*pConditionB)())
-        hResult = (*pTarget)();
-    else if ((*pConditionC)())
-        hResult = (*pActivate)();
+    if ((*hasPlayerActivatePickRef)())
+        hResult = (*hplayerActivatePickRef)();
+    else if ((*hasTelekinesisPickRef)())
+        hResult = (*htelekinesisPickRef)();
+    else if ((*hasDialoguePickRef)())
+        hResult = (*hdialoguePickRef)();
     return hResult;
 }
 }   // namespace ns_HUDRolloverModel_lambda_f68d4242_operator_call
@@ -1272,13 +1272,13 @@ void HUDRolloverModel_lambda_f68d4242_operator_call(CopySource* source, CopyResu
 
 // src: reasoned name. Holds the source.
 struct CopySourceHolder {
-    CopySource* source;  // 00
+    CopySource* getNextPickRef;  // 00
 };
 
 // src: reasoned name (one instance of a by-value getter). Fills out from the held source and returns it.
 CopyResult* HUDRolloverModel_lambda_d0d58322_operator_call(const CopySourceHolder* holder, CopyResult* out)
 {
-    HUDRolloverModel_lambda_f68d4242_operator_call(holder->source, out);
+    HUDRolloverModel_lambda_f68d4242_operator_call(holder->getNextPickRef, out);
     return out;
 }
 }   // namespace ns_HUDRolloverModel_lambda_d0d58322_operator_call
@@ -1293,33 +1293,33 @@ void HUDRolloverModel_lambda_f68d4242_operator_call(Source* source, Handle* resu
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const Handle* handle, Reference** reference);
 struct HandleCache
 {
-    Handle handle;
-    bool valid;
-    Source* source;
+    Handle AlignedBuffer;
+    bool hasValue;
+    Source* Functor;
 };
 struct HandleOwner
 {
-    HandleCache* cache;
+    HandleCache* activatePickRefHandle;
     Reference** HUDRolloverModel_lambda_074410dc_operator_call(Reference** out);
 };
 Reference** HandleOwner::HUDRolloverModel_lambda_074410dc_operator_call(Reference** out)
 {
-    HandleCache* c = cache;
-    if (!c->valid)
+    HandleCache* c = activatePickRefHandle;
+    if (!c->hasValue)
     {
         Handle value;
-        HUDRolloverModel_lambda_f68d4242_operator_call(c->source, &value);
-        Handle* h = &c->handle;
-        if (c->valid)
+        HUDRolloverModel_lambda_f68d4242_operator_call(c->Functor, &value);
+        Handle* h = &c->AlignedBuffer;
+        if (c->hasValue)
             *h = value;
         else
         {
             *h = value;
-            c->valid = true;
+            c->hasValue = true;
         }
     }
     *out = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&c->handle, out);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&c->AlignedBuffer, out);
     return out;
 }
 }   // namespace ns_HUDRolloverModel_lambda_074410dc_operator_call
@@ -1331,7 +1331,7 @@ struct Result0;
 
 struct Object
 {
-	unsigned __int64 u0;
+	unsigned __int64 spPickRef;
 };
 
 struct Result0
@@ -1344,7 +1344,7 @@ void BGSObjectInstance_ctor_TESForm(unsigned __int64, unsigned __int64, unsigned
 
 unsigned __int64 HUDRolloverModel_lambda_d824e8ea_operator_call(Object* apThis, unsigned __int64 auiArg1)
 {
-	Result0* r0 = BSTCachedCalculation_lambda_074410dc_operator_call(apThis->u0);
+	Result0* r0 = BSTCachedCalculation_lambda_074410dc_operator_call(apThis->spPickRef);
 	BGSObjectInstance_ctor_TESForm(auiArg1, r0->u0, 0);
 	return auiArg1;
 }
@@ -1476,23 +1476,23 @@ public:
     F                        kCalculation;
 };
 
-struct ObjectRefHandle
+struct BSPointerHandle_TESObjectREFR
 {
-    uint32_t uiHandle;
+    uint32_t iBits;
 
-    ObjectRefHandle() {}
-    ObjectRefHandle(const ObjectRefHandle& arRhs) : uiHandle(arRhs.uiHandle) {}
-    ObjectRefHandle& operator=(const ObjectRefHandle& arRhs) { uiHandle = arRhs.uiHandle; return *this; }
+    BSPointerHandle_TESObjectREFR() {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& arRhs) : iBits(arRhs.iBits) {}
+    BSPointerHandle_TESObjectREFR& operator=(const BSPointerHandle_TESObjectREFR& arRhs) { iBits = arRhs.iBits; return *this; }
 
-    bool operator==(const ObjectRefHandle& arRhs) const { return uiHandle == arRhs.uiHandle; }
+    bool operator==(const BSPointerHandle_TESObjectREFR& arRhs) const { return iBits == arRhs.iBits; }
 };
 
 class NiAVObject;
 struct ViewCasterData
 {
-    ObjectRefHandle hCaster;     // 00
+    BSPointerHandle_TESObjectREFR hCaster;     // 00
     uint32_t        uiUnk04;     // 04
-    ObjectRefHandle hTarget;     // 08
+    BSPointerHandle_TESObjectREFR hTarget;     // 08
     uint32_t        uiUnk0C;     // 0C
     NiAVObject*           pUnk10;      // 10
     NiAVObject*           pUnk18;      // 18
@@ -1511,43 +1511,43 @@ public:
 bool HUDRolloverModel_lambda_a39b6857_operator_call(const void* apCalculation);
 struct RolloverRefLambda
 {
-    ObjectRefHandle HUDRolloverModel_lambda_f68d4242_operator_call() const;
+    BSPointerHandle_TESObjectREFR HUDRolloverModel_lambda_f68d4242_operator_call() const;
 };
 const bool& BSTCachedCalculation_lambda_f2190dfd_operator_call(void* apCachedCalculation);
 
 struct ShowCalculation
 {
     typedef bool result_type;
-    void* pCapture;
+    void* viewCasterEvent;
     bool operator()() const { return HUDRolloverModel_lambda_a39b6857_operator_call(this); }
 };
 
 struct RolloverRefCalculation
 {
-    typedef ObjectRefHandle result_type;
+    typedef BSPointerHandle_TESObjectREFR result_type;
     const RolloverRefLambda* pLambda;
-    ObjectRefHandle operator()() const { return pLambda->HUDRolloverModel_lambda_f68d4242_operator_call(); }
+    BSPointerHandle_TESObjectREFR operator()() const { return pLambda->HUDRolloverModel_lambda_f68d4242_operator_call(); }
 };
 
 struct ViewCasterTargetCalculation
 {
-    typedef ObjectRefHandle result_type;
+    typedef BSPointerHandle_TESObjectREFR result_type;
     BSTCachedCalculation<ViewCasterDataGetter>* pViewCasterData;
-    const ObjectRefHandle& operator()() const { return (*pViewCasterData)().hTarget; }
+    const BSPointerHandle_TESObjectREFR& operator()() const { return (*pViewCasterData)().hTarget; }
 };
 
 struct Closure
 {
-    BSTCachedCalculation<ShowCalculation>*             pShow;        // 00
-    BSTCachedCalculation<RolloverRefCalculation>*      pRolloverRef; // 08
-    BSTCachedCalculation<ViewCasterTargetCalculation>* pViewTarget;  // 10
-    void*                                              pCondition;   // 18
+    BSTCachedCalculation<ShowCalculation>*             hasTelekinesisPickRef;        // 00
+    BSTCachedCalculation<RolloverRefCalculation>*      activatePickRefHandle; // 08
+    BSTCachedCalculation<ViewCasterTargetCalculation>* htelekinesisPickRef;  // 10
+    void*                                              playerDoingTelekinesis;   // 18
 };
 
 // src: PC_PDB_2019 0x140ab91c0
 bool HUDRolloverModel_lambda_b33565bc_operator_call(const Closure* apClosure)
 {
-    return (*apClosure->pShow)() && (*apClosure->pRolloverRef)() == (*apClosure->pViewTarget)() && BSTCachedCalculation_lambda_f2190dfd_operator_call(apClosure->pCondition);
+    return (*apClosure->hasTelekinesisPickRef)() && (*apClosure->activatePickRefHandle)() == (*apClosure->htelekinesisPickRef)() && BSTCachedCalculation_lambda_f2190dfd_operator_call(apClosure->playerDoingTelekinesis);
 }
 }   // namespace ns_HUDRolloverModel_lambda_b33565bc_operator_call
 
@@ -1555,33 +1555,33 @@ bool HUDRolloverModel_lambda_b33565bc_operator_call(const Closure* apClosure)
 namespace ns_HUDRolloverModel_lambda_4fb85a08_operator_call {
 struct Object2
 {
-    uint8_t m0;
-    uint8_t m1;
+    uint8_t AlignedBuffer;
+    uint8_t hasValue;
     uint8_t pad2[0x6];
-    void* m8;
+    void* Functor_viewCasterEvent;
 };
 
-struct Object3
+struct ViewCasterData
 {
-    uint32_t m0;
-    uint32_t m4;
-    uint32_t m8;
-    uint32_t mC;
+    uint32_t hActivatePickRef;
+    uint32_t hMagnetismRef;
+    uint32_t hTelekinesisPickRef;
+    uint32_t hDialoguePickRef;
 };
 
 struct Cache
 {
-    uint32_t value;
-    uint8_t initialized;
+    uint32_t AlignedBuffer;
+    uint8_t hasValue;
     uint8_t pad5[0x3];
-    void* context;
+    void* Functor;
 };
 
 struct Object
 {
-    Object2* m0;
-    Cache* m8;
-    Cache* m10;
+    Object2* hasDialoguePickRef;
+    Cache* activatePickRefHandle;
+    Cache* hdialoguePickRef;
 };
 
 struct Scratch
@@ -1590,48 +1590,48 @@ struct Scratch
 };
 
 unsigned char HUDRolloverModel_lambda_51191e85_operator_call(void*);
-Object3* BSTCachedCalculation_lambda_e27444fe_operator_call(void*);
+ViewCasterData* BSTCachedCalculation_lambda_e27444fe_operator_call(void*);
 void* HUDRolloverModel_lambda_f68d4242_operator_call(void*, void*);
 
 bool HUDRolloverModel_lambda_4fb85a08_operator_call(Object* apArg1)
 {
-    Object2* condition = apArg1->m0;
-    if (condition->m1 == 0)
+    Object2* condition = apArg1->hasDialoguePickRef;
+    if (condition->hasValue == 0)
     {
-        condition->m0 = HUDRolloverModel_lambda_51191e85_operator_call((uint8_t*)condition + 8);
-        if (condition->m1 == 0)
+        condition->AlignedBuffer = HUDRolloverModel_lambda_51191e85_operator_call((uint8_t*)condition + 8);
+        if (condition->hasValue == 0)
         {
-            condition->m1 = 1;
+            condition->hasValue = 1;
         }
     }
 
-    if (condition->m0 != 0)
+    if (condition->AlignedBuffer != 0)
     {
-        Cache* viewCasterData = apArg1->m10;
-        if (viewCasterData->initialized == 0)
+        Cache* viewCasterData = apArg1->hdialoguePickRef;
+        if (viewCasterData->hasValue == 0)
         {
-            Object3* result = BSTCachedCalculation_lambda_e27444fe_operator_call(viewCasterData->context);
+            ViewCasterData* result = BSTCachedCalculation_lambda_e27444fe_operator_call(viewCasterData->Functor);
             std::atomic_signal_fence(std::memory_order_seq_cst);
-            viewCasterData->value = result->mC;
-            if (viewCasterData->initialized == 0)
+            viewCasterData->AlignedBuffer = result->hDialoguePickRef;
+            if (viewCasterData->hasValue == 0)
             {
-                viewCasterData->initialized = 1;
+                viewCasterData->hasValue = 1;
             }
         }
 
-        Cache* otherData = apArg1->m8;
-        if (otherData->initialized == 0)
+        Cache* otherData = apArg1->activatePickRefHandle;
+        if (otherData->hasValue == 0)
         {
             Scratch scratch;
-            HUDRolloverModel_lambda_f68d4242_operator_call(otherData->context, const_cast<uint32_t*>(&scratch.value));
-            otherData->value = scratch.value;
-            if (otherData->initialized == 0)
+            HUDRolloverModel_lambda_f68d4242_operator_call(otherData->Functor, const_cast<uint32_t*>(&scratch.value));
+            otherData->AlignedBuffer = scratch.value;
+            if (otherData->hasValue == 0)
             {
-                otherData->initialized = 1;
+                otherData->hasValue = 1;
             }
         }
 
-        if (otherData->value == viewCasterData->value)
+        if (otherData->AlignedBuffer == viewCasterData->AlignedBuffer)
         {
             return true;
         }
@@ -1646,122 +1646,122 @@ namespace ns_HUDRolloverModel_lambda_3aaf97cb_operator_call {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
+struct BSPointerHandleSmartPointer;
 struct Object5;
 struct Object6;
 
 struct Object
 {
-    Object2* m0;
-    Object3* m8;
-    Object6* m10;
-    Object5* m18;
+    Object2* buildABotEnabled;
+    Object3* hasBuildABotPickRef;
+    Object6* activatePickRefHandle;
+    Object5* hbuildABotPickRef;
 };
 
 struct Object2
 {
-    unsigned char m0;
-    unsigned char m1;
+    unsigned char AlignedBuffer;
+    unsigned char hasValue;
 };
 
 struct Object3
 {
-    unsigned char m0;
-    unsigned char m1;
+    unsigned char AlignedBuffer;
+    unsigned char hasValue;
     uint8_t pad2[0x6];
-    void* m8;
+    void* Functor;
 };
 
-struct Object4
+struct BSPointerHandleSmartPointer
 {
-    void* m0;
+    void* m_pObject;
 };
 
 struct Object5
 {
-    int m0;
-    unsigned char m4;
+    int AlignedBuffer;
+    unsigned char hasValue;
 };
 
 struct Object6
 {
-    int m0;
-    unsigned char m4;
+    int AlignedBuffer;
+    unsigned char hasValue;
     uint8_t pad5[0x3];
-    void* m8;
+    void* Functor;
 };
 
-struct Handle
+struct BSPointerHandle_TESObjectREFR
 {
-    volatile int value;
+    volatile int iBits;
 };
 
 unsigned char BuildABot_QEnabled(Object*);
 void* BuildABot_QBuildRobot(void*);
 void* HUDRolloverModel_lambda_f68d4242_operator_call(void*, void*);
-Object4* BSTCachedCalculation_lambda_eb92ed9c_operator_call(void*);
+BSPointerHandleSmartPointer* BSTCachedCalculation_lambda_eb92ed9c_operator_call(void*);
 
 bool HUDRolloverModel_lambda_3aaf97cb_operator_call(Object* apArg1)
 {
-    Object2* value3 = apArg1->m0;
-    if (apArg1->m0->m1 == 0)
+    Object2* value3 = apArg1->buildABotEnabled;
+    if (apArg1->buildABotEnabled->hasValue == 0)
     {
-        Object2* value = apArg1->m0;
+        Object2* value = apArg1->buildABotEnabled;
         unsigned char result = BuildABot_QEnabled(apArg1);
-        value->m0 = result;
-        if (value->m1 == 0)
+        value->AlignedBuffer = result;
+        if (value->hasValue == 0)
         {
-            value->m1 = 1;
+            value->hasValue = 1;
         }
         value3 = value;
     }
     void* value15 = value3;
-    if (value3->m0 != 0)
+    if (value3->AlignedBuffer != 0)
     {
-        Object3* value7 = apArg1->m8;
-        if (apArg1->m8->m1 == 0)
+        Object3* value7 = apArg1->hasBuildABotPickRef;
+        if (apArg1->hasBuildABotPickRef->hasValue == 0)
         {
-            Object3* value4 = apArg1->m8;
-            Object4* result2 = BSTCachedCalculation_lambda_eb92ed9c_operator_call(apArg1->m8->m8);
-            value4->m0 = (result2->m0 != 0);
-            if (value4->m1 == 0)
+            Object3* value4 = apArg1->hasBuildABotPickRef;
+            BSPointerHandleSmartPointer* result2 = BSTCachedCalculation_lambda_eb92ed9c_operator_call(apArg1->hasBuildABotPickRef->Functor);
+            value4->AlignedBuffer = (result2->m_pObject != 0);
+            if (value4->hasValue == 0)
             {
-                value4->m1 = 1;
+                value4->hasValue = 1;
             }
             value7 = value4;
         }
         void* value14 = value7;
-        if (value7->m0 != 0)
+        if (value7->AlignedBuffer != 0)
         {
-            Object5* value10 = apArg1->m18;
-            if (apArg1->m18->m4 == 0)
+            Object5* value10 = apArg1->hbuildABotPickRef;
+            if (apArg1->hbuildABotPickRef->hasValue == 0)
             {
-                Object5* value8 = apArg1->m18;
-                Handle robotHandle;
+                Object5* value8 = apArg1->hbuildABotPickRef;
+                BSPointerHandle_TESObjectREFR robotHandle;
                 BuildABot_QBuildRobot(&robotHandle);
-                int robotValue = robotHandle.value;
-                (&value8->m0)[0] = robotValue;
-                if (value8->m4 == 0)
+                int robotValue = robotHandle.iBits;
+                (&value8->AlignedBuffer)[0] = robotValue;
+                if (value8->hasValue == 0)
                 {
-                    (&value8->m4)[0] = 1;
+                    (&value8->hasValue)[0] = 1;
                 }
                 value10 = value8;
             }
-            Object6* value13 = apArg1->m10;
-            if (apArg1->m10->m4 == 0)
+            Object6* value13 = apArg1->activatePickRefHandle;
+            if (apArg1->activatePickRefHandle->hasValue == 0)
             {
-                Object6* value11 = apArg1->m10;
-                Handle componentHandle;
-                HUDRolloverModel_lambda_f68d4242_operator_call(apArg1->m10->m8, &componentHandle);
-                int componentValue = componentHandle.value;
-                (&value11->m0)[0] = componentValue;
-                if (value11->m4 == 0)
+                Object6* value11 = apArg1->activatePickRefHandle;
+                BSPointerHandle_TESObjectREFR componentHandle;
+                HUDRolloverModel_lambda_f68d4242_operator_call(apArg1->activatePickRefHandle->Functor, &componentHandle);
+                int componentValue = componentHandle.iBits;
+                (&value11->AlignedBuffer)[0] = componentValue;
+                if (value11->hasValue == 0)
                 {
-                    (&value11->m4)[0] = 1;
+                    (&value11->hasValue)[0] = 1;
                 }
                 value13 = value11;
             }
-            if (value13->m0 == value10->m0)
+            if (value13->AlignedBuffer == value10->AlignedBuffer)
             {
                 return true;
             }
@@ -1781,8 +1781,8 @@ struct Type2_8;
 
 struct Object
 {
-	Type1_0* p0;
-	Type2_8* p8;
+	Type1_0* telekinesisUsed;
+	Type2_8* dialogueRefUsed;
 };
 
 struct Member8_Type1_0
@@ -1792,8 +1792,8 @@ struct Member8_Type1_0
 
 struct Type1_0
 {
-	unsigned char u0;
-	unsigned char u1;
+	unsigned char AlignedBuffer;
+	unsigned char hasValue;
 	char pad02[0x6];
 	Member8_Type1_0 k8;
 };
@@ -1805,8 +1805,8 @@ struct Member8_Type2_8
 
 struct Type2_8
 {
-	unsigned char u0;
-	unsigned char u1;
+	unsigned char AlignedBuffer;
+	unsigned char hasValue;
 	char pad02[0x6];
 	Member8_Type2_8 k8;
 };
@@ -1816,29 +1816,29 @@ unsigned char HUDRolloverModel_lambda_4fb85a08_operator_call(void*);
 
 unsigned char HUDRolloverModel_lambda_f4087031_operator_call(Object* apThis)
 {
-	Type1_0* v0 = apThis->p0;
-	if (!v0->u1)
+	Type1_0* v0 = apThis->telekinesisUsed;
+	if (!v0->hasValue)
 	{
 	unsigned char r0 = HUDRolloverModel_lambda_b33565bc_operator_call(&v0->k8);
-	v0->u0 = (unsigned char)r0;
-	if (!v0->u1)
+	v0->AlignedBuffer = (unsigned char)r0;
+	if (!v0->hasValue)
 	{
-	v0->u1 = 1;
+	v0->hasValue = 1;
 	}
 	}
-	if (!v0->u0)
+	if (!v0->AlignedBuffer)
 	{
-	Type2_8* v1 = apThis->p8;
-	if (!v1->u1)
+	Type2_8* v1 = apThis->dialogueRefUsed;
+	if (!v1->hasValue)
 	{
-	unsigned char r1 = HUDRolloverModel_lambda_4fb85a08_operator_call(&apThis->p8->k8);
-	v1->u0 = (unsigned char)r1;
-	if (!v1->u1)
+	unsigned char r1 = HUDRolloverModel_lambda_4fb85a08_operator_call(&apThis->dialogueRefUsed->k8);
+	v1->AlignedBuffer = (unsigned char)r1;
+	if (!v1->hasValue)
 	{
-	v1->u1 = 1;
+	v1->hasValue = 1;
 	}
 	}
-	if (!v1->u0)
+	if (!v1->AlignedBuffer)
 	{
 	return 0;
 	}
@@ -1850,27 +1850,27 @@ unsigned char HUDRolloverModel_lambda_f4087031_operator_call(Object* apThis)
 // @f4 0x140ab9500  game/interface/hud/HUDRolloverModel.cpp:259
 namespace ns_HUDRolloverModel_lambda_1ee20242_operator_call {
 class ChainKey;
-class ChainLink;
+class BSPointerHandleSmartPointer;
 class ChainTarget;
 
-ChainLink* BSTCachedCalculation_lambda_074410dc_operator_call(ChainKey* key);    // finds the link for the key
+BSPointerHandleSmartPointer* BSTCachedCalculation_lambda_074410dc_operator_call(ChainKey* key);    // finds the link for the key
 void* GetAsActor_TESForm(ChainTarget* target);  // works on the link's target
 
 // src: reasoned name. Holds a chain key.
 struct ChainHolder {
-    ChainKey* key;  // 00
+    ChainKey* spPickRef;  // 00
 };
 
 // src: reasoned name. A link whose first field is its target.
-class ChainLink {
+class BSPointerHandleSmartPointer {
 public:
-    ChainTarget* target;  // 00
+    ChainTarget* m_pObject;  // 00
 };
 
 // src: reasoned name (one instance of a forwarding template). Looks up the held key's link and forwards its target.
 void* HUDRolloverModel_lambda_1ee20242_operator_call(const ChainHolder* holder)
 {
-    return GetAsActor_TESForm(BSTCachedCalculation_lambda_074410dc_operator_call(holder->key)->target);
+    return GetAsActor_TESForm(BSTCachedCalculation_lambda_074410dc_operator_call(holder->spPickRef)->m_pObject);
 }
 }   // namespace ns_HUDRolloverModel_lambda_1ee20242_operator_call
 
@@ -1916,7 +1916,7 @@ extern "C" bool Actor_IsInCombatWithActor(void* self, void* arg);
 extern "C" void* pPlayer_2;
 
 struct Cls {
-    void* unk00;
+    void* pickRefIsActor;
     uint8_t unk08[8];
 };
 
@@ -1929,7 +1929,7 @@ struct Cls_b {
 
 extern "C" bool HUDRolloverModel_lambda_33556d3a_operator_call(Cls* self)
 {
-    void* rax = BSTCachedCalculation_lambda_f1836b7b_operator_call(self->unk00);
+    void* rax = BSTCachedCalculation_lambda_f1836b7b_operator_call(self->pickRefIsActor);
     if (*reinterpret_cast<uint8_t*>(rax) != 0) {
         Cls_b* rbx = reinterpret_cast<Cls_b*>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 8));
         void* rdi = pPlayer_2;
@@ -2010,21 +2010,21 @@ public:
 };
 
 // src: reasoned name. What the lookup returns: a pointer to the object.
-struct SlotObjectRef {
-    TESObjectREFR* object;
+struct BSPointerHandleSmartPointer {
+    TESObjectREFR* m_pObject;
 };
 
-SlotObjectRef* BSTCachedCalculation_lambda_074410dc_operator_call(LookupKey* key);  // finds the object for the key
+BSPointerHandleSmartPointer* BSTCachedCalculation_lambda_074410dc_operator_call(LookupKey* key);  // finds the object for the key
 
 // src: reasoned name. Holds a lookup key.
 struct LookupHolder {
-    LookupKey* key;  // 00
+    LookupKey* spPickRef;  // 00
 };
 
 // src: reasoned name (one instance of a forwarding template). Calls slot 0x31 of the held key's object.
 void HUDRolloverModel_lambda_9ea4cd3c_operator_call(const LookupHolder* holder)
 {
-    BSTCachedCalculation_lambda_074410dc_operator_call(holder->key)->object->IsWater();
+    BSTCachedCalculation_lambda_074410dc_operator_call(holder->spPickRef)->m_pObject->IsWater();
 }
 }   // namespace ns_HUDRolloverModel_lambda_9ea4cd3c_operator_call
 
@@ -2063,19 +2063,19 @@ struct Actor {
 
 struct Holder {
   Actor* value;
-  bool computed;
-  void* calculation;
+  bool hasValue;
+  void* Functor;
 };
 
 bool HUDRolloverModel_lambda_8d2ff190_operator_call(Holder** self)
 {
   Holder* holder = *self;
-  if (!holder->computed) {
-    uint64_t* result = (uint64_t*)BSTCachedCalculation_lambda_074410dc_operator_call((uint64_t)holder->calculation);
+  if (!holder->hasValue) {
+    uint64_t* result = (uint64_t*)BSTCachedCalculation_lambda_074410dc_operator_call((uint64_t)holder->Functor);
     Actor* actor = (Actor*)GetAsActor_TESForm((uint64_t)*result);
     holder->value = actor;
-    if (!holder->computed)
-      holder->computed = true;
+    if (!holder->hasValue)
+      holder->hasValue = true;
   }
   TESNPC* npc = holder->value->GetNPC();
   uint32_t flags = *(uint32_t*)((char*)npc + 0x70);
@@ -2226,9 +2226,9 @@ struct Type4_10;
 
 struct Object
 {
-	unsigned __int64 u0;
-	Type2_8* p8;
-	Type4_10* p10;
+	unsigned __int64 pickRefIsActor;
+	Type2_8* pickRefActor;
+	Type4_10* pactorDoingPlayerCommand;
 };
 
 struct Result0
@@ -2238,10 +2238,10 @@ struct Result0
 
 struct Type2_8
 {
-	unsigned __int64 u0;
-	unsigned char u8;
+	unsigned __int64 AlignedBuffer;
+	unsigned char hasValue;
 	char pad09[0x7];
-	unsigned __int64 u10;
+	unsigned __int64 Functor;
 };
 
 struct Result1
@@ -2251,8 +2251,8 @@ struct Result1
 
 struct Type4_10
 {
-	unsigned __int64 u0;
-	unsigned char u8;
+	unsigned __int64 AlignedBuffer;
+	unsigned char hasValue;
 };
 
 extern unsigned __int64 pPlayer_2;
@@ -2263,32 +2263,32 @@ unsigned __int64 PlayerCharacter_GetActorDoingPlayerCommand(unsigned __int64);
 
 unsigned char HUDRolloverModel_lambda_33a57347_operator_call(Object* apThis)
 {
-	Result0* r0 = BSTCachedCalculation_lambda_f1836b7b_operator_call(apThis->u0);
+	Result0* r0 = BSTCachedCalculation_lambda_f1836b7b_operator_call(apThis->pickRefIsActor);
 	if (r0->u0)
 	{
-	Type2_8* v0 = apThis->p8;
-	if (!v0->u8)
+	Type2_8* v0 = apThis->pickRefActor;
+	if (!v0->hasValue)
 	{
-	Result1* u102 = BSTCachedCalculation_lambda_074410dc_operator_call(apThis->p8->u10);
+	Result1* u102 = BSTCachedCalculation_lambda_074410dc_operator_call(apThis->pickRefActor->Functor);
 	unsigned __int64 r2 = GetAsActor_TESForm(u102->u0);
-	v0->u0 = r2;
-	if (!v0->u8)
+	v0->AlignedBuffer = r2;
+	if (!v0->hasValue)
 	{
-	v0->u8 = 1;
+	v0->hasValue = 1;
 	}
 	}
-	Type4_10* p102 = apThis->p10;
-	if (!p102->u8)
+	Type4_10* p102 = apThis->pactorDoingPlayerCommand;
+	if (!p102->hasValue)
 	{
 	unsigned __int64 actorDoingPlayerCommand = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2);
-	p102->u0 = actorDoingPlayerCommand;
-	if (!p102->u8)
+	p102->AlignedBuffer = actorDoingPlayerCommand;
+	if (!p102->hasValue)
 	{
-	p102->u8 = 1;
+	p102->hasValue = 1;
 	}
 	}
-	unsigned __int64 v2 = p102->u0;
-	if (v0->u0 == v2)
+	unsigned __int64 v2 = p102->AlignedBuffer;
+	if (v0->AlignedBuffer == v2)
 	{
 	return 1;
 	}
@@ -2305,28 +2305,28 @@ extern "C" void* GetAsActor_TESForm(void* self);
 extern "C" bool Actor_GetCanDoFavor(void* self, uint32_t flags);
 
 struct Cls {
-    void* unk00;
+    void* pickRefIsActor;
     uint8_t unk08[8];
 };
 
 struct Cls_b {
     void* unk00;
-    uint8_t unk08;
+    uint8_t hasValue;
     uint8_t unk09[7];
-    void* unk10;
+    void* Functor;
 };
 
 extern "C" bool HUDRolloverModel_lambda_6a9bf61a_operator_call(Cls* self)
 {
-    void* p = BSTCachedCalculation_lambda_f1836b7b_operator_call(self->unk00);
+    void* p = BSTCachedCalculation_lambda_f1836b7b_operator_call(self->pickRefIsActor);
     if (*reinterpret_cast<uint8_t*>(p) != 0) {
         Cls_b* b = *reinterpret_cast<Cls_b**>(reinterpret_cast<uint8_t*>(self) + 8);
-        if (b->unk08 == 0) {
-            void* q = BSTCachedCalculation_lambda_074410dc_operator_call(b->unk10);
+        if (b->hasValue == 0) {
+            void* q = BSTCachedCalculation_lambda_074410dc_operator_call(b->Functor);
             void* r = GetAsActor_TESForm(*reinterpret_cast<void**>(q));
             b->unk00 = r;
-            if (b->unk08 == 0) {
-                b->unk08 = 1;
+            if (b->hasValue == 0) {
+                b->hasValue = 1;
             }
         }
         if (Actor_GetCanDoFavor(b->unk00, 0)) {
@@ -2344,21 +2344,21 @@ extern "C" void* pPlayer_2;
 
 struct HUDRolloverModel_lambda_634c9550_operator_call_Inner {
     void* unk00;
-    uint8_t unk08;
+    uint8_t hasValue;
 };
 
 struct HUDRolloverModel_lambda_634c9550_operator_call_Outer {
-    HUDRolloverModel_lambda_634c9550_operator_call_Inner* unk00;
+    HUDRolloverModel_lambda_634c9550_operator_call_Inner* pactorDoingPlayerCommand;
 };
 
 extern "C" bool HUDRolloverModel_lambda_634c9550_operator_call(HUDRolloverModel_lambda_634c9550_operator_call_Outer* self)
 {
-    HUDRolloverModel_lambda_634c9550_operator_call_Inner* inner = self->unk00;
-    if (inner->unk08 == 0) {
+    HUDRolloverModel_lambda_634c9550_operator_call_Inner* inner = self->pactorDoingPlayerCommand;
+    if (inner->hasValue == 0) {
         void* result = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2);
         inner->unk00 = result;
-        if (inner->unk08 == 0) {
-            inner->unk08 = 1;
+        if (inner->hasValue == 0) {
+            inner->hasValue = 1;
         }
     }
     void* obj = inner->unk00;
@@ -2369,34 +2369,34 @@ extern "C" bool HUDRolloverModel_lambda_634c9550_operator_call(HUDRolloverModel_
 
 // @f4 0x140ab9d40  game/interface/hud/HUDRolloverModel.cpp:285
 namespace ns_HUDRolloverModel_lambda_ccbb3670_operator_call {
-struct Settings
+struct Actor
 {
     char pad00[0x43c];
-    uint32_t flags;     // 0x43c
+    uint32_t uiFlags;     // 0x43c
 
-    bool IsX() const { return (flags >> 9) & 1; }
+    bool IsX() const { return (uiFlags >> 9) & 1; }
 };
 
 struct LazyPtr
 {
-    Settings* value;  // 0x00
-    bool valid;                 // 0x08
+    Actor* value;  // 0x00
+    bool hasValue;                 // 0x08
 };
 
 extern void* pPlayer_2;
-Settings* PlayerCharacter_GetActorDoingPlayerCommand(void* arg) throw();
+Actor* PlayerCharacter_GetActorDoingPlayerCommand(void* arg) throw();
 
 bool HUDRolloverModel_lambda_ccbb3670_operator_call(LazyPtr** self)
 {
     LazyPtr* lazy = *self;
-    if (!lazy->valid)
+    if (!lazy->hasValue)
     {
-        Settings* v = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2);
+        Actor* v = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2);
         lazy->value = v;
-        if (!lazy->valid)
-            lazy->valid = true;
+        if (!lazy->hasValue)
+            lazy->hasValue = true;
     }
-    uint32_t f = lazy->value->flags; return (f >> 9) & 1 ? true : false;
+    uint32_t f = lazy->value->uiFlags; return (f >> 9) & 1 ? true : false;
 }
 }   // namespace ns_HUDRolloverModel_lambda_ccbb3670_operator_call
 
@@ -2441,15 +2441,15 @@ bool* BSTCachedCalculation_lambda_ccbb3670_operator_call(ConditionB* condition);
 struct PlayerCheck {
     bool HUDRolloverModel_lambda_cbd5779d_operator_call();
 
-    LazyPlayer* player;
-    ConditionA* first;
-    ConditionB* second;
+    LazyPlayer* pactorDoingPlayerCommand;
+    ConditionA* commandedActorIsEssentialDown;
+    ConditionB* commandedActorCanEssentialDownSpeak;
 };
 
 // True when there is a player and either the first condition is off or the second is on.
 bool PlayerCheck::HUDRolloverModel_lambda_cbd5779d_operator_call() {
-    if (player->Get()) {
-        if (!*BSTCachedCalculation_lambda_634c9550_operator_call(first) || *BSTCachedCalculation_lambda_ccbb3670_operator_call(second)) {
+    if (pactorDoingPlayerCommand->Get()) {
+        if (!*BSTCachedCalculation_lambda_634c9550_operator_call(commandedActorIsEssentialDown) || *BSTCachedCalculation_lambda_ccbb3670_operator_call(commandedActorCanEssentialDownSpeak)) {
             return true;
         }
     }
@@ -2465,17 +2465,17 @@ extern "C" void TESObjectREFR_GetDisplayFullName(void* arg);
 
 struct HUDRolloverModel_lambda_61e1e618_operator_call_Struct {
     void* unk00;
-    uint8_t unk08;
+    uint8_t hasValue;
 };
 
 extern "C" void HUDRolloverModel_lambda_61e1e618_operator_call(HUDRolloverModel_lambda_61e1e618_operator_call_Struct** self)
 {
     HUDRolloverModel_lambda_61e1e618_operator_call_Struct* obj = *self;
-    if (obj->unk08 == 0) {
+    if (obj->hasValue == 0) {
         void* result = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2);
         obj->unk00 = result;
-        if (obj->unk08 == 0) {
-            obj->unk08 = 1;
+        if (obj->hasValue == 0) {
+            obj->hasValue = 1;
         }
     }
     TESObjectREFR_GetDisplayFullName(obj->unk00);
@@ -2486,27 +2486,27 @@ extern "C" void HUDRolloverModel_lambda_61e1e618_operator_call(HUDRolloverModel_
 namespace ns_HUDRolloverModel_lambda_b74c8fcc_operator_call {
 struct Object;
 struct Type1_0;
-struct Result0;
+struct BSPointerHandleSmartPointer;
 class TESObjectREFR;
 struct Type4_8;
 
 struct Object
 {
-	Type1_0* p0;
-	Type4_8* p8;
+	Type1_0* pickRefIsWater;
+	Type4_8* hasActorDoingPlayerCommand;
 };
 
 struct Type1_0
 {
-	unsigned char u0;
-	unsigned char u1;
+	unsigned char AlignedBuffer;
+	unsigned char hasValue;
 	char pad02[0x6];
-	unsigned __int64 u8;
+	unsigned __int64 Functor;
 };
 
-struct Result0
+struct BSPointerHandleSmartPointer
 {
-	TESObjectREFR* p0;
+	TESObjectREFR* m_pObject;
 };
 
 class TESObjectREFR
@@ -2572,41 +2572,41 @@ struct Member8_Type4_8
 
 struct Type4_8
 {
-	unsigned char u0;
-	unsigned char u1;
+	unsigned char AlignedBuffer;
+	unsigned char hasValue;
 	char pad02[0x6];
 	Member8_Type4_8 k8;
 };
 
-Result0* BSTCachedCalculation_lambda_074410dc_operator_call(unsigned __int64);
+BSPointerHandleSmartPointer* BSTCachedCalculation_lambda_074410dc_operator_call(unsigned __int64);
 unsigned char HUDRolloverModel_lambda_cbd5779d_operator_call(void*);
 
 unsigned char HUDRolloverModel_lambda_b74c8fcc_operator_call(Object* apThis)
 {
-	Type1_0* v0 = apThis->p0;
-	if (!v0->u1)
+	Type1_0* v0 = apThis->pickRefIsWater;
+	if (!v0->hasValue)
 	{
-	Result0* r0 = BSTCachedCalculation_lambda_074410dc_operator_call(v0->u8);
-	unsigned char r1 = r0->p0->IsWater();
-	v0->u0 = (unsigned char)r1;
-	if (!v0->u1)
+	BSPointerHandleSmartPointer* r0 = BSTCachedCalculation_lambda_074410dc_operator_call(v0->Functor);
+	unsigned char r1 = r0->m_pObject->IsWater();
+	v0->AlignedBuffer = (unsigned char)r1;
+	if (!v0->hasValue)
 	{
-	v0->u1 = 1;
+	v0->hasValue = 1;
 	}
 	}
-	if (v0->u0)
+	if (v0->AlignedBuffer)
 	{
-	Type4_8* v1 = apThis->p8;
-	if (!v1->u1)
+	Type4_8* v1 = apThis->hasActorDoingPlayerCommand;
+	if (!v1->hasValue)
 	{
-	unsigned char r2 = HUDRolloverModel_lambda_cbd5779d_operator_call(&apThis->p8->k8);
-	v1->u0 = (unsigned char)r2;
-	if (!v1->u1)
+	unsigned char r2 = HUDRolloverModel_lambda_cbd5779d_operator_call(&apThis->hasActorDoingPlayerCommand->k8);
+	v1->AlignedBuffer = (unsigned char)r2;
+	if (!v1->hasValue)
 	{
-	v1->u1 = 1;
+	v1->hasValue = 1;
 	}
 	}
-	if (!v1->u0)
+	if (!v1->AlignedBuffer)
 	{
 	return 1;
 	}
@@ -2664,22 +2664,22 @@ uint8_t HUDRolloverModel_lambda_46d9b811_operator_call(int64_t *self)
 // @f4 0x140ab9fe0  game/interface/hud/HUDRolloverModel.cpp:291
 namespace ns_HUDRolloverModel_lambda_9bcf67cd_operator_call {
 // Block whose word at 0x10 carries the flag in bit 23.
-struct FlagBlock
+struct TESObjectREFR
 {
     uint32_t unk00;
     uint32_t unk04;
     uint32_t unk08;
     uint32_t unk0c;
-    uint32_t word;  // 0x10
+    uint32_t iFormFlags;  // 0x10
 };
 
-FlagBlock** BSTCachedCalculation_lambda_074410dc_operator_call(void* object);
+TESObjectREFR** BSTCachedCalculation_lambda_074410dc_operator_call(void* object);
 
 // Tells whether the flag of the state found through the object's key is set.
 bool HUDRolloverModel_lambda_9bcf67cd_operator_call(void** object)
 {
-    FlagBlock* block = *BSTCachedCalculation_lambda_074410dc_operator_call(*object);
-    if ((block->word >> 0x17) & 1)
+    TESObjectREFR* block = *BSTCachedCalculation_lambda_074410dc_operator_call(*object);
+    if ((block->iFormFlags >> 0x17) & 1)
         return true;
     return false;
 }
@@ -2696,7 +2696,7 @@ enum ExtraFlag // src: PDB 1.10.155
 };
 
 // Cached value of a calculation over a reference pointer.
-struct CachedRef // src: PDB 1.10.155 (NiPointer<TESObjectREFR>)
+struct BSPointerHandleSmartPointer // src: PDB 1.10.155 (NiPointer<TESObjectREFR>)
 {
     TESObjectREFR *m_pObject; // 0x00
 };
@@ -2710,45 +2710,45 @@ struct TESObjectREFR // src: CommonLibF4
 // Functor of the inner boolean calculation.
 struct BoolFunctor // src: PDB 1.10.155
 {
-    void *m_pCalc;  // 0x00
-    void *m_pOther; // 0x08
+    void *pkeyword;  // 0x00
+    void *spPickRef; // 0x08
 };
 
 // Boolean calculation result with a lazy value.
 struct BoolCalculation // src: PDB 1.10.155 (BSTCachedCalculation)
 {
-    bool m_bValue;    // 0x00
-    bool m_bHasValue; // 0x01
+    bool AlignedBuffer;    // 0x00
+    bool hasValue; // 0x01
     unsigned char m_pad002[6];
-    BoolFunctor m_functor; // 0x08
+    BoolFunctor Functor; // 0x08
 };
 
 // The cached-calculation functor this operator() belongs to.
 struct OuterFunctor // src: PDB 1.10.155
 {
-    void *m_pCalc;             // 0x00
-    BoolCalculation *m_pCache; // 0x08
+    void *spPickRef;             // 0x00
+    BoolCalculation *keywordCheck; // 0x08
 };
 
-extern CachedRef *BSTCachedCalculation_lambda_074410dc_operator_call(void *calculation);
+extern BSPointerHandleSmartPointer *BSTCachedCalculation_lambda_074410dc_operator_call(void *calculation);
 extern bool ExtraDataList_GetExtraFlag(ExtraDataList *extraData, ExtraFlag flag);
 extern bool HUDRolloverModel_lambda_3e3c1b40_operator_call(BoolFunctor *functor);
 
 // src: PDB 1.10.155 <lambda_803b14990a23ca92a2a5bba6fa0715c5>::operator()
 bool HUDRolloverModel_lambda_803b1499_operator_call(OuterFunctor *self)
 {
-    ExtraDataList *extraList = BSTCachedCalculation_lambda_074410dc_operator_call(self->m_pCalc)->m_pObject->spExtraList;
+    ExtraDataList *extraList = BSTCachedCalculation_lambda_074410dc_operator_call(self->spPickRef)->m_pObject->spExtraList;
     if ( !ExtraDataList_GetExtraFlag(extraList, EXTRA_FLAG_BLOCK_ACTIVATE_TEXT) )
     {
-        BoolCalculation *cache = self->m_pCache;
-        if ( !cache->m_bHasValue )
+        BoolCalculation *cache = self->keywordCheck;
+        if ( !cache->hasValue )
         {
-            bool value = HUDRolloverModel_lambda_3e3c1b40_operator_call(&cache->m_functor);
-            cache->m_bValue = value;
-            if ( !cache->m_bHasValue )
-                cache->m_bHasValue = true;
+            bool value = HUDRolloverModel_lambda_3e3c1b40_operator_call(&cache->Functor);
+            cache->AlignedBuffer = value;
+            if ( !cache->hasValue )
+                cache->hasValue = true;
         }
-        if ( !cache->m_bValue )
+        if ( !cache->AlignedBuffer )
             return false;
     }
     return true;
@@ -2763,27 +2763,27 @@ extern "C" void* GetAsActor_TESForm(void* self);
 
 struct HUDRolloverModel_lambda_27307e64_operator_call_Inner {
     void* unk00;
-    uint8_t unk08;
+    uint8_t hasValue;
     uint8_t unk09[7];
-    void* unk10;
+    void* Functor;
 };
 
 struct HUDRolloverModel_lambda_27307e64_operator_call_Outer {
-    void* unk00;
-    HUDRolloverModel_lambda_27307e64_operator_call_Inner* unk08;
+    void* pickRefIsActor;
+    HUDRolloverModel_lambda_27307e64_operator_call_Inner* pickRefActor;
 };
 
 extern "C" bool HUDRolloverModel_lambda_27307e64_operator_call(HUDRolloverModel_lambda_27307e64_operator_call_Outer* self)
 {
-    uint8_t* p = BSTCachedCalculation_lambda_f1836b7b_operator_call(self->unk00);
+    uint8_t* p = BSTCachedCalculation_lambda_f1836b7b_operator_call(self->pickRefIsActor);
     if (*p != 0) {
-        HUDRolloverModel_lambda_27307e64_operator_call_Inner* inner = self->unk08;
-        if (inner->unk08 == 0) {
-            void* r = BSTCachedCalculation_lambda_074410dc_operator_call(inner->unk10);
+        HUDRolloverModel_lambda_27307e64_operator_call_Inner* inner = self->pickRefActor;
+        if (inner->hasValue == 0) {
+            void* r = BSTCachedCalculation_lambda_074410dc_operator_call(inner->Functor);
             void* v = GetAsActor_TESForm(*(void**)r);
             inner->unk00 = v;
-            if (inner->unk08 == 0) {
-                inner->unk08 = 1;
+            if (inner->hasValue == 0) {
+                inner->hasValue = 1;
             }
         }
         uint32_t flags = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(inner->unk00) + 0x130);
@@ -2809,16 +2809,16 @@ struct CachedValue
 struct CachedSource
 {
     CachedValue* m_pValue;    // +0x00
-    unsigned char m_bReady;   // +0x08
+    unsigned char hasValue;   // +0x08
     char pad09[7];            // +0x09
-    void* m_pOwner;           // +0x10
+    void* Functor;           // +0x10
 };
 
 // The object the check runs on.  src: reasoned name
 struct CheckOwner
 {
-    void* m_pField0;        // +0x00
-    CachedSource* m_pSource;  // +0x08
+    void* pickRefIsActor;        // +0x00
+    CachedSource* pickRefActor;  // +0x08
 };
 
 void* BSTCachedCalculation_lambda_f1836b7b_operator_call(void* aSelf);
@@ -2829,14 +2829,14 @@ CachedValue* GetAsActor_TESForm(void* aItem);
 // src: reasoned name
 bool HUDRolloverModel_lambda_54915b0c_operator_call(CheckOwner* self)
 {
-    if (*(unsigned char*)BSTCachedCalculation_lambda_f1836b7b_operator_call(self->m_pField0) != 0)
+    if (*(unsigned char*)BSTCachedCalculation_lambda_f1836b7b_operator_call(self->pickRefIsActor) != 0)
     {
-        CachedSource* source = self->m_pSource;
-        if (!source->m_bReady)
+        CachedSource* source = self->pickRefActor;
+        if (!source->hasValue)
         {
-            source->m_pValue = GetAsActor_TESForm(*BSTCachedCalculation_lambda_074410dc_operator_call(source->m_pOwner));
-            if (!source->m_bReady)
-                source->m_bReady = 1;
+            source->m_pValue = GetAsActor_TESForm(*BSTCachedCalculation_lambda_074410dc_operator_call(source->Functor));
+            if (!source->hasValue)
+                source->hasValue = 1;
         }
         if ((source->m_pValue->m_uiField130 & 0x1E0000) == 0x100000)
             return true;
@@ -2855,8 +2855,8 @@ struct LazyBoolValue {
 
 // src: reasoned name. A functor holding a lazy test and a lazily cached object.
 struct LazyTestAndObject {
-    void* test;             // 00
-    HeldLazyCache* cache;   // 08
+    void* pickRefIsActor;             // 00
+    HeldLazyCache* pickRefActor;   // 08
 };
 
 LazyBoolValue* BSTCachedCalculation_lambda_f1836b7b_operator_call(void* test);  // fills the lazy test on first use
@@ -2898,7 +2898,7 @@ inline CachedObject* GetCached(HeldLazyCache* cache)
 // passes the further test.
 bool HUDRolloverModel_lambda_0428deb9_operator_call(LazyTestAndObject* functor)
 {
-    if (BSTCachedCalculation_lambda_f1836b7b_operator_call(functor->test)->value && HasFlag26(GetCached(functor->cache))) {
+    if (BSTCachedCalculation_lambda_f1836b7b_operator_call(functor->pickRefIsActor)->value && HasFlag26(GetCached(functor->pickRefActor))) {
         return true;
     }
     return false;
@@ -2915,8 +2915,8 @@ struct LazyBoolValue {
 
 // src: reasoned name. A functor holding a lazy test and a lazily cached object.
 struct LazyTestAndObject {
-    void* test;             // 00
-    HeldLazyCache* cache;   // 08
+    void* pickRefIsActor;             // 00
+    HeldLazyCache* pickRefActor;   // 08
 };
 
 LazyBoolValue* BSTCachedCalculation_lambda_f1836b7b_operator_call(void* test);  // fills the lazy test on first use
@@ -2958,7 +2958,7 @@ inline CachedObject* GetCached(HeldLazyCache* cache)
 // passes the further test.
 bool HUDRolloverModel_lambda_bca777f3_operator_call(LazyTestAndObject* functor)
 {
-    if (BSTCachedCalculation_lambda_f1836b7b_operator_call(functor->test)->value && HasFlag9(GetCached(functor->cache))) {
+    if (BSTCachedCalculation_lambda_f1836b7b_operator_call(functor->pickRefIsActor)->value && HasFlag9(GetCached(functor->pickRefActor))) {
         return true;
     }
     return false;
@@ -2975,8 +2975,8 @@ struct LazyBoolValue {
 
 // src: reasoned name. A functor holding a lazy test and a lazily cached object.
 struct LazyTestAndObject {
-    void* test;             // 00
-    HeldLazyCache* cache;   // 08
+    void* pickRefIsActor;             // 00
+    HeldLazyCache* pickRefActor;   // 08
 };
 
 LazyBoolValue* BSTCachedCalculation_lambda_f1836b7b_operator_call(void* test);  // fills the lazy test on first use
@@ -3009,7 +3009,7 @@ inline CachedObject* GetCached(HeldLazyCache* cache)
 // passes the further test.
 bool HUDRolloverModel_lambda_de2e7829_operator_call(LazyTestAndObject* functor)
 {
-    if (BSTCachedCalculation_lambda_f1836b7b_operator_call(functor->test)->value && ActorUtils_PlayerCanCommandHealTarget(GetCached(functor->cache))) {
+    if (BSTCachedCalculation_lambda_f1836b7b_operator_call(functor->pickRefIsActor)->value && ActorUtils_PlayerCanCommandHealTarget(GetCached(functor->pickRefActor))) {
         return true;
     }
     return false;
@@ -3026,13 +3026,13 @@ void* BSTCachedCalculation_lambda_d824e8ea_operator_call(void* source);  // the 
 
 // src: reasoned name. Holds the source.
 struct SubjectSourceHolder {
-    void* source;  // 00
+    void* pickRefInstance;  // 00
 };
 
 // src: reasoned name. Asks for a float about the holder's subject with event 0x4a (zero when unanswered).
 float HUDRolloverModel_lambda_bcb0777f_operator_call(SubjectSourceHolder* holder)
 {
-    void* subject = BSTCachedCalculation_lambda_d824e8ea_operator_call(holder->source);
+    void* subject = BSTCachedCalculation_lambda_d824e8ea_operator_call(holder->pickRefInstance);
     float result = 0.0f;
     BGSEntryPoint_HandleEntryPoint(0x4a, pPlayer_2, subject, &result);
     return result;
@@ -3046,12 +3046,12 @@ struct Arg1;
 
 struct Object
 {
-	unsigned __int64 u0;
+	unsigned __int64 pickRefInstance;
 };
 
 struct Arg1
 {
-	unsigned __int64 u0;
+	unsigned __int64 pString;
 	unsigned int u8;
 };
 
@@ -3061,10 +3061,10 @@ void BGSEntryPoint_HandleEntryPoint(unsigned int, unsigned __int64, unsigned __i
 
 Arg1* HUDRolloverModel_lambda_eb2c4bf4_operator_call(Object* apThis, Arg1* apArg1)
 {
-	unsigned __int64 v0 = apThis->u0;
+	unsigned __int64 v0 = apThis->pickRefInstance;
 	unsigned __int64 r0 = BSTCachedCalculation_lambda_d824e8ea_operator_call(v0);
 	unsigned __int64 v1 = r0;
-	apArg1->u0 = 0;
+	apArg1->pString = 0;
 	apArg1->u8 = 0;
 	BGSEntryPoint_HandleEntryPoint(0x51, pPlayer_2, v1, apArg1);
 	return apArg1;
@@ -3118,7 +3118,7 @@ struct Arg1;
 
 struct Object
 {
-	unsigned __int64 u0;
+	unsigned __int64 spPickRef;
 };
 
 struct Result0
@@ -3128,7 +3128,7 @@ struct Result0
 
 struct Arg1
 {
-	unsigned __int64 u0;
+	unsigned __int64 pString;
 	unsigned int u8;
 };
 
@@ -3137,9 +3137,9 @@ void TESObjectREFR_GetActivateText(unsigned __int64, Arg1*);
 
 Arg1* HUDRolloverModel_lambda_9c0f91c2_operator_call(Object* apThis, Arg1* apArg1)
 {
-	Result0* r0 = BSTCachedCalculation_lambda_074410dc_operator_call(apThis->u0);
+	Result0* r0 = BSTCachedCalculation_lambda_074410dc_operator_call(apThis->spPickRef);
 	unsigned __int64 v0 = r0->u0;
-	apArg1->u0 = 0;
+	apArg1->pString = 0;
 	apArg1->u8 = 0;
 	TESObjectREFR_GetActivateText(v0, apArg1);
 	return apArg1;
@@ -3150,17 +3150,17 @@ Arg1* HUDRolloverModel_lambda_9c0f91c2_operator_call(Object* apThis, Arg1* apArg
 namespace ns_HUDRolloverModel_lambda_cb0ee611_operator_call {
 class LookupKeyA670;
 // src: reasoned name. What the lookup returns; its 16-bit value at +8 is tested.
-struct LookupValueA670 {
+struct BSStringT_char_1 {
     char unk00[8];
-    uint16_t value;  // 08
+    uint16_t sLen;  // 08
 };
 
-LookupValueA670* BSTCachedCalculation_lambda_9c0f91c2_operator_call(LookupKeyA670* key);  // finds the value for the key
+BSStringT_char_1* BSTCachedCalculation_lambda_9c0f91c2_operator_call(LookupKeyA670* key);  // finds the value for the key
 
 // src: reasoned name. Whether the held key's value is not zero.
 bool HUDRolloverModel_lambda_cb0ee611_operator_call(LookupKeyA670* const* holder)
 {
-    return BSTCachedCalculation_lambda_9c0f91c2_operator_call(*holder)->value != 0;
+    return BSTCachedCalculation_lambda_9c0f91c2_operator_call(*holder)->sLen != 0;
 }
 }   // namespace ns_HUDRolloverModel_lambda_cb0ee611_operator_call
 
@@ -3173,8 +3173,8 @@ struct Result1;
 
 struct Object
 {
-	Type1_0* p0;
-	Type2_8* p8;
+	Type1_0* pickRefIsActorDoingPlayerCommand;
+	Type2_8* pickRefActor;
 };
 
 struct Member8_Type1_0
@@ -3184,18 +3184,18 @@ struct Member8_Type1_0
 
 struct Type1_0
 {
-	unsigned char u0;
-	unsigned char u1;
+	unsigned char AlignedBuffer;
+	unsigned char hasValue;
 	char pad02[0x6];
 	Member8_Type1_0 k8;
 };
 
 struct Type2_8
 {
-	unsigned __int64 u0;
-	unsigned char u8;
+	unsigned __int64 AlignedBuffer;
+	unsigned char hasValue;
 	char pad09[0x7];
-	unsigned __int64 u10;
+	unsigned __int64 Functor;
 };
 
 struct Result1
@@ -3210,30 +3210,30 @@ unsigned char ActorUtils_IsInRoboticsExpertCommandMode(unsigned __int64);
 
 unsigned char HUDRolloverModel_lambda_b9f595b1_operator_call(Object* apThis)
 {
-	Type1_0* v0 = apThis->p0;
-	if (!v0->u1)
+	Type1_0* v0 = apThis->pickRefIsActorDoingPlayerCommand;
+	if (!v0->hasValue)
 	{
 	unsigned char r0 = HUDRolloverModel_lambda_33a57347_operator_call(&v0->k8);
-	v0->u0 = (unsigned char)r0;
-	if (!v0->u1)
+	v0->AlignedBuffer = (unsigned char)r0;
+	if (!v0->hasValue)
 	{
-	v0->u1 = 1;
+	v0->hasValue = 1;
 	}
 	}
-	if (v0->u0)
+	if (v0->AlignedBuffer)
 	{
-	Type2_8* v1 = apThis->p8;
-	if (!v1->u8)
+	Type2_8* v1 = apThis->pickRefActor;
+	if (!v1->hasValue)
 	{
-	Result1* u102 = BSTCachedCalculation_lambda_074410dc_operator_call(v1->u10);
+	Result1* u102 = BSTCachedCalculation_lambda_074410dc_operator_call(v1->Functor);
 	unsigned __int64 r2 = GetAsActor_TESForm(u102->u0);
-	v1->u0 = r2;
-	if (!v1->u8)
+	v1->AlignedBuffer = r2;
+	if (!v1->hasValue)
 	{
-	v1->u8 = 1;
+	v1->hasValue = 1;
 	}
 	}
-	unsigned char r3 = ActorUtils_IsInRoboticsExpertCommandMode(v1->u0);
+	unsigned char r3 = ActorUtils_IsInRoboticsExpertCommandMode(v1->AlignedBuffer);
 	if ((unsigned char)r3)
 	{
 	return 1;
@@ -3545,30 +3545,30 @@ namespace ns_HUDRolloverModel_lambda_6145f1ed_operator_call {
 // src: public symbols, PC_PDB_2019 0x140aba8c0
 // HUDRolloverModel.cpp lambda: reads the cached value under the model's lock.
 
-struct LocalHUDRolloverModel
+struct HUDRolloverModel
 {
     uint8_t pad000[0x440];
-    uint32_t value;
+    uint32_t PlayerCurrentCommandType_EventDataStruct_OptionalValue_AlignedBuffer;
     bool hasValue;
     uint8_t pad445[7];
-    BSSpinLock lock;
+    BSSpinLock PlayerCurrentCommandType_DataLock;
 };
 
 struct Lambda
 {
     uint32_t HUDRolloverModel_lambda_6145f1ed_operator_call();
 
-    LocalHUDRolloverModel* self;
+    HUDRolloverModel* __this;
 };
 
 uint32_t Lambda::HUDRolloverModel_lambda_6145f1ed_operator_call()
 {
-    LocalHUDRolloverModel* model = self;
+    HUDRolloverModel* model = __this;
     uint32_t result[3];
-    BSAutoLock<BSSpinLock> guard(model->lock);
+    BSAutoLock<BSSpinLock> guard(model->PlayerCurrentCommandType_DataLock);
     if (model->hasValue)
     {
-        result[0] = model->value;
+        result[0] = model->PlayerCurrentCommandType_EventDataStruct_OptionalValue_AlignedBuffer;
     }
     return result[0];
 }
@@ -3581,32 +3581,32 @@ void** BSTCachedCalculation_lambda_074410dc_operator_call(void* p);
 void UIUtils_GetHUDTextForCommandOnTarget(int a, void* b);
 
 struct LazyInt {
-    int value;
-    bool valid;
+    int AlignedBuffer;
+    bool hasValue;
     char pad[3];
-    char src[8];
+    char Functor[8];
 
     int Get()
     {
-        if (!valid) {
-            int v = HUDRolloverModel_lambda_6145f1ed_operator_call(src);
-            value = v;
-            if (!valid)
-                valid = true;
+        if (!hasValue) {
+            int v = HUDRolloverModel_lambda_6145f1ed_operator_call(Functor);
+            AlignedBuffer = v;
+            if (!hasValue)
+                hasValue = true;
         }
-        return value;
+        return AlignedBuffer;
     }
 };
 
 struct Holder {
-    LazyInt* lazy;
-    void* other;
+    LazyInt* currentCommandType;
+    void* spPickRef;
 };
 
 void HUDRolloverModel_lambda_0ce233d3_operator_call(Holder* self)
 {
-    void* b = *BSTCachedCalculation_lambda_074410dc_operator_call(self->other);
-    UIUtils_GetHUDTextForCommandOnTarget(self->lazy->Get(), b);
+    void* b = *BSTCachedCalculation_lambda_074410dc_operator_call(self->spPickRef);
+    UIUtils_GetHUDTextForCommandOnTarget(self->currentCommandType->Get(), b);
 }
 }   // namespace ns_HUDRolloverModel_lambda_0ce233d3_operator_call
 
@@ -3615,37 +3615,37 @@ namespace ns_HUDRolloverModel_lambda_38a82a0e_operator_call {
 // A lazily filled character cached in a stream reader.  src: layout from the
 // read pattern (value at +0, ready flag at +4, source pointer at +8).
 struct CachedCharReader {
-    int32_t value;
-    bool ready;
-    void* source;
+    int32_t AlignedBuffer;
+    bool hasValue;
+    void* Functor;
 };
 
 struct CharReaderHolder {
-    CachedCharReader* reader;
+    CachedCharReader* currentCommandType;
 };
 
 int HUDRolloverModel_lambda_6145f1ed_operator_call(void** source);
 
 bool HUDRolloverModel_lambda_38a82a0e_operator_call(CharReaderHolder* holder)
 {
-    CachedCharReader* reader = holder->reader;
-    if (!reader->ready)
+    CachedCharReader* reader = holder->currentCommandType;
+    if (!reader->hasValue)
     {
-        reader->value = HUDRolloverModel_lambda_6145f1ed_operator_call(&reader->source);
-        if (!reader->ready)
-            reader->ready = true;
+        reader->AlignedBuffer = HUDRolloverModel_lambda_6145f1ed_operator_call(&reader->Functor);
+        if (!reader->hasValue)
+            reader->hasValue = true;
     }
-    if (reader->value == 0)
+    if (reader->AlignedBuffer == 0)
         goto fail;
 
-    reader = holder->reader;
-    if (!reader->ready)
+    reader = holder->currentCommandType;
+    if (!reader->hasValue)
     {
-        reader->value = HUDRolloverModel_lambda_6145f1ed_operator_call(&reader->source);
-        if (!reader->ready)
-            reader->ready = true;
+        reader->AlignedBuffer = HUDRolloverModel_lambda_6145f1ed_operator_call(&reader->Functor);
+        if (!reader->hasValue)
+            reader->hasValue = true;
     }
-    if (reader->value == 13)
+    if (reader->AlignedBuffer == 13)
         goto fail;
     return true;
 
@@ -3661,43 +3661,43 @@ namespace ns_HUDRolloverModel_lambda_8b438fae_operator_call {
 
 struct Process;
 
-struct Form
+struct TESTopic
 {
     char pad00[0x32];
-    unsigned short formType;  // 0x32
+    unsigned short m_Data_iSubtype;  // 0x32
 };
 
-struct Topic
+struct TESTopicInfo
 {
     char pad00[0x20];
-    Form* owner;  // 0x20
+    TESTopic* pParentTopic;  // 0x20
     char pad28[0x1c];
     unsigned char flags;  // 0x44
 };
 
-struct Greeting
+struct DialogueItem
 {
     char pad00[0x18];
-    Topic* topic;  // 0x18
+    TESTopicInfo* pInfo;  // 0x18
 };
 
 struct Actor
 {
     char pad000[0x300];
-    Process* currentProcess;  // 0x300
+    Process* pCurrentProcess;  // 0x300
 };
 
 struct Lazy
 {
     Actor* value;
-    bool init;
-    void* src;
+    bool hasValue;
+    void* Functor;
 };
 
 struct Lambda
 {
-    void* first;
-    Lazy* lazy;
+    void* pickRefIsActor;
+    Lazy* pickRefActor;
 };
 
 extern bool* BSTCachedCalculation_lambda_f1836b7b_operator_call(void* p);
@@ -3707,30 +3707,30 @@ extern void* AIProcess_GetGreetingInfo(Process* p);  // AIProcess::GetGreetingIn
 
 bool HUDRolloverModel_lambda_8b438fae_operator_call(Lambda* self)
 {
-    if (*BSTCachedCalculation_lambda_f1836b7b_operator_call(self->first))
+    if (*BSTCachedCalculation_lambda_f1836b7b_operator_call(self->pickRefIsActor))
     {
-    Lazy* lazy = self->lazy;
-    if (!lazy->init)
+    Lazy* lazy = self->pickRefActor;
+    if (!lazy->hasValue)
     {
-        Actor* v = GetAsActor_TESForm(*BSTCachedCalculation_lambda_074410dc_operator_call(lazy->src));
-        if (lazy->init)
+        Actor* v = GetAsActor_TESForm(*BSTCachedCalculation_lambda_074410dc_operator_call(lazy->Functor));
+        if (lazy->hasValue)
         {
             lazy->value = v;
         }
         else
         {
             lazy->value = v;
-            lazy->init = true;
+            lazy->hasValue = true;
         }
     }
-        Process* proc = lazy->value->currentProcess;
+        Process* proc = lazy->value->pCurrentProcess;
         if (proc)
         {
-            Greeting* pdialogueItem = (Greeting*)AIProcess_GetGreetingInfo(proc);
-            if (pdialogueItem && pdialogueItem->topic)
+            DialogueItem* pdialogueItem = (DialogueItem*)AIProcess_GetGreetingInfo(proc);
+            if (pdialogueItem && pdialogueItem->pInfo)
             {
-                Topic* pdialogueInfo = pdialogueItem->topic;
-                if ((pdialogueInfo->flags & 1) || (pdialogueInfo->owner && pdialogueInfo->owner->formType == 0x17))
+                TESTopicInfo* pdialogueInfo = pdialogueItem->pInfo;
+                if ((pdialogueInfo->flags & 1) || (pdialogueInfo->pParentTopic && pdialogueInfo->pParentTopic->m_Data_iSubtype == 0x17))
                     return true;
             }
         }
@@ -3749,31 +3749,31 @@ struct Object5;
 
 struct Object
 {
-    Object2* m0; // +0x0
-    Object3* m8; // +0x8
-    Object4* m10; // +0x10
+    Object2* isValidCommandType; // +0x0
+    Object3* isStartingConversation; // +0x8
+    Object4* menuTopicManagerHasDialogueMenuOpen; // +0x10
 };
 
 struct Object2
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    unsigned char m8; // +0x8
+    void* Functor; // +0x8
 };
 
 struct Object3
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    void* m8; // +0x8
+    void* Functor; // +0x8
 };
 
 struct Object4
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
 };
 
 struct Object5
@@ -3788,42 +3788,42 @@ unsigned char HUDRolloverModel_lambda_8b438fae_operator_call(void*);
 
 bool HUDRolloverModel_lambda_d446bb1e_operator_call(Object* apArg1)
 {
-    Object2* value2 = apArg1->m0;
-    if (apArg1->m0->m1 == 0)
+    Object2* value2 = apArg1->isValidCommandType;
+    if (apArg1->isValidCommandType->hasValue == 0)
     {
-        Object2* value = apArg1->m0;
-        value->m0 = HUDRolloverModel_lambda_38a82a0e_operator_call(&apArg1->m0->m8);
-        if (value->m1 == 0)
+        Object2* value = apArg1->isValidCommandType;
+        value->AlignedBuffer = HUDRolloverModel_lambda_38a82a0e_operator_call(&apArg1->isValidCommandType->Functor);
+        if (value->hasValue == 0)
         {
-            value->m1 = 1;
+            value->hasValue = 1;
         }
         value2 = value;
     }
     void* value8 = value2;
-    if (value2->m0 != 0)
+    if (value2->AlignedBuffer != 0)
     {
-        Object3* value4 = apArg1->m8;
-        if (apArg1->m8->m1 == 0)
+        Object3* value4 = apArg1->isStartingConversation;
+        if (apArg1->isStartingConversation->hasValue == 0)
         {
-            Object3* value3 = apArg1->m8;
-            value3->m0 = HUDRolloverModel_lambda_8b438fae_operator_call(apArg1->m8->m8);
-            if (value3->m1 == 0)
+            Object3* value3 = apArg1->isStartingConversation;
+            value3->AlignedBuffer = HUDRolloverModel_lambda_8b438fae_operator_call(apArg1->isStartingConversation->Functor);
+            if (value3->hasValue == 0)
             {
-                value3->m1 = 1;
+                value3->hasValue = 1;
             }
             value4 = value3;
         }
-        if (value4->m0 == 0)
+        if (value4->AlignedBuffer == 0)
         {
-            Object4* value7 = apArg1->m10;
-            if (apArg1->m10->m1 == 0)
+            Object4* value7 = apArg1->menuTopicManagerHasDialogueMenuOpen;
+            if (apArg1->menuTopicManagerHasDialogueMenuOpen->hasValue == 0)
             {
-                Object4* value5 = apArg1->m10;
-                apArg1->m10->m0 = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->m4c;
-                value5->m1 = 1;
+                Object4* value5 = apArg1->menuTopicManagerHasDialogueMenuOpen;
+                apArg1->menuTopicManagerHasDialogueMenuOpen->AlignedBuffer = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->m4c;
+                value5->hasValue = 1;
                 value7 = value5;
             }
-            if (value7->m0 == 0)
+            if (value7->AlignedBuffer == 0)
             {
                 return false;
             }
@@ -3863,9 +3863,9 @@ struct Result2;
 
 struct Object
 {
-	Type1_0* p0;
-	Type2_8* p8;
-	Type3_10* p10;
+	Type1_0* hasActorDoingPlayerCommand;
+	Type2_8* pickRefIsActorDoingPlayerCommand;
+	Type3_10* targetIsCloseEnoughToPlayerToActivate;
 };
 
 struct Member8_Type1_0
@@ -3875,8 +3875,8 @@ struct Member8_Type1_0
 
 struct Type1_0
 {
-	unsigned char u0;
-	unsigned char u1;
+	unsigned char AlignedBuffer;
+	unsigned char hasValue;
 	char pad02[0x6];
 	Member8_Type1_0 k8;
 };
@@ -3888,18 +3888,18 @@ struct Member8_Type2_8
 
 struct Type2_8
 {
-	unsigned char u0;
-	unsigned char u1;
+	unsigned char AlignedBuffer;
+	unsigned char hasValue;
 	char pad02[0x6];
 	Member8_Type2_8 k8;
 };
 
 struct Type3_10
 {
-	unsigned char u0;
-	unsigned char u1;
+	unsigned char AlignedBuffer;
+	unsigned char hasValue;
 	char pad02[0x6];
-	unsigned __int64 u8;
+	unsigned __int64 Functor;
 };
 
 struct Result2
@@ -3915,42 +3915,42 @@ unsigned char PlayerCharacter_CloseEnoughForPlayerToActivate(unsigned __int64, u
 
 unsigned char HUDRolloverModel_lambda_06ab170b_operator_call(Object* apThis)
 {
-	Type1_0* v0 = apThis->p0;
-	if (!v0->u1)
+	Type1_0* v0 = apThis->hasActorDoingPlayerCommand;
+	if (!v0->hasValue)
 	{
 	unsigned char r0 = HUDRolloverModel_lambda_cbd5779d_operator_call(&v0->k8);
-	v0->u0 = (unsigned char)r0;
-	if (!v0->u1)
+	v0->AlignedBuffer = (unsigned char)r0;
+	if (!v0->hasValue)
 	{
-	v0->u1 = 1;
+	v0->hasValue = 1;
 	}
 	}
-	if (v0->u0)
+	if (v0->AlignedBuffer)
 	{
-	Type2_8* v1 = apThis->p8;
-	if (!v1->u1)
+	Type2_8* v1 = apThis->pickRefIsActorDoingPlayerCommand;
+	if (!v1->hasValue)
 	{
-	unsigned char r1 = HUDRolloverModel_lambda_33a57347_operator_call(&apThis->p8->k8);
-	v1->u0 = (unsigned char)r1;
-	if (!v1->u1)
+	unsigned char r1 = HUDRolloverModel_lambda_33a57347_operator_call(&apThis->pickRefIsActorDoingPlayerCommand->k8);
+	v1->AlignedBuffer = (unsigned char)r1;
+	if (!v1->hasValue)
 	{
-	v1->u1 = 1;
+	v1->hasValue = 1;
 	}
 	}
-	if (v1->u0)
+	if (v1->AlignedBuffer)
 	{
-	Type3_10* p102 = apThis->p10;
-	if (!p102->u1)
+	Type3_10* p102 = apThis->targetIsCloseEnoughToPlayerToActivate;
+	if (!p102->hasValue)
 	{
-	Result2* r2 = BSTCachedCalculation_lambda_074410dc_operator_call(apThis->p10->u8);
+	Result2* r2 = BSTCachedCalculation_lambda_074410dc_operator_call(apThis->targetIsCloseEnoughToPlayerToActivate->Functor);
 	unsigned char r3 = PlayerCharacter_CloseEnoughForPlayerToActivate(pPlayer_2, r2->u0);
-	p102->u0 = (unsigned char)r3;
-	if (!p102->u1)
+	p102->AlignedBuffer = (unsigned char)r3;
+	if (!p102->hasValue)
 	{
-	p102->u1 = 1;
+	p102->hasValue = 1;
 	}
 	}
-	if (p102->u0)
+	if (p102->AlignedBuffer)
 	{
 	return 1;
 	}
@@ -3974,13 +3974,13 @@ void BSTValueEventSink_MultiActivateUseRolloverEvent_CopyEventData(const void* v
 
 // src: reasoned name. Holds the source.
 struct ValueSourceHolder458 {
-    ValueSource458* source;  // 00
+    ValueSource458* __this;  // 00
 };
 
 // src: reasoned name (one instance of a by-value getter). Fills out from the held source's value and returns it.
 CopiedValue* HUDRolloverModel_lambda_17c8e172_operator_call(const ValueSourceHolder458* holder, CopiedValue* out)
 {
-    BSTValueEventSink_MultiActivateUseRolloverEvent_CopyEventData(holder->source->value, out);
+    BSTValueEventSink_MultiActivateUseRolloverEvent_CopyEventData(holder->__this->value, out);
     return out;
 }
 }   // namespace ns_HUDRolloverModel_lambda_17c8e172_operator_call
@@ -3991,19 +3991,19 @@ struct Object;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct BSTValueEventSink_BSTEventValueData;
 
 struct Object
 {
-    Object2* m0; // +0x0
-    Object4* m8; // +0x8
-    void* m10; // +0x10
+    Object2* playerIsGrabbing; // +0x0
+    Object4* suppressMultiActivate; // +0x8
+    void* multiActivateEventData; // +0x10
 };
 
 struct Object2
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
 };
 
 struct Object3
@@ -4014,46 +4014,46 @@ struct Object3
 
 struct Object4
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    unsigned char m8; // +0x8
+    unsigned char Functor[0x18]; // +0x8
 };
 
-struct Object5
+struct BSTValueEventSink_BSTEventValueData
 {
     uint8_t pad0[0x4];
-    unsigned char m4; // +0x4
+    unsigned char OptionalValue_hasValue; // +0x4
 };
 
 extern Object3* pPlayer_2;
 unsigned char HUDRolloverModel_lambda_06ab170b_operator_call(void*, void*);
-Object5* BSTCachedCalculation_lambda_17c8e172_operator_call(void*);
+BSTValueEventSink_BSTEventValueData* BSTCachedCalculation_lambda_17c8e172_operator_call(void*);
 
 bool HUDRolloverModel_lambda_34357358_operator_call(Object* apArg1)
 {
-    Object2* value3 = apArg1->m0;
-    if (apArg1->m0->m1 == 0)
+    Object2* value3 = apArg1->playerIsGrabbing;
+    if (apArg1->playerIsGrabbing->hasValue == 0)
     {
-        Object2* value = apArg1->m0;
-        apArg1->m0->m0 = (pPlayer_2->mce8 == 1);
-        value->m1 = 1;
+        Object2* value = apArg1->playerIsGrabbing;
+        apArg1->playerIsGrabbing->AlignedBuffer = (pPlayer_2->mce8 == 1);
+        value->hasValue = 1;
         value3 = value;
     }
-    if (value3->m0 == 0)
+    if (value3->AlignedBuffer == 0)
     {
-        Object4* value5 = apArg1->m8;
-        if (apArg1->m8->m1 == 0)
+        Object4* value5 = apArg1->suppressMultiActivate;
+        if (apArg1->suppressMultiActivate->hasValue == 0)
         {
-            Object4* value4 = apArg1->m8;
-            value4->m0 = HUDRolloverModel_lambda_06ab170b_operator_call(&apArg1->m8->m8, value3);
-            if (value4->m1 == 0)
+            Object4* value4 = apArg1->suppressMultiActivate;
+            value4->AlignedBuffer = HUDRolloverModel_lambda_06ab170b_operator_call(apArg1->suppressMultiActivate->Functor, value3);
+            if (value4->hasValue == 0)
             {
-                value4->m1 = 1;
+                value4->hasValue = 1;
             }
             value5 = value4;
         }
-        if (value5->m0 == 0 && BSTCachedCalculation_lambda_17c8e172_operator_call(apArg1->m10)->m4 != 0)
+        if (value5->AlignedBuffer == 0 && BSTCachedCalculation_lambda_17c8e172_operator_call(apArg1->multiActivateEventData)->OptionalValue_hasValue != 0)
         {
             return true;
         }
@@ -4198,12 +4198,12 @@ struct Owner
 {
     Info GetFirstInfo() const;
 
-    EntrySmallArray* entries;   // 00
+    EntrySmallArray* CachedMultiActivateButtons;   // 00
 };
 
 Info Owner::GetFirstInfo() const
 {
-    return entries->front().info;
+    return CachedMultiActivateButtons->front().info;
 }
 }   // namespace ns_HUDRolloverModel_lambda_9752f469_operator_call
 
@@ -4225,22 +4225,22 @@ extern "C" uint8_t BSInputEnableManager_UserEventEnabled(void* self, uint32_t va
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 struct HUDRolloverModel_lambda_cde4dfa0_operator_call_Struct {
-    uint8_t unk00;
-    uint8_t unk01;
+    uint8_t AlignedBuffer;
+    uint8_t hasValue;
 };
 
 extern "C" uint8_t HUDRolloverModel_lambda_cde4dfa0_operator_call(HUDRolloverModel_lambda_cde4dfa0_operator_call_Struct** self)
 {
     HUDRolloverModel_lambda_cde4dfa0_operator_call_Struct* obj = *self;
-    if (obj->unk01 == 0) {
+    if (obj->hasValue == 0) {
         uint8_t result = BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 0xC);
-        obj->unk00 = result;
-        if (obj->unk01 == 0) {
-            obj->unk01 = 1;
+        obj->AlignedBuffer = result;
+        if (obj->hasValue == 0) {
+            obj->hasValue = 1;
             return result;
         }
     }
-    return obj->unk00;
+    return obj->AlignedBuffer;
 }
 }   // namespace ns_HUDRolloverModel_lambda_cde4dfa0_operator_call
 
@@ -4251,20 +4251,20 @@ struct Type1_0;
 struct Type2_8;
 struct Type3_10;
 struct Result2;
-struct Result3;
+struct MultiActivateManager_ButtonInfo;
 
 struct Object
 {
-	Type1_0* p0;
-	Type2_8* p8;
-	Type3_10* p10;
-	unsigned __int64 u18;
+	Type1_0* userEventActivationEnabled;
+	Type2_8* useMultiActivateButtons;
+	Type3_10* multiActivateMode;
+	unsigned __int64 secondMultiActivatebutton;
 };
 
 struct Type1_0
 {
-	unsigned char u0;
-	unsigned char u1;
+	unsigned char AlignedBuffer;
+	unsigned char hasValue;
 };
 
 struct Member8_Type2_8
@@ -4274,18 +4274,18 @@ struct Member8_Type2_8
 
 struct Type2_8
 {
-	unsigned char u0;
-	unsigned char u1;
+	unsigned char AlignedBuffer;
+	unsigned char hasValue;
 	char pad02[0x6];
 	Member8_Type2_8 k8;
 };
 
 struct Type3_10
 {
-	unsigned int u0;
-	unsigned char u4;
+	unsigned int AlignedBuffer;
+	unsigned char hasValue;
 	char pad05[0x3];
-	unsigned __int64 u8;
+	unsigned __int64 Functor;
 };
 
 struct Result2
@@ -4293,58 +4293,58 @@ struct Result2
 	unsigned int u0;
 };
 
-struct Result3
+struct MultiActivateManager_ButtonInfo
 {
 	char pad00[0x1c];
-	unsigned char u1c;
+	unsigned char IsEnabled;
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 unsigned char BSInputEnableManager_UserEventEnabled(unsigned __int64, unsigned int);
 unsigned char HUDRolloverModel_lambda_34357358_operator_call(void*);
 Result2* BSTCachedCalculation_lambda_17c8e172_operator_call(unsigned __int64);
-Result3* BSTCachedCalculation_lambda_9752f469_operator_call(unsigned __int64);
+MultiActivateManager_ButtonInfo* BSTCachedCalculation_lambda_9752f469_operator_call(unsigned __int64);
 
 unsigned char HUDRolloverModel_lambda_ea3ec669_operator_call(Object* apThis)
 {
-	Type1_0* v0 = apThis->p0;
-	if (!v0->u1)
+	Type1_0* v0 = apThis->userEventActivationEnabled;
+	if (!v0->hasValue)
 	{
 	unsigned char userEventEnabled = BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 0xc);
-	v0->u0 = (unsigned char)userEventEnabled;
-	if (!v0->u1)
+	v0->AlignedBuffer = (unsigned char)userEventEnabled;
+	if (!v0->hasValue)
 	{
-	v0->u1 = 1;
+	v0->hasValue = 1;
 	}
 	}
-	if (v0->u0)
+	if (v0->AlignedBuffer)
 	{
-	Type2_8* v1 = apThis->p8;
-	if (!v1->u1)
+	Type2_8* v1 = apThis->useMultiActivateButtons;
+	if (!v1->hasValue)
 	{
-	unsigned char r1 = HUDRolloverModel_lambda_34357358_operator_call(&apThis->p8->k8);
-	v1->u0 = (unsigned char)r1;
-	if (!v1->u1)
+	unsigned char r1 = HUDRolloverModel_lambda_34357358_operator_call(&apThis->useMultiActivateButtons->k8);
+	v1->AlignedBuffer = (unsigned char)r1;
+	if (!v1->hasValue)
 	{
-	v1->u1 = 1;
+	v1->hasValue = 1;
 	}
 	}
-	if (v1->u0)
+	if (v1->AlignedBuffer)
 	{
-	Type3_10* p102 = apThis->p10;
-	if (!p102->u4)
+	Type3_10* p102 = apThis->multiActivateMode;
+	if (!p102->hasValue)
 	{
-	Result2* r2 = BSTCachedCalculation_lambda_17c8e172_operator_call(apThis->p10->u8);
-	p102->u0 = r2->u0;
-	if (!p102->u4)
+	Result2* r2 = BSTCachedCalculation_lambda_17c8e172_operator_call(apThis->multiActivateMode->Functor);
+	p102->AlignedBuffer = r2->u0;
+	if (!p102->hasValue)
 	{
-	p102->u4 = 1;
+	p102->hasValue = 1;
 	}
 	}
-	if (p102->u0 == 1)
+	if (p102->AlignedBuffer == 1)
 	{
-	Result3* u182 = BSTCachedCalculation_lambda_9752f469_operator_call(apThis->u18);
-	if (u182->u1c)
+	MultiActivateManager_ButtonInfo* u182 = BSTCachedCalculation_lambda_9752f469_operator_call(apThis->secondMultiActivatebutton);
+	if (u182->IsEnabled)
 	{
 	return 1;
 	}
@@ -4364,8 +4364,8 @@ struct Result1;
 
 struct Object
 {
-	Type1_0* p0;
-	Type2_8* p8;
+	Type1_0* useMultiActivateButtons;
+	Type2_8* multiActivateMode;
 };
 
 struct Member8_Type1_0
@@ -4375,18 +4375,18 @@ struct Member8_Type1_0
 
 struct Type1_0
 {
-	unsigned char u0;
-	unsigned char u1;
+	unsigned char AlignedBuffer;
+	unsigned char hasValue;
 	char pad02[0x6];
 	Member8_Type1_0 k8;
 };
 
 struct Type2_8
 {
-	unsigned int u0;
-	unsigned char u4;
+	unsigned int AlignedBuffer;
+	unsigned char hasValue;
 	char pad05[0x3];
-	unsigned __int64 u8;
+	unsigned __int64 Functor;
 };
 
 struct Result1
@@ -4399,29 +4399,29 @@ Result1* BSTCachedCalculation_lambda_17c8e172_operator_call(unsigned __int64);
 
 unsigned char HUDRolloverModel_lambda_e3d1ba53_operator_call(Object* apThis)
 {
-	Type1_0* v0 = apThis->p0;
-	if (!v0->u1)
+	Type1_0* v0 = apThis->useMultiActivateButtons;
+	if (!v0->hasValue)
 	{
 	unsigned char r0 = HUDRolloverModel_lambda_34357358_operator_call(&v0->k8);
-	v0->u0 = (unsigned char)r0;
-	if (!v0->u1)
+	v0->AlignedBuffer = (unsigned char)r0;
+	if (!v0->hasValue)
 	{
-	v0->u1 = 1;
+	v0->hasValue = 1;
 	}
 	}
-	if (v0->u0)
+	if (v0->AlignedBuffer)
 	{
-	Type2_8* v1 = apThis->p8;
-	if (!v1->u4)
+	Type2_8* v1 = apThis->multiActivateMode;
+	if (!v1->hasValue)
 	{
-	Result1* r1 = BSTCachedCalculation_lambda_17c8e172_operator_call(apThis->p8->u8);
-	v1->u0 = r1->u0;
-	if (!v1->u4)
+	Result1* r1 = BSTCachedCalculation_lambda_17c8e172_operator_call(apThis->multiActivateMode->Functor);
+	v1->AlignedBuffer = r1->u0;
+	if (!v1->hasValue)
 	{
-	v1->u4 = 1;
+	v1->hasValue = 1;
 	}
 	}
-	if (!v1->u0)
+	if (!v1->AlignedBuffer)
 	{
 	return 1;
 	}
@@ -4446,29 +4446,29 @@ struct Object9;
 struct Object10;
 struct Object11;
 struct Object12;
-struct Object13;
+struct BSPointerHandleSmartPointer;
 struct TESObjectREFR;
 struct Object15;
 
 struct Object
 {
-    Object2* m0; // +0x0
-    Object4* m8; // +0x8
-    Object5* m10; // +0x10
-    Object6* m18; // +0x18
-    Object7* m20; // +0x20
-    Object8* m28; // +0x28
-    Object9* m30; // +0x30
-    Object10* m38; // +0x38
-    Object11* m40; // +0x40
-    Object12* m48; // +0x48
-    Object15* m50; // +0x50
+    Object2* playerIsGrabbing; // +0x0
+    Object4* buildabotRefUsed; // +0x8
+    Object5* useCommandText; // +0x10
+    Object6* useMultiActivateButtons; // +0x18
+    Object7* playerInIronSights; // +0x20
+    Object8* supportsIronSightsActivate; // +0x28
+    Object9* pickRefActorInCombatWithPlayer; // +0x30
+    Object10* playerIsOnMount; // +0x38
+    Object11* playerInPowerArmor; // +0x40
+    Object12* pickRefIsWater; // +0x48
+    Object15* activationEventEnabled; // +0x50
 };
 
 struct Object2
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
 };
 
 struct Object3
@@ -4481,73 +4481,73 @@ struct Object3
 
 struct Object4
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    unsigned char m8; // +0x8
+    unsigned char Functor[0x20]; // +0x8
 };
 
 struct Object5
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    unsigned char m8; // +0x8
+    unsigned char Functor[0x28]; // +0x8
 };
 
 struct Object6
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    unsigned char m8; // +0x8
+    unsigned char Functor[0x18]; // +0x8
 };
 
 struct Object7
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
 };
 
 struct Object8
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    unsigned char m8; // +0x8
+    unsigned char Functor[0x10]; // +0x8
 };
 
 struct Object9
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    unsigned char m8; // +0x8
+    unsigned char Functor[0x10]; // +0x8
 };
 
 struct Object10
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
 };
 
 struct Object11
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
 };
 
 struct Object12
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    void* m8; // +0x8
+    void* Functor; // +0x8
 };
 
-struct Object13
+struct BSPointerHandleSmartPointer
 {
-    TESObjectREFR* m0; // +0x0
+    TESObjectREFR* m_pObject; // +0x0
 };
 
 struct TESObjectREFR
@@ -4606,8 +4606,8 @@ struct TESObjectREFR
 
 struct Object15
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
 };
 
 extern Object3* pPlayer_2;
@@ -4619,178 +4619,178 @@ unsigned char HUDRolloverModel_lambda_33556d3a_operator_call(void*);
 unsigned char HUDRolloverModel_lambda_ffd5fc98_operator_call(void*);
 unsigned char HUDRolloverModel_lambda_34357358_operator_call(void*);
 unsigned char HUDRolloverModel_lambda_e3d1ba53_operator_call(void*, void*);
-Object13* BSTCachedCalculation_lambda_074410dc_operator_call(void*);
+BSPointerHandleSmartPointer* BSTCachedCalculation_lambda_074410dc_operator_call(void*);
 unsigned char BSInputEnableManager_OtherEventEnabled(void*, int);
 
 bool HUDRolloverModel_lambda_8d899252_operator_call(Object* apArg1)
 {
-    Object2* value3 = apArg1->m0;
-    if (apArg1->m0->m1 == 0)
+    Object2* value3 = apArg1->playerIsGrabbing;
+    if (apArg1->playerIsGrabbing->hasValue == 0)
     {
-        Object2* value = apArg1->m0;
-        apArg1->m0->m0 = (pPlayer_2->mce8 == 1);
-        value->m1 = 1;
+        Object2* value = apArg1->playerIsGrabbing;
+        apArg1->playerIsGrabbing->AlignedBuffer = (pPlayer_2->mce8 == 1);
+        value->hasValue = 1;
         value3 = value;
     }
     void* value48 = apArg1;
-    if (value3->m0 == 0)
+    if (value3->AlignedBuffer == 0)
     {
-        Object4* value6 = apArg1->m8;
-        if (apArg1->m8->m1 == 0)
+        Object4* value6 = apArg1->buildabotRefUsed;
+        if (apArg1->buildabotRefUsed->hasValue == 0)
         {
-            Object4* value4 = apArg1->m8;
-            unsigned char result = HUDRolloverModel_lambda_3aaf97cb_operator_call(&apArg1->m8->m8);
-            value4->m0 = result;
-            if (value4->m1 == 0)
+            Object4* value4 = apArg1->buildabotRefUsed;
+            unsigned char result = HUDRolloverModel_lambda_3aaf97cb_operator_call(apArg1->buildabotRefUsed->Functor);
+            value4->AlignedBuffer = result;
+            if (value4->hasValue == 0)
             {
-                value4->m1 = 1;
+                value4->hasValue = 1;
             }
             value6 = value4;
         }
         void* value46 = apArg1;
         void* value47 = value6;
-        if (value6->m0 == 0)
+        if (value6->AlignedBuffer == 0)
         {
-            Object5* value9 = apArg1->m10;
-            if (apArg1->m10->m1 == 0)
+            Object5* value9 = apArg1->useCommandText;
+            if (apArg1->useCommandText->hasValue == 0)
             {
-                Object5* value7 = apArg1->m10;
-                unsigned char result2 = HUDRolloverModel_lambda_ffd5fc98_operator_call(&apArg1->m10->m8);
-                value7->m0 = result2;
-                if (value7->m1 == 0)
+                Object5* value7 = apArg1->useCommandText;
+                unsigned char result2 = HUDRolloverModel_lambda_ffd5fc98_operator_call(apArg1->useCommandText->Functor);
+                value7->AlignedBuffer = result2;
+                if (value7->hasValue == 0)
                 {
-                    value7->m1 = 1;
+                    value7->hasValue = 1;
                 }
                 value9 = value7;
             }
             void* value44 = apArg1;
             void* value45 = value9;
-            if (value9->m0 == 0)
+            if (value9->AlignedBuffer == 0)
             {
-                Object6* value12 = apArg1->m18;
-                if (apArg1->m18->m1 == 0)
+                Object6* value12 = apArg1->useMultiActivateButtons;
+                if (apArg1->useMultiActivateButtons->hasValue == 0)
                 {
-                    Object6* value10 = apArg1->m18;
-                    unsigned char result3 = HUDRolloverModel_lambda_34357358_operator_call(&apArg1->m18->m8);
-                    value10->m0 = result3;
-                    if (value10->m1 == 0)
+                    Object6* value10 = apArg1->useMultiActivateButtons;
+                    unsigned char result3 = HUDRolloverModel_lambda_34357358_operator_call(apArg1->useMultiActivateButtons->Functor);
+                    value10->AlignedBuffer = result3;
+                    if (value10->hasValue == 0)
                     {
-                        value10->m1 = 1;
+                        value10->hasValue = 1;
                     }
                     value12 = value10;
                 }
                 void* value42 = apArg1;
                 void* value43 = value12;
-                if (value12->m0 == 0)
+                if (value12->AlignedBuffer == 0)
                 {
-                    Object7* value16 = apArg1->m20;
-                    if (apArg1->m20->m1 == 0)
+                    Object7* value16 = apArg1->playerInIronSights;
+                    if (apArg1->playerInIronSights->hasValue == 0)
                     {
-                        Object7* value13 = apArg1->m20;
-                        apArg1->m20->m0 = ((((((unsigned int)pPlayer_2->m134 >> 0xe) & 0xf) - 6) & 0xfffffffd) == 0);
-                        value13->m1 = 1;
+                        Object7* value13 = apArg1->playerInIronSights;
+                        apArg1->playerInIronSights->AlignedBuffer = ((((((unsigned int)pPlayer_2->m134 >> 0xe) & 0xf) - 6) & 0xfffffffd) == 0);
+                        value13->hasValue = 1;
                         value16 = value13;
                     }
                     void* value20 = value12;
-                    if (value16->m0 != 0)
+                    if (value16->AlignedBuffer != 0)
                     {
-                        Object8* value19 = apArg1->m28;
-                        if (apArg1->m28->m1 == 0)
+                        Object8* value19 = apArg1->supportsIronSightsActivate;
+                        if (apArg1->supportsIronSightsActivate->hasValue == 0)
                         {
-                            Object8* value17 = apArg1->m28;
-                            unsigned char result4 = HUDRolloverModel_lambda_e3d1ba53_operator_call(&apArg1->m28->m8, value16);
-                            value17->m0 = result4;
-                            if (value17->m1 == 0)
+                            Object8* value17 = apArg1->supportsIronSightsActivate;
+                            unsigned char result4 = HUDRolloverModel_lambda_e3d1ba53_operator_call(apArg1->supportsIronSightsActivate->Functor, value16);
+                            value17->AlignedBuffer = result4;
+                            if (value17->hasValue == 0)
                             {
-                                value17->m1 = 1;
+                                value17->hasValue = 1;
                             }
                             value19 = value17;
                         }
-                        if (value19->m0 == 0)
+                        if (value19->AlignedBuffer == 0)
                         {
                             return true;
                         }
                         value20 = value19;
                     }
-                    Object9* value23 = apArg1->m30;
-                    if (apArg1->m30->m1 == 0)
+                    Object9* value23 = apArg1->pickRefActorInCombatWithPlayer;
+                    if (apArg1->pickRefActorInCombatWithPlayer->hasValue == 0)
                     {
-                        Object9* value21 = apArg1->m30;
-                        unsigned char result5 = HUDRolloverModel_lambda_33556d3a_operator_call(&apArg1->m30->m8);
-                        value21->m0 = result5;
-                        if (value21->m1 == 0)
+                        Object9* value21 = apArg1->pickRefActorInCombatWithPlayer;
+                        unsigned char result5 = HUDRolloverModel_lambda_33556d3a_operator_call(apArg1->pickRefActorInCombatWithPlayer->Functor);
+                        value21->AlignedBuffer = result5;
+                        if (value21->hasValue == 0)
                         {
-                            value21->m1 = 1;
+                            value21->hasValue = 1;
                         }
                         value23 = value21;
                     }
                     void* value40 = apArg1;
                     void* value41 = value23;
-                    if (value23->m0 == 0)
+                    if (value23->AlignedBuffer == 0)
                     {
-                        Object10* value26 = apArg1->m38;
-                        if (apArg1->m38->m1 == 0)
+                        Object10* value26 = apArg1->playerIsOnMount;
+                        if (apArg1->playerIsOnMount->hasValue == 0)
                         {
-                            Object10* value24 = apArg1->m38;
+                            Object10* value24 = apArg1->playerIsOnMount;
                             unsigned char result6 = Actor_IsOnMount(pPlayer_2);
-                            value24->m0 = result6;
-                            if (value24->m1 == 0)
+                            value24->AlignedBuffer = result6;
+                            if (value24->hasValue == 0)
                             {
-                                value24->m1 = 1;
+                                value24->hasValue = 1;
                             }
                             value26 = value24;
                         }
                         void* value38 = apArg1;
                         void* value39 = value26;
-                        if (value26->m0 == 0)
+                        if (value26->AlignedBuffer == 0)
                         {
-                            Object11* value29 = apArg1->m40;
-                            if (apArg1->m40->m1 == 0)
+                            Object11* value29 = apArg1->playerInPowerArmor;
+                            if (apArg1->playerInPowerArmor->hasValue == 0)
                             {
-                                Object11* value27 = apArg1->m40;
+                                Object11* value27 = apArg1->playerInPowerArmor;
                                 unsigned char result7 = PowerArmor_QActorInPowerArmor(pPlayer_2);
-                                value27->m0 = result7;
-                                if (value27->m1 == 0)
+                                value27->AlignedBuffer = result7;
+                                if (value27->hasValue == 0)
                                 {
-                                    value27->m1 = 1;
+                                    value27->hasValue = 1;
                                 }
                                 value29 = value27;
                             }
                             void* value34 = value29;
-                            if (value29->m0 != 0)
+                            if (value29->AlignedBuffer != 0)
                             {
-                                Object12* value33 = apArg1->m48;
-                                if (apArg1->m48->m1 == 0)
+                                Object12* value33 = apArg1->pickRefIsWater;
+                                if (apArg1->pickRefIsWater->hasValue == 0)
                                 {
-                                    Object12* value30 = apArg1->m48;
-                                    Object13* result8 = BSTCachedCalculation_lambda_074410dc_operator_call(apArg1->m48->m8);
-                                    unsigned char result9 = result8->m0->IsWater();
-                                    value30->m0 = result9;
-                                    if (value30->m1 == 0)
+                                    Object12* value30 = apArg1->pickRefIsWater;
+                                    BSPointerHandleSmartPointer* result8 = BSTCachedCalculation_lambda_074410dc_operator_call(apArg1->pickRefIsWater->Functor);
+                                    unsigned char result9 = result8->m_pObject->IsWater();
+                                    value30->AlignedBuffer = result9;
+                                    if (value30->hasValue == 0)
                                     {
-                                        value30->m1 = 1;
+                                        value30->hasValue = 1;
                                     }
                                     value33 = value30;
                                 }
-                                if (value33->m0 != 0)
+                                if (value33->AlignedBuffer != 0)
                                 {
                                     return true;
                                 }
                                 value34 = value33;
                             }
-                            Object15* value37 = apArg1->m50;
-                            if (apArg1->m50->m1 == 0)
+                            Object15* value37 = apArg1->activationEventEnabled;
+                            if (apArg1->activationEventEnabled->hasValue == 0)
                             {
-                                Object15* value35 = apArg1->m50;
+                                Object15* value35 = apArg1->activationEventEnabled;
                                 unsigned char result10 = BSInputEnableManager_OtherEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 2);
-                                value35->m0 = result10;
-                                if (value35->m1 == 0)
+                                value35->AlignedBuffer = result10;
+                                if (value35->hasValue == 0)
                                 {
-                                    value35->m1 = 1;
+                                    value35->hasValue = 1;
                                 }
                                 value37 = value35;
                             }
-                            if (value37->m0 != 0)
+                            if (value37->AlignedBuffer != 0)
                             {
                                 return false;
                             }
@@ -4863,13 +4863,13 @@ struct ListedTest {
 struct FirstTest {
     bool Compute() { return HUDRolloverModel_lambda_27307e64_operator_call(this); }
 
-    void* unknown00;
+    void* pickRefIsActor;
 };
 
 struct SecondTest {
     bool Compute() { return HUDRolloverModel_lambda_bca777f3_operator_call(this); }
 
-    void* unknown00;
+    void* pickRefIsActor;
 };
 
 const bool& BSTCachedCalculation_lambda_f1836b7b_operator_call(void* flag);
@@ -4883,23 +4883,23 @@ const bool& BSTCachedCalculation_lambda_cdaa485b_operator_call(void* flag);
 struct Conditions {
     bool HUDRolloverModel_lambda_f36bc0b5_operator_call();
 
-    void* flag00;
-    void* flag08;
-    void* flag10;
-    void* flag18;
-    void* flag20;
-    void* flag28;
-    CachedFlag<ListedTest>* listed;
-    CachedFlag<FirstTest>* first;
-    CachedFlag<SecondTest>* second;
+    void* pickRefIsActor;
+    void* pickRefIsMount;
+    void* pickRefIsNPCNoActivation;
+    void* pickRefActorHasAIProcess;
+    void* pickRefActorRestrained;
+    void* pickRefActorAlive;
+    CachedFlag<ListedTest>* playerCanActivatePickRefAtDistance;
+    CachedFlag<FirstTest>* pickRefActorIsEssentialDown;
+    CachedFlag<SecondTest>* pickRefActorCanEssentialDownSpeak;
 };
 
 // Combines the conditions into one answer.
 bool Conditions::HUDRolloverModel_lambda_f36bc0b5_operator_call()
 {
-    return !BSTCachedCalculation_lambda_f1836b7b_operator_call(flag00) || BSTCachedCalculation_lambda_13823755_operator_call(flag08) ||
-           (!BSTCachedCalculation_lambda_8d2ff190_operator_call(flag10) && BSTCachedCalculation_lambda_21324943_operator_call(flag18) && (BSTCachedCalculation_lambda_7fab286b_operator_call(flag20) || BSTCachedCalculation_lambda_cdaa485b_operator_call(flag28))) ||
-           listed->Get() || (first->Get() && second->Get());
+    return !BSTCachedCalculation_lambda_f1836b7b_operator_call(pickRefIsActor) || BSTCachedCalculation_lambda_13823755_operator_call(pickRefIsMount) ||
+           (!BSTCachedCalculation_lambda_8d2ff190_operator_call(pickRefIsNPCNoActivation) && BSTCachedCalculation_lambda_21324943_operator_call(pickRefActorHasAIProcess) && (BSTCachedCalculation_lambda_7fab286b_operator_call(pickRefActorRestrained) || BSTCachedCalculation_lambda_cdaa485b_operator_call(pickRefActorAlive))) ||
+           playerCanActivatePickRefAtDistance->Get() || (pickRefActorIsEssentialDown->Get() && pickRefActorCanEssentialDownSpeak->Get());
 }
 }   // namespace ns_HUDRolloverModel_lambda_f36bc0b5_operator_call
 
@@ -4998,13 +4998,13 @@ void HUDRolloverModel_lambda_708fe2cb_operator_call(CopySource* source, CopyResu
 
 // src: reasoned name. Holds the source.
 struct CopySourceHolder {
-    CopySource* source;  // 00
+    CopySource* getValidatedAutoLoadDoorName;  // 00
 };
 
 // src: reasoned name (one instance of a by-value getter). Fills out from the held source and returns it.
 CopyResult* HUDRolloverModel_lambda_2a81b530_operator_call(const CopySourceHolder* holder, CopyResult* out)
 {
-    HUDRolloverModel_lambda_708fe2cb_operator_call(holder->source, out);
+    HUDRolloverModel_lambda_708fe2cb_operator_call(holder->getValidatedAutoLoadDoorName, out);
     return out;
 }
 }   // namespace ns_HUDRolloverModel_lambda_2a81b530_operator_call
@@ -5014,23 +5014,23 @@ namespace ns_HUDRolloverModel_lambda_4a847f2b_operator_call {
 class LookupKey;
 
 // src: reasoned name. The record the lookup returns; the walk reads its byte at +0x8.
-struct LookupRecord {
+struct BSTOptional_BGSLocalizedString {
     char unk00[0x8];
-    uint8_t value;  // 8
+    uint8_t hasValue;  // 8
 };
 
-LookupRecord* BSTCachedCalculation_lambda_2a81b530_operator_call(LookupKey* key);  // finds the record for the key
+BSTOptional_BGSLocalizedString* BSTCachedCalculation_lambda_2a81b530_operator_call(LookupKey* key);  // finds the record for the key
 
 // src: reasoned name. Holds the key of a record.
 struct LookupHolder {
-    LookupKey* key;  // 00
+    LookupKey* autoLoadDoorText;  // 00
 };
 
 // src: reasoned name (one instance of a field getter template). Returns the byte at +0x8 of the record found for
 // the held key.
 uint8_t HUDRolloverModel_lambda_4a847f2b_operator_call(const LookupHolder* holder)
 {
-    return BSTCachedCalculation_lambda_2a81b530_operator_call(holder->key)->value;
+    return BSTCachedCalculation_lambda_2a81b530_operator_call(holder->autoLoadDoorText)->hasValue;
 }
 }   // namespace ns_HUDRolloverModel_lambda_4a847f2b_operator_call
 
@@ -5048,13 +5048,13 @@ void BSTValueEventSink_CompanionMenuEnabled_CopyEventData(const void* value, Cop
 
 // src: reasoned name. Holds the source.
 struct ValueSourceHolder478 {
-    ValueSource478* source;  // 00
+    ValueSource478* __this;  // 00
 };
 
 // src: reasoned name (one instance of a by-value getter). Fills out from the held source's value and returns it.
 CopiedValue* HUDRolloverModel_lambda_28436c97_operator_call(const ValueSourceHolder478* holder, CopiedValue* out)
 {
-    BSTValueEventSink_CompanionMenuEnabled_CopyEventData(holder->source->value, out);
+    BSTValueEventSink_CompanionMenuEnabled_CopyEventData(holder->__this->value, out);
     return out;
 }
 }   // namespace ns_HUDRolloverModel_lambda_28436c97_operator_call
@@ -5108,13 +5108,13 @@ bool HUDRolloverModel_lambda_ffd5fc98_operator_call(void* target);
 bool HUDRolloverModel_lambda_d446bb1e_operator_call(void* target);
 bool HUDRolloverModel_lambda_f869deba_operator_call(void* target);
 
-struct QueryResult
+struct BSTOptional_BGSLocalizedString
 {
-    uint64_t unk00;
-    uint8_t flag;
+    uint64_t AlignedBuffer;
+    uint8_t hasValue;
 };
 
-QueryResult* BSTCachedCalculation_lambda_2a81b530_operator_call(void* sink);
+BSTOptional_BGSLocalizedString* BSTCachedCalculation_lambda_2a81b530_operator_call(void* sink);
 
 struct LazyBool
 {
@@ -5138,21 +5138,21 @@ static inline void CompleteLazy(LazyBool* lazy, uint8_t value)
 
 struct Conditions
 {
-    LazyBool* pipboy;
-    LazyBool* eventA;
-    LazyBool* conditionC;
-    LazyBool* eventB;
-    LazyBool* conditionE;
-    LazyBool* conditionF;
-    LazyBool* conditionG;
-    LazyBool* conditionH;
-    LazyBool* conditionI;
-    LazyBool* conditionJ;
+    LazyBool* pipboyActive;
+    LazyBool* rolloverSuppressed;
+    LazyBool* pickRefIsQuickContainer;
+    LazyBool* showingCompanionMenu;
+    LazyBool* dialogueRefUsed;
+    LazyBool* useMultiActivateButtons;
+    LazyBool* useCommandText;
+    LazyBool* suppressCommandText;
+    LazyBool* useActivateText;
+    LazyBool* useAutoLoadDoorText;
 };
 
 bool HUDRolloverModel_lambda_f9cf8c49_operator_call(Conditions* conditions)
 {
-    LazyBool* lazy = conditions->pipboy;
+    LazyBool* lazy = conditions->pipboyActive;
     if (!lazy->computed)
     {
         PipboyManager* manager = BSTSingletonSDMBase_pinstanceS_PipboyManager;
@@ -5162,7 +5162,7 @@ bool HUDRolloverModel_lambda_f9cf8c49_operator_call(Conditions* conditions)
     if (lazy->value)
         goto exit_false;
 
-    lazy = conditions->eventA;
+    lazy = conditions->rolloverSuppressed;
     if (!lazy->computed)
     {
         uint8_t value = BSTCachedCalculation_lambda_6888dd3e_operator_call(lazy->object).initialized &&
@@ -5172,7 +5172,7 @@ bool HUDRolloverModel_lambda_f9cf8c49_operator_call(Conditions* conditions)
     if (lazy->value)
         goto exit_false;
 
-    lazy = conditions->conditionC;
+    lazy = conditions->pickRefIsQuickContainer;
     if (!lazy->computed)
     {
         uint8_t value = HUDRolloverModel_lambda_a7aca241_operator_call(&lazy->storage);
@@ -5181,7 +5181,7 @@ bool HUDRolloverModel_lambda_f9cf8c49_operator_call(Conditions* conditions)
     if (lazy->value)
         goto exit_false;
 
-    lazy = conditions->eventB;
+    lazy = conditions->showingCompanionMenu;
     if (!lazy->computed)
     {
         uint8_t value = BSTCachedCalculation_lambda_28436c97_operator_call(lazy->object).initialized &&
@@ -5191,7 +5191,7 @@ bool HUDRolloverModel_lambda_f9cf8c49_operator_call(Conditions* conditions)
     if (lazy->value)
         goto exit_false;
 
-    lazy = conditions->conditionE;
+    lazy = conditions->dialogueRefUsed;
     if (!lazy->computed)
     {
         uint8_t value = HUDRolloverModel_lambda_4fb85a08_operator_call(&lazy->storage);
@@ -5200,7 +5200,7 @@ bool HUDRolloverModel_lambda_f9cf8c49_operator_call(Conditions* conditions)
     if (lazy->value)
         goto exit_false;
 
-    lazy = conditions->conditionF;
+    lazy = conditions->useMultiActivateButtons;
     if (!lazy->computed)
     {
         uint8_t value = HUDRolloverModel_lambda_34357358_operator_call(&lazy->storage);
@@ -5209,7 +5209,7 @@ bool HUDRolloverModel_lambda_f9cf8c49_operator_call(Conditions* conditions)
     if (lazy->value)
         goto exit_true;
 
-    lazy = conditions->conditionG;
+    lazy = conditions->useCommandText;
     if (!lazy->computed)
     {
         uint8_t value = HUDRolloverModel_lambda_ffd5fc98_operator_call(&lazy->storage);
@@ -5217,7 +5217,7 @@ bool HUDRolloverModel_lambda_f9cf8c49_operator_call(Conditions* conditions)
     }
     if (lazy->value)
     {
-        lazy = conditions->conditionH;
+        lazy = conditions->suppressCommandText;
         if (!lazy->computed)
         {
             uint8_t value = HUDRolloverModel_lambda_d446bb1e_operator_call(&lazy->storage);
@@ -5227,7 +5227,7 @@ bool HUDRolloverModel_lambda_f9cf8c49_operator_call(Conditions* conditions)
             goto exit_true;
     }
 
-    lazy = conditions->conditionI;
+    lazy = conditions->useActivateText;
     if (!lazy->computed)
     {
         uint8_t value = HUDRolloverModel_lambda_f869deba_operator_call(&lazy->storage);
@@ -5236,10 +5236,10 @@ bool HUDRolloverModel_lambda_f9cf8c49_operator_call(Conditions* conditions)
     if (lazy->value)
         goto exit_true;
 
-    lazy = conditions->conditionJ;
+    lazy = conditions->useAutoLoadDoorText;
     if (!lazy->computed)
     {
-        uint8_t value = BSTCachedCalculation_lambda_2a81b530_operator_call(lazy->object)->flag;
+        uint8_t value = BSTCachedCalculation_lambda_2a81b530_operator_call(lazy->object)->hasValue;
         CompleteLazy(lazy, value);
     }
     if (!lazy->value)
@@ -5254,19 +5254,19 @@ exit_false:
 
 // @f4 0x140abbc30  game/interface/hud/HUDRolloverModel.cpp:441
 namespace ns_HUDRolloverModel_lambda_98a736ae_operator_call {
-struct StringHolder {
-    void* data;
+struct BSStringT_char_1 {
+    void* pString;
     uint32_t length;
 };
 
 
 void* BSTCachedCalculation_lambda_2b8d0fee_operator_call(void* source);
-void BSStringT_char_1_DynamicMemoryManagementPol_Set(StringHolder* result, const char* text, unsigned int flags);
+void BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT_char_1* result, const char* text, unsigned int flags);
 
-StringHolder* HUDRolloverModel_lambda_98a736ae_operator_call(void** source, StringHolder* result)
+BSStringT_char_1* HUDRolloverModel_lambda_98a736ae_operator_call(void** source, BSStringT_char_1* result)
 {
     void* resolved = BSTCachedCalculation_lambda_2b8d0fee_operator_call(*source);
-    result->data = 0;
+    result->pString = 0;
     result->length = 0;
     const char* text = "";
     void* candidate = *(void**)resolved;
@@ -5289,13 +5289,13 @@ struct CachedResult {
 };
 
 struct Lambda {
-    void* m_calc;             // +0x00
+    void* firstMultiString;             // +0x00
 };
 
 // src: PC_PDB_2019 0x140abbc90
 bool HUDRolloverModel_lambda_9e6a14c7_operator_call(Lambda* self)
 {
-    CachedResult* r = (CachedResult*)BSTCachedCalculation_lambda_98a736ae_operator_call(self->m_calc);
+    CachedResult* r = (CachedResult*)BSTCachedCalculation_lambda_98a736ae_operator_call(self->firstMultiString);
     size_t found = (size_t)-1;
     unsigned int n = (unsigned int)((r->m_len == 0xffffu) ? strlen(r->m_text) : r->m_len);
     size_t i = n;
@@ -5321,10 +5321,10 @@ struct CachedBool
 
 struct CachedInteger
 {
-    unsigned int value;
-    bool initialized;
+    unsigned int AlignedBuffer;
+    bool hasValue;
     unsigned char padding[3];
-    __int64 calculation;
+    __int64 Functor;
 };
 
 struct CachedActor
@@ -5334,7 +5334,7 @@ struct CachedActor
     unsigned char padding[7];
 };
 
-struct CachedOutput
+struct BSTOptional_BGSLocalizedString
 {
     void* value;
     bool hasValue;
@@ -5349,20 +5349,20 @@ extern "C"
     __int64 __fastcall HUDRolloverModel_lambda_6145f1ed_operator_call(__int64* calculation);
     bool __fastcall HUDRolloverModel_lambda_f869deba_operator_call(void* calculation);
     CachedActor* __fastcall BSTCachedCalculation_lambda_074410dc_operator_call(void* calculation);
-    CachedOutput* __fastcall BSTCachedCalculation_lambda_2a81b530_operator_call(__int64 calculation);
+    BSTOptional_BGSLocalizedString* __fastcall BSTCachedCalculation_lambda_2a81b530_operator_call(__int64 calculation);
     __int64 __fastcall PlayerCharacter_GetActorDoingPlayerCommand(unsigned __int64 actor);
 }
 
 struct lambda_b5fa502623b3fc2c6fdd19d9b5a412f6
 {
-    CachedBool* firstCheck;
-    CachedBool* secondCheck;
-    void* cachedObject;
-    CachedBool* thirdCheck;
-    CachedInteger* stateCheck;
-    CachedActor* actorCheck;
-    CachedBool* fourthCheck;
-    CachedBool* finalCheck;
+    CachedBool* useMultiActivateButtons;
+    CachedBool* firstMultiStringHasToken;
+    void* spPickRef;
+    CachedBool* useCommandText;
+    CachedInteger* currentCommandType;
+    CachedActor* pactorDoingPlayerCommand;
+    CachedBool* useActivateText;
+    CachedBool* useAutoLoadDoorText;
 
     __int64 operator()();
 };
@@ -5371,7 +5371,7 @@ struct lambda_b5fa502623b3fc2c6fdd19d9b5a412f6
 __int64 lambda_b5fa502623b3fc2c6fdd19d9b5a412f6::operator()()
 {
     unsigned int result = 0;
-    CachedBool* cached = firstCheck;
+    CachedBool* cached = useMultiActivateButtons;
     if (!cached->initialized)
     {
         cached->value = HUDRolloverModel_lambda_34357358_operator_call(&cached->calculation);
@@ -5381,7 +5381,7 @@ __int64 lambda_b5fa502623b3fc2c6fdd19d9b5a412f6::operator()()
 
     if (cached->value)
     {
-        cached = secondCheck;
+        cached = firstMultiStringHasToken;
         if (!cached->initialized)
         {
             cached->value = HUDRolloverModel_lambda_9e6a14c7_operator_call(&cached->calculation);
@@ -5390,12 +5390,12 @@ __int64 lambda_b5fa502623b3fc2c6fdd19d9b5a412f6::operator()()
         }
         if (cached->value)
             result = 1;
-        else if (BSTCachedCalculation_lambda_074410dc_operator_call(cachedObject)->value != nullptr)
+        else if (BSTCachedCalculation_lambda_074410dc_operator_call(spPickRef)->value != nullptr)
             result = 2;
     }
     else
     {
-        cached = thirdCheck;
+        cached = useCommandText;
         if (!cached->initialized)
         {
             cached->value = HUDRolloverModel_lambda_ffd5fc98_operator_call(&cached->calculation);
@@ -5405,16 +5405,16 @@ __int64 lambda_b5fa502623b3fc2c6fdd19d9b5a412f6::operator()()
 
         if (cached->value)
         {
-            CachedInteger* cachedInt = stateCheck;
-            if (!cachedInt->initialized)
+            CachedInteger* cachedInt = currentCommandType;
+            if (!cachedInt->hasValue)
             {
-                cachedInt->value = static_cast<unsigned int>(HUDRolloverModel_lambda_6145f1ed_operator_call(&cachedInt->calculation));
-                if (!cachedInt->initialized)
-                    cachedInt->initialized = true;
+                cachedInt->AlignedBuffer = static_cast<unsigned int>(HUDRolloverModel_lambda_6145f1ed_operator_call(&cachedInt->Functor));
+                if (!cachedInt->hasValue)
+                    cachedInt->hasValue = true;
             }
-            if (cachedInt->value != 9)
+            if (cachedInt->AlignedBuffer != 9)
             {
-                CachedActor* cachedActor = actorCheck;
+                CachedActor* cachedActor = pactorDoingPlayerCommand;
                 if (!cachedActor->initialized)
                 {
                     cachedActor->value = reinterpret_cast<void*>(PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2));
@@ -5423,13 +5423,13 @@ __int64 lambda_b5fa502623b3fc2c6fdd19d9b5a412f6::operator()()
                 }
                 if (cachedActor->value)
                     result = 3;
-                else if (BSTCachedCalculation_lambda_074410dc_operator_call(cachedObject)->value != nullptr)
+                else if (BSTCachedCalculation_lambda_074410dc_operator_call(spPickRef)->value != nullptr)
                     result = 2;
             }
         }
         else
         {
-            cached = fourthCheck;
+            cached = useActivateText;
             if (!cached->initialized)
             {
                 cached->value = HUDRolloverModel_lambda_f869deba_operator_call(&cached->calculation);
@@ -5440,7 +5440,7 @@ __int64 lambda_b5fa502623b3fc2c6fdd19d9b5a412f6::operator()()
                 result = 4;
             else
             {
-                cached = finalCheck;
+                cached = useAutoLoadDoorText;
                 if (!cached->initialized)
                 {
                     cached->value = BSTCachedCalculation_lambda_2a81b530_operator_call(reinterpret_cast<__int64>(cached->calculation))->hasValue;
@@ -5466,8 +5466,8 @@ public:
 };
 namespace detail { template<class C, int B> class BSFixedString { public: const C* data; }; }
 const char* GetTextAfterLocalizationId(const detail::BSFixedString<char, 1>&);
-struct CachedCategory { unsigned int value; bool valid; void* calculation; };
-struct HUDNameContext { CachedCategory* category; void* first; void* second; void* third; void* fourth; void* fifth; };
+struct CachedCategory { unsigned int AlignedBuffer; bool hasValue; void* Functor; };
+struct HUDNameContext { CachedCategory* nextRolloverNounState; void* firstMultiActivateButton; void* spPickRef; void* commandedActorDisplayName; void* getActivateButtonText; void* autoLoadDoorText; };
 unsigned int HUDRolloverModel_lambda_b5fa5026_operator_call(void*);
 const char* HUDRolloverModel_lambda_58e7e61a_operator_call(void*);
 TESObjectREFR** BSTCachedCalculation_lambda_074410dc_operator_call(void*);
@@ -5481,34 +5481,34 @@ BSString* HUDRolloverModel_lambda_0dc22272_operator_call(HUDNameContext* context
     result->pString = 0;
     result->sLen = 0;
     result->sMaxLen = 0;
-    CachedCategory* category = context->category;
-    if (!category->valid) {
-        category->value = HUDRolloverModel_lambda_b5fa5026_operator_call(category->calculation);
-        if (!category->valid) category->valid = true;
+    CachedCategory* category = context->nextRolloverNounState;
+    if (!category->hasValue) {
+        category->AlignedBuffer = HUDRolloverModel_lambda_b5fa5026_operator_call(category->Functor);
+        if (!category->hasValue) category->hasValue = true;
     }
     char ptemp[512];
-    switch (category->value) {
+    switch (category->AlignedBuffer) {
     case 1: {
         char* remainder = 0;
-        const char* value = *BSTCachedCalculation_lambda_2b8d0fee_operator_call(context->first);
+        const char* value = *BSTCachedCalculation_lambda_2b8d0fee_operator_call(context->firstMultiActivateButton);
         strcpy_s(ptemp, sizeof(ptemp), value ? value : "");
         *result += strtok_s(ptemp, "\n", &remainder);
         break;
     }
     case 2:
-        *result += (*BSTCachedCalculation_lambda_074410dc_operator_call(context->second))->GetDisplayFullName();
+        *result += (*BSTCachedCalculation_lambda_074410dc_operator_call(context->spPickRef))->GetDisplayFullName();
         break;
     case 3:
-        *result += *BSTCachedCalculation_lambda_61e1e618_operator_call(context->third);
+        *result += *BSTCachedCalculation_lambda_61e1e618_operator_call(context->commandedActorDisplayName);
         break;
     case 4: {
         char* remainder = 0;
-        strcpy_s(ptemp, sizeof(ptemp), HUDRolloverModel_lambda_58e7e61a_operator_call(context->fourth));
+        strcpy_s(ptemp, sizeof(ptemp), HUDRolloverModel_lambda_58e7e61a_operator_call(context->getActivateButtonText));
         *result += strtok_s(ptemp, "\n", &remainder);
         break;
     }
     case 5:
-        *result += GetTextAfterLocalizationId(*BSTCachedCalculation_lambda_2a81b530_operator_call(context->fifth));
+        *result += GetTextAfterLocalizationId(*BSTCachedCalculation_lambda_2a81b530_operator_call(context->autoLoadDoorText));
         break;
     }
     return result;
@@ -5524,13 +5524,13 @@ void HUDRolloverModel_lambda_0dc22272_operator_call(CopySource* source, CopyResu
 
 // src: reasoned name. Holds the source.
 struct CopySourceHolder {
-    CopySource* source;  // 00
+    CopySource* getRolloverNoun;  // 00
 };
 
 // src: reasoned name (one instance of a by-value getter). Fills out from the held source and returns it.
 CopyResult* HUDRolloverModel_lambda_c1fd63a3_operator_call(const CopySourceHolder* holder, CopyResult* out)
 {
-    HUDRolloverModel_lambda_0dc22272_operator_call(holder->source, out);
+    HUDRolloverModel_lambda_0dc22272_operator_call(holder->getRolloverNoun, out);
     return out;
 }
 }   // namespace ns_HUDRolloverModel_lambda_c1fd63a3_operator_call
@@ -5540,41 +5540,41 @@ namespace ns_HUDRolloverModel_lambda_0e508ef3_operator_call {
 namespace {
 
 struct LazyValue {
-    uint8_t value;
-    uint8_t initialized;
+    uint8_t AlignedBuffer;
+    uint8_t hasValue;
     uint16_t pad0;
     uint32_t pad1;
-    uint64_t data;
+    uint64_t Functor;
 };
 
 struct RolloverQuery {
-    LazyValue* label;       // 0x00
-    LazyValue* secondary;   // 0x08
-    void* activateInfo;     // 0x10
-    void* displayInfo;      // 0x18
-    LazyValue* target;      // 0x20
-    void* objectInfo;       // 0x28
-    LazyValue* commandFlag; // 0x30
-    void* commandInfo;      // 0x38
-    void* prefixInfo;       // 0x40
-    LazyValue* note;        // 0x48
-    void* noteInfo;         // 0x50
+    LazyValue* useMultiActivateButtons;       // 0x00
+    LazyValue* firstMultiStringHasToken;   // 0x08
+    void* firstMultiActivateButton;     // 0x10
+    void* firstMultiString;      // 0x18
+    LazyValue* useCommandText;      // 0x20
+    void* spPickRef;       // 0x28
+    LazyValue* pickRefIsActorDoingPlayerCommand; // 0x30
+    void* currentCommandType;      // 0x38
+    void* commandModeText;       // 0x40
+    LazyValue* useActivateText;        // 0x48
+    void* getActivateButtonText;         // 0x50
 };
 
 struct OutputString {
-    char* text;
+    char* pString;
     uint32_t length;
 };
 
 template <uint8_t (*Compute)(uint64_t*)>
 bool Resolve(LazyValue* field)
 {
-    if (!field->initialized) {
-        field->value = Compute(&field->data);
-        if (!field->initialized)
-            field->initialized = 1;
+    if (!field->hasValue) {
+        field->AlignedBuffer = Compute(&field->Functor);
+        if (!field->hasValue)
+            field->hasValue = 1;
     }
-    return field->value != 0;
+    return field->AlignedBuffer != 0;
 }
 
 } // namespace
@@ -5599,42 +5599,42 @@ int BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(OutputString*, const cha
 
 OutputString* HUDRolloverModel_lambda_0e508ef3_operator_call(RolloverQuery* query, OutputString* output) // src: PC_PDB_2019 0x140abc240
 {
-    output->text = nullptr;
+    output->pString = nullptr;
     output->length = 0;
 
     char ptemp[0x200];
     const char* text = nullptr;
     char* pstrtokRemainder;
 
-    if (Resolve<HUDRolloverModel_lambda_34357358_operator_call>(query->label)) {
-        if (Resolve<HUDRolloverModel_lambda_9e6a14c7_operator_call>(query->secondary)) {
+    if (Resolve<HUDRolloverModel_lambda_34357358_operator_call>(query->useMultiActivateButtons)) {
+        if (Resolve<HUDRolloverModel_lambda_9e6a14c7_operator_call>(query->firstMultiStringHasToken)) {
             pstrtokRemainder = nullptr;
-            const char** info = static_cast<const char**>(BSTCachedCalculation_lambda_2b8d0fee_operator_call(query->activateInfo));
+            const char** info = static_cast<const char**>(BSTCachedCalculation_lambda_2b8d0fee_operator_call(query->firstMultiActivateButton));
             text = *info ? *info : "";
             strcpy_s(ptemp, 0x200, text);
             strtok_s(ptemp, "\n", &pstrtokRemainder);
             text = pstrtokRemainder;
         } else {
-            const char** info = static_cast<const char**>(BSTCachedCalculation_lambda_98a736ae_operator_call(query->displayInfo));
+            const char** info = static_cast<const char**>(BSTCachedCalculation_lambda_98a736ae_operator_call(query->firstMultiString));
             text = *info ? *info : "";
         }
-    } else if (Resolve<HUDRolloverModel_lambda_ffd5fc98_operator_call>(query->target)) {
-        if (*BSTCachedCalculation_lambda_074410dc_operator_call(query->objectInfo) == nullptr) {
-            text = *BSTCachedCalculation_lambda_0ce233d3_operator_call(query->prefixInfo);
-        } else if (Resolve<HUDRolloverModel_lambda_33a57347_operator_call>(query->commandFlag)
-                   || *BSTCachedCalculation_lambda_6145f1ed_operator_call(query->commandInfo) == 1
-                   || *BSTCachedCalculation_lambda_6145f1ed_operator_call(query->commandInfo) == 3) {
-            text = *BSTCachedCalculation_lambda_0ce233d3_operator_call(query->prefixInfo);
+    } else if (Resolve<HUDRolloverModel_lambda_ffd5fc98_operator_call>(query->useCommandText)) {
+        if (*BSTCachedCalculation_lambda_074410dc_operator_call(query->spPickRef) == nullptr) {
+            text = *BSTCachedCalculation_lambda_0ce233d3_operator_call(query->commandModeText);
+        } else if (Resolve<HUDRolloverModel_lambda_33a57347_operator_call>(query->pickRefIsActorDoingPlayerCommand)
+                   || *BSTCachedCalculation_lambda_6145f1ed_operator_call(query->currentCommandType) == 1
+                   || *BSTCachedCalculation_lambda_6145f1ed_operator_call(query->currentCommandType) == 3) {
+            text = *BSTCachedCalculation_lambda_0ce233d3_operator_call(query->commandModeText);
         } else {
-            void* object = *BSTCachedCalculation_lambda_074410dc_operator_call(query->objectInfo);
-            const char** prefix = BSTCachedCalculation_lambda_0ce233d3_operator_call(query->prefixInfo);
+            void* object = *BSTCachedCalculation_lambda_074410dc_operator_call(query->spPickRef);
+            const char** prefix = BSTCachedCalculation_lambda_0ce233d3_operator_call(query->commandModeText);
             const char* name = TESObjectREFR_GetDisplayFullName(object);
             BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(output, "%s %s", *prefix, name);
             return output;
         }
-    } else if (Resolve<HUDRolloverModel_lambda_f869deba_operator_call>(query->note)) {
+    } else if (Resolve<HUDRolloverModel_lambda_f869deba_operator_call>(query->useActivateText)) {
         pstrtokRemainder = nullptr;
-        text = HUDRolloverModel_lambda_58e7e61a_operator_call(query->noteInfo);
+        text = HUDRolloverModel_lambda_58e7e61a_operator_call(query->getActivateButtonText);
         strcpy_s(ptemp, 0x200, text);
         strtok_s(ptemp, "\n", &pstrtokRemainder);
         text = pstrtokRemainder;
@@ -5656,13 +5656,13 @@ void HUDRolloverModel_lambda_0e508ef3_operator_call(CopySource* source, CopyResu
 
 // src: reasoned name. Holds the source.
 struct CopySourceHolder {
-    CopySource* source;  // 00
+    CopySource* getRolloverVerb;  // 00
 };
 
 // src: reasoned name (one instance of a by-value getter). Fills out from the held source and returns it.
 CopyResult* HUDRolloverModel_lambda_de86d76b_operator_call(const CopySourceHolder* holder, CopyResult* out)
 {
-    HUDRolloverModel_lambda_0e508ef3_operator_call(holder->source, out);
+    HUDRolloverModel_lambda_0e508ef3_operator_call(holder->getRolloverVerb, out);
     return out;
 }
 }   // namespace ns_HUDRolloverModel_lambda_de86d76b_operator_call
@@ -5676,21 +5676,21 @@ uint64_t HUDRolloverModel_lambda_34357358_operator_call(uint64_t);
 
 
 struct ObservedLayout2 {
-    uint64_t field0;
+    uint64_t pString;
     uint32_t field8;
 };
 
 struct ObservedLayout1 {
-    uint64_t field0;
-    uint64_t field8;
-    uint64_t field10;
+    uint64_t useMultiActivateButtons;
+    uint64_t multiActivateMode;
+    uint64_t secondMultiActivatebutton;
 };
 
 uint64_t HUDRolloverModel_lambda_f9dbb486_operator_call(const ObservedLayout1* typed1, ObservedLayout2* typed2)
 {
-    typed2->field0 = static_cast<uint64_t>(0);
+    typed2->pString = static_cast<uint64_t>(0);
     typed2->field8 = 0;
-    const uint64_t value291 = typed1->field0;
+    const uint64_t value291 = typed1->useMultiActivateButtons;
     const uint8_t value321 = *reinterpret_cast<const uint8_t*>(value291 + 0x1);
     if (!(value321 != static_cast<uint8_t>(0))) {
         const uint64_t callResult411 = HUDRolloverModel_lambda_34357358_operator_call(value291 + 0x8);
@@ -5702,7 +5702,7 @@ uint64_t HUDRolloverModel_lambda_f9dbb486_operator_call(const ObservedLayout1* t
     }
     const uint8_t value581 = *reinterpret_cast<const uint8_t*>(value291);
     if (!(value581 == 0)) {
-        const uint64_t value631 = typed1->field8;
+        const uint64_t value631 = typed1->multiActivateMode;
         const uint8_t value671 = *reinterpret_cast<const uint8_t*>(value631 + 0x4);
         if (!(value671 != 0)) {
             const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value631 + 0x8);
@@ -5716,7 +5716,7 @@ uint64_t HUDRolloverModel_lambda_f9dbb486_operator_call(const ObservedLayout1* t
         }
         const uint32_t value961 = *reinterpret_cast<const uint32_t*>(value631);
         if (!(value961 != 1)) {
-            const uint64_t value1011 = typed1->field10;
+            const uint64_t value1011 = typed1->secondMultiActivatebutton;
             const uint64_t callResult1051 = BSTCachedCalculation_lambda_9752f469_operator_call(value1011);
             const uint64_t value1171 = *reinterpret_cast<const uint64_t*>(callResult1051);
             BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(reinterpret_cast<uintptr_t>(typed2), (value1171 != 0) ? value1171 : reinterpret_cast<uintptr_t>(""));
@@ -5735,13 +5735,13 @@ void HUDRolloverModel_lambda_f9dbb486_operator_call(CopySource* source, CopyResu
 
 // src: reasoned name. Holds the source.
 struct CopySourceHolder {
-    CopySource* source;  // 00
+    CopySource* getRolloverVerbSecondary;  // 00
 };
 
 // src: reasoned name (one instance of a by-value getter). Fills out from the held source and returns it.
 CopyResult* HUDRolloverModel_lambda_ec15795b_operator_call(const CopySourceHolder* holder, CopyResult* out)
 {
-    HUDRolloverModel_lambda_f9dbb486_operator_call(holder->source, out);
+    HUDRolloverModel_lambda_f9dbb486_operator_call(holder->getRolloverVerbSecondary, out);
     return out;
 }
 }   // namespace ns_HUDRolloverModel_lambda_ec15795b_operator_call
@@ -5766,13 +5766,13 @@ struct CachedHandle {
 };
 
 struct Holder {
-    CachedHandle* handle;  // offset 0
+    CachedHandle* spPickRef;  // offset 0
 };
 
 extern "C" CachedHandle* BSTCachedCalculation_lambda_074410dc_operator_call(CachedHandle* handle);
 
 uint64_t HUDRolloverModel_lambda_47efb7d6_operator_call(Holder* self) {
-    CachedHandle* handle = BSTCachedCalculation_lambda_074410dc_operator_call(self->handle);
+    CachedHandle* handle = BSTCachedCalculation_lambda_074410dc_operator_call(self->spPickRef);
     return handle->record->value;
 }
 }   // namespace ns_HUDRolloverModel_lambda_47efb7d6_operator_call
@@ -5808,23 +5808,23 @@ class LookupKey;
 class StateKey;
 
 // src: reasoned name. What the first lookup returns: a pointer that is null when nothing is there.
-struct PresenceRef {
-    void* object;
+struct BSPointerHandleSmartPointer {
+    void* m_pObject;
 };
 
-PresenceRef* BSTCachedCalculation_lambda_074410dc_operator_call(LookupKey* key);  // finds the object for the key
+BSPointerHandleSmartPointer* BSTCachedCalculation_lambda_074410dc_operator_call(LookupKey* key);  // finds the object for the key
 uint32_t* BSTCachedCalculation_lambda_5adeb368_operator_call(StateKey* key);      // the state for the key
 
 // src: reasoned name. Holds an object key and a state key.
 struct StateQuery {
-    LookupKey* object;  // 00
-    StateKey* state;    // 08
+    LookupKey* spPickRef;  // 00
+    StateKey* objectRefFormType;    // 08
 };
 
 // src: reasoned name. Whether the object exists and its state is 0x32.
 bool HUDRolloverModel_lambda_693ba1a7_operator_call(const StateQuery* query)
 {
-    return BSTCachedCalculation_lambda_074410dc_operator_call(query->object)->object && *BSTCachedCalculation_lambda_5adeb368_operator_call(query->state) == 0x32;
+    return BSTCachedCalculation_lambda_074410dc_operator_call(query->spPickRef)->m_pObject && *BSTCachedCalculation_lambda_5adeb368_operator_call(query->objectRefFormType) == 0x32;
 }
 }   // namespace ns_HUDRolloverModel_lambda_693ba1a7_operator_call
 
@@ -5912,55 +5912,55 @@ uint8_t HUDRolloverModel_lambda_18519540_operator_call(uint64_t *self)
 namespace ns_HUDRolloverModel_lambda_5a1c4b39_operator_call {
 struct Object;
 struct Object2;
-struct Object3;
-struct Object4;
+struct BSPointerHandleSmartPointer;
+struct TESObjectREFR;
 struct Object5;
 
 struct Object
 {
-    Object2* m0; // +0x0
-    Object5* m8; // +0x8
+    Object2* legendary; // +0x0
+    Object5* nextRolloverNounState; // +0x8
 };
 
 struct Object2
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    void* m8; // +0x8
+    void* Functor; // +0x8
 };
 
-struct Object3
+struct BSPointerHandleSmartPointer
 {
-    Object4* m0; // +0x0
+    TESObjectREFR* m_pObject; // +0x0
 };
 
-struct Object4
+struct TESObjectREFR
 {
     uint8_t pad0[0x100];
-    void* m100; // +0x100
+    void* spExtraList; // +0x100
 };
 
 struct Object5
 {
-    int m0; // +0x0
-    unsigned char m4; // +0x4
+    int AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x4
     uint8_t pad5[0x3];
-    void* m8; // +0x8
+    void* Functor; // +0x8
 };
 
 void* ExtraDataList_GetLegendaryMod(void*);
 int HUDRolloverModel_lambda_b5fa5026_operator_call(void*);
-Object3* BSTCachedCalculation_lambda_074410dc_operator_call(void*);
+BSPointerHandleSmartPointer* BSTCachedCalculation_lambda_074410dc_operator_call(void*);
 
 bool HUDRolloverModel_lambda_5a1c4b39_operator_call(Object* apArg1)
 {
-    Object2* value3 = apArg1->m0;
-    if (apArg1->m0->m1 == 0)
+    Object2* value3 = apArg1->legendary;
+    if (apArg1->legendary->hasValue == 0)
     {
-        Object2* value = apArg1->m0;
+        Object2* value = apArg1->legendary;
         unsigned char value2;
-        if (BSTCachedCalculation_lambda_074410dc_operator_call(apArg1->m0->m8)->m0 != 0 && ExtraDataList_GetLegendaryMod(BSTCachedCalculation_lambda_074410dc_operator_call(value->m8)->m0->m100) != 0)
+        if (BSTCachedCalculation_lambda_074410dc_operator_call(apArg1->legendary->Functor)->m_pObject != 0 && ExtraDataList_GetLegendaryMod(BSTCachedCalculation_lambda_074410dc_operator_call(value->Functor)->m_pObject->spExtraList) != 0)
         {
             value2 = 1;
         }
@@ -5968,28 +5968,28 @@ bool HUDRolloverModel_lambda_5a1c4b39_operator_call(Object* apArg1)
         {
             value2 = 0;
         }
-        value->m0 = value2;
-        if (value->m1 == 0)
+        value->AlignedBuffer = value2;
+        if (value->hasValue == 0)
         {
-            value->m1 = 1;
+            value->hasValue = 1;
         }
         value3 = value;
     }
     void* value6 = value3;
-    if (value3->m0 != 0)
+    if (value3->AlignedBuffer != 0)
     {
-        Object5* value5 = apArg1->m8;
-        if (apArg1->m8->m4 == 0)
+        Object5* value5 = apArg1->nextRolloverNounState;
+        if (apArg1->nextRolloverNounState->hasValue == 0)
         {
-            Object5* value4 = apArg1->m8;
-            value4->m0 = HUDRolloverModel_lambda_b5fa5026_operator_call(apArg1->m8->m8);
-            if (value4->m4 == 0)
+            Object5* value4 = apArg1->nextRolloverNounState;
+            value4->AlignedBuffer = HUDRolloverModel_lambda_b5fa5026_operator_call(apArg1->nextRolloverNounState->Functor);
+            if (value4->hasValue == 0)
             {
-                value4->m4 = 1;
+                value4->hasValue = 1;
             }
             value5 = value4;
         }
-        if (value5->m0 != 3)
+        if (value5->AlignedBuffer != 3)
         {
             return true;
         }
@@ -6010,13 +6010,13 @@ struct Abc850Record {
 struct Abc850Source {};
 
 struct Abc850Outer {
-    Abc850Source* source;
+    Abc850Source* objectRefFormType;
 };
 
 Abc850Record* BSTCachedCalculation_lambda_5adeb368_operator_call(Abc850Source* source);
 
 bool HUDRolloverModel_lambda_6e5246ae_operator_call(Abc850Outer* outer) {
-    return BSTCachedCalculation_lambda_5adeb368_operator_call(outer->source)->type == 0x29;
+    return BSTCachedCalculation_lambda_5adeb368_operator_call(outer->objectRefFormType)->type == 0x29;
 }
 }   // namespace ns_HUDRolloverModel_lambda_6e5246ae_operator_call
 
@@ -6167,27 +6167,27 @@ bool HUDRolloverModel_lambda_6153a362_operator_call(uint64_t *self)
 namespace ns_HUDRolloverModel_lambda_2d8a3232_operator_call {
 extern "C" const char* sPickpocket_uValue_str;
 
-struct StrWrap {
-    const char* str;
+struct BSStringT_char_1 {
+    const char* pString;
 
     int Compare(const char* other) const {
-        const char* s = str ? str : "";
+        const char* s = pString ? pString : "";
         if (other) {
             return _stricmp(s, other);
         }
-        return (str != 0) ? 1 : 0;
+        return (pString != 0) ? 1 : 0;
     }
 };
 
-extern "C" const StrWrap* BSTCachedCalculation_lambda_de86d76b_operator_call(void* obj);
+extern "C" const BSStringT_char_1* BSTCachedCalculation_lambda_de86d76b_operator_call(void* obj);
 
 struct Holder {
-    void* obj;
+    void* nextRolloverVerb;
 };
 
 extern "C" bool HUDRolloverModel_lambda_2d8a3232_operator_call(const Holder* self) {
     const char* target = sPickpocket_uValue_str;
-    const StrWrap* w = BSTCachedCalculation_lambda_de86d76b_operator_call(self->obj);
+    const BSStringT_char_1* w = BSTCachedCalculation_lambda_de86d76b_operator_call(self->nextRolloverVerb);
     return w->Compare(target) == 0;
 }
 }   // namespace ns_HUDRolloverModel_lambda_2d8a3232_operator_call
@@ -6209,29 +6209,29 @@ struct Lazy {
 };
 
 struct Owner {
-    Lazy* condA;
-    void* owner;
-    Lazy* condB;
+    Lazy* isPickpocket;
+    void* spPickRef;
+    Lazy* isDisarmingProjectile;
 
     bool HUDRolloverModel_lambda_ea7887a4_operator_call();
 };
 
 bool Owner::HUDRolloverModel_lambda_ea7887a4_operator_call() {
-    Lazy* a = condA;
+    Lazy* a = isPickpocket;
     if (!a->valid) {
         bool v = HUDRolloverModel_lambda_2d8a3232_operator_call(&a->sub);
         a->value = v;
         if (!a->valid) a->valid = true;
     }
     if (!a->value) {
-        if (*BSTCachedCalculation_lambda_074410dc_operator_call(owner) != 0) {
-            Lazy* b = condB;
+        if (*BSTCachedCalculation_lambda_074410dc_operator_call(spPickRef) != 0) {
+            Lazy* b = isDisarmingProjectile;
             if (!b->valid) {
                 bool v = HUDRolloverModel_lambda_6153a362_operator_call(&b->sub);
                 b->value = v;
                 if (!b->valid) b->valid = true;
             }
-            if (!b->value && TESObjectREFR_IsCrimeToActivate(*BSTCachedCalculation_lambda_074410dc_operator_call(owner))) return true;
+            if (!b->value && TESObjectREFR_IsCrimeToActivate(*BSTCachedCalculation_lambda_074410dc_operator_call(spPickRef))) return true;
         }
         return false;
     }
@@ -6256,31 +6256,31 @@ struct BSAutoLock
     BSSpinLock* lock;
 };
 
-struct Data
+struct HUDRolloverModel
 {
     char pad0[0x528];
     char member[0x540 - 0x528];     // 0x528
-    bool ready;                     // 0x540
+    bool CurrentRolloverState_OptionalValue_hasValue;                     // 0x540
     char pad1[0x548 - 0x541];
-    BSSpinLock lock;                // 0x548
+    BSSpinLock CurrentRolloverState_DataLock;                // 0x548
 };
 
 struct Holder
 {
-    Data* data;
+    HUDRolloverModel* __this;
 
     bool HUDRolloverModel_lambda_ab4b45d3_operator_call();
 };
 
 bool Holder::HUDRolloverModel_lambda_ab4b45d3_operator_call()
 {
-    Data* d = data;
+    HUDRolloverModel* d = __this;
     bool ready;
     {
-        BSAutoLock guard(&d->lock);
-        ready = d->ready;
+        BSAutoLock guard(&d->CurrentRolloverState_DataLock);
+        ready = d->CurrentRolloverState_OptionalValue_hasValue;
     }
-    return ready && BSFixedString_QLength(data->member);
+    return ready && BSFixedString_QLength(__this->member);
 }
 }   // namespace ns_HUDRolloverModel_lambda_ab4b45d3_operator_call
 
@@ -6298,40 +6298,40 @@ struct SubA {
 
 // A byte-sized cached value with a one-shot guard, sub-object at offset 8.
 struct CacheA {
-    bool value;        // 0x0
-    bool initialized;  // 0x1
+    bool AlignedBuffer;        // 0x0
+    bool hasValue;  // 0x1
     int unk04;         // 0x4
     SubA sub;          // 0x8
 };
 
 // A 32-bit cached value with a one-shot guard, resolver pointer at offset 8.
 struct CacheB {
-    int value;         // 0x0
-    bool initialized;  // 0x4
-    void* sub;         // 0x8
+    int AlignedBuffer;         // 0x0
+    bool hasValue;  // 0x4
+    void* Functor;         // 0x8
 };
 
 // Owner holding the two lazily-initialized slots.
 struct Owner {
-    CacheA* first;   // 0x0
-    CacheB* second;  // 0x8
+    CacheA* useMultiActivateButtons;   // 0x0
+    CacheB* multiActivateMode;  // 0x8
 };
 
 int HUDRolloverModel_lambda_c5c594b1_operator_call(Owner* self) {
-    CacheA* a = self->first;
-    if (!a->initialized) {
-        a->value = HUDRolloverModel_lambda_34357358_operator_call(&a->sub);
-        if (!a->initialized)
-            a->initialized = true;
+    CacheA* a = self->useMultiActivateButtons;
+    if (!a->hasValue) {
+        a->AlignedBuffer = HUDRolloverModel_lambda_34357358_operator_call(&a->sub);
+        if (!a->hasValue)
+            a->hasValue = true;
     }
-    if (a->value) {
-        CacheB* b = self->second;
-        if (!b->initialized) {
-            b->value = *BSTCachedCalculation_lambda_17c8e172_operator_call(b->sub);
-            if (!b->initialized)
-                b->initialized = true;
+    if (a->AlignedBuffer) {
+        CacheB* b = self->multiActivateMode;
+        if (!b->hasValue) {
+            b->AlignedBuffer = *BSTCachedCalculation_lambda_17c8e172_operator_call(b->Functor);
+            if (!b->hasValue)
+                b->hasValue = true;
         }
-        switch (b->value) {
+        switch (b->AlignedBuffer) {
         case 0:
             return UserEvents::ICI_SPECIALACTIVATEROLLOVER;
         case 1:
@@ -6351,13 +6351,13 @@ struct LockedFlag
 {
     bool IsSet()
     {
-        BSAutoLock<BSSpinLock> guard(lock);
-        return value;
+        BSAutoLock<BSSpinLock> guard(DataLock);
+        return OptionalValue_hasValue;
     }
 
-    bool value;
+    bool OptionalValue_hasValue;
     uint8_t pad01[7];
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
 struct HUDRolloverModel
@@ -6372,14 +6372,14 @@ struct Lambda
 {
     uint32_t HUDRolloverModel_lambda_d183f9fc_operator_call();
 
-    HUDRolloverModel* self;
+    HUDRolloverModel* __this;
 };
 
 uint32_t Lambda::HUDRolloverModel_lambda_d183f9fc_operator_call()
 {
-    if (self->valid.IsSet())
+    if (__this->valid.IsSet())
     {
-        return self->value;
+        return __this->value;
     }
     return UserEvents::ICI_NONE;
 }
@@ -6391,36 +6391,36 @@ extern "C" int HUDRolloverModel_lambda_d183f9fc_operator_call(void* self);
 extern "C" int HUDRolloverModel_lambda_c5c594b1_operator_call(void* self);
 
 struct Cls {
-    void* unk00;
-    void* unk08;
+    void* currentInputContextOverride;
+    void* nextInputContextOverride;
 };
 
 struct Node {
-    int value;
-    uint8_t valid;
+    int AlignedBuffer;
+    uint8_t hasValue;
     uint8_t unk_field_1[3];
-    void* unk08;
+    void* Functor;
 };
 
 extern "C" bool HUDRolloverModel_lambda_bb72c6e1_operator_call(Cls* self)
 {
-    Node* a = static_cast<Node*>(self->unk00);
-    if (a->valid == 0) {
-        int r = HUDRolloverModel_lambda_d183f9fc_operator_call(&a->unk08);
-        a->value = r;
-        if (a->valid == 0) {
-            a->valid = 1;
+    Node* a = static_cast<Node*>(self->currentInputContextOverride);
+    if (a->hasValue == 0) {
+        int r = HUDRolloverModel_lambda_d183f9fc_operator_call(&a->Functor);
+        a->AlignedBuffer = r;
+        if (a->hasValue == 0) {
+            a->hasValue = 1;
         }
     }
-    Node* b = static_cast<Node*>(self->unk08);
-    if (b->valid == 0) {
-        int r = HUDRolloverModel_lambda_c5c594b1_operator_call(b->unk08);
-        b->value = r;
-        if (b->valid == 0) {
-            b->valid = 1;
+    Node* b = static_cast<Node*>(self->nextInputContextOverride);
+    if (b->hasValue == 0) {
+        int r = HUDRolloverModel_lambda_c5c594b1_operator_call(b->Functor);
+        b->AlignedBuffer = r;
+        if (b->hasValue == 0) {
+            b->hasValue = 1;
         }
     }
-    return a->value != b->value;
+    return a->AlignedBuffer != b->AlignedBuffer;
 }
 }   // namespace ns_HUDRolloverModel_lambda_bb72c6e1_operator_call
 
@@ -7156,17 +7156,17 @@ int32_t Find_HUDCommmandModeEvent_ArrayEqualFunctor(BSTPointerArray* arArray, vo
 
 // @f4 0x140abe5b0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HUDCommmandModeEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_HUDCommmandModeEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_HUDCommmandModeEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_HUDCommmandModeEvent(BSTArray_BSTEventSink_HUDCommmandModeEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -7194,17 +7194,17 @@ int32_t Find_HUDReinitializedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, v
 
 // @f4 0x140abe650  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HUDReinitializedEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_HUDReinitializedEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_HUDReinitializedEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_HUDReinitializedEvent(BSTArray_BSTEventSink_HUDReinitializedEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -7232,17 +7232,17 @@ int32_t Find_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_ArrayEqualFunctor(BS
 
 // @f4 0x140abe6f0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_AutoLoadDoorRolloverEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_AutoLoadDoorRolloverEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_AutoLoadDoorRolloverEvent(BSTArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -7270,17 +7270,17 @@ int32_t Find_BSTValueRequestEvent_HUDCommmandModeEvent_ArrayEqualFunctor(BSTPoin
 
 // @f4 0x140abe790  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_HUDCommmandModeEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDCommmandModeEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDCommmandModeEvent(BSTArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -7308,17 +7308,17 @@ int32_t Find_BSTValueRequestEvent_HUDReinitializedEvent_ArrayEqualFunctor(BSTPoi
 
 // @f4 0x140abe830  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_HUDReinitializedEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDReinitializedEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDReinitializedEvent(BSTArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -7346,17 +7346,17 @@ int32_t Find_BSTValueRequestEvent_PickRefStateChangedEvent_ArrayEqualFunctor(BST
 
 // @f4 0x140abe8d0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_PickRefStateChangedEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_PickRefStateChangedEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_PickRefStateChangedEvent(BSTArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -7384,17 +7384,17 @@ int32_t Find_BSTValueRequestEvent_CompanionMenuEnabled_ArrayEqualFunctor(BSTPoin
 
 // @f4 0x140abe970  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_CompanionMenuEnabled {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_CompanionMenuEnabled(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_CompanionMenuEnabled(BSTArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -7422,17 +7422,17 @@ int32_t Find_BSTValueRequestEvent_InventoryUpdateEvent_ArrayEqualFunctor(BSTPoin
 
 // @f4 0x140abea10  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_InventoryUpdateEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_InventoryUpdateEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_InventoryUpdateEvent(BSTArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -7460,17 +7460,17 @@ int32_t Find_BSTValueRequestEvent_PlayerCommandTypeEvent_ArrayEqualFunctor(BSTPo
 
 // @f4 0x140abeab0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_PlayerCommandTypeEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_PlayerCommandTypeEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_PlayerCommandTypeEvent(BSTArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -7498,17 +7498,17 @@ int32_t Find_BSTValueRequestEvent_QuickContainerStateRequiresUpdate_ArrayEqualFu
 
 // @f4 0x140abeb50  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_QuickContainerStateRequiresUpdate {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_QuickContainerStateRequiresUpdate(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_QuickContainerStateRequiresUpdate(BSTArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -7536,17 +7536,17 @@ int32_t Find_InventoryUpdateEvent_ArrayEqualFunctor(BSTPointerArray* arArray, vo
 
 // @f4 0x140abebf0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_InventoryUpdateEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_InventoryUpdateEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_InventoryUpdateEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_InventoryUpdateEvent(BSTArray_BSTEventSink_InventoryUpdateEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -7574,17 +7574,17 @@ int32_t Find_PipboyLightEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* 
 
 // @f4 0x140abec90  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PipboyLightEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_PipboyLightEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_PipboyLightEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_PipboyLightEvent(BSTArray_BSTEventSink_PipboyLightEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -7612,17 +7612,17 @@ int32_t Find_PlayerCommandTypeEvent_ArrayEqualFunctor(BSTPointerArray* arArray, 
 
 // @f4 0x140abed30  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PlayerCommandTypeEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_PlayerCommandTypeEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_PlayerCommandTypeEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_PlayerCommandTypeEvent(BSTArray_BSTEventSink_PlayerCommandTypeEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -8085,23 +8085,23 @@ bool IsInArray(BSTEventSinkHUDReinitializedEventPtrArray& arArray, BSTEventSinkH
 // @f4 0x140abf3a0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_HUDReinitializedEvent {
 // Private type for IsInArray_BSTEventSink_HUDReinitializedEvent (shared headers do not define it yet — Q5 debt).
-struct PointerArray {
-    void** items;              // 0x000
+struct BSTArray_BSTEventSink_HUDReinitializedEvent__ptr {
+    void** pBuffer;              // 0x000
     char pad0008[8];
-    unsigned int count;        // 0x010
+    unsigned int iSize;        // 0x010
 };
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_BSTEventSink_HUDReinitializedEvent(PointerArray* arArray, void* const* arValue)
+bool IsInArray_BSTEventSink_HUDReinitializedEvent(BSTArray_BSTEventSink_HUDReinitializedEvent__ptr* arArray, void* const* arValue)
 {
     int found = -1;
 
-    for (unsigned int i = 0; i < arArray->count; ++i) {
+    for (unsigned int i = 0; i < arArray->iSize; ++i) {
         if (found != -1) {
             break;
         }
-        if (arArray->items[i] == *arValue) {
+        if (arArray->pBuffer[i] == *arValue) {
             found = i;
         }
     }
@@ -8221,21 +8221,21 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventHUDCommmandModeEventPtrArray& arA
 namespace ns_IsInArray_BSTValueRequestEvent_HUDReinitializedEvent_ArrayEqualFunctor {
 // A dynamic array of 8-byte elements. The storage pointer is at offset 0
 // and the element count is at offset 0x10.  // src: reasoned from the machine code
-struct ArrayView
+struct BSTArray
 {
-    void** data;      // 0x00
-    uint32_t unk08;   // 0x08
+    void** pBuffer;      // 0x00
+    uint32_t iAllocSize;   // 0x08
     uint32_t unk0c;   // 0x0C
-    uint32_t count;   // 0x10
+    uint32_t iSize;   // 0x10
 };
 
 // Reports whether the array holds the pointer given by address.
-bool IsInArray_BSTValueRequestEvent_HUDReinitializedEvent(ArrayView* arArray, void** arValue)
+bool IsInArray_BSTValueRequestEvent_HUDReinitializedEvent(BSTArray* arArray, void** arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->count && index == -1; ++i)
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i)
     {
-        if (arArray->data[i] == *arValue)
+        if (arArray->pBuffer[i] == *arValue)
             index = i;
     }
     return index != -1;
@@ -9116,13 +9116,13 @@ void BSTGlobalEvent_RegisterSink_InventoryUpdateEvent(void* apSink)
 namespace ns_BSTArray_BSTEventSink_HUDCommmandModeEvent_BSTArrayHeapAllocator_ctor {
 struct ArrayStorage
 {
-    void* entries;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t iAllocSize;
 };
 
 struct ArrayLength
 {
-    uint32_t size;
+    uint32_t iSize;
 };
 
 struct Array
@@ -9339,18 +9339,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140AC16B0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_HUDCommmandModeEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140AC16B0();
+    BSTEventSource_HUDCommmandModeEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140AC16B0::LockedLists140AC16B0() : flag(false)
+BSTEventSource_HUDCommmandModeEvent::BSTEventSource_HUDCommmandModeEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_HUDCommmandModeEvent_ctor
@@ -9382,18 +9382,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140AC1720 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_HUDReinitializedEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140AC1720();
+    BSTEventSource_HUDReinitializedEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140AC1720::LockedLists140AC1720() : flag(false)
+BSTEventSource_HUDReinitializedEvent::BSTEventSource_HUDReinitializedEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_HUDReinitializedEvent_ctor
@@ -9425,18 +9425,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140AC1790 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSTValueRequestEvent_AutoLoadDoorRolloverEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140AC1790();
+    BSTEventSource_BSTValueRequestEvent_AutoLoadDoorRolloverEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140AC1790::LockedLists140AC1790() : flag(false)
+BSTEventSource_BSTValueRequestEvent_AutoLoadDoorRolloverEvent::BSTEventSource_BSTValueRequestEvent_AutoLoadDoorRolloverEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_ctor
@@ -9468,18 +9468,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140AC1800 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSTValueRequestEvent_HUDCommmandModeEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140AC1800();
+    BSTEventSource_BSTValueRequestEvent_HUDCommmandModeEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140AC1800::LockedLists140AC1800() : flag(false)
+BSTEventSource_BSTValueRequestEvent_HUDCommmandModeEvent::BSTEventSource_BSTValueRequestEvent_HUDCommmandModeEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDCommmandModeEvent_ctor
@@ -9511,18 +9511,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140AC1870 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSTValueRequestEvent_HUDReinitializedEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140AC1870();
+    BSTEventSource_BSTValueRequestEvent_HUDReinitializedEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140AC1870::LockedLists140AC1870() : flag(false)
+BSTEventSource_BSTValueRequestEvent_HUDReinitializedEvent::BSTEventSource_BSTValueRequestEvent_HUDReinitializedEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDReinitializedEvent_ctor
@@ -9554,18 +9554,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140AC18E0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSTValueRequestEvent_PickRefStateChangedEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140AC18E0();
+    BSTEventSource_BSTValueRequestEvent_PickRefStateChangedEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140AC18E0::LockedLists140AC18E0() : flag(false)
+BSTEventSource_BSTValueRequestEvent_PickRefStateChangedEvent::BSTEventSource_BSTValueRequestEvent_PickRefStateChangedEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_PickRefStateChangedEvent_ctor
@@ -9597,18 +9597,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140AC1950 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSTValueRequestEvent_CompanionMenuEnabled {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140AC1950();
+    BSTEventSource_BSTValueRequestEvent_CompanionMenuEnabled();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140AC1950::LockedLists140AC1950() : flag(false)
+BSTEventSource_BSTValueRequestEvent_CompanionMenuEnabled::BSTEventSource_BSTValueRequestEvent_CompanionMenuEnabled() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_CompanionMenuEnabled_ctor
@@ -9645,25 +9645,25 @@ struct BSSpinLock {
     };
 };
 
-struct Object {
-    Object* BSTEventSource_BSTValueRequestEvent_InventoryUpdateEvent_ctor();
+struct BSTEventSource_BSTValueRequestEvent_InventoryUpdateEvent {
+    BSTEventSource_BSTValueRequestEvent_InventoryUpdateEvent* BSTEventSource_BSTValueRequestEvent_InventoryUpdateEvent_ctor();
 
-    BSSpinLock  lock;    // 00
-    Array first;   // 08
-    Array second;  // 20
-    Array third;   // 38
-    bool            flag;    // 50
+    BSSpinLock  mLock;    // 00
+    Array pSinksA;   // 08
+    Array pPendingRegistersA;  // 20
+    Array pPendingUnregistersA;   // 38
+    bool            cNotifying;    // 50
 };
 
-Object* Object::BSTEventSource_BSTValueRequestEvent_InventoryUpdateEvent_ctor()
+BSTEventSource_BSTValueRequestEvent_InventoryUpdateEvent* BSTEventSource_BSTValueRequestEvent_InventoryUpdateEvent::BSTEventSource_BSTValueRequestEvent_InventoryUpdateEvent_ctor()
 {
-    lock.owningThread = 0;
-    lock.lockCount = 0;
-    lock.state;  // read back once
-    first.Array::Array();
-    second.Array::Array();
-    third.Array::Array();
-    flag = false;
+    mLock.owningThread = 0;
+    mLock.lockCount = 0;
+    mLock.state;  // read back once
+    pSinksA.Array::Array();
+    pPendingRegistersA.Array::Array();
+    pPendingUnregistersA.Array::Array();
+    cNotifying = false;
     return this;
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_InventoryUpdateEvent_ctor
@@ -9695,18 +9695,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140AC1A30 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140AC1A30();
+    BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140AC1A30::LockedLists140AC1A30() : flag(false)
+BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent::BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent_ctor
@@ -9738,18 +9738,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140AC1AA0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140AC1AA0();
+    BSTEventSource();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140AC1AA0::LockedLists140AC1AA0() : flag(false)
+BSTEventSource::BSTEventSource() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_ctor_QuickContainerStateRequiresUpdate
@@ -9781,18 +9781,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140AC1B10 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_InventoryUpdateEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140AC1B10();
+    BSTEventSource_InventoryUpdateEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140AC1B10::LockedLists140AC1B10() : flag(false)
+BSTEventSource_InventoryUpdateEvent::BSTEventSource_InventoryUpdateEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_InventoryUpdateEvent_ctor
@@ -9824,18 +9824,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140AC1B80 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_PipboyLightEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140AC1B80();
+    BSTEventSource_PipboyLightEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140AC1B80::LockedLists140AC1B80() : flag(false)
+BSTEventSource_PipboyLightEvent::BSTEventSource_PipboyLightEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_PipboyLightEvent_ctor
@@ -9867,18 +9867,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140AC1BF0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_PlayerCommandTypeEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140AC1BF0();
+    BSTEventSource_PlayerCommandTypeEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140AC1BF0::LockedLists140AC1BF0() : flag(false)
+BSTEventSource_PlayerCommandTypeEvent::BSTEventSource_PlayerCommandTypeEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_PlayerCommandTypeEvent_ctor
@@ -10012,12 +10012,12 @@ public: // members
     BSTValueEventSink_AutoLoadDoorRolloverEvent();
 
     SinkVtableSlot vtable;
-    uint8_t value[16];
+    uint8_t EventDataStruct_OptionalValue_AlignedBuffer[16];
     SinkFlag hasValue;
     uint8_t pad19[7];
-    SinkFlag pending;
+    SinkFlag EventDataStruct_EventReceived;
     uint8_t pad21[7];
-    SinkLock lock;
+    SinkLock DataLock;
 };
 
 // the value event source and the value request source this sink registers with, created on first use
@@ -10062,7 +10062,7 @@ struct HUDReinitializedEvent {
 template <class T>
 class BSTValueRequestEvent {
 public:
-    void* sink;
+    void* rValueEventSink;
 };
 
 // Event sink interface.  src: RTTI
@@ -10089,8 +10089,8 @@ public:
     BSTValueEventSink();
     virtual int ProcessEvent(const T& event, void* source);
 
-    BSTValueState<T> state;
-    ValueLock lock;
+    BSTValueState<T> EventDataStruct;
+    ValueLock DataLock;
 };
 
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent;
@@ -10115,7 +10115,7 @@ BSTValueEventSink<HUDReinitializedEvent>::BSTValueEventSink()
     BSTEventSource_HUDReinitializedEvent_RegisterSink(holder->source, this);
 
     BSTValueRequestEvent<HUDReinitializedEvent> request;
-    request.sink = this;
+    request.rValueEventSink = this;
     GlobalEventSourceHolder* requestHolder = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent;
     if (!requestHolder) {
         requestHolder = BSTGlobalEvent_EventSource_ctor_HUDReinitializedEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDReinitializedEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
@@ -10168,8 +10168,8 @@ private:
 
 struct EventSource
 {
-    uint32_t lockOwner;
-    uint32_t lockDepth;
+    uint32_t mLock_OwningThread;
+    uint32_t mLock_uiLockCount;
 };
 
 struct GlobalEventSource
@@ -10223,7 +10223,7 @@ public:
 template <class T>
 class BSTValueRequestEvent {
 public:
-    void* sink;
+    void* rValueEventSink;
 };
 
 // Event sink interface.  src: RTTI
@@ -10250,8 +10250,8 @@ public:
     BSTValueEventSink();
     virtual int ProcessEvent(const T& event, void* source);
 
-    BSTValueState<T> state;
-    ValueLock lock;
+    BSTValueState<T> EventDataStruct;
+    ValueLock DataLock;
 };
 
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled;
@@ -10276,7 +10276,7 @@ BSTValueEventSink<CompanionMenuEnabled>::BSTValueEventSink()
     BSTEventSource_CompanionMenuEnabled_RegisterSink(holder->source, this);
 
     BSTValueRequestEvent<CompanionMenuEnabled> request;
-    request.sink = this;
+    request.rValueEventSink = this;
     GlobalEventSourceHolder* requestHolder = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled;
     if (!requestHolder) {
         requestHolder = BSTGlobalEvent_EventSource_ctor_CompanionMenuEnabled(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CompanionMenuEnabled, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
@@ -10303,12 +10303,12 @@ public: // members
     BSTValueEventSink_InventoryUpdateEvent();
 
     SinkVtableSlot vtable;
-    uint8_t value[4];
+    uint8_t EventDataStruct_OptionalValue_AlignedBuffer[4];
     SinkFlag hasValue;
     uint8_t pad0d[3];
-    SinkFlag pending;
+    SinkFlag EventDataStruct_EventReceived;
     uint8_t pad11[3];
-    SinkLock lock;
+    SinkLock DataLock;
 };
 
 // the value event source and the value request source this sink registers with, created on first use
@@ -10354,7 +10354,7 @@ public:
 template <class T>
 class BSTValueRequestEvent {
 public:
-    void* sink;
+    void* rValueEventSink;
 };
 
 // Event sink interface.  src: RTTI
@@ -10390,9 +10390,9 @@ public:
     BSTValueEventSink();
     virtual int ProcessEvent(const T& event, void* source);
 
-    BSTValueState<T> state;
-    bool requested;
-    ValueLock lock;
+    BSTValueState<T> EventDataStruct_OptionalValue;
+    bool EventDataStruct_EventReceived;
+    ValueLock DataLock;
 };
 
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent;
@@ -10407,7 +10407,7 @@ void BSTEventSource_PlayerCommandTypeEvent_RegisterSink(void* source, BSTEventSi
 void BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent_Notify(void* source, BSTValueRequestEvent<PlayerCommandTypeEvent>* event);
 
 template <>
-BSTValueEventSink<PlayerCommandTypeEvent>::BSTValueEventSink() : requested(false)
+BSTValueEventSink<PlayerCommandTypeEvent>::BSTValueEventSink() : EventDataStruct_EventReceived(false)
 {
     GlobalEventSourceHolder* holder = BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent;
     if (!holder) {
@@ -10417,7 +10417,7 @@ BSTValueEventSink<PlayerCommandTypeEvent>::BSTValueEventSink() : requested(false
     BSTEventSource_PlayerCommandTypeEvent_RegisterSink(holder->source, this);
 
     BSTValueRequestEvent<PlayerCommandTypeEvent> request;
-    request.sink = this;
+    request.rValueEventSink = this;
     GlobalEventSourceHolder* requestHolder = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent;
     if (!requestHolder) {
         requestHolder = BSTGlobalEvent_EventSource_ctor_PlayerCommandTypeEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCommandTypeEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
@@ -10439,7 +10439,7 @@ public:
 template <class T>
 class BSTValueRequestEvent {
 public:
-    void* sink;
+    void* rValueEventSink;
 };
 
 // Event sink interface.  src: RTTI
@@ -10466,8 +10466,8 @@ public:
     BSTValueEventSink();
     virtual int ProcessEvent(const T& event, void* source);
 
-    BSTValueState<T> state;
-    ValueLock lock;
+    BSTValueState<T> EventDataStruct;
+    ValueLock DataLock;
 };
 
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateRequiresUpdate;
@@ -10492,7 +10492,7 @@ BSTValueEventSink<QuickContainerStateRequiresUpdate>::BSTValueEventSink()
     BSTEventSource_QuickContainerStateRequiresUpdate_RegisterSink(holder->source, this);
 
     BSTValueRequestEvent<QuickContainerStateRequiresUpdate> request;
-    request.sink = this;
+    request.rValueEventSink = this;
     GlobalEventSourceHolder* requestHolder = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateRequiresUpdate;
     if (!requestHolder) {
         requestHolder = BSTGlobalEvent_EventSource_ctor_QuickContainerStateRequiresUpdate(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_QuickContainerStateRequiresUpdate, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
@@ -10509,7 +10509,7 @@ namespace ns_BSTValueEventSink_RolloverSuppressedEvent_ctor {
 template <class T>
 class BSTValueRequestEvent {
 public:
-    void* sink;
+    void* rValueEventSink;
 };
 
 // Event sink interface.  src: RTTI
@@ -10536,8 +10536,8 @@ public:
     BSTValueEventSink();
     virtual int ProcessEvent(const T& event, void* source);
 
-    BSTValueState<T> state;
-    ValueLock lock;
+    BSTValueState<T> EventDataStruct;
+    ValueLock DataLock;
 };
 
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_RolloverSuppressedEvent;
@@ -10562,7 +10562,7 @@ BSTValueEventSink<RolloverSuppressedEvent>::BSTValueEventSink()
     BSTEventSource_RolloverSuppressedEvent_RegisterSink(holder->source, this);
 
     BSTValueRequestEvent<RolloverSuppressedEvent> request;
-    request.sink = this;
+    request.rValueEventSink = this;
     GlobalEventSourceHolder* requestHolder = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_RolloverSuppressedEvent;
     if (!requestHolder) {
         requestHolder = BSTGlobalEvent_EventSource_ctor_RolloverSuppressedEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_RolloverSuppressedEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
@@ -10595,7 +10595,7 @@ struct EventSink {
 
 struct EventSource : EventSink, PadBase {
     uint8_t pad_mid[0x2];
-    LockFields lock;
+    LockFields DataLock;
     EventSource();
 };
 
@@ -10634,7 +10634,7 @@ struct EventSink {
 
 struct EventSource : EventSink, PadBase {
     uint8_t pad_mid[0x2];
-    LockFields lock;
+    LockFields DataLock;
     EventSource();
 };
 
@@ -10673,7 +10673,7 @@ struct EventSink {
 
 struct EventSource : EventSink, PadBase {
     uint8_t pad_mid[0x7];
-    LockFields lock;
+    LockFields DataLock;
     EventSource();
 };
 
@@ -10767,28 +10767,28 @@ BSTValueEventSource<PlayerActivatePickRefEvent>::BSTValueEventSource() throw()
 namespace ns_BSTValueEventSink_BSTEventValueData_ctor_AutoLoadDoorRolloverEvent {
 extern "C" void BSFixedStringCS_ctor_2(void* self, void* other);
 
-struct BSTValueEventSink_BSTEventValueData_ctor_AutoLoadDoorRolloverEvent_Struct {
+struct BSTValueEventSink_AutoLoadDoorRolloverEvent_BSTEventValueData {
     uint32_t unk00;
     uint32_t unk04;
     uint32_t unk08;
     uint32_t unk0c;
-    uint8_t unk10;
+    uint8_t OptionalValue_hasValue;
     uint8_t unk11;
     uint8_t unk12;
     uint8_t unk13;
     uint32_t unk14;
-    uint8_t unk18;
+    uint8_t EventReceived;
 };
 
-extern "C" BSTValueEventSink_BSTEventValueData_ctor_AutoLoadDoorRolloverEvent_Struct* BSTValueEventSink_BSTEventValueData_ctor_AutoLoadDoorRolloverEvent(BSTValueEventSink_BSTEventValueData_ctor_AutoLoadDoorRolloverEvent_Struct* self, BSTValueEventSink_BSTEventValueData_ctor_AutoLoadDoorRolloverEvent_Struct* other)
+extern "C" BSTValueEventSink_AutoLoadDoorRolloverEvent_BSTEventValueData* BSTValueEventSink_BSTEventValueData_ctor_AutoLoadDoorRolloverEvent(BSTValueEventSink_AutoLoadDoorRolloverEvent_BSTEventValueData* self, BSTValueEventSink_AutoLoadDoorRolloverEvent_BSTEventValueData* other)
 {
-    self->unk10 = 0;
-    if (other->unk10 != 0) {
+    self->OptionalValue_hasValue = 0;
+    if (other->OptionalValue_hasValue != 0) {
         self->unk00 = other->unk00;
         BSFixedStringCS_ctor_2(&self->unk08, &other->unk08);
-        self->unk10 = 1;
+        self->OptionalValue_hasValue = 1;
     }
-    self->unk18 = other->unk18;
+    self->EventReceived = other->EventReceived;
     return self;
 }
 }   // namespace ns_BSTValueEventSink_BSTEventValueData_ctor_AutoLoadDoorRolloverEvent
@@ -11186,14 +11186,14 @@ struct HandleCountedObject20 {
 // src: reasoned name. An optional counted handle: the object and whether there is one.
 struct OptionalHandleRef {
     HandleCountedObject20* object;  // 00
-    bool present;                   // 08
+    bool hasValue;                   // 08
 };
 
 // src: reasoned name (one instance of an optional reset template). Drops the handle reference when one is held
 // (deleting the object at a zero count) and clears the flag.
 void BSTCachedCalculation_lambda_074410dc_dtor(OptionalHandleRef* optional)
 {
-    if (optional->present) {
+    if (optional->hasValue) {
         HandleCountedObject20* object = optional->object;
         if (object) {
             NiRefObject* part = &object->handlePart;
@@ -11201,7 +11201,7 @@ void BSTCachedCalculation_lambda_074410dc_dtor(OptionalHandleRef* optional)
                 part->DeleteThis();
             }
         }
-        optional->present = false;
+        optional->hasValue = false;
     }
 }
 }   // namespace ns_BSTCachedCalculation_lambda_074410dc_dtor
@@ -11227,14 +11227,14 @@ struct HandleCountedObject20 {
 // src: reasoned name. An optional counted handle: the object and whether there is one.
 struct OptionalHandleRef {
     HandleCountedObject20* object;  // 00
-    bool present;                   // 08
+    bool hasValue;                   // 08
 };
 
 // src: reasoned name (one instance of an optional reset template). Drops the handle reference when one is held
 // (deleting the object at a zero count) and clears the flag.
 void BSTCachedCalculation_lambda_18a986fe_dtor(OptionalHandleRef* optional)
 {
-    if (optional->present) {
+    if (optional->hasValue) {
         HandleCountedObject20* object = optional->object;
         if (object) {
             NiRefObject* part = &object->handlePart;
@@ -11242,7 +11242,7 @@ void BSTCachedCalculation_lambda_18a986fe_dtor(OptionalHandleRef* optional)
                 part->DeleteThis();
             }
         }
-        optional->present = false;
+        optional->hasValue = false;
     }
 }
 }   // namespace ns_BSTCachedCalculation_lambda_18a986fe_dtor
@@ -11304,14 +11304,14 @@ struct HandleCountedObject20 {
 // src: reasoned name. An optional counted handle: the object and whether there is one.
 struct OptionalHandleRef {
     HandleCountedObject20* object;  // 00
-    bool present;                   // 08
+    bool hasValue;                   // 08
 };
 
 // src: reasoned name (one instance of an optional reset template). Drops the handle reference when one is held
 // (deleting the object at a zero count) and clears the flag.
 void BSTCachedCalculation_lambda_38c007ce_dtor(OptionalHandleRef* optional)
 {
-    if (optional->present) {
+    if (optional->hasValue) {
         HandleCountedObject20* object = optional->object;
         if (object) {
             NiRefObject* part = &object->handlePart;
@@ -11319,7 +11319,7 @@ void BSTCachedCalculation_lambda_38c007ce_dtor(OptionalHandleRef* optional)
                 part->DeleteThis();
             }
         }
-        optional->present = false;
+        optional->hasValue = false;
     }
 }
 }   // namespace ns_BSTCachedCalculation_lambda_38c007ce_dtor
@@ -11333,15 +11333,15 @@ public:
     void BSTCachedCalculation_lambda_9752f469_dtor();
 
     char unk00[0x20];
-    bool held;  // 20
+    bool hasValue;  // 20
 };
 
 // Releases the resource if it is held and clears the flag.
 void HeldResource::BSTCachedCalculation_lambda_9752f469_dtor()
 {
-    if (held) {
+    if (hasValue) {
         MultiActivateManager_ButtonInfo_dtor();
-        held = false;
+        hasValue = false;
     }
 }
 }   // namespace ns_BSTCachedCalculation_lambda_9752f469_dtor
@@ -11367,14 +11367,14 @@ struct HandleCountedObject20 {
 // src: reasoned name. An optional counted handle: the object and whether there is one.
 struct OptionalHandleRef {
     HandleCountedObject20* object;  // 00
-    bool present;                   // 08
+    bool hasValue;                   // 08
 };
 
 // src: reasoned name (one instance of an optional reset template). Drops the handle reference when one is held
 // (deleting the object at a zero count) and clears the flag.
 void BSTCachedCalculation_lambda_ce70b206_dtor(OptionalHandleRef* optional)
 {
-    if (optional->present) {
+    if (optional->hasValue) {
         HandleCountedObject20* object = optional->object;
         if (object) {
             NiRefObject* part = &object->handlePart;
@@ -11382,7 +11382,7 @@ void BSTCachedCalculation_lambda_ce70b206_dtor(OptionalHandleRef* optional)
                 part->DeleteThis();
             }
         }
-        optional->present = false;
+        optional->hasValue = false;
     }
 }
 }   // namespace ns_BSTCachedCalculation_lambda_ce70b206_dtor
@@ -11402,19 +11402,19 @@ public:
 struct OptionalIntrusivePtrF10 {
     char unk00[8];
     TBO_InstanceData* object;  // 08
-    bool present;                    // 10
+    bool hasValue;                    // 10
 };
 
 // src: reasoned name (one instance of an optional reset template). Drops the counted reference when one is held
 // (deleting the object at zero) and clears the flag.
 void BSTCachedCalculation_lambda_d824e8ea_dtor(OptionalIntrusivePtrF10* optional)
 {
-    if (optional->present) {
+    if (optional->hasValue) {
         TBO_InstanceData* object = optional->object;
         if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
             delete object;
         }
-        optional->present = false;
+        optional->hasValue = false;
     }
 }
 }   // namespace ns_BSTCachedCalculation_lambda_d824e8ea_dtor
@@ -11440,14 +11440,14 @@ struct HandleCountedObject20 {
 // src: reasoned name. An optional counted handle: the object and whether there is one.
 struct OptionalHandleRef {
     HandleCountedObject20* object;  // 00
-    bool present;                   // 08
+    bool hasValue;                   // 08
 };
 
 // src: reasoned name (one instance of an optional reset template). Drops the handle reference when one is held
 // (deleting the object at a zero count) and clears the flag.
 void BSTCachedCalculation_lambda_eb92ed9c_dtor(OptionalHandleRef* optional)
 {
-    if (optional->present) {
+    if (optional->hasValue) {
         HandleCountedObject20* object = optional->object;
         if (object) {
             NiRefObject* part = &object->handlePart;
@@ -11455,7 +11455,7 @@ void BSTCachedCalculation_lambda_eb92ed9c_dtor(OptionalHandleRef* optional)
                 part->DeleteThis();
             }
         }
-        optional->present = false;
+        optional->hasValue = false;
     }
 }
 }   // namespace ns_BSTCachedCalculation_lambda_eb92ed9c_dtor
@@ -11467,20 +11467,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_HUDCommmandModeEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_HUDCommmandModeEvent_dtor(Object* object) {
+void BSTEventSource_HUDCommmandModeEvent_dtor(BSTEventSource_HUDCommmandModeEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11490,7 +11490,7 @@ void BSTEventSource_HUDCommmandModeEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11500,7 +11500,7 @@ void BSTEventSource_HUDCommmandModeEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11518,20 +11518,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_HUDReinitializedEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_HUDReinitializedEvent_dtor(Object* object) {
+void BSTEventSource_HUDReinitializedEvent_dtor(BSTEventSource_HUDReinitializedEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11541,7 +11541,7 @@ void BSTEventSource_HUDReinitializedEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11551,7 +11551,7 @@ void BSTEventSource_HUDReinitializedEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11569,20 +11569,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_BSTValueRequestEvent_AutoLoadDoorRolloverEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_dtor(Object* object) {
+void BSTEventSource_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_dtor(BSTEventSource_BSTValueRequestEvent_AutoLoadDoorRolloverEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11592,7 +11592,7 @@ void BSTEventSource_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_dtor(Object* 
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11602,7 +11602,7 @@ void BSTEventSource_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_dtor(Object* 
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11620,20 +11620,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_BSTValueRequestEvent_HUDCommmandModeEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_BSTValueRequestEvent_HUDCommmandModeEvent_dtor(Object* object) {
+void BSTEventSource_BSTValueRequestEvent_HUDCommmandModeEvent_dtor(BSTEventSource_BSTValueRequestEvent_HUDCommmandModeEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11643,7 +11643,7 @@ void BSTEventSource_BSTValueRequestEvent_HUDCommmandModeEvent_dtor(Object* objec
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11653,7 +11653,7 @@ void BSTEventSource_BSTValueRequestEvent_HUDCommmandModeEvent_dtor(Object* objec
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11671,20 +11671,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_BSTValueRequestEvent_HUDReinitializedEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_BSTValueRequestEvent_HUDReinitializedEvent_dtor(Object* object) {
+void BSTEventSource_BSTValueRequestEvent_HUDReinitializedEvent_dtor(BSTEventSource_BSTValueRequestEvent_HUDReinitializedEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11694,7 +11694,7 @@ void BSTEventSource_BSTValueRequestEvent_HUDReinitializedEvent_dtor(Object* obje
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11704,7 +11704,7 @@ void BSTEventSource_BSTValueRequestEvent_HUDReinitializedEvent_dtor(Object* obje
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11722,20 +11722,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_BSTValueRequestEvent_PickRefStateChangedEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_BSTValueRequestEvent_PickRefStateChangedEvent_dtor(Object* object) {
+void BSTEventSource_BSTValueRequestEvent_PickRefStateChangedEvent_dtor(BSTEventSource_BSTValueRequestEvent_PickRefStateChangedEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11745,7 +11745,7 @@ void BSTEventSource_BSTValueRequestEvent_PickRefStateChangedEvent_dtor(Object* o
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11755,7 +11755,7 @@ void BSTEventSource_BSTValueRequestEvent_PickRefStateChangedEvent_dtor(Object* o
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11773,20 +11773,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_BSTValueRequestEvent_CompanionMenuEnabled {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_BSTValueRequestEvent_CompanionMenuEnabled_dtor(Object* object) {
+void BSTEventSource_BSTValueRequestEvent_CompanionMenuEnabled_dtor(BSTEventSource_BSTValueRequestEvent_CompanionMenuEnabled* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11796,7 +11796,7 @@ void BSTEventSource_BSTValueRequestEvent_CompanionMenuEnabled_dtor(Object* objec
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11806,7 +11806,7 @@ void BSTEventSource_BSTValueRequestEvent_CompanionMenuEnabled_dtor(Object* objec
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11824,20 +11824,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_BSTValueRequestEvent_InventoryUpdateEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_BSTValueRequestEvent_InventoryUpdateEvent_dtor(Object* object) {
+void BSTEventSource_BSTValueRequestEvent_InventoryUpdateEvent_dtor(BSTEventSource_BSTValueRequestEvent_InventoryUpdateEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11847,7 +11847,7 @@ void BSTEventSource_BSTValueRequestEvent_InventoryUpdateEvent_dtor(Object* objec
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11857,7 +11857,7 @@ void BSTEventSource_BSTValueRequestEvent_InventoryUpdateEvent_dtor(Object* objec
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11875,20 +11875,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent_dtor(Object* object) {
+void BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent_dtor(BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11898,7 +11898,7 @@ void BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent_dtor(Object* obj
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11908,7 +11908,7 @@ void BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent_dtor(Object* obj
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11926,20 +11926,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_dtor_QuickContainerStateRequiresUpdate(Object* object) {
+void BSTEventSource_dtor_QuickContainerStateRequiresUpdate(BSTEventSource* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11949,7 +11949,7 @@ void BSTEventSource_dtor_QuickContainerStateRequiresUpdate(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11959,7 +11959,7 @@ void BSTEventSource_dtor_QuickContainerStateRequiresUpdate(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -11977,20 +11977,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_InventoryUpdateEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_InventoryUpdateEvent_dtor(Object* object) {
+void BSTEventSource_InventoryUpdateEvent_dtor(BSTEventSource_InventoryUpdateEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -12000,7 +12000,7 @@ void BSTEventSource_InventoryUpdateEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -12010,7 +12010,7 @@ void BSTEventSource_InventoryUpdateEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -12028,20 +12028,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_PipboyLightEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_PipboyLightEvent_dtor(Object* object) {
+void BSTEventSource_PipboyLightEvent_dtor(BSTEventSource_PipboyLightEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -12051,7 +12051,7 @@ void BSTEventSource_PipboyLightEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -12061,7 +12061,7 @@ void BSTEventSource_PipboyLightEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -12079,20 +12079,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_PlayerCommandTypeEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_PlayerCommandTypeEvent_dtor(Object* object) {
+void BSTEventSource_PlayerCommandTypeEvent_dtor(BSTEventSource_PlayerCommandTypeEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -12102,7 +12102,7 @@ void BSTEventSource_PlayerCommandTypeEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -12112,7 +12112,7 @@ void BSTEventSource_PlayerCommandTypeEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -12178,22 +12178,22 @@ public:
 };
 
 // src: reasoned name. An optional intrusively counted pointer at +8 with its flag at +0x10.
-struct OptionalIntrusivePtrF10 {
+struct BSTOptional_BGSObjectInstance {
     char unk00[8];
     TBO_InstanceData* object;  // 08
-    bool present;                    // 10
+    bool hasValue;                    // 10
 };
 
 // src: reasoned name (one instance of an optional reset template). Drops the counted reference when one is held
 // (deleting the object at zero) and clears the flag.
-void BSTOptional_BGSObjectInstance_dtor(OptionalIntrusivePtrF10* optional)
+void BSTOptional_BGSObjectInstance_dtor(BSTOptional_BGSObjectInstance* optional)
 {
-    if (optional->present) {
+    if (optional->hasValue) {
         TBO_InstanceData* object = optional->object;
         if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
             delete object;
         }
-        optional->present = false;
+        optional->hasValue = false;
     }
 }
 }   // namespace ns_BSTOptional_BGSObjectInstance_dtor
@@ -12236,7 +12236,7 @@ struct BSTValueEventSink {
     void* vtable;
     uint64_t unk08;
     uint8_t unk10[8];
-    uint8_t flag18;
+    uint8_t EventDataStruct_OptionalValue_hasValue;
 };
 
 extern "C" void BSTValueEventSink_AutoLoadDoorRolloverEvent_dtor(BSTValueEventSink* self)
@@ -12246,9 +12246,9 @@ extern "C" void BSTValueEventSink_AutoLoadDoorRolloverEvent_dtor(BSTValueEventSi
     if (p != nullptr) {
         BSTEventSource_AutoLoadDoorRolloverEvent_UnregisterSink(reinterpret_cast<uint8_t*>(p) + 0x10, self);
     }
-    if (self->flag18 != 0) {
+    if (self->EventDataStruct_OptionalValue_hasValue != 0) {
         BSFixedStringCS_dtor(&self->unk10);
-        self->flag18 = 0;
+        self->EventDataStruct_OptionalValue_hasValue = 0;
     }
     self->vtable = &BSTEventSink_AutoLoadDoorRolloverEvent_vftable;
 }
@@ -12259,7 +12259,7 @@ namespace ns_BSTValueEventSink_HUDReinitializedEvent_dtor {
 // BSTValueEventSink<HUDReinitializedEvent>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_HUDReinitializedEvent {
     const void* const* vtable;
-    bool value;
+    bool EventDataStruct_OptionalValue_AlignedBuffer;
     bool hasValue;
 };
 
@@ -12291,7 +12291,7 @@ namespace ns_BSTValueEventSink_PickRefStateChangedEvent_dtor {
 // BSTValueEventSink<PickRefStateChangedEvent>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_PickRefStateChangedEvent {
     const void* const* vtable;
-    bool value;
+    bool EventDataStruct_OptionalValue_AlignedBuffer;
     bool hasValue;
 };
 
@@ -12323,7 +12323,7 @@ namespace ns_BSTValueEventSink_CompanionMenuEnabled_dtor {
 // BSTValueEventSink<CompanionMenuEnabled>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_CompanionMenuEnabled {
     const void* const* vtable;
-    bool value;
+    bool EventDataStruct_OptionalValue_AlignedBuffer;
     bool hasValue;
 };
 
@@ -12355,7 +12355,7 @@ namespace ns_BSTValueEventSink_InventoryUpdateEvent_dtor {
 // BSTValueEventSink<InventoryUpdateEvent>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_InventoryUpdateEvent {
     const void* const* vtable;
-    uint32_t value;
+    uint32_t EventDataStruct_OptionalValue_AlignedBuffer;
     bool hasValue;
 };
 
@@ -12387,7 +12387,7 @@ namespace ns_BSTValueEventSink_PlayerCommandTypeEvent_dtor {
 // BSTValueEventSink<PlayerCommandTypeEvent>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_PlayerCommandTypeEvent {
     const void* const* vtable;
-    uint32_t value;
+    uint32_t EventDataStruct_OptionalValue_AlignedBuffer;
     bool hasValue;
 };
 
@@ -12419,7 +12419,7 @@ namespace ns_BSTValueEventSink_QuickContainerStateRequiresUpdate_dtor {
 // BSTValueEventSink<QuickContainerStateRequiresUpdate>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_QuickContainerStateRequiresUpdate {
     const void* const* vtable;
-    bool value;
+    bool EventDataStruct_OptionalValue_AlignedBuffer;
     bool hasValue;
 };
 
@@ -12451,7 +12451,7 @@ namespace ns_BSTValueEventSink_RolloverSuppressedEvent_dtor {
 // BSTValueEventSink<RolloverSuppressedEvent>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_RolloverSuppressedEvent {
     const void* const* vtable;
-    bool value;
+    bool EventDataStruct_OptionalValue_AlignedBuffer;
     bool hasValue;
 };
 
@@ -12521,9 +12521,9 @@ public:
     ~BSTValueEventSource();
     uint32_t ProcessEvent(const BSTValueRequestEvent<Event>& event, BSTEventSource<BSTValueRequestEvent<Event>>* source);
 
-    OptionalSourceValue<Event> value;  // 08
+    OptionalSourceValue<Event> OptionalValue;  // 08
     char pad0A[2];                     // 0A
-    BSSpinLock lock;                   // 0C
+    BSSpinLock DataLock;                   // 0C
 };
 
 // src: RTTI (HUDCommmandModeEvent): the event; its value is one byte.
@@ -12544,8 +12544,8 @@ __forceinline BSTValueEventSource<HUDCommmandModeEvent>::~BSTValueEventSource()
         BSTEventSource_BSTValueRequestEvent_HUDCommmandModeEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDCommmandModeEvent->eventSource, this);
     }
     {
-        BSAutoSpinLock locker(&lock);
-        value.Reset();
+        BSAutoSpinLock locker(&DataLock);
+        OptionalValue.Reset();
         BSTValueEventSource_HUDCommmandModeEvent_BroadcastEvent(this);
     }
 }
@@ -12600,9 +12600,9 @@ public:
     ~BSTValueEventSource();
     uint32_t ProcessEvent(const BSTValueRequestEvent<Event>& event, BSTEventSource<BSTValueRequestEvent<Event>>* source);
 
-    OptionalSourceValue<Event> value;  // 08
+    OptionalSourceValue<Event> OptionalValue;  // 08
     char pad0A[2];                     // 0A
-    BSSpinLock lock;                   // 0C
+    BSSpinLock DataLock;                   // 0C
 };
 
 extern BSTValueEventSourceSingleton<BSTValueRequestEvent<HUDRolloverIsCrime>>* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverIsCrime;  // where requests come from
@@ -12618,8 +12618,8 @@ __forceinline BSTValueEventSource<HUDRolloverIsCrime>::~BSTValueEventSource()
         BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime_UnregisterSink(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverIsCrime->eventSource, this);
     }
     {
-        BSAutoSpinLock locker(&lock);
-        value.Reset();
+        BSAutoSpinLock locker(&DataLock);
+        OptionalValue.Reset();
         BSTValueEventSource_HUDRolloverIsCrime_BroadcastEvent(this);
     }
 }
@@ -12956,7 +12956,7 @@ struct EventSourcePlayerCommand
 {
     const void* vftable;         // 0x00  BSTEventSink<KillSDMEvent> vftable
     char singletonPad[8];        // 0x08  BSTSingletonSDM empty base
-    char eventSourceBase[8];     // 0x10  BSTEventSource<BSTValueRequestEvent<PlayerCommandTypeEvent>>
+    char mLock[8];     // 0x10  BSTEventSource<BSTValueRequestEvent<PlayerCommandTypeEvent>>
 };
 
 // BSTGlobalEvent::EventSource<...>::vftable  // src: PDB 1.10.155
@@ -12970,7 +12970,7 @@ void BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent_dtor(void* aThis
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCommandTypeEvent>>::~EventSource  // src: PDB 1.10.155
 void BSTGlobalEvent_EventSource_dtor_PlayerCommandTypeEvent(EventSourcePlayerCommand* this_)
 {
-    BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent_dtor(&this_->eventSourceBase);
+    BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent_dtor(&this_->mLock);
     this_->vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent = 0;
 }
@@ -13057,15 +13057,15 @@ public:
     void* unk00;                // 00
     EmbeddedResource resource;  // 08
     char unk09[7];
-    bool held;  // 10
+    bool OptionalValue_hasValue;  // 10
 };
 
 // Releases the resource if it is held and clears the flag.
 void ResourceOwner::BSTValueEventSink_BSTEventValueData_dtor_AutoLoadDoorRolloverEvent()
 {
-    if (held) {
+    if (OptionalValue_hasValue) {
         resource.BSFixedStringCS_dtor();
-        held = false;
+        OptionalValue_hasValue = false;
     }
 }
 
@@ -13133,9 +13133,9 @@ uint64_t BSTOptional_AutoLoadDoorRolloverData_operator_assign(uint64_t self, uin
 namespace ns_BSTOptional_BGSLocalizedString_operator_assign {
 // An optional interned string: the string and a "has value" flag.
 // src: reasoned name (bnet Optional<BSFixedString>)
-struct OptionalString {
+struct BSTOptional_BGSLocalizedString {
     void* m_pValue;             // 0x00
-    bool m_bHasValue;           // 0x08
+    bool hasValue;           // 0x08
 };
 
 // Replaces the contents with another string's (both present).  src: traced callee
@@ -13149,25 +13149,25 @@ extern "C" void BSFixedStringCS_dtor(void* self);
 
 // Assigns another optional string, building, replacing or clearing the value.
 // src: reasoned name
-OptionalString* BSTOptional_BGSLocalizedString_operator_assign(OptionalString* self, const OptionalString* arRHS)
+BSTOptional_BGSLocalizedString* BSTOptional_BGSLocalizedString_operator_assign(BSTOptional_BGSLocalizedString* self, const BSTOptional_BGSLocalizedString* arRHS)
 {
     if (arRHS == self)
         return self;
 
-    if (arRHS->m_bHasValue)
+    if (arRHS->hasValue)
     {
-        if (self->m_bHasValue)
+        if (self->hasValue)
             BSFixedStringCS_operator_assign(&self->m_pValue, &arRHS->m_pValue);
         else
         {
             BSFixedStringCS_ctor_2(&self->m_pValue, &arRHS->m_pValue);
-            self->m_bHasValue = true;
+            self->hasValue = true;
         }
     }
-    else if (self->m_bHasValue)
+    else if (self->hasValue)
     {
         BSFixedStringCS_dtor(&self->m_pValue);
-        self->m_bHasValue = false;
+        self->hasValue = false;
     }
 
     return self;
@@ -13190,28 +13190,28 @@ layout::AutoLoadDoorRolloverData* AutoLoadDoorRolloverData_operator_assign(layou
 namespace ns_BSTValueEventSink_BSTEventValueData_operator_assign {
 extern "C" void BSTOptional_ViewCasterUpdateData_SetValue(void* self);
 
-struct Cls {
+struct BSTValueEventSink_ViewCasterUpdateEvent_BSTEventValueData {
     uint8_t unk00[0x30];
     uint8_t b30;
     uint8_t unk31[0x7];
-    uint8_t b38;
+    uint8_t OptionalValue_hasValue;
     uint8_t unk39[0x7];
-    uint8_t b40;
+    uint8_t EventReceived;
 };
 
-extern "C" Cls* BSTValueEventSink_BSTEventValueData_operator_assign(Cls* self, Cls* other)
+extern "C" BSTValueEventSink_ViewCasterUpdateEvent_BSTEventValueData* BSTValueEventSink_BSTEventValueData_operator_assign(BSTValueEventSink_ViewCasterUpdateEvent_BSTEventValueData* self, BSTValueEventSink_ViewCasterUpdateEvent_BSTEventValueData* other)
 {
     if (other != self) {
-        if (other->b38 != 0) {
+        if (other->OptionalValue_hasValue != 0) {
             BSTOptional_ViewCasterUpdateData_SetValue(self);
-        } else if (self->b38 != 0) {
+        } else if (self->OptionalValue_hasValue != 0) {
             if (self->b30 != 0) {
                 self->b30 = 0;
             }
-            self->b38 = 0;
+            self->OptionalValue_hasValue = 0;
         }
     }
-    self->b40 = other->b40;
+    self->EventReceived = other->EventReceived;
     return self;
 }
 }   // namespace ns_BSTValueEventSink_BSTEventValueData_operator_assign
@@ -13219,21 +13219,21 @@ extern "C" Cls* BSTValueEventSink_BSTEventValueData_operator_assign(Cls* self, C
 // @f4 0x140ac5ef0  bscore/bsstring.h:560
 namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_eq_HUDRolloverModel {
 // A holder whose first member is the character data.  src: reasoned name
-struct StringHolder {
-    const char* data;   // +0x00
+struct BSStringT_char_1 {
+    const char* pString;   // +0x00
 };
 
 
 // Tells whether the holder's string equals the given text, ignoring case.
 // A null argument only matches a holder with no string.
-bool BSStringT_char_1_DynamicMemoryManagementPol_operator_eq(StringHolder* self, const char* apString)
+bool BSStringT_char_1_DynamicMemoryManagementPol_operator_eq(BSStringT_char_1* self, const char* apString)
 {
     int diff = 0;
-    const char* text = self->data ? self->data : "";
+    const char* text = self->pString ? self->pString : "";
     if (apString != NULL)
         diff = _stricmp(text, apString);
     else
-        diff = (self->data != NULL);
+        diff = (self->pString != NULL);
 
     return diff == 0;
 }
@@ -13248,8 +13248,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -13261,10 +13261,10 @@ uint8_t HUDRolloverModel_lambda_06ab170b_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_06ab170b_operator_call()
 {
-    if (!ready) {
-        value = HUDRolloverModel_lambda_06ab170b_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDRolloverModel_lambda_06ab170b_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -13360,10 +13360,10 @@ extern "C" void* UIUtils_GetHUDTextForCommandOnTarget(uint32_t value, void* sour
 
 struct LazyCache
 {
-    uint32_t m_uValue;   // 0x00
-    uint8_t m_bReady;    // 0x04
+    uint32_t AlignedBuffer;   // 0x00
+    uint8_t hasValue;    // 0x04
     uint8_t m_auGap05[3];
-    void* m_pGlobal;     // 0x08
+    void* Functor;     // 0x08
 };
 
 struct SourcePayload
@@ -13392,13 +13392,13 @@ CachedTarget* BSTCachedCalculation_lambda_0ce233d3_operator_call(CachedTarget* s
         SourcePayload* payload = (SourcePayload*)BSTCachedCalculation_lambda_074410dc_operator_call(self->m_pSource);
         void* source = payload->m_pField0;
         LazyCache* cache = self->m_pCache;
-        if (!cache->m_bReady)
+        if (!cache->hasValue)
         {
-            cache->m_uValue = HUDRolloverModel_lambda_6145f1ed_operator_call(&cache->m_pGlobal);
-            if (!cache->m_bReady)
-                cache->m_bReady = 1;
+            cache->AlignedBuffer = HUDRolloverModel_lambda_6145f1ed_operator_call(&cache->Functor);
+            if (!cache->hasValue)
+                cache->hasValue = 1;
         }
-        self->m_pField0 = UIUtils_GetHUDTextForCommandOnTarget(cache->m_uValue, source);
+        self->m_pField0 = UIUtils_GetHUDTextForCommandOnTarget(cache->AlignedBuffer, source);
         if (!self->m_bReady)
             self->m_bReady = 1;
         result = self;
@@ -13410,15 +13410,15 @@ CachedTarget* BSTCachedCalculation_lambda_0ce233d3_operator_call(CachedTarget* s
 // @f4 0x140ac6590  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_13823755_operator_call {
 // src: RTTI
-struct FlagSource
+struct Actor
 {
     char pad0[0x43C];
-    unsigned int m_uiFlags;  // +0x43C
+    unsigned int uiFlags;  // +0x43C
 };
 
 struct CachedSource
 {
-    FlagSource* m_pValue;    // +0x00
+    Actor* m_pValue;    // +0x00
     unsigned char m_bReady;  // +0x08
     char pad09[7];           // +0x09
     void* m_pOwner;          // +0x10
@@ -13433,7 +13433,7 @@ struct CachedFlag
 };
 
 void** BSTCachedCalculation_lambda_074410dc_operator_call(void* owner);
-FlagSource* GetAsActor_TESForm(void* item);
+Actor* GetAsActor_TESForm(void* item);
 
 CachedFlag* BSTCachedCalculation_lambda_13823755_operator_call(CachedFlag* self)
 {
@@ -13446,7 +13446,7 @@ CachedFlag* BSTCachedCalculation_lambda_13823755_operator_call(CachedFlag* self)
             if (!source->m_bReady)
                 source->m_bReady = 1;
         }
-        self->m_bValue = (unsigned char)((source->m_pValue->m_uiFlags >> 1) & 1);
+        self->m_bValue = (unsigned char)((source->m_pValue->uiFlags >> 1) & 1);
         if (!self->m_bReady)
             self->m_bReady = 1;
     }
@@ -13521,29 +13521,29 @@ struct Optional
 {
 	void Assign(const T& a_value)
 	{
-		if (has) {
-			value = a_value;
+		if (hasValue) {
+			AlignedBuffer = a_value;
 		} else {
-			new (&value) T(a_value);
-			has = true;
+			new (&AlignedBuffer) T(a_value);
+			hasValue = true;
 		}
 	}
 
-	T    value;
-	bool has;
+	T    AlignedBuffer;
+	bool hasValue;
 };
 
 void* FindEntryInType35Collection(void* a_collection);
 
-struct CollectionOwner
+struct TESObjectREFR
 {
 	uint8_t unk000[0x100];
-	void*   collection;  // 100
+	void*   spExtraList;  // 100
 };
 
 struct OwnerSource
 {
-	CollectionOwner** BSTCachedCalculation_lambda_074410dc_operator_call();
+	TESObjectREFR** BSTCachedCalculation_lambda_074410dc_operator_call();
 };
 
 struct LazyHasEntry
@@ -13552,14 +13552,14 @@ struct LazyHasEntry
 
 	Optional<bool> cache;   // 00
 	uint8_t        pad02[6];
-	OwnerSource*   source;  // 08
+	OwnerSource*   Functor;  // 08
 };
 
 const bool& LazyHasEntry::BSTCachedCalculation_lambda_18519540_operator_call()
 {
-	if (!cache.has)
-		cache.Assign(*source->BSTCachedCalculation_lambda_074410dc_operator_call() && FindEntryInType35Collection((*source->BSTCachedCalculation_lambda_074410dc_operator_call())->collection));
-	return cache.value;
+	if (!cache.hasValue)
+		cache.Assign(*Functor->BSTCachedCalculation_lambda_074410dc_operator_call() && FindEntryInType35Collection((*Functor->BSTCachedCalculation_lambda_074410dc_operator_call())->spExtraList));
+	return cache.AlignedBuffer;
 }
 }   // namespace ns_BSTCachedCalculation_lambda_18519540_operator_call
 
@@ -13567,7 +13567,7 @@ const bool& LazyHasEntry::BSTCachedCalculation_lambda_18519540_operator_call()
 namespace ns_BSTCachedCalculation_lambda_18a986fe_operator_call {
 struct Object;
 struct Object2;
-struct Object3;
+struct ViewCasterData;
 struct Object4;
 struct Object5;
 struct NiRefObject;
@@ -13589,9 +13589,9 @@ struct Object2
     void* m8;
 };
 
-struct Object3
+struct ViewCasterData
 {
-    int m0;
+    int hActivatePickRef;
 };
 
 struct Object4
@@ -13623,14 +13623,14 @@ struct Object7
 };
 
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, void*);
-Object3* BSTCachedCalculation_lambda_e27444fe_operator_call(void*);
+ViewCasterData* BSTCachedCalculation_lambda_e27444fe_operator_call(void*);
 
 Object* BSTCachedCalculation_lambda_18a986fe_operator_call(Object* apArg1)
 {
     Object4* tmp;
     void* value4;
     Object2* value;
-    Object3* result;
+    ViewCasterData* result;
     void* result2;
     Object5* value7;
     void* value6;
@@ -13650,11 +13650,11 @@ Object* BSTCachedCalculation_lambda_18a986fe_operator_call(Object* apArg1)
             result = BSTCachedCalculation_lambda_e27444fe_operator_call(apArg1->m10->m8);
             if (value->m4 != 0)
             {
-                value->m0 = result->m0;
+                value->m0 = result->hActivatePickRef;
             }
             else
             {
-                value->m0 = result->m0;
+                value->m0 = result->hActivatePickRef;
                 value->m4 = 1;
             }
             value4 = value;
@@ -13880,8 +13880,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -13893,10 +13893,10 @@ uint8_t HUDRolloverModel_lambda_235c8588_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_235c8588_operator_call()
 {
-    if (!ready) {
-        value = HUDRolloverModel_lambda_235c8588_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDRolloverModel_lambda_235c8588_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -13911,8 +13911,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -13924,10 +13924,10 @@ uint8_t HUDRolloverModel_lambda_27307e64_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_27307e64_operator_call()
 {
-    if (!ready) {
-        value = HUDRolloverModel_lambda_27307e64_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDRolloverModel_lambda_27307e64_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -14025,8 +14025,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -14038,10 +14038,10 @@ uint8_t HUDRolloverModel_lambda_2d8a3232_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_2d8a3232_operator_call()
 {
-    if (!ready) {
-        value = HUDRolloverModel_lambda_2d8a3232_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDRolloverModel_lambda_2d8a3232_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -14092,8 +14092,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -14105,10 +14105,10 @@ uint8_t HUDRolloverModel_lambda_33556d3a_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_33556d3a_operator_call()
 {
-    if (!ready) {
-        value = HUDRolloverModel_lambda_33556d3a_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDRolloverModel_lambda_33556d3a_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -14123,8 +14123,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -14136,10 +14136,10 @@ uint8_t HUDRolloverModel_lambda_33a57347_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_33a57347_operator_call()
 {
-    if (!ready) {
-        value = HUDRolloverModel_lambda_33a57347_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDRolloverModel_lambda_33a57347_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -14154,8 +14154,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -14167,10 +14167,10 @@ uint8_t HUDRolloverModel_lambda_34357358_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_34357358_operator_call()
 {
-    if (!ready) {
-        value = HUDRolloverModel_lambda_34357358_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDRolloverModel_lambda_34357358_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -14183,9 +14183,9 @@ unsigned int HUDRolloverModel_lambda_b5fa5026_operator_call(void* source);
 
 // An entry with a lazily computed value and its initialized flag.
 struct TheType {
-    unsigned int field00;       // +0x00
-    bool field04;               // +0x04
-    void* field08;              // +0x08
+    unsigned int AlignedBuffer;       // +0x00
+    bool hasValue;               // +0x04
+    void* Functor;              // +0x08
 
     TheType* BSTCachedCalculation_lambda_37e35637_operator_call();
 };
@@ -14193,10 +14193,10 @@ struct TheType {
 // Computes the value on first use (the worker may recursively set the flag), stores it,
 // marks the entry initialized unless the recursive path already did, and returns the entry.
 TheType* TheType::BSTCachedCalculation_lambda_37e35637_operator_call() {
-    if (field04 == 0) {
-        field00 = HUDRolloverModel_lambda_b5fa5026_operator_call(field08);
-        if (field04 == 0) {
-            field04 = 1;
+    if (hasValue == 0) {
+        AlignedBuffer = HUDRolloverModel_lambda_b5fa5026_operator_call(Functor);
+        if (hasValue == 0) {
+            hasValue = 1;
         }
     }
     return this;
@@ -14212,8 +14212,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -14225,10 +14225,10 @@ uint8_t HUDRolloverModel_lambda_38a82a0e_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_38a82a0e_operator_call()
 {
-    if (!ready) {
-        value = HUDRolloverModel_lambda_38a82a0e_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDRolloverModel_lambda_38a82a0e_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -14236,11 +14236,11 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_38a82a0e_operator_call()
 
 // @f4 0x140ac6f80  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_38c007ce_operator_call {
-struct Lookup
+struct ViewCasterData
 {
     uint32_t dummy08;
     uint32_t pad04;
-    int id;
+    int hTelekinesisPickRef;
 };
 
 struct Source
@@ -14274,12 +14274,12 @@ struct Cache
     Source* source;   // 0x10
 };
 
-Lookup* BSTCachedCalculation_lambda_e27444fe_operator_call(void* provider);
+ViewCasterData* BSTCachedCalculation_lambda_e27444fe_operator_call(void* provider);
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const int& id, Resolved** result);
 inline const int& Source::Get()
 {
     if (!cachedValid)
-        Assign(BSTCachedCalculation_lambda_e27444fe_operator_call(provider)->id);
+        Assign(BSTCachedCalculation_lambda_e27444fe_operator_call(provider)->hTelekinesisPickRef);
     return cachedValue;
 }
 
@@ -14341,8 +14341,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -14354,10 +14354,10 @@ uint8_t HUDRolloverModel_lambda_3aaf97cb_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_3aaf97cb_operator_call()
 {
-    if (!ready) {
-        value = HUDRolloverModel_lambda_3aaf97cb_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDRolloverModel_lambda_3aaf97cb_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -14408,8 +14408,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -14421,10 +14421,10 @@ uint8_t HUDRolloverModel_lambda_3e3c1b40_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_3e3c1b40_operator_call()
 {
-    if (!ready) {
-        value = HUDRolloverModel_lambda_3e3c1b40_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDRolloverModel_lambda_3e3c1b40_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -14475,8 +14475,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -14488,10 +14488,10 @@ uint8_t HUDRolloverModel_lambda_46d9b811_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_46d9b811_operator_call()
 {
-    if (!ready) {
-        value = HUDRolloverModel_lambda_46d9b811_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDRolloverModel_lambda_46d9b811_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -14522,14 +14522,14 @@ uint64_t BSTCachedCalculation_lambda_47efb7d6_operator_call(uint64_t self)
 // @f4 0x140ac7200  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_4a847f2b_operator_call {
 // src: reasoned name. The record the lookup returns; its byte at +0x8 is cached.
-struct CachedByteSourceRecord8 {
+struct BSTOptional_BGSLocalizedString {
     char unk00[0x8];
-    uint8_t value;   // 8
+    uint8_t hasValue;   // 8
 };
 
 class CachedByteKey;
 
-CachedByteSourceRecord8* BSTCachedCalculation_lambda_2a81b530_operator_call(CachedByteKey* key);  // the record for the key
+BSTOptional_BGSLocalizedString* BSTCachedCalculation_lambda_2a81b530_operator_call(CachedByteKey* key);  // the record for the key
 
 // src: reasoned name. A byte cached on first use from the record of the key at +8.
 struct LookupCachedByte {
@@ -14555,7 +14555,7 @@ inline void AssignLookupCachedByte(LookupCachedByte* cache, uint8_t value)
 LookupCachedByte* BSTCachedCalculation_lambda_4a847f2b_operator_call(LookupCachedByte* cache)
 {
     if (!cache->present) {
-        AssignLookupCachedByte(cache, BSTCachedCalculation_lambda_2a81b530_operator_call(cache->key)->value);
+        AssignLookupCachedByte(cache, BSTCachedCalculation_lambda_2a81b530_operator_call(cache->key)->hasValue);
     }
     return cache;
 }
@@ -14570,8 +14570,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -14583,10 +14583,10 @@ uint8_t HUDRolloverModel_lambda_4fb85a08_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_4fb85a08_operator_call()
 {
-    if (!ready) {
-        value = HUDRolloverModel_lambda_4fb85a08_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDRolloverModel_lambda_4fb85a08_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -14637,8 +14637,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -14650,10 +14650,10 @@ uint8_t HUDRolloverModel_lambda_51191e85_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_51191e85_operator_call()
 {
-    if (!ready) {
-        value = HUDRolloverModel_lambda_51191e85_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDRolloverModel_lambda_51191e85_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -14777,19 +14777,19 @@ struct Lazy
 {
     Lazy* BSTCachedCalculation_lambda_5a1c4b39_operator_call();
 
-    bool value;             // 0x00
-    bool initialized;       // 0x01
+    bool AlignedBuffer;             // 0x00
+    bool hasValue;       // 0x01
     char pad02[6];
     Source source;    // 0x08
 };
 
 Lazy* Lazy::BSTCachedCalculation_lambda_5a1c4b39_operator_call()
 {
-    if (!initialized)
+    if (!hasValue)
     {
-        value = HUDRolloverModel_lambda_5a1c4b39_operator_call(&source);
-        if (!initialized)
-            initialized = true;
+        AlignedBuffer = HUDRolloverModel_lambda_5a1c4b39_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -14797,37 +14797,37 @@ Lazy* Lazy::BSTCachedCalculation_lambda_5a1c4b39_operator_call()
 
 // @f4 0x140ac7440  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_5a817c84_operator_call {
-struct CachedValue
+struct BSTValueEventSink_CompanionMenuEnabled_BSTEventValueData
 {
-    uint8_t value;
-    uint8_t valid;
+    uint8_t OptionalValue_AlignedBuffer;
+    uint8_t OptionalValue_hasValue;
 };
 
 struct CalculationCache
 {
-    bool value;
-    uint8_t initialized;
+    bool AlignedBuffer;
+    uint8_t hasValue;
     uint8_t pad02[0x6];
-    void* source;
+    void* Functor;
 };
 
-extern "C" CachedValue* BSTCachedCalculation_lambda_28436c97_operator_call(void* source);
+extern "C" BSTValueEventSink_CompanionMenuEnabled_BSTEventValueData* BSTCachedCalculation_lambda_28436c97_operator_call(void* source);
 
 // src: PC_PDB_2019 0x140ac7440
 bool& BSTCachedCalculation_lambda_5a817c840c9f9d8a8a0880b297b4e4ed_operator(CalculationCache* obj)
 {
-    if (obj->initialized == 0)
+    if (obj->hasValue == 0)
     {
         bool result;
-        if (BSTCachedCalculation_lambda_28436c97_operator_call(obj->source)->valid != 0 && BSTCachedCalculation_lambda_28436c97_operator_call(obj->source)->value != 0)
+        if (BSTCachedCalculation_lambda_28436c97_operator_call(obj->Functor)->OptionalValue_hasValue != 0 && BSTCachedCalculation_lambda_28436c97_operator_call(obj->Functor)->OptionalValue_AlignedBuffer != 0)
             result = true;
         else
             result = false;
-        obj->value = result;
-        if (obj->initialized == 0)
-            obj->initialized = 1;
+        obj->AlignedBuffer = result;
+        if (obj->hasValue == 0)
+            obj->hasValue = 1;
     }
-    return obj->value;
+    return obj->AlignedBuffer;
 }
 }   // namespace ns_BSTCachedCalculation_lambda_5a817c84_operator_call
 
@@ -14902,7 +14902,7 @@ extern "C" BSTCachedCalculation_lambda_5b6056a2_operator_call_Struct* BSTCachedC
 namespace ns_BSTCachedCalculation_lambda_6145f1ed_operator_call {
 // src: reasoned name. The key a cached value is computed from (held in place at +8 of the cache).
 struct CacheKey {
-    void* data;
+    void* __this;
 };
 
 uint32_t HUDRolloverModel_lambda_6145f1ed_operator_call(CacheKey* key);  // computes the value for the key
@@ -14946,8 +14946,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -14959,10 +14959,10 @@ uint8_t HUDRolloverModel_lambda_6153a362_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_6153a362_operator_call()
 {
-    if (!ready) {
-        value = HUDRolloverModel_lambda_6153a362_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDRolloverModel_lambda_6153a362_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -15076,27 +15076,27 @@ LazyTestOver_G* BSTCachedCalculation_lambda_634c9550_operator_call(LazyTestOver_
 namespace ns_BSTCachedCalculation_lambda_693ba1a7_operator_call {
 // src: reasoned
 struct Cached {
-    bool value;
-    bool computed;
+    bool AlignedBuffer;
+    bool hasValue;
     uint8_t pad[6];
-    void* pFirst;
-    void* pSecond;
+    void* Functor_spPickRef;
+    void* Functor_objectRefFormType;
 };
 void** BSTCachedCalculation_lambda_074410dc_operator_call(void* p);
 int32_t* BSTCachedCalculation_lambda_5adeb368_operator_call(void* p);
 bool& BSTCachedCalculation_lambda_693ba1a7_operator_call(Cached* self)
 {
-    if (!self->computed) {
+    if (!self->hasValue) {
         bool result;
-        if (*BSTCachedCalculation_lambda_074410dc_operator_call(self->pFirst) != 0 && *BSTCachedCalculation_lambda_5adeb368_operator_call(self->pSecond) == 0x32)
+        if (*BSTCachedCalculation_lambda_074410dc_operator_call(self->Functor_spPickRef) != 0 && *BSTCachedCalculation_lambda_5adeb368_operator_call(self->Functor_objectRefFormType) == 0x32)
             result = true;
         else
             result = false;
-        self->value = result;
-        if (!self->computed)
-            self->computed = true;
+        self->AlignedBuffer = result;
+        if (!self->hasValue)
+            self->hasValue = true;
     }
-    return self->value;
+    return self->AlignedBuffer;
 }
 }   // namespace ns_BSTCachedCalculation_lambda_693ba1a7_operator_call
 
@@ -15109,8 +15109,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -15122,10 +15122,10 @@ uint8_t HUDRolloverModel_lambda_6a9bf61a_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_6a9bf61a_operator_call()
 {
-    if (!ready) {
-        value = HUDRolloverModel_lambda_6a9bf61a_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDRolloverModel_lambda_6a9bf61a_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -15210,8 +15210,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -15223,10 +15223,10 @@ uint8_t HUDRolloverModel_lambda_803b1499_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_803b1499_operator_call()
 {
-    if (!ready) {
-        value = HUDRolloverModel_lambda_803b1499_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDRolloverModel_lambda_803b1499_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -15276,24 +15276,24 @@ template <class T>
 class BSTOptional
 {
 public:
-    bool HasValue() const { return bHasValue; }
-    T& operator*() { return value; }
+    bool HasValue() const { return hasValue; }
+    T& operator*() { return AlignedBuffer; }
     BSTOptional& operator=(const T& arValue)
     {
-        if (!bHasValue)
+        if (!hasValue)
         {
-            new (&value) T(arValue);
-            bHasValue = true;
+            new (&AlignedBuffer) T(arValue);
+            hasValue = true;
         }
         else
         {
-            value = arValue;
+            AlignedBuffer = arValue;
         }
         return *this;
     }
 
-    T value;          // 00
-    bool bHasValue;   // 01
+    T AlignedBuffer;          // 00
+    bool hasValue;   // 01
 };
 
 template <class F>

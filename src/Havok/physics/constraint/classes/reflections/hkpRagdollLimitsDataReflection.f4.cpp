@@ -23,13 +23,13 @@ public:
     void setConeLimitStabilization(hkBool enable);
 
     char pad020[0xb6 - 0x20];
-    char m_coneLimitStabilization;      // 0xb6 placeholder
+    char m_atoms_m_coneLimit_m_memOffsetToAngleOffset;      // 0xb6 placeholder
     char pad0b7[0xf0 - 0xb7];
 };
 
 hkpRagdollLimitsData::hkpRagdollLimitsData(hkFinishLoadedObjectFlag f)
     : hkpConstraintData(f)
 {
-    if (f.m_finishing && m_coneLimitStabilization)
+    if (f.m_finishing && m_atoms_m_coneLimit_m_memOffsetToAngleOffset)
         setConeLimitStabilization(true);
 }

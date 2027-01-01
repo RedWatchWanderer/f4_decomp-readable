@@ -110,10 +110,10 @@ namespace ns_BGSPackageDataObjectList_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -123,10 +123,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BGSPackageDataObjectList_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -174,15 +174,15 @@ public:
 
 class IAITarget : public IAIWorldLocationHandle, public IPackageData {
 };
-struct ObjectHandle {
-    unsigned int handle;
-    ObjectHandle &operator=(const ObjectHandle &rhs) { handle = rhs.handle; return *this; }
+struct BSPointerHandle_TESObjectREFR {
+    unsigned int iBits;
+    BSPointerHandle_TESObjectREFR &operator=(const BSPointerHandle_TESObjectREFR &rhs) { iBits = rhs.iBits; return *this; }
 };
-extern ObjectHandle BSUntypedPointerHandle_21_5_hNull;
+extern BSPointerHandle_TESObjectREFR BSUntypedPointerHandle_21_5_hNull;
 class TESBoundObject;
 class ObjectListItem : public IAITarget {
 public:
-    ObjectHandle hRef;
+    BSPointerHandle_TESObjectREFR hRef;
     TESBoundObject* pObject;
     int iAmount;
     unsigned int uiAcquireType;
@@ -212,7 +212,7 @@ class AIWorldLocationContext;
 
 struct BSHandleRefObject {
     void** m_vtable;          // +0x00
-    volatile long m_refCount; // +0x08
+    volatile long m_uiRefCount; // +0x08
 };
 
 struct RefHolder {
@@ -223,21 +223,21 @@ struct RefHolder {
     char pad2[0xA0];
 };
 
-struct SmartPtr {
+struct NiPointer_TESObjectREFR {
     RefHolder* m_pObject;
-    SmartPtr() : m_pObject(0) {}
-    ~SmartPtr() throw() {}
+    NiPointer_TESObjectREFR() : m_pObject(0) {}
+    ~NiPointer_TESObjectREFR() throw() {}
     operator RefHolder*() const throw() { return m_pObject; }
 };
 
 static inline void releaseRefr(RefHolder* p) throw() {
     BSHandleRefObject* rc = &p->m_refObject;
-    long prev = _InterlockedExchangeAdd(&rc->m_refCount, -1);
+    long prev = _InterlockedExchangeAdd(&rc->m_uiRefCount, -1);
     if (((prev - 1) & 0x3ff) == 0)
         ((void (*)(BSHandleRefObject*))rc->m_vtable[1])(rc);
 }
 
-bool ResolveHandle(const unsigned int* handle, SmartPtr& out);
+bool ResolveHandle(const unsigned int* handle, NiPointer_TESObjectREFR& out);
 
 namespace BGSAIWorldLocationUtils {
     bool IsRefAtLocationRef(TESObjectREFR& arTestRef, TESObjectREFR& arLocRef, float afRadius) throw();
@@ -283,13 +283,13 @@ bool ObjectListItem::IsRefAtLocation(AIWorldLocationContext& arContext, TESObjec
 {
     AutoAllocContext ctx;
 
-    SmartPtr spref;
+    NiPointer_TESObjectREFR spref;
     ResolveHandle(&hRef, spref);
 
     if (!spref.m_pObject) {
         RefHolder* user = (RefHolder*)arContext.rUser;
         if (user) {
-            _InterlockedIncrement(&user->m_refObject.m_refCount);
+            _InterlockedIncrement(&user->m_refObject.m_uiRefCount);
             spref.m_pObject = user;
         } else {
             return false;
@@ -347,17 +347,17 @@ public:
 };
 
 // src: modding community (ObjectRefHandle, a 32-bit handle into the reference table)
-class ObjectRefHandle
+class BSPointerHandle_TESObjectREFR
 {
 public:
-    ObjectRefHandle() {}
-    ObjectRefHandle(const ObjectRefHandle& a_rhs) : handle(a_rhs.handle) {}
+    BSPointerHandle_TESObjectREFR() {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& a_rhs) : iBits(a_rhs.iBits) {}
 
-    uint32_t handle;
+    uint32_t iBits;
 };
 
 
-void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ObjectRefHandle& a_handle, NiPointer<TESObjectREFR>& a_refOut) throw();  // LookupReferenceByHandle
+void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle_TESObjectREFR& a_handle, NiPointer<TESObjectREFR>& a_refOut) throw();  // LookupReferenceByHandle
 
 // src: RTTI (ObjectListItem : IAITarget, IPackageData); slot 4 gives the target's handle, slot 5 its base object
 class ObjectListItem
@@ -367,21 +367,21 @@ public:
     virtual void AllocateLocation();
     virtual void GetAsPackageLocation();
     virtual void IsRefAtLocation();
-    virtual const ObjectRefHandle& GetTargetHandle(ObjectRefHandle& a_handleOut, void* a_context);
+    virtual const BSPointerHandle_TESObjectREFR& GetTargetHandle(BSPointerHandle_TESObjectREFR& a_handleOut, void* a_context);
     virtual TESForm* GetTargetBaseObject(void* a_context);
 
     void* packageData;          // 08
     void* list;                 // 10
-    TESForm* baseObject;        // 18
+    TESForm* pObject;        // 18
 };
 
 // reasoned name: returns the cached base object, else the base form of the target reference
 TESForm* ObjectListItem::GetTargetBaseObject(void* arContext)
 {
-    TESForm* base = baseObject;
+    TESForm* base = pObject;
     if (!base) {
-        ObjectRefHandle handle;
-        const ObjectRefHandle& target = GetTargetHandle(handle, arContext);
+        BSPointerHandle_TESObjectREFR handle;
+        const BSPointerHandle_TESObjectREFR& target = GetTargetHandle(handle, arContext);
         NiPointer<TESObjectREFR> spref;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(target, spref);
         if (spref) {
@@ -556,51 +556,51 @@ public:
     ObjectListItem();
 
     ~ObjectListItem();
-    ObjectRefHandle ref;
-    TESBoundObject* form;
-    uint32_t count;
-    int32_t index;
-    uint32_t flags;
-    float radius;
+    ObjectRefHandle hRef;
+    TESBoundObject* pObject;
+    uint32_t iAmount;
+    int32_t uiAcquireType;
+    uint32_t fSortDist;
+    float fRadius;
 };
 
 // src: modding community (Buffout 4 PDB)
-ObjectListItem::ObjectListItem() : form(0), count(1), index(-1), flags(0), radius(fAIDistanceRadiusMinLocation_uValue_str)
+ObjectListItem::ObjectListItem() : pObject(0), iAmount(1), uiAcquireType(-1), fSortDist(0), fRadius(fAIDistanceRadiusMinLocation_uValue_str)
 {
 }
 }   // namespace ns_ObjectListItem_ctor
 
 // @f4 0x1406ae980  shared/ai/BGSPackageDataObjectList.cpp:61
 namespace ns_ObjectListItem_operator_lt {
-struct Value
+struct ObjectListItem
 {
     char reserved1[36];
-    uint32_t component1;
-    float component2;
+    uint32_t uiAcquireType;
+    float fSortDist;
 };
 
-bool ObjectListItem_operator_lt(const Value& left, const Value& arThat)
+bool ObjectListItem_operator_lt(const ObjectListItem& left, const ObjectListItem& arThat)
 {
-    if (left.component1 != arThat.component1)
-        return left.component1 < arThat.component1;
-    return !(left.component2 >= arThat.component2);
+    if (left.uiAcquireType != arThat.uiAcquireType)
+        return left.uiAcquireType < arThat.uiAcquireType;
+    return !(left.fSortDist >= arThat.fSortDist);
 }
 }   // namespace ns_ObjectListItem_operator_lt
 
 // @f4 0x1406ae9b0  shared/ai/BGSPackageDataObjectList.cpp:72
 namespace ns_ObjectListItem_operator_le {
-struct Value
+struct ObjectListItem
 {
     char reserved1[36];
-    uint32_t component1;
-    float component2;
+    uint32_t uiAcquireType;
+    float fSortDist;
 };
 
-bool ObjectListItem_operator_le(const Value& left, const Value& arThat)
+bool ObjectListItem_operator_le(const ObjectListItem& left, const ObjectListItem& arThat)
 {
-    if (left.component1 != arThat.component1)
-        return left.component1 <= arThat.component1;
-    return !(left.component2 > arThat.component2);
+    if (left.uiAcquireType != arThat.uiAcquireType)
+        return left.uiAcquireType <= arThat.uiAcquireType;
+    return !(left.fSortDist > arThat.fSortDist);
 }
 }   // namespace ns_ObjectListItem_operator_le
 
@@ -634,7 +634,7 @@ class TESBoundObject : public TESForm {};
 template <class T>
 class NiPointer {
 public:
-    T* object;
+    T* m_pObject;
 };
 
 template <class T, class Manager>
@@ -645,7 +645,7 @@ public:
 
 class BGSSaveLoadBuffer {
     friend class ObjectListItem;
-    uint8_t* data;
+    uint8_t* pBuffer;
 };
 
 class BGSSaveGameBuffer {
@@ -697,7 +697,7 @@ void ObjectListItem::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
         BSPointerHandle<TESObjectREFR> handle = hRef;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, spRef);
 
-        TESObjectREFR* reference = spRef.object;
+        TESObjectREFR* reference = spRef.m_pObject;
         apSaveGameBuffer->SaveFormID(reference, 0);
         if (reference) {
             BSHandleRefObject* referencedObject = reference;
@@ -715,7 +715,7 @@ void ObjectListItem::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
             apSaveGameBuffer->ExpandBuffer(endPosition);
 
         *reinterpret_cast<__unaligned int*>(
-            apSaveGameBuffer->Buffer.data + apSaveGameBuffer->iBufferPosition) = value;
+            apSaveGameBuffer->Buffer.pBuffer + apSaveGameBuffer->iBufferPosition) = value;
         apSaveGameBuffer->iBufferPosition = endPosition;
     }
 
@@ -726,7 +726,7 @@ void ObjectListItem::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
             apSaveGameBuffer->ExpandBuffer(endPosition);
 
         *reinterpret_cast<__unaligned unsigned int*>(
-            apSaveGameBuffer->Buffer.data + apSaveGameBuffer->iBufferPosition) = value;
+            apSaveGameBuffer->Buffer.pBuffer + apSaveGameBuffer->iBufferPosition) = value;
         apSaveGameBuffer->iBufferPosition = endPosition;
     }
 
@@ -737,7 +737,7 @@ void ObjectListItem::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
             apSaveGameBuffer->ExpandBuffer(endPosition);
 
         *reinterpret_cast<__unaligned float*>(
-            apSaveGameBuffer->Buffer.data + apSaveGameBuffer->iBufferPosition) = value;
+            apSaveGameBuffer->Buffer.pBuffer + apSaveGameBuffer->iBufferPosition) = value;
         apSaveGameBuffer->iBufferPosition = endPosition;
     }
 
@@ -748,7 +748,7 @@ void ObjectListItem::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
             apSaveGameBuffer->ExpandBuffer(endPosition);
 
         *reinterpret_cast<__unaligned float*>(
-            apSaveGameBuffer->Buffer.data + apSaveGameBuffer->iBufferPosition) = value;
+            apSaveGameBuffer->Buffer.pBuffer + apSaveGameBuffer->iBufferPosition) = value;
         apSaveGameBuffer->iBufferPosition = endPosition;
     }
 }
@@ -826,36 +826,36 @@ extern "C" uint64_t* ObjectListIterInterface_Begin(ContainerObject* self, uint64
 
 // @f4 0x1406aeda0  shared/ai/BGSPackageDataObjectList.cpp:347
 namespace ns_ObjectListIterInterface_End {
-struct Object;
-struct Type1_0;
+struct ObjectListIterInterface;
+struct BGSPackageDataObjectList;
 struct Arg1;
 
-struct Object
+struct ObjectListIterInterface
 {
-	Type1_0* p0;
+	BGSPackageDataObjectList* ObjList;
 };
 
-struct Type1_0
+struct BGSPackageDataObjectList
 {
 	char pad00[0x20];
-	unsigned __int64 u20;
+	unsigned __int64 Array_pBuffer;
 	char pad28[0x8];
-	unsigned int u30;
+	unsigned int Array_iSize;
 };
 
 struct Arg1
 {
-	unsigned __int64 u0;
+	unsigned __int64 pCurrent;
 };
 
-Arg1* ObjectListIterInterface_End(Object* apThis, Arg1* apArg1)
+Arg1* ObjectListIterInterface_End(ObjectListIterInterface* apThis, Arg1* apArg1)
 {
-	if (!apThis->p0->u30)
+	if (!apThis->ObjList->Array_iSize)
 	{
-	apArg1->u0 = 0;
+	apArg1->pCurrent = 0;
 	return apArg1;
 	}
-	apArg1->u0 = (((unsigned __int64)apThis->p0->u30 * 3) << 4) + apThis->p0->u20;
+	apArg1->pCurrent = (((unsigned __int64)apThis->ObjList->Array_iSize * 3) << 4) + apThis->ObjList->Array_pBuffer;
 	return apArg1;
 }
 }   // namespace ns_ObjectListIterInterface_End
@@ -877,8 +877,8 @@ extern "C" {
 struct BGSPackageDataObjectList {
     void* vtblLocation;               // 0x00
     void* vtblPackage;                // 0x08
-    uint64_t nameAndFlags;            // 0x10
-    BGSPackageDataObjectList* iterInterface;              // 0x18
+    uint64_t NameAndFlags;            // 0x10
+    BGSPackageDataObjectList* IterInterface;              // 0x18
     BSTArrayHeapAllocator arrayAlloc; // 0x20
     BSTArrayBase arrayBase;           // 0x30
     uint32_t pad34;                   // 0x34
@@ -1048,14 +1048,14 @@ bool BGSPackageDataObjectList::Validate(BGSPackageDataValidationContext& arConte
 namespace ns_BGSPackageDataObjectList_GetRefOrContainer {
 extern int32_t BSUntypedPointerHandle_21_5_hNull;
 
-struct Link {
+struct ObjectListItem {
     uint8_t pad0[0x10];
     int32_t value;
 };
 
 struct BGSPackageDataObjectList {
     uint8_t pad0[0x20];
-    Link* Array_pBuffer;
+    ObjectListItem* Array_pBuffer;
     uint8_t pad28[0x8];
     int32_t Array_iSize;
 };
@@ -1078,12 +1078,12 @@ struct TargetStruct
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint32_t unk28;
+    uint64_t NameAndFlags;
+    uint64_t IterInterface;
+    uint64_t Array_pBuffer;
+    uint32_t Array_iAllocSize;
     uint32_t unk2c;
-    uint32_t unk30;
+    uint32_t Array_iSize;
 };
 
 struct SubStruct
@@ -1098,12 +1098,12 @@ struct SubStruct
 
 extern "C" int32_t BGSPackageDataObjectList_GetAcquireType(TargetStruct* self)
 {
-    if (self->unk30 == 0)
+    if (self->Array_iSize == 0)
     {
         return -1;
     }
 
-    SubStruct* sub = (SubStruct*)self->unk20;
+    SubStruct* sub = (SubStruct*)self->Array_pBuffer;
     return (int32_t)sub->unk24;
 }
 
@@ -1195,21 +1195,21 @@ public:
 };
 
 // The owner of the object.  src: reasoned name
-struct Owner {
+struct BGSPackageDataObjectList {
     uint8_t m_pad00[0x20];
-    ObjectListItem* m_object;     // +0x20
+    ObjectListItem* Array_pBuffer;     // +0x20
     uint8_t m_pad28[8];
-    uint32_t m_count;   // +0x30
+    uint32_t Array_iSize;   // +0x30
 };
 
 // Returns the object's value, or NULL when the owner has no entries.
 // src: reasoned name
-void* GetValue(Owner* self)
+void* GetValue(BGSPackageDataObjectList* self)
 {
-    if (self->m_count == 0)
+    if (self->Array_iSize == 0)
         return 0;
 
-    return self->m_object->Get();
+    return self->Array_pBuffer->Get();
 }
 }   // namespace ns_BGSPackageDataObjectList_GetCount
 
@@ -1251,14 +1251,14 @@ struct Array {
     BSTArrayBase base;                // +0x10
 };
 
-struct Owner {
+struct BGSPackageDataObjectList {
     char pad0[0x20];
     Array array;  // +0x20
 };
 
 // Destroys every element and releases the array's block.
 // src: reasoned name
-void DestroyElements(Owner* self)
+void DestroyElements(BGSPackageDataObjectList* self)
 {
     Array* array = &self->array;
     ObjectListItem* data = static_cast<ObjectListItem*>(array->allocator.data);
@@ -1518,9 +1518,9 @@ struct PackageFactoryManager {
 	char pad2[0x1800];
 	FactoryEntry* table;
 };
-struct PackageDataContext {
-	TESObjectREFR* ref;
-	void* data;
+struct AITargetContext {
+	TESObjectREFR* rUser;
+	void* pQuest;
 };
 
 extern FixedName kPackageDataObjectListTypeName;
@@ -1551,12 +1551,12 @@ inline FactoryEntry* FindEntry(PackageFactoryManager& factory, const FixedName& 
 void UnitTestBGSPackageDataObjectListFactory(TESObjectREFR& arRef)
 {
 	BGSPackageDataList PackageDataList;
-	PackageDataContext context;
+	AITargetContext context;
 	unsigned int crc;
 	char out[8];
 	BGSPackageDataList_ctor(&PackageDataList);
-	context.ref = &arRef;
-	context.data = 0;
+	context.rUser = &arRef;
+	context.pQuest = 0;
 	PackageFactoryManager& factory = BSTSingletonImplicit_QInstance_IPackageData();
 	BSCRC32_GenerateCRC_uint64(&crc, kPackageDataObjectListTypeName.p, 0);
 	IPackageData* data = 0;
@@ -1607,10 +1607,10 @@ namespace ns_BGSPackageDataObjectList_lambda_69890d89_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1620,10 +1620,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BGSPackageDataObjectList_lambda_69890d89_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -1731,7 +1731,7 @@ namespace ns_CompareArrays_ObjectListItem {
 // BSTArray layout: pBuffer(0x00), capacity(0x08), pad(0x0C), iSize(0x10) // src: reasoned
 struct BSTArray_ObjectListItem {
     ObjectListItem* pBuffer;
-    uint32_t capacity;
+    uint32_t iAllocSize;
     char _pad[4];
     uint32_t iSize;
 };
@@ -1948,9 +1948,9 @@ public:
     HandleRefObject handleRef;     // 0x20
 };
 
-struct ReferencePtr
+struct NiPointer_TESObjectREFR
 {
-    TESObjectREFR* pointer;
+    TESObjectREFR* m_pObject;
 };
 
 struct HandleEntry
@@ -1967,7 +1967,7 @@ struct HandleArray
     uint32_t Find_ObjectListItem(TESObjectREFR* target, uint32_t start);
 };
 
-void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void* handle, ReferencePtr* reference);
+void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void* handle, NiPointer_TESObjectREFR* reference);
 
 uint32_t HandleArray::Find_ObjectListItem(TESObjectREFR* arValue, uint32_t aiStartIndex)
 {
@@ -1975,10 +1975,10 @@ uint32_t HandleArray::Find_ObjectListItem(TESObjectREFR* arValue, uint32_t aiSta
     uint32_t count = size;
     for (uint32_t i = aiStartIndex; i < count && found == (uint32_t)-1; ++i)
     {
-        ReferencePtr ref;
-        ref.pointer = 0;
+        NiPointer_TESObjectREFR ref;
+        ref.m_pObject = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&((HandleEntry*)(data + 0x10))[i], &ref);
-        TESObjectREFR* r = ref.pointer;
+        TESObjectREFR* r = ref.m_pObject;
         bool same = r == arValue;
         if (r)
         {
@@ -2219,9 +2219,9 @@ public:
     HandleRefObject handleRef;     // 0x20
 };
 
-struct ReferencePtr
+struct NiPointer_TESObjectREFR
 {
-    Reference* pointer;
+    Reference* m_pObject;
 };
 
 struct Holder
@@ -2230,7 +2230,7 @@ struct Holder
     char handle[0x10];                  // 0x10
 };
 
-void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void* handle, ReferencePtr* reference);
+void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void* handle, NiPointer_TESObjectREFR* reference);
 
 struct Owner
 {
@@ -2239,10 +2239,10 @@ struct Owner
 
 bool Owner::ObjectListValidTargetFunctor_operator_call(Holder* holder, Reference* arRef)
 {
-    ReferencePtr ref;
-    ref.pointer = 0;
+    NiPointer_TESObjectREFR ref;
+    ref.m_pObject = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(holder->handle, &ref);
-    Reference* r = ref.pointer;
+    Reference* r = ref.m_pObject;
     bool same = r == arRef;
     if (r)
     {
@@ -2519,23 +2519,23 @@ struct Element {
     void** vtable;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pObject;
     uint64_t unk20;
     uint64_t unk28;
 };
 
-struct Array {
-    Element* data;
-    uint32_t capacity;
+struct BSTArray_ObjectListItem {
+    Element* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad0c;
-    uint32_t size;
+    uint32_t iSize;
 };
 
-extern "C" void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Clear(Array* self, uint8_t abFreeMemory)
+extern "C" void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Clear(BSTArray_ObjectListItem* self, uint8_t abFreeMemory)
 {
-    Element* data = self->data;
+    Element* data = self->pBuffer;
     if (data != nullptr) {
-        uint32_t size = self->size;
+        uint32_t size = self->iSize;
         if (size != 0) {
             Element* p = data;
             for (uint32_t i = 0; i < size; ++i) {
@@ -2549,7 +2549,7 @@ extern "C" void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Clear(Array* self,
         if (abFreeMemory != 0) {
             BSTArrayHeapAllocator_Deallocate(self);
         }
-        self->size = 0;
+        self->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Clear
@@ -2563,25 +2563,25 @@ bool ObjectListItem_Compare()
 
 // @f4 0x1406b0b10  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_ConstructDefaultItems {
-class ObjectRefHandle {
-    unsigned value;
+class BSPointerHandle_TESObjectREFR {
+    unsigned iBits;
 public:
-    ObjectRefHandle(const ObjectRefHandle& other) : value(other.value) {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& other) : iBits(other.iBits) {}
 };
-extern const ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
+extern const BSPointerHandle_TESObjectREFR BSUntypedPointerHandle_21_5_hNull;
 extern const float fAIDistanceRadiusMinLocation_uValue_str;
 
 class ObjectListItem : public IAITarget {
-    ObjectRefHandle handle;
-    TESForm* form;
-    unsigned count;
-    int index;
-    unsigned flags;
-    float percent;
+    BSPointerHandle_TESObjectREFR hRef;
+    TESForm* pObject;
+    unsigned iAmount;
+    int uiAcquireType;
+    unsigned fSortDist;
+    float fRadius;
 public:
     virtual ~ObjectListItem();
     ObjectListItem()
-        : handle(BSUntypedPointerHandle_21_5_hNull), form(0), count(1), index(-1), flags(0), percent(fAIDistanceRadiusMinLocation_uValue_str) {}
+        : hRef(BSUntypedPointerHandle_21_5_hNull), pObject(0), iAmount(1), uiAcquireType(-1), fSortDist(0), fRadius(fAIDistanceRadiusMinLocation_uValue_str) {}
 };
 
 template<class T, class Allocator>
@@ -2656,14 +2656,14 @@ struct ObjectListItem
     uint64_t unk28;
 };
 
-struct ElementOwner
+struct BSTArray_ObjectListItem
 {
-    ObjectListItem* elements;
+    ObjectListItem* pBuffer;
 };
 
-void BSTArray_ObjectListItem_BSTArrayHeapAllocator_DestructItems(ElementOwner* owner, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_ObjectListItem_BSTArrayHeapAllocator_DestructItems(BSTArray_ObjectListItem* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    ObjectListItem* ploc = &owner->elements[aiStartIndex];
+    ObjectListItem* ploc = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         ploc->unk00(0);
@@ -2682,23 +2682,23 @@ void ObjectListItem_GetDescription()
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_GetFirst {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
-    uint64_t value;
+    uint64_t pBuffer;
 };
 
 // Reads the value through argument 1.
-uint64_t BSTArray_ObjectListItem_BSTArrayHeapAllocator_GetFirst(Owner* p) { return p->value; }
+uint64_t BSTArray_ObjectListItem_BSTArrayHeapAllocator_GetFirst(Owner* p) { return p->pBuffer; }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_GetFirst
 
 // @f4 0x1406b0c70  shared/ai/BGSPackageDataObjectList.h:204
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
+    uint64_t NameAndFlags;
+    void* IterInterface;
 };
 
 void* BGSPackageDataObjectList_GetIterInterface(UnkObject* self) {
-    return &self->unk18;
+    return &self->IterInterface;
 }
 
 // @f4 0x1406b0c80  shared/ai/BGSPackageDataObjectList.h:78
@@ -2813,17 +2813,17 @@ struct ObjectListItem {
     uint8_t unk08[0x28];
 };
 
-struct Arr {
-    ObjectListItem* data;
-    uint32_t capacity;
+struct BSTArray_ObjectListItem {
+    ObjectListItem* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk0C;
     BSTArrayBase base;
 };
 
-void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Remove(Arr* arr, uint32_t aiIndex, uint32_t aiHowMany) {
+void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Remove(BSTArray_ObjectListItem* arr, uint32_t aiIndex, uint32_t aiHowMany) {
     uint32_t size = arr->base.size;
     if (aiHowMany == size) {
-        ObjectListItem* it = arr->data;
+        ObjectListItem* it = arr->pBuffer;
         if (it) {
             if (size) {
                 size_t i = size;
@@ -2837,7 +2837,7 @@ void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Remove(Arr* arr, uint32_t aiI
         }
         return;
     }
-    ObjectListItem* it = arr->data + aiIndex;
+    ObjectListItem* it = arr->pBuffer + aiIndex;
     if (aiHowMany) {
         size_t i = aiHowMany;
         do {
@@ -2847,7 +2847,7 @@ void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Remove(Arr* arr, uint32_t aiI
         } while (i);
     }
     uint32_t moveCount = arr->base.size - aiIndex - aiHowMany;
-    arr->base.MoveItems(arr->data, aiIndex, aiIndex + aiHowMany, moveCount, sizeof(ObjectListItem));
+    arr->base.MoveItems(arr->pBuffer, aiIndex, aiIndex + aiHowMany, moveCount, sizeof(ObjectListItem));
     arr->base.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Remove
@@ -2901,13 +2901,13 @@ struct ArrAlloc {
     uint32_t pad;
 };
 
-struct DynArray : public ArrAlloc {
-    uint32_t size;
+struct BSTArray_ObjectListItem : public ArrAlloc {
+    uint32_t iSize;
 
     __forceinline void Clear() {
         if (data) {
             ArrElem* p = data;
-            uint32_t count = size;
+            uint32_t count = iSize;
             if (count != 0) {
                 size_t i = count;
                 do {
@@ -2915,7 +2915,7 @@ struct DynArray : public ArrAlloc {
                     ++p;
                 } while (--i);
             }
-            size = 0;
+            iSize = 0;
         }
     }
 
@@ -2924,28 +2924,28 @@ struct DynArray : public ArrAlloc {
     bool BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize(uint32_t newSize);
 };
 
-bool DynArray::BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize) {
+bool BSTArray_ObjectListItem::BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize) {
     bool bres = true;
     if (aiNewSize == 0) {
         Clear();
-    } else if (aiNewSize == size) {
+    } else if (aiNewSize == iSize) {
         bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
             bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(ArrElem));
         } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(ArrElem));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, iSize, 0, 0, sizeof(ArrElem));
         }
         if (bres) {
-            BSTArray_ObjectListItem_BSTArrayHeapAllocator_ConstructDefaultItems(this, size, aiNewSize - size);
+            BSTArray_ObjectListItem_BSTArrayHeapAllocator_ConstructDefaultItems(this, iSize, aiNewSize - iSize);
         }
-    } else if (aiNewSize < size) {
-        BSTArray_ObjectListItem_BSTArrayHeapAllocator_DestructItems(this, aiNewSize, size - aiNewSize);
+    } else if (aiNewSize < iSize) {
+        BSTArray_ObjectListItem_BSTArrayHeapAllocator_DestructItems(this, aiNewSize, iSize - aiNewSize);
     } else {
-        BSTArray_ObjectListItem_BSTArrayHeapAllocator_ConstructDefaultItems(this, size, aiNewSize - size);
+        BSTArray_ObjectListItem_BSTArrayHeapAllocator_ConstructDefaultItems(this, iSize, aiNewSize - iSize);
     }
     if (bres) {
-        size = aiNewSize;
+        iSize = aiNewSize;
     }
     return bres;
 }
@@ -3013,7 +3013,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackageDataObjectList()
 // @f4 0x142a56a60  shared/ai/BGSPackageDataObjectList.cpp:654
 struct BSTScatterTable {
     uint8_t pad[0x1818];
-    void* entries;
+    void* pTable;
 };
 
 struct LocalBSTFactoryManager {
@@ -3038,10 +3038,10 @@ static inline void InsertEntry(BSTScatterTable* table, const uint64_t& key, void
     BSCRC32_GenerateCRC_uint64(hash, key, 0);
     uint32_t hh = hash;
     NoOpPreviousValueFunctor functor;
-    if (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(table, table->entries, hh, key, value, functor)) {
+    if (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(table, table->pTable, hh, key, value, functor)) {
         do {
             BSTScatterTableBase_Rehash_IPackageData(table);
-        } while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(table, table->entries, hh, key, value, functor));
+        } while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(table, table->pTable, hh, key, value, functor));
     }
 }
 

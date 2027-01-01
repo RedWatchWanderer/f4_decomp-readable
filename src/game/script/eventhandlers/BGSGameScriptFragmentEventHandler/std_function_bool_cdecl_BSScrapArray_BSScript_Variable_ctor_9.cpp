@@ -19,9 +19,9 @@ struct Allocator
 };
 struct Lambda
 {
-	int f0;
-	void* f8;
-	Lambda(const Lambda& o) : f0(o.f0), f8(o.f8) {}
+	int TheValue;
+	void* rVM;
+	Lambda(const Lambda& o) : TheValue(o.TheValue), rVM(o.rVM) {}
 };
 struct FuncImpl
 {

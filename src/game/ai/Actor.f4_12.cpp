@@ -26,13 +26,13 @@ namespace ns_Actor_FinishLoadGame {
 template<class F> struct PtrTo { typedef F* T; };
 #define VF(F, p, o) (*(PtrTo<F>::T)(*(uint8_t**)(p) + (o)))
 
-struct bhkRagdollPenetrationUtil { virtual void Delete(uint32_t flag); long refCount; };
+struct bhkRagdollPenetrationUtil { virtual void Delete(uint32_t flag); long uiRefCount; };
 
 class ExtraDataList {
 public:
     uint8_t pad00[0x08];
-    uint8_t extraData[0x18];
-    BSReadWriteLock lock;
+    uint8_t ExtraData[0x18];
+    BSReadWriteLock ExtraRWLock;
 };
 
 class hknpBSWorld;
@@ -49,29 +49,29 @@ class BGSLoadFormBuffer {
 public:
     void* vftable;
     uint8_t pad08[0x38];
-    uint32_t uiChangeFlags;
+    uint32_t iChangeFlags;
 };
 
 struct TESRace {
     uint8_t pad00[0x1a0];
-    uint32_t uiFlags;
+    uint32_t Data_iFlags;
 };
 
 class TESPackage {
 public:
     uint8_t pad00[0x2a];
-    uint16_t usPackFlags;
+    uint16_t PackData_iPackageSpecificFlags;
 };
 
 class TESFurniture;
 struct TESNPC {
     uint8_t pad00[0x68];
     uint8_t actorBaseData[0x08];
-    uint32_t uiTemplateUseFlags;
+    uint32_t actorData_iActorBaseFlags;
     uint8_t pad74[0x144];
-    TESRace* pRace;
+    TESRace* pFormRace;
     uint8_t pad1c0[0xe8];
-    TESFurniture* pPowerArmorRef;
+    TESFurniture* pPowerArmorFurn;
     uint8_t pad2b0[0x18];
     TESFaction* pCrimeFaction;
 };
@@ -84,7 +84,7 @@ struct bhkCharacterController {
 
 struct ProcessLists {
     uint8_t pad00[0x217];
-    uint8_t bFlag217;
+    uint8_t bUpdateActorsInPlayerCell;
 };
 
 struct SaveLoadManager {
@@ -92,13 +92,13 @@ struct SaveLoadManager {
     uint32_t uiFlags;
 };
 
-struct ActorValueSingleton {
+struct ActorValue {
     uint8_t pad00[0xc8];
-    void* pAV_C8;
+    void* pENDURANCE_CONDITION;
     uint8_t padD0[0x38];
-    void* pAV_108;
+    void* pINVISIBILITY;
     uint8_t pad110[0x1a0];
-    void* pAV_2B0;
+    void* pAP_RATE_MULT;
 };
 
 struct TESForm {
@@ -132,12 +132,12 @@ public:
     virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 
     uint8_t pad08[0x08];
-    uint32_t uiFormFlags;           // +0x010
+    uint32_t iFormFlags;           // +0x010
     uint32_t iFormID;               // +0x014
     uint8_t pad18[0x02];
     uint8_t cFormType;              // +0x01a
     uint8_t pad1b[0x0d];
-    uint32_t uiHandleRefCount;      // +0x028
+    uint32_t m_uiRefCount;      // +0x028
     uint8_t pad2c[0x1c];
     SubObj animGraphHolder;         // +0x048
     uint8_t pad50[0x08];
@@ -145,15 +145,15 @@ public:
     uint8_t pad60[0x58];
     TESObjectCELL* pParentCell;     // +0x0b8
     uint8_t padC0[0x20];
-    TESNPC* pBaseForm;              // +0x0e0
+    TESNPC* data_pObjectReference;              // +0x0e0
     uint8_t padE8[0x18];
     ExtraDataList* spExtraList;     // +0x100
     uint8_t pad108[0x18];
-    uint8_t magicTargetFlags;       // +0x120
+    uint8_t ucFlags;       // +0x120
     uint8_t pad121[0x07];
     ActorStateSub actorState;       // +0x128
     uint8_t pad138[0x198];
-    struct Flags32 { uint32_t v; void Set(uint32_t b) { v |= b; } void Clear(uint32_t b) { v &= ~b; } } m_uFlags; // +0x2d0
+    struct Flags32 { uint32_t Flags; void Set(uint32_t b) { Flags |= b; } void Clear(uint32_t b) { Flags &= ~b; } } m_uFlags; // +0x2d0
     uint8_t pad2d4[0x2c];
     AIProcess* pCurrentProcess;     // +0x300
     uint8_t pad308[0x10];
@@ -278,7 +278,7 @@ void Actor_UpdateDismemberedLimbVel(Actor* a);
 uint32_t AIProcess_GetOccupiedFurnitureMarkerID(AIProcess* p);
 void Actor_StopInteractingQuick(Actor* a, bool x, bool y, bool z);
 void AIProcess_ClearPerks(AIProcess* p);
-ActorValueSingleton* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 void ActorUtils_CalculateDamageTypeResistances(Actor* a);
 void Actor_ClearAnimationStates(Actor* a);
 void AIProcess_StartStaggerTimer(AIProcess* p);
@@ -322,7 +322,7 @@ public:
     ActionInput_ctor_(int type, Actor* actor, void* action, void* target, ActionDataVal h);
     ~ActionInput_ctor_() { ActionInput_dtor(this); }
     virtual void Unk00();
-    void* f08; void* f10; void* f18; uint32_t f20;
+    void* spRef; void* spTargetRef; void* pAction; uint32_t ePriority;
 };
 struct ActionOutput {
     BSFixedString f00; BSFixedString f08; uint32_t f10; IdlePair f18; uint32_t f28;
@@ -342,7 +342,7 @@ public:
     void DoIt();
 };
 
-static inline void Release(bhkRagdollPenetrationUtil* p) { if (p) { if (_InterlockedDecrement(&p->refCount) == 0) p->Delete(1); } }
+static inline void Release(bhkRagdollPenetrationUtil* p) { if (p) { if (_InterlockedDecrement(&p->uiRefCount) == 0) p->Delete(1); } }
 template<class V, void (*F)(bhkRagdollPenetrationUtil*, V*)> static inline void Visit(SubObj* holder, V* v)
 {
     bhkRagdollPenetrationUtil* m = 0;
@@ -357,24 +357,24 @@ struct ReadLockGuard {
     void Release() { if (lock) lock->UnlockRead(); }
 };
 static inline void* ExtraGet(ExtraDataList* list, uint8_t type)
-{ ReadLockGuard g(&list->lock); void* r = BaseExtraList_GetExtraData(&list->extraData, type); g.Release(); return r; }
+{ ReadLockGuard g(&list->ExtraRWLock); void* r = BaseExtraList_GetExtraData(&list->ExtraData, type); g.Release(); return r; }
 static inline bool ExtraHas(ExtraDataList* list, uint8_t type)
-{ ReadLockGuard g(&list->lock); bool r = BaseExtraList_HasExtra(&list->extraData, type); g.Release(); return r; }
+{ ReadLockGuard g(&list->ExtraRWLock); bool r = BaseExtraList_HasExtra(&list->ExtraData, type); g.Release(); return r; }
 
 static inline bhkCharacterController* GetController(Actor* a) { AIProcess* p = a->pCurrentProcess; return p ? AIProcess_GetCharController(p) : 0; }
 struct Ctrl { CFilter bhkNPCollisionObject_GetCollisionFilterInfo(); };
 static inline int State(Actor* a) { ActorStateSub* s = &a->actorState; return VF(int (*)(ActorStateSub*), s, 0x120)(s); }
 static inline bool IsDead(Actor* a, bool b) { return VF(bool (*)(Actor*, bool), a, 0x600)(a, b); }
 
-struct LocalArr { void* data; int size; int cap; uint8_t* local; int n; int Cap() const { return cap & 0x3fffffff; } };
+struct hkLocalArray_hknpBodyId { void* m_data; int m_size; int m_capacityAndFlags; uint8_t* m_localMemory; int m_initialCapacity; int Cap() const { return m_capacityAndFlags & 0x3fffffff; } };
 static inline void BufFree(void* al, void* p, int n) { VF(void (*)(void*, void*, int), al, 0x20)(al, p, n); }
-struct LifoHeap { void* v; void* f08; int slab; uint8_t* cur; uint8_t* end; uint8_t* first; };
-struct ArrFn { bhkWorld* w; bool b40; bool b41; LocalArr* arr; };
+struct hkLifoAllocator { void* v; void* m_impl; int m_slabSize; uint8_t* m_cur; uint8_t* m_end; uint8_t* m_firstNonLifoEnd; };
+struct ArrFn { bhkWorld* pworld; bool inFurniture; bool weapCulled; hkLocalArray_hknpBodyId* ragdollBodyForAddA; };
 struct NiUpdateData {
     float fTime; void* pCamera; uint32_t Flags; uint32_t RenderObjects; uint32_t FadeNodeDepth;
     NiUpdateData() : fTime(0.0f), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 };
-struct LifeFn { Actor* a; bool* pb; };
+struct LifeFn { Actor* __this; bool* bdrawn; };
 
 static inline int Level(Actor* a) { AIProcess* p = a->pCurrentProcess; return p ? p->ucProcessLevel : -1; }
 
@@ -395,11 +395,11 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
                     VF(void (*)(Actor*), a, 0x800)(a);
             }
         }
-        uint32_t fl = a->uiFormFlags;
+        uint32_t fl = a->iFormFlags;
         if ((bool)((fl >> 11) & 1) || (bool)((fl >> 5) & 1)) {
             int lvl = Level(a);
             uint32_t h;
-            if ((a->uiHandleRefCount & 0x3ff) == 0) h = BSUntypedPointerHandle_21_5_hNull;
+            if ((a->m_uiRefCount & 0x3ff) == 0) h = BSUntypedPointerHandle_21_5_hNull;
             else BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&h, a);
             ProcessLists_RemoveReference(BSTSingletonSDMBase_pinstanceS_ProcessLists, &h, lvl);
             AIProcess* p = a->pCurrentProcess;
@@ -432,12 +432,12 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         if (a->pCurrentProcess) {
             if ((bool)((a->uiFlags >> 3) & 1)) AIProcess_StartMountDismountTimer(a->pCurrentProcess);
             bool bdrawn = (int)((a->actorState.uiState2 >> 1) & 7) >= 3;
-            LifeFn fn; fn.a = a; fn.pb = &bdrawn;
+            LifeFn fn; fn.__this = a; fn.bdrawn = &bdrawn;
             AIProcess_ForEachEquippedWeapon_lambda_8c509d59(a->pCurrentProcess, &fn);
             AIProcess_SetWeaponBonesCulled(a->pCurrentProcess, a, bdrawn == 0, WEAPON_CULL_WEAPON_SWITCH);
         }
     }
-    if (!(bool)((a->m_uFlags.v >> 8) & 1)) {
+    if (!(bool)((a->m_uFlags.Flags >> 8) & 1)) {
         if (!GetSayToTopicInfoExtraData(a->spExtraList)) {
             Actor* f = TESForm_GetFormByNumericID(a->iFormID);
             if (f) {
@@ -450,10 +450,10 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         }
     }
     if ((bool)((pSaveLoadGame->uiFlags >> 1) & 1)) {
-        uint32_t fl = a->uiFormFlags;
+        uint32_t fl = a->iFormFlags;
         if (!(bool)((fl >> 11) & 1) && !(bool)((fl >> 5) & 1))
             Actor_ChangeProcessLevel_PROCESS_TYPE(a, Actor_GetDesiredProcessLevel(a));
-    } else if (BSTSingletonSDMBase_pinstanceS_ProcessLists->bFlag217 != 0) {
+    } else if (BSTSingletonSDMBase_pinstanceS_ProcessLists->bUpdateActorsInPlayerCell != 0) {
         a->uiFlags |= 0x10000000;
     }
     if (IsDead(a, true)) {
@@ -463,7 +463,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         if (y) VF(void (*)(void*), y, 0x178)(y);
     }
     bool full;
-    if (!(bool)((ld->uiChangeFlags >> 2) & 1) && (IsDead(a, true) || (a->actorState.uiState1 & 0x1e0000) == 0x20000))
+    if (!(bool)((ld->iChangeFlags >> 2) & 1) && (IsDead(a, true) || (a->actorState.uiState1 & 0x1e0000) == 0x20000))
         full = true;
     else
         full = false;
@@ -509,10 +509,10 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     VF(void (*)(Actor*, bool), a, 0x280)(a, true);
     bhkWorld* world;
     if (a->pParentCell && (world = a->pParentCell->GetHavokWorld()) != 0) {
-        bool bragdollInWorldRace = a->pRace ? (bool)((a->pRace->uiFlags >> 18) & 1) : false;
+        bool bragdollInWorldRace = a->pRace ? (bool)((a->pRace->Data_iFlags >> 18) & 1) : false;
         bool pc = Actor_ShouldBeRagdolled(a);
         TESPackage* ppack = a->pCurrentProcess ? AIProcess_GetPackageThatIsRunning_2(a->pCurrentProcess) : 0;
-        bool big = (ppack && (bool)((ppack->usPackFlags >> 13) & 1)) ? true : false;
+        bool big = (ppack && (bool)((ppack->PackData_iPackageSpecificFlags >> 13) & 1)) ? true : false;
         bool keyed = false;
         bool attach = true;
         bool moving = State(a) != 0;
@@ -553,20 +553,20 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             if (keyed) {
                 Ev2 updateRagdollInWorldCacheFunc; updateRagdollInWorldCacheFunc.b = 0; updateRagdollInWorldCacheFunc.a = moving == 0;
                 Visit<Ev2, BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollInWorldCacheValue>(&a->animGraphHolder, &updateRagdollInWorldCacheFunc);
-                LocalArr ragdollBodyForAddA;
-                ragdollBodyForAddA.data = 0; ragdollBodyForAddA.size = 0; ragdollBodyForAddA.cap = 0x80000000; ragdollBodyForAddA.n = 0x14;
-                LifoHeap* heap = (LifoHeap*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                uint8_t* blk = heap->cur;
+                hkLocalArray_hknpBodyId ragdollBodyForAddA;
+                ragdollBodyForAddA.m_data = 0; ragdollBodyForAddA.m_size = 0; ragdollBodyForAddA.m_capacityAndFlags = 0x80000000; ragdollBodyForAddA.m_initialCapacity = 0x14;
+                hkLifoAllocator* heap = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                uint8_t* blk = heap->m_cur;
                 uint8_t* next = blk + 0x80;
-                if (0x80 <= heap->slab && next <= heap->end) heap->cur = next;
+                if (0x80 <= heap->m_slabSize && next <= heap->m_end) heap->m_cur = next;
                 else blk = hkLifoAllocator_allocateFromNewSlab(heap, 0x80);
-                ragdollBodyForAddA.data = blk; ragdollBodyForAddA.local = blk; ragdollBodyForAddA.cap = 0x80000014;
+                ragdollBodyForAddA.m_data = blk; ragdollBodyForAddA.m_localMemory = blk; ragdollBodyForAddA.m_capacityAndFlags = 0x80000014;
                 bool hasX = (a->pCurrentProcess && AIProcess_GetShouldWeaponsBeCulled(a->pCurrentProcess)) ? true : false;
                 ArrFn fn;
-                fn.b41 = hasX;
-                fn.arr = &ragdollBodyForAddA; fn.w = world; fn.b40 = moving;
+                fn.weapCulled = hasX;
+                fn.ragdollBodyForAddA = &ragdollBodyForAddA; fn.pworld = world; fn.inFurniture = moving;
                 BSVisit_TraverseScenegraphNPCollision_lambda_0b9c2137(obj, &fn);
-                hknpWorld_addBodies(world->spWorldNP, ragdollBodyForAddA.data, ragdollBodyForAddA.size, hknpWorld::ADD_BODY_IN_NEXT_STEP);
+                hknpWorld_addBodies(world->spWorldNP, ragdollBodyForAddA.m_data, ragdollBodyForAddA.m_size, hknpWorld::ADD_BODY_IN_NEXT_STEP);
                 if (pc) {
                     if (!IsDead(a, true)) {
                         EvInt changeMotionFunc; changeMotionFunc.b = 0; changeMotionFunc.a = 2;
@@ -579,16 +579,16 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
                     uint8_t func = 0;
                     Visit<uint8_t, BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraintStateFunctor>(&a->animGraphHolder, &func);
                 }
-                uint8_t* loc = ragdollBodyForAddA.local;
-                ragdollBodyForAddA.size = loc == ragdollBodyForAddA.data ? 0 : ragdollBodyForAddA.size;
-                int bytes = (ragdollBodyForAddA.n * 4 + 0x7f) & ~0x7f;
-                LifoHeap* heap2 = (LifoHeap*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                uint8_t* loc = ragdollBodyForAddA.m_localMemory;
+                ragdollBodyForAddA.m_size = loc == ragdollBodyForAddA.m_data ? 0 : ragdollBodyForAddA.m_size;
+                int bytes = (ragdollBodyForAddA.m_initialCapacity * 4 + 0x7f) & ~0x7f;
+                hkLifoAllocator* heap2 = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                 int rounded = (bytes + 0xf) & ~0xf;
-                if (bytes <= heap2->slab && loc + rounded == heap2->cur && heap2->first != loc) heap2->cur = loc;
+                if (bytes <= heap2->m_slabSize && loc + rounded == heap2->m_cur && heap2->m_firstNonLifoEnd != loc) heap2->m_cur = loc;
                 else hkLifoAllocator_slowBlockFree(heap2, loc, rounded);
-                ragdollBodyForAddA.size = 0;
-                if (ragdollBodyForAddA.cap >= 0)
-                    BufFree(&hkContainerHeapAllocator_s_alloc, ragdollBodyForAddA.data, ragdollBodyForAddA.Cap() * 4);
+                ragdollBodyForAddA.m_size = 0;
+                if (ragdollBodyForAddA.m_capacityAndFlags >= 0)
+                    BufFree(&hkContainerHeapAllocator_s_alloc, ragdollBodyForAddA.m_data, ragdollBodyForAddA.Cap() * 4);
             } else {
                 bhkWorld_RemoveObjects(obj, true, 0);
                 uint8_t removeRagdollFunc = 0;
@@ -626,11 +626,11 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     }
     if (a->pCurrentProcess) AIProcess_ClearPerks(a->pCurrentProcess);
     VF(void (*)(Actor*), a, 0x868)(a);
-    a->pRace = a->pBaseForm->pRace;
-    ActorValueSingleton* av = BSTSingletonImplicit_ActorValue_QInstance();
+    a->pRace = a->data_pObjectReference->pFormRace;
+    ActorValue* av = BSTSingletonImplicit_ActorValue_QInstance();
     ActorValueOwnerSub* avo = &a->actorValueOwner;
-    if (avo->GetActorValue(av->pAV_108) > zero)
-        a->magicTargetFlags |= 2;
+    if (avo->GetActorValue(av->pINVISIBILITY) > zero)
+        a->ucFlags |= 2;
     ActorUtils_CalculateDamageTypeResistances(a);
     if (!(bool)((pSaveLoadGame->uiFlags >> 1) & 1) && !obj)
         Actor_ClearAnimationStates(a);
@@ -688,26 +688,26 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         }
         BGSAnimationSystemUtils_CheckActorAfterLoadAndInitializeIfNecessary(a);
     }
-    if ((bool)((a->m_uFlags.v >> 9) & 1)) ProcessLists_AddActorToTempChangeList(BSTSingletonSDMBase_pinstanceS_ProcessLists, a);
+    if ((bool)((a->m_uFlags.Flags >> 9) & 1)) ProcessLists_AddActorToTempChangeList(BSTSingletonSDMBase_pinstanceS_ProcessLists, a);
     Actor_CalculateEssentialProtected(a);
     BGSAnimationSystemUtils_ReleaseUnrecoverableSubgraphsForLoadedActor(a);
     if (a->spMovementController) MovementControllerNPC_FinishLoadGame(a->spMovementController);
-    TESNPC* base = a->pBaseForm;
-    if (base && (bool)((base->uiTemplateUseFlags >> 5) & 1) && !TESActorBaseData_GetUsesLeveledTemplate(&base->actorBaseData, 0xffffffffu)) {
-        void* pk = a->pBaseForm->pCrimeFaction;
+    TESNPC* base = a->data_pObjectReference;
+    if (base && (bool)((base->actorData_iActorBaseFlags >> 5) & 1) && !TESActorBaseData_GetUsesLeveledTemplate(&base->actorBaseData, 0xffffffffu)) {
+        void* pk = a->data_pObjectReference->pCrimeFaction;
         if (pk && Actor_GetFactionRank(a, pk, 0) == -1)
-            a->pBaseForm->pCrimeFaction = 0;
+            a->data_pObjectReference->pCrimeFaction = 0;
     }
     if (PowerArmor_QActorInPowerArmor(a)) {
-        if (TESObjectREFR_GetKeywordItemCount(a, PowerArmor_GetFrameKeyword(), ARMO_ID, true, 0) == 0 && a->pBaseForm && a->pBaseForm->pPowerArmorRef != 0)
+        if (TESObjectREFR_GetKeywordItemCount(a, PowerArmor_GetFrameKeyword(), ARMO_ID, true, 0) == 0 && a->data_pObjectReference && a->data_pObjectReference->pPowerArmorFurn != 0)
             PowerArmor_SwitchToPowerArmor(a, 0, 0);
     }
     a->fVoiceTimer = 0;
     if (VF(uint8_t (*)(BGSLoadFormBuffer*), ld, 8)(ld) < 0x41) {
-        if (CombatFormulas_IsConditionCrippled(a, BSTSingletonImplicit_ActorValue_QInstance()->pAV_C8)) {
-            ActorValueSingleton* av2 = BSTSingletonImplicit_ActorValue_QInstance();
+        if (CombatFormulas_IsConditionCrippled(a, BSTSingletonImplicit_ActorValue_QInstance()->pENDURANCE_CONDITION)) {
+            ActorValue* av2 = BSTSingletonImplicit_ActorValue_QInstance();
             ActorValueOwnerSub* owner = &a->actorValueOwner;
-            owner->ModActorValue(1, av2->pAV_2B0, 75.0f);
+            owner->ModActorValue(1, av2->pAP_RATE_MULT, 75.0f);
         }
     }
 }

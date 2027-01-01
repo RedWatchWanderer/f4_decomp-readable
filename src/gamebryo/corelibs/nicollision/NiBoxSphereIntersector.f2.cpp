@@ -65,14 +65,14 @@ struct NiPoint3 {
 
 
 struct NiBoxBV : NiBoundingVolume {
-    NiPoint3 center;
-    NiPoint3 axis[3];
-    float extent[3];
+    NiPoint3 m_kBox_m_kCenter;
+    NiPoint3 m_kBox_m_akAxis[3];
+    float m_kBox_m_afExtent[3];
 };
 
 struct NiSphereBV : NiBoundingVolume {
-    NiPoint3 center;
-    float radius;
+    NiPoint3 m_kSphere_m_kCenter;
+    float m_kSphere_m_fRadius;
 };
 
 struct NiIntersector {
@@ -89,10 +89,10 @@ struct NiIntersector {
 };
 
 struct NiBoxSphereIntersector : NiIntersector {
-    const NiBoxBV* box;
-    const NiSphereBV* sphere;
-    float inverseRadiusSquared;
-    float coordinates[3];
+    const NiBoxBV* m_kBox;
+    const NiSphereBV* m_kSphere;
+    float m_fInvRadiusSqr;
+    float m_afParameter[3];
 
     void ComputeContactInformation(const NiPoint3& boxVelocity, const NiPoint3& sphereVelocity);
 };
@@ -104,18 +104,18 @@ void NiBoxSphereIntersector::ComputeContactInformation(const NiPoint3& kV0, cons
     if (intersectionType == 2) {
         contactPoint = kV0;
         contactPoint *= contactTime;
-        contactPoint += box->center;
+        contactPoint += m_kBox->m_kBox_m_kCenter;
         for (int i = 0; i < 3; ++i) {
-            NiPoint3 scratch = box->axis[i];
-            scratch *= coordinates[i];
+            NiPoint3 scratch = m_kBox->m_kBox_m_akAxis[i];
+            scratch *= m_afParameter[i];
             contactPoint += scratch;
         }
         for (int i = 0; i < 3; ++i) {
-            contactPoint += box->axis[i] * coordinates[i];
+            contactPoint += m_kBox->m_kBox_m_akAxis[i] * m_afParameter[i];
         }
         contactNormal = kV1;
         contactNormal *= contactTime;
-        contactNormal += sphere->center;
+        contactNormal += m_kSphere->m_kSphere_m_kCenter;
         contactNormal -= contactPoint;
         contactNormal.Unitize();
     } else {
@@ -123,32 +123,32 @@ void NiBoxSphereIntersector::ComputeContactInformation(const NiPoint3& kV0, cons
         if (fDeltaVSqr < -1.0e-5f) {
             NiPoint3 direction = kV0;
             direction.Unitize();
-            direction *= -2.0f * sphere->radius;
-            direction += box->center;
-            direction -= sphere->center;
+            direction *= -2.0f * m_kSphere->m_kSphere_m_fRadius;
+            direction += m_kBox->m_kBox_m_kCenter;
+            direction -= m_kSphere->m_kSphere_m_kCenter;
             direction.Unitize();
             contactPoint = direction;
-            contactPoint *= sphere->radius;
-            contactPoint += sphere->center;
+            contactPoint *= m_kSphere->m_kSphere_m_fRadius;
+            contactPoint += m_kSphere->m_kSphere_m_kCenter;
             contactNormal = direction * -1.0f;
         } else {
             if (fDeltaVSqr > 1.0e-5f) {
-                contactPoint = box->center;
+                contactPoint = m_kBox->m_kBox_m_kCenter;
                 for (int i = 0; i < 3; ++i) {
-                    NiPoint3 scratch = box->axis[i];
-                    scratch *= coordinates[i];
+                    NiPoint3 scratch = m_kBox->m_kBox_m_akAxis[i];
+                    scratch *= m_afParameter[i];
                     contactPoint += scratch;
                 }
-                contactPoint = box->center;
+                contactPoint = m_kBox->m_kBox_m_kCenter;
                 for (int i = 0; i < 3; ++i) {
-                    contactPoint += box->axis[i] * coordinates[i];
+                    contactPoint += m_kBox->m_kBox_m_akAxis[i] * m_afParameter[i];
                 }
             } else {
-                contactPoint = sphere->center;
-                contactPoint += box->center;
+                contactPoint = m_kSphere->m_kSphere_m_kCenter;
+                contactPoint += m_kBox->m_kBox_m_kCenter;
                 contactPoint *= 0.5f;
             }
-            contactNormal = sphere->center;
+            contactNormal = m_kSphere->m_kSphere_m_kCenter;
             contactNormal -= contactPoint;
             NiPoint3_Unitize(&contactNormal);
         }

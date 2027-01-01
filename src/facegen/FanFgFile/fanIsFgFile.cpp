@@ -38,8 +38,8 @@ public:
 
     bool isCorrectFileId(const std::string& aFileName);
 
-    std::string m_fileName;
-    std::string m_fileId;
+    std::string m_fname;
+    std::string fileId;
 };
 
 // src: PC_PDB_2019 0x14292f1c0

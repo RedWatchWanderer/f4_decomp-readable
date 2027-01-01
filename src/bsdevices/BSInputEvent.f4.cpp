@@ -25,17 +25,17 @@ struct BSAutoReadLock {
 
 struct BSInputEventReceiver {
     virtual void PerformInputProcessing(void*);
-    int32_t iLastEventTime;
+    int32_t uiCurrInputTimeCount;
 };
 
 
 // src: PC_PDB_2019 0x141b2d300
 void LocalFn(BSInputEventQueue* self, BSInputEventReceiver& arReceiver) {
     BSAutoReadLock guard(&self->InputLock);
-    if (arReceiver.iLastEventTime == -1) {
+    if (arReceiver.uiCurrInputTimeCount == -1) {
         BSAutoReadLock inner(&self->InputLock);
-        arReceiver.iLastEventTime = (int32_t)self->uiEventTimeCounter;
+        arReceiver.uiCurrInputTimeCount = (int32_t)self->uiEventTimeCounter;
     } else {
-        arReceiver.PerformInputProcessing(BSInputEventQueue_GetQueueHead(self, &arReceiver.iLastEventTime));
+        arReceiver.PerformInputProcessing(BSInputEventQueue_GetQueueHead(self, &arReceiver.uiCurrInputTimeCount));
     }
 }

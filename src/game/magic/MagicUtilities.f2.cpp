@@ -526,8 +526,8 @@ public:
 // src: PC_PDB_2019 traversal specialization.
 struct CountActorValueEffects
 {
-    const ActorValueInfo& arInfo;
-    bool found;
+    const ActorValueInfo& pActorValue;
+    bool bFound;
 };
 
 // src: MagicTarget virtual interface through the active effect list accessor.
@@ -573,7 +573,7 @@ inline bool MagicTargetListAccess::HasActorValueEffect(const ActorValueInfo& inf
     ++effects->traversalDepth;
     BSTArray_ForEach_CountActorValueEffects(effects, visitor);
     --effects->traversalDepth;
-    return visitor.found;
+    return visitor.bFound;
 }
 
 // src: PC_PDB_2019 0x140c73f10

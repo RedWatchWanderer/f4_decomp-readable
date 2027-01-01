@@ -11,13 +11,13 @@
 
 // @f4 0x1413a4e20  game/script/bindings/BGSActorValueBindings.cpp:34
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 98 as "ActorValue".  src: STRING "ActorValue"
 void GameScript_BindActorValueTypeToScript(Holder* holder)
 {
-    holder->sink->Report(98, "ActorValue");
+    holder->pPtr->Report(98, "ActorValue");
 }
 
 // @f4 0x1413a4e40  game/script/bindings/BGSActorValueBindings.cpp:41

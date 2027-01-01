@@ -86,7 +86,7 @@ class Crime
 {
 public:
     uint64_t unk00;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hVictim;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hCrimetarget;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hCriminal;
     uint64_t unk10;
     uint64_t pObjectStolen;
@@ -97,9 +97,9 @@ public:
     uint64_t pOwnership;
     uint64_t unk48;
     uint32_t iCrimeStamp;
-    AITimeStamp YieldStamp;
+    AITimeStamp fCrimeTimeStamp;
     uint64_t unk58;
-    TESFaction* pFaction;
+    TESFaction* pCrimeFaction;
 };
 
 // Q14: the simple list's inline members, written over the shared node type
@@ -236,21 +236,21 @@ BSSimpleList<Crime*>* ProcessLists::RemoveCrimesForYieldCheck(float afTime)
         while (pNode && !static_cast<CrimeList*>(pNode)->IsEmpty())
         {
             Crime* pCrime = pNode->m_item;
-            if (!(GetTimeElapsed(pCrime->YieldStamp) > afTime))
+            if (!(GetTimeElapsed(pCrime->fCrimeTimeStamp) > afTime))
             {
             NiPointer<TESObjectREFR> spVictim;
-            Actor* pVictim = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pCrime->hVictim, spVictim) ? AsActor(spVictim) : 0;
+            Actor* pVictim = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pCrime->hCrimetarget, spVictim) ? AsActor(spVictim) : 0;
             if (pVictim)
             {
-                TESFaction* pFaction = pCrime->pFaction;
+                TESFaction* pFaction = pCrime->pCrimeFaction;
                 if (pFaction && !BSTSingletonSDMBase_pinstanceS_ProcessLists->IsEnemyFactionofOtherCrime(pFaction, pCrime))
                     pFaction->SetPCAnEnemy(false, false);
                 BSSimpleList<Crime*>* pPlayerCrimes = pVictim->spExtraList.pPtr->GetPlayerCrimeList();
                 if (pPlayerCrimes)
                     static_cast<CrimeList*>(pPlayerCrimes)->Remove(pCrime);
                 Actor_SetAngryAtPlayer(pVictim, false);
-                if (pCrime->pFaction)
-                    pCrime->pFaction->SetPCAnEnemy(false, false);
+                if (pCrime->pCrimeFaction)
+                    pCrime->pCrimeFaction->SetPCAnEnemy(false, false);
                 if (pPrev)
                 {
                     static_cast<CrimeList*>(pPrev)->Remove(pCrime);

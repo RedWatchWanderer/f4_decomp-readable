@@ -7,20 +7,20 @@
 class TBO_InstanceData {
 public:
     virtual void* DeleteThis(uint32_t flags);
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 // A lookup result holding a counted reference.
 struct LookupResult {
     ~LookupResult() {
-        TBO_InstanceData* held = ref;
-        if (held && _InterlockedDecrement(&held->refCount) == 0) {
+        TBO_InstanceData* held = spInstanceData;
+        if (held && _InterlockedDecrement(&held->uiRefCount) == 0) {
             held->DeleteThis(1);
         }
     }
 
-    uint64_t key;
-    TBO_InstanceData* ref;
+    uint64_t pObject;
+    TBO_InstanceData* spInstanceData;
 };
 
 class ScoredActor {

@@ -17,7 +17,7 @@ class BSTriShape
 public:
     virtual ~BSTriShape();
     virtual void DeleteThis();
-    volatile long references;
+    volatile long m_uiRefCount;
 };
 
 struct BSFaceCustomizationShader
@@ -42,7 +42,7 @@ void BSFaceCustomizationShader_dtor(BSFaceCustomizationShader* shader)
     BSFaceCustomizationShader_pInstance = 0;
 
     BSTriShape* resource = shader->spScreenTriShape;
-    if (resource && !_InterlockedDecrement(&resource->references))
+    if (resource && !_InterlockedDecrement(&resource->m_uiRefCount))
         resource->DeleteThis();
 
     BSShader_dtor(shader);
@@ -113,7 +113,7 @@ extern unsigned BSFaceCustomizationShaderMacros_GetVertexShaderID(unsigned);
 extern unsigned BSFaceCustomizationShaderMacros_GetPixelShaderID(unsigned);
 struct BSFaceCustomizationShader {
   unsigned char shaderData[0x118];
-  unsigned currentTechnique, currentDecl;
+  unsigned uiCurrentTechniqueID, uiCurrentDecl;
   bool SetupTechnique(unsigned technique);
   bool BSShader_BeginTechnique(unsigned vertex, unsigned pixel, unsigned geometry,
                      unsigned flags);
@@ -124,8 +124,8 @@ bool BSFaceCustomizationShader::SetupTechnique(unsigned auiCurrentPass) {
   unsigned uipsid = BSFaceCustomizationShaderMacros_GetPixelShaderID(auiCurrentPass);
   bool success = BSShader_BeginTechnique(uivsid, 0, 0, uipsid);
   if (success) {
-    currentTechnique = auiCurrentPass;
-    currentDecl = 0;
+    uiCurrentTechniqueID = auiCurrentPass;
+    uiCurrentDecl = 0;
     {
       TextureResource *texture = BSFaceCustomizationShader_pmaskTexA[0];
       void *view = texture ? texture->view : 0;
@@ -282,10 +282,10 @@ struct FaceLayout {
   unsigned char offsets[0x18];
 };
 struct ConstantGroup {
-  void *buffer;
-  float *data;
+  void *pBuffer;
+  float *pData;
   FaceColor &at(unsigned char offset) {
-    return *reinterpret_cast<FaceColor *>(data + offset);
+    return *reinterpret_cast<FaceColor *>(pData + offset);
   }
 };
 struct MappedResource {
@@ -306,34 +306,34 @@ struct DeviceMethods {
 struct DeviceContext {
   DeviceMethods *methods;
 };
-struct FaceBindings {
-  unsigned dirty;
+struct BSGraphics_RendererShadowState {
+  unsigned uiDirty;
   char blendState[0xcc];
-  unsigned blendOption;
+  unsigned eAlphaBlendWriteMode;
   char otherBindings[0x630 - 0xd4];
   void *vertex;
   void *otherVertexBuffers[2];
   void *pixel;
 };
-struct FaceRenderer {
+struct BSGraphics_Context {
   char deviceData[0xa08];
   void *customizationBuffer;
   char otherResources[0x1b50 - 0xa10];
-  void *activeCustomization;
+  void *MiscConstantGroup_pBuffer;
   char contextState[0x18];
-  FaceBindings bindings;
+  BSGraphics_RendererShadowState bindings;
 };
 
-extern FaceRenderer *BSGraphics_pDefaultContext;
+extern BSGraphics_Context *BSGraphics_pDefaultContext;
 extern __declspec(thread) DeviceContext *BSGraphics_pContext;
-extern __declspec(thread) FaceRenderer *BSGraphics_pCurContext;
+extern __declspec(thread) BSGraphics_Context *BSGraphics_pCurContext;
 extern FaceLayout *BSShader_pCurrentVertexShader, *BSShader_pCurrentPixelShader;
 extern FaceColor BSGraphics_Renderer_GetShaderConstantPointer_tmp_2, BSGraphics_Renderer_GetShaderConstantPointer_tmp;
 extern void BSGraphics_CheckCurrentThread();
-extern ConstantGroup *BSGraphics_Context_GetConstantBuffer_VertexShader(FaceRenderer *, FaceLayout *, unsigned);
-extern ConstantGroup *BSGraphics_Context_GetConstantBuffer_PixelShader(FaceRenderer *, FaceLayout *, unsigned);
+extern ConstantGroup *BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_Context *, FaceLayout *, unsigned);
+extern ConstantGroup *BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_Context *, FaceLayout *, unsigned);
 
-static inline FaceBindings &currentBindings() {
+static inline BSGraphics_RendererShadowState &currentBindings() {
   return BSGraphics_pCurContext ? BSGraphics_pCurContext->bindings : BSGraphics_pDefaultContext->bindings;
 }
 
@@ -341,15 +341,15 @@ extern float BSFaceCustomizationShader_uiTextureCount, BSGraphics_gRenderTargetM
 extern void *BSFaceCustomizationShader_uiTextureFlags, *BSFaceCustomizationShader_fTintColors, *BSFaceCustomizationShader_fBlendMult, *BSFaceCustomizationShader_uiMapIndices;
 
 static inline void mapConstants(ConstantGroup &group) {
-  if (group.buffer) {
+  if (group.pBuffer) {
     MappedResource mapped;
-    BSGraphics_pContext->methods->Map(BSGraphics_pContext, group.buffer, 0, 4, 0, &mapped);
-    group.data = static_cast<float *>(mapped.data);
+    BSGraphics_pContext->methods->Map(BSGraphics_pContext, group.pBuffer, 0, 4, 0, &mapped);
+    group.pData = static_cast<float *>(mapped.data);
   }
 }
 static inline void unmapConstants(ConstantGroup &group) {
-  if (group.buffer)
-    BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, group.buffer, 0);
+  if (group.pBuffer)
+    BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, group.pBuffer, 0);
 }
 
 static inline char *mapBuffer(void *buffer) {
@@ -386,19 +386,19 @@ void BSFaceCustomizationShader::SetupGeometry() {
   unmapConstants(vertex);
   unmapConstants(pixel);
   BSGraphics_CheckCurrentThread();
-  FaceBindings &state = currentBindings();
-  if (vertex.buffer != state.vertex) {
+  BSGraphics_RendererShadowState &state = currentBindings();
+  if (vertex.pBuffer != state.vertex) {
     BSGraphics_pContext->methods->VSSetConstantBuffers(BSGraphics_pContext, 2, 1,
-                                                 &vertex.buffer);
-    state.vertex = vertex.buffer;
+                                                 &vertex.pBuffer);
+    state.vertex = vertex.pBuffer;
   }
-  if (pixel.buffer != state.pixel) {
+  if (pixel.pBuffer != state.pixel) {
     BSGraphics_pContext->methods->PSSetConstantBuffers(BSGraphics_pContext, 2, 1,
-                                                 &pixel.buffer);
-    state.pixel = pixel.buffer;
+                                                 &pixel.pBuffer);
+    state.pixel = pixel.pBuffer;
   }
   BSGraphics_CheckCurrentThread();
-  void *&buffer = BSGraphics_pCurContext->activeCustomization;
+  void *&buffer = BSGraphics_pCurContext->MiscConstantGroup_pBuffer;
   buffer = BSGraphics_pCurContext->customizationBuffer;
   char *pcustomConstants = mapBuffer(buffer);
   memcpy_s(pcustomConstants, 512, BSFaceCustomizationShader_uiTextureFlags, 512);
@@ -410,10 +410,10 @@ void BSFaceCustomizationShader::SetupGeometry() {
     BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, buffer, 0);
   BSGraphics_CheckCurrentThread();
   BSGraphics_pContext->methods->PSSetConstantBuffers(BSGraphics_pContext, 12, 1, &buffer);
-  FaceBindings &endState = currentBindings();
-  if (endState.blendOption != 2) {
-    endState.dirty |= 16;
-    endState.blendOption = 2;
+  BSGraphics_RendererShadowState &endState = currentBindings();
+  if (endState.eAlphaBlendWriteMode != 2) {
+    endState.uiDirty |= 16;
+    endState.eAlphaBlendWriteMode = 2;
   }
 }
 }   // namespace ns_BSFaceCustomizationShader_SetupGeometry
@@ -449,6 +449,6 @@ int BSFaceCustomizationShader_GetTechniqueCount(void)
 
 // @f4 0x142884440
 namespace ns_BSFaceCustomizationShader_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;extern void* BSFaceCustomizationShader_vftable_NiRefObject[];extern void* BSFaceCustomizationShader_vftable_BSReloadShaderI[];extern void* BSFaceCustomizationShader_pInstance;struct NiRefObject{virtual void v0();virtual void DeleteThis();long count;};
-struct BSFaceCustomizationShader{void* vtable;void* field08;void* secondVtable;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;NiRefObject* ref;void BSShader_dtor();BSFaceCustomizationShader* BSFaceCustomizationShader_scalar_deleting_dtor(unsigned);};BSFaceCustomizationShader* BSFaceCustomizationShader::BSFaceCustomizationShader_scalar_deleting_dtor(unsigned flags){vtable=BSFaceCustomizationShader_vftable_NiRefObject;secondVtable=BSFaceCustomizationShader_vftable_BSReloadShaderI;BSFaceCustomizationShader_pInstance=0;NiRefObject* p=ref;if(p&&!_InterlockedDecrement(&p->count))p->DeleteThis();BSShader_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
+extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;extern void* BSFaceCustomizationShader_vftable_NiRefObject[];extern void* BSFaceCustomizationShader_vftable_BSReloadShaderI[];extern void* BSFaceCustomizationShader_pInstance;struct NiRefObject{virtual void v0();virtual void DeleteThis();long m_uiRefCount;};
+struct BSFaceCustomizationShader{void* vtable;void* field08;void* secondVtable;void* field18;void* field20;void* field28;void* field30;void* VertexShaderMap_pTerminator;void* field40;void* VertexShaderMap_pTable;void* field50;void* field58;void* field60;void* HullShaderMap_pTerminator;void* field70;void* HullShaderMap_pTable;void* field80;void* field88;void* field90;void* DomainShaderMap_pTerminator;void* fielda0;void* DomainShaderMap_pTable;void* fieldb0;void* fieldb8;void* fieldc0;void* PixelShaderMap_pTerminator;void* fieldd0;void* PixelShaderMap_pTable;void* fielde0;void* fielde8;void* fieldf0;void* ComputeShaderMap_pTerminator;void* field100;void* ComputeShaderMap_pTable;void* pFXPFilename;void* field118;NiRefObject* spScreenTriShape;void BSShader_dtor();BSFaceCustomizationShader* BSFaceCustomizationShader_scalar_deleting_dtor(unsigned);};BSFaceCustomizationShader* BSFaceCustomizationShader::BSFaceCustomizationShader_scalar_deleting_dtor(unsigned flags){vtable=BSFaceCustomizationShader_vftable_NiRefObject;secondVtable=BSFaceCustomizationShader_vftable_BSReloadShaderI;BSFaceCustomizationShader_pInstance=0;NiRefObject* p=spScreenTriShape;if(p&&!_InterlockedDecrement(&p->m_uiRefCount))p->DeleteThis();BSShader_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
 }   // namespace ns_BSFaceCustomizationShader_scalar_deleting_dtor

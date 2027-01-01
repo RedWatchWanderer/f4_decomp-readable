@@ -292,10 +292,10 @@ BSContainer::ForEachResult CheckSummonedActorEffect_operator_call(CheckSummonedA
 
 struct CheckSummonedActorEffect
 {
-    CheckSummonedActorEffect(Actor* apActor, bool abDispel) : pFound(0), pActor(apActor), bDispel(abDispel) {}
+    CheckSummonedActorEffect(Actor* apActor, bool abDispel) : pFoundEffect(0), pTarget(apActor), bDispel(abDispel) {}
     BSContainer::ForEachResult operator()(const ActiveEffectPtr& arEffect) { return CheckSummonedActorEffect_operator_call(this, arEffect); }
-    ActiveEffect* pFound;   // src: reasoned (returned by CheckSummonedActor)
-    Actor* pActor;          // src: reasoned (the summoner, this)
+    ActiveEffect* pFoundEffect;   // src: reasoned (returned by CheckSummonedActor)
+    Actor* pTarget;          // src: reasoned (the summoner, this)
     bool bDispel;           // src: reasoned (abDispel)
 };
 
@@ -305,13 +305,13 @@ BSContainer::ForEachResult CheckSummonedActorEffect_operator_call(CheckSummonedA
         ActorHandle_t hSummoned = arEffect.pPtr ? ActorHandle_t(static_cast<SummonCreatureEffect*>(arEffect.pPtr)->hCommandedActor) : ActorHandle_t(BSUntypedPointerHandle_21_5_hNull);
         NiPointer<Actor> spSummoned;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hSummoned, spSummoned);
-        if (spSummoned == apVisitor->pActor) {
+        if (spSummoned == apVisitor->pTarget) {
             if (apVisitor->bDispel)
                 arEffect.pPtr->Dispel(true);
-            apVisitor->pFound = arEffect.pPtr;
+            apVisitor->pFoundEffect = arEffect.pPtr;
         }
     }
-    return apVisitor->pFound ? BSContainer::kStop : BSContainer::kContinue;
+    return apVisitor->pFoundEffect ? BSContainer::kStop : BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 0x140e15360
@@ -323,5 +323,5 @@ ActiveEffect* Actor::CheckSummonedActor(bool abDispel)
         if (spcommander)
             spcommander->ForEachActiveEffect(visitor);
     }
-    return visitor.pFound;
+    return visitor.pFoundEffect;
 }

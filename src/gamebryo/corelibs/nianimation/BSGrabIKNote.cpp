@@ -22,29 +22,29 @@ public:
     virtual size_t DoRead(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
 struct PairStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    PairBinaryStream* m_pkIstr;   // 398
+    PairBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->DoRead(&value, sizeof(T));
+    PairBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->DoRead(&value, sizeof(T));
 }
 
 template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    PairBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVBSGrabIKNote@@); the fields this function streams
@@ -52,9 +52,9 @@ struct BSGrabIKNoteStreamView {
     void* vtable;
     void* unk08;
     void* unk10;
-    uint32_t value18;  // 18
-    uint32_t value1C;  // 1C
-    uint32_t value20;  // 20
+    uint32_t eArm;  // 18
+    uint32_t fGain;  // 1C
+    uint32_t eState;  // 20
 };
 
 void BSAnimNote_LoadBinary(BSGrabIKNoteStreamView* object, PairStream& stream);  // the base class's LoadBinary
@@ -64,9 +64,9 @@ void BSAnimNote_LoadBinary(BSGrabIKNoteStreamView* object, PairStream& stream); 
 void LoadBinary(BSGrabIKNoteStreamView* object, PairStream& arStream)
 {
     BSAnimNote_LoadBinary(object, arStream);
-    PairLoadBinary(arStream, object->value18);
-    PairLoadBinary(arStream, object->value1C);
-    PairLoadBinary(arStream, object->value20);
+    PairLoadBinary(arStream, object->eArm);
+    PairLoadBinary(arStream, object->fGain);
+    PairLoadBinary(arStream, object->eState);
 }
 
 // @f4 0x141c48480  gamebryo/corelibs/nianimation/BSGrabIKNote.cpp:101
@@ -100,7 +100,7 @@ public:
     virtual void Slot5();
     virtual size_t DoWrite(void* buffer, size_t bytes);
 
-    uint64_t absoluteCurrentPos;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The engine's object stream; only the output stream is named.  src: RTTI
@@ -122,11 +122,11 @@ void BSGrabIKNote_SaveBinary(BSGrabIKNote* object, NiStream& arStream)
 {
     BSAnimNote_SaveBinary(object, &arStream);
     NiBinaryStream* input = arStream.m_pkOstr;
-    input->absoluteCurrentPos += input->DoWrite(&object->values[0], 4);
+    input->m_uiAbsoluteCurrentPos += input->DoWrite(&object->values[0], 4);
     input = arStream.m_pkOstr;
-    input->absoluteCurrentPos += input->DoWrite(&object->values[1], 4);
+    input->m_uiAbsoluteCurrentPos += input->DoWrite(&object->values[1], 4);
     input = arStream.m_pkOstr;
-    input->absoluteCurrentPos += input->DoWrite(&object->values[2], 4);
+    input->m_uiAbsoluteCurrentPos += input->DoWrite(&object->values[2], 4);
 }
 }   // namespace ns_BSGrabIKNote_SaveBinary
 
@@ -237,8 +237,8 @@ struct Arg1;
 struct BSGrabIKNote
 {
 	char pad00[0x18];
-	unsigned int u18;
-	unsigned int u1c;
+	unsigned int eArm;
+	unsigned int fGain;
 	unsigned int eState;
     void CopyMembers(Arg1* apArg1);
 };
@@ -246,9 +246,9 @@ struct BSGrabIKNote
 struct Arg1
 {
 	char pad00[0x18];
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
+	unsigned int eArm;
+	unsigned int fGain;
+	unsigned int eState;
 };
 
 void BSAnimNote_CopyMembers();
@@ -256,10 +256,10 @@ void BSAnimNote_CopyMembers();
 void BSGrabIKNote::CopyMembers(Arg1* pDest)
 {
 	BSAnimNote_CopyMembers();
-	pDest->u18 = u18;
-	pDest->u1c = u1c;
+	pDest->eArm = eArm;
+	pDest->fGain = fGain;
 	unsigned int u202 = eState;
-	pDest->u20 = u202;
+	pDest->eState = u202;
 }
 }   // namespace ns_BSGrabIKNote_CopyMembers
 

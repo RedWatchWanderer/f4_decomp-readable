@@ -52,13 +52,13 @@ struct __declspec(align(16)) PackedBoxVector {
 
 struct NiMatrix3
 {
-    float entry[3][4];
+    float m_pEntry[3][4];
     NiPoint3 rotate(const NiPoint3& point) const
     {
-        const float xFromX = entry[0][0] * point.x;
-        return NiPoint3(xFromX + entry[1][0] * point.y + entry[2][0] * point.z,
-                         entry[0][1] * point.x + entry[1][1] * point.y + entry[2][1] * point.z,
-                         entry[0][2] * point.x + entry[1][2] * point.y + entry[2][2] * point.z);
+        const float xFromX = m_pEntry[0][0] * point.x;
+        return NiPoint3(xFromX + m_pEntry[1][0] * point.y + m_pEntry[2][0] * point.z,
+                         m_pEntry[0][1] * point.x + m_pEntry[1][1] * point.y + m_pEntry[2][1] * point.z,
+                         m_pEntry[0][2] * point.x + m_pEntry[1][2] * point.y + m_pEntry[2][2] * point.z);
     }
 };
 
@@ -90,14 +90,14 @@ void NiOBBox_Transform(NiOBBox& box, const NiTransform& xform)
     PackedBoxVector rotated;
     const NiPoint3 point = box.model.center;
     rotated.coordinates[0] =
-        xform.m_Rotate.entry[0][0] * point.x + xform.m_Rotate.entry[1][0] * point.y +
-        xform.m_Rotate.entry[2][0] * point.z;
+        xform.m_Rotate.m_pEntry[0][0] * point.x + xform.m_Rotate.m_pEntry[1][0] * point.y +
+        xform.m_Rotate.m_pEntry[2][0] * point.z;
     rotated.coordinates[1] =
-        xform.m_Rotate.entry[0][1] * point.x + xform.m_Rotate.entry[1][1] * point.y +
-        xform.m_Rotate.entry[2][1] * point.z;
+        xform.m_Rotate.m_pEntry[0][1] * point.x + xform.m_Rotate.m_pEntry[1][1] * point.y +
+        xform.m_Rotate.m_pEntry[2][1] * point.z;
     rotated.coordinates[2] =
-        xform.m_Rotate.entry[0][2] * point.x + xform.m_Rotate.entry[1][2] * point.y +
-        xform.m_Rotate.entry[2][2] * point.z;
+        xform.m_Rotate.m_pEntry[0][2] * point.x + xform.m_Rotate.m_pEntry[1][2] * point.y +
+        xform.m_Rotate.m_pEntry[2][2] * point.z;
     PackedBoxVector result = offset + rotated * xform.m_fScale;
     __m128 center = result.packed;
     box.world.center = NiPoint3(center.m128_f32[0], center.m128_f32[1], center.m128_f32[2]);

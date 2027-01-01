@@ -65,7 +65,7 @@ class BSWin32GameDataSystemUtility : public BSGameDataSystemUtility {
 public:
   virtual void EnumerateDLCPackages(bool aWarnAboutNewDLC);
   char pad08[0x6c8 - 8];
-  FixedStringArray DLCPackages;
+  FixedStringArray DLCMasterFilesAndPlugins;
 };
 
 struct EnumerateDLCClosure {
@@ -86,12 +86,12 @@ void BSWin32GameDataSystemUtility::EnumerateDLCPackages(bool aWarnAboutNewDLC) {
     HANDLE hFind = FindFirstFileA(psearchPathA, &findFileData);
     if (hFind != (HANDLE)-1) {
       BSsprintf(pdlcFilename, 260, "Data\\%s", findFileData.cFileName);
-      DLCPackages.AddUnique(BSFixedString(pdlcFilename));
+      DLCMasterFilesAndPlugins.AddUnique(BSFixedString(pdlcFilename));
     }
     FindClose(hFind);
   }
   EnumerateDLCClosure closure = {psearchPathA, &findFileData, pdlcFilename, this};
-  for (FixedStringArray::iterator it = DLCPackages.begin(), end = DLCPackages.end(); it != end; ++it)
+  for (FixedStringArray::iterator it = DLCMasterFilesAndPlugins.begin(), end = DLCMasterFilesAndPlugins.end(); it != end; ++it)
     if (BSGameDataSystemUtility_Win32_lambda_c2bc3470_operator_call(&closure, &*it) != 1)
       break;
 }

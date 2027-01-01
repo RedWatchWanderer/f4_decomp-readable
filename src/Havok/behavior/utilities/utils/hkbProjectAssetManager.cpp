@@ -483,31 +483,31 @@ struct hkAllocVT { void* v0; void* v1; void* v2; void* v3; void (*bufFreeAlt)(hk
 struct hkAllocObj { hkAllocVT* vt; };
 extern hkAllocObj hkContainerTempAllocator_s_alloc;
 extern char hkContainerHeapAllocator_s_alloc;
-struct hkStringBuf { char* data; int size; int capAndFlags; char buf[0x80]; };
-struct hkStrArr { hkStringPtr* data; int size; int capAndFlags; };
+struct hkStringBuf { char* m_string_m_data; int m_string_m_size; int m_string_m_capacityAndFlags; char m_string_m_storage[0x80]; };
+struct hkArray_hkStringPtr { hkStringPtr* m_data; int m_size; int m_capacityAndFlags; };
 struct hkbProjectAssetManager;
 void hkStringBuf_ctor_char(hkStringBuf* b, const char* s);
 void hkStringBuf_pathNormalize(hkStringBuf* b);
-hkStrArr* hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void* map, const char* key, hkStrArr* def);
+hkArray_hkStringPtr* hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void* map, const char* key, hkArray_hkStringPtr* def);
 void hkStringPtr_ctor_2(hkStringPtr* dst, const hkStringPtr* src);
 void hkArrayUtil_reserveMore(void* alloc, void* arr, int elemSize);
-void hkbProjectAssetManager_getDependentResources(char* self, const char* projectPath, hkStrArr* dependentResourceFileNames)
+void hkbProjectAssetManager_getDependentResources(char* self, const char* projectPath, hkArray_hkStringPtr* dependentResourceFileNames)
 {
   hkStringBuf normalizedPath;
   hkStringBuf_ctor_char(&normalizedPath, projectPath);
   hkStringBuf_pathNormalize(&normalizedPath);
-  hkStrArr* deps = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(self + 0x90, normalizedPath.data, 0);
+  hkArray_hkStringPtr* deps = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(self + 0x90, normalizedPath.m_string_m_data, 0);
   if (deps) {
-    for (int i = 0; i < deps->size; i++) {
-      hkStringPtr* src = &deps->data[i];
-      if (dependentResourceFileNames->size == (dependentResourceFileNames->capAndFlags & 0x3fffffff)) hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, dependentResourceFileNames, 8);
-      hkStringPtr* dst = dependentResourceFileNames->data + dependentResourceFileNames->size;
+    for (int i = 0; i < deps->m_size; i++) {
+      hkStringPtr* src = &deps->m_data[i];
+      if (dependentResourceFileNames->m_size == (dependentResourceFileNames->m_capacityAndFlags & 0x3fffffff)) hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, dependentResourceFileNames, 8);
+      hkStringPtr* dst = dependentResourceFileNames->m_data + dependentResourceFileNames->m_size;
       if (dst) hkStringPtr_ctor_2(dst, src);
-      dependentResourceFileNames->size++;
+      dependentResourceFileNames->m_size++;
     }
   }
-  normalizedPath.size = 0;
-  if (normalizedPath.capAndFlags >= 0) hkContainerTempAllocator_s_alloc.vt->bufFreeAlt(&hkContainerTempAllocator_s_alloc, normalizedPath.data, normalizedPath.capAndFlags & 0x3fffffff);
+  normalizedPath.m_string_m_size = 0;
+  if (normalizedPath.m_string_m_capacityAndFlags >= 0) hkContainerTempAllocator_s_alloc.vt->bufFreeAlt(&hkContainerTempAllocator_s_alloc, normalizedPath.m_string_m_data, normalizedPath.m_string_m_capacityAndFlags & 0x3fffffff);
 }
 }   // namespace ns_hkbProjectAssetManager_getDependentResources
 
@@ -838,7 +838,7 @@ public:
     hkBool result = isValid(it);
     return result;
   }
-  hkUlong m_mapState[3];
+  hkUlong m_map[3];
 };
 
 class hkbScriptAssetLoader : public hkReferencedObject {
@@ -951,18 +951,18 @@ struct CharacterInfo;
 
 struct CharacterInfo
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    unsigned char m10; // +0x10
+    void* m_characterSetup; // +0x0
+    void* m_ragdollInterface; // +0x8
+    void* m_projectName; // +0x10
 };
 
 void hkStringPtr_ctor_char(void*, int);
 
 void* hkbProjectAssetManager_CharacterInfo_ctor(CharacterInfo* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    hkStringPtr_ctor_char(&apArg1->m10, 0);
+    apArg1->m_characterSetup = 0;
+    apArg1->m_ragdollInterface = 0;
+    hkStringPtr_ctor_char(&apArg1->m_projectName, 0);
     return apArg1;
 }
 }   // namespace ns_hkbProjectAssetManager_CharacterInfo_ctor
@@ -1080,13 +1080,13 @@ namespace ns_hkbProjectAssetManager_unloadCharacterInstanceInternal {
 
 extern hkContainerHeapAllocator::Allocator hkContainerTempAllocator_s_alloc;
 inline hkMemoryAllocator &getTempAllocator() { return hkContainerTempAllocator_s_alloc; }
-class PathBuf;
-extern void hkStringBuf_ctor_char(PathBuf *self, const char *s) throw();
-extern void hkStringBuf_append(PathBuf *self, const char *s, int len) throw();
-class PathBuf {
+class hkStringBuf;
+extern void hkStringBuf_ctor_char(hkStringBuf *self, const char *s) throw();
+extern void hkStringBuf_append(hkStringBuf *self, const char *s, int len) throw();
+class hkStringBuf {
 public:
-  PathBuf(const char *s) throw() { hkStringBuf_ctor_char(this, s); }
-  ~PathBuf() throw() {
+  hkStringBuf(const char *s) throw() { hkStringBuf_ctor_char(this, s); }
+  ~hkStringBuf() throw() {
     m_size = 0;
     if (m_capacityAndFlags >= 0) {
       getTempAllocator().bufFree(m_data, m_capacityAndFlags & 0x3fffffff);
@@ -1097,7 +1097,7 @@ public:
   char *m_data;
   int m_size;
   int m_capacityAndFlags;
-  char m_inplace[128];
+  char m_string_m_storage[128];
 };
 
 class hkbAnimationBindingSet;
@@ -1209,7 +1209,7 @@ void hkbProjectAssetManager::unloadCharacterInstanceInternal(hkbCharacter *chara
         hkbProjectData *projectData =
             (hkbProjectData *)hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(m_projectDatas, (hkUlong)info->m_characterInfo->m_projectName.cString(), 0);
         hkbProjectStringData *stringData = projectData->m_stringData;
-        PathBuf animationPath(stringData->m_rootPath.cString());
+        hkStringBuf animationPath(stringData->m_rootPath.cString());
         animationPath.append(stringData->m_animationPath.cString());
         hkbBehaviorLoadingUtils::unloadAnimations(setup->m_data->m_stringData, abs, *m_behaviorAssetLoader,
                                                   animationPath.cString(), 0, &m_animationAssetsToLoadCountMap, 0);
@@ -1320,38 +1320,38 @@ hkEnum_hkbProjectAssetManager_AssetManagementMode_signed_char_ctor::hkEnum_hkbPr
 
 // @f4 0x141993290  Havok/common/base/container/pointermap/hkpointermap.h:112
 namespace ns_hkPointerMap_ctor {
-struct Object;
+struct hkPointerMap;
 
-struct Object
+struct hkPointerMap
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
+    void* m_map_m_elem; // +0x0
+    int m_map_m_numElems; // +0x8
+    unsigned int m_map_m_hashMod; // +0xc
 };
 
 
-Object* hkPointerMap_ctor(Object* apArg1)
+hkPointerMap* hkPointerMap_ctor(hkPointerMap* apArg1)
 {
-    apArg1->mc = 0xffffffff;
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
+    apArg1->m_map_m_hashMod = 0xffffffff;
+    apArg1->m_map_m_elem = 0;
+    apArg1->m_map_m_numElems = 0;
     return apArg1;
 }
 }   // namespace ns_hkPointerMap_ctor
 
 // @f4 0x1419932b0  Havok/common/base/types/hkrefptr.inl:11
 namespace ns_hkRefPtr_hkbAssetLoader_ctor {
-struct Object;
+struct hkRefPtr_hkbAssetLoader;
 
-struct Object
+struct hkRefPtr_hkbAssetLoader
 {
-    void* m0; // +0x0
+    void* m_pntr; // +0x0
 };
 
 
-Object* hkRefPtr_hkbAssetLoader_ctor(Object* apArg1)
+hkRefPtr_hkbAssetLoader* hkRefPtr_hkbAssetLoader_ctor(hkRefPtr_hkbAssetLoader* apArg1)
 {
-    apArg1->m0 = 0;
+    apArg1->m_pntr = 0;
     return apArg1;
 }
 }   // namespace ns_hkRefPtr_hkbAssetLoader_ctor
@@ -1422,17 +1422,17 @@ template hkRefPtr<hkbRagdollInterface>::hkRefPtr(hkbRagdollInterface* e);
 
 // @f4 0x141993360  Havok/common/base/types/hkrefptr.inl:11
 namespace ns_hkRefPtr_hkbScriptAssetLoader_ctor {
-struct Object;
+struct hkRefPtr_hkbScriptAssetLoader;
 
-struct Object
+struct hkRefPtr_hkbScriptAssetLoader
 {
-    void* m0; // +0x0
+    void* m_pntr; // +0x0
 };
 
 
-Object* hkRefPtr_hkbScriptAssetLoader_ctor(Object* apArg1)
+hkRefPtr_hkbScriptAssetLoader* hkRefPtr_hkbScriptAssetLoader_ctor(hkRefPtr_hkbScriptAssetLoader* apArg1)
 {
-    apArg1->m0 = 0;
+    apArg1->m_pntr = 0;
     return apArg1;
 }
 }   // namespace ns_hkRefPtr_hkbScriptAssetLoader_ctor
@@ -2224,8 +2224,8 @@ namespace ns_hkStorageStringMap_clear_ProjectDependencies {
 
 class hkBool {
 public:
-    bool m_value;
-    hkBool(bool value) : m_value(value) {}
+    bool m_bool;
+    hkBool(bool value) : m_bool(value) {}
 };
 
 class Dummy {};
@@ -2252,7 +2252,7 @@ extern "C" void hkStorageStringMap_clear_ProjectDependencies(hkCachedHashMap<hkS
     Dummy* it = table->getIterator();
     while (true) {
         hkBool valid = table->isValid(it);
-        if (!valid.m_value)
+        if (!valid.m_bool)
             break;
         hkString::strFree((char*)table->getKey(it), hkContainerHeapAllocator_s_alloc);
         it = table->getNext(it);
@@ -2451,7 +2451,7 @@ const char* hkStorageStringMap_insert_hkbProjectAssetManager(StorageStringMap* s
 
 // @f4 0x1419942c0  Havok/common/base/container/stringmap/hkstoragestringmap.h:33
 namespace ns_hkStorageStringMap_insert_ProjectDependencies {
-struct hkBool { uint8_t value; };
+struct hkBool { uint8_t m_bool; };
 struct Dummy;
 
 struct hkbProjectAssetManager_9942c0
@@ -2494,7 +2494,7 @@ const char* hkStorageStringMap<T, A>::insert(const char* key, hkbProjectAssetMan
     Dummy* entry = m_map.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(key);
     hkBool valid = m_map.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(entry);
     const char* result;
-    if (valid.value == 0)
+    if (valid.m_bool == 0)
     {
         result = hkString_strDup_hkMemoryAllocator(key, hkContainerHeapAllocator_s_alloc);
         m_map.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((uint64_t)result, val);

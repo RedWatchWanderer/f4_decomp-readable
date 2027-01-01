@@ -16,13 +16,13 @@
 namespace ns_PluginsFile_GetPluginsFileAndPath {
 // A fixed string buffer with inline storage: the data pointer refers to the
 // inline array once the buffer has been grown.  src: FormatFixedString260
-struct FixedStringBuffer260 {
+struct BSStaticStringT_260 {
     char m_szInline[0x108];     // 0x000
-    const char* m_pData;        // 0x108
-    uint16_t m_uiLength;        // 0x110
-    uint16_t m_uiCapacity;      // 0x112
+    const char* pString;        // 0x108
+    uint16_t sLen;        // 0x110
+    uint16_t sMaxLen;      // 0x112
 
-    FixedStringBuffer260() : m_pData(0), m_uiLength(0), m_uiCapacity(0) {}
+    BSStaticStringT_260() : pString(0), sLen(0), sMaxLen(0) {}
 };
 
 // The plugin list name prefix and the fallback text.  src: reasoned name
@@ -30,15 +30,15 @@ extern "C" char BSUtilities_pLocalAppDataPath[];
 
 // Formats a string into a fixed buffer; the BSFixedString constructor.
 // src: symbol table
-extern "C" int BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(FixedStringBuffer260* buffer, const char* format, ...);
+extern "C" int BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260* buffer, const char* format, ...);
 extern "C" void BSFixedString_ctor_char(void* self, const char* text);
 
 // Names the string that holds the plugin list.  src: reasoned name
 void* PluginsFile_GetPluginsFileAndPath(void* self)
 {
-    FixedStringBuffer260 outPath;
+    BSStaticStringT_260 outPath;
     BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&outPath, "%sPlugins.txt", BSUtilities_pLocalAppDataPath);
-    const char* text = outPath.m_pData ? outPath.m_pData : "";
+    const char* text = outPath.pString ? outPath.pString : "";
     BSFixedString_ctor_char(self, text);
     return self;
 }
@@ -217,25 +217,25 @@ namespace PluginsFile
 
 // @f4 0x1400467d0  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_BSFixedString_BSTArrayHeapAllocator {
-struct SearchContext {
-    void** items;         // +0x00
+struct BSTArray_BSFixedString {
+    void** pBuffer;         // +0x00
     uint8_t pad_08[0x08]; // +0x08
-    uint32_t count;       // +0x10
+    uint32_t iSize;       // +0x10
 
     int32_t Find(void** key) const
     {
-        uint32_t n = count;
+        uint32_t n = iSize;
         int32_t result = -1;
         for (uint32_t index = 0; index < n && result == -1; ++index) {
-            if (items[index] == *key)
+            if (pBuffer[index] == *key)
                 result = (int32_t)index;
         }
         return result;
     }
 };
 
-int32_t BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile(SearchContext* context, void** key);
-int32_t AddUnique_BSFixedString_BSTArrayHeapAllocator(SearchContext* arArray, void** arValue)
+int32_t BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile(BSTArray_BSFixedString* context, void** key);
+int32_t AddUnique_BSFixedString_BSTArrayHeapAllocator(BSTArray_BSFixedString* arArray, void** arValue)
 {
     int32_t result = arArray->Find(arValue);
     if (result == -1)
@@ -251,18 +251,18 @@ class BSFixedString {
 public:
     BSFixedString(const BSFixedString& rhs);
 
-    void* data;
+    void* pData;
 };
 
 // The block an array of fixed strings lives in.
-struct FixedStringArray {
-    BSFixedString* data;
+struct BSTArray_BSFixedString {
+    BSFixedString* pBuffer;
 };
 
 // Constructs count strings at data[index], copying each one from value.
-void BSTArray_ConstructItems_BSFixedString(FixedStringArray* array, uint32_t aiStartIndex, uint32_t aiCount, const BSFixedString& aP0)
+void BSTArray_ConstructItems_BSFixedString(BSTArray_BSFixedString* array, uint32_t aiStartIndex, uint32_t aiCount, const BSFixedString& aP0)
 {
-    BSFixedString* slot = array->data + aiStartIndex;
+    BSFixedString* slot = array->pBuffer + aiStartIndex;
     if (aiCount == 0)
         return;
 
@@ -298,16 +298,16 @@ int32_t BSTPointerArray::Find_BSFixedString_ArrayEqualFunctor(void* const& arVal
 
 // @f4 0x1400468d0  bscore/bstarrayalg.h:220
 struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
 int32_t Find_BSFixedString_BSTArrayHeapAllocator_BSFixedString(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < array->iSize && index == -1; ++i) {
+        if (array->pBuffer[i] == item) {
             index = i;
         }
     }
@@ -331,15 +331,15 @@ extern "C" Coll* SettingT_INISettingCollection_pCollection;
 
 struct Setting {
     void* vtbl;
-    void* name;
-    void* defVal;
+    void* uValue;
+    void* pKey;
 
     // src: reasoned name
     Setting(void* a2, void* a3);
 };
 
 Setting::Setting(void* apID, void* apString)
-    : defVal(apID), name(apString), vtbl(SettingT_INISettingCollection_vftable)
+    : pKey(apID), uValue(apString), vtbl(SettingT_INISettingCollection_vftable)
 {
     uint32_t saved = etMemContextS;
     etMemContextS = 0x63;
@@ -363,7 +363,7 @@ struct StringArrayStorage
     uint32_t capacity;
 };
 
-struct StringArray : StringArrayStorage
+struct BSTArray_BSFixedString : StringArrayStorage
 {
     uint32_t size;
 };
@@ -372,7 +372,7 @@ struct AllocatorOperations;
 struct ArrayAllocator
 {
     const AllocatorOperations* operations;
-    StringArray* array;
+    BSTArray_BSFixedString* array;
 };
 
 extern const AllocatorOperations BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -381,7 +381,7 @@ extern const AllocatorOperations BSTArrayBase_IAllocatorFunctor_vftable;
 uint32_t BSTArrayBase_AddUninitialized(uint32_t* size, ArrayAllocator* allocator,
                       uint32_t capacity, uint32_t elementSize);
 
-uint32_t BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile(StringArray* array, const BSFixedString& aValue)
+uint32_t BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile(BSTArray_BSFixedString* array, const BSFixedString& aValue)
 {
     ArrayAllocator allocator = { &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, array };
     const uint32_t index = BSTArrayBase_AddUninitialized(&array->size, &allocator, array->capacity, sizeof(BSFixedString));
@@ -441,9 +441,9 @@ int FormatFixedString260(FixedStringBuffer260* output, const char* apFormat, ...
 // @f4 0x140046bc0  bscore/bsstring.h:779
 struct BSString {
     uint8_t inlineBuf[0x108];
-    char* data;
-    uint16_t len;
-    uint16_t cap;
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 
     // Formats into a stack buffer, truncating oversized format strings, and assigns into inline or heap storage.
     // src: reasoned name
@@ -458,10 +458,10 @@ int BSString::Format(char* fmt, va_list args) {
     int r = vsprintf_s(buf, 0x1000, fmt, args);
     size_t slen = strlen(buf);
     size_t needed = slen + 1;
-    if (needed > cap) {
+    if (needed > sMaxLen) {
         size_t target = 0x104;
-        data = (char*)this;
-        cap = (uint16_t)target;
+        pString = (char*)this;
+        sMaxLen = (uint16_t)target;
         if (needed > target) {
             needed = target;
         }
@@ -469,18 +469,18 @@ int BSString::Format(char* fmt, va_list args) {
     if (needed <= slen) {
         slen = needed - 1;
     }
-    if (data) {
-        if (cap >= 1) {
-            size_t dstSize = (cap < slen) ? cap : slen;
-            if (buf + slen > data && data + dstSize > buf) {
-                memmove_s(data, dstSize, buf, slen);
+    if (pString) {
+        if (sMaxLen >= 1) {
+            size_t dstSize = (sMaxLen < slen) ? sMaxLen : slen;
+            if (buf + slen > pString && pString + dstSize > buf) {
+                memmove_s(pString, dstSize, buf, slen);
             } else {
-                memcpy_s(data, dstSize, buf, slen);
+                memcpy_s(pString, dstSize, buf, slen);
             }
-            data[slen] = '\0';
-            len = (uint16_t)(slen <= 0xffff ? slen : 0xffff);
+            pString[slen] = '\0';
+            sLen = (uint16_t)(slen <= 0xffff ? slen : 0xffff);
         } else {
-            len = 0;
+            sLen = 0;
         }
     }
     return r;

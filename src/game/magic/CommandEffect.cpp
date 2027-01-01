@@ -109,7 +109,7 @@ class Actor
 {
 public:
     char pad0[0x28];
-    uint32_t uiRefCount;
+    uint32_t m_uiRefCount;
 };
 
 
@@ -147,7 +147,7 @@ void CommandEffect::OnAdd(MagicTarget* apOriginalTarget)
 {
     Actor* pcommandedActor = apOriginalTarget->GetTargetAsActor();
     uint32_t uiHandle;
-    if (pcommandedActor && (pcommandedActor->uiRefCount & 0x3FF) == 0)
+    if (pcommandedActor && (pcommandedActor->m_uiRefCount & 0x3FF) == 0)
         uiHandle = BSUntypedPointerHandle_21_5_hNull;
     else
     {
@@ -220,25 +220,25 @@ struct CommandedReference {
 };
 
 // src: modding community (an NiPointer to a reference; released by hand below)
-struct CommandedReferencePointer {
-    CommandedReference* object;
+struct NiPointer_Actor {
+    CommandedReference* m_pObject;
 };
 
 // src: modding community (ObjectRefHandle: a 32-bit handle to a reference)
-struct CommandRefHandle {
-    uint32_t value;
+struct BSPointerHandle_Actor {
+    uint32_t iBits;
 
-    CommandRefHandle(const CommandRefHandle& other) : value(other.value) {}
+    BSPointerHandle_Actor(const BSPointerHandle_Actor& other) : iBits(other.iBits) {}
 };
 
 class CommandSaveBuffer;
-bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const CommandRefHandle& handle, CommandedReferencePointer& reference) throw();  // looks the handle up
+bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const BSPointerHandle_Actor& handle, NiPointer_Actor& reference) throw();  // looks the handle up
 void BGSSaveGameBuffer_SaveFormID_TESForm(CommandSaveBuffer* buffer, CommandedReference* reference, int unk) throw();      // writes a reference
 
 // src: RTTI (.?AVCommandEffect@@, an ActiveEffect); the commanded reference's handle at +0x98
 struct CommandEffect {
     uint8_t unk00[0x98];
-    CommandRefHandle hCommandedActor;  // 98
+    BSPointerHandle_Actor hCommandedActor;  // 98
 };
 
 void ActiveEffect_SaveGame(CommandEffect* effect, CommandSaveBuffer* buffer);  // ActiveEffect's save
@@ -248,10 +248,10 @@ void ActiveEffect_SaveGame(CommandEffect* effect, CommandSaveBuffer* buffer);  /
 void CommandEffect_SaveGame(CommandEffect* effect, CommandSaveBuffer* apSaveGameBuffer)
 {
     {
-        CommandedReferencePointer commanded;
-        commanded.object = 0;
-        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(CommandRefHandle(effect->hCommandedActor), commanded);
-        CommandedReference* reference = commanded.object;
+        NiPointer_Actor commanded;
+        commanded.m_pObject = 0;
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(BSPointerHandle_Actor(effect->hCommandedActor), commanded);
+        CommandedReference* reference = commanded.m_pObject;
         BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, reference, 0);
         // the NiPointer's release
         if (reference) {

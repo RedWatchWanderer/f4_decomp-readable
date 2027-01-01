@@ -78,7 +78,7 @@ namespace BGSCharacterTint {
                 unsigned short usSwatchID;  // 0x10
                 unsigned int GetColor() const { return pColorForm ? pColorForm->GetColor() : 0xffffffff; }
             };
-            BSTArray<ColorData> SwatchesA;   // 0x30
+            BSTArray<ColorData> ColorValuesA;   // 0x30
         };
     }
     class Entry {
@@ -95,7 +95,7 @@ namespace BGSCharacterTint {
     };
     class PaletteEntry : public Entry {
     public:
-        unsigned int uiColor;              // 0x18
+        unsigned int uiTintingColor;              // 0x18
         unsigned short usSwatchID;         // 0x1c
     };
     class Entries {
@@ -110,8 +110,8 @@ public:
         BGSCharacterTint::Template::Groups* pTintingTemplate;
     };
     char pad_0000[0x390];
-    unsigned short* pAttachParentArray;      // 0x390
-    unsigned int uiAttachParentCount;        // 0x398
+    unsigned short* AttachParents_pArray;      // 0x390
+    unsigned int AttachParents_uiSize;        // 0x398
     char pad_039c[0x2fc];
     FaceRelatedData* pFaceRelatedData[2];    // 0x698
 };
@@ -151,7 +151,7 @@ public:
     char pad_00d0[0x60];
     ActorValueOwner avOwner;                 // 0x130
     char pad_0138[0x80];
-    TESRace* pRace;                          // 0x1b8
+    TESRace* pFormRace;                          // 0x1b8
     char pad_01c0[0x68];
     char AttachParents[0x10];                // 0x228
     char pad_0238[0x8];
@@ -239,10 +239,10 @@ void TESNPC::InitItemImpl()
         return;
 
 
-    TESRace* pkRace = pRace;
+    TESRace* pkRace = pFormRace;
     if (pkRace) {
-        for (unsigned int i = 0; i < pkRace->uiAttachParentCount; ++i)
-            BGSTypedKeywordValueArray_2_AddKeyword(AttachParents, BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, pkRace->pAttachParentArray[i]));
+        for (unsigned int i = 0; i < pkRace->AttachParents_uiSize; ++i)
+            BGSTypedKeywordValueArray_2_AddKeyword(AttachParents, BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, pkRace->AttachParents_pArray[i]));
     }
 
     if (baseData.GetFlag2()) {
@@ -289,7 +289,7 @@ void TESNPC::InitItemImpl()
         }
     }
 
-    if (IsAutoCalc() && pRace && pCl) {
+    if (IsAutoCalc() && pFormRace && pCl) {
         if (IsAutoCalc())
             TESNPC_AutoCalcSkillsAttributes(this);
         AddChange(0x208);
@@ -420,7 +420,7 @@ soundDone:;
         uiNumHeadParts = static_cast<unsigned char>(uitempint);
     }
 
-    TESRace* pkTintRace = pRace;
+    TESRace* pkTintRace = pFormRace;
     if (pTintingData && pkTintRace) {
         for (int i = 0; i < static_cast<int>(pTintingData->EntriesA.QSize()); ++i) {
             BGSCharacterTint::Entry* pEntry = pTintingData->EntriesA[i];
@@ -432,20 +432,20 @@ soundDone:;
                         static_cast<BGSCharacterTint::Template::Palette*>(pTemplate);
                     unsigned int uiSwatch = BGSCharacterTint_Template_Palette_GetTintingSwatchIndex(pPalette, pPalEntry->usSwatchID);
                     if (uiSwatch < 0xffffffff) {
-                        if (uiSwatch >= pPalette->SwatchesA.QSize())
+                        if (uiSwatch >= pPalette->ColorValuesA.QSize())
                             pPalEntry->usSwatchID = 0xffff;
                         else
-                            pPalEntry->uiColor = pPalette->SwatchesA[uiSwatch].GetColor();
+                            pPalEntry->uiTintingColor = pPalette->ColorValuesA[uiSwatch].GetColor();
                     } else {
-                        unsigned int uiCount = pPalette->SwatchesA.QSize();
+                        unsigned int uiCount = pPalette->ColorValuesA.QSize();
                         unsigned int uiFound = 0xffffffff;
                         for (unsigned int j = 0; uiFound == 0xffffffff && j < uiCount; ++j) {
-                            BGSColorForm* pColor = pPalette->SwatchesA[j].pColorForm;
-                            if (pColor && pColor->GetColor() == pPalEntry->uiColor)
+                            BGSColorForm* pColor = pPalette->ColorValuesA[j].pColorForm;
+                            if (pColor && pColor->GetColor() == pPalEntry->uiTintingColor)
                                 uiFound = j;
                         }
                         if (uiFound < uiCount)
-                            pPalEntry->usSwatchID = pPalette->SwatchesA[uiFound].usSwatchID;
+                            pPalEntry->usSwatchID = pPalette->ColorValuesA[uiFound].usSwatchID;
                     }
                 }
             } else {
@@ -457,11 +457,11 @@ soundDone:;
 
     if (iFormID == 7) {
         if (pPlayer_2)
-            pPlayer_2->SetCharGenRace(pRace);
+            pPlayer_2->SetCharGenRace(pFormRace);
     }
 
     if (pTintingData) {
-        TESRace* pkSortRace = pRace;
+        TESRace* pkSortRace = pFormRace;
         const BGSCharacterTint::Template::Groups* pGroups;
         TESRace::FaceRelatedData* pFace;
         if (pkSortRace && (pFace = pkSortRace->pFaceRelatedData[TESActorBase_GetSex(this)]) != 0)

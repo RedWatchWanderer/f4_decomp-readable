@@ -24,8 +24,8 @@
 namespace ns_BSLensFlareSpriteRenderData_StartTextureLoad {
 struct BSLensFlareSpriteRenderData {
     char pad00[0x38];
-    char name[8];     // 38
-    char target[8];   // 40
+    char TextureName[8];     // 38
+    char hTexture[8];   // 40
 };
 const char* BSFixedString_QString(void* name);
 void BSTextureDB_Request_char(const char* name, void* target, bool a, void* b, uint32_t c, uint32_t d, bool e, bool f, bool g);
@@ -33,7 +33,7 @@ void BSTextureDB_Request_char(const char* name, void* target, bool a, void* b, u
 // Runs BSTextureDB_Request_char for the object's name and target.
 void BSLensFlareSpriteRenderData_StartTextureLoad(BSLensFlareSpriteRenderData* object)
 {
-    BSTextureDB_Request_char(BSFixedString_QString(object->name), object->target, true, 0, 0, 0, false, true, false);
+    BSTextureDB_Request_char(BSFixedString_QString(object->TextureName), object->hTexture, true, 0, 0, 0, false, true, false);
 }
 }   // namespace ns_BSLensFlareSpriteRenderData_StartTextureLoad
 
@@ -56,7 +56,7 @@ public:
 class NiTexture : public NiRefObject
 {
 public:
-    unsigned char name[8];  // +0x10
+    unsigned char m_kName[8];  // +0x10
     unsigned int uiFlags;   // +0x18
 };
 
@@ -86,13 +86,13 @@ public:
 };
 
 // The resource entry keeps the loaded texture in its Data member.
-struct TextureEntry
+struct BSResource_Entry
 {
-    unsigned char nameId[0xC];      // +0x00
-    unsigned int status;            // +0x0C
-    void* stream;                   // +0x10
-    TextureEntry* next;             // +0x18
-    NiPointer<NiTexture> texture;   // +0x20
+    unsigned char NameID[0xC];      // +0x00
+    unsigned int Ctrl;            // +0x0C
+    void* pStream;                   // +0x10
+    BSResource_Entry* pNext;             // +0x18
+    NiPointer<NiTexture> Data;   // +0x20
 };
 
 class BSLensFlareSpriteRenderData : public NiRefObject
@@ -101,28 +101,28 @@ public:
     void FinishTextureLoad();  // src: PC_PDB_2019 0x142818560
 
     unsigned char spriteData[0x28];        // +0x10
-    unsigned char textureName[8];          // +0x38
-    TextureEntry* volatile textureHandle;  // +0x40
-    NiPointer<NiTexture> loadedTexture;    // +0x48
+    unsigned char TextureName[8];          // +0x38
+    BSResource_Entry* volatile hTexture;  // +0x40
+    NiPointer<NiTexture> spLoadedTexture;    // +0x48
 };
 
 void BSLensFlareSpriteRenderData::FinishTextureLoad()
 {
-    TextureEntry* entry = textureHandle;
-    unsigned int state = entry ? (entry->status & 0x70000000u) : 0;
+    BSResource_Entry* entry = hTexture;
+    unsigned int state = entry ? (entry->Ctrl & 0x70000000u) : 0;
     if (entry && (((state - 0x30000000u) & 0xEFFFFFFFu) == 0))
     {
-        NiTexture* incoming = textureHandle->texture.m_pObject;
-        NiTexture* outgoing = loadedTexture.m_pObject;
+        NiTexture* incoming = hTexture->Data.m_pObject;
+        NiTexture* outgoing = spLoadedTexture.m_pObject;
         if (outgoing != incoming)
         {
             if (incoming)
                 _InterlockedIncrement((long*)&incoming->m_uiRefCount);
-            loadedTexture.m_pObject = incoming;
+            spLoadedTexture.m_pObject = incoming;
             if (outgoing && _InterlockedDecrement((long*)&outgoing->m_uiRefCount) == 0)
                 outgoing->DeleteThis();
         }
-        loadedTexture.m_pObject->uiFlags &= ~0x40u;
+        spLoadedTexture.m_pObject->uiFlags &= ~0x40u;
     }
 }
 }   // namespace ns_BSLensFlareSpriteRenderData_FinishTextureLoad
@@ -240,15 +240,15 @@ struct BSLensFlareSpriteRenderData
 template <class T>
 struct HeapAllocator
 {
-    T* data;
-    uint32_t capacity;
+    T* pBuffer;
+    uint32_t iAllocSize;
 };
 
 template <class T>
 struct SpriteArray
 {
     HeapAllocator<T> allocator; // +0x08 of the render data
-    uint32_t size;              // +0x18
+    uint32_t iSize;              // +0x18
 
     struct iterator
     {
@@ -262,13 +262,13 @@ struct SpriteArray
     iterator begin()
     {
         T* p = 0;
-        if (size) p = allocator.data;
+        if (iSize) p = allocator.pBuffer;
         return iterator(p);
     }
     iterator end()
     {
         T* p = 0;
-        if (size) p = allocator.data + size;
+        if (iSize) p = allocator.pBuffer + iSize;
         return iterator(p);
     }
 };
@@ -276,7 +276,7 @@ struct SpriteArray
 struct BSLensFlareRenderData
 {
     void* vtable;
-    SpriteArray<BSLensFlareSpriteRenderData*> sprites; // +0x08
+    SpriteArray<BSLensFlareSpriteRenderData*> Sprites; // +0x08
 };
 
 struct BSLight
@@ -320,7 +320,7 @@ void BSImagespaceShaderLensFlare::RenderLensFlareSprite(const NiCamera& arCamera
     BSLensFlareRenderData* lensFlare = apLight ? apLight->pLensFlare : BSImagespaceShaderLensFlare_pSolarLensFlare_DO;
     if (!lensFlare)
         return;
-    for (SpriteArray<BSLensFlareSpriteRenderData*>::iterator it = lensFlare->sprites.begin(), end = lensFlare->sprites.end(); it != end; ++it)
+    for (SpriteArray<BSLensFlareSpriteRenderData*>::iterator it = lensFlare->Sprites.begin(), end = lensFlare->Sprites.end(); it != end; ++it)
     {
         SpriteArray<BSLensFlareSpriteRenderData*>::iterator& spriteIter = it;
         BSLensFlareSpriteRenderData*& sprite = *spriteIter;
@@ -511,9 +511,9 @@ struct BSImagespaceShaderLensFlareVisibility
 	char pad18[0x100];
 	void** pVtable118;
 	char pad120[0xa8];
-	char* p1c8;
-	char* p1d0;
-	unsigned int u1d8;
+	char* pTechniqueName;
+	char* pFXFilename;
+	unsigned int uiVersion;
 };
 
 extern void* BSImagespaceShaderLensFlareVisibility_vftable_NiRefObject[];
@@ -526,11 +526,11 @@ BSImagespaceShaderLensFlareVisibility* BSImagespaceShaderLensFlareVisibility_cto
 {
 	BSImagespaceShader_ctor(apThis, "LensFlareVis");
 	apThis->pVtable = BSImagespaceShaderLensFlareVisibility_vftable_NiRefObject;
-	apThis->u1d8 = 1;
+	apThis->uiVersion = 1;
 	apThis->pVtable10 = BSImagespaceShaderLensFlareVisibility_vftable_BSReloadShaderI;
 	apThis->pVtable118 = BSImagespaceShaderLensFlareVisibility_vftable;
-	apThis->p1c8 = "BSLensFlareVis";
-	apThis->p1d0 = "LensFlare";
+	apThis->pTechniqueName = "BSLensFlareVis";
+	apThis->pFXFilename = "LensFlare";
 	BSImagespaceShader_Initialize(apThis);
 	return apThis;
 }
@@ -870,10 +870,10 @@ struct ImageSpaceShaderParam
 struct BSImagespaceShaderLensFlare
 {
     uint8_t base[0x240];
-    ImageSpaceShaderParam parameters;   // 0x240
-    ImageSpaceTexture target0;  // 0x2d0
-    ImageSpaceTexture target1;  // 0x2f8
-    ImageSpaceTexture target2;   // 0x320
+    ImageSpaceShaderParam Param;   // 0x240
+    ImageSpaceTexture RenderTarget;  // 0x2d0
+    ImageSpaceTexture LensFlareSampler;  // 0x2f8
+    ImageSpaceTexture DepthSampler;   // 0x320
 
     BSImagespaceShaderLensFlare* BSImagespaceShaderLensFlare_scalar_deleting_dtor(uint32_t flags);
 };
@@ -885,10 +885,10 @@ void BSImagespaceShader_dtor(BSImagespaceShaderLensFlare* shader);
 // Deleting destructor: destroys the members in reverse order, then the base, and frees the object when asked to.
 BSImagespaceShaderLensFlare* BSImagespaceShaderLensFlare::BSImagespaceShaderLensFlare_scalar_deleting_dtor(uint32_t flags)
 {
-    ImageSpaceTexture_dtor(&target2);
-    ImageSpaceTexture_dtor(&target1);
-    ImageSpaceTexture_dtor(&target0);
-    ImageSpaceShaderParam_dtor(&parameters);
+    ImageSpaceTexture_dtor(&DepthSampler);
+    ImageSpaceTexture_dtor(&LensFlareSampler);
+    ImageSpaceTexture_dtor(&RenderTarget);
+    ImageSpaceShaderParam_dtor(&Param);
     BSImagespaceShader_dtor(this);
     if (flags & 1)
         GameHeapFree(this);
@@ -946,24 +946,24 @@ Descriptor* BSImagespaceShaderLensFlareVisibility_GetImagespaceFXMacros(Describe
 // @f4 0x14281a770  bsshader/shaders/BSImagespaceShaderLensFlare.h:83
 namespace ns_BSLensFlareSpriteRenderData_GetLoadedTexture {
 struct BSLensFlareSpriteRenderData;
-struct Object2;
+struct BSResource_Entry;
 struct NiTexture;
 struct Object4;
 
 struct BSLensFlareSpriteRenderData
 {
     bool pad0[0x40];
-    Object2* hTexture;
+    BSResource_Entry* hTexture;
     Object4* spLoadedTexture;
     void* GetLoadedTexture();
 };
 
-struct Object2
+struct BSResource_Entry
 {
     uint8_t pad0[0xc];
-    volatile int mc;
+    volatile int Ctrl;
     uint8_t pad10[0x10];
-    NiTexture* m20;
+    NiTexture* Data;
 };
 
 struct NiTexture
@@ -978,18 +978,18 @@ struct Object4
     virtual void DeleteThis(void*);
     int32_t m_uiRefCount;
     uint8_t padc[0xc];
-    int m18;
+    int uiFlags;
 };
 
 void* BSLensFlareSpriteRenderData::GetLoadedTexture()
 {
     if (hTexture != 0)
     {
-        int hoist0 = hTexture->mc & 0x70000000;
+        int hoist0 = hTexture->Ctrl & 0x70000000;
         hoist0 = hoist0 + 0xd0000000;
         if ((hoist0 & 0xefffffff) == 0)
         {
-            NiTexture* hoist1 = hTexture->m20;
+            NiTexture* hoist1 = hTexture->Data;
             if (spLoadedTexture != (void*)hoist1)
             {
                 void* value4 = hoist1;
@@ -997,8 +997,8 @@ void* BSLensFlareSpriteRenderData::GetLoadedTexture()
                 if (hoist1 != 0)
                 {
                     void* value2 = (&spLoadedTexture)[0];
-                    void* value3 = (&hTexture->m20)[0];
-                    _InterlockedIncrement((long*)&hTexture->m20->m_uiRefCount);
+                    void* value3 = (&hTexture->Data)[0];
+                    _InterlockedIncrement((long*)&hTexture->Data->m_uiRefCount);
                     value5 = (Object4*)value2;
                     value4 = value3;
                 }
@@ -1011,7 +1011,7 @@ void* BSLensFlareSpriteRenderData::GetLoadedTexture()
                     }
                 }
             }
-            (spLoadedTexture->m18) &= -0x41;
+            (spLoadedTexture->uiFlags) &= -0x41;
             goto tail_p2;
         }
     }

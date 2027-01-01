@@ -124,7 +124,7 @@ public:
     MagicItem* pSpell;              // 0x48
     EffectItem* pEffect;            // 0x50
     uint64_t fields1[5];            // 0x58..0x80
-    unsigned int uiFlags0;          // 0x80
+    unsigned int fMagnitude;          // 0x80
     unsigned int uiFlags;           // 0x84
 };
 
@@ -141,14 +141,14 @@ public:
     };
 
     Iterator QBegin() const {
-        return Iterator((data.size == 0) ? 0 : static_cast<Elem*>(data.data));
+        return Iterator((DataA.size == 0) ? 0 : static_cast<Elem*>(DataA.data));
     }
 
     Iterator QEnd() const {
-        return Iterator((data.size == 0) ? 0 : static_cast<Elem*>(data.data) + data.size);
+        return Iterator((DataA.size == 0) ? 0 : static_cast<Elem*>(DataA.data) + DataA.size);
     }
 
-    BSTArray<Elem, BSTArrayHeapAllocator> data;
+    BSTArray<Elem, BSTArrayHeapAllocator> DataA;
     unsigned char ucIterating; // 0x18
 };
 

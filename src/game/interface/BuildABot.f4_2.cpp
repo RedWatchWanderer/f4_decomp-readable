@@ -188,15 +188,15 @@ public:
     T values[N];
     Page *next;
   };
-  Page *head;
-  Page **appendLink;
-  Page *tail;
-  Page *freePages;
-  T *back;
-  T *front;
-  unsigned count;
+  Page *pHead;
+  Page **ppTail;
+  Page *pCurr;
+  Page *pAvail;
+  T *pCurrAddPos;
+  T *pCurrHeadPos;
+  unsigned Size;
   BSTObjectArena()
-      : head(0), appendLink(&head), tail(0), freePages(0), back(0), front(0), count(0) {}
+      : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
   ~BSTObjectArena() throw();
 };
 typedef BSTObjectArena<ModAndIndex, BSTObjectArenaScrapAlloc, 32> ModArena;
@@ -244,9 +244,9 @@ bool UpdateGeometry(const BGSMod::Attachment::Mod *apSelectedMod, unsigned char 
 
 struct ExcludedModTable {
   unsigned pad0;
-  unsigned capacity;
-  unsigned freeCount;
-  bool empty() const { return capacity - freeCount == 0; }
+  unsigned uiSize;
+  unsigned uiFree;
+  bool empty() const { return uiSize - uiFree == 0; }
 };
 extern ExcludedModTable BuildABot_SelectionExcludedMods_at_8;
 extern ObjectRefHandle BuildABot_hBuildRobot;
@@ -259,19 +259,19 @@ struct ExcludeCurrentMods {
       : currentModsAndIndx(arModAndIdxA), selectionExcludedMods(arExcluded) {}
 };
 struct ExcludeCurrentModsRef {
-  const ExcludeCurrentMods *functor;
-  ExcludeCurrentModsRef(const ExcludeCurrentMods &arFunctor) : functor(&arFunctor) {}
+  const ExcludeCurrentMods *rFunctor;
+  ExcludeCurrentModsRef(const ExcludeCurrentMods &arFunctor) : rFunctor(&arFunctor) {}
 };
 extern void BSTScatterTableBase_ForEachImpl_BGSMod(ExcludedModTable *, const ExcludeCurrentModsRef &) throw();
 
 struct HighlightModGeometry {
   ModAndIndex mod;
-  BGSObjectInstanceExtra *extra;
+  BGSObjectInstanceExtra *pobjectInstanceExtra;
   bool *geometryHighlighted;
   ModArena *selectionExcludedMods;
   HighlightModGeometry(const BGSMod::Attachment::Mod *apMod, unsigned char ucIndex,
                        BGSObjectInstanceExtra *apExtra, bool &arHighlighted, ModArena &arExcluded)
-      : mod(apMod, ucIndex), extra(apExtra), geometryHighlighted(&arHighlighted), selectionExcludedMods(&arExcluded) {}
+      : mod(apMod, ucIndex), pobjectInstanceExtra(apExtra), geometryHighlighted(&arHighlighted), selectionExcludedMods(&arExcluded) {}
 };
 extern void BSVisit_TraverseScenegraphGeometries_lambda_87b840ec(NiAVObject *, const HighlightModGeometry &) throw();
 

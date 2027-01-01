@@ -29,13 +29,13 @@ void** BGSEquipType_ctor(void** apThis)
 // @f4 0x14013f3d0  shared/formcomponents/BGSEquipType.cpp:43
 struct Self14013f3d0 {
     long long unk00;
-    long long field08;
+    long long pEquipSlot;
 };
 
 // src: reasoned — clear a qword field at offset 8
 void BGSEquipType_InitializeDataComponent(Self14013f3d0* self)
 {
-    self->field08 = 0;
+    self->pEquipSlot = 0;
 }
 
 // @f4 0x14013f3e0  shared/formcomponents/BGSEquipType.cpp:51
@@ -51,12 +51,12 @@ extern "C" TESForm* TESForm_GetFormByNumericID(uint32_t index);
 
 struct Cls_14013f3f0 {
     uint8_t unk00[8];
-    void* unk08;
+    void* pEquipSlot;
 };
 
 extern "C" void BGSEquipType_InitComponent(Cls_14013f3f0* self, void* arg)
 {
-    if (self->unk08 == nullptr || arg == nullptr) {
+    if (self->pEquipSlot == nullptr || arg == nullptr) {
         return;
     }
     uint32_t index = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 8);
@@ -64,10 +64,10 @@ extern "C" void BGSEquipType_InitComponent(Cls_14013f3f0* self, void* arg)
     TESForm_AddCompileIndex(&index, file);
     TESForm* result = TESForm_GetFormByNumericID(index);
     if (result != nullptr && result->cFormType == 0x7c) {
-        self->unk08 = result;
+        self->pEquipSlot = result;
         return;
     }
-    self->unk08 = nullptr;
+    self->pEquipSlot = nullptr;
 }
 
 // @f4 0x14013f460  shared/formcomponents/BGSEquipType.cpp:98
@@ -91,7 +91,7 @@ public:
 
     void BGSEquipType_CopyComponent(BaseFormComponent* copy);
 
-    BGSEquipSlot* equipSlot;
+    BGSEquipSlot* pEquipSlot;
 };
 
 void BGSEquipType::BGSEquipType_CopyComponent(BaseFormComponent* apCopyFC)
@@ -105,7 +105,7 @@ void BGSEquipType::BGSEquipType_CopyComponent(BaseFormComponent* apCopyFC)
 // @f4 0x14013f4c0  shared/formcomponents/BGSEquipType.cpp:131
 struct Form_14013f4c0 {
     char unk00[0x1a];
-    unsigned char formType;
+    unsigned char cFormType;
 };
 
 extern "C" {
@@ -116,7 +116,7 @@ extern "C" {
 void* fn_14013f4c0(Form_14013f4c0* f) {
     void* res = 0;
     if (f) {
-        switch (f->formType) {
+        switch (f->cFormType) {
         case 0x30:
             res = (char*)f + 0x148;
             break;
@@ -293,7 +293,7 @@ class TESForm : public BaseFormComponent_13f770
 public:
     ENUM_FORM_ID GetFormType() const { return (ENUM_FORM_ID)cFormType; }
 
-    uint64_t sourceFiles;
+    uint64_t SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -452,8 +452,8 @@ struct Entry;
 // Pair of values handed to every visit.
 struct VisitArguments
 {
-    void* first;
-    void* second;
+    void* arCheckSlotFunctor;
+    void* arFunctor;
 };
 
 int BGSEquipSlot_ForEachBaseSlot_lambda_f024e4b1_lambda_0c1b314e(Entry* entry, void* first, void* second);
@@ -475,7 +475,7 @@ int EntryArray::BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9d589
     int result = 1;
     for (; it != last; ++it)
     {
-        result = BGSEquipSlot_ForEachBaseSlot_lambda_f024e4b1_lambda_0c1b314e(*it, functor.first, functor.second);
+        result = BGSEquipSlot_ForEachBaseSlot_lambda_f024e4b1_lambda_0c1b314e(*it, functor.arCheckSlotFunctor, functor.arFunctor);
         if (result != 1)
             break;
     }

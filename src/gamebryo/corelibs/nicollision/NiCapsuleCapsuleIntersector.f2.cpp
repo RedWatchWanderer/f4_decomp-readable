@@ -45,19 +45,19 @@ struct NiPoint3 {
 
 struct NiCapsuleBV {
   virtual ~NiCapsuleBV();
-  NiPoint3 center, axis;
+  NiPoint3 m_kCenter, m_kAxis;
   float m_fExtent;
   Segment segment;
   float m_kCapsule_m_fRadius;
 };
 struct NiCapsuleCapsuleIntersector {
   virtual ~NiCapsuleCapsuleIntersector();
-  float maxTime, timeStep, inverseTimeStep, tolerance;
-  unsigned maxIterations, type;
-  float time;
-  NiPoint3 point, normal;
-  NiCapsuleBV *first, *second;
-  float distanceSquared, firstParameter, secondParameter;
+  float m_fMaxTime, m_fDerivativeTimeStep, m_fInvDerivativeTimeStep, m_fPseudodistanceThreshold;
+  unsigned m_iMaxIterations, m_eIntersectionType;
+  float m_fContactTime;
+  NiPoint3 m_kContactPoint, m_kContactNormal;
+  NiCapsuleBV *m_kCapsule0, *m_kCapsule1;
+  float m_fInvRadiusSumSqr, m_fParameter0, m_fParameter1;
   void ComputeContactInformation(const NiPoint3 &, const NiPoint3 &);
 };
 extern void NiSegment_GetPoint(const Segment &, NiPoint3 &, float);
@@ -68,28 +68,28 @@ extern const NiPoint3 NiPoint3_UNIT_Z;
 void NiCapsuleCapsuleIntersector::ComputeContactInformation(
     const NiPoint3 &kV0, const NiPoint3 &kV1) {
   NiPoint3 kSeg0, kSeg1;
-  NiSegment_GetPoint(this->first->segment, kSeg0, firstParameter);
-  NiSegment_GetPoint(this->second->segment, kSeg1, secondParameter);
-  if (type == 2) {
-    kSeg0 += kV0 * time;
-    kSeg1 += kV1 * time;
+  NiSegment_GetPoint(this->m_kCapsule0->segment, kSeg0, m_fParameter0);
+  NiSegment_GetPoint(this->m_kCapsule1->segment, kSeg1, m_fParameter1);
+  if (m_eIntersectionType == 2) {
+    kSeg0 += kV0 * m_fContactTime;
+    kSeg1 += kV1 * m_fContactTime;
     const NiPoint3 contactCenter = kSeg0;
-    normal = kSeg1;
-    normal -= kSeg0;
-    NiPoint3_Unitize(normal);
-    point = normal;
-    point *= this->first->m_kCapsule_m_fRadius;
-    point += contactCenter;
+    m_kContactNormal = kSeg1;
+    m_kContactNormal -= kSeg0;
+    NiPoint3_Unitize(m_kContactNormal);
+    m_kContactPoint = m_kContactNormal;
+    m_kContactPoint *= this->m_kCapsule0->m_kCapsule_m_fRadius;
+    m_kContactPoint += contactCenter;
   } else {
-    point = kSeg1;
-    point += kSeg0;
-    point *= 0.5f;
+    m_kContactPoint = kSeg1;
+    m_kContactPoint += kSeg0;
+    m_kContactPoint *= 0.5f;
     if (kSeg1 == kSeg0)
-      normal = NiPoint3_UNIT_Z;
+      m_kContactNormal = NiPoint3_UNIT_Z;
     else {
-      normal = kSeg1;
-      normal -= kSeg0;
-      NiPoint3_Unitize(normal);
+      m_kContactNormal = kSeg1;
+      m_kContactNormal -= kSeg0;
+      NiPoint3_Unitize(m_kContactNormal);
     }
   }
 }

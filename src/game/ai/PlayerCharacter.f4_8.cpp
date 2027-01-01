@@ -23,7 +23,7 @@ struct hknpCollisionFlags : hkFlags<void, int> {
 };
 class hknpAction : public hkReferencedObject {};
 struct hknpBSMouseSpringAction : hknpAction {
-  char actionState[8];
+  char m_userData[8];
   hknpBodyId m_bodyId;
 };
 class hknpWorld {
@@ -105,28 +105,28 @@ struct TESObjectREFR {
   BSHandleRefObject refObject;
 };
 struct RefPtr {
-  TESObjectREFR *ptr;
-  RefPtr() : ptr(0) {}
+  TESObjectREFR *m_pObject;
+  RefPtr() : m_pObject(0) {}
   ~RefPtr() {
-    if (ptr)
-      ptr->refObject.Release();
+    if (m_pObject)
+      m_pObject->refObject.Release();
   }
 };
 struct PlayerCharacter {
   char actorState[184];
-  TESObjectCELL *parentCell;
+  TESObjectCELL *pParentCell;
   char playerState[0xb38 - 0xc0];
   SpringArray GrabSpringA;
   NiPoint3 GrabUserRotation;
   unsigned hGrabbedObject;
   float fGrabObjectWeight;
   char grabState[0xce8 - 0xb64];
-  unsigned grabType;
+  unsigned eGrabType;
   void DestroyMouseSprings();
 };
 struct PickRefStateChangedEvent {
-  bool changed, success;
-  PickRefStateChangedEvent(bool value) : changed(value), success(true) {}
+  bool OptionalValue_AlignedBuffer, OptionalValue_hasValue;
+  PickRefStateChangedEvent(bool value) : OptionalValue_AlignedBuffer(value), OptionalValue_hasValue(true) {}
 };
 struct EventSource {
   char globalState[16];
@@ -155,8 +155,8 @@ inline void NotifyPickChanged(const PickRefStateChangedEvent &event) {
 // src: PC_PDB_2019 0x140eaff80
 void PlayerCharacter::DestroyMouseSprings() {
   MemoryContext context(52);
-  if (parentCell) {
-    hknpBSWorld *world = TESObjectCELL_GetbhkWorld(parentCell)->spWorldNP;
+  if (pParentCell) {
+    hknpBSWorld *world = TESObjectCELL_GetbhkWorld(pParentCell)->spWorldNP;
     WorldWriteLock lock(world);
     for (unsigned i = 0; i < GrabSpringA.size; ++i) {
       if (GrabSpringA[i] && GrabSpringA[i]->m_bodyId.value != 0x7fffffff) {
@@ -169,11 +169,11 @@ void PlayerCharacter::DestroyMouseSprings() {
   }
   GrabSpringA.clear();
   PlayerCharacter_RemovePlayerAction(this, PLAYER_ACTION_Z_KEY_OBJECT, 0);
-  grabType = 0;
+  eGrabType = 0;
   fGrabObjectWeight = 0;
   RefPtr spgrab;
   BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hGrabbedObject, spgrab);
-  if (spgrab.ptr && spgrab.ptr->functions->IsReference(spgrab.ptr))
+  if (spgrab.m_pObject && spgrab.m_pObject->functions->IsReference(spgrab.m_pObject))
     TESObjectREFR_Events_SendGrabReleaseEvent(spgrab, false);
   hGrabbedObject = BSUntypedPointerHandle_21_5_hNull;
   NotifyPickChanged(PickRefStateChangedEvent(true));

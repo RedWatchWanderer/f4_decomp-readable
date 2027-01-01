@@ -124,9 +124,9 @@ public:
     bool TESFile_GetChunkData_uint(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -285,8 +285,8 @@ class BGSComponent : public TESBoundObject, public TESFullName, public TESValueF
 public:
     bool Load(TESFile* file);
 
-    TESObjectMISC* m_scrapItem;                     // 98
-    TESGlobal* m_modScrapScalar;                    // a0
+    TESObjectMISC* pScrapItem;                     // 98
+    TESGlobal* pModScrapScalar;                    // a0
 };
 
 // src: RTTI (BGSComponent vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
@@ -305,9 +305,9 @@ bool BGSComponent::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->TESFile_GetChunkData_uint(editorID, apFile->m_chunkSize);
+            apFile->TESFile_GetChunkData_uint(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -345,13 +345,13 @@ bool BGSComponent::Load(TESFile* apFile)
         case CHUNK_MNAM: {
             uint32_t uiid = 0;
             if (apFile->TESFile_GetChunkData_uint(&uiid, 4))
-                m_scrapItem = (TESObjectMISC*)(uintptr_t)uiid;
+                pScrapItem = (TESObjectMISC*)(uintptr_t)uiid;
             break;
         }
         case CHUNK_GNAM: {
             uint32_t uiid = 0;
             if (apFile->TESFile_GetChunkData_uint(&uiid, 4))
-                m_modScrapScalar = (TESGlobal*)(uintptr_t)uiid;
+                pModScrapScalar = (TESGlobal*)(uintptr_t)uiid;
             break;
         }
         case CHUNK_STCP:
@@ -433,20 +433,20 @@ void BGSComponent::InitItemImpl()
 // @f4 0x1402cd880  shared/tesforms/gameplay/BGSComponent.cpp:119
 struct Settings {
     uint8_t unk00[0x30];
-    float value;
+    float fValue;
 };
 
 struct Owner {
     uint8_t unk00[0xa0];
-    Settings* settings;
+    Settings* pModScrapScalar;
 };
 
 
 // The value from the owner's settings, or the default when it has none.
 float BGSComponent_GetModScrapItemScalar(Owner* owner)
 {
-    if (owner->settings)
-        return owner->settings->value;
+    if (owner->pModScrapScalar)
+        return owner->pModScrapScalar->fValue;
     return 1.0f;
 }
 
@@ -900,13 +900,13 @@ ENUM_FORM_ID GetBGSComponentFactoryFormID(const IFormFactory*)
 
 // @f4 0x1402cdfa0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSComponent_8_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSComponent_8 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSComponent_8_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSComponent_8_GetFormName(ConcreteFormFactory_BGSComponent_8* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSComponent_8_GetFormName
 
@@ -924,13 +924,13 @@ OBJECT_CATEGORY_TYPE GetBGSComponentFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x1402cdfc0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSComponent_8_109_4_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSComponent_8_109_4 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSComponent_8_109_4_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSComponent_8_109_4_GetObjectName(ConcreteObjectFormFactory_BGSComponent_8_109_4* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSComponent_8_109_4_GetObjectName
 

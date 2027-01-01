@@ -175,7 +175,7 @@ public:
     struct LoadedLandData
     {
         unsigned char ucPad0000[0x1230];
-        unsigned char ucQuadTextureAlpha[4][289][12];     // 0x1230
+        unsigned char pPercentArrays[4][289][12];     // 0x1230
         unsigned char ucPad4860[0x63c0 - 0x4860];
         TESLandTexture* pDefQuadTexture[4];               // 0x63c0
         TESLandTexture* pQuadTextureArray[4][12];         // 0x63e0
@@ -188,7 +188,7 @@ public:
     {
         float fAlpha = 0.0f;
         if (asVertex < 289 && asTexture < 12 && pLoadedData)
-            fAlpha = pLoadedData->ucQuadTextureAlpha[acBlock][asVertex][asTexture] * (1.0f / 255.0f);
+            fAlpha = pLoadedData->pPercentArrays[acBlock][asVertex][asTexture] * (1.0f / 255.0f);
         return fAlpha;
     }
 
@@ -214,7 +214,7 @@ void TESObjectLAND::SetNewDefaultTexture(unsigned char acBlock, unsigned short a
             float folddefpercent = 1.0f - foldtotal;
             if (folddefpercent < 0.0f)
                 folddefpercent = 0.0f;
-            pLoadedData->ucQuadTextureAlpha[acBlock][ivert][asNewDefaultIndex] = (unsigned char)(folddefpercent * 255.0f);
+            pLoadedData->pPercentArrays[acBlock][ivert][asNewDefaultIndex] = (unsigned char)(folddefpercent * 255.0f);
         }
     }
 }
@@ -238,25 +238,25 @@ struct TESObjectCELL;
 struct NiAVObject;
 struct hknpBSMaterialProperties;
 
-struct HeightBounds {
-    float minZ;
-    float maxZ;
+struct NiPoint2 {
+    float x;
+    float y;
 };
 
 struct NiUpdateData {
-    float time;
+    float fTime;
     uint32_t pad04;
-    NiCamera* camera;
-    uint32_t flags10;
-    uint32_t flags14;
-    uint32_t flags18;
+    NiCamera* pCamera;
+    uint32_t Flags;
+    uint32_t RenderObjects;
+    uint32_t FadeNodeDepth;
 
-    NiUpdateData() : time(0.0f), camera(0), flags10(0), flags14(0), flags18(0) {}
+    NiUpdateData() : fTime(0.0f), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 };
 
-struct LandCallback {
-    void (*callback)();
-    TESObjectCELL* cell;
+struct BSTTuple_void_void_bool_void_ptr {
+    void (*First)();
+    TESObjectCELL* Second;
 };
 
 extern bool TES_IsCellLoaded(void* manager, TESObjectCELL* cell, bool flag);
@@ -264,7 +264,7 @@ extern void* TESObjectCELL_GetChildNode(TESObjectCELL* cell, uint32_t index);
 extern bool TESForm_IsCreated(TESObjectLAND* land);
 extern void* TESObjectLAND_GetMainTexture_uchar(TESObjectLAND* land, uint8_t quad, uint16_t vert);
 extern void TESObjectLAND_UpdateCullState(TESObjectLAND* land);
-extern void TESObjectLAND_GetMinMaxBlockHeight(TESObjectLAND* land, HeightBounds* outBounds, uint32_t quad);
+extern void TESObjectLAND_GetMinMaxBlockHeight(TESObjectLAND* land, NiPoint2* outBounds, uint32_t quad);
 extern void TESObjectLAND_CreateCellHfCollision(TESObjectLAND* land, void* unk, uint16_t* materialIds, hknpBSMaterialProperties* props, uint32_t count, bool flag);
 extern void TESObjectLAND_MakeLandTriStrips(TESObjectLAND* land, uint8_t quad);
 extern uint32_t TESLandTexture_GetHavokMaterialType(void* textureSet);
@@ -275,8 +275,8 @@ extern void NiAVObject_Update(NiAVObject* object, NiUpdateData* updateData);
 extern uint16_t bhkUtilFunctions_AddTagForMaterial(hknpBSMaterialProperties* props, uint32_t materialId);
 extern void BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(void* manager, void* obj);
 extern void BSPreCulledObjects_UpdateIDto3DMap(uint32_t formId, NiAVObject* node);
-extern void BSPreCulledObjects_AddVisibilityCallBackForID(uint32_t formId, const LandCallback* cb);
-extern void BSPreCulledObjects_AddVisibilityCallBackForObj(void* obj, const LandCallback* cb);
+extern void BSPreCulledObjects_AddVisibilityCallBackForID(uint32_t formId, const BSTTuple_void_void_bool_void_ptr* cb);
+extern void BSPreCulledObjects_AddVisibilityCallBackForObj(void* obj, const BSTTuple_void_void_bool_void_ptr* cb);
 
 struct AllocContextScope {
     int32_t previous;
@@ -361,7 +361,7 @@ struct hkArrayBase {
 };
 
 struct hknpBSMaterialProperties : hkReferencedObject {
-    hkArrayBase materials;
+    hkArrayBase m_MaterialA;
 
     hknpBSMaterialProperties() {}
 };
@@ -539,9 +539,9 @@ struct NiAVObject {
     uint64_t uiUserData;
     uint64_t unk118;
     uint64_t unk120;
-    NiAVObject** children;
-    uint16_t maxChildren;
-    uint16_t numChildren;
+    NiAVObject** m_kChildren_m_pBase;
+    uint16_t m_kChildren_m_usMaxSize;
+    uint16_t m_kChildren_m_usSize;
     uint32_t pad134;
     uint64_t unk138;
     BSMultiBound* multiBound;
@@ -556,27 +556,27 @@ struct TESObjectCELL {
     uint64_t unk00;
     uint64_t SourceFiles_pArray;
     uint32_t iFormFlags;
-    uint32_t formId;
+    uint32_t iFormID;
 
     NiAVObject* GetLandNode() {
         NiAVObject* cellNode = TESObjectCELL_Get3D(this);
-        if (cellNode && 2 < cellNode->numChildren) {
-            return cellNode->children[2];
+        if (cellNode && 2 < cellNode->m_kChildren_m_usSize) {
+            return cellNode->m_kChildren_m_pBase[2];
         }
         return 0;
     }
 };
 
 struct LoadedLandData {
-    NiAVObject* quadNodes[4];          // +0x0000
+    NiAVObject* ppMesh[4];          // +0x0000
     NiPoint3 vertexPositions[4][289];  // +0x0020 .. +0x364F
     uint8_t vertexNormals[4][289][3];  // +0x3650 .. +0x43DB
     uint8_t vertexColors[4][289][3];   // +0x43DC .. +0x5167
     float vertexHeights[4][289];       // +0x5168 .. +0x6377
-    uint64_t unk6378;
+    uint64_t SaveLoadHfDataA_pBuffer;
     uint64_t unk6380;
     uint64_t unk6388;
-    void* quadShapes[4];               // +0x6390
+    void* spGeom[4];               // +0x6390
     void* defaultTextures[4];          // +0x63B0
     void* quadTextures[4][6];          // +0x63D0
     float quadMinMax[4][2];            // +0x6490
@@ -602,73 +602,73 @@ struct LoadedLandData {
     uint64_t unk6548;
     uint64_t unk6550;
     uint64_t unk6558;
-    int32_t coordX;                    // +0x6560
-    int32_t coordY;                    // +0x6564
+    int32_t iCellX;                    // +0x6560
+    int32_t iCellY;                    // +0x6564
 };
 
 struct TESObjectLAND {
     uint64_t unk00;
     uint64_t SourceFiles_pArray;
     uint32_t iFormFlags;
-    uint32_t formId;             // +0x14
+    uint32_t iFormID;             // +0x14
     uint64_t unk18;
     uint64_t unk20;
-    uint32_t landFlags;          // +0x28
+    uint32_t Data;          // +0x28
     uint32_t pad2C;
-    TESObjectCELL* parentCell;   // +0x30
+    TESObjectCELL* pParentCell;   // +0x30
     uint64_t spQueuedTextures_m_pObject;
-    LoadedLandData* loadedData;  // +0x40
+    LoadedLandData* pLoadedData;  // +0x40
 
     bool IsFlag10() const {
-        return ((landFlags >> 10) & 1) != 0;
+        return ((Data >> 10) & 1) != 0;
     }
 
     int32_t GetCoordX() const {
-        if (loadedData) {
-            return loadedData->coordX;
+        if (pLoadedData) {
+            return pLoadedData->iCellX;
         }
-        return parentCell ? TESObjectCELL_GetDataX(parentCell) : 0;
+        return pParentCell ? TESObjectCELL_GetDataX(pParentCell) : 0;
     }
 
     int32_t GetCoordY() const {
-        if (loadedData) {
-            return loadedData->coordY;
+        if (pLoadedData) {
+            return pLoadedData->iCellY;
         }
-        return parentCell ? TESObjectCELL_GetDataY(parentCell) : 0;
+        return pParentCell ? TESObjectCELL_GetDataY(pParentCell) : 0;
     }
 
     void Attach3D(bool createPhysics);
 };
 
 void TESObjectLAND::Attach3D(bool abCreateHavokData) {
-    if (!loadedData) {
+    if (!pLoadedData) {
         return;
     }
 
     AllocContextScope allocScope;
     allocScope.Enter(0x69);
 
-    if (!parentCell || !TESObjectCELL_Get3D(parentCell)) {
+    if (!pParentCell || !TESObjectCELL_Get3D(pParentCell)) {
         allocScope.Leave();
         return;
     }
 
     if (TESForm_IsCreated(this) && !IsFlag10()) {
-        if (TES_IsCellLoaded(tes_2, parentCell, true)) {
-            void* obj = TESObjectCELL_GetChildNode(parentCell, ::TESObjectCELL::CN_LAND);
+        if (TES_IsCellLoaded(tes_2, pParentCell, true)) {
+            void* obj = TESObjectCELL_GetChildNode(pParentCell, ::TESObjectCELL::CN_LAND);
             BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, obj);
-            LandCallback cb;
-            cb.callback = &UpdateGrassVisibility;
-            cb.cell = parentCell;
+            BSTTuple_void_void_bool_void_ptr cb;
+            cb.First = &UpdateGrassVisibility;
+            cb.Second = pParentCell;
             BSPreCulledObjects_AddVisibilityCallBackForObj(obj, &cb);
         }
     } else {
-        uint32_t cullingID = IsFlag10() ? parentCell->formId : formId;
-        NiAVObject* landNode = parentCell->GetLandNode();
+        uint32_t cullingID = IsFlag10() ? pParentCell->iFormID : iFormID;
+        NiAVObject* landNode = pParentCell->GetLandNode();
         BSPreCulledObjects_UpdateIDto3DMap(cullingID, landNode);
-        LandCallback cb;
-        cb.callback = &UpdateGrassVisibility;
-        cb.cell = parentCell;
+        BSTTuple_void_void_bool_void_ptr cb;
+        cb.First = &UpdateGrassVisibility;
+        cb.Second = pParentCell;
         BSPreCulledObjects_AddVisibilityCallBackForID(cullingID, &cb);
     }
 
@@ -679,22 +679,22 @@ void TESObjectLAND::Attach3D(bool abCreateHavokData) {
         materialProperties = mem ? new (mem) hknpBSMaterialProperties() : 0;
     }
 
-    if (!loadedData->quadNodes[0]) {
+    if (!pLoadedData->ppMesh[0]) {
         bool pbculled[4];
         memset(pbculled, 0, sizeof(pbculled));
-        HeightBounds landminmax = { FLT_MAX, -FLT_MAX };
+        NiPoint2 landminmax = { FLT_MAX, -FLT_MAX };
         void* pquadstrips[4];
         uint16_t tagA[4][289];
 
         for (uint8_t quad = 0; quad < 4; ++quad) {
-            NiAVObject* landNode = parentCell->GetLandNode();
-            loadedData->quadNodes[quad] = landNode ? landNode->children[quad] : 0;
-            if (loadedData->quadNodes[quad]) {
-                pbculled[quad] = (loadedData->quadNodes[quad]->flags & 1) != 0;
-                loadedData->quadNodes[quad]->SetAppCulled(true);
+            NiAVObject* landNode = pParentCell->GetLandNode();
+            pLoadedData->ppMesh[quad] = landNode ? landNode->m_kChildren_m_pBase[quad] : 0;
+            if (pLoadedData->ppMesh[quad]) {
+                pbculled[quad] = (pLoadedData->ppMesh[quad]->flags & 1) != 0;
+                pLoadedData->ppMesh[quad]->SetAppCulled(true);
                 TESObjectLAND_MakeLandTriStrips(this, quad);
-                pquadstrips[quad] = loadedData->quadShapes[quad];
-                loadedData->quadNodes[quad]->VFunc208(false, pquadstrips[quad]);
+                pquadstrips[quad] = pLoadedData->spGeom[quad];
+                pLoadedData->ppMesh[quad]->VFunc208(false, pquadstrips[quad]);
 
                 if (abCreateHavokData) {
                     for (uint16_t vert = 0; vert < 289; ++vert) {
@@ -707,12 +707,12 @@ void TESObjectLAND::Attach3D(bool abCreateHavokData) {
                     }
                 }
 
-                BSMultiBoundShape* quadShape = loadedData->quadNodes[quad]->multiBound->shape;
-                HeightBounds kminmax;
+                BSMultiBoundShape* quadShape = pLoadedData->ppMesh[quad]->multiBound->shape;
+                NiPoint2 kminmax;
                 TESObjectLAND_GetMinMaxBlockHeight(this, &kminmax, quad);
                 quadShape->halfExtents.x = 1024.0f;
-                float maxZ = kminmax.maxZ;
-                float minZ = kminmax.minZ;
+                float maxZ = kminmax.y;
+                float minZ = kminmax.x;
                 NiPoint3& quadHalfExtents = quadShape->halfExtents;
                 quadHalfExtents = NiPoint3(quadHalfExtents.x, 1024.0f, (maxZ - minZ) * 0.5f);
 
@@ -724,27 +724,27 @@ void TESObjectLAND::Attach3D(bool abCreateHavokData) {
                 kcenter.z = (maxZ + minZ) * 0.5f;
                 quadShape->SetCenter(kcenter);
 
-                if (landminmax.minZ > minZ) {
-                    landminmax.minZ = minZ;
+                if (landminmax.x > minZ) {
+                    landminmax.x = minZ;
                 }
-                if (landminmax.maxZ < maxZ) {
-                    landminmax.maxZ = maxZ;
+                if (landminmax.y < maxZ) {
+                    landminmax.y = maxZ;
                 }
             }
         }
 
-        NiAVObject* cellNode = TESObjectCELL_Get3D(parentCell);
+        NiAVObject* cellNode = TESObjectCELL_Get3D(pParentCell);
         NiAVObject* boundNode = cellNode->IsMultiBoundNode();
         if (boundNode) {
             BSMultiBoundShape* shape = boundNode->multiBound->shape;
-            HeightBounds lmx = landminmax;
-            float maxZ = lmx.maxZ + 4096.0f;
+            NiPoint2 lmx = landminmax;
+            float maxZ = lmx.y + 4096.0f;
             NiPoint3& cellHalfExtents = shape->halfExtents;
-            cellHalfExtents = NiPoint3(cellHalfExtents.x, shape->halfExtents.y, (maxZ - lmx.minZ) * 0.5f);
+            cellHalfExtents = NiPoint3(cellHalfExtents.x, shape->halfExtents.y, (maxZ - lmx.x) * 0.5f);
             NiPoint3 kcenter;
             kcenter.x = shape->center.x;
             kcenter.y = shape->center.y;
-            kcenter.z = (lmx.minZ + maxZ) * 0.5f;
+            kcenter.z = (lmx.x + maxZ) * 0.5f;
             shape->SetCenter(kcenter);
         }
 
@@ -752,14 +752,14 @@ void TESObjectLAND::Attach3D(bool abCreateHavokData) {
             TESObjectLAND_CreateCellHfCollision(this, 0, &tagA[0][0], materialProperties, 0x484, false);
         }
 
-        landFlags |= 8;
+        Data |= 8;
 
         for (uint32_t quad = 0; quad < 4; ++quad) {
-            if (loadedData->quadNodes[quad] != 0) {
-                NiAVObject* const& quadNode = loadedData->quadNodes[quad];
+            if (pLoadedData->ppMesh[quad] != 0) {
+                NiAVObject* const& quadNode = pLoadedData->ppMesh[quad];
                 quadNode->SetAppCulled(pbculled[quad]);
                 NiUpdateData UpdateData;
-                NiAVObject_Update(loadedData->quadNodes[quad], &UpdateData);
+                NiAVObject_Update(pLoadedData->ppMesh[quad], &UpdateData);
             }
         }
     }
@@ -1000,7 +1000,7 @@ public:
     char pad00[0x20];
     float fHeights[16 * 0x121];         // 0x20
     char pad_after[0x6568 - 0x20 - 16 * 0x121 * 4];
-    float fOffset;                      // 0x6568
+    float fBaseHeight;                      // 0x6568
 };
 
 extern const float real_c5000000;
@@ -1037,7 +1037,7 @@ NiPoint2 TESObjectLAND::GetMinMaxBlockHeight(int iblock)
             }
             else
             {
-                fHeight = pData->fHeights[iblock * 0x121 + i] + pData->fOffset;
+                fHeight = pData->fHeights[iblock * 0x121 + i] + pData->fBaseHeight;
             }
             if (result.x > fHeight)
                 result.x = fHeight;
@@ -1051,14 +1051,14 @@ NiPoint2 TESObjectLAND::GetMinMaxBlockHeight(int iblock)
 
 // @f4 0x1403a3b70  shared/tesforms/world/TESLand.cpp:5263
 namespace ns_TESObjectLAND_GetMinMaxLandHeight {
-struct FloatPair {
-    float min;
-    float max;
+struct NiPoint2 {
+    float x;
+    float y;
 };
 
-struct Bounds {
+struct TESObjectLAND_LoadedLandData {
     uint8_t unk00[0x63b8];
-    FloatPair extent;
+    NiPoint2 HeightExtents;
 };
 
 struct Child {
@@ -1068,59 +1068,59 @@ struct Child {
     void* unkc8;
 };
 
-struct Object {
+struct TESObjectLAND {
     uint8_t unk00[0x28];
     uint8_t flags;
     uint8_t unk29[7];
-    Child* child;
+    Child* pParentCell;
     uint8_t unk38[8];
-    Bounds* bounds;
+    TESObjectLAND_LoadedLandData* pLoadedData;
 };
 
 extern float real_c5000000;
 
-void TESObjectLAND_GetMinMaxBlockHeight(Object* obj, FloatPair* out, int index);
+void TESObjectLAND_GetMinMaxBlockHeight(TESObjectLAND* obj, NiPoint2* out, int index);
 float TESWorldSpace_GetDefaultLandHeight(void* arg);
 
-FloatPair* TESObjectLAND_GetMinMaxLandHeight(Object* obj, FloatPair* out)
+NiPoint2* TESObjectLAND_GetMinMaxLandHeight(TESObjectLAND* obj, NiPoint2* out)
 {
-    if (!obj->bounds)
+    if (!obj->pLoadedData)
     {
-        out->min = 3.4028234663852886e38f;
-        out->max = -3.4028234663852886e38f;
+        out->x = 3.4028234663852886e38f;
+        out->y = -3.4028234663852886e38f;
         return out;
     }
-    if (FLT_MAX == obj->bounds->extent.min || -FLT_MAX == obj->bounds->extent.max)
+    if (FLT_MAX == obj->pLoadedData->HeightExtents.x || -FLT_MAX == obj->pLoadedData->HeightExtents.y)
     {
         if (obj->flags & 1)
         {
             for (int i = 0; i < 4; ++i)
             {
-                FloatPair local;
+                NiPoint2 local;
                 TESObjectLAND_GetMinMaxBlockHeight(obj, &local, i);
-                if (local.min < obj->bounds->extent.min)
-                    obj->bounds->extent.min = local.min;
-                if (local.max > obj->bounds->extent.max)
-                    obj->bounds->extent.max = local.max;
+                if (local.x < obj->pLoadedData->HeightExtents.x)
+                    obj->pLoadedData->HeightExtents.x = local.x;
+                if (local.y > obj->pLoadedData->HeightExtents.y)
+                    obj->pLoadedData->HeightExtents.y = local.y;
             }
         }
         else
         {
             float first = real_c5000000;
-            Child* firstChild = obj->child;
+            Child* firstChild = obj->pParentCell;
             if (firstChild && !(firstChild->flags & 1) && firstChild->unkc8)
                 first = TESWorldSpace_GetDefaultLandHeight(firstChild->unkc8);
             float second = real_c5000000;
-            Child* secondChild = obj->child;
+            Child* secondChild = obj->pParentCell;
             if (secondChild && !(secondChild->flags & 1) && secondChild->unkc8)
                 second = TESWorldSpace_GetDefaultLandHeight(secondChild->unkc8);
-            FloatPair local;
-            local.max = first;
-            local.min = second;
-            obj->bounds->extent = local;
+            NiPoint2 local;
+            local.y = first;
+            local.x = second;
+            obj->pLoadedData->HeightExtents = local;
         }
     }
-    *out = obj->bounds->extent;
+    *out = obj->pLoadedData->HeightExtents;
     return out;
 }
 }   // namespace ns_TESObjectLAND_GetMinMaxLandHeight
@@ -1409,10 +1409,10 @@ class TESObjectLAND : public TESForm, public TESChildCell
 public:
     struct LoadedLandData
     {
-        void* pMesh[4];                          // 0x0000 (element type not known)
-        float fHeights[4][289];                  // 0x0020
+        void* ppMesh[4];                          // 0x0000 (element type not known)
+        float pfHeights[4][289];                  // 0x0020
         unsigned char unknown1230[0x4860 - 0x1230];
-        unsigned char cColors[4][289][3];        // 0x4860
+        unsigned char pColors[4][289][3];        // 0x4860
         signed char cNormals[4][289][3];         // 0x55ec
         unsigned char unknown6378[0x6560 - 0x6378];
         int iCellX;                              // 0x6560

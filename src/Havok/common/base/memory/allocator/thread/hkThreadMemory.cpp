@@ -11,8 +11,8 @@ struct hkThreadMemory : hkMemoryAllocator
 {
     struct FreeList
     {
-        void* m_blocks;
-        int m_numBlocks;
+        void* m_head;
+        int m_numElem;
     };
 
     hkMemoryAllocator* m_memory;
@@ -36,11 +36,11 @@ void* hkThreadMemory::blockAlloc(int nbytes)
         __int64 rowIndex = (nbytes + 15) >> 4;
         int row = m_small_size_to_row_lut[rowIndex];
         FreeList& list = m_free_list[row];
-        if (list.m_blocks)
+        if (list.m_head)
         {
-            void* block = list.m_blocks;
-            --list.m_numBlocks;
-            list.m_blocks = *(void**)block;
+            void* block = list.m_head;
+            --list.m_numElem;
+            list.m_head = *(void**)block;
             return block;
         }
         return onRowEmpty(row);
@@ -232,9 +232,9 @@ struct FreeList
 struct hkThreadMemory
 {
     const void* vtable;
-    uint64_t unk08;
+    uint64_t m_memory;
     uint64_t unk10;
-    FreeList blocks[17];
+    FreeList m_free_list[17];
 };
 
 void hkThreadMemory_initLookupTables(hkThreadMemory* self);
@@ -244,7 +244,7 @@ hkThreadMemory* hkThreadMemory_ctor(hkThreadMemory* self)
 {
     self->vtable = &hkThreadMemory_vftable;
     int index = 16;
-    FreeList* block = self->blocks;
+    FreeList* block = self->m_free_list;
     do {
         --index;
         block->ptr = 0;
@@ -301,8 +301,8 @@ struct hkThreadMemory;
 struct hkThreadMemory
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
-    int m10; // +0x10
+    void* m_memory; // +0x8
+    int m_maxNumElemsOnFreeList; // +0x10
     void setMemory(hkMemoryAllocator* apArg2, int apArg3);
 };
 
@@ -311,11 +311,11 @@ void hkThreadMemory::setMemory(hkMemoryAllocator* memoryInstance, int maxNumElem
 {
     if (memoryInstance != 0)
     {
-        m8 = memoryInstance;
-        m10 = maxNumElemsOnFreeList;
+        m_memory = memoryInstance;
+        m_maxNumElemsOnFreeList = maxNumElemsOnFreeList;
         return;
     }
-    m8 = 0;
+    m_memory = 0;
 }
 }   // namespace ns_hkThreadMemory_setMemory
 
@@ -396,7 +396,7 @@ public:
     struct FreeList
     {
         void* m_head;               // 0x00
-        int m_numElements;          // 0x08
+        int m_numElem;          // 0x08
         int m_pad;
     };
 
@@ -416,7 +416,7 @@ void hkThreadMemory::getMemoryStatistics(MemoryStatistics& u) const
     u.m_peakInUse = -1;
     int64_t available = 0;
     for (int i = 0; i < 17; i++)
-        available += m_free_list[i].m_numElements * m_row_to_size_lut[i];
+        available += m_free_list[i].m_numElem * m_row_to_size_lut[i];
     u.m_available = available;
     u.m_totalAvailable = -1;
     u.m_largestBlock = -1;
@@ -740,9 +740,9 @@ public:
     hkMemoryAllocator* m_memory;                                               // 0x008
     int m_maxNumElemsOnFreeList;                                  // 0x010
     Stack m_free_list[MEMORY_MAX_ALL_ROW];                        // 0x018
-    int m_row_to_size_lookup_table[MEMORY_MAX_ALL_ROW];           // 0x128
-    char m_small_size_to_row_lookup_table[MEMORY_SMALL_ROWS];     // 0x16c
-    int m_large_size_to_row_lookup_table[MEMORY_LARGE_ROWS];      // 0x198
+    int m_row_to_size_lut[MEMORY_MAX_ALL_ROW];           // 0x128
+    char m_small_size_to_row_lut[MEMORY_SMALL_ROWS];     // 0x16c
+    int m_large_size_to_row_lut[MEMORY_LARGE_ROWS];      // 0x198
 };
 
 // src: reasoned name (fills hkThreadMemory size<->row lookup tables) 0x141e21730
@@ -753,16 +753,16 @@ void hkThreadMemory::initLookupTables()
     {
         int size = i << MEMORY_SMALL_BLOCK_RSHIFT_BITS;
         int row = constSizeToRow(size);
-        m_small_size_to_row_lookup_table[i] = char(row);
-        m_row_to_size_lookup_table[row] = size;
+        m_small_size_to_row_lut[i] = char(row);
+        m_row_to_size_lut[row] = size;
     }
 
     for (int i = 0; i < MEMORY_LARGE_ROWS; i++)
     {
         int size = (i + 1) << MEMORY_LARGE_BLOCK_RSHIFT_BITS;
         int row = constSizeToRow(size);
-        m_large_size_to_row_lookup_table[i] = row;
-        m_row_to_size_lookup_table[row] = size;
+        m_large_size_to_row_lut[i] = row;
+        m_row_to_size_lut[row] = size;
     }
 }
 }   // namespace ns_hkThreadMemory_initLookupTables
@@ -807,18 +807,18 @@ __debugbreak();return -1;
 // @f4 0x141e21a90  Havok/common/base/memory/allocator/thread/hkThreadMemory.h:49
 namespace ns_hkThreadMemory_FreeList_get {
 struct FreeList {
-    void** head;
-    int count;
+    void** m_head;
+    int m_numElem;
     void** get();
 };
 
 // Pops a block off the free list (null when it is empty).
 void** FreeList::get()
 {
-    void** block = head;
+    void** block = m_head;
     if (block) {
-        --count;
-        head = static_cast<void**>(*block);
+        --m_numElem;
+        m_head = static_cast<void**>(*block);
         return block;
     }
     return block;
@@ -858,7 +858,7 @@ struct ListNode
 struct NodeStack
 {
 	ListNode* m_head;  // 00
-	int m_count;                 // 08
+	int m_numElem;                 // 08
 
 	void hkThreadMemory_FreeList_put(ListNode* a_node);
 };
@@ -866,7 +866,7 @@ struct NodeStack
 // Pushes a_node onto the front of the list.
 void NodeStack::hkThreadMemory_FreeList_put(ListNode* a_node)
 {
-	++m_count;
+	++m_numElem;
 	a_node->m_next = m_head;
 	m_head = a_node;
 }

@@ -43,18 +43,18 @@ struct NiBinaryStream
     virtual void info(void*);
     virtual size_t readBytes(void*, size_t);
     virtual size_t writeBytes(const void*, size_t);
-    size_t position;
-    void read(void* data, unsigned bytes) { position += readBytes(data, bytes); }
+    size_t m_uiAbsoluteCurrentPos;
+    void read(void* data, unsigned bytes) { m_uiAbsoluteCurrentPos += readBytes(data, bytes); }
 };
 
 class NiStream
 {
   public:
     char pad00[8];
-    unsigned version;
+    unsigned m_BSStreamHeader_uiVersion;
     char pad0c[0x398 - 0xc];
-    NiBinaryStream* input;
-    template <class T> void read(T& v) { input->read(&v, sizeof(T)); }
+    NiBinaryStream* m_pkIstr;
+    template <class T> void read(T& v) { m_pkIstr->read(&v, sizeof(T)); }
 };
 
 // Each element copies the three rotation rows and the translation with its scale.
@@ -267,7 +267,7 @@ void BSPackedCombinedGeomDataExtra::LoadBinary(NiStream& arStream)
     arStream.read(uiVertexDesc);
     arStream.read(uiTotalVerts);
     arStream.read(uiTotalPrims);
-    if (arStream.version < 0x80)
+    if (arStream.m_BSStreamHeader_uiVersion < 0x80)
     {
         fExtraLeafAnimDatas[0] = fExtraLeafAnimDatas[1] = 0.0f;
     }
@@ -299,12 +299,12 @@ void BSPackedCombinedGeomDataExtra::LoadBinary(NiStream& arStream)
         for (unsigned j = 0; j < count; ++j)
         {
             CombinedElement element;
-            if (arStream.version < 0x7b)
+            if (arStream.m_BSStreamHeader_uiVersion < 0x7b)
                 element.scale = 0.0f;
             else
                 arStream.read(element.scale);
             element.transform.LoadBinary(arStream);
-            if (arStream.version >= 0x7e)
+            if (arStream.m_BSStreamHeader_uiVersion >= 0x7e)
                 element.bound.LoadBinary(arStream);
             gd.elements->Add(element);
         }

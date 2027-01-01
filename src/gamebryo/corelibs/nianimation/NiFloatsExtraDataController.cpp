@@ -20,13 +20,13 @@ extern "C" {
 
 struct UnkObject {
     uint8_t unk00[0x60];
-    uint32_t unk60;
+    uint32_t m_iFloatsExtraDataIndex;
 };
 
 void NiFloatsExtraDataController_CopyMembers(UnkObject* self, UnkObject* pkDest) {
     NiExtraDataController_CopyMembers(self, pkDest);
-    uint32_t val = self->unk60;
-    pkDest->unk60 = val;
+    uint32_t val = self->m_iFloatsExtraDataIndex;
+    pkDest->m_iFloatsExtraDataIndex = val;
 }
 
 // @f4 0x141c3a3a0  gamebryo/corelibs/nianimation/NiFloatsExtraDataController.cpp:154
@@ -254,7 +254,7 @@ void NiFloatsExtraDataController_dtor(void* param) {
 }
 
 // @f4 0x141c3a5e0  gamebryo/corelibs/nianimation/NiFloatsExtraDataController.cpp:97
-extern float NiInterpController_INVALID_TIME;extern float real_437f0000;struct Target{void* field0;void* field8;void* field10;void* field18;void* field20;unsigned short field28;unsigned char value;};struct Interpolator{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual bool Update(float,Target*,float&);virtual void v45();virtual void v46();virtual void v47();virtual void v48();virtual void v49();virtual void v50();virtual void v51();virtual void v52();virtual void v53();virtual void v54();virtual void v55();virtual void v56();virtual bool AlwaysUpdate();};struct Values{void NiFloatsExtraData_SetValue(unsigned,float);};struct Controller{void* vtable;void* field08;unsigned short flags;unsigned short field12;unsigned field14;void* field18;void* field20;void* field28;float time;unsigned field34;Target* target;void* field40;Interpolator* interpolator;void* field50;Values* values;unsigned index;bool NiTimeController_DontDoUpdate(float);void NiFloatsExtraDataController_Update(float&);};void Controller::NiFloatsExtraDataController_Update(float& input){bool b=(flags&0x20)!=0;if((unsigned char)b&1)time=NiInterpController_INVALID_TIME;else if(NiTimeController_DontDoUpdate(input)){if(!interpolator || !interpolator->AlwaysUpdate())return;}if(interpolator){float value;if(interpolator->Update(time,target,value)){if(values)values->NiFloatsExtraData_SetValue(index,value);}}}
+extern float NiInterpController_INVALID_TIME;extern float real_437f0000;struct Target{void* field0;void* field8;void* m_kName;void* m_spControllers;void* pExtra;unsigned short field28;unsigned char value;};struct Interpolator{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual bool Update(float,Target*,float&);virtual void v45();virtual void v46();virtual void v47();virtual void v48();virtual void v49();virtual void v50();virtual void v51();virtual void v52();virtual void v53();virtual void v54();virtual void v55();virtual void v56();virtual bool AlwaysUpdate();};struct Values{void NiFloatsExtraData_SetValue(unsigned,float);};struct Controller{void* vtable;void* field08;unsigned short m_uFlags;unsigned short field12;unsigned m_fFrequency;void* field18;void* field20;void* field28;float m_fScaledTime;unsigned field34;Target* m_pkTarget;void* m_spNext;Interpolator* m_spInterpolator;void* m_kExtraDataName;Values* m_spExtraData;unsigned m_iFloatsExtraDataIndex;bool NiTimeController_DontDoUpdate(float);void NiFloatsExtraDataController_Update(float&);};void Controller::NiFloatsExtraDataController_Update(float& input){bool b=(m_uFlags&0x20)!=0;if((unsigned char)b&1)m_fScaledTime=NiInterpController_INVALID_TIME;else if(NiTimeController_DontDoUpdate(input)){if(!m_spInterpolator || !m_spInterpolator->AlwaysUpdate())return;}if(m_spInterpolator){float value;if(m_spInterpolator->Update(m_fScaledTime,m_pkTarget,value)){if(m_spExtraData)m_spExtraData->NiFloatsExtraData_SetValue(m_iFloatsExtraDataIndex,value);}}}
 
 // @f4 0x141c3a670  gamebryo/corelibs/nianimation/NiFloatsExtraDataController.cpp:45
 namespace ns_NiFloatsExtraDataController_CreatePoseInterpolator {
@@ -393,7 +393,7 @@ public:
     ~BSFixedString() throw();
     BSFixedString& operator=(BSFixedString&& arOther) throw();
     const char* QString() const throw();
-    const char* m_data;
+    const char* pData;
 };
 
 void* NiMalloc(size_t stSizeInBytes) throw();
@@ -555,13 +555,13 @@ public:
     NiFloatsExtraDataController* NiFloatsExtraDataController_scalar_deleting_dtor(unsigned int a_flags);
 
     unsigned char pad08[0x60];
-    NameString extraDataName;
+    NameString m_kCtlrID;
 };
 
 NiFloatsExtraDataController* NiFloatsExtraDataController::NiFloatsExtraDataController_scalar_deleting_dtor(unsigned int a_flags)
 {
     this->NiFloatsExtraDataController::~NiFloatsExtraDataController();
-    BSFixedString_dtor(&extraDataName);
+    BSFixedString_dtor(&m_kCtlrID);
     NiExtraDataController_dtor(this);
     if (a_flags & 1) {
         if (MemoryManager_Instance_uiinitFence.state != 2) {

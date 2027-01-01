@@ -600,21 +600,21 @@ hkResult hkMeshVertexBufferUtil::getElementIntArray(const hkMeshVertexBuffer::Lo
 
 // @f4 0x142000f80  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:413
 namespace ns_hkMeshVertexBufferUtil_getElementIntArray_hkBitField {
-struct Element
+struct hkMeshVertexBuffer_LockedVertices_Buffer
 {
-    void* ptr;
-    int32_t multiplier;
-    uint8_t unk0c;
-    uint8_t byteValue;
+    void* m_start;
+    int32_t m_stride;
+    uint8_t m_element_m_dataType;
+    uint8_t m_element_m_numValues;
     uint16_t unk0e;
     uint64_t unk10;
 };
 
-struct Object
+struct hkMeshVertexBuffer_LockedVertices
 {
-    Element elements[32];
-    uint32_t unk300;
-    uint32_t initialized;
+    hkMeshVertexBuffer_LockedVertices_Buffer m_buffers[32];
+    uint32_t m_numBuffers;
+    uint32_t m_numVertices;
     uint64_t unk308;
 };
 
@@ -625,37 +625,37 @@ struct Bitmap
     int32_t count;
 };
 
-struct Status
+struct hkResult
 {
-    int32_t code;
+    int32_t m_enum;
 };
 
-Status* hkMeshVertexBufferUtil_getElementIntArray(Status* statusOut, Object* buffer, int32_t index, int32_t* output);
+hkResult* hkMeshVertexBufferUtil_getElementIntArray(hkResult* statusOut, hkMeshVertexBuffer_LockedVertices* buffer, int32_t index, int32_t* output);
 
-int32_t* hkMeshVertexBufferUtil_getElementIntArray_hkBitField(int32_t* result, const Object* lockedVertices, int32_t index,
+int32_t* hkMeshVertexBufferUtil_getElementIntArray_hkBitField(int32_t* result, const hkMeshVertexBuffer_LockedVertices* lockedVertices, int32_t index,
                        const Bitmap* verticesToRetrieve, int32_t* dst)
 {
-    Object lVerts;
+    hkMeshVertexBuffer_LockedVertices lVerts;
     memcpy(&lVerts, lockedVertices, sizeof(lVerts));
-    lVerts.initialized = 1;
+    lVerts.m_numVertices = 1;
 
-    void* base = lockedVertices->elements[index].ptr;
-    Element* element = &lVerts.elements[index];
+    void* base = lockedVertices->m_buffers[index].m_start;
+    hkMeshVertexBuffer_LockedVertices_Buffer* element = &lVerts.m_buffers[index];
     int32_t accumulated = 0;
 
     for (int32_t i = 0; i < verticesToRetrieve->count; ++i)
     {
         if (((verticesToRetrieve->bits[i >> 5] >> (i & 0x1f)) & 1) != 0)
         {
-            element->ptr = static_cast<char*>(base) + (element->multiplier * i);
-            Status statusLocal;
-            Status* status = hkMeshVertexBufferUtil_getElementIntArray(&statusLocal, &lVerts, index, &dst[accumulated]);
-            if (status->code != 0)
+            element->m_start = static_cast<char*>(base) + (element->m_stride * i);
+            hkResult statusLocal;
+            hkResult* status = hkMeshVertexBufferUtil_getElementIntArray(&statusLocal, &lVerts, index, &dst[accumulated]);
+            if (status->m_enum != 0)
             {
                 *result = 1;
                 return result;
             }
-            accumulated += element->byteValue;
+            accumulated += element->m_element_m_numValues;
         }
     }
     *result = 0;
@@ -808,16 +808,16 @@ hkResult hkMeshVertexBufferUtil::setElementIntArray(const hkMeshVertexBuffer::Lo
 // @f4 0x142001590  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:584
 struct ArgumentSlot
 {
-    int64_t value;
-    int32_t size;
+    int64_t m_start;
+    int32_t m_stride;
     uint8_t unk0c[0x0c];
 };
 
 struct CallFrame
 {
-    ArgumentSlot slots[32];
-    uint32_t unk300;
-    uint32_t finalArg;
+    ArgumentSlot m_buffers[32];
+    uint32_t m_numBuffers;
+    uint32_t m_numVertices;
     uint64_t unk308;
 };
 
@@ -826,8 +826,8 @@ void hkMeshVertexBufferUtil_setElementIntArray(void* object, CallFrame* frame, i
 void* hkMeshVertexBufferUtil_setElementIntArray_2(void* object, const CallFrame* source, int index, int scale, uint64_t arg6, uint32_t arg7)
 {
     CallFrame frame = *source;
-    frame.finalArg = arg7;
-    frame.slots[index].value += (int64_t)(frame.slots[index].size * scale);
+    frame.m_numVertices = arg7;
+    frame.m_buffers[index].m_start += (int64_t)(frame.m_buffers[index].m_stride * scale);
     hkMeshVertexBufferUtil_setElementIntArray(object, &frame, index, arg6);
     return object;
 }
@@ -1065,32 +1065,32 @@ void hkMeshVertexBufferUtil::copy(
 namespace ns_hkMeshVertexBufferUtil_copy_Buffer {
 extern uint8_t hkVertexFormat_s_dataTypeToSize[];
 
-struct FormatDesc {
-    void* data;
-    uint32_t unk08;
-    uint8_t format;
-    uint8_t count;
+struct hkMeshVertexBuffer_LockedVertices_Buffer {
+    void* m_start;
+    uint32_t m_stride;
+    uint8_t m_element_m_dataType;
+    uint8_t m_element_m_numValues;
 };
 
 struct Buffer {
-    void* data;
-    uint32_t size;
+    void* m_start;
+    uint32_t m_stride;
 };
 
 void hkMeshVertexBufferUtil_stridedCopy(void* src, uint32_t srcSize, void* dst, uint32_t dstSize, uint32_t elemSize, uint32_t count);
 
-void hkMeshVertexBufferUtil_copy(FormatDesc* srcBuffer, Buffer* dstBuffer, int numVertices)
+void hkMeshVertexBufferUtil_copy(hkMeshVertexBuffer_LockedVertices_Buffer* srcBuffer, Buffer* dstBuffer, int numVertices)
 {
     uint32_t elemSize;
-    if (srcBuffer->format == 8) {
+    if (srcBuffer->m_element_m_dataType == 8) {
         elemSize = 4;
     } else {
-        elemSize = hkVertexFormat_s_dataTypeToSize[srcBuffer->format] * srcBuffer->count;
+        elemSize = hkVertexFormat_s_dataTypeToSize[srcBuffer->m_element_m_dataType] * srcBuffer->m_element_m_numValues;
     }
 
     uint32_t alignedSize = (elemSize + 3) & 0xfffffffc;
 
-    hkMeshVertexBufferUtil_stridedCopy(srcBuffer->data, srcBuffer->unk08, dstBuffer->data, dstBuffer->size, alignedSize, numVertices);
+    hkMeshVertexBufferUtil_stridedCopy(srcBuffer->m_start, srcBuffer->m_stride, dstBuffer->m_start, dstBuffer->m_stride, alignedSize, numVertices);
 }
 }   // namespace ns_hkMeshVertexBufferUtil_copy_Buffer
 
@@ -1189,13 +1189,13 @@ public:
 
     struct LockInput
     {
-        LockInput() : m_startVertex(0), m_numVertices(-1), m_noLoad(false), m_noStore(false),
+        LockInput() : m_startVertex(0), m_numVertices(-1), m_noWait(false), m_contiguousAccess(false),
                       m_lockFlags(ACCESS_READ | ACCESS_WRITE) {}
 
         int m_startVertex;       // 00
         int m_numVertices;       // 04
-        hkBool m_noLoad;         // 08
-        hkBool m_noStore;        // 09
+        hkBool m_noWait;         // 08
+        hkBool m_contiguousAccess;        // 09
         int m_lockFlags;         // 0c
     };
 
@@ -1298,29 +1298,29 @@ struct hkVertexFormat
     struct Element
     {
         uint8_t unknown000[4];
-        uint8_t flags;
+        uint8_t m_flags;
         uint8_t unknown005[3];
     };
 
-    Element elements[0x20];
-    int32_t numElements;
+    Element m_elements[0x20];
+    int32_t m_numElements;
 
     void addElement(const Element& element);
 };
 
 void hkMeshVertexBufferUtil_partitionVertexFormat(const hkVertexFormat& format, hkVertexFormat& sharedFormat, hkVertexFormat& instanceFormat)
 {
-    sharedFormat.numElements = 0;
-    instanceFormat.numElements = 0;
+    sharedFormat.m_numElements = 0;
+    instanceFormat.m_numElements = 0;
 
-    int64_t count = format.numElements;
+    int64_t count = format.m_numElements;
     if (count <= 0)
         return;
 
-    const hkVertexFormat::Element* current = format.elements;
+    const hkVertexFormat::Element* current = format.m_elements;
     do
     {
-        if (current->flags & 8)
+        if (current->m_flags & 8)
             instanceFormat.addElement(*current);
         else
             sharedFormat.addElement(*current);
@@ -2012,29 +2012,29 @@ uint64_t hkMeshVertexBufferUtil_cloneBuffer(int64_t *meshSystem,int64_t *srcVb)
 // @f4 0x1420034c0  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:790
 struct ChannelLayout
 {
-    uint8_t* data;
-    int32_t stride;
-    int8_t format;
-    uint8_t bytes;
+    uint8_t* m_start;
+    int32_t m_stride;
+    int8_t m_element_m_dataType;
+    uint8_t m_element_m_numValues;
 };
 
 void hkMeshVertexBufferUtil_convertUint8DwordToUint8(const ChannelLayout* source,
                    ChannelLayout* dest,
                    int32_t count)
 {
-    uint8_t bytes = source->bytes;
-    if (bytes != dest->bytes)
+    uint8_t bytes = source->m_element_m_numValues;
+    if (bytes != dest->m_element_m_numValues)
         return;
-    if ((uint8_t)(source->format - 7) > 1)
+    if ((uint8_t)(source->m_element_m_dataType - 7) > 1)
         return;
-    if (dest->format != 2)
+    if (dest->m_element_m_dataType != 2)
         return;
 
-    uint8_t* src = source->data;
-    int32_t dstStride = dest->stride;
+    uint8_t* src = source->m_start;
+    int32_t dstStride = dest->m_stride;
 
-    int32_t srcStride = source->stride;
-    uint8_t* dst = dest->data;
+    int32_t srcStride = source->m_stride;
+    uint8_t* dst = dest->m_start;
     switch (bytes)
     {
     case 1:
@@ -2133,14 +2133,14 @@ struct hkMeshVertexBufferBuffer
     char* m_start;
     int m_stride;
     unsigned char m_element;
-    unsigned char m_numElements;
+    unsigned char m_element_m_numValues;
     char pad[10];
 };
 
 // src: PC_PDB_2019 0x1420036b0
 void hkMeshVertexBufferUtil_convertUint8DwordToInt16(const hkMeshVertexBufferBuffer& srcBuffer, const hkMeshVertexBufferBuffer& dstBuffer, int numVertices)
 {
-    if (srcBuffer.m_numElements == 4 && dstBuffer.m_numElements == 4 && srcBuffer.m_element == 7 && dstBuffer.m_element == 3)
+    if (srcBuffer.m_element_m_numValues == 4 && dstBuffer.m_element_m_numValues == 4 && srcBuffer.m_element == 7 && dstBuffer.m_element == 3)
     {
         const char* src = srcBuffer.m_start;
         int srcStride = srcBuffer.m_stride;
@@ -2161,19 +2161,19 @@ void hkMeshVertexBufferUtil_convertUint8DwordToInt16(const hkMeshVertexBufferBuf
 
 // @f4 0x142003730  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:947
 struct VertexBuf {
-    void* pData;           // +0x00
-    int Stride;            // +0x08
-    unsigned char Format;  // +0x0C
-    unsigned char Count;   // +0x0D
+    void* m_start;           // +0x00
+    int m_stride;            // +0x08
+    unsigned char m_element_m_dataType;  // +0x0C
+    unsigned char m_element_m_numValues;   // +0x0D
 };
 
 void ConvertVertex(const VertexBuf* src, VertexBuf* dst, int count) {
-    if (src->Count == 4 && dst->Count == 4 && src->Format == 3 &&
-        (dst->Format == 7 || dst->Format == 8)) {
-        const short* s = static_cast<const short*>(src->pData);
-        unsigned char* d = static_cast<unsigned char*>(dst->pData);
-        int dstStride = static_cast<int>(static_cast<unsigned __int64>(dst->Stride) / sizeof(short));
-        int srcStride = src->Stride;
+    if (src->m_element_m_numValues == 4 && dst->m_element_m_numValues == 4 && src->m_element_m_dataType == 3 &&
+        (dst->m_element_m_dataType == 7 || dst->m_element_m_dataType == 8)) {
+        const short* s = static_cast<const short*>(src->m_start);
+        unsigned char* d = static_cast<unsigned char*>(dst->m_start);
+        int dstStride = static_cast<int>(static_cast<unsigned __int64>(dst->m_stride) / sizeof(short));
+        int srcStride = src->m_stride;
         for (int i = 0; i < count; ++i) {
             int r = s[0];
             int g = s[1];
@@ -2285,7 +2285,7 @@ struct Buffer
 {
     void* m_start;            // +0x00
     int m_stride;             // +0x08
-    unsigned char m_type;     // +0x0c
+    unsigned char m_element_m_dataType;     // +0x0c
     unsigned char m_usage;    // +0x0d
 };
 
@@ -2293,7 +2293,7 @@ extern const __m128 g_vectorfConstants_28_m128_f32_0; // 1/255 in every lane
 
 void hkMeshVertexBufferUtil_convertArgb32ToToFloat32(const Buffer& srcBuffer, const Buffer& dstBuffer, int numVertices)
 {
-    if ((srcBuffer.m_usage == 1 || dstBuffer.m_usage == 4) && srcBuffer.m_type == 8 && dstBuffer.m_type == 10)
+    if ((srcBuffer.m_usage == 1 || dstBuffer.m_usage == 4) && srcBuffer.m_element_m_dataType == 8 && dstBuffer.m_element_m_dataType == 10)
     {
         const unsigned int* s = (const unsigned int*)srcBuffer.m_start;
         int srcStride = int((unsigned __int64)(__int64)srcBuffer.m_stride / sizeof(unsigned int));
@@ -2368,7 +2368,7 @@ namespace ns_hkMeshVertexBufferUtil_convertUint8ToUint8Dword {
 namespace hkMeshVertexBuffer {
 
 struct LockedElement {
-    uint8_t* m_buffer;
+    uint8_t* m_start;
     int m_stride;
     uint8_t m_dataType;
     uint8_t m_numValues;
@@ -2391,8 +2391,8 @@ void hkMeshVertexBufferUtil_convertUint8ToUint8Dword(
         return;
     }
 
-    const uint8_t* src = srcBuffer.m_buffer;
-    uint8_t* dst = dstBuffer.m_buffer;
+    const uint8_t* src = srcBuffer.m_start;
+    uint8_t* dst = dstBuffer.m_start;
     const int srcStride = srcBuffer.m_stride;
     const int dstStride = dstBuffer.m_stride;
     const int numValues = srcBuffer.m_numValues;
@@ -2624,20 +2624,20 @@ void hkMeshVertexBufferUtil_convertUint8ToInt16(
 // @f4 0x142003e50  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:1304
 struct StringRow
 {
-    uint8_t* data;
-    int32_t stride;
-    uint8_t unk0c;
-    uint8_t count;
+    uint8_t* m_start;
+    int32_t m_stride;
+    uint8_t m_element_m_dataType;
+    uint8_t m_element_m_numValues;
 };
 
 void hkMeshVertexBufferUtil_convertUint8ToUint16(StringRow* source, StringRow* dest, int32_t rowCount)
 {
-    int sourceCount = source->count;
-    int32_t sourceStride = source->stride;
-    uint8_t* sourceData = source->data;
-    int destCount = dest->count;
-    int32_t destStride = dest->stride;
-    uint16_t* destData = (uint16_t*)dest->data;
+    int sourceCount = source->m_element_m_numValues;
+    int32_t sourceStride = source->m_stride;
+    uint8_t* sourceData = source->m_start;
+    int destCount = dest->m_element_m_numValues;
+    int32_t destStride = dest->m_stride;
+    uint16_t* destData = (uint16_t*)dest->m_start;
 
     if (sourceCount > destCount)
         return;
@@ -2880,26 +2880,26 @@ void hkMeshVertexBufferUtil_convertInt16ToUint8(const Buffer& srcBuffer, const B
 // @f4 0x142004100  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:1450
 struct FloatBuffer
 {
-    float* data;
-    int32_t stride;
-    uint8_t channelType;
-    uint8_t componentCount;
+    float* m_start;
+    int32_t m_stride;
+    uint8_t m_element_m_dataType;
+    uint8_t m_element_m_numValues;
 };
 
 // src: PC_PDB_2019 0x142004100
 void hkMeshVertexBufferUtil_convertFloat323FloatsToFloat324Floats(FloatBuffer* srcBuffer, FloatBuffer* dstBuffer, int32_t numVertices)
 {
-    int32_t srcCount = srcBuffer->componentCount;
-    int32_t dstCount = dstBuffer->componentCount;
+    int32_t srcCount = srcBuffer->m_element_m_numValues;
+    int32_t dstCount = dstBuffer->m_element_m_numValues;
     if (srcCount > dstCount)
         return;
-    if (srcBuffer->channelType != 0xa || dstBuffer->channelType != 0xa)
+    if (srcBuffer->m_element_m_dataType != 0xa || dstBuffer->m_element_m_dataType != 0xa)
         return;
 
-    float* srcData = srcBuffer->data;
-    float* dstData = dstBuffer->data;
-    int32_t srcStep = (int32_t)((size_t)srcBuffer->stride / 4);
-    int32_t dstStep = (int32_t)((size_t)dstBuffer->stride / 4);
+    float* srcData = srcBuffer->m_start;
+    float* dstData = dstBuffer->m_start;
+    int32_t srcStep = (int32_t)((size_t)srcBuffer->m_stride / 4);
+    int32_t dstStep = (int32_t)((size_t)dstBuffer->m_stride / 4);
     int64_t srcComponents = srcCount;
     int64_t dstComponents = dstCount;
 
@@ -3029,21 +3029,21 @@ void hkMeshVertexBufferUtil_convertFloat32ToVector4(const hkMeshVertexBuffer::Lo
 namespace ns_hkMeshVertexBufferUtil_convertVector4ToFloat32Floats {
 // src: PC_PDB_2019 0x142004380
 
-struct VertexDesc {
-    void* data;
-    int32_t stride;
-    uint8_t dataType;
-    uint8_t subType;
+struct hkMeshVertexBuffer_LockedVertices_Buffer {
+    void* m_start;
+    int32_t m_stride;
+    uint8_t m_element_m_dataType;
+    uint8_t m_element_m_numValues;
 };
 
-void target(const VertexDesc* srcBuffer, VertexDesc* dstBuffer, int numDstValues, int numVertices) {
-    if (srcBuffer->subType != 1 || dstBuffer->subType != numDstValues || srcBuffer->dataType != 11 || dstBuffer->dataType != 10) {
+void target(const hkMeshVertexBuffer_LockedVertices_Buffer* srcBuffer, hkMeshVertexBuffer_LockedVertices_Buffer* dstBuffer, int numDstValues, int numVertices) {
+    if (srcBuffer->m_element_m_numValues != 1 || dstBuffer->m_element_m_numValues != numDstValues || srcBuffer->m_element_m_dataType != 11 || dstBuffer->m_element_m_dataType != 10) {
         return;
     }
-    const float* s = static_cast<const float*>(srcBuffer->data);
-    float* d = static_cast<float*>(dstBuffer->data);
-    int srcStride = srcBuffer->stride / sizeof(float);
-    int dstStride = dstBuffer->stride / sizeof(float);
+    const float* s = static_cast<const float*>(srcBuffer->m_start);
+    float* d = static_cast<float*>(dstBuffer->m_start);
+    int srcStride = srcBuffer->m_stride / sizeof(float);
+    int dstStride = dstBuffer->m_stride / sizeof(float);
     for (int v = 0; v < numVertices; ++v) {
         for (int i = 0; i < numDstValues; ++i) {
             d[i] = s[i];
@@ -3135,13 +3135,13 @@ void hkMeshVertexBufferUtil_convertFloat32ToArgb32(const hkMeshVertexBuffer::Loc
 namespace ns_hkMeshVertexBufferUtil_interpolateCopy {
 struct Element
 {
-    unsigned char m_type;
+    unsigned char m_dataType;
     unsigned char m_numValues;
 };
 
 struct hkSimdFloat32
 {
-    __m128 m_quad;
+    __m128 m_real;
 };
 
 extern const unsigned char hkVertexFormat_s_dataTypeToSize[];
@@ -3153,11 +3153,11 @@ void hkMeshVertexBufferUtil_interpolateCopy(const Element* element, const char* 
                                             const hkSimdFloat32& interp, char* dst)
 {
     int elementSize;
-    if (element->m_type == 8)
+    if (element->m_dataType == 8)
         elementSize = 4;
     else
-        elementSize = hkVertexFormat_s_dataTypeToSize[element->m_type] * element->m_numValues;
-    __m128 t = interp.m_quad;
+        elementSize = hkVertexFormat_s_dataTypeToSize[element->m_dataType] * element->m_numValues;
+    __m128 t = interp.m_real;
     int aligned = (elementSize + 3) & ~3;
     if (_mm_ucomilt_ss(t, g_vectorfConstants_18_m128_f32_0)) {
         const int* src = (const int*)a;
@@ -3420,7 +3420,7 @@ template void hkDeallocateStack<hkMeshVertexBuffer::LockedVertices::Buffer>(hkMe
 namespace ns_hkAlgorithm_quickSortRecursive_hkMeshVertexBuffer {
 // src: PDB 1.10.155
 
-struct Buf { uint64_t a; uint64_t b; uint64_t c; };
+struct Buf { uint64_t m_start; uint64_t b; uint64_t c; };
 
 template <class T>
 static __forceinline void hkSwapB(T& a, T& b) {

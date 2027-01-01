@@ -193,9 +193,9 @@ public:
 class NiPosData;
 struct NiPoint3Interpolator {
     char unknown0[0x18];
-    float value[3];
+    float m_kPoint3Value[3];
     char unknown1[4];
-    const NiPosData* keyframeData;
+    const NiPosData* m_spPoint3Data;
 
     void SaveBinary(NiStream& stream);
 };
@@ -206,8 +206,8 @@ void NiPoint3_SaveBinary(float* value, NiStream* stream);
 void NiPoint3Interpolator::SaveBinary(NiStream& kStream)
 {
     NiKeyBasedInterpolator_SaveBinary(this, &kStream);
-    NiPoint3_SaveBinary(value, &kStream);
-    kStream.SaveLinkID(keyframeData);
+    NiPoint3_SaveBinary(m_kPoint3Value, &kStream);
+    kStream.SaveLinkID(m_spPoint3Data);
 }
 }   // namespace ns_NiPoint3Interpolator_SaveBinary
 
@@ -291,10 +291,10 @@ class NiPointer
 {
 public:
     NiPointer() {}
-    NiPointer(T* ptr) : m_ptr(ptr) {}
+    NiPointer(T* ptr) : m_pObject(ptr) {}
 
 private:
-    T* m_ptr;
+    T* m_pObject;
 };
 
 class NiPoint3Interpolator : public NiKeyBasedInterpolator
@@ -380,9 +380,9 @@ struct NiPoint3Interpolator
 
 struct Arg1
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
+	unsigned int x;
+	unsigned int y;
+	unsigned int z;
 };
 
 extern void* NiPoint3Interpolator_vftable[];
@@ -392,9 +392,9 @@ NiPoint3Interpolator* NiPoint3Interpolator_ctor_NiPoint3(NiPoint3Interpolator* a
 {
 	NiKeyBasedInterpolator_ctor();
 	apThis->pVtable = NiPoint3Interpolator_vftable;
-	apThis->m_kPoint3Value_x = kPoseValue->u0;
-	apThis->m_kPoint3Value_y = kPoseValue->u4;
-	unsigned int v0 = kPoseValue->u8;
+	apThis->m_kPoint3Value_x = kPoseValue->x;
+	apThis->m_kPoint3Value_y = kPoseValue->y;
+	unsigned int v0 = kPoseValue->z;
 	apThis->m_kPoint3Value_z = v0;
 	apThis->m_spPoint3Data = 0;
 	apThis->m_uiLastIdx = 0;
@@ -526,15 +526,15 @@ struct NiPoint3Interpolator {
     int m_kPoint3Value_y;
     int m_kPoint3Value_z;
     int unk24;
-    NiPosData* flags; // 0x28
+    NiPosData* m_spPoint3Data; // 0x28
 
     bool GetPoint3Valid() const;
 };
 
 bool NiPoint3Interpolator::GetPoint3Valid() const {
-    if (flags == nullptr)
+    if (m_spPoint3Data == nullptr)
         return false;
-    return flags->m_ucKeySize;
+    return m_spPoint3Data->m_ucKeySize;
 }
 }   // namespace ns_NiPoint3Interpolator_GetKeyStride
 
@@ -542,15 +542,15 @@ bool NiPoint3Interpolator::GetPoint3Valid() const {
 struct Record
 {
     unsigned __int64 field00, field08, field10, field18, field20;
-    void* data;
+    void* m_spPoint3Data;
 };
 extern void NiPosData_GuaranteeKeysAtStartAndEnd(void* data, float first, float second);
 
 // src: reasoned - forwards two float values to the optional data object.
 void UpdateOptionalData(Record* record, float fStartTime, float fEndTime)
 {
-    if (record->data)
-        NiPosData_GuaranteeKeysAtStartAndEnd(record->data, fStartTime, fEndTime);
+    if (record->m_spPoint3Data)
+        NiPosData_GuaranteeKeysAtStartAndEnd(record->m_spPoint3Data, fStartTime, fEndTime);
 }
 
 // @f4 0x141c43230  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:246
@@ -607,25 +607,25 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    volatile long refCount;  // 08
+    volatile long m_uiRefCount;  // 08
 };
 
 // src: RTTI (.?AVNiPoint3Interpolator@@); the reference it holds at +0x28
-struct NiPoint3InterpolatorDtorView {
+struct NiPoint3Interpolator {
     void* vtable;
     void* unk08;
     void* unk10;
     void* unk18;
     void* unk20;
-    NiRefObject* member;  // 28
+    NiRefObject* m_spPoint3Data;  // 28
 };
 
 // src: RTTI (slot 0 of NiPoint3Interpolator's vtable: its scalar deleting destructor, written out). Releases the reference at
 // +0x28 (an NiPointer), runs NiKeyBasedInterpolator's destructor, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(NiPoint3InterpolatorDtorView* object, unsigned int flags)
+void* ScalarDeletingDestructor(NiPoint3Interpolator* object, unsigned int flags)
 {
-    NiRefObject* member = object->member;
-    if (member && _InterlockedDecrement(&member->refCount) == 0) {
+    NiRefObject* member = object->m_spPoint3Data;
+    if (member && _InterlockedDecrement(&member->m_uiRefCount) == 0) {
         member->DeleteThis();
     }
     NiKeyBasedInterpolator_dtor(reinterpret_cast<NiKeyBasedInterpolator*>(object));
@@ -659,22 +659,22 @@ const NiRTTI* NiPoint3Interpolator::GetRTTI() const
 // @f4 0x141c43320  gamebryo/corelibs/nianimation/NiPoint3Interpolator.inl:22
 struct RefObject {
     void* vtable;
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct RefHolder {
     uint8_t unk00[0x28];
-    RefObject* object;
+    RefObject* m_spPoint3Data;
 };
 
 void NiPoint3Interpolator_SetPoint3Data(RefHolder* holder, RefObject* pkPoint3Data)
 {
-    RefObject* previous = holder->object;
+    RefObject* previous = holder->m_spPoint3Data;
     if (previous != pkPoint3Data) {
         if (pkPoint3Data != 0)
-            _InterlockedIncrement(&pkPoint3Data->refCount);
+            _InterlockedIncrement(&pkPoint3Data->m_uiRefCount);
 
-        holder->object = pkPoint3Data;
+        holder->m_spPoint3Data = pkPoint3Data;
 
         if (previous != 0) {
             ((NiRefObject *)previous)->DecRefCount();

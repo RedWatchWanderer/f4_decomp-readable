@@ -47,7 +47,7 @@ public:
   bool IsValid() const throw();
   float ComputeTotalPathLength() const throw();
   char pad0[0xa0];
-  unsigned uiPointCount;
+  unsigned CurrentPathingNodes_iSize;
 };
 extern void BSPathingSolution_FindClosestPointOnPath(BSPathingSolution *self, const NiPoint3 &arPoint,
                           float afMinParameter, float &arfReturnParameter,
@@ -111,9 +111,9 @@ struct BGSProcessParams {
 };
 class BGSProcessContext {
 public:
-  BGSProcessParams *package;
-  BGSProcedureRangeExecState *state;
-  float GetDeltaTime() const { return package->fSeconds; }
+  BGSProcessParams *rParams;
+  BGSProcedureRangeExecState *rExecState;
+  float GetDeltaTime() const { return rParams->fSeconds; }
 };
 
 
@@ -133,20 +133,20 @@ void BGSProcedureRange::UpdateSpeed(BGSProcessContext &arContext,
                                     const Actor &arLeader,
                                     float afdistToIdealLocSqr,
                                     bool aActorWasVisible) const {
-  BGSProcedureRangeExecState *pState = arContext.state;
-  Actor &actor = *arContext.package->rProcessingActor;
+  BGSProcedureRangeExecState *pState = arContext.rExecState;
+  Actor &actor = *arContext.rParams->rProcessingActor;
   if (pState->pMovement) {
     if (Actor_IsPathing(&actor)) {
       float fdist;
       if (pState->pSolution && pState->pSolution->IsValid() &&
-          pState->pSolution->uiPointCount >= 2) {
+          pState->pSolution->CurrentPathingNodes_iSize >= 2) {
         float fpathLength = pState->pSolution->ComputeTotalPathLength();
         NiPoint3 startP;
         actor.movementState.DoGetLocation(startP);
         NiPoint3 offsetP;
         float foffsetT;
         BSPathingSolution_FindClosestPointOnPath(pState->pSolution, startP, 0.0f, foffsetT, offsetP);
-        fdist = (1.0f - foffsetT / (float)(pState->pSolution->uiPointCount - 1)) * fpathLength;
+        fdist = (1.0f - foffsetT / (float)(pState->pSolution->CurrentPathingNodes_iSize - 1)) * fpathLength;
       } else {
         fdist = sqrtf(afdistToIdealLocSqr);
       }
@@ -165,28 +165,28 @@ void BGSProcedureRange::UpdateSpeed(BGSProcessContext &arContext,
 // @f4 0x140018920  shared/ai/BGSProcedureRange.cpp:1907
 
 struct Element {
-    uint32_t f0;
-    uint32_t f4;
+    uint32_t fHeuristicScore;
+    uint32_t fTime;
     float x;
     float y;
     float z;
-    uint16_t key;
+    uint16_t Waypoint_usTriangleIndex;
     uint16_t pad;
-    uint32_t f18;
+    uint32_t Waypoint_uiFlags;
 };
 
 struct Query {
     float x;
     float y;
     float z;
-    uint16_t key;
+    uint16_t usTriangleIndex;
 };
 
 struct Container {
     char pad[0x60];
-    Element* items;
+    Element* InvalidWaypoints_pBuffer;
     uint64_t pad68;
-    uint32_t count;
+    uint32_t InvalidWaypoints_iSize;
 };
 
 struct KeyView {
@@ -198,19 +198,19 @@ struct KeyView {
 bool BGSProcedureRangeExecState_IsWaypointInvalid(Container* self, Query* q)
 {
     Element* begin;
-    if (self->count == 0)
+    if (self->InvalidWaypoints_iSize == 0)
         begin = 0;
     else
-        begin = self->items;
+        begin = self->InvalidWaypoints_pBuffer;
     Element* end;
-    if (self->count == 0)
+    if (self->InvalidWaypoints_iSize == 0)
         end = 0;
     else
-        end = self->items + self->count;
+        end = self->InvalidWaypoints_pBuffer + self->InvalidWaypoints_iSize;
     if (begin == end)
         return false;
 
-    uint16_t wanted = q->key;
+    uint16_t wanted = q->usTriangleIndex;
     float limit = 0.01f;
     float* f = &begin->y;
     do {
@@ -265,11 +265,11 @@ public:
 class BSNavmesh {
 public:
     const void* const* vtable;
-    uint64_t unk008, unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068,
-        unk070, unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8, unk0c0, unk0c8, unk0d0,
-        unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138,
-        unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178, unk180, unk188, unk190, unk198, unk1a0,
-        unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8;
+    uint64_t unk008, Vertices_pBuffer, unk018, unk020, Triangles_pBuffer, unk030, unk038, ExtraEdgeInfo_pBuffer, unk048, unk050, DoorPortals_pBuffer, unk060, unk068,
+        ClosedDoors_pBuffer, unk078, unk080, CoverArray_pBuffer, unk090, unk098, unk0a0, unk0a8, unk0b0, CoverMap_pTerminator, unk0c0, CoverMap_pTable, unk0d0,
+        unk0d8, unk0e0, unk0e8, unk0f0, MeshGrid_GridData, Obstacles_pBuffer, unk108, unk110, pTriangleToObstacleMap, ObstaclePOVs_pBuffer, unk128, unk130, unk138,
+        unk140, unk148, Precuts_pTerminator, unk158, Precuts_pTable, unk168, unk170, unk178, ActivePrecutsA_pTerminator, unk188, ActivePrecutsA_pTable, unk198, unk1a0,
+        unk1a8, PortalSwapsA_pTerminator, unk1b8, PortalSwapsA_pTable, DisabledLinksA_pBuffer, unk1d0, unk1d8;
     BSPathingCell* spParentCell;
     BSNavmeshInfo* pNavmeshInfo;
     Unknown_WaypointArray WaypointsA;
@@ -426,9 +426,9 @@ public:
     NiNode* spWaypointGeometry;
     uint64_t CurrentTargetLocation00;
     uint64_t CurrentTargetLocation08;
-    uint64_t CurrentTargetLocation10;
-    uint64_t CurrentTargetLocation18;
-    uint64_t CurrentTargetLocation20;
+    uint64_t CurrentTargetLocation_pNavMesh;
+    uint64_t CurrentTargetLocation_pNavMeshes;
+    uint64_t CurrentTargetLocation_spCell;
     uint64_t CurrentTargetLocation28;
     WaypointRecordArray ValidWaypoints;
 };
@@ -667,9 +667,9 @@ extern float AITimer_fTimer;   // the AI clock's current time
 
 class AITimeStamp {
 public:
-    void SetFromNow(float afDelay) { fTime = AITimer_fTimer + afDelay; }
+    void SetFromNow(float afDelay) { fTimeStamp = AITimer_fTimer + afDelay; }
 
-    float fTime;
+    float fTimeStamp;
 };
 
 class RangeFollowerInfo {
@@ -752,13 +752,13 @@ struct RangeProfile {
 };
 extern RangeProfile NormalRangingSettingsSC, SneakRangingSettingsSC;
 extern RangeActor *TESObjectREFR_pPlayerRefr;
-struct RangeOverride {
+struct RangeFollowerInfo {
   char handleState[12];
-  float offset, scale;
+  float fAbsoluteRowSpacing, fNormalizedSideOffset;
 };
 struct RangeOverrides;
 extern RangeOverrides *BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;
-extern RangeOverride *BGSRangeFormationsSingleton_QFollowerInfo(RangeOverrides *, const ActorHandle &);
+extern RangeFollowerInfo *BGSRangeFormationsSingleton_QFollowerInfo(RangeOverrides *, const ActorHandle &);
 inline float larger(float lhs, float rhs) { return lhs > rhs ? lhs : rhs; }
 inline float smaller(float lhs, float rhs) { return lhs < rhs ? lhs : rhs; }
 inline float interpolate(float from, float to, float factor) {
@@ -792,13 +792,13 @@ float CalculateRangingSpeed(RangeActor *arActor, RangeActor *arLeader, float aDe
     ftargetSpeed = interpolate(upperBound, profile.farMaximum, t);
   } else {
     RangeOverrides *overrides = BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;
-    RangeOverride *pfollowerInfo = BGSRangeFormationsSingleton_QFollowerInfo(overrides, arActor->Actor_GetActorHandle());
+    RangeFollowerInfo *pfollowerInfo = BGSRangeFormationsSingleton_QFollowerInfo(overrides, arActor->Actor_GetActorHandle());
     float fminSpeed =
         target > 0.0f
             ? (target > profile.nearMinimum ? target : profile.nearMinimum)
             : 1.0f;
     float fmedSpeed =
-        (pfollowerInfo && (pfollowerInfo->offset != 0.0f || pfollowerInfo->scale != 1.0f) ? 3.0f
+        (pfollowerInfo && (pfollowerInfo->fAbsoluteRowSpacing != 0.0f || pfollowerInfo->fNormalizedSideOffset != 1.0f) ? 3.0f
                                                                      : 1.0f) *
         target;
     fmedSpeed = larger(fmedSpeed, fminSpeed);
@@ -845,9 +845,9 @@ struct RefCountedHeader
 struct MovementParameters
 {
     RefCountedHeader header;
-    float blendWeights[3];
+    float MaxRotationSpeedMult[3];
     float movementRates[3];
-    float turnRate;
+    float fAngleAcceleration;
 
     void Read(MovementParameterStream& stream);
 };
@@ -869,14 +869,14 @@ void MovementParameters::Read(MovementParameterStream& stream)
     stream.DoRead(movementRates[0]);
     stream.DoRead(movementRates[1]);
     stream.DoRead(movementRates[2]);
-    stream.DoRead(blendWeights[0]);
-    stream.DoRead(blendWeights[1]);
-    stream.DoRead(blendWeights[2]);
+    stream.DoRead(MaxRotationSpeedMult[0]);
+    stream.DoRead(MaxRotationSpeedMult[1]);
+    stream.DoRead(MaxRotationSpeedMult[2]);
 
-    ClampBlendWeight(blendWeights[0]);
-    ClampBlendWeight(blendWeights[1]);
-    ClampBlendWeight(blendWeights[2]);
-    return stream.DoRead(turnRate);
+    ClampBlendWeight(MaxRotationSpeedMult[0]);
+    ClampBlendWeight(MaxRotationSpeedMult[1]);
+    ClampBlendWeight(MaxRotationSpeedMult[2]);
+    return stream.DoRead(fAngleAcceleration);
 }
 
 // @f4 0x1400269b0  gamebryo/corelibs/nimain/NiPoint3.h:515

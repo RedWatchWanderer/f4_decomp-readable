@@ -107,7 +107,7 @@ struct HighProcessData
     float fIdleTimer;
     char idleSettings[0x410 - 0x3e8];
     TESIdleForm* pIdleToPlay;
-    char fileData[8];
+    char pTalkIdle[8];
     BSFixedString LoadingDynamicIdleFilename;
     unsigned hIdleTarget;
     char idleState[0x571 - 0x42c];

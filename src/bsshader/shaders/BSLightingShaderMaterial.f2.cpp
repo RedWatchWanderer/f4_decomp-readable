@@ -22,60 +22,60 @@ struct NiBinaryStream {
 
 struct NiStream {
     uint8_t unknown00[8];
-    uint32_t version;
+    uint32_t m_BSStreamHeader_uiVersion;
     uint8_t unknown0C[0x38c];
-    NiBinaryStream* input;
+    NiBinaryStream* m_pkIstr;
 };
 
 void NiColor_LoadBinary(float components[3], NiStream& stream);
 
 struct BSLightingShaderMaterial {
     uint8_t unknown00[0x38];
-    float specularColor[3];
+    float kSpecularColor[3];
     uint8_t unknown44[0x2c];
-    uint32_t textureClampMode;
+    uint32_t eTextureClampMode;
     uint8_t unknown74[0xc];
-    float materialAlpha;
-    float refractionPower;
-    float smoothness;
-    float specularColorScale;
-    float fresnelPower;
-    float wetSpecularScale;
-    float wetSpecularPowerScale;
-    float wetSpecularMinimum;
-    float wetEnvironmentMapScale;
-    float wetFresnelPower;
-    float wetMetalness;
-    float subSurfaceLightRolloff;
-    float rimLightPower;
-    float backLightPower;
-    float lookupScale;
+    float fMaterialAlpha;
+    float fRefractionPower;
+    float fSmoothness;
+    float fSpecularColorScale;
+    float fFresnelPower;
+    float fWetnessControl_SpecScale;
+    float fWetnessControl_SpecPowerScale;
+    float fWetnessControl_SpecMin;
+    float fWetnessControl_EnvMapScale;
+    float fWetnessControl_FresnelPower;
+    float fWetnessControl_Metalness;
+    float fSubSurfaceLightRolloff;
+    float fRimLightPower;
+    float fBackLightPower;
+    float fLookupScale;
 
     void LoadBinary(NiStream* stream);
 };
 
 // src: BSLightingShaderMaterial RTTI for the owner, CommonLibF4 BSShaderMaterial.h for the method and material field order.
 void BSLightingShaderMaterial::LoadBinary(NiStream* kStream) {
-    kStream->input->Read(textureClampMode);
-    kStream->input->Read(materialAlpha);
-    kStream->input->Read(refractionPower);
-    kStream->input->Read(smoothness);
-    NiColor_LoadBinary(specularColor, *kStream);
-    kStream->input->Read(specularColorScale);
-    kStream->input->Read(subSurfaceLightRolloff);
-    kStream->input->Read(rimLightPower);
-    if (rimLightPower == FLT_MAX)
-        kStream->input->Read(backLightPower);
-    if (kStream->version >= 122)
-        kStream->input->Read(lookupScale);
-    if (kStream->version >= 124) {
-        kStream->input->Read(fresnelPower);
-        kStream->input->Read(wetSpecularScale);
-        kStream->input->Read(wetSpecularPowerScale);
-        kStream->input->Read(wetSpecularMinimum);
-        kStream->input->Read(wetEnvironmentMapScale);
-        kStream->input->Read(wetFresnelPower);
-        kStream->input->Read(wetMetalness);
+    kStream->m_pkIstr->Read(eTextureClampMode);
+    kStream->m_pkIstr->Read(fMaterialAlpha);
+    kStream->m_pkIstr->Read(fRefractionPower);
+    kStream->m_pkIstr->Read(fSmoothness);
+    NiColor_LoadBinary(kSpecularColor, *kStream);
+    kStream->m_pkIstr->Read(fSpecularColorScale);
+    kStream->m_pkIstr->Read(fSubSurfaceLightRolloff);
+    kStream->m_pkIstr->Read(fRimLightPower);
+    if (fRimLightPower == FLT_MAX)
+        kStream->m_pkIstr->Read(fBackLightPower);
+    if (kStream->m_BSStreamHeader_uiVersion >= 122)
+        kStream->m_pkIstr->Read(fLookupScale);
+    if (kStream->m_BSStreamHeader_uiVersion >= 124) {
+        kStream->m_pkIstr->Read(fFresnelPower);
+        kStream->m_pkIstr->Read(fWetnessControl_SpecScale);
+        kStream->m_pkIstr->Read(fWetnessControl_SpecPowerScale);
+        kStream->m_pkIstr->Read(fWetnessControl_SpecMin);
+        kStream->m_pkIstr->Read(fWetnessControl_EnvMapScale);
+        kStream->m_pkIstr->Read(fWetnessControl_FresnelPower);
+        kStream->m_pkIstr->Read(fWetnessControl_Metalness);
     }
 }
 

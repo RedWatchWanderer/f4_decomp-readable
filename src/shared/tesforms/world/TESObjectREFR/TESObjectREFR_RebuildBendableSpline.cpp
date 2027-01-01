@@ -45,10 +45,10 @@ public:
     virtual NiNode* IsNode();
     void Update(NiUpdateData& arData);
     NiNode* m_parent;
-    NiTimeController* m_name;
-    NiExtraDataContainer* m_controllers;
-    NiNode* m_extra;
-    NiTransform m_local;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
+    NiNode* m_pkParent;
+    NiTransform m_kLocal;
 };
 class NiNode : public NiAVObject
 {
@@ -64,12 +64,12 @@ class NiUpdateData
 {
 public:
     // Q14: SSE zero value used so the constructor emits unhoisted xorps; movss instead of an integer zero store, matching the game
-    NiUpdateData() : fTime(_mm_cvtss_f32(_mm_xor_ps(_mm_setzero_ps(), _mm_setzero_ps()))), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
+    NiUpdateData() : fTime(_mm_cvtss_f32(_mm_xor_ps(_mm_setzero_ps(), _mm_setzero_ps()))), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
     float fTime;
     NiCamera* pCamera;
-    unsigned int uiFlags;
-    unsigned int uiRenderObjects;
-    unsigned int uiFadeNodeDepth;
+    unsigned int Flags;
+    unsigned int RenderObjects;
+    unsigned int FadeNodeDepth;
 };
 class NiColor {
 public:
@@ -83,30 +83,30 @@ namespace BendableSpline
 struct GenerationParams
 {
     GenerationParams()
-        : m_start(NiPoint3(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z)),
-          m_end(NiPoint3(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z)),
-          m_bEndDetached(false),
+        : StartPos(NiPoint3(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z)),
+          EndPos(NiPoint3(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z)),
+          bEndDetached(false),
           Color(0.1f,0.1f,0.1f)
     {
-        m_fThickness = 10.0f;
+        fThickness = 10.0f;
         // Q14: the zero length and the four-float block are stored through SSE values, as the game does
-        _mm_store_ss(&m_fSegmentLength, _mm_setzero_ps());
-        _mm_store_ps(&m_fSegmentLengthMult, _mm_load_ps(xmm_0000000000000000000000003f800000));
-        m_fNumTiles = 1.0f;
+        _mm_store_ss(&fSegmentLength, _mm_setzero_ps());
+        _mm_store_ps(&fSegmentLengthMult, _mm_load_ps(xmm_0000000000000000000000003f800000));
+        fNumTiles = 1.0f;
         usNumSlices = 4;
         ucBendAxis = 0xff;
         bScaleTextureCoords = true;
     }
-    NiPoint3 m_start;
-    NiPoint3 m_end;
-    float m_fThickness;
-    float m_fSegmentLength;
-    float m_fSegmentLengthMult;
-    float m_fSlack;
-    float m_fFlexibility;
-    float m_fWindSensibility;
-    bool m_bEndDetached;
-    float m_fNumTiles;
+    NiPoint3 StartPos;
+    NiPoint3 EndPos;
+    float fThickness;
+    float fSegmentLength;
+    float fSegmentLengthMult;
+    float fSlack;
+    float fFlexibility;
+    float fWindSensibility;
+    bool bEndDetached;
+    float fNumTiles;
     NiColor Color;
     unsigned short usNumSlices;
     unsigned char ucBendAxis;
@@ -328,7 +328,7 @@ void TESObjectREFR::RebuildBendableSpline(bool abCreatePhysics, NiAVObject* apOb
       {
           apObj = Get3D(this);
       }
-      if (!apObj || params.m_start == params.m_end)
+      if (!apObj || params.StartPos == params.EndPos)
       {
           return;
       }
@@ -343,15 +343,15 @@ void TESObjectREFR::RebuildBendableSpline(bool abCreatePhysics, NiAVObject* apOb
             ? static_cast<BSTextureSet*>(GetOptionalEmbeddedMember(pBase->m_pTextureSet))
             : 0;
         BSProceduralGeometry::BendableSpline::CreateInstance(pnode, params, pTexSet, false, false);
-        pnode->m_local.m_Translate = data.Location;
+        pnode->m_kLocal.m_Translate = data.Location;
         if (abCreatePhysics)
         {
             bhkWorld::RemoveObjects(apObj, true, true);
             hkVector4f start;
             hkVector4f midpointHK;
             hkVector4f end;
-            SetScaledVector(start, params.m_start);
-            SetScaledVector(end, params.m_end);
+            SetScaledVector(start, params.StartPos);
+            SetScaledVector(end, params.EndPos);
             if (start.allEqual<3>(end, xmm_3a83126f3a83126f3a83126f3a83126f))
             {
                 start.add(xmm_000000003c23d70a3c23d70a3c23d70a);
@@ -362,8 +362,8 @@ void TESObjectREFR::RebuildBendableSpline(bool abCreatePhysics, NiAVObject* apOb
             // Q14: SSE zero stored to vMid.w (distinct from _mm_xor_ps in NiUpdateData) to emit the game's unhoisted xorps; movss without CSE
             midpointHK(3) = _mm_cvtss_f32(_mm_set1_ps(0.0f));
             hknpCapsuleShape* pCap1;
-            pCap1 = hknpCapsuleShape::createCapsuleShape(start, midpointHK, (params.m_fThickness + params.m_fSlack) * fBS2HkScaleSC_TESObjectREFR);
-            hknpCapsuleShape* pcapShape2 = hknpCapsuleShape::createCapsuleShape(midpointHK, end, (params.m_fSlack + params.m_fThickness) * fBS2HkScaleSC_TESObjectREFR);
+            pCap1 = hknpCapsuleShape::createCapsuleShape(start, midpointHK, (params.fThickness + params.fSlack) * fBS2HkScaleSC_TESObjectREFR);
+            hknpCapsuleShape* pcapShape2 = hknpCapsuleShape::createCapsuleShape(midpointHK, end, (params.fSlack + params.fThickness) * fBS2HkScaleSC_TESObjectREFR);
             hkLocalArray<hknpShapeInstance> shapeInstanceA(2);
             shapeInstanceA.expandOne().setShape(pCap1);
             pCap1->removeReference();

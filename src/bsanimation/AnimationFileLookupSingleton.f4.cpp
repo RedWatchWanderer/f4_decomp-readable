@@ -257,18 +257,18 @@ class BSResourceNiBinaryStream {
 public:
     BSResourceNiBinaryStream(const StreamPtr&, bool, bool);
     virtual ~BSResourceNiBinaryStream();
-    uint64_t position;
-    StreamPtr stream;
-    void* buffer;
-    uint64_t streamPos;
-    unsigned int lastError;
+    uint64_t m_uiAbsoluteCurrentPos;
+    StreamPtr spStream;
+    void* pBuffer;
+    uint64_t uiStreamPos;
+    unsigned int eLastError;
 };
 
 
 typedef BSTArray<BSFixedString, BSTArrayHeapAllocator> FileList;
 struct SubgraphIdentifier {
     explicit SubgraphIdentifier(uint64_t);
-    uint64_t id;
+    uint64_t ulIdentifier;
 };
 // Only the backing entries are accessed here. Rehash can replace them.
 struct AnimationFileTable {
@@ -284,8 +284,8 @@ struct AnimationFileLookupSingleton {
     AnimationFileTable subgraphs;
 };
 struct AnimationFileVisitor {
-    const BSResource::FileID& excluded;
-    AnimationFileLookupSingleton* lookup;
+    const BSResource::FileID& rignoreFile;
+    AnimationFileLookupSingleton* __this;
     unsigned int operator()(const BSResource::FileID& arFileID, const StreamPtr& arspStream) const;
 };
 
@@ -324,7 +324,7 @@ struct AnimationFileData {
 unsigned int AnimationFileVisitor::operator()(const BSResource::FileID& arFileID,
                                               const StreamPtr& arspStream) const
 {
-    if (arFileID != excluded) {
+    if (arFileID != rignoreFile) {
         BSResourceNiBinaryStream generatorDataFile(arspStream, true, true);
         bool bforSubgraph = false;
         AnimationFileData files;
@@ -351,15 +351,15 @@ unsigned int AnimationFileVisitor::operator()(const BSResource::FileID& arFileID
 
             if (bforSubgraph) {
                 SubgraphIdentifier subgraphID(_strtoui64(streamName.QString(), 0, 10));
-                AnimationFileTable& table = lookup->subgraphs;
+                AnimationFileTable& table = __this->subgraphs;
                 unsigned int crc;
-                BSCRC32::GenerateCRC(crc, subgraphID.id, 0);
+                BSCRC32::GenerateCRC(crc, subgraphID.ulIdentifier, 0);
                 const unsigned int hash = crc;
                 NoOpPreviousValueFunctor handler;
                 while (!BSTScatterTableKernel_SetAt_SubgraphIdentifier_BSTArray_BSFixedString_NoOpPreviousValueFunctor(&table, table.entries, hash, subgraphID, parray, handler))
                     BSTScatterTableBase_Rehash_SubgraphIdentifier_BSTArray(&table);
             } else {
-                AnimationFileTable& table = lookup->projects;
+                AnimationFileTable& table = __this->projects;
                 unsigned int crc;
                 BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(streamName.pData), 0);
                 const unsigned int hash = crc;
@@ -392,8 +392,8 @@ unsigned int AnimationFileVisitor::operator()(const BSResource::FileID& arFileID
 
 struct FixedStringArray
 {
-    BSFixedString* data;
-    uint32_t capacity;
+    BSFixedString* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk0C;
     uint32_t size;
 
@@ -402,7 +402,7 @@ struct FixedStringArray
 
 void FixedStringArray::BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructItems_char(uint32_t aiStartIndex, uint32_t aiCount, const char* value)
 {
-    BSFixedString* ploc = data + aiStartIndex;
+    BSFixedString* ploc = pBuffer + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         new (ploc) BSFixedString(value);
@@ -416,18 +416,18 @@ struct RefCountedEntry
 {
     virtual void DeleteThis(uint32_t flags);
 
-    uint32_t unk08;
-    long refCount;  // upper 20 bits count references
+    uint32_t uiTotalSize;
+    long uiFlags;  // upper 20 bits count references
 
     void DecRef()
     {
-        long oldValue = refCount;
+        long oldValue = uiFlags;
         long expected;
         long newValue;
         do {
             expected = oldValue;
             newValue = expected - 0x1000;
-            oldValue = _InterlockedCompareExchange(&refCount, newValue, expected);
+            oldValue = _InterlockedCompareExchange(&uiFlags, newValue, expected);
         } while (oldValue != expected);
         if ((newValue & 0xFFFFF000) == 0) {
             DeleteThis(1);
@@ -437,13 +437,13 @@ struct RefCountedEntry
 
 struct EntryPtr
 {
-    RefCountedEntry* ptr;
+    RefCountedEntry* pPtr;
 
-    EntryPtr() : ptr(0) {}
+    EntryPtr() : pPtr(0) {}
     ~EntryPtr()
     {
-        if (ptr) {
-            ptr->DecRef();
+        if (pPtr) {
+            pPtr->DecRef();
         }
     }
 };
@@ -459,19 +459,19 @@ QueryRange* BSResource_FileID_ctor_uint(QueryRange* range, uint32_t begin, uint3
 struct QueryKey
 {
     QueryRange range;
-    uint32_t type;
+    uint32_t uiDir;
 
     QueryKey()
     {
         range.begin = 0;
         range.end = 0;
-        type = 0;
+        uiDir = 0;
     }
 
     explicit QueryKey(uint32_t a_type)
     {
         BSResource_FileID_ctor_uint(&range, 0, 0);
-        type = a_type;
+        uiDir = a_type;
     }
 };
 
@@ -483,10 +483,10 @@ void BSResource_SDirectory2_HandlePolicy_ReleaseReader(QueryData* data);
 
 struct Query
 {
-    QueryData* data;
+    QueryData* pPtr;
 
     Query() { BSResource_SDirectory2_GetReader(this); }
-    ~Query() { BSResource_SDirectory2_HandlePolicy_ReleaseReader(data); }
+    ~Query() { BSResource_SDirectory2_HandlePolicy_ReleaseReader(pPtr); }
 };
 
 
@@ -501,9 +501,9 @@ uint32_t BSResource_EntryDBBase_DirectoryForEachStream_lambda_4e87f40f(void* sel
     Query query;
     uint32_t none = 1;
     QueryKey filter(type);
-    BSResource_SDirectory2_Goto(query.data, &filter);
+    BSResource_SDirectory2_Goto(query.pPtr, &filter);
 
-    while (BSResource_SDirectory2_Next_BSTSmartPointer(query.data, &key, &entry) && key.type == type) {
+    while (BSResource_SDirectory2_Next_BSTSmartPointer(query.pPtr, &key, &entry) && key.uiDir == type) {
         AnimationFileLookupSingleton_lambda_4e87f40f_operator_call(target, &key, &entry);
         none = 0;
     }

@@ -29,14 +29,14 @@ class NiObjectNET;
 
 
 __declspec(align(16)) struct NiMatrix3 {
-    float entry[3][4];
+    float m_pEntry[3][4];
     void FromEulerAnglesZXY(float fZAngle, float fXAngle, float fYAngle);
 };
 
 struct NiTransform {
-    NiMatrix3 rotate;
-    NiPoint3 translate;
-    float scale;
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
 };
 
 
@@ -174,9 +174,9 @@ static inline float VecDot(const NiPoint3& a, const NiPoint3& b) {
 
 static inline NiPoint3 VecMulMatrix(const NiPoint3& pt, const NiMatrix3& mat) {
     return NiPoint3(
-        pt.x * mat.entry[0][0] + pt.y * mat.entry[1][0] + pt.z * mat.entry[2][0],
-        pt.x * mat.entry[0][1] + pt.y * mat.entry[1][1] + pt.z * mat.entry[2][1],
-        pt.x * mat.entry[0][2] + pt.y * mat.entry[1][2] + pt.z * mat.entry[2][2]);
+        pt.x * mat.m_pEntry[0][0] + pt.y * mat.m_pEntry[1][0] + pt.z * mat.m_pEntry[2][0],
+        pt.x * mat.m_pEntry[0][1] + pt.y * mat.m_pEntry[1][1] + pt.z * mat.m_pEntry[2][1],
+        pt.x * mat.m_pEntry[0][2] + pt.y * mat.m_pEntry[1][2] + pt.z * mat.m_pEntry[2][2]);
 }
 
 static inline float VecLength(const NiPoint3& v) {
@@ -267,7 +267,7 @@ void ThirdPersonState::HandleCameraCollision(NiAVObject* apTargetBone) {
     if (pChecked && (pCell2 = pChecked->pParentCell)) pWorld = pCell2->GetHavokWorld(); else pWorld = 0;
 
     if (apTargetBone) {
-        GetSideCastPosition(casterhalfPoint, casterEndPos, apTargetBone->m_kWorld.translate, pWorld, inPowerArmor, Actor_UseScreenSpaceMovement(sptarget.m_pObject));
+        GetSideCastPosition(casterhalfPoint, casterEndPos, apTargetBone->m_kWorld.m_Translate, pWorld, inPowerArmor, Actor_UseScreenSpaceMovement(sptarget.m_pObject));
         SearchForClosestCollisionPoint(casterEndPos, sptarget.m_pObject->data.Angle, pWorld, closestDistance, casterOrigin);
         CopyPoint(sideOffset, casterhalfPoint);
     }
@@ -283,7 +283,7 @@ void ThirdPersonState::HandleCameraCollision(NiAVObject* apTargetBone) {
     float blendDistance = (BlendPos - casterEndPos).Length();
 
     NiPoint3 finalPos = targetPos;
-    NiPoint3 dir = apTargetBone ? (apTargetBone->m_kWorld.translate - Translation) : (casterEndPos - Translation);
+    NiPoint3 dir = apTargetBone ? (apTargetBone->m_kWorld.m_Translate - Translation) : (casterEndPos - Translation);
     VecUnitize(dir);
 
     struct DistSlot_253a80 { float first; } distSlot;

@@ -85,20 +85,20 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 extern bool ArchiveManager_bUseArchives;
 extern bool ArchiveManager_bInvalidateOlderFiles;
 
-struct UnkResult
+struct BSSimpleList_char_ptr
 {
-    UnkResult() : unk00(0), unk08(0) {}
+    BSSimpleList_char_ptr() : m_item(0), m_pkNext(0) {}
 
-    void* unk00;
-    void* unk08;
+    void* m_item;
+    void* m_pkNext;
 };
 
-UnkResult* FileFinder_BuildSingleFileList(const char* path, const char* name, uint32_t mode, UnkResult* result);
-void FileFinder_PlatformBuildFileList(const char* path, const char* name, UnkResult* result);
-void ArchiveManager_AddToFileList(UnkResult* result, const char* path, const char* name, uint32_t mode);
-void BSSimpleList_char_dtor_FileFinder(UnkResult* result);
+BSSimpleList_char_ptr* FileFinder_BuildSingleFileList(const char* path, const char* name, uint32_t mode, BSSimpleList_char_ptr* result);
+void FileFinder_PlatformBuildFileList(const char* path, const char* name, BSSimpleList_char_ptr* result);
+void ArchiveManager_AddToFileList(BSSimpleList_char_ptr* result, const char* path, const char* name, uint32_t mode);
+void BSSimpleList_char_dtor_FileFinder(BSSimpleList_char_ptr* result);
 
-UnkResult* FileFinder_BuildFileList(const char* apSearchName, const char* apBaseFilename, uint32_t aiArchiveType, UnkResult* apFileList)
+BSSimpleList_char_ptr* FileFinder_BuildFileList(const char* apSearchName, const char* apBaseFilename, uint32_t aiArchiveType, BSSimpleList_char_ptr* apFileList)
 {
     if (!apSearchName || !apBaseFilename) {
         return 0;
@@ -107,13 +107,13 @@ UnkResult* FileFinder_BuildFileList(const char* apSearchName, const char* apBase
         return FileFinder_BuildSingleFileList(apSearchName, apBaseFilename, aiArchiveType, apFileList);
     }
     if (!apFileList) {
-        apFileList = new (AllocateDefaultAlignedBytes(sizeof(UnkResult))) UnkResult();
+        apFileList = new (AllocateDefaultAlignedBytes(sizeof(BSSimpleList_char_ptr))) BSSimpleList_char_ptr();
     }
     if (!ArchiveManager_bUseArchives || ArchiveManager_bInvalidateOlderFiles) {
         FileFinder_PlatformBuildFileList(apSearchName, apBaseFilename, apFileList);
     }
     ArchiveManager_AddToFileList(apFileList, apSearchName, apBaseFilename, aiArchiveType);
-    if (!apFileList->unk08 && !apFileList->unk00) {
+    if (!apFileList->m_pkNext && !apFileList->m_item) {
         BSSimpleList_char_dtor_FileFinder(apFileList);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -129,7 +129,7 @@ UnkResult* FileFinder_BuildFileList(const char* apSearchName, const char* apBase
 namespace ns_FileFinder_DeleteFileNameList {
 struct Object;
 struct Object2;
-struct Object3;
+struct BSSimpleList_char_ptr;
 
 struct Object
 {
@@ -138,14 +138,14 @@ struct Object
 
 struct Object2
 {
-    void* m0; // +0x0
-    Object3* m8; // +0x8
+    void* m_item; // +0x0
+    BSSimpleList_char_ptr* m_pkNext; // +0x8
 };
 
-struct Object3
+struct BSSimpleList_char_ptr
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* m_item; // +0x0
+    void* m_pkNext; // +0x8
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -160,7 +160,7 @@ void FileFinder_DeleteFileNameList(Object* apFilenameList)
     void* value;
     void* result;
     void* result2;
-    Object3* value5;
+    BSSimpleList_char_ptr* value5;
     Object2* value6;
     void* value7;
     void* result3;
@@ -177,26 +177,26 @@ void FileFinder_DeleteFileNameList(Object* apFilenameList)
         void* value12;
         do
         {
-            if (!(apFilenameList->m0->m8 != 0 || apFilenameList->m0->m0 != 0))
+            if (!(apFilenameList->m0->m_pkNext != 0 || apFilenameList->m0->m_item != 0))
             {
                 goto L_c4;
             }
-            pfilename = apFilenameList->m0->m0;
+            pfilename = apFilenameList->m0->m_item;
             if (MemoryManager_Instance_uiinitFence != 2)
             {
-                value = apFilenameList->m0->m0;
+                value = apFilenameList->m0->m_item;
                 result = MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 pfilename = value;
             }
             result2 = MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pfilename, 0);
-            if (apFilenameList->m0->m8 != 0)
+            if (apFilenameList->m0->m_pkNext != 0)
             {
-                value5 = apFilenameList->m0->m8;
+                value5 = apFilenameList->m0->m_pkNext;
                 value6 = apFilenameList->m0;
-                apFilenameList->m0->m8 = (Object3*)apFilenameList->m0->m8->m8;
-                value6->m0 = value5->m0;
-                value7 = value5->m0;
-                value5->m8 = 0;
+                apFilenameList->m0->m_pkNext = (BSSimpleList_char_ptr*)apFilenameList->m0->m_pkNext->m_pkNext;
+                value6->m_item = value5->m_item;
+                value7 = value5->m_item;
+                value5->m_pkNext = 0;
                 result3 = BSSimpleList_char_dtor_FileFinder(value5);
                 if (MemoryManager_Instance_uiinitFence != 2)
                 {
@@ -205,9 +205,9 @@ void FileFinder_DeleteFileNameList(Object* apFilenameList)
                 result5 = MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value5, 0);
                 continue;
             }
-            value11 = apFilenameList->m0->m8;
+            value11 = apFilenameList->m0->m_pkNext;
             value12 = apFilenameList->m0;
-            apFilenameList->m0->m0 = 0;
+            apFilenameList->m0->m_item = 0;
         } while (1);
         L_c4: ;
         value17 = apFilenameList->m0;
@@ -631,10 +631,10 @@ void BSTArray_char_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t
 // @f4 0x141b50000  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_char_RemoveAll_FileFinder {
 
-struct ItemList
+struct BSSimpleList_char_ptr
 {
-    void* current;
-    ListNode* head;
+    void* m_item;
+    ListNode* m_pkNext;
 };
 
 typedef void (*NodeCallback)(ListNode* node, void* context);
@@ -642,19 +642,19 @@ typedef void (*NodeCallback)(ListNode* node, void* context);
 void* BSSimpleList_char_scalar_deleting_dtor_FileFinder(ListNode* node, unsigned int flags);  // the node's deleting destructor
 
 // Unlinks every node, handing each to the callback or deleting it, and leaves the list empty.
-void BSSimpleList_char_RemoveAll_FileFinder(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
+void BSSimpleList_char_RemoveAll_FileFinder(BSSimpleList_char_ptr* list, NodeCallback apDeallocateFn, void* apArg)
 {
-    while (list->head != NULL)
+    while (list->m_pkNext != NULL)
     {
-        ListNode* pkSave = list->head->next;
-        list->head->next = NULL;
+        ListNode* pkSave = list->m_pkNext->next;
+        list->m_pkNext->next = NULL;
         if (apDeallocateFn != NULL)
-            apDeallocateFn(list->head, apArg);
-        else if (list->head != NULL)
-            BSSimpleList_char_scalar_deleting_dtor_FileFinder(list->head, 1);
-        list->head = pkSave;
+            apDeallocateFn(list->m_pkNext, apArg);
+        else if (list->m_pkNext != NULL)
+            BSSimpleList_char_scalar_deleting_dtor_FileFinder(list->m_pkNext, 1);
+        list->m_pkNext = pkSave;
     }
-    list->current = NULL;
+    list->m_item = NULL;
 }
 }   // namespace ns_BSSimpleList_char_RemoveAll_FileFinder
 
@@ -696,17 +696,17 @@ struct Node {
     Node* prev;
 };
 
-struct List {
-    Node* head;
-    Node* tail;
+struct BSSimpleList_char_ptr {
+    Node* m_item;
+    Node* m_pkNext;
 };
 
-extern "C" void BSSimpleList_char_RemoveHead_FileFinder(List* self, void (*apDeallocateFn)(void*, void*), void* apArg)
+extern "C" void BSSimpleList_char_RemoveHead_FileFinder(BSSimpleList_char_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg)
 {
-    Node* pkNext = self->tail;
+    Node* pkNext = self->m_pkNext;
     if (pkNext != nullptr) {
-        self->tail = pkNext->prev;
-        self->head = pkNext->next;
+        self->m_pkNext = pkNext->prev;
+        self->m_item = pkNext->next;
         pkNext->prev = nullptr;
         if (apDeallocateFn != nullptr) {
             apDeallocateFn(pkNext, apArg);
@@ -719,7 +719,7 @@ extern "C" void BSSimpleList_char_RemoveHead_FileFinder(List* self, void (*apDea
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, false);
         return;
     }
-    self->head = nullptr;
+    self->m_item = nullptr;
 }
 }   // namespace ns_BSSimpleList_char_RemoveHead_FileFinder
 

@@ -108,9 +108,9 @@ public:
     bool GetChunkData(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -249,9 +249,9 @@ class Sky
 {
 public:
     uint8_t pad000[0x40];
-    TESClimate* m_currentClimate;   // 40
+    TESClimate* pCurrentClimate;   // 40
     uint8_t pad048[0x394 - 0x48];
-    uint32_t m_flags;               // 394
+    uint32_t uiFlags;               // 394
 };
 
 Sky* Sky_GetInstance();                                             // Sky singleton
@@ -261,10 +261,10 @@ class TESClimate : public TESForm
 public:
     bool Load(TESFile* file);
 
-    TESModel m_skyModel;            // 20
-    TESWeatherList m_weathers;         // 50
-    TESTexture m_textures[2];       // 60 sun, glare
-    ClimateTiming m_timing;         // 80
+    TESModel mNightSky;            // 20
+    TESWeatherList weatherList;         // 50
+    TESTexture txSkyObjects[2];       // 60 sun, glare
+    ClimateTiming ucData;         // 80
 };
 
 // src: RTTI (TESClimate vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
@@ -283,9 +283,9 @@ bool TESClimate::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -303,7 +303,7 @@ bool TESClimate::Load(TESFile* apFile)
             break;
         }
         case CHUNK_MODL:
-            m_skyModel.LoadModelChunk(apFile);
+            mNightSky.LoadModelChunk(apFile);
             break;
         // texture chunks FNAM..PNAM by index; only the sun (FNAM) and glare (GNAM) slots exist
         case CHUNK_FNAM:
@@ -319,16 +319,16 @@ bool TESClimate::Load(TESFile* apFile)
         case CHUNK_PNAM: {
             const int index = chunk - CHUNK_FNAM;
             if (index < 2)
-                m_textures[index].LoadTextureChunk(apFile);
+                txSkyObjects[index].LoadTextureChunk(apFile);
             break;
         }
         case CHUNK_WLST:
-            m_weathers.TESWeatherList_LoadWeatherListChunk(apFile, this);
+            weatherList.TESWeatherList_LoadWeatherListChunk(apFile, this);
             break;
         case CHUNK_TNAM:
-            apFile->GetChunkData(&m_timing, sizeof(m_timing));
-            if (this == Sky_GetInstance()->m_currentClimate)
-                Sky_GetInstance()->m_flags |= 0x7e00;
+            apFile->GetChunkData(&ucData, sizeof(ucData));
+            if (this == Sky_GetInstance()->pCurrentClimate)
+                Sky_GetInstance()->uiFlags |= 0x7e00;
             break;
         case CHUNK_STCP:
             LoadSoundTagComponent(apFile);
@@ -384,10 +384,10 @@ namespace ns_TESClimate_lambda_3509b4ac_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -397,10 +397,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool TESClimate_lambda_3509b4ac_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -715,13 +715,13 @@ ENUM_FORM_ID GetTESClimateFactoryFormID(const IFormFactory*)
 
 // @f4 0x140399460  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESClimate_58_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_TESClimate_58 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_TESClimate_58_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_TESClimate_58_GetFormName(ConcreteFormFactory_TESClimate_58* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_TESClimate_58_GetFormName
 
@@ -739,13 +739,13 @@ OBJECT_CATEGORY_TYPE GetTESClimateFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x140399480  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESClimate_58_56_7_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_TESClimate_58_56_7 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_TESClimate_58_56_7_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_TESClimate_58_56_7_GetObjectName(ConcreteObjectFormFactory_TESClimate_58_56_7* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESClimate_58_56_7_GetObjectName
 
@@ -767,13 +767,13 @@ struct Object
     void Sky_InvalidateCachedValues();
 
     uint8_t unk00[0x394];
-    uint32_t flags; // 0x394
+    uint32_t uiFlags; // 0x394
 };
 
 // Sets flag 0x7e00.
 void Object::Sky_InvalidateCachedValues()
 {
-    flags |= 0x7e00;
+    uiFlags |= 0x7e00;
 }
 
 // @f4 0x1403994b0  bscore/BSSimpleList.inl:19

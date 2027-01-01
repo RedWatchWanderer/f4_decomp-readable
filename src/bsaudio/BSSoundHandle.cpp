@@ -538,15 +538,15 @@ namespace ns_BSSoundHandle_SetBeamEnd {
 extern "C" void* BSAudioManager_QInstance();
 extern "C" void BSAudioManager_SetBeamEnd(void* manager, int handle, void* data);
 
-struct HandleHolder {
-    int handle;
+struct BSSoundHandle {
+    int iSoundID;
 
     bool TryRegister(void* data);
 };
 
-bool HandleHolder::TryRegister(void* arPos)
+bool BSSoundHandle::TryRegister(void* arPos)
 {
-    int handle = this->handle;
+    int handle = this->iSoundID;
     if (handle != -1) {
         void* manager = BSAudioManager_QInstance();
         BSAudioManager_SetBeamEnd(manager, handle, arPos);
@@ -588,7 +588,7 @@ void BSSoundHandle::BSSoundHandle_SetObjectToFollow(NiAVObject* apObj)
 
 // @f4 0x141ac8770  bsaudio/BSSoundHandle.cpp:403
 namespace ns_BSSoundHandle_ClearFollowedObject {
-struct Manager{void BSAudioManager_ClearFollowedObject(unsigned);};Manager* BSAudioManager_QInstance();struct BSSoundHandle{unsigned id;void BSSoundHandle_ClearFollowedObject();};void BSSoundHandle::BSSoundHandle_ClearFollowedObject(){if(id!=0xffffffffu)BSAudioManager_QInstance()->BSAudioManager_ClearFollowedObject(id);}
+struct Manager{void BSAudioManager_ClearFollowedObject(unsigned);};Manager* BSAudioManager_QInstance();struct BSSoundHandle{unsigned iSoundID;void BSSoundHandle_ClearFollowedObject();};void BSSoundHandle::BSSoundHandle_ClearFollowedObject(){if(iSoundID!=0xffffffffu)BSAudioManager_QInstance()->BSAudioManager_ClearFollowedObject(iSoundID);}
 }   // namespace ns_BSSoundHandle_ClearFollowedObject
 
 // @f4 0x141ac87a0  bsaudio/BSSoundHandle.cpp:413
@@ -923,7 +923,7 @@ bool BSSoundHandle::FadeOutAndRelease(unsigned short ausMilliseconds)
 
 // @f4 0x141ac8ae0  bsaudio/BSSoundHandle.cpp:444
 namespace ns_BSSoundHandle_SetPriority {
-struct Manager{void BSAudioManager_SetPriority(unsigned,unsigned char);};Manager* BSAudioManager_QInstance();struct BSSoundHandle{unsigned id;void BSSoundHandle_SetPriority(unsigned char);};void BSSoundHandle::BSSoundHandle_SetPriority(unsigned char aiPriority){if(id!=0xffffffffu)BSAudioManager_QInstance()->BSAudioManager_SetPriority(id,aiPriority);}
+struct Manager{void BSAudioManager_SetPriority(unsigned,unsigned char);};Manager* BSAudioManager_QInstance();struct BSSoundHandle{unsigned iSoundID;void BSSoundHandle_SetPriority(unsigned char);};void BSSoundHandle::BSSoundHandle_SetPriority(unsigned char aiPriority){if(iSoundID!=0xffffffffu)BSAudioManager_QInstance()->BSAudioManager_SetPriority(iSoundID,aiPriority);}
 }   // namespace ns_BSSoundHandle_SetPriority
 
 // @f4 0x141ac8b20  bsaudio/BSSoundHandle.cpp:452

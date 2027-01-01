@@ -31,11 +31,11 @@ class BSWindModifier
 public:
     const void* const* vtable;
     void* unk08;
-    void* name;
-    uint32_t order;
+    void* m_kName;
+    uint32_t m_uiOrder;
     uint32_t unk1c;
-    NiParticleSystem* target;
-    bool active;
+    NiParticleSystem* m_pkTarget;
+    bool m_bActive;
     uint32_t unk2c;
     float strength;
 
@@ -65,7 +65,7 @@ BSWindModifier* BSWindModifier::CreateClone(NiCloningProcess& arCloneData)
         clone->NiPSysModifier_ctor();
         clone->strength = 1.0f;
         clone->vtable = BSWindModifier_vftable;
-        clone->order = 0xfa0;
+        clone->m_uiOrder = 0xfa0;
     }
     else
     {
@@ -207,7 +207,7 @@ struct Result1
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned int u18;
+	unsigned int m_uiOrder;
 	char pad1c[0x14];
 	unsigned int u30;
 };
@@ -230,7 +230,7 @@ Result1* BSWindModifier_CreateObject()
 	NiPSysModifier_ctor(r1);
 	r1->u30 = 0x3f800000;
 	r1->pVtable = BSWindModifier_vftable;
-	r1->u18 = 0xfa0;
+	r1->m_uiOrder = 0xfa0;
 	return r1;
 	}
 	return r1;
@@ -296,7 +296,7 @@ void BSWindModifier_SetWind(float afSpeed, float afAngle)
 namespace ns_BSWindModifier_Update {
 // src: reasoned layout. One particle of a particle system (32 bytes).
 struct NiParticleInfo {
-    NiPoint3 position;  // 00
+    NiPoint3 m_kVelocity;  // 00
     float m_fAge;
     float m_fLifeSpan;
     float m_fLastUpdate;    // 14
@@ -343,7 +343,7 @@ public:
     void* unk18;
     NiParticleSystem* m_pkTarget;
     void* unk28;
-    float strength;  // 30
+    float fStrength;  // 30
 };
 
 // src: RTTI (slot 40 of BSWindModifier's vtable) and a reasoned name. Pushes every active particle along the wind by
@@ -357,12 +357,12 @@ bool Update(BSWindModifier* modifier, float afTime, NiPSysData* apData)
         while (i) {
             --i;
             float age = afTime - pcurrentParticle->m_fLastUpdate;
-            float push = (age >= 0.0f ? age : 0.0f) * modifier->strength;
+            float push = (age >= 0.0f ? age : 0.0f) * modifier->fStrength;
             float wx = BSWindModifier_WindDir * push;
             float wy = BSWindModifier_WindDir_y * push;
             float wz = BSWindModifier_WindDir_z * push;
-            NiPoint3 moved = { wx + pcurrentParticle->position.x, wy + pcurrentParticle->position.y, wz + pcurrentParticle->position.z };
-            pcurrentParticle->position = moved;
+            NiPoint3 moved = { wx + pcurrentParticle->m_kVelocity.x, wy + pcurrentParticle->m_kVelocity.y, wz + pcurrentParticle->m_kVelocity.z };
+            pcurrentParticle->m_kVelocity = moved;
             ++pcurrentParticle;
         }
     }

@@ -49,7 +49,7 @@ struct NiBinaryStream
 struct LoadContext
 {
     uint8_t contextState[0x3a0];
-    NiBinaryStream* stream;
+    NiBinaryStream* m_pkOstr;
 };
 
 struct Position
@@ -60,9 +60,9 @@ struct Position
 
 struct Transform
 {
-    Position position;
-    NiQuaternion rotation;
-    float scale;
+    Position m_kTranslate;
+    NiQuaternion m_kRotate;
+    float m_fScale;
 };
 
 void NiPoint3_SaveBinary(Position* position, LoadContext* context);
@@ -70,10 +70,10 @@ void NiQuaternion_SaveBinary(NiQuaternion* rotation, LoadContext* context);
 
 void NiQuatTransform_SaveBinary(Transform* transform, LoadContext* kStream)
 {
-    NiPoint3_SaveBinary(&transform->position, kStream);
-    NiQuaternion_SaveBinary(&transform->rotation, kStream);
-    NiBinaryStream* stream = kStream->stream;
-    stream->m_uiAbsoluteCurrentPos += stream->Read(&transform->scale, sizeof(transform->scale));
+    NiPoint3_SaveBinary(&transform->m_kTranslate, kStream);
+    NiQuaternion_SaveBinary(&transform->m_kRotate, kStream);
+    NiBinaryStream* stream = kStream->m_pkOstr;
+    stream->m_uiAbsoluteCurrentPos += stream->Read(&transform->m_fScale, sizeof(transform->m_fScale));
 }
 
 // @f4 0x142af0930  gamebryo/corelibs/nianimation/NiQuatTransform.cpp:25

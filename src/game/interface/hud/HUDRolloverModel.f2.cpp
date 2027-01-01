@@ -35,39 +35,39 @@ class BSTOptional
 public:
     void operator=(const T& arValue)
     {
-        if (bHasValue)
+        if (hasValue)
         {
             GetValue() = arValue;
         }
         else
         {
-            new (&Storage) T(arValue);
-            bHasValue = true;
+            new (&AlignedBuffer) T(arValue);
+            hasValue = true;
         }
     }
 
     bool HasValue() const
     {
-        return bHasValue;
+        return hasValue;
     }
 
     T& GetValue()
     {
-        return *reinterpret_cast<T*>(&Storage);
+        return *reinterpret_cast<T*>(&AlignedBuffer);
     }
 
     void Reset()
     {
-        if (bHasValue)
+        if (hasValue)
         {
             GetValue().~T();
-            bHasValue = false;
+            hasValue = false;
         }
     }
 
 private:
-    typename std::aligned_storage<sizeof(T), __alignof(T)>::type Storage;
-    bool bHasValue;
+    typename std::aligned_storage<sizeof(T), __alignof(T)>::type AlignedBuffer;
+    bool hasValue;
 };
 
 // src: reasoned name for the input event base and its virtual queries
@@ -205,12 +205,12 @@ struct Cache {
 };
 
 struct Holder {
-    Cache* cache;
+    Cache* entryPointFilterResult;
 };
 
 bool HUDRolloverModel_lambda_235c8588_operator_call(Holder* holder)
 {
-    Cache* cache = holder->cache;
+    Cache* cache = holder->entryPointFilterResult;
     if (!cache->valid)
     {
         void* data = BSTCachedCalculation_lambda_d824e8ea_operator_call(cache->source);

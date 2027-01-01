@@ -26,12 +26,12 @@ struct NiStream {
     uint8_t streamHeader[0xc];
     char streamName[260];
     uint8_t headerState[0xf4];
-    uint32_t userVersion;
-    char sourceName[260];
+    uint32_t m_uiNifFileUserDefinedVersion;
+    char m_acFileName[260];
     uint8_t objectState[0x8c];
-    NiBinaryStream* input;
+    NiBinaryStream* m_pkIstr;
     uint8_t loadState[0x148];
-    uint32_t error;
+    uint32_t m_uiLastError;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -55,68 +55,68 @@ int FormatTextBuffer(char* out, size_t length, const char* format, ...);
 extern void (*NiMessageBox_ms_pfnMessageBox)(const char* message, const char* caption, bool);
 
 struct BoneVertexWeight : NiAllocator {
-    uint16_t index;
-    float weight;
-    BoneVertexWeight() : index(0), weight(0.0f) {}
+    uint16_t m_usVert;
+    float m_fWeight;
+    BoneVertexWeight() : m_usVert(0), m_fWeight(0.0f) {}
 };
 struct BoneData;
 void NiSkinData_BoneData_ctor(BoneData*);
 struct BoneData : NiAllocator {
-    NiTransform skinToBone;
-    NiBound bound;
-    BoneVertexWeight* weights;
-    uint16_t numVertices;
+    NiTransform m_kSkinToBone;
+    NiBound m_kBound;
+    BoneVertexWeight* m_pkBoneVertData;
+    uint16_t m_usVerts;
     BoneData() { NiSkinData_BoneData_ctor(this); }
 };
 struct NiSkinData : NiObject {
-    NiTransform rootTransform;
-    BoneData* bones;
-    uint32_t numBones;
+    NiTransform m_kRootParentToSkin;
+    BoneData* m_pkBoneData;
+    uint32_t m_uiBones;
     void LoadBinary(NiStream& stream);
 };
 
 static_assert(sizeof(BoneData) == 0x60, "bone record stride");
-static_assert(offsetof(NiStream, userVersion) == 0x204, "user version offset");
-static_assert(offsetof(NiStream, input) == 0x398, "input offset");
-static_assert(offsetof(NiStream, error) == 0x4e8, "stream error offset");
+static_assert(offsetof(NiStream, m_uiNifFileUserDefinedVersion) == 0x204, "user version offset");
+static_assert(offsetof(NiStream, m_pkIstr) == 0x398, "input offset");
+static_assert(offsetof(NiStream, m_uiLastError) == 0x4e8, "stream error offset");
 
 // src: NiSkinData RTTI and stream virtual slot. The legacy diagnostics reference
 // a named mesh exception and two constant format strings in the image.
 void NiSkinData::LoadBinary(NiStream& stream)
 {
     NiObject_LoadBinary(this, stream);
-    NiTransform_LoadBinary(&rootTransform, stream);
-    stream.input->Read(numBones);
-    bones = new BoneData[numBones];
+    NiTransform_LoadBinary(&m_kRootParentToSkin, stream);
+    stream.m_pkIstr->Read(m_uiBones);
+    m_pkBoneData = new BoneData[m_uiBones];
     bool bBoneVertData;
-    stream.input->Read(bBoneVertData);
+    stream.m_pkIstr->Read(bBoneVertData);
 
-    if (stream.userVersion < 11 && !stream.error && numBones &&
-        _stricmp(stream.sourceName, "Meshes\\Creatures\\Rat\\mange.NIF") != 0) {
+    if (stream.m_uiNifFileUserDefinedVersion < 11 && !stream.m_uiLastError && m_uiBones &&
+        _stricmp(stream.m_acFileName, "Meshes\\Creatures\\Rat\\mange.NIF") != 0) {
         NiStream_SetLastError(&stream, 3);
         char error[512];
         if (*stream.streamName)
-            FormatTextBuffer(error, sizeof(error), "%s: %s contains old skin info and needs to be re-exported.", stream.streamName, stream.sourceName);
+            FormatTextBuffer(error, sizeof(error), "%s: %s contains old skin info and needs to be re-exported.", stream.streamName, stream.m_acFileName);
         else
-            FormatTextBuffer(error, sizeof(error), "%s contains old skin info and needs to be re-exported.", stream.sourceName);
+            FormatTextBuffer(error, sizeof(error), "%s contains old skin info and needs to be re-exported.", stream.m_acFileName);
         if (NiMessageBox_ms_pfnMessageBox)
             NiMessageBox_ms_pfnMessageBox(error, "Old Version", false);
     }
 
-    for (uint32_t i = 0; i < numBones; ++i) {
-        BoneData& bone = bones[i];
-        NiTransform_LoadBinary(&bone.skinToBone, stream);
-        NiBound_LoadBinary(&bone.bound, stream);
-        stream.input->Read(bone.numVertices);
+    for (uint32_t i = 0; i < m_uiBones; ++i) {
+        BoneData& bone = m_pkBoneData[i];
+        NiTransform_LoadBinary(&bone.m_kSkinToBone, stream);
+        NiBound_LoadBinary(&bone.m_kBound, stream);
+        stream.m_pkIstr->Read(bone.m_usVerts);
         if (bBoneVertData) {
-            bone.weights = new BoneVertexWeight[bone.numVertices];
-            for (uint32_t v = 0; v < bone.numVertices; ++v) {
-                BoneVertexWeight& pkBoneVertData = bone.weights[v];
-                stream.input->Read(pkBoneVertData.index);
-                stream.input->Read(pkBoneVertData.weight);
+            bone.m_pkBoneVertData = new BoneVertexWeight[bone.m_usVerts];
+            for (uint32_t v = 0; v < bone.m_usVerts; ++v) {
+                BoneVertexWeight& pkBoneVertData = bone.m_pkBoneVertData[v];
+                stream.m_pkIstr->Read(pkBoneVertData.m_usVert);
+                stream.m_pkIstr->Read(pkBoneVertData.m_fWeight);
             }
         } else {
-            bone.weights = 0;
+            bone.m_pkBoneVertData = 0;
         }
     }
 }

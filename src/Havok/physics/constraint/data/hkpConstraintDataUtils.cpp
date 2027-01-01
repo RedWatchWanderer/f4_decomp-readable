@@ -2506,7 +2506,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 struct Object {
     void* unk00;
     void* unk08;
-    void* unk10;
+    void* m_userData;
     void* unk18;
     uint8_t data[0xf8];
 };
@@ -3000,116 +3000,116 @@ void hkpWheelConstraintData_operator_new(unsigned long long nbytes)
 // @f4 0x1417c1bd0
 namespace ns_hkpLimitedHingeConstraintData_Atoms_operator_assign {
 struct Object;
-struct Object2;
+struct hkpLimitedHingeConstraintData_Atoms;
 
 struct Object
 {
-    unsigned short m0; // +0x0
+    unsigned short m_transforms_m_type; // +0x0
     uint8_t pad2[0xe];
-    __m128 m10; // +0x10
-    __m128 m20; // +0x20
-    __m128 m30; // +0x30
-    __m128 m40; // +0x40
-    __m128 m50; // +0x50
-    __m128 m60; // +0x60
-    __m128 m70; // +0x70
-    __m128 m80; // +0x80
+    __m128 m_transforms_m_transformA_m_rotation_m_col0; // +0x10
+    __m128 m_transforms_m_transformA_m_rotation_m_col1; // +0x20
+    __m128 m_transforms_m_transformA_m_rotation_m_col2; // +0x30
+    __m128 m_transforms_m_transformA_m_translation; // +0x40
+    __m128 m_transforms_m_transformB_m_rotation_m_col0; // +0x50
+    __m128 m_transforms_m_transformB_m_rotation_m_col1; // +0x60
+    __m128 m_transforms_m_transformB_m_rotation_m_col2; // +0x70
+    __m128 m_transforms_m_transformB_m_translation; // +0x80
     int m90; // +0x90
-    int m94; // +0x94
-    int m98; // +0x98
-    int m9c; // +0x9c
+    int m_setupStabilization_m_maxLinImpulse; // +0x94
+    int m_setupStabilization_m_maxAngImpulse; // +0x98
+    int m_setupStabilization_m_maxAngle; // +0x9c
     void* ma0; // +0xa0
     void* ma8; // +0xa8
-    void* mb0; // +0xb0
+    void* m_angMotor_m_motor; // +0xb0
     void* mb8; // +0xb8
     void* mc0; // +0xc0
     int mc8; // +0xc8
     int mcc; // +0xcc
-    int md0; // +0xd0
-    int md4; // +0xd4
+    int m_angFriction_m_maxFrictionTorque; // +0xd0
+    int m_angFriction_m_padding; // +0xd4
     int md8; // +0xd8
-    int mdc; // +0xdc
-    int me0; // +0xe0
-    int me4; // +0xe4
+    int m_angLimit_m_minAngle; // +0xdc
+    int m_angLimit_m_maxAngle; // +0xe0
+    int m_angLimit_m_angularLimitsTauFactor; // +0xe4
     void* me8; // +0xe8
     void* mf0; // +0xf0
     int mf8; // +0xf8
     int mfc; // +0xfc
-    int m100; // +0x100
-    int m104; // +0x104
+    int m_ballSocket_m_breachImpulse; // +0x100
+    int m_ballSocket_m_inertiaStabilizationFactor; // +0x104
 };
 
-struct Object2
+struct hkpLimitedHingeConstraintData_Atoms
 {
-    unsigned short m0; // +0x0
+    unsigned short m_transforms_m_type; // +0x0
     uint8_t pad2[0xe];
-    __m128 m10; // +0x10
-    __m128 m20; // +0x20
-    __m128 m30; // +0x30
-    __m128 m40; // +0x40
-    __m128 m50; // +0x50
-    __m128 m60; // +0x60
-    __m128 m70; // +0x70
-    __m128 m80; // +0x80
+    __m128 m_transforms_m_transformA_m_rotation_m_col0; // +0x10
+    __m128 m_transforms_m_transformA_m_rotation_m_col1; // +0x20
+    __m128 m_transforms_m_transformA_m_rotation_m_col2; // +0x30
+    __m128 m_transforms_m_transformA_m_translation; // +0x40
+    __m128 m_transforms_m_transformB_m_rotation_m_col0; // +0x50
+    __m128 m_transforms_m_transformB_m_rotation_m_col1; // +0x60
+    __m128 m_transforms_m_transformB_m_rotation_m_col2; // +0x70
+    __m128 m_transforms_m_transformB_m_translation; // +0x80
     int m90; // +0x90
-    int m94; // +0x94
-    int m98; // +0x98
-    int m9c; // +0x9c
+    int m_setupStabilization_m_maxLinImpulse; // +0x94
+    int m_setupStabilization_m_maxAngImpulse; // +0x98
+    int m_setupStabilization_m_maxAngle; // +0x9c
     void* ma0; // +0xa0
     void* ma8; // +0xa8
-    void* mb0; // +0xb0
+    void* m_angMotor_m_motor; // +0xb0
     void* mb8; // +0xb8
     void* mc0; // +0xc0
     int mc8; // +0xc8
     int mcc; // +0xcc
-    int md0; // +0xd0
-    int md4; // +0xd4
+    int m_angFriction_m_maxFrictionTorque; // +0xd0
+    int m_angFriction_m_padding; // +0xd4
     int md8; // +0xd8
-    int mdc; // +0xdc
-    int me0; // +0xe0
-    int me4; // +0xe4
+    int m_angLimit_m_minAngle; // +0xdc
+    int m_angLimit_m_maxAngle; // +0xe0
+    int m_angLimit_m_angularLimitsTauFactor; // +0xe4
     void* me8; // +0xe8
     void* mf0; // +0xf0
     int mf8; // +0xf8
     int mfc; // +0xfc
-    int m100; // +0x100
-    int m104; // +0x104
+    int m_ballSocket_m_breachImpulse; // +0x100
+    int m_ballSocket_m_inertiaStabilizationFactor; // +0x104
 };
 
-Object2* hkpLimitedHingeConstraintData_Atoms_operator_assign(Object2* apArg1, Object* apArg2)
+hkpLimitedHingeConstraintData_Atoms* hkpLimitedHingeConstraintData_Atoms_operator_assign(hkpLimitedHingeConstraintData_Atoms* apArg1, Object* apArg2)
 {
-    apArg1->m0 = apArg2->m0;
-    apArg1->m10 = apArg2->m10;
-    apArg1->m20 = apArg2->m20;
-    apArg1->m30 = apArg2->m30;
-    apArg1->m40 = apArg2->m40;
-    apArg1->m50 = apArg2->m50;
-    apArg1->m60 = apArg2->m60;
-    apArg1->m70 = apArg2->m70;
-    apArg1->m80 = apArg2->m80;
+    apArg1->m_transforms_m_type = apArg2->m_transforms_m_type;
+    apArg1->m_transforms_m_transformA_m_rotation_m_col0 = apArg2->m_transforms_m_transformA_m_rotation_m_col0;
+    apArg1->m_transforms_m_transformA_m_rotation_m_col1 = apArg2->m_transforms_m_transformA_m_rotation_m_col1;
+    apArg1->m_transforms_m_transformA_m_rotation_m_col2 = apArg2->m_transforms_m_transformA_m_rotation_m_col2;
+    apArg1->m_transforms_m_transformA_m_translation = apArg2->m_transforms_m_transformA_m_translation;
+    apArg1->m_transforms_m_transformB_m_rotation_m_col0 = apArg2->m_transforms_m_transformB_m_rotation_m_col0;
+    apArg1->m_transforms_m_transformB_m_rotation_m_col1 = apArg2->m_transforms_m_transformB_m_rotation_m_col1;
+    apArg1->m_transforms_m_transformB_m_rotation_m_col2 = apArg2->m_transforms_m_transformB_m_rotation_m_col2;
+    apArg1->m_transforms_m_transformB_m_translation = apArg2->m_transforms_m_transformB_m_translation;
     apArg1->m90 = apArg2->m90;
-    apArg1->m94 = apArg2->m94;
-    apArg1->m98 = apArg2->m98;
-    apArg1->m9c = apArg2->m9c;
+    apArg1->m_setupStabilization_m_maxLinImpulse = apArg2->m_setupStabilization_m_maxLinImpulse;
+    apArg1->m_setupStabilization_m_maxAngImpulse = apArg2->m_setupStabilization_m_maxAngImpulse;
+    apArg1->m_setupStabilization_m_maxAngle = apArg2->m_setupStabilization_m_maxAngle;
     apArg1->ma0 = apArg2->ma0;
     apArg1->ma8 = apArg2->ma8;
-    apArg1->mb0 = apArg2->mb0;
+    apArg1->m_angMotor_m_motor = apArg2->m_angMotor_m_motor;
     apArg1->mb8 = apArg2->mb8;
     apArg1->mc0 = apArg2->mc0;
     apArg1->mc8 = apArg2->mc8;
     apArg1->mcc = apArg2->mcc;
-    apArg1->md0 = apArg2->md0;
-    apArg1->md4 = apArg2->md4;
+    apArg1->m_angFriction_m_maxFrictionTorque = apArg2->m_angFriction_m_maxFrictionTorque;
+    apArg1->m_angFriction_m_padding = apArg2->m_angFriction_m_padding;
     apArg1->md8 = apArg2->md8;
-    apArg1->mdc = apArg2->mdc;
-    apArg1->me0 = apArg2->me0;
-    apArg1->me4 = apArg2->me4;
+    apArg1->m_angLimit_m_minAngle = apArg2->m_angLimit_m_minAngle;
+    apArg1->m_angLimit_m_maxAngle = apArg2->m_angLimit_m_maxAngle;
+    apArg1->m_angLimit_m_angularLimitsTauFactor = apArg2->m_angLimit_m_angularLimitsTauFactor;
     apArg1->me8 = apArg2->me8;
     apArg1->mf0 = apArg2->mf0;
     apArg1->mf8 = apArg2->mf8;
     apArg1->mfc = apArg2->mfc;
-    apArg1->m100 = apArg2->m100;
-    apArg1->m104 = apArg2->m104;
+    apArg1->m_ballSocket_m_breachImpulse = apArg2->m_ballSocket_m_breachImpulse;
+    apArg1->m_ballSocket_m_inertiaStabilizationFactor = apArg2->m_ballSocket_m_inertiaStabilizationFactor;
     return apArg1;
 }
 }   // namespace ns_hkpLimitedHingeConstraintData_Atoms_operator_assign
@@ -3117,25 +3117,25 @@ Object2* hkpLimitedHingeConstraintData_Atoms_operator_assign(Object2* apArg1, Ob
 // @f4 0x1417c1d50
 namespace ns_hkpPrismaticConstraintData_Atoms_operator_assign {
 struct Object;
-struct Object2;
+struct hkpPrismaticConstraintData_Atoms;
 
 struct Object
 {
-    unsigned short m0; // +0x0
+    unsigned short m_transforms_m_type; // +0x0
     uint8_t pad2[0xe];
-    __m128 m10; // +0x10
-    __m128 m20; // +0x20
-    __m128 m30; // +0x30
-    __m128 m40; // +0x40
-    __m128 m50; // +0x50
-    __m128 m60; // +0x60
-    __m128 m70; // +0x70
-    __m128 m80; // +0x80
+    __m128 m_transforms_m_transformA_m_rotation_m_col0; // +0x10
+    __m128 m_transforms_m_transformA_m_rotation_m_col1; // +0x20
+    __m128 m_transforms_m_transformA_m_rotation_m_col2; // +0x30
+    __m128 m_transforms_m_transformA_m_translation; // +0x40
+    __m128 m_transforms_m_transformB_m_rotation_m_col0; // +0x50
+    __m128 m_transforms_m_transformB_m_rotation_m_col1; // +0x60
+    __m128 m_transforms_m_transformB_m_rotation_m_col2; // +0x70
+    __m128 m_transforms_m_transformB_m_translation; // +0x80
     void* m90; // +0x90
     void* m98; // +0x98
-    void* ma0; // +0xa0
+    void* m_motor_m_motor; // +0xa0
     int ma8; // +0xa8
-    int mac; // +0xac
+    int m_friction_m_maxFrictionForce; // +0xac
     int mb0; // +0xb0
     int mb4; // +0xb4
     void* mb8; // +0xb8
@@ -3145,28 +3145,28 @@ struct Object
     void* md8; // +0xd8
     void* me0; // +0xe0
     int me8; // +0xe8
-    int mec; // +0xec
-    int mf0; // +0xf0
-    int mf4; // +0xf4
+    int m_linLimit_m_min; // +0xec
+    int m_linLimit_m_max; // +0xf0
+    int m_linLimit_m_padding; // +0xf4
 };
 
-struct Object2
+struct hkpPrismaticConstraintData_Atoms
 {
-    unsigned short m0; // +0x0
+    unsigned short m_transforms_m_type; // +0x0
     uint8_t pad2[0xe];
-    __m128 m10; // +0x10
-    __m128 m20; // +0x20
-    __m128 m30; // +0x30
-    __m128 m40; // +0x40
-    __m128 m50; // +0x50
-    __m128 m60; // +0x60
-    __m128 m70; // +0x70
-    __m128 m80; // +0x80
+    __m128 m_transforms_m_transformA_m_rotation_m_col0; // +0x10
+    __m128 m_transforms_m_transformA_m_rotation_m_col1; // +0x20
+    __m128 m_transforms_m_transformA_m_rotation_m_col2; // +0x30
+    __m128 m_transforms_m_transformA_m_translation; // +0x40
+    __m128 m_transforms_m_transformB_m_rotation_m_col0; // +0x50
+    __m128 m_transforms_m_transformB_m_rotation_m_col1; // +0x60
+    __m128 m_transforms_m_transformB_m_rotation_m_col2; // +0x70
+    __m128 m_transforms_m_transformB_m_translation; // +0x80
     void* m90; // +0x90
     void* m98; // +0x98
-    void* ma0; // +0xa0
+    void* m_motor_m_motor; // +0xa0
     int ma8; // +0xa8
-    int mac; // +0xac
+    int m_friction_m_maxFrictionForce; // +0xac
     int mb0; // +0xb0
     int mb4; // +0xb4
     void* mb8; // +0xb8
@@ -3176,27 +3176,27 @@ struct Object2
     void* md8; // +0xd8
     void* me0; // +0xe0
     int me8; // +0xe8
-    int mec; // +0xec
-    int mf0; // +0xf0
-    int mf4; // +0xf4
+    int m_linLimit_m_min; // +0xec
+    int m_linLimit_m_max; // +0xf0
+    int m_linLimit_m_padding; // +0xf4
 };
 
-Object2* hkpPrismaticConstraintData_Atoms_operator_assign(Object2* apArg1, Object* apArg2)
+hkpPrismaticConstraintData_Atoms* hkpPrismaticConstraintData_Atoms_operator_assign(hkpPrismaticConstraintData_Atoms* apArg1, Object* apArg2)
 {
-    apArg1->m0 = apArg2->m0;
-    apArg1->m10 = apArg2->m10;
-    apArg1->m20 = apArg2->m20;
-    apArg1->m30 = apArg2->m30;
-    apArg1->m40 = apArg2->m40;
-    apArg1->m50 = apArg2->m50;
-    apArg1->m60 = apArg2->m60;
-    apArg1->m70 = apArg2->m70;
-    apArg1->m80 = apArg2->m80;
+    apArg1->m_transforms_m_type = apArg2->m_transforms_m_type;
+    apArg1->m_transforms_m_transformA_m_rotation_m_col0 = apArg2->m_transforms_m_transformA_m_rotation_m_col0;
+    apArg1->m_transforms_m_transformA_m_rotation_m_col1 = apArg2->m_transforms_m_transformA_m_rotation_m_col1;
+    apArg1->m_transforms_m_transformA_m_rotation_m_col2 = apArg2->m_transforms_m_transformA_m_rotation_m_col2;
+    apArg1->m_transforms_m_transformA_m_translation = apArg2->m_transforms_m_transformA_m_translation;
+    apArg1->m_transforms_m_transformB_m_rotation_m_col0 = apArg2->m_transforms_m_transformB_m_rotation_m_col0;
+    apArg1->m_transforms_m_transformB_m_rotation_m_col1 = apArg2->m_transforms_m_transformB_m_rotation_m_col1;
+    apArg1->m_transforms_m_transformB_m_rotation_m_col2 = apArg2->m_transforms_m_transformB_m_rotation_m_col2;
+    apArg1->m_transforms_m_transformB_m_translation = apArg2->m_transforms_m_transformB_m_translation;
     apArg1->m90 = apArg2->m90;
     apArg1->m98 = apArg2->m98;
-    apArg1->ma0 = apArg2->ma0;
+    apArg1->m_motor_m_motor = apArg2->m_motor_m_motor;
     apArg1->ma8 = apArg2->ma8;
-    apArg1->mac = apArg2->mac;
+    apArg1->m_friction_m_maxFrictionForce = apArg2->m_friction_m_maxFrictionForce;
     apArg1->mb0 = apArg2->mb0;
     apArg1->mb4 = apArg2->mb4;
     apArg1->mb8 = apArg2->mb8;
@@ -3206,9 +3206,9 @@ Object2* hkpPrismaticConstraintData_Atoms_operator_assign(Object2* apArg1, Objec
     apArg1->md8 = apArg2->md8;
     apArg1->me0 = apArg2->me0;
     apArg1->me8 = apArg2->me8;
-    apArg1->mec = apArg2->mec;
-    apArg1->mf0 = apArg2->mf0;
-    apArg1->mf4 = apArg2->mf4;
+    apArg1->m_linLimit_m_min = apArg2->m_linLimit_m_min;
+    apArg1->m_linLimit_m_max = apArg2->m_linLimit_m_max;
+    apArg1->m_linLimit_m_padding = apArg2->m_linLimit_m_padding;
     return apArg1;
 }
 }   // namespace ns_hkpPrismaticConstraintData_Atoms_operator_assign

@@ -20,35 +20,35 @@ void SoundMessageList_dtor(void)
 struct QueueNode
 {
     uint8_t payload[0x28];
-    QueueNode* next;
-    QueueNode* previous;
+    QueueNode* pNext;
+    QueueNode* pPrev;
 };
 
 struct NodeQueue
 {
-    QueueNode* first;
-    QueueNode* last;
+    QueueNode* pHead;
+    QueueNode* pTail;
 };
 
 QueueNode* SoundMessageList_RemoveHead(NodeQueue* queue)
 {
     QueueNode* presult = 0;
-    if (queue->first || queue->last)
+    if (queue->pHead || queue->pTail)
     {
-        presult = queue->first;
-        if (presult == queue->last)
+        presult = queue->pHead;
+        if (presult == queue->pTail)
         {
-            queue->last = 0;
-            queue->first = 0;
+            queue->pTail = 0;
+            queue->pHead = 0;
         }
         else
         {
-            QueueNode* next = presult->next;
-            queue->first = next;
+            QueueNode* next = presult->pNext;
+            queue->pHead = next;
             if (next)
-                next->previous = 0;
-            presult->next = 0;
-            presult->previous = 0;
+                next->pPrev = 0;
+            presult->pNext = 0;
+            presult->pPrev = 0;
         }
     }
     return presult;
@@ -154,8 +154,8 @@ struct RenderCommand
 
 struct RenderCommandList
 {
-    RenderCommand* head;
-    RenderCommand* tail;
+    RenderCommand* pHead;
+    RenderCommand* pTail;
 
     void PushBack(RenderCommand* apMsg);
 };
@@ -164,14 +164,14 @@ struct RenderCommandList
 // the callers queue freshly built render commands into a per-pass list.
 void RenderCommandList::PushBack(RenderCommand* apMsg)
 {
-    if (!head && !tail) {
-        head = apMsg;
-        tail = apMsg;
+    if (!pHead && !pTail) {
+        pHead = apMsg;
+        pTail = apMsg;
         return;
     }
-    apMsg->Links() = RenderCommandLinks(0, tail);
-    tail->Links().next = apMsg;
-    tail = apMsg;
+    apMsg->Links() = RenderCommandLinks(0, pTail);
+    pTail->Links().next = apMsg;
+    pTail = apMsg;
 }
 
 // @f4 0x141aee690  bsaudio/BSSoundMessageContainers.cpp:118
@@ -307,25 +307,25 @@ public:
     BSSoundMessage* Pop();
 
 private:
-    BSSoundMessage* pHead;
-    unsigned __int64 lastAllocationTime;
-    unsigned int count;
-    bool canAllocate;
+    BSSoundMessage* pTop;
+    unsigned __int64 uiTimeLastAllocated;
+    unsigned int uiCount;
+    bool bBottomless;
 };
 
 // src: PC_PDB_2019 0x141aee890
 BSSoundMessage* SoundMessageStack::Pop() {
     BSSoundMessage* message = nullptr;
-    if (pHead) {
-        message = pHead;
-        pHead = message->pNext;
+    if (pTop) {
+        message = pTop;
+        pTop = message->pNext;
         message->pNext = nullptr;
-        --count;
-    } else if (canAllocate) {
+        --uiCount;
+    } else if (bBottomless) {
         void* storage = MemoryManager::GetSingleton()->Allocate(sizeof(BSSoundMessage), 0, false);
         message = storage ? ::new (storage) BSSoundMessage : nullptr;
         message->pNext = nullptr;
-        lastAllocationTime = GetTickCount64();
+        uiTimeLastAllocated = GetTickCount64();
     }
     return message;
 }
@@ -344,7 +344,7 @@ public:
     virtual void Unk00();
     virtual void DeleteThis();      // 0x08
 
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
@@ -355,12 +355,12 @@ struct Ptr
     Ptr(NiRefObject* p) throw() : object(p)
     {
         if (object)
-            _InterlockedIncrement(&object->refCount);
+            _InterlockedIncrement(&object->m_uiRefCount);
     }
     ~Ptr() throw()
     {
         NiRefObject* p = object;
-        if (p && AtomicDecrement(&p->refCount) == 0)
+        if (p && AtomicDecrement(&p->m_uiRefCount) == 0)
             p->DeleteThis();
     }
     Ptr& operator=(NiRefObject* p) throw()
@@ -369,9 +369,9 @@ struct Ptr
         if (old != p)
         {
             if (p)
-                _InterlockedIncrement(&p->refCount);
+                _InterlockedIncrement(&p->m_uiRefCount);
             object = p;
-            if (old && AtomicDecrement(&old->refCount) == 0)
+            if (old && AtomicDecrement(&old->m_uiRefCount) == 0)
                 old->DeleteThis();
         }
         return *this;
@@ -382,12 +382,12 @@ struct Ptr
 
 void NiObjectGarbage_Add(Ptr* ptr) throw();
 
-struct Node
+struct BSSoundMessage
 {
     char pad00[0x20];
-    Ptr object;   // 0x20
+    Ptr spData;   // 0x20
 
-    ~Node() throw() {}
+    ~BSSoundMessage() throw() {}
     static void operator delete(void* p) throw()
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -401,7 +401,7 @@ struct SoundMessageStack
     char pad00[0x14];
     uint8_t bBottomless;   // 0x14
 
-    Node* SoundMessageStack_Pop() throw();
+    BSSoundMessage* SoundMessageStack_Pop() throw();
     void SoundMessageStack_Clear() throw();
 };
 
@@ -409,18 +409,18 @@ void SoundMessageStack_Clear(SoundMessageStack* self)
 {
     uint8_t saved = self->bBottomless;
     self->bBottomless = 0;
-    Node* node = self->SoundMessageStack_Pop();
+    BSSoundMessage* node = self->SoundMessageStack_Pop();
     while (node)
     {
         if (node)
         {
-            if (node->object.object)
+            if (node->spData.object)
             {
                 {
-                    Ptr tmp(node->object.object);
+                    Ptr tmp(node->spData.object);
                     NiObjectGarbage_Add(&tmp);
                 }
-                node->object = 0;
+                node->spData = 0;
             }
             delete node;
         }

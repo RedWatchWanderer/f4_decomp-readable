@@ -56,15 +56,15 @@ struct MovementAgentActorState
 struct Object2
 {
     void* m0;
-    int m8;
+    int uiRefCount;
     uint8_t padc[0x4];
-    float m10;
-    float m14;
-    float m18;
-    int m1c;
-    int m20;
-    int m24;
-    int m28;
+    float MaxRotationSpeedMult_x;
+    float MaxRotationSpeedMult_y;
+    float MaxRotationSpeedMult_z;
+    int fMaxSpeed;
+    int fAcceleration;
+    int fDeceleration;
+    int fAngleAcceleration;
 };
 
 extern float NiPoint3_INFINITY_POINT3;
@@ -110,15 +110,15 @@ void* MovementAgentActorState::MovementAgentActorState_ctor()
     Object2* value4;
     if (result3 != 0)
     {
-        result3->m8 = 0;
+        result3->uiRefCount = 0;
         result3->m0 = MovementParameters_vftable;
-        result3->m10 = DefaultRotationSpeedMultS_MovementAgentActorState;
-        result3->m14 = DefaultRotationSpeedMultS_y_MovementAgentActorState;
-        (&result3->m18)[0] = DefaultRotationSpeedMultS_z_MovementAgentActorState;
-        result3->m1c = 0;
-        result3->m20 = 0x3f800000;
-        result3->m24 = 0x3f800000;
-        result3->m28 = 0x3f800000;
+        result3->MaxRotationSpeedMult_x = DefaultRotationSpeedMultS_MovementAgentActorState;
+        result3->MaxRotationSpeedMult_y = DefaultRotationSpeedMultS_y_MovementAgentActorState;
+        (&result3->MaxRotationSpeedMult_z)[0] = DefaultRotationSpeedMultS_z_MovementAgentActorState;
+        result3->fMaxSpeed = 0;
+        result3->fAcceleration = 0x3f800000;
+        result3->fDeceleration = 0x3f800000;
+        result3->fAngleAcceleration = 0x3f800000;
         value4 = result3;
     }
     else
@@ -128,7 +128,7 @@ void* MovementAgentActorState::MovementAgentActorState_ctor()
     apArg1->spParameters = value4;
     if (value4 != 0)
     {
-        _InterlockedIncrement((long*)&value4->m8);
+        _InterlockedIncrement((long*)&value4->uiRefCount);
     }
     (void)*BSReadWriteLock_ctor(&apArg1->m68);
     apArg1->ePriority = 0;
@@ -436,18 +436,18 @@ struct MovementActorData {
     float y;       // 14
     float z;       // 18
     uint8_t unk1C[0xc];
-    float speed;   // 28
+    float fAngleAcceleration;   // 28
 };
 
 // src: RTTI (.?AVMovementAgentActorState@@, a MovementAgent); fields from this function
 struct MovementAgentActorStateView {
     uint8_t unk00[0x30];
     uint8_t unk30[0x28];       // 30
-    uint32_t unk58;            // 58
+    uint32_t eState;            // 58
     uint8_t unk5C[4];
-    MovementActorData* data;   // 60
+    MovementActorData* spParameters;   // 60
     uint8_t unk68[8];
-    uint32_t unk70;            // 70
+    uint32_t ePriority;            // 70
 };
 
 void BSPathingFaceTarget_Write(void* value, MovementSaveStream* stream);   // saves the member at +0x30
@@ -457,13 +457,13 @@ void BSPathingFaceTarget_Write(void* value, MovementSaveStream* stream);   // sa
 void MovementAgentActorState_SaveGame(MovementAgentActorStateView* state, MovementSaveStream* stream)
 {
     BSPathingFaceTarget_Write(state->unk30, stream);
-    MovementActorData* data = state->data;
+    MovementActorData* data = state->spParameters;
     stream->WriteFloat(data->x);
     stream->WriteFloat(data->y);
     stream->WriteFloat(data->z);
-    stream->WriteFloat(state->data->speed);
-    stream->WriteUInt32(state->unk58);
-    stream->WriteUInt32(state->unk70);
+    stream->WriteFloat(state->spParameters->fAngleAcceleration);
+    stream->WriteUInt32(state->eState);
+    stream->WriteUInt32(state->ePriority);
 }
 
 // @f4 0x142503110  bspathfinding/bspathingstream.h:142
@@ -657,32 +657,32 @@ CreatorObject* AutoRegisterMovementAgentCreator_MovementAgentActorState_ctor(Cre
 
 // @f4 0x142503300  bspathfinding/movementmodifiers.h:76
 namespace ns_WeightedModifier_operator_assign {
-struct RefCounted {
+struct IMovementParameters {
     void** vtable;
-    volatile long refCount;
+    volatile long uiRefCount;
     uint32_t unk0c;
 };
 
-struct Obj {
-    uint32_t unk00;
+struct WeightedModifier {
+    uint32_t fWeight;
     uint32_t pad04;
-    RefCounted* ptr;
+    IMovementParameters* Value;
 };
 
-typedef void (*FUN_VTABLE_DTOR)(RefCounted*, int);
+typedef void (*FUN_VTABLE_DTOR)(IMovementParameters*, int);
 
-extern "C" Obj* WeightedModifier_operator_assign(Obj* self, Obj* aModifier)
+extern "C" WeightedModifier* WeightedModifier_operator_assign(WeightedModifier* self, WeightedModifier* aModifier)
 {
-    self->unk00 = aModifier->unk00;
-    RefCounted* newPtr = aModifier->ptr;
-    RefCounted* oldPtr = self->ptr;
+    self->fWeight = aModifier->fWeight;
+    IMovementParameters* newPtr = aModifier->Value;
+    IMovementParameters* oldPtr = self->Value;
     if (newPtr != oldPtr) {
         if (newPtr != nullptr) {
-            _InterlockedIncrement(&newPtr->refCount);
+            _InterlockedIncrement(&newPtr->uiRefCount);
         }
-        self->ptr = newPtr;
+        self->Value = newPtr;
         if (oldPtr != nullptr) {
-            if (_InterlockedDecrement(&oldPtr->refCount) == 0) {
+            if (_InterlockedDecrement(&oldPtr->uiRefCount) == 0) {
                 FUN_VTABLE_DTOR dtor =
                     reinterpret_cast<FUN_VTABLE_DTOR>(oldPtr->vtable[0]);
                 dtor(oldPtr, 1);

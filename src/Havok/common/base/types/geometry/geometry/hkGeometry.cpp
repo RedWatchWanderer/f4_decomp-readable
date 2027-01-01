@@ -30,17 +30,17 @@ struct hkGeometry;
 struct hkGeometry
 {
     uint8_t pad0[0x18];
-    int m18; // +0x18
+    int m_vertices_m_size; // +0x18
     uint8_t pad1c[0xc];
-    int m28; // +0x28
+    int m_triangles_m_size; // +0x28
     int clear();
 };
 
 
 int hkGeometry::clear()
 {
-    m28 = 0;
-    m18 = 0;
+    m_triangles_m_size = 0;
+    m_vertices_m_size = 0;
     return 0;
 }
 }   // namespace ns_hkGeometry_clear
@@ -188,16 +188,16 @@ public:
 };
 
 struct Item {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t m_a;
+    uint32_t m_b;
+    uint32_t m_c;
+    uint32_t m_material;
 };
 
 struct ItemList {
-    Item* data;
-    uint32_t size;
-    uint32_t capacity;
+    Item* m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
@@ -209,22 +209,22 @@ static inline Allocator* GlobalAllocator()
 
 ItemList* hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_operator_assign(ItemList* dest, ItemList* source)
 {
-    uint32_t capacity = dest->capacity;
+    uint32_t capacity = dest->m_capacityAndFlags;
     uint32_t used = capacity & 0x3fffffff;
 
-    if ((int)used < (int)source->size) {
+    if ((int)used < (int)source->m_size) {
         if ((int)capacity >= 0)
-            GlobalAllocator()->bufFree(dest->data, used * 16);
+            GlobalAllocator()->bufFree(dest->m_data, used * 16);
 
-        uint32_t allocSize = source->size * 16;
-        dest->data = (Item*)GlobalAllocator()->bufAlloc(&allocSize);
-        dest->capacity = (int)allocSize / 16;
+        uint32_t allocSize = source->m_size * 16;
+        dest->m_data = (Item*)GlobalAllocator()->bufAlloc(&allocSize);
+        dest->m_capacityAndFlags = (int)allocSize / 16;
     }
 
-    int count = (int)source->size;
-    dest->size = (uint32_t)count;
-    Item* src = source->data;
-    Item* dst = dest->data;
+    int count = (int)source->m_size;
+    dest->m_size = (uint32_t)count;
+    Item* src = source->m_data;
+    Item* dst = dest->m_data;
     for (int i = 0; i < count; ++i)
         dst[i] = src[i];
 

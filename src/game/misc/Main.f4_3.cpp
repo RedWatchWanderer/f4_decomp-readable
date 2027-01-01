@@ -92,14 +92,14 @@ class BSTCommonScrapHeapMessageQueue : public BSTCommonMessageQueue<T> {
 public:
     struct Node;
 
-    BSTCommonScrapHeapMessageQueue(ScrapHeap* apHeap) : pHeap(apHeap), pHead(0), ppTail(&pHead) {}
+    BSTCommonScrapHeapMessageQueue(ScrapHeap* apHeap) : pScrapHeap(apHeap), pHead(0), ppTail(&pHead) {}
     virtual ~BSTCommonScrapHeapMessageQueue();
     virtual bool Push(const T& arMessage);
     virtual bool TryPush(const T& arMessage);
     virtual bool Pop(T& arMessage);
     virtual bool TryPop(T& arMessage);
 
-    ScrapHeap* pHeap;
+    ScrapHeap* pScrapHeap;
     Node* pHead;
     Node** ppTail;
 };
@@ -108,9 +108,9 @@ class BSPackedTaskQueue {
 public:
     typedef void (*UnpackFunc)(const BSPackedTask&);
 
-    BSPackedTaskQueue(ScrapHeap* apHeap, UnpackFunc apUnpackFunc) : kQueue(apHeap), pUnpackFunc(apUnpackFunc) {}
+    BSPackedTaskQueue(ScrapHeap* apHeap, UnpackFunc apUnpackFunc) : Queue(apHeap), pUnpackFunc(apUnpackFunc) {}
 
-    BSTCommonScrapHeapMessageQueue<BSPackedTask> kQueue;
+    BSTCommonScrapHeapMessageQueue<BSPackedTask> Queue;
     UnpackFunc pUnpackFunc;
 };
 

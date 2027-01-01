@@ -12,10 +12,10 @@ extern __m128 g_vectorfConstants_3_m128_f32_0;
 void hkQuaternionf_set(void* target);
 
 struct hkQsTransformf {
-    __m128 unk00;
+    __m128 m_translation;
     uint64_t unk10;
     uint64_t unk18;
-    __m128 unk20;
+    __m128 m_scale;
 };
 
 struct hkTransformf {
@@ -25,14 +25,14 @@ struct hkTransformf {
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    __m128 unk30;
+    __m128 m_translation;
 };
 
 void hkQsTransformf_setFromTransformNoScale(hkQsTransformf* self, const hkTransformf& transform)
 {
     hkQuaternionf_set(&self->unk10);
-    self->unk00 = transform.unk30;
-    self->unk20 = g_vectorfConstants_3_m128_f32_0;
+    self->m_translation = transform.m_translation;
+    self->m_scale = g_vectorfConstants_3_m128_f32_0;
 }
 }   // namespace ns_hkQsTransformf_setFromTransformNoScale
 
@@ -45,7 +45,7 @@ struct Vec4 {
 };
 
 struct Src {
-    Vec4 vec;
+    Vec4 m_translation;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -59,7 +59,7 @@ struct Dst {
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    Vec4 vec;
+    Vec4 m_translation;
 };
 
 void hkRotationf_set(Dst* dst, uint64_t* src);
@@ -67,8 +67,8 @@ void hkRotationf_set(Dst* dst, uint64_t* src);
 void hkQsTransformf_copyToTransformNoScale(Src* src, Dst* dst)
 {
     hkRotationf_set(dst, &src->unk10);
-    __m128 v = *(__m128*)&src->vec;
-    *(__m128*)&dst->vec = v;
+    __m128 v = *(__m128*)&src->m_translation;
+    *(__m128*)&dst->m_translation = v;
 }
 
 // @f4 0x141871230  Havok/common/base/math/qstransform/hkQsTransformf.cpp:125
@@ -106,12 +106,12 @@ void hkQsTransformf_copyToTransform(void)
 namespace ns_hkQsTransformf_set4x4ColumnMajor {
 struct hkQsTransformf
 {
-    __m128 unk00;
-    __m128 unk10;
-    __m128 unk20;
+    __m128 m_translation;
+    __m128 m_rotation;
+    __m128 m_scale;
 };
 
-struct ParseResult
+struct hkMatrixDecompositionImpl_float_Decomposition
 {
     hkQsTransformf data;
     uint64_t unk30;
@@ -136,18 +136,18 @@ struct ParseResult
     uint64_t unkc8;
     uint64_t unkd0;
     uint64_t unkd8;
-    uint8_t unke0;
-    uint8_t flag;
+    uint8_t m_hasScale;
+    uint8_t m_hasSkew;
 };
 
-void hkMatrixDecompositionImpl_float_decompose4x4ColTransform(void* source, ParseResult* result);
+void hkMatrixDecompositionImpl_float_decompose4x4ColTransform(void* source, hkMatrixDecompositionImpl_float_Decomposition* result);
 
 bool hkQsTransformf_set4x4ColumnMajor(hkQsTransformf* output, void* p)
 {
-    ParseResult decomposition;
+    hkMatrixDecompositionImpl_float_Decomposition decomposition;
     hkMatrixDecompositionImpl_float_decompose4x4ColTransform(p, &decomposition);
     *output = decomposition.data;
-    return decomposition.flag == 0;
+    return decomposition.m_hasSkew == 0;
 }
 }   // namespace ns_hkQsTransformf_set4x4ColumnMajor
 
@@ -155,12 +155,12 @@ bool hkQsTransformf_set4x4ColumnMajor(hkQsTransformf* output, void* p)
 namespace ns_hkQsTransformf_set {
 struct hkQsTransformf
 {
-    __m128 unk00;
-    __m128 unk10;
-    __m128 unk20;
+    __m128 m_translation;
+    __m128 m_rotation;
+    __m128 m_scale;
 };
 
-struct ParseResult
+struct hkMatrixDecompositionImpl_float_Decomposition
 {
     hkQsTransformf data;
     uint64_t unk30;
@@ -185,18 +185,18 @@ struct ParseResult
     uint64_t unkc8;
     uint64_t unkd0;
     uint64_t unkd8;
-    uint8_t unke0;
-    uint8_t flag;
+    uint8_t m_hasScale;
+    uint8_t m_hasSkew;
 };
 
-void hkMatrixDecompositionImpl_float_decomposeMatrix(void* source, ParseResult* result);
+void hkMatrixDecompositionImpl_float_decomposeMatrix(void* source, hkMatrixDecompositionImpl_float_Decomposition* result);
 
 bool hkQsTransformf_set(hkQsTransformf* output, void* m)
 {
-    ParseResult decomposition;
+    hkMatrixDecompositionImpl_float_Decomposition decomposition;
     hkMatrixDecompositionImpl_float_decomposeMatrix(m, &decomposition);
     *output = decomposition.data;
-    return decomposition.flag == 0;
+    return decomposition.m_hasSkew == 0;
 }
 }   // namespace ns_hkQsTransformf_set
 

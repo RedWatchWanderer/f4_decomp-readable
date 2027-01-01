@@ -195,25 +195,25 @@ struct EffectItem
     EffectSetting* pEffectSetting;
 };
 
-struct Settings
+struct ActorValue
 {
     uint8_t header[0x28];
-    ActorValueInfo* value;
+    ActorValueInfo* pALCHEMY;
 };
 
 struct ActorMagicCaster
 {
     void* vtable;
     uint8_t unknown08[0x20];
-    MagicItem* defaultReference;
-    int32_t requirementType;
+    MagicItem* pCurrentSpell;
+    int32_t eState;
     uint8_t unknown34[0x84];
-    Actor* actor;
+    Actor* pCasterActor;
     uint8_t unknownC0[0x34];
-    uint32_t slot;
-    uint32_t flags;
+    uint32_t eCastingSource;
+    uint32_t uiFlags;
 
-    bool IsInactive() const { return (flags >> 1) & 1; }
+    bool IsInactive() const { return (uiFlags >> 1) & 1; }
 
     bool UsesBonus()
     {
@@ -238,7 +238,7 @@ uint8_t Actor_WhoIsCasting(Actor* actor);
 bool EffectArchetypes_IsFlagSet(uint32_t flags, uint32_t mask);
 uint32_t MagicUtilities_GetAssociatedResourceReason(MagicItem* reference, uint32_t slot);
 bool Actor_IsInCastPowerList(Actor* actor, MagicItem* reference);
-Settings* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 float MagicFormulas_GetWortcraftEffectStrength(float scalar);
 
 bool ActorMagicCaster::CheckCast(MagicItem* apSpell, bool abDualCast, float* afEffectStrength, uint32_t* apReason, bool abUseBaseMagicka)
@@ -247,27 +247,27 @@ bool ActorMagicCaster::CheckCast(MagicItem* apSpell, bool abDualCast, float* afE
     if (!IsInactive()) {
         if (apReason)
             *apReason = 0;
-        if (!apSpell && !defaultReference) {
+        if (!apSpell && !pCurrentSpell) {
             result = false;
         } else {
-            const bool unrestricted = actor == TESObjectREFR_pPlayerRefr && PlayerCharacter_IsGodMode();
+            const bool unrestricted = pCasterActor == TESObjectREFR_pPlayerRefr && PlayerCharacter_IsGodMode();
             MagicItem* target = apSpell;
             if (!apSpell) {
-                target = defaultReference;
+                target = pCurrentSpell;
                 abDualCast = UsesBonus();
             }
 
             float fspellCost = 0.0f;
-            ActorValueInfo* presource = MagicUtilities_GetAssociatedResource(target, slot);
+            ActorValueInfo* presource = MagicUtilities_GetAssociatedResource(target, eCastingSource);
             if (presource) {
-                fspellCost = MagicItem_GetCost(target, actor);
+                fspellCost = MagicItem_GetCost(target, pCasterActor);
                 if (abDualCast)
-                    fspellCost = MagicFormulas_CalcDualCastCost(actor, fspellCost);
+                    fspellCost = MagicFormulas_CalcDualCastCost(pCasterActor, fspellCost);
             }
 
             bool meetsValue = true;
             if (!unrestricted && target) {
-                const int32_t type = requirementType;
+                const int32_t type = eState;
                 if (type >= 0) {
                     bool bdoResourceCheck = false;
                     switch (type) {
@@ -276,14 +276,14 @@ bool ActorMagicCaster::CheckCast(MagicItem* apSpell, bool abDualCast, float* afE
                         bdoResourceCheck = presource != 0;
                         break;
                     case 4:
-                        bdoResourceCheck = MagicUtilities_UsesResourceWhileCasting(target, slot);
+                        bdoResourceCheck = MagicUtilities_UsesResourceWhileCasting(target, eCastingSource);
                         break;
                     case 5:
-                        bdoResourceCheck = MagicUtilities_UsesResourceOnRelease(target, slot);
+                        bdoResourceCheck = MagicUtilities_UsesResourceOnRelease(target, eCastingSource);
                         break;
                     }
                     if (bdoResourceCheck && presource && fspellCost != 0.0f) {
-                        const float favailableResource = abUseBaseMagicka ? actor->GetBaseValue(presource) : actor->GetValue(presource);
+                        const float favailableResource = abUseBaseMagicka ? pCasterActor->GetBaseValue(presource) : pCasterActor->GetValue(presource);
                         if (target->Mode() == 2)
                             meetsValue = favailableResource > 0.0f;
                         else
@@ -306,11 +306,11 @@ bool ActorMagicCaster::CheckCast(MagicItem* apSpell, bool abDualCast, float* afE
                         break;
                     }
                     if (entry) {
-                        const uint8_t uccastersCasting = Actor_WhoIsCasting(actor);
+                        const uint8_t uccastersCasting = Actor_WhoIsCasting(pCasterActor);
                         EffectSetting* entryTarget = entry->pEffectSetting;
                         if (entryTarget->data_eDelivery == MagicSystem::SELF && EffectArchetypes_IsFlagSet(entryTarget->data_eArchetype, 0x20))
                         {
-                            const uint8_t bit = static_cast<uint8_t>(1 << slot);
+                            const uint8_t bit = static_cast<uint8_t>(1 << eCastingSource);
                             blocked = (uccastersCasting & static_cast<uint8_t>(~bit)) != 0;
                         }
                     }
@@ -319,7 +319,7 @@ bool ActorMagicCaster::CheckCast(MagicItem* apSpell, bool abDualCast, float* afE
 
             if (apReason) {
                 if (!meetsValue)
-                    *apReason = MagicUtilities_GetAssociatedResourceReason(target, slot);
+                    *apReason = MagicUtilities_GetAssociatedResourceReason(target, eCastingSource);
                 else if (blocked)
                     *apReason = 4;
             }
@@ -329,14 +329,14 @@ bool ActorMagicCaster::CheckCast(MagicItem* apSpell, bool abDualCast, float* afE
             } else {
                 switch (target->State()) {
                 case 2:
-                    if (!unrestricted && Actor_IsInCastPowerList(actor, target)) {
+                    if (!unrestricted && Actor_IsInCastPowerList(pCasterActor, target)) {
                         if (apReason)
                             *apReason = 2;
                         result = false;
                         break;
                     }
                 case 3:
-                    if (!unrestricted && Actor_IsInCastPowerList(actor, target)) {
+                    if (!unrestricted && Actor_IsInCastPowerList(pCasterActor, target)) {
                         result = false;
                         break;
                     }
@@ -354,7 +354,7 @@ bool ActorMagicCaster::CheckCast(MagicItem* apSpell, bool abDualCast, float* afE
                     if (target->IsLocked()) {
                         *afEffectStrength = 0.0f;
                     } else {
-                        const float strength = actor->GetValue(BSTSingletonImplicit_ActorValue_QInstance()->value);
+                        const float strength = pCasterActor->GetValue(BSTSingletonImplicit_ActorValue_QInstance()->pALCHEMY);
                         if (afEffectStrength)
                             *afEffectStrength = MagicFormulas_GetWortcraftEffectStrength(strength);
                     }

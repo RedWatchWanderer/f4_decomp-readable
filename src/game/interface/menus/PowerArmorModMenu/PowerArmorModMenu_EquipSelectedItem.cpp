@@ -664,7 +664,7 @@ extern InventoryUserUIInterfaceEntry InventoryUserUIInterface_INVALID_ENTRY;
 // scope; its call operator is declared only: it runs only inside the declared-only ForEachStack instance.
 struct EquipEntryStackVisit
 {
-    const InventoryUserUIInterfaceEntry* pEntry;
+    const InventoryUserUIInterfaceEntry* __this;
     unsigned int& uiourStackID;
     unsigned int& uiitemStackID;
     const EquipStackVisit& arFunctor;
@@ -678,7 +678,7 @@ struct EquipEntryStackVisit
 // instance.
 struct Lambda
 {
-    const InventoryUserUIInterfaceEntry* pEntry;
+    const InventoryUserUIInterfaceEntry* __this;
     unsigned int& uiourStackID;
     unsigned int& uiitemStackID;
     const EquipFindStackVisit& arFunctor;

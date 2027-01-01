@@ -12,7 +12,7 @@ class ActorValueInfo
 {
 public:
     unsigned char pad_0000[0x170];
-    unsigned int uiType;            // +0x170 the value's kind; only kinds 0 and 2 are clamped at zero
+    unsigned int eAVType;            // +0x170 the value's kind; only kinds 0 and 2 are clamped at zero
 };
 
 // The engine's table of built-in actor values (a pointer per value).
@@ -56,7 +56,7 @@ float ValueModifierEffect::CheckAdjustNoNegativeMagnitude(float afMagnitude, Act
         }
         if (ptarget)
         {
-            if (!(pWhichActorValue->uiType & ~2))
+            if (!(pWhichActorValue->eAVType & ~2))
             {
                 const ActorValue& rActorValues = BSTSingletonImplicit<ActorValue>::QInstance();
                 if (pWhichActorValue != rActorValues.pHealth && !(afMagnitude > 0.0f))

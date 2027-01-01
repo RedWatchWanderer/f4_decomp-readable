@@ -56,7 +56,7 @@ public:
 class NiAVObject {
 public:
     char beforeLocalTranslation[0x60];
-    NiPoint3 localTranslation;
+    NiPoint3 m_kLocal_m_Translate;
 };
 
 enum MEM_CONTEXT { kCharacterPositionContext = 0x38 };
@@ -125,14 +125,14 @@ extern "C" hknpBSWorld* bhkNPCollisionObject_GetWorld(bhkNPCollisionObject*);
 class bhkCharacterController : public bhkNPCollisionObject {
 public:
     void SetPosition(const NiPoint3&);
-    void ResetFallState() { flags &= ~kFalling; fallStartHeight = 0.0f; }
+    void ResetFallState() { iFlags &= ~kFalling; fFallStartHeight = 0.0f; }
 
 private:
     enum { kFalling = 0x80 };
     char beforeFlags[0x300];
-    uint32_t flags;
+    uint32_t iFlags;
     char beforeFallStartHeight[0x328 - 0x304];
-    float fallStartHeight;
+    float fFallStartHeight;
 };
 
 class AIProcess {
@@ -162,7 +162,7 @@ public:
 
 private:
     char beforeCurrentProcess[0x300 - sizeof(TESObjectREFR)];
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 class PlayerCharacter : public Actor {};
@@ -174,8 +174,8 @@ void Actor::SetPosition(const NiPoint3& arPos, bool abUpdateCharController)
     SetLocationOnReference(arPos);
     if (abUpdateCharController) {
         const AutoMemContext context(kCharacterPositionContext);
-        if (currentProcess) {
-            if (bhkCharacterController* controller = currentProcess->GetCharController()) {
+        if (pCurrentProcess) {
+            if (bhkCharacterController* controller = pCurrentProcess->GetCharController()) {
                 const bhkWorldLock lock(bhkNPCollisionObject_GetWorld(controller));
                 controller->SetPosition(arPos);
                 controller->SetLinearVelocity(g_vectorfConstants_2_m128_f32_0);
@@ -186,7 +186,7 @@ void Actor::SetPosition(const NiPoint3& arPos, bool abUpdateCharController)
     }
     if (NiAVObject* p3d = Get3D()) {
         if (p3d != pPlayer_2->Get3D(true))
-            p3d->localTranslation = arPos;
+            p3d->m_kLocal_m_Translate = arPos;
     }
 }
 }   // namespace ns_Actor_SetPosition
@@ -1289,10 +1289,10 @@ public:
     AIProcess();
     ~AIProcess();
     TESForm* GetCurrentRetrieveTarget() const;
-    PROCESS_TYPE GetProcessLevel() const { return static_cast<PROCESS_TYPE>(processLevel); }
+    PROCESS_TYPE GetProcessLevel() const { return static_cast<PROCESS_TYPE>(ucProcessLevel); }
 
     char unknown00[0xdf];
-    uint8_t processLevel;
+    uint8_t ucProcessLevel;
     char unknownE0[0x8];
 };
 
@@ -1411,11 +1411,11 @@ public:
         return BSPointerHandleManagerInterface<Actor, HandleManager>::CreateHandle(this);
     }
     PROCESS_TYPE GetCurrentProcessLevel() const {
-        return currentProcess ? currentProcess->GetProcessLevel() : PROCESS_TYPE_NONE;
+        return pCurrentProcess ? pCurrentProcess->GetProcessLevel() : PROCESS_TYPE_NONE;
     }
 
     char unknown108[0x1f8];
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 // src: PC_PDB_2019 0x140d8c470
@@ -1424,24 +1424,24 @@ bool Actor::ChangeProcessLevel(PROCESS_TYPE aeProcessLevel)
     ChangeProcessLock.Lock();
     bool bresult = false;
     if (aeProcessLevel == PROCESS_TYPE_NONE) {
-        if (currentProcess) {
-            PROCESS_TYPE oldLevel = currentProcess->GetProcessLevel();
+        if (pCurrentProcess) {
+            PROCESS_TYPE oldLevel = pCurrentProcess->GetProcessLevel();
             bresult = true;
             BSTSingletonSDMBase_pinstanceS_ProcessLists->RemoveReference(GetHandle(), oldLevel);
             Set3D(0, true);
-            delete currentProcess;
-            currentProcess = 0;
+            delete pCurrentProcess;
+            pCurrentProcess = 0;
         }
     } else {
-        if (!currentProcess) {
-            currentProcess = new AIProcess();
+        if (!pCurrentProcess) {
+            pCurrentProcess = new AIProcess();
             BSTSingletonSDMBase_pinstanceS_ProcessLists->AddReference(GetHandle(), PROCESS_TYPE_LOW);
         }
         PROCESS_TYPE oldLevel = GetCurrentProcessLevel();
         if (oldLevel != aeProcessLevel) {
             if (oldLevel == PROCESS_TYPE_HIGH) {
-                if (currentProcess->GetCurrentRetrieveTarget()) {
-                    TESObjectREFR* target = currentProcess->GetCurrentRetrieveTarget()->IsReference();
+                if (pCurrentProcess->GetCurrentRetrieveTarget()) {
+                    TESObjectREFR* target = pCurrentProcess->GetCurrentRetrieveTarget()->IsReference();
                     if (target) {
                         target->extraList->SetExtraFlag(EXTRA_FLAG_2, false);
                     }

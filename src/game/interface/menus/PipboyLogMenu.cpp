@@ -161,28 +161,28 @@ bool PipboyLogMenu_lambda_fb4a753c_helper_func_cdecl(ManagedObject* const& aHand
 namespace ns_PipboyObject_GetMember_PipboyArray_PipboyLogMenu {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
+struct BSTScatterTableEntry_BSFixedString_PipboyValue_ptr { uint64_t Key; void* Value; BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pNext; };
 
-struct ScatterTable {
+struct BSTDefaultScatterTable_BSFixedString_PipboyValue_ptr {
     uint32_t pad0;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad8[8];
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTerminator;
     uint8_t pad18[8];
-    ScatterEntry* entries;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTable;
 
-    __forceinline ScatterEntry* find(const uint64_t& key)
+    __forceinline BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* find(const uint64_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-        ScatterEntry* result = 0;
-        if (entries) {
-            ScatterEntry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* result = 0;
+        if (pTable) {
+            BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    if (e->Key == key) { result = e; break; }
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -191,16 +191,16 @@ struct ScatterTable {
 
 struct Owner {
     uint8_t pad0[0x20];
-    ScatterTable table;
+    BSTDefaultScatterTable_BSFixedString_PipboyValue_ptr table;
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
 void* ScatterTableFindValue(Owner* self, const uint64_t& arName)
 {
     void* value = 0;
-    ScatterEntry* e = self->table.find(arName);
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* e = self->table.find(arName);
     if (e)
-        value = e->value;
+        value = e->Value;
     return value;
 }
 }   // namespace ns_PipboyObject_GetMember_PipboyArray_PipboyLogMenu
@@ -209,28 +209,28 @@ void* ScatterTableFindValue(Owner* self, const uint64_t& arName)
 namespace ns_PipboyObject_GetPrimitiveMember_int_PipboyLogMenu {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
+struct BSTScatterTableEntry_BSFixedString_PipboyValue_ptr { uint64_t Key; void* Value; BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pNext; };
 
-struct ScatterTable {
+struct BSTDefaultScatterTable_BSFixedString_PipboyValue_ptr {
     uint32_t pad0;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad8[8];
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTerminator;
     uint8_t pad18[8];
-    ScatterEntry* entries;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTable;
 
-    __forceinline ScatterEntry* find(const uint64_t& key)
+    __forceinline BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* find(const uint64_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-        ScatterEntry* result = 0;
-        if (entries) {
-            ScatterEntry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* result = 0;
+        if (pTable) {
+            BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    if (e->Key == key) { result = e; break; }
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -239,16 +239,16 @@ struct ScatterTable {
 
 struct Owner {
     uint8_t pad0[0x20];
-    ScatterTable table;
+    BSTDefaultScatterTable_BSFixedString_PipboyValue_ptr table;
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
 void* ScatterTableFindValue(Owner* self, const uint64_t& arName)
 {
     void* value = 0;
-    ScatterEntry* e = self->table.find(arName);
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* e = self->table.find(arName);
     if (e)
-        value = e->value;
+        value = e->Value;
     return value;
 }
 }   // namespace ns_PipboyObject_GetPrimitiveMember_int_PipboyLogMenu
@@ -257,28 +257,28 @@ void* ScatterTableFindValue(Owner* self, const uint64_t& arName)
 namespace ns_PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyLogMenu {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
+struct BSTScatterTableEntry_BSFixedString_PipboyValue_ptr { uint64_t Key; void* Value; BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pNext; };
 
-struct ScatterTable {
+struct BSTDefaultScatterTable_BSFixedString_PipboyValue_ptr {
     uint32_t pad0;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad8[8];
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTerminator;
     uint8_t pad18[8];
-    ScatterEntry* entries;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTable;
 
-    __forceinline ScatterEntry* find(const uint64_t& key)
+    __forceinline BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* find(const uint64_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-        ScatterEntry* result = 0;
-        if (entries) {
-            ScatterEntry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* result = 0;
+        if (pTable) {
+            BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    if (e->Key == key) { result = e; break; }
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -287,16 +287,16 @@ struct ScatterTable {
 
 struct Owner {
     uint8_t pad0[0x20];
-    ScatterTable table;
+    BSTDefaultScatterTable_BSFixedString_PipboyValue_ptr table;
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
 void* ScatterTableFindValue(Owner* self, const uint64_t& arName)
 {
     void* value = 0;
-    ScatterEntry* e = self->table.find(arName);
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* e = self->table.find(arName);
     if (e)
-        value = e->value;
+        value = e->Value;
     return value;
 }
 }   // namespace ns_PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyLogMenu

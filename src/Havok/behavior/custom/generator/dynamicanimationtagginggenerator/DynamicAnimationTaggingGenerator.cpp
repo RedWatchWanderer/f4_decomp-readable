@@ -195,13 +195,13 @@ void DynamicAnimationTaggingGenerator::getChildren(int, hkbNode::ChildrenInfo& a
 // @f4 0x141f772b0  Havok/behavior/custom/generator/dynamicanimationtagginggenerator/dynamicanimationtagginggenerator.cpp:84
 namespace ns_DynamicAnimationTaggingGenerator_isValid {
 class hkbCharacter;
-struct DynamicAnimationTaggingGenerator { uint8_t unknown0[0x90]; void* f90; };
+struct DynamicAnimationTaggingGenerator { uint8_t unknown0[0x90]; void* m_pDefaultGenerator; };
 void hkStringPtr_operator_assign_char(void* ctx, const char* msg);
 int hkStringPtr_getLength(void* ctx);
 // Warns when no default generator is set, then reports whether the context is empty.
 bool DynamicAnimationTaggingGenerator_isValid(const DynamicAnimationTaggingGenerator* a, const hkbCharacter* b, void* arErrorString)
 {
-    if (!a->f90)
+    if (!a->m_pDefaultGenerator)
         hkStringPtr_operator_assign_char(arErrorString, "Default Generator not set.");
     return hkStringPtr_getLength(arErrorString) == 0;
 }
@@ -232,7 +232,7 @@ public:
     };
 
     static hkMonitorStream& getInstance() { return *static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance)); }
-    bool memoryAvailable() const { return m_end < m_capacityMinusEpsilon; }
+    bool memoryAvailable() const { return m_end < m_capacityMinus16; }
     char* getEnd() { return m_end; }
     void setEnd(char* end) { m_end = end; }
 
@@ -250,7 +250,7 @@ public:
     char* m_start;
     char* m_end;
     char* m_capacity;
-    char* m_capacityMinusEpsilon;
+    char* m_capacityMinus16;
 };
 
 class DynamicAnimationTaggingGenerator

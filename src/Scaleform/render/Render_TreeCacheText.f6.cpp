@@ -171,7 +171,7 @@ class DataHeader {
     EntryHandle* pHandle;
     unsigned RefCount;
     short DataPageOffset;
-    unsigned char UnitCount;
+    unsigned char UnitSize;
     unsigned char Format;
 
 public:
@@ -237,13 +237,13 @@ public:
 
 struct EntryDataPage {
     char PageState[0x28];
-    uintptr_t Entries[(4096 - 0x38) / sizeof(Entry)];
+    uintptr_t pData[(4096 - 0x38) / sizeof(Entry)];
 };
 
 struct EntryPage {
     char PageState[0x28];
-    EntryDataPage* pDisplayPage;
-    char PageEnd[8];
+    EntryDataPage* pDisplaySnapshotPage;
+    char pTempPage[8];
     Entry Entries[(4096 - 0x38) / sizeof(Entry)];
 };
 
@@ -252,7 +252,7 @@ inline const EntryData* Entry::GetDisplayData() const
     const EntryPage* page = reinterpret_cast<const EntryPage*>(reinterpret_cast<uintptr_t>(this) & ~uintptr_t(4095));
     const unsigned index = static_cast<unsigned>((reinterpret_cast<const char*>(this) -
         reinterpret_cast<const char*>(page->Entries)) / ptrdiff_t(sizeof(Entry)));
-    return reinterpret_cast<const EntryData*>(page->pDisplayPage->Entries[index] & ~uintptr_t(1));
+    return reinterpret_cast<const EntryData*>(page->pDisplaySnapshotPage->pData[index] & ~uintptr_t(1));
 }
 }
 
@@ -274,7 +274,7 @@ public:
         char NodeState[0x80];
 
     public:
-        Rect<float> ApproxLocalBounds;
+        Rect<float> AproxParentBounds;
     };
 
     const NodeData* GetDisplayData() const
@@ -349,7 +349,7 @@ protected:
            CF_HasExpandedBounds = 0x400 };
     TreeCacheRoot* pRoot;
     TreeNode* pNode;
-    Renderer2DImpl* pRenderer;
+    Renderer2DImpl* pRenderer2D;
     TreeCacheNode* pParent;
     char CacheState[0x10];
     unsigned short Depth;
@@ -479,7 +479,7 @@ public:
 };
 
 class TreeCacheText : public TreeCacheMeshBase {
-    void* pTextState;
+    void* pNextNoBatch;
     TextMeshProvider MeshProvider;
 
     void getMatrix4F(Matrix4x4<float>* matrix, const Matrix4x4<float>& viewProjection) const
@@ -505,7 +505,7 @@ void TreeCacheText::UpdateTransform(const TreeNode::NodeData* nodeData, const Tr
 {
     __declspec(align(16)) TextTransform transform(t.CullRect);
     updateCulling(nodeData, t, &transform.CullRect, static_cast<TransformFlags>(flags | TF_NeedCull));
-    const Rect<float>& bounds = nodeData->ApproxLocalBounds;
+    const Rect<float>& bounds = nodeData->AproxParentBounds;
     SortParentBounds.SetRect(bounds.x1, bounds.y1, bounds.x2, bounds.y2);
     Flags &= ~CF_HasExpandedBounds;
     ComputeFinalMatrix(t, flags);
@@ -562,15 +562,15 @@ void TreeCacheText::UpdateTransform(const TreeNode::NodeData* nodeData, const Tr
             transform.Matrix.SetScale(scale, scale);
             float key[MeshKey::MaxKeySize];
             const unsigned keyFlags = TextMeshProvider::CalcVectorParams(layer, entry, transform.Matrix, sizeScale,
-                                                                       M, pRenderer, meshFlags, key);
-            MeshKeyManager* keyManager = pRenderer->pMeshKeyManager;
-            const ToleranceParams& tolerance = pRenderer->Tolerances;
+                                                                       M, pRenderer2D, meshFlags, key);
+            MeshKeyManager* keyManager = pRenderer2D->pMeshKeyManager;
+            const ToleranceParams& tolerance = pRenderer2D->Tolerances;
             if (!layer.pMeshKey.IsNull() && layer.pMeshKey->Match(0, flags, key, tolerance))
                 continue;
 
             layer.pMeshKey.Pick(keyManager->CreateMatchingKey(layer.pShape, 0, keyFlags, key, tolerance));
             if (layer.pMeshKey->pMesh.IsNull()) {
-                Mesh* mesh = new (this, Stat_Render_Mesh) Mesh(pRenderer, layer.pMeshKey->GetMeshProvider(),
+                Mesh* mesh = new (this, Stat_Render_Mesh) Mesh(pRenderer2D, layer.pMeshKey->GetMeshProvider(),
                                                               transform.Matrix, 0.0f, 0, meshFlags);
                 layer.pMeshKey->pMesh.Pick(mesh);
             }

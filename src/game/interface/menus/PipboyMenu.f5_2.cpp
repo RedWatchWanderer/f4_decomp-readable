@@ -24,30 +24,30 @@ public:
 
 template <class T> class NiPointer {
 public:
-    NiPointer() : object(nullptr) {}
-    NiPointer(NiPointer&& other) : object(other.object) { other.object = nullptr; }
+    NiPointer() : m_pObject(nullptr) {}
+    NiPointer(NiPointer&& other) : m_pObject(other.m_pObject) { other.m_pObject = nullptr; }
 
     NiPointer& operator=(NiPointer&& other)
     {
         if (this != &other) {
-            if (object)
-                object->DecRefCount();
-            object = other.object;
-            other.object = nullptr;
+            if (m_pObject)
+                m_pObject->DecRefCount();
+            m_pObject = other.m_pObject;
+            other.m_pObject = nullptr;
         }
         return *this;
     }
 
     ~NiPointer()
     {
-        if (object)
-            object->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
 
-    T* get() const { return object; }
+    T* get() const { return m_pObject; }
 
 private:
-    T* object;
+    T* m_pObject;
 };
 
 template <unsigned int IndexBits, unsigned int AgeBits> class BSUntypedPointerHandle {

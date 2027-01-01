@@ -398,11 +398,11 @@ protected:
     template <typename T> friend class hkLocalArray;
 public:
     char pad[0x10];
-    int slabSize;               // 0x10
+    int m_slabSize;               // 0x10
     int pad14;
-    char* current;              // 0x18
-    char* end;                  // 0x20
-    char* firstNonLifoEnd;      // 0x28
+    char* m_cur;              // 0x18
+    char* m_end;                  // 0x20
+    char* m_firstNonLifoEnd;      // 0x28
 };
 
 class hkMemoryAllocator
@@ -445,10 +445,10 @@ hkLocalArray<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> >:
     int bytes = (m_initialCapacity * (int)sizeof(hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>) + 127) & 0xffffff80;
     hkLifoAllocator* allocator = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int aligned = (bytes + 15) & 0xfffffff0;
-    if (bytes > allocator->slabSize || (char*)local + aligned != allocator->current || allocator->firstNonLifoEnd == (char*)local)
+    if (bytes > allocator->m_slabSize || (char*)local + aligned != allocator->m_cur || allocator->m_firstNonLifoEnd == (char*)local)
         allocator->slowBlockFree(local, aligned);
     else
-        allocator->current = (char*)local;
+        allocator->m_cur = (char*)local;
     int flags = m_capacityAndFlags;
     m_size = 0;
     if (flags >= 0)
@@ -678,14 +678,14 @@ struct HashTable;
 
 struct LocalHashSlot
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
 struct LocalHashTable
 {
     int unk00;
     int unk04;
-    int unk08;
+    int m_size;
     uint32_t count;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
@@ -702,7 +702,7 @@ LocalHashSlot* hkArrayBase_hknpIdxRange_reserve(LocalHashTable* table, LocalHash
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -856,25 +856,25 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 struct Element {
     virtual void unk00(int flags);
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_solverStepInfo;
+    uint64_t m_data;
     uint64_t unk20;
     uint64_t unk28;
 };
 
 struct ElementArray {
     Element* data;
-    uint32_t size;
-    uint32_t capacity;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 void hkArrayBase_hknpSolverSchedulerTask_clear(ElementArray* array)
 {
     Element* items = array->data;
-    for (int index = (int)array->size - 1; index >= 0; --index) {
+    for (int index = (int)array->m_size - 1; index >= 0; --index) {
         items[index].unk00(0);
     }
-    array->size = 0;
+    array->m_size = 0;
 }
 
 // @f4 0x1418ff250  Havok/common/base/container/array/hkarray.h:343
@@ -1197,12 +1197,12 @@ public:
 struct hknpIdxRange
 {
     int m_start;
-    int m_count;
+    int m_numElements;
 
     void clear()
     {
         m_start = -1;
-        m_count = 0;
+        m_numElements = 0;
     }
 };
 

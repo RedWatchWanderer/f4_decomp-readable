@@ -122,11 +122,11 @@ public:
 class BSNavmeshObstacleData : public NiRefObject {
 public:
     // Fields +0x10..+0x108: meaning unknown.
-    uint64_t uiUnknown10, uiUnknown18, uiUnknown20, uiUnknown28, uiUnknown30, uiUnknown38, uiUnknown40, uiUnknown48;
+    uint64_t pColObj, spCoverData, uiUnknown20, uiUnknown28, uiUnknown30, uiUnknown38, uiUnknown40, uiUnknown48;
     uint64_t uiUnknown50, uiUnknown58, uiUnknown60, uiUnknown68, uiUnknown70, uiUnknown78, uiUnknown80, uiUnknown88;
     uint64_t uiUnknown90, uiUnknown98, uiUnknownA0, uiUnknownA8, uiUnknownB0, uiUnknownB8, uiUnknownC0, uiUnknownC8;
     uint64_t uiUnknownD0, uiUnknownD8, uiUnknownE0, uiUnknownE8, uiUnknownF0, uiUnknownF8, uiUnknown100, uiUnknown108;
-    uint64_t uiUnknown110; // meaning unknown; compared with the cover's last moved time
+    uint64_t iLastUpdateTime; // meaning unknown; compared with the cover's last moved time
 };
 
 class BSNavmesh {
@@ -186,7 +186,7 @@ bool PathingCoverLocation::CheckDynamicCoverValid(unsigned int aiLastMovedTime)
     if (GetNavMesh(spnavMesh)) {
         NiPointer<BSNavmeshObstacleData> spObstacle;
         if (spnavMesh.pPtr->GetObstacleForTriangle(sTriangle, spObstacle)
-            && spObstacle.m_pObject->uiUnknown110 == aiLastMovedTime)
+            && spObstacle.m_pObject->iLastUpdateTime == aiLastMovedTime)
             return true;
     }
     return false;

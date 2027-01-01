@@ -151,7 +151,7 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct NiPointer {
@@ -161,7 +161,7 @@ struct NiPointer {
         NiRefObject* previous = object;
         if (previous) {
             object = nullptr;
-            if (AtomicDecrement(&previous->refCount) == 0) {
+            if (AtomicDecrement(&previous->m_uiRefCount) == 0) {
                 previous->DeleteThis();
             }
         }
@@ -169,7 +169,7 @@ struct NiPointer {
 
     void Release() {
         NiRefObject* previous = object;
-        if (previous && AtomicDecrement(&previous->refCount) == 0) {
+        if (previous && AtomicDecrement(&previous->m_uiRefCount) == 0) {
             previous->DeleteThis();
         }
     }
@@ -680,7 +680,7 @@ protected:
 
 private:
     BSAnimationGraphManager* spAnimationGraphManager;
-    SimpleAnimationGraphManagerLoadingTask* spAnimationLoadingTask;
+    SimpleAnimationGraphManagerLoadingTask* spLoadingTask;
 };
 
 
@@ -972,13 +972,13 @@ extern "C" int BookMenu_ProcessEvent(void* self, uint8_t* arEventC)
 
 // @f4 0x141259760  game/interface/menus/BookMenu.cpp:820
 namespace ns_BookMenu_SetupAnimEventSinks {
-struct Object;
+struct BSTSmartPointer_BShkbAnimationGraph;
 struct BookMenu;
 struct BShkbAnimationGraph;
 
-struct Object
+struct BSTSmartPointer_BShkbAnimationGraph
 {
-    BShkbAnimationGraph* m0; // +0x0
+    BShkbAnimationGraph* pPtr; // +0x0
 };
 
 struct BookMenu
@@ -995,16 +995,16 @@ struct BShkbAnimationGraph
 
 void BSTEventSource_BSAnimationGraphEvent_RegisterSink(void*, void*, void*);
 
-bool BookMenu_SetupAnimEventSinks(BookMenu* apThis, Object* aspNewGraph)
+bool BookMenu_SetupAnimEventSinks(BookMenu* apThis, BSTSmartPointer_BShkbAnimationGraph* aspNewGraph)
 {
-    if (aspNewGraph->m0 != 0)
+    if (aspNewGraph->pPtr != 0)
     {
         if (((uint8_t*)apThis - 0xe0) != 0)
         {
-            BSTEventSource_BSAnimationGraphEvent_RegisterSink(&aspNewGraph->m0->m68, &apThis->InputEventHandlingEnabled, aspNewGraph->m0);
+            BSTEventSource_BSAnimationGraphEvent_RegisterSink(&aspNewGraph->pPtr->m68, &apThis->InputEventHandlingEnabled, aspNewGraph->pPtr);
             return true;
         }
-        BSTEventSource_BSAnimationGraphEvent_RegisterSink(&aspNewGraph->m0->m68, 0, aspNewGraph->m0);
+        BSTEventSource_BSAnimationGraphEvent_RegisterSink(&aspNewGraph->pPtr->m68, 0, aspNewGraph->pPtr);
         return true;
     }
     return false;
@@ -1157,7 +1157,7 @@ namespace ns_BookMenu_lambda_fdbaee6b_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1169,11 +1169,11 @@ bool BookMenu_lambda_fdbaee6b_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1372,9 +1372,9 @@ void BSResource_RemapTable_dtor()
 // @f4 0x141259e40  bscore/BSTArray.inl:462
 struct Entry18
 {
-	void* pA;
+	void* spGamebryoTexture;
 	void* pB;
-	void* pC;
+	void* TexturePath;
 };
 
 Entry18* BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_operator_index(Entry18** apThis, unsigned int auiIndex)
@@ -1457,19 +1457,19 @@ void BSScaleformExternalTexture_ctor(void* item);
 
 struct Item
 {
-    uint64_t unk00;
+    uint64_t spGamebryoTexture;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t TexturePath;
 };
 
 struct ItemArray
 {
-    Item* items;
+    Item* pBuffer;
 };
 
 void BSTArray_ConstructDefaultItems_BSScaleformExternalTexture(ItemArray* array, uint32_t index, uint32_t count)
 {
-    Item* item = &array->items[index];
+    Item* item = &array->pBuffer[index];
     for (uint32_t i = 0; i < count; ++i)
     {
         if (item != 0)
@@ -1484,19 +1484,19 @@ void BSScaleformExternalTexture_dtor(void* element);
 
 struct Element24
 {
-    uint64_t unk00;
+    uint64_t spGamebryoTexture;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t TexturePath;
 };
 
-struct ElementTable
+struct BSTArray_BSScaleformExternalTexture
 {
-    Element24* items;
+    Element24* pBuffer;
 };
 
-void BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_DestructItems(ElementTable* table, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_DestructItems(BSTArray_BSScaleformExternalTexture* table, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element24* ploc = &table->items[aiStartIndex];
+    Element24* ploc = &table->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         BSScaleformExternalTexture_dtor(ploc);
@@ -1581,7 +1581,7 @@ namespace ns_LocationRotationInterpolator_GetRotation {
 struct LocationRotationInterpolator
 {
     uint8_t unk00[0x18];
-    NiQuaternion rotations[2];
+    NiQuaternion Rotations[2];
     void GetRotation(NiQuaternion& out);
 };
 
@@ -1591,7 +1591,7 @@ void NiQuaternion_Slerp(NiQuaternion* result, float percent, NiQuaternion* from,
 // Interpolates the rotation between the two stored quaternions, at the fraction LocationRotationInterpolator_GetPercent returns.
 void LocationRotationInterpolator::GetRotation(NiQuaternion& arRotation)
 {
-    NiQuaternion_Slerp(&arRotation, LocationRotationInterpolator_GetPercent(this), &rotations[0], &rotations[1]);
+    NiQuaternion_Slerp(&arRotation, LocationRotationInterpolator_GetPercent(this), &Rotations[0], &Rotations[1]);
 }
 }   // namespace ns_LocationRotationInterpolator_GetRotation
 
@@ -1742,10 +1742,10 @@ struct State {
     float unk3c;
     float unk40;
     float unk44;
-    uint32_t unk48;
-    float unk4c;
-    float unk50;
-    bool unk54;
+    uint32_t eType;
+    float fDuration;
+    float fStartTime;
+    bool bFinished;
 };
 
 extern uint64_t appTimer_uiLastTime;
@@ -1785,11 +1785,11 @@ void LocationRotationInterpolator_StartInterpolation(State* state,
     state->unk38 = afOffsetStart;
     state->unk3c = afOffsetEnd;
     state->unk40 = afScaleStart;
-    state->unk48 = aeEaseType;
-    state->unk54 = false;
-    state->unk4c = afDuration;
+    state->eType = aeEaseType;
+    state->bFinished = false;
+    state->fDuration = afDuration;
     state->unk44 = afScaleEnd;
-    state->unk50 = (float)appTimer_uiLastTime;
+    state->fStartTime = (float)appTimer_uiLastTime;
 }
 
 // @f4 0x142ac6480  game/interface/menus/BookMenu.cpp:58

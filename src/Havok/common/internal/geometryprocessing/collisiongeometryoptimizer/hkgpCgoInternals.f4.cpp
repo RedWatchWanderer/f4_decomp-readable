@@ -253,8 +253,8 @@ public:
 	void appendFromGeometry(const hkGeometry& geometry);
 	void computeSets(const EdgeBarrier& barriers);
 
-	hkUint8 unknown040[0x10];
-	hkUint8 unknown050[0x18];
+	hkUint8 m_vMap[0x10];
+	hkUint8 m_eMap[0x18];
 	hkArray<hkUlong> m_invalidTriangles;
 	int m_nakedEdges;
 	hkArray<SetInfos> m_sets;
@@ -529,8 +529,8 @@ struct hkgpCgoInternal : public hkgpCgo
 	hkSortedTree<EdgeInfo*, EdgeInfo, int, 16> m_edgesTree;
 	hkArray<EdgeInfo*> m_invalidEdges;
 	hkArray<Set> m_sets;
-	hkUint8 unknown170[0xA8];
-	hkUint8 unknown218[0x28];
+	hkUint8 m_jobQueue[0xA8];
+	hkUint8 m_lock[0x28];
 
 	void load(hkGeometry* geometry);
 	void reset();
@@ -853,7 +853,7 @@ class hkSortedTree
     Index m_freeNode;
     Index m_root;
     int m_size;
-    hkUint32 m_randomState[5];
+    hkUint32 m_prng[5];
 
 public:
     template <typename Visitor>
@@ -902,14 +902,14 @@ public:
 
 private:
     unsigned char m_meshState[0x120];
-    hkSortedTree<EdgeInfo*, EdgeInfo, int, 16> m_edgeQueue;
+    hkSortedTree<EdgeInfo*, EdgeInfo, int, 16> m_edgesTree;
 };
 
 // src: PC_PDB_2019 0x1419f10a0
 void hkgpCgoInternal::analyze(hkArray<hkgpCgo::ClusterData>& clusters) const
 {
     ErrorCollector collector;
-    m_edgeQueue.traverseMinMax(collector);
+    m_edgesTree.traverseMinMax(collector);
 
     hkArray<int> clusterIds;
     hkGeometryProcessing::generateClusters(collector.m_errors, 0, clusters.getSize(), clusterIds, 512);
@@ -1508,8 +1508,8 @@ struct CgoVertex {
     CgoVertex *m_next, *m_prev;
     hkUlong m_index;
 };
-struct CgoTriangle {
-    CgoTriangle *m_next, *m_prev;
+struct hkgpIndexedMeshDefinitions_Triangle {
+    hkgpIndexedMeshDefinitions_Triangle *m_next, *m_prev;
     CgoVertex *m_vertices[3];
     bool degenerate() const {
         return m_vertices[0] == m_vertices[1] ||
@@ -1520,22 +1520,22 @@ struct CgoTriangle {
     hkUlong m_index;
 };
 struct CgoIterator {
-    CgoTriangle *m_current;
+    hkgpIndexedMeshDefinitions_Triangle *m_current;
     operator const void*() const { return m_current ? this : 0; }
 };
-struct CgoEdge {
-    CgoTriangle *m_triangle;
+struct hkgpIndexedMeshDefinitions_Edge {
+    hkgpIndexedMeshDefinitions_Triangle *m_triangle;
     unsigned m_index;
-    static CgoEdge fromLink(hkUlong link) {
-        CgoEdge edge;
+    static hkgpIndexedMeshDefinitions_Edge fromLink(hkUlong link) {
+        hkgpIndexedMeshDefinitions_Edge edge;
         edge.m_index = static_cast<unsigned>(link & 3);
-        edge.m_triangle = reinterpret_cast<CgoTriangle*>(link & ~hkUlong(3));
+        edge.m_triangle = reinterpret_cast<hkgpIndexedMeshDefinitions_Triangle*>(link & ~hkUlong(3));
         return edge;
     }
     hkUlong encoded() const { return reinterpret_cast<hkUlong>(m_triangle) + m_index; }
 };
 struct hkgpCgoInternal {
-    struct EdgeInfo { CgoEdge m_edge; };
+    struct EdgeInfo { hkgpIndexedMeshDefinitions_Edge m_edge; };
     struct TriangleInfo {
         hkVector4f m_plane;
         EdgeInfo *m_edges[3];
@@ -1543,8 +1543,8 @@ struct hkgpCgoInternal {
         bool m_removed;
     };
     struct HTriangle {
-        CgoTriangle *m_triangle;
-        HTriangle(CgoTriangle *triangle) : m_triangle(triangle) {}
+        hkgpIndexedMeshDefinitions_Triangle *m_triangle;
+        HTriangle(hkgpIndexedMeshDefinitions_Triangle *triangle) : m_triangle(triangle) {}
         bool operator==(const HTriangle& other) const { return m_triangle == other.m_triangle; }
     };
     struct VertexInfo {
@@ -1557,8 +1557,8 @@ struct hkgpCgoInternal {
     };
     struct TriangleList {
         void *m_allocator;
-        CgoTriangle *m_first;
-        int m_size;
+        hkgpIndexedMeshDefinitions_Triangle *m_used;
+        int m_numUsed;
     };
     struct Topology : hkReferencedObject {
         char m_vertices[24];
@@ -1577,9 +1577,9 @@ struct hkgpCgoInternal {
 bool hkgpCgoInternal::checkIntegrity() const
 {
     bool valid = true;
-    CgoIterator iterator = { m_topology.m_triangles.m_first };
+    CgoIterator iterator = { m_topology.m_triangles.m_used };
     for (; iterator; iterator.m_current = iterator.m_current->m_next) {
-        CgoTriangle *triangle = iterator.m_current;
+        hkgpIndexedMeshDefinitions_Triangle *triangle = iterator.m_current;
         if (triangle->degenerate()) {
             {
                 char assertBuf[512];
@@ -1594,9 +1594,9 @@ bool hkgpCgoInternal::checkIntegrity() const
         for (int i = 0; i < 3; ++i) {
             CgoVertex* const& vertexSlot = triangle->m_vertices[i];
             EdgeInfo *edge = info->m_edges[i];
-            CgoEdge current = {triangle, static_cast<unsigned>(i)};
+            hkgpIndexedMeshDefinitions_Edge current = {triangle, static_cast<unsigned>(i)};
             hkUlong link = current.m_triangle->m_links[static_cast<int>(current.m_index)];
-            const CgoEdge linked = CgoEdge::fromLink(link);
+            const hkgpIndexedMeshDefinitions_Edge linked = hkgpIndexedMeshDefinitions_Edge::fromLink(link);
             EdgeInfo *opposite = linked.m_triangle
                 ? m_triangles[static_cast<int>(linked.m_triangle->m_index)].m_edges[static_cast<int>(linked.m_index)]
                 : 0;
@@ -1690,7 +1690,7 @@ struct hkgpJobQueue
 
         int m_id;                              // 08
         int m_multiplicity;                    // 0C
-        hkInplaceArray<int, 8> m_jobIds;       // 10
+        hkInplaceArray<int, 8> m_dependencies;       // 10
     };
 
     // src: RTTI (hkgpJobQueue::Box<JOB>)
@@ -1809,16 +1809,16 @@ struct hkgpCgoInternal
             unsigned m_flagA : 1;
             unsigned m_flagB : 1;
         };
-        hkArray<void*, hkContainerHeapAllocator> m_pointers;   // 0x0
-        hkArray<hkVector4f, hkContainerHeapAllocator> m_vectors;   // 0x10
+        hkArray<void*, hkContainerHeapAllocator> m_ring;   // 0x0
+        hkArray<hkVector4f, hkContainerHeapAllocator> m_planes;   // 0x10
         hkVector4f m_p0;   // 0x20
         hkVector4f m_p1;   // 0x30
         hkVector4f m_p2;   // 0x40
         hkVector4f m_p3;   // 0x50
         hkVector4f m_p4;   // 0x60
-        Flags m_flags;   // 0x70
+        Flags m_action;   // 0x70
         hkVector4f m_p5;   // 0x80
-        hkVector4f m_p6;   // 0x90
+        hkVector4f m_vertex;   // 0x90
     };
     void updateEdge(ProcessConfig& config, EdgeInfo* edge);
 

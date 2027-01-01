@@ -10,7 +10,7 @@ class BSFixedString
 public:
     ~BSFixedString() throw();
 
-    const char* data;
+    const char* pData;
 };
 
 struct CachedErrorMessageBase;
@@ -128,7 +128,7 @@ class BSFixedString
 public:
     ~BSFixedString() throw();
 
-    const char* data;
+    const char* pData;
 };
 
 struct CachedErrorMessageBase;
@@ -241,7 +241,7 @@ namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_2c634954 {
 
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     ~BSFixedString();
 };
 

@@ -44,43 +44,43 @@ protected:
 class BSPCMouseDevice : public BSInputDevice {
 public:
     unsigned char m_f10[0x60];
-    unsigned char m_prevButtons;
-    unsigned char m_curButtons;
-    short m_wheel;
-    int m_dx;
-    int m_dy;
-    int m_cursorX;
-    int m_cursorY;
+    unsigned char byPrevButtonFlags;
+    unsigned char byCurrButtonFlags;
+    short sWheelDelta;
+    int lAccumMouseMoveX;
+    int lAccumMouseMoveY;
+    int uiCurrCursorPosX;
+    int uiCurrCursorPosY;
 
     virtual void Poll(float dt);
 };
 
 void BSPCMouseDevice::Poll(float afPollDelta) {
-    if (m_dx != 0 || m_dy != 0) {
-        BSTSingletonSDMBase_pinstanceS_BSInputEventQueue->AddMouseMoveEvent(m_deviceId, m_dx, m_dy);
+    if (lAccumMouseMoveX != 0 || lAccumMouseMoveY != 0) {
+        BSTSingletonSDMBase_pinstanceS_BSInputEventQueue->AddMouseMoveEvent(m_deviceId, lAccumMouseMoveX, lAccumMouseMoveY);
     }
     unsigned int mask = 1;
     for (int ibuttonCt = 0; ibuttonCt < 5; ++ibuttonCt) {
-        bool down = (m_prevButtons & mask) != 0;
-        bool cur = (m_curButtons & mask) != 0;
+        bool down = (byPrevButtonFlags & mask) != 0;
+        bool cur = (byCurrButtonFlags & mask) != 0;
         if (down || cur) {
             CreateButtonEvent(ibuttonCt, afPollDelta, down, cur);
         }
         mask = (mask << 1) | (mask >> 31);
     }
-    if (m_wheel != 0) {
-        CreateButtonEvent(m_wheel > 0 ? 0x800 : 0x900, afPollDelta, 0.0f, (float)m_wheel);
-        CreateButtonEvent(m_wheel > 0 ? 0x800 : 0x900, afPollDelta, (float)m_wheel, 0.0f);
+    if (sWheelDelta != 0) {
+        CreateButtonEvent(sWheelDelta > 0 ? 0x800 : 0x900, afPollDelta, 0.0f, (float)sWheelDelta);
+        CreateButtonEvent(sWheelDelta > 0 ? 0x800 : 0x900, afPollDelta, (float)sWheelDelta, 0.0f);
     }
-    if (m_cursorX != -1 && m_cursorY != -1) {
-        BSTSingletonSDMBase_pinstanceS_BSInputEventQueue->AddCursorMoveEvent(m_deviceId, m_cursorX, m_cursorY);
+    if (uiCurrCursorPosX != -1 && uiCurrCursorPosY != -1) {
+        BSTSingletonSDMBase_pinstanceS_BSInputEventQueue->AddCursorMoveEvent(m_deviceId, uiCurrCursorPosX, uiCurrCursorPosY);
     }
-    m_wheel = 0;
-    m_dx = 0;
-    m_dy = 0;
-    m_cursorX = -1;
-    m_cursorY = -1;
-    m_prevButtons = m_curButtons;
+    sWheelDelta = 0;
+    lAccumMouseMoveX = 0;
+    lAccumMouseMoveY = 0;
+    uiCurrCursorPosX = -1;
+    uiCurrCursorPosY = -1;
+    byPrevButtonFlags = byCurrButtonFlags;
 }
 }   // namespace ns_BSPCMouseDevice_Poll
 
@@ -98,19 +98,19 @@ struct Slot {
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t DeviceButtons_pTerminator;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t DeviceButtons_pTable;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t ButtonNameIDMap_pTerminator;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t ButtonNameIDMap_pTable;
     void*    object; // 0x70
-    uint32_t count;  // 0x78
-    uint32_t id1;    // 0x7c
-    uint32_t id2;    // 0x80
+    uint32_t lAccumMouseMoveY;  // 0x78
+    uint32_t uiCurrCursorPosX;    // 0x7c
+    uint32_t uiCurrCursorPosY;    // 0x80
 
     void BSPCMouseDevice_ClearInputState();
 };
@@ -118,9 +118,9 @@ struct Slot {
 void Slot::BSPCMouseDevice_ClearInputState()
 {
     object = 0;
-    id1 = 0xffffffff;
-    id2 = 0xffffffff;
-    memset(&count, 0, 4);
+    uiCurrCursorPosX = 0xffffffff;
+    uiCurrCursorPosY = 0xffffffff;
+    memset(&lAccumMouseMoveY, 0, 4);
 }
 
 // @f4 0x141b2f500  bsdevices/pc/BSPCMouseDevice.cpp:63
@@ -139,10 +139,10 @@ struct Event
 struct State
 {
     char pad00[0x71];
-    uint8_t bits;       // 0x71
-    uint16_t current;   // 0x72
-    int32_t x;          // 0x74
-    int32_t y;          // 0x78
+    uint8_t byCurrButtonFlags;       // 0x71
+    uint16_t sWheelDelta;   // 0x72
+    int32_t lAccumMouseMoveX;          // 0x74
+    int32_t lAccumMouseMoveY;          // 0x78
 
     void BSPCMouseDevice_ProcessWinPCRawInput(Event* e);
 };
@@ -150,31 +150,31 @@ struct State
 void State::BSPCMouseDevice_ProcessWinPCRawInput(Event* e)
 {
     if (e->flags & 1)
-        bits |= 1;
+        byCurrButtonFlags |= 1;
     if (e->flags & 2)
-        bits &= ~1;
+        byCurrButtonFlags &= ~1;
     if (e->flags & 4)
-        bits |= 2;
+        byCurrButtonFlags |= 2;
     if (e->flags & 8)
-        bits &= ~2;
+        byCurrButtonFlags &= ~2;
     if (e->flags & 0x10)
-        bits |= 4;
+        byCurrButtonFlags |= 4;
     if (e->flags & 0x20)
-        bits &= ~4;
+        byCurrButtonFlags &= ~4;
     if (e->flags & 0x40)
-        bits |= 8;
+        byCurrButtonFlags |= 8;
     if (e->flags & 0x80)
-        bits &= ~8;
+        byCurrButtonFlags &= ~8;
     if (e->flags & 0x100)
-        bits |= 0x10;
+        byCurrButtonFlags |= 0x10;
     if (e->flags & 0x200)
-        bits &= ~0x10;
+        byCurrButtonFlags &= ~0x10;
     if (e->flags == 0x400)
-        current = e->value;
+        sWheelDelta = e->value;
     if (e->type == 0)
     {
-        x += e->dx;
-        y += e->dy;
+        lAccumMouseMoveX += e->dx;
+        lAccumMouseMoveY += e->dy;
     }
 }
 

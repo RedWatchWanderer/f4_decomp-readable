@@ -178,19 +178,19 @@ void SWFToCodeFunctionHandler_Call(ButtonBarMenu* object)
 namespace ns_SWFToCodeFunctionHandler_MapCodeMethodToASFunction {
 class SWFToCodeFunctionHandler;
 struct Value {
-    void* data;
-    uint32_t flags;
-    void* owner;
+    void* pObjectInterface;
+    uint32_t Type;
+    void* mValue;
 
     bool IsHeapAllocated() const
     {
-        return (flags >> 6) & 1;
+        return (Type >> 6) & 1;
     }
 
     Value()
-        : data(0)
+        : pObjectInterface(0)
     {
-        flags = 0;
+        Type = 0;
     }
 };
 
@@ -210,7 +210,7 @@ void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(SWFToCodeFunctionHandler
         Scaleform_GFx_Movie_CreateFunction(nsSWFFunctionHandler_spMovie, &tempFuncVal, source, aiFuncID);
         Scaleform_GFx_Value_ObjectInterface_SetMember(nsSWFFunctionHandler_CodeObj, nsSWFFunctionHandler_CodeObj_mValue_IValue, astrFuncName, &tempFuncVal, (nsSWFFunctionHandler_CodeObj_Type & 0x8f) == 10);
         if (tempFuncVal.IsHeapAllocated())
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(tempFuncVal.data, &tempFuncVal, tempFuncVal.owner);
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(tempFuncVal.pObjectInterface, &tempFuncVal, tempFuncVal.mValue);
     }
 }
 }   // namespace ns_SWFToCodeFunctionHandler_MapCodeMethodToASFunction

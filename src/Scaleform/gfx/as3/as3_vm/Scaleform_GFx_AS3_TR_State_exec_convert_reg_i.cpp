@@ -553,10 +553,10 @@ namespace Scaleform
             class VMAbcFile
             {
             public:
-                VM& GetVM() const { return *pVM; }
+                VM& GetVM() const { return *VMRef; }
 
                 char unk00[0x28];
-                VM* pVM;
+                VM* VMRef;
             };
 
             namespace TR
@@ -579,7 +579,7 @@ namespace Scaleform
 
             public:
                 void* unk00[4];
-                TR::MethodContext* pContext;
+                TR::MethodContext* CF;
             };
 
             namespace TR
@@ -591,7 +591,7 @@ namespace Scaleform
                     void exec_convert_reg_i(unsigned long index);
 
                     Tracer& GetTracer() const { return *pTracer; }
-                    VMAbcFile& GetFile() const { return *GetTracer().pContext->pFile; }
+                    VMAbcFile& GetFile() const { return *GetTracer().CF->pFile; }
                     VM& GetVM() const { return GetFile().GetVM(); }
                     void ConvertOpTo(InstanceTraits::Traits& tr) { OpStack.Back().Assign(Value(tr)); }
 

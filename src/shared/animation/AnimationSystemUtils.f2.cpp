@@ -35,12 +35,12 @@ public:
 
 template <class T> class BSScrapArray {
 public:
-  void *pHeap;
-  T *pData;
+  void *pScrapHeap;
+  T *pBuffer;
   unsigned __int64 uiCapacity;
-  unsigned int uiSize;
-  const T &operator[](unsigned int auiIndex) const { return pData[auiIndex]; }
-  unsigned int size() const { return uiSize; }
+  unsigned int iSize;
+  const T &operator[](unsigned int auiIndex) const { return pBuffer[auiIndex]; }
+  unsigned int size() const { return iSize; }
 };
 
 extern const float real_b4000000;
@@ -74,7 +74,7 @@ bool GetTimesForClipDataFromEvent(const BSScrapArray<UtilsClipData> &arClipData,
     if (arClipData[i].pClip && (pBound = arClipData[i].pBound) != 0) {
       timeOfClipGeneratorEvent = FLT_MAX;
       timeOfBoundAnimationEvent = FLT_MAX;
-      const UtilsClipData *pClipData = arClipData.pData;
+      const UtilsClipData *pClipData = arClipData.pBuffer;
       bool bClipEvent = pClipData[i].pClip->GetClipGeneratorEvent(
           arEventName, pBound->fDuration, timeOfClipGeneratorEvent);
       bool bBoundEvent = arClipData[i].pBound->GetBoundAnimationEvent(
@@ -113,8 +113,8 @@ namespace ns_AnimationSystemUtils_GetAnimationEndTime {
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pScrapHeap;
-    void* pData;
-    uint32_t uiCapacity;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 // src: PC_PDB_2019 (BSScrapArray<T> : BSTArray<T, BSScrapArrayAllocator>)
@@ -122,10 +122,10 @@ template <class T>
 class BSScrapArray {
 public:
     BSScrapArrayAllocator kAllocator;
-    uint32_t uiSize;
+    uint32_t iSize;
 
-    uint32_t size() const { return uiSize; }
-    const T& operator[](uint32_t i) const { return static_cast<const T*>(kAllocator.pData)[i]; }
+    uint32_t size() const { return iSize; }
+    const T& operator[](uint32_t i) const { return static_cast<const T*>(kAllocator.pBuffer)[i]; }
 };
 
 namespace AnimationSystemUtils {
@@ -218,7 +218,7 @@ struct ClipArena : ChunkQueue<WeightedClipData> {
 class BSAnimationGraphManager {
 public:
   virtual ~BSAnimationGraphManager();
-  long references;
+  long uiRefCount;
 };
 class GraphHolder {
 public:
@@ -234,15 +234,15 @@ public:
 };
 struct ClipGeneratorData {
   char data[12];
-  float startTime;
+  float CropStartTime;
 };
 struct AnimationData {
   char data[48];
-  float duration;
+  float Duration;
 };
 struct AnimationClipData {
-  ClipGeneratorData *clip;
-  AnimationData *animation;
+  ClipGeneratorData *pClipData;
+  AnimationData *pAnimData;
 };
 extern AnimationClipDataSingleton *BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
 extern bool BSAnimationGraphManager_QueryAnimations(BSAnimationGraphManager const *, float, ClipArena &,
@@ -261,13 +261,13 @@ float GetAnimationMaxDuration(const TESObjectREFR &arObjectToCheck) {
     if (BSAnimationGraphManager_QueryAnimations(spgraphManager, 0.f, clipsA, -1)) {
       for (const WeightedClipData &entry : clipsA) {
         AnimationClipData clipData;
-        clipData.clip = 0;
-        clipData.animation = 0;
+        clipData.pClipData = 0;
+        clipData.pAnimData = 0;
         if (AnimationClipDataSingleton_GetClipInformation(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton, entry.subgraph, entry.clipName,
                           clipData) &&
-            clipData.animation && clipData.clip) {
+            clipData.pAnimData && clipData.pClipData) {
           float length =
-              clipData.animation->duration - clipData.clip->startTime;
+              clipData.pAnimData->Duration - clipData.pClipData->CropStartTime;
           float speed = fabsf(entry.playbackSpeed);
           if (speed > FLT_EPSILON)
             length /= speed;
@@ -279,7 +279,7 @@ float GetAnimationMaxDuration(const TESObjectREFR &arObjectToCheck) {
     clipsA.BSTObjectArena_dtor_AnimationGraphData();
   }
   BSAnimationGraphManager *held = spgraphManager;
-  if (held && !_InterlockedDecrement(&held->references))
+  if (held && !_InterlockedDecrement(&held->uiRefCount))
     delete held;
   return duration;
 }
@@ -320,7 +320,7 @@ public:
 struct ClipGeneratorData
 {
     uint8_t unknown000[0xC];
-    float fStartTime;
+    float CropStartTime;
 };
 
 struct BoundAnimationData
@@ -363,8 +363,8 @@ namespace AnimationSystemUtils
         float LocalTime(float time) const
         {
             if (fPlaybackSpeed > 0.0f)
-                return (time - pClipData->fStartTime) / fPlaybackSpeed;
-            return (time - pAnimData->fDuration + pClipData->fStartTime) / fPlaybackSpeed;
+                return (time - pClipData->CropStartTime) / fPlaybackSpeed;
+            return (time - pAnimData->fDuration + pClipData->CropStartTime) / fPlaybackSpeed;
         }
     };
 
@@ -471,14 +471,14 @@ struct Object
 {
     virtual ~Object(); // slot 0
 
-    volatile long refCount; // 0x08
+    volatile long uiRefCount; // 0x08
 };
 
 // src: reasoned (the item looked at; its value at 0x48)
 struct Item
 {
     uint8_t unk00[0x48];
-    float   value; // 0x48
+    float   fDuration; // 0x48
 };
 
 void BSAnimationGraphManager_VisitActiveGraph_GetSyncInfoFunctor(Object* object, Item*** item); // updates the item through the object
@@ -506,10 +506,10 @@ bool Source::AnimationSystemUtils_GetActiveSyncInfo(Item* item)
         Item* current = item;
         Item** pointer = &current;
         BSAnimationGraphManager_VisitActiveGraph_GetSyncInfoFunctor(object, &pointer);
-        positive = current->value > 0.0f;
+        positive = current->fDuration > 0.0f;
     }
     Object* held = object;
-    if (held && _InterlockedDecrement(&held->refCount) == 0)
+    if (held && _InterlockedDecrement(&held->uiRefCount) == 0)
     {
         delete held;
     }
@@ -528,7 +528,7 @@ enum SyncPointTypes : unsigned;
 template <class T, class A, unsigned N> class BSTObjectArena : public A {
   public:
     struct Page {
-        T Data[N];
+        T cBuffer[N];
         Page *pNext;
     };
     struct Iterator {
@@ -539,10 +539,10 @@ template <class T, class A, unsigned N> class BSTObjectArena : public A {
         bool operator!=(const Iterator &arOther) const { return pEntry != arOther.pEntry; }
         Iterator &operator++() {
             ++pEntry;
-            if (pEntry >= pPage->Data + N) {
+            if (pEntry >= pPage->cBuffer + N) {
                 pPage = pPage->pNext;
                 if (pPage)
-                    pEntry = pPage->Data;
+                    pEntry = pPage->cBuffer;
             }
             return *this;
         }
@@ -558,10 +558,10 @@ template <class T, class A, unsigned N> class BSTObjectArena : public A {
     Iterator end() const {
         T *value = pCurrAddPos;
         Page *page = pCurr;
-        if (page && value >= page->Data + N) {
+        if (page && value >= page->cBuffer + N) {
             page = page->pNext;
             if (page)
-                value = page->Data;
+                value = page->cBuffer;
         }
         return Iterator(value, 0);
     }

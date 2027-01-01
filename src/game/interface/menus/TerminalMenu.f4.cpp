@@ -73,7 +73,7 @@ public:
     ~BSFixedString();
     BSFixedString& operator=(const BSFixedString& rhs);
 
-    const char* data;
+    const char* pData;
 };
 
 namespace InterfaceStrings
@@ -242,16 +242,16 @@ template <class T>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : ptr(nullptr) {}
+    BSTSmartPointer() : pPtr(nullptr) {}
 
     BSTSmartPointer& operator=(T* rhs)
     {
-        T* oldPtr = ptr;
+        T* oldPtr = pPtr;
         if (rhs != oldPtr) {
             if (rhs) {
                 _InterlockedIncrement(&rhs->refCount);
             }
-            ptr = rhs;
+            pPtr = rhs;
             if (oldPtr && _InterlockedDecrement(&oldPtr->refCount) == 0) {
                 delete oldPtr;
             }
@@ -259,7 +259,7 @@ public:
         return *this;
     }
 
-    T* ptr;
+    T* pPtr;
 };
 
 class TLSValueScope
@@ -282,35 +282,35 @@ public:
     Scaleform::GFx::Value menuList;          // 140
     Scaleform::GFx::Value imageHolder;       // 160
     Scaleform::GFx::Value buttonHintBar;     // 180
-    BSTArray<void*> menuItems;               // 1A0
-    BSTArray<void*> bodyItems;               // 1B8
-    BSTArray<void*> holotapes;               // 1D0
+    BSTArray<void*> MenuItemList;               // 1A0
+    BSTArray<void*> CulledObjectsA;               // 1B8
+    BSTArray<void*> HistoryA;               // 1D0
     char pad1E8[0x1F4 - 0x1E8];
-    uint32_t value1F4;                       // 1F4
-    uint32_t value1F8;                       // 1F8
-    uint32_t value1FC;                       // 1FC
-    const char* pageText;                    // 200
+    uint32_t LastSelectionMap_uiSize;                       // 1F4
+    uint32_t LastSelectionMap_uiFree;                       // 1F8
+    uint32_t LastSelectionMap_uiLastFree;                       // 1FC
+    const char* LastSelectionMap_pTerminator;                    // 200
     char pad208[0x210 - 0x208];
-    void* value210;                          // 210
-    BSTSmartPointer<TerminalRunResultsCallback> spRunResultsCallback;  // 218
-    BSScaleformExternalTexture imageTexture;  // 220
-    uint32_t value238;                       // 238
+    void* LastSelectionMap_pTable;                          // 210
+    BSTSmartPointer<TerminalRunResultsCallback> spTerminalRunResultsCallback;  // 218
+    BSScaleformExternalTexture DisplayImage;  // 220
+    uint32_t hCharScrollLoop_iSoundID;                       // 238
     uint16_t value23C;                       // 23C
-    uint32_t value240;                       // 240
-    void* value248;                          // 248
-    void* value250;                          // 250
-    void* value258;                          // 258
+    uint32_t eMode;                       // 240
+    void* uiSoundMark;                          // 248
+    void* uiResponseTextTimeout;                          // 250
+    void* uiLoginTextTimeout;                          // 258
     uint16_t value260;                       // 260
-    uint8_t value262;                        // 262
+    uint8_t AutoLoadHolotape;                        // 262
 };
 
 // src: PC_PDB_2019 0x140bc6dd0
 TerminalMenu::TerminalMenu(const UIMessage&)
-    : value1F4(0), value1F8(0), value1FC(0), pageText(BSTScatterTableKernel_deadbeef_4), value210(nullptr), value238(0xFFFFFFFF), value23C(0), value240(0), value248(nullptr),
-      value250(nullptr), value258(nullptr), value260(0), value262(0)
+    : LastSelectionMap_uiSize(0), LastSelectionMap_uiFree(0), LastSelectionMap_uiLastFree(0), LastSelectionMap_pTerminator(BSTScatterTableKernel_deadbeef_4), LastSelectionMap_pTable(nullptr), hCharScrollLoop_iSoundID(0xFFFFFFFF), value23C(0), eMode(0), uiSoundMark(nullptr),
+      uiResponseTextTimeout(nullptr), uiLoginTextTimeout(nullptr), value260(0), AutoLoadHolotape(0)
 {
     customRendererName = InterfaceStrings::QTerminalMenu();
-    spRunResultsCallback = new TerminalRunResultsCallback();
+    spTerminalRunResultsCallback = new TerminalRunResultsCallback();
     TerminalMenuUtils_pHolotapeMovie = nullptr;
     menuFlags |= 0x8008409;
     BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::ICID_TERMINAL);
@@ -1314,17 +1314,17 @@ public:
 
 template <class Char, int StaticSize, class Policy> class BSStringT {
 public:
-    explicit BSStringT(const Char* text) : data(0), length(0), capacity(0) { Set(text); }
-    ~BSStringT() { Policy::Free(data); }
+    explicit BSStringT(const Char* text) : pString(0), sLen(0), sMaxLen(0) { Set(text); }
+    ~BSStringT() { Policy::Free(pString); }
 
     bool Set(const Char* text, size_t length = 0);
-    size_t QLength() const { return length == 0xffff ? static_cast<unsigned int>(strlen(data)) : length; }
-    const Char* c_str() const { return data ? data : ""; }
+    size_t QLength() const { return sLen == 0xffff ? static_cast<unsigned int>(strlen(pString)) : sLen; }
+    const Char* c_str() const { return pString ? pString : ""; }
 
 private:
-    Char* data;
-    uint16_t length;
-    uint16_t capacity;
+    Char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 };
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
@@ -1351,25 +1351,25 @@ template <> inline ExtraTextDisplayData* ExtraDataList::GetByType<ExtraTextDispl
 class TESObjectREFR {
 public:
     void DecRefCount() { handleRef.DecRefCount(); }
-    const ExtraDataList* GetExtraList() const { return extraData; }
+    const ExtraDataList* GetExtraList() const { return spExtraList; }
 
     char formComponents[0x20];
     BSHandleRefObject handleRef;
     char referenceComponents[0xd0];
-    ExtraDataList* extraData;
+    ExtraDataList* spExtraList;
 };
 
 // Pointer layout used by the handle manager. Callers release acquired references.
 template <class T> class NiPointer {
 public:
-    NiPointer() : pointer(0) {}
+    NiPointer() : m_pObject(0) {}
 
-    T* get() const { return pointer; }
-    operator T*() const { return pointer; }
-    T* operator->() const { return pointer; }
+    T* get() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
 
 private:
-    T* pointer;
+    T* m_pObject;
 };
 
 template <unsigned int IndexBits, unsigned int AgeBits> class BSUntypedPointerHandle {
@@ -1410,8 +1410,8 @@ public:
         void ObjectRelease(Value* value, void* object);
     };
 
-    Value(bool value) : objectInterface(0), type(kBoolean) { data.boolean = value; }
-    Value(const char* value) : objectInterface(0), type(kString) { data.string = value; }
+    Value(bool value) : pObjectInterface(0), type(kBoolean) { mValue.boolean = value; }
+    Value(const char* value) : pObjectInterface(0), type(kString) { mValue.string = value; }
     ~Value()
     {
         if (IsManagedValue())
@@ -1422,11 +1422,11 @@ public:
     const Value& operator=(const Value& rhs);
     bool Invoke(const char* method, Value* result, const Value* args, uint64_t count) const
     {
-        return objectInterface->Invoke(data.object, result, method, args, count, IsDisplayObject());
+        return pObjectInterface->Invoke(mValue.object, result, method, args, count, IsDisplayObject());
     }
     bool SetMember(const char* name, const Value& value) const
     {
-        return objectInterface->SetMember(data.object, name, value, IsDisplayObject());
+        return pObjectInterface->SetMember(mValue.object, name, value, IsDisplayObject());
     }
 
 protected:
@@ -1434,20 +1434,20 @@ protected:
     bool IsManagedValue() const { return ((type >> 6) & 1) != 0; }
     void ReleaseManagedValue()
     {
-        objectInterface->ObjectRelease(this, data.object);
-        objectInterface = 0;
+        pObjectInterface->ObjectRelease(this, mValue.object);
+        pObjectInterface = 0;
     }
 
 private:
     enum Type : unsigned int { kUndefined = 0, kBoolean = 2, kString = 6, kDisplayObject = 10, kTypeMask = 0x8f };
-    ObjectInterface* objectInterface;
+    ObjectInterface* pObjectInterface;
     Type type;
     union {
         void* object;
         bool boolean;
         const char* string;
-    } data;
-    uint64_t auxiliary;
+    } mValue;
+    uint64_t DataAux;
 };
 }
 }
@@ -1457,7 +1457,7 @@ class BGSNote {
 public:
     enum Type { kAudio = 1, kProgram = 3 };
     char formComponents[0x100];
-    uint8_t type;
+    uint8_t cType;
 };
 
 class PlayerCharacter {
@@ -1620,15 +1620,15 @@ private:
     };
 
     char menuInterfaces[0x20];
-    Scaleform::GFx::Value root;
+    Scaleform::GFx::Value MenuObj;
     char menuMovieState[0x160];
-    BSTArray<ListItem> menuItems;
-    char responseHistory[0x18];
-    BSTArray<BGSTerminal*> terminalHistory;
+    BSTArray<ListItem> MenuItemList;
+    char CulledObjectsA[0x18];
+    BSTArray<BGSTerminal*> HistoryA;
     char actionState[0x58];
-    Mode mode;
+    Mode eMode;
     char timers[0x1e];
-    bool skipProgramLoadDelay;
+    bool AutoLoadHolotape;
 };
 
 // src: terminal menu symbol, corroborated by the mode transitions
@@ -1636,15 +1636,15 @@ void TerminalMenu::SetMode(Mode nextMode)
 {
     switch (nextMode) {
     case kMenu:
-        switch (mode) {
+        switch (eMode) {
         case kMenu:
         case kWaitingForResponse: {
-            const unsigned int itemCount = menuItems.QSize();
+            const unsigned int itemCount = MenuItemList.QSize();
             if (GetSelectedIndex() < itemCount) {
-                const BGSTerminal::MenuItem* item = menuItems[GetSelectedIndex()].item;
+                const BGSTerminal::MenuItem* item = MenuItemList[GetSelectedIndex()].item;
                 if ((item->flags & BGSTerminal::MenuItem::kSubmenu) && item->submenu) {
                     BGSTerminal* submenu = item->submenu;
-                    terminalHistory.Add(TerminalMenuUtils_pTerminalObj);
+                    HistoryA.Add(TerminalMenuUtils_pTerminalObj);
                     TerminalMenuUtils_pTerminalObj = submenu;
                     PopulateList();
                 } else if (item->flags & BGSTerminal::MenuItem::kReturnToTop) {
@@ -1653,7 +1653,7 @@ void TerminalMenu::SetMode(Mode nextMode)
                         queue->AddMessage(InterfaceStrings::QTerminalMenu(), kHide);
                     } else {
                         TerminalMenuUtils_pTerminalObj = TerminalMenuUtils::GetTopLevel();
-                        terminalHistory.Clear();
+                        HistoryA.Clear();
                         PopulateList();
                     }
                 } else if (item->flags & BGSTerminal::MenuItem::kRefreshList) {
@@ -1666,10 +1666,10 @@ void TerminalMenu::SetMode(Mode nextMode)
         case kHacking:
         case kLogin:
         case kHolotape:
-            switch (mode) {
+            switch (eMode) {
             case kHacking: {
                 Scaleform::GFx::Value displayMode(false);
-                root.Invoke("SetDisplayMode", 0, &displayMode, 1);
+                MenuObj.Invoke("SetDisplayMode", 0, &displayMode, 1);
                 break;
             }
             case kLogin:
@@ -1690,9 +1690,9 @@ void TerminalMenu::SetMode(Mode nextMode)
         }
         break;
     case kText: {
-        const unsigned int itemCount = menuItems.QSize();
+        const unsigned int itemCount = MenuItemList.QSize();
         if (GetSelectedIndex() < itemCount) {
-            const BGSTerminal::MenuItem* item = menuItems[GetSelectedIndex()].item;
+            const BGSTerminal::MenuItem* item = MenuItemList[GetSelectedIndex()].item;
             if ((item->flags & BGSTerminal::MenuItem::kDisplayText) && item->text) {
                 const char* pdisplayText = GetTextAfterLocalizationId(*item->text);
                 if (pdisplayText) {
@@ -1706,9 +1706,9 @@ void TerminalMenu::SetMode(Mode nextMode)
         break;
     }
     case kImage: {
-        const unsigned int itemCount = menuItems.QSize();
+        const unsigned int itemCount = MenuItemList.QSize();
         if (GetSelectedIndex() < itemCount) {
-            const BGSTerminal::MenuItem* item = menuItems[GetSelectedIndex()].item;
+            const BGSTerminal::MenuItem* item = MenuItemList[GetSelectedIndex()].item;
             if ((item->flags & BGSTerminal::MenuItem::kDisplayImage) && item->image) {
                 SetDisplayImage(item->image->QTexturePath());
                 ActivateList(false);
@@ -1720,14 +1720,14 @@ void TerminalMenu::SetMode(Mode nextMode)
         ActivateList(false);
         break;
     case kHacking:
-        root.SetMember("welcomeText", sTerminalPasswordRequired_uValue_str);
+        MenuObj.SetMember("welcomeText", sTerminalPasswordRequired_uValue_str);
         ActivateList(false);
         HackingGame_pmenu = this;
-        HackingGame_TerminalMenuObj = root;
+        HackingGame_TerminalMenuObj = MenuObj;
         HackingGame::GenerateGameBoard();
         {
             Scaleform::GFx::Value displayMode(true);
-            root.Invoke("SetDisplayMode", 0, &displayMode, 1);
+            MenuObj.Invoke("SetDisplayMode", 0, &displayMode, 1);
         }
         SetDisplayText(HackingGame_strGameBoard.c_str());
         break;
@@ -1737,18 +1737,18 @@ void TerminalMenu::SetMode(Mode nextMode)
         unsigned short uniqueID = 0;
         BGSNote* tape = TerminalMenuUtils::GetCurrentHolotape(hcurrentHolotapeOriginalRef, uicurrentHolotapeBaseID, uniqueID);
         if (tape) {
-            if (tape->type == BGSNote::kAudio && pPlayer_2->IsHolotapePlaying(tape)) {
+            if (tape->cType == BGSNote::kAudio && pPlayer_2->IsHolotapePlaying(tape)) {
                 TerminalMenuUtils_holotapeMenuItemHandler.SetString(pPlayer_2->PauseHolotape(tape) ? sStopTape_uValue_str : sPlayTape_uValue_str);
                 nextMode = kMenu;
             } else {
-                if (tape->type == BGSNote::kProgram && TerminalMenuUtils_pTerminalObj)
-                    terminalHistory.Add(TerminalMenuUtils_pTerminalObj);
+                if (tape->cType == BGSNote::kProgram && TerminalMenuUtils_pTerminalObj)
+                    HistoryA.Add(TerminalMenuUtils_pTerminalObj);
                 UIUtils::PlayMenuSound("UITerminalHolotapeProgramLoad");
                 SetElementVisibility(kHeader, false);
                 SetElementVisibility(kWelcome, false);
                 SetElementVisibility(TME_DISPLAY_TEXT, false);
                 ActivateList(false);
-                SetResponseText(sPleaseWaitHolotape_uValue_str, skipProgramLoadDelay ? 0 : 2000);
+                SetResponseText(sPleaseWaitHolotape_uValue_str, AutoLoadHolotape ? 0 : 2000);
                 TESObjectREFR* tapeRef = hcurrentHolotapeOriginalRef.Acquire();
                 TESObjectREFR_Events::SendHolotapePlay(tapeRef, TerminalMenuUtils_spTerminalRef.get(), uicurrentHolotapeBaseID, uniqueID);
                 if (tapeRef)
@@ -1767,7 +1767,7 @@ void TerminalMenu::SetMode(Mode nextMode)
     }
 
     if (nextMode < kModeCount) {
-        mode = nextMode;
+        eMode = nextMode;
         UpdateBackButtonText();
     }
 }

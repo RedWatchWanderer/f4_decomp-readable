@@ -425,34 +425,34 @@ struct Record
     unsigned __int64 unk08;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
+    unsigned __int64 m_extractedMotion;
+    unsigned __int64 m_annotationTracks_m_data;
     unsigned __int64 unk30;
-    unsigned __int64 unk38;
+    unsigned __int64 m_dynamicTranslations_m_data;
     unsigned __int64 unk40;
-    unsigned __int64 unk48;
+    unsigned __int64 m_staticTranslations_m_data;
     unsigned __int64 unk50;
-    unsigned __int64 unk58;
+    unsigned __int64 m_translationTypeAndOffsets_m_data;
     unsigned __int64 unk60;
-    unsigned __int64 unk68;
+    unsigned __int64 m_dynamicRotations_m_data;
     unsigned __int64 unk70;
-    unsigned __int64 unk78;
+    unsigned __int64 m_staticRotations_m_data;
     unsigned __int64 unk80;
-    unsigned __int64 unk88;
+    unsigned __int64 m_rotationTypeAndOffsets_m_data;
     unsigned __int64 unk90;
-    unsigned __int64 unk98;
+    unsigned __int64 m_dynamicScales_m_data;
     unsigned __int64 unka0;
-    unsigned __int64 unka8;
+    unsigned __int64 m_staticScales_m_data;
     unsigned __int64 unkb0;
-    unsigned __int64 unkb8;
+    unsigned __int64 m_scaleTypeAndOffsets_m_data;
     unsigned __int64 unkc0;
-    unsigned __int64 unkc8;
+    unsigned __int64 m_floats_m_data;
     unsigned __int64 unkd0;
-    int value;
+    int m_numFrames;
 };
 int hkaLosslessCompressedAnimation_getNumOriginalFrames(const Record* record)
 {
-    return record->value;
+    return record->m_numFrames;
 }
 
 // @f4 0x141fa34e0  Havok/animation/animation/animation/lossless/hkaLosslessAnimation.cpp:284
@@ -855,12 +855,12 @@ void hkaLosslessCompressedAnimation::setType(uint64_t* typeAndOffset, int track,
 // @f4 0x141fa3970  Havok/common/base/container/array/hkarray.inl:20
 struct Table
 {
-    void* data;
+    void* m_data;
 };
 
 void* hkArrayBase_hkQuaternionf_operator_index(Table* table, int32_t index)
 {
-    return (uint8_t*)table->data + (int64_t)index * 16;
+    return (uint8_t*)table->m_data + (int64_t)index * 16;
 }
 
 // @f4 0x141fa3980  Havok/common/base/container/array/hkarray.inl:274
@@ -868,22 +868,22 @@ struct Object;
 
 struct Object
 {
-    void* m0;
-    int m8;
-    int mc;
+    void* m_data;
+    int m_size;
+    int m_capacityAndFlags;
 };
 
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
 void hkArrayBase_hkQuaternionf_pushBack(Object* apArg1, void* apArg2, __m128 aArg3)
 {
-    if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
+    if (apArg1->m_size == (apArg1->m_capacityAndFlags & 0x3fffffff))
     {
         hkArrayUtil_reserveMore(apArg2, apArg1, 0x10);
     }
-    void* value2 = (uint8_t*)apArg1->m0 + ((__int64)apArg1->m8 * 16);
+    void* value2 = (uint8_t*)apArg1->m_data + ((__int64)apArg1->m_size * 16);
     _mm_store_ps((float*)value2, aArg3);
-    apArg1->m8 = apArg1->m8 + 1;
+    apArg1->m_size = apArg1->m_size + 1;
 }
 
 // @f4 0x141fa39e0  Havok/common/base/container/array/hkarray.h:345

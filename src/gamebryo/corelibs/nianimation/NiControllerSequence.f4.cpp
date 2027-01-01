@@ -1263,8 +1263,8 @@ public:
 
 class NiRTTI {
 public:
-    const char* name;
-    NiRTTI* base;
+    const char* m_pcName;
+    NiRTTI* m_pkBaseRTTI;
 };
 
 extern NiRTTI NiMultiTargetTransformController_ms_RTTI;   // NiMultiTargetTransformController
@@ -1496,7 +1496,7 @@ static inline bool IsTreadTag(const BSFixedString& a_name)
 
 inline bool IsPaletteKind(NiAVObjectPalette* a_palette)
 {
-    for (const NiRTTI* r = a_palette->GetRTTI(); r; r = r->base) {
+    for (const NiRTTI* r = a_palette->GetRTTI(); r; r = r->m_pkBaseRTTI) {
         if (r == &NiDefaultAVObjectPalette_ms_RTTI)
             return true;
     }

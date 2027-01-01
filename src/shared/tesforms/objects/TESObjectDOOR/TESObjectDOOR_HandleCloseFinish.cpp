@@ -76,9 +76,9 @@ class TESWorldSpace;
 extern const unsigned BSUntypedPointerHandle_21_5_hNull;
 extern NiPoint3 const NiPoint3_ZERO;
 struct ObjectRefHandle {
-  unsigned value;
+  unsigned iBits;
   ObjectRefHandle &operator=(const unsigned &id) {
-    value = id;
+    iBits = id;
     return *this;
   }
 };

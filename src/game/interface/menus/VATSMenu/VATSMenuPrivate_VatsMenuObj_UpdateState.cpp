@@ -83,9 +83,9 @@ public:
     NiTimeController* m_spControllers_m_pObject;
     NiExtraDataContainer* pExtra;
     NiNode* m_pkParent;
-    NiTransform local;   // 0x30
-    NiTransform world;   // 0x70
-    const NiTransform& GetWorldTransform() const { return world; }
+    NiTransform m_kLocal;   // 0x30
+    NiTransform m_kWorld;   // 0x70
+    const NiTransform& GetWorldTransform() const { return m_kWorld; }
     const NiPoint3& GetWorldTranslate() const { return GetWorldTransform().m_Translate; }
 };
 
@@ -359,13 +359,13 @@ extern "C" bool ActionPoints_IsAttackAction(ActionPoints::Action aeAction);
 class VATSCommand
 {
 public:
-    void IncRef() { _InterlockedIncrement(&iRefCount); }
+    void IncRef() { _InterlockedIncrement(&uiRefCount); }
     ActionPoints::Action GetAction() const { return eAction; }
     bool IsMeleeAttack() const { return ActionPoints_IsAttackAction(GetAction()); }
     const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& GetTarget() const { return hTarget; }
     bool IsCriticalAttack() const { return bCriticalAttack; }
     bool IsSpendingCriticalCharge() const { return bSpendCriticalCharge; }
-    long iRefCount;   // 0x0
+    long uiRefCount;   // 0x0
     ActionPoints::Action eAction;   // 0x4
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;   // 0x8
     unsigned int eLimb;   // 0xc
@@ -561,7 +561,7 @@ namespace VATSCamera
     {
         NiMatrix3 Rotation;   // 0x0
         NiPoint3 Translation;   // 0x30
-        float unk3c;
+        float fFOV;
     };
     class LookAtCameraState
     {
@@ -570,9 +570,9 @@ namespace VATSCamera
         {
             Data(const NiPointer<NiAVObject>& arspTarget, const StateOutput& arState);
             ~Data();
-            void* unk00;
-            NiPointer<NiAVObject> spTarget;
-            const StateOutput* pState;
+            void* spREFRTarget;
+            NiPointer<NiAVObject> spObjectTarget;
+            const StateOutput* State;
         };
     };
     class Camera
@@ -621,12 +621,12 @@ public:
 class HUDPerkVaultBoyData
 {
 public:
-    bool QApplyCritical() const { return bApplyCritical; }
-    bool QShowFourLeafClip() const { return bShowFourLeafClip; }
-    BSFixedString strName;   // 0x0
+    bool QApplyCritical() const { return VATSCritAppliedAnim; }
+    bool QShowFourLeafClip() const { return VATSCritFilledAnim; }
+    BSFixedString SwfName;   // 0x0
     BGSSoundDescriptorForm* pSoundForm;
-    bool bApplyCritical;   // 0x10
-    bool bShowFourLeafClip;   // 0x11
+    bool VATSCritAppliedAnim;   // 0x10
+    bool VATSCritFilledAnim;   // 0x11
     bool DialogueSpeechChallengeAnim;
 };
 
@@ -634,8 +634,8 @@ public:
 template <class T> class BSTOptional
 {
 public:
-    BSTOptional() : bHasValue(false) {}
-    BSTOptional(const BSTOptional& arOther) : bHasValue(false)
+    BSTOptional() : hasValue(false) {}
+    BSTOptional(const BSTOptional& arOther) : hasValue(false)
     {
         if (arOther.HasValue())
             Create(arOther.QValue());
@@ -646,30 +646,30 @@ public:
         if (HasValue())
             DestructValue();
     }
-    bool HasValue() const { return bHasValue; }
+    bool HasValue() const { return hasValue; }
     T& QValue() { return *static_cast<T*>(QStorage()); }
     const T& QValue() const { return *static_cast<const T*>(QStorage()); }
-    void* QStorage() { return &Storage; }
-    const void* QStorage() const { return &Storage; }
+    void* QStorage() { return &AlignedBuffer; }
+    const void* QStorage() const { return &AlignedBuffer; }
 
 private:
     void Create(const T& arValue)
     {
         new (QStorage()) T(arValue);
-        bHasValue = true;
+        hasValue = true;
     }
     void DestructValue()
     {
         QValue().~T();
-        bHasValue = false;
+        hasValue = false;
     }
 
     union StorageUnion
     {
         void* pAlign;
         unsigned char Bytes[sizeof(T)];
-    } Storage;   // 0x0
-    bool bHasValue;
+    } AlignedBuffer;   // 0x0
+    bool hasValue;
 };
 
 enum CopyEventDataAction
@@ -692,23 +692,23 @@ public:
     class BSTEventValueData
     {
     public:
-        BSTEventValueData() : bEventReceived(false) {}
-        BSTEventValueData(const BSTEventValueData& arOther) : Value(arOther.Value), bEventReceived(arOther.bEventReceived) {}
-        BSTOptional<typename T::ValueType> Value;   // 0x0
-        bool bEventReceived;   // 0x20
+        BSTEventValueData() : EventReceived(false) {}
+        BSTEventValueData(const BSTEventValueData& arOther) : OptionalValue(arOther.OptionalValue), EventReceived(arOther.EventReceived) {}
+        BSTOptional<typename T::ValueType> OptionalValue;   // 0x0
+        bool EventReceived;   // 0x20
     };
     virtual ~BSTValueEventSink();
     BSTEventValueData CopyEventData(CopyEventDataAction aeAction)
     {
         BSAutoLock<BSSpinLock> locker(DataLock);
-        BSTEventValueData result(EventData);
+        BSTEventValueData result(EventDataStruct);
         if (aeAction & COPY_EVENT_DATA_CLEAR_RECEIVED)
-            EventData.bEventReceived = false;
+            EventDataStruct.EventReceived = false;
         if (aeAction & COPY_EVENT_DATA_CLEAR_VALUE)
-            EventData.Value.ClearValue();
+            EventDataStruct.OptionalValue.ClearValue();
         return result;
     }
-    BSTEventValueData EventData;   // 0x8
+    BSTEventValueData EventDataStruct;   // 0x8
     BSSpinLock DataLock;   // 0x30
 };
 
@@ -893,12 +893,12 @@ namespace VATSMenuPrivate
     struct TargetHeading
     {
         unsigned int uiTargetIndex;   // 0x0
-        float fHeading;   // 0x4
+        float fHeadingOffset;   // 0x4
     };
     struct ThumbstickInputHandler
     {
         NiPoint2 Input;   // 0x0
-        float unk08;
+        float fHeldTimeSec;
         bool bInputAllowed;   // 0xc
         void SetInputAllowed(bool abAllowed) { bInputAllowed = abAllowed; }
         const NiPoint2& QInput() const { return Input; }
@@ -906,16 +906,16 @@ namespace VATSMenuPrivate
     };
     struct PartInfo
     {
-        void* unk00;
+        void* pPart;
         NiPointer<NiAVObject> spPartObj;   // 0x8
         unsigned char pad_0010[0x1c];
         float GetChanceToHit() const { return fChanceToHit; }
-        bool IsChanceToHitDirty() const { return bChanceToHitDirty; }
-        void SetChanceToHitDirty(bool abDirty) { bChanceToHitDirty = abDirty; }
+        bool IsChanceToHitDirty() const { return bChanceUIDirty; }
+        void SetChanceToHitDirty(bool abDirty) { bChanceUIDirty = abDirty; }
         const NiPointer<NiAVObject>& GetPartObject() const { return spPartObj; }
         float fChanceToHit;   // 0x2c
-        float unk30;
-        bool bChanceToHitDirty;   // 0x34
+        float fChanceToHitMod;
+        bool bChanceUIDirty;   // 0x34
     };
     template <unsigned int N> class BSTSmallArrayHeapAllocatorStandIn
     {
@@ -1086,9 +1086,9 @@ void VATSMenuPrivate::VatsMenuObj::UpdateState(float afTimeDelta)
             });
 
         BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent>::BSTEventValueData vaultBoyAnim = CurrentPerkVB.CopyEventData(COPY_EVENT_DATA_CLEAR_RECEIVED);
-        if (vaultBoyAnim.bEventReceived && vaultBoyAnim.Value.HasValue())
+        if (vaultBoyAnim.EventReceived && vaultBoyAnim.OptionalValue.HasValue())
         {
-            HUDPerkVaultBoyData vbDisplayData = vaultBoyAnim.Value.QValue();
+            HUDPerkVaultBoyData vbDisplayData = vaultBoyAnim.OptionalValue.QValue();
             if (vbDisplayData.QApplyCritical())
             {
                 Invoke("ApplyCritical", 0);

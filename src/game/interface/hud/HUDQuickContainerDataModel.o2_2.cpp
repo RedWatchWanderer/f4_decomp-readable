@@ -91,16 +91,16 @@ public:
 
     bool QHasValue() const
     {
-        BSAutoLock<BSSpinLock> lock(valueLock);
+        BSAutoLock<BSSpinLock> lock(DataLock);
         return hasValue;
     }
 
-    typename Event::Value value;
+    typename Event::Value OptionalValue_AlignedBuffer;
 
 private:
     bool hasValue;
     char valuePadding[7];
-    mutable BSSpinLock valueLock;
+    mutable BSSpinLock DataLock;
 };
 
 class HUDQuickContainerDataModel {
@@ -108,19 +108,19 @@ class HUDQuickContainerDataModel {
     bool GetPipboyActive() const;
 
     char beforeQuickContainerState[0x38];
-    BSTValueEventSource<QuickContainerStateEvent> quickContainerState;
+    BSTValueEventSource<QuickContainerStateEvent> QuickContainerState;
 };
 
 // src: PC_PDB_2019 0x140a91080
 bool HUDQuickContainerDataModel::ShouldHandleEvent(const InputEvent* apEvent)
 {
-    return quickContainerState.QHasValue() && !GetPipboyActive() &&
+    return QuickContainerState.QHasValue() && !GetPipboyActive() &&
            BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->UserEventEnabled(UserEvents::kActivate) &&
            !BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->IsMenuMode() &&
            (apEvent->QUserEvent() == UserEvents::QQCTakeItem() ||
             apEvent->QUserEvent() == UserEvents::QQCOpenTransferMenu() ||
-            (quickContainerState.value.items.size != 0 && apEvent->QUserEvent() == UserEvents::QQuickContainerUp()) ||
-            (quickContainerState.value.items.size != 0 && apEvent->QUserEvent() == UserEvents::QQuickContainerDown()) ||
+            (QuickContainerState.OptionalValue_AlignedBuffer.items.size != 0 && apEvent->QUserEvent() == UserEvents::QQuickContainerUp()) ||
+            (QuickContainerState.OptionalValue_AlignedBuffer.items.size != 0 && apEvent->QUserEvent() == UserEvents::QQuickContainerDown()) ||
             apEvent->QUserEvent() == UserEvents::QQuickContainerPerk());
 }
 }   // namespace ns_HUDQuickContainerDataModel_ShouldHandleEvent
@@ -217,7 +217,7 @@ private:
     uint64_t unk0f0;
     uint64_t unk0f8;
     uint64_t unk100;
-    uint64_t unk108;
+    uint64_t QuickContainerState_DataLock;
     uint64_t unk110;
     uint64_t unk118;
     uint64_t unk120;
@@ -234,11 +234,11 @@ private:
     uint64_t unk178;
     uint64_t unk180;
     uint64_t unk188;
-    uint64_t unk190;
+    uint64_t ViewCasterEvent_DataLock;
     uint64_t unk198;
     uint64_t unk1a0;
     uint64_t unk1a8;
-    uint64_t unk1b0;
+    uint64_t InvInterface_mLock;
     uint64_t InvInterface_pSinksA_pBuffer;
     uint64_t unk1c0;
     uint64_t unk1c8;
@@ -463,10 +463,10 @@ struct SuppressQuickContainerTest {
 };
 
 struct SuppressionTest {
-    explicit SuppressionTest(const SuppressQuickContainerTest& capture) : compute(capture) {}
+    explicit SuppressionTest(const SuppressQuickContainerTest& capture) : Functor(capture) {}
 
     BSTOptional<bool> result;
-    SuppressQuickContainerTest compute;
+    SuppressQuickContainerTest Functor;
 };
 
 inline SuppressQuickContainerTest BindSuppressQuickContainerTest(BSTOptional<bool>& usePerkButton, BSTOptional<bool>& useCommandModeInstead, RefTest& isDestroyed, RefTest& isActivateParentOnly, ModelTest& canBeVisible, BusyPowerArmor& isBusyPowerArmor, RefTest& isActivationBlocked, RefTest& passesContainerFilter, ModelTest& multiActivateMenuActive, ModelTest& rolloverSuppressed) {
@@ -566,7 +566,7 @@ class TESBoundObject : public TESForm {};
 struct OBJ_REFR {
     __m128 angle;
     __m128 location;
-    TESBoundObject* objectReference;
+    TESBoundObject* pObjectReference;
 };
 
 class BGSInventoryList;
@@ -578,20 +578,20 @@ public:
     bool IsAnOwner(const Actor*, bool, bool) const;
 
     OBJ_REFR data;
-    LOADED_REF_DATA* loadedData;
-    BGSInventoryList* inventoryList;
-    ExtraDataList* extraList;
-    unsigned short refScale;
-    unsigned char modelState;
-    bool predestroyed;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
+    ExtraDataList* spExtraList;
+    unsigned short usRefScale;
+    unsigned char eModelState;
+    bool bPredestroyed;
 };
 
 class Actor : public TESObjectREFR {
     unsigned char actorState[0x2d0 - sizeof(TESObjectREFR)];
-    uint32_t actorFlags;
+    uint32_t m_uFlags;
 
 public:
-    bool IsPlayerTeammate() const { return (actorFlags >> 26) & 1; }
+    bool IsPlayerTeammate() const { return (m_uFlags >> 26) & 1; }
 };
 
 class IKeywordFormBase {
@@ -644,7 +644,7 @@ QuickContainerMode HUDQuickContainerDataModel::CalculateMode(const TESObjectREFR
     if (Workshop::IsWorkshopActi(arContainer)) {
         outMode = kWorkshop;
     } else if (arContainer.IsFurniture()) {
-        const TESFurniture* pfurn = static_cast<const TESFurniture*>(arContainer.data.objectReference);
+        const TESFurniture* pfurn = static_cast<const TESFurniture*>(arContainer.data.pObjectReference);
         if (pfurn->HasKeyword(PowerArmor_GetFurnitureKeyword(), nullptr)) {
             const bool owns = arContainer.IsAnOwner(pPlayer_2, true, false);
             outMode = !owns ? kStealFurniture : POWER_ARMOR;
@@ -655,7 +655,7 @@ QuickContainerMode HUDQuickContainerDataModel::CalculateMode(const TESObjectREFR
     } else if (pactor) {
         if (pactor->IsPlayerTeammate())
             outMode = kTeammate;
-    } else if (!arContainer.IsAnOwner(pPlayer_2, true, false) && !arContainer.extraList->GetOwnedNoCrime()) {
+    } else if (!arContainer.IsAnOwner(pPlayer_2, true, false) && !arContainer.spExtraList->GetOwnedNoCrime()) {
         outMode = kSteal;
     }
     return outMode;

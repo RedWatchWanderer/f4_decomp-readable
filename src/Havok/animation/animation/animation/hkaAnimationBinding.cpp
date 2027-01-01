@@ -76,15 +76,15 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x28];
-    int m28; // +0x28
+    int m_transformTrackToBoneIndices_m_size; // +0x28
     uint8_t pad2c[0xc];
-    int m38; // +0x38
+    int m_floatTrackToFloatSlotIndices_m_size; // +0x38
 };
 
 
 int hkaAnimationBinding_setIdentity(Object* apArg1)
 {
-    apArg1->m28 = 0;
-    apArg1->m38 = 0;
+    apArg1->m_transformTrackToBoneIndices_m_size = 0;
+    apArg1->m_floatTrackToFloatSlotIndices_m_size = 0;
     return 0;
 }

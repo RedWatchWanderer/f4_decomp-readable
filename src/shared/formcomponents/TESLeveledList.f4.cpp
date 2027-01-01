@@ -58,11 +58,11 @@ struct MemoryScope {
   void restore() { etMemContextS = previous; }
 };
 struct LEVELED_OBJECT {
-  TESForm *form;
-  ContainerItemExtra *itemExtra;
-  unsigned short count, level;
-  signed char chanceNone;
-  LEVELED_OBJECT() : form(0), itemExtra(0), count(1), level(1), chanceNone(0) {}
+  TESForm *pForm;
+  ContainerItemExtra *pItemExtra;
+  unsigned short sCount, sLevel;
+  signed char cChanceNone;
+  LEVELED_OBJECT() : pForm(0), pItemExtra(0), sCount(1), sLevel(1), cChanceNone(0) {}
   ~LEVELED_OBJECT();
   static void *operator new[](size_t bytes) throw() {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -73,10 +73,10 @@ struct LEVELED_OBJECT {
 };
 // src: reasoned from leveled entries and script-added slot maintenance.
 struct TESLeveledList {
-  void *dispatch, *chanceGlobal, *keywordChances;
-  LEVELED_OBJECT *leveledLists;
-  LEVELED_OBJECT **scriptAddedLists;
-  unsigned char scriptListCount, count;
+  void *dispatch, *pChanceGlobal, *pKeywordChanceA;
+  LEVELED_OBJECT *pLeveledListA;
+  LEVELED_OBJECT **pScriptAddedListA;
+  unsigned char ucScriptListCount, ucBaseListCount;
   LEVELED_OBJECT *InsertLeveledEntry(unsigned short level, unsigned short amount,
                                 signed char chanceNone, TESForm *form,
                                 ContainerItemExtra *itemExtra);
@@ -88,45 +88,45 @@ LEVELED_OBJECT *TESLeveledList::InsertLeveledEntry(unsigned short asLevel,
                                               ContainerItemExtra *apExtra) {
   MemoryScope memory;
   unsigned char pos = 0;
-  LEVELED_OBJECT *old = leveledLists;
+  LEVELED_OBJECT *old = pLeveledListA;
   LEVELED_OBJECT *replacement = 0;
   if (old) {
-    for (; pos < count; ++pos) {
-      if (old[pos].level > asLevel)
+    for (; pos < ucBaseListCount; ++pos) {
+      if (old[pos].sLevel > asLevel)
         break;
-      if (!old[pos].form) {
+      if (!old[pos].pForm) {
         replacement = old;
         break;
       }
     }
   }
   if (!replacement)
-    replacement = new LEVELED_OBJECT[count + 1];
+    replacement = new LEVELED_OBJECT[ucBaseListCount + 1];
   LEVELED_OBJECT *pnew = &replacement[pos];
-  pnew->form = apForm;
-  pnew->level = asLevel;
-  pnew->count = asCount;
-  pnew->itemExtra = apExtra;
-  pnew->chanceNone = acChanceNone;
+  pnew->pForm = apForm;
+  pnew->sLevel = asLevel;
+  pnew->sCount = asCount;
+  pnew->pItemExtra = apExtra;
+  pnew->cChanceNone = acChanceNone;
   if (replacement != old) {
     if (pos)
-      memcpy_s(replacement, (count + 1) * sizeof(LEVELED_OBJECT), old,
+      memcpy_s(replacement, (ucBaseListCount + 1) * sizeof(LEVELED_OBJECT), old,
                pos * sizeof(LEVELED_OBJECT));
-    if (pos < count)
-      memcpy_s(pnew + 1, (count + 1) * sizeof(LEVELED_OBJECT), old + pos,
-               (count - pos) * sizeof(LEVELED_OBJECT));
-    for (unsigned i = 0; i < scriptListCount; ++i) {
+    if (pos < ucBaseListCount)
+      memcpy_s(pnew + 1, (ucBaseListCount + 1) * sizeof(LEVELED_OBJECT), old + pos,
+               (ucBaseListCount - pos) * sizeof(LEVELED_OBJECT));
+    for (unsigned i = 0; i < ucScriptListCount; ++i) {
       unsigned index =
-          static_cast<unsigned>((reinterpret_cast<size_t>(scriptAddedLists[i]) -
+          static_cast<unsigned>((reinterpret_cast<size_t>(pScriptAddedListA[i]) -
                                  reinterpret_cast<size_t>(old)) /
                                 sizeof(LEVELED_OBJECT));
       if (index >= pos)
         ++index;
-      scriptAddedLists[i] = replacement + index;
+      pScriptAddedListA[i] = replacement + index;
     }
-    memset(old, 0, count * sizeof(LEVELED_OBJECT));
-    ++count;
-    leveledLists = replacement;
+    memset(old, 0, ucBaseListCount * sizeof(LEVELED_OBJECT));
+    ++ucBaseListCount;
+    pLeveledListA = replacement;
     if (old)
       old->LEVELED_OBJECT_vector_deleting_dtor(3);
   }
@@ -183,11 +183,11 @@ public:
 
 // One entry of a leveled list.  src: PC_PDB_2019 (LEVELED_OBJECT)
 struct LEVELED_OBJECT {
-    LEVELED_OBJECT() : form(0), itemExtra(0), count(1), level(1), chanceNone(0) {}
+    LEVELED_OBJECT() : pForm(0), pItemExtra(0), sCount(1), sLevel(1), cChanceNone(0) {}
     ~LEVELED_OBJECT()
     {
         ContextScope context(98);
-        delete itemExtra;
+        delete pItemExtra;
     }
 
     static void* operator new[](size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
@@ -195,11 +195,11 @@ struct LEVELED_OBJECT {
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
     static void operator delete[](void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
-    TESForm* form;
-    ContainerItemExtra* itemExtra;
-    uint16_t count;
-    uint16_t level;
-    int8_t chanceNone;
+    TESForm* pForm;
+    ContainerItemExtra* pItemExtra;
+    uint16_t sCount;
+    uint16_t sLevel;
+    int8_t cChanceNone;
 };
 
 // A BSTArray whose block comes from a scrap heap.  src: PC_PDB_2019 (BSScrapArray)
@@ -235,37 +235,37 @@ public:
     uint64_t unk00;
     uint64_t pChanceGlobal;
     uint64_t pKeywordChanceA;
-    LEVELED_OBJECT* leveledLists;
+    LEVELED_OBJECT* pLeveledListA;
     uint64_t pScriptAddedListA;
     uint8_t ucScriptListCount;
-    uint8_t baseListCount;
+    uint8_t ucBaseListCount;
 };
 
 // src: PC_PDB_2019 0x14015c690
 void TESLeveledList::RemoveArrayIndices(const BSScrapArray<uint8_t>& arIndices)
 {
-    uint8_t newCount = baseListCount - static_cast<uint8_t>(arIndices.size());
-    if (newCount < baseListCount) {
+    uint8_t newCount = ucBaseListCount - static_cast<uint8_t>(arIndices.size());
+    if (newCount < ucBaseListCount) {
         LEVELED_OBJECT* newLists = 0;
         if (newCount) {
             newLists = new LEVELED_OBJECT[newCount];
             uint32_t keptCount = 0;
-            for (uint8_t i = 0; i < baseListCount; ++i) {
+            for (uint8_t i = 0; i < ucBaseListCount; ++i) {
                 if (arIndices.Find(i) == BSScrapArray<uint8_t>::kNotFound) {
                     LEVELED_OBJECT& kept = newLists[keptCount++];
-                    LEVELED_OBJECT& old = leveledLists[i];
-                    kept.form = old.form;
-                    kept.count = old.count;
-                    kept.level = old.level;
-                    kept.chanceNone = old.chanceNone;
-                    kept.itemExtra = old.itemExtra;
-                    leveledLists[i].itemExtra = 0;
+                    LEVELED_OBJECT& old = pLeveledListA[i];
+                    kept.pForm = old.pForm;
+                    kept.sCount = old.sCount;
+                    kept.sLevel = old.sLevel;
+                    kept.cChanceNone = old.cChanceNone;
+                    kept.pItemExtra = old.pItemExtra;
+                    pLeveledListA[i].pItemExtra = 0;
                 }
             }
         }
-        delete[] leveledLists;
-        leveledLists = newLists;
-        baseListCount = newCount;
+        delete[] pLeveledListA;
+        pLeveledListA = newLists;
+        ucBaseListCount = newCount;
     }
 }
 }   // namespace ns_TESLeveledList_RemoveArrayIndices
@@ -501,8 +501,8 @@ class TESEnchantableForm : public BaseFormComponent
 {
 public:
     EnchantmentItem* pFormEnchanting;
-    uint16_t usAmountofEnchantment;
-    uint16_t usCastingType;
+    uint16_t eCastingType;
+    uint16_t iAmountofEnchantment;
 };
 
 
@@ -629,28 +629,28 @@ public:
     }
 
 private:
-    TESForm* owner;
+    TESForm* pOwnerForm;
     union {
         TESGlobal* global;
         int rank;
     } ownership;
-    float healthMult;
+    float fHealthMult;
 };
 
 // src: PC_PDB_2019 0x14015b4d0, field names describe the leveled-list entry.
 struct LEVELED_OBJECT {
-    LEVELED_OBJECT() throw() : form(nullptr), extra(nullptr), count(1), level(1), chanceNone(0) {}
+    LEVELED_OBJECT() throw() : pForm(nullptr), pItemExtra(nullptr), sCount(1), sLevel(1), cChanceNone(0) {}
     ~LEVELED_OBJECT();
 
     static void* operator new[](size_t size) throw() {
         return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
-    TESForm* form;
-    ContainerItemExtra* extra;
-    unsigned short count;
-    unsigned short level;
-    unsigned char chanceNone;
+    TESForm* pForm;
+    ContainerItemExtra* pItemExtra;
+    unsigned short sCount;
+    unsigned short sLevel;
+    unsigned char cChanceNone;
 };
 
 
@@ -719,16 +719,16 @@ void TESLeveledList::CopyComponent(BaseFormComponent* apCopyFC) {
             for (unsigned char index = 0; index < ucBaseListCount; ++index) {
                 LEVELED_OBJECT& entry = entries[index];
                 const LEVELED_OBJECT& sourceEntry = sourceEntries[index];
-                entry.form = sourceEntry.form;
-                entry.count = sourceEntry.count;
-                entry.level = sourceEntry.level;
-                entry.chanceNone = sourceEntry.chanceNone;
-                entry.extra = sourceEntry.extra;
-                if (sourceEntry.extra && !sourceEntry.extra->IsDefault()) {
-                    entry.extra = new ContainerItemExtra;
-                    entry.extra->Copy(sourceEntry.extra);
+                entry.pForm = sourceEntry.pForm;
+                entry.sCount = sourceEntry.sCount;
+                entry.sLevel = sourceEntry.sLevel;
+                entry.cChanceNone = sourceEntry.cChanceNone;
+                entry.pItemExtra = sourceEntry.pItemExtra;
+                if (sourceEntry.pItemExtra && !sourceEntry.pItemExtra->IsDefault()) {
+                    entry.pItemExtra = new ContainerItemExtra;
+                    entry.pItemExtra->Copy(sourceEntry.pItemExtra);
                 } else {
-                    entry.extra = nullptr;
+                    entry.pItemExtra = nullptr;
                 }
             }
         }
@@ -1307,7 +1307,7 @@ enum LeveledListAllBelowForce {
 };
 
 struct KeywordChanceFunctor {
-    INSTANCE_FILTER* pFilter;
+    INSTANCE_FILTER* arFilter;
 };
 
 // BGSTypedFormValuePair::ForEachPair<lambda> (0x14015e4d0)
@@ -1352,7 +1352,7 @@ public:
 
     void AddKeywordChancesToInstanceFilter(INSTANCE_FILTER& arFilter) const {
         KeywordChanceFunctor func;
-        func.pFilter = &arFilter;
+        func.arFilter = &arFilter;
         BGSTypedFormValuePair_ForEachPair_lambda_41c785e8(func, pKeywordChanceA);
     }
 

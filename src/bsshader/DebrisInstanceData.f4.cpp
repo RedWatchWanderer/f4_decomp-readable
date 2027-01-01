@@ -71,7 +71,7 @@ namespace NVFlex
 		virtual ~DebrisInstanceData();
 
 		DebrisArray            m_array;     // 10
-		NiPointer<NiRefObject> m_object28;  // 28
+		NiPointer<NiRefObject> m_owner;  // 28
 	};
 }
 

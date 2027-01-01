@@ -641,7 +641,7 @@ public:
     struct Chunk {
         void* pointer;
         int32_t numBytes;
-        int32_t offset;
+        int32_t memClass;
     };
 
     virtual void callDestructors();

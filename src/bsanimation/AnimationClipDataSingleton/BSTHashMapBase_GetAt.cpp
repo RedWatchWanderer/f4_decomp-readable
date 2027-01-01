@@ -5,8 +5,8 @@
 struct Obj;
 struct Sub
 {
-    int m_i0;
-    unsigned char m_u4;
+    int First;
+    unsigned char Second;
 };
 
 struct Obj

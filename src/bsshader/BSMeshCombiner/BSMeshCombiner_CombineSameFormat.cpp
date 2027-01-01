@@ -487,9 +487,9 @@ namespace BSGraphics
     {
     public:
         void* pQuery;               // 00
-        uint64_t unk08;
-        uint64_t unk10;
-        uint64_t unk18;
+        uint64_t pBuffer;
+        uint64_t pVB;
+        uint64_t pIB;
         unsigned int uiVBSize;      // 20
         void* pData;                // 28
         unsigned short* pIndices;   // 30

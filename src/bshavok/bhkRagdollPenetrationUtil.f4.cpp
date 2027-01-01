@@ -296,7 +296,7 @@ public:
   void resetBoneStates();
 
   Setup m_setup;
-  hkUint32 m_numBonesInAabb;
+  hkUint32 m_numBones;
   hkArray<BonePenetrationStatus> m_boneStates;
   hkBool m_ragdollIsOut;
 };
@@ -434,7 +434,7 @@ public:
   char skeletonData[0x28];
   hkArray<void *> m_bones;
   hkArray<hkQsTransformf> m_referencePose;
-  char referenceFloats[0x10];
+  char m_referenceFloats[0x10];
   hkArray<void *> m_floatSlots;
   static int Aligned(int count) { return (count + 3) & ~3; }
   int GetPoseSize() const {
@@ -543,7 +543,7 @@ public:
     void ClearRagdollBodyCollideFlags();
   };
   void *raycastInterface;
-  unsigned references;
+  unsigned uiRefCount;
   struct Systems : BSTArrayHeapAllocator, BSTArrayBase {
     ConstrainedSystem *&operator[](unsigned index) const {
       return static_cast<ConstrainedSystem **>(data)[index];
@@ -558,14 +558,14 @@ public:
   void Update();
 };
 struct PoseVisitor {
-  const hkaSkeleton *&skeleton;
-  hkaPose &pose;
+  const hkaSkeleton *&pragdollSkeleton;
+  hkaPose &ragdollPoseWS;
 };
 struct PenetrationVisitor {
-  const hkArray<hkaNpRagdollPenetrationDetector::BonePenetrationStatus> &states;
-  bhkRagdollPenetrationUtil *owner;
-  unsigned &index;
-  const hknpBSWorld *&world;
+  const hkArray<hkaNpRagdollPenetrationDetector::BonePenetrationStatus> &boneStatusArray;
+  bhkRagdollPenetrationUtil *__this;
+  unsigned &ui;
+  const hknpBSWorld *&pnpWorld;
 };
 extern void bhkRagdollSystem_ForEachBoneIdxAndBody_lambda_b0ca7cc4(bhkRagdollSystem *, bool,
                           const PoseVisitor &);
@@ -679,9 +679,9 @@ public:
 class BSPrecisionTimer
 {
 public:
-    void Reset() { uiElapsed = 0; }
-    unsigned __int64 uiStart;
-    unsigned __int64 uiElapsed;
+    void Reset() { iTargetTime = 0; }
+    unsigned __int64 iStartTime;
+    unsigned __int64 iTargetTime;
 };
 
 class hknpBSWorld;
@@ -740,11 +740,11 @@ struct hkaNpRagdollPenetrationDetector {
 
 struct bhkRagdollSystem {
     void** m_vtable;
-    volatile long m_refCount;
+    volatile long m_uiRefCount;
 };
 
 struct PenetrationOutput {
-    void* unk00;
+    void* m_penetrations_m_data;
     void* unk08;
 };
 
@@ -791,7 +791,7 @@ ConstrainedSystem::~ConstrainedSystem()
     bhkRagdollSystem* system = spRagdollSystem;
     if (system != nullptr)
     {
-        long newRefCount = _InterlockedDecrement(&system->m_refCount);
+        long newRefCount = _InterlockedDecrement(&system->m_uiRefCount);
         if (newRefCount == 0)
             ((void (*)(bhkRagdollSystem*))system->m_vtable[1])(system);
     }

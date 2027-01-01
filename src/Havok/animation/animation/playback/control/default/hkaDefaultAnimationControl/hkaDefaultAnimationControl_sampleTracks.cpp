@@ -47,9 +47,9 @@ class hkaDefaultAnimationControlMapperData : public hkReferencedObject
 {
 public:
     hkaSkeletonMapper* m_mapper;
-    hkArray<hkInt16> m_partitionIndicesA;
-    hkArray<hkInt16> m_partitionIndicesB;
-    hkArray<hkInt16> m_unmappedBones;
+    hkArray<hkInt16> m_srcBoneToTrackIndices;
+    hkArray<hkInt16> m_dstBoneToTrackIndices;
+    hkArray<hkInt16> m_dstTrackToBoneIndices;
 };
 
 // src: PC_PDB_2019 (hkaAnimationControl)
@@ -103,13 +103,13 @@ void hkaDefaultAnimationControl::sampleTracks(hkQsTransformf* transformTracksOut
 
     const hkaSkeleton* skeleton = m_mapper->m_mapper->m_skeletonB;
     const hkArray<hkQsTransformf, hkContainerHeapAllocator>& refPose = skeleton->m_referencePose;
-    const int numUnmapped = m_mapper->m_unmappedBones.getSize();
+    const int numUnmapped = m_mapper->m_dstTrackToBoneIndices.getSize();
     for (hkInt16 i = 0; i < numUnmapped; i++)
     {
-        transformTracksOut[i] = refPose[m_mapper->m_unmappedBones[i]];
+        transformTracksOut[i] = refPose[m_mapper->m_dstTrackToBoneIndices[i]];
     }
 
-    m_mapper->m_mapper->mapPoseLocalSpace(tempTracks, transformTracksOut, m_mapper->m_partitionIndicesA.begin(), m_mapper->m_partitionIndicesB.begin(),
+    m_mapper->m_mapper->mapPoseLocalSpace(tempTracks, transformTracksOut, m_mapper->m_srcBoneToTrackIndices.begin(), m_mapper->m_dstBoneToTrackIndices.begin(),
                                           (hkaAnimationBinding::BlendHint)m_binding->m_blendHint, 0, 0);
     hkDeallocateStack(tempTracks, numTracks);
 }

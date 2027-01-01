@@ -177,7 +177,7 @@ public:
     BSTArrayBase boundChannels;
     BSTArrayHeapAllocator bumpedChannelAllocator;
     BSTArrayBase bumpedChannels;
-    void* graphStorage[2];
+    void* spGraphA_ExtendedBuffer[2];
     BSTArrayBase graphs;
     unsigned char unmodeledGraphState[0x84];
     unsigned int uiActiveGraph;
@@ -338,20 +338,20 @@ struct EquippedWeaponVisitor {};
 
 struct EquippedItemFunctor
 {
-    const EquippedWeaponVisitor* visitor;
+    const EquippedWeaponVisitor* arFunctor;
 };
 
 struct LightVisitor
 {
     TESObjectLIGH** plightObj;
-    NiPointer<NiNode>* foundLightAddon;
+    NiPointer<NiNode>* spfoundLightAddon;
 };
 
 class TESObjectLIGH : public TESForm
 {
 public:
     unsigned char otherLightData[0x178];
-    BSFixedString goboTextureName;
+    BSFixedString kGoboTexture_TextureName;
 };
 
 class BGSDefaultObjectManager : public TESForm
@@ -645,9 +645,9 @@ NiAVObject* PlayerCharacter::Load3D(bool abBackgroundLoading)
 
     if ( plightObj )
     {
-        if ( plightObj->goboTextureName.QLength() )
+        if ( plightObj->kGoboTexture_TextureName.QLength() )
         {
-            const char* pName = plightObj->goboTextureName.QString();
+            const char* pName = plightObj->kGoboTexture_TextureName.QString();
             BSTextureDB_Request_char(pName, &hPipBoyLightGoboTexture, true, false, 0xff, 0, false, false, true);
         }
     }

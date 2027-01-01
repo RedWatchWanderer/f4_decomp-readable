@@ -124,9 +124,9 @@ Owner_hclBufferUsageTracker_BufferTracker_dtor::~Owner_hclBufferUsageTracker_Buf
 namespace ns_hkArrayBase_hclBufferUsageTracker_BufferTracker_setSize {
 struct Allocator;extern Allocator hkContainerHeapAllocator_s_alloc;
 struct BufferTracker {char data[0x128];BufferTracker();void hclBufferUsageTracker_BufferTracker_dtor();~BufferTracker(){hclBufferUsageTracker_BufferTracker_dtor();}};
-struct Array_hkArrayBase_hclBufferUsageTracker_BufferTracker_setSize;void hkArrayUtil_reserve(int*,Allocator*,Array_hkArrayBase_hclBufferUsageTracker_BufferTracker_setSize*,int,int);
-struct Array_hkArrayBase_hclBufferUsageTracker_BufferTracker_setSize {BufferTracker* data;int count,capacity;void hkArrayBase_hclBufferUsageTracker_BufferTracker_setSize(Allocator*,int);};
-void Array_hkArrayBase_hclBufferUsageTracker_BufferTracker_setSize::hkArrayBase_hclBufferUsageTracker_BufferTracker_setSize(Allocator* alloc,int n){int cap=capacity&0x3fffffff;if(cap<n){int twice=cap*2;int next=n<twice?twice:n;int status;hkArrayUtil_reserve(&status,alloc,this,next,296);}int removed=count-n;BufferTracker* end=data+n;while(--removed>=0)end[removed].~BufferTracker();int added=n-count;BufferTracker* first=data+count;for(int i=0;i<added;++i)new(first+i)BufferTracker;count=n;}
+struct hkArrayBase_hclBufferUsageTracker_BufferTracker;void hkArrayUtil_reserve(int*,Allocator*,hkArrayBase_hclBufferUsageTracker_BufferTracker*,int,int);
+struct hkArrayBase_hclBufferUsageTracker_BufferTracker {BufferTracker* m_data;int m_size,m_capacityAndFlags;void hkArrayBase_hclBufferUsageTracker_BufferTracker_setSize(Allocator*,int);};
+void hkArrayBase_hclBufferUsageTracker_BufferTracker::hkArrayBase_hclBufferUsageTracker_BufferTracker_setSize(Allocator* alloc,int n){int cap=m_capacityAndFlags&0x3fffffff;if(cap<n){int twice=cap*2;int next=n<twice?twice:n;int status;hkArrayUtil_reserve(&status,alloc,this,next,296);}int removed=m_size-n;BufferTracker* end=m_data+n;while(--removed>=0)end[removed].~BufferTracker();int added=n-m_size;BufferTracker* first=m_data+m_size;for(int i=0;i<added;++i)new(first+i)BufferTracker;m_size=n;}
 }   // namespace ns_hkArrayBase_hclBufferUsageTracker_BufferTracker_setSize
 
 // @f4 0x141fb12e0  Havok/common/base/container/array/hkarray.h:348

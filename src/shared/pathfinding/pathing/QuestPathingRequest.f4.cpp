@@ -62,10 +62,10 @@ public:
     T* Data()
     {
         void* items;
-        if (allocator.capacity & 0x80000000) {
-            items = &allocator.heapData;
+        if (ExtendedBuffer.capacity & 0x80000000) {
+            items = &ExtendedBuffer.heapData;
         } else {
-            items = allocator.heapData;
+            items = ExtendedBuffer.heapData;
         }
         return static_cast<T*>(items);
     }
@@ -83,8 +83,8 @@ public:
     {
         Unknown_Functor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_vftable;
-        functor.allocator = &allocator;
-        uint32_t iindex = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity & 0x7fffffff, sizeof(T));
+        functor.allocator = &ExtendedBuffer;
+        uint32_t iindex = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), ExtendedBuffer.capacity & 0x7fffffff, sizeof(T));
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         if (iindex != 0xffffffff) {
             Construct(iindex, aP0);
@@ -92,7 +92,7 @@ public:
         return iindex;
     }
 
-    Unknown_Allocator allocator;
+    Unknown_Allocator ExtendedBuffer;
     BSTArrayBase base;
 };
 

@@ -153,12 +153,12 @@ class NiCloningProcess
 public:
     NiCloningProcess(float afScale)
         : m_kCloneMap(&BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256), m_kProcessMap(&BSTScatterTableKernel_deadbeef_NiObject_bool_256),
-          m_eCopyType(NiObjectNET_ms_eCopyType), m_cAppendChar(NiObjectNET_ms_cAppendCharacter) { m_kScale.z = afScale; m_kScale.y = afScale; m_kScale.x = afScale; }
+          m_eCopyType(NiObjectNET_ms_eCopyType), m_cAppendChar(NiObjectNET_ms_cAppendCharacter) { Scale.z = afScale; Scale.y = afScale; Scale.x = afScale; }
     BSTHashMap<CloneMapTraits> m_kCloneMap;
     BSTHashMap<ProcessMapTraits> m_kProcessMap;
     uint32_t m_eCopyType;
     char m_cAppendChar;
-    NiPoint3 m_kScale;
+    NiPoint3 Scale;
 };
 
 class NiNode;

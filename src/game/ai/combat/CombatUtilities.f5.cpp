@@ -493,7 +493,7 @@ class bhkWorld
 {
 public:
     uint8_t pad00[0x60];
-    hknpBSWorld* pWorld; // 0x60
+    hknpBSWorld* spWorldNP; // 0x60
 };
 
 // src: PC_PDB_2019 0x1410b0dc0
@@ -507,7 +507,7 @@ public:
 struct LOADED_REF_DATA
 {
     uint8_t pad00[0x20];
-    uint16_t usFlags; // 0x20
+    uint16_t iFlags; // 0x20
 };
 
 // src: PC_PDB_2019 0x1410b0dc0
@@ -522,7 +522,7 @@ public:
     bool HasLoadedDataFlag(unsigned int auiFlag) const
     {
         if (pLoadedData)
-            return (pLoadedData->usFlags & auiFlag) != 0;
+            return (pLoadedData->iFlags & auiFlag) != 0;
         return false;
     }
 
@@ -762,24 +762,24 @@ inline hkVector4f NiPoint3ToHkVector(const NiPoint3& arPoint)
 class bhkPickData
 {
 public:
-    bhkPickData() : bFlag0DC(true), bFlag0DD(true), bFlag0DE(false) {}
+    bhkPickData() : IncrementPickTime(true), AllowFailedPicks(true), bPickFailed(false) {}
 
     void SetStartEnd(const NiPoint3& arStart, const NiPoint3& arEnd)
     {
-        SetRayEndPoints(RayCastQuery.m_ray, NiPoint3ToHkVector(arStart), NiPoint3ToHkVector(arEnd));
+        SetRayEndPoints(npCastQuery.m_ray, NiPoint3ToHkVector(arStart), NiPoint3ToHkVector(arEnd));
     }
 
     float GetHitFraction() const;
 
-    hknpRayCastQuery RayCastQuery;           // 0x0
-    hknpCollisionResult Result;              // 0x60
-    hkRefPtr<hkReferencedObject> spShape;    // 0xC0
-    uint64_t uiCustomCollideLayers;          // 0xC8
-    hknpCollisionQueryCollector* pCollector; // 0xD0
+    hknpRayCastQuery npCastQuery;           // 0x0
+    hknpCollisionResult npResult;              // 0x60
+    hkRefPtr<hkReferencedObject> spCastWorld;    // 0xC0
+    uint64_t CustomCollideLayers;          // 0xC8
+    hknpCollisionQueryCollector* pnpCollector; // 0xD0
     unsigned int eCollectorType;             // 0xD8
-    bool bFlag0DC;
-    bool bFlag0DD;
-    bool bFlag0DE;
+    bool IncrementPickTime;
+    bool AllowFailedPicks;
+    bool bPickFailed;
 };
 
 // src: PC_PDB_2019 0x1410b0dc0
@@ -802,7 +802,7 @@ bool CombatUtilities::CalculateProjectileLOS(Actor* apActor, BGSProjectile* apPr
     NiAVObject* pHitObject = 0;
     if (apActor->pParentCell && apActor->pParentCell->GetbhkWorld())
     {
-        hknpBSWorld* pHavokWorld = apActor->pParentCell->GetbhkWorld()->pWorld;
+        hknpBSWorld* pHavokWorld = apActor->pParentCell->GetbhkWorld()->spWorldNP;
         if (pHavokWorld)
         {
             CFilter kFilter;
@@ -829,10 +829,10 @@ bool CombatUtilities::CalculateProjectileLOS(Actor* apActor, BGSProjectile* apPr
 
             bhkPickData pickData;
             ProjectileLOSCollector collector(pHavokWorld, apProjectile ? apProjectile->Data.fForce : 0.0f);
-            pickData.pCollector = &collector;
-            pickData.RayCastQuery.m_filterData.m_collisionFilterInfo = kFilter.uiFilter;
+            pickData.pnpCollector = &collector;
+            pickData.npCastQuery.m_filterData.m_collisionFilterInfo = kFilter.uiFilter;
             pickData.eCollectorType = bhkPickData_COLLECTOR_TYPE::CLOSEST_HIT;
-            pickData.uiCustomCollideLayers = uilayerFlags;
+            pickData.CustomCollideLayers = uilayerFlags;
 
             unsigned int uiSegmentCount = 1;
             unsigned int uiSegment = 1;
@@ -891,7 +891,7 @@ bool CombatUtilities::CalculateProjectileLOS(Actor* apActor, BGSProjectile* apPr
                             break;
                         currentPoint = segmentPoint;
                         collector.reset();
-                        pickData.RayCastQuery.m_filterData.m_collisionFilterInfo = kFilter.uiFilter;
+                        pickData.npCastQuery.m_filterData.m_collisionFilterInfo = kFilter.uiFilter;
                     }
                 }
             }
@@ -1004,10 +1004,10 @@ class TESObjectREFR {
 public:
     void* vtbl;
     char formData[0x1a - 8];
-    unsigned char formType;
+    unsigned char cFormType;
     char refData[0xd0 - 0x1b];
     NiPoint3 location;
-    Actor* AsActor() { return formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 };
 
 class Actor : public TESObjectREFR {
@@ -1022,17 +1022,17 @@ extern float Actor_GetForwardLength(Actor const* self);
 extern float TESObjectREFR_GetModelBoundSize(TESObjectREFR const* self);
 
 struct BSNavmeshTriangle {
-    unsigned short vertices[3];
-    unsigned short triangles[3];
-    float height;
-    unsigned int triangleFlags;
-    char traversalFlags;
+    unsigned short Vertices[3];
+    unsigned short Triangles[3];
+    float fHeight;
+    unsigned int TriangleFlags;
+    char ucTraversalFlags;
 };
 
 class BSNavmesh {
 public:
     char pad0[0x28];
-    BSNavmeshTriangle* triangles;
+    BSNavmeshTriangle* Triangles_pBuffer;
     bool ComputeTriangleZForLocation(unsigned short ausTriangleIndex, const NiPoint3& arLocation, float& arfRetZCoord) const;
 };
 extern BSNavmeshInfo* BSNavmesh_QNavmeshInfo(BSNavmesh const* self);
@@ -1040,7 +1040,7 @@ extern BSNavmeshInfo* BSNavmesh_QNavmeshInfo(BSNavmesh const* self);
 class BSNavmeshInfo {
 public:
     char pad0[0x40];
-    BSNavmesh* navmesh;
+    BSNavmesh* pNavMesh;
 };
 
 struct BSFastNavmeshTriHandle {
@@ -1049,7 +1049,7 @@ struct BSFastNavmeshTriHandle {
 };
 
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
-    NiPoint3 location;
+    NiPoint3 Location;
 };
 
 struct FindTriangleForLocationFilter {
@@ -1058,9 +1058,9 @@ struct FindTriangleForLocationFilter {
 };
 
 struct FindTriangleForLocationTraversableFilter : FindTriangleForLocationFilter {
-    float fMaxHeight;
-    float fMinHeight;
-    unsigned char flags;
+    float fMaxDistAbove;
+    float fMaxDistBelow;
+    unsigned char ucTraversalFlags;
     FindTriangleForLocationTraversableFilter(unsigned char aFlags, float a, float b);
     virtual bool Check();
 };
@@ -1068,9 +1068,9 @@ struct FindTriangleForLocationTraversableFilter : FindTriangleForLocationFilter 
 class BSPathingLocation {
 public:
     NiPoint3 Location;
-    BSNavmeshInfo* pNavmeshInfo;
+    BSNavmeshInfo* pNavMesh;
     char pad18[0x10];
-    unsigned short sTriangle;
+    unsigned short usTriangle;
     char pad2a[6];
 
     BSPathingLocation();
@@ -1104,7 +1104,7 @@ struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
 };
 
 struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
-    NiPoint3 location;
+    NiPoint3 Location;
     BSFastNavmeshEdgeLocation() {}
 };
 
@@ -1113,14 +1113,14 @@ class CombatNavmeshSearch;
 class CombatPathingRequest;
 class CombatPathingSearchPolicyStandard {
 public:
-    CombatNavmeshSearch* a;
-    CombatPathingRequest* b;
-    bool c0;
-    bool c1;
-    bool d;
-    bool e;
-    bool f;
-    CombatPathingSearchPolicyStandard() : a(0), b(0), c0(false), c1(false), d(true), e(false), f(false) {}
+    CombatNavmeshSearch* pSearch;
+    CombatPathingRequest* pRequest;
+    bool bBackwardSearch;
+    bool bLargeActor;
+    bool bCanWalk;
+    bool bCanSwim;
+    bool bCanFloat;
+    CombatPathingSearchPolicyStandard() : pSearch(0), pRequest(0), bBackwardSearch(false), bLargeActor(false), bCanWalk(true), bCanSwim(false), bCanFloat(false) {}
     void Setup(Actor* apActor);
 };
 
@@ -1164,19 +1164,19 @@ __forceinline bool CheckNavmeshLineOfSight(BSPathingLocation& arStart, const NiP
     bool clear = false;
     if (arStart.ResolveNavMeshInfo() && arStart.HasNavMeshData()) {
         BSFastNavmeshEdgeLocation start;
-        start.navmesh = arStart.pNavmeshInfo->navmesh;
-        start.triangle = arStart.sTriangle;
-        start.location = arStart.Location;
+        start.navmesh = arStart.pNavMesh->pNavMesh;
+        start.triangle = arStart.usTriangle;
+        start.Location = arStart.Location;
         BSNavmeshRaycast raycast(start, arEnd);
         start.edge = -1;
         BSFastNavmeshEdgeLocation hit;
         clear = Cast(raycast, arMatcher, arFilter, hit);
-        if (hit.navmesh->triangles[hit.triangle].traversalFlags & 4) {
-            hit.location.z = NiMax(hit.location.z, NiMin(arEnd.z, tes_2->GetWaterHeight(hit.location)));
+        if (hit.navmesh->Triangles_pBuffer[hit.triangle].ucTraversalFlags & 4) {
+            hit.Location.z = NiMax(hit.Location.z, NiMin(arEnd.z, tes_2->GetWaterHeight(hit.Location)));
         } else if (!clear) {
-            hit.navmesh->ComputeTriangleZForLocation(hit.triangle, hit.location, hit.location.z);
+            hit.navmesh->ComputeTriangleZForLocation(hit.triangle, hit.Location, hit.Location.z);
         }
-        arIntersection = BSPathingLocation(hit.location, BSNavmesh_QNavmeshInfo(hit.navmesh), hit.triangle);
+        arIntersection = BSPathingLocation(hit.Location, BSNavmesh_QNavmeshInfo(hit.navmesh), hit.triangle);
     } else {
         arIntersection = arStart;
     }
@@ -1222,8 +1222,8 @@ bool CombatUtilities::CheckStraightPathNavmeshFast(TESObjectREFR* apRef, const N
                                                     (pActor && pActor->IsFlyer()) ? FLT_MAX : 180.0f, 64.0f);
     BSFastNavmeshTriLocation startTriangleLocation;
     if (startPathingLocation.ResolveNavMeshInfo(filter) && startPathingLocation.GetFastNavMeshTriLocation(startTriangleLocation) &&
-        startPathingLocation.IsWithinHeight(filter.fMaxHeight)) {
-        if (!(startTriangleLocation.navmesh->triangles[startTriangleLocation.triangle].traversalFlags & 4) ||
+        startPathingLocation.IsWithinHeight(filter.fMaxDistAbove)) {
+        if (!(startTriangleLocation.navmesh->Triangles_pBuffer[startTriangleLocation.triangle].ucTraversalFlags & 4) ||
             (pActor && (pActor->FightsInWater() || pActor->GoesOverWater()))) {
             float fMinDistanceSq = afMinDistance < 0.0f ? real_7f7fffff : (fradius + afMinDistance) * (fradius + afMinDistance);
             BSPathingLocation intersection;
@@ -1341,13 +1341,13 @@ public:
 
 class Capsule : public Shape {
 public:
-  NiPoint3 Origin;
-  NiPoint3 Axis;
-  float fLengthSquared;
+  NiPoint3 Segment_Start;
+  NiPoint3 Segment_Vector;
+  float Segment_fSquaredLength;
   float fRadius;
   Capsule(const NiPoint3 &arOrigin, const NiPoint3 &arAxis, float afRadius)
-      : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType, 0), Origin(arOrigin), Axis(arAxis), fRadius(afRadius) {
-    fLengthSquared = Axis.x * Axis.x + Axis.y * Axis.y + Axis.z * Axis.z;
+      : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType, 0), Segment_Start(arOrigin), Segment_Vector(arAxis), fRadius(afRadius) {
+    Segment_fSquaredLength = Segment_Vector.x * Segment_Vector.x + Segment_Vector.y * Segment_Vector.y + Segment_Vector.z * Segment_Vector.z;
   }
 };
 
@@ -1377,8 +1377,8 @@ struct ObstacleClosure {
 };
 
 struct ForEachClosure {
-  unsigned int *peResult;
-  const ObstacleClosure *pFunctor;
+  unsigned int *eresult;
+  const ObstacleClosure *arFunctor;
 };
 
 struct StaticAvoidNodeMap {
@@ -1757,17 +1757,17 @@ namespace ns_CalculateActorRange_lambda_303410dd_lambda_45b2f58a {
 class TBO_InstanceData {
 public:
     virtual ~TBO_InstanceData();
-    long refCount;
+    long uiRefCount;
 };
 
 class BGSObjectInstance {
 public:
-    TESForm* object;
-    TBO_InstanceData* instanceData;
+    TESForm* pObject;
+    TBO_InstanceData* spInstanceData;
 
     ~BGSObjectInstance() {
-        TBO_InstanceData* data = instanceData;
-        if (data && _InterlockedDecrement(&data->refCount) == 0)
+        TBO_InstanceData* data = spInstanceData;
+        if (data && _InterlockedDecrement(&data->uiRefCount) == 0)
             delete data;
     }
 };
@@ -1800,10 +1800,10 @@ struct OffensiveItemFilter {
 };
 
 struct AccurateItemRange {
-    Actor& actor;
+    Actor& arAttacker;
     TESObjectREFR*& target;
     float operator()(const BGSObjectInstance& item) const {
-        return CombatUtilities::CalculateItemAccurateRange(actor, target, item, 0);
+        return CombatUtilities::CalculateItemAccurateRange(arAttacker, target, item, 0);
     }
 };
 
@@ -1866,17 +1866,17 @@ public:
 class TBO_InstanceData {
 public:
     virtual ~TBO_InstanceData();
-    long refCount;
+    long uiRefCount;
 };
 
 class BGSObjectInstance {
 public:
-    TESForm* object;
-    TBO_InstanceData* instanceData;
+    TESForm* pObject;
+    TBO_InstanceData* spInstanceData;
 
     ~BGSObjectInstance() {
-        TBO_InstanceData* data = instanceData;
-        if (data && !_InterlockedDecrement(&data->refCount))
+        TBO_InstanceData* data = spInstanceData;
+        if (data && !_InterlockedDecrement(&data->uiRefCount))
             delete data;
     }
 };
@@ -1893,8 +1893,8 @@ public:
 
 class CombatRange {
 public:
-    float minimum;
-    float maximum;
+    float fMinRange;
+    float fMaxRange;
 };
 
 class CombatUtilities {
@@ -1906,21 +1906,21 @@ public:
 
 struct MeleeItemFilter {
     bool operator()(const BGSObjectInstance& item) const {
-        return item.object->cFormType == 43 &&
-            static_cast<unsigned>(static_cast<TESObjectWEAP*>(item.object)->WeaponType() + 1) <= 7;
+        return item.pObject->cFormType == 43 &&
+            static_cast<unsigned>(static_cast<TESObjectWEAP*>(item.pObject)->WeaponType() + 1) <= 7;
     }
 };
 
 struct MeleeRangeFunctor {
-    Actor*& actor;
+    Actor*& apAttacker;
 
     float operator()(const BGSObjectInstance& item) const {
-        Actor* currentActor = actor;
+        Actor* currentActor = apAttacker;
         CombatRange range;
-        range.minimum = 0.0f;
-        range.maximum = 0.0f;
+        range.fMinRange = 0.0f;
+        range.fMaxRange = 0.0f;
         CombatUtilities::CalculateItemRanges(currentActor, item, range, 0);
-        return range.maximum;
+        return range.fMaxRange;
     }
 };
 
@@ -1978,17 +1978,17 @@ public:
 class TBO_InstanceData {
 public:
     virtual ~TBO_InstanceData();
-    long refCount;
+    long uiRefCount;
 };
 
 class BGSObjectInstance {
 public:
-    TESForm* object;
-    TBO_InstanceData* instanceData;
+    TESForm* pObject;
+    TBO_InstanceData* spInstanceData;
 
     ~BGSObjectInstance() {
-        TBO_InstanceData* data = instanceData;
-        if (data && !_InterlockedDecrement(&data->refCount))
+        TBO_InstanceData* data = spInstanceData;
+        if (data && !_InterlockedDecrement(&data->uiRefCount))
             delete data;
     }
 };
@@ -2005,8 +2005,8 @@ public:
 
 class CombatRange {
 public:
-    float minimum;
-    float maximum;
+    float fMinRange;
+    float fMaxRange;
 };
 
 class CombatUtilities {
@@ -2019,21 +2019,21 @@ public:
 // src: reasoned name; this instance's item test: any weapon whose type is not 8.
 struct WeaponItemFilter {
     bool operator()(const BGSObjectInstance& item) const {
-        return item.object->cFormType == 43 &&
-            static_cast<TESObjectWEAP*>(item.object)->WeaponType() != 8;
+        return item.pObject->cFormType == 43 &&
+            static_cast<TESObjectWEAP*>(item.pObject)->WeaponType() != 8;
     }
 };
 
 struct WeaponRangeFunctor {
-    Actor*& actor;
+    Actor*& apAttacker;
 
     float operator()(const BGSObjectInstance& item) const {
-        Actor* currentActor = actor;
+        Actor* currentActor = apAttacker;
         CombatRange range;
-        range.minimum = 0.0f;
-        range.maximum = 0.0f;
+        range.fMinRange = 0.0f;
+        range.fMaxRange = 0.0f;
         CombatUtilities::CalculateItemRanges(currentActor, item, range, 0);
-        return range.maximum;
+        return range.fMaxRange;
     }
 };
 

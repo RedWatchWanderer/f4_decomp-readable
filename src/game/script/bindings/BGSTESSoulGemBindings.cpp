@@ -10,13 +10,13 @@
 
 // @f4 0x14144d400  game/script/bindings/BGSTESSoulGemBindings.cpp:20
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 54 as "SoulGem".  src: STRING "SoulGem"
 void GameScript_BindTESSoulGemTypeToScript(Holder* holder)
 {
-    holder->sink->Report(54, "SoulGem");
+    holder->pPtr->Report(54, "SoulGem");
 }
 
 // @f4 0x142adcea0  bsscript/bsscriptconstants.h:46

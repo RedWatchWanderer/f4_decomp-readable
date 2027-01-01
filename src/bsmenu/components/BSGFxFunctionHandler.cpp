@@ -25,10 +25,10 @@ struct FunctionHandler
 
 struct Value
 {
-    void* volatile m0;
-    uint32_t volatile m8;
-    uint64_t volatile m10;
-    uint64_t volatile m18;
+    void* volatile pObjectInterface;
+    uint32_t volatile Type;
+    uint64_t volatile mValue;
+    uint64_t volatile DataAux;
 };
 
 
@@ -47,10 +47,10 @@ BSGFxFunctionHandler* BSGFxFunctionHandler::BSGFxFunctionHandler_ctor()
     vftable = Scaleform_RefCountImplCore_vftable;
     refCount = 1;
     vftable = BSGFxFunctionHandler_vftable;
-    FlashTarget.m0 = 0;
-    FlashTarget.m8 = 0;
-    OriginalFunctionDefinition.m0 = 0;
-    OriginalFunctionDefinition.m8 = 0;
+    FlashTarget.pObjectInterface = 0;
+    FlashTarget.Type = 0;
+    OriginalFunctionDefinition.pObjectInterface = 0;
+    OriginalFunctionDefinition.Type = 0;
     BSFixedStringCS_ctor(&FuncName);
     pOwner = 0;
     return this;
@@ -91,7 +91,7 @@ public:
     {
         if (IsManagedValue())
         {
-            pObjectInterface->ObjectRelease(this, mData);
+            pObjectInterface->ObjectRelease(this, mValue);
             pObjectInterface = 0;
         }
         Type = 0;
@@ -101,8 +101,8 @@ public:
 
     ObjectInterface* pObjectInterface;  // 0x00
     uint32_t Type;                      // 0x08
-    void* mData;                        // 0x10
-    uint64_t dataAux;                   // 0x18
+    void* mValue;                        // 0x10
+    uint64_t DataAux;                   // 0x18
 };
 
 class FunctionHandler : public RefCountVImpl_Scaleform_RefCountImplCore_dtor
@@ -243,7 +243,7 @@ struct Part {
 // An object with an optional part at +0x58.  src: reasoned name
 struct Owner {
     char unknown000[0x58];
-    Part* part;
+    Part* pOwner;
 
     void BSGFxFunctionHandler_Call(Arg* arg);
 };
@@ -251,8 +251,8 @@ struct Owner {
 // Forwards the argument to the part, if there is one.
 void Owner::BSGFxFunctionHandler_Call(Arg* arg)
 {
-    if (part)
-        part->CallFlashFunction(arg);
+    if (pOwner)
+        pOwner->CallFlashFunction(arg);
 }
 
 // @f4 0x1420f0490  bsmenu/components/BSGFxFunctionHandler.cpp:80
@@ -350,7 +350,7 @@ struct BSGFxFunctionBase
 {
     void* m0; // +0x0
     BSGFxFunctionHandler* pHandler; // +0x8
-    unsigned char m10; // +0x10
+    void* FuncName; // +0x10
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -366,7 +366,7 @@ void* BSGFxFunctionBase_scalar_deleting_dtor(BSGFxFunctionBase* apArg1, int apAr
 {
     apArg1->m0 = BSGFxFunctionBase_vftable;
     BSGFxFunctionHandler_ClearFunctionHandler(apArg1->pHandler, apArg2);
-    BSFixedStringCS_dtor(&apArg1->m10);
+    BSFixedStringCS_dtor(&apArg1->FuncName);
     if (apArg1->pHandler != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->pHandler);

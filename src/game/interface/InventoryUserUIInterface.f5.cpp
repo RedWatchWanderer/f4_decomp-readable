@@ -31,10 +31,10 @@ public:
 };
 template<class T> class Ptr {
 public:
-    explicit Ptr(T* object) { if (object) object->AddRef(); value = object; }
-    ~Ptr() { if (value) value->Release(); }
-    T* operator->() const { return value; }
-    T* value;
+    explicit Ptr(T* object) { if (object) object->AddRef(); pObject = object; }
+    ~Ptr() { if (pObject) pObject->Release(); }
+    T* operator->() const { return pObject; }
+    T* pObject;
 };
 
 namespace GFx {
@@ -56,28 +56,28 @@ public:
         void ObjectRelease(Value* value, void* object);
 
         void* vtable;
-        Movie* movie;
+        Movie* pMovieRoot;
     };
-    ObjectInterface* objectInterface;
-    enum Kind { Undefined, Boolean = 2, Int = 3, String = 6, UInt = 4, Number = 5, Display = 10, Managed = 0x40, Mask = 0x8f } type;
-    union { void* object; bool boolean; const char* text; double number; uint32_t integer; } data;
-    uint64_t auxiliary;
-    Value() : objectInterface(0), type(Undefined) {}
-    explicit Value(double number) : objectInterface(0), type(Number) { data.number = number; }
-    explicit Value(uint32_t number) : objectInterface(0), type(UInt) { data.integer = number; }
-    explicit Value(bool value) : objectInterface(0), type(Boolean) { data.boolean = value; }
-    explicit Value(int value) : objectInterface(0), type(Int) { data.integer = value; }
-    explicit Value(const char* value) : objectInterface(0), type(String) { data.text = value; }
+    ObjectInterface* pObjectInterface;
+    enum Kind { Undefined, Boolean = 2, Int = 3, String = 6, UInt = 4, Number = 5, Display = 10, Managed = 0x40, Mask = 0x8f } Type;
+    union { void* object; bool boolean; const char* text; double number; uint32_t integer; } mValue;
+    uint64_t DataAux;
+    Value() : pObjectInterface(0), Type(Undefined) {}
+    explicit Value(double number) : pObjectInterface(0), Type(Number) { mValue.number = number; }
+    explicit Value(uint32_t number) : pObjectInterface(0), Type(UInt) { mValue.integer = number; }
+    explicit Value(bool value) : pObjectInterface(0), Type(Boolean) { mValue.boolean = value; }
+    explicit Value(int value) : pObjectInterface(0), Type(Int) { mValue.integer = value; }
+    explicit Value(const char* value) : pObjectInterface(0), Type(String) { mValue.text = value; }
     Value(const Value& other)
-        : objectInterface(0), type(other.type), data(other.data), auxiliary(other.auxiliary) {
+        : pObjectInterface(0), Type(other.Type), mValue(other.mValue), DataAux(other.DataAux) {
         if (IsManaged()) {
-            objectInterface = other.objectInterface;
-            objectInterface->ObjectAddRef(this, data.object);
+            pObjectInterface = other.pObjectInterface;
+            pObjectInterface->ObjectAddRef(this, mValue.object);
         }
     }
     ~Value() { Release(); }
-    bool IsManaged() const { return (type & Managed) != 0; }
-    bool IsDisplay() const { return (type & Mask) == Display; }
+    bool IsManaged() const { return (Type & Managed) != 0; }
+    bool IsDisplay() const { return (Type & Mask) == Display; }
     void Release();
     void Set(const char* text, const Value& input);
     bool Read(const char* name, Value& output);
@@ -93,18 +93,18 @@ static_assert(sizeof(MovieValue) == 32, "GFx value layout");
 
 inline void Scaleform::GFx::Value::Release() {
     if (IsManaged()) {
-        objectInterface->ObjectRelease(this, data.object);
-        objectInterface = 0;
+        pObjectInterface->ObjectRelease(this, mValue.object);
+        pObjectInterface = 0;
     }
-    type = Undefined;
+    Type = Undefined;
 }
 inline void Scaleform::GFx::Value::Set(const char* text, const MovieValue& input) {
-    objectInterface->SetMember(data.object, text, input, IsDisplay());
+    pObjectInterface->SetMember(mValue.object, text, input, IsDisplay());
 }
 inline bool Scaleform::GFx::Value::Read(const char* name, MovieValue& output) {
-    return objectInterface->GetMember(data.object, name, &output, IsDisplay());
+    return pObjectInterface->GetMember(mValue.object, name, &output, IsDisplay());
 }
-inline void Scaleform::GFx::Value::ClearElements() { objectInterface->RemoveElements(data.object, 0, -1); }
+inline void Scaleform::GFx::Value::ClearElements() { pObjectInterface->RemoveElements(mValue.object, 0, -1); }
 
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
@@ -154,7 +154,7 @@ public:
     public:
         void* vtable;
         uint64_t state;
-        Stack* next;
+        Stack* spNextStack;
         void* extra;
     };
     Stack* stack;
@@ -175,7 +175,7 @@ struct BSTTuple {
 typedef BSTTuple<const BGSInventoryItem*, unsigned> ComparedItem;
 typedef BSTTuple<unsigned, float> Stat;
 struct Component { TESForm* form; unsigned count; };
-struct Effect { float magnitude; uint32_t area,duration; void* setting; };
+struct EffectItem { float data_fMagnitude; uint32_t data_iArea,data_iDuration; void* pEffectSetting; };
 template<class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -295,20 +295,20 @@ public:
     virtual TBO_InstanceData* GetDefaultInstanceDataStandIn();   // +0x2b8
 };
 struct CompareLambda { const BGSInventoryItem*& target; unsigned& index; CompareLambda(const BGSInventoryItem*& t, unsigned& i) : target(t), index(i) {} };
-struct CachedInstance { Instance value; bool ready; CompareLambda func; CachedInstance(const CompareLambda& f) : ready(false), func(f) {} };
-struct EffectContext { bool* skill; Movie** movie; MovieValue* row; TESForm** source; MovieValue* array; };
-struct ComponentContext { Movie** movie; MovieValue* array; };
-struct RowContext { MovieValue* value; MovieValue* array; MovieValue* row; };
+struct CachedInstance { Instance AlignedBuffer; bool hasValue; CompareLambda Functor; CachedInstance(const CompareLambda& f) : hasValue(false), Functor(f) {} };
+struct EffectContext { bool* isSyringerAmmo; Movie** pmovie; MovieValue* newEntryParam; TESForm** palchItem; MovieValue* itemCardArray; };
+struct ComponentContext { Movie** isSyringerAmmo; MovieValue* array; };
+struct RowContext { MovieValue* value; MovieValue* array; MovieValue* newEntryParam; };
 
 float TESWeightForm_GetFormWeight(TESForm*,InstanceData*);
 void IUUIIUtils_AddItemCardInfoEntry(MovieValue*,MovieValue*,FixedString*,MovieValue*,float,float,float);
-int InventoryUserUIInterface_lambda_594ce6ab_operator_call(EffectContext*,Effect*);
+int InventoryUserUIInterface_lambda_594ce6ab_operator_call(EffectContext*,EffectItem*);
 int InventoryUserUIInterface_lambda_ca715b8d_operator_call(ComponentContext*,TESForm*,unsigned);
 int InventoryUserUIInterface_lambda_8372f29c_operator_call(RowContext*,TESForm*,unsigned);
-int InventoryUserUIInterface_lambda_f530f1fc_operator_call(RowContext*,Effect*);
+int InventoryUserUIInterface_lambda_f530f1fc_operator_call(RowContext*,EffectItem*);
 void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_e5574e48(void*,RowContext*);
 const char* ActorValueInfo_QAbbreviation(void*);
-float EffectItem_GetMagnitude(Effect*);
+float EffectItem_GetMagnitude(EffectItem*);
 const char* BSFixedString_QString(FixedString*);
 FixedString* BSFixedStringCS_ctor_char(FixedString*, const char*);
 void BSFixedStringCS_dtor(FixedString*);
@@ -356,10 +356,10 @@ inline InstanceData* DefaultData(TESForm* form) {
     return static_cast<TESBoundObject*>(form)->GetDefaultInstanceDataStandIn();
 }
 inline void Number(MovieValue& value,double number) {
-    value.Release(); value.type=MovieValue::Number; value.data.number=number;
+    value.Release(); value.Type=MovieValue::Number; value.mValue.number=number;
 }
 inline void Text(MovieValue& value,const char* text) {
-    value.Release(); value.type=MovieValue::String; value.data.text=text;
+    value.Release(); value.Type=MovieValue::String; value.mValue.text=text;
 }
 // Q14: type-erased iterator holder used by the engine's C++03 FOREACH loops
 struct auto_any_base { operator bool() const { return false; } };
@@ -377,15 +377,15 @@ namespace InventoryUserUIUtils {
 void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInventoryItem& arItem,
                                  unsigned aItemStackID, BSScrapArray<ComparedItem>& aComparisonItems,
                                  bool aForceArmorCompare) {
-    Scaleform::Ptr<Movie> pmovie(arMenuObj.objectInterface->movie);
+    Scaleform::Ptr<Movie> pmovie(arMenuObj.pObjectInterface->pMovieRoot);
     MovieValue itemCardArray(arMenuObj);
     bool hasComparison=aComparisonItems.size!=0;
     TESForm* form=arItem.form;
     MovieValue newEntryParam;
     MovieValue entryVal;
     BGSObjectInstance itemInstance(form, arItem.GetInstanceData(aItemStackID));
-    if ((itemCardArray.type & MovieValue::Mask)!=9) arMenuObj.Read("ItemCardInfoList",itemCardArray);
-    if ((itemCardArray.type & MovieValue::Mask)==9) itemCardArray.ClearElements();
+    if ((itemCardArray.Type & MovieValue::Mask)!=9) arMenuObj.Read("ItemCardInfoList",itemCardArray);
+    if ((itemCardArray.Type & MovieValue::Mask)==9) itemCardArray.ClearElements();
     else pmovie->CreateArray(&itemCardArray);
     if (form) {
         const float notCompared = FLT_MAX;
@@ -461,7 +461,7 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
                 if (!enchantment && extra) enchantment=ExtraDataList_GetEnchantment(extra);
                 if (enchantment) {
                     RowContext effectItemLambda={&entryVal,&itemCardArray,&newEntryParam};
-                    BSTArray<Effect*>& effects=Field<BSTArray<Effect*> >(enchantment,0x98);
+                    BSTArray<EffectItem*>& effects=Field<BSTArray<EffectItem*> >(enchantment,0x98);
                     for (auto it=effects.QBegin(),end=effects.QEnd();it!=end;it++)
                         if (InventoryUserUIInterface_lambda_f530f1fc_operator_call(&effectItemLambda,*it)!=1) break;
                 }
@@ -484,11 +484,11 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
             if (arMenuObj.Read("components",componentArray)) componentArray.ClearElements();
             else pmovie->CreateArray(&componentArray);
             BSTArray<Component>* list=Field<BSTArray<Component>*>(form,0x158);
-            ComponentContext effectItemLambda={&pmovie.value,&componentArray};
+            ComponentContext effectItemLambda={&pmovie.pObject,&componentArray};
             if (list)
                 for (auto it=list->QBegin(),end=list->QEnd();it!=end;it++)
                     if (!InventoryUserUIInterface_lambda_ca715b8d_operator_call(&effectItemLambda,it->form,it->count)) break;
-            if (arMenuObj.objectInterface->HasMember(arMenuObj.data.object,"components",arMenuObj.IsDisplay()))
+            if (arMenuObj.pObjectInterface->HasMember(arMenuObj.mValue.object,"components",arMenuObj.IsDisplay()))
                 arMenuObj.Set("components",componentArray);
             else {
                 IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,BSFixedStringCS_QEmptyString(),&entryVal,0,notCompared,notCompared);
@@ -598,7 +598,7 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
                     }
                 }
             }
-            if (compareWeapInstance.ready) {Drop(compareWeapInstance.value);compareWeapInstance.ready=false;}
+            if (compareWeapInstance.hasValue) {Drop(compareWeapInstance.AlignedBuffer);compareWeapInstance.hasValue=false;}
             break;
         }
         case AMMO_ID:
@@ -622,8 +622,8 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
             BSScrapArray<BSString> keywordElementsA;
             TESForm* palchItem=form;
             bool isSyringerAmmo=Field<MagicItem>(palchItem,0x80).Has(ObjectTypeSyringerAmmo_DO_pForm,0);
-            EffectContext effectItemLambda={&isSyringerAmmo,&pmovie.value,&newEntryParam,&palchItem,&itemCardArray};
-            BSTArray<Effect*>& list=Field<BSTArray<Effect*> >(palchItem,0x98);
+            EffectContext effectItemLambda={&isSyringerAmmo,&pmovie.pObject,&newEntryParam,&palchItem,&itemCardArray};
+            BSTArray<EffectItem*>& list=Field<BSTArray<EffectItem*> >(palchItem,0x98);
             for (auto it=list.QBegin(),end=list.QEnd();it!=end;it++)
                 if (InventoryUserUIInterface_lambda_594ce6ab_operator_call(&effectItemLambda,*it)!=1) break;
             break;
@@ -632,15 +632,15 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
         if (form->IsWater()) { // Q14: the listing calls slot +0x188 here (the magic-item test); the shared header names that slot IsWater
             void* magic=static_cast<TESBoundObject*>(form)->GetMagicItemStandIn();
             TESForm* effects=Field<TESForm*>(magic,0x1c0);
-            BSTArray<Effect*> copy;
-            BSTArray<Effect*>& list=Field<BSTArray<Effect*> >(effects,0x98);
+            BSTArray<EffectItem*> copy;
+            BSTArray<EffectItem*>& list=Field<BSTArray<EffectItem*> >(effects,0x98);
             for (auto it=list.QBegin(),end=list.QEnd();it!=end;it++) {
-                Effect* entry=*it;
+                EffectItem* entry=*it;
                 unsigned pos=copy.AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&copy),copy.capacity,sizeof(entry));
-                if (pos!=~0u) new(static_cast<Effect**>(copy.data)+pos) Effect*(entry);
+                if (pos!=~0u) new(static_cast<EffectItem**>(copy.data)+pos) EffectItem*(entry);
             }
             if (const auto_any_base& rcur = contain(copy.rbegin())) {} else
-            for (Effect**& iter = auto_any_cast<Effect**>(rcur); iter!=copy.rend(); --iter) {
+            for (EffectItem**& iter = auto_any_cast<EffectItem**>(rcur); iter!=copy.rend(); --iter) {
                 float power=EffectItem_GetMagnitude(*iter);
                 if (power<unitScale) {
                     power=unitScale;
@@ -650,7 +650,7 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
                 }
                 Number(entryVal,power);
                 char pabbrev[260]="\0";
-                void* actorValue=Field<void*>((*iter)->setting,0xd8);
+                void* actorValue=Field<void*>((*iter)->pEffectSetting,0xd8);
                 if (actorValue) {
                     const char* name=ActorValueInfo_QAbbreviation(actorValue);
                     if (name && *name) strcpy_s(pabbrev,sizeof(pabbrev),ActorValueInfo_QAbbreviation(actorValue));
@@ -686,11 +686,11 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
             newEntryParam.Set("precision", MovieValue(form->cFormType == AMMO_ID ? uAmmoWeightPrecision_uValue_str : 1u));
             int price=arItem.GetInventoryValue(aItemStackID, false);
             float difference=pcompareItem ? static_cast<float>(price-pcompareItem->GetInventoryValue(compareStackID, false)) : 0;
-            entryVal.Release(); entryVal.type=MovieValue::Int; entryVal.data.integer=price;
+            entryVal.Release(); entryVal.Type=MovieValue::Int; entryVal.mValue.integer=price;
             IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,&PipboyInventoryData_ItemCardValueKeySC,&entryVal,difference,notCompared,notCompared);
         }
     }
-    if ((arMenuObj.type & MovieValue::Mask)!=9) arMenuObj.Set("ItemCardInfoList",itemCardArray);
+    if ((arMenuObj.Type & MovieValue::Mask)!=9) arMenuObj.Set("ItemCardInfoList",itemCardArray);
 }
 }
 }   // namespace ns_InventoryUserUIUtils_PopulateItemCardInfo_Helper
@@ -719,7 +719,7 @@ extern Actor *pPlayer_2;
 class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData();
-  long refCount;
+  long uiRefCount;
 };
 
 class TESForm {
@@ -811,19 +811,19 @@ public:
   BGSObjectInstance(TESForm *obj, TBO_InstanceData *data) { BGSObjectInstance_ctor_TESForm(this, obj, data); }
   ~BGSObjectInstance() {
     TBO_InstanceData *previous = spInstanceData;
-    if (previous && _InterlockedDecrement(&previous->refCount) == 0)
+    if (previous && _InterlockedDecrement(&previous->uiRefCount) == 0)
       delete previous;
   }
 };
 
 class BGSInventoryItem {
 public:
-  TESBoundObject *object;
+  TESBoundObject *pObject;
 };
 
 class InventoryUserUIInterfaceEntry {
 public:
-  unsigned int handleID;
+  unsigned int hInvHandle;
   unsigned int pad4;
   unsigned int capacity;
   unsigned int size;
@@ -845,10 +845,10 @@ void InventoryUserUIUtils::TheBestFunctor::StoreBest(const InventoryUserUIInterf
   int storedValue = 0;
   int newValue = 0;
   if (arStoredInfo) {
-    const BGSInventoryItem *item = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arStoredInfo->handleID);
+    const BGSInventoryItem *item = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arStoredInfo->hInvHandle);
     if (item) {
       unsigned int stackID = arStoredInfo->GetStackID();
-      TESBoundObject *object = item->object;
+      TESBoundObject *object = item->pObject;
       switch ((int)object->cFormType) {
       case ARMO_ID: {
         BGSObjectInstance instance(object, 0);
@@ -872,10 +872,10 @@ void InventoryUserUIUtils::TheBestFunctor::StoreBest(const InventoryUserUIInterf
     }
   }
   {
-    const BGSInventoryItem *item = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arNewEntry.handleID);
+    const BGSInventoryItem *item = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arNewEntry.hInvHandle);
     if (item) {
       unsigned int stackID = arNewEntry.GetStackID();
-      TESBoundObject *object = item->object;
+      TESBoundObject *object = item->pObject;
       switch ((int)object->cFormType) {
       case ARMO_ID: {
         BGSObjectInstance instance(object, 0);

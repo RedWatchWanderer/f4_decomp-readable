@@ -22,8 +22,8 @@ extern NiPoint3 NiInterpolator_INVALID_POINT3;  // NiPoint3 INVALID_POINT3 (modd
 // src: RTTI (.?AVNiBlendPoint3Interpolator@@); fields from this function, names from the modding community (Gamebryo)
 struct NiBlendPoint3Interpolator {
     uint8_t unk00[0x48];
-    NiPoint3 point3Value;  // 48
-    bool validValue;               // 54
+    NiPoint3 m_kPoint3Value;  // 48
+    bool m_bValidValue;               // 54
 };
 
 class NiStream;
@@ -35,9 +35,9 @@ void NiPoint3_LoadBinary(NiPoint3* point, NiStream& stream);                    
 void LoadBinary(NiBlendPoint3Interpolator* interpolator, NiStream& kStream)
 {
     NiBlendInterpolator_LoadBinary(interpolator, kStream);
-    NiPoint3_LoadBinary(&interpolator->point3Value, kStream);
-    if (!(interpolator->point3Value == NiInterpolator_INVALID_POINT3)) {
-        interpolator->validValue = true;
+    NiPoint3_LoadBinary(&interpolator->m_kPoint3Value, kStream);
+    if (!(interpolator->m_kPoint3Value == NiInterpolator_INVALID_POINT3)) {
+        interpolator->m_bValidValue = true;
     }
 }
 }   // namespace ns_NiBlendPoint3Interpolator_LoadBinary
@@ -65,9 +65,9 @@ public:
     uint32_t m_fNextHighSumOfWeights;
     uint32_t m_fHighEaseSpinner;
     uint32_t unk44;
-    float value48;  // 48
-    float value4C;  // 4C
-    float value50;  // 50
+    float m_kPoint3Value_x;  // 48
+    float m_kPoint3Value_y;  // 4C
+    float m_kPoint3Value_z;  // 50
 };
 
 bool NiBlendInterpolator_IsEqual(NiBlendPoint3Interpolator* object, NiBlendPoint3Interpolator* other);  // the base class's IsEqual
@@ -79,9 +79,9 @@ bool IsEqual(NiBlendPoint3Interpolator* object, NiBlendPoint3Interpolator* pkObj
     if (!NiBlendInterpolator_IsEqual(object, pkObject)) {
         return false;
     }
-    if (object->value48 != pkObject->value48 ||
-        object->value4C != pkObject->value4C ||
-        object->value50 != pkObject->value50) {
+    if (object->m_kPoint3Value_x != pkObject->m_kPoint3Value_x ||
+        object->m_kPoint3Value_y != pkObject->m_kPoint3Value_y ||
+        object->m_kPoint3Value_z != pkObject->m_kPoint3Value_z) {
         return false;
     }
     return true;
@@ -186,10 +186,10 @@ struct NiInterpolator {
   float lastTime;
 };
 struct InterpArrayItem {
-  NiInterpolator *interpolator;
-  float weight, normalizedWeight;
+  NiInterpolator *m_spInterpolator;
+  float m_fWeight, m_fNormalizedWeight;
   int priority;
-  float easeSpinner, updateTime;
+  float m_fEaseSpinner, m_fUpdateTime;
 };
 extern const float NiBlendInterpolator_INVALID_TIME;
 extern const NiPoint3 NiInterpolator_INVALID_POINT3;
@@ -206,10 +206,10 @@ struct NiBlendPoint3Interpolator {
   bool valid;
   bool updateTime(unsigned char i, float &t) const {
     const InterpArrayItem &entry = items[i];
-    if (!entry.interpolator || 0.0f == entry.normalizedWeight)
+    if (!entry.m_spInterpolator || 0.0f == entry.m_fNormalizedWeight)
       return false;
     if (flags & 1)
-      t = items[i].updateTime;
+      t = items[i].m_fUpdateTime;
     return t != NiBlendInterpolator_INVALID_TIME;
   }
   bool BlendValues(float time, NiObjectNET *target, NiPoint3 &result);
@@ -222,19 +222,19 @@ bool NiBlendPoint3Interpolator::BlendValues(float fTime, NiObjectNET *pkInterpTa
   value = NiPoint3_ZERO;
   float fTotalNormalizedWeight = 1.0f;
   for (unsigned char uc = 0; uc < arraySize; ++uc) {
-    NiInterpolator *pkInterpolator = items[uc].interpolator;
-    if (pkInterpolator && items[uc].normalizedWeight > 0.0f) {
+    NiInterpolator *pkInterpolator = items[uc].m_spInterpolator;
+    if (pkInterpolator && items[uc].m_fNormalizedWeight > 0.0f) {
       NiPoint3 kvalue2;
       float fUpdateTime = fTime;
       if (!updateTime(uc, fUpdateTime)) {
-        fTotalNormalizedWeight -= items[uc].normalizedWeight;
+        fTotalNormalizedWeight -= items[uc].m_fNormalizedWeight;
         continue;
       }
       if (pkInterpolator->methods->update(pkInterpolator, fUpdateTime, pkInterpTarget, kvalue2)) {
-        value += kvalue2 * items[uc].normalizedWeight;
+        value += kvalue2 * items[uc].m_fNormalizedWeight;
         valid = true;
       } else {
-        fTotalNormalizedWeight -= items[uc].normalizedWeight;
+        fTotalNormalizedWeight -= items[uc].m_fNormalizedWeight;
       }
     }
   }

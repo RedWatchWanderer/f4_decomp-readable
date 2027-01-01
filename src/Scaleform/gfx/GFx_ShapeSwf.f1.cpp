@@ -9,12 +9,12 @@ namespace Render {
 template <class T> class Matrix2x4 {
 public:
     Matrix2x4() {
-        _mm_store_ps(matrix[0], _mm_setr_ps(1, 0, 0, 0));
-        _mm_store_ps(matrix[1], _mm_setr_ps(0, 1, 0, 0));
+        _mm_store_ps(M[0], _mm_setr_ps(1, 0, 0, 0));
+        _mm_store_ps(M[1], _mm_setr_ps(0, 1, 0, 0));
     }
 
 private:
-    T matrix[2][4];
+    T M[2][4];
 };
 template <class T> class Rect {
 public:
@@ -30,7 +30,7 @@ enum PathEdgeType : int;
 struct ShapePosInfo {
     explicit ShapePosInfo(unsigned pos)
         : Pos(pos), StartX(0), StartY(0), LastX(0), LastY(0), FillBase(0), StrokeBase(0),
-          NumFillBits(0), NumStrokeBits(0), Fill0(0), Fill1(0), Stroke(0), Scale(1.0f), Initialized(false) {}
+          NumFillBits(0), NumStrokeBits(0), Fill0(0), Fill1(0), Stroke(0), Sfactor(1.0f), Initialized(false) {}
 
     unsigned Pos;
     int StartX, StartY;
@@ -38,7 +38,7 @@ struct ShapePosInfo {
     unsigned FillBase, StrokeBase;
     unsigned NumFillBits, NumStrokeBits;
     unsigned Fill0, Fill1, Stroke;
-    float Scale;
+    float Sfactor;
     bool Initialized;
 };
 
@@ -115,7 +115,7 @@ struct RectF
     float y2;
 };
 
-struct PointF
+struct Scaleform_Render_Point_float
 {
     float x;
     float y;
@@ -123,7 +123,7 @@ struct PointF
 
 struct Matrix2x4F
 {
-    float m[2][4];
+    float M[2][4];
 };
 
 struct ShapeDataInterface;
@@ -160,10 +160,10 @@ struct ImageShapeCharacterDef
     ShapeMeshProvider* pImage;
     ShapeDataInterface* pShape;
 
-    bool DefPointTestLocal(const PointF& pt, bool testShape, const DisplayObjectBase* pinst) const;
+    bool DefPointTestLocal(const Scaleform_Render_Point_float& pt, bool testShape, const DisplayObjectBase* pinst) const;
 };
 
-bool ImageShapeCharacterDef::DefPointTestLocal(const PointF& pt, bool testShape, const DisplayObjectBase* pinst) const
+bool ImageShapeCharacterDef::DefPointTestLocal(const Scaleform_Render_Point_float& pt, bool testShape, const DisplayObjectBase* pinst) const
 {
     RectF b;
     pImage->bounds.GetIdentityBounds(&b);
@@ -230,9 +230,9 @@ public:
 class SwfShapeCharacterDef {
 public:
     virtual void vf000();
-    uint64_t unk08, unk10, unk18;
-    ShapeHolder* pHolder;
-    ShapeDataBase* pShapeData;
+    uint64_t unk08, pLib, unk18;
+    ShapeHolder* pShapeMeshProvider;
+    ShapeDataBase* pShape;
 
     virtual Render::Rect<float> GetBoundsLocal(float afSomething) const;
 };
@@ -242,7 +242,7 @@ Render::Rect<float> SwfShapeCharacterDef::GetBoundsLocal(float) const
 {
     Render::Rect<float> temp;
     Render::Rect<float> bnd;
-    pShapeData->GetBoundsLocal(&bnd);
+    pShape->GetBoundsLocal(&bnd);
     const Render::Rect<float>* result;
     if (!bnd.IsNull()) {
         temp.x1 = bnd.x1;
@@ -251,7 +251,7 @@ Render::Rect<float> SwfShapeCharacterDef::GetBoundsLocal(float) const
         temp.y2 = bnd.y2;
         result = &temp;
     } else {
-        result = &pHolder->GetRectBound(&temp);
+        result = &pShapeMeshProvider->GetRectBound(&temp);
     }
     float y2 = result->y2;
     float x2 = result->x2;

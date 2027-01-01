@@ -35,9 +35,9 @@ namespace BSScript {
 class Variable {
   union VariableType {
     TypeInfo info;
-    void *complexType;
+    void *uData;
     unsigned int rawType;
-    VariableType() : complexType(0) { rawType = 0; }
+    VariableType() : uData(0) { rawType = 0; }
   } VarType;
   uint64_t uiValue;
   void Cleanup();

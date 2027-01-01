@@ -332,7 +332,7 @@ class BGSLargeRefData {
 public:
     struct REF_CELL_DATA {
         unsigned int uiRefID;
-        unsigned int uiCellKey;
+        unsigned int uiParentCellKey;
     };
     typedef BSTArray<REF_CELL_DATA, BSTArrayHeapAllocator> RefCellArray;
 

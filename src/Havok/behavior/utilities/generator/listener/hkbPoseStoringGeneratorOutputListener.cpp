@@ -50,7 +50,7 @@ private:
     {
         int m_numBytes;
         int m_numTracks;
-        unsigned char m_masterHeaderPadding[8];
+        unsigned char m_masterHeader_m_unused[8];
         TrackHeader m_headers[3];
     };
 
@@ -72,39 +72,39 @@ private:
     struct StoredPose : public hkReferencedObject
     {
         const hkbNode* m_node;
-        hkArray<hkQsTransformf, StoredPoseAllocator> m_poseLocal;
+        hkArray<hkQsTransformf, StoredPoseAllocator> m_pose;
         hkQsTransformf m_worldFromModel;
-        hkBool m_hasPose;
+        hkBool m_isPoseValid;
     };
 
     void recomputeNodeToIndexMap();
 
-    hkArray<StoredPose*> m_poses;
-    hkBool m_nodeToIndexMapDirty;
+    hkArray<StoredPose*> m_storedPoses;
+    hkBool m_dirty;
     hkMapBase<hkUint64, hkUint64> *m_nodeToIndexMap;
 };
 
 // src: PC_PDB_2019 0x141f52d60
 void hkbPoseStoringGeneratorOutputListener::handleOutput(const hkbNode& node, const hkbGeneratorOutput& output)
 {
-    if (m_nodeToIndexMapDirty)
+    if (m_dirty)
         recomputeNodeToIndexMap();
 
     const int index = static_cast<int>(m_nodeToIndexMap->getWithDefault(reinterpret_cast<hkUint64>(&node), ~hkUint64(0)));
     if (index == -1)
         return;
 
-    StoredPose& pose = *m_poses[index];
-    if (pose.m_poseLocal.getSize() != (output.hasTrack(hkbGeneratorOutput::TRACK_POSE) ? output.getNumPoseBones() : 0))
-        pose.m_poseLocal.setSize(output.hasTrack(hkbGeneratorOutput::TRACK_POSE) ? output.getNumPoseBones() : 0);
+    StoredPose& pose = *m_storedPoses[index];
+    if (pose.m_pose.getSize() != (output.hasTrack(hkbGeneratorOutput::TRACK_POSE) ? output.getNumPoseBones() : 0))
+        pose.m_pose.setSize(output.hasTrack(hkbGeneratorOutput::TRACK_POSE) ? output.getNumPoseBones() : 0);
 
     const bool hasPose = output.hasTrack(hkbGeneratorOutput::TRACK_POSE);
     if (hasPose)
-        hkString_memCpy(pose.m_poseLocal.begin(), output.getTransformTrack(hkbGeneratorOutput::TRACK_POSE),
+        hkString_memCpy(pose.m_pose.begin(), output.getTransformTrack(hkbGeneratorOutput::TRACK_POSE),
                       output.getNumPoseBones() * static_cast<int>(sizeof(hkQsTransformf)));
 
     pose.m_worldFromModel = *output.getTransformTrack(hkbGeneratorOutput::TRACK_WORLD_FROM_MODEL);
-    pose.m_hasPose = hasPose;
+    pose.m_isPoseValid = hasPose;
 }
 }   // namespace ns_hkbPoseStoringGeneratorOutputListener_handleOutput
 

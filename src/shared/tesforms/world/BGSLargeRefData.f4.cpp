@@ -247,7 +247,7 @@ class BGSLargeRefData {
 public:
     struct REF_CELL_DATA {
         unsigned int uiRefID;
-        unsigned int uiCellKey;
+        unsigned int uiParentCellKey;
     };
     typedef BSTArray<REF_CELL_DATA, BSTArrayHeapAllocator> RefCellArray;
 
@@ -263,7 +263,7 @@ void BGSLargeRefData::AddOverlapData(unsigned int auiRefID, unsigned int auiRefP
 
     REF_CELL_DATA data;
     data.uiRefID = auiRefID;
-    data.uiCellKey = auiRefParentCellKey;
+    data.uiParentCellKey = auiRefParentCellKey;
 
     RefCellArray* pdataarray;
     if (!CellOverlappingRefMap.GetAt(auiOverlapCellKey, pdataarray) || !pdataarray) {

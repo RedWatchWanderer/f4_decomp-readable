@@ -32,8 +32,8 @@ class TBO_InstanceData;
 
 class BGSObjectInstance {
 public:
-    TESBoundObject* object;
-    TBO_InstanceData* instanceData;
+    TESBoundObject* pObject;
+    TBO_InstanceData* spInstanceData;
     BGSObjectInstance(const BGSObjectInstance&);
 };
 
@@ -64,9 +64,9 @@ struct ObjectEquipParams {
 
 namespace ActorEquipManagerEvent {
 struct Event {
-    unsigned short changeType;
-    const BGSObjectInstance* pItem;
-    Actor* pActor;
+    unsigned short ChangeType;
+    const BGSObjectInstance* pItemAffected;
+    Actor* pActorAffected;
     unsigned uiStackID;
 };
 }
@@ -107,20 +107,20 @@ bool ActorEquipManager::UnequipObject(Actor* apActor, const BGSObjectInstance& a
                                       const BGSEquipSlot* apSlotBeingReplaced)
 {
     bool bResult = false;
-    if (apActor && arObject.object) {
+    if (apActor && arObject.pObject) {
         BSAutoLock<BSSpinLock> lock(EquipLock);
         if (!apSlot)
             apSlot = GetDesiredUnequipSlot(apActor, arObject);
-        bool bQueue = abQueueEquip && apActor->ShouldQueueEquipObject(arObject.object);
+        bool bQueue = abQueueEquip && apActor->ShouldQueueEquipObject(arObject.pObject);
         ObjectEquipParams params = {auiStackID, auiNumber, apSlot, 0, bQueue, abForceEquip, abPlaySounds, abApplyNow, false, false};
         const BGSEquipSlot* pOldSlot = pSlotCurrentlyBeingReplaced;
         if (apSlotBeingReplaced)
             pSlotCurrentlyBeingReplaced = apSlotBeingReplaced;
         Unequip(apActor, BGSObjectInstanceT<TESBoundObject>(arObject), params);
         ActorEquipManagerEvent::Event event;
-        event.changeType = 1;
-        event.pItem = &arObject;
-        event.pActor = apActor;
+        event.ChangeType = 1;
+        event.pItemAffected = &arObject;
+        event.pActorAffected = apActor;
         event.uiStackID = 0;
         Notify(event);
         pSlotCurrentlyBeingReplaced = pOldSlot;
@@ -142,7 +142,7 @@ class TBO_InstanceData {
 public:
     virtual ~TBO_InstanceData();
 
-    long iRefCount;   // BSIntrusiveRefCounted
+    long uiRefCount;   // BSIntrusiveRefCounted
 };
 
 class BGSObjectInstance {
@@ -150,7 +150,7 @@ public:
     BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData = 0);
     ~BGSObjectInstance() {
         TBO_InstanceData* pData = spInstanceData;
-        if (pData && _InterlockedDecrement(&pData->iRefCount) == 0) {
+        if (pData && _InterlockedDecrement(&pData->uiRefCount) == 0) {
             delete pData;
         }
     }
@@ -160,11 +160,11 @@ public:
 };
 
 struct MagicEquipParams {
-    MagicEquipParams(const BGSEquipSlot* apSlot) : pEquipSlot(apSlot), bQueueEquip(false), bPlayEquipSounds(false) {}
+    MagicEquipParams(const BGSEquipSlot* apSlot) : pEquipSlot(apSlot), bQueueEquip(false), bForceEquip(false) {}
 
     const BGSEquipSlot* pEquipSlot;
     bool bQueueEquip;
-    bool bPlayEquipSounds;
+    bool bForceEquip;
 };
 
 class ActorEquipManager {
@@ -437,7 +437,7 @@ namespace ns_ActorEquipManager_ToggleEquipItem {
 class Actor;
 struct BGSInventoryInterface;
 class ActorEquipManager;
-class InventoryInterface { public: class Handle { public: unsigned id; }; };
+class InventoryInterface { public: class Handle { public: unsigned uiID; }; };
 class TESForm { public: char formHeader[0x1a]; unsigned char formType; };
 class TESBoundObject : public TESForm {};
 struct RefCounted {
@@ -447,27 +447,27 @@ struct RefCounted {
 };
 class TBO_InstanceData : public RefCounted {};
 class BGSObjectInstance { public:
-    TESBoundObject* object;
-    TBO_InstanceData* instanceData;
+    TESBoundObject* pObject;
+    TBO_InstanceData* spInstanceData;
     BGSObjectInstance(TESForm*, TBO_InstanceData*);
-    ~BGSObjectInstance() { TBO_InstanceData* data = instanceData; if (data && !_InterlockedDecrement(&data->refs)) delete data; }
+    ~BGSObjectInstance() { TBO_InstanceData* data = spInstanceData; if (data && !_InterlockedDecrement(&data->refs)) delete data; }
 };
 struct EquippedItemData {
-    BGSObjectInstance item;
-    unsigned count;
-    unsigned slots[1];
-    bool equipped, locked;
-    EquippedItemData() : item(0,0), count(0), equipped(false), locked(false) { slots[0] = 0; }
+    BGSObjectInstance Obj;
+    unsigned uiStackCount;
+    unsigned Slots[1];
+    bool bEquipStateLocked, bShouldEquip;
+    EquippedItemData() : Obj(0,0), uiStackCount(0), bEquipStateLocked(false), bShouldEquip(false) { Slots[0] = 0; }
 };
 class BGSInventoryItem { public:
     class Stack : public RefCounted { public:
-        Stack* nextStack;
+        Stack* spNextStack;
     };
-    TESBoundObject* object;
-    Stack* stackData;
+    TESBoundObject* pObject;
+    Stack* spStackData;
     template<class Visitor> void ForEachStack(const Visitor& visit) const {
         bool keepGoing = true;
-        for (Stack* current = stackData; keepGoing && current; current = current->nextStack)
+        for (Stack* current = spStackData; keepGoing && current; current = current->spNextStack)
             keepGoing = visit(*current);
     }
     const Stack* GetStackAt(unsigned) const;
@@ -483,12 +483,12 @@ extern BGSEquipSlot* BGSEquipType_GetEquipSlotForForm(TESBoundObject*,const TBO_
 extern void SendHUDMessage_ShowHUDMessage(const char*,const char*,bool,bool);
 extern const char *sCantEquipGeneric_uValue_str,*sCantUnequipGeneric_uValue_str,*sCantEquipBrokenItem_uValue_str,*sCantEquipNonPA_uValue_str,*sCantEquipPA_uValue_str,*sCantEquipMods_uValue_str;
 struct UnequipSlots {
-    ActorEquipManager* manager;
-    Actor*& actor;
-    EquippedItemData& data;
-    unsigned& amount;
-    BGSEquipSlot*& slot;
-    bool& queue;
+    ActorEquipManager* __this;
+    Actor*& apActor;
+    EquippedItemData& equippedItemData;
+    unsigned& iamount;
+    BGSEquipSlot*& pitemEquipSlot;
+    bool& shouldQueueEquip;
 };
 extern void BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_919b325d(unsigned&, const UnequipSlots&);
 extern bool BGSInventoryItem_Stack_operator_eq(const BGSInventoryItem::Stack*, const BGSInventoryItem::Stack&);
@@ -513,12 +513,12 @@ public:
 bool ActorEquipManager::ToggleEquipItem(Actor* apActor, const InventoryInterface::Handle& arhItem, unsigned auiStackID, const BGSEquipSlot* apSlot, bool abAllowUnequip, bool abForceEquip)
 {
     bool success = false;
-    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arhItem.id);
+    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arhItem.uiID);
     if (item) {
         const BGSInventoryItem::Stack* stack = item->GetStackAt(auiStackID);
         if (stack) {
             _InterlockedIncrement(&stack->refs);
-            if (BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->ForceMergeStacks(arhItem.id)) {
+            if (BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->ForceMergeStacks(arhItem.uiID)) {
                 unsigned newStackID = 0;
                 FindStack find = {stack,newStackID};
                 item->ForEachStack(find);
@@ -528,14 +528,14 @@ bool ActorEquipManager::ToggleEquipItem(Actor* apActor, const InventoryInterface
         }
     }
     EquippedItemData equippedItemData;
-    BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->GetEquippedItemData(arhItem.id,auiStackID,equippedItemData);
-    if (apActor && equippedItemData.item.object) {
-        unsigned iamount = equippedItemData.item.object->formType == 44 ? equippedItemData.count : 1;
-        BGSEquipSlot* pitemEquipSlot = BGSEquipType_GetEquipSlotForForm(equippedItemData.item.object,equippedItemData.item.instanceData);
+    BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->GetEquippedItemData(arhItem.uiID,auiStackID,equippedItemData);
+    if (apActor && equippedItemData.Obj.pObject) {
+        unsigned iamount = equippedItemData.Obj.pObject->formType == 44 ? equippedItemData.uiStackCount : 1;
+        BGSEquipSlot* pitemEquipSlot = BGSEquipType_GetEquipSlotForForm(equippedItemData.Obj.pObject,equippedItemData.Obj.spInstanceData);
         unsigned uiitemEquipSlotCount = pitemEquipSlot ? pitemEquipSlot->GetSlotCount() : 1;
         unsigned equippedCount = 0;
-        for (unsigned bits=equippedItemData.slots[0]; bits; bits &= bits-1) ++equippedCount;
-        bool shouldQueueEquip = apActor && apActor->ShouldQueueEquipObject(equippedItemData.item.object);
+        for (unsigned bits=equippedItemData.Slots[0]; bits; bits &= bits-1) ++equippedCount;
+        bool shouldQueueEquip = apActor && apActor->ShouldQueueEquipObject(equippedItemData.Obj.pObject);
         int result = CanEquip(*apActor,arhItem,auiStackID);
         if (!result || (result == 5 && abForceEquip)) {
             success = true;
@@ -543,23 +543,23 @@ bool ActorEquipManager::ToggleEquipItem(Actor* apActor, const InventoryInterface
                 if (abAllowUnequip) {
                     if (!apSlot) {
                         UnequipSlots each = {this, apActor, equippedItemData, iamount, pitemEquipSlot, shouldQueueEquip};
-                        BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_919b325d(equippedItemData.slots[0],each);
-                    } else UnequipObject(apActor,equippedItemData.item,iamount,apSlot,~0u,shouldQueueEquip,false,true,false,0);
+                        BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_919b325d(equippedItemData.Slots[0],each);
+                    } else UnequipObject(apActor,equippedItemData.Obj,iamount,apSlot,~0u,shouldQueueEquip,false,true,false,0);
                 } else success = false;
             } else if (equippedCount) {
                 unsigned firstSlot = ~0u;
                 for (unsigned i=0; i<3 && firstSlot>3; ++i)
-                    firstSlot = (equippedItemData.slots[0] & (1u << (i))) ? i : ~0u;
+                    firstSlot = (equippedItemData.Slots[0] & (1u << (i))) ? i : ~0u;
                 const BGSEquipSlot* punequipSlot = pitemEquipSlot ? pitemEquipSlot->GetBaseSlot(firstSlot) : 0;
                 bool changeSlot = apSlot && apSlot != punequipSlot && uiitemEquipSlotCount>1;
-                if (equippedItemData.count>equippedCount && changeSlot)
-                    EquipObject(apActor,equippedItemData.item,auiStackID,iamount,apSlot,shouldQueueEquip,abForceEquip,true,false,abForceEquip);
+                if (equippedItemData.uiStackCount>equippedCount && changeSlot)
+                    EquipObject(apActor,equippedItemData.Obj,auiStackID,iamount,apSlot,shouldQueueEquip,abForceEquip,true,false,abForceEquip);
                 else if (abAllowUnequip) {
-                    UnequipObject(apActor,equippedItemData.item,iamount,punequipSlot,~0u,shouldQueueEquip,abForceEquip,true,false,0);
+                    UnequipObject(apActor,equippedItemData.Obj,iamount,punequipSlot,~0u,shouldQueueEquip,abForceEquip,true,false,0);
                     if (changeSlot)
-                        EquipObject(apActor,equippedItemData.item,auiStackID,iamount,apSlot,shouldQueueEquip,abForceEquip,true,false,abForceEquip);
+                        EquipObject(apActor,equippedItemData.Obj,auiStackID,iamount,apSlot,shouldQueueEquip,abForceEquip,true,false,abForceEquip);
                 } else success = false;
-            } else EquipObject(apActor,equippedItemData.item,auiStackID,iamount,apSlot,shouldQueueEquip,abForceEquip,true,false,abForceEquip);
+            } else EquipObject(apActor,equippedItemData.Obj,auiStackID,iamount,apSlot,shouldQueueEquip,abForceEquip,true,false,abForceEquip);
         } else {
             success = false;
             switch (result) {
@@ -580,7 +580,7 @@ namespace ns_ActorEquipManager_DoUnequip {
 struct TESBoundObject
 {
     uint8_t unk00[0x1a];
-    uint8_t formType;  // 1A
+    uint8_t cFormType;  // 1A
 };
 
 class TBO_InstanceData
@@ -604,16 +604,16 @@ struct InstanceDataPointer
 
 struct BGSObjectInstance
 {
-    TESBoundObject* object;            // 00
-    InstanceDataPointer instanceData;  // 08
+    TESBoundObject* pObject;            // 00
+    InstanceDataPointer spInstanceData;  // 08
 };
 
 struct ObjectEquipParams
 {
     void* unk00;          // 00
-    BGSEquipSlot* ammo;           // 08
-    void* source;         // 10
-    bool queueEquip;      // 18
+    BGSEquipSlot* pEquipSlot;           // 08
+    void* pSlotBeingReplaced;         // 10
+    bool bQueueEquip;      // 18
 };
 
 class ActorHandleResult
@@ -622,7 +622,7 @@ public:
     ActorHandleResult();
     void SendUIMessage_SendInventoryUpdateMessage(TESBoundObject* object);
 
-    uint32_t value;
+    uint32_t iBits;
 };
 
 class Actor
@@ -647,16 +647,16 @@ public:
 // Unequips an object instance from the actor (the DoUnequip step for BGSObjectInstanceT<TESBoundObject>).
 void ActorEquipManager::DoUnequip(Actor* apEquipper, BGSObjectInstance aObject, ObjectEquipParams& arParams) const
 {
-    if (arParams.queueEquip)
+    if (arParams.bQueueEquip)
     {
-        arParams.source = pSlotCurrentlyBeingReplaced;
-        Actor_QueueUnequipObject(apEquipper, aObject.object, arParams);
+        arParams.pSlotBeingReplaced = pSlotCurrentlyBeingReplaced;
+        Actor_QueueUnequipObject(apEquipper, aObject.pObject, arParams);
     }
     else
-        Actor_UnequipObject(apEquipper, aObject.object, arParams);
-    if (aObject.object->formType == 0x1a && arParams.ammo)
-        Actor_SetSelectedSpell(apEquipper, Actor_GetMagicCastingSource_BGSEquipSlot(apEquipper, arParams.ammo), 0);
-    TESBoundObject* item = aObject.object;
+        Actor_UnequipObject(apEquipper, aObject.pObject, arParams);
+    if (aObject.pObject->cFormType == 0x1a && arParams.pEquipSlot)
+        Actor_SetSelectedSpell(apEquipper, Actor_GetMagicCastingSource_BGSEquipSlot(apEquipper, arParams.pEquipSlot), 0);
+    TESBoundObject* item = aObject.pObject;
     apEquipper->TESObjectREFR_GetHandle().SendUIMessage_SendInventoryUpdateMessage(item);
 }
 }   // namespace ns_ActorEquipManager_DoUnequip
@@ -739,8 +739,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -777,8 +777,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_49ed00ed(manager, &pair);
         }
     }
@@ -1005,7 +1005,7 @@ public:
     void SetSelectedSpell(MagicSystem::CastingSource aeSource, MagicItem* apItem);
     void ResetDamagePerSecond(Actor* apActor);
 
-    uint64_t uiUnknown110, uiUnknown118, uiUnknown120, uiUnknown128, uiUnknown130, uiUnknown138;
+    uint64_t uiUnknown110, pPostUpdateDispelList, uiUnknown120, uiUnknown128, uiUnknown130, uiUnknown138;
     uint64_t uiUnknown140, uiUnknown148, uiUnknown150, uiUnknown158, uiUnknown160, uiUnknown168;
     uint64_t uiUnknown170, uiUnknown178, uiUnknown180, uiUnknown188, uiUnknown190, uiUnknown198;
     uint64_t uiUnknown1A0, uiUnknown1A8, uiUnknown1B0, uiUnknown1B8, uiUnknown1C0, uiUnknown1C8;
@@ -1015,21 +1015,21 @@ public:
     uint64_t uiUnknown260, uiUnknown268, uiUnknown270, uiUnknown278, uiUnknown280, uiUnknown288;
     uint64_t uiUnknown290, uiUnknown298, uiUnknown2A0, uiUnknown2A8, uiUnknown2B0, uiUnknown2B8;
     uint64_t uiUnknown2C0, uiUnknown2C8, uiUnknown2D0, uiUnknown2D8, uiUnknown2E0, uiUnknown2E8;
-    uint64_t uiUnknown2F0, uiUnknown2F8;
+    uint64_t pEditorLocForm, pEditorLocation;
     AIProcess* pCurrentProcess;   // +0x300
     class ActorMover* pActorMover;   // +0x308
     class BGSKeyword* pSpeakingAnimArchType;   // +0x310
-    uint64_t uiUnknown318;
+    uint64_t spMovementController;
     class TESPackage* pInitialPackage;   // +0x320
     class CombatController* pCombatController;   // +0x328
     class TESFaction* pVendorFaction;   // +0x330
-    uint64_t uiUnknown338, uiUnknown340, uiUnknown348, uiUnknown350, uiUnknown358, uiUnknown360;
-    uint64_t uiUnknown368;
+    uint64_t AVStorage_BaseValuesA_pBuffer, uiUnknown340, uiUnknown348, AVStorage_ModifiersA_pBuffer, uiUnknown358, uiUnknown360;
+    uint64_t AVStorage_AVLock;
     class BGSDialogueBranch* pExclusiveBranch;   // +0x370
-    uint32_t uiUnknown378;
-    uint32_t uiUnknown37C;
-    uint32_t uiUnknown380;
-    uint32_t uiUnknown384;
+    uint32_t eCriticalStage;
+    uint32_t hDialogueItemTarget;
+    uint32_t hCurrentCombatTarget;
+    uint32_t hMyKiller;
     float fCheckMyDeadBodyTimer;   // +0x388
     float fVoiceTimer;   // +0x38C
     float fVoiceLengthTotal;   // +0x390
@@ -1037,7 +1037,7 @@ public:
     int iThiefCrimeStamp;   // +0x398
     int iActionValue;   // +0x39C
     float fTimeronAction;   // +0x3A0
-    uint32_t uiUnknown3A4;
+    uint32_t fCalculateVendorFactionTimer;
     unsigned int iIntimidateBribeDayStamp;   // +0x3A8
     float fEquippedWeight;   // +0x3AC
     uint64_t uiUnknown3B0, uiUnknown3B8, uiUnknown3C0;
@@ -1047,10 +1047,10 @@ public:
     class TESForm* pSelectedPower;   // +0x410
     class TESRace* pRace;   // +0x418
     class Perks* pPerks;   // +0x420
-    uint64_t uiUnknown428;
-    uint32_t uiUnknown430;
-    uint32_t uiUnknown434;
-    uint32_t uiUnknown438;
+    uint64_t spBiped;
+    uint32_t AddingToOrRemovingFromScene;
+    uint32_t PerkArrayLock_uiWriterThread;
+    uint32_t PerkArrayLock_uiLock;
     unsigned int uiFlags;   // +0x43C
     unsigned int uiMoreFlags;   // +0x440
     uint32_t uiUnknown444;
@@ -1096,43 +1096,43 @@ public:
     uint64_t uiUnknown610, uiUnknown618, uiUnknown620;
     BSSpinLock ActorToDisplayOnHUDLock;   // +0x628
     BSSpinLock QuestTargetLock;   // +0x630
-    uint64_t uiUnknown638, uiUnknown640, uiUnknown648, uiUnknown650, uiUnknown658, uiUnknown660;
-    uint64_t uiUnknown668, uiUnknown670, uiUnknown678, uiUnknown680, uiUnknown688, uiUnknown690;
+    uint64_t uiUnknown638, uiUnknown640, uiUnknown648, CrimeGoldMap_pTerminator, uiUnknown658, CrimeGoldMap_pTable;
+    uint64_t uiUnknown668, uiUnknown670, uiUnknown678, StolenItemValueMap_pTerminator, uiUnknown688, StolenItemValueMap_pTable;
     uint64_t uiUnknown698, uiUnknown6A0, uiUnknown6A8, uiUnknown6B0, uiUnknown6B8;
     uint32_t uiUnknown6C0;
-    uint32_t uiUnknown6C4;
-    uint64_t uiUnknown6C8, uiUnknown6D0, uiUnknown6D8, uiUnknown6E0, uiUnknown6E8, uiUnknown6F0;
+    uint32_t hCommandWaitMarker;
+    uint64_t uiUnknown6C8, uiUnknown6D0, uiUnknown6D8, FactionOwnerFriendsMap_pTerminator, uiUnknown6E8, FactionOwnerFriendsMap_pTable;
     uint64_t uiUnknown6F8;
     uint64_t uiUnknown700, uiUnknown708;
     uint64_t uiUnknown710, uiUnknown718;
     NiPoint3 BulletAutoAim;   // +0x720
     NiPoint3 CachedVelocity;   // +0x72C
-    uint64_t uiUnknown738, uiUnknown740, uiUnknown748;
-    uint64_t uiUnknown750, uiUnknown758, uiUnknown760;
-    uint64_t uiUnknown768, uiUnknown770, uiUnknown778;
+    uint64_t CurrentMapMarkers_pBuffer, uiUnknown740, uiUnknown748;
+    uint64_t VelocityArray_pBuffer, uiUnknown758, uiUnknown760;
+    uint64_t RunesCast_pBuffer, uiUnknown770, uiUnknown778;
     BSTArray<class TESImageSpaceModifier*> pAnimationImageSpaceModifierA;   // +0x780
     BSTArray<class ImageSpaceModifierInstanceForm*> pAnimationImageSpaceInstanceA;   // +0x798
-    uint64_t uiUnknown7B0, uiUnknown7B8, uiUnknown7C0;
+    uint64_t PlayerLights_pBuffer, uiUnknown7B8, uiUnknown7C0;
     BSSimpleList<class TESQuestStageItem*> listQuestLog;   // +0x7C8
-    uint64_t uiUnknown7D8, uiUnknown7E0, uiUnknown7E8;
-    uint64_t uiUnknown7F0, uiUnknown7F8, uiUnknown800, uiUnknown808, uiUnknown810, uiUnknown818;
-    uint64_t uiUnknown820, uiUnknown828, uiUnknown830, uiUnknown838, uiUnknown840, uiUnknown848;
-    uint64_t uiUnknown850, uiUnknown858, uiUnknown860, uiUnknown868, uiUnknown870, uiUnknown878;
-    uint64_t uiUnknown880, uiUnknown888;
-    uint64_t uiUnknown890, uiUnknown898, uiUnknown8A0, uiUnknown8A8;
+    uint64_t listObjectives_pBuffer, uiUnknown7E0, uiUnknown7E8;
+    uint64_t uiUnknown7F0, uiUnknown7F8, uiUnknown800, QuestTargets_pTerminator, uiUnknown810, QuestTargets_pTable;
+    uint64_t uiUnknown820, uiUnknown828, uiUnknown830, CurrentSayOnceInfosMap_pTerminator, uiUnknown840, CurrentSayOnceInfosMap_pTable;
+    uint64_t uiUnknown850, uiUnknown858, uiUnknown860, CurrentSpeechRepeatMap_pTerminator, uiUnknown870, CurrentSpeechRepeatMap_pTable;
+    uint64_t uiUnknown880, DroppedRefList_m_pkNext;
+    uint64_t uiUnknown890, uiUnknown898, RandomDoorSpaceMap_m_ppkHashTable, uiUnknown8A8;
     class TESWorldSpace* pCachedWorldspace;   // +0x8B0
     NiPoint3 ExteriorPosition;   // +0x8B8
     uint32_t uiUnknown8C4;
     uint64_t uiUnknown8C8, uiUnknown8D0, uiUnknown8D8, uiUnknown8E0;
-    uint64_t uiUnknown8E8, uiUnknown8F0, uiUnknown8F8, uiUnknown900, uiUnknown908, uiUnknown910;
-    uint64_t uiUnknown918, uiUnknown920, uiUnknown928, uiUnknown930, uiUnknown938, uiUnknown940;
-    uint64_t uiUnknown948, uiUnknown950, uiUnknown958, uiUnknown960, uiUnknown968, uiUnknown970;
-    uint64_t uiUnknown978, uiUnknown980, uiUnknown988, uiUnknown990, uiUnknown998, uiUnknown9A0;
+    uint64_t kQueuedTargetLoc_pWorld, kQueuedTargetLoc_pInterior, kQueuedTargetLoc_pTransitionTel, uiUnknown900, uiUnknown908, uiUnknown910;
+    uint64_t kQueuedTargetLoc_pWalkThroughDoor, kQueuedTargetLoc_pfnArrivalFunc, kQueuedTargetLoc_iArrivalFuncData, uiUnknown930, uiUnknown938, uiUnknown940;
+    uint64_t QueuedFlightLoc_pWorld, QueuedFlightLoc_pInterior, QueuedFlightLoc_pTransitionTel, uiUnknown960, uiUnknown968, uiUnknown970;
+    uint64_t QueuedFlightLoc_pWalkThroughDoor, QueuedFlightLoc_pfnArrivalFunc, QueuedFlightLoc_iArrivalFuncData, uiUnknown990, uiUnknown998, uiUnknown9A0;
     uint64_t uiUnknown9A8;
     uint64_t uiUnknown9B0, uiUnknown9B8;
     class BSPathingSolution* pFlightMountPathingSolution;   // +0x9C0
     const class TESObjectCELL* pFlightMountPreloadCell;   // +0x9C8
-    uint64_t uiUnknown9D0;
+    uint64_t MagicFailureSound;
     BSTArray<unsigned int> RumorTopicInfoList;   // +0x9D8
     unsigned int TestChallangeInfoID;   // +0x9F0
     uint32_t uiUnknown9F4;
@@ -1142,37 +1142,37 @@ public:
     float fStealWarningTimer;   // +0xA0C
     int iNumberofPickpocketWarnings;   // +0xA10
     float fPickPocketWarningTimer;   // +0xA14
-    uint32_t uiUnknownA18;
-    uint32_t uiUnknownA1C;
-    uint64_t uiUnknownA20;
+    uint32_t WarnToLeaveTimeStamp;
+    uint32_t UsingTeleportDoorTimeStamp;
+    uint64_t spIronsightsDOFInstance;
     class TESFaction* pCurrentPrisonFaction;   // +0xA28
     unsigned int iJailSentence;   // +0xA30
     uint32_t uiUnknownA34;
-    uint64_t uiUnknownA38;
+    uint64_t spAutoAimDebugSphere;
     class BGSNote* pCurrHolotape;   // +0xA40
-    uint64_t uiUnknownA48;
+    uint64_t soundHand;
     int iVampireFeedDetection;   // +0xA50
     unsigned int uiMapMarkerIterator;   // +0xA54
-    uint32_t uiUnknownA58;
-    uint32_t uiUnknownA5C;
+    uint32_t hForceActivateRef;
+    uint32_t hLoopingActivateRef;
     unsigned int uiDialogueCameraLastSceneID;   // +0xA60
     uint32_t uiUnknownA64;
     uint64_t uiUnknownA68, uiUnknownA70, uiUnknownA78, uiUnknownA80, uiUnknownA88, uiUnknownA90;
     uint64_t uiUnknownA98, uiUnknownAA0, uiUnknownAA8, uiUnknownAB0, uiUnknownAB8, uiUnknownAC0;
     uint64_t uiUnknownAC8, uiUnknownAD0, uiUnknownAD8, uiUnknownAE0, uiUnknownAE8, uiUnknownAF0;
     uint64_t uiUnknownAF8, uiUnknownB00, uiUnknownB08, uiUnknownB10;
-    uint32_t uiUnknownB18;
-    uint32_t uiUnknownB1C;
-    uint64_t uiUnknownB20, uiUnknownB28, uiUnknownB30;
-    uint64_t uiUnknownB38, uiUnknownB40, uiUnknownB48;
+    uint32_t eMostRecentAction;
+    uint32_t hActorDoingPlayerCommand;
+    uint64_t uiUnknownB20, PlayerCurrentCommandType_OptionalValue, PlayerCurrentCommandType_DataLock;
+    uint64_t GrabSpringA_pBuffer, uiUnknownB40, uiUnknownB48;
     NiPoint3 GrabUserRotation;   // +0xB50
-    uint32_t uiUnknownB5C;
+    uint32_t hGrabbedObject;
     float fGrabObjectWeight;   // +0xB60
     float fGrabDistance;   // +0xB64
     unsigned int uiSecondsToSleepPerUpdate;   // +0xB68
     unsigned int uiSleepSeconds;   // +0xB6C
-    uint64_t uiUnknownB70;
-    uint64_t uiUnknownB78;
+    uint64_t sp1stPersonBipedAnim;
+    uint64_t sp1stPerson3D;
     class NiAVObject* p1stPersonTorso;   // +0xB80
     class NiAVObject* p1stPersonEye;   // +0xB88
     float fEyeHeight;   // +0xB90
@@ -1184,11 +1184,11 @@ public:
     int ihourstosleep;   // +0xBA8
     int iAmountStolenSold;   // +0xBAC
     unsigned int uiValueStolen;   // +0xBB0
-    uint32_t uiUnknownBB4;
-    uint32_t uiUnknownBB8;
+    uint32_t hLastRiddenMount;
+    uint32_t hLightTarget;
     float fSortActorDistanceTimer;   // +0xBBC
     float fSitHeadingDelta;   // +0xBC0
-    uint32_t uiUnknownBC4;
+    uint32_t hPlayerMapMarker;
     class TeleportPath* pPlayerMarkerPath;   // +0xBC8
     unsigned int uiSkillTrainingsThisLevel;   // +0xBD0
     uint32_t uiUnknownBD4;
@@ -1200,18 +1200,18 @@ public:
     unsigned int iCharacterSeed;   // +0xC18
     uint32_t uiUnknownC1C;
     class TESForm* pLastKnownGoodLocation;   // +0xC20
-    uint64_t uiUnknownC28;
-    uint64_t uiUnknownC30;
-    uint64_t uiUnknownC38;
-    uint64_t uiUnknownC40;
+    uint64_t sp1stPersonLight;
+    uint64_t sp3rdPersonLight;
+    uint64_t spPipboyLight;
+    uint64_t spNiPipboyLight;
     float fDropAngleMod;   // +0xC48
     float fLastDropAngleMod;   // +0xC4C
-    uint64_t uiUnknownC50, uiUnknownC58, uiUnknownC60;
-    uint32_t uiUnknownC68;
+    uint64_t uiUnknownC50, hAutoAimActor_OptionalValue, hAutoAimActor_DataLock;
+    uint32_t hHomingTarget;
     float fHomingTargetTimer;   // +0xC6C
-    uint64_t uiUnknownC70;
+    uint64_t spTargeted3D;
     class CombatGroup* pCombatGroup;   // +0xC78
-    uint64_t uiUnknownC80, uiUnknownC88, uiUnknownC90;
+    uint64_t ActorsToDisplayOnTheHUDArray_pBuffer, uiUnknownC88, uiUnknownC90;
     BSTArray<EquippedItem, BSTArrayHeapAllocator> LastOneHandItemArray;   // +0xC98
 };
 
@@ -1468,9 +1468,9 @@ class NiRefCountedData : public NiRefObject
 class EquippedItem
 {
 public:
-    BGSObjectInstance item;              // 0x00
+    BGSObjectInstance Item;              // 0x00
     const BGSEquipSlot* pEquipSlot;      // 0x10
-    BGSEquipIndex equipIndex;            // 0x18
+    BGSEquipIndex EquipIndex;            // 0x18
     NiPointer<NiRefCountedData> spData;  // 0x20
 };
 
@@ -1570,7 +1570,7 @@ void ActorEquipManager::Unequip<BGSObjectInstanceT<TESBoundObject>, ObjectEquipP
             pPlayer->ClearLastOneHandItems();
 
             for (EquippedItem& rItem : lastOneHandItemsA)
-                RestoreLastOneHandItem(apEquipper, rItem.item, rItem.pEquipSlot);
+                RestoreLastOneHandItem(apEquipper, rItem.Item, rItem.pEquipSlot);
         }
         apEquipper->ResetDamagePerSecond(0);
     }
@@ -1671,12 +1671,12 @@ public:
 struct ObjectEquipParams
 {
     unsigned int uiStackID;              // 0x00
-    unsigned int uiCount;                // 0x04
+    unsigned int uiNumber;                // 0x04
     const BGSEquipSlot* pEquipSlot;      // 0x08
     const BGSEquipSlot* pSlotBeingReplaced;   // 0x10
     bool bQueueEquip;                    // 0x18
     bool bForceEquip;                    // 0x19
-    bool bPlaySounds;                    // 0x1a
+    bool bPlayEquipSounds;                    // 0x1a
     bool bApplyNow;                      // 0x1b
     bool bLocked;                        // 0x1c
     bool bExtraWasDeleted;               // 0x1d
@@ -1687,9 +1687,9 @@ namespace ActorEquipManagerEvent
 // src: reasoned layout (what ActorEquipManager sends when an object is equipped or unequipped)
 struct Event
 {
-    unsigned short usChangeType;                // 0x00
-    const BGSObjectInstance* pObjectInstance;   // 0x08
-    Actor* pActor;                              // 0x10
+    unsigned short ChangeType;                // 0x00
+    const BGSObjectInstance* pItemAffected;   // 0x08
+    Actor* pActorAffected;                              // 0x10
     unsigned int uiStackID;                     // 0x18
 };
 }
@@ -1722,12 +1722,12 @@ public:
                 apSlot = GetDesiredUnequipSlot(apActor, arObject);
             ObjectEquipParams kParams;
             kParams.uiStackID = auiStackID;
-            kParams.uiCount = auiCount;
+            kParams.uiNumber = auiCount;
             kParams.pEquipSlot = apSlot;
             kParams.pSlotBeingReplaced = 0;
             kParams.bQueueEquip = abQueueEquip && apActor->ShouldQueueEquipObject(static_cast<TESBoundObject*>(arObject.pObject));
             kParams.bForceEquip = abForceEquip;
-            kParams.bPlaySounds = abPlaySounds;
+            kParams.bPlayEquipSounds = abPlaySounds;
             kParams.bApplyNow = abApplyNow;
             kParams.bLocked = false;
             kParams.bExtraWasDeleted = false;
@@ -1736,9 +1736,9 @@ public:
                 pSlotCurrentlyBeingReplaced = apSlotBeingReplaced;
             Unequip(apActor, BGSObjectInstanceT<TESBoundObject>(arObject), kParams);
             ActorEquipManagerEvent::Event kEvent;
-            kEvent.usChangeType = 1;
-            kEvent.pObjectInstance = &arObject;
-            kEvent.pActor = apActor;
+            kEvent.ChangeType = 1;
+            kEvent.pItemAffected = &arObject;
+            kEvent.pActorAffected = apActor;
             kEvent.uiStackID = 0;
             kEventSource.Notify(kEvent);
             pSlotCurrentlyBeingReplaced = pPrevious;

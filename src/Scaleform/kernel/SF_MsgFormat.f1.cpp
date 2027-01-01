@@ -194,7 +194,7 @@ struct Sink
 }
 }
 
-struct MsgFormatState
+struct Scaleform_MsgFormat
 {
     const unsigned char* __vftable;
     unsigned char EscapeChar;
@@ -229,7 +229,7 @@ struct MsgFormatState
 namespace Scaleform {
 unsigned __int64 SPrintF(const MsgFormat::Sink& result, const char* fmt, ...)  // src: PC_PDB_2019 0x1421ba250
 {
-    MsgFormatState parsed_format;
+    Scaleform_MsgFormat parsed_format;
     parsed_format.EscapeChar = 0x25;
     parsed_format.FirstArgNum = 0;
     parsed_format.NonPosParamNum = 0;

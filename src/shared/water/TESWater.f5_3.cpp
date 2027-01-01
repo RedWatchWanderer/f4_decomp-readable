@@ -55,13 +55,13 @@ class NiTexture : public NiRefObject
 class NiUpdateData
 {
 public:
-    NiUpdateData() : fTime(0.0f), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
+    NiUpdateData() : fTime(0.0f), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 
     float fTime;
     NiCamera* pCamera;
-    unsigned int uiFlags;
-    unsigned int uiRenderObjects;
-    unsigned int uiFadeNodeDepth;
+    unsigned int Flags;
+    unsigned int RenderObjects;
+    unsigned int FadeNodeDepth;
 };
 
 
@@ -121,7 +121,7 @@ public:
 
     void* m_kName;
     NiTimeController* m_spControllers;
-    NiExtraDataContainer* m_spExtraData;
+    NiExtraDataContainer* pExtra;
     NiNode* m_pkParent;
     NiTransform m_kLocal;
     NiTransform m_kWorld;
@@ -186,12 +186,12 @@ public:
     unsigned int m_uiRefCount;
     void* m_kName;
     NiTimeController* m_spControllers;
-    NiExtraDataContainer* m_spExtraData;
+    NiExtraDataContainer* pExtra;
     float fAlpha;
     int iLastRenderPassState;
     uint64_t ulFlags;
-    BSRenderPass* pRenderPassList;
-    BSRenderPass* pDebugRenderPassList;
+    BSRenderPass* kRenderPassList;
+    BSRenderPass* kDebugRenderPassList;
     BSFadeNode* pFadeNode;
     BSEffectShaderData* pEffectData;
     BSShaderMaterial* pMaterial;
@@ -460,14 +460,14 @@ public:
     static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
-    NiPlane kPlane;
+    NiPlane kWaterPlane;
     NiPointer<NiAVObject> spWaterObject;
-    NiPointer<NiAVObject> spRipples;
+    NiPointer<NiAVObject> spWaterRipplesObject;
     TESWaterForm* pWaterType;
-    NiPointer<TESWaterReflections> spReflections;
-    NiPointer<TESWaterNormals> spNormals;
-    NiPointer<TESWaterDisplacement> spDisplacement;
-    BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator> MultiBoundShapes;
+    NiPointer<TESWaterReflections> spWaterReflections;
+    NiPointer<TESWaterNormals> spWaterNormals;
+    NiPointer<TESWaterDisplacement> spWaterDisplacement;
+    BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator> MultiBoundShapeA;
     unsigned char ucFlags;
 };
 
@@ -492,10 +492,10 @@ public:
     uint64_t unk018;
     uint64_t unk020;
     uint64_t strFullName_StringData_pData;
-    uint64_t unk030;
-    uint64_t unk038;
+    uint64_t GrassCreateLock;
+    uint64_t GrassTaskLock;
     uint64_t unk040;
-    ExtraDataList* pExtraList;
+    ExtraDataList* spExtraList;
 };
 
 class TESWorldSpace
@@ -560,8 +560,8 @@ public:
     uint64_t unk1c0;
     uint64_t unk1c8;
     uint64_t pMusicType;
-    uint64_t unk1d8;
-    uint64_t unk1e0;
+    uint64_t MinimumCoords;
+    uint64_t MaximumCoords;
     uint64_t unk1e8;
     uint64_t unk1f0;
     uint64_t OffsetDataMap_m_ppkHashTable;
@@ -815,22 +815,22 @@ bool TESWaterSystem::AddWater(NiAVObject* apWaterObj, TESWaterForm* apWaterType,
         if (abProceduralWater)
         {
             pWaterObj->ucFlags |= 8;
-            pWaterObj->spRipples = BSTSingletonSDMBase_pinstanceS_BGSAutoWater->CloneWaterRipples();
+            pWaterObj->spWaterRipplesObject = BSTSingletonSDMBase_pinstanceS_BGSAutoWater->CloneWaterRipples();
             NiPoint3 wpos = apWaterObj->m_kWorld.m_Translate;
             wpos.z += 5.0f;
-            pWaterObj->spRipples->m_kLocal.m_Translate = wpos;
-            pWaterObj->spRipples->SetAppCulled(!bWaterRipplesEnabled);
-            if (pWaterObj->spRipples->GetFlag(0x4000))
+            pWaterObj->spWaterRipplesObject->m_kLocal.m_Translate = wpos;
+            pWaterObj->spWaterRipplesObject->SetAppCulled(!bWaterRipplesEnabled);
+            if (pWaterObj->spWaterRipplesObject->GetFlag(0x4000))
             {
-                BSFadeNode* pfadenode = pWaterObj->spRipples->IsFadeNode();
+                BSFadeNode* pfadenode = pWaterObj->spWaterRipplesObject->IsFadeNode();
                 if (pfadenode)
                 {
                     pfadenode->m_uFlags |= 0x8000;
                     pfadenode->fCurrentFade = 1.0f;
                 }
             }
-            pWaterObj->spRipples->Update(NiUpdateData());
-            spWaterRoot->AttachChild(pWaterObj->spRipples, true);
+            pWaterObj->spWaterRipplesObject->Update(NiUpdateData());
+            spWaterRoot->AttachChild(pWaterObj->spWaterRipplesObject, true);
         }
 
         pWaterObj->pWaterType = apWaterType;
@@ -838,11 +838,11 @@ bool TESWaterSystem::AddWater(NiAVObject* apWaterObj, TESWaterForm* apWaterType,
         NiPoint3 n;
         n = apWaterObj->m_kWorld.m_Rotate * NiPoint3(0.0f, 0.0f, 1.0f);
         if (afForcedHeight != FLT_MAX)
-            pWaterObj->kPlane = NiPlane(n, afForcedHeight);
+            pWaterObj->kWaterPlane = NiPlane(n, afForcedHeight);
         else
-            pWaterObj->kPlane = NiPlane(n, apWaterObj->m_kWorld.m_Translate);
+            pWaterObj->kWaterPlane = NiPlane(n, apWaterObj->m_kWorld.m_Translate);
 
-        const NiPlane& rkPlane = pWaterObj->kPlane;
+        const NiPlane& rkPlane = pWaterObj->kWaterPlane;
         if (!abNoDisplacements)
         {
             if (fabsf(rkPlane.m_kNormal.x - NiPoint3::UNIT_Z.x) >= 0.01f
@@ -862,7 +862,7 @@ bool TESWaterSystem::AddWater(NiAVObject* apWaterObj, TESWaterForm* apWaterType,
             pProperty->uiWaterFlags &= ~1u;
         }
         // Q14: copied from the member rather than through rkPlane
-        pProperty->kWaterPlane = pWaterObj->kPlane;
+        pProperty->kWaterPlane = pWaterObj->kWaterPlane;
         BSWaterShaderMaterial* pmat = apWaterType->pWaterShaderMaterial;
 
         if (!pmat)
@@ -890,7 +890,7 @@ bool TESWaterSystem::AddWater(NiAVObject* apWaterObj, TESWaterForm* apWaterType,
             if (bUseCubeMap)
             {
                 if (pInterior)
-                    pCubeMapName = pInterior->pExtraList->GetWaterEnvMapName();
+                    pCubeMapName = pInterior->spExtraList->GetWaterEnvMapName();
                 else if (pWorldSpace)
                     pCubeMapName = pWorldSpace->WaterEnvMap.QString();
                 if (pCubeMapName)
@@ -913,7 +913,7 @@ bool TESWaterSystem::AddWater(NiAVObject* apWaterObj, TESWaterForm* apWaterType,
 
             if (spReflections)
             {
-                pWaterObj->spReflections = spReflections;
+                pWaterObj->spWaterReflections = spReflections;
                 if (pProperty->pMaterial)
                     static_cast<BSWaterShaderMaterial*>(pProperty->pMaterial)->spReflectionTexture = spReflections->pRenderTarget ? spReflections->pRenderTarget->pTexture : 0;
             }
@@ -955,30 +955,30 @@ bool TESWaterSystem::AddWater(NiAVObject* apWaterObj, TESWaterForm* apWaterType,
                 if ((pProperty->GetWaterFlag(0x400) || pProperty->GetWaterFlag(2)) && TESWaterSystem_bAutoWaterSilhouetteReflections_uValue_str)
                     spNewReflections->usFlags |= 0x10;
                 ArrayAdd(WaterReflections, spNewReflections);
-                pWaterObj->spReflections = spNewReflections;
+                pWaterObj->spWaterReflections = spNewReflections;
             }
         }
 
         NiPointer<TESWaterNormals> spNormals = FindWaterNormals(pWaterObj->pWaterType);
         if (spNormals)
         {
-            pWaterObj->spNormals = spNormals;
+            pWaterObj->spWaterNormals = spNormals;
         }
         else
         {
             NiPointer<TESWaterNormals> spNewNormals = new TESWaterNormals(pWaterObj->pWaterType, pmat);
             ArrayAdd(WaterNormals, spNewNormals);
-            pWaterObj->spNormals = spNewNormals;
+            pWaterObj->spWaterNormals = spNewNormals;
             spNewNormals->Update();
         }
 
         if (TESWaterSystem_bUseWaterDisplacements_uValue_str && !pProperty->GetWaterFlag(2) && (pWaterObj->ucFlags & 4) == 0)
         {
-            float fheight = pWaterObj->kPlane.m_fConstant;
+            float fheight = pWaterObj->kWaterPlane.m_fConstant;
             NiPointer<TESWaterDisplacement> spDisplacement = FindWaterDisplacement(fheight, apWaterType);
             if (spDisplacement)
             {
-                pWaterObj->spDisplacement = spDisplacement;
+                pWaterObj->spWaterDisplacement = spDisplacement;
             }
             else
             {
@@ -993,12 +993,12 @@ bool TESWaterSystem::AddWater(NiAVObject* apWaterObj, TESWaterForm* apWaterType,
                 pDisplacementProperty->SetWaterFlag(0x2000, pProperty->GetWaterFlag(0x2000));
                 pDisplacementProperty->kWaterPlane = pProperty->kWaterPlane;
                 ArrayAdd(WaterDisplacements, spNewDisplacement);
-                pWaterObj->spDisplacement = spNewDisplacement;
+                pWaterObj->spWaterDisplacement = spNewDisplacement;
             }
         }
 
         if (apMultiBoundShapeA)
-            BSTArray_AppendTo_BSMultiBoundAABB(apMultiBoundShapeA, pWaterObj->MultiBoundShapes);
+            BSTArray_AppendTo_BSMultiBoundAABB(apMultiBoundShapeA, pWaterObj->MultiBoundShapeA);
 
         BSFadeNode* pfadenode = pProperty->pFadeNode;
         if (pfadenode != BSFadeNode_spNullFadeNode && pfadenode)
@@ -1021,7 +1021,7 @@ bool TESWaterSystem::AddWater(NiAVObject* apWaterObj, TESWaterForm* apWaterType,
         if (IsKindOfRTTI(&BSMultiBoundAABB_ms_RTTI, pShape))
         {
             NiPointer<BSMultiBoundAABB> spAABB = static_cast<BSMultiBoundAABB*>(pShape);
-            ArrayAdd(pWaterObj->MultiBoundShapes, spAABB);
+            ArrayAdd(pWaterObj->MultiBoundShapeA, spAABB);
         }
     }
 

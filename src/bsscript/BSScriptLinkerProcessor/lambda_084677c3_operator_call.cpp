@@ -173,7 +173,7 @@ namespace ByteCode {
     public:
         enum Kind { None = 0, VariableName = 1, StringLiteral = 2, TypeName = 8 };
 
-        Argument() : kind(None) {}
+        Argument() : kType(None) {}
         // Clear both words of the payload, including the upper half of a string handle.
         void ClearData() { memset(&data, 0, sizeof(data)); }
         Argument& operator=(const Argument&);
@@ -184,11 +184,11 @@ namespace ByteCode {
 
         ~Argument()
         {
-            if (kind == VariableName || kind == StringLiteral || kind == TypeName)
+            if (kType == VariableName || kType == StringLiteral || kType == TypeName)
                 reinterpret_cast<BSFixedString*>(&data)->~BSFixedString();
         }
 
-        Kind kind;
+        Kind kType;
         union Payload {
             Payload() { number = 0; }
             int number;
@@ -200,9 +200,9 @@ namespace ByteCode {
 
 namespace UnlinkedTypes {
     struct ObjVariable {
-        BSFixedString type;
-        unsigned int userFlags;
-        bool isConst;
+        BSFixedString sType;
+        unsigned int uiUserFlags;
+        bool bIsConst;
     };
 
     struct ObjStruct {
@@ -216,7 +216,7 @@ class Variable {
 public:
     Variable() : data(0) {}
     Variable(const Variable& value) : data(0) { Assign(value); }
-    explicit Variable(const VariableType& aType) : type(aType), data(0) {}
+    explicit Variable(const VariableType& aType) : VarType(aType), data(0) {}
     ~Variable() { Cleanup(); }
 
     Variable& operator=(const Variable& value)
@@ -227,30 +227,30 @@ public:
 
     Variable& operator=(Variable&& value)
     {
-        VariableType oldType = type;
+        VariableType oldType = VarType;
         uint64_t oldData = data;
-        type = value.type;
+        VarType = value.VarType;
         data = value.data;
-        value.type = oldType;
+        value.VarType = oldType;
         value.data = oldData;
         return *this;
     }
 
     void SetBool(bool abValue)
     {
-        if (type.GetRawType() == static_cast<TypeInfo::RawType>(5))
+        if (VarType.GetRawType() == static_cast<TypeInfo::RawType>(5))
             data = abValue;
     }
 
     void SetInt(int aiValue)
     {
-        if (type.GetRawType() == static_cast<TypeInfo::RawType>(3))
+        if (VarType.GetRawType() == static_cast<TypeInfo::RawType>(3))
             data = static_cast<unsigned int>(aiValue);
     }
 
     void SetFloat(float afValue)
     {
-        if (type.GetRawType() == static_cast<TypeInfo::RawType>(4)) {
+        if (VarType.GetRawType() == static_cast<TypeInfo::RawType>(4)) {
             uint64_t bits = 0;
             memcpy(&bits, &afValue, sizeof(afValue));
             data = bits;
@@ -259,13 +259,13 @@ public:
 
     void FromString(const BSFixedString& asValue);
 
-    const VariableType& GetType() const { return type; }
+    const VariableType& GetType() const { return VarType; }
     bool IsNoneObject() const { return data == 0; }
 
 private:
     void Cleanup();
     void Assign(const Variable&);
-    VariableType type;
+    VariableType VarType;
     uint64_t data;
 };
 
@@ -349,10 +349,10 @@ private:
 };
 
 struct lambda_084677c32354c26731fef0d8fd2b4c57 {
-    const UnlinkedTypes::ObjStruct* const& source;
-    bool& succeeded;
-    const BSFixedString& structName;
-    LinkerProcessor* const& linker;
+    const UnlinkedTypes::ObjStruct* const& apStruct;
+    bool& bstructValid;
+    const BSFixedString& sfullName;
+    LinkerProcessor* const& __this;
     StructTypeInfo* const& destination;
 
     void operator()(const BSFixedString& asVarName, const UnlinkedTypes::ObjVariable& aVar) const;
@@ -441,7 +441,7 @@ bool LinkerProcessor::ConvertVarTypeAndValue(const BSFixedString& aType, const B
         bResult = false;
     }
 
-    switch (aValue.kind) {
+    switch (aValue.kType) {
     case ByteCode::Argument::None:
         break;
     case ByteCode::Argument::StringLiteral: {
@@ -515,14 +515,14 @@ void lambda_084677c32354c26731fef0d8fd2b4c57::operator()(const BSFixedString& as
     // Q14: Clear the payload after the destination type has been initialized.
     initialValue.ClearData();
     BSFixedString sdocString;
-    source->defaults.Get(asVarName, initialValue);
-    source->documentation.Get(asVarName, sdocString);
+    apStruct->defaults.Get(asVarName, initialValue);
+    apStruct->documentation.Get(asVarName, sdocString);
 
-    StructVariableDescription description = { &asVarName, &structName };
+    StructVariableDescription description = { &asVarName, &sfullName };
     // Run each conversion even if an earlier member failed. A failure leaves the aggregate flag clear.
-    succeeded = linker->ConvertVarTypeAndValue(aVar.type, initialValue, varType, convertedValue,
-                                               description) && succeeded;
+    bstructValid = __this->ConvertVarTypeAndValue(aVar.sType, initialValue, varType, convertedValue,
+                                               description) && bstructValid;
     // The linker still registers this member when conversion fails.
-    destination->SetVar(asVarName, varType.GetType(), aVar.userFlags, aVar.isConst, convertedValue, sdocString);
+    destination->SetVar(asVarName, varType.GetType(), aVar.uiUserFlags, aVar.bIsConst, convertedValue, sdocString);
 }
 }

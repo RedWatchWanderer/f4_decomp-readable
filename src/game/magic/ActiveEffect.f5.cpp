@@ -263,7 +263,7 @@ class TESBoundObject;
 struct ActiveEffect
 {
     ActiveEffect_vtbl* vtbl;
-    unsigned int refCount;
+    unsigned int uiRefCount;
     char unk0C[0x24];
     BSSoundHandle PersistentSound;  // src: PDB 1.10.155
     BSPointerHandle hCaster;

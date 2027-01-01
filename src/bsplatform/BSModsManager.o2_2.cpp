@@ -146,10 +146,10 @@ extern BSPlatform::AsyncOp bnet_Ugc_GetDetailedContent(void* sess, const char* a
 
 namespace BSPlatform {
 
-struct AccountMgr { uint8_t pad00[0x10]; void* pSession; void* GetSession() const { return pSession; } };
+struct AccountMgr { uint8_t pad00[0x10]; void* upUser_m_ptr; void* GetSession() const { return upUser_m_ptr; } };
 struct BSModsManager {
-    Platform* pPlatform;
-    AccountMgr* pAccountMgr;
+    Platform* pParent;
+    AccountMgr* pAccountManager;
     uint64_t GetUGCAsync(const char* apId, Fn_t aCallback);
 };
 
@@ -157,12 +157,12 @@ struct BSModsManager {
 // src: PC_PDB_2019 0x14257e010
 uint64_t BSModsManager::GetUGCAsync(const char* apContentId, Fn_t aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
-    if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true) && apContentId && *apContentId) {
-        AsyncOp asyncProxy = bnet_Ugc_GetDetailedContent(pAccountMgr->GetSession(), apContentId, CallbackBind_t(this, (void(*)())BSPlatform_BSModsManager_OnGetUGC));
+    if (pParent && pParent->bInitialized && pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountManager, true) && apContentId && *apContentId) {
+        AsyncOp asyncProxy = bnet_Ugc_GetDetailedContent(pAccountManager->GetSession(), apContentId, CallbackBind_t(this, (void(*)())BSPlatform_BSModsManager_OnGetUGC));
         uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::GetDetailedContent");
         }
     }
@@ -276,10 +276,10 @@ struct BSAsyncRequest : public BSAsyncRequestBase {
 };
 
 struct Platform { uint8_t pad00[0x0a]; uint8_t bInitialized; };
-struct AccountMgr { uint8_t pad00[0x10]; void* pSession; void* GetSession() const { return pSession; } };
+struct AccountMgr { uint8_t pad00[0x10]; void* upUser_m_ptr; void* GetSession() const { return upUser_m_ptr; } };
 struct Manager {
-    Platform* pPlatform;
-    AccountMgr* pAccountMgr;
+    Platform* pParent;
+    AccountMgr* pAccountManager;
     uint64_t SubmitAsync(const char* apContentId, Func aCallback);
 };
 
@@ -293,12 +293,12 @@ namespace BSPlatform {
 // src: PC_PDB_2019 0x14257e380
 uint64_t Manager::SubmitAsync(const char* apContentId, Func aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
-    if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true) && apContentId && *apContentId) {
-        AsyncOp asyncProxy = bnet_Ugc_Delete(pAccountMgr->GetSession(), apContentId, CallbackBind(this, BSPlatform_BSModsManager_OnDeleteUGC));
+    if (pParent && pParent->bInitialized && pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountManager, true) && apContentId && *apContentId) {
+        AsyncOp asyncProxy = bnet_Ugc_Delete(pAccountManager->GetSession(), apContentId, CallbackBind(this, BSPlatform_BSModsManager_OnDeleteUGC));
         uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::Delete");
         }
     }
@@ -432,10 +432,10 @@ extern BSPlatform::AsyncOp bnet_Ugc_DownloadPreview(void* sess, const char* url,
 
 namespace BSPlatform {
 
-struct AccountMgr { uint8_t pad00[0x10]; void* pSession; void* GetSession() const { return pSession; } };
+struct AccountMgr { uint8_t pad00[0x10]; void* upUser_m_ptr; void* GetSession() const { return upUser_m_ptr; } };
 struct BSModsManager {
-    Platform* pPlatform;
-    AccountMgr* pAccountMgr;
+    Platform* pParent;
+    AccountMgr* pAccountManager;
     uint64_t DownloadImageAsync(const char* apUrl, uint8_t* apBuf, size_t aBufSize, Fn_t aCallback);
 };
 
@@ -443,12 +443,12 @@ struct BSModsManager {
 // src: PC_PDB_2019 0x14257efb0
 uint64_t BSModsManager::DownloadImageAsync(const char* apImageURL, uint8_t* apImageBuffer, size_t auiBufferSize, Fn_t aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
-    if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true) && apImageURL && *apImageURL && apImageBuffer && auiBufferSize) {
-        AsyncOp asyncProxy = bnet_Ugc_DownloadPreview(pAccountMgr->GetSession(), apImageURL, auiBufferSize, apImageBuffer, auiBufferSize, CallbackBind_t(this, (void(*)())BSPlatform_BSModsManager_OnDownloadImage));
+    if (pParent && pParent->bInitialized && pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountManager, true) && apImageURL && *apImageURL && apImageBuffer && auiBufferSize) {
+        AsyncOp asyncProxy = bnet_Ugc_DownloadPreview(pAccountManager->GetSession(), apImageURL, auiBufferSize, apImageBuffer, auiBufferSize, CallbackBind_t(this, (void(*)())BSPlatform_BSModsManager_OnDownloadImage));
         uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::DownloadPreview");
         }
     }
@@ -562,10 +562,10 @@ struct BSAsyncRequest : public BSAsyncRequestBase {
 };
 
 struct Platform { uint8_t pad00[0x0a]; uint8_t bInitialized; };
-struct AccountMgr { uint8_t pad00[0x10]; void* pSession; void* GetSession() const { return pSession; } };
+struct AccountMgr { uint8_t pad00[0x10]; void* upUser_m_ptr; void* GetSession() const { return upUser_m_ptr; } };
 struct Manager {
-    Platform* pPlatform;
-    AccountMgr* pAccountMgr;
+    Platform* pParent;
+    AccountMgr* pAccountManager;
     uint64_t SubmitAsync(const char* apContentId, Func aCallback);
 };
 
@@ -579,12 +579,12 @@ namespace BSPlatform {
 // src: PC_PDB_2019 0x14257f320
 uint64_t Manager::SubmitAsync(const char* apContentId, Func aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
-    if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true) && apContentId && *apContentId) {
-        AsyncOp asyncProxy = bnet_Ugc_Subscribe(pAccountMgr->GetSession(), apContentId, CallbackBind(this, BSPlatform_BSModsManager_OnSubscribe));
+    if (pParent && pParent->bInitialized && pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountManager, true) && apContentId && *apContentId) {
+        AsyncOp asyncProxy = bnet_Ugc_Subscribe(pAccountManager->GetSession(), apContentId, CallbackBind(this, BSPlatform_BSModsManager_OnSubscribe));
         uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::Subscribe");
         }
     }
@@ -698,10 +698,10 @@ struct BSAsyncRequest : public BSAsyncRequestBase {
 };
 
 struct Platform { uint8_t pad00[0x0a]; uint8_t bInitialized; };
-struct AccountMgr { uint8_t pad00[0x10]; void* pSession; void* GetSession() const { return pSession; } };
+struct AccountMgr { uint8_t pad00[0x10]; void* upUser_m_ptr; void* GetSession() const { return upUser_m_ptr; } };
 struct Manager {
-    Platform* pPlatform;
-    AccountMgr* pAccountMgr;
+    Platform* pParent;
+    AccountMgr* pAccountManager;
     uint64_t SubmitAsync(const char* apContentId, Func aCallback);
 };
 
@@ -715,12 +715,12 @@ namespace BSPlatform {
 // src: PC_PDB_2019 0x14257f650
 uint64_t Manager::SubmitAsync(const char* apContentId, Func aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
-    if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true) && apContentId && *apContentId) {
-        AsyncOp asyncProxy = bnet_Ugc_Unsubscribe(pAccountMgr->GetSession(), apContentId, CallbackBind(this, BSPlatform_BSModsManager_OnUnsubscribe));
+    if (pParent && pParent->bInitialized && pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountManager, true) && apContentId && *apContentId) {
+        AsyncOp asyncProxy = bnet_Ugc_Unsubscribe(pAccountManager->GetSession(), apContentId, CallbackBind(this, BSPlatform_BSModsManager_OnUnsubscribe));
         uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::Unsubscribe");
         }
     }
@@ -834,10 +834,10 @@ struct BSAsyncRequest : public BSAsyncRequestBase {
 };
 
 struct Platform { uint8_t pad00[0x0a]; uint8_t bInitialized; };
-struct AccountMgr { uint8_t pad00[0x10]; void* pSession; void* GetSession() const { return pSession; } };
+struct AccountMgr { uint8_t pad00[0x10]; void* upUser_m_ptr; void* GetSession() const { return upUser_m_ptr; } };
 struct Manager {
-    Platform* pPlatform;
-    AccountMgr* pAccountMgr;
+    Platform* pParent;
+    AccountMgr* pAccountManager;
     uint64_t SubmitAsync(const char* apContentId, Func aCallback);
 };
 
@@ -851,12 +851,12 @@ namespace BSPlatform {
 // src: PC_PDB_2019 0x14257f980
 uint64_t Manager::SubmitAsync(const char* apContentId, Func aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
-    if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true) && apContentId && *apContentId) {
-        AsyncOp asyncProxy = bnet_Ugc_Follow(pAccountMgr->GetSession(), apContentId, CallbackBind(this, BSPlatform_BSModsManager_OnFollow));
+    if (pParent && pParent->bInitialized && pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountManager, true) && apContentId && *apContentId) {
+        AsyncOp asyncProxy = bnet_Ugc_Follow(pAccountManager->GetSession(), apContentId, CallbackBind(this, BSPlatform_BSModsManager_OnFollow));
         uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::Follow");
         }
     }
@@ -970,10 +970,10 @@ struct BSAsyncRequest : public BSAsyncRequestBase {
 };
 
 struct Platform { uint8_t pad00[0x0a]; uint8_t bInitialized; };
-struct AccountMgr { uint8_t pad00[0x10]; void* pSession; void* GetSession() const { return pSession; } };
+struct AccountMgr { uint8_t pad00[0x10]; void* upUser_m_ptr; void* GetSession() const { return upUser_m_ptr; } };
 struct Manager {
-    Platform* pPlatform;
-    AccountMgr* pAccountMgr;
+    Platform* pParent;
+    AccountMgr* pAccountManager;
     uint64_t SubmitAsync(const char* apContentId, Func aCallback);
 };
 
@@ -987,12 +987,12 @@ namespace BSPlatform {
 // src: PC_PDB_2019 0x14257fcb0
 uint64_t Manager::SubmitAsync(const char* apContentId, Func aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
-    if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true) && apContentId && *apContentId) {
-        AsyncOp asyncProxy = bnet_Ugc_Unfollow(pAccountMgr->GetSession(), apContentId, CallbackBind(this, BSPlatform_BSModsManager_OnUnfollow));
+    if (pParent && pParent->bInitialized && pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountManager, true) && apContentId && *apContentId) {
+        AsyncOp asyncProxy = bnet_Ugc_Unfollow(pAccountManager->GetSession(), apContentId, CallbackBind(this, BSPlatform_BSModsManager_OnUnfollow));
         uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::Unfollow");
         }
     }
@@ -1106,10 +1106,10 @@ struct BSAsyncRequest : public BSAsyncRequestBase {
 };
 
 struct Platform { uint8_t pad00[0x0a]; uint8_t bInitialized; };
-struct AccountMgr { uint8_t pad00[0x10]; void* pSession; void* GetSession() const { return pSession; } };
+struct AccountMgr { uint8_t pad00[0x10]; void* upUser_m_ptr; void* GetSession() const { return upUser_m_ptr; } };
 struct Manager {
-    Platform* pPlatform;
-    AccountMgr* pAccountMgr;
+    Platform* pParent;
+    AccountMgr* pAccountManager;
     uint64_t SubmitAsync(const char* apContentId, int32_t aiVal, Func aCallback);
 };
 
@@ -1123,12 +1123,12 @@ namespace BSPlatform {
 // src: PC_PDB_2019 0x14257fff0
 uint64_t Manager::SubmitAsync(const char* apContentId, int32_t aiRating, Func aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
-    if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true) && apContentId && *apContentId) {
-        AsyncOp asyncProxy = bnet_Ugc_Rate(pAccountMgr->GetSession(), apContentId, aiRating, CallbackBind(this, BSPlatform_BSModsManager_OnRateContent));
+    if (pParent && pParent->bInitialized && pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountManager, true) && apContentId && *apContentId) {
+        AsyncOp asyncProxy = bnet_Ugc_Rate(pAccountManager->GetSession(), apContentId, aiRating, CallbackBind(this, BSPlatform_BSModsManager_OnRateContent));
         uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::Rate");
         }
     }
@@ -1262,10 +1262,10 @@ extern BSPlatform::AsyncOp bnet_Ugc_Flag(void* sess, const char* apId, const cha
 
 namespace BSPlatform {
 
-struct AccountMgr { uint8_t pad00[0x10]; void* pSession; void* GetSession() const { return pSession; } };
+struct AccountMgr { uint8_t pad00[0x10]; void* upUser_m_ptr; void* GetSession() const { return upUser_m_ptr; } };
 struct BSModsManager {
-    Platform* pPlatform;
-    AccountMgr* pAccountMgr;
+    Platform* pParent;
+    AccountMgr* pAccountManager;
     uint64_t FlagContentAsync(const char* apId, int32_t eType, const char* apReason, Fn_t aCallback);
 };
 
@@ -1273,12 +1273,12 @@ struct BSModsManager {
 // src: PC_PDB_2019 0x142580360
 uint64_t BSModsManager::FlagContentAsync(const char* apContentId, int32_t aeAbuseType, const char* apMessage, Fn_t aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
-    if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true) && apContentId && *apContentId) {
-        AsyncOp asyncProxy = bnet_Ugc_Flag(pAccountMgr->GetSession(), apContentId, apMessage, BSPlatform_GetBDKAbuseType(aeAbuseType), CallbackBind_t(this, (void(*)())BSPlatform_BSModsManager_OnFlagContent));
+    if (pParent && pParent->bInitialized && pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountManager, true) && apContentId && *apContentId) {
+        AsyncOp asyncProxy = bnet_Ugc_Flag(pAccountManager->GetSession(), apContentId, apMessage, BSPlatform_GetBDKAbuseType(aeAbuseType), CallbackBind_t(this, (void(*)())BSPlatform_BSModsManager_OnFlagContent));
         uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::Flag");
         }
     }
@@ -1418,10 +1418,10 @@ extern BSPlatform::AsyncOp bnet_Ugc_ListFeatured(const BSPlatform::BaseCallback&
 
 namespace BSPlatform {
 
-struct AccountMgr { uint8_t pad00[0x10]; void* pSession; void* GetSession() const { return pSession; } };
+struct AccountMgr { uint8_t pad00[0x10]; void* upUser_m_ptr; void* GetSession() const { return upUser_m_ptr; } };
 struct BSModsManager {
-    Platform* pPlatform;
-    AccountMgr* pAccountMgr;
+    Platform* pParent;
+    AccountMgr* pAccountManager;
     uint64_t GetFeaturedContentListAsync(Fn_t aCallback);
 };
 
@@ -1429,12 +1429,12 @@ struct BSModsManager {
 // src: PC_PDB_2019 0x142581720
 uint64_t BSModsManager::GetFeaturedContentListAsync(Fn_t aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
-    if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true)) {
+    if (pParent && pParent->bInitialized && pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountManager, true)) {
         AsyncOp asyncProxy = bnet_Ugc_ListFeatured(CallbackBind_t(this, (void(*)())BSPlatform_BSModsManager_OnGetFeaturedContentList));
         uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::ListFeatured");
         }
     }
@@ -1577,8 +1577,8 @@ namespace BSPlatform {
 
 struct AccountMgr { uint8_t pad00[0x10]; void* pSession; void* GetSession() const { return pSession; } };
 struct BSModsManager {
-    Platform* pPlatform;
-    AccountMgr* pAccountMgr;
+    Platform* pParent;
+    AccountMgr* pAccountManager;
     uint64_t GetCategoriesListAsync(Fn_t aCallback);
 };
 
@@ -1586,12 +1586,12 @@ struct BSModsManager {
 // src: PC_PDB_2019 0x142582250
 uint64_t BSModsManager::GetCategoriesListAsync(Fn_t aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
-    if (pPlatform && pPlatform->bInitialized) {
+    if (pParent && pParent->bInitialized) {
         AsyncOp asyncProxy = bnet_Ugc_ListCategories(CallbackBind_t(this, (void(*)())BSPlatform_BSModsManager_OnGetCategories));
         uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::ListCategories");
         }
     }
@@ -1634,7 +1634,7 @@ struct StringList : public BSTArrayHeapAllocator
 
 struct BSModsManager
 {
-    uint8_t* info;                  // 0x00
+    uint8_t* pParent;                  // 0x00
     char pad[0x18];
     StringList strings;   // 0x20
     int GetCategoriesListCached(StringList* list);
@@ -1661,7 +1661,7 @@ int BSModsManager::GetCategoriesListCached(StringList* arCategories)
         arCategories->Deallocate();
         arCategories->elements.size = 0;
     }
-    if (info && info[0xa])
+    if (pParent && pParent[0xa])
         BSTArray_CopyTo_BSStringT(&strings, arCategories);
     else
         result = 6;
@@ -1801,8 +1801,8 @@ namespace BSPlatform {
 
 struct AccountMgr { uint8_t pad00[0x10]; void* pSession; void* GetSession() const { return pSession; } };
 struct BSModsManager {
-    Platform* pPlatform;
-    AccountMgr* pAccountMgr;
+    Platform* pParent;
+    AccountMgr* pAccountManager;
     uint64_t GetBlacklistAsync(Fn_t aCallback);
 };
 
@@ -1810,12 +1810,12 @@ struct BSModsManager {
 // src: PC_PDB_2019 0x1425826c0
 uint64_t BSModsManager::GetBlacklistAsync(Fn_t aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
-    if (pPlatform && pPlatform->bInitialized) {
+    if (pParent && pParent->bInitialized) {
         AsyncOp asyncProxy = bnet_Ugc_ListBlacklistedContent(CallbackBind_t(this, (void(*)())BSPlatform_BSModsManager_OnGetBlacklist));
         uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Ugc::ListBlacklistedContent");
         }
     }
@@ -1838,15 +1838,15 @@ namespace bnet
     // A small array with inline storage: the heap block is in use when its two pointers differ.
     struct PlatformArray
     {
-        Platform* pHeapBegin;        // 0x00
-        Platform* pHeapEnd;          // 0x08
-        unsigned long long uiUnk10;  // 0x10
-        unsigned long long uiSize;   // 0x18
+        Platform* _Myfirst;        // 0x00
+        Platform* _Mylast;          // 0x08
+        unsigned long long _Myend;  // 0x10
+        unsigned long long m_size;   // 0x18
         Platform kInline[1];         // 0x20
 
-        const Platform* data() const { return pHeapBegin != pHeapEnd ? pHeapBegin : kInline; }
+        const Platform* data() const { return _Myfirst != _Mylast ? _Myfirst : kInline; }
         const Platform* begin() const { return data(); }
-        const Platform* end() const { return pHeapBegin != pHeapEnd ? pHeapBegin + uiSize : kInline + uiSize; }
+        const Platform* end() const { return _Myfirst != _Mylast ? _Myfirst + m_size : kInline + m_size; }
     };
 
     struct UgcContent
@@ -1939,12 +1939,12 @@ public:
 class BSAsyncRequestBase {
 public:
   virtual ~BSAsyncRequestBase();
-  uint64_t unk08;
-  uint64_t unk10;
-  uint64_t unk18;
-  uint64_t unk20;
-  uint64_t unk28;
-  uint64_t unk30;
+  uint64_t asyncProxy_m_observer_m_observable;
+  uint64_t asyncProxy_m_observer_m_terminationState;
+  uint64_t asyncProxy_m_observer_m_mutex;
+  uint64_t asyncProxy_m_operationId;
+  uint64_t iCreateTime;
+  uint64_t sName;
   uint64_t unk38;
 };
 
@@ -2018,8 +2018,8 @@ enum BNetError : unsigned long long { BNETERROR_NONE = 0 };
 
 class HttpResponseInfo {
 public:
-  int iStatus;  // 0x00
-  int iCode;    // 0x04
+  int m_status;  // 0x00
+  int m_code;    // 0x04
 };
 }
 
@@ -2069,9 +2069,9 @@ private:
 inline BNetResult GetUGCResult(bnet::BNetError aeError, const bnet::HttpResponseInfo& arInfo) {
   if (!aeError)
     return BNETRESULT_OK;
-  if (arInfo.iStatus == 409 && arInfo.iCode == 9000)
+  if (arInfo.m_status == 409 && arInfo.m_code == 9000)
     return BNETRESULT_UGC_111;
-  if (arInfo.iStatus == 400 && arInfo.iCode == 5001)
+  if (arInfo.m_status == 400 && arInfo.m_code == 5001)
     return BNETRESULT_UGC_112;
   return GetBNetResult(aeError);
 }
@@ -2152,7 +2152,7 @@ namespace bnet
     {
     public:
         _impl::FixedString<16, false, false, _impl::StdAllocator<char> > m_contentId;     // guessed name
-        _impl::FixedString<128, false, false, _impl::StdAllocator<char> > m_title;        // guessed name
+        _impl::FixedString<128, false, false, _impl::StdAllocator<char> > m_name;        // guessed name
         _impl::FixedString<512, false, false, _impl::StdAllocator<char> > m_description;  // guessed name
         _impl::FixedString<64, false, false, _impl::StdAllocator<char> > m_currencyId;    // guessed name and capacity
     };
@@ -2197,33 +2197,33 @@ namespace BSPlatform
         void SetContent(const bnet::UgcContent& arContent);
 
         // Layout from the constructor (0x14256cda0) and SetContent; names unknown.
-        bool bUnknown00;            // meaning unknown
-        BSString sUnknown08;        // meaning unknown
-        BSString sUnknown18;        // meaning unknown
-        BSString sUnknown28;        // meaning unknown
-        BSString sUnknown38;        // meaning unknown
-        BSString sUnknown48;        // meaning unknown
-        unsigned int uiUnknown58;   // meaning unknown
-        unsigned int uiUnknown5C;   // meaning unknown
-        bool bUnknown60;            // meaning unknown
-        bool bUnknown61;            // meaning unknown
-        bool bUnknown62;            // meaning unknown
-        BSString sUnknown68;        // meaning unknown
+        bool bIsBrief;            // meaning unknown
+        BSString sTitle;        // meaning unknown
+        BSString sDescription;        // meaning unknown
+        BSString sAuthorName;        // meaning unknown
+        BSString sAuthorId;        // meaning unknown
+        BSString sContentId;        // meaning unknown
+        unsigned int iContentId;   // meaning unknown
+        unsigned int iEntitlementId;   // meaning unknown
+        bool bIsPublished;            // meaning unknown
+        bool bIsPublic;            // meaning unknown
+        bool bIsWIP;            // meaning unknown
+        BSString sLastUpdated;        // meaning unknown
         unsigned __int64 uiUnknown78;   // meaning unknown
-        unsigned int uiUnknown80;   // meaning unknown
-        unsigned __int64 uiUnknown88;   // meaning unknown
+        unsigned int iVersion;   // meaning unknown
+        unsigned __int64 uiFileSize;   // meaning unknown
         unsigned __int64 uiUnknown90;   // meaning unknown
         unsigned __int64 uiUnknown98;   // meaning unknown
         unsigned __int64 uiUnknownA0;   // meaning unknown
-        unsigned int uiUnknownA8;   // meaning unknown
-        BSString sUnknownB0;        // meaning unknown
-        unsigned __int64 uiUnknownC0;   // meaning unknown
-        BSTArray<void*> kUnknownC8;     // meaning and element type unknown
-        BSTArray<void*> kUnknownE0;     // meaning and element type unknown
-        BSTArray<void*> kUnknownF8;     // meaning and element type unknown
-        BSTArray<void*> kUnknown110;    // meaning and element type unknown
-        BSTArray<void*> kUnknown128;    // meaning and element type unknown
-        BSTArray<void*> kUnknown140;    // meaning and element type unknown
+        unsigned int iWeekDownloadCount;   // meaning unknown
+        BSString PreviewImage_sImageURL;        // meaning unknown
+        unsigned __int64 PreviewImage_uiImageSize;   // meaning unknown
+        BSTArray<void*> DetailedImages;     // meaning and element type unknown
+        BSTArray<void*> Platforms;     // meaning and element type unknown
+        BSTArray<void*> Categories;     // meaning and element type unknown
+        BSTArray<void*> RequiredMods;    // meaning and element type unknown
+        BSTArray<void*> RequiredDLC;    // meaning and element type unknown
+        BSTArray<void*> ReleaseNotes;    // meaning and element type unknown
     };
 
     class BSAsyncRequestBase
@@ -2232,12 +2232,12 @@ namespace BSPlatform
         virtual ~BSAsyncRequestBase();
 
         // From the destructor (0x142593e80): a bnet Observer starts at 0x08 and a BSFixedString sits at 0x30.
-        unsigned __int64 uiUnknown08;   // meaning unknown
-        unsigned __int64 uiUnknown10;   // meaning unknown
-        unsigned __int64 uiUnknown18;   // meaning unknown
-        unsigned __int64 uiUnknown20;   // meaning unknown
-        unsigned __int64 uiUnknown28;   // meaning unknown
-        unsigned __int64 uiUnknown30;   // meaning unknown
+        unsigned __int64 asyncProxy_m_observer_m_observable;   // meaning unknown
+        unsigned __int64 asyncProxy_m_observer_m_terminationState;   // meaning unknown
+        unsigned __int64 asyncProxy_m_observer_m_mutex;   // meaning unknown
+        unsigned __int64 asyncProxy_m_operationId;   // meaning unknown
+        unsigned __int64 iCreateTime;   // meaning unknown
+        unsigned __int64 sName;   // meaning unknown
         unsigned __int64 uiUnknown38;   // meaning unknown
     };
 
@@ -2246,7 +2246,7 @@ namespace BSPlatform
     class BSAsyncRequest : public BSAsyncRequestBase
     {
     public:
-        Callback kCallback;   // guessed name
+        Callback callback;   // guessed name
     };
 
     class BSBethesdaPlatform
@@ -2302,8 +2302,8 @@ namespace BSPlatform
                     else
                         eresult = BNET_RESULT_WRONG_CURRENCY;
                 }
-                if (prequest->kCallback)
-                    prequest->kCallback(eresult, aOperationId, userContent);
+                if (prequest->callback)
+                    prequest->callback(eresult, aOperationId, userContent);
             }
             pParent->DeleteRequest(aOperationId);
         }
@@ -2321,7 +2321,7 @@ namespace BSPlatform
 struct BSAsyncRequestBase
 {
     virtual ~BSAsyncRequestBase();
-    unsigned long long requestID, unk10, unk18, unk20, unk28, unk30, unk38;
+    unsigned long long asyncProxy_m_observer_m_observable, asyncProxy_m_observer_m_terminationState, asyncProxy_m_observer_m_mutex, asyncProxy_m_operationId, iCreateTime, sName, unk38;
 };
 
 template <class Callback>
@@ -2434,13 +2434,13 @@ class BSAsyncRequestBase
 public:
     virtual ~BSAsyncRequestBase();
 
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint32_t unk38;
+    uint64_t asyncProxy_m_observer_m_observable;
+    uint64_t asyncProxy_m_observer_m_terminationState;
+    uint64_t asyncProxy_m_observer_m_mutex;
+    uint64_t asyncProxy_m_operationId;
+    uint64_t iCreateTime;
+    uint64_t sName;
+    uint32_t uNameCrc32;
 };
 
 template <class TFunc>
@@ -2744,7 +2744,7 @@ public:
 template <class Callback>
 class BSAsyncRequest : public BSAsyncRequestBase {
 public:
-    Callback Callback;
+    Callback callback;
 };
 
 typedef std::function<void(BNetResult, unsigned __int64)> DownloadCallback;
@@ -2782,19 +2782,19 @@ void BSModsManager::OnDownloadImage(unsigned __int64 aOperationId, bnet::UniqueP
             if (pChunk) {
                 if (aeErrorCode == bnet::BNET_OK) {
                     if (pChunk->IsEmpty()) {
-                        if (prequest->Callback)
-                            prequest->Callback(BNET_RESULT_OK, aOperationId);
+                        if (prequest->callback)
+                            prequest->callback(BNET_RESULT_OK, aOperationId);
                     } else {
-                        if (prequest->Callback)
-                            prequest->Callback(BNET_RESULT_NOT_FOUND, aOperationId);
+                        if (prequest->callback)
+                            prequest->callback(BNET_RESULT_NOT_FOUND, aOperationId);
                     }
                 } else {
-                    if (prequest->Callback)
-                        prequest->Callback(GetBNetResult(aeErrorCode), aOperationId);
+                    if (prequest->callback)
+                        prequest->callback(GetBNetResult(aeErrorCode), aOperationId);
                 }
             } else {
-                if (prequest->Callback)
-                    prequest->Callback(GetBNetResult(aeErrorCode), aOperationId);
+                if (prequest->callback)
+                    prequest->callback(GetBNetResult(aeErrorCode), aOperationId);
             }
         }
         pParent->DeleteRequest(aOperationId);
@@ -2815,7 +2815,7 @@ namespace BSPlatform
 struct LocalBSAsyncRequestBase
 {
     virtual ~LocalBSAsyncRequestBase();
-    unsigned long long unk08, unk10, unk18, unk20, unk28, unk30, unk38;
+    unsigned long long asyncProxy_m_observer_m_observable, asyncProxy_m_observer_m_terminationState, asyncProxy_m_observer_m_mutex, asyncProxy_m_operationId, iCreateTime, sName, unk38;
 };
 
 template <class Callback>
@@ -2886,7 +2886,7 @@ namespace BSPlatform
 struct LocalBSAsyncRequestBase
 {
     virtual ~LocalBSAsyncRequestBase();
-    unsigned long long unk08, unk10, unk18, unk20, unk28, unk30, unk38;
+    unsigned long long asyncProxy_m_observer_m_observable, asyncProxy_m_observer_m_terminationState, asyncProxy_m_observer_m_mutex, asyncProxy_m_operationId, iCreateTime, sName, unk38;
 };
 
 template <class Callback>
@@ -2957,7 +2957,7 @@ namespace BSPlatform
 struct LocalBSAsyncRequestBase
 {
     virtual ~LocalBSAsyncRequestBase();
-    unsigned long long unk08, unk10, unk18, unk20, unk28, unk30, unk38;
+    unsigned long long asyncProxy_m_observer_m_observable, asyncProxy_m_observer_m_terminationState, asyncProxy_m_observer_m_mutex, asyncProxy_m_operationId, iCreateTime, sName, unk38;
 };
 
 template <class Callback>
@@ -2989,8 +2989,8 @@ struct BSModsManager
 // The two integers the response message carries.
 struct HttpResponseInfo
 {
-    int type;
-    int sub;
+    int m_status;
+    int m_code;
 };
 
 // Finishes request a_id: runs the callback if one is registered, then drops the request.
@@ -3005,7 +3005,7 @@ void BSPlatform_BSModsManager_OnFollow(BSModsManager* a_self, unsigned long long
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
         if (prequest) {
             // This one message pair already carries its own result.
-            if (arHttpResponseInfo->type != 0x199 || arHttpResponseInfo->sub != 0x3300) {
+            if (arHttpResponseInfo->m_status != 0x199 || arHttpResponseInfo->m_code != 0x3300) {
                 eresult = BSPlatform_GetBNetResult(aeErrorCode);
             }
             if (prequest->callback) {
@@ -3046,33 +3046,33 @@ typedef BSPlatform::BSAsyncRequest<std::function<void(BSPlatform::BNetResult, Re
 struct RequestRegistry;
 struct ResultPayload;
 struct RequestEvent;
-struct RequestManager
+struct BSPlatform_BSModsManager
 {
-    RequestRegistry* registry;
+    RequestRegistry* pParent;
 };
-struct RequestStatus
+struct bnet_HttpResponseInfo
 {
-    int32_t httpStatus;
-    int32_t serviceCode;
+    int32_t m_status;
+    int32_t m_code;
 };
 
-void BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(RequestId request, const ResultPayload* payload, const RequestStatus* status);
+void BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(RequestId request, const ResultPayload* payload, const bnet_HttpResponseInfo* status);
 BSPlatform::BSAsyncRequestBase* BSPlatform_BSBethesdaPlatform_GetRequest(RequestRegistry* registry, RequestId request);
 BSPlatform::BNetResult BSPlatform_GetBNetResult(const ResultPayload* payload);
 void BSPlatform_BSBethesdaPlatform_DeleteRequest(RequestRegistry* registry, RequestId request);
 
-void BSPlatform_BSModsManager_OnUnfollow(RequestManager* manager, RequestId aOperationId, const RequestEvent*,
-    const ResultPayload* aeErrorCode, const RequestStatus* arHttpResponseInfo)
+void BSPlatform_BSModsManager_OnUnfollow(BSPlatform_BSModsManager* manager, RequestId aOperationId, const RequestEvent*,
+    const ResultPayload* aeErrorCode, const bnet_HttpResponseInfo* arHttpResponseInfo)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
-    BSPlatform::BSAsyncRequestBase* prequestBase = BSPlatform_BSBethesdaPlatform_GetRequest(manager->registry, aOperationId);
+    BSPlatform::BSAsyncRequestBase* prequestBase = BSPlatform_BSBethesdaPlatform_GetRequest(manager->pParent, aOperationId);
     if (prequestBase)
     {
         CompletionRequest* prequest = dynamic_cast<CompletionRequest*>(prequestBase);
         if (prequest)
         {
             BSPlatform::BNetResult eresult = BSPlatform::Success;
-            if (arHttpResponseInfo->httpStatus != 400 || arHttpResponseInfo->serviceCode != 0x3301)
+            if (arHttpResponseInfo->m_status != 400 || arHttpResponseInfo->m_code != 0x3301)
             {
                 eresult = BSPlatform_GetBNetResult(aeErrorCode);
             }
@@ -3081,7 +3081,7 @@ void BSPlatform_BSModsManager_OnUnfollow(RequestManager* manager, RequestId aOpe
                 prequest->callback(eresult, aOperationId);
             }
         }
-        BSPlatform_BSBethesdaPlatform_DeleteRequest(manager->registry, aOperationId);
+        BSPlatform_BSBethesdaPlatform_DeleteRequest(manager->pParent, aOperationId);
     }
 }
 }   // namespace ns_BSPlatform_BSModsManager_OnUnfollow
@@ -3097,7 +3097,7 @@ namespace BSPlatform
 struct LocalBSAsyncRequestBase
 {
     virtual ~LocalBSAsyncRequestBase();
-    unsigned long long requestID, unk10, unk18, unk20, unk28, unk30, unk38;
+    unsigned long long asyncProxy_m_observer_m_observable, asyncProxy_m_observer_m_terminationState, asyncProxy_m_observer_m_mutex, asyncProxy_m_operationId, iCreateTime, sName, unk38;
 };
 
 template <class Callback>
@@ -3159,7 +3159,7 @@ namespace BSPlatform
 struct LocalBSAsyncRequestBase
 {
     virtual ~LocalBSAsyncRequestBase();
-    unsigned long long requestID, unk10, unk18, unk20, unk28, unk30, unk38;
+    unsigned long long asyncProxy_m_observer_m_observable, asyncProxy_m_observer_m_terminationState, asyncProxy_m_observer_m_mutex, asyncProxy_m_operationId, iCreateTime, sName, unk38;
 };
 
 template <class Callback>
@@ -3185,7 +3185,7 @@ extern "C" void BSPlatform_BSBethesdaPlatform_DeleteRequest(void* manager, unsig
 
 struct BSModsManager
 {
-    void* manager;
+    void* pParent;
     void OnFlagContent(unsigned long long a_id, void* a_unused, void* a_response, void* a_extra);
 };
 
@@ -3195,7 +3195,7 @@ void BSModsManager::OnFlagContent(unsigned long long aOperationId, void* aVoid,
                  void* aeErrorCode, void* arHttpResponseInfo)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
-    LocalBSAsyncRequestBase* prequestBase = BSPlatform_BSBethesdaPlatform_GetRequest(manager, aOperationId);
+    LocalBSAsyncRequestBase* prequestBase = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, aOperationId);
     if (prequestBase) {
         ResultRequest* prequest = (ResultRequest*)RTDynamicCast(prequestBase, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
@@ -3205,7 +3205,7 @@ void BSModsManager::OnFlagContent(unsigned long long aOperationId, void* aVoid,
                 prequest->callback(eresult, aOperationId);
             }
         }
-        BSPlatform_BSBethesdaPlatform_DeleteRequest(manager, aOperationId);
+        BSPlatform_BSBethesdaPlatform_DeleteRequest(pParent, aOperationId);
     }
 }
 }   // namespace ns_BSPlatform_BSModsManager_OnFlagContent
@@ -3329,12 +3329,12 @@ class BSAsyncRequestBase
 public:
     virtual ~BSAsyncRequestBase();
 
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-    uint64_t uiUnknown20;   // meaning unknown
-    uint64_t uiUnknown28;   // meaning unknown
-    uint64_t uiUnknown30;   // meaning unknown
+    uint64_t asyncProxy_m_observer_m_observable;   // meaning unknown
+    uint64_t asyncProxy_m_observer_m_terminationState;   // meaning unknown
+    uint64_t asyncProxy_m_observer_m_mutex;   // meaning unknown
+    uint64_t asyncProxy_m_operationId;   // meaning unknown
+    uint64_t iCreateTime;   // meaning unknown
+    uint64_t sName;   // meaning unknown
     uint64_t uiUnknown38;   // meaning unknown
 };
 
@@ -3342,7 +3342,7 @@ template <class Callback>
 class BSAsyncRequest : public BSAsyncRequestBase
 {
 public:
-    Callback kCallback;   // guessed name
+    Callback callback;   // guessed name
 };
 
 class BSBethesdaPlatform
@@ -3406,8 +3406,8 @@ void BSModsManager::OnGetAuthoredContentList(unsigned __int64 aOperationId,
                     contentList.Add(BSUserContent(*it));
             }
         }
-        if (prequest->kCallback)
-            prequest->kCallback(eResult, aOperationId, contentList);
+        if (prequest->callback)
+            prequest->callback(eResult, aOperationId, contentList);
     }
     pParent->DeleteRequest(aOperationId);
 }
@@ -4111,20 +4111,20 @@ extern "C" void* bnet_impl_detail_ToValue_ctor_helper;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-struct Container {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+struct bnet__impl_FixedString_10_1_1_bnet__impl_StdAllocator_char {
+    void* m_dynamicBuffer__Myfirst;
+    void* m_dynamicBuffer__Mylast;
+    void* m_dynamicBuffer__Myend;
 };
 
-extern "C" Container* bnet_impl_FixedString_scalar_deleting_dtor_10(Container* self, uint32_t flags)
+extern "C" bnet__impl_FixedString_10_1_1_bnet__impl_StdAllocator_char* bnet_impl_FixedString_scalar_deleting_dtor_10(bnet__impl_FixedString_10_1_1_bnet__impl_StdAllocator_char* self, uint32_t flags)
 {
-    if (self->unk00 != nullptr) {
-        reinterpret_cast<void(*)(Container*)>(imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
-        reinterpret_cast<void(*)(void*)>(bnet_impl_detail_ToValue_ctor_helper)(self->unk00);
-        self->unk00 = nullptr;
-        self->unk08 = nullptr;
-        self->unk10 = nullptr;
+    if (self->m_dynamicBuffer__Myfirst != nullptr) {
+        reinterpret_cast<void(*)(bnet__impl_FixedString_10_1_1_bnet__impl_StdAllocator_char*)>(imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
+        reinterpret_cast<void(*)(void*)>(bnet_impl_detail_ToValue_ctor_helper)(self->m_dynamicBuffer__Myfirst);
+        self->m_dynamicBuffer__Myfirst = nullptr;
+        self->m_dynamicBuffer__Mylast = nullptr;
+        self->m_dynamicBuffer__Myend = nullptr;
     }
     if ((flags & 1) != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4145,20 +4145,20 @@ extern "C" void* bnet_impl_detail_ToValue_ctor_helper;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-struct Container {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+struct bnet__impl_FixedString_32_1_1_bnet__impl_StdAllocator_char {
+    void* m_dynamicBuffer__Myfirst;
+    void* m_dynamicBuffer__Mylast;
+    void* m_dynamicBuffer__Myend;
 };
 
-extern "C" Container* bnet_impl_FixedString_scalar_deleting_dtor_32(Container* self, uint32_t flags)
+extern "C" bnet__impl_FixedString_32_1_1_bnet__impl_StdAllocator_char* bnet_impl_FixedString_scalar_deleting_dtor_32(bnet__impl_FixedString_32_1_1_bnet__impl_StdAllocator_char* self, uint32_t flags)
 {
-    if (self->unk00 != nullptr) {
-        reinterpret_cast<void(*)(Container*)>(imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
-        reinterpret_cast<void(*)(void*)>(bnet_impl_detail_ToValue_ctor_helper)(self->unk00);
-        self->unk00 = nullptr;
-        self->unk08 = nullptr;
-        self->unk10 = nullptr;
+    if (self->m_dynamicBuffer__Myfirst != nullptr) {
+        reinterpret_cast<void(*)(bnet__impl_FixedString_32_1_1_bnet__impl_StdAllocator_char*)>(imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
+        reinterpret_cast<void(*)(void*)>(bnet_impl_detail_ToValue_ctor_helper)(self->m_dynamicBuffer__Myfirst);
+        self->m_dynamicBuffer__Myfirst = nullptr;
+        self->m_dynamicBuffer__Mylast = nullptr;
+        self->m_dynamicBuffer__Myend = nullptr;
     }
     if ((flags & 1) != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4253,20 +4253,20 @@ extern "C" void* bnet_impl_detail_ToValue_ctor_helper;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-struct Container {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+struct bnet__impl_FixedString_128_1_1_bnet__impl_StdAllocator_char {
+    void* m_dynamicBuffer__Myfirst;
+    void* m_dynamicBuffer__Mylast;
+    void* m_dynamicBuffer__Myend;
 };
 
-extern "C" Container* bnet_impl_FixedString_scalar_deleting_dtor_128(Container* self, uint32_t flags)
+extern "C" bnet__impl_FixedString_128_1_1_bnet__impl_StdAllocator_char* bnet_impl_FixedString_scalar_deleting_dtor_128(bnet__impl_FixedString_128_1_1_bnet__impl_StdAllocator_char* self, uint32_t flags)
 {
-    if (self->unk00 != nullptr) {
-        reinterpret_cast<void(*)(Container*)>(imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
-        reinterpret_cast<void(*)(void*)>(bnet_impl_detail_ToValue_ctor_helper)(self->unk00);
-        self->unk00 = nullptr;
-        self->unk08 = nullptr;
-        self->unk10 = nullptr;
+    if (self->m_dynamicBuffer__Myfirst != nullptr) {
+        reinterpret_cast<void(*)(bnet__impl_FixedString_128_1_1_bnet__impl_StdAllocator_char*)>(imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
+        reinterpret_cast<void(*)(void*)>(bnet_impl_detail_ToValue_ctor_helper)(self->m_dynamicBuffer__Myfirst);
+        self->m_dynamicBuffer__Myfirst = nullptr;
+        self->m_dynamicBuffer__Mylast = nullptr;
+        self->m_dynamicBuffer__Myend = nullptr;
     }
     if ((flags & 1) != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {

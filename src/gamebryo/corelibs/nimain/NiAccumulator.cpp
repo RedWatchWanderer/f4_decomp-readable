@@ -83,11 +83,11 @@ NiAccumulator* NiAccumulator_ctor(NiAccumulator* apThis)
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
-    void* unk10;
+    void* m_pkCamera;
 };
 
 void NiAccumulator_StartAccumulating(UnkObject* self, void* pkCamera) {
-    self->unk10 = pkCamera;
+    self->m_pkCamera = pkCamera;
 }
 
 // @f4 0x141bda650  gamebryo/corelibs/nimain/NiAccumulator.cpp:35

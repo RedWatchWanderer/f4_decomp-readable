@@ -32,14 +32,14 @@ extern "C" {
 
 struct Model {
     uint8_t pad00[0x30];
-    uint64_t f30;
-    float f38;
+    uint64_t pSwapForm;
+    float fColorRemappingIndex;
     uint32_t pad3C;
 };
 
 struct File {
     uint8_t pad00[0x2b8];
-    uint32_t chunkSize;
+    uint32_t m_actualChunkSize;
 };
 
 struct TlsGuard {
@@ -49,7 +49,7 @@ struct TlsGuard {
 };
 
 struct Buf {
-    void* p;
+    void* pPtr;
     Buf(uint32_t sz) { MemoryManager_AutoScrapBuffer_ctor_uint64(this, sz, 8); }
     ~Buf() { MemoryManager_AutoScrapBuffer_dtor(this); }
 };
@@ -134,7 +134,7 @@ struct Form {
     uint8_t fA8[0x40];
     uint8_t fE8[0x10];
     uint8_t fF8[0x20];
-    uint64_t f118;
+    uint64_t pSoundLoop;
     uint8_t f120[0x10];
 
     // src: reasoned name
@@ -158,14 +158,14 @@ bool __fastcall Form::Load(File* file) {
             float v = 0.0f;
             TESFile_GetChunkData_uint(file, &v, 4);
             Model* m = this ? &modl : 0;
-            m->f38 = v;
+            m->fColorRemappingIndex = v;
             break;
         }
         case 0x44494445: {
             TlsGuard guard(0x62);
-            Buf buf(file->chunkSize);
-            void* p = buf.p;
-            TESFile_GetChunkData_uint(file, p, file->chunkSize);
+            Buf buf(file->m_actualChunkSize);
+            void* p = buf.pPtr;
+            TESFile_GetChunkData_uint(file, p, file->m_actualChunkSize);
             Call1D8(p);
             break;
         }
@@ -189,7 +189,7 @@ bool __fastcall Form::Load(File* file) {
             uint32_t v = 0;
             TESFile_GetChunkData_uint(file, &v, 4);
             Model* m = this ? &modl : 0;
-            m->f30 = v;
+            m->pSwapForm = v;
             break;
         }
         case 0x41544144:
@@ -209,7 +209,7 @@ bool __fastcall Form::Load(File* file) {
         case 0x4d414e53: {
             uint32_t v = 0;
             TESFile_GetChunkData_uint(file, &v, 4);
-            f118 = v;
+            pSoundLoop = v;
             break;
         }
         case 0x53505250:

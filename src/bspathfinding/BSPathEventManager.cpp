@@ -104,7 +104,7 @@ extern void BSTArrayBase_dtor(BSTArrayBase* self) throw();
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* self) throw();
 
 struct BSPathEvent {
-  unsigned int uiID;
+  unsigned int iEventId;
   bool bResult;
 };
 
@@ -226,7 +226,7 @@ void BSPathEventManager::TriggerEvents(const BSPathingRequest* apRequest, bool a
         BSPathEvent theEvent;
         theEvent.bResult = abResult;
         for (unsigned int i = 0; i < pcallbacks->size; ++i) {
-          theEvent.uiID = static_cast<unsigned int*>(pcallbacks->data)[i];
+          theEvent.iEventId = static_cast<unsigned int*>(pcallbacks->data)[i];
           source.Notify(theEvent);
         }
         delete pcallbacks;
@@ -323,16 +323,16 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
 
 // @f4 0x1425330b0  bscore/BSTScatterTable.h:342
 struct Node {
-    uint64_t key;
-    uint64_t val;
-    Node* next;
+    uint64_t Key;
+    uint64_t Value;
+    Node* pNext;
 };
 
 struct Map {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t unk08;
-    Node* end;
+    Node* pTerminator;
 
     bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPathingRequest_BSTArray_BSPathEventManager(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
 };
@@ -340,20 +340,20 @@ struct Map {
 bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPathingRequest_BSTArray_BSPathEventManager(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal) {
     Node* found = 0;
     if (buckets) {
-        Node* nd = &buckets[(capacity - 1) & hash];
-        if (nd && nd->next) {
+        Node* nd = &buckets[(uiSize - 1) & hash];
+        if (nd && nd->pNext) {
             do {
-                if (nd->key == *key) {
+                if (nd->Key == *key) {
                     found = nd;
                     break;
                 }
-                nd = nd->next;
-            } while (nd && nd != end);
+                nd = nd->pNext;
+            } while (nd && nd != pTerminator);
         }
     }
     bool ok = (found != 0);
     if (ok) {
-        *outVal = found->val;
+        *outVal = found->Value;
     }
     return ok;
 }
@@ -412,33 +412,33 @@ struct ArrayHolder {
     BSTArrayBase base;
 };
 
-struct TableEntry {
-    uint64_t field_00;
-    ArrayHolder* holder;
-    void* field_10;
+struct BSTScatterTableEntry {
+    uint64_t Key;
+    ArrayHolder* Value;
+    void* pNext;
 };
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
-    uint64_t field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    uint64_t pTerminator;
     uint64_t field_18;
-    TableEntry* entries;
+    BSTScatterTableEntry* pTable;
 };
 
 // Releases the arrays owned by the table's entries and optionally the entry storage.
-void BSTScatterTableBase_KillTable_BSPathingRequest_BSTArray_BSContainer(Table* table, int aFunctor, bool abFreeMemory) {
-    TableEntry* entries = table->entries;
+void BSTScatterTableBase_KillTable_BSPathingRequest_BSTArray_BSContainer(BSTScatterTableBase* table, int aFunctor, bool abFreeMemory) {
+    BSTScatterTableEntry* entries = table->pTable;
     if (entries) {
-        uint32_t uisize = table->count;
+        uint32_t uisize = table->uiSize;
         if (uisize != 0) {
-            TableEntry* entry = entries;
+            BSTScatterTableEntry* entry = entries;
             do {
                 --uisize;
-                if (entry->field_10) {
-                    ArrayHolder* holder = entry->holder;
+                if (entry->pNext) {
+                    ArrayHolder* holder = entry->Value;
                     if (holder) {
                         if (holder->allocator.data) {
                             holder->allocator.Deallocate();
@@ -450,24 +450,24 @@ void BSTScatterTableBase_KillTable_BSPathingRequest_BSTArray_BSContainer(Table* 
                             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, false);
                     }
-                    entry->field_10 = 0;
+                    entry->pNext = 0;
                 }
                 ++entry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
-            void* memory = table->entries;
+            void* memory = table->pTable;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
-            table->count = 0;
-            table->entries = 0;
+            table->uiSize = 0;
+            table->pTable = 0;
         }
     } else {
-        table->count = 0;
+        table->uiSize = 0;
     }
-    table->field_08 = table->count;
-    table->field_0c = table->count;
+    table->uiFree = table->uiSize;
+    table->uiLastFree = table->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSPathingRequest_BSTArray_BSContainer
 
@@ -605,18 +605,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSPathEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists();
+    BSTEventSource_BSPathEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists::LockedLists() : flag(false)
+BSTEventSource_BSPathEvent::BSTEventSource_BSPathEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSPathEvent_ctor
@@ -653,20 +653,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_BSPathEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_BSPathEvent_dtor(Object* object) {
+void BSTEventSource_BSPathEvent_dtor(BSTEventSource_BSPathEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -676,7 +676,7 @@ void BSTEventSource_BSPathEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -686,7 +686,7 @@ void BSTEventSource_BSPathEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -761,8 +761,8 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct Alloc {
-    void* data;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad0c;
     BSTArrayBase base;
     uint32_t unk14;
@@ -771,7 +771,7 @@ struct Alloc {
 extern "C" int BSContainer_HashMapDeleter_operator_call_BSPathingRequest(Alloc* self, void* unused, Alloc* apItem)
 {
     if (apItem != nullptr) {
-        if (apItem->data != nullptr) {
+        if (apItem->pBuffer != nullptr) {
             BSTArrayHeapAllocator_Deallocate(reinterpret_cast<BSTArrayHeapAllocator*>(apItem));
             *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(apItem) + 0x10) = 0;
         }
@@ -794,18 +794,18 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
-struct Object {
-    void* vftable;  // 00
+struct BSTScatterTableEntry {
+    void* Key;  // 00
     char pad08[8];
-    void* link;     // 10
+    void* pNext;     // 10
 
-    Object* BSTScatterTableEntry_scalar_deleting_dtor_BSPathingRequest_BSTArray(uint32_t flags);
+    BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_BSPathingRequest_BSTArray(uint32_t flags);
 };
 
 // Scalar deleting destructor: clear the link, then free the object when asked.
-Object* Object::BSTScatterTableEntry_scalar_deleting_dtor_BSPathingRequest_BSTArray(uint32_t flags)
+BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting_dtor_BSPathingRequest_BSTArray(uint32_t flags)
 {
-    link = NULL;
+    pNext = NULL;
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -904,19 +904,19 @@ void BSTScatterTableHeapAllocator_Deallocate_BSPathingRequest_BSTArray(void*, vo
 
 // @f4 0x142533c20  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPathingRequest_BSTArray_BSPathEventManager_2 {
-struct HashTable {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    TableEntry* sentinel;
+    TableEntry* pTerminator;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPathingRequest_BSTArray_BSPathEventManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPathingRequest_BSTArray_BSPathEventManager_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
+TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPathingRequest_BSTArray_BSPathEventManager_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
+        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
         if (entry && entry->next) {
             uint64_t k = aKey;
             do {
@@ -925,7 +925,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPathi
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != sentinel);
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -937,49 +937,49 @@ namespace ns_BSTScatterTableBase_GetAtImpl_BSPathingRequest_BSTArray {
 void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
 // One chained entry of the map: the key, the value and the next entry.
-struct HashEntry {
-    const void *key;    // +0x00
-    uint64_t value;     // +0x08
-    HashEntry *next;    // +0x10
+struct BSTScatterTableEntry {
+    const void *Key;    // +0x00
+    uint64_t Value;     // +0x08
+    BSTScatterTableEntry *pNext;    // +0x10
 };
 
 // The map: a bucket array of chained entries plus the end marker it stops at.
-struct HashTable {
+struct BSTScatterTableBase {
     uint32_t unk000;      // +0x00
-    uint32_t mask;        // +0x04
-    uint32_t unk008;      // +0x08
-    uint32_t unk00c;      // +0x0c
-    HashEntry *end;       // +0x10
+    uint32_t uiSize;        // +0x04
+    uint32_t uiFree;      // +0x08
+    uint32_t uiLastFree;      // +0x0c
+    BSTScatterTableEntry *pTerminator;       // +0x10
     uint64_t unk018;      // +0x18
-    HashEntry *buckets;   // +0x20
+    BSTScatterTableEntry *pTable;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_BSPathingRequest_BSTArray(HashTable *table, const void **aKey, uint64_t *aValue)
+bool BSTScatterTableBase_GetAtImpl_BSPathingRequest_BSTArray(BSTScatterTableBase *table, const void **aKey, uint64_t *aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
 
-    HashEntry *found = 0;
-    HashEntry *buckets = table->buckets;
+    BSTScatterTableEntry *found = 0;
+    BSTScatterTableEntry *buckets = table->pTable;
     if (buckets) {
-        uint64_t index = (table->mask - 1) & (uint64_t)hash;
-        HashEntry *entry = &buckets[index];
-        if (entry && entry->next) {
+        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
+        BSTScatterTableEntry *entry = &buckets[index];
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->Key == *aKey) {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
+                entry = entry->pNext;
                 if (!entry)
                     break;
-            } while (entry != table->end);
+            } while (entry != table->pTerminator);
         }
     }
 
     bool result = found != 0;
     if (result)
-        *aValue = found->value;
+        *aValue = found->Value;
 
     return result;
 }
@@ -988,17 +988,17 @@ bool BSTScatterTableBase_GetAtImpl_BSPathingRequest_BSTArray(HashTable *table, c
 // @f4 0x142533d20  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<BSPathingRequest*, BSTArray<uint,BSTArrayHeapAllocator>*>: one slot of the hash table.
 struct BSPathingRequestBSTArrayUintBSTArrayHeapAllocatorEntry {
-    void* key;
-    void* value;
-    BSPathingRequestBSTArrayUintBSTArrayHeapAllocatorEntry* next;
+    void* Key;
+    void* Value;
+    BSPathingRequestBSTArrayUintBSTArrayHeapAllocatorEntry* pNext;
 };
 
 // BSTScatterTableKernel for keys BSPathingRequest* and values BSTArray<uint,BSTArrayHeapAllocator>*: the counts of a hash table.
 struct BSPathingRequestBSTArrayUintBSTArrayHeapAllocatorEntryKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
     BSPathingRequestBSTArrayUintBSTArrayHeapAllocatorEntry* GetNewEntry(BSPathingRequestBSTArrayUintBSTArrayHeapAllocatorEntry* apTable);
@@ -1008,15 +1008,15 @@ struct BSPathingRequestBSTArrayUintBSTArrayHeapAllocatorEntryKernel {
 BSPathingRequestBSTArrayUintBSTArrayHeapAllocatorEntry* BSPathingRequestBSTArrayUintBSTArrayHeapAllocatorEntryKernel::GetNewEntry(BSPathingRequestBSTArrayUintBSTArrayHeapAllocatorEntry* apTable)
 {
     BSPathingRequestBSTArrayUintBSTArrayHeapAllocatorEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -1134,81 +1134,81 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_BSPathEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSPathEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_BSPathEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BSPathEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSPathEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSPathEvent::BSTEventSource_BSPathEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSPathEvent_Notify
 
 // @f4 0x142534170  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSPathingRequest_BSTArray {
 
-struct ScatterEntry
+struct BSTScatterTableEntry
 {
-	void* key;
-	void* value;
-	ScatterEntry* next;
+	void* Key;
+	void* Value;
+	BSTScatterTableEntry* pNext;
 };
 
-struct ScatterTable
+struct BSTScatterTableBase
 {
 	uint32_t unk00;
-	uint32_t capacity;
-	uint32_t freeCount;
-	uint32_t freeOffset;
-	ScatterEntry* sentinel;
+	uint32_t uiSize;
+	uint32_t uiFree;
+	uint32_t uiLastFree;
+	BSTScatterTableEntry* pTerminator;
 	void* unk18;
-	ScatterEntry* entries;
+	BSTScatterTableEntry* pTable;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1218,43 +1218,43 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BSPathingRequest_BSTArray_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSTScatterTableKernel_SetAt_BSPathingRequest_BSTArray_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, BSTScatterTableEntry* entries, uint32_t hash, BSTScatterTableEntry* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_BSPathingRequest_BSTArray(ScatterTable* table)
+void BSTScatterTableBase_Rehash_BSPathingRequest_BSTArray(BSTScatterTableBase* table)
 {
-	uint32_t oldCapacity = table->capacity;
-	ScatterEntry* poldTable = table->entries;
+	uint32_t oldCapacity = table->uiSize;
+	BSTScatterTableEntry* poldTable = table->pTable;
 	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	ScatterEntry* entries = static_cast<ScatterEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(ScatterEntry), 0, false));
-	table->capacity = newCapacity;
-	table->freeCount = newCapacity;
-	table->entries = entries;
-	table->freeOffset = newCapacity;
+	BSTScatterTableEntry* entries = static_cast<BSTScatterTableEntry*>(
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry), 0, false));
+	table->uiSize = newCapacity;
+	table->uiFree = newCapacity;
+	table->pTable = entries;
+	table->uiLastFree = newCapacity;
 	if (entries)
 	{
-		ScatterEntry* slot = entries;
+		BSTScatterTableEntry* slot = entries;
 		for (uint32_t n = newCapacity; n != 0; --n)
 		{
-			slot->next = NULL;
+			slot->pNext = NULL;
 			++slot;
 		}
 	}
 	if (!poldTable)
 		return;
-	ScatterEntry* pentry = poldTable;
+	BSTScatterTableEntry* pentry = poldTable;
 	uint32_t uioldsize = oldCapacity;
 	while (uioldsize)
 	{
 		--uioldsize;
-		if (pentry->next)
+		if (pentry->pNext)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-			BSTScatterTableKernel_SetAt_BSPathingRequest_BSTArray_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
+			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
+			BSTScatterTableKernel_SetAt_BSPathingRequest_BSTArray_BSTScatterTableHeapAllocator(table, table->pTable, hash, pentry);
 		}
 		++pentry;
 	}
@@ -1273,7 +1273,7 @@ struct PathingRequest
     void* pUnused;
 };
 
-struct PathingScatterTableKernel
+struct BSTDefaultScatterTable
 {
     char m_pad0[0x20];
     void* pTable;
@@ -1282,18 +1282,18 @@ struct PathingScatterTableKernel
 struct PathingRequestHashMap
 {
     char m_pad0[8];
-    PathingScatterTableKernel ScatterTable;
+    BSTDefaultScatterTable ScatterTable;
 };
 
 void BSCRC32_GenerateCRC_uint64(unsigned int* apCRC, unsigned __int64 aData, unsigned int aSeed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BSPathingRequest_BSTArray(PathingScatterTableKernel* apKernel, void* apEntries, unsigned int aCRC,
+bool BSTScatterTableKernel_ConditionalRemoveAt_BSPathingRequest_BSTArray(BSTDefaultScatterTable* apKernel, void* apEntries, unsigned int aCRC,
                    const PathingRequest** apKey, const AlwaysMatchFunctor& aFunctor);
 
 void BSTHashMapBase_Remove_BSPathingRequest_BSTArray(PathingRequestHashMap* apThis, const PathingRequest** aKey)
 {
     AlwaysMatchFunctor functor;
     unsigned int aiCRC;
-    PathingScatterTableKernel* kernel = &apThis->ScatterTable;
+    BSTDefaultScatterTable* kernel = &apThis->ScatterTable;
 
     BSCRC32_GenerateCRC_uint64(&aiCRC, (unsigned __int64)*aKey, 0);
     BSTScatterTableKernel_ConditionalRemoveAt_BSPathingRequest_BSTArray(kernel, kernel->pTable, aiCRC, aKey, functor);

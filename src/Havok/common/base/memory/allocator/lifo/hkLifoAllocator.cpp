@@ -132,8 +132,8 @@ struct Slab {
 };
 
 struct Implementation {
-    hkArrayBase<Slab> m_slabs;
-    hkArrayBase<void*> m_active;
+    hkArrayBase<Slab> m_nonLifoFrees;
+    hkArrayBase<void*> m_slabPtrs;
     void* m_unk20;
 };
 
@@ -147,7 +147,7 @@ public:
     int m_pad14;
     void* m_cur;
     void* m_end;
-    void* m_firstNonCachedSlab;
+    void* m_firstNonLifoEnd;
     void* m_cachedEmptySlab;
     hkMemoryAllocator* m_slabAllocator;
     hkMemoryAllocator* m_largeAllocator;
@@ -156,15 +156,15 @@ public:
 
 void hkLifoAllocator::quit(hkMemoryAllocator* const allocators[3]) {
     if (m_cur) {
-        m_internalAllocator->blockFree(*m_impl->m_active.m_data, m_slabSize);
+        m_internalAllocator->blockFree(*m_impl->m_slabPtrs.m_data, m_slabSize);
     }
     if (m_cachedEmptySlab) {
         m_internalAllocator->blockFree(m_cachedEmptySlab, m_slabSize);
     }
     Implementation* impl = m_impl;
-    impl->m_active.clearAndDeallocate(*m_internalAllocator);
+    impl->m_slabPtrs.clearAndDeallocate(*m_internalAllocator);
     impl = m_impl;
-    impl->m_slabs.clearAndDeallocate(*m_internalAllocator);
+    impl->m_nonLifoFrees.clearAndDeallocate(*m_internalAllocator);
     m_internalAllocator->blockFree(m_impl, sizeof(Implementation));
     m_impl = 0;
     if (allocators) {
@@ -364,8 +364,8 @@ struct Checkpoint_506f20 {
 };
 
 struct Impl_506f20 {
-    hkArrayBase<Checkpoint_506f20> m_checkpoints;
-    hkArrayBase<void*> m_activePointers;
+    hkArrayBase<Checkpoint_506f20> m_nonLifoFrees;
+    hkArrayBase<void*> m_slabPtrs;
     int m_numExternalAllocations;
 };
 
@@ -395,23 +395,23 @@ void* Lifo::hkLifoAllocator_allocateFromNewSlab(int nbytes) {
         slab = m_cachedEmptySlab;
         m_cachedEmptySlab = 0;
     } else {
-        if (m_impl->m_activePointers.getSize() < 2) {
+        if (m_impl->m_slabPtrs.getSize() < 2) {
             slab = m_internalAllocator->blockAlloc(m_slabSize);
         } else {
             m_impl->m_numExternalAllocations++;
             slab = m_slabAllocator->blockAlloc(m_slabSize);
         }
     }
-    if (m_impl->m_activePointers.getSize() != 0) {
-        Checkpoint_506f20& cp = m_impl->m_checkpoints._expandOne(*m_internalAllocator);
+    if (m_impl->m_slabPtrs.getSize() != 0) {
+        Checkpoint_506f20& cp = m_impl->m_nonLifoFrees._expandOne(*m_internalAllocator);
         cp.m_next = slab;
         cp.m_cur = m_cur;
-        cp.m_idx = m_impl->m_activePointers.getSize() - 1;
+        cp.m_idx = m_impl->m_slabPtrs.getSize() - 1;
         m_firstNonLifoEnd = slab;
     }
     m_end = (char*)slab + m_slabSize;
     m_cur = (char*)slab + nbytes;
-    m_impl->m_activePointers._pushBack(*m_internalAllocator, slab);
+    m_impl->m_slabPtrs._pushBack(*m_internalAllocator, slab);
     return slab;
 }
 
@@ -771,15 +771,15 @@ struct HashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
 HashSlot* hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         const int doubled = count * 2;
@@ -802,35 +802,35 @@ int hkLifoAllocator_getAllocatedSize(__int64, __int64, int p)
 
 // @f4 0x141507800  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_void_getCapacity {
-struct Object;
+struct hkArrayBase_void_ptr;
 
-struct Object
+struct hkArrayBase_void_ptr
 {
     uint8_t pad0[0xc];
-    int mc; // +0xc
+    int m_capacityAndFlags; // +0xc
 };
 
 
-int hkArrayBase_void_getCapacity(Object* apArg1)
+int hkArrayBase_void_getCapacity(hkArrayBase_void_ptr* apArg1)
 {
-    return apArg1->mc & 0x3fffffff;
+    return apArg1->m_capacityAndFlags & 0x3fffffff;
 }
 }   // namespace ns_hkArrayBase_void_getCapacity
 
 // @f4 0x141507810  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_getCapacity {
-struct Object;
+struct hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree;
 
-struct Object
+struct hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree
 {
     uint8_t pad0[0xc];
-    int mc; // +0xc
+    int m_capacityAndFlags; // +0xc
 };
 
 
-int hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_getCapacity(Object* apArg1)
+int hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_getCapacity(hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree* apArg1)
 {
-    return apArg1->mc & 0x3fffffff;
+    return apArg1->m_capacityAndFlags & 0x3fffffff;
 }
 }   // namespace ns_hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_getCapacity
 
@@ -854,14 +854,14 @@ namespace ns_hkArrayBase_void_getSize {
 // src: PC_PDB_2019 0x141507830  void hkArrayBase<void*>::popBack(int numToRemove)
 struct hkArrayBase
 {
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
+    void** m_data;              // 0x00
+    int m_size;                 // 0x08
     int getSize() const;
 };
 
 int hkArrayBase::getSize() const
 {
-    return size;
+    return m_size;
 }
 }   // namespace ns_hkArrayBase_void_getSize
 
@@ -870,37 +870,37 @@ namespace ns_hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_getSize {
 // src: PC_PDB_2019 0x141507840  int hkArrayBase<void*>::getSize() const
 struct hkArrayBase
 {
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
+    void** m_data;              // 0x00
+    int m_size;                 // 0x08
     int getSize() const;
 };
 
 int hkArrayBase::getSize() const
 {
-    return size;
+    return m_size;
 }
 }   // namespace ns_hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_getSize
 
 // @f4 0x141507850  Havok/common/base/container/array/hkarray.inl:59
 namespace ns_hkArrayBase_void_isEmpty {
-struct Object;
-struct Object2;
+struct hkArrayBase_void_ptr;
+struct hkBool;
 
-struct Object
+struct hkArrayBase_void_ptr
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_size; // +0x8
 };
 
-struct Object2
+struct hkBool
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 
-Object2* hkArrayBase_void_isEmpty(Object* apArg1, Object2* apArg2)
+hkBool* hkArrayBase_void_isEmpty(hkArrayBase_void_ptr* apArg1, hkBool* apArg2)
 {
-    apArg2->m0 = (apArg1->m8 == 0);
+    apArg2->m_bool = (apArg1->m_size == 0);
     return apArg2;
 }
 }   // namespace ns_hkArrayBase_void_isEmpty
@@ -910,14 +910,14 @@ namespace ns_hkArrayBase_void_popBack {
 // src: PC_PDB_2019 0x141507860  hkArrayBase<hkLifoAllocator::Implementation::NonLifoFree>::popBack
 struct hkArrayBase
 {
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
+    void** m_data;              // 0x00
+    int m_size;                 // 0x08
     void popBack(int numToRemove);
 };
 
 void hkArrayBase::popBack(int numToRemove)
 {
-    size -= numToRemove;
+    m_size -= numToRemove;
 }
 }   // namespace ns_hkArrayBase_void_popBack
 
@@ -926,13 +926,13 @@ namespace ns_hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_popBack {
 // src: PC_PDB_2019 0x141507870  hkArrayBase<hkLifoAllocator::Implementation::NonLifoFree>::popBack
 struct hkArrayBase
 {
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
+    void** m_data;              // 0x00
+    int m_size;                 // 0x08
     void popBack(int numToRemove);
 };
 
 void hkArrayBase::popBack(int numToRemove)
 {
-    size -= numToRemove;
+    m_size -= numToRemove;
 }
 }   // namespace ns_hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_popBack

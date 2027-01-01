@@ -10,9 +10,9 @@ class hkbGeneratorOutput;
 
 struct hkbCharacterControllerControlData {
     char pad0[0x14];
-    float m_displacementGain;
+    float m_horizontalCatchUpGain;
     char pad18[0x18];
-    float m_controllerParameter;
+    float m_applyGravity;
 };
 
 class hkbCharacterController : public hkReferencedObject {
@@ -77,7 +77,7 @@ public:
 class hkbCharacter {
 public:
     char pad0[0x30];
-    hkbGeneratorOutput* m_output;
+    hkbGeneratorOutput* m_generatorOutput;
 };
 
 class hkbContext {
@@ -139,12 +139,12 @@ void hkbCharacterControllerDriver::drive(float timestep, hkbContext& context, co
             hkVector4f desiredVelocity;
             m_controller->getVelocity(velocity);
             const hkQsTransformf& currentTransform = inOut.getWorldFromModel();
-            const hkVector4f& previousPosition = context.m_character->m_output->getWorldFromModel().getTranslation();
+            const hkVector4f& previousPosition = context.m_character->m_generatorOutput->getWorldFromModel().getTranslation();
             hkbCharacterControllerDriverUtils::calculateDesiredVelocity(
                 controlData, context.getWorldUpWS(), velocity, previousPosition, currentTransform, desiredVelocity, timestep);
 
             hkVector4f gain;
-            gain.setAll(controlData.m_displacementGain / timestep);
+            gain.setAll(controlData.m_horizontalCatchUpGain / timestep);
             desiredVelocity.addMul(m_horizontalDisplacement, gain);
 
             hkbContext_markPhysicsForWrite(&context);
@@ -153,7 +153,7 @@ void hkbCharacterControllerDriver::drive(float timestep, hkbContext& context, co
                 float value;
                 unsigned int bits;
             } controllerParameter;
-            controllerParameter.value = controlData.m_controllerParameter;
+            controllerParameter.value = controlData.m_applyGravity;
             controller->integrate(context, inOut, desiredVelocity, controllerParameter.bits, timestep, &modifiedVelocity);
             m_controller->getPosition(oldPosition);
             m_controller->step(modifiedVelocity, timestep);

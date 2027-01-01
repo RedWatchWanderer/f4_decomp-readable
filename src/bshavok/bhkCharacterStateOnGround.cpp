@@ -14,16 +14,16 @@
 struct Object
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int m_memSizeAndRefCount;
 	char pad0c[0x4];
-	unsigned char u10;
+	unsigned char bKillVelocityOnLaunch;
 };
 extern void* bhkCharacterStateOnGround_vftable[];
 
 Object* bhkCharacterStateOnGround_ctor(Object* apThis)
 {
-	apThis->u8 = 0xffff0001;
-	apThis->u10 = 1;
+	apThis->m_memSizeAndRefCount = 0xffff0001;
+	apThis->bKillVelocityOnLaunch = 1;
 	apThis->pVtable = bhkCharacterStateOnGround_vftable;
 	return apThis;
 }

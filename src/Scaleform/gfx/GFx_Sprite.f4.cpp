@@ -14,11 +14,11 @@ public:
     void *(*GetHeap)(MovieImpl *);
   } *methods;
   char movieData[56];
-  void *heap;
+  void *pHeap;
 };
 struct RootNode {
   char state[16];
-  MovieImpl *pMovie;
+  MovieImpl *pMovieImpl;
 };
 struct AvmSprite {
   struct Methods {
@@ -39,24 +39,24 @@ struct DisplayList {
 extern void Scaleform_GFx_DisplayList_MarkAllEntriesForRemoval(void *, void *, unsigned),
     Scaleform_GFx_DisplayList_UnloadMarkedObjects(void *, void *);
 class TimelineSnapshot {
-  void *first, *last;
-  unsigned pageCount;
-  void *freeList, *pageHeap;
-  void *elements;
-  size_t size, capacity;
-  void *arrayHeap;
+  void *SnapshotHeap_FirstPage, *SnapshotHeap_LastPage;
+  unsigned SnapshotHeap_NumElementsInPage;
+  void *SnapshotHeap_FirstEmptySlot, *SnapshotHeap_pHeapOrPtr;
+  void *SnapshotSortedArray_Data_Data;
+  size_t SnapshotSortedArray_Data_Size, SnapshotSortedArray_Data_Policy;
+  void *SnapshotSortedArray_Data_pHeap;
   struct Links {
     Links *prev, *next;
-  } list;
+  } SnapshotList;
   Sprite *pOwnerSprite;
   unsigned Direction;
 
 public:
   TimelineSnapshot(Sprite *owner, void *heap, unsigned dir)
-      : first(0), last(0), pageCount(50), freeList(0), pageHeap(heap),
-        elements(0), size(0), capacity(0), arrayHeap(heap), pOwnerSprite(owner),
+      : SnapshotHeap_FirstPage(0), SnapshotHeap_LastPage(0), SnapshotHeap_NumElementsInPage(50), SnapshotHeap_FirstEmptySlot(0), SnapshotHeap_pHeapOrPtr(heap),
+        SnapshotSortedArray_Data_Data(0), SnapshotSortedArray_Data_Size(0), SnapshotSortedArray_Data_Policy(0), SnapshotSortedArray_Data_pHeap(heap), pOwnerSprite(owner),
         Direction(dir) {
-    list.next = list.prev = &list;
+    SnapshotList.next = SnapshotList.prev = &SnapshotList;
   }
   ~TimelineSnapshot();
   void MakeSnapshot(void *, unsigned, unsigned);
@@ -68,12 +68,12 @@ class Sprite {
 public:
   virtual ~Sprite();
   char base[24];
-  RootNode *root;
-  unsigned objectData;
+  RootNode *pASRoot;
+  unsigned Id;
   int Depth;
   char displayState[58];
   unsigned short Flags;
-  unsigned char miscFlags, AvmObjOffset;
+  unsigned char BlendMode, AvmObjOffset;
   char children[106];
   DisplayList mDisplayList;
   char containerData[55];
@@ -106,7 +106,7 @@ void Sprite::GotoFrame(unsigned targetFrameNumber) {
     Scaleform_GFx_DisplayList_MarkAllEntriesForRemoval(&mDisplayList, this, target ? target - 1 : 0);
     if (target >= 1) {
       TimelineSnapshot snapshot(
-          this, root->pMovie->methods->GetHeap(root->pMovie), 1);
+          this, pASRoot->pMovieImpl->methods->GetHeap(pASRoot->pMovieImpl), 1);
       Scaleform_GFx_TimelineSnapshot_MakeSnapshot(&snapshot, pDef, 0, target - 1);
       CurrentFrame = target;
       Scaleform_GFx_TimelineSnapshot_ExecuteSnapshot(&snapshot, this);
@@ -120,7 +120,7 @@ void Sprite::GotoFrame(unsigned targetFrameNumber) {
     Scaleform_GFx_DisplayList_UnloadMarkedObjects(&mDisplayList, this);
   } else if (target > CurrentFrame) {
     if (target > 1 && target > CurrentFrame + 1) {
-      TimelineSnapshot snapshot(this, root->pMovie->heap, 0);
+      TimelineSnapshot snapshot(this, pASRoot->pMovieImpl->pHeap, 0);
       Scaleform_GFx_TimelineSnapshot_MakeSnapshot(&snapshot, pDef, CurrentFrame + 1, target - 1);
       if (AvmObjOffset)
         for (unsigned i = CurrentFrame + 1; i < target; i++) {
@@ -276,9 +276,9 @@ public:
     bool        IsResolved() const   { return (Flags & FF_NotResolved) == 0; }
 
 private:
-    UInt32      Unknown10;   // +0x10 (fields this function does not use)
-    UInt32      Unknown14;
-    UInt32      Unknown18;
+    UInt32      Ascent;   // +0x10 (fields this function does not use)
+    UInt32      Descent;
+    UInt32      Leading;
     unsigned    Flags;       // +0x1c
 };
 

@@ -30,7 +30,7 @@ template <class ContainerType>
 class PathDataDecoder
 {
 public:
-    const ContainerType* pData;
+    const ContainerType* Data;
 
     unsigned int ReadUInt32fixlen(unsigned pos) const;
 };
@@ -39,10 +39,10 @@ public:
 template <>
 unsigned int PathDataDecoder<ArrayPagedLH_POD<unsigned char, 12, 256, 261> >::ReadUInt32fixlen(unsigned pos) const
 {
-    return  (unsigned int)((*pData)[pos]) |
-           ((unsigned int)((*pData)[pos + 1]) << 8) |
-           ((unsigned int)((*pData)[pos + 2]) << 16) |
-           ((unsigned int)((*pData)[pos + 3]) << 24);
+    return  (unsigned int)((*Data)[pos]) |
+           ((unsigned int)((*Data)[pos + 1]) << 8) |
+           ((unsigned int)((*Data)[pos + 2]) << 16) |
+           ((unsigned int)((*Data)[pos + 3]) << 24);
 }
 
 }  // namespace GFx

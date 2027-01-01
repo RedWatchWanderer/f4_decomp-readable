@@ -7,7 +7,7 @@ public:
     void AddRef() { ++RefCount; }
     void Release() { if (--RefCount == 0) ReleaseNode(); }
     void ReleaseNode();
-    uint64_t unk00, unk08, unk10;
+    uint64_t pData, pManager, unk10;
     unsigned RefCount;   // 18
 };
 class ASString {

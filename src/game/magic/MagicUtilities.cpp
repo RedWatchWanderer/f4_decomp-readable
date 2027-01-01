@@ -63,24 +63,24 @@ bool MagicUtilities_lambda_3917b636_operator_call(HandleOwner* owner, layout::BS
 // @f4 0x140c73600  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MagicUtilities_lambda_4b841932_operator_call {
 // Resource entry control word; its state is published asynchronously.
-struct ResourceEntryControl {
+struct BSTAtomicValue_unsigned_int {
     volatile unsigned int Value;
 };
 
 // Resource entry as seen by the lambda functor.
-struct ResourceEntry {
+struct BSResource_Entry {
     unsigned char reserved[0xC];
-    ResourceEntryControl Ctrl;
+    BSTAtomicValue_unsigned_int Ctrl;
 };
 
-extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* aDb, ResourceEntry* aEntry);
+extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* aDb, BSResource_Entry* aEntry);
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 // src: PDB 1.10.155 <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()
-char MagicUtilities_lambda_4b841932_operator_call(void* aHandle, ResourceEntry** aEntries)
+char MagicUtilities_lambda_4b841932_operator_call(void* aHandle, BSResource_Entry** aEntries)
 {
-    ResourceEntry* entry = *aEntries;
+    BSResource_Entry* entry = *aEntries;
     char* dbBase = (char*)BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
     unsigned int state = entry->Ctrl.Value & 0x70000000u;
@@ -204,14 +204,14 @@ struct MagicItem {
     virtual int  GetCastingType();
 };
 
-struct Global {
+struct ActorValue {
     uint8_t unk00[0x120];
-    void*   unk120;
+    void*   pLEFT_ITEM_CHARGE;
     uint8_t GetMustUpdate[0xd8];
-    void*   unk200;
+    void*   pRIGHT_ITEM_CHARGE;
 };
 
-Global* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* MagicUtilities_GetAssociatedResource(MagicItem* apSpell, int aeSource)
 {
@@ -231,10 +231,10 @@ void* MagicUtilities_GetAssociatedResource(MagicItem* apSpell, int aeSource)
                     {
                         if (apSpell->GetCastingType() != 0)
                         {
-                            Global* global = BSTSingletonImplicit_ActorValue_QInstance();
+                            ActorValue* global = BSTSingletonImplicit_ActorValue_QInstance();
                             if (aeSource == MagicSystem::LEFT_HAND)
-                                return global->unk120;
-                            return global->unk200;
+                                return global->pLEFT_ITEM_CHARGE;
+                            return global->pRIGHT_ITEM_CHARGE;
                         }
                     }
                 }
@@ -388,19 +388,19 @@ bool MagicUtilities::UsesResourceWhileCasting(const MagicItem* apSpell, MagicSys
 namespace ns_MagicUtilities_IsValidTelekinesisRef {
 
 struct hknpBodyId {
-    uint32_t value;
+    uint32_t m_value;
 };
 
 struct hknpBody {
     char unknown00[0x40];
     uint8_t flags;              // +0x40
     char unknown41[3];
-    uint32_t collisionFilterInfo; // +0x44, low 7 bits are the collision layer
+    uint32_t m_collisionFilterInfo; // +0x44, low 7 bits are the collision layer
 };
 
 struct TESForm {
     char unknown00[0x1a];
-    uint8_t formType;           // +0x1a
+    uint8_t cFormType;           // +0x1a
 };
 
 struct TESObjectREFR {
@@ -409,7 +409,7 @@ struct TESObjectREFR {
     NiAVObject* Get3D() { return ((::TESObjectREFR *)this)->Get3D(); }
 
     char unknown08[0xe0 - 8];
-    TESForm* data_objectReference; // +0xe0
+    TESForm* data_pObjectReference; // +0xe0
 };
 
 extern "C" TESObjectREFR* pcachedREFR;
@@ -429,13 +429,13 @@ bool MagicUtilities_IsValidTelekinesisRef(TESObjectREFR* apRef)
         return bcachedResult;
     }
     if (apRef) {
-        if (apRef->data_objectReference->formType != 0x1f) {
+        if (apRef->data_pObjectReference->cFormType != 0x1f) {
             bhkNPCollisionObject* pcol = bhkUtilFunctions_FindFirstCollisionObject(apRef->Get3D());
             hknpBodyId bodyId;
-            if (pcol && bhkNPCollisionObject_GetBodyId(pcol, &bodyId)->value != 0x7fffffff) {
+            if (pcol && bhkNPCollisionObject_GetBodyId(pcol, &bodyId)->m_value != 0x7fffffff) {
                 const hknpBody* pbody = bhkNPCollisionObject_GetBody(pcol);
                 if (pbody && !(pbody->flags & 5)) {
-                    uint32_t layer = pbody->collisionFilterInfo & 0x7f;
+                    uint32_t layer = pbody->m_collisionFilterInfo & 0x7f;
                     if (layer - 4 <= 1 || layer == 0x1d) {
                         bvalid = true;
                     }
@@ -466,9 +466,9 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 class TESForm {
 public:
     uint8_t pad000[0x16c];
-    uint32_t flags;  // src: reasoned (+0x16c; bit 1: skip)
+    uint32_t uFlags;  // src: reasoned (+0x16c; bit 1: skip)
 
-    bool IsSkipped() const { return (flags & 2) != 0; }
+    bool IsSkipped() const { return (uFlags & 2) != 0; }
 };
 
 // Holds every form the game loaded.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
@@ -524,13 +524,13 @@ struct TESObjectREFR
     NiRefObject part;
 };
 
-struct SmartPtr
+struct BSPointerHandleSmartPointer
 {
-    TESObjectREFR* ptr;
+    TESObjectREFR* m_pObject;
 };
 
-bool ResolveHandle(const uint32_t* handle, SmartPtr& out);
-void TESObjectREFR_Events_SendSwitchRaceCompleteEvent(SmartPtr* target);
+bool ResolveHandle(const uint32_t* handle, BSPointerHandleSmartPointer& out);
+void TESObjectREFR_Events_SendSwitchRaceCompleteEvent(BSPointerHandleSmartPointer* target);
 
 class Actor
 {
@@ -691,13 +691,13 @@ void Actor::MagicUtilities_SendSwitchRaceComplete()
     if (flags488 & 1) {
         uint32_t scratch;
         const uint32_t* handle = TESObjectREFR_GetHandle(&scratch);
-        SmartPtr spthis;
-        spthis.ptr = 0;
+        BSPointerHandleSmartPointer spthis;
+        spthis.m_pObject = 0;
         ResolveHandle(handle, spthis);
         TESObjectREFR_Events_SendSwitchRaceCompleteEvent(&spthis);
         flags488 &= 0xfe;
-        if (spthis.ptr) {
-            NiRefObject* part = &spthis.ptr->part;
+        if (spthis.m_pObject) {
+            NiRefObject* part = &spthis.m_pObject->part;
             uint32_t n = (uint32_t)_InterlockedExchangeAdd((long*)&part->m_uiRefCount, -1) - 1;
             if ((n & 0x3ff) == 0)
                 part->DeleteThis();
@@ -962,10 +962,10 @@ struct ThirdObject {
 
 struct SubObject {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
-    uint16_t unk18;
-    uint8_t marker1A;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
     uint8_t unk1B;
     uint32_t unk1C;
     uint64_t unk20;
@@ -1062,7 +1062,7 @@ struct EffectSetting {
 struct EffectItem {
     uint64_t unk00;
     uint64_t unk08;
-    EffectSetting* data10;
+    EffectSetting* pEffectSetting;
     int GetArea() const;
 };
 
@@ -1097,7 +1097,7 @@ bool MagicItemDataCollector::MagicItemDataCollector_operator_call(EffectItem* ap
 
         uint8_t flag1 = (uint8_t)(uiFlags >> 1);
         if (!(flag1 & 1)) {
-            EffectSetting* data = apItem->data10;
+            EffectSetting* data = apItem->pEffectSetting;
             if (data->data_eDelivery == MagicSystem::TARGET_LOCATION && data->data_pProjectileBase != 0) {
                 ArrayBlock* block = &block10;
                 BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&block->allocator);
@@ -1110,11 +1110,11 @@ bool MagicItemDataCollector::MagicItemDataCollector_operator_call(EffectItem* ap
             }
         }
 
-        EffectSetting* data2 = apItem->data10;
+        EffectSetting* data2 = apItem->pEffectSetting;
         if (data2) {
             if (data2->data_eArchetype == EffectArchetypes::SUMMON_CREATURE) {
                 SubObject* sub = data2->data_pAssociatedForm;
-                if (sub && sub->marker1A == 0x2d) {
+                if (sub && sub->cFormType == 0x2d) {
                     ThirdObject* third = sub->linked1B8;
                     if (third && third->type1AC == 3)
                         bSummonsExtraLargeCreature = true;
@@ -1124,7 +1124,7 @@ bool MagicItemDataCollector::MagicItemDataCollector_operator_call(EffectItem* ap
 
         uint8_t flag2 = (uint8_t)(uiFlags >> 2);
         if (!(flag2 & 1)) {
-            if (((uint8_t)~(uint8_t)(apItem->data10->data_iFlags >> 0x19)) & 1) {
+            if (((uint8_t)~(uint8_t)(apItem->pEffectSetting->data_iFlags >> 0x19)) & 1) {
                 float area = (float)EffectItem_GetArea(apItem);
                 if (area > fHighestArea) {
                     fHighestArea = area;
@@ -1255,14 +1255,14 @@ public:
     virtual int GetCastingType();
 };
 
-struct Source {
+struct ActorValue {
     char pad[0x120];
-    void* slot120;
+    void* pLEFT_ITEM_CHARGE;
     char pad128[0x200 - 0x128];
-    void* slot200;
+    void* pRIGHT_ITEM_CHARGE;
 };
 
-Source* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* GetAssociatedResourceHelper(MagicItem* apSpell, int aeSource, bool abForConsumption)
 {
@@ -1283,10 +1283,10 @@ void* GetAssociatedResourceHelper(MagicItem* apSpell, int aeSource, bool abForCo
         return 0;
     if (abForConsumption && aeSource == MagicSystem::INSTANT)
         return 0;
-    Source* source = BSTSingletonImplicit_ActorValue_QInstance();
+    ActorValue* source = BSTSingletonImplicit_ActorValue_QInstance();
     if (aeSource == MagicSystem::LEFT_HAND)
-        return source->slot120;
-    return source->slot200;
+        return source->pLEFT_ITEM_CHARGE;
+    return source->pRIGHT_ITEM_CHARGE;
 }
 }   // namespace ns_GetAssociatedResourceHelper
 
@@ -1401,7 +1401,7 @@ namespace ns_MagicUtilities_lambda_fea62d0c_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1413,11 +1413,11 @@ bool MagicUtilities_lambda_fea62d0c_operator_call(void* context, Entry** aHandle
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1598,9 +1598,9 @@ int ActiveEffectList::ActiveEffectList_ForEach_CountActorValueEffects(CountActor
 // @f4 0x140c744a0  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_CountActorValueEffects {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -1613,19 +1613,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_CountActorValueEffects(Node* node, Arg* arg);
+void BSTArray_ForEach_CountActorValueEffects(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_CountActorValueEffects(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_CountActorValueEffects
@@ -1639,8 +1639,8 @@ namespace ns_ActorValue_ForEachActorValue_lambda_676bdbe2 {
 struct ActorValueInfo
 {
     char pad000[0x16c];
-    unsigned int flags;
-    int type;
+    unsigned int uFlags;
+    int eAVType;
 };
 
 struct AVInfoArray
@@ -1704,7 +1704,7 @@ void ActorValue_ForEachActorValue_lambda_676bdbe2(const Lambda& arFunctor, int a
         for (; it != end; ++it)
         {
             ActorValueInfo* info = *it;
-            if (info && (aeType == 10 || info->type == aeType) && !(bool)((info->flags >> 1) & 1))
+            if (info && (aeType == 10 || info->eAVType == aeType) && !(bool)((info->uFlags >> 1) & 1))
             {
                 if (!MagicUtilities_lambda_676bdbe2_operator_call(&arFunctor, info))
                     return;
@@ -1748,8 +1748,8 @@ struct TESDataHandler {
 };
 
 struct Query {
-    const int* wanted;
-    void* target;
+    const int* aeType;
+    void* arFunctor;
 };
 
 int MagicUtilities_lambda_676bdbe2_operator_call(void* target, Item* item);
@@ -1758,11 +1758,11 @@ int MagicUtilities_lambda_676bdbe2_operator_call(void* target, Item* item);
 void TESDataHandler_ForEachFormOfType_lambda_7994efec(TESDataHandler* owner, int aeType, Query* arFunc) {
     for (Item* pform : owner->lists[aeType]) {
         if (pform) {
-            int kind = *arFunc->wanted;
+            int kind = *arFunc->aeType;
             if (kind == 10 || pform->kind == kind) {
                 bool disabled = ((pform->flags >> 1) & 1) != 0;
                 if (!disabled) {
-                    if (MagicUtilities_lambda_676bdbe2_operator_call(arFunc->target, pform) == 0)
+                    if (MagicUtilities_lambda_676bdbe2_operator_call(arFunc->arFunctor, pform) == 0)
                         break;
                 }
             }

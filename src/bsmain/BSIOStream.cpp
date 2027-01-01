@@ -24,13 +24,13 @@ struct BSTSmartPointerIntrusiveRefCount {};
 template <typename T, typename Policy>
 class BSTSmartPointer {
 public:
-    T* m_pObject;
-    BSTSmartPointer() throw() : m_pObject(0) {}
+    T* pPtr;
+    BSTSmartPointer() throw() : pPtr(0) {}
 };
 
 class BSFixedString {
 public:
-    char const* m_data;
+    char const* pData;
     BSFixedString(char const* text) throw();
     BSFixedString() throw() {}
 };
@@ -55,7 +55,7 @@ class Stream {
 public:
     void** m_vtable;
     unsigned int m_pad08;
-    volatile long m_refCount;
+    volatile long uiFlags;
 
     int lockAndQuery() throw()
     {
@@ -89,15 +89,15 @@ BSIOStreamTraits::BSIOStreamTraits(char const* apNameText, bool abWriteable,
         else
             addHint = false;
 
-        BSResource::Stream* pStream = spStream.m_pObject;
+        BSResource::Stream* pStream = spStream.pPtr;
         unsigned int mask = addHint ? 14 : 10;
 
         long oldVal, newVal;
         do
         {
-            oldVal = pStream->m_refCount;
+            oldVal = pStream->uiFlags;
             newVal = oldVal | mask;
-        } while (_InterlockedCompareExchange(&pStream->m_refCount, newVal, oldVal) != oldVal);
+        } while (_InterlockedCompareExchange(&pStream->uiFlags, newVal, oldVal) != oldVal);
 
         bValid = (pStream->lockAndQuery() == 0);
     }
@@ -246,9 +246,9 @@ namespace BSResource
 template <class T> class BSTSmartPointer
 {
 public:
-    T* operator->() const { return pObject; }
-    operator T*() const { return pObject; }
-    T* pObject;
+    T* operator->() const { return pPtr; }
+    operator T*() const { return pPtr; }
+    T* pPtr;
 };
 
 struct BSIOStreamTraits
@@ -292,17 +292,17 @@ public:
     virtual ErrorCode DoReadAt(void* apBuffer, uint64_t auiBytes, uint64_t auiPos, uint64_t& auiRead) const;
     virtual ErrorCode DoWrite(const void* apBuffer, uint64_t auiBytes, uint64_t& auiWrite) const;
 
-    bool IsWritable() const { return (iFlags & 1) != 0; }
+    bool IsWritable() const { return (uiFlags & 1) != 0; }
 
     uint32_t uiTotalSize;
-    uint32_t iFlags;
+    uint32_t uiFlags;
 };
 }
 
 template <class T, class RefManager>
 struct BSTSmartPointer
 {
-    T* pObject;
+    T* pPtr;
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -320,7 +320,7 @@ struct BSIOStreamTraits
 unsigned int BSIOStreamTraits::Write(const void* apSource, unsigned int auiBytes)
 {
     uint64_t uiwrite = 0;
-    BSResource::Stream* stream = spStream.pObject;
+    BSResource::Stream* stream = spStream.pPtr;
     bValid = stream && stream->IsWritable() && stream->DoWrite(apSource, auiBytes, uiwrite) == BSResource::kNone && uiwrite != 0;
     return static_cast<unsigned int>(uiwrite);
 }
@@ -345,20 +345,20 @@ struct Object
 // The lookup state.
 struct Self
 {
-    Object* object;           // 0x00
-    uint8_t found;            // 0x08
+    Object* spStream;           // 0x00
+    uint8_t bValid;            // 0x08
 };
 
 // Asks the stored object to resolve the index and records whether it did.
 extern "C" int32_t BSIOStreamTraits_Seek(Self* self, int32_t index, int32_t mode)
 {
     int64_t uipos = 0;
-    if (self->object != 0 && self->object->DoSeek(index, mode, &uipos))
+    if (self->spStream != 0 && self->spStream->DoSeek(index, mode, &uipos))
     {
-        self->found = 1;
+        self->bValid = 1;
         return (int32_t)uipos;
     }
-    self->found = 0;
+    self->bValid = 0;
     return (int32_t)uipos;
 }
 
@@ -376,29 +376,29 @@ struct Stream
     virtual void Pad1() throw();
     virtual void DoClose() throw();
     char pad08[4];
-    volatile long refs;     // 0x0c
+    volatile long uiFlags;     // 0x0c
 };
 
-struct StreamPtr_141cc60c0
+struct BSTSmartPointer_BSResource_Stream
 {
-    ~StreamPtr_141cc60c0() throw()
+    ~BSTSmartPointer_BSResource_Stream() throw()
     {
-        Stream* s = stream;
+        Stream* s = pPtr;
         if (s)
         {
-            long old = s->refs;
+            long old = s->uiFlags;
             long expected, desired;
             do
             {
                 expected = old;
                 desired = expected - 0x1000;
-                old = _InterlockedCompareExchange(&s->refs, desired, expected);
+                old = _InterlockedCompareExchange(&s->uiFlags, desired, expected);
             } while (old != expected);
             if ((desired & 0xfffff000) == 0)
                 delete s;
         }
     }
-    Stream* stream;
+    Stream* pPtr;
 };
 struct BSIOStreamTraits;
 
@@ -409,7 +409,7 @@ namespace BSTIOStream
     {
     public:
         virtual ~TOStream() throw() {}
-        StreamPtr_141cc60c0 stream;    // 0x08
+        BSTSmartPointer_BSResource_Stream stream;    // 0x08
         char pad10[8];
         BSFixedString_dtor_ name;   // 0x18
     };
@@ -423,15 +423,15 @@ public:
 
 BSOStream::~BSOStream() throw()
 {
-    Stream* s = stream.stream;
+    Stream* s = stream.pPtr;
     if (s)
     {
         long old, desired;
         do
         {
-            old = s->refs;
+            old = s->uiFlags;
             desired = old & 0xfffffff1;
-        } while (_InterlockedCompareExchange(&s->refs, desired, old) != old);
+        } while (_InterlockedCompareExchange(&s->uiFlags, desired, old) != old);
         s->DoClose();
     }
 }
@@ -475,8 +475,8 @@ struct StreamPtr
 struct StreamBase
 {
     StreamPtr spStream;
-    bool bFlag;
-    BSFixedString kName;
+    bool bValid;
+    BSFixedString FileName;
 };
 
 template <class T> class TIStream : public StreamBase
@@ -563,41 +563,41 @@ template TOStream<BSIOStreamTraits>::TOStream(const BSIOStreamTraits& aRhs);
 // @f4 0x141cc6250  bsmain/BSIOStream.h:39
 // Stand-in for the string member at +0x10 (copied by the callee).
 struct FixedStrHandle {
-    void* handle;
+    void* pData;
 };
 
 // Stand-in for the refcounted target: the count lives in the upper 16 bits of refBits.
 struct RefTarget {
     int32_t unk00;
     int32_t unk04;
-    int32_t unk08;
-    int32_t refBits;   // +0x0c
+    int32_t uiTotalSize;
+    int32_t uiFlags;   // +0x0c
 };
 
 struct RefHandle {
-    RefTarget*     target;  // +0x00
-    uint8_t        flag;    // +0x08
-    FixedStrHandle name;    // +0x10
+    RefTarget*     spStream;  // +0x00
+    uint8_t        bValid;    // +0x08
+    FixedStrHandle FileName;    // +0x10
 };
 
 FixedStrHandle* BSFixedString_ctor_2(FixedStrHandle* dst, const FixedStrHandle* src);
 
 RefHandle* BSIOStreamTraits_ctor(RefHandle* dst, const RefHandle* src)
 {
-    dst->target = src->target;
-    RefTarget* t = src->target;
+    dst->spStream = src->spStream;
+    RefTarget* t = src->spStream;
     if (t != NULL) {
-        uint32_t cur = (uint32_t)t->refBits;
+        uint32_t cur = (uint32_t)t->uiFlags;
         uint32_t exp;
         do {
             exp = cur;
-            cur = (uint32_t)_InterlockedCompareExchange((long*)&t->refBits,
+            cur = (uint32_t)_InterlockedCompareExchange((long*)&t->uiFlags,
                                                         (long)(exp + 0x1000),
                                                         (long)exp);
         } while (cur != exp);
     }
-    dst->flag = src->flag;
-    BSFixedString_ctor_2(&dst->name, &src->name);
+    dst->bValid = src->bValid;
+    BSFixedString_ctor_2(&dst->FileName, &src->FileName);
     return dst;
 }
 
@@ -640,9 +640,9 @@ namespace BSTIOStream
     {
     public:
         virtual ~TOStream() throw() {}
-        StreamPtr_141cc6320 stream;    // 0x08
+        StreamPtr_141cc6320 spStream;    // 0x08
         char pad10[8];
-        BSFixedString_dtor_ name;   // 0x18
+        BSFixedString_dtor_ FileName;   // 0x18
     };
 
     template class TOStream<BSIOStreamTraits>;
@@ -663,13 +663,13 @@ void BSFixedString_dtor(void *self);
 class RefCountedObject {
 public:
     virtual ~RefCountedObject();
-    int unk08;
-    long refCount;
+    int uiTotalSize;
+    long uiFlags;
 };
 
 // Stand-in holder: one refcounted pointer at +0x00 and a fixed string at +0x10.
 struct RefCountedHolder {
-    RefCountedObject *ref;
+    RefCountedObject *spStream;
     int unk08;
     int unk0C;
     char name[0x10];
@@ -679,18 +679,18 @@ void BSIOStreamTraits_dtor(RefCountedHolder *self)
 {
     BSFixedString_dtor(self->name);
 
-    RefCountedObject *obj = self->ref;
+    RefCountedObject *obj = self->spStream;
     if (obj == 0) {
         return;
     }
 
-    long expected = obj->refCount;
+    long expected = obj->uiFlags;
     long desired;
     long prev;
     do {
         prev = expected;
         desired = prev - 0x1000;
-        expected = _InterlockedCompareExchange(&obj->refCount, desired, prev);
+        expected = _InterlockedCompareExchange(&obj->uiFlags, desired, prev);
     } while (expected != prev);
 
     if ((desired & 0xfffff000) == 0) {
@@ -751,9 +751,9 @@ namespace BSTIOStream
         }
         void* BSTIOStream_TIStream_BSIOStreamTraits_scalar_deleting_dtor(uint32_t flags) throw();
 
-        StreamPtr_141cc63f0 stream;    // 0x08
+        StreamPtr_141cc63f0 spStream;    // 0x08
         char pad10[8];
-        BSFixedString_dtor_ name;   // 0x18
+        BSFixedString_dtor_ FileName;   // 0x18
     };
 
     template <class T>
@@ -821,9 +821,9 @@ namespace BSTIOStream
         }
         void* BSTIOStream_TOStream_BSIOStreamTraits_scalar_deleting_dtor(uint32_t flags) throw();
 
-        StreamPtr_141cc6490 stream;    // 0x08
+        StreamPtr_141cc6490 spStream;    // 0x08
         char pad10[8];
-        BSFixedString_dtor_ name;   // 0x18
+        BSFixedString_dtor_ FileName;   // 0x18
     };
 
     template <class T>

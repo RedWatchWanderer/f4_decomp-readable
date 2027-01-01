@@ -27,8 +27,8 @@
 
 // @f4 0x140776160  shared/pathfinding/pathing/PathingCell.cpp:38
 namespace ns_PathingCell_ctor {
-struct Position {
-    uint32_t x;
+struct PathingCellInfo {
+    uint32_t WorldSpaceID;
     uint32_t y;
 };
 
@@ -44,16 +44,16 @@ public:
 
 class PathingCell : public CellBase {
 public:
-    PathingCell(const Position* pos);
+    PathingCell(const PathingCellInfo* pos);
     virtual ~PathingCell();
-    uint32_t left;
+    uint32_t Info_WorldSpaceID;
     uint32_t top;
 };
 
-PathingCell::PathingCell(const Position* arInfo)
+PathingCell::PathingCell(const PathingCellInfo* arInfo)
     : CellBase()
 {
-    left = arInfo->x;
+    Info_WorldSpaceID = arInfo->WorldSpaceID;
     top = arInfo->y;
 }
 }   // namespace ns_PathingCell_ctor
@@ -214,18 +214,18 @@ void PathingCell_Read(PathingCell* ids, BSPathingStreamRead& stream)
 // @f4 0x1407763b0  shared/pathfinding/pathing/PathingCell.cpp:198
 struct Cls {
     uint8_t unk00[0x10];
-    uint32_t field10;
+    uint32_t Info_WorldSpaceID;
     uint32_t field14;
 };
 
 extern "C" void PathingCell_FixupNumericID(Cls* self, void* arVisitor)
 {
-    uint32_t id = self->field10;
+    uint32_t id = self->Info_WorldSpaceID;
     if (id != 0) {
         void** vtable = *reinterpret_cast<void***>(arVisitor);
         typedef void (*Fn)(void*, uint32_t*);
         reinterpret_cast<Fn>(vtable[1])(arVisitor, &id);
-        self->field10 = id;
+        self->Info_WorldSpaceID = id;
     } else {
         id = self->field14;
         void** vtable = *reinterpret_cast<void***>(arVisitor);
@@ -393,7 +393,7 @@ namespace ns_PathingCell_IsEqual {
 extern uint32_t icrc_PathingCell;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* typeId, const char* name, uint32_t a, uint32_t b);
 
-struct PathingCellHandle;
+struct BSTSmartPointer_BSPathingCell;
 
 class PathingCell {
 public:
@@ -405,16 +405,16 @@ public:
     int gridX;
     int gridY;
 
-    bool operator==(const PathingCellHandle& other) const;
+    bool operator==(const BSTSmartPointer_BSPathingCell& other) const;
 };
 
-struct PathingCellHandle {
-    PathingCell* cell;
+struct BSTSmartPointer_BSPathingCell {
+    PathingCell* pPtr;
 };
 
 // src: RTTI (slot 5 of ??_7PathingCell@@6B@); equality of two pathing cells.
-bool PathingCell::operator==(const PathingCellHandle& arspCell) const {
-    PathingCell* p = arspCell.cell;
+bool PathingCell::operator==(const BSTSmartPointer_BSPathingCell& arspCell) const {
+    PathingCell* p = arspCell.pPtr;
     if (p != this) {
         if (p) {
             uint32_t type = icrc_PathingCell;
@@ -422,7 +422,7 @@ bool PathingCell::operator==(const PathingCellHandle& arspCell) const {
                 BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingCell, "PathingCell", BSCRC32::FORCE_CASE_NONE, 0);
                 type = icrc_PathingCell;
             }
-            if (p->GetType() != type || arspCell.cell->gridX != gridX || arspCell.cell->gridY != gridY)
+            if (p->GetType() != type || arspCell.pPtr->gridX != gridX || arspCell.pPtr->gridY != gridY)
                 return false;
         } else {
             return false;
@@ -467,23 +467,23 @@ bool PathingCell::PathingCell_QValid() const
 
 // @f4 0x140776730  shared/pathfinding/pathing/PathingCell.cpp:111
 namespace ns_PathingCell_QAttached {
-struct Result0;
+struct TESObjectCELL;
 
-struct Result0
+struct TESObjectCELL
 {
 	char pad00[0x44];
-	unsigned char u44;
+	unsigned char cCellState;
 };
 
-Result0* PathingCell_GetCell();
+TESObjectCELL* PathingCell_GetCell();
 
 unsigned char PathingCell_QAttached()
 {
-	Result0* pcell = PathingCell_GetCell();
-	Result0* v0 = pcell;
+	TESObjectCELL* pcell = PathingCell_GetCell();
+	TESObjectCELL* v0 = pcell;
 	if (v0)
 	{
-	if (v0->u44 == 8)
+	if (v0->cCellState == 8)
 	{
 	return 1;
 	}
@@ -498,20 +498,20 @@ namespace ns_PathingCell_QLoaded {
 extern "C" void* PathingCell_GetCell();
 
 // The object being tested.  src: reasoned name
-struct Object
+struct TESObjectCELL
 {
     char pad000[0x44];
-    unsigned char m_uc44;  // 0x44
+    unsigned char cCellState;  // 0x44
 };
 
 // Reports whether the object's type is one of the accepted kinds.
 // src: reasoned name
 bool PathingCell_QLoaded()
 {
-    Object* pcell = (Object*)PathingCell_GetCell();
+    TESObjectCELL* pcell = (TESObjectCELL*)PathingCell_GetCell();
     if (pcell != NULL)
     {
-        unsigned char type = pcell->m_uc44;
+        unsigned char type = pcell->cCellState;
         if (type == 4 || (unsigned char)(type - 7) <= 1)
             return true;
     }
@@ -640,7 +640,7 @@ struct RefCounted {
     virtual void Unk08();
     virtual void Unk10();
     virtual void Release(int flags);
-    long refCount;
+    long uiRefCount;
 };
 
 extern "C" RefCounted** BSTSmartPointer_operator_assign_BSPathingSpace(RefCounted** self, RefCounted** src)
@@ -648,11 +648,11 @@ extern "C" RefCounted** BSTSmartPointer_operator_assign_BSPathingSpace(RefCounte
     RefCounted* incoming = *src;
     RefCounted* previous = *self;
     if (incoming != nullptr) {
-        _InterlockedIncrement(&incoming->refCount);
+        _InterlockedIncrement(&incoming->uiRefCount);
     }
     *self = incoming;
     if (previous != nullptr) {
-        if (_InterlockedDecrement(&previous->refCount) == 0) {
+        if (_InterlockedDecrement(&previous->uiRefCount) == 0) {
             previous->Release(1);
         }
     }
@@ -690,75 +690,75 @@ void BSTScatterTableBase_KillTable_BSPathingCell(layout::BSTScatterTableBase_uns
 
 // @f4 0x140776a60  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_PathingCell {
-struct HashEntry
+struct BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr
 {
-    uint32_t key;
-    uintptr_t value;
-    HashEntry* next;
+    uint32_t Key;
+    uintptr_t Value;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* pTerminator;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSPathingCell(HashTable* table, HashEntry* entries);
+extern BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* BSTScatterTableKernel_GetNewEntry_BSPathingCell(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
-inline void Fill(HashEntry* entry, HashEntry* next, const uint32_t* key, const uintptr_t* value)
+inline void Fill(BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* entry, BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* next, const uint32_t* key, const uintptr_t* value)
 {
-    entry->key = *key;
-    entry->value = *value;
-    entry->next = next;
+    entry->Key = *key;
+    entry->Value = *value;
+    entry->pNext = next;
 }
 
-inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
+inline BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* start, const uint32_t* key)
 {
-    HashEntry* entry = start;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* entry = start;
     do {
-        if (entry->key == *key) {
+        if (entry->Key == *key) {
             return entry;
         }
-        entry = entry->next;
-    } while (entry != table->chainEnd);
+        entry = entry->pNext;
+    } while (entry != table->pTerminator);
     return 0;
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_PathingCell(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_PathingCell(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            Fill(phead, table->chainEnd, aKey, aValue);
-            --table->freeCount;
+        BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+        if (!phead->pNext) {
+            Fill(phead, table->pTerminator, aKey, aValue);
+            --table->uiFree;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, phead, aKey);
+            BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* found = Find(table, phead, aKey);
             if (found) {
-                found->value = *aValue;
+                found->Value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPathingCell(table, entries);
+                BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPathingCell(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-                    HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
+                    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == home) {
-                        Fill(freeEntry, phead->next, aKey, aValue);
-                        phead->next = freeEntry;
+                        Fill(freeEntry, phead->pNext, aKey, aValue);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->next != phead) {
-                            home = home->next;
+                        while (home->pNext != phead) {
+                            home = home->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-                        home->next = freeEntry;
-                        Fill(phead, table->chainEnd, aKey, aValue);
+                        home->pNext = freeEntry;
+                        Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -1041,18 +1041,18 @@ void MemoryManager_UpdateInitState(HeapManager* manager, int* state);
 void MemoryManager_Deallocate(HeapManager* manager, void* block, bool aligned);
 
 // A small heap object whose teardown only clears the pointer at +0x10.
-struct HeapObject {
+struct BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr {
     void* unk00;
-    void* unk08;
-    void* unk10;
+    void* Value;
+    void* pNext;
 
-    HeapObject* BSTScatterTableEntry_scalar_deleting_dtor_BSPathingCell(uint32_t flags);
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* BSTScatterTableEntry_scalar_deleting_dtor_BSPathingCell(uint32_t flags);
 };
 
 // Scalar deleting destructor: clears the held pointer, then frees the block when bit 0 of flags is set.
-HeapObject* HeapObject::BSTScatterTableEntry_scalar_deleting_dtor_BSPathingCell(uint32_t flags)
+BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr::BSTScatterTableEntry_scalar_deleting_dtor_BSPathingCell(uint32_t flags)
 {
-    unk10 = 0;
+    pNext = 0;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1236,36 +1236,36 @@ int PathingStreamMasterFileRead_GetClassType()
 // @f4 0x140777390  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSPathingCell {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
-struct ScatterEntry24 {
+struct BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr {
     uint64_t key;          // 00
-    uint64_t value;        // 08
-    ScatterEntry24* next;  // 10  NULL = free slot; the table's sentinel ends a chain
+    uint64_t Value;        // 08
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* pNext;  // 10  NULL = free slot; the table's sentinel ends a chain
 };
 
 // Header of the table (only the members these functions touch).
-struct ScatterTable24 {
+struct BSTScatterTableKernel {
     uint32_t pad00;            // 00
-    uint32_t capacity;         // 04  power of two
-    uint32_t freeCount;        // 08
-    uint32_t freeIndex;        // 0C  where the search for a free slot resumes
-    ScatterEntry24* sentinel;  // 10  end-of-chain marker
+    uint32_t uiSize;         // 04  power of two
+    uint32_t uiFree;        // 08
+    uint32_t uiLastFree;        // 0C  where the search for a free slot resumes
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* pTerminator;  // 10  end-of-chain marker
 };
 
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BSPathingCell(ScatterTable24* table, ScatterEntry24* apTable)
+BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* BSTScatterTableKernel_GetNewEntry_BSPathingCell(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* apTable)
 {
-    ScatterEntry24* presult = NULL;
-    const uint32_t freeCount = table->freeCount;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* presult = NULL;
+    const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->capacity - 1;
+        const uint32_t mask = table->uiSize - 1;
         do {
-            table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* pentry = &apTable[table->freeIndex];
-            if (!pentry->next) {
+            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* pentry = &apTable[table->uiLastFree];
+            if (!pentry->pNext) {
                 presult = pentry;
             }
         } while (!presult);
-        table->freeCount = freeCount - 1;
+        table->uiFree = freeCount - 1;
     }
     return presult;
 }
@@ -1436,34 +1436,34 @@ void BSTScatterTableBase_Rehash_BSPathingCell(layout::BSTScatterTableBase_unsign
 // @f4 0x1407776b0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_PathingCell_2 {
 
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPathingCell(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPathingCell(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_PathingCell_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_PathingCell_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSPathingCell(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -1475,7 +1475,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }

@@ -31,21 +31,21 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   void Assign(T *p) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != p) {
       if (p)
         p->IncRefCount();
-      ptr = p;
+      m_pObject = p;
       if (old)
         old->DecRefCount();
     }
   }
   ~NiPointer() {
-    if (ptr)
-      ptr->DecRefCount();
+    if (m_pObject)
+      m_pObject->DecRefCount();
   }
 };
 struct HandleEntry {
@@ -64,13 +64,13 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Assign(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->m_uiRefCount) >> 11) != index) {
         handle.value = 0;
         out.Assign(0);
       }
     } else
       out.Assign(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 
@@ -166,7 +166,7 @@ extern int TESObjectCELL_ForEachReference_lambda_059ee313(TESObjectCELL *, const
 class TES {
 public:
   char worldData[0x18];
-  GridCellArray *pGridCells;
+  GridCellArray *pGridCellA;
   char gridState[0x58 - 0x20];
   TESObjectCELL *pInteriorCell;
   TESObjectCELL *GetSkyCell() const throw();
@@ -175,7 +175,7 @@ public:
     if (interior) {
       TESObjectCELL_ForEachReference_lambda_059ee313(interior, visitor);
     } else {
-      GridCellArray *grid = pGridCells;
+      GridCellArray *grid = pGridCellA;
       int result = 1;
       for (unsigned x = 0; x < grid->iDimension && result == 1; ++x) {
         for (unsigned y = 0; y < grid->iDimension && result == 1; ++y) {
@@ -213,7 +213,7 @@ void Console::ExecuteQueuedCommand() throw() {
           TESObjectREFR, HandleManager>::GetSmartPointer(Console_hPickRef,
                                                          sppickRef);
       queued.command.CompileAndRun(Console_pCompiler, ConsoleCompilerName,
-                                   sppickRef.ptr);
+                                   sppickRef.m_pObject);
     } else {
       char pcommand[1024];
       strcpy_s(pcommand, sizeof(pcommand), queued.command.pText);

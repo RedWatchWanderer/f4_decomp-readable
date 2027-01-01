@@ -51,15 +51,15 @@ public:
 // The value is kept only while bHasValue is set (field names are guesses).
 template <class T>
 struct BSTOptional {
-    BSTOptional(const BSTOptional& aOther) : bHasValue(false) {
-        if (aOther.bHasValue) {
-            new (&Value) T(aOther.Value);
-            bHasValue = true;
+    BSTOptional(const BSTOptional& aOther) : hasValue(false) {
+        if (aOther.hasValue) {
+            new (&AlignedBuffer) T(aOther.AlignedBuffer);
+            hasValue = true;
         }
     }
 
-    T Value;
-    bool bHasValue;
+    T AlignedBuffer;
+    bool hasValue;
 };
 
 
@@ -70,14 +70,14 @@ extern uint64_t appTimer_uiLastTime;
 class CountdownTimer {
 public:
     CountdownTimer(unsigned int auiDuration) {
-        uiStartTime = appTimer_uiLastTime;
-        uiEndTime = appTimer_uiLastTime + auiDuration;
-        bRunning = true;
+        StartTime = appTimer_uiLastTime;
+        EndTime = appTimer_uiLastTime + auiDuration;
+        IsActive = true;
     }
 
-    uint64_t uiStartTime;
-    uint64_t uiEndTime;
-    bool bRunning;
+    uint64_t StartTime;
+    uint64_t EndTime;
+    bool IsActive;
 };
 
 
@@ -86,12 +86,12 @@ class TESGlobal;
 class TESQuest {
 public:
     uint64_t uiUnknown00;                      // TESForm, meaning unknown
-    uint64_t uiUnknown08;                      // meaning unknown
+    uint64_t SourceFiles;                      // meaning unknown
     uint64_t uiUnknown10;                      // meaning unknown
     uint64_t uiUnknown18;                      // meaning unknown
     uint64_t uiUnknown20;                      // BGSStoryManagerTreeForm, meaning unknown
     uint64_t uiUnknown28;                      // TESFullName, meaning unknown
-    uint64_t uiUnknown30;                      // TESFullName, meaning unknown
+    uint64_t strFullName;                      // TESFullName, meaning unknown
     BSTArray<void*> InstanceDataA;
     uint32_t uiCurrentInstanceID;
     BSTArray<void*> FileOffsetA;
@@ -99,11 +99,11 @@ public:
     uint64_t uiAliasedLocMap88;                // pAliasedLocMap, meaning unknown
     uint64_t uiAliasedLocMap90;                // pAliasedLocMap, meaning unknown
     uint64_t uiAliasedLocMap98;                // pAliasedLocMap, meaning unknown
-    uint64_t uiAliasedLocMapA0;                // pAliasedLocMap, meaning unknown
+    uint64_t pAliasedLocMap_pTerminator;                // pAliasedLocMap, meaning unknown
     uint64_t uiAliasedLocMapA8;                // pAliasedLocMap, meaning unknown
-    uint64_t uiAliasedLocMapB0;                // pAliasedLocMap, meaning unknown
+    uint64_t pAliasedLocMap_pTable;                // pAliasedLocMap, meaning unknown
     BSTArray<void*> hAliasedHandlesA;
-    uint64_t uiAliasAccessLock;                // BSReadWriteLock, meaning unknown
+    uint64_t AliasAccessLock;                // BSReadWriteLock, meaning unknown
     BGSLocation* pNonDormantLocation;                 // BGSLocation*
     TESGlobal* pQuestCompleteXPGlobal;              // TESGlobal*
     BSFixedString cSWFFile;

@@ -50,11 +50,11 @@ namespace UserEvents { enum INPUT_CONTEXT_ID { kGameplay }; }
 class ControlMap {
 public:
     struct LinkedMapping {
-        BSFixedString linkedMappingName;
-        UserEvents::INPUT_CONTEXT_ID linkedMappingContext;
-        INPUT_DEVICE device;
-        UserEvents::INPUT_CONTEXT_ID linkFromContext;
-        BSFixedString linkFromName;
+        BSFixedString strLinkedMappingName;
+        UserEvents::INPUT_CONTEXT_ID eLinkedMappingContext;
+        INPUT_DEVICE eDevice;
+        UserEvents::INPUT_CONTEXT_ID eLinkFromContext;
+        BSFixedString strLinkFromName;
     };
     char singleton;
     void *pControlMapA[33];
@@ -85,11 +85,11 @@ void ControlMap::AddToLinkedMappings(BSTArray<int> &arInputKeyArray, const BSFix
             }
             parseString.clear();
         }
-        newLink.linkedMappingName = arLinkedMappingName;
-        newLink.linkedMappingContext = aeLinkedMappingContext;
-        newLink.device = aeDevice;
-        newLink.linkFromContext = UserEvents::kGameplay;
-        newLink.linkFromName = BSFixedString(linkFromName.c_str());
+        newLink.strLinkedMappingName = arLinkedMappingName;
+        newLink.eLinkedMappingContext = aeLinkedMappingContext;
+        newLink.eDevice = aeDevice;
+        newLink.eLinkFromContext = UserEvents::kGameplay;
+        newLink.strLinkFromName = BSFixedString(linkFromName.c_str());
         LinkedMappingsA.Add(newLink);
         KeyFunctor functor = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, &arInputKeyArray};
         unsigned index = arInputKeyArray.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor &>(functor),

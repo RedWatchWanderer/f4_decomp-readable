@@ -152,10 +152,10 @@ public:
 
     void* m_pkAllocator;
     T* m_pBase;
-    unsigned short usSize;
-    unsigned short usUsed;
-    unsigned short usActive;
-    unsigned short usGrowBy;
+    unsigned short ReceiverA_m_usMaxSize;
+    unsigned short ReceiverA_m_usSize;
+    unsigned short ReceiverA_m_usESize;
+    unsigned short ReceiverA_m_usGrowBy;
 };
 
 class BSAnimNoteListener
@@ -163,8 +163,8 @@ class BSAnimNoteListener
 public:
     struct BSAnimReceiverType
     {
-        BSAnimNote::AnimNoteType eType;
-        IBSAnimNoteReceiver* pkReceiver;
+        BSAnimNote::AnimNoteType eNoteType;
+        IBSAnimNoteReceiver* pReceiver;
     };
 
     NiTArray<BSAnimReceiverType*, NiTMallocInterface<BSAnimReceiverType*> > ReceiverA;
@@ -176,7 +176,7 @@ bool BSAnimNoteListener::Register(BSAnimNote::AnimNoteType aeType, IBSAnimNoteRe
 {
     int iFound = -1;
     unsigned int uiIndex = 0;
-    unsigned int uiUsed = ReceiverA.usUsed;
+    unsigned int uiUsed = ReceiverA.ReceiverA_m_usSize;
 
     if (uiUsed)
     {
@@ -184,7 +184,7 @@ bool BSAnimNoteListener::Register(BSAnimNote::AnimNoteType aeType, IBSAnimNoteRe
         for (; uiIndex < uiUsed; ++uiIndex)
         {
             BSAnimReceiverType* pkReceiver = *ppkReceiver;
-            if (pkReceiver->eType == aeType && pkReceiver->pkReceiver == apReceiver)
+            if (pkReceiver->eNoteType == aeType && pkReceiver->pReceiver == apReceiver)
                 iFound = (int)uiIndex;
             ++ppkReceiver;
         }
@@ -198,32 +198,32 @@ bool BSAnimNoteListener::Register(BSAnimNote::AnimNoteType aeType, IBSAnimNoteRe
     BSAnimReceiverType* pReceiverType = (BSAnimReceiverType*)MemoryManager_Instance_cbuffer.Allocate(sizeof(BSAnimReceiverType), 0, false);
     if (pReceiverType)
     {
-        pReceiverType->eType = aeType;
-        pReceiverType->pkReceiver = apReceiver;
+        pReceiverType->eNoteType = aeType;
+        pReceiverType->pReceiver = apReceiver;
     }
     else
         pReceiverType = nullptr;
 
-    unsigned int uiOld = ReceiverA.usUsed;
-    if (uiOld >= (unsigned int)ReceiverA.usSize)
-        ReceiverA.SetSize(uiOld + ReceiverA.usGrowBy);
+    unsigned int uiOld = ReceiverA.ReceiverA_m_usSize;
+    if (uiOld >= (unsigned int)ReceiverA.ReceiverA_m_usMaxSize)
+        ReceiverA.SetSize(uiOld + ReceiverA.ReceiverA_m_usGrowBy);
 
-    unsigned int uiNewUsed = ReceiverA.usUsed;
+    unsigned int uiNewUsed = ReceiverA.ReceiverA_m_usSize;
     if (uiOld >= uiNewUsed)
     {
-        ReceiverA.usUsed = (unsigned short)(uiOld + 1);
+        ReceiverA.ReceiverA_m_usSize = (unsigned short)(uiOld + 1);
         if (pReceiverType)
-            ++ReceiverA.usActive;
+            ++ReceiverA.ReceiverA_m_usESize;
     }
     else
     {
         if (pReceiverType)
         {
             if (ReceiverA.m_pBase[uiOld] == nullptr)
-                ++ReceiverA.usActive;
+                ++ReceiverA.ReceiverA_m_usESize;
         }
         else if (ReceiverA.m_pBase[uiOld] != nullptr)
-            --ReceiverA.usActive;
+            --ReceiverA.ReceiverA_m_usESize;
     }
 
     ReceiverA.m_pBase[uiOld] = pReceiverType;
@@ -242,18 +242,18 @@ enum AnimNoteType : int {};
 
 struct BSAnimReceiverType
 {
-    BSAnimNote::AnimNoteType type;
+    BSAnimNote::AnimNoteType eNoteType;
     uint32_t pad04;
-    IBSAnimNoteReceiver* receiver;
+    IBSAnimNoteReceiver* pReceiver;
 };
 
 struct NiTPrimitiveArrayReceiver
 {
     uint8_t pad00[8];
-    BSAnimReceiverType** entries;
+    BSAnimReceiverType** ReceiverA_m_pBase;
     uint16_t pad10;
-    uint16_t count;
-    uint16_t esize;
+    uint16_t ReceiverA_m_usSize;
+    uint16_t ReceiverA_m_usESize;
 };
 
 struct BSAnimNoteListener
@@ -275,18 +275,18 @@ void NiTArray_Compact(BSAnimNoteListener* array);
 // src: PC_PDB_2019 0x141c27020
 bool BSAnimNoteListener::Unregister(BSAnimNote::AnimNoteType aeType, IBSAnimNoteReceiver* apReceiver)
 {
-    uint32_t count = ReceiverA.count;
+    uint32_t count = ReceiverA.ReceiverA_m_usSize;
     uint32_t index = 0xffffffff;
     uint32_t i = 0;
     void* pReceiverType = 0;
 
     if (count != 0)
     {
-        BSAnimReceiverType** entries = ReceiverA.entries;
+        BSAnimReceiverType** entries = ReceiverA.ReceiverA_m_pBase;
         for (; i < count; ++i, ++entries)
         {
             BSAnimReceiverType* entry = *entries;
-            if (entry->type == aeType && entry->receiver == apReceiver)
+            if (entry->eNoteType == aeType && entry->pReceiver == apReceiver)
                 index = i;
         }
 
@@ -296,13 +296,13 @@ bool BSAnimNoteListener::Unregister(BSAnimNote::AnimNoteType aeType, IBSAnimNote
         std::atomic_signal_fence(std::memory_order_seq_cst);
         if (index < count)
         {
-            BSAnimReceiverType* ptr = ReceiverA.entries[index];
-            ReceiverA.entries[index] = 0;
+            BSAnimReceiverType* ptr = ReceiverA.ReceiverA_m_pBase[index];
+            ReceiverA.ReceiverA_m_pBase[index] = 0;
             if (ptr != nullptr)
-                --ReceiverA.esize;
-            uint32_t last = static_cast<uint16_t>(ReceiverA.count - 1);
+                --ReceiverA.ReceiverA_m_usESize;
+            uint32_t last = static_cast<uint16_t>(ReceiverA.ReceiverA_m_usSize - 1);
             if (index == last)
-                ReceiverA.count = last;
+                ReceiverA.ReceiverA_m_usSize = last;
             pReceiverType = ptr;
         }
 
@@ -403,7 +403,7 @@ void BSAnimNoteListener_Update(uint64_t self, uint64_t apNote)
 // @f4 0x141c27260  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_ctor_BSAnimNoteListener {
 // NiTArray<BSAnimNoteListener::BSAnimReceiverType*, NiTMallocInterface<BSAnimNoteListener::BSAnimReceiverType*>> (Gamebryo array of 8-byte BSAnimNoteListener::BSAnimReceiverType* elements: base, max size, size, used size, grow-by).  src: RTTI
-struct NiTArray_BSAnimNoteListenerBSAnimReceiverType {
+struct NiTArray {
     const void* const* vtable;
     void** m_pBase;
     uint16_t m_usMaxSize;
@@ -418,7 +418,7 @@ extern const void* const NiTArray_vftable_BSAnimNoteListener[];
 void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTArray<BSAnimNoteListener::BSAnimReceiverType*, NiTMallocInterface<BSAnimNoteListener::BSAnimReceiverType*>>(maxSize, growBy)
-NiTArray_BSAnimNoteListenerBSAnimReceiverType* ConstructNiTArray_BSAnimNoteListenerBSAnimReceiverType(NiTArray_BSAnimNoteListenerBSAnimReceiverType* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
+NiTArray* ConstructNiTArray_BSAnimNoteListenerBSAnimReceiverType(NiTArray* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_vftable_BSAnimNoteListener;
     array->m_usMaxSize = uiMaxSize;
@@ -438,7 +438,7 @@ NiTArray_BSAnimNoteListenerBSAnimReceiverType* ConstructNiTArray_BSAnimNoteListe
 namespace ns_NiTPrimitiveArray_BSAnimNoteListener_BSAnimReceiverType_ctor {
 // NiTPrimitiveArray<BSAnimNoteListener::BSAnimReceiverType*>, a NiTArray<BSAnimNoteListener::BSAnimReceiverType*, NiTMallocInterface<BSAnimNoteListener::BSAnimReceiverType*>> (Gamebryo array of 8-byte elements: base, max size, size, used size,
 // grow-by).  src: RTTI
-struct NiTPrimitiveArray_BSAnimNoteListenerBSAnimReceiverType {
+struct NiTPrimitiveArray_BSAnimNoteListener_BSAnimReceiverType_ptr {
     const void* const* vtable;
     void** m_pBase;
     uint16_t m_usMaxSize;
@@ -454,7 +454,7 @@ extern const void* const NiTPrimitiveArray_BSAnimNoteListener_BSAnimReceiverType
 void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTPrimitiveArray<BSAnimNoteListener::BSAnimReceiverType*>(maxSize, growBy) (base constructor inlined)
-NiTPrimitiveArray_BSAnimNoteListenerBSAnimReceiverType* ConstructNiTPrimitiveArray_BSAnimNoteListenerBSAnimReceiverType(NiTPrimitiveArray_BSAnimNoteListenerBSAnimReceiverType* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
+NiTPrimitiveArray_BSAnimNoteListener_BSAnimReceiverType_ptr* ConstructNiTPrimitiveArray_BSAnimNoteListenerBSAnimReceiverType(NiTPrimitiveArray_BSAnimNoteListener_BSAnimReceiverType_ptr* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_vftable_BSAnimNoteListener;
     array->m_usMaxSize = uiMaxSize;
@@ -478,9 +478,9 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_vftable_BSAnimNoteListener;
 
-struct ArrayObject {
+struct NiTArray {
     void* vtable;
-    void* items;
+    void* m_pBase;
 };
 
 void NiFree_NiMemoryDefines(void* memory);
@@ -488,10 +488,10 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
-void* NiTArray_scalar_deleting_dtor_BSAnimNoteListener(ArrayObject* self, uint32_t flags)
+void* NiTArray_scalar_deleting_dtor_BSAnimNoteListener(NiTArray* self, uint32_t flags)
 {
     self->vtable = &NiTArray_vftable_BSAnimNoteListener;
-    NiFree_NiMemoryDefines(self->items);
+    NiFree_NiMemoryDefines(self->m_pBase);
 
     if ((flags & 1) != 0)
     {
@@ -514,9 +514,9 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_vftable_BSAnimNoteListener;
 
-struct ArrayObject {
+struct NiTPrimitiveArray_BSAnimNoteListener_BSAnimReceiverType_ptr {
     void* vtable;
-    void* items;
+    void* m_pBase;
 };
 
 void NiFree_NiMemoryDefines(void* memory);
@@ -524,10 +524,10 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
-void* NiTPrimitiveArray_scalar_deleting_dtor_BSAnimNoteListener(ArrayObject* self, uint32_t flags)
+void* NiTPrimitiveArray_scalar_deleting_dtor_BSAnimNoteListener(NiTPrimitiveArray_BSAnimNoteListener_BSAnimReceiverType_ptr* self, uint32_t flags)
 {
     self->vtable = &NiTArray_vftable_BSAnimNoteListener;
-    NiFree_NiMemoryDefines(self->items);
+    NiFree_NiMemoryDefines(self->m_pBase);
 
     if ((flags & 1) != 0)
     {
@@ -545,24 +545,24 @@ void* NiTPrimitiveArray_scalar_deleting_dtor_BSAnimNoteListener(ArrayObject* sel
 
 // @f4 0x141c27440  gamebryo/corelibs/nimain/NiTArray.inl:203
 namespace ns_NiTArray_Add_BSAnimNoteListener {
-struct Object
+struct NiTArray
 {
     uint8_t unknown000[0x10];
-    uint16_t unknown010;
-    uint16_t unknown012;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
     uint8_t unknown014[0x2];
-    uint16_t unknown016;
+    uint16_t m_usGrowBy;
 };
 
-void NiTArray_SetSize_BSAnimNoteListener(Object* object, uint32_t count, uint16_t capacity);
-void NiTArray_SetAt_BSAnimNoteListener(Object* object, uint32_t count, void* source);
+void NiTArray_SetSize_BSAnimNoteListener(NiTArray* object, uint32_t count, uint16_t capacity);
+void NiTArray_SetAt_BSAnimNoteListener(NiTArray* object, uint32_t count, void* source);
 
-uint32_t NiTArray_Add_BSAnimNoteListener(Object* object, void* element)
+uint32_t NiTArray_Add_BSAnimNoteListener(NiTArray* object, void* element)
 {
-    uint32_t count = object->unknown012;
-    uint16_t capacity = object->unknown010;
+    uint32_t count = object->m_usSize;
+    uint16_t capacity = object->m_usMaxSize;
     if (count >= capacity)
-        NiTArray_SetSize_BSAnimNoteListener(object, count + object->unknown016, capacity);
+        NiTArray_SetSize_BSAnimNoteListener(object, count + object->m_usGrowBy, capacity);
     NiTArray_SetAt_BSAnimNoteListener(object, count, element);
     return count;
 }
@@ -573,7 +573,7 @@ namespace ns_NiTArray_Compact_BSAnimNoteListener {
 void* NiMalloc(unsigned long long size);
 void NiFree(void* p);
 struct BSAnimReceiverType;
-class NiTArrayRecv
+class NiTArray
 {
 public:
     char unk00[8];
@@ -585,7 +585,7 @@ public:
     void NiTArray_Compact();
 };
 // src: PC_PDB_2019 0x141c274a0
-void NiTArrayRecv::NiTArray_Compact()
+void NiTArray::NiTArray_Compact()
 {
     unsigned short usE = m_usESize;
     unsigned short usS = m_usSize;
@@ -624,51 +624,51 @@ void NiTArrayRecv::NiTArray_Compact()
 namespace ns_NiTArray_SetAt_BSAnimNoteListener {
 // Stores a pointer into a slot of a sparse pointer array, growing the used size and keeping the occupied count.
 
-struct SlotArray
+struct NiTArray
 {
     void*           owner;
-    void**          slots;
-    unsigned short  capacity;
-    unsigned short  size;
-    unsigned short  occupied;
+    void**          m_pBase;
+    unsigned short  m_usMaxSize;
+    unsigned short  m_usSize;
+    unsigned short  m_usESize;
 };
 
-void NiTArray_SetAt_BSAnimNoteListener(SlotArray* array, unsigned int uiIndex, void** element)
+void NiTArray_SetAt_BSAnimNoteListener(NiTArray* array, unsigned int uiIndex, void** element)
 {
-    if (uiIndex >= array->size) {
-        array->size = (unsigned short)(uiIndex + 1);
+    if (uiIndex >= array->m_usSize) {
+        array->m_usSize = (unsigned short)(uiIndex + 1);
         if (*element) {
-            ++array->occupied;
+            ++array->m_usESize;
         }
     } else if (*element) {
-        if (!array->slots[uiIndex]) {
-            ++array->occupied;
+        if (!array->m_pBase[uiIndex]) {
+            ++array->m_usESize;
         }
-    } else if (array->slots[uiIndex]) {
-        --array->occupied;
+    } else if (array->m_pBase[uiIndex]) {
+        --array->m_usESize;
     }
-    array->slots[uiIndex] = *element;
+    array->m_pBase[uiIndex] = *element;
 }
 }   // namespace ns_NiTArray_SetAt_BSAnimNoteListener
 
 // @f4 0x141c276c0  gamebryo/corelibs/nimain/NiTArray.inl:189
 namespace ns_NiTArray_SetAtGrow_BSAnimNoteListener {
-struct Object
+struct NiTArray
 {
     uint8_t unknown000[0x10];
-    uint16_t count;
+    uint16_t m_usMaxSize;
     uint8_t unknown012[0x4];
-    uint16_t offset;
+    uint16_t m_usGrowBy;
 };
 
-void NiTArray_SetSize_BSAnimNoteListener(Object* object, uint32_t index);
-void NiTArray_SetAt_BSAnimNoteListener(Object* object, uint32_t index, void* context);
+void NiTArray_SetSize_BSAnimNoteListener(NiTArray* object, uint32_t index);
+void NiTArray_SetAt_BSAnimNoteListener(NiTArray* object, uint32_t index, void* context);
 
-uint32_t NiTArray_SetAtGrow_BSAnimNoteListener(Object* object, uint32_t uiIndex, void* element)
+uint32_t NiTArray_SetAtGrow_BSAnimNoteListener(NiTArray* object, uint32_t uiIndex, void* element)
 {
-    if (uiIndex >= object->count)
+    if (uiIndex >= object->m_usMaxSize)
     {
-        NiTArray_SetSize_BSAnimNoteListener(object, object->offset + uiIndex);
+        NiTArray_SetSize_BSAnimNoteListener(object, object->m_usGrowBy + uiIndex);
     }
     NiTArray_SetAt_BSAnimNoteListener(object, uiIndex, element);
     return uiIndex;
@@ -684,10 +684,10 @@ namespace ns_NiTArray_SetSize_BSAnimNoteListener {
 struct NiTArray
 {
     void* vtable;
-    void** data;
-    uint16_t capacity;
-    uint16_t size;
-    uint16_t count;
+    void** m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
+    uint16_t m_usESize;
 };
 
 void* NiMalloc_uint64(size_t size);
@@ -695,36 +695,36 @@ void NiFree_NiMemoryDefines(void* memory);
 
 void NiTArray_SetSize_BSAnimNoteListener(NiTArray* array, uint16_t uiMaxSize)
 {
-    if (uiMaxSize == array->capacity)
+    if (uiMaxSize == array->m_usMaxSize)
         return;
 
-    if (uiMaxSize < array->size)
+    if (uiMaxSize < array->m_usSize)
     {
-        for (uint16_t i = uiMaxSize; i < array->size; ++i)
+        for (uint16_t i = uiMaxSize; i < array->m_usSize; ++i)
         {
-            if (array->data[i])
+            if (array->m_pBase[i])
             {
-                array->data[i] = 0;
-                --array->count;
+                array->m_pBase[i] = 0;
+                --array->m_usESize;
             }
         }
-        array->size = uiMaxSize;
+        array->m_usSize = uiMaxSize;
     }
 
-    void** pSaveBase = array->data;
-    array->capacity = uiMaxSize;
+    void** pSaveBase = array->m_pBase;
+    array->m_usMaxSize = uiMaxSize;
 
     if (uiMaxSize != 0)
     {
-        array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
-        for (uint16_t i = 0; i < array->size; ++i)
-            array->data[i] = pSaveBase[i];
-        for (uint16_t j = array->size; j < array->capacity; ++j)
-            array->data[j] = 0;
+        array->m_pBase = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
+        for (uint16_t i = 0; i < array->m_usSize; ++i)
+            array->m_pBase[i] = pSaveBase[i];
+        for (uint16_t j = array->m_usSize; j < array->m_usMaxSize; ++j)
+            array->m_pBase[j] = 0;
     }
     else
     {
-        array->data = 0;
+        array->m_pBase = 0;
     }
 
     NiFree_NiMemoryDefines(pSaveBase);

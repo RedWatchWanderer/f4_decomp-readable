@@ -258,9 +258,9 @@ extern BSFixedString sOnRadiationDamageEventC;   // combat event name
 // The event lambda's captures
 struct EventClosure
 {
-	BSScript::IVirtualMachine* pVM;
-	void* pCapture1;
-	void* pCapture2;
+	BSScript::IVirtualMachine* aVM;
+	void* aTarget;
+	void* abIngested;
 
 	BSContainer::ForEachResult BGSGameScriptCombatEventHandler_lambda_3667a701_operator_call(const ObjectPtr& apRegisteredObj) const;
 };
@@ -270,11 +270,11 @@ BSContainer::ForEachResult EventClosure::BGSGameScriptCombatEventHandler_lambda_
 {
 	if (apRegisteredObj.pPtr)
 	{
-		void* p1 = pCapture1; BSScript::IVirtualMachine* p0 = pVM; void* p2 = pCapture2;
+		void* p1 = aTarget; BSScript::IVirtualMachine* p0 = aVM; void* p2 = abIngested;
 		ArgsClosure kArgs = { p1, p0, p2 };
 		ScrapFunction kFunc(kArgs, BSTThreadScrapSTLAllocator<void>());
 		BSTSmartPointer<BSScript::IStackCallbackFunctor> spCallback;
-		pVM->DispatchMethodCall(apRegisteredObj, sOnRadiationDamageEventC, kFunc, spCallback);
+		aVM->DispatchMethodCall(apRegisteredObj, sOnRadiationDamageEventC, kFunc, spCallback);
 	}
 	return BSContainer::Continue;
 }

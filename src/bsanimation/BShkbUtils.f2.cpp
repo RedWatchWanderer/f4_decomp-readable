@@ -235,7 +235,7 @@ public:
     short m_animationBindingIndex;
     hkEnum<PlaybackMode, signed char> m_mode;
     signed char m_flags;
-    unsigned char animationData[0x10];
+    unsigned char m_animDatas[0x10];
     hkaDefaultAnimationControl* m_animationControl;
     unsigned char playbackState[0x78];
     hkBool m_atEnd;

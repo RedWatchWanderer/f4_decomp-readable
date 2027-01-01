@@ -192,7 +192,7 @@ struct OBJ_REFR
 {
     NiPoint3A Angle;                // +0x00
     NiPoint3A Location;             // +0x10
-    TESBoundObject* pBoundObject;   // +0x20
+    TESBoundObject* pObjectReference;   // +0x20
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -254,20 +254,20 @@ public:
     {
         if (arProxy.hHandle.iBits)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
-    operator T*() const { return pPointer; }
-    T* operator->() const { return pPointer; }
+    operator T*() const { return pObject; }
+    T* operator->() const { return pObject; }
 
-    NiPointer<T> spPointer;   // +0x00
-    T* pPointer;              // +0x08
+    NiPointer<T> spObject;   // +0x00
+    T* pObject;              // +0x08
 };
 
 
@@ -310,7 +310,7 @@ public:
 
     std::aligned_storage<0x20, 8>::type TargetData;     // +0x00
     unsigned short unk020;                              // +0x20
-    bool bTargetLocationSuspected;                      // +0x22
+    bool bTargetKnown;                      // +0x22
 };
 
 // src: PC_PDB_2019 CombatInventory  (game/ai/combat/combatinventory.h)
@@ -428,8 +428,8 @@ public:
     NiPoint3 CurrentLocation;                                       // +0x158
     float fCurrentDistance;                                         // +0x164
     float fCurrentCoverOffset;                                      // +0x168
-    unsigned int uiResultLockCount;                                 // +0x16c
-    unsigned int uiResultLockOwner;                                 // +0x170
+    unsigned int ResultLock_OwningThread;                                 // +0x16c
+    unsigned int ResultLock_uiLockCount;                                 // +0x170
 };
 
 
@@ -459,22 +459,22 @@ class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy
 {
 public:
     CombatPathingGoalPolicyFindCover(CombatCoverSearch* apCoverSearch)
-        : pCoverSearch(apCoverSearch)
+        : spCoverSearch(apCoverSearch)
     {
-        if (pCoverSearch)
-            pCoverSearch->IncRefCount();
+        if (spCoverSearch)
+            spCoverSearch->IncRefCount();
     }
 
     ~CombatPathingGoalPolicyFindCover()
     {
-        if (pCoverSearch)
+        if (spCoverSearch)
         {
-            if (pCoverSearch->ReleaseRef() == 0)
-                pCoverSearch->Destroy();
+            if (spCoverSearch->ReleaseRef() == 0)
+                spCoverSearch->Destroy();
         }
     }
 
-    CombatCoverSearch* pCoverSearch;         // +0x08
+    CombatCoverSearch* spCoverSearch;         // +0x08
 };
 
 // The shape kinds a search area can be given: the sphere the cover search runs inside, and the
@@ -521,7 +521,7 @@ public:
     public:
         Sphere() : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType) { }
 
-        NiPoint3 Point;                       // +0x04
+        NiPoint3 Center;                       // +0x04
         float fRadius;                        // +0x10
     };
 
@@ -674,7 +674,7 @@ inline CombatMathUtilities::Sphere BuildSearchSphere(const NiPoint3& arCenter,
 {
     CombatMathUtilities::Sphere kSphere;
     kSphere.fRadius = afRadius;
-    kSphere.Point = arCenter;
+    kSphere.Center = arCenter;
     return kSphere;
 }
 
@@ -755,7 +755,7 @@ void CombatBehaviorCoverAdvance::Enter()
         NiPoint3 targetVec = pattacker->data.Location - NiPoint3A(targetLocation);
         const float ftargetDistanceSquared = targetVec.Dot(targetVec);
 
-        const bool bTargetSuspected = pcombatController->pCombatState->bTargetLocationSuspected;
+        const bool bTargetSuspected = pcombatController->pCombatState->bTargetKnown;
         const bool bWithinDetectionRange = bTargetSuspected
             && ftargetDistanceSquared < pcombatController->pCombatInventory->fDetectionRange
                 * pcombatController->pCombatInventory->fDetectionRange;

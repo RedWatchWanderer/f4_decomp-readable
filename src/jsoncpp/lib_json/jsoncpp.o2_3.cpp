@@ -308,26 +308,26 @@ void* Json_Reader_getFormatedErrorMessages(void* a, void* result, void* c, void*
 // @f4 0x14149f0b0  jsoncpp/src/lib_json/jsoncpp.cpp:3869
 namespace ns_Json_Path_resolve_jsoncpp_2 {
 // VS2012 std::string layout.
-struct PathString
+struct std_basic_string_char
 {
 	const char* begin() const { return c_str(); }
-	const char* end() const { const char* p = c_str(); uint64_t n = size; return p + n; }
-	const char* c_str() const { return 16 <= reserved ? data.ptr : data.buffer; }
+	const char* end() const { const char* p = c_str(); uint64_t n = _Mysize; return p + n; }
+	const char* c_str() const { return 16 <= reserved ? _Bx.ptr : _Bx.buffer; }
 
 	union
 	{
 		char  buffer[16];
 		char* ptr;
-	} data;             // 00
-	uint64_t size;      // 10
+	} _Bx;             // 00
+	uint64_t _Mysize;      // 10
 	uint64_t reserved;  // 18
 };
 
 struct PathArgument
 {
-	PathString key;    // 00
-	uint32_t   index;  // 20
-	uint32_t   kind;   // 24 (1 = array index, 2 = member name)
+	std_basic_string_char key_;    // 00
+	uint32_t   index_;  // 20
+	uint32_t   kind_;   // 24 (1 = array index, 2 = member name)
 };
 
 struct Value
@@ -336,7 +336,7 @@ struct Value
 	Value* Json_Value_operator_index_uint_jsoncpp_2(uint32_t a_index);                       // element (created on demand)
 	Value* Json_Value_find(const char* a_begin, const char* a_end);  // member by name
 
-	uint64_t unk00;  // 00
+	uint64_t value_;  // 00
 	uint8_t  type;   // 08
 };
 
@@ -347,19 +347,19 @@ struct Path
 {
 	Value* Json_Path_resolve(Value* a_value) const;
 
-	PathArgument* first;  // 00
-	PathArgument* last;   // 08
+	PathArgument* args___Myfirst;  // 00
+	PathArgument* args___Mylast;   // 08
 };
 
 Value* Path::Json_Path_resolve(Value* root) const
 {
-	for (PathArgument* step = first; step != last; ++step) {
-		if (step->kind == 1) {
+	for (PathArgument* step = args___Myfirst; step != args___Mylast; ++step) {
+		if (step->kind_ == 1) {
 			if (root->type == 6)
 				root->Json_Value_size();
-			root = root->Json_Value_operator_index_uint_jsoncpp_2(step->index);
-		} else if (step->kind == 2) {
-			root = root->Json_Value_find(step->key.c_str(), step->key.end());
+			root = root->Json_Value_operator_index_uint_jsoncpp_2(step->index_);
+		} else if (step->kind_ == 2) {
+			root = root->Json_Value_find(step->key_.c_str(), step->key_.end());
 			if (!root)
 				root = Json_Value_nullRef;
 		}

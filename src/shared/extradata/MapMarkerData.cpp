@@ -35,14 +35,14 @@ namespace ns_MapMarkerData_dtor {
 struct MapMarkerData
 {
 	void** pVtable;
-	BGSLocalizedString k8;
+	BGSLocalizedString LocationName_strFullName;
 };
 void BSFixedStringCS_dtor(void* apThis);
 extern void* BaseFormComponent_vftable[];
 
 void MapMarkerData_dtor(MapMarkerData* apThis)
 {
-	BSFixedStringCS_dtor(&apThis->k8);
+	BSFixedStringCS_dtor(&apThis->LocationName_strFullName);
 	apThis->pVtable = BaseFormComponent_vftable;
 }
 }   // namespace ns_MapMarkerData_dtor
@@ -53,10 +53,10 @@ struct RecordReader;
 struct MarkerData
 {
     void* vtable;
-    void* name;
-    uint8_t flags;
-    uint8_t savedFlags;
-    uint16_t markerType;
+    void* LocationName_strFullName;
+    uint8_t cFlags;
+    uint8_t cOriginalFlags;
+    uint16_t sType;
 };
 
 inline uint32_t RecordTag(char first, char second, char third, char fourth)
@@ -77,8 +77,8 @@ bool MapMarkerData_Load(MarkerData* marker, RecordReader* apFile)
 
     if (TESFile_GetTESChunk(apFile) == RecordTag('F', 'N', 'A', 'M'))
     {
-        TESFile_GetChunkData_uint(apFile, &marker->flags, sizeof(marker->flags));
-        marker->savedFlags = marker->flags;
+        TESFile_GetChunkData_uint(apFile, &marker->cFlags, sizeof(marker->cFlags));
+        marker->cOriginalFlags = marker->cFlags;
         if (!TESFile_NextChunk(apFile))
             return false;
     }
@@ -88,7 +88,7 @@ bool MapMarkerData_Load(MarkerData* marker, RecordReader* apFile)
     TESFullName_LoadFullNameChunk(marker, apFile);
     if (!TESFile_NextChunk(apFile) || TESFile_GetTESChunk(apFile) != RecordTag('T', 'N', 'A', 'M'))
         return false;
-    TESFile_GetChunkData_uint(apFile, &marker->markerType, sizeof(marker->markerType));
+    TESFile_GetChunkData_uint(apFile, &marker->sType, sizeof(marker->sType));
     return true;
 }
 
@@ -109,9 +109,9 @@ public:
 	virtual void V5();
 	virtual void V6();
 	char pad08[0x8];
-	unsigned char u10;
+	unsigned char cFlags;
 	char pad11[0x1];
-	unsigned short u12;
+	unsigned short sType;
 public:
     void Copy(Arg1* apArg1);
 };
@@ -119,17 +119,17 @@ public:
 struct Arg1
 {
 	char pad00[0x10];
-	unsigned char u10;
+	unsigned char cFlags;
 	char pad11[0x1];
-	unsigned short u12;
+	unsigned short sType;
 };
 
 void MapMarkerData::Copy(Arg1* apCopy)
 {
 	V6();
-	u10 = (unsigned char)apCopy->u10;
-	unsigned short u122 = apCopy->u12;
-	u12 = (unsigned short)u122;
+	cFlags = (unsigned char)apCopy->cFlags;
+	unsigned short u122 = apCopy->sType;
+	sType = (unsigned short)u122;
 }
 }   // namespace ns_MapMarkerData_Copy
 
@@ -184,14 +184,14 @@ void MapMarkerData_GetLocationName(__int64 self)
 
 // @f4 0x1400dea40  shared/extradata/MapMarkerData.cpp:240
 struct Self {
-    void* f000; void* f008;
-    unsigned char value;
+    void* f000; void* LocationName_strFullName;
+    unsigned char cFlags;
 };
 
 // src: reasoned - low bit of the byte at 0x10
 bool MapMarkerData_GetVisible(Self* self)
 {
-    if (self->value & 1)
+    if (self->cFlags & 1)
         return true;
     return false;
 }
@@ -204,16 +204,16 @@ public:
     void SetVisible(bool set);
 
     uint8_t pad00[0x10];
-    uint8_t flags;
+    uint8_t cFlags;
 };
 
 // Sets or clears flag 0x1.  src: modding community (Buffout 4 PDB)
 void MapMarkerData::SetVisible(bool abVal)
 {
     if (abVal) {
-        flags |= 0x1;
+        cFlags |= 0x1;
     } else {
-        flags &= ~0x1;
+        cFlags &= ~0x1;
     }
 }
 }   // namespace ns_MapMarkerData_SetVisible
@@ -242,16 +242,16 @@ public:
     void SetTravelLoc(bool set);
 
     uint8_t pad00[0x10];
-    uint8_t flags;
+    uint8_t cFlags;
 };
 
 // Sets or clears flag 0x2.  src: modding community (Buffout 4 PDB)
 void MapMarkerData::SetTravelLoc(bool abVal)
 {
     if (abVal) {
-        flags |= 0x2;
+        cFlags |= 0x2;
     } else {
-        flags &= ~0x2;
+        cFlags &= ~0x2;
     }
 }
 }   // namespace ns_MapMarkerData_SetTravelLoc
@@ -279,43 +279,43 @@ public:
     void SetHidden(bool abVal);
 
     uint8_t pad00[0x10];
-    uint8_t flags;
+    uint8_t cFlags;
 };
 
 // Sets or clears flag 0x4.  src: modding community (Buffout 4 PDB)
 void MapMarkerData::SetHidden(bool abVal)
 {
     if (abVal) {
-        flags |= 0x4;
+        cFlags |= 0x4;
     } else {
-        flags &= ~0x4;
+        cFlags &= ~0x4;
     }
 }
 
 // @f4 0x1400dead0  shared/extradata/MapMarkerData.cpp:300
 struct UnkObject {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t LocationName_strFullName;
     uint16_t unk10;
-    uint16_t unk12;
+    uint16_t sType;
 };
 
 unsigned int MapMarkerData_GetMarkerType(UnkObject* self) {
-    return self->unk12;
+    return self->sType;
 }
 
 // @f4 0x1400deae0  shared/extradata/MapMarkerData.cpp:307
 struct Record
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
+    unsigned __int64 LocationName_strFullName;
     unsigned short unk10;
-    unsigned short value;
+    unsigned short sType;
 };
 
 void MapMarkerData_SetMarkerType(Record* record, unsigned char aVal)
 {
-    record->value = aVal;
+    record->sType = aVal;
 }
 
 // @f4 0x1400deaf0  bsmain/BSQueuedResourceCollection.h:216

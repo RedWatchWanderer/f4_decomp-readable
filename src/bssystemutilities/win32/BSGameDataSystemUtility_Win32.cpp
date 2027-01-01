@@ -84,7 +84,7 @@ struct BSStaticString {
 };
 
 // The parts of WIN32_FIND_DATAA the archive search uses.
-struct BSFindData {
+struct _WIN32_FIND_DATAA {
     uint32_t dwFileAttributes;
     uint32_t ftCreationTime[2];
     uint32_t ftLastAccessTime[2];
@@ -110,7 +110,7 @@ struct BSWin32GameDataSystemUtility {
 // What the archive search captures.
 struct ArchiveSearchContext {
     char* searchPath;                 // 0x00, buffer for "%s*.ba2"
-    BSFindData* findData;             // 0x08, receives the first match
+    _WIN32_FIND_DATAA* findData;             // 0x08, receives the first match
     char* archivePath;                // 0x10, buffer for "Data\%s"
     BSWin32GameDataSystemUtility* utility;  // 0x18
 };

@@ -127,7 +127,7 @@ uint64_t* hknpBSBroadPhaseConfig_getLayer(uint64_t* base, uint8_t index)
 // @f4 0x141dcdc10  bshavok/hknpBSBroadPhaseConfig.cpp:68
 namespace ns_hknpBSBroadPhaseConfig_getLayerIndices {
 struct hknpBodyId {
-    uint32_t m_serialAndIndex;
+    uint32_t m_value;
 };
 
 class hknpShape;
@@ -169,7 +169,7 @@ public:
 void hknpBSBroadPhaseConfig::getLayerIndices(const hknpBodyId* bodyIds, int numBodyIds, hknpBody* bodies, unsigned char* layerIndicesOut) const
 {
     for (int i = 0; i < numBodyIds; ++i) {
-        uint32_t flags = bodies[bodyIds[i].m_serialAndIndex].m_flags;
+        uint32_t flags = bodies[bodyIds[i].m_value].m_flags;
         unsigned char layer;
         if (flags & 0x100) {
             layer = 5;

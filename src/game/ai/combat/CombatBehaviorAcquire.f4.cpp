@@ -68,11 +68,11 @@ struct BSHandleRefObject
 {
     virtual void Unk00();
     virtual void DeleteThis();
-    volatile long uiRefCount;
+    volatile long m_uiRefCount;
 
     void DecRef()
     {
-        if (((_InterlockedExchangeAdd(&uiRefCount, -1) - 1) & 0x3FF) == 0)
+        if (((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1) & 0x3FF) == 0)
             DeleteThis();
     }
 };
@@ -82,46 +82,46 @@ struct TESObjectREFR
 {
     uint64_t unk00;
     uint64_t SourceFiles_pArray;
-    uint32_t uiFormFlags;
+    uint32_t iFormFlags;
     uint32_t iFormID;
     uint64_t unk18;
     BSHandleRefObject refObject;
     uint64_t unk30[22];
     TESBoundObject* pObjectReference;
 
-    bool IsDisabled() const { return (uiFormFlags >> 11) & 1; }
-    bool IsDeleted() const { return (uiFormFlags >> 5) & 1; }
+    bool IsDisabled() const { return (iFormFlags >> 11) & 1; }
+    bool IsDeleted() const { return (iFormFlags >> 5) & 1; }
 };
 
-struct RawRefPtr
+struct NiPointer_TESObjectREFR
 {
-    TESObjectREFR* object;
+    TESObjectREFR* m_pObject;
 };
 
-extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, RawRefPtr& result);
+extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, NiPointer_TESObjectREFR& result);
 extern bool TESObjectREFR_HasInventoryItem(const TESObjectREFR* refr, const BGSObjectInstance& item);
 
-struct NiPointerREFR
+struct BSPointerHandleSmartPointer
 {
-    TESObjectREFR* ptr;
-    NiPointerREFR(TESObjectREFR* p) : ptr(p) {}
-    ~NiPointerREFR()
+    TESObjectREFR* m_pObject;
+    BSPointerHandleSmartPointer(TESObjectREFR* p) : m_pObject(p) {}
+    ~BSPointerHandleSmartPointer()
     {
-        if (ptr)
-            ptr->refObject.DecRef();
+        if (m_pObject)
+            m_pObject->refObject.DecRef();
     }
 };
 
-struct RefHandle
+struct BSPointerHandle_TESObjectREFR
 {
     uint32_t handle;
 
     TESObjectREFR* get() const
     {
-        RawRefPtr tmp;
-        tmp.object = 0;
+        NiPointer_TESObjectREFR tmp;
+        tmp.m_pObject = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, tmp);
-        return tmp.object;
+        return tmp.m_pObject;
     }
 };
 
@@ -130,7 +130,7 @@ class CombatAcquireObject
 public:
     bool IsValid() const;
 
-    RefHandle hRef;
+    BSPointerHandle_TESObjectREFR hRef;
     uint32_t pad04;
     BGSObjectInstance Object;
     float fRadius;
@@ -141,11 +141,11 @@ public:
 // src: PC_PDB_2019 0x1410cc580
 bool CombatAcquireObject::IsValid() const
 {
-    NiPointerREFR spref(hRef.get());
-    if (spref.ptr &&
-        !spref.ptr->IsDisabled() &&
-        !spref.ptr->IsDeleted() &&
-        (spref.ptr->pObjectReference == Object.pObject || TESObjectREFR_HasInventoryItem(spref.ptr, Object)))
+    BSPointerHandleSmartPointer spref(hRef.get());
+    if (spref.m_pObject &&
+        !spref.m_pObject->IsDisabled() &&
+        !spref.m_pObject->IsDeleted() &&
+        (spref.m_pObject->pObjectReference == Object.pObject || TESObjectREFR_HasInventoryItem(spref.m_pObject, Object)))
     {
         return true;
     }
@@ -564,18 +564,18 @@ struct ActorSource {
   ActorSource(Actor *apActor, const ActorHandle &ahActor)
       : pDirect(apActor), hActor(apActor ? BSUntypedPointerHandle_21_5_hNull : ahActor) {}
 };
-struct ActorRef {
-  NiPointer<Actor> spHeld;
-  Actor *pActor;
-  ActorRef(const ActorSource &arSource) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  CombatHandlePtr_Actor(const ActorSource &arSource) {
     if (arSource.hActor.iBits) {
-      ActorManager::GetSmartPointer(arSource.hActor, spHeld);
-      pActor = spHeld;
+      ActorManager::GetSmartPointer(arSource.hActor, spObject);
+      pObject = spObject;
     } else
-      pActor = arSource.pDirect;
+      pObject = arSource.pDirect;
   }
-  operator Actor *() const { return pActor; }
-  Actor *operator->() const { return pActor; }
+  operator Actor *() const { return pObject; }
+  Actor *operator->() const { return pObject; }
 };
 
 class CombatController {
@@ -608,9 +608,9 @@ extern SettingT<GameSettingCollection> fCombatAcquireItemSecondaryReachMult;
 class BGSObjectInstance {
 public:
   TESBoundObject *pObject;
-  TBO_InstanceData *pInstanceData;
+  TBO_InstanceData *spInstanceData;
   bool operator==(const BGSObjectInstance &rhs) const {
-    return pObject == rhs.pObject && pInstanceData == rhs.pInstanceData;
+    return pObject == rhs.pObject && spInstanceData == rhs.spInstanceData;
   }
 };
 class CombatAcquireObject {
@@ -637,7 +637,7 @@ bool CombatBehaviorContextAcquireObject::AcquireObject(
   RefSmartPointer spref(arObject.hRef);
   if (spref && !spref->TestFlag(11) && !spref->TestFlag(5)) {
     CombatController *controller = GetCombatController();
-    ActorRef spattacker(ActorSource(controller->spCachedAttacker,
+    CombatHandlePtr_Actor spattacker(ActorSource(controller->spCachedAttacker,
                                     ActorHandle(controller->hAttacker)));
     int count;
     if (spref->pObjectReference != arObject.Object.pObject)
@@ -842,34 +842,34 @@ class CombatController
 public:
     CombatHandlePtrProxy<Actor> GetTarget() const
     {
-        return CombatHandlePtr<Actor>(pTarget, hTarget);
+        return CombatHandlePtr<Actor>(spCachedTarget, hTarget);
     }
 
-    uint64_t field00; uint64_t field08; uint64_t field10; uint64_t field18;
-    uint64_t field20; uint64_t field28; uint64_t field30; uint64_t field38;
-    uint64_t pCombatGroup; uint64_t field48; uint64_t field50; uint64_t field58;
+    uint64_t field00; uint64_t field08; uint64_t field10; uint64_t Map_pTerminator;
+    uint64_t field20; uint64_t Map_pTable; uint64_t Lock; uint64_t field38;
+    uint64_t pCombatGroup; uint64_t pCombatState; uint64_t pCombatInventory; uint64_t pCombatBlackboard;
     uint64_t pBehaviorController;
     BSPointerHandle<Actor> hAttacker;
     BSPointerHandle<Actor> hTarget;
-    uint64_t field70; uint64_t field78; uint64_t field80; uint64_t field88;
-    uint64_t field90; uint64_t field98; uint64_t fielda0; uint64_t fielda8;
-    uint64_t pActiveAimController; uint64_t fieldb8; uint64_t fieldc0; uint64_t fieldc8;
-    uint64_t fieldd0; uint64_t fieldd8; uint64_t fielde0; uint64_t fielde8;
-    uint64_t fieldf0; uint64_t fieldf8; uint64_t field100; uint64_t field108;
-    uint64_t field110; uint64_t field118; uint64_t field120; uint64_t field128;
+    uint64_t field70; uint64_t field78; uint64_t pCurrentCombatStyle; uint64_t UpdateTimer;
+    uint64_t field90; uint64_t AimControllerArray_pBuffer; uint64_t fielda0; uint64_t fielda8;
+    uint64_t pActiveAimController; uint64_t pCurrentAimController; uint64_t ViewControllerArray_pBuffer; uint64_t fieldc8;
+    uint64_t fieldd0; uint64_t pActiveViewController; uint64_t CombatAreaArray_pBuffer; uint64_t fielde8;
+    uint64_t fieldf0; uint64_t pActiveCombatArea; uint64_t TargetSelectorArray_pBuffer; uint64_t field108;
+    uint64_t field110; uint64_t spDefaultTargetSelector; uint64_t pActiveTargetSelector; uint64_t CombatObjectArray_pBuffer;
     uint64_t field130; uint64_t field138; uint64_t pPreviousNode; uint64_t field148;
-    uint64_t field150; uint64_t field158; uint64_t field160; uint64_t field168;
+    uint64_t field150; uint64_t BehaviorTreeMap_pTerminator; uint64_t field160; uint64_t BehaviorTreeMap_pTable;
     uint64_t field170;
-    Actor* pAttacker;
-    Actor* pTarget;
+    Actor* spCachedAttacker;
+    Actor* spCachedTarget;
 };
 
 class CombatBehaviorController
 {
 public:
-    uint64_t field00; uint64_t field08; uint64_t field10; uint64_t field18;
-    uint64_t field20; uint64_t field28; uint64_t field30; uint64_t field38;
-    uint64_t field40; uint64_t field48; uint64_t field50; uint64_t field58;
+    uint64_t field00; uint64_t field08; uint64_t field10; uint64_t ResourceMap_pTerminator;
+    uint64_t field20; uint64_t ResourceMap_pTable; uint64_t ThreadArray_pBuffer; uint64_t field38;
+    uint64_t field40; uint64_t CurrentThreadStack_pBuffer; uint64_t field50; uint64_t field58;
     uint64_t pDefaultThread;
     CombatController* pCombatController;
 };
@@ -886,7 +886,7 @@ public:
     uint64_t fieldc0; uint64_t fieldc8; uint64_t fieldd0; uint64_t fieldd8;
     uint64_t fielde0; uint64_t fielde8; uint64_t fieldf0; uint64_t fieldf8;
     uint64_t field100; uint64_t field108; uint64_t field110; uint64_t field118;
-    uint64_t field120; uint64_t field128; uint64_t field130; uint64_t field138;
+    uint64_t field120; uint64_t ContextPtr_pThread; uint64_t field130; uint64_t pCurrentNode;
     uint64_t pPreviousNode; uint64_t field148; uint64_t field150;
     CombatBehaviorController* pController;
 };
@@ -1018,15 +1018,15 @@ struct ActorSource {
   ActorSource(Actor *ptr, const ActorHandle &h)
       : direct(ptr), handle() { handle.iBits = (ptr ? BSUntypedPointerHandle_21_5_hNull : h).iBits; }
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.iBits) {
-      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, held);
-      actor = held.ptr;
+      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, spObject);
+      pObject = spObject.ptr;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -1183,9 +1183,9 @@ protected:
 extern float Actor_GetForwardLength(const Actor *);
 // QuickSort receives the object array by reference.
 template<class T, class A> void QuickSort(BSTArray<T, A>& arArray);
-struct CombatPathFlag {
+struct CombatFlagsT_int64 {
   long long flags;
-  CombatPathFlag(long long n) : flags(n) {}
+  CombatFlagsT_int64(long long n) : flags(n) {}
 };
 template <class Storage> struct CombatFlagsT {
   Storage flags;
@@ -1208,10 +1208,10 @@ void CombatBehaviorFindObject::Enter() {
   FindFurniture(searchData);
   if (ObjectArray.size) {
     CombatController *controller = GetController();
-    ActorRef spattacker(ActorSource(controller->spCachedAttacker,
+    CombatHandlePtr_Actor spattacker(ActorSource(controller->spCachedAttacker,
                                     ActorHandle(controller->hAttacker)));
-    float attackerRadius = Actor_GetRadius(spattacker.actor);
-    float forwardLength = Actor_GetForwardLength(spattacker.actor);
+    float attackerRadius = Actor_GetRadius(spattacker.pObject);
+    float forwardLength = Actor_GetForwardLength(spattacker.pObject);
     QuickSort<ObjectData, BSTArrayHeapAllocator>(ObjectArray);
     BSScrapArray<ObjectDistance> objectArray(ObjectArray.size);
     BSScrapArray<float> costArray(ObjectArray.size);
@@ -1228,10 +1228,10 @@ void CombatBehaviorFindObject::Enter() {
       costArray.Add(cost);
     }
     controller = GetController();
-    ActorRef sptarget(ActorSource(controller->spCachedTarget,
+    CombatHandlePtr_Actor sptarget(ActorSource(controller->spCachedTarget,
                                   ActorHandle(controller->hTarget)));
-    CombatPath *path = CombatPathUtilities_CreatePath_BSPointerHandle(spattacker.actor, objectArray, costArray,
-                                     CombatPathFlag(0x100005));
+    CombatPath *path = CombatPathUtilities_CreatePath_BSPointerHandle(spattacker.pObject, objectArray, costArray,
+                                     CombatFlagsT_int64(0x100005));
     CombatPath *old = spPath;
     if (old != path) {
       if (path)
@@ -1255,7 +1255,7 @@ void CombatBehaviorFindObject::Enter() {
     }
     float margin = fCombatAcquireObjectAvoidTargetRadius.uValue.f;
     spPath->AddAvoidNode(BSPathingAvoidNode(
-        sptarget.actor->data.Location, Actor_GetRadius(sptarget.actor) + margin));
+        sptarget.pObject->data.Location, Actor_GetRadius(sptarget.pObject) + margin));
     spPath->Queue();
   } else {
     CombatBehaviorThread *thread = CombatBehaviorController_pCurrentThread;
@@ -1459,17 +1459,17 @@ public:
     {
         if (arProxy.hHandle.iHandle)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
-    NiPointer<T> spPointer;  // +00
-    T* pPointer;             // +08
+    NiPointer<T> spObject;  // +00
+    T* pObject;             // +08
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -1599,8 +1599,8 @@ class CombatBehaviorStack
 {
 public:
     char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
+    unsigned uiBufferSize;  // name inferred from buffer growth
+    unsigned uiSize;  // name inferred from stack allocation
 };
 
 template <class T, class U>
@@ -1627,11 +1627,11 @@ public:
         template <class T>
         T* QObject() const
         {
-            return reinterpret_cast<T*>(pThread->Stack.pBuffer + pThread->StackFrameArray[uiStackPosition].second);
+            return reinterpret_cast<T*>(pThread->Stack.pBuffer + pThread->StackFrameArray[uiStackIndex].second);
         }
 
         CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackPosition;   // name inferred
+        unsigned int uiStackIndex;   // name inferred
     };
     enum STATUS : int;
     enum STATE : int;
@@ -1713,13 +1713,13 @@ public:
 class CombatAcquireObject
 {
 public:
-    BSPointerHandle<TESObjectREFR> hObject;  // +0x00 the reference to pick up
+    BSPointerHandle<TESObjectREFR> hRef;  // +0x00 the reference to pick up
     BGSObjectInstance Object;                // +0x08
-    float fUnknown18;                        // +0x18 added to the path radius, meaning unknown
-    float fUnknown1C;                        // meaning unknown
-    float fUnknown20;                        // meaning unknown
-    float fUnknown24;                        // meaning unknown
-    float fUnknown28;                        // meaning unknown
+    float fRadius;                        // +0x18 added to the path radius, meaning unknown
+    float Location_x;                        // meaning unknown
+    float Location_y;                        // meaning unknown
+    float Location_z;                        // meaning unknown
+    float fAngle;                        // meaning unknown
 };
 
 template <class Context>
@@ -1787,8 +1787,8 @@ void CombatBehaviorFindObject::Update()
         {
             CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
             NiPointer<TESObjectREFR> spfurniture;
-            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(BSPointerHandle<TESObjectREFR>(Data.Object.hObject), spfurniture);
-            if (spfurniture && spattacker.pPointer->ReserveFurniture(spfurniture))
+            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(BSPointerHandle<TESObjectREFR>(Data.Object.hRef), spfurniture);
+            if (spfurniture && spattacker.pObject->ReserveFurniture(spfurniture))
             {
                 CombatBehaviorController_pCurrentThread->Ascend();
             }
@@ -2078,14 +2078,14 @@ public:
         BGSObjectInstance instance;
         float distance;
     };
-    ENUM_FORM_ID formType;
-    TESBoundObject* object;
-    BSPointerHandle<TESObjectREFR> sourceHandle;
-    BSPointerHandle<TESObjectREFR> currentHandle;
-    float distance;
-    BSTArray<ObjectData, BSScrapArrayAllocator> results;
-    NiPoint3 center;
-    float radius;
+    ENUM_FORM_ID eFormType;
+    TESBoundObject* pObject;
+    BSPointerHandle<TESObjectREFR> hActivatingRef;
+    BSPointerHandle<TESObjectREFR> hCurrentRef;
+    float fCurrentDistanceSquared;
+    BSTArray<ObjectData, BSScrapArrayAllocator> ObjectArray;
+    NiPoint3 SearchCenter;
+    float fSearchRadius;
 };
 class BGSLoadedReferenceCollection {
 public:
@@ -2138,11 +2138,11 @@ void CombatBehaviorFindObject::FindWeapons(const SearchData& arSearchData)
         arSearchData.AttackerWorldLocation.Point, arSearchData.AcquireRange.fMaxRange);
     const bool includeAdditional = !(arSearchData.pAttacker->m_uFlags.flags & (1u << 26));
     pLoadedReferenceCollection->GatherObjects(weaponIterator, 3u | (includeAdditional << 3));
-    for (unsigned int i = 0; i < weaponIterator.results.size; ++i) {
+    for (unsigned int i = 0; i < weaponIterator.ObjectArray.size; ++i) {
         NiPointer<TESObjectREFR> spweaponRef;
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(weaponIterator.results[i].handle, spweaponRef);
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(weaponIterator.ObjectArray[i].handle, spweaponRef);
         if (spweaponRef) {
-            const FindObjectIterator::ObjectData& entry = weaponIterator.results[i];
+            const FindObjectIterator::ObjectData& entry = weaponIterator.ObjectArray[i];
             EvaluateWeapon(spweaponRef,
                 static_cast<const BGSObjectInstanceT<TESObjectWEAP>&>(entry.instance),
                 entry.distance, arSearchData);
@@ -2416,17 +2416,17 @@ public:
     {
         if (arProxy.hHandle.iHandle)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
-    NiPointer<T> spPointer;  // +00
-    T* pPointer;             // +08
+    NiPointer<T> spObject;  // +00
+    T* pObject;             // +08
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -2551,8 +2551,8 @@ class CombatBehaviorStack
 {
 public:
     char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
+    unsigned uiBufferSize;  // name inferred from buffer growth
+    unsigned uiSize;  // name inferred from stack allocation
 };
 
 template <class T, class U>
@@ -2577,7 +2577,7 @@ public:
     struct ObjectPtr
     {
         CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackPosition;   // name inferred
+        unsigned int uiStackIndex;   // name inferred
     };
     enum STATUS : int;
     enum STATE : int;
@@ -2618,9 +2618,9 @@ public:
     unsigned int uiRefCount;  // +0x08 BSIntrusiveRefCounted
     uint64_t uiUnknown10;     // Start, not used here
     uint64_t uiUnknown18;     // Start, not used here
-    uint64_t uiUnknown20;     // Start, not used here
-    uint64_t uiUnknown28;     // Start, not used here
-    uint64_t uiUnknown30;     // Start, not used here
+    uint64_t Start_Location_pNavMesh;     // Start, not used here
+    uint64_t Start_Location_pNavMeshes;     // Start, not used here
+    uint64_t Start_Location_spCell;     // Start, not used here
     uint64_t uiUnknown38;     // Start, not used here
     uint64_t uiUnknown40;     // Start, not used here
     BSPathingGoal Goal;       // +0x48
@@ -2684,13 +2684,13 @@ class TBO_InstanceData;
 class CombatAcquireObject
 {
 public:
-    BSPointerHandle<TESObjectREFR> hObject;  // +0x00 the reference to pick up
+    BSPointerHandle<TESObjectREFR> hRef;  // +0x00 the reference to pick up
     BGSObjectInstance Object;                // +0x08
-    float fUnknown18;                        // +0x18 added to the path radius, meaning unknown
-    float fUnknown1C;                        // meaning unknown
-    float fUnknown20;                        // meaning unknown
-    float fUnknown24;                        // meaning unknown
-    float fUnknown28;                        // meaning unknown
+    float fRadius;                        // +0x18 added to the path radius, meaning unknown
+    float Location_x;                        // meaning unknown
+    float Location_y;                        // meaning unknown
+    float Location_z;                        // meaning unknown
+    float fAngle;                        // meaning unknown
 };
 
 template <class Context>
@@ -2717,14 +2717,14 @@ public:
 void CombatBehaviorAcquireItem::Enter()
 {
     NiPointer<TESObjectREFR> spref;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(BSPointerHandle<TESObjectREFR>(Item.hObject), spref);
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(BSPointerHandle<TESObjectREFR>(Item.hRef), spref);
     if (spref)
     {
         CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
-        float fItem = Item.fUnknown18;
+        float fItem = Item.fRadius;
         float fMult = fCombatAcquireItemReachMult.uValue.f;
-        float fRadius = spattacker.pPointer->GetRadius() + fItem + Actor_GetForwardLength(spattacker.pPointer) * fMult;
-        spPath = CombatPathUtilities::CreatePath(spattacker.pPointer, spref, fRadius, 0x100005);
+        float fRadius = spattacker.pObject->GetRadius() + fItem + Actor_GetForwardLength(spattacker.pObject) * fMult;
+        spPath = CombatPathUtilities::CreatePath(spattacker.pObject, spref, fRadius, 0x100005);
         CombatPathingRequest* pRequest = spPath->GetRequest();
         pRequest->Goal.Location.uiClientData &= ~1;
         pRequest->Goal.Location.uiClientData |= 2;
@@ -2755,11 +2755,11 @@ class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  TESFileArray* sourceFiles;
-  unsigned flags;
-  unsigned formID;
+  TESFileArray* SourceFiles;
+  unsigned iFormFlags;
+  unsigned iFormID;
   char formState[8];
-  bool HasFlag(unsigned bit) const { return (flags >> bit) & 1; }
+  bool HasFlag(unsigned bit) const { return (iFormFlags >> bit) & 1; }
 };
 class BGSWorldLocation;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -2769,22 +2769,22 @@ public:
 class Actor : public TESObjectREFR {};
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
-  NiPointer(const NiPointer &rhs) : ptr(rhs.ptr) {
-    if (ptr)
-      _InterlockedIncrement(&ptr->refCount);
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
+  NiPointer(const NiPointer &rhs) : m_pObject(rhs.m_pObject) {
+    if (m_pObject)
+      _InterlockedIncrement(&m_pObject->refCount);
   }
   ~NiPointer() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -2817,12 +2817,12 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
@@ -2833,15 +2833,15 @@ struct ActorSource {
   ActorSource(Actor *ptr, const ActorHandle &h)
       : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.value) {
-      ActorManager::GetSmartPointer(source.handle, held);
-      actor = held.ptr;
+      ActorManager::GetSmartPointer(source.handle, spObject);
+      pObject = spObject.m_pObject;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -2856,11 +2856,11 @@ public:
   ActorHandle hAttacker, hTarget;
   char behaviorState[0x108];
   Actor *spCachedAttacker, *spCachedTarget;
-  ActorRef Attacker() {
-    return ActorRef(ActorSource(spCachedAttacker, ActorHandle(hAttacker)));
+  CombatHandlePtr_Actor Attacker() {
+    return CombatHandlePtr_Actor(ActorSource(spCachedAttacker, ActorHandle(hAttacker)));
   }
-  ActorRef Target() {
-    return ActorRef(ActorSource(spCachedTarget, ActorHandle(hTarget)));
+  CombatHandlePtr_Actor Target() {
+    return CombatHandlePtr_Actor(ActorSource(spCachedTarget, ActorHandle(hTarget)));
   }
 };
 
@@ -2877,14 +2877,14 @@ struct NiPoint3 {
 };
 class BGSWorldLocation {
 public:
-  NiPoint3 position;
-  TESForm* world;
-  BGSWorldLocation() : world(0) {}
+  NiPoint3 Point;
+  TESForm* pSpace;
+  BGSWorldLocation() : pSpace(0) {}
 };
 class CombatRange {
 public:
-  float min, max;
-  CombatRange() : min(0), max(0) {}
+  float fMinRange, fMaxRange;
+  CombatRange() : fMinRange(0), fMaxRange(0) {}
 };
 extern float Actor_GetRadius(Actor const *self);
 extern float CombatPath_CalculateSpeed_Actor(class Actor *apActor, int aeSpeed);
@@ -2910,13 +2910,13 @@ public:
 CombatBehaviorFindObject::SearchData::SearchData(
     CombatController *apCombatController)
     : pCombatController(apCombatController),
-      pAttacker(apCombatController->Attacker().actor) {
-  ActorRef sptarget = apCombatController->Target();
+      pAttacker(apCombatController->Attacker().pObject) {
+  CombatHandlePtr_Actor sptarget = apCombatController->Target();
   fAttackerRadius = Actor_GetRadius(pAttacker);
   fAttackerSpeed = CombatPath_CalculateSpeed_Actor(pAttacker, CombatPath::SPEED_RUN);
   AttackerWorldLocation = pAttacker->GetWorldLocation();
-  TargetWorldLocation = sptarget.actor->GetWorldLocation();
-  CombatAIFormulas_CalcAcquireObjectRanges(pAttacker, sptarget.actor, AcquireRange);
+  TargetWorldLocation = sptarget.pObject->GetWorldLocation();
+  CombatAIFormulas_CalcAcquireObjectRanges(pAttacker, sptarget.pObject, AcquireRange);
   fCurrentOffensiveScore =
       CombatInventory_GetMaximumScore(apCombatController->pCombatInventory, CombatInventoryItem::OFFENSIVE);
   fCurrentDefensiveScore = Actor_GetArmorRating(pAttacker);
@@ -2955,7 +2955,7 @@ struct NiPointer {
 };
 
 struct Closure {
-    void* pOwner;
+    void* arFunctor;
 };
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t& ahRef, TESObjectREFR*& aspOut);
@@ -2967,7 +2967,7 @@ int CombatBehaviorAcquire_lambda_e7075648_operator_call(Closure* apThis, int, co
     NiPointer<TESObjectREFR> spref;
     spref.m_pObject = raw;
     if (spref.m_pObject) {
-        return CombatBehaviorAcquire_lambda_0a74d5cb_operator_call(apThis->pOwner, spref.m_pObject);
+        return CombatBehaviorAcquire_lambda_0a74d5cb_operator_call(apThis->arFunctor, spref.m_pObject);
     }
     return BSContainer::Continue;
 }
@@ -3155,11 +3155,11 @@ public:
         template <class T>
         T* Get() const
         {
-            return (T*)(pThread->Stack.pBuffer + pThread->StackFrameArray[uiStackPosition].second);
+            return (T*)(pThread->Stack.pBuffer + pThread->StackFrameArray[uiStackIndex].second);
         }
 
         CombatBehaviorThread* pThread;  // name inferred
-        uint32_t uiStackPosition;        // name inferred
+        uint32_t uiStackIndex;        // name inferred
     };
 
     CombatBehaviorStack Stack;
@@ -3236,7 +3236,7 @@ public:
 struct Node
 {
     uint8_t unknown000[0x8];
-    BSFixedString name;
+    BSFixedString Name;
 };
 
 class Result;
@@ -3253,7 +3253,7 @@ Result* CombatBehaviorTree_AddConditionalSequenceNode_AIProcess(Result* result, 
     Node* pnode = CombatBehaviorTree_CreateConditionalNode_AIProcess(arCondition, 0);
     char pname[0x104];
     FormatTextBuffer(pname, sizeof(pname), "ConditionalNode - %s", apName);
-    pnode->name.BSFixedString_operator_assign_2(BSFixedString(pname));
+    pnode->Name.BSFixedString_operator_assign_2(BSFixedString(pname));
     CombatBehaviorTreeNode_AddChild(pnode, apNode);
     CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
@@ -3280,7 +3280,7 @@ struct NodeBase
 struct Owner
 {
     uint8_t field_00[8];
-    uint8_t registry[8];
+    uint8_t Name[8];
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -3312,7 +3312,7 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextAcquireObject(void* 
     {
         node = 0;
     }
-    BSFixedString_operator_assign_2(apNode->registry, BSFixedString(apName));
+    BSFixedString_operator_assign_2(apNode->Name, BSFixedString(apName));
     char pname[0x104];
     FormatTextBuffer(pname, sizeof(pname), "ValueNode - %s", apName);
     CombatBehaviorTree_AddNode(result, pname, node);
@@ -3392,10 +3392,10 @@ public:
     class ObjectPtr {
     public:
         CombatBehaviorStack* pStack;
-        unsigned int uiOffset;
+        unsigned int uiPosition;
 
         ObjectPtr(CombatBehaviorStack* apStack, unsigned int auiOffset)
-            : pStack(apStack), uiOffset(auiOffset) {}
+            : pStack(apStack), uiPosition(auiOffset) {}
     };
 
     unsigned char* pBuffer;
@@ -3730,9 +3730,9 @@ public:
     template <class T>
     ObjectPtr Allocate();
 
-    char* buffer;
-    uint32_t capacity;
-    uint32_t size;
+    char* pBuffer;
+    uint32_t uiBufferSize;
+    uint32_t uiSize;
 };
 
 // One running behavior tree.  src: RTTI
@@ -3785,11 +3785,11 @@ template <>
 CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorContextAcquireObject>()
 {
     uint32_t dataSize = (BSTSingletonImplicit<CombatStaticBlackboardMemberArray<ContextBlackboard> >::QInstance()->dataSize + 3) & ~3u;
-    uint32_t newSize = size + ((dataSize + sizeof(CombatBehaviorContextAcquireObject) + 3) & ~3u);
+    uint32_t newSize = uiSize + ((dataSize + sizeof(CombatBehaviorContextAcquireObject) + 3) & ~3u);
     CombatBehaviorStack_CheckBuffer(newSize);
-    ObjectPtr object = { this, size };
-    size = newSize;
-    new (buffer + object.offset) CombatBehaviorContextAcquireObject();
+    ObjectPtr object = { this, uiSize };
+    uiSize = newSize;
+    new (pBuffer + object.offset) CombatBehaviorContextAcquireObject();
     return object;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextAcquireObject
@@ -4133,7 +4133,7 @@ namespace ns_BSTArray_ConstructItems_CombatBehaviorFindObject {
 class TBO_InstanceData {
 public:
     virtual ~TBO_InstanceData();
-    long refCount;
+    long uiRefCount;
 };
 class BGSObjectInstance {
     TESForm* pObject;
@@ -4141,7 +4141,7 @@ class BGSObjectInstance {
 public:
     ~BGSObjectInstance() {
         TBO_InstanceData* instance = spInstanceData;
-        if (instance && _InterlockedDecrement(&instance->refCount) == 0)
+        if (instance && _InterlockedDecrement(&instance->uiRefCount) == 0)
             delete instance;
     }
 };
@@ -4355,8 +4355,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -4393,8 +4393,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_3305ca87(manager, &pair);
         }
     }
@@ -4413,8 +4413,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -4451,8 +4451,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_0fdc3fe5(manager, &pair);
         }
     }
@@ -4587,10 +4587,10 @@ struct Info
     uint32_t size;
 };
 
-struct Handle
+struct CombatBehaviorStack_ObjectPtr
 {
-    CombatBehaviorThread* buffer;
-    uint32_t offset;
+    CombatBehaviorThread* pStack;
+    uint32_t uiPosition;
 };
 
 struct PlacementTag;
@@ -4611,18 +4611,18 @@ struct Owner
 
 Info* BSTSingletonImplicit_QInstance_CombatBehaviorContextAcquireObject(Owner* self) throw();
 void CombatBehaviorStack_CheckBuffer(CombatBehaviorThread* buf, uint32_t newSize) throw();
-void CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextAcquireObject(Owner* self, CombatBehaviorThread* buf, Handle handle) throw();
+void CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextAcquireObject(Owner* self, CombatBehaviorThread* buf, CombatBehaviorStack_ObjectPtr handle) throw();
 
 void Owner::CombatBehaviorTreeCreateContextNode_Enter(CombatBehaviorThread* apThread)
 {
     uint32_t size = ((BSTSingletonImplicit_QInstance_CombatBehaviorContextAcquireObject(this)->size + 3) & 0xfffffffc) + 0x68;
     uint32_t total = (size & 0xfffffffc) + apThread->Stack_uiSize;
     CombatBehaviorStack_CheckBuffer(apThread, total);
-    Handle pcontextPtr;
-    pcontextPtr.buffer = apThread;
-    pcontextPtr.offset = apThread->Stack_uiSize;
+    CombatBehaviorStack_ObjectPtr pcontextPtr;
+    pcontextPtr.pStack = apThread;
+    pcontextPtr.uiPosition = apThread->Stack_uiSize;
     apThread->Stack_uiSize = total;
-    new ((PlacementTag*)(apThread->Stack_pBuffer + pcontextPtr.offset)) Node_CombatBehaviorContextAcquireObject_ctor();
+    new ((PlacementTag*)(apThread->Stack_pBuffer + pcontextPtr.uiPosition)) Node_CombatBehaviorContextAcquireObject_ctor();
     CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextAcquireObject(this, apThread, pcontextPtr);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorContextAcquireObject
@@ -4839,8 +4839,8 @@ public:
     }
 };
 
-struct SingletonArray { uint64_t aBase[3]; uint32_t uiDataSize; };
-SingletonArray* GetSingletonArray();
+struct CombatStaticBlackboardMemberArray { uint64_t MemberArray[3]; uint32_t uiMemberSize; };
+CombatStaticBlackboardMemberArray* GetSingletonArray();
 class CombatBehaviorContextAcquireObject : public CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextAcquireObject, CombatBehaviorContextBase> > {
 public:
     CombatAcquireObject kObj0;
@@ -4870,8 +4870,8 @@ public:
     };
 
     CombatBehaviorStack Stack;
-    uint64_t aStackFrameStorage[33];
-    uint32_t uiStackFrameCount;
+    uint64_t StackFrameArray_ExtendedBuffer[33];
+    uint32_t StackFrameArray_iSize;
     uint32_t uiStackFramePad;
     uint64_t uiStackPosition;
     ObjectPtr ContextPtr;
@@ -4888,7 +4888,7 @@ template <>
 void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextAcquireObject>::LoadGame(
     CombatBehaviorThread* apThread, BGSLoadFormBuffer* apBuffer) const
 {
-    uint32_t uiBBSize = (GetSingletonArray()->uiDataSize + 3) & ~3U;
+    uint32_t uiBBSize = (GetSingletonArray()->uiMemberSize + 3) & ~3U;
     uint32_t uiOldOff = apThread->Stack.uiSize;
     uint32_t uiNewSize = uiOldOff + ((uiBBSize + static_cast<uint32_t>(0x65) + 3) & ~3U);
     apThread->Stack.CheckBuffer(uiNewSize);
@@ -4902,7 +4902,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextAcquireObject>::Lo
     (&apThread->Stack.uiSize)[0] = uiFrameNew;
     CombatBehaviorThread::ObjectPtr* pSaved = reinterpret_cast<CombatBehaviorThread::ObjectPtr*>((&apThread->Stack.pBuffer)[0] + uiFrameOff);
     pSaved->CopyFrom((&apThread->ContextPtr)[0]);
-    apThread->ContextPtr = CombatBehaviorThread::ObjectPtr(apThread, apThread->uiStackFrameCount - 1);
+    apThread->ContextPtr = CombatBehaviorThread::ObjectPtr(apThread, apThread->StackFrameArray_iSize - 1);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextAcquireObject
 

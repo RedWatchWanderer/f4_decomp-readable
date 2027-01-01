@@ -150,7 +150,7 @@ public:
     const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>& AsObjectReference() const;
 private:
     void Cleanup();
-    void* pType;
+    void* VarType;
     uint64_t uiValue;
 };
 
@@ -176,7 +176,7 @@ public:
 
 struct StackFrame {
     uint8_t pad_00[0x8];
-    StackFrame* pPrevious;      // 0x08
+    StackFrame* pPreviousFrame;      // 0x08
     uint8_t pad_10[0x18];
     Variable kSelf;             // 0x28
 };
@@ -191,7 +191,7 @@ public:
     uint8_t pad_04[0x5c];
     StackFrame* pTop;                        // 0x60
     uint8_t pad_68[0x38];
-    BSTSmartPointer<Stack> spNextStack;      // 0xa0
+    BSTSmartPointer<Stack> kNextStack;      // 0xa0
 };
 
 namespace Internal {
@@ -422,8 +422,8 @@ struct ScatterTable {
 typedef ScatterTable<unsigned int, BSTSmartPointer<Stack> > StackMap;
 
 struct AttachedEntry {
-    uint64_t key;
-    AttachedScriptList value;
+    uint64_t Key;
+    AttachedScriptList Value;
     AttachedEntry* pNext;
 };
 
@@ -434,9 +434,9 @@ void BSTScatterTableBase_KillTable_Internal_EventRelay(void* apTable, void (*afn
 
 struct AttachedScriptsMapBase {
     uint8_t pad_00[0x4];
-    unsigned int uiCapacity;    // 0x04
+    unsigned int uiSize;    // 0x04
     uint8_t pad_08[0x18];
-    AttachedEntry* pEntries;    // 0x20
+    AttachedEntry* pTable;    // 0x20
 
     struct iterator {
         AttachedEntry* pCur;
@@ -453,13 +453,13 @@ struct AttachedScriptsMapBase {
         void GetValue(AttachedScriptList& arValue) const
         {
             if (pCur) {
-                arValue = pCur->value;
+                arValue = pCur->Value;
             }
         }
         void SetValue(const AttachedScriptList& arValue)
         {
             if (pCur) {
-                pCur->value = arValue;
+                pCur->Value = arValue;
             }
         }
     };
@@ -467,9 +467,9 @@ struct AttachedScriptsMapBase {
     {
         AttachedEntry* pEntry = 0;
         AttachedEntry* pEnd = 0;
-        if (pEntries) {
-            pEntry = pEntries;
-            pEnd = pEntries + uiCapacity;
+        if (pTable) {
+            pEntry = pTable;
+            pEnd = pTable + uiSize;
             for (bool b = true; b;) {
                 if (pEntry < pEnd && !pEntry->pNext) {
                     ++pEntry;
@@ -482,7 +482,7 @@ struct AttachedScriptsMapBase {
     }
     iterator end()
     {
-        AttachedEntry* pEnd = pEntries ? pEntries + uiCapacity : 0;
+        AttachedEntry* pEnd = pTable ? pTable + uiSize : 0;
         return iterator(pEnd, pEnd);
     }
 };
@@ -632,7 +632,7 @@ void VirtualMachine::DropAllRunningData()
                     if (rObject) {
                         rObject->UnlockForRunning(kcurStack.get());
                     }
-                    pFrame = pFrame->pPrevious;
+                    pFrame = pFrame->pPreviousFrame;
                     kcurStack->PopFrame();
                 }
             }
@@ -649,8 +649,8 @@ void VirtualMachine::DropAllRunningData()
         {
             BSTSmartPointer<Stack> kNext;
             while (pCur) {
-                kNext = pCur->spNextStack;
-                pCur->spNextStack.reset();
+                kNext = pCur->kNextStack;
+                pCur->kNextStack.reset();
                 if (kNext.pPtr != pCur) {
                     Stack* pOld = pCur;
                     if (kNext.pPtr) kNext.pPtr->IncRef();

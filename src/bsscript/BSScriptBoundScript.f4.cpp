@@ -358,16 +358,16 @@ inline void BSSwap<BSFixedString>(BSFixedString& a, BSFixedString& b)
 template <class T1, class T2>
 struct BSTTuple
 {
-    T1 first;
-    T2 second;
+    T1 sName;
+    T2 Value;
 
     BSTTuple(const T1& aFirst, const T2& aSecond)
-        : first(aFirst), second(aSecond) {}
+        : sName(aFirst), Value(aSecond) {}
 
     BSTTuple& operator=(BSTTuple&& aOther)
     {
-        BSSwap(aOther.first, first);
-        BSSwap(second, aOther.second);
+        BSSwap(aOther.sName, sName);
+        BSSwap(Value, aOther.Value);
         return *this;
     }
 };
@@ -700,10 +700,10 @@ extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
-struct BoundScript {long count;BoundScript(void*,unsigned,unsigned,void*);static void* operator new(size_t,unsigned n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate((size_t)n*32+24,0,false);}void BSScript_BoundScript_scalar_deleting_dtor(unsigned);};
+struct BoundScript {long uiRefCount;BoundScript(void*,unsigned,unsigned,void*);static void* operator new(size_t,unsigned n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate((size_t)n*32+24,0,false);}void BSScript_BoundScript_scalar_deleting_dtor(unsigned);};
 struct Source {char fields[0x10];unsigned packed;char unknown[4];char entries;};
-struct Owner {BoundScript* ref;void BSScript_BoundScript_Create(void*,unsigned,unsigned,void*);};
-void Owner::BSScript_BoundScript_Create(void* asType,unsigned aeDiffType,unsigned auiPropCount,void* apValues){Context scope(0x16);BoundScript* result=new(auiPropCount) BoundScript(asType,aeDiffType,auiPropCount,apValues);BoundScript* old=ref;if(result!=old){if(result)_InterlockedIncrement(&result->count);ref=result;if(old&&!_InterlockedDecrement(&old->count))old->BSScript_BoundScript_scalar_deleting_dtor(1);}}
+struct BSTSmartPointer_BSScript_BoundScript {BoundScript* pPtr;void BSScript_BoundScript_Create(void*,unsigned,unsigned,void*);};
+void BSTSmartPointer_BSScript_BoundScript::BSScript_BoundScript_Create(void* asType,unsigned aeDiffType,unsigned auiPropCount,void* apValues){Context scope(0x16);BoundScript* result=new(auiPropCount) BoundScript(asType,aeDiffType,auiPropCount,apValues);BoundScript* old=pPtr;if(result!=old){if(result)_InterlockedIncrement(&result->uiRefCount);pPtr=result;if(old&&!_InterlockedDecrement(&old->uiRefCount))old->BSScript_BoundScript_scalar_deleting_dtor(1);}}
 }   // namespace ns_BSScript_BoundScript_Create_uint
 
 // @f4 0x1426fe820  bsscript/BSScriptBoundScript.cpp:788
@@ -764,13 +764,13 @@ namespace BSScript {
 class TypeInfo {
 public:
 
-    unsigned __int64 uiRawType;
+    unsigned __int64 uData;
 };
 
 // src: PC_PDB_2019 (class name)
 class Variable {
 public:
-    Variable() { uiValue = 0; VarType.uiRawType = 0; }
+    Variable() { uiValue = 0; VarType.uData = 0; }
     Variable(int) : VarType(), uiValue(0) {}
     TypeInfo VarType;
     unsigned __int64 uiValue;
@@ -824,7 +824,7 @@ struct BoundScript {
     int pad2;
     PropertySetting properties[1];
 };
-struct BoundScriptPtr { BoundScript* pPtr; };
+struct BSTSmartPointer_BSScript_BoundScript { BoundScript* pPtr; };
 
 void* MemoryManager_Allocate(void* mgr, size_t size, unsigned int align, bool aligned);
 void MemoryManager_UpdateInitState(void* mgr, unsigned int* fence);
@@ -834,7 +834,7 @@ extern char MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
 // src: PC_PDB_2019 0x1426fe960
-void BoundScript_Create(BoundScriptPtr& arOutResult, const BSFixedString& asType, int aeDiffType, const BoundScript& arCopyFrom)
+void BoundScript_Create(BSTSmartPointer_BSScript_BoundScript& arOutResult, const BSFixedString& asType, int aeDiffType, const BoundScript& arCopyFrom)
 {
     struct ScopedContext {
         uint32_t previous;
@@ -863,10 +863,10 @@ extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
-struct BoundScript {long count;BoundScript(void*,unsigned,unsigned,void*);static void* operator new(size_t,unsigned n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate((size_t)n*32+24,0,false);}void BSScript_BoundScript_scalar_deleting_dtor(unsigned);};
+struct BoundScript {long uiRefCount;BoundScript(void*,unsigned,unsigned,void*);static void* operator new(size_t,unsigned n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate((size_t)n*32+24,0,false);}void BSScript_BoundScript_scalar_deleting_dtor(unsigned);};
 struct Source {char fields[0x10];unsigned packed;char unknown[4];char entries;};
-struct Owner {BoundScript* ref;void BSScript_BoundScript_Copy(Source*);};
-void Owner::BSScript_BoundScript_Copy(Source* arCopyFrom){Context scope(0x16);unsigned n=arCopyFrom->packed>>3;BoundScript* result=new(n) BoundScript(&arCopyFrom->fields[8],(int)(arCopyFrom->packed<<29)>>29,n,n?&arCopyFrom->entries:0);BoundScript* old=ref;if(result!=old){if(result)_InterlockedIncrement(&result->count);ref=result;if(old&&!_InterlockedDecrement(&old->count))old->BSScript_BoundScript_scalar_deleting_dtor(1);}}
+struct BSTSmartPointer_BSScript_BoundScript {BoundScript* pPtr;void BSScript_BoundScript_Copy(Source*);};
+void BSTSmartPointer_BSScript_BoundScript::BSScript_BoundScript_Copy(Source* arCopyFrom){Context scope(0x16);unsigned n=arCopyFrom->packed>>3;BoundScript* result=new(n) BoundScript(&arCopyFrom->fields[8],(int)(arCopyFrom->packed<<29)>>29,n,n?&arCopyFrom->entries:0);BoundScript* old=pPtr;if(result!=old){if(result)_InterlockedIncrement(&result->uiRefCount);pPtr=result;if(old&&!_InterlockedDecrement(&old->uiRefCount))old->BSScript_BoundScript_scalar_deleting_dtor(1);}}
 }   // namespace ns_BSScript_BoundScript_Copy
 
 // @f4 0x1426fee70  bsscript/BSScriptBoundScript.cpp:879
@@ -887,7 +887,7 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    const char* data;
+    const char* pData;
 };
 
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -958,7 +958,7 @@ struct BSTSmartPointerIntrusiveRefCount {
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    T* pObject;
+    T* pPtr;
 };
 
 namespace BSScript {
@@ -992,7 +992,7 @@ public:
 
     const PropertySetting* GetProperties() const { return reinterpret_cast<const PropertySetting*>(this + 1); }
 
-    uint32_t refCount;
+    uint32_t uiRefCount;
     BSFixedString sType;
     DiffType eDiffType : 3;
     uint32_t uiPropertyCount : 29;
@@ -1030,7 +1030,7 @@ void BoundScript::MakeDiff(BSTSmartPointer<BoundScript>& arOutDiff, const BoundS
 namespace ns_BSTBTreePolicy_InsertEntry_BSFixedString_PreviousValueInvokedDetect {
 class BSFixedString {
 public:
-  const void *entry;
+  const void *pData;
   BSFixedString();
   BSFixedString(const BSFixedString &);
   ~BSFixedString();
@@ -1040,7 +1040,7 @@ public:
     const char *key = QString();
     return key <= rhs.QString();
   }
-  bool operator==(const BSFixedString &rhs) const { return entry == rhs.entry; }
+  bool operator==(const BSFixedString &rhs) const { return pData == rhs.pData; }
 };
 template <class Key> struct BSTScrapSet {
   struct Entry {

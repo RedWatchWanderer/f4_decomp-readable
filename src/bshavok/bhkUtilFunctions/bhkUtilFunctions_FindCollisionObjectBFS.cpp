@@ -5,9 +5,9 @@ struct BSTArrayBase;
 struct IAllocatorFunctor;
 
 struct ScrapAllocator {
-    uint64_t BufferA;
-    uint64_t unk08;
-    uint32_t unk10;
+    uint64_t pScrapHeap;
+    uint64_t pBuffer;
+    uint32_t uiAllocSize;
 };
 
 struct Functor {
@@ -33,9 +33,9 @@ void* bhkUtilFunctions_FindCollisionObjectBFS(void* apObject, uint32_t auiMaxLev
     uint32_t zero = 0;
     LocalState state;
 
-    state.allocator.BufferA = zero;
-    state.allocator.unk08 = zero;
-    state.allocator.unk10 = zero;
+    state.allocator.pScrapHeap = zero;
+    state.allocator.pBuffer = zero;
+    state.allocator.uiAllocSize = zero;
 
     BSTArrayBase_ctor(&state.array);
 
@@ -48,7 +48,7 @@ void* bhkUtilFunctions_FindCollisionObjectBFS(void* apObject, uint32_t auiMaxLev
 
     void* result = FindCollisionObjectBFSRec(apObject, &state.allocator, auiMaxLevel, zero);
 
-    if (state.allocator.unk08 != zero) {
+    if (state.allocator.pBuffer != zero) {
         BSScrapArrayAllocator_Deallocate(&state.allocator);
         state.array.size = zero;
     }

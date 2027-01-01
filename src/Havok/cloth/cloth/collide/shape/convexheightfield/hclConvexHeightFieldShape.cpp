@@ -29,9 +29,9 @@ struct hclConvexHeightFieldShape {
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    void* block;             // 0x30
+    void* m_heights_m_data;             // 0x30
     uint32_t m_heights_m_size;        // 0x38
-    volatile uint32_t flags; // 0x3c
+    volatile uint32_t m_heights_m_capacityAndFlags; // 0x3c
 };
 
 // Release the owned block when present, then restore the base-object state.  src: RTTI.
@@ -39,17 +39,17 @@ void hclConvexHeightFieldShape_dtor(hclConvexHeightFieldShape* self)
 {
     uint64_t base_vt = (uint64_t)&hkBaseObject_vftable;
     self->vtable.ordered = (uint64_t)&hclConvexHeightFieldShape_vftable;
-    uint32_t f = self->flags;
+    uint32_t f = self->m_heights_m_capacityAndFlags;
     self->m_heights_m_size = 0;
     if ((int32_t)f >= 0) {
-        void* b = self->block;
+        void* b = self->m_heights_m_data;
         DeallocateFn* vt = (DeallocateFn*)hkContainerHeapAllocator_s_alloc;
         void* a = (void*)&hkContainerHeapAllocator_s_alloc;
         uint32_t n = f & 0x3fffffff;
         vt[4](a, b, n);
     }
-    self->block = 0;
-    self->flags = 0x80000000;
+    self->m_heights_m_data = 0;
+    self->m_heights_m_capacityAndFlags = 0x80000000;
     self->vtable.plain = base_vt;
 }
 }   // namespace ns_hclConvexHeightFieldShape_dtor

@@ -15,8 +15,8 @@
 namespace ns_hkArray_hclFullClothJob_hkContainerHeapAllocator_reserve {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
-struct hkArray32 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArray_hclFullClothJob_hkContainerHeapAllocator_reserve(hkArray32* self, int32_t* res, int size) {
+struct hkArray_hclFullClothJob { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
+int32_t* hkArray_hclFullClothJob_hkContainerHeapAllocator_reserve(hkArray_hclFullClothJob* self, int32_t* res, int size) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
     if (cap < size) {
         int cap2 = cap + cap;
@@ -31,30 +31,30 @@ int32_t* hkArray_hclFullClothJob_hkContainerHeapAllocator_reserve(hkArray32* sel
 // @f4 0x141d7de00  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:442
 namespace ns_hkMultiMap_resizeTable_uint {
 // src: PC_PDB_2019 0x141d7de00 hkMultiMap<u32,u32,...>::resizeTable
-struct hkResult { int res; };
+struct hkResult { int m_enum; };
 struct hkAllocObj;
 struct hkAllocVT { void* v0; void* (*bufAlloc)(hkAllocObj*, int); void (*bufFree)(hkAllocObj*, void*, int); };
 struct hkAllocObj { hkAllocVT* vt; };
 extern hkAllocObj hkContainerHeapAllocator_s_alloc;
-struct hkPair { uint32_t key; uint32_t value; };
-struct hkMultiMapU32 { hkPair* m_elem; int m_numElems; int m_hashMod; };
-void hkMultiMap_insert_uint(hkMultiMapU32* self, uint32_t key, uint32_t value);
-hkResult* hkMultiMap_resizeTable_uint(hkMultiMapU32* self, hkResult* ret, int newcap)
+struct hkMultiMap_Pair { uint32_t key; uint32_t val; };
+struct hkMultiMap { hkMultiMap_Pair* m_elem; int m_numElems; int m_hashMod; };
+void hkMultiMap_insert_uint(hkMultiMap* self, uint32_t key, uint32_t value);
+hkResult* hkMultiMap_resizeTable_uint(hkMultiMap* self, hkResult* ret, int newcap)
 {
   int dontDeallocate = self->m_numElems & 0x80000000;
   int oldcap = self->m_hashMod + 1;
-  hkPair* oldElem = self->m_elem;
-  hkPair* newelem = (hkPair*)hkContainerHeapAllocator_s_alloc.vt->bufAlloc(&hkContainerHeapAllocator_s_alloc, newcap * 8);
-  if (!newelem) { ret->res = 1; return ret; }
+  hkMultiMap_Pair* oldElem = self->m_elem;
+  hkMultiMap_Pair* newelem = (hkMultiMap_Pair*)hkContainerHeapAllocator_s_alloc.vt->bufAlloc(&hkContainerHeapAllocator_s_alloc, newcap * 8);
+  if (!newelem) { ret->m_enum = 1; return ret; }
   self->m_elem = newelem;
   for (int64_t i = 0; i < newcap; i++) self->m_elem[i].key = 0xffffffff;
   self->m_numElems = 0;
   self->m_hashMod = newcap - 1;
   for (int64_t i = 0; i < oldcap; i++) {
-    if (oldElem[i].key != 0xffffffff) hkMultiMap_insert_uint(self, oldElem[i].key, oldElem[i].value);
+    if (oldElem[i].key != 0xffffffff) hkMultiMap_insert_uint(self, oldElem[i].key, oldElem[i].val);
   }
   if (!dontDeallocate) hkContainerHeapAllocator_s_alloc.vt->bufFree(&hkContainerHeapAllocator_s_alloc, oldElem, oldcap * 8);
-  ret->res = 0;
+  ret->m_enum = 0;
   return ret;
 }
 }   // namespace ns_hkMultiMap_resizeTable_uint
@@ -260,29 +260,29 @@ struct hkRefPtr_hknpBroadPhaseConfig_setAndDontIncrementRefCount_Object {
     virtual void Unknown01();
     virtual void Unknown02();
     virtual void deleteThisReferencedObject();
-    volatile long bits;
+    volatile long m_memSizeAndRefCount;
 };
 
 struct hkRefPtr_hknpBroadPhaseConfig_setAndDontIncrementRefCount_Pointer {
-    hkRefPtr_hknpBroadPhaseConfig_setAndDontIncrementRefCount_Object* object;
+    hkRefPtr_hknpBroadPhaseConfig_setAndDontIncrementRefCount_Object* m_pntr;
 };
 
 // Assigns a new object to the pointer: atomically drops the low 16-bit count of the previous one, destroying it at zero.
 void hkRefPtr_hknpBroadPhaseConfig_setAndDontIncrementRefCount(hkRefPtr_hknpBroadPhaseConfig_setAndDontIncrementRefCount_Pointer* pointer, hkRefPtr_hknpBroadPhaseConfig_setAndDontIncrementRefCount_Object* object)
 {
-    hkRefPtr_hknpBroadPhaseConfig_setAndDontIncrementRefCount_Object* previous = pointer->object;
-    if (previous && previous != object && *((uint16_t*)&previous->bits + 1)) {
+    hkRefPtr_hknpBroadPhaseConfig_setAndDontIncrementRefCount_Object* previous = pointer->m_pntr;
+    if (previous && previous != object && *((uint16_t*)&previous->m_memSizeAndRefCount + 1)) {
         long oldBits;
         long newBits;
         do {
-            oldBits = previous->bits;
+            oldBits = previous->m_memSizeAndRefCount;
             newBits = (oldBits & 0xffff0000) | ((oldBits - 1) & 0xffff);
-        } while (_InterlockedCompareExchange(&previous->bits, newBits, oldBits) != oldBits);
+        } while (_InterlockedCompareExchange(&previous->m_memSizeAndRefCount, newBits, oldBits) != oldBits);
         if ((uint16_t)newBits == 0) {
             previous->deleteThisReferencedObject();
         }
     }
-    pointer->object = object;
+    pointer->m_pntr = object;
 }
 
 // @f4 0x141d7e280  Havok/physics/physics/dynamics/body/hknpBodyQualityLibrary.inl:19
@@ -296,7 +296,7 @@ public:
     int m_priority;
     hkUint32 m_supportedFlags;
     hkUint32 m_requestedFlags;
-    float m_motionWeldTolerance;
+    float m_contactCachingRelativeMovementThreshold;
 };
 
 class hkString {
@@ -352,19 +352,19 @@ public:
     void updateEntry(hknpBodyQualityId id, const hknpBodyQuality& quality);
 
 private:
-    hkSignal1<hknpBodyQualityId> m_entryModifiedSignal;
+    hkSignal1<hknpBodyQualityId> m_qualityModifiedSignal;
     unsigned char m_entryAlignment[8];
-    hknpBodyQuality m_entries[32];
+    hknpBodyQuality m_qualities[32];
 };
 
 // src: PC_PDB_2019 0x141d7e280
 void hknpBodyQualityLibrary::updateEntry(hknpBodyQualityId id, const hknpBodyQuality& quality)
 {
-    if (hkString::memCmp(&m_entries[id.m_value], &quality, sizeof quality) != 0) {
+    if (hkString::memCmp(&m_qualities[id.m_value], &quality, sizeof quality) != 0) {
         const unsigned char index = id.m_value;
-        m_entries[index] = quality;
+        m_qualities[index] = quality;
         const hknpBodyQualityId modifiedId = {index};
-        m_entryModifiedSignal._fire(modifiedId);
+        m_qualityModifiedSignal._fire(modifiedId);
     }
 }
 }   // namespace ns_hknpBodyQualityLibrary_updateEntry
@@ -825,23 +825,23 @@ void atexit_BSClothJobs_ClothJobA()
 namespace ns_atexit_DeferredPhysicsWorld_CommandA {
 struct RegistryEntry;
 
-struct EntryAllocation
+struct BSTArrayHeapAllocator
 {
-    uint8_t* data;
+    uint8_t* pBuffer;
     size_t capacity;
 };
 
-extern EntryAllocation DeferredPhysicsWorld_CommandA;
+extern BSTArrayHeapAllocator DeferredPhysicsWorld_CommandA;
 extern uint32_t DeferredPhysicsWorld_CommandA_iSize;
 
 void DeferredPhysicsWorld_ThreadLocalCommands_dtor(RegistryEntry* entry);
-void BSTArrayHeapAllocator_Deallocate(EntryAllocation* allocation);
+void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* allocation);
 void BSTArrayBase_dtor(uint32_t* count);
-void BSTArrayHeapAllocator_dtor(EntryAllocation* allocation);
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocation);
 
 void atexit_DeferredPhysicsWorld_CommandA()
 {
-    uint8_t* entry = DeferredPhysicsWorld_CommandA.data;
+    uint8_t* entry = DeferredPhysicsWorld_CommandA.pBuffer;
     if (entry)
     {
         uint32_t count = DeferredPhysicsWorld_CommandA_iSize;

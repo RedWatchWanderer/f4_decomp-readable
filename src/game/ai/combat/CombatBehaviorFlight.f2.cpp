@@ -122,16 +122,16 @@ struct ActorSource {
   ActorSource(Actor *ptr, const ActorHandle &h)
       : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.iBits) {
       BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
-          source.handle, held);
-      actor = held.m_pObject;
+          source.handle, spObject);
+      pObject = spObject.m_pObject;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -204,9 +204,9 @@ public:
   T Flags;
 };
 
-struct CombatPathFlag {
+struct CombatFlagsT_int64 {
   __int64 Flags;
-  CombatPathFlag(__int64 f) : Flags(f) {}
+  CombatFlagsT_int64(__int64 f) : Flags(f) {}
 };
 class DiveBombPathController : public CombatPathController {
 public:
@@ -249,23 +249,23 @@ public:
 // src: PC_PDB_2019 0x14114ebf0
 void CombatBehaviorDiveBomb::Enter() throw() {
   CombatController *controller = CurrentController();
-  ActorRef spattacker(ActorSource(controller->spCachedAttacker,
+  CombatHandlePtr_Actor spattacker(ActorSource(controller->spCachedAttacker,
                                   ActorHandle(controller->hAttacker)));
   controller = CurrentController();
-  ActorRef sptarget(ActorSource(controller->spCachedTarget,
+  CombatHandlePtr_Actor sptarget(ActorSource(controller->spCachedTarget,
                                 ActorHandle(controller->hTarget)));
   NiPoint3 targetLocation;
-  CombatUtilities::CalculateAnticipatedLocation(sptarget.actor, fCombatAnticipateTime_uValue_str,
+  CombatUtilities::CalculateAnticipatedLocation(sptarget.pObject, fCombatAnticipateTime_uValue_str,
                                                 targetLocation);
 
   NiPoint3 unit =
-      UnitVector(spattacker.actor->Location - NiPoint3A(targetLocation));
+      UnitVector(spattacker.pObject->Location - NiPoint3A(targetLocation));
   NiPoint3 side = Cross(unit, NiPoint3_UNIT_Z);
   float range = CurrentController()->pCombatInventory->fOptimalMinRange;
   float spread = range * fCombatDiveBombOffsetPercent_uValue_str;
   targetLocation += side * BSRandom::Float(-spread, spread);
-  spPath = CombatPathUtilities::CreatePath(spattacker.actor, targetLocation,
-                                           range - spread, CombatPathFlag(5));
+  spPath = CombatPathUtilities::CreatePath(spattacker.pObject, targetLocation,
+                                           range - spread, CombatFlagsT_int64(5));
   spPath->AddPathController(
       new DiveBombPathController(ActorHandle(CurrentController()->hTarget)));
   spPath->Start();
@@ -567,18 +567,18 @@ struct CombatActorRef
 
 // An actor held for the length of a behaviour step: the smart pointer that keeps a resolved actor
 // alive, and the pointer to use (the resolved one, or the controller's cached one).
-struct CombatActorPtr
+struct CombatHandlePtr_Actor
 {
-    NiPointer<Actor> spActor;
-    Actor* pActor;
+    NiPointer<Actor> spObject;
+    Actor* pObject;
 };
 
 // The holder of an actor the step only hands on: its pointer is written for the length of the step
 // and never read back here.
 struct CombatActorPtrHeld
 {
-    NiPointer<Actor> spActor;
-    Actor* volatile pActor;
+    NiPointer<Actor> spObject;
+    Actor* volatile pObject;
 };
 
 class CombatBehaviorAccessors
@@ -601,20 +601,20 @@ public:
         return GetCombatController()->spCachedTarget.m_pObject;
     }
 
-    __forceinline static void GetAttacker(CombatActorPtr& arAttacker)
+    __forceinline static void GetAttacker(CombatHandlePtr_Actor& arAttacker)
     {
         const ActorHandle hController = GetAttackerHandle();
         const CombatActorRef kRef(GetCachedAttacker(), hController);
-        arAttacker.spActor.m_pObject = 0;
+        arAttacker.spObject.m_pObject = 0;
         if (kRef.hActor.iBits)
         {
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
-                kRef.hActor, arAttacker.spActor);
-            arAttacker.pActor = arAttacker.spActor.m_pObject;
+                kRef.hActor, arAttacker.spObject);
+            arAttacker.pObject = arAttacker.spObject.m_pObject;
         }
         else
         {
-            arAttacker.pActor = kRef.pActor;
+            arAttacker.pObject = kRef.pActor;
         }
     }
 
@@ -623,13 +623,13 @@ public:
         const ActorHandle hController = GetTargetHandle();
         const CombatActorRef kRef(GetCachedTarget(), hController);
         Actor* pTarget = kRef.pActor;
-        arTarget.spActor.m_pObject = 0;
+        arTarget.spObject.m_pObject = 0;
         if (kRef.hActor.iBits)
         {
-            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kRef.hActor, arTarget.spActor);
-            pTarget = arTarget.spActor.m_pObject;
+            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kRef.hActor, arTarget.spObject);
+            pTarget = arTarget.spObject.m_pObject;
         }
-        arTarget.pActor = pTarget;
+        arTarget.pObject = pTarget;
         return pTarget;
     }
 };
@@ -688,7 +688,7 @@ public:
 // src: PC_PDB_2019 0x141150870
 void CombatBehaviorGroundAttack::Update()
 {
-    CombatActorPtr spattacker;
+    CombatHandlePtr_Actor spattacker;
     CombatBehaviorAccessors::GetAttacker(spattacker);
 
     if (!WaitTimer.IsRunning())
@@ -711,14 +711,14 @@ void CombatBehaviorGroundAttack::Update()
         }
         else
         {
-            Actor* const pattacker = spattacker.pActor;
+            Actor* const pattacker = spattacker.pObject;
             const unsigned int nFlyState = pattacker->State.nFlyState;
             if (nFlyState == FLY_STATE_NONE)
             {
                 if (!pattacker->HasRequestedFlight())
                 {
                     spDisableActionController = 0;
-                    WaitTimer.Reset(CombatAIFormulas::CalcGroundAttackTime(spattacker.pActor));
+                    WaitTimer.Reset(CombatAIFormulas::CalcGroundAttackTime(spattacker.pObject));
                 }
             }
             else if (nFlyState == FLY_STATE_CRUISING)
@@ -740,7 +740,7 @@ void CombatBehaviorGroundAttack::Update()
             CombatActorPtrHeld sptarget;
             Actor* const ptarget = CombatBehaviorAccessors::GetTarget(sptarget);
 
-            Actor* const pattacker = spattacker.pActor;
+            Actor* const pattacker = spattacker.pObject;
             const CombatInventory* const pInventory =
                 CombatBehaviorAccessors::GetCombatController()->pCombatInventory;
             const float fMaxRange = pInventory->fMaxRange;
@@ -755,24 +755,24 @@ void CombatBehaviorGroundAttack::Update()
                 spPath->Start();
             }
 
-            if (sptarget.spActor.m_pObject)
-                sptarget.spActor.m_pObject->DecRefCount();
+            if (sptarget.spObject.m_pObject)
+                sptarget.spObject.m_pObject->DecRefCount();
         }
     }
 
     if (WaitTimer.IsRunning() && WaitTimer.Elapsed())
     {
-        Actor* const pattacker = spattacker.pActor;
+        Actor* const pattacker = spattacker.pObject;
         if (!pattacker->IsMidAction() && pattacker->CanFly())
         {
             spPath = 0;
-            spattacker.pActor->RequestFlight();
+            spattacker.pObject->RequestFlight();
             WaitTimer.Clear();
         }
     }
 
-    if (spattacker.spActor.m_pObject)
-        spattacker.spActor.m_pObject->DecRefCount();
+    if (spattacker.spObject.m_pObject)
+        spattacker.spObject.m_pObject->DecRefCount();
 }
 }   // namespace ns_CombatBehaviorGroundAttack_Update
 
@@ -827,15 +827,15 @@ struct ActorSource {
       : direct(a), handle(a ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
 
-struct ActorRef {
-  Actor *held;
-  Actor *actor;
-  ActorRef(const ActorSource &source) : held(0) {
+struct CombatHandlePtr_Actor {
+  Actor *spObject;
+  Actor *pObject;
+  CombatHandlePtr_Actor(const ActorSource &source) : spObject(0) {
     if (source.handle) {
-      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle.value, held);
-      actor = held;
+      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle.value, spObject);
+      pObject = spObject;
     } else
-      actor = source.direct;
+      pObject = source.direct;
   }
 };
 
@@ -912,12 +912,12 @@ void CombatBehaviorFlyingAttack::Update() {
       if (AITimer_fTimer - CheckTargetTimer.fStartTime >=
           CheckTargetTimer.fTargetTime) {
         CombatController *state = CombatBehaviorController_pCurrentThread->pController->pCombatController;
-        ActorRef sptarget(
+        CombatHandlePtr_Actor sptarget(
             ActorSource(state->spCachedTarget, ActorHandle(state->hTarget)));
-        Actor *retained = sptarget.held;
+        Actor *retained = sptarget.spObject;
 
         if (!spTargetSelector.ptr->Valid() ||
-            !InAttackRange(sptarget.actor, TargetLocation)) {
+            !InAttackRange(sptarget.pObject, TargetLocation)) {
           CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
         }
         CheckTargetTimer.Start(0.5f);
@@ -927,10 +927,10 @@ void CombatBehaviorFlyingAttack::Update() {
     }
   } else {
     CombatController *state = CombatBehaviorController_pCurrentThread->pController->pCombatController;
-    ActorRef spattacker(
+    CombatHandlePtr_Actor spattacker(
         ActorSource(state->spCachedAttacker, ActorHandle(state->hAttacker)));
-    Actor *retained = spattacker.held;
-    if ((spattacker.actor->movementFlags & 0x1c000) != 0x18000)
+    Actor *retained = spattacker.spObject;
+    if ((spattacker.pObject->movementFlags & 0x1c000) != 0x18000)
       CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
     if (retained)
       retained->handle.release();

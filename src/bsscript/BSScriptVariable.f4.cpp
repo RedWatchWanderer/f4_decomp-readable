@@ -23,7 +23,7 @@ struct SCRIPT_LOCAL
     uint64_t raw;
 };
 
-struct ScriptVariable
+struct BSScript_Variable
 {
     void BSScript_Variable_Cleanup();
     void BSScript_Variable_FromString(const BSFixedString& text);
@@ -32,7 +32,7 @@ struct ScriptVariable
     void* value;
 };
 
-void ScriptVariable::BSScript_Variable_FromString(const BSFixedString& asValue)
+void BSScript_Variable::BSScript_Variable_FromString(const BSFixedString& asValue)
 {
     if (type.BSScript_TypeInfo_GetRawType() == BSScript::TypeInfo_RawType::STRING)
     {
@@ -325,7 +325,7 @@ enum ErrorCode {
 // src: PC_PDB_2019 (class name)
 struct StreamBuffer {
     char pad00[0x10];
-    char* pPos;
+    char* pHead;
 };
 }
 
@@ -360,8 +360,8 @@ __forceinline BSStorageDefs::ErrorCode BSStorage::Write<unsigned char>(unsigned 
             eResult = PrepareStreamBuffer(sizeof(aValue));
             if (eResult == BSStorageDefs::kSuccess) {
                 BSStorageDefs::StreamBuffer* pBuffer = upStreamBuffer;
-                *reinterpret_cast<unsigned char*>(pBuffer->pPos) = aValue;
-                pBuffer->pPos += sizeof(aValue);
+                *reinterpret_cast<unsigned char*>(pBuffer->pHead) = aValue;
+                pBuffer->pHead += sizeof(aValue);
             }
         } else {
             eResult = Write(sizeof(aValue), reinterpret_cast<const char*>(&aValue));
@@ -1760,9 +1760,9 @@ public:
     ~BSFixedString();
     BSFixedString& operator=(const char* text);
 
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
-    const void* data;
+    const void* pData;
 };
 
 
@@ -1786,14 +1786,14 @@ class Owner;
 
 struct OwnerLink
 {
-    Owner* owner;
+    Owner* stypeName;
 };
 
 struct ErrorValue
 {
     uint8_t unknown000[0x8];
-    OwnerLink* link;
-    BSFixedString text;
+    OwnerLink* Functor;
+    BSFixedString sCachedValue;
 };
 
 class Destination;
@@ -1804,14 +1804,14 @@ void BSFixedString_operator_assign(Destination* destination, const BSFixedString
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
-    if (value->text == EmptyString())
+    if (value->sCachedValue == EmptyString())
     {
         char buffer[0x400];
-        Owner* owner = value->link->owner;
+        Owner* owner = value->Functor->stypeName;
         FormatTextBuffer(buffer, sizeof(buffer), "Variable struct type %s is unknown - data will be ignored", BSFixedString_QString(owner));
-        value->text = buffer;
+        value->sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_GetErrorMsg
 
@@ -1831,9 +1831,9 @@ public:
     ~BSFixedString();
     BSFixedString& operator=(const char* text);
 
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
-    const void* data;
+    const void* pData;
 };
 
 
@@ -1857,14 +1857,14 @@ class Owner;
 
 struct OwnerLink
 {
-    Owner* owner;
+    Owner* stypeName;
 };
 
 struct ErrorValue
 {
     uint8_t unknown000[0x8];
-    OwnerLink* link;
-    BSFixedString text;
+    OwnerLink* Functor;
+    BSFixedString sCachedValue;
 };
 
 class Destination;
@@ -1875,13 +1875,13 @@ void BSFixedString_operator_assign(Destination* destination, const BSFixedString
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
-    if (value->text == EmptyString())
+    if (value->sCachedValue == EmptyString())
     {
         char buffer[0x400];
-        Owner* owner = value->link->owner;
+        Owner* owner = value->Functor->stypeName;
         FormatTextBuffer(buffer, sizeof(buffer), "Variable object type %s is unknown - data will be ignored", BSFixedString_QString(owner));
-        value->text = buffer;
+        value->sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_GetErrorMsg

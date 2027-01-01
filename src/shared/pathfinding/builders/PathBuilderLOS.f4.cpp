@@ -72,9 +72,9 @@ struct BSFastNavmeshTriHandle {
   BSFastNavmeshTriHandle(BSNavmesh *m, unsigned short t) : navmesh(m), triangle(t) {}
 };
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
-  NiPoint3 center;
+  NiPoint3 Location;
   BSFastNavmeshTriLocation(BSNavmesh *p, unsigned short t) : BSFastNavmeshTriHandle(p, t) {}
-  BSFastNavmeshTriLocation(const BSFastNavmeshTriLocation &o) : BSFastNavmeshTriHandle(o), center(o.center) {}
+  BSFastNavmeshTriLocation(const BSFastNavmeshTriLocation &o) : BSFastNavmeshTriHandle(o), Location(o.Location) {}
 };
 static_assert(sizeof(BSFastNavmeshTriLocation) == 32, "node stride");
 template <class T> struct NodeArray : BSTArray<T, BSTArrayHeapAllocator> {
@@ -101,7 +101,7 @@ struct FindTriangleForLocationFilter {
 
 struct FindTriangleForLocationTraversableFilter : FindTriangleForLocationFilter {
   FindTriangleForLocationTraversableFilter(unsigned char traversal, float a, float b);
-  unsigned char flags;
+  unsigned char ucTraversalFlags;
 };
 
 extern void ExpiredNavmeshesAutoReadLock_ctor(struct ExpiredNavmeshesAutoReadLock *);

@@ -654,7 +654,7 @@ public:
 class hkpJacobian1dBilateralUserTauSchema : public hkpJacobianSchema
 {
 public:
-	hkp1Lin2AngJacobian m_jacobian;
+	hkp1Lin2AngJacobian m_jac;
 	hkFloat32 m_tau;                        // 0x30
 	hkFloat32 m_damping;                    // 0x34
 	hkFloat32 m_padding[2];
@@ -744,7 +744,7 @@ struct hkp1dMotorSolverInfo
 class hkpJacobian1dAngularMotorSchema : public hkpJacobianSchema
 {
 public:
-	hkp2AngJacobian m_jacobian;
+	hkp2AngJacobian m_jac;
 	hkp1dMotorSolverInfo m_motorSolverInfo;       // 0x20
 	hkUint32 m_motorIndex;                    // 0x34
 
@@ -1088,7 +1088,7 @@ struct hkpConstraintMotorInput
 {
 	__forceinline hkpConstraintMotorInput() {}
 
-	hkFloat32 m_virtMass;                                        // 0x00
+	hkFloat32 m_effMass;                                        // 0x00
 	hkPadSpu<const hkpConstraintQueryStepInfo*> m_stepInfo;         // 0x08
 	hkpSolverResults m_lastResults;                                 // 0x10
 	hkPadSpu<hkFloat32> m_deltaTarget;                              // 0x18
@@ -1345,7 +1345,7 @@ namespace NpJacobianBuilder
 	__forceinline void _1dAngularVelocityMotorBeginJacobian(const hkVector4f& constrainedDofW, const hkpConstraintQueryIn& in, hkp2AngJacobian* jac, hkpConstraintMotorInput& motorIn)
 	{
 		hkJacobianBuilder::buildAngularJacobian(in.m_bodyA, in.m_bodyB, constrainedDofW, 1.0f, jac);
-		motorIn.m_virtMass = jac->m_angular[0](3);
+		motorIn.m_effMass = jac->m_angular[0](3);
 	}
 }
 
@@ -1809,7 +1809,7 @@ namespace NpJacobianBuilder
 
 			hkpConstraintMotorInput motorIn;
 			hkpJacobian1dAngularMotorSchema* schema = reinterpret_cast<hkpJacobian1dAngularMotorSchema*>(out->m_jacobianSchemas.val());
-			hkp2AngJacobian* jac = &schema->m_jacobian;
+			hkp2AngJacobian* jac = &schema->m_jac;
 			const hkVector4f& constrainedDofW = baseA.getColumn(atom.m_motorAxis);
 			_1dAngularVelocityMotorBeginJacobian(constrainedDofW, in, jac, motorIn);
 
@@ -1877,7 +1877,7 @@ namespace NpJacobianBuilder
 					}
 
 					hkpJacobian1dAngularMotorSchema* schema = reinterpret_cast<hkpJacobian1dAngularMotorSchema*>(out.m_jacobianSchemas.val());
-					hkp2AngJacobian* jac = &schema->m_jacobian;
+					hkp2AngJacobian* jac = &schema->m_jac;
 					_1dAngularVelocityMotorBeginJacobian(constrainedDofW, in, jac, motorIn);
 					// Q14: Set the motor index before looking up the previous results.
 					schema->m_motorIndex = i;
@@ -2088,7 +2088,7 @@ namespace NpJacobianBuilder
 
 		hkpJacobian1dBilateralUserTauSchema* schema = reinterpret_cast<hkpJacobian1dBilateralUserTauSchema*>(out.m_jacobianSchemas.val());
 		out.m_jacobianSchemas = schema + 1;
-		hkp1Lin2AngJacobian* jac = &schema->m_jacobian;
+		hkp1Lin2AngJacobian* jac = &schema->m_jac;
 
 		hkVector4f pivotA = baseA.getTranslation();
 		// Q14: Assign the second contact position and copy both axes on construction.
@@ -2182,7 +2182,7 @@ namespace NpJacobianBuilder
 
 		hkpJacobian1dBilateralUserTauSchema* schema = reinterpret_cast<hkpJacobian1dBilateralUserTauSchema*>(out.m_jacobianSchemas.val());
 		out.m_jacobianSchemas = schema + 1;
-		hkp1Lin2AngJacobian* jac = &schema->m_jacobian;
+		hkp1Lin2AngJacobian* jac = &schema->m_jac;
 
 		hkVector4f pivotA = baseA.getTranslation();
 		hkVector4f pivotB = baseB.getTranslation();

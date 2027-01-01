@@ -47,16 +47,16 @@ void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_reserve(void* self, cons
 
 struct State
 {
-    void* unk00;
-    uint32_t unk08;
-    uint32_t unk0C;
+    void* m_elem;
+    uint32_t m_numElems;
+    uint32_t m_hashMod;
 };
 
 State* hkMap_ctor_hkDataObject_Handle_Writer_HandleOps_hkBinaryTagfileWriter(State* self, uint32_t nelem)
 {
-    self->unk0C = 0xffffffff;
-    self->unk00 = 0;
-    self->unk08 = 0;
+    self->m_hashMod = 0xffffffff;
+    self->m_elem = 0;
+    self->m_numElems = 0;
 
     if (nelem != 0)
         hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_reserve(self, &hkContainerHeapAllocator_s_alloc, nelem);
@@ -242,16 +242,16 @@ struct Writer
     uint8_t pad39[0x1f];
     unsigned char m58;
     uint8_t pad59[0xf];
-    hkArray<uint8_t> m68;
-    hkArray<Elem24> m78;
-    unsigned char m88;
+    hkArray<uint8_t> m_bitfieldBuf;
+    hkArray<Elem24> m_details;
+    unsigned char m_listenerCache[0x28];
 };
 
 void Writer_dtor(Writer* apArg1)
 {
-    Writer_ListenerCache_dtor(&apArg1->m88);
-    apArg1->m78.~hkArray();
-    apArg1->m68.~hkArray();
+    Writer_ListenerCache_dtor(apArg1->m_listenerCache);
+    apArg1->m_details.~hkArray();
+    apArg1->m_bitfieldBuf.~hkArray();
     hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_clearAndDeallocate(&apArg1->m58, &hkContainerHeapAllocator_s_alloc);
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&apArg1->m38);
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&apArg1->m20);
@@ -481,13 +481,13 @@ public:
     void removeReference() throw()
     {
         m_refFlags--;
-        if (--m_refCount == 0)
+        if (--m_count == 0)
             delete this;
     }
 
     uint16_t m_refFlags;    // 0x08
     uint16_t pad0a;
-    int m_refCount;         // 0x0c
+    int m_count;         // 0x0c
 };
 
 class hkDataObject
@@ -747,14 +747,14 @@ struct HashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
 HashSlot* hkArrayBase_Writer_ObjectDetails_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -779,14 +779,14 @@ struct HashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(LocalHashSlot*, void*, LocalHashTable*, int, int);
 
 HashSlot* hkArrayBase_Writer_TodoItem_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -962,9 +962,9 @@ struct Entry;
 
 struct Object
 {
-    uint64_t unknown000;
-    uint32_t unknown008;
-    int unknown00c;
+    uint64_t m_elem;
+    uint32_t m_numElems;
+    int m_hashMod;
 };
 
 struct Entry
@@ -979,13 +979,13 @@ void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_clear();
 void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_clearAndDeallocate(Object* object, Entry* alloc)
 {
     hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_clear();
-    if ((object->unknown008 & 0x80000000) == 0)
+    if ((object->m_numElems & 0x80000000) == 0)
     {
-        alloc->blockFree(object->unknown000, (object->unknown00c + 1) * 0x18);
+        alloc->blockFree(object->m_elem, (object->m_hashMod + 1) * 0x18);
     }
-    object->unknown00c = 0xffffffff;
-    object->unknown000 = 0;
-    object->unknown008 = 0;
+    object->m_hashMod = 0xffffffff;
+    object->m_elem = 0;
+    object->m_numElems = 0;
 }
 }   // namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_clearAndDeallocate
 
@@ -1024,23 +1024,23 @@ unsigned char* hkArray<unsigned char, hkContainerTempAllocator>::expandBy(int n)
 
 // @f4 0x1417ea3e0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkDataObject_hkContainerTempAllocator_expandOne {
-struct QwordArray {
-    uint64_t* data;
-    int32_t size;
-    uint32_t flags;
+struct hkArray_hkDataObject_ptr_hkContainerTempAllocator {
+    uint64_t* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint32_t hkContainerTempAllocator_s_alloc;
 
-void hkArrayUtil_reserveMore(void* lockBase, QwordArray* array, uint32_t itemSize);
+void hkArrayUtil_reserveMore(void* lockBase, hkArray_hkDataObject_ptr_hkContainerTempAllocator* array, uint32_t itemSize);
 
-uint64_t* hkArray_hkDataObject_hkContainerTempAllocator_expandOne(QwordArray* array)
+uint64_t* hkArray_hkDataObject_hkContainerTempAllocator_expandOne(hkArray_hkDataObject_ptr_hkContainerTempAllocator* array)
 {
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, array, 8);
 
-    uint64_t* slot = &array->data[array->size];
-    array->size++;
+    uint64_t* slot = &array->m_data[array->m_size];
+    array->m_size++;
     return slot;
 }
 }   // namespace ns_hkArray_hkDataObject_hkContainerTempAllocator_expandOne
@@ -1059,8 +1059,8 @@ extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 // A 24-byte element appended by expandOne.
 struct ObjectDetails
 {
-    uint64_t m_unk00;
-    uint64_t m_unk08;
+    uint64_t handle_p0;
+    uint64_t handle_p1;
     uint64_t m_unk10;
 };
 
@@ -1103,8 +1103,8 @@ extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 // A 24-byte element appended by expandOne.
 struct TodoItem
 {
-    uint64_t m_unk00;
-    uint64_t m_unk08;
+    uint64_t handle_p0;
+    uint64_t handle_p1;
     uint64_t m_unk10;
 };
 
@@ -1137,7 +1137,7 @@ TodoItem* TodoItemArray::hkArray_Writer_TodoItem_hkContainerTempAllocator_expand
 namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_findKey {
 struct Pair {
     hkDataObject_Handle key;
-    int value;
+    int val;
 };
 
 struct Dummy { };
@@ -1353,13 +1353,13 @@ struct hkDataObjectImpl {
 };
 
 struct Object {
-    hkDataObjectImpl* object;
+    hkDataObjectImpl* m_impl;
 };
 
 struct Container {
-    void* unk00;
+    void* m_listener;
     uint8_t getHandle[0x10];
-    Object** valueArray;
+    Object** m_cachedObjects_m_data;
 };
 
 int32_t hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_getWithDefault(void* table, Key* key, int32_t start);
@@ -1367,7 +1367,7 @@ int32_t hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_getWithDefault(void* 
 hkDataObjectImpl** Writer_ListenerCache_getCachedDataObject(Container* container, hkDataObjectImpl** out, hkDataObjectImpl** defaultHolder)
 {
     hkDataObjectImpl* result;
-    if (container->unk00 == 0 || *defaultHolder == 0)
+    if (container->m_listener == 0 || *defaultHolder == 0)
         goto fallback;
     {
         Key key;
@@ -1376,7 +1376,7 @@ hkDataObjectImpl** Writer_ListenerCache_getCachedDataObject(Container* container
         int32_t index = hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_getWithDefault(&container->getHandle, &key, -1);
         if (index == -1)
             goto fallback;
-        result = container->valueArray[index]->object;
+        result = container->m_cachedObjects_m_data[index]->m_impl;
     }
     goto store;
 fallback:
@@ -1430,7 +1430,7 @@ namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_getWithDefault {
 struct HandleMapPair
 {
     hkDataObject_Handle key;
-    int value;
+    int val;
 };
 
 class HandleMap
@@ -1454,7 +1454,7 @@ int HandleMap::hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_getWithDefault
         while (!IsEmpty(m_elem[i].key))
         {
             if (Equal(m_elem[i].key, key))
-                return m_elem[i].value;
+                return m_elem[i].val;
             i = (i + 1) & mask;
         }
     }
@@ -1586,7 +1586,7 @@ public:
     struct Pair
     {
         K key;
-        V value;
+        V val;
     };
     unsigned int insert(hkMemoryAllocator& alloc, K key, V val);
 
@@ -1621,7 +1621,7 @@ unsigned int hkMapBase<hkDataObject_Handle, int, Writer::HandleOps>::insert(hkMe
     }
     m_numElems += isNew;
     m_elem[i].key = key;
-    m_elem[i].value = val;
+    m_elem[i].val = val;
     return isNew;
 }
 }   // namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert
@@ -2064,9 +2064,9 @@ unsigned int Map::hkMap_tryInsert_Writer(hkDataObject_Handle key, int val, hkRes
 namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_tryInsert {
 struct Container
 {
-    uint64_t unk00;
-    uint32_t countAndFlag;
-    uint32_t capacity;
+    uint64_t m_elem;
+    uint32_t m_numElems;
+    uint32_t m_hashMod;
 };
 
 struct GrowContext
@@ -2076,7 +2076,7 @@ struct GrowContext
 
 struct GrowResult
 {
-    uint32_t status;
+    uint32_t m_enum;
 };
 
 struct ValuePair
@@ -2090,13 +2090,13 @@ uint32_t hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(Container* co
 
 uint32_t hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_tryInsert(Container* container, void* alloc, const ValuePair* key, uint32_t val, layout::hkResult* res)
 {
-    int32_t doubled = static_cast<int32_t>(container->countAndFlag & 0x7fffffff) * 2;
-    int32_t capacity = static_cast<int32_t>(container->capacity);
+    int32_t doubled = static_cast<int32_t>(container->m_numElems & 0x7fffffff) * 2;
+    int32_t capacity = static_cast<int32_t>(container->m_hashMod);
 
     if (doubled > capacity)
     {
         GrowContext context;
-        uint32_t status = hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_resizeTable(container, &context, alloc, capacity * 2 + 2)->status;
+        uint32_t status = hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_resizeTable(container, &context, alloc, capacity * 2 + 2)->m_enum;
         res->m_enum = status;
         if (status != 0)
             return 0;
@@ -2332,7 +2332,7 @@ void Writer::writeObjectReal(const hkDataObject& obj) {
 
 // @f4 0x1417ecb80  Havok/common/serialize/tagfile/binary/hkBinaryTagfileWriter.cpp:1057
 namespace ns_Writer_writeObjectTree {
-struct Entry { char pad[20]; int id; };          // 24-byte entries
+struct Entry { char pad[20]; int objectRememberTag; };          // 24-byte entries
 struct hkDataRefCounted {
     virtual ~hkDataRefCounted();
     unsigned short uses;                          // +0x08
@@ -2347,7 +2347,7 @@ struct hkDataWorld {
 };
 struct hkDataClassImpl { virtual void v0(); virtual hkDataWorld* getWorld(); };
 struct hkDataObjectImpl { virtual void v0(); virtual void getHandle(); virtual hkDataClassImpl* getClass(); };
-struct Owner { char pad[120]; Entry* entries; int count; };   // +0x78, +0x80
+struct Owner { char pad[120]; Entry* m_details_m_data; int m_details_m_size; };   // +0x78, +0x80
 
 void hkOArchive_write8u(Owner*, unsigned char);
 __int64 Writer_scanObjectTree(Owner*, hkDataWorld*, hkDataObjectImpl**, int);
@@ -2359,9 +2359,9 @@ int* Writer_writeObjectTree(Owner* self, int* result, hkDataObjectImpl** topObj)
     hkDataWorld* table = (*topObj)->getClass()->getWorld();
     Writer_writeHeader(self);
     Writer_scanObjectTree(self, table, topObj, 0);
-    for (int i = 1; i < self->count; ++i) {
-        Entry* e = &self->entries[i];
-        if (e->id != -1) {
+    for (int i = 1; i < self->m_details_m_size; ++i) {
+        Entry* e = &self->m_details_m_data[i];
+        if (e->objectRememberTag != -1) {
             hkDataRefCounted* ref;
             table->findObject(&ref, e);
             Writer_writeObjectReal(self, &ref);
@@ -2441,7 +2441,7 @@ class Writer {
 public:
     uint8_t pad00[0x58];
     uint8_t m_objectMap[0x20];
-    ObjectDetails* m_rememberedObjects;
+    ObjectDetails* m_details_m_data;
 
     void writeStructReal(const hkDataObject& obj);
 };
@@ -2449,6 +2449,6 @@ public:
 // src: PC_PDB_2019 0x1417ecd30
 void Writer::writeStructReal(const hkDataObject& obj) {
     int idx = hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_getWithDefault(&m_objectMap, obj.getHandle(), -1);
-    Writer_writeMembersCommon(this, obj, m_rememberedObjects[idx]);
+    Writer_writeMembersCommon(this, obj, m_details_m_data[idx]);
 }
 }   // namespace ns_Writer_writeStructReal

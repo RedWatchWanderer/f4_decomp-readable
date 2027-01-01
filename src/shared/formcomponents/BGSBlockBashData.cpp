@@ -15,7 +15,7 @@ namespace ns_BGSBlockBashData_ctor {
 // Reference: saved FNV four-word reset constructor; target named vtable and16-byte zeroed payload independently verified.
 // src: original RTTI ??_7BGSBlockBashData@@6B@. Explicit ABI storage view.
 extern const unsigned char BGSBlockBashData_vftable[];
-struct Fields {void* first;void* second;};
+struct Fields {void* pBlockBashImpactDataSet;void* pAltBlockMaterialType;};
 struct BGSBlockBashData {const void* vtable;Fields fields;BGSBlockBashData* BGSBlockBashData_ctor();};
 BGSBlockBashData* BGSBlockBashData::BGSBlockBashData_ctor(){vtable=BGSBlockBashData_vftable;memset(&fields,0,sizeof(fields));return this;}
 }   // namespace ns_BGSBlockBashData_ctor
@@ -38,14 +38,14 @@ public:
 
     void InitializeDataComponent();
 
-    BGSImpactDataSet* blockBashImpactDataSet;
-    BGSMaterialType* altBlockMaterialType;
+    BGSImpactDataSet* pBlockBashImpactDataSet;
+    BGSMaterialType* pAltBlockMaterialType;
 };
 
 void BGSBlockBashData::InitializeDataComponent()
 {
-    blockBashImpactDataSet = 0;
-    altBlockMaterialType = 0;
+    pBlockBashImpactDataSet = 0;
+    pAltBlockMaterialType = 0;
 }
 }   // namespace ns_BGSBlockBashData_InitializeDataComponent
 
@@ -62,8 +62,8 @@ extern "C" void* TESForm_GetFormByNumericID(uint32_t index);
 
 struct Cls {
     uint8_t unk00[8];
-    void* unk08;
-    void* unk10;
+    void* pBlockBashImpactDataSet;
+    void* pAltBlockMaterialType;
 };
 
 extern "C" void BGSBlockBashData_InitComponent(Cls* self, void* form)
@@ -71,26 +71,26 @@ extern "C" void BGSBlockBashData_InitComponent(Cls* self, void* form)
     if (form == nullptr) {
         return;
     }
-    if (self->unk08 != nullptr) {
-        uint32_t idx = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self->unk08));
+    if (self->pBlockBashImpactDataSet != nullptr) {
+        uint32_t idx = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self->pBlockBashImpactDataSet));
         void* file = TESForm_GetFile(form, -1);
         TESForm_AddCompileIndex(&idx, file);
         void* result = TESForm_GetFormByNumericID(idx);
         if (result != nullptr && *(reinterpret_cast<uint8_t*>(result) + 0x1a) == 0x68) {
-            self->unk08 = result;
+            self->pBlockBashImpactDataSet = result;
         } else {
-            self->unk08 = nullptr;
+            self->pBlockBashImpactDataSet = nullptr;
         }
     }
-    if (self->unk10 != nullptr) {
-        uint32_t idx = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self->unk10));
+    if (self->pAltBlockMaterialType != nullptr) {
+        uint32_t idx = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self->pAltBlockMaterialType));
         void* file = TESForm_GetFile(form, -1);
         TESForm_AddCompileIndex(&idx, file);
         void* result = TESForm_GetFormByNumericID(idx);
         if (result != nullptr && *(reinterpret_cast<uint8_t*>(result) + 0x1a) == 0x66) {
-            self->unk10 = result;
+            self->pAltBlockMaterialType = result;
         } else {
-            self->unk10 = nullptr;
+            self->pAltBlockMaterialType = nullptr;
         }
     }
 }
@@ -103,7 +103,7 @@ class BGSBlockBashData : public BaseFormComponent
 public:
     void CopyComponent(BaseFormComponent* apCopyFC);
 
-    BGSImpactDataSet* bashImpact;
+    BGSImpactDataSet* pBlockBashImpactDataSet;
     BGSSoundDescriptorForm* blockSound;
 };
 
@@ -111,7 +111,7 @@ void BGSBlockBashData::CopyComponent(BaseFormComponent* apCopyFC)
 {
     if (const BGSBlockBashData* pcopy = dynamic_cast<BGSBlockBashData*>(apCopyFC))
     {
-        bashImpact = pcopy->bashImpact;
+        pBlockBashImpactDataSet = pcopy->pBlockBashImpactDataSet;
         blockSound = pcopy->blockSound;
     }
 }
@@ -173,7 +173,7 @@ class TESForm
 {
 public:
     unsigned char pad00[0x1a];
-    unsigned char formType;
+    unsigned char cFormType;
 };
 
 struct SourceSettings
@@ -192,7 +192,7 @@ public:
 
 inline SourceSettings* GetSourceSettings(SourceForm* a_source)
 {
-    unsigned int formType = a_source->formType;
+    unsigned int formType = a_source->cFormType;
     switch (formType) {
     case 0x1d:
         return &a_source->typeSettings1D;
@@ -228,7 +228,7 @@ public:
 void TBO_InstanceData::BGSBlockBashData_ModBlockBashImpactData(TESForm** arMod, SourceForm* apObj)
 {
     TESForm* form = *arMod;
-    if (!form || form->formType != 0x68) {
+    if (!form || form->cFormType != 0x68) {
         form = 0;
     }
     BGSBlockBashData* pbbdata = GetData();

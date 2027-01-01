@@ -8,7 +8,7 @@ class BSFixedString
 public:
     BSFixedString(const char* text);
     ~BSFixedString();
-    const char* data;
+    const char* pData;
 };
 extern const void* BSCompanionDirectListener_vftable[];
 extern unsigned int iSocketAcceptTimeoutMs_uValue_str;

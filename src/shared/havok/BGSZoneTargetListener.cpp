@@ -62,13 +62,13 @@ struct TargetEntry {
 struct ZoneEntry {
     void* vtable;
     uint64_t unk08[3];
-    TargetEntry* head;
+    TargetEntry* pTargets;
 };
 
 extern "C" void ZoneEntry_dtor(ZoneEntry* self)
 {
     self->vtable = &ZoneEntry_vftable;
-    TargetEntry* node = self->head;
+    TargetEntry* node = self->pTargets;
     if (node != nullptr) {
         do {
             void** vt = node->vtable;
@@ -78,7 +78,7 @@ extern "C" void ZoneEntry_dtor(ZoneEntry* self)
             node = next;
         } while (node != nullptr);
     }
-    self->head = nullptr;
+    self->pTargets = nullptr;
     self->vtable = &bhkTTNode_vftable;
 }
 }   // namespace ns_ZoneEntry_dtor
@@ -632,7 +632,7 @@ public:
     virtual ~ZoneEntry();
 
     uint8_t m_pad008[8];
-    ZoneEntry* m_pNext;    // +0x10
+    ZoneEntry* pNext;    // +0x10
     uint8_t m_pad018[8];
     TargetEntry* m_pTargets;      // +0x20
 };
@@ -658,17 +658,17 @@ void BGSZoneTargetListener::RemoveZoneEntry(ZoneEntry* apZone)
     ZoneEntry* pHead = pZones;
     if (apZone == pHead)
     {
-        pHead = apZone->m_pNext;
+        pHead = apZone->pNext;
     }
     else
     {
         ZoneEntry* pNode = pHead;
         ZoneEntry* pNext = 0;
-        while (pNode && apZone != (pNext = pNode->m_pNext))
+        while (pNode && apZone != (pNext = pNode->pNext))
             pNode = pNext;
 
         if (pNode)
-            pNode->m_pNext = pNext->m_pNext;
+            pNode->pNext = pNext->pNext;
     }
 
     pZones = pHead;
@@ -773,10 +773,10 @@ namespace ns_BGSZoneTargetListener_lambda_8aece887_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -786,10 +786,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BGSZoneTargetListener_lambda_8aece887_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -862,7 +862,7 @@ uint64_t BSPrecisionTimer_GetTimer();   // BSPrecisionTimer::GetTimer
 
 struct hknpBodyId
 {
-	uint32_t value;
+	uint32_t m_value;
 };
 
 template <unsigned long N, unsigned long M>
@@ -880,7 +880,7 @@ template <class T>
 class bhkTTNode
 {
 public:
-	bhkTTNode(hknpBodyId k, T v) throw() : pad08(0), pad10(0), key(k.value), value(v) {}
+	bhkTTNode(hknpBodyId k, T v) throw() : pad08(0), pad10(0), key(k.m_value), value(v) {}
 	virtual ~bhkTTNode() throw();
 
 	uint32_t pad08;
@@ -1016,20 +1016,20 @@ class BGSZoneTargetListener
 public:
     virtual ~BGSZoneTargetListener()
     {
-        ZoneEntry* link = targets;
+        ZoneEntry* link = pZones;
         while (link)
         {
             ZoneEntry* next = link->pNext;
             delete link;
             link = next;
         }
-        targets = 0;
+        pZones = 0;
     }
 
     BGSZoneTargetListener* BGSZoneTargetListener_scalar_deleting_dtor(uint32_t deleteFlags);
 
 private:
-    ZoneEntry* targets;
+    ZoneEntry* pZones;
 };
 
 BGSZoneTargetListener* BGSZoneTargetListener::BGSZoneTargetListener_scalar_deleting_dtor(uint32_t deleteFlags)
@@ -1256,7 +1256,7 @@ class TargetEntry;
 
 struct hknpBodyId
 {
-	uint32_t value;
+	uint32_t m_value;
 };
 
 template <unsigned long N, unsigned long M>
@@ -1274,7 +1274,7 @@ template <class T>
 class bhkTTNode
 {
 public:
-	bhkTTNode(hknpBodyId k, T v) throw() : pad08(0), pad10(0), key(k.value), value(v) {}
+	bhkTTNode(hknpBodyId k, T v) throw() : pad08(0), pad10(0), key(k.m_value), value(v) {}
 	virtual ~bhkTTNode() throw();
 
 	uint32_t pad08;
@@ -1334,38 +1334,38 @@ struct BSTreeNode {
     uint64_t unk00;
     uint64_t unk08;
     BSTreeNode* left;
-    uint32_t key;
-    uint32_t unk1c;
+    uint32_t BodyId;
+    uint32_t hRef;
 };
 
 BSTreeNode* bhkTTNode_GetEntry(BSTreeNode* node, int aBodyId) {
-    while (node != 0 && node->key != aBodyId)
+    while (node != 0 && node->BodyId != aBodyId)
         node = node->left;
     return node;
 }
 
 // @f4 0x140630880  shared/havok/BGSZoneTargetListener.h:69
 namespace ns_TargetEntry_GetTargetEntry {
-struct TargetHandle
+struct BSPointerHandle_TESObjectREFR
 {
-    uint32_t handle;
+    uint32_t iBits;
 };
 
 struct TargetEntry
 {
     uint64_t unk00, unk08;
-    TargetEntry* next;
-    uint32_t BodyId_m_value;
-    uint32_t handle;
-    TargetEntry* GetTargetEntry(TargetHandle* ahTarget);
+    TargetEntry* pNext;
+    uint32_t BodyId;
+    uint32_t hRef;
+    TargetEntry* GetTargetEntry(BSPointerHandle_TESObjectREFR* ahTarget);
 };
 
-TargetEntry* TargetEntry::GetTargetEntry(TargetHandle* ahTarget)
+TargetEntry* TargetEntry::GetTargetEntry(BSPointerHandle_TESObjectREFR* ahTarget)
 {
-    TargetHandle target = *ahTarget;
+    BSPointerHandle_TESObjectREFR target = *ahTarget;
     TargetEntry* result = this;
-    while (result != 0 && result->handle != target.handle)
-        result = result->next;
+    while (result != 0 && result->hRef != target.iBits)
+        result = result->pNext;
     return result;
 }
 }   // namespace ns_TargetEntry_GetTargetEntry
@@ -1373,29 +1373,29 @@ TargetEntry* TargetEntry::GetTargetEntry(TargetHandle* ahTarget)
 // @f4 0x1406308a0  shared/havok/BGSZoneTargetListener.h:147
 struct Key
 {
-    unsigned int value;
+    unsigned int iBits;
 };
 
 struct Entry
 {
     unsigned char data[0x10];
-    Entry* next;
-    unsigned int flags;
-    Key key;
+    Entry* pNext;
+    unsigned int BodyId;
+    Key hRef;
 };
 
 struct EntryList
 {
     unsigned char data[0x20];
-    Entry* first;
+    Entry* pTargets;
 };
 
 extern "C" Entry* ZoneEntry_GetTargetEntry(const EntryList* list, const Key& ahTarget)
 {
     const Key target = ahTarget;
-    Entry* entry = list->first;
-    while (entry && entry->key.value != target.value)
-        entry = entry->next;
+    Entry* entry = list->pTargets;
+    while (entry && entry->hRef.iBits != target.iBits)
+        entry = entry->pNext;
     return entry;
 }
 
@@ -1404,15 +1404,15 @@ extern "C" Entry* ZoneEntry_GetTargetEntry(const EntryList* list, const Key& ahT
 struct ZoneEntry_GetZoneEntry_hknpBodyId_Node
 {
     uint8_t             unk00[0x10];
-    ZoneEntry_GetZoneEntry_hknpBodyId_Node* next; // 0x10
-    int32_t             id;   // 0x18
+    ZoneEntry_GetZoneEntry_hknpBodyId_Node* pNext; // 0x10
+    int32_t             BodyId;   // 0x18
 };
 
 ZoneEntry_GetZoneEntry_hknpBodyId_Node* ZoneEntry_GetZoneEntry_hknpBodyId(ZoneEntry_GetZoneEntry_hknpBodyId_Node* node, int32_t aZoneBodyId)
 {
-    for (; node; node = node->next)
+    for (; node; node = node->pNext)
     {
-        if (node->id == aZoneBodyId)
+        if (node->BodyId == aZoneBodyId)
             break;
     }
     return node;
@@ -1428,18 +1428,18 @@ struct Handle {
     uint32_t value;  // 00
 };
 
-struct Object {
+struct bhkTTNode {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint32_t handle;  // 18
+    uint64_t pNext;  // 10
+    uint32_t BodyId;  // 18
 
     Handle bhkTTNode_QBodyId();
 };
 
-Handle Object::bhkTTNode_QBodyId()
+Handle bhkTTNode::bhkTTNode_QBodyId()
 {
-    return Handle(handle);
+    return Handle(BodyId);
 }
 }   // namespace ns_bhkTTNode_QBodyId
 
@@ -1498,26 +1498,26 @@ ZoneEntry* BGSZoneTargetListener::QZoneEntryList() {
 // @f4 0x140630930  bshavok/bhkttnode.h:65
 namespace ns_bhkTTNode_RemoveFromList {
 // A linked list node.  src: reasoned name
-struct Node
+struct bhkTTNode
 {
     char pad000[0x10];
-    Node* m_p10;  // 0x10
+    bhkTTNode* pNext;  // 0x10
 };
 
 // Unlinks the node from the list and returns the list head.
 // src: reasoned name
-void* bhkTTNode_RemoveFromList(Node* self, Node* apHead)
+void* bhkTTNode_RemoveFromList(bhkTTNode* self, bhkTTNode* apHead)
 {
     if (self == apHead)
-        return self->m_p10;
+        return self->pNext;
 
-    Node* pprev = apHead;
+    bhkTTNode* pprev = apHead;
     while (pprev != NULL)
     {
-        Node* pnext = pprev->m_p10;
+        bhkTTNode* pnext = pprev->pNext;
         if (self == pnext)
         {
-            pprev->m_p10 = pnext->m_p10;
+            pprev->pNext = pnext->pNext;
             break;
         }
         pprev = pnext;
@@ -1629,19 +1629,19 @@ void ZoneEntry::Run()
 
 // @f4 0x140630a30  bshavok/bhkttnode.h:51
 namespace ns_bhkTTNode_SetFlags {
-struct Record
+struct bhkTTNode
 {
     unsigned __int64 field00;
-    unsigned int flags;
+    unsigned int uiFlags;
 };
 
 // src: reasoned - sets or clears the supplied mask in the record's flags.
-void UpdateFlagMask(Record* record, unsigned int auiFlags, bool abTF)
+void UpdateFlagMask(bhkTTNode* record, unsigned int auiFlags, bool abTF)
 {
     if (abTF)
-        record->flags |= auiFlags;
+        record->uiFlags |= auiFlags;
     else
-        record->flags &= ~auiFlags;
+        record->uiFlags &= ~auiFlags;
 }
 }   // namespace ns_bhkTTNode_SetFlags
 
@@ -1649,22 +1649,22 @@ void UpdateFlagMask(Record* record, unsigned int auiFlags, bool abTF)
 // Stand-in for the owner class until include/ defines it.
 struct Owner {
     uint8_t unknown0[64];
-    int value;
+    int eMaterialAtHit;
 };
 
 // Stores the incoming value into the object's field.
-void TargetEntry_SetMaterialAtHit(Owner* p, int aeMat) { p->value = aeMat; }
+void TargetEntry_SetMaterialAtHit(Owner* p, int aeMat) { p->eMaterialAtHit = aeMat; }
 
 // @f4 0x140630a50  bshavok/bhkttnode.h:45
 namespace ns_bhkTTNode_SetNext {
-struct UnkObject {
+struct bhkTTNode {
     uint64_t unk00;
     uint64_t unk08;
-    void* unk10;
+    void* pNext;
 };
 
-void bhkTTNode_SetNext(UnkObject* self, void* apNode) {
-    self->unk10 = apNode;
+void bhkTTNode_SetNext(bhkTTNode* self, void* apNode) {
+    self->pNext = apNode;
 }
 }   // namespace ns_bhkTTNode_SetNext
 
@@ -1676,12 +1676,12 @@ struct TargetEntry
     unsigned __int64 unk08;
     unsigned __int64 pNext;
     unsigned __int64 unk18;
-    __m128 value;
+    __m128 PositionAtHit;
     void SetPositionAtHit(const __m128* source);
 };
 void TargetEntry::SetPositionAtHit(const __m128* arPos)
 {
-    value = *arPos;
+    PositionAtHit = *arPos;
 }
 }   // namespace ns_TargetEntry_SetPositionAtHit
 
@@ -1695,12 +1695,12 @@ struct TargetEntry
     unsigned __int64 unk18;
     unsigned __int64 unk20;
     unsigned __int64 unk28;
-    __m128 value;
+    __m128 VelocityAtHit;
     void SetVelocityAtHit(const __m128* source);
 };
 void TargetEntry::SetVelocityAtHit(const __m128* arVel)
 {
-    value = *arVel;
+    VelocityAtHit = *arVel;
 }
 }   // namespace ns_TargetEntry_SetVelocityAtHit
 

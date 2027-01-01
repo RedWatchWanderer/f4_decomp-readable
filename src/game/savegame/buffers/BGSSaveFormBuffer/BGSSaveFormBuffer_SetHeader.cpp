@@ -23,9 +23,9 @@ class BGSSaveLoadFormHeader
 public:
     BGSNumericIDIndex NumericIDIndex;
     uint8_t unknown001[2];
-    BGSChangeFlags ChangeFlags;
+    BGSChangeFlags iChangeFlags;
     BGSSaveLoadFormInfo FormInfo;
-    uint8_t Version;
+    uint8_t cVersion;
 };
 
 
@@ -44,7 +44,7 @@ public:
 void BGSSaveFormBuffer::SetHeader(unsigned int aiFormID, BGSChangeFlags aiChangeFlags, ENUM_FORM_ID aeFormType, uint8_t acVersion)
 {
     Header.NumericIDIndex.SetNumericID(aiFormID);
-    Header.ChangeFlags = aiChangeFlags;
+    Header.iChangeFlags = aiChangeFlags;
     Header.FormInfo.SetFormType(aeFormType);
-    Header.Version = acVersion;
+    Header.cVersion = acVersion;
 }

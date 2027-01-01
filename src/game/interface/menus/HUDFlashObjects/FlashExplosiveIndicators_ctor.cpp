@@ -230,10 +230,10 @@ public:
     {
         DisplayObjectInit();
 
-        Scaleform::GFx::Value::DisplayInfo DisplayInfo;   // name is a guess
-        BSFixedStringCS SymbolName;                       // AttachMovie symbol; name is a guess
-        BSFixedStringCS InstanceName;                     // AttachMovie instance name; name is a guess
-        int iDepth;                                       // AttachMovie depth; name is a guess
+        Scaleform::GFx::Value::DisplayInfo initDisplayInfo;   // name is a guess
+        BSFixedStringCS symbolName;                       // AttachMovie symbol; name is a guess
+        BSFixedStringCS instanceName;                     // AttachMovie instance name; name is a guess
+        int depth;                                       // AttachMovie depth; name is a guess
         Scaleform::ArrayLH<Scaleform::GFx::MemberValue> InitialMembers;  // AttachMovie initial members; name is a guess
     };
 
@@ -350,17 +350,17 @@ FlashExplosiveIndicators::FlashExplosiveIndicators(const Scaleform::GFx::Value& 
     SetDisplayWarningColor(true);
 
     DisplayObjectInit SubObjectsInit;
-    SubObjectsInit.SymbolName << "ExplosiveIndicator";
-    SubObjectsInit.DisplayInfo.usSetFlags |= Scaleform::GFx::Value::DisplayInfo::FlagAlpha;
-    SubObjectsInit.DisplayInfo.dAlpha = 100.0;
-    SubObjectsInit.DisplayInfo.usSetFlags |= Scaleform::GFx::Value::DisplayInfo::FlagVisible;
-    SubObjectsInit.DisplayInfo.bVisible = false;
-    SubObjectsInit.DisplayInfo.usSetFlags |= Scaleform::GFx::Value::DisplayInfo::FlagRotation;
-    SubObjectsInit.DisplayInfo.dRotation = 0.0;
-    SubObjectsInit.DisplayInfo.usSetFlags |= Scaleform::GFx::Value::DisplayInfo::FlagPosX;
-    SubObjectsInit.DisplayInfo.dPosX = 0.0;
-    SubObjectsInit.DisplayInfo.usSetFlags |= Scaleform::GFx::Value::DisplayInfo::FlagPosY;
-    SubObjectsInit.DisplayInfo.dPosY = 0.0;
+    SubObjectsInit.symbolName << "ExplosiveIndicator";
+    SubObjectsInit.initDisplayInfo.usSetFlags |= Scaleform::GFx::Value::DisplayInfo::FlagAlpha;
+    SubObjectsInit.initDisplayInfo.dAlpha = 100.0;
+    SubObjectsInit.initDisplayInfo.usSetFlags |= Scaleform::GFx::Value::DisplayInfo::FlagVisible;
+    SubObjectsInit.initDisplayInfo.bVisible = false;
+    SubObjectsInit.initDisplayInfo.usSetFlags |= Scaleform::GFx::Value::DisplayInfo::FlagRotation;
+    SubObjectsInit.initDisplayInfo.dRotation = 0.0;
+    SubObjectsInit.initDisplayInfo.usSetFlags |= Scaleform::GFx::Value::DisplayInfo::FlagPosX;
+    SubObjectsInit.initDisplayInfo.dPosX = 0.0;
+    SubObjectsInit.initDisplayInfo.usSetFlags |= Scaleform::GFx::Value::DisplayInfo::FlagPosY;
+    SubObjectsInit.initDisplayInfo.dPosY = 0.0;
     for (uint32_t i = 0; i < HUDNamespace_iMaxExplosiveIndicators.uValue.u; ++i)
         ShaderFXObjectsA.Add(&AddChild(ExplosiveIndicatorsA, SubObjectsInit));
 }

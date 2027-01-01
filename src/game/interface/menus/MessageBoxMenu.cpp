@@ -27,8 +27,8 @@
 // src: modding community (BSReadWriteLock)
 struct BSReadWriteLock
 {
-    volatile uint32_t writerThread;  // 00
-    volatile uint32_t lockCount;     // 04
+    volatile uint32_t uiWriterThread;  // 00
+    volatile uint32_t uiLock;     // 04
 };
 
 BSReadWriteLock* BSReadWriteLock_ctor(BSReadWriteLock* a_lock);        // BSReadWriteLock ctor
@@ -130,8 +130,8 @@ struct BSReadWriteLock
     void BSReadWriteLock_LockForRead() throw();     // LockForWrite
     void BSReadWriteLock_UnlockRead() throw();     // UnlockWrite
 
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
+    uint32_t uiWriterThread;
+    volatile uint32_t uiLock;
 };
 
 struct BSAutoWriteLock
@@ -146,14 +146,14 @@ struct BSAutoWriteLock
     BSReadWriteLock* lock;
 };
 
-struct Global
+struct TES
 {
     char pad00[0xc5];
-    uint8_t flagA;     // 0xc5
-    uint8_t flagB;     // 0xc6
+    uint8_t bRunningCellTests;     // 0xc5
+    uint8_t bRunningCellTests2;     // 0xc6
 };
 
-extern Global* tes_2;
+extern TES* tes_2;
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 struct MessageMenuManager
@@ -171,8 +171,8 @@ struct MessageMenuManager
 bool MessageMenuManager::MessageMenuManager_CanShowMessage(int aWarningContext)
 {
     BSAutoWriteLock guard(&MessageRWLock);
-    Global* tes = tes_2;
-    if (tes && !tes->flagA && !tes->flagB)
+    TES* tes = tes_2;
+    if (tes && !tes->bRunningCellTests && !tes->bRunningCellTests2)
         return true;
     if (BSTSingletonSDMBase_pinstanceS_UIMessageQueue && (MessagesA_iSize < 0x14 || aWarningContext == WARN_INGAME_MESSAGE) && aWarningContext != MAX_WARNING_TYPES && !flags[aWarningContext])
         return true;
@@ -191,7 +191,7 @@ extern SelectionState* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 
 struct MessageMenuManager {
     uint8_t selectionContext[0x2c];
-    bool marked[34];
+    bool DisabledWarningsA[34];
 
     void MessageMenuManager_DisableCurrentWarningContext();
 };
@@ -199,7 +199,7 @@ struct MessageMenuManager {
 void MessageMenuManager::MessageMenuManager_DisableCurrentWarningContext() {
     const int32_t index = BSTSingletonSDMBase_pinstanceS_MessageMenuManager->activeIndex;
     if (index != 34) {
-        marked[index] = true;
+        DisabledWarningsA[index] = true;
     }
 }
 }   // namespace ns_MessageMenuManager_DisableCurrentWarningContext
@@ -272,23 +272,23 @@ struct MessageMenuManager
     MessageBoxData* MessageMenuManager_GetNextMessage();
 
     uint32_t unk00;
-    BSSpinLock lock;
-    EventArray events;
+    BSSpinLock MessageRWLock;
+    EventArray MessagesA;
     uint32_t CurrentWarningContext;
-    bool discarded[0x22];
+    bool DisabledWarningsA[0x22];
 };
 
 // Pops queued events until one whose type is not discarded; discarded ones are deleted.
 MessageBoxData* MessageMenuManager::MessageMenuManager_GetNextMessage()
 {
-    SpinLockScope scope = { &lock };
+    SpinLockScope scope = { &MessageRWLock };
     BSReadWriteLock_LockForWrite(scope.lock);
     MessageBoxData* item = 0;
-    while (!item && events.size != 0) {
-        item = events.PopBack();
+    while (!item && MessagesA.size != 0) {
+        item = MessagesA.PopBack();
         if (item) {
             int32_t kind = item->_WarningContext;
-            if (kind != 0x22 && discarded[kind]) {
+            if (kind != 0x22 && DisabledWarningsA[kind]) {
                 delete item;
                 item = 0;
             }
@@ -538,15 +538,15 @@ uint32_t MenuInvalidationSink::MessageBoxMenu_ProcessEvent(const MenuModeChangeE
 struct nsMessageBoxMenu_MessageDataCompare_Item
 {
     uint8_t unk00[0x60];
-    int32_t order; // 0x60
+    int32_t eMenuDepth; // 0x60
 };
 
 // Reasoned: three-way comparison by order (0x60).
 int32_t nsMessageBoxMenu_MessageDataCompare(const nsMessageBoxMenu_MessageDataCompare_Item* apMenu1, const nsMessageBoxMenu_MessageDataCompare_Item* apMenu2)
 {
-    if (apMenu1->order > apMenu2->order)
+    if (apMenu1->eMenuDepth > apMenu2->eMenuDepth)
         return 1;
-    return apMenu2->order > apMenu1->order ? -1 : 0;
+    return apMenu2->eMenuDepth > apMenu1->eMenuDepth ? -1 : 0;
 }
 
 // @f4 0x1412ae750  game/interface/menus/MessageBoxMenu.cpp:393
@@ -844,26 +844,26 @@ namespace ns_FindFirstGreaterEqualSorted_MessageBoxData {
 
 class BGSSaveLoadFileEntry;
 
-struct LocalBSTArray {
-    BGSSaveLoadFileEntry** data;
-    uint32_t capacity;
+struct BSTArray_MessageBoxData_ptr {
+    BGSSaveLoadFileEntry** pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad0c;
-    uint32_t size;
+    uint32_t iSize;
 
-    BGSSaveLoadFileEntry* const& operator[](uint32_t auiIndex) const { return data[auiIndex]; }
+    BGSSaveLoadFileEntry* const& operator[](uint32_t auiIndex) const { return pBuffer[auiIndex]; }
 };
 
 // Binary search of a sorted array with a three-way comparison (value against element): the index of an equal
 // element, else the index where the value would be inserted.
-unsigned int FindFirstGreaterEqualSorted_MessageBoxData(const LocalBSTArray& arArray, BGSSaveLoadFileEntry* const& arValue,
+unsigned int FindFirstGreaterEqualSorted_MessageBoxData(const BSTArray_MessageBoxData_ptr& arArray, BGSSaveLoadFileEntry* const& arValue,
                            int (&arFunctor)(BGSSaveLoadFileEntry*, BGSSaveLoadFileEntry*))
 {
     int iFound = -1;
     int iLow = 0;
-    if (arArray.size == 0) {
+    if (arArray.iSize == 0) {
         iFound = iLow;
     } else {
-        int iHigh = static_cast<int>(arArray.size) - 1;
+        int iHigh = static_cast<int>(arArray.iSize) - 1;
         while (iLow <= iHigh && iFound == -1) {
             const int iMid = ((iHigh - iLow) >> 1) + iLow;
             const int iResult = arFunctor(arValue, arArray[iMid]);
@@ -1002,35 +1002,35 @@ struct BSGFxShaderFXTarget
 };
 
 // A pointer that owns a reference.  src: reasoned name
-struct RefPtr
+struct std_unique_ptr_BSGFxShaderFXTarget
 {
-    BSGFxShaderFXTarget* m_pObject;
+    BSGFxShaderFXTarget* _Myptr;
 
-    RefPtr(BSGFxShaderFXTarget* p = NULL) : m_pObject(p) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* p = NULL) : _Myptr(p) {}
 
-    RefPtr& operator=(const RefPtr& rhs)
+    std_unique_ptr_BSGFxShaderFXTarget& operator=(const std_unique_ptr_BSGFxShaderFXTarget& rhs)
     {
         if (this != &rhs)
         {
-            BSGFxShaderFXTarget* p = rhs.m_pObject;
-            if (p != m_pObject)
+            BSGFxShaderFXTarget* p = rhs._Myptr;
+            if (p != _Myptr)
             {
-                if (m_pObject)
-                    m_pObject->m_pVtable[0](m_pObject, 1);
-                m_pObject = p;
+                if (_Myptr)
+                    _Myptr->m_pVtable[0](_Myptr, 1);
+                _Myptr = p;
             }
         }
         else
         {
-            if (rhs.m_pObject)
-                rhs.m_pObject->m_pVtable[0](rhs.m_pObject, 1);
+            if (rhs._Myptr)
+                rhs._Myptr->m_pVtable[0](rhs._Myptr, 1);
         }
         return *this;
     }
 };
 
 // src: reasoned name — creates the object and stores it in the pointer.
-void BSGFxObject_make_unique_ptr_MessageBoxMenu(RefPtr* self, void* arParam1)
+void BSGFxObject_make_unique_ptr_MessageBoxMenu(std_unique_ptr_BSGFxShaderFXTarget* self, void* arParam1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1041,7 +1041,7 @@ void BSGFxObject_make_unique_ptr_MessageBoxMenu(RefPtr* self, void* arParam1)
     else
         object = NULL;
 
-    RefPtr temp(object);
+    std_unique_ptr_BSGFxShaderFXTarget temp(object);
     *self = temp;
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_MessageBoxMenu
@@ -1110,39 +1110,39 @@ struct ButtonList {
 };
 
 
-struct SmartRef {
-    RefObject* object;
+struct BSTSmartPointer_IMessageBoxCallback {
+    RefObject* pPtr;
 };
 
 class MessageBoxData : public UIDataBase_UIMessage_ctor
 {
 public:
     MessageBoxData(const BSStringT* title, const BSStringT* message, const ButtonList* buttons,
-        const SmartRef& callback, int a, int b, uint8_t c, uint8_t d) throw();
+        const BSTSmartPointer_IMessageBoxCallback& callback, int a, int b, uint8_t c, uint8_t d) throw();
     virtual ~MessageBoxData() throw();
 
-    BSStringT title;      // 0x18
-    BSStringT message;    // 0x28
-    ButtonList buttons;   // 0x38
-    int a;                          // 0x50
-    SmartRef callback;    // 0x58
-    int b;                          // 0x60
-    uint8_t c;                      // 0x64
-    uint8_t d;                      // 0x65
+    BSStringT strHeaderText;      // 0x18
+    BSStringT strBodyText;    // 0x28
+    ButtonList kButtonText;   // 0x38
+    int _WarningContext;                          // 0x50
+    BSTSmartPointer_IMessageBoxCallback pCallback;    // 0x58
+    int eMenuDepth;                          // 0x60
+    uint8_t bModal;                      // 0x64
+    uint8_t bEnsureUnique;                      // 0x65
 };
 
 MessageBoxData::MessageBoxData(const BSStringT* arHeader, const BSStringT* arBody,
-    const ButtonList* arButtonText, const SmartRef& arCallback, int aWarningContext, int aeDepth, uint8_t abModal, uint8_t abEnsureUnique) throw()
-    : title(arHeader), message(arBody)
+    const ButtonList* arButtonText, const BSTSmartPointer_IMessageBoxCallback& arCallback, int aWarningContext, int aeDepth, uint8_t abModal, uint8_t abEnsureUnique) throw()
+    : strHeaderText(arHeader), strBodyText(arBody)
 {
-    buttons.BSTArray_ctor_MessageBoxMenu(arButtonText);
-    a = aWarningContext;
-    callback.object = arCallback.object;
-    if (arCallback.object)
-        _InterlockedIncrement(&arCallback.object->refCount);
-    b = aeDepth;
-    c = abModal;
-    d = abEnsureUnique;
+    kButtonText.BSTArray_ctor_MessageBoxMenu(arButtonText);
+    _WarningContext = aWarningContext;
+    pCallback.pPtr = arCallback.pPtr;
+    if (arCallback.pPtr)
+        _InterlockedIncrement(&arCallback.pPtr->refCount);
+    eMenuDepth = aeDepth;
+    bModal = abModal;
+    bEnsureUnique = abEnsureUnique;
 }
 }   // namespace ns_MessageBoxData_ctor
 
@@ -1207,7 +1207,7 @@ extern void UIMessage_dtor(void* thisPtr);                                    //
 
 struct IMessageBoxCallback {
     virtual ~IMessageBoxCallback();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 template <class T>
@@ -1215,19 +1215,19 @@ struct BSTSmartPointer {
     T* pPtr;
 };
 
-struct BSString {
+struct BSStringT_char_1 {
     char* pString;
-    uint16_t length;
-    uint16_t maxLength;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 };
 
 struct MessageBoxData {
     const void* vtable;                                                      // 0x00
     char pad08[0x10];                                                        // 0x08
-    BSString strHeaderText;                                                  // 0x18
-    BSString strBodyText;                                                    // 0x28
+    BSStringT_char_1 strHeaderText;                                                  // 0x18
+    BSStringT_char_1 strBodyText;                                                    // 0x28
     char kButtonText[0x18];                                                  // 0x38
-    uint32_t warningContext;                                                 // 0x50
+    uint32_t _WarningContext;                                                 // 0x50
     BSTSmartPointer<IMessageBoxCallback> pCallback;                          // 0x58
 };
 
@@ -1235,7 +1235,7 @@ struct MessageBoxData {
 void MessageBoxData_dtor(MessageBoxData* thisPtr)
 {
     IMessageBoxCallback* callback = thisPtr->pCallback.pPtr;
-    if (callback != nullptr && _InterlockedDecrement(&callback->refCount) == 0) {
+    if (callback != nullptr && _InterlockedDecrement(&callback->uiRefCount) == 0) {
         delete callback;
     }
 
@@ -1268,12 +1268,12 @@ void MessageBoxData_dtor(MessageBoxData* thisPtr)
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
     virtual ~RefCounted();
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // NiPointer / BSTSmartPointer.
 struct SmartPointer {
-    RefCounted* object;
+    RefCounted* pPtr;
 
     SmartPointer* BSTSmartPointer_operator_assign_IMessageBoxCallback(const SmartPointer& other);
 };
@@ -1281,16 +1281,16 @@ struct SmartPointer {
 // operator=: take a reference to the other pointer's object and release the old one.
 SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_IMessageBoxCallback(const SmartPointer& other)
 {
-    RefCounted* newObject = other.object;
-    RefCounted* oldObject = object;
+    RefCounted* newObject = other.pPtr;
+    RefCounted* oldObject = pPtr;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
         {
-            _InterlockedIncrement(&newObject->refCount);
+            _InterlockedIncrement(&newObject->uiRefCount);
         }
-        object = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
+        pPtr = newObject;
+        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
             delete oldObject;
         }

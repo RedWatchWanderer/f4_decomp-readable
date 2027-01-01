@@ -43,8 +43,8 @@ struct hknpBroadPhaseConfig
 {
     struct Layer
     {
-        uint32_t volatile m_collisionFilterInfo;
-        uint8_t volatile m_enabled;
+        uint32_t volatile m_collideWithLayerMask;
+        uint8_t volatile m_isVolatile;
     };
 
     void* volatile vftable;
@@ -62,15 +62,15 @@ hknpDefaultBroadPhaseConfig* hknpDefaultBroadPhaseConfig::hknpDefaultBroadPhaseC
 {
     m_memSizeAndFlags = 0xffff0001u;
     vftable = hknpDefaultBroadPhaseConfig_vftable;
-    m_layers[3].m_collisionFilterInfo = 1u;
-    m_layers[3].m_enabled = (uint8_t)0;
-    m_layers[0].m_collisionFilterInfo = 1u;
-    m_layers[0].m_enabled = (uint8_t)1;
-    m_layers[2].m_collisionFilterInfo = 1u;
-    m_layers[2].m_enabled = (uint8_t)0;
-    m_layers[1].m_collisionFilterInfo = 0u;
+    m_layers[3].m_collideWithLayerMask = 1u;
+    m_layers[3].m_isVolatile = (uint8_t)0;
+    m_layers[0].m_collideWithLayerMask = 1u;
+    m_layers[0].m_isVolatile = (uint8_t)1;
+    m_layers[2].m_collideWithLayerMask = 1u;
+    m_layers[2].m_isVolatile = (uint8_t)0;
+    m_layers[1].m_collideWithLayerMask = 0u;
     hknpDefaultBroadPhaseConfig* result = this;
-    m_layers[1].m_enabled = (uint8_t)1;
+    m_layers[1].m_isVolatile = (uint8_t)1;
     return result;
 }
 }   // namespace ns_hknpDefaultBroadPhaseConfig_ctor_hknpBroadPhaseConfig
@@ -106,7 +106,7 @@ uint64_t* hknpDefaultBroadPhaseConfig_getLayer(uint64_t* base, uint8_t index)
 struct TableEntry
 {
     uint8_t unk00[0x40];
-    uint32_t flags;
+    uint32_t m_flags;
     uint8_t unk44[0x4c];
 };
 
@@ -115,7 +115,7 @@ void hknpDefaultBroadPhaseConfig_getLayerIndices(void* context, const uint32_t* 
     for (int64_t i = 0; i < count; ++i)
     {
         uint32_t index = *indices;
-        uint32_t flags = table[index].flags;
+        uint32_t flags = table[index].m_flags;
         if (flags & 0x100)
             *output = 1;
         else if (flags & 8)

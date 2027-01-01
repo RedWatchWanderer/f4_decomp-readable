@@ -7,17 +7,17 @@ class TESFile {
 public:
     bool NextChunk();
     char header[0x2b8];
-    unsigned chunkSize;
+    unsigned m_actualChunkSize;
 };
 
 struct ChunkedForm {
     void** vtable;
     char baseData[0x20];
-    uint64_t pnam;
-    uint64_t snam;
-    unsigned xnam;
-    unsigned dnam;
-    void* conditions;
+    uint64_t pParent;
+    uint64_t pPrevSibling;
+    unsigned iMaxQuests;
+    unsigned iFlags;
+    void* Conditions;
 
     void LoadBounds(TESFile* file)
     {
@@ -56,16 +56,16 @@ extern "C" void MemoryManager_AutoScrapBuffer_ctor_uint64(char**, unsigned, unsi
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(char**);
 
 struct EditorIDBuffer {
-    char* data;
+    char* pPtr;
 
     explicit EditorIDBuffer(unsigned count) throw()
     {
-        MemoryManager_AutoScrapBuffer_ctor_uint64(&data, count, 8);
+        MemoryManager_AutoScrapBuffer_ctor_uint64(&pPtr, count, 8);
     }
 
     ~EditorIDBuffer() throw()
     {
-        MemoryManager_AutoScrapBuffer_dtor(&data);
+        MemoryManager_AutoScrapBuffer_dtor(&pPtr);
     }
 };
 
@@ -96,9 +96,9 @@ bool LoadFormChunks(ChunkedForm* form, TESFile* apFile)
                 break;
             case 'DIDE': {
                 ScopedMemoryCategory scope(0x62);
-                EditorIDBuffer buffer(apFile->chunkSize);
-                const char* const value = buffer.data;
-                TESFile_GetChunkData_uint(apFile, buffer.data, apFile->chunkSize);
+                EditorIDBuffer buffer(apFile->m_actualChunkSize);
+                const char* const value = buffer.pPtr;
+                TESFile_GetChunkData_uint(apFile, buffer.pPtr, apFile->m_actualChunkSize);
                 form->SetEditorID(value);
                 break;
             }
@@ -106,25 +106,25 @@ bool LoadFormChunks(ChunkedForm* form, TESFile* apFile)
                 TESForm_LoadVMData(form, apFile);
                 break;
             case 'CTIC':
-                TESCondition_LoadCompact(&form->conditions, apFile);
+                TESCondition_LoadCompact(&form->Conditions, apFile);
                 break;
             case 'MAND':
-                TESFile_GetChunkData_uint(apFile, &form->dnam, sizeof(form->dnam));
+                TESFile_GetChunkData_uint(apFile, &form->iFlags, sizeof(form->iFlags));
                 break;
             case 'MANP': {
                 unsigned id = 0;
                 TESFile_GetChunkData_uint(apFile, &id, sizeof(id));
-                form->pnam = id;
+                form->pParent = id;
                 break;
             }
             case 'MANS': {
                 unsigned id = 0;
                 TESFile_GetChunkData_uint(apFile, &id, sizeof(id));
-                form->snam = id;
+                form->pPrevSibling = id;
                 break;
             }
             case 'MANX':
-                TESFile_GetChunkData_uint(apFile, &form->xnam, sizeof(form->xnam));
+                TESFile_GetChunkData_uint(apFile, &form->iMaxQuests, sizeof(form->iMaxQuests));
                 break;
             case 'LMBO':
             case 'ETBO':

@@ -225,53 +225,53 @@ public:
 
 typedef BSTSmartPointer<IHandlerFunctor<Actor, BSFixedString>> HandlerFunctorPointer;
 
-struct HandlerEntry
+struct BSTScatterTableEntry
 {
-    BSFixedString key;
-    HandlerFunctorPointer value;
-    HandlerEntry* pNext;
+    BSFixedString Key;
+    HandlerFunctorPointer Value;
+    BSTScatterTableEntry* pNext;
 };
 
 
-extern HandlerEntry BSTScatterTableKernel_deadbeef_IHandlerFunctor_Actor;   // BSTScatterTableKernel_deadbeef_IHandlerFunctor_Actor
+extern BSTScatterTableEntry BSTScatterTableKernel_deadbeef_IHandlerFunctor_Actor;   // BSTScatterTableKernel_deadbeef_IHandlerFunctor_Actor
 
 // Q14: stand-in declarations for same-unit BSTScatterTable bodies; noalias reflects that they only access memory through their arguments.
-__declspec(noalias) bool BSTScatterTableKernel_SetAt_ActorEventSystem(void* table, HandlerEntry* entries, unsigned int hash, const BSFixedString* key, const HandlerFunctorPointer* value, const NoOpPreviousValueFunctor* previousValueFunctor);
+__declspec(noalias) bool BSTScatterTableKernel_SetAt_ActorEventSystem(void* table, BSTScatterTableEntry* entries, unsigned int hash, const BSFixedString* key, const HandlerFunctorPointer* value, const NoOpPreviousValueFunctor* previousValueFunctor);
 __declspec(noalias) void BSTScatterTableBase_Rehash_IHandlerFunctor_Actor(void* table);
 void BSTScatterTableBase_ctor_IHandlerFunctor(void* table, unsigned int reserve);
 __declspec(noalias) void BSTScatterTableBase_ForEachImpl_IHandlerFunctor(void* table, void** destination);
 void BSTScatterTableKernel_NoOpFunctor_IHandlerFunctor_Actor(const BSFixedString& key, const HandlerFunctorPointer& value);
 __declspec(noalias) void BSTScatterTableBase_KillTable_IHandlerFunctor_Actor(void* table, void (*entryDestroy)(const BSFixedString&, const HandlerFunctorPointer&), bool clear);
 
-struct HandlerScatterTable
+struct BSTScatterTableBase
 {
     unsigned int unknown000;
     unsigned int uiSize;
     unsigned int uiFree;
     unsigned int uiLastFree;
-    HandlerEntry* pTerminator;
+    BSTScatterTableEntry* pTerminator;
     unsigned __int64 unknown018;
-    HandlerEntry* pTable;
+    BSTScatterTableEntry* pTable;
 
-    HandlerScatterTable()
+    BSTScatterTableBase()
         : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(&BSTScatterTableKernel_deadbeef_IHandlerFunctor_Actor), pTable(0)
     {
     }
-    explicit HandlerScatterTable(unsigned int reserve) { BSTScatterTableBase_ctor_IHandlerFunctor(this, reserve); }
+    explicit BSTScatterTableBase(unsigned int reserve) { BSTScatterTableBase_ctor_IHandlerFunctor(this, reserve); }
 
-    HandlerEntry* FindEntry(const BSFixedString& key) const
+    BSTScatterTableEntry* FindEntry(const BSFixedString& key) const
     {
         unsigned int hash;
         BSCRC32::GenerateCRC(hash, reinterpret_cast<unsigned __int64>(key.pData), 0);
-        HandlerEntry* result = 0;
+        BSTScatterTableEntry* result = 0;
         if (pTable)
         {
-            HandlerEntry* entry = &pTable[hash & (uiSize - 1)];
+            BSTScatterTableEntry* entry = &pTable[hash & (uiSize - 1)];
             if (entry && entry->pNext)
             {
                 do
                 {
-                    if (entry->key.pData == key.pData)
+                    if (entry->Key.pData == key.pData)
                     {
                         result = entry;
                         break;
@@ -287,15 +287,15 @@ struct HandlerScatterTable
     {
         unsigned int hash;
         BSCRC32::GenerateCRC(hash, reinterpret_cast<unsigned __int64>(key.pData), 0);
-        HandlerEntry* result = 0;
+        BSTScatterTableEntry* result = 0;
         if (pTable)
         {
-            HandlerEntry* entry = &pTable[hash & (uiSize - 1)];
+            BSTScatterTableEntry* entry = &pTable[hash & (uiSize - 1)];
             if (entry && entry->pNext)
             {
                 do
                 {
-                    if (entry->key.pData == key.pData)
+                    if (entry->Key.pData == key.pData)
                     {
                         result = entry;
                         break;
@@ -307,7 +307,7 @@ struct HandlerScatterTable
         bool bFound = result != 0;
         if (bFound)
         {
-            IHandlerFunctor<Actor, BSFixedString>* pVal = result->value.GetPtr();
+            IHandlerFunctor<Actor, BSFixedString>* pVal = result->Value.GetPtr();
             if (pVal)
             {
                 pVal->AddRef();
@@ -338,14 +338,14 @@ public:
     BSTHashMap(const BSTHashMap& src) : table(src.QCount())
     {
         BSTHashMap* p = this;
-        BSTScatterTableBase_ForEachImpl_IHandlerFunctor(const_cast<HandlerScatterTable*>(&src.table), reinterpret_cast<void**>(&p));
+        BSTScatterTableBase_ForEachImpl_IHandlerFunctor(const_cast<BSTScatterTableBase*>(&src.table), reinterpret_cast<void**>(&p));
     }
     ~BSTHashMap() { BSTScatterTableBase_KillTable_IHandlerFunctor_Actor(&table, BSTScatterTableKernel_NoOpFunctor_IHandlerFunctor_Actor, true); }
 
     unsigned int QCount() const { return table.uiSize - table.uiFree; }
 
     unsigned char unknown000[8];
-    HandlerScatterTable table;
+    BSTScatterTableBase table;
 };
 
 typedef BSTHashMap<BSFixedString, HandlerFunctorPointer, BSTDefaultScatterTable> HandlerMap;
@@ -426,7 +426,7 @@ HandlerFactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 struct HandlerDictionary
 {
     unsigned char unknown000[0x20];
-    HandlerScatterTable table;
+    BSTScatterTableBase table;
     BSSpinLock lock;
 };
 
@@ -520,10 +520,10 @@ bool LoadResponseDefinition<ActorAnimationResponseDictionaryLookup>(const BSFixe
                             if (bValidHandler)
                             {
                                 HandlerFunctorPointer spPreviousHandler;   // Q14: retains any overwritten entry's handler until after InsertValue completes.
-                                HandlerEntry* pPreviousEntry = mtempMap.table.FindEntry(skey);
+                                BSTScatterTableEntry* pPreviousEntry = mtempMap.table.FindEntry(skey);
                                 if (pPreviousEntry != 0)
                                 {
-                                    IHandlerFunctor<Actor, BSFixedString>* pPrev = pPreviousEntry->value.GetPtr();
+                                    IHandlerFunctor<Actor, BSFixedString>* pPrev = pPreviousEntry->Value.GetPtr();
                                     if (pPrev)
                                     {
                                         spPreviousHandler.pPtr = pPrev;
@@ -786,53 +786,53 @@ public:
 
 typedef BSTSmartPointer<IHandlerFunctor<Actor, BSFixedString>> HandlerFunctorPointer;
 
-struct HandlerEntry
+struct BSTScatterTableEntry
 {
-    BSFixedString key;
-    HandlerFunctorPointer value;
-    HandlerEntry* pNext;
+    BSFixedString Key;
+    HandlerFunctorPointer Value;
+    BSTScatterTableEntry* pNext;
 };
 
 
-extern HandlerEntry BSTScatterTableKernel_deadbeef_IHandlerFunctor_Actor;   // BSTScatterTableKernel_deadbeef_IHandlerFunctor_Actor
+extern BSTScatterTableEntry BSTScatterTableKernel_deadbeef_IHandlerFunctor_Actor;   // BSTScatterTableKernel_deadbeef_IHandlerFunctor_Actor
 
 // Q14: stand-in declarations for same-unit BSTScatterTable bodies; noalias reflects that they only access memory through their arguments.
-__declspec(noalias) bool BSTScatterTableKernel_SetAt_ActorEventSystem(void* table, HandlerEntry* entries, unsigned int hash, const BSFixedString* key, const HandlerFunctorPointer* value, const NoOpPreviousValueFunctor* previousValueFunctor);
+__declspec(noalias) bool BSTScatterTableKernel_SetAt_ActorEventSystem(void* table, BSTScatterTableEntry* entries, unsigned int hash, const BSFixedString* key, const HandlerFunctorPointer* value, const NoOpPreviousValueFunctor* previousValueFunctor);
 __declspec(noalias) void BSTScatterTableBase_Rehash_IHandlerFunctor_Actor(void* table);
 void BSTScatterTableBase_ctor_IHandlerFunctor(void* table, unsigned int reserve);
 __declspec(noalias) void BSTScatterTableBase_ForEachImpl_IHandlerFunctor(void* table, void** destination);
 void BSTScatterTableKernel_NoOpFunctor_IHandlerFunctor_Actor(const BSFixedString& key, const HandlerFunctorPointer& value);
 __declspec(noalias) void BSTScatterTableBase_KillTable_IHandlerFunctor_Actor(void* table, void (*entryDestroy)(const BSFixedString&, const HandlerFunctorPointer&), bool clear);
 
-struct HandlerScatterTable
+struct BSTScatterTableBase
 {
     unsigned int unknown000;
     unsigned int uiSize;
     unsigned int uiFree;
     unsigned int uiLastFree;
-    HandlerEntry* pTerminator;
+    BSTScatterTableEntry* pTerminator;
     unsigned __int64 unknown018;
-    HandlerEntry* pTable;
+    BSTScatterTableEntry* pTable;
 
-    HandlerScatterTable()
+    BSTScatterTableBase()
         : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(&BSTScatterTableKernel_deadbeef_IHandlerFunctor_Actor), pTable(0)
     {
     }
-    explicit HandlerScatterTable(unsigned int reserve) { BSTScatterTableBase_ctor_IHandlerFunctor(this, reserve); }
+    explicit BSTScatterTableBase(unsigned int reserve) { BSTScatterTableBase_ctor_IHandlerFunctor(this, reserve); }
 
-    HandlerEntry* FindEntry(const BSFixedString& key) const
+    BSTScatterTableEntry* FindEntry(const BSFixedString& key) const
     {
         unsigned int hash;
         BSCRC32::GenerateCRC(hash, reinterpret_cast<unsigned __int64>(key.pData), 0);
-        HandlerEntry* result = 0;
+        BSTScatterTableEntry* result = 0;
         if (pTable)
         {
-            HandlerEntry* entry = &pTable[hash & (uiSize - 1)];
+            BSTScatterTableEntry* entry = &pTable[hash & (uiSize - 1)];
             if (entry && entry->pNext)
             {
                 do
                 {
-                    if (entry->key.pData == key.pData)
+                    if (entry->Key.pData == key.pData)
                     {
                         result = entry;
                         break;
@@ -848,15 +848,15 @@ struct HandlerScatterTable
     {
         unsigned int hash;
         BSCRC32::GenerateCRC(hash, reinterpret_cast<unsigned __int64>(key.pData), 0);
-        HandlerEntry* result = 0;
+        BSTScatterTableEntry* result = 0;
         if (pTable)
         {
-            HandlerEntry* entry = &pTable[hash & (uiSize - 1)];
+            BSTScatterTableEntry* entry = &pTable[hash & (uiSize - 1)];
             if (entry && entry->pNext)
             {
                 do
                 {
-                    if (entry->key.pData == key.pData)
+                    if (entry->Key.pData == key.pData)
                     {
                         result = entry;
                         break;
@@ -868,7 +868,7 @@ struct HandlerScatterTable
         bool bFound = result != 0;
         if (bFound)
         {
-            IHandlerFunctor<Actor, BSFixedString>* pVal = result->value.GetPtr();
+            IHandlerFunctor<Actor, BSFixedString>* pVal = result->Value.GetPtr();
             if (pVal)
             {
                 pVal->AddRef();
@@ -899,14 +899,14 @@ public:
     BSTHashMap(unsigned int reserve, const BSTHashMap& src) : table(reserve)
     {
         BSTHashMap* p = this;
-        BSTScatterTableBase_ForEachImpl_IHandlerFunctor(const_cast<HandlerScatterTable*>(&src.table), reinterpret_cast<void**>(&p));
+        BSTScatterTableBase_ForEachImpl_IHandlerFunctor(const_cast<BSTScatterTableBase*>(&src.table), reinterpret_cast<void**>(&p));
     }
     ~BSTHashMap() { BSTScatterTableBase_KillTable_IHandlerFunctor_Actor(&table, BSTScatterTableKernel_NoOpFunctor_IHandlerFunctor_Actor, true); }
 
     unsigned int QCount() const { return table.uiSize - table.uiFree; }
 
     unsigned char unknown000[8];
-    HandlerScatterTable table;
+    BSTScatterTableBase table;
 };
 
 typedef BSTHashMap<BSFixedString, HandlerFunctorPointer, BSTDefaultScatterTable> HandlerMap;
@@ -987,7 +987,7 @@ HandlerFactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 struct HandlerDictionary
 {
     unsigned char unknown000[0x20];
-    HandlerScatterTable table;
+    BSTScatterTableBase table;
     BSSpinLock lock;
 };
 
@@ -1133,10 +1133,10 @@ bool LoadResponseDefinition<MapResponseLookup>(const BSFixedString& arsIdentifie
                             if (bValidHandler)
                             {
                                 HandlerFunctorPointer spPreviousHandler;   // Q14: retains any overwritten entry's handler until after InsertValue completes.
-                                HandlerEntry* pPreviousEntry = mtempMap.table.FindEntry(skey);
+                                BSTScatterTableEntry* pPreviousEntry = mtempMap.table.FindEntry(skey);
                                 if (pPreviousEntry != 0)
                                 {
-                                    IHandlerFunctor<Actor, BSFixedString>* pPrev = pPreviousEntry->value.GetPtr();
+                                    IHandlerFunctor<Actor, BSFixedString>* pPrev = pPreviousEntry->Value.GetPtr();
                                     if (pPrev)
                                     {
                                         spPreviousHandler.pPtr = pPrev;

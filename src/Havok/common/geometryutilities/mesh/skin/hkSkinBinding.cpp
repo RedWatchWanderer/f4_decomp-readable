@@ -212,16 +212,16 @@ struct hkMatrix4f {
     uint64_t unk38;
 };
 
-struct SmallArray {
-    hkStringPtr* data;
-    uint32_t size;
-    uint32_t capacity;
+struct hkArray_hkStringPtr {
+    hkStringPtr* m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-struct BigArray {
-    hkMatrix4f* data;
-    uint32_t size;
-    uint32_t capacity;
+struct hkArray_hkMatrix4f {
+    hkMatrix4f* m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 struct hkMeshShape {
@@ -243,8 +243,8 @@ struct hkSkinBinding {
     void* vtable;
     uint64_t unk08;
     hkMeshShape* m_skin;
-    BigArray m_worldFromBoneTransforms;
-    SmallArray m_boneNames;
+    hkArray_hkMatrix4f m_worldFromBoneTransforms;
+    hkArray_hkStringPtr m_boneNames;
 };
 
 extern LocalAllocator hkContainerHeapAllocator_s_alloc;
@@ -259,24 +259,24 @@ static inline hkMemoryAllocator* GlobalAllocator()
 
 void hkSkinBinding_dtor(hkSkinBinding* object)
 {
-    hkStringPtr* elements = object->m_boneNames.data;
-    for (int index = (int)object->m_boneNames.size - 1; index >= 0; --index) {
+    hkStringPtr* elements = object->m_boneNames.m_data;
+    for (int index = (int)object->m_boneNames.m_size - 1; index >= 0; --index) {
         hkStringPtr_dtor(&elements[index]);
     }
 
-    uint32_t smallCapacity = object->m_boneNames.capacity;
-    object->m_boneNames.size = 0;
+    uint32_t smallCapacity = object->m_boneNames.m_capacityAndFlags;
+    object->m_boneNames.m_size = 0;
     if ((int)smallCapacity >= 0)
-        GlobalAllocator()->bufFree(object->m_boneNames.data, (smallCapacity & 0x3fffffff) * 8);
-    object->m_boneNames.data = 0;
-    (&object->m_boneNames.capacity)[0] = 0x80000000;
+        GlobalAllocator()->bufFree(object->m_boneNames.m_data, (smallCapacity & 0x3fffffff) * 8);
+    object->m_boneNames.m_data = 0;
+    (&object->m_boneNames.m_capacityAndFlags)[0] = 0x80000000;
 
-    uint32_t bigCapacity = object->m_worldFromBoneTransforms.capacity;
-    object->m_worldFromBoneTransforms.size = 0;
+    uint32_t bigCapacity = object->m_worldFromBoneTransforms.m_capacityAndFlags;
+    object->m_worldFromBoneTransforms.m_size = 0;
     if ((int)bigCapacity >= 0)
-        GlobalAllocator()->bufFree(object->m_worldFromBoneTransforms.data, (bigCapacity & 0x3fffffff) * 64);
-    object->m_worldFromBoneTransforms.data = 0;
-    (&object->m_worldFromBoneTransforms.capacity)[0] = 0x80000000;
+        GlobalAllocator()->bufFree(object->m_worldFromBoneTransforms.m_data, (bigCapacity & 0x3fffffff) * 64);
+    object->m_worldFromBoneTransforms.m_data = 0;
+    (&object->m_worldFromBoneTransforms.m_capacityAndFlags)[0] = 0x80000000;
 
     hkMeshShape* refObject = object->m_skin;
     if (refObject != 0 && refObject->flags != 0) {
@@ -373,19 +373,19 @@ struct ArrayAllocator;
 struct MatrixArray;
 
 struct ReserveResult {
-    int32_t status;
+    int32_t m_enum;
 };
 
 extern void hkArrayUtil_reserve(ReserveResult* result, ArrayAllocator* allocator,
                          MatrixArray* array, int32_t capacity, uint32_t elementSize);
 
 struct MatrixArray {
-    Matrix* values;
-    int32_t size;
-    int32_t capacityAndFlags;
+    Matrix* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 
     void Reserve(ArrayAllocator* allocator, int32_t requestedCapacity) {
-        const int32_t capacity = capacityAndFlags & 0x3fffffff;
+        const int32_t capacity = m_capacityAndFlags & 0x3fffffff;
         if (capacity < requestedCapacity) {
             ReserveResult result;
             const int32_t doubled = capacity * 2;
@@ -398,13 +398,13 @@ struct MatrixArray {
 };
 
 void MatrixArray::hkArrayBase_hkMatrix4f_append(ArrayAllocator* allocator, const Matrix* source, int32_t count) {
-    const int32_t newSize = size + count;
-    if (newSize > (capacityAndFlags & 0x3fffffff))
+    const int32_t newSize = m_size + count;
+    if (newSize > (m_capacityAndFlags & 0x3fffffff))
         Reserve(allocator, newSize);
 
-    Matrix* destination = values + size;
+    Matrix* destination = m_data + m_size;
     for (int32_t index = 0; index < count; ++index)
         destination[index].CopyFrom(source[index]);
 
-    size = newSize;
+    m_size = newSize;
 }

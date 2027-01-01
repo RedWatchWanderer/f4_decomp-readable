@@ -169,8 +169,8 @@ public:
 
 struct AITargetContext
 {
-    TESObjectREFR* pRef;
-    const TESQuest* pScopeQuest;
+    TESObjectREFR* rUser;
+    const TESQuest* pQuest;
 };
 
 inline Actor* AsActor(TESObjectREFR* apRef)
@@ -423,8 +423,8 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& aParamData) const
                 {
                     TESObjectREFR* pContextRef = aParamData.pScopeActor ? NiPointer<TESObjectREFR>(aParamData.pScopeActor) : spref;
                     AITargetContext targContext;
-                    targContext.pRef = pContextRef;
-                    targContext.pScopeQuest = aParamData.pScopeQuest;
+                    targContext.rUser = pContextRef;
+                    targContext.pQuest = aParamData.pScopeQuest;
                     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hpackDataRef = pTarget->GetRef(targContext);
                     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hpackDataRef, sptempref);
                     pSubjectRef = sptempref;

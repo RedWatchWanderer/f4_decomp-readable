@@ -27,7 +27,7 @@ extern "C" void MovementMessage_dtor(void* self);
 
 struct BSPathingDoor {
     void* vtable;
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 struct MovementMessageDoor {
@@ -41,7 +41,7 @@ extern "C" void MovementMessageDoor_dtor(MovementMessageDoor* self)
     self->vtable = &MovementMessageDoor_vftable;
     BSPathingDoor* p = self->spDoor;
     if (p != nullptr) {
-        if (_InterlockedDecrement(&p->refCount) == 0) {
+        if (_InterlockedDecrement(&p->uiRefCount) == 0) {
             delete reinterpret_cast< ::BSPathingDoor*>(p);
         }
     }
@@ -127,7 +127,7 @@ struct BSPathingDoor {
 // An object with an optional part at +0x10.  src: reasoned name
 struct MovementMessageDoor {
     char unknown000[0x10];
-    BSPathingDoor* part;
+    BSPathingDoor* spDoor;
 
     void MovementMessageDoor_FixupNumericID(Arg* arg);
 };
@@ -135,8 +135,8 @@ struct MovementMessageDoor {
 // Forwards the argument to the part, if there is one.
 void MovementMessageDoor::MovementMessageDoor_FixupNumericID(Arg* arVisitor)
 {
-    if (part)
-        part->FixupNumericID(arVisitor);
+    if (spDoor)
+        spDoor->FixupNumericID(arVisitor);
 }
 }   // namespace ns_MovementMessageDoor_FixupNumericID
 
@@ -145,18 +145,18 @@ namespace ns_MovementMessageDoor_ctor_MovementMessageActivateDoor {
 struct RC { unsigned int rc; RC() : rc(0) {} };
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 // src: RTTI
-struct MovementMessageDoor : RC { virtual ~MovementMessageDoor(); W<void*> m10; MovementMessageDoor(); };
+struct MovementMessageDoor : RC { virtual ~MovementMessageDoor(); W<void*> spDoor; MovementMessageDoor(); };
 // src: RTTI
-MovementMessageDoor::MovementMessageDoor() : m10(0) {}
+MovementMessageDoor::MovementMessageDoor() : spDoor(0) {}
 }   // namespace ns_MovementMessageDoor_ctor_MovementMessageActivateDoor
 
 // @f4 0x142534c20  bspathfinding/MovementMessageActivateDoor.cpp:46
 namespace ns_MovementMessageDoor_ctor_BSTSmartPointer {
-struct RefObj8 { void* vt; volatile long refCount; };
-struct DoorPtr { RefObj8* p; DoorPtr(const DoorPtr& o) : p(o.p) { if (o.p) _InterlockedIncrement(&o.p->refCount); } };
+struct BSPathingDoor { void* vt; volatile long uiRefCount; };
+struct BSTSmartPointer_BSPathingDoor { BSPathingDoor* pPtr; BSTSmartPointer_BSPathingDoor(const BSTSmartPointer_BSPathingDoor& o) : pPtr(o.pPtr) { if (o.pPtr) _InterlockedIncrement(&o.pPtr->uiRefCount); } };
 class MovementMessage { public: MovementMessage() : refCount(0) {} virtual ~MovementMessage(); uint32_t refCount; };
-class MovementMessageDoor : public MovementMessage { public: MovementMessageDoor(const DoorPtr& d); virtual ~MovementMessageDoor(); DoorPtr door; };
-MovementMessageDoor::MovementMessageDoor(const DoorPtr& aspDoor) : door(aspDoor) {}
+class MovementMessageDoor : public MovementMessage { public: MovementMessageDoor(const BSTSmartPointer_BSPathingDoor& d); virtual ~MovementMessageDoor(); BSTSmartPointer_BSPathingDoor spDoor; };
+MovementMessageDoor::MovementMessageDoor(const BSTSmartPointer_BSPathingDoor& aspDoor) : spDoor(aspDoor) {}
 }   // namespace ns_MovementMessageDoor_ctor_BSTSmartPointer
 
 // @f4 0x142534c50  bspathfinding/MovementMessageActivateDoor.cpp:99
@@ -171,14 +171,14 @@ public:
 
     MovementMessageApproachingDoor* MovementMessageApproachingDoor_ctor_MovementMessageActivateDoor();
 
-    unsigned int type;
-    BSPathingDoor* door;
+    unsigned int uiRefCount;
+    BSPathingDoor* spDoor;
 };
 
 MovementMessageApproachingDoor* MovementMessageApproachingDoor::MovementMessageApproachingDoor_ctor_MovementMessageActivateDoor()
 {
-    type = 0;
-    door = 0;
+    uiRefCount = 0;
+    spDoor = 0;
     this->MovementMessageApproachingDoor::~MovementMessageApproachingDoor();
     return this;
 }
@@ -212,7 +212,7 @@ extern "C" void MovementMessage_dtor(void* self);
 
 struct BSPathingDoor {
     void* vtable;
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 struct MovementMessageApproachingDoor {
@@ -226,7 +226,7 @@ extern "C" void MovementMessageApproachingDoor_dtor(MovementMessageApproachingDo
     self->vtable = &MovementMessageDoor_vftable;
     BSPathingDoor* p = self->spDoor;
     if (p != nullptr) {
-        if (_InterlockedDecrement(&p->refCount) == 0) {
+        if (_InterlockedDecrement(&p->uiRefCount) == 0) {
             delete reinterpret_cast< ::BSPathingDoor*>(p);
         }
     }
@@ -294,7 +294,7 @@ extern "C" void MovementMessage_dtor(void* self);
 
 struct BSPathingDoor {
     void* vtable;
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 struct MovementMessageActivateDoor {
@@ -312,7 +312,7 @@ extern "C" void MovementMessageActivateDoor_dtor(MovementMessageActivateDoor* se
     BSPathingDoor* ref = self->spDoor;
     self->vtable = &MovementMessageDoor_vftable;
     if (ref != nullptr) {
-        if (_InterlockedDecrement(&ref->refCount) == 0) {
+        if (_InterlockedDecrement(&ref->uiRefCount) == 0) {
             delete reinterpret_cast< ::BSPathingDoor*>(ref);
         }
     }
@@ -534,8 +534,8 @@ struct BSPathingRequest {
 
 struct PathFollowerStateUpdateData {
     uint8_t unk00[0x20];
-    BSPathingRequest* provider;
-    uint8_t FixupNumericID[0x08];
+    BSPathingRequest* spRequest;
+    uint8_t spPath[0x08];
     void* rMovementState;
     IMovementControllerRegisterInterface* pRegisterInterface;
 };
@@ -588,7 +588,7 @@ bool MovementMessageActivateDoor_Prepare(MovementMessageActivateDoor* slot, cons
             arOutPrepareData->fSpeedAtNode = 0.0f;
             return true;
         }
-        float value = arUpdateData.provider->spDefaultParameters->GetMaxSpeed();
+        float value = arUpdateData.spRequest->spDefaultParameters->GetMaxSpeed();
         arOutPrepareData->fSpeedAtNode = IMovementState_DenormalizeSpeed(arUpdateData.rMovementState, value);
         return true;
     }
@@ -607,7 +607,7 @@ bool CopyDwordAt48ToOutput0(const void*, const uint32_t* arUpdateData, uint32_t*
 // @f4 0x142535150  bssystem/BSTSmartPointer.h:152
 struct Counted {
     void* vtable;
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 // Copies a reference-counted pointer into the target and adds a reference to the object it points to; returns the target.
@@ -615,7 +615,7 @@ Counted** BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_
 {
     *target = *aRhs;
     if (*aRhs) {
-        _InterlockedIncrement(&(*aRhs)->refCount);
+        _InterlockedIncrement(&(*aRhs)->uiRefCount);
     }
     return target;
 }
@@ -739,7 +739,7 @@ extern const uint8_t AutoRegisterPathing_vftable_MovementMessageActivateDoor;
 
 struct FactoryManager {
     uint8_t field_0[0x618];
-    void* registry;
+    void* pTable;
 };
 
 struct FactoryInstance {
@@ -766,7 +766,7 @@ Factory* AutoRegisterPathing_ctor_MovementMessageActivateDoor(Factory* factory, 
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->pTable, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_MovementMessage(manager);
     }
     factory->vtable = &AutoRegisterPathing_vftable_MovementMessageActivateDoor;
@@ -904,10 +904,10 @@ ActivateDoorMessageCreator* ActivateDoorMessageCreator::BSTDerivedCreator_scalar
 namespace ns_MovementMessageActivateDoor_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;
 extern void* MovementMessageActivateDoor_vftable_MovementMessageDoor[];extern void* MovementMessageActivateDoor_vftable_IPathFollowerAction[];extern void* MovementMessageDoor_vftable[];
-struct BSPathingDoor{virtual ~BSPathingDoor();long count;};
+struct BSPathingDoor{virtual ~BSPathingDoor();long uiRefCount;};
 struct Part{void* vtable;void IPathFollowerAction_dtor();};
-struct MovementMessageActivateDoor{void* vtable;void* field08;BSPathingDoor* ref;Part part;void MovementMessage_dtor();MovementMessageActivateDoor* MovementMessageActivateDoor_scalar_deleting_dtor(unsigned);};
-MovementMessageActivateDoor* MovementMessageActivateDoor::MovementMessageActivateDoor_scalar_deleting_dtor(unsigned flags){vtable=MovementMessageActivateDoor_vftable_MovementMessageDoor;part.vtable=MovementMessageActivateDoor_vftable_IPathFollowerAction;part.IPathFollowerAction_dtor();BSPathingDoor* p=ref;vtable=MovementMessageDoor_vftable;if(p && !_InterlockedDecrement(&p->count))delete p;MovementMessage_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
+struct MovementMessageActivateDoor{void* vtable;void* field08;BSPathingDoor* spDoor;Part part;void MovementMessage_dtor();MovementMessageActivateDoor* MovementMessageActivateDoor_scalar_deleting_dtor(unsigned);};
+MovementMessageActivateDoor* MovementMessageActivateDoor::MovementMessageActivateDoor_scalar_deleting_dtor(unsigned flags){vtable=MovementMessageActivateDoor_vftable_MovementMessageDoor;part.vtable=MovementMessageActivateDoor_vftable_IPathFollowerAction;part.IPathFollowerAction_dtor();BSPathingDoor* p=spDoor;vtable=MovementMessageDoor_vftable;if(p && !_InterlockedDecrement(&p->uiRefCount))delete p;MovementMessage_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
 }   // namespace ns_MovementMessageActivateDoor_scalar_deleting_dtor
 
 // @f4 0x142535560
@@ -976,7 +976,7 @@ extern "C" char MemoryManager_Instance_cbuffer[];
 // src: reasoned name
 struct BSPathingDoor {
     virtual ~BSPathingDoor();  // slot 0
-    volatile long refCount;                   // +0x08
+    volatile long uiRefCount;                   // +0x08
 };
 
 // The movement message door object.
@@ -984,7 +984,7 @@ struct BSPathingDoor {
 struct MovementMessageDoor {
     void* vtable;            // +0x00
     char pad8[8];
-    BSPathingDoor* payload;     // +0x10
+    BSPathingDoor* spDoor;     // +0x10
 };
 
 // Destroys the door message, releasing its payload and freeing the memory.
@@ -992,9 +992,9 @@ struct MovementMessageDoor {
 void* DeleteMovementMessageDoor(MovementMessageDoor* self, uint32_t flags)
 {
     *reinterpret_cast<void**>(self) = MovementMessageDoor_vftable;
-    BSPathingDoor* payload = self->payload;
+    BSPathingDoor* payload = self->spDoor;
     if (payload != NULL) {
-        if (_InterlockedDecrement(&payload->refCount) == 0)
+        if (_InterlockedDecrement(&payload->uiRefCount) == 0)
             delete payload;
     }
     MovementMessage_dtor(self);

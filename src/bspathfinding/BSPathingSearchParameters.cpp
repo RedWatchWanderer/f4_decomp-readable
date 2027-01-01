@@ -16,17 +16,17 @@ extern float fDefaultTangentSmoothingFactorC_uValue_str;
 extern uint16_t iDefaultRetryCountC_uValue_str;
 
 struct InitRecord {
-    float first;
-    float second;
-    uint16_t tag;
-    uint16_t discriminator;
+    float fPreferredCostFactor;
+    float fTangentSmoothingFactor;
+    uint16_t uiRetryCount;
+    uint16_t uiFlags;
 };
 
 InitRecord* BSPathingSearchParameters_ctor(InitRecord* record) {
-    record->first = fDefaultPreferredFactorC_uValue_str;
-    record->second = fDefaultTangentSmoothingFactorC_uValue_str;
-    record->tag = iDefaultRetryCountC_uValue_str;
-    record->discriminator = 8;
+    record->fPreferredCostFactor = fDefaultPreferredFactorC_uValue_str;
+    record->fTangentSmoothingFactor = fDefaultTangentSmoothingFactorC_uValue_str;
+    record->uiRetryCount = iDefaultRetryCountC_uValue_str;
+    record->uiFlags = 8;
     return record;
 }
 
@@ -59,7 +59,7 @@ struct BSPathingSearchParameters {
     uint8_t unk07;
     uint8_t unk08;
     uint8_t unk09;
-    uint8_t unk0a;
+    uint16_t uiFlags;
 };
 
 extern "C" void BSPathingSearchParameters_Read(BSPathingSearchParameters* self, void* arStream)
@@ -73,7 +73,7 @@ extern "C" void BSPathingSearchParameters_Read(BSPathingSearchParameters* self, 
     vtable = *reinterpret_cast<void***>(arStream);
     reinterpret_cast<Fn30>(vtable[6])(arStream, &self->unk08);
     vtable = *reinterpret_cast<void***>(arStream);
-    reinterpret_cast<Fn30>(vtable[6])(arStream, &self->unk0a);
+    reinterpret_cast<Fn30>(vtable[6])(arStream, &self->uiFlags);
 }
 }   // namespace ns_BSPathingSearchParameters_Read
 

@@ -50,7 +50,7 @@ namespace
     {
         void writeObject(const hkDataObject& obj, hkOstream& os);
 
-        const char* unk00;
+        const char* m_indenter_m_indent_m_data;
         void* unk08;
         void* unk10;
         HandleMap unk18;
@@ -64,7 +64,7 @@ void Context::writeObject(const hkDataObject& obj, hkOstream& os)
 {
     hkDataObject_Handle nullHandle = { 0, 0 };
     int id = hkMapBase_hkDataObject_Handle_int_HandleOps_getWithDefault(&unk18, obj.m_impl ? obj.m_impl->getHandle() : nullHandle, -1);
-    hkOstream_printf(&os, "\n%s<object id=\"#%04i\" type=\"%s\">", unk00, id, obj.m_impl->getClass()->getName());
+    hkOstream_printf(&os, "\n%s<object id=\"#%04i\" type=\"%s\">", m_indenter_m_indent_m_data, id, obj.m_impl->getClass()->getName());
     Context_writeObjectMembers(this, obj, os);
-    hkOstream_printf(&os, "\n%s</object>", unk00);
+    hkOstream_printf(&os, "\n%s</object>", m_indenter_m_indent_m_data);
 }

@@ -215,8 +215,8 @@ public:
   Text<40> m_categoryName;
   Text<40> m_franchiseName;
   struct IngameId {
-    size_t length, metadata;
-    char text[256];
+    size_t length, m_length;
+    char m_buffer[256];
   } m_ingameId;
   OptionalInt m_page, m_pageSize;
   OptionalInt GetProductId() const;
@@ -256,7 +256,7 @@ void AppendSearchParams(Url &url, const SearchParameters &params) {
       bnet_Url_AppendQuery(&url, "franchiseName", text);
   }
   {
-    const char *text = params.m_ingameId.text;
+    const char *text = params.m_ingameId.m_buffer;
     if (strlen(text))
       bnet_Url_AppendQuery(&url, "inGameId", text);
   }

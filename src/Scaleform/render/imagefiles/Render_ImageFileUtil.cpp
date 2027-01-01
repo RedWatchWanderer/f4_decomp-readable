@@ -67,15 +67,15 @@ struct File;
 struct FileImageSource
 {
     void* __restrict m0; // +0x0
-    volatile int m8; // +0x8
+    volatile int RefCount; // +0x8
     uint8_t padc[0x4];
     int Format; // +0x10
     uint8_t pad14[0x8];
     int Use; // +0x1c
     void* pFile; // +0x20
-    void* volatile m28; // +0x28
+    void* volatile FilePos; // +0x28
     void* FileLen; // +0x30
-    __forceinline FileImageSource(const FileImageSource& rhs_) { m8 = rhs_.m8; Format = rhs_.Format; Use = rhs_.Use; pFile = rhs_.pFile; FileLen = rhs_.FileLen; memcpy(padc, (&rhs_.padc)[0], sizeof(padc)); memcpy(pad14, rhs_.pad14, sizeof(pad14)); }
+    __forceinline FileImageSource(const FileImageSource& rhs_) { RefCount = rhs_.RefCount; Format = rhs_.Format; Use = rhs_.Use; pFile = rhs_.pFile; FileLen = rhs_.FileLen; memcpy(padc, (&rhs_.padc)[0], sizeof(padc)); memcpy(pad14, rhs_.pad14, sizeof(pad14)); }
     FileImageSource() {}
 };
 
@@ -96,7 +96,7 @@ void Scaleform_RefCountImpl_AddRef(void*, void*, int, void*);
 FileImageSource* Scaleform_Render_FileImageSource_ctor(FileImageSource* apArg1, File* file, int format, void* len)
 {
     (&apArg1->m0)[0] = Scaleform_RefCountImplCore_vftable;
-    (&apArg1->m8)[0] = 1;
+    (&apArg1->RefCount)[0] = 1;
     (&apArg1->Format)[0] = format;
     (&apArg1->Use)[0] = 0;
     apArg1->m0 = Scaleform_Render_FileImageSource_vftable;
@@ -106,7 +106,7 @@ FileImageSource* Scaleform_Render_FileImageSource_ctor(FileImageSource* apArg1, 
     }
     (&apArg1->pFile)[0] = file;
     (&apArg1->FileLen)[0] = len;
-    (&apArg1->m28)[0] = file->LTell();
+    (&apArg1->FilePos)[0] = file->LTell();
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_FileImageSource_ctor
@@ -164,14 +164,14 @@ public:
         UByte* tempBuffer, UPInt tempBufferSize);
 
     ImageFormat ReadFormat;
-    ImageFormat SourceFormat;
+    ImageFormat ConvertSourceFormat;
     unsigned Width;
-    UByte* pReadBuffer;
-    UByte* pConvertBuffer;
-    UPInt ReadBufferSize;
-    UPInt ConvertBufferSize;
+    UByte* pReadScanline;
+    UByte* pConvertScanline;
+    UPInt ReadScanlineSize;
+    UPInt ConvertScanlineSize;
     ImageConvertFunc pConvertFunc;
-    bool BufferAllocated;
+    bool BuffersAllocated;
 };
 }
 }
@@ -186,36 +186,36 @@ namespace Render
 ImageScanlineBufferImpl::ImageScanlineBufferImpl(ImageFormat readFormat, unsigned width,
     ImageFormat convertSourceFormat, UByte* tempBuffer, UPInt tempBufferSize)
     : ReadFormat(readFormat),
-      SourceFormat(convertSourceFormat ? convertSourceFormat : readFormat),
+      ConvertSourceFormat(convertSourceFormat ? convertSourceFormat : readFormat),
       Width(width),
-      pReadBuffer(0),
-      pConvertBuffer(0),
-      ReadBufferSize((ImageData::GetFormatBitsPerPixel(readFormat, 0) * width) / 8),
-      ConvertBufferSize(0),
+      pReadScanline(0),
+      pConvertScanline(0),
+      ReadScanlineSize((ImageData::GetFormatBitsPerPixel(readFormat, 0) * width) / 8),
+      ConvertScanlineSize(0),
       pConvertFunc(0),
-      BufferAllocated(false)
+      BuffersAllocated(false)
 {
-    if (ReadFormat != SourceFormat)
+    if (ReadFormat != ConvertSourceFormat)
     {
-        ConvertBufferSize = (ImageData::GetFormatBitsPerPixel(SourceFormat, 0) * width) / 8;
-        pConvertFunc = GetImageConvertFunc(SourceFormat, ReadFormat);
+        ConvertScanlineSize = (ImageData::GetFormatBitsPerPixel(ConvertSourceFormat, 0) * width) / 8;
+        pConvertFunc = GetImageConvertFunc(ConvertSourceFormat, ReadFormat);
         if (!pConvertFunc)
             return;
     }
 
-    UPInt readSize = (ReadBufferSize + 16) & ~(UPInt)15;
-    UPInt totalSize = readSize + ConvertBufferSize;
+    UPInt readSize = (ReadScanlineSize + 16) & ~(UPInt)15;
+    UPInt totalSize = readSize + ConvertScanlineSize;
     if (totalSize <= tempBufferSize)
     {
-        pReadBuffer = tempBuffer;
+        pReadScanline = tempBuffer;
     }
     else
     {
-        pReadBuffer = (UByte*)Scaleform_Memory_pGlobalHeap->Alloc(totalSize, 0);
-        BufferAllocated = true;
+        pReadScanline = (UByte*)Scaleform_Memory_pGlobalHeap->Alloc(totalSize, 0);
+        BuffersAllocated = true;
     }
     if (pConvertFunc)
-        pConvertBuffer = pReadBuffer + readSize;
+        pConvertScanline = pReadScanline + readSize;
 }
 
 }
@@ -349,20 +349,20 @@ struct Block
 struct MemoryBufferImage
 {
     char pad[0x38];
-    void* buffer;               // 0x38
+    void* FileData_Data_Data;               // 0x38
     char pad2[0x10];
-    uint64_t tagged;            // 0x50
+    uint64_t FilePath;            // 0x50
 };
 
 void Scaleform_Render_Image_dtor(MemoryBufferImage* self) throw();
 
 MemoryBufferImage* Scaleform_Render_MemoryBufferImage_scalar_deleting_dtor(MemoryBufferImage* self, uint32_t flags)
 {
-    Block* block = (Block*)(self->tagged & ~(uint64_t)3);
+    Block* block = (Block*)(self->FilePath & ~(uint64_t)3);
     if (_InterlockedDecrement(&block->refCount) == 0) {
         Scaleform_Memory_pGlobalHeap->Free(block);
     }
-    Scaleform_Memory_pGlobalHeap->Free(self->buffer);
+    Scaleform_Memory_pGlobalHeap->Free(self->FileData_Data_Data);
     Scaleform_Render_Image_dtor(self);
     if (flags & 1) {
         Scaleform_Memory_pGlobalHeap->Free(self);
@@ -385,23 +385,23 @@ public:
     void ConvertReadBuffer(uint8_t* dest, Palette* pal, CopyScanlineFunc copyScanline, void* scanlineArg);
 
     char pad0[0x10];
-    uint8_t* pReadBuffer;
-    uint8_t* pConvertBuffer;
-    size_t ReadSize;
-    size_t ConvertSize;
-    ReadConvertFunc pReadConvert;
+    uint8_t* pReadScanline;
+    uint8_t* pConvertScanline;
+    size_t ReadScanlineSize;
+    size_t ConvertScanlineSize;
+    ReadConvertFunc pConvertFunc;
 };
 
 // src: PC_PDB_2019 0x142423530
 void ImageScanlineBufferImpl::ConvertReadBuffer(uint8_t* dest, Palette* pal, CopyScanlineFunc copyScanline, void* scanlineArg)
 {
-    if (pReadConvert)
+    if (pConvertFunc)
     {
-        pReadConvert(pConvertBuffer, pReadBuffer, ReadSize, pal, 0);
-        copyScanline(dest, pConvertBuffer, ConvertSize, 0);
+        pConvertFunc(pConvertScanline, pReadScanline, ReadScanlineSize, pal, 0);
+        copyScanline(dest, pConvertScanline, ConvertScanlineSize, 0);
     }
     else
-        copyScanline(dest, pReadBuffer, ReadSize, pal);
+        copyScanline(dest, pReadScanline, ReadScanlineSize, pal);
 }
 
 }}
@@ -884,58 +884,58 @@ void ArrayDataBase<unsigned char, AllocatorLH<unsigned char, 2>, ArrayDefaultPol
 namespace ns_Scaleform_ArrayData_Resize_uchar_2 {
 extern "C" void Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH(void* self, void* param_rdx, uint64_t param_r8);
 
-struct Scaleform_ArrayData_Resize_UserDataState_Struct
+struct Scaleform_ArrayData
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Data;
+    uint64_t Size;
+    uint64_t Policy;
 };
 
-extern "C" void Scaleform_ArrayData_Resize_uchar_2(Scaleform_ArrayData_Resize_UserDataState_Struct* self, uint64_t newSize)
+extern "C" void Scaleform_ArrayData_Resize_uchar_2(Scaleform_ArrayData* self, uint64_t newSize)
 {
-    if (newSize < self->unk08)
+    if (newSize < self->Size)
     {
-        if (newSize < (self->unk10 >> 1))
+        if (newSize < (self->Policy >> 1))
         {
             Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH(self, self, newSize);
-            self->unk08 = newSize;
+            self->Size = newSize;
             return;
         }
     }
-    else if (newSize > self->unk10)
+    else if (newSize > self->Policy)
     {
         Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH(self, self, newSize + (newSize >> 2));
-        self->unk08 = newSize;
+        self->Size = newSize;
         return;
     }
-    self->unk08 = newSize;
+    self->Size = newSize;
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_uchar_2
 
 // @f4 0x142423770  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorLH {
 extern "C" void Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH(void* self, void* alloc, size_t cap);
-struct GArr {
-    void* data;
-    size_t size;
-    size_t cap;
+struct Scaleform_ArrayDataBase {
+    void* Data;
+    size_t Size;
+    size_t Policy;
     void Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorLH(void* alloc, size_t newSize);
 };
-void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorLH(void* pheapAddr, size_t newSize) {
-    if (newSize < size) {
-        if (newSize >= (cap >> 1)) {
-            size = newSize;
+void Scaleform_ArrayDataBase::Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorLH(void* pheapAddr, size_t newSize) {
+    if (newSize < Size) {
+        if (newSize >= (Policy >> 1)) {
+            Size = newSize;
             return;
         }
         Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH(this, pheapAddr, newSize);
     } else {
-        if (newSize <= cap) {
-            size = newSize;
+        if (newSize <= Policy) {
+            Size = newSize;
             return;
         }
         Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH(this, pheapAddr, newSize + (newSize >> 2));
     }
-    size = newSize;
+    Size = newSize;
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorLH
 
@@ -965,15 +965,15 @@ struct Owner
     bool Scaleform_Render_FileImageSource_seekFileToDecodeStart();
 
     char pad[0x20];
-    Target* target;   // 0x20
-    uint64_t key;               // 0x28
+    Target* pFile;   // 0x20
+    uint64_t FilePos;               // 0x28
 };
 
 bool Owner::Scaleform_Render_FileImageSource_seekFileToDecodeStart()
 {
-    if (target)
+    if (pFile)
     {
-        if (target->LSeek(key, 0) == key)
+        if (pFile->LSeek(FilePos, 0) == FilePos)
             return true;
     }
     return false;

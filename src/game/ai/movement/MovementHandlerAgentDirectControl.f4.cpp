@@ -29,20 +29,20 @@ public:
 extern const NiPoint3 NiPoint3_ZERO;
 namespace Movement {
 struct MaxSpeeds {
-  float speeds[28];
+  float Speeds[28];
 };
 } // namespace Movement
 struct MovementHandlerAgentUpdateDataSmallDelta {
   struct Input {
     char movementState[0xc4];
-    float deltaTime;
-  } *input;
+    float fTimeDelta;
+  } *rUpdateData;
   struct Output {
     NiPoint3 direction;
     float directionWeight;
     NiPoint3 rotationSpeed;
-    float rotationWeight, speed;
-  } *output;
+    float rotationWeight, fMovementSpeed;
+  } *rOutputDataSoFar;
 };
 class IMovementState {
 public:
@@ -67,10 +67,10 @@ class MovementHandlerAgent : public MovementAgent,
 class MovementHandlerAgentDirectControl : public MovementHandlerAgent {
 public:
   struct StateData {
-    NiPoint3 direction;
-    float speed;
-    NiPoint3 rotation;
-    float directionTimer, speedTimer, rotationTimer;
+    NiPoint3 MovementDirectionEuler;
+    float fMovementSpeedMult;
+    NiPoint3 MovementRotationSpeedMult;
+    float fMovementDirectionEulerTimeLeft, fMovementSpeedMultTimeLeft, fMovementRotationSpeedMultTimeLeft;
   } State;
   IMovementControllerRegisterInterface* pRegisterInterface;
   BSReadWriteLock Lock;
@@ -111,23 +111,23 @@ void MovementHandlerAgentDirectControl::UpdateSmallDelta(
   MovementReadGuard guard(Lock);
   Movement::MaxSpeeds maxSpeeds;
   for (unsigned i = 0; i < 28; ++i)
-    maxSpeeds.speeds[i] = 0.0f;
+    maxSpeeds.Speeds[i] = 0.0f;
   if (state->methods->getMaxSpeeds(state, maxSpeeds)) {
-    float delta = arUpdateData.input->deltaTime;
-    RampValueAndDecrementTimer_NiPoint3(State.direction, TargetMovementDirectionEuler,
-                  State.directionTimer, delta);
-    ramp(State.speed, fTargetMovementSpeedMult, State.speedTimer, delta);
-    RampValueAndDecrementTimer_NiPoint3(State.rotation, TargetMovementRotationSpeedMult,
-                  State.rotationTimer, delta);
-    arUpdateData.output->direction = State.direction;
+    float delta = arUpdateData.rUpdateData->fTimeDelta;
+    RampValueAndDecrementTimer_NiPoint3(State.MovementDirectionEuler, TargetMovementDirectionEuler,
+                  State.fMovementDirectionEulerTimeLeft, delta);
+    ramp(State.fMovementSpeedMult, fTargetMovementSpeedMult, State.fMovementSpeedMultTimeLeft, delta);
+    RampValueAndDecrementTimer_NiPoint3(State.MovementRotationSpeedMult, TargetMovementRotationSpeedMult,
+                  State.fMovementRotationSpeedMultTimeLeft, delta);
+    arUpdateData.rOutputDataSoFar->direction = State.MovementDirectionEuler;
     NiPoint3 speedVec(NiPoint3_ZERO);
-    MovementUtils_ComputeDirectionFromEulerAngles(State.direction, speedVec);
-    speedVec *= State.speed;
-    arUpdateData.output->speed = MovementUtils_ComputeCurrentSpeedForNormalizedDirection(speedVec, maxSpeeds);
+    MovementUtils_ComputeDirectionFromEulerAngles(State.MovementDirectionEuler, speedVec);
+    speedVec *= State.fMovementSpeedMult;
+    arUpdateData.rOutputDataSoFar->fMovementSpeed = MovementUtils_ComputeCurrentSpeedForNormalizedDirection(speedVec, maxSpeeds);
     NiPoint3 currentMaxRotationSpeed(NiPoint3_ZERO);
     state->GetMaxRotationSpeed(maxSpeeds, currentMaxRotationSpeed);
-    arUpdateData.output->rotationSpeed =
-        currentMaxRotationSpeed * State.rotation;
+    arUpdateData.rOutputDataSoFar->rotationSpeed =
+        currentMaxRotationSpeed * State.MovementRotationSpeedMult;
   }
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_UpdateSmallDelta
@@ -160,16 +160,16 @@ struct WriteGuard {
     ~WriteGuard() { if (lock) lock->UnlockWrite(); }
 };
 
-struct RotationState {
+struct MovementHandlerAgentDirectControl {
     char header[0x20];
-    NiPoint3 current;
+    NiPoint3 State_MovementDirectionEuler;
     char interpolationState[0x10];
-    float duration;
+    float State_fMovementDirectionEulerTimeLeft;
     char state[0x10];
-    BSReadWriteLock lock;
-    NiPoint3 target;
+    BSReadWriteLock Lock;
+    NiPoint3 TargetMovementDirectionEuler;
 };
-void MovementHandlerAgentDirectControl_SetMovementDirection(RotationState*, const NiPoint3&);
+void MovementHandlerAgentDirectControl_SetMovementDirection(MovementHandlerAgentDirectControl*, const NiPoint3&);
 
 inline float WrapAngle(float angle) {
     const float pi = 3.14159265358979323846f;
@@ -182,20 +182,20 @@ inline float WrapAngle(float angle) {
 }
 
 // src: reasoned from wrapping each Euler angle delta and storing the interpolation target.
-void SetRotationTarget(RotationState& rotation, const NiPoint3& arDirectionEuler, float afTime) {
-    WriteGuard guard(rotation.lock);
+void SetRotationTarget(MovementHandlerAgentDirectControl& rotation, const NiPoint3& arDirectionEuler, float afTime) {
+    WriteGuard guard(rotation.Lock);
     if (!(afTime >= 0.01f)) {
         MovementHandlerAgentDirectControl_SetMovementDirection(&rotation, arDirectionEuler);
         return;
     }
 
-    NiPoint3 delta = arDirectionEuler - rotation.current;
+    NiPoint3 delta = arDirectionEuler - rotation.State_MovementDirectionEuler;
     delta.x = WrapAngle(delta.x);
     delta.y = WrapAngle(delta.y);
     delta.z = WrapAngle(delta.z);
-    rotation.target = rotation.current;
-    rotation.target += delta;
-    rotation.duration = afTime;
+    rotation.TargetMovementDirectionEuler = rotation.State_MovementDirectionEuler;
+    rotation.TargetMovementDirectionEuler += delta;
+    rotation.State_fMovementDirectionEulerTimeLeft = afTime;
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_RampToMovementDirection
 
@@ -217,29 +217,29 @@ struct AutoWriteLock {
 };
 
 
-struct Target {
+struct MovementHandlerAgentDirectControl {
     uint8_t unk00[0x2c];
-    float unk2c;
+    float State_fMovementSpeedMult;
     uint8_t unk30[0x10];
-    float unk40;
+    float State_fMovementSpeedMultTimeLeft;
     uint8_t unk44[0x0c];
-    BSReadWriteLock lock;
+    BSReadWriteLock Lock;
     uint8_t unk58[0x0c];
-    float unk64;
+    float fTargetMovementSpeedMult;
 
     void Fn(float a1, float a2);
 };
 
-void Target::Fn(float afSpeedMult, float afTime) {
-    AutoWriteLock guard(&lock);
+void MovementHandlerAgentDirectControl::Fn(float afSpeedMult, float afTime) {
+    AutoWriteLock guard(&Lock);
     if (!(afTime >= 0.01f)) {
-        AutoWriteLock guard2(&lock);
-        unk40 = 0.0f;
-        unk2c = afSpeedMult;
-        unk64 = afSpeedMult;
+        AutoWriteLock guard2(&Lock);
+        State_fMovementSpeedMultTimeLeft = 0.0f;
+        State_fMovementSpeedMult = afSpeedMult;
+        fTargetMovementSpeedMult = afSpeedMult;
     } else {
-        unk64 = afSpeedMult;
-        unk40 = afTime;
+        fTargetMovementSpeedMult = afSpeedMult;
+        State_fMovementSpeedMultTimeLeft = afTime;
     }
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_RampToMovementSpeed

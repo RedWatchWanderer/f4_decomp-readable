@@ -105,7 +105,7 @@ namespace ns_Actor_ActorValueOwner_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -117,11 +117,11 @@ bool Actor_ActorValueOwner_lambda_4b841932_operator_call(void* context, Entry** 
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -349,9 +349,9 @@ public:
 class AIProcess {
 public:
     uint8_t unk00[0x58];
-    CachedValues* data;  // 58
+    CachedValues* pCachedValues;  // 58
 
-    bool GetRegenStamina() const { return data ? data->regenStamina : false; }
+    bool GetRegenStamina() const { return pCachedValues ? pCachedValues->regenStamina : false; }
 };
 
 class ActorState {
@@ -410,13 +410,13 @@ public:
     uint8_t unk000[0x128];
     ActorState actorState;  // 128
     uint8_t unk130[0x300 - 0x130];
-    AIProcess* currentProcess;  // 300
+    AIProcess* pCurrentProcess;  // 300
 };
 
 void Actor::RestoreStamina(float afSecondsElapsed)
 {
     bool delayed = UpdateRegenDelay(*BSTSingletonImplicit<ActorValue>::QInstance().stamina, afSecondsElapsed);
-    if (currentProcess && currentProcess->GetRegenStamina() && !delayed) {
+    if (pCurrentProcess && pCurrentProcess->GetRegenStamina() && !delayed) {
         if (!actorState.DoGetSprinting() || IsOnMount()) {
             if (this != TESObjectREFR_pPlayerRefr || !BSTSingletonSDMBase_pinstanceS_PlayerCamera->unk1a5) {
                 HandleRestoreActorValue(*BSTSingletonImplicit<ActorValue>::QInstance().stamina, afSecondsElapsed);
@@ -452,9 +452,9 @@ public:
 class AIProcess {
 public:
     uint8_t unk00[0x58];
-    CachedValues* data;  // 58
+    CachedValues* pCachedValues;  // 58
 
-    bool GetRegenAP() const { return data ? data->regenAP : false; }
+    bool GetRegenAP() const { return pCachedValues ? pCachedValues->regenAP : false; }
 };
 
 class ActorValueOwner {
@@ -479,7 +479,7 @@ public:
     uint8_t unk000[0x58];
     ActorValueOwner actorValueOwner;  // 58
     uint8_t unk060[0x300 - 0x60];
-    AIProcess* currentProcess;  // 300
+    AIProcess* pCurrentProcess;  // 300
 };
 
 void Actor::RestoreActionPoints(float afSecondsElapsed)
@@ -487,7 +487,7 @@ void Actor::RestoreActionPoints(float afSecondsElapsed)
     // Q14: the delay check takes the value through a named reference (keeps the process pointer in rcx)
     const ActorValueInfo& delayInfo = *BSTSingletonImplicit<ActorValue>::QInstance().actionPoints;
     bool delayed = UpdateRegenDelay(delayInfo, afSecondsElapsed);
-    if (currentProcess && currentProcess->GetRegenAP() && !delayed) {
+    if (pCurrentProcess && pCurrentProcess->GetRegenAP() && !delayed) {
         const ActorValueInfo& info = *BSTSingletonImplicit<ActorValue>::QInstance().actionPoints;
         float rate = GetRestoreActorValueRate(info);
         if (rate > 0.0f) {
@@ -523,9 +523,9 @@ public:
 class AIProcess {
 public:
     uint8_t unk00[0x58];
-    CachedValues* data;  // 58
+    CachedValues* pCachedValues;  // 58
 
-    bool GetRegenRads() const { return data ? data->regenRads : false; }
+    bool GetRegenRads() const { return pCachedValues ? pCachedValues->regenRads : false; }
 };
 
 class ActorValueOwner {
@@ -550,7 +550,7 @@ public:
     uint8_t unk000[0x58];
     ActorValueOwner actorValueOwner;  // 58
     uint8_t unk060[0x300 - 0x60];
-    AIProcess* currentProcess;  // 300
+    AIProcess* pCurrentProcess;  // 300
 };
 
 void Actor::RestoreRads(float afSecondsElapsed)
@@ -558,7 +558,7 @@ void Actor::RestoreRads(float afSecondsElapsed)
     // Q14: the delay check takes the value through a named reference (keeps the process pointer in rcx)
     const ActorValueInfo& delayInfo = *BSTSingletonImplicit<ActorValue>::QInstance().rads;
     bool delayed = UpdateRegenDelay(delayInfo, afSecondsElapsed);
-    if (currentProcess && currentProcess->GetRegenRads() && !delayed) {
+    if (pCurrentProcess && pCurrentProcess->GetRegenRads() && !delayed) {
         const ActorValueInfo& info = *BSTSingletonImplicit<ActorValue>::QInstance().rads;
         float rate = GetRestoreActorValueRate(info);
         if (rate > 0.0f) {
@@ -1111,7 +1111,7 @@ public:
 class BGSBodyPart {
 public:
     char precedingFields[0x100];
-    const ActorValueInfo* conditionValue;
+    const ActorValueInfo* Data_pActorValue;
 };
 
 class CrippledLimbVisitor {
@@ -1119,7 +1119,7 @@ public:
     CrippledLimbVisitor(const ActorValueOwner& owner, bool& result) : values(owner), crippled(result) {}
     bool operator()(const BGSBodyPart& limb) const
     {
-        const ActorValueInfo* conditionValue = limb.conditionValue;
+        const ActorValueInfo* conditionValue = limb.Data_pActorValue;
         crippled = conditionValue && !(values.GetActorValue(*conditionValue) > 0.0f);
         return !crippled;
     }
@@ -1137,13 +1137,13 @@ public:
     {
         bool keepGoing = true;
         for (unsigned int limb = 0; limb < kLimbCount && keepGoing; ++limb) {
-            if (const BGSBodyPart* bodyPart = bodyParts[limb])
+            if (const BGSBodyPart* bodyPart = pPartArray[limb])
                 keepGoing = visit(*bodyPart);
         }
     }
 
     char precedingFields[0x58];
-    BGSBodyPart* bodyParts[kLimbCount];
+    BGSBodyPart* pPartArray[kLimbCount];
 };
 
 class Actor {
@@ -1227,7 +1227,7 @@ protected:
 class TESRace {
 public:
     char beforeInjuredHealthThreshold[0x1bc];
-    float injuredHealthThreshold;
+    float Data_fInjuredHealthPercent;
 };
 
 
@@ -1255,12 +1255,12 @@ private:
         unsigned remaining : 11;
     } state;
     char beforeActorFlags[0x2d0 - 0x134];
-    uint32_t flags;
-    bool IsEssential() const { return (flags >> 26) & 1; }
+    uint32_t m_uFlags;
+    bool IsEssential() const { return (m_uFlags >> 26) & 1; }
     char beforeCurrentProcess[0x300 - 0x2d4];
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
     char beforeRace[0x418 - 0x308];
-    TESRace* race;
+    TESRace* pRace;
 };
 
 class PlayerCharacter : public Actor {
@@ -1285,11 +1285,11 @@ void Actor::HealthModifiedCallback(Actor* apActor, const ActorValueInfo& arInfo,
     if (apActor->state.life == kBleedout) {
         apActor->HandleBleedoutHealthModification(afOriginalValue, afDelta);
     } else if (apActor->state.life == kEssentialDown && afDelta > 0.0f && afOriginalValue + afDelta >= 1.0f &&
-               apActor->IsEssential() && !(AIProcess_GetEssentialDownTimer(apActor->currentProcess) > 0.0f)) {
-        AIProcess_SetEssentialDownTimer(apActor->currentProcess, fEssentialCompanionDeathTime_uValue_str);
+               apActor->IsEssential() && !(AIProcess_GetEssentialDownTimer(apActor->pCurrentProcess) > 0.0f)) {
+        AIProcess_SetEssentialDownTimer(apActor->pCurrentProcess, fEssentialCompanionDeathTime_uValue_str);
     }
 
-    const float thresholdRatio = apActor->race->injuredHealthThreshold;
+    const float thresholdRatio = apActor->pRace->Data_fInjuredHealthPercent;
     const ActorValueInfo& health = *ActorValue::QInstance().health;
     const float fpermanentHealth = apActor->GetPermanentActorValue(health);
     if (thresholdRatio > 0.0f) {
@@ -1474,15 +1474,15 @@ layout::EffectSetting* ActiveEffect_QEffectSetting(uint8_t *);
 void MagicCaster_InterruptCast(uint8_t *, bool);
 void Actor_SetWardState(uint8_t *, uint64_t);
 
-struct EffectList {
+struct MagicItem {
     uint8_t **items;
-    uint64_t unk08;
-    uint32_t count;
+    uint64_t SourceFiles;
+    uint32_t iFormFlags;
     uint32_t pad;
     uint8_t busy;
 
-    uint8_t **begin() const { return count == 0 ? 0 : items; }
-    uint8_t **end() const { return count == 0 ? 0 : items + count; }
+    uint8_t **begin() const { return iFormFlags == 0 ? 0 : items; }
+    uint8_t **end() const { return iFormFlags == 0 ? 0 : items + iFormFlags; }
 };
 
 // src: PC_PDB_2019 0x140df8010
@@ -1493,9 +1493,9 @@ void Actor_WardPowerModifiedCallback(uint8_t *apActor,uint8_t *arInfo,float afOr
         int64_t index = 4;
         do {
             uint8_t *self = *v9;
-            EffectList *v4;
+            MagicItem *v4;
             uint64_t v2;
-            if (((self != (uint8_t *)0x0) && (v4 = *(EffectList **)(self + 0x28), v4 != (EffectList *)0x0)) && (v2 = (*(uint64_t (**)(EffectList *))(*(int64_t *)v4 + 0x348))(v4), (int)v2 == 2)) {
+            if (((self != (uint8_t *)0x0) && (v4 = *(MagicItem **)(self + 0x28), v4 != (MagicItem *)0x0)) && (v2 = (*(uint64_t (**)(MagicItem *))(*(int64_t *)v4 + 0x348))(v4), (int)v2 == 2)) {
                 uint8_t *instance = BSTSingletonImplicit_ActorValue_QInstance();
                 if (MagicItem_HasActorValueEffect(*(uint8_t **)(self + 0x28), *(uint8_t **)(instance + 0x270))) {
                     MagicCaster_InterruptCast(self, false);
@@ -1511,8 +1511,8 @@ void Actor_WardPowerModifiedCallback(uint8_t *apActor,uint8_t *arInfo,float afOr
     }
     else {
         if (!(afDelta >= 0.0f)) {
-            EffectList *v4 = (EffectList *)(*(uint64_t (**)(uint8_t *))(*(int64_t *)(apActor + 0x110) + 0x38))(apActor + 0x110);
-            if (v4 != (EffectList *)0x0) {
+            MagicItem *v4 = (MagicItem *)(*(uint64_t (**)(uint8_t *))(*(int64_t *)(apActor + 0x110) + 0x38))(apActor + 0x110);
+            if (v4 != (MagicItem *)0x0) {
                 v4->busy = v4->busy + 1;
                 uint8_t **it = v4->begin();
                 uint8_t **end = v4->end();
@@ -1631,9 +1631,9 @@ class ActorValueInfo
 {
 public:
     uint8_t pad000[0x78];
-    ActorValueInfo* dependentActorValues[15];
+    ActorValueInfo* pDependentActorValues[15];
     uint8_t pad0F0[0x84];
-    uint32_t numDependentActorValues;
+    uint32_t uiNumDependentActorValues;
 };
 
 
@@ -1722,8 +1722,8 @@ void Actor::SPECIALModifiedCallback(Actor* apActor, const ActorValueInfo& arInfo
     if (afDelta >= 0.0f)
         return;
 
-    for (uint32_t i = 0; i < arInfo.numDependentActorValues; ++i) {
-        const ActorValueInfo* dependent = i < arInfo.numDependentActorValues ? arInfo.dependentActorValues[i] : nullptr;
+    for (uint32_t i = 0; i < arInfo.uiNumDependentActorValues; ++i) {
+        const ActorValueInfo* dependent = i < arInfo.uiNumDependentActorValues ? arInfo.pDependentActorValues[i] : nullptr;
         if (dependent == ActorValue::QInstance().health) {
             const ActorValueInfo& healthValue = *ActorValue::QInstance().health;
             afDelta = apActor->GetActorValue(healthValue);
@@ -1743,8 +1743,8 @@ class ActorValueInfo;
 
 namespace ActorValueEvents {
 struct ActorValueChangedEvent {
-    const ActorValueInfo* pActorValue;
-    Actor* pOwner;
+    const ActorValueInfo* rActorValue;
+    Actor* pOwnerOfValue;
 };
 }
 
@@ -1762,25 +1762,25 @@ public:
     }
 
     void* pUnknown00;
-    TESFileArray* pUnknown08;
+    TESFileArray* SourceFiles;
     void* pUnknown10;
     void* pUnknown18;
     void* pUnknown20;
-    void* pUnknown28;
+    void* strFullName;
     void* pUnknown30;
     void* pUnknown38;
     void* pUnknown40;
     void* pUnknown48;
     void* pUnknown50;
     void* pUnknown58;
-    void* pUnknown60;
-    void* pUnknown68;
+    void* pModifiedCallback__Impl;
+    void* cFormEditorID_pString;
     void* pUnknown70;
     const ActorValueInfo* pDependentActorValues[15];
     void* pUnknownF0;
     void* pUnknownF8;
     void* pUnknown100;
-    void* pUnknown108;
+    void* pDerivationFunction__Impl;
     void* pUnknown110;
     void* pUnknown118;
     void* pUnknown120;
@@ -1791,7 +1791,7 @@ public:
     void* pUnknown148;
     void* pUnknown150;
     void* pUnknown158;
-    void* pUnknown160;
+    void* strAbbreviation;
     int iOldActorValue;
     unsigned int uFlags;
     int eAVType;
@@ -1803,7 +1803,7 @@ public:
     void NotifyOfActorValueChanged(const ActorValueInfo& arValueInfo);
 
     void* pUnknown00;
-    TESFileArray* pUnknown08;
+    TESFileArray* SourceFiles;
     void* pUnknown10;
     void* pUnknown18;
     void* pUnknown20;
@@ -1824,8 +1824,8 @@ void Actor::NotifyOfActorValueChanged(const ActorValueInfo& arValueInfo) {
     for (unsigned int deriveIdx = 0; deriveIdx < arValueInfo.uiNumDependentActorValues; ++deriveIdx) {
         const ActorValueInfo* pDependent = arValueInfo.GetDependentActorValue(deriveIdx);
         if (pDependent) {
-            kEvent.pActorValue = pDependent;
-            kEvent.pOwner = this;
+            kEvent.rActorValue = pDependent;
+            kEvent.pOwnerOfValue = this;
             ActorValueChangedSource.Notify(kEvent);
         }
     }
@@ -1837,10 +1837,10 @@ namespace ns_Actor_ResetDerivedActorValues {
 class ActorValueInfo {
 public:
     char formData[0x16c];
-    uint32_t flags;
+    uint32_t uFlags;
 
-    bool HasFixedBase() const { return (flags >> 1) & 1; }
-    bool IsDerived() const { return (flags >> 15) & 1; }
+    bool HasFixedBase() const { return (uFlags >> 1) & 1; }
+    bool IsDerived() const { return (uFlags >> 15) & 1; }
 };
 
 class ActorValueOwner {
@@ -1919,7 +1919,7 @@ protected:
     static void CheckActorValueDamaged(Actor* actor, const ActorValueInfo& value, float previous, float delta);
 
     char actorData[0x2a0];
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
     char combatData[0x30];
     ActorValueStorage actorValues;
 };
@@ -1931,9 +1931,9 @@ void Actor::ResetDerivedActorValues()
     for (auto first = values.begin(), last = values.end(); first != last; ++first) {
         ActorValueInfo* value = *first;
         if (value && !value->HasFixedBase() && value->IsDerived()) {
-            if (currentProcess && currentProcess->middleHigh) {
-                CachedValues_SetActorValueDirty(currentProcess->middleHigh, *value);
-                CachedValues_SetPermanentActorValueDirty(currentProcess->middleHigh, *value);
+            if (pCurrentProcess && pCurrentProcess->middleHigh) {
+                CachedValues_SetActorValueDirty(pCurrentProcess->middleHigh, *value);
+                CachedValues_SetPermanentActorValueDirty(pCurrentProcess->middleHigh, *value);
             }
             actorValues.RemoveBaseActorValue(*value);
         }
@@ -1987,7 +1987,7 @@ struct TESDataHandler {
 };
 
 class Actor;
-struct ClearBaseSkill { Actor* actor; };
+struct ClearBaseSkill { Actor* __this; };
 class ActorValueOwner {
 public:
     virtual ~ActorValueOwner();
@@ -2191,15 +2191,15 @@ public:
 class ActorValueInfo : public TESForm {
 public:
     void* fullName_a;
-    void* fullName_b;
+    void* strFullName;
     void* description_a;
     void* description_b;
     void* pModifiedCallback_a;
     void* pModifiedCallback_b;
     void* cFormEditorID_a;
     void* cFormEditorID_b;
-    void* pDependentActorValues_a;
-    void* pDependentActorValues_b;
+    void* pModifiedCallback__Impl;
+    void* cFormEditorID_pString;
     void* pDerivationFunction_a;
     void* pDerivationFunction_b;
     void* sEnumNames_a;
@@ -2433,12 +2433,12 @@ struct EventSinkArray {
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
 class LocalBSTEventSource {
 public:
-    LocalBSTEventSource() : notifying(false) {}
-    EventSourceSpinLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
+    LocalBSTEventSource() : cNotifying(false) {}
+    EventSourceSpinLock mLock;
+    EventSinkArray pSinksA;
+    EventSinkArray pPendingRegistersA;
+    EventSinkArray pPendingUnregistersA;
+    bool cNotifying;
 };
 
 extern uint32_t S6_Actor_ActorValueOwner;
@@ -2834,116 +2834,116 @@ public:
 };
 
 // The table of values returned by BSTSingletonImplicit_ActorValue_QInstance; the class is not identified yet.
-class Unknown {
+class ActorValue {
 public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    Unknown_Value* unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    uint64_t unkb8;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    Unknown_Value* unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    uint64_t unk160;
-    uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
-    uint64_t unk180;
-    uint64_t unk188;
-    uint64_t unk190;
-    uint64_t unk198;
-    uint64_t unk1a0;
-    uint64_t unk1a8;
-    uint64_t unk1b0;
-    uint64_t unk1b8;
-    uint64_t unk1c0;
-    uint64_t unk1c8;
-    uint64_t unk1d0;
-    uint64_t unk1d8;
-    uint64_t unk1e0;
-    uint64_t unk1e8;
-    uint64_t unk1f0;
-    Unknown_Value* unk1f8;
-    uint64_t unk200;
-    uint64_t unk208;
-    uint64_t unk210;
-    uint64_t unk218;
-    uint64_t unk220;
-    uint64_t unk228;
-    uint64_t unk230;
-    uint64_t unk238;
-    uint64_t unk240;
-    uint64_t unk248;
-    uint64_t unk250;
-    uint64_t unk258;
-    uint64_t unk260;
-    uint64_t unk268;
-    uint64_t unk270;
-    uint64_t unk278;
-    uint64_t unk280;
-    uint64_t unk288;
-    uint64_t unk290;
-    uint64_t unk298;
-    uint64_t unk2a0;
-    uint64_t unk2a8;
-    uint64_t unk2b0;
-    uint64_t unk2b8;
-    uint64_t unk2c0;
-    uint64_t unk2c8;
-    uint64_t unk2d0;
-    uint64_t unk2d8;
-    uint64_t unk2e0;
-    uint64_t unk2e8;
-    uint64_t unk2f0;
-    uint64_t unk2f8;
-    uint64_t unk300;
-    uint64_t unk308;
-    uint64_t unk310;
-    uint64_t unk318;
-    uint64_t unk320;
-    Unknown_Value* unk328;
-    Unknown_Value* unk330;
+    uint64_t pABSORB_CHANCE;
+    uint64_t pACTION_POINTS;
+    uint64_t pAGGRESSION;
+    uint64_t pAGILITY;
+    Unknown_Value* pAIM_STABILITY;
+    uint64_t pALCHEMY;
+    uint64_t pANIMATION_MULT;
+    uint64_t pARMOR_PERKS;
+    uint64_t pASSISTANCE;
+    uint64_t pATTACK_DAMAGE_MULT;
+    uint64_t pBLINDNESS;
+    uint64_t pBLOCK;
+    uint64_t pBLOODY_MESS;
+    uint64_t pBOW_SPEED_BONUS;
+    uint64_t pBOW_STAGGER_BONUS;
+    uint64_t pBRAIN_CONDITION;
+    uint64_t pCARRY_WEIGHT;
+    uint64_t pCHARISMA;
+    uint64_t pCOMBAT_HEALTH_REGEN_MULT;
+    uint64_t pCONFIDENCE;
+    uint64_t pCRITICAL_CHANCE;
+    uint64_t pDAMAGE_RESISTANCE;
+    uint64_t pDEAFNESS;
+    uint64_t pENCHANTING;
+    uint64_t pENDURANCE;
+    uint64_t pENDURANCE_CONDITION;
+    uint64_t pEXPERIENCE;
+    uint64_t pHEALTH;
+    uint64_t pHEAL_RATE_MULT;
+    uint64_t pIDLE_CHATTER_TIME_MIN;
+    uint64_t pIDLE_CHATTER_TIME_MAX;
+    uint64_t pIGNORE_CRIPPLED_LIMBS;
+    uint64_t pINTELLIGENCE;
+    uint64_t pINVISIBILITY;
+    uint64_t pKARMA;
+    Unknown_Value* pLEFT_ATTACK_CONDITION;
+    uint64_t pLEFT_ITEM_CHARGE;
+    uint64_t pLEFT_MOBILITY_CONDITION;
+    uint64_t pLEFT_WEAPON_SPEED_MULT;
+    uint64_t pLOCKPICKING;
+    uint64_t pLUCK;
+    uint64_t pMASS;
+    uint64_t pMELEE_DAMAGE;
+    uint64_t pMORALITY;
+    uint64_t pMOVEMENT_NOISE_MULT;
+    uint64_t pNIGHT_EYE_BONUS;
+    uint64_t pPERCEPTION;
+    uint64_t pPERCEPTION_CONDITION;
+    uint64_t pPICKPOCKET;
+    uint64_t pPOISON_RESISTANCE;
+    uint64_t pPOWER_ARMOR_BATTERY;
+    uint64_t pPOWER_ARMOR_HEAD_CONDITION;
+    uint64_t pPOWER_ARMOR_TORSO_CONDITION;
+    uint64_t pPOWER_ARMOR_LEFT_ARM_CONDITION;
+    uint64_t pPOWER_ARMOR_RIGHT_ARM_CONDITION;
+    uint64_t pPOWER_ARMOR_LEFT_LEG_CONDITION;
+    uint64_t pPOWER_ARMOR_RIGHT_LEG_CONDITION;
+    uint64_t pRAD_HEALTH_MAX;
+    uint64_t pRADS;
+    uint64_t pFATIGUE_AP_MAX;
+    uint64_t pFATIGUE;
+    uint64_t pREFLECT_DAMAGE;
+    uint64_t pRESTORE_CONDITION_RATE;
+    Unknown_Value* pRIGHT_ATTACK_CONDITION;
+    uint64_t pRIGHT_ITEM_CHARGE;
+    uint64_t pRIGHT_MOBILITY_CONDITION;
+    uint64_t pROTATION_SPEED_CONDITION;
+    uint64_t pSHIELD_PERKS;
+    uint64_t pSHOUT_RECOVERY_MULT;
+    uint64_t pSNEAK;
+    uint64_t pSPEECHCRAFT;
+    uint64_t pSPEED_MULT;
+    uint64_t pSTAMINA;
+    uint64_t pSTRENGTH;
+    uint64_t pSUSPICIOUS;
+    uint64_t pTELEKINESIS;
+    uint64_t pUNARMED_DAMAGE;
+    uint64_t pVANS_PERK;
+    uint64_t pWARD_POWER;
+    uint64_t pWAITING_FOR_PLAYER;
+    uint64_t pWATER_BREATHING;
+    uint64_t pWATER_WALKING;
+    uint64_t pWEAPON_SPEED_MULT;
+    uint64_t pWEAP_RELOAD_SPEED_MULT;
+    uint64_t pRESTORE_HEALTH_RATE;
+    uint64_t pRESTORE_AP_RATE;
+    uint64_t pAP_RATE_MULT;
+    uint64_t pRESTORE_RADS_RATE;
+    uint64_t pRADS_RATE_MULT;
+    uint64_t pRESTORE_FATIGUE_RATE;
+    uint64_t pFATIGUE_RATE_MULT;
+    uint64_t pCONDITION_RATE_MULT;
+    uint64_t pFIRE_RESISTANCE;
+    uint64_t pELECTRICAL_RESISTANCE;
+    uint64_t pFROST_RESISTANCE;
+    uint64_t pMAGIC_RESISTANCE;
+    uint64_t pRAD_INGESTION_RESISTANCE;
+    uint64_t pRAD_EXPOSURE_RESISTANCE;
+    uint64_t pENERGY;
+    uint64_t pENERGY_RESISTANCE;
+    uint64_t pPARALYSIS;
+    Unknown_Value* pATTACK_CONDITION_ALT1;
+    Unknown_Value* pATTACK_CONDITION_ALT2;
 };
 
 class UnknownCopy;
 
-Unknown* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 float CombatFormulas_CalculateActorAimStability(Actor* actor);
 void Actor_DropAddOnObjects(Actor* actor);
 void ActorUtils_UnequipItems(Actor* actor, Unknown_Value* value);
@@ -2965,26 +2965,26 @@ void AttackConditionModified(Actor* apActor, Unknown_Value* arInfo, bool abCripp
     if (abCrippleStatusChanged && apActor) {
         bool bcrippled = !(apActor->unk58.GetActorValue(arInfo) > 0.0f);
         if (apActor == TESObjectREFR_pPlayerRefr) {
-            Unknown_Value* current = BSTSingletonImplicit_ActorValue_QInstance()->unk20;
-            Unknown_Value* target = BSTSingletonImplicit_ActorValue_QInstance()->unk20;
+            Unknown_Value* current = BSTSingletonImplicit_ActorValue_QInstance()->pAIM_STABILITY;
+            Unknown_Value* target = BSTSingletonImplicit_ActorValue_QInstance()->pAIM_STABILITY;
             apActor->unk58.ModActorValue(1, target, CombatFormulas_CalculateActorAimStability(apActor) - apActor->unk58.GetActorValue(current));
             if (bcrippled && bPlayerUnequipAttackCondition_uValue_str && !apActor->pRace->IsFlag19Set()) {
                 ActorUtils_UnequipItems(apActor, arInfo);
             }
         } else if (bcrippled && !apActor->pRace->IsFlag19Set()) {
-            if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->unk1f8) {
+            if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->pRIGHT_ATTACK_CONDITION) {
                 Actor_DropAddOnObjects(apActor);
             }
             ActorUtils_UnequipItems(apActor, arInfo);
         }
         UnknownCopy* sound = nullptr;
-        if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->unk1f8) {
+        if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->pRIGHT_ATTACK_CONDITION) {
             sound = AttackInjuredRight_pForm;
-        } else if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->unk118) {
+        } else if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->pLEFT_ATTACK_CONDITION) {
             sound = AttackInjuredLeft_pForm;
-        } else if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->unk328) {
+        } else if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->pATTACK_CONDITION_ALT1) {
             sound = AttackInjuredAlt1_pForm;
-        } else if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->unk330) {
+        } else if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->pATTACK_CONDITION_ALT2) {
             sound = AttackInjuredAlt2_pForm;
         }
         if (sound) {
@@ -3320,13 +3320,13 @@ namespace
 // @f4 0x140df9f30  game/ai/Actor_ActorValueOwner.cpp:1207
 namespace ns_BrainConditionModified {
 
-struct Manager
+struct ActorValue
 {
     uint8_t unk00[0x10];
-    void* unk10;
+    void* pAGGRESSION;
 };
 
-Manager* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 struct Actor
 {
@@ -3352,12 +3352,12 @@ void SinkOwner::BrainConditionModified(bool abCrippleStatusChanged, float afNewV
     {
         if (afNewValue > 0.0f)
         {
-            void* owner = BSTSingletonImplicit_ActorValue_QInstance()->unk10;
+            void* owner = BSTSingletonImplicit_ActorValue_QInstance()->pAGGRESSION;
             sink.SetBaseActorValue(owner, static_cast<float>(Actor_GetActorBaseAggression()));
         }
         else
         {
-            void* owner = BSTSingletonImplicit_ActorValue_QInstance()->unk10;
+            void* owner = BSTSingletonImplicit_ActorValue_QInstance()->pAGGRESSION;
             sink.SetBaseActorValue(owner, 3.0f);
         }
     }
@@ -3415,16 +3415,16 @@ struct RestoreActorValuesFunctor
 {
     BSContainer::ForEachResult Actor_ActorValueOwner_lambda_8e475e2e_operator_call(const ActorValueInfo& arInfo);
 
-    Actor* pActor;          // 00
-    float* pfTimeDelta;     // 08
+    Actor* __this;          // 00
+    float* afSecondsElapsed;     // 08
 };
 
 BSContainer::ForEachResult RestoreActorValuesFunctor::Actor_ActorValueOwner_lambda_8e475e2e_operator_call(const ActorValueInfo& arInfo)
 {
     if (!arInfo.GetNoRestore())
     {
-        Actor* pOwner = pActor;
-        float fTimeDelta = *pfTimeDelta;
+        Actor* pOwner = __this;
+        float fTimeDelta = *afSecondsElapsed;
         float fRate = pOwner->GetRestoreActorValueRate(arInfo);
         if (fRate > 0.0f)
             pOwner->kActorValueOwner.RestoreActorValue(arInfo, fRate * fTimeDelta);
@@ -3725,8 +3725,8 @@ struct FloatValue
 
 struct Node
 {
-    Object* object;
-    FloatValue* scale;
+    Object* __this;
+    FloatValue* afSecondsElapsed;
 };
 
 struct TypeInfo
@@ -3736,8 +3736,8 @@ struct TypeInfo
 
 struct Context
 {
-    TypeInfo* unk00;
-    Node* unk08;
+    TypeInfo* aeType;
+    Node* arFunctor;
 };
 
 extern float Actor_GetRestoreActorValueRate(Object* object, Target* target);
@@ -3747,13 +3747,13 @@ int Actor_ActorValueOwner_lambda_3523f550_operator_call(Context* context, Target
 {
     Context* savedContext = context;
     if (apForm != 0) {
-        uint32_t typeId = context->unk00->typeId;
+        uint32_t typeId = context->aeType->typeId;
         if (typeId == 10 || apForm->type == typeId) {
             if (!apForm->Bit1()) {
-                Node* node = savedContext->unk08;
+                Node* node = savedContext->arFunctor;
                 if (!apForm->Bit28()) {
-                    float factor = node->scale->value;
-                    Object* object = node->object;
+                    float factor = node->afSecondsElapsed->value;
+                    Object* object = node->__this;
                     float amount = Actor_GetRestoreActorValueRate(object, apForm);
                     if (amount > 0.0f) {
                         Actor* dispatcher = &object->dispatcher;
@@ -3773,7 +3773,7 @@ extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPoin
 extern "C" void Actor_ResetDamagePerSecond(void* self, void* arg);
 
 struct Cls {
-    void*** vtblSlot;
+    void*** arFunctor;
 };
 
 extern "C" uint32_t Actor_ActorValueOwner_lambda_9e2b9b08_operator_call(Cls* self, void* ahActor)
@@ -3782,7 +3782,7 @@ extern "C" uint32_t Actor_ActorValueOwner_lambda_9e2b9b08_operator_call(Cls* sel
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ahActor, &spactor);
     void* ptr = spactor;
     if (ptr != nullptr) {
-        void** vtbl = *self->vtblSlot;
+        void** vtbl = *self->arFunctor;
         void* method = *vtbl;
         Actor_ResetDamagePerSecond(ptr, method);
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
@@ -3806,9 +3806,9 @@ struct Actor {
     uint32_t type;
 };
 
-struct Middle {
+struct AIProcess {
     uint8_t unk00[0x58];
-    void* target;
+    void* pCachedValues;
 };
 
 void CachedValues_SetActorValueDirty(void* target, Actor* actor);
@@ -3820,36 +3820,36 @@ struct Tracker {
 
 struct Manager {
     uint8_t unk000[0x300];
-    Middle* middle;
+    AIProcess* pCurrentProcess;
     uint8_t unk308[0x30];
     Tracker tracker;
 };
 
 struct ManagerRef {
-    Manager* manager;
+    Manager* __this;
 };
 
 struct Handler {
     uint32_t Actor_ActorValueOwner_lambda_2a9eff19_operator_call(Actor* actor);
 
-    uint32_t* type;
-    ManagerRef* ref;
+    uint32_t* aeType;
+    ManagerRef* arFunctor;
 };
 
 // Registers actor with the manager when it matches.
 uint32_t Handler::Actor_ActorValueOwner_lambda_2a9eff19_operator_call(Actor* apForm) {
     if (apForm) {
-        uint32_t wanted = *type;
+        uint32_t wanted = *aeType;
         if (wanted == 10 || apForm->type == wanted) {
             if (!apForm->IsDead()) {
-                ManagerRef* owner = ref;
+                ManagerRef* owner = arFunctor;
                 if (apForm->IsTracked()) {
-                Middle* middle = owner->manager->middle;
-                if (middle && middle->target) {
-                    CachedValues_SetActorValueDirty(middle->target, apForm);
-                    CachedValues_SetPermanentActorValueDirty(owner->manager->middle->target, apForm);
+                AIProcess* middle = owner->__this->pCurrentProcess;
+                if (middle && middle->pCachedValues) {
+                    CachedValues_SetActorValueDirty(middle->pCachedValues, apForm);
+                    CachedValues_SetPermanentActorValueDirty(owner->__this->pCurrentProcess->pCachedValues, apForm);
                 }
-                owner->manager->tracker.ActorValueStorage_RemoveBaseActorValue(apForm);
+                owner->__this->tracker.ActorValueStorage_RemoveBaseActorValue(apForm);
                 }
             }
         }
@@ -3900,17 +3900,17 @@ int32_t Find_DragonSoulGained_Event_ArrayEqualFunctor(BSTPointerArray* array, vo
 
 // @f4 0x140dfaee0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_DragonSoulGained_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_DragonSoulGained_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_DragonSoulGained_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_DragonSoulGained_Event(BSTArray_BSTEventSink_DragonSoulGained_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -3925,9 +3925,9 @@ template <class T>
 class NiPointer
 {
 public:
-    NiPointer() : object(0) {}
+    NiPointer() : m_pObject(0) {}
 
-    T* object;
+    T* m_pObject;
 };
 
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t& handle, NiPointer<TESObjectREFR>& out);
@@ -3940,7 +3940,7 @@ struct TargetHolder
 
 struct ResetFunctor
 {
-    TargetHolder** holder;
+    TargetHolder** arFunctor;
 };
 
 struct HandleArray : BSTArrayHeapAllocator, BSTArrayBase
@@ -3967,10 +3967,10 @@ int HandleArray::BSTArray_ForEach_lambda_9e2b9b08(ResetFunctor& functor)
     {
         NiPointer<TESObjectREFR> ref;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, ref);
-        TESObjectREFR* refr = ref.object;
+        TESObjectREFR* refr = ref.m_pObject;
         if (refr)
         {
-            Actor_ResetDamagePerSecond(refr, (*functor.holder)->target);
+            Actor_ResetDamagePerSecond(refr, (*functor.arFunctor)->target);
             refr->DecRefCount();
         }
     }
@@ -4125,9 +4125,9 @@ void TESObjectREFR::ActiveEffectList_ForEach_HoldWardSpellsActiveEffectVisitor()
 // @f4 0x140dfb120  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_HoldWardSpellsActiveEffectVisitor {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -4140,19 +4140,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_HoldWardSpellsActiveEffectVisitor(Node* node, Arg* arg);
+void BSTArray_ForEach_HoldWardSpellsActiveEffectVisitor(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_HoldWardSpellsActiveEffectVisitor(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_HoldWardSpellsActiveEffectVisitor
@@ -4161,8 +4161,8 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 namespace ns_ActorValue_ForEachActorValue_lambda_14b1c3db {
 struct ActorValueInfo {
     uint8_t unk000[0x16c];
-    uint32_t flags;
-    int32_t kind;
+    uint32_t uFlags;
+    int32_t eAVType;
 };
 typedef ActorValueInfo AVI;
 
@@ -4173,15 +4173,15 @@ struct ArrayIter {
     bool operator!=(const ArrayIter& o) const { return ptr != o.ptr; }
 };
 
-struct AVArray {
-    AVI** data;
+struct BSTArray_ActorValueInfo_ptr {
+    AVI** pBuffer;
     uint64_t capacity;
-    uint32_t size;
-    ArrayIter begin() { AVI** first = 0; if (size) first = data; ArrayIter r = { first }; return r; }
-    ArrayIter end() { AVI** last; if (!size) last = 0; else last = data + size; ArrayIter r = { last }; return r; }
+    uint32_t iSize;
+    ArrayIter begin() { AVI** first = 0; if (iSize) first = pBuffer; ArrayIter r = { first }; return r; }
+    ArrayIter end() { AVI** last; if (!iSize) last = 0; else last = pBuffer + iSize; ArrayIter r = { last }; return r; }
 };
 
-struct AIProcess { uint8_t unk000[0x58]; void* sink; };
+struct AIProcess { uint8_t unk000[0x58]; void* pCachedValues; };
 struct Storage { uint32_t unk; };
 struct Actor {
     uint8_t unk000[0x300];
@@ -4189,15 +4189,15 @@ struct Actor {
     uint8_t unk308[0x30];
     uint32_t unk338;
 };
-struct Owner { Actor* link; };
+struct Owner { Actor* __this; };
 
 struct ActorValue {
     uint8_t unk000[0x438];
-    AVArray mode5;
+    BSTArray_ActorValueInfo_ptr ConditionActorValuesA;
 };
 struct GlobalConfig {
     uint8_t unk000[0x998];
-    AVArray all;
+    BSTArray_ActorValueInfo_ptr all;
 };
 
 extern GlobalConfig* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -4212,7 +4212,7 @@ void ActorValue_ForEachActorValue_lambda_14b1c3db(Owner* arFunctor, int aeType)
 {
     if (aeType == 5) {
         ActorValue* av = BSTSingletonImplicit_ActorValue_QInstance();
-        for (AVI* info : av->mode5) {
+        for (AVI* info : av->ConditionActorValuesA) {
             if (!info)
                 continue;
             if (!Actor_ActorValueOwner_lambda_14b1c3db_operator_call(arFunctor, info))
@@ -4224,14 +4224,14 @@ void ActorValue_ForEachActorValue_lambda_14b1c3db(Owner* arFunctor, int aeType)
     for (AVI* info : cfg->all) {
         if (!info)
             continue;
-        if (aeType == 10 || info->kind == aeType) {
-            uint32_t flags = info->flags;
+        if (aeType == 10 || info->eAVType == aeType) {
+            uint32_t flags = info->uFlags;
             if (!((uint8_t)(flags >> 1) & 1) && ((uint8_t)(flags >> 15) & 1)) {
-                if (arFunctor->link->pCurrentProcess && arFunctor->link->pCurrentProcess->sink) {
-                    CachedValues_SetActorValueDirty(arFunctor->link->pCurrentProcess->sink, info);
-                    CachedValues_SetPermanentActorValueDirty(arFunctor->link->pCurrentProcess->sink, info);
+                if (arFunctor->__this->pCurrentProcess && arFunctor->__this->pCurrentProcess->pCachedValues) {
+                    CachedValues_SetActorValueDirty(arFunctor->__this->pCurrentProcess->pCachedValues, info);
+                    CachedValues_SetPermanentActorValueDirty(arFunctor->__this->pCurrentProcess->pCachedValues, info);
                 }
-                ActorValueStorage_RemoveBaseActorValue(&arFunctor->link->unk338, info);
+                ActorValueStorage_RemoveBaseActorValue(&arFunctor->__this->unk338, info);
             }
         }
     }
@@ -4247,8 +4247,8 @@ namespace ns_ActorValue_ForEachActorValue_lambda_2af2606a {
 struct ActorValueInfo
 {
     char pad000[0x16c];
-    unsigned int flags;
-    int type;
+    unsigned int uFlags;
+    int eAVType;
 };
 
 struct AVInfoArray
@@ -4312,7 +4312,7 @@ void ActorValue_ForEachActorValue_lambda_2af2606a(const Lambda& arFunctor, int a
         for (; it != end; ++it)
         {
             ActorValueInfo* info = *it;
-            if (info && (aeType == 10 || info->type == aeType) && !(bool)((info->flags >> 1) & 1))
+            if (info && (aeType == 10 || info->eAVType == aeType) && !(bool)((info->uFlags >> 1) & 1))
             {
                 if (!Actor_ActorValueOwner_lambda_2af2606a_operator_call(&arFunctor, info))
                     return;
@@ -4531,8 +4531,8 @@ class ActorValueInfo : public TESForm, public TESFullName, public TESDescription
 public:
     enum FlagBit { kSkipTypeScanBit = 1, kNoRestoreBit = 28 };
 
-    uint32_t flags;
-    ActorValue::AVType type;
+    uint32_t uFlags;
+    ActorValue::AVType eAVType;
 };
 
 // src: RTTI (owner interface) and PC_PDB_2019 (RestoreActorValue)
@@ -4602,8 +4602,8 @@ extern "C" TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 class lambda_8e475e2eb9a25bc1d065771c1bee637f
 {
 public:
-    Actor* actor;
-    const float* elapsedTime;
+    Actor* __this;
+    const float* afSecondsElapsed;
 };
 
 // src: PC_PDB_2019 0x140dfb380
@@ -4615,11 +4615,11 @@ void ActorValue::ForEachActorValue(const lambda_8e475e2eb9a25bc1d065771c1bee637f
         const auto& values = QInstance().conditionValues;
         for (const ActorValueInfo* info : values) {
             if (info) {
-                const auto flags = info->flags;
+                const auto flags = info->uFlags;
                 const auto restoreFlag = static_cast<uint8_t>(flags >> ActorValueInfo::kNoRestoreBit);
                 if (!(restoreFlag & 1)) {
-                    Actor* actor = arFunctor.actor;
-                    const __m128 elapsed = _mm_load_ss(arFunctor.elapsedTime);
+                    Actor* actor = arFunctor.__this;
+                    const __m128 elapsed = _mm_load_ss(arFunctor.afSecondsElapsed);
                     const __m128 rate = _mm_set1_ps(actor->GetRestoreActorValueRate(*info));
                     if (_mm_cvtss_f32(rate) > 0.0f) {
                         const float amount = _mm_cvtss_f32(_mm_mul_ss(elapsed, rate));
@@ -4634,14 +4634,14 @@ void ActorValue::ForEachActorValue(const lambda_8e475e2eb9a25bc1d065771c1bee637f
     const auto& forms = BSTSingletonSDMBase_pinstanceS_TESDataHandler->forms[TESDataHandler::kActorValueInfo];
     for (const TESForm* form : forms) {
         const auto* info = static_cast<const ActorValueInfo*>(form);
-        if (info && (aeType == kAll || info->type == aeType)) {
-            const auto flags = info->flags;
+        if (info && (aeType == kAll || info->eAVType == aeType)) {
+            const auto flags = info->uFlags;
             const auto typeFlag = static_cast<uint8_t>(flags >> ActorValueInfo::kSkipTypeScanBit);
             if (!(typeFlag & 1)) {
                 const auto restoreFlag = static_cast<uint8_t>(flags >> ActorValueInfo::kNoRestoreBit);
                 if (!(restoreFlag & 1)) {
-                    Actor* actor = arFunctor.actor;
-                    const float elapsed = _mm_cvtss_f32(_mm_load_ss(arFunctor.elapsedTime));
+                    Actor* actor = arFunctor.__this;
+                    const float elapsed = _mm_cvtss_f32(_mm_load_ss(arFunctor.afSecondsElapsed));
                     float rate = actor->GetRestoreActorValueRate(*info);
                     if (rate > 0.0f) {
                         rate *= elapsed;
@@ -4664,7 +4664,7 @@ class BSAnimationGraphManager {
 public:
     virtual ~BSAnimationGraphManager();
 
-    volatile long refCount;  // 08
+    volatile long uiRefCount;  // 08
 };
 
 void BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2498440(BSAnimationGraphManager* a_result, void* a_arg);
@@ -4687,7 +4687,7 @@ void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimation
         BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2498440(spmanager, arFunctor);
     }
     BSAnimationGraphManager* held = spmanager;
-    if (held && _InterlockedDecrement(&held->refCount) == 0) {
+    if (held && _InterlockedDecrement(&held->uiRefCount) == 0) {
         delete held;
     }
 }
@@ -4770,8 +4770,8 @@ struct TESDataHandler {
 };
 
 struct Query {
-    const int* wanted;
-    void* target;
+    const int* aeType;
+    void* arFunctor;
 };
 
 int Actor_ActorValueOwner_lambda_2af2606a_operator_call(void* target, Item* item);
@@ -4780,11 +4780,11 @@ int Actor_ActorValueOwner_lambda_2af2606a_operator_call(void* target, Item* item
 void TESDataHandler_ForEachFormOfType_lambda_0a1bb529(TESDataHandler* owner, int aeType, Query* arFunc) {
     for (Item* pform : owner->lists[aeType]) {
         if (pform) {
-            int kind = *arFunc->wanted;
+            int kind = *arFunc->aeType;
             if (kind == 10 || pform->kind == kind) {
                 bool disabled = ((pform->flags >> 1) & 1) != 0;
                 if (!disabled) {
-                    if (Actor_ActorValueOwner_lambda_2af2606a_operator_call(arFunc->target, pform) == 0)
+                    if (Actor_ActorValueOwner_lambda_2af2606a_operator_call(arFunc->arFunctor, pform) == 0)
                         break;
                 }
             }
@@ -4923,7 +4923,7 @@ struct BodyPart
 struct BodyPartData
 {
     uint8_t pad00[0x58];       // 0x00
-    BodyPart* parts[26];       // 0x58 pPartArray
+    BodyPart* pPartArray[26];       // 0x58 pPartArray
 };
 
 // The owner exposes an actor value subobject with a virtual table.
@@ -4942,8 +4942,8 @@ struct ActorValueHolder
 // The visitor keeps a result byte and the actor whose values it reads.
 struct CrippledVisitor
 {
-    uint8_t* result;       // 0x00 bresult
-    ActorValueHolder* actor; // 0x08 __this
+    uint8_t* bresult;       // 0x00 bresult
+    ActorValueHolder* __this; // 0x08 __this
 };
 
 // Visits each body part until the visitor asks to stop.
@@ -4952,7 +4952,7 @@ void BGSBodyPartData_ForEachPart_lambda_2ce5df49(BodyPartData* self, CrippledVis
 {
     bool keepGoing = true;
     unsigned int i = 0;
-    BodyPart** part = self->parts;
+    BodyPart** part = self->pPartArray;
     do
     {
         if (!keepGoing)
@@ -4961,10 +4961,10 @@ void BGSBodyPartData_ForEachPart_lambda_2ce5df49(BodyPartData* self, CrippledVis
         {
             void* actorValue = (*part)->actorValue;
             int crippled = actorValue != nullptr &&
-                !(((float (*)(ValueOwner*, void*))visitor->actor->valueOwner.vtable[1])(
-                    &visitor->actor->valueOwner, actorValue) > 0.0f);
-            *visitor->result = static_cast<uint8_t>(crippled);
-            keepGoing = !*visitor->result;
+                !(((float (*)(ValueOwner*, void*))visitor->__this->valueOwner.vtable[1])(
+                    &visitor->__this->valueOwner, actorValue) > 0.0f);
+            *visitor->bresult = static_cast<uint8_t>(crippled);
+            keepGoing = !*visitor->bresult;
         }
         ++i;
         ++part;
@@ -5061,18 +5061,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140DFBAB0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_DragonSoulGained_Event {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140DFBAB0();
+    BSTEventSource_DragonSoulGained_Event();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140DFBAB0::LockedLists140DFBAB0() : flag(false)
+BSTEventSource_DragonSoulGained_Event::BSTEventSource_DragonSoulGained_Event() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_DragonSoulGained_Event_ctor
@@ -5101,20 +5101,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_DragonSoulGained_Event {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_DragonSoulGained_Event_dtor(Object* object) {
+void BSTEventSource_DragonSoulGained_Event_dtor(BSTEventSource_DragonSoulGained_Event* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -5124,7 +5124,7 @@ void BSTEventSource_DragonSoulGained_Event_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -5134,7 +5134,7 @@ void BSTEventSource_DragonSoulGained_Event_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -5289,108 +5289,108 @@ struct GameObj {
 };
 
 // Process-wide table returned by the initializer; the lookup key sits at 0x270.
-struct ProcessTable {
-    uint64_t unk000;
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
-    uint64_t unk0a0;
-    uint64_t unk0a8;
-    uint64_t unk0b0;
-    uint64_t unk0b8;
-    uint64_t unk0c0;
-    uint64_t unk0c8;
-    uint64_t unk0d0;
-    uint64_t unk0d8;
-    uint64_t unk0e0;
-    uint64_t unk0e8;
-    uint64_t unk0f0;
-    uint64_t unk0f8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    uint64_t unk160;
-    uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
-    uint64_t unk180;
-    uint64_t unk188;
-    uint64_t unk190;
-    uint64_t unk198;
-    uint64_t unk1a0;
-    uint64_t unk1a8;
-    uint64_t unk1b0;
-    uint64_t unk1b8;
-    uint64_t unk1c0;
-    uint64_t unk1c8;
-    uint64_t unk1d0;
-    uint64_t unk1d8;
-    uint64_t unk1e0;
-    uint64_t unk1e8;
-    uint64_t unk1f0;
-    uint64_t unk1f8;
-    uint64_t unk200;
-    uint64_t unk208;
-    uint64_t unk210;
-    uint64_t unk218;
-    uint64_t unk220;
-    uint64_t unk228;
-    uint64_t unk230;
-    uint64_t unk238;
-    uint64_t unk240;
-    uint64_t unk248;
-    uint64_t unk250;
-    uint64_t unk258;
-    uint64_t unk260;
-    uint64_t unk268;
-    void* key;
+struct ActorValue {
+    uint64_t pABSORB_CHANCE;
+    uint64_t pACTION_POINTS;
+    uint64_t pAGGRESSION;
+    uint64_t pAGILITY;
+    uint64_t pAIM_STABILITY;
+    uint64_t pALCHEMY;
+    uint64_t pANIMATION_MULT;
+    uint64_t pARMOR_PERKS;
+    uint64_t pASSISTANCE;
+    uint64_t pATTACK_DAMAGE_MULT;
+    uint64_t pBLINDNESS;
+    uint64_t pBLOCK;
+    uint64_t pBLOODY_MESS;
+    uint64_t pBOW_SPEED_BONUS;
+    uint64_t pBOW_STAGGER_BONUS;
+    uint64_t pBRAIN_CONDITION;
+    uint64_t pCARRY_WEIGHT;
+    uint64_t pCHARISMA;
+    uint64_t pCOMBAT_HEALTH_REGEN_MULT;
+    uint64_t pCONFIDENCE;
+    uint64_t pCRITICAL_CHANCE;
+    uint64_t pDAMAGE_RESISTANCE;
+    uint64_t pDEAFNESS;
+    uint64_t pENCHANTING;
+    uint64_t pENDURANCE;
+    uint64_t pENDURANCE_CONDITION;
+    uint64_t pEXPERIENCE;
+    uint64_t pHEALTH;
+    uint64_t pHEAL_RATE_MULT;
+    uint64_t pIDLE_CHATTER_TIME_MIN;
+    uint64_t pIDLE_CHATTER_TIME_MAX;
+    uint64_t pIGNORE_CRIPPLED_LIMBS;
+    uint64_t pINTELLIGENCE;
+    uint64_t pINVISIBILITY;
+    uint64_t pKARMA;
+    uint64_t pLEFT_ATTACK_CONDITION;
+    uint64_t pLEFT_ITEM_CHARGE;
+    uint64_t pLEFT_MOBILITY_CONDITION;
+    uint64_t pLEFT_WEAPON_SPEED_MULT;
+    uint64_t pLOCKPICKING;
+    uint64_t pLUCK;
+    uint64_t pMASS;
+    uint64_t pMELEE_DAMAGE;
+    uint64_t pMORALITY;
+    uint64_t pMOVEMENT_NOISE_MULT;
+    uint64_t pNIGHT_EYE_BONUS;
+    uint64_t pPERCEPTION;
+    uint64_t pPERCEPTION_CONDITION;
+    uint64_t pPICKPOCKET;
+    uint64_t pPOISON_RESISTANCE;
+    uint64_t pPOWER_ARMOR_BATTERY;
+    uint64_t pPOWER_ARMOR_HEAD_CONDITION;
+    uint64_t pPOWER_ARMOR_TORSO_CONDITION;
+    uint64_t pPOWER_ARMOR_LEFT_ARM_CONDITION;
+    uint64_t pPOWER_ARMOR_RIGHT_ARM_CONDITION;
+    uint64_t pPOWER_ARMOR_LEFT_LEG_CONDITION;
+    uint64_t pPOWER_ARMOR_RIGHT_LEG_CONDITION;
+    uint64_t pRAD_HEALTH_MAX;
+    uint64_t pRADS;
+    uint64_t pFATIGUE_AP_MAX;
+    uint64_t pFATIGUE;
+    uint64_t pREFLECT_DAMAGE;
+    uint64_t pRESTORE_CONDITION_RATE;
+    uint64_t pRIGHT_ATTACK_CONDITION;
+    uint64_t pRIGHT_ITEM_CHARGE;
+    uint64_t pRIGHT_MOBILITY_CONDITION;
+    uint64_t pROTATION_SPEED_CONDITION;
+    uint64_t pSHIELD_PERKS;
+    uint64_t pSHOUT_RECOVERY_MULT;
+    uint64_t pSNEAK;
+    uint64_t pSPEECHCRAFT;
+    uint64_t pSPEED_MULT;
+    uint64_t pSTAMINA;
+    uint64_t pSTRENGTH;
+    uint64_t pSUSPICIOUS;
+    uint64_t pTELEKINESIS;
+    uint64_t pUNARMED_DAMAGE;
+    uint64_t pVANS_PERK;
+    void* pWARD_POWER;
 };
 
 // The caller's argument holds the target object at offset 0x28.
-struct CallerArg {
+struct ActorMagicCaster {
     uint64_t unk000;
-    uint64_t unk008;
+    uint64_t hSounds_pBuffer;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
-    GameObj* obj;
+    GameObj* pCurrentSpell;
 };
 
-extern "C" ProcessTable* BSTSingletonImplicit_ActorValue_QInstance();
+extern "C" ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" bool MagicItem_HasActorValueEffect(GameObj* object, void* key);
-extern "C" void MagicCaster_InterruptCast(CallerArg* arg, int mode);
+extern "C" void MagicCaster_InterruptCast(ActorMagicCaster* arg, int mode);
 
 // Returns true on every path; the checks gate the side effects only.
-bool InterruptWardSpellsMagicCasterVisitor_operator_call(void* owner, CallerArg* apCaster) {
+bool InterruptWardSpellsMagicCasterVisitor_operator_call(void* owner, ActorMagicCaster* apCaster) {
     if (!apCaster)
         return true;
 
-    GameObj* obj = apCaster->obj;
+    GameObj* obj = apCaster->pCurrentSpell;
     if (!obj)
         return true;
 
@@ -5398,8 +5398,8 @@ bool InterruptWardSpellsMagicCasterVisitor_operator_call(void* owner, CallerArg*
     if (vt->slot348(obj) != 2)
         return true;
 
-    ProcessTable* table = BSTSingletonImplicit_ActorValue_QInstance();
-    if (!MagicItem_HasActorValueEffect(apCaster->obj, table->key))
+    ActorValue* table = BSTSingletonImplicit_ActorValue_QInstance();
+    if (!MagicItem_HasActorValueEffect(apCaster->pCurrentSpell, table->pWARD_POWER))
         return true;
 
     MagicCaster_InterruptCast(apCaster, 0);
@@ -5412,18 +5412,18 @@ namespace ns_ModBaseActorValueFunctor_operator_call {
 extern "C" void ActorValueStorage_GetBaseValueAt(void* self, void* a, float* out);
 extern "C" void ActorValueStorage_SetBaseActorValue(void* self, void* a, float value);
 
-struct Cls {
-    void* unk00;
-    void* unk08;
-    float unk10;
+struct ModBaseActorValueFunctor {
+    void* pOwner;
+    void* pInfo;
+    float fDelta;
 };
 
-extern "C" float ModBaseActorValueFunctor_operator_call(Cls* self)
+extern "C" float ModBaseActorValueFunctor_operator_call(ModBaseActorValueFunctor* self)
 {
     float foldBase = 0.0f;
-    ActorValueStorage_GetBaseValueAt(static_cast<uint8_t*>(self->unk00) + 0x338, self->unk08, &foldBase);
-    float fnewBase = foldBase + self->unk10;
-    ActorValueStorage_SetBaseActorValue(static_cast<uint8_t*>(self->unk00) + 0x338, self->unk08, fnewBase);
+    ActorValueStorage_GetBaseValueAt(static_cast<uint8_t*>(self->pOwner) + 0x338, self->pInfo, &foldBase);
+    float fnewBase = foldBase + self->fDelta;
+    ActorValueStorage_SetBaseActorValue(static_cast<uint8_t*>(self->pOwner) + 0x338, self->pInfo, fnewBase);
     return fnewBase - foldBase;
 }
 }   // namespace ns_ModBaseActorValueFunctor_operator_call
@@ -5433,18 +5433,18 @@ namespace ns_SetBaseActorValueFunctor_operator_call {
 extern "C" void ActorValueStorage_GetBaseValueAt(void* self, void* a, float* out);
 extern "C" void ActorValueStorage_SetBaseActorValue(void* self, void* a, float b);
 
-struct Cls {
-    void* ptr00;
-    void* ptr08;
-    float f10;
+struct SetBaseActorValueFunctor {
+    void* pOwner;
+    void* pInfo;
+    float fNewValue;
 };
 
-extern "C" float SetBaseActorValueFunctor_operator_call(Cls* self)
+extern "C" float SetBaseActorValueFunctor_operator_call(SetBaseActorValueFunctor* self)
 {
     float local = 0.0f;
-    ActorValueStorage_GetBaseValueAt(reinterpret_cast<uint8_t*>(self->ptr00) + 0x338, self->ptr08, &local);
-    ActorValueStorage_SetBaseActorValue(reinterpret_cast<uint8_t*>(self->ptr00) + 0x338, self->ptr08, self->f10);
-    return self->f10 - local;
+    ActorValueStorage_GetBaseValueAt(reinterpret_cast<uint8_t*>(self->pOwner) + 0x338, self->pInfo, &local);
+    ActorValueStorage_SetBaseActorValue(reinterpret_cast<uint8_t*>(self->pOwner) + 0x338, self->pInfo, self->fNewValue);
+    return self->fNewValue - local;
 }
 }   // namespace ns_SetBaseActorValueFunctor_operator_call
 
@@ -5639,59 +5639,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_DragonSoulGained_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_DragonSoulGained_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_DragonSoulGained_Event {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_DragonSoulGained_Event_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_DragonSoulGained_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_DragonSoulGained_Event::BSTEventSource_DragonSoulGained_Event_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_DragonSoulGained_Event_Notify
 
@@ -5747,16 +5747,16 @@ const ActorValueInfo* ActorValue_QCOMBAT_HEALTH_REGEN_MULT()
 namespace ns_ActorValue_QCONDITION_RATE_MULT {
 struct ActorValueInfo;
 // The actor value singletons.
-struct ActorValues {
+struct ActorValue {
     char pad000[0x2d8];
-    ActorValueInfo* value2d8;  // 2D8
+    ActorValueInfo* pCONDITION_RATE_MULT;  // 2D8
 };
-ActorValues* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 // The actor value at slot 0x2d8 of the actor value list.
 ActorValueInfo* ActorValue_QCONDITION_RATE_MULT()
 {
-    return BSTSingletonImplicit_ActorValue_QInstance()->value2d8;
+    return BSTSingletonImplicit_ActorValue_QInstance()->pCONDITION_RATE_MULT;
 }
 }   // namespace ns_ActorValue_QCONDITION_RATE_MULT
 
@@ -5893,22 +5893,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_DragonSoulGained_Event
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_DragonSoulGained_Event_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_DragonSoulGained_Event_RegisterSink(BSTEventSource_DragonSoulGained_Event* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -5938,10 +5938,10 @@ void BSTEventSource_DragonSoulGained_Event_RegisterSink(EventSinkLists* source, 
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingUnregistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_DragonSoulGained_Event_RegisterSink
 
@@ -6027,11 +6027,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock              lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t                 notifying;
+    BSSpinLock              mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t                 cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -6042,25 +6042,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_DragonSoulGained(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_DragonSoulGained(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_DragonSoulGained_Event_UnregisterSink
 

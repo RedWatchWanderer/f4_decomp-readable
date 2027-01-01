@@ -24,24 +24,24 @@ struct Object3;
 struct DrawTextManagerImpl;
 struct MemoryHeap;
 struct TreeText;
-struct Object7;
-struct Object8;
-struct Object9;
+struct Scaleform_GFx_DrawTextManager;
+struct Scaleform_Ptr_Scaleform_Log;
+struct Scaleform_GFx_DrawTextManagerImpl;
 
 struct DrawTextImpl
 {
     void* m0; // +0x0
-    int m8; // +0x8
+    int RefCount; // +0x8
     uint8_t padc[0x4];
-    Object7* m10; // +0x10
+    Scaleform_GFx_DrawTextManager* pDrawTextCtxt; // +0x10
     TreeText* pTextNode_pObject; // +0x18
-    void* m20; // +0x20
+    void* pHeap; // +0x20
 };
 
 struct DrawTextManager
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int RefCount; // +0x8
     uint8_t padc[0xc];
     DrawTextManagerImpl* pImpl; // +0x18
 };
@@ -69,7 +69,7 @@ struct Object3
 struct DrawTextManagerImpl
 {
     uint8_t pad0[0x70];
-    MemoryHeap* m70; // +0x70
+    MemoryHeap* RenderContext_pHeap; // +0x70
 };
 
 struct MemoryHeap
@@ -93,30 +93,30 @@ struct TreeText
     __int64 m8; // +0x8
 };
 
-struct Object7
+struct Scaleform_GFx_DrawTextManager
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
     uint8_t pad11[0x7];
-    Object9* m18; // +0x18
+    Scaleform_GFx_DrawTextManagerImpl* pImpl; // +0x18
 };
 
-struct Object8
+struct Scaleform_Ptr_Scaleform_Log
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
-struct Object9
+struct Scaleform_GFx_DrawTextManagerImpl
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
-    void* m20; // +0x20
+    void* pTextAllocator; // +0x18
+    void* pFontManager; // +0x20
 };
 
 extern Object3* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_DrawTextImpl_vftable[];
 void* Scaleform_RefCountImpl_Release(void*);
-Object8* Scaleform_GFx_StateBag_GetLog(void*, void*);
+Scaleform_Ptr_Scaleform_Log* Scaleform_GFx_StateBag_GetLog(void*, void*);
 void* Scaleform_Render_ContextImpl_Context_createEntryHelper(void*, void*);
 void* Scaleform_Render_ContextImpl_Entry_destroyHelper(void*);
 void* Scaleform_Render_TreeText_NodeData_ctor_2(void*);
@@ -125,23 +125,23 @@ void* Scaleform_Render_TreeText_Init_Allocator(void*, void*, void*, void*);
 void* Scaleform_GFx_DrawTextImpl_ctor(DrawTextImpl* apArg1, DrawTextManager* pdtMgr)
 {
     void* tmp;
-    apArg1->m8 = 1;
+    apArg1->RefCount = 1;
     apArg1->m0 = Scaleform_GFx_DrawTextImpl_vftable;
     if (pdtMgr != 0)
     {
-        ++pdtMgr->m8;
+        ++pdtMgr->RefCount;
     }
-    apArg1->m10 = (Object7*)pdtMgr;
+    apArg1->pDrawTextCtxt = (Scaleform_GFx_DrawTextManager*)pdtMgr;
     apArg1->pTextNode_pObject = 0;
     void* result = Scaleform_Memory_pGlobalHeap->GetAllocHeap(apArg1);
-    apArg1->m20 = result;
+    apArg1->pHeap = result;
     DrawTextManagerImpl* value2 = pdtMgr->pImpl;
-    void* result2 = pdtMgr->pImpl->m70->vf10(0xb0, 0);
+    void* result2 = pdtMgr->pImpl->RenderContext_pHeap->vf10(0xb0, 0);
     if (result2 != 0)
     {
         Scaleform_Render_TreeText_NodeData_ctor_2(result2);
     }
-    void* result4 = Scaleform_Render_ContextImpl_Context_createEntryHelper(&value2->m70, result2);
+    void* result4 = Scaleform_Render_ContextImpl_Context_createEntryHelper(&value2->RenderContext_pHeap, result2);
     if (apArg1->pTextNode_pObject != 0)
     {
         void* value6 = apArg1->pTextNode_pObject;
@@ -151,8 +151,8 @@ void* Scaleform_GFx_DrawTextImpl_ctor(DrawTextImpl* apArg1, DrawTextManager* pdt
         }
     }
     (&apArg1->pTextNode_pObject)[0] = (TreeText*)result4;
-    Object8* result6 = (Object8*)(Scaleform_GFx_StateBag_GetLog(&apArg1->m10->m10, &tmp));
-    Scaleform_Render_TreeText_Init_Allocator(apArg1->pTextNode_pObject, apArg1->m10->m18->m18, apArg1->m10->m18->m20, result6->m0);
+    Scaleform_Ptr_Scaleform_Log* result6 = (Scaleform_Ptr_Scaleform_Log*)(Scaleform_GFx_StateBag_GetLog(&apArg1->pDrawTextCtxt->m10, &tmp));
+    Scaleform_Render_TreeText_Init_Allocator(apArg1->pTextNode_pObject, apArg1->pDrawTextCtxt->pImpl->pTextAllocator, apArg1->pDrawTextCtxt->pImpl->pFontManager, result6->pObject);
     if (tmp != 0)
     {
         Scaleform_RefCountImpl_Release(tmp);
@@ -210,9 +210,9 @@ template <typename T>
 class DisplayHandle
 {
 public:
-    DisplayHandle(T* p = 0) : m_root(p) {}
+    DisplayHandle(T* p = 0) : pData(p) {}
 
-    T* m_root;  // 0x00
+    T* pData;  // 0x00
 };
 
 }  // namespace ContextImpl
@@ -441,8 +441,8 @@ struct DrawTextManager
     void* m0; // +0x0
     uint8_t pad8[0x8];
     void* m10; // +0x10
-    void* m18; // +0x18
-    MemoryHeap* m20; // +0x20
+    void* pImpl; // +0x18
+    MemoryHeap* pHeap; // +0x20
 };
 
 struct Object2
@@ -484,7 +484,7 @@ void Scaleform_GFx_DrawTextManagerImpl_dtor(void*);
 
 void Scaleform_GFx_DrawTextManager_dtor(DrawTextManager* apArg1)
 {
-    void* value = apArg1->m18;
+    void* value = apArg1->pImpl;
     apArg1->m0 = Scaleform_GFx_DrawTextManager_vftable_RefCountBaseNTS;
     apArg1->m10 = Scaleform_GFx_DrawTextManager_vftable_StateBag;
     if (value != 0)
@@ -492,7 +492,7 @@ void Scaleform_GFx_DrawTextManager_dtor(DrawTextManager* apArg1)
         Scaleform_GFx_DrawTextManagerImpl_dtor(value);
         Scaleform_Memory_pGlobalHeap->Free(value);
     }
-    apArg1->m20->Release();
+    apArg1->pHeap->Release();
     apArg1->m10 = Scaleform_GFx_StateBag_vftable;
     Scaleform_RefCountNTSImplCore_dtor(apArg1);
 }
@@ -1313,7 +1313,7 @@ struct DrawTextImpl
 
 struct DrawTextManagerImpl
 {
-    TreeContainer* pRoot;
+    TreeContainer* pRootNode;
     uint8_t pad[0x30];
     TextParams defaultParams;
 };
@@ -1340,9 +1340,9 @@ DrawText* DrawTextManager::CreateHtmlText(const char* putf8Str, const Render::Re
     Scaleform_GFx_DrawTextManager_SetTextParams(this, docView, ptxtParams, 0, 0);
     ptext->SetText(putf8Str, (uint64_t)-1);
     if (depth == 0xffffffffu)
-        Scaleform_Render_TreeContainer_Add(pImpl->pRoot, ptext->pNode);
+        Scaleform_Render_TreeContainer_Add(pImpl->pRootNode, ptext->pNode);
     else
-        Scaleform_Render_TreeContainer_Insert(pImpl->pRoot, depth, ptext->pNode);
+        Scaleform_Render_TreeContainer_Insert(pImpl->pRootNode, depth, ptext->pNode);
     return ptext;
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_CreateHtmlText_char
@@ -1357,8 +1357,8 @@ struct DrawTextManagerImpl;
 struct DrawTextManager
 {
     uint8_t pad0[0x18];
-    DrawTextManagerImpl* m18;
-    MemoryHeap* m20;
+    DrawTextManagerImpl* pImpl;
+    MemoryHeap* pHeap;
 
     Object3* Scaleform_GFx_DrawTextManager_CreateText_char(void* putf8Str, void* __restrict viewRect, void* ptxtParams, unsigned int depth);
 };
@@ -1406,7 +1406,7 @@ struct Object3
 
 struct DrawTextManagerImpl
 {
-    void* __restrict m0;
+    void* __restrict pRootNode;
     uint8_t pad8[0x30];
     bool m38;
 };
@@ -1419,7 +1419,7 @@ void* Scaleform_Render_TreeText_GetDocView(void*);
 
 Object3* DrawTextManager::Scaleform_GFx_DrawTextManager_CreateText_char(void* putf8Str, void* __restrict viewRect, void* ptxtParams, unsigned int depth)
 {
-    void* result = m20->vf10(0x28, 0);
+    void* result = pHeap->vf10(0x28, 0);
     Object3* value4;
     if (result != nullptr)
     {
@@ -1433,16 +1433,16 @@ Object3* DrawTextManager::Scaleform_GFx_DrawTextManager_CreateText_char(void* pu
     value4->vf3(putf8Str, -1);
     if (ptxtParams == 0)
     {
-        ptxtParams = &m18->m38;
+        ptxtParams = &pImpl->m38;
     }
     Scaleform_GFx_DrawTextManager_SetTextParams(this, Scaleform_Render_TreeText_GetDocView(value4->m18), ptxtParams, 0, 0);
     if (depth == -1)
     {
-        Scaleform_Render_TreeContainer_Add(m18->m0, value4->m18);
+        Scaleform_Render_TreeContainer_Add(pImpl->pRootNode, value4->m18);
     }
     else
     {
-        Scaleform_Render_TreeContainer_Insert(m18->m0, depth, value4->m18);
+        Scaleform_Render_TreeContainer_Insert(pImpl->pRootNode, depth, value4->m18);
     }
     return value4;
 }
@@ -1470,8 +1470,8 @@ struct DrawTextManager
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    MemoryHeap* allocator;
+    uint64_t pImpl;
+    MemoryHeap* pHeap;
     void CreateText();
 };
 
@@ -1479,7 +1479,7 @@ void Scaleform_GFx_DrawTextImpl_ctor(void* memory, DrawTextManager* object);
 
 void DrawTextManager::CreateText()
 {
-    void* memory = allocator->unk50(0x28, 0);
+    void* memory = pHeap->unk50(0x28, 0);
     if (memory != 0)
         Scaleform_GFx_DrawTextImpl_ctor(memory, this);
 }
@@ -1492,14 +1492,14 @@ struct DrawTextImpl;
 struct DrawTextImpl
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* pTextNode; // +0x18
 };
 
 void Scaleform_Render_TreeText_GetAAMode(void*);
 
 void Scaleform_GFx_DrawTextImpl_GetAAMode(DrawTextImpl* apArg1)
 {
-    Scaleform_Render_TreeText_GetAAMode(apArg1->m18);
+    Scaleform_Render_TreeText_GetAAMode(apArg1->pTextNode);
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_GetAAMode
 
@@ -1523,38 +1523,38 @@ void Scaleform_GFx_DrawTextImpl_GetAlignment(DrawTextImpl* apArg1)
 
 // @f4 0x1422eb7d0  Scaleform/gfx/GFx_DrawText.cpp:252
 namespace ns_Scaleform_GFx_DrawTextImpl_GetBackgroundColor {
-struct Object;
+struct Scaleform_GFx_DrawTextImpl;
 
-struct Object
+struct Scaleform_GFx_DrawTextImpl
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* pTextNode; // +0x18
 };
 
 void Scaleform_Render_TreeText_GetBackgroundColor(void*, void*);
 
-void* Scaleform_GFx_DrawTextImpl_GetBackgroundColor(Object* apArg1, void* apArg2)
+void* Scaleform_GFx_DrawTextImpl_GetBackgroundColor(Scaleform_GFx_DrawTextImpl* apArg1, void* apArg2)
 {
-    Scaleform_Render_TreeText_GetBackgroundColor(apArg1->m18, apArg2);
+    Scaleform_Render_TreeText_GetBackgroundColor(apArg1->pTextNode, apArg2);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_GetBackgroundColor
 
 // @f4 0x1422eb7f0  Scaleform/gfx/GFx_DrawText.cpp:246
 namespace ns_Scaleform_GFx_DrawTextImpl_GetBorderColor {
-struct Object;
+struct Scaleform_GFx_DrawTextImpl;
 
-struct Object
+struct Scaleform_GFx_DrawTextImpl
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* pTextNode; // +0x18
 };
 
 void Scaleform_Render_TreeText_GetBorderColor(void*, void*);
 
-void* Scaleform_GFx_DrawTextImpl_GetBorderColor(Object* apArg1, void* apArg2)
+void* Scaleform_GFx_DrawTextImpl_GetBorderColor(Scaleform_GFx_DrawTextImpl* apArg1, void* apArg2)
 {
-    Scaleform_Render_TreeText_GetBorderColor(apArg1->m18, apArg2);
+    Scaleform_Render_TreeText_GetBorderColor(apArg1->pTextNode, apArg2);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_GetBorderColor
@@ -1580,12 +1580,12 @@ struct HeapSlotOwner {
 
 struct DrawTextImpl {
     uint8_t unk00[0x18];
-    void* block;
+    void* pTextNode;
 };
 
 uint8_t* Scaleform_GFx_DrawTextImpl_GetCxform(DrawTextImpl* holder)
 {
-    uintptr_t address = (uintptr_t)holder->block;
+    uintptr_t address = (uintptr_t)holder->pTextNode;
     HeapRegion* region = (HeapRegion*)(address & 0xfffffffffffff000ULL);
     int64_t offset = (int64_t)(address - (uintptr_t)region - 0x38);
     int64_t index = offset / 56;
@@ -1602,7 +1602,7 @@ struct DrawTextManagerImpl;
 struct DrawTextManager
 {
     uint8_t pad0[0x18];
-    DrawTextManagerImpl* m18; // +0x18
+    DrawTextManagerImpl* pImpl; // +0x18
     void* GetDefaultTextParams();
 };
 
@@ -1615,7 +1615,7 @@ struct DrawTextManagerImpl
 
 void* DrawTextManager::GetDefaultTextParams()
 {
-    return &m18->m38;
+    return &pImpl->m38;
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_GetDefaultTextParams
 
@@ -1871,13 +1871,13 @@ struct DrawTextManager
 struct DrawTextManagerImpl
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* pFontManager; // +0x20
 };
 
 
 void* DrawTextManager::GetFontManager()
 {
-    return pImpl->m20;
+    return pImpl->pFontManager;
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_GetFontManager
 
@@ -1889,27 +1889,27 @@ struct DrawTextManagerImpl;
 struct DrawTextManager
 {
     uint8_t pad0[0x18];
-    DrawTextManagerImpl* m18; // +0x18
+    DrawTextManagerImpl* pImpl; // +0x18
     void* GetFontManagerStates();
 };
 
 struct DrawTextManagerImpl
 {
     uint8_t pad0[0x28];
-    void* m28; // +0x28
+    void* pFontStates; // +0x28
 };
 
 
 void* DrawTextManager::GetFontManagerStates()
 {
-    return m18->m28;
+    return pImpl->pFontStates;
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_GetFontManagerStates
 
 // @f4 0x1422eb9b0  Scaleform/gfx/GFx_Loader.h:1390
 namespace ns_Scaleform_GFx_StateBag_GetFontProvider {
 struct StateBag;
-struct Object2;
+struct Scaleform_Ptr_Scaleform_GFx_FontProvider;
 
 struct StateBag
 {
@@ -1919,34 +1919,34 @@ struct StateBag
     virtual void* GetStateAddRef(int);
 };
 
-struct Object2
+struct Scaleform_Ptr_Scaleform_GFx_FontProvider
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 
-void* Scaleform_GFx_StateBag_GetFontProvider(StateBag* apArg1, Object2* apArg2)
+void* Scaleform_GFx_StateBag_GetFontProvider(StateBag* apArg1, Scaleform_Ptr_Scaleform_GFx_FontProvider* apArg2)
 {
-    apArg2->m0 = apArg1->GetStateAddRef(0x16);
+    apArg2->pObject = apArg1->GetStateAddRef(0x16);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_StateBag_GetFontProvider
 
 // @f4 0x1422eb9d0  Scaleform/gfx/GFx_DrawText.cpp:142
 namespace ns_Scaleform_GFx_DrawTextImpl_GetHtmlText {
-struct Object;
+struct Scaleform_GFx_DrawTextImpl;
 
-struct Object
+struct Scaleform_GFx_DrawTextImpl
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* pTextNode; // +0x18
 };
 
 void Scaleform_Render_TreeText_GetHtmlText(void*, void*);
 
-void* Scaleform_GFx_DrawTextImpl_GetHtmlText(Object* apArg1, void* apArg2)
+void* Scaleform_GFx_DrawTextImpl_GetHtmlText(Scaleform_GFx_DrawTextImpl* apArg1, void* apArg2)
 {
-    Scaleform_Render_TreeText_GetHtmlText(apArg1->m18, apArg2);
+    Scaleform_Render_TreeText_GetHtmlText(apArg1->pTextNode, apArg2);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_GetHtmlText
@@ -1988,13 +1988,13 @@ struct TreeText {
 class DrawTextImpl {
 public:
     char pad00[0x18];
-    TreeText* pNode; // +0x18
+    TreeText* pTextNode; // +0x18
 
     Matrix2F GetMatrix() const;
 };
 
 Matrix2F DrawTextImpl::GetMatrix() const {
-    const Matrix2F& src = pNode->GetReadOnlyData()->Mat;
+    const Matrix2F& src = pTextNode->GetReadOnlyData()->Mat;
     Matrix2F m;
     m.M[0][0] = src.M[0][0];
     m.M[0][1] = src.M[0][1];
@@ -2057,19 +2057,19 @@ Scaleform::GFx::StateBag* Scaleform_GFx_DrawTextManager_GetStateBagImpl(const Sc
 
 // @f4 0x1422ec0b0  Scaleform/gfx/GFx_DrawText.cpp:107
 namespace ns_Scaleform_GFx_DrawTextImpl_GetText {
-struct Object;
+struct Scaleform_GFx_DrawTextImpl;
 
-struct Object
+struct Scaleform_GFx_DrawTextImpl
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* pTextNode; // +0x18
 };
 
 void Scaleform_Render_TreeText_GetText(void*, void*);
 
-void* Scaleform_GFx_DrawTextImpl_GetText(Object* apArg1, void* apArg2)
+void* Scaleform_GFx_DrawTextImpl_GetText(Scaleform_GFx_DrawTextImpl* apArg1, void* apArg2)
 {
-    Scaleform_Render_TreeText_GetText(apArg1->m18, apArg2);
+    Scaleform_Render_TreeText_GetText(apArg1->pTextNode, apArg2);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_GetText
@@ -2081,14 +2081,14 @@ struct DrawTextImpl;
 struct DrawTextImpl
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* pTextNode; // +0x18
 };
 
 void Scaleform_Render_TreeText_GetVAlignment(void*);
 
 void Scaleform_GFx_DrawTextImpl_GetVAlignment(DrawTextImpl* apArg1)
 {
-    Scaleform_Render_TreeText_GetVAlignment(apArg1->m18);
+    Scaleform_Render_TreeText_GetVAlignment(apArg1->pTextNode);
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_GetVAlignment
 
@@ -2107,13 +2107,13 @@ struct DrawTextManager
 struct DrawTextManagerImpl
 {
     uint8_t pad0[0x68];
-    unsigned char m68; // +0x68
+    unsigned char RTFlags; // +0x68
 };
 
 
 int DrawTextManager::IsBeginDisplayInvokedFlagSet()
 {
-    return pImpl->m68 & 1;
+    return pImpl->RTFlags & 1;
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_IsBeginDisplayInvokedFlagSet
 
@@ -2143,21 +2143,21 @@ struct DrawTextManagerImpl;
 struct DrawTextManager
 {
     uint8_t pad0[0x18];
-    DrawTextManagerImpl* m18; // +0x18
+    DrawTextManagerImpl* pImpl; // +0x18
     void IsShutdownRenderingComplete();
 };
 
 struct DrawTextManagerImpl
 {
     uint8_t pad0[0x70];
-    unsigned char m70; // +0x70
+    unsigned char RenderContext[0x110]; // +0x70
 };
 
 void Scaleform_Render_ContextImpl_Context_IsShutdownComplete(void*);
 
 void DrawTextManager::IsShutdownRenderingComplete()
 {
-    Scaleform_Render_ContextImpl_Context_IsShutdownComplete(&m18->m70);
+    Scaleform_Render_ContextImpl_Context_IsShutdownComplete(pImpl->RenderContext);
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_IsShutdownRenderingComplete
 
@@ -2168,7 +2168,7 @@ struct DrawTextManagerImpl;
 struct DrawTextManagerImpl
 {
     uint8_t pad0[0x70];
-    unsigned char m70; // +0x70
+    unsigned char RenderContext[0x110]; // +0x70
     void IsShutdownRenderingComplete();
 };
 
@@ -2176,7 +2176,7 @@ void Scaleform_Render_ContextImpl_Context_IsShutdownComplete(void*);
 
 void DrawTextManagerImpl::IsShutdownRenderingComplete()
 {
-    Scaleform_Render_ContextImpl_Context_IsShutdownComplete(&m70);
+    Scaleform_Render_ContextImpl_Context_IsShutdownComplete(RenderContext);
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManagerImpl_IsShutdownRenderingComplete
 
@@ -2217,13 +2217,13 @@ struct DrawTextImpl
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    TreeText* node;
+    uint64_t pDrawTextCtxt;
+    TreeText* pTextNode;
 };
 
 bool Scaleform_GFx_DrawTextImpl_IsVisible(DrawTextImpl* holder)
 {
-    TreeText* node = holder->node;
+    TreeText* node = holder->pTextNode;
     uintptr_t address = (uintptr_t)node;
     ChunkHeader* chunk = (ChunkHeader*)(address & 0xfffffffffffff000);
     int64_t offset = (int64_t)(address - (uintptr_t)chunk - 0x38);
@@ -2361,7 +2361,7 @@ namespace GFx
 struct DrawTextManagerImpl
 {
     uint8_t unknown000[0x68];
-    uint8_t unknown068;
+    uint8_t RTFlags;
 };
 
 class DrawTextManager
@@ -2378,9 +2378,9 @@ void Scaleform_GFx_DrawTextManager_SetBeginDisplayInvokedFlag(Scaleform::GFx::Dr
 {
     Scaleform::GFx::DrawTextManagerImpl* impl = object->pImpl;
     if (v)
-        impl->unknown068 |= 1;
+        impl->RTFlags |= 1;
     else
-        impl->unknown068 &= 0xfe;
+        impl->RTFlags &= 0xfe;
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_SetBeginDisplayInvokedFlag
 
@@ -2575,7 +2575,7 @@ struct DrawTextManagerImpl
 struct DrawTextManager
 {
     uint8_t unk00[0x18];
-    DrawTextManagerImpl* target;
+    DrawTextManagerImpl* pImpl;
     void SetDefaultTextParams(const TextParams* source);
 };
 
@@ -2583,7 +2583,7 @@ void Scaleform_String_operator_assign_SF_String(void* dest, const void* src);
 
 void DrawTextManager::SetDefaultTextParams(const TextParams* params)
 {
-    DrawTextManagerImpl* target = this->target;
+    DrawTextManagerImpl* target = this->pImpl;
     target->DefaultTextParams_TextColor = params->TextColor;
     target->DefaultTextParams_HAlignment = params->HAlignment;
     target->DefaultTextParams_VAlignment = params->VAlignment;
@@ -2699,7 +2699,7 @@ struct DrawTextManager
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    Render::TreeContainer** root;
+    Render::TreeContainer** pImpl;
 };
 
 class DrawText
@@ -2771,7 +2771,7 @@ void Scaleform::GFx::DrawTextImpl::SetDepth(unsigned int newDepth)
 {
     unsigned int oldDepth = GetDepth();
 
-    Render::TreeContainer* container = *pDrawTextCtxt->root;
+    Render::TreeContainer* container = *pDrawTextCtxt->pImpl;
     const Render::NodePage* page = reinterpret_cast<const Render::NodePage*>(
         reinterpret_cast<uintptr_t>(container) & ~uintptr_t(0xFFF));
     unsigned int slot = static_cast<unsigned int>(
@@ -2781,7 +2781,7 @@ void Scaleform::GFx::DrawTextImpl::SetDepth(unsigned int newDepth)
     if (newDepth > data->GetSize())
         newDepth = (unsigned int)Scaleform_Render_TreeContainer_GetSize(container);
     Scaleform_Render_TreeContainer_Remove(container, oldDepth, 1);
-    Scaleform_Render_TreeContainer_Insert(*pDrawTextCtxt->root, newDepth, pTextNode);
+    Scaleform_Render_TreeContainer_Insert(*pDrawTextCtxt->pImpl, newDepth, pTextNode);
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetDepth
 
@@ -2882,8 +2882,8 @@ struct DrawTextManager {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t field20;
+    uint64_t pImpl;
+    uint64_t pHeap;
 };
 
 struct DrawTextImpl {
@@ -2897,11 +2897,11 @@ struct String {
     uint64_t pData;
 };
 
-struct Result {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+struct Scaleform_ArrayDH {
+    uint64_t Data_Data;
+    uint64_t Data_Size;
+    uint64_t Data_Policy;
+    uint64_t Data_pHeap;
 };
 
 struct MemoryHeap {
@@ -2924,9 +2924,9 @@ extern void* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_GFx_DrawTextManager_CheckFontStatesChange(DrawTextManager* obj);
 void* Scaleform_String_GetLength(String* source);
-void Scaleform_Render_TreeText_SetHtmlText_char(void* obj18, uint64_t length, void* value, Result* result);
+void Scaleform_Render_TreeText_SetHtmlText_char(void* obj18, uint64_t length, void* value, Scaleform_ArrayDH* result);
 void* Scaleform_Render_TreeText_GetDocView(void* obj18);
-void Scaleform_GFx_DrawTextImpl_ProcessImageTags(void* value, DrawTextManager* obj10, Result* result);
+void Scaleform_GFx_DrawTextImpl_ProcessImageTags(void* value, DrawTextManager* obj10, Scaleform_ArrayDH* result);
 void Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo(uint64_t first, uint64_t second);
 
 void Scaleform_GFx_DrawTextImpl_SetHtmlText_String(DrawTextImpl* context, String* str)
@@ -2935,38 +2935,38 @@ void Scaleform_GFx_DrawTextImpl_SetHtmlText_String(DrawTextImpl* context, String
 
     void* obj18;
     uint64_t raw = str->pData;
-    uint64_t extra = context->pDrawTextCtxt->field20;
+    uint64_t extra = context->pDrawTextCtxt->pHeap;
     obj18 = context->pTextNode;
 
-    Result imgInfoArr;
-    imgInfoArr.unk00 = 0;
-    imgInfoArr.unk08 = 0;
-    imgInfoArr.unk18 = extra;
-    imgInfoArr.unk10 = 0;
+    Scaleform_ArrayDH imgInfoArr;
+    imgInfoArr.Data_Data = 0;
+    imgInfoArr.Data_Size = 0;
+    imgInfoArr.Data_pHeap = extra;
+    imgInfoArr.Data_Policy = 0;
 
     uint64_t masked = raw & ~3ULL;
     void* value = Scaleform_String_GetLength(str);
     Scaleform_Render_TreeText_SetHtmlText_char(obj18, masked + 0xc, value, &imgInfoArr);
 
-    if (imgInfoArr.unk08 != 0) {
+    if (imgInfoArr.Data_Size != 0) {
         DrawTextManager* obj10 = context->pDrawTextCtxt;
         void* obj182 = Scaleform_Render_TreeText_GetDocView(context->pTextNode);
         Scaleform_GFx_DrawTextImpl_ProcessImageTags(obj182, obj10, &imgInfoArr);
     }
 
-    Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo(imgInfoArr.unk00, imgInfoArr.unk08);
-    (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(imgInfoArr.unk00);
+    Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo(imgInfoArr.Data_Data, imgInfoArr.Data_Size);
+    (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(imgInfoArr.Data_Data);
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetHtmlText_String
 
 // @f4 0x1422ed060  Scaleform/gfx/GFx_DrawText.cpp:112
 namespace ns_Scaleform_GFx_DrawTextImpl_SetHtmlText_char {
-struct StackObj20
+struct Scaleform_ArrayDH
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
-    void* m18; // +0x18
+    void* Data_Data; // +0x0
+    void* Data_Size; // +0x8
+    void* Data_Policy; // +0x10
+    void* Data_pHeap; // +0x18
 };
 
 struct DrawTextImpl;
@@ -3012,33 +3012,33 @@ void Scaleform_Render_TreeText_SetHtmlText_char(void*, void*, void*, void*);
 
 void Scaleform_GFx_DrawTextImpl_SetHtmlText_char(DrawTextImpl* apArg1, void* putf8Str, void* lengthInBytes)
 {
-    StackObj20 imgInfoArr;
+    Scaleform_ArrayDH imgInfoArr;
     Scaleform_GFx_DrawTextManager_CheckFontStatesChange(apArg1->pDrawTextCtxt, putf8Str, lengthInBytes);
     void* value2 = apArg1->pTextNode;
-    imgInfoArr.m18 = apArg1->pDrawTextCtxt->pHeap;
-    imgInfoArr.m0 = 0;
-    imgInfoArr.m8 = 0;
-    imgInfoArr.m10 = 0;
+    imgInfoArr.Data_pHeap = apArg1->pDrawTextCtxt->pHeap;
+    imgInfoArr.Data_Data = 0;
+    imgInfoArr.Data_Size = 0;
+    imgInfoArr.Data_Policy = 0;
     Scaleform_Render_TreeText_SetHtmlText_char(value2, putf8Str, lengthInBytes, &imgInfoArr);
-    if (imgInfoArr.m8 != 0)
+    if (imgInfoArr.Data_Size != 0)
     {
         void* value4 = apArg1->pDrawTextCtxt;
-        void* result3 = Scaleform_Render_TreeText_GetDocView(apArg1->pTextNode, imgInfoArr.m8);
+        void* result3 = Scaleform_Render_TreeText_GetDocView(apArg1->pTextNode, imgInfoArr.Data_Size);
         Scaleform_GFx_DrawTextImpl_ProcessImageTags(result3, value4, &imgInfoArr);
     }
-    Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo(imgInfoArr.m0, imgInfoArr.m8);
-    Scaleform_Memory_pGlobalHeap->Free(imgInfoArr.m0);
+    Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo(imgInfoArr.Data_Data, imgInfoArr.Data_Size);
+    Scaleform_Memory_pGlobalHeap->Free(imgInfoArr.Data_Data);
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetHtmlText_char
 
 // @f4 0x1422ed110  Scaleform/gfx/GFx_DrawText.cpp:122
 namespace ns_Scaleform_GFx_DrawTextImpl_SetHtmlText_wchar_t {
-struct StackObj20
+struct Scaleform_ArrayDH
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
-    void* m18; // +0x18
+    void* Data_Data; // +0x0
+    void* Data_Size; // +0x8
+    void* Data_Policy; // +0x10
+    void* Data_pHeap; // +0x18
 };
 
 struct DrawTextImpl;
@@ -3055,7 +3055,7 @@ struct DrawTextImpl
 struct DrawTextManager
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* pHeap; // +0x20
 };
 
 struct MemoryHeap
@@ -3084,22 +3084,22 @@ void Scaleform_Render_TreeText_SetHtmlText_wchar_t(void*, void*, void*, void*);
 
 void Scaleform_GFx_DrawTextImpl_SetHtmlText_wchar_t(DrawTextImpl* apArg1, void* pstr, void* lengthInChars)
 {
-    StackObj20 imgInfoArr;
+    Scaleform_ArrayDH imgInfoArr;
     Scaleform_GFx_DrawTextManager_CheckFontStatesChange(apArg1->pDrawTextCtxt_pObject, pstr, lengthInChars);
     void* value2 = apArg1->pTextNode_pObject;
-    imgInfoArr.m18 = apArg1->pDrawTextCtxt_pObject->m20;
-    imgInfoArr.m0 = 0;
-    imgInfoArr.m8 = 0;
-    imgInfoArr.m10 = 0;
+    imgInfoArr.Data_pHeap = apArg1->pDrawTextCtxt_pObject->pHeap;
+    imgInfoArr.Data_Data = 0;
+    imgInfoArr.Data_Size = 0;
+    imgInfoArr.Data_Policy = 0;
     Scaleform_Render_TreeText_SetHtmlText_wchar_t(value2, pstr, lengthInChars, &imgInfoArr);
-    if (imgInfoArr.m8 != 0)
+    if (imgInfoArr.Data_Size != 0)
     {
         void* value4 = apArg1->pDrawTextCtxt_pObject;
-        void* result3 = Scaleform_Render_TreeText_GetDocView(apArg1->pTextNode_pObject, imgInfoArr.m8);
+        void* result3 = Scaleform_Render_TreeText_GetDocView(apArg1->pTextNode_pObject, imgInfoArr.Data_Size);
         Scaleform_GFx_DrawTextImpl_ProcessImageTags(result3, value4, &imgInfoArr);
     }
-    Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo(imgInfoArr.m0, imgInfoArr.m8);
-    Scaleform_Memory_pGlobalHeap->Free(imgInfoArr.m0);
+    Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo(imgInfoArr.Data_Data, imgInfoArr.Data_Size);
+    Scaleform_Memory_pGlobalHeap->Free(imgInfoArr.Data_Data);
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetHtmlText_wchar_t
 

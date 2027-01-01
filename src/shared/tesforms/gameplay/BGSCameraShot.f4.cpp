@@ -19,16 +19,16 @@
 
 // @f4 0x1404a3100  shared/tesforms/gameplay/BGSCameraShot.cpp:390
 namespace ns_BGSCameraShot_InitCamera {
-struct RefHandle {
-  unsigned handle;
-  RefHandle() : handle(0) {}
-  RefHandle(const RefHandle &other) : handle(other.handle) {}
-  ~RefHandle() { handle = 0; }
-  static RefHandle get(TESObjectREFR *ref);
+struct BSPointerHandle_TESObjectREFR {
+  unsigned iBits;
+  BSPointerHandle_TESObjectREFR() : iBits(0) {}
+  BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR &other) : iBits(other.iBits) {}
+  ~BSPointerHandle_TESObjectREFR() { iBits = 0; }
+  static BSPointerHandle_TESObjectREFR get(TESObjectREFR *ref);
 };
-extern RefHandle BSUntypedPointerHandle_21_5_hNull;
-extern RefHandle BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(TESObjectREFR *);
-inline RefHandle RefHandle::get(TESObjectREFR *ref) {
+extern BSPointerHandle_TESObjectREFR BSUntypedPointerHandle_21_5_hNull;
+extern BSPointerHandle_TESObjectREFR BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(TESObjectREFR *);
+inline BSPointerHandle_TESObjectREFR BSPointerHandle_TESObjectREFR::get(TESObjectREFR *ref) {
   if (ref && !(ref->m_uiRefCount & 0x3ff))
     return BSUntypedPointerHandle_21_5_hNull;
   return BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(ref);
@@ -36,8 +36,8 @@ inline RefHandle RefHandle::get(TESObjectREFR *ref) {
 extern void BSFixedString_operator_assign(BSFixedString *, const BSFixedString *);
 extern unsigned BSFixedString_QLength(const BSFixedString *);
 struct NiRTTI {
-  const char *name;
-  const NiRTTI *parent;
+  const char *m_pcName;
+  const NiRTTI *m_pkBaseRTTI;
 };
 extern NiRTTI NiCamera_ms_RTTI, NiSingleInterpController_ms_RTTI, NiTransformInterpolator_ms_RTTI, NiPathInterpolator_ms_RTTI;
 class NiObject {
@@ -47,7 +47,7 @@ public:
   virtual const NiRTTI *GetRTTI() const;
   volatile long references;
   bool IsKindOf(const NiRTTI *type) const {
-    for (const NiRTTI *it = GetRTTI(); it; it = it->parent)
+    for (const NiRTTI *it = GetRTTI(); it; it = it->m_pkBaseRTTI)
       if (it == type)
         return true;
     return false;
@@ -67,13 +67,13 @@ public:
 class NiNode : public NiObject {
 public:
   char sceneData[0x118];
-  NiObject **children;
-  unsigned short capacity, count;
-  NiObject *GetAt(unsigned i) const { return count > i ? children[i] : 0; }
+  NiObject **m_kChildren_m_pBase;
+  unsigned short m_kChildren_m_usMaxSize, m_kChildren_m_usSize;
+  NiObject *GetAt(unsigned i) const { return m_kChildren_m_usSize > i ? m_kChildren_m_pBase[i] : 0; }
 };
-struct LoadedModel {
+struct BSResource_Entry {
   char state[0x20];
-  NiNode *node;
+  NiNode *Data;
 };
 struct ModelArgs {
   unsigned lodFadeMult, loadLevel;
@@ -85,16 +85,16 @@ struct ModelArgs {
         useErrorMarker(1), performProcess(1), createFadeNode(0),
         loadTextures(1) {}
 };
-extern int BSModelDB_Demand_BSResource(const char *, LoadedModel **,
+extern int BSModelDB_Demand_BSResource(const char *, BSResource_Entry **,
                          const ModelArgs &args = ModelArgs());
-struct CameraNodePtr {
-  NiNode *ptr;
+struct NiPointer_NiNode {
+  NiNode *m_pObject;
   void set(NiNode *next) {
-    NiNode *old = ptr;
+    NiNode *old = m_pObject;
     if (old != next) {
       if (next)
         _InterlockedIncrement(&next->references);
-      ptr = next;
+      m_pObject = next;
       if (old && !_InterlockedDecrement(&old->references))
         old->DeleteThis();
     }
@@ -103,13 +103,13 @@ struct CameraNodePtr {
 struct BGSCameraShotContext {
   char locationState[0x60];
   struct SpringState {
-    float position[3], velocity[3], springConstant;
+    float Position[3], Velocity[3], fSpringConstant;
   } TargetOffscreenSpring;
   char otherSprings[0x74];
-  RefHandle hAttackerRef, hTargetRef;
-  CameraNodePtr spCameraNode;
+  BSPointerHandle_TESObjectREFR hAttackerRef, hTargetRef;
+  NiPointer_NiNode spCameraNode;
   NiAVObject* spImagespaceTarget;
-  LoadedModel *hCameraHandle;
+  BSResource_Entry *hCameraHandle;
   BSFixedString PrevCameraModel;
   unsigned eCamUser;
   float fTargetOffscreenBorder, fCameraPosPitch, fCameraPosYaw;
@@ -118,11 +118,11 @@ struct BGSCameraShotContext {
 };
 extern BGSCameraShotContext *BGSCameraShot_rContext;
 struct NiUpdateData {
-  float time;
-  NiCamera* camera;
-  unsigned flags, renderObjects, fadeNodeDepth;
+  float fTime;
+  NiCamera* pCamera;
+  unsigned Flags, RenderObjects, FadeNodeDepth;
   explicit NiUpdateData(float t)
-      : time(t), camera(0), flags(1), renderObjects(0), fadeNodeDepth(0) {}
+      : fTime(t), pCamera(0), Flags(1), RenderObjects(0), FadeNodeDepth(0) {}
 };
 extern void SetPhase(NiNode *, float);
 extern void ProcessForwardableRequest(void *, void *);
@@ -141,12 +141,12 @@ class BGSCameraShot {
   TESModel model;
   char imageSpace[16];
   struct CAMERA_SHOT_DATA {
-    unsigned modes[3], flags;
+    unsigned modes[3], iFlags;
     char settings[48];
   } Data;
 
 public:
-  bool followsPlayback() const { return ((Data.flags >> 5) & 1) != 0; }
+  bool followsPlayback() const { return ((Data.iFlags >> 5) & 1) != 0; }
   enum CAM_USER { Default, Player, Synchronized };
   void InitCamera(TESObjectREFR *, TESObjectREFR *, float, CAM_USER, float,
                   float);
@@ -164,29 +164,29 @@ void BGSCameraShot::InitCamera(TESObjectREFR *apAttackerRef,
   }
   BGSCameraShot_rContext->eCamUser = aeCamUser;
   BGSCameraShot_rContext->fTargetOffscreenBorder = afTargetOffscreenBorder;
-  BGSCameraShot_rContext->TargetOffscreenSpring.springConstant = afTargetOffscreenSpring;
+  BGSCameraShot_rContext->TargetOffscreenSpring.fSpringConstant = afTargetOffscreenSpring;
   BGSCameraShot_rContext->bReferenceRelative = aeCamUser == Synchronized;
-  BGSCameraShot_rContext->hAttackerRef = RefHandle::get(apAttackerRef);
-  BGSCameraShot_rContext->hTargetRef = RefHandle::get(apTargetRef);
+  BGSCameraShot_rContext->hAttackerRef = BSPointerHandle_TESObjectREFR::get(apAttackerRef);
+  BGSCameraShot_rContext->hTargetRef = BSPointerHandle_TESObjectREFR::get(apTargetRef);
   BGSCameraShot_rContext->bResetSprings =
       BGSCameraShot_rContext->PrevCameraModel.pData != model.cModel.pData ||
       followsPlayback();
   BSFixedString_operator_assign(&BGSCameraShot_rContext->PrevCameraModel, &model.cModel);
   if (BSFixedString_QLength(&model.cModel) &&
       !BSModelDB_Demand_BSResource(model.GetModel(), &BGSCameraShot_rContext->hCameraHandle))
-    BGSCameraShot_rContext->spCameraNode.set(BGSCameraShot_rContext->hCameraHandle->node);
-  NiNode *node = BGSCameraShot_rContext->spCameraNode.ptr;
+    BGSCameraShot_rContext->spCameraNode.set(BGSCameraShot_rContext->hCameraHandle->Data);
+  NiNode *node = BGSCameraShot_rContext->spCameraNode.m_pObject;
   NiObject *child = node ? node->GetAt(0) : 0;
   if (!(child ? (child->IsKindOf(&NiCamera_ms_RTTI) ? child : 0) : 0))
     BGSCameraShot_rContext->spCameraNode.set(0);
-  if (BGSCameraShot_rContext->spCameraNode.ptr) {
+  if (BGSCameraShot_rContext->spCameraNode.m_pObject) {
     NiUpdateData UpdateData(afPlaybackTimer);
     if (followsPlayback())
-      SetPhase(BGSCameraShot_rContext->spCameraNode.ptr, -afPlaybackTimer);
-    ProcessForwardableRequest(BGSCameraShot_rContext->spCameraNode.ptr, &UpdateData);
+      SetPhase(BGSCameraShot_rContext->spCameraNode.m_pObject, -afPlaybackTimer);
+    ProcessForwardableRequest(BGSCameraShot_rContext->spCameraNode.m_pObject, &UpdateData);
     if (BGSCameraShot_rContext->cCameraHasRotation == -1) {
       Controller *ptransController =
-          NiObjectNET_GetController(BGSCameraShot_rContext->spCameraNode.ptr, &NiSingleInterpController_ms_RTTI);
+          NiObjectNET_GetController(BGSCameraShot_rContext->spCameraNode.m_pObject, &NiSingleInterpController_ms_RTTI);
       if (ptransController) {
         NiObject *interp = ptransController->methods->interpolator(ptransController, 0);
         NiTransformInterpolator *transform =
@@ -221,14 +221,14 @@ struct NiPoint3 {
   }
 };
 struct NiBound {
-  NiPoint3 center;
+  NiPoint3 m_kCenter;
   union {
     float radius;
     int radiusBits;
   };
   NiBound() : radiusBits(0) {}
   NiBound &operator=(const NiBound &b) {
-    center = b.center;
+    m_kCenter = b.m_kCenter;
     radius = b.radius;
     return *this;
   }
@@ -299,9 +299,9 @@ struct BGSCameraShot {
   char formAndModel[0x60];
   struct CameraShotData {
     unsigned modes[3];
-    unsigned flags;
+    unsigned iFlags;
   } Data;
-  bool KeepLocation() const { return ((Data.flags >> 6) & 1) != 0; }
+  bool KeepLocation() const { return ((Data.iFlags >> 6) & 1) != 0; }
   void SetCameraLocation(NiAVObject *apLocation);
 };
 // src: PC_PDB_2019 0x1404a3530
@@ -321,7 +321,7 @@ void BGSCameraShot::SetCameraLocation(NiAVObject *apLocation) {
   }
   BGSCameraShot_rContext->velocity = NiPoint3_ZERO;
   BGSCameraShot_rContext->location = apLocation;
-  if (Data.flags & 1)
+  if (Data.iFlags & 1)
     BGSCameraShot_rContext->follow = apLocation;
   else if (apLocation) {
     NiBound nodeBound;
@@ -338,7 +338,7 @@ void BGSCameraShot::SetCameraLocation(NiAVObject *apLocation) {
     NiAVObject *namedNode = BGSCameraShot_rContext->follow.node;
     namedNode->NiObjectNET_SetName_2(BSFixedString(nodeName));
     NiAVObject *follow = BGSCameraShot_rContext->follow.node;
-    nodeBound.center = apLocation->position;
+    nodeBound.m_kCenter = apLocation->position;
     follow->worldBound = nodeBound;
     follow->position = apLocation->position;
   }
@@ -369,17 +369,17 @@ struct NiPoint4 {
 };
 class NiMatrix3 {
 public:
-  NiPoint4 entry[3];
+  NiPoint4 m_pEntry[3];
 };
 struct NiBound {
-  NiPoint3 center;
+  NiPoint3 m_kCenter;
   union {
     float radius;
     int radiusBits;
   };
   NiBound() : radiusBits(0) {}
   NiBound &operator=(const NiBound &b) {
-    center = b.center;
+    m_kCenter = b.m_kCenter;
     radius = b.radius;
     return *this;
   }
@@ -474,14 +474,14 @@ void BGSCameraShot::SetCameraTargetRef(TESObjectREFR *apRef) {
   NiMatrix3 refRot;
   apRef->GetOrientation(refRot);
   spNode->rotate = refRot;
-  nodeBound.center = pos;
+  nodeBound.m_kCenter = pos;
   spNode->worldBound = nodeBound;
   SetCameraTarget(spNode);
 }
 }   // namespace ns_BGSCameraShot_SetCameraTargetRef
 
 // @f4 0x1404a59c0  bsanimation/BSAnimationGraphManager.h:157
-struct Element { void* item; };
+struct Element { void* pPtr; };
 
 struct ElementList {
     uint32_t capacityFlags;
@@ -493,9 +493,9 @@ struct ElementList {
 
 struct Container {
     char field_00[0x40];
-    ElementList list;
+    ElementList spGraphA;
     char field_58[0x70];
-    BSSpinLock lock;
+    BSSpinLock slUpdateLock;
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -526,10 +526,10 @@ void BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPoseAABBFunctor(Con
 {
     TagScope tag(0x73);
     {
-        AutoLock guard(&container->lock);
+        AutoLock guard(&container->slUpdateLock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->list.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_GetRagdollPoseAABBFunctor_operator_call(context, &container->list.begin()[index]);
+        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
+            result = RagdollSystemUtils_GetRagdollPoseAABBFunctor_operator_call(context, &container->spGraphA.begin()[index]);
     }
 }
 

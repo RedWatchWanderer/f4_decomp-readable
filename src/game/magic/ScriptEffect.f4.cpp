@@ -321,7 +321,7 @@ struct CheckTargetArgs {
   MagicTarget *pTarget;
   Actor *pCaster;
   float fMagnitude;
-  EffectSetting *pEffect;
+  EffectSetting *pEffectSetting;
 };
 } // namespace ActiveEffectFactory
 class ScriptedRefEffect {
@@ -332,14 +332,14 @@ public:
 bool ScriptedRefEffect::CheckTarget(
     ActiveEffectFactory::CheckTargetArgs &arArgs) {
   bool valid = false;
-  if (arArgs.pEffect && arArgs.pEffect->data.pExplosion) {
+  if (arArgs.pEffectSetting && arArgs.pEffectSetting->data.pExplosion) {
     const ActorHandle hcaster =
         arArgs.pCaster ? ActorHandle(arArgs.pCaster->GetActorHandle())
                        : ActorHandle();
     NiPointer<Actor> caster;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
         hcaster, caster);
-    FindExplosionFunctor findExplosion(arArgs.pEffect->data.pExplosion,
+    FindExplosionFunctor findExplosion(arArgs.pEffectSetting->data.pExplosion,
                                        caster.m_pObject);
     BSTSingletonSDMBase_pinstanceS_Explosion->ForEachExplosion(findExplosion);
     if (findExplosion.spFoundExplosion) {
@@ -407,9 +407,9 @@ public:
 class ScriptEffect : public ActiveEffectBase_ActiveEffect_ctor {
 public:
     ScriptEffect(void* caster, void* target, void* effect)
-        : ActiveEffectBase_ActiveEffect_ctor(caster, target, effect), lightBase(GetLightBaseForm(effect)), pEffectLocals(0) {}
+        : ActiveEffectBase_ActiveEffect_ctor(caster, target, effect), pScript(GetLightBaseForm(effect)), pEffectLocals(0) {}
     virtual ~ScriptEffect() {}
-    void* lightBase; // 98
+    void* pScript; // 98
     void* pEffectLocals;
 };
 

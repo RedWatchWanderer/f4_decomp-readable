@@ -292,14 +292,14 @@ UI_MESSAGE_RESULTS StreamingInstallMenu::ProcessMessage(UIMessage& arMessage)
 namespace ns_StreamingInstallMenu_AdvanceMovie {
 struct ObjectInterface;
 
-struct BString {
-    char* data;
-    uint16_t length;
+struct BSStringT_char_1 {
+    char* pString;
+    uint16_t sLen;
 };
 
 struct Value {
-    ObjectInterface* object;
-    uint32_t type;
+    ObjectInterface* pObjectInterface;
+    uint32_t Type;
     union {
         uint8_t releaseFlag;
         void* releasePointer;
@@ -364,14 +364,14 @@ struct Movie {
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint32_t state;
+    uint32_t ePlayingState;
 };
 
 struct MoviePlayer {
     uint64_t unk00;
     uint64_t hMovieLoadingThreadHandle;
     uint64_t hSequenceThreadHandle;
-    Movie* currentMovie;
+    Movie* pCurrentMovie;
     uint64_t pPausedMovie;
     uint64_t pThreadLoadedMovie;
     uint64_t unk30;
@@ -379,7 +379,7 @@ struct MoviePlayer {
     uint64_t unk40;
     uint64_t OpenBinkSema_hSemaphore;
     uint8_t bBinkOpenSignaled;
-    uint8_t flag51;
+    uint8_t StreamingInstallComplete;
 };
 
 
@@ -393,9 +393,9 @@ struct PlaybackSettings {
 extern uint8_t StreamingInstallMenu_MovieIsPreLoading;
 extern MoviePlayer* pMoviePlayer;
 extern const char* BGSMoviePlayer_sIntroSequence_uValue_str;
-extern BString StreamingInstallMenu_VideoToPlay;
+extern BSStringT_char_1 StreamingInstallMenu_VideoToPlay;
 extern uint16_t StreamingInstallMenu_VideoToPlay_sLen;
-extern BString StreamingInstallMenu_VideoToPlaySuffixToTry;
+extern BSStringT_char_1 StreamingInstallMenu_VideoToPlaySuffixToTry;
 extern const char* sLanguage_uValue_str;
 extern const char* BSSysInfoSystemUtility_LanguageStringsA[];
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
@@ -414,11 +414,11 @@ void Main_StartLoadGameData();
 void MoviePlayer_Stop(MoviePlayer* player);
 bool Scaleform_GFx_Value_ObjectInterface_Invoke(ObjectInterface* objectInterface, void* context, Value* result, const char* name, const Value* args, uint64_t count, bool flag);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface* objectInterface, Value* value, void* data);
-bool BSStringT_char_1_DynamicMemoryManagementPol_Set(BString* string, const char* text, uint64_t length);
+bool BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT_char_1* string, const char* text, uint64_t length);
 void BSSystemUtility_QInstance();
 void BSSysInfoSystemUtility_QInstance();
 int BSSysInfoSystemUtility_GetLanguage(const char* languageName);
-void BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(BString* string, const char* suffix);
+void BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(BSStringT_char_1* string, const char* suffix);
 PlaybackSettings* Movie_PlaybackSettings_Create(MessageData* data, const char* title, uint8_t flags, const char* message, uint32_t count);
 void MoviePlayer_ClearPreloaded(MoviePlayer* player);
 void MoviePlayer_PlayBackground(MoviePlayer* player, const PlaybackSettings* result);
@@ -442,24 +442,24 @@ void StreamingInstallMenu_AdvanceMovie(StreamingInstallMenu* menu, float afTimeD
         Scaleform_GFx_Value_ObjectInterface_Invoke(menu->MenuObj_pObjectInterface, menu->MenuObj_mValue, 0, "ShowBackground", 0, 0, (menu->MenuObj_Type & 0x8f) == 0xa);
 
         Value arg;
-        arg.object = 0;
-        arg.type = 2;
+        arg.pObjectInterface = 0;
+        arg.Type = 2;
         arg.releaseFlag = 0;
 
         Scaleform_GFx_Value_ObjectInterface_Invoke(menu->MenuObj_pObjectInterface, menu->MenuObj_mValue, 0, "SetProgressVisible", &arg, 1, (menu->MenuObj_Type & 0x8f) == 0xa);
 
-        const bool release = ((arg.type >> 6) & 1) != 0;
+        const bool release = ((arg.Type >> 6) & 1) != 0;
         menu->PostIntallationInitialized = 1;
         if (release)
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(arg.object, &arg, arg.releasePointer);
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(arg.pObjectInterface, &arg, arg.releasePointer);
         if (menu->PostIntallationInitialized == 0)
             return;
     }
 
-    Movie* movie = pMoviePlayer->currentMovie;
+    Movie* movie = pMoviePlayer->pCurrentMovie;
     bool finished;
     if (movie)
-        finished = movie->state == 2;
+        finished = movie->ePlayingState == 2;
     else
         finished = false;
     if (!finished)
@@ -471,7 +471,7 @@ void StreamingInstallMenu_AdvanceMovie(StreamingInstallMenu* menu, float afTimeD
         uint32_t textLength;
         if (StreamingInstallMenu_VideoToPlay_sLen == 0xffff)
         {
-            char* text = StreamingInstallMenu_VideoToPlay.data;
+            char* text = StreamingInstallMenu_VideoToPlay.pString;
             textLength = (uint32_t)strlen(text);
         }
         else
@@ -491,9 +491,9 @@ void StreamingInstallMenu_AdvanceMovie(StreamingInstallMenu* menu, float afTimeD
 
             MessageData options;
             PlaybackSettings* result = Movie_PlaybackSettings_Create(&options,
-                StreamingInstallMenu_VideoToPlay.data ? StreamingInstallMenu_VideoToPlay.data : "",
+                StreamingInstallMenu_VideoToPlay.pString ? StreamingInstallMenu_VideoToPlay.pString : "",
                 0x30,
-                StreamingInstallMenu_VideoToPlaySuffixToTry.data ? StreamingInstallMenu_VideoToPlaySuffixToTry.data : "",
+                StreamingInstallMenu_VideoToPlaySuffixToTry.pString ? StreamingInstallMenu_VideoToPlaySuffixToTry.pString : "",
                 1);
 
             PlaybackSettings messageResult = *result;
@@ -509,7 +509,7 @@ void StreamingInstallMenu_AdvanceMovie(StreamingInstallMenu* menu, float afTimeD
     else
     {
         menu->PostIntallationInitialized = 0;
-        pMoviePlayer->flag51 = 1;
+        pMoviePlayer->StreamingInstallComplete = 1;
         void* target = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         void* value = InterfaceStrings_QStreamingInstallMenu();
         UIMessageQueue_AddMessage(target, value, UIMT_FORCE_HIDE);
@@ -591,49 +591,49 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
 
-struct Slot16 {
-    void* block;
+struct BSStringT_char_1 {
+    void* pString;
     uint64_t other;
 };
 
-struct SlotArray {
-    Slot16* data;
-    uint32_t capacity;
+struct BSTArray_BSStringT_char_1_DynamicMemoryManagementPol {
+    BSStringT_char_1* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 struct StreamingInstallMenu {
     char pad[0x128];
-    SlotArray RandomMoviePlaylistA;
+    BSTArray_BSStringT_char_1_DynamicMemoryManagementPol RandomMoviePlaylistA;
 
     void StreamingInstallMenu_InitializeMovieSources();
 };
 
 extern void* sStreamInstallVideoPlayList_uValue_str;
-void BSStringUtilities_SplitString_StreamingInstallMenu(void*, const char*, SlotArray*, void*);
+void BSStringUtilities_SplitString_StreamingInstallMenu(void*, const char*, BSTArray_BSStringT_char_1_DynamicMemoryManagementPol*, void*);
 
 void StreamingInstallMenu::StreamingInstallMenu_InitializeMovieSources()
 {
-    SlotArray* arr = &RandomMoviePlaylistA;
-    if (arr->data) {
-        uint32_t count = arr->size;
+    BSTArray_BSStringT_char_1_DynamicMemoryManagementPol* arr = &RandomMoviePlaylistA;
+    if (arr->pBuffer) {
+        uint32_t count = arr->iSize;
         if (count != 0) {
-            Slot16* it = arr->data;
+            BSStringT_char_1* it = arr->pBuffer;
             uint64_t i = count;
             do {
-                void* block = it->block;
+                void* block = it->pString;
                 if (block) {
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     MemoryManager_Instance_cbuffer.Deallocate(block, false);
-                    it->block = 0;
+                    it->pString = 0;
                 }
                 ++it;
                 --i;
             } while (i != 0);
         }
-        arr->size = 0;
+        arr->iSize = 0;
     }
     BSStringUtilities_SplitString_StreamingInstallMenu(sStreamInstallVideoPlayList_uValue_str, ";", arr, 0);
 }
@@ -740,21 +740,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -767,12 +767,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Movie_30(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Movie_30(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_30
 
@@ -827,32 +827,32 @@ void *StreamingInstallMenu::StreamingInstallMenu_scalar_deleting_dtor(unsigned i
 namespace ns_BSTArray_Add_StreamingInstallMenu {
 struct Tag {};
 
-struct Value
+struct BSStringT_char_1
 {
-    void* unk00;
-    uint16_t unk08;
-    uint16_t unk0a;
+    void* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 };
 
 struct ValueArray : BSTArrayHeapAllocator, BSTArrayBase
 {
 };
 
-uint32_t BSTArray_Add_StreamingInstallMenu(ValueArray* array, Value* amValue, Tag)
+uint32_t BSTArray_Add_StreamingInstallMenu(ValueArray* array, BSStringT_char_1* amValue, Tag)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(Value));
-    Value* ploc = static_cast<Value*>(array->data) + index;
+    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(BSStringT_char_1));
+    BSStringT_char_1* ploc = static_cast<BSStringT_char_1*>(array->data) + index;
     if (ploc)
     {
-        ploc->unk00 = 0;
-        ploc->unk08 = amValue->unk08;
-        ploc->unk0a = amValue->unk0a;
-        void* oldPointer = amValue->unk00;
-        amValue->unk00 = 0;
-        ploc->unk00 = oldPointer;
-        amValue->unk08 = 0;
-        amValue->unk0a = 0;
+        ploc->pString = 0;
+        ploc->sLen = amValue->sLen;
+        ploc->sMaxLen = amValue->sMaxLen;
+        void* oldPointer = amValue->pString;
+        amValue->pString = 0;
+        ploc->pString = oldPointer;
+        amValue->sLen = 0;
+        amValue->sMaxLen = 0;
     }
     return index;
 }

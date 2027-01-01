@@ -291,20 +291,20 @@ struct QuadTreeWalker {
                                                                       const hkTransformf &);
     QuadTreeWalkerStackElement m_stack[48];
     int m_stackSize;
-    const hknpHeightFieldShape *m_shape;
+    const hknpHeightFieldShape *m_hfShape;
     struct QuadInfo {
         hkVector4f m_heights;
         hkUint16 m_shapeTag;
         hkBool32 m_flip;
     } m_quad;
     struct QuadCollector {
-        const hknpHeightFieldShape *shape;
+        const hknpHeightFieldShape *m_obj;
         QuadInfo quad;
         inline const QuadInfo &get(int x, int z) {
-            shape->getQuadInfoAt(x, z, &quad.m_heights, &quad.m_shapeTag, &quad.m_flip);
+            m_obj->getQuadInfoAt(x, z, &quad.m_heights, &quad.m_shapeTag, &quad.m_flip);
             return quad;
         }
-    } m_collector;
+    } m_eval;
 };
 
 extern void QuadTreeWalker_0_0_ctor(QuadTreeWalker *, const hknpHeightFieldShape *, const hkVector4f &,
@@ -315,9 +315,9 @@ __forceinline QuadTreeWalkerStackElement *QuadTreeWalker::getNextLeafClosestPoin
     while (m_stackSize) {
         const QuadTreeWalkerStackElement &node = (m_stack + m_stackSize)[-1];
         if (!node.m_level) {
-            if (node.m_x < m_shape->m_intSizeX && node.m_z < m_shape->m_intSizeZ) {
+            if (node.m_x < m_hfShape->m_intSizeX && node.m_z < m_hfShape->m_intSizeZ) {
                 const QuadTreeWalkerStackElement &leaf = (m_stack + m_stackSize)[-1];
-                const QuadInfo &quad = m_collector.get(leaf.m_x, leaf.m_z);
+                const QuadInfo &quad = m_eval.get(leaf.m_x, leaf.m_z);
                 const hkUint16 shapeTag = quad.m_shapeTag;
                 --m_stackSize;
                 m_quad.m_heights = quad.m_heights;
@@ -339,8 +339,8 @@ __forceinline QuadTreeWalkerStackElement *QuadTreeWalker::getNextLeafClosestPoin
             hkVector4f maxY, minY;
             minY.setBroadcast<1>(m_stack[m_stackSize - 1].m_aabb.m_min);
             maxY.setBroadcast<1>(m_stack[m_stackSize - 1].m_aabb.m_max);
-            if (node.m_level - 1 >= m_shape->m_minMaxTreeCoarseness)
-                m_shape->getMinMax(node.m_level - 1, node.m_x, node.m_z, &minY, &maxY);
+            if (node.m_level - 1 >= m_hfShape->m_minMaxTreeCoarseness)
+                m_hfShape->getMinMax(node.m_level - 1, node.m_x, node.m_z, &minY, &maxY);
             const QuadTreeWalkerStackElement &parent = (m_stack + m_stackSize)[-1];
             hknpHeightFieldShapeUtils::descendQuadTreeWithClosestPoint<0>(
                 m_stack, m_stackSize, m_stack[m_stackSize - 1].m_aabb, minY, maxY, parent.m_x, parent.m_z,

@@ -438,7 +438,7 @@ struct NoCaseKey
 uint64_t Scaleform_String_BernsteinHashFunctionCIS(const void* pdata, uint64_t size, uint64_t seed);
 
 
-struct HashSet
+struct Scaleform_HashSetBase
 {
     TableType* pTable;
     int64_t Scaleform_HashSetBase_findIndexCore_FontMap(const NoCaseKey& key, uint64_t hashValue) const;
@@ -450,7 +450,7 @@ inline uint64_t AltHash(const NoCaseKey& key)
     return Scaleform_String_BernsteinHashFunctionCIS(key.pStr->ToCStr(), key.pStr->GetSize(), 5381);
 }
 
-int64_t HashSet::Scaleform_HashSetBase_findIndexAlt_FontMap(const NoCaseKey& key) const
+int64_t Scaleform_HashSetBase::Scaleform_HashSetBase_findIndexAlt_FontMap(const NoCaseKey& key) const
 {
     if (!pTable)
         return -1;
@@ -1083,9 +1083,9 @@ namespace Scaleform
 			class MapEntry
 			{
 			public:
-				String m_Name;          // 0x0
-				unsigned int m_uiUnk8;  // 0x8
-				unsigned int m_uiUnkC;  // 0xc
+				String Name;          // 0x0
+				unsigned int ScaleFactor;  // 0x8
+				unsigned int Flags;  // 0xc
 			};
 		};
 	}
@@ -1189,29 +1189,29 @@ namespace Scaleform
 // @f4 0x1422e4990  Scaleform/gfx/GFx_Loader.h:921
 namespace ns_Scaleform_GFx_FontMap_MapEntry_ctor {
 struct MapEntry;
-struct Object2;
+struct Scaleform_GFx_FontMap_MapEntry;
 
 struct MapEntry
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
-    int mc; // +0xc
+    int ScaleFactor; // +0x8
+    int Flags; // +0xc
 };
 
-struct Object2
+struct Scaleform_GFx_FontMap_MapEntry
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
-    int mc; // +0xc
+    int ScaleFactor; // +0x8
+    int Flags; // +0xc
 };
 
 void Scaleform_String_ctor_SF_String(void*, void*);
 
-void* Scaleform_GFx_FontMap_MapEntry_ctor(Object2* apArg1, MapEntry* src)
+void* Scaleform_GFx_FontMap_MapEntry_ctor(Scaleform_GFx_FontMap_MapEntry* apArg1, MapEntry* src)
 {
     Scaleform_String_ctor_SF_String(apArg1, src);
-    apArg1->m8 = src->m8;
-    apArg1->mc = src->mc;
+    apArg1->ScaleFactor = src->ScaleFactor;
+    apArg1->Flags = src->Flags;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_FontMap_MapEntry_ctor
@@ -1336,17 +1336,17 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct FontMapNode
 {
-    void* entry;
-    void* hashLink;
+    void* First;
+    void* Second_Name;
 };
 
 void Scaleform_StringLH_HashNode_dtor_FontMap(FontMapNode* object)
 {
-    void* hashLink = object->hashLink;
+    void* hashLink = object->Second_Name;
     uintptr_t alignedBits = (uintptr_t)hashLink & ~(uintptr_t)3;
     if (_InterlockedDecrement((long*)(alignedBits + 8)) == 0)
         Scaleform_Memory_pGlobalHeap->Free((void*)alignedBits);
-    void* entry = object->entry;
+    void* entry = object->First;
     uintptr_t entryBits = (uintptr_t)entry & ~(uintptr_t)3;
     if (_InterlockedDecrement((long*)(entryBits + 8)) == 0)
         Scaleform_Memory_pGlobalHeap->Free((void*)entryBits);
@@ -1362,7 +1362,7 @@ struct FontMap
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* m18; // +0x18
+    void* pImpl; // +0x18
 };
 
 struct MemoryHeap
@@ -1390,7 +1390,7 @@ void Scaleform_HashSetBase_dtor_FontMap(void*);
 
 void Scaleform_GFx_FontMap_dtor(FontMap* apArg1)
 {
-    void* value = apArg1->m18;
+    void* value = apArg1->pImpl;
     apArg1->m0 = Scaleform_GFx_FontMap_vftable;
     if (value != 0)
     {
@@ -1476,29 +1476,29 @@ void Scaleform_StringLH_HashNode_operator_assign_FontMap(int64_t self,uint64_t *
 // @f4 0x1422e4c30  Scaleform/gfx/GFx_Loader.h:923
 namespace ns_Scaleform_GFx_FontMap_MapEntry_operator_assign {
 struct Object;
-struct Object2;
+struct Scaleform_GFx_FontMap_MapEntry;
 
 struct Object
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
-    int mc; // +0xc
+    int ScaleFactor; // +0x8
+    int Flags; // +0xc
 };
 
-struct Object2
+struct Scaleform_GFx_FontMap_MapEntry
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
-    int mc; // +0xc
+    int ScaleFactor; // +0x8
+    int Flags; // +0xc
 };
 
 void Scaleform_String_operator_assign_SF_String(void*, void*);
 
-void* Scaleform_GFx_FontMap_MapEntry_operator_assign(Object2* apArg1, Object* src)
+void* Scaleform_GFx_FontMap_MapEntry_operator_assign(Scaleform_GFx_FontMap_MapEntry* apArg1, Object* src)
 {
     Scaleform_String_operator_assign_SF_String(apArg1, src);
-    apArg1->m8 = src->m8;
-    apArg1->mc = src->mc;
+    apArg1->ScaleFactor = src->ScaleFactor;
+    apArg1->Flags = src->Flags;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_FontMap_MapEntry_operator_assign
@@ -1671,12 +1671,12 @@ struct FontMap
     void* vtable;
     uint64_t unk08;
     uint64_t unk10;
-    void* child;
+    void* pImpl;
 };
 
 FontMap* Scaleform_GFx_FontMap_scalar_deleting_dtor(FontMap* state, int flags)
 {
-    void* child = state->child;
+    void* child = state->pImpl;
     state->vtable = &Scaleform_GFx_FontMap_vftable;
     if (child != 0)
     {
@@ -1734,29 +1734,29 @@ void* Scaleform_GFx_FontMapImpl_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1422e4da0  Scaleform/kernel/sf_hash.h:414
 namespace ns_Scaleform_HashSetBase_CheckExpand_FontMap {
-struct Data
+struct Scaleform_HashSetBase_TableType
 {
-    uint64_t count;
-    uint64_t capacity;
+    uint64_t EntryCount;
+    uint64_t SizeMask;
 };
 
-struct Container
+struct Scaleform_HashSetBase
 {
-    Data* data;
+    Scaleform_HashSetBase_TableType* pTable;
 };
 
-void Scaleform_HashSetBase_setRawCapacity_FontMap(Container* object, void* context, uint64_t size);
+void Scaleform_HashSetBase_setRawCapacity_FontMap(Scaleform_HashSetBase* object, void* context, uint64_t size);
 
-void Scaleform_HashSetBase_CheckExpand_FontMap(Container* object, void* pmemAddr)
+void Scaleform_HashSetBase_CheckExpand_FontMap(Scaleform_HashSetBase* object, void* pmemAddr)
 {
-    Data* data = object->data;
+    Scaleform_HashSetBase_TableType* data = object->pTable;
     if (data == NULL)
     {
         Scaleform_HashSetBase_setRawCapacity_FontMap(object, pmemAddr, 8);
         return;
     }
-    uint64_t capacity = data->capacity;
-    uint64_t count = data->count;
+    uint64_t capacity = data->SizeMask;
+    uint64_t count = data->EntryCount;
     if (count * 5 <= capacity * 4 + 4)
         return;
     Scaleform_HashSetBase_setRawCapacity_FontMap(object, pmemAddr, capacity * 2 + 2);
@@ -1850,29 +1850,29 @@ struct MemoryHeap
     virtual void Free(void* refCounted);
 };
 
-struct Entry
+struct Scaleform_HashsetCachedNodeEntry
 {
-    uint64_t unknown000;
-    uint8_t CreateArena[0x8];
-    void* unknown010;
-    void* unknown018;
+    uint64_t NextInChain;
+    uint8_t HashValue[0x8];
+    void* Value_First;
+    void* Value_Second_Name;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_HashsetCachedNodeEntry_Clear_FontMap(Entry* object)
+void Scaleform_HashsetCachedNodeEntry_Clear_FontMap(Scaleform_HashsetCachedNodeEntry* object)
 {
-    void* node = object->unknown018;
+    void* node = object->Value_Second_Name;
     uintptr_t nodeBits = (uintptr_t)node & ~(uintptr_t)3;
     if (_InterlockedDecrement((long*)(nodeBits + 8)) == 0)
         Scaleform_Memory_pGlobalHeap->Free((void*)nodeBits);
 
-    void* otherNode = object->unknown010;
+    void* otherNode = object->Value_First;
     uintptr_t otherBits = (uintptr_t)otherNode & ~(uintptr_t)3;
     if (_InterlockedDecrement((long*)(otherBits + 8)) == 0)
         Scaleform_Memory_pGlobalHeap->Free((void*)otherBits);
 
-    object->unknown000 = (uint64_t)-2;
+    object->NextInChain = (uint64_t)-2;
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_Clear_FontMap
 
@@ -1895,29 +1895,29 @@ struct MemoryHeap
     virtual void Free(void* refCounted);
 };
 
-struct Entry
+struct Scaleform_HashsetCachedNodeEntry
 {
-    uint64_t unknown000;
+    uint64_t NextInChain;
     uint8_t unknown008[0x8];
-    void* unknown010;
-    void* unknown018;
+    void* Value_First;
+    void* Value_Second_Name;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_HashsetCachedNodeEntry_Free_FontMap(Entry* object)
+void Scaleform_HashsetCachedNodeEntry_Free_FontMap(Scaleform_HashsetCachedNodeEntry* object)
 {
-    void* node = object->unknown018;
+    void* node = object->Value_Second_Name;
     uintptr_t nodeBits = (uintptr_t)node & ~(uintptr_t)3;
     if (_InterlockedDecrement((long*)(nodeBits + 8)) == 0)
         Scaleform_Memory_pGlobalHeap->Free((void*)nodeBits);
 
-    void* otherNode = object->unknown010;
+    void* otherNode = object->Value_First;
     uintptr_t otherBits = (uintptr_t)otherNode & ~(uintptr_t)3;
     if (_InterlockedDecrement((long*)(otherBits + 8)) == 0)
         Scaleform_Memory_pGlobalHeap->Free((void*)otherBits);
 
-    object->unknown000 = (uint64_t)-2;
+    object->NextInChain = (uint64_t)-2;
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_Free_FontMap
 
@@ -2236,8 +2236,8 @@ bool Scaleform::GFx::FontMap::GetFontMapping(MapEntry* pentry, const char* pfont
 // @f4 0x1422e54a0  Scaleform/kernel/sf_stringhash.h:207
 struct StackObj20
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* pFirst; // +0x0
+    void* pSecond; // +0x8
 };
 
 void Scaleform_HashSetBase_Set_FontMap(void*, void*, void*);
@@ -2245,7 +2245,7 @@ void Scaleform_HashSetBase_Set_FontMap(void*, void*, void*);
 void Scaleform_StringHashLH_Set_GFx(void* apArg1, void* apArg2, void* apArg3)
 {
     StackObj20 tmp;
-    tmp.m8 = apArg3;
-    tmp.m0 = apArg2;
+    tmp.pSecond = apArg3;
+    tmp.pFirst = apArg2;
     Scaleform_HashSetBase_Set_FontMap(apArg1, apArg1, &tmp);
 }

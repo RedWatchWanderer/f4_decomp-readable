@@ -43,10 +43,10 @@ namespace Scaleform
         {
         public:
             void ReadBounds(unsigned int pos);
-            PathDataDecoder<ArrayType> Decoder;     // 0x00
+            PathDataDecoder<ArrayType> Data;     // 0x00
             unsigned int Pos;                       // 0x08
             char pad[0x10];
-            unsigned int Count;                     // 0x1c
+            unsigned int NumContours;                     // 0x1c
         private:
             void readPathHeader();
             friend class CompactedFont<ArrayType>;
@@ -70,7 +70,7 @@ namespace Scaleform
         {
             unsigned int pos = Decoder.ReadUInt32(GlyphInfoTablePos + glyphIndex * 8 + 4);
             glyph->ReadBounds(pos);
-            glyph->Pos += glyph->Decoder.ReadUInt15(glyph->Pos, &glyph->Count);
+            glyph->Pos += glyph->Data.ReadUInt15(glyph->Pos, &glyph->NumContours);
             glyph->readPathHeader();
         }
     }

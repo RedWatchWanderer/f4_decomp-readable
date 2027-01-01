@@ -81,20 +81,20 @@ extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern float DEG_TO_RAD_BGSCameraShot;
 struct BGSCameraShot {
   char settings[0x84];
-  float targetPercentBetweenActors;
-  float nearTargetDistance, locationSpring, targetSpring;
+  float Data_fTargetPercentBetweenActors;
+  float Data_fNearTargetDistance, Data_fLocationSpring, Data_fTargetSpring;
   NiPoint3 GetTargetPos() const;
 };
 NiPoint3 BGSCameraShot::GetTargetPos() const {
   NiPoint3 position = NiPoint3_ZERO;
   ShotState *state = BGSCameraShot_rContext;
   if (state->target) {
-    if (targetPercentBetweenActors > 0) {
+    if (Data_fTargetPercentBetweenActors > 0) {
       position = state->origin->position;
       NiPoint3 direction = state->target->position - position;
       float length = direction.normalize();
-      position += direction * length * targetPercentBetweenActors * 0.01f;
-    } else if (targetSpring > 0)
+      position += direction * length * Data_fTargetPercentBetweenActors * 0.01f;
+    } else if (Data_fTargetSpring > 0)
       position = state->fallback;
     else
       position = state->target->position;

@@ -330,21 +330,21 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-struct Node_141bc6720
+struct NiTAbstractPoolAllocatorSingleThread_unsigned___int64_AllocNode
 {
-    Node_141bc6720* next; // 0x00
+    NiTAbstractPoolAllocatorSingleThread_unsigned___int64_AllocNode* m_pkNext; // 0x00
 };
 
-extern Node_141bc6720* NiTAbstractPoolAllocatorSingleThread_unsigned_int64_ms_pkBlockHeader; // first
-extern Node_141bc6720* NiTAbstractPoolAllocatorSingleThread_unsigned_int64_ms_pkFreeMem; // last
+extern NiTAbstractPoolAllocatorSingleThread_unsigned___int64_AllocNode* NiTAbstractPoolAllocatorSingleThread_unsigned_int64_ms_pkBlockHeader; // first
+extern NiTAbstractPoolAllocatorSingleThread_unsigned___int64_AllocNode* NiTAbstractPoolAllocatorSingleThread_unsigned_int64_ms_pkFreeMem; // last
 
 // Frees every node of the list and leaves it empty.
 void NiTAbstractPoolAllocatorSingleThread_unsigned_int64_SDMShutdown()
 {
-    Node_141bc6720* pkCurr = NiTAbstractPoolAllocatorSingleThread_unsigned_int64_ms_pkBlockHeader;
+    NiTAbstractPoolAllocatorSingleThread_unsigned___int64_AllocNode* pkCurr = NiTAbstractPoolAllocatorSingleThread_unsigned_int64_ms_pkBlockHeader;
     while (pkCurr)
     {
-        Node_141bc6720* pkNext = pkCurr->next;
+        NiTAbstractPoolAllocatorSingleThread_unsigned___int64_AllocNode* pkNext = pkCurr->m_pkNext;
         MemoryManager_Deallocate(&MemoryManager::GetSingleton(), pkCurr, false);
         pkCurr = pkNext;
     }

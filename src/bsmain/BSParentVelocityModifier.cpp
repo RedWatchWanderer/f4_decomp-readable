@@ -23,7 +23,7 @@ struct Result2;
 struct BSParentVelocityModifier
 {
 	char pad00[0x38];
-	unsigned int u38;
+	unsigned int fDamping;
 };
 
 struct Result2
@@ -56,7 +56,7 @@ Result2* BSParentVelocityModifier_CreateClone(BSParentVelocityModifier* apThis, 
 	v0 = 0;
 	}
 	NiPSysModifier_CopyMembers(apThis, v0, arCloneData);
-	v0->u38 = apThis->u38;
+	v0->u38 = apThis->fDamping;
 	return v0;
 }
 }   // namespace ns_BSParentVelocityModifier_CreateClone
@@ -290,24 +290,24 @@ public:
 	BSParentVelocityModifier(const char* name) throw();
 	virtual ~BSParentVelocityModifier();
 
-	uint32_t damping;		// 0x30
+	uint32_t fLastTimeDelta;		// 0x30
 	uint64_t pad34;			// 0x34 (packed)
-	float a[3];				// 0x3c
-	float b[3];				// 0x48
+	float pntLast[3];				// 0x3c
+	float velLast[3];				// 0x48
 };
 #pragma pack(pop)
 
 BSParentVelocityModifier::BSParentVelocityModifier(const char* pcName) throw()
 	: NiPSysModifier_ctor_BSFixedString_(BSFixedString(pcName), 3000)
 {
-	a[0] = NiPoint3_ZERO;
-	a[1] = NiPoint3_ZERO_y;
-	a[2] = NiPoint3_ZERO_z;
-	b[0] = NiPoint3_ZERO;
-	b[1] = NiPoint3_ZERO_y;
-	b[2] = NiPoint3_ZERO_z;
+	pntLast[0] = NiPoint3_ZERO;
+	pntLast[1] = NiPoint3_ZERO_y;
+	pntLast[2] = NiPoint3_ZERO_z;
+	velLast[0] = NiPoint3_ZERO;
+	velLast[1] = NiPoint3_ZERO_y;
+	velLast[2] = NiPoint3_ZERO_z;
 	pad34 = 0;
-	damping = 0;
+	fLastTimeDelta = 0;
 }
 }   // namespace ns_BSParentVelocityModifier_ctor_char
 
@@ -394,15 +394,15 @@ public:
     void HandleReset();
 
     uint8_t  unk00[0x3C];
-    NiPoint3 velocity; // 0x3C
+    NiPoint3 pntLast; // 0x3C
 };
 
 // Virtual slot 42: clears the stored parent velocity.
 void BSParentVelocityModifier::HandleReset()
 {
-    velocity.x = NiPoint3_ZERO;
-    velocity.y = NiPoint3_ZERO_y;
-    velocity.z = NiPoint3_ZERO_z;
+    pntLast.x = NiPoint3_ZERO;
+    pntLast.y = NiPoint3_ZERO_y;
+    pntLast.z = NiPoint3_ZERO_z;
 }
 }   // namespace ns_BSParentVelocityModifier_HandleReset
 

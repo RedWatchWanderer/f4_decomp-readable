@@ -472,16 +472,16 @@ void hkbGeneratorPartitionInfo::truncateMasksToLOD(const hkaSkeleton& skeleton)
 
 // @f4 0x141872e30  Havok/common/base/container/bitfield/hkBitField.inl:209
 namespace ns_hkBitFieldImpl_inplaceBitwiseOp_hkbGeneratorPartitionInfo {
-struct BitFieldWords {
+struct hkBitFieldBase {
     unsigned int* m_words;  // 00 (the word array)
-    int m_numWords;         // 08
+    int m_storage_m_words_m_size;         // 08
 };
 
 // src: PC_PDB_2019 0x141872e30 (hkBitFieldImpl::inplaceBitwiseOp<...>)
 // ret = op(ret, a) word by word, from the last word down.
-void hkBitFieldImpl_inplaceBitwiseOp_hkbGeneratorPartitionInfo(BitFieldWords* ret, const BitFieldWords* a, unsigned int (*op)(unsigned int, unsigned int))
+void hkBitFieldImpl_inplaceBitwiseOp_hkbGeneratorPartitionInfo(hkBitFieldBase* ret, const hkBitFieldBase* a, unsigned int (*op)(unsigned int, unsigned int))
 {
-    int i = a->m_numWords;
+    int i = a->m_storage_m_words_m_size;
     unsigned int* retWords = ret->m_words;
     const unsigned int* aWords = a->m_words;
     while (i--) {
@@ -513,14 +513,14 @@ void hkBitFieldImpl_inplaceBitwiseOp_hkLocalArray(BitFieldWords* ret, const BitF
 // @f4 0x141872f30  Havok/common/base/container/bitfield/hkBitField.inl:87
 struct DataBuffer
 {
-    uint32_t* data;
-    uint32_t count;
+    uint32_t* m_storage_m_words_m_data;
+    uint32_t m_storage_m_words_m_size;
 };
 
 void hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int_assignAll_0(DataBuffer* buffer)
 {
-    const int32_t count = static_cast<int32_t>(buffer->count);
-    uint32_t* data = buffer->data;
+    const int32_t count = static_cast<int32_t>(buffer->m_storage_m_words_m_size);
+    uint32_t* data = buffer->m_storage_m_words_m_data;
     for (int32_t i = count - 1; i >= 0; --i)
         *data++ = 0;
 }
@@ -593,16 +593,16 @@ struct Element {
     char bytes[0x2];
 };
 
-struct Buffer {
-    Element* m_p;  // 00
+struct hkLocalBuffer_short {
+    Element* m_data;  // 00
     int m_size;       // 08
 };
 
 // src: PC_PDB_2019 0x1418730e0 (hkLocalBuffer<short>::~hkLocalBuffer<short>)
 // Frees the buffer's stack (LIFO) allocation: pops it when it is the top block, otherwise the slow path.
-void hkLocalBuffer_short_dtor(Buffer* buffer)
+void hkLocalBuffer_short_dtor(hkLocalBuffer_short* buffer)
 {
-    void* p = buffer->m_p;
+    void* p = buffer->m_data;
     int numBytes = (buffer->m_size * (int)sizeof(Element) + 127) & ~127;
     ((hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->fastBlockFree(p, numBytes);
 }

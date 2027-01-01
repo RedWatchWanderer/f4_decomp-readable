@@ -115,7 +115,7 @@ public:
 class bhkWorld {
 public:
   char worldState[0x60];
-  hknpBSWorld *world;
+  hknpBSWorld *spWorldNP;
 };
 
 extern void hknpBSWorld_markForWrite(hknpBSWorld const *self);
@@ -128,7 +128,7 @@ struct WorldLock {
   Mode mode;
   WorldLock(bhkWorld *owner) : mode(Write) {
     if (!bhkAutoWorldMark_UseEmptyMarks) {
-      world = owner ? owner->world : 0;
+      world = owner ? owner->spWorldNP : 0;
       if (world)
         hknpBSWorld_markForWrite(world);
     } else {
@@ -349,7 +349,7 @@ void LoadedAreaBound::Update(TESObjectCELL *apCell, GridCellArray *apCellGrid) {
     if (bSameCell && LoadedAreaBound_HitListS.size > 0) {
       bhkWorld *pCellWorld = apCell->GetbhkWorld();
       if (!pWorld)
-        pWorld = pCellWorld ? pCellWorld->world : 0;
+        pWorld = pCellWorld ? pCellWorld->spWorldNP : 0;
       hknpBodyId floorId = LoadedAreaBound_pBoundCollisionsAS[0]->GetBodyId();
       hkLocalArray<hknpBodyId> processedBodies(50);
       WorldLock lock(pCellWorld);

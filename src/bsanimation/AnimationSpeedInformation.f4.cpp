@@ -299,10 +299,10 @@ public:
 
 bool AnimationSpeedContour_LoadBinary(NiBinaryStream& arStream, unsigned int auiVersion, BSTSmartPointer<AnimationSpeedContour>& arspContour);
 
-struct SpeedEntry {
-    BSFixedString kKey;                              // 0x0
-    BSTSmartPointer<AnimationSpeedContour> spValue;  // 0x8
-    SpeedEntry* pNext;                               // 0x10
+struct BSTScatterTableEntry {
+    BSFixedString Key;                              // 0x0
+    BSTSmartPointer<AnimationSpeedContour> Value;  // 0x8
+    BSTScatterTableEntry* pNext;                               // 0x10
 };
 
 void BSTScatterTableKernel_NoOpFunctor_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(BSFixedString& arKey, BSTSmartPointer<AnimationSpeedContour>& arValue);
@@ -317,23 +317,23 @@ public:
     struct NoOpPreviousValueFunctor {
     };
 
-    bool BSTScatterTableKernel_SetAt_AnimationSpeedInformation(SpeedEntry* apEntries, unsigned int auiHash, const BSFixedString& arKey, const BSTSmartPointer<AnimationSpeedContour>& arValue, NoOpPreviousValueFunctor& arFunctor);
+    bool BSTScatterTableKernel_SetAt_AnimationSpeedInformation(BSTScatterTableEntry* apEntries, unsigned int auiHash, const BSFixedString& arKey, const BSTSmartPointer<AnimationSpeedContour>& arValue, NoOpPreviousValueFunctor& arFunctor);
     void BSTScatterTableBase_Rehash_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount();
 
     __forceinline void Clear()
     {
         if (pEntries) {
-            SpeedEntry* pEntry = pEntries;
+            BSTScatterTableEntry* pEntry = pEntries;
             unsigned int uiCount = uiCapacity;
             while (uiCount) {
                 --uiCount;
                 if (pEntry->pNext) {
-                    BSTScatterTableKernel_NoOpFunctor_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(pEntry->kKey, pEntry->spValue);
-                    AnimationSpeedContour* pValue = pEntry->spValue.pPtr;
+                    BSTScatterTableKernel_NoOpFunctor_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(pEntry->Key, pEntry->Value);
+                    AnimationSpeedContour* pValue = pEntry->Value.pPtr;
                     pEntry->pNext = 0;
                     if (pValue && _InterlockedDecrement(reinterpret_cast<long*>(&pValue->uiRefCount)) == 0)
                         pValue->DeleteThis(1);
-                    pEntry->kKey.~BSFixedString();
+                    pEntry->Key.~BSFixedString();
                 }
                 ++pEntry;
             }
@@ -360,7 +360,7 @@ public:
     unsigned int uiLastFree;    // 0xc
     void* pSentinel;            // 0x10
     void* pAllocator;           // 0x18
-    SpeedEntry* pEntries;       // 0x20
+    BSTScatterTableEntry* pEntries;       // 0x20
 };
 
 class SpeedTable : public SpeedTableHeader, public SpeedKernel {
@@ -706,7 +706,7 @@ namespace MemoryManager
         AutoScrapBuffer(size_t uiSize, size_t uiAlignment);
         ~AutoScrapBuffer();
 
-        char* pData;
+        char* pPtr;
 
     private:
         AutoScrapBuffer(const AutoScrapBuffer&);
@@ -752,7 +752,7 @@ void LoadStringHelper_BSFixedString(NiBinaryStream& arStream, BSFixedString& arS
     }
 
     MemoryManager::AutoScrapBuffer stringBuffer(ucsize, 8);
-    char* preadString = stringBuffer.pData;
+    char* preadString = stringBuffer.pPtr;
     arStream.Read(preadString, ucsize);
     arString = preadString;
 }

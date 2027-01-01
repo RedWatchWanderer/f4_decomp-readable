@@ -91,7 +91,7 @@ struct ErrorDetails
 {
     int id; // +0x0
     uint8_t pad4[0x4];
-    unsigned char m8; // +0x8
+    void* defaultMessage; // +0x8
 };
 
 extern unsigned char missingFeatureError[];
@@ -104,7 +104,7 @@ int hkSerializeDeprecated_loadOldPackfile(hkSerializeDeprecated* apArg1, void* s
         if (errorOut->id == 0)
         {
             errorOut->id = 7;
-            hkStringPtr_operator_assign_char(&errorOut->m8, missingFeatureError, details, errorOut);
+            hkStringPtr_operator_assign_char(&errorOut->defaultMessage, missingFeatureError, details, errorOut);
         }
     }
     return 0;
@@ -120,7 +120,7 @@ struct ErrorDetails
 {
     int id; // +0x0
     uint8_t pad4[0x4];
-    unsigned char m8; // +0x8
+    void* defaultMessage; // +0x8
 };
 
 extern unsigned char missingFeatureError[];
@@ -133,7 +133,7 @@ int hkSerializeDeprecated_loadOldPackfileOnHeap(hkSerializeDeprecated* apArg1, v
         if (errorOut->id == 0)
         {
             errorOut->id = 7;
-            hkStringPtr_operator_assign_char(&errorOut->m8, missingFeatureError, details, errorOut);
+            hkStringPtr_operator_assign_char(&errorOut->defaultMessage, missingFeatureError, details, errorOut);
         }
     }
     return 0;

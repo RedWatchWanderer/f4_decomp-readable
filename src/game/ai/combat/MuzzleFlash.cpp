@@ -95,14 +95,14 @@ public:
 
 class BGSProjectile;
 
-struct ObjectRefHandle
+struct BSPointerHandle_TESObjectREFR
 {
-    ObjectRefHandle() throw() : id(0) {}
-    ObjectRefHandle& operator=(const ObjectRefHandle& other) throw() { id = other.id; return *this; }
-    uint32_t id;
+    BSPointerHandle_TESObjectREFR() throw() : iBits(0) {}
+    BSPointerHandle_TESObjectREFR& operator=(const BSPointerHandle_TESObjectREFR& other) throw() { iBits = other.iBits; return *this; }
+    uint32_t iBits;
 };
 
-extern const ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;      // the null handle
+extern const BSPointerHandle_TESObjectREFR BSUntypedPointerHandle_21_5_hNull;      // the null handle
 
 class MuzzleFlash
 {
@@ -119,7 +119,7 @@ public:
     NiPointer<NiLight> spLight;         // 0x20
     BGSProjectile* pProjectile;         // 0x28
     TESObjectWEAP* pWeaponSource;       // 0x30
-    ObjectRefHandle hParentReference;   // 0x38
+    BSPointerHandle_TESObjectREFR hParentReference;   // 0x38
 };
 
 // src: PC_PDB_2019 0x140fc6e40
@@ -149,7 +149,7 @@ class NiRefObject
 public:
     virtual void slot0();
     virtual void DeleteThis();
-    volatile long count;        // 0x08
+    volatile long m_uiRefCount;        // 0x08
 };
 
 class NiNode;
@@ -158,9 +158,9 @@ class NiAVObject
 public:
     virtual void slot0();
     virtual void DeleteThis();
-    volatile long count;        // 0x08
+    volatile long m_uiRefCount;        // 0x08
     unsigned char pad0c[0x28 - 0x0c];
-    NiNode* extra;                // 0x28
+    NiNode* m_pkParent;                // 0x28
     virtual void GetRTTI();
     virtual void slot3();
     virtual void* IsNode();
@@ -182,24 +182,24 @@ public:
     unsigned char bEnabled;
     unsigned char bMPSEnabled;                 // 0x01
     unsigned char pad02[0x10 - 2];
-    NiAVObject* first;              // 0x10
+    NiAVObject* spAVObject;              // 0x10
     NiRefObject* spFireNode;      // 0x18
     NiRefObject* spLight;       // 0x20
 };
 
 void MuzzleFlash::MuzzleFlash_dtor()
 {
-    if (first) {
-        BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, first);
-        if (first->extra)
-            TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, first);
+    if (spAVObject) {
+        BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, spAVObject);
+        if (spAVObject->m_pkParent)
+            TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, spAVObject);
         if (bMPSEnabled)
-            TESObjectREFR_RemoveMasterParticleAddonNodes(first->IsNode());
+            TESObjectREFR_RemoveMasterParticleAddonNodes(spAVObject->IsNode());
     }
-    NiAVObject* a = first;
+    NiAVObject* a = spAVObject;
     if (a) {
-        first = 0;
-        if (AtomicDecrement(&a->count) == 0)
+        spAVObject = 0;
+        if (AtomicDecrement(&a->m_uiRefCount) == 0)
             a->DeleteThis();
     }
     if (spLight) {
@@ -207,18 +207,18 @@ void MuzzleFlash::MuzzleFlash_dtor()
         NiRefObject* c = spLight;
         if (c) {
             spLight = 0;
-            if (AtomicDecrement(&c->count) == 0)
+            if (AtomicDecrement(&c->m_uiRefCount) == 0)
                 c->DeleteThis();
         }
     }
     NiRefObject* p3 = spLight;
-    if (p3 && AtomicDecrement(&p3->count) == 0)
+    if (p3 && AtomicDecrement(&p3->m_uiRefCount) == 0)
         p3->DeleteThis();
     NiRefObject* p2 = spFireNode;
-    if (p2 && AtomicDecrement(&p2->count) == 0)
+    if (p2 && AtomicDecrement(&p2->m_uiRefCount) == 0)
         p2->DeleteThis();
-    NiAVObject* p1 = first;
-    if (p1 && AtomicDecrement(&p1->count) == 0)
+    NiAVObject* p1 = spAVObject;
+    if (p1 && AtomicDecrement(&p1->m_uiRefCount) == 0)
         p1->DeleteThis();
 }
 }   // namespace ns_MuzzleFlash_dtor
@@ -226,7 +226,7 @@ void MuzzleFlash::MuzzleFlash_dtor()
 // @f4 0x140fc7270  game/ai/combat/MuzzleFlash.cpp:131
 namespace ns_MuzzleFlash_Init {
 struct MuzzleFlash;
-struct Localm28;
+struct NiUpdateData;
 
 struct MuzzleFlash
 {
@@ -235,13 +235,13 @@ struct MuzzleFlash
     void Init(unsigned __int64 auiArg1);
 };
 
-struct Localm28
+struct NiUpdateData
 {
-	float f0;
+	float fTime;
 	char pad04[0x4];
-	unsigned __int64 u8;
+	unsigned __int64 pCamera;
 	unsigned __int64 u10;
-	unsigned int u18;
+	unsigned int FadeNodeDepth;
 	char pad1c[0x4];
 };
 
@@ -254,7 +254,7 @@ void NiAVObject_Update(unsigned __int64, void*);
 
 void MuzzleFlash::Init(unsigned __int64 apParentRef)
 {
-	Localm28 UpdateData;
+	NiUpdateData UpdateData;
 	unsigned __int64 u102 = spAVObject;
 	if (u102)
 	{
@@ -264,14 +264,14 @@ void MuzzleFlash::Init(unsigned __int64 apParentRef)
 	NiTimeController_StartAnimations(spAVObject);
 	unsigned __int64 u103 = spAVObject;
 	float v2 = fCellAppTime - 0.033f;
-	UpdateData.u8 = 0;
+	UpdateData.pCamera = 0;
 	UpdateData.u10 = 1;
-	UpdateData.f0 = v2;
-	UpdateData.u18 = 0;
+	UpdateData.fTime = v2;
+	UpdateData.FadeNodeDepth = 0;
 	NiAVObject_Update(u103, &UpdateData);
 	unsigned __int64 u104 = spAVObject;
 	float v4 = fCellAppTime;
-	UpdateData.f0 = v4;
+	UpdateData.fTime = v4;
 	NiAVObject_Update(u104, &UpdateData);
 	}
 }
@@ -489,14 +489,14 @@ struct SpawnedObjectPtr {
 
 struct BGSProjectile {
     unsigned char sourceState[0xd8];
-    SpawnContext* context;
+    SpawnContext* Data_pMuzzleFlashLight;
 };
 
 struct MuzzleFlash {
     unsigned char requestState[0x10];
     SpawnTemplate* spAVObject;
     SpawnParent* spFireNode;
-    SpawnedObjectPtr spawned;
+    SpawnedObjectPtr spLight;
     BGSProjectile* pProjectile;
 
     void MuzzleFlash_AttachLight(SpawnParent*);
@@ -518,12 +518,12 @@ void MuzzleFlash::MuzzleFlash_AttachLight(SpawnParent*)
     if (!form)
         return;
 
-    SpawnContext* context = pProjectile->context;
+    SpawnContext* context = pProjectile->Data_pMuzzleFlashLight;
     if (!context)
         return;
 
     SpawnedObjectPtr spbsLight = { 0 };
-    spawned.Set(TESObjectLIGH_GenDynamic(context, 0, form, true, false, false, &spbsLight, 0.0f, false));
+    spLight.Set(TESObjectLIGH_GenDynamic(context, 0, form, true, false, false, &spbsLight, 0.0f, false));
 
     BSLight* created = spbsLight.object;
     if (created)
@@ -689,7 +689,7 @@ namespace ns_MuzzleFlash_lambda_67f15132_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -701,11 +701,11 @@ bool MuzzleFlash_lambda_67f15132_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

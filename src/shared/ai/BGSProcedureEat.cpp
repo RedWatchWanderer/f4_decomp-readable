@@ -53,10 +53,10 @@ namespace ns_BGSProcedureEat_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -66,10 +66,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BGSProcedureEat_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -130,7 +130,7 @@ inline void BSFixedString::Assign( const char* text )
 struct ProcedureFactoryTable // src: reasoned
 {
     uint8_t headerBytes[0x1818];
-    void*   entries;
+    void*   pTable;
 };
 
 template <class Key, class Base, unsigned int Capacity>
@@ -181,7 +181,7 @@ void RegisterProcedureEatFactory() // src: RTTI
         BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes.data, 0 );
         uint32_t hash = crc;
         bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes, &self, &existing ) )
+        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes, &self, &existing ) )
         {
             BSTScatterTableBase_Rehash_IProcedure( table );
         }
@@ -241,19 +241,19 @@ struct BGSProcedureEatExecState;
 struct BGSProcedureEatExecState
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
-	unsigned int u10;
-	unsigned char u14;
-	unsigned char u15;
+	unsigned __int64 pTargetFoodObject;
+	unsigned int uiTargetFoodType;
+	unsigned char bAteRealFood;
+	unsigned char bCreateFakeFood;
     void Init(bool auiArg1);
 };
 
 void BGSProcedureEatExecState::Init(bool abCreateFakeFood)
 {
-	u14 = 0;
-	u15 = (unsigned char)abCreateFakeFood;
-	u8 = 0;
-	u10 = 0xf;
+	bAteRealFood = 0;
+	bCreateFakeFood = (unsigned char)abCreateFakeFood;
+	pTargetFoodObject = 0;
+	uiTargetFoodType = 0xf;
 }
 }   // namespace ns_BGSProcedureEatExecState_Init
 
@@ -294,38 +294,38 @@ struct Cls {
 
 struct Buf {
     uint8_t unk00[8];
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t unk14;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
 extern "C" void BGSProcedureEatExecState_SaveGame(Cls* self, Buf* apSaveGameBuffer)
 {
     BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, self->unk08, 0);
 
-    uint32_t edi = apSaveGameBuffer->unk14 + 4;
+    uint32_t edi = apSaveGameBuffer->iBufferPosition + 4;
     uint32_t ebp = self->unk10;
-    if (edi > apSaveGameBuffer->capacity) {
+    if (edi > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, edi);
     }
-    *reinterpret_cast<uint32_t*>(apSaveGameBuffer->data + apSaveGameBuffer->unk14) = ebp;
-    apSaveGameBuffer->unk14 = edi;
+    *reinterpret_cast<uint32_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = ebp;
+    apSaveGameBuffer->iBufferPosition = edi;
 
     uint8_t b1 = self->unk14;
     ++edi;
-    if (edi > apSaveGameBuffer->capacity) {
+    if (edi > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, edi);
     }
-    apSaveGameBuffer->data[apSaveGameBuffer->unk14] = b1;
-    apSaveGameBuffer->unk14 = edi;
+    apSaveGameBuffer->Buffer[apSaveGameBuffer->iBufferPosition] = b1;
+    apSaveGameBuffer->iBufferPosition = edi;
 
     uint8_t b2 = self->unk15;
     ++edi;
-    if (edi > apSaveGameBuffer->capacity) {
+    if (edi > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, edi);
     }
-    apSaveGameBuffer->data[apSaveGameBuffer->unk14] = b2;
-    apSaveGameBuffer->unk14 = edi;
+    apSaveGameBuffer->Buffer[apSaveGameBuffer->iBufferPosition] = b2;
+    apSaveGameBuffer->iBufferPosition = edi;
 }
 
 // @f4 0x1406cc0c0  shared/ai/BGSProcedureEat.cpp:387
@@ -456,18 +456,18 @@ struct Inner {
 };
 
 struct Outer {
-    Inner* inner;
-    uint8_t* flag;
+    Inner* __this;
+    uint8_t* bfoundItem;
 };
 
 uint8_t TESPackage_FormMatchesPackageObjectType(uint64_t value, int kind);
 
 bool BGSProcedureEat_lambda_1f523da6_operator_call(Outer* obj, BGSInventoryItem* arItem)
 {
-    Inner* inner = obj->inner;
+    Inner* inner = obj->__this;
     if (inner->key && reinterpret_cast<uint64_t>(arItem->pObject) == inner->key || !inner->key && TESPackage_FormMatchesPackageObjectType(reinterpret_cast<uint64_t>(arItem->pObject), *(int*)((uint8_t*)inner + 0x10)))
-        *obj->flag = 1;
-    return *obj->flag == 0;
+        *obj->bfoundItem = 1;
+    return *obj->bfoundItem == 0;
 }
 }   // namespace ns_BGSProcedureEat_lambda_1f523da6_operator_call
 
@@ -493,10 +493,10 @@ struct Val {
     }
 };
 
-struct Entry {
-    const char* key;
-    Val* val;
-    Entry* next;
+struct BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr {
+    const char* Key;
+    Val* Value;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* pNext;
 };
 
 extern "C" {
@@ -504,45 +504,45 @@ extern "C" {
     void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, const char* key, uint32_t seed);
 }
 
-struct Table {
+struct BSTFactoryManager {
     uint8_t unk00[0x0c];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t sentinelIdx;
-    Entry* sentinel;
+    uint32_t Factories_uiSize;
+    uint32_t Factories_uiFree;
+    uint32_t Factories_uiLastFree;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTerminator;
     uint8_t unk20[0x1820 - 0x20];
-    Entry* entries;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTable;
 
-    Entry* Find(uint32_t h, const BSFixedString& key) {
-        Entry* res = 0;
-        if (entries) {
-            Entry* cur = &entries[h & (capacity - 1)];
-            if (cur && cur->next) {
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Find(uint32_t h, const BSFixedString& key) {
+        BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* res = 0;
+        if (Factories_pTable) {
+            BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* cur = &Factories_pTable[h & (Factories_uiSize - 1)];
+            if (cur && cur->pNext) {
                 do {
-                    if (cur->key == key.data) {
+                    if (cur->Key == key.data) {
                         res = cur;
                         break;
                     }
-                    cur = cur->next;
-                } while (cur && cur != sentinel);
+                    cur = cur->pNext;
+                } while (cur && cur != Factories_pTerminator);
             }
         }
         return res;
     }
 };
 
-extern "C" Table* BSTSingletonImplicit_QInstance_IProcedure();
+extern "C" BSTFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 
 // Looks up a named entry in the scatter table and destroys its bound object.
 // src: reasoned name
 void DestroyNamedEntry() {
-    Table* tbl = BSTSingletonImplicit_QInstance_IProcedure();
+    BSTFactoryManager* tbl = BSTSingletonImplicit_QInstance_IProcedure();
     const BSFixedString& k = BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes;
     uint32_t h;
     BSCRC32_GenerateCRC_uint64(&h, k.data, 0);
-    Entry* found = tbl->Find(h, k);
-    if (found && found->val) {
-        Obj* obj = found->val->GetObj();
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* found = tbl->Find(h, k);
+    if (found && found->Value) {
+        Obj* obj = found->Value->GetObj();
         if (obj) {
             obj->Destroy();
         }
@@ -625,10 +625,10 @@ namespace ns_BGSProcedureEat_lambda_a4078916_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -638,10 +638,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BGSProcedureEat_lambda_a4078916_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -671,10 +671,10 @@ bool BGSProcedureEat_lambda_a4078916_helper_func_cdecl(ManagedObject* const& aHa
 namespace ns_BGSProcedureEat_lambda_150bdeea_operator_call {
 // A record whose top flag bits give its kind.
 struct Record {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 
@@ -688,10 +688,10 @@ bool BGSProcedureEat_lambda_150bdeea_operator_call(void* unused, Record** aHandl
 {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -764,58 +764,58 @@ enum PACKAGE_OBJECT_TYPE
 
 bool TESPackage_FormMatchesPackageObjectType(TESForm* apForm, PACKAGE_OBJECT_TYPE aeType);
 
-struct EatStackData
+struct BGSInventoryItem_Stack
 {
     char pad00[0x20];
     unsigned int uiCount;
 };
 
-struct EatItem
+struct BGSInventoryItem
 {
     TESForm* pObject;
-    EatStackData* pStack;
+    BGSInventoryItem_Stack* spStackData;
 };
 
-struct EatTarget
+struct BGSProcedureEatExecState
 {
     void* pUnk00;
-    TESForm* pForm;
-    PACKAGE_OBJECT_TYPE eType;
+    TESForm* pTargetFoodObject;
+    PACKAGE_OBJECT_TYPE uiTargetFoodType;
 };
 
-struct EatContainerObject
+struct ContainerObject
 {
-    unsigned int uiCount;
-    TESForm* pForm;
+    unsigned int i_count;
+    TESForm* pObj;
 };
 
 struct EatMatchFunctor
 {
-    EatTarget* pTarget;
-    bool* pbFound;
+    BGSProcedureEatExecState* __this;
+    bool* bfoundItem;
 };
 
 struct EatContainerFunctor
 {
-    EatItem* pItem;
-    EatMatchFunctor* pMatch;
+    BGSInventoryItem* ritem;
+    EatMatchFunctor* arFunctor;
 };
 
-unsigned int BGSProcedureEat_lambda_c57f90ee_operator_call(EatContainerFunctor* apThis, EatContainerObject* apContObj)
+unsigned int BGSProcedureEat_lambda_c57f90ee_operator_call(EatContainerFunctor* apThis, ContainerObject* apContObj)
 {
     unsigned int uiResult = 1;
     if (apContObj) {
-        EatItem* pItem = apThis->pItem;
-        unsigned int uiCount = apContObj->uiCount;
-        pItem->pObject = apContObj->pForm;
-        if (pItem->pStack)
-            pItem->pStack->uiCount = uiCount < uiResult ? uiResult : uiCount;
-        EatItem* pItem2 = apThis->pItem;
-        EatMatchFunctor* pMatch = apThis->pMatch;
-        EatTarget* pTarget = pMatch->pTarget;
-        if ((pTarget->pForm && pItem2->pObject == pTarget->pForm) || (!pTarget->pForm && TESPackage_FormMatchesPackageObjectType(pItem2->pObject, pTarget->eType)))
-            *pMatch->pbFound = true;
-        uiResult = !*pMatch->pbFound;
+        BGSInventoryItem* pItem = apThis->ritem;
+        unsigned int uiCount = apContObj->i_count;
+        pItem->pObject = apContObj->pObj;
+        if (pItem->spStackData)
+            pItem->spStackData->uiCount = uiCount < uiResult ? uiResult : uiCount;
+        BGSInventoryItem* pItem2 = apThis->ritem;
+        EatMatchFunctor* pMatch = apThis->arFunctor;
+        BGSProcedureEatExecState* pTarget = pMatch->__this;
+        if ((pTarget->pTargetFoodObject && pItem2->pObject == pTarget->pTargetFoodObject) || (!pTarget->pTargetFoodObject && TESPackage_FormMatchesPackageObjectType(pItem2->pObject, pTarget->uiTargetFoodType)))
+            *pMatch->bfoundItem = true;
+        uiResult = !*pMatch->bfoundItem;
     }
     return uiResult;
 }
@@ -927,7 +927,7 @@ struct BGSInventoryList
 {
     uint8_t headerData[0x58];
     uint8_t entries[0x20];  // 0x58
-    ReadWriteLock lock;     // 0x78
+    ReadWriteLock RWLock;     // 0x78
 
     void BGSInventoryList_ForEach_lambda_1f523da6(EntryVisitor* visitor);
 };
@@ -937,7 +937,7 @@ void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_1f523da6(voi
 // Visits the entries while holding the read lock.
 void BGSInventoryList::BGSInventoryList_ForEach_lambda_1f523da6(EntryVisitor* arFunctor)
 {
-    ReadLocker locker(&lock);
+    ReadLocker locker(&RWLock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_1f523da6(entries, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_1f523da6
@@ -959,7 +959,7 @@ public:
 };
 
 struct ContainerObject {
-    unsigned int uiCount;
+    unsigned int i_count;
     TESForm* pObj;
 };
 
@@ -1009,7 +1009,7 @@ struct EatContainerObjectFunc {
     BSContainer::ForEachResult operator()(ContainerObject* apObj) const {
         BSContainer::ForEachResult eResult = BSContainer::kContinue;
         if (apObj) {
-            unsigned int uiCount = apObj->uiCount;
+            unsigned int uiCount = apObj->i_count;
             InventoryItemEntry* pEntry = pItem;
             pEntry->pObject = apObj->pObj;
             if (pEntry->pStack) {
@@ -1131,7 +1131,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray  params;  // 08
+    ParameterArray  Parameters;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };

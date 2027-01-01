@@ -164,8 +164,8 @@ private:
     typedef float (*NoiseFunction)(int x, int y);
     static float InterpolatedNoise(float x, float y, NoiseFunction sample);
 
-    unsigned short amplitudeBase;
-    unsigned short octaveCount;
+    unsigned short sPersistence;
+    unsigned short sOctaves;
 };
 
 // src: shared symbol map, 0x140293870
@@ -177,9 +177,9 @@ float TESRegionNoiseFunction::GetValue(float afVal1, float afVal2, bool abInterp
     const float fourthScale = 9.31346333e-10f;
 
     float ftotal = 0.0f;
-    for (unsigned short i = 0; i < octaveCount; ++i) {
+    for (unsigned short i = 0; i < sOctaves; ++i) {
         const float frequency = powf(2.0f, static_cast<float>(i));
-        const float amplitude = powf(static_cast<float>(amplitudeBase), static_cast<float>(i));
+        const float amplitude = powf(static_cast<float>(sPersistence), static_cast<float>(i));
         // Only the configured lattice variants contribute to the sum.
         switch (i) {
         case 4:
@@ -356,7 +356,7 @@ float TESRegionNoiseFunction::GetValue(float afVal1, float afVal2, bool abInterp
             break;
         }
     }
-    return ftotal / static_cast<float>(octaveCount);
+    return ftotal / static_cast<float>(sOctaves);
 }
 
 // @f4 0x140294430

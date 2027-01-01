@@ -71,7 +71,7 @@ public:
 
     Actor* AsActor();
 
-    TESFileArray* sourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;

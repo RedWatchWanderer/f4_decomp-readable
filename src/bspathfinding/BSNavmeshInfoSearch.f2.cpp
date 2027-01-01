@@ -122,8 +122,8 @@ template<class T, unsigned Capacity> class BSTSmallArray :
 
 enum CREATE_ASTARNODE_RESULT { NodeCreated, CostImproved, CostUnchanged };  // value names guessed
 template<class N,class E> struct CopyConstructNodeHelper {
-    AStarNodeHeap<N,E,512>& heap;
-    const N& data;
+    AStarNodeHeap<N,E,512>& rHeap;
+    const N& rNodeData;
 };
 
 template<class N,class E,int Connections> class AStarSearch : public AStarSearchBase {
@@ -322,107 +322,107 @@ int AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor
 
 // @f4 0x1424fe150  bspathfinding/astarsearch.h:521
 namespace ns_AStarSearch_BuildPathStep_BSNavmeshInfo {
-struct Node {
-    float f00;
-    float f04;
+struct AStarNode {
+    float fCost;
+    float fHeuristic;
     uint8_t pad08[0x18];
-    Node* parent;
-    Node** prev;
-    Node* next;
+    AStarNode* pParentAStarNode;
+    AStarNode** ppPrevNode;
+    AStarNode* pNextNode;
 };
 
-struct SmallArray {
+struct BSTSmallArray {
     uint32_t capacityFlags;
     uint32_t pad04;
     union {
-        Node** heapData;
-        Node* inlineData[22];
+        AStarNode** heapData;
+        AStarNode* inlineData[22];
     };
-    uint32_t size;
+    uint32_t iSize;
 
-    Node** Data() {
+    AStarNode** Data() {
         return (capacityFlags & 0x80000000u) ? inlineData : heapData;
     }
     void Clear() {
         if (Data()) {
-            size = 0;
+            iSize = 0;
         }
     }
 };
 
-struct SearchCtx {
+struct AStarSearch {
     virtual void V0() = 0;
-    virtual void GetNeighbors(Node* n, SmallArray* out) = 0;
-    virtual bool IsGoal(Node* n) = 0;
+    virtual void GetNeighbors(AStarNode* n, BSTSmallArray* out) = 0;
+    virtual bool IsGoal(AStarNode* n) = 0;
 
     uint8_t pad08[0x60];
     uint8_t bucketState68[8];
-    Node* buckets[20];
-    Node* bestNode;
-    Node* curNode;
+    AStarNode* SearchQueue_Buckets[20];
+    AStarNode* pBestNodeSoFar;
+    AStarNode* pLastSearchedNode;
     uint8_t pad120[0x18];
-    SmallArray arr;
+    BSTSmallArray ConnectedNodes;
 
     bool AdvanceSearch();
 };
 
-extern "C" void AStarQueue_AddNode(void* ctx, Node* n);
+extern "C" void AStarQueue_AddNode(void* ctx, AStarNode* n);
 
 // Advances one search step over neighbors and selects the next open node.
 // src: reasoned name
-bool SearchCtx::AdvanceSearch() {
-    if (IsGoal(curNode)) {
-        bestNode = curNode;
-        curNode = 0;
+bool AStarSearch::AdvanceSearch() {
+    if (IsGoal(pLastSearchedNode)) {
+        pBestNodeSoFar = pLastSearchedNode;
+        pLastSearchedNode = 0;
         return true;
     }
-    arr.Clear();
-    GetNeighbors(curNode, &arr);
-    for (uint32_t i = 0; i < arr.size; ++i) {
-        Node* n = arr.Data()[i];
-        float f0 = n->f00;
-        float f1 = n->f04;
-        if (n->prev) {
-            *n->prev = n->next;
+    ConnectedNodes.Clear();
+    GetNeighbors(pLastSearchedNode, &ConnectedNodes);
+    for (uint32_t i = 0; i < ConnectedNodes.iSize; ++i) {
+        AStarNode* n = ConnectedNodes.Data()[i];
+        float f0 = n->fCost;
+        float f1 = n->fHeuristic;
+        if (n->ppPrevNode) {
+            *n->ppPrevNode = n->pNextNode;
         }
-        if (n->next) {
-            n->next->prev = n->prev;
+        if (n->pNextNode) {
+            n->pNextNode->ppPrevNode = n->ppPrevNode;
         }
-        n->prev = 0;
-        n->next = 0;
-        Node* cur = curNode;
-        if (cur->f00 > f0) {
-            n->f00 = cur->f00;
+        n->ppPrevNode = 0;
+        n->pNextNode = 0;
+        AStarNode* cur = pLastSearchedNode;
+        if (cur->fCost > f0) {
+            n->fCost = cur->fCost;
         }
-        cur = curNode;
-        if (cur->parent == n) {
-            curNode = 0;
+        cur = pLastSearchedNode;
+        if (cur->pParentAStarNode == n) {
+            pLastSearchedNode = 0;
             break;
         }
-        n->parent = cur;
+        n->pParentAStarNode = cur;
         AStarQueue_AddNode(bucketState68, n);
-        if (f1 < bestNode->f04) {
-            bestNode = n;
+        if (f1 < pBestNodeSoFar->fHeuristic) {
+            pBestNodeSoFar = n;
         }
     }
-    Node* next = 0;
+    AStarNode* next = 0;
     uint32_t i = 0;
-    Node** b = buckets;
+    AStarNode** b = SearchQueue_Buckets;
     for (; i < 20; ++i, ++b) {
         if (*b) {
             next = *b;
-            if (next->next) {
-                next->next->prev = b;
-                *b = (*b)->next;
+            if (next->pNextNode) {
+                next->pNextNode->ppPrevNode = b;
+                *b = (*b)->pNextNode;
             } else {
                 *b = 0;
             }
-            next->prev = 0;
-            next->next = 0;
+            next->ppPrevNode = 0;
+            next->pNextNode = 0;
             break;
         }
     }
-    curNode = next;
+    pLastSearchedNode = next;
     return false;
 }
 }   // namespace ns_AStarSearch_BuildPathStep_BSNavmeshInfo

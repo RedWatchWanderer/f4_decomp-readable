@@ -595,7 +595,7 @@ void shiftConstraint(hkpConstraintData* ctData, hkVector4fParameter offset, cons
 
 // @f4 0x141789ea0  Havok/common/base/types/hkSignalSlots.hxx:124
 namespace ns_hkSignal2_hknpWorld_hkVector4f_fire_hknpWorldShiftUtil {
-struct hkSignal2_hknpWorld { layout::hkPtrAndInt_hkSlot m_slots; };   // the members used here
+struct hkSignal2_hknpWorld_ptr_hkVector4f_ptr { layout::hkPtrAndInt_hkSlot m_slots; };   // the members used here
 
 struct ListNode;
 
@@ -613,7 +613,7 @@ struct ListNode {
     };
 };
 
-void hkSignal2_hknpWorld_hkVector4f_fire_hknpWorldShiftUtil(hkSignal2_hknpWorld* head, void* p0, void* p1)
+void hkSignal2_hknpWorld_hkVector4f_fire_hknpWorldShiftUtil(hkSignal2_hknpWorld_ptr_hkVector4f_ptr* head, void* p0, void* p1)
 {
     uint64_t* link = reinterpret_cast<uint64_t*>(head);
     head->m_slots.m_ptrAndInt &= ~(uint64_t)2;
@@ -641,7 +641,7 @@ void hkSignal2_hknpWorld_hkVector4f_fire_hknpWorldShiftUtil(hkSignal2_hknpWorld*
 
 // @f4 0x141789f80  Havok/common/base/types/hkSignalSlots.hxx:120
 namespace ns_hkSignal2_hknpWorld_hkVector4f_fire_hknpWorldShiftUtil_2 {
-struct hkSignal2_hknpWorld { layout::hkPtrAndInt_hkSlot m_slots; };   // the members used here
+struct hkSignal2_hknpWorld_ptr_hkVector4f_ptr { layout::hkPtrAndInt_hkSlot m_slots; };   // the members used here
 
 struct ListNode;
 
@@ -659,7 +659,7 @@ struct ListNode {
     };
 };
 
-void hkSignal2_hknpWorld_hkVector4f_fire_hknpWorldShiftUtil_2(hkSignal2_hknpWorld* head, void* p0, void* p1)
+void hkSignal2_hknpWorld_hkVector4f_fire_hknpWorldShiftUtil_2(hkSignal2_hknpWorld_ptr_hkVector4f_ptr* head, void* p0, void* p1)
 {
     uint64_t* link = reinterpret_cast<uint64_t*>(head);
     head->m_slots.m_ptrAndInt &= ~(uint64_t)2;

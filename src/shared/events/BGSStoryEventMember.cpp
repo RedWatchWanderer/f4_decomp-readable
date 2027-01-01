@@ -12,10 +12,10 @@ struct SourceBuffer;
 // A handle to an attached source, initialised empty.
 struct SourceAttachment
 {
-    void* data;
+    void* pString;
     int32_t state;
 
-    SourceAttachment() : data(0), state(0) {}
+    SourceAttachment() : pString(0), state(0) {}
 };
 
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(SourceAttachment* attachment, SourceBuffer* source, int32_t flags);
@@ -23,19 +23,19 @@ void BSStringT_char_1_DynamicMemoryManagementPol_Set(SourceAttachment* attachmen
 // A tagged entry holding an id, a signed 16-bit code read from two bytes, and an attached source.
 struct CodedEntry
 {
-    int32_t id;
-    int32_t code;
-    SourceAttachment attachment;
+    int32_t eType;
+    int32_t uiUniqueID;
+    SourceAttachment Name;
 
     CodedEntry(int32_t entryId, SourceBuffer* source, const int8_t* codeBytes);
     CodedEntry* BGSStoryEventMember_ctor(int32_t entryId, SourceBuffer* source, const int8_t* codeBytes);
 };
 
 CodedEntry::CodedEntry(int32_t entryId, SourceBuffer* source, const int8_t* codeBytes)
-    : id(entryId)
+    : eType(entryId)
 {
-    code = (codeBytes[1] << 8) + codeBytes[0];
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(&attachment, source, 0);
+    uiUniqueID = (codeBytes[1] << 8) + codeBytes[0];
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(&Name, source, 0);
 }
 
 CodedEntry* CodedEntry::BGSStoryEventMember_ctor(int32_t aeType, SourceBuffer* apName, const int8_t* apUniqueID)

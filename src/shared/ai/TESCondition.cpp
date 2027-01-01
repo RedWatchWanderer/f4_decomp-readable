@@ -29,16 +29,16 @@
 
 // @f4 0x14072a680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESCondition_lambda_3917b636_operator_call {
-struct A { uint32_t f0; };
-struct B { void* p0; };
+struct A { uint32_t aeNewPriority; };
+struct BSResource_RHandleType { void* pEntry; };
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* ctx, void* p, uint32_t v);
 // Forwards the held pointer and value to the global handler when present.
-bool TESCondition_lambda_3917b636_operator_call(A* a, B* aHandle)
+bool TESCondition_lambda_3917b636_operator_call(A* a, BSResource_RHandleType* aHandle)
 {
-    void* p = aHandle->p0;
+    void* p = aHandle->pEntry;
     if (p)
-        BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, p, a->f0);
+        BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, p, a->aeNewPriority);
     return false;
 }
 }   // namespace ns_TESCondition_lambda_3917b636_operator_call
@@ -159,7 +159,7 @@ struct TESForm
     uint16_t unk14;
     uint16_t unk16;
     uint16_t sInGameFormFlags;
-    uint8_t formType;
+    uint8_t cFormType;
     uint8_t unk1B;
     uint32_t unk1C;
 };
@@ -331,7 +331,7 @@ void ConditionCheckParams::InitFromForm(TESForm* apScopeForm)
     if (!apScopeForm)
         return;
 
-    switch (apScopeForm->formType)
+    switch (apScopeForm->cFormType)
     {
     case 0x4F:
         pScopeQuest = static_cast<TESTopicInfo*>(apScopeForm)->parentTopic->ownerQuest;
@@ -389,8 +389,8 @@ void InitializeFields38And40And48And50And58And60(layout::ConditionCheckParams* f
 // @f4 0x14072a930  shared/ai/TESCondition.cpp:175
 struct ConditionCheckParams_AddExtraForm_Struct {
     uint64_t unk00[7];
-    void* items[5];
-    uint32_t count;
+    void* pExtraForms[5];
+    uint32_t uiExtraFormCount;
 };
 
 extern "C" void ConditionCheckParams_AddExtraForm(ConditionCheckParams_AddExtraForm_Struct* self, void* value)
@@ -398,7 +398,7 @@ extern "C" void ConditionCheckParams_AddExtraForm(ConditionCheckParams_AddExtraF
     if (value == nullptr) {
         return;
     }
-    uint32_t count = self->count;
+    uint32_t count = self->uiExtraFormCount;
     if (count >= 5) {
         return;
     }
@@ -409,15 +409,15 @@ extern "C" void ConditionCheckParams_AddExtraForm(ConditionCheckParams_AddExtraF
             if (found != 0) {
                 return;
             }
-            found = (self->items[i] == value) ? 1 : 0;
+            found = (self->pExtraForms[i] == value) ? 1 : 0;
             ++i;
         } while (i < count);
         if (found != 0) {
             return;
         }
     }
-    self->items[count] = value;
-    ++self->count;
+    self->pExtraForms[count] = value;
+    ++self->uiExtraFormCount;
 }
 
 // @f4 0x14072a980  shared/ai/TESCondition.cpp:157
@@ -426,56 +426,56 @@ struct Object;
 
 struct Arg1
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned __int64 u30;
+	unsigned __int64 pActionRef;
+	unsigned __int64 pTargetRef;
+	unsigned __int64 pScopeQuest;
+	unsigned __int64 pScopeEvent;
+	unsigned __int64 pScopeActor;
+	unsigned __int64 pRunningPackageData;
+	unsigned __int64 pObjectTemplateItem;
 	unsigned __int64 u38;
 	unsigned __int64 u40;
 	unsigned __int64 u48;
 	unsigned __int64 u50;
 	unsigned __int64 u58;
-	unsigned int u60;
-	unsigned char u64;
+	unsigned int uiExtraFormCount;
+	unsigned char bOutDispFailure;
 };
 
 struct Object
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned __int64 u30;
+	unsigned __int64 pActionRef;
+	unsigned __int64 pTargetRef;
+	unsigned __int64 pScopeQuest;
+	unsigned __int64 pScopeEvent;
+	unsigned __int64 pScopeActor;
+	unsigned __int64 pRunningPackageData;
+	unsigned __int64 pObjectTemplateItem;
 	unsigned __int64 u38;
 	unsigned __int64 u40;
 	unsigned __int64 u48;
 	unsigned __int64 u50;
 	unsigned __int64 u58;
-	unsigned int u60;
-	unsigned char u64;
+	unsigned int uiExtraFormCount;
+	unsigned char bOutDispFailure;
 };
 
 Object* ConditionCheckParams_operator_assign(Object* apThis, Arg1* arSource)
 {
-	apThis->u0 = arSource->u0;
-	apThis->u8 = arSource->u8;
-	apThis->u10 = arSource->u10;
-	apThis->u18 = arSource->u18;
-	apThis->u20 = arSource->u20;
-	apThis->u64 = (unsigned char)arSource->u64;
-	apThis->u28 = arSource->u28;
-	apThis->u30 = arSource->u30;
+	apThis->pActionRef = arSource->pActionRef;
+	apThis->pTargetRef = arSource->pTargetRef;
+	apThis->pScopeQuest = arSource->pScopeQuest;
+	apThis->pScopeEvent = arSource->pScopeEvent;
+	apThis->pScopeActor = arSource->pScopeActor;
+	apThis->bOutDispFailure = (unsigned char)arSource->bOutDispFailure;
+	apThis->pRunningPackageData = arSource->pRunningPackageData;
+	apThis->pObjectTemplateItem = arSource->pObjectTemplateItem;
 	apThis->u38 = arSource->u38;
 	apThis->u40 = arSource->u40;
 	apThis->u48 = arSource->u48;
 	apThis->u50 = arSource->u50;
 	apThis->u58 = arSource->u58;
-	apThis->u60 = arSource->u60;
+	apThis->uiExtraFormCount = arSource->uiExtraFormCount;
 	return apThis;
 }
 
@@ -550,7 +550,7 @@ class TESForm;
 extern "C" void TESConditionItem_InitItem(void* self, void* arg);
 
 struct Node {
-    Node* next;
+    Node* pNext;
 };
 
 extern "C" void TESCondition_InitItem(Node** head, TESForm* apOwner)
@@ -558,7 +558,7 @@ extern "C" void TESCondition_InitItem(Node** head, TESForm* apOwner)
     Node* pitem = *head;
     while (pitem != nullptr) {
         TESConditionItem_InitItem(pitem, apOwner);
-        pitem = pitem->next;
+        pitem = pitem->pNext;
     }
 }
 }   // namespace ns_TESCondition_InitItem
@@ -586,8 +586,8 @@ struct TESFile;
 // One condition; conditions form a singly linked list through next.
 struct TESConditionItem
 {
-    TESConditionItem* next;
-    uint8_t conditionData[0x30];
+    TESConditionItem* pNext;
+    uint8_t Data[0x30];
 };
 
 void TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
@@ -613,7 +613,7 @@ void TESCondition_LoadCompact(TESConditionItem** head, TESFile* apFile)
             TESConditionItem_Load(item, apFile);
             TESConditionItem** link = head;
             while (*link)
-                link = &(*link)->next;
+                link = &(*link)->pNext;
             *link = item;
         }
     }
@@ -634,7 +634,7 @@ void* TESConditionItem_ctor(void* memory);
 void TESConditionItem_Copy(void* node, void* item, void* arg);
 
 struct Node {
-    Node* next;
+    Node* pNext;
 };
 
 void TESCondition_Copy(void** out, Node** apCopy, TESForm* apOwner)
@@ -652,7 +652,7 @@ void TESCondition_Copy(void** out, Node** apCopy, TESForm* apOwner)
             void* node = memory ? TESConditionItem_ctor(memory) : 0;
             TESConditionItem_Copy(node, pCopyList, apOwner);
             *slot = node;
-            pCopyList = pCopyList->next;
+            pCopyList = pCopyList->pNext;
             slot = (void**)node;
         }
     }
@@ -1279,7 +1279,7 @@ namespace ns_TESCondition_lambda_71f97289_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1291,11 +1291,11 @@ bool TESCondition_lambda_71f97289_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1428,11 +1428,11 @@ extern __declspec(thread) const BGSPackageDataList* Script_pScopePackageDataList
 struct CONDITION_ITEM_DATA {
     float fComparisonValue;
     uint32_t pad04;
-    uint32_t runOnRef;
-    uint32_t dataID;
-    FUNCTION_DATA functionData;
-    uint8_t condFlags;
-    uint8_t object;
+    uint32_t hRunOnRef;
+    uint32_t uiDataID;
+    FUNCTION_DATA FunctionData;
+    uint8_t iFlags;
+    uint8_t eObject;
 };
 
 // src: PC_PDB_2019
@@ -1480,11 +1480,11 @@ bool TESCondition::IsTrue(ConditionCheckParams& aParamData, const T& arIsTrueFun
         do {
             if (!bOr) {
                 bItemTrue = arIsTrueFunc(*pItem, aParamData);
-                if (pItem->Data.condFlags & 1) bOr = true;
+                if (pItem->Data.iFlags & 1) bOr = true;
                 else bretval &= bItemTrue;
             } else {
                 if (!bItemTrue) bItemTrue = arIsTrueFunc(*pItem, aParamData);
-                if (!(pItem->Data.condFlags & 1)) {
+                if (!(pItem->Data.iFlags & 1)) {
                     bOr = false;
                     bretval &= bItemTrue;
                 }
@@ -1533,11 +1533,11 @@ extern __declspec(thread) const BGSPackageDataList* Script_pScopePackageDataList
 struct CONDITION_ITEM_DATA {
     float fComparisonValue;
     uint32_t pad04;
-    uint32_t runOnRef;
-    uint32_t dataID;
-    FUNCTION_DATA functionData;
-    uint8_t condFlags;
-    uint8_t object;
+    uint32_t hRunOnRef;
+    uint32_t uiDataID;
+    FUNCTION_DATA FunctionData;
+    uint8_t iFlags;
+    uint8_t eObject;
 };
 
 // src: PC_PDB_2019
@@ -1559,7 +1559,7 @@ struct ConditionItemIsTrue {
 struct ConditionItemIsTrueForAllButFunction {
     bool operator()(const TESConditionItem& arItem, ConditionCheckParams& aParamData) const
     {
-        return arItem.Data.functionData.iFunction == uiFunction || arItem.IsTrue(aParamData);
+        return arItem.Data.FunctionData.iFunction == uiFunction || arItem.IsTrue(aParamData);
     }
 
     uint32_t uiFunction;
@@ -1595,11 +1595,11 @@ bool TESCondition::IsTrue(ConditionCheckParams& aParamData, const ConditionItemI
         do {
             if (!bOr) {
                 bItemTrue = arIsTrueFunc(*pItem, aParamData);
-                if (pItem->Data.condFlags & 1) bOr = true;
+                if (pItem->Data.iFlags & 1) bOr = true;
                 else bretval &= bItemTrue;
             } else {
                 if (!bItemTrue) bItemTrue = arIsTrueFunc(*pItem, aParamData);
-                if (!(pItem->Data.condFlags & 1)) {
+                if (!(pItem->Data.iFlags & 1)) {
                     bOr = false;
                     bretval &= bItemTrue;
                 }

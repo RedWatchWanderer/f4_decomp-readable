@@ -72,17 +72,17 @@ public:
     void InitializeDataComponent();
     void ClearDataComponent();
 
-    int8_t idleFlags;             // 08
-    int8_t idleCount;             // 09
-    TESIdleForm** idleArray;      // 10
-    float timerCheckForIdle;      // 18
+    int8_t cIdleFlags;             // 08
+    int8_t cIdleCount;             // 09
+    TESIdleForm** pIdleArray;      // 10
+    float fTimerCheckForIdle;      // 18
 };
 
 BGSIdleCollection::BGSIdleCollection() :
-    idleFlags(0),
-    idleCount(0),
-    idleArray(NULL),
-    timerCheckForIdle(0.0f)
+    cIdleFlags(0),
+    cIdleCount(0),
+    pIdleArray(NULL),
+    fTimerCheckForIdle(0.0f)
 {
 }
 
@@ -126,16 +126,16 @@ struct BGSIdleCollection {
 
     unsigned short unk08 : 8;
     unsigned short unk09 : 8;
-    void* entries;
-    unsigned int extra;
+    void* pIdleArray;
+    unsigned int fTimerCheckForIdle;
 };
 
 void BGSIdleCollection::Unk10()
 {
     unk08 = 0;
     unk09 = 0;
-    entries = 0;
-    extra = 0;
+    pIdleArray = 0;
+    fTimerCheckForIdle = 0;
 }
 }   // namespace ns_BGSIdleCollection_InitializeDataComponent
 
@@ -145,13 +145,13 @@ struct Object
     bool BGSIdleCollection_GetPickType() const;
 
     uint8_t unk00[0x8];
-    uint8_t flags; // 0x08
+    uint8_t cIdleFlags; // 0x08
 };
 
 // Whether flag bit 0 is set.
 bool Object::BGSIdleCollection_GetPickType() const
 {
-    return (flags & 1) != 0;
+    return (cIdleFlags & 1) != 0;
 }
 
 // @f4 0x140140530  shared/formcomponents/BGSIdleCollection.cpp:265
@@ -159,16 +159,16 @@ bool Object::BGSIdleCollection_GetPickType() const
 // Bits 0 and 1 are cleared first, then bit 0 is set for state 1.
 struct StateFlags {
     uint64_t reserved;
-    uint8_t flags;
+    uint8_t cIdleFlags;
 };
 
 void BGSIdleCollection_SetPickType(StateFlags* self, int aeType) {
-    self->flags &= 0xFC;
-    uint8_t flags = self->flags;
+    self->cIdleFlags &= 0xFC;
+    uint8_t flags = self->cIdleFlags;
     switch (aeType) {
     case BGSIdleCollection_PICK_TYPE::SEQUENCE:
         flags |= 1;
-        self->flags = flags;
+        self->cIdleFlags = flags;
         break;
     default:
         break;
@@ -252,10 +252,10 @@ struct AllocatorFunctor {
 
 extern "C" uint32_t BSTArrayBase_AddUninitialized(void* base, AllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
 
-struct ScrapArray {
-    void* allocator;
-    TESIdleForm** data;
-    uint32_t capacity;
+struct BSScrapArray_TESIdleForm_ptr {
+    void* pScrapHeap;
+    TESIdleForm** pBuffer;
+    uint32_t uiAllocSize;
     uint32_t pad014;
     uint32_t size;
 };
@@ -268,11 +268,11 @@ struct BGSIdleCollection {
     TESIdleForm** pIdleArray;
     float fTimerCheckForIdle;
     char pad1c[4];
-    unsigned int GetIdlesForActor(Actor* apActor, TESObjectREFR* apTargetRef, ScrapArray* apOutIdleArray);
+    unsigned int GetIdlesForActor(Actor* apActor, TESObjectREFR* apTargetRef, BSScrapArray_TESIdleForm_ptr* apOutIdleArray);
 };
 
 unsigned int BGSIdleCollection::GetIdlesForActor(Actor* apActor,
-    TESObjectREFR* apTargetRef, ScrapArray* apOutIdleArray)
+    TESObjectREFR* apTargetRef, BSScrapArray_TESIdleForm_ptr* apOutIdleArray)
 {
     unsigned int count = 0;
     while (true) {
@@ -287,14 +287,14 @@ unsigned int BGSIdleCollection::GetIdlesForActor(Actor* apActor,
             if (!TESIdleForm_CheckConditions(pidle, apActor, apTargetRef, true))
                 continue;
             if (apOutIdleArray) {
-                uint32_t capacity = apOutIdleArray->capacity;
+                uint32_t capacity = apOutIdleArray->uiAllocSize;
                 AllocatorFunctor functor;
                 functor.vtbl = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                 functor.allocator = apOutIdleArray;
                 uint32_t index = BSTArrayBase_AddUninitialized(&apOutIdleArray->size, functor, capacity, sizeof(TESIdleForm*));
                 functor.vtbl = BSTArrayBase_IAllocatorFunctor_vftable;
                 if (index != 0xffffffff) {
-                    TESIdleForm** slot = &apOutIdleArray->data[index];
+                    TESIdleForm** slot = &apOutIdleArray->pBuffer[index];
                     if (slot)
                         *slot = pidle;
                 }
@@ -320,10 +320,10 @@ public:
         AutoScrapBuffer(size_t size, size_t alignment) throw();
         ~AutoScrapBuffer() throw();
 
-        void* GetBuffer() const throw() { return buffer; }
+        void* GetBuffer() const throw() { return pPtr; }
 
     private:
-        void* buffer;
+        void* pPtr;
     };
 };
 

@@ -47,13 +47,13 @@ namespace ns_ContainerMenu_ShouldPlantExplosiveWeapon {
 class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData() throw();
-  volatile long refCount;
+  volatile long uiRefCount;
 };
 class TESForm {
 public:
   virtual ~TESForm() throw();
   char formData[0x12];
-  unsigned char formType;
+  unsigned char cFormType;
 };
 class BSHandleRefObject {
 public:
@@ -94,7 +94,7 @@ class BGSExplosion;
 class BGSProjectile : public TESForm {
 public:
   char projData[0xe8 - 0x20];
-  BGSExplosion *explosion;
+  BGSExplosion *Data_pExplosionType;
 };
 class TESAmmo;
 class TESObjectWEAP : public TESForm {
@@ -113,7 +113,7 @@ public:
   BGSObjectInstance(TESForm *apObject, TBO_InstanceData *apInstanceData) throw();
   ~BGSObjectInstance() throw() {
     TBO_InstanceData *p = spInstanceData;
-    if (p && _InterlockedDecrement(&p->refCount) == 0)
+    if (p && _InterlockedDecrement(&p->uiRefCount) == 0)
       delete p;
   }
 };
@@ -186,7 +186,7 @@ extern Actor *pPlayer_2;
 
 class BGSInventoryItem {
 public:
-  TESForm *object;
+  TESForm *pObject;
 };
 
 class ContainerMenuBase {
@@ -222,12 +222,12 @@ bool ContainerMenu::ShouldPlantExplosiveWeapon(const BGSInventoryItem &arItem) c
       BGSObjectInstance contRefInst(spcontainer.ptr, spcontainer.ptr->extraList->GetInstanceData());
       BGSEntryPoint::HandleEntryPoint((BGSEntryPoint::ENTRY_POINT)0x92, pPlayer_2, &contRefInst, &fhasPerk);
       if (fhasPerk != 0.0f) {
-        TESForm *pObject = arItem.object;
-        TESObjectWEAP *pWeapon = pObject->formType == 0x2b ? static_cast<TESObjectWEAP *>(pObject) : 0;
+        TESForm *pObject = arItem.pObject;
+        TESObjectWEAP *pWeapon = pObject->cFormType == 0x2b ? static_cast<TESObjectWEAP *>(pObject) : 0;
         if (pWeapon && (unsigned char)(pWeapon->type - 10) <= 1) {
           BGSProjectile *pprojectile = pWeapon->GetProjectile(pWeapon->ammo, 0);
-          if (pprojectile && pprojectile->explosion) {
-            Actor *pActor = spcontainer.ptr->formType == 0x41 ? static_cast<Actor *>(spcontainer.ptr) : 0;
+          if (pprojectile && pprojectile->Data_pExplosionType) {
+            Actor *pActor = spcontainer.ptr->cFormType == 0x41 ? static_cast<Actor *>(spcontainer.ptr) : 0;
             if (pActor && !pActor->QInvulnerable() && !pActor->currentProcess->GetPlantedExplosive())
               bresult = true;
           }

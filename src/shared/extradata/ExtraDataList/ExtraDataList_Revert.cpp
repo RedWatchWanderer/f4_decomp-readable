@@ -144,12 +144,12 @@ struct ExtraCulledBone : BSExtraData {
 };
 // The two ForEach calls pass their captures by address.
 struct LinkedRefVisitor {
-    TESObjectREFR **ref;
-    ExtraLinkedRef *links;
-    bool *remove;
+    TESObjectREFR **arFunc;
+    ExtraLinkedRef *__this;
+    bool *abWarn;
 };
 struct ActorVisitor {
-    TESObjectREFR **actor;
+    TESObjectREFR **apActor;
 };
 namespace BSContainer {
 enum ForEachResult { Continue, Stop };

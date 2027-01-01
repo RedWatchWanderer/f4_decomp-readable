@@ -67,7 +67,7 @@ public:
 class hknpVehicleInstance {
 public:
   struct WheelInfo {
-    hkVector4f m_position, m_normal;
+    hkVector4f m_position, m_contactPoint_m_separatingNormal;
     char suspensionAndSpin[140];
     float m_skidEnergyDensity;
     char slipAndForce[16];
@@ -146,7 +146,7 @@ void hknpTyremarksInfo::updateTyremarksInfo(
         hkSimdFloat32::fromFloat(vehicle->m_data->m_wheelParams[i].m_width);
 
     hkVector4f contact;
-    contact.setAddMul(wheel.m_position, wheel.m_normal,
+    contact.setAddMul(wheel.m_position, wheel.m_contactPoint_m_separatingNormal,
                       hkSimdFloat32::fromFloat(0.05f));
     hkVector4f left;
     left.setAddMul(contact, right_ws,

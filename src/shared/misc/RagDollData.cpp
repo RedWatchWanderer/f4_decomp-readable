@@ -70,15 +70,15 @@ inline void FreeBuffer(void* memory)
 
 struct ByteSizedBuffer
 {
-    uint8_t length;
-    void* data;
+    uint8_t iBoneCount;
+    void* pBoneArray;
 };
 
 void RagDollData_dtor(ByteSizedBuffer* buffer)
 {
-    FreeBuffer(buffer->data);
-    buffer->length = 0;
-    buffer->data = 0;
+    FreeBuffer(buffer->pBoneArray);
+    buffer->iBoneCount = 0;
+    buffer->pBoneArray = 0;
 }
 
 // @f4 0x1401e3420  shared/misc/RagDollData.cpp:190
@@ -91,15 +91,15 @@ public:
         NiNode *(*AsNode)(NiAVObject *);
     } *methods;
     char objectState[0x28];
-    NiMatrix3 m_kLocalRotate;
+    NiMatrix3 m_kLocal_m_Rotate;
 };
 class NiNode : public NiAVObject {
 public:
     char nodeState[0x128 - sizeof(NiAVObject)];
-    NiAVObject **children;
-    unsigned short capacity, size;
+    NiAVObject **m_kChildren_m_pBase;
+    unsigned short m_kChildren_m_usMaxSize, m_kChildren_m_usSize;
     NiAVObject *GetAt(unsigned index) const {
-        return size > index ? children[index] : 0;
+        return m_kChildren_m_usSize > index ? m_kChildren_m_pBase[index] : 0;
     }
 };
 class Actor;
@@ -142,7 +142,7 @@ bool RagDollData::UpdateDataFromReference(TESObjectREFR *apRef) {
             NiNode *actorNode = root ? root->methods->AsNode(root) : 0;
             NiAVObject *bone = actorNode ? actorNode->GetAt(0) : 0;
             if (bone) {
-                NiMatrix3_ToEulerAnglesXYZ(&bone->m_kLocalRotate, Bip01Rot.x, Bip01Rot.y, Bip01Rot.z);
+                NiMatrix3_ToEulerAnglesXYZ(&bone->m_kLocal_m_Rotate, Bip01Rot.x, Bip01Rot.y, Bip01Rot.z);
             }
         }
         if (!iBoneCount)
@@ -237,9 +237,9 @@ struct NiPoint3 {
   }
 };
 struct NiTransform {
-  NiMatrix3 rotate;
-  NiPoint3 translate;
-  float scale;
+  NiMatrix3 m_Rotate;
+  NiPoint3 m_Translate;
+  float m_fScale;
 };
 
 class NiNode;
@@ -253,36 +253,36 @@ public:
   virtual void *IsSwitchNode();
   virtual BSFadeNode *IsFadeNode();
   char pad8[0x28];
-  NiTransform local;
+  NiTransform m_kLocal;
   char pad70[0x108 - 0x70];
-  unsigned long long flags;
+  unsigned long long m_uFlags;
   char pad110[0x10];
-  bool GetFlag(unsigned bit) const { return ((flags >> bit) & 1) != 0; }
+  bool GetFlag(unsigned bit) const { return ((m_uFlags >> bit) & 1) != 0; }
 };
 template <class T> class NiTObjectArray {
 public:
   void *vtable;
-  T *data;
-  unsigned short capacity;
-  unsigned short size;
-  unsigned short esize;
-  unsigned short growBy;
-  unsigned short GetSize() const { return size; }
-  T &GetAt(unsigned i) const { return data[i]; }
+  T *m_pBase;
+  unsigned short m_usMaxSize;
+  unsigned short m_usSize;
+  unsigned short m_usESize;
+  unsigned short m_usGrowBy;
+  unsigned short GetSize() const { return m_usSize; }
+  T &GetAt(unsigned i) const { return m_pBase[i]; }
 };
 class NiNode : public NiAVObject {
 public:
-  NiTObjectArray<NiAVObject *> children;
+  NiTObjectArray<NiAVObject *> m_kChildren;
 };
-static_assert(offsetof(NiAVObject, local) == 0x30, "local");
-static_assert(offsetof(NiAVObject, flags) == 0x108, "flags");
-static_assert(offsetof(NiNode, children) == 0x120, "children");
+static_assert(offsetof(NiAVObject, m_kLocal) == 0x30, "local");
+static_assert(offsetof(NiAVObject, m_uFlags) == 0x108, "flags");
+static_assert(offsetof(NiNode, m_kChildren) == 0x120, "children");
 
 class CFilter {
-  unsigned int iFilter;
+  unsigned int uiFilter;
 
 public:
-  unsigned int GetLayer() const { return (iFilter >> 8) & 0x1f; }
+  unsigned int GetLayer() const { return (uiFilter >> 8) & 0x1f; }
 };
 class bhkNPCollisionObject {
 public:
@@ -291,9 +291,9 @@ public:
 };
 
 struct RagDollBone {
-  unsigned char cLayer;
-  NiPoint3 Position;
-  NiPoint3 Rotation;
+  unsigned char iBoneID;
+  NiPoint3 BonePos;
+  NiPoint3 BoneRot;
 };
 
 class RagDollData {
@@ -318,21 +318,21 @@ bool RagDollData::UpdateRagDollDataFromNode(NiNode *apNode,
     if (!pCollision || !apNode->GetFlag(14) || !apNode->IsFadeNode()) {
       if (pCollision) {
         if (abInit)
-          pBoneArray[aiBoneIndex].cLayer =
+          pBoneArray[aiBoneIndex].iBoneID =
               pCollision->GetCollisionFilterInfo().GetLayer();
-        else if (pBoneArray[aiBoneIndex].cLayer !=
+        else if (pBoneArray[aiBoneIndex].iBoneID !=
                  pCollision->GetCollisionFilterInfo().GetLayer())
           return false;
-        pBoneArray[aiBoneIndex].Position = apNode->local.translate;
-        apNode->local.rotate.ToEulerAnglesXYZ(
-            pBoneArray[aiBoneIndex].Rotation.x,
-            pBoneArray[aiBoneIndex].Rotation.y,
-            pBoneArray[aiBoneIndex].Rotation.z);
+        pBoneArray[aiBoneIndex].BonePos = apNode->m_kLocal.m_Translate;
+        apNode->m_kLocal.m_Rotate.ToEulerAnglesXYZ(
+            pBoneArray[aiBoneIndex].BoneRot.x,
+            pBoneArray[aiBoneIndex].BoneRot.y,
+            pBoneArray[aiBoneIndex].BoneRot.z);
         ++aiBoneIndex;
       }
-      unsigned int count = apNode->children.GetSize();
+      unsigned int count = apNode->m_kChildren.GetSize();
       for (unsigned int i = 0; i < count; ++i) {
-        NiAVObject *pav = apNode->children.GetAt(i);
+        NiAVObject *pav = apNode->m_kChildren.GetAt(i);
         if (pav) {
           NiNode *pnode = pav->IsNode();
           if (pnode) {
@@ -458,12 +458,12 @@ public:
     virtual void UnknownVirtual198();
     virtual void UpdateWorldData(NiUpdateData* apData);   // src: PC_PDB_2019 0x141ba40f0
 
-    unsigned long long uiUnknown10;   // meaning unknown
-    unsigned long long uiUnknown18;   // meaning unknown
-    unsigned long long uiUnknown20;   // meaning unknown
+    unsigned long long m_kName;   // meaning unknown
+    unsigned long long m_spControllers;   // meaning unknown
+    unsigned long long pExtra;   // meaning unknown
     NiNode* m_pkParent;               // 0x28
-    NiMatrix3 m_kLocalRotate;         // 0x30  src: reasoned
-    NiPoint3 m_kLocalTranslate;       // 0x60  src: reasoned
+    NiMatrix3 m_kLocal_m_Rotate;         // 0x30  src: reasoned
+    NiPoint3 m_kLocal_m_Translate;       // 0x60  src: reasoned
     unsigned char pad_006c[0x9c];
     unsigned long long m_uFlags;     // 0x108  src: reasoned
     unsigned char pad_0110[0x10];
@@ -510,14 +510,14 @@ public:
     void SetMotionType(hknpMotionPropertiesId::Preset aePreset) const;
 
     unsigned char pad_0000[0x18];
-    unsigned short usFlags;   // 0x18  src: reasoned
+    unsigned short m_uFlags;   // 0x18  src: reasoned
 };
 
 struct RagDollBone
 {
-    unsigned char ucLayer;   // 0x0   src: reasoned
-    NiPoint3 kPosition;      // 0x4   src: reasoned
-    NiPoint3 kRotation;      // 0x10  src: reasoned
+    unsigned char iBoneID;   // 0x0   src: reasoned
+    NiPoint3 BonePos;      // 0x4   src: reasoned
+    NiPoint3 BoneRot;      // 0x10  src: reasoned
 };
 
 class RagDollData
@@ -538,21 +538,21 @@ bool RagDollData::UpdateNodeFromRagDollData(NiNode* apNode, unsigned int& aiBone
     if (apNode && aiBoneIndex < iBoneCount)
     {
         bhkNPCollisionObject* pcolObj = bhkNPCollisionObject::GetbhkNPCollisionObject(apNode);
-        bool bWasFlagged = pcolObj ? (pcolObj->usFlags & 0x80) != 0 : true;
+        bool bWasFlagged = pcolObj ? (pcolObj->m_uFlags & 0x80) != 0 : true;
         bool bSelectiveUpdate = (apNode->m_uFlags >> 14) & 1;
         if (!pcolObj || !bSelectiveUpdate || !apNode->IsFadeNode())
         {
             if (pcolObj)
             {
-                if (pBoneArray[aiBoneIndex].ucLayer != ((pcolObj->GetCollisionFilterInfo().uiFilter >> 8) & 0x1F))
+                if (pBoneArray[aiBoneIndex].iBoneID != ((pcolObj->GetCollisionFilterInfo().uiFilter >> 8) & 0x1F))
                     return false;
-                apNode->m_kLocalTranslate = pBoneArray[aiBoneIndex].kPosition;
+                apNode->m_kLocal_m_Translate = pBoneArray[aiBoneIndex].BonePos;
                 NiMatrix3 rot;
-                rot.FromEulerAnglesXYZ(pBoneArray[aiBoneIndex].kRotation.x, pBoneArray[aiBoneIndex].kRotation.y, pBoneArray[aiBoneIndex].kRotation.z);
-                apNode->m_kLocalRotate = rot;
-                pcolObj->usFlags |= 0x40;
+                rot.FromEulerAnglesXYZ(pBoneArray[aiBoneIndex].BoneRot.x, pBoneArray[aiBoneIndex].BoneRot.y, pBoneArray[aiBoneIndex].BoneRot.z);
+                apNode->m_kLocal_m_Rotate = rot;
+                pcolObj->m_uFlags |= 0x40;
                 pcolObj->SetMotionType(hknpMotionPropertiesId::DYNAMIC);
-                pcolObj->usFlags |= 0x80;
+                pcolObj->m_uFlags |= 0x80;
                 ++aiBoneIndex;
             }
             {
@@ -562,9 +562,9 @@ bool RagDollData::UpdateNodeFromRagDollData(NiNode* apNode, unsigned int& aiBone
             if (pcolObj)
             {
                 if (bWasFlagged)
-                    pcolObj->usFlags |= 0x80;
+                    pcolObj->m_uFlags |= 0x80;
                 else
-                    pcolObj->usFlags &= ~0x80;
+                    pcolObj->m_uFlags &= ~0x80;
             }
             unsigned int uiCount = apNode->m_kChildren.GetSize();
             for (unsigned int i = 0; i < uiCount; ++i)
@@ -600,14 +600,14 @@ struct NiAVObject {
     virtual NiNode* IsNode();
 
     uint8_t unk08[0x28];
-    NiMatrix3 localRotate;
+    NiMatrix3 m_kLocal_m_Rotate;
 };
 
 struct NiNode : NiAVObject {
     uint8_t unk60[0xC8];
-    NiAVObject** childrenData;
-    uint16_t childrenSize;
-    uint16_t childrenFirstFree;
+    NiAVObject** m_kChildren_m_pBase;
+    uint16_t m_kChildren_m_usMaxSize;
+    uint16_t m_kChildren_m_usSize;
 };
 
 struct TESForm;
@@ -620,26 +620,26 @@ struct TESFormVTable {
 struct TESForm {
     const TESFormVTable* vtable;
     uint8_t unk08[0x12];
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 struct Actor : TESForm {};
 
-struct ActorRootChildEulerAngles {
+struct RagDollData {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pBoneArray;
     float x;
     float y;
     float z;
 };
 
 // src: reasoned
-void ReadActorRootChildEulerAngles(ActorRootChildEulerAngles* outAngles, TESForm* apRef) {
+void ReadActorRootChildEulerAngles(RagDollData* outAngles, TESForm* apRef) {
     if (!apRef) {
         return;
     }
 
-    Actor* actor = (apRef->formType == 0x41) ? static_cast<Actor*>(apRef) : nullptr;
+    Actor* actor = (apRef->cFormType == 0x41) ? static_cast<Actor*>(apRef) : nullptr;
     if (!actor) {
         return;
     }
@@ -654,10 +654,10 @@ void ReadActorRootChildEulerAngles(ActorRootChildEulerAngles* outAngles, TESForm
         return;
     }
 
-    if (pnode->childrenFirstFree > 0) {
-        NiAVObject* pbip = pnode->childrenData[0];
+    if (pnode->m_kChildren_m_usSize > 0) {
+        NiAVObject* pbip = pnode->m_kChildren_m_pBase[0];
         if (pbip) {
-            NiMatrix3_ToEulerAnglesXYZ(&pbip->localRotate, &outAngles->x, &outAngles->y, &outAngles->z);
+            NiMatrix3_ToEulerAnglesXYZ(&pbip->m_kLocal_m_Rotate, &outAngles->x, &outAngles->y, &outAngles->z);
         }
     }
 }
@@ -719,11 +719,11 @@ public:
 struct NiUpdateData
 {
     float fTime;
-    NiCamera* controllerContext;
+    NiCamera* pCamera;
     void* sceneContext;
-    uint32_t updateFlags;
+    uint32_t FadeNodeDepth;
 
-    NiUpdateData() : fTime(0.0f), controllerContext(nullptr), sceneContext(nullptr), updateFlags(0)
+    NiUpdateData() : fTime(0.0f), pCamera(nullptr), sceneContext(nullptr), FadeNodeDepth(0)
     {}
 };
 
@@ -776,7 +776,7 @@ class NiObjectNET : public NiObject
 public:
     BSFixedString m_kName;
     NiTimeController* m_spControllers;
-    NiExtraDataContainer* m_pExtraData;
+    NiExtraDataContainer* pExtra;
 };
 
 // src: PC_PDB_2019 0x1401e4070 for the member layout.
@@ -977,7 +977,7 @@ bool RagDollData_lambda_f74a081b_helper_func_cdecl(void** handle)
 // @f4 0x1401e4500  shared/animation/IAnimationGraphManagerHolder.h:98
 struct RefCountedObject {
     virtual void Destroy(uint32_t mode);
-    int32_t refCount;
+    int32_t uiRefCount;
 };
 
 struct ObjectSource {
@@ -999,7 +999,7 @@ void IAnimationGraphManagerHolder_ForEachAnimationGraph_HasRagdollFunctor(Object
     }
     if (object != nullptr) {
         RefCountedObject* held = object;
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&held->refCount)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             held->Destroy(1);
         }
     }
@@ -1015,7 +1015,7 @@ class BSAnimationGraphManager {
 public:
     virtual ~BSAnimationGraphManager();
 
-    volatile long refCount;  // 08
+    volatile long uiRefCount;  // 08
 };
 
 void BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor(BSAnimationGraphManager* a_result, void* a_arg);
@@ -1038,7 +1038,7 @@ void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimation
         BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor(spmanager, arFunctor);
     }
     BSAnimationGraphManager* held = spmanager;
-    if (held && _InterlockedDecrement(&held->refCount) == 0) {
+    if (held && _InterlockedDecrement(&held->uiRefCount) == 0) {
         delete held;
     }
 }
@@ -1054,7 +1054,7 @@ class BSAnimationGraphManager {
 public:
     virtual ~BSAnimationGraphManager();
 
-    volatile long refCount;  // 08
+    volatile long uiRefCount;  // 08
 };
 
 void BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor(BSAnimationGraphManager* a_result, void* a_arg);
@@ -1077,7 +1077,7 @@ void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimation
         BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor(spmanager, arFunctor);
     }
     BSAnimationGraphManager* held = spmanager;
-    if (held && _InterlockedDecrement(&held->refCount) == 0) {
+    if (held && _InterlockedDecrement(&held->uiRefCount) == 0) {
         delete held;
     }
 }
@@ -1126,25 +1126,25 @@ struct NiCollisionObject
     const CollisionDispatch* dispatch;
 };
 
-struct SceneChild
+struct NiPointer_NiAVObject
 {
-    NiAVObject* object;
-    NiAVObject* Get() const { return object; }
+    NiAVObject* m_pObject;
+    NiAVObject* Get() const { return m_pObject; }
 };
 
-struct SceneChildArray
+struct NiTObjectArray_NiPointer_NiAVObject
 {
     const void* vtable;
-    SceneChild* entries;
-    uint16_t capacity;
-    uint16_t firstFreeEntry;
+    NiPointer_NiAVObject* m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
 };
 
 struct NiNode : NiAVObject
 {
     void* uiUserData;
     uint32_t fFadeAmount;
-    SceneChildArray m_kChildren;
+    NiTObjectArray_NiPointer_NiAVObject m_kChildren;
 };
 
 enum VisitResult
@@ -1169,9 +1169,9 @@ VisitResult BSVisit_TraverseScenegraphNPCollision_lambda_10e70517(NiAVObject* ap
         NiNode* node = apAVObject->IsNode();
         if (node)
         {
-            const uint32_t icount = node->m_kChildren.firstFreeEntry;
+            const uint32_t icount = node->m_kChildren.m_usSize;
             for (; i < icount && result != StopVisit; ++i)
-                result = BSVisit_TraverseScenegraphNPCollision_lambda_10e70517(node->m_kChildren.entries[i].Get(), visitor);
+                result = BSVisit_TraverseScenegraphNPCollision_lambda_10e70517(node->m_kChildren.m_pBase[i].Get(), visitor);
         }
     }
     return result;
@@ -1200,19 +1200,19 @@ inline LaneCompareResult CompareLanesEqual(const float* a, const float* b)
 }
 
 // Three 16-byte rows.
-__declspec(align(16)) struct SimdMatrix3
+__declspec(align(16)) struct NiMatrix3
 {
-    float entry[3][4];
+    float m_pEntry[3][4];
 
-    bool NiMatrix3_operator_eq(const SimdMatrix3& other) const;
+    bool NiMatrix3_operator_eq(const NiMatrix3& other) const;
 };
 
 // True when all three rows are exactly equal.
-bool SimdMatrix3::NiMatrix3_operator_eq(const SimdMatrix3& mat) const
+bool NiMatrix3::NiMatrix3_operator_eq(const NiMatrix3& mat) const
 {
-    return CompareLanesEqual(mat.entry[0], entry[0]).AllLanes() &&
-           CompareLanesEqual(mat.entry[1], entry[1]).AllLanes() &&
-           CompareLanesEqual(mat.entry[2], entry[2]).AllLanes();
+    return CompareLanesEqual(mat.m_pEntry[0], m_pEntry[0]).AllLanes() &&
+           CompareLanesEqual(mat.m_pEntry[1], m_pEntry[1]).AllLanes() &&
+           CompareLanesEqual(mat.m_pEntry[2], m_pEntry[2]).AllLanes();
 }
 }   // namespace ns_NiMatrix3_operator_eq
 

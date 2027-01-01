@@ -114,7 +114,7 @@ public:
   TESWorldSpace *GetTeleportWorldSpace() throw();
   TESObjectCELL *GetTeleportCell() throw();
   char pad00[8];
-  BSPointerHandle<class TESObjectREFR, BSUntypedPointerHandle<21, 5> > linkedDoor;
+  BSPointerHandle<class TESObjectREFR, BSUntypedPointerHandle<21, 5> > hLinkedDoor;
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -147,7 +147,7 @@ public:
 void Actor::WaitforPlayerAtJailMarker(TESObjectREFR *apPrisonMarker, bool abSetWaiting) {
   if (apPrisonMarker) {
     DoorTeleportData *pteleport = apPrisonMarker->GetTeleport();
-    BSPointerHandleSmartPointer<RefManager> spinsideprison(pteleport->linkedDoor);
+    BSPointerHandleSmartPointer<RefManager> spinsideprison(pteleport->hLinkedDoor);
     if (spinsideprison) {
       DoorTeleportData *pinside = spinsideprison->GetTeleport();
       if (pinside) {

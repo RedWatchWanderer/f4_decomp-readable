@@ -59,18 +59,18 @@ struct Unk
 {
     int   unk00;
     int   unk04;
-    int   unk08;
+    int   m_memSizeAndRefCount;
     int   unk0C;
     int   unk10;
     int   unk14;
     int   unk18;
     int   unk1C;
-    float unk20;
+    float m_threshold;
 };
 
 float hknpBreakableConstraintData_getBreakingThreshold(Unk* object)
 {
-    return object->unk20;
+    return object->m_threshold;
 }
 
 // @f4 0x1418de740  Havok/physics/physics/dynamics/constraint/breakable/hknpBreakableConstraintData.cpp:30
@@ -78,17 +78,17 @@ float hknpBreakableConstraintData_getBreakingThreshold(Unk* object)
 struct Unk563990 {
     void* unk00;
     void* unk08;
-    void* unk10;
-    void* unk18;
-    float unk20;
+    void* m_userData;
+    void* m_constraintData;
+    float m_threshold;
 };
 
-static_assert(offsetof(Unk563990, unk20) == 0x20, "field offset");
+static_assert(offsetof(Unk563990, m_threshold) == 0x20, "field offset");
 
 // Stores the float argument into the object's field at offset 0x20.
 void hknpBreakableConstraintData_setBreakingThreshold(Unk563990* obj, float value)
 {
-    obj->unk20 = value;
+    obj->m_threshold = value;
 }
 
 // @f4 0x1418de750  Havok/physics/physics/dynamics/constraint/breakable/hknpBreakableConstraintData.cpp:35
@@ -261,19 +261,19 @@ struct hkRefObj {
     }
 };
 
-struct Wrapper {
+struct hknpBreakableConstraintData {
     void* vftable;
     uint16_t m_refCount;
     uint16_t m_memSizeAndFlags;
     uint32_t f_0c;
-    uint64_t f_pre0;
-    const hkRefObj* m_nameReg;
+    uint64_t m_userData;
+    const hkRefObj* m_constraintData;
 
     void* hknpBreakableConstraintData_scalar_deleting_dtor(uint32_t flags) {
-        if (m_nameReg) {
-            m_nameReg->removeReference();
+        if (m_constraintData) {
+            m_constraintData->removeReference();
         }
-        m_nameReg = nullptr;
+        m_constraintData = nullptr;
         vftable = &hkBaseObject_vftable;
         if (flags & 1) {
             int sz = (m_memSizeAndFlags == 0xFFFF) ? 40 : m_memSizeAndFlags;
@@ -284,7 +284,7 @@ struct Wrapper {
     }
 };
 
-void* call(Wrapper* w, uint32_t flags) {
+void* call(hknpBreakableConstraintData* w, uint32_t flags) {
     return w->hknpBreakableConstraintData_scalar_deleting_dtor(flags);
 }
 }   // namespace ns_hknpBreakableConstraintData_scalar_deleting_dtor

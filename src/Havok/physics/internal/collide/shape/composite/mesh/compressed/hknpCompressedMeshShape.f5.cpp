@@ -142,7 +142,7 @@ struct GetClosestPointsToConvexQueryBase : BaseUnaryQuery {
   const hknpShapeQueryInfo *m_queryShapeInfo;
   const hknpCompressedMeshShape *m_targetShape;
   const hknpShapeQueryInfo *m_targetShapeInfo;
-  const hknpShapeTagCodec *m_shapeTagCodec;
+  const hknpShapeTagCodec *m_targetShapeTagCodec;
   const hknpQueryFilterData *m_targetShapeFilterData;
   hkTransformf m_queryToTarget;
   bool m_queryAndTargetSwapped, m_isQueryShapePoint;
@@ -239,7 +239,7 @@ void hknpCompressedMeshShapeUtil::getClosestPointsToConvex(
     cmsQuery.m_queryShapeInfo = &queryShapeInfo;
     cmsQuery.m_targetShape = targetShape;
     cmsQuery.m_targetShapeInfo = &targetShapeInfo;
-    cmsQuery.m_shapeTagCodec = queryContext->m_shapeTagCodec;
+    cmsQuery.m_targetShapeTagCodec = queryContext->m_shapeTagCodec;
     cmsQuery.m_targetShapeFilterData = &targetShapeFilterData;
     cmsQuery.m_queryToTarget = queryToTarget;
     cmsQuery.m_queryAndTargetSwapped = queryAndTargetSwapped;
@@ -268,7 +268,7 @@ void hknpCompressedMeshShapeUtil::getClosestPointsToConvex(
     cmsQuery.m_queryShapeInfo = &queryShapeInfo;
     cmsQuery.m_targetShape = targetShape;
     cmsQuery.m_targetShapeInfo = &targetShapeInfo;
-    cmsQuery.m_shapeTagCodec = queryContext->m_shapeTagCodec;
+    cmsQuery.m_targetShapeTagCodec = queryContext->m_shapeTagCodec;
     cmsQuery.m_targetShapeFilterData = &targetShapeFilterData;
     cmsQuery.m_queryToTarget = queryToTarget;
     cmsQuery.m_queryAndTargetSwapped = queryAndTargetSwapped;
@@ -4450,7 +4450,7 @@ struct hknpCollisionQuery
 struct hknpClosestPointsQuery : public hknpCollisionQuery
 {
 	hkPadSpu<const hknpShape*> m_shape;
-	hkReal m_maxDistanceForContactChecking;
+	hkReal m_maxDistance;
 	const hknpBody* m_body;
 };
 

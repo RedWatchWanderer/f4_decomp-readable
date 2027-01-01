@@ -141,7 +141,7 @@ struct BSQueuedResourceCollectionBase {
     uint64_t pRight;
     uint64_t ppRoot;
     uint64_t uiParentAndBlack;
-    volatile long unk30;
+    volatile long iRefCount;
     uint32_t eState;
     uint64_t unk38;
     uint64_t unk40;
@@ -158,7 +158,7 @@ extern "C" void BSQueuedResourceCollectionBase_DoOnQueueMe(BSQueuedResourceColle
 {
     self->DoRequestHandles();
     if (self->uiBusyCount != 0) {
-        _InterlockedIncrement(&self->unk30);
+        _InterlockedIncrement(&self->iRefCount);
         IOManager_AddTask(pIOManager_2, self);
         self->DoRegisterPostFlush();
     } else {
@@ -234,9 +234,9 @@ public:
     bool RemoveTask(IOTask* apTask);
 
     uint8_t unk0000[0x1420];
-    unsigned int uiThreadID;
+    unsigned int iIOManagerThreadID;
     uint8_t unk1424[0x1438 - 0x1424];
-    bool bPaused;
+    bool bTasksPaused;
 };
 
 // IOManager singleton pointer
@@ -256,14 +256,14 @@ public:
     virtual void GenerateKey();
     virtual bool TryCompleteTask();
 
-    uint64_t uiKey;
+    uint64_t iKey;
     IOTask* pLeft;
     IOTask* pRight;
     void* ppRoot;
     void* uiParentAndBlack;
-    unsigned int uiRefCount;
-    BS_TASK_STATE eTaskState;
-    bool bRequiresMainThread;
+    unsigned int iRefCount;
+    BS_TASK_STATE eState;
+    bool bPausable;
 };
 
 class QueuedChildren;
@@ -284,9 +284,9 @@ public:
     void CheckFinished();
 
     uint8_t unk40[0x48 - 0x40];
-    QueuedFile* pParent;
+    QueuedFile* spParent;
     QueuedChildren* pChildren;
-    long eQueueState;
+    long uiState;
     uint8_t unk5C[0x60 - 0x5C];
 };
 
@@ -328,29 +328,29 @@ protected:
 bool BSQueuedResourceCollectionBase::DoOnNotify()
 {
     auto CanCompleteOnCurrentThread = [this]() -> bool {
-        if (bRequiresMainThread) {
+        if (bPausable) {
             unsigned long uiThreadID = GetCurrentThreadId();
-            if (uiThreadID == pIOManager_2->GetThreadID() && pIOManager_2->bPaused)
+            if (uiThreadID == pIOManager_2->GetThreadID() && pIOManager_2->bTasksPaused)
                 return false;
         }
         return true;
     };
 
-    BS_TASK_STATE eoldState = eTaskState;
+    BS_TASK_STATE eoldState = eState;
     bool bresult = QQueueing();
     if (!bresult &&
         (eoldState == BS_TASK_STATE_PENDING || eoldState == BS_TASK_STATE_QUEUED) &&
-        _InterlockedCompareExchange((VolatileLong*)&eTaskState, BS_TASK_STATE_LOCKED, eoldState) == eoldState) {
+        _InterlockedCompareExchange((VolatileLong*)&eState, BS_TASK_STATE_LOCKED, eoldState) == eoldState) {
         _mm_mfence();
         if (DoGetBusyHandleCount() == 0 && CanCompleteOnCurrentThread()) {
             uiBusyCount = 0;
-            eTaskState = BS_TASK_STATE_FINISHING;
+            eState = BS_TASK_STATE_FINISHING;
             CheckFinished();
-            eTaskState = BS_TASK_STATE_FINISHED;
+            eState = BS_TASK_STATE_FINISHED;
             if (eoldState == BS_TASK_STATE_QUEUED)
                 pIOManager_2->RemoveTask(this);
         } else {
-            eTaskState = eoldState;
+            eState = eoldState;
             bresult = true;
         }
     }
@@ -452,21 +452,21 @@ public:
     uint8_t unk08[7];
     uint8_t targetLevel;
     uint8_t unk10[0x68];
-    int32_t result;
-    int32_t currentLevel;
+    int32_t uiBusyCount;
+    int32_t ePreviousPriority;
 };
 
 // Moves toward the target level; returns whether it succeeded.
 bool LODController::BSQueuedResourceCollectionBase_RunRequeueOrPoll() {
     int32_t ecurrPriority = targetLevel;
-    int32_t current = currentLevel;
+    int32_t current = ePreviousPriority;
     if (ecurrPriority < current) {
-        result = Decrease(current, ecurrPriority);
-        currentLevel = ecurrPriority;
+        uiBusyCount = Decrease(current, ecurrPriority);
+        ePreviousPriority = ecurrPriority;
     } else {
-        result = Refresh(current);
+        uiBusyCount = Refresh(current);
     }
-    return result == 0;
+    return uiBusyCount == 0;
 }
 
 // @f4 0x141ca8c00  bsmain/BSQueuedResourceCollection.cpp:75
@@ -594,10 +594,10 @@ extern IOManager* pIOManager_2;
 unsigned long IOManager_GetThreadID(IOManager* renderer); // the render thread's id
 
 // src: reasoned
-struct Settings
+struct BSQueuedResourceCollectionBase
 {
     uint8_t unk00[0x38];
-    bool    deferred; // 0x38
+    bool    bPausable; // 0x38
 };
 
 // src: reasoned
@@ -605,13 +605,13 @@ struct Owner
 {
     bool BSQueuedResourceCollection_lambda_4ac561ea_operator_call() const;
 
-    Settings* settings; // 0x00
+    BSQueuedResourceCollectionBase* __this; // 0x00
 };
 
 // Whether the work may run now: not when deferring on the render thread while the renderer is busy.
 bool Owner::BSQueuedResourceCollection_lambda_4ac561ea_operator_call() const
 {
-    if (settings->deferred)
+    if (__this->bPausable)
     {
         unsigned long thread = GetCurrentThreadId();
         if (thread == IOManager_GetThreadID(pIOManager_2) && pIOManager_2->bTasksPaused)

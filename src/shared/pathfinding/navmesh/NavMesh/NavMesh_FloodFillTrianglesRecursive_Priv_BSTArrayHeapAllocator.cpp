@@ -45,7 +45,7 @@ public:
     uint64_t Vertices_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
-    BSTArray<NavMeshTriangle, BSTArrayHeapAllocator> triangles;  // src: reasoned name
+    BSTArray<NavMeshTriangle, BSTArrayHeapAllocator> Triangles;  // src: reasoned name
 };
 
 // Marks a triangle and every triangle reachable from it through inner edges as visited, collecting their indices.
@@ -53,21 +53,21 @@ public:
 template <>
 void NavMesh::FloodFillTrianglesRecursive_Priv<BSTArrayHeapAllocator>(uint16_t triangle, BSTArray<uint16_t, BSTArrayHeapAllocator>* visited)
 {
-    if (triangle > triangles.size) {
+    if (triangle > Triangles.size) {
         return;
     }
-    bool alreadyVisited = (static_cast<NavMeshTriangle*>(triangles.data)[triangle].flags >> 11) & 1;
+    bool alreadyVisited = (static_cast<NavMeshTriangle*>(Triangles.data)[triangle].flags >> 11) & 1;
     if (alreadyVisited) {
         return;
     }
     if (visited) {
         visited->Add(triangle);
     }
-    NavMeshTriangle* triangleData = static_cast<NavMeshTriangle*>(triangles.data);
+    NavMeshTriangle* triangleData = static_cast<NavMeshTriangle*>(Triangles.data);
     triangleData[triangle].flags |= 0x800;
     for (uint32_t edge = 0; edge < 3; ++edge) {
-        uint16_t neighbor = static_cast<NavMeshTriangle*>(triangles.data)[triangle].neighbors[edge];
-        if (neighbor != 0xFFFF && !(static_cast<NavMeshTriangle*>(triangles.data)[triangle].flags & (1 << edge))) {
+        uint16_t neighbor = static_cast<NavMeshTriangle*>(Triangles.data)[triangle].neighbors[edge];
+        if (neighbor != 0xFFFF && !(static_cast<NavMeshTriangle*>(Triangles.data)[triangle].flags & (1 << edge))) {
             FloodFillTrianglesRecursive_Priv(neighbor, visited);
         }
     }

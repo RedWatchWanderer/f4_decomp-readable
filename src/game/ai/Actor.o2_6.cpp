@@ -354,13 +354,13 @@ public:
 };
 class Actor : public TESObjectREFR {
   char formAndComponents[0xe0 - sizeof(TESObjectREFR)];
-  ActorBase *objectReference;
+  ActorBase *data_pObjectReference;
   char referenceState[0x18];
   ExtraDataList *spExtraList;
   char actorState[0x2d0 - 0x108];
   unsigned m_uFlags;
   char runtimeData[0x300 - 0x2d4];
-  AIProcess *currentProcess;
+  AIProcess *pCurrentProcess;
   char runtimeTimers[0x43c - 0x308];
   union {
     unsigned uiFlags;
@@ -378,8 +378,8 @@ public:
           GetFactionChangesExtraData(spExtraList));
       if (changes)
         f = changes->pCrimeFaction;
-      if (!f && (!changes || !changes->bRemoveCrimeFaction) && objectReference)
-        f = objectReference->pCrimeFaction;
+      if (!f && (!changes || !changes->bRemoveCrimeFaction) && data_pObjectReference)
+        f = data_pObjectReference->pCrimeFaction;
       if (f && GetFactionRank(f, false) < 0)
         f = 0;
     }
@@ -395,9 +395,9 @@ struct BGSDefaultObjectManager {
 extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 namespace FactionRankChange {
 struct Event {
-  Actor *actor;
-  TESFaction *faction;
-  char rank;
+  Actor *pActor;
+  TESFaction *pFaction;
+  char cNewRank;
 };
 } // namespace FactionRankChange
 extern void *FactionRankChange_QEventSource() throw();
@@ -407,7 +407,7 @@ extern void BSTEventSource_FactionRankChange_Event_Notify(void *, const FactionR
 void Actor::SetFactionRank(TESFaction *apFaction, char acRank) {
   if (!apFaction)
     return;
-  ActorBase *base = objectReference;
+  ActorBase *base = data_pObjectReference;
   if (base->actorData.TestFlag(5) &&
       !base->actorData.GetUsesLeveledTemplate(~0u)) {
     base->actorData.SetFactionRank(apFaction, acRank);
@@ -447,7 +447,7 @@ void Actor::SetFactionRank(TESFaction *apFaction, char acRank) {
   TESFaction *playerFaction = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().playerFaction;
   if (playerFaction && table->IsInFaction(this, playerFaction) && crime)
     m_uFlags |= 0x40000000;
-  if (currentProcess && currentProcess->middleHigh)
-    currentProcess->middleHigh->flags &= ~0x08000000u;
+  if (pCurrentProcess && pCurrentProcess->middleHigh)
+    pCurrentProcess->middleHigh->flags &= ~0x08000000u;
 }
 }   // namespace ns_Actor_SetFactionRank

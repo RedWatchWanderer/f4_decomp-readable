@@ -55,18 +55,18 @@ __forceinline void ReleaseUse(hkbPhysicsInterface* object)
 }
 
 // Pointer that holds a use on a CountedShared.
-struct CountedSharedPtr
+struct hkRefPtr_hkbPhysicsInterface
 {
-    CountedSharedPtr() : object(0) {}
-    __forceinline CountedSharedPtr& operator=(const CountedSharedPtr& other)
+    hkRefPtr_hkbPhysicsInterface() : m_pntr(0) {}
+    __forceinline hkRefPtr_hkbPhysicsInterface& operator=(const hkRefPtr_hkbPhysicsInterface& other)
     {
-        AddUse(other.object);
-        ReleaseUse(object);
-        object = other.object;
+        AddUse(other.m_pntr);
+        ReleaseUse(m_pntr);
+        m_pntr = other.m_pntr;
         return *this;
     }
 
-    hkbPhysicsInterface* object;
+    hkbPhysicsInterface* m_pntr;
 };
 
 struct Owner;
@@ -87,15 +87,15 @@ struct hkbContext
     uint64_t m_syncVariableSetup;
     bool m_eventTriggeredTransition;
     uint64_t m_nodeIdToInternalState;
-    CountedSharedPtr shared;  // 50
-    Owner* owner;    // 58
+    hkRefPtr_hkbPhysicsInterface m_physicsInterface;  // 50
+    Owner* m_attachmentManager;    // 58
 };
 
 // Copy-constructs this record from another: copies the plain fields, takes a use on the
 // shared object and registers it with the owner when there is one.
 hkbContext* hkbContext::hkbContext_ctor(const hkbContext& other)
 {
-    shared.object = 0;
+    m_physicsInterface.m_pntr = 0;
     m_character = other.m_character;
     m_rootBehavior = other.m_rootBehavior;
     m_behavior = other.m_behavior;
@@ -106,10 +106,10 @@ hkbContext* hkbContext::hkbContext_ctor(const hkbContext& other)
     m_syncVariableSetup = other.m_syncVariableSetup;
     m_eventTriggeredTransition = other.m_eventTriggeredTransition;
     m_nodeIdToInternalState = other.m_nodeIdToInternalState;
-    shared = other.shared;
-    owner = other.owner;
-    if (owner) {
-        hkbAttachmentManager_setPhysicsInterface(owner, shared.object);
+    m_physicsInterface = other.m_physicsInterface;
+    m_attachmentManager = other.m_attachmentManager;
+    if (m_attachmentManager) {
+        hkbAttachmentManager_setPhysicsInterface(m_attachmentManager, m_physicsInterface.m_pntr);
     }
     return this;
 }
@@ -161,14 +161,14 @@ class hkbPhysicsInterface : public hkReferencedObject {};
 void hkbAttachmentManager_setPhysicsInterface(hkbAttachmentManager* apManager, hkbPhysicsInterface* apPhysics);
 
 
-struct PhysicsRefPtr {
-    hkbPhysicsInterface* pPtr;
+struct hkRefPtr_hkbPhysicsInterface {
+    hkbPhysicsInterface* m_pntr;
 
-    explicit PhysicsRefPtr(hkbPhysicsInterface* apPtr) {
+    explicit hkRefPtr_hkbPhysicsInterface(hkbPhysicsInterface* apPtr) {
         if (apPtr) {
             apPtr->AddReference();
         }
-        pPtr = apPtr;
+        m_pntr = apPtr;
     }
 };
 
@@ -180,17 +180,17 @@ class hkbSyncVariableSetup;
 class hkbContext {
 public:
     hkbCharacter* m_character;
-    hkbBehaviorGraph* pRootBehavior;
-    hkbBehaviorGraph* pBehavior;
-    const void* pNodeToIndexMap;
-    hkbEventQueue* pEventQueue;
-    hkbSharedEventQueue* pSharedEventQueue;
-    hkbGeneratorOutputListener* pGeneratorOutputListener;
-    hkbSyncVariableSetup* pSyncVariableSetup;
+    hkbBehaviorGraph* m_rootBehavior;
+    hkbBehaviorGraph* m_behavior;
+    const void* m_nodeToIndexMap;
+    hkbEventQueue* m_eventQueue;
+    hkbSharedEventQueue* m_sharedEventQueue;
+    hkbGeneratorOutputListener* m_generatorOutputListener;
+    hkbSyncVariableSetup* m_syncVariableSetup;
     hkBool m_eventTriggeredTransition;
-    void* pNodeIdToInternalState;
-    PhysicsRefPtr spPhysicsInterface;
-    hkbAttachmentManager* pAttachmentManager;
+    void* m_nodeIdToInternalState;
+    hkRefPtr_hkbPhysicsInterface m_physicsInterface;
+    hkbAttachmentManager* m_attachmentManager;
 
     hkbContext(hkbCharacter* character, hkbPhysicsInterface* physicsInterface, hkbAttachmentManager* attachmentManager);
 };
@@ -200,19 +200,19 @@ hkbContext::hkbContext(
     hkbPhysicsInterface* physicsInterface,
     hkbAttachmentManager* attachmentManager)
     : m_character(character),
-      pRootBehavior(0),
-      pBehavior(0),
-      pNodeToIndexMap(0),
-      pEventQueue(0),
-      pSharedEventQueue(0),
-      pGeneratorOutputListener(0),
-      pSyncVariableSetup(0),
+      m_rootBehavior(0),
+      m_behavior(0),
+      m_nodeToIndexMap(0),
+      m_eventQueue(0),
+      m_sharedEventQueue(0),
+      m_generatorOutputListener(0),
+      m_syncVariableSetup(0),
       m_eventTriggeredTransition(false),
-      pNodeIdToInternalState(0),
-      spPhysicsInterface(physicsInterface),
-      pAttachmentManager(attachmentManager) {
-    if (pAttachmentManager) {
-        hkbAttachmentManager_setPhysicsInterface(pAttachmentManager, spPhysicsInterface.pPtr);
+      m_nodeIdToInternalState(0),
+      m_physicsInterface(physicsInterface),
+      m_attachmentManager(attachmentManager) {
+    if (m_attachmentManager) {
+        hkbAttachmentManager_setPhysicsInterface(m_attachmentManager, m_physicsInterface.m_pntr);
     }
 }
 }   // namespace ns_hkbContext_ctor_hkbCharacter
@@ -441,7 +441,7 @@ class hkbCharacter
 {
 public:
     hkUint8 precedingMembers[0x80];
-    hkbBehaviorGraph* m_behavior;
+    hkbBehaviorGraph* m_behaviorGraph;
 };
 
 class hkbContext
@@ -462,7 +462,7 @@ bool hkbContext::isActive(hkbNode* node) const
     if (m_nodeToCloneMap)
         return m_nodeToCloneMap->hasKey(node);
 
-    const hkbBehaviorGraph* behavior = m_behavior ? m_behavior : m_character->m_behavior;
+    const hkbBehaviorGraph* behavior = m_behavior ? m_behavior : m_character->m_behaviorGraph;
     return behavior->isActive(node);
 }
 }   // namespace ns_hkbContext_isActive
@@ -658,7 +658,7 @@ char* hkAddByteOffsetConst_hkbSharedEventQueue_QueueEntry(char* a, size_t b) {
 struct LocalHkRefPtr {
     LocalHkRefPtr(hkReferencedObject* pointer);
 
-    hkReferencedObject* object;
+    hkReferencedObject* m_pntr;
 };
 
 // src: reasoned (hkRefPtr constructor from a pointer: takes a reference)
@@ -666,18 +666,18 @@ LocalHkRefPtr::LocalHkRefPtr(hkReferencedObject* pointer)
 {
     if (pointer)
         pointer->addReference();
-    object = pointer;
+    m_pntr = pointer;
 }
 
 // @f4 0x141720a00  Havok/common/base/types/hkrefptr.inl:11
 struct LocalC {
-    char* vptr;               // 0x00
+    char* m_pntr;               // 0x00
 };
 
 // src: reasoned - constructor step that clears the vtable and returns the object
 LocalC* hkRefPtr_hkbPhysicsInterface_ctor(LocalC* self)
 {
-    self->vptr = 0;
+    self->m_pntr = 0;
     return self;
 }
 
@@ -707,16 +707,16 @@ KeyedRecord& KeyedRecord::hkbSharedEventQueue_QueueEntry_ctor_hkbContext(const K
 // @f4 0x141720a40
 struct TargetStruct
 {
-    int32_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    int32_t m_event_m_id;
+    uint64_t m_event_m_payload;
+    uint64_t m_event_m_sender;
 };
 
 extern "C" TargetStruct* hkbSharedEventQueue_QueueEntry_ctor_hkbContext_2(TargetStruct* self)
 {
-    self->unk00 = -1;
-    self->unk08 = 0;
-    self->unk10 = 0;
+    self->m_event_m_id = -1;
+    self->m_event_m_payload = 0;
+    self->m_event_m_sender = 0;
 
     return self;
 }
@@ -775,22 +775,22 @@ static inline uint16_t DecRef(RefCountedObject* obj)
 }
 
 struct RefPtr {
-    RefCountedObject* object;
+    RefCountedObject* m_pntr;
 };
 
 void hkRefPtr_hkbPhysicsInterface_operator_assign_hkbContext(RefPtr* self, RefPtr* other)
 {
-    RefCountedObject* incoming = other->object;
+    RefCountedObject* incoming = other->m_pntr;
     if (incoming && incoming->flags) {
         IncRef(incoming);
     }
-    RefCountedObject* old = self->object;
+    RefCountedObject* old = self->m_pntr;
     if (old && old->flags) {
         if (DecRef(old) == 0) {
             old->deleteThisReferencedObject();
         }
     }
-    self->object = other->object;
+    self->m_pntr = other->m_pntr;
 }
 
 // @f4 0x141720b60  Havok/common/base/types/hkrefptr.inl:109
@@ -822,10 +822,10 @@ void hkRefPtr_hkbPhysicsInterface_operator_assign_hkbContext_2(SharedObject** sl
 namespace ns_hkArrayBase_hkbSharedEventQueue_QueueEntry_pushBack {
 extern "C" void hkArrayUtil_reserveMore(void* self, void* a, uint32_t size);
 
-struct Cls {
-    void* data;
-    int32_t size;
-    uint32_t flags;
+struct hkArrayBase_hkbSharedEventQueue_QueueEntry {
+    void* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 struct QueueEntry {
@@ -837,15 +837,15 @@ struct QueueEntry {
     uint32_t m_characterId;
 };
 
-extern "C" void hkArrayBase_hkbSharedEventQueue_QueueEntry_pushBack(Cls* self, void* alloc, QueueEntry* t)
+extern "C" void hkArrayBase_hkbSharedEventQueue_QueueEntry_pushBack(hkArrayBase_hkbSharedEventQueue_QueueEntry* self, void* alloc, QueueEntry* t)
 {
-    uint32_t cap = self->flags & 0x3fffffff;
-    if (static_cast<uint32_t>(self->size) == cap) {
+    uint32_t cap = self->m_capacityAndFlags & 0x3fffffff;
+    if (static_cast<uint32_t>(self->m_size) == cap) {
         hkArrayUtil_reserveMore(alloc, self, 0x28);
     }
-    int64_t idx = self->size;
+    int64_t idx = self->m_size;
     QueueEntry* dst = reinterpret_cast<QueueEntry*>(
-        static_cast<uint8_t*>(self->data) + (idx + idx * 4) * 8);
+        static_cast<uint8_t*>(self->m_data) + (idx + idx * 4) * 8);
     if (dst != nullptr) {
         dst->m_event_m_id = t->m_event_m_id;
         dst->m_event_m_payload = t->m_event_m_payload;
@@ -853,7 +853,7 @@ extern "C" void hkArrayBase_hkbSharedEventQueue_QueueEntry_pushBack(Cls* self, v
         dst->m_character = t->m_character;
         dst->m_characterId = t->m_characterId;
     }
-    ++self->size;
+    ++self->m_size;
 }
 }   // namespace ns_hkArrayBase_hkbSharedEventQueue_QueueEntry_pushBack
 
@@ -869,7 +869,7 @@ struct hkbSharedEventQueue {
     void* m_queue_m_data;
     int32_t m_queue_m_size;
     uint32_t m_queue_m_capacityAndFlags;
-    uint8_t cs[0x28];
+    uint8_t m_criticalSection[0x28];
 };
 
 struct Entry {
@@ -886,7 +886,7 @@ extern "C" void hkbSharedEventQueue_enqueue(hkbSharedEventQueue* self, const uin
     uint64_t rbp = event[0];
     void* r14 = *reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(event) + 8);
     void* r15 = *reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(event) + 0x10);
-    EnterCriticalSection(self->cs);
+    EnterCriticalSection(self->m_criticalSection);
     uint32_t eax = self->m_queue_m_capacityAndFlags & 0x3fffffffU;
     if (static_cast<uint32_t>(self->m_queue_m_size) == eax) {
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, self, 0x28);
@@ -902,7 +902,7 @@ extern "C" void hkbSharedEventQueue_enqueue(hkbSharedEventQueue* self, const uin
         entry->unk20 = 0xffffffffU;
     }
     ++self->m_queue_m_size;
-    LeaveCriticalSection(self->cs);
+    LeaveCriticalSection(self->m_criticalSection);
 }
 }   // namespace ns_hkbSharedEventQueue_enqueue
 
@@ -937,13 +937,13 @@ int hkMapBase_findKey_uint64(void* object, long long key);
 
 struct Object {
     char unk00[0xc];
-    int limit;  // 0c
+    int m_map_m_hashMod;  // 0c
 };
 
 // src: reasoned; writes whether hkMapBase_findKey_uint64's value stays within the limit to *result and returns result. Name unknown.
 bool* hkPointerMap_hkbNode_int_hkContainerHeapAllocator_hasKey(Object* object, bool* result, long long key)
 {
-    *result = hkMapBase_findKey_uint64(object, key) <= object->limit;
+    *result = hkMapBase_findKey_uint64(object, key) <= object->m_map_m_hashMod;
     return result;
 }
 
@@ -957,22 +957,22 @@ struct QueueEntry {
     uint32_t m_characterId;
 };
 
-struct EntryArray {
-    QueueEntry* items;
-    int32_t size;
-    uint32_t sizeAndFlags;
+struct hkArray_hkbSharedEventQueue_QueueEntry {
+    QueueEntry* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 
-void hkArrayUtil_reserveMore(void* lock, EntryArray* array, int32_t itemSize);
+void hkArrayUtil_reserveMore(void* lock, hkArray_hkbSharedEventQueue_QueueEntry* array, int32_t itemSize);
 
-void hkArray_hkbSharedEventQueue_QueueEntry_hkContainerHeapAllocator_pushBack(EntryArray* array, const QueueEntry* e)
+void hkArray_hkbSharedEventQueue_QueueEntry_hkContainerHeapAllocator_pushBack(hkArray_hkbSharedEventQueue_QueueEntry* array, const QueueEntry* e)
 {
-    if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x28);
 
-    QueueEntry* slot = &array->items[array->size];
+    QueueEntry* slot = &array->m_data[array->m_size];
     if (slot != 0)
     {
         slot->m_event_m_id = e->m_event_m_id;
@@ -981,6 +981,6 @@ void hkArray_hkbSharedEventQueue_QueueEntry_hkContainerHeapAllocator_pushBack(En
         slot->m_character = e->m_character;
         slot->m_characterId = e->m_characterId;
     }
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArray_hkbSharedEventQueue_QueueEntry_hkContainerHeapAllocator_pushBack

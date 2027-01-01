@@ -29,7 +29,7 @@ class NiInterpolator
 public:
     virtual void v00();
     virtual void DeleteThis();
-    volatile long refCount;           // 0x08
+    volatile long m_uiRefCount;           // 0x08
 };
 
 class NiObject
@@ -79,7 +79,7 @@ class Owner
 {
 public:
     char pad00[0x60];
-    NiObject* source;         // 0x60
+    NiObject* m_spEmitterActiveInterpolator;         // 0x60
 
     void NiPSysEmitterCtlr_CopyMembers(NiPSysEmitterCtlr* dst, void* arg);
     void NiPSysModifierCtlr_CopyMembers(NiPSysEmitterCtlr* dst, void* arg);
@@ -88,16 +88,16 @@ public:
 void Owner::NiPSysEmitterCtlr_CopyMembers(NiPSysEmitterCtlr* pkDest, void* kCloning)
 {
     NiPSysModifierCtlr_CopyMembers(pkDest, kCloning);
-    if (source)
+    if (m_spEmitterActiveInterpolator)
     {
-        NiInterpolator* newRef = source->CreateClone(kCloning);
+        NiInterpolator* newRef = m_spEmitterActiveInterpolator->CreateClone(kCloning);
         NiInterpolator* old = pkDest->m_spEmitterActiveInterpolator;
         if (old != newRef)
         {
             if (newRef)
-                _InterlockedIncrement(&newRef->refCount);
+                _InterlockedIncrement(&newRef->m_uiRefCount);
             pkDest->m_spEmitterActiveInterpolator = newRef;
-            if (old && AtomicDecrement(&old->refCount) == 0)
+            if (old && AtomicDecrement(&old->m_uiRefCount) == 0)
                 old->DeleteThis();
         }
     }
@@ -112,10 +112,10 @@ class NiObject {
 public:
     virtual ~NiObject();
     virtual void DeleteThis();
-    long refCount;
-    void AddRef() { _InterlockedIncrement(&refCount); }
+    long m_uiRefCount;
+    void AddRef() { _InterlockedIncrement(&m_uiRefCount); }
     void Release() {
-        unsigned count = _InterlockedDecrement(&refCount);
+        unsigned count = _InterlockedDecrement(&m_uiRefCount);
         if (!count) DeleteThis();
     }
 };
@@ -159,7 +159,7 @@ public:
 };
 class NiPSysModifierCtlr : public NiObject {
 public:
-    unsigned short m_uiFlags;
+    unsigned short m_uFlags;
     float m_fFrequency;
     float m_fPhase;
     char modifierState[0x44];
@@ -197,7 +197,7 @@ void NiPSysEmitterCtlr::LinkObject(NiStream &kStream)
         SetInterpolator(active, 1);
         data->Release();
     } else {
-        if (!(m_uiFlags & 6) && m_fPhase == 0.0f)
+        if (!(m_uFlags & 6) && m_fPhase == 0.0f)
             m_fPhase = (static_cast<float>(rand()) / RAND_MAX) * 100.0f;
         NiInterpolator *active = static_cast<NiInterpolator *>(NiStream_GetObjectFromLinkID(&kStream));
         NiInterpolator *old = m_spEmitterActiveInterpolator;

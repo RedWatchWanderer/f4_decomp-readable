@@ -452,8 +452,8 @@ public:
     Array
   };
   Type m_type;
-  const char *m_nameStart;
-  const char *m_nameEnd;
+  const char *m_name_m_start;
+  const char *m_name_m_end;
   int m_dimension;
   const hkTrackerTypeTreeNode *m_contains;
 };
@@ -1024,9 +1024,9 @@ class hkStringBuf
 {
 public:
     char* m_data;                             // 0
-    int m_length;                             // 8
-    int m_capacity;                           // 12
-    char m_inline[128];                       // 16
+    int m_string_m_size;                             // 8
+    int m_string_m_capacityAndFlags;                           // 12
+    char m_string_m_storage[128];                       // 16
 
     void appendPrintf(const char* fmt, ...);
     void chompEnd(int n);
@@ -1048,7 +1048,7 @@ public:
     char m_base[16];                          // 0: hkReferencedObject
     const hkTrackerTypeTreeNode* m_type;      // 16
     Member* m_members;                        // 24
-    int m_membersCount;                       // 32
+    int m_members_m_size;                       // 32
     char m_rest[100];
 };
 
@@ -1089,13 +1089,13 @@ void hkTrackerLayoutCalculator::_calcMemberNames(const hkTrackerTypeTreeNode* ty
             const hkTrackerTypeLayout* layout = getLayout(type);
             if (layout)
             {
-                for (int i = 0; i < layout->m_membersCount; ++i)
+                for (int i = 0; i < layout->m_members_m_size; ++i)
                 {
                     const hkTrackerTypeLayout::Member& member = layout->m_members[i];
-                    const int oldLength = baseName.m_length;
+                    const int oldLength = baseName.m_string_m_size;
                     concatMemberName(member.m_name, i, &baseName);
                     _calcMemberNames(member.m_type, baseName, buffer, namesOffset);
-                    baseName.chompEnd(baseName.m_length - oldLength);
+                    baseName.chompEnd(baseName.m_string_m_size - oldLength);
                 }
             }
             break;
@@ -1112,12 +1112,12 @@ void hkTrackerLayoutCalculator::_calcMemberNames(const hkTrackerTypeTreeNode* ty
             {
                 for (int i = 0; i < dimension; ++i)
                 {
-                    const int oldLength = baseName.m_length;
+                    const int oldLength = baseName.m_string_m_size;
                     baseName.append("[", -1);
                     baseName.appendPrintf("%i", i);
                     baseName.append("]", -1);
                     _calcMemberNames(contained, baseName, buffer, namesOffset);
-                    baseName.chompEnd(baseName.m_length - oldLength);
+                    baseName.chompEnd(baseName.m_string_m_size - oldLength);
                 }
             }
             break;
@@ -2549,20 +2549,20 @@ struct Member
     uint64_t unk18;
 };
 
-struct EntryArray
+struct hkArrayBase_hkTrackerTypeLayout_Member
 {
-    Member* data;
-    int32_t size;
-    uint32_t flags;
+    Member* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserveMore(void*, LocalEntryArray*, uint32_t);
 
-Member* hkArrayBase_hkTrackerTypeLayout_Member_expandOne(EntryArray* array, void* alloc)
+Member* hkArrayBase_hkTrackerTypeLayout_Member_expandOne(hkArrayBase_hkTrackerTypeLayout_Member* array, void* alloc)
 {
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, reinterpret_cast<LocalEntryArray*>(array), 0x20);
 
-    return array->data + array->size++;
+    return array->m_data + array->m_size++;
 }
 }   // namespace ns_hkArrayBase_hkTrackerTypeLayout_Member_expandOne
 
@@ -2612,19 +2612,19 @@ template void hkArrayBase<const void*>::_pushBack(hkMemoryAllocator& alloc, cons
 
 // @f4 0x141ac0730  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkMemoryTracker_TypeDefinition_reserve {
-struct HashTable
+struct hkArrayBase_hkMemoryTracker_TypeDefinition_ptr
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
+void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArrayBase_hkMemoryTracker_TypeDefinition_ptr* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkMemoryTracker_TypeDefinition_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
+HashSlot* hkArrayBase_hkMemoryTracker_TypeDefinition_reserve(hkArrayBase_hkMemoryTracker_TypeDefinition_ptr* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -2645,23 +2645,23 @@ namespace ns_hkArrayBase_hkTrackerLayoutBlock_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkTrackerLayoutBlock_ptr
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkTrackerLayoutBlock_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkTrackerLayoutBlock_reserve(hkArrayBase_hkTrackerLayoutBlock_ptr* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -2671,7 +2671,7 @@ LocalHashSlot* hkArrayBase_hkTrackerLayoutBlock_reserve(LocalHashTable* table, L
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -2868,23 +2868,23 @@ struct Member
     uint64_t unk18;
 };
 
-struct LocalEntryArray
+struct hkArray_hkTrackerTypeLayout_Member
 {
-    Member* data;
-    int32_t size;
-    uint32_t flags;
+    Member* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 
-void hkArrayUtil_reserveMore(void* lock, LocalEntryArray* array, uint32_t count);
+void hkArrayUtil_reserveMore(void* lock, hkArray_hkTrackerTypeLayout_Member* array, uint32_t count);
 
-Member* hkArray_hkTrackerTypeLayout_Member_hkContainerHeapAllocator_expandOne(LocalEntryArray* array)
+Member* hkArray_hkTrackerTypeLayout_Member_hkContainerHeapAllocator_expandOne(hkArray_hkTrackerTypeLayout_Member* array)
 {
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
 
-    return array->data + array->size++;
+    return array->m_data + array->m_size++;
 }
 }   // namespace ns_hkArray_hkTrackerTypeLayout_Member_hkContainerHeapAllocator_expandOne
 
@@ -2895,19 +2895,19 @@ struct Object2;
 struct Object
 {
     uint8_t pad0[0xc];
-    int mc; // +0xc
+    int m_map_m_hashMod; // +0xc
 };
 
 struct Object2
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 int hkMapBase_findKey_uint64(void*, void*, void*);
 
 void* hkPointerMap_hkTrackerTypeTreeNode_int_hkContainerHeapAllocator_hasKey(Object* apArg1, Object2* apArg2, void* apArg3)
 {
-    apArg2->m0 = (hkMapBase_findKey_uint64(apArg1, apArg3, apArg3) <= apArg1->mc);
+    apArg2->m_bool = (hkMapBase_findKey_uint64(apArg1, apArg3, apArg3) <= apArg1->m_map_m_hashMod);
     return apArg2;
 }
 

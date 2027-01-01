@@ -21,15 +21,15 @@ namespace ns_BTar_SourceFile_ctor_BSBTar {
 void BSFixedString_ctor_2(void* object, void* source);
 
 struct SourceFile {
-    char first[8];   // 00
-    char second[8];  // 08
+    char FileOnDisk[8];   // 00
+    char TarName[8];  // 08
 };
 
 // src: reasoned; copies the source into both halves (BSFixedString_ctor_2) and returns the pair. Name unknown.
 SourceFile* BTar_SourceFile_ctor_BSBTar(SourceFile* pair, void* aFileOnDisk)
 {
     BSFixedString_ctor_2(pair, aFileOnDisk);
-    BSFixedString_ctor_2(pair->second, aFileOnDisk);
+    BSFixedString_ctor_2(pair->TarName, aFileOnDisk);
     return pair;
 }
 }   // namespace ns_BTar_SourceFile_ctor_BSBTar
@@ -51,8 +51,8 @@ namespace ns_BTar_CalculateSize {
 // src: PC_PDB_2019 0x141b61750
 namespace BTar {
 struct SourceFile {
-    uint64_t first;
-    uint64_t second;
+    uint64_t FileOnDisk;
+    uint64_t TarName;
 };
 struct FileArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
@@ -449,11 +449,11 @@ struct ListedObject;
 // Pointer array (heap block at 0x08, count at 0x18).
 struct ObjectArray
 {
-    void* allocatorHeader;
-    ListedObject** data;  // 0x08
-    uint32_t capacity;    // 0x10
+    void* pScrapHeap;
+    ListedObject** pBuffer;  // 0x08
+    uint32_t uiAllocSize;    // 0x10
     uint32_t pad14;
-    uint32_t size;        // 0x18
+    uint32_t iSize;        // 0x18
 
     uint32_t Find_BSFixedString_BSScrapArrayAllocator_BSFixedString(ListedObject* const* object) const;
 };
@@ -462,9 +462,9 @@ struct ObjectArray
 uint32_t ObjectArray::Find_BSFixedString_BSScrapArrayAllocator_BSFixedString(ListedObject* const* object) const
 {
     uint32_t index = (uint32_t)-1;
-    for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i)
+    for (uint32_t i = 0; i < iSize && index == (uint32_t)-1; ++i)
     {
-        if (data[i] == *object)
+        if (pBuffer[i] == *object)
             index = i;
     }
     return index;
@@ -488,24 +488,24 @@ namespace ns_BTar_ArchiveInfo_FileInfo_ctor_BSFixedString {
 // src: reasoned name (shared symbol map)
 class BSFixedString {
 public:
-    void* data;  // +0x00
+    void* pData;  // +0x00
     __declspec(nothrow) BSFixedString(const BSFixedString& other);
 };
 
 // A named value: a string followed by a pointer payload.
 // src: reasoned name
-class NamedValue {
+class BTar_ArchiveInfo_FileInfo {
 public:
-    BSFixedString name;  // +0x00
-    void* value;         // +0x08
+    BSFixedString Name;  // +0x00
+    void* Size;         // +0x08
 
-    NamedValue(const BSFixedString& a_name, void* a_value);
+    BTar_ArchiveInfo_FileInfo(const BSFixedString& a_name, void* a_value);
 };
 
 // Stores a copy of the name and the payload.
 // src: reasoned name
-NamedValue::NamedValue(const BSFixedString& aName, void* aSize)
-    : name(aName), value(aSize)
+BTar_ArchiveInfo_FileInfo::BTar_ArchiveInfo_FileInfo(const BSFixedString& aName, void* aSize)
+    : Name(aName), Size(aSize)
 {
 }
 }   // namespace ns_BTar_ArchiveInfo_FileInfo_ctor_BSFixedString
@@ -573,7 +573,7 @@ void* BTar_ArchiveInfo_FileInfo_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141b62820  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_Add {
-struct BSTArray_FileInfo { void* pBuffer; unsigned int iAllocSize; };   // the members used here
+struct BSTArray_BTar_ArchiveInfo_FileInfo { void* pBuffer; unsigned int iAllocSize; };   // the members used here
 
 extern void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern void* BSTArrayBase_IAllocatorFunctor_vftable;
@@ -585,7 +585,7 @@ struct Functor {
     void* m_o8;
 };
 
-uint32_t __fastcall BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_Add(BSTArray_FileInfo* pThis, void* amValue) {
+uint32_t __fastcall BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_Add(BSTArray_BTar_ArchiveInfo_FileInfo* pThis, void* amValue) {
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_o8 = pThis;
@@ -626,16 +626,16 @@ struct Elem {
     uint64_t v0;
     uint64_t v1;
 };
-struct Arr {
-    Elem* data;
-    uint32_t cap;
+struct BSTArray_BTar_ArchiveInfo_FileInfo {
+    Elem* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk14;
-    uint32_t size;
+    uint32_t iSize;
 };
-void BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_Clear(Arr* arr, bool abFreeMemory) {
-    Elem* p = arr->data;
+void BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_Clear(BSTArray_BTar_ArchiveInfo_FileInfo* arr, bool abFreeMemory) {
+    Elem* p = arr->pBuffer;
     if (p) {
-        uint32_t n = arr->size;
+        uint32_t n = arr->iSize;
         if (n) {
             uint64_t cnt = n;
             do {
@@ -647,7 +647,7 @@ void BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_Clear(Arr* arr, bo
         if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate(arr);
         }
-        arr->size = 0;
+        arr->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_Clear
@@ -658,18 +658,18 @@ void BSFixedString_dtor(void* entry);
 
 struct Entry
 {
-    void* unk00;
-    void* unk08;
+    void* Name;
+    void* Size;
 };
 
-struct Owner
+struct BSTArray_BTar_ArchiveInfo_FileInfo
 {
-    Entry* entries;
+    Entry* pBuffer;
 };
 
-void BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_DestructItems(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_DestructItems(BSTArray_BTar_ArchiveInfo_FileInfo* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* ploc = &owner->entries[aiStartIndex];
+    Entry* ploc = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         BSFixedString_dtor(ploc);

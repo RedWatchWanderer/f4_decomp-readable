@@ -165,7 +165,7 @@ public:
     void SendCastingDetectionEvent(MagicItem* apSpell);
     void SetNextTargetUpdate();
 
-    uint64_t hSounds08;
+    uint64_t hSounds_pBuffer;
     uint64_t hSounds10;
     uint64_t hSounds18;
     uint32_t hDesiredTarget;     // 20
@@ -279,7 +279,7 @@ struct ImpulseBody
 {
     void* vtable;         // 0x00
     void* world;          // 0x08
-    void* owner;          // 0x10
+    void* m_pkSceneObject;          // 0x10
 };
 
 int32_t EffectItem_GetArea(void* settings);
@@ -330,7 +330,7 @@ void MagicCaster_ExplodeHitBody(void* self, ContactPoint* apHit, void* apWorld, 
             const float scale = bhkNPCollisionObject_GetMass(pcol);
             const bool activate = true;
             forceHK.quad = _mm_mul_ps(forceHK.quad, _mm_load1_ps(&scale));
-            bhkWorld_Activate(pcol->owner, activate, activate, 0);
+            bhkWorld_Activate(pcol->m_pkSceneObject, activate, activate, 0);
             bhkNPCollisionObject_ApplyLinearImpulse(pcol, &forceHK);
         }
     }
@@ -776,13 +776,13 @@ struct CasterSource {
     virtual void PrepareSound();
     virtual void AdjustActiveEffect(ActiveEffect* placed, float amount, bool flag);
     uint8_t unknown_08[0x34];
-    float scale;
+    float fMagnitudeOverride;
 };
 
-struct CasterState {
+struct Projectile {
     uint8_t unknown_00[0x260];
-    uint64_t stateFlags;
-    bool IsBit28() const { return (stateFlags >> 28) & 1; }
+    uint64_t uiFlags;
+    bool IsBit28() const { return (uiFlags >> 28) & 1; }
 };
 
 extern void* TESObjectREFR_pPlayerRefr;
@@ -793,15 +793,15 @@ struct MagicCaster {
         virtual void Slot0();
         virtual void Run(ActiveEffect* placed);
 
-        CasterSource* caster;
+        CasterSource* rCaster;
         uint8_t unknown_10[0x10];
-        void* target;
-        CasterState* state;
-        float amount;
-        void* data;
-        bool option;
-        bool flag;
-        bool setTarget;
+        void* pActorCaster;
+        Projectile* pProjectile;
+        float fEffectivenessMult;
+        void* rLocation;
+        bool bLoadCast;
+        bool bAdjustOnlyHostileEffectiveness;
+        bool bTargetLocationEffectAppliedToCaster;
     };
 };
 
@@ -810,17 +810,17 @@ void MagicCaster::PostCreationCallback::Run(ActiveEffect* apActiveEffect)
     if (!apActiveEffect) {
         return;
     }
-    if (!state) {
-        if (caster->GetIsDualCasting()) {
+    if (!pProjectile) {
+        if (rCaster->GetIsDualCasting()) {
             apActiveEffect->uiFlags |= ::ActiveEffect::DUAL_CAST;
         } else {
             apActiveEffect->uiFlags &= ~::ActiveEffect::DUAL_CAST;
         }
-        float scale = caster->scale;
+        float scale = rCaster->fMagnitudeOverride;
         if (scale != 0.0f) {
             apActiveEffect->fMagnitude = scale;
         }
-        NiNode* newData = caster->GetMagicNode();
+        NiNode* newData = rCaster->GetMagicNode();
         NiNode* oldData = apActiveEffect->spSourceNode;
         if (oldData != newData) {
             if (newData) {
@@ -833,17 +833,17 @@ void MagicCaster::PostCreationCallback::Run(ActiveEffect* apActiveEffect)
                 }
             }
         }
-    } else if (state->IsBit28()) {
+    } else if (pProjectile->IsBit28()) {
         apActiveEffect->uiFlags |= ::ActiveEffect::DUAL_CAST;
     } else {
         apActiveEffect->uiFlags &= ~::ActiveEffect::DUAL_CAST;
     }
-    if (option) {
+    if (bLoadCast) {
         ActiveEffect_SetLoadCasting(apActiveEffect, true);
     }
-    caster->AdjustActiveEffect(apActiveEffect, amount, flag);
-    if (setTarget && target && target == TESObjectREFR_pPlayerRefr) {
-        apActiveEffect->SetLocation(data);
+    rCaster->AdjustActiveEffect(apActiveEffect, fEffectivenessMult, bAdjustOnlyHostileEffectiveness);
+    if (bTargetLocationEffectAppliedToCaster && pActorCaster && pActorCaster == TESObjectREFR_pPlayerRefr) {
+        apActiveEffect->SetLocation(rLocation);
     }
 }
 }   // namespace ns_MagicCaster_PostCreationCallback_ModifyActiveEffect
@@ -855,20 +855,20 @@ class ActorValueInfo;
 
 class EffectSetting {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68;
-    uint32_t flags, unk74;
-    uint64_t unk78, unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0;
+    uint64_t unk00, SourceFiles, unk10, unk18, unk20, strFullName, unk30, pMenuDispObject;
+    uint64_t unk40, unk48, pKeywordsA, unk58, pFilterValidationFunction, pFilterValidationItem;
+    uint32_t data_iFlags, data_fBaseCost;
+    uint64_t data_pAssociatedForm, data_pAssociatedSkill, data_pResistVariable, unk90, data_pLight, unkA0, data_pEffectShader, data_pEnchantEffect;
     uint64_t unkB8, unkC0, unkC8, unkD0;
-    ActorValueInfo* actorValue;
+    ActorValueInfo* data_pPrimaryAV;
 };
 
 class ActorValue {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
-    uint64_t unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8;
-    uint64_t unkC0, unkC8, unkD0;
+    uint64_t pABSORB_CHANCE, pACTION_POINTS, pAGGRESSION, pAGILITY, pAIM_STABILITY, pALCHEMY, pANIMATION_MULT, pARMOR_PERKS;
+    uint64_t pASSISTANCE, pATTACK_DAMAGE_MULT, pBLINDNESS, pBLOCK, pBLOODY_MESS, pBOW_SPEED_BONUS, pBOW_STAGGER_BONUS, pBRAIN_CONDITION;
+    uint64_t pCARRY_WEIGHT, pCHARISMA, pCOMBAT_HEALTH_REGEN_MULT, pCONFIDENCE, pCRITICAL_CHANCE, pDAMAGE_RESISTANCE, pDEAFNESS, pENCHANTING;
+    uint64_t pENDURANCE, pENDURANCE_CONDITION, pEXPERIENCE;
     ActorValueInfo* pHEALTH;
 };
 
@@ -877,11 +877,11 @@ class ActiveEffect {
 public:
     EffectSetting* QEffectSetting() const;
     float GetMagnitude() const;
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40;
-    MagicItem* spell;
-    uint64_t unk50, unk58, unk60, unk68, unk70;
+    uint64_t unk00, unk08, unk10, HitEffectController_pEffect, unk20, unk28, PersistentSound, unk38, spSourceNode;
+    MagicItem* pSpell;
+    uint64_t pEffect, pTarget, pSource, pHitEffects, pDisplacementSpell;
     uint32_t fElapsedSeconds;
-    float duration;
+    float fDuration;
 };
 
 class lambda_6aec5a6bf2d22970d151ad3a3efaefd2 {
@@ -894,14 +894,14 @@ public:
 // src: PC_PDB_2019 0x140c68da0
 int lambda_6aec5a6bf2d22970d151ad3a3efaefd2::operator()(ActiveEffect* const& arspEffect) const
 {
-    if (arspEffect && arspEffect->spell == spell) {
-        ActorValueInfo* actorValue = arspEffect->QEffectSetting()->actorValue;
+    if (arspEffect && arspEffect->pSpell == spell) {
+        ActorValueInfo* actorValue = arspEffect->QEffectSetting()->data_pPrimaryAV;
         if (BSTSingletonImplicit<ActorValue>::QInstance().pHEALTH != actorValue ||
-            !(static_cast<uint8_t>(arspEffect->QEffectSetting()->flags >> 2) & 1) ||
-            (static_cast<uint8_t>(arspEffect->QEffectSetting()->flags >> 1) & 1))
+            !(static_cast<uint8_t>(arspEffect->QEffectSetting()->data_iFlags >> 2) & 1) ||
+            (static_cast<uint8_t>(arspEffect->QEffectSetting()->data_iFlags >> 1) & 1))
             return 1;
         float magnitude = arspEffect->GetMagnitude();
-        float duration = arspEffect->duration;
+        float duration = arspEffect->fDuration;
         // Q14: normalize duration before testing it, then clamp the multiplier.
         duration = duration <= 0.0f ? 0.0f : duration;
         if (duration != 0.0f) {

@@ -107,7 +107,7 @@ void RagdollFurnitureModifier_SetRagdollInFurnitureForScene(void* unused, void* 
 // @f4 0x14063b030  shared/havok/RagdollFurnitureListener.cpp:30
 namespace ns_RagdollFurnitureListener_lambda_cf1d6310_operator_call {
 struct Local10;
-struct Result0;
+struct hknpBodyId;
 struct Object;
 struct hknpBody;
 
@@ -116,14 +116,14 @@ struct Local10
 	char pad00[0x8];
 };
 
-struct Result0
+struct hknpBodyId
 {
-	unsigned int u0;
+	unsigned int m_value;
 };
 
 struct Object
 {
-	unsigned char u0;
+	unsigned char abInFurniture;
 };
 
 struct hknpBody
@@ -132,7 +132,7 @@ struct hknpBody
 	unsigned int m_flags;
 };
 
-Result0* bhkNPCollisionObject_GetBodyId(unsigned __int64, void*);
+hknpBodyId* bhkNPCollisionObject_GetBodyId(unsigned __int64, void*);
 hknpBody* bhkNPCollisionObject_AccessBody(unsigned __int64);
 
 unsigned int RagdollFurnitureListener_lambda_cf1d6310_operator_call(Object* apThis, unsigned __int64 apColObj)
@@ -140,13 +140,13 @@ unsigned int RagdollFurnitureListener_lambda_cf1d6310_operator_call(Object* apTh
 	Local10 kLocal10;
 	if (apColObj)
 	{
-	Result0* bodyId = bhkNPCollisionObject_GetBodyId(apColObj, &kLocal10);
-	if (bodyId->u0 != 0x7fffffff)
+	hknpBodyId* bodyId = bhkNPCollisionObject_GetBodyId(apColObj, &kLocal10);
+	if (bodyId->m_value != 0x7fffffff)
 	{
 	hknpBody* accessBody = bhkNPCollisionObject_AccessBody(apColObj);
 	if (accessBody)
 	{
-	if (apThis->u0)
+	if (apThis->abInFurniture)
 	{
 	accessBody->m_flags = accessBody->m_flags | 0x20000;
 	return BSVisit::Continue;

@@ -150,8 +150,8 @@ class BSPathBuilder : public IPathBuilder {
     ScrapHeap *pScrapHeap;
     bool bPathUpdate;
     struct VirtualNodeSegment {
-        int first, last;
-        bool hasNavMesh;
+        int iFirstVirtualNode, iLastVirtualNode;
+        bool bHasNavMeshes;
     };
     bool FindVirtualNodeSegments(BSScrapArray<VirtualNodeSegment> &);
 };

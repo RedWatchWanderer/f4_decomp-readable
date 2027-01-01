@@ -11,29 +11,29 @@ struct Object2;
 
 struct Object
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
-    __m128 m10; // +0x10
-    unsigned short m20; // +0x20
-    unsigned short m22; // +0x22
-    unsigned short m24; // +0x24
+    void* m_candidatePoses_m_data; // +0x0
+    int m_candidatePoses_m_size; // +0x8
+    unsigned int m_candidatePoses_m_capacityAndFlags; // +0xc
+    __m128 m_rotationAxis; // +0x10
+    unsigned short m_rootBoneIdx; // +0x20
+    unsigned short m_otherBoneIdx; // +0x22
+    unsigned short m_anotherBoneIdx; // +0x24
 };
 
 struct Object2
 {
-    __m128 m0; // +0x0
+    __m128 m_quad; // +0x0
 };
 
 Object* hkaPoseMatchingUtility_ctor(Object* apArg1, unsigned short apArg2, unsigned short apArg3, unsigned short apArg4, Object2* apArg5)
 {
-    apArg1->mc = 0x80000000;
-    apArg1->m0 = 0;
-    (&apArg1->m20)[0] = apArg2;
-    (&apArg1->m8)[0] = 0;
-    apArg1->m22 = apArg3;
-    (&apArg1->m24)[0] = apArg4;
-    (&apArg1->m10)[0] = (&apArg5->m0)[0];
+    apArg1->m_candidatePoses_m_capacityAndFlags = 0x80000000;
+    apArg1->m_candidatePoses_m_data = 0;
+    (&apArg1->m_rootBoneIdx)[0] = apArg2;
+    (&apArg1->m_candidatePoses_m_size)[0] = 0;
+    apArg1->m_otherBoneIdx = apArg3;
+    (&apArg1->m_anotherBoneIdx)[0] = apArg4;
+    (&apArg1->m_rotationAxis)[0] = (&apArg5->m_quad)[0];
     return apArg1;
 }
 
@@ -41,8 +41,8 @@ Object* hkaPoseMatchingUtility_ctor(Object* apArg1, unsigned short apArg2, unsig
 namespace ns_hkaPoseMatchingUtility_computeReferenceFrame {
 class hkaPoseMatchingUtility {
     char pad_00[0x10];
-    hkVector4f m_upAxis;
-    hkInt16 m_rootBone;
+    hkVector4f m_rotationAxis;
+    hkInt16 m_rootBoneIdx;
 
     void computeOrientation(const hkQsTransformf* pose, hkQuaternionf& qOut) const;
 public:
@@ -55,8 +55,8 @@ void hkaPoseMatchingUtility::computeAlignment(const hkQsTransformf* animPoseMode
     computeOrientation(animPoseModelSpace, refFrame);
     computeOrientation(ragdollPoseWorldSpace, ragdollFrame);
     ragdollWorldFromModel.setIdentity();
-    const hkQsTransformf& rootB = ragdollPoseWorldSpace[m_rootBone];
-    const hkQsTransformf& rootA = animPoseModelSpace[m_rootBone];
+    const hkQsTransformf& rootB = ragdollPoseWorldSpace[m_rootBoneIdx];
+    const hkQsTransformf& rootA = animPoseModelSpace[m_rootBoneIdx];
     ragdollWorldFromModel.m_translation = rootB.m_translation;
     ragdollWorldFromModel.m_rotation.setMulInverse(ragdollFrame, refFrame);
     hkVector4f rotatedA;
@@ -66,8 +66,8 @@ void hkaPoseMatchingUtility::computeAlignment(const hkQsTransformf* animPoseMode
     animWorldFromModel = ragdollWorldFromModel;
     hkQuaternionf qOut;
     hkSimdFloat32 angOut;
-    animWorldFromModel.m_rotation.decomposeRestAxis(m_upAxis, qOut, angOut);
-    animWorldFromModel.m_rotation.setAxisAngle(m_upAxis, angOut);
+    animWorldFromModel.m_rotation.decomposeRestAxis(m_rotationAxis, qOut, angOut);
+    animWorldFromModel.m_rotation.setAxisAngle(m_rotationAxis, angOut);
 }
 }   // namespace ns_hkaPoseMatchingUtility_computeReferenceFrame
 
@@ -123,26 +123,26 @@ struct CandidatePoseInfo
     __m128 unk10;
 };
 
-struct EntryArray
+struct hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo
 {
-    CandidatePoseInfo* data;
-    int32_t size;
-    uint32_t sizeAndFlags;
+    CandidatePoseInfo* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_pushBack(EntryArray* array, hkMemoryAllocator& alloc, const CandidatePoseInfo* t)
+void hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_pushBack(hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo* array, hkMemoryAllocator& alloc, const CandidatePoseInfo* t)
 {
-    if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil::_reserveMore(alloc, array, 0x20);
 
-    CandidatePoseInfo* slot = array->data + array->size;
+    CandidatePoseInfo* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
         slot->unk00 = t->unk00;
         slot->unk10 = t->unk10;
     }
 
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_pushBack
 
@@ -157,28 +157,28 @@ struct CandidatePoseInfo
     __m128 unk10;
 };
 
-struct EntryArray
+struct hkArray_hkaPoseMatchingUtility_CandidatePoseInfo
 {
-    CandidatePoseInfo* data;
-    int32_t size;
-    uint32_t capacity;
+    CandidatePoseInfo* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, void*, int);
 
-void hkArray_pushBack_hkaPoseMatchingUtility(EntryArray* array, const CandidatePoseInfo* e)
+void hkArray_pushBack_hkaPoseMatchingUtility(hkArray_hkaPoseMatchingUtility_CandidatePoseInfo* array, const CandidatePoseInfo* e)
 {
-    if (array->size == (int32_t)(array->capacity & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
 
-    CandidatePoseInfo* slot = array->data + array->size;
+    CandidatePoseInfo* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
         slot->unk00 = e->unk00;
         slot->unk10 = e->unk10;
     }
 
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArray_pushBack_hkaPoseMatchingUtility

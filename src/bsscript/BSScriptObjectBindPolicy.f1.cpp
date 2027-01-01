@@ -332,23 +332,23 @@ template <class T, class Allocator>
 class vector
 {
 public:
-    vector() : first(0), capacityEnd(0) {}
+    vector() : _Myfirst(0), _Myend(0) {}
 
     ~vector()
     {
-        if (first)
-            bnet_impl_detail_ToValue_ctor_helper(first);
+        if (_Myfirst)
+            bnet_impl_detail_ToValue_ctor_helper(_Myfirst);
     }
 
     vector& operator=(vector&& other);
 
-    bool HasStorage() const { return capacityEnd - first != 0; }
-    void clear() { last = first; }
+    bool HasStorage() const { return _Myend - _Myfirst != 0; }
+    void clear() { _Mylast = _Myfirst; }
 
 private:
-    T* first;
-    T* last;
-    T* capacityEnd;
+    T* _Myfirst;
+    T* _Mylast;
+    T* _Myend;
 };
 }
 
@@ -369,7 +369,7 @@ public:
     __forceinline void Swap(FixedString& other)
     {
         FixedString temporary(static_cast<FixedString&&>(*this));
-        const unsigned __int64 savedLength = temporary.length;
+        const unsigned __int64 savedLength = temporary.m_length;
 
         Clear();
         MoveFrom(other);
@@ -379,11 +379,11 @@ public:
         if (temporary.storage.HasStorage())
         {
             other.storage = static_cast<std::vector<T, Allocator>&&>(temporary.storage);
-            other.length = temporary.length;
+            other.m_length = temporary.m_length;
         }
         else
         {
-            other.Append(temporary.local, savedLength);
+            other.Append(temporary.m_buffer, savedLength);
         }
     }
 
@@ -392,8 +392,8 @@ private:
 
     void Clear()
     {
-        length = 0;
-        local[0] = 0;
+        m_length = 0;
+        m_buffer[0] = 0;
         storage.clear();
     }
 
@@ -402,17 +402,17 @@ private:
         if (other.storage.HasStorage())
         {
             storage = static_cast<std::vector<T, Allocator>&&>(other.storage);
-            length = other.length;
+            m_length = other.m_length;
         }
         else
         {
-            Append(other.local, other.length);
+            Append(other.m_buffer, other.m_length);
         }
     }
 
     std::vector<T, Allocator> storage;
-    unsigned __int64 length;
-    T local[Capacity];
+    unsigned __int64 m_length;
+    T m_buffer[Capacity];
 };
 }
 }
@@ -442,23 +442,23 @@ template <class T, class Allocator>
 class vector
 {
 public:
-    vector() : first(0), capacityEnd(0) {}
+    vector() : _Myfirst(0), _Myend(0) {}
 
     ~vector()
     {
-        if (first)
-            bnet_impl_detail_ToValue_ctor_helper(first);
+        if (_Myfirst)
+            bnet_impl_detail_ToValue_ctor_helper(_Myfirst);
     }
 
     vector& operator=(vector&& other);
 
-    bool HasStorage() const { return capacityEnd - first != 0; }
-    void clear() { last = first; }
+    bool HasStorage() const { return _Myend - _Myfirst != 0; }
+    void clear() { _Mylast = _Myfirst; }
 
 private:
-    T* first;
-    T* last;
-    T* capacityEnd;
+    T* _Myfirst;
+    T* _Mylast;
+    T* _Myend;
 };
 }
 
@@ -479,7 +479,7 @@ public:
     __forceinline void Swap(FixedString& other)
     {
         FixedString temporary(static_cast<FixedString&&>(*this));
-        const unsigned __int64 savedLength = temporary.length;
+        const unsigned __int64 savedLength = temporary.m_length;
 
         Clear();
         MoveFrom(other);
@@ -489,11 +489,11 @@ public:
         if (temporary.storage.HasStorage())
         {
             other.storage = static_cast<std::vector<T, Allocator>&&>(temporary.storage);
-            other.length = temporary.length;
+            other.m_length = temporary.m_length;
         }
         else
         {
-            other.Append(temporary.local, savedLength);
+            other.Append(temporary.m_buffer, savedLength);
         }
     }
 
@@ -502,8 +502,8 @@ private:
 
     void Clear()
     {
-        length = 0;
-        local[0] = 0;
+        m_length = 0;
+        m_buffer[0] = 0;
         storage.clear();
     }
 
@@ -512,17 +512,17 @@ private:
         if (other.storage.HasStorage())
         {
             storage = static_cast<std::vector<T, Allocator>&&>(other.storage);
-            length = other.length;
+            m_length = other.m_length;
         }
         else
         {
-            Append(other.local, other.length);
+            Append(other.m_buffer, other.m_length);
         }
     }
 
     std::vector<T, Allocator> storage;
-    unsigned __int64 length;
-    T local[Capacity];
+    unsigned __int64 m_length;
+    T m_buffer[Capacity];
 };
 }
 }

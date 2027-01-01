@@ -118,20 +118,20 @@ hkResult hkDataWorldCloner::clone()
 namespace ns_hkDataWorldCloner_getClassMemberInfos {
 struct hkDataClass_MemberInfo
 {
-    uint64_t m_unk00;
-    uint64_t m_unk08;
+    uint64_t m_name;
+    uint64_t m_owner;
     void* m_type;
-    uint64_t m_unk18;
+    uint64_t m_valuePtr;
 };
 
 struct hkTypeManager_Type;
 struct hkDataClassImpl;
 
-struct hkArrayView
+struct hkArray_hkDataClass_MemberInfo_hkContainerTempAllocator
 {
-    hkDataClass_MemberInfo* data;
-    int size;
-    int capacity;
+    hkDataClass_MemberInfo* m_data;
+    int m_size;
+    int m_capacityAndFlags;
 };
 
 struct hkDataClass
@@ -146,7 +146,7 @@ struct hkDataWorldCloner
     uint64_t m_copied[2];
 
     // src: PC_PDB_2019 0x14193db40
-    void getClassMemberInfos(hkArrayView& dstInfos, hkDataClass const& dstClass, hkDataClass const& srcClass);
+    void getClassMemberInfos(hkArray_hkDataClass_MemberInfo_hkContainerTempAllocator& dstInfos, hkDataClass const& dstClass, hkDataClass const& srcClass);
 };
 
 extern "C" hkTypeManager_Type* hkTypeManager_Type_findTerminal(hkTypeManager_Type* type);
@@ -160,33 +160,33 @@ static __forceinline int getClassCount(hkDataClass const& cls)
     return ((::hkDataClassImpl *)cls.m_impl)->getNumMembers();
 }
 
-static __forceinline void fillMemberInfos(hkDataClass const& cls, hkArrayView& infos)
+static __forceinline void fillMemberInfos(hkDataClass const& cls, hkArray_hkDataClass_MemberInfo_hkContainerTempAllocator& infos)
 {
     ((::hkDataClassImpl *)cls.m_impl)->getAllMemberInfo(&infos);
 }
 
-static __forceinline void setSizeAndClear(hkArrayView& arr, int newSize)
+static __forceinline void setSizeAndClear(hkArray_hkDataClass_MemberInfo_hkContainerTempAllocator& arr, int newSize)
 {
-    int oldSize = arr.size;
+    int oldSize = arr.m_size;
     int extra = newSize - oldSize;
-    hkDataClass_MemberInfo* items = arr.data + oldSize;
+    hkDataClass_MemberInfo* items = arr.m_data + oldSize;
     for (int i = 0; i < extra; ++i)
     {
         hkDataClass_MemberInfo* item = items + i;
         if (item)
         {
-            item->m_unk00 = 0;
-            item->m_unk08 = 0;
+            item->m_name = 0;
+            item->m_owner = 0;
             item->m_type = 0;
-            item->m_unk18 = 0;
+            item->m_valuePtr = 0;
         }
     }
-    arr.size = newSize;
+    arr.m_size = newSize;
 }
 
-static __forceinline void reserveIfNeeded(hkArrayView& arr, int count)
+static __forceinline void reserveIfNeeded(hkArray_hkDataClass_MemberInfo_hkContainerTempAllocator& arr, int count)
 {
-    const int capacity = arr.capacity & 0x3fffffff;
+    const int capacity = arr.m_capacityAndFlags & 0x3fffffff;
     if (capacity < count) {
         int cap2 = 2 * capacity;
         int newSize = (count < cap2) ? cap2 : count;
@@ -195,17 +195,17 @@ static __forceinline void reserveIfNeeded(hkArrayView& arr, int count)
 }
 
 // src: PC_PDB_2019 0x14193db40
-void hkDataWorldCloner::getClassMemberInfos(hkArrayView& dstInfos, hkDataClass const& dstClass, hkDataClass const& srcClass)
+void hkDataWorldCloner::getClassMemberInfos(hkArray_hkDataClass_MemberInfo_hkContainerTempAllocator& dstInfos, hkDataClass const& dstClass, hkDataClass const& srcClass)
 {
     int dstCount = getClassCount(dstClass);
     reserveIfNeeded(dstInfos, dstCount);
     setSizeAndClear(dstInfos, dstCount);
     fillMemberInfos(dstClass, dstInfos);
 
-    hkArrayView srcInfos;
-    srcInfos.data = 0;
-    srcInfos.size = 0;
-    srcInfos.capacity = (int)0x80000000;
+    hkArray_hkDataClass_MemberInfo_hkContainerTempAllocator srcInfos;
+    srcInfos.m_data = 0;
+    srcInfos.m_size = 0;
+    srcInfos.m_capacityAndFlags = (int)0x80000000;
     int srcCount = getClassCount(srcClass);
     reserveIfNeeded(srcInfos, srcCount);
     setSizeAndClear(srcInfos, srcCount);
@@ -214,17 +214,17 @@ void hkDataWorldCloner::getClassMemberInfos(hkArrayView& dstInfos, hkDataClass c
     int i = 0;
     int n = getClassCount(srcClass);
     for (; i < n; ++i) {
-        hkDataClass_MemberInfo* info = srcInfos.data + i;
+        hkDataClass_MemberInfo* info = srcInfos.m_data + i;
         hkTypeManager_Type* terminal = hkTypeManager_Type_findTerminal((hkTypeManager_Type*)info->m_type);
         if (*(int*)terminal == 6)
             hkDataWorldCloner_findDestClass(this, hkTypeManager_Type_getTypeName(terminal));
         n = getClassCount(srcClass);
     }
 
-    srcInfos.size = 0;
-    if (srcInfos.capacity >= 0) {
+    srcInfos.m_size = 0;
+    if (srcInfos.m_capacityAndFlags >= 0) {
         hkMemoryAllocator& alloc = hkContainerTempAllocator_s_alloc;
-        alloc.bufFree(srcInfos.data, (srcInfos.capacity & 0x3fffffff) * 32);
+        alloc.bufFree(srcInfos.m_data, (srcInfos.m_capacityAndFlags & 0x3fffffff) * 32);
     }
 }
 }   // namespace ns_hkDataWorldCloner_getClassMemberInfos
@@ -690,12 +690,12 @@ extern char hkContainerHeapAllocator_s_alloc;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 struct Cinfo {
-    uint64_t unk00;
+    uint64_t name;
     uint64_t unk08;
-    uint64_t unk10;
-    void* data;
-    uint32_t field20;
-    int32_t count;
+    uint64_t parent;
+    void* members_m_data;
+    uint32_t members_m_size;
+    int32_t members_m_capacityAndFlags;
 };
 
 struct TlsWorker {
@@ -721,16 +721,16 @@ struct TlsBlock {
 
 Cinfo* hkDataClass_Cinfo_scalar_deleting_dtor(Cinfo* object, int flag)
 {
-    int32_t count = object->count;
-    object->field20 = 0;
+    int32_t count = object->members_m_capacityAndFlags;
+    object->members_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 24;
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->bufFree(object->data, bytes);
+        allocator->bufFree(object->members_m_data, bytes);
     }
-    object->data = 0;
-    object->count = static_cast<int32_t>(0x80000000u);
+    object->members_m_data = 0;
+    object->members_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     if (flag & 1)
     {
         TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -946,19 +946,19 @@ template hkDataClass::Cinfo& hkArrayBase<hkDataClass::Cinfo>::_expandOne(hkMemor
 
 // @f4 0x14193e950  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkDataClass_Cinfo_reserve {
-struct HashTable
+struct hkArrayBase_hkDataClass_Cinfo
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
+void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArrayBase_hkDataClass_Cinfo* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkDataClass_Cinfo_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
+HashSlot* hkArrayBase_hkDataClass_Cinfo_reserve(hkArrayBase_hkDataClass_Cinfo* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -1003,7 +1003,7 @@ public:
 class hkDataClass {
 public:
     struct Cinfo {
-        struct Member { const char* name; int type; int tuple; const char* typeName; };
+        struct Member { const char* name; int type; int tuple; const char* valuePtr; };
         const char* name;    // 00
         int version;         // 08
         const char* parent;  // 10
@@ -1494,9 +1494,9 @@ struct hkMapPair
 
 struct hkMapBase
 {
-    hkMapPair* pairs;
-    int sentinel;
-    int maxPairs;
+    hkMapPair* m_elem;
+    int m_numElems;
+    int m_hashMod;
 
     void init(hkMapPair* data, unsigned int numBytes);
 };
@@ -1505,12 +1505,12 @@ void hkMapBase::init(hkMapPair* ptr, unsigned int sizeInBytes)
 {
     int count = static_cast<int>(sizeInBytes / sizeof(hkMapPair));
 
-    sentinel = 0x80000000;
-    pairs = ptr;
-    maxPairs = count - 1;
+    m_numElems = 0x80000000;
+    m_elem = ptr;
+    m_hashMod = count - 1;
 
     for (int i = 0; i < count; ++i)
-        pairs[i].key = static_cast<uintptr_t>(-1);
+        m_elem[i].key = static_cast<uintptr_t>(-1);
 }
 }   // namespace ns_hkMapBase_init_hkDataWorldCloner
 

@@ -40,7 +40,7 @@ public:
     ~Holder() throw();
     uint64_t unk00;
     Base_BSTScatterTableBase_dtor_BGSConstructFormsInFileMap part;  // +0x08
-    CueArray arrays[3];       // +0x30
+    CueArray ConstructedForms[3];       // +0x30
 };
 
 Holder::~Holder() throw()

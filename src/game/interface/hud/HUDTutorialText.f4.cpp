@@ -31,26 +31,26 @@ public:
         void ObjectRelease(Value* value, void* object);
     };
 
-    explicit Value(const char* text) : objectInterface(nullptr), type(VT_String) { data.string = text; }
+    explicit Value(const char* text) : pObjectInterface(nullptr), Type(VT_String) { mValue.string = text; }
 
     ~Value() {
         if (IsManagedValue()) {
-            objectInterface->ObjectRelease(this, data.object);
-            objectInterface = nullptr;
+            pObjectInterface->ObjectRelease(this, mValue.object);
+            pObjectInterface = nullptr;
         }
-        type = VT_Undefined;
+        Type = VT_Undefined;
     }
 
 private:
     enum ValueType : unsigned int { VT_Undefined = 0, VT_String = 6 };
-    bool IsManagedValue() const { return (static_cast<unsigned char>(type >> 6) & 1) != 0; }
-    ObjectInterface* objectInterface;
-    ValueType type;
+    bool IsManagedValue() const { return (static_cast<unsigned char>(Type >> 6) & 1) != 0; }
+    ObjectInterface* pObjectInterface;
+    ValueType Type;
     union {
         const char* string;
         void* object;
-    } data;
-    size_t auxiliary;
+    } mValue;
+    size_t DataAux;
 };
 }
 }
@@ -80,22 +80,22 @@ class BSTOptional {
 public:
     BSTOptional(const BSTOptional& other) : hasValue(false) {
         if (other.hasValue) {
-            new (&storage) T(other.Get());
+            new (&AlignedBuffer) T(other.Get());
             hasValue = true;
         }
     }
 
     ~BSTOptional() {
         if (hasValue) {
-            reinterpret_cast<T*>(&storage)->~T();
+            reinterpret_cast<T*>(&AlignedBuffer)->~T();
         }
     }
 
     bool HasValue() const { return hasValue; }
-    const T& Get() const { return *reinterpret_cast<const T*>(&storage); }
+    const T& Get() const { return *reinterpret_cast<const T*>(&AlignedBuffer); }
 
 private:
-    typename std::aligned_storage<sizeof(T), __alignof(T)>::type storage;
+    typename std::aligned_storage<sizeof(T), __alignof(T)>::type AlignedBuffer;
     bool hasValue;
 };
 
@@ -109,21 +109,21 @@ class BSTValueEventSink {
 public:
     class BSTEventValueData {
     public:
-        BSTOptional<typename Event::ValueType> value;
-        bool eventReceived;
+        BSTOptional<typename Event::ValueType> OptionalValue;
+        bool EventReceived;
     };
 
     BSTEventValueData CopyEventData() {
-        BSAutoLock<BSSpinLock> guard(lock);
-        BSTEventValueData snapshot = eventData;
-        eventData.eventReceived = false;
+        BSAutoLock<BSSpinLock> guard(DataLock);
+        BSTEventValueData snapshot = EventDataStruct;
+        EventDataStruct.EventReceived = false;
         return snapshot;
     }
 
 private:
     void* vtable;
-    BSTEventValueData eventData;
-    BSSpinLock lock;
+    BSTEventValueData EventDataStruct;
+    BSSpinLock DataLock;
 };
 
 void HUDComponentBase_EnableWidgetDisplay(HUDComponentBase* component);
@@ -132,15 +132,15 @@ void HUDComponentBase_DisableWidgetDisplay(HUDComponentBase* component);
 class HUDTutorialText : public HUDComponentBase {
     void UpdateDisplayObject() override;
 
-    BSTValueEventSink<HUDTutorialTextEvent> tutorialText;
+    BSTValueEventSink<HUDTutorialTextEvent> TutorialText;
 };
 
 // src: PC_PDB_2019 0x140ae0100
 void HUDTutorialText::UpdateDisplayObject() {
-    const auto copyEvent = tutorialText.CopyEventData();
-    if (copyEvent.eventReceived) {
-        if (copyEvent.value.HasValue()) {
-            Scaleform::GFx::Value ctext(copyEvent.value.Get().QString());
+    const auto copyEvent = TutorialText.CopyEventData();
+    if (copyEvent.EventReceived) {
+        if (copyEvent.OptionalValue.HasValue()) {
+            Scaleform::GFx::Value ctext(copyEvent.OptionalValue.Get().QString());
             widget.Invoke("SetText", nullptr, &ctext, 1);
             HUDComponentBase_EnableWidgetDisplay(this);
         } else {

@@ -24,21 +24,21 @@ struct Object
     void DetectionCollector_Start();
 
     uint8_t  unk08[0x18];
-    uint32_t current; // 0x20
+    uint32_t KnowledgeArray_iSize; // 0x20
     uint32_t unk24;
-    uint32_t target;  // 0x28
-    uint32_t flags;   // 0x2c
+    uint32_t uiCount;  // 0x28
+    uint32_t uiFlags;   // 0x2c
 };
 
 void Object::DetectionCollector_Start()
 {
     uint32_t f;
-    if (current == target || (f = flags, ((uint8_t)(f >> 2) & 1) && ((uint8_t)(f >> 3) & 1)))
+    if (KnowledgeArray_iSize == uiCount || (f = uiFlags, ((uint8_t)(f >> 2) & 1) && ((uint8_t)(f >> 3) & 1)))
     {
-        flags |= 2;
+        uiFlags |= 2;
         Refresh();
     }
-    flags |= 1;
+    uiFlags |= 1;
 }
 
 // @f4 0x140f5f7b0  game/ai/detection/DetectionListener.cpp:54

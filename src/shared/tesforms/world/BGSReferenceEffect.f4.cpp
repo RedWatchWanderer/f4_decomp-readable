@@ -9,12 +9,12 @@
 
 struct ScrapBuffer
 {
-    void* data;
-    uint32_t size;
-    const uint8_t* cursor;
-    uint16_t version;
+    void* BufferA;
+    uint32_t uiSize;
+    const uint8_t* pLoc;
+    uint16_t usVersion;
 
-    explicit ScrapBuffer(uint32_t a_size) : size(a_size) { BSStreamer_ScrapAllocator_Allocate(); }
+    explicit ScrapBuffer(uint32_t a_size) : uiSize(a_size) { BSStreamer_ScrapAllocator_Allocate(); }
     ~ScrapBuffer() { BSStreamer_ScrapAllocator_Free(); }
 
     void BSStreamer_ScrapAllocator_Allocate();
@@ -25,17 +25,17 @@ struct ScrapBuffer
     {
         uint8_t* dst = reinterpret_cast<uint8_t*>(&a_value);
         for (uint32_t i = 0; i < sizeof(T); ++i) {
-            dst[i] = *cursor;
-            ++cursor;
+            dst[i] = *pLoc;
+            ++pLoc;
         }
     }
 };
 
 struct SavedRecord
 {
-    uint64_t first;
-    uint64_t second;
-    uint32_t third;
+    uint64_t pArtObject;
+    uint64_t pEffectShader;
+    uint32_t uiFlags;
 };
 
 struct RecordOwner
@@ -43,19 +43,19 @@ struct RecordOwner
     bool TESFile_GetChunkData_uint(void* a_data, uint32_t a_size);
 
     uint64_t unk000;
-    uint64_t unk008;
+    uint64_t pThreadSafeParent;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t ThreadSafeFileMap_pTerminator;
     uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
+    uint64_t ThreadSafeFileMap_pTable;
+    uint64_t spPageCache;
+    uint64_t m_pLockedFile;
+    uint64_t m_pFile;
+    uint64_t pFormUserDataBitArray;
+    uint64_t pFormVersionBitArray;
+    uint64_t pFormIDBitArray;
     uint64_t unk070;
     uint64_t unk078;
     uint64_t unk080;
@@ -121,33 +121,33 @@ struct RecordOwner
     uint64_t unk260;
     uint64_t unk268;
     uint64_t unk270;
-    uint64_t unk278;
+    uint64_t m_pBuffer;
     uint64_t unk280;
     uint64_t unk288;
-    uint64_t unk290;
+    uint64_t m_pCurrCell;
     uint64_t unk298;
     uint64_t unk2a0;
     uint64_t unk2a8;
-    uint16_t version;
-    uint16_t unk2b2;
-    uint32_t unk2b4;
-    uint32_t dataSize;
+    uint16_t m_currentform_sFormVersion;
+    uint16_t m_currentform_sVCVersion;
+    uint32_t m_currentchunkID;
+    uint32_t m_actualChunkSize;
 };
 
 bool TESFile_GetChunkDataStructStream_BGSReferenceEffect_Data(RecordOwner* a_owner, SavedRecord* a_out)
 {
-    ScrapBuffer buffer(a_owner->dataSize);
-    buffer.cursor = static_cast<const uint8_t*>(buffer.data);
-    buffer.version = a_owner->version;
-    const bool result = a_owner->TESFile_GetChunkData_uint(buffer.data, buffer.size);
+    ScrapBuffer buffer(a_owner->m_actualChunkSize);
+    buffer.pLoc = static_cast<const uint8_t*>(buffer.BufferA);
+    buffer.usVersion = a_owner->m_currentform_sFormVersion;
+    const bool result = a_owner->TESFile_GetChunkData_uint(buffer.BufferA, buffer.uiSize);
     if (result) {
         uint32_t first = 0;
         uint32_t second = 0;
         buffer.Read(first);
         buffer.Read(second);
-        buffer.Read(a_out->third);
-        a_out->first = first;
-        a_out->second = second;
+        buffer.Read(a_out->uiFlags);
+        a_out->pArtObject = first;
+        a_out->pEffectShader = second;
     }
     return result;
 }

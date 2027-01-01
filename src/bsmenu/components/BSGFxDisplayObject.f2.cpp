@@ -390,19 +390,19 @@ struct ProgressValue
 	void BSGFxDisplayObjectScopedUpdate_SetAlpha(float a_value);  // apply
 	float BSGFxDisplayObjectScopedUpdate_ModifyAlpha(float a_delta);
 
-	uint64_t unk00;  // 00
+	uint64_t RefDisplayObject;  // 00
 	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	uint64_t unk20;  // 20
-	uint64_t unk28;  // 28
-	uint64_t unk30;  // 30
-	double value;    // 38
+	uint64_t BeginningDisplayInfo_X;  // 10
+	uint64_t BeginningDisplayInfo_Y;  // 18
+	uint64_t BeginningDisplayInfo_Rotation;  // 20
+	uint64_t BeginningDisplayInfo_XScale;  // 28
+	uint64_t BeginningDisplayInfo_YScale;  // 30
+	double BeginningDisplayInfo_Alpha;    // 38
 };
 
 float ProgressValue::BSGFxDisplayObjectScopedUpdate_ModifyAlpha(float a_delta)
 {
-	float result = (float)value + a_delta;
+	float result = (float)BeginningDisplayInfo_Alpha + a_delta;
 	float clamped;
 	if (result > 100.0f)
 		clamped = 100.0f;

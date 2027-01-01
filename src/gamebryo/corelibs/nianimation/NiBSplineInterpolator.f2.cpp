@@ -51,10 +51,10 @@ class NiBSplineInterpolator : public NiInterpolator {
 public:
     virtual bool IsEqual(NiObject* other);
 
-    float startTime;        // 0x18
-    float endTime;          // 0x1c
-    NiObject* data;         // 0x20
-    NiObject* basis;        // 0x28
+    float m_fStartTime;        // 0x18
+    float m_fEndTime;          // 0x1c
+    NiObject* m_spData;         // 0x20
+    NiObject* m_spBasisData;        // 0x28
 };
 
 bool NiBSplineInterpolator::IsEqual(NiObject* pkOther)
@@ -62,15 +62,15 @@ bool NiBSplineInterpolator::IsEqual(NiObject* pkOther)
     if (!NiInterpolator_IsEqual(pkOther))
         return false;
     NiBSplineInterpolator* o = (NiBSplineInterpolator*)pkOther;
-    if (startTime == o->startTime && endTime == o->endTime)
+    if (m_fStartTime == o->m_fStartTime && m_fEndTime == o->m_fEndTime)
         return true;
-    if ((data && !o->data) || (!data && o->data))
+    if ((m_spData && !o->m_spData) || (!m_spData && o->m_spData))
         return false;
-    if (data && !data->IsEqual(o->data))
+    if (m_spData && !m_spData->IsEqual(o->m_spData))
         return false;
-    if ((basis && !o->basis) || (!basis && o->basis))
+    if ((m_spBasisData && !o->m_spBasisData) || (!m_spBasisData && o->m_spBasisData))
         return false;
-    if (basis && !basis->IsEqual(o->basis))
+    if (m_spBasisData && !m_spBasisData->IsEqual(o->m_spBasisData))
         return false;
     return false;
 }

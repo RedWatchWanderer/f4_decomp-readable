@@ -252,7 +252,7 @@ namespace BGSCharacterTint
 
 struct FaceRelatedData
 {
-    BGSCharacterTint::Template::Groups* pTintGroups;
+    BGSCharacterTint::Template::Groups* pTintingTemplate;
 };
 
 class TESRace : public TESForm
@@ -570,22 +570,22 @@ struct CrimeGoldStruct
 
 struct StolenItemValueStruct
 {
-    StolenItemValueStruct() : iStolenValueNoCrime(0), iStolenValueCrime(0) {}
-    int iStolenValueNoCrime;
-    int iStolenValueCrime;
+    StolenItemValueStruct() : iStolenItemValueNoCrime(0), iStolenItemValueCrime(0) {}
+    int iStolenItemValueNoCrime;
+    int iStolenItemValueCrime;
 };
 
 struct FriendshipFactionsStruct
 {
 
-    unsigned short usFriendCounts[4];
+    unsigned short iFriendCountArray[4];
 };
 
 struct SayOnceTimeStampStruct
 {
-    SayOnceTimeStampStruct() : uiTimeStamp(0), fExpiration(0) {}
-    unsigned int uiTimeStamp;
-    float fExpiration;
+    SayOnceTimeStampStruct() : uiDate(0), fHour(0) {}
+    unsigned int uiDate;
+    float fHour;
 };
 
 // Q14: the const TESFaction* instances of SetAt are declared only, so their calls stay out of line
@@ -645,19 +645,19 @@ public:
     void BroadcastEvent();
 
     ActorHandle Value;   // 0x08
-    bool bHasValue;      // 0x0c
-    BSSpinLock Lock;     // 0x10
+    bool OptionalValue_hasValue;      // 0x0c
+    BSSpinLock DataLock;     // 0x10
 
-    bool IsValue(const ActorHandle& aValue) const { return bHasValue && Value == aValue; }
+    bool IsValue(const ActorHandle& aValue) const { return OptionalValue_hasValue && Value == aValue; }
 
     bool SetValueIfDifferent(const ActorHandle& aValue)
     {
-        SpinLockGuard guard(Lock);
+        SpinLockGuard guard(DataLock);
         bool bDifferent = !IsValue(aValue);
         if (bDifferent) {
             Value = aValue;
-            if (!bHasValue)
-                bHasValue = true;
+            if (!OptionalValue_hasValue)
+                OptionalValue_hasValue = true;
         }
         if (bDifferent)
             BroadcastEvent();
@@ -829,7 +829,7 @@ public:
     struct PlayerActionObject
     {
         float fTimer;
-        ObjectRefHandle hRef;
+        ObjectRefHandle hRefObj;
         int eNext;
     };
 
@@ -1027,33 +1027,33 @@ public:
     int aeAnimationObjectAction;   // 0xce4
     int eGrabType;   // 0xce8
     ActorHandle hAssumedIdentity;   // 0xcec
-    unsigned char ucByte_cf0;   // 0xcf0
-    unsigned char ucByte_cf1;   // 0xcf1
-    unsigned char ucByte_cf2;   // 0xcf2
-    Crime* pCurrentCrime;   // 0xcf8
-    BGSCharacterTint::Entries* pTintingEntries;   // 0xd00
-    BGSTextureSet* pTextureSet;   // 0xd08
+    unsigned char cMurder;   // 0xcf0
+    unsigned char _PerkCount;   // 0xcf1
+    unsigned char byCharGenFlag;   // 0xcf2
+    Crime* pResistArrestCrime;   // 0xcf8
+    BGSCharacterTint::Entries* pTintingData;   // 0xd00
+    BGSTextureSet* pComplexion;   // 0xd08
     TESRace* pCharGenRace;   // 0xd10
     unsigned char pad_0d18[0x10];
-    TESObjectREFR* pRef_d28;   // 0xd28
+    TESObjectREFR* pCommandTarget;   // 0xd28
     unsigned char pad_0d30[0x18];
-    unsigned int uiValue_d48;   // 0xd48
-    unsigned int uiValue_d4c;   // 0xd4c
-    unsigned int uiValue_d50;   // 0xd50
-    unsigned int uiValue_d54;   // 0xd54
+    unsigned int fVATSCriticalCharge;   // 0xd48
+    unsigned int uiVATSCriticalCount;   // 0xd4c
+    unsigned int uiMaxVATSCriticalCount;   // 0xd50
+    unsigned int fTimeBlendingOutFirstPersonOffset;   // 0xd54
     unsigned char pad_0d58[0x10];
-    ObjectRefHandle hRef_d68;   // 0xd68
-    ActorHandle hActor_d6c;   // 0xd6c
-    BGSScene* pScene;   // 0xd70
-    ActorHandle hActor_d78;   // 0xd78
-    TESObjectREFR* pInventoryRef;   // 0xd80
+    ObjectRefHandle hWorkstationBeingLeft;   // 0xd68
+    ActorHandle hActorLeavingWorkstation;   // 0xd6c
+    BGSScene* pAllowDialogueCameraScene;   // 0xd70
+    ActorHandle hHelloActor;   // 0xd78
+    TESObjectREFR* pWeaponAmmoRef;   // 0xd80
     unsigned char pad_0d88[0x18];
-    TESObjectWEAP* pWeapon_da0;   // 0xda0
+    TESObjectWEAP* pLastUsedThrownWeapon;   // 0xda0
     unsigned char pad_0da8[0x8];
-    BSTArray<ExpiringRef, BSTArrayHeapAllocator> ExpiringRefs;   // 0xdb0
+    BSTArray<ExpiringRef, BSTArrayHeapAllocator> LockedTerminalsA;   // 0xdb0
     unsigned char pad_0dc8[0x2c];
-    unsigned char ucByte_df4;   // 0xdf4
-    unsigned int uiValue_df8;   // 0xdf8
+    unsigned char eQueuedSwitch;   // 0xdf4
+    unsigned int CharGenHUDMode;   // 0xdf8
     bool bFlagC0 : 1;   // 0xdfc
     bool bFlagC1 : 1;
     bool bFlagC2 : 1;
@@ -1127,7 +1127,7 @@ void PlayerCharacter::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     bFlagD4 = btemp;
     apLoadGameBuffer->LoadDataEndian(&fGreetTimer, 4, 4);
     apLoadGameBuffer->LoadDataEndian(&ihourstosleep, 4, 4);
-    apLoadGameBuffer->LoadDataEndian(&ucByte_cf0, 1, 1);
+    apLoadGameBuffer->LoadDataEndian(&cMurder, 1, 1);
     apLoadGameBuffer->LoadDataEndian(&iAmountStolenSold, 4, 4);
     apLoadGameBuffer->LoadDataEndian(&btemp, 1, 1);
     bFlagD5 = btemp;
@@ -1149,7 +1149,7 @@ void PlayerCharacter::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     apLoadGameBuffer->LoadDataEndian(&uiSkillTrainingsThisLevel, 4, 4);
     apLoadGameBuffer->LoadDataEndian(&btemp, 1, 1);
     bFlagD2 = btemp;
-    apLoadGameBuffer->LoadDataEndian(&ucByte_cf2, 1, 1);
+    apLoadGameBuffer->LoadDataEndian(&byCharGenFlag, 1, 1);
     apLoadGameBuffer->LoadDataEndian(&iTotalPlayingTime, 8, 8);
     apLoadGameBuffer->LoadDataEndian(&btemp, 1, 1);
     bFlagE3 = btemp;
@@ -1213,7 +1213,7 @@ void PlayerCharacter::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         if (eaction >= PLAYER_ACTION_NONE && eaction <= PLAYER_ACTION_ACTOR_COLLISION) {
             PlayerActionObject& actionObject = PlayerActionObjectsA[eaction];
             apLoadGameBuffer->LoadDataEndian(&actionObject.fTimer, 4, 4);
-            actionObject.hRef = GetRefHandle(LoadFormPointer<TESObjectREFR>(apLoadGameBuffer));
+            actionObject.hRefObj = GetRefHandle(LoadFormPointer<TESObjectREFR>(apLoadGameBuffer));
             if (eprevAction == 15)
                 eMostRecentAction = eaction;
             else
@@ -1291,8 +1291,8 @@ void PlayerCharacter::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         StolenItemValueStruct stolenitemData;
         const TESFaction* pfaction = LoadFormPointer<TESFaction>(apLoadGameBuffer);
         const TESFaction* pkey = pfaction;   // Q14: the key copy is stored as soon as the faction is loaded
-        apLoadGameBuffer->LoadDataEndian(&stolenitemData.iStolenValueNoCrime, 4, 4);
-        apLoadGameBuffer->LoadDataEndian(&stolenitemData.iStolenValueCrime, 4, 4);
+        apLoadGameBuffer->LoadDataEndian(&stolenitemData.iStolenItemValueNoCrime, 4, 4);
+        apLoadGameBuffer->LoadDataEndian(&stolenitemData.iStolenItemValueCrime, 4, 4);
         StolenItemValueMap.Table.InsertHashed(pkey, BSTScatterTableDefaultHashPolicy<const TESFaction*>()(pfaction), stolenitemData);
     }
 
@@ -1303,7 +1303,7 @@ void PlayerCharacter::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     apLoadGameBuffer->LoadDataEndian(&ccrimeType, 1, 1);
     if (ccrimeType != -1) {
         apLoadGameBuffer->LoadDataEndian(&icrimeIndex, 2, 2);
-        pCurrentCrime = BSTSingletonSDMBase_pinstanceS_ProcessLists->GetCrimeByIndex(static_cast<PackageNS::CRIME_TYPE>(ccrimeType), icrimeIndex);
+        pResistArrestCrime = BSTSingletonSDMBase_pinstanceS_ProcessLists->GetCrimeByIndex(static_cast<PackageNS::CRIME_TYPE>(ccrimeType), icrimeIndex);
     }
     pCachedWorldspace = LoadFormPointer<TESWorldSpace>(apLoadGameBuffer);
     apLoadGameBuffer->LoadDataEndian(&ExteriorPosition, 12, 4);
@@ -1332,8 +1332,8 @@ void PlayerCharacter::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     unsigned int uisize = 0;
     apLoadGameBuffer->LoadDataEndian(&uisize, 4, 4);
     TESRace* pTintRace = pCharGenRace;   // Q14: a local race pointer indexed twice; it loads the race into rcx as the game does
-    pTintingEntries->LoadGame(pTintRace->pFaceRelatedData[iSex] ? pTintRace->pFaceRelatedData[iSex]->pTintGroups : nullptr, apLoadGameBuffer, uisize);
-    pTextureSet = LoadFormPointer<BGSTextureSet>(apLoadGameBuffer);
+    pTintingData->LoadGame(pTintRace->pFaceRelatedData[iSex] ? pTintRace->pFaceRelatedData[iSex]->pTintingTemplate : nullptr, apLoadGameBuffer, uisize);
+    pComplexion = LoadFormPointer<BGSTextureSet>(apLoadGameBuffer);
     apLoadGameBuffer->LoadDataEndian(&iJailSentence, 4, 4);
     pCurrentPrisonFaction = LoadFormPointer<TESFaction>(apLoadGameBuffer);
 
@@ -1343,7 +1343,7 @@ void PlayerCharacter::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         const TESFaction* pfaction = LoadFormPointer<TESFaction>(apLoadGameBuffer);
         const TESFaction* pkey = pfaction;   // Q14: the key copy is stored as soon as the faction is loaded
         for (int j = 0; j < 4; ++j)
-            apLoadGameBuffer->LoadDataEndian(&ownerfactionData.usFriendCounts[j], 2, 2);
+            apLoadGameBuffer->LoadDataEndian(&ownerfactionData.iFriendCountArray[j], 2, 2);
         FactionOwnerFriendsMap.Table.InsertHashed(pkey, BSTScatterTableDefaultHashPolicy<const TESFaction*>()(pfaction), ownerfactionData);
     }
 
@@ -1359,15 +1359,15 @@ void PlayerCharacter::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     LastOneHandItemArray.SetSize(uiitems);
     for (unsigned int i = 0; i < uiitems; ++i)
         static_cast<EquippedItem*>(LastOneHandItemArray.data)[i].LoadGame(apLoadGameBuffer);
-    apLoadGameBuffer->LoadDataEndian(&ucByte_cf1, 1, 1);
+    apLoadGameBuffer->LoadDataEndian(&_PerkCount, 1, 1);
 
     unsigned int uisayonce = apLoadGameBuffer->LoadVariableSizedValue();
     for (unsigned int i = 0; i < uisayonce; ++i) {
         SayOnceTimeStampStruct sayoncetimestampData;
         unsigned int uiinfoID;
         apLoadGameBuffer->LoadFormID(uiinfoID);
-        apLoadGameBuffer->LoadDataEndian(&sayoncetimestampData.uiTimeStamp, 4, 4);
-        apLoadGameBuffer->LoadDataEndian(&sayoncetimestampData.fExpiration, 4, 4);
+        apLoadGameBuffer->LoadDataEndian(&sayoncetimestampData.uiDate, 4, 4);
+        apLoadGameBuffer->LoadDataEndian(&sayoncetimestampData.fHour, 4, 4);
         CurrentSayOnceInfosMap.Table.InsertKeyRef(uiinfoID, sayoncetimestampData);
     }
 
@@ -1402,10 +1402,10 @@ void PlayerCharacter::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         apLoadGameBuffer->LoadDataEndian(&b, 1, 1);
         bFlagH2 = b;
     }
-    apLoadGameBuffer->LoadDataEndian(&uiValue_d48, 4, 4);
-    apLoadGameBuffer->LoadDataEndian(&uiValue_d4c, 4, 4);
+    apLoadGameBuffer->LoadDataEndian(&fVATSCriticalCharge, 4, 4);
+    apLoadGameBuffer->LoadDataEndian(&uiVATSCriticalCount, 4, 4);
     if (apLoadGameBuffer->GetVersion() >= 10)
-        apLoadGameBuffer->LoadDataEndian(&uiValue_d50, 4, 4);
+        apLoadGameBuffer->LoadDataEndian(&uiMaxVATSCriticalCount, 4, 4);
 
     apLoadGameBuffer->LoadDataEndian(&uisize, 4, 4);
     BSTArrayReserve(RumorTopicInfoList, uisize);
@@ -1421,13 +1421,13 @@ void PlayerCharacter::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         apLoadGameBuffer->LoadDataEndian(&b, 1, 1);
         bFlagH4 = b;
     }
-    apLoadGameBuffer->LoadDataEndian(&uiValue_d54, 4, 4);
+    apLoadGameBuffer->LoadDataEndian(&fTimeBlendingOutFirstPersonOffset, 4, 4);
     {
         bool b;
         apLoadGameBuffer->LoadDataEndian(&b, 1, 1);
         bFlagH5 = b;
     }
-    pRef_d28 = LoadFormPointer<TESObjectREFR>(apLoadGameBuffer);
+    pCommandTarget = LoadFormPointer<TESObjectREFR>(apLoadGameBuffer);
     if (apLoadGameBuffer->GetVersion() < 57) {
         bool bignore;
         apLoadGameBuffer->LoadDataEndian(&bignore, 1, 1);
@@ -1443,13 +1443,13 @@ void PlayerCharacter::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         apLoadGameBuffer->LoadDataEndian(&b, 1, 1);
         bStartPipboyLight = b;
     }
-    pScene = LoadFormPointer<BGSScene>(apLoadGameBuffer);
-    hActor_d6c = GetActorHandle(LoadFormPointer<Actor>(apLoadGameBuffer));
-    hRef_d68 = GetRefHandle(LoadFormPointer<TESObjectREFR>(apLoadGameBuffer));
+    pAllowDialogueCameraScene = LoadFormPointer<BGSScene>(apLoadGameBuffer);
+    hActorLeavingWorkstation = GetActorHandle(LoadFormPointer<Actor>(apLoadGameBuffer));
+    hWorkstationBeingLeft = GetRefHandle(LoadFormPointer<TESObjectREFR>(apLoadGameBuffer));
     hLoopingActivateRef = GetRefHandle(LoadFormPointer<TESObjectREFR>(apLoadGameBuffer));
-    hActor_d78 = GetActorHandle(LoadFormPointer<Actor>(apLoadGameBuffer));
+    hHelloActor = GetActorHandle(LoadFormPointer<Actor>(apLoadGameBuffer));
     if (apLoadGameBuffer->GetVersion() < 46 || apLoadGameBuffer->GetVersion() >= 49)
-        TESObjectREFR_LoadInventory(pInventoryRef, apLoadGameBuffer);
+        TESObjectREFR_LoadInventory(pWeaponAmmoRef, apLoadGameBuffer);
     {
         bool b;
         apLoadGameBuffer->LoadDataEndian(&b, 1, 1);
@@ -1475,8 +1475,8 @@ void PlayerCharacter::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         SayOnceTimeStampStruct data;
         unsigned int uiinfoID;
         apLoadGameBuffer->LoadFormID(uiinfoID);
-        apLoadGameBuffer->LoadDataEndian(&data.uiTimeStamp, 4, 4);
-        apLoadGameBuffer->LoadDataEndian(&data.fExpiration, 4, 4);
+        apLoadGameBuffer->LoadDataEndian(&data.uiDate, 4, 4);
+        apLoadGameBuffer->LoadDataEndian(&data.fHour, 4, 4);
         CurrentSpeechRepeatMap.Table.InsertKeyRef(uiinfoID, data);
     }
 
@@ -1491,7 +1491,7 @@ void PlayerCharacter::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         } else {
             float fexpirationMark;
             apLoadGameBuffer->LoadDataEndian(&fexpirationMark, 4, 4);
-            BSTArrayAdd(ExpiringRefs, ExpiringRef(hRef, fexpirationMark));
+            BSTArrayAdd(LockedTerminalsA, ExpiringRef(hRef, fexpirationMark));
         }
     }
 
@@ -1499,7 +1499,7 @@ void PlayerCharacter::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     hlastUsedPA = GetRefHandle(LoadFormPointer<TESObjectREFR>(apLoadGameBuffer));
     SetLastUsedPowerArmor(hlastUsedPA);
     if (apLoadGameBuffer->GetVersion() >= 31)
-        pWeapon_da0 = LoadFormPointer<TESObjectWEAP>(apLoadGameBuffer);
+        pLastUsedThrownWeapon = LoadFormPointer<TESObjectWEAP>(apLoadGameBuffer);
     {
         bool b;
         apLoadGameBuffer->LoadDataEndian(&b, 1, 1);
@@ -1513,14 +1513,14 @@ void PlayerCharacter::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     if (apLoadGameBuffer->GetVersion() >= 33) {
         unsigned char c;
         apLoadGameBuffer->LoadDataEndian(&c, 1, 1);
-        ucByte_df4 = c;
+        eQueuedSwitch = c;
     }
     if (apLoadGameBuffer->GetVersion() >= 47 && apLoadGameBuffer->GetVersion() < 57) {
         float fignore;
         apLoadGameBuffer->LoadDataEndian(&fignore, 4, 4);
     }
     if (apLoadGameBuffer->GetVersion() >= 50) {
-        apLoadGameBuffer->LoadDataEndian(&uiValue_df8, 4, 4);
+        apLoadGameBuffer->LoadDataEndian(&CharGenHUDMode, 4, 4);
         bool b;
         apLoadGameBuffer->LoadDataEndian(&b, 1, 1);
         bFlagC0 = b;

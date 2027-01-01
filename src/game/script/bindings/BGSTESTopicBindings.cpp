@@ -10,23 +10,23 @@
 #include "shared/Sink.h"
 
 // @f4 0x14144e9b0  game/script/bindings/BGSTESTopicBindings.cpp:25
-struct Data { unsigned char unknown[0x20]; unsigned flags; };
-struct Owner { unsigned char unknown[0x38]; Data* data; };
+struct Data { unsigned char unknown[0x20]; unsigned uiFlags; };
+struct Owner { unsigned char unknown[0x38]; Data* pOwnerBranch; };
 
 void GameScript_mem_Topic_Add(void*, void*, Owner* self)
 {
-    self->data->flags |= 1;
+    self->pOwnerBranch->uiFlags |= 1;
 }
 
 // @f4 0x14144e9c0  game/script/bindings/BGSTESTopicBindings.cpp:35
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 78 as "Topic".  src: STRING "Topic"
 void GameScript_BindTESTopicTypeToScript(Holder* holder)
 {
-    holder->sink->Report(78, "Topic");
+    holder->pPtr->Report(78, "Topic");
 }
 
 // @f4 0x14144eae0  bsscript/bsscriptnativefunctionimpl.inl:56
@@ -59,7 +59,7 @@ struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
-	TypeInfo kReturn;
+	TypeInfo kRetType;
 	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
@@ -72,7 +72,7 @@ NativeFunction* BSScript_NativeFunction0_TESTopic_void_ctor(NativeFunction* apTh
 	apThis->vptr = BSScript_NativeFunction0_TESTopic_void_vftable;
 	{
 		ContextScope kScope(0x12);
-		apThis->kReturn = TypeInfo(0);
+		apThis->kRetType = TypeInfo(0);
 	}
 	return apThis;
 }
@@ -119,10 +119,10 @@ public:
 
     union D
     {
-        D() : complexTypeInfo(0) {}
+        D() : uData(0) {}
 
         uint32_t rawType;
-        void* complexTypeInfo;
+        void* uData;
     } data;
 };
 
@@ -133,25 +133,25 @@ void BSScript_Variable_Cleanup(Variable* variable);                          // 
 class Variable
 {
 public:
-    Variable() : varType(0) { value.p = 0; }
-    Variable(const Variable& source) : varType(0) { value.p = 0; BSScript_Variable_Assign(this, &source); }
+    Variable() : VarType(0) { uiValue.p = 0; }
+    Variable(const Variable& source) : VarType(0) { uiValue.p = 0; BSScript_Variable_Assign(this, &source); }
     ~Variable() { BSScript_Variable_Cleanup(this); }
 
     void Swap(Variable& other)
     {
-        TypeInfo type = varType;
-        varType = other.varType;
-        other.varType = type;
-        void* p = value.p;
-        value.p = other.value.p;
-        other.value.p = p;
+        TypeInfo type = VarType;
+        VarType = other.VarType;
+        other.VarType = type;
+        void* p = uiValue.p;
+        uiValue.p = other.uiValue.p;
+        other.uiValue.p = p;
     }
 
-    TypeInfo varType;
+    TypeInfo VarType;
     union
     {
         void* p;
-    } value;
+    } uiValue;
 };
 
 extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;   // guard bit of the empty value
@@ -192,13 +192,13 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESTopic(ItemSource* arSelf, 
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
 bool BSScript_NativeFunction0_TESTopic_void_HasStub(Attached12ed* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 
 // @f4 0x14144ecc0  bsscript/bsscripttypetraits.h:94
@@ -218,14 +218,14 @@ class Stack;
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
+    Stack* rkParent;
+    StackFrame* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
+    uint32_t uiIP;
+    uint64_t kSelf_VarType;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 // A native Papyrus function with 0 arguments.  src: RTTI (BSScript::NativeFunction0<Base, R>)
@@ -239,15 +239,15 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    Callback callback;
+    uint64_t sDocString;
+    Callback pStub;
 };
 
 }  // namespace BSScript
@@ -263,8 +263,8 @@ template <class Base, class R>
 bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                    Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_TESTopic(arSelf, callback, arVM, auiStackID, arRetVal);
+    BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_TESTopic(arSelf, pStub, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<TESTopic, void>::MarshallAndDispatch(

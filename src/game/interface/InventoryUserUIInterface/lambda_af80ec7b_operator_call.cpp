@@ -22,15 +22,15 @@ public:
     class Stack {
     public:
         virtual ~Stack();
-        uint32_t refCount;
-        Stack* next;
-        BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> extra;
+        uint32_t uiRefCount;
+        Stack* spNextStack;
+        BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtra;
     };
 
     const Stack* GetStackAt(uint32_t index) const;
 
-    const TESBoundObject* object;
-    Stack* stack;
+    const TESBoundObject* pObject;
+    Stack* spStackData;
 };
 
 // src: PC_PDB_2019, allocator symbols and inline storage layout
@@ -97,8 +97,8 @@ void BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_ctor_HUDQuickContainer
 
 // src: Reasoned name from the tuple of a representative stack and its indices
 struct StackGroup {
-    const BGSInventoryItem::Stack* stack;
-    StackIndexArray indices;
+    const BGSInventoryItem::Stack* First;
+    StackIndexArray Second;
 };
 
 typedef BSTArray<StackGroup, BSScrapArrayAllocator> StackGroups;
@@ -134,8 +134,8 @@ __declspec(nothrow) inline void AppendStackGroup(StackGroups& groups, const Stac
     if (slot != UINT32_MAX) {
         StackGroup* destination = static_cast<StackGroup*>(groups.QBuffer()) + slot;
         if (destination) {
-            destination->stack = entry.stack;
-            BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_ctor_HUDQuickContainerDataModel(&destination->indices, entry.indices);
+            destination->First = entry.First;
+            BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_ctor_HUDQuickContainerDataModel(&destination->Second, entry.Second);
         }
     }
 }
@@ -173,9 +173,9 @@ namespace InventoryUserUIUtils {
 
 // src: Reasoned names for the partial update inputs
 struct PartialUpdateContext {
-    const PartialUpdateObjects* objects;
-    const bool* shouldUpdateWeapons;
-    const bool* shouldUpdateArmor;
+    const PartialUpdateObjects* arUpdateItemsA;
+    const bool* shouldUpdateWeaponData;
+    const bool* shouldUpdateArmorData;
 };
 
 // src: PC_PDB_2019, inventory stack iteration result
@@ -187,10 +187,10 @@ namespace BSContainer {
 struct lambda_af80ec7b665694b9764561e6f8b32104 {
     BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack& arStack) const;
 
-    StackGroups* groups;
-    uint16_t* stackIndex;
-    const PartialUpdateContext* update;
-    const BGSInventoryItem* item;
+    StackGroups* processedStacksA;
+    uint16_t* uistackID;
+    const PartialUpdateContext* arValidationFunc;
+    const BGSInventoryItem* arItem;
 };
 
 // src: PC_PDB_2019 0x140af4600
@@ -198,27 +198,27 @@ BSContainer::ForEachResult lambda_af80ec7b665694b9764561e6f8b32104::operator()(
     const BGSInventoryItem::Stack& arStack) const
 {
     bool found = false;
-    for (StackGroup& entry : *groups) {
-        if (!arStack.extra.pPtr->CompareListForUI(*entry.stack->extra)) {
-            entry.indices.Add(*stackIndex);
+    for (StackGroup& entry : *processedStacksA) {
+        if (!arStack.spExtra.pPtr->CompareListForUI(*entry.First->spExtra)) {
+            entry.Second.Add(*uistackID);
             found = true;
         }
     }
 
     if (!found) {
-        const BGSInventoryItem& rItem = *item;
-        const uint32_t index = *stackIndex;
-        if (InventoryUserUIUtils::ShouldPerformPartialUpdate(rItem.object, *update->objects,
-                *update->shouldUpdateWeapons, *update->shouldUpdateArmor)
-            && rItem.object && rItem.stack
+        const BGSInventoryItem& rItem = *arItem;
+        const uint32_t index = *uistackID;
+        if (InventoryUserUIUtils::ShouldPerformPartialUpdate(rItem.pObject, *arValidationFunc->arUpdateItemsA,
+                *arValidationFunc->shouldUpdateWeaponData, *arValidationFunc->shouldUpdateArmorData)
+            && rItem.pObject && rItem.spStackData
             && InventoryUserUIUtils::IsValidItem(rItem, rItem.GetStackAt(index))) {
             StackGroup newEntryInfo;
-            newEntryInfo.stack = &arStack;
-            newEntryInfo.indices.Add(*stackIndex);
-            AppendStackGroup(*groups, newEntryInfo);
+            newEntryInfo.First = &arStack;
+            newEntryInfo.Second.Add(*uistackID);
+            AppendStackGroup(*processedStacksA, newEntryInfo);
         }
     }
 
-    ++*stackIndex;
+    ++*uistackID;
     return BSContainer::kContinue;
 }

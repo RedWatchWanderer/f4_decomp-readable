@@ -23,7 +23,7 @@ class hclBufferDefinition : public hkReferencedObject {
     int m_subType;
     unsigned m_numVertices;
     unsigned m_numTriangles;
-    unsigned m_layoutSlots[4];
+    unsigned m_bufferLayout_m_elementsLayout[4];
     unsigned m_layoutFlags[4];
     virtual hkBool checkBufferValidity(const hclBuffer *buffer) const;
 };

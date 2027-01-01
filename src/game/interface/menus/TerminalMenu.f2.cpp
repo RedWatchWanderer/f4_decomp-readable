@@ -11,7 +11,7 @@ namespace ns_TerminalMenu_HandleEvent {
 class BSFixedString
 {
 public:
-    const char* text;
+    const char* pData;
 };
 
 
@@ -32,7 +32,7 @@ public:
 
 struct StringHolder
 {
-    const char* text;
+    const char* pData;
 };
 
 struct Info
@@ -77,7 +77,7 @@ void TerminalMenu::HandleEvent(const ButtonEvent* apEvent)
 
     Info* info = (Info*)apEvent;
     StringHolder* holder = info->QUserEvent();
-    if (holder->text == UserEvents_QCancel_CancelStr.text &&
+    if (holder->pData == UserEvents_QCancel_CancelStr.pData &&
         0.0f != info->unk38 &&
         0.0f == info->unk3c)
     {
@@ -91,7 +91,7 @@ void TerminalMenu::HandleEvent(const ButtonEvent* apEvent)
     {
         if (0.0f > info->unk3c)
             goto retry;
-        if (info->strUserEvent_pData == UserEvents_QPipboy()->text)
+        if (info->strUserEvent_pData == UserEvents_QPipboy()->pData)
             goto finish;
     }
     else
@@ -101,7 +101,7 @@ void TerminalMenu::HandleEvent(const ButtonEvent* apEvent)
 
 retry:
     InitCancel();
-    if (info->strUserEvent_pData != UserEvents_QCancel_CancelStr.text)
+    if (info->strUserEvent_pData != UserEvents_QCancel_CancelStr.pData)
         return;
     if (0.0f == info->unk38)
         return;

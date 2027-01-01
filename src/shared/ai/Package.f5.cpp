@@ -60,13 +60,13 @@ class TESObjectREFR {
 public:
     RefVTable *vtable;
     char formData[18];
-    unsigned char formType;
+    unsigned char cFormType;
     NiRefObject handleRefObject;
     char refData[0xb8-0x30];
     TESObjectCELL *pParentCell;
-    char transform[16];
+    char data_Angle[16];
     NiPoint3 location;
-    TESBoundObject *pBaseObject;
+    TESBoundObject *data_pObjectReference;
 };
 class Actor : public TESObjectREFR {
 public:
@@ -79,13 +79,13 @@ class TESObjectCELL : public CellData {};
 template<int,int> class BSUntypedPointerHandle {};
 template<class T,class U> class BSPointerHandle {
 public:
-    unsigned value;
-    BSPointerHandle(const BSPointerHandle &h) : value(h.value) {}
+    unsigned iBits;
+    BSPointerHandle(const BSPointerHandle &h) : iBits(h.iBits) {}
     class Pointer {
     public:
-        T *ptr;
-        Pointer() : ptr(0) {}
-        ~Pointer() { if (ptr) ptr->handleRefObject.release(); }
+        T *m_pObject;
+        Pointer() : m_pObject(0) {}
+        ~Pointer() { if (m_pObject) m_pObject->handleRefObject.release(); }
     };
     Pointer get() const;
 };
@@ -94,7 +94,7 @@ class AIProcess { public: RefHandle GetOccupiedFurniture() const throw(); };
 class TESPackage {
 public:
     char formData[0x1c];
-    unsigned char packType;
+    unsigned char PackData_cPackType;
     const NiPoint3 GetSecondLocationCoord(Actor *) throw();
     virtual bool IsActorAtSecondLocation(Actor *,Actor *,bool,float,bool);
 };
@@ -125,7 +125,7 @@ extern float fAIDistanceRadiusMinLocation_uValue_str;
 bool TESPackage::IsActorAtSecondLocation(Actor *apMobileObject, Actor *apPackageowner,
                                           bool bignoredistance,float afOtherRadius,bool bInfurniture) {
     if (!apMobileObject) return false;
-    Actor *actor = apMobileObject->formType == 65 ? apMobileObject : 0;
+    Actor *actor = apMobileObject->cFormType == 65 ? apMobileObject : 0;
     PackageLocation *loc = TESPackage_GetPackageSecondLocation(this);
     if (!loc) return true;
     if (PackageLocation_GetLocType(loc)==PLT_EDITORLOC && !Actor_HasEditorLocation(apPackageowner)) return true;
@@ -155,17 +155,17 @@ bool TESPackage::IsActorAtSecondLocation(Actor *apMobileObject, Actor *apPackage
                 if (!Actor_GetProcessLevel(apPackageowner)) loccoord=AIProcess_GetFurnitureEntryPosition(apPackageowner->currentProcess);
                 radius=20;
                 fixedRadius=true;
-            } else if (ref->pBaseObject->vtable->IsHeadingMarker(ref->pBaseObject) || ref->pBaseObject == pXMarker) {
+            } else if (ref->data_pObjectReference->vtable->IsHeadingMarker(ref->data_pObjectReference) || ref->data_pObjectReference == pXMarker) {
                 radius=20;
                 fixedRadius=true;
-            } else if (Actor *target=ref->formType==65 ? static_cast<Actor *>(ref) : 0) {
+            } else if (Actor *target=ref->cFormType==65 ? static_cast<Actor *>(ref) : 0) {
                 if (target->state.GetSitSleepState()==SIT_SLEEP_IS_SLEEPING) {
                     radius=90;
                     fixedRadius=true;
                 } else radius=static_cast<int>(TESObjectREFR_GetModelBoundSize(ref))+20;
             } else {
                 radius=static_cast<int>(TESObjectREFR_GetModelBoundSize(ref));
-                int type = ref->pBaseObject->cFormType;
+                int type = ref->data_pObjectReference->cFormType;
                 switch (type) {
                 case 27: case 31: case 36: case 37: break;
                 default: radius+=20;
@@ -176,11 +176,11 @@ bool TESPackage::IsActorAtSecondLocation(Actor *apMobileObject, Actor *apPackage
     }
     float distance=radius ? static_cast<float>(radius) : fAIDistanceRadiusMinLocation_uValue_str;
     bool result=false;
-    if (packType==5 && actorCell && fabsf(apMobileObject->location.z - GetSecondLocationCoord(apPackageowner).z)>100.0f) return false;
+    if (PackData_cPackType==5 && actorCell && fabsf(apMobileObject->location.z - GetSecondLocationCoord(apPackageowner).z)>100.0f) return false;
     if (checkFurniture && ref && TESObjectREFR_IsFurniture(ref) && apMobileObject->currentProcess) {
         if (actor) {
             int state=actor->state.GetSitSleepState();
-            if ((state==3 || state==7) && actor->currentProcess->GetOccupiedFurniture().get().ptr==ref) result=true;
+            if ((state==3 || state==7) && actor->currentProcess->GetOccupiedFurniture().get().m_pObject==ref) result=true;
         }
     } else if (apMobileObject->vtable->IsAtPoint(apMobileObject,loccoord,distance,!fixedRadius,true)) result=true;
     return result;
@@ -249,13 +249,13 @@ class TESObjectCELL : public TESForm
 {
 public:
     // src: reasoned name (bit 0 of the cell flags marks an interior cell)
-    bool IsInterior() const { return (cellFlags & 1) != 0; }
+    bool IsInterior() const { return (sCellFlags & 1) != 0; }
 
     void* fullNameComponent;    // 20  TESFullName (its virtual table pointer)
-    void* fullName;             // 28  TESFullName (its string)
-    uint64_t unk30;             // 30
-    uint64_t unk38;             // 38
-    uint16_t cellFlags;         // 40
+    void* strFullName;             // 28  TESFullName (its string)
+    uint64_t GrassCreateLock;             // 30
+    uint64_t GrassTaskLock;             // 38
+    uint16_t sCellFlags;         // 40
 };
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
@@ -311,7 +311,7 @@ public:
     void* keywordFormBase;                  // 50  IKeywordFormBase
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
+    uint64_t mLock;                         // 60
     uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78

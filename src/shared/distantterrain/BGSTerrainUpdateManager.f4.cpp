@@ -7,8 +7,8 @@
 // @f4 0x1407c8ee0  shared/distantterrain/BGSTerrainUpdateManager.cpp:566
 namespace ns_BGSQueuedObjectDowngrade_ctor {
 
-struct BlockHandle { BlockHandle() : p(0) {} void* p; };
-int BGSBtoDB_Request(BlockHandle& h, BGSTerrainNode* n, int level, short x, short y);
+struct BSResource_RHandleType { BSResource_RHandleType() : pEntry(0) {} void* pEntry; };
+int BGSBtoDB_Request(BSResource_RHandleType& h, BGSTerrainNode* n, int level, short x, short y);
 
 class BGSQueuedTerrainUpdate
 {
@@ -29,7 +29,7 @@ public:
     virtual ~BGSQueuedObjectDowngrade();
     virtual void Run();
 
-    BlockHandle NewBlock;   // 0x18
+    BSResource_RHandleType NewBlock;   // 0x18
 };
 
 // src: PC_PDB_2019 0x1407c8ee0
@@ -66,12 +66,12 @@ namespace BSResource {
     template <class T, class A> class Entry {
     public:
         void* pNext;
-        uint32_t uiRefCount;
-        uint32_t uiState;  // +0xc, load state in bits 28-30
+        uint32_t NameID_uiDir;
+        uint32_t Ctrl;  // +0xc, load state in bits 28-30
 
         // States 3 and 4 have the block data available.
         bool IsLoaded() const {
-            uint32_t uiCur = uiState & 0x70000000;
+            uint32_t uiCur = Ctrl & 0x70000000;
             return uiCur == 0x30000000 || uiCur == 0x40000000;
         }
     };
@@ -176,7 +176,7 @@ public:
     TESWorldSpace* pWorld;
     BGSTerrainNode* pRootNode;
     uint32_t unk18;
-    uint32_t uiMaxLOD;  // +0x1c
+    uint32_t iMaxLevel;  // +0x1c
 };
 
 class BGSTerrainNode {
@@ -291,7 +291,7 @@ bool BGSTerrainUpdateManager::RequestObjectExistence(BGSTerrainNode* apNode) {
 
     if (BGSTerrainManager_bLoadScreen) {
         apNode->UnloadDataRecurse(BGSTerrainNode::CT_OBJECTS);
-        for (BGSTerrainNode* pNode = apNode->pParent; pNode && pNode->GetLOD() <= apNode->pManager->uiMaxLOD; pNode = pNode->pParent)
+        for (BGSTerrainNode* pNode = apNode->pParent; pNode && pNode->GetLOD() <= apNode->pManager->iMaxLevel; pNode = pNode->pParent)
             pNode->UnloadData(BGSTerrainNode::CT_OBJECTS);
     }
 

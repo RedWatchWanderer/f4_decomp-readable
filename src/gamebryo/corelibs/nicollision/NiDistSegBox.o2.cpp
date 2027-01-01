@@ -13,7 +13,7 @@ struct Vec3
 struct Shape
 {
     char pad00[0x30];
-    Vec3 origin;          // 0x30
+    Vec3 m_afExtent;          // 0x30
 
     void CaseNoZeros(const Vec3* point, const Vec3* dir, void* a, void* b);
 };
@@ -25,9 +25,9 @@ void Face_NiDistSegBox(Shape* self, uint32_t i, uint32_t j, uint32_t k,
 void Shape::CaseNoZeros(const Vec3* rkPnt, const Vec3* rkDir, void* fLParam, void* rfSqrDistance)
 {
     Vec3 kPmE;
-    kPmE.x = rkPnt->x - origin.x;
-    kPmE.y = rkPnt->y - origin.y;
-    kPmE.z = rkPnt->z - origin.z;
+    kPmE.x = rkPnt->x - m_afExtent.x;
+    kPmE.y = rkPnt->y - m_afExtent.y;
+    kPmE.z = rkPnt->z - m_afExtent.z;
     if (rkDir->y * kPmE.x >= rkDir->x * kPmE.y)
     {
         if (kPmE.x * rkDir->z >= rkDir->x * kPmE.z)

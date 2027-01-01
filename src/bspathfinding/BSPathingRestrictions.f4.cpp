@@ -97,12 +97,12 @@ class BSTSmartPointer {
 public:
     BSTSmartPointer& operator=(T* object)
     {
-        T* old = ptr;
+        T* old = m_pObject;
         if (old != object) {
             if (object) {
                 object->IncRefCount();
             }
-            ptr = object;
+            m_pObject = object;
             if (old) {
                 old->DecRefCount();
             }
@@ -110,9 +110,9 @@ public:
         return *this;
     }
 
-    T* operator->() const { return ptr; }
+    T* operator->() const { return m_pObject; }
 
-    T* ptr;
+    T* m_pObject;
 };
 
 // src: PC_PDB_2019 (class name)

@@ -269,12 +269,12 @@ struct DetectionData
 
     ACTOR_LOS_LOCATION eLOSLocation;   // 0x00
     unsigned char pad_0004[0x60];
-    bool bUseLOS;                      // 0x64
-    bool bHasLOSPoint;                 // 0x65
+    bool bLOS;                      // 0x64
+    bool b360LOS;                 // 0x65
     unsigned char pad_0066[0xe];
-    NiPoint3 kDetectPoint;             // 0x74
-    DetectionLevels kLevels;           // 0x80
-    DETECTION_TYPE eType;              // 0x84
+    NiPoint3 DetectedLocation;             // 0x74
+    DetectionLevels DetectionLevel;           // 0x80
+    DETECTION_TYPE eDetectionType;              // 0x84
 };
 
 class Actor : public TESObjectREFR
@@ -465,9 +465,9 @@ void DetectionManager::RunDetection(ActorKnowledge* apActorKnowledge)
     if (bRunDetection)
         spowner->CalculateDetectionFormula(*sptarget, detectionData);
 
-    spstate->SetDetectionData(detectionData.kLevels, detectionData.eType, detectionData.bUseLOS, detectionData.bHasLOSPoint,
-        detectionData.eLOSLocation, sptarget ? sptarget->data.Location : NiPoint3_ZERO, detectionData.kDetectPoint,
-        detectionData.bHasLOSPoint ? sptarget->CalculateLOSLocation(detectionData.eLOSLocation) : NiPoint3_ZERO);
+    spstate->SetDetectionData(detectionData.DetectionLevel, detectionData.eDetectionType, detectionData.bLOS, detectionData.b360LOS,
+        detectionData.eLOSLocation, sptarget ? sptarget->data.Location : NiPoint3_ZERO, detectionData.DetectedLocation,
+        detectionData.b360LOS ? sptarget->CalculateLOSLocation(detectionData.eLOSLocation) : NiPoint3_ZERO);
     apActorKnowledge->UpdateDetectionState(spstate);
 }
 }   // namespace ns_DetectionManager_RunDetection_ActorKnowledge

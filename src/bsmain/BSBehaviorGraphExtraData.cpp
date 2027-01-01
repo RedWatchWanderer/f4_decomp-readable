@@ -35,20 +35,20 @@ extern "C" void NiStream_LoadFixedString(void* self, void* out);
 
 struct Cls {
     uint8_t unk00[0x18];
-    uint64_t unk18;
+    uint64_t GraphPath;
     uint64_t unk20;
 };
 
 struct Cls_arg {
     uint8_t unk00[0x398];
-    void* unk398;
+    void* m_pkIstr;
 };
 
 extern "C" void BSBehaviorGraphExtraData_LoadBinary(Cls* self, Cls_arg* arStream)
 {
     NiExtraData_LoadBinary(self);
-    NiStream_LoadFixedString(arStream, &self->unk18);
-    void* p = arStream->unk398;
+    NiStream_LoadFixedString(arStream, &self->GraphPath);
+    void* p = arStream->m_pkIstr;
     void** vtbl = *reinterpret_cast<void***>(p);
     uint64_t r = reinterpret_cast<uint64_t(__fastcall*)(void*, void*, uint32_t)>(vtbl[5])(p, &self->unk20, 1);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(p) + 8) += r;
@@ -107,21 +107,21 @@ public:
     virtual void     DoRead();
     virtual uint64_t Write(const void* buffer, uint32_t bytes); // slot 6
 
-    uint64_t absolutePosition; // 0x08
+    uint64_t m_uiAbsoluteCurrentPos; // 0x08
 };
 
 // Writes one value and advances the stream's position.
 template <class T>
 inline void SaveBinary(NiBinaryStream* stream, const T& value)
 {
-    stream->absolutePosition += stream->Write(&value, sizeof(T));
+    stream->m_uiAbsoluteCurrentPos += stream->Write(&value, sizeof(T));
 }
 
 // src: modding community (NiStream: the output stream at 0x3A0)
 struct NiStream
 {
     uint8_t         unk000[0x3A0];
-    NiBinaryStream* output; // 0x3A0
+    NiBinaryStream* m_pkOstr; // 0x3A0
 };
 
 // src: RTTI
@@ -131,8 +131,8 @@ public:
     void LocalSaveBinary(NiStream& stream);
 
     uint8_t unk00[0x18];
-    uint8_t behaviorGraphFile[8]; // 0x18
-    bool    controlsBaseSkeleton; // 0x20
+    uint8_t GraphPath[8]; // 0x18
+    bool    bCtrlBaseSkel; // 0x20
 };
 
 void NiExtraData_SaveBinary(BSBehaviorGraphExtraData* data, NiStream* stream); // NiExtraData::SaveBinary
@@ -142,8 +142,8 @@ void NiStream_SaveFixedString(NiStream* stream, void* str);                     
 void BSBehaviorGraphExtraData::LocalSaveBinary(NiStream& arStream)
 {
     NiExtraData_SaveBinary(this, &arStream);
-    NiStream_SaveFixedString(&arStream, behaviorGraphFile);
-    SaveBinary(arStream.output, controlsBaseSkeleton);
+    NiStream_SaveFixedString(&arStream, GraphPath);
+    SaveBinary(arStream.m_pkOstr, bCtrlBaseSkel);
 }
 }   // namespace ns_BSBehaviorGraphExtraData_SaveBinary
 

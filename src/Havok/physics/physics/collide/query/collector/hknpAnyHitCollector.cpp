@@ -13,9 +13,9 @@ struct hknpCollisionResult;
 struct hknpAnyHitCollector
 {
     uint8_t pad0[0x10];
-    __m128 m10; // +0x10
-    __m128 m20; // +0x20
-    __m128 m30; // +0x30
+    __m128 m_earlyOutThreshold; // +0x10
+    __m128 m_hit_m_position; // +0x20
+    __m128 m_hit_m_normal; // +0x30
     float m_hit_m_fraction; // +0x40
     uint8_t pad44[0x4];
     int m_hit_m_queryBodyInfo_m_bodyId; // +0x48
@@ -37,8 +37,8 @@ struct hknpAnyHitCollector
 
 struct hknpCollisionResult
 {
-    __m128 m0; // +0x0
-    __m128 m10; // +0x10
+    __m128 m_position; // +0x0
+    __m128 m_normal; // +0x10
     float m_fraction; // +0x20
     uint8_t pad24[0x4];
     int m_queryBodyInfo_m_bodyId; // +0x28
@@ -61,8 +61,8 @@ void hknpAnyHitCollector_addHit(hknpAnyHitCollector* apArg1, const hknpCollision
 {
     if (apArg1->m_hit_m_fraction > hit.m_fraction)
     {
-        apArg1->m20 = hit.m0;
-        apArg1->m30 = hit.m10;
+        apArg1->m_hit_m_position = hit.m_position;
+        apArg1->m_hit_m_normal = hit.m_normal;
         (*(int*)&apArg1->m_hit_m_fraction) = (*(int*)&hit.m_fraction);
         apArg1->m_hit_m_queryBodyInfo_m_bodyId = hit.m_queryBodyInfo_m_bodyId;
         apArg1->m_hit_m_queryBodyInfo_m_shapeMaterialId = hit.m_queryBodyInfo_m_shapeMaterialId;
@@ -77,6 +77,6 @@ void hknpAnyHitCollector_addHit(hknpAnyHitCollector* apArg1, const hknpCollision
         apArg1->m_hit_m_queryType = hit.m_queryType;
         apArg1->m_hit_m_hitResult = hit.m_hitResult;
         (&apArg1->m_hasHit)[0] = 1;
-        apArg1->m10 = _mm_setzero_ps();
+        apArg1->m_earlyOutThreshold = _mm_setzero_ps();
     }
 }

@@ -27,7 +27,7 @@ class TESObjectREFR
 {
 public:
     char pad000[0x1a];
-    uint8_t formType;                       // 0x1a
+    uint8_t cFormType;                       // 0x1a
     char pad01b[5];
     HandleRefObject handleRef;              // 0x20
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetHandle();
@@ -101,7 +101,7 @@ Actor* ActorUtils::GetSynchronizedAnimationPartner(Actor& arActor)
                 result = 0;
                 if (spref.m_pObject)
                 {
-                    if (spref.m_pObject->formType == 0x41)
+                    if (spref.m_pObject->cFormType == 0x41)
                         result = (Actor*)spref.m_pObject;
                     HandleRefObject* ref = &spref.m_pObject->handleRef;
                     if ((_InterlockedDecrement(&ref->refCount) & 0x3ff) == 0)

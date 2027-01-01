@@ -27,16 +27,16 @@ struct Timer
     float GetElapsed() const;
 
     char unk00[0x48];
-    float startHour;   // 48
+    float fHourLastProcessed;   // 48
 };
 
 float Timer::GetElapsed() const
 {
     Global* global = TESForm_GetFormByNumericID(0x3a);
     float fhour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
-    if (fhour < startHour)
+    if (fhour < fHourLastProcessed)
         fhour += 24.0f;
-    return (3600.0f / global->value) * (fhour - startHour);
+    return (3600.0f / global->value) * (fhour - fHourLastProcessed);
 }
 
 // @f4 0x140e33a70  game/ai/AIProcess.cpp:3214
@@ -55,13 +55,13 @@ static inline void *allocate(size_t size) {
 class TESFileArray;
 struct TESForm {
   void **methods;
-  TESFileArray* sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  unsigned short gameFlags;
+  TESFileArray* SourceFiles;
+  unsigned iFormFlags;
+  unsigned iFormID;
+  unsigned short sInGameFormFlags;
   enum FormKind { ArmorForm = 29, WeaponForm = 43, AmmoForm = 44 };
-  unsigned char formType;
-  int type() const { return formType; }
+  unsigned char cFormType;
+  int type() const { return cFormType; }
 };
 struct TESObjectARMO : TESForm {
   char armorData[0x2a4 - sizeof(TESForm)];
@@ -87,8 +87,8 @@ struct TESObjectWEAP : TESForm {
 
 struct TESAmmo : TESForm {};
 struct BGSInventoryItem {
-  TESForm *object;
-  void *stacks;
+  TESForm *pObject;
+  void *spStackData;
   unsigned SumStackCounts();
 };
 enum PackageObjectType {
@@ -100,27 +100,27 @@ enum PackageObjectType {
   RangedWeapons = 20
 };
 struct ObjectHandle {
-  unsigned value;
+  unsigned iBits;
   ObjectHandle &operator=(const ObjectHandle &other) {
-    value = other.value;
+    iBits = other.iBits;
     return *this;
   }
 };
 struct FoundItem {
-  ObjectHandle owner;
-  TESForm *object;
-  unsigned count, limit;
-  void *extra;
+  ObjectHandle hRef;
+  TESForm *pObject;
+  unsigned iamount, iWantValue;
+  void *spExtra;
   int type;
   unsigned short flags;
   FoundItem() {
-    extra = 0;
-    owner.value = 0;
-    object = 0;
+    spExtra = 0;
+    hRef.iBits = 0;
+    pObject = 0;
     flags = 0;
     type = -1;
-    count = 0;
-    limit = INT_MAX;
+    iamount = 0;
+    iWantValue = INT_MAX;
   }
   static void *operator new(size_t n) { return allocate(n); }
 };
@@ -136,9 +136,9 @@ struct InventoryQuery {
   ObjectHandle owner;
 };
 unsigned BuildMultiTargetObjectListFunctor_operator_call(InventoryQuery &query, BGSInventoryItem &arItem) {
-  TESForm *object = arItem.object;
+  TESForm *object = arItem.pObject;
   if (object) {
-    int kind = arItem.object->type();
+    int kind = arItem.pObject->type();
     TESObjectARMO *parmo =
         kind == TESForm::ArmorForm ? static_cast<TESObjectARMO *>(object) : 0;
     TESObjectWEAP *weapon =
@@ -177,9 +177,9 @@ unsigned BuildMultiTargetObjectListFunctor_operator_call(InventoryQuery &query, 
     }
     if (matches) {
       FoundItem *pacquire = new FoundItem();
-      pacquire->object = arItem.object;
-      pacquire->count = arItem.SumStackCounts();
-      pacquire->owner = query.owner;
+      pacquire->pObject = arItem.pObject;
+      pacquire->iamount = arItem.SumStackCounts();
+      pacquire->hRef = query.owner;
       pacquire->type = 2;
       FoundItemList &head = *query.results;
       if (head.item) {

@@ -89,11 +89,11 @@ template <class T, class Policy>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer(T* apObject) : m_pObject(apObject) { }
+    BSTSmartPointer(T* apObject) : pPtr(apObject) { }
 
     ~BSTSmartPointer()
     {
-        T* const pObject = m_pObject;
+        T* const pObject = pPtr;
         if (pObject != 0
             && _InterlockedDecrement(reinterpret_cast<long*>(&pObject->uiRefCount)) == 0)
         {
@@ -101,7 +101,7 @@ public:
         }
     }
 
-    T* m_pObject;
+    T* pPtr;
 
 private:
     BSTSmartPointer(const BSTSmartPointer&);
@@ -121,8 +121,8 @@ public:
     virtual ~TESForm();
 
     uint64_t SourceFiles_pArray;
-    unsigned int uiFormFlags;               // +0x10
-    unsigned int uiFormID;                  // +0x14
+    unsigned int iFormFlags;               // +0x10
+    unsigned int iFormID;                  // +0x14
     uint64_t unk018;
 };
 
@@ -170,7 +170,7 @@ class BGSObjectInstanceT : public BGSObjectInstance
 public:
     BGSObjectInstanceT() : BGSObjectInstance(0, 0) { }
     BGSObjectInstanceT(const BGSObjectInstance& arInstance)
-        : BGSObjectInstance(arInstance.pObject, arInstance.spInstanceData.m_pObject) { }
+        : BGSObjectInstance(arInstance.pObject, arInstance.spInstanceData.pPtr) { }
 
     T* QObject() const { return static_cast<T*>(pObject); }
 };
@@ -720,8 +720,8 @@ struct CombatActorRef
 // alive, and the pointer to use (the resolved one, or the controller's cached one).
 struct CombatActorPtr
 {
-    NiPointer<Actor> spActor;
-    Actor* pActor;
+    NiPointer<Actor> spObject;
+    Actor* pObject;
 };
 
 // The aim variance a gun aim controller starts at.
@@ -789,21 +789,21 @@ CombatBehaviorContextGun::CombatBehaviorContextGun(const CombatInventoryItem* ap
     CombatActorPtr spattacker;
     if (kRef.hActor.iBits)
     {
-        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kRef.hActor, spattacker.spActor);
-        spattacker.pActor = spattacker.spActor.m_pObject;
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kRef.hActor, spattacker.spObject);
+        spattacker.pObject = spattacker.spObject.m_pObject;
     }
     else
     {
-        spattacker.pActor = kRef.pActor;
+        spattacker.pObject = kRef.pActor;
     }
 
     Weapon = apEquippedItem->QItem();
-    EquipIndex = spattacker.pActor->GetEquipIndex(apEquippedItem->Slot.pEquipSlot);
+    EquipIndex = spattacker.pObject->GetEquipIndex(apEquippedItem->Slot.pEquipSlot);
 
     TESAmmo* const pammo =
         static_cast<const CombatInventoryItemRanged*>(apEquippedItem)->QAmmo();
     BGSProjectile* const pprojectile = static_cast<BGSProjectile*>(ResolveOverrideWithFallbacks(
-        Weapon.pObject, pammo, Weapon.spInstanceData.m_pObject));
+        Weapon.pObject, pammo, Weapon.spInstanceData.pPtr));
 
     if (pprojectile != 0)
     {
@@ -816,7 +816,7 @@ CombatBehaviorContextGun::CombatBehaviorContextGun(const CombatInventoryItem* ap
             const BGSEquipIndex kEquipIndex = EquipIndex;
             pAimController = new (pStorage) CombatProjectileAimController(
                 CombatBehaviorAccessors::GetCombatController(), pprojectile, Weapon,
-                spattacker.pActor->GetFireNode(kEquipIndex), apEquippedItem->GetMaxRange(),
+                spattacker.pObject->GetFireNode(kEquipIndex), apEquippedItem->GetMaxRange(),
                 CombatAimController::HIGH);
         }
         else
@@ -830,13 +830,13 @@ CombatBehaviorContextGun::CombatBehaviorContextGun(const CombatInventoryItem* ap
         const BGSEquipIndex kOwnerIndex = EquipIndex;
         unsigned int uiOwnerID;
         if (Weapon.pObject != 0)
-            uiOwnerID = Weapon.pObject->uiFormID << 8;
+            uiOwnerID = Weapon.pObject->iFormID << 8;
         else
             uiOwnerID = 0;
         pAimOwner->uiOwnerID = uiOwnerID | kOwnerIndex.uiIndex;
 
         const WeaponInstanceData* const pInstanceData =
-            static_cast<const WeaponInstanceData*>(Weapon.spInstanceData.m_pObject);
+            static_cast<const WeaponInstanceData*>(Weapon.spInstanceData.pPtr);
         bool bSilenced;
         if (pInstanceData != 0)
             bSilenced = ((pInstanceData->uiFlags >> 15) & 1) != 0;
@@ -846,7 +846,7 @@ CombatBehaviorContextGun::CombatBehaviorContextGun(const CombatInventoryItem* ap
         spAimController.m_pObject->Flags.SetBit(10, bSilenced);
 
         float ffireTime = 0.0f;
-        CombatAnimation fireAnim(spattacker.pActor, CombatAnimation::ANIM_FIRE, EquipIndex);
+        CombatAnimation fireAnim(spattacker.pObject, CombatAnimation::ANIM_FIRE, EquipIndex);
 
         if (!spAimController.m_pObject->Flags.GetBit(10) && fireAnim.Check()
             && fireAnim.GetEventData(FixedStrings_strWeaponFire, ffireTime))
@@ -875,10 +875,10 @@ CombatBehaviorContextGun::CombatBehaviorContextGun(const CombatInventoryItem* ap
     }
 
     GunStateUpdateTimer.Reset(
-        spattacker.pActor->CanUseGunState(GUN_STATE_FIRE)
-            || spattacker.pActor->CanUseGunState(GUN_STATE_RELOAD) ? 0.0f : -FLT_MAX);
+        spattacker.pObject->CanUseGunState(GUN_STATE_FIRE)
+            || spattacker.pObject->CanUseGunState(GUN_STATE_RELOAD) ? 0.0f : -FLT_MAX);
     TargetUpdateTimer.Reset(
         spAimController.m_pObject != 0
-            && spattacker.pActor->GetIntelligenceLevel() >= ACTOR_INTELLIGENCE_LEVEL_AVERAGE
+            && spattacker.pObject->GetIntelligenceLevel() >= ACTOR_INTELLIGENCE_LEVEL_AVERAGE
             ? 0.0f : -FLT_MAX);
 }

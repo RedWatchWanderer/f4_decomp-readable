@@ -115,7 +115,7 @@ public:
 
     unsigned char unknown008;
     unsigned char unknown009[3];
-    float unknown00c;
+    float fMaxDistBelow;
     float unknown010;
     unsigned char unknown014[4];
 };
@@ -149,20 +149,20 @@ class CombatNavmeshSearchNode
 {
 public:
     CombatNavmeshSearchNode(const CombatNavmeshSearchNode& aOther)
-        : unknown000(aOther.unknown000), unknown008(aOther.unknown008), unknown010(aOther.unknown010),
-          unknown020(aOther.unknown020), unknown024(aOther.unknown024), ucGoalIndex(aOther.ucGoalIndex), unknown027(aOther.unknown027)
+        : pNavMesh(aOther.pNavMesh), usTriangle(aOther.usTriangle), Location(aOther.Location),
+          fDistance(aOther.fDistance), usUserData(aOther.usUserData), ucGoalIndex(aOther.ucGoalIndex), Flags(aOther.Flags)
     {
     }
 
-    const void* unknown000;
-    unsigned short unknown008;
+    const void* pNavMesh;
+    unsigned short usTriangle;
     unsigned char unknown00a[6];
-    NiPoint3 unknown010;
+    NiPoint3 Location;
     unsigned char unknown01c[4];
-    unsigned int unknown020;
-    unsigned short unknown024;
+    unsigned int fDistance;
+    unsigned short usUserData;
     unsigned char ucGoalIndex;
-    unsigned char unknown027;
+    unsigned char Flags;
 };
 
 template <class TNode, class TLink>
@@ -170,7 +170,7 @@ class AStarNode
 {
 public:
     unsigned char unknown000[8];
-    TNode unknown008;
+    TNode NodeData;
 };
 
 
@@ -243,12 +243,12 @@ public:
 class CombatCoverSearchData
 {
 public:
-    unsigned int unknown000;
-    unsigned int unknown004;
-    float unknown008;
+    unsigned int hActor;
+    unsigned int Flags;
+    float OptimalRange_fMinRange;
     unsigned char unknown00c[0x30];
-    NiPoint3 unknown03c;
-    NiPoint3 unknown048;
+    NiPoint3 ThreatLocation;
+    NiPoint3 ThreatAimLocation;
     unsigned char unknown054[0x24];
 };
 
@@ -264,9 +264,9 @@ public:
 
     inline void SetThreatLocation(const NiPoint3& aLocation)
     {
-        SearchData.unknown048 += aLocation - SearchData.unknown03c;
-        SearchData.unknown03c = aLocation;
-        SearchData.unknown004 |= 0x40000;
+        SearchData.ThreatAimLocation += aLocation - SearchData.ThreatLocation;
+        SearchData.ThreatLocation = aLocation;
+        SearchData.Flags |= 0x40000;
     }
 
     unsigned char unknown000[0x10];
@@ -480,18 +480,18 @@ namespace CombatMathUtilities
     {
     public:
         inline Cone(const NiPoint3& aStart, const NiPoint3& aEnd, float afR1, float afR2)
-            : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Cone_uiShapeType), unknown004(aStart), unknown010(aEnd - aStart)
+            : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Cone_uiShapeType), Segment_Start(aStart), Segment_Vector(aEnd - aStart)
         {
-            unknown01c = unknown010.x * unknown010.x + unknown010.y * unknown010.y + unknown010.z * unknown010.z;
-            unknown020 = afR1;
-            unknown024 = afR2;
+            Segment_fSquaredLength = Segment_Vector.x * Segment_Vector.x + Segment_Vector.y * Segment_Vector.y + Segment_Vector.z * Segment_Vector.z;
+            fRadius1 = afR1;
+            fRadius2 = afR2;
         }
 
-        NiPoint3 unknown004;
-        NiPoint3 unknown010;
-        float unknown01c;
-        float unknown020;
-        float unknown024;
+        NiPoint3 Segment_Start;
+        NiPoint3 Segment_Vector;
+        float Segment_fSquaredLength;
+        float fRadius1;
+        float fRadius2;
     };
 
     class Sphere : public Shape
@@ -600,12 +600,12 @@ struct PathLocationCapture
 struct CastEdgeLocation
 {
     inline CastEdgeLocation(const void* apNavMesh, unsigned short ausTri, int aiEdge, const NiPoint3& aLoc)
-        : unknown000(apNavMesh), unknown008(ausTri), unknown010(aiEdge), Location(aLoc.x, aLoc.y, aLoc.z)
+        : pNavMesh(apNavMesh), usTriangle(ausTri), unknown010(aiEdge), Location(aLoc.x, aLoc.y, aLoc.z)
     {
     }
 
-    const void* unknown000;
-    unsigned short unknown008;
+    const void* pNavMesh;
+    unsigned short usTriangle;
     unsigned char unknown00a[6];
     int unknown010;
     unsigned char unknown014[4];
@@ -614,25 +614,25 @@ struct CastEdgeLocation
 
 struct CastRaycast
 {
-    CastEdgeLocation* unknown000;
-    NiPoint3* unknown008;
+    CastEdgeLocation* rStartLocation;
+    NiPoint3* rGoalLocation;
 };
 
 struct CastLambda
 {
-    void* unknown000;
-    void* unknown008;
-    void* unknown010;
-    void* unknown018;
+    void* psearchNode;
+    void* navmeshSearch;
+    void* segmentNodeArray;
+    void* segmentLinkArray;
 };
 
 struct CastFunctor
 {
-    BSFastNavmeshTriLocation* unknown000;
-    bool* unknown008;
-    CombatNavmeshSearchNode* unknown010;
-    CastLambda* unknown018;
-    int* unknown020;
+    BSFastNavmeshTriLocation* arEnd;
+    bool* bresult;
+    CombatNavmeshSearchNode* arStart;
+    CastLambda* arFunctor;
+    int* ariLastEdge;
 };
 
 struct CastEmptyArg
@@ -644,21 +644,21 @@ inline bool DoRaycastCheck(CombatNavmeshSearchNode* pSearchNodeData, BSFastNavme
 {
     int iEdgeIndex = -1;
     bool bFoundEdge = false;
-    if (pSearchNodeData->unknown008 == endLocation.unknown000.unknown008 && pSearchNodeData->unknown000 == endLocation.unknown000.unknown000)
+    if (pSearchNodeData->usTriangle == endLocation.unknown000.unknown008 && pSearchNodeData->pNavMesh == endLocation.unknown000.unknown000)
         return true;
 
     CastFunctor castFunctor;
-    castFunctor.unknown000 = &endLocation;
-    castFunctor.unknown008 = &bFoundEdge;
-    castFunctor.unknown010 = pSearchNodeData;
-    castFunctor.unknown018 = &castLambda;
-    castFunctor.unknown020 = &iEdgeIndex;
+    castFunctor.arEnd = &endLocation;
+    castFunctor.bresult = &bFoundEdge;
+    castFunctor.arStart = pSearchNodeData;
+    castFunctor.arFunctor = &castLambda;
+    castFunctor.ariLastEdge = &iEdgeIndex;
 
-    CastEdgeLocation castEdgeLocation(pSearchNodeData->unknown000, pSearchNodeData->unknown008, -1, pSearchNodeData->unknown010);
+    CastEdgeLocation castEdgeLocation(pSearchNodeData->pNavMesh, pSearchNodeData->usTriangle, -1, pSearchNodeData->Location);
 
     CastRaycast castRaycast;
-    castRaycast.unknown000 = &castEdgeLocation;
-    castRaycast.unknown008 = &endLocation.Location;
+    castRaycast.rStartLocation = &castEdgeLocation;
+    castRaycast.rGoalLocation = &endLocation.Location;
 
     CastEmptyArg castArgument;
     BSNavmeshRaycast_Cast_FindMatchingEdgeFunctorUseHandles_lambda_154e0a9a(&castRaycast, &castArgument, &castFunctor, &castEdgeLocation);
@@ -749,15 +749,15 @@ void CombatPathBuilderCovered::BuildPathStep()
         pSearchPolicy->unknown024 = rSegment.first.GetZAngleFromVector();
 
         AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* psearchNode = navmeshSearch.AddStartNode(startLocation, 0.0f);
-        segmentNodeArray.Add(psearchNode->unknown008);
+        segmentNodeArray.Add(psearchNode->NodeData);
 
         CastLambda castLambda;
-        castLambda.unknown000 = &psearchNode;
-        castLambda.unknown008 = &navmeshSearch;
-        castLambda.unknown010 = &segmentNodeArray;
-        castLambda.unknown018 = &segmentLinkArray;
+        castLambda.psearchNode = &psearchNode;
+        castLambda.navmeshSearch = &navmeshSearch;
+        castLambda.segmentNodeArray = &segmentNodeArray;
+        castLambda.segmentLinkArray = &segmentLinkArray;
 
-        CombatNavmeshSearchNode* pSearchNodeData = &psearchNode->unknown008;
+        CombatNavmeshSearchNode* pSearchNodeData = &psearchNode->NodeData;
         if (DoRaycastCheck(pSearchNodeData, endLocation, castLambda))
         {
             --segmentNodeArray.size;
@@ -777,13 +777,13 @@ void CombatPathBuilderCovered::BuildPathStep()
             }
 
             bool bOutside = true;
-            if (pSearchData->unknown008 > 0.0f)
+            if (pSearchData->OptimalRange_fMinRange > 0.0f)
             {
-                NiPoint3 kDiffStart = startLocation.Location - pSearchData->unknown03c;
-                if (kDiffStart.x * kDiffStart.x + kDiffStart.y * kDiffStart.y + kDiffStart.z * kDiffStart.z < Square(pSearchData->unknown008))
+                NiPoint3 kDiffStart = startLocation.Location - pSearchData->ThreatLocation;
+                if (kDiffStart.x * kDiffStart.x + kDiffStart.y * kDiffStart.y + kDiffStart.z * kDiffStart.z < Square(pSearchData->OptimalRange_fMinRange))
                 {
-                    NiPoint3 kDiffEnd = endLocation.Location - pSearchData->unknown03c;
-                    if (kDiffEnd.x * kDiffEnd.x + kDiffEnd.y * kDiffEnd.y + kDiffEnd.z * kDiffEnd.z < Square(pSearchData->unknown008))
+                    NiPoint3 kDiffEnd = endLocation.Location - pSearchData->ThreatLocation;
+                    if (kDiffEnd.x * kDiffEnd.x + kDiffEnd.y * kDiffEnd.y + kDiffEnd.z * kDiffEnd.z < Square(pSearchData->OptimalRange_fMinRange))
                         bOutside = false;
                 }
             }
@@ -797,7 +797,7 @@ void CombatPathBuilderCovered::BuildPathStep()
 
             if (bOutside && !(fSegmentLength + fLengthSoFar < fSearchVar + fPathVar + fCombatCoveredPathSearchMinDistance.uValue.f))
             {
-                if (((unsigned char)((pSearchData->unknown004 >> 0x11) & 1)) != 0)
+                if (((unsigned char)((pSearchData->Flags >> 0x11) & 1)) != 0)
                 {
                     NiPoint3 kScaled = rSegment.first * fCombatCoveredPathThreatLocationOffsetMin.uValue.f;
                     if (i < pathSegmentArray.size)
@@ -839,8 +839,8 @@ void CombatPathBuilderCovered::BuildPathStep()
                     fMapResult1,
                     fMapResult2);
                 float fRadiusOffset = fCombatCoveredPathPathSearchRadiusOffset.uValue.f;
-                pathSearchArea.unknown020 = fRadiusOffset + fMapResult1;
-                pathSearchArea.unknown024 = fRadiusOffset + fMapResult2;
+                pathSearchArea.fRadius1 = fRadiusOffset + fMapResult1;
+                pathSearchArea.fRadius2 = fRadiusOffset + fMapResult2;
                 memcpy_s(&genericShape, sizeof(genericShape), &pathSearchArea, sizeof(pathSearchArea));
                 pRequest->AddSearchArea(genericShape, usCoveredPathShapeIDConst, true);
 
@@ -863,7 +863,7 @@ void CombatPathBuilderCovered::BuildPathStep()
                     pathLinkArray.PrependTo<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>(navmeshSearch.LinkArray);
                     const BSPathingLocation* pFirst = static_cast<const BSPathingLocation*>(pathLocationArray.QBuffer()) + uiFirstIndex;
                     CombatNavmeshSearchNode* pNode0 = static_cast<CombatNavmeshSearchNode*>(navmeshSearch.NodeArray.QBuffer());
-                    pNode0->unknown010 = pFirst->Location;
+                    pNode0->Location = pFirst->Location;
                     for (unsigned int j = 0; j < uiFirstIndex; ++j)
                         BSTArray_BSPathingNode_BSTArrayHeapAllocator_Add(&spSolution.pPtr->CurrentPathingNodes, &static_cast<BSPathingNode*>(pRequest->spPath_pPtr->CurrentPathingNodes.QBuffer())[j]);
 

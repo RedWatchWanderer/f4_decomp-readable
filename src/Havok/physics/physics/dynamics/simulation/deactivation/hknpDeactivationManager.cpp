@@ -93,14 +93,14 @@ int hknpDeactivatedIsland::deleteAllCaches()
 namespace ns_hknpDeactivatedIsland_findActivationInfo {
 struct ActivationInfo
 {
-    uint64_t first;
-    uint64_t second;
+    uint64_t m_activationListener;
+    uint64_t m_userData;
 };
 
 struct Key
 {
-    uint64_t first;
-    uint64_t second;
+    uint64_t m_activationListener;
+    uint64_t m_userData;
 };
 
 struct hknpDeactivatedIsland
@@ -122,7 +122,7 @@ uint32_t hknpDeactivatedIsland::findActivationInfo(const Key* ref)
     uint32_t index = 0;
     for (int64_t i = 0; i < count; ++i)
     {
-        if (m_activationListeners_m_data[i].first == ref->first && m_activationListeners_m_data[i].second == ref->second)
+        if (m_activationListeners_m_data[i].m_activationListener == ref->m_activationListener && m_activationListeners_m_data[i].m_userData == ref->m_userData)
             return index;
         ++index;
     }
@@ -465,7 +465,7 @@ typedef hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned _
 
 struct hknpBodyId
 {
-    unsigned int m_serialAndIndex;
+    unsigned int m_value;
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -482,8 +482,8 @@ public:
 // src: PC_PDB_2019 0x1417553a0
 void hknpDeactivationManager::removeBodyLink(hknpBodyId i, hknpBodyId d)
 {
-    unsigned int a = i.m_serialAndIndex;
-    unsigned int b = d.m_serialAndIndex;
+    unsigned int a = i.m_value;
+    unsigned int b = d.m_value;
     unsigned __int64 key = a < b ? ((unsigned __int64)a << 32) + b : ((unsigned __int64)b << 32) + a;
     int count = (int)m_bodyLinks.getWithDefault(key, 0) - 1;
     if (count != 0)
@@ -4467,7 +4467,7 @@ struct hknpBodyId {
 };
 
 struct hknpBody {
-    uint64_t f00[8];
+    uint64_t m_transform[8];
     uint32_t m_flags;
     uint32_t m_collisionFilterInfo;
     uint64_t f48[9];
@@ -5549,30 +5549,30 @@ struct IslandEntry
 struct Manager
 {
     uint8_t unknown000[0x18];
-    void** table;
+    void** m_deactivatedIslands_m_data;
     uint8_t unknown020[0x38];
-    uint16_t* indices;
-    int32_t outerCount;
+    uint16_t* m_islandsMarkedForActivation_m_data;
+    int32_t m_islandsMarkedForActivation_m_size;
     uint8_t unknown064[0x4];
-    IslandEntry* islands;
-    int32_t innerCount;
+    IslandEntry* m_newlyDeactivatedIslands_m_data;
+    int32_t m_newlyDeactivatedIslands_m_size;
 };
 
 bool hknpDeactivationManager_isNewlyDeactivatedIslandScheduledForActivation(Manager* object)
 {
-    int64_t outerCount = object->outerCount;
+    int64_t outerCount = object->m_islandsMarkedForActivation_m_size;
     int64_t outerIndex = 0;
     if (outerCount > 0)
     {
-        int64_t innerCount = object->innerCount;
+        int64_t innerCount = object->m_newlyDeactivatedIslands_m_size;
         do
         {
             int64_t innerIndex = 0;
             if (innerCount > 0)
             {
-                uint16_t index = object->indices[outerIndex];
-                void* target = object->table[index];
-                IslandEntry* islands = object->islands;
+                uint16_t index = object->m_islandsMarkedForActivation_m_data[outerIndex];
+                void* target = object->m_deactivatedIslands_m_data[index];
+                IslandEntry* islands = object->m_newlyDeactivatedIslands_m_data;
                 do
                 {
                     if (islands->value == (uint64_t)target)
@@ -8963,12 +8963,12 @@ struct Object3
     unsigned char mc;
 };
 
-struct StackObj20
+struct hkBlockStream_hknpCollisionPair_Reader
 {
     uint8_t pad0[0x8];
-    Object3* m8;
+    Object3* m_currentByteLocation;
     uint8_t pad10[0x4];
-    int m14;
+    int m_numElementsToReadInThisBlock;
 };
 
 void* hkBlockStreamBase_Reader_setToStartOfStream(void*);
@@ -8977,21 +8977,21 @@ void* hkUnionFind_addEdge(void*, unsigned int, int);
 
 Object* hknpDeactivationStepInfo::hknpDeactivationStepInfo_addActiveBodyPairs_hknpDeactivationManager()
 {
-    StackObj20 reader;
+    hkBlockStream_hknpCollisionPair_Reader reader;
     hkBlockStreamBase_Reader_setToStartOfStream(&reader);
     void* value2;
-    value2 = reader.m8;
+    value2 = reader.m_currentByteLocation;
     Object* cur;
     cur = (Object*)value2;
     while (cur)
     {
         hkUnionFind_addEdge(this->m0, cur->m0, (&cur->m4)[0]);
-        reader.m14 = (&reader.m14)[0] - 1;
+        reader.m_numElementsToReadInThisBlock = (&reader.m_numElementsToReadInThisBlock)[0] - 1;
         void* __restrict value6;
-        if (reader.m14 > 0)
+        if (reader.m_numElementsToReadInThisBlock > 0)
         {
-            value6 = &reader.m8->mc;
-            reader.m8 = (Object3*)&reader.m8->mc;
+            value6 = &reader.m_currentByteLocation->mc;
+            reader.m_currentByteLocation = (Object3*)&reader.m_currentByteLocation->mc;
         }
         else
         {
@@ -9078,7 +9078,7 @@ class hkBitField : public hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int,
 
 struct hknpDeactivationThreadData
 {
-    hkBitField m_activityBitField;
+    hkBitField m_solverVelOkToDeactivate;
     hkUint64 unk18;
 };
 
@@ -9098,7 +9098,7 @@ public:
 // src: PC_PDB_2019 0x141757ea0
 void hknpDeactivationStepInfo::combineActivityBitFields(hkBitField& out)
 {
-    out.setSizeAndFill(0, m_data[0].m_activityBitField.getSize(), 0);
+    out.setSizeAndFill(0, m_data[0].m_solverVelOkToDeactivate.getSize(), 0);
     for (int t = 0; t < m_numThreads; ++t)
     {
         int numWords = out.m_storage.m_words.getSize();
@@ -9110,14 +9110,14 @@ void hknpDeactivationStepInfo::combineActivityBitFields(hkBitField& out)
         __m128i* __restrict d = reinterpret_cast<__m128i*>(dst);
         for (; i < aligned; i += 4, ++d)
         {
-            hkLong diff = hkGetByteOffset(dst, m_data[t].m_activityBitField.m_storage.m_words.begin());
+            hkLong diff = hkGetByteOffset(dst, m_data[t].m_solverVelOkToDeactivate.m_storage.m_words.begin());
             __m128i s = _mm_load_si128(hkAddByteOffsetConst(d, diff));
             __m128i dv = _mm_load_si128(d);
             _mm_store_si128(d, _mm_or_si128(s, dv));
         }
         // Q14: __restrict on the tail destination pointer matches the auto-vectorized load order.
         hkUint32* __restrict a = dst + i;
-        const hkUint32* b = m_data[t].m_activityBitField.m_storage.m_words.begin() + i;
+        const hkUint32* b = m_data[t].m_solverVelOkToDeactivate.m_storage.m_words.begin() + i;
         for (; i < numWords; ++i)
         {
             *a++ |= *b++;
@@ -9174,7 +9174,7 @@ struct hknpCollisionCache {
   unsigned char m_type, m_sizeDiv16, m_scratch, m_properties;
   unsigned short m_linearTim;
   enum QualityFlag { DEACTIVATED = 0x4000 };
-  hkFlags<QualityFlag, unsigned short> m_qualityFlags;
+  hkFlags<QualityFlag, unsigned short> m_qualityFlagsOrTriggerFlags;
   int getSizeInBytes() const { return m_sizeDiv16 * 16; }
 };
 struct hknpManifoldCollisionCache : hknpCollisionCache {
@@ -9184,7 +9184,7 @@ struct hknpManifoldCollisionCache : hknpCollisionCache {
 };
 class hknpSimulationThreadContext;
 struct hknpModifierSharedData {
-  const void *m_collisionFilter;
+  const void *m_lastFrameContactData;
   const hknpSpaceSplitter* m_spaceSplitter;
   const void *m_intSpaceUtil;
   const hknpSolverInfo *m_solverInfo;
@@ -9200,7 +9200,7 @@ class Writer {
 public:
   Stream *m_blockStream;
   struct Block {
-    char header[32], data[4064];
+    char header[32], m_data[4064];
   } *m_currentBlock;
   int m_currentByteLocation, m_currentBlockNumElems;
   hkThreadLocalBlockStreamAllocator *m_tlAllocator;
@@ -9211,7 +9211,7 @@ public:
   void finalize();
   void *reserve(int bytes) {
     return m_currentByteLocation + bytes <= 4064
-               ? m_currentBlock->data + m_currentByteLocation
+               ? m_currentBlock->m_data + m_currentByteLocation
                : allocateAndAccessNewBlock();
   }
   void advance(int bytes) {
@@ -9278,7 +9278,7 @@ public:
                                          hknpCollisionCache *,
                                          hknpCollisionCacheStream &, void *,
                                          hknpCollisionCacheWriter &);
-  int m_childCacheType;
+  int m_useChildCaches;
 };
 class hknpModifier {
 public:
@@ -9304,13 +9304,13 @@ public:
 class hknpCollisionFilter;
 struct hknpModifierManager {
   struct ModifierEntry {
-    unsigned m_flags;
+    unsigned m_enablingFlags;
     hknpModifier *m_modifier;
   };
   struct ModifierList {
-    unsigned m_combinedFlags;
+    unsigned m_allEnablingFlags;
     int m_numModifiers;
-    ModifierEntry m_modifiers[8];
+    ModifierEntry m_entries[8];
   };
   ModifierList m_modifiersPerFunction[10];
   char m_solverState[0x5a8 - 0x550];
@@ -9328,11 +9328,11 @@ struct hknpModifierManager {
         cdBodyA.m_material->m_flags | cdBodyB.m_body->m_flags |
         cdBodyA.m_body->m_flags);
     const hknpModifierManager::ModifierList &list = m_modifiersPerFunction[9];
-    if (enabled.anyIsSet(list.m_combinedFlags)) {
+    if (enabled.anyIsSet(list.m_allEnablingFlags)) {
       int i = 0;
       do {
-        const hknpModifierManager::ModifierEntry &entry = list.m_modifiers[i];
-        if (enabled.anyIsSet(entry.m_flags))
+        const hknpModifierManager::ModifierEntry &entry = list.m_entries[i];
+        if (enabled.anyIsSet(entry.m_enablingFlags))
           entry.m_modifier->cacheReactivatedCallback(tl, shared, cdBodyA,
                                                      cdBodyB, cache);
       } while (++i < list.m_numModifiers);
@@ -9419,11 +9419,11 @@ void activateCollisionCacheRange(const hknpSimulationThreadContext &tl,
       hknpCollisionCache *mutableCache =
           const_cast<hknpCollisionCache *>(cache);
       if (cache->m_type == hknpCollisionCacheType::GSK)
-        mutableCache->m_qualityFlags.orWith(hknpCollisionCache::DEACTIVATED);
+        mutableCache->m_qualityFlagsOrTriggerFlags.orWith(hknpCollisionCache::DEACTIVATED);
       tl.m_modifierManager->m_collisionDetectors[cache->m_type]->destruct(
           tl, sharedData, cache, *inactiveChildCacheStream,
           inactiveChildCacheStream, cdBodyA, cdBodyB, reason);
-      mutableCache->m_qualityFlags.clear(hknpCollisionCache::DEACTIVATED);
+      mutableCache->m_qualityFlagsOrTriggerFlags.clear(hknpCollisionCache::DEACTIVATED);
     } else {
       const hknpModifierManager &manager = *tl.m_modifierManager;
       manager.fireCacheReactivated(tl, sharedData, cdBodyA, cdBodyB, cache);
@@ -9448,7 +9448,7 @@ void activateCollisionCacheRange(const hknpSimulationThreadContext &tl,
         manifold->m_contactJacobianBlock = 0;
         manifold->m_contactJacobianOffset = 0;
       }
-      if (detector->m_childCacheType)
+      if (detector->m_useChildCaches)
         detector->moveAndConsumeChildCaches(tl, dest, *inactiveChildCacheStream,
                                             inactiveChildCacheStream,
                                             childCdCacheWriter);
@@ -9464,20 +9464,20 @@ void activateCollisionCacheRange(const hknpSimulationThreadContext &tl,
 
 // @f4 0x141758d20  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:1449
 namespace ns_getMotionIdFromGlobalSolverId {
-struct Range { int start; int count; };
-struct RangeTable { Range* data; int size; };
-struct Chunk { int* ptr; long long unk08; };
-struct Source { char unk00[0x30]; Chunk* chunks; };
-struct Elem { int value; };
+struct Range { int m_start; int m_numElements; };
+struct hknpGrid_hknpIdxRange { Range* m_entries_m_data; int m_entries_m_size; };
+struct hknpMotionManager_CellData { int* m_solverIdToMotionId_m_data; long long unk08; };
+struct hknpMotionManager { char unk00[0x30]; hknpMotionManager_CellData* m_activeMotionGrid_m_data; };
+struct hknpMotionId { int m_value; };
 // src: PC_PDB_2019 0x141758d20
-Elem* getMotionIdFromGlobalSolverId(Elem* pOut, int globalSolverId, bool useIdxGrid, Source* motionManager, RangeTable* idxGrid)
+hknpMotionId* getMotionIdFromGlobalSolverId(hknpMotionId* pOut, int globalSolverId, bool useIdxGrid, hknpMotionManager* motionManager, hknpGrid_hknpIdxRange* idxGrid)
 {
     if (!useIdxGrid)
     {
-        pOut->value = (*(int**)motionManager->chunks)[globalSolverId];
+        pOut->m_value = (*(int**)motionManager->m_activeMotionGrid_m_data)[globalSolverId];
         return pOut;
     }
-    int hi = idxGrid->size;
+    int hi = idxGrid->m_entries_m_size;
     int lo = 0;
     hi--;
     int mid;
@@ -9489,15 +9489,15 @@ Elem* getMotionIdFromGlobalSolverId(Elem* pOut, int globalSolverId, bool useIdxG
             break;
         }
         mid = (lo + hi) / 2;
-        Range& r = idxGrid->data[mid];
-        if (r.start > globalSolverId)
+        Range& r = idxGrid->m_entries_m_data[mid];
+        if (r.m_start > globalSolverId)
             hi = mid - 1;
-        else if (globalSolverId < r.start + r.count)
+        else if (globalSolverId < r.m_start + r.m_numElements)
             break;
         else
             lo = mid + 1;
     }
-    pOut->value = motionManager->chunks[mid].ptr[globalSolverId - idxGrid->data[mid].start];
+    pOut->m_value = motionManager->m_activeMotionGrid_m_data[mid].m_solverIdToMotionId_m_data[globalSolverId - idxGrid->m_entries_m_data[mid].m_start];
     return pOut;
 }
 }   // namespace ns_getMotionIdFromGlobalSolverId
@@ -9608,14 +9608,14 @@ namespace ns_hkAlgorithm_quickSortRecursive_hknpDeactivatedIsland_CompareIslands
 struct hknpDeactivatedIsland
 {
     char unknown00[0x50];
-    uint16_t sortKey;
+    uint16_t m_islandId;
 };
 
 struct CompareIslands
 {
     bool operator()(const hknpDeactivatedIsland* a, const hknpDeactivatedIsland* b) const
     {
-        return a->sortKey < b->sortKey;
+        return a->m_islandId < b->m_islandId;
     }
 };
 
@@ -10026,18 +10026,18 @@ struct Elem8 { uint8_t d[8]; };
 
 struct hknpDeactivatedIsland {
     uint8_t pad0[0x20];
-    hkArray<Elem4> a20;
-    hkArray<Elem16> a30;
-    hkArray<Elem8> a40;
+    hkArray<Elem4> m_bodyIds;
+    hkArray<Elem16> m_activationListeners;
+    hkArray<Elem8> m_bodyPairsWithoutCache;
 
     void hknpDeactivatedIsland_dtor();
 };
 
 void hknpDeactivatedIsland::hknpDeactivatedIsland_dtor()
 {
-    a40.clearAndDeallocate();
-    a30.clearAndDeallocate();
-    a20.clearAndDeallocate();
+    m_bodyPairsWithoutCache.clearAndDeallocate();
+    m_activationListeners.clearAndDeallocate();
+    m_bodyIds.clearAndDeallocate();
 }
 }   // namespace ns_hknpDeactivatedIsland_dtor
 
@@ -10482,24 +10482,24 @@ struct hknpCollisionCacheRange
     uint32_t m_numElements;
 };
 
-struct EntryArray
+struct hkArrayBase_hknpCollisionCacheRange
 {
-    hknpCollisionCacheRange* data;
-    int32_t size;
-    uint32_t flags;
+    hknpCollisionCacheRange* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-hknpCollisionCacheRange* hkArrayBase_hknpCollisionCacheRange_expandOne(EntryArray* array, void* alloc)
+hknpCollisionCacheRange* hkArrayBase_hknpCollisionCacheRange_expandOne(hkArrayBase_hknpCollisionCacheRange* array, void* alloc)
 {
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, (QwordArray*)array, 0x10);
 
-    hknpCollisionCacheRange* entry = array->data + array->size;
+    hknpCollisionCacheRange* entry = array->m_data + array->m_size;
     if (entry != 0)
         entry->m_numElements = 0;
 
-    return array->data + array->size++;
+    return array->m_data + array->m_size++;
 }
 }   // namespace ns_hkArrayBase_hknpCollisionCacheRange_expandOne
 
@@ -10844,7 +10844,7 @@ template struct hkArray<Elem>;
 struct IndexSource
 {
     uint64_t unk00;
-    uint8_t selector;
+    uint8_t m_type;
 };
 
 struct Target;
@@ -10872,20 +10872,20 @@ struct HandlerBlock
     uint64_t unk480, unk488, unk490, unk498, unk4a0, unk4a8, unk4b0, unk4b8;
     uint64_t unk4c0, unk4c8, unk4d0, unk4d8, unk4e0, unk4e8, unk4f0, unk4f8;
     uint64_t unk500, unk508, unk510, unk518, unk520, unk528, unk530, unk538;
-    uint64_t unk540, unk548, unk550, unk558, unk560, unk568, unk570, unk578;
+    uint64_t unk540, unk548, m_neighborWeldingModifier, m_motionWeldingModifier, m_triangleWeldingModifier, unk568, unk570, unk578;
     uint64_t unk580, unk588, unk590, unk598, unk5a0;
     Target* handlers[1];
 };
 
 struct Holder
 {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_world;
+    uint64_t m_qualities;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_materials;
     uint64_t unk20;
-    uint64_t unk28;
-    HandlerBlock* block;
+    uint64_t m_motionProperties;
+    HandlerBlock* m_modifierManager;
 };
 
 struct Target
@@ -10897,29 +10897,29 @@ struct Target
 
 void hknpCollisionCache_destruct(IndexSource* first, Holder* second, void* third, void* fourth, void* ninth, void* tenth, void* eleventh, uint32_t twelfth)
 {
-    Target* target = second->block->handlers[first->selector];
+    Target* target = second->m_modifierManager->handlers[first->m_type];
     target->unk10(second, third, first, fourth, ninth, tenth, eleventh, twelfth);
 }
 
 // @f4 0x14175a4b0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hknpBodyIdPair_hkContainerHeapAllocator_expandOne {
-struct QwordArray {
-    uint64_t* data;
-    int32_t size;
-    uint32_t flags;
+struct hkArray_hknpBodyIdPair {
+    uint64_t* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
-void hkArrayUtil_reserveMore(void* lockBase, QwordArray* array, uint32_t itemSize);
+void hkArrayUtil_reserveMore(void* lockBase, hkArray_hknpBodyIdPair* array, uint32_t itemSize);
 
-uint64_t* hkArray_hknpBodyIdPair_hkContainerHeapAllocator_expandOne(QwordArray* array)
+uint64_t* hkArray_hknpBodyIdPair_hkContainerHeapAllocator_expandOne(hkArray_hknpBodyIdPair* array)
 {
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 8);
 
-    uint64_t* slot = &array->data[array->size];
-    array->size++;
+    uint64_t* slot = &array->m_data[array->m_size];
+    array->m_size++;
     return slot;
 }
 }   // namespace ns_hkArray_hknpBodyIdPair_hkContainerHeapAllocator_expandOne
@@ -10935,26 +10935,26 @@ struct hknpCollisionCacheRange
     uint32_t m_numElements;
 };
 
-struct EntryArray
+struct hkArray_hknpCollisionCacheRange
 {
-    hknpCollisionCacheRange* data;
-    int32_t size;
-    uint32_t flags;
+    hknpCollisionCacheRange* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-hknpCollisionCacheRange* hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_expandOne(EntryArray* array)
+hknpCollisionCacheRange* hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_expandOne(hkArray_hknpCollisionCacheRange* array)
 {
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (QwordArray*)array, 0x10);
 
-    hknpCollisionCacheRange* entry = array->data + array->size;
+    hknpCollisionCacheRange* entry = array->m_data + array->m_size;
     if (entry != 0)
         entry->m_numElements = 0;
 
-    return array->data + array->size++;
+    return array->m_data + array->m_size++;
 }
 }   // namespace ns_hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_expandOne
 

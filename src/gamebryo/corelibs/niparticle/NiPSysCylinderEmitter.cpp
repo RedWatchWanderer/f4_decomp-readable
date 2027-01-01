@@ -48,21 +48,21 @@ struct NiBinaryStream
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t absolutePos;
+	size_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiStream
 {
 	char pad000[0x200];
-	uint32_t fileVersion;  // +0x200
+	uint32_t m_uiNifFileVersion;  // +0x200
 	char pad204[0x398 - 0x204];
-	NiBinaryStream* istr;  // +0x398
+	NiBinaryStream* m_pkIstr;  // +0x398
 };
 
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
-	NiBinaryStream* s = stream->istr;
-	s->absolutePos += s->DoRead(value, bytes);
+	NiBinaryStream* s = stream->m_pkIstr;
+	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -70,8 +70,8 @@ void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysCylinderEmitter
 {
 	char pad00[0x78];
-	float radius;  // +0x78
-	float height;  // +0x7C
+	float m_fEmitterRadius;  // +0x78
+	float m_fEmitterHeight;  // +0x7C
 };
 
 void NiPSysVolumeEmitter_LoadBinary(NiPSysCylinderEmitter* self, NiStream* stream);
@@ -79,8 +79,8 @@ void NiPSysVolumeEmitter_LoadBinary(NiPSysCylinderEmitter* self, NiStream* strea
 void NiPSysCylinderEmitter_LoadBinary(NiPSysCylinderEmitter* self, NiStream& kStream)
 {
 	NiPSysVolumeEmitter_LoadBinary(self, &kStream);
-	StreamRead(&kStream, &self->radius, 4);
-	StreamRead(&kStream, &self->height, 4);
+	StreamRead(&kStream, &self->m_fEmitterRadius, 4);
+	StreamRead(&kStream, &self->m_fEmitterHeight, 4);
 }
 }   // namespace ns_NiPSysCylinderEmitter_LoadBinary
 
@@ -114,38 +114,38 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
 struct PairStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    PairBinaryStream* m_pkIstr;   // 398
+    PairBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    PairBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->DoWrite(&value, sizeof(T));
+    PairBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVNiPSysCylinderEmitter@@); the two fields this function streams
 struct NiPSysCylinderEmitterView {
     void* vtable;
     void* unk08;
-    void* unk10;
+    void* m_kName;
     void* unk18;
-    void* unk20;
+    void* m_pkTarget;
     void* unk28;
     void* unk30;
     void* unk38;
@@ -155,9 +155,9 @@ struct NiPSysCylinderEmitterView {
     void* unk58;
     void* unk60;
     void* unk68;
-    void* unk70;
-    uint32_t value78;  // 78
-    uint32_t value7C;  // 7C
+    void* m_pkEmitterObj;
+    uint32_t m_fEmitterRadius;  // 78
+    uint32_t m_fEmitterHeight;  // 7C
 };
 
 void NiPSysVolumeEmitter_SaveBinary(NiPSysCylinderEmitterView* object, PairStream& stream);  // the base class's SaveBinary
@@ -167,8 +167,8 @@ void NiPSysVolumeEmitter_SaveBinary(NiPSysCylinderEmitterView* object, PairStrea
 void SaveBinary(NiPSysCylinderEmitterView* object, PairStream& kStream)
 {
     NiPSysVolumeEmitter_SaveBinary(object, kStream);
-    PairSaveBinary(kStream, object->value78);
-    PairSaveBinary(kStream, object->value7C);
+    PairSaveBinary(kStream, object->m_fEmitterRadius);
+    PairSaveBinary(kStream, object->m_fEmitterHeight);
 }
 
 // @f4 0x141c624b0  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:34
@@ -231,8 +231,8 @@ extern "C" char NiPSysCylinderEmitter_vftable[];
 
 // The emitter's two radius/height values.  src: reasoned name
 struct CylinderShape {
-    float m_fRadius;   // +0x00
-    float m_fHeight;   // +0x04
+    float m_fEmitterRadius;   // +0x00
+    float m_fEmitterHeight;   // +0x04
 };
 
 // A cylinder particle-system emitter.  src: RTTI (NiPSysCylinderEmitter)
@@ -248,8 +248,8 @@ NiPSysCylinderEmitter* NiPSysCylinderEmitter_ctor(NiPSysCylinderEmitter* self)
     NiPSysVolumeEmitter_ctor(self);
 
     self->m_pVtable = NiPSysCylinderEmitter_vftable;
-    self->m_kShape78.m_fRadius = 0.0f;
-    self->m_kShape78.m_fHeight = 0.0f;
+    self->m_kShape78.m_fEmitterRadius = 0.0f;
+    self->m_kShape78.m_fEmitterHeight = 0.0f;
 
     return self;
 }
@@ -318,9 +318,9 @@ float NiPSysEmitter_QRadiusMultiplier()
 struct C {
     long long unk00;
     long long unk08;
-    long long unk10;
+    long long m_kName;
     long long unk18;
-    long long unk20;
+    long long m_pkTarget;
     long long unk28;
     long long unk30;
     long long unk38;
@@ -330,12 +330,12 @@ struct C {
     long long unk58;
     long long unk60;
     long long unk68;
-    void* unk70;
+    void* m_pkEmitterObj;
 };
 
 void NiPSysVolumeEmitter_SetEmitterObj(C* self, void* pkEmitterObj)
 {
-    self->unk70 = pkEmitterObj;
+    self->m_pkEmitterObj = pkEmitterObj;
 }
 
 // @f4 0x142af2720  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:21

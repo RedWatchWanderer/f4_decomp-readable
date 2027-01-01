@@ -108,15 +108,15 @@ public:
     virtual ~BSFile();
     void Close();
     template <class T> BSFile &operator<<(const T &arValue) {
-        lastResult = Write(&arValue, sizeof(T));
+        uiResult = Write(&arValue, sizeof(T));
         return *this;
     }
-    bool useAuxBuffer;
-    char *auxBuffer;
-    int auxTrueFilePos;
-    uint32_t auxBufferMinIndex, auxBufferMaxIndex;
-    char fileName[260];
-    uint64_t lastResult;
+    bool bUseAuxBuffer;
+    char *m_pAuxBuffer;
+    int iAuxTrueFilePos;
+    uint32_t iAuxBufferMinIndex, iAuxBufferMaxIndex;
+    char pFileName[260];
+    uint64_t uiResult;
     char pad178[0x1b0 - 0x178];
 };
 
@@ -140,22 +140,22 @@ public:
             }
         }
     };
-    BSTObjectArena() : head(0), next(&head), tail(0), freePages(0), endPos(0), beginPos(0), size(0) {}
+    BSTObjectArena() : pHead(0), next(&pHead), tail(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), size(0) {}
     ~BSTObjectArena();
     uint32_t GetSize() const { return size; }
     Iterator end() const {
-        T *current = endPos;
+        T *current = pCurrAddPos;
         if (tail && current >= tail->entries + N && tail->next)
             current = tail->next->entries;
         return Iterator(current, 0);
     }
-    Iterator begin() const { return beginPos == endPos ? end() : Iterator(head ? beginPos : 0, head); }
-    Page *head;
+    Iterator begin() const { return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? pCurrHeadPos : 0, pHead); }
+    Page *pHead;
     Page **next;
     Page *tail;
-    Page *freePages;
-    T *endPos;
-    T *beginPos;
+    Page *pAvail;
+    T *pCurrAddPos;
+    T *pCurrHeadPos;
     uint32_t size;
 };
 
@@ -190,10 +190,10 @@ struct GatherOffGridItems {
     RefArena *offGridReferencesA;
 };
 struct GatherWireEndpoints {
-    RefrHandle *hendpoint1;
-    uint32_t *linkType1;
-    RefrHandle *hendpoint2;
-    uint32_t *linkType2;
+    RefrHandle *arhSplineAttachPoint0;
+    uint32_t *arLinkType0;
+    RefrHandle *arhSplineAttachPoint1;
+    uint32_t *arLinkType1;
 };
 struct ExportGrid {
     BSFile *exportFile;

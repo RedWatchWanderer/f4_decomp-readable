@@ -642,7 +642,7 @@ public:
     float fMaxRange;                                 // +0x1b0
     float fOptimalMinRange;                          // +0x1b4
     unsigned int fOptimalMaxRange;
-    float fLandingAvoidRadius;                       // +0x1bc
+    float fActorExtents;                       // +0x1bc
 };
 
 // src: PC_PDB_2019 CombatController  (game/ai/combat/combatcontroller.h)
@@ -655,7 +655,7 @@ public:
     uint64_t Map_pTerminator;
     uint64_t unk020;
     uint64_t Map_pTable;
-    uint64_t unk030;
+    uint64_t Lock;
     uint64_t unk038;
     uint64_t pCombatGroup;
     uint64_t pCombatState;
@@ -668,7 +668,7 @@ public:
     unsigned int eCurrentStance;
     uint64_t unk078;
     uint64_t pCurrentCombatStyle;
-    uint64_t unk088;
+    uint64_t UpdateTimer;
     uint64_t unk090;
     uint64_t AimControllerArray_pBuffer;
     uint64_t unk0a0;
@@ -728,7 +728,7 @@ struct CombatActorRef
 // alive, and the pointer to use (the resolved one, or the controller's cached one).
 struct CombatActorPtr
 {
-    NiPointer<Actor> spActor;
+    NiPointer<Actor> spObject;
     Actor* pActor;
 };
 
@@ -818,8 +818,8 @@ void CombatBehaviorGroundAttack::Enter()
         if (kRef.hActor.iBits)
         {
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
-                kRef.hActor, spattacker.spActor);
-            pAttacker = spattacker.spActor.m_pObject;
+                kRef.hActor, spattacker.spObject);
+            pAttacker = spattacker.spObject.m_pObject;
         }
         spattacker.pActor = pAttacker;
 
@@ -834,8 +834,8 @@ void CombatBehaviorGroundAttack::Enter()
         if (kTargetRef.hActor.iBits)
         {
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
-                kTargetRef.hActor, sptarget.spActor);
-            sptarget.pActor = sptarget.spActor.m_pObject;
+                kTargetRef.hActor, sptarget.spObject);
+            sptarget.pActor = sptarget.spObject.m_pObject;
         }
         else
         {
@@ -846,7 +846,7 @@ void CombatBehaviorGroundAttack::Enter()
                                                       ->pController->pCombatController
                                                       ->pCombatInventory;
         const float fDistance = pinventory->fOptimalMinRange;
-        const float fAvoidRadius = pinventory->fLandingAvoidRadius;
+        const float fAvoidRadius = pinventory->fActorExtents;
 
         const float fRadius = pAttacker->GetRadius();
         const BGSWorldLocation targetWorldLoc = sptarget.pActor->GetWorldLocation();

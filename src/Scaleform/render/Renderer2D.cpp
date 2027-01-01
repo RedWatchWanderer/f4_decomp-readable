@@ -294,7 +294,7 @@ struct Renderer2D
 struct Renderer2DImpl
 {
     uint8_t pad0[0x50];
-    HAL* m50; // +0x50
+    HAL* pHal; // +0x50
 };
 
 struct HAL
@@ -315,7 +315,7 @@ struct HAL
 
 void Renderer2D::EndScene()
 {
-    pImpl->m50->EndScene();
+    pImpl->pHal->EndScene();
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_EndScene
 
@@ -327,7 +327,7 @@ struct HAL;
 struct Renderer2DImpl
 {
     uint8_t pad0[0x50];
-    HAL* m50; // +0x50
+    HAL* pHal; // +0x50
     void EndScene();
 };
 
@@ -349,7 +349,7 @@ struct HAL
 
 void Renderer2DImpl::EndScene()
 {
-    m50->EndScene();
+    pHal->EndScene();
 }
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_EndScene
 
@@ -360,7 +360,7 @@ struct Renderer2D;
 struct Renderer2D
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* pImpl; // +0x10
     void FinishFrame();
 };
 
@@ -368,7 +368,7 @@ void Scaleform_Render_Renderer2DImpl_FinishFrame(void*);
 
 void Renderer2D::FinishFrame()
 {
-    Scaleform_Render_Renderer2DImpl_FinishFrame(m10);
+    Scaleform_Render_Renderer2DImpl_FinishFrame(pImpl);
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_FinishFrame
 
@@ -385,14 +385,14 @@ struct Renderer2DImpl;
 struct Renderer2DImpl
 {
     uint8_t pad0[0xdd8];
-    void* mdd8; // +0xdd8
+    void* pGlyphCache; // +0xdd8
     void* GetGlyphCache();
 };
 
 
 void* Renderer2DImpl::GetGlyphCache()
 {
-    return mdd8;
+    return pGlyphCache;
 }
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_GetGlyphCache
 
@@ -415,7 +415,7 @@ struct GlyphCacheHolder
 struct Renderer2DImpl
 {
     uint8_t unknown000[0xdd8];
-    GlyphCacheHolder* glyphCacheHolder;
+    GlyphCacheHolder* pGlyphCache;
 };
 
 class Renderer2D
@@ -432,7 +432,7 @@ public:
 
 Scaleform::Render::GlyphCacheConfig* Scaleform::Render::Renderer2D::GetGlyphCacheConfig() const
 {
-    GlyphCacheHolder* holder = pImpl->glyphCacheHolder;
+    GlyphCacheHolder* holder = pImpl->pGlyphCache;
     if (holder != nullptr)
         return &holder->glyphCacheConfig;
     return nullptr;
@@ -454,13 +454,13 @@ struct Renderer2D
 struct Renderer2DImpl
 {
     uint8_t pad0[0x50];
-    void* m50; // +0x50
+    void* pHal; // +0x50
 };
 
 
 void* Renderer2D::GetHAL()
 {
-    return pImpl->m50;
+    return pImpl->pHal;
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_GetHAL
 
@@ -536,14 +536,14 @@ struct Renderer2DImpl;
 struct Renderer2DImpl
 {
     uint8_t pad0[0xcd8];
-    unsigned char mcd8; // +0xcd8
+    unsigned char Tolerances[0x48]; // +0xcd8
     void* GetToleranceParams();
 };
 
 
 void* Renderer2DImpl::GetToleranceParams()
 {
-    return &mcd8;
+    return Tolerances;
 }
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_GetToleranceParams
 

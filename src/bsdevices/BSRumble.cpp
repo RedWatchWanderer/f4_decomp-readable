@@ -119,8 +119,8 @@ extern "C" void Rumble_KillSDM()
 // @f4 0x141b25f50  bsdevices/BSRumble.cpp:100
 namespace ns_Rumble_AddContinuousRumble {
 struct Entry_1b25f50 {
-    float val;
-    uint32_t id;
+    float fIntensity;
+    uint32_t uiID;
 };
 
 struct Arr_1b25f50 {
@@ -172,8 +172,8 @@ namespace ns_Rumble_PauseRumble {
 // The vibration record XInput takes: two 16-bit motor speeds.
 // src: reasoned name (XINPUT_VIBRATION layout at the call site)
 struct XInputVibration {
-    unsigned short left;   // 0x00
-    unsigned short right;  // 0x02
+    unsigned short wLeftMotorSpeed;   // 0x00
+    unsigned short wRightMotorSpeed;  // 0x02
 };
 
 extern "C" unsigned long XInputSetState_2(unsigned long userIndex, XInputVibration* vibration);
@@ -220,35 +220,35 @@ struct Pair
 
 struct PairArray
 {
-    Pair* data;       // 0x00
-    uint32_t capacity;          // 0x08
+    Pair* pBuffer;       // 0x00
+    uint32_t iAllocSize;          // 0x08
     uint32_t pad0C;
     BSTArrayBase base;          // 0x10
 
-    Pair* begin() { return base.size == 0 ? 0 : data; }
-    Pair* end() { return base.size == 0 ? 0 : data + base.size; }
+    Pair* begin() { return base.size == 0 ? 0 : pBuffer; }
+    Pair* end() { return base.size == 0 ? 0 : pBuffer + base.size; }
 
     Pair* Erase(Pair* it)
     {
         uint32_t size = base.size;
-        uint32_t index = (uint32_t)(it - data);
+        uint32_t index = (uint32_t)(it - pBuffer);
         uint32_t count = 1;
         uint32_t remaining = size - index - 1;
         if (remaining < count)
             count = remaining;
-        base.MoveItems(data, index, size - count, count, sizeof(Pair));
+        base.MoveItems(pBuffer, index, size - count, count, sizeof(Pair));
         --base.size;
         if (base.size == 0)
             return 0;
-        return data + index;
+        return pBuffer + index;
     }
 };
 
 // Tracks the maximum value and ages every entry, dropping the ones that run out.
 void BSRumble_lambda_586e44e5_operator_call(const float* decay, float* maxValue, PairArray* array)
 {
-    Pair* it = array->base.size == 0 ? 0 : array->data;
-    while (it != (array->base.size == 0 ? 0 : array->data + array->base.size))
+    Pair* it = array->base.size == 0 ? 0 : array->pBuffer;
+    while (it != (array->base.size == 0 ? 0 : array->pBuffer + array->base.size))
     {
         float v = it->value;
         *maxValue = *maxValue > v ? *maxValue : v;
@@ -649,17 +649,17 @@ void Anonymous_namespace_PatternArray::MoveItems(uint32_t aiDestIndex, uint32_t 
 
 // @f4 0x141b27480  bscore/BSTArray.inl:1121
 struct Iterator {
-    Iterator(void** p) : ptr(p) {}
-    Iterator(const Iterator& other) : ptr(other.ptr) {}
+    Iterator(void** p) : pCurrent(p) {}
+    Iterator(const Iterator& other) : pCurrent(other.pCurrent) {}
     ~Iterator() {}
 
-    void** ptr;
+    void** pCurrent;
 };
 
 struct PointerArray {
     Iterator BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator pos);
 
-    uint32_t IndexOf(Iterator it) { return (uint32_t)(it.ptr - Data()); }
+    uint32_t IndexOf(Iterator it) { return (uint32_t)(it.pCurrent - Data()); }
     void** Data() { return static_cast<void**>(allocator.data); }
 
     BSTArrayHeapAllocator allocator;
@@ -702,25 +702,25 @@ struct Item {
 };
 
 struct Arr {
-    Item* data;
-    uint32_t capacity;
+    Item* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk0C;
     BSTArrayBase base;
 };
 
 Item** BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Arr* arr, Item** out, Item** pos) {
     uint32_t size = arr->base.size;
-    intptr_t idx = *pos - arr->data;
+    intptr_t idx = *pos - arr->pBuffer;
     uint32_t moveCount = 1;
     if (size - (uint32_t)idx - 1 < moveCount) {
         moveCount = size - (uint32_t)idx - 1;
     }
-    arr->base.MoveItems(arr->data, (uint32_t)idx, size - moveCount, moveCount, sizeof(Item));
+    arr->base.MoveItems(arr->pBuffer, (uint32_t)idx, size - moveCount, moveCount, sizeof(Item));
     arr->base.size--;
     if (arr->base.size == 0) {
         *out = 0;
     } else {
-        *out = &arr->data[(uint32_t)idx];
+        *out = &arr->pBuffer[(uint32_t)idx];
     }
     return out;
 }

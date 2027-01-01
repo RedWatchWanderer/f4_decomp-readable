@@ -97,12 +97,12 @@ public:
     uint32_t uiFlags;
 };
 
-struct CasterHandle {
-    uint32_t value;
+struct BSPointerHandle_Actor {
+    uint32_t iBits;
 };
 
 extern "C" {
-    void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(CasterHandle* out, Actor*);
+    void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(BSPointerHandle_Actor* out, Actor*);
 
     extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 }
@@ -260,9 +260,9 @@ void NonActorMagicCaster::CastSpellImmediate(MagicItem* apSpell, bool abLoadCast
     if (apBlameActor && !(((ActorObj*)apBlameActor)->uiFlags & 0x3ff))
         handle = BSUntypedPointerHandle_21_5_hNull;
     else {
-        CasterHandle tmp;
+        BSPointerHandle_Actor tmp;
         BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&tmp, apBlameActor);
-        handle = tmp.value;
+        handle = tmp.iBits;
     }
     hBlameActor = handle;
 

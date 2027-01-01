@@ -35,20 +35,20 @@ struct Object {
     uint64_t       unk08;  // 08
     uint64_t       unk10;  // 10
     uint64_t       unk18;  // 18
-    uint64_t       unk20;  // 20
-    uint64_t       unk28;  // 28
-    uint64_t       unk30;  // 30
+    uint64_t       RetryTimer;  // 20
+    uint64_t       WaitTimer;  // 28
+    uint64_t       spPathController;  // 30
     uint64_t       unk38;  // 38
-    uint64_t       unk40;  // 40
-    uint64_t       unk48;  // 48
-    uint64_t       unk50;  // 50
-    uint64_t       unk58;  // 58
-    uint64_t       unk60;  // 60
-    uint64_t       unk68;  // 68
+    uint64_t       spPath;  // 40
+    uint64_t       spMeetPartnerPath;  // 48
+    uint64_t       spPartnerPath;  // 50
+    uint64_t       spPartnerFollowPath;  // 58
+    uint64_t       spMovementRequest;  // 60
+    uint64_t       PartnerArray_pBuffer;  // 68
     uint64_t       unk70;  // 70
     uint64_t       unk78;  // 78
     uint64_t       unk80;  // 80
-    uint64_t       unk88;  // 88
+    uint64_t       UpdateTimer;  // 88
     uint64_t       unk90;  // 90
     Part part;   // 98
 };
@@ -127,29 +127,29 @@ void FlankCombatPath::CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath
 
 // @f4 0x14113a2d0  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant(Obj* obj)
+void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -246,29 +246,29 @@ void FlankCombatPath::CombatPathT_UpdateDestination_CombatCoveredPath_CombatPath
 
 // @f4 0x14113a3a0  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant(Obj* obj)
+void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -337,29 +337,29 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPat
 
 // @f4 0x14113a470  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant(Obj* obj)
+void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:

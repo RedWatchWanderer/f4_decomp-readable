@@ -36,8 +36,8 @@ class CopySource
 {
 public:
     uint8_t m_unk000[0x60];  // 0x000
-    __m128  m_v060;          // 0x060
-    __m128  m_v070;          // 0x070
+    __m128  m_translationOut;          // 0x060
+    __m128  m_rotationOut;          // 0x070
 };
 
 class CopyTarget
@@ -50,8 +50,8 @@ public:
 
 void hkbGetWorldFromModelModifier_getInternalState(const CopySource* pSource, CopyTarget* pTarget)
 {
-    pTarget->m_v010 = pSource->m_v060;
-    pTarget->m_v020 = pSource->m_v070;
+    pTarget->m_v010 = pSource->m_translationOut;
+    pTarget->m_v020 = pSource->m_rotationOut;
 }
 
 // @f4 0x141fcbfc0  Havok/behavior/behavior/modifier/getworldfrommodel/hkbGetWorldFromModelModifierInternalState.cpp:29
@@ -94,14 +94,14 @@ struct Object;
 struct Object
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
 };
 
 extern unsigned char hkbGetWorldFromModelModifierInternalState_vftable[];
 
 Object* hkbGetWorldFromModelModifierInternalState_ctor(Object* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkbGetWorldFromModelModifierInternalState_vftable;
     return apArg1;
 }

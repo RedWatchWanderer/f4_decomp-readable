@@ -133,23 +133,23 @@ struct hclBoneSpaceDeformer
 void hkStringPtr_dtor(hkStringPtr* name);
 void hclBoneSpaceDeformer_dtor(hclBoneSpaceDeformer* mapping);
 
-struct VertexIndexArray
+struct hkArray_unsigned_short
 {
-    uint16_t* indices;
-    int32_t count;
-    int32_t capacityAndFlags;
+    uint16_t* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 
     void ClearAndFree()
     {
-        int32_t capacity = capacityAndFlags;
-        count = 0;
+        int32_t capacity = m_capacityAndFlags;
+        m_size = 0;
         if (capacity >= 0)
         {
             hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-            allocator->bufFree(indices, (capacity & 0x3fffffff) * sizeof(uint16_t));
+            allocator->bufFree(m_data, (capacity & 0x3fffffff) * sizeof(uint16_t));
         }
-        indices = 0;
-        capacityAndFlags = INT32_MIN;
+        m_data = 0;
+        m_capacityAndFlags = INT32_MIN;
     }
 };
 
@@ -163,7 +163,7 @@ struct hclBoneSpaceMeshMeshDeformOperator
     void* outputs;
     uint32_t m_scaleNormalBehaviour;
     uint32_t bufferIndex;
-    VertexIndexArray vertices;
+    hkArray_unsigned_short vertices;
     hclBoneSpaceDeformer m_boneSpaceDeformer;
 
     void hclBoneSpaceMeshMeshDeformOperator_dtor();
@@ -184,43 +184,43 @@ void hclBoneSpaceMeshMeshDeformOperator::hclBoneSpaceMeshMeshDeformOperator_dtor
 struct Item
 {
     uint8_t unknown000[0x18];
-    uint32_t unknown018;
+    uint32_t m_positions_m_numElements;
     uint8_t unknown01c[0x14];
-    uint32_t unknown030;
+    uint32_t m_triangles_m_numElements;
 };
 
 struct Array
 {
     uint8_t unknown000[0x30];
-    Item** items;
+    Item** m_buffers_m_data;
 };
 
 struct Object
 {
     uint8_t unknown000[0x20];
-    int32_t index;
+    int32_t m_inputBufferIdx;
     uint8_t unknown024[0x14];
-    int32_t count;
+    int32_t m_inputTrianglesSubset_m_size;
 };
 
 uint8_t* hclBoneSpaceMeshMeshDeformOperator_spuSupported(Object* object, uint8_t* result, Array* array)
 {
-    int32_t count = object->count;
+    int32_t count = object->m_inputTrianglesSubset_m_size;
     if (count > 0x400)
     {
         *result = 0;
         return result;
     }
-    int64_t index = object->index;
-    Item* item = array->items[index];
-    if (item->unknown018 > 0x400)
+    int64_t index = object->m_inputBufferIdx;
+    Item* item = array->m_buffers_m_data[index];
+    if (item->m_positions_m_numElements > 0x400)
     {
         *result = 0;
         return result;
     }
     if (count == 0)
     {
-        *result = item->unknown030 <= 0x400;
+        *result = item->m_triangles_m_numElements <= 0x400;
         return result;
     }
     *result = 1;

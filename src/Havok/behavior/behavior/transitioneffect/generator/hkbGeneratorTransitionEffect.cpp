@@ -40,44 +40,44 @@ struct hkRefPtr_hkbGenerator
 
 struct hkBool
 {
-    hkBool() : unk00((uint8_t)0x1) {}
+    hkBool() : m_bool((uint8_t)0x1) {}
 
-    uint8_t unk00;   // 00
+    uint8_t m_bool;   // 00
 };
 
-struct hkEnum_enum_hkbGeneratorTransitionEffect_ToGener_2832
+struct hkEnum_hkbGeneratorTransitionEffect_ToGeneratorState_signed_char
 {
-    hkEnum_enum_hkbGeneratorTransitionEffect_ToGener_2832() : unk00(0) {}
+    hkEnum_hkbGeneratorTransitionEffect_ToGeneratorState_signed_char() : m_storage(0) {}
 
-    uint8_t unk00;   // 00
+    uint8_t m_storage;   // 00
 };
 
 struct hkBool_CD
 {
-    hkBool_CD() : unk00(0) {}
+    hkBool_CD() : m_bool(0) {}
 
-    uint8_t unk00;   // 00
+    uint8_t m_bool;   // 00
 };
 
-struct hkEnum_enum_hkbTransitionEffect_SelfTransitionMo_c05c
+struct hkEnum_hkbTransitionEffect_SelfTransitionMode_signed_char
 {
-    hkEnum_enum_hkbTransitionEffect_SelfTransitionMo_c05c() : unk00((uint8_t)0xff) {}
+    hkEnum_hkbTransitionEffect_SelfTransitionMode_signed_char() : m_storage((uint8_t)0xff) {}
 
-    uint8_t unk00;   // 00
+    uint8_t m_storage;   // 00
 };
 
 struct hkBool_CF
 {
-    hkBool_CF() : unk00(0) {}
+    hkBool_CF() : m_bool(0) {}
 
-    uint8_t unk00;   // 00
+    uint8_t m_bool;   // 00
 };
 
 struct hkBool_D0
 {
-    hkBool_D0() : unk00(0) {}
+    hkBool_D0() : m_bool(0) {}
 
-    uint8_t unk00;   // 00
+    uint8_t m_bool;   // 00
 };
 
 struct hkEnum_enum_hkbGeneratorTransitionEffect_Stage_s_8023
@@ -102,9 +102,9 @@ public:
     float m_duration;   // C0
     float m_effectiveBlendInDuration;   // C4
     float m_effectiveBlendOutDuration;   // C8
-    hkEnum_enum_hkbGeneratorTransitionEffect_ToGener_2832 m_toGeneratorState;   // CC hkEnum<enum hkbGeneratorTransitionEffect::ToGeneratorState,signed char>
+    hkEnum_hkbGeneratorTransitionEffect_ToGeneratorState_signed_char m_toGeneratorState;   // CC hkEnum<enum hkbGeneratorTransitionEffect::ToGeneratorState,signed char>
     hkBool_CD m_echoTransitionGenerator;   // CD hkBool
-    hkEnum_enum_hkbTransitionEffect_SelfTransitionMo_c05c m_toGeneratorSelfTransitionMode;   // CE hkEnum<enum hkbTransitionEffect::SelfTransitionMode,signed char>
+    hkEnum_hkbTransitionEffect_SelfTransitionMode_signed_char m_toGeneratorSelfTransitionMode;   // CE hkEnum<enum hkbTransitionEffect::SelfTransitionMode,signed char>
     hkBool_CF m_justActivated;   // CF hkBool
     hkBool_D0 m_updateActiveNodes;   // D0 hkBool
     hkEnum_enum_hkbGeneratorTransitionEffect_Stage_s_8023 m_stage;   // D1 hkEnum<enum hkbGeneratorTransitionEffect::Stage,signed char>
@@ -147,7 +147,7 @@ public:
     hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
     uint8_t m_cachedBindables[0x10];                       // +18
     bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanges;                               // +29
+    bool m_hasEnableChanged;                               // +29
 };
 // A node of a behavior graph.  src: modding community (Buffout 4 PDB)
 class hkbNode : public hkbBindable {
@@ -249,9 +249,9 @@ struct hkbGeneratorTransitionEffect
 {
     void* m0;
     uint8_t pad8[0x88];
-    void* m90;
+    void* m_patchedBindingInfo;
     uint8_t pad98[0x10];
-    void* ma8;
+    void* m_transitionGenerator;
 };
 
 extern unsigned char hkbGeneratorTransitionEffect_vftable[];
@@ -279,16 +279,16 @@ static inline void HkRemoveReference(void* p)
 void hkbGeneratorTransitionEffect_dtor(hkbGeneratorTransitionEffect* apArg1)
 {
     apArg1->m0 = hkbGeneratorTransitionEffect_vftable;
-    if ((&apArg1->ma8)[0] != 0)
+    if ((&apArg1->m_transitionGenerator)[0] != 0)
     {
-        HkRemoveReference((&apArg1->ma8)[0]);
+        HkRemoveReference((&apArg1->m_transitionGenerator)[0]);
     }
-    apArg1->ma8 = 0;
-    if ((&apArg1->m90)[0] != 0)
+    apArg1->m_transitionGenerator = 0;
+    if ((&apArg1->m_patchedBindingInfo)[0] != 0)
     {
-        HkRemoveReference((&apArg1->m90)[0]);
+        HkRemoveReference((&apArg1->m_patchedBindingInfo)[0]);
     }
-    apArg1->m90 = 0;
+    apArg1->m_patchedBindingInfo = 0;
     hkbGenerator_dtor(apArg1);
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_dtor
@@ -688,7 +688,7 @@ struct hkbTransitionEffect;
 struct hkbTransitionEffect
 {
     uint8_t pad0[0x90];
-    void* m90; // +0x90
+    void* m_patchedBindingInfo; // +0x90
 };
 
 void hkbGenerator_dtor(void*);
@@ -714,11 +714,11 @@ static inline void HkRemoveReference(void* p)
 
 void hkbTransitionEffect_dtor(hkbTransitionEffect* apArg1)
 {
-    if (apArg1->m90 != 0)
+    if (apArg1->m_patchedBindingInfo != 0)
     {
-        HkRemoveReference(apArg1->m90);
+        HkRemoveReference(apArg1->m_patchedBindingInfo);
     }
-    apArg1->m90 = 0;
+    apArg1->m_patchedBindingInfo = 0;
     hkbGenerator_dtor(apArg1);
 }
 }   // namespace ns_hkbTransitionEffect_dtor

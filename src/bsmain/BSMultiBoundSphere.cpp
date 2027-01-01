@@ -115,8 +115,8 @@ struct Obj {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t unk20;
-    uint32_t unk24;
+    uint32_t Center_z;
+    uint32_t Radius;
 };
 
 extern "C" void BSMultiBoundSphere_LoadBinary(Obj* self, NiStream* arg)
@@ -265,51 +265,51 @@ struct TargetStruct
 {
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t unk08;
+    uint32_t m_uiRefCount;
     uint32_t unk0c;
-    uint32_t unk10;
+    uint32_t kCullResult;
     uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
+    uint32_t Center_x;
+    uint32_t Center_y;
+    uint32_t Center_z;
 };
 
 struct SourceStruct
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
+    uint32_t x;
+    uint32_t y;
+    uint32_t z;
 };
 
 extern "C" void BSMultiBoundSphere_SetCenter(TargetStruct* dest, SourceStruct* arCenter)
 {
-    dest->unk18 = arCenter->unk00;
-    dest->unk1c = arCenter->unk04;
-    dest->unk20 = arCenter->unk08;
+    dest->Center_x = arCenter->x;
+    dest->Center_y = arCenter->y;
+    dest->Center_z = arCenter->z;
 }
 
 // @f4 0x141cc78e0  bsmain/BSMultiBoundSphere.cpp:348
 struct Src {
     uint8_t unk00[0x18];
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
-    float unk24;
+    uint32_t Center_x;
+    uint32_t Center_y;
+    uint32_t Center_z;
+    float Radius;
 };
 
 struct Dest {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
+    uint32_t m_kCenter_x;
+    uint32_t m_kCenter_y;
+    uint32_t m_kCenter_z;
     float unk0c;
 };
 
 extern "C" void BSMultiBoundSphere_GetNiBound(Src* self, Dest* dest)
 {
-    float a = self->unk24;
-    dest->unk00 = self->unk18;
-    dest->unk04 = self->unk1c;
-    dest->unk08 = self->unk20;
+    float a = self->Radius;
+    dest->m_kCenter_x = self->Center_x;
+    dest->m_kCenter_y = self->Center_y;
+    dest->m_kCenter_z = self->Center_z;
     dest->unk0c = a;
 }
 

@@ -82,10 +82,10 @@ namespace hkUtf8
     class Iterator
     {
     public:
-        Iterator(const char* s) : m_cur(s), m_char(-1) {}
+        Iterator(const char* s) : m_utf8(s), m_current(-1) {}
         bool advance(int* numBytes = 0);
-        const char* m_cur;
-        int m_char;
+        const char* m_utf8;
+        int m_current;
     };
 
     int wideFromUtf8(wchar_t* dst, int dstCap, const char* src, int srcCount);
@@ -99,7 +99,7 @@ int hkUtf8::wideFromUtf8(wchar_t* dst, int dstCap, const char* src, int srcCount
     while (it.advance())
     {
         if (n < dstCap)
-            dst[n] = (wchar_t)it.m_char;
+            dst[n] = (wchar_t)it.m_current;
         n++;
     }
     if (n < dstCap)
@@ -112,11 +112,11 @@ int hkUtf8::wideFromUtf8(wchar_t* dst, int dstCap, const char* src, int srcCount
 
 // @f4 0x141896670  Havok/common/base/container/string/hkUtf8.cpp:277
 namespace ns_hkUtf8_WideFromUtf8_ctor {
-struct Object;
+struct hkUtf8_WideFromUtf8;
 
 extern unsigned char hkContainerTempAllocator_s_alloc[];
-void hkArrayUtil_reserve(void*, void*, Object*, int, int);
-void hkArrayUtil_reserveMore(void*, Object*, int);
+void hkArrayUtil_reserve(void*, void*, hkUtf8_WideFromUtf8*, int, int);
+void hkArrayUtil_reserveMore(void*, hkUtf8_WideFromUtf8*, int);
 __declspec(noalias) int hkUtf8_strLen(const char* __restrict);
 bool hkUtf8_Iterator_advance(void*, int);
 
@@ -126,7 +126,7 @@ struct Iterator
     int m_current;
 };
 
-struct Object
+struct hkUtf8_WideFromUtf8
 {
     wchar_t* m_data;
     int m_size;
@@ -156,7 +156,7 @@ struct Object
 
 struct WideFromUtf8
 {
-    Object m_wide;
+    hkUtf8_WideFromUtf8 m_wide;
 
     WideFromUtf8* hkUtf8_WideFromUtf8_ctor(const char* __restrict s);
 };
@@ -295,42 +295,42 @@ char* hkAddByteOffsetConst_wchar_t(char* a, size_t b) {
 
 // @f4 0x1418969c0  Havok/common/base/container/array/hkarray.h:308
 namespace ns_hkArray_wchar_t_hkContainerTempAllocator_ctor {
-struct Object;
+struct hkArray_wchar_t_hkContainerTempAllocator;
 
-struct Object
+struct hkArray_wchar_t_hkContainerTempAllocator
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    unsigned int m_capacityAndFlags; // +0xc
 };
 
 
-Object* hkArray_wchar_t_hkContainerTempAllocator_ctor(Object* apArg1)
+hkArray_wchar_t_hkContainerTempAllocator* hkArray_wchar_t_hkContainerTempAllocator_ctor(hkArray_wchar_t_hkContainerTempAllocator* apArg1)
 {
-    apArg1->mc = 0x80000000;
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
+    apArg1->m_capacityAndFlags = 0x80000000;
+    apArg1->m_data = 0;
+    apArg1->m_size = 0;
     return apArg1;
 }
 }   // namespace ns_hkArray_wchar_t_hkContainerTempAllocator_ctor
 
 // @f4 0x1418969e0  Havok/common/base/container/array/hkarray.inl:114
 namespace ns_hkArrayBase_wchar_t_ctor {
-struct Object;
+struct hkArrayBase_wchar_t;
 
-struct Object
+struct hkArrayBase_wchar_t
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    unsigned int m_capacityAndFlags; // +0xc
 };
 
 
-Object* hkArrayBase_wchar_t_ctor(Object* apArg1)
+hkArrayBase_wchar_t* hkArrayBase_wchar_t_ctor(hkArrayBase_wchar_t* apArg1)
 {
-    apArg1->mc = 0x80000000;
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
+    apArg1->m_capacityAndFlags = 0x80000000;
+    apArg1->m_data = 0;
+    apArg1->m_size = 0;
     return apArg1;
 }
 }   // namespace ns_hkArrayBase_wchar_t_ctor
@@ -419,19 +419,19 @@ template void hkArrayBase<hknpMotionPropertiesId>::_pushBack(hkMemoryAllocator& 
 
 // @f4 0x141896a70  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_wchar_t_reserve {
-struct HashTable
+struct hkArrayBase_wchar_t
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
+void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArrayBase_wchar_t* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_wchar_t_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
+HashSlot* hkArrayBase_wchar_t_reserve(hkArrayBase_wchar_t* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;

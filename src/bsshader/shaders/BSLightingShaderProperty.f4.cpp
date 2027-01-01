@@ -134,23 +134,23 @@ public:
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
-    RenderPassArray passLists[3];
-    BSRenderPass* depthPass;
-    RenderPassArray passList;
-    NiColor* ownedData;
+    RenderPassArray kDepthMapRenderPassListA[3];
+    BSRenderPass* pDepthRenderPass;
+    RenderPassArray kForwardPassList;
+    NiColor* pEmitColor;
     BSFixedString rootName;
 };
 
 BSLightingShaderProperty::~BSLightingShaderProperty()
 {
     if ((flags & 0x400000) > 0) {
-        void* data = ownedData;
+        void* data = pEmitColor;
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(data, false);
     }
-    BSRenderPass* pass = depthPass;
+    BSRenderPass* pass = pDepthRenderPass;
     if (pass) {
         BSRenderPass_dtor(pass);
         BSRenderPass_operator_delete(pass, 0x58);
@@ -223,13 +223,13 @@ struct BSLightingShaderProperty {
 
     void** vtable;
     uint8_t unknown08[0x24];
-    uint32_t lastRenderState;
-    uint64_t flags;
-    RenderPassArray passes;
+    uint32_t iLastRenderPassState;
+    uint64_t ulFlags;
+    RenderPassArray kRenderPassList;
     uint64_t kDebugRenderPassList_pPassList;
-    BSFadeNode* fadeNode;
+    BSFadeNode* pFadeNode;
     uint64_t pEffectData;
-    LightingMaterial* material;
+    LightingMaterial* pMaterial;
 };
 
 // Builds the property's render pass for one render mode, or returns none when the object is hidden.
@@ -238,22 +238,22 @@ RenderPassArray* BSLightingShaderProperty::GetRenderPasses_LocalMap(BSGeometry* 
     MemoryContextScope context(28);
     RenderPassArray* result = 0;
     GeometryProperty* property = apGeom->property;
-    float fade = fadeNode->fCurrentFade * material->alpha;
-    if (!(flags & 0x8002) && !(property && (property->flags & 1)) && fade >= 1.0f) {
+    float fade = pFadeNode->fCurrentFade * pMaterial->alpha;
+    if (!(ulFlags & 0x8002) && !(property && (property->flags & 1)) && fade >= 1.0f) {
         uint32_t state = auiRenderMode << 8;
-        if (lastRenderState != state) {
-            lastRenderState = state;
-            BSShaderProperty_RenderPassArray_Clear(&passes);
+        if (iLastRenderPassState != state) {
+            iLastRenderPassState = state;
+            BSShaderProperty_RenderPassArray_Clear(&kRenderPassList);
             uint32_t uiutilTechnique = reinterpret_cast<GetTechniqueCall>(vtable[0x1e8 / 8])(this);
             if (property && property->GetFlag(9)) {
                 uiutilTechnique |= 0x80;
             }
-            if (auiRenderMode != 0x25 && (flags & 0x4000)) {
+            if (auiRenderMode != 0x25 && (ulFlags & 0x4000)) {
                 uiutilTechnique |= 0x80000;
             } else {
                 uiutilTechnique |= 0x2000000;
             }
-            BSRenderPass* pass = BSShaderProperty_RenderPassArray_Add(&passes, BSUtilityShader_pInstance, this, apGeom, uiutilTechnique, 0, 0, 0, 0, 0);
+            BSRenderPass* pass = BSShaderProperty_RenderPassArray_Add(&kRenderPassList, BSUtilityShader_pInstance, this, apGeom, uiutilTechnique, 0, 0, 0, 0, 0);
             pass->eAccumulationHint = 0;
             if (pass->pCommandBuffer) {
                 BSGraphics_Renderer_CleanupCommandBuffer(&BSGraphics_gRenderer, pass->pCommandBuffer);
@@ -261,7 +261,7 @@ RenderPassArray* BSLightingShaderProperty::GetRenderPasses_LocalMap(BSGeometry* 
             }
             pass->pCommandBuffer = BSUtilityShader_CreateCommandBuffer(BSUtilityShader_pInstance, pass);
         }
-        result = &passes;
+        result = &kRenderPassList;
     }
     return result;
 }

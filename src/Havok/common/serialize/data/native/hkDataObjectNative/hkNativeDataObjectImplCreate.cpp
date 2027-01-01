@@ -23,7 +23,7 @@ extern int hkError_messageWarning(int id, const char* description, const char* f
 
 class hkClassAccessor {
 public:
-    void* m_ptr[2];
+    void* m_variant[2];
     hkClassAccessor(hkVariant& v);
 };
 
@@ -42,12 +42,12 @@ public:
 
 class hkDataObjectNative : public hkDataObjectImpl {
 public:
-    hkClassAccessor m_accessor;
+    hkClassAccessor m_object;
     hkDataWorldNative* m_world;
-    hkBool m_isRefOwned;
+    hkBool m_hasOwnedRef;
 
     hkDataObjectNative(hkVariant& v, hkDataWorldNative* w, hkBool isRefOwned)
-        : m_accessor(v), m_world(w), m_isRefOwned(isRefOwned) {}
+        : m_object(v), m_world(w), m_hasOwnedRef(isRefOwned) {}
 };
 
 // src: PC_PDB_2019 0x1417d9230

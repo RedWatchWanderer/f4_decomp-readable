@@ -324,7 +324,7 @@ class BSTObjectArena : public Allocator
 {
     struct Page
     {
-        T items[N]; // Fixed-capacity storage for the arena elements.
+        T cBuffer[N]; // Fixed-capacity storage for the arena elements.
         Page* pNext;
     };
 
@@ -356,7 +356,7 @@ class BSTObjectArena : public Allocator
 
     void* Reserve()
     {
-        if (!pCurr || pCurrAddPos == reinterpret_cast<char*>(pCurr->items + N)) {
+        if (!pCurr || pCurrAddPos == reinterpret_cast<char*>(pCurr->cBuffer + N)) {
             Page* page = AllocatePage();
             pCurr = page;
             pCurrAddPos = reinterpret_cast<char*>(page);
@@ -417,25 +417,25 @@ bool MakePathIntoArray(const char* apFilePath, PathArena& arFilePathA)
 namespace ns_BSTObjectArena_Add_int64 {
 extern "C" void* BSTObjectArena_Reserve_char(void* self);
 
-struct BSTObjectArena_Add_int64_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint32_t unk38;
+struct BSTObjectArena {
+    uint64_t pScrapHeap;
+    uint64_t pHead;
+    uint64_t ppTail;
+    uint64_t pCurr;
+    uint64_t pAvail;
+    uint64_t pCurrAddPos;
+    uint64_t pCurrHeadPos;
+    uint32_t Size;
 };
 
-extern "C" uint32_t BSTObjectArena_Add_int64(BSTObjectArena_Add_int64_Struct* self, uint64_t aP0, uint64_t aP1)
+extern "C" uint32_t BSTObjectArena_Add_int64(BSTObjectArena* self, uint64_t aP0, uint64_t aP1)
 {
     void* slot = BSTObjectArena_Reserve_char(self);
     if (slot != nullptr) {
         *reinterpret_cast<uint64_t*>(slot) = aP0;
         *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(slot) + 8) = aP1;
     }
-    return self->unk38 - 1;
+    return self->Size - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_int64
 
@@ -449,24 +449,24 @@ struct PairEntry
 };
 
 // The container: an entry count sits at 0x38.
-class EntryTable
+class BSTObjectArena
 {
 public:
-    unsigned long long unk00;
-    unsigned long long unk08;
-    unsigned long long unk10;
-    unsigned long long unk18;
-    unsigned long long unk20;
-    unsigned long long unk28;
-    unsigned long long unk30;
-    int count;
+    unsigned long long pScrapHeap;
+    unsigned long long pHead;
+    unsigned long long ppTail;
+    unsigned long long pCurr;
+    unsigned long long pAvail;
+    unsigned long long pCurrAddPos;
+    unsigned long long pCurrHeadPos;
+    int Size;
 };
 
-void* BSTObjectArena_Reserve_char(EntryTable* self, void* first, void* second);
+void* BSTObjectArena_Reserve_char(BSTObjectArena* self, void* first, void* second);
 
 // src: reasoned name (reserves an entry and stores the pair in it, then reports
 // how many entries are left).
-int BSTObjectArena_Add_char_uint64(EntryTable* self, void* aP0, void* aP1)
+int BSTObjectArena_Add_char_uint64(BSTObjectArena* self, void* aP0, void* aP1)
 {
     PairEntry* entry = (PairEntry*)BSTObjectArena_Reserve_char(self, aP0, aP1);
     if (entry)
@@ -474,7 +474,7 @@ int BSTObjectArena_Add_char_uint64(EntryTable* self, void* aP0, void* aP1)
         entry->first = aP0;
         entry->second = aP1;
     }
-    return self->count - 1;
+    return self->Size - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_char_uint64
 
@@ -512,65 +512,65 @@ namespace ns_BSTObjectArena_dtor_char {
 typedef uint64_t ArenaSlot[2];
 
 // One block of the arena: 32 slots, then the link to the next block.
-struct ArenaPage
+struct BSTObjectArena_Page
 {
-    ArenaSlot slots[32];
-    ArenaPage* next;
+    ArenaSlot cBuffer[32];
+    BSTObjectArena_Page* pNext;
 };
 
-struct ObjectArena
+struct BSTObjectArena
 {
-    void* unknown00;
-    ArenaPage* head;        // 08: oldest block
-    ArenaPage** tailLink;   // 10
-    ArenaPage* current;     // 18: block being filled
-    ArenaPage* freePages;   // 20
-    ArenaSlot* writePos;        // 28
-    ArenaSlot* readPos;         // 30
-    uint32_t count;         // 38
+    void* pScrapHeap;
+    BSTObjectArena_Page* pHead;        // 08: oldest block
+    BSTObjectArena_Page** ppTail;   // 10
+    BSTObjectArena_Page* pCurr;     // 18: block being filled
+    BSTObjectArena_Page* pAvail;   // 20
+    ArenaSlot* pCurrAddPos;        // 28
+    ArenaSlot* pCurrHeadPos;         // 30
+    uint32_t Size;         // 38
 };
 
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
-void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* arena, BSTObjectArena_Page* page);
+void BSTObjectArenaScrapAllocBase_dtor(BSTObjectArena* arena);
 
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
+inline void ReleaseHead(BSTObjectArena* arena, BSTObjectArena_Page* page, BSTObjectArena_Page* next)
 {
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
+    if (page == arena->pCurr) {
+        arena->pCurrAddPos = 0;
+        arena->pCurrHeadPos = 0;
+        arena->ppTail = &arena->pHead;
+        arena->pCurr = 0;
     } else {
-        arena->readPos = next->slots;
+        arena->pCurrHeadPos = next->cBuffer;
     }
     BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    arena->head = next;
+    arena->pHead = next;
 }
 
 // Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_dtor_char(ObjectArena* arena)
+void BSTObjectArena_dtor_char(BSTObjectArena* arena)
 {
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 32) {
-            ArenaPage* next = page->next;
+    while (arena->Size) {
+        BSTObjectArena_Page* page = arena->pHead;
+        ++arena->pCurrHeadPos;
+        if (arena->pCurrHeadPos >= page->cBuffer + 32) {
+            BSTObjectArena_Page* next = page->pNext;
             ReleaseHead(arena, page, next);
         }
-        --arena->count;
+        --arena->Size;
     }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next);
+    while (arena->pHead) {
+        BSTObjectArena_Page* next = arena->pHead->pNext;
+        ReleaseHead(arena, arena->pHead, next);
     }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
-    while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
+    arena->pCurr = 0;
+    arena->pCurrAddPos = 0;
+    arena->pCurrHeadPos = 0;
+    arena->ppTail = &arena->pHead;
+    while (arena->pAvail) {
+        BSTObjectArena_Page* next = arena->pAvail->pNext;
+        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
+        arena->pAvail = next;
     }
     BSTObjectArenaScrapAllocBase_dtor(arena);
 }
@@ -587,21 +587,21 @@ struct CursorPair {
 };
 
 struct CursorRange {
-    void* field_00;
-    void* field_08;
-    void* field_10;
-    void* field_18;
-    void* field_20;
-    void* field_28;
-    void* field_30;
+    void* pScrapHeap;
+    void* pHead;
+    void* ppTail;
+    void* pCurr;
+    void* pAvail;
+    void* pCurrAddPos;
+    void* pCurrHeadPos;
 
     CursorPair BSTObjectArena_Begin_char();
 };
 
 inline CursorPair CursorBeginPair(CursorRange* range) {
-    void* cursor = range->field_28;
-    if (range->field_18 != nullptr) {
-        void* limit = static_cast<char*>(range->field_18) + 0x200;
+    void* cursor = range->pCurrAddPos;
+    if (range->pCurr != nullptr) {
+        void* limit = static_cast<char*>(range->pCurr) + 0x200;
         if (cursor >= limit) {
             void* link = *static_cast<void**>(limit);
             if (link != nullptr) {
@@ -613,12 +613,12 @@ inline CursorPair CursorBeginPair(CursorRange* range) {
 }
 
 inline CursorPair CursorLinkPair(CursorRange* range) {
-    void* first = range->field_08 != nullptr ? range->field_30 : nullptr;
-    return CursorPair(first, range->field_08);
+    void* first = range->pHead != nullptr ? range->pCurrHeadPos : nullptr;
+    return CursorPair(first, range->pHead);
 }
 
 CursorPair CursorRange::BSTObjectArena_Begin_char() {
-    return field_30 == field_28 ? CursorBeginPair(this) : CursorLinkPair(this);
+    return pCurrHeadPos == pCurrAddPos ? CursorBeginPair(this) : CursorLinkPair(this);
 }
 
 // @f4 0x141b46410  bscore/BSTObjectArena.h:367
@@ -626,70 +626,70 @@ namespace ns_BSTObjectArena_Clear_char {
 typedef uint64_t ArenaSlot[2];
 
 // One block of the arena: 32 slots, then the link to the next block.
-struct ArenaPage
+struct BSTObjectArena_Page
 {
-    ArenaSlot slots[32];
-    ArenaPage* next;
+    ArenaSlot cBuffer[32];
+    BSTObjectArena_Page* pNext;
 };
 
-struct ObjectArena
+struct BSTObjectArena
 {
-    void* unknown00;
-    ArenaPage* head;        // 08: oldest block
-    ArenaPage** tailLink;   // 10
-    ArenaPage* current;     // 18: block being filled
-    ArenaPage* freePages;   // 20
-    ArenaSlot* writePos;        // 28
-    ArenaSlot* readPos;         // 30
-    uint32_t count;         // 38
+    void* pScrapHeap;
+    BSTObjectArena_Page* pHead;        // 08: oldest block
+    BSTObjectArena_Page** ppTail;   // 10
+    BSTObjectArena_Page* pCurr;     // 18: block being filled
+    BSTObjectArena_Page* pAvail;   // 20
+    ArenaSlot* pCurrAddPos;        // 28
+    ArenaSlot* pCurrHeadPos;         // 30
+    uint32_t Size;         // 38
 };
 
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* arena, BSTObjectArena_Page* page);
 
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next, bool release)
+inline void ReleaseHead(BSTObjectArena* arena, BSTObjectArena_Page* page, BSTObjectArena_Page* next, bool release)
 {
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
+    if (page == arena->pCurr) {
+        arena->pCurrAddPos = 0;
+        arena->pCurrHeadPos = 0;
+        arena->ppTail = &arena->pHead;
+        arena->pCurr = 0;
     } else {
-        arena->readPos = next->slots;
+        arena->pCurrHeadPos = next->cBuffer;
     }
     if (release) {
         BSTObjectArenaScrapAlloc_Deallocate(arena, page);
     } else {
-        page->next = arena->freePages;
-        arena->freePages = arena->head;
+        page->pNext = arena->pAvail;
+        arena->pAvail = arena->pHead;
     }
-    arena->head = next;
+    arena->pHead = next;
 }
 
 // Drops every queued slot; blocks are freed when release is set, else kept on the spare list.
-void BSTObjectArena_Clear_char(ObjectArena* arena, bool abFreeMemory)
+void BSTObjectArena_Clear_char(BSTObjectArena* arena, bool abFreeMemory)
 {
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 32) {
-            ArenaPage* next = page->next;
+    while (arena->Size) {
+        BSTObjectArena_Page* page = arena->pHead;
+        ++arena->pCurrHeadPos;
+        if (arena->pCurrHeadPos >= page->cBuffer + 32) {
+            BSTObjectArena_Page* next = page->pNext;
             ReleaseHead(arena, page, next, abFreeMemory);
         }
-        --arena->count;
+        --arena->Size;
     }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next, abFreeMemory);
+    while (arena->pHead) {
+        BSTObjectArena_Page* next = arena->pHead->pNext;
+        ReleaseHead(arena, arena->pHead, next, abFreeMemory);
     }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
+    arena->pCurr = 0;
+    arena->pCurrAddPos = 0;
+    arena->pCurrHeadPos = 0;
+    arena->ppTail = &arena->pHead;
     if (abFreeMemory) {
-    while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
+    while (arena->pAvail) {
+        BSTObjectArena_Page* next = arena->pAvail->pNext;
+        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
+        arena->pAvail = next;
     }
     }
 }
@@ -719,20 +719,20 @@ class BSTObjectArena : public Allocator {
 public:
     // One page: N items, then the link to the next page.  src: reasoned (the link follows the items)
     struct Page {
-        T items[N];
-        Page* next;
+        T cBuffer[N];
+        Page* pNext;
     };
 
     void ClearFront(bool freePage);
 
     // src: reasoned (the field offsets are read from the code)
-    Page* head;
-    Page** tail;
-    Page* last;
-    Page* freePages;
-    T* back;
-    T* front;
-    uint32_t size;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 };
 
 // Drops the front item (it needs no destructor); past the end of the first page, removes that page (RemoveHeadPage,
@@ -740,29 +740,29 @@ public:
 template <>
 void BSTObjectArena<BSTTupleCharUInt64Item, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool abFreeMemory)
 {
-    ++front;
-    Page* page = head;
-    Page** link = &page->next;
-    if (front >= reinterpret_cast<BSTTupleCharUInt64Item*>(link)) {
+    ++pCurrHeadPos;
+    Page* page = pHead;
+    Page** link = &page->pNext;
+    if (pCurrHeadPos >= reinterpret_cast<BSTTupleCharUInt64Item*>(link)) {
         Page* next = *link;
-        if (page == last) {
-            tail = &head;
-            back = 0;
-            front = 0;
-            last = 0;
+        if (page == pCurr) {
+            ppTail = &pHead;
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            pCurr = 0;
         } else {
-            front = next->items;
+            pCurrHeadPos = next->cBuffer;
         }
         if (abFreeMemory) {
             BSTObjectArenaScrapAlloc_Deallocate(page);
-            head = next;
+            pHead = next;
         } else {
-            *link = freePages;
-            freePages = head;
-            head = next;
+            *link = pAvail;
+            pAvail = pHead;
+            pHead = next;
         }
     }
-    --size;
+    --Size;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_char
 
@@ -776,35 +776,35 @@ struct QueueBlock
 
 struct QueueBlockPool;
 
-struct BlockQueue
+struct BSTObjectArena
 {
-    QueueBlockPool* pool;
-    QueueBlock* head;
-    QueueBlock** tailLink;
-    QueueBlock* tail;
-    QueueBlock* recycled;
-    QueueBlock* writeBlock;
-    QueueBlock* readBlock;
+    QueueBlockPool* pScrapHeap;
+    QueueBlock* pHead;
+    QueueBlock** ppTail;
+    QueueBlock* pCurr;
+    QueueBlock* pAvail;
+    QueueBlock* pCurrAddPos;
+    QueueBlock* pCurrHeadPos;
 };
 
-void BSTObjectArenaScrapAlloc_Deallocate(BlockQueue* queue, QueueBlock* block);
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* queue, QueueBlock* block);
 
-void BSTObjectArena_RemoveHeadPage_char(BlockQueue* queue, bool abFreeMemory)
+void BSTObjectArena_RemoveHeadPage_char(BSTObjectArena* queue, bool abFreeMemory)
 {
-    QueueBlock*& head = queue->head;
+    QueueBlock*& head = queue->pHead;
     QueueBlock* block = head;
     QueueBlock* next = block->next;
 
-    if (block == queue->tail)
+    if (block == queue->pCurr)
     {
-        queue->tailLink = &head;
-        queue->writeBlock = 0;
-        queue->readBlock = 0;
-        queue->tail = 0;
+        queue->ppTail = &head;
+        queue->pCurrAddPos = 0;
+        queue->pCurrHeadPos = 0;
+        queue->pCurr = 0;
     }
     else
     {
-        queue->readBlock = next;
+        queue->pCurrHeadPos = next;
     }
 
     if (abFreeMemory)
@@ -814,10 +814,10 @@ void BSTObjectArena_RemoveHeadPage_char(BlockQueue* queue, bool abFreeMemory)
     }
     else
     {
-        block->next = queue->recycled;
+        block->next = queue->pAvail;
         QueueBlock* removed = next;
         std::swap(head, removed);
-        queue->recycled = removed;
+        queue->pAvail = removed;
     }
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_char
@@ -825,43 +825,43 @@ void BSTObjectArena_RemoveHeadPage_char(BlockQueue* queue, bool abFreeMemory)
 // @f4 0x141b466f0  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_char {
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void*, uint32_t sz);
-struct Block {
-    char data[0x200];
-    Block* next;
+struct BSTObjectArena_Page {
+    char cBuffer[0x200];
+    BSTObjectArena_Page* pNext;
 };
-struct Queue {
-    uint64_t u0;
-    Block* head;
-    Block** tailLink;
-    Block* tail;
-    Block* freeList;
-    char* cur;
-    char* first;
-    uint32_t count;
+struct BSTObjectArena {
+    uint64_t pScrapHeap;
+    BSTObjectArena_Page* pHead;
+    BSTObjectArena_Page** ppTail;
+    BSTObjectArena_Page* pCurr;
+    BSTObjectArena_Page* pAvail;
+    char* pCurrAddPos;
+    char* pCurrHeadPos;
+    uint32_t Size;
 };
-void* BSTObjectArena_Reserve_char(Queue* q) {
-    Block* t = q->tail;
-    if (!t || q->cur == (char*)t + 0x200) {
-        Block* blk = q->freeList;
+void* BSTObjectArena_Reserve_char(BSTObjectArena* q) {
+    BSTObjectArena_Page* t = q->pCurr;
+    if (!t || q->pCurrAddPos == (char*)t + 0x200) {
+        BSTObjectArena_Page* blk = q->pAvail;
         if (blk) {
-            q->freeList = blk->next;
+            q->pAvail = blk->pNext;
         } else {
-            blk = (Block*)BSTObjectArenaScrapAlloc_Allocate(q, 0x208);
+            blk = (BSTObjectArena_Page*)BSTObjectArenaScrapAlloc_Allocate(q, 0x208);
         }
         if (blk) {
-            blk->next = 0;
-            *q->tailLink = blk;
-            q->tailLink = &blk->next;
+            blk->pNext = 0;
+            *q->ppTail = blk;
+            q->ppTail = &blk->pNext;
         }
-        q->tail = blk;
-        q->cur = (char*)blk;
-        if (!q->first) {
-            q->first = (char*)blk;
+        q->pCurr = blk;
+        q->pCurrAddPos = (char*)blk;
+        if (!q->pCurrHeadPos) {
+            q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->cur;
-    q->count++;
-    q->cur += 0x10;
+    void* slot = q->pCurrAddPos;
+    q->Size++;
+    q->pCurrAddPos += 0x10;
     return slot;
 }
 }   // namespace ns_BSTObjectArena_Reserve_char

@@ -30,7 +30,7 @@ namespace NonMorphFaceManagement
 {
     struct InstanceData
     {
-        void* pInstance;   // 0x0
+        void* pInstanceData;   // 0x0
     };
 
     void RequestInstanceHandle(InstanceData& arData, unsigned int aiCount, const BSFixedString* apNames, IAnimationGraphManagerHolder& arHolder);
@@ -39,7 +39,7 @@ namespace NonMorphFaceManagement
 
 struct HighProcessData
 {
-    NonMorphFaceManagement::InstanceData faceData;   // 0x0
+    NonMorphFaceManagement::InstanceData NonMorphChannelsInstance;   // 0x0
 };
 
 class TESRace
@@ -258,7 +258,7 @@ namespace
     // Asks for the face instance handle of a race with lip-synch names when the high process has none yet.
     void GetNonMorphFaceManagementHandleIfNecessary(HighProcessData& arHighProcess, Actor& arActor)
     {
-        if (arHighProcess.faceData.pInstance)
+        if (arHighProcess.NonMorphChannelsInstance.pInstanceData)
             return;
         TESRace* pRace = arActor.pRace;
         unsigned int uiCount = pRace->iLipSynchNameCount;
@@ -269,7 +269,7 @@ namespace
         }
         // Only the race's own names are requested; the default count alone does not start an instance.
         if (uiCount && arActor.pRace->iLipSynchNameCount)
-            NonMorphFaceManagement::RequestInstanceHandle(arHighProcess.faceData, uiCount, pRace->pLipSynchNames, arActor);
+            NonMorphFaceManagement::RequestInstanceHandle(arHighProcess.NonMorphChannelsInstance, uiCount, pRace->pLipSynchNames, arActor);
     }
 }
 
@@ -332,7 +332,7 @@ void AIProcess::SetFacesLipSynchResourceAndSoundHandle(Actor& arActor, LipResour
     if (pHigh)
     {
         GetNonMorphFaceManagementHandleIfNecessary(*pHigh, arActor);
-        if (pHigh->faceData.pInstance)
-            NonMorphFaceManagement::SpeakSound(pHigh->faceData, arhAnim, ahSound);
+        if (pHigh->NonMorphChannelsInstance.pInstanceData)
+            NonMorphFaceManagement::SpeakSound(pHigh->NonMorphChannelsInstance, arhAnim, ahSound);
     }
 }

@@ -379,9 +379,9 @@ public:
 
     void AddAvoidNode(const BSPathingAvoidNode& arNode);
 
-    unsigned int uiRequestID;                                // +0x010
+    unsigned int hActor;                                // +0x010
     unsigned int eState;                                     // +0x014
-    unsigned int eSearchState;                               // +0x018
+    unsigned int eLastState;                               // +0x018
 };
 
 // src: PC_PDB_2019 CombatFlagsT<T>  (game/ai/combat/combatdefs.h)
@@ -578,7 +578,7 @@ public:
     std::aligned_storage<0x20, 8>::type DestinationData;     // +0x008
     unsigned int hRef;                                       // +0x028
     float UpdateRefTimer;                                    // +0x02c
-    unsigned int uiPad030;                                   // +0x030
+    unsigned int UpdateRefTimer_fTargetTime;                                   // +0x030
 };
 
 // src: PC_PDB_2019 CombatPathDestinationActor  (game/ai/combat/combatpath.h)
@@ -760,8 +760,8 @@ struct CombatActorRef
 // alive, and the pointer to use (the resolved one, or the context's cached one).
 struct CombatActorPtr
 {
-    NiPointer<Actor> spActor;
-    Actor* volatile pActor;
+    NiPointer<Actor> spObject;
+    Actor* volatile pObject;
 };
 
 class CombatBehaviorAccessors
@@ -776,16 +776,16 @@ public:
     {
         const ActorHandle hContext = GetActorContext()->hAttacker;
         const CombatActorRef kRef(GetActorContext()->spCachedAttacker, hContext);
-        arAttacker.spActor.m_pObject = 0;
+        arAttacker.spObject.m_pObject = 0;
         if (kRef.hActor.iBits)
         {
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
-                kRef.hActor, arAttacker.spActor);
-            arAttacker.pActor = arAttacker.spActor.m_pObject;
+                kRef.hActor, arAttacker.spObject);
+            arAttacker.pObject = arAttacker.spObject.m_pObject;
         }
         else
         {
-            arAttacker.pActor = kRef.pActor;
+            arAttacker.pObject = kRef.pActor;
         }
     }
 
@@ -793,16 +793,16 @@ public:
     {
         const ActorHandle hContext = GetActorContext()->hTarget;
         const CombatActorRef kRef(GetActorContext()->spCachedTarget, hContext);
-        arTarget.spActor.m_pObject = 0;
+        arTarget.spObject.m_pObject = 0;
         if (kRef.hActor.iBits)
         {
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
-                kRef.hActor, arTarget.spActor);
-            arTarget.pActor = arTarget.spActor.m_pObject;
+                kRef.hActor, arTarget.spObject);
+            arTarget.pObject = arTarget.spObject.m_pObject;
         }
         else
         {
-            arTarget.pActor = kRef.pActor;
+            arTarget.pObject = kRef.pActor;
         }
     }
 
@@ -859,10 +859,10 @@ void CombatBehaviorSideswipe::Enter()
     CombatActorPtr sptarget;
     CombatBehaviorAccessors::GetTarget(sptarget);
 
-    Actor* const pAttacker = spattacker.pActor;
+    Actor* const pAttacker = spattacker.pObject;
     if (pAttacker != 0)
     {
-        Actor* const pTarget = sptarget.pActor;
+        Actor* const pTarget = sptarget.pObject;
         if (pTarget != 0)
         {
             const float fToTargetX = pAttacker->Location.x - pTarget->Location.x;
@@ -880,12 +880,12 @@ void CombatBehaviorSideswipe::Enter()
     }
 
     const float foptimalRange = CombatBehaviorAccessors::GetActorContext()->pCombatInventory->fOptimalMinRange;
-    const float fChargeDistance = CombatAIFormulas_CalcChargeDistance(spattacker.pActor, sptarget.pActor) + foptimalRange;
+    const float fChargeDistance = CombatAIFormulas_CalcChargeDistance(spattacker.pObject, sptarget.pObject) + foptimalRange;
 
     void* const pSearchStorage =
         MemoryManager::GetSingleton().Allocate(sizeof(CombatTargetLocationSearch), 0, false);
     spTargetLocationSearch = pSearchStorage != 0
-        ? new (pSearchStorage) CombatTargetLocationSearch(spattacker.pActor, sptarget.pActor, foptimalRange)
+        ? new (pSearchStorage) CombatTargetLocationSearch(spattacker.pObject, sptarget.pObject, foptimalRange)
         : 0;
 
     void* const pResultStorage =
@@ -911,18 +911,18 @@ void CombatBehaviorSideswipe::Enter()
               bIsSideChosen, bSidePreference)
         : 0;
 
-    CombatPathDestinationActor destination(sptarget.pActor, foptimalRange);
+    CombatPathDestinationActor destination(sptarget.pObject, foptimalRange);
     CombatPathingGoalPolicyCharge goalPolicy(spTargetLocationSearch.m_pObject,
                                              spSearchData.m_pObject);
     CombatPathingSearchPolicyCharge searchPolicy(spTargetLocationSearch.m_pObject,
                                                  spSearchData.m_pObject);
 
-    spPath = CombatPathUtilities::CreateGenericPath(spattacker.pActor, goalPolicy, searchPolicy,
+    spPath = CombatPathUtilities::CreateGenericPath(spattacker.pObject, goalPolicy, searchPolicy,
                                                    destination, CombatFlagsT<__int64>(0xd0005));
 
     spPath->GetRequest()->fSpeedMult = CombatPath::GetNormalizedSpeed(CombatPath::kSpeedCharge);
     BSPathingRequest* const pRequest = spPath->GetRequest();
-    Actor* const pAvoidActor = sptarget.pActor;
+    Actor* const pAvoidActor = sptarget.pObject;
     const float fAvoidNodeCost = -FLT_MAX;
     pRequest->uiFlags |= 0x800;
     CombatPath* const pPath = spPath.m_pObject;
@@ -940,5 +940,5 @@ void CombatBehaviorSideswipe::Enter()
     CombatBehaviorContextChargingMovement* const pContext =
         CombatBehaviorAccessors::GetCurrentContext();
     pContext->hMoveTarget =
-        BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandleOf(sptarget.pActor);
+        BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandleOf(sptarget.pObject);
 }

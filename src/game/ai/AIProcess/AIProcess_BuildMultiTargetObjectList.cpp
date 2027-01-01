@@ -114,11 +114,11 @@ class TESObjectCELL : public TESForm, public TESFullName
 public:
     enum { kInterior = 1 };
 
-    bool IsInterior() const { return (cellFlags & kInterior) != 0; }
+    bool IsInterior() const { return (sCellFlags & kInterior) != 0; }
 
-    BSSpinLock cellRefLock;
-    BSSpinLock grassLock;
-    unsigned short cellFlags;
+    BSSpinLock GrassCreateLock;
+    BSSpinLock GrassTaskLock;
+    unsigned short sCellFlags;
 };
 
 // src: PC_PDB_2019 0x140717f60

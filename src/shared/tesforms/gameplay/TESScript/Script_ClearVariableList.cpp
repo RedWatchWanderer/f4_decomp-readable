@@ -47,7 +47,7 @@ protected:
 
 private:
     unsigned char m_unk00[0x70];                  // +0x00
-    BSSimpleList<ScriptVariable*> m_variableList; // +0x70
+    BSSimpleList<ScriptVariable*> listVariables; // +0x70
 };
 
 inline void operator delete(void* apBlock)
@@ -57,7 +57,7 @@ inline void operator delete(void* apBlock)
 
 void Script::ClearVariableList()
 {
-    BSSimpleList<ScriptVariable*>* pList = &m_variableList;
+    BSSimpleList<ScriptVariable*>* pList = &listVariables;
     while (pList && !BSSimpleList_ScriptVariable_IsEmpty(pList))
     {
         if (pList->m_item)

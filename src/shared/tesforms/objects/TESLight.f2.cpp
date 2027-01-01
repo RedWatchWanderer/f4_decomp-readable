@@ -27,10 +27,10 @@ namespace ns_TESObjectLIGH_Load {
 struct TESFile
 {
     uint64_t unk000[86];
-    uint16_t version;            // +0x2b0
+    uint16_t m_currentform_sFormVersion;            // +0x2b0
     uint16_t m_currentform_sVCVersion;
     uint32_t m_currentchunkID;
-    uint32_t chunkSize;          // +0x2b8
+    uint32_t m_actualChunkSize;          // +0x2b8
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -89,18 +89,18 @@ public:
         };
     };
     uint32_t data_fNearDistance;
-    float    nearClip;           // +0x164
+    float    data_fFlickerPeriodRecip;           // +0x164
     uint32_t unk168[2];
     float    data_fAttenConstant;             // +0x170
     float    data_fAttenScalar;             // +0x174
     float    data_fAttenExponent;             // +0x178
     uint32_t data_GodrayNearClipDistance;
-    uint32_t fnam;               // +0x180
+    uint32_t fFade;               // +0x180
     uint32_t unk184;
-    uint64_t snam;               // +0x188
+    uint64_t pSound;               // +0x188
     uint8_t  texture190[0x20];   // +0x190
-    uint64_t lnam;               // +0x1b0
-    uint64_t wgdr;               // +0x1b8
+    uint64_t pLensFlare;               // +0x1b0
+    uint64_t pGodRays;               // +0x1b8
 };
 
 uint8_t TESFile_GetTESForm(TESFile* file);
@@ -154,9 +154,9 @@ bool TESObjectLIGH::Load(TESFile* apFile)
             {
                 ContextSave context(0x62);
                 AutoScrapBuffer buffer;
-                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->chunkSize, 8);
+                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->m_actualChunkSize, 8);
                 char* text = buffer.pPtr;
-                TESFile_GetChunkData_uint(apFile, text, apFile->chunkSize);
+                TESFile_GetChunkData_uint(apFile, text, apFile->m_actualChunkSize);
                 SetFormEditorID(text);
                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
                 context.Restore();
@@ -187,7 +187,7 @@ bool TESObjectLIGH::Load(TESFile* apFile)
             }
             break;
         case 0x4d414e46:
-            TESFile_GetChunkData_uint(apFile, &fnam, 4);
+            TESFile_GetChunkData_uint(apFile, &fFade, 4);
             break;
         case 0x4e4f4349:
             TESTexture_LoadTextureChunk(texture0a8, apFile);
@@ -196,14 +196,14 @@ bool TESObjectLIGH::Load(TESFile* apFile)
             {
                 uint32_t fval = 0;
                 TESFile_GetChunkData_uint(apFile, &fval, 4);
-                snam = fval;
+                pSound = fval;
             }
             break;
         case 0x4d414e4c:
             {
                 uint32_t fval = 0;
                 TESFile_GetChunkData_uint(apFile, &fval, 4);
-                lnam = fval;
+                pLensFlare = fval;
             }
             break;
         case 0x4e525450:
@@ -219,7 +219,7 @@ bool TESObjectLIGH::Load(TESFile* apFile)
             {
                 uint32_t fval = 0;
                 TESFile_GetChunkData_uint(apFile, &fval, 4);
-                wgdr = fval;
+                pGodRays = fval;
             }
             break;
         case 0x44444f4d:
@@ -257,10 +257,10 @@ bool TESObjectLIGH::Load(TESFile* apFile)
                 data_fAttenScalar = 1.0f;
                 data_fAttenExponent = 2.0f;
             }
-            if (nearClip > 1.0f)
-                nearClip = 1.0f;
-            else if (nearClip < 0.0f)
-                nearClip = 0.0f;
+            if (data_fFlickerPeriodRecip > 1.0f)
+                data_fFlickerPeriodRecip = 1.0f;
+            else if (data_fFlickerPeriodRecip < 0.0f)
+                data_fFlickerPeriodRecip = 0.0f;
         }
         if (!TESFile_NextChunk(apFile))
             break;
@@ -527,7 +527,7 @@ public:
   virtual void IsMultiBoundNode();
   virtual BSGeometry *IsGeometry();
   char objectData[0xb0 - 8];
-  NiPoint3 worldBoundCenter;
+  NiPoint3 m_kWorldBound_m_kCenter;
   float worldBoundRadius;
 };
 
@@ -553,9 +553,9 @@ bool TESObjectLIGH::GetLightDistance(NiAVObject *pObject, const NiPoint3 &rLight
     return false;
   NiNode *pNode = pObject->IsNode();
   if (pNode) {
-    float dx = rLightPoint.x - pNode->worldBoundCenter.x;
-    float dy = rLightPoint.y - pNode->worldBoundCenter.y;
-    float dz = rLightPoint.z - pNode->worldBoundCenter.z;
+    float dx = rLightPoint.x - pNode->m_kWorldBound_m_kCenter.x;
+    float dy = rLightPoint.y - pNode->m_kWorldBound_m_kCenter.y;
+    float dz = rLightPoint.z - pNode->m_kWorldBound_m_kCenter.z;
     float fDistance = sqrtf(dx * dx + dy * dy + dz * dz) - pNode->worldBoundRadius;
     if (!(fDistance > rfRadius)) {
       unsigned I = pNode->childrenSize;
@@ -568,9 +568,9 @@ bool TESObjectLIGH::GetLightDistance(NiAVObject *pObject, const NiPoint3 &rLight
   } else {
     BSGeometry *pgeom = pObject->IsGeometry();
     if (pgeom) {
-      float dx = rLightPoint.x - pgeom->worldBoundCenter.x;
-      float dy = rLightPoint.y - pgeom->worldBoundCenter.y;
-      float dz = rLightPoint.z - pgeom->worldBoundCenter.z;
+      float dx = rLightPoint.x - pgeom->m_kWorldBound_m_kCenter.x;
+      float dy = rLightPoint.y - pgeom->m_kWorldBound_m_kCenter.y;
+      float dz = rLightPoint.z - pgeom->m_kWorldBound_m_kCenter.z;
       float fDistance = sqrtf(dx * dx + dy * dy + dz * dz) - pgeom->worldBoundRadius;
       if (fDistance < rfRadius) {
         rfRadius = fDistance;
@@ -600,7 +600,7 @@ public:
 		uint32_t u;
 		float f;
 	} value;            // 08
-	const char* name;   // 10
+	const char* pKey;   // 10
 };
 
 extern Setting ATTENUATION_SETTINGS_eLinearMethod;

@@ -197,12 +197,12 @@ template <typename T>
 class ArrayLH
 {
 public:
-    T*    pData;
+    T*    Data_Data;
     UPInt Size;
     UPInt Capacity;
 
     UPInt       GetSize() const                 { return Size; }
-    const T&    operator[](UPInt i) const       { return pData[i]; }
+    const T&    operator[](UPInt i) const       { return Data_Data[i]; }
 };
 
 class DisplayList
@@ -465,12 +465,12 @@ template <typename T>
 class ArrayLH
 {
 public:
-    T*    pData;
+    T*    Data_Data;
     UPInt Size;
     UPInt Capacity;
 
     UPInt       GetSize() const                 { return Size; }
-    const T&    operator[](UPInt i) const       { return pData[i]; }
+    const T&    operator[](UPInt i) const       { return Data_Data[i]; }
 };
 
 class DisplayList

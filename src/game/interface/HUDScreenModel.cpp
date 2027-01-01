@@ -96,24 +96,24 @@ int HUDScreenModel_ProcessEvent(HUDScreenModel* self)
 // @f4 0x140a030a0  game/interface/HUDScreenModel.cpp:99
 namespace ns_HUDScreenModel_InitModel {
 struct HUDScreenModel;
-struct Object2;
+struct BSResource_Entry;
 struct NiNode;
-struct Object4;
-struct Object5;
+struct NiAVObject;
+struct Interface3D_Renderer;
 
 struct HUDScreenModel
 {
     uint8_t pad0[0x10];
     unsigned char m10;
     uint8_t pad11[0x7];
-    Object2* hModel_pEntry;
+    BSResource_Entry* hModel_pEntry;
     void InitModel();
 };
 
-struct Object2
+struct BSResource_Entry
 {
     uint8_t pad0[0x20];
-    NiNode* m20;
+    NiNode* Data;
 };
 
 struct NiNode
@@ -122,35 +122,35 @@ struct NiNode
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void vf3();
-    virtual Object4* IsNode();
+    virtual NiAVObject* IsNode();
 };
 
-struct Object4
+struct NiAVObject
 {
     virtual void vf0();
     virtual void* DeleteThis();
     int m_uiRefCount;
     uint8_t padc[0x54];
-    float m60;
-    float m64;
-    float m68;
+    float m_kLocal_m_Translate_x;
+    float m_kLocal_m_Translate_y;
+    float m_kLocal_m_Translate_z;
 };
 
-struct Object5
+struct Interface3D_Renderer
 {
     uint8_t pad0[0x48];
-    float m48;
+    float OpacityAlpha;
     uint8_t pad4c[0x7];
-    unsigned char m53;
+    unsigned char bPostAA;
 };
 
-struct StackObj20
+struct NiUpdateData
 {
-    float m0;
+    float fTime;
     uint8_t pad4[0x4];
-    void* m8;
+    void* pCamera;
     void* m10;
-    int m18;
+    int FadeNodeDepth;
 };
 
 extern "C" float fUIFlatModel_TranslateX_uValue_str;
@@ -160,19 +160,19 @@ extern "C" float fHUDOpacity_uValue_str;
 extern "C" void* sFlatModelMesh_Shadow_uValue_str;
 extern "C" void* sFlatModelMaterial_uValue_str;
 extern "C" void* sFlatModelMaterial_Shadow_uValue_str;
-extern "C" Object5* Interface3D_Renderer_GetByName(void*);
-extern "C" void Interface3D_Renderer_MainScreen_SetBackgroundMode(Object5*, int);
-extern "C" void Interface3D_Renderer_MainScreen_SetScreenAttached3D(Object5*, Object4*);
-extern "C" void Interface3D_Renderer_MainScreen_EnableScreenAttached3DMasking(Object5*, void*, void*);
-extern "C" void Interface3D_Renderer_Offscreen_SetRenderTargetSize(Object5*, int);
-extern "C" void Interface3D_Renderer_Offscreen_SetDisplayMode(Object5*, int, int, void*);
-extern "C" void Interface3D_Renderer_Offscreen_SetPostEffect(Object5*, int);
-extern "C" void NiAVObject_Update(Object4*, void*);
+extern "C" Interface3D_Renderer* Interface3D_Renderer_GetByName(void*);
+extern "C" void Interface3D_Renderer_MainScreen_SetBackgroundMode(Interface3D_Renderer*, int);
+extern "C" void Interface3D_Renderer_MainScreen_SetScreenAttached3D(Interface3D_Renderer*, NiAVObject*);
+extern "C" void Interface3D_Renderer_MainScreen_EnableScreenAttached3DMasking(Interface3D_Renderer*, void*, void*);
+extern "C" void Interface3D_Renderer_Offscreen_SetRenderTargetSize(Interface3D_Renderer*, int);
+extern "C" void Interface3D_Renderer_Offscreen_SetDisplayMode(Interface3D_Renderer*, int, int, void*);
+extern "C" void Interface3D_Renderer_Offscreen_SetPostEffect(Interface3D_Renderer*, int);
+extern "C" void NiAVObject_Update(NiAVObject*, void*);
 
 void HUDScreenModel::InitModel()
 {
-    StackObj20 data;
-    Object4* result = hModel_pEntry->m20->IsNode();
+    NiUpdateData data;
+    NiAVObject* result = hModel_pEntry->Data->IsNode();
     if (result != 0)
     {
         _InterlockedIncrement((long*)&result->m_uiRefCount);
@@ -180,22 +180,22 @@ void HUDScreenModel::InitModel()
     float value0 = fUIFlatModel_TranslateX_uValue_str;
     float value1 = fUIFlatModel_TranslateY_uValue_str;
     float value2 = fUIFlatModel_TranslateZ_uValue_str;
-    result->m60 = value0;
-    result->m64 = value1;
-    result->m68 = value2;
-    data.m8 = 0;
+    result->m_kLocal_m_Translate_x = value0;
+    result->m_kLocal_m_Translate_y = value1;
+    result->m_kLocal_m_Translate_z = value2;
+    data.pCamera = 0;
     data.m10 = 0;
-    data.m18 = 0;
-    data.m0 = 0.0f;
+    data.FadeNodeDepth = 0;
+    data.fTime = 0.0f;
     NiAVObject_Update(result, &data);
-    Object5* renderer = Interface3D_Renderer_GetByName(&m10);
+    Interface3D_Renderer* renderer = Interface3D_Renderer_GetByName(&m10);
     Interface3D_Renderer_MainScreen_SetScreenAttached3D(renderer, result);
     Interface3D_Renderer_Offscreen_SetDisplayMode(renderer, Interface3D::SM_SCREEN_ATTACHED, 0, sFlatModelMaterial_uValue_str);
     Interface3D_Renderer_MainScreen_EnableScreenAttached3DMasking(renderer, sFlatModelMesh_Shadow_uValue_str, sFlatModelMaterial_Shadow_uValue_str);
     Interface3D_Renderer_Offscreen_SetPostEffect(renderer, Interface3D::PE_HUD_GLASS);
-    renderer->m53 = 1;
+    renderer->bPostAA = 1;
     Interface3D_Renderer_MainScreen_SetBackgroundMode(renderer, Interface3D::BG_LIVE);
-    renderer->m48 = fHUDOpacity_uValue_str;
+    renderer->OpacityAlpha = fHUDOpacity_uValue_str;
     Interface3D_Renderer_Offscreen_SetRenderTargetSize(renderer, Interface3D::OM_FULL_FRAME);
     long count0 = _InterlockedDecrement((long*)&result->m_uiRefCount);
     if (count0 == 0)

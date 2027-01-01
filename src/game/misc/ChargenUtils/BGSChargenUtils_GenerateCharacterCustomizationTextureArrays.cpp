@@ -46,7 +46,7 @@ enum ErrorCode
 };
 struct ID
 {
-    unsigned file, ext, dir;
+    unsigned uiFile, uiExt, uiDir;
     ID(const char* apPath);
 };
 struct EntryBase
@@ -62,29 +62,29 @@ struct TextureEntry : EntryBase
 struct ReleaseQueue
 {
     size_t lock;
-    TextureEntry *head, **tail;
+    TextureEntry *pHead, **ppTail;
 };
 extern void BSResource_EntryQueue_Push_NiTexture(ReleaseQueue* self, TextureEntry* apEntry);
 struct EntryBucketQueue
 {
-    ReleaseQueue buckets[64];
-    volatile unsigned step;
-    void enqueue(TextureEntry* entry, unsigned bucket) { BSResource_EntryQueue_Push_NiTexture(&buckets[bucket % 64], entry); }
-    void release(TextureEntry* entry) { enqueue(entry, step + 63); }
+    ReleaseQueue Buckets[64];
+    volatile unsigned uiStep;
+    void enqueue(TextureEntry* entry, unsigned bucket) { BSResource_EntryQueue_Push_NiTexture(&Buckets[bucket % 64], entry); }
+    void release(TextureEntry* entry) { enqueue(entry, uiStep + 63); }
 };
 struct TextureDB
 {
     char state[0x180];
     char cache[0x22700 - 0x180];
-    EntryBucketQueue releaseQueue;
+    EntryBucketQueue ReleaseQueue;
 };
 struct TextureHandle
 {
-    TextureEntry* entry;
-    TextureHandle() : entry(0) {}
+    TextureEntry* pEntry;
+    TextureHandle() : pEntry(0) {}
     ~TextureHandle();
-    bool operator==(const TextureHandle& rhs) const { return entry == rhs.entry; }
-    TexturePointer GetData() const { return entry->data; }
+    bool operator==(const TextureHandle& rhs) const { return pEntry == rhs.pEntry; }
+    TexturePointer GetData() const { return pEntry->data; }
 };
 } // namespace BSResource
 using namespace BSResource;
@@ -105,11 +105,11 @@ struct EntryDBBaseUtil
 
 inline TextureHandle::~TextureHandle()
 {
-    if (entry)
+    if (pEntry)
     {
         TextureDB* db = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
-        if (EntryDBBaseUtil::ReleaseEntryAction(entry))
-            db->releaseQueue.release(entry);
+        if (EntryDBBaseUtil::ReleaseEntryAction(pEntry))
+            db->ReleaseQueue.release(pEntry);
     }
 }
 // The call reads the target NPC directly and returns its sex as an enum.
@@ -121,8 +121,8 @@ class TESNPC
 
 struct TextureArrayArgs
 {
-    unsigned uiIndex;
-    SEX eSex;
+    unsigned i;
+    SEX sex;
 };
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_baecf9f4(TextureDB*, TextureHandle*, const TextureArrayArgs&);
 
@@ -132,19 +132,19 @@ static __forceinline ErrorCode RequestTexture(TextureDB* db, TextureHandle& hand
     TextureEntry* entry = BSResource_REntryCache_Acquire_NiTexture_BSTextureDB(db->cache, id, BSResource_REntryCache_NoOpFunctor_NiTexture);
     if (entry)
     {
-        if (handle.entry == entry)
+        if (handle.pEntry == entry)
             BSResource_RHandleType_operator_assign_TESDataHandler(&handle, 0);
         result = EntryDBBaseUtil::RequestUserCreateAction(entry);
     }
-    TextureEntry* old = handle.entry;
+    TextureEntry* old = handle.pEntry;
     if (entry != old)
     {
-        handle.entry = entry;
+        handle.pEntry = entry;
         if (old)
         {
             TextureDB* rdb = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
             if (EntryDBBaseUtil::ReleaseEntryAction(old))
-                rdb->releaseQueue.release(old);
+                rdb->ReleaseQueue.release(old);
         }
     }
     return result;
@@ -155,7 +155,7 @@ namespace BSFaceGenUtils
 struct FaceGenData
 {
     unsigned uiRefCount;
-    TexturePointer spTextureArrays[4];
+    TexturePointer spTexturesA[4];
 };
 }
 
@@ -191,6 +191,6 @@ void BGSChargenUtils::GenerateCharacterCustomizationTextureArrays()
             }
         }
         TexturePointer spTexture = handle.GetData();
-        spCustomizationData->spTextureArrays[i] = spTexture;
+        spCustomizationData->spTexturesA[i] = spTexture;
     }
 }

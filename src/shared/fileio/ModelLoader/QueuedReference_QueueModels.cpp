@@ -138,15 +138,15 @@ class TBO_InstanceData
 {
 public:
     virtual ~TBO_InstanceData();
-    void IncRef() { _InterlockedIncrement(&iRefCount); }
+    void IncRef() { _InterlockedIncrement(&uiRefCount); }
     void DecRef()
     {
-        long newRefCount = _InterlockedDecrement(&iRefCount);
+        long newRefCount = _InterlockedDecrement(&uiRefCount);
         if (newRefCount == 0)
             delete this;
     }
 
-    volatile long iRefCount;           // 0x08
+    volatile long uiRefCount;           // 0x08
 };
 
 class BSExtraData;

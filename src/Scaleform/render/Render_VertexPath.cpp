@@ -339,53 +339,53 @@ void VertexPath::FinalizePath(unsigned, unsigned, bool, bool)
 
 // @f4 0x14242fbe0  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_PushBack {
-struct Object
+struct Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4
 {
     uint8_t unknown000[0x8];
-    uint64_t count;
-    uint64_t capacity;
+    uint64_t Size;
+    uint64_t NumPages;
     uint8_t unknown018[0x8];
-    uint64_t** blocks;
+    uint64_t** Pages;
 };
 
-void Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_allocPage(Object* object, uint64_t blockIndex);
+void Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_allocPage(Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4* object, uint64_t blockIndex);
 
-void Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_PushBack(Object* object, uint64_t* val)
+void Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_PushBack(Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4* object, uint64_t* val)
 {
-    uint64_t blockIndex = object->count >> 2;
-    if (blockIndex >= object->capacity)
+    uint64_t blockIndex = object->Size >> 2;
+    if (blockIndex >= object->NumPages)
         Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_allocPage(object, blockIndex);
-    uint32_t slot = (uint32_t)object->count & 3;
-    object->blocks[blockIndex][slot] = *val;
-    ++object->count;
+    uint32_t slot = (uint32_t)object->Size & 3;
+    object->Pages[blockIndex][slot] = *val;
+    ++object->Size;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_PushBack
 
 // @f4 0x14242fc40  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_PushBack {
 // A segmented array of pointers: 16 items per block.
-struct BlockList {
-    void* vftable;       // 00
-    uint64_t count;      // 08
-    uint64_t blockCount; // 10
+struct Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16 {
+    void* pHeap;       // 00
+    uint64_t Size;      // 08
+    uint64_t NumPages; // 10
     char pad18[8];
-    void*** blocks;      // 20
+    void*** Pages;      // 20
 
     void Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_PushBack(void* const& item);
 };
 // Make room for block `block`.
-void Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_allocPage(BlockList* list, uint64_t block);
+void Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_allocPage(Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16* list, uint64_t block);
 
 // Append `item`, adding a block when the last one is full.
-void BlockList::Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_PushBack(void* const& val)
+void Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16::Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_PushBack(void* const& val)
 {
-    uint64_t block = count >> 4;
-    if (block >= blockCount)
+    uint64_t block = Size >> 4;
+    if (block >= NumPages)
     {
         Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_allocPage(this, block);
     }
-    blocks[block][count & 0xf] = val;
-    ++count;
+    Pages[block][Size & 0xf] = val;
+    ++Size;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_PushBack
 
@@ -438,49 +438,49 @@ struct PathBasic
     uint64_t unknown000;
 };
 
-struct Object
+struct Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4
 {
     uint8_t unknown000[0x8];
-    uint64_t count;
-    uint64_t capacity;
+    uint64_t Size;
+    uint64_t NumPages;
     uint8_t unknown018[0x8];
-    PathBasic** blocks;
+    PathBasic** Pages;
 };
 
-void Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_allocPage(Object* object, uint64_t blockIndex);
+void Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_allocPage(Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4* object, uint64_t blockIndex);
 
-PathBasic* Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_dataPtr(Object* object)
+PathBasic* Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_dataPtr(Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4* object)
 {
-    uint64_t blockIndex = object->count >> 2;
-    if (blockIndex >= object->capacity)
+    uint64_t blockIndex = object->Size >> 2;
+    if (blockIndex >= object->NumPages)
     {
         Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_allocPage(object, blockIndex);
     }
-    uint32_t slot = (uint32_t)object->count & 3;
-    PathBasic* block = object->blocks[blockIndex];
+    uint32_t slot = (uint32_t)object->Size & 3;
+    PathBasic* block = object->Pages[blockIndex];
     return &block[slot];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_dataPtr
 
 // @f4 0x14242fe20  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_dataPtr {
-struct PagedStorage {
-    void* heap;
-    size_t size;
-    size_t pageCount;
-    size_t pageCapacity;
-    uint64_t** pages;
+struct Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16 {
+    void* pHeap;
+    size_t Size;
+    size_t NumPages;
+    size_t MaxPages;
+    uint64_t** Pages;
 };
 
-extern void Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_allocPage(PagedStorage* storage, size_t pageIndex);
+extern void Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_allocPage(Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16* storage, size_t pageIndex);
 
-uint64_t* Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_dataPtr(PagedStorage* storage)
+uint64_t* Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_dataPtr(Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16* storage)
 {
     const size_t elementsPerPage = 16;
-    size_t pageIndex = storage->size / elementsPerPage;
-    if (pageIndex >= storage->pageCount) {
+    size_t pageIndex = storage->Size / elementsPerPage;
+    if (pageIndex >= storage->NumPages) {
         Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_allocPage(storage, pageIndex);
     }
-    return &storage->pages[pageIndex][storage->size % elementsPerPage];
+    return &storage->Pages[pageIndex][storage->Size % elementsPerPage];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_dataPtr

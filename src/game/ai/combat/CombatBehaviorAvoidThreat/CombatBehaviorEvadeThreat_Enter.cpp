@@ -50,14 +50,14 @@ struct ActorSource {
   ActorSource(Actor *a, const ActorHandle &h) : direct(a), handle(a ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
 struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
+  NiPointer<Actor> spObject;
+  Actor *pObject;
   ActorRef(const ActorSource &source) {
     if (source.handle.iBits) {
-      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, held);
-      actor = held;
+      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, spObject);
+      pObject = spObject;
     } else
-      actor = source.direct;
+      pObject = source.direct;
   }
 };
 
@@ -106,8 +106,8 @@ public:
 };
 template <class T> class SweptShape : public Shape {
 public:
-  T shape;
-  NiPoint3 sweep;
+  T mShape;
+  NiPoint3 Translation;
   SweptShape();
 };
 void CreateMovingCapsule(Actor *apActor, const NiPoint3 &arVector, SweptShape<Capsule> &arMovingCapsule);
@@ -115,7 +115,7 @@ void CreateMovingCapsule(Actor *apActor, const NiPoint3 &arVector, SweptShape<Ca
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Capsule, CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 extern NiPoint3 NiPoint3_ZERO;
 inline CombatMathUtilities::Capsule::Capsule() : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), p0(NiPoint3_ZERO), p1(NiPoint3_ZERO), r0(0), r1(0) {}
-template <class T> inline CombatMathUtilities::SweptShape<T>::SweptShape() : Shape(CombatMathUtilities_ShapeT_uiShapeType_Capsule), sweep(NiPoint3_ZERO) {}
+template <class T> inline CombatMathUtilities::SweptShape<T>::SweptShape() : Shape(CombatMathUtilities_ShapeT_uiShapeType_Capsule), Translation(NiPoint3_ZERO) {}
 
 class CombatThreatMap {
 public:
@@ -194,7 +194,7 @@ extern void *NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement
 
 struct CombatState {
   char targetInformation[0x7c];
-  float fThreatValue;
+  float fThreatScore;
 };
 class CombatController {
 public:
@@ -243,10 +243,10 @@ struct CombatBehaviorContextAvoidThreat {
 class CombatBehaviorThread {
 public:
   char stackAndExecutionState[0x128];
-  ObjectPtr current;
+  ObjectPtr ContextPtr;
   char pad[0x158 - 0x128 - sizeof(ObjectPtr)];
   CombatBehaviorController *pController;
-  ObjectPtr GetCurrent() const { return current; }
+  ObjectPtr GetCurrent() const { return ContextPtr; }
   CombatBehaviorContextAvoidThreat *GetContext() const {
     ObjectPtr cur = GetCurrent();
     BehaviorFrames *frames = cur.pThread;
@@ -368,10 +368,10 @@ static inline NiPoint3 MovementDelta(const NiPoint3 &goal, const NiPoint3 &start
 void CombatBehaviorEvadeThreat::Enter() {
   CombatBehaviorContextAvoidThreat *context = CombatBehaviorController_pCurrentThread->GetContext();
   if (context->spThreat) {
-    float fThreatScore = CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatState->fThreatValue;
+    float fThreatScore = CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatState->fThreatScore;
     CombatController *state = CombatBehaviorController_pCurrentThread->pController->pCombatController;
     ActorRef spattacker(ActorSource(state->spCachedAttacker, ActorHandleCopy(state->hAttacker)));
-    Actor *attacker = spattacker.actor;
+    Actor *attacker = spattacker.pObject;
     if (Actor_IsPathing(attacker)) {
       SmartPtr<BSPathingSolution> spcurrentPath;
       Actor_GetCurrentPathingRequest(attacker, &spcurrentPath);

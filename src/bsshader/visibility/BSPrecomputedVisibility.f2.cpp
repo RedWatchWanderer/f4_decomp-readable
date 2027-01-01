@@ -480,9 +480,9 @@ class BSMultiBoundNode;
 
 namespace BSPreCulledObjects {
 struct ObjectRecord {
-    NiAVObject* obj;
-    unsigned flags;
-    ObjectRecord() : obj(0), flags(0) {}
+    NiAVObject* pObj;
+    unsigned Flags;
+    ObjectRecord() : pObj(0), Flags(0) {}
 };
 }
 template <class T, class A, unsigned N> class BSTObjectArena;
@@ -553,13 +553,13 @@ public:
     virtual BSFadeNode* IsFadeNode();
     virtual BSMultiBoundNode* IsMultiBoundNode();
     char pad0[0xb0 - 8];
-    float cx, cy, cz, radius;
+    float m_kWorldBound_m_kCenter_x, m_kWorldBound_m_kCenter_y, m_kWorldBound_m_kCenter_z, radius;
     char pad1[0x108 - 0xc0];
-    unsigned long long flags;
+    unsigned long long m_uFlags;
     char pad2[0x118 - 0x110];
-    float fadeAmount;
-    bool HasFadeBit() const { return (flags >> 14) & 1; }
-    bool HasGeomBit() const { return (flags >> 29) & 1; }
+    float fFadeAmount;
+    bool HasFadeBit() const { return (m_uFlags >> 14) & 1; }
+    bool HasGeomBit() const { return (m_uFlags >> 29) & 1; }
 };
 class NiNode : public NiAVObject {
 public:
@@ -578,19 +578,19 @@ struct GeomElem { char b[0x20]; };
 class BSFadeNode : public NiNode {
 public:
     char pad6[0x168 - 0x138];
-    GeomElem* geomData;
+    GeomElem* kGeomArray_pBuffer;
     char pad7[0x178 - 0x170];
-    unsigned geomCount;
+    unsigned kGeomArray_iSize;
     char pad8[0x1a0 - 0x17c];
-    float fadeIn;
+    float fCurrentFade;
     GeomElem* Begin() {
         GeomElem* r = 0;
-        if (geomCount) r = geomData;
+        if (kGeomArray_iSize) r = kGeomArray_pBuffer;
         return r;
     }
     GeomElem* End() {
         GeomElem* r = 0;
-        if (geomCount) r = geomData + geomCount;
+        if (kGeomArray_iSize) r = kGeomArray_pBuffer + kGeomArray_iSize;
         return r;
     }
 };
@@ -613,11 +613,11 @@ typedef BSTObjectArena<BSPreCulledObjects::ObjectRecord, BSTObjectArenaScrapAllo
 typedef BSScrapArray<Umbra::Vector3> BoundsArray;
 
 struct GatherClosure {
-    Umbra::Vector3* min;
-    Umbra::Vector3* max;
-    Umbra::OcclusionBuffer** umbra;
-    ObjectArena** visible;
-    BoundsArray** dynamic;
+    Umbra::Vector3* umbraAABBMin;
+    Umbra::Vector3* umbraAABBMax;
+    Umbra::OcclusionBuffer** apUmbraObject;
+    ObjectArena** apOUTVisibleObjects;
+    BoundsArray** apOUTDynamicObjectBoundsA;
     bool* isVisible;
 };
 extern bool BSPrecomputedVisibility_lambda_19e804ba_operator_call(GatherClosure* self, GeomElem* elem);
@@ -631,7 +631,7 @@ bool GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena(NiCamera* apCamera
                    BoundsArray* apOUTDynamicObjectBoundsA)
 {
     bool isVisible = false;
-    if (!(ap3D->flags & 1) && ap3D->radius > 0.0f) {
+    if (!(ap3D->m_uFlags & 1) && ap3D->radius > 0.0f) {
         Umbra::Vector3 umbraAABBMin;
         Umbra::Vector3 umbraAABBMax;
         BSMultiBoundNode* multi = ap3D->IsMultiBoundNode();
@@ -648,12 +648,12 @@ bool GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena(NiCamera* apCamera
             umbraAABBMax.z = _mm_cvtss_f32(_mm_shuffle_ps(hi, hi, 0xaa));
         } else {
             float r = ap3D->radius;
-            umbraAABBMin.x = ap3D->cx - r;
-            umbraAABBMin.y = ap3D->cy - r;
-            umbraAABBMin.z = ap3D->cz - r;
-            umbraAABBMax.x = ap3D->cx + r;
-            umbraAABBMax.y = ap3D->cy + r;
-            umbraAABBMax.z = ap3D->cz + r;
+            umbraAABBMin.x = ap3D->m_kWorldBound_m_kCenter_x - r;
+            umbraAABBMin.y = ap3D->m_kWorldBound_m_kCenter_y - r;
+            umbraAABBMin.z = ap3D->m_kWorldBound_m_kCenter_z - r;
+            umbraAABBMax.x = ap3D->m_kWorldBound_m_kCenter_x + r;
+            umbraAABBMax.y = ap3D->m_kWorldBound_m_kCenter_y + r;
+            umbraAABBMax.z = ap3D->m_kWorldBound_m_kCenter_z + r;
         }
 
         if (Umbra_OcclusionBuffer_testAABBVisibility(apUmbraObject, &umbraAABBMin, &umbraAABBMax, false, 0)) {
@@ -665,7 +665,7 @@ bool GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena(NiCamera* apCamera
                     BSFadeNode_OnVisible_NiCamera(fade, *apCamera, false);
                 else
                     BSFadeNode_OnVisibleFadeInOnly(fade);
-                if (fade->fadeIn > 0.0f && fade->fadeAmount > 0.0f) {
+                if (fade->fCurrentFade > 0.0f && fade->fFadeAmount > 0.0f) {
                     if (fade->HasGeomBit())
                         BSFadeNode_UpdateGeomArray(fade, 0xffffffff);
                     GatherClosure c = { &umbraAABBMin, &umbraAABBMax, &apUmbraObject, &apOUTVisibleObjects,
@@ -691,7 +691,7 @@ bool GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena(NiCamera* apCamera
                     }
                 } else {
                     BSPreCulledObjects::ObjectRecord newRecord;
-                    newRecord.obj = ap3D;
+                    newRecord.pObj = ap3D;
                     void* slot = BSTObjectArena_Reserve_BSPreCulledObjects(apOUTVisibleObjects);
                     if (slot)
                         *static_cast<BSPreCulledObjects::ObjectRecord*>(slot) = newRecord;
@@ -1053,9 +1053,9 @@ class BSMultiBoundNode;
 
 namespace BSPreCulledObjects {
 struct ObjectRecord {
-    NiAVObject* obj;
-    unsigned flags;
-    ObjectRecord() : obj(0), flags(0) {}
+    NiAVObject* pObj;
+    unsigned Flags;
+    ObjectRecord() : pObj(0), Flags(0) {}
 };
 }
 template <class T, class A, unsigned N> class BSTObjectArena;
@@ -1126,13 +1126,13 @@ public:
     virtual BSFadeNode* IsFadeNode();
     virtual BSMultiBoundNode* IsMultiBoundNode();
     char pad0[0xb0 - 8];
-    float cx, cy, cz, radius;
+    float m_kWorldBound_m_kCenter_x, m_kWorldBound_m_kCenter_y, m_kWorldBound_m_kCenter_z, radius;
     char pad1[0x108 - 0xc0];
-    unsigned long long flags;
+    unsigned long long m_uFlags;
     char pad2[0x118 - 0x110];
-    float fadeAmount;
-    bool HasFadeBit() const { return (flags >> 14) & 1; }
-    bool HasGeomBit() const { return (flags >> 29) & 1; }
+    float fFadeAmount;
+    bool HasFadeBit() const { return (m_uFlags >> 14) & 1; }
+    bool HasGeomBit() const { return (m_uFlags >> 29) & 1; }
 };
 class NiNode : public NiAVObject {
 public:
@@ -1151,13 +1151,13 @@ struct GeomElem { char b[0x20]; };
 class BSFadeNode : public NiNode {
 public:
     char pad6[0x168 - 0x138];
-    GeomElem* geomData;
+    GeomElem* kGeomArray_pBuffer;
     char pad7[0x178 - 0x170];
-    unsigned geomCount;
+    unsigned kGeomArray_iSize;
     char pad8[0x1a0 - 0x17c];
-    float fadeIn;
-    GeomElem* Begin() { GeomElem* e = 0; if (geomCount) e = geomData; return e; }
-    GeomElem* End() { GeomElem* e = 0; if (geomCount) e = geomData + geomCount; return e; }
+    float fCurrentFade;
+    GeomElem* Begin() { GeomElem* e = 0; if (kGeomArray_iSize) e = kGeomArray_pBuffer; return e; }
+    GeomElem* End() { GeomElem* e = 0; if (kGeomArray_iSize) e = kGeomArray_pBuffer + kGeomArray_iSize; return e; }
 };
 
 extern void BSFadeNode_OnVisible_NiCamera(BSFadeNode *self, class NiCamera const & aCamera, bool abLockLightAdd);
@@ -1171,11 +1171,11 @@ typedef BSTObjectArena<BSPreCulledObjects::ObjectRecord, BSTObjectArenaScrapAllo
 typedef BSScrapArray<Umbra::Vector3> BoundsArray;
 
 struct GatherClosure {
-    Umbra::Vector3* min;
-    Umbra::Vector3* max;
-    const Umbra::ShadowCullerExt** umbra;
-    ObjectArena** visible;
-    BoundsArray** dynamic;
+    Umbra::Vector3* umbraAABBMin;
+    Umbra::Vector3* umbraAABBMax;
+    const Umbra::ShadowCullerExt** apUmbraObject;
+    ObjectArena** apOUTVisibleObjects;
+    BoundsArray** apOUTDynamicObjectBoundsA;
     bool* isVisible;
 };
 extern bool BSPrecomputedVisibility_lambda_1b5e2df3_operator_call(GatherClosure* self, GeomElem* elem);
@@ -1197,7 +1197,7 @@ bool GatherVisible3D_Recursive_ShadowCullerExt_BSTObjectArena(NiCamera* apCamera
                    BoundsArray* apOUTDynamicObjectBoundsA)
 {
     bool isVisible = false;
-    if (!(ap3D->flags & 1) && ap3D->radius > 0.0f) {
+    if (!(ap3D->m_uFlags & 1) && ap3D->radius > 0.0f) {
         Umbra::Vector3 umbraAABBMin;
         Umbra::Vector3 umbraAABBMax;
         BSMultiBoundNode* multi = ap3D->IsMultiBoundNode();
@@ -1214,12 +1214,12 @@ bool GatherVisible3D_Recursive_ShadowCullerExt_BSTObjectArena(NiCamera* apCamera
             umbraAABBMax.z = _mm_cvtss_f32(_mm_shuffle_ps(hi, hi, 0xaa));
         } else {
             float r = ap3D->radius;
-            umbraAABBMin.x = ap3D->cx - r;
-            umbraAABBMin.y = ap3D->cy - r;
-            umbraAABBMin.z = ap3D->cz - r;
-            umbraAABBMax.x = ap3D->cx + r;
-            umbraAABBMax.y = ap3D->cy + r;
-            umbraAABBMax.z = ap3D->cz + r;
+            umbraAABBMin.x = ap3D->m_kWorldBound_m_kCenter_x - r;
+            umbraAABBMin.y = ap3D->m_kWorldBound_m_kCenter_y - r;
+            umbraAABBMin.z = ap3D->m_kWorldBound_m_kCenter_z - r;
+            umbraAABBMax.x = ap3D->m_kWorldBound_m_kCenter_x + r;
+            umbraAABBMax.y = ap3D->m_kWorldBound_m_kCenter_y + r;
+            umbraAABBMax.z = ap3D->m_kWorldBound_m_kCenter_z + r;
         }
 
         if (Umbra_ShadowCullerExt_isAABBActive(apUmbraObject, &umbraAABBMin, &umbraAABBMax)) {
@@ -1231,7 +1231,7 @@ bool GatherVisible3D_Recursive_ShadowCullerExt_BSTObjectArena(NiCamera* apCamera
                     BSFadeNode_OnVisible_NiCamera(fade, *apCamera, false);
                 else
                     BSFadeNode_OnVisibleFadeInOnly(fade);
-                if (fade->fadeIn > 0.0f && fade->fadeAmount > 0.0f) {
+                if (fade->fCurrentFade > 0.0f && fade->fFadeAmount > 0.0f) {
                     if (fade->HasGeomBit())
                         BSFadeNode_UpdateGeomArray(fade, 0xffffffff);
                     GatherClosure c = { &umbraAABBMin, &umbraAABBMax, &apUmbraObject, &apOUTVisibleObjects,
@@ -1257,7 +1257,7 @@ bool GatherVisible3D_Recursive_ShadowCullerExt_BSTObjectArena(NiCamera* apCamera
                     }
                 } else {
                     BSPreCulledObjects::ObjectRecord newRecord;
-                    newRecord.obj = ap3D;
+                    newRecord.pObj = ap3D;
                     void* slot = BSTObjectArena_Reserve_BSPreCulledObjects(apOUTVisibleObjects);
                     if (slot)
                         *static_cast<BSPreCulledObjects::ObjectRecord*>(slot) = newRecord;

@@ -23,9 +23,9 @@ struct Arg1;
 struct BSOrderedNode
 {
 	char pad00[0x140];
-	unsigned int u140;
-	unsigned int u144;
-	unsigned int u148;
+	unsigned int StaticBound_m_kCenter_x;
+	unsigned int StaticBound_m_kCenter_y;
+	unsigned int StaticBound_m_kCenter_z;
 	float StaticBound_m_fRadius;
 	unsigned char bHasStaticBound;
     void CopyMembers(Arg1* apArg1);
@@ -34,11 +34,11 @@ struct BSOrderedNode
 struct Arg1
 {
 	char pad00[0x140];
-	unsigned int u140;
-	unsigned int u144;
-	unsigned int u148;
+	unsigned int StaticBound_m_kCenter_x;
+	unsigned int StaticBound_m_kCenter_y;
+	unsigned int StaticBound_m_kCenter_z;
 	float f14c;
-	unsigned char u150;
+	unsigned char bHasStaticBound;
 };
 
 void BSNiNode_CopyMembers();
@@ -47,12 +47,12 @@ void BSOrderedNode::CopyMembers(Arg1* apDest)
 {
 	BSNiNode_CopyMembers();
 	float f14c2 = StaticBound_m_fRadius;
-	apDest->u140 = u140;
-	apDest->u144 = u144;
-	apDest->u148 = u148;
+	apDest->StaticBound_m_kCenter_x = StaticBound_m_kCenter_x;
+	apDest->StaticBound_m_kCenter_y = StaticBound_m_kCenter_y;
+	apDest->StaticBound_m_kCenter_z = StaticBound_m_kCenter_z;
 	apDest->f14c = f14c2;
 	unsigned char u1502 = bHasStaticBound;
-	apDest->u150 = (unsigned char)u1502;
+	apDest->bHasStaticBound = (unsigned char)u1502;
 }
 }   // namespace ns_BSOrderedNode_CopyMembers
 
@@ -86,14 +86,14 @@ struct Cls {
 
 struct Cls_arg {
     uint8_t unk00[0x3a0];
-    void* field3a0;
+    void* m_pkOstr;
 };
 
 extern "C" void BSOrderedNode_SaveBinary(Cls* self, Cls_arg* kStream)
 {
     NiNode_SaveBinary(self, kStream);
     NiBound_SaveBinary(self->field140, kStream);
-    void* obj = kStream->field3a0;
+    void* obj = kStream->m_pkOstr;
     void** vtable = *reinterpret_cast<void***>(obj);
     typedef uint64_t(__fastcall* Fn)(void*, void*, uint32_t);
     uint64_t result = reinterpret_cast<Fn>(vtable[6])(obj, self->field150, 1);

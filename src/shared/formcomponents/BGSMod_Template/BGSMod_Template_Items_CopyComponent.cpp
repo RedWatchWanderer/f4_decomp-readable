@@ -28,37 +28,37 @@ public:
     {
         struct ContainerData
         {
-            void* pType0;
-            void* pType1;
-            uint32_t count0;
-            uint32_t count1;
+            void* AttachmentA;
+            void* PropertyModA;
+            uint32_t uiAttachmentCount;
+            uint32_t uiPropertyModCount;
         };
 
         ContainerData container;    // 0x00
-        void** nameKeywords;        // 0x18
-        uint16_t unk20;             // 0x20
-        uint16_t unk22;             // 0x22
-        uint16_t unk24;             // 0x24
-        uint8_t unk26;              // 0x26
-        uint8_t unk27;              // 0x27
-        uint8_t nameKeywordCount;   // 0x28
-        uint8_t unk29;              // 0x29
-        uint8_t unk2a;              // 0x2a
+        void** pNameKeywordA;        // 0x18
+        uint16_t usLevelMin;             // 0x20
+        uint16_t usLevelMax;             // 0x22
+        uint16_t usParent;             // 0x24
+        uint8_t cTierStartLevel;              // 0x26
+        uint8_t cAltLevelsPerTier;              // 0x27
+        uint8_t cKeywords;   // 0x28
+        uint8_t bDefault;              // 0x29
+        uint8_t bFullNameEditorOnly;              // 0x2a
     };
 
     void* vtable;               // 0x00
-    void* name;                 // 0x08
+    void* strFullName;                 // 0x08
     void* containerData;        // 0x10
-    uint32_t containerOffset;   // 0x18
+    uint32_t uiSize;   // 0x18
     uint32_t unk1c;             // 0x1c
-    void* owner;                // 0x20
-    void** nameKeywords;        // 0x28
-    uint16_t unk30;             // 0x30
-    uint8_t unk32;              // 0x32
-    uint8_t unk33;              // 0x33
-    uint8_t nameKeywordCount;   // 0x34
-    uint8_t unk35;              // 0x35
-    uint8_t unk36;              // 0x36
+    void* pParentTemplate;                // 0x20
+    void** pNameKeywordA;        // 0x28
+    uint16_t usParent;             // 0x30
+    uint8_t cLevelMin;              // 0x32
+    uint8_t cLevelMax;              // 0x33
+    uint8_t cKeywords;   // 0x34
+    uint8_t cTierStartLevel;              // 0x35
+    uint8_t cAltLevelsPerTier;              // 0x36
     uint8_t flags;              // 0x37
 };
 
@@ -67,18 +67,18 @@ bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunct
 
 struct ItemArray
 {
-    Item** data;                // 0x00
-    uint32_t capacity;          // 0x08
+    Item** pBuffer;                // 0x00
+    uint32_t iAllocSize;          // 0x08
     uint32_t unk0c;             // 0x0c
-    uint32_t size;              // 0x10
+    uint32_t iSize;              // 0x10
     uint32_t unk14;             // 0x14
 
     void SetAllocSize(uint32_t count)
     {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(
             reinterpret_cast<BSTArrayHeapAllocator*>(this));
-        BSTArrayBase_SetAllocSize(reinterpret_cast<BSTArrayBase*>(&size), allocator,
-                      capacity, count, sizeof(Item*));
+        BSTArrayBase_SetAllocSize(reinterpret_cast<BSTArrayBase*>(&iSize), allocator,
+                      iAllocSize, count, sizeof(Item*));
     }
 };
 
@@ -122,48 +122,48 @@ void BGSMod::Template::Items::CopyComponent(BaseFormComponent* apCopyFC, TESForm
 
     ClearDataComponent();
 
-    ItemA.SetAllocSize(pCopy->ItemA.size);
+    ItemA.SetAllocSize(pCopy->ItemA.iSize);
 
-    for (uint32_t i = 0; i < pCopy->ItemA.size; ++i)
+    for (uint32_t i = 0; i < pCopy->ItemA.iSize; ++i)
     {
         Item::Data copyData;
-        copyData.nameKeywords = 0;
-        copyData.container.pType0 = 0;
-        copyData.container.pType1 = 0;
-        copyData.unk20 = 0;
-        copyData.unk22 = 0;
-        copyData.unk24 = 0xffff;
-        copyData.unk26 = 0;
-        copyData.unk27 = 0;
-        copyData.nameKeywordCount = 0;
-        copyData.unk29 = 0;
-        copyData.unk2a = 0;
-        copyData.container.count0 = 0;
-        copyData.container.count1 = 0;
+        copyData.pNameKeywordA = 0;
+        copyData.container.AttachmentA = 0;
+        copyData.container.PropertyModA = 0;
+        copyData.usLevelMin = 0;
+        copyData.usLevelMax = 0;
+        copyData.usParent = 0xffff;
+        copyData.cTierStartLevel = 0;
+        copyData.cAltLevelsPerTier = 0;
+        copyData.cKeywords = 0;
+        copyData.bDefault = 0;
+        copyData.bFullNameEditorOnly = 0;
+        copyData.container.uiAttachmentCount = 0;
+        copyData.container.uiPropertyModCount = 0;
 
-        Item* pItem = pCopy->ItemA.data[i];
+        Item* pItem = pCopy->ItemA.pBuffer[i];
 
-        copyData.nameKeywordCount = pItem->nameKeywordCount;
-        copyData.nameKeywords = pItem->nameKeywords;
-        copyData.unk20 = pItem->unk32;
-        copyData.unk22 = pItem->unk33;
-        copyData.unk24 = pItem->unk30;
-        copyData.unk26 = pItem->unk35;
-        copyData.unk27 = pItem->unk36;
-        copyData.unk2a = (pItem->flags >> 1) & 1;
-        copyData.unk29 = pItem->flags & 1;
+        copyData.cKeywords = pItem->cKeywords;
+        copyData.pNameKeywordA = pItem->pNameKeywordA;
+        copyData.usLevelMin = pItem->cLevelMin;
+        copyData.usLevelMax = pItem->cLevelMax;
+        copyData.usParent = pItem->usParent;
+        copyData.cTierStartLevel = pItem->cTierStartLevel;
+        copyData.cAltLevelsPerTier = pItem->cAltLevelsPerTier;
+        copyData.bFullNameEditorOnly = (pItem->flags >> 1) & 1;
+        copyData.bDefault = pItem->flags & 1;
 
         BGSMod_Container_GetData(&pItem->containerData, &copyData);
 
-        if (copyData.nameKeywordCount)
+        if (copyData.cKeywords)
         {
-            void** pOld = copyData.nameKeywords;
-            copyData.nameKeywords = new void*[copyData.nameKeywordCount];
-            for (uint32_t j = 0; j < copyData.nameKeywordCount; ++j)
-                copyData.nameKeywords[j] = pOld[j];
+            void** pOld = copyData.pNameKeywordA;
+            copyData.pNameKeywordA = new void*[copyData.cKeywords];
+            for (uint32_t j = 0; j < copyData.cKeywords; ++j)
+                copyData.pNameKeywordA[j] = pOld[j];
         }
 
         BGSMod_Template_Items_Add(this, &copyData);
-        TESFullName_CopyComponent(ItemA.data[i], pCopy->ItemA.data[i]);
+        TESFullName_CopyComponent(ItemA.pBuffer[i], pCopy->ItemA.pBuffer[i]);
     }
 }

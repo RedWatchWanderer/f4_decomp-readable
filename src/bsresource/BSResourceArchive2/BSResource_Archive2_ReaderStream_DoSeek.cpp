@@ -49,7 +49,7 @@ namespace BSResource
         virtual ErrorCode DoPrefetchAt(unsigned __int64 auiOffset, unsigned __int64 auiSize, unsigned int auiFlags) const = 0;// slot 11 (+0x58)
 
         unsigned int uiTotalSize;   // 0x08
-        volatile long _refCount;    // 0x0C
+        volatile long uiFlags;    // 0x0C
     };
 
     namespace Archive2

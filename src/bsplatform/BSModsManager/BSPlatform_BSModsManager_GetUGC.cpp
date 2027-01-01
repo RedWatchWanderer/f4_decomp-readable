@@ -64,10 +64,10 @@ public:
 
 class BSModsManager {
     void GetUGCSyncCallback(BNetResult aeRes, uint64_t auiReqId, const BSUserContent& arIn, BNetResult* apOutRes, BSUserContent* apOut);
-    bool IsReady() const { return pPlatform && pPlatform->bInitialized && pAccountMgr && pAccountMgr->IsLoggedIn(true); }
+    bool IsReady() const { return pParent && pParent->bInitialized && pAccountManager && pAccountManager->IsLoggedIn(true); }
 public:
-    BSBethesdaPlatform* pPlatform;
-    BSBNetAccountManager* pAccountMgr;
+    BSBethesdaPlatform* pParent;
+    BSBNetAccountManager* pAccountManager;
 
     uint64_t GetUGCAsync(const char* apId, Fn_t aCb);
     BNetResult GetUGC(const char* apId, BSUserContent& arOut);
@@ -80,7 +80,7 @@ BNetResult BSModsManager::GetUGC(const char* apContentId, BSUserContent& arConte
     arContent.Clear();
     if (IsReady()) {
         uint64_t uirequestId = GetUGCAsync(apContentId, std::bind(&BSModsManager::GetUGCSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult, &arContent));
-        pPlatform->FlushRequest(uirequestId);
+        pParent->FlushRequest(uirequestId);
         return eresult;
     }
     return static_cast<BNetResult>(7);

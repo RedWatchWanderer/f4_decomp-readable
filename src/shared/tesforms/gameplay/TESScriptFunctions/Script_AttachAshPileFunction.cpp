@@ -31,9 +31,9 @@ extern void bhkPickData_ctor_NiPoint3(void *, CFilter, const NiPoint3 &, const N
 class bhkPickData {
 public:
   char npCastQuery[0x60];
-  hkVector4f position, normal;
+  hkVector4f npResult_m_position, npResult_m_normal;
   char pad0[0xa8 - 0x80];
-  unsigned shapeKey;
+  unsigned npResult_m_hitBodyInfo_m_shapeKey;
   char pad1[0xc0 - 0xac];
   char spCastWorld[8];
   unsigned __int64 CustomCollideLayers;
@@ -50,7 +50,7 @@ public:
   float w;
 };
 struct NiMatrix3 {
-  float m[3][4];
+  float m_pEntry[3][4];
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -59,18 +59,18 @@ extern void MemoryManager_UpdateInitState(char *, unsigned *);
 class ExtraDataList;
 extern void ExtraDataList_dtor(ExtraDataList *);
 struct ObjectRefHandle {
-  unsigned value;
-  ObjectRefHandle() : value(BSUntypedPointerHandle_21_5_hNull) {}
-  ObjectRefHandle(const ObjectRefHandle &o) : value(o.value) {}
+  unsigned iBits;
+  ObjectRefHandle() : iBits(BSUntypedPointerHandle_21_5_hNull) {}
+  ObjectRefHandle(const ObjectRefHandle &o) : iBits(o.iBits) {}
 };
 // ExtraDataList::SetAshPileRef: the by-value handle class is passed as the address of the caller's copy
 class ExtraDataList;
 extern void ExtraDataList_SetAshPileRef(ExtraDataList *, const ObjectRefHandle &);
 class ExtraDataList {
 public:
-  long refCount;
+  long uiRefCount;
   void release() {
-    if (!_InterlockedDecrement(&refCount)) {
+    if (!_InterlockedDecrement(&uiRefCount)) {
       ExtraDataList_dtor(this);
       if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
@@ -136,7 +136,7 @@ extern bool bhkPickData_HasHit(const bhkPickData *);
 class hknpShape;
 struct hknpBody {
   char pad[0x48];
-  hknpShape* shape;
+  hknpShape* m_shape;
 };
 extern const hknpBody *bhkPickData_GetBody(const bhkPickData *);
 extern unsigned bhkUtilFunctions_GetMaterialForShape(const void *, unsigned);
@@ -160,25 +160,25 @@ class BGSPrimitive;
 class INSTANCE_FILTER;
 struct NEW_REFR_DATA {
   virtual void HandlePre3D(TESObjectREFR *) {}
-  NiPoint3 location, direction;
-  TESBoundObject *object;
-  TESObjectCELL *interior;
-  TESWorldSpace *world;
-  TESObjectREFR *reference;
-  BGSPrimitive* addPrimitive;
-  void *additionalData;
+  NiPoint3 kLocation, kDirection;
+  TESBoundObject *pObject;
+  TESObjectCELL *pInterior;
+  TESWorldSpace *pWorld;
+  TESObjectREFR *pReference;
+  BGSPrimitive* pAddPrimitive;
+  void *pAdditionalData;
   struct ExtraOwner {
-    ExtraDataList *ptr;
+    ExtraDataList *pPtr;
     ~ExtraOwner() {
-      if (ptr)
-        ptr->release();
+      if (pPtr)
+        pPtr->release();
     }
-  } extra;
-  INSTANCE_FILTER* instanceFilter;
-  BGSObjectInstanceExtra* modExtra;
-  unsigned short maxLevel;
-  bool forcePersist, clearStillLoadingFlag, initializeScripts,
-      initiallyDisabled;
+  } spExtra;
+  INSTANCE_FILTER* pInstanceFilter;
+  BGSObjectInstanceExtra* pModExtra;
+  unsigned short uiMaxLevel;
+  bool bForcePersist, bClearStillLoadingFlag, bInitializeScripts,
+      bInitiallyDisabled;
 };
 class TESDataHandler {
 public:
@@ -195,11 +195,11 @@ static __forceinline TESObjectREFR *GetSmartPointer(const ObjectRefHandle &h) {
   return p;
 }
 struct RefPtr {
-  TESObjectREFR *ptr;
-  RefPtr(TESObjectREFR *p) : ptr(p) {}
-  ~RefPtr() { if (ptr) ptr->references.release(); }
-  TESObjectREFR *operator->() const { return ptr; }
-  operator TESObjectREFR *() const { return ptr; }
+  TESObjectREFR *m_pObject;
+  RefPtr(TESObjectREFR *p) : m_pObject(p) {}
+  ~RefPtr() { if (m_pObject) m_pObject->references.release(); }
+  TESObjectREFR *operator->() const { return m_pObject; }
+  operator TESObjectREFR *() const { return m_pObject; }
 };
 // Q14: the scalar SSE multiply keeps the scale as the destination operand
 static __forceinline float ScaledComponent(float fScale,
@@ -241,16 +241,16 @@ bool Script::AttachAshPileFunction(const SCRIPT_PARAMETER *apParameters,
   TES_Pick(tes_2, pd);
   if (bhkPickData_HasHit(&pd)) {
     unsigned emat =
-        bhkUtilFunctions_GetMaterialForShape(bhkPickData_GetBody(&pd)->shape,
-                      pd.shapeKey);
+        bhkUtilFunctions_GetMaterialForShape(bhkPickData_GetBody(&pd)->m_shape,
+                      pd.npResult_m_hitBodyInfo_m_shapeKey);
     NiPoint3 hitNormal;
     if (bhkUtilFunctions_GetMaterialIsStairs(emat)) {
       BSPathingLocation location = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(apRefObject);
       BSPathing_GetNavmeshNormalForLocation(BSTSingletonSDMBase_pinstanceS_Pathing, &location, hitNormal);
     } else {
-      hitNormal.x = ScaledComponent(fHk2BSScaleSC_TESScriptFunctions, pd.normal.getComponent(0));
-      hitNormal.y = ScaledComponent(fHk2BSScaleSC_TESScriptFunctions, pd.normal.getComponent(1));
-      hitNormal.z = fHk2BSScaleSC_TESScriptFunctions * pd.normal.getComponent(2).getReal();
+      hitNormal.x = ScaledComponent(fHk2BSScaleSC_TESScriptFunctions, pd.npResult_m_normal.getComponent(0));
+      hitNormal.y = ScaledComponent(fHk2BSScaleSC_TESScriptFunctions, pd.npResult_m_normal.getComponent(1));
+      hitNormal.z = fHk2BSScaleSC_TESScriptFunctions * pd.npResult_m_normal.getComponent(2).getReal();
     }
     NiPoint3A normal;
     normal.x = hitNormal.x;
@@ -260,30 +260,30 @@ bool Script::AttachAshPileFunction(const SCRIPT_PARAMETER *apParameters,
     BSUtilities_GetRotationZToVectorTranspose(normal, rot);
     NiMatrix3_ToEulerAnglesXYZ(&rot, rotation.x, rotation.y, rotation.z);
     bHit = true;
-    loc.x = pd.position.getComponent(0).getReal() * fHk2BSScaleSC_TESScriptFunctions;
-    loc.y = pd.position.getComponent(1).getReal() * fHk2BSScaleSC_TESScriptFunctions;
-    loc.z = pd.position.getComponent(2).getReal() * fHk2BSScaleSC_TESScriptFunctions;
+    loc.x = pd.npResult_m_position.getComponent(0).getReal() * fHk2BSScaleSC_TESScriptFunctions;
+    loc.y = pd.npResult_m_position.getComponent(1).getReal() * fHk2BSScaleSC_TESScriptFunctions;
+    loc.z = pd.npResult_m_position.getComponent(2).getReal() * fHk2BSScaleSC_TESScriptFunctions;
   }
   TESBoundObject *pashpile = iparam == 2 ? pAshPile2 : pAshPile1;
   TESObjectCELL *cell = apRefObject->pParentCell;
   TESWorldSpace *world = TESObjectREFR_GetWorldSpace(apRefObject);
   NEW_REFR_DATA refData;
-  refData.location = loc;
-  refData.direction = rotation;
-  refData.object = pashpile;
-  refData.interior = cell;
-  refData.world = world;
-  refData.reference = 0;
-  refData.addPrimitive = 0;
-  refData.additionalData = 0;
-  refData.extra.ptr = 0;
-  refData.instanceFilter = 0;
-  refData.modExtra = 0;
-  refData.maxLevel = 0;
-  refData.forcePersist = false;
-  refData.clearStillLoadingFlag = true;
-  refData.initializeScripts = true;
-  refData.initiallyDisabled = false;
+  refData.kLocation = loc;
+  refData.kDirection = rotation;
+  refData.pObject = pashpile;
+  refData.pInterior = cell;
+  refData.pWorld = world;
+  refData.pReference = 0;
+  refData.pAddPrimitive = 0;
+  refData.pAdditionalData = 0;
+  refData.spExtra.pPtr = 0;
+  refData.pInstanceFilter = 0;
+  refData.pModExtra = 0;
+  refData.uiMaxLevel = 0;
+  refData.bForcePersist = false;
+  refData.bClearStillLoadingFlag = true;
+  refData.bInitializeScripts = true;
+  refData.bInitiallyDisabled = false;
   RefPtr spashpile(GetSmartPointer(BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData)));
   TESObjectREFR_SetDroppedRef(spashpile, !bHit);
   spashpile->formFlags |= 0x8000000;

@@ -19,22 +19,22 @@ struct Allocator
 };
 struct Lambda
 {
-	char f0;
-	void* f8;
-	Lambda(const Lambda& o) : f0(o.f0), f8(o.f8) {}
+	char _Object_TheValue;
+	void* _Object_rVM;
+	Lambda(const Lambda& o) : _Object_TheValue(o._Object_TheValue), _Object_rVM(o._Object_rVM) {}
 };
 struct FuncImpl
 {
 	void** vptr;
-	Lambda kCallable;
-	Allocator kAlloc;
-	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_GameScript_SingleSimpleArgument), kCallable(a) {}
+	Lambda _Callee;
+	Allocator _Myal;
+	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_GameScript_SingleSimpleArgument), _Callee(a) {}
 };
 
 void* std_Func_impl_Move_GameScript_SingleSimpleArgument(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
 		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }

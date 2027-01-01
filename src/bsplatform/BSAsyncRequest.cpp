@@ -59,13 +59,13 @@ struct BSUploadRequest
 struct Arg1
 {
 	char pad00[0x60];
-	unsigned __int64 u60;
-	unsigned __int64 u68;
-	unsigned __int64 u70;
-	unsigned __int64 u78;
-	unsigned __int64 u80;
-	unsigned __int64 u88;
-	unsigned __int64 u90;
+	unsigned __int64 upSource;
+	unsigned __int64 uiUploadDataSize;
+	unsigned __int64 upChunkBuffer;
+	unsigned __int64 uiCurrentChunkSize;
+	unsigned __int64 uiTotalChunks;
+	unsigned __int64 uiTotalBytesUploaded;
+	unsigned __int64 uiTotalChunksUploaded;
 };
 
 extern void* BSPlatform_BSUploadRequest_vftable[];
@@ -75,22 +75,22 @@ BSUploadRequest* BSPlatform_BSUploadRequest_ctor_BSAsyncRequest(BSUploadRequest*
 {
 	BSPlatform_BSAsyncRequest_ctor();
 	apThis->pVtable = BSPlatform_BSUploadRequest_vftable;
-	unsigned __int64 u602 = rhs->u60;
-	rhs->u60 = 0;
+	unsigned __int64 u602 = rhs->upSource;
+	rhs->upSource = 0;
 	apThis->upSource = u602;
-	apThis->uiUploadDataSize = rhs->u68;
-	unsigned __int64 u702 = rhs->u70;
-	rhs->u70 = 0;
+	apThis->uiUploadDataSize = rhs->uiUploadDataSize;
+	unsigned __int64 u702 = rhs->upChunkBuffer;
+	rhs->upChunkBuffer = 0;
 	apThis->upChunkBuffer = u702;
-	apThis->uiCurrentChunkSize = rhs->u78;
-	apThis->uiTotalChunks = rhs->u80;
-	apThis->uiTotalBytesUploaded = rhs->u88;
-	apThis->uiTotalChunksUploaded = rhs->u90;
-	rhs->u68 = 0;
-	rhs->u78 = 0;
-	rhs->u80 = 0;
-	rhs->u88 = 0;
-	rhs->u90 = 0;
+	apThis->uiCurrentChunkSize = rhs->uiCurrentChunkSize;
+	apThis->uiTotalChunks = rhs->uiTotalChunks;
+	apThis->uiTotalBytesUploaded = rhs->uiTotalBytesUploaded;
+	apThis->uiTotalChunksUploaded = rhs->uiTotalChunksUploaded;
+	rhs->uiUploadDataSize = 0;
+	rhs->uiCurrentChunkSize = 0;
+	rhs->uiTotalChunks = 0;
+	rhs->uiTotalBytesUploaded = 0;
+	rhs->uiTotalChunksUploaded = 0;
 	return apThis;
 }
 

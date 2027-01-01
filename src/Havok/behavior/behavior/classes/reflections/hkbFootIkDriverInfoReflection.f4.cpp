@@ -98,7 +98,7 @@ public:
     }
 
     void* hkbFootIkDriverInfo_scalar_deleting_dtor(unsigned int auiFlags);
-    hkArray<Element, hkContainerHeapAllocator> m_array;
+    hkArray<Element, hkContainerHeapAllocator> m_legs;
     uint8_t unk20[0x48 - 0x20];
 };
 

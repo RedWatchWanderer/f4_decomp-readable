@@ -172,11 +172,11 @@ public:
     // src: f4decomp_symbols.json (TESForm::GetFormByNumericID)
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
 
-    TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
 // A cell.  src: RTTI (TESObjectCELL); form type 0x3f
@@ -402,7 +402,7 @@ BSEventNotifyControl PlayerRegionState::ProcessEvent(const BGSActorCellEvent& aE
     BSAutoLock<BSReadWriteLock, Unknown_WritePolicy> guard(MyDataLock);
     if (aEvt.eType == BGSActorCellEvent::CELL_EVENT_TYPE_0) {
         TESForm* pForm = TESForm::GetFormByNumericID(aEvt.uiCellID);
-        TESObjectCELL* pCell = pForm->formType == 0x3f ? static_cast<TESObjectCELL*>(pForm) : nullptr;
+        TESObjectCELL* pCell = pForm->cFormType == 0x3f ? static_cast<TESObjectCELL*>(pForm) : nullptr;
         NiPointer<Actor> spactor;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(aEvt.hActor, spactor);
         if (pCell && spactor) {
@@ -481,7 +481,7 @@ public:
 
     char cData[0xb8];
     TESObjectCELL* pParentCell;
-    char cData0C0[0x10];
+    char data_Angle[0x10];
     NiPoint3 kPosition;
 };
 
@@ -551,8 +551,8 @@ struct ScopedReadLock {
 };
 
 struct ArgPair {
-    uint32_t* ptr;
-    uint8_t flag;
+    uint32_t* rTestPoint;
+    uint8_t bInsideARegion;
 };
 
 struct Obj0f01c70 {
@@ -571,13 +571,13 @@ uint8_t LocalFn(Obj0f01c70* self) {
     uint32_t tmp;
     TESRegionPoint_ctor_NiPoint3(&tmp);
     ArgPair isectTest;
-    isectTest.ptr = &tmp;
-    isectTest.flag = 0;
+    isectTest.rTestPoint = &tmp;
+    isectTest.bInsideARegion = 0;
     uint8_t res;
     {
         ScopedReadLock guard(&self->lock68);
         BSTArray_ForEach_TESRegion(self->sub30, &isectTest);
-        res = isectTest.flag;
+        res = isectTest.bInsideARegion;
         self->b61 = res;
     }
     return res;
@@ -642,6 +642,6 @@ struct Guard{BSSpinLock* lock;Guard(BSSpinLock* p):lock(p){BSReadWriteLock_LockF
 TESForm* TESForm_GetFormByNumericID(unsigned);
 struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadFormID(unsigned*);};
 template<class T>T* ReadForm(BGSLoadFormBuffer* b){unsigned id=0;b->BGSLoadGameBuffer_LoadFormID(&id);return dynamic_cast<T*>(TESForm_GetFormByNumericID(id));}
-struct PlayerRegionState{char fields[0x48];TESRegion* region;char rest50[0x18];BSSpinLock lock;void PlayerRegionState_LoadGame(BGSLoadFormBuffer*);};
-void PlayerRegionState::PlayerRegionState_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer){Guard guard(&lock);region=ReadForm<TESRegion>(apLoadGameBuffer);TESWeather* weather=ReadForm<TESWeather>(apLoadGameBuffer);if(region&&weather)region->SetCurrentWeather(weather);}
+struct PlayerRegionState{char fields[0x48];TESRegion* MyData_pLastKnownWeatherRegion;char rest50[0x18];BSSpinLock MyDataLock;void PlayerRegionState_LoadGame(BGSLoadFormBuffer*);};
+void PlayerRegionState::PlayerRegionState_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer){Guard guard(&MyDataLock);MyData_pLastKnownWeatherRegion=ReadForm<TESRegion>(apLoadGameBuffer);TESWeather* weather=ReadForm<TESWeather>(apLoadGameBuffer);if(MyData_pLastKnownWeatherRegion&&weather)MyData_pLastKnownWeatherRegion->SetCurrentWeather(weather);}
 }   // namespace ns_PlayerRegionState_LoadGame

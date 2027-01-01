@@ -6,15 +6,15 @@
 // @f4 0x1413b6270  bsscript/bsscripttypetraitsobject.inl:44
 struct _1413b6270_TypeInfo {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct _1413b6270_TypePtr {
-    _1413b6270_TypeInfo* ptr;
-    _1413b6270_TypePtr() : ptr(0) {}
+    _1413b6270_TypeInfo* pPtr;
+    _1413b6270_TypePtr() : pPtr(0) {}
     ~_1413b6270_TypePtr() {
-        _1413b6270_TypeInfo* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+        _1413b6270_TypeInfo* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
     }
@@ -28,8 +28,8 @@ struct _1413b6270_VarType {
 };
 
 struct _1413b6270_Variable {
-    _1413b6270_VarType type;
-    uint64_t value;
+    _1413b6270_VarType VarType;
+    uint64_t uiValue;
 };
 
 struct _1413b6270_Policy {
@@ -101,18 +101,18 @@ static inline void InitType_1413b6270(_1413b6270_VarType* t) {
 
 static inline void ResetVar_1413b6270(_1413b6270_Variable* v, const _1413b6270_VarType& t) {
     _1413b6270_Variable old;
-    old.type = v->type;
-    v->type = t;
-    old.value = v->value;
-    v->value = 0;
+    old.VarType = v->VarType;
+    v->VarType = t;
+    old.uiValue = v->uiValue;
+    v->uiValue = 0;
     BSScript_Variable_Cleanup(&old);
 }
 
 // Binds a script object of VM type 0x50 and stores it in the output variable.
 // src: reasoned name
 _1413b6270_Variable* BindScriptObject_1413b6270(_1413b6270_Variable* out, void* obj, _1413b6270_VM* vm) {
-    InitType_1413b6270(&out->type);
-    out->value = 0;
+    InitType_1413b6270(&out->VarType);
+    out->uiValue = 0;
     if (obj) {
         _1413b6270_VarType vt;
         {
@@ -120,7 +120,7 @@ _1413b6270_Variable* BindScriptObject_1413b6270(_1413b6270_Variable* out, void* 
             _1413b6270_VarType tmp;
             _1413b6270_VarType def;
             _1413b6270_VarType* p;
-            if (vm->ResolveType(0x50, &tp.ptr)) {
+            if (vm->ResolveType(0x50, &tp.pPtr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -175,19 +175,19 @@ struct TypeInfo_1413b6ac0
 };
 
 // A script variable: a type word and a value word. Releases its contents when it goes out of scope.
-struct Variable_1413b6ac0
+struct BSScript_Variable
 {
-	~Variable_1413b6ac0() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+	~BSScript_Variable() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
 
 	// Takes over the other variable's contents by exchanging them with its own.
-	Variable_1413b6ac0& operator=(Variable_1413b6ac0&& arOther)
+	BSScript_Variable& operator=(BSScript_Variable&& arOther)
 	{
-		std::swap(arOther.kType, kType);
+		std::swap(arOther.VarType, VarType);
 		std::swap(arOther.uiValue, uiValue);
 		return *this;
 	}
 
-	TypeInfo_1413b6ac0 kType;  // 00
+	TypeInfo_1413b6ac0 VarType;  // 00
 	uint64_t uiValue;          // 08
 };
 
@@ -199,15 +199,15 @@ void* BSScript_Internal_CreateVarFromValue_TESQuest_BGSBGSSceneBindings(void* ap
 
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSScene_TESQuest(Variable_1413b6ac0& arSelf,
+bool BSScript_NativeFunction0_StubHandler_CallStub_BGSScene_TESQuest(BSScript_Variable& arSelf,
 	Return_1413b6ac0* (*apStub)(IVirtualMachine_1413b6ac0*, unsigned int, Self_1413b6ac0*), VirtualMachine_1413b6ac0* apVM,
-	unsigned int auiStackID, Variable_1413b6ac0& arRetValue)
+	unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_1413b6ac0* self = reinterpret_cast<Self_1413b6ac0*>(BSScript_TypeTraits_BGSScene_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
 	if (self) {
 		bSuccess = true;
-		Variable_1413b6ac0 kResult;
+		BSScript_Variable kResult;
 		BSScript_Internal_CreateVarFromValue_TESQuest_BGSBGSSceneBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_1413b6ac0*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
@@ -250,7 +250,7 @@ public:
 
 class Variable {
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     union ValueUnion {
         int32_t i;
         uint32_t u;
@@ -258,11 +258,11 @@ public:
         bool b;
         uint64_t raw;
         void* p;
-    } value;
+    } uiValue;
 
-    explicit Variable(TypeInfo aType) : varType(aType)
+    explicit Variable(TypeInfo aType) : VarType(aType)
     {
-        value.raw = 0;
+        uiValue.raw = 0;
     }
 
     ~Variable()
@@ -272,20 +272,20 @@ public:
 
     Variable& operator=(Variable&& arRhs)
     {
-        TypeInfo rhsType = arRhs.varType;
-        arRhs.varType = varType;
-        varType = rhsType;
-        uint64_t oldVal = value.raw;
-        uint64_t rhsVal = arRhs.value.raw;
-        arRhs.value.raw = oldVal;
-        value.raw = rhsVal;
+        TypeInfo rhsType = arRhs.VarType;
+        arRhs.VarType = VarType;
+        VarType = rhsType;
+        uint64_t oldVal = uiValue.raw;
+        uint64_t rhsVal = arRhs.uiValue.raw;
+        arRhs.uiValue.raw = oldVal;
+        uiValue.raw = rhsVal;
         return *this;
     }
 
     void SetBool(bool abVal)
     {
-        if (varType.GetRawType() == TypeInfo::kBool) {
-            value.raw = abVal ? 1ULL : 0ULL;
+        if (VarType.GetRawType() == TypeInfo::kBool) {
+            uiValue.raw = abVal ? 1ULL : 0ULL;
         }
     }
 

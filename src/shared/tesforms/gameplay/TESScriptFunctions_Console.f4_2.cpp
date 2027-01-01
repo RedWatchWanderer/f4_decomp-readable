@@ -485,21 +485,21 @@ extern Unknown_GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 bool DispatchPapyrusFunction(uint64_t aHandle, const char* const apCurParamString, const Unknown_StringArray& arParams, const Script* const apScript, const ScriptLocals* const apScriptLocals);
 
 // A quest form; its form type byte at 0x1a.  src: PC_PDB_2019 TESForm
-class Unknown_Quest {
+class TESQuest {
 public:
-    virtual ~Unknown_Quest();
+    virtual ~TESQuest();
 
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
 // src: PC_PDB_2019 0x1405288f0
 bool Script::CallQuestPapyrusFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    Unknown_Quest* pquest = nullptr;
+    TESQuest* pquest = nullptr;
     char papyrusFunctionAndScriptName[512] = "";
     char papyrusArgs[10][512] = { "", "", "", "", "", "", "", "", "", "" };
     bool result = false;
@@ -511,7 +511,7 @@ bool Script::CallQuestPapyrusFunction(const SCRIPT_PARAMETER* apParameters, cons
                 kparams[i] = papyrusArgs[i];
             }
             Unknown_VMPtr spvm(BSTSingletonSDMBase_pinstanceS_GameVM->spVirtualMachine);
-            result = DispatchPapyrusFunction(spvm->GetObjectHandlePolicy().GetHandleForObject(pquest->formType, pquest), papyrusFunctionAndScriptName, kparams, apScript, apScriptLocals);
+            result = DispatchPapyrusFunction(spvm->GetObjectHandlePolicy().GetHandleForObject(pquest->cFormType, pquest), papyrusFunctionAndScriptName, kparams, apScript, apScriptLocals);
         } else {
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("No quest or function given");
         }
@@ -767,7 +767,7 @@ struct SmallArray {
 struct UIMessageQueue {
     char field_000[8];
     SmallArray MessagesA;
-    BSSpinLock lock;
+    BSSpinLock UIMessagesLock;
     void AddMessage(void* source, int count, UIMessage** objectSlot);
 };
 
@@ -788,7 +788,7 @@ struct SpinLockGuard {
 // Hands an object to a helper, then appends it to the container's array under the lock.
 void UIMessageQueue::AddMessage(void* arMenu, int aeType, UIMessage** aspMessage)
 {
-    SpinLockGuard guard(&lock);
+    SpinLockGuard guard(&UIMessagesLock);
     UIMessage_SetMenuAndType(*aspMessage, arMenu, aeType);
     UIMessage* object = *aspMessage;
     *aspMessage = 0;

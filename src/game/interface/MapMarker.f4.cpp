@@ -471,28 +471,28 @@ template <class T>
 class NiPointer
 {
 public:
-    NiPointer() : pObject(0) {}
+    NiPointer() : m_pObject(0) {}
     ~NiPointer()
     {
-        if (pObject)
-            pObject->kHandleRef.DecRefCount();
+        if (m_pObject)
+            m_pObject->kHandleRef.DecRefCount();
     }
 
     NiPointer& operator=(T* apObject)
     {
-        if (pObject != apObject)
+        if (m_pObject != apObject)
         {
             if (apObject)
                 apObject->kHandleRef.IncRefCount();
-            T* pOld = pObject;
-            pObject = apObject;
+            T* pOld = m_pObject;
+            m_pObject = apObject;
             if (pOld)
                 pOld->kHandleRef.DecRefCount();
         }
         return *this;
     }
 
-    T* pObject;
+    T* m_pObject;
 };
 
 template <int INDEX_BITS, int AGE_BITS>
@@ -534,7 +534,7 @@ public:
             arSmartPointer = pRefObject ? reinterpret_cast<T*>(reinterpret_cast<char*>(pRefObject) - 0x20) : 0;
             const uint32_t iEntryBits = rEntry.iBits;
             if ((iEntryBits & 0x4000000) && (iEntryBits & 0x3E00000) == uiAge
-                && (static_cast<uint32_t>(arSmartPointer.pObject->kHandleRef.iRefCount) >> 11) == uiIndex)
+                && (static_cast<uint32_t>(arSmartPointer.m_pObject->kHandleRef.iRefCount) >> 11) == uiIndex)
                 return true;
             arHandle.kHandle.iBits = 0;
         }
@@ -548,7 +548,7 @@ struct InPlayerWorldSpaceFunctor
 {
     void MapMarker_lambda_4960f988_operator_call(BSPointerHandle<TESObjectREFR>& arHandle) const;
 
-    bool& rbSameWorld;
+    bool& matchingParents;
 };
 
 void InPlayerWorldSpaceFunctor::MapMarker_lambda_4960f988_operator_call(BSPointerHandle<TESObjectREFR>& ahHandle) const
@@ -558,12 +558,12 @@ void InPlayerWorldSpaceFunctor::MapMarker_lambda_4960f988_operator_call(BSPointe
     TESWorldSpace* ptestWorld2 = pPlayer_2->GetWorldspace();
     if (!ptestWorld2)
         ptestWorld2 = pPlayer_2->pCachedWorldSpace;
-    while (spcheckRef.pObject && !rbSameWorld && ptestWorld2)
+    while (spcheckRef.m_pObject && !matchingParents && ptestWorld2)
     {
-        TESWorldSpace* ptestWorld1 = spcheckRef.pObject->GetWorldspace();
-        while (!rbSameWorld && ptestWorld1)
+        TESWorldSpace* ptestWorld1 = spcheckRef.m_pObject->GetWorldspace();
+        while (!matchingParents && ptestWorld1)
         {
-            rbSameWorld = ptestWorld1 == ptestWorld2;
+            matchingParents = ptestWorld1 == ptestWorld2;
             ptestWorld1 = ptestWorld1->GetParentWorldSimple();
         }
         ptestWorld2 = ptestWorld2->GetParentWorldSimple();

@@ -216,12 +216,12 @@ struct C {
     unsigned char pad21;
     unsigned char pad22;
     unsigned char pad23;
-    float unk24;
+    float m_fStartTime;
 };
 
 float NiTimeController_GetStartTime(C* self)
 {
-    return self->unk24;
+    return self->m_fStartTime;
 }
 
 // @f4 0x140e91c40  gamebryo/corelibs/nimain/NiTimeController.inl:16
@@ -249,12 +249,12 @@ class BitFieldMerge
 public:
     BitFieldMerge* Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos);
 
-    unsigned short m_field;   // +0x00
+    unsigned short Flags;   // +0x00
 };
 
 BitFieldMerge* BitFieldMerge::Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos)
 {
-    m_field = (unsigned short)((m_field & ~aMask) | (aVal << aPos));
+    Flags = (unsigned short)((Flags & ~aMask) | (aVal << aPos));
     return this;
 }
 

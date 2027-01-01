@@ -77,17 +77,17 @@ bool TESLight_lambda_4b841932_operator_call(void* context, ManagedObject* const&
 
 // @f4 0x14031fca0  shared/tesforms/objects/TESLight.cpp:541
 namespace ns_TESObjectLIGH_dtor {
-struct Base{void** vtable;unsigned long long unk08;unsigned long long unk10;unsigned long long unk18;unsigned long long unk20;unsigned long long unk28;unsigned long long unk30;unsigned long long unk38;unsigned long long unk40;unsigned long long unk48;unsigned long long unk50;unsigned long long unk58;unsigned long long unk60;void TESBoundAnimObject_dtor();};
-struct Model{void** vtable;unsigned long long unk08;unsigned long long unk10;unsigned long long unk18;unsigned long long unk20;unsigned long long unk28;unsigned long long unk30;unsigned long long unk38;void BGSModelMaterialSwap_dtor();};
-struct Texture{void** vtable;unsigned long long unk08;void TESTexture_dtor();};
+struct Base{void** vtable;unsigned long long SourceFiles;unsigned long long unk10;unsigned long long unk18;unsigned long long unk20;unsigned long long unk28;unsigned long long unk30;unsigned long long ObjectTemplate_ItemA_pBuffer;unsigned long long unk40;unsigned long long unk48;unsigned long long unk50;unsigned long long PreviewTransform_pTransform;unsigned long long SoundTagComponent;void TESBoundAnimObject_dtor();};
+struct Model{void** vtable;unsigned long long cModel;unsigned long long pTexturesA;unsigned long long pMaterialsA;unsigned long long pAddonsA;unsigned long long unk28;unsigned long long pSwapForm;unsigned long long unk38;void BGSModelMaterialSwap_dtor();};
+struct Texture{void** vtable;unsigned long long TextureName;void TESTexture_dtor();};
 struct Message{void** vtable;unsigned long long unk08;unsigned long long unk10;void BGSMessageIcon_dtor();};
 struct Weight{void** vtable;unsigned long long unk08;void TESWeightForm_dtor();};
 struct Value{void** vtable;unsigned long long unk08;void TESValueForm_dtor();};
-struct Destructible{void** vtable;unsigned long long unk08;void BGSDestructibleObjectForm_dtor();};
-struct Equip{void** vtable;unsigned long long unk08;};
-struct Property{void** vtable;unsigned long long unk08;void BGSPropertySheet_dtor();};
+struct Destructible{void** vtable;unsigned long long pData;void BGSDestructibleObjectForm_dtor();};
+struct Equip{void** vtable;unsigned long long pEquipSlot;};
+struct Property{void** vtable;unsigned long long pProperties;void BGSPropertySheet_dtor();};
 struct OpenClose{void** vtable;};
-struct Keyword{void** vtable;unsigned long long unk08;unsigned long long unk10;unsigned long long unk18;void BGSKeywordForm_dtor();};
+struct Keyword{void** vtable;unsigned long long unk08;unsigned long long pKeywordsA;unsigned long long unk18;void BGSKeywordForm_dtor();};
 extern void* TESObjectLIGH_vftable_TESBoundAnimObject[];
 extern void* TESObjectLIGH_vftable_BGSModelMaterialSwap[];
 extern void* TESObjectLIGH_vftable_TESIcon[];
@@ -102,7 +102,7 @@ extern void* TESObjectLIGH_vftable_BaseFormComponent[];
 extern void* TESObjectLIGH_vftable_IKeywordFormBase[];
 extern void* BGSOpenCloseForm_vftable[];
 extern void* BaseFormComponent_vftable[];
-struct TESObjectLIGH{Base p0;Model p68;Texture pa8;Message pb8;Weight pd0;Value pe0;Destructible pf0;Equip p100;Property p110;OpenClose p120;Keyword p128;unsigned long long unk148;unsigned long long unk150;unsigned long long unk158;unsigned long long unk160;unsigned long long unk168;unsigned long long unk170;unsigned long long unk178;unsigned long long unk180;unsigned long long unk188;Texture gobo;void TESObjectLIGH_dtor();};
+struct TESObjectLIGH{Base p0;Model p68;Texture pa8;Message pb8;Weight pd0;Value pe0;Destructible pf0;Equip p100;Property p110;OpenClose p120;Keyword p128;unsigned long long unk148;unsigned long long unk150;unsigned long long unk158;unsigned long long unk160;unsigned long long unk168;unsigned long long unk170;unsigned long long unk178;unsigned long long unk180;unsigned long long pSound;Texture kGoboTexture;void TESObjectLIGH_dtor();};
 // src: PC_PDB_2019 0x14031fca0
 void TESObjectLIGH::TESObjectLIGH_dtor(){
 p0.vtable=TESObjectLIGH_vftable_TESBoundAnimObject;
@@ -116,7 +116,7 @@ p100.vtable=TESObjectLIGH_vftable_BGSEquipType;
 p110.vtable=TESObjectLIGH_vftable_BGSPropertySheet;
 p120.vtable=TESObjectLIGH_vftable_BGSOpenCloseForm;
 p128.vtable=TESObjectLIGH_vftable_BaseFormComponent;
-*reinterpret_cast<void***>(&p128.unk08)=TESObjectLIGH_vftable_IKeywordFormBase;gobo.TESTexture_dtor();p128.BGSKeywordForm_dtor();p120.vtable=BGSOpenCloseForm_vftable;p110.BGSPropertySheet_dtor();p100.vtable=BaseFormComponent_vftable;pf0.BGSDestructibleObjectForm_dtor();pe0.TESValueForm_dtor();pd0.TESWeightForm_dtor();pb8.BGSMessageIcon_dtor();pa8.TESTexture_dtor();p68.BGSModelMaterialSwap_dtor();p0.TESBoundAnimObject_dtor();}
+*reinterpret_cast<void***>(&p128.unk08)=TESObjectLIGH_vftable_IKeywordFormBase;kGoboTexture.TESTexture_dtor();p128.BGSKeywordForm_dtor();p120.vtable=BGSOpenCloseForm_vftable;p110.BGSPropertySheet_dtor();p100.vtable=BaseFormComponent_vftable;pf0.BGSDestructibleObjectForm_dtor();pe0.TESValueForm_dtor();pd0.TESWeightForm_dtor();pb8.BGSMessageIcon_dtor();pa8.TESTexture_dtor();p68.BGSModelMaterialSwap_dtor();p0.TESBoundAnimObject_dtor();}
 }   // namespace ns_TESObjectLIGH_dtor
 
 // @f4 0x14031fe20  shared/tesforms/objects/TESLight.cpp:260
@@ -216,7 +216,7 @@ public:
     void SetInitialized(bool b);
 
     char pad0[0x10 - 0x8];
-    unsigned int flags;
+    unsigned int iFormFlags;
     unsigned int pad1;
 };
 
@@ -239,7 +239,7 @@ public:
 
 void TESObjectLIGH::InitItemImpl()
 {
-    if ((bool)((flags >> 3) & 1))
+    if ((bool)((iFormFlags >> 3) & 1))
         return;
 
     unsigned int tempint = (unsigned int)pSound;
@@ -491,9 +491,9 @@ struct NiAVObject
 
 struct FindNode
 {
-    SceneNode*& found;
-    const FixedString& name;
-    NiAVObject*& owner;
+    SceneNode*& preturnNode;
+    const FixedString& arName;
+    NiAVObject*& apModel;
 };
 
 extern FixedString FixedStrings_strAttachLightOverride;
@@ -553,15 +553,15 @@ struct NiNode : NiAVObject
 {
     struct ChildPointer
     {
-        NiAVObject* object;
-        NiAVObject* Get() const { return object; }
+        NiAVObject* m_pObject;
+        NiAVObject* Get() const { return m_pObject; }
     };
 
-    ChildPointer* children;
-    uint16_t childCapacity;
-    uint16_t childLimit;
-    uint16_t childCount;
-    uint16_t growthIncrement;
+    ChildPointer* m_kChildren_m_pBase;
+    uint16_t m_kChildren_m_usMaxSize;
+    uint16_t m_kChildren_m_usSize;
+    uint16_t m_kChildren_m_usESize;
+    uint16_t m_kChildren_m_usGrowBy;
 };
 
 struct Geometry : NiAVObject
@@ -576,9 +576,9 @@ extern Color NiColor_BLACK;
 
 void TESObjectLIGH_StopParticlesRecursive(NiNode* pNode)
 {
-    for (uint32_t n = 0; n < pNode->childLimit; ++n)
+    for (uint32_t n = 0; n < pNode->m_kChildren_m_usSize; ++n)
     {
-        NiAVObject* pObj = pNode->children[n].Get();
+        NiAVObject* pObj = pNode->m_kChildren_m_pBase[n].Get();
         if (pObj)
         {
             if (pObj->IsNode())
@@ -824,9 +824,9 @@ struct ContextProvider
 
 struct NodeVisitor
 {
-    LoadedNode** output;
-    ResourceName* name;
-    ContextProvider* const* provider;
+    LoadedNode** preturnNode;
+    ResourceName* arName;
+    ContextProvider* const* apModel;
 };
 
 LoadedNode* BSConnectPoint_FindOrCreateNode(SceneObject*, ResourceName*, const char*, LoadContext*, void*);
@@ -836,10 +836,10 @@ uint32_t TESLight_lambda_94a5d1d5_operator_call(NodeVisitor* visitor, SceneObjec
     uint32_t result = 0;
     if (apNode)
     {
-        ContextProvider* provider = *visitor->provider;
+        ContextProvider* provider = *visitor->apModel;
         LoadContext* context = provider ? provider->dispatch->getContext(provider) : 0;
-        *visitor->output = BSConnectPoint_FindOrCreateNode(apNode, visitor->name, 0, context, 0);
-        if (*visitor->output)
+        *visitor->preturnNode = BSConnectPoint_FindOrCreateNode(apNode, visitor->arName, 0, context, 0);
+        if (*visitor->preturnNode)
             result = 1;
     }
     return result;
@@ -1135,16 +1135,16 @@ class NiAVObject : public NiObject
 struct NiTObjectArray
 {
     uint8_t unknown000[0x8];
-    NiAVObject** _data;
+    NiAVObject** m_pBase;
     uint8_t unknown010[0x2];
-    uint16_t _freeIdx;
+    uint16_t m_usSize;
 };
 
 class NiNode : public NiAVObject
 {
 public:
     uint8_t unknown008[0x118];
-    NiTObjectArray children;
+    NiTObjectArray m_kChildren;
 };
 
 
@@ -1165,10 +1165,10 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(NiAVObject* ap3D, Visit
             }
             else
             {
-                uint32_t icount = node->children._freeIdx;
+                uint32_t icount = node->m_kChildren.m_usSize;
                 for (uint32_t i = 0; i < icount && result != 1; ++i)
                 {
-                    NiAVObject* pthing = node->children._data[i];
+                    NiAVObject* pthing = node->m_kChildren.m_pBase[i];
                     if (pthing)
                         result = BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(pthing, visitor);
                 }
@@ -1236,26 +1236,26 @@ ConcreteFormFactory<TESObjectLIGH, 34>::~ConcreteFormFactory()
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSLight_operator_assign_TESLight(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -1507,12 +1507,12 @@ public:
     virtual const char* ConcreteFormFactory_TESObjectLIGH_34_GetFormName() const;
 
 private:
-    const char* formName;
+    const char* pName;
 };
 
 const char* TESObjectLIGHFactory::ConcreteFormFactory_TESObjectLIGH_34_GetFormName() const
 {
-    return formName;
+    return pName;
 }
 
 // @f4 0x140323200  shared/tesforms/objects/TESLight.h:285
@@ -1618,11 +1618,11 @@ OBJECT_CATEGORY_TYPE GetTESObjectLIGHFactoryObjectCategory(const IFormFactory*)
 // @f4 0x140323280  shared/formcomponents/TESForm.h:233
 struct UnkObject {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
 void* ConcreteObjectFormFactory_TESObjectLIGH_34_6_3_GetObjectName(UnkObject* self) {
-    return self->unk08;
+    return self->pName;
 }
 
 // @f4 0x140323290  shared/formcomponents/TESForm.h:234
@@ -1790,7 +1790,7 @@ BGSGodRays* TESObjectLIGH::QGodRays() { return pGodRays; }
 // src: reasoned â€” movss getter shape.
 struct Self {
     void* f00;
-    void* f08;
+    void* SourceFiles;
     void* f10;
     void* f18;
     void* f20;
@@ -1798,9 +1798,9 @@ struct Self {
     void* f30;
     void* f38;
     int pad40;
-    float value;
+    float Data_Intensity;
 };
-float BGSGodRays_QIntensity(Self* self) { return self->value; }
+float BGSGodRays_QIntensity(Self* self) { return self->Data_Intensity; }
 
 // @f4 0x1403233c0  shared/misc/GlobalFunc.h:564
 // src: reasoned name
@@ -1851,14 +1851,14 @@ struct NiLight {
     uint64_t m_uFlags;  // 108
     uint64_t uiUserData;  // 110
     uint64_t unk118;  // 118
-    Point3 point;  // 120
+    Point3 m_kAmb;  // 120
 
     void NiLight_SetAmbientColor(const Point3& a_point);
 };
 
 void NiLight::NiLight_SetAmbientColor(const Point3& color)
 {
-    point = color;
+    m_kAmb = color;
 }
 }   // namespace ns_NiLight_SetAmbientColor
 
@@ -1940,14 +1940,14 @@ struct NiLight {
     uint64_t unk118;  // 118
     uint64_t unk120;  // 120
     uint32_t m_kAmb_b;  // 128
-    Point3 point;  // 12C
+    Point3 m_kDiff;  // 12C
 
     void NiLight_SetDiffuseColor(const Point3& a_point);
 };
 
 void NiLight::NiLight_SetDiffuseColor(const Point3& color)
 {
-    point = color;
+    m_kDiff = color;
 }
 }   // namespace ns_NiLight_SetDiffuseColor
 
@@ -2075,7 +2075,7 @@ void TESObjectLIGH::TESObjectLIGH_SetDynamic(bool abVal)
 struct FlagHolder
 {
     char pad00[0x18];
-    uint32_t flags;     // 0x18
+    uint32_t uiFlags;     // 0x18
 
     void NiTexture_SetFlag(uint32_t aiFlag, bool abValue);
 };
@@ -2084,9 +2084,9 @@ struct FlagHolder
 void FlagHolder::NiTexture_SetFlag(uint32_t aiFlag, bool abValue)
 {
     if (abValue)
-        flags |= aiFlag;
+        uiFlags |= aiFlag;
     else
-        flags &= ~aiFlag;
+        uiFlags &= ~aiFlag;
 }
 
 // @f4 0x140323480  gamebryo/corelibs/nimain/NiPointLight.inl:28
@@ -2206,25 +2206,25 @@ struct NiLight {
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
-    Point3 point;  // 138
+    Point3 m_kSpec;  // 138
 
     void NiLight_SetSpecularColor(const Point3& a_point);
 };
 
 void NiLight::NiLight_SetSpecularColor(const Point3& color)
 {
-    point = color;
+    m_kSpec = color;
 }
 }   // namespace ns_NiLight_SetSpecularColor
 
 // @f4 0x1403234c0  gamebryo/corelibs/nimain/nismartpointer.h:191
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
-    uint64_t value;
+    uint64_t m_pObject;
 };
 
 // Reads the value through argument 1.
-uint64_t NiPointer_NiLight_getPtr(Owner* p) { return p->value; }
+uint64_t NiPointer_NiLight_getPtr(Owner* p) { return p->m_pObject; }
 
 // @f4 0x1429c4230  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];

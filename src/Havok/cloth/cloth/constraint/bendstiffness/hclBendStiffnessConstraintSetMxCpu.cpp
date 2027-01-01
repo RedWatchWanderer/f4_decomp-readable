@@ -87,7 +87,7 @@ public:
 
     void addTimerCommand(const char* name)
     {
-        if (m_end < m_capacityMinusCommandSize) {
+        if (m_end < m_capacityMinus16) {
             TimerCommand* command = reinterpret_cast<TimerCommand*>(m_end);
             command->m_name = name;
             command->m_time = static_cast<hkUint32>(__rdtsc());
@@ -105,17 +105,17 @@ private:
     char* m_start;
     char* m_end;
     char* m_capacity;
-    char* m_capacityMinusCommandSize;
+    char* m_capacityMinus16;
 };
 
 class hclClothInstance;
 class hclSimClothInstance {
 public:
-    hkVector4f* getPositions() { return m_positions; }
+    hkVector4f* getPositions() { return m_particlePositions_m_data; }
 
 private:
     unsigned char m_instanceState[0x18];
-    hkVector4f* m_positions;
+    hkVector4f* m_particlePositions_m_data;
 };
 
 template <class Batch> struct hclMxBatchReaderCpu;

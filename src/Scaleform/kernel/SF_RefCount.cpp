@@ -131,8 +131,8 @@ void* NewOverrideBase<2>::operator new(size_t size, MemAddressStub* owner)
 // @f4 0x14210eb80
 namespace ns_Scaleform_RefCountWeakSupportImpl_scalar_deleting_dtor {
 struct WeakPtrProxy {
-    int refCount;
-    void* weakProxyVTable;
+    int RefCount;
+    void* pObject;
 };
 
 struct HeapInterface {
@@ -166,9 +166,9 @@ void* RefCountWeakSupportImpl::Scaleform_RefCountWeakSupportImpl_scalar_deleting
     vtable = &Scaleform_RefCountWeakSupportImpl_vftable;
     WeakPtrProxy* proxy = pWeakProxy;
     if (proxy) {
-        proxy->weakProxyVTable = nullptr;
+        proxy->pObject = nullptr;
         proxy = pWeakProxy;
-        if (--proxy->refCount == 0) {
+        if (--proxy->RefCount == 0) {
             Scaleform_Memory_pGlobalHeap->functions[12](Scaleform_Memory_pGlobalHeap, proxy);
         }
     }
@@ -189,12 +189,12 @@ struct Scaleform_RefCountImpl_AddRef_RefCounted
     uint32_t Scaleform_RefCountImpl_AddRef();
 
     uint64_t      unk00;
-    volatile long refCount; // 0x08
+    volatile long RefCount; // 0x08
 };
 
 uint32_t Scaleform_RefCountImpl_AddRef_RefCounted::Scaleform_RefCountImpl_AddRef()
 {
-    return _InterlockedExchangeAdd(&refCount, 1);
+    return _InterlockedExchangeAdd(&RefCount, 1);
 }
 
 // @f4 0x14210ec00  Scaleform/kernel/SF_RefCount.cpp:86
@@ -215,9 +215,9 @@ class RefCountWeakSupportImpl;
 class WeakPtrProxy
 {
 public:
-    uint32_t refCount;
+    uint32_t RefCount;
     uint8_t unknown004[0x4];
-    const RefCountWeakSupportImpl* owner;
+    const RefCountWeakSupportImpl* pObject;
 };
 
 class GlobalHeap
@@ -244,7 +244,7 @@ class RefCountWeakSupportImpl
 {
 public:
     uint8_t unknown000[0x10];
-    mutable WeakPtrProxy* weakProxy;
+    mutable WeakPtrProxy* pWeakProxy;
     WeakPtrProxy* CreateWeakProxy() const;
 };
 
@@ -256,20 +256,20 @@ namespace Scaleform {
 
 WeakPtrProxy* RefCountWeakSupportImpl::CreateWeakProxy() const
 {
-    if (!weakProxy)
+    if (!pWeakProxy)
     {
         uint32_t type = 2;
         WeakPtrProxy* proxy = Scaleform_Memory_pGlobalHeap->unknown070(this, 0x10, &type);
         if (proxy)
         {
-            proxy->refCount = 1;
-            proxy->owner = this;
+            proxy->RefCount = 1;
+            proxy->pObject = this;
         }
-        if (!(weakProxy = proxy))
+        if (!(pWeakProxy = proxy))
             return proxy;
     }
-    ++weakProxy->refCount;
-    return weakProxy;
+    ++pWeakProxy->RefCount;
+    return pWeakProxy;
 }
 
 }

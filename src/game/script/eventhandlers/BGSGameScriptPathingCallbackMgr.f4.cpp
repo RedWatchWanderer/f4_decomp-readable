@@ -128,10 +128,10 @@ template <class T>
 class BSTSmartPointer
 {
 public:
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
+    operator T*() const { return pPtr; }
+    T* operator->() const { return pPtr; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 namespace GameScript
@@ -257,8 +257,8 @@ public:
     PathingCallbackMgr();
     virtual int ProcessEvent(const BSPathEvent& arEvent, BSTEventSource<BSPathEvent>* apSource);
 
-    InitializedSpinLock kLock;      // +0x0C
-    PathingCallbackMap kCallbacks;  // +0x18
+    InitializedSpinLock kLatentCallsLock;      // +0x0C
+    PathingCallbackMap LatentCalls;  // +0x18
 };
 }
 
@@ -283,24 +283,24 @@ PathingCallbackMgr::PathingCallbackMgr()
 namespace ns_GameScript_PathingCallbackMgr_AddLatent {
 struct IVirtualMachine {
     virtual void* Release(unsigned int flags);
-    long refCount;
+    long uiRefCount;
 };
 
-struct LatentCallback {
-    unsigned int stackID;
+struct GameScript_Internal_LatentPathingCallback {
+    unsigned int uiStackID;
     unsigned int pad;
-    IVirtualMachine* vm;
-    LatentCallback(unsigned int id, IVirtualMachine* m) : stackID(id), vm(m) { _InterlockedIncrement(&vm->refCount); }
-    ~LatentCallback() {
-        if (vm) {
-            if (_InterlockedDecrement(&vm->refCount) == 0) vm->Release(1);
+    IVirtualMachine* spVM;
+    GameScript_Internal_LatentPathingCallback(unsigned int id, IVirtualMachine* m) : uiStackID(id), spVM(m) { _InterlockedIncrement(&spVM->uiRefCount); }
+    ~GameScript_Internal_LatentPathingCallback() {
+        if (spVM) {
+            if (_InterlockedDecrement(&spVM->uiRefCount) == 0) spVM->Release(1);
         }
     }
 };
 
 struct ScatterTable {
     char pad[0x20];
-    void* storage;
+    void* pTable;
 };
 
 struct LockGuard {
@@ -317,12 +317,12 @@ struct ContextScope {
 };
 
 extern void BSCRC32_GenerateCRC_2(unsigned int* out, unsigned int value, unsigned int seed);
-extern bool BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_NoOpPreviousValueFunctor(ScatterTable* t, void* storage, unsigned int hash, const unsigned int* key, LatentCallback* value, NoOpFunctor* fn);
+extern bool BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_NoOpPreviousValueFunctor(ScatterTable* t, void* storage, unsigned int hash, const unsigned int* key, GameScript_Internal_LatentPathingCallback* value, NoOpFunctor* fn);
 extern void BSTScatterTableBase_Rehash_LatentPathingCallback(ScatterTable* t);
 
 struct PathingCallbackMgr {
     char pad0[0xc];
-    BSSpinLock lock;
+    BSSpinLock kLatentCallsLock;
     char pad14[0xc];
     ScatterTable table;
     bool AddLatent(unsigned int uniqueID, IVirtualMachine* vm, unsigned int stackID);
@@ -330,20 +330,20 @@ struct PathingCallbackMgr {
 
 bool PathingCallbackMgr::AddLatent(unsigned int auiUniqueID, IVirtualMachine* vm, unsigned int auiStackID)
 {
-    LockGuard guard(&lock);
+    LockGuard guard(&kLatentCallsLock);
     bool ok = false;
     if (vm) {
         ContextScope scope;
-        LatentCallback value(auiStackID, vm);
+        GameScript_Internal_LatentPathingCallback value(auiStackID, vm);
         ScatterTable* t = &table;
         unsigned int hash;
         BSCRC32_GenerateCRC_2(&hash, auiUniqueID, 0);
         const unsigned int h = hash;
         NoOpFunctor fn;
-        ok = BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_NoOpPreviousValueFunctor(t, t->storage, h, &auiUniqueID, &value, &fn);
+        ok = BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_NoOpPreviousValueFunctor(t, t->pTable, h, &auiUniqueID, &value, &fn);
         while (!ok) {
             BSTScatterTableBase_Rehash_LatentPathingCallback(t);
-            ok = BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_NoOpPreviousValueFunctor(t, t->storage, h, &auiUniqueID, &value, &fn);
+            ok = BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_NoOpPreviousValueFunctor(t, t->pTable, h, &auiUniqueID, &value, &fn);
         }
     }
     return ok;
@@ -677,13 +677,13 @@ extern "C" {
 
 struct PathingCallbackMgr {
     uint8_t unk0[0xc];
-    BSSpinLock m_0c;
+    BSSpinLock kLatentCallsLock;
     uint8_t unk1[0x10];
-    uint32_t m_24;
-    uint32_t m_28;
-    uint32_t m_2c;
+    uint32_t LatentCalls_uiSize;
+    uint32_t LatentCalls_uiFree;
+    uint32_t LatentCalls_uiLastFree;
     uint8_t unk2[0x10];
-    Entry* m_40;
+    Entry* LatentCalls_pTable;
 
     void DropAllRunningData();
 };
@@ -691,10 +691,10 @@ struct PathingCallbackMgr {
 // src: PC_PDB_2019 0x141340430
 void PathingCallbackMgr::DropAllRunningData() {
     TLSAutoTag tag(0x12);
-    BSAutoLock<BSSpinLock> guard(m_0c);
-    Entry* e = m_40;
+    BSAutoLock<BSSpinLock> guard(kLatentCallsLock);
+    Entry* e = LatentCalls_pTable;
     if (e) {
-        uint32_t n = m_24;
+        uint32_t n = LatentCalls_uiSize;
         while (n != 0) {
             --n;
             if (e->m_18) {
@@ -708,10 +708,10 @@ void PathingCallbackMgr::DropAllRunningData() {
             ++e;
         }
     } else {
-        m_24 = 0;
+        LatentCalls_uiSize = 0;
     }
-    m_28 = m_24;
-    m_2c = m_24;
+    LatentCalls_uiFree = LatentCalls_uiSize;
+    LatentCalls_uiLastFree = LatentCalls_uiSize;
 }
 }   // namespace ns_GameScript_PathingCallbackMgr_DropAllRunningData
 
@@ -737,31 +737,31 @@ template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer()
     {
-        if (pObject && _InterlockedDecrement(&pObject->uiRefCount) == 0)
-            delete pObject;
+        if (pPtr && _InterlockedDecrement(&pPtr->uiRefCount) == 0)
+            delete pPtr;
     }
 
     const BSTSmartPointer& operator=(const BSTSmartPointer& arRHS)
     {
-        if (pObject != arRHS.pObject) {
-            T* pNew = arRHS.pObject;
-            T* pOld = pObject;
+        if (pPtr != arRHS.pPtr) {
+            T* pNew = arRHS.pPtr;
+            T* pOld = pPtr;
             if (pNew)
                 _InterlockedIncrement(&pNew->uiRefCount);
-            pObject = pNew;
+            pPtr = pNew;
             if (pOld && _InterlockedDecrement(&pOld->uiRefCount) == 0)
                 delete pOld;
         }
         return *this;
     }
 
-    T* operator->() const { return pObject; }
-    operator bool() const { return pObject != 0; }
+    T* operator->() const { return pPtr; }
+    operator bool() const { return pPtr != 0; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 namespace BSScript
@@ -1047,11 +1047,11 @@ struct LatentPathingCallback {
     SmartPtr ptr;
 };
 
-struct ScatterEntry {
-    uint32_t key;
-    LatentPathingCallback value;
-    ScatterEntry* next;
-    __forceinline ~ScatterEntry() { next = 0; }
+struct BSTScatterTableEntry {
+    uint32_t Key;
+    LatentPathingCallback Value;
+    BSTScatterTableEntry* pNext;
+    __forceinline ~BSTScatterTableEntry() { pNext = 0; }
 };
 
 struct ScatterTable {
@@ -1059,33 +1059,33 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
-    bool ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, AlwaysMatch* pred);
+    BSTScatterTableEntry* sentinel;
+    bool ConditionalRemoveAt(BSTScatterTableEntry* entries, uint32_t hash, const uint32_t* key, AlwaysMatch* pred);
 };
 
 // src: PC_PDB_2019 0x141340740
-bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey, AlwaysMatch* arFunctor) {
+bool ScatterTable::ConditionalRemoveAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey, AlwaysMatch* arFunctor) {
     bool removed = false;
     if (apTable) {
-        ScatterEntry* cur = &apTable[auiHashValue & (capacity - 1)];
-        if (cur->next) {
-            ScatterEntry* prev = 0;
+        BSTScatterTableEntry* cur = &apTable[auiHashValue & (capacity - 1)];
+        if (cur->pNext) {
+            BSTScatterTableEntry* prev = 0;
             do {
-                if (cur->key == *arKey) {
-                    ScatterEntry* next = cur->next;
+                if (cur->Key == *arKey) {
+                    BSTScatterTableEntry* next = cur->pNext;
                     removed = true;
                     if (next == sentinel) {
-                        if (prev) prev->next = sentinel;
-                        cur->~ScatterEntry();
+                        if (prev) prev->pNext = sentinel;
+                        cur->~BSTScatterTableEntry();
                     } else {
-                        cur->~ScatterEntry();
-                        memcpy_s(cur, sizeof(ScatterEntry), next, sizeof(ScatterEntry));
-                        next->next = 0;
+                        cur->~BSTScatterTableEntry();
+                        memcpy_s(cur, sizeof(BSTScatterTableEntry), next, sizeof(BSTScatterTableEntry));
+                        next->pNext = 0;
                     }
                     ++freeCount;
                 } else {
                     prev = cur;
-                    cur = cur->next;
+                    cur = cur->pNext;
                 }
             } while (!removed && cur != sentinel);
         }
@@ -1233,7 +1233,7 @@ protected:
 
 public:
     typename Traits::AllocatorType allocator;  // src: reasoned name
-    EntryType* entries;                         // src: reasoned name
+    EntryType* pTable;                         // src: reasoned name
 };
 
 typedef BSTScatterTableTraits<uint32_t, GameScript::Internal::LatentPathingCallback, BSTScatterTableDefaultKVStorage,
@@ -1248,8 +1248,8 @@ typedef BSTScatterTableTraits<uint32_t, GameScript::Internal::LatentPathingCallb
 template <>
 BSTScatterTableBase<LatentPathingCallbackTableTraits>::~BSTScatterTableBase()
 {
-    if (entries) {
-        EntryType* entry = entries;
+    if (pTable) {
+        EntryType* entry = pTable;
         uint32_t count = this->capacity;
         while (count) {
             --count;
@@ -1260,9 +1260,9 @@ BSTScatterTableBase<LatentPathingCallbackTableTraits>::~BSTScatterTableBase()
             }
             ++entry;
         }
-        allocator.Deallocate(entries);
+        allocator.Deallocate(pTable);
         this->capacity = 0;
-        entries = 0;
+        pTable = 0;
     } else {
         this->capacity = 0;
     }

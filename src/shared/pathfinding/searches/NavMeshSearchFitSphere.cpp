@@ -114,21 +114,21 @@ uint32_t BSNavmesh::MakeUniqueID(uint16_t ausTriangle)
 namespace ns_BSTObjectArena_Allocate_NavMeshSearchFitSphere {
 // The key an entry is found by.
 struct EntryKey {
-    EntryKey(const EntryKey& other) : id(other.id), kind(other.kind) {}
+    EntryKey(const EntryKey& other) : pNavMesh(other.pNavMesh), usTriangle(other.usTriangle) {}
 
-    uint64_t id;
-    uint16_t kind;
+    uint64_t pNavMesh;
+    uint16_t usTriangle;
 };
 
 // What a new entry is made from.
 struct BSFastNavmeshTriLocation {
     EntryKey key;
-    NiPoint3 position;
+    NiPoint3 Location;
 };
 
 // One entry of the pool.
-struct Entry {
-    Entry(const BSFastNavmeshTriLocation& data) : next(0), key(data.key), position(data.position)
+struct AStarNode_BSFastNavmeshTriLocation_void_ptr {
+    AStarNode_BSFastNavmeshTriLocation_void_ptr(const BSFastNavmeshTriLocation& data) : next(0), key(data.key), NodeData_Location(data.Location)
     {
         links[0] = 0;
         links[1] = 0;
@@ -136,25 +136,25 @@ struct Entry {
         links[3] = 0;
     }
 
-    Entry* next;
+    AStarNode_BSFastNavmeshTriLocation_void_ptr* next;
     EntryKey key;
-    NiPoint3 position;
+    NiPoint3 NodeData_Location;
     uint32_t unknown24;
-    uint64_t unknown28;
+    uint64_t ParentLink;
     void* links[4];
 };
 
 struct EntryPool {
-    Entry* BSTObjectArena_Allocate_NavMeshSearchFitSphere(const BSFastNavmeshTriLocation& data);
+    AStarNode_BSFastNavmeshTriLocation_void_ptr* BSTObjectArena_Allocate_NavMeshSearchFitSphere(const BSFastNavmeshTriLocation& data);
 };
 
-Entry* BSTObjectArena_Reserve_AStarNode_BSFastNavmeshTriLocation(EntryPool* pool);
+AStarNode_BSFastNavmeshTriLocation_void_ptr* BSTObjectArena_Reserve_AStarNode_BSFastNavmeshTriLocation(EntryPool* pool);
 
 // Takes an entry from the pool and fills it from data.
-Entry* EntryPool::BSTObjectArena_Allocate_NavMeshSearchFitSphere(const BSFastNavmeshTriLocation& arU0)
+AStarNode_BSFastNavmeshTriLocation_void_ptr* EntryPool::BSTObjectArena_Allocate_NavMeshSearchFitSphere(const BSFastNavmeshTriLocation& arU0)
 {
-    Entry* entry = BSTObjectArena_Reserve_AStarNode_BSFastNavmeshTriLocation(this);
-    return entry ? new (entry) Entry(arU0) : 0;
+    AStarNode_BSFastNavmeshTriLocation_void_ptr* entry = BSTObjectArena_Reserve_AStarNode_BSFastNavmeshTriLocation(this);
+    return entry ? new (entry) AStarNode_BSFastNavmeshTriLocation_void_ptr(arU0) : 0;
 }
 }   // namespace ns_BSTObjectArena_Allocate_NavMeshSearchFitSphere
 
@@ -209,11 +209,11 @@ void AllocateSufficient_BSFastNavmeshTriLocation_BSTArrayHeapAllocator(uint64_t 
 namespace ns_ArrayReverse_BSFastNavmeshTriLocation_BSTArrayHeapAllocator {
 extern "C" void BSTArrayInternal_SwapElements(void* dest, void* src, void* tmp, uint32_t size);
 
-struct Cls {
-    void* data;
+struct BSTArray_BSFastNavmeshTriLocation {
+    void* pBuffer;
 };
 
-extern "C" void ArrayReverse_BSFastNavmeshTriLocation_BSTArrayHeapAllocator(Cls* arArray, uint32_t auiStart, uint32_t auiEnd)
+extern "C" void ArrayReverse_BSFastNavmeshTriLocation_BSTArrayHeapAllocator(BSTArray_BSFastNavmeshTriLocation* arArray, uint32_t auiStart, uint32_t auiEnd)
 {
     if (auiStart >= auiEnd) {
         return;
@@ -222,7 +222,7 @@ extern "C" void ArrayReverse_BSFastNavmeshTriLocation_BSTArrayHeapAllocator(Cls*
     uint32_t i = auiStart;
     uint32_t j = auiEnd;
     do {
-        uint8_t* base = static_cast<uint8_t*>(arArray->data);
+        uint8_t* base = static_cast<uint8_t*>(arArray->pBuffer);
         BSTArrayInternal_SwapElements(base + (static_cast<uint64_t>(i) << 5), base + (static_cast<uint64_t>(j) << 5), tmp, 0x20);
         ++i;
         --j;
@@ -234,28 +234,28 @@ extern "C" void ArrayReverse_BSFastNavmeshTriLocation_BSTArrayHeapAllocator(Cls*
 namespace ns_BSTBTreePolicy_ClearEachImpl_BSFastNavmeshTriLocation_3 {
 struct TraversalNode
 {
-    uint8_t nodeData[0x540];
+    uint8_t Entries[0x540];
     TraversalNode* next;
 };
 
-struct TraversalState
+struct BSTBTreePolicy
 {
-    uint32_t status;
-    TraversalNode* root;
-    TraversalNode* allocatedNodes;
+    uint32_t uiActiveEntry;
+    TraversalNode* pRoot;
+    TraversalNode* pAvailNodes;
 };
 
 struct TraversalVisitor;
 
-void BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_3(TraversalState* state, TraversalNode** root, TraversalVisitor* visitor, bool releaseNodes);
-void BSTObjectArenaHeapAlloc_Deallocate(TraversalState* state, TraversalNode* node);
+void BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_3(BSTBTreePolicy* state, TraversalNode** root, TraversalVisitor* visitor, bool releaseNodes);
+void BSTObjectArenaHeapAlloc_Deallocate(BSTBTreePolicy* state, TraversalNode* node);
 
-void BSTBTreePolicy_ClearEachImpl_BSFastNavmeshTriLocation_3(TraversalState* state, TraversalVisitor* arFunctor, bool abFreeMemory)
+void BSTBTreePolicy_ClearEachImpl_BSFastNavmeshTriLocation_3(BSTBTreePolicy* state, TraversalVisitor* arFunctor, bool abFreeMemory)
 {
-    BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_3(state, &state->root, arFunctor, abFreeMemory);
+    BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_3(state, &state->pRoot, arFunctor, abFreeMemory);
     if (abFreeMemory)
     {
-        TraversalNode* pavail = state->allocatedNodes;
+        TraversalNode* pavail = state->pAvailNodes;
         while (pavail)
         {
             TraversalNode* pcurr = pavail;
@@ -263,7 +263,7 @@ void BSTBTreePolicy_ClearEachImpl_BSFastNavmeshTriLocation_3(TraversalState* sta
             BSTObjectArenaHeapAlloc_Deallocate(state, pcurr);
         }
     }
-    state->status = 0;
+    state->uiActiveEntry = 0;
 }
 }   // namespace ns_BSTBTreePolicy_ClearEachImpl_BSFastNavmeshTriLocation_3
 
@@ -275,32 +275,32 @@ struct TreeEntry
 	uint64_t value;
 };
 
-struct TreeNode
+struct BSTBTreePolicy_Node
 {
-	TreeEntry entries[84];
-	TreeNode* children[85];   // children[0] doubles as the free-list link
-	uint32_t count;
+	TreeEntry Entries[84];
+	BSTBTreePolicy_Node* pNodes[85];   // children[0] doubles as the free-list link
+	uint32_t uiUsedEntries;
 };
 
-struct TreePool
+struct BSTBTreePolicy
 {
-	uint32_t unk00;
-	uint32_t unk04;
-	uint64_t unk08;
-	TreeNode* freeList;
+	uint32_t uiActiveEntry;
+	uint32_t uiAllocatedSize;
+	uint64_t pRoot;
+	BSTBTreePolicy_Node* pAvailNodes;
 };
 
-void BSTObjectArenaHeapAlloc_Deallocate(TreePool* pool, TreeNode* node);
+void BSTObjectArenaHeapAlloc_Deallocate(BSTBTreePolicy* pool, BSTBTreePolicy_Node* node);
 
-void BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_3(TreePool* pool, TreeNode** appNode, void* arFunctor, bool abFreeMemory)
+void BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_3(BSTBTreePolicy* pool, BSTBTreePolicy_Node** appNode, void* arFunctor, bool abFreeMemory)
 {
-	TreeNode* pnode = *appNode;
+	BSTBTreePolicy_Node* pnode = *appNode;
 	if (pnode)
 	{
-		uint32_t uientry = pnode->count;
+		uint32_t uientry = pnode->uiUsedEntries;
 		if (uientry)
 		{
-			TreeNode** ppcurr = pnode->children;
+			BSTBTreePolicy_Node** ppcurr = pnode->pNodes;
 			do
 			{
 				BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_3(pool, ppcurr, arFunctor, abFreeMemory);
@@ -311,13 +311,13 @@ void BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_3(TreePool* pool, TreeNod
 		if (abFreeMemory)
 		{
 			BSTObjectArenaHeapAlloc_Deallocate(pool, pnode);
-			pool->unk04 -= 84;
+			pool->uiAllocatedSize -= 84;
 		}
 		else
 		{
-			pnode->children[0] = pool->freeList;
-			pnode->count = 0;
-			pool->freeList = pnode;
+			pnode->pNodes[0] = pool->pAvailNodes;
+			pnode->uiUsedEntries = 0;
+			pool->pAvailNodes = pnode;
 		}
 	}
 	*appNode = 0;
@@ -360,13 +360,13 @@ void BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator>::ConstructItems<c
 
 // @f4 0x140786690  bspathfinding/astarsearch.h:610
 namespace ns_AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_3_CopyConstructNodeHelper {
-struct TimedNode {
-    float time;
+struct AStarNode_BSFastNavmeshTriLocation_void_ptr {
+    float fCost;
     char pad[0x2c];
-    uint64_t key;
+    uint64_t iKey;
     char pad2[8];
-    TimedNode** slot;
-    TimedNode* link;
+    AStarNode_BSFastNavmeshTriLocation_void_ptr** ppPrevNode;
+    AStarNode_BSFastNavmeshTriLocation_void_ptr* pNextNode;
 };
 
 struct TimedMap {
@@ -376,35 +376,35 @@ struct TimedMap {
 
 struct Pool;
 
-bool BSTBTreePolicy_GetAtImpl_BSFastNavmeshTriLocation_3(void* table, uint64_t* key, TimedNode** out);
-TimedNode* CopyConstructNodeHelper_BSFastNavmeshTriLocation_void_Create(Pool* pool);
-void BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchFitSphere_2(void* table, uint64_t* key, TimedNode** out);
+bool BSTBTreePolicy_GetAtImpl_BSFastNavmeshTriLocation_3(void* table, uint64_t* key, AStarNode_BSFastNavmeshTriLocation_void_ptr** out);
+AStarNode_BSFastNavmeshTriLocation_void_ptr* CopyConstructNodeHelper_BSFastNavmeshTriLocation_void_Create(Pool* pool);
+void BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchFitSphere_2(void* table, uint64_t* key, AStarNode_BSFastNavmeshTriLocation_void_ptr** out);
 
 // Records a timestamp for a key; returns 0 if new, 1 if updated, 2 if not newer.
-int AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_3_CopyConstructNodeHelper(TimedMap* self, uint64_t aiKey, float afCost, Pool* arHelper, TimedNode** arpRetNode)
+int AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_3_CopyConstructNodeHelper(TimedMap* self, uint64_t aiKey, float afCost, Pool* arHelper, AStarNode_BSFastNavmeshTriLocation_void_ptr** arpRetNode)
 {
     void* table = self->table;
     int result;
     if (BSTBTreePolicy_GetAtImpl_BSFastNavmeshTriLocation_3(table, &aiKey, arpRetNode)) {
-        TimedNode* node = *arpRetNode;
-        if (afCost >= node->time) {
+        AStarNode_BSFastNavmeshTriLocation_void_ptr* node = *arpRetNode;
+        if (afCost >= node->fCost) {
             result = 2;
         } else {
-            if (node->slot) {
-                *node->slot = node->link;
+            if (node->ppPrevNode) {
+                *node->ppPrevNode = node->pNextNode;
             }
-            if (node->link) {
-                node->link->slot = node->slot;
+            if (node->pNextNode) {
+                node->pNextNode->ppPrevNode = node->ppPrevNode;
             }
-            node->slot = 0;
-            node->link = 0;
-            (*arpRetNode)->time = afCost;
+            node->ppPrevNode = 0;
+            node->pNextNode = 0;
+            (*arpRetNode)->fCost = afCost;
             result = 1;
         }
     } else {
         *arpRetNode = CopyConstructNodeHelper_BSFastNavmeshTriLocation_void_Create(arHelper);
-        (*arpRetNode)->key = aiKey;
-        (*arpRetNode)->time = afCost;
+        (*arpRetNode)->iKey = aiKey;
+        (*arpRetNode)->fCost = afCost;
         BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchFitSphere_2(table, &aiKey, arpRetNode);
         result = 0;
     }
@@ -475,20 +475,20 @@ enum CREATE_ASTARNODE_RESULT
 template <class T, class Data, int N>
 class LocalAStarSearch;
 
-struct LocalDefaultConstructNodeHelper;
+struct DefaultConstructNodeHelper_BSFastNavmeshTriLocation_void_ptr;
 
 #define LocalBSTObjectArena BSTObjectArena
 template <class T, class Alloc, int Size>
 class LocalBSTObjectArena
 {
     friend CREATE_ASTARNODE_RESULT AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_3_DefaultConstructNodeHelper(LocalAStarSearch<LocalBSFastNavmeshTriLocation, void*, 3>* apThis, unsigned __int64 aiKey, float afCost,
-        const LocalDefaultConstructNodeHelper& arHelper, NavNode*& arpRetNode);
+        const DefaultConstructNodeHelper_BSFastNavmeshTriLocation_void_ptr& arHelper, NavNode*& arpRetNode);
 
 private:
     void* Reserve();
 };
 
-struct LocalDefaultConstructNodeHelper
+struct DefaultConstructNodeHelper_BSFastNavmeshTriLocation_void_ptr
 {
     LocalBSTObjectArena<NavNode, LocalBSTObjectArenaHeapAlloc, 512>& rHeap;  // +0x00
 
@@ -517,7 +517,7 @@ typedef LocalAStarSearch<LocalBSFastNavmeshTriLocation, void*, 3> NavSearch;
 
 
 CREATE_ASTARNODE_RESULT AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_3_DefaultConstructNodeHelper(NavSearch* apThis, unsigned __int64 aiKey, float afCost,
-    const LocalDefaultConstructNodeHelper& arHelper, NavNode*& arpRetNode)
+    const DefaultConstructNodeHelper_BSFastNavmeshTriLocation_void_ptr& arHelper, NavNode*& arpRetNode)
 {
     CREATE_ASTARNODE_RESULT eResult;
     if (apThis->NodeMap.GetAtImpl(aiKey, arpRetNode))
@@ -561,87 +561,87 @@ CREATE_ASTARNODE_RESULT AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocatio
 namespace ns_BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchFitSphere {
 typedef unsigned __int64 Key;
 typedef unsigned __int64 Value;
-struct TreeEntry {
-  Key key;
-  Value value;
-  TreeEntry() {}
-  TreeEntry(const TreeEntry &rhs) : key(rhs.key), value(rhs.value) {}
+struct AStarSearch_BSFastNavmeshTriLocation_void_ptr_3_MapEntry {
+  Key First;
+  Value Second;
+  AStarSearch_BSFastNavmeshTriLocation_void_ptr_3_MapEntry() {}
+  AStarSearch_BSFastNavmeshTriLocation_void_ptr_3_MapEntry(const AStarSearch_BSFastNavmeshTriLocation_void_ptr_3_MapEntry &rhs) : First(rhs.First), Second(rhs.Second) {}
 };
-struct Promotion;
-struct TreePage {
-  void putEntry(unsigned index, const Promotion &p);
-  TreeEntry records[84];
-  TreePage *children[85];
-  unsigned count;
+struct BSTBTreePolicy_EntryAccum;
+struct BSTBTreePolicy_Node {
+  void putEntry(unsigned index, const BSTBTreePolicy_EntryAccum &p);
+  AStarSearch_BSFastNavmeshTriLocation_void_ptr_3_MapEntry Entries[84];
+  BSTBTreePolicy_Node *pNodes[85];
+  unsigned uiUsedEntries;
 };
 struct Tree;
-struct Promotion {
-  TreeEntry entry;
-  TreePage *right;
-  Promotion() : right(0) {}
+struct BSTBTreePolicy_EntryAccum {
+  AStarSearch_BSFastNavmeshTriLocation_void_ptr_3_MapEntry Entry;
+  BSTBTreePolicy_Node *pNode;
+  BSTBTreePolicy_EntryAccum() : pNode(0) {}
 };
-struct InsertResult {
-  TreeEntry *record;
-  unsigned added;
+struct BSTBTreePolicy_PreviousValueInvokedDetect {
+  AStarSearch_BSFastNavmeshTriLocation_void_ptr_3_MapEntry *rHandler;
+  unsigned uiUniqueKey;
 };
-extern void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSFastNavmeshTriLocation_3(Promotion *, TreePage *, unsigned);
-extern void BSTBTreePolicy_MoveToNode_BSFastNavmeshTriLocation_3(TreePage *, unsigned, TreePage *, unsigned, unsigned);
-extern TreePage *BSTBTreePolicy_NewNode_BSFastNavmeshTriLocation_3(Tree *);
-inline void TreePage::putEntry(unsigned index, const Promotion &p) {
-  new (records + index) TreeEntry(p.entry);
-  children[index + 1] = p.right;
+extern void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSFastNavmeshTriLocation_3(BSTBTreePolicy_EntryAccum *, BSTBTreePolicy_Node *, unsigned);
+extern void BSTBTreePolicy_MoveToNode_BSFastNavmeshTriLocation_3(BSTBTreePolicy_Node *, unsigned, BSTBTreePolicy_Node *, unsigned, unsigned);
+extern BSTBTreePolicy_Node *BSTBTreePolicy_NewNode_BSFastNavmeshTriLocation_3(Tree *);
+inline void BSTBTreePolicy_Node::putEntry(unsigned index, const BSTBTreePolicy_EntryAccum &p) {
+  new (Entries + index) AStarSearch_BSFastNavmeshTriLocation_void_ptr_3_MapEntry(p.Entry);
+  pNodes[index + 1] = p.pNode;
 }
-extern void BSTBTreePolicy_ShiftRight_BSFastNavmeshTriLocation_3(TreePage *, unsigned, unsigned);
+extern void BSTBTreePolicy_ShiftRight_BSFastNavmeshTriLocation_3(BSTBTreePolicy_Node *, unsigned, unsigned);
 // src: the key length, paired records, child array, and median split.
-bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchFitSphere(Tree *tree, TreePage *apNode, unsigned &aruiHeightModified,
-                   Promotion &arAccum, const Key &arKey, const Value &arValue,
-                   InsertResult &arPreviousValue, bool abRequireUnique) {
+bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchFitSphere(Tree *tree, BSTBTreePolicy_Node *apNode, unsigned &aruiHeightModified,
+                   BSTBTreePolicy_EntryAccum &arAccum, const Key &arKey, const Value &arValue,
+                   BSTBTreePolicy_PreviousValueInvokedDetect &arPreviousValue, bool abRequireUnique) {
   unsigned index = 0;
-  unsigned count = apNode->count;
+  unsigned count = apNode->uiUsedEntries;
   unsigned first = 0, last = count;
   if (count) {
     do {
       unsigned mid = (first + last) / 2;
-      if (arKey <= apNode->records[mid].key)
+      if (arKey <= apNode->Entries[mid].First)
         last = mid;
       else
         first = mid + 1;
     } while (first < last);
-    if (last < count && apNode->records[last].key == arKey) {
-      arPreviousValue.added = 0;
+    if (last < count && apNode->Entries[last].First == arKey) {
+      arPreviousValue.uiUniqueKey = 0;
       if (!abRequireUnique) {
-        apNode->records[last].value = arValue;
+        apNode->Entries[last].Second = arValue;
         return true;
       }
       return false;
     }
   }
-  Promotion accum;
-  if (apNode->children[last]) {
-    bool success = BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchFitSphere(tree, apNode->children[last], aruiHeightModified, accum, arKey,
+  BSTBTreePolicy_EntryAccum accum;
+  if (apNode->pNodes[last]) {
+    bool success = BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchFitSphere(tree, apNode->pNodes[last], aruiHeightModified, accum, arKey,
                                  arValue, arPreviousValue, abRequireUnique);
     if (!aruiHeightModified)
       return success;
   } else {
-    accum.entry.key = arKey;
-    accum.entry.value = arValue;
+    accum.Entry.First = arKey;
+    accum.Entry.Second = arValue;
     aruiHeightModified = 1;
   }
   if (count < 84) {
     BSTBTreePolicy_ShiftRight_BSFastNavmeshTriLocation_3(apNode, last, count);
     apNode->putEntry(last, accum);
-    apNode->count = count + 1;
+    apNode->uiUsedEntries = count + 1;
     aruiHeightModified = 0;
   } else {
-    TreePage *right = BSTBTreePolicy_NewNode_BSFastNavmeshTriLocation_3(tree);
+    BSTBTreePolicy_Node *right = BSTBTreePolicy_NewNode_BSFastNavmeshTriLocation_3(tree);
     if (last < 42) {
       BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSFastNavmeshTriLocation_3(&arAccum, apNode, 41);
       BSTBTreePolicy_ShiftRight_BSFastNavmeshTriLocation_3(apNode, last, 41);
       apNode->putEntry(last, accum);
-      memcpy_s(right->records, 42 * sizeof(TreeEntry), apNode->records + 42,
-               42 * sizeof(TreeEntry));
-      memcpy_s(right->children + 1, 42 * sizeof(TreePage *),
-               apNode->children + 43, 42 * sizeof(TreePage *));
+      memcpy_s(right->Entries, 42 * sizeof(AStarSearch_BSFastNavmeshTriLocation_void_ptr_3_MapEntry), apNode->Entries + 42,
+               42 * sizeof(AStarSearch_BSFastNavmeshTriLocation_void_ptr_3_MapEntry));
+      memcpy_s(right->pNodes + 1, 42 * sizeof(BSTBTreePolicy_Node *),
+               apNode->pNodes + 43, 42 * sizeof(BSTBTreePolicy_Node *));
     } else {
       unsigned distance = last - 42;
       if (distance) {
@@ -654,10 +654,10 @@ bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMes
       if (index < 42)
         BSTBTreePolicy_MoveToNode_BSFastNavmeshTriLocation_3(right, index, apNode, 42 + index, 42 - index);
     }
-    apNode->count = 42;
-    right->count = 42;
-    right->children[0] = arAccum.right;
-    arAccum.right = right;
+    apNode->uiUsedEntries = 42;
+    right->uiUsedEntries = 42;
+    right->pNodes[0] = arAccum.pNode;
+    arAccum.pNode = right;
   }
   return true;
 }
@@ -665,64 +665,64 @@ bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMes
 
 // @f4 0x140786d60  bscore/bstbtree.h:461
 namespace ns_BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchFitSphere_2 {
-struct Block {
+struct BSTBTreePolicy_Node {
     void* word0;
     void* word8;
     char pad10[0x530];
-    Block* next;
+    BSTBTreePolicy_Node* next;
     void* word548;
     char pad550[0x298];
-    int state;
+    int uiUsedEntries;
 };
 
-struct Pool {
-    int total;
-    int used;
-    void* field_8;
-    Block* freeList;
+struct BSTBTreePolicy {
+    int uiActiveEntry;
+    int uiAllocatedSize;
+    void* pRoot;
+    BSTBTreePolicy_Node* pAvailNodes;
 };
 
-struct Result {
-    void* first;
-    void* second;
-    void* third;
+struct BSTBTreePolicy_EntryAccum {
+    void* Entry_First;
+    void* Entry_Second;
+    void* pNode;
 };
 
-struct Item {
-    void* value;
-    int count;
+struct BSTBTreePolicy_PreviousValueInvokedDetect {
+    void* rHandler;
+    int uiUniqueKey;
 };
 
-bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchFitSphere(Pool* pool, Block* base, int* count, Result* result, void* first, void* second, Item* item, bool flag);
-Block* BSTObjectArenaHeapAlloc_Allocate(Pool* pool, int size);
+bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchFitSphere(BSTBTreePolicy* pool, BSTBTreePolicy_Node* base, int* count, BSTBTreePolicy_EntryAccum* result, void* first, void* second, BSTBTreePolicy_PreviousValueInvokedDetect* item, bool flag);
+BSTBTreePolicy_Node* BSTObjectArenaHeapAlloc_Allocate(BSTBTreePolicy* pool, int size);
 
 // Runs a lookup; when it reports new content, takes a block from the free list or allocates one, fills it and stores it in the slot.
-bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchFitSphere_2(Pool* pool, Block** arpNode, void* arKey, void* arValue, void* arPreviousValue, bool abRequireUnique)
+bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchFitSphere_2(BSTBTreePolicy* pool, BSTBTreePolicy_Node** arpNode, void* arKey, void* arValue, void* arPreviousValue, bool abRequireUnique)
 {
-    Block* base = *arpNode;
-    Result accum;
-    accum.third = 0;
+    BSTBTreePolicy_Node* base = *arpNode;
+    BSTBTreePolicy_EntryAccum accum;
+    accum.pNode = 0;
     int count = 0;
-    Item pvhid;
-    pvhid.value = arPreviousValue;
-    pvhid.count = 1;
+    BSTBTreePolicy_PreviousValueInvokedDetect pvhid;
+    pvhid.rHandler = arPreviousValue;
+    pvhid.uiUniqueKey = 1;
     bool found = BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchFitSphere(pool, base, &count, &accum, arKey, arValue, &pvhid, abRequireUnique);
     if (count != 0) {
-        Block* block = pool->freeList;
+        BSTBTreePolicy_Node* block = pool->pAvailNodes;
         if (block) {
-            pool->freeList = block->next;
+            pool->pAvailNodes = block->next;
         } else {
             block = BSTObjectArenaHeapAlloc_Allocate(pool, 0x800);
-            pool->used += 0x54;
+            pool->uiAllocatedSize += 0x54;
         }
-        block->state = 1;
+        block->uiUsedEntries = 1;
         block->next = base;
-        block->word0 = accum.first;
-        block->word8 = accum.second;
-        block->word548 = accum.third;
+        block->word0 = accum.Entry_First;
+        block->word8 = accum.Entry_Second;
+        block->word548 = accum.pNode;
         *arpNode = block;
     }
-    pool->total += pvhid.count;
+    pool->uiActiveEntry += pvhid.uiUniqueKey;
     return found;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchFitSphere_2
@@ -747,38 +747,38 @@ struct Page
     uint8_t unknown7ec[0x14];
 };
 
-struct Pool
+struct BSTBTreePolicy
 {
     void BSTBTreePolicy_InsertEntryAtRoot_BSFastNavmeshTriLocation_3(void* first, void* second, void* third, bool flag);
 
     uint8_t unknown000[0x4];
-    uint32_t capacity;
-    Page* current;
-    Page* freePages;
+    uint32_t uiAllocatedSize;
+    Page* pRoot;
+    Page* pAvailNodes;
 };
 
-Page* BSTObjectArenaHeapAlloc_Allocate(Pool* pool, uint32_t size);   // allocates a page
-void BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchFitSphere_2(Pool* pool, Page** current, void* first, void* second, void* third, bool flag);
+Page* BSTObjectArenaHeapAlloc_Allocate(BSTBTreePolicy* pool, uint32_t size);   // allocates a page
+void BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchFitSphere_2(BSTBTreePolicy* pool, Page** current, void* first, void* second, void* third, bool flag);
 
-void Pool::BSTBTreePolicy_InsertEntryAtRoot_BSFastNavmeshTriLocation_3(void* arKey, void* arValue, void* arPreviousValue, bool abRequireUnique)
+void BSTBTreePolicy::BSTBTreePolicy_InsertEntryAtRoot_BSFastNavmeshTriLocation_3(void* arKey, void* arValue, void* arPreviousValue, bool abRequireUnique)
 {
-    if (!current)
+    if (!pRoot)
     {
-        Page* page = freePages;
+        Page* page = pAvailNodes;
         if (page)
         {
-            freePages = page->next;
+            pAvailNodes = page->next;
         }
         else
         {
             page = BSTObjectArenaHeapAlloc_Allocate(this, sizeof(Page));
-            capacity += 84;
+            uiAllocatedSize += 84;
         }
         page->count = 0;
-        current = page;
+        pRoot = page;
         page->next = 0;
     }
-    BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchFitSphere_2(this, &current, arKey, arValue, arPreviousValue, abRequireUnique);
+    BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchFitSphere_2(this, &pRoot, arKey, arValue, arPreviousValue, abRequireUnique);
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_BSFastNavmeshTriLocation_3
 
@@ -786,16 +786,16 @@ void Pool::BSTBTreePolicy_InsertEntryAtRoot_BSFastNavmeshTriLocation_3(void* arK
 namespace ns_Reverse_BSFastNavmeshTriLocation_BSTArrayHeapAllocator {
 extern "C" void BSTArrayInternal_SwapElements(void* dst, void* src, void* tmp, uint32_t size);
 
-struct Cls {
-    void* data;
-    uint32_t unk08;
+struct BSTArray_BSFastNavmeshTriLocation {
+    void* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk0c;
-    uint32_t count;
+    uint32_t iSize;
 };
 
-extern "C" void Reverse_BSFastNavmeshTriLocation_BSTArrayHeapAllocator(Cls* arArray)
+extern "C" void Reverse_BSFastNavmeshTriLocation_BSTArrayHeapAllocator(BSTArray_BSFastNavmeshTriLocation* arArray)
 {
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     if (count <= 1) {
         return;
     }
@@ -806,7 +806,7 @@ extern "C" void Reverse_BSFastNavmeshTriLocation_BSTArrayHeapAllocator(Cls* arAr
     }
     uint8_t tmp[0x20];
     do {
-        uint8_t* base = static_cast<uint8_t*>(arArray->data);
+        uint8_t* base = static_cast<uint8_t*>(arArray->pBuffer);
         BSTArrayInternal_SwapElements(base + (static_cast<uint64_t>(i) << 5), base + (static_cast<uint64_t>(n) << 5), tmp, 0x20);
         ++i;
         --n;
@@ -816,27 +816,27 @@ extern "C" void Reverse_BSFastNavmeshTriLocation_BSTArrayHeapAllocator(Cls* arAr
 
 // @f4 0x140786fb0  bscore/bstbtree.h:966
 namespace ns_BSTBTreePolicy_Search_BSFastNavmeshTriLocation_3 {
-struct BTreeEntry
+struct AStarSearch_BSFastNavmeshTriLocation_void_ptr_3_MapEntry
 {
     unsigned __int64 First;
     unsigned __int64 Second;
 };
 
-struct BTreeNode
+struct BSTBTreePolicy_Node
 {
-    BTreeEntry Entries[84];
-    BTreeNode* pNodes[85];
+    AStarSearch_BSFastNavmeshTriLocation_void_ptr_3_MapEntry Entries[84];
+    BSTBTreePolicy_Node* pNodes[85];
     unsigned int uiUsedEntries;
 
     bool Search(const unsigned __int64& arKey, unsigned __int64** out);
 };
 
 // src: PC_PDB_2019 0x140786fb0
-bool BTreeNode::Search(const unsigned __int64& arKey, unsigned __int64** arFunctor)
+bool BSTBTreePolicy_Node::Search(const unsigned __int64& arKey, unsigned __int64** arFunctor)
 {
     const unsigned __int64* key = &arKey;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    BTreeNode* node = this;
+    BSTBTreePolicy_Node* node = this;
     unsigned int count;
     unsigned int low;
     unsigned int high;
@@ -878,21 +878,21 @@ namespace ns_AStarSearch_BSFastNavmeshTriLocation_void_3_Search_BSTArrayHeapAllo
 bool BSPathManagerUtils_QIsTaskletThread();
 int64_t BSPrecisionTimer_GetTimer();
 
-struct Unk
+struct AStarSearch_BSFastNavmeshTriLocation_void_ptr_3
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t NodeHeap_Arena_pHead;
+    uint64_t NodeHeap_Arena_ppTail;
+    uint64_t NodeHeap_Arena_pCurr;
+    uint64_t NodeHeap_Arena_pAvail;
+    uint64_t NodeHeap_Arena_pCurrAddPos;
+    uint64_t NodeHeap_Arena_pCurrHeadPos;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t AStarNodeMap_pRoot;
+    uint64_t AStarNodeMap_pAvailNodes;
     uint64_t unk68;
     uint64_t unk70;
     uint64_t unk78;
@@ -914,47 +914,47 @@ struct Unk
     uint64_t unkF8;
     uint64_t unk100;
     uint64_t unk108;
-    void* unk110;
-    int64_t unk118;
-    int64_t unk120;
-    int64_t unk128;
-    int64_t unk130;
+    void* pBestNodeSoFar;
+    int64_t pLastSearchedNode;
+    int64_t pStartAStarNode;
+    int64_t SearchTimer_iStartTime;
+    int64_t SearchTimer_iTargetTime;
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
     uint64_t unk150;
     uint64_t unk158;
-    bool unk160;
+    bool bIsRunningInTasklet;
 };
 
-void AStarSearch_BSFastNavmeshTriLocation_void_3_BuildPathStart(Unk* self);
-bool AStarSearch_BSFastNavmeshTriLocation_void_3_BuildPathStep(Unk* self);
-void AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_3(Unk* self, void* item, void* arg1, void* arg2);
+void AStarSearch_BSFastNavmeshTriLocation_void_3_BuildPathStart(AStarSearch_BSFastNavmeshTriLocation_void_ptr_3* self);
+bool AStarSearch_BSFastNavmeshTriLocation_void_3_BuildPathStep(AStarSearch_BSFastNavmeshTriLocation_void_ptr_3* self);
+void AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_3(AStarSearch_BSFastNavmeshTriLocation_void_ptr_3* self, void* item, void* arg1, void* arg2);
 
-bool AStarSearch_BSFastNavmeshTriLocation_void_3_Search_BSTArrayHeapAllocator(Unk* self, void* aReturnArray, void* aReturnLinkArray, bool abReturnBestPathIfFailed)
+bool AStarSearch_BSFastNavmeshTriLocation_void_3_Search_BSTArrayHeapAllocator(AStarSearch_BSFastNavmeshTriLocation_void_ptr_3* self, void* aReturnArray, void* aReturnLinkArray, bool abReturnBestPathIfFailed)
 {
-    self->unk160 = BSPathManagerUtils_QIsTaskletThread();
+    self->bIsRunningInTasklet = BSPathManagerUtils_QIsTaskletThread();
     AStarSearch_BSFastNavmeshTriLocation_void_3_BuildPathStart(self);
     bool bretValue;
     void* item;
     do {
-        if (!self->unk118 || (self->unk130 && BSPrecisionTimer_GetTimer() - self->unk128 > self->unk130))
+        if (!self->pLastSearchedNode || (self->SearchTimer_iTargetTime && BSPrecisionTimer_GetTimer() - self->SearchTimer_iStartTime > self->SearchTimer_iTargetTime))
             goto timeout;
     } while (!AStarSearch_BSFastNavmeshTriLocation_void_3_BuildPathStep(self));
-    item = self->unk110;
+    item = self->pBestNodeSoFar;
     if (item) {
         bretValue = true;
         goto process;
     }
 timeout:
     if (abReturnBestPathIfFailed) {
-        item = self->unk110;
+        item = self->pBestNodeSoFar;
         bretValue = false;
     } else {
         return false;
     }
 process:
-    if (item && !self->unk118)
+    if (item && !self->pLastSearchedNode)
         AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_3(self, item, aReturnArray, aReturnLinkArray);
     return bretValue;
 }
@@ -1090,8 +1090,8 @@ public:
     void* pBestNodeSoFar;                   // 0x110
     void* pLastSearchedNode;                // 0x118
     void* pStartAStarNode;                  // 0x120
-    void* timer0;                           // 0x128
-    void* timer1;                           // 0x130
+    void* SearchTimer_iStartTime;                           // 0x128
+    void* SearchTimer_iTargetTime;                           // 0x130
     SmallArrayType ConnectedNodes;          // 0x138
     bool bIsRunningInTasklet;               // 0x160
 };
@@ -1099,7 +1099,7 @@ public:
 // src: PC_PDB_2019 0x140787200
 template <>
 AStarSearch<BSFastNavmeshTriLocation, void*, 3>::AStarSearch() throw()
-    : pBestNodeSoFar(0), pLastSearchedNode(0), pStartAStarNode(0), timer0(0), timer1(0)
+    : pBestNodeSoFar(0), pLastSearchedNode(0), pStartAStarNode(0), SearchTimer_iStartTime(0), SearchTimer_iTargetTime(0)
 {
     bIsRunningInTasklet = false;
 }
@@ -1210,34 +1210,34 @@ PoolOwner* BSTBTree_ctor_BSFastNavmeshTriLocation_3(PoolOwner* self)
 
 // @f4 0x1407873d0  bscore/bstbtree.h:212
 namespace ns_BSTBTreePolicy_ctor_BSFastNavmeshTriLocation_3 {
-struct Allocated
+struct BSTBTreePolicy_Node
 {
     uint8_t unknown000[0x540];
     uint64_t unknown540;
     uint8_t unknown548[0x2a0];
-    uint32_t unknown7e8;
+    uint32_t uiUsedEntries;
 };
 
-struct Object
+struct BSTBTreePolicy
 {
-    uint32_t unknown000;
-    uint32_t unknown004;
-    void* unknown008;
-    void* unknown010;
+    uint32_t uiActiveEntry;
+    uint32_t uiAllocatedSize;
+    void* pRoot;
+    void* pAvailNodes;
 };
 
-Allocated* BSTObjectArenaHeapAlloc_Allocate(Object* object, uint32_t size);
+BSTBTreePolicy_Node* BSTObjectArenaHeapAlloc_Allocate(BSTBTreePolicy* object, uint32_t size);
 
-Object* BSTBTreePolicy_ctor_BSFastNavmeshTriLocation_3(Object* object)
+BSTBTreePolicy* BSTBTreePolicy_ctor_BSFastNavmeshTriLocation_3(BSTBTreePolicy* object)
 {
-    object->unknown000 = 0;
-    object->unknown008 = nullptr;
-    object->unknown010 = nullptr;
-    object->unknown004 = 0x54;
-    Allocated* pnode = BSTObjectArenaHeapAlloc_Allocate(object, 0x800);
-    pnode->unknown7e8 = 0;
+    object->uiActiveEntry = 0;
+    object->pRoot = nullptr;
+    object->pAvailNodes = nullptr;
+    object->uiAllocatedSize = 0x54;
+    BSTBTreePolicy_Node* pnode = BSTObjectArenaHeapAlloc_Allocate(object, 0x800);
+    pnode->uiUsedEntries = 0;
     pnode->unknown540 = 0;
-    object->unknown008 = pnode;
+    object->pRoot = pnode;
     return object;
 }
 }   // namespace ns_BSTBTreePolicy_ctor_BSFastNavmeshTriLocation_3
@@ -1317,7 +1317,7 @@ struct Cls {
     uint32_t unk13c;
     void* unk140;
     uint8_t unk148[0x10];
-    uint32_t unk158;
+    uint32_t ConnectedNodes_iSize;
 };
 
 extern "C" void AStarSearch_BSFastNavmeshTriLocation_void_3_dtor(Cls* self)
@@ -1362,17 +1362,17 @@ struct SmallArrayAllocator {
 
 void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
 
-struct SmallArray {
+struct BSTArray {
     void BSTArray_dtor_AStarNode_BSFastNavmeshTriLocation();
 
-    SmallArrayAllocator allocator;  // 00
+    SmallArrayAllocator ExtendedBuffer;  // 00
     BSTArrayBase              base;       // 20
 };
 
-void SmallArray::BSTArray_dtor_AStarNode_BSFastNavmeshTriLocation()
+void BSTArray::BSTArray_dtor_AStarNode_BSFastNavmeshTriLocation()
 {
-    if (allocator.Data()) {
-        allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+    if (ExtendedBuffer.Data()) {
+        ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
         base.size = 0;
     }
     BSTArrayBase_dtor(&base);
@@ -1477,34 +1477,34 @@ struct Item
     uint64_t unk08;
 };
 
-struct Block
+struct BSTBTreePolicy_Node
 {
-    Item items[84];
-    Block* links[85];
-    uint32_t count;
+    Item Entries[84];
+    BSTBTreePolicy_Node* pNodes[85];
+    uint32_t uiUsedEntries;
 };
 
-struct Pool
+struct BSTBTreePolicy
 {
-    uint32_t used;
-    uint32_t capacity;
-    Block* current;
-    Block* freeBlocks;
+    uint32_t uiActiveEntry;
+    uint32_t uiAllocatedSize;
+    BSTBTreePolicy_Node* pRoot;
+    BSTBTreePolicy_Node* pAvailNodes;
 };
 
-void BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_3(Pool* pool, Block** link, uint32_t* out, bool flag);
-void BSTObjectArenaHeapAlloc_Deallocate(Pool* pool, Block* block);
+void BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_3(BSTBTreePolicy* pool, BSTBTreePolicy_Node** link, uint32_t* out, bool flag);
+void BSTObjectArenaHeapAlloc_Deallocate(BSTBTreePolicy* pool, BSTBTreePolicy_Node* block);
 
-void BSTBTreePolicy_dtor_BSFastNavmeshTriLocation_3(Pool* pool)
+void BSTBTreePolicy_dtor_BSFastNavmeshTriLocation_3(BSTBTreePolicy* pool)
 {
-    Block* block = pool->current;
+    BSTBTreePolicy_Node* block = pool->pRoot;
     if (block)
     {
-        uint32_t count = block->count;
+        uint32_t count = block->uiUsedEntries;
         if (count)
         {
             uint32_t out;
-            Block** link = block->links;
+            BSTBTreePolicy_Node** link = block->pNodes;
             uint32_t i = count;
             do
             {
@@ -1514,18 +1514,18 @@ void BSTBTreePolicy_dtor_BSFastNavmeshTriLocation_3(Pool* pool)
             BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_3(pool, link, &out, true);
         }
         BSTObjectArenaHeapAlloc_Deallocate(pool, block);
-        pool->capacity -= 84;
+        pool->uiAllocatedSize -= 84;
     }
-    pool->current = 0;
-    Block** head = &pool->freeBlocks;
-    Block* next = *head;
+    pool->pRoot = 0;
+    BSTBTreePolicy_Node** head = &pool->pAvailNodes;
+    BSTBTreePolicy_Node* next = *head;
     while (next)
     {
-        Block* doomed = next;
-        next = next->links[0];
+        BSTBTreePolicy_Node* doomed = next;
+        next = next->pNodes[0];
         BSTObjectArenaHeapAlloc_Deallocate(pool, doomed);
     }
-    pool->used = 0;
+    pool->uiActiveEntry = 0;
 }
 }   // namespace ns_BSTBTreePolicy_dtor_BSFastNavmeshTriLocation_3
 
@@ -1535,65 +1535,65 @@ struct Slot {
     uint64_t f0, f1, f2, f3, f4, f5, f6, f7, f8, f9;
 };
 
-struct Block {
-    Slot slots[512];
-    Block* next;
+struct BSTObjectArena_Page {
+    Slot cBuffer[512];
+    BSTObjectArena_Page* pNext;
 };
 
-struct LocalBlockQueue {
-    Block* head;
-    Block** tailPtr;
-    Block* tail;
-    Block* freeList;
-    Slot* writeCur;
-    Slot* readCur;
-    uint32_t count;
+struct BSTObjectArena {
+    BSTObjectArena_Page* pHead;
+    BSTObjectArena_Page** ppTail;
+    BSTObjectArena_Page* pCurr;
+    BSTObjectArena_Page* pAvail;
+    Slot* pCurrAddPos;
+    Slot* pCurrHeadPos;
+    uint32_t Size;
 
-    void BSTObjectArenaHeapAlloc_Deallocate(Block* blk);
+    void BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena_Page* blk);
     void BSTObjectArena_dtor_AStarNode_BSFastNavmeshTriLocation();
 };
 
 // src: reasoned name (BlockQueue destructor)
-void LocalBlockQueue::BSTObjectArena_dtor_AStarNode_BSFastNavmeshTriLocation() {
-    while (count != 0) {
-        ++readCur;
-        Slot* end = reinterpret_cast<Slot*>(&head->next);
-        if (readCur >= end) {
-            Block* next = *reinterpret_cast<Block**>(end);
-            if (head == tail) {
-                writeCur = 0;
-                readCur = 0;
-                tailPtr = &head;
-                tail = 0;
+void BSTObjectArena::BSTObjectArena_dtor_AStarNode_BSFastNavmeshTriLocation() {
+    while (Size != 0) {
+        ++pCurrHeadPos;
+        Slot* end = reinterpret_cast<Slot*>(&pHead->pNext);
+        if (pCurrHeadPos >= end) {
+            BSTObjectArena_Page* next = *reinterpret_cast<BSTObjectArena_Page**>(end);
+            if (pHead == pCurr) {
+                pCurrAddPos = 0;
+                pCurrHeadPos = 0;
+                ppTail = &pHead;
+                pCurr = 0;
             } else {
-                readCur = next->slots;
+                pCurrHeadPos = next->cBuffer;
             }
-            BSTObjectArenaHeapAlloc_Deallocate(head);
-            head = next;
+            BSTObjectArenaHeapAlloc_Deallocate(pHead);
+            pHead = next;
         }
-        --count;
+        --Size;
     }
-    while (head) {
-        Block* next = head->next;
-        if (head == tail) {
-            writeCur = 0;
-            readCur = 0;
-            tailPtr = &head;
-            tail = 0;
+    while (pHead) {
+        BSTObjectArena_Page* next = pHead->pNext;
+        if (pHead == pCurr) {
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
         } else {
-            readCur = next->slots;
+            pCurrHeadPos = next->cBuffer;
         }
-        BSTObjectArenaHeapAlloc_Deallocate(head);
-        head = next;
+        BSTObjectArenaHeapAlloc_Deallocate(pHead);
+        pHead = next;
     }
-    tail = 0;
-    writeCur = 0;
-    readCur = 0;
-    tailPtr = &head;
-    while (freeList) {
-        Block* next = freeList->next;
-        BSTObjectArenaHeapAlloc_Deallocate(freeList);
-        freeList = next;
+    pCurr = 0;
+    pCurrAddPos = 0;
+    pCurrHeadPos = 0;
+    ppTail = &pHead;
+    while (pAvail) {
+        BSTObjectArena_Page* next = pAvail->pNext;
+        BSTObjectArenaHeapAlloc_Deallocate(pAvail);
+        pAvail = next;
     }
 }
 }   // namespace ns_BSTObjectArena_dtor_AStarNode_BSFastNavmeshTriLocation
@@ -1620,17 +1620,17 @@ struct SmallArrayAllocator {
 
 void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
 
-struct SmallArray {
+struct BSTSmallArray_AStarNode_BSFastNavmeshTriLocation_void__ptr_3 {
     void BSTSmallArray_AStarNode_BSFastNavmeshTriLocation_void_3_dtor();
 
-    SmallArrayAllocator allocator;  // 00
+    SmallArrayAllocator ExtendedBuffer;  // 00
     BSTArrayBase              base;       // 20
 };
 
-void SmallArray::BSTSmallArray_AStarNode_BSFastNavmeshTriLocation_void_3_dtor()
+void BSTSmallArray_AStarNode_BSFastNavmeshTriLocation_void__ptr_3::BSTSmallArray_AStarNode_BSFastNavmeshTriLocation_void_3_dtor()
 {
-    if (allocator.Data()) {
-        allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+    if (ExtendedBuffer.Data()) {
+        ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
         base.size = 0;
     }
     BSTArrayBase_dtor(&base);
@@ -1769,14 +1769,14 @@ uint32_t BSTArray_void_BSTArrayHeapAllocator_Add(PointerArray* array, void* cons
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_Add {
 struct BSFastNavmeshTriLocation
 {
-    BSFastNavmeshTriLocation(const BSFastNavmeshTriLocation& other) : a(other.a), b(other.b), c(other.c), d(other.d), e(other.e) {}
+    BSFastNavmeshTriLocation(const BSFastNavmeshTriLocation& other) : pNavMesh(other.pNavMesh), usTriangle(other.usTriangle), Location_x(other.Location_x), Location_y(other.Location_y), Location_z(other.Location_z) {}
 
-    uint64_t a;     // 0
-    uint16_t b;     // 8
+    uint64_t pNavMesh;     // 0
+    uint16_t usTriangle;     // 8
     uint16_t padA; uint32_t padB;
-    uint32_t c;     // 0x10
-    uint32_t d;     // 0x14
-    uint32_t e;     // 0x18
+    uint32_t Location_x;     // 0x10
+    uint32_t Location_y;     // 0x14
+    uint32_t Location_z;     // 0x18
 };
 
 struct Array : public BSTArrayHeapAllocator
@@ -1801,49 +1801,49 @@ namespace ns_AStarQueue_BSFastNavmeshTriLocation_void_AddNode {
 // duration) picks the bucket (the last one when it is past the list's span), and the node goes in
 // before the first node of that bucket that ends no earlier.
 
-struct TimedNode
+struct AStarNode_BSFastNavmeshTriLocation_void_ptr
 {
-    float start;
-    float duration;
+    float fCost;
+    float fHeuristic;
     unsigned char pad08[0x38];
-    TimedNode** prevLink;
-    TimedNode* next;
+    AStarNode_BSFastNavmeshTriLocation_void_ptr** ppPrevNode;
+    AStarNode_BSFastNavmeshTriLocation_void_ptr* pNextNode;
 };
 
-struct TimedBuckets
+struct AStarQueue_BSFastNavmeshTriLocation_void_ptr
 {
-    void AStarQueue_BSFastNavmeshTriLocation_void_AddNode(TimedNode* a_node);
+    void AStarQueue_BSFastNavmeshTriLocation_void_AddNode(AStarNode_BSFastNavmeshTriLocation_void_ptr* a_node);
 
-    float span;
+    float fMaxFitness;
     unsigned int pad04;
-    TimedNode* buckets[20];
+    AStarNode_BSFastNavmeshTriLocation_void_ptr* Buckets[20];
 };
 
-void TimedBuckets::AStarQueue_BSFastNavmeshTriLocation_void_AddNode(TimedNode* apNode)
+void AStarQueue_BSFastNavmeshTriLocation_void_ptr::AStarQueue_BSFastNavmeshTriLocation_void_AddNode(AStarNode_BSFastNavmeshTriLocation_void_ptr* apNode)
 {
-    float end = apNode->start + apNode->duration;
+    float end = apNode->fCost + apNode->fHeuristic;
     unsigned int ibucket;
-    if (end >= span) {
+    if (end >= fMaxFitness) {
         ibucket = 19;
     } else {
-        ibucket = static_cast<unsigned int>(static_cast<__int64>(end * 19.0f / span));
+        ibucket = static_cast<unsigned int>(static_cast<__int64>(end * 19.0f / fMaxFitness));
     }
-    TimedNode** link = &buckets[ibucket];
+    AStarNode_BSFastNavmeshTriLocation_void_ptr** link = &Buckets[ibucket];
     if (*link) {
         do {
-            TimedNode* node = *link;
-            if (node->start + node->duration >= end) {
+            AStarNode_BSFastNavmeshTriLocation_void_ptr* node = *link;
+            if (node->fCost + node->fHeuristic >= end) {
                 break;
             }
-            link = &node->next;
+            link = &node->pNextNode;
         } while (*link);
         if (*link) {
-            (*link)->prevLink = &apNode->next;
+            (*link)->ppPrevNode = &apNode->pNextNode;
         }
     }
-    TimedNode* next = *link;
-    apNode->prevLink = link;
-    apNode->next = next;
+    AStarNode_BSFastNavmeshTriLocation_void_ptr* next = *link;
+    apNode->ppPrevNode = link;
+    apNode->pNextNode = next;
     *link = apNode;
 }
 }   // namespace ns_AStarQueue_BSFastNavmeshTriLocation_void_AddNode
@@ -2182,7 +2182,7 @@ extern "C" __declspec(dllimport) int __stdcall memcpy_s(void* destination, uint6
 struct Dest
 {
     uint8_t unknown000[0x10];
-    uint64_t unknown010;
+    uint64_t pNode;
 };
 
 struct Record
@@ -2190,28 +2190,28 @@ struct Record
     uint8_t unknown000[0x10];
 };
 
-struct SourceTable
+struct BSTBTreePolicy_Node
 {
-    Record unknown000[0x54];
+    Record Entries[0x54];
     uint64_t unknown540[1];
 };
 
-void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSFastNavmeshTriLocation_3(Dest* object, SourceTable* apNode, uint32_t auiIndex)
+void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSFastNavmeshTriLocation_3(Dest* object, BSTBTreePolicy_Node* apNode, uint32_t auiIndex)
 {
-    memcpy_s(object, 16, &apNode->unknown000[auiIndex], 16);
-    object->unknown010 = apNode->unknown540[auiIndex + 1];
+    memcpy_s(object, 16, &apNode->Entries[auiIndex], 16);
+    object->pNode = apNode->unknown540[auiIndex + 1];
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSFastNavmeshTriLocation_3
 
 // @f4 0x140788090  bscore/BSTObjectArena.h:160
 namespace ns_BSTObjectArena_Allocate_NavMeshSearchFitSphere_2 {
-struct Node {
-    void* head; char pad[0x28]; void* a; void* b; void* c; void* d;
-    Node* Init() { head = 0; a = 0; b = 0; c = 0; d = 0; return this; }
+struct AStarNode_BSFastNavmeshTriLocation_void_ptr {
+    void* head; char pad[0x28]; void* iKey; void* pParentAStarNode; void* ppPrevNode; void* pNextNode;
+    AStarNode_BSFastNavmeshTriLocation_void_ptr* Init() { head = 0; iKey = 0; pParentAStarNode = 0; ppPrevNode = 0; pNextNode = 0; return this; }
 };
-Node* BSTObjectArena_Reserve_AStarNode_BSFastNavmeshTriLocation(void*);
-Node* BSTObjectArena_Allocate_NavMeshSearchFitSphere_2(void* owner) {
-    Node* n = BSTObjectArena_Reserve_AStarNode_BSFastNavmeshTriLocation(owner);
+AStarNode_BSFastNavmeshTriLocation_void_ptr* BSTObjectArena_Reserve_AStarNode_BSFastNavmeshTriLocation(void*);
+AStarNode_BSFastNavmeshTriLocation_void_ptr* BSTObjectArena_Allocate_NavMeshSearchFitSphere_2(void* owner) {
+    AStarNode_BSFastNavmeshTriLocation_void_ptr* n = BSTObjectArena_Reserve_AStarNode_BSFastNavmeshTriLocation(owner);
     return n ? n->Init() : 0;
 }
 }   // namespace ns_BSTObjectArena_Allocate_NavMeshSearchFitSphere_2
@@ -2222,21 +2222,21 @@ namespace ns_AStarNodeHeap_BSFastNavmeshTriLocation_void_512_AllocateNode_NavMes
 
 // The key an entry is found by.
 struct EntryKey {
-    EntryKey(const EntryKey& other) : id(other.id), kind(other.kind) {}
+    EntryKey(const EntryKey& other) : pNavMesh(other.pNavMesh), usTriangle(other.usTriangle) {}
 
-    uint64_t id;
-    uint16_t kind;
+    uint64_t pNavMesh;
+    uint16_t usTriangle;
 };
 
 // What a new entry is made from.
 struct BSFastNavmeshTriLocation {
     EntryKey key;
-    NiPoint3 position;
+    NiPoint3 Location;
 };
 
 // One entry of the pool.
-struct Entry {
-    Entry(const BSFastNavmeshTriLocation& data) : next(0), key(data.key), position(data.position)
+struct AStarNode_BSFastNavmeshTriLocation_void_ptr {
+    AStarNode_BSFastNavmeshTriLocation_void_ptr(const BSFastNavmeshTriLocation& data) : next(0), key(data.key), NodeData_Location(data.Location)
     {
         links[0] = 0;
         links[1] = 0;
@@ -2244,41 +2244,41 @@ struct Entry {
         links[3] = 0;
     }
 
-    Entry* next;
+    AStarNode_BSFastNavmeshTriLocation_void_ptr* next;
     EntryKey key;
-    NiPoint3 position;
+    NiPoint3 NodeData_Location;
     uint32_t unknown24;
-    uint64_t unknown28;
+    uint64_t ParentLink;
     void* links[4];
 };
 
 struct EntryPool {
-    Entry* AStarNodeHeap_BSFastNavmeshTriLocation_void_512_AllocateNode(const BSFastNavmeshTriLocation& data);
+    AStarNode_BSFastNavmeshTriLocation_void_ptr* AStarNodeHeap_BSFastNavmeshTriLocation_void_512_AllocateNode(const BSFastNavmeshTriLocation& data);
 };
 
-Entry* BSTObjectArena_Reserve_AStarNode_BSFastNavmeshTriLocation(EntryPool* pool);
+AStarNode_BSFastNavmeshTriLocation_void_ptr* BSTObjectArena_Reserve_AStarNode_BSFastNavmeshTriLocation(EntryPool* pool);
 
 // Takes an entry from the pool and fills it from data.
 // AStarNodeHeap<BSFastNavmeshTriLocation,void * __ptr64,512>::AllocateNode in the 2019 PC symbols; placeholder name kept (template: AStarNodeHeap<BSFastNavmeshTriLocation,void * __ptr64,512>::AllocateNode)
-Entry* EntryPool::AStarNodeHeap_BSFastNavmeshTriLocation_void_512_AllocateNode(const BSFastNavmeshTriLocation& arNodeData)
+AStarNode_BSFastNavmeshTriLocation_void_ptr* EntryPool::AStarNodeHeap_BSFastNavmeshTriLocation_void_512_AllocateNode(const BSFastNavmeshTriLocation& arNodeData)
 {
-    Entry* entry = BSTObjectArena_Reserve_AStarNode_BSFastNavmeshTriLocation(this);
-    return entry ? new (entry) Entry(arNodeData) : 0;
+    AStarNode_BSFastNavmeshTriLocation_void_ptr* entry = BSTObjectArena_Reserve_AStarNode_BSFastNavmeshTriLocation(this);
+    return entry ? new (entry) AStarNode_BSFastNavmeshTriLocation_void_ptr(arNodeData) : 0;
 }
 }   // namespace ns_AStarNodeHeap_BSFastNavmeshTriLocation_void_512_AllocateNode_NavMeshSearchFitSphere
 
 // @f4 0x140788140  bspathfinding/astarnodeheap.h:93
 namespace ns_AStarNodeHeap_BSFastNavmeshTriLocation_void_512_AllocateNode_NavMeshSearchFitSphere_2 {
 // A node of an A* search.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct TriVoidNode {
-    TriVoidNode() : location(0), parent(0), next(0), cost(0), heuristic(0) {}
+struct AStarNode_BSFastNavmeshTriLocation_void_ptr {
+    AStarNode_BSFastNavmeshTriLocation_void_ptr() : location(0), iKey(0), pParentAStarNode(0), ppPrevNode(0), pNextNode(0) {}
 
     void* location;  // src: reasoned
     uint8_t pad08[0x28];
-    void* parent;  // src: reasoned
-    void* next;  // src: reasoned
-    uint64_t cost;  // src: reasoned
-    uint64_t heuristic;  // src: reasoned
+    void* iKey;  // src: reasoned
+    void* pParentAStarNode;  // src: reasoned
+    uint64_t ppPrevNode;  // src: reasoned
+    uint64_t pNextNode;  // src: reasoned
 };
 
 // BSTObjectArena<AStarNode<...>,BSTObjectArenaHeapAlloc,512>: pages of nodes.  src: modding community (Buffout 4 PDB)
@@ -2291,14 +2291,14 @@ public:
 // AStarNodeHeap<...,512>: hands out search nodes.  src: modding community (Buffout 4 PDB)
 class TriVoidNodeHeap : public TriVoidNodeArena {
 public:
-    TriVoidNode* AllocateNode();
+    AStarNode_BSFastNavmeshTriLocation_void_ptr* AllocateNode();
 };
 
 // A new, cleared node.  src: modding community (Buffout 4 PDB, name); body src: reasoned
-TriVoidNode* TriVoidNodeHeap::AllocateNode()
+AStarNode_BSFastNavmeshTriLocation_void_ptr* TriVoidNodeHeap::AllocateNode()
 {
     void* memory = BSTObjectArena_Reserve_AStarNode_BSFastNavmeshTriLocation();
-    return memory ? new (memory) TriVoidNode : 0;
+    return memory ? new (memory) AStarNode_BSFastNavmeshTriLocation_void_ptr : 0;
 }
 }   // namespace ns_AStarNodeHeap_BSFastNavmeshTriLocation_void_512_AllocateNode_NavMeshSearchFitSphere_2
 
@@ -2308,32 +2308,32 @@ extern "C" void AStarSearch_BSFastNavmeshTriLocation_void_3_BuildPathStart(void*
 extern "C" bool AStarSearch_BSFastNavmeshTriLocation_void_3_BuildPathStep(void* self);
 extern "C" int64_t BSPrecisionTimer_GetTimer();
 
-struct AStarSearch_ParentSpaceNode_TeleportLink_1_BuildNodePath_Struct
+struct AStarSearch_BSFastNavmeshTriLocation_void_ptr_3
 {
     uint8_t unk000[0x110];
-    void* unk110;
-    void* unk118;
+    void* pBestNodeSoFar;
+    void* pLastSearchedNode;
     uint8_t unk120[0x8];
-    void* unk128;
-    void* unk130;
+    void* SearchTimer_iStartTime;
+    void* SearchTimer_iTargetTime;
 };
 
-extern "C" void* AStarSearch_BSFastNavmeshTriLocation_void_3_BuildNodePath(AStarSearch_ParentSpaceNode_TeleportLink_1_BuildNodePath_Struct* self)
+extern "C" void* AStarSearch_BSFastNavmeshTriLocation_void_3_BuildNodePath(AStarSearch_BSFastNavmeshTriLocation_void_ptr_3* self)
 {
     AStarSearch_BSFastNavmeshTriLocation_void_3_BuildPathStart(self);
     for (;;)
     {
-        if (self->unk118 == nullptr)
+        if (self->pLastSearchedNode == nullptr)
             break;
-        if (self->unk130 != nullptr)
+        if (self->SearchTimer_iTargetTime != nullptr)
         {
-            int64_t diff = BSPrecisionTimer_GetTimer() - (int64_t)self->unk128;
-            if (diff > (int64_t)self->unk130)
+            int64_t diff = BSPrecisionTimer_GetTimer() - (int64_t)self->SearchTimer_iStartTime;
+            if (diff > (int64_t)self->SearchTimer_iTargetTime)
                 break;
         }
         if (!AStarSearch_BSFastNavmeshTriLocation_void_3_BuildPathStep(self))
             continue;
-        return self->unk110;
+        return self->pBestNodeSoFar;
     }
     return nullptr;
 }
@@ -2347,37 +2347,37 @@ namespace ns_AStarSearch_BSFastNavmeshTriLocation_void_3_BuildPathStart {
 
 struct AStarNode {
     char pad00[0x40];
-    void* prev;
-    AStarNode* next;
+    void* ppPrevNode;
+    AStarNode* pNextNode;
 };
 
-struct LocalAStarSearch {
+struct AStarSearch_BSFastNavmeshTriLocation_void_ptr_3 {
     char pad00[0x70];
-    AStarNode* buckets[20];
-    AStarNode* current;
-    AStarNode* start;
+    AStarNode* SearchQueue_Buckets[20];
+    AStarNode* pBestNodeSoFar;
+    AStarNode* pLastSearchedNode;
 };
 
-void AStarSearch_BSFastNavmeshTriLocation_void_3_BuildPathStart(LocalAStarSearch* self) {
-    if (self->start) return;
+void AStarSearch_BSFastNavmeshTriLocation_void_3_BuildPathStart(AStarSearch_BSFastNavmeshTriLocation_void_ptr_3* self) {
+    if (self->pLastSearchedNode) return;
     AStarNode* e = 0;
-    AStarNode** p = self->buckets;
+    AStarNode** p = self->SearchQueue_Buckets;
     for (unsigned int i = 0; i < 20; ++i, ++p) {
         if (*p) {
             e = *p;
-            if ((*p)->next) {
-                (*p)->next->prev = p;
-                *p = (*p)->next;
+            if ((*p)->pNextNode) {
+                (*p)->pNextNode->ppPrevNode = p;
+                *p = (*p)->pNextNode;
             } else {
                 *p = 0;
             }
-            e->prev = 0;
-            e->next = 0;
+            e->ppPrevNode = 0;
+            e->pNextNode = 0;
             break;
         }
     }
-    self->start = e;
-    self->current = e;
+    self->pLastSearchedNode = e;
+    self->pBestNodeSoFar = e;
 }
 }   // namespace ns_AStarSearch_BSFastNavmeshTriLocation_void_3_BuildPathStart
 
@@ -2385,17 +2385,17 @@ void AStarSearch_BSFastNavmeshTriLocation_void_3_BuildPathStart(LocalAStarSearch
 namespace ns_AStarSearch_BSFastNavmeshTriLocation_void_3_CheckSearchTimer {
 extern "C" uint64_t BSPrecisionTimer_GetTimer();
 
-struct AStarSearch_ParentSpaceNode_TeleportLink_1_CheckSearchTimer_Struct {
+struct AStarSearch_BSFastNavmeshTriLocation_void_ptr_3 {
     uint8_t unk000[0x128];
-    uint64_t unk128;
-    uint64_t unk130;
+    uint64_t SearchTimer_iStartTime;
+    uint64_t SearchTimer_iTargetTime;
 };
 
-extern "C" bool AStarSearch_BSFastNavmeshTriLocation_void_3_CheckSearchTimer(AStarSearch_ParentSpaceNode_TeleportLink_1_CheckSearchTimer_Struct* self)
+extern "C" bool AStarSearch_BSFastNavmeshTriLocation_void_3_CheckSearchTimer(AStarSearch_BSFastNavmeshTriLocation_void_ptr_3* self)
 {
-    if (self->unk130 != 0) {
+    if (self->SearchTimer_iTargetTime != 0) {
         uint64_t now = BSPrecisionTimer_GetTimer();
-        if (static_cast<int64_t>(now - self->unk128) > static_cast<int64_t>(self->unk130)) {
+        if (static_cast<int64_t>(now - self->SearchTimer_iStartTime) > static_cast<int64_t>(self->SearchTimer_iTargetTime)) {
             return true;
         }
     }
@@ -2423,18 +2423,18 @@ struct SmallArrayAllocator {
     uint64_t buffer18;  // 18
 };
 
-struct SmallArray {
+struct BSTArray {
     void BSTArray_Clear_AStarNode_BSFastNavmeshTriLocation(bool a_freeMemory);
 
-    SmallArrayAllocator allocator;  // 00
+    SmallArrayAllocator ExtendedBuffer;  // 00
     BSTArrayBase              base;       // 20
 };
 
-void SmallArray::BSTArray_Clear_AStarNode_BSFastNavmeshTriLocation(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_AStarNode_BSFastNavmeshTriLocation(bool abFreeMemory)
 {
-    if (allocator.Data()) {
+    if (ExtendedBuffer.Data()) {
         if (abFreeMemory) {
-            allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
         }
         base.size = 0;
     }
@@ -2497,23 +2497,23 @@ struct BSNavmesh
     }
 };
 
-struct ObjectEntries
+struct BSTArray
 {
-    BSNavmesh** entries;
+    BSNavmesh** pBuffer;
     uint64_t allocationSize;
-    uint32_t count;
+    uint32_t iSize;
 
     void BSTArray_Clear_BSTSmartPointer_BSNavmesh(bool releaseStorage);
 };
 
-void BSTArrayHeapAllocator_Deallocate(ObjectEntries* entries);
+void BSTArrayHeapAllocator_Deallocate(BSTArray* entries);
 
-void ObjectEntries::BSTArray_Clear_BSTSmartPointer_BSNavmesh(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_BSTSmartPointer_BSNavmesh(bool abFreeMemory)
 {
-    BSNavmesh** entry = entries;
+    BSNavmesh** entry = pBuffer;
     if (entry)
     {
-        const uint32_t size = count;
+        const uint32_t size = iSize;
         if (size)
         {
             size_t remaining = size;
@@ -2528,7 +2528,7 @@ void ObjectEntries::BSTArray_Clear_BSTSmartPointer_BSNavmesh(bool abFreeMemory)
 
         if (abFreeMemory)
             BSTArrayHeapAllocator_Deallocate(this);
-        count = 0;
+        iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_Clear_BSTSmartPointer_BSNavmesh
@@ -2536,82 +2536,82 @@ void ObjectEntries::BSTArray_Clear_BSTSmartPointer_BSNavmesh(bool abFreeMemory)
 // @f4 0x140788580  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_AStarNode_BSFastNavmeshTriLocation {
 // src: reasoned name from the fixed-size entry storage and linked pages.
-struct PagedQueue80 {
+struct BSTObjectArena {
     struct Page {
         enum { entrySize = 80, entryCount = 512 };
-        uint64_t entryStorage[entryCount][entrySize / sizeof(uint64_t)];
-        Page* next;
+        uint64_t cBuffer[entryCount][entrySize / sizeof(uint64_t)];
+        Page* pNext;
     };
 
-    Page* head;
-    Page** tailLink;
-    Page* tail;
-    Page* freePages;
-    unsigned char* writeCursor;
-    unsigned char* readCursor;
-    uint32_t size;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    unsigned char* pCurrAddPos;
+    unsigned char* pCurrHeadPos;
+    uint32_t Size;
 };
 
-extern void BSTObjectArenaHeapAlloc_Deallocate(PagedQueue80* queue, PagedQueue80::Page* page);
+extern void BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena* queue, BSTObjectArena::Page* page);
 
 // src: reasoned name from draining the queue and optionally releasing its pages.
-void ClearPagedQueue80(PagedQueue80* queue, bool abFreeMemory) {
-    while (queue->size != 0) {
-        PagedQueue80::Page* page = queue->head;
-        queue->readCursor += PagedQueue80::Page::entrySize;
-        PagedQueue80::Page** end = &page->next;
-        if (queue->readCursor >= reinterpret_cast<unsigned char*>(end)) {
-            PagedQueue80::Page* next = *end;
-            if (page == queue->tail) {
-                queue->writeCursor = nullptr;
-                queue->readCursor = nullptr;
-                queue->tailLink = &queue->head;
-                queue->tail = nullptr;
+void ClearPagedQueue80(BSTObjectArena* queue, bool abFreeMemory) {
+    while (queue->Size != 0) {
+        BSTObjectArena::Page* page = queue->pHead;
+        queue->pCurrHeadPos += BSTObjectArena::Page::entrySize;
+        BSTObjectArena::Page** end = &page->pNext;
+        if (queue->pCurrHeadPos >= reinterpret_cast<unsigned char*>(end)) {
+            BSTObjectArena::Page* next = *end;
+            if (page == queue->pCurr) {
+                queue->pCurrAddPos = nullptr;
+                queue->pCurrHeadPos = nullptr;
+                queue->ppTail = &queue->pHead;
+                queue->pCurr = nullptr;
             } else {
-                queue->readCursor = reinterpret_cast<unsigned char*>(next);
+                queue->pCurrHeadPos = reinterpret_cast<unsigned char*>(next);
             }
 
             if (abFreeMemory) {
                 BSTObjectArenaHeapAlloc_Deallocate(queue, page);
             } else {
-                *end = queue->freePages;
-                queue->freePages = queue->head;
+                *end = queue->pAvail;
+                queue->pAvail = queue->pHead;
             }
-            queue->head = next;
+            queue->pHead = next;
         }
-        --queue->size;
+        --queue->Size;
     }
 
-    while (queue->head != nullptr) {
-        PagedQueue80::Page* next = queue->head->next;
-        if (queue->head == queue->tail) {
-            queue->writeCursor = nullptr;
-            queue->readCursor = nullptr;
-            queue->tailLink = &queue->head;
-            queue->tail = nullptr;
+    while (queue->pHead != nullptr) {
+        BSTObjectArena::Page* next = queue->pHead->pNext;
+        if (queue->pHead == queue->pCurr) {
+            queue->pCurrAddPos = nullptr;
+            queue->pCurrHeadPos = nullptr;
+            queue->ppTail = &queue->pHead;
+            queue->pCurr = nullptr;
         } else {
-            queue->readCursor = reinterpret_cast<unsigned char*>(next);
+            queue->pCurrHeadPos = reinterpret_cast<unsigned char*>(next);
         }
 
         if (abFreeMemory) {
-            BSTObjectArenaHeapAlloc_Deallocate(queue, queue->head);
+            BSTObjectArenaHeapAlloc_Deallocate(queue, queue->pHead);
         } else {
-            queue->head->next = queue->freePages;
-            queue->freePages = queue->head;
+            queue->pHead->pNext = queue->pAvail;
+            queue->pAvail = queue->pHead;
         }
-        queue->head = next;
+        queue->pHead = next;
     }
 
-    queue->tail = nullptr;
-    queue->writeCursor = nullptr;
-    queue->readCursor = nullptr;
-    queue->tailLink = &queue->head;
+    queue->pCurr = nullptr;
+    queue->pCurrAddPos = nullptr;
+    queue->pCurrHeadPos = nullptr;
+    queue->ppTail = &queue->pHead;
 
     if (abFreeMemory) {
-        while (queue->freePages != nullptr) {
-            PagedQueue80::Page* next = queue->freePages->next;
-            BSTObjectArenaHeapAlloc_Deallocate(queue, queue->freePages);
-            queue->freePages = next;
+        while (queue->pAvail != nullptr) {
+            BSTObjectArena::Page* next = queue->pAvail->pNext;
+            BSTObjectArenaHeapAlloc_Deallocate(queue, queue->pAvail);
+            queue->pAvail = next;
         }
     }
 }
@@ -2632,8 +2632,8 @@ class BSTObjectArena : public Allocator {
 public:
     // One page: N items, then the link to the next page.  src: reasoned (the link follows the items)
     struct Page {
-        T items[N];
-        Page* next;
+        T cBuffer[N];
+        Page* pNext;
     };
 
     // BSTObjectArena::RemoveHeadPage  // src: modding community (Buffout 4 PDB)
@@ -2642,13 +2642,13 @@ public:
     void ClearFront(bool freePage);
 
     // src: reasoned (the field offsets are read from the code)
-    Page* head;
-    Page** tail;
-    Page* last;
-    Page* freePages;
-    T* back;
-    T* front;
-    uint32_t size;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 };
 
 // Drops the front item (it needs no destructor); past the end of the first page, removes that page.
@@ -2656,11 +2656,11 @@ public:
 template <>
 void BSTObjectArena<AStarNodeBSFastNavmeshTriLocationVoidItem, BSTObjectArenaHeapAlloc, 512>::ClearFront(bool abFreeMemory)
 {
-    ++front;
-    if (front >= head->items + 512) {
+    ++pCurrHeadPos;
+    if (pCurrHeadPos >= pHead->cBuffer + 512) {
         BSTObjectArena_RemoveHeadPage_AStarNode_BSFastNavmeshTriLocation(abFreeMemory);
     }
-    --size;
+    --Size;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_AStarNode_BSFastNavmeshTriLocation
 
@@ -2686,15 +2686,15 @@ void BSTBTreePolicy_ClearImpl_BSFastNavmeshTriLocation_3(void* self, bool abFree
 // @f4 0x1407887c0  bspathfinding/astarsearch.h:666
 namespace ns_DefaultConstructNodeHelper_BSFastNavmeshTriLocation_void_Create {
 // A node of an A* search.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct TriVoidNode {
-    TriVoidNode() : location(0), parent(0), next(0), cost(0), heuristic(0) {}
+struct AStarNode_BSFastNavmeshTriLocation_void_ptr {
+    AStarNode_BSFastNavmeshTriLocation_void_ptr() : location(0), iKey(0), pParentAStarNode(0), ppPrevNode(0), pNextNode(0) {}
 
     void* location;  // src: reasoned
     uint8_t pad08[0x28];
-    void* parent;  // src: reasoned
-    void* next;  // src: reasoned
-    uint64_t cost;  // src: reasoned
-    uint64_t heuristic;  // src: reasoned
+    void* iKey;  // src: reasoned
+    void* pParentAStarNode;  // src: reasoned
+    uint64_t ppPrevNode;  // src: reasoned
+    uint64_t pNextNode;  // src: reasoned
 };
 
 // BSTObjectArena<AStarNode<...>,BSTObjectArenaHeapAlloc,512>: pages of nodes.  src: modding community (Buffout 4 PDB)
@@ -2705,18 +2705,18 @@ public:
 };
 
 // DefaultConstructNodeHelper<...>: builds nodes in an arena.  src: modding community (Buffout 4 PDB)
-class TriVoidNodeHelper {
+class DefaultConstructNodeHelper_BSFastNavmeshTriLocation_void_ptr {
 public:
-    TriVoidNode* Create();
+    AStarNode_BSFastNavmeshTriLocation_void_ptr* Create();
 
-    TriVoidNodeArena* arena;  // src: reasoned
+    TriVoidNodeArena* rHeap;  // src: reasoned
 };
 
 // A new, cleared node.  src: modding community (Buffout 4 PDB, name); body src: reasoned
-TriVoidNode* TriVoidNodeHelper::Create()
+AStarNode_BSFastNavmeshTriLocation_void_ptr* DefaultConstructNodeHelper_BSFastNavmeshTriLocation_void_ptr::Create()
 {
-    void* memory = arena->BSTObjectArena_Reserve_AStarNode_BSFastNavmeshTriLocation();
-    return memory ? new (memory) TriVoidNode : 0;
+    void* memory = rHeap->BSTObjectArena_Reserve_AStarNode_BSFastNavmeshTriLocation();
+    return memory ? new (memory) AStarNode_BSFastNavmeshTriLocation_void_ptr : 0;
 }
 }   // namespace ns_DefaultConstructNodeHelper_BSFastNavmeshTriLocation_void_Create
 
@@ -2760,12 +2760,12 @@ public:
 
 struct RefObjectPtrArray
 {
-    NiRefObject** data;  // 00
+    NiRefObject** pBuffer;  // 00
 };
 
 void BSTArray_DestructItems_NavMeshSearchFitSphere(RefObjectPtrArray* a_array, uint32_t a_start, uint32_t a_count)
 {
-    NiRefObject** iter = a_array->data + a_start;
+    NiRefObject** iter = a_array->pBuffer + a_start;
     for (uint32_t i = 0; i < a_count; ++i) {
         NiRefObject* object = iter[i];
         if (object) {
@@ -2776,53 +2776,53 @@ void BSTArray_DestructItems_NavMeshSearchFitSphere(RefObjectPtrArray* a_array, u
 
 // @f4 0x1407888d0  bscore/bstbtree.h:338
 namespace ns_BSTBTreePolicy_GetAtImpl_BSFastNavmeshTriLocation_3 {
-struct BTreeEntry
+struct AStarSearch_BSFastNavmeshTriLocation_void_ptr_3_MapEntry
 {
-    uint64_t key;    // 00
-    uint64_t value;  // 08
+    uint64_t First;    // 00
+    uint64_t Second;  // 08
 };
 
-struct BTreeNode
+struct BSTBTreePolicy_Node
 {
-    BTreeEntry entries[84];   // 000
-    BTreeNode* children[85];  // 540
-    uint32_t count;           // 7E8
+    AStarSearch_BSFastNavmeshTriLocation_void_ptr_3_MapEntry Entries[84];   // 000
+    BSTBTreePolicy_Node* pNodes[85];  // 540
+    uint32_t uiUsedEntries;           // 7E8
 };
 
-struct BTreeMap
+struct BSTBTreePolicy
 {
     uint64_t unk00;   // 00
-    BTreeNode* root;  // 08
+    BSTBTreePolicy_Node* pRoot;  // 08
 };
 
 // Looks up key in a B-tree map (84 sorted entries and 85 children per node).
 // On a hit, stores the entry's value and returns true.
-bool BSTBTreePolicy_GetAtImpl_BSFastNavmeshTriLocation_3(const BTreeMap* map, const uint64_t& arKey, uint64_t& arValue)
+bool BSTBTreePolicy_GetAtImpl_BSFastNavmeshTriLocation_3(const BSTBTreePolicy* map, const uint64_t& arKey, uint64_t& arValue)
 {
-    if (map->root)
+    if (map->pRoot)
     {
-        BTreeNode* node = map->root;
+        BSTBTreePolicy_Node* node = map->pRoot;
         bool found = false;
         do
         {
-            uint32_t count = node->count;
+            uint32_t count = node->uiUsedEntries;
             uint32_t lo = 0;
             uint32_t hi = count;
             while (lo < hi)
             {
                 uint32_t mid = (lo + hi) >> 1;
-                if (arKey <= node->entries[mid].key)
+                if (arKey <= node->Entries[mid].First)
                     hi = mid;
                 else
                     lo = mid + 1;
             }
-            if (hi < count && node->entries[hi].key == arKey)
+            if (hi < count && node->Entries[hi].First == arKey)
             {
-                arValue = node->entries[hi].value;
+                arValue = node->Entries[hi].Second;
                 found = true;
                 break;
             }
-            node = node->children[hi];
+            node = node->pNodes[hi];
         } while (node);
         return found;
     }
@@ -2878,19 +2878,19 @@ struct Slot
     uint8_t unknown000[0x10];
 };
 
-struct Store
+struct BSTBTreePolicy_Node
 {
-    Slot slots[84];
+    Slot Entries[84];
     uint8_t unknown540[0x8];
     uint64_t values[84];
 };
 
-void BSTBTreePolicy_MoveToNode_BSFastNavmeshTriLocation_3(Store* apDestNode, uint32_t auiDestIndex, const Store* apSourceNode, uint32_t auiSourceIndex,
+void BSTBTreePolicy_MoveToNode_BSFastNavmeshTriLocation_3(BSTBTreePolicy_Node* apDestNode, uint32_t auiDestIndex, const BSTBTreePolicy_Node* apSourceNode, uint32_t auiSourceIndex,
                    uint32_t auiCount)
 {
     if (auiCount)
     {
-        memcpy_s(&apDestNode->slots[auiDestIndex], auiCount * sizeof(Slot), &apSourceNode->slots[auiSourceIndex],
+        memcpy_s(&apDestNode->Entries[auiDestIndex], auiCount * sizeof(Slot), &apSourceNode->Entries[auiSourceIndex],
                  auiCount * sizeof(Slot));
         memcpy_s(&apDestNode->values[auiDestIndex], auiCount * sizeof(uint64_t), &apSourceNode->values[auiSourceIndex],
                  auiCount * sizeof(uint64_t));
@@ -2900,39 +2900,39 @@ void BSTBTreePolicy_MoveToNode_BSFastNavmeshTriLocation_3(Store* apDestNode, uin
 
 // @f4 0x140788ae0  bscore/bstbtree.h:1100
 namespace ns_BSTBTreePolicy_NewNode_BSFastNavmeshTriLocation_3 {
-struct Object
+struct BSTBTreePolicy_Node
 {
     uint8_t unknown000[0x540];
-    Object* unknown540;
+    BSTBTreePolicy_Node* unknown540;
     uint8_t unknown548[0x2a0];
-    uint32_t unknown7e8;
+    uint32_t uiUsedEntries;
 };
 
-struct Container
+struct BSTBTreePolicy
 {
     uint8_t unknown000[4];
-    uint32_t unknown004;
+    uint32_t uiAllocatedSize;
     uint8_t unknown008[8];
-    Object* unknown010;
+    BSTBTreePolicy_Node* pAvailNodes;
 };
 
-extern Object* BSTObjectArenaHeapAlloc_Allocate(Container* container, uint32_t size);
+extern BSTBTreePolicy_Node* BSTObjectArenaHeapAlloc_Allocate(BSTBTreePolicy* container, uint32_t size);
 
-Object* BSTBTreePolicy_NewNode_BSFastNavmeshTriLocation_3(Container* container)
+BSTBTreePolicy_Node* BSTBTreePolicy_NewNode_BSFastNavmeshTriLocation_3(BSTBTreePolicy* container)
 {
-    Object* presult = container->unknown010;
+    BSTBTreePolicy_Node* presult = container->pAvailNodes;
     if (presult != NULL)
     {
-        container->unknown010 = presult->unknown540;
+        container->pAvailNodes = presult->unknown540;
     }
     else
     {
-        Object* allocated = BSTObjectArenaHeapAlloc_Allocate(container, 0x800);
-        container->unknown004 += 0x54;
+        BSTBTreePolicy_Node* allocated = BSTObjectArenaHeapAlloc_Allocate(container, 0x800);
+        container->uiAllocatedSize += 0x54;
         presult = allocated;
     }
     presult->unknown540 = NULL;
-    presult->unknown7e8 = 0;
+    presult->uiUsedEntries = 0;
     return presult;
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_BSFastNavmeshTriLocation_3
@@ -2940,36 +2940,36 @@ Object* BSTBTreePolicy_NewNode_BSFastNavmeshTriLocation_3(Container* container)
 // @f4 0x140788cb0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_AStarNode_BSFastNavmeshTriLocation {
 extern "C" void BSTObjectArenaHeapAlloc_Deallocate(void* q, void* blk);
-struct Block {
-    char data[0xa000];
-    Block* next;
+struct BSTObjectArena_Page {
+    char cBuffer[0xa000];
+    BSTObjectArena_Page* pNext;
 };
-struct Queue {
-    Block* head;
-    Block** tailLink;
-    Block* tail;
-    Block* freeList;
-    char* cur;
-    char* first;
+struct BSTObjectArena {
+    BSTObjectArena_Page* pHead;
+    BSTObjectArena_Page** ppTail;
+    BSTObjectArena_Page* pCurr;
+    BSTObjectArena_Page* pAvail;
+    char* pCurrAddPos;
+    char* pCurrHeadPos;
 };
-void BSTObjectArena_RemoveHeadPage_AStarNode_BSFastNavmeshTriLocation(Queue* q, bool abFreeMemory) {
-    Block* h = q->head;
-    Block* pnext = h->next;
-    if (h == q->tail) {
-        q->tailLink = &q->head;
-        q->cur = 0;
-        q->first = 0;
-        q->tail = 0;
+void BSTObjectArena_RemoveHeadPage_AStarNode_BSFastNavmeshTriLocation(BSTObjectArena* q, bool abFreeMemory) {
+    BSTObjectArena_Page* h = q->pHead;
+    BSTObjectArena_Page* pnext = h->pNext;
+    if (h == q->pCurr) {
+        q->ppTail = &q->pHead;
+        q->pCurrAddPos = 0;
+        q->pCurrHeadPos = 0;
+        q->pCurr = 0;
     } else {
-        q->first = (char*)pnext;
+        q->pCurrHeadPos = (char*)pnext;
     }
     if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(q, h);
-        q->head = pnext;
+        q->pHead = pnext;
     } else {
-        h->next = q->freeList;
-        q->freeList = q->head;
-        q->head = pnext;
+        h->pNext = q->pAvail;
+        q->pAvail = q->pHead;
+        q->pHead = pnext;
     }
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_AStarNode_BSFastNavmeshTriLocation
@@ -2977,42 +2977,42 @@ void BSTObjectArena_RemoveHeadPage_AStarNode_BSFastNavmeshTriLocation(Queue* q, 
 // @f4 0x140788d60  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_AStarNode_BSFastNavmeshTriLocation {
 extern "C" void* BSTObjectArenaHeapAlloc_Allocate(void*, uint32_t sz);
-struct Block {
-    char data[0xa000];
-    Block* next;
+struct BSTObjectArena_Page {
+    char cBuffer[0xa000];
+    BSTObjectArena_Page* pNext;
 };
-struct Queue {
-    Block* head;
-    Block** tailLink;
-    Block* tail;
-    Block* freeList;
-    char* cur;
-    char* first;
-    uint32_t count;
+struct BSTObjectArena {
+    BSTObjectArena_Page* pHead;
+    BSTObjectArena_Page** ppTail;
+    BSTObjectArena_Page* pCurr;
+    BSTObjectArena_Page* pAvail;
+    char* pCurrAddPos;
+    char* pCurrHeadPos;
+    uint32_t Size;
 };
-void* BSTObjectArena_Reserve_AStarNode_BSFastNavmeshTriLocation(Queue* q) {
-    Block* t = q->tail;
-    if (!t || q->cur == (char*)t + 0xa000) {
-        Block* blk = q->freeList;
+void* BSTObjectArena_Reserve_AStarNode_BSFastNavmeshTriLocation(BSTObjectArena* q) {
+    BSTObjectArena_Page* t = q->pCurr;
+    if (!t || q->pCurrAddPos == (char*)t + 0xa000) {
+        BSTObjectArena_Page* blk = q->pAvail;
         if (blk) {
-            q->freeList = blk->next;
+            q->pAvail = blk->pNext;
         } else {
-            blk = (Block*)BSTObjectArenaHeapAlloc_Allocate(q, 0xa008);
+            blk = (BSTObjectArena_Page*)BSTObjectArenaHeapAlloc_Allocate(q, 0xa008);
         }
         if (blk) {
-            blk->next = 0;
-            *q->tailLink = blk;
-            q->tailLink = &blk->next;
+            blk->pNext = 0;
+            *q->ppTail = blk;
+            q->ppTail = &blk->pNext;
         }
-        q->tail = blk;
-        q->cur = (char*)blk;
-        if (!q->first) {
-            q->first = (char*)blk;
+        q->pCurr = blk;
+        q->pCurrAddPos = (char*)blk;
+        if (!q->pCurrHeadPos) {
+            q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->cur;
-    q->count++;
-    q->cur += 0x50;
+    void* slot = q->pCurrAddPos;
+    q->Size++;
+    q->pCurrAddPos += 0x50;
     return slot;
 }
 }   // namespace ns_BSTObjectArena_Reserve_AStarNode_BSFastNavmeshTriLocation
@@ -3064,70 +3064,70 @@ struct TreeKey {
     uint64_t high;
 };
 
-struct TreeNode {
-    TreeKey keys[84];
-    TreeNode* children[85];
-    uint32_t keyCount;
+struct BSTBTreePolicy_Node {
+    TreeKey Entries[84];
+    BSTBTreePolicy_Node* pNodes[85];
+    uint32_t uiUsedEntries;
 };
 
-struct TreeSplit {
-    TreeKey key;
-    TreeNode* right;
-    TreeSplit() : right(0) {}
+struct BSTBTreePolicy_EntryAccum {
+    TreeKey Entry;
+    BSTBTreePolicy_Node* pNode;
+    BSTBTreePolicy_EntryAccum() : pNode(0) {}
 };
 
-struct TreePosition {
-    uint8_t* slot;
-    uint32_t added;
-    TreePosition(uint8_t* where) : slot(where), added(1) {}
+struct BSTBTreePolicy_PreviousValueInvokedDetect {
+    uint8_t* rHandler;
+    uint32_t uiUniqueKey;
+    BSTBTreePolicy_PreviousValueInvokedDetect(uint8_t* where) : rHandler(where), uiUniqueKey(1) {}
 };
 
-struct LocalTree;
+struct BSTBTreePolicy;
 void* BSTObjectArenaHeapAlloc_Allocate(Tree*,uint32_t);
-bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchFitSphere(LocalTree* tree, TreeNode* node, uint32_t& splitNeeded,
-                   TreeSplit& split, const TreeKey& key, const uint64_t& value,
-                   TreePosition& position, bool replace);
+bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchFitSphere(BSTBTreePolicy* tree, BSTBTreePolicy_Node* node, uint32_t& splitNeeded,
+                   BSTBTreePolicy_EntryAccum& split, const TreeKey& key, const uint64_t& value,
+                   BSTBTreePolicy_PreviousValueInvokedDetect& position, bool replace);
 
-struct LocalTree {
-    uint32_t count;
-    uint32_t capacity;
-    TreeNode* root;
-    TreeNode* freeList;
+struct BSTBTreePolicy {
+    uint32_t uiActiveEntry;
+    uint32_t uiAllocatedSize;
+    BSTBTreePolicy_Node* pRoot;
+    BSTBTreePolicy_Node* pAvailNodes;
 
-    TreeNode* AllocNode() {
-        TreeNode* node = freeList;
+    BSTBTreePolicy_Node* AllocNode() {
+        BSTBTreePolicy_Node* node = pAvailNodes;
         if (node) {
-            freeList = node->children[0];
+            pAvailNodes = node->pNodes[0];
         } else {
-            node = (TreeNode*)BSTObjectArenaHeapAlloc_Allocate((Tree*)this, 0x800);
-            capacity += 0x54;
+            node = (BSTBTreePolicy_Node*)BSTObjectArenaHeapAlloc_Allocate((Tree*)this, 0x800);
+            uiAllocatedSize += 0x54;
         }
         return node;
     }
 };
 
-bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchFitSphere_2(LocalTree* tree, const TreeKey& arKey, const uint64_t& arValue) {
-    if (tree->root == 0) {
-        TreeNode* first = tree->AllocNode();
-        first->keyCount = 0;
-        tree->root = first;
-        first->children[0] = 0;
+bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchFitSphere_2(BSTBTreePolicy* tree, const TreeKey& arKey, const uint64_t& arValue) {
+    if (tree->pRoot == 0) {
+        BSTBTreePolicy_Node* first = tree->AllocNode();
+        first->uiUsedEntries = 0;
+        tree->pRoot = first;
+        first->pNodes[0] = 0;
     }
-    TreeNode* oldRoot = tree->root;
-    TreeSplit split;
+    BSTBTreePolicy_Node* oldRoot = tree->pRoot;
+    BSTBTreePolicy_EntryAccum split;
     uint32_t splitNeeded = 0;
     uint8_t found;
-    TreePosition position(&found);
+    BSTBTreePolicy_PreviousValueInvokedDetect position(&found);
     bool inserted = BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchFitSphere(tree, oldRoot, splitNeeded, split, arKey, arValue, position, false);
     if (splitNeeded) {
-        TreeNode* newRoot = tree->AllocNode();
-        newRoot->keyCount = 1;
-        newRoot->children[0] = oldRoot;
-        newRoot->keys[0] = split.key;
-        newRoot->children[1] = split.right;
-        tree->root = newRoot;
+        BSTBTreePolicy_Node* newRoot = tree->AllocNode();
+        newRoot->uiUsedEntries = 1;
+        newRoot->pNodes[0] = oldRoot;
+        newRoot->Entries[0] = split.Entry;
+        newRoot->pNodes[1] = split.pNode;
+        tree->pRoot = newRoot;
     }
-    tree->count += position.added;
+    tree->uiActiveEntry += position.uiUniqueKey;
     return inserted;
 }
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchFitSphere_2

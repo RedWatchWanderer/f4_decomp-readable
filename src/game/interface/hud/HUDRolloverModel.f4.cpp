@@ -300,7 +300,7 @@ struct HUDRolloverModel : BSTEventSink<TESCommandModeEnterEvent>, BSTEventSink<T
     BSTValueEventSource<PlayerCrosshairModeEvent> CurrentCrosshairMode;
     BSTValueEventSource<HUDRolloverIsCrime> RolloverIsCrime;
     BSTValueEventSource<PlayerActivatePickRefEvent> ActivatePickRef;
-    char buttonStorage[8]; bool hasButton;
+    char ButtonPressRegistered_AlignedBuffer[8]; bool ButtonPressRegistered_hasValue;
     virtual ~HUDRolloverModel();
 };
 struct LockGuard { explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); } ~LockGuard() { if (target) target->Unlock(); } BSSpinLock* target; };
@@ -318,7 +318,7 @@ HUDRolloverModel::~HUDRolloverModel() {
     }
     TESObjectREFR_Events_UnregisterForCommandModeExit(static_cast<BSTEventSink<TESCommandModeExitEvent>*>(this));
     TESObjectREFR_Events_UnregisterForCommandModeEnter(static_cast<BSTEventSink<TESCommandModeEnterEvent>*>(this));
-    if (hasButton) { reinterpret_cast<BSFixedString*>(buttonStorage)->~BSFixedString(); hasButton = false; }
+    if (ButtonPressRegistered_hasValue) { reinterpret_cast<BSFixedString*>(ButtonPressRegistered_AlignedBuffer)->~BSFixedString(); ButtonPressRegistered_hasValue = false; }
 }
 }   // namespace ns_HUDRolloverModel_dtor
 
@@ -330,13 +330,13 @@ class BSFixedString {
 public:
     ~BSFixedString();
     BSFixedString& operator=(const char* text);
-    const char* data;
+    const char* pData;
 };
-struct BSString {
-    char* data;
-    uint16_t length;
-    uint16_t capacity;
-    const char* c_str() const { return data ? data : ""; }
+struct BSStringT_char_1 {
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
+    const char* c_str() const { return pString ? pString : ""; }
 };
 // A value that may be absent.
 template <class T>
@@ -362,8 +362,8 @@ struct Opt {
         return *this;
     }
 };
-void BSTOptional_BSStringT_char_1_DynamicMemoryManagementPol_DestructValue(Opt<BSString>* value);
-template <> inline Opt<BSString>::~Opt() { if (has) BSTOptional_BSStringT_char_1_DynamicMemoryManagementPol_DestructValue(this); }
+void BSTOptional_BSStringT_char_1_DynamicMemoryManagementPol_DestructValue(Opt<BSStringT_char_1>* value);
+template <> inline Opt<BSStringT_char_1>::~Opt() { if (has) BSTOptional_BSStringT_char_1_DynamicMemoryManagementPol_DestructValue(this); }
 // The same pair without clean-up, for values that are used once.
 template <class T>
 struct Plain {
@@ -556,15 +556,15 @@ void BGSObjectInstance_scalar_deleting_dtor(void* ref, uint32_t flags);
 void BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_ViewCasterUpdateEvent(void* state, uint32_t flags);
 void BSFixedStringCS_dtor(void* text);
 void MultiActivateManager_ButtonInfo_dtor(void* list);
-struct RefA { void* p; ~RefA() { BSPointerHandleSmartPointer_scalar_deleting_dtor_TESObjectREFR(this, 0); } };
-struct RefB { void* object; void* instanceData; ~RefB() { BGSObjectInstance_scalar_deleting_dtor(this, 0); } };
+struct BSPointerHandleSmartPointer { void* m_pObject; ~BSPointerHandleSmartPointer() { BSPointerHandleSmartPointer_scalar_deleting_dtor_TESObjectREFR(this, 0); } };
+struct RefB { void* pObject; void* spInstanceData; ~RefB() { BGSObjectInstance_scalar_deleting_dtor(this, 0); } };
 struct State { uint64_t d[9]; ~State() { BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_ViewCasterUpdateEvent(this, 0); } };
 struct Record { uint64_t d[5]; };
-struct WideText { void* p; ~WideText() { BSFixedStringCS_dtor(this); } };
+struct WideText { void* pData; ~WideText() { BSFixedStringCS_dtor(this); } };
 struct ItemList { uint64_t d[4]; ~ItemList() { MultiActivateManager_ButtonInfo_dtor(this); } };
 struct Flag3 { Opt<bool> state; bool other; };
 struct Target { Opt<uint32_t> handle; uint32_t state; };
-struct Handle { uint32_t id; Handle() : id(0) {} };
+struct BSPointerHandle_TESObjectREFR { uint32_t iBits; BSPointerHandle_TESObjectREFR() : iBits(0) {} };
 struct Entry { uint64_t d[4]; };
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -614,30 +614,30 @@ void BSTValueEventSource_HUDRolloverStateEvent_ClearValueIfHasValue(void* change
 bool BSTOptional_ShowRolloverParameters_SetValueIfDifferent(void* shown, ShowRolloverParameters* info);
 
 // The rollover state the HUD shows; its sinks are told when it changes.
-struct RolloverStateSource {
+struct BSTValueEventSource_HUDRolloverStateEvent {
     uint64_t sinks;
-    uint8_t state[0x30];
-    BSSpinLock lock;
+    uint8_t OptionalValue[0x30];
+    BSSpinLock DataLock;
 
     void SetValue(ShowRolloverParameters& info) {
-        BSAutoLock<BSSpinLock> guard(lock);
-        if (BSTOptional_ShowRolloverParameters_SetValueIfDifferent(state, &info)) BSTValueEventSource_HUDRolloverStateEvent_BroadcastEvent(this);
+        BSAutoLock<BSSpinLock> guard(DataLock);
+        if (BSTOptional_ShowRolloverParameters_SetValueIfDifferent(OptionalValue, &info)) BSTValueEventSource_HUDRolloverStateEvent_BroadcastEvent(this);
     }
 };
 
 class HUDRolloverModel {
 public:
     uint64_t models[162];    // 0x000: the quick container model and the queued event sinks
-    RolloverStateSource rolloverState;
-    uint8_t kindSlot[0x18];
-    uint8_t flagSlot[0x18];
-    uint8_t handleSlot[0x18];
-    Opt<BSFixedString> title;
+    BSTValueEventSource_HUDRolloverStateEvent CurrentRolloverState;
+    uint8_t CurrentCrosshairMode[0x18];
+    uint8_t RolloverIsCrime[0x18];
+    uint8_t ActivatePickRef[0x18];
+    Opt<BSFixedString> ButtonPressRegistered;
 
 private:
     void DoUpdateActivatePrompt();
 };
-static_assert(offsetof(HUDRolloverModel, rolloverState) == 0x510, "HUDRolloverModel");
+static_assert(offsetof(HUDRolloverModel, CurrentRolloverState) == 0x510, "HUDRolloverModel");
 bool HUDRolloverModel_lambda_34357358_operator_call(const void* in);
 bool HUDRolloverModel_lambda_f9cf8c49_operator_call(const void* in);
 bool HUDRolloverModel_lambda_ea3ec669_operator_call(const void* in);
@@ -654,7 +654,7 @@ bool BSInputEnableManager_UserEventEnabled(void* settings, uint32_t index);
 struct ReadSetting {
     bool operator()() const { return BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 12); }
 };
-struct Handle;
+struct BSPointerHandle_TESObjectREFR;
 struct Chooser {
     void* a;
     void* b;
@@ -664,15 +664,15 @@ struct Chooser {
     void* f;
     Chooser(void* a_, void* b_, void* c_, void* d_, void* e_, void* f_)
         : a(a_), b(b_), c(c_), d(d_), e(e_), f(f_) {}
-    Handle HUDRolloverModel_lambda_f68d4242_operator_call() const;
-    Handle operator()() const { return HUDRolloverModel_lambda_f68d4242_operator_call(); }
+    BSPointerHandle_TESObjectREFR HUDRolloverModel_lambda_f68d4242_operator_call() const;
+    BSPointerHandle_TESObjectREFR operator()() const { return HUDRolloverModel_lambda_f68d4242_operator_call(); }
 };
 extern void* BSTSingletonSDMBase_pinstanceS_MultiActivateManager;
 void MultiActivateManager_CopyOutButtonDataArray(void* source, Snapshot* out);
-BSString* BSTCachedCalculation_lambda_c1fd63a3_operator_call(void* lazy);
-BSString* BSTCachedCalculation_lambda_de86d76b_operator_call(void* lazy);
-BSString* BSTCachedCalculation_lambda_ec15795b_operator_call(void* lazy);
-RefA* BSTCachedCalculation_lambda_074410dc_operator_call(void* lazy);
+BSStringT_char_1* BSTCachedCalculation_lambda_c1fd63a3_operator_call(void* lazy);
+BSStringT_char_1* BSTCachedCalculation_lambda_de86d76b_operator_call(void* lazy);
+BSStringT_char_1* BSTCachedCalculation_lambda_ec15795b_operator_call(void* lazy);
+BSPointerHandleSmartPointer* BSTCachedCalculation_lambda_074410dc_operator_call(void* lazy);
 extern void* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 bool FavoritesManager_DoesItemProvideComponentForFavoritedItem(void* manager, void* form);
 extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
@@ -681,7 +681,7 @@ void ControlMap_PushInputContext(void* controls, uint32_t context);
 bool BSTOptional_ShowRolloverParameters_SetValueIfDifferent(void* shown, ShowRolloverParameters* info);
 void BSTValueEventSource_HUDRolloverStateEvent_BroadcastEvent(void* changed);
 void BSTValueEventSource_HUDRolloverIsCrime_SetValueIfDifferent(void* slot, bool* value);
-bool BSTValueEventSource_PlayerActivatePickRefEvent_SetValueIfDifferent(void* slot, Handle* value);
+bool BSTValueEventSource_PlayerActivatePickRefEvent_SetValueIfDifferent(void* slot, BSPointerHandle_TESObjectREFR* value);
 void BSTValueEventSource_PlayerCrosshairModeEvent_SetValueIfDifferent(void* slot, uint32_t* value);
 void BSTValueEventSource_HUDRolloverStateEvent_ClearValueIfHasValue(void* changed);
 void BSTValueEventSource_HUDRolloverIsCrime_ClearValueIfHasValue(void* slot);
@@ -706,10 +706,10 @@ typedef In1<void* > P1;
 typedef In2<void* > P2;
 typedef Lazy<void*, In0<void* > > LP0;
 typedef Lazy<void*, P1> LP1;
-typedef In1<RefA > RA1;
-typedef Lazy<RefA, RA1> LRA1;
-typedef In1<BSString > S1;
-typedef Lazy<BSString, S1> LS1;
+typedef In1<BSPointerHandleSmartPointer > RA1;
+typedef Lazy<BSPointerHandleSmartPointer, RA1> LRA1;
+typedef In1<BSStringT_char_1 > S1;
+typedef Lazy<BSStringT_char_1, S1> LS1;
 typedef In1<Flag3 > F1;
 typedef In1<ItemList > I1;
 typedef In2<uint32_t, HUDRolloverModel_lambda_c5c594b1_operator_call > KindPick;
@@ -743,7 +743,7 @@ void HUDRolloverModel::DoUpdateActivatePrompt() {
     LB2 hasDialoguePickRef((B2(&viewCasterEvent, &spdialoguePickRef)));
     LB1 hasBuildABotPickRef((B1(&spbuildABotPickRef)));
     Chooser getNextPickRef(&hasPlayerActivatePickRef, &hplayerActivatePickRef, &hasTelekinesisPickRef, &htelekinesisPickRef, &hasDialoguePickRef, &hdialoguePickRef);
-    Lazy<Handle, Via<Handle, Chooser> > activatePickRefHandle((Via<Handle, Chooser>(&getNextPickRef)));
+    Lazy<BSPointerHandle_TESObjectREFR, Via<BSPointerHandle_TESObjectREFR, Chooser> > activatePickRefHandle((Via<BSPointerHandle_TESObjectREFR, Chooser>(&getNextPickRef)));
     LRA1 spPickRef((RA1(&activatePickRefHandle)));
     Lazy<RefB, In1<RefB > > pickRefInstance((In1<RefB >(&spPickRef)));
     LB0 playerDoingTelekinesis;
@@ -863,7 +863,7 @@ void HUDRolloverModel::DoUpdateActivatePrompt() {
         nextParams.SecondaryButtonEnabled = nextSecondaryButtonEnabled.fn();
         nextParams.Holotape = nextHolotape.fn();
         nextParams.Legendary = nextLegendary.fn();
-        nextParams.TaggedForSearch = QTagged(BSTCachedCalculation_lambda_074410dc_operator_call(&spPickRef)->p, componentSearchItem);
+        nextParams.TaggedForSearch = QTagged(BSTCachedCalculation_lambda_074410dc_operator_call(&spPickRef)->m_pObject, componentSearchItem);
         nextParams.InputContextOverride = nextInputContextOverride.Get();
         typedef In2<bool, HUDRolloverModel_lambda_bb72c6e1_operator_call > Test5;
         Direct<bool, Test5> inputContextChanged((Test5(&currentInputContextOverride, &nextInputContextOverride)));
@@ -872,20 +872,20 @@ void HUDRolloverModel::DoUpdateActivatePrompt() {
             if (currentInputContextOverride.Get() != 0x22) ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, currentInputContextOverride.Get());
             if (nextInputContextOverride.Get() != 0x22) ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, nextInputContextOverride.Get());
         }
-        owner->rolloverState.SetValue(nextParams);
-        BSTValueEventSource_HUDRolloverIsCrime_SetValueIfDifferent(owner->flagSlot, &isCrime.Force());
-        bool moved = BSTValueEventSource_PlayerActivatePickRefEvent_SetValueIfDifferent(owner->handleSlot, &activatePickRefHandle.Get());
-        if (swap || moved) owner->title.Reset();
+        owner->CurrentRolloverState.SetValue(nextParams);
+        BSTValueEventSource_HUDRolloverIsCrime_SetValueIfDifferent(owner->RolloverIsCrime, &isCrime.Force());
+        bool moved = BSTValueEventSource_PlayerActivatePickRefEvent_SetValueIfDifferent(owner->ActivatePickRef, &activatePickRefHandle.Get());
+        if (swap || moved) owner->ButtonPressRegistered.Reset();
     } else {
         if (currentInputContextOverride.Get() != 0x22) ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, currentInputContextOverride.Get());
-        owner->title.Reset();
-        BSTValueEventSource_HUDRolloverStateEvent_ClearValueIfHasValue(&owner->rolloverState);
-        BSTValueEventSource_HUDRolloverIsCrime_ClearValueIfHasValue(owner->flagSlot);
-        BSTValueEventSource_PlayerActivatePickRefEvent_ClearValueIfHasValue(owner->handleSlot);
+        owner->ButtonPressRegistered.Reset();
+        BSTValueEventSource_HUDRolloverStateEvent_ClearValueIfHasValue(&owner->CurrentRolloverState);
+        BSTValueEventSource_HUDRolloverIsCrime_ClearValueIfHasValue(owner->RolloverIsCrime);
+        BSTValueEventSource_PlayerActivatePickRefEvent_ClearValueIfHasValue(owner->ActivatePickRef);
     }
     StatePick getCrosshairMode(&pickRefIsQuickContainer, &showRollover, &useCommandText, &hasActorDoingPlayerCommand, &playerShouldActivate, &inRoboticsExpertCommandMode);
     Once<uint32_t, Via<uint32_t, StatePick> > nextCrosshairMode((Via<uint32_t, StatePick>(&getCrosshairMode)));
-    BSTValueEventSource_PlayerCrosshairModeEvent_SetValueIfDifferent(owner->kindSlot, &nextCrosshairMode.Force());
+    BSTValueEventSource_PlayerCrosshairModeEvent_SetValueIfDifferent(owner->CurrentCrosshairMode, &nextCrosshairMode.Force());
 }
 }   // namespace ns_HUDRolloverModel_DoUpdateActivatePrompt
 
@@ -1028,18 +1028,18 @@ class BSTOptional
 public:
     BSTOptional& operator=(const T& arValue)
     {
-        if (!bHasValue)
+        if (!hasValue)
         {
-            new (&Value) T(arValue);
-            bHasValue = true;
+            new (&AlignedBuffer) T(arValue);
+            hasValue = true;
         }
         else
-            Value = arValue;
+            AlignedBuffer = arValue;
         return *this;
     }
 
-    T Value;           // 00
-    bool bHasValue;    // 04
+    T AlignedBuffer;           // 00
+    bool hasValue;    // 04
 };
 
 class HUDRolloverBuildRobotGetter
@@ -1047,19 +1047,19 @@ class HUDRolloverBuildRobotGetter
 public:
     NiPointer<TESObjectREFR> GetRobot() const;
 
-    BSTOptional<BSPointerHandle<TESObjectREFR> >* pRobotHandle;    // 00
+    BSTOptional<BSPointerHandle<TESObjectREFR> >* hbuildABotPickRef;    // 00
 };
 
 NiPointer<TESObjectREFR> HUDRolloverBuildRobotGetter::GetRobot() const
 {
-    BSTOptional<BSPointerHandle<TESObjectREFR> >& rHandle = *pRobotHandle;
-    if (!rHandle.bHasValue)
+    BSTOptional<BSPointerHandle<TESObjectREFR> >& rHandle = *hbuildABotPickRef;
+    if (!rHandle.hasValue)
     {
         BSPointerHandle<TESObjectREFR> hRobot = BuildABot::QBuildRobot();
         rHandle = hRobot;
     }
     NiPointer<TESObjectREFR> spRobot;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rHandle.Value, spRobot);
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rHandle.AlignedBuffer, spRobot);
     return spRobot;
 }
 }   // namespace ns_HUDRolloverModel_lambda_eb92ed9c_operator_call
@@ -2291,8 +2291,8 @@ public:
     // BSTValueEventSource<HUDRolloverStateEvent>::BroadcastEvent  // src: modding community (Buffout 4 PDB)
     void BSTValueEventSource_HUDRolloverStateEvent_BroadcastEvent();
 
-    BSTOptional<ValueType> optionalValue;
-    BSSpinLock dataLock;
+    BSTOptional<ValueType> OptionalValue;
+    BSSpinLock DataLock;
 };
 
 // The global source of value requests for HUDRolloverStateEvent, when it exists.  src: reasoned
@@ -3041,32 +3041,32 @@ template <class T>
 class NiPointer
 {
 public:
-    NiPointer() throw() : ptr(0) {}
-    NiPointer(const NiPointer& rhs) throw() : ptr(rhs.ptr)
+    NiPointer() throw() : m_pObject(0) {}
+    NiPointer(const NiPointer& rhs) throw() : m_pObject(rhs.m_pObject)
     {
-        if (ptr)
-            ptr->handleRef.IncRefCount();
-        ptr = rhs.ptr;
+        if (m_pObject)
+            m_pObject->handleRef.IncRefCount();
+        m_pObject = rhs.m_pObject;
     }
     ~NiPointer() throw()
     {
-        if (ptr)
-            ptr->handleRef.DecRefCount();
+        if (m_pObject)
+            m_pObject->handleRef.DecRefCount();
     }
     NiPointer& operator=(const NiPointer& rhs) throw()
     {
-        T* old = ptr;
-        if (old != rhs.ptr) {
-            if (rhs.ptr)
-                rhs.ptr->handleRef.IncRefCount();
-            ptr = rhs.ptr;
+        T* old = m_pObject;
+        if (old != rhs.m_pObject) {
+            if (rhs.m_pObject)
+                rhs.m_pObject->handleRef.IncRefCount();
+            m_pObject = rhs.m_pObject;
             if (old)
                 old->handleRef.DecRefCount();
         }
         return *this;
     }
 
-    T* ptr;
+    T* m_pObject;
 };
 
 typedef NiPointer<TESObjectREFR> ObjectRefPtr;
@@ -3191,16 +3191,16 @@ void ShowRolloverParameters_ctor_HUDRollover(Unknown_Event* event, const ShowRol
 
 // An event that may be empty.
 struct HUDRolloverStateEvent {
-    HUDRolloverStateEvent() : engaged(false) {}
-    explicit HUDRolloverStateEvent(const ShowRolloverParameters& data) : engaged(false)
+    HUDRolloverStateEvent() : OptionalValue_hasValue(false) {}
+    explicit HUDRolloverStateEvent(const ShowRolloverParameters& data) : OptionalValue_hasValue(false)
     {
-        ShowRolloverParameters_ctor_HUDRollover(reinterpret_cast<Unknown_Event*>(&storage), &data);
-        engaged = true;
+        ShowRolloverParameters_ctor_HUDRollover(reinterpret_cast<Unknown_Event*>(&OptionalValue_AlignedBuffer), &data);
+        OptionalValue_hasValue = true;
     }
     ~HUDRolloverStateEvent()
     {
-        if (engaged) {
-            reinterpret_cast<Unknown_Event*>(&storage)->~Unknown_Event();
+        if (OptionalValue_hasValue) {
+            reinterpret_cast<Unknown_Event*>(&OptionalValue_AlignedBuffer)->~Unknown_Event();
         }
     }
 
@@ -3210,14 +3210,14 @@ struct HUDRolloverStateEvent {
         uint64_t unk10;
         uint64_t unk18;
         uint64_t unk20;
-    } storage;
-    bool engaged;
+    } OptionalValue_AlignedBuffer;
+    bool OptionalValue_hasValue;
 };
 
 // The event source the sinks register with.
 class Unknown_Source {
 public:
-    uint64_t unk00;
+    uint64_t mLock;
 };
 
 // The global holder of the event source.
@@ -3265,7 +3265,7 @@ struct Unknown_Locker {
     BSSpinLock* lock;
 };
 
-class Unknown {
+class BSTValueEventSource_HUDRolloverStateEvent {
 public:
     void BSTValueEventSource_HUDRolloverStateEvent_BroadcastEvent();
 
@@ -3275,17 +3275,17 @@ public:
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    bool unk30;
+    bool OptionalValue_hasValue;
     uint8_t unk31;
     uint16_t unk32;
     uint32_t unk34;
-    BSSpinLock unk38;
+    BSSpinLock DataLock;
 };
 
-void Unknown::BSTValueEventSource_HUDRolloverStateEvent_BroadcastEvent()
+void BSTValueEventSource_HUDRolloverStateEvent::BSTValueEventSource_HUDRolloverStateEvent_BroadcastEvent()
 {
-    Unknown_Locker locker(&unk38);
-    if (unk30) {
+    Unknown_Locker locker(&DataLock);
+    if (OptionalValue_hasValue) {
         HUDRolloverStateEvent event(unk08);
         BSTEventSource_HUDRolloverStateEvent_Notify(&BSTValueEventSource_HUDRolloverStateEvent_BroadcastEventHolder()->source, &event);
     } else {
@@ -3333,11 +3333,11 @@ private:
 
 struct Event
 {
-    Event() : active(false) {}
-    Event(uint32_t value, bool active) : value(value), active(active) {}
+    Event() : OptionalValue_hasValue(false) {}
+    Event(uint32_t value, bool active) : OptionalValue_AlignedBuffer(value), OptionalValue_hasValue(active) {}
 
-    uint32_t value;
-    bool active;
+    uint32_t OptionalValue_AlignedBuffer;
+    bool OptionalValue_hasValue;
 };
 
 struct EventDispatcher
@@ -3371,22 +3371,22 @@ static inline EventSource* GetEventSource()
     return BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent;
 }
 
-struct Notifier
+struct BSTValueEventSource_PlayerActivatePickRefEvent
 {
     void BSTValueEventSource_PlayerActivatePickRefEvent_BroadcastEvent();
 
     uint8_t unknown000[0x8];
-    uint32_t value;
-    bool enabled;
-    BSSpinLock lock;
+    uint32_t OptionalValue_AlignedBuffer;
+    bool OptionalValue_hasValue;
+    BSSpinLock DataLock;
 };
 
-void Notifier::BSTValueEventSource_PlayerActivatePickRefEvent_BroadcastEvent()
+void BSTValueEventSource_PlayerActivatePickRefEvent::BSTValueEventSource_PlayerActivatePickRefEvent_BroadcastEvent()
 {
-    AutoLock guard(lock);
-    if (enabled)
+    AutoLock guard(DataLock);
+    if (OptionalValue_hasValue)
     {
-        Event event(value, true);
+        Event event(OptionalValue_AlignedBuffer, true);
         GetEventSource()->dispatcher.BSTEventSource_PlayerActivatePickRefEvent_Notify(&event);
     }
     else
@@ -3516,16 +3516,16 @@ public:
     // BSTValueEventSource<HUDRolloverStateEvent>::BroadcastEvent  // src: modding community (Buffout 4 PDB)
     void BroadcastEvent();
 
-    BSTOptional<ValueType> optionalValue;
-    BSSpinLock dataLock;
+    BSTOptional<ValueType> OptionalValue;
+    BSSpinLock DataLock;
 };
 
 // Drops the held value and announces that there is none.  src: modding community (Buffout 4 PDB)
 template <>
 void BSTValueEventSource<HUDRolloverStateEvent>::ClearValue()
 {
-    BSAutoLock locker(dataLock);
-    optionalValue.Reset();
+    BSAutoLock locker(DataLock);
+    OptionalValue.Reset();
     BroadcastEvent();
 }
 }   // namespace ns_BSTValueEventSource_HUDRolloverStateEvent_ClearValue
@@ -3649,17 +3649,17 @@ public:
     // BSTValueEventSource<HUDRolloverStateEvent>::BroadcastEvent  // src: modding community (Buffout 4 PDB)
     void BroadcastEvent();
 
-    BSTOptional<ValueType> optionalValue;
-    BSSpinLock dataLock;
+    BSTOptional<ValueType> OptionalValue;
+    BSSpinLock DataLock;
 };
 
 // Drops the held value and announces it, when there is one.  src: modding community (Buffout 4 PDB)
 template <>
 void BSTValueEventSource<HUDRolloverStateEvent>::ClearValueIfHasValue()
 {
-    BSAutoLock locker(dataLock);
-    if (optionalValue.HasValue()) {
-        optionalValue.Reset();
+    BSAutoLock locker(DataLock);
+    if (OptionalValue.HasValue()) {
+        OptionalValue.Reset();
         BroadcastEvent();
     }
 }
@@ -3703,7 +3703,7 @@ struct SharedName {
 
     void BSFixedStringCS_ctor_2(const SharedName& other);
 
-    void* data;
+    void* pData;
 };
 
 struct TargetInfo {
@@ -3711,43 +3711,43 @@ struct TargetInfo {
     SharedName name;
 };
 
-struct OptionalTarget {
-    __forceinline OptionalTarget(const OptionalTarget& other) : hasValue(false) {
+struct BSTOptional_AutoLoadDoorRolloverData {
+    __forceinline BSTOptional_AutoLoadDoorRolloverData(const BSTOptional_AutoLoadDoorRolloverData& other) : hasValue(false) {
         if (other.hasValue) {
-            new (storage) TargetInfo(other.Get());
+            new (AlignedBuffer) TargetInfo(other.Get());
             hasValue = true;
         }
     }
 
     __forceinline const TargetInfo& Get() const {
-        return *reinterpret_cast<const TargetInfo*>(storage);
+        return *reinterpret_cast<const TargetInfo*>(AlignedBuffer);
     }
 
-    uint64_t storage[2];
+    uint64_t AlignedBuffer[2];
     bool hasValue;
 };
 
 struct TargetSnapshot {
-    __forceinline TargetSnapshot(const OptionalTarget& target, const uint8_t& flags) : target(target), flags(flags) {}
+    __forceinline TargetSnapshot(const BSTOptional_AutoLoadDoorRolloverData& target, const uint8_t& flags) : target(target), flags(flags) {}
 
-    OptionalTarget target;
+    BSTOptional_AutoLoadDoorRolloverData target;
     uint8_t flags;
 };
 
-struct TargetTracker {
+struct BSTValueEventSink_AutoLoadDoorRolloverEvent {
     TargetSnapshot BSTValueEventSink_AutoLoadDoorRolloverEvent_CopyEventData();
 
     uint64_t unk00;
-    OptionalTarget target;
-    uint8_t flags;
+    BSTOptional_AutoLoadDoorRolloverData EventDataStruct_OptionalValue;
+    uint8_t EventDataStruct_EventReceived;
     uint8_t pad21[7];
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
 // Copies the current target under the lock.
-TargetSnapshot TargetTracker::BSTValueEventSink_AutoLoadDoorRolloverEvent_CopyEventData() {
-    LockGuard guard(&lock);
-    return TargetSnapshot(target, flags);
+TargetSnapshot BSTValueEventSink_AutoLoadDoorRolloverEvent::BSTValueEventSink_AutoLoadDoorRolloverEvent_CopyEventData() {
+    LockGuard guard(&DataLock);
+    return TargetSnapshot(EventDataStruct_OptionalValue, EventDataStruct_EventReceived);
 }
 }   // namespace ns_BSTValueEventSink_AutoLoadDoorRolloverEvent_CopyEventData
 
@@ -3773,8 +3773,8 @@ struct AutoLoadDoorRolloverData {
 template <class T>
 class BSTOptional {
 public:
-    T& Value() { return *reinterpret_cast<T*>(storage); }
-    const T& Value() const { return *reinterpret_cast<const T*>(storage); }
+    T& Value() { return *reinterpret_cast<T*>(AlignedBuffer); }
+    const T& Value() const { return *reinterpret_cast<const T*>(AlignedBuffer); }
 
     BSTOptional& operator=(const BSTOptional& a_other)
     {
@@ -3783,7 +3783,7 @@ public:
                 if (hasValue) {
                     Value() = a_other.Value();
                 } else {
-                    new (storage) T(a_other.Value());
+                    new (AlignedBuffer) T(a_other.Value());
                     hasValue = true;
                 }
             } else if (hasValue) {
@@ -3794,7 +3794,7 @@ public:
         return *this;
     }
 
-    uint64_t storage[sizeof(T) / 8];
+    uint64_t AlignedBuffer[sizeof(T) / 8];
     bool hasValue;
 };
 
@@ -3806,10 +3806,10 @@ class BSTValueEventSink {
 
 public:
     uint64_t unk00;
-    BSTOptional<AutoLoadDoorRolloverData> value;   // +0x08
-    bool changed;                                       // +0x20
+    BSTOptional<AutoLoadDoorRolloverData> EventDataStruct_OptionalValue;   // +0x08
+    bool EventDataStruct_EventReceived;                                       // +0x20
     uint8_t pad21[7];
-    BSSpinLock lock;                                    // +0x28
+    BSSpinLock DataLock;                                    // +0x28
 };
 
 // src: PC_PDB_2019 0x140acfd70
@@ -3817,9 +3817,9 @@ public:
 template <>
 void BSTValueEventSink<AutoLoadDoorRolloverEvent>::OnEventReceived(const BSTOptional<AutoLoadDoorRolloverData>& arRHS)
 {
-    BSAutoLock<BSSpinLock> guard(lock);
-    value = arRHS;
-    changed = true;
+    BSAutoLock<BSSpinLock> guard(DataLock);
+    EventDataStruct_OptionalValue = arRHS;
+    EventDataStruct_EventReceived = true;
 }
 }   // namespace ns_BSTValueEventSink_AutoLoadDoorRolloverEvent_OnEventReceived
 
@@ -3925,7 +3925,7 @@ public:
 };
 
 // The source of the activation rollover's value.  src: PC_PDB_2019 (BSTValueEventSource<HUDRolloverStateEvent>)
-class Unknown_ValueEventSource : public BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEvent> > {
+class BSTValueEventSource_HUDRolloverStateEvent : public BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEvent> > {
 public:
     // ProcessEvent.  src: PC_PDB_2019 0x140ad0440
     BSEventNotifyControl BSTValueEventSource_HUDRolloverStateEvent_ProcessEvent(const BSTValueRequestEvent<HUDRolloverStateEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<HUDRolloverStateEvent> >*);
@@ -3936,7 +3936,7 @@ public:
 
 // Sends the current value, or none, to the sink that asked for it.
 // src: PC_PDB_2019 0x140ad0440
-BSEventNotifyControl Unknown_ValueEventSource::BSTValueEventSource_HUDRolloverStateEvent_ProcessEvent(const BSTValueRequestEvent<HUDRolloverStateEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<HUDRolloverStateEvent> >*)
+BSEventNotifyControl BSTValueEventSource_HUDRolloverStateEvent::BSTValueEventSource_HUDRolloverStateEvent_ProcessEvent(const BSTValueRequestEvent<HUDRolloverStateEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<HUDRolloverStateEvent> >*)
 {
     BSAutoLock<BSSpinLock> guard(DataLock);
     BSTEventSink<HUDRolloverStateEvent>& rSink = arEvent.rValueEventSink;
@@ -3970,21 +3970,21 @@ struct BSAutoLock {
 // A value that may be absent.  src: modding community (Buffout 4 PDB)
 template <class T>
 struct BSTOptional {
-    bool operator==(const T& other) const { return HasValue() && value == other; }
+    bool operator==(const T& other) const { return HasValue() && AlignedBuffer == other; }
     bool HasValue() const { return hasValue; }
 
     BSTOptional& operator=(const T& other)
     {
         if (HasValue()) {
-            value = other;
+            AlignedBuffer = other;
         } else {
-            new (&value) T(other);
+            new (&AlignedBuffer) T(other);
             hasValue = true;
         }
         return *this;
     }
 
-    T value;
+    T AlignedBuffer;
     bool hasValue;
 };
 
@@ -4009,7 +4009,7 @@ struct BSTValueEvent {
     BSTValueEvent() { optionalValue.hasValue = false; }
     explicit BSTValueEvent(const ValueType& value)
     {
-        optionalValue.value = value;
+        optionalValue.AlignedBuffer = value;
         optionalValue.hasValue = true;
     }
 
@@ -4036,7 +4036,7 @@ public:
 // Asks a value source for its value: the sink to send it to.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueRequestEvent {
-    BSTEventSink<BSTValueEvent<Event> >* requester;
+    BSTEventSink<BSTValueEvent<Event> >* rValueEventSink;
 };
 
 // Keeps the latest value of an event and sends it to whoever asks.  src: RTTI
@@ -4047,18 +4047,18 @@ public:
 
     BSEventNotifyControl ProcessEvent(const BSTValueRequestEvent<Event>& event, BSTEventSource<BSTValueRequestEvent<Event> >* source);
 
-    BSTOptional<ValueType> optionalValue;
-    BSSpinLock dataLock;
+    BSTOptional<ValueType> OptionalValue;
+    BSSpinLock DataLock;
 };
 
 // Sends the held value (or none) to the sink that asked.  src: modding community (Buffout 4 PDB)
 template <>
 BSEventNotifyControl BSTValueEventSource<PlayerActivatePickRefEvent>::ProcessEvent(const BSTValueRequestEvent<PlayerActivatePickRefEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<PlayerActivatePickRefEvent> >* source)
 {
-    BSAutoLock locker(dataLock);
-    BSTEventSink<BSTValueEvent<PlayerActivatePickRefEvent> >* requester = arEvent.requester;
-    if (optionalValue.HasValue()) {
-        requester->ProcessEvent(BSTValueEvent<PlayerActivatePickRefEvent>(optionalValue.value), 0);
+    BSAutoLock locker(DataLock);
+    BSTEventSink<BSTValueEvent<PlayerActivatePickRefEvent> >* requester = arEvent.rValueEventSink;
+    if (OptionalValue.HasValue()) {
+        requester->ProcessEvent(BSTValueEvent<PlayerActivatePickRefEvent>(OptionalValue.AlignedBuffer), 0);
     } else {
         requester->ProcessEvent(BSTValueEvent<PlayerActivatePickRefEvent>(), 0);
     }
@@ -4087,21 +4087,21 @@ struct BSAutoLock {
 // A value that may be absent.  src: modding community (Buffout 4 PDB)
 template <class T>
 struct BSTOptional {
-    bool operator==(const T& other) const { return HasValue() && value == other; }
+    bool operator==(const T& other) const { return HasValue() && AlignedBuffer == other; }
     bool HasValue() const { return hasValue; }
 
     BSTOptional& operator=(const T& other)
     {
         if (HasValue()) {
-            value = other;
+            AlignedBuffer = other;
         } else {
-            new (&value) T(other);
+            new (&AlignedBuffer) T(other);
             hasValue = true;
         }
         return *this;
     }
 
-    T value;
+    T AlignedBuffer;
     bool hasValue;
 };
 
@@ -4129,7 +4129,7 @@ struct BSTValueEvent {
     BSTValueEvent() { optionalValue.hasValue = false; }
     explicit BSTValueEvent(const ValueType& value)
     {
-        optionalValue.value = value;
+        optionalValue.AlignedBuffer = value;
         optionalValue.hasValue = true;
     }
 
@@ -4156,7 +4156,7 @@ public:
 // Asks a value source for its value: the sink to send it to.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueRequestEvent {
-    BSTEventSink<BSTValueEvent<Event> >* requester;
+    BSTEventSink<BSTValueEvent<Event> >* rValueEventSink;
 };
 
 // Keeps the latest value of an event and sends it to whoever asks.  src: RTTI
@@ -4167,18 +4167,18 @@ public:
 
     BSEventNotifyControl ProcessEvent(const BSTValueRequestEvent<Event>& event, BSTEventSource<BSTValueRequestEvent<Event> >* source);
 
-    BSTOptional<ValueType> optionalValue;
-    BSSpinLock dataLock;
+    BSTOptional<ValueType> OptionalValue;
+    BSSpinLock DataLock;
 };
 
 // Sends the held value (or none) to the sink that asked.  src: modding community (Buffout 4 PDB)
 template <>
 BSEventNotifyControl BSTValueEventSource<PlayerCrosshairModeEvent>::ProcessEvent(const BSTValueRequestEvent<PlayerCrosshairModeEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent> >* source)
 {
-    BSAutoLock locker(dataLock);
-    BSTEventSink<BSTValueEvent<PlayerCrosshairModeEvent> >* requester = arEvent.requester;
-    if (optionalValue.HasValue()) {
-        requester->ProcessEvent(BSTValueEvent<PlayerCrosshairModeEvent>(optionalValue.value), 0);
+    BSAutoLock locker(DataLock);
+    BSTEventSink<BSTValueEvent<PlayerCrosshairModeEvent> >* requester = arEvent.rValueEventSink;
+    if (OptionalValue.HasValue()) {
+        requester->ProcessEvent(BSTValueEvent<PlayerCrosshairModeEvent>(OptionalValue.AlignedBuffer), 0);
     } else {
         requester->ProcessEvent(BSTValueEvent<PlayerCrosshairModeEvent>(), 0);
     }
@@ -4188,17 +4188,17 @@ BSEventNotifyControl BSTValueEventSource<PlayerCrosshairModeEvent>::ProcessEvent
 
 // @f4 0x140ad34a0  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_HUDRolloverIsCrime_SetValueIfDifferent {
-struct LockedValue
+struct BSTValueEventSource_HUDRolloverIsCrime
 {
     char field_0[8];
-    uint8_t value;
+    uint8_t OptionalValue_AlignedBuffer;
     uint8_t hasValue;
     char field_a[2];
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t flags);
-void BSTValueEventSource_HUDRolloverIsCrime_BroadcastEvent(LockedValue* object);
+void BSTValueEventSource_HUDRolloverIsCrime_BroadcastEvent(BSTValueEventSource_HUDRolloverIsCrime* object);
 
 struct SpinLockGuard
 {
@@ -4216,19 +4216,19 @@ struct SpinLockGuard
     }
 };
 
-inline bool Matches(const LockedValue* object, uint8_t hasValue, uint8_t newValue)
+inline bool Matches(const BSTValueEventSource_HUDRolloverIsCrime* object, uint8_t hasValue, uint8_t newValue)
 {
-    return hasValue != 0 && object->value == newValue ? 1 : 0;
+    return hasValue != 0 && object->OptionalValue_AlignedBuffer == newValue ? 1 : 0;
 }
 
 // Sets a cached byte under its lock; returns whether the value changed.
-bool BSTValueEventSource_HUDRolloverIsCrime_SetValueIfDifferent(LockedValue* object, const uint8_t* arValue)
+bool BSTValueEventSource_HUDRolloverIsCrime_SetValueIfDifferent(BSTValueEventSource_HUDRolloverIsCrime* object, const uint8_t* arValue)
 {
-    SpinLockGuard guard(&object->lock);
+    SpinLockGuard guard(&object->DataLock);
     uint8_t hadValue = object->hasValue;
     bool changed = !Matches(object, hadValue, *arValue);
     if (changed) {
-        object->value = *arValue;
+        object->OptionalValue_AlignedBuffer = *arValue;
         if (!hadValue)
             object->hasValue = 1;
         BSTValueEventSource_HUDRolloverIsCrime_BroadcastEvent(object);
@@ -4258,21 +4258,21 @@ struct BSAutoLock {
 // A value that may be absent.  src: modding community (Buffout 4 PDB)
 template <class T>
 struct BSTOptional {
-    bool operator==(const T& other) const { return HasValue() && value == other; }
+    bool operator==(const T& other) const { return HasValue() && AlignedBuffer == other; }
     bool HasValue() const { return hasValue; }
 
     BSTOptional& operator=(const T& other)
     {
         if (HasValue()) {
-            value = other;
+            AlignedBuffer = other;
         } else {
-            new (&value) T(other);
+            new (&AlignedBuffer) T(other);
             hasValue = true;
         }
         return *this;
     }
 
-    T value;
+    T AlignedBuffer;
     bool hasValue;
 };
 
@@ -4298,18 +4298,18 @@ public:
     // BSTValueEventSource<PlayerActivatePickRefEvent>::BroadcastEvent  // src: modding community (Buffout 4 PDB)
     void BroadcastEvent();
 
-    BSTOptional<ValueType> optionalValue;
-    BSSpinLock dataLock;
+    BSTOptional<ValueType> OptionalValue;
+    BSSpinLock DataLock;
 };
 
 // Stores the value and sends it when it differs from the one held; true when it did.  src: modding community (Buffout 4 PDB)
 template <>
 bool BSTValueEventSource<PlayerActivatePickRefEvent>::SetValueIfDifferent(const ValueType& arValue)
 {
-    BSAutoLock locker(dataLock);
-    bool changed = !(optionalValue == arValue);
+    BSAutoLock locker(DataLock);
+    bool changed = !(OptionalValue == arValue);
     if (changed) {
-        optionalValue = arValue;
+        OptionalValue = arValue;
         BroadcastEvent();
     }
     return changed;
@@ -4337,21 +4337,21 @@ struct BSAutoLock {
 // A value that may be absent.  src: modding community (Buffout 4 PDB)
 template <class T>
 struct BSTOptional {
-    bool operator==(const T& other) const { return HasValue() && value == other; }
+    bool operator==(const T& other) const { return HasValue() && AlignedBuffer == other; }
     bool HasValue() const { return hasValue; }
 
     BSTOptional& operator=(const T& other)
     {
         if (HasValue()) {
-            value = other;
+            AlignedBuffer = other;
         } else {
-            new (&value) T(other);
+            new (&AlignedBuffer) T(other);
             hasValue = true;
         }
         return *this;
     }
 
-    T value;
+    T AlignedBuffer;
     bool hasValue;
 };
 
@@ -4380,18 +4380,18 @@ public:
     // BSTValueEventSource<PlayerCrosshairModeEvent>::BroadcastEvent  // src: modding community (Buffout 4 PDB)
     void BroadcastEvent();
 
-    BSTOptional<ValueType> optionalValue;
-    BSSpinLock dataLock;
+    BSTOptional<ValueType> OptionalValue;
+    BSSpinLock DataLock;
 };
 
 // Stores the value and sends it when it differs from the one held; true when it did.  src: modding community (Buffout 4 PDB)
 template <>
 bool BSTValueEventSource<PlayerCrosshairModeEvent>::SetValueIfDifferent(const ValueType& arValue)
 {
-    BSAutoLock locker(dataLock);
-    bool changed = !(optionalValue == arValue);
+    BSAutoLock locker(DataLock);
+    bool changed = !(OptionalValue == arValue);
     if (changed) {
-        optionalValue = arValue;
+        OptionalValue = arValue;
         BroadcastEvent();
     }
     return changed;

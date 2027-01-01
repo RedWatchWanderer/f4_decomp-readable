@@ -19,7 +19,7 @@ public:
 class BSFixedString {
 public:
     BSFixedString(const BSFixedString& other) throw();
-    const char* data;
+    const char* pData;
 };
 
 extern BSFixedString DefaultVersionStringC;     // DefaultVersionString
@@ -65,12 +65,12 @@ public:
     class SocketThread : public BSThread {
     public:
                 virtual ~SocketThread();
-        BSSystemMonitor* owner;         // 0x50
+        BSSystemMonitor* pMonitor;         // 0x50
     };
     class MemOpsThread : public BSThread {
     public:
                 virtual ~MemOpsThread();
-        BSSystemMonitor* owner;
+        BSSystemMonitor* pMonitor;
         unsigned char pad58[0x10];         // 0x50
     };
 
@@ -94,6 +94,6 @@ BSSystemMonitor::BSSystemMonitor() throw()
     bSendMemOpMessages = false;
     SendCellInfoMessages = false;
     pScreenshotCallback = 0;
-    ThreadSocket.owner = this;
-    ThreadMemOps.owner = this;
+    ThreadSocket.pMonitor = this;
+    ThreadMemOps.pMonitor = this;
 }

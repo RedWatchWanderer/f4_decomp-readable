@@ -82,7 +82,7 @@ class BSTSmallArrayHeapAllocatorCore;
 extern void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTSmallArrayHeapAllocatorCore* self);
 
 class BSFixedString {
-    const char* data;
+    const char* pData;
 public:
     ~BSFixedString() { BSFixedString_dtor(this); }
 };

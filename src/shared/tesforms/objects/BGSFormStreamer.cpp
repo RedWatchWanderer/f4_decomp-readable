@@ -32,7 +32,7 @@ struct BasePart
 {
     BasePart() { BSTArrayBase_ctor(this); }
     ~BasePart() { BSTArrayBase_dtor(this); }
-    uint32_t size;
+    uint32_t iSize;
 };
 
 struct ArrayPart : HeapPart, BasePart
@@ -76,14 +76,14 @@ class TESFile;
 // The save game's write buffer.
 struct BGSFormStreamer
 {
-    uint64_t unk00;
+    uint64_t Streamer_BufferA;
     uint64_t unk08;
-    uint8_t* cursor;
+    uint8_t* Streamer_pLoc;
 
     void WriteByte(uint8_t value)
     {
-        *cursor = value;
-        ++cursor;
+        *Streamer_pLoc = value;
+        ++Streamer_pLoc;
     }
 
     void WriteUInt32(uint32_t value)
@@ -319,28 +319,28 @@ void BGSFormStreamer::ReadHeader()
 
 // @f4 0x14030bfd0  shared/tesforms/objects/BGSFormStreamer.cpp:116
 struct Writer {
-    uint64_t unk00;
+    uint64_t Streamer_BufferA;
     uint64_t unk08;
-    uint8_t* cursor;
+    uint8_t* Streamer_pLoc;
 };
 
 struct Source {
     uint8_t unk00[0x14];
-    uint32_t value;
+    uint32_t iFormID;
 };
 
 extern "C" void BSStreamer_BGSFormStreamer_WriteForm(Writer* self, Source* src)
 {
-    uint32_t value = (src != nullptr) ? src->value : 0;
+    uint32_t value = (src != nullptr) ? src->iFormID : 0;
     uint8_t* bytes = reinterpret_cast<uint8_t*>(&value);
-    self->cursor[0] = bytes[0];
-    ++self->cursor;
-    self->cursor[0] = bytes[1];
-    ++self->cursor;
-    self->cursor[0] = bytes[2];
-    ++self->cursor;
-    self->cursor[0] = bytes[3];
-    ++self->cursor;
+    self->Streamer_pLoc[0] = bytes[0];
+    ++self->Streamer_pLoc;
+    self->Streamer_pLoc[0] = bytes[1];
+    ++self->Streamer_pLoc;
+    self->Streamer_pLoc[0] = bytes[2];
+    ++self->Streamer_pLoc;
+    self->Streamer_pLoc[0] = bytes[3];
+    ++self->Streamer_pLoc;
 }
 
 // @f4 0x14030c030  shared/tesforms/objects/BGSFormStreamer.cpp:124
@@ -382,12 +382,12 @@ namespace BSStreamer
         void Read(T& arValue) const
         {
             for (uint32_t i = 0; i < sizeof(T); ++i)
-                ((uint8_t*)&arValue)[i] = *pCurrent++;
+                ((uint8_t*)&arValue)[i] = *pLoc++;
         }
 
-        void* pBuffer;               // +0x00
+        void* BufferA;               // +0x00
         uint64_t uiSize;             // +0x08
-        mutable uint8_t* pCurrent;   // +0x10
+        mutable uint8_t* pLoc;   // +0x10
         uint64_t uiUnk18;            // +0x18
     };
 
@@ -678,31 +678,31 @@ int FileArray::BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_c2f858c9(co
 namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_char {
 extern "C" __declspec(dllimport) int __cdecl strcpy_s(char* dest, size_t destSize, const char* src);
 
-struct Cls {
+struct BSStreamer_BaseT_BSStreamer_ScrapAllocator {
     uint8_t unk00[0x10];
-    const char* cursor;
+    const char* pLoc;
 };
 
-extern "C" Cls* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_char(Cls* self, char* apValue)
+extern "C" BSStreamer_BaseT_BSStreamer_ScrapAllocator* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_char(BSStreamer_BaseT_BSStreamer_ScrapAllocator* self, char* apValue)
 {
-    const char* cursor2 = self->cursor;
+    const char* cursor2 = self->pLoc;
     char buf[4];
     buf[0] = *cursor2;
     ++cursor2;
-    self->cursor = cursor2;
+    self->pLoc = cursor2;
     ++cursor2;
     buf[1] = *(cursor2 - 1);
-    self->cursor = cursor2;
+    self->pLoc = cursor2;
     ++cursor2;
     buf[2] = *(cursor2 - 1);
-    self->cursor = cursor2;
+    self->pLoc = cursor2;
     buf[3] = *cursor2;
     ++cursor2;
     uint32_t len = *reinterpret_cast<uint32_t*>(buf);
-    self->cursor = cursor2;
+    self->pLoc = cursor2;
     if (len != 0) {
-        strcpy_s(apValue, len, self->cursor);
-        self->cursor += len;
+        strcpy_s(apValue, len, self->pLoc);
+        self->pLoc += len;
     }
     return self;
 }

@@ -183,12 +183,12 @@ class NiObjectNET : public NiObject
 class NiUpdateData
 {
 public:
-    NiUpdateData() : fTime(0.0f), pCamera(0), pUpdateContext(0), uiFlags(0) {}
+    NiUpdateData() : fTime(0.0f), pCamera(0), pUpdateContext(0), FadeNodeDepth(0) {}
 
     float fTime;
     NiCamera* pCamera;
     void* pUpdateContext;
-    unsigned int uiFlags;
+    unsigned int FadeNodeDepth;
 };
 
 

@@ -14,7 +14,7 @@ class hkbBehaviorGraph
 {
 public:
     char pad[0x1ae];
-    bool m_flag;
+    bool m_checkNodeValidity;
 };
 
 class hkbCharacter
@@ -84,7 +84,7 @@ void hkbModifierUtils::handleEvent(const hkbContext& context, hkbModifier& modif
     hkbBehaviorGraph* root = context.m_rootBehavior;
     if (!root)
         root = context.m_character->m_behaviorGraph;
-    if (!root->m_flag || modifier.isValid(context.m_character, errorString))
+    if (!root->m_checkNodeValidity || modifier.isValid(context.m_character, errorString))
     {
         if (modifier.m_enable)
         {

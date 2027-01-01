@@ -263,7 +263,7 @@ namespace ns_MovementHandlerArbiter_Init {
 class BSFixedString {
 public:
     ~BSFixedString() throw();
-    const char* text;
+    const char* pData;
 };
 
 struct BSScrapArrayAllocator {
@@ -311,7 +311,7 @@ public:
     void Init(BSPathingStreamRead& source);
 
     unsigned char pad00[0x48];
-    PtrArray<MovementHandler*> handlers;   // 0x48
+    PtrArray<MovementHandler*> pAgentsA;   // 0x48
 };
 
 
@@ -331,14 +331,14 @@ void MovementHandlerArbiter::Init(BSPathingStreamRead& source)
 
     for (uint32_t i = 0; i < agentOrder.base.size; ++i) {
         uint32_t found = 0xffffffff;
-        uint32_t n = handlers.size;
+        uint32_t n = pAgentsA.size;
         BSFixedString* data = agentOrder.data;
         for (uint32_t j = i; j < n && found == 0xffffffff; ++j) {
-            if (FindAgentByType(handlers[j], &data[i]))
+            if (FindAgentByType(pAgentsA[j], &data[i]))
                 found = j;
         }
         if (found != 0xffffffff)
-            Swap(handlers[found], handlers[i]);
+            Swap(pAgentsA[found], pAgentsA[i]);
     }
 
     if (agentOrder.data) {
@@ -438,7 +438,7 @@ public:
     uint64_t uiUnknown28;
     uint64_t uiUnknown30;
     uint64_t uiUnknown38;
-    uint32_t uiUnknown40;
+    uint32_t State_DebugData_MovementRotationOutput_z;
     uint32_t MyID;          // 0x44
     BSTArray<IMovementHandlerAgent*, BSTArrayHeapAllocator> pAgentsA;   // 0x48
 };
@@ -631,10 +631,10 @@ struct MovementHandlerOutputDataSmallDelta : MovementData
 	float pad34[3];
 };
 
-struct MovementHandlerAgentUpdateData
+struct MovementHandlerAgentUpdateDataSmallDelta
 {
-	MovementHandlerUpdateDataSmallDelta* pUpdateData;
-	MovementHandlerOutputDataSmallDelta* pRetData;
+	MovementHandlerUpdateDataSmallDelta* rUpdateData;
+	MovementHandlerOutputDataSmallDelta* rOutputDataSoFar;
 };
 
 class IMovementHandlerAgent
@@ -642,7 +642,7 @@ class IMovementHandlerAgent
 public:
 	virtual ~IMovementHandlerAgent();
 	virtual void GetHandlerAgentType();
-	virtual void UpdateSmallDelta(MovementHandlerAgentUpdateData& arData) = 0;
+	virtual void UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta& arData) = 0;
 };
 
 template <class Agent, class Data>
@@ -665,13 +665,13 @@ class MovementHandlerArbiter : public MovementArbiter
 public:
 	struct StateData
 	{
-		float fSpeed;
-		float fTranslationY;
-		float fAngleZ;
+		float DebugData_fMovementSpeedCommand;
+		float DebugData_fMovementDirectionCommand;
+		float DebugData_fAngleCommand;
 		float fTimeDelta;
-		float fOutSpeed;
-		NiPoint3 OutTranslation;
-		NiPoint3 OutRotation;
+		float DebugData_fMovementSpeedOutput;
+		NiPoint3 DebugData_RotationSpeedOutput;
+		NiPoint3 DebugData_MovementRotationOutput;
 	};
 
 	void UpdateSmallDelta(MovementHandlerUpdateDataSmallDelta& arUpdateData, MovementHandlerOutputDataSmallDelta& arRetData);
@@ -694,49 +694,49 @@ public:
 // src: PC_PDB_2019 0x1424e8320
 void MovementHandlerArbiter::UpdateSmallDelta(MovementHandlerUpdateDataSmallDelta& arUpdateData, MovementHandlerOutputDataSmallDelta& arRetData)
 {
-	State.fSpeed = arUpdateData.Translation.data[4];
-	State.fTranslationY = arUpdateData.Translation.data[2];
-	State.fAngleZ = arUpdateData.Angle.z;
+	State.DebugData_fMovementSpeedCommand = arUpdateData.Translation.data[4];
+	State.DebugData_fMovementDirectionCommand = arUpdateData.Translation.data[2];
+	State.DebugData_fAngleCommand = arUpdateData.Angle.z;
 	State.fTimeDelta = arUpdateData.fTimeDelta;
 
-	MovementHandlerAgentUpdateData agentUpdateData;
-	agentUpdateData.pUpdateData = &arUpdateData;
-	agentUpdateData.pRetData = &arRetData;
+	MovementHandlerAgentUpdateDataSmallDelta agentUpdateData;
+	agentUpdateData.rUpdateData = &arUpdateData;
+	agentUpdateData.rOutputDataSoFar = &arRetData;
 
 	for (uint32_t i = 0; i < pAgentsA.size; ++i)
 	{
 		pAgentsA.data[i]->UpdateSmallDelta(agentUpdateData);
-		pInDataTracker->TrackData(pAgentsA.data[i], agentUpdateData.pUpdateData);
-		pOutDataTracker->TrackData(pAgentsA.data[i], agentUpdateData.pRetData);
+		pInDataTracker->TrackData(pAgentsA.data[i], agentUpdateData.rUpdateData);
+		pOutDataTracker->TrackData(pAgentsA.data[i], agentUpdateData.rOutputDataSoFar);
 	}
 
-	State.fOutSpeed = arRetData.fSpeed;
-	State.OutTranslation.x = arRetData.Translation.x;
-	State.OutTranslation.y = arRetData.Translation.y;
-	State.OutTranslation.z = arRetData.Translation.z;
-	State.OutRotation.x = arRetData.Rotation.x;
-	State.OutRotation.y = arRetData.Rotation.y;
-	State.OutRotation.z = arRetData.Rotation.z;
+	State.DebugData_fMovementSpeedOutput = arRetData.fSpeed;
+	State.DebugData_RotationSpeedOutput.x = arRetData.Translation.x;
+	State.DebugData_RotationSpeedOutput.y = arRetData.Translation.y;
+	State.DebugData_RotationSpeedOutput.z = arRetData.Translation.z;
+	State.DebugData_MovementRotationOutput.x = arRetData.Rotation.x;
+	State.DebugData_MovementRotationOutput.y = arRetData.Rotation.y;
+	State.DebugData_MovementRotationOutput.z = arRetData.Rotation.z;
 }
 }   // namespace ns_MovementHandlerArbiter_UpdateSmallDelta_MovementHandlerUpdateDataSmallDelta
 
 // @f4 0x1424e8400  bspathfinding/MovementHandlerArbiter.cpp:285
 namespace ns_MovementHandlerArbiter_UpdateLargeDelta_MovementHandlerUpdateDataLargeDelta {
 // Four floats copied one by one (a user copy constructor).
-struct MovementVector4
+struct MovementHandlerUpdateDataLargeDelta
 {
-    MovementVector4(const MovementVector4& other) : x(other.x), y(other.y), z(other.z), w(other.w) {}
+    MovementHandlerUpdateDataLargeDelta(const MovementHandlerUpdateDataLargeDelta& other) : fTimeDelta(other.fTimeDelta), fMaxAcceleration(other.fMaxAcceleration), fMaxDeceleration(other.fMaxDeceleration), fMaxRotationSpeed(other.fMaxRotationSpeed) {}
 
-    float x;
-    float y;
-    float z;
-    float w;
+    float fTimeDelta;
+    float fMaxAcceleration;
+    float fMaxDeceleration;
+    float fMaxRotationSpeed;
 };
 
 // Hands the arbiter's movement value to each handler.
-struct MovementHandlerVisitor
+struct MovementHandlerAgentUpdateDataLargeDelta
 {
-    const MovementVector4* value;
+    const MovementHandlerUpdateDataLargeDelta* rUpdateData;
 };
 
 class MovementHandlerAgent
@@ -745,14 +745,14 @@ public:
     virtual ~MovementHandlerAgent();
     virtual void GetAgentType();
     virtual void GetAgentSaveType();
-    virtual void Visit(MovementHandlerVisitor& visitor);
+    virtual void Visit(MovementHandlerAgentUpdateDataLargeDelta& visitor);
 };
 
 // src: RTTI (MovementHandlerArbiter vtable; this helper is the target of one of its slots)
 class MovementHandlerArbiter
 {
 public:
-    void SendToHandlers(const MovementVector4& value);
+    void SendToHandlers(const MovementHandlerUpdateDataLargeDelta& value);
 
     void* vtable;                     // +0x00
     char m_pad[0x40];
@@ -761,11 +761,11 @@ public:
 };
 
 // src: reasoned name. Copies the value, then passes it to every movement handler of the arbiter.
-void MovementHandlerArbiter::SendToHandlers(const MovementVector4& arUpdateData)
+void MovementHandlerArbiter::SendToHandlers(const MovementHandlerUpdateDataLargeDelta& arUpdateData)
 {
-    MovementVector4 handlerUpdateData(arUpdateData);
-    MovementHandlerVisitor agentUpdateData;
-    agentUpdateData.value = &handlerUpdateData;
+    MovementHandlerUpdateDataLargeDelta handlerUpdateData(arUpdateData);
+    MovementHandlerAgentUpdateDataLargeDelta agentUpdateData;
+    agentUpdateData.rUpdateData = &handlerUpdateData;
     for (uint32_t i = 0; i < handlerCount.size; ++i)
     {
         static_cast<MovementHandlerAgent**>(handlers.data)[i]->Visit(agentUpdateData);
@@ -861,9 +861,9 @@ namespace ns_FindAgentByType {
 // Interned engine string (BSFixedString: one pointer into the string pool); equal strings share the pointer.
 struct FixedString
 {
-    const char* data;
+    const char* pData;
 
-    bool operator==(const FixedString& other) const { return data == other.data; }
+    bool operator==(const FixedString& other) const { return pData == other.pData; }
 };
 
 // Object that reports its name through slot 1.
@@ -956,19 +956,19 @@ class BSFixedString
 public:
 	BSFixedString(const BSFixedString& a_other) throw();
 
-	const char* m_data;
+	const char* pData;
 };
 
 // One slot of a scatter table keyed by an engine string: key, value, next in chain (the sentinel ends a chain,
 // null marks a free slot).
-struct ScatterEntry
+struct BSTScatterTableEntry
 {
-	BSFixedString m_key;           // 00
-	void* m_value;                 // 08
-	ScatterEntry* m_next;     // 10
+	BSFixedString Key;           // 00
+	void* Value;                 // 08
+	BSTScatterTableEntry* pNext;     // 10
 
-	ScatterEntry(const BSFixedString& a_key, void* const& a_value, ScatterEntry* a_next) :
-		m_key(a_key), m_value(a_value), m_next(a_next)
+	BSTScatterTableEntry(const BSFixedString& a_key, void* const& a_value, BSTScatterTableEntry* a_next) :
+		Key(a_key), Value(a_value), pNext(a_next)
 	{
 	}
 };
@@ -977,7 +977,7 @@ struct ScatterEntry
 void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
 
 // Builds an entry in place (null-tested) from its next link, key and value.
-void BSTScatterTableKernel_ConstructEntry_MovementArbiter(ScatterEntry* a_entry, ScatterEntry* a_next, const BSFixedString& a_key, void* const& a_value);
+void BSTScatterTableKernel_ConstructEntry_MovementArbiter(BSTScatterTableEntry* a_entry, BSTScatterTableEntry* a_next, const BSFixedString& a_key, void* const& a_value);
 
 struct ScatterTable
 {
@@ -985,56 +985,56 @@ struct ScatterTable
 	uint32_t m_size;               // 04
 	uint32_t m_free;               // 08
 	uint32_t m_lastFree;           // 0C
-	ScatterEntry* m_eolPtr;   // 10
+	BSTScatterTableEntry* m_eolPtr;   // 10
 
-	ScatterEntry* BSTScatterTableKernel_GetNewEntry_MovementArbiter(ScatterEntry* a_entries);
+	BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_MovementArbiter(BSTScatterTableEntry* a_entries);
 
 	// The entry holding the key in the chain that starts at a_start, or null.
-	ScatterEntry* Find(ScatterEntry* a_start, const BSFixedString& a_key) const
+	BSTScatterTableEntry* Find(BSTScatterTableEntry* a_start, const BSFixedString& a_key) const
 	{
-		ScatterEntry* iter = a_start;
+		BSTScatterTableEntry* iter = a_start;
 		do {
-			if (iter->m_key.m_data == a_key.m_data) {
+			if (iter->Key.pData == a_key.pData) {
 				return iter;
 			}
-			iter = iter->m_next;
+			iter = iter->pNext;
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(BSTScatterTableEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(ScatterEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(BSTScatterTableEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
 	if (a_entries) {
-		ScatterEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
-		if (!entry->m_next) {
-			new (entry) ScatterEntry(aKey, aValue, m_eolPtr);
+		BSTScatterTableEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
+		if (!entry->pNext) {
+			new (entry) BSTScatterTableEntry(aKey, aValue, m_eolPtr);
 			--m_free;
 			inserted = true;
 		} else {
-			ScatterEntry* found = Find(entry, aKey);
+			BSTScatterTableEntry* found = Find(entry, aKey);
 			if (found) {
-				found->m_value = aValue;
+				found->Value = aValue;
 				inserted = true;
 			} else {
-				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_MovementArbiter(a_entries);
+				BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_MovementArbiter(a_entries);
 				if (freeEntry) {
 					unsigned int hash;
-					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
-					ScatterEntry* home = &a_entries[hash & (m_size - 1)];
+					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->Key.pData, 0);
+					BSTScatterTableEntry* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_MovementArbiter(freeEntry, entry->m_next, aKey, aValue);
-						entry->m_next = freeEntry;
+						BSTScatterTableKernel_ConstructEntry_MovementArbiter(freeEntry, entry->pNext, aKey, aValue);
+						entry->pNext = freeEntry;
 					} else {
-						ScatterEntry* prev = home;
-						while (prev->m_next != entry) {
-							prev = prev->m_next;
+						BSTScatterTableEntry* prev = home;
+						while (prev->pNext != entry) {
+							prev = prev->pNext;
 						}
-						memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-						prev->m_next = freeEntry;
+						memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
+						prev->pNext = freeEntry;
 						BSTScatterTableKernel_ConstructEntry_MovementArbiter(entry, m_eolPtr, aKey, aValue);
 					}
 					inserted = true;
@@ -1054,14 +1054,14 @@ unsigned char BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IB
 void BSTScatterTableBase_Rehash_MovementArbiter(void* self);
 }
 
-struct EntryOwner
+struct BSTScatterTableBase
 {
     char pad_0[0x318];
-    void* entryList_318;
+    void* pTable;
 };
 
 // src: reasoned name
-unsigned char ResolveEntryAndInvoke(EntryOwner* self, BSFixedString* aKey, void* aValue, void* arPreviousValue)
+unsigned char ResolveEntryAndInvoke(BSTScatterTableBase* self, BSFixedString* aKey, void* aValue, void* arPreviousValue)
 {
     unsigned int slot;
     unsigned int index;
@@ -1069,11 +1069,11 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, BSFixedString* aKey, void*
 
     BSCRC32_GenerateCRC_uint64(&slot, aKey->pData, 0);
     index = slot;
-    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(self, self->entryList_318, index, aKey, aValue, arPreviousValue);
+    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(self, self->pTable, index, aKey, aValue, arPreviousValue);
     while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_MovementArbiter(self);
-        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(self, self->entryList_318, index, aKey, aValue, arPreviousValue);
+        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(self, self->pTable, index, aKey, aValue, arPreviousValue);
     }
     return bresult;
 }
@@ -1269,18 +1269,18 @@ namespace ns_BSTScatterTableDefaultKVStorage_ctor_MovementArbiter {
 void BSFixedString_ctor_2(FixedString* string, const char* text);
 
 // A named value (BSTTuple<BSFixedString, T*>-style).
-struct NamedValue {
-    FixedString name;  // 00
-    void* value;                // 08
+struct BSTScatterTableDefaultKVStorage {
+    FixedString Key;  // 00
+    void* Value;                // 08
 
-    NamedValue* BSTScatterTableDefaultKVStorage_ctor_MovementArbiter(const char* text, void* const& item);
+    BSTScatterTableDefaultKVStorage* BSTScatterTableDefaultKVStorage_ctor_MovementArbiter(const char* text, void* const& item);
 };
 
 // Constructor: the name from `text`, then the value.
-NamedValue* NamedValue::BSTScatterTableDefaultKVStorage_ctor_MovementArbiter(const char* aKey, void* const& aValue)
+BSTScatterTableDefaultKVStorage* BSTScatterTableDefaultKVStorage::BSTScatterTableDefaultKVStorage_ctor_MovementArbiter(const char* aKey, void* const& aValue)
 {
-    BSFixedString_ctor_2(&name, aKey);
-    value = aValue;
+    BSFixedString_ctor_2(&Key, aKey);
+    Value = aValue;
     return this;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_MovementArbiter
@@ -1802,16 +1802,16 @@ void BSTArray_IMovementHandlerAgent_BSTArrayHeapAllocator_DestructItems()
 // BSTScatterTableEntry<BSFixedString, IBSTCreator<MovementArbiter>*>: one slot of the hash table.
 struct BSFixedStringIBSTCreatorMovementArbiterEntry {
     void* key;
-    void* value;
-    BSFixedStringIBSTCreatorMovementArbiterEntry* next;
+    void* Value;
+    BSFixedStringIBSTCreatorMovementArbiterEntry* pNext;
 };
 
 // BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<MovementArbiter>*: the counts of a hash table.
 struct BSFixedStringIBSTCreatorMovementArbiterEntryKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
     BSFixedStringIBSTCreatorMovementArbiterEntry* GetNewEntry(BSFixedStringIBSTCreatorMovementArbiterEntry* apTable);
@@ -1821,15 +1821,15 @@ struct BSFixedStringIBSTCreatorMovementArbiterEntryKernel {
 BSFixedStringIBSTCreatorMovementArbiterEntry* BSFixedStringIBSTCreatorMovementArbiterEntryKernel::GetNewEntry(BSFixedStringIBSTCreatorMovementArbiterEntry* apTable)
 {
     BSFixedStringIBSTCreatorMovementArbiterEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -1961,12 +1961,12 @@ struct BSPathingStreamRead {
     void** vtable;
 };
 
-struct Cls_arg {
+struct BSTArray_BSFixedString_BSScrapArrayAllocator {
     uint8_t unk00[8];
-    void** data;
+    void** pBuffer;
 };
 
-extern "C" bool BSPathingStream_Trait_BSTArray_BSFixedString_BSScrapArrayAllocator_Read(BSPathingStreamRead* self, Cls_arg* arRetVal)
+extern "C" bool BSPathingStream_Trait_BSTArray_BSFixedString_BSScrapArrayAllocator_Read(BSPathingStreamRead* self, BSTArray_BSFixedString_BSScrapArrayAllocator* arRetVal)
 {
     uint32_t isize;
     reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(self->vtable[4])(self, &isize);
@@ -1974,7 +1974,7 @@ extern "C" bool BSPathingStream_Trait_BSTArray_BSFixedString_BSScrapArrayAllocat
     uint32_t i = 0;
     if (isize > 0) {
         do {
-            void** data = arRetVal->data;
+            void** data = arRetVal->pBuffer;
             reinterpret_cast< ::BSPathingStreamRead*>(self)->DoRead(*reinterpret_cast<BSFixedString*>(&data[i]));
             ++i;
         } while (i < isize);
@@ -2073,34 +2073,34 @@ void BSTPointerArrayRemoveItems(BSTPointerArray* array, uint32_t aiIndex, uint32
 
 // @f4 0x1424e96d0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter_2 {
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_MovementArbiter(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_MovementArbiter(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_MovementArbiter(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -2112,7 +2112,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -2129,18 +2129,18 @@ extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBST
 extern void BSTScatterTableBase_Rehash_MovementArbiter(void* self);
 
 // The owning object: it keeps a list handle at 0x318.
-struct Object {
+struct BSTScatterTableBase {
     uint8_t unknown[0x318];
-    void* list;
+    void* pTable;
 };
 
-void BSTScatterTableBase_SetAtImpl_MovementArbiter(Object* self, void** aKey, void* aValue)
+void BSTScatterTableBase_SetAtImpl_MovementArbiter(BSTScatterTableBase* self, void** aKey, void* aValue)
 {
     uint32_t scratch;
     BSCRC32_GenerateCRC_uint64(&scratch, *aKey, false);
     uint32_t value = scratch;
     uint8_t out;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(self, self->list, value, aKey, aValue, &out))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(self, self->pTable, value, aKey, aValue, &out))
         BSTScatterTableBase_Rehash_MovementArbiter(self);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter_2
@@ -2291,9 +2291,9 @@ void init_DEG_360_MovementHandlerArbiter()
 
 // @f4 0x142b39620  bspathfinding/MovementHandlerArbiter.cpp:73
 namespace ns_init_autoRegisterMovementHandlerArbiter {
-struct InternedName
+struct BSFixedString
 {
-    const char* text;
+    const char* pData;
 };
 
 struct MovementArbiterCreator
@@ -2303,9 +2303,9 @@ struct MovementArbiterCreator
 
 struct MovementFactoryEntry
 {
-    InternedName name;
-    MovementArbiterCreator* creator;
-    MovementFactoryEntry* next;
+    BSFixedString Key;
+    MovementArbiterCreator* Value;
+    MovementFactoryEntry* pNext;
 };
 
 struct MovementFactoryTable
@@ -2326,21 +2326,21 @@ struct MovementFactoryManager
 };
 
 extern uint32_t S4_MovementHandlerArbiter;
-extern InternedName typeString_MovementHandlerArbiter;
+extern BSFixedString typeString_MovementHandlerArbiter;
 extern MovementArbiterCreator autoRegisterMovementHandlerArbiter;
 extern const void* AutoRegisterFactory_vftable_MovementHandlerArbiter[];
 extern const void* AutoRegisterMovementArbiterCreator_MovementHandlerArbiter_vftable[];
 
-void BSFixedString_ctor_char(InternedName* name, const char* text);
+void BSFixedString_ctor_char(BSFixedString* name, const char* text);
 void atexit_MovementHandlerArbiter_QClassArbiterType_typeString();
 void atexit_autoRegisterMovementHandlerArbiter();
 void atexit_atonexit(void (*cleanup)());
 MovementFactoryManager* BSTSingletonImplicit_QInstance_MovementArbiter();
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(MovementFactoryTable* table, MovementFactoryEntry* buckets, uint32_t hash,
-                   const InternedName* name, MovementArbiterCreator* const* creator, bool* inserted);
+                   const BSFixedString* name, MovementArbiterCreator* const* creator, bool* inserted);
 void BSTScatterTableBase_Rehash_MovementArbiter(MovementFactoryTable* table);
-void MovementArbiter_RegisterSaveType(bool clear, const InternedName* name);
+void MovementArbiter_RegisterSaveType(bool clear, const BSFixedString* name);
 
 inline bool InsertCreator(MovementFactoryTable* table, uint32_t hash, MovementArbiterCreator* const* creator,
                           bool* inserted)
@@ -2352,7 +2352,7 @@ __forceinline void RegisterCreator(MovementArbiterCreator* creator)
 {
     MovementFactoryTable* table = &BSTSingletonImplicit_QInstance_MovementArbiter()->table;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, typeString_MovementHandlerArbiter.text, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, typeString_MovementHandlerArbiter.pData, 0);
     const uint32_t nameHash = hash;
     bool inserted;
     if (!InsertCreator(table, nameHash, &creator, &inserted))

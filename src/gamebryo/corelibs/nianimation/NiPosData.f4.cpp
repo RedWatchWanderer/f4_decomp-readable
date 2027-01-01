@@ -24,13 +24,13 @@ public:
     virtual ~NiPosData();
 
     uint32_t m_uiNumKeys;
-    NiPosKey* m_pKeys;
+    NiPosKey* m_pkKeys;
     int32_t m_eType;
 };
 
 // src: RTTI (NiPosData vtable, then NiRefObject's)
 NiPosData::~NiPosData()
 {
-    if (m_pKeys)
-        NiAnimationKey_ms_deletes_6[m_eType](m_pKeys);
+    if (m_pkKeys)
+        NiAnimationKey_ms_deletes_6[m_eType](m_pkKeys);
 }

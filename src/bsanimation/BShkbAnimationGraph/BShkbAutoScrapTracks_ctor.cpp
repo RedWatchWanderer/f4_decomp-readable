@@ -90,8 +90,8 @@ public:
 namespace {
 // The scrap-heap track buffer of a temporary generator output.
 struct BShkbAutoScrapTracks {
-    hkbGeneratorOutput::Tracks* pTracks;
-    bool bExternal;
+    hkbGeneratorOutput::Tracks* pScrapTracks;
+    bool bBorrowedMemory;
 };
 }
 
@@ -118,13 +118,13 @@ BShkbAutoScrapTracks* BShkbAutoScrapTracks_ctor(BShkbAutoScrapTracks* self, cons
         hkbGeneratorOutputUtils::computeTrackBufferSizeBytes(hkbGeneratorOutput::NUM_TRACKS, trackInfos.begin());
     const int numQuads = inumTrackBytes >> 4;
     if (!pWorkingMemory) {
-        self->bExternal = false;
+        self->bBorrowedMemory = false;
         ScrapHeap* pHeap = MemoryManager::Instance().GetThreadScrapHeap();
-        self->pTracks = static_cast<hkbGeneratorOutput::Tracks*>(pHeap->Allocate(sizeof(hkVector4f) * numQuads, 16));
+        self->pScrapTracks = static_cast<hkbGeneratorOutput::Tracks*>(pHeap->Allocate(sizeof(hkVector4f) * numQuads, 16));
     } else {
-        self->pTracks = static_cast<hkbGeneratorOutput::Tracks*>(pWorkingMemory);
-        self->bExternal = true;
+        self->pScrapTracks = static_cast<hkbGeneratorOutput::Tracks*>(pWorkingMemory);
+        self->bBorrowedMemory = true;
     }
-    hkbGeneratorOutputUtils::initTracks(inumTrackBytes, hkbGeneratorOutput::NUM_TRACKS, trackInfos.begin(), self->pTracks);
+    hkbGeneratorOutputUtils::initTracks(inumTrackBytes, hkbGeneratorOutput::NUM_TRACKS, trackInfos.begin(), self->pScrapTracks);
     return self;
 }

@@ -71,11 +71,11 @@ namespace fl {
 class Date {
 public:
   struct DateHolder {
-    double Entries[3], TimeInDay, Day;
+    double Entries[3], TimeInDay, TZA;
     DateHolder(double, double);
   };
   struct TimeHolder {
-    double Entries[4], Day, TimeInDay;
+    double Entries[4], Day, TZA;
     TimeHolder(double, double);
   };
   static size_t formatDateTimeString(char *, size_t, double, int, bool, bool,

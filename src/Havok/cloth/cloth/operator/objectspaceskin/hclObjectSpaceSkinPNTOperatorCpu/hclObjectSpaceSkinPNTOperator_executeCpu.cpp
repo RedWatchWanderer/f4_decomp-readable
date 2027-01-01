@@ -16,8 +16,8 @@ public:
     {
         if (m_end < m_capacity) {
             TimerCommand* timer = reinterpret_cast<TimerCommand*>(m_end);
-            timer->m_command = command;
-            timer->m_time = static_cast<unsigned int>(__rdtsc());
+            timer->m_commandAndMonitor = command;
+            timer->m_time0 = static_cast<unsigned int>(__rdtsc());
             m_end = reinterpret_cast<char*>(timer + 1);
         }
     }
@@ -25,8 +25,8 @@ public:
 private:
     struct TimerCommand
     {
-        const char* m_command;
-        unsigned int m_time;
+        const char* m_commandAndMonitor;
+        unsigned int m_time0;
         unsigned int m_time1;
     };
 

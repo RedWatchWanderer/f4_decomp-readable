@@ -109,11 +109,11 @@ public:
     bool IsHeld() const { return fValue != 0.0f && fHeldDownSecs != 0.0f; }
     bool IsUp() const { return fValue == 0.0f && !(0.0f > fHeldDownSecs); }
 
-    unsigned int eType;
+    unsigned int eDevice;
     char pad0C[0x18];
-    unsigned int uiHandled;
+    unsigned int eHandled;
     BSFixedString strUserEvent;
-    unsigned int uiIDCode;
+    unsigned int iIDCode;
     char pad34[4];
     float fValue;
     float fHeldDownSecs;
@@ -151,7 +151,7 @@ static inline Scaleform::GFx::Event* GetMouse(int t, unsigned int b, float d)
 inline Scaleform::GFx::Event* GFxConvertHandler::GetGFxKeyboardEvent(unsigned int auiCode, const ButtonEvent* apEvent)
 {
     if (auiCode == 0) {
-        BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->GetKeyCodeFromID(INPUT_DEVICE_KEYBOARD, apEvent->uiIDCode, auiCode);
+        BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->GetKeyCodeFromID(INPUT_DEVICE_KEYBOARD, apEvent->iIDCode, auiCode);
         if (auiCode == 0)
             return 0;
     }
@@ -178,19 +178,19 @@ void GFxConvertHandler::HandleEvent(const ButtonEvent* apEvent)
     AutoMemContext kContext(0x42);
     Scaleform::GFx::Event* pEvent = 0;
 
-    if (apEvent->eType == 1 && !BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
+    if (apEvent->eDevice == 1 && !BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
         if (apEvent->IsDown()) {
-            unsigned int uiButton = apEvent->uiIDCode;
+            unsigned int uiButton = apEvent->iIDCode;
             if (uiButton - 1 <= 1) {
                 pEvent = GetMouse(2, uiButton, 0.0f);
             } else if ((uiButton - 0x800 & 0xfffffeff) == 0) {
                 float fDelta = uiButton == 0x800 ? 1.0f : -1.0f;
                 pEvent = GetMouse(4, 0, fDelta);
             }
-        } else if (apEvent->IsUp() && apEvent->uiIDCode - 1 <= 1) {
-            pEvent = GetMouse(3, apEvent->uiIDCode, 0.0f);
+        } else if (apEvent->IsUp() && apEvent->iIDCode - 1 <= 1) {
+            pEvent = GetMouse(3, apEvent->iIDCode, 0.0f);
         }
-    } else if ((apEvent->eType == 0 && (!BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) || BSTSingletonSDMBase_pinstanceS_ControlMap->ucTextEntryCount > 0)) || apEvent->eType == 2) {
+    } else if ((apEvent->eDevice == 0 && (!BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) || BSTSingletonSDMBase_pinstanceS_ControlMap->ucTextEntryCount > 0)) || apEvent->eDevice == 2) {
         unsigned int uiCode = 0;
         if (apEvent->QUserEvent() == BSShaderDataEmptyPath()) {
         } else if (apEvent->QUserEvent() == UserEvents::QAccept() || apEvent->QUserEvent() == UserEvents::QLand()) {
@@ -215,7 +215,7 @@ void GFxConvertHandler::HandleEvent(const ButtonEvent* apEvent)
             uiCode = 0x27;
         }
 
-        if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuCount > 0 && apEvent->eType == 0 && !(apEvent->strUserEvent == BSFixedString::QEmptyString()) && !(BSTSingletonSDMBase_pinstanceS_ControlMap->ucTextEntryCount > 0)) {
+        if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuCount > 0 && apEvent->eDevice == 0 && !(apEvent->strUserEvent == BSFixedString::QEmptyString()) && !(BSTSingletonSDMBase_pinstanceS_ControlMap->ucTextEntryCount > 0)) {
             if (apEvent->strUserEvent == UserEvents::QForward())
                 uiCode = 0x26;
             else if (apEvent->strUserEvent == UserEvents::QBack())
@@ -236,7 +236,7 @@ void GFxConvertHandler::HandleEvent(const ButtonEvent* apEvent)
     }
     if (pEvent)
         BSUIScaleformData::SendUIScaleformEvent(InterfaceStrings::QTopMenu(), pEvent);
-    const_cast<ButtonEvent*>(apEvent)->uiHandled = 1;
+    const_cast<ButtonEvent*>(apEvent)->eHandled = 1;
 }
 }   // namespace ns_GFxConvertHandler_HandleEvent_ButtonEvent
 
@@ -662,14 +662,14 @@ public:
     virtual void HasIDCode();
     virtual const BSFixedString* QUserEvent() const;
 
-    unsigned int device;            // 0x08
+    unsigned int eDevice;            // 0x08
     unsigned int _DeviceID;             // 0x0C
     void* unk10;                    // 0x10
     InputEvent* pNext;                    // 0x18
     unsigned int uiTimeCode;             // 0x20
     unsigned int eHandled;             // 0x24
     void* strUserEvent_pData;                    // 0x28
-    unsigned int id;                // 0x30
+    unsigned int iIDCode;                // 0x30
     unsigned int unk34;             // 0x34
 };
 

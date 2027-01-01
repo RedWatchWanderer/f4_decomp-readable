@@ -17,9 +17,9 @@ extern "C" void hclConstraintSet_ctor_hclConstraintSetType(void* self, uint32_t 
 struct hclCompressibleLinkConstraintSet {
     void* m_pVTable;              // +0x00
     uint8_t m_pad08[0x18];
-    void* m_pField20;             // +0x20
-    uint32_t m_uField28;          // +0x28
-    volatile uint32_t m_uField2c; // +0x2c
+    void* m_links_m_data;             // +0x20
+    uint32_t m_links_m_size;          // +0x28
+    volatile uint32_t m_links_m_capacityAndFlags; // +0x2c
 };
 
 // Initialises the constraint set.  src: RTTI (hclCompressibleLinkConstraintSet)
@@ -27,9 +27,9 @@ hclCompressibleLinkConstraintSet* hclCompressibleLinkConstraintSet_ctor(hclCompr
 {
     hclConstraintSet_ctor_hclConstraintSetType(self, HCL_CONSTRAINTSET_COMPRESSIBLE_LINK);
     self->m_pVTable = hclCompressibleLinkConstraintSet_vftable;
-    self->m_uField2c = 0x80000000;
-    self->m_pField20 = 0;
-    self->m_uField28 = 0;
+    self->m_links_m_capacityAndFlags = 0x80000000;
+    self->m_links_m_data = 0;
+    self->m_links_m_size = 0;
     return self;
 }
 }   // namespace ns_hclCompressibleLinkConstraintSet_ctor

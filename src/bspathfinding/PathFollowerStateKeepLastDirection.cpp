@@ -111,9 +111,9 @@ struct PathFollowerStateKeepLastDirectionView {
     float y;          // 14
     float z;          // 18
     uint8_t unk1C[4];
-    float unk20;      // 20
+    float fLastSpeed;      // 20
     uint8_t unk24[4];
-    void* target;     // 28
+    void* pCheckEndReachedFunctor;     // 28
 };
 
 // src: RTTI (slot 2 of PathFollowerStateKeepLastDirection's vtable); the function's name is not known. Saves the
@@ -123,8 +123,8 @@ void PathFollowerStateKeepLastDirection_SaveGame(PathFollowerStateKeepLastDirect
     arStream->WriteFloat(state->x);
     arStream->WriteFloat(state->y);
     arStream->WriteFloat(state->z);
-    arStream->WriteFloat(state->unk20);
-    uint32_t uifunctorIndex = arFunctorMapper->GetID(state->target);
+    arStream->WriteFloat(state->fLastSpeed);
+    uint32_t uifunctorIndex = arFunctorMapper->GetID(state->pCheckEndReachedFunctor);
     arStream->WriteUInt32(uifunctorIndex);
 }
 

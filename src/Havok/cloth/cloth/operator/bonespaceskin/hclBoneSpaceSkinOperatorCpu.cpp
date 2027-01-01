@@ -24,12 +24,12 @@ struct hkStringPtr {
 
 struct hclOperator {
     virtual void Dummy() {}
-    uint32_t m_memSizeAndFlags;
+    uint32_t m_memSizeAndRefCount;
     uint32_t m_pad;
     hkStringPtr m_name;
     int m_type;
 
-    hclOperator(int type) : m_memSizeAndFlags(0xffff0001), m_name(0), m_type(type) {
+    hclOperator(int type) : m_memSizeAndRefCount(0xffff0001), m_name(0), m_type(type) {
         ((void**)this)[0] = &hclOperator_vftable;
     }
 };

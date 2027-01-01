@@ -114,11 +114,11 @@ public:
     bool GetStateFunction(const BSFixedString& stateName, const BSFixedString& functionName,
                           BSTSmartPointer<class IFunction>& function, bool searchParents) const;
 
-    ObjectTypeInfo* GetParent() const { return spParent.pPtr; }
+    ObjectTypeInfo* GetParent() const { return pParentTypeInfo.pPtr; }
 
     long uiRefCount;                              // 0x08
     BSFixedString sName;                          // 0x10
-    BSTSmartPointer<ObjectTypeInfo> spParent;     // 0x18
+    BSTSmartPointer<ObjectTypeInfo> pParentTypeInfo;     // 0x18
 };
 
 class TypeInfo {
@@ -247,13 +247,13 @@ extern BSFixedString sEmptyStateNameC_BGSGameScriptCustomEventHandler;   // sEmp
 struct lambda_b16fa4520795ed57f0ded420c2daaa9d {
     unsigned int operator()(const BSTSmartPointer<Object>& apTargetObj) const;
 
-    BSTSmartPointer<ObjectTypeInfo>& spFoundType;      // 0x00
-    const BSFixedString& sEventName;                   // 0x08
-    BSFixedString& sFunctionName;                      // 0x10
-    IVirtualMachine& rVM;                              // 0x18
-    const BSTSmartPointer<Object>& spSender;           // 0x20
-    BSTSmartPointer<Object>& spCastedSender;           // 0x28
-    BSScrapArray<Variable>& rArguments;                // 0x30
+    BSTSmartPointer<ObjectTypeInfo>& prootType;      // 0x00
+    const BSFixedString& asEventName;                   // 0x08
+    BSFixedString& sfullEventName;                      // 0x10
+    IVirtualMachine& arVM;                              // 0x18
+    const BSTSmartPointer<Object>& apEventSource;           // 0x20
+    BSTSmartPointer<Object>& pcastedEventSource;           // 0x28
+    BSScrapArray<Variable>& aArgsA;                // 0x30
 };
 
 enum { kContinue = 1 };
@@ -313,16 +313,16 @@ unsigned int lambda_b16fa4520795ed57f0ded420c2daaa9d::operator()(const BSTSmartP
 {
     if (TraceEnabled() && static_cast<bool>(BSTSmartPointer<Object>(apTargetObj))) {
     }
-    if (!this->spFoundType) {
-        BSFixedString& sfunctionName = this->sFunctionName;
+    if (!this->prootType) {
+        BSFixedString& sfunctionName = this->sfullEventName;
         BSString1024 sname;
-        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&sname, "::remote_%s", BSFixedString_QString(&this->sEventName));
+        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&sname, "::remote_%s", BSFixedString_QString(&this->asEventName));
         BSFixedString_operator_shl(&sfunctionName, sname.QString());
 
         BSTSmartPointer<ObjectTypeInfo> ptype(apTargetObj->spType);
         BSTSmartPointer<IFunction> pfunction;
-        while (ptype && !this->spFoundType) {
-            if (ptype->GetStateFunction(sEmptyStateNameC_BGSGameScriptCustomEventHandler, this->sFunctionName, pfunction, true) && pfunction
+        while (ptype && !this->prootType) {
+            if (ptype->GetStateFunction(sEmptyStateNameC_BGSGameScriptCustomEventHandler, this->sfullEventName, pfunction, true) && pfunction
                 && pfunction->GetParamCount() >= 1) {
                 BSFixedString sparamName;
                 BSFixedString_ctor(&sparamName);
@@ -331,10 +331,10 @@ unsigned int lambda_b16fa4520795ed57f0ded420c2daaa9d::operator()(const BSTSmartP
                     pfunction->GetParam(0, sparamName, paramType);
                     BSTSmartPointer<ObjectTypeInfo> ppotentialType(paramType.GetObjectTypeInfo());
                     BSTSmartPointer<Object> pcastedObject;
-                    if (ppotentialType && this->rVM.CastObject(this->spSender, ppotentialType, pcastedObject)
+                    if (ppotentialType && this->arVM.CastObject(this->apEventSource, ppotentialType, pcastedObject)
                         && pcastedObject) {
-                        this->spFoundType = ppotentialType;
-                        BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(&this->spCastedSender, &pcastedObject);
+                        this->prootType = ppotentialType;
+                        BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(&this->pcastedEventSource, &pcastedObject);
                     }
                 }
                 BSFixedString_dtor(&sparamName);
@@ -343,18 +343,18 @@ unsigned int lambda_b16fa4520795ed57f0ded420c2daaa9d::operator()(const BSTSmartP
         }
     }
 
-    if (this->spFoundType) {
-        BSTSmartPointer<Object>& spCastedSender = this->spCastedSender;
-        BSTSmartPointer<ObjectTypeInfo>& spFoundType = this->spFoundType;
-        BSScrapArray<Variable>& rArguments = this->rArguments;
-        IVirtualMachine& rVM = this->rVM;
+    if (this->prootType) {
+        BSTSmartPointer<Object>& spCastedSender = this->pcastedEventSource;
+        BSTSmartPointer<ObjectTypeInfo>& spFoundType = this->prootType;
+        BSScrapArray<Variable>& rArguments = this->aArgsA;
+        IVirtualMachine& rVM = this->arVM;
         SetArgumentsLambda lambda = { spCastedSender, spFoundType, rArguments, rVM };
         SetArgumentsCallable::Allocator allocator = BSTThreadScrapSTLAllocator<void>();
         void* pmemory = allocator.allocate(1);
         ArgumentFunction setArguments(reinterpret_cast<ArgumentCallableBase*>(
             ::new (pmemory) SetArgumentsCallable(lambda, allocator)));
         BSTSmartPointer<IStackCallbackFunctor> callback;
-        this->rVM.DispatchMethodCall(apTargetObj, this->sFunctionName, setArguments, callback);
+        this->arVM.DispatchMethodCall(apTargetObj, this->sfullEventName, setArguments, callback);
     }
     return kContinue;
 }

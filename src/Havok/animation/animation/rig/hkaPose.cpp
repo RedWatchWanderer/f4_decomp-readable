@@ -700,7 +700,7 @@ namespace ns_hkaPose_accessUnsyncedPoseLocalSpace {
 struct hkaSkeleton
 {
     char unk00[0x30];
-    int count;
+    int m_bones_m_size;
 };
 
 struct hkaPose
@@ -716,7 +716,7 @@ struct hkaPose
 
 hkaPose*hkaPose::accessUnsyncedPoseLocalSpace()
 {
-    int count = inner->count;
+    int count = inner->m_bones_m_size;
     for (int i = 0; i < count; ++i)
         items[i] = 2;
     flag38 = 0;
@@ -739,7 +739,7 @@ public:
 class hkaSkeleton {
 public:
     uint8_t pad00[0x30];
-    int m_numBones;
+    int m_bones_m_size;
 };
 
 class hkaPose {
@@ -756,7 +756,7 @@ public:
 
 // src: PC_PDB_2019 0x1418bd7f0
 hkArray<hkQsTransformf, hkContainerHeapAllocator>& hkaPose::accessUnsyncedPoseModelSpace() {
-    int numBones = m_skeleton->m_numBones;
+    int numBones = m_skeleton->m_bones_m_size;
     for (int i = 0; i < numBones; ++i) {
         m_boneFlags.m_data[i] = 1;
     }
@@ -955,7 +955,7 @@ class hkaSkeleton
 {
 public:
     void* m_vtable;                             // 0x00
-    int m_referenceCount;                       // 0x08
+    int m_memSizeAndRefCount;                       // 0x08
     int m_pad0c;                                // 0x0c
     const char* m_name;                         // 0x10
     hkArray<short> m_parentIndices;             // 0x18
@@ -1003,19 +1003,19 @@ extern char hkContainerHeapAllocator_s_alloc[];
 
 struct hkaSkeleton {
     char pad00[0x30];
-    int32_t numBones;
+    int32_t m_bones_m_size;
     char pad34[0x2c];
-    int32_t numFloats;
+    int32_t m_floatSlots_m_size;
 };
 
 class hkaPose {
 public:
-    const hkaSkeleton* skeleton;
-    hkArrayBase<hkQsTransformf> modelPose;
-    hkArrayBase<hkQsTransformf> localPose;
-    hkArrayBase<uint32_t> boneFlags;
+    const hkaSkeleton* m_skeleton;
+    hkArrayBase<hkQsTransformf> m_localPose;
+    hkArrayBase<hkQsTransformf> m_modelPose;
+    hkArrayBase<uint32_t> m_boneFlags;
     char pad38[0x08];
-    hkArrayBase<float> floatSlotValues;
+    hkArrayBase<float> m_floatSlotValues;
 
     void setPoseLocalSpace(const hkArrayBase<hkQsTransformf>& pose);
     void setPoseModelSpace(const hkArrayBase<hkQsTransformf>& pose);
@@ -1023,10 +1023,10 @@ public:
 
 extern "C" void hkaPose_init(hkaPose* self, int32_t space, void*, const hkArrayBase<hkQsTransformf>& pose) {
     hkMemoryAllocator& alloc = *reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
-    int32_t numBones = self->skeleton->numBones;
-    self->localPose._setSize(alloc, numBones);
-    self->modelPose._setSize(alloc, numBones);
-    self->boneFlags._setSize(alloc, numBones);
+    int32_t numBones = self->m_skeleton->m_bones_m_size;
+    self->m_modelPose._setSize(alloc, numBones);
+    self->m_localPose._setSize(alloc, numBones);
+    self->m_boneFlags._setSize(alloc, numBones);
 
     if (space == 1) {
         self->setPoseLocalSpace(pose);
@@ -1034,10 +1034,10 @@ extern "C" void hkaPose_init(hkaPose* self, int32_t space, void*, const hkArrayB
         self->setPoseModelSpace(pose);
     }
 
-    int32_t numFloats = self->skeleton->numFloats;
+    int32_t numFloats = self->m_skeleton->m_floatSlots_m_size;
     int32_t rounded = (numFloats + 3) & ~3;
-    self->floatSlotValues._reserveExactly(alloc, rounded);
-    self->floatSlotValues._setSize(alloc, self->skeleton->numFloats, 0.0f);
+    self->m_floatSlotValues._reserveExactly(alloc, rounded);
+    self->m_floatSlotValues._setSize(alloc, self->m_skeleton->m_floatSlots_m_size, 0.0f);
 }
 }   // namespace ns_hkaPose_init
 
@@ -1162,13 +1162,13 @@ struct Flags {
     uint32_t unk04;
     uint32_t unk08;
     uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
+    uint32_t m_localPose_m_size;
+    uint32_t m_localPose_m_capacityAndFlags;
     uint32_t unk18;
     uint32_t unk1c;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t* flags;
+    uint32_t m_modelPose_m_size;
+    uint32_t m_modelPose_m_capacityAndFlags;
+    uint32_t* m_boneFlags_m_data;
     uint8_t unk30;
     uint8_t unk31;
     uint8_t unk32;
@@ -1177,56 +1177,56 @@ struct Flags {
     uint8_t unk35;
     uint8_t unk36;
     uint8_t unk37;
-    uint8_t flag38;
-    uint8_t flag39;
+    uint8_t m_modelInSync;
+    uint8_t m_localInSync;
 };
 
 struct Header {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_name;
+    uint64_t m_parentIndices_m_data;
     uint64_t unk20;
-    uint64_t unk28;
-    int32_t count30;
+    uint64_t m_bones_m_data;
+    int32_t m_bones_m_size;
 };
 
 struct Result {
-    uint8_t value;
+    uint8_t m_bool;
 };
 
 Result* hkaPose_checkPoseValidity(Flags* obj, Result* result)
 {
     Header* header = *(Header**)obj;
-    int32_t count = header->count30;
+    int32_t count = header->m_bones_m_size;
 
     for (int32_t i = 0; i < count; ++i) {
-        uint32_t f = obj->flags[i];
+        uint32_t f = obj->m_boneFlags_m_data[i];
         if ((f & 1) && (f & 2)) {
-            result->value = 0;
+            result->m_bool = 0;
             return result;
         }
     }
 
-    if (obj->flag39) {
+    if (obj->m_localInSync) {
         for (int32_t i = 0; i < count; ++i) {
-            if (obj->flags[i] & 1) {
-                result->value = 0;
+            if (obj->m_boneFlags_m_data[i] & 1) {
+                result->m_bool = 0;
                 return result;
             }
         }
     }
 
-    if (obj->flag38) {
+    if (obj->m_modelInSync) {
         for (int32_t i = 0; i < count; ++i) {
-            if (obj->flags[i] & 2) {
-                result->value = 0;
+            if (obj->m_boneFlags_m_data[i] & 2) {
+                result->m_bool = 0;
                 return result;
             }
         }
     }
 
-    result->value = 1;
+    result->m_bool = 1;
     return result;
 }
 

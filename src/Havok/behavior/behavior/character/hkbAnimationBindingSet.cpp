@@ -254,7 +254,7 @@ struct Trigger;
 struct Trigger
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* m_eventId_m_payload; // +0x10
 };
 
 void operator_delete_BGSAIWorldLocation(Trigger*);
@@ -280,11 +280,11 @@ static inline void HkRemoveReference(void* p)
 
 Trigger* hkbAnimationBindingWithTriggers_Trigger_scalar_deleting_dtor(Trigger* apArg1, int apArg2)
 {
-    if (apArg1->m10 != 0)
+    if (apArg1->m_eventId_m_payload != 0)
     {
-        HkRemoveReference(apArg1->m10);
+        HkRemoveReference(apArg1->m_eventId_m_payload);
     }
-    apArg1->m10 = 0;
+    apArg1->m_eventId_m_payload = 0;
     if ((apArg2 & 1) != 0)
     {
         operator_delete_BGSAIWorldLocation(apArg1);
@@ -447,7 +447,7 @@ public:
     struct Trigger
     {
         float            m_time;
-        hkbEventProperty m_event;
+        hkbEventProperty m_eventId;
     };
 };
 

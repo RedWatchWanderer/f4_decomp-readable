@@ -78,22 +78,22 @@ public:
 };
 }
 
-struct Object_2ed980 : public Scaleform::RefCountImplCore
+struct Scaleform_GFx_AS3_AbcDataBuffer : public Scaleform::RefCountImplCore
 {
     unsigned char m10;
     uint8_t pad11[0x7];
-    int m18;
-    unsigned char m1c;
+    int DataSize;
+    unsigned char Flags;
     uint8_t pad1d[0x3];
     unsigned char m20;
-    Object_2ed980(void* apArg2, int apArg3, int apArg4);
+    Scaleform_GFx_AS3_AbcDataBuffer(void* apArg2, int apArg3, int apArg4);
 };
-Object_2ed980::Object_2ed980(void* name, int flags, int dataSize)
+Scaleform_GFx_AS3_AbcDataBuffer::Scaleform_GFx_AS3_AbcDataBuffer(void* name, int flags, int dataSize)
 {
         *(void***)this = Scaleform_GFx_AS3_AbcDataBuffer_vftable;
         Scaleform_String_ctor_SF_String(&m10, name, flags, dataSize);
-        m18 = dataSize;
-        m1c = (unsigned char)flags;
+        DataSize = dataSize;
+        Flags = (unsigned char)flags;
         Scaleform_StringLH_ctor_SF_String(&m20);
 }
 }   // namespace ns_Scaleform_GFx_AS3_AbcDataBuffer_ctor
@@ -107,8 +107,8 @@ class InteractiveObject;
 class MovieDefImpl;
 class ResourceId {
 public:
-  unsigned id;
-  ResourceId(const ResourceId &other) : id(other.id) {}
+  unsigned Id;
+  ResourceId(const ResourceId &other) : Id(other.Id) {}
 };
 struct DefinitionMethods {
   void *resourceMethods[4];
@@ -119,8 +119,8 @@ public:
   DefinitionMethods *methods;
 };
 struct CharacterCreateInfo {
-  CharacterDef *definition;
-  MovieDefImpl *binding;
+  CharacterDef *pCharDef;
+  MovieDefImpl *pBindDefImpl;
 };
 struct Heap;
 struct HeapMethods {
@@ -133,9 +133,9 @@ struct Heap {
 };
 struct Movie {
   char state[0x18];
-  ASMovieRootBase *root;
+  ASMovieRootBase *pASMovieRoot;
   char movieState[0x20];
-  Heap *heap;
+  Heap *pHeap;
 };
 class TimelineDef : public CharacterDef {};
 class Sprite {
@@ -211,59 +211,59 @@ using namespace Scaleform::GFx::AS3;
 void *Scaleform_GFx_AS3Support_CreateCharacterInstance(void *, Movie *proot, const CharacterCreateInfo &ccinfo,
                     InteractiveObject *pparent, ResourceId rid, int type) {
   if (!type)
-    type = ccinfo.definition->methods->getType(ccinfo.definition);
+    type = ccinfo.pCharDef->methods->getType(ccinfo.pCharDef);
   switch (type) {
   case 1:
-    return new (proot->heap->allocate(sizeof(ShapeObject)))
-        ShapeObject(ccinfo.definition, proot->root, pparent, rid);
+    return new (proot->pHeap->allocate(sizeof(ShapeObject)))
+        ShapeObject(ccinfo.pCharDef, proot->pASMovieRoot, pparent, rid);
   case 3: {
     char *storage = static_cast<char *>(
-        proot->heap->allocate(sizeof(Sprite) + sizeof(AvmMovieClip)));
+        proot->pHeap->allocate(sizeof(Sprite) + sizeof(AvmMovieClip)));
     Sprite *display =
-        new (storage) Sprite(static_cast<TimelineDef *>(ccinfo.definition),
-                             ccinfo.binding, proot->root, pparent, rid, false);
+        new (storage) Sprite(static_cast<TimelineDef *>(ccinfo.pCharDef),
+                             ccinfo.pBindDefImpl, proot->pASMovieRoot, pparent, rid, false);
     new (storage + sizeof(Sprite)) AvmMovieClip(display);
     return display;
   }
   case 9: {
     char *storage = static_cast<char *>(
-        proot->heap->allocate(sizeof(Sprite) + sizeof(AvmSprite)));
+        proot->pHeap->allocate(sizeof(Sprite) + sizeof(AvmSprite)));
     Sprite *display =
-        new (storage) Sprite(static_cast<TimelineDef *>(ccinfo.definition),
-                             ccinfo.binding, proot->root, pparent, rid, false);
+        new (storage) Sprite(static_cast<TimelineDef *>(ccinfo.pCharDef),
+                             ccinfo.pBindDefImpl, proot->pASMovieRoot, pparent, rid, false);
     new (storage + sizeof(Sprite)) AvmSprite(display);
     return display;
   }
   case 6: {
     char *storage = static_cast<char *>(
-        proot->heap->allocate(sizeof(Button) + sizeof(AvmButton)));
+        proot->pHeap->allocate(sizeof(Button) + sizeof(AvmButton)));
     Button *display =
-        new (storage) Button(static_cast<ButtonDef *>(ccinfo.definition),
-                             ccinfo.binding, proot->root, pparent, rid);
+        new (storage) Button(static_cast<ButtonDef *>(ccinfo.pCharDef),
+                             ccinfo.pBindDefImpl, proot->pASMovieRoot, pparent, rid);
     new (storage + sizeof(Button)) AvmButton(display);
     return display;
   }
   case 4: {
     char *storage = static_cast<char *>(
-        proot->heap->allocate(sizeof(TextField) + sizeof(AvmTextField)));
+        proot->pHeap->allocate(sizeof(TextField) + sizeof(AvmTextField)));
     TextField *display =
-        new (storage) TextField(static_cast<TextFieldDef *>(ccinfo.definition),
-                                ccinfo.binding, proot->root, pparent, rid);
+        new (storage) TextField(static_cast<TextFieldDef *>(ccinfo.pCharDef),
+                                ccinfo.pBindDefImpl, proot->pASMovieRoot, pparent, rid);
     new (storage + sizeof(TextField)) AvmTextField(display);
     return display;
   }
   case 5: {
-    char *storage = static_cast<char *>(proot->heap->allocate(
+    char *storage = static_cast<char *>(proot->pHeap->allocate(
         sizeof(StaticTextCharacter) + sizeof(AvmStaticText)));
     StaticTextCharacter *display = new (storage)
-        StaticTextCharacter(static_cast<StaticTextDef *>(ccinfo.definition),
-                            ccinfo.binding, proot->root, pparent, rid);
+        StaticTextCharacter(static_cast<StaticTextDef *>(ccinfo.pCharDef),
+                            ccinfo.pBindDefImpl, proot->pASMovieRoot, pparent, rid);
     new (storage + sizeof(StaticTextCharacter)) AvmStaticText(display);
     return display;
   }
   case 8:
-    return new (proot->heap->allocate(sizeof(AvmBitmap)))
-        AvmBitmap(proot->root, ccinfo, pparent, rid);
+    return new (proot->pHeap->allocate(sizeof(AvmBitmap)))
+        AvmBitmap(proot->pASMovieRoot, ccinfo, pparent, rid);
   default:
     return 0;
   }
@@ -357,7 +357,7 @@ public:
     public:
         virtual bool OnExceedLimit(MemoryHeap*, size_t);
         virtual void OnFreeSegment(MemoryHeap*, size_t);
-        MemoryContextImpl* Context;
+        MemoryContextImpl* MemContext;
         size_t UserLevelLimit, LastCollectionFootprint, CurrentLimit;
         float HeapLimitMultiplier;
         HeapLimit() : UserLevelLimit(0),
@@ -365,11 +365,11 @@ public:
     };
     virtual ~MemoryContextImpl();
     MemoryHeap* Heap;
-    Ptr<ASStringManager> StringManager;
-    Ptr<ASRefCountCollector> Collector;
+    Ptr<ASStringManager> StringMgr;
+    Ptr<ASRefCountCollector> ASGC;
     Ptr<RefCountVImpl> TextAllocator;
-    HeapLimit Limiter;
-    MemoryContextImpl() : Heap(0) { Limiter.Context = this; }
+    HeapLimit LimHandler;
+    MemoryContextImpl() : Heap(0) { LimHandler.MemContext = this; }
 };
 }
 struct AS3Support {
@@ -391,13 +391,13 @@ MemoryContext* AS3Support::CreateMemoryContext(const char* heapName, const Memor
     heap->AssignToCurrentThread();
     AS3::MemoryContextImpl* context = new (heap) AS3::MemoryContextImpl;
     context->Heap = heap;
-    context->Collector = *new (heap) AS3::ASRefCountCollector;
-    context->Collector->SetParams(memParams.FramesBetweenCollections, memParams.MaxCollectionRoots,
+    context->ASGC = *new (heap) AS3::ASRefCountCollector;
+    context->ASGC->SetParams(memParams.FramesBetweenCollections, memParams.MaxCollectionRoots,
         memParams.RunsToUpgradeGen, memParams.RunsToCollectYoung, memParams.RunsToCollectOld);
-    context->StringManager = *new (heap) ASStringManager(heap);
-    context->Limiter.UserLevelLimit = memParams.Desc.Limit;
-    context->Limiter.HeapLimitMultiplier = memParams.HeapLimitMultiplier;
-    heap->SetLimitHandler(&context->Limiter);
+    context->StringMgr = *new (heap) ASStringManager(heap);
+    context->LimHandler.UserLevelLimit = memParams.Desc.Limit;
+    context->LimHandler.HeapLimitMultiplier = memParams.HeapLimitMultiplier;
+    heap->SetLimitHandler(&context->LimHandler);
     heap->ReleaseOnFree(context);
     return context;
 }
@@ -472,13 +472,13 @@ public:
 struct MovieImplHolder
 {
     char pad00[0x10];
-    char* pMovie;                                   // 0x10
+    char* pMovieImpl;                                   // 0x10
 };
 
 struct RootHolder
 {
     char pad00[0x20];
-    MovieImplHolder* pHolder;                       // 0x20
+    MovieImplHolder* pASRoot;                       // 0x20
 };
 
 namespace AS3 {
@@ -520,11 +520,11 @@ void DoAbc::Execute(DisplayObjContainer* m)
     AbcDataBuffer* abc = pAbc;
     if (!avm->GetAS3Root()->ExecuteAbc(abc, m))
     {
-        Log* log = ((StateBag*)(avm->pDispObj->pHolder->pMovie + 0x10))->GetLog();
+        Log* log = ((StateBag*)(avm->pDispObj->pASRoot->pMovieImpl + 0x10))->GetLog();
         if (log)
         {
             NamedObject* obj = m->GetResourceMovieDef();
-            ((StateBag*)(avm->pDispObj->pHolder->pMovie + 0x10))->GetLog()->LogError("Can't execute ABC from %s", obj->GetFileURL());
+            ((StateBag*)(avm->pDispObj->pASRoot->pMovieImpl + 0x10))->GetLog()->LogError("Can't execute ABC from %s", obj->GetFileURL());
         }
     }
 }

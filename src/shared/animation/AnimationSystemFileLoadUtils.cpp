@@ -41,7 +41,7 @@ struct Asset
 
 struct AssetRegistry
 {
-    void* registryState;
+    void* pRootLocation;
 };
 
 struct AssetManager
@@ -75,7 +75,7 @@ struct AnimationTaskData;
 struct TESObjectREFR
 {
     unsigned char formState[0x28];
-    volatile long references;
+    volatile long m_uiRefCount;
     unsigned char referenceState[0x1c];
     const void* animationDispatch;
 
@@ -87,18 +87,18 @@ struct TESObjectREFR
 
 struct ReferencePointer
 {
-    TESObjectREFR* reference;
+    TESObjectREFR* m_pObject;
 
-    ReferencePointer(const ReferencePointer& source) : reference(source.reference)
+    ReferencePointer(const ReferencePointer& source) : m_pObject(source.m_pObject)
     {
-        Attach(source.reference);
+        Attach(source.m_pObject);
     }
 
     void Attach(TESObjectREFR* object)
     {
         if (object)
-            _InterlockedIncrement(&object->references);
-        reference = object;
+            _InterlockedIncrement(&object->m_uiRefCount);
+        m_pObject = object;
     }
 };
 
@@ -114,7 +114,7 @@ struct QueuedReferenceAnimationTask
     unsigned char baseTaskState[0x58];
     const void* secondaryDispatch;
     unsigned char animationState[0x2b0];
-    ReferencePointer target;
+    ReferencePointer spRefrAnimToLoad;
 
     QueuedReferenceAnimationTask* AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_BSScrapArray(const ReferencePointer& reference,
                                                const AnimationTaskData* data, uint32_t flags);
@@ -126,9 +126,9 @@ QueuedReferenceAnimationTask* QueuedReferenceAnimationTask::AnimationSystemUtils
     IAnimationGraphManagerLoadingTask_ctor_BSScrapArray(this, arProjectFilenameA, aePriority);
     dispatch = AnimationSystemUtils_QueuedReferenceAnimationTask_vftable_QueuedFile;
     secondaryDispatch = AnimationSystemUtils_QueuedReferenceAnimationTask_vftable_BSResource;
-    target.ReferencePointer::ReferencePointer(aspRefrAnimToLoad);
+    spRefrAnimToLoad.ReferencePointer::ReferencePointer(aspRefrAnimToLoad);
 
-    TESObjectREFR* object = aspRefrAnimToLoad.reference;
+    TESObjectREFR* object = aspRefrAnimToLoad.m_pObject;
     if (object)
     {
         IAnimationGraphManagerHolder_ClearAnimationGraphManager(object->AnimationGraph());
@@ -142,7 +142,7 @@ QueuedReferenceAnimationTask* QueuedReferenceAnimationTask::AnimationSystemUtils
 // @f4 0x1407fe9f0  shared/animation/AnimationSystemFileLoadUtils.cpp:36
 namespace ns_AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint {
 struct QueuedReferenceAnimationTask;
-struct Object2;
+struct NiPointer_TESObjectREFR;
 struct TESObjectREFR;
 
 struct QueuedReferenceAnimationTask
@@ -151,12 +151,12 @@ struct QueuedReferenceAnimationTask
     uint8_t pad8[0x58];
     void* m60; // +0x60
     uint8_t pad68[0x2b0];
-    void* m318; // +0x318
+    void* spRefrAnimToLoad; // +0x318
 };
 
-struct Object2
+struct NiPointer_TESObjectREFR
 {
-    TESObjectREFR* m0; // +0x0
+    TESObjectREFR* m_pObject; // +0x0
 };
 
 struct TESObjectREFR
@@ -173,26 +173,26 @@ extern unsigned char AnimationSystemUtils_QueuedReferenceAnimationTask_vftable_B
 void IAnimationGraphManagerHolder_ClearAnimationGraphManager(void*);
 void IAnimationGraphManagerLoadingTask_ctor_uint(void*, void*, int, int);
 
-void* AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint(QueuedReferenceAnimationTask* apArg1, Object2* aspRefrAnimToLoad, void* apProjectFilenameA, unsigned int auiCount, int aePriority)
+void* AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint(QueuedReferenceAnimationTask* apArg1, NiPointer_TESObjectREFR* aspRefrAnimToLoad, void* apProjectFilenameA, unsigned int auiCount, int aePriority)
 {
     IAnimationGraphManagerLoadingTask_ctor_uint(apArg1, apProjectFilenameA, auiCount, aePriority);
     apArg1->m0 = AnimationSystemUtils_QueuedReferenceAnimationTask_vftable_QueuedFile;
     apArg1->m60 = AnimationSystemUtils_QueuedReferenceAnimationTask_vftable_BSResource;
-    apArg1->m318 = aspRefrAnimToLoad->m0;
-    void* value2 = aspRefrAnimToLoad->m0;
-    if (aspRefrAnimToLoad->m0 != 0)
+    apArg1->spRefrAnimToLoad = aspRefrAnimToLoad->m_pObject;
+    void* value2 = aspRefrAnimToLoad->m_pObject;
+    if (aspRefrAnimToLoad->m_pObject != 0)
     {
-        void* value = aspRefrAnimToLoad->m0;
-        _InterlockedIncrement((long*)&aspRefrAnimToLoad->m0->m_uiRefCount);
+        void* value = aspRefrAnimToLoad->m_pObject;
+        _InterlockedIncrement((long*)&aspRefrAnimToLoad->m_pObject->m_uiRefCount);
         value2 = value;
     }
-    apArg1->m318 = value2;
-    if (aspRefrAnimToLoad->m0 != 0)
+    apArg1->spRefrAnimToLoad = value2;
+    if (aspRefrAnimToLoad->m_pObject != 0)
     {
-        IAnimationGraphManagerHolder_ClearAnimationGraphManager(&aspRefrAnimToLoad->m0->m48);
+        IAnimationGraphManagerHolder_ClearAnimationGraphManager(&aspRefrAnimToLoad->m_pObject->m48);
         return apArg1;
     }
-    IAnimationGraphManagerHolder_ClearAnimationGraphManager(aspRefrAnimToLoad->m0);
+    IAnimationGraphManagerHolder_ClearAnimationGraphManager(aspRefrAnimToLoad->m_pObject);
     return apArg1;
 }
 }   // namespace ns_AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint
@@ -201,12 +201,12 @@ void* AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint(QueuedReferenc
 struct TargetObject
 {
     uint8_t unk00[0x318];
-    void* unk318;
+    void* spRefrAnimToLoad;
 };
 
 extern "C" void* AnimationSystemUtils_QueuedReferenceAnimationTask_GetGraphManagerToLoad(TargetObject* self)
 {
-    void* ptr = self->unk318;
+    void* ptr = self->spRefrAnimToLoad;
 
     if (ptr != nullptr)
     {
@@ -472,15 +472,15 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_a08261ca(Group* se
 
 // @f4 0x1407ff540  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_c9ed5910 {
-struct RefTarget {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    volatile uint32_t flags;
+struct BSResource_Entry {
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 struct Slot {
-    RefTarget* target;
+    BSResource_Entry* target;
     uint32_t field_08;
     uint32_t field_0c;
     uint32_t next;
@@ -508,7 +508,7 @@ struct SlotTable {
 };
 
 extern char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* owner, RefTarget* target);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* owner, BSResource_Entry* target);
 
 // Releases every used slot of the table in chain order and returns the remaining count.
 int BSQueuedResourceCollection_ProcessBusyHandles_lambda_c9ed5910(SlotTable* table)
@@ -517,16 +517,16 @@ int BSQueuedResourceCollection_ProcessBusyHandles_lambda_c9ed5910(SlotTable* tab
     uint32_t index = head;
     if (index != 0xffffffff) {
         do {
-            RefTarget* first = table->slots.at(index)->target;
+            BSResource_Entry* first = table->slots.at(index)->target;
             if (first) {
-                uint32_t firstKind = first->flags & 0x70000000;
+                uint32_t firstKind = first->Ctrl & 0x70000000;
                 if (firstKind == 0x10000000 || firstKind == 0x20000000) {
-                    RefTarget* target = table->slots.at(index)->target;
+                    BSResource_Entry* target = table->slots.at(index)->target;
                     char* owner = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-                    uint32_t kind = target->flags & 0x70000000;
+                    uint32_t kind = target->Ctrl & 0x70000000;
                     if (kind == 0x10000000 || kind == 0x20000000) {
                         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(owner + 0x100, target);
-                        target->flags;
+                        target->Ctrl;
                     }
                 }
             }
@@ -581,7 +581,7 @@ struct IAnimationGraphManagerLoadingTask_dtor_ {
 };
 
 struct QueuedReferenceAnimationTask : IAnimationGraphManagerLoadingTask_dtor_ {
-    AnimationTargetPtr target;
+    AnimationTargetPtr spRefrAnimToLoad;
 
     static void operator delete(void* memory)
     {

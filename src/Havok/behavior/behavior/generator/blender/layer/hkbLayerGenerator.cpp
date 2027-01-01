@@ -239,7 +239,7 @@ struct Tracks {
     int16_t m_poseOffset;   // 14
     const hkQsTransformf* getPose() const { return reinterpret_cast<const hkQsTransformf*>(reinterpret_cast<const char*>(this) + m_poseOffset); }
 };
-struct hkbGeneratorOutput { const Tracks* m_data; };
+struct hkbGeneratorOutput { const Tracks* m_tracks; };
 struct hkbCharacterSetup {
     uint64_t unk00;
     uint64_t unk08;
@@ -255,7 +255,7 @@ public:
     uint64_t unk18;
     uint64_t m_userData;
     uint64_t unk28;
-    const hkbGeneratorOutput* m_poseHolder;   // 30
+    const hkbGeneratorOutput* m_generatorOutput;   // 30
     uint64_t m_name_m_stringAndFlag;
     uint64_t m_ragdollDriver_m_pntr;
     uint64_t m_ragdollInterface_m_pntr;
@@ -284,7 +284,7 @@ public:
 // src: PC_PDB_2019 0x141eeaf70
 void hkbLayerGenerator::generate(const hkbContext& context, const hkbGeneratorOutput** activeChildrenOutput, hkbGeneratorOutput& output, float) const {
     const hkbCharacter* character = context.m_character;
-    hkbLayerGeneratorUtils::generateInternal(*this, *character->m_setup->m_animationSkeleton, *character->m_poseHolder->m_data->getPose(), activeChildrenOutput, output);
+    hkbLayerGeneratorUtils::generateInternal(*this, *character->m_setup->m_animationSkeleton, *character->m_generatorOutput->m_tracks->getPose(), activeChildrenOutput, output);
 }
 }   // namespace ns_hkbLayerGenerator_generate
 
@@ -585,23 +585,23 @@ namespace ns_hkArrayBase_hkbLayer_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkbLayer_ptr
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkbLayer_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkbLayer_reserve(hkArrayBase_hkbLayer_ptr* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -611,7 +611,7 @@ LocalHashSlot* hkArrayBase_hkbLayer_reserve(LocalHashTable* table, LocalHashSlot
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -654,15 +654,15 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 // @f4 0x141eec2e0  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_hkbLayer_reserveExactly {
 // src: placeholder name hkArrayBase_hkbLayer_reserveExactly (the real member is an hkArray method; shape and callee from local disassembly)
-struct hkResult { int res; hkResult(int r) : res(r) {} };
+struct hkResult { int m_enum; hkResult(int r) : m_enum(r) {} };
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
-struct hkArrayStub {
-    void *data; int size; int capacityAndFlags;
+struct hkArrayBase_hkbLayer_ptr {
+    void *m_data; int m_size; int m_capacityAndFlags;
     hkResult hkArrayBase_hkbLayer_reserveExactly(hkMemoryAllocator &allocator, int numElem);
 };
-hkResult hkArrayStub::hkArrayBase_hkbLayer_reserveExactly(hkMemoryAllocator &alloc, int n)
+hkResult hkArrayBase_hkbLayer_ptr::hkArrayBase_hkbLayer_reserveExactly(hkMemoryAllocator &alloc, int n)
 {
-    if ((capacityAndFlags & 0x3fffffff) < n)
+    if ((m_capacityAndFlags & 0x3fffffff) < n)
         return hkArrayUtil::_reserve(alloc, this, n, 8);
     return hkResult(0);
 }
@@ -673,27 +673,27 @@ namespace ns_hkArrayBase_hkbLayerGenerator_LayerInternalState_reserveExactly {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkbLayerGenerator_LayerInternalState
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkbLayerGenerator_LayerInternalState_reserveExactly(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkbLayerGenerator_LayerInternalState_reserveExactly(hkArrayBase_hkbLayerGenerator_LayerInternalState* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
         hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 0x10);
     else
-        slot->value = 0;
+        slot->m_enum = 0;
     return slot;
 }
 }   // namespace ns_hkArrayBase_hkbLayerGenerator_LayerInternalState_reserveExactly

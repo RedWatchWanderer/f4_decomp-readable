@@ -89,9 +89,9 @@ struct Node
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t rCamera;
     uint64_t unk20;
-    Transform* transform;
+    Transform* pCameraObject;
 };
 
 extern uint32_t NiQuaternion_IDENTITY;
@@ -103,7 +103,7 @@ void NiQuaternion_FromRotation(NiMatrix33* out, const Transform* transform);
 
 void IronSightsState_GetRotation(Node* node, NiMatrix33* arRotation)
 {
-    Transform* transform = node->transform;
+    Transform* transform = node->pCameraObject;
     if (transform != 0)
     {
         NiQuaternion_FromRotation(arRotation, (const Transform*)((uint8_t*)transform + 0x70));

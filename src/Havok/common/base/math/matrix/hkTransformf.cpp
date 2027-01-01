@@ -51,17 +51,17 @@ struct Vec4
 
 struct Bounds
 {
-    Vec4 unk00;
-    Vec4 unk10;
-    Vec4 unk20;
-    Vec4 unk30;
+    Vec4 m_rotation_m_col0;
+    Vec4 m_rotation_m_col1;
+    Vec4 m_rotation_m_col2;
+    Vec4 m_translation;
 };
 
 int hkTransformf_isApproximatelyEqualSimd(const Bounds* a, const Bounds* b, const Vec4* tolerance)
 {
-    __m128 d3 = _mm_sub_ps(*(const __m128*)&b->unk30, *(const __m128*)&a->unk30);
-    __m128 d2 = _mm_sub_ps(*(const __m128*)&b->unk20, *(const __m128*)&a->unk20);
-    __m128 d1 = _mm_sub_ps(*(const __m128*)&b->unk10, *(const __m128*)&a->unk10);
+    __m128 d3 = _mm_sub_ps(*(const __m128*)&b->m_translation, *(const __m128*)&a->m_translation);
+    __m128 d2 = _mm_sub_ps(*(const __m128*)&b->m_rotation_m_col2, *(const __m128*)&a->m_rotation_m_col2);
+    __m128 d1 = _mm_sub_ps(*(const __m128*)&b->m_rotation_m_col1, *(const __m128*)&a->m_rotation_m_col1);
 
     d3 = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(d3), 1), 1));
     d2 = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(d2), 1), 1));
@@ -69,7 +69,7 @@ int hkTransformf_isApproximatelyEqualSimd(const Bounds* a, const Bounds* b, cons
 
     __m128 m2 = _mm_max_ps(d2, d3);
 
-    __m128 d0 = _mm_sub_ps(*(const __m128*)&b->unk00, *(const __m128*)&a->unk00);
+    __m128 d0 = _mm_sub_ps(*(const __m128*)&b->m_rotation_m_col0, *(const __m128*)&a->m_rotation_m_col0);
     d0 = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(d0), 1), 1));
 
     __m128 m0 = _mm_max_ps(d0, d1);

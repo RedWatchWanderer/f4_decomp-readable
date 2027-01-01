@@ -85,8 +85,8 @@ public:
     uint64_t uiUnknown20;   // meaning unknown
     uint64_t uiUnknown28;   // meaning unknown
     uint64_t uiUnknown30;   // meaning unknown
-    uint64_t uiUnknown38;   // meaning unknown
-    uint64_t uiUnknown40;   // meaning unknown
+    uint64_t m_pkTarget;   // meaning unknown
+    uint64_t m_spNext;   // meaning unknown
 };
 
 // The controller found by its RTTI below (the RTTI object is the one NiControllerManager::GetRTTI returns).
@@ -115,7 +115,7 @@ namespace
 {
 struct EditorMarkerRemover
 {
-    NiPointer<NiObject> spUnknown;   // meaning unknown; taken from the controller manager
+    NiPointer<NiObject> spPalette;   // meaning unknown; taken from the controller manager
     NiPointer<NiNode> spRoot;
 
     EditorMarkerRemover(NiNode* apRoot) : spRoot(apRoot) {}
@@ -138,7 +138,7 @@ bool RemoveEditorMarkers(NiNode* apNode)
         NiControllerManager* pManager =
             static_cast<NiControllerManager*>(apNode->GetController(&NiControllerManager_ms_RTTI));
         if (pManager)
-            removeVisitor.spUnknown = pManager->spUnknownC0.m_pObject;
+            removeVisitor.spPalette = pManager->spUnknownC0.m_pObject;
         BSVisit_TraverseScenegraphAVObjects_EditorMarkerRemover(removeVisitor.spRoot, removeVisitor);
         if (!bLoadMarkers_uValue_str)
             pFlags->m_iValue &= ~0x20u;
@@ -152,7 +152,7 @@ bool RemoveEditorMarkers(NiNode* apNode)
 namespace ns_AddAlphaProperties {
 // src: FNV recursive scene-child traversal reference. FO4 virtual slots, property creation/flagging and node child storage recovered independently.
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
-struct Ctor_NiAlphaProperty_ctor{void* field0;void* field8;void* field10;void* field18;void* field20;unsigned short flags,field2a;unsigned field2c;Ctor_NiAlphaProperty_ctor();};struct NiAVObject;struct Node{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;NiAVObject** children;unsigned short capacity,count;};struct Geometry{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;Ctor_NiAlphaProperty_ctor* property;};struct NiAVObject{virtual void v0();virtual void DeleteThis();virtual void GetRTTI();virtual void v3();virtual Node* IsNode();virtual void IsSwitchNode();virtual void IsFadeNode();virtual void IsMultiBoundNode();virtual Geometry* IsGeometry();virtual void IsTriStrips();virtual void IsTriShape();virtual void IsDynamicTriShape();virtual void IsSegmentedTriShape();virtual void IsSubIndexTriShape();virtual void IsNiGeometry();virtual void IsNiTriBasedGeom();virtual void IsNiTriShape();virtual void IsParticlesGeom();virtual void IsParticleSystem();virtual void IsLinesGeom();virtual void IsLight();virtual void IsBhkNiCollisionObject();virtual void IsBhkBlendCollisionObject();virtual void IsBhkRigidBody();virtual void IsBhkLimitedHingeConstraint();virtual void IsbhkNPCollisionObject();virtual void CreateClone();virtual void LoadBinary();virtual void LinkObject();virtual void RegisterStreamables();virtual void SaveBinary();virtual void IsEqual();virtual void ProcessClone();virtual void PostLinkObject();virtual void StreamCanSkip();virtual void GetStreamableRTTI();virtual void GetBlockAllocationSize();virtual void GetGroup();virtual void SetGroup();virtual void IsNiControllerManager();virtual void UpdateControllers();virtual void PerformOp();virtual void AttachProperty(Ctor_NiAlphaProperty_ctor*);};
+struct Ctor_NiAlphaProperty_ctor{void* field0;void* field8;void* field10;void* field18;void* field20;unsigned short flags,field2a;unsigned field2c;Ctor_NiAlphaProperty_ctor();};struct NiAVObject;struct Node{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;NiAVObject** children;unsigned short capacity,count;};struct Geometry{void* field0;void* field8;void* m_kName;void* m_spControllers;void* pExtra;void* m_pkParent;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* m_spCollisionObject;void* m_uFlags;void* uiUserData;void* field118;void* field120;void* field128;Ctor_NiAlphaProperty_ctor* property;};struct NiAVObject{virtual void v0();virtual void DeleteThis();virtual void GetRTTI();virtual void v3();virtual Node* IsNode();virtual void IsSwitchNode();virtual void IsFadeNode();virtual void IsMultiBoundNode();virtual Geometry* IsGeometry();virtual void IsTriStrips();virtual void IsTriShape();virtual void IsDynamicTriShape();virtual void IsSegmentedTriShape();virtual void IsSubIndexTriShape();virtual void IsNiGeometry();virtual void IsNiTriBasedGeom();virtual void IsNiTriShape();virtual void IsParticlesGeom();virtual void IsParticleSystem();virtual void IsLinesGeom();virtual void IsLight();virtual void IsBhkNiCollisionObject();virtual void IsBhkBlendCollisionObject();virtual void IsBhkRigidBody();virtual void IsBhkLimitedHingeConstraint();virtual void IsbhkNPCollisionObject();virtual void CreateClone();virtual void LoadBinary();virtual void LinkObject();virtual void RegisterStreamables();virtual void SaveBinary();virtual void IsEqual();virtual void ProcessClone();virtual void PostLinkObject();virtual void StreamCanSkip();virtual void GetStreamableRTTI();virtual void GetBlockAllocationSize();virtual void GetGroup();virtual void SetGroup();virtual void IsNiControllerManager();virtual void UpdateControllers();virtual void PerformOp();virtual void AttachProperty(Ctor_NiAlphaProperty_ctor*);};
 void AddAlphaProperties(NiAVObject* apObject){if(!apObject)return;Geometry* pgeom=apObject->IsGeometry();if(pgeom){if(pgeom->property)return;if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(Ctor_NiAlphaProperty_ctor),0,false);Ctor_NiAlphaProperty_ctor* property=memory?new(memory)Ctor_NiAlphaProperty_ctor:0;property->flags|=1;apObject->AttachProperty(property);return;}Node* node=apObject->IsNode();if(node){for(unsigned i=0;i<node->count;++i)AddAlphaProperties(node->children[i]);}}
 }   // namespace ns_AddAlphaProperties
 
@@ -173,15 +173,15 @@ public:
 struct NiTextKeyExtraData
 {
     char pad[0x18];
-    unsigned int count;
-    NiTextKey* keys;
+    unsigned int m_uiNumKeys;
+    NiTextKey* m_pKeys;
 };
 
 class NiControllerSequence
 {
 public:
     char pad[0x38];
-    NiTextKeyExtraData* textKeys;
+    NiTextKeyExtraData* m_spTextKeys;
 };
 
 
@@ -201,9 +201,9 @@ float FindTimeForNoteKey(NiAVObject* pObject, const char* pcSequenceName, const 
     if (manager) {
         NiControllerSequence* sequence = manager->GetSequenceByName(BSFixedString(pcSequenceName));
         if (sequence) {
-            NiTextKeyExtraData* keys = sequence->textKeys;
-            unsigned int count = keys->count;
-            NiTextKey* array = keys->keys;
+            NiTextKeyExtraData* keys = sequence->m_spTextKeys;
+            unsigned int count = keys->m_uiNumKeys;
+            NiTextKey* array = keys->m_pKeys;
             size_t len = strlen(pcKeyName);
             if (len) {
                 for (unsigned int i = 0; i < count; ++i) {

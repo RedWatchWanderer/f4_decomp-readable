@@ -20,20 +20,20 @@ extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 extern void bnet_impl_detail_FixedString_Append_32_uint64(void *, const char *, size_t);
 extern size_t bnet_impl_StringUtil_UTF16toUTF8_32_1(const char *, size_t, void *);
 extern char bnet_JsonSubString_GetSpecialChar(char);
-struct EnumString {
-  char *begin, *end, *heapEnd;
-  size_t capacity;
-  char local[32];
-  EnumString() : begin(0), heapEnd(0), capacity(0) {
-    local[0] = 0;
-    end = begin;
+struct bnet__impl__detail_FixedString {
+  char *m_dynamicBuffer__Myfirst, *m_dynamicBuffer__Mylast, *m_dynamicBuffer__Myend;
+  size_t m_length;
+  char m_buffer[32];
+  bnet__impl__detail_FixedString() : m_dynamicBuffer__Myfirst(0), m_dynamicBuffer__Myend(0), m_length(0) {
+    m_buffer[0] = 0;
+    m_dynamicBuffer__Mylast = m_dynamicBuffer__Myfirst;
   }
-  ~EnumString() {
-    if (begin)
-      bnet_impl_detail_ToValue_ctor_helper(begin);
+  ~bnet__impl__detail_FixedString() {
+    if (m_dynamicBuffer__Myfirst)
+      bnet_impl_detail_ToValue_ctor_helper(m_dynamicBuffer__Myfirst);
   }
   const char *text() const {
-    return size_t(heapEnd) - size_t(begin) ? begin : local;
+    return size_t(m_dynamicBuffer__Myend) - size_t(m_dynamicBuffer__Myfirst) ? m_dynamicBuffer__Myfirst : m_buffer;
   }
   void Unescape(const EscapedStringView &view) {
     const char *p = view.data;
@@ -64,7 +64,7 @@ struct JsonRead {
   ErrorMessage *message;
   unsigned __int64 *status;
   const JsonObject *object;
-  __forceinline bool optional(const char *key, EnumString &out,
+  __forceinline bool optional(const char *key, bnet__impl__detail_FixedString &out,
                               EscapedStringView &&view) const {
     if (bnet_ElementNode_GetString(object, key, &view) == 0) {
       out.Unescape(view);
@@ -72,7 +72,7 @@ struct JsonRead {
     }
     return false;
   }
-  __forceinline bool required(const char *key, EnumString &out,
+  __forceinline bool required(const char *key, bnet__impl__detail_FixedString &out,
                               EscapedStringView &&view) const {
     if (bnet_ElementNode_GetString(object, key, &view) == 0) {
       out.Unescape(view);
@@ -125,7 +125,7 @@ bool ConvertEnumT::operator()<EntitlementsType::Status>(
     EntitlementsType::Status &output, bool optional) const {
   typedef EntitlementsType::Status T;
   JsonRead reader = {message, status, object};
-  EnumString text;
+  bnet__impl__detail_FixedString text;
   if (optional ? reader.optional(key, text, EscapedStringView())
                : reader.required(key, text, EscapedStringView())) {
     Optional<T, 1> result(static_cast<Optional<T, 1> &&>(convert(text.text())));
@@ -163,20 +163,20 @@ extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 extern void bnet_impl_detail_FixedString_Append_32_uint64(void *, const char *, size_t);
 extern size_t bnet_impl_StringUtil_UTF16toUTF8_32_1(const char *, size_t, void *);
 extern char bnet_JsonSubString_GetSpecialChar(char);
-struct EnumString {
-  char *begin, *end, *heapEnd;
-  size_t capacity;
-  char local[32];
-  EnumString() : begin(0), heapEnd(0), capacity(0) {
-    local[0] = 0;
-    end = begin;
+struct bnet__impl__detail_FixedString {
+  char *m_dynamicBuffer__Myfirst, *m_dynamicBuffer__Mylast, *m_dynamicBuffer__Myend;
+  size_t m_length;
+  char m_buffer[32];
+  bnet__impl__detail_FixedString() : m_dynamicBuffer__Myfirst(0), m_dynamicBuffer__Myend(0), m_length(0) {
+    m_buffer[0] = 0;
+    m_dynamicBuffer__Mylast = m_dynamicBuffer__Myfirst;
   }
-  ~EnumString() {
-    if (begin)
-      bnet_impl_detail_ToValue_ctor_helper(begin);
+  ~bnet__impl__detail_FixedString() {
+    if (m_dynamicBuffer__Myfirst)
+      bnet_impl_detail_ToValue_ctor_helper(m_dynamicBuffer__Myfirst);
   }
   const char *text() const {
-    return size_t(heapEnd) - size_t(begin) ? begin : local;
+    return size_t(m_dynamicBuffer__Myend) - size_t(m_dynamicBuffer__Myfirst) ? m_dynamicBuffer__Myfirst : m_buffer;
   }
   void Unescape(const EscapedStringView &view) {
     const char *p = view.data;
@@ -207,7 +207,7 @@ struct JsonRead {
   ErrorMessage *message;
   unsigned __int64 *status;
   const JsonObject *object;
-  __forceinline bool optional(const char *key, EnumString &out,
+  __forceinline bool optional(const char *key, bnet__impl__detail_FixedString &out,
                               EscapedStringView &&view) const {
     if (bnet_ElementNode_GetString(object, key, &view) == 0) {
       out.Unescape(view);
@@ -215,7 +215,7 @@ struct JsonRead {
     }
     return false;
   }
-  __forceinline bool required(const char *key, EnumString &out,
+  __forceinline bool required(const char *key, bnet__impl__detail_FixedString &out,
                               EscapedStringView &&view) const {
     if (bnet_ElementNode_GetString(object, key, &view) == 0) {
       out.Unescape(view);
@@ -266,7 +266,7 @@ bool ConvertEnumT::bnet_ConversionUtil_ConvertEnumT_operator_call_VCCS_Fulfillme
     EntitlementsType::Status &output, bool optional) const {
   typedef EntitlementsType::Status T;
   JsonRead reader = {message, status, object};
-  EnumString text;
+  bnet__impl__detail_FixedString text;
   if (optional ? reader.optional(key, text, EscapedStringView())
                : reader.required(key, text, EscapedStringView())) {
     Optional<T, 1> result(static_cast<Optional<T, 1> &&>(convert(text.text())));

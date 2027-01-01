@@ -16,12 +16,12 @@
 // @f4 0x140799960  shared/pathfinding/builders/PathBuilderCommonRequests.cpp:34
 namespace ns_BuildZeroLengthPath {
 // A point (three floats) passed by value.
-struct P9960Point {
+struct NiPoint3 {
     float x;   // 00
     float y;   // 04
     float z;   // 08
 
-    P9960Point(float x, float y, float z) : x(x), y(y), z(z) {}
+    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
 };
 
 // A key made from a name (0x30 bytes).
@@ -33,12 +33,12 @@ struct P9960Key {
 struct BSPathingSolution {
     char unk00[0x08];    // 00
     char part[0x88];     // 08
-    char points[0x08];   // 90
+    char CurrentPathingNodes_pBuffer[0x08];   // 90
 };
 
 // What the visitor captures: the source object (its name at +0x10).
-struct P9960Capture {
-    char* source;   // 00
+struct BSTSmartPointer_BSPathingRequest {
+    char* pPtr;   // 00
 };
 
 extern float NiPoint3_ZERO;  // the default point's x
@@ -48,14 +48,14 @@ extern float NiPoint3_ZERO_z;  // the default point's z
 void* BSPathingLocation_ctor_2(P9960Key* key, const void* name);                 // makes a key from a name
 void BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(void* part, void* key);                            // clears the part's entry for a key
 void BSPathingSolution_SetLoadedVirtualNodeIndices(BSPathingSolution* target, uint32_t unk1, uint32_t unk2); // refreshes the target
-void BSTArray_Add_BSPathingNode(void* points, void* key, P9960Point* point);       // sets the point for a key
+void BSTArray_Add_BSPathingNode(void* points, void* key, NiPoint3* point);       // sets the point for a key
 
 // src: reasoned name (a capturing visitor; the real name is not known yet).
 // Clears the target's entries for the source's name twice, refreshes the target, then sets the name's point to the
 // default point twice. Always continues.
-bool BuildZeroLengthPath(P9960Capture* aspRequest, BSPathingSolution** aspRetSolution)
+bool BuildZeroLengthPath(BSTSmartPointer_BSPathingRequest* aspRequest, BSPathingSolution** aspRetSolution)
 {
-    const void* rorigin = aspRequest->source + 0x10;
+    const void* rorigin = aspRequest->pPtr + 0x10;
     P9960Key key;
     BSPathingSolution* object = *aspRetSolution;
     BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(object->part, BSPathingLocation_ctor_2(&key, rorigin));
@@ -64,13 +64,13 @@ bool BuildZeroLengthPath(P9960Capture* aspRequest, BSPathingSolution** aspRetSol
     BSPathingSolution_SetLoadedVirtualNodeIndices(*aspRetSolution, 0, 1);
     {
         object = *aspRetSolution;
-        P9960Point point(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
-        BSTArray_Add_BSPathingNode(object->points, BSPathingLocation_ctor_2(&key, rorigin), &point);
+        NiPoint3 point(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
+        BSTArray_Add_BSPathingNode(object->CurrentPathingNodes_pBuffer, BSPathingLocation_ctor_2(&key, rorigin), &point);
     }
     {
         object = *aspRetSolution;
-        P9960Point point(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
-        BSTArray_Add_BSPathingNode(object->points, BSPathingLocation_ctor_2(&key, rorigin), &point);
+        NiPoint3 point(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
+        BSTArray_Add_BSPathingNode(object->CurrentPathingNodes_pBuffer, BSPathingLocation_ctor_2(&key, rorigin), &point);
     }
     return true;
 }
@@ -84,9 +84,9 @@ extern const unsigned char AutoRegisterPathBuilderFactory_vftable_PathingRequest
 // One slot of the factory scatter table: identifier -> factory, chained to the next slot.
 struct PathBuilderFactoryEntry
 {
-    unsigned int identifier;
-    const IPathBuilderFactoryBase* factory;
-    PathBuilderFactoryEntry* next;
+    unsigned int Key;
+    const IPathBuilderFactoryBase* Value;
+    PathBuilderFactoryEntry* pNext;
 };
 
 // BSTStaticHashMapBase<unsigned int, const IPathBuilderFactoryBase*, 64>: inline storage, table header, entries.
@@ -98,7 +98,7 @@ struct PathBuilderFactoryMap
     unsigned int freeCount;
     unsigned int lastFree;
     PathBuilderFactoryEntry* sentinel;
-    PathBuilderFactoryEntry* entries;
+    PathBuilderFactoryEntry* pTable;
 };
 
 
@@ -129,7 +129,7 @@ AutoRegisterPathBuilderFactory::AutoRegisterPathBuilderFactory(unsigned int aIde
     unsigned int hash = crc;
 
     NoOpPreviousValueFunctor previous;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(map, map->entries, hash, &aIdentifier, &factory, &previous))
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(map, map->pTable, hash, &aIdentifier, &factory, &previous))
         BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(map);
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequest
@@ -140,12 +140,12 @@ namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestRotate {
 // touches are modelled.  src: reasoned name
 struct PathBuilderBase {
     char pad00[4];       // 0x000
-    uint32_t mask;       // 0x004
-    uint32_t count;      // 0x008
+    uint32_t uiSize;       // 0x004
+    uint32_t uiFree;      // 0x008
     char pad0c[4];       // 0x00c
-    void* head;          // 0x010
+    void* pTerminator;          // 0x010
     char pad18[0x600];   // 0x018
-    void* buckets;       // 0x618
+    void* pTable;       // 0x618
 };
 
 // The registered path-builder factory object.  src: RTTI (class key)
@@ -175,7 +175,7 @@ PathingFactory* AutoRegisterPathBuilderFactory_ctor_PathingRequestRotate(Pathing
     uint32_t id = hash;
 
     uint8_t flag;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(base, base->buckets, id, &aIdentifier, &owner, &flag))
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(base, base->pTable, id, &aIdentifier, &owner, &flag))
         BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(base);
 
     return self;
@@ -202,7 +202,7 @@ struct PathBuilderFactoryScatterTable {
     struct NoOpPreviousValueFunctor {};
 
     uint8_t pad00[0x618];
-    PathBuilderFactoryEntry* pEntries;
+    PathBuilderFactoryEntry* pTable;
 };
 
 struct PathBuilderFactoryManager {
@@ -241,7 +241,7 @@ AutoRegisterPathBuilderFactory<PathingRequestStopMoving, PathBuilderStopMovingPa
     BSCRC32_GenerateCRC_2(uiCRC, uiId, 0);
     uint32_t uiHash = uiCRC;
     PathBuilderFactoryScatterTable::NoOpPreviousValueFunctor kFunctor;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(pTable, pTable->pEntries, uiHash, aIdentifier, pFactory, kFunctor)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(pTable, pTable->pTable, uiHash, aIdentifier, pFactory, kFunctor)) {
         BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(pTable);
     }
 }
@@ -482,13 +482,13 @@ struct NavTarget {
 
 // Holds one reference to a NavTarget for the duration of a scope.
 struct NavRef {
-    NavTarget* ptr;
+    NavTarget* pPtr;
 
-    NavRef(NavTarget* p) : ptr(p) {
+    NavRef(NavTarget* p) : pPtr(p) {
         if (p) _InterlockedIncrement(&p->refCount);
     }
     ~NavRef() {
-        NavTarget* p = ptr;
+        NavTarget* p = pPtr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) delete p;
     }
 };
@@ -498,13 +498,13 @@ struct PathBuilderLocal {
     void* vtable;
     void* base00;
     void* base08;
-    void* base10;
-    void* base18;
-    void* base20;
+    void* StartLocation_pNavMesh;
+    void* StartLocation_pNavMeshes;
+    void* StartLocation_spCell;
     void* base28;
-    NavTarget* source;
-    void* goal;
-    void* field48;
+    NavTarget* spRequest;
+    void* spSolution;
+    void* pScrapHeap;
     uint32_t field50;
     uint32_t field54;
     void* field58;
@@ -527,12 +527,12 @@ bool PathBuilderPathingRequest_BuildPath(void* self, NavTarget** source, void* g
 
 // @f4 0x14079a250  shared/pathfinding/builders/PathBuilderCommonRequests.cpp:67
 namespace ns_PathBuilderRotatePath_BuildPath {
-struct Object;
+struct BSTSmartPointer_PathingRequestRotate;
 struct BSPathingRequest;
 
-struct Object
+struct BSTSmartPointer_PathingRequestRotate
 {
-    PathingRequestRotate* m0; // +0x0
+    PathingRequestRotate* pPtr; // +0x0
 };
 
 
@@ -544,14 +544,14 @@ struct BSPathingRequest
 
 unsigned char BuildZeroLengthPath(void*, void*, void*);
 
-int PathBuilderRotatePath_BuildPath(void* apArg1, Object* apArg2, void* aspRetSolution)
+int PathBuilderRotatePath_BuildPath(void* apArg1, BSTSmartPointer_PathingRequestRotate* apArg2, void* aspRetSolution)
 {
     BSPathingRequest* tmp;
-    tmp = (BSPathingRequest*)apArg2->m0;
-    PathingRequestRotate* value2 = apArg2->m0;
-    if (apArg2->m0 != 0)
+    tmp = (BSPathingRequest*)apArg2->pPtr;
+    PathingRequestRotate* value2 = apArg2->pPtr;
+    if (apArg2->pPtr != 0)
     {
-        _InterlockedIncrement((long*)&apArg2->m0->uiRefCount);
+        _InterlockedIncrement((long*)&apArg2->pPtr->uiRefCount);
         value2 = (PathingRequestRotate*)tmp;
     }
     unsigned char result = BuildZeroLengthPath(&tmp, aspRetSolution, aspRetSolution);

@@ -533,15 +533,15 @@ struct Offset2
 struct OrbitPoint
 {
     unsigned char baseState[0x2c];
-    Offset2 offset;
+    Offset2 ShadowParams_Offset;
     unsigned char animationState[0x10];
-    float phase;
-    float radius;
+    float ShadowAngle;
+    float ShadowDistance;
 };
 
 void Scaleform_Render_Text_TextFilter_UpdateShadowOffset(OrbitPoint* point)
 {
-    const float x = cosf(point->phase) * point->radius;
-    const float y = sinf(point->phase) * point->radius;
-    point->offset.Set(x, y);
+    const float x = cosf(point->ShadowAngle) * point->ShadowDistance;
+    const float y = sinf(point->ShadowAngle) * point->ShadowDistance;
+    point->ShadowParams_Offset.Set(x, y);
 }

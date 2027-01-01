@@ -52,7 +52,7 @@ public:
         if (boneIndex == 0) {
             return 0;
         }
-        if (m_numPartitions <= 0) {
+        if (m_numMaxPartitions <= 0) {
             return boneIndex;
         }
         typedef hkBitFieldBase<hkBitFieldStorage<hkArray<hkUint32> > > BitField;
@@ -68,7 +68,7 @@ public:
     hkUint32 m_boneMask[8];
     hkUint32 m_partitionMask;
     hkInt16 m_numBones;
-    hkInt16 m_numPartitions;
+    hkInt16 m_numMaxPartitions;
 };
 
 class hkbGeneratorOutput
@@ -81,7 +81,7 @@ public:
         hkInt16 m_capacity;
         hkInt16 m_numData;
         hkInt16 m_dataOffset;
-        hkInt16 m_elementSize;
+        hkInt16 m_elementSizeBytes;
         hkReal m_onFraction;
         hkUint8 m_flags;
         hkUint8 m_type;
@@ -153,7 +153,7 @@ void hkbClipGeneratorUtils::convertTrackPoseToBonePose(int numTransformTracks, h
                             static_cast<hkInt16>(partition.m_startBoneIndex + trackOffset + trackIndex));
                         poseIndex = mirroredPartitionInfo.getTrackIndexFromBoneIndex(boneIndex);
                         if (poseIndex >= numPoseBones ||
-                            (mirroredPartitionInfo.m_numPartitions > 0 && !mirroredPartitionInfo.hasMaskedBone(boneIndex))) {
+                            (mirroredPartitionInfo.m_numMaxPartitions > 0 && !mirroredPartitionInfo.hasMaskedBone(boneIndex))) {
                             continue;
                         }
                         if (mirrorBoneTransforms) {
@@ -390,7 +390,7 @@ struct hkbGeneratorPartitionInfo {
 class hkbClipGenerator {
 public:
     uint8_t m_pad00[0x50];
-    hkbGeneratorPartitionInfo m_lodInfo;
+    hkbGeneratorPartitionInfo m_partitionInfo;
     uint8_t m_pad78[0x28];
     unsigned int m_userPartitionMask;
 };
@@ -409,7 +409,7 @@ public:
     };
 
     struct Tracks {
-        int m_capacity;
+        int m_masterHeader_m_numBytes;
         int m_numTracks;
         uint8_t m_pad08[8];
         TrackHeader m_trackHeaders[3];
@@ -454,7 +454,7 @@ void hkbClipGeneratorUtils::applyUserPartitions(const hkbClipGenerator& clip, co
         PoseTrack track = getPoseTrack(output);
         float* weights = track.getBoneWeights();
         const int numPose = track.getNumData();
-        const hkbGeneratorPartitionInfo& lodInfo = clip.m_lodInfo;
+        const hkbGeneratorPartitionInfo& lodInfo = clip.m_partitionInfo;
         // Q14: the pose count plus the trailing weight, bound to a reference so the loop bound is not folded
         const int& numWeights = numPose + 1;
         hkString::memSet4(weights, 0, numWeights);

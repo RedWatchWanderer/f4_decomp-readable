@@ -547,7 +547,7 @@ public:
 
 struct PatrolRefData
 {
-    float idleTime;
+    float fTimeAtRef;
 };
 
 class ExtraDataList
@@ -568,7 +568,7 @@ public:
     uint8_t unknown00[0x20];
     NiRefObject handleRef;
     uint8_t unknown30[0x100 - 0x30];
-    ExtraDataList* extraList;
+    ExtraDataList* spExtraList;
 };
 
 // An owning reference pointer; the reference count lives in the handle-reference base.
@@ -823,12 +823,12 @@ void BGSProcedureSandbox::InitExecState(BGSProcessContext& arContext) const
     TESObjectREFR* ref = sploc.m_pObject;
     if (ref)
     {
-        if (ref->extraList->ExtraDataList_GetLinkedRef(0, true))
+        if (ref->spExtraList->ExtraDataList_GetLinkedRef(0, true))
         {
-            const PatrolRefData* prefData = ref->extraList->ExtraDataList_GetPatrolRefData();
+            const PatrolRefData* prefData = ref->spExtraList->ExtraDataList_GetPatrolRefData();
             if (prefData)
             {
-                PatrolIdleTime idle = { AITimer_fTimer + prefData->idleTime };
+                PatrolIdleTime idle = { AITimer_fTimer + prefData->fTimeAtRef };
                 state.hasPatrolIdle = true;
                 state.patrolIdle = idle;
             }

@@ -74,12 +74,12 @@ struct BSFastNavmeshTriHandle {
   unsigned short triangle;
 };
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
-  NiPoint3 position;
+  NiPoint3 Location;
 };
 template <class Data, class Link> class AStarNode {
 public:
-  float cost, heuristic;
-  Data nodeData;
+  float fCost, fHeuristic;
+  Data NodeData;
 };
 typedef AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> Node;
 class PathingRequestSafeStraightLine {
@@ -104,8 +104,8 @@ public:
 };
 // src: PC_PDB_2019 0x14078e040
 bool NavMeshSearchSLPoint::IsGoalNode(const Node *apNode) {
-  BSNavmesh *mesh = apNode->nodeData.mesh;
-  unsigned short itriIndex = apNode->nodeData.triangle;
+  BSNavmesh *mesh = apNode->NodeData.mesh;
+  unsigned short itriIndex = apNode->NodeData.triangle;
   const NiPoint3 target = rCurrentRequest.goalPosition;
   NiPoint3 targetLoc = target;
   NiPoint3 circumCenter;
@@ -123,7 +123,7 @@ bool NavMeshSearchSLPoint::IsGoalNode(const Node *apNode) {
     float inner = fMinValidRadius - radius;
     if (!(inner > 0.0f && distanceSquared < inner * inner)) {
       NiPoint3 validPoint;
-      if (CheckPointOnGoalCircle(apNode->nodeData.position, targetLoc, mesh,
+      if (CheckPointOnGoalCircle(apNode->NodeData.Location, targetLoc, mesh,
                                  validPoint)) {
         GoalLocation = validPoint;
         return true;

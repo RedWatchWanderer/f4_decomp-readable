@@ -147,12 +147,12 @@ struct hkFreeListArrayElement
 template<class T, class Index, int Growth, class Operations>
 struct hkFreeListArray
 {
-    hkArray<hkFreeListArrayElement<T> > uiUnknown00;  // meaning unknown
-    int uiUnknown10;  // meaning unknown
+    hkArray<hkFreeListArrayElement<T> > m_elements;  // meaning unknown
+    int m_firstFree;  // meaning unknown
 
     void grow(int);
     // @f4-second-body 0x14165d010
-    unsigned int isFull() const { return uiUnknown10 == -1; }
+    unsigned int isFull() const { return m_firstFree == -1; }
 
     Index allocate();
 };
@@ -161,11 +161,11 @@ struct hkFreeListArray
 template<>
 inline hknpShapeInstanceId hkFreeListArray<hknpShapeInstance, hknpShapeInstanceId, 8, hknpShapeInstance>::allocate()
 {
-    if (uiUnknown10 < 0)
+    if (m_firstFree < 0)
         grow(8);
-    int index = uiUnknown10;
-    hknpShapeInstance& slot = uiUnknown00[hknpShapeInstanceId(index).value()].uiUnknown00;
-    memcpy(&uiUnknown10, slot.m_padding, sizeof(uiUnknown10));
+    int index = m_firstFree;
+    hknpShapeInstance& slot = m_elements[hknpShapeInstanceId(index).value()].uiUnknown00;
+    memcpy(&m_firstFree, slot.m_padding, sizeof(m_firstFree));
     memcpy(&slot.m_transform, &hkTransformf::getIdentity(), sizeof(slot.m_transform));
     _mm_storeu_ps(slot.m_scale.m_quad.m128_f32, hkVector4f::getConstant<HK_QUADREAL_1>().m_quad);
     slot.m_shape.unsetAndDontDecrementRefCount();
@@ -234,7 +234,7 @@ void hknpDynamicCompoundShape::addInstances(const hknpShapeInstance* instances,
             else
             {
                 hknpShapeInstanceId id(m_instances.allocate());
-                hknpShapeInstance& destination = m_instances.uiUnknown00[id.value()].uiUnknown00;
+                hknpShapeInstance& destination = m_instances.m_elements[id.value()].uiUnknown00;
                 *output = id;
                 destination = *source;
             }
@@ -285,8 +285,8 @@ struct hknpShapeInstance {
         hkVector4f firstColumn = g_vectorfConstants_29_m128_f32_0.getColumn(0);
         firstColumn.setInt24W(0x40);
         m_transform.m_columns[0][3] = reinterpret_cast<const hkUint32*>(&firstColumn)[3];
-        hkString_memSet(m_shapeKeyData, 0, sizeof(m_shapeKeyData));
-        m_shapeKeyData[4] = 0xff;
+        hkString_memSet(m_padding, 0, sizeof(m_padding));
+        m_padding[4] = 0xff;
     }
 
     ShapeInstanceTransform m_transform;
@@ -294,7 +294,7 @@ struct hknpShapeInstance {
     hkRefPtr<const hknpShape> m_shape;
     hkUint16 m_shapeTag;
     hkUint16 m_reservedTag;
-    hkUint8 m_shapeKeyData[30];
+    hkUint8 m_padding[30];
 };
 
 struct hknpShapeInstanceIdDiscriminant;
@@ -373,7 +373,7 @@ private:
     hkUint8 m_stateBeforeInstances[0x50];
     hkFreeListArray<hknpShapeInstance, hknpShapeInstanceId, 8, hknpShapeInstance> m_instances;
     hkUint8 m_stateBeforeShapeChanged[0x30];
-    hkSignal1<hkUint8> m_shapeChanged;
+    hkSignal1<hkUint8> m_mutationSignals_m_shapeMutated;
 };
 
 static_assert(sizeof(hkFreeListArrayElement<hknpShapeInstance>) == 0x80, "Instance slot layout");
@@ -388,7 +388,7 @@ void hknpDynamicCompoundShape::removeInstances(const hknpShapeInstanceId* instan
     hkUint8 mutationFlags = INSTANCES_REMOVED;
     if (updateAabb())
         mutationFlags |= AABB_CHANGED;
-    m_shapeChanged.fire(mutationFlags);
+    m_mutationSignals_m_shapeMutated.fire(mutationFlags);
 }
 }   // namespace ns_hknpDynamicCompoundShape_removeInstances
 
@@ -462,7 +462,7 @@ struct hknpShapeInstance {
     hkRefPtr<const hknpShape> m_shape;
     hkUint16 m_shapeTag;
     hkUint16 m_reservedTag;
-    char m_shapeKeyData[30];
+    char m_padding[30];
 };
 
 struct hknpShapeInstanceIdDiscriminant;
@@ -498,7 +498,7 @@ protected:
     hkUint8 m_stateBeforeInstances[0x50];
     hkFreeListArray<hknpShapeInstance, hknpShapeInstanceId, 8, hknpShapeInstance> m_instances;
     hkUint8 m_stateBeforeShapeChanged[0x30];
-    hkSignal1<hkUint8> m_shapeChanged;
+    hkSignal1<hkUint8> m_mutationSignals_m_shapeMutated;
 };
 
 class hknpDynamicCompoundShape : public hknpCompoundShape {
@@ -522,7 +522,7 @@ void hknpDynamicCompoundShape::updateInstances(const hknpShapeInstanceId* instan
     hkUint8 flags = INSTANCES_UPDATED;
     if (updateAabb())
         flags |= AABB_CHANGED;
-    m_shapeChanged.fire(flags);
+    m_mutationSignals_m_shapeMutated.fire(flags);
 }
 }   // namespace ns_hknpDynamicCompoundShape_updateInstances
 
@@ -664,7 +664,7 @@ public:
     uint64_t unk90;
     uint64_t unk98;
     uint64_t unka0;
-    hkSignal1<uint8_t> m_mutationSignal;  // src: reasoned name
+    hkSignal1<uint8_t> m_mutationSignals_m_shapeMutated;  // src: reasoned name
 };
 
 // src: PC_PDB_2019 0x14165cbd0
@@ -686,7 +686,7 @@ void hknpDynamicCompoundShape::setInstanceTransforms(const hknpShapeInstanceId* 
     if (updateAabb()) {
         mutationFlags |= hknpShape::MUTATION_AABB_CHANGED;
     }
-    m_mutationSignal.fire(mutationFlags);
+    m_mutationSignals_m_shapeMutated.fire(mutationFlags);
 }
 }   // namespace ns_hknpDynamicCompoundShape_setInstanceTransforms
 
@@ -854,13 +854,13 @@ struct Object;
 
 struct Object
 {
-    unsigned short m0; // +0x0
+    unsigned short m_value; // +0x0
 };
 
 
 Object* hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_invalid(Object* apArg1)
 {
-    apArg1->m0 = 0x7fff;
+    apArg1->m_value = 0x7fff;
     return apArg1;
 }
 
@@ -883,7 +883,7 @@ public:
     unsigned int isFull() const;
 
 private:
-    uint8_t Storage[0x10];          // the element storage; not touched here
+    uint8_t m_elements[0x10];          // the element storage; not touched here
     int     m_firstFree;            // 0x10
 };
 

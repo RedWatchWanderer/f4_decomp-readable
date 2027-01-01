@@ -41,10 +41,10 @@ namespace ns_BGSAIOpsMeter_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -54,10 +54,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BGSAIOpsMeter_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -122,20 +122,20 @@ extern "C" bool PlayerCharacter_IsSleepingorResting(void* self);
 
 struct BGSAIOperationsMeter_CheckPermissionForPathing_Struct {
     uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
+    uint32_t uiPathRequestsAllowedThisFrame;
+    uint32_t uiPathRequestsAllowedPerFrame;
+    uint32_t uiPathRequestsDeniedThisFrame;
+    uint32_t uiPathRequestsUnskippableThisFrame;
+    uint32_t uiPathRequestsDeniedTotal;
 };
 
 extern "C" bool BGSAIOperationsMeter_CheckPermissionForPathing(BGSAIOperationsMeter_CheckPermissionForPathing_Struct* self)
 {
-    uint32_t value = self->unk08;
-    if (self->unk04 >= value) {
+    uint32_t value = self->uiPathRequestsAllowedPerFrame;
+    if (self->uiPathRequestsAllowedThisFrame >= value) {
         if (!PlayerCharacter_IsSleepingorResting(pPlayer_2)) {
-            ++self->unk0c;
-            ++self->unk14;
+            ++self->uiPathRequestsDeniedThisFrame;
+            ++self->uiPathRequestsDeniedTotal;
             return false;
         }
     }
@@ -184,27 +184,27 @@ void BGSAIOperationsMeter::LogEnumRefs() { uiEnumRefsAllowedThisFrame++; }
 struct Obj
 {
     int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    int unk10;
-    int unk14;
-    int unk18;
-    unsigned int a1C;
-    unsigned int a20;
-    int a24;
-    int a28;
+    int uiPathRequestsAllowedThisFrame;
+    int uiPathRequestsAllowedPerFrame;
+    int uiPathRequestsDeniedThisFrame;
+    int uiPathRequestsUnskippableThisFrame;
+    int uiPathRequestsDeniedTotal;
+    int uiMaxPathRequestsAllowed;
+    unsigned int uiEnumRefsAllowedThisFrame;
+    unsigned int uiEnumRefsAllowedPerFrame;
+    int uiEnumRefsDeniedThisFrame;
+    int uiEnumRefsDeniedTotal;
 };
 
 bool BGSAIOperationsMeter_CheckAndLogPermissionForEnumRefs(Obj* self)
 {
-    bool bresult = self->a1C < self->a20;
+    bool bresult = self->uiEnumRefsAllowedThisFrame < self->uiEnumRefsAllowedPerFrame;
     if (bresult)
-        self->a1C++;
+        self->uiEnumRefsAllowedThisFrame++;
     else
     {
-        self->a24++;
-        self->a28++;
+        self->uiEnumRefsDeniedThisFrame++;
+        self->uiEnumRefsDeniedTotal++;
     }
     return bresult;
 }
@@ -224,22 +224,22 @@ bool BGSAIOperationsMeter_CheckPermissionForUpdateDetection(const BGSAIOperation
 // @f4 0x1406a2e90  shared/ai/BGSAIOpsMeter.cpp:248
 struct TargetStruct {
     uint8_t unk00[0x34];
-    uint32_t count;
-    uint32_t unk38;
-    uint32_t sum;
-    uint32_t max_val;
+    uint32_t uiWanderRequestsMade;
+    uint32_t uiWanderExpensiveRequestsMade;
+    uint32_t uiWanderPointsTried;
+    uint32_t uiWanderWorstNumberOfPointsTried;
 };
 
 extern "C" void BGSAIOperationsMeter_LogWanderPointsTried(TargetStruct* self, uint32_t auiPointsTried) {
-    self->count++;
-    self->sum += auiPointsTried;
+    self->uiWanderRequestsMade++;
+    self->uiWanderPointsTried += auiPointsTried;
 
-    if (auiPointsTried > self->max_val) {
-        self->max_val = auiPointsTried;
+    if (auiPointsTried > self->uiWanderWorstNumberOfPointsTried) {
+        self->uiWanderWorstNumberOfPointsTried = auiPointsTried;
     }
 
-    if (auiPointsTried * 2 > self->max_val) {
-        self->unk38++;
+    if (auiPointsTried * 2 > self->uiWanderWorstNumberOfPointsTried) {
+        self->uiWanderExpensiveRequestsMade++;
     }
 }
 
@@ -308,10 +308,10 @@ namespace ns_BGSAIOpsMeter_lambda_8d8294c7_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -321,10 +321,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BGSAIOpsMeter_lambda_8d8294c7_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }

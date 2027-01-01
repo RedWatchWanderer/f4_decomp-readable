@@ -81,18 +81,18 @@ static inline bool CanStore(TESObjectREFR &ref) {
 template<class T, class Alloc, unsigned N>
 class BSTObjectArena : private Alloc {
     struct Page { T values[N]; Page *next; };
-    Page *head, **next, *tail, *free;
-    T *endValue, *firstValue;
+    Page *pHead, **ppTail, *pCurr, *pAvail;
+    T *pCurrAddPos, *pCurrHeadPos;
     unsigned size;
 public:
-    BSTObjectArena() : head(0), next(&head), tail(0), free(0), endValue(0), firstValue(0), size(0) {}
+    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), size(0) {}
     ~BSTObjectArena();
 };
 class bhkNPCollisionObject {
 public:
     void *vtable;
-    unsigned refCount;
-    NiAVObject *target;
+    unsigned m_uiRefCount;
+    NiAVObject *m_pkSceneObject;
 };
 struct ShapeSlots {
     void *baseMethods[6];
@@ -107,8 +107,8 @@ extern void bhkUtilFunctions_GatherNPCollisionObjects(NiAVObject *, BodyArena &)
 extern void CreateDropProxy(const BodyArena &, bool, float, BSTArray<hknpShape *, BSTArrayHeapAllocator> &);
 extern bool BSTObjectArena_CopyTo_bhkNPCollisionObject(const BodyArena *, BSTArray<bhkNPCollisionObject *, BSTArrayHeapAllocator> &);
 struct SnapVisitor {
-    BSConnectPoint::Parent **previous;
-    Workshop::PlacementItemData **item;
+    BSConnectPoint::Parent **apParentNameFilter;
+    Workshop::PlacementItemData **arVisitor;
 };
 struct ConnectPointData : NiExtraData {
     BSTArray<SnapPoint, BSTArrayHeapAllocator> points;
@@ -238,7 +238,7 @@ void Workshop::PlacementItemData::Set(TESObjectREFR &arPlacementItem) {
         bool found = false;
         for (bhkNPCollisionObject **it = First(BodyA), **end = Last(BodyA); it != end; ++it) {
             bhkNPCollisionObject *body = *it;
-            if (TESObjectREFR_FindReferenceFor3D(body->target) == &arPlacementItem) {
+            if (TESObjectREFR_FindReferenceFor3D(body->m_pkSceneObject) == &arPlacementItem) {
                 found = true;
                 hkAabb box;
                 if (bhkNPCollisionObject_GetAabb(body, box)) {

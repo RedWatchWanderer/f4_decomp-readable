@@ -96,8 +96,8 @@ bool hkMatrix3f::isSymmetric(float epsilon) const
 
 // @f4 0x14169c9f0  Havok/common/base/math/matrix/hkMatrix3f.cpp:37
 namespace ns_hkMatrix3f_transpose {
-struct hkMatrix3f { __m128 a,b,c; void hkMatrix3f_transpose(); };
-void hkMatrix3f::hkMatrix3f_transpose() { __m128 tmp=_mm_unpacklo_ps(a,b); __m128 last=_mm_shuffle_ps(_mm_unpackhi_ps(a,b),c,0xe4); a=_mm_movelh_ps(tmp,c); tmp=_mm_movehl_ps(a,tmp); b=_mm_shuffle_ps(tmp,c,0xd4); c=last; }
+struct hkMatrix3f { __m128 m_col0,m_col1,m_col2; void hkMatrix3f_transpose(); };
+void hkMatrix3f::hkMatrix3f_transpose() { __m128 tmp=_mm_unpacklo_ps(m_col0,m_col1); __m128 last=_mm_shuffle_ps(_mm_unpackhi_ps(m_col0,m_col1),m_col2,0xe4); m_col0=_mm_movelh_ps(tmp,m_col2); tmp=_mm_movehl_ps(m_col0,tmp); m_col1=_mm_shuffle_ps(tmp,m_col2,0xd4); m_col2=last; }
 }   // namespace ns_hkMatrix3f_transpose
 
 // @f4 0x14169ca30  Havok/common/base/math/matrix/hkMatrix3f.cpp:56
@@ -216,35 +216,35 @@ void SimdMatrix3::hkMatrix3f_setMulInverseMul(const SimdMatrix3& bTa, const Simd
 namespace ns_hkMatrix3f_setMul_hkSimdFloat32 {
 // src: reasoned; three SSE columns
 struct hkMatrix3f {
-    __m128 c0;  // 00
-    __m128 c1;  // 10
-    __m128 c2;  // 20
+    __m128 m_col0;  // 00
+    __m128 m_col1;  // 10
+    __m128 m_col2;  // 20
     void setMul(const __m128* scale, const hkMatrix3f& m);
 };
 
 // src: reasoned; scales each column of the matrix by the vector into the result. Name unknown.
 void hkMatrix3f::setMul(const __m128* scale, const hkMatrix3f& a)
 {
-    c0 = _mm_mul_ps(*scale, a.c0);
-    c1 = _mm_mul_ps(a.c1, *scale);
-    c2 = _mm_mul_ps(a.c2, *scale);
+    m_col0 = _mm_mul_ps(*scale, a.m_col0);
+    m_col1 = _mm_mul_ps(a.m_col1, *scale);
+    m_col2 = _mm_mul_ps(a.m_col2, *scale);
 }
 }   // namespace ns_hkMatrix3f_setMul_hkSimdFloat32
 
 // @f4 0x14169cd60  Havok/common/base/math/matrix/hkMatrix3f.cpp:129
 namespace ns_hkMatrix3f_addMul {
 struct PackedVector3 {
-    __m128 x;
-    __m128 y;
-    __m128 z;
+    __m128 m_col0;
+    __m128 m_col1;
+    __m128 m_col2;
 };
 
 // src: reasoned name from accumulating three packed components after scaling them lane by lane.
 void AccumulateScaledPackedVector3(PackedVector3* sum, const __m128* scale, const PackedVector3* a)
 {
-    sum->x = _mm_add_ps(_mm_mul_ps(*scale, a->x), sum->x);
-    sum->y = _mm_add_ps(_mm_mul_ps(*scale, a->y), sum->y);
-    sum->z = _mm_add_ps(_mm_mul_ps(*scale, a->z), sum->z);
+    sum->m_col0 = _mm_add_ps(_mm_mul_ps(*scale, a->m_col0), sum->m_col0);
+    sum->m_col1 = _mm_add_ps(_mm_mul_ps(*scale, a->m_col1), sum->m_col1);
+    sum->m_col2 = _mm_add_ps(_mm_mul_ps(*scale, a->m_col2), sum->m_col2);
 }
 }   // namespace ns_hkMatrix3f_addMul
 
@@ -261,8 +261,8 @@ extern "C" void hkMatrix3f_changeBasis(void* self, void* a)
 
 // @f4 0x14169cdf0  Havok/common/base/math/matrix/hkMatrix3f.cpp:217
 namespace ns_hkMatrix3f_add {
-struct hkMatrix3f { __m128 a,b,c; void hkMatrix3f_add(const hkMatrix3f& other); };
-void hkMatrix3f::hkMatrix3f_add(const hkMatrix3f& other) { a=_mm_add_ps(a,other.a);b=_mm_add_ps(b,other.b);c=_mm_add_ps(c,other.c); }
+struct hkMatrix3f { __m128 m_col0,m_col1,m_col2; void hkMatrix3f_add(const hkMatrix3f& other); };
+void hkMatrix3f::hkMatrix3f_add(const hkMatrix3f& other) { m_col0=_mm_add_ps(m_col0,other.m_col0);m_col1=_mm_add_ps(m_col1,other.m_col1);m_col2=_mm_add_ps(m_col2,other.m_col2); }
 }   // namespace ns_hkMatrix3f_add
 
 // @f4 0x14169ce20  Havok/common/base/math/matrix/hkMatrix3f.cpp:224
@@ -274,9 +274,9 @@ struct Vector
 };
 struct hkMatrix3f
 {
-    Vector a,b,c;
-    Vector& column(int i) { return (&a)[i]; }
-    const Vector& column(int i) const { return (&a)[i]; }
+    Vector m_col0,m_col1,m_col2;
+    Vector& column(int i) { return (&m_col0)[i]; }
+    const Vector& column(int i) const { return (&m_col0)[i]; }
     void hkMatrix3f_sub(const hkMatrix3f& other);
 };
 void hkMatrix3f::hkMatrix3f_sub(const hkMatrix3f& a)
@@ -580,9 +580,9 @@ extern __m128 g_vectorfConstants_31_m128_f32_0;
 
 struct hkMatrix3f
 {
-    __m128 col0;
-    __m128 col1;
-    __m128 col2;
+    __m128 m_col0;
+    __m128 m_col1;
+    __m128 m_col2;
 };
 
 struct JacobiRotation
@@ -596,9 +596,9 @@ struct JacobiRotation
 // src: PC_PDB_2019 0x14169dfe0
 void constructJacobiRotation_1(hkMatrix3f* J, const JacobiRotation* S)
 {
-    J->col0 = g_vectorfConstants_29_m128_f32_0;
-    J->col1 = g_vectorfConstants_30_m128_f32_0;
-    J->col2 = g_vectorfConstants_31_m128_f32_0;
+    J->m_col0 = g_vectorfConstants_29_m128_f32_0;
+    J->m_col1 = g_vectorfConstants_30_m128_f32_0;
+    J->m_col2 = g_vectorfConstants_31_m128_f32_0;
     float* m = (float*)J;
     m[S->p * 5] = S->c;
     m[S->p + S->q * 4] = -S->s;
@@ -617,9 +617,9 @@ struct Vector {
 // src: reasoned layout: three SSE rows
 class hkMatrix3f {
 public:
-    __m128 row0;  // 00
-    __m128 row1;  // 10
-    __m128 row2;  // 20
+    __m128 m_col0;  // 00
+    __m128 m_col1;  // 10
+    __m128 m_col2;  // 20
     Vector hkMatrix3f_getElement_1_1() const;
 };
 
@@ -627,7 +627,7 @@ public:
 Vector hkMatrix3f::hkMatrix3f_getElement_1_1() const
 {
     Vector r;
-    r.v = _mm_shuffle_ps(row1, row1, 0x55);
+    r.v = _mm_shuffle_ps(m_col1, m_col1, 0x55);
     return r;
 }
 }   // namespace ns_hkMatrix3f_getElement_1_1
@@ -642,9 +642,9 @@ struct Vector {
 // src: reasoned layout: three SSE rows
 class hkMatrix3f {
 public:
-    __m128 row0;  // 00
-    __m128 row1;  // 10
-    __m128 row2;  // 20
+    __m128 m_col0;  // 00
+    __m128 m_col1;  // 10
+    __m128 m_col2;  // 20
     Vector hkMatrix3f_getElement_1_2() const;
 };
 
@@ -652,7 +652,7 @@ public:
 Vector hkMatrix3f::hkMatrix3f_getElement_1_2() const
 {
     Vector r;
-    r.v = _mm_shuffle_ps(row2, row2, 0x55);
+    r.v = _mm_shuffle_ps(m_col2, m_col2, 0x55);
     return r;
 }
 }   // namespace ns_hkMatrix3f_getElement_1_2
@@ -667,9 +667,9 @@ struct Vector {
 // src: reasoned layout: three SSE rows
 class hkMatrix3f {
 public:
-    __m128 row0;  // 00
-    __m128 row1;  // 10
-    __m128 row2;  // 20
+    __m128 m_col0;  // 00
+    __m128 m_col1;  // 10
+    __m128 m_col2;  // 20
     Vector hkMatrix3f_getElement_2_2() const;
 };
 
@@ -677,7 +677,7 @@ public:
 Vector hkMatrix3f::hkMatrix3f_getElement_2_2() const
 {
     Vector r;
-    r.v = _mm_shuffle_ps(row2, row2, 0xaa);
+    r.v = _mm_shuffle_ps(m_col2, m_col2, 0xaa);
     return r;
 }
 }   // namespace ns_hkMatrix3f_getElement_2_2
@@ -692,9 +692,9 @@ struct Vector {
 // src: reasoned layout: three SSE rows
 class hkMatrix3f {
 public:
-    __m128 row0;  // 00
-    __m128 row1;  // 10
-    __m128 row2;  // 20
+    __m128 m_col0;  // 00
+    __m128 m_col1;  // 10
+    __m128 m_col2;  // 20
     Vector hkMatrix3f_getElement_0_1() const;
 };
 
@@ -702,7 +702,7 @@ public:
 Vector hkMatrix3f::hkMatrix3f_getElement_0_1() const
 {
     Vector r;
-    r.v = _mm_shuffle_ps(row1, row1, 0);
+    r.v = _mm_shuffle_ps(m_col1, m_col1, 0);
     return r;
 }
 }   // namespace ns_hkMatrix3f_getElement_0_1
@@ -717,9 +717,9 @@ struct Vector {
 // src: reasoned layout: three SSE rows
 class hkMatrix3f {
 public:
-    __m128 row0;  // 00
-    __m128 row1;  // 10
-    __m128 row2;  // 20
+    __m128 m_col0;  // 00
+    __m128 m_col1;  // 10
+    __m128 m_col2;  // 20
     Vector hkMatrix3f_getElement_0_2() const;
 };
 
@@ -727,7 +727,7 @@ public:
 Vector hkMatrix3f::hkMatrix3f_getElement_0_2() const
 {
     Vector r;
-    r.v = _mm_shuffle_ps(row2, row2, 0);
+    r.v = _mm_shuffle_ps(m_col2, m_col2, 0);
     return r;
 }
 }   // namespace ns_hkMatrix3f_getElement_0_2
@@ -742,9 +742,9 @@ struct Vector {
 // src: reasoned layout: three SSE rows
 class hkMatrix3f {
 public:
-    __m128 row0;  // 00
-    __m128 row1;  // 10
-    __m128 row2;  // 20
+    __m128 m_col0;  // 00
+    __m128 m_col1;  // 10
+    __m128 m_col2;  // 20
     Vector hkMatrix3f_getElement_0_0() const;
 };
 
@@ -752,7 +752,7 @@ public:
 Vector hkMatrix3f::hkMatrix3f_getElement_0_0() const
 {
     Vector r;
-    r.v = _mm_shuffle_ps(row0, row0, 0);
+    r.v = _mm_shuffle_ps(m_col0, m_col0, 0);
     return r;
 }
 }   // namespace ns_hkMatrix3f_getElement_0_0
@@ -767,17 +767,17 @@ bool IsLowComponentLessOrEqual(const __m128* left, const __m128* right)
 // @f4 0x14169e0d0  Havok/common/base/math/matrix/hkMatrix3f.inl:351
 namespace ns_hkMatrix3f_addMul_2 {
 struct PackedVector3 {
-    __m128 x;
-    __m128 y;
-    __m128 z;
+    __m128 m_col0;
+    __m128 m_col1;
+    __m128 m_col2;
 };
 
 // src: reasoned name from accumulating three packed components after scaling them lane by lane.
 void AccumulateScaledPackedVector3(PackedVector3* sum, const __m128* scale, const PackedVector3* a)
 {
-    sum->x = _mm_add_ps(_mm_mul_ps(*scale, a->x), sum->x);
-    sum->y = _mm_add_ps(_mm_mul_ps(*scale, a->y), sum->y);
-    sum->z = _mm_add_ps(_mm_mul_ps(*scale, a->z), sum->z);
+    sum->m_col0 = _mm_add_ps(_mm_mul_ps(*scale, a->m_col0), sum->m_col0);
+    sum->m_col1 = _mm_add_ps(_mm_mul_ps(*scale, a->m_col1), sum->m_col1);
+    sum->m_col2 = _mm_add_ps(_mm_mul_ps(*scale, a->m_col2), sum->m_col2);
 }
 }   // namespace ns_hkMatrix3f_addMul_2
 

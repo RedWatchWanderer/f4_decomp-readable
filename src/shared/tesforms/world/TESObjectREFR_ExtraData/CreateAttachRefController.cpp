@@ -110,8 +110,8 @@ static inline void CopyLocalTransform(NiTransform& dst, const NiTransform& src) 
 
 class NiAVObject : public NiObjectNET {
 public:
-    NiTransform m_LocalTransform;
-    NiTransform m_WorldTransform;
+    NiTransform m_kLocal;
+    NiTransform m_kWorld;
 };
 
 
@@ -178,11 +178,11 @@ void CreateAttachRefController(TESObjectREFR& arParent, NiAVObject* apParent3D, 
     NiTransform initialtransform;
     initialtransform.m_fScale = 1.0f;
     if (!ExtraDataList_GetAttachNodeInitialTransform(arParent.spExtraList.pPtr, initialtransform)) {
-        CopyTransform(initialtransform, apParent3D->m_WorldTransform);
+        CopyTransform(initialtransform, apParent3D->m_kWorld);
         ExtraDataList_SetAttachNodeInitialTransform(arParent.spExtraList.pPtr, initialtransform);
     }
     transform.m_fScale = 1.0f;
-    CopyLocalTransform(transform, pchild3D->m_LocalTransform);
+    CopyLocalTransform(transform, pchild3D->m_kLocal);
     if (TESObjectREFR_IsMarker(&arChild)) {
         NiPoint3 childangle, childloc;
         ReferenceMethods::of(arChild).GetAngle(&arChild, childangle);

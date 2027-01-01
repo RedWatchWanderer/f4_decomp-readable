@@ -24,7 +24,7 @@ class NiObject {
 public:
     virtual void UnusedSlot0();
     virtual void DeleteThis();
-    volatile long references;
+    volatile long m_uiRefCount;
 };
 
 struct TransformStream;
@@ -39,10 +39,10 @@ struct NiQuatTransform {
 
 struct NiTransformInterpolator {
     char reserved[0x18];
-    NiQuatTransform pose;
-    NiObject* keyData;
+    NiQuatTransform m_kTransformValue;
+    NiObject* m_spData;
     char reserved40[6];
-    bool poseOnly;
+    bool bPose;
 };
 
 
@@ -52,57 +52,57 @@ NiObject* NiStream_ResolveLinkID(TransformStream* stream);
 
 void NiTransformInterpolator_LoadBinary(NiTransformInterpolator* transform, TransformStream* kStream) {
     NiKeyBasedInterpolator_LoadBinary(transform, kStream);
-    NiQuatTransform_LoadBinary(&transform->pose, kStream);
+    NiQuatTransform_LoadBinary(&transform->m_kTransformValue, kStream);
     NiObject* next = NiStream_ResolveLinkID(kStream);
-    NiObject* previous = transform->keyData;
+    NiObject* previous = transform->m_spData;
     if (previous != next) {
         if (next) {
-            _InterlockedIncrement(&next->references);
+            _InterlockedIncrement(&next->m_uiRefCount);
         }
-        transform->keyData = next;
-        if (previous && AtomicDecrement(&previous->references) == 0) {
+        transform->m_spData = next;
+        if (previous && AtomicDecrement(&previous->m_uiRefCount) == 0) {
             previous->DeleteThis();
         }
     }
 
 
-    if (!transform->keyData && (transform->pose.m_fScale != -FLT_MAX ||
-        transform->pose.m_kRotate_m_fX != -FLT_MAX || transform->pose.m_kTranslate_x != -FLT_MAX)) {
-        transform->poseOnly = true;
+    if (!transform->m_spData && (transform->m_kTransformValue.m_fScale != -FLT_MAX ||
+        transform->m_kTransformValue.m_kRotate_m_fX != -FLT_MAX || transform->m_kTransformValue.m_kTranslate_x != -FLT_MAX)) {
+        transform->bPose = true;
     } else {
-        transform->poseOnly = false;
+        transform->bPose = false;
     }
 }
 }   // namespace ns_NiTransformInterpolator_LoadBinary
 
 // @f4 0x141c20210  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:269
 namespace ns_NiTransformInterpolator_Update_NiQuatTransform {
-struct Position {
+struct NiPoint3 {
     float x, y, z;
-    Position& operator=(const Position& rhs) {
+    NiPoint3& operator=(const NiPoint3& rhs) {
         x = rhs.x;
         y = rhs.y;
         z = rhs.z;
         return *this;
     }
 };
-struct Rotation {
-    float w, x, y, z;
-    Rotation& operator=(const Rotation& rhs) {
-        w = rhs.w;
-        x = rhs.x;
-        y = rhs.y;
-        z = rhs.z;
+struct NiQuaternion {
+    float m_fW, m_fX, m_fY, m_fZ;
+    NiQuaternion& operator=(const NiQuaternion& rhs) {
+        m_fW = rhs.m_fW;
+        m_fX = rhs.m_fX;
+        m_fY = rhs.m_fY;
+        m_fZ = rhs.m_fZ;
         return *this;
     }
 };
 
 struct Transform {
-    Position translation;
-    Rotation rotation;
-    float scale;
+    NiPoint3 m_kTranslate;
+    NiQuaternion m_kRotate;
+    float m_fScale;
     bool invalid() const {
-        return scale == -FLT_MAX && rotation.x == -FLT_MAX && translation.x == -FLT_MAX;
+        return m_fScale == -FLT_MAX && m_kRotate.m_fX == -FLT_MAX && m_kTranslate.x == -FLT_MAX;
     }
 };
 
@@ -131,8 +131,8 @@ struct Interpolator {
     bool posed;
 };
 
-Position NiPosKey_GenInterp(float time, const void* keys, unsigned kind, unsigned count, unsigned& index, unsigned char stride);
-Rotation NiRotKey_GenInterp(float time, const void* keys, unsigned kind, unsigned count, unsigned& index, unsigned char stride);
+NiPoint3 NiPosKey_GenInterp(float time, const void* keys, unsigned kind, unsigned count, unsigned& index, unsigned char stride);
+NiQuaternion NiRotKey_GenInterp(float time, const void* keys, unsigned kind, unsigned count, unsigned& index, unsigned char stride);
 float NiFloatKey_GenInterp(float time, const void* keys, unsigned kind, unsigned count, unsigned& index, unsigned char stride);
 
 bool NiTransformInterpolator_Update_NiQuatTransform(Interpolator* self, float fTime, void*, Transform& kValue) {
@@ -154,7 +154,7 @@ bool NiTransformInterpolator_Update_NiQuatTransform(Interpolator* self, float fT
         const void* keys = self->data->translationKeys;
         if (count) {
             unsigned index = self->translationIndex;
-            self->value.translation = NiPosKey_GenInterp(fTime, keys, kind, count, index, stride);
+            self->value.m_kTranslate = NiPosKey_GenInterp(fTime, keys, kind, count, index, stride);
             self->translationIndex = static_cast<unsigned short>(index);
         }
     }
@@ -165,7 +165,7 @@ bool NiTransformInterpolator_Update_NiQuatTransform(Interpolator* self, float fT
         const void* keys = self->data->rotationKeys;
         if (count) {
             unsigned index = self->rotationIndex;
-            self->value.rotation = NiRotKey_GenInterp(fTime, keys, kind, count, index, stride);
+            self->value.m_kRotate = NiRotKey_GenInterp(fTime, keys, kind, count, index, stride);
             self->rotationIndex = static_cast<unsigned short>(index);
         }
     }
@@ -178,7 +178,7 @@ bool NiTransformInterpolator_Update_NiQuatTransform(Interpolator* self, float fT
             unsigned short& last = self->scaleIndex;
             unsigned index = last;
             float scale = NiFloatKey_GenInterp(fTime, keys, kind, count, index, stride);
-            self->value.scale = scale;
+            self->value.m_fScale = scale;
             last = static_cast<unsigned short>(index);
         }
     }
@@ -269,9 +269,9 @@ public:
 private:
     char pad0[0x18 - 8];
     struct Transform {
-        float tx, ty, tz, pad;
-        float rx, ry, rz;
-        float scale;
+        float m_kTranslate_x, m_kTranslate_y, m_kTranslate_z, pad;
+        float m_kRotate_m_fX, m_kRotate_m_fY, m_kRotate_m_fZ;
+        float m_fScale;
     } m_kTransformValue;
     NiTransformData* m_spData;
     char pad1[0x48 - 0x40];
@@ -284,13 +284,13 @@ bool NiTransformInterpolator::GetChannelPosed(unsigned short usChannel) const
     {
     case 0:
         if (m_spData && IsPosed(usChannel)) return false;
-        return -FLT_MAX != m_kTransformValue.tx;
+        return -FLT_MAX != m_kTransformValue.m_kTranslate_x;
     case 1:
         if (m_spData && IsPosed(usChannel)) return false;
-        return -FLT_MAX != m_kTransformValue.rx;
+        return -FLT_MAX != m_kTransformValue.m_kRotate_m_fX;
     case 2:
         if (m_spData && IsPosed(usChannel)) return false;
-        return -FLT_MAX != m_kTransformValue.scale;
+        return -FLT_MAX != m_kTransformValue.m_fScale;
     default:
         return false;
     }
@@ -515,15 +515,15 @@ bool NiQuatTransform_operator_ne(const layout::NiQuatTransform* thisTransform, c
 // @f4 0x141c20dd0  gamebryo/corelibs/nimain/NiQuaternion.inl:147
 struct Vector4
 {
-    float x;
-    float y;
-    float z;
-    float w;
+    float m_fW;
+    float m_fX;
+    float m_fY;
+    float m_fZ;
 };
 
 bool NiQuaternion_operator_ne(const Vector4* first, const Vector4* second)
 {
-    if (first->x == second->x && first->y == second->y && first->z == second->z && first->w == second->w)
+    if (first->m_fW == second->m_fW && first->m_fX == second->m_fX && first->m_fY == second->m_fY && first->m_fZ == second->m_fZ)
         return false;
     return true;
 }

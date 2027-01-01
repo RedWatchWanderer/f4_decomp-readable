@@ -471,7 +471,7 @@ class NiAVObject
 public:
     virtual void v0();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 template <class T>
@@ -495,9 +495,9 @@ void ChangePlayersEye(const NiPointer<NiAVObject>& aspFrom, const NiPointer<NiAV
             NiAVObject* old = HeadTrackTargets[i].m_pObject;
             if (old == aspFrom.m_pObject && old != aspTo.m_pObject) {
                 NiAVObject* n = aspTo.m_pObject;
-                if (n) _InterlockedIncrement(&n->refCount);
+                if (n) _InterlockedIncrement(&n->m_uiRefCount);
                 HeadTrackTargets[i].m_pObject = n;
-                if (old && AtomicDecrement(&old->refCount) == 0) old->DeleteThis();
+                if (old && AtomicDecrement(&old->m_uiRefCount) == 0) old->DeleteThis();
             }
         }
     }
@@ -651,20 +651,20 @@ namespace ns_EyeTrackingService_ChangeEyeTarget {
 struct NiAVObject {
     virtual void V0();
     virtual void DeleteThis();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
-struct NiPointerAV {
-    NiAVObject* ptr;
+struct NiPointer_NiAVObject {
+    NiAVObject* m_pObject;
 
-    NiPointerAV& operator=(NiAVObject* rhs) {
-        if (ptr != rhs) {
-            NiAVObject* old = ptr;
+    NiPointer_NiAVObject& operator=(NiAVObject* rhs) {
+        if (m_pObject != rhs) {
+            NiAVObject* old = m_pObject;
             if (rhs) {
-                _InterlockedIncrement(reinterpret_cast<long*>(&rhs->refCount));
+                _InterlockedIncrement(reinterpret_cast<long*>(&rhs->m_uiRefCount));
             }
-            ptr = rhs;
-            if (old && _InterlockedDecrement(reinterpret_cast<long*>(&old->refCount)) == 0) {
+            m_pObject = rhs;
+            if (old && _InterlockedDecrement(reinterpret_cast<long*>(&old->m_uiRefCount)) == 0) {
                 old->DeleteThis();
             }
         }
@@ -695,42 +695,42 @@ extern uint32_t uiNumNonNullTargets;
 extern uint32_t HandleMap[];
 extern float TimeToNextStateTransition[];
 extern uint16_t EyeTrackingState[];
-extern NiPointerAV HeadTrackTargets[];
+extern NiPointer_NiAVObject HeadTrackTargets[];
 extern Vec3 WorldSaccadeTargets[];
-extern NiPointerAV spEyeTrackingDebugSphere[];
+extern NiPointer_NiAVObject spEyeTrackingDebugSphere[];
 extern Vec3 NiPoint3_ZERO;
 
 void SwapEyeTrackingEntry_uint(uint32_t, uint32_t);
 }
 
 namespace EyeTrackingService {
-void ChangeEyeTarget(uint32_t auiHandle, const NiPointerAV& aspTarget) {
+void ChangeEyeTarget(uint32_t auiHandle, const NiPointer_NiAVObject& aspTarget) {
     EyeTrackingLock_2.Lock();
     for (uint32_t i = 0; i < uiCurrentNumberTracking; ++i) {
         if (HandleMap[i] == auiHandle) {
-            NiAVObject* cur = HeadTrackTargets[i].ptr;
+            NiAVObject* cur = HeadTrackTargets[i].m_pObject;
             EyeTrackingState[i] = 16;
             TimeToNextStateTransition[i] = -1.0f;
-            NiAVObject* target = aspTarget.ptr;
+            NiAVObject* target = aspTarget.m_pObject;
             if (target) {
                 if (cur) {
                     HeadTrackTargets[i] = target;
                 } else {
-                    _InterlockedIncrement(reinterpret_cast<long*>(&target->refCount));
-                    HeadTrackTargets[i].ptr = target;
+                    _InterlockedIncrement(reinterpret_cast<long*>(&target->m_uiRefCount));
+                    HeadTrackTargets[i].m_pObject = target;
                     SwapEyeTrackingEntry_uint(i, uiNumNonNullTargets);
                     uiNumNonNullTargets++;
                 }
             } else if (cur) {
-                HeadTrackTargets[i].ptr = nullptr;
-                long count79 = _InterlockedDecrement(reinterpret_cast<long*>(&cur->refCount));
+                HeadTrackTargets[i].m_pObject = nullptr;
+                long count79 = _InterlockedDecrement(reinterpret_cast<long*>(&cur->m_uiRefCount));
                 if (count79 == 0) {
                     cur->DeleteThis();
                 }
-                NiAVObject* other = spEyeTrackingDebugSphere[i].ptr;
+                NiAVObject* other = spEyeTrackingDebugSphere[i].m_pObject;
                 if (other) {
-                    spEyeTrackingDebugSphere[i].ptr = nullptr;
-                    if (_InterlockedDecrement(reinterpret_cast<long*>(&other->refCount)) == 0) {
+                    spEyeTrackingDebugSphere[i].m_pObject = nullptr;
+                    if (_InterlockedDecrement(reinterpret_cast<long*>(&other->m_uiRefCount)) == 0) {
                         other->DeleteThis();
                     }
                 }
@@ -755,13 +755,13 @@ struct Block128 {
     Block64 b0, b1;
 };
 
-struct Vec2 {
+struct NiPoint2 {
     float x, y;
 };
 
 struct ArrHeader {
     uint32_t f0, f4, f8;
-    Vec2 items[1];
+    NiPoint2 items[1];
 };
 
 struct Sub {
@@ -786,14 +786,14 @@ extern uint32_t BSShaderManager_St_uiTextureTransformCurrentBuffer;
 extern "C" void SwapEyeTrackingEntry_uint(uint32_t a, uint32_t b);
 extern "C" void ZeroEyeTrackingEntry(uint32_t a);
 
-void cand(uint32_t* arg1, Vec2* apCurrentUV) {
+void cand(uint32_t* arg1, NiPoint2* apCurrentUV) {
     EyeTrackingLock_2.Lock();
     for (uint32_t i = 0; i < uiCurrentNumberTracking; ++i) {
         if (HandleMap[i] == *arg1) {
             if (apCurrentUV) {
                 Sub* sub = EyesTracking[i]->m138;
                 if (sub) {
-                    Vec2 v = sub->m58->items[BSShaderManager_St_uiTextureTransformCurrentBuffer];
+                    NiPoint2 v = sub->m58->items[BSShaderManager_St_uiTextureTransformCurrentBuffer];
                     apCurrentUV->x = v.x;
                     apCurrentUV->y = v.y;
                 }
@@ -926,39 +926,39 @@ public:
     long m_uiRefCount;
 };
 
-class SmartPointer {
+class NiPointer_BSFaceGenAnimationData {
 public:
-    SmartPointer& operator=(const SmartPointer& rhs) {
-        BSFaceGenAnimationData* old = object;
-        BSFaceGenAnimationData* value = rhs.object;
+    NiPointer_BSFaceGenAnimationData& operator=(const NiPointer_BSFaceGenAnimationData& rhs) {
+        BSFaceGenAnimationData* old = m_pObject;
+        BSFaceGenAnimationData* value = rhs.m_pObject;
         if (old != value) {
             if (value) value->IncRefCount();
-            object = value;
+            m_pObject = value;
             if (old) old->DecRefCount();
         }
         return *this;
     }
-    SmartPointer& operator=(BSFaceGenAnimationData* rhs) {
-        BSFaceGenAnimationData* old = object;
+    NiPointer_BSFaceGenAnimationData& operator=(BSFaceGenAnimationData* rhs) {
+        BSFaceGenAnimationData* old = m_pObject;
         BSFaceGenAnimationData* value = rhs;
         if (old != value) {
             if (value) value->IncRefCount();
-            object = value;
+            m_pObject = value;
             if (old) old->DecRefCount();
         }
         return *this;
     }
 
-    BSFaceGenAnimationData* object;
+    BSFaceGenAnimationData* m_pObject;
 };
 
 class Holder {
 public:
-    SmartPointer pointer;
+    NiPointer_BSFaceGenAnimationData pointer;
 };
 
-void BSSwap_NiPointer_BSFaceGenAnimationData(Holder* at1, SmartPointer* at2) {
-    BSFaceGenAnimationData* temp = at2->object;
+void BSSwap_NiPointer_BSFaceGenAnimationData(Holder* at1, NiPointer_BSFaceGenAnimationData* at2) {
+    BSFaceGenAnimationData* temp = at2->m_pObject;
     if (temp) temp->IncRefCount();
 
     *at2 = at1->pointer;
@@ -971,39 +971,39 @@ void BSSwap_NiPointer_BSFaceGenAnimationData(Holder* at1, SmartPointer* at2) {
 // @f4 0x1409c0cc0  bscore/BSCoreUtils.h:112
 namespace ns_BSSwap_NiPointer_BSGeometry {
 
-class SmartPointer {
+class NiPointer_BSGeometry {
 public:
-    SmartPointer& operator=(const SmartPointer& rhs) {
-        BSGeometry* old = object;
-        BSGeometry* value = rhs.object;
+    NiPointer_BSGeometry& operator=(const NiPointer_BSGeometry& rhs) {
+        BSGeometry* old = m_pObject;
+        BSGeometry* value = rhs.m_pObject;
         if (old != value) {
             if (value) value->IncRefCount();
-            object = value;
+            m_pObject = value;
             if (old) old->DecRefCount();
         }
         return *this;
     }
-    SmartPointer& operator=(BSGeometry* rhs) {
-        BSGeometry* old = object;
+    NiPointer_BSGeometry& operator=(BSGeometry* rhs) {
+        BSGeometry* old = m_pObject;
         BSGeometry* value = rhs;
         if (old != value) {
             if (value) value->IncRefCount();
-            object = value;
+            m_pObject = value;
             if (old) old->DecRefCount();
         }
         return *this;
     }
 
-    BSGeometry* object;
+    BSGeometry* m_pObject;
 };
 
 class Holder {
 public:
-    SmartPointer pointer;
+    NiPointer_BSGeometry pointer;
 };
 
-void BSSwap_NiPointer_BSGeometry(Holder* at1, SmartPointer* at2) {
-    BSGeometry* temp = at2->object;
+void BSSwap_NiPointer_BSGeometry(Holder* at1, NiPointer_BSGeometry* at2) {
+    BSGeometry* temp = at2->m_pObject;
     if (temp) temp->IncRefCount();
 
     *at2 = at1->pointer;
@@ -1016,39 +1016,39 @@ void BSSwap_NiPointer_BSGeometry(Holder* at1, SmartPointer* at2) {
 // @f4 0x1409c0d50  bscore/BSCoreUtils.h:112
 namespace ns_BSSwap_NiPointer_NiAVObject {
 
-class SmartPointer {
+class NiPointer_NiAVObject {
 public:
-    SmartPointer& operator=(const SmartPointer& rhs) {
-        NiAVObject* old = object;
-        NiAVObject* value = rhs.object;
+    NiPointer_NiAVObject& operator=(const NiPointer_NiAVObject& rhs) {
+        NiAVObject* old = m_pObject;
+        NiAVObject* value = rhs.m_pObject;
         if (old != value) {
             if (value) value->IncRefCount();
-            object = value;
+            m_pObject = value;
             if (old) old->DecRefCount();
         }
         return *this;
     }
-    SmartPointer& operator=(NiAVObject* rhs) {
-        NiAVObject* old = object;
+    NiPointer_NiAVObject& operator=(NiAVObject* rhs) {
+        NiAVObject* old = m_pObject;
         NiAVObject* value = rhs;
         if (old != value) {
             if (value) value->IncRefCount();
-            object = value;
+            m_pObject = value;
             if (old) old->DecRefCount();
         }
         return *this;
     }
 
-    NiAVObject* object;
+    NiAVObject* m_pObject;
 };
 
 class Holder {
 public:
-    SmartPointer pointer;
+    NiPointer_NiAVObject pointer;
 };
 
-void BSSwap_NiPointer_NiAVObject(Holder* at1, SmartPointer* at2) {
-    NiAVObject* temp = at2->object;
+void BSSwap_NiPointer_NiAVObject(Holder* at1, NiPointer_NiAVObject* at2) {
+    NiAVObject* temp = at2->m_pObject;
     if (temp) temp->IncRefCount();
 
     *at2 = at1->pointer;
@@ -1061,39 +1061,39 @@ void BSSwap_NiPointer_NiAVObject(Holder* at1, SmartPointer* at2) {
 // @f4 0x1409c0de0  bscore/BSCoreUtils.h:112
 namespace ns_BSSwap_NiPointer_NiNode {
 
-class SmartPointer {
+class NiPointer_NiNode {
 public:
-    SmartPointer& operator=(const SmartPointer& rhs) {
-        NiNode* old = object;
-        NiNode* value = rhs.object;
+    NiPointer_NiNode& operator=(const NiPointer_NiNode& rhs) {
+        NiNode* old = m_pObject;
+        NiNode* value = rhs.m_pObject;
         if (old != value) {
             if (value) value->IncRefCount();
-            object = value;
+            m_pObject = value;
             if (old) old->DecRefCount();
         }
         return *this;
     }
-    SmartPointer& operator=(NiNode* rhs) {
-        NiNode* old = object;
+    NiPointer_NiNode& operator=(NiNode* rhs) {
+        NiNode* old = m_pObject;
         NiNode* value = rhs;
         if (old != value) {
             if (value) value->IncRefCount();
-            object = value;
+            m_pObject = value;
             if (old) old->DecRefCount();
         }
         return *this;
     }
 
-    NiNode* object;
+    NiNode* m_pObject;
 };
 
 class Holder {
 public:
-    SmartPointer pointer;
+    NiPointer_NiNode pointer;
 };
 
-void BSSwap_NiPointer_NiNode(Holder* at1, SmartPointer* at2) {
-    NiNode* temp = at2->object;
+void BSSwap_NiPointer_NiNode(Holder* at1, NiPointer_NiNode* at2) {
+    NiNode* temp = at2->m_pObject;
     if (temp) temp->IncRefCount();
 
     *at2 = at1->pointer;

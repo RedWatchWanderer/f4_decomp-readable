@@ -123,8 +123,8 @@ namespace PowerUtils
 class GridSetShimFunctor
 {
 public:
-    GridSetShimFunctor(const void* func) : pFunc(func) {}
-    const void* pFunc;
+    GridSetShimFunctor(const void* func) : rFunctor(func) {}
+    const void* rFunctor;
 };
 
 class GridSetInnerShim

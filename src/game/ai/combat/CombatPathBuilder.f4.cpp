@@ -181,10 +181,10 @@ enum RAYCASTPATH_RESULT
 struct BSRayCastPathRequest
 {
     uint32_t eType;
-    BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;
+    BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spInitialPathRequest;
     BSPathingLocation StartLocation;
-    BSPathingLocation EndLocation;
-    BSTArray<BSNavmeshEdgeLocation, BSTArrayHeapAllocator> EdgeArray;
+    BSPathingLocation GoalLocation;
+    BSTArray<BSNavmeshEdgeLocation, BSTArrayHeapAllocator> Edges;
 };
 
 namespace BSPathManagerUtils
@@ -257,10 +257,10 @@ bool CombatRayCastPath::BuildPath(const BSScrapArray<BSNavmeshEdgeLocation>& arE
     else
     {
         BSRayCastPathRequest rayCastRequest;
-        rayCastRequest.EndLocation = arEnd;
+        rayCastRequest.GoalLocation = arEnd;
         rayCastRequest.eType = RCRT_GOAL;
-        rayCastRequest.spRequest = spRequest;
-        arEdgeArray.CopyTo(rayCastRequest.EdgeArray);
+        rayCastRequest.spInitialPathRequest = spRequest;
+        arEdgeArray.CopyTo(rayCastRequest.Edges);
         BuildPath(rayCastRequest);
     }
 
@@ -312,7 +312,7 @@ public:
 
     BSPathingLocation kLocation;                                                          // 0x00
     BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> spActionAtNode;    // 0x30
-    NiPoint3 kTangent;                                                                    // 0x38
+    NiPoint3 Tangent;                                                                    // 0x38
 };
 
 
@@ -584,16 +584,16 @@ CombatPathBuilderStandard::CombatPathBuilderStandard(const BSTSmartPointer<Comba
 namespace ns_BSTArray_ConditionalRemove_BSNavmesh {
 struct BSNavmesh {
     virtual ~BSNavmesh();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct NavmeshPtr {
+struct BSTSmartPointer_BSNavmesh {
     BSNavmesh* pPtr;
 
-    ~NavmeshPtr() {
+    ~BSTSmartPointer_BSNavmesh() {
         BSNavmesh* p = pPtr;
         if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
+            if (_InterlockedDecrement(&p->uiRefCount) == 0) {
                 delete p;
             }
         }
@@ -603,28 +603,28 @@ struct NavmeshPtr {
 struct Array;
 
 extern "C" {
-uint32_t SortedFind_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator(const Array* arr, const NavmeshPtr* val);
+uint32_t SortedFind_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator(const Array* arr, const BSTSmartPointer_BSNavmesh* val);
 void BSTArray_Remove_BSNavmesh(Array* arr, uint32_t idx, uint32_t count);
 }
 
 struct Ctx {
-    const Array* other;
+    const Array* connectedNavmeshArray;
 };
 
 struct Iter {
-    NavmeshPtr* ptr;
+    BSTSmartPointer_BSNavmesh* ptr;
     Iter() : ptr(0) {}
-    Iter(NavmeshPtr* p) : ptr(p) {}
+    Iter(BSTSmartPointer_BSNavmesh* p) : ptr(p) {}
 };
 
 struct EndIter {
-    NavmeshPtr* ptr;
-    EndIter(NavmeshPtr* p) : ptr(p) {}
+    BSTSmartPointer_BSNavmesh* ptr;
+    EndIter(BSTSmartPointer_BSNavmesh* p) : ptr(p) {}
     ~EndIter() {}
 };
 
 struct Array : public BSScrapArrayAllocator, public BSTArrayBase {
-    NavmeshPtr* Data() const { return static_cast<NavmeshPtr*>(data); }
+    BSTSmartPointer_BSNavmesh* Data() const { return static_cast<BSTSmartPointer_BSNavmesh*>(data); }
 
     Iter Begin() const {
         if (size == 0) {
@@ -644,8 +644,8 @@ struct Array : public BSScrapArrayAllocator, public BSTArrayBase {
         if (remain < count) {
             count = remain;
         }
-        Data()[idx].~NavmeshPtr();
-        MoveItems(data, idx, size - count, count, sizeof(NavmeshPtr));
+        Data()[idx].~BSTSmartPointer_BSNavmesh();
+        MoveItems(data, idx, size - count, count, sizeof(BSTSmartPointer_BSNavmesh));
         if (--size == 0) {
             return Iter(0);
         }
@@ -672,7 +672,7 @@ void Array::BSTArray_ConditionalRemove_BSNavmesh(Ctx* aFunctor, bool abRemoveFas
     uint32_t curSize;
     while (curr.ptr != End(curSize = size).ptr && result == 1) {
         Iter& ref = curr;
-        if (SortedFind_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator(aFunctor->other, ref.ptr) == 0xFFFFFFFFu) {
+        if (SortedFind_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator(aFunctor->connectedNavmeshArray, ref.ptr) == 0xFFFFFFFFu) {
             if (abRemoveFast) {
                 curr = RemoveFastAt(ref, curSize);
             } else {
@@ -713,43 +713,43 @@ struct ScopedSpinLock {
 
 // One bucket of the hash table: key, value and the next entry of the chain.
 struct HashEntry {
-    uint32_t key;
-    void* value;
-    HashEntry* next;
+    uint32_t Key;
+    void* Value;
+    HashEntry* pNext;
 };
 
 // A hash table keyed by a 32-bit value, guarded by a spin lock.
 struct LockedHashTable {
     uint64_t header;
     uint32_t unk08;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-    HashEntry* endOfChain;
+    uint32_t Map_uiSize;
+    uint32_t Map_uiFree;
+    uint32_t Map_uiLastFree;
+    HashEntry* Map_pTerminator;
     uint64_t unk20;
-    HashEntry* entries;
-    BSSpinLock lock;
+    HashEntry* Map_pTable;
+    BSSpinLock Lock;
 
     bool GetAt(uint32_t key, void*& value)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
         HashEntry* result = 0;
-        if (entries) {
-            HashEntry* entry = &entries[hash & (capacity - 1)];
-            if (entry && entry->next) {
+        if (Map_pTable) {
+            HashEntry* entry = &Map_pTable[hash & (Map_uiSize - 1)];
+            if (entry && entry->pNext) {
                 do {
-                    if (entry->key == key) {
+                    if (entry->Key == key) {
                         result = entry;
                         break;
                     }
-                    entry = entry->next;
-                } while (entry && entry != endOfChain);
+                    entry = entry->pNext;
+                } while (entry && entry != Map_pTerminator);
             }
         }
         bool found = result != 0;
         if (found) {
-            value = result->value;
+            value = result->Value;
         }
         return found;
     }
@@ -757,7 +757,7 @@ struct LockedHashTable {
 
 bool CombatEventSource_IsRegistered_CombatPathTeleportEvent(LockedHashTable* table, void* argument)
 {
-    ScopedSpinLock guard(&table->lock);
+    ScopedSpinLock guard(&table->Lock);
     uint32_t key = CombatEventT_CombatPathTeleportEvent_uiEventID;
     bool result = false;
     void* value;

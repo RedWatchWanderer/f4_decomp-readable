@@ -195,7 +195,7 @@ protected:
     uint64_t unknown048;
     uint64_t unknown050;
     uint64_t unknown058;
-    uint64_t unknown060;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unknown070;
     uint64_t unknown078;
@@ -223,53 +223,53 @@ protected:
 class Actor : public TESObjectREFR {};
 
 // src: reasoned name (handle resolver's owning output)
-struct SmartPtr {
-    SmartPtr() : object(nullptr) {}
+struct NiPointer_TESObjectREFR {
+    NiPointer_TESObjectREFR() : m_pObject(nullptr) {}
 
-    TESObjectREFR* object;
+    TESObjectREFR* m_pObject;
 };
 
 // src: reasoned name (handle resolver)
-bool ResolveHandle(const unsigned int* handle, SmartPtr& result);
+bool ResolveHandle(const unsigned int* handle, NiPointer_TESObjectREFR& result);
 
 // src: reasoned name (typed reference handle)
-struct ObjectRefHandle {
-    uint32_t value;
+struct BSPointerHandle_TESObjectREFR {
+    uint32_t iBits;
 
-    bool Resolve(SmartPtr& result) const
+    bool Resolve(NiPointer_TESObjectREFR& result) const
     {
-        return ResolveHandle(&value, result);
+        return ResolveHandle(&iBits, result);
     }
 
     bool HasValue() const
     {
-        return value != 0;
+        return iBits != 0;
     }
 };
 
 // src: reasoned name (owns the reference acquired by handle resolution)
-class ShooterReference {
+class BSPointerHandleSmartPointer {
 public:
-    explicit ShooterReference(ObjectRefHandle handle)
+    explicit BSPointerHandleSmartPointer(BSPointerHandle_TESObjectREFR handle)
     {
-        SmartPtr resolved;
+        NiPointer_TESObjectREFR resolved;
         handle.Resolve(resolved);
-        object = resolved.object;
+        m_pObject = resolved.m_pObject;
     }
 
-    ~ShooterReference()
+    ~BSPointerHandleSmartPointer()
     {
-        if (object)
-            object->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
 
-    TESObjectREFR* Get() const { return object; }
+    TESObjectREFR* Get() const { return m_pObject; }
 
 private:
-    ShooterReference(const ShooterReference&);
-    ShooterReference& operator=(const ShooterReference&);
+    BSPointerHandleSmartPointer(const BSPointerHandleSmartPointer&);
+    BSPointerHandleSmartPointer& operator=(const BSPointerHandleSmartPointer&);
 
-    TESObjectREFR* object;
+    TESObjectREFR* m_pObject;
 };
 
 
@@ -307,10 +307,10 @@ protected:
     uint64_t unknown190;
     uint64_t spLight_m_pObject;
     uint64_t spActorCause_m_pObject;
-    ObjectRefHandle shooter;
-    ObjectRefHandle desiredTarget;
+    BSPointerHandle_TESObjectREFR shooter;
+    BSPointerHandle_TESObjectREFR desiredTarget;
 
-    ObjectRefHandle GetShooter() const
+    BSPointerHandle_TESObjectREFR GetShooter() const
     {
         return shooter;
     }
@@ -382,7 +382,7 @@ void ConeProjectile::UpdateImpl(float afDelta)
 
     bool stopped = speedMult <= 0.0f;
     Actor* shooterActor = nullptr;
-    const ShooterReference spshooter(GetShooter());
+    const BSPointerHandleSmartPointer spshooter(GetShooter());
 
     TESObjectREFR* shooterRef = spshooter.Get();
     if (shooterRef && shooterRef->formType == FormType::Actor)
@@ -468,13 +468,13 @@ public:
         hkVector4f invDirection;
         invDirection.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_MAX>(direction);
         invDirection.setInt24W(int(direction.greaterEqualZero().getMask<hkVector4ComparisonMask::MASK_XYZ>()));
-        ray.m_direction = direction;
-        ray.m_invDirection = invDirection;
-        ray.m_origin = aStart;
+        npCastQuery_m_ray.m_direction = direction;
+        npCastQuery_m_ray.m_invDirection = invDirection;
+        npCastQuery_m_ray.m_origin = aStart;
     }
 
     unsigned char unknown000[0x20];
-    hkcdRay ray;
+    hkcdRay npCastQuery_m_ray;
     unsigned char unknown050[0xc0 - 0x50];
     hkRefPtr<const hknpBSWorld> spCastWorld;
     unsigned __int64 CustomCollideLayers;

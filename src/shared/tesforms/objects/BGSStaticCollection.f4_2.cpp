@@ -416,7 +416,7 @@ class StaticCollection;
 
 struct CollectLambda {
     unsigned* aLayer;
-    BSTArray<Item*>* items;
+    BSTArray<Item*>* colA;
 };
 
 struct CombineLambda {
@@ -426,9 +426,9 @@ struct CombineLambda {
 };
 
 struct BuildLambda {
-    StaticCollection* collection;
-    NodeArena* arena;
-    hknpMaterial* material;
+    StaticCollection* staticObjMergeListA;
+    NodeArena* havoklist;
+    hknpMaterial* defaultPhysicsStaticMaterial;
 };
 
 void BSTObjectArena_ForEach_bhkNPCollisionObject(StaticCollection* collection, CollectLambda* functor);
@@ -438,10 +438,10 @@ int BGSStaticCollection_lambda_e6d70c67_operator_call(BuildLambda* self, unsigne
 {
     BSTArray<Item*> items;
     CollectLambda collect = { &aLayer, &items };
-    BSTObjectArena_ForEach_bhkNPCollisionObject(self->collection, &collect);
+    BSTObjectArena_ForEach_bhkNPCollisionObject(self->staticObjMergeListA, &collect);
 
     hkLocalArray<hknpBodyCinfo> combinedStaticBodies(items.size);
-    CombineLambda combine = { &combinedStaticBodies, self->arena };
+    CombineLambda combine = { &combinedStaticBodies, self->havoklist };
     Item** it = items.size == 0 ? 0 : static_cast<Item**>(items.data);
     Item** end = items.size == 0 ? 0 : static_cast<Item**>(items.data) + items.size;
     Item*** cursor = &it;
@@ -468,7 +468,7 @@ int BGSStaticCollection_lambda_e6d70c67_operator_call(BuildLambda* self, unsigne
             colA->removeReference();
             colA->removeReference();
 
-            data->m_materials.expandOne() = *self->material;
+            data->m_materials.expandOne() = *self->defaultPhysicsStaticMaterial;
 
             void* systemMemory = AllocateFromManager(0x28, 0, false);
             bhkPhysicsSystem* system = systemMemory ? bhkPhysicsSystem_ctor_hknpPhysicsSystemData(systemMemory, data) : 0;
@@ -481,7 +481,7 @@ int BGSStaticCollection_lambda_e6d70c67_operator_call(BuildLambda* self, unsigne
             void* extraMemory = AllocateFromManager(0x20, 0, false);
             NiObjectNET_AddExtraData(node.m_pObject, extraMemory ? BSXFlags_ctor_int(extraMemory, 2) : 0);
 
-            NodeArena* arena = self->arena;
+            NodeArena* arena = self->havoklist;
             NiPoint3 translate;
             translate.x = combinedBodyPos.getComponent(hkVector4fComparison_maskToComparison_4_BGSStaticCollection) * fHk2BSScaleSC_BGSStaticCollection;
             translate.y = combinedBodyPos.getComponent(hkVector4fComparison_maskToComparison_8_BGSStaticCollection) * fHk2BSScaleSC_BGSStaticCollection;

@@ -132,12 +132,12 @@ const char* GetWardStateName(int aeState)
 }
 
 // @f4 0x14007ba40  shared/magic/MagicSystem.cpp:419
-struct Inner7040 { char pad[0x70]; unsigned int flags; };
-struct Obj7040 { char pad[0x10]; Inner7040* inner; };
+struct Inner7040 { char pad[0x70]; unsigned int data_iFlags; };
+struct Obj7040 { char pad[0x10]; Inner7040* pEffectSetting; };
 __inline bool bit18(unsigned int f) { unsigned int s = f >> 18; return (s & 1) != 0; }
 bool MagicSystem_CheckBoundItemEffects(Obj7040* a, Obj7040* b)
 {
-    return a && b && bit18(a->inner->flags) && bit18(b->inner->flags);
+    return a && b && bit18(a->pEffectSetting->data_iFlags) && bit18(b->pEffectSetting->data_iFlags);
 }
 
 // @f4 0x14007ba80  shared/magic/MagicSystem.cpp:502
@@ -244,16 +244,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int MagicSystem_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -261,11 +261,11 @@ int MagicSystem_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused
 }
 
 // @f4 0x14007bcf0  bsmain/Setting.h:728
-struct S { uint8_t* flag; void* obj; };
+struct S { uint8_t* bres; void* __this; };
 int MagicSystem_lambda_8070c6ed_operator_call(S* self, void* a, void* b) {
     if (b) {
-        void* obj = self->obj;
-        uint8_t* flag = self->flag;
+        void* obj = self->__this;
+        uint8_t* flag = self->bres;
         void** vt = *(void***)obj;
         bool r = ((bool(*)(void*, void*))vt[4])(obj, b);
         *flag &= (uint8_t)r;
@@ -301,14 +301,14 @@ private:
 class GetMagicItemDescriptionFunctor : public MagicItemTraversalFunctor {
 public:
     GetMagicItemDescriptionFunctor(DescriptionBuffer* output, void* context, void* options)
-        : description(output), effectContext(context), descriptionOptions(options), hasText(false) {}
+        : pBuffer(output), pBeginTagFormat(context), pEndTagFormat(options), bHitDescription(false) {}
     virtual unsigned int GetMagicItemDescriptionFunctor_operator_call(EffectItem* effect);
 
 private:
-    DescriptionBuffer* description;
-    void* effectContext;
-    void* descriptionOptions;
-    bool hasText;
+    DescriptionBuffer* pBuffer;
+    void* pBeginTagFormat;
+    void* pEndTagFormat;
+    bool bHitDescription;
 };
 
 extern "C" unsigned int MagicItem_Traverse(MagicItem* item, MagicItemTraversalFunctor* visitor);
@@ -551,19 +551,19 @@ public:
     uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_15c2dda6_lambda_37dac662(Visitor* visitor, Value** const& wanted);
 
     unsigned char unknown000[0x20];
-    ChildArray children;
+    ChildArray ParentSlotA;
     uint32_t uiFlags;
     Value* pConditionActorValue;
 };
 
 uint32_t BGSEquipSlot::BGSEquipSlot_ForEachBaseSlot_lambda_15c2dda6_lambda_37dac662(Visitor* arCheckSlotFunctor, Value** const& arFunctor)
 {
-    if (!children.empty())
+    if (!ParentSlotA.empty())
     {
         if (IsEnabled())
         {
             uint32_t result = 1;
-            for (BGSEquipSlot* child : children)
+            for (BGSEquipSlot* child : ParentSlotA)
             {
                 result = child->BGSEquipSlot_ForEachBaseSlot_lambda_15c2dda6_lambda_37dac662(arCheckSlotFunctor, arFunctor);
                 if (result != 1)
@@ -784,18 +784,18 @@ void BSTArray_char_cdecl_void_BSTArrayHeapAllocator_DestructItems()
 // @f4 0x14007c6c0  shared/tesforms/character/BGSEquipSlot.h:60
 struct UnkObject {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t ParentSlotA_pBuffer;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    void* unk40;
+    void* pConditionActorValue;
 };
 
 void* BGSEquipSlot_QConditionActorValue(UnkObject* self) {
-    return self->unk40;
+    return self->pConditionActorValue;
 }
 
 // @f4 0x14007c6d0  shared/misc/GlobalFunc.h:570
@@ -860,27 +860,27 @@ void* FixedStrings_QRightMagicNode()
 // @f4 0x14007c720  bscore/BSTArray.inl:276
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
 struct Owner {
-    void* unk00;       // +0x00
+    void* pBuffer;       // +0x00
     void* unk08;       // +0x08
-    uint32_t f10;      // +0x10
+    uint32_t iSize;      // +0x10
 };
 
 void* BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_begin(Owner* self, void** dst)
 {
-    if (self->f10 == 0) {
+    if (self->iSize == 0) {
         *dst = 0;
         return dst;
     }
-    *dst = self->unk00;
+    *dst = self->pBuffer;
     return dst;
 }
 
 // @f4 0x14007c740  bscore/BSTArray.inl:297
-struct S740 { void** data; char pad[8]; uint32_t count; };
+struct S740 { void** data; char pad[8]; uint32_t iSize; };
 
 void** BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_end(S740* self, void** out)
 {
-    uint32_t n = self->count;
+    uint32_t n = self->iSize;
     if (n == 0) { *out = 0; return out; }
     *out = self->data + n;
     return out;
@@ -1148,29 +1148,29 @@ struct BSTArrayHeapAllocator
     uint32_t iAllocSize;
 };
 
-struct EntryArray
+struct BSTArray_char_void
 {
     BSTArrayHeapAllocator allocator;
-    uint32_t count;
+    uint32_t iSize;
 };
 
-extern EntryArray EffectNoCastReasonsA;
+extern BSTArray_char_void EffectNoCastReasonsA;
 
-void BSTArray_char_cdecl_void_BSTArrayHeapAllocator_DestructItems(EntryArray* array, uint32_t first, uint32_t count);
+void BSTArray_char_cdecl_void_BSTArrayHeapAllocator_DestructItems(BSTArray_char_void* array, uint32_t first, uint32_t count);
 void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_dtor(uint32_t* count);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 void atexit_EffectNoCastReasonsA()
 {
-    EntryArray& array = EffectNoCastReasonsA;
+    BSTArray_char_void& array = EffectNoCastReasonsA;
     if (array.allocator.pBuffer)
     {
-        BSTArray_char_cdecl_void_BSTArrayHeapAllocator_DestructItems(&array, 0, array.count);
+        BSTArray_char_cdecl_void_BSTArrayHeapAllocator_DestructItems(&array, 0, array.iSize);
         BSTArrayHeapAllocator_Deallocate(&array.allocator);
-        array.count = 0;
+        array.iSize = 0;
     }
-    BSTArrayBase_dtor(&array.count);
+    BSTArrayBase_dtor(&array.iSize);
     BSTArrayHeapAllocator_dtor(&array.allocator);
 }
 }   // namespace ns_atexit_EffectNoCastReasonsA

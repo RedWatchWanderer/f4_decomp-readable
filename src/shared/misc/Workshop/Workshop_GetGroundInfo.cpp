@@ -63,7 +63,7 @@ public:
     hkUint16 m_maxTimDistance;                                                 // 0x74
     hkUint16 m_maxContactDistance;                                             // 0x76
     hkUint32 m_indexIntoActiveListOrDeactivatedIslandId;                       // 0x78
-    hkHalf m_radiusOfComMotionSphere;                                          // 0x7c
+    hkHalf m_radiusOfComCenteredBoundingSphere;                                          // 0x7c
     hkUint8 m_spuFlags;                                                        // 0x7e
     hkUint8 m_padding;                                                         // 0x7f
     hkUint64 m_motionToBodyRotation;                                           // 0x80
@@ -93,10 +93,10 @@ void hknpWorld_castShape(const hknpBSWorld* apWorld, const hknpShapeCastQuery& a
 class hknpBSWorld {
 public:
     // Q14: the world's unchecked body accessor (index into the body buffer); the read-access check is made by the caller
-    const hknpBody& getBodyUnchecked(hknpBodyId aId) const { return m_bodies[(int)aId.value()]; }
+    const hknpBody& getBodyUnchecked(hknpBodyId aId) const { return m_bodyManager_m_bodies_m_data[(int)aId.value()]; }
 
     unsigned char pad_000[0x20];
-    hknpBody* m_bodies;  // 0x20
+    hknpBody* m_bodyManager_m_bodies_m_data;  // 0x20
     unsigned char pad_028[0x668];
     hknpThreadSafetyCheck m_threadSafetyCheck;
 };

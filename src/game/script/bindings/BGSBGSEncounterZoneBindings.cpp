@@ -88,7 +88,7 @@ namespace ns_BGSBGSEncounterZoneBindings_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -100,11 +100,11 @@ bool BGSBGSEncounterZoneBindings_lambda_4b841932_operator_call(void* context, En
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -130,12 +130,12 @@ struct ScrapPointerArray {
 struct ScrapPointerCollector {
     uint32_t BGSBGSEncounterZoneBindings_lambda_ae89de01_operator_call(void* item);
 
-    ScrapPointerArray* array;
+    ScrapPointerArray* outrefA;
 };
 
 // Appends item to the collected array; always continues.
 uint32_t ScrapPointerCollector::BGSBGSEncounterZoneBindings_lambda_ae89de01_operator_call(void* item) {
-    ScrapPointerArray* items = array;
+    ScrapPointerArray* items = outrefA;
     uint32_t capacity = items->allocator.capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&items->allocator);
     uint32_t index = items->base.AddUninitialized(functor, capacity, sizeof(void*));
@@ -226,10 +226,10 @@ struct CountActor {
 };
 
 struct lambda_8a7466084a65bc66e5a651a5a7392753 {
-    BGSEncounterZone* apSelf;
-    BGSKeyword*& required;
-    BGSKeyword*& excluded;
-    CountActor& visitor;
+    BGSEncounterZone* arZone;
+    BGSKeyword*& apRequired;
+    BGSKeyword*& apExcluded;
+    CountActor& functor;
 };
 
 extern BSContainer::ForEachResult BGSBGSEncounterZoneBindings_lambda_8a746608_operator_call(
@@ -264,14 +264,14 @@ int mem_EncounterZone_CountActors(BSScript::IVirtualMachine* apVM, unsigned int 
 
 // @f4 0x1413a6a10  game/script/bindings/BGSBGSEncounterZoneBindings.cpp:121
 namespace ns_GameScript_BindBGSEncounterZoneTypeToScript {
-struct Holder {
-    Sink* sink;
+struct BSTSmartPointer_BSScript_IVirtualMachine {
+    Sink* pPtr;
 };
 
 // Reports entry 106 as "EncounterZone".  src: STRING "EncounterZone"
-void GameScript_BindBGSEncounterZoneTypeToScript(Holder* apVM)
+void GameScript_BindBGSEncounterZoneTypeToScript(BSTSmartPointer_BSScript_IVirtualMachine* apVM)
 {
-    apVM->sink->Report(106, "EncounterZone");
+    apVM->pPtr->Report(106, "EncounterZone");
 }
 }   // namespace ns_GameScript_BindBGSEncounterZoneTypeToScript
 
@@ -384,8 +384,8 @@ struct Object {
     ObjectTypeInfo* pType;
 };
 
-struct Holder {
-    Object* pair;
+struct BSTSmartPointer_BSScript_Object {
+    Object* pPtr;
 };
 
 struct IObjectHandlePolicy;
@@ -464,15 +464,15 @@ struct IVirtualMachine {
     SourceVTable* vtable;
 };
 
-void BSScript_ObjectBindPolicy_BindObject(void* object, Holder* holder, void* item);
+void BSScript_ObjectBindPolicy_BindObject(void* object, BSTSmartPointer_BSScript_Object* holder, void* item);
 
 // Generic: forwards a shared item through a sink when the probe accepts it.
-void BSScript_Internal_BindCObject_Actor_BGSBGSEncounterZoneBindings(Holder* holder, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_Actor_BGSBGSEncounterZoneBindings(BSTSmartPointer_BSScript_Object* holder, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* held = 0;
     uint32_t value = 0;
-    if (holder->pair->pType) {
-        held = holder->pair->pType;
+    if (holder->pPtr->pType) {
+        held = holder->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
     }
     if (arVM->vtable->probe(arVM, &held->sName, &value)) {
@@ -497,7 +497,7 @@ struct ActorVisitor;
 
 ForEachResult BGSBGSEncounterZoneBindings_lambda_8a746608_operator_call(const ActorVisitor& aVisitor, const uint32_t& arValue);
 
-class ActorHandleArray
+class BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5
 {
 public:
     class iterator
@@ -514,12 +514,12 @@ public:
 
     iterator begin() const
     {
-        return iterator(!size ? nullptr : data);
+        return iterator(!iSize ? nullptr : pBuffer);
     }
 
     iterator end() const
     {
-        return iterator(!size ? nullptr : data + size);
+        return iterator(!iSize ? nullptr : pBuffer + iSize);
     }
 
     template <class F>
@@ -534,10 +534,10 @@ public:
         return result;
     }
 
-    uint32_t* data;
-    uint32_t capacity;
+    uint32_t* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unknown0C;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 class ProcessLists
@@ -546,7 +546,7 @@ public:
     ForEachResult ForAllActors(const ActorVisitor& aVisitor) const;
 
     uint64_t unknown00[20];
-    ActorHandleArray* AllProcessArrays[4];
+    BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5* AllProcessArrays[4];
 };
 
 // src: PC_PDB_2019 0x1413a7380 (ProcessLists::ForAllActors<lambda>; placeholder name)
@@ -567,7 +567,7 @@ struct ActorVisitor;
 
 ForEachResult BGSBGSEncounterZoneBindings_lambda_ceb76a2c_operator_call(const ActorVisitor& aVisitor, const uint32_t& arValue);
 
-class ActorHandleArray
+class BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5
 {
 public:
     class iterator
@@ -584,12 +584,12 @@ public:
 
     iterator begin() const
     {
-        return iterator(!size ? nullptr : data);
+        return iterator(!iSize ? nullptr : pBuffer);
     }
 
     iterator end() const
     {
-        return iterator(!size ? nullptr : data + size);
+        return iterator(!iSize ? nullptr : pBuffer + iSize);
     }
 
     template <class F>
@@ -604,10 +604,10 @@ public:
         return result;
     }
 
-    uint32_t* data;
-    uint32_t capacity;
+    uint32_t* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unknown0C;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 class ProcessLists
@@ -616,7 +616,7 @@ public:
     ForEachResult ForAllActors(const ActorVisitor& aVisitor) const;
 
     uint64_t unknown00[20];
-    ActorHandleArray* AllProcessArrays[4];
+    BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5* AllProcessArrays[4];
 };
 
 // src: PC_PDB_2019 0x1413a7410 (ProcessLists::ForAllActors<lambda>; placeholder name)
@@ -641,16 +641,16 @@ class ValueArray
 public:
     uint32_t BSTArray_ForEach_lambda_8a746608(Visitor* visitor);
 
-    uint32_t* data;
+    uint32_t* pBuffer;
     uint8_t unknown008[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 uint32_t ValueArray::BSTArray_ForEach_lambda_8a746608(Visitor* visitor)
 {
     uint32_t result = 1;
-    uint32_t* begin = count == 0 ? 0 : data;
-    uint32_t* end = count == 0 ? 0 : data + count;
+    uint32_t* begin = iSize == 0 ? 0 : pBuffer;
+    uint32_t* end = iSize == 0 ? 0 : pBuffer + iSize;
     for (uint32_t* element = begin; element != end; ++element)
     {
         uint32_t value = *element;
@@ -666,7 +666,7 @@ namespace ns_BSTArray_ForEach_lambda_ceb76a2c {
 struct FormVisitor;
 struct FormId
 {
-    uint32_t value;
+    uint32_t iBits;
 };
 
 uint32_t BGSBGSEncounterZoneBindings_lambda_ceb76a2c_operator_call(FormVisitor* visitor, const FormId& id);
@@ -969,10 +969,10 @@ typedef void (*EncounterZoneCallback)(EncounterZone* zone);
 
 union TypeInfo
 {
-    void* complexType;
+    void* uData;
     uint32_t uData_eRawType;
 
-    TypeInfo() : complexType(0) {}
+    TypeInfo() : uData(0) {}
 
     void SetNone()
     {
@@ -983,11 +983,11 @@ union TypeInfo
 struct NativeFunction
 {
     const void* vtable;
-    uint32_t referenceCount;
-    const char* functionName;
-    const char* className;
-    const char* stateName;
-    TypeInfo resultType;
+    uint32_t uiRefCount;
+    const char* sName;
+    const char* sObjName;
+    const char* sStateName;
+    TypeInfo kRetType;
     uint8_t argumentMetadata[0x20];
     EncounterZoneCallback callback;
 };
@@ -1023,7 +1023,7 @@ NativeFunction* BSScript_NativeFunction0_BGSEncounterZone_void_ctor(NativeFuncti
     scope.Enter();
     TypeInfo result;
     result.SetNone();
-    function->resultType = result;
+    function->kRetType = result;
     scope.Leave();
     return function;
 }
@@ -1178,45 +1178,45 @@ void* UnpackScriptForm(const void* akVar) {
 // @f4 0x1413a7f70  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_BGSEncounterZone_void_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction0_BGSEncounterZone {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction0_BGSEncounterZone_void_HasStub(Attached12ed* self)
+bool BSScript_NativeFunction0_BGSEncounterZone_void_HasStub(BSScript_NativeFunction0_BGSEncounterZone* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction0_BGSEncounterZone_void_HasStub
 
 // @f4 0x1413a7f80  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_HasStub_BGSEncounterZone_int {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction2 {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction2_HasStub_BGSEncounterZone_int(Attached12ed* self)
+bool BSScript_NativeFunction2_HasStub_BGSEncounterZone_int(BSScript_NativeFunction2* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction2_HasStub_BGSEncounterZone_int
 
 // @f4 0x1413a7f90  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_HasStub_BGSEncounterZone_Actor {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction2 {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction2_HasStub_BGSEncounterZone_Actor(Attached12ed* self)
+bool BSScript_NativeFunction2_HasStub_BGSEncounterZone_Actor(BSScript_NativeFunction2* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction2_HasStub_BGSEncounterZone_Actor
 
@@ -1244,23 +1244,23 @@ typedef void (*ScriptCallback)(ScriptVM*, uint32_t stackId, ScriptArguments*);
 
 struct StackFrame
 {
-    ScratchAllocator* allocator;
+    ScratchAllocator* rkParent;
 };
 
 uint32_t BSScript_Stack_GetPageForFrame(ScratchAllocator* allocator, const StackFrame* block);
 bool BSScript_NativeFunction0_StubHandler_CallStub_BGSEncounterZone_0(ScriptOutput* output, ScriptCallback callback, ScriptVM* vm, uint32_t stackId, ScriptResult* result);
 
-struct NativeScriptCall
+struct BSScript_NativeFunction0_BGSEncounterZone
 {
     uint8_t functionMetadata[0x50];
-    ScriptCallback callback;
+    ScriptCallback pStub;
 };
 
-bool BSScript_NativeFunction0_BGSEncounterZone_void_MarshallAndDispatch(NativeScriptCall* call, ScriptOutput* arSelf, ScriptVM* arVM,
+bool BSScript_NativeFunction0_BGSEncounterZone_void_MarshallAndDispatch(BSScript_NativeFunction0_BGSEncounterZone* call, ScriptOutput* arSelf, ScriptVM* arVM,
                     uint32_t auiStackID, ScriptResult* arRetVal, const StackFrame* arStackFrame)
 {
-    BSScript_Stack_GetPageForFrame(arStackFrame->allocator, arStackFrame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSEncounterZone_0(arSelf, call->callback, arVM, auiStackID, arRetVal);
+    BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_BGSEncounterZone_0(arSelf, call->pStub, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction0_BGSEncounterZone_void_MarshallAndDispatch
 
@@ -1276,7 +1276,7 @@ class Stack;
 
 class Variable {
 public:
-    uint64_t type;
+    uint64_t VarType;
     union {
         int32_t i;
         uint32_t u;
@@ -1284,20 +1284,20 @@ public:
         bool b;
         void* p;
         uint64_t raw;
-    } value;
+    } uiValue;
 };
 
 class StackFrame {
 public:
-    Stack* parent;
-    void* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
+    Stack* rkParent;
+    void* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
     void* instructions;
     uint32_t instructionCount;
     uint32_t ip;
-    uint64_t extra;
-    uint32_t size;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 } // namespace BSScript
@@ -1318,7 +1318,7 @@ public:
     bool MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result, const StackFrame& frame) const;
 
     uint64_t vtable_placeholder[9];
-    void* callback;
+    void* pStub;
 };
 
 } // namespace BSScript
@@ -1331,10 +1331,10 @@ bool BSScript::NativeFunction2<BGSEncounterZone, int, BGSKeyword*, BGSKeyword*>:
     BSScript::Variable& arRetVal,
     const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    BGSKeyword* p1 = 0 < arStackFrame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint), arVM) : nullptr;
-    BGSKeyword* p2 = 1 < arStackFrame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, uipageHint), arVM) : nullptr;
-    return BSScript_NativeFunction2_StubHandler_CallStub_BGSEncounterZone_int(arSelf, callback, p1, p2, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    BGSKeyword* p1 = 0 < arStackFrame.uiSize ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint), arVM) : nullptr;
+    BGSKeyword* p2 = 1 < arStackFrame.uiSize ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 1, uipageHint), arVM) : nullptr;
+    return BSScript_NativeFunction2_StubHandler_CallStub_BGSEncounterZone_int(arSelf, pStub, p1, p2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSEncounterZone_int
 
@@ -1354,7 +1354,7 @@ class ArrayWrapper {};
 
 class Variable {
 public:
-    uint64_t type;
+    uint64_t VarType;
     union {
         int32_t i;
         uint32_t u;
@@ -1362,20 +1362,20 @@ public:
         bool b;
         void* p;
         uint64_t raw;
-    } value;
+    } uiValue;
 };
 
 class StackFrame {
 public:
-    Stack* parent;
-    void* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
+    Stack* rkParent;
+    void* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
     void* instructions;
     uint32_t instructionCount;
     uint32_t ip;
-    uint64_t extra;
-    uint32_t size;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 } // namespace BSScript
@@ -1396,7 +1396,7 @@ public:
     bool MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result, const StackFrame& frame) const;
 
     uint64_t vtable_placeholder[9];
-    void* callback;
+    void* pStub;
 };
 
 } // namespace BSScript
@@ -1409,10 +1409,10 @@ bool BSScript::NativeFunction2<BGSEncounterZone, BSScript::ArrayWrapper<Actor*>,
     BSScript::Variable& arRetVal,
     const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    BGSKeyword* p1 = 0 < arStackFrame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint), arVM) : nullptr;
-    BGSKeyword* p2 = 1 < arStackFrame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, uipageHint), arVM) : nullptr;
-    return BSScript_NativeFunction2_StubHandler_CallStub_BGSEncounterZone_ArrayWrapper(arSelf, callback, p1, p2, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    BGSKeyword* p1 = 0 < arStackFrame.uiSize ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint), arVM) : nullptr;
+    BGSKeyword* p2 = 1 < arStackFrame.uiSize ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 1, uipageHint), arVM) : nullptr;
+    return BSScript_NativeFunction2_StubHandler_CallStub_BGSEncounterZone_ArrayWrapper(arSelf, pStub, p1, p2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSEncounterZone_ArrayWrapper
 

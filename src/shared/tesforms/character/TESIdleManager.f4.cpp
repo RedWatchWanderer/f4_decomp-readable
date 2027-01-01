@@ -184,15 +184,15 @@ void TESIdleManager::InitLoadedIdles() {
 // @f4 0x1405aa690  shared/tesforms/character/TESIdleManager.cpp:281
 namespace ns_TESIdleManager_DestroyRootIdleArrays {
 extern void NiFree_NiMemoryDefines(void*);
-template<class T,class A>class NiTLargeArray {public:virtual ~NiTLargeArray(){NiFree_NiMemoryDefines(data);}T* data;unsigned int capacity,size,filled,growth;T NiFormArray_GetFormAt(unsigned int);};
+template<class T,class A>class NiTLargeArray {public:virtual ~NiTLargeArray(){NiFree_NiMemoryDefines(m_pBase);}T* m_pBase;unsigned int m_uiMaxSize,m_uiSize,filled,m_uiGrowBy;T NiFormArray_GetFormAt(unsigned int);};
 struct String {void* field0;void BSFixedString_dtor();~String(){BSFixedString_dtor();}};
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
-struct Value {NiTLargeArray<TESForm*,NiTMallocInterface<TESForm*>> first,second;String name;static void operator delete(void* p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(p,false);}};
-struct Node {Node* next;unsigned __int64 key;Value* value;};
-struct Map {virtual void slot0();virtual unsigned int Hash(unsigned __int64)const;unsigned int buckets;Node** table;unsigned int count;Node* First()const{for(unsigned int i=0;i<buckets;++i)if(table[i])return table[i];return 0;}void Next(Node*& pos,Value*& value)const{Node* item=pos;value=item->value;if(item->next){pos=item->next;return;}unsigned int i=Hash(item->key);for(++i;i<buckets;++i){item=table[i];if(item){pos=item;return;}}pos=0;}void NiTMapBase_RemoveAll_IDLE_ANIM_ROOT();};
+struct IDLE_ANIM_ROOT {NiTLargeArray<TESForm*,NiTMallocInterface<TESForm*>> ActionAnimA,LooseAnimA;String BehaviorGraphName;static void operator delete(void* p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(p,false);}};
+struct NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr {NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr* m_pkNext;unsigned __int64 m_key;IDLE_ANIM_ROOT* m_val;};
+struct BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_ptr {virtual void slot0();virtual unsigned int Hash(unsigned __int64)const;unsigned int m_uiHashSize;NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr** m_ppkHashTable;unsigned int m_kAllocator;NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr* First()const{for(unsigned int i=0;i<m_uiHashSize;++i)if(m_ppkHashTable[i])return m_ppkHashTable[i];return 0;}void Next(NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr*& pos,IDLE_ANIM_ROOT*& value)const{NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr* item=pos;value=item->m_val;if(item->m_pkNext){pos=item->m_pkNext;return;}unsigned int i=Hash(item->m_key);for(++i;i<m_uiHashSize;++i){item=m_ppkHashTable[i];if(item){pos=item;return;}}pos=0;}void NiTMapBase_RemoveAll_IDLE_ANIM_ROOT();};
 struct OwnedPointers:BSTArrayHeapAllocator,BSTArrayBase {TESForm** begin(){if(!size)return 0;return (TESForm**)data;}TESForm** end(){if(!size)return 0;return (TESForm**)data+size;}void Clear(){for(TESForm** p=begin(),**last=end();p!=last;++p)if(*p)delete *p;if(data){Deallocate();size=0;}}};
-struct TESIdleManager {void* field0;Map map;void* field28;OwnedPointers extras;void TESIdleManager_DestroyRootIdleArrays();};
-void TESIdleManager::TESIdleManager_DestroyRootIdleArrays(){Node* pos=map.First();while(pos){Value* value;map.Next(pos,value);if(value){unsigned int count=value->first.size;for(unsigned int i=0;i<count;++i){TESForm* form=value->first.NiFormArray_GetFormAt(i);if(form)delete form;}count=value->second.size;for(unsigned int i=0;i<count;++i){TESForm* form=value->second.NiFormArray_GetFormAt(i);if(form)delete form;}delete value;}}extras.Clear();map.NiTMapBase_RemoveAll_IDLE_ANIM_ROOT();}
+struct TESIdleManager {void* field0;BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_ptr map;void* field28;OwnedPointers LoadedIdleArray;void TESIdleManager_DestroyRootIdleArrays();};
+void TESIdleManager::TESIdleManager_DestroyRootIdleArrays(){NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr* pos=map.First();while(pos){IDLE_ANIM_ROOT* value;map.Next(pos,value);if(value){unsigned int count=value->ActionAnimA.m_uiSize;for(unsigned int i=0;i<count;++i){TESForm* form=value->ActionAnimA.NiFormArray_GetFormAt(i);if(form)delete form;}count=value->LooseAnimA.m_uiSize;for(unsigned int i=0;i<count;++i){TESForm* form=value->LooseAnimA.NiFormArray_GetFormAt(i);if(form)delete form;}delete value;}}LoadedIdleArray.Clear();map.NiTMapBase_RemoveAll_IDLE_ANIM_ROOT();}
 }   // namespace ns_TESIdleManager_DestroyRootIdleArrays
 
 // @f4 0x1405ab520  shared/tesforms/character/TESIdleManager.cpp:810
@@ -237,9 +237,9 @@ public:
     virtual ~NiFormArray();
     TESForm* GetFormAt(uint32_t auiIndex) const;
 
-    TESForm** pFormData;		// 0x8
-    uint32_t uiAllocSize;		// 0x10
-    uint32_t uiSize;			// 0x14
+    TESForm** m_pBase;		// 0x8
+    uint32_t m_uiMaxSize;		// 0x10
+    uint32_t m_uiSize;			// 0x14
     uint32_t m_uiESize;		// 0x18
     uint32_t m_uiGrowBy;		// 0x1c
 };
@@ -390,9 +390,9 @@ bool TESIdleManager::CollectIdles(TESObjectREFR& arActionRef, TESObjectREFR* apT
                     bool bFinished = false;	// Q14: loop finished flag, kept for the bytes (the PDB lists no such local)
                     do
                     {
-                        if (uiChildIndex >= pidleRoot->pChildIdles->uiSize)
+                        if (uiChildIndex >= pidleRoot->pChildIdles->m_uiSize)
                             break;
-                        TESIdleForm* childIdle = static_cast<TESIdleForm*>(pidleRoot->pChildIdles->pFormData[uiChildIndex]);
+                        TESIdleForm* childIdle = static_cast<TESIdleForm*>(pidleRoot->pChildIdles->m_pBase[uiChildIndex]);
                         if (childIdle)
                             TESIdleForm_ForEachIdle_lambda_75c70356(childIdle, functor);
                         ++uiChildIndex;
@@ -509,12 +509,12 @@ extern "C" void TESForm_InitItem(void* form);
 
 struct TESForm {
     uint8_t pad00[0x10];
-    uint32_t formFlags;
+    uint32_t iFormFlags;
 };
 
 struct Ctx {
     int operator()(TESForm* form, bool& remove) const {
-        if (!form || ((uint8_t)(form->formFlags >> 3) & 1)) {
+        if (!form || ((uint8_t)(form->iFormFlags >> 3) & 1)) {
             remove = true;
             return 1;
         }

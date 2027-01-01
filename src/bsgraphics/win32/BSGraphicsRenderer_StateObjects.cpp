@@ -989,16 +989,16 @@ void BSGraphics_CreateDepthStencilStateObjects()
 namespace ns_BSGraphics_CreateRasterStateObjects {
 extern "C" __declspec(dllimport) void __stdcall DebugBreak();
 struct RasterState;
-struct RasterDesc {
-  unsigned fill, cull;
-  int frontCounterClockwise, depthBias;
-  float depthBiasClamp, slopeScaledDepthBias;
-  int depthClip, scissor, multisample, antialiasedLine;
+struct D3D11_RASTERIZER_DESC {
+  unsigned fill, CullMode;
+  int FrontCounterClockwise, DepthBias;
+  float DepthBiasClamp, SlopeScaledDepthBias;
+  int DepthClipEnable, ScissorEnable, MultisampleEnable, AntialiasedLineEnable;
 };
 struct Device;
 struct DeviceMethods {
   void *other[22];
-  long (*createRasterizerState)(Device *, const RasterDesc *, RasterState **);
+  long (*createRasterizerState)(Device *, const D3D11_RASTERIZER_DESC *, RasterState **);
 };
 struct Device {
   DeviceMethods *methods;
@@ -1011,13 +1011,13 @@ extern Renderer *BSGraphics_pData;
 extern RasterState *BSGraphics_RasterStateObject[2][3][9][2];
 
 void BSGraphics_CreateRasterStateObjects() {
-  RasterDesc desc;
-  desc.depthBiasClamp = -100.0f;
-  desc.multisample = 0;
-  desc.depthClip = 1;
-  desc.frontCounterClockwise = 1;
-  desc.slopeScaledDepthBias = 0;
-  desc.antialiasedLine = 0;
+  D3D11_RASTERIZER_DESC desc;
+  desc.DepthBiasClamp = -100.0f;
+  desc.MultisampleEnable = 0;
+  desc.DepthClipEnable = 1;
+  desc.FrontCounterClockwise = 1;
+  desc.SlopeScaledDepthBias = 0;
+  desc.AntialiasedLineEnable = 0;
   for (unsigned i = 0; i < 2; ++i) {
     switch (i) {
     case 0:
@@ -1033,13 +1033,13 @@ void BSGraphics_CreateRasterStateObjects() {
     for (unsigned j = 0; j < 3; ++j) {
       switch (j) {
       case 0:
-        desc.cull = 1;
+        desc.CullMode = 1;
         break;
       case 1:
-        desc.cull = 3;
+        desc.CullMode = 3;
         break;
       case 2:
-        desc.cull = 2;
+        desc.CullMode = 2;
         break;
       default:
         DebugBreak();
@@ -1048,34 +1048,34 @@ void BSGraphics_CreateRasterStateObjects() {
       for (unsigned b = 0; b < 9; ++b) {
         switch (b) {
         case 0:
-          desc.depthBias = 0;
-          desc.slopeScaledDepthBias = 0;
+          desc.DepthBias = 0;
+          desc.SlopeScaledDepthBias = 0;
           break;
         case 1:
         case 5:
-          desc.depthBias = -3;
-          desc.slopeScaledDepthBias = -0.4f;
+          desc.DepthBias = -3;
+          desc.SlopeScaledDepthBias = -0.4f;
           break;
         case 2:
-          desc.depthBias = -6;
-          desc.slopeScaledDepthBias = -0.8f;
+          desc.DepthBias = -6;
+          desc.SlopeScaledDepthBias = -0.8f;
           break;
         case 3:
         case 4:
-          desc.depthBias = -9;
-          desc.slopeScaledDepthBias = -1.2f;
+          desc.DepthBias = -9;
+          desc.SlopeScaledDepthBias = -1.2f;
           break;
         case 6:
-          desc.depthBias = 3;
-          desc.slopeScaledDepthBias = 0.4f;
+          desc.DepthBias = 3;
+          desc.SlopeScaledDepthBias = 0.4f;
           break;
         case 7:
-          desc.depthBias = 6;
-          desc.slopeScaledDepthBias = 0.8f;
+          desc.DepthBias = 6;
+          desc.SlopeScaledDepthBias = 0.8f;
           break;
         case 8:
-          desc.depthBias = 12;
-          desc.slopeScaledDepthBias = 6;
+          desc.DepthBias = 12;
+          desc.SlopeScaledDepthBias = 6;
           break;
         default:
           DebugBreak();
@@ -1084,10 +1084,10 @@ void BSGraphics_CreateRasterStateObjects() {
         for (unsigned l = 0; l < 2; ++l) {
           switch (l) {
           case 0:
-            desc.scissor = 0;
+            desc.ScissorEnable = 0;
             break;
           case 1:
-            desc.scissor = 1;
+            desc.ScissorEnable = 1;
             break;
           default:
             DebugBreak();

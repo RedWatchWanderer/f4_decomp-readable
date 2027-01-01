@@ -279,14 +279,14 @@ public:
     uint64_t uiUnknown48;  // not used here
     uint64_t uiUnknown50;  // not used here
     uint64_t uiUnknown58;  // not used here
-    uint64_t uiUnknown60;  // not used here
-    uint64_t uiUnknown68;  // not used here
+    uint64_t mLock;  // not used here
+    uint64_t pSinksA_pBuffer;  // not used here
     uint64_t uiUnknown70;  // not used here
     uint64_t uiUnknown78;  // not used here
-    uint64_t uiUnknown80;  // not used here
+    uint64_t pPendingRegistersA_pBuffer;  // not used here
     uint64_t uiUnknown88;  // not used here
     uint64_t uiUnknown90;  // not used here
-    uint64_t uiUnknown98;  // not used here
+    uint64_t pPendingUnregistersA_pBuffer;  // not used here
     uint64_t uiUnknownA0;  // not used here
     uint64_t uiUnknownA8;  // not used here
     uint64_t uiUnknownB0;  // not used here
@@ -372,14 +372,14 @@ class CombatHandlePtr
 public:
     explicit CombatHandlePtr(BSPointerHandle<T> ahHandle)
     {
-        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ahHandle, spPointer);
-        pPointer = spPointer;
+        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ahHandle, spObject);
+        pObject = spObject;
     }
-    operator T*() const { return pPointer; }
-    T* operator->() const { return pPointer; }
+    operator T*() const { return pObject; }
+    T* operator->() const { return pObject; }
 
-    NiPointer<T> spPointer;  // +00
-    T* pPointer;             // +08
+    NiPointer<T> spObject;  // +00
+    T* pObject;             // +08
 };
 
 class CombatObject : public NiRefObject

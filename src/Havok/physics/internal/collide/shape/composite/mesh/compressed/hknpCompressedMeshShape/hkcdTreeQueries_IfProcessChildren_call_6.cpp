@@ -18,9 +18,9 @@ public:
     virtual ~hknpCollisionQueryCollector();
 
     hkUint32 m_hints;
-    hkSimdReal m_earlyOutHitFraction;
+    hkSimdReal m_earlyOutThreshold;
 
-    __forceinline const hkSimdReal& getEarlyOutHitFraction() const { return m_earlyOutHitFraction; }
+    __forceinline const hkSimdReal& getEarlyOutHitFraction() const { return m_earlyOutThreshold; }
 };
 
 namespace hkAabbUtil
@@ -117,10 +117,10 @@ namespace hknpCompressedMeshShapeInternals
             hkcdRayAabbEntryStandIn(m_ray, aabbs[0], entry0, tMax0);
             hkcdRayAabbEntryStandIn(m_ray, aabbs[1], entry1, tMax1);
             hkSimdReal exitFraction;
-            exitFraction.setMin(tMax1.horizontalMin<3>(), m_collector->m_earlyOutHitFraction);
+            exitFraction.setMin(tMax1.horizontalMin<3>(), m_collector->m_earlyOutThreshold);
             const bool hit1 = entry1.isLessEqual(exitFraction) != 0;
             int mask = hit1 ? 2 : 0;
-            const hkSimdReal early0 = m_collector->m_earlyOutHitFraction;
+            const hkSimdReal early0 = m_collector->m_earlyOutThreshold;
             exitFraction.setMin(tMax0.horizontalMin<3>(), early0);
             const bool hit0 = entry0.isLessEqual(exitFraction) != 0;
             mask |= (int)hit0;

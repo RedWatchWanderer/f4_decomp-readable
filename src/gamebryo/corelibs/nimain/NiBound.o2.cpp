@@ -13,32 +13,32 @@
 extern "C" void NiBound_Merge(void* self, void* item);
 
 struct Cls {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
+    uint32_t m_kCenter_x;
+    uint32_t m_kCenter_y;
+    uint32_t m_kCenter_z;
     uint32_t unk0c;
 };
 
 struct Arg {
     uint8_t unk00[8];
-    void** data;
-    uint16_t unk10;
-    uint16_t unk12;
+    void** m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
 };
 
 extern "C" void NiBound_ComputeMinimalBound(Cls* self, Arg* kBounds)
 {
-    void* pkBound = *kBounds->data;
-    self->unk00 = *static_cast<uint32_t*>(pkBound);
-    self->unk04 = *(static_cast<uint32_t*>(pkBound) + 1);
-    self->unk08 = *(static_cast<uint32_t*>(pkBound) + 2);
+    void* pkBound = *kBounds->m_pBase;
+    self->m_kCenter_x = *static_cast<uint32_t*>(pkBound);
+    self->m_kCenter_y = *(static_cast<uint32_t*>(pkBound) + 1);
+    self->m_kCenter_z = *(static_cast<uint32_t*>(pkBound) + 2);
     self->unk0c = *(static_cast<uint32_t*>(pkBound) + 3);
     uint32_t i = 1;
-    if (i < kBounds->unk12) {
+    if (i < kBounds->m_usSize) {
         do {
-            void* rdx = kBounds->data[i];
+            void* rdx = kBounds->m_pBase[i];
             NiBound_Merge(self, rdx);
-            uint32_t n = kBounds->unk12;
+            uint32_t n = kBounds->m_usSize;
             ++i;
             if (i >= n) break;
         } while (true);

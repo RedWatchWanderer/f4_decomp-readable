@@ -13,40 +13,40 @@ template <class T>
 class BSTOptional
 {
 public:
-	BSTOptional() : bHasValue(false) {}
-	BSTOptional(const BSTOptional& arOptional) : bHasValue(false)
+	BSTOptional() : hasValue(false) {}
+	BSTOptional(const BSTOptional& arOptional) : hasValue(false)
 	{
-		if (arOptional.bHasValue)
+		if (arOptional.hasValue)
 		{
-			new (&Data) T(arOptional.Data);
-			bHasValue = true;
+			new (&AlignedBuffer) T(arOptional.AlignedBuffer);
+			hasValue = true;
 		}
 	}
 	~BSTOptional() { Reset(); }
 	BSTOptional& operator=(const BSTOptional& arOptional)
 	{
-		bHasValue = false;
-		if (arOptional.bHasValue)
+		hasValue = false;
+		if (arOptional.hasValue)
 		{
-			new (&Data) T(arOptional.Data);
-			bHasValue = true;
+			new (&AlignedBuffer) T(arOptional.AlignedBuffer);
+			hasValue = true;
 		}
 		return *this;
 	}
 
 	void Reset()
 	{
-		if (bHasValue)
+		if (hasValue)
 		{
-			bHasValue = false;
+			hasValue = false;
 		}
 	}
 
-	bool HasValue() const { return bHasValue; }
-	const T& Value() const { return Data; }
+	bool HasValue() const { return hasValue; }
+	const T& Value() const { return AlignedBuffer; }
 
-	T Data;
-	bool bHasValue;
+	T AlignedBuffer;
+	bool hasValue;
 };
 
 
@@ -54,10 +54,10 @@ public:
 template <class T>
 struct BSTValueEvent
 {
-	BSTValueEvent() : bChanged(false) {}
+	BSTValueEvent() : EventReceived(false) {}
 
 	BSTOptional<float> OptionalValue;
-	bool bChanged;
+	bool EventReceived;
 };
 
 template <class T>
@@ -71,13 +71,13 @@ public:
 	{
 		BSAutoLock<BSSpinLock> lock(DataLock);
 		arEvent.OptionalValue = OptionalValue;
-		arEvent.bChanged = bDirty;
-		bDirty = false;
+		arEvent.EventReceived = EventDataStruct_EventReceived;
+		EventDataStruct_EventReceived = false;
 		OptionalValue.Reset();
 	}
 
 	BSTOptional<float> OptionalValue;
-	bool bDirty;
+	bool EventDataStruct_EventReceived;
 	BSSpinLock DataLock;
 };
 
@@ -115,7 +115,7 @@ void HUDPlayerHealthMeter::UpdateRadsBar()
 {
 	BSTValueEvent<CurrentRadsPercentOfLethal> radsEvent;
 	RadsPercentOfLethal.ConsumeEvent(radsEvent);
-	if (radsEvent.bChanged)
+	if (radsEvent.EventReceived)
 	{
 		if (radsEvent.OptionalValue.HasValue())
 		{

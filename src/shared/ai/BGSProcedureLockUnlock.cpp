@@ -101,10 +101,10 @@ bool BGSProcedureLockUnlock_lambda_3917b636_operator_call(lambda_3917b636* key, 
 namespace ns_BGSProcedureLockUnlock_lambda_4b841932_operator_call {
 // A record whose top flag bits give its kind.
 struct Record {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 
@@ -118,10 +118,10 @@ bool BGSProcedureLockUnlock_lambda_4b841932_operator_call(void* unused, Record**
 {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -286,13 +286,13 @@ void LoadStringA(LocalBGSLoadGameBuffer* apBuffer, void* apString) throw();
 // BSCRC32::GenerateCRC
 void BSCRC32_GenerateCRC_uint64(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
 
-class LocalBSFixedString
+class BSFixedString
 {
 public:
-    LocalBSFixedString() { BSFixedString_ctor(this); }
-    ~LocalBSFixedString() { BSFixedString_dtor(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
+    ~BSFixedString() { BSFixedString_dtor(this); }
 
-    const char* m_pData;
+    const char* pData;
 };
 
 class IProcedureTreeExecState
@@ -316,7 +316,7 @@ struct LocalIBSTCreator
 
 struct FactoryEntry
 {
-    LocalBSFixedString key;
+    BSFixedString key;
     LocalIBSTCreator* value;
     FactoryEntry* next;
 };
@@ -324,9 +324,9 @@ struct FactoryEntry
 class LocalBSTFactoryManager
 {
 public:
-    const FactoryEntry* FindEntry(const LocalBSFixedString& arKey, unsigned int& uiHash) const
+    const FactoryEntry* FindEntry(const BSFixedString& arKey, unsigned int& uiHash) const
     {
-        BSCRC32_GenerateCRC_uint64(uiHash, (unsigned __int64)arKey.m_pData, 0);
+        BSCRC32_GenerateCRC_uint64(uiHash, (unsigned __int64)arKey.pData, 0);
         const FactoryEntry* pEntry = 0;
         if (m_pTable)
         {
@@ -337,7 +337,7 @@ public:
                 {
                     do
                     {
-                        if (pEntry->key.m_pData == arKey.m_pData)
+                        if (pEntry->key.pData == arKey.pData)
                             return pEntry;
                         pEntry = pEntry->next;
                     }
@@ -365,7 +365,7 @@ public:
 // BSTSingletonImplicit<BSTFactoryManager<BSFixedString,IBSTCreator<IProcedureTreeExecState>,256,BSTSingletonImplicit>>::QInstance
 LocalBSTFactoryManager& BSTSingletonImplicit_QInstance_IProcedureTreeExecState() throw();
 
-extern LocalBSFixedString BGSTypedItem_TypeName_BGSProcedureLockUnlockExecState;
+extern BSFixedString BGSTypedItem_TypeName_BGSProcedureLockUnlockExecState;
 
 struct BGSProcedureLock { void* pad[7]; IProcedureTreeExecState* BGSProcedureLock_CreateExecState(); };
 IProcedureTreeExecState* BGSProcedureLock::BGSProcedureLock_CreateExecState()
@@ -421,7 +421,7 @@ inline void BSFixedString::Assign( const char* text )
 struct ProcedureFactoryTable // src: reasoned
 {
     uint8_t headerBytes[0x1818];
-    void*   entries;
+    void*   pTable;
 };
 
 template <class Key, class Base, unsigned int Capacity>
@@ -472,7 +472,7 @@ void RegisterProcedureLockFactory() // src: RTTI
         BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureLockParamTypes.data, 0 );
         uint32_t hash = crc;
         bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureLockParamTypes, &self, &existing ) )
+        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureLockParamTypes, &self, &existing ) )
         {
             BSTScatterTableBase_Rehash_IProcedure( table );
         }
@@ -573,13 +573,13 @@ void LoadStringA(LocalBGSLoadGameBuffer* apBuffer, void* apString) throw();
 // BSCRC32::GenerateCRC
 void BSCRC32_GenerateCRC_uint64(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
 
-class LocalBSFixedString
+class BSFixedString
 {
 public:
-    LocalBSFixedString() { BSFixedString_ctor(this); }
-    ~LocalBSFixedString() { BSFixedString_dtor(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
+    ~BSFixedString() { BSFixedString_dtor(this); }
 
-    const char* m_pData;
+    const char* pData;
 };
 
 class IProcedureTreeExecState
@@ -603,7 +603,7 @@ struct LocalIBSTCreator
 
 struct FactoryEntry
 {
-    LocalBSFixedString key;
+    BSFixedString key;
     LocalIBSTCreator* value;
     FactoryEntry* next;
 };
@@ -611,9 +611,9 @@ struct FactoryEntry
 class LocalBSTFactoryManager
 {
 public:
-    const FactoryEntry* FindEntry(const LocalBSFixedString& arKey, unsigned int& uiHash) const
+    const FactoryEntry* FindEntry(const BSFixedString& arKey, unsigned int& uiHash) const
     {
-        BSCRC32_GenerateCRC_uint64(uiHash, (unsigned __int64)arKey.m_pData, 0);
+        BSCRC32_GenerateCRC_uint64(uiHash, (unsigned __int64)arKey.pData, 0);
         const FactoryEntry* pEntry = 0;
         if (m_pTable)
         {
@@ -624,7 +624,7 @@ public:
                 {
                     do
                     {
-                        if (pEntry->key.m_pData == arKey.m_pData)
+                        if (pEntry->key.pData == arKey.pData)
                             return pEntry;
                         pEntry = pEntry->next;
                     }
@@ -652,7 +652,7 @@ public:
 // BSTSingletonImplicit<BSTFactoryManager<BSFixedString,IBSTCreator<IProcedureTreeExecState>,256,BSTSingletonImplicit>>::QInstance
 LocalBSTFactoryManager& BSTSingletonImplicit_QInstance_IProcedureTreeExecState() throw();
 
-extern LocalBSFixedString BGSTypedItem_TypeName_BGSProcedureLockUnlockExecState;
+extern BSFixedString BGSTypedItem_TypeName_BGSProcedureLockUnlockExecState;
 
 struct BGSProcedureUnlock { void* pad[7]; IProcedureTreeExecState* BGSProcedureUnlock_CreateExecState(); };
 IProcedureTreeExecState* BGSProcedureUnlock::BGSProcedureUnlock_CreateExecState()
@@ -708,7 +708,7 @@ inline void BSFixedString::Assign( const char* text )
 struct ProcedureFactoryTable // src: reasoned
 {
     uint8_t headerBytes[0x1818];
-    void*   entries;
+    void*   pTable;
 };
 
 template <class Key, class Base, unsigned int Capacity>
@@ -759,7 +759,7 @@ void RegisterProcedureUnlockFactory() // src: RTTI
         BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureUnlockParamTypes.data, 0 );
         uint32_t hash = crc;
         bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureUnlockParamTypes, &self, &existing ) )
+        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureUnlockParamTypes, &self, &existing ) )
         {
             BSTScatterTableBase_Rehash_IProcedure( table );
         }
@@ -1135,7 +1135,7 @@ struct IAIWorldLocation {
 // An object with an optional part at +0x8.  src: reasoned name
 struct BGSProcedureLockUnlockExecState {
     char unknown000[0x8];
-    IAIWorldLocation* part;
+    IAIWorldLocation* pLocation;
 
     void BGSProcedureLockUnlockExecState_InitLoadGame(Arg* arg);
 };
@@ -1143,8 +1143,8 @@ struct BGSProcedureLockUnlockExecState {
 // Forwards the argument to the part, if there is one.
 void BGSProcedureLockUnlockExecState::BGSProcedureLockUnlockExecState_InitLoadGame(Arg* apLoadGameBuffer)
 {
-    if (part)
-        part->InitLoadGame(apLoadGameBuffer);
+    if (pLocation)
+        pLocation->InitLoadGame(apLoadGameBuffer);
 }
 }   // namespace ns_BGSProcedureLockUnlockExecState_InitLoadGame
 
@@ -1199,10 +1199,10 @@ struct Val {
     }
 };
 
-struct Entry {
-    const char* key;
-    Val* val;
-    Entry* next;
+struct BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr {
+    const char* Key;
+    Val* Value;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* pNext;
 };
 
 extern "C" {
@@ -1210,45 +1210,45 @@ extern "C" {
     void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, const char* key, uint32_t seed);
 }
 
-struct Table {
+struct BSTFactoryManager {
     uint8_t unk00[0x0c];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t sentinelIdx;
-    Entry* sentinel;
+    uint32_t Factories_uiSize;
+    uint32_t Factories_uiFree;
+    uint32_t Factories_uiLastFree;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTerminator;
     uint8_t unk20[0x1820 - 0x20];
-    Entry* entries;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTable;
 
-    Entry* Find(uint32_t h, const BSFixedString& key) {
-        Entry* res = 0;
-        if (entries) {
-            Entry* cur = &entries[h & (capacity - 1)];
-            if (cur && cur->next) {
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Find(uint32_t h, const BSFixedString& key) {
+        BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* res = 0;
+        if (Factories_pTable) {
+            BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* cur = &Factories_pTable[h & (Factories_uiSize - 1)];
+            if (cur && cur->pNext) {
                 do {
-                    if (cur->key == key.data) {
+                    if (cur->Key == key.data) {
                         res = cur;
                         break;
                     }
-                    cur = cur->next;
-                } while (cur && cur != sentinel);
+                    cur = cur->pNext;
+                } while (cur && cur != Factories_pTerminator);
             }
         }
         return res;
     }
 };
 
-extern "C" Table* BSTSingletonImplicit_QInstance_IProcedure();
+extern "C" BSTFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 
 // Looks up a named entry in the scatter table and destroys its bound object.
 // src: reasoned name
 void DestroyNamedEntry() {
-    Table* tbl = BSTSingletonImplicit_QInstance_IProcedure();
+    BSTFactoryManager* tbl = BSTSingletonImplicit_QInstance_IProcedure();
     const BSFixedString& k = BGSProcedureTyped_ProcedureTypeName_kProcedureLockParamTypes;
     uint32_t h;
     BSCRC32_GenerateCRC_uint64(&h, k.data, 0);
-    Entry* found = tbl->Find(h, k);
-    if (found && found->val) {
-        Obj* obj = found->val->GetObj();
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* found = tbl->Find(h, k);
+    if (found && found->Value) {
+        Obj* obj = found->Value->GetObj();
         if (obj) {
             obj->Destroy();
         }
@@ -1408,7 +1408,7 @@ int BGSProcedureLockUnlock_lambda_a3e61ed0_operator_call(TypeMatcher* matcher, F
 // @f4 0x1406e9370  bscore/BSTArray.h:700
 struct Element
 {
-    uint32_t unknown000;
+    uint32_t First;
     uint8_t unknown004[0x4];
     uint8_t unknown008[0x8];
 };
@@ -1421,7 +1421,7 @@ public:
 
 struct Context
 {
-    Visitor* visitor;
+    Visitor* arFunctor;
 };
 
 class ElementArray
@@ -1429,20 +1429,20 @@ class ElementArray
 public:
     uint32_t BSTArray_ForEach_lambda_5479f243(Context* context);
 
-    Element* data;
+    Element* pBuffer;
     uint8_t unknown008[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 uint32_t ElementArray::BSTArray_ForEach_lambda_5479f243(Context* context)
 {
     uint32_t result = 1;
-    Element* begin = count == 0 ? 0 : data;
-    Element* end = count == 0 ? 0 : data + count;
+    Element* begin = iSize == 0 ? 0 : pBuffer;
+    Element* end = iSize == 0 ? 0 : pBuffer + iSize;
     for (Element* element = begin; element != end; ++element)
     {
-        uint32_t value = element->unknown000;
-        result = context->visitor->LockUtils_FindActorToWarn_operator_call(value, element->unknown008);
+        uint32_t value = element->First;
+        result = context->arFunctor->LockUtils_FindActorToWarn_operator_call(value, element->unknown008);
         if (result != 1)
             break;
     }
@@ -1502,21 +1502,21 @@ struct KnowledgeIter
     KnowledgeEntry* operator->() const { return p; }
 };
 
-struct KnowledgeArray
+struct BSTArray_BSTTuple_unsigned_int_NiPointer_ActorKnowledge
 {
-    KnowledgeEntry* data;
-    unsigned int capacity;
+    KnowledgeEntry* pBuffer;
+    unsigned int iAllocSize;
     unsigned int pad0c;
-    unsigned int size;
+    unsigned int iSize;
 
-    KnowledgeIter begin() { return KnowledgeIter(size == 0 ? 0 : data); }
-    KnowledgeIter end() { return KnowledgeIter(size == 0 ? 0 : data + size); }
+    KnowledgeIter begin() { return KnowledgeIter(iSize == 0 ? 0 : pBuffer); }
+    KnowledgeIter end() { return KnowledgeIter(iSize == 0 ? 0 : pBuffer + iSize); }
 };
 
 class AIProcess;
 
 BSReadWriteLock* AIProcess_QKnowledgeLock() throw();
-KnowledgeArray* AIProcess_QKnowledgeArray(AIProcess* apProcess) throw();
+BSTArray_BSTTuple_unsigned_int_NiPointer_ActorKnowledge* AIProcess_QKnowledgeArray(AIProcess* apProcess) throw();
 
 class MiddleLowProcessData;
 class MiddleHighProcessData;
@@ -1538,7 +1538,7 @@ void AIProcess::AIProcess_ForEachActorKnowledge_LockUtils_FindActorToWarn(FindAc
     if (pHigh)
     {
         BSAutoReadLock lock(AIProcess_QKnowledgeLock());
-        KnowledgeArray* pKnowledge = AIProcess_QKnowledgeArray(this);
+        BSTArray_BSTTuple_unsigned_int_NiPointer_ActorKnowledge* pKnowledge = AIProcess_QKnowledgeArray(this);
         KnowledgeIter it = pKnowledge->begin();
         KnowledgeIter last = pKnowledge->end();
         for (; it != last; ++it)
@@ -1717,7 +1717,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray  params;  // 08
+    ParameterArray  Parameters;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -1777,7 +1777,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray  params;  // 08
+    ParameterArray  Parameters;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };

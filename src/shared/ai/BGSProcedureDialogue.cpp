@@ -116,10 +116,10 @@ namespace ns_BGSProcedureDialogue_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -129,10 +129,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BGSProcedureDialogue_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -229,7 +229,7 @@ inline void BSFixedString::Assign( const char* text )
 struct ProcedureFactoryTable // src: reasoned
 {
     uint8_t headerBytes[0x1818];
-    void*   entries;
+    void*   pTable;
 };
 
 template <class Key, class Base, unsigned int Capacity>
@@ -280,7 +280,7 @@ void RegisterProcedureDialogueFactory() // src: RTTI
         BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes.data, 0 );
         uint32_t hash = crc;
         bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes, &self, &existing ) )
+        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes, &self, &existing ) )
         {
             BSTScatterTableBase_Rehash_IProcedure( table );
         }
@@ -513,21 +513,21 @@ public:
             actor.m_pointer->DecRefHandle();
     }
 
-    float fTimer;                           // 08
-    ActorHandle hSpeaker;                   // 0c
-    ActorHandle hTarget;                    // 10
+    float fEventWaitTimer;                           // 08
+    ActorHandle hInitiatingActor;                   // 0c
+    ActorHandle hTargetActor;                    // 10
     BGSTopicSubtypeUnion TopicSelection;    // 14
-    bool bStarted;                          // 1c
+    bool bCompleted;                          // 1c
 };
 
 // src: PC_PDB_2019 0x1406c8510
 void BGSProcedureDialogueExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, CustomActorPackageData*)
 {
-    apSaveGameBuffer->Write(fTimer);
-    SaveActor(apSaveGameBuffer, hSpeaker);
-    SaveActor(apSaveGameBuffer, hTarget);
+    apSaveGameBuffer->Write(fEventWaitTimer);
+    SaveActor(apSaveGameBuffer, hInitiatingActor);
+    SaveActor(apSaveGameBuffer, hTargetActor);
     TopicSelection.SaveGame(apSaveGameBuffer);
-    apSaveGameBuffer->Write(bStarted);
+    apSaveGameBuffer->Write(bCompleted);
 }
 }   // namespace ns_BGSProcedureDialogueExecState_SaveGame
 
@@ -542,12 +542,12 @@ struct Member8_Object
 
 struct Memberc_Object
 {
-	char data[0x4];
+	char iBits[0x4];
 };
 
 struct Member10_Object
 {
-	char data[0x4];
+	char iBits[0x4];
 };
 
 
@@ -559,7 +559,7 @@ struct Member1c_Object
 struct BGSProcedureDialogueExecState
 {
 	char pad00[0x8];
-	Member8_Object k8;
+	Member8_Object fEventWaitTimer;
 	Memberc_Object hInitiatingActor;
 	Member10_Object hTargetActor;
 	BGSTopicSubtypeUnion TopicSelection;
@@ -572,7 +572,7 @@ void BGSTopicSubtypeUnion_LoadGame(void*, unsigned __int64);
 
 void BGSProcedureDialogueExecState_LoadGame(BGSProcedureDialogueExecState* apThis, unsigned __int64 apLoadGameBuffer)
 {
-	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k8, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->fEventWaitTimer, 4, 4);
 	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &apThis->hInitiatingActor);
 	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &apThis->hTargetActor);
 	BGSTopicSubtypeUnion_LoadGame(&apThis->TopicSelection, apLoadGameBuffer);
@@ -744,10 +744,10 @@ typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 class BGSProcessContext {
 public:
   struct Data {
-    Actor *pActor;
+    Actor *rProcessingActor;
     char packageData[0x28 - 8];
-    float fDeltaTime;
-  } *pData;
+    float fSeconds;
+  } *rParams;
   void SetNodeSucceeded();
 };
 class BGSProcedureDialogueExecState {
@@ -764,7 +764,7 @@ protected:
 // src: PC_PDB_2019 0x1406c86c0
 void BGSProcedureDialogueExecState::ProcessHigh(
     BGSProcessContext &arContext) throw() {
-  Actor *actor = arContext.pData->pActor;
+  Actor *actor = arContext.rParams->rProcessingActor;
   if (!actor->pCurrentProcess)
     return;
   if (bCompleted) {
@@ -784,7 +784,7 @@ void BGSProcedureDialogueExecState::ProcessHigh(
       if (!spactor || !sptarget)
         finish = true;
       else if (!actor->methods()->GetCurrentScene(actor))
-        fEventWaitTimer -= arContext.pData->fDeltaTime;
+        fEventWaitTimer -= arContext.rParams->fSeconds;
     }
     if (finish) {
       bCompleted = true;
@@ -867,10 +867,10 @@ struct Val {
     }
 };
 
-struct Entry {
-    const char* key;
-    Val* val;
-    Entry* next;
+struct BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr {
+    const char* Key;
+    Val* Value;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* pNext;
 };
 
 extern "C" {
@@ -878,45 +878,45 @@ extern "C" {
     void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, const char* key, uint32_t seed);
 }
 
-struct Table {
+struct BSTFactoryManager {
     uint8_t unk00[0x0c];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t sentinelIdx;
-    Entry* sentinel;
+    uint32_t Factories_uiSize;
+    uint32_t Factories_uiFree;
+    uint32_t Factories_uiLastFree;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTerminator;
     uint8_t unk20[0x1820 - 0x20];
-    Entry* entries;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTable;
 
-    Entry* Find(uint32_t h, const BSFixedString& key) {
-        Entry* res = 0;
-        if (entries) {
-            Entry* cur = &entries[h & (capacity - 1)];
-            if (cur && cur->next) {
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Find(uint32_t h, const BSFixedString& key) {
+        BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* res = 0;
+        if (Factories_pTable) {
+            BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* cur = &Factories_pTable[h & (Factories_uiSize - 1)];
+            if (cur && cur->pNext) {
                 do {
-                    if (cur->key == key.data) {
+                    if (cur->Key == key.data) {
                         res = cur;
                         break;
                     }
-                    cur = cur->next;
-                } while (cur && cur != sentinel);
+                    cur = cur->pNext;
+                } while (cur && cur != Factories_pTerminator);
             }
         }
         return res;
     }
 };
 
-extern "C" Table* BSTSingletonImplicit_QInstance_IProcedure();
+extern "C" BSTFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 
 // Looks up a named entry in the scatter table and destroys its bound object.
 // src: reasoned name
 void DestroyNamedEntry() {
-    Table* tbl = BSTSingletonImplicit_QInstance_IProcedure();
+    BSTFactoryManager* tbl = BSTSingletonImplicit_QInstance_IProcedure();
     const BSFixedString& k = BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes;
     uint32_t h;
     BSCRC32_GenerateCRC_uint64(&h, k.data, 0);
-    Entry* found = tbl->Find(h, k);
-    if (found && found->val) {
-        Obj* obj = found->val->GetObj();
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* found = tbl->Find(h, k);
+    if (found && found->Value) {
+        Obj* obj = found->Value->GetObj();
         if (obj) {
             obj->Destroy();
         }
@@ -985,10 +985,10 @@ namespace ns_BGSProcedureDialogue_lambda_3a834034_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -998,10 +998,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BGSProcedureDialogue_lambda_3a834034_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -1194,7 +1194,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray  params;  // 08
+    ParameterArray  Parameters;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -1521,7 +1521,7 @@ class BSFadeNode
 {
 public:
 	uint8_t pad000[0x108];
-	unsigned long long uiFlags;      // 0x108
+	unsigned long long m_uFlags;      // 0x108
 	uint8_t pad110[0x1A0 - 0x110];
 	float fCurrentFade;              // 0x1A0
 
@@ -1530,7 +1530,7 @@ public:
 
 bool BSFadeNode::IsFullyVisible() const
 {
-	unsigned long long u = uiFlags >> 15;
+	unsigned long long u = m_uFlags >> 15;
 	if (((unsigned char)u) & 1)
 		return true;
 	if (BSFadeNode_bFadeEnabled) {

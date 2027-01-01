@@ -50,7 +50,7 @@ public:
     void addTimerCommand(const char* command)
     {
         char* end = m_end;
-        if (end < m_capacityMinusPadding)
+        if (end < m_capacityMinus16)
         {
             TimerCommand* timer = reinterpret_cast<TimerCommand*>(end);
             timer->m_command = command;
@@ -70,7 +70,7 @@ private:
     char* m_start;
     char* m_end;
     char* m_capacity;
-    char* m_capacityMinusPadding;
+    char* m_capacityMinus16;
 };
 
 extern "C" hkThreadLocalData<hkMonitorStream*> hkMonitorStream_m_instance;
@@ -89,7 +89,7 @@ public:
     hclBuffer();
     virtual ~hclBuffer();
 
-    const hkMatrix4f& getWorldToBuffer() const { return m_worldToBuffer; }
+    const hkMatrix4f& getWorldToBuffer() const { return m_meshFromWorld; }
 
 private:
     struct VectorChannel
@@ -108,13 +108,13 @@ private:
     };
 
     VectorChannel m_positions;
-    IndexChannel m_indices;
+    IndexChannel m_triangles;
     VectorChannel m_normals;
     VectorChannel m_tangents;
-    VectorChannel m_bitangents;
-    hkMatrix4f m_bufferToWorld;
-    hkMatrix4f m_worldToBuffer;
-    hkUint32 m_bufferFlags;
+    VectorChannel m_biTangents;
+    hkMatrix4f m_worldFromMesh;
+    hkMatrix4f m_meshFromWorld;
+    hkUint32 m_currentShadowIndex;
 };
 
 class hclTransformSet : public hkReferencedObject
@@ -142,22 +142,22 @@ private:
                                 const hclBuffer& outputBuffer) const;
 
     hkStringPtr m_name;
-    int m_operatorType;
+    int m_type;
     hkArrayBase<BoneInfluence> m_boneInfluences;
     hkArrayBase<hkUint16> m_boneInfluenceStartPerVertex;
     hkArrayBase<hkMatrix4f> m_boneFromSkinMeshTransforms;
-    hkArrayBase<hkUint16> m_transformSubset;
-    hkBool m_skinPosition;
-    hkBool m_skinNormal;
-    hkBool m_skinTangent;
-    hkBool m_skinBitangent;
-    hkUint32 m_inputBufferIdx;
-    hkUint32 m_outputBufferIdx;
-    hkUint32 m_transformSetIdx;
+    hkArrayBase<hkUint16> m_usedBoneGroupIds;
+    hkBool m_skinPositions;
+    hkBool m_skinNormals;
+    hkBool m_skinTangents;
+    hkBool m_skinBiTangents;
+    hkUint32 m_inputBufferIndex;
+    hkUint32 m_outputBufferIndex;
+    hkUint32 m_transformSetIndex;
     hkUint16 m_startVertex;
     hkUint16 m_endVertex;
     hkUint16 m_dualQuaternionMode;
-    hkUint8 m_numTransformsPerSubset;
+    hkUint8 m_boneGroupSize;
 };
 
 struct hclSkinningParameters
@@ -165,10 +165,10 @@ struct hclSkinningParameters
     const hkMatrix4f* m_compositeMatrices;
     const hclDualQuaternion* m_dualQuaternions;
     const hclSkinOperator::BoneInfluence* m_boneInfluences;
-    const hkUint16* m_boneInfluenceStartPerVertex;
-    hclBuffer m_input;
-    hclBuffer m_output;
-    int m_numCompositeMatrices;
+    const hkUint16* m_startInfluencePerVertex;
+    hclBuffer m_bufferIn;
+    hclBuffer m_bufferOut;
+    int m_numBones;
 };
 
 static_assert(sizeof(hclBuffer) == 0x110, "Cloth buffer layout");
@@ -179,23 +179,23 @@ __forceinline void hclSkinOperator::buildCompositeMatrices(hkArrayBase<hkMatrix4
                                                           const hclBuffer& outputBuffer) const
 {
     hkMonitorStream::getInstance().addTimerCommand("TtBuild composite matrices");
-    const int numSubsets = m_transformSubset.getSize();
+    const int numSubsets = m_usedBoneGroupIds.getSize();
     if (numSubsets > 0)
     {
-        composites.setSizeUnchecked(numSubsets * m_numTransformsPerSubset);
+        composites.setSizeUnchecked(numSubsets * m_boneGroupSize);
         const hkUint32 numTransforms = transformSet.m_transforms.getSize();
         const hkMatrix4f* boneFromSkinMesh = m_boneFromSkinMeshTransforms.begin();
         hkMatrix4f* composite = composites.begin();
         for (hkUint32 subset = 0; subset < static_cast<hkUint32>(numSubsets); ++subset)
         {
             const hkMatrix4f* transform = transformSet.m_transforms.begin() +
-                                          m_transformSubset[subset] * m_numTransformsPerSubset;
-            for (hkUint32 component = 0; component < m_numTransformsPerSubset; ++component)
+                                          m_usedBoneGroupIds[subset] * m_boneGroupSize;
+            for (hkUint32 component = 0; component < m_boneGroupSize; ++component)
             {
                 hkMath::prefetch128(boneFromSkinMesh + 1);
                 hkMath::prefetch128(transform + 1);
                 hkMath::prefetch128(composite + 1);
-                if (m_transformSubset[subset] * m_numTransformsPerSubset + component < numTransforms)
+                if (m_usedBoneGroupIds[subset] * m_boneGroupSize + component < numTransforms)
                 {
                     hkMatrix4f worldFromSkinMesh;
                     worldFromSkinMesh.setMulAffine(*transform, *boneFromSkinMesh);
@@ -234,13 +234,13 @@ __forceinline void hclSkinOperator::buildCompositeMatrices(hkArrayBase<hkMatrix4
 void hclSkinOperator::executeCpu_linear(const hclBuffer& bufferIn, const hclTransformSet& transformSetIn,
                                         const hclBuffer& bufferOut, const hclWorld* world) const
 {
-    const int numComposites = m_transformSubset.getSize() > 0
-                                 ? m_transformSubset.getSize() * m_numTransformsPerSubset
+    const int numComposites = m_usedBoneGroupIds.getSize() > 0
+                                 ? m_usedBoneGroupIds.getSize() * m_boneGroupSize
                                  : transformSetIn.m_transforms.getSize();
     SkinningMatrixArray composites(numComposites);
     buildCompositeMatrices(composites, transformSetIn, bufferOut);
     hclSkinningParameters parameters;
-    parameters.m_numCompositeMatrices = numComposites;
+    parameters.m_numBones = numComposites;
     parameters.m_compositeMatrices = composites.begin();
     executeCpu<LinearBlendSkinning>(parameters, bufferIn, transformSetIn, bufferOut, world);
 }
@@ -315,28 +315,28 @@ public:
 };
 class hclWorld;
 struct hclDualQuaternion {
-    hkQuaternionf real, dual;
+    hkQuaternionf m_nondualQuaternion, m_dualQuaternion;
 
     __forceinline void set(const hkMatrix4f& transform, const hkVector4f& reference) {
         hkRotationf rotation;
         rotation.setCols(transform.getColumn<0>(), transform.getColumn<1>(), transform.getColumn<2>());
-        dual.m_vec = transform.getColumn<3>();
-        real.set(rotation);
-        const hkQuaternionf orientation = real;
+        m_dualQuaternion.m_vec = transform.getColumn<3>();
+        m_nondualQuaternion.set(rotation);
+        const hkQuaternionf orientation = m_nondualQuaternion;
         const hkVector4f& q = orientation.m_vec;
         hkVector4f negative;
         negative.setNeg<4>(q);
-        real.m_vec.setSelect(q.dot<4>(reference).lessZero(), negative, q);
-        dual.m_vec.mul(hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>());
-        dual.m_vec.zeroComponent<3>();
-        dual.setMul(dual, real);
+        m_nondualQuaternion.m_vec.setSelect(q.dot<4>(reference).lessZero(), negative, q);
+        m_dualQuaternion.m_vec.mul(hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>());
+        m_dualQuaternion.m_vec.zeroComponent<3>();
+        m_dualQuaternion.setMul(m_dualQuaternion, m_nondualQuaternion);
     }
 };
 struct hclSkinningParameters {
     const hkMatrix4f* m_compositeMatrices;
     const hclDualQuaternion* m_dualQuaternions;
     const void* m_boneInfluences;
-    const hkUint16* m_boneInfluenceStartPerVertex;
+    const hkUint16* m_startInfluencePerVertex;
     hclBuffer m_bufferIn, m_bufferOut;
     int m_numBones;
 };
@@ -364,7 +364,7 @@ public:
         _mm_prefetch((const char*)(matrix + 1), _MM_HINT_NTA);
         _mm_prefetch((const char*)(output + 1), _MM_HINT_NTA);
         output->set(*matrix, first);
-        hkVector4f reference = output->real.m_vec;
+        hkVector4f reference = output->m_nondualQuaternion.m_vec;
         ++matrix;
         ++output;
         for (unsigned i = 1; i < num; ++i, ++matrix, ++output) {

@@ -119,7 +119,7 @@ namespace ns_BGSSaveGameBuffer_SaveFormID {
 // Q5: private types the shared headers lack; layouts from the PDB, the data pointer inferred.
 class BGSSaveLoadBuffer {
 public:
-	uint8_t* pData;
+	uint8_t* pBuffer;
 };
 
 extern BGSSaveLoadManager* pSaveLoadManager_global;
@@ -148,7 +148,7 @@ inline void BGSSaveGameBuffer::WriteBytes(const void* apData, unsigned int aiSiz
 		ExpandBuffer(end);
 	}
 	if (!pSaveLoadManager_global->bSkipWrites) {
-		memcpy(Buffer.pData + aiOffset, apData, aiSize);
+		memcpy(Buffer.pBuffer + aiOffset, apData, aiSize);
 	}
 	if (end > iBufferPosition) {
 		iBufferPosition = end;
@@ -174,7 +174,7 @@ namespace ns_BGSSaveGameBuffer_SaveFormID_TESForm {
 // Q5: private types the shared headers lack; layouts from the PDB, the data pointer inferred.
 class BGSSaveLoadBuffer {
 public:
-	uint8_t* pData;
+	uint8_t* pBuffer;
 };
 
 extern BGSSaveLoadManager* pSaveLoadManager_global;
@@ -183,7 +183,7 @@ extern BGSSaveLoadManager* pSaveLoadManager_global;
 class TESForm {
 public:
 	uint8_t _pad[0x14];
-	unsigned int formID;
+	unsigned int iFormID;
 };
 
 class BGSSaveGameBuffer {
@@ -209,7 +209,7 @@ inline void BGSSaveGameBuffer::WriteBytes(const void* apData, unsigned int aiSiz
 		ExpandBuffer(end);
 	}
 	if (!pSaveLoadManager_global->bSkipWrites) {
-		memcpy(Buffer.pData + aiOffset, apData, aiSize);
+		memcpy(Buffer.pBuffer + aiOffset, apData, aiSize);
 	}
 	if (end > iBufferPosition) {
 		iBufferPosition = end;
@@ -218,7 +218,7 @@ inline void BGSSaveGameBuffer::WriteBytes(const void* apData, unsigned int aiSiz
 
 void BGSSaveGameBuffer::SaveFormID(const TESForm* apForm, unsigned int aiUnusuedMetaDataArg)
 {
-	unsigned int formID = apForm ? apForm->formID : 0;
+	unsigned int formID = apForm ? apForm->iFormID : 0;
 	BGSNumericIDIndex formIDIndex;
 	formIDIndex.cData1 = 0;
 	formIDIndex.cData2 = 0;
@@ -236,7 +236,7 @@ namespace ns_BGSSaveGameBuffer_SaveString {
 // Q5: private types the shared headers lack; layouts from the PDB, the data pointer inferred.
 class BGSSaveLoadBuffer {
 public:
-	uint8_t* pData;
+	uint8_t* pBuffer;
 };
 
 extern BGSSaveLoadManager* pSaveLoadManager_global;
@@ -264,7 +264,7 @@ inline void BGSSaveGameBuffer::WriteBytes(const void* apData, unsigned int aiSiz
 		ExpandBuffer(end);
 	}
 	if (!pSaveLoadManager_global->bSkipWrites) {
-		memcpy(Buffer.pData + aiOffset, apData, aiSize);
+		memcpy(Buffer.pBuffer + aiOffset, apData, aiSize);
 	}
 	if (end > iBufferPosition) {
 		iBufferPosition = end;
@@ -284,7 +284,7 @@ void BGSSaveGameBuffer::SaveString(const char* apString, unsigned int aiUnusuedM
 			ExpandBuffer(end);
 		}
 		if (!pSaveLoadManager_global->bSkipWrites) {
-			memcpy(Buffer.pData + pos, apString, n);
+			memcpy(Buffer.pBuffer + pos, apString, n);
 		}
 		if (end > iBufferPosition) {
 			iBufferPosition = end;
@@ -301,7 +301,7 @@ namespace ns_BGSSaveGameBuffer_StartVariableSizedValue {
 // Q5: private types the shared headers lack; layouts from the PDB, the data pointer inferred.
 class BGSSaveLoadBuffer {
 public:
-	uint8_t* pData;
+	uint8_t* pBuffer;
 };
 
 extern BGSSaveLoadManager* pSaveLoadManager_global;
@@ -329,7 +329,7 @@ inline void BGSSaveGameBuffer::WriteBytes(const void* apData, unsigned int aiSiz
 		ExpandBuffer(end);
 	}
 	if (!pSaveLoadManager_global->bSkipWrites) {
-		memcpy(Buffer.pData + aiOffset, apData, aiSize);
+		memcpy(Buffer.pBuffer + aiOffset, apData, aiSize);
 	}
 	if (end > iBufferPosition) {
 		iBufferPosition = end;
@@ -353,7 +353,7 @@ namespace ns_BGSSaveGameBuffer_SaveVariableSizedValue {
 // Q5: private types the shared headers lack; layouts from the PDB, the data pointer inferred.
 class BGSSaveLoadBuffer {
 public:
-	uint8_t* pData;
+	uint8_t* pBuffer;
 };
 
 extern BGSSaveLoadManager* pSaveLoadManager_global;
@@ -383,7 +383,7 @@ inline void BGSSaveGameBuffer::WriteBytes(const void* apData, unsigned int aiSiz
 		ExpandBuffer(end);
 	}
 	if (!pSaveLoadManager_global->bSkipWrites) {
-		memcpy(Buffer.pData + aiOffset, apData, aiSize);
+		memcpy(Buffer.pBuffer + aiOffset, apData, aiSize);
 	}
 	if (end > iBufferPosition) {
 		iBufferPosition = end;
@@ -415,7 +415,7 @@ namespace ns_BGSSaveGameBuffer_SaveVariableSizedValue_2 {
 // Q5: private types the shared headers lack; layouts from the PDB, the data pointer inferred.
 class BGSSaveLoadBuffer {
 public:
-	uint8_t* pData;
+	uint8_t* pBuffer;
 };
 
 extern BGSSaveLoadManager* pSaveLoadManager_global;
@@ -446,7 +446,7 @@ inline void BGSSaveGameBuffer::WriteBytes(const void* apData, unsigned int aiSiz
 		ExpandBuffer(end);
 	}
 	if (!pSaveLoadManager_global->bSkipWrites) {
-		memcpy(Buffer.pData + aiOffset, apData, aiSize);
+		memcpy(Buffer.pBuffer + aiOffset, apData, aiSize);
 	}
 	if (end > iBufferPosition) {
 		iBufferPosition = end;

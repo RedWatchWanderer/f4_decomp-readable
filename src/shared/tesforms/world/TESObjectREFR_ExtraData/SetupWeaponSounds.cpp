@@ -32,7 +32,7 @@ public:
 template <class T, class RefCount = void>
 class BSTSmartPointer {
 public:
-    T* ptr;
+    T* pPtr;
 };
 
 class TESForm {
@@ -56,7 +56,7 @@ public:
     char pad00[0xb8];
     TESObjectCELL* pParentCell;
     char padC0[0x20];
-    TESBoundObject* objectReference;
+    TESBoundObject* data_pObjectReference;
     char padE8[0x18];
     BSTSmartPointer<ExtraDataList> spExtraList;
 };
@@ -102,24 +102,24 @@ namespace {
 
 // src: PC_PDB_2019 0x140483370
 ExtraRefWeaponSounds* SetupWeaponSounds(TESObjectREFR& arRef) {
-    TESBoundObject* pobj = arRef.objectReference;
+    TESBoundObject* pobj = arRef.data_pObjectReference;
     ExtraRefWeaponSounds* result = 0;
     const BGSSoundKeywordMapping* pmapping = 0;
     if (pobj != 0 && pobj->formType == 0x2b) {
-        TBO_InstanceData* instanceData = arRef.spExtraList.ptr->GetInstanceData();
+        TBO_InstanceData* instanceData = arRef.spExtraList.pPtr->GetInstanceData();
         BSScrapArray<const BGSKeyword*> soundKeywords;
         static_cast<TESObjectWEAP*>(pobj)->CollectSoundKeywords(soundKeywords, reinterpret_cast<const TESObjectWEAP::InstanceData*>(instanceData));
         if (BGSAudio::KeywordListToSoundData(soundKeywords, pmapping)) {
-            BSExtraData* extra = arRef.spExtraList.ptr->GetExtraData(EXTRA_REF_WEAPON_SOUNDS);
+            BSExtraData* extra = arRef.spExtraList.pPtr->GetExtraData(EXTRA_REF_WEAPON_SOUNDS);
             if (extra == 0) {
                 result = new ExtraRefWeaponSounds(*pmapping);
-                arRef.spExtraList.ptr->AddExtra(result);
+                arRef.spExtraList.pPtr->AddExtra(result);
             } else {
                 result = static_cast<ExtraRefWeaponSounds*>(extra);
                 result->soundKeywords = pmapping;
             }
         } else {
-            arRef.spExtraList.ptr->RemoveExtra(EXTRA_REF_WEAPON_SOUNDS);
+            arRef.spExtraList.pPtr->RemoveExtra(EXTRA_REF_WEAPON_SOUNDS);
         }
     }
     return result;

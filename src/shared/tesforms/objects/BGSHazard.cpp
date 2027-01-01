@@ -113,16 +113,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int BGSHazard_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -143,30 +143,30 @@ struct Checker {
 
 // A callback's captured state: where the combined answer goes, and the checker.  src: reasoned name
 struct CheckAll {
-    bool* result;
-    Checker* checker;
+    bool* bres;
+    Checker* __this;
 };
 
 // Folds the checker's answer for the item into the result; always continues.
 int BGSHazard_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* item)
 {
     if (item)
-        *state->result &= state->checker->Check(item);
+        *state->bres &= state->__this->Check(item);
     return 1;
 }
 
 // @f4 0x1402ee580  shared/tesforms/objects/BGSHazard.cpp:283
 namespace packed_record {
 struct Reader {
-    uintptr_t unknown00;
+    uintptr_t BufferA;
     uintptr_t unknown08;
-    const uint8_t* cursor;
+    const uint8_t* pLoc;
 
     void ReadWord(void* value) {
         uint8_t* output = static_cast<uint8_t*>(value);
         for (unsigned i = 0; i < sizeof(uint32_t); ++i) {
-            *output++ = *cursor;
-            ++cursor;
+            *output++ = *pLoc;
+            ++pLoc;
         }
     }
 };
@@ -349,19 +349,19 @@ extern float fHazardDefaultTargetInterval_uValue_str;              // the defaul
 
 struct BGSHazardData
 {
-    uint32_t limit;
-    float radius;
-    float lifetime;
-    float imageSpaceRadius;
-    float targetInterval;
-    uint32_t flags;
-    MagicItem* spell;
-    TESObjectLIGH* light;
-    BGSImpactDataSet* impactDataSet;
-    BGSSoundDescriptorForm* sound;
-    float fullEffectRadius;
-    float taperWeight;
-    float taperCurve;
+    uint32_t uiLimit;
+    float fRadius;
+    float fLifetime;
+    float fImageSpaceRadius;
+    float fTargetInterval;
+    uint32_t uiFlags;
+    MagicItem* pSpell;
+    TESObjectLIGH* pLight;
+    BGSImpactDataSet* pImpactDataSet;
+    BGSSoundDescriptorForm* pSound;
+    float fFullEffectRadius;
+    float fTaperWeight;
+    float fTaperCurve;
 };
 
 // src: RTTI (BGSHazard)
@@ -371,24 +371,24 @@ public:
     void InitializeData();
 
     unsigned char unknown000[0xC0];
-    BGSHazardData data;
+    BGSHazardData Data;
 };
 
 void BGSHazard::InitializeData()
 {
-    data.limit = 0;
-    data.radius = 0.0f;
-    data.lifetime = 0.0f;
-    data.imageSpaceRadius = 0.0f;
-    data.targetInterval = fHazardDefaultTargetInterval_uValue_str;
-    data.taperWeight = 0.0f;
-    data.taperCurve = 0.0f;
-    data.fullEffectRadius = 0.0f;
-    data.flags = 0;
-    data.spell = 0;
-    data.light = 0;
-    data.sound = 0;
-    data.impactDataSet = 0;
+    Data.uiLimit = 0;
+    Data.fRadius = 0.0f;
+    Data.fLifetime = 0.0f;
+    Data.fImageSpaceRadius = 0.0f;
+    Data.fTargetInterval = fHazardDefaultTargetInterval_uValue_str;
+    Data.fTaperWeight = 0.0f;
+    Data.fTaperCurve = 0.0f;
+    Data.fFullEffectRadius = 0.0f;
+    Data.uiFlags = 0;
+    Data.pSpell = 0;
+    Data.pLight = 0;
+    Data.pSound = 0;
+    Data.pImpactDataSet = 0;
 }
 }   // namespace ns_BGSHazard_InitializeData
 
@@ -626,11 +626,11 @@ char BGSHazard_Load(BGSHazard* self, TESFile* apFile)
 
 // @f4 0x1402eed40  shared/tesforms/objects/BGSHazard.cpp:133
 namespace ns_BGSHazard_InitItemImpl {
-class TESForm{public:virtual ~TESForm();unsigned f8,fc,flags,f14;bool IsDeleted()const{return (flags>>3)&1;}void* GetFile(int);void TESForm_SetInitialized(bool);};
+class TESForm{public:virtual ~TESForm();unsigned f8,fc,iFormFlags,iFormID;bool IsDeleted()const{return (iFormFlags>>3)&1;}void* GetFile(int);void TESForm_SetInitialized(bool);};
 class TESObjectLIGH:public TESForm{};class MagicItem:public TESForm{};void TESForm_AddCompileIndex(unsigned&,void*);TESForm* TESForm_GetFormByNumericID(unsigned);void* BGSAudio_GetSoundDescriptor_uint(unsigned);
 class BGSHazard:public TESForm{public:
-void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;MagicItem* d8;TESObjectLIGH* e0;BGSImpactDataSet* e8;void* f0;void BGSHazard_InitItemImpl();};
-void BGSHazard::BGSHazard_InitItemImpl(){if(IsDeleted())return;unsigned itempInt;itempInt=(unsigned)(size_t)e0;if(itempInt){TESForm_AddCompileIndex(itempInt,GetFile(-1));e0=dynamic_cast<TESObjectLIGH*>(TESForm_GetFormByNumericID(itempInt));}itempInt=(unsigned)(size_t)f0;if(itempInt){TESForm_AddCompileIndex(itempInt,GetFile(-1));f0=BGSAudio_GetSoundDescriptor_uint(itempInt);}itempInt=(unsigned)(size_t)d8;if(itempInt){TESForm_AddCompileIndex(itempInt,GetFile(-1));d8=dynamic_cast<MagicItem*>(TESForm_GetFormByNumericID(itempInt));}itempInt=(unsigned)(size_t)e8;if(itempInt){TESForm_AddCompileIndex(itempInt,GetFile(-1));e8=dynamic_cast<BGSImpactDataSet*>(TESForm_GetFormByNumericID(itempInt));}TESForm_SetInitialized(true);}
+void* p18;void* p20;void* p28;void* p30;void* ObjectTemplate_ItemA_pBuffer;void* p40;void* p48;void* p50;void* PreviewTransform_pTransform;void* p60;void* p68;void* strFullName;void* p78;void* cModel;void* pTexturesA;void* pMaterialsA;void* pAddonsA;void* pa0;void* pa8;void* pb0;void* pFormImageSpaceModifying;void* pc0;void* pc8;void* pd0;MagicItem* Data_pSpell;TESObjectLIGH* Data_pLight;BGSImpactDataSet* Data_pImpactDataSet;void* Data_pSound;void BGSHazard_InitItemImpl();};
+void BGSHazard::BGSHazard_InitItemImpl(){if(IsDeleted())return;unsigned itempInt;itempInt=(unsigned)(size_t)Data_pLight;if(itempInt){TESForm_AddCompileIndex(itempInt,GetFile(-1));Data_pLight=dynamic_cast<TESObjectLIGH*>(TESForm_GetFormByNumericID(itempInt));}itempInt=(unsigned)(size_t)Data_pSound;if(itempInt){TESForm_AddCompileIndex(itempInt,GetFile(-1));Data_pSound=BGSAudio_GetSoundDescriptor_uint(itempInt);}itempInt=(unsigned)(size_t)Data_pSpell;if(itempInt){TESForm_AddCompileIndex(itempInt,GetFile(-1));Data_pSpell=dynamic_cast<MagicItem*>(TESForm_GetFormByNumericID(itempInt));}itempInt=(unsigned)(size_t)Data_pImpactDataSet;if(itempInt){TESForm_AddCompileIndex(itempInt,GetFile(-1));Data_pImpactDataSet=dynamic_cast<BGSImpactDataSet*>(TESForm_GetFormByNumericID(itempInt));}TESForm_SetInitialized(true);}
 }   // namespace ns_BGSHazard_InitItemImpl
 
 // @f4 0x1402eeed0  shared/tesforms/objects/BGSHazard.cpp:256
@@ -1124,13 +1124,13 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSHazard, kHAZD>*)
 
 // @f4 0x1402ef6f0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSHazard_52_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSHazard_52 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSHazard_52_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSHazard_52_GetFormName(ConcreteFormFactory_BGSHazard_52* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSHazard_52_GetFormName
 
@@ -1148,13 +1148,13 @@ OBJECT_CATEGORY_TYPE GetBGSHazardFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x1402ef710  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSHazard_52_92_6_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSHazard_52_92_6 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSHazard_52_92_6_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSHazard_52_92_6_GetObjectName(ConcreteObjectFormFactory_BGSHazard_52_92_6* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSHazard_52_92_6_GetObjectName
 

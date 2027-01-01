@@ -102,9 +102,9 @@ namespace BSPrecomputedVisibility
         void RemoveCellVisibilityData(unsigned int auiCellID);
 
         char cData00[0x70];
-        BSTArray<CellVisibilityDataRecord> kCells;   // 0x70
+        BSTArray<CellVisibilityDataRecord> ActiveCellVisibilityDataA;   // 0x70
         char cData88[0x105 - 0x88];
-        bool bCellsChanged;                          // 0x105
+        bool bNeedsBuild;                          // 0x105
     };
 
     // Drops the cell's visibility data, if it has some, and notes that the cells changed.
@@ -112,10 +112,10 @@ namespace BSPrecomputedVisibility
     void MultiCellVisibilityData::RemoveCellVisibilityData(unsigned int aCellID)
     {
         unsigned int uiIndex = static_cast<unsigned int>(-1);
-        const unsigned int uiCount = kCells.size;
+        const unsigned int uiCount = ActiveCellVisibilityDataA.size;
         for (unsigned int i = 0; i < uiCount; ++i)
         {
-            if (kCells[i].uiCellID == aCellID)
+            if (ActiveCellVisibilityDataA[i].uiCellID == aCellID)
             {
                 uiIndex = i;
                 break;
@@ -123,8 +123,8 @@ namespace BSPrecomputedVisibility
         }
         if (uiIndex != static_cast<unsigned int>(-1))
         {
-            kCells.RemoveAt(uiIndex);
-            bCellsChanged = true;
+            ActiveCellVisibilityDataA.RemoveAt(uiIndex);
+            bNeedsBuild = true;
         }
     }
 }

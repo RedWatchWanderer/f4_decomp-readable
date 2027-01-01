@@ -39,7 +39,7 @@ public:
 class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData();
-  long refs;
+  long uiRefCount;
 };
 class TESForm;
 class BGSObjectInstance {
@@ -50,7 +50,7 @@ public:
   BGSObjectInstance(const BGSObjectInstance &);
   ~BGSObjectInstance() {
     TBO_InstanceData *data = spInstanceData;
-    if (data && !_InterlockedDecrement(&data->refs))
+    if (data && !_InterlockedDecrement(&data->uiRefCount))
       delete data;
   }
 };
@@ -94,7 +94,7 @@ public:
 class BGSProjectile {
 public:
   char baseForm[0xf8];
-  float flashDuration;
+  float Data_fMuzzleFlashDuration;
 };
 class Projectile {
 public:
@@ -102,8 +102,8 @@ public:
   NiAVObject *spMuzzleFlashArt;
   char projectileState[0x40];
   BGSObjectInstanceT<TESObjectWEAP> WeaponSource;
-  char projectileAmmo[8];
-  BGSEquipIndex equipIndex;
+  char pAmmoSource[8];
+  BGSEquipIndex EquipIndex;
   NiAVObject *GetFireNode() const;
   BGSProjectile *GetProjectileBase() const;
 };
@@ -137,14 +137,14 @@ MuzzleFlash::MuzzleFlash(Projectile *apProjectile, TESObjectREFR *apParentRef) {
   bMPSEnabled = false;
   bUpdateLight = false;
   fEnableTimer = -FLT_MAX;
-  fDurationTimer = pProjectile ? pProjectile->flashDuration : 0.0f;
+  fDurationTimer = pProjectile ? pProjectile->Data_fMuzzleFlashDuration : 0.0f;
   spFireNode = apProjectile ? apProjectile->GetFireNode() : 0;
   if (apParentRef && !spFireNode.ptr) {
     if (apProjectile) {
       Actor *actor =
           apParentRef->formType == 65 ? static_cast<Actor *>(apParentRef) : 0;
       spFireNode = actor ? static_cast<Actor *>(apParentRef)
-                               ->GetFireNode(apProjectile->equipIndex)
+                               ->GetFireNode(apProjectile->EquipIndex)
                          : 0;
     }
     if (!spFireNode.ptr)

@@ -50,10 +50,10 @@ namespace ns_BSFaceGenModel_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -63,10 +63,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BSFaceGenModel_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -226,10 +226,10 @@ template <class T, class RefCountPolicy>
 class BSTSmartPointer
 {
 public:
-    T* get() const { return pointer; }
+    T* get() const { return pPtr; }
 
 private:
-    T* pointer;
+    T* pPtr;
 };
 
 // src: PC_PDB_2019 lock type and reasoned state based on acquisition and release
@@ -238,7 +238,7 @@ class BSNonReentrantSpinLock
 public:
     bool TryLock()
     {
-        bool acquired = _InterlockedCompareExchange(&lockState, 1, 0) == 0;
+        bool acquired = _InterlockedCompareExchange(&uiLock, 1, 0) == 0;
         if (acquired) {
             _mm_mfence();
         }
@@ -248,11 +248,11 @@ public:
     void Unlock()
     {
         _mm_mfence();
-        _InterlockedExchange(&lockState, 0);
+        _InterlockedExchange(&uiLock, 0);
     }
 
 private:
-    long lockState;
+    long uiLock;
 };
 
 // src: PC_PDB_2019 class layout
@@ -350,17 +350,17 @@ public:
 
     void Unlock() {
         _mm_mfence();
-        _InterlockedExchange(&locked, 0);
+        _InterlockedExchange(&uiLock, 0);
     }
 
 private:
     bool CompareExchange(long& expected, long desired) {
         const long comparand = expected;
-        expected = _InterlockedCompareExchange(&locked, desired, comparand);
+        expected = _InterlockedCompareExchange(&uiLock, desired, comparand);
         return expected == comparand;
     }
 
-    long locked;
+    long uiLock;
 };
 
 // src: PC_PDB_2019 0x14066ba30 and the resource lookup in GetMorph.
@@ -369,43 +369,43 @@ namespace TRI {
 class TriData {
     // The fields preceding the morph are opaque here.
     uint64_t resourceState;
-    uint64_t fileHeader;
-    uint64_t vertexState;
+    uint64_t Name;
+    uint64_t Data_diffMorphList_pBuffer;
     uint64_t triangleState;
     uint64_t textureState;
-    uint64_t morphState;
+    uint64_t Data_statMorphList_pBuffer;
     uint64_t modifierState;
     uint64_t vertexData;
-    uint64_t triangleData;
+    uint64_t Data_AdditionalVertA_pBuffer;
     uint64_t textureData;
     uint64_t modifierData;
 
 public:
-    BSFaceGenMorphData* morph;
+    BSFaceGenMorphData* spMorphData;
 };
 }
 }
 
 // src: PC_PDB_2019 0x14067fa80, with members named for the lookup in GetMorph.
-struct FaceGenTriEntry {
+struct BSResource_Entry {
     uint64_t resourceID;
     uint64_t cacheState;
-    uint64_t streamState;
-    uint64_t entryState;
-    BSFaceGenDB::TRI::TriData* triData;
+    uint64_t pStream;
+    uint64_t pNext;
+    BSFaceGenDB::TRI::TriData* Data;
 };
 
 // src: PC_PDB_2019 0x14067e890, with members named for the mesh and TRI resources.
 class BSFaceGenModelMeshData {
-    long refCount;
-    NiNode* mesh;
-    BSTriShape* meshEntry;
+    long uiRefCount;
+    NiNode* spModelRoot;
+    BSTriShape* spModel;
 
 public:
-    FaceGenTriEntry* triEntry;
+    BSResource_Entry* hTri;
 
     BSFaceGenDB::TRI::TriData* GetTriData() const {
-        return triEntry ? triEntry->triData : nullptr;
+        return hTri ? hTri->Data : nullptr;
     }
 };
 
@@ -425,7 +425,7 @@ bool BSFaceGenModel::GetMorph(NiPointer<BSFaceGenMorphData>& arspResult) const {
     arspResult = NiPointer<BSFaceGenMorphData>();
     if (acquired && spMeshData) {
         const BSFaceGenDB::TRI::TriData* triData = spMeshData->GetTriData();
-        arspResult = triData ? triData->morph : nullptr;
+        arspResult = triData ? triData->spMorphData : nullptr;
     }
     const bool hasMorph = static_cast<bool>(arspResult);
     if (acquired)
@@ -453,7 +453,7 @@ struct ActionName;
 struct ActionArgument
 {
     void* vtable;
-    ActionName* name;  // 0x08
+    ActionName* cModel;  // 0x08
 };
 
 bool BSFaceGenModel_CreateNewMesh(ActionContext* context, ActionTarget* target);
@@ -465,7 +465,7 @@ bool BSFaceGenModel_ApplyMorphToExistingMesh(ActionContext* context, ActionSourc
 bool BSFaceGenModel_ApplyMorphToNewMesh(ActionContext* context, ActionSource* arMorphName, ActionArgument* apMorphs, ActionTarget* aspReturnMesh,
                    float afAmount)
 {
-    if (BSFaceGenModel_CreateNewMesh(context, aspReturnMesh) && BSFixedString_QLength(&apMorphs->name))
+    if (BSFaceGenModel_CreateNewMesh(context, aspReturnMesh) && BSFixedString_QLength(&apMorphs->cModel))
         return BSFaceGenModel_ApplyMorphToExistingMesh(context, arMorphName, apMorphs, aspReturnMesh, afAmount, true);
     return false;
 }
@@ -522,9 +522,9 @@ template <class T>
 class BSTSmartPointer {
 public:
     BSTSmartPointer& operator=(T* p) {
-        if (m_pObject != p) {
-            T* old = m_pObject;
-            m_pObject = p;
+        if (pPtr != p) {
+            T* old = pPtr;
+            pPtr = p;
             if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0) {
                 old->~T();
                 MemoryManager::GetSingleton()->Deallocate(old, false);
@@ -533,7 +533,7 @@ public:
         return *this;
     }
 
-    T* m_pObject;
+    T* pPtr;
 };
 
 class BSFaceGenModel : public NiRefObject {
@@ -556,7 +556,7 @@ void BSFaceGenModel::UnloadMeshData() {
 // @f4 0x14067f4e0  shared/facegen/BSFaceGenModel.cpp:295
 // One 8-byte smart-pointer slot.
 struct RefSlot {
-    void* ptr;
+    void* pData;
 };
 
 // An array object whose element storage begins at offset 0x20.
@@ -610,10 +610,10 @@ namespace ns_BSFaceGenModel_lambda_d5d73ef8_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_TRI;
@@ -623,10 +623,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(DispatchSink* sink, Recor
 bool BSFaceGenModel_lambda_d5d73ef8_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_TRI;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -659,33 +659,33 @@ public:
     BSFixedString(const char* str);
 
 private:
-    const char* m_data;
+    const char* pData;
 };
 
 // Stand-in record; the target is its constructor (no PDB name).
-struct Object
+struct BSFaceGenDB_TRI_DBTraits_ArgsType
 {
-    BSFixedString name;     // +0x00
-    unsigned int field08;   // +0x08
-    unsigned char field0C;  // +0x0c
-    unsigned char field0D;  // +0x0d
-    unsigned char field0E;  // +0x0e
+    BSFixedString WrinkleMapPath;     // +0x00
+    unsigned int uiBaseVertexCount;   // +0x08
+    unsigned char bHair;  // +0x0c
+    unsigned char bOverrideBaseVertexCount;  // +0x0d
+    unsigned char bHasWrinkleData;  // +0x0e
 
-    Object(unsigned char arg2, unsigned int arg3,
+    BSFaceGenDB_TRI_DBTraits_ArgsType(unsigned char arg2, unsigned int arg3,
                      unsigned char arg4, unsigned char arg5,
                      const char* text);
 };
 
 // src: reasoned name (record constructor)
-Object::Object(unsigned char abHair, unsigned int auiBaseVertexCount,
+BSFaceGenDB_TRI_DBTraits_ArgsType::BSFaceGenDB_TRI_DBTraits_ArgsType(unsigned char abHair, unsigned int auiBaseVertexCount,
                                    unsigned char abOverrideBaseVertexCount, unsigned char abHasWrinkleData,
                                    const char* apWrinkleMapPath)
-    : name(apWrinkleMapPath)
+    : WrinkleMapPath(apWrinkleMapPath)
 {
-    field08 = auiBaseVertexCount;
-    field0C = abHair;
-    field0D = abOverrideBaseVertexCount;
-    field0E = abHasWrinkleData;
+    uiBaseVertexCount = auiBaseVertexCount;
+    bHair = abHair;
+    bOverrideBaseVertexCount = abOverrideBaseVertexCount;
+    bHasWrinkleData = abHasWrinkleData;
 }
 }   // namespace ns_BSFaceGenDB_TRI_DBTraits_ArgsType_ctor_bool
 
@@ -721,13 +721,13 @@ void BSTSmartPointer_dtor_BSFaceGenModelMeshData(RefCountedBlock** slot)
 
 // @f4 0x14067f8d0
 namespace ns_BSFaceGenModelExtraData_dtor {
-struct Object;
+struct BSFaceGenModelExtraData;
 struct NiRefObject;
 
-struct Object
+struct BSFaceGenModelExtraData
 {
     uint8_t pad0[0x18];
-    NiRefObject* m18; // +0x18
+    NiRefObject* spModel; // +0x18
     uint8_t pad20[0x400];
     unsigned char m420; // +0x420
 };
@@ -743,7 +743,7 @@ struct NiRefObject
 void BSFixedString_dtor(void*);
 void NiExtraData_dtor(void*);
 
-void BSFaceGenModelExtraData_dtor(Object* apArg1)
+void BSFaceGenModelExtraData_dtor(BSFaceGenModelExtraData* apArg1)
 {
     void* cur = &apArg1->m420;
     int cur2 = 0x7f;
@@ -754,10 +754,10 @@ void BSFaceGenModelExtraData_dtor(Object* apArg1)
         BSFixedString_dtor(t1 - 0x8);
         cur2 = cur2 - 1;
     } while ((cur2) >= 0);
-    if (0 != (&apArg1->m18)[0])
+    if (0 != (&apArg1->spModel)[0])
     {
-        NiRefObject* value3 = (&apArg1->m18)[0];
-        unsigned long count0 = _InterlockedDecrement((long*)&apArg1->m18->m_uiRefCount);
+        NiRefObject* value3 = (&apArg1->spModel)[0];
+        unsigned long count0 = _InterlockedDecrement((long*)&apArg1->spModel->m_uiRefCount);
         if (count0 == 0)
         {
             value3->DeleteThis();
@@ -769,30 +769,30 @@ void BSFaceGenModelExtraData_dtor(Object* apArg1)
 
 // @f4 0x14067f950  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSFaceGenModel {
-struct Counted {
-    uint32_t refCount;
+struct BSFaceGenModelMeshData {
+    uint32_t uiRefCount;
 };
 
-struct Handle {
-    Counted* pointer;
+struct BSTSmartPointer_BSFaceGenModelMeshData {
+    BSFaceGenModelMeshData* pPtr;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 
-void BSFaceGenModelMeshData_dtor(Counted* object);
+void BSFaceGenModelMeshData_dtor(BSFaceGenModelMeshData* object);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
-Handle* BSTSmartPointer_operator_assign_BSFaceGenModel(Handle* handle, Handle* aRhs)
+BSTSmartPointer_BSFaceGenModelMeshData* BSTSmartPointer_operator_assign_BSFaceGenModel(BSTSmartPointer_BSFaceGenModelMeshData* handle, BSTSmartPointer_BSFaceGenModelMeshData* aRhs)
 {
-    Counted* incoming = aRhs->pointer;
-    Counted* previous = handle->pointer;
+    BSFaceGenModelMeshData* incoming = aRhs->pPtr;
+    BSFaceGenModelMeshData* previous = handle->pPtr;
     if (incoming != previous) {
         if (incoming)
-            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->refCount));
-        handle->pointer = incoming;
-        if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount)) == 0) {
+            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
+        handle->pPtr = incoming;
+        if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
             BSFaceGenModelMeshData_dtor(previous);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -847,26 +847,26 @@ BSTSmartPointer* BSTSmartPointer_operator_assign_BSFaceGenModel_2(BSTSmartPointe
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSSkin_Instance_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -910,15 +910,15 @@ struct LocalEntryDB
 extern LocalEntryDB* BSTSingletonSDMBase_pinstanceS_TRI;
 
 // BSResource::RHandleType
-struct RHandle
+struct BSResource_RHandleType
 {
     LocalEntryBase* pEntry;
 
     // operator=
-    RHandle* BSResource_RHandleType_operator_assign_BSFaceGenModel(RHandle* apRhs);
+    BSResource_RHandleType* BSResource_RHandleType_operator_assign_BSFaceGenModel(BSResource_RHandleType* apRhs);
 };
 
-RHandle* RHandle::BSResource_RHandleType_operator_assign_BSFaceGenModel(RHandle* arRhs)
+BSResource_RHandleType* BSResource_RHandleType::BSResource_RHandleType_operator_assign_BSFaceGenModel(BSResource_RHandleType* arRhs)
 {
     LocalEntryBase* pNew = arRhs->pEntry;
     LocalEntryBase* pOld = pEntry;
@@ -970,13 +970,13 @@ void *__fastcall BSFaceGenModel_scalar_deleting_dtor(void *thisPtr, int flags)
 
 // @f4 0x14067fbe0
 namespace ns_BSFaceGenModelExtraData_scalar_deleting_dtor {
-struct Object;
+struct BSFaceGenModelExtraData;
 struct NiRefObject;
 
-struct Object
+struct BSFaceGenModelExtraData
 {
     uint8_t pad0[0x18];
-    NiRefObject* __restrict m18; // +0x18
+    NiRefObject* __restrict spModel; // +0x18
     bool pad20[0x400];
     unsigned char m420; // +0x420
 };
@@ -996,7 +996,7 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 void* NiExtraData_dtor(void*);
 
-void* BSFaceGenModelExtraData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BSFaceGenModelExtraData_scalar_deleting_dtor(BSFaceGenModelExtraData* apArg1, int apArg2)
 {
     void* cur = &apArg1->m420;
     int32_t cur2 = 0x7f;
@@ -1008,10 +1008,10 @@ void* BSFaceGenModelExtraData_scalar_deleting_dtor(Object* apArg1, int apArg2)
         BSFixedString_dtor(t2 - 0x8);
         cur2 = cur2 - 1;
     } while ((cur2) >= 0);
-    if ((&apArg1->m18)[0] != 0)
+    if ((&apArg1->spModel)[0] != 0)
     {
-        NiRefObject* __restrict value4 = (&apArg1->m18)[0];
-        long fc_t1 = _InterlockedDecrement ( ( long * ) & apArg1 -> m18 -> m_uiRefCount ) ;
+        NiRefObject* __restrict value4 = (&apArg1->spModel)[0];
+        long fc_t1 = _InterlockedDecrement ( ( long * ) & apArg1 -> spModel -> m_uiRefCount ) ;
         if ( !fc_t1 ) {
             value4->DeleteThis();
         }
@@ -1078,14 +1078,14 @@ struct BSFaceGenModelMeshData {
     uint64_t unk00;  // 00
     uint64_t spModelRoot;  // 08
     uint64_t spModel;  // 10
-    Inner* inner;  // 18
+    Inner* hTri;  // 18
 
     Part* BSFaceGenModelMeshData_GetTri();
 };
 
 Part* BSFaceGenModelMeshData::BSFaceGenModelMeshData_GetTri()
 {
-    return &inner->part;
+    return &hTri->part;
 }
 }   // namespace ns_BSFaceGenModelMeshData_GetTri
 
@@ -1104,28 +1104,28 @@ void* BSFaceGenDB_TRI_TriData_QData(UnkObject* self) {
 struct InnerData
 {
     uint8_t unk00[0x58];
-    uint64_t value;
+    uint64_t spMorphData;
 };
 
 struct MiddleData
 {
     uint8_t unk00[0x20];
-    InnerData* innerData;
+    InnerData* Data;
 };
 
 struct TargetStruct
 {
     uint8_t unk00[0x18];
-    MiddleData* middleData;
+    MiddleData* hTri;
 };
 
 extern "C" uint64_t BSFaceGenModelMeshData_QMorphData(TargetStruct* self)
 {
-    if (self->middleData != nullptr)
+    if (self->hTri != nullptr)
     {
-        if (self->middleData->innerData != nullptr)
+        if (self->hTri->Data != nullptr)
         {
-            return self->middleData->innerData->value;
+            return self->hTri->Data->spMorphData;
         }
     }
 
@@ -1162,7 +1162,7 @@ namespace ns_BSTSmartPointerIntrusiveRefCount_BSFaceGenModelMeshData_Release {
 class MemoryManager;
 
 struct BSFaceGenModelMeshData {
-    volatile long referenceCount;
+    volatile long uiRefCount;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1175,7 +1175,7 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligne
 // src: reasoned name from destroying and freeing the resource after its last reference.
 void ReleaseReferencedResourceStorage(BSFaceGenModelMeshData* apPtr)
 {
-    if (apPtr && _InterlockedDecrement(&apPtr->referenceCount) == 0) {
+    if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSFaceGenModelMeshData_dtor(apPtr);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

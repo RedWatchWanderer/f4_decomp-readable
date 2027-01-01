@@ -12,11 +12,11 @@
 namespace ns_BGSStoryManagerQuestNode_GetQuestHoursUntilReset {
 class TESQuest;
 // One entry of the value map (24 bytes): its key, value and chain link.
-struct KeyedValueEntry {
-    const void* key;          // 00
-    float value;              // 08
+struct BSTScatterTableEntry_TESQuest_ptr_float {
+    const void* Key;          // 00
+    float Value;              // 08
     char unk0C[0x04];         // 0C
-    KeyedValueEntry* next;    // 10
+    BSTScatterTableEntry_TESQuest_ptr_float* pNext;    // 10
 };
 
 // The owner of the value map: the map's capacity, sentinel and entries.
@@ -24,30 +24,30 @@ struct BGSStoryManagerQuestNode {
     char unk00[0x9C];             // 00
     uint32_t PerQuestHoursUntilReset_uiSize;            // 9C
     char unkA0[0x08];             // A0
-    KeyedValueEntry* PerQuestHoursUntilReset_pTerminator;    // A8
+    BSTScatterTableEntry_TESQuest_ptr_float* PerQuestHoursUntilReset_pTerminator;    // A8
     char unkB0[0x08];             // B0
-    KeyedValueEntry* PerQuestHoursUntilReset_pTable;     // B8
+    BSTScatterTableEntry_TESQuest_ptr_float* PerQuestHoursUntilReset_pTable;     // B8
     float GetQuestHoursUntilReset(const void* key);
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, const void* key, uint32_t seed);  // hashes a key
 
 // The map entry filed under a key, or NULL.
-__forceinline KeyedValueEntry* KeyedValueFind(BGSStoryManagerQuestNode* owner, const void* key)
+__forceinline BSTScatterTableEntry_TESQuest_ptr_float* KeyedValueFind(BGSStoryManagerQuestNode* owner, const void* key)
 {
-    KeyedValueEntry* found = NULL;
+    BSTScatterTableEntry_TESQuest_ptr_float* found = NULL;
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-    KeyedValueEntry* entries = owner->PerQuestHoursUntilReset_pTable;
+    BSTScatterTableEntry_TESQuest_ptr_float* entries = owner->PerQuestHoursUntilReset_pTable;
     if (entries) {
-        KeyedValueEntry* entry = &entries[hash & (owner->PerQuestHoursUntilReset_uiSize - 1)];
-        if (entry && entry->next) {
+        BSTScatterTableEntry_TESQuest_ptr_float* entry = &entries[hash & (owner->PerQuestHoursUntilReset_uiSize - 1)];
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == key) {
+                if (entry->Key == key) {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
+                entry = entry->pNext;
             } while (entry && entry != owner->PerQuestHoursUntilReset_pTerminator);
         }
     }
@@ -59,16 +59,16 @@ __forceinline KeyedValueEntry* KeyedValueFind(BGSStoryManagerQuestNode* owner, c
 float BGSStoryManagerQuestNode::GetQuestHoursUntilReset(const void* apQuest)
 {
     float value = 0.0f;
-    KeyedValueEntry* entry = KeyedValueFind(this, apQuest);
+    BSTScatterTableEntry_TESQuest_ptr_float* entry = KeyedValueFind(this, apQuest);
     if (entry) {
-        value = entry->value;
+        value = entry->Value;
         if (value != 0.0f) {
             return value;
         }
     }
     entry = KeyedValueFind(this, NULL);
     if (entry) {
-        return entry->value;
+        return entry->Value;
     }
     return value;
 }
@@ -355,40 +355,40 @@ unsigned int BGSStoryManagerQuestNode::ResetRunStateForAllChildren(unsigned int 
 // @f4 0x1407f61e0  shared/radiant story/BGSStoryManagerQuestNode.cpp:509
 namespace ns_BGSStoryManagerQuestNode_ShouldRunQuest {
 // An entry held in the owner's slot list: only the fields this function reads.
-struct UnkSlotEntry
+struct TESQuest
 {
     void* vtable;                 // 00
-    uint64_t unk08;               // 08
+    uint64_t SourceFiles;               // 08
     uint64_t unk10;               // 10
     uint64_t unk18;               // 18
-    int32_t unk20;                // 20
+    int32_t iLastVisitorID;                // 20
     int32_t unk24;                // 24
     uint64_t unk28;               // 28
-    uint64_t unk30;               // 30
-    uint64_t unk38;               // 38
+    uint64_t strFullName;               // 30
+    uint64_t InstanceDataA_pBuffer;               // 38
     uint64_t unk40;               // 40
     uint64_t unk48;               // 48
     uint64_t unk50;               // 50
-    uint64_t unk58;               // 58
+    uint64_t FileOffsetA_pBuffer;               // 58
     uint64_t unk60;               // 60
     uint64_t unk68;               // 68
-    uint64_t unk70;               // 70
+    uint64_t pAliasesA_pBuffer;               // 70
     uint64_t unk78;               // 78
     uint64_t unk80;               // 80
     uint64_t unk88;               // 88
     uint64_t unk90;               // 90
     uint64_t unk98;               // 98
-    uint64_t unkA0;               // A0
+    uint64_t pAliasedLocMap_pTerminator;               // A0
     uint64_t unkA8;               // A8
-    uint64_t unkB0;               // B0
-    uint64_t unkB8;               // B8
+    uint64_t pAliasedLocMap_pTable;               // B0
+    uint64_t hAliasedHandlesA_pBuffer;               // B8
     uint64_t unkC0;               // C0
     uint64_t unkC8;               // C8
-    uint64_t unkD0;               // D0
-    uint64_t unkD8;               // D8
-    uint64_t unkE0;               // E0
-    uint64_t unkE8;               // E8
-    uint32_t unkF0;               // F0
+    uint64_t AliasAccessLock;               // D0
+    uint64_t pNonDormantLocation;               // D8
+    uint64_t pQuestCompleteXPGlobal;               // E0
+    uint64_t cSWFFile;               // E8
+    uint32_t data_fQuestDelayTime;               // F0
     uint8_t unkF4;                // F4
     uint8_t unkF5;                // F5: bit 0 tested below
 };
@@ -408,7 +408,7 @@ struct BGSStoryManagerQuestNode
     uint8_t unk3E;                // 3E: bit 0 tested below
     uint8_t unk3F;                // 3F
     uint64_t Conditions;               // 40
-    UnkSlotEntry** Children_pBuffer;  // 48
+    TESQuest** Children_pBuffer;  // 48
     uint64_t unk50;               // 50
     uint64_t unk58;               // 58
     uint64_t unk60;               // 60
@@ -436,16 +436,16 @@ extern UnkFilter* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 extern UnkTimer* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern UnkEventQueue* BSTSingletonSDMBase_pinstanceS_BGSStoryManager;
 
-bool BGSStoryTeller_GetIsQuestStarted(UnkFilter* filter, UnkSlotEntry* entry);
-float BGSStoryManagerQuestNode_GetQuestHoursUntilReset(BGSStoryManagerQuestNode* owner, UnkSlotEntry* entry);
+bool BGSStoryTeller_GetIsQuestStarted(UnkFilter* filter, TESQuest* entry);
+float BGSStoryManagerQuestNode_GetQuestHoursUntilReset(BGSStoryManagerQuestNode* owner, TESQuest* entry);
 float Calendar_GetDaysPassedExact(UnkTimer* timer);
-void BGSStoryManager_AddLogEntry(UnkEventQueue* queue, int32_t eventType, int32_t flags, UnkSlotEntry* entry,
+void BGSStoryManager_AddLogEntry(UnkEventQueue* queue, int32_t eventType, int32_t flags, TESQuest* entry,
                    BGSStoryManagerQuestNode* owner, bool immediate, float elapsed, float duration);
 
 bool BGSStoryManagerQuestNode::ShouldRunQuest(int32_t auiQueryID, uint32_t auiIndex)
 {
-    UnkSlotEntry* entry = Children_pBuffer[auiIndex];
-    if (entry->unk20 == auiQueryID)
+    TESQuest* entry = Children_pBuffer[auiIndex];
+    if (entry->iLastVisitorID == auiQueryID)
     {
         return false;
     }

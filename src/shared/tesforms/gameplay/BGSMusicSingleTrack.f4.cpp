@@ -45,8 +45,8 @@ public:
     void* unk48;
     uint32_t uiLastKnownPlaybackPosition;
     void* pLoopData;
-    BSSoundHandle first;
-    BSSoundHandle second;
+    BSSoundHandle hTrackHandle;
+    BSSoundHandle hFinaleHandle;
 };
 
 static inline void Reset(BSSoundHandle* t)
@@ -68,6 +68,6 @@ BGSMusicSingleTrack::BGSMusicSingleTrack()
     unk48 = 0;
     uiLastKnownPlaybackPosition = 0;
     pLoopData = 0;
-    Reset(&first);
-    Reset(&second);
+    Reset(&hTrackHandle);
+    Reset(&hFinaleHandle);
 }

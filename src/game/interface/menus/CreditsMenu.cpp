@@ -79,8 +79,8 @@ struct InputEvent
 	virtual void HasIDCode();
 	virtual EventData* QData();
 
-	void* unk08;        // 08
-	uint32_t m_type;    // 10
+	void* Menu;        // 08
+	uint32_t eType;    // 10
 };
 
 struct EventHandler;
@@ -96,7 +96,7 @@ struct EventHandler
 uint32_t EventHandler::CreditsMenu_ProcessMessage(InputEvent* arMessage)
 {
 	uint32_t eresult = UIMR_HANDLED;
-	if (arMessage->m_type != 5) {
+	if (arMessage->eType != 5) {
 		return IMenu_ProcessMessage(this, arMessage);
 	}
 	if (arMessage->QData()->m_state->m_code == 3) {

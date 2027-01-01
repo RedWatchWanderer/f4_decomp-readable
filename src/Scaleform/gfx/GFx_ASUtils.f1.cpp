@@ -95,14 +95,14 @@ namespace AS3
 class Formatter
 {
 public:
-    Formatter() : m_pEnd(m_buffer + sizeof(m_buffer) - 1), m_pBase(m_buffer) {}
+    Formatter() : Endp(Buf + sizeof(Buf) - 1), pBuf(Buf) {}
 
     void EscapeWithMask(const char* psrc, unsigned __int64 length, Scaleform::String& escapedStr,
                         const unsigned int* mask, bool useUtf8);
 
-    char m_buffer[0x200];  // 0x000: the escaped run is built here
-    char* m_pEnd;          // 0x200: last byte of the buffer
-    char* m_pBase;         // 0x208: first byte of the buffer
+    char Buf[0x200];  // 0x000: the escaped run is built here
+    char* Endp;          // 0x200: last byte of the buffer
+    char* pBuf;         // 0x208: first byte of the buffer
 };
 
 // The escape mask table the ASCII formatter uses.
@@ -167,11 +167,11 @@ namespace GFx { namespace ASUtils { namespace AS3 {
 class Formatter
 {
 public:
-    Formatter() : pEnd(Buffer + sizeof(Buffer) - 1), pCur(Buffer) {}
+    Formatter() : Endp(Buf + sizeof(Buf) - 1), pBuf(Buf) {}
     void EscapeWithMask(const char* psrc, unsigned __int64 length, String& escapedStr, const unsigned int* escapeMask, bool useUtf8);
-    char Buffer[0x200];
-    char* pEnd;
-    char* pCur;
+    char Buf[0x200];
+    char* Endp;
+    char* pBuf;
 };
 
 void EscapeWithMask(const char* psrc, unsigned __int64 length, String& escapedStr, const unsigned int* escapeMask, bool useUtf8)

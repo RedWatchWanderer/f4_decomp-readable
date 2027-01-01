@@ -81,8 +81,8 @@ private:
 
 
 struct LOADED_REF_DATA {
-    void* loadedState;
-    NiAVObject* root;
+    void* HandleList;
+    NiAVObject* m_spData3D;
 };
 
 class TESObjectREFR {
@@ -93,7 +93,7 @@ public:
         if (this == TESObjectREFR_pBackgroundLoadingRef) {
             return TESObjectREFR_pBackgroundLoading3D;
         }
-        return loadedData ? loadedData->root : nullptr;
+        return pLoadedData ? pLoadedData->m_spData3D : nullptr;
     }
 
     const BSTSmartPointer<BipedAnim>& GetBiped(bool firstPerson) const {
@@ -110,9 +110,9 @@ private:
 
     const VTable* vtable;
     char beforeFormType[0x12];
-    uint8_t formType;
+    uint8_t cFormType;
     char beforeLoadedData[0xf0 - 0x1b];
-    LOADED_REF_DATA* loadedData;
+    LOADED_REF_DATA* pLoadedData;
 };
 
 class Actor : public TESObjectREFR {
@@ -144,7 +144,7 @@ void TESObjectREFR::RemoveAmmo(BGSEquipIndex) {
     if (biped.get()) {
         biped->RemoveBipedAmmo();
     }
-    Actor* actor = formType == 0x41 ? static_cast<Actor*>(this) : nullptr;
+    Actor* actor = cFormType == 0x41 ? static_cast<Actor*>(this) : nullptr;
     if (actor) {
         actor->InitLightingPropertyPtr(Get3D());
     }

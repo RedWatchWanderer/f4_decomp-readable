@@ -116,14 +116,14 @@ namespace BSCRC32
 class BGSSoundDescriptorForm;
 
 // src: PC_PDB_2019 (BSTScatterTableEntry<BGSSoundDescriptorForm*, ..., BSTSetKeyValuePolicy>)
-struct SoundSetEntry
+struct BSTScatterTableEntry
 {
-    BGSSoundDescriptorForm* key;    // 00
-    SoundSetEntry* next;            // 08
+    BGSSoundDescriptorForm* Item;    // 00
+    BSTScatterTableEntry* pNext;            // 08
 };
 
 // src: PC_PDB_2019 (BSTScatterTableBase of the BSTSet; layout from the code)
-struct SoundSetTable
+struct BSTScatterTable
 {
     void BSTScatterTableBase_Rehash_BGSSoundDescriptorForm_BSTSetKeyValuePolicy();                                         // Rehash (grows the table)
 
@@ -135,18 +135,18 @@ struct SoundSetTable
     }
 
     // BSTScatterTable::GetFreeEntry, inlined.  src: reasoned name
-    SoundSetEntry* GetFreeEntry(SoundSetEntry* apEntries)
+    BSTScatterTableEntry* GetFreeEntry(BSTScatterTableEntry* apEntries)
     {
-        SoundSetEntry* free = 0;
-        const uint32_t freeCount = m_freeCount;
+        BSTScatterTableEntry* free = 0;
+        const uint32_t freeCount = uiFree;
         if (freeCount) {
             do {
-                m_freeIndex = (m_freeIndex - 1) & (m_capacity - 1);
-                SoundSetEntry* candidate = &apEntries[m_freeIndex];
-                if (!candidate->next)
+                uiLastFree = (uiLastFree - 1) & (uiSize - 1);
+                BSTScatterTableEntry* candidate = &apEntries[uiLastFree];
+                if (!candidate->pNext)
                     free = candidate;
             } while (!free);
-            m_freeCount = freeCount - 1;
+            uiFree = freeCount - 1;
         }
         return free;
     }
@@ -156,39 +156,39 @@ struct SoundSetTable
     {
         const uint64_t hash = CalcHash(apKey);
         for (;;) {
-            SoundSetEntry* entries = m_entries;
+            BSTScatterTableEntry* entries = pTable;
             if (entries) {
-                const uint32_t mask = m_capacity - 1;
-                SoundSetEntry* entry = &entries[hash & mask];
-                if (!entry->next) {
-                    SoundSetEntry* sentinel = m_sentinel;
-                    entry->key = apKey;
-                    entry->next = sentinel;
-                    --m_freeCount;
+                const uint32_t mask = uiSize - 1;
+                BSTScatterTableEntry* entry = &entries[hash & mask];
+                if (!entry->pNext) {
+                    BSTScatterTableEntry* sentinel = pTerminator;
+                    entry->Item = apKey;
+                    entry->pNext = sentinel;
+                    --uiFree;
                     return;
                 }
-                SoundSetEntry* iter = entry;
+                BSTScatterTableEntry* iter = entry;
                 do {
-                    if (iter->key == apKey)
+                    if (iter->Item == apKey)
                         return;
-                    iter = iter->next;
-                } while (iter != m_sentinel);
-                SoundSetEntry* free = GetFreeEntry(entries);
+                    iter = iter->pNext;
+                } while (iter != pTerminator);
+                BSTScatterTableEntry* free = GetFreeEntry(entries);
                 if (free) {
-                    SoundSetEntry* home = &entries[CalcHash(entry->key) & (m_capacity - 1)];
+                    BSTScatterTableEntry* home = &entries[CalcHash(entry->Item) & (uiSize - 1)];
                     if (entry == home) {
-                        SoundSetEntry* next = entry->next;
-                        free->key = apKey;
-                        free->next = next;
-                        entry->next = free;
+                        BSTScatterTableEntry* next = entry->pNext;
+                        free->Item = apKey;
+                        free->pNext = next;
+                        entry->pNext = free;
                     } else {
-                        SoundSetEntry* prev = home;
-                        while (prev->next != entry)
-                            prev = prev->next;
-                        memcpy_s(free, sizeof(SoundSetEntry), entry, sizeof(SoundSetEntry));
-                        prev->next = free;
-                        entry->next = m_sentinel;
-                        entry->key = apKey;
+                        BSTScatterTableEntry* prev = home;
+                        while (prev->pNext != entry)
+                            prev = prev->pNext;
+                        memcpy_s(free, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
+                        prev->pNext = free;
+                        entry->pNext = pTerminator;
+                        entry->Item = apKey;
                     }
                     return;
                 }
@@ -198,19 +198,19 @@ struct SoundSetTable
     }
 
     uint8_t pad00[0x04];
-    uint32_t m_capacity;            // 04
-    uint32_t m_freeCount;           // 08
-    uint32_t m_freeIndex;           // 0c
-    SoundSetEntry* m_sentinel;      // 10
+    uint32_t uiSize;            // 04
+    uint32_t uiFree;           // 08
+    uint32_t uiLastFree;           // 0c
+    BSTScatterTableEntry* pTerminator;      // 10
     uint8_t pad18[0x20 - 0x18];
-    SoundSetEntry* m_entries;       // 20
+    BSTScatterTableEntry* pTable;       // 20
 };
 
 // src: PC_PDB_2019 (BSTSet<BGSSoundDescriptorForm*, BSTScatterTableDefaultHashPolicy>)
 struct SoundSet
 {
     uint8_t pad00[0x08];
-    SoundSetTable m_table;          // 08
+    BSTScatterTable m_table;          // 08
 };
 
 // src: PC_PDB_2019
@@ -408,28 +408,28 @@ struct BGSSoundDescriptor
     uint64_t unk10;
 };
 
-struct CompoundSoundSetEntry
+struct BSTScatterTableEntry
 {
-    BGSSoundDescriptorForm* key;
-    CompoundSoundSetEntry* next;
+    BGSSoundDescriptorForm* Item;
+    BSTScatterTableEntry* pNext;
 };
 
-struct CompoundSoundSet
+struct BSTSet_BGSSoundDescriptorForm_ptr
 {
     uint64_t unk00;
     uint32_t unk08;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pTerminator;
     uint64_t unk20;
-    CompoundSoundSetEntry* entries;
+    BSTScatterTableEntry* pTable;
 
     struct Iterator
     {
-        CompoundSoundSetEntry* entry;
-        CompoundSoundSetEntry* end;
+        BSTScatterTableEntry* entry;
+        BSTScatterTableEntry* end;
 
-        Iterator(CompoundSoundSetEntry* aEntries, uint32_t aCapacity)
+        Iterator(BSTScatterTableEntry* aEntries, uint32_t aCapacity)
         {
             entry = 0;
             end = 0;
@@ -440,7 +440,7 @@ struct CompoundSoundSet
                 bool occupied = false;
                 while (!occupied && entry < end)
                 {
-                    if (entry->next)
+                    if (entry->pNext)
                     {
                         occupied = true;
                     }
@@ -452,7 +452,7 @@ struct CompoundSoundSet
             }
         }
 
-        Iterator(CompoundSoundSetEntry* aEntries, uint32_t aCapacity, bool)
+        Iterator(BSTScatterTableEntry* aEntries, uint32_t aCapacity, bool)
         {
             entry = 0;
             end = 0;
@@ -468,7 +468,7 @@ struct CompoundSoundSet
             do
             {
                 ++entry;
-            } while (entry < end && !entry->next);
+            } while (entry < end && !entry->pNext);
         }
 
         bool operator!=(const Iterator& aOther) const
@@ -479,12 +479,12 @@ struct CompoundSoundSet
 
     Iterator begin() const
     {
-        return Iterator(entries, capacity);
+        return Iterator(pTable, uiSize);
     }
 
     Iterator end() const
     {
-        return Iterator(entries, capacity, true);
+        return Iterator(pTable, uiSize, true);
     }
 };
 
@@ -502,7 +502,7 @@ extern int BGSCompoundSoundDef_lambda_517a2518_operator_call(ResolveLambda* lamb
 class BGSCompoundSoundDef : public BGSSoundDescriptor
 {
 public:
-    CompoundSoundSet kChildDescriptors;
+    BSTSet_BGSSoundDescriptorForm_ptr kChildDescriptors;
 
 protected:
     virtual bool DoResolve(BSISoundDescriptor::Resolution& arkResolution, float afDistance, BSISoundDescriptor::ExtraResolutionData* apData) const;
@@ -521,8 +521,8 @@ bool BGSCompoundSoundDef::DoResolve(BSISoundDescriptor::Resolution& arkResolutio
     lambda.bresolved = &bresolved;
     lambda.arkResolution = &arkResolution;
 
-    CompoundSoundSet::Iterator it = kChildDescriptors.begin();
-    CompoundSoundSet::Iterator endIt = kChildDescriptors.end();
+    BSTSet_BGSSoundDescriptorForm_ptr::Iterator it = kChildDescriptors.begin();
+    BSTSet_BGSSoundDescriptorForm_ptr::Iterator endIt = kChildDescriptors.end();
     int result = 1;
     while (it != endIt)
     {
@@ -530,7 +530,7 @@ bool BGSCompoundSoundDef::DoResolve(BSISoundDescriptor::Resolution& arkResolutio
         {
             break;
         }
-        result = BGSCompoundSoundDef_lambda_517a2518_operator_call(&lambda, it.entry->key);
+        result = BGSCompoundSoundDef_lambda_517a2518_operator_call(&lambda, it.entry->Item);
         it.Advance();
     }
 
@@ -640,9 +640,9 @@ private:
 
 // src: reasoned from the resolution callback's reference captures
 struct ResolveChildDescriptor {
-    BSISoundDescriptor::ExtraResolutionData*& data;
-    BSScrapArray<BSISoundDescriptor::Resolution>& resolutions;
-    bool& resolved;
+    BSISoundDescriptor::ExtraResolutionData*& apData;
+    BSScrapArray<BSISoundDescriptor::Resolution>& arResolutionA;
+    bool& bresult;
 };
 
 // src: reasoned from the child descriptor visitor's control flow
@@ -676,9 +676,9 @@ bool BGSCompoundSoundDef_DoGetMultiResolves()
 namespace ns_BGSCompoundSoundDef_DoHasChildForm {
 class TESForm;
 struct Request {
-    void* name;
-    uint32_t value;
-    bool found;
+    void* pFormToCheckFor;
+    uint32_t uiRecurseLimit;
+    bool bFound;
 };
 
 struct Member { char data[8]; };
@@ -707,12 +707,12 @@ bool BGSCompoundSoundDef::DoHasChildForm(void* apFormToCheckFor, uint32_t auiRec
 {
     if (apFormToCheckFor) {
         Request kfunctor;
-        kfunctor.name = apFormToCheckFor;
-        kfunctor.value = auiRecurseLimit;
-        kfunctor.found = false;
+        kfunctor.pFormToCheckFor = apFormToCheckFor;
+        kfunctor.uiRecurseLimit = auiRecurseLimit;
+        kfunctor.bFound = false;
         Request* pointer = &kfunctor;
         BSTScatterTableBase_ForEachImpl_HasChildFormFunctor(&member, &pointer);
-        return kfunctor.found;
+        return kfunctor.bFound;
     }
     return false;
 }
@@ -731,21 +731,21 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* pOutHash, uint64_t ullKey, uint32_t ui
 void BSTScatterTableBase_Rehash_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(void* pBase);
 }
 
-struct Entry {
-    TESForm* key;
-    Entry* next;
-    __forceinline Entry(TESForm* k, Entry* n) : key(k), next(n) {}
+struct BSTScatterTableEntry {
+    TESForm* Item;
+    BSTScatterTableEntry* pNext;
+    __forceinline BSTScatterTableEntry(TESForm* k, BSTScatterTableEntry* n) : Item(k), pNext(n) {}
 };
 
-struct Table {
+struct BSTSet_BGSSoundDescriptorForm_ptr {
     uint64_t pad00;
     uint32_t pad08;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeIdx;
-    Entry* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry* pTerminator;
     uint64_t pad20;
-    Entry* entries;
+    BSTScatterTableEntry* pTable;
 
     static __forceinline uint32_t Hash(TESForm* k) {
         uint32_t uiHash;
@@ -753,58 +753,58 @@ struct Table {
         return uiHash;
     }
 
-    __forceinline Entry* GetFreeEntry(Entry* pEntries) {
-        Entry* pSpare = 0;
-        if (freeCount) {
-            uint32_t uiMask = capacity - 1;
+    __forceinline BSTScatterTableEntry* GetFreeEntry(BSTScatterTableEntry* pEntries) {
+        BSTScatterTableEntry* pSpare = 0;
+        if (uiFree) {
+            uint32_t uiMask = uiSize - 1;
             do {
-                freeIdx = (freeIdx - 1) & uiMask;
-                Entry* pCand = &pEntries[freeIdx];
-                if (!pCand->next) {
+                uiLastFree = (uiLastFree - 1) & uiMask;
+                BSTScatterTableEntry* pCand = &pEntries[uiLastFree];
+                if (!pCand->pNext) {
                     pSpare = pCand;
                 }
             } while (!pSpare);
-            --freeCount;
+            --uiFree;
         }
         return pSpare;
     }
 
-    __forceinline int SetAtIfNotPresent(Entry* pEntries, uint32_t uiHash, TESForm* k) {
+    __forceinline int SetAtIfNotPresent(BSTScatterTableEntry* pEntries, uint32_t uiHash, TESForm* k) {
         int result = 0;
         if (pEntries) {
-            Entry* pSlot = &pEntries[(capacity - 1) & uiHash];
-            if (!pSlot->next) {
-                new (pSlot) Entry(k, sentinel);
-                --freeCount;
+            BSTScatterTableEntry* pSlot = &pEntries[(uiSize - 1) & uiHash];
+            if (!pSlot->pNext) {
+                new (pSlot) BSTScatterTableEntry(k, pTerminator);
+                --uiFree;
                 result = 1;
             } else {
-                Entry* pCur = pSlot;
+                BSTScatterTableEntry* pCur = pSlot;
                 bool bFound = false;
                 do {
-                    if (pCur->key == k) {
+                    if (pCur->Item == k) {
                         bFound = true;
                         break;
                     }
-                    pCur = pCur->next;
-                } while (pCur != sentinel);
+                    pCur = pCur->pNext;
+                } while (pCur != pTerminator);
                 if (bFound) {
                     result = -1;
                 } else {
-                    Entry* pSpare = GetFreeEntry(pEntries);
+                    BSTScatterTableEntry* pSpare = GetFreeEntry(pEntries);
                     if (pSpare) {
-                        uint32_t uiHomeHash = Hash(pSlot->key);
-                        Entry* pHome = &pEntries[(capacity - 1) & uiHomeHash];
+                        uint32_t uiHomeHash = Hash(pSlot->Item);
+                        BSTScatterTableEntry* pHome = &pEntries[(uiSize - 1) & uiHomeHash];
                         if (pSlot == pHome) {
-                            new (pSpare) Entry(k, pSlot->next);
-                            pSlot->next = pSpare;
+                            new (pSpare) BSTScatterTableEntry(k, pSlot->pNext);
+                            pSlot->pNext = pSpare;
                         } else {
-                            Entry* pPrev = pHome;
-                            while (pPrev->next != pSlot) {
-                                pPrev = pPrev->next;
+                            BSTScatterTableEntry* pPrev = pHome;
+                            while (pPrev->pNext != pSlot) {
+                                pPrev = pPrev->pNext;
                             }
-                            memcpy_s(pSpare, sizeof(Entry), pSlot, sizeof(Entry));
-                            pPrev->next = pSpare;
-                            new (pSlot) Entry(k, sentinel);
+                            memcpy_s(pSpare, sizeof(BSTScatterTableEntry), pSlot, sizeof(BSTScatterTableEntry));
+                            pPrev->pNext = pSpare;
+                            new (pSlot) BSTScatterTableEntry(k, pTerminator);
                         }
                         result = 1;
                     }
@@ -816,7 +816,7 @@ struct Table {
 
     __forceinline void Insert(TESForm* k) {
         uint32_t uiHash = Hash(k);
-        while (!SetAtIfNotPresent(entries, uiHash, k)) {
+        while (!SetAtIfNotPresent(pTable, uiHash, k)) {
             BSTScatterTableBase_Rehash_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(&pad08);
         }
     }
@@ -824,7 +824,7 @@ struct Table {
 
 struct Ctx {
     void* pOwner;
-    Table table;
+    BSTSet_BGSSoundDescriptorForm_ptr kResolvedForms;
 };
 
 // Resolves a sound descriptor form by ID and inserts it into the scatter set.
@@ -839,7 +839,7 @@ uint32_t CollectSoundDescriptor(Ctx* pCtx, uint64_t apDescriptor) {
             TESForm_InitItem(pForm);
         }
         if (!BGSSoundDescriptorForm_HasChildForm(pForm, pCtx->pOwner, 0x14)) {
-            pCtx->table.Insert(pForm);
+            pCtx->kResolvedForms.Insert(pForm);
         }
     }
     return BSContainer::Continue;
@@ -916,26 +916,26 @@ struct SmallAllocator {
     unsigned char remaining[0x10];
 };
 
-struct Monitors {
-    SmallAllocator allocator;
+struct BSTSmallArray_BSAudioMonitor_Request_3 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase array;
 };
 
-struct FileID {
-    unsigned file;
-    unsigned extension;
+struct BSISoundDescriptor_Resolution {
+    unsigned File_uiFile;
+    unsigned File_uiExt;
 };
 
 struct Resolution {
-    FileID id;
-    unsigned directory;
-    unsigned sourceID;
-    unsigned alternateID;
-    unsigned flags;
-    void* playback;
-    BSISoundOutputModel* output;
-    void* category;
-    Monitors monitors;
+    BSISoundDescriptor_Resolution id;
+    unsigned File_uiDir;
+    unsigned uiSourceID;
+    unsigned uiAlternateID;
+    unsigned uiFlags;
+    void* pPlayback;
+    BSISoundOutputModel* pOutput;
+    void* pCategory;
+    BSTSmallArray_BSAudioMonitor_Request_3 MonitorsA;
 };
 
 struct SourceFiles {
@@ -943,11 +943,11 @@ struct SourceFiles {
 };
 
 struct Descriptor {
-    float* volume;
-    SourceFiles* sources;
-    float* currentVolume;
-    unsigned char* enabled;
-    Resolution* target;
+    float* afDistance;
+    SourceFiles* apData;
+    float* fcurrMaxVol;
+    unsigned char* bresolved;
+    Resolution* arkResolution;
 };
 
 struct Owner {
@@ -955,13 +955,13 @@ struct Owner {
     BSISoundDescriptor descriptor;
 };
 
-void BSTArray_CopyTo_BSAudioMonitor(Monitors* source, Monitors* destination);
+void BSTArray_CopyTo_BSAudioMonitor(BSTSmallArray_BSAudioMonitor_Request_3* source, BSTSmallArray_BSAudioMonitor_Request_3* destination);
 
 __int64 BGSCompoundSoundDef_lambda_517a2518_operator_call(Descriptor* descriptor, Owner* apDescriptor)  // src: PC_PDB_2019 0x1402ce950
 {
     if (apDescriptor != 0) {
         BSISoundDescriptor* iface = &apDescriptor->descriptor;
-        if (iface->DoAudibilityTest(*descriptor->volume)) {
+        if (iface->DoAudibilityTest(*descriptor->afDistance)) {
             if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
                 BSFixedString_QEmptyString_local_static_guard |= 1;
                 BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
@@ -971,48 +971,48 @@ __int64 BGSCompoundSoundDef_lambda_517a2518_operator_call(Descriptor* descriptor
             const char* emptyName = BSFixedString_QString(&BSFixedString_QEmptyString_empty);
             Resolution knewResolution;
             BSResource_ID_ctor_char_BSResourceID(&knewResolution, emptyName);
-            knewResolution.sourceID = 0;
-            knewResolution.alternateID = 0;
-            knewResolution.flags = 0;
-            knewResolution.playback = 0;
-            knewResolution.output = 0;
-            knewResolution.category = 0;
-            AllocatorCore* core = &knewResolution.monitors.allocator.core;
+            knewResolution.uiSourceID = 0;
+            knewResolution.uiAlternateID = 0;
+            knewResolution.uiFlags = 0;
+            knewResolution.pPlayback = 0;
+            knewResolution.pOutput = 0;
+            knewResolution.pCategory = 0;
+            AllocatorCore* core = &knewResolution.MonitorsA.ExtendedBuffer.core;
             core->uiAllocSize = 0;
             core->uiUsingInternalBuffer = 1;
-            BSTArrayBase_ctor(&knewResolution.monitors.array);
+            BSTArrayBase_ctor(&knewResolution.MonitorsA.array);
 
-            void* files = descriptor->sources->elements;
-            if (iface->DoResolve(&knewResolution, *descriptor->volume, files) && knewResolution.output != 0) {
+            void* files = descriptor->apData->elements;
+            if (iface->DoResolve(&knewResolution, *descriptor->afDistance, files) && knewResolution.pOutput != 0) {
                 float volume;
-                BSIAttenuationCharacteristics* attenuation = knewResolution.output->DoGetAttenuation();
+                BSIAttenuationCharacteristics* attenuation = knewResolution.pOutput->DoGetAttenuation();
                 if (attenuation != 0)
-                    volume = attenuation->GetVolumeFromDistance(*descriptor->volume);
+                    volume = attenuation->GetVolumeFromDistance(*descriptor->afDistance);
                 else
                     volume = 1.0f;
-                if (volume > *descriptor->currentVolume) {
-                    *descriptor->currentVolume = volume;
-                    *descriptor->enabled = 1;
-                    Resolution* target = descriptor->target;
-                    target->directory = knewResolution.directory;
-                    unsigned long long combined = (unsigned long long)knewResolution.id.extension << 32 | knewResolution.id.file;
-                    target->id.file = (unsigned)combined;
-                    target->id.extension = (unsigned)(combined >> 32);
-                    target->sourceID = knewResolution.sourceID;
-                    target->alternateID = knewResolution.alternateID;
-                    target->flags = knewResolution.flags;
-                    target->playback = knewResolution.playback;
-                    target->output = knewResolution.output;
-                    target->category = knewResolution.category;
-                    BSTArray_CopyTo_BSAudioMonitor(&knewResolution.monitors, &target->monitors);
+                if (volume > *descriptor->fcurrMaxVol) {
+                    *descriptor->fcurrMaxVol = volume;
+                    *descriptor->bresolved = 1;
+                    Resolution* target = descriptor->arkResolution;
+                    target->File_uiDir = knewResolution.File_uiDir;
+                    unsigned long long combined = (unsigned long long)knewResolution.id.File_uiExt << 32 | knewResolution.id.File_uiFile;
+                    target->id.File_uiFile = (unsigned)combined;
+                    target->id.File_uiExt = (unsigned)(combined >> 32);
+                    target->uiSourceID = knewResolution.uiSourceID;
+                    target->uiAlternateID = knewResolution.uiAlternateID;
+                    target->uiFlags = knewResolution.uiFlags;
+                    target->pPlayback = knewResolution.pPlayback;
+                    target->pOutput = knewResolution.pOutput;
+                    target->pCategory = knewResolution.pCategory;
+                    BSTArray_CopyTo_BSAudioMonitor(&knewResolution.MonitorsA, &target->MonitorsA);
                 }
             }
 
-            if (knewResolution.monitors.allocator.core.uiUsingInternalBuffer || knewResolution.monitors.allocator.core.external != 0) {
-                BSTSmallArrayHeapAllocatorCore_Deallocate(&knewResolution.monitors.allocator.core);
-                knewResolution.monitors.array.size = 0;
+            if (knewResolution.MonitorsA.ExtendedBuffer.core.uiUsingInternalBuffer || knewResolution.MonitorsA.ExtendedBuffer.core.external != 0) {
+                BSTSmallArrayHeapAllocatorCore_Deallocate(&knewResolution.MonitorsA.ExtendedBuffer.core);
+                knewResolution.MonitorsA.array.size = 0;
             }
-            BSTArrayBase_dtor(&knewResolution.monitors.array);
+            BSTArrayBase_dtor(&knewResolution.MonitorsA.array);
         }
     }
     return BSContainer::Continue;
@@ -1141,22 +1141,22 @@ void BSTSetBase_ForEach_lambda_39952a63(void* self, void* arFunctor)
 namespace ns_BSTSetBase_ForEach_lambda_517a2518 {
 extern "C" uint32_t BGSCompoundSoundDef_lambda_517a2518_operator_call(void* visitor, uint64_t key);
 
-struct Entry {
-    uint64_t key;
-    Entry* next;
+struct BSTScatterTableEntry {
+    uint64_t Item;
+    BSTScatterTableEntry* pNext;
 };
 
 struct Iter {
-    Entry* cur;
-    Entry* end;
+    BSTScatterTableEntry* cur;
+    BSTScatterTableEntry* end;
 
-    Iter(Entry* entries, uint32_t cap) : cur(0), end(0) {
+    Iter(BSTScatterTableEntry* entries, uint32_t cap) : cur(0), end(0) {
         if (entries) {
             cur = entries;
             end = entries + cap;
             bool go = true;
             while (go) {
-                if (cur >= end || cur->next) {
+                if (cur >= end || cur->pNext) {
                     go = false;
                 } else {
                     ++cur;
@@ -1168,33 +1168,33 @@ struct Iter {
     void Advance() {
         do {
             ++cur;
-        } while (cur < end && !cur->next);
+        } while (cur < end && !cur->pNext);
     }
 };
 
-struct Table {
+struct BSTSetBase {
     uint8_t pad0[0xC];
-    uint32_t cap;
+    uint32_t uiSize;
     uint8_t pad1[0x18];
-    Entry* entries;
+    BSTScatterTableEntry* pTable;
 
     Iter Begin() const {
-        return Iter(entries, cap);
+        return Iter(pTable, uiSize);
     }
 
-    Entry* End() const {
-        return entries ? entries + cap : 0;
+    BSTScatterTableEntry* End() const {
+        return pTable ? pTable + uiSize : 0;
     }
 };
 
 // Iterates occupied hash-table entries until visitor returns 0.
 // src: reasoned name
-void TraverseEntries(Table* table, void* arFunctor) {
+void TraverseEntries(BSTSetBase* table, void* arFunctor) {
     Iter it = table->Begin();
-    Entry* end = table->End();
+    BSTScatterTableEntry* end = table->End();
     uint32_t cont = 1;
     while (it.cur != end && cont == 1) {
-        cont = BGSCompoundSoundDef_lambda_517a2518_operator_call(arFunctor, it.cur->key);
+        cont = BGSCompoundSoundDef_lambda_517a2518_operator_call(arFunctor, it.cur->Item);
         it.Advance();
     }
 }
@@ -1204,22 +1204,22 @@ void TraverseEntries(Table* table, void* arFunctor) {
 namespace ns_BSTSetBase_ForEach_lambda_9a949e21 {
 extern "C" uint32_t BGSCompoundSoundDef_lambda_9a949e21_operator_call(void* visitor, uint64_t key);
 
-struct Entry {
-    uint64_t key;
-    Entry* next;
+struct BSTScatterTableEntry {
+    uint64_t Item;
+    BSTScatterTableEntry* pNext;
 };
 
 struct Iter {
-    Entry* cur;
-    Entry* end;
+    BSTScatterTableEntry* cur;
+    BSTScatterTableEntry* end;
 
-    Iter(Entry* entries, uint32_t cap) : cur(0), end(0) {
+    Iter(BSTScatterTableEntry* entries, uint32_t cap) : cur(0), end(0) {
         if (entries) {
             cur = entries;
             end = entries + cap;
             bool go = true;
             while (go) {
-                if (cur >= end || cur->next) {
+                if (cur >= end || cur->pNext) {
                     go = false;
                 } else {
                     ++cur;
@@ -1231,33 +1231,33 @@ struct Iter {
     void Advance() {
         do {
             ++cur;
-        } while (cur < end && !cur->next);
+        } while (cur < end && !cur->pNext);
     }
 };
 
-struct Table {
+struct BSTSetBase {
     uint8_t pad0[0xC];
-    uint32_t cap;
+    uint32_t uiSize;
     uint8_t pad1[0x18];
-    Entry* entries;
+    BSTScatterTableEntry* pTable;
 
     Iter Begin() const {
-        return Iter(entries, cap);
+        return Iter(pTable, uiSize);
     }
 
-    Entry* End() const {
-        return entries ? entries + cap : 0;
+    BSTScatterTableEntry* End() const {
+        return pTable ? pTable + uiSize : 0;
     }
 };
 
 // Iterates occupied hash-table entries until visitor returns 0.
 // src: reasoned name
-void TraverseEntries(Table* table, void* arFunctor) {
+void TraverseEntries(BSTSetBase* table, void* arFunctor) {
     Iter it = table->Begin();
-    Entry* end = table->End();
+    BSTScatterTableEntry* end = table->End();
     uint32_t cont = 1;
     while (it.cur != end && cont == 1) {
-        cont = BGSCompoundSoundDef_lambda_9a949e21_operator_call(arFunctor, it.cur->key);
+        cont = BGSCompoundSoundDef_lambda_9a949e21_operator_call(arFunctor, it.cur->Item);
         it.Advance();
     }
 }
@@ -1298,22 +1298,22 @@ void BSTSetBase_ForEach_MaxAudibleDistanceFunctor(void* self, void* value)
 namespace ns_BSTSetBase_ForEach_ResolveDescriptorFormsFunctor {
 extern "C" uint32_t ResolveDescriptorFormsFunctor_operator_call(void* visitor, uint64_t key);
 
-struct Entry {
-    uint64_t key;
-    Entry* next;
+struct BSTScatterTableEntry {
+    uint64_t Item;
+    BSTScatterTableEntry* pNext;
 };
 
 struct Iter {
-    Entry* cur;
-    Entry* end;
+    BSTScatterTableEntry* cur;
+    BSTScatterTableEntry* end;
 
-    Iter(Entry* entries, uint32_t cap) : cur(0), end(0) {
+    Iter(BSTScatterTableEntry* entries, uint32_t cap) : cur(0), end(0) {
         if (entries) {
             cur = entries;
             end = entries + cap;
             bool go = true;
             while (go) {
-                if (cur >= end || cur->next) {
+                if (cur >= end || cur->pNext) {
                     go = false;
                 } else {
                     ++cur;
@@ -1325,33 +1325,33 @@ struct Iter {
     void Advance() {
         do {
             ++cur;
-        } while (cur < end && !cur->next);
+        } while (cur < end && !cur->pNext);
     }
 };
 
-struct Table {
+struct BSTSetBase {
     uint8_t pad0[0xC];
-    uint32_t cap;
+    uint32_t uiSize;
     uint8_t pad1[0x18];
-    Entry* entries;
+    BSTScatterTableEntry* pTable;
 
     Iter Begin() const {
-        return Iter(entries, cap);
+        return Iter(pTable, uiSize);
     }
 
-    Entry* End() const {
-        return entries ? entries + cap : 0;
+    BSTScatterTableEntry* End() const {
+        return pTable ? pTable + uiSize : 0;
     }
 };
 
 // Iterates occupied hash-table entries until visitor returns 0.
 // src: reasoned name
-void TraverseEntries(Table* table, void* arFunctor) {
+void TraverseEntries(BSTSetBase* table, void* arFunctor) {
     Iter it = table->Begin();
-    Entry* end = table->End();
+    BSTScatterTableEntry* end = table->End();
     uint32_t cont = 1;
     while (it.cur != end && cont == 1) {
-        cont = ResolveDescriptorFormsFunctor_operator_call(arFunctor, it.cur->key);
+        cont = ResolveDescriptorFormsFunctor_operator_call(arFunctor, it.cur->Item);
         it.Advance();
     }
 }
@@ -1410,11 +1410,11 @@ public:
 
 // A hash table: a set of sound descriptors.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
-class SoundSet {
+class BSTScatterTableBase {
 public:
     struct Entry {
-        BGSSoundDescriptorForm* key;
-        Entry* next;
+        BGSSoundDescriptorForm* Item;
+        Entry* pNext;
     };
 
     // BSTScatterTableBase<...>::ForEachImpl<BSTSetBase<BSTSetTraits<BGSSoundDescriptorForm*,BSTScatterTableDefaultHashPoli  // src: modding community (Buffout 4 PDB)
@@ -1422,9 +1422,9 @@ public:
     void BSTScatterTableBase_ForEachImpl_lambda_39952a63(F& functor);
 
     uint32_t pad00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad08[0x18];
-    Entry* entries;
+    Entry* pTable;
 };
 
 // _lambda_39952a638f5aad8679a3ff26b493cdcc_: reads whether the first sound loops, then stops (its type has no name in C++).
@@ -1451,29 +1451,29 @@ struct SetForEachConstShimFunctor {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void SoundSet::BSTScatterTableBase_ForEachImpl_lambda_39952a63<SetForEachConstShimFunctor<FirstIsLoop>>(SetForEachConstShimFunctor<FirstIsLoop>& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_39952a63<SetForEachConstShimFunctor<FirstIsLoop>>(SetForEachConstShimFunctor<FirstIsLoop>& functor)
 {
     Entry* entry = 0;
     Entry* last = 0;
-    if (entries) {
-        last = entries + capacity;
-        entry = entries;
+    if (pTable) {
+        last = pTable + uiSize;
+        entry = pTable;
         bool found = false;
         while (!found && entry < last) {
-            if (entry->next) {
+            if (entry->pNext) {
                 found = true;
             } else {
                 ++entry;
             }
         }
     }
-    Entry* stop = entries ? entries + capacity : 0;
+    Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult eresult = BSContainer::kContinue;
     while (entry != stop && eresult == BSContainer::kContinue) {
-        eresult = functor(entry->key);
+        eresult = functor(entry->Item);
         do {
             ++entry;
-        } while (entry < last && !entry->next);
+        } while (entry < last && !entry->pNext);
     }
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_39952a63
@@ -1482,22 +1482,22 @@ void SoundSet::BSTScatterTableBase_ForEachImpl_lambda_39952a63<SetForEachConstSh
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_517a2518 {
 extern "C" uint32_t BGSCompoundSoundDef_lambda_517a2518_operator_call(void* visitor, uint64_t key);
 
-struct Entry {
-    uint64_t key;
-    Entry* next;
+struct BSTScatterTableEntry {
+    uint64_t Item;
+    BSTScatterTableEntry* pNext;
 };
 
 struct Iter {
-    Entry* cur;
-    Entry* end;
+    BSTScatterTableEntry* cur;
+    BSTScatterTableEntry* end;
 
-    Iter(Entry* entries, uint32_t cap) : cur(0), end(0) {
+    Iter(BSTScatterTableEntry* entries, uint32_t cap) : cur(0), end(0) {
         if (entries) {
             cur = entries;
             end = entries + cap;
             bool go = true;
             while (go) {
-                if (cur >= end || cur->next) {
+                if (cur >= end || cur->pNext) {
                     go = false;
                 } else {
                     ++cur;
@@ -1509,33 +1509,33 @@ struct Iter {
     void Advance() {
         do {
             ++cur;
-        } while (cur < end && !cur->next);
+        } while (cur < end && !cur->pNext);
     }
 };
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t pad0;
-    uint32_t cap;
+    uint32_t uiSize;
     uint8_t pad1[0x18];
-    Entry* entries;
+    BSTScatterTableEntry* pTable;
 
     Iter Begin() const {
-        return Iter(entries, cap);
+        return Iter(pTable, uiSize);
     }
 
-    Entry* End() const {
-        return entries ? entries + cap : 0;
+    BSTScatterTableEntry* End() const {
+        return pTable ? pTable + uiSize : 0;
     }
 };
 
 // Iterates occupied hash-table entries until indirect visitor returns 0.
 // src: reasoned name
-void TraverseEntries(Table* table, void** aFunctor) {
+void TraverseEntries(BSTScatterTableBase* table, void** aFunctor) {
     Iter it = table->Begin();
-    Entry* end = table->End();
+    BSTScatterTableEntry* end = table->End();
     uint32_t cont = 1;
     while (it.cur != end && cont == 1) {
-        cont = BGSCompoundSoundDef_lambda_517a2518_operator_call(*aFunctor, it.cur->key);
+        cont = BGSCompoundSoundDef_lambda_517a2518_operator_call(*aFunctor, it.cur->Item);
         it.Advance();
     }
 }
@@ -1545,22 +1545,22 @@ void TraverseEntries(Table* table, void** aFunctor) {
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_9a949e21 {
 extern "C" uint32_t BGSCompoundSoundDef_lambda_9a949e21_operator_call(void* visitor, uint64_t key);
 
-struct Entry {
-    uint64_t key;
-    Entry* next;
+struct BSTScatterTableEntry {
+    uint64_t Item;
+    BSTScatterTableEntry* pNext;
 };
 
 struct Iter {
-    Entry* cur;
-    Entry* end;
+    BSTScatterTableEntry* cur;
+    BSTScatterTableEntry* end;
 
-    Iter(Entry* entries, uint32_t cap) : cur(0), end(0) {
+    Iter(BSTScatterTableEntry* entries, uint32_t cap) : cur(0), end(0) {
         if (entries) {
             cur = entries;
             end = entries + cap;
             bool go = true;
             while (go) {
-                if (cur >= end || cur->next) {
+                if (cur >= end || cur->pNext) {
                     go = false;
                 } else {
                     ++cur;
@@ -1572,33 +1572,33 @@ struct Iter {
     void Advance() {
         do {
             ++cur;
-        } while (cur < end && !cur->next);
+        } while (cur < end && !cur->pNext);
     }
 };
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t pad0;
-    uint32_t cap;
+    uint32_t uiSize;
     uint8_t pad1[0x18];
-    Entry* entries;
+    BSTScatterTableEntry* pTable;
 
     Iter Begin() const {
-        return Iter(entries, cap);
+        return Iter(pTable, uiSize);
     }
 
-    Entry* End() const {
-        return entries ? entries + cap : 0;
+    BSTScatterTableEntry* End() const {
+        return pTable ? pTable + uiSize : 0;
     }
 };
 
 // Iterates occupied hash-table entries until indirect visitor returns 0.
 // src: reasoned name
-void TraverseEntries(Table* table, void** aFunctor) {
+void TraverseEntries(BSTScatterTableBase* table, void** aFunctor) {
     Iter it = table->Begin();
-    Entry* end = table->End();
+    BSTScatterTableEntry* end = table->End();
     uint32_t cont = 1;
     while (it.cur != end && cont == 1) {
-        cont = BGSCompoundSoundDef_lambda_9a949e21_operator_call(*aFunctor, it.cur->key);
+        cont = BGSCompoundSoundDef_lambda_9a949e21_operator_call(*aFunctor, it.cur->Item);
         it.Advance();
     }
 }
@@ -1813,8 +1813,8 @@ public:
     template <class F>
     struct SetForEachShimFunctor
     {
-        BSContainer::ForEachResult operator()(const typename Traits::key_type& arKey) { return (*pFunctor)(arKey); }
-        F* pFunctor;
+        BSContainer::ForEachResult operator()(const typename Traits::key_type& arKey) { return (*rFunctor)(arKey); }
+        F* rFunctor;
     };
 
     template <class F>
@@ -1918,8 +1918,8 @@ public:
 class SoundSet {
 public:
     struct Entry {
-        BGSSoundDescriptorForm* key;
-        Entry* next;
+        BGSSoundDescriptorForm* Item;
+        Entry* pNext;
     };
 
     // BSTScatterTableBase<...>::ForEachImpl<BSTSetBase<BSTSetTraits<BGSSoundDescriptorForm*,BSTScatterTableDefaultHashPoli  // src: modding community (Buffout 4 PDB)
@@ -1927,9 +1927,9 @@ public:
     void BSTScatterTableBase_ForEachImpl_HasChildFormFunctor(F& functor);
 
     uint32_t pad00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad08[0x18];
-    Entry* entries;
+    Entry* pTable;
 };
 
 namespace {
@@ -1969,25 +1969,25 @@ void SoundSet::BSTScatterTableBase_ForEachImpl_HasChildFormFunctor<SetForEachShi
 {
     Entry* entry = 0;
     Entry* last = 0;
-    if (entries) {
-        last = entries + capacity;
-        entry = entries;
+    if (pTable) {
+        last = pTable + uiSize;
+        entry = pTable;
         bool found = false;
         while (!found && entry < last) {
-            if (entry->next) {
+            if (entry->pNext) {
                 found = true;
             } else {
                 ++entry;
             }
         }
     }
-    Entry* stop = entries ? entries + capacity : 0;
+    Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult eresult = BSContainer::kContinue;
     while (entry != stop && eresult == BSContainer::kContinue) {
-        eresult = functor(entry->key);
+        eresult = functor(entry->Item);
         do {
             ++entry;
-        } while (entry < last && !entry->next);
+        } while (entry < last && !entry->pNext);
     }
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_HasChildFormFunctor
@@ -2048,8 +2048,8 @@ public:
 class SoundSet {
 public:
     struct Entry {
-        BGSSoundDescriptorForm* key;
-        Entry* next;
+        BGSSoundDescriptorForm* Item;
+        Entry* pNext;
     };
 
     // BSTScatterTableBase<...>::ForEachImpl<BSTSetBase<BSTSetTraits<BGSSoundDescriptorForm*,BSTScatterTableDefaultHashPoli  // src: modding community (Buffout 4 PDB)
@@ -2057,9 +2057,9 @@ public:
     void BSTScatterTableBase_ForEachImpl_MaxAudibleDistanceFunctor(F& functor);
 
     uint32_t pad00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad08[0x18];
-    Entry* entries;
+    Entry* pTable;
 };
 
 namespace {
@@ -2095,25 +2095,25 @@ void SoundSet::BSTScatterTableBase_ForEachImpl_MaxAudibleDistanceFunctor<SetForE
 {
     Entry* entry = 0;
     Entry* last = 0;
-    if (entries) {
-        last = entries + capacity;
-        entry = entries;
+    if (pTable) {
+        last = pTable + uiSize;
+        entry = pTable;
         bool found = false;
         while (!found && entry < last) {
-            if (entry->next) {
+            if (entry->pNext) {
                 found = true;
             } else {
                 ++entry;
             }
         }
     }
-    Entry* stop = entries ? entries + capacity : 0;
+    Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::kContinue;
     while (entry != stop && result == BSContainer::kContinue) {
-        result = functor(entry->key);
+        result = functor(entry->Item);
         do {
             ++entry;
-        } while (entry < last && !entry->next);
+        } while (entry < last && !entry->pNext);
     }
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_MaxAudibleDistanceFunctor
@@ -2122,22 +2122,22 @@ void SoundSet::BSTScatterTableBase_ForEachImpl_MaxAudibleDistanceFunctor<SetForE
 namespace ns_BSTScatterTableBase_ForEachImpl_ResolveDescriptorFormsFunctor {
 extern "C" uint32_t ResolveDescriptorFormsFunctor_operator_call(void* visitor, uint64_t key);
 
-struct Entry {
-    uint64_t key;
-    Entry* next;
+struct BSTScatterTableEntry {
+    uint64_t Item;
+    BSTScatterTableEntry* pNext;
 };
 
 struct Iter {
-    Entry* cur;
-    Entry* end;
+    BSTScatterTableEntry* cur;
+    BSTScatterTableEntry* end;
 
-    Iter(Entry* entries, uint32_t cap) : cur(0), end(0) {
+    Iter(BSTScatterTableEntry* entries, uint32_t cap) : cur(0), end(0) {
         if (entries) {
             cur = entries;
             end = entries + cap;
             bool go = true;
             while (go) {
-                if (cur >= end || cur->next) {
+                if (cur >= end || cur->pNext) {
                     go = false;
                 } else {
                     ++cur;
@@ -2149,33 +2149,33 @@ struct Iter {
     void Advance() {
         do {
             ++cur;
-        } while (cur < end && !cur->next);
+        } while (cur < end && !cur->pNext);
     }
 };
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t pad0;
-    uint32_t cap;
+    uint32_t uiSize;
     uint8_t pad1[0x18];
-    Entry* entries;
+    BSTScatterTableEntry* pTable;
 
     Iter Begin() const {
-        return Iter(entries, cap);
+        return Iter(pTable, uiSize);
     }
 
-    Entry* End() const {
-        return entries ? entries + cap : 0;
+    BSTScatterTableEntry* End() const {
+        return pTable ? pTable + uiSize : 0;
     }
 };
 
 // Iterates occupied hash-table entries until indirect visitor returns 0.
 // src: reasoned name
-void TraverseEntries(Table* table, void** aFunctor) {
+void TraverseEntries(BSTScatterTableBase* table, void** aFunctor) {
     Iter it = table->Begin();
-    Entry* end = table->End();
+    BSTScatterTableEntry* end = table->End();
     uint32_t cont = 1;
     while (it.cur != end && cont == 1) {
-        cont = ResolveDescriptorFormsFunctor_operator_call(*aFunctor, it.cur->key);
+        cont = ResolveDescriptorFormsFunctor_operator_call(*aFunctor, it.cur->Item);
         it.Advance();
     }
 }
@@ -2183,9 +2183,9 @@ void TraverseEntries(Table* table, void** aFunctor) {
 
 // @f4 0x1402cf690  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BGSSoundDescriptorForm_BSTSetKeyValuePolicy {
-struct Entry {
-    void* field_00;
-    void* payload;
+struct BSTScatterTableEntry {
+    void* Item;
+    void* pNext;
 };
 
 struct EntryTable {
@@ -2195,7 +2195,7 @@ struct EntryTable {
     uint32_t field_0c;
     uint64_t EntryPages_Root_pVoidPrev;
     uint64_t EntryPages_Root_pVoidNext;
-    Entry* entries;
+    BSTScatterTableEntry* entries;
 };
 
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -2204,17 +2204,17 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback on every occupied entry, clears it, and optionally frees the storage.
-void BSTScatterTableBase_KillTable_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(EntryTable* table, void (*aFunctor)(Entry*, Entry*), bool abFreeMemory)
+void BSTScatterTableBase_KillTable_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(EntryTable* table, void (*aFunctor)(BSTScatterTableEntry*, BSTScatterTableEntry*), bool abFreeMemory)
 {
-    Entry* entry = table->entries;
+    BSTScatterTableEntry* entry = table->entries;
     if (entry) {
         uint32_t uisize = table->count;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->payload) {
+                if (entry->pNext) {
                     aFunctor(entry, entry);
-                    entry->payload = 0;
+                    entry->pNext = 0;
                 }
                 ++entry;
             } while (uisize != 0);
@@ -2242,63 +2242,63 @@ void* __fastcall BSTScatterTableKernel_GetNewEntry_BGSSoundDescriptorForm_BSTSet
 void __fastcall BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-struct ScatterEntry {
-    void* key;
-    ScatterEntry* next;
-    __forceinline ScatterEntry(void* k, ScatterEntry* n) : key(k), next(n) {}
+struct BSTScatterTableEntry {
+    void* Item;
+    BSTScatterTableEntry* pNext;
+    __forceinline BSTScatterTableEntry(void* k, BSTScatterTableEntry* n) : Item(k), pNext(n) {}
 };
 
-struct ScatterTable {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
+    uint32_t uiSize;
+    uint32_t uiFree;
     uint32_t pad0c;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* pTerminator;
 
     // src: PC_PDB_2019 0x1402cf750
-    bool SetAt(ScatterEntry* entries, uint32_t hash, void* const& key, void* const& val, void* functor);
+    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, void* const& key, void* const& val, void* functor);
 };
 
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, void* const& aKey, void* const& aValue, void* arPreviousValueHandler) {
+bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, void* const& aKey, void* const& aValue, void* arPreviousValueHandler) {
     (void)aValue;
     (void)arPreviousValueHandler;
     bool inserted = false;
     if (entries) {
-        ScatterEntry* slot = &entries[(capacity - 1) & auiHashValue];
-        if (!slot->next) {
-            new (slot) ScatterEntry(aKey, sentinel);
-            --freeCount;
+        BSTScatterTableEntry* slot = &entries[(uiSize - 1) & auiHashValue];
+        if (!slot->pNext) {
+            new (slot) BSTScatterTableEntry(aKey, pTerminator);
+            --uiFree;
             inserted = true;
         } else {
-            ScatterEntry* cur = slot;
+            BSTScatterTableEntry* cur = slot;
             void* k = aKey;
             bool found = false;
             do {
-                if (cur->key == k) {
+                if (cur->Item == k) {
                     found = true;
                     break;
                 }
-                cur = cur->next;
-            } while (cur != sentinel);
+                cur = cur->pNext;
+            } while (cur != pTerminator);
             if (found) {
                 inserted = true;
             } else {
-                ScatterEntry* spare = reinterpret_cast<ScatterEntry*>(BSTScatterTableKernel_GetNewEntry_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(this, entries));
+                BSTScatterTableEntry* spare = reinterpret_cast<BSTScatterTableEntry*>(BSTScatterTableKernel_GetNewEntry_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(this, entries));
                 if (spare) {
                     uint32_t homeHash;
-                    BSCRC32_GenerateCRC_uint64(&homeHash, reinterpret_cast<uint64_t>(slot->key), 0);
-                    ScatterEntry* home = &entries[(capacity - 1) & homeHash];
+                    BSCRC32_GenerateCRC_uint64(&homeHash, reinterpret_cast<uint64_t>(slot->Item), 0);
+                    BSTScatterTableEntry* home = &entries[(uiSize - 1) & homeHash];
                     if (slot == home) {
-                        new (spare) ScatterEntry(aKey, slot->next);
-                        slot->next = spare;
+                        new (spare) BSTScatterTableEntry(aKey, slot->pNext);
+                        slot->pNext = spare;
                     } else {
-                        ScatterEntry* prev = home;
-                        while (prev->next != slot) {
-                            prev = prev->next;
+                        BSTScatterTableEntry* prev = home;
+                        while (prev->pNext != slot) {
+                            prev = prev->pNext;
                         }
-                        memcpy_s(spare, sizeof(ScatterEntry), slot, sizeof(ScatterEntry));
-                        prev->next = spare;
-                        new (slot) ScatterEntry(aKey, sentinel);
+                        memcpy_s(spare, sizeof(BSTScatterTableEntry), slot, sizeof(BSTScatterTableEntry));
+                        prev->pNext = spare;
+                        new (slot) BSTScatterTableEntry(aKey, pTerminator);
                     }
                     inserted = true;
                 }
@@ -2386,12 +2386,12 @@ struct Entry {
     void* resource;
 };
 
-struct Container {
+struct BSTScatterTableBase {
     uint32_t field_00;
     Counts counts;
-    uint32_t field_0c;
+    uint32_t uiLastFree;
     uint8_t field_10[16];
-    Entry* entries;
+    Entry* pTable;
 };
 
 void BSTScatterTableKernel_NoOpFunctor_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(Entry* entry, Entry* source);
@@ -2401,9 +2401,9 @@ extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 // Releases every entry's resource, frees the entry block and clears the counts.
-void BSTScatterTableBase_dtor_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(Container* container)
+void BSTScatterTableBase_dtor_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(BSTScatterTableBase* container)
 {
-    Entry* entries = container->entries;
+    Entry* entries = container->pTable;
     if (entries) {
         Entry* entry = entries;
         uint32_t remaining = container->counts.count;
@@ -2417,18 +2417,18 @@ void BSTScatterTableBase_dtor_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(Contai
                 ++entry;
             } while (remaining != 0);
         }
-        void* block = container->entries;
+        void* block = container->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
         container->counts.count = 0;
         container->counts.field_08 = 0;
-        container->entries = 0;
-        container->field_0c = 0;
+        container->pTable = 0;
+        container->uiLastFree = 0;
     } else {
         container->counts.count = 0;
         container->counts.field_08 = 0;
-        container->field_0c = 0;
+        container->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BGSSoundDescriptorForm_BSTSetKeyValuePolicy
@@ -2465,7 +2465,7 @@ struct BSISoundDescriptor;
 // The functor first holds the distance threshold, then the last test result.  // src: reasoned
 struct AudibilityTestFunctor
 {
-    float threshold;
+    float fDistance;
     uint8_t bAudible;
 };
 
@@ -2502,7 +2502,7 @@ BSContainer::ForEachResult BSTSetBase_SetForEachShimFunctor_AudibilityTestFuncto
     (void)formal;
     uint32_t result = 0;
     uint32_t audible = form != nullptr &&
-        form->soundDescriptor.vtable->DoAudibilityTest(&form->soundDescriptor, functor->threshold) ? 1 : 0;
+        form->soundDescriptor.vtable->DoAudibilityTest(&form->soundDescriptor, functor->fDistance) ? 1 : 0;
     functor->bAudible = (uint8_t)audible;
     result = (functor->bAudible == 0);
     return (BSContainer::ForEachResult)result;
@@ -2587,12 +2587,12 @@ extern "C" int BSTSetBase_SetForEachShimFunctor_MaxAudibleDistanceFunctor_operat
 // @f4 0x1402cff40  shared/tesforms/gameplay/BGSCompoundSoundDef.cpp:100
 namespace ns_AudibilityTestFunctor_operator_call {
 struct BSISoundDescriptor { virtual void Method0(); virtual void DoResolve(); virtual void DoMultiResolve(); virtual bool DoAudibilityTest(float); };
-struct Object { uint64_t a, b, c, d; BSISoundDescriptor handler; };
-struct State { float value; bool result; };
+struct Object { uint64_t a, SourceFiles, c, d; BSISoundDescriptor handler; };
+struct State { float fDistance; bool bAudible; };
 int AudibilityTestFunctor_operator_call(State* state, Object* apDescriptor)
 {
-    state->result = apDescriptor && apDescriptor->handler.DoAudibilityTest(state->value);
-    return state->result ? BSContainer::Stop : BSContainer::Continue;
+    state->bAudible = apDescriptor && apDescriptor->handler.DoAudibilityTest(state->fDistance);
+    return state->bAudible ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_AudibilityTestFunctor_operator_call
 
@@ -2604,8 +2604,8 @@ struct BGSSoundDescriptorForm;
 bool BGSSoundDescriptorForm_HasChildForm(const BGSSoundDescriptorForm* apDescriptor, const void* apList, unsigned int auiLast);
 
 struct HasChildFormFunctor {
-    const void* pList;
-    unsigned int uiCount;
+    const void* pFormToCheckFor;
+    unsigned int uiRecurseLimit;
     bool bFound;
 
     unsigned int HasChildFormFunctor_operator_call(const BGSSoundDescriptorForm* apDescriptor);
@@ -2613,9 +2613,9 @@ struct HasChildFormFunctor {
 
 unsigned int HasChildFormFunctor::HasChildFormFunctor_operator_call(const BGSSoundDescriptorForm* apDescriptor)
 {
-    bFound = bFound || apDescriptor == pList;
-    if (!bFound && apDescriptor && uiCount)
-        bFound = BGSSoundDescriptorForm_HasChildForm(apDescriptor, pList, uiCount - 1);
+    bFound = bFound || apDescriptor == pFormToCheckFor;
+    if (!bFound && apDescriptor && uiRecurseLimit)
+        bFound = BGSSoundDescriptorForm_HasChildForm(apDescriptor, pFormToCheckFor, uiRecurseLimit - 1);
     return !bFound;
 }
 }   // namespace ns_HasChildFormFunctor_operator_call
@@ -2793,18 +2793,18 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // BSTScatterTableEntry<BGSSoundDescriptorForm*, (a set: no value)>: one slot of the hash table.
-struct BGSSoundDescriptorFormSetEntry {
-    void* key;
-    BGSSoundDescriptorFormSetEntry* next;
+struct BSTScatterTableEntry {
+    void* Item;
+    BSTScatterTableEntry* pNext;
 
     // BSTScatterTableEntry::`scalar deleting destructor'  // src: modding community (Buffout 4 PDB)
-    BGSSoundDescriptorFormSetEntry* BSTScatterTableEntry_scalar_deleting_dtor_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(uint32_t flags);
+    BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(uint32_t flags);
 };
 
 // Destroys the entry (it only clears its link) and frees it when bit 0 of flags is set.
-BGSSoundDescriptorFormSetEntry* BGSSoundDescriptorFormSetEntry::BSTScatterTableEntry_scalar_deleting_dtor_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(uint32_t flags)
+BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting_dtor_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(uint32_t flags)
 {
-    next = nullptr;
+    pNext = nullptr;
     if (flags & 1) {
         GetMemoryManager().MemoryManager_Deallocate(this, false);
     }
@@ -2846,19 +2846,19 @@ extern "C" uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* self, BSTArrayBa
 extern "C" void BSTArray_ConstructDefaultItems_BSISoundDescriptor(void* self, uint32_t index, uint32_t count);
 extern "C" void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 
-struct BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_Add_Array {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
+struct BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator {
+    uint64_t pScrapHeap;
+    uint64_t pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unk14;
     BSTArrayBase base;
 };
 
-extern "C" uint32_t BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_Add(BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_Add_Array* self)
+extern "C" uint32_t BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_Add(BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator* self)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(self));
     *reinterpret_cast<void**>(&functor) = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t index = BSTArrayBase_AddUninitialized(&self->base, functor, self->unk10, 0x58);
+    uint32_t index = BSTArrayBase_AddUninitialized(&self->base, functor, self->uiAllocSize, 0x58);
     if (index != 0xFFFFFFFF) {
         BSTArray_ConstructDefaultItems_BSISoundDescriptor(self, index, 1);
     }
@@ -2956,13 +2956,13 @@ uint32_t Array::BSTArray_AddUninitialized_BSAudioMonitor()
 
 // @f4 0x1402d03a0  bscore/BSTArray.h:838
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_Allocate {
-struct Obj {
+struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24 {
     char m_pad_0x0[0x8];
-    void* m_value;
+    void* pAllocator;
 };
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 24); }
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_Allocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 24); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_Allocate
 
 // @f4 0x1402d03b0  bscore/BSTScatterTable.h:1665
@@ -2997,11 +2997,11 @@ protected:
 class BSAudioMonitor {
 public:
     class Request {
-        float value;
-        unsigned short type;
+        float fSendLevel;
+        unsigned short usMonitorID;
 
     public:
-        Request() : value(0.0f), type(0) {}
+        Request() : fSendLevel(0.0f), usMonitorID(0) {}
     };
 };
 
@@ -3024,8 +3024,8 @@ void BSTArray<BSAudioMonitor::Request, BSTSmallArrayHeapAllocator<24>>::Construc
 // @f4 0x1402d0490  bscore/BSTScatterTable.h:209
 struct BSTScatterTableKernel_ConstructEntry_BGSSoundDescriptorForm_BSTSetKeyValuePolicy_Pair
 {
-    void* key;   // 0x00
-    void* value; // 0x08
+    void* Item;   // 0x00
+    void* pNext; // 0x08
 };
 
 // Reasoned: constructs a pair in place (the storage may be NULL).
@@ -3034,15 +3034,15 @@ void BSTScatterTableKernel_ConstructEntry_BGSSoundDescriptorForm_BSTSetKeyValueP
     if (apEntry)
     {
         void* k = *aKey;
-        apEntry->value = apNext;
-        apEntry->key = k;
+        apEntry->pNext = apNext;
+        apEntry->Item = k;
     }
 }
 
 // @f4 0x1402d04b0  bsaudio/BSISoundDescriptor.h:77
 namespace ns_BSISoundDescriptor_Resolution_CopyTo {
 struct Resolution;
-struct Arg1;
+struct BSISoundDescriptor_Resolution;
 
 struct Member30_Object
 {
@@ -3053,15 +3053,15 @@ struct Resolution
 {
 	unsigned int File_uiFile;
 	unsigned int File_uiExt;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned int u14;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
+	unsigned int File_uiDir;
+	unsigned int uiSourceID;
+	unsigned int uiAlternateID;
+	unsigned int uiFlags;
+	unsigned __int64 pPlayback;
+	unsigned __int64 pOutput;
+	unsigned __int64 pCategory;
 	Member30_Object MonitorsA;
-    void CopyTo(Arg1* apArg1);
+    void CopyTo(BSISoundDescriptor_Resolution* apArg1);
 };
 
 struct Member30_Arg1
@@ -3069,34 +3069,34 @@ struct Member30_Arg1
 	char data[0x8];
 };
 
-struct Arg1
+struct BSISoundDescriptor_Resolution
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned int u14;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
+	unsigned int File_uiFile;
+	unsigned int File_uiExt;
+	unsigned int File_uiDir;
+	unsigned int uiSourceID;
+	unsigned int uiAlternateID;
+	unsigned int uiFlags;
+	unsigned __int64 pPlayback;
+	unsigned __int64 pOutput;
+	unsigned __int64 pCategory;
 	Member30_Arg1 k30;
 };
 
 void BSTArray_CopyTo_BSAudioMonitor(void*, void*, unsigned __int64);
 
-void Resolution::CopyTo(Arg1* arkOther)
+void Resolution::CopyTo(BSISoundDescriptor_Resolution* arkOther)
 {
-	arkOther->u8 = u8;
+	arkOther->File_uiDir = File_uiDir;
 	unsigned __int64 v0 = ((unsigned __int64)File_uiExt << 0x20) | (unsigned __int64)File_uiFile;
-	arkOther->u0 = (unsigned int)(v0);
-	arkOther->u4 = (unsigned int)(v0 >> 0x20);
-	arkOther->uc = uc;
-	arkOther->u10 = u10;
-	arkOther->u14 = u14;
-	arkOther->u18 = u18;
-	arkOther->u20 = u20;
-	arkOther->u28 = u28;
+	arkOther->File_uiFile = (unsigned int)(v0);
+	arkOther->File_uiExt = (unsigned int)(v0 >> 0x20);
+	arkOther->uiSourceID = uiSourceID;
+	arkOther->uiAlternateID = uiAlternateID;
+	arkOther->uiFlags = uiFlags;
+	arkOther->pPlayback = pPlayback;
+	arkOther->pOutput = pOutput;
+	arkOther->pCategory = pCategory;
 	BSTArray_CopyTo_BSAudioMonitor(&MonitorsA, &arkOther->k30, v0 >> 0x20);
 }
 }   // namespace ns_BSISoundDescriptor_Resolution_CopyTo
@@ -3162,19 +3162,19 @@ namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_Deallocate {
 class PinnedArrayAllocator;
 void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
 
-class PinnedArrayAllocatorFunctor
+class BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24
 {
 public:
     void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_Deallocate();
 
 private:
     const void* vtable;
-    PinnedArrayAllocator* allocator;
+    PinnedArrayAllocator* pAllocator;
 };
 
-void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_Deallocate()
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_Deallocate()
 {
-    BSTSmallArrayHeapAllocatorCore_Deallocate(allocator);
+    BSTSmallArrayHeapAllocatorCore_Deallocate(pAllocator);
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_Deallocate
 
@@ -3230,31 +3230,31 @@ struct Item
     uint8_t unknown000[0x10];
 };
 
-struct Object
+struct BSTScatterTableBase
 {
     uint8_t unknown000[0x4];
-    uint32_t index;
+    uint32_t uiSize;
     uint8_t unknown008[0x18];
-    Item* items;
+    Item* pTable;
 };
 
-struct OutputRange
+struct BSTScatterTableBase_ConstIterator
 {
-    void* begin;
-    void* end;
+    void* pCurr;
+    void* pEnd;
 };
 
-OutputRange* BSTScatterTableBase_EndImpl_BGSSoundDescriptorForm(Object* object, OutputRange* result)
+BSTScatterTableBase_ConstIterator* BSTScatterTableBase_EndImpl_BGSSoundDescriptorForm(BSTScatterTableBase* object, BSTScatterTableBase_ConstIterator* result)
 {
-    if (object->items != nullptr)
+    if (object->pTable != nullptr)
     {
-        Item* item = &object->items[object->index];
-        result->begin = item;
-        result->end = item;
+        Item* item = &object->pTable[object->uiSize];
+        result->pCurr = item;
+        result->pEnd = item;
         return result;
     }
-    result->begin = nullptr;
-    result->end = nullptr;
+    result->pCurr = nullptr;
+    result->pEnd = nullptr;
     return result;
 }
 }   // namespace ns_BSTScatterTableBase_EndImpl_BGSSoundDescriptorForm
@@ -3283,10 +3283,10 @@ void BSISoundOutputModel_GetAttenuation(__int64 self)
 
 // @f4 0x1402d0650  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSoundDescriptorForm_BSTSetKeyValuePolicy {
-struct Bucket
+struct BSTScatterTableEntry
 {
-    uint64_t key;
-    Bucket* next;
+    uint64_t Item;
+    BSTScatterTableEntry* pNext;
 };
 
 struct ScatterTable
@@ -3297,17 +3297,17 @@ struct ScatterTable
     uint32_t freeHint;
 };
 
-Bucket* BSTScatterTableKernel_GetNewEntry_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(ScatterTable* table, Bucket* apTable)
+BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(ScatterTable* table, BSTScatterTableEntry* apTable)
 {
-    Bucket* presult = 0;
+    BSTScatterTableEntry* presult = 0;
     if (table->freeCount)
     {
         const uint32_t mask = table->capacity - 1;
         do
         {
             table->freeHint = (table->freeHint - 1) & mask;
-            Bucket* pentry = apTable + table->freeHint;
-            if (!pentry->next)
+            BSTScatterTableEntry* pentry = apTable + table->freeHint;
+            if (!pentry->pNext)
             {
                 presult = pentry;
             }
@@ -3322,18 +3322,18 @@ Bucket* BSTScatterTableKernel_GetNewEntry_BGSSoundDescriptorForm_BSTSetKeyValueP
 namespace ns_BSTScatterTableKernel_GetOccupied_BGSSoundDescriptorForm_BSTSetKeyValuePolicy {
 // BSTScatterTableKernel_GetOccupied_BGSSoundDescriptorForm_BSTSetKeyValuePolicy: the first entry in [a_begin, a_end) whose pointer at +0x08 is set (a_end when none is).
 // src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
-struct Entry {
-    uint64_t unk00;  // 00
-    void*    value;  // 08
+struct BSTScatterTableEntry {
+    uint64_t Item;  // 00
+    void*    pNext;  // 08
 };
 
 // An entry is skipped while it is inside the range and its pointer is empty.
-static bool IsEmpty(const Entry* a_it, const Entry* a_end)
+static bool IsEmpty(const BSTScatterTableEntry* a_it, const BSTScatterTableEntry* a_end)
 {
-    return a_it < a_end && a_it->value == 0;
+    return a_it < a_end && a_it->pNext == 0;
 }
 
-Entry* BSTScatterTableKernel_GetOccupied_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(Entry* apStart, Entry* apEnd)
+BSTScatterTableEntry* BSTScatterTableKernel_GetOccupied_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(BSTScatterTableEntry* apStart, BSTScatterTableEntry* apEnd)
 {
     while (IsEmpty(apStart, apEnd)) {
         ++apStart;
@@ -3448,12 +3448,12 @@ int BSTSetBase_QSize_BGSSoundDescriptorForm(const int* bounds)
 struct Record
 {
     unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
+    unsigned int uiSize;
+    unsigned int uiFree;
 };
 unsigned int BSTScatterTableBase_QSizeImpl_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(const Record* record)
 {
-    return record->unk04 - record->unk08;
+    return record->uiSize - record->uiFree;
 }
 
 // @f4 0x1402d07f0  bscore/BSTScatterTable.h:163
@@ -3558,66 +3558,66 @@ uint64_t BSTArray_SetAllocSize_BSAudioMonitor(uint64_t self, uint64_t aiAllocSiz
 
 // @f4 0x1402d09d0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BGSSoundDescriptorForm_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-struct SetEntry
+struct BSTScatterTableEntry
 {
-    uint64_t key;
-    SetEntry* next;
+    uint64_t Item;
+    BSTScatterTableEntry* pNext;
 };
 
-struct SetTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    SetEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry* pTerminator;
 };
 
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
+inline BSTScatterTableEntry* GetFreeEntry(BSTScatterTableKernel* table, BSTScatterTableEntry* entries)
 {
-    SetEntry* result = 0;
-    if (table->freeCount) {
+    BSTScatterTableEntry* result = 0;
+    if (table->uiFree) {
         do {
-            table->freeCursor = (table->freeCursor - 1) & (table->capacity - 1);
-            SetEntry* entry = &entries[table->freeCursor];
-            if (!entry->next) {
+            table->uiLastFree = (table->uiLastFree - 1) & (table->uiSize - 1);
+            BSTScatterTableEntry* entry = &entries[table->uiLastFree];
+            if (!entry->pNext) {
                 result = entry;
             }
         } while (!result);
-        --table->freeCount;
+        --table->uiFree;
     }
     return result;
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BGSSoundDescriptorForm_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BGSSoundDescriptorForm_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
 {
     if (entries) {
-    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!phead->next) {
+    BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (!phead->pNext) {
         memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->next = table->chainEnd;
-        --table->freeCount;
+        phead->pNext = table->pTerminator;
+        --table->uiFree;
         return true;
     }
-    SetEntry* freeEntry = GetFreeEntry(table, entries);
+    BSTScatterTableEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Item, 0);
+    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
     if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = phead->next;
-        phead->next = freeEntry;
+        freeEntry->pNext = phead->pNext;
+        phead->pNext = freeEntry;
     } else {
-        while (pcoll->next != phead) {
-            pcoll = pcoll->next;
+        while (pcoll->pNext != phead) {
+            pcoll = pcoll->pNext;
         }
         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-        pcoll->next = freeEntry;
+        pcoll->pNext = freeEntry;
         memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->next = table->chainEnd;
+        phead->pNext = table->pTerminator;
     }
     return true;
     }
@@ -3683,7 +3683,7 @@ extern char atexit_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef;
 
 struct Registry {
     uint8_t pad_00[0xd8];
-    void* table;
+    void* pTable;
 };
 
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, int flag_a, int flag_b);
@@ -3707,7 +3707,7 @@ int init_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef() {
         uint32_t key;
         BSCRC32_GenerateCRC_2(&key, id, 0);
         uint32_t hash = key;
-        while (!BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef(registry, registry->table, hash, &id, &factory, &result)) {
+        while (!BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef(registry, registry->pTable, hash, &id, &factory, &result)) {
             BSTScatterTableBase_Rehash_BGSSoundDescriptor(registry);
         }
     }

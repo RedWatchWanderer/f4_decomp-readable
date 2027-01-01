@@ -45,20 +45,20 @@ public:
 
     PtrMultiProdCons()
     {
-        memset(entries, 0, sizeof(entries));
-        head = 0;
-        pending = 0;
-        tail = 0;
-        committed = 0;
+        memset(QueueA, 0, sizeof(QueueA));
+        uiQueueStart = 0;
+        uiQueueEnd = 0;
+        uiQueueFetched = 0;
+        uiQueueAlloced = 0;
     }
 
     void Add(T* item);
 
-    T* entries[SIZE];
-    __declspec(align(128)) volatile int head;
-    __declspec(align(128)) volatile int tail;
-    __declspec(align(128)) volatile int pending;
-    __declspec(align(128)) volatile int committed;
+    T* QueueA[SIZE];
+    __declspec(align(128)) volatile int uiQueueStart;
+    __declspec(align(128)) volatile int uiQueueFetched;
+    __declspec(align(128)) volatile int uiQueueEnd;
+    __declspec(align(128)) volatile int uiQueueAlloced;
 };
 }
 

@@ -119,7 +119,7 @@ public:
     virtual ~MovementAgent();
 
 protected:
-    unsigned int refCount;
+    unsigned int uiRefCount;
     const IMovementState* pMovementState;
 };
 
@@ -278,7 +278,7 @@ void MovementPlannerAgentNavmeshBounds::PathManagerUpdate(
 namespace ns_init_autoRegisterMovementPlannerAgentNavmeshBounds {
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     BSFixedString(const char* str);
 };
 
@@ -308,7 +308,7 @@ void BSTScatterTableBase_Rehash_MovementAgent(BSTScatterTable* table);
 
 static inline uint32_t HashFixedString(const BSFixedString& str) {
     uint32_t crc;
-    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.data), 0);
+    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.pData), 0);
     return crc;
 }
 

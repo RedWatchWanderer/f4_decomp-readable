@@ -130,7 +130,7 @@ Scaleform::GFx::Event* GFxConvertHandler::GetGFxKeyboardEvent(unsigned int aKeyC
 namespace ns_CameraZoomHandler_HandleEvent {
 struct BSFixedString
 {
-    const char* text;
+    const char* pData;
 };
 
 struct ButtonEvent
@@ -145,13 +145,13 @@ struct ButtonEvent
 
 struct BSInputEnableLayer
 {
-    uint32_t value;
+    uint32_t uiLayerID;
 };
 
 template<class T>
 struct BSTSmartPointer
 {
-    T* ptr;
+    T* pPtr;
 };
 
 struct BSInputEventUser
@@ -200,19 +200,19 @@ void CameraZoomHandler::HandleEvent(const ButtonEvent* apEvent)
         }
 
         const BSFixedString* name = apEvent->QUserEvent();
-        if (name->text != UserEvents_QZoomIn_ZoomInStr.text)
+        if (name->pData != UserEvents_QZoomIn_ZoomInStr.pData)
         {
             const BSFixedString& zoomOut = UserEvents_QZoomOut();
             name = apEvent->QUserEvent();
-            if (name->text != zoomOut.text)
+            if (name->pData != zoomOut.pData)
                 return;
         }
 
         fDisablePipboyOnZoomTimer = 0.0f;
         BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &spInputLayer, "Camera Zoom Disable Pipboy");
-        BSInputEnableLayer* layer = spInputLayer.ptr;
+        BSInputEnableLayer* layer = spInputLayer.pPtr;
         if (layer != 0)
-            BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, layer->value, 0x100, false, UserEvents::SENDER_MENU);
+            BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, layer->uiLayerID, 0x100, false, UserEvents::SENDER_MENU);
     }
 }
 }   // namespace ns_CameraZoomHandler_HandleEvent
@@ -344,17 +344,17 @@ public:
 class IDEvent : public InputEvent {
 public:
   BSFixedString strUserEvent;
-  unsigned idCode;
-  bool disabled;
+  unsigned iIDCode;
+  bool bDisabled;
 };
 class ButtonEvent : public IDEvent {
 public:
-  float value;
-  float heldDownSecs;
-  bool Released() const { return value == 0.0f && heldDownSecs >= 0.0f; }
-  bool JustPressed() const { return value != 0.0f && heldDownSecs == 0.0f; }
+  float fValue;
+  float fHeldDownSecs;
+  bool Released() const { return fValue == 0.0f && fHeldDownSecs >= 0.0f; }
+  bool JustPressed() const { return fValue != 0.0f && fHeldDownSecs == 0.0f; }
   bool Held(float threshold) const {
-    return value != 0.0f && heldDownSecs >= threshold;
+    return fValue != 0.0f && fHeldDownSecs >= threshold;
   }
 };
 class PipboyHandler : public BSInputEventUser {

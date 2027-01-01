@@ -55,9 +55,9 @@ public:
 // builds the arguments of a topic info script event
 struct TopicInfoEventArguments
 {
-    NiPointer<TESObjectREFR> spSpeakerRef;
-    bool bFlag08;
-    uint64_t uiData10;
+    NiPointer<TESObjectREFR> spSpeaker;
+    bool HasBeenSaid;
+    uint64_t rVM;
 };
 
 // vftable of the _Func_impl holding the lambda

@@ -703,14 +703,14 @@ struct hkArray {
     int m_capacityAndFlags;
 };
 
-struct BitFieldStorage {
+struct hkOffsetBitFieldStorage {
     hkArray m_words;
 };
 
 // src: PC_PDB_2019 0x141de6c40
 // Scalar deleting destructor: empties the array, frees its storage through the global allocator's virtual slot 4
 // when the storage is owned, then resets it. The flags argument is unused. Returns the object.
-void* hkOffsetBitFieldStorage_scalar_deleting_dtor(BitFieldStorage* self, unsigned int flags) {
+void* hkOffsetBitFieldStorage_scalar_deleting_dtor(hkOffsetBitFieldStorage* self, unsigned int flags) {
     unsigned int n = self->m_words.m_capacityAndFlags;
     self->m_words.m_size = 0;
     if ((int)n >= 0) {

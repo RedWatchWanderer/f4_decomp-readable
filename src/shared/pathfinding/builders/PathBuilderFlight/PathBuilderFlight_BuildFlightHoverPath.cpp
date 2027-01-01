@@ -332,7 +332,7 @@ class BSPathingGoal
 public:
     float GetZAngle(const NiPoint3& arFrom, float afDefault) const;
 
-    float fTargetAngle;
+    float TargetPoint_x;
     float TargetPoint_y;
     float TargetPoint_z;
     float fTargetAngleTolerance;
@@ -360,15 +360,15 @@ public:
     {
         Goal.Location.uiClientData &= ~8;
         Goal.Location.uiClientData |= 4;
-        Goal.fTargetAngle = afAngle;
+        Goal.TargetPoint_x = afAngle;
         Goal.fTargetAngleTolerance = 0.0f;
     }
 
     BSPathingStart Start;
     BSPathingGoal Goal;
-    void* pRestrictions[3];
-    float fMaxDistance;
-    float fMaxCost;
+    void* Restrictions[3];
+    float SearchParameters_fPreferredCostFactor;
+    float SearchParameters_fTangentSmoothingFactor;
     void* pParameters;
     BSPathingActorAttributes ActorAttributes;
 };

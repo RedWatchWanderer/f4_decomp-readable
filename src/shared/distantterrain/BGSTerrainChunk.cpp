@@ -248,45 +248,45 @@ ArgsType* BGSBtrDB_DBTraits_ArgsType_ctor(ArgsType* streams, BGSTerrainNode* apN
 // @f4 0x1407b8950  shared/distantterrain/BGSTerrainChunk.cpp:598
 namespace ns_BGSBtrDB_DBTraits_ArgsType_operator_assign {
 struct Arg1;
-struct Object;
+struct BGSBtrDB_DBTraits_ArgsType;
 
 struct Member10_Arg1
 {
-	char data[0x8];
+	char pEntry[0x8];
 };
 
 struct Member18_Arg1
 {
-	char data[0x8];
+	char pEntry[0x8];
 };
 
 struct Arg1
 {
-	unsigned __int64 u0;
-	unsigned int u8;
-	unsigned int uc;
-	Member10_Arg1 k10;
-	Member18_Arg1 k18;
+	unsigned __int64 pNode;
+	unsigned int iCellX;
+	unsigned int iCellY;
+	Member10_Arg1 Diffuse;
+	Member18_Arg1 Normal;
 };
 
-struct Object
+struct BGSBtrDB_DBTraits_ArgsType
 {
-	unsigned __int64 u0;
-	unsigned int u8;
-	unsigned int uc;
-	Member10_Object k10;
-	Member18_Object k18;
+	unsigned __int64 pNode;
+	unsigned int iCellX;
+	unsigned int iCellY;
+	Member10_Object Diffuse;
+	Member18_Object Normal;
 };
 
 void BSResource_RHandleType_operator_assign_NiPointer_BGSDistantObjectBlock(void*, void*);
 
-Object* BGSBtrDB_DBTraits_ArgsType_operator_assign(Object* apThis, Arg1* aRhs)
+BGSBtrDB_DBTraits_ArgsType* BGSBtrDB_DBTraits_ArgsType_operator_assign(BGSBtrDB_DBTraits_ArgsType* apThis, Arg1* aRhs)
 {
-	apThis->u0 = aRhs->u0;
-	apThis->u8 = aRhs->u8;
-	apThis->uc = aRhs->uc;
-	BSResource_RHandleType_operator_assign_NiPointer_BGSDistantObjectBlock(&apThis->k10, &aRhs->k10);
-	BSResource_RHandleType_operator_assign_NiPointer_BGSDistantObjectBlock(&apThis->k18, &aRhs->k18);
+	apThis->pNode = aRhs->pNode;
+	apThis->iCellX = aRhs->iCellX;
+	apThis->iCellY = aRhs->iCellY;
+	BSResource_RHandleType_operator_assign_NiPointer_BGSDistantObjectBlock(&apThis->Diffuse, &aRhs->Diffuse);
+	BSResource_RHandleType_operator_assign_NiPointer_BGSDistantObjectBlock(&apThis->Normal, &aRhs->Normal);
 	return apThis;
 }
 }   // namespace ns_BGSBtrDB_DBTraits_ArgsType_operator_assign
@@ -377,12 +377,12 @@ struct BGSBtrDB
 
 
 // NiStream with its BSStream base subobject  // src: PDB 1.10.155
-struct StreamObject
+struct BSStream
 {
     const unsigned char* vftable;  // 0x000
     char pad[0x6F0];
     void* pObjectRefMap;           // 0x6F8
-    void* spNodeRefObject;         // 0x700
+    void* spNodeReferences;         // 0x700
 };                                 // 0x708
 
 // BSResourceNiBinaryStream  // src: PDB 1.10.155
@@ -422,12 +422,12 @@ void BGSBtrDB::DBTraits::Create(BSTSmartPointer<BSResource::Stream, BSTSmartPoin
     TagGuard guard;
 
     BinaryStreamObject nibinaryStream;
-    StreamObject kstream;
+    BSStream kstream;
     BSResourceNiBinaryStream_ctor_BSTSmartPointer(&nibinaryStream, &arpStream, true, false);
     NiStream_ctor(&kstream);
 
     kstream.vftable = BSStream_vftable;
-    kstream.spNodeRefObject = nullptr;
+    kstream.spNodeReferences = nullptr;
     kstream.pObjectRefMap = nullptr;
 
     BSTextureDB_WaitFor(&arArgs.Diffuse, true);
@@ -462,7 +462,7 @@ void BGSBtrDB::DBTraits::Create(BSTSmartPointer<BSResource::Stream, BSTSmartPoin
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pObjectRefMap, false);
     }
-    NiRefObject* refObject = (NiRefObject*)kstream.spNodeRefObject;
+    NiRefObject* refObject = (NiRefObject*)kstream.spNodeReferences;
     kstream.pObjectRefMap = nullptr;
     if (refObject != nullptr && _InterlockedDecrement(&refObject->m_uiRefCount) == 0)
         refObject->DeleteThis();
@@ -721,7 +721,7 @@ struct BGSTerrainNode
     BGSTerrainManager* pManager;
 };
 
-struct Global
+struct BSResource_EntryDB_BGSBtrDB_DBTraits
 {
     uint64_t unk00;
     uint64_t m_toAddress;
@@ -769,11 +769,11 @@ struct ParseState
     char buffer[0x104];
 };
 
-extern Global* BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
+extern BSResource_EntryDB_BGSBtrDB_DBTraits* BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
 
 bool BSResource_IEntryDB_QCanRequestWait();
 int32_t BGSBtrDB_Request(Context* context, BGSTerrainNode* request, uint32_t flags, uint16_t arg4, uint16_t arg5);
-int32_t BSResource_EntryDB_BGSBtrDB_DBTraits_WaitFor(Global* global, Context* context, uint32_t zero, int32_t code);
+int32_t BSResource_EntryDB_BGSBtrDB_DBTraits_WaitFor(BSResource_EntryDB_BGSBtrDB_DBTraits* global, Context* context, uint32_t zero, int32_t code);
 void BGSTerrainUtils_BuildMeshFileName(char* buffer, uint32_t size, void* resource, uint16_t arg4, uint16_t arg5, uint32_t flags);
 void* BGSBtrDB_DBTraits_ArgsType_ctor(void* output, BGSTerrainNode* request, uint32_t flags, uint16_t arg4, uint16_t arg5);
 void* BSResource_ID_ctor_char_BSResourceID(void* output, const char* text);
@@ -809,7 +809,7 @@ int32_t BGSBtrDB::Demand(Context* arResult, BGSTerrainNode* apNode,
 
     ParseState state;
     BGSTerrainUtils_BuildMeshFileName(state.buffer, 0x104, resource, a4, asCellY, fl);
-    Global* global = BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
+    BSResource_EntryDB_BGSBtrDB_DBTraits* global = BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
     void* parsed = BGSBtrDB_DBTraits_ArgsType_ctor(&state.unk10, req, fl, a4, asCellY);
     void* key = BSResource_ID_ctor_char_BSResourceID(&state, state.buffer + 5);
     int32_t result = BSResource_EntryDBBase_Demand_BGSBtrDB_ID_BGSTerrainChunk(&global->table, state.buffer + 5, key, ctx, false, parsed);
@@ -1007,12 +1007,12 @@ struct AllocationContextScope
     void Leave() { etMemContextS = previous; }
 };
 
-struct Request
+struct NiUpdateData
 {
-    float unk00;
-    uint64_t unk08;
+    float fTime;
+    uint64_t pCamera;
     uint64_t unk10;
-    uint32_t unk18;
+    uint32_t FadeNodeDepth;
 };
 
 struct NiPoint3
@@ -1222,7 +1222,7 @@ struct BSMultiBoundNode
     virtual void DetachChild(WaterNode* node);
 
     uint8_t data08[0x58];
-    NiPoint3 kTrans;
+    NiPoint3 m_kLocal_m_Translate;
 };
 
 
@@ -1311,16 +1311,16 @@ struct NiObject
 struct WaterNode
 {
     uint8_t unk00[0x60];
-    NiPoint3 kTrans;
+    NiPoint3 m_kLocal_m_Translate;
     uint8_t unk6c[0xbc];
-    NiObject** unk128;
+    NiObject** m_kChildren_m_pBase;
     uint8_t SetGroup[4];
-    uint16_t unk134;
+    uint16_t m_kChildren_m_usESize;
 };
 
 inline void CopyTranslate(WaterNode* apDest, const BSMultiBoundNode* apSource)
 {
-    apDest->kTrans = apSource->kTrans;
+    apDest->m_kLocal_m_Translate = apSource->m_kLocal_m_Translate;
 }
 
 
@@ -1344,7 +1344,7 @@ public:
 };
 
 NiNode* BGSTerrainManager_GetLODLandRootForLevel(uint32_t index);
-void NiAVObject_Update(void* object, Request* request);
+void NiAVObject_Update(void* object, NiUpdateData* request);
 void BSGeometrySegmentData_EnableAllSegments(SegmentData* data);
 void TESWaterSystem_AddLODWater(void* waterSystem, void* object, void* worldSpace, void* node,
                    void* boundNode, bool flag);
@@ -1364,11 +1364,11 @@ void BGSTerrainChunk::Attach()
 
             Prepare();
 
-            Request upd;
-            upd.unk08 = 0;
+            NiUpdateData upd;
+            upd.pCamera = 0;
             upd.unk10 = 0;
-            upd.unk18 = 0;
-            upd.unk00 = 0.0f;
+            upd.FadeNodeDepth = 0;
+            upd.fTime = 0.0f;
             if (spLandMesh)
                 NiAVObject_Update(spLandMesh, &upd);
 
@@ -1378,10 +1378,10 @@ void BGSTerrainChunk::Attach()
                 CopyTranslate(spWaterNode, spNode);
                 NiAVObject_Update(spWaterNode, &upd);
 
-                for (uint32_t slot = 0; slot < spWaterNode->unk134; ++slot)
+                for (uint32_t slot = 0; slot < spWaterNode->m_kChildren_m_usESize; ++slot)
                 {
-                    void* waterObject = spWaterNode->unk128[slot]->IsTriShape();
-                    BSSubIndexTriShape* psegmentedWaterGeom = spWaterNode->unk128[slot]->IsSubIndexTriShape();
+                    void* waterObject = spWaterNode->m_kChildren_m_pBase[slot]->IsTriShape();
+                    BSSubIndexTriShape* psegmentedWaterGeom = spWaterNode->m_kChildren_m_pBase[slot]->IsSubIndexTriShape();
                     if (psegmentedWaterGeom)
                         BSGeometrySegmentData_EnableAllSegments(psegmentedWaterGeom->GetSegmentData());
                     TESWaterSystem_AddLODWater(BSTSingletonSDMBase_pinstanceS_TESWaterSystem, waterObject, pNode->pManager->pWorld,
@@ -1501,10 +1501,10 @@ public:
     virtual void DetachChild(NiAVObject* child);
 
     uint8_t unk08[0x128 - 0x08];
-    NiAVObject** children;      // NiTObjectArray<NiPointer<NiAVObject>> data
-    uint16_t childCapacity;
-    uint16_t childFreeIndex;
-    uint16_t childCount;
+    NiAVObject** m_kChildren_m_pBase;      // NiTObjectArray<NiPointer<NiAVObject>> data
+    uint16_t m_kChildren_m_usMaxSize;
+    uint16_t m_kChildren_m_usSize;
+    uint16_t m_kChildren_m_usESize;
 };
 
 class BSMultiBoundNode : public NiNode {
@@ -1520,11 +1520,11 @@ public:
 class BGSTerrainNode {
 public:
     // LOD level (bits 23-30) times 4: the cell size of this node's level (4, 8, 16 or 32).
-    uint32_t GetLODCellSize() const { return (flags >> 21) & 0x3fc; }
+    uint32_t GetLODCellSize() const { return (uiNodeState >> 21) & 0x3fc; }
 
     BGSTerrainManager* pManager;
     uint8_t unk08[0x40 - 0x08];
-    uint32_t flags;
+    uint32_t uiNodeState;
 };
 
 extern TESWaterSystem* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;   // TESWaterSystem::pinstanceS
@@ -1564,8 +1564,8 @@ void BGSTerrainChunk::Detach()
         BGSTerrainManager_GetLODLandRootForLevel(pNode->GetLODCellSize())->DetachChild(spNode);
     }
     if (spWaterNode && bWaterAttached) {
-        for (uint32_t i = 0; i < spWaterNode->childCount; ++i) {
-            NiAVObject* water = spWaterNode->children[i]->IsGeometry();
+        for (uint32_t i = 0; i < spWaterNode->m_kChildren_m_usESize; ++i) {
+            NiAVObject* water = spWaterNode->m_kChildren_m_pBase[i]->IsGeometry();
             BSTSingletonSDMBase_pinstanceS_TESWaterSystem->RemoveLODWater(water, BGSTerrainManager_spWaterNode, spWaterNode);
         }
         bAttached = false;
@@ -1586,21 +1586,21 @@ struct EntryData {
     void* field20; void* field28; void* field30; void* field38;
     void* field40; void* first; void* second;
 };
-struct Entry {
+struct BSShaderProperty {
     virtual void Method0();
     virtual void Method1();
     virtual TypeInfo* GetRTTI();
-    void* field08; void* field10; void* field18; void* field20;
-    void* field28; void* field30; void* field38; void* field40;
-    void* field48; void* field50; EntryData* data;
+    void* field08; void* m_kName; void* m_spControllers; void* pExtra;
+    void* field28; void* ulFlags; void* kRenderPassList; void* kDebugRenderPassList;
+    void* pFadeNode; void* pEffectData; EntryData* pMaterial;
 };
 struct Owner {
     void* field000;
     void* field008;
-    void* field010;
-    void* field018;
-    void* field020;
-    void* field028;
+    void* m_kName;
+    void* m_spControllers;
+    void* pExtra;
+    void* m_pkParent;
     void* field030;
     void* field038;
     void* field040;
@@ -1627,27 +1627,27 @@ struct Owner {
     void* field0E8;
     void* field0F0;
     void* field0F8;
-    void* field100;
-    void* field108;
-    void* field110;
+    void* m_spCollisionObject;
+    void* m_uFlags;
+    void* uiUserData;
     void* field118;
     void* field120;
     void* field128;
     void* field130;
-    Entry* entry;
+    BSShaderProperty* entry;
 };
-    struct BGSTerrainChunk { void* field00; Owner* owner;
+    struct BGSTerrainChunk { void* pNode; Owner* spLandMesh;
     void* GetTexture(int index);
 };
 void* BGSTerrainChunk::GetTexture(int aTexType)
 {
-    Owner* owner = this->owner;
+    Owner* owner = this->spLandMesh;
     if (owner) {
-        Entry* psp = owner->entry;
+        BSShaderProperty* psp = owner->entry;
         if (psp && psp->GetRTTI() == &BSLightingShaderProperty_ms_RTTI) {
             if (aTexType == ::BGSTerrainChunk::CHUNK_TEXTURE_DIFFUSE)
-                return psp->data->first;
-            return psp->data->second;
+                return psp->pMaterial->first;
+            return psp->pMaterial->second;
         }
     }
     return 0;
@@ -1664,7 +1664,7 @@ class NiCamera;
 struct Entry;
 struct Key
 {
-    void* pCull;
+    void* kCullProc;
     void* pCamera;
 };
 
@@ -1674,7 +1674,7 @@ struct Sub;
 
 struct Item
 {
-    Sub* pSub;
+    Sub* __this;
 };
 
 struct ItemArray
@@ -1684,8 +1684,8 @@ struct ItemArray
 
 struct Find
 {
-    Key* pKey;
-    Entry** ppResult;
+    Key* aFunctor;
+    Entry** h;
 };
 
 struct Lock
@@ -1720,19 +1720,19 @@ extern LocalDb* BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
 void BGSTerrainChunk_UpdateMultiBoundVisibility(void* apFirst, void* apSecond)
 {
     Key functor;
-    functor.pCull = apSecond;
+    functor.kCullProc = apSecond;
     functor.pCamera = apFirst;
     Item kItem;
     Sub* pSub = (Sub*)(BSTSingletonSDMBase_pinstanceS_BGSBtrDB->pad00 + 0x100);
-    kItem.pSub = pSub;
+    kItem.__this = pSub;
     for (uint32_t i = 0; i < 128; i++)
     {
         pSub->kItems.BSResource_EntryBucketQueue_Process_lambda_ae42f537(&kItem);
     }
     Entry* pEntry = 0;
     Find kFind;
-    kFind.pKey = &functor;
-    kFind.ppResult = &pEntry;
+    kFind.aFunctor = &functor;
+    kFind.h = &pEntry;
     ((Lock*)(BSTSingletonSDMBase_pinstanceS_BGSBtrDB->pad00 + 0x180))->BSResource_REntryCache_ForEach_lambda_b7836572(&kFind);
     Entry* pFound = pEntry;
     if (pFound)
@@ -1926,14 +1926,14 @@ class BGSTerrainChunk;
 
 struct TerrainCountResult
 {
-    BGSTerrainManager* manager;
-    uint32_t count;
+    BGSTerrainManager* pManager;
+    uint32_t uiCount;
 };
 
 struct TerrainCountContext
 {
-    TerrainCountResult* result;
-    EntryBase** entry;
+    TerrainCountResult* aFunctor;
+    EntryBase** h;
 };
 
 struct QueueBucket
@@ -1966,14 +1966,14 @@ public:
 unsigned int BGSTerrainChunk::GetManagerChunkCount(BGSTerrainManager* apManager)
 {
     TerrainCountResult terrainCountFunc;
-    terrainCountFunc.manager = apManager;
-    terrainCountFunc.count = 0;
+    terrainCountFunc.pManager = apManager;
+    terrainCountFunc.uiCount = 0;
 
     EntryBase* entry = 0;
 
     TerrainCountContext context;
-    context.result = &terrainCountFunc;
-    context.entry = &entry;
+    context.aFunctor = &terrainCountFunc;
+    context.h = &entry;
 
     BSResource_REntryCache_ForEach_lambda_e8842704(BSTSingletonSDMBase_pinstanceS_BGSBtrDB->lock, &context);
 
@@ -1988,7 +1988,7 @@ unsigned int BGSTerrainChunk::GetManagerChunkCount(BGSTerrainManager* apManager)
         }
     }
 
-    return terrainCountFunc.count;
+    return terrainCountFunc.uiCount;
 }
 }   // namespace ns_BGSTerrainChunk_GetManagerChunkCount
 
@@ -2171,7 +2171,7 @@ namespace ns_BGSTerrainChunk_lambda_be9071b3_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -2183,11 +2183,11 @@ bool BGSTerrainChunk_lambda_be9071b3_operator_call(void* context, Entry** aHandl
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -2253,16 +2253,16 @@ void BGSTerrainChunk_lambda_b7836572_operator_call(void** apThis, void* apA, voi
 // @f4 0x1407ba620  bsresource/BSResourceEntryDB.h:1160
 namespace ns_BGSTerrainChunk_lambda_2c828c22_operator_call {
 struct ObjectPair {
-    void* obj;
-    void* klass;
+    void* aFunctor;
+    void* h;
 };
 
 extern void BSResource_RHandleType_operator_assign_BGSTerrainChunk(void* object, void* value);
 extern void* BGSBtrDB_AttachWaterFunctor_operator_call(void* first, void* key, void* second);
 
 void* BGSTerrainChunk_lambda_2c828c22_operator_call(ObjectPair* object, void* aKey, void* apEntry) {
-    BSResource_RHandleType_operator_assign_BGSTerrainChunk(object->klass, apEntry);
-    return BGSBtrDB_AttachWaterFunctor_operator_call(object->obj, aKey, object->klass);
+    BSResource_RHandleType_operator_assign_BGSTerrainChunk(object->h, apEntry);
+    return BGSBtrDB_AttachWaterFunctor_operator_call(object->aFunctor, aKey, object->h);
 }
 }   // namespace ns_BGSTerrainChunk_lambda_2c828c22_operator_call
 
@@ -2289,8 +2289,8 @@ struct RecordData;
 // Pair of the database and the record set it fills.
 struct RecordWriter
 {
-    Database* database;
-    RecordSet* records;  // 0x08
+    Database* aFunctor;
+    RecordSet* h;  // 0x08
 
     void BGSTerrainChunk_lambda_5daafa0c_operator_call(RecordQuery* query, RecordData* data);
 };
@@ -2301,16 +2301,16 @@ void BGSBtrDB_OutputModelInfoFunctor_operator_call(Database* database, RecordQue
 // Adds the data to the record set, then stores the set in the database for the query.
 void RecordWriter::BGSTerrainChunk_lambda_5daafa0c_operator_call(RecordQuery* aKey, RecordData* apEntry)
 {
-    BSResource_RHandleType_operator_assign_BGSTerrainChunk(records, apEntry);
-    BGSBtrDB_OutputModelInfoFunctor_operator_call(database, aKey, records);
+    BSResource_RHandleType_operator_assign_BGSTerrainChunk(h, apEntry);
+    BGSBtrDB_OutputModelInfoFunctor_operator_call(aFunctor, aKey, h);
 }
 }   // namespace ns_BGSTerrainChunk_lambda_5daafa0c_operator_call
 
 // @f4 0x1407ba720  bsresource/BSResourceEntryDB.h:1160
 namespace ns_BGSTerrainChunk_lambda_e8842704_operator_call {
 struct CountTerrainChunkFunc { const BGSTerrainManager* pManager; unsigned int uiCount; };   // the members used here
-struct Entry_BGSTerrainChunk { char pad00[0x20]; BGSTerrainChunk* Data; };   // the members used here
-struct RHandleType { Entry_BGSTerrainChunk* pEntry; };   // the members used here
+struct BSResource_Entry { char pad00[0x20]; BGSTerrainChunk* Data; };   // the members used here
+struct RHandleType { BSResource_Entry* pEntry; };   // the members used here
 struct lambda_e8842704 { CountTerrainChunkFunc* aFunctor; RHandleType* h; };   // the members used here
 
 uint64_t BSResource_RHandleType_operator_assign_BGSTerrainChunk(RHandleType*, uint64_t);
@@ -2321,7 +2321,7 @@ uint32_t BGSTerrainChunk_lambda_e8842704_operator_call(lambda_e8842704* self, ui
     BSResource_RHandleType_operator_assign_BGSTerrainChunk(value1, apEntry);
     RHandleType* value3 = self->h;
     CountTerrainChunkFunc* value4 = self->aFunctor;
-    Entry_BGSTerrainChunk* value5 = value3->pEntry;
+    BSResource_Entry* value5 = value3->pEntry;
     BGSTerrainChunk* value6 = value5->Data;
     if (!(value6 == 0)) {
         BGSTerrainNode* value7 = value6->pNode;
@@ -2873,9 +2873,9 @@ struct ResourceDatabase
 
 struct ReleaseQueue
 {
-    uint32_t lock;
-    Resource* head;
-    Resource** tail;
+    uint32_t Lock;
+    Resource* pHead;
+    Resource** ppTail;
 };
 
 struct ReleaseBuckets
@@ -2894,8 +2894,8 @@ struct ResourceManager
 
 struct Lookup
 {
-    const ResourceKey* key;
-    Resource** result;
+    const ResourceKey* aFunctor;
+    Resource** h;
 };
 
 extern ResourceManager* BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
@@ -2929,9 +2929,9 @@ namespace ns_BSResource_EntryDBBase_CachedForEach_CountTerrainChunkFunc {
 
 struct Resource;
 struct ResourceKey;
-struct ResourceIndex { uint32_t readerState; };
-struct LookupRequest { const ResourceKey& key; Resource*& found; };
-struct DeferredQueue { uint32_t lock; Resource* first; Resource** tail; };
+struct ResourceIndex { uint32_t Value; };
+struct LookupRequest { const ResourceKey& aFunctor; Resource*& h; };
+struct DeferredQueue { uint32_t Lock; Resource* pHead; Resource** ppTail; };
 struct ResourceManager {
     uint8_t managerData[0x13700];
     DeferredQueue deferred[128];
@@ -2942,13 +2942,13 @@ void BSResource_REntryCache_ForEach_lambda_e8842704(ResourceIndex* index, Lookup
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(Resource* resource);
 void BSResource_EntryQueue_Push_BGSTerrainChunk(DeferredQueue* queue, Resource* resource);
 
-struct ResourceCollection {
+struct BSResource_EntryDBBase {
     uint8_t collectionData[0x80];
     ResourceIndex index;
     void BSResource_EntryDBBase_CachedForEach_BGSBtoDB(const ResourceKey& key);
 };
 
-void ResourceCollection::BSResource_EntryDBBase_CachedForEach_BGSBtoDB(const ResourceKey& aFunctor) {
+void BSResource_EntryDBBase::BSResource_EntryDBBase_CachedForEach_BGSBtoDB(const ResourceKey& aFunctor) {
     Resource* h = 0;
     LookupRequest request = {aFunctor, h};
     BSResource_REntryCache_ForEach_lambda_e8842704(&index, &request);
@@ -2970,9 +2970,9 @@ namespace ns_BSResource_EntryDBBase_CachedForEach_BGSBtrDB_OutputModelInfoFuncto
 
 struct Resource;
 struct ResourceKey;
-struct ResourceIndex { uint32_t readerState; };
-struct LookupRequest { const ResourceKey& key; Resource*& found; };
-struct DeferredQueue { uint32_t lock; Resource* first; Resource** tail; };
+struct ResourceIndex { uint32_t Value; };
+struct LookupRequest { const ResourceKey& aFunctor; Resource*& h; };
+struct DeferredQueue { uint32_t Lock; Resource* pHead; Resource** ppTail; };
 struct ResourceManager {
     uint8_t managerData[0x13700];
     DeferredQueue deferred[128];
@@ -2983,13 +2983,13 @@ void BSResource_REntryCache_ForEach_lambda_5daafa0c(ResourceIndex* index, Lookup
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(Resource* resource);
 void BSResource_EntryQueue_Push_BGSTerrainChunk(DeferredQueue* queue, Resource* resource);
 
-struct ResourceCollection {
+struct BSResource_EntryDBBase {
     uint8_t collectionData[0x80];
     ResourceIndex index;
     void BSResource_EntryDBBase_CachedForEach_BGSBtoDB(const ResourceKey& key);
 };
 
-void ResourceCollection::BSResource_EntryDBBase_CachedForEach_BGSBtoDB(const ResourceKey& aFunctor) {
+void BSResource_EntryDBBase::BSResource_EntryDBBase_CachedForEach_BGSBtoDB(const ResourceKey& aFunctor) {
     Resource* h = 0;
     LookupRequest request = {aFunctor, h};
     BSResource_REntryCache_ForEach_lambda_5daafa0c(&index, &request);
@@ -3011,9 +3011,9 @@ namespace ns_BSResource_EntryDBBase_CachedForEach_BGSBtrDB_SetMapModeFunctor {
 
 struct Resource;
 struct ResourceKey;
-struct ResourceIndex { uint32_t readerState; };
-struct LookupRequest { const ResourceKey& key; Resource*& found; };
-struct DeferredQueue { uint32_t lock; Resource* first; Resource** tail; };
+struct ResourceIndex { uint32_t Value; };
+struct LookupRequest { const ResourceKey& aFunctor; Resource*& h; };
+struct DeferredQueue { uint32_t Lock; Resource* pHead; Resource** ppTail; };
 struct ResourceManager {
     uint8_t managerData[0x13700];
     DeferredQueue deferred[128];
@@ -3024,13 +3024,13 @@ void BSResource_REntryCache_ForEach_lambda_c5b4623b(ResourceIndex* index, Lookup
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(Resource* resource);
 void BSResource_EntryQueue_Push_BGSTerrainChunk(DeferredQueue* queue, Resource* resource);
 
-struct ResourceCollection {
+struct BSResource_EntryDBBase {
     uint8_t collectionData[0x80];
     ResourceIndex index;
     void BSResource_EntryDBBase_CachedForEach_SetMapModeFunctor(const ResourceKey& key);
 };
 
-void ResourceCollection::BSResource_EntryDBBase_CachedForEach_SetMapModeFunctor(const ResourceKey& aFunctor) {
+void BSResource_EntryDBBase::BSResource_EntryDBBase_CachedForEach_SetMapModeFunctor(const ResourceKey& aFunctor) {
     Resource* h = 0;
     LookupRequest request = {aFunctor, h};
     BSResource_REntryCache_ForEach_lambda_c5b4623b(&index, &request);
@@ -3052,9 +3052,9 @@ namespace ns_BSResource_EntryDBBase_CachedForEach_BGSBtrDB_UpdateMultiBoundVisib
 
 struct Resource;
 struct ResourceKey;
-struct ResourceIndex { uint32_t readerState; };
-struct LookupRequest { const ResourceKey& key; Resource*& found; };
-struct DeferredQueue { uint32_t lock; Resource* first; Resource** tail; };
+struct ResourceIndex { uint32_t Value; };
+struct LookupRequest { const ResourceKey& aFunctor; Resource*& h; };
+struct DeferredQueue { uint32_t Lock; Resource* pHead; Resource** ppTail; };
 struct ResourceManager {
     uint8_t managerData[0x13700];
     DeferredQueue deferred[128];
@@ -3065,13 +3065,13 @@ void BSResource_REntryCache_ForEach_lambda_b7836572(ResourceIndex* index, Lookup
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(Resource* resource);
 void BSResource_EntryQueue_Push_BGSTerrainChunk(DeferredQueue* queue, Resource* resource);
 
-struct ResourceCollection {
+struct BSResource_EntryDBBase {
     uint8_t collectionData[0x80];
     ResourceIndex index;
     void BSResource_EntryDBBase_CachedForEach_BGSBtoDB(const ResourceKey& key);
 };
 
-void ResourceCollection::BSResource_EntryDBBase_CachedForEach_BGSBtoDB(const ResourceKey& aFunctor) {
+void BSResource_EntryDBBase::BSResource_EntryDBBase_CachedForEach_BGSBtoDB(const ResourceKey& aFunctor) {
     Resource* h = 0;
     LookupRequest request = {aFunctor, h};
     BSResource_REntryCache_ForEach_lambda_b7836572(&index, &request);
@@ -3093,20 +3093,20 @@ static __forceinline long Cas(volatile long* p, volatile long d, volatile long e
     return _InterlockedCompareExchange(p, d, e);
 }
 
-struct Lock;
+struct BSResource_REntryCache;
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-    void __fastcall BSResource_REntryCache_ForEachImpl_lambda_e8842704(Lock* self, void* arg);
+    void __fastcall BSResource_REntryCache_ForEachImpl_lambda_e8842704(BSResource_REntryCache* self, void* arg);
 }
 
-struct Lock {
-    VolInt lock;
+struct BSResource_REntryCache {
+    VolInt Ctrl;
 
     __forceinline void LockRead() {
         uint32_t spins = 0;
-        int32_t cur = lock.v & 0x7FFFFFFF;
-        long prev = Cas(&lock.v, cur + 1, cur);
+        int32_t cur = Ctrl.v & 0x7FFFFFFF;
+        long prev = Cas(&Ctrl.v, cur + 1, cur);
         while (prev != cur) {
             if (prev < 0) {
                 if (spins < 10000) {
@@ -3115,11 +3115,11 @@ struct Lock {
                 } else {
                     Sleep(1);
                 }
-                cur = lock.v & 0x7FFFFFFF;
+                cur = Ctrl.v & 0x7FFFFFFF;
             } else {
                 cur = prev & 0x7FFFFFFF;
             }
-            prev = Cas(&lock.v, cur + 1, cur);
+            prev = Cas(&Ctrl.v, cur + 1, cur);
         }
     }
 
@@ -3128,10 +3128,10 @@ struct Lock {
     void WithReadLock(void* arg);
 };
 
-void Lock::WithReadLock(void* arFunctor) {
+void BSResource_REntryCache::WithReadLock(void* arFunctor) {
     LockRead();
     BSResource_REntryCache_ForEachImpl_lambda_e8842704(this, arFunctor);
-    _InterlockedDecrement(&lock.v);
+    _InterlockedDecrement(&Ctrl.v);
 }
 }   // namespace ns_BSResource_REntryCache_ForEach_lambda_e8842704
 
@@ -3141,20 +3141,20 @@ static __forceinline long Cas(volatile long* p, volatile long d, volatile long e
     return _InterlockedCompareExchange(p, d, e);
 }
 
-struct Lock;
+struct BSResource_REntryCache;
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-    void __fastcall BSResource_REntryCache_ForEachImpl_lambda_2c828c22(Lock* self, void* arg);
+    void __fastcall BSResource_REntryCache_ForEachImpl_lambda_2c828c22(BSResource_REntryCache* self, void* arg);
 }
 
-struct Lock {
-    VolInt lock;
+struct BSResource_REntryCache {
+    VolInt Ctrl;
 
     __forceinline void LockRead() {
         uint32_t spins = 0;
-        int32_t cur = lock.v & 0x7FFFFFFF;
-        long prev = Cas(&lock.v, cur + 1, cur);
+        int32_t cur = Ctrl.v & 0x7FFFFFFF;
+        long prev = Cas(&Ctrl.v, cur + 1, cur);
         while (prev != cur) {
             if (prev < 0) {
                 if (spins < 10000) {
@@ -3163,11 +3163,11 @@ struct Lock {
                 } else {
                     Sleep(1);
                 }
-                cur = lock.v & 0x7FFFFFFF;
+                cur = Ctrl.v & 0x7FFFFFFF;
             } else {
                 cur = prev & 0x7FFFFFFF;
             }
-            prev = Cas(&lock.v, cur + 1, cur);
+            prev = Cas(&Ctrl.v, cur + 1, cur);
         }
     }
 
@@ -3176,10 +3176,10 @@ struct Lock {
     void WithReadLock(void* arg);
 };
 
-void Lock::WithReadLock(void* arFunctor) {
+void BSResource_REntryCache::WithReadLock(void* arFunctor) {
     LockRead();
     BSResource_REntryCache_ForEachImpl_lambda_2c828c22(this, arFunctor);
-    _InterlockedDecrement(&lock.v);
+    _InterlockedDecrement(&Ctrl.v);
 }
 }   // namespace ns_BSResource_REntryCache_ForEach_lambda_2c828c22
 
@@ -3189,20 +3189,20 @@ static __forceinline long Cas(volatile long* p, volatile long d, volatile long e
     return _InterlockedCompareExchange(p, d, e);
 }
 
-struct Lock;
+struct BSResource_REntryCache;
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-    void __fastcall BSResource_REntryCache_ForEachImpl_lambda_5daafa0c(Lock* self, void* arg);
+    void __fastcall BSResource_REntryCache_ForEachImpl_lambda_5daafa0c(BSResource_REntryCache* self, void* arg);
 }
 
-struct Lock {
-    VolInt lock;
+struct BSResource_REntryCache {
+    VolInt Ctrl;
 
     __forceinline void LockRead() {
         uint32_t spins = 0;
-        int32_t cur = lock.v & 0x7FFFFFFF;
-        long prev = Cas(&lock.v, cur + 1, cur);
+        int32_t cur = Ctrl.v & 0x7FFFFFFF;
+        long prev = Cas(&Ctrl.v, cur + 1, cur);
         while (prev != cur) {
             if (prev < 0) {
                 if (spins < 10000) {
@@ -3211,11 +3211,11 @@ struct Lock {
                 } else {
                     Sleep(1);
                 }
-                cur = lock.v & 0x7FFFFFFF;
+                cur = Ctrl.v & 0x7FFFFFFF;
             } else {
                 cur = prev & 0x7FFFFFFF;
             }
-            prev = Cas(&lock.v, cur + 1, cur);
+            prev = Cas(&Ctrl.v, cur + 1, cur);
         }
     }
 
@@ -3224,10 +3224,10 @@ struct Lock {
     void WithReadLock(void* arg);
 };
 
-void Lock::WithReadLock(void* arFunctor) {
+void BSResource_REntryCache::WithReadLock(void* arFunctor) {
     LockRead();
     BSResource_REntryCache_ForEachImpl_lambda_5daafa0c(this, arFunctor);
-    _InterlockedDecrement(&lock.v);
+    _InterlockedDecrement(&Ctrl.v);
 }
 }   // namespace ns_BSResource_REntryCache_ForEach_lambda_5daafa0c
 
@@ -3237,20 +3237,20 @@ static __forceinline long Cas(volatile long* p, volatile long d, volatile long e
     return _InterlockedCompareExchange(p, d, e);
 }
 
-struct Lock;
+struct BSResource_REntryCache;
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-    void __fastcall BSResource_REntryCache_ForEachImpl_lambda_b7836572(Lock* self, void* arg);
+    void __fastcall BSResource_REntryCache_ForEachImpl_lambda_b7836572(BSResource_REntryCache* self, void* arg);
 }
 
-struct Lock {
-    VolInt lock;
+struct BSResource_REntryCache {
+    VolInt Ctrl;
 
     __forceinline void LockRead() {
         uint32_t spins = 0;
-        int32_t cur = lock.v & 0x7FFFFFFF;
-        long prev = Cas(&lock.v, cur + 1, cur);
+        int32_t cur = Ctrl.v & 0x7FFFFFFF;
+        long prev = Cas(&Ctrl.v, cur + 1, cur);
         while (prev != cur) {
             if (prev < 0) {
                 if (spins < 10000) {
@@ -3259,11 +3259,11 @@ struct Lock {
                 } else {
                     Sleep(1);
                 }
-                cur = lock.v & 0x7FFFFFFF;
+                cur = Ctrl.v & 0x7FFFFFFF;
             } else {
                 cur = prev & 0x7FFFFFFF;
             }
-            prev = Cas(&lock.v, cur + 1, cur);
+            prev = Cas(&Ctrl.v, cur + 1, cur);
         }
     }
 
@@ -3272,10 +3272,10 @@ struct Lock {
     void WithReadLock(void* arg);
 };
 
-void Lock::WithReadLock(void* arFunctor) {
+void BSResource_REntryCache::WithReadLock(void* arFunctor) {
     LockRead();
     BSResource_REntryCache_ForEachImpl_lambda_b7836572(this, arFunctor);
-    _InterlockedDecrement(&lock.v);
+    _InterlockedDecrement(&Ctrl.v);
 }
 }   // namespace ns_BSResource_REntryCache_ForEach_lambda_b7836572
 
@@ -3285,20 +3285,20 @@ static __forceinline long Cas(volatile long* p, volatile long d, volatile long e
     return _InterlockedCompareExchange(p, d, e);
 }
 
-struct Lock;
+struct BSResource_REntryCache;
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-    void __fastcall BSResource_REntryCache_ForEachImpl_lambda_c5b4623b(Lock* self, void* arg);
+    void __fastcall BSResource_REntryCache_ForEachImpl_lambda_c5b4623b(BSResource_REntryCache* self, void* arg);
 }
 
-struct Lock {
-    VolInt lock;
+struct BSResource_REntryCache {
+    VolInt Ctrl;
 
     __forceinline void LockRead() {
         uint32_t spins = 0;
-        int32_t cur = lock.v & 0x7FFFFFFF;
-        long prev = Cas(&lock.v, cur + 1, cur);
+        int32_t cur = Ctrl.v & 0x7FFFFFFF;
+        long prev = Cas(&Ctrl.v, cur + 1, cur);
         while (prev != cur) {
             if (prev < 0) {
                 if (spins < 10000) {
@@ -3307,11 +3307,11 @@ struct Lock {
                 } else {
                     Sleep(1);
                 }
-                cur = lock.v & 0x7FFFFFFF;
+                cur = Ctrl.v & 0x7FFFFFFF;
             } else {
                 cur = prev & 0x7FFFFFFF;
             }
-            prev = Cas(&lock.v, cur + 1, cur);
+            prev = Cas(&Ctrl.v, cur + 1, cur);
         }
     }
 
@@ -3320,52 +3320,52 @@ struct Lock {
     void WithReadLock(void* arg);
 };
 
-void Lock::WithReadLock(void* arFunctor) {
+void BSResource_REntryCache::WithReadLock(void* arFunctor) {
     LockRead();
     BSResource_REntryCache_ForEachImpl_lambda_c5b4623b(this, arFunctor);
-    _InterlockedDecrement(&lock.v);
+    _InterlockedDecrement(&Ctrl.v);
 }
 }   // namespace ns_BSResource_REntryCache_ForEach_lambda_c5b4623b
 
 // @f4 0x1407bb4c0  bsresource/bsresourceentrycache.h:218
 namespace ns_BSResource_REntryCache_ForEachImpl_lambda_e8842704 {
 // An object whose flags word holds a reference count in the low bits and a state in bits 28-30.
-struct StatefulObject {
+struct BSResource_Entry {
     uint8_t unknown00[0xc];
-    volatile long flags;
+    volatile long Ctrl;
 };
 
-struct StatefulObjectArray {
+struct BSResource_REntryCache {
     uint64_t unknown00;
-    StatefulObject** data;
-    uint32_t size;
+    BSResource_Entry** ppTable;
+    uint32_t TableSize;
 };
 
-struct KeyedObject {
-    void* key;
+struct BGSTerrainNode {
+    void* pManager;
 };
 
-struct KeyedObjectHolder {
-    KeyedObject* object;
+struct BGSTerrainChunk {
+    BGSTerrainNode* pNode;
 };
 
 struct VisitSource {
     uint8_t unknown00[0x20];
-    KeyedObjectHolder* holder;
+    BGSTerrainChunk* Data;
 };
 
-struct VisitExtra {
-    VisitSource* source;
+struct BSResource_RHandleType {
+    VisitSource* pEntry;
 };
 
 struct KeyCounter {
-    void* key;
-    uint32_t count;
+    void* pManager;
+    uint32_t uiCount;
 };
 
 struct CountingVisitContext {
-    KeyCounter* counter;
-    VisitExtra* extra;
+    KeyCounter* aFunctor;
+    BSResource_RHandleType* h;
 };
 
 inline long AtomicCompareExchange(volatile long* dest, volatile long exchange, volatile long comparand)
@@ -3373,13 +3373,13 @@ inline long AtomicCompareExchange(volatile long* dest, volatile long exchange, v
     return _InterlockedCompareExchange(dest, exchange, comparand);
 }
 
-inline StatefulObject* TryAcquire(StatefulObject* object)
+inline BSResource_Entry* TryAcquire(BSResource_Entry* object)
 {
-    uint32_t flags = object->flags;
-    StatefulObject* acquired = nullptr;
+    uint32_t flags = object->Ctrl;
+    BSResource_Entry* acquired = nullptr;
     uint32_t state = flags & 0x70000000;
     while (state == 0x30000000 || state == 0x40000000) {
-        uint32_t previous = (uint32_t)AtomicCompareExchange(&object->flags, flags + 1, flags);
+        uint32_t previous = (uint32_t)AtomicCompareExchange(&object->Ctrl, flags + 1, flags);
         if (previous == flags)
             acquired = object;
         flags = previous;
@@ -3390,20 +3390,20 @@ inline StatefulObject* TryAcquire(StatefulObject* object)
     return acquired;
 }
 
-void BSResource_RHandleType_operator_assign_BGSTerrainChunk(VisitExtra* extra, StatefulObject* object);
-extern StatefulObject BSResource_REntryCache_deadbeef_BGSTerrainChunk;
+void BSResource_RHandleType_operator_assign_BGSTerrainChunk(BSResource_RHandleType* extra, BSResource_Entry* object);
+extern BSResource_Entry BSResource_REntryCache_deadbeef_BGSTerrainChunk;
 
 // src: reasoned name (acquires each loaded element, visits it, and counts the visits whose source object has the counter's key)
-void CountAcquiredStatefulObjects(StatefulObjectArray* objects, CountingVisitContext* arFunctor)
+void CountAcquiredStatefulObjects(BSResource_REntryCache* objects, CountingVisitContext* arFunctor)
 {
-    for (uint32_t ui = 0; ui < objects->size; ++ui) {
-        StatefulObject* object = objects->data[ui];
+    for (uint32_t ui = 0; ui < objects->TableSize; ++ui) {
+        BSResource_Entry* object = objects->ppTable[ui];
         if (object && object != &BSResource_REntryCache_deadbeef_BGSTerrainChunk && TryAcquire(object)) {
-            BSResource_RHandleType_operator_assign_BGSTerrainChunk(arFunctor->extra, objects->data[ui]);
-            KeyCounter* counter = arFunctor->counter;
-            KeyedObjectHolder* holder = arFunctor->extra->source->holder;
-            if (holder && holder->object && holder->object->key == counter->key)
-                ++counter->count;
+            BSResource_RHandleType_operator_assign_BGSTerrainChunk(arFunctor->h, objects->ppTable[ui]);
+            KeyCounter* counter = arFunctor->aFunctor;
+            BGSTerrainChunk* holder = arFunctor->h->pEntry->Data;
+            if (holder && holder->pNode && holder->pNode->pManager == counter->pManager)
+                ++counter->uiCount;
         }
     }
 }
@@ -3417,15 +3417,15 @@ struct StatefulObject {
     volatile long flags;
 };
 
-struct StatefulObjectArray {
+struct BSResource_REntryCache {
     uint64_t unknown00;
-    StatefulObject** data;
-    uint32_t size;
+    StatefulObject** ppTable;
+    uint32_t TableSize;
 };
 
 struct VisitContext {
-    void* target;
-    void* extra;
+    void* aFunctor;
+    void* h;
 };
 
 inline long AtomicCompareExchange(volatile long* dest, volatile long exchange, volatile long comparand)
@@ -3455,17 +3455,17 @@ uint32_t BGSBtrDB_AttachWaterFunctor_operator_call(void* target, StatefulObject*
 extern StatefulObject BSResource_REntryCache_deadbeef_BGSTerrainChunk;
 
 // src: reasoned name (acquires a reference on each loaded element via its state/refcount word, then hands it to the visitor pair until one returns non-1)
-void VisitAcquiredStatefulObjects(StatefulObjectArray* objects, VisitContext* arFunctor)
+void VisitAcquiredStatefulObjects(BSResource_REntryCache* objects, VisitContext* arFunctor)
 {
     uint32_t result = 1;
-    for (uint32_t ui = 0; ui < objects->size; ++ui) {
+    for (uint32_t ui = 0; ui < objects->TableSize; ++ui) {
         if (result != 1)
             break;
-        StatefulObject* object = objects->data[ui];
+        StatefulObject* object = objects->ppTable[ui];
         if (object && object != &BSResource_REntryCache_deadbeef_BGSTerrainChunk && TryAcquire(object)) {
-            StatefulObject* current = objects->data[ui];
-            BSResource_RHandleType_operator_assign_BGSTerrainChunk(arFunctor->extra, current);
-            result = BGSBtrDB_AttachWaterFunctor_operator_call(arFunctor->target, current, arFunctor->extra);
+            StatefulObject* current = objects->ppTable[ui];
+            BSResource_RHandleType_operator_assign_BGSTerrainChunk(arFunctor->h, current);
+            result = BGSBtrDB_AttachWaterFunctor_operator_call(arFunctor->aFunctor, current, arFunctor->h);
         }
     }
 }
@@ -3479,15 +3479,15 @@ struct StatefulObject {
     volatile long flags;
 };
 
-struct StatefulObjectArray {
+struct BSResource_REntryCache {
     uint64_t unknown00;
-    StatefulObject** data;
-    uint32_t size;
+    StatefulObject** ppTable;
+    uint32_t TableSize;
 };
 
 struct VisitContext {
-    void* target;
-    void* extra;
+    void* aFunctor;
+    void* h;
 };
 
 inline long AtomicCompareExchange(volatile long* dest, volatile long exchange, volatile long comparand)
@@ -3517,17 +3517,17 @@ uint32_t BGSBtrDB_OutputModelInfoFunctor_operator_call(void* target, StatefulObj
 extern StatefulObject BSResource_REntryCache_deadbeef_BGSTerrainChunk;
 
 // src: reasoned name (acquires a reference on each loaded element via its state/refcount word, then hands it to the visitor pair until one returns non-1)
-void VisitAcquiredStatefulObjects(StatefulObjectArray* objects, VisitContext* arFunctor)
+void VisitAcquiredStatefulObjects(BSResource_REntryCache* objects, VisitContext* arFunctor)
 {
     uint32_t result = 1;
-    for (uint32_t ui = 0; ui < objects->size; ++ui) {
+    for (uint32_t ui = 0; ui < objects->TableSize; ++ui) {
         if (result != 1)
             break;
-        StatefulObject* object = objects->data[ui];
+        StatefulObject* object = objects->ppTable[ui];
         if (object && object != &BSResource_REntryCache_deadbeef_BGSTerrainChunk && TryAcquire(object)) {
-            StatefulObject* current = objects->data[ui];
-            BSResource_RHandleType_operator_assign_BGSTerrainChunk(arFunctor->extra, current);
-            result = BGSBtrDB_OutputModelInfoFunctor_operator_call(arFunctor->target, current, arFunctor->extra);
+            StatefulObject* current = objects->ppTable[ui];
+            BSResource_RHandleType_operator_assign_BGSTerrainChunk(arFunctor->h, current);
+            result = BGSBtrDB_OutputModelInfoFunctor_operator_call(arFunctor->aFunctor, current, arFunctor->h);
         }
     }
 }
@@ -3541,15 +3541,15 @@ struct StatefulObject {
     volatile long flags;
 };
 
-struct StatefulObjectArray {
+struct BSResource_REntryCache {
     uint64_t unknown00;
-    StatefulObject** data;
-    uint32_t size;
+    StatefulObject** ppTable;
+    uint32_t TableSize;
 };
 
 struct VisitContext {
-    void* target;
-    void* extra;
+    void* aFunctor;
+    void* h;
 };
 
 inline long AtomicCompareExchange(volatile long* dest, volatile long exchange, volatile long comparand)
@@ -3579,17 +3579,17 @@ uint32_t BGSBtrDB_UpdateMultiBoundVisibilityFunctor_operator_call(void* target, 
 extern StatefulObject BSResource_REntryCache_deadbeef_BGSTerrainChunk;
 
 // src: reasoned name (acquires a reference on each loaded element via its state/refcount word, then hands it to the visitor pair until one returns non-1)
-void VisitAcquiredStatefulObjects(StatefulObjectArray* objects, VisitContext* arFunctor)
+void VisitAcquiredStatefulObjects(BSResource_REntryCache* objects, VisitContext* arFunctor)
 {
     uint32_t result = 1;
-    for (uint32_t ui = 0; ui < objects->size; ++ui) {
+    for (uint32_t ui = 0; ui < objects->TableSize; ++ui) {
         if (result != 1)
             break;
-        StatefulObject* object = objects->data[ui];
+        StatefulObject* object = objects->ppTable[ui];
         if (object && object != &BSResource_REntryCache_deadbeef_BGSTerrainChunk && TryAcquire(object)) {
-            StatefulObject* current = objects->data[ui];
-            BSResource_RHandleType_operator_assign_BGSTerrainChunk(arFunctor->extra, current);
-            result = BGSBtrDB_UpdateMultiBoundVisibilityFunctor_operator_call(arFunctor->target, current, arFunctor->extra);
+            StatefulObject* current = objects->ppTable[ui];
+            BSResource_RHandleType_operator_assign_BGSTerrainChunk(arFunctor->h, current);
+            result = BGSBtrDB_UpdateMultiBoundVisibilityFunctor_operator_call(arFunctor->aFunctor, current, arFunctor->h);
         }
     }
 }
@@ -3597,14 +3597,14 @@ void VisitAcquiredStatefulObjects(StatefulObjectArray* objects, VisitContext* ar
 
 // @f4 0x1407bb890  bsresource/bsresourceentrycache.h:218
 namespace ns_BSResource_REntryCache_ForEachImpl_lambda_c5b4623b {
-struct StreamedResource {
+struct BSResource_Entry {
     char pad00[0xc];
-    volatile uint32_t stateFlags;
+    volatile uint32_t Ctrl;
 };
 
 struct ResourceSlotTable {
     void* unk00;
-    StreamedResource** slots;
+    BSResource_Entry** slots;
     uint32_t slotCount;
 
     void CopyLoadedResources(ResourceSlotTable* target);
@@ -3615,20 +3615,20 @@ inline uint32_t AtomicCompareExchange(volatile uint32_t* dest, volatile uint32_t
     return _InterlockedCompareExchange((long*)dest, exchange, comparand);
 }
 
-extern StreamedResource BSResource_REntryCache_deadbeef_BGSTerrainChunk;
-extern void BSResource_RHandleType_operator_assign_BGSTerrainChunk(StreamedResource** dest, StreamedResource* resource);
+extern BSResource_Entry BSResource_REntryCache_deadbeef_BGSTerrainChunk;
+extern void BSResource_RHandleType_operator_assign_BGSTerrainChunk(BSResource_Entry** dest, BSResource_Entry* resource);
 
 // src: reasoned name
 void ResourceSlotTable::CopyLoadedResources(ResourceSlotTable* arFunctor)
 {
     for (uint32_t ui = 0; ui < slotCount; ++ui) {
-        StreamedResource* resource = slots[ui];
+        BSResource_Entry* resource = slots[ui];
         if (resource && resource != &BSResource_REntryCache_deadbeef_BGSTerrainChunk) {
-            StreamedResource* acquired = 0;
-            uint32_t flags = resource->stateFlags;
+            BSResource_Entry* acquired = 0;
+            uint32_t flags = resource->Ctrl;
             uint32_t state = flags & 0x70000000;
             while (state == 0x30000000 || state == 0x40000000) {
-                uint32_t prev = AtomicCompareExchange(&resource->stateFlags, flags + 1, flags);
+                uint32_t prev = AtomicCompareExchange(&resource->Ctrl, flags + 1, flags);
                 if (prev == flags)
                     acquired = resource;
                 flags = prev;
@@ -3677,54 +3677,54 @@ const uintptr_t* FindNextTreeNodeWithParentTagAt28(const uintptr_t* node) {
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_ae42f537 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-struct QueueNode {
+struct BSResource_Entry {
     uint8_t fields[0x18];
-    QueueNode* next;
+    BSResource_Entry* pNext;
 };
 
 struct Owner {
-    void* context;
+    void* __this;
 };
 
-struct QueueSlot {
-    uint32_t lock;
+struct BSResource_EntryQueue {
+    uint32_t Lock;
     uint32_t reserved;
-    QueueNode* head;
-    QueueNode** tail;
+    BSResource_Entry* pHead;
+    BSResource_Entry** ppTail;
 };
 
-struct SlotRing {
-    QueueSlot slots[128];
-    uint32_t cursor;
+struct BSResource_EntryBucketQueue {
+    BSResource_EntryQueue Buckets[128];
+    uint32_t uiStep;
 };
 
-void BSResource_EntryDBBase_ReleaseEntry_BGSBtrDB(void* context, QueueNode* node, uint32_t index);
+void BSResource_EntryDBBase_ReleaseEntry_BGSBtrDB(void* context, BSResource_Entry* node, uint32_t index);
 
-inline bool TakeHead(QueueSlot* slot, QueueNode*& taken)
+inline bool TakeHead(BSResource_EntryQueue* slot, BSResource_Entry*& taken)
 {
-    QueueNode* head = slot->head;
+    BSResource_Entry* head = slot->pHead;
     if (head == 0) {
         return false;
     }
     taken = head;
-    slot->head = head->next;
-    head->next = 0;
+    slot->pHead = head->pNext;
+    head->pNext = 0;
     return true;
 }
 
 // Takes the next slot of a ring and hands each queued node of that slot to a callback.
-void BSResource_EntryBucketQueue_Process_lambda_ae42f537(SlotRing* ring, Owner* aFunctor)
+void BSResource_EntryBucketQueue_Process_lambda_ae42f537(BSResource_EntryBucketQueue* ring, Owner* aFunctor)
 {
     uint32_t index;
     do {
-        index = ring->cursor;
-    } while (_InterlockedCompareExchange(&ring->cursor, (index + 1) & 0x7f, index) != static_cast<long>(index));
+        index = ring->uiStep;
+    } while (_InterlockedCompareExchange(&ring->uiStep, (index + 1) & 0x7f, index) != static_cast<long>(index));
 
-    QueueSlot* bucket = &ring->slots[index];
-    QueueNode* node = 0;
+    BSResource_EntryQueue* bucket = &ring->Buckets[index];
+    BSResource_Entry* node = 0;
     for (;;) {
         uint32_t spins = 0;
-        while (_InterlockedCompareExchange(&bucket->lock, 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&bucket->Lock, 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -3734,15 +3734,15 @@ void BSResource_EntryBucketQueue_Process_lambda_ae42f537(SlotRing* ring, Owner* 
         }
         _mm_mfence();
         bool found = TakeHead(bucket, node);
-        if (found && bucket->head == 0) {
-            bucket->tail = &bucket->head;
+        if (found && bucket->pHead == 0) {
+            bucket->ppTail = &bucket->pHead;
         }
         _mm_mfence();
-        _InterlockedExchange(&bucket->lock, 0);
+        _InterlockedExchange(&bucket->Lock, 0);
         if (!found) {
             return;
         }
-        BSResource_EntryDBBase_ReleaseEntry_BGSBtrDB(aFunctor->context, node, index);
+        BSResource_EntryDBBase_ReleaseEntry_BGSBtrDB(aFunctor->__this, node, index);
     }
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_ae42f537
@@ -4007,41 +4007,41 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BGSTerrainChunk_BGSBtrDB_512_RightL
 
 // @f4 0x1407bbfe0  bscore/bstintrusiverbtree.h:436
 struct TaggedTreeNode {
-    uintptr_t unknown00;
-    uintptr_t unknown08;
-    TaggedTreeNode* left;
-    TaggedTreeNode* right;
-    uintptr_t unknown20;
-    uintptr_t parentAndColor;
+    uintptr_t KeyHigh;
+    uintptr_t KeyLow;
+    TaggedTreeNode* pLeft;
+    TaggedTreeNode* pRight;
+    uintptr_t ppRoot;
+    uintptr_t ParentAndBlack;
 };
 
 // src: reasoned name from rotating the right child up while preserving the parent color bit.
 void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
 {
     const uintptr_t colorMask = 1;
-    TaggedTreeNode* pivot = node->right;
-    TaggedTreeNode* parent = reinterpret_cast<TaggedTreeNode*>(node->parentAndColor & ~colorMask);
-    TaggedTreeNode* middle = pivot->left;
+    TaggedTreeNode* pivot = node->pRight;
+    TaggedTreeNode* parent = reinterpret_cast<TaggedTreeNode*>(node->ParentAndBlack & ~colorMask);
+    TaggedTreeNode* middle = pivot->pLeft;
 
-    pivot->left = node;
-    node->parentAndColor &= colorMask;
-    node->parentAndColor |= reinterpret_cast<uintptr_t>(pivot);
-    node->right = middle;
+    pivot->pLeft = node;
+    node->ParentAndBlack &= colorMask;
+    node->ParentAndBlack |= reinterpret_cast<uintptr_t>(pivot);
+    node->pRight = middle;
     if (middle) {
-        middle->parentAndColor &= colorMask;
-        middle->parentAndColor |= reinterpret_cast<uintptr_t>(node);
+        middle->ParentAndBlack &= colorMask;
+        middle->ParentAndBlack |= reinterpret_cast<uintptr_t>(node);
     }
 
     if (!parent) {
         root = pivot;
-    } else if (parent->left == node) {
-        parent->left = pivot;
+    } else if (parent->pLeft == node) {
+        parent->pLeft = pivot;
     } else {
-        parent->right = pivot;
+        parent->pRight = pivot;
     }
 
-    pivot->parentAndColor &= colorMask;
-    pivot->parentAndColor |= reinterpret_cast<uintptr_t>(parent);
+    pivot->ParentAndBlack &= colorMask;
+    pivot->ParentAndBlack |= reinterpret_cast<uintptr_t>(parent);
 }
 
 // @f4 0x1407bc050  bscore/bstintrusiverbtree.h:436
@@ -4093,17 +4093,17 @@ struct StreamBase {
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct BSResource_Entry {
     char unknown000[0x10];
-    StreamBase* part;
+    StreamBase* pStream;
 
     void* BSResource_StreamRequestGetStreamKey_BGSTerrainChunk();
 };
 
 // The part's value, or null when there is no part.
-void* Owner::BSResource_StreamRequestGetStreamKey_BGSTerrainChunk()
+void* BSResource_Entry::BSResource_StreamRequestGetStreamKey_BGSTerrainChunk()
 {
-    return part ? part->DoGetKey() : 0;
+    return pStream ? pStream->DoGetKey() : 0;
 }
 }   // namespace ns_BSResource_StreamRequestGetStreamKey_BGSTerrainChunk
 
@@ -4255,15 +4255,15 @@ struct Streamer {
 };
 
 struct EntryDBBase {
-    void* p0;
-    uint32_t ui8;
-    uint8_t bC;
+    void* pRootLocation;
+    uint32_t ResourcePriorityBase;
+    uint8_t bAllowDeadLoadSkipping;
     uint8_t pad0d[0x73];
     REntryCache kCache;
     uint8_t padA8[0x58];
-    Streamer kStreamer;
-    Queue aQueues[128];
-    uint32_t uiCur;
+    Streamer EStreamer;
+    Queue ReleaseQueue_Buckets[128];
+    uint32_t ReleaseQueue_uiStep;
 
     EntryDBBase();
 };
@@ -4271,7 +4271,7 @@ struct EntryDBBase {
 // Initializes the resource entry database, hash table, streamer, and release queues.
 // src: PC_PDB_2019 0x1407bc270
 EntryDBBase::EntryDBBase()
-    : p0(0), ui8(8), bC(0), uiCur(0)
+    : pRootLocation(0), ResourcePriorityBase(8), bAllowDeadLoadSkipping(0), ReleaseQueue_uiStep(0)
 {
 }
 
@@ -4289,11 +4289,11 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_BGSTerrainChunk(void* apThis)
 
 // @f4 0x1407bc390  bscore/bstlocklessqueue.h:386
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BGSTerrainChunk {
-struct Entry {
-    int64_t f00;
-    int64_t f08;
+struct BSResource_StreamerTraits_StreamRequest {
+    int64_t KeyHigh;
+    int64_t KeyLow;
     uint64_t f10[6];
-    Entry() : f00(-1), f08(-1) {
+    BSResource_StreamerTraits_StreamRequest() : KeyHigh(-1), KeyLow(-1) {
         f10[0] = 0;
         f10[1] = 0;
         f10[2] = 0;
@@ -4303,21 +4303,21 @@ struct Entry {
     }
 };
 
-extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BGSTerrainChunk(Ring* r, Entry* e);
+extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BGSTerrainChunk(Ring* r, BSResource_StreamerTraits_StreamRequest* e);
 
-struct LockFreeEntryMap {
-    Entry entries[512];
-    Ring ring1;
-    Ring ring2;
+struct BSTLocklessQueue_ObjQueueBase {
+    BSResource_StreamerTraits_StreamRequest ObjectA[512];
+    Ring Queued;
+    Ring Free;
 
-    LockFreeEntryMap();
+    BSTLocklessQueue_ObjQueueBase();
 };
 
 // Initializes the lock-free entry map and enqueues all 512 free entries.
 // src: reasoned name
-LockFreeEntryMap::LockFreeEntryMap() {
+BSTLocklessQueue_ObjQueueBase::BSTLocklessQueue_ObjQueueBase() {
     for (int i = 0; i < 512; ++i) {
-        BSTLocklessQueue_PtrMultiProdCons_Add_BGSTerrainChunk(&ring2, &entries[i]);
+        BSTLocklessQueue_PtrMultiProdCons_Add_BGSTerrainChunk(&Free, &ObjectA[i]);
     }
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BGSTerrainChunk
@@ -4325,14 +4325,14 @@ LockFreeEntryMap::LockFreeEntryMap() {
 // @f4 0x1407bc570  bscore/bstlocklessqueue.h:193
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
-    char data[0x2000];
-    uint32_t count2000;
+    char QueueA[0x2000];
+    uint32_t uiQueueStart;
     char unknown2004[0x7c];
-    uint32_t count2080;
+    uint32_t uiQueueFetched;
     char unknown2084[0x7c];
-    uint32_t count2100;
+    uint32_t uiQueueEnd;
     char unknown2104[0x7c];
-    uint32_t count2180;
+    uint32_t uiQueueAlloced;
 
     Buffers* BSTLocklessQueue_PtrMultiProdCons_ctor_BGSTerrainChunk();
 };
@@ -4340,11 +4340,11 @@ struct Buffers {
 // Starts with a cleared buffer and every counter at zero.
 Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_BGSTerrainChunk()
 {
-    memset(data, 0, sizeof(data));
-    count2000 = 0;
-    count2100 = 0;
-    count2080 = 0;
-    count2180 = 0;
+    memset(QueueA, 0, sizeof(QueueA));
+    uiQueueStart = 0;
+    uiQueueEnd = 0;
+    uiQueueFetched = 0;
+    uiQueueAlloced = 0;
     return this;
 }
 
@@ -4358,33 +4358,33 @@ struct CounterInit {
     CounterInit(uint32_t v) : value(v) {}
 };
 // A counter shared between threads.  src: reasoned name
-struct Counter {
-    volatile uint32_t value;
-    Counter(const CounterInit& init) : value(init.value) {}
+struct BSTAtomicValue_unsigned_int {
+    volatile uint32_t Value;
+    BSTAtomicValue_unsigned_int(const CounterInit& init) : Value(init.value) {}
 };
 // A table of 0x40 eight-byte slots.  src: reasoned name
-struct SlotTable {
-    Counter counter;
-    void** slots;
-    uint32_t capacity;
-    uint32_t unknown014;
-    uint32_t count;
-    uint32_t growBy;
-    uint32_t unknown020;
+struct BSResource_REntryCache {
+    BSTAtomicValue_unsigned_int Ctrl;
+    void** ppTable;
+    uint32_t TableSize;
+    uint32_t TombstoneCount;
+    uint32_t Active;
+    uint32_t MaxActive;
+    uint32_t Misses;
 
-    SlotTable();
+    BSResource_REntryCache();
 };
 
-SlotTable::SlotTable()
-    : counter(CounterInit(0))
+BSResource_REntryCache::BSResource_REntryCache()
+    : Ctrl(CounterInit(0))
 {
-    slots = (void**)BSResource_DAP_Allocate(0x200);
-    capacity = 0x40;
-    unknown014 = 0;
-    count = 0;
-    growBy = 0x10;
-    unknown020 = 0;
-    memset(slots, 0, 0x200);
+    ppTable = (void**)BSResource_DAP_Allocate(0x200);
+    TableSize = 0x40;
+    TombstoneCount = 0;
+    Active = 0;
+    MaxActive = 0x10;
+    Misses = 0;
+    memset(ppTable, 0, 0x200);
 }
 }   // namespace ns_BSResource_REntryCache_ctor_BGSTerrainChunk
 
@@ -4459,37 +4459,37 @@ namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSBtrDB_ArgsType {
 extern "C" void* BSFixedString_ctor_2(void* destination, const void* source);
 
 struct ArgsType {
-    void* first;         // +0x00
-    uint32_t field08;    // +0x08
-    uint32_t field0C;    // +0x0c
-    void* ownedA;        // +0x10  transferred and cleared in the source
-    void* ownedB;        // +0x18  transferred and cleared in the source
+    void* pNode;         // +0x00
+    uint32_t iCellX;    // +0x08
+    uint32_t iCellY;    // +0x0c
+    void* Diffuse;        // +0x10  transferred and cleared in the source
+    void* Normal;        // +0x18  transferred and cleared in the source
 };
 
-struct TargetRecord {
-    void* first;         // +0x00
-    uint32_t field08;    // +0x08
-    uint32_t field0C;    // +0x0c
-    void* ownedA;        // +0x10
-    void* ownedB;        // +0x18
-    void* handle;        // +0x20  filled by the handle-copy call
+struct BSResource_EntryDBTraits_CArgs {
+    void* UserArgs_pNode;         // +0x00
+    uint32_t UserArgs_iCellX;    // +0x08
+    uint32_t UserArgs_iCellY;    // +0x0c
+    void* UserArgs_Diffuse;        // +0x10
+    void* UserArgs_Normal;        // +0x18
+    void* NameText;        // +0x20  filled by the handle-copy call
 };
 
-TargetRecord* BSResource_EntryDBTraits_CArgs_ctor_BGSBtrDB_ArgsType(TargetRecord* self, const void* aNameText, ArgsType* arUserArgs)
+BSResource_EntryDBTraits_CArgs* BSResource_EntryDBTraits_CArgs_ctor_BGSBtrDB_ArgsType(BSResource_EntryDBTraits_CArgs* self, const void* aNameText, ArgsType* arUserArgs)
 {
-    self->first = arUserArgs->first;
-    self->field08 = arUserArgs->field08;
-    self->field0C = arUserArgs->field0C;
+    self->UserArgs_pNode = arUserArgs->pNode;
+    self->UserArgs_iCellX = arUserArgs->iCellX;
+    self->UserArgs_iCellY = arUserArgs->iCellY;
 
-    void* a = arUserArgs->ownedA;
-    arUserArgs->ownedA = nullptr;
-    self->ownedA = a;
+    void* a = arUserArgs->Diffuse;
+    arUserArgs->Diffuse = nullptr;
+    self->UserArgs_Diffuse = a;
 
-    void* b = arUserArgs->ownedB;
-    arUserArgs->ownedB = nullptr;
-    self->ownedB = b;
+    void* b = arUserArgs->Normal;
+    arUserArgs->Normal = nullptr;
+    self->UserArgs_Normal = b;
 
-    BSFixedString_ctor_2(&self->handle, aNameText);
+    BSFixedString_ctor_2(&self->NameText, aNameText);
     return self;
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSBtrDB_ArgsType
@@ -4529,26 +4529,26 @@ CArgs* BSResource_EntryDBTraits_CArgs_ctor_BGSBtrDB_BGSTerrainChunk(CArgs* self,
 
 // @f4 0x1407bc7f0  bsresource/BSResourceEntryDB.h:432
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSBtrDB_BGSTerrainChunk_2 {
-struct Object;
+struct BSResource_EntryDBTraits_CArgs;
 
-struct Object
+struct BSResource_EntryDBTraits_CArgs
 {
-	unsigned __int64 u0;
+	unsigned __int64 UserArgs_pNode;
 	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	Member20_Object k20;
+	unsigned __int64 UserArgs_Diffuse;
+	unsigned __int64 UserArgs_Normal;
+	Member20_Object NameText;
 };
 
 void BSFixedString_ctor(void*);
 
-Object* BSResource_EntryDBTraits_CArgs_ctor_BGSBtrDB_BGSTerrainChunk_2(Object* apThis)
+BSResource_EntryDBTraits_CArgs* BSResource_EntryDBTraits_CArgs_ctor_BGSBtrDB_BGSTerrainChunk_2(BSResource_EntryDBTraits_CArgs* apThis)
 {
-	apThis->u0 = 0;
+	apThis->UserArgs_pNode = 0;
 	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	BSFixedString_ctor(&apThis->k20);
+	apThis->UserArgs_Diffuse = 0;
+	apThis->UserArgs_Normal = 0;
+	BSFixedString_ctor(&apThis->NameText);
 	return apThis;
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSBtrDB_BGSTerrainChunk_2
@@ -4556,65 +4556,65 @@ Object* BSResource_EntryDBTraits_CArgs_ctor_BGSBtrDB_BGSTerrainChunk_2(Object* a
 // @f4 0x1407bc8d0  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_BGSTerrainChunk {
 // One block of the arena: 128 slots, then the link to the next block.
-struct ArenaPage
+struct BSTObjectArena_Page
 {
-    void* slots[128];
-    ArenaPage* next;
+    void* cBuffer[128];
+    BSTObjectArena_Page* pNext;
 };
 
-struct ObjectArena
+struct BSTObjectArena
 {
-    void* unknown00;
-    ArenaPage* head;        // 08: oldest block
-    ArenaPage** tailLink;   // 10
-    ArenaPage* current;     // 18: block being filled
-    ArenaPage* freePages;   // 20
-    void** writePos;        // 28
-    void** readPos;         // 30
-    uint32_t count;         // 38
+    void* pScrapHeap;
+    BSTObjectArena_Page* pHead;        // 08: oldest block
+    BSTObjectArena_Page** ppTail;   // 10
+    BSTObjectArena_Page* pCurr;     // 18: block being filled
+    BSTObjectArena_Page* pAvail;   // 20
+    void** pCurrAddPos;        // 28
+    void** pCurrHeadPos;         // 30
+    uint32_t Size;         // 38
 };
 
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
-void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* arena, BSTObjectArena_Page* page);
+void BSTObjectArenaScrapAllocBase_dtor(BSTObjectArena* arena);
 
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
+inline void ReleaseHead(BSTObjectArena* arena, BSTObjectArena_Page* page, BSTObjectArena_Page* next)
 {
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
+    if (page == arena->pCurr) {
+        arena->pCurrAddPos = 0;
+        arena->pCurrHeadPos = 0;
+        arena->ppTail = &arena->pHead;
+        arena->pCurr = 0;
     } else {
-        arena->readPos = next->slots;
+        arena->pCurrHeadPos = next->cBuffer;
     }
     BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    arena->head = next;
+    arena->pHead = next;
 }
 
 // Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_dtor_BGSTerrainChunk(ObjectArena* arena)
+void BSTObjectArena_dtor_BGSTerrainChunk(BSTObjectArena* arena)
 {
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 128) {
-            ArenaPage* next = page->next;
+    while (arena->Size) {
+        BSTObjectArena_Page* page = arena->pHead;
+        ++arena->pCurrHeadPos;
+        if (arena->pCurrHeadPos >= page->cBuffer + 128) {
+            BSTObjectArena_Page* next = page->pNext;
             ReleaseHead(arena, page, next);
         }
-        --arena->count;
+        --arena->Size;
     }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next);
+    while (arena->pHead) {
+        BSTObjectArena_Page* next = arena->pHead->pNext;
+        ReleaseHead(arena, arena->pHead, next);
     }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
-    while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
+    arena->pCurr = 0;
+    arena->pCurrAddPos = 0;
+    arena->pCurrHeadPos = 0;
+    arena->ppTail = &arena->pHead;
+    while (arena->pAvail) {
+        BSTObjectArena_Page* next = arena->pAvail->pNext;
+        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
+        arena->pAvail = next;
     }
     BSTObjectArenaScrapAllocBase_dtor(arena);
 }
@@ -4665,13 +4665,13 @@ extern "C" void BGSBtrDB_DBTraits_ArgsType_dtor(void* self);
 extern "C" void BSResource_REntryCache_Clear_BGSTerrainChunk(void* self);
 extern "C" void BSResource_DAP_Deallocate(void* self);
 
-struct Cls {
+struct BSResource_EntryDBBase {
     uint8_t unk00[0x80];
     uint8_t unk80[8];
-    void* unk88;
+    void* ECache_ppTable;
 };
 
-extern "C" void BSResource_EntryDBBase_dtor_BGSBtrDB(Cls* self)
+extern "C" void BSResource_EntryDBBase_dtor_BGSBtrDB(BSResource_EntryDBBase* self)
 {
     uint8_t* rbx = reinterpret_cast<uint8_t*>(self) + 0x13500;
     int edi = 0x1ff;
@@ -4682,26 +4682,26 @@ extern "C" void BSResource_EntryDBBase_dtor_BGSBtrDB(Cls* self)
         --edi;
     } while (edi >= 0);
     BSResource_REntryCache_Clear_BGSTerrainChunk(reinterpret_cast<uint8_t*>(self) + 0x80);
-    void* rcx = self->unk88;
+    void* rcx = self->ECache_ppTable;
     BSResource_DAP_Deallocate(rcx);
 }
 }   // namespace ns_BSResource_EntryDBBase_dtor_BGSBtrDB
 
 // @f4 0x1407bcba0  bsresource/bsresourceentrycache.h:346
 namespace ns_BSResource_REntryCache_dtor_BGSTerrainChunk {
-class NiAVObject {
+class BSResource_REntryCache {
 public:
     uint8_t pad0[0x8];
-    void* unk8;
+    void* ppTable;
 };
 
-void BSResource_REntryCache_Clear_BGSTerrainChunk(NiAVObject* object);
+void BSResource_REntryCache_Clear_BGSTerrainChunk(BSResource_REntryCache* object);
 void BSResource_DAP_Deallocate(void* unk8);
 
-void BSResource_REntryCache_dtor_BGSTerrainChunk(NiAVObject* object)
+void BSResource_REntryCache_dtor_BGSTerrainChunk(BSResource_REntryCache* object)
 {
     BSResource_REntryCache_Clear_BGSTerrainChunk(object);
-    BSResource_DAP_Deallocate(object->unk8);
+    BSResource_DAP_Deallocate(object->ppTable);
 }
 }   // namespace ns_BSResource_REntryCache_dtor_BGSTerrainChunk
 
@@ -4737,13 +4737,13 @@ struct EntryDBMgr {
 
 extern "C" EntryDBMgr* BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
 
-struct RHandle {
+struct BSResource_RHandleType {
     EntryNode* pEntry;
-    ~RHandle();
+    ~BSResource_RHandleType();
 };
 
 // src: PC_PDB_2019 0x1407bcbc0
-RHandle::~RHandle() {
+BSResource_RHandleType::~BSResource_RHandleType() {
     EntryNode* entry = pEntry;
     if (entry) {
         EntryDBMgr* db = BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
@@ -4796,26 +4796,26 @@ void BSResource_EntryDBTraits_CArgs_dtor_BGSBtrDB(Object* obj)
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSLightingShaderProperty_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -4939,88 +4939,88 @@ RHandleType<
 // @f4 0x1407bce30  bsresource/BSResourceEntryDB.h:444
 namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_BGSBtrDB {
 struct Arg1;
-struct Object;
+struct BSResource_EntryDBTraits_CArgs;
 
 struct Member10_Arg1
 {
-	char data[0x8];
+	char pEntry[0x8];
 };
 
 struct Member18_Arg1
 {
-	char data[0x8];
+	char pEntry[0x8];
 };
 
 struct Member20_Arg1
 {
-	char data[0x8];
+	char pData[0x8];
 };
 
 struct Arg1
 {
-	unsigned __int64 u0;
-	unsigned int u8;
-	unsigned int uc;
-	Member10_Arg1 k10;
-	Member18_Arg1 k18;
-	Member20_Arg1 k20;
+	unsigned __int64 UserArgs_pNode;
+	unsigned int UserArgs_iCellX;
+	unsigned int UserArgs_iCellY;
+	Member10_Arg1 UserArgs_Diffuse;
+	Member18_Arg1 UserArgs_Normal;
+	Member20_Arg1 NameText;
 };
 
-struct Object
+struct BSResource_EntryDBTraits_CArgs
 {
-	unsigned __int64 u0;
-	unsigned int u8;
-	unsigned int uc;
-	Member10_Object k10;
-	Member18_Object k18;
-	Member20_Object k20;
+	unsigned __int64 UserArgs_pNode;
+	unsigned int UserArgs_iCellX;
+	unsigned int UserArgs_iCellY;
+	Member10_Object UserArgs_Diffuse;
+	Member18_Object UserArgs_Normal;
+	Member20_Object NameText;
 };
 
 void BSResource_RHandleType_operator_assign_NiPointer_BGSDistantObjectBlock(void*, void*);
 void BSFixedString_operator_assign(void*, void*);
 
-Object* BSResource_EntryDBTraits_CArgs_operator_assign_BGSBtrDB(Object* apThis, Arg1* arRhs)
+BSResource_EntryDBTraits_CArgs* BSResource_EntryDBTraits_CArgs_operator_assign_BGSBtrDB(BSResource_EntryDBTraits_CArgs* apThis, Arg1* arRhs)
 {
-	apThis->u0 = arRhs->u0;
-	apThis->u8 = arRhs->u8;
-	apThis->uc = arRhs->uc;
-	BSResource_RHandleType_operator_assign_NiPointer_BGSDistantObjectBlock(&apThis->k10, &arRhs->k10);
-	BSResource_RHandleType_operator_assign_NiPointer_BGSDistantObjectBlock(&apThis->k18, &arRhs->k18);
-	BSFixedString_operator_assign(&apThis->k20, &arRhs->k20);
+	apThis->UserArgs_pNode = arRhs->UserArgs_pNode;
+	apThis->UserArgs_iCellX = arRhs->UserArgs_iCellX;
+	apThis->UserArgs_iCellY = arRhs->UserArgs_iCellY;
+	BSResource_RHandleType_operator_assign_NiPointer_BGSDistantObjectBlock(&apThis->UserArgs_Diffuse, &arRhs->UserArgs_Diffuse);
+	BSResource_RHandleType_operator_assign_NiPointer_BGSDistantObjectBlock(&apThis->UserArgs_Normal, &arRhs->UserArgs_Normal);
+	BSFixedString_operator_assign(&apThis->NameText, &arRhs->NameText);
 	return apThis;
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_BGSBtrDB
 
 // @f4 0x1407bd010  shared/distantterrain/BGSTerrainChunk.cpp:235
 namespace ns_BGSBtrDB_AttachWaterFunctor_operator_call {
-struct Object;
-struct Object2;
-struct Object3;
+struct BSResource_RHandleType;
+struct BSResource_Entry;
+struct BGSTerrainChunk;
 struct AttachWaterFunctor;
-struct Object5;
+struct BSMultiBoundNode;
 struct NiObject;
-struct Object7;
-struct Object8;
+struct BGSTerrainNode;
+struct BGSTerrainManager;
 
-struct Object
+struct BSResource_RHandleType
 {
-    Object2* m0;
+    BSResource_Entry* pEntry;
 };
 
-struct Object2
+struct BSResource_Entry
 {
     uint8_t pad0[0x20];
-    Object3* m20;
+    BGSTerrainChunk* Data;
 };
 
-struct Object3
+struct BGSTerrainChunk
 {
-    Object7* m0;
+    BGSTerrainNode* pNode;
     uint8_t pad8[0x8];
-    Object5* m10;
+    BSMultiBoundNode* spWaterNode;
     uint8_t pad18[0x9];
-    unsigned char m21;
-    unsigned char m22;
+    unsigned char bAttached;
+    unsigned char bWaterAttached;
 };
 
 struct AttachWaterFunctor
@@ -5028,12 +5028,12 @@ struct AttachWaterFunctor
     unsigned char bAttach;
 };
 
-struct Object5
+struct BSMultiBoundNode
 {
     uint8_t pad0[0x128];
-    void* m128;
+    void* m_kChildren_m_pBase;
     uint8_t pad130[0x4];
-    unsigned short m134;
+    unsigned short m_kChildren_m_usESize;
 };
 
 struct NiObject
@@ -5051,24 +5051,24 @@ struct NiObject
     virtual void* IsTriShape();
 };
 
-struct Object7
+struct BGSTerrainNode
 {
-    Object8* m0;
+    BGSTerrainManager* pManager;
 };
 
-struct Object8
+struct BGSTerrainManager
 {
     uint8_t pad0[0x8];
-    void* m8;
+    void* pWorld;
 };
 
-struct StackObj30
+struct NiUpdateData
 {
-    int m0;
+    int fTime;
     uint8_t pad4[0x4];
-    void* m8;
+    void* pCamera;
     void* m10;
-    int m18;
+    int FadeNodeDepth;
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
@@ -5077,26 +5077,26 @@ void* TESWaterSystem_AddLODWater(void*, void*, void*, void*, void*, unsigned cha
 void* TESWaterSystem_RemoveLODWater(void*, void*, void*, void*);
 void* NiAVObject_Update(void*, void*);
 
-int BGSBtrDB_AttachWaterFunctor_operator_call(AttachWaterFunctor* apThis, void* __formal, Object* aHandle)
+int BGSBtrDB_AttachWaterFunctor_operator_call(AttachWaterFunctor* apThis, void* __formal, BSResource_RHandleType* aHandle)
 {
-    Object3* value11 = aHandle->m0->m20;
+    BGSTerrainChunk* value11 = aHandle->pEntry->Data;
     if (value11 != 0)
     {
-        Object5* value3 = value11->m10;
-        if (((value3 != 0 && value11->m22 != apThis->bAttach) && value11->m21 != 0) && value3->m134 != 0)
+        BSMultiBoundNode* value3 = value11->spWaterNode;
+        if (((value3 != 0 && value11->bWaterAttached != apThis->bAttach) && value11->bAttached != 0) && value3->m_kChildren_m_usESize != 0)
         {
-            StackObj30 upd;
-            for (unsigned int i = 0; i < (unsigned int)value3->m134; i++)
+            NiUpdateData upd;
+            for (unsigned int i = 0; i < (unsigned int)value3->m_kChildren_m_usESize; i++)
             {
-                NiObject* sub = (NiObject*)(((void**)value3->m128)[i]);
+                NiObject* sub = (NiObject*)(((void**)value3->m_kChildren_m_pBase)[i]);
                 void* result = sub->IsTriShape();
                 if (apThis->bAttach != 0)
                 {
-                    TESWaterSystem_AddLODWater(BSTSingletonSDMBase_pinstanceS_TESWaterSystem, result, value11->m0->m0->m8, BGSTerrainManager_spWaterNode, value3, 1);
-                    upd.m0 = 0;
-                    upd.m8 = 0;
+                    TESWaterSystem_AddLODWater(BSTSingletonSDMBase_pinstanceS_TESWaterSystem, result, value11->pNode->pManager->pWorld, BGSTerrainManager_spWaterNode, value3, 1);
+                    upd.fTime = 0;
+                    upd.pCamera = 0;
                     upd.m10 = 0;
-                    upd.m18 = 0;
+                    upd.FadeNodeDepth = 0;
                     NiAVObject_Update(BGSTerrainManager_spWaterNode, &upd);
                 }
                 else
@@ -5104,7 +5104,7 @@ int BGSBtrDB_AttachWaterFunctor_operator_call(AttachWaterFunctor* apThis, void* 
                     TESWaterSystem_RemoveLODWater(BSTSingletonSDMBase_pinstanceS_TESWaterSystem, result, BGSTerrainManager_spWaterNode, value3);
                 }
             }
-            (&value11->m22)[0] = apThis->bAttach;
+            (&value11->bWaterAttached)[0] = apThis->bAttach;
         }
     }
     return BSContainer::Continue;
@@ -5122,22 +5122,22 @@ struct Node
 {
     virtual void Dummy00();
     virtual void DeleteThis();             // slot 1
-    uint32_t refCount;                      // 0x08
+    uint32_t m_uiRefCount;                      // 0x08
     char pad0c[4];
     char name[0x5c];                    // 0x10
-    float value;                        // 0x6c
+    float m_kLocal_m_fScale;                        // 0x6c
 };
 
-struct Inner
+struct BGSTerrainChunk
 {
     char pad00[0x18];
-    Node* node;               // 0x18
+    Node* spNode;               // 0x18
 };
 
 struct Outer
 {
     char pad00[0x20];
-    Inner* inner;             // 0x20
+    BGSTerrainChunk* Data;             // 0x20
 };
 
 
@@ -5145,28 +5145,28 @@ const char* BSFixedString_QString(const void* name);
 void NiBinaryStream_PutS(void* target, void* text);
 
 
-struct Logger2
+struct BGSBtrDB_OutputModelInfoFunctor
 {
-    void* target;                       // 0x00
-    char text[0x184];                   // 0x08
-    uint32_t threshold;                 // 0x18c
+    void* pStream;                       // 0x00
+    char cTextLine[0x184];                   // 0x08
+    uint32_t uiMinReferences;                 // 0x18c
 
     int BGSBtrDB_OutputModelInfoFunctor_operator_call(void* unused, Outer** pOuter);
 };
 
-int Logger2::BGSBtrDB_OutputModelInfoFunctor_operator_call(void* unused, Outer** aHandle)
+int BGSBtrDB_OutputModelInfoFunctor::BGSBtrDB_OutputModelInfoFunctor_operator_call(void* unused, Outer** aHandle)
 {
-    Node* node = (*aHandle)->inner->node;
+    Node* node = (*aHandle)->Data->spNode;
     if (node)
-        _InterlockedIncrement((long*)&node->refCount);
-    if ((uint32_t)node->refCount > threshold)
+        _InterlockedIncrement((long*)&node->m_uiRefCount);
+    if ((uint32_t)node->m_uiRefCount > uiMinReferences)
     {
         const char* name = BSFixedString_QString(node->name);
-        FormatTextBuffer(text, 0x184, "\t%4u\t%s\t%.02f\r\n", node->refCount, name ? name : "unnamed node", (double)node->value);
-        if (target)
-            NiBinaryStream_PutS(target, text);
+        FormatTextBuffer(cTextLine, 0x184, "\t%4u\t%s\t%.02f\r\n", node->m_uiRefCount, name ? name : "unnamed node", (double)node->m_kLocal_m_fScale);
+        if (pStream)
+            NiBinaryStream_PutS(pStream, cTextLine);
     }
-    if (AtomicDecrement((long*)&node->refCount) == 0)
+    if (AtomicDecrement((long*)&node->m_uiRefCount) == 0)
         node->DeleteThis();
     return BSContainer::Continue;
 }
@@ -5185,22 +5185,22 @@ struct NiPoint3 {
 
 // What the refresh visitor captures: the shader data and the object whose position (+0xA0) is used.
 struct GeometryRefreshCapture {
-    void* shader;    // 00
-    char* object;    // 08
+    void* kCullProc;    // 00
+    char* pCamera;    // 08
 };
 
 // A node with two geometry pieces (+0x10 and +0x18) and the object that decides whether they show (+0x00).
-struct GeometryRefreshNode {
-    void* owner;      // 00
+struct BGSTerrainChunk {
+    void* pNode;      // 00
     char unk08[0x08]; // 08
-    char* second;     // 10
-    char* first;      // 18
+    char* spWaterNode;     // 10
+    char* spNode;      // 18
 };
 
 // The item being visited: its node at +0x20.
 struct GeometryRefreshItem {
     char unk00[0x20];             // 00
-    GeometryRefreshNode* node;    // 20
+    BGSTerrainChunk* Data;    // 20
 };
 
 extern void* BSShaderManager_St;  // the shader manager
@@ -5220,19 +5220,19 @@ inline void GeometryRefreshSetState(char* geometry, uint32_t state)
 // captured object's position; otherwise marks each piece hidden (state 2). Keeps visiting.
 uint32_t BGSBtrDB_UpdateMultiBoundVisibilityFunctor_operator_call(GeometryRefreshCapture* capture, void* unused, GeometryRefreshItem** aHandle)
 {
-    NiPoint3 viewPoint(*reinterpret_cast<NiPoint3*>(capture->object + 0xA0));
-    GeometryRefreshNode* pchunk = (*aHandle)->node;
+    NiPoint3 viewPoint(*reinterpret_cast<NiPoint3*>(capture->pCamera + 0xA0));
+    BGSTerrainChunk* pchunk = (*aHandle)->Data;
     if (pchunk) {
-        char* first = pchunk->first;
-        char* second = pchunk->second;
-        if (BGSTerrainNode_CheckNodeIntersectsViewFrustum2D(pchunk->owner)) {
+        char* first = pchunk->spNode;
+        char* second = pchunk->spWaterNode;
+        if (BGSTerrainNode_CheckNodeIntersectsViewFrustum2D(pchunk->pNode)) {
             if (first) {
                 GeometryRefreshSetState(first, 0);
-                ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundNode(BSShaderManager_St, first, &viewPoint, capture->shader);
+                ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundNode(BSShaderManager_St, first, &viewPoint, capture->kCullProc);
             }
             if (second) {
                 GeometryRefreshSetState(second, 0);
-                ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundNode(BSShaderManager_St, second, &viewPoint, capture->shader);
+                ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundNode(BSShaderManager_St, second, &viewPoint, capture->kCullProc);
             }
         } else {
             if (first) {
@@ -5337,59 +5337,59 @@ namespace ns_BSResource_Streamer_AcquireEntry_BGSTerrainChunk {
 struct Resource;
 struct Owner;
 struct Request;
-struct ResourceHandle { Resource* resource; };
+struct ResourceHandle { Resource* pEntry; };
 
-struct RequestSlot
+struct BSResource_StreamerTraits_StreamRequest
 {
-    uint64_t sequence;
-    uint64_t state;
-    void* source;
-    void* destination;
-    ResourceHandle primary;
-    ResourceHandle secondary;
-    BSFixedString owner;
-    Request* request;
+    uint64_t KeyHigh;
+    uint64_t KeyLow;
+    void* pLeft;
+    void* pRight;
+    ResourceHandle ppRoot;
+    ResourceHandle ParentAndBlack;
+    BSFixedString ppTableSlot;
+    Request* pEntry;
 };
 
-struct RequestDetails
+struct BSResource_EntryDBTraits_CArgs
 {
-    uint64_t key;
-    uint32_t offset;
-    uint32_t length;
-    ResourceHandle primary;
-    ResourceHandle secondary;
-    BSFixedString owner;
+    uint64_t UserArgs_pNode;
+    uint32_t UserArgs_iCellX;
+    uint32_t UserArgs_iCellY;
+    ResourceHandle UserArgs_Diffuse;
+    ResourceHandle UserArgs_Normal;
+    BSFixedString NameText;
 };
 
 struct RequestPool
 {
-    const RequestSlot* Slots() const
+    const BSResource_StreamerTraits_StreamRequest* Slots() const
     {
         const size_t slotOffset = 0x2000;
-        return reinterpret_cast<const RequestSlot*>(reinterpret_cast<const char*>(this) + slotOffset);
+        return reinterpret_cast<const BSResource_StreamerTraits_StreamRequest*>(reinterpret_cast<const char*>(this) + slotOffset);
     }
 
-    RequestDetails* Details()
+    BSResource_EntryDBTraits_CArgs* Details()
     {
         const size_t detailOffset = 0xe400;
-        return reinterpret_cast<RequestDetails*>(reinterpret_cast<char*>(this) + detailOffset);
+        return reinterpret_cast<BSResource_EntryDBTraits_CArgs*>(reinterpret_cast<char*>(this) + detailOffset);
     }
 };
 ResourceHandle& BSResource_RHandleType_operator_assign_NiPointer_BGSDistantObjectBlock(ResourceHandle& destination, ResourceHandle& source);
 BSFixedString& BSFixedString_operator_assign(BSFixedString& destination, const BSFixedString& source);
 
-Request* BSResource_Streamer_AcquireEntry_BGSTerrainChunk(RequestPool* pool, RequestSlot* apReq, RequestDetails* arArgs)
+Request* BSResource_Streamer_AcquireEntry_BGSTerrainChunk(RequestPool* pool, BSResource_StreamerTraits_StreamRequest* apReq, BSResource_EntryDBTraits_CArgs* arArgs)
 {
-    Request* request = apReq->request;
+    Request* request = apReq->pEntry;
     const uint32_t index = static_cast<uint32_t>(apReq - pool->Slots());
-    RequestDetails& record = pool->Details()[index];
-    arArgs->key = record.key;
-    arArgs->offset = record.offset;
-    arArgs->length = record.length;
-    BSResource_RHandleType_operator_assign_NiPointer_BGSDistantObjectBlock(arArgs->primary, record.primary);
-    BSResource_RHandleType_operator_assign_NiPointer_BGSDistantObjectBlock(arArgs->secondary, record.secondary);
-    BSFixedString_operator_assign(arArgs->owner, record.owner);
-    apReq->request = 0;
+    BSResource_EntryDBTraits_CArgs& record = pool->Details()[index];
+    arArgs->UserArgs_pNode = record.UserArgs_pNode;
+    arArgs->UserArgs_iCellX = record.UserArgs_iCellX;
+    arArgs->UserArgs_iCellY = record.UserArgs_iCellY;
+    BSResource_RHandleType_operator_assign_NiPointer_BGSDistantObjectBlock(arArgs->UserArgs_Diffuse, record.UserArgs_Diffuse);
+    BSResource_RHandleType_operator_assign_NiPointer_BGSDistantObjectBlock(arArgs->UserArgs_Normal, record.UserArgs_Normal);
+    BSFixedString_operator_assign(arArgs->NameText, record.NameText);
+    apReq->pEntry = 0;
     return request;
 }
 }   // namespace ns_BSResource_Streamer_AcquireEntry_BGSTerrainChunk
@@ -5400,20 +5400,20 @@ static __forceinline long Cas(volatile long* p, volatile long d, volatile long e
     return _InterlockedCompareExchange(p, d, e);
 }
 
-struct Lock;
+struct BSResource_REntryCache;
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-    void __fastcall BSResource_REntryCache_AcquireIfExistImpl_BGSTerrainChunk(Lock* self, void* arg);
+    void __fastcall BSResource_REntryCache_AcquireIfExistImpl_BGSTerrainChunk(BSResource_REntryCache* self, void* arg);
 }
 
-struct Lock {
-    VolInt lock;
+struct BSResource_REntryCache {
+    VolInt Ctrl;
 
     __forceinline void LockRead() {
         uint32_t spins = 0;
-        int32_t cur = lock.v & 0x7FFFFFFF;
-        long prev = Cas(&lock.v, cur + 1, cur);
+        int32_t cur = Ctrl.v & 0x7FFFFFFF;
+        long prev = Cas(&Ctrl.v, cur + 1, cur);
         while (prev != cur) {
             if (prev < 0) {
                 if (spins < 10000) {
@@ -5422,11 +5422,11 @@ struct Lock {
                 } else {
                     Sleep(1);
                 }
-                cur = lock.v & 0x7FFFFFFF;
+                cur = Ctrl.v & 0x7FFFFFFF;
             } else {
                 cur = prev & 0x7FFFFFFF;
             }
-            prev = Cas(&lock.v, cur + 1, cur);
+            prev = Cas(&Ctrl.v, cur + 1, cur);
         }
     }
 
@@ -5435,10 +5435,10 @@ struct Lock {
     void WithReadLock(void* arg);
 };
 
-void Lock::WithReadLock(void* arID) {
+void BSResource_REntryCache::WithReadLock(void* arID) {
     LockRead();
     BSResource_REntryCache_AcquireIfExistImpl_BGSTerrainChunk(this, arID);
-    _InterlockedDecrement(&lock.v);
+    _InterlockedDecrement(&Ctrl.v);
 }
 }   // namespace ns_BSResource_REntryCache_AcquireIfExist_BGSTerrainChunk
 
@@ -5456,8 +5456,8 @@ struct ID
 
 struct Entry
 {
-    ID key;                // 00
-    volatile long refCount; // 0C
+    ID NameID;                // 00
+    volatile long Ctrl; // 0C
 };
 
 extern Entry BSResource_REntryCache_deadbeef_BGSTerrainChunk;
@@ -5470,8 +5470,8 @@ Entry* BSResource_REntryCache_AcquireIfExistImpl_BGSTerrainChunk(void* a_map, co
     Entry** slot = BSResource_REntryCache_Search_BGSTerrainChunk(a_map, arID, &BSResource_REntryCache_deadbeef_BGSTerrainChunk);
     if (slot) {
         Entry* pentry = *slot;
-        if (pentry && pentry != &BSResource_REntryCache_deadbeef_BGSTerrainChunk && pentry->key == *arID) {
-            _InterlockedIncrement(&pentry->refCount);
+        if (pentry && pentry != &BSResource_REntryCache_deadbeef_BGSTerrainChunk && pentry->NameID == *arID) {
+            _InterlockedIncrement(&pentry->Ctrl);
             _mm_mfence();
             result = pentry;
         }
@@ -5486,13 +5486,13 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 
 struct BSSafeSleep
 {
-	unsigned int uiCount;
+	unsigned int uiCounter;
 
 	void Wait()
 	{
-		if (uiCount < 10000)
+		if (uiCounter < 10000)
 		{
-			++uiCount;
+			++uiCounter;
 			Sleep(0);
 		}
 		else
@@ -5524,13 +5524,13 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 
 struct BSSafeSleep
 {
-	unsigned int uiCount;
+	unsigned int uiCounter;
 
 	void Wait()
 	{
-		if (uiCount < 10000)
+		if (uiCounter < 10000)
 		{
-			++uiCount;
+			++uiCounter;
 			Sleep(0);
 		}
 		else
@@ -5562,9 +5562,9 @@ uint32_t BSTObjectArena_Add_BGSTerrainChunk(PointerBlockPool* pool, void* const*
 
 // @f4 0x1407bd7d0  bscore/bstlocklessqueue.h:218
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BGSTerrainChunk {
-struct LockFreeQueue {
-    void* items[0x400];
-    volatile long readHead;
+struct BSTLocklessQueue_PtrMultiProdCons {
+    void* QueueA[0x400];
+    volatile long uiQueueStart;
     uint32_t pad00;
     uint64_t gap1_00;
     uint64_t gap1_01;
@@ -5581,7 +5581,7 @@ struct LockFreeQueue {
     uint64_t gap1_12;
     uint64_t gap1_13;
     uint64_t gap1_14;
-    volatile long readTail;
+    volatile long uiQueueFetched;
     uint32_t pad01;
     uint64_t gap2_00;
     uint64_t gap2_01;
@@ -5598,7 +5598,7 @@ struct LockFreeQueue {
     uint64_t gap2_12;
     uint64_t gap2_13;
     uint64_t gap2_14;
-    volatile long writeTail;
+    volatile long uiQueueEnd;
     uint32_t pad02;
     uint64_t gap3_00;
     uint64_t gap3_01;
@@ -5615,34 +5615,34 @@ struct LockFreeQueue {
     uint64_t gap3_12;
     uint64_t gap3_13;
     uint64_t gap3_14;
-    volatile long writeHead;
+    volatile long uiQueueAlloced;
 
     void BSTLocklessQueue_PtrMultiProdCons_Add_BGSTerrainChunk(void* item);
 };
 
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
-void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BGSTerrainChunk(void* apElement) {
+void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BGSTerrainChunk(void* apElement) {
     long i;
-    for (i = writeHead; ; i = writeHead) {
-        if (((readTail ^ (i + 1)) & 0x3ff) == 0) {
+    for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
+        if (((uiQueueFetched ^ (i + 1)) & 0x3ff) == 0) {
             Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, i + 1, i) == i) {
+        } else if (_InterlockedCompareExchange(&uiQueueAlloced, i + 1, i) == i) {
             break;
         }
     }
-    items[i & 0x3ff] = apElement;
-    long j = writeTail;
-    if (items[j & 0x3ff]) {
+    QueueA[i & 0x3ff] = apElement;
+    long j = uiQueueEnd;
+    if (QueueA[j & 0x3ff]) {
         do {
-            if (writeTail == writeHead) {
+            if (uiQueueEnd == uiQueueAlloced) {
                 break;
             }
-            if (_InterlockedCompareExchange(&writeTail, j + 1, j) != j) {
+            if (_InterlockedCompareExchange(&uiQueueEnd, j + 1, j) != j) {
                 break;
             }
-            j = writeTail;
-        } while (items[j & 0x3ff]);
+            j = uiQueueEnd;
+        } while (QueueA[j & 0x3ff]);
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BGSTerrainChunk
@@ -5737,7 +5737,7 @@ struct QueueSlot {
     }
 };
 
-struct BucketQueue {
+struct BSResource_EntryBucketQueue {
     QueueSlot Buckets[128];
     volatile uint32_t uiStep;
 
@@ -5749,7 +5749,7 @@ struct BucketQueue {
 
 struct EntryDBBase {
     uint64_t aHeader[9920];
-    BucketQueue CancelQueue;
+    BSResource_EntryBucketQueue ReleaseQueue;
 
     void CancelEntry(EntryNode* apEntry);
 };
@@ -5757,7 +5757,7 @@ struct EntryDBBase {
 // src: PC_PDB_2019 0x1407bd9d0
 void EntryDBBase::CancelEntry(EntryNode* apEntry) {
     if (BSResource_EntryDBBaseUtil_TryFailEntryAction(apEntry) == BSResource::EntryDBBaseUtil_TryFailAction::TFA_RELEASE) {
-        CancelQueue.Push(apEntry);
+        ReleaseQueue.Push(apEntry);
     }
 }
 }   // namespace ns_BSResource_EntryDBBase_CancelEntry_BGSBtrDB
@@ -5783,70 +5783,70 @@ void BSResource_EntryDB_BGSBtrDB_DBTraits_CancelLoads(Object* apArg1)
 // @f4 0x1407bda30  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_BGSTerrainChunk {
 // One block of the arena: 128 slots, then the link to the next block.
-struct ArenaPage
+struct BSTObjectArena_Page
 {
-    void* slots[128];
-    ArenaPage* next;
+    void* cBuffer[128];
+    BSTObjectArena_Page* pNext;
 };
 
-struct ObjectArena
+struct BSTObjectArena
 {
-    void* unknown00;
-    ArenaPage* head;        // 08: oldest block
-    ArenaPage** tailLink;   // 10
-    ArenaPage* current;     // 18: block being filled
-    ArenaPage* freePages;   // 20
-    void** writePos;        // 28
-    void** readPos;         // 30
-    uint32_t count;         // 38
+    void* pScrapHeap;
+    BSTObjectArena_Page* pHead;        // 08: oldest block
+    BSTObjectArena_Page** ppTail;   // 10
+    BSTObjectArena_Page* pCurr;     // 18: block being filled
+    BSTObjectArena_Page* pAvail;   // 20
+    void** pCurrAddPos;        // 28
+    void** pCurrHeadPos;         // 30
+    uint32_t Size;         // 38
 };
 
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* arena, BSTObjectArena_Page* page);
 
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next, bool release)
+inline void ReleaseHead(BSTObjectArena* arena, BSTObjectArena_Page* page, BSTObjectArena_Page* next, bool release)
 {
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
+    if (page == arena->pCurr) {
+        arena->pCurrAddPos = 0;
+        arena->pCurrHeadPos = 0;
+        arena->ppTail = &arena->pHead;
+        arena->pCurr = 0;
     } else {
-        arena->readPos = next->slots;
+        arena->pCurrHeadPos = next->cBuffer;
     }
     if (release) {
         BSTObjectArenaScrapAlloc_Deallocate(arena, page);
     } else {
-        page->next = arena->freePages;
-        arena->freePages = arena->head;
+        page->pNext = arena->pAvail;
+        arena->pAvail = arena->pHead;
     }
-    arena->head = next;
+    arena->pHead = next;
 }
 
 // Drops every queued slot; blocks are freed when release is set, else kept on the spare list.
-void BSTObjectArena_Clear_BGSTerrainChunk(ObjectArena* arena, bool abFreeMemory)
+void BSTObjectArena_Clear_BGSTerrainChunk(BSTObjectArena* arena, bool abFreeMemory)
 {
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 128) {
-            ArenaPage* next = page->next;
+    while (arena->Size) {
+        BSTObjectArena_Page* page = arena->pHead;
+        ++arena->pCurrHeadPos;
+        if (arena->pCurrHeadPos >= page->cBuffer + 128) {
+            BSTObjectArena_Page* next = page->pNext;
             ReleaseHead(arena, page, next, abFreeMemory);
         }
-        --arena->count;
+        --arena->Size;
     }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next, abFreeMemory);
+    while (arena->pHead) {
+        BSTObjectArena_Page* next = arena->pHead->pNext;
+        ReleaseHead(arena, arena->pHead, next, abFreeMemory);
     }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
+    arena->pCurr = 0;
+    arena->pCurrAddPos = 0;
+    arena->pCurrHeadPos = 0;
+    arena->ppTail = &arena->pHead;
     if (abFreeMemory) {
-    while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
+    while (arena->pAvail) {
+        BSTObjectArena_Page* next = arena->pAvail->pNext;
+        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
+        arena->pAvail = next;
     }
     }
 }
@@ -5857,16 +5857,16 @@ namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BGSTerrainChunk {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_BGSTerrainChunk: clears the object's 0x2000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
 
-struct Object {
+struct BSTLocklessQueue_PtrMultiProdCons {
     void BSTLocklessQueue_PtrMultiProdCons_Clear_BGSTerrainChunk();
 
-    uint64_t       table[0x400];  // 0
+    uint64_t       QueueA[0x400];  // 0
     Bucket buckets[4];    // 2000
 };
 
-void Object::BSTLocklessQueue_PtrMultiProdCons_Clear_BGSTerrainChunk()
+void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Clear_BGSTerrainChunk()
 {
-    memset(table, 0, sizeof(table));
+    memset(QueueA, 0, sizeof(QueueA));
     buckets[0].count = 0;
     buckets[2].count = 0;
     buckets[1].count = 0;
@@ -5880,13 +5880,13 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 
 struct BSSafeSleep
 {
-	unsigned int uiCount;
+	unsigned int uiCounter;
 
 	void Wait()
 	{
-		if (uiCount < 10000)
+		if (uiCounter < 10000)
 		{
-			++uiCount;
+			++uiCounter;
 			Sleep(0);
 		}
 		else
@@ -5894,28 +5894,28 @@ struct BSSafeSleep
 	}
 };
 
-struct Ctrl
+struct BSTAtomicValue_unsigned_int
 {
-	volatile long iValue;
+	volatile long Value;
 
 	long CompareExchange(volatile long aiComparand, volatile long aiExchange)
 	{
-		return _InterlockedCompareExchange(&iValue, aiExchange, aiComparand);
+		return _InterlockedCompareExchange(&Value, aiExchange, aiComparand);
 	}
 
 	long Exchange(volatile long aiValue)
 	{
-		return _InterlockedExchange(&iValue, aiValue);
+		return _InterlockedExchange(&Value, aiValue);
 	}
 };
 
-struct Cache
+struct BSResource_REntryCache
 {
-	Ctrl kCtrl;
-	void** ppEntries;
-	unsigned int uiCount;
-	unsigned int uiA;
-	unsigned int uiB;
+	BSTAtomicValue_unsigned_int kCtrl;
+	void** ppTable;
+	unsigned int TableSize;
+	unsigned int TombstoneCount;
+	unsigned int Active;
 
 	void AcquireWriteCtrl(BSSafeSleep& arSleep)
 	{
@@ -5931,15 +5931,15 @@ struct Cache
 	}
 };
 
-void BSResource_REntryCache_Clear_BGSTerrainChunk(Cache* apThis)
+void BSResource_REntryCache_Clear_BGSTerrainChunk(BSResource_REntryCache* apThis)
 {
 	BSSafeSleep sleeper;
-	sleeper.uiCount = 0;
+	sleeper.uiCounter = 0;
 	apThis->AcquireWriteCtrl(sleeper);
-	for (unsigned int ui = 0; ui < apThis->uiCount; ++ui)
-		apThis->ppEntries[ui] = 0;
-	apThis->uiA = 0;
-	apThis->uiB = 0;
+	for (unsigned int ui = 0; ui < apThis->TableSize; ++ui)
+		apThis->ppTable[ui] = 0;
+	apThis->TombstoneCount = 0;
+	apThis->Active = 0;
 	apThis->ReleaseWriteCtrl();
 }
 }   // namespace ns_BSResource_REntryCache_Clear_BGSTerrainChunk
@@ -5950,80 +5950,80 @@ namespace ns_BSTObjectArena_ClearFront_BGSTerrainChunk {
 // used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
 // when that block was also the last. The pool is a private stand-in.
 
-struct SlotPool
+struct BSTObjectArena
 {
     void BSTObjectArena_ClearFront_BGSTerrainChunk(bool releaseBlock);
 
     uint8_t unknown000[8];
-    SlotBlock* head;
-    SlotBlock** tail;
-    SlotBlock* current;
-    SlotBlock* freeBlocks;
-    void** writeCursor;
-    void** readCursor;
-    uint32_t count;
+    SlotBlock* pHead;
+    SlotBlock** ppTail;
+    SlotBlock* pCurr;
+    SlotBlock* pAvail;
+    void** pCurrAddPos;
+    void** pCurrHeadPos;
+    uint32_t Size;
 };
 
-void BSTObjectArenaScrapAlloc_Deallocate(SlotPool* pool, SlotBlock* block);
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* pool, SlotBlock* block);
 
-void SlotPool::BSTObjectArena_ClearFront_BGSTerrainChunk(bool abFreeMemory)
+void BSTObjectArena::BSTObjectArena_ClearFront_BGSTerrainChunk(bool abFreeMemory)
 {
-    ++readCursor;
-    if (readCursor >= head->slots + 128)
+    ++pCurrHeadPos;
+    if (pCurrHeadPos >= pHead->slots + 128)
     {
-        SlotBlock* next = head->next;
-        if (head == current)
+        SlotBlock* next = pHead->next;
+        if (pHead == pCurr)
         {
-            tail = &head;
-            writeCursor = 0;
-            readCursor = 0;
-            current = 0;
+            ppTail = &pHead;
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            pCurr = 0;
         }
         else
         {
-            readCursor = next->slots;
+            pCurrHeadPos = next->slots;
         }
         if (abFreeMemory)
         {
-            BSTObjectArenaScrapAlloc_Deallocate(this, head);
+            BSTObjectArenaScrapAlloc_Deallocate(this, pHead);
         }
         else
         {
-            head->next = freeBlocks;
-            freeBlocks = head;
+            pHead->next = pAvail;
+            pAvail = pHead;
         }
-        head = next;
+        pHead = next;
     }
-    --count;
+    --Size;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_BGSTerrainChunk
 
 // @f4 0x1407bdea0  bsresource/bsresourceentrycache.h:770
 namespace ns_BSResource_REntryCache_Create_BGSTerrainChunk {
-struct HeapObject {
+struct BSResource_Entry {
     uint8_t field_00[0x18];
-    void* field_18;
-    void* field_20;
-    uint32_t field_28;
+    void* pNext;
+    void* Data;
+    uint32_t UserFlags;
 };
 
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(char* heap, int* state);
 void* MemoryManager_Allocate(char* heap, size_t size, uint32_t alignment, bool flag);
-void BSResource_EntryBase_ctor_BSResourceEntryDB(HeapObject* object, void* argument);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(BSResource_Entry* object, void* argument);
 
 // Allocates a heap object, initialises its base and clears its trailing fields.
-HeapObject* BSResource_REntryCache_Create_BGSTerrainChunk(void* owner, void* arID)
+BSResource_Entry* BSResource_REntryCache_Create_BGSTerrainChunk(void* owner, void* arID)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeapObject* object = static_cast<HeapObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(HeapObject), 0, false));
+    BSResource_Entry* object = static_cast<BSResource_Entry*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSResource_Entry), 0, false));
     if (object) {
         BSResource_EntryBase_ctor_BSResourceEntryDB(object, arID);
-        object->field_18 = 0;
-        object->field_20 = 0;
-        object->field_28 = 0;
+        object->pNext = 0;
+        object->Data = 0;
+        object->UserFlags = 0;
         return object;
     }
     return 0;
@@ -6060,16 +6060,16 @@ struct ThreadContext {
 };
 
 // Holds the calling thread's context for the duration of a lookup.
-struct ThreadContextScope {
-    ThreadContextScope* BSResource_SDirectory2_GetReader();
-    void Release() { context->BSResource_SDirectory2_HandlePolicy_ReleaseReader(); }
+struct BSTSmartPointer {
+    BSTSmartPointer* BSResource_SDirectory2_GetReader();
+    void Release() { pPtr->BSResource_SDirectory2_HandlePolicy_ReleaseReader(); }
 
-    ThreadContext* context;
+    ThreadContext* pPtr;
 };
 
 // Creates a missing entry inside the scope of a held thread context.
 struct CreateEntryFunctor {
-    ThreadContextScope* scope;
+    BSTSmartPointer* hr;
 };
 
 // The keyed entry table.
@@ -6080,22 +6080,22 @@ struct EntryTable {
 };
 
 // A counted reference to an entry.
-struct EntryPointer {
-    EntryPointer& BSResource_RHandleType_operator_assign_BGSTerrainChunk(Entry* entry);
+struct BSResource_RHandleType {
+    BSResource_RHandleType& BSResource_RHandleType_operator_assign_BGSTerrainChunk(Entry* entry);
 
-    Entry* entry;
+    Entry* pEntry;
 };
 
 struct EntryManager {
-    uint32_t BSResource_EntryDBBase_DemandEntry_BGSBtrDB(const char* name, Entry* entry, EntryPointer& result, void* context, bool create);
-    uint32_t BSResource_EntryDBBase_Demand_BGSBtrDB_ID_BGSTerrainChunk(const char* name, const EntryKey* key, EntryPointer& result, bool create, void* context);
+    uint32_t BSResource_EntryDBBase_DemandEntry_BGSBtrDB(const char* name, Entry* entry, BSResource_RHandleType& result, void* context, bool create);
+    uint32_t BSResource_EntryDBBase_Demand_BGSBtrDB_ID_BGSTerrainChunk(const char* name, const EntryKey* key, BSResource_RHandleType& result, bool create, void* context);
 
     uint8_t unk00[0x80];
     EntryTable table;
 };
 
 // Looks up (or creates) the entry for a key and hands it to the request.
-uint32_t EntryManager::BSResource_EntryDBBase_Demand_BGSBtrDB_ID_BGSTerrainChunk(const char* apNameText, const EntryKey* arNameID, EntryPointer& arResult, bool abCreateIfNotExist, void* arUserArgs)
+uint32_t EntryManager::BSResource_EntryDBBase_Demand_BGSBtrDB_ID_BGSTerrainChunk(const char* apNameText, const EntryKey* arNameID, BSResource_RHandleType& arResult, bool abCreateIfNotExist, void* arUserArgs)
 {
     Entry* entry;
     if (abCreateIfNotExist) {
@@ -6103,9 +6103,9 @@ uint32_t EntryManager::BSResource_EntryDBBase_Demand_BGSBtrDB_ID_BGSTerrainChunk
     } else {
         entry = table.BSResource_REntryCache_AcquireIfExist_BGSTerrainChunk(arNameID);
         if (!entry) {
-            ThreadContextScope scope;
+            BSTSmartPointer scope;
             scope.BSResource_SDirectory2_GetReader();
-            if (scope.context->BSResource_SDirectory2_Exists(arNameID)) {
+            if (scope.pPtr->BSResource_SDirectory2_Exists(arNameID)) {
                 CreateEntryFunctor functor = { &scope };
                 entry = table.BSResource_REntryCache_Acquire_lambda_2694c30d(arNameID, functor);
             }
@@ -6114,7 +6114,7 @@ uint32_t EntryManager::BSResource_EntryDBBase_Demand_BGSBtrDB_ID_BGSTerrainChunk
     }
     if (!entry)
         return BSResource::EC_NOT_EXIST;
-    if (arResult.entry == entry)
+    if (arResult.pEntry == entry)
         arResult.BSResource_RHandleType_operator_assign_BGSTerrainChunk(0);
     return BSResource_EntryDBBase_DemandEntry_BGSBtrDB(apNameText, entry, arResult, arUserArgs, abCreateIfNotExist);
 }
@@ -6240,7 +6240,7 @@ void BSResource_EntryDB_BGSBtrDB_DBTraits_DoMergeLoadsFromTo(Object* apArg1)
 
 // @f4 0x1407be350  bsresource/BSResourceEntryDB.h:966
 namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BGSBtrDB {
-struct WorkQueueOwner;
+struct BSResource_EntryDBBase;
 struct WorkItem;
 
 struct WorkQueue
@@ -6252,29 +6252,29 @@ struct WorkQueue
 
 struct WorkQueues
 {
-    WorkQueue queues[128];
-    long nextQueue;
+    WorkQueue Buckets[128];
+    long uiStep;
 };
 
 struct QueueWorkVisitor
 {
-    WorkQueueOwner* owner;
+    BSResource_EntryDBBase* __this;
 };
 
 extern void BSResource_EntryBucketQueue_Process_lambda_ae42f537(WorkQueues* queues, QueueWorkVisitor& visitor);
 
-struct WorkQueueOwner
+struct BSResource_EntryDBBase
 {
     unsigned char stateBeforeQueues[0x13600];
-    WorkQueues workQueues;
+    WorkQueues ReleaseQueue;
 
     void BSResource_EntryDBBase_FlushReleaseQueue_BGSBtrDB();
 };
 
-void WorkQueueOwner::BSResource_EntryDBBase_FlushReleaseQueue_BGSBtrDB()
+void BSResource_EntryDBBase::BSResource_EntryDBBase_FlushReleaseQueue_BGSBtrDB()
 {
     QueueWorkVisitor visitor = { this };
-    BSResource_EntryBucketQueue_Process_lambda_ae42f537(&workQueues, visitor);
+    BSResource_EntryBucketQueue_Process_lambda_ae42f537(&ReleaseQueue, visitor);
 }
 }   // namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BGSBtrDB
 
@@ -6282,29 +6282,29 @@ void WorkQueueOwner::BSResource_EntryDBBase_FlushReleaseQueue_BGSBtrDB()
 namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_FlushReleases_bool {
 extern "C" void BSResource_EntryBucketQueue_Process_lambda_ae42f537(void* target, void** pptr);
 
-struct Inner {
+struct BSResource_EntryDBBase {
     uint8_t arr[0x13600];
-    uint64_t target;
+    unsigned char ReleaseQueue[0xc08];
 };
 
 struct Obj {
     uint8_t pad00[0x100];
-    Inner inner;
+    BSResource_EntryDBBase inner;
 };
 
 // Flushes either all staged chunks or a single chunk from the inner buffer to the target sink.
 // src: reasoned name
 void FlushRange(Obj* self, bool abFullQueue) {
     if (abFullQueue) {
-        Inner* p = &self->inner;
+        BSResource_EntryDBBase* p = &self->inner;
         void* ptr = p->arr;
         for (int i = 0; i < 0x80; ++i) {
-            BSResource_EntryBucketQueue_Process_lambda_ae42f537(&p->target, &ptr);
+            BSResource_EntryBucketQueue_Process_lambda_ae42f537(p->ReleaseQueue, &ptr);
         }
     } else {
-        Inner* p = &self->inner;
+        BSResource_EntryDBBase* p = &self->inner;
         void* ptr = p->arr;
-        BSResource_EntryBucketQueue_Process_lambda_ae42f537(&p->target, &ptr);
+        BSResource_EntryBucketQueue_Process_lambda_ae42f537(p->ReleaseQueue, &ptr);
     }
 }
 }   // namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_FlushReleases_bool
@@ -6313,7 +6313,7 @@ void FlushRange(Obj* self, bool abFullQueue) {
 namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_FlushReleases_BGSTerrainChunk {
 // A visitor that carries one pointer.
 struct Visitor {
-    char* target;
+    char* __this;
 };
 
 void BSResource_EntryBucketQueue_Process_lambda_ae42f537(char* container, Visitor* visitor);
@@ -6322,18 +6322,18 @@ void BSResource_EntryBucketQueue_Process_lambda_ae42f537(char* container, Visito
 void BSResource_EntryDB_BGSBtrDB_DBTraits_FlushReleases(char* self)
 {
     Visitor visitor;
-    visitor.target = self + 0x100;
-    BSResource_EntryBucketQueue_Process_lambda_ae42f537(visitor.target + 0x13600, &visitor);
+    visitor.__this = self + 0x100;
+    BSResource_EntryBucketQueue_Process_lambda_ae42f537(visitor.__this + 0x13600, &visitor);
 }
 }   // namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_FlushReleases_BGSTerrainChunk
 
 // @f4 0x1407be500  bsresource/BSResourceEntryDB.h:795
 namespace ns_BSResource_EntryDBBase_GetEntry_BGSBtrDB {
-struct Handle {
-    void* value;
+struct BSTSmartPointer {
+    void* pPtr;
 };
 
-struct Owner {
+struct BSResource_EntryDBBase {
     char pad_a[0x80];
     char table;
 };
@@ -6341,13 +6341,13 @@ struct Owner {
 extern void* BSResource_REntryCache_Acquire_BGSTerrainChunk_BGSBtrDB(char* table, void* key, void (*callback)());
 extern void BSResource_REntryCache_NoOpFunctor_BGSTerrainChunk();
 extern void* BSResource_REntryCache_AcquireIfExist_BGSTerrainChunk(char* table, void* key);
-extern void BSResource_SDirectory2_GetReader(Handle* handle);
+extern void BSResource_SDirectory2_GetReader(BSTSmartPointer* handle);
 extern bool BSResource_SDirectory2_Exists(void* value, void* key);
-extern void* BSResource_REntryCache_Acquire_lambda_2694c30d(char* table, void* key, Handle** handle);
+extern void* BSResource_REntryCache_Acquire_lambda_2694c30d(char* table, void* key, BSTSmartPointer** handle);
 extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* value);
 
 // Finds or creates an entry and stores it through the output pointer.
-bool BSResource_EntryDBBase_GetEntry_BGSBtrDB(Owner* owner, void* arNameID, void** output, bool abCreateIfNotExist)
+bool BSResource_EntryDBBase_GetEntry_BGSBtrDB(BSResource_EntryDBBase* owner, void* arNameID, void** output, bool abCreateIfNotExist)
 {
     void* pentry;
     if (abCreateIfNotExist) {
@@ -6355,13 +6355,13 @@ bool BSResource_EntryDBBase_GetEntry_BGSBtrDB(Owner* owner, void* arNameID, void
     } else {
         pentry = BSResource_REntryCache_AcquireIfExist_BGSTerrainChunk(&owner->table, arNameID);
         if (!pentry) {
-            Handle handle;
+            BSTSmartPointer handle;
             BSResource_SDirectory2_GetReader(&handle);
-            if (BSResource_SDirectory2_Exists(handle.value, arNameID)) {
-                Handle* createStream = &handle;
+            if (BSResource_SDirectory2_Exists(handle.pPtr, arNameID)) {
+                BSTSmartPointer* createStream = &handle;
                 pentry = BSResource_REntryCache_Acquire_lambda_2694c30d(&owner->table, arNameID, &createStream);
             }
-            BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle.value);
+            BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle.pPtr);
         }
     }
     *output = pentry;
@@ -6602,9 +6602,9 @@ void BSResource_EntryDBBGSBtrDB_DBTraitsSDMBase::KillSDM()
 
 // @f4 0x1407bea60  bscore/bstlocklessqueue.h:289
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainChunk {
-struct LockFreeQueue {
-    void* items[0x400];
-    volatile long readHead;
+struct BSTLocklessQueue_PtrMultiProdCons {
+    void* QueueA[0x400];
+    volatile long uiQueueStart;
     uint32_t pad00;
     uint64_t gap1_00;
     uint64_t gap1_01;
@@ -6621,7 +6621,7 @@ struct LockFreeQueue {
     uint64_t gap1_12;
     uint64_t gap1_13;
     uint64_t gap1_14;
-    volatile long readTail;
+    volatile long uiQueueFetched;
     uint32_t pad01;
     uint64_t gap2_00;
     uint64_t gap2_01;
@@ -6638,33 +6638,33 @@ struct LockFreeQueue {
     uint64_t gap2_12;
     uint64_t gap2_13;
     uint64_t gap2_14;
-    volatile long writeHead;
+    volatile long uiQueueEnd;
 
     void* BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainChunk();
 };
 
 // Pops the next item from a lock-free ring buffer and advances the read tail.
 // src: reasoned name
-void* LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainChunk() {
+void* BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainChunk() {
     for (;;) {
-        long i = readHead;
-        if (i == writeHead) {
+        long i = uiQueueStart;
+        if (i == uiQueueEnd) {
             return nullptr;
         }
-        if (_InterlockedCompareExchange(&readHead, i + 1, i) == i) {
-            void* pelement = items[i & 0x3ff];
-            items[i & 0x3ff] = nullptr;
-            long j = readTail;
-            if (!items[readTail & 0x3ff]) {
+        if (_InterlockedCompareExchange(&uiQueueStart, i + 1, i) == i) {
+            void* pelement = QueueA[i & 0x3ff];
+            QueueA[i & 0x3ff] = nullptr;
+            long j = uiQueueFetched;
+            if (!QueueA[uiQueueFetched & 0x3ff]) {
                 do {
-                    if (readTail == readHead) {
+                    if (uiQueueFetched == uiQueueStart) {
                         break;
                     }
-                    if (_InterlockedCompareExchange(&readTail, j + 1, j) != j) {
+                    if (_InterlockedCompareExchange(&uiQueueFetched, j + 1, j) != j) {
                         break;
                     }
-                    j = readTail;
-                } while (!items[readTail & 0x3ff]);
+                    j = uiQueueFetched;
+                } while (!QueueA[uiQueueFetched & 0x3ff]);
             }
             return pelement;
         }
@@ -6695,23 +6695,23 @@ extern "C" void BSResource_EntryDBBase_OnWaitForEntry_BGSBtrDB(void* self, void*
 namespace ns_BSResource_EntryQueue_Pop_BGSTerrainChunk {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-struct QueueNode {
+struct BSResource_Entry {
     uint8_t pad[0x18];
-    QueueNode* next;
+    BSResource_Entry* pNext;
 };
 
-struct LockedQueue {
-    long lock;
+struct BSResource_EntryQueue {
+    long Lock;
     uint32_t pad_04;
-    QueueNode* head;
-    QueueNode** tail;
+    BSResource_Entry* pHead;
+    BSResource_Entry** ppTail;
 };
 
 // Pops the head of a lock-protected queue into *out; returns whether one was taken.
-bool BSResource_EntryQueue_Pop_BGSTerrainChunk(LockedQueue* queue, QueueNode** arpEntry)
+bool BSResource_EntryQueue_Pop_BGSTerrainChunk(BSResource_EntryQueue* queue, BSResource_Entry** arpEntry)
 {
     unsigned int spins = 0;
-    while (_InterlockedCompareExchange(&queue->lock, 1, 0) != 0) {
+    while (_InterlockedCompareExchange(&queue->Lock, 1, 0) != 0) {
         if (spins < 10000) {
             ++spins;
             Sleep(0);
@@ -6721,19 +6721,19 @@ bool BSResource_EntryQueue_Pop_BGSTerrainChunk(LockedQueue* queue, QueueNode** a
     }
     _mm_mfence();
     bool popped;
-    QueueNode* pentry = queue->head;
+    BSResource_Entry* pentry = queue->pHead;
     if (pentry) {
         *arpEntry = pentry;
-        queue->head = pentry->next;
-        pentry->next = 0;
+        queue->pHead = pentry->pNext;
+        pentry->pNext = 0;
         popped = true;
-        if (queue->head == 0)
-            queue->tail = &queue->head;
+        if (queue->pHead == 0)
+            queue->ppTail = &queue->pHead;
     } else {
         popped = false;
     }
     _mm_mfence();
-    _InterlockedExchange(&queue->lock, 0);
+    _InterlockedExchange(&queue->Lock, 0);
     return popped;
 }
 }   // namespace ns_BSResource_EntryQueue_Pop_BGSTerrainChunk
@@ -6749,27 +6749,27 @@ struct BSFixedString {
     BSFixedString() throw() { BSFixedString_ctor(this); }
     ~BSFixedString() throw() { BSFixedString_dtor(this); }
 
-    void* data;
+    void* pData;
 };
 
-struct SearchCursor;
-void BGSBtrDB_DBTraits_ArgsType_dtor(SearchCursor* cursor) throw();
+struct BGSBtrDB_DBTraits_ArgsType;
+void BGSBtrDB_DBTraits_ArgsType_dtor(BGSBtrDB_DBTraits_ArgsType* cursor) throw();
 
 // The position part of a search, released by BGSBtrDB_DBTraits_ArgsType_dtor.
-struct SearchCursor {
-    SearchCursor() throw() : unk00(0), unk08(0), unk10(0), unk18(0) {}
-    ~SearchCursor() throw() { BGSBtrDB_DBTraits_ArgsType_dtor(this); }
+struct BGSBtrDB_DBTraits_ArgsType {
+    BGSBtrDB_DBTraits_ArgsType() throw() : pNode(0), unk08(0), Diffuse(0), Normal(0) {}
+    ~BGSBtrDB_DBTraits_ArgsType() throw() { BGSBtrDB_DBTraits_ArgsType_dtor(this); }
 
-    void* unk00;
+    void* pNode;
     void* unk08;
-    void* unk10;
-    void* unk18;
+    void* Diffuse;
+    void* Normal;
 };
 
 // Where a search through the entries has got to.
 struct SearchState {
-    SearchCursor cursor;
-    BSFixedString name;
+    BGSBtrDB_DBTraits_ArgsType UserArgs;
+    BSFixedString NameText;
 };
 
 struct Entry;
@@ -6782,7 +6782,7 @@ struct Owner {
     bool BSResource_EntryDBBase_PopIfSameOrBetter_BGSBtrDB(uint32_t id, bool flag);
     bool BSResource_EntryDBBase_LoadEntryFromQueue_BGSBtrDB(Entry* entry, SearchState* state, bool flag) throw();
 
-    uint64_t unk00;
+    uint64_t pRootLocation;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -6799,7 +6799,7 @@ struct Owner {
     uint64_t unk70;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
+    uint64_t ECache_ppTable;
     uint64_t unk90;
     uint64_t unk98;
     uint64_t unkA0;
@@ -6845,15 +6845,15 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
-    uint64_t uiKey;
+    uint64_t KeyHigh;
     uint8_t pad08[0x10];
-    StreamRequest* pNextDead;
+    StreamRequest* pRight; // here a list link: next dead
     uint8_t pad20[0x10];
-    StreamRequest** ppSlot;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 };
 
@@ -6908,11 +6908,11 @@ namespace BSResource {
 
 struct Streamer {
     uint8_t pad00[0x13400];
-    LightLock kLock;
+    LightLock SchedProtect;
     uint8_t padLock[0x8c];
-    StreamRequest* pBestNode;
-    StreamRequest* volatile pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pLowest;
+    StreamRequest* volatile pTombstone;
+    uint32_t TableActive;
 
     Entry* PopMatchingEntry(const Entry* apEntry, CArgs& arArgs);
 };
@@ -6924,21 +6924,21 @@ Entry* Streamer::PopMatchingEntry(const Entry* apEntry, CArgs& arArgsResult) {
     StreamRequest* pdead = 0;
     BSResource_Streamer_ConsumeToSchedule_BGSTerrainChunk(this, &pdead);
     {
-        AutoLightLock guard(kLock);
+        AutoLightLock guard(SchedProtect);
         StreamRequest* pReq = BSResource_Streamer_TableFind_BGSTerrainChunk(this, apEntry);
         if (pReq) {
             pResult = BSResource_Streamer_AcquireEntry_BGSTerrainChunk(this, pReq, &arArgsResult);
-            if (pReq == pBestNode) {
-                pBestNode = BSTIntrusiveRBTree_Iterate_BGSTerrainChunk(pReq);
+            if (pReq == pLowest) {
+                pLowest = BSTIntrusiveRBTree_Iterate_BGSTerrainChunk(pReq);
             }
             BSTIntrusiveRBTree_Remove_BGSTerrainChunk(pReq);
-            StreamRequest** ppSlot = pReq->ppSlot;
-            *ppSlot = pSentinel;
+            StreamRequest** ppSlot = pReq->ppTableSlot;
+            *ppSlot = pTombstone;
             StreamRequest* pOld = pdead;
-            pReq->ppSlot = 0;
-            --uiActiveCount;
+            pReq->ppTableSlot = 0;
+            --TableActive;
             pdead = pReq;
-            pReq->pNextDead = pOld;
+            pReq->pRight = pOld;
         }
     }
     BSResource_Streamer_ReleaseRequestList_BGSTerrainChunk(this, pdead);
@@ -6951,29 +6951,29 @@ Entry* Streamer::PopMatchingEntry(const Entry* apEntry, CArgs& arArgsResult) {
 // @f4 0x1407bf1b0  bsresource/bsresourcestreamer.h:273
 namespace ns_BSResource_Streamer_PruneHeadProcessed_BGSTerrainChunk {
 // The data a node refers to; the class is not identified yet.
-struct Unknown_Data {
+struct BSResource_Entry {
     uint64_t unk00;
-    uint32_t unk08;
-    uint32_t flags;
+    uint32_t NameID_uiDir;
+    uint32_t Ctrl;
 };
 
 // A node of a tree whose parent link keeps a flag in its low bit; the class is not identified yet.
-struct Unknown_Node {
-    uint64_t unk00;
-    uint64_t unk08;
-    Unknown_Node* left;
-    Unknown_Node* right;
-    uint64_t unk20;
-    uintptr_t parentAndFlag;
-    void** slot;
-    Unknown_Data* data;
+struct BSResource_StreamerTraits_StreamRequest {
+    uint64_t KeyHigh;
+    uint64_t KeyLow;
+    BSResource_StreamerTraits_StreamRequest* pLeft;
+    BSResource_StreamerTraits_StreamRequest* pRight;
+    uint64_t ppRoot;
+    uintptr_t ParentAndBlack;
+    void** ppTableSlot;
+    BSResource_Entry* pEntry;
 
-    Unknown_Node* GetParent() const { return reinterpret_cast<Unknown_Node*>(parentAndFlag & ~static_cast<uintptr_t>(1)); }
+    BSResource_StreamerTraits_StreamRequest* GetParent() const { return reinterpret_cast<BSResource_StreamerTraits_StreamRequest*>(ParentAndBlack & ~static_cast<uintptr_t>(1)); }
 
     bool InUse() const
     {
-        if (data) {
-            switch (data->flags & 0x70000000) {
+        if (pEntry) {
+            switch (pEntry->Ctrl & 0x70000000) {
             case 0x30000000:
             case 0x40000000:
             case 0x50000000:
@@ -6985,22 +6985,22 @@ struct Unknown_Node {
         return false;
     }
 
-    Unknown_Node* GetNext() const
+    BSResource_StreamerTraits_StreamRequest* GetNext() const
     {
-        const Unknown_Node* child = this;
-        Unknown_Node* next = nullptr;
-        if (right) {
-            next = right;
-            while (next->left) {
-                next = next->left;
+        const BSResource_StreamerTraits_StreamRequest* child = this;
+        BSResource_StreamerTraits_StreamRequest* next = nullptr;
+        if (pRight) {
+            next = pRight;
+            while (next->pLeft) {
+                next = next->pLeft;
             }
         } else {
-            Unknown_Node* parent = GetParent();
+            BSResource_StreamerTraits_StreamRequest* parent = GetParent();
             while (parent) {
                 if (next) {
                     break;
                 }
-                if (parent->left == child) {
+                if (parent->pLeft == child) {
                     next = parent;
                 } else {
                     child = parent;
@@ -7012,7 +7012,7 @@ struct Unknown_Node {
     }
 };
 
-void BSTIntrusiveRBTree_Remove_BGSTerrainChunk(Unknown_Node* node);
+void BSTIntrusiveRBTree_Remove_BGSTerrainChunk(BSResource_StreamerTraits_StreamRequest* node);
 
 // 0x100 bytes of fields not identified yet.
 struct Unknown_Block100 {
@@ -7071,9 +7071,9 @@ struct Unknown_Block1000 {
 };
 
 // The owner of the tree; the class is not identified yet.
-class Unknown {
+class BSResource_Streamer {
 public:
-    Unknown_Node* BSResource_Streamer_PruneHeadProcessed_BGSTerrainChunk(Unknown_Node** freeList);
+    BSResource_StreamerTraits_StreamRequest* BSResource_Streamer_PruneHeadProcessed_BGSTerrainChunk(BSResource_StreamerTraits_StreamRequest** freeList);
 
     Unknown_Block1000 unk00000;
     Unknown_Block1000 unk01000;
@@ -7106,39 +7106,39 @@ public:
     uint64_t unk13428;
     uint64_t unk13430;
     uint64_t unk13438;
-    uint64_t unk13440;
-    uint64_t unk13448;
-    uint64_t unk13450;
-    uint64_t unk13458;
-    uint64_t unk13460;
-    uint64_t unk13468;
-    uint64_t unk13470;
-    uint64_t unk13478;
+    uint64_t RescheduleSearchRequest_KeyHigh;
+    uint64_t RescheduleSearchRequest_KeyLow;
+    uint64_t RescheduleSearchRequest_pLeft;
+    uint64_t RescheduleSearchRequest_pRight;
+    uint64_t RescheduleSearchRequest_ppRoot;
+    uint64_t RescheduleSearchRequest_ParentAndBlack;
+    uint64_t RescheduleSearchRequest_ppTableSlot;
+    uint64_t RescheduleSearchRequest_pEntry;
     uint64_t unk13480;
-    uint64_t unk13488;
-    Unknown_Node* first;
-    void* freeSlot;
-    uint32_t count;
+    uint64_t pRoot;
+    BSResource_StreamerTraits_StreamRequest* pLowest;
+    void* pTombstone;
+    uint32_t TableActive;
 };
 
 // Releases nodes from the front of the tree until one whose data is still in use; returns that node.
-Unknown_Node* Unknown::BSResource_Streamer_PruneHeadProcessed_BGSTerrainChunk(Unknown_Node** appDeadHead)
+BSResource_StreamerTraits_StreamRequest* BSResource_Streamer::BSResource_Streamer_PruneHeadProcessed_BGSTerrainChunk(BSResource_StreamerTraits_StreamRequest** appDeadHead)
 {
-    Unknown_Node* node = first;
+    BSResource_StreamerTraits_StreamRequest* node = pLowest;
     if (node) {
         do {
             if (node->InUse()) {
                 break;
             }
-            Unknown_Node* next = node->GetNext();
-            if (node == first) {
-                first = next;
+            BSResource_StreamerTraits_StreamRequest* next = node->GetNext();
+            if (node == pLowest) {
+                pLowest = next;
             }
             BSTIntrusiveRBTree_Remove_BGSTerrainChunk(node);
-            *node->slot = freeSlot;
-            node->slot = nullptr;
-            --count;
-            node->right = *appDeadHead;
+            *node->ppTableSlot = pTombstone;
+            node->ppTableSlot = nullptr;
+            --TableActive;
+            node->pRight = *appDeadHead;
             *appDeadHead = node;
             node = next;
         } while (node);
@@ -7153,7 +7153,7 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct BSFixedString {
@@ -7215,7 +7215,7 @@ uint32_t EntryDBBase::QueueToStreamer(const char* apNameText, Entry* apEntry, ui
     while (!BSResource_Streamer_Request_BGSTerrainChunk(kStreamer, apEntry, aPriority, &cargs)) {
         if (!BSResource_EntryDBBase_PopIfSameOrBetter_BGSBtrDB(this, minPrio, true)) {
             BSResource_EntryDBBase_LoadEntryFromQueue_BGSBtrDB(this, apEntry, &cargs, 0);
-            res = ((apEntry->uiState & 0x70000000u) != 0x30000000u) ? 1u : 0u;
+            res = ((apEntry->Ctrl & 0x70000000u) != 0x30000000u) ? 1u : 0u;
             break;
         }
     }
@@ -7249,8 +7249,8 @@ struct Bucket
 
 struct EntryBucketQueue
 {
-    Bucket       m_Buckets[128];         // +0x0000
-    unsigned int m_uiCount;             // +0x0c00
+    Bucket       Buckets[128];         // +0x0000
+    unsigned int uiStep;             // +0x0c00
 };
 
 struct EntryDBBase
@@ -7269,9 +7269,9 @@ void EntryDBBase::Release(Entry *apEntry)
     EntryBucketQueue &queue = ReleaseQueue;
 
     unsigned int a[1];
-    a[0] = queue.m_uiCount + 127;
+    a[0] = queue.uiStep + 127;
 
-    Bucket *bucket = &queue.m_Buckets[a[0] & 127];
+    Bucket *bucket = &queue.Buckets[a[0] & 127];
     BSResource_EntryQueue_Push_BGSTerrainChunk(bucket, apEntry);
 }
 }   // namespace ns_BSResource_EntryDBBase_Release_BGSBtrDB
@@ -7284,7 +7284,7 @@ struct EntryQueue { // src: PDB 1.10.155
     BSSpinLock Lock;
     unsigned int uiPad08;
     unsigned int uiPad0C;
-    Entry* pWrite;
+    Entry* ppTail;
 };
 
 struct ReleaseQueue { // src: PDB 1.10.155
@@ -7398,7 +7398,7 @@ namespace BSResource {
     struct StreamerTraits {
         struct StreamRequest {
             uint64_t pad00[0x38 / 8];
-            HandleT kHandle;
+            HandleT pEntry;
         };
     };
 }
@@ -7436,8 +7436,8 @@ typedef BSResource::RHandleType<BSResource::MyEntry, BSResource::EntryDB<BGSBtrD
 // src: PC_PDB_2019 0x1407bf750
 template <>
 void BSResource::Streamer<MyHandle, 512>::ReleaseRequest(BSResource::StreamerTraits<MyHandle, 512>::StreamRequest* apReq) {
-    MyHandle kHandle = apReq->kHandle;
-    apReq->kHandle.pEntry = 0;
+    MyHandle kHandle = apReq->pEntry;
+    apReq->pEntry.pEntry = 0;
     uint32_t uiIndex = static_cast<uint32_t>(apReq - kRequests);
     SlotInfo& rInfo = kInfos[uiIndex];
     rInfo.kName.~BSFixedString();
@@ -7449,74 +7449,74 @@ void BSResource::Streamer<MyHandle, 512>::ReleaseRequest(BSResource::StreamerTra
 
 // @f4 0x1407bf920  bscore/bstintrusiverbtree.h:204
 namespace ns_BSTIntrusiveRBTree_Remove_BGSTerrainChunk {
-struct TaggedRBNode {
-    uint64_t entryField0;
-    uint64_t entryField1;
-    TaggedRBNode* left;
-    TaggedRBNode* right;
-    TaggedRBNode** rootPtr;
-    uintptr_t parentAndColor;
+struct BSResource_StreamerTraits_StreamRequest {
+    uint64_t KeyHigh;
+    uint64_t KeyLow;
+    BSResource_StreamerTraits_StreamRequest* pLeft;
+    BSResource_StreamerTraits_StreamRequest* pRight;
+    BSResource_StreamerTraits_StreamRequest** ppRoot;
+    uintptr_t ParentAndBlack;
 
-    TaggedRBNode* GetParent() const {
-        return reinterpret_cast<TaggedRBNode*>(parentAndColor & ~static_cast<uintptr_t>(1));
+    BSResource_StreamerTraits_StreamRequest* GetParent() const {
+        return reinterpret_cast<BSResource_StreamerTraits_StreamRequest*>(ParentAndBlack & ~static_cast<uintptr_t>(1));
     }
-    void SetParent(TaggedRBNode* p) {
-        parentAndColor &= static_cast<uintptr_t>(1);
-        parentAndColor |= reinterpret_cast<uintptr_t>(p);
+    void SetParent(BSResource_StreamerTraits_StreamRequest* p) {
+        ParentAndBlack &= static_cast<uintptr_t>(1);
+        ParentAndBlack |= reinterpret_cast<uintptr_t>(p);
     }
     bool IsBlack() const {
-        return (parentAndColor & 1) != 0;
+        return (ParentAndBlack & 1) != 0;
     }
     bool IsRed() const {
-        return (~parentAndColor & 1) != 0;
+        return (~ParentAndBlack & 1) != 0;
     }
     void SetBlack(bool b) {
         if (b) {
-            parentAndColor |= 1;
+            ParentAndBlack |= 1;
         } else {
-            parentAndColor &= ~static_cast<uintptr_t>(1);
+            ParentAndBlack &= ~static_cast<uintptr_t>(1);
         }
     }
     void SetBlackMasked(bool b) {
-        uintptr_t v = parentAndColor;
+        uintptr_t v = ParentAndBlack;
         if (b) {
             v |= 1;
         } else {
             v &= ~static_cast<uintptr_t>(1);
         }
-        parentAndColor = v;
+        ParentAndBlack = v;
     }
 };
 
-extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BGSTerrainChunk_BGSBtrDB_512_LeftRight(TaggedRBNode** rootPtr, TaggedRBNode*& x, TaggedRBNode*& xParent);
-extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BGSTerrainChunk_BGSBtrDB_512_RightLeft(TaggedRBNode** rootPtr, TaggedRBNode*& x, TaggedRBNode*& xParent);
+extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BGSTerrainChunk_BGSBtrDB_512_LeftRight(BSResource_StreamerTraits_StreamRequest** rootPtr, BSResource_StreamerTraits_StreamRequest*& x, BSResource_StreamerTraits_StreamRequest*& xParent);
+extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BGSTerrainChunk_BGSBtrDB_512_RightLeft(BSResource_StreamerTraits_StreamRequest** rootPtr, BSResource_StreamerTraits_StreamRequest*& x, BSResource_StreamerTraits_StreamRequest*& xParent);
 
 // src: reasoned name (intrusive red-black tree node unlink with bit-0 color tag)
-void UnlinkTaggedRBNode(TaggedRBNode* node) {
+void UnlinkTaggedRBNode(BSResource_StreamerTraits_StreamRequest* node) {
     bool isBlack = node->IsBlack();
-    TaggedRBNode** rootPtr = node->rootPtr;
-    TaggedRBNode* x;
-    TaggedRBNode* pparent;
-    TaggedRBNode* y = node;
-    TaggedRBNode* cx;
-    TaggedRBNode* cp;
+    BSResource_StreamerTraits_StreamRequest** rootPtr = node->ppRoot;
+    BSResource_StreamerTraits_StreamRequest* x;
+    BSResource_StreamerTraits_StreamRequest* pparent;
+    BSResource_StreamerTraits_StreamRequest* y = node;
+    BSResource_StreamerTraits_StreamRequest* cx;
+    BSResource_StreamerTraits_StreamRequest* cp;
 
-    TaggedRBNode* left = node->left;
-    TaggedRBNode* right = 0;
+    BSResource_StreamerTraits_StreamRequest* left = node->pLeft;
+    BSResource_StreamerTraits_StreamRequest* right = 0;
     if (left == 0) {
-        cx = node->right;
+        cx = node->pRight;
         x = cx;
     } else {
-        right = node->right;
+        right = node->pRight;
         if (right == 0) {
             cx = left;
             x = cx;
         } else {
             y = right;
-            while (y->left != 0) {
-                y = y->left;
+            while (y->pLeft != 0) {
+                y = y->pLeft;
             }
-            cx = y->right;
+            cx = y->pRight;
             x = cx;
         }
     }
@@ -7528,17 +7528,17 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
             cx->SetParent(cp);
         }
         if (cp != 0) {
-            if (node == cp->left) {
-                cp->left = cx;
+            if (node == cp->pLeft) {
+                cp->pLeft = cx;
             } else {
-                cp->right = cx;
+                cp->pRight = cx;
             }
         } else {
             *rootPtr = cx;
         }
     } else {
         left->SetParent(y);
-        y->left = left;
+        y->pLeft = left;
         if (right == y) {
             cp = y;
             pparent = cp;
@@ -7548,16 +7548,16 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
             if (cx != 0) {
                 cx->SetParent(cp);
             }
-            cp->left = cx;
-            y->right = right;
+            cp->pLeft = cx;
+            y->pRight = right;
             right->SetParent(y);
         }
-        TaggedRBNode* nodeParent = node->GetParent();
+        BSResource_StreamerTraits_StreamRequest* nodeParent = node->GetParent();
         if (nodeParent != 0) {
-            if (node == nodeParent->left) {
-                nodeParent->left = y;
+            if (node == nodeParent->pLeft) {
+                nodeParent->pLeft = y;
             } else {
-                nodeParent->right = y;
+                nodeParent->pRight = y;
             }
         } else {
             *rootPtr = y;
@@ -7571,7 +7571,7 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
     if (isBlack) {
         bool done = false;
         while (!done && cx != *rootPtr && (cx == 0 || cx->IsBlack())) {
-            if (cx == cp->left) {
+            if (cx == cp->pLeft) {
                 done = BSTIntrusiveRBTree_RebalanceAfterRemove_BGSTerrainChunk_BGSBtrDB_512_LeftRight(rootPtr, x, pparent);
             } else {
                 done = BSTIntrusiveRBTree_RebalanceAfterRemove_BGSTerrainChunk_BGSBtrDB_512_RightLeft(rootPtr, x, pparent);
@@ -7600,34 +7600,34 @@ struct ListBlock
 };
 
 // Singly linked list of blocks with a free list for reuse.
-struct BlockList
+struct BSTObjectArena
 {
-    void* vtable;
-    ListBlock* head;        // 0x08
-    ListBlock** tailLink;   // 0x10
-    ListBlock* tail;        // 0x18
-    ListBlock* freeBlocks;  // 0x20
-    ListBlock* readBlock;   // 0x28
-    ListBlock* writeBlock;  // 0x30
+    void* pScrapHeap;
+    ListBlock* pHead;        // 0x08
+    ListBlock** ppTail;   // 0x10
+    ListBlock* pCurr;        // 0x18
+    ListBlock* pAvail;  // 0x20
+    ListBlock* pCurrAddPos;   // 0x28
+    ListBlock* pCurrHeadPos;  // 0x30
 };
 
-void BSTObjectArenaScrapAlloc_Deallocate(BlockList* list, ListBlock* block);
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* list, ListBlock* block);
 
 // Removes the first block; it is either released or kept on the free list.
-void BSTObjectArena_RemoveHeadPage_BGSTerrainChunk(BlockList* list, bool abFreeMemory)
+void BSTObjectArena_RemoveHeadPage_BGSTerrainChunk(BSTObjectArena* list, bool abFreeMemory)
 {
-    ListBlock* block = list->head;
+    ListBlock* block = list->pHead;
     ListBlock* next = block->next;
-    if (block == list->tail)
+    if (block == list->pCurr)
     {
-        list->tailLink = &list->head;
-        list->readBlock = 0;
-        list->writeBlock = 0;
-        list->tail = 0;
+        list->ppTail = &list->pHead;
+        list->pCurrAddPos = 0;
+        list->pCurrHeadPos = 0;
+        list->pCurr = 0;
     }
     else
     {
-        list->writeBlock = next;
+        list->pCurrHeadPos = next;
     }
 
     if (abFreeMemory)
@@ -7636,10 +7636,10 @@ void BSTObjectArena_RemoveHeadPage_BGSTerrainChunk(BlockList* list, bool abFreeM
     }
     else
     {
-        block->next = list->freeBlocks;
-        list->freeBlocks = list->head;
+        block->next = list->pAvail;
+        list->pAvail = list->pHead;
     }
-    list->head = next;
+    list->pHead = next;
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BGSTerrainChunk
 
@@ -7651,22 +7651,22 @@ extern "C" void BSTObjectArena_dtor_BGSTerrainChunk(void* q);
 extern "C" uint8_t BSResource_REntryCache_deadbeef_BGSTerrainChunk;
 
 struct Entry {
-    uint32_t hash;
+    uint32_t NameID_uiFile;
 };
 
-struct BSTScatterTable {
+struct BSResource_REntryCache {
     uint64_t f00;
-    Entry** buckets;
-    uint32_t bucketCount;
-    uint32_t freeSlots;
-    uint32_t count;
+    Entry** ppTable;
+    uint32_t TableSize;
+    uint32_t TombstoneCount;
+    uint32_t Active;
 
     void RehashClearTombstones();
 };
 
 struct Page {
-    Entry* items[128];
-    Page* next;
+    Entry* cBuffer[128];
+    Page* pNext;
 };
 
 struct Iter {
@@ -7677,82 +7677,82 @@ struct Iter {
     bool operator!=(const Iter& o) const { return cur != o.cur; }
     void operator++() {
         ++cur;
-        if (cur >= page->items + 128) {
-            page = page->next;
+        if (cur >= page->cBuffer + 128) {
+            page = page->pNext;
             if (page) {
-                cur = page->items;
+                cur = page->cBuffer;
             }
         }
     }
 };
 
 struct Alloc {
-    uint64_t m_addr;
+    uint64_t pScrapHeap;
     Alloc() { BSTObjectArenaScrapAllocBase_ctor(this); }
 };
 
-struct ChunkQueue {
+struct BSTObjectArena {
     Alloc alloc;
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    Entry** tailEnd;
-    Entry** headPtr;
-    uint32_t count;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    Entry** pCurrAddPos;
+    Entry** pCurrHeadPos;
+    uint32_t Size;
 
-    ChunkQueue()
+    BSTObjectArena()
         : alloc()
-        , head(NULL)
-        , tailNext(&head)
-        , tail(NULL)
-        , freeList(NULL)
-        , tailEnd(NULL)
-        , headPtr(NULL)
-        , count(0) {
+        , pHead(NULL)
+        , ppTail(&pHead)
+        , pCurr(NULL)
+        , pAvail(NULL)
+        , pCurrAddPos(NULL)
+        , pCurrHeadPos(NULL)
+        , Size(0) {
     }
 
-    ~ChunkQueue() {
+    ~BSTObjectArena() {
         BSTObjectArena_dtor_BGSTerrainChunk(this);
     }
 
     Entry** AllocSlot() {
-        if (!tail || tailEnd == tail->items + 128) {
-            Page* page = freeList;
+        if (!pCurr || pCurrAddPos == pCurr->cBuffer + 128) {
+            Page* page = pAvail;
             if (page) {
-                freeList = page->next;
+                pAvail = page->pNext;
             } else {
                 page = (Page*)BSTObjectArenaScrapAlloc_Allocate(this, sizeof(Page));
             }
             if (page) {
-                page->next = NULL;
-                *tailNext = page;
-                tailNext = &page->next;
-                tail = page;
+                page->pNext = NULL;
+                *ppTail = page;
+                ppTail = &page->pNext;
+                pCurr = page;
             } else {
-                tail = NULL;
+                pCurr = NULL;
             }
-            if (!headPtr) {
-                headPtr = (Entry**)tail;
+            if (!pCurrHeadPos) {
+                pCurrHeadPos = (Entry**)pCurr;
             }
-            tailEnd = tail->items;
+            pCurrAddPos = pCurr->cBuffer;
         }
-        ++count;
-        return tailEnd++;
+        ++Size;
+        return pCurrAddPos++;
     }
 
     Entry** EndPtr() const {
-        Entry** e = tailEnd;
-        if (tail && e >= tail->items + 128 && tail->next) {
-            e = tail->next->items;
+        Entry** e = pCurrAddPos;
+        if (pCurr && e >= pCurr->cBuffer + 128 && pCurr->pNext) {
+            e = pCurr->pNext->cBuffer;
         }
         return e;
     }
 
     Iter Begin() const {
-        return (headPtr == tailEnd)
+        return (pCurrHeadPos == pCurrAddPos)
             ? Iter(EndPtr(), NULL)
-            : Iter(head ? headPtr : NULL, head);
+            : Iter(pHead ? pCurrHeadPos : NULL, pHead);
     }
 
     Iter End() const {
@@ -7762,11 +7762,11 @@ struct ChunkQueue {
 
 // Rehashes table buckets to purge tombstone sentinels using a temporary chunk queue.
 // src: reasoned name
-void BSTScatterTable::RehashClearTombstones() {
-    if (count != 0) {
-        ChunkQueue arena;
-        for (uint32_t i = 0; i < bucketCount; ++i) {
-            Entry* const* slot = &buckets[i];
+void BSResource_REntryCache::RehashClearTombstones() {
+    if (Active != 0) {
+        BSTObjectArena arena;
+        for (uint32_t i = 0; i < TableSize; ++i) {
+            Entry* const* slot = &ppTable[i];
             Entry* e = *slot;
             if (e && e != (Entry*)&BSResource_REntryCache_deadbeef_BGSTerrainChunk) {
                 Entry** dst = arena.AllocSlot();
@@ -7776,16 +7776,16 @@ void BSTScatterTable::RehashClearTombstones() {
             }
         }
 
-        memset(buckets, 0, (size_t)bucketCount * 8);
-        freeSlots = 0;
+        memset(ppTable, 0, (size_t)TableSize * 8);
+        TombstoneCount = 0;
 
         Iter it = arena.Begin();
         Iter end = arena.End();
         while (it != end) {
             Entry* e = *it.cur;
-            uint32_t mask = bucketCount - 1;
-            Entry** b = buckets;
-            uint32_t idx = e->hash & mask;
+            uint32_t mask = TableSize - 1;
+            Entry** b = ppTable;
+            uint32_t idx = e->NameID_uiFile & mask;
             uint32_t probes = mask;
             do {
                 if (!b[idx]) {
@@ -7798,8 +7798,8 @@ void BSTScatterTable::RehashClearTombstones() {
             ++it;
         }
     } else {
-        memset(buckets, 0, (size_t)bucketCount * 8);
-        freeSlots = 0;
+        memset(ppTable, 0, (size_t)TableSize * 8);
+        TombstoneCount = 0;
     }
 }
 }   // namespace ns_BSResource_REntryCache_RemoveTombstones_BGSTerrainChunk
@@ -7950,40 +7950,40 @@ namespace BtrStreaming {
 enum { RequestCapacity = 512, TableCapacity = 2 * RequestCapacity };
 
 struct ResourceEntry {
-    unsigned file, extension, directory;
-    volatile unsigned control;
+    unsigned NameID_uiFile, NameID_uiExt, NameID_uiDir;
+    volatile unsigned Ctrl;
     bool queued() const {
-        unsigned state = control & 0x70000000;
+        unsigned state = Ctrl & 0x70000000;
         return state != 0x30000000 && state != 0x40000000 && state != 0x50000000;
     }
 };
 
 struct StreamRequest {
-    uint64_t keyHigh, keyLow;
-    unsigned priority() const { return unsigned(keyHigh >> 32); }
+    uint64_t KeyHigh, KeyLow;
+    unsigned priority() const { return unsigned(KeyHigh >> 32); }
     void setPriority(unsigned value) {
-        keyHigh = (keyHigh & 0xffffffffULL) | (uint64_t(value) << 32);
+        KeyHigh = (KeyHigh & 0xffffffffULL) | (uint64_t(value) << 32);
     }
 
-    StreamRequest *left, *right, **root;
-    uintptr_t parentAndBlack;
-    StreamRequest** slot;
-    ResourceEntry* entry;
+    StreamRequest *pLeft, *pRight, **ppRoot;
+    uintptr_t ParentAndBlack;
+    StreamRequest** ppTableSlot;
+    ResourceEntry* pEntry;
 
     StreamRequest* parent() const {
-        return reinterpret_cast<StreamRequest*>(parentAndBlack & ~uintptr_t(1));
+        return reinterpret_cast<StreamRequest*>(ParentAndBlack & ~uintptr_t(1));
     }
     StreamRequest* successor() {
         StreamRequest* child = this;
         StreamRequest* result = 0;
-        if (right) {
-            result = right;
-            while (result->left) {
-                result = result->left;
+        if (pRight) {
+            result = pRight;
+            while (result->pLeft) {
+                result = result->pLeft;
             }
         } else {
             for (StreamRequest* up = parent(); up && !result;) {
-                if (up->left == child) {
+                if (up->pLeft == child) {
                     result = up;
                 } else {
                     child = up;
@@ -7993,7 +7993,7 @@ struct StreamRequest {
         }
         return result;
     }
-    bool active() const { return entry && entry->queued(); }
+    bool active() const { return pEntry && pEntry->queued(); }
 };
 
 struct RequestList {
@@ -8002,7 +8002,7 @@ struct RequestList {
     void push(StreamRequest* r) {
         StreamRequest* previous = head;
         head = r;
-        r->right = previous;
+        r->pRight = previous;
     }
 };
 
@@ -8020,17 +8020,17 @@ struct SpinWait {
 };
 
 struct BSNonReentrantSpinLock {
-    long value;
+    long uiLock;
     void acquire() {
         SpinWait spin;
-        while (_InterlockedCompareExchange(&value, 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&uiLock, 1, 0) != 0) {
             spin.wait();
         }
         _mm_mfence();
     }
     void release() {
         _mm_mfence();
-        _InterlockedExchange(&value, 0);
+        _InterlockedExchange(&uiLock, 0);
     }
 };
 
@@ -8045,19 +8045,19 @@ struct QueueGuard {
 };
 
 struct IncomingQueue {
-    StreamRequest* entries[TableCapacity];
-    __declspec(align(128)) volatile unsigned start;
-    __declspec(align(128)) volatile unsigned fetched;
-    __declspec(align(128)) volatile unsigned end;
-    __declspec(align(128)) volatile unsigned allocated;
+    StreamRequest* QueueA[TableCapacity];
+    __declspec(align(128)) volatile unsigned uiQueueStart;
+    __declspec(align(128)) volatile unsigned uiQueueFetched;
+    __declspec(align(128)) volatile unsigned uiQueueEnd;
+    __declspec(align(128)) volatile unsigned uiQueueAlloced;
 };
 
 struct StreamRequestKey {
     const StreamRequest* req;
     StreamRequestKey(const StreamRequest* p) : req(p) {}
     bool operator<(const StreamRequestKey& other) const {
-        return (req->keyHigh < other.req->keyHigh) |
-               ((req->keyHigh == other.req->keyHigh) & (req->keyLow < other.req->keyLow));
+        return (req->KeyHigh < other.req->KeyHigh) |
+               ((req->KeyHigh == other.req->KeyHigh) & (req->KeyLow < other.req->KeyLow));
     }
 };
 struct Streamer;
@@ -8069,35 +8069,35 @@ extern StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainChunk(Inc
 extern void BSResource_Streamer_ReleaseRequestList_BGSTerrainChunk(Streamer*, StreamRequest**);
 
 struct Streamer {
-    StreamRequest* slots[TableCapacity];
-    StreamRequest requestPool[RequestCapacity];
-    IncomingQueue incoming, freeRequests;
-    unsigned char arguments[RequestCapacity][40];
-    BSNonReentrantSpinLock lock;
-    __declspec(align(64)) StreamRequest searchRequest;
-    unsigned idGen;
-    StreamRequest *root, *first, *removed;
-    unsigned count;
+    StreamRequest* pTableA[TableCapacity];
+    StreamRequest Queue_ObjectA[RequestCapacity];
+    IncomingQueue Queue_Queued, Queue_Free;
+    unsigned char CArgsA[RequestCapacity][40];
+    BSNonReentrantSpinLock SchedProtect;
+    __declspec(align(64)) StreamRequest RescheduleSearchRequest;
+    unsigned IDGen;
+    StreamRequest *pRoot, *pLowest, *pTombstone;
+    unsigned TableActive;
 
     static StreamRequestKey keyFor(const StreamRequest* node) {
         return node ? StreamRequestKey(node) : StreamRequestKey(&BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk);
     }
     void insert(StreamRequest* item) {
-        if (keyFor(item) < keyFor(first)) {
-            first = item;
+        if (keyFor(item) < keyFor(pLowest)) {
+            pLowest = item;
         }
         StreamRequest* result;
-        BSTIntrusiveRBTree_Insert_BGSTerrainChunk(&root, item, &result);
+        BSTIntrusiveRBTree_Insert_BGSTerrainChunk(&pRoot, item, &result);
     }
     void retire(StreamRequest* item, RequestList& discard) {
-        StreamRequest* const& tombstone = removed;
-        StreamRequest** slot = item->slot;
+        StreamRequest* const& tombstone = pTombstone;
+        StreamRequest** slot = item->ppTableSlot;
         *slot = tombstone;
         StreamRequest* previous = discard.head;
-        item->slot = 0;
-        --count;
+        item->ppTableSlot = 0;
+        --TableActive;
         discard.head = item;
-        item->right = previous;
+        item->pRight = previous;
     }
     unsigned findFreeSlot(unsigned probe) const {
         unsigned slot = TableCapacity;
@@ -8106,7 +8106,7 @@ struct Streamer {
             if (!remaining) {
                 break;
             }
-            if (!slots[probe] || slots[probe] == removed) {
+            if (!pTableA[probe] || pTableA[probe] == pTombstone) {
                 slot = probe;
             }
             --remaining;
@@ -8116,10 +8116,10 @@ struct Streamer {
     }
     void indexRequest(StreamRequest* item) {
         unsigned slot =
-            findFreeSlot((reinterpret_cast<uintptr_t>(item->entry) >> 4) & (TableCapacity - 1));
-        item->slot = &slots[slot];
-        *item->slot = item;
-        ++count;
+            findFreeSlot((reinterpret_cast<uintptr_t>(item->pEntry) >> 4) & (TableCapacity - 1));
+        item->ppTableSlot = &pTableA[slot];
+        *item->ppTableSlot = item;
+        ++TableActive;
     }
 };
 
@@ -8128,19 +8128,19 @@ struct Streamer {
 void BSResource_Streamer_Reschedule_BGSTerrainChunk(Streamer* queue, unsigned aOld, unsigned aNew) {
     RequestList discard;
     {
-        QueueGuard guard(queue->lock);
-        queue->searchRequest.setPriority(aNew + 1);
+        QueueGuard guard(queue->SchedProtect);
+        queue->RescheduleSearchRequest.setPriority(aNew + 1);
         StreamRequest* pending = 0;
-        StreamRequest* item = BSTIntrusiveRBTree_Search_BGSTerrainChunk(queue->root, &queue->searchRequest);
+        StreamRequest* item = BSTIntrusiveRBTree_Search_BGSTerrainChunk(queue->pRoot, &queue->RescheduleSearchRequest);
         while (item && item->priority() <= aOld) {
             StreamRequest* next = item->successor();
-            if (item == queue->first) {
-                queue->first = next;
+            if (item == queue->pLowest) {
+                queue->pLowest = next;
             }
             BSTIntrusiveRBTree_Remove_BGSTerrainChunk(item);
             if (item->active()) {
                 item->setPriority(aNew);
-                item->right = pending;
+                item->pRight = pending;
                 pending = item;
             } else {
                 queue->retire(item, discard);
@@ -8149,11 +8149,11 @@ void BSResource_Streamer_Reschedule_BGSTerrainChunk(Streamer* queue, unsigned aO
         }
         StreamRequest* node = pending;
         while (node) {
-            StreamRequest* next = node->right;
+            StreamRequest* next = node->pRight;
             queue->insert(node);
             node = next;
         }
-        while (StreamRequest* entry = BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainChunk(&queue->incoming)) {
+        while (StreamRequest* entry = BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainChunk(&queue->Queue_Queued)) {
             _mm_mfence();
             if (entry->active()) {
                 unsigned priority = entry->priority();
@@ -8176,41 +8176,41 @@ void BSResource_Streamer_Reschedule_BGSTerrainChunk(Streamer* queue, unsigned aO
 
 // @f4 0x1407c05c0  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_BGSTerrainChunk {
-struct SlotQueue {
+struct BSTObjectArena {
     char pad[0x10];
-    SlotBlock** linkTail;
-    SlotBlock* current;
-    SlotBlock* spare;
-    void** cursor;
-    SlotBlock* first;
-    unsigned int count;
+    SlotBlock** ppTail;
+    SlotBlock* pCurr;
+    SlotBlock* pAvail;
+    void** pCurrAddPos;
+    SlotBlock* pCurrHeadPos;
+    unsigned int Size;
 };
 
-void* BSTObjectArenaScrapAlloc_Allocate(SlotQueue* queue, unsigned long long size);
+void* BSTObjectArenaScrapAlloc_Allocate(BSTObjectArena* queue, unsigned long long size);
 
-void** BSTObjectArena_Reserve_BGSTerrainChunk(SlotQueue* queue)
+void** BSTObjectArena_Reserve_BGSTerrainChunk(BSTObjectArena* queue)
 {
-    if (queue->current == 0 || queue->cursor == queue->current->slots + 128) {
-        SlotBlock* block = queue->spare;
+    if (queue->pCurr == 0 || queue->pCurrAddPos == queue->pCurr->slots + 128) {
+        SlotBlock* block = queue->pAvail;
         if (block != 0) {
-            queue->spare = block->next;
+            queue->pAvail = block->next;
         } else {
             block = static_cast<SlotBlock*>(BSTObjectArenaScrapAlloc_Allocate(queue, sizeof(SlotBlock)));
         }
         if (block != 0) {
             block->next = 0;
-            *queue->linkTail = block;
-            queue->linkTail = &block->next;
+            *queue->ppTail = block;
+            queue->ppTail = &block->next;
         }
-        queue->current = block;
-        queue->cursor = block->slots;
-        if (queue->first == 0) {
-            queue->first = block;
+        queue->pCurr = block;
+        queue->pCurrAddPos = block->slots;
+        if (queue->pCurrHeadPos == 0) {
+            queue->pCurrHeadPos = block;
         }
     }
-    void** slot = queue->cursor;
-    ++queue->count;
-    queue->cursor = slot + 1;
+    void** slot = queue->pCurrAddPos;
+    ++queue->Size;
+    queue->pCurrAddPos = slot + 1;
     return slot;
 }
 }   // namespace ns_BSTObjectArena_Reserve_BGSTerrainChunk
@@ -8232,7 +8232,7 @@ struct Streamer
 {
     uint8_t pad00000[0x13488];
     StreamRequest* pRoot;
-    StreamRequest* pFirst;
+    StreamRequest* pLowest;
 
     static const StreamRequestKey& GetKey(StreamRequest* apReq)
     {
@@ -8248,8 +8248,8 @@ struct Streamer
 void Streamer::BSResource_Streamer_ScheduleRequest_BGSTerrainChunk(StreamRequest* apReq)
 {
     StreamRequest* pcurr;
-    if (GetKey(apReq) < GetKey(pFirst))
-        pFirst = apReq;
+    if (GetKey(apReq) < GetKey(pLowest))
+        pLowest = apReq;
     BSTIntrusiveRBTree_Insert_BGSTerrainChunk(pRoot, apReq, pcurr);
 }
 }   // namespace ns_BSResource_Streamer_ScheduleRequest_BGSTerrainChunk
@@ -8262,10 +8262,10 @@ namespace ns_BSResource_Streamer_ScheduleRequestList_BGSTerrainChunk {
 
 struct StreamRequest
 {
-    uint64_t uiKeyHigh;
-    uint64_t uiKeyLow;
-    StreamRequest* pPad;
-    StreamRequest* pNext;
+    uint64_t KeyHigh;
+    uint64_t KeyLow;
+    StreamRequest* pLeft;
+    StreamRequest* pRight; // here a list link: next
 };
 
 extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk;
@@ -8278,7 +8278,7 @@ struct StreamRequestKey
 
     bool operator<(const StreamRequestKey& arRHS) const
     {
-        return ((pReq->uiKeyLow < arRHS.pReq->uiKeyLow) & (pReq->uiKeyHigh == arRHS.pReq->uiKeyHigh)) | (pReq->uiKeyHigh < arRHS.pReq->uiKeyHigh);
+        return ((pReq->KeyLow < arRHS.pReq->KeyLow) & (pReq->KeyHigh == arRHS.pReq->KeyHigh)) | (pReq->KeyHigh < arRHS.pReq->KeyHigh);
     }
 };
 
@@ -8288,7 +8288,7 @@ struct Streamer
 {
     uint8_t pad00000[0x13488];
     StreamRequest* pRoot;
-    StreamRequest* pFirst;
+    StreamRequest* pLowest;
 
     static const StreamRequestKey& GetKey(StreamRequest* apReq)
     {
@@ -8305,10 +8305,10 @@ void Streamer::BSResource_Streamer_ScheduleRequestList(StreamRequest*& apHead)
     StreamRequest* pReq = apHead;
     while (pReq)
     {
-        StreamRequest* pNext = pReq->pNext;
+        StreamRequest* pNext = pReq->pRight;
         StreamRequest* pcurr;
-        if (GetKey(pReq) < GetKey(pFirst))
-            pFirst = pReq;
+        if (GetKey(pReq) < GetKey(pLowest))
+            pLowest = pReq;
         BSTIntrusiveRBTree_Insert_BGSTerrainChunk(pRoot, pReq, pcurr);
         pReq = pNext;
     }
@@ -8319,30 +8319,30 @@ void Streamer::BSResource_Streamer_ScheduleRequestList(StreamRequest*& apHead)
 // @f4 0x1407c07a0  bscore/bstintrusiverbtree.h:349
 namespace ns_BSTIntrusiveRBTree_Search_BGSTerrainChunk {
 struct TreeKey {
-    uint64_t high;
-    uint64_t low;
+    uint64_t KeyHigh;
+    uint64_t KeyLow;
 };
 
 inline bool operator<(const TreeKey& x, const TreeKey& y)
 {
-    bool sameHigh = x.high == y.high;
-    bool lowLess = x.low < y.low;
-    bool highLess = x.high < y.high;
+    bool sameHigh = x.KeyHigh == y.KeyHigh;
+    bool lowLess = x.KeyLow < y.KeyLow;
+    bool highLess = x.KeyHigh < y.KeyHigh;
     return sameHigh & lowLess | highLess;
 }
 
 inline bool operator>(const TreeKey& x, const TreeKey& y)
 {
-    bool sameHigh = x.high == y.high;
-    bool lowMore = x.low > y.low;
-    bool highMore = x.high > y.high;
+    bool sameHigh = x.KeyHigh == y.KeyHigh;
+    bool lowMore = x.KeyLow > y.KeyLow;
+    bool highMore = x.KeyHigh > y.KeyHigh;
     return sameHigh & lowMore | highMore;
 }
 
-struct TreeNode {
+struct BSResource_StreamerTraits_StreamRequest {
     TreeKey key;      // +0x00
-    TreeNode* left;   // +0x10
-    TreeNode* right;  // +0x18
+    BSResource_StreamerTraits_StreamRequest* pLeft;   // +0x10
+    BSResource_StreamerTraits_StreamRequest* pRight;  // +0x18
 };
 
 extern TreeKey BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk;
@@ -8352,14 +8352,14 @@ struct KeyRef {
     const TreeKey* key;
 };
 
-TreeNode* BSTIntrusiveRBTree_Search_BGSTerrainChunk(TreeNode* apTreeRoot, const TreeKey* const& arKey)
+BSResource_StreamerTraits_StreamRequest* BSTIntrusiveRBTree_Search_BGSTerrainChunk(BSResource_StreamerTraits_StreamRequest* apTreeRoot, const TreeKey* const& arKey)
 {
-    TreeNode* pbestNode = 0;
+    BSResource_StreamerTraits_StreamRequest* pbestNode = 0;
     KeyRef kbest(&BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk);
     while (apTreeRoot) {
         const TreeKey& key = *arKey;
-        bool sameHigh = kbest.key->high == key.high;
-        bool sameLow = kbest.key->low == key.low;
+        bool sameHigh = kbest.key->KeyHigh == key.KeyHigh;
+        bool sameLow = kbest.key->KeyLow == key.KeyLow;
         if (sameHigh & sameLow)
             break;
         const KeyRef& ref = apTreeRoot ? KeyRef(&apTreeRoot->key) : KeyRef(&BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk);
@@ -8368,9 +8368,9 @@ TreeNode* BSTIntrusiveRBTree_Search_BGSTerrainChunk(TreeNode* apTreeRoot, const 
             kbest = ref;
         }
         if (key < *ref.key)
-            apTreeRoot = apTreeRoot->left;
+            apTreeRoot = apTreeRoot->pLeft;
         else if (key > *ref.key)
-            apTreeRoot = apTreeRoot->right;
+            apTreeRoot = apTreeRoot->pRight;
     }
     return pbestNode;
 }
@@ -8385,11 +8385,11 @@ struct HashKey
     unsigned int extra;  // 08
 };
 
-struct HashTable
+struct BSResource_REntryCache
 {
     void* m_flags;            // 00
-    HashKey** entries;      // 08
-    unsigned int capacity;  // 10
+    HashKey** ppTable;      // 08
+    unsigned int TableSize;  // 10
 };
 
 static unsigned long long CombineKey(const HashKey* key)
@@ -8397,14 +8397,14 @@ static unsigned long long CombineKey(const HashKey* key)
     return ((unsigned long long)key->high << 32) | key->low;
 }
 
-HashKey** BSResource_REntryCache_Search_BGSTerrainChunk(HashTable* table, const HashKey* arID, HashKey* apTombstone)
+HashKey** BSResource_REntryCache_Search_BGSTerrainChunk(BSResource_REntryCache* table, const HashKey* arID, HashKey* apTombstone)
 {
-    unsigned int toexamine = table->capacity;
+    unsigned int toexamine = table->TableSize;
     unsigned int mask = toexamine - 1;
     HashKey** result = 0;
     unsigned int index = arID->low & mask;
     do {
-        HashKey** slot = &table->entries[index];
+        HashKey** slot = &table->ppTable[index];
         HashKey* entry = *slot;
         if (entry == 0) {
             if (result == 0) {
@@ -8435,24 +8435,24 @@ HashKey** BSResource_REntryCache_Search_BGSTerrainChunk(HashTable* table, const 
 namespace ns_BSResource_Streamer_TableFind_BGSTerrainChunk {
 struct Entry { char pad[0x38]; uint64_t key; };
 
-struct Table {
-    Entry* buckets[0x400];
+struct BSResource_Streamer {
+    Entry* pTableA[0x400];
     char pad[0x13498 - 0x2000];
-    Entry* sentinel;
-    uint32_t count;
+    Entry* pTombstone;
+    uint32_t TableActive;
 };
 
-Entry* BSResource_Streamer_TableFind_BGSTerrainChunk(Table* self, uint64_t apEntry)
+Entry* BSResource_Streamer_TableFind_BGSTerrainChunk(BSResource_Streamer* self, uint64_t apEntry)
 {
     Entry* preq = 0;
-    uint32_t active = self->count;
+    uint32_t active = self->TableActive;
     uint32_t idx = (apEntry >> 4) & 0x3ff;
     uint32_t count = 0x400;
     while (active != 0 && count != 0) {
-        Entry* e = self->buckets[idx];
+        Entry* e = self->pTableA[idx];
         if (!e) {
             active = 0;
-        } else if (e == self->sentinel) {
+        } else if (e == self->pTombstone) {
         } else if (e->key == apEntry) {
             preq = e;
             active = 0;
@@ -8475,32 +8475,32 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds
 
 struct BSSafeSleep
 {
-    uint32_t retryCount;
+    uint32_t uiCounter;
 };
 
-struct CtrlValue
+struct BSTAtomicValue_unsigned_int
 {
-    volatile long raw;
+    volatile long Value;
 };
 
 struct REntryCache
 {
-    CtrlValue ctrl;
+    BSTAtomicValue_unsigned_int Ctrl;
     bool TryAcquireWriteOrResetCtrl(BSSafeSleep& sleep);
 };
 
 bool REntryCache::TryAcquireWriteOrResetCtrl(BSSafeSleep& arSleeper)
 {
-    CtrlValue writeCtrl = { LONG_MIN };
-    CtrlValue soleReaderCtrl = { 1 };
+    BSTAtomicValue_unsigned_int writeCtrl = { LONG_MIN };
+    BSTAtomicValue_unsigned_int soleReaderCtrl = { 1 };
     const bool acquired =
-        _InterlockedCompareExchange(&ctrl.raw, writeCtrl.raw, soleReaderCtrl.raw) == 1;
+        _InterlockedCompareExchange(&Ctrl.Value, writeCtrl.Value, soleReaderCtrl.Value) == 1;
     if (!acquired)
     {
-        _InterlockedDecrement(&ctrl.raw);
-        if (arSleeper.retryCount < 10000)
+        _InterlockedDecrement(&Ctrl.Value);
+        if (arSleeper.uiCounter < 10000)
         {
-            ++arSleeper.retryCount;
+            ++arSleeper.uiCounter;
             Sleep(0);
         }
         else
@@ -8523,7 +8523,7 @@ struct Object;
 struct Object
 {
 	char pad00[0x13490];
-	unsigned __int64 u13490;
+	unsigned __int64 pLowest;
 };
 
 unsigned __int64 BSTIntrusiveRBTree_Iterate_BGSTerrainChunk(unsigned __int64);
@@ -8531,10 +8531,10 @@ void BSTIntrusiveRBTree_Remove_BGSTerrainChunk(unsigned __int64);
 
 void BSResource_Streamer_UnscheduleRequest_BGSTerrainChunk(Object* apThis, unsigned __int64 apReq)
 {
-	if (apReq == apThis->u13490)
+	if (apReq == apThis->pLowest)
 	{
 	unsigned __int64 bGSTerrainChunk = BSTIntrusiveRBTree_Iterate_BGSTerrainChunk(apReq);
-	apThis->u13490 = bGSTerrainChunk;
+	apThis->pLowest = bGSTerrainChunk;
 	}
 	BSTIntrusiveRBTree_Remove_BGSTerrainChunk(apReq);
 }
@@ -8554,21 +8554,21 @@ struct RefOwner;
 bool BSResource_EntryDBBaseUtil_WaitForEntry(void* ref, bool flag, uint32_t type, void* owner);
 void BSResource_EntryDBBase_ForceLoadEntry_BGSBtrDB(void* list, void* ref, void* owner);
 
-struct RefHolder
+struct BSResource_RHandleType
 {
-    void* ref;
+    void* pEntry;
 };
 
-struct Owner
+struct BSResource_EntryDB_BGSBtrDB_DBTraits
 {
     char pad[0x100];
     void* list;
 };
 
-int BSResource_EntryDB_BGSBtrDB_DBTraits_WaitFor(Owner* owner, RefHolder* arHandle, bool abFlush, uint32_t auiMaxPriority)
+int BSResource_EntryDB_BGSBtrDB_DBTraits_WaitFor(BSResource_EntryDB_BGSBtrDB_DBTraits* owner, BSResource_RHandleType* arHandle, bool abFlush, uint32_t auiMaxPriority)
 {
     int eresult = BSResource::EC_NOT_EXIST;
-    void* pentry = arHandle->ref;
+    void* pentry = arHandle->pEntry;
     if (pentry)
     {
         if (!BSResource_EntryDBBaseUtil_WaitForEntry(pentry, abFlush, auiMaxPriority, owner))

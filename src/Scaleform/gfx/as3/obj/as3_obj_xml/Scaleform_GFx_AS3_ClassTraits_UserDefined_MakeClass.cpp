@@ -24,7 +24,7 @@ public:
     T*     Data;
     UPInt  Size;
     UPInt  Capacity;
-    void*  Heap;
+    void*  Data_pHeap;
 };
 
 // Scaleform::Pickable<T>: a plain pointer wrapper (non-POD, so it travels through a hidden return buffer).
@@ -156,7 +156,7 @@ class CallFrame
 {
 public:
     UPInt unk00;
-    UPInt ScopeStackOffset;    // +0x08
+    UPInt ScopeStackBaseInd;    // +0x08
     uint8_t unk10[0x78];
 };
 
@@ -165,8 +165,8 @@ class CallFrameTable
 {
 public:
     UPInt Size;                // +0x00
-    UPInt unk08;
-    UPInt unk10;
+    UPInt NumPages;
+    UPInt MaxPages;
     CallFrame** Pages;         // +0x18
 
     bool IsEmpty() const { return Size == 0; }
@@ -179,7 +179,7 @@ class VM
 {
 public:
     uint8_t unk00[0x88];
-    ArrayDH<Value, 2, ArrayDefaultPolicy> ScopeStackValues;    // +0x88
+    ArrayDH<Value, 2, ArrayDefaultPolicy> ScopeStack;    // +0x88
     uint8_t unka8[0x48];
     CallFrameTable CallFrames;                                 // +0xf0
 };
@@ -198,8 +198,8 @@ Pickable<Classes::UserDefined> UserDefined::MakeClass()
 
     Traits* pLinked = pLinkedTraits;
     // The scope stack to store starts where the innermost call frame's scope stack starts.
-    UPInt scopeOffset = pVM->CallFrames.IsEmpty() ? 0 : pVM->CallFrames.Back().ScopeStackOffset;
-    pLinked->StoreScopeStack(scopeOffset, pVM->ScopeStackValues);
+    UPInt scopeOffset = pVM->CallFrames.IsEmpty() ? 0 : pVM->CallFrames.Back().ScopeStackBaseInd;
+    pLinked->StoreScopeStack(scopeOffset, pVM->ScopeStack);
 
     {
         // Q14: the class as a Value is a temporary of the Add2StoredScopeStack call; its destructor runs at the end

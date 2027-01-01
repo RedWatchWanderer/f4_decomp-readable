@@ -12,18 +12,18 @@ namespace ns_NiFixedAllocator_Chunk_Init {
 extern void* NiExternalAlignedMalloc(size_t size, uint32_t alignment);
 
 struct Chunk {
-    uint8_t* data;
-    uint8_t unk08;
-    uint8_t count;
+    uint8_t* m_pucData;
+    uint8_t m_ucFirstAvailableBlock;
+    uint8_t m_ucBlocksAvailable;
     void Init(size_t stride, uint8_t count);
 };
 
 void Chunk::Init(size_t stBlockSize, uint8_t ucBlocks)
 {
     uint8_t* data = (uint8_t*)NiExternalAlignedMalloc((size_t)ucBlocks * stBlockSize, 8);
-    unk08 = 0;
-    this->count = ucBlocks;
-    this->data = data;
+    m_ucFirstAvailableBlock = 0;
+    this->m_ucBlocksAvailable = ucBlocks;
+    this->m_pucData = data;
 
     uint8_t index = 0;
     uint8_t* slot = data;
@@ -78,15 +78,15 @@ void NiExternalAlignedFree(void* memory) throw();
 
 struct Chunk
 {
-    char* memory;                      // 0x00
-    uint8_t freeHead;                  // 0x08
-    uint8_t freeCount;                 // 0x09
+    char* m_pucData;                      // 0x00
+    uint8_t m_ucFirstAvailableBlock;                  // 0x08
+    uint8_t m_ucBlocksAvailable;                 // 0x09
 
     void Release(char* block, uint64_t blockSize)
     {
-        *block = freeHead;
-        freeHead = (uint8_t)((uint64_t)(block - memory) / blockSize);
-        ++freeCount;
+        *block = m_ucFirstAvailableBlock;
+        m_ucFirstAvailableBlock = (uint8_t)((uint64_t)(block - m_pucData) / blockSize);
+        ++m_ucBlocksAvailable;
     }
 };
 
@@ -95,29 +95,29 @@ class NiFixedAllocator
 public:
     void NiFixedAllocator_DoDeallocate(char* block);
 
-    uint64_t blockSize;                // 0x00
-    uint8_t blocksPerPage;             // 0x08
+    uint64_t m_stBlockSize;                // 0x00
+    uint8_t m_ucNumBlocks;             // 0x08
     char pad09[7];
     Chunk* m_pkChunks;             // 0x10
     uint64_t m_stNumChunks;                // 0x18
     char pad20[8];
-    Chunk* last;              // 0x28
-    Chunk* current;           // 0x30
-    Chunk* emptyPage;         // 0x38
+    Chunk* m_pkAllocChunk;              // 0x28
+    Chunk* m_pkDeallocChunk;           // 0x30
+    Chunk* m_pkEmptyChunk;         // 0x38
 };
 
 void NiFixedAllocator::NiFixedAllocator_DoDeallocate(char* p)
 {
-    current->Release(p, blockSize);
-    if (current->freeCount == blocksPerPage)
+    m_pkDeallocChunk->Release(p, m_stBlockSize);
+    if (m_pkDeallocChunk->m_ucBlocksAvailable == m_ucNumBlocks)
     {
-        Chunk* empty = emptyPage;
+        Chunk* empty = m_pkEmptyChunk;
         if (empty)
         {
             Chunk* back = &m_pkChunks[m_stNumChunks - 1];
-            if (back == current)
+            if (back == m_pkDeallocChunk)
             {
-                current = empty;
+                m_pkDeallocChunk = empty;
             }
             else if (back != empty)
             {
@@ -125,11 +125,11 @@ void NiFixedAllocator::NiFixedAllocator_DoDeallocate(char* p)
                 *empty = *back;
                 *back = tmp;
             }
-            NiExternalAlignedFree(back->memory);
+            NiExternalAlignedFree(back->m_pucData);
             --m_stNumChunks;
-            last = current;
+            m_pkAllocChunk = m_pkDeallocChunk;
         }
-        emptyPage = current;
+        m_pkEmptyChunk = m_pkDeallocChunk;
     }
 }
 }   // namespace ns_NiFixedAllocator_DoDeallocate
@@ -249,7 +249,7 @@ void NiExternalFree(void* apMemory);
 
 struct Chunk
 {
-    void* pData;
+    void* m_pucData;
     uint64_t uiSize;
 };
 
@@ -259,8 +259,8 @@ public:
     ~NiFixedAllocator();
 
     char pad0[0x10];
-    Chunk* m_pChunks;
-    size_t m_uiNumChunks;
+    Chunk* m_pkChunks;
+    size_t m_stNumChunks;
     char pad20[0x20];
     char m_kCriticalSection[0x28];
 };
@@ -268,9 +268,9 @@ public:
 // src: PC_PDB_2019 0x141b415d0
 NiFixedAllocator::~NiFixedAllocator()
 {
-    for (size_t i = 0; i < m_uiNumChunks; ++i)
-        NiExternalAlignedFree(m_pChunks[i].pData);
-    NiExternalFree(m_pChunks);
+    for (size_t i = 0; i < m_stNumChunks; ++i)
+        NiExternalAlignedFree(m_pkChunks[i].m_pucData);
+    NiExternalFree(m_pkChunks);
     DeleteCriticalSection(m_kCriticalSection);
 }
 }   // namespace ns_NiFixedAllocator_dtor
@@ -285,22 +285,22 @@ extern void* NiExternalAlignedMalloc(size_t stSizeInBytes, size_t stAlignment);
 
 class NiFixedAllocator {
     struct Chunk {
-        unsigned char* data;
-        unsigned char firstAvailable, blocksAvailable;
+        unsigned char* m_pucData;
+        unsigned char m_ucFirstAvailableBlock, m_ucBlocksAvailable;
         void Init(size_t blockSize, unsigned char blocks) {
-            data = static_cast<unsigned char*>(NiExternalAlignedMalloc(blockSize * blocks, 8));
-            firstAvailable = 0;
-            blocksAvailable = blocks;
+            m_pucData = static_cast<unsigned char*>(NiExternalAlignedMalloc(blockSize * blocks, 8));
+            m_ucFirstAvailableBlock = 0;
+            m_ucBlocksAvailable = blocks;
             unsigned char i = 0;
-            for (unsigned char* p = data; i != blocks; p += blockSize)
+            for (unsigned char* p = m_pucData; i != blocks; p += blockSize)
                 *p = ++i;
         }
         void* Allocate(size_t blockSize) {
-            if (!blocksAvailable)
+            if (!m_ucBlocksAvailable)
                 return 0;
-            unsigned char* result = data + firstAvailable * blockSize;
-            firstAvailable = *result;
-            --blocksAvailable;
+            unsigned char* result = m_pucData + m_ucFirstAvailableBlock * blockSize;
+            m_ucFirstAvailableBlock = *result;
+            --m_ucBlocksAvailable;
             return result;
         }
     };
@@ -323,7 +323,7 @@ public:
 // src: PC_PDB_2019 0x141b41690
 void* NiFixedAllocator::Allocate() {
     EnterCriticalSection(&m_kCriticalSection);
-    if (m_pkAllocChunk && !m_pkAllocChunk->blocksAvailable)
+    if (m_pkAllocChunk && !m_pkAllocChunk->m_ucBlocksAvailable)
         m_pkAllocChunk = 0;
     if (m_pkEmptyChunk) {
         m_pkAllocChunk = m_pkEmptyChunk;
@@ -331,7 +331,7 @@ void* NiFixedAllocator::Allocate() {
     }
     if (!m_pkAllocChunk) {
         for (size_t i = 0; i < m_stNumChunks; ++i) {
-            if (m_pkChunks[i].blocksAvailable) {
+            if (m_pkChunks[i].m_ucBlocksAvailable) {
                 m_pkAllocChunk = &m_pkChunks[i];
                 break;
             }
@@ -365,15 +365,15 @@ struct NiFixedAllocator {
     uint8_t unk00[0x30];
     void* m_pkDeallocChunk;
     uint8_t unk38[0x8];
-    uint8_t cs40[0x28];
+    uint8_t m_kCriticalSection[0x28];
 };
 
 extern "C" void NiFixedAllocator_Deallocate(NiFixedAllocator* self, void* p)
 {
-    EnterCriticalSection(self->cs40);
+    EnterCriticalSection(self->m_kCriticalSection);
     self->m_pkDeallocChunk = NiFixedAllocator_VicinityFind(self, p);
     NiFixedAllocator_DoDeallocate(self, p);
-    LeaveCriticalSection(self->cs40);
+    LeaveCriticalSection(self->m_kCriticalSection);
 }
 }   // namespace ns_NiFixedAllocator_Deallocate
 

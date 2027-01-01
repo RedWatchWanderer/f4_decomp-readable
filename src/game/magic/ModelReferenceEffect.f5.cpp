@@ -168,7 +168,7 @@ public:
     void DeactivateAll(float fEaseOutTime);
 
     unsigned char ucUnknown00[0x10];   // meaning unknown
-    unsigned short usFlags;            // 0x10  src: reasoned
+    unsigned short m_uFlags;            // 0x10  src: reasoned
 };
 
 class BGSArtObjectCloneTask
@@ -306,7 +306,7 @@ bool ModelReferenceEffect::CheckArtReady()
                         {
                             pmanager->DeactivateAll(0.0f);
                             pSequence->Activate(0, false, 1.0f, 0.0f, 0, false);
-                            pmanager->usFlags |= 8;
+                            pmanager->m_uFlags |= 8;
                             if (fAge > 0.0f)
                                 pSequence->SetPhase(fAge, false);
                         }

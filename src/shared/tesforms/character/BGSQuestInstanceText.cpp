@@ -55,10 +55,10 @@ namespace ns_BGSQuestInstanceText_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -68,10 +68,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BGSQuestInstanceText_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -97,15 +97,15 @@ class BGSQuestInstanceText {
 public:
     BGSQuestInstanceText();
 
-    uint32_t instanceID;
-    BSTArray stringData;
-    BSTArray globalValues;
-    uint16_t flags;
-    uint8_t state;
+    uint32_t uiID;
+    BSTArray StringDataA;
+    BSTArray ValueDataA;
+    uint16_t usJournalStage;
+    uint8_t ucJournalStageItem;
 };
 
 // src: modding community (Buffout 4 PDB)
-BGSQuestInstanceText::BGSQuestInstanceText() : instanceID(0), flags(0), state(0)
+BGSQuestInstanceText::BGSQuestInstanceText() : uiID(0), usJournalStage(0), ucJournalStageItem(0)
 {
 }
 }   // namespace ns_BGSQuestInstanceText_ctor
@@ -130,15 +130,15 @@ class BGSQuestInstanceText {
 public:
     BGSQuestInstanceText(uint32_t instanceID);
 
-    uint32_t instanceID;
-    BSTArray stringData;
-    BSTArray globalValues;
-    uint16_t flags;
-    uint8_t state;
+    uint32_t uiID;
+    BSTArray StringDataA;
+    BSTArray ValueDataA;
+    uint16_t usJournalStage;
+    uint8_t ucJournalStageItem;
 };
 
 // src: modding community (Buffout 4 PDB)
-BGSQuestInstanceText::BGSQuestInstanceText(uint32_t instanceID) : instanceID(instanceID), flags(0), state(0)
+BGSQuestInstanceText::BGSQuestInstanceText(uint32_t instanceID) : uiID(instanceID), usJournalStage(0), ucJournalStageItem(0)
 {
 }
 }   // namespace ns_BGSQuestInstanceText_ctor_uint
@@ -395,7 +395,7 @@ struct TESGlobal
 	void* unk18;
 	void* cFormEditorID_pString;
 	void* unk28;
-	float value;
+	float fValue;
 };
 
 struct ValueEntry_BGSQuestInstanceText_AddGlobal
@@ -428,10 +428,10 @@ struct BGSQuestInstanceText
 	void BGSQuestInstanceText_AddGlobal(TESGlobal* a_source);
 
 	void* unk00;
-	void* unk08;
+	void* StringDataA_pBuffer;
 	void* unk10;
 	void* unk18;
-	ValueArray_BGSQuestInstanceText_AddGlobal entries;
+	ValueArray_BGSQuestInstanceText_AddGlobal ValueDataA;
 };
 
 void BGSQuestInstanceText::BGSQuestInstanceText_AddGlobal(TESGlobal* apGlobal)
@@ -440,8 +440,8 @@ void BGSQuestInstanceText::BGSQuestInstanceText_AddGlobal(TESGlobal* apGlobal)
 	if (apGlobal) {
 		ValueEntry_BGSQuestInstanceText_AddGlobal data;
 		data.source = apGlobal;
-		data.value = apGlobal->value;
-		entries.push_back(data);
+		data.value = apGlobal->fValue;
+		ValueDataA.push_back(data);
 	}
 	save.Restore();
 }
@@ -480,25 +480,25 @@ unsigned int BGSQuestInstanceText_GetFullNameFormIDForRef(layout::TESObjectREFR*
 
 // @f4 0x1405752e0  shared/tesforms/character/BGSQuestInstanceText.cpp:386
 struct Entry {
-    void* key;
-    uint32_t value;
+    void* pGlobal;
+    uint32_t fValue;
 };
 
 struct Table {
     uint8_t pad0[0x20];
-    Entry* entries;
+    Entry* ValueDataA_pBuffer;
     uint8_t pad28[0x8];
-    uint32_t count;
+    uint32_t ValueDataA_iSize;
 };
 
 bool BGSQuestInstanceText_UpdateValueForGlobal(Table* table, void* key)
 {
     bool found = false;
-    Entry* it = table->count == 0 ? nullptr : table->entries;
-    Entry* end = table->count == 0 ? nullptr : table->entries + table->count;
+    Entry* it = table->ValueDataA_iSize == 0 ? nullptr : table->ValueDataA_pBuffer;
+    Entry* end = table->ValueDataA_iSize == 0 ? nullptr : table->ValueDataA_pBuffer + table->ValueDataA_iSize;
     while (it != end) {
-        if (it->key == key) {
-            it->value = *(uint32_t *)&((fields::TESGlobal *)key)->fValue;
+        if (it->pGlobal == key) {
+            it->fValue = *(uint32_t *)&((fields::TESGlobal *)key)->fValue;
             found = true;
             break;
         }
@@ -567,18 +567,18 @@ void BGSQuestInstanceText::UpdateValueForAlias(BGSBaseAlias const* apAlias, TESQ
 
 // @f4 0x1405753c0  shared/tesforms/character/BGSQuestInstanceText.cpp:664
 namespace ns_BGSQuestInstanceText_SetJournalText {
-struct Record
+struct BGSQuestInstanceText
 {
-    unsigned __int64 field00, field08, field10, field18, field20, field28, field30;
-    unsigned short value;
-    unsigned char flags;
+    unsigned __int64 field00, StringDataA_pBuffer, field10, field18, ValueDataA_pBuffer, field28, field30;
+    unsigned short usJournalStage;
+    unsigned char ucJournalStageItem;
 };
 
 // src: reasoned - assigns the record's 16-bit value and flag byte.
-void SetRecordValueAndFlags(Record* record, unsigned short ausStage, unsigned char aucStageItem)
+void SetRecordValueAndFlags(BGSQuestInstanceText* record, unsigned short ausStage, unsigned char aucStageItem)
 {
-    record->value = ausStage;
-    record->flags = aucStageItem;
+    record->usJournalStage = ausStage;
+    record->ucJournalStageItem = aucStageItem;
 }
 }   // namespace ns_BGSQuestInstanceText_SetJournalText
 
@@ -587,10 +587,10 @@ struct SaveBuffer;
 struct SaveContext;
 
 struct RecordHeader {
-    uint32_t recordId;
+    uint32_t uiID;
     unsigned char recordData[0x34];
-    uint16_t version;
-    uint8_t flags;
+    uint16_t usJournalStage;
+    uint8_t ucJournalStageItem;
 };
 
 extern "C" {
@@ -601,8 +601,8 @@ extern "C" {
 void BGSQuestInstanceText_GetJournalText(const RecordHeader* record, SaveBuffer* apQuest, SaveContext* arOutText)
 {
     if (apQuest) {
-        TESQuest_GetJournalTextForStageItem(apQuest, arOutText, record->version, record->flags);
-        BGSQuestInstanceText_ParseString(arOutText, apQuest, record->recordId);
+        TESQuest_GetJournalTextForStageItem(apQuest, arOutText, record->usJournalStage, record->ucJournalStageItem);
+        BGSQuestInstanceText_ParseString(arOutText, apQuest, record->uiID);
     }
 }
 
@@ -624,12 +624,12 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-struct Request
+struct InstanceDataParserFunc
 {
-    Request(void* source) throw() : source(source), resolved(0), buffer(0), count(0) {}
-    ~Request() throw()
+    InstanceDataParserFunc(void* source) throw() : pQuest(source), pTextData(0), ValueString_pString(0), count(0) {}
+    ~InstanceDataParserFunc() throw()
     {
-        void* memory = buffer;
+        void* memory = ValueString_pString;
         if (memory)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -638,24 +638,24 @@ struct Request
         }
     }
 
-    void* source;
-    void* resolved;
-    void* buffer;
+    void* pQuest;
+    void* pTextData;
+    void* ValueString_pString;
     uint32_t count;
 };
 
 struct Owner
 {
-    void ReplaceTagsWithText_InstanceDataParserFunc(Request* request) throw();
+    void ReplaceTagsWithText_InstanceDataParserFunc(InstanceDataParserFunc* request) throw();
     void BGSQuestInstanceText_ParseString(void* source, uint32_t arg) throw();
 };
 
 void Owner::BGSQuestInstanceText_ParseString(void* apQuest, uint32_t auiInstanceID) throw()
 {
     ScopedMemoryContext scope(0x6c);
-    Request parsefunc(apQuest);
+    InstanceDataParserFunc parsefunc(apQuest);
     if (apQuest)
-        parsefunc.resolved = TESQuest_GetInstanceData_2(apQuest, auiInstanceID);
+        parsefunc.pTextData = TESQuest_GetInstanceData_2(apQuest, auiInstanceID);
     ReplaceTagsWithText_InstanceDataParserFunc(&parsefunc);
 }
 }   // namespace ns_BGSQuestInstanceText_ParseString
@@ -762,10 +762,10 @@ namespace ns_BGSQuestInstanceText_lambda_72cb55ef_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -775,10 +775,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BGSQuestInstanceText_lambda_72cb55ef_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -870,51 +870,51 @@ uint32_t BSTArray_ForEach_TESGlobal(ItemArray* items, Context* functor)
 
 // @f4 0x1405758f0  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_StringData {
-struct Pair
+struct BGSQuestInstanceText_StringData
 {
-    uint32_t key;               // 0x00
-    uint32_t value;             // 0x04
+    uint32_t uiAliasID;               // 0x00
+    uint32_t uiFullNameFormID;             // 0x04
 };
 
-struct PairList
+struct BSTArray_BGSQuestInstanceText_StringData
 {
-    Pair* data;       // 0x00
-    uint32_t capacity;          // 0x08
+    BGSQuestInstanceText_StringData* pBuffer;       // 0x00
+    uint32_t iAllocSize;          // 0x08
     uint32_t pad0c;
-    uint32_t size;              // 0x10
+    uint32_t iSize;              // 0x10
 
-    Pair* begin() { return size == 0 ? 0 : data; }
-    Pair* end() { return size == 0 ? 0 : data + size; }
+    BGSQuestInstanceText_StringData* begin() { return iSize == 0 ? 0 : pBuffer; }
+    BGSQuestInstanceText_StringData* end() { return iSize == 0 ? 0 : pBuffer + iSize; }
 };
 
 class TESForm;
 struct QuestInstanceTextFindFunc
 {
-    uint32_t key;               // 0x00
+    uint32_t uiAliasID;               // 0x00
     char pad04[4];
     void* pForm;               // 0x08
 
-    int Visit(const Pair* pair);
+    int Visit(const BGSQuestInstanceText_StringData* pair);
 };
 
 void* TESForm_GetFormByNumericID(uint32_t value) throw();
 
-inline int QuestInstanceTextFindFunc::Visit(const Pair* pair)
+inline int QuestInstanceTextFindFunc::Visit(const BGSQuestInstanceText_StringData* pair)
 {
     int status = 1;
-    if (pair->key == key)
+    if (pair->uiAliasID == uiAliasID)
     {
-        pForm = TESForm_GetFormByNumericID(pair->value);
+        pForm = TESForm_GetFormByNumericID(pair->uiFullNameFormID);
         status = 0;
     }
     return status;
 }
 
-int BSTArray_ForEach_StringData(PairList* list, QuestInstanceTextFindFunc* functor)
+int BSTArray_ForEach_StringData(BSTArray_BGSQuestInstanceText_StringData* list, QuestInstanceTextFindFunc* functor)
 {
-    Pair* it = list->begin();
+    BGSQuestInstanceText_StringData* it = list->begin();
     int result = 1;
-    Pair* last = list->end();
+    BGSQuestInstanceText_StringData* last = list->end();
     for (; it != last; ++it)
     {
         result = functor->Visit(it);
@@ -1231,8 +1231,8 @@ void InstanceDataParserFunc_dtor(InstanceDataParserFunc* object)
 
 // @f4 0x140576270  shared/tesforms/character/BGSQuestInstanceText.cpp:571
 namespace ns_InstanceDataParserFunc_operator_call {
-struct Identifier {
-    void* data;
+struct BSFixedString {
+    void* pData;
 };
 
 extern "C" void* AliasTag;
@@ -1240,8 +1240,8 @@ extern "C" void* GlobalTag;
 extern "C" void* RelationshipTag;
 extern "C" void* sInvalidTagString_uValue_str;
 
-void BSFixedString_ctor_char(Identifier* self, const char* text);
-void BSFixedString_dtor(Identifier* self);
+void BSFixedString_ctor_char(BSFixedString* self, const char* text);
+void BSFixedString_dtor(BSFixedString* self);
 void* InstanceDataParserFunc_GetAliasText(void* context, void* arg3, void* arg4);
 void* InstanceDataParserFunc_GetGlobalText(void* context, void* arg3, void* arg4);
 void* InstanceDataParserFunc_GetRelationshipText(void* context, void* arg3, void* arg4);
@@ -1250,9 +1250,9 @@ void* InstanceDataParserFunc_operator_call(void* context, const char* name, void
 {
     void* result = 0;
     if (name != 0 && apLabel != 0) {
-        Identifier identifier;
+        BSFixedString identifier;
         BSFixedString_ctor_char(&identifier, name);
-        void* key = identifier.data;
+        void* key = identifier.pData;
         void* prettext;
         bool found = true;
         if (key == AliasTag)

@@ -75,10 +75,10 @@ public:
 
 struct RemoveOnCrippleClosure {
     Actor*& apActor;
-    BGSBodyPart* pThis;
+    BGSBodyPart* __this;
     BSScrapList<BSTempEffect*>& premoveTempEffectA;
     RemoveOnCrippleClosure(Actor*& arActor, BGSBodyPart* apThis, BSScrapList<BSTempEffect*>& arList)
-        : apActor(arActor), pThis(apThis), premoveTempEffectA(arList) {}
+        : apActor(arActor), __this(apThis), premoveTempEffectA(arList) {}
 };
 
 // BSTArray<NiPointer<BSTempEffect>>::ForEach<lambda> for MagicEffectA

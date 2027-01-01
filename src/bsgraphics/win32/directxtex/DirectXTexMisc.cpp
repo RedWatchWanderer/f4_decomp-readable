@@ -341,18 +341,18 @@ bool _LoadScanline(XMVECTOR* pDestination, size_t count, const void* pSource, si
 class ScopedAlignedArrayXMVECTOR
 {
 public:
-    explicit ScopedAlignedArrayXMVECTOR(XMVECTOR* p) : _pointer(p) {}
+    explicit ScopedAlignedArrayXMVECTOR(XMVECTOR* p) : _Myptr(p) {}
     ~ScopedAlignedArrayXMVECTOR()
     {
-        if (_pointer)
-            MemoryManager::GetSingleton().Deallocate(_pointer, true);
+        if (_Myptr)
+            MemoryManager::GetSingleton().Deallocate(_Myptr, true);
     }
 
-    bool operator!() const { return (_pointer == 0); }
-    XMVECTOR* get() const { return _pointer; }
+    bool operator!() const { return (_Myptr == 0); }
+    XMVECTOR* get() const { return _Myptr; }
 
 private:
-    XMVECTOR* _pointer;
+    XMVECTOR* _Myptr;
 };
 
 long _ComputeMSE(const Image& image1, const Image& image2, float& mse, float* mseV)

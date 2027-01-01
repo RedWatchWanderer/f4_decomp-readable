@@ -93,7 +93,7 @@ private:
 
 struct StringManager {
     uint8_t pad00[0x208];
-    ASStringManager* pManager;
+    ASStringManager* pStringManager;
 };
 
 struct LocalVM {
@@ -101,7 +101,7 @@ struct LocalVM {
     StringManager* StringManagerRef;
 
     ASStringManager& GetStringManager() const {
-        return *StringManagerRef->pManager;
+        return *StringManagerRef->pStringManager;
     }
 };
 

@@ -36,20 +36,20 @@ public:
 class NiBound
 {
 public:
-    NiPoint3 center;
+    NiPoint3 m_kCenter;
     float fRadius;
     void Set(const NiPoint3& pos, float radius)
     {
-        center = pos;
+        m_kCenter = pos;
         fRadius = radius;
     }
 };
 class NiTransform
 {
 public:
-    float rotate[3][4];
-    NiPoint3 translate;
-    float scale;
+    float m_Rotate[3][4];
+    NiPoint3 m_Translate;
+    float m_fScale;
 };
 class NiAVObject
 {
@@ -64,8 +64,8 @@ template<class T> class NiTObjectArray
 {
 public:
     virtual ~NiTObjectArray();
-    T* data;
-    unsigned short capacity, freeIndex, size, growth;
+    T* m_pBase;
+    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
 };
 class NiNode : public NiAVObject
 {
@@ -84,10 +84,10 @@ static_assert(sizeof(NiBillboardNode) == 0x150, "NiBillboardNode layout");
 
 void NiBillboardNode::UpdateWorldBound()
 {
-    if (children.size)
+    if (children.m_usESize)
     {
-        float distance = (worldBound.center - world.translate).Length();
-        worldBound.Set(world.translate, worldBound.fRadius + distance);
+        float distance = (worldBound.m_kCenter - world.m_Translate).Length();
+        worldBound.Set(world.m_Translate, worldBound.fRadius + distance);
     }
 }
 }   // namespace ns_NiBillboardNode_UpdateWorldBound
@@ -130,12 +130,12 @@ struct NiPoint3 {
 };
 
 struct NiMatrix3 {
-  __declspec(align(16)) float entry[3][4];
+  __declspec(align(16)) float m_pEntry[3][4];
   void MakeRotation(float angle, float x, float y, float z);
   NiPoint3 transform(const NiPoint3 &p) const {
-    return NiPoint3(p.x * entry[0][0] + p.y * entry[1][0] + p.z * entry[2][0],
-                    p.x * entry[0][1] + p.y * entry[1][1] + p.z * entry[2][1],
-                    p.x * entry[0][2] + p.y * entry[1][2] + p.z * entry[2][2]);
+    return NiPoint3(p.x * m_pEntry[0][0] + p.y * m_pEntry[1][0] + p.z * m_pEntry[2][0],
+                    p.x * m_pEntry[0][1] + p.y * m_pEntry[1][1] + p.z * m_pEntry[2][1],
+                    p.x * m_pEntry[0][2] + p.y * m_pEntry[1][2] + p.z * m_pEntry[2][2]);
   }
 };
 
@@ -144,9 +144,9 @@ struct NiCamera {
   struct Axis {
     NiPoint3 value;
     float alignment;
-  } axes[3];
+  } m_kWorld_m_Rotate[3];
   NiPoint3 m_kWorld_m_Translate;
-  NiPoint3 getAxis(int i) const { return axes[i].value; }
+  NiPoint3 getAxis(int i) const { return m_kWorld_m_Rotate[i].value; }
 };
 
 struct NiBillboardNode {

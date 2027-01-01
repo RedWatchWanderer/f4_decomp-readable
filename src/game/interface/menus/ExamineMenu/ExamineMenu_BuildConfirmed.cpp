@@ -143,10 +143,10 @@ class BGSInventoryList {
 public:
   static bool StandardObjectCompareCallbackFn(TESBoundObject *, TESBoundObject *);
   char eventSource[0x58];
-  BGSInventoryItem *pItems;
-  uint32_t uiCapacity;
+  BGSInventoryItem *DataA_pBuffer;
+  uint32_t DataA_iAllocSize;
   uint32_t uiPad;
-  uint32_t uiSize;
+  uint32_t DataA_iSize;
   uint32_t uiPad2;
   float fCachedWeight;
   uint32_t hOwner;
@@ -163,12 +163,12 @@ public:
     bool operator!=(BGSInventoryItem *aOther) const { return pItem != aOther; }
     BGSInventoryItem *pItem;
   };
-  Iterator begin() { return Iterator(uiSize ? pItems : 0); }
+  Iterator begin() { return Iterator(DataA_iSize ? DataA_pBuffer : 0); }
   BGSInventoryItem *end() {
-    if (!uiSize)
+    if (!DataA_iSize)
       return 0;
     else
-      return pItems + uiSize;
+      return DataA_pBuffer + DataA_iSize;
   }
 };
 
@@ -243,8 +243,8 @@ extern BGSSoundDescriptorForm *ExamineMenuCraftingLoopSound_DO_pForm;
 extern float fWorkbenchExperienceMult_uValue_str, fWorkbenchExperienceBase_uValue_str, fWorkbenchExperienceMax_uValue_str;
 
 struct TutorialEvent {
-  BSFixedString eventName;
-  TESForm *associatedForm;
+  BSFixedString EventName;
+  TESForm *pAssocMsg;
 };
 struct TutorialEventSources {
   char otherSources[0x120];
@@ -264,12 +264,12 @@ struct ApplyChangesFunctor {
   bool bShouldSplitStacks;
   bool bTransferEquippedToSplitStack;
   BGSObjectInstanceExtra *pExtra;
-  TESBoundObject *pObj;
+  TESBoundObject *pObject;
   const BGSMod::Attachment::Mod *pMod;
   int8_t cRank;
-  bool bA;
-  bool bB;
-  int8_t cQuickkey;
+  bool bRemove;
+  bool ExcludeTemporary;
+  int8_t ucFavoriteIndex;
   ApplyChangesFunctor(BGSObjectInstanceExtra *apExtra, TESBoundObject *apObj, const BGSMod::Attachment::Mod *apMod,
                       int8_t acRank, int8_t acQuickkey)
   {
@@ -277,12 +277,12 @@ struct ApplyChangesFunctor {
     bTransferEquippedToSplitStack = false;
     vtable = ApplyChangesFunctor_vftable;
     pExtra = apExtra;
-    pObj = apObj;
+    pObject = apObj;
     pMod = apMod;
     cRank = acRank;
-    bA = false;
-    bB = false;
-    cQuickkey = acQuickkey;
+    bRemove = false;
+    ExcludeTemporary = false;
+    ucFavoriteIndex = acQuickkey;
   }
 };
 
@@ -294,7 +294,7 @@ struct InventoryUserUIInterfaceEntry {
       const unsigned short *heap;
       unsigned short inlineData[4];
     };
-    unsigned size;
+    unsigned iSize;
     const unsigned short *data() const { return local ? inlineData : heap; }
   } usStackIndexA;
   bool GetIsFavorite() const;
@@ -304,15 +304,15 @@ extern InventoryUserUIInterfaceEntry InventoryUserUIInterface_INVALID_ENTRY;
 
 struct InventoryUserUIInterface {
   char inventoryState[0x60];
-  InventoryUserUIInterfaceEntry *pStackedEntries;
-  uint32_t uiCapacity;
+  InventoryUserUIInterfaceEntry *StackedEntriesA_pBuffer;
+  uint32_t StackedEntriesA_iAllocSize;
   uint32_t uiPad;
-  uint32_t uiSize;
+  uint32_t StackedEntriesA_iSize;
   uint32_t uiPad2;
   bool bEntriesInvalid;
   InventoryUserUIInterfaceEntry &GetEntry(int index) {
-    if (!bEntriesInvalid && index >= 0 && static_cast<unsigned>(index) < uiSize)
-      return pStackedEntries[static_cast<unsigned>(index)];
+    if (!bEntriesInvalid && index >= 0 && static_cast<unsigned>(index) < StackedEntriesA_iSize)
+      return StackedEntriesA_pBuffer[static_cast<unsigned>(index)];
     return InventoryUserUIInterface_INVALID_ENTRY;
   }
 };
@@ -321,8 +321,8 @@ struct ModChoiceData {
   BGSMod::Attachment::Mod *pMod;
   const BGSConstructibleObject *pRecipe;
   char requirements[0x20];
-  uint8_t ucRank;
-  uint8_t ucIndex;
+  uint8_t cRank;
+  uint8_t Index;
 };
 
 class ExamineMenu;
@@ -331,33 +331,33 @@ static __forceinline bool VisitLooseMod(LooseModVisitor &visitor, BGSInventoryIt
 
 // BGSInventoryItem::ForEachStack<FindStackLambda>, kept out of line by the game.
 struct FindStackLambda {
-  BGSObjectInstanceExtra **ppExtra;
-  ExamineMenu *pMenu;
-  InventoryUserUIInterfaceEntry *pEntry;
-  unsigned int *puiStackID;
+  BGSObjectInstanceExtra **pextra;
+  ExamineMenu *__this;
+  InventoryUserUIInterfaceEntry *rcurrEntry;
+  unsigned int *stackID;
 };
 extern int BGSInventoryItem_ForEachStack_lambda_10867f62(const BGSInventoryItem *self, const FindStackLambda &arFunctor);
 
 // Closures of the mod visit on the current instance extra (lambda bodies live in BGSObjectInstanceExtra_ForEachModIndexData_lambda_e785bbf9).
 struct ModVisitor {
-  const BSExtraData **ppExtra;
+  const BSExtraData **pcurrent;
 };
 struct ModVisitorStop {
-  bool *pbStop;
-  ModVisitor *pVisitor;
+  bool *abIgnoreCollections;
+  ModVisitor *arFunctor;
 };
 struct ModVisitorRef {
-  ModVisitorStop *pFunctor;
+  ModVisitorStop *arFunctor;
 };
 extern void BGSObjectInstanceExtra_ForEachModIndexData_lambda_e785bbf9(const BSExtraData *self, ModVisitorRef *apFunctor);
 
 // Closure of the loose mod search over the shared container, and its wrapper for a container without a list.
 struct LooseModVisitor {
-  ExamineMenu *pMenu;
+  ExamineMenu *__this;
 };
 struct ContainerVisitor {
-  BGSInventoryItem *pScratchItem;
-  LooseModVisitor *pVisitor;
+  BGSInventoryItem *ritem;
+  LooseModVisitor *arFunctor;
 };
 extern void TESContainer_ForEachContainerObject_lambda_e5f0aa51(TESContainer *self, ContainerVisitor *apFunctor);
 
@@ -382,9 +382,9 @@ public:
   TESObjectREFR *spSharedContainerRef;              // 0xe0
   char workbenchState[0x2d0 - 0xe8];
   ModChoiceData *ModChoiceArray;                    // 0x2d0
-  uint32_t uiModChoiceCapacity;
+  uint32_t ModChoiceArray_iAllocSize;
   uint32_t uiModChoicePad;
-  uint32_t uiModChoiceSize;                         // 0x2e0
+  uint32_t ModChoiceArray_iSize;                         // 0x2e0
   uint32_t uiModChoicePad2;
   uint32_t uiModChoiceIndex;                        // 0x2e8
   char selectionState[0xc];
@@ -450,9 +450,9 @@ static __forceinline bool VisitLooseMod(LooseModVisitor &visitor, BGSInventoryIt
   ModRankVisitor rankVisitor = {&rank};
   ForEachStack(item, rankVisitor);
   if (object->cFormType == MISC_ID && IsLooseModForm(object) &&
-      visitor.pMenu->GetModChoice().pMod == static_cast<TESObjectMISC *>(object)->GetDefaultMod() &&
-      visitor.pMenu->GetModChoice().ucRank == rank) {
-    visitor.pMenu->RemoveItemFromWorkshopContainers(object, 1);
+      visitor.__this->GetModChoice().pMod == static_cast<TESObjectMISC *>(object)->GetDefaultMod() &&
+      visitor.__this->GetModChoice().cRank == rank) {
+    visitor.__this->RemoveItemFromWorkshopContainers(object, 1);
     return true;
   }
   return false;
@@ -472,8 +472,8 @@ static __forceinline void ForEachInventoryItem(TESObjectREFR *ref, LooseModVisit
     TESContainer *container = TESObjectREFR_HasContainer(ref);
     if (container) {
       ContainerVisitor wrapper;
-      wrapper.pScratchItem = &BGSInventoryItem::GetScratchItem();
-      wrapper.pVisitor = &visitor;
+      wrapper.ritem = &BGSInventoryItem::GetScratchItem();
+      wrapper.arFunctor = &visitor;
       TESContainer_ForEachContainerObject_lambda_e5f0aa51(container, &wrapper);
     }
   }
@@ -493,20 +493,20 @@ void ExamineMenu::BuildConfirmed(bool aOwnerIsWorkbench) {
                                  true, false, 0);
   }
   BGSInventoryItem::CheckStackIDFunctor comparefunc(entry.usStackIndexA.data()[0]);
-  if (uiModChoiceIndex < uiModChoiceSize)
+  if (uiModChoiceIndex < ModChoiceArray_iSize)
     TESObjectREFR_Events::SendOnPlayerModArmorWeapon(object, ModChoiceArray[uiModChoiceIndex].pMod);
 
   const BSExtraData *pcurrent = GetCurrentModExtra();
   const BSExtraData *pextra = GetModExtra();
   if (pcurrent) {
     ModVisitor visitor;
-    visitor.ppExtra = &pextra;
+    visitor.pcurrent = &pextra;
     bool stop = false;
     ModVisitorStop functor;
-    functor.pbStop = &stop;
-    functor.pVisitor = &visitor;
+    functor.abIgnoreCollections = &stop;
+    functor.arFunctor = &visitor;
     ModVisitorRef ref;
-    ref.pFunctor = &functor;
+    ref.arFunctor = &functor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_e785bbf9(pcurrent, &ref);
   }
 
@@ -550,7 +550,7 @@ void ExamineMenu::BuildConfirmed(bool aOwnerIsWorkbench) {
 
   if (ret.GetBool()) {
     LooseModVisitor visitor;
-    visitor.pMenu = this;
+    visitor.__this = this;
     ForEachInventoryItem(spSharedContainerRef, visitor);
   } else {
     Value autoBuild;
@@ -575,10 +575,10 @@ void ExamineMenu::BuildConfirmed(bool aOwnerIsWorkbench) {
   {
     BSFixedString name;
     TutorialEvent tutorialEvent;
-    BSFixedString_ctor_2(&tutorialEvent.eventName, *BSFixedString_ctor_char(&name, "ModdingSuccess"));
-    tutorialEvent.associatedForm = 0;
+    BSFixedString_ctor_2(&tutorialEvent.EventName, *BSFixedString_ctor_char(&name, "ModdingSuccess"));
+    tutorialEvent.pAssocMsg = 0;
     BSTEventSource_TutorialEvent_Notify(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->tutorialSource, tutorialEvent);
-    BSFixedString_dtor(&tutorialEvent.eventName);
+    BSFixedString_dtor(&tutorialEvent.EventName);
     BSFixedString_dtor(&name);
   }
   TESFurniture *furniture = spWorkbenchRef && GetObjectReference(spWorkbenchRef)->cFormType == 0x2a

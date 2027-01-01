@@ -15,14 +15,14 @@ class hkbStateMachine;
 class hkbNode : public hkReferencedObject
 {
 public:
-    hkUint64 unk10;
-    hkUint64 unk18;
+    hkUint64 m_variableBindingSet;
+    hkUint64 m_cachedBindables_m_data;
     hkUint64 unk20;
     hkUint64 unk28;
-    hkUint64 unk30;
-    hkUint64 unk38;
+    hkUint64 m_userData;
+    hkUint64 m_name;
     hkUint64 unk40;
-    hkUint64 unk48;
+    hkUint64 m_nodeInfo;
 };
 
 class hkbGenerator : public hkbNode
@@ -71,20 +71,20 @@ public:
 class hkbCharacter : public hkReferencedObject
 {
 public:
-    hkUint64 unk10;
+    hkUint64 m_nearbyCharacters_m_data;
     hkUint64 unk18;
-    hkUint64 unk20;
+    hkUint64 m_userData;
     hkUint64 unk28;
-    hkUint64 unk30;
-    hkUint64 unk38;
-    hkUint64 unk40;
-    hkUint64 unk48;
-    hkUint64 unk50;
-    hkUint64 unk58;
-    hkUint64 unk60;
-    hkUint64 unk68;
-    hkUint64 unk70;
-    hkUint64 unk78;
+    hkUint64 m_generatorOutput;
+    hkUint64 m_name;
+    hkUint64 m_ragdollDriver;
+    hkUint64 m_ragdollInterface;
+    hkUint64 m_characterControllerDriver;
+    hkUint64 m_footIkDriver;
+    hkUint64 m_handIkDriver;
+    hkUint64 m_dockingDriver;
+    hkUint64 m_aiControlDriver;
+    hkUint64 m_setup;
     hkbBehaviorGraph* m_behaviorGraph;
 };
 
@@ -168,8 +168,8 @@ public:
     class StateInfo : public hkReferencedObject
     {
     public:
-        hkUint64 unk10;
-        hkUint64 unk18;
+        hkUint64 m_variableBindingSet;
+        hkUint64 m_cachedBindables_m_data;
         hkUint64 unk20;
         hkUint64 unk28;
         hkArray<void*> m_listeners;

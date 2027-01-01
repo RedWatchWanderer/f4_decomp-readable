@@ -21,8 +21,8 @@ class BSTBTreePolicy
 public:
     struct Node
     {
-        Entry        entries[4];       // 0x00
-        Node*        children[5];      // 0x40
+        Entry        Entries[4];       // 0x00
+        Node*        pNodes[5];      // 0x40
         unsigned int uiUsedEntries;    // 0x68
     };
 
@@ -39,8 +39,8 @@ void BSTBTreePolicy<Key, T, Entry, Allocator, ulNodeSize, ulNodeLevelCount>::Mov
     const unsigned int uiDistance = auiDest - auiStart;
     if (uiDistance && auiCount)
     {
-        memmove_s(&apNode->entries[auiDest], sizeof(Entry) * auiCount, &apNode->entries[auiStart], sizeof(Entry) * auiCount);
-        memmove_s(&apNode->children[auiDest] + 1, sizeof(Node*) * auiCount, &apNode->children[auiStart] + 1, sizeof(Node*) * auiCount);
+        memmove_s(&apNode->Entries[auiDest], sizeof(Entry) * auiCount, &apNode->Entries[auiStart], sizeof(Entry) * auiCount);
+        memmove_s(&apNode->pNodes[auiDest] + 1, sizeof(Node*) * auiCount, &apNode->pNodes[auiStart] + 1, sizeof(Node*) * auiCount);
     }
 }
 

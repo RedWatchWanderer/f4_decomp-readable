@@ -336,31 +336,31 @@ class Arg1;
 struct Object
 {
 	char pad00[0x30];
-	float f30;
+	float State;
 	char pad34[0x4];
-	float f38;
-	float f3c;
-	float f40;
-	float f44;
-	float f48;
-	float f4c;
-	float f50;
-	float f54;
-	float f58;
-	float f5c;
-	float f60;
-	float f64;
-	float f68;
-	float f6c;
-	float f70;
-	float f74;
-	float f78;
-	float f7c;
-	float f80;
-	float f84;
-	float f88;
-	float f8c;
-	float f90;
+	float NormalizedTranslation_x;
+	float NormalizedTranslation_y;
+	float NormalizedTranslation_z;
+	float StartVelocity_x;
+	float StartVelocity_y;
+	float StartVelocity_z;
+	float EndVelocity_x;
+	float EndVelocity_y;
+	float EndVelocity_z;
+	float NormalizedRotation_x;
+	float NormalizedRotation_y;
+	float NormalizedRotation_z;
+	float StartRotSpeed_x;
+	float StartRotSpeed_y;
+	float StartRotSpeed_z;
+	float EndRotSpeed_x;
+	float EndRotSpeed_y;
+	float EndRotSpeed_z;
+	float fStartTime;
+	float fEndTime;
+	float fStartRotateTime;
+	float fEndRotateTime;
+	float fClipTime;
 };
 
 class Arg1
@@ -373,30 +373,30 @@ public:
 
 void MovementTweenerAgentFixedDelta_SaveGame(Object* apThis, Arg1* arStream)
 {
-	arStream->DoWrite(apThis->f38);
-	arStream->DoWrite(apThis->f3c);
-	arStream->DoWrite(apThis->f40);
-	arStream->DoWrite(apThis->f44);
-	arStream->DoWrite(apThis->f48);
-	arStream->DoWrite(apThis->f4c);
-	arStream->DoWrite(apThis->f50);
-	arStream->DoWrite(apThis->f54);
-	arStream->DoWrite(apThis->f58);
-	arStream->DoWrite(apThis->f5c);
-	arStream->DoWrite(apThis->f60);
-	arStream->DoWrite(apThis->f64);
-	arStream->DoWrite(apThis->f68);
-	arStream->DoWrite(apThis->f6c);
-	arStream->DoWrite(apThis->f70);
-	arStream->DoWrite(apThis->f74);
-	arStream->DoWrite(apThis->f78);
-	arStream->DoWrite(apThis->f7c);
-	arStream->DoWrite(apThis->f80);
-	arStream->DoWrite(apThis->f84);
-	arStream->DoWrite(apThis->f30);
-	arStream->DoWrite(apThis->f90);
-	arStream->DoWrite(apThis->f88);
-	arStream->DoWrite(apThis->f8c);
+	arStream->DoWrite(apThis->NormalizedTranslation_x);
+	arStream->DoWrite(apThis->NormalizedTranslation_y);
+	arStream->DoWrite(apThis->NormalizedTranslation_z);
+	arStream->DoWrite(apThis->StartVelocity_x);
+	arStream->DoWrite(apThis->StartVelocity_y);
+	arStream->DoWrite(apThis->StartVelocity_z);
+	arStream->DoWrite(apThis->EndVelocity_x);
+	arStream->DoWrite(apThis->EndVelocity_y);
+	arStream->DoWrite(apThis->EndVelocity_z);
+	arStream->DoWrite(apThis->NormalizedRotation_x);
+	arStream->DoWrite(apThis->NormalizedRotation_y);
+	arStream->DoWrite(apThis->NormalizedRotation_z);
+	arStream->DoWrite(apThis->StartRotSpeed_x);
+	arStream->DoWrite(apThis->StartRotSpeed_y);
+	arStream->DoWrite(apThis->StartRotSpeed_z);
+	arStream->DoWrite(apThis->EndRotSpeed_x);
+	arStream->DoWrite(apThis->EndRotSpeed_y);
+	arStream->DoWrite(apThis->EndRotSpeed_z);
+	arStream->DoWrite(apThis->fStartTime);
+	arStream->DoWrite(apThis->fEndTime);
+	arStream->DoWrite(apThis->State);
+	arStream->DoWrite(apThis->fClipTime);
+	arStream->DoWrite(apThis->fStartRotateTime);
+	arStream->DoWrite(apThis->fEndRotateTime);
 }
 
 // @f4 0x1424f8840  bspathfinding/MovementTweenerAgentFixedDelta.cpp:413

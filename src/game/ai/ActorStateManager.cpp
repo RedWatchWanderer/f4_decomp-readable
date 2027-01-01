@@ -46,7 +46,7 @@ namespace ns_ActorStateManager_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -58,11 +58,11 @@ bool ActorStateManager_lambda_4b841932_operator_call(void* context, Entry** aHan
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -117,7 +117,7 @@ struct Object
 {
 	char pad00[0x128];
 	Member128_Object k128;
-	unsigned __int64 u300;
+	unsigned __int64 pCurrentProcess;
 };
 
 unsigned int Actor_GetProcessLevel();
@@ -127,7 +127,7 @@ void ActorStateManger_SetSitSleepState(Object* apThis, unsigned int auiArg1)
 {
 	if (apThis)
 	{
-	unsigned __int64 u3002 = apThis->u300;
+	unsigned __int64 u3002 = apThis->pCurrentProcess;
 	if (u3002)
 	{
 	unsigned int processLevel = Actor_GetProcessLevel();
@@ -146,7 +146,7 @@ namespace ns_ActorStateManager_TestAction {
 
 struct TESAmmo {
     char ammoData[0x16c];
-    unsigned char flags;
+    unsigned char data_cFlags;
 };
 
 struct TESObjectWEAP {
@@ -158,24 +158,24 @@ struct TESObjectWEAP {
 
 struct TBO_InstanceData {
     virtual void Destroy(unsigned flags);
-    volatile long refCount;
+    volatile long uiRefCount;
     char instanceData[0x68 - 12];
     TESAmmo* ammo;
 };
 
-struct BGSObjectInstanceWeap {
-    TESObjectWEAP* weapon;
-    TBO_InstanceData* instanceData;
+struct BGSObjectInstanceT_TESObjectWEAP {
+    TESObjectWEAP* pObject;
+    TBO_InstanceData* spInstanceData;
 
     void Release() {
-        TBO_InstanceData* held = instanceData;
-        if (held && !_InterlockedDecrement(&held->refCount)) {
+        TBO_InstanceData* held = spInstanceData;
+        if (held && !_InterlockedDecrement(&held->uiRefCount)) {
             held->Destroy(1);
         }
     }
 
     TESAmmo* GetAmmo() const {
-        return instanceData ? instanceData->ammo : weapon->defaultAmmo;
+        return spInstanceData ? spInstanceData->ammo : pObject->defaultAmmo;
     }
 };
 
@@ -230,7 +230,7 @@ extern bool ActorState_DoGetMoveModeBits(void*, unsigned);
 extern void* Actor_GetActionCostActorValue(Actor*);
 extern bool BSInputEnableManager_OtherEventEnabled(void*, unsigned);
 extern bool BSInputEnableManager_UserEventEnabled(void*, unsigned);
-extern BGSObjectInstanceWeap* Actor_GetCurrentWeapon(Actor*, BGSObjectInstanceWeap*, BGSEquipIndex);
+extern BGSObjectInstanceT_TESObjectWEAP* Actor_GetCurrentWeapon(Actor*, BGSObjectInstanceT_TESObjectWEAP*, BGSEquipIndex);
 extern unsigned Actor_GetAttackState(Actor*, BGSEquipIndex);
 extern TESAmmo* Actor_GetCurrentAmmo(Actor*, BGSEquipIndex);
 extern unsigned Actor_GetCurrentAmmoCount(Actor*, BGSEquipIndex);
@@ -248,13 +248,13 @@ class BGSAction;
 class BGSActionData {
 public:
     void* vftable;
-    Actor* source;
-    TESObjectREFR* target;
+    Actor* spRef;
+    TESObjectREFR* spTargetRef;
     BGSAction* action;
-    unsigned actionFlags;
+    unsigned ePriority;
     BGSEquipIndex equipIndex;
     char outputData[0x38 - 0x28];
-    int result;
+    int iResult;
     char tailData[96 - 0x3c];
 
     bool IsDefaultAction(unsigned auiIndex) const {
@@ -278,8 +278,8 @@ namespace ActorStateManager {
 
 bool ActorStateManager::TestAction(BGSActionData& arData) {
     bool bretVal = true;
-    if (arData.source) {
-        Actor* pactor = arData.source->formType == 0x41 ? arData.source : 0;
+    if (arData.spRef) {
+        Actor* pactor = arData.spRef->formType == 0x41 ? arData.spRef : 0;
         bool bragdolledAndKnocking = false;
         if (pactor && (Actor_ShouldBeRagdolled(pactor) || ((pactor->flags1 >> 21 & 15) - 5 <= 1))) {
             bragdolledAndKnocking = arData.IsDefaultAction(107) || arData.IsDefaultAction(110);
@@ -294,7 +294,7 @@ bool ActorStateManager::TestAction(BGSActionData& arData) {
         if (pactor && (!Actor_ShouldBeRagdolled(pactor) || (bretVal && !bragdolledAndKnocking)) &&
             !arData.IsSpecialAction(AnimationSystemUtils_GetDefaultObjectForActionInitializeToBaseState) && !arData.IsSpecialAction(AnimationSystemUtils_GetDefaultObjectForActionInstantInitializeToBaseState)) {
             typedef bool (*GetGraphVarBoolFn)(void*, unsigned, bool*);
-            if (reinterpret_cast<GetGraphVarBoolFn>(arData.source->graphMethods[17])(&arData.source->graphMethods, 7, &bisGraphAnimated) &&
+            if (reinterpret_cast<GetGraphVarBoolFn>(arData.spRef->graphMethods[17])(&arData.spRef->graphMethods, 7, &bisGraphAnimated) &&
                 bisGraphAnimated && static_cast<bool>((pactor->flags2 >> 21) & 1)) {
                 ActorStateManager_SetStatesBeforeAction(arData);
                 ActorStateManager_SetStatesAfterAction(arData, false);
@@ -315,32 +315,32 @@ bool ActorStateManager::TestAction(BGSActionData& arData) {
             if (arData.IsDefaultAction(58)) {
                 if (!(pactor->GetActorValue(Actor_GetActionCostActorValue(pactor)) > 0.0f) ||
                     (pactor && pactor == TESObjectREFR_pPlayerRefr && (!BSInputEnableManager_OtherEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 0x400) || !BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 1)))) {
-                    arData.result = -1;
+                    arData.iResult = -1;
                     bretVal = false;
                 }
             } else if (arData.IsDefaultAction(60)) {
                 if (!Actor_CanDrawWeapon(pactor) && pactor->WeaponState() < 3) {
-                    arData.result = -1;
+                    arData.iResult = -1;
                     bretVal = false;
                 }
             } else if (arData.IsDefaultAction(37)) {
                 BGSEquipIndex slot = arData.equipIndex;
-                BGSObjectInstanceWeap selection;
-                TESObjectWEAP* weapon = Actor_GetCurrentWeapon(pactor, &selection, slot)->weapon;
+                BGSObjectInstanceT_TESObjectWEAP selection;
+                TESObjectWEAP* weapon = Actor_GetCurrentWeapon(pactor, &selection, slot)->pObject;
                 selection.Release();
                 unsigned attackState = Actor_GetAttackState(pactor, slot);
                 float value = pactor->GetActorValue(BSTSingletonImplicit_ActorValue_QInstance()[1]);
                 if (pactor == TESObjectREFR_pPlayerRefr && weapon && weapon->animType == 7 && attackState && !(value > 0.0f)) {
-                    arData.result = -1;
+                    arData.iResult = -1;
                     bretVal = false;
                 }
             } else if (arData.IsDefaultAction(41)) {
                 BGSEquipIndex slot = arData.equipIndex;
-                BGSObjectInstanceWeap selection;
-                TESObjectWEAP* weapon = Actor_GetCurrentWeapon(pactor, &selection, slot)->weapon;
+                BGSObjectInstanceT_TESObjectWEAP selection;
+                TESObjectWEAP* weapon = Actor_GetCurrentWeapon(pactor, &selection, slot)->pObject;
                 selection.Release();
                 if (weapon && weapon->animType == 7 && pactor->WeaponState() >= 3 && !Actor_GetCurrentAmmo(pactor, slot) && !static_cast<bool>((pactor->flags2 >> 4) & 1)) {
-                    arData.result = -1;
+                    arData.iResult = -1;
                     bretVal = false;
                     if (pactor == TESObjectREFR_pPlayerRefr) {
                         SendHUDMessage_ShowHUDMessage(sNoAmmo_uValue_str, 0, true, true);
@@ -348,19 +348,19 @@ bool ActorStateManager::TestAction(BGSActionData& arData) {
                 }
             } else if (arData.IsDefaultAction(117) || arData.IsDefaultAction(120) || arData.IsDefaultAction(118) || arData.IsDefaultAction(119)) {
                 BGSEquipIndex slot = arData.equipIndex;
-                BGSObjectInstanceWeap selection;
+                BGSObjectInstanceT_TESObjectWEAP selection;
                 Actor_GetCurrentWeapon(pactor, &selection, slot);
                 TESAmmo* pammo = Actor_GetCurrentAmmo(pactor, slot);
-                bool bcorrectWeapon = selection.weapon && selection.weapon->animType == 9;
-                bool bshouldUseAmmo = selection.weapon && selection.GetAmmo();
-                bool bweaponCanUseAmmo = selection.weapon && pammo && selection.GetAmmo() == pammo;
+                bool bcorrectWeapon = selection.pObject && selection.pObject->animType == 9;
+                bool bshouldUseAmmo = selection.pObject && selection.GetAmmo();
+                bool bweaponCanUseAmmo = selection.pObject && pammo && selection.GetAmmo() == pammo;
                 bool bHasCount = Actor_GetCurrentAmmoCount(pactor, slot) != 0;
                 if (!bcorrectWeapon || (bshouldUseAmmo && (!bweaponCanUseAmmo || !bHasCount))) {
-                    arData.result = -1;
+                    arData.iResult = -1;
                     bretVal = false;
                 }
                 if (pactor == TESObjectREFR_pPlayerRefr && bcorrectWeapon && bshouldUseAmmo && !bweaponCanUseAmmo &&
-                    (static_cast<unsigned char>(~static_cast<unsigned char>(selection.GetAmmo()->flags >> 1)) & 1)) {
+                    (static_cast<unsigned char>(~static_cast<unsigned char>(selection.GetAmmo()->data_cFlags >> 1)) & 1)) {
                     SendHUDMessage_ShowHUDMessage(sNoAmmo_uValue_str, 0, true, true);
                 }
                 selection.Release();
@@ -370,14 +370,14 @@ bool ActorStateManager::TestAction(BGSActionData& arData) {
                 ReloadEquipVisitor* callback = &visitor;
                 AIProcess_ForEachEquippedItem_lambda_febc7d42(pactor->process, 43, &callback);
                 if (!bcanReload) {
-                    arData.result = -1;
+                    arData.iResult = -1;
                     bretVal = false;
                 }
             } else if (arData.IsDefaultAction(52) && (pactor->flags2 & 0x3800) != 0x800 && (Actor_IsOnMount(pactor) || Actor_IsInAir(pactor))) {
-                arData.result = -1;
+                arData.iResult = -1;
                 bretVal = false;
             } else if (arData.IsDefaultAction(122) && ActorState_DoGetMoveModeBits(&pactor->stateMethods, 0x400) && !Actor_FightsInWater(pactor)) {
-                arData.result = -1;
+                arData.iResult = -1;
                 bretVal = false;
             }
         }
@@ -400,11 +400,11 @@ struct TESForm
     };
 
     const void* vtable;
-    const TESFileArray* sourceFiles;
-    uint32_t flags;
-    uint32_t formID;
-    uint16_t runtimeFlags;
-    uint8_t formType;
+    const TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
 
@@ -412,7 +412,7 @@ struct TESForm
 struct TESObjectREFR : TESForm
 {
     const void* handleObjectVtable;
-    uint32_t handleRefCount;
+    uint32_t m_uiRefCount;
     const void* activeGraphEventSinkVtable;
     const void* animationGraphEventSinkVtable;
     const void* inventoryEventSinkVtable;
@@ -444,9 +444,9 @@ struct BGSDefaultObjectManager : TESForm
 struct TESActionData
 {
     const void* vtable;
-    TESObjectREFR* source;
-    TESObjectREFR* target;
-    TESForm* action;
+    TESObjectREFR* spRef;
+    TESObjectREFR* spTargetRef;
+    TESForm* pAction;
 
     void ActorStateManager_SetStatesBeforeAction();
 };
@@ -498,73 +498,73 @@ void TESActionData::ActorStateManager_SetStatesBeforeAction()
     const uint32_t actionGraphMemoryContext = 101;
     const ScopedMemoryContext memoryContext(actionGraphMemoryContext);
 
-    if (source)
+    if (spRef)
     {
-        if (MatchesDefaultAction(action, BGSDefaultObjectManager::kActionIndex94))
+        if (MatchesDefaultAction(pAction, BGSDefaultObjectManager::kActionIndex94))
         {
-            IAnimationGraphManagerHolder_SetGraphVariable_int(&source->animationGraphHolder, FixedStrings_strSyncLocomotionState, 1);
-            if (source == TESObjectREFR_pPlayerRefr && Actor_IsOverEncumbered(pPlayer_2))
+            IAnimationGraphManagerHolder_SetGraphVariable_int(&spRef->animationGraphHolder, FixedStrings_strSyncLocomotionState, 1);
+            if (spRef == TESObjectREFR_pPlayerRefr && Actor_IsOverEncumbered(pPlayer_2))
             {
                 Actor_ForceUpdateCachedMovementType(pPlayer_2);
             }
         }
         else
         {
-            if (MatchesDefaultAction(action, BGSDefaultObjectManager::kActionIndex95))
+            if (MatchesDefaultAction(pAction, BGSDefaultObjectManager::kActionIndex95))
             {
-                IAnimationGraphManagerHolder_SetGraphVariable_int(&source->animationGraphHolder, FixedStrings_strSyncLocomotionState, 0);
+                IAnimationGraphManagerHolder_SetGraphVariable_int(&spRef->animationGraphHolder, FixedStrings_strSyncLocomotionState, 0);
             }
-            else if (MatchesDefaultAction(action, BGSDefaultObjectManager::kActionIndex96))
+            else if (MatchesDefaultAction(pAction, BGSDefaultObjectManager::kActionIndex96))
             {
-                IAnimationGraphManagerHolder_SetGraphVariable_int(&source->animationGraphHolder, FixedStrings_strSyncTurnState, 0);
+                IAnimationGraphManagerHolder_SetGraphVariable_int(&spRef->animationGraphHolder, FixedStrings_strSyncTurnState, 0);
             }
-            else if (MatchesDefaultAction(action, BGSDefaultObjectManager::kActionIndex98))
+            else if (MatchesDefaultAction(pAction, BGSDefaultObjectManager::kActionIndex98))
             {
-                IAnimationGraphManagerHolder_SetGraphVariable_int(&source->animationGraphHolder, FixedStrings_strSyncTurnState, 1);
+                IAnimationGraphManagerHolder_SetGraphVariable_int(&spRef->animationGraphHolder, FixedStrings_strSyncTurnState, 1);
             }
-            else if (MatchesDefaultAction(action, BGSDefaultObjectManager::kActionIndex97))
+            else if (MatchesDefaultAction(pAction, BGSDefaultObjectManager::kActionIndex97))
             {
-                IAnimationGraphManagerHolder_SetGraphVariable_int(&source->animationGraphHolder, FixedStrings_strSyncTurnState, 2);
+                IAnimationGraphManagerHolder_SetGraphVariable_int(&spRef->animationGraphHolder, FixedStrings_strSyncTurnState, 2);
             }
-            else if (MatchesDefaultAction(action, BGSDefaultObjectManager::kActionIndex99))
+            else if (MatchesDefaultAction(pAction, BGSDefaultObjectManager::kActionIndex99))
             {
-                IAnimationGraphManagerHolder_SetGraphVariable_int(&source->animationGraphHolder, FixedStrings_strSyncForwardState, 0);
+                IAnimationGraphManagerHolder_SetGraphVariable_int(&spRef->animationGraphHolder, FixedStrings_strSyncForwardState, 0);
             }
-            else if (MatchesDefaultAction(action, BGSDefaultObjectManager::kActionIndex100))
+            else if (MatchesDefaultAction(pAction, BGSDefaultObjectManager::kActionIndex100))
             {
-                IAnimationGraphManagerHolder_SetGraphVariable_int(&source->animationGraphHolder, FixedStrings_strSyncForwardState, 1);
+                IAnimationGraphManagerHolder_SetGraphVariable_int(&spRef->animationGraphHolder, FixedStrings_strSyncForwardState, 1);
             }
-            else if (MatchesDefaultAction(action, BGSDefaultObjectManager::kActionIndex102))
+            else if (MatchesDefaultAction(pAction, BGSDefaultObjectManager::kActionIndex102))
             {
-                IAnimationGraphManagerHolder_SetGraphVariable_int(&source->animationGraphHolder, FixedStrings_strSyncStrafeState, 0);
+                IAnimationGraphManagerHolder_SetGraphVariable_int(&spRef->animationGraphHolder, FixedStrings_strSyncStrafeState, 0);
             }
-            else if (MatchesDefaultAction(action, BGSDefaultObjectManager::kActionIndex101))
+            else if (MatchesDefaultAction(pAction, BGSDefaultObjectManager::kActionIndex101))
             {
-                IAnimationGraphManagerHolder_SetGraphVariable_int(&source->animationGraphHolder, FixedStrings_strSyncStrafeState, 1);
+                IAnimationGraphManagerHolder_SetGraphVariable_int(&spRef->animationGraphHolder, FixedStrings_strSyncStrafeState, 1);
             }
-            else if (MatchesDefaultAction(action, BGSDefaultObjectManager::kActionIndex45))
+            else if (MatchesDefaultAction(pAction, BGSDefaultObjectManager::kActionIndex45))
             {
-                IAnimationGraphManagerHolder_SetGraphVariable_int(&source->animationGraphHolder, FixedStrings_strSyncJumpState, 2);
+                IAnimationGraphManagerHolder_SetGraphVariable_int(&spRef->animationGraphHolder, FixedStrings_strSyncJumpState, 2);
             }
-            else if (MatchesDefaultAction(action, BGSDefaultObjectManager::kActionIndex46))
+            else if (MatchesDefaultAction(pAction, BGSDefaultObjectManager::kActionIndex46))
             {
-                IAnimationGraphManagerHolder_SetGraphVariable_int(&source->animationGraphHolder, FixedStrings_strSyncJumpState, 0);
+                IAnimationGraphManagerHolder_SetGraphVariable_int(&spRef->animationGraphHolder, FixedStrings_strSyncJumpState, 0);
             }
             else
             {
                 TESForm* specialAction = ActionSwimStop_pForm;
-                TESForm* currentAction = action;
-                if (currentAction == (specialAction && specialAction->formType == TESForm::kAction ? specialAction : nullptr))
+                TESForm* currentAction = pAction;
+                if (currentAction == (specialAction && specialAction->cFormType == TESForm::kAction ? specialAction : nullptr))
                 {
-                    IAnimationGraphManagerHolder_SetGraphVariable_int(&source->animationGraphHolder, FixedStrings_strSyncSwimState, 0);
+                    IAnimationGraphManagerHolder_SetGraphVariable_int(&spRef->animationGraphHolder, FixedStrings_strSyncSwimState, 0);
                 }
                 else
                 {
                     specialAction = ActionSwimStart_pForm;
-                    if (currentAction == (specialAction && specialAction->formType == TESForm::kAction ? specialAction : nullptr))
+                    if (currentAction == (specialAction && specialAction->cFormType == TESForm::kAction ? specialAction : nullptr))
                     {
-                        IAnimationGraphManagerHolder_SetGraphVariable_int(&source->animationGraphHolder, FixedStrings_strSyncJumpState, 0);
-                        IAnimationGraphManagerHolder_SetGraphVariable_int(&source->animationGraphHolder, FixedStrings_strSyncSwimState, 1);
+                        IAnimationGraphManagerHolder_SetGraphVariable_int(&spRef->animationGraphHolder, FixedStrings_strSyncJumpState, 0);
+                        IAnimationGraphManagerHolder_SetGraphVariable_int(&spRef->animationGraphHolder, FixedStrings_strSyncSwimState, 1);
                     }
                 }
             }
@@ -613,16 +613,16 @@ public:
     long uiRefCount;                       // 08
 };
 
-struct CountTarget
+struct TESAmmo
 {
     uint8_t pad000[0x168];
-    uint32_t count;              // 168
+    uint32_t data_uiHealth;              // 168
 };
 
 struct TargetExtra
 {
     uint8_t pad00[0x68];
-    CountTarget* target;         // 68
+    TESAmmo* target;         // 68
     uint8_t pad70[0x130 - 0x70];
     uint16_t limit;              // 130
 };
@@ -630,7 +630,7 @@ struct TargetExtra
 struct TargetOwner
 {
     uint8_t pad000[0x200];
-    CountTarget* target;         // 200
+    TESAmmo* target;         // 200
     uint8_t pad208[0x2c8 - 0x208];
     uint16_t limit;              // 2C8
 };
@@ -641,23 +641,23 @@ struct CountLimit
     uint32_t amount;             // 18
 };
 
-struct CountArgs
+struct EquippedWeapon
 {
-    TargetOwner* owner;          // 00
-    TargetExtra* extra;          // 08
+    TargetOwner* Item_pObject;          // 00
+    TargetExtra* Item_spInstanceData;          // 08
     uint8_t pad10[0x10];
-    CountLimit* limit;           // 20
+    CountLimit* spData;           // 20
 };
 
 struct CountCallback
 {
-    bool* result;                // 00
-    void** actor;                // 08
+    bool* bcanReload;                // 00
+    void** pactor;                // 08
 };
 
 struct FloatSink
 {
-    float* value;                // 00
+    float* fmaxHealth;                // 00
 };
 
 class TESForm;
@@ -668,51 +668,51 @@ struct BGSObjectInstance
 };
 
 extern void* TESObjectREFR_pPlayerRefr;
-bool TESAmmo_GetReloadsWithAmmoRef(CountTarget* target);
-void* TESObjectREFR_GetInventoryItem(void* actor, CountTarget* target);
+bool TESAmmo_GetReloadsWithAmmoRef(TESAmmo* target);
+void* TESObjectREFR_GetInventoryItem(void* actor, TESAmmo* target);
 void BGSInventoryItem_ForEachStack_lambda_81e8e7cb(void* entry, FloatSink* sink);
-void BGSObjectInstance_ctor_TESForm(BGSObjectInstance* source, CountTarget* target, void* extra);
+void BGSObjectInstance_ctor_TESForm(BGSObjectInstance* source, TESAmmo* target, void* extra);
 void BGSEntryPoint_HandleEntryPoint(uint32_t id, void* actor, BGSObjectInstance* source, float* value);
-uint32_t TESObjectREFR_GetInventoryObjectCount(void* actor, CountTarget* target);
+uint32_t TESObjectREFR_GetInventoryObjectCount(void* actor, TESAmmo* target);
 void SendHUDMessage_OnPlayerReloaded(void* player);
 
-inline uint16_t ItemLimit(CountArgs* args)
+inline uint16_t ItemLimit(EquippedWeapon* args)
 {
-    return args->extra ? args->extra->limit : args->owner->limit;
+    return args->Item_spInstanceData ? args->Item_spInstanceData->limit : args->Item_pObject->limit;
 }
 
-uint32_t ActorStateManager_lambda_90ece5ea_operator_call(CountCallback* self, CountArgs* args)
+uint32_t ActorStateManager_lambda_90ece5ea_operator_call(CountCallback* self, EquippedWeapon* args)
 {
-    CountTarget* pammo;
-    if (args->owner)
-        pammo = args->extra ? args->extra->target : args->owner->target;
+    TESAmmo* pammo;
+    if (args->Item_pObject)
+        pammo = args->Item_spInstanceData ? args->Item_spInstanceData->target : args->Item_pObject->target;
     else
         pammo = 0;
     if (TESAmmo_GetReloadsWithAmmoRef(pammo))
     {
-        *self->result = true;
+        *self->bcanReload = true;
     }
-    else if (pammo && pammo->count > 0)
+    else if (pammo && pammo->data_uiHealth > 0)
     {
-        void* pinvItem = TESObjectREFR_GetInventoryItem(*self->actor, pammo);
+        void* pinvItem = TESObjectREFR_GetInventoryItem(*self->pactor, pammo);
         if (pinvItem)
         {
             float scale = 0.0f;
             FloatSink sink;
-            sink.value = &scale;
+            sink.fmaxHealth = &scale;
             BGSInventoryItem_ForEachStack_lambda_81e8e7cb(pinvItem, &sink);
             float multiplier = 1.0f;
             BGSObjectInstance ammoInstance;
             BGSObjectInstance_ctor_TESForm(&ammoInstance, pammo, 0);
-            BGSEntryPoint_HandleEntryPoint(0x7d, *self->actor, &ammoInstance, &multiplier);
-            uint32_t allowed = (uint32_t)(multiplier * scale * (float)pammo->count);
-            if (args->owner)
+            BGSEntryPoint_HandleEntryPoint(0x7d, *self->pactor, &ammoInstance, &multiplier);
+            uint32_t allowed = (uint32_t)(multiplier * scale * (float)pammo->data_uiHealth);
+            if (args->Item_pObject)
             {
                 uint32_t cap = ItemLimit(args);
                 if (cap < allowed)
                     allowed = cap;
             }
-            *self->result = allowed > args->limit->amount;
+            *self->bcanReload = allowed > args->spData->amount;
             TBO_InstanceData* object = ammoInstance.spInstanceData;
             if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
                 delete object;
@@ -720,19 +720,19 @@ uint32_t ActorStateManager_lambda_90ece5ea_operator_call(CountCallback* self, Co
     }
     else
     {
-        uint32_t amount = args->limit->amount;
-        uint32_t current = TESObjectREFR_GetInventoryObjectCount(*self->actor, pammo);
+        uint32_t amount = args->spData->amount;
+        uint32_t current = TESObjectREFR_GetInventoryObjectCount(*self->pactor, pammo);
         uint32_t cap;
-        if (args->owner && ItemLimit(args) != 0)
+        if (args->Item_pObject && ItemLimit(args) != 0)
             cap = ItemLimit(args);
         else
             cap = pammo ? 0xffffffff : 0;
         if (amount < cap)
-            *self->result = current > amount;
+            *self->bcanReload = current > amount;
     }
-    if (*self->actor == TESObjectREFR_pPlayerRefr)
+    if (*self->pactor == TESObjectREFR_pPlayerRefr)
         SendHUDMessage_OnPlayerReloaded(TESObjectREFR_pPlayerRefr);
-    return *self->result == false;
+    return *self->bcanReload == false;
 }
 }   // namespace ns_ActorStateManager_lambda_90ece5ea_operator_call
 
@@ -740,29 +740,29 @@ uint32_t ActorStateManager_lambda_90ece5ea_operator_call(CountCallback* self, Co
 namespace ns_ActorStateManager_lambda_81e8e7cb_operator_call {
 
 // A stack entry that holds an extra data list.  src: reasoned
-struct StackEntry {
+struct BGSInventoryItem_Stack {
     uint8_t unknown00[0x18];
-    ExtraDataList* extra;
+    ExtraDataList* spExtra;
 };
 
 
 // Raises the tracked maximum health percentage.  src: PC_PDB_2019 0x140e24da0
 struct HealthMaxFunctor {
-    float* maxHealth;
+    float* fmaxHealth;
 
-    int operator()(StackEntry* entry) const
+    int operator()(BGSInventoryItem_Stack* entry) const
     {
-        float health = entry->extra->GetHealthPerc();
+        float health = entry->spExtra->GetHealthPerc();
         if (!(health >= 0.0f)) {
             health = 1.0f;
         }
-        float current = *maxHealth;
-        *maxHealth = (health > current) ? health : current;
+        float current = *fmaxHealth;
+        *fmaxHealth = (health > current) ? health : current;
         return 1;
     }
 };
 
-int ActorStateManager_lambda_81e8e7cb_operator_call(HealthMaxFunctor* self, StackEntry* arStack)
+int ActorStateManager_lambda_81e8e7cb_operator_call(HealthMaxFunctor* self, BGSInventoryItem_Stack* arStack)
 {
     return (*self)(arStack);
 }
@@ -838,7 +838,7 @@ namespace ns_ActorStateManager_lambda_c741ead7_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -850,11 +850,11 @@ bool ActorStateManager_lambda_c741ead7_operator_call(void* context, Entry** aHan
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1056,27 +1056,27 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_7536d0e8
 // target, stopping with that result when it is anything but 1 (continue); 1 otherwise. The array, its items and the
 // filter are private stand-ins; BSTArray's begin/end are written as the shared header's fields allow.
 
-struct TypedObject
+struct TESForm
 {
     uint8_t unknown000[0x1a];
-    uint8_t type;
+    uint8_t cFormType;
 };
 
-struct Item
+struct EquippedWeapon
 {
-    TypedObject* object;
+    TESForm* Item_pObject;
     uint8_t unknown008[0x20];
 };
 
 class Target;
 
-uint32_t ActorStateManager_lambda_90ece5ea_operator_call(Target* target, Item* item);
+uint32_t ActorStateManager_lambda_90ece5ea_operator_call(Target* target, EquippedWeapon* item);
 
 struct TypeFilter
 {
-    uint32_t operator()(Item& item) const
+    uint32_t operator()(EquippedWeapon& item) const
     {
-        return item.object->type == *type ? ActorStateManager_lambda_90ece5ea_operator_call(*target, &item) : 1;
+        return item.Item_pObject->cFormType == *type ? ActorStateManager_lambda_90ece5ea_operator_call(*target, &item) : 1;
     }
 
     const uint8_t* type;
@@ -1086,8 +1086,8 @@ struct TypeFilter
 struct ItemArray
 {
     bool empty() const { return base.size == 0; }
-    Item* begin() { return empty() ? 0 : static_cast<Item*>(allocator.data); }
-    Item* end() { return empty() ? 0 : static_cast<Item*>(allocator.data) + base.size; }
+    EquippedWeapon* begin() { return empty() ? 0 : static_cast<EquippedWeapon*>(allocator.data); }
+    EquippedWeapon* end() { return empty() ? 0 : static_cast<EquippedWeapon*>(allocator.data) + base.size; }
 
     uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_7536d0e8(TypeFilter& filter);
 
@@ -1098,7 +1098,7 @@ struct ItemArray
 uint32_t ItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_7536d0e8(TypeFilter& functor)
 {
     uint32_t result = 1;
-    for (Item& item : *this)
+    for (EquippedWeapon& item : *this)
     {
         result = functor(item);
         if (result != 1)
@@ -1127,27 +1127,27 @@ struct BSAutoLock
     BSSpinLock* lock;
 };
 
-struct Target
+struct TESForm
 {
     char pad00[0x1a];
-    uint8_t type;                   // 0x1a
+    uint8_t cFormType;                   // 0x1a
 };
 
 struct Entry
 {
-    Target* target;       // 0x00
+    TESForm* target;       // 0x00
     char pad08[0x20];
 };
 
-struct EntryArray
+struct BSTArray_EquippedItem
 {
-    Entry* begin() { return size == 0 ? 0 : data; }
-    Entry* end() { return size == 0 ? 0 : data + size; }
+    Entry* begin() { return iSize == 0 ? 0 : pBuffer; }
+    Entry* end() { return iSize == 0 ? 0 : pBuffer + iSize; }
 
-    Entry* data;          // 0x00
-    uint32_t capacity;              // 0x08
+    Entry* pBuffer;          // 0x00
+    uint32_t iAllocSize;              // 0x08
     uint32_t pad0c;
-    uint32_t size;                  // 0x10
+    uint32_t iSize;                  // 0x10
 };
 
 
@@ -1156,7 +1156,7 @@ int ActorStateManager_lambda_90ece5ea_operator_call(Visitor* visitor, Entry* ent
 struct AIProcess
 {
     BSSpinLock* AIProcess_GetEquippedItemArrayLock() throw();
-    EntryArray* AIProcess_GetEquippedItemArray() throw();
+    BSTArray_EquippedItem* AIProcess_GetEquippedItemArray() throw();
 
     int AIProcess_ForEachEquippedItem_lambda_febc7d42(uint8_t type, Visitor** visitor);
 };
@@ -1165,7 +1165,7 @@ struct AIProcess
 int AIProcess::AIProcess_ForEachEquippedItem_lambda_febc7d42(uint8_t aeFormType, Visitor** arFunctor)
 {
     BSAutoLock guard(AIProcess_GetEquippedItemArrayLock());
-    EntryArray* entries = AIProcess_GetEquippedItemArray();
+    BSTArray_EquippedItem* entries = AIProcess_GetEquippedItemArray();
     if (entries)
     {
         int result = 1;
@@ -1173,7 +1173,7 @@ int AIProcess::AIProcess_ForEachEquippedItem_lambda_febc7d42(uint8_t aeFormType,
         Entry* last = entries->end();
         for (; it != last; ++it)
         {
-            result = it->target->type == aeFormType ? ActorStateManager_lambda_90ece5ea_operator_call(*arFunctor, it) : 1;
+            result = it->target->cFormType == aeFormType ? ActorStateManager_lambda_90ece5ea_operator_call(*arFunctor, it) : 1;
             if (result != 1)
                 break;
         }
@@ -1257,27 +1257,27 @@ struct BGSInventoryItem {
     // One stack of the item.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
     struct Stack : InventoryStackState {
         uint8_t pad00[0x10];
-        Stack* nextStack;      // src: reasoned (+0x10)
-        ExtraDataList* extra;  // src: reasoned (+0x18)
-        uint32_t count;        // src: reasoned (+0x20)
-        uint16_t flags;        // src: reasoned (+0x24)
+        Stack* spNextStack;      // src: reasoned (+0x10)
+        ExtraDataList* spExtra;  // src: reasoned (+0x18)
+        uint32_t uiCount;        // src: reasoned (+0x20)
+        uint16_t usFlags;        // src: reasoned (+0x24)
 
-        bool IsFlag20() const { return (flags & 0x20) != 0; }
+        bool IsFlag20() const { return (usFlags & 0x20) != 0; }
     };
 
     // BGSInventoryItem::ForEachStack<_lambda_81e8e7cbea1be36707c52aa4d7e3cc8a_>  // src: modding community (Buffout 4 PDB)
     template <class F>
     BSContainer::ForEachResult BGSInventoryItem_ForEachStack_lambda_81e8e7cb(F& functor);
 
-    TESBoundObject* object;
-    Stack* stacks;
+    TESBoundObject* pObject;
+    Stack* spStackData;
 };
 
 // _lambda_81e8e7cbea1be36707c52aa4d7e3cc8a_: finds the highest health of the stacks (its type has no name in C++).
 struct BestHealth81e8e7cb {
     BSContainer::ForEachResult operator()(BGSInventoryItem::Stack& stack)
     {
-        float health = stack.extra->GetHealthPerc();
+        float health = stack.spExtra->GetHealthPerc();
         if (!(health >= 0.0f)) {
             health = 1.0f;
         }
@@ -1293,10 +1293,10 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_81e8e7cb<BestHealth81e8e7cb>(BestHealth81e8e7cb& functor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    Stack* pstack = stacks;
+    Stack* pstack = spStackData;
     while (result == BSContainer::kContinue && pstack) {
         result = functor(*pstack);
-        pstack = pstack->nextStack;
+        pstack = pstack->spNextStack;
     }
     return result;
 }

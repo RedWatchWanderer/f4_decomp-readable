@@ -32,7 +32,7 @@ struct FindContext {
   Template::Entry **result;
 };
 struct FindFunctor {
-  FindContext *context;
+  FindContext *t;
 };
 extern bool BSTArray_ForEach_lambda_e19177ee(const Template::Groups *self, FindFunctor *functor);
 
@@ -40,7 +40,7 @@ class Entry {
 public:
   char header[0x10];
   uint16_t uniqueID;
-  uint8_t value;
+  uint8_t cTintingValue;
   char pad[5];
   uint32_t color;
   uint16_t colorIndex;
@@ -52,13 +52,13 @@ public:
   virtual ~Entry();
   virtual float GetDefaultValue();
   char name[0x10];
-  int slot;
+  int eSlot;
   uint16_t uniqueID;
-  uint8_t flags;
+  uint8_t cFlags;
   bool IsPalette() const {
     int type = 0;
-    if (slot >= 7)
-      type = (slot >= 21) + 1;
+    if (eSlot >= 7)
+      type = (eSlot >= 21) + 1;
     return type == 1;
   }
 };
@@ -165,7 +165,7 @@ void Entries::SetEntryData(const Template::Groups &arTemplate, const uint16_t au
   }
 
   if (!bIsDefault) {
-    pEntry->value = (uint8_t)(((pTemplateEntry->flags & 1) > 0
+    pEntry->cTintingValue = (uint8_t)(((pTemplateEntry->cFlags & 1) > 0
                                    ? (afValue > 0.0f ? 1.0f : 0.0f)
                                    : afValue) *
                               100.0f);
@@ -203,12 +203,12 @@ struct TintValue
 struct TintEntry
 {
     std::aligned_storage<0x12, 2>::type entryState;
-    uint8_t opacityPercent;
+    uint8_t cTintingValue;
 };
 
 bool BGSCharacterTint_Entry_GetMatchesTemplateDefault(const TintEntry* entry, const TintValue* arTemplate)
 {
-    const float opacity = static_cast<float>(entry->opacityPercent);
+    const float opacity = static_cast<float>(entry->cTintingValue);
     if (opacity == arTemplate->GetDefaultValue() * 100.0f)
         return true;
     return false;
@@ -256,9 +256,9 @@ namespace BGSCharacterTint
             virtual ~Entry();
             virtual float GetDefaultValue() const;
 
-            uint64_t SourceFiles_pArray;
-            uint64_t unk10;
-            int32_t slot;
+            uint64_t Name;
+            uint64_t ChargenConditions;
+            int32_t eSlot;
             uint32_t unk1C;
             uint64_t unk20;
             uint32_t defaultColor;
@@ -311,8 +311,8 @@ namespace BGSCharacterTint
     public:
         bool GetMatchesTemplateDefault(const Template::Entry* templ);
 
-        uint32_t color;
-        uint16_t colorID;
+        uint32_t uiTintingColor;
+        uint16_t usSwatchID;
     };
 }
 
@@ -329,8 +329,8 @@ inline int32_t GetSlotType(int32_t slot)
 // type, same value (percent of the default), same colour and colour index.
 bool BGSCharacterTint::PaletteEntry::GetMatchesTemplateDefault(const Template::Entry* arTemplate)
 {
-    if (GetType() == GetSlotType(arTemplate->slot) && value == arTemplate->GetDefaultValue() * 100.0f &&
-        color == arTemplate->GetColor() && colorID == arTemplate->GetTemplateIndex())
+    if (GetType() == GetSlotType(arTemplate->eSlot) && value == arTemplate->GetDefaultValue() * 100.0f &&
+        uiTintingColor == arTemplate->GetColor() && usSwatchID == arTemplate->GetTemplateIndex())
         return true;
     return false;
 }
@@ -391,7 +391,7 @@ namespace BGSCharacterTint
             {
                 BGSColorForm* pColor;
                 float fValue;
-                unsigned int uiBlendOperation;
+                unsigned int eBlendOp;
                 unsigned short usID;
             };
 

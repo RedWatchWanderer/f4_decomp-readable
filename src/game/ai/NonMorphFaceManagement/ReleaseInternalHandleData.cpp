@@ -72,7 +72,7 @@ struct NMFM_InternalInstanceData
 
 struct BSResourceEntryQueue
 {
-    BSNonReentrantSpinLock lock;
+    BSNonReentrantSpinLock Lock;
     void* pHead;
     void** ppTail;
 };

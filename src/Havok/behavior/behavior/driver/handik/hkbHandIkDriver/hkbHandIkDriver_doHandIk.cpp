@@ -45,42 +45,42 @@ public:
     uint64_t m_parentIndices_m_data;
     uint64_t unk20;
     uint64_t m_bones_m_data;
-    int numBones;
+    int m_bones_m_size;
     int m_bones_m_capacityAndFlags;
     uint64_t m_referencePose_m_data;
     uint64_t unk40;
     uint64_t m_referenceFloats_m_data;
     uint64_t unk50;
     uint64_t m_floatSlots_m_data;
-    int numFloatSlots;
+    int m_floatSlots_m_size;
 };
 
 class hkaPose
 {
 public:
     const hkaSkeleton* skeleton;
-    hkArrayBase<hkQsTransformf> local;
-    hkArrayBase<hkQsTransformf> model;
-    hkArrayBase<int> flags;
-    hkBool localSynced, modelSynced;
+    hkArrayBase<hkQsTransformf> m_localPose;
+    hkArrayBase<hkQsTransformf> m_modelPose;
+    hkArrayBase<int> m_boneFlags;
+    hkBool m_modelInSync, m_localInSync;
     struct FloatSlotArray : hkArrayBase<float> { __forceinline FloatSlotArray(float* p, int n) : hkArrayBase<float>(p, n, (n+3)&~3) {} };
-    FloatSlotArray floats;
+    FloatSlotArray m_floatSlotValues;
     static int padded(int n) { return (n+3)&~3; }
     static int sizeFor(const hkaSkeleton& s)
     {
-        return (4*(25*padded(s.numBones)+padded(s.numFloatSlots))+15)&~15;
+        return (4*(25*padded(s.m_bones_m_size)+padded(s.m_floatSlots_m_size))+15)&~15;
     }
     hkaPose(const hkaSkeleton& s, hkQsTransformf* buffer)
-        : skeleton(&s), local(buffer,s.numBones,s.numBones),
-          model(local.begin()+s.numBones,s.numBones,s.numBones),
-          flags(reinterpret_cast<int*>(model.begin()+s.numBones),s.numBones,s.numBones),
-          localSynced(false), modelSynced(false),
-          floats(reinterpret_cast<float*>(flags.begin()+s.numBones),s.numFloatSlots) {}
+        : skeleton(&s), m_localPose(buffer,s.m_bones_m_size,s.m_bones_m_size),
+          m_modelPose(m_localPose.begin()+s.m_bones_m_size,s.m_bones_m_size,s.m_bones_m_size),
+          m_boneFlags(reinterpret_cast<int*>(m_modelPose.begin()+s.m_bones_m_size),s.m_bones_m_size,s.m_bones_m_size),
+          m_modelInSync(false), m_localInSync(false),
+          m_floatSlotValues(reinterpret_cast<float*>(m_boneFlags.begin()+s.m_bones_m_size),s.m_floatSlots_m_size) {}
     ~hkaPose();
     const hkQsTransformf& getBoneModelSpace(int boneIdx) const
     {
-        if (!(flags[boneIdx] & 2))
-            return model[boneIdx];
+        if (!(m_boneFlags[boneIdx] & 2))
+            return m_modelPose[boneIdx];
         return calculateBoneModelSpace(boneIdx);
     }
 private:
@@ -152,24 +152,24 @@ class hkbHandle
 public:
     uint64_t unk00;
     uint64_t unk08;
-    hkLocalFrame* frame;
-    hkRefPtr<hkReferencedObject> body;
+    hkLocalFrame* m_frame;
+    hkRefPtr<hkReferencedObject> m_rigidBody;
     hkbCharacter* character;
-    short bone;
-    bool valid() const { return body.val() || character; }
-    __forceinline void clear() { frame = nullptr; body = nullptr; character = nullptr; bone = -1; }
+    short m_animationBoneIndex;
+    bool valid() const { return m_rigidBody.val() || character; }
+    __forceinline void clear() { m_frame = nullptr; m_rigidBody = nullptr; character = nullptr; m_animationBoneIndex = -1; }
 };
 struct hkbHandIkControlData
 {
-    hkVector4f targetPosition;
-    hkQuaternionf targetRotation;
-    hkVector4f targetNormal;
-    hkbHandle* targetHandle;
-    float transformFraction, normalFraction, fadeIn, fadeOut;
-    float extrapolationTimeStep;
-    float handleChangeSpeed;
-    signed char handleChangeMode;
-    hkBool fixup;
+    hkVector4f m_targetPosition;
+    hkQuaternionf m_targetRotation;
+    hkVector4f m_targetNormal;
+    hkbHandle* m_targetHandle;
+    float m_transformOnFraction, m_normalOnFraction, m_fadeInDuration, m_fadeOutDuration;
+    float m_extrapolationTimeStep;
+    float m_handleChangeSpeed;
+    signed char m_handleChangeMode;
+    hkBool m_fixUp;
 };
 
 class hkbHandIkDriverInfo : public hkReferencedObject
@@ -189,8 +189,8 @@ public:
         int unk54;
         uint64_t unk58;
     };
-    hkArray<Hand> hands;
-    signed char fadeInOutCurve;
+    hkArray<Hand> m_hands;
+    signed char m_fadeInOutCurve;
     bool isValid(const hkaSkeleton*, hkStringPtr&) const;
 };
 
@@ -288,7 +288,7 @@ public:
               m_hingeAxisLS(hkVector4f::getZero()),
               m_cosineMaxHingeAngle(-1.0f),
               m_cosineMinHingeAngle(1.0f),
-              m_unk28(0.0f),
+              m_maxHingeAngleDifference(0.0f),
               m_firstJointIkGain(1.0f),
               m_secondJointIkGain(1.0f),
               m_endJointIkGain(1.0f),
@@ -309,7 +309,7 @@ public:
         hkVector4f m_hingeAxisLS;
         hkReal m_cosineMaxHingeAngle;
         hkReal m_cosineMinHingeAngle;
-        hkReal m_unk28;
+        hkReal m_maxHingeAngleDifference;
         hkReal m_firstJointIkGain;
         hkReal m_secondJointIkGain;
         hkReal m_endJointIkGain;
@@ -329,23 +329,23 @@ class hkbHandIkDriver : public hkReferencedObject
 public:
     struct InternalHandData
     {
-        hkbHandle currentHandle;
+        hkbHandle m_localFrameHandle;
         hkbHandle handle;
-        hkTransformf worldFromTarget;
-        hkVector4f position;
-        hkQuaternionf rotation;
-        hkVector4f normal;
-        float transformFraction, normalFraction, fadeIn, fadeOut, lastOnFraction;
-        hkBool changingHandle;
+        hkTransformf m_handleTransformWS;
+        hkVector4f m_targetPositionMS;
+        hkQuaternionf m_targetRotationMS;
+        hkVector4f m_targetHandNormalMS;
+        float m_transformOnFraction, m_normalOnFraction, m_fadeInDuration, m_fadeOutDuration, m_previousTrackOnFraction;
+        hkBool m_smoothlyChangingHandles;
         void reset()
         {
-            worldFromTarget.setIdentity();
-            position.setZero();
-            rotation.setIdentity();
-            normal.setZero();
+            m_handleTransformWS.setIdentity();
+            m_targetPositionMS.setZero();
+            m_targetRotationMS.setIdentity();
+            m_targetHandNormalMS.setZero();
             handle.clear();
-            transformFraction = normalFraction = fadeIn = fadeOut = lastOnFraction = 0.0f;
-            changingHandle = false;
+            m_transformOnFraction = m_normalOnFraction = m_fadeInDuration = m_fadeOutDuration = m_previousTrackOnFraction = 0.0f;
+            m_smoothlyChangingHandles = false;
         }
     };
     hkArray<InternalHandData> m_internalHandData;
@@ -362,8 +362,8 @@ static_assert(sizeof(hkbHandIkDriver) == 0x28, "Hand IK driver layout");
 static_assert(sizeof(hkbHandIkDriver::InternalHandData) == 0xf0, "Runtime hand stride");
 static_assert(sizeof(hkbHandIkDriverInfo::Hand) == 0x60, "Configured hand stride");
 static_assert(sizeof(hkaPose) == 0x50, "Pose members");
-static_assert(offsetof(hkaSkeleton, numFloatSlots) == 0x60, "Skeleton float slot count");
-static_assert(offsetof(hkbHandIkControlData, fixup) == 0x51, "Control fix-up flag");
+static_assert(offsetof(hkaSkeleton, m_floatSlots_m_size) == 0x60, "Skeleton float slot count");
+static_assert(offsetof(hkbHandIkControlData, m_fixUp) == 0x51, "Control fix-up flag");
 static_assert(offsetof(hkbHandIkDriverInfo::Hand, shoulder) == 0x48, "Hand bone indices");
 static_assert(offsetof(hkbCharacterData, handIk) == 0xa0, "Hand IK driver info");
 static_assert(offsetof(hkbCharacterSetup, data) == 0x40, "Character data");
@@ -403,7 +403,7 @@ void hkbHandIkDriver::doHandIk(const hkbContext& context, hkbGeneratorOutput& in
     hkTimeFunctionHelper timer(&monitorStream);
     {
     const int numPoses = inOut.m_tracks->numPoses();
-    const int numHands = info->hands.getSize();
+    const int numHands = info->m_hands.getSize();
     hkStringPtr errorString;
     if (!numPoses || !numHands || !info->isValid(context.m_character->getSkeleton(),errorString))
         return;
@@ -413,9 +413,9 @@ void hkbHandIkDriver::doHandIk(const hkbContext& context, hkbGeneratorOutput& in
     PoseBuffer buffer(hkaPose::sizeFor(skeleton));
     hkaPose pose(skeleton,reinterpret_cast<hkQsTransformf*>(buffer.data));
     bool initialized = false;
-    for (int i=0; i<info->hands.getSize(); ++i)
+    for (int i=0; i<info->m_hands.getSize(); ++i)
     {
-        const hkbHandIkDriverInfo::Hand& hand = info->hands[i];
+        const hkbHandIkDriverInfo::Hand& hand = info->m_hands[i];
         short elbow = hand.elbow, wrist = hand.wrist, shoulder = hand.shoulder;
         if (!hkbGeneratorOutputUtils::isBoneWithinRange(inOut,skeleton,wrist,0) || !hkbGeneratorOutputUtils::isBoneWithinRange(inOut,skeleton,elbow,0) ||
             !hkbGeneratorOutputUtils::isBoneWithinRange(inOut,skeleton,shoulder,0))
@@ -432,89 +432,89 @@ void hkbHandIkDriver::doHandIk(const hkbContext& context, hkbGeneratorOutput& in
             const hkbHandIkControlData& control = *reinterpret_cast<const hkbHandIkControlData*>(handIkTrack.m_data);
             if (fixup)
             {
-                if (control.fixup)
+                if (control.m_fixUp)
                 {
-                    if (control.targetHandle && (control.targetHandle->body.val() || control.targetHandle->character) && state.transformFraction == 1)
+                    if (control.m_targetHandle && (control.m_targetHandle->m_rigidBody.val() || control.m_targetHandle->character) && state.m_transformOnFraction == 1)
                     {
                         computeTargetFromHandle(context,inOut,characterOutputs,*info,control,state,timestep);
                         hkTransformf worldFromModel = inOut.m_tracks->getWorldFromModelTransform();
                         hkTransformf modelFromTarget;
-                        modelFromTarget.setMulInverseMul(worldFromModel,state.worldFromTarget);
+                        modelFromTarget.setMulInverseMul(worldFromModel,state.m_handleTransformWS);
                         targetPositionMS = modelFromTarget.getTranslation();
                         targetRotationMS.set(modelFromTarget.getRotation());
-                        transformFraction = state.transformFraction;
+                        transformFraction = state.m_transformOnFraction;
                     }
-                    if (state.normalFraction == 1)
+                    if (state.m_normalOnFraction == 1)
                     {
-                        hkVector4f targetNormal = control.targetNormal;
+                        hkVector4f targetNormal = control.m_targetNormal;
                         targetNormal.normalizeIfNotZero<3>();
                         targetHandNormalMS.setRotatedInverseDir(inOut.m_tracks->root().m_rotation,targetNormal);
-                        normalFraction = state.normalFraction;
+                        normalFraction = state.m_normalOnFraction;
                     }
                 }
             }
             else
             {
-                if (state.lastOnFraction <= handIkTrack.getOnFraction())
+                if (state.m_previousTrackOnFraction <= handIkTrack.getOnFraction())
                 {
-                    normalFraction = control.normalFraction;
-                    state.fadeIn = control.fadeIn;
-                    state.fadeOut = control.fadeOut;
-                    if (!control.targetHandle)
+                    normalFraction = control.m_normalOnFraction;
+                    state.m_fadeInDuration = control.m_fadeInDuration;
+                    state.m_fadeOutDuration = control.m_fadeOutDuration;
+                    if (!control.m_targetHandle)
                     {
                         hkQsTransformf worldFromTarget;
-                        worldFromTarget.m_translation = control.targetPosition;
-                        worldFromTarget.m_rotation = control.targetRotation;
+                        worldFromTarget.m_translation = control.m_targetPosition;
+                        worldFromTarget.m_rotation = control.m_targetRotation;
                         worldFromTarget.m_scale.setAll(1.0f);
-                        if (control.targetPosition(3) > 0)
+                        if (control.m_targetPosition(3) > 0)
                         {
                             hkQsTransformf modelFromTarget;
                             modelFromTarget.setMulInverseMul(inOut.m_tracks->root(),worldFromTarget);
-                            state.position = modelFromTarget.m_translation;
-                            state.rotation = modelFromTarget.m_rotation;
-                            transformFraction = control.transformFraction;
+                            state.m_targetPositionMS = modelFromTarget.m_translation;
+                            state.m_targetRotationMS = modelFromTarget.m_rotation;
+                            transformFraction = control.m_transformOnFraction;
                         }
                     }
-                    else if (control.targetHandle->body.val() || control.targetHandle->character)
+                    else if (control.m_targetHandle->m_rigidBody.val() || control.m_targetHandle->character)
                     {
                         computeTargetFromHandle(context,inOut,characterOutputs,*info,control,state,timestep);
                         hkTransformf modelFromTarget;
                         hkTransformf worldFromModel = inOut.m_tracks->getWorldFromModelTransform();
-                        modelFromTarget.setMulInverseMul(worldFromModel,state.worldFromTarget);
-                        state.position = modelFromTarget.getTranslation();
-                        state.rotation.set(modelFromTarget.getRotation());
-                        transformFraction = control.transformFraction;
+                        modelFromTarget.setMulInverseMul(worldFromModel,state.m_handleTransformWS);
+                        state.m_targetPositionMS = modelFromTarget.getTranslation();
+                        state.m_targetRotationMS.set(modelFromTarget.getRotation());
+                        transformFraction = control.m_transformOnFraction;
                     }
-                    hkVector4f targetNormal = control.targetNormal;
+                    hkVector4f targetNormal = control.m_targetNormal;
                     targetNormal.normalizeIfNotZero<3>();
-                    state.normal.setRotatedInverseDir(inOut.m_tracks->root().m_rotation,targetNormal);
+                    state.m_targetHandNormalMS.setRotatedInverseDir(inOut.m_tracks->root().m_rotation,targetNormal);
                 }
-                state.lastOnFraction = handIkTrack.getOnFraction();
-                targetPositionMS = state.position;
-                targetRotationMS = state.rotation;
-                targetHandNormalMS = state.normal;
+                state.m_previousTrackOnFraction = handIkTrack.getOnFraction();
+                targetPositionMS = state.m_targetPositionMS;
+                targetRotationMS = state.m_targetRotationMS;
+                targetHandNormalMS = state.m_targetHandNormalMS;
             }
         }
         else
         {
-            targetPositionMS = state.position;
-            targetRotationMS = state.rotation;
-            targetHandNormalMS = state.normal;
+            targetPositionMS = state.m_targetPositionMS;
+            targetRotationMS = state.m_targetRotationMS;
+            targetHandNormalMS = state.m_targetHandNormalMS;
         }
         if (!fixup)
         {
-            const float fadeOut = state.fadeOut;
-            const float fadeIn = state.fadeIn;
-            fadeValue(transformFraction, state.transformFraction, fadeIn, fadeOut, timestep);
-            fadeValue(normalFraction, state.normalFraction, fadeIn, fadeOut, timestep);
-            transformFraction = state.transformFraction;
-            normalFraction = state.normalFraction;
+            const float fadeOut = state.m_fadeOutDuration;
+            const float fadeIn = state.m_fadeInDuration;
+            fadeValue(transformFraction, state.m_transformOnFraction, fadeIn, fadeOut, timestep);
+            fadeValue(normalFraction, state.m_normalOnFraction, fadeIn, fadeOut, timestep);
+            transformFraction = state.m_transformOnFraction;
+            normalFraction = state.m_normalOnFraction;
         }
         if (transformFraction > 0 || normalFraction > 0)
         {
             if (!initialized)
             {
-                const int numBones = skeleton.numBones;
+                const int numBones = skeleton.m_bones_m_size;
                 hkQsTransformf* poseLocal = hkaPose_accessUnsyncedPoseLocalSpace(pose).begin();
                 hkbGeneratorOutput::Tracks* tracks = inOut.m_tracks;
                 hkQsTransformf* posesBegin = tracks->poses();
@@ -541,12 +541,12 @@ void hkbHandIkDriver::doHandIk(const hkbContext& context, hkbGeneratorOutput& in
             }
             if (transformFraction > 0)
             {
-                float weight = hkbBlendCurveUtils::evaluateBlendCurve(info->fadeInOutCurve,transformFraction);
+                float weight = hkbBlendCurveUtils::evaluateBlendCurve(info->m_fadeInOutCurve,transformFraction);
                 doArmIKModelSpace(i,weight,weight,weight,targetPositionMS,targetRotationMS,*info,pose);
             }
             if (normalFraction > 0)
             {
-                float weight = hkbBlendCurveUtils::evaluateBlendCurve(info->fadeInOutCurve,normalFraction);
+                float weight = hkbBlendCurveUtils::evaluateBlendCurve(info->m_fadeInOutCurve,normalFraction);
                 orientHand(i,weight,targetHandNormalMS,inOut.m_tracks->root(),*info,pose);
             }
             if (hand.shoulderSibling >= 0)
@@ -566,17 +566,17 @@ void hkbHandIkDriver::doHandIk(const hkbContext& context, hkbGeneratorOutput& in
         }
         else if (!fixup)
         {
-            state.worldFromTarget.setIdentity();
-            state.position.setZero();
-            state.rotation.setIdentity();
-            state.normal.setZero();
+            state.m_handleTransformWS.setIdentity();
+            state.m_targetPositionMS.setZero();
+            state.m_targetRotationMS.setIdentity();
+            state.m_targetHandNormalMS.setZero();
             state.handle.clear();
-            state.transformFraction = 0.0f;
-            state.normalFraction = 0.0f;
-            state.fadeIn = 0.0f;
-            state.fadeOut = 0.0f;
-            state.lastOnFraction = 0.0f;
-            state.changingHandle = false;
+            state.m_transformOnFraction = 0.0f;
+            state.m_normalOnFraction = 0.0f;
+            state.m_fadeInDuration = 0.0f;
+            state.m_fadeOutDuration = 0.0f;
+            state.m_previousTrackOnFraction = 0.0f;
+            state.m_smoothlyChangingHandles = false;
         }
     }
     }
@@ -587,7 +587,7 @@ void hkbHandIkDriver::doHandIk(const hkbContext& context, hkbGeneratorOutput& in
 void hkbHandIkDriver::doArmIKModelSpace(int handIndex, float firstJointIkGain, float secondJointIkGain, float endJointIkGain,
     const hkVector4f& targetPositionMS, const hkQuaternionf& targetRotationMS, const hkbHandIkDriverInfo& info, hkaPose& pose)
 {
-    const hkbHandIkDriverInfo::Hand& hand = info.hands[handIndex];
+    const hkbHandIkDriverInfo::Hand& hand = info.m_hands[handIndex];
     hkaTwoJointsIkSolver::Setup setup;
     setup.m_firstJointIdx = hand.shoulder;
     setup.m_secondJointIdx = hand.elbow;
@@ -608,16 +608,16 @@ void hkbHandIkDriver::doArmIKModelSpace(int handIndex, float firstJointIkGain, f
     setup.m_endTargetRotationMS.normalize();
 
     const InternalHandData& handData = m_internalHandData[handIndex];
-    if (handData.currentHandle.valid() &&
-        handData.currentHandle.character &&
-        handData.currentHandle.bone >= 0)
+    if (handData.m_localFrameHandle.valid() &&
+        handData.m_localFrameHandle.character &&
+        handData.m_localFrameHandle.m_animationBoneIndex >= 0)
     {
         hkQsTransformf endBoneMS = pose.getBoneModelSpace(setup.m_endBoneIdx);
         hkTransformf frameFromRoot;
-        handData.currentHandle.frame->getTransformToRoot(frameFromRoot);
+        handData.m_localFrameHandle.m_frame->getTransformToRoot(frameFromRoot);
         hkQsTransformf frameFromRootQs;
         frameFromRootQs.setFromTransformNoScale(frameFromRoot);
-        hkQsTransformf handleBoneMS = pose.getBoneModelSpace(handData.currentHandle.bone);
+        hkQsTransformf handleBoneMS = pose.getBoneModelSpace(handData.m_localFrameHandle.m_animationBoneIndex);
         hkQsTransformf frameMS;
         frameMS.setMul(handleBoneMS, frameFromRootQs);
         hkQsTransformf endBoneFromFrame;

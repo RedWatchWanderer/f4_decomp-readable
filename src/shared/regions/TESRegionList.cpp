@@ -285,17 +285,17 @@ struct TESRegion
     void** vtable;
 };
 
-struct RegionListNode
+struct BSSimpleList_TESRegion_ptr
 {
     TESRegion* m_item;         // 0x00
-    RegionListNode* m_pkNext;  // 0x08
+    BSSimpleList_TESRegion_ptr* m_pkNext;  // 0x08
 };
 
 struct TESRegionList
 {
     void* vftable;                // 0x00
     TESRegion* m_item;            // 0x08
-    RegionListNode* m_pkNext;     // 0x10
+    BSSimpleList_TESRegion_ptr* m_pkNext;     // 0x10
     bool bOwnsRegionMemory;       // 0x18
     void Clear();
 };
@@ -308,7 +308,7 @@ void TESRegionList::Clear()
 
     for (; premove != nullptr; premove = m_item)
     {
-        RegionListNode* node = m_pkNext;
+        BSSimpleList_TESRegion_ptr* node = m_pkNext;
         if (node != nullptr)
         {
             m_pkNext = node->m_pkNext;
@@ -334,14 +334,14 @@ void TESRegionList::Clear()
 namespace ns_TESRegionList_Find_uint {
 
 // A node of a singly linked list whose first node is stored inline.
-struct ListNode {
-    TESRegion* item;
-    ListNode* next;
+struct BSSimpleList_TESRegion_ptr {
+    TESRegion* m_item;
+    BSSimpleList_TESRegion_ptr* m_pkNext;
 };
 
 struct TESRegionList {
     void* unk00;
-    ListNode items;
+    BSSimpleList_TESRegion_ptr items;
     TESRegion* Find(uint32_t id);
 };
 
@@ -350,8 +350,8 @@ TESRegion* TESRegionList::Find(uint32_t aiID)
 {
     if (!this)
         return nullptr;
-    for (ListNode* pcurrent = &items; pcurrent; pcurrent = pcurrent->next) {
-        TESRegion* item = pcurrent->item;
+    for (BSSimpleList_TESRegion_ptr* pcurrent = &items; pcurrent; pcurrent = pcurrent->m_pkNext) {
+        TESRegion* item = pcurrent->m_item;
         if (item && item->iFormID == aiID)
             return item;
     }
@@ -440,27 +440,27 @@ public:
 };
 
 // A singly linked list node.  src: modding community (BSSimpleList)
-struct NamedNode {
-    TESRegion* item;
-    NamedNode* next;
+struct BSSimpleList_TESRegion_ptr {
+    TESRegion* m_item;
+    BSSimpleList_TESRegion_ptr* m_pkNext;
 };
 
 struct TESRegionList {
     uint64_t unk00;
-    NamedNode head;
+    BSSimpleList_TESRegion_ptr head;
     TESRegion* Find(const char* name);
 };
 
 // Returns the list's form named name (case-insensitive), or null.
 TESRegion*TESRegionList::Find(const char* apName) {
-    NamedNode* pcurrent = this ? &head : 0;
+    BSSimpleList_TESRegion_ptr* pcurrent = this ? &head : 0;
     if (apName && pcurrent) {
         do {
-            TESRegion* item = pcurrent->item;
+            TESRegion* item = pcurrent->m_item;
             if (item && !_stricmp(item->GetFormEditorID(), apName)) {
-                return pcurrent->item;
+                return pcurrent->m_item;
             }
-            pcurrent = pcurrent->next;
+            pcurrent = pcurrent->m_pkNext;
         } while (pcurrent);
     }
     return 0;
@@ -493,12 +493,12 @@ uint8_t TESRegionList_HasData(int64_t self,uint32_t aeFind,bool abValidate)
 
 // @f4 0x140292850  shared/regions/TESRegionList.cpp:454
 namespace ns_TESRegionList_GetDerivedData_NiPoint2 {
-struct Local18;
+struct TESRegionPoint;
 
-struct Local18
+struct TESRegionPoint
 {
-	float f0;
-	float f4;
+	float Point_x;
+	float Point_y;
 };
 
 
@@ -507,24 +507,24 @@ void TESRegionList_GetDerivedData_TESRegionPoint(unsigned __int64, unsigned int,
 
 void TESRegionList_GetDerivedData_NiPoint2(unsigned __int64 auiArg0, unsigned int aeFind, const NiPoint2& arPoint, unsigned __int64 apWorldSpace)
 {
-	Local18 kLocal18;
+	TESRegionPoint kLocal18;
 	TESRegionPoint_ctor(&kLocal18);
 	float v0 = arPoint.x;
 	float v1 = arPoint.y;
-	kLocal18.f0 = v0;
-	kLocal18.f4 = v1;
+	kLocal18.Point_x = v0;
+	kLocal18.Point_y = v1;
 	TESRegionList_GetDerivedData_TESRegionPoint(auiArg0, (unsigned int)aeFind, &kLocal18, apWorldSpace);
 }
 }   // namespace ns_TESRegionList_GetDerivedData_NiPoint2
 
 // @f4 0x1402928c0  shared/regions/TESRegionList.cpp:471
 namespace ns_TESRegionList_GetDerivedData_NiPoint3 {
-struct Local18;
+struct TESRegionPoint;
 
-struct Local18
+struct TESRegionPoint
 {
-	float f0;
-	float f4;
+	float Point_x;
+	float Point_y;
 };
 
 
@@ -533,12 +533,12 @@ void TESRegionList_GetDerivedData_TESRegionPoint(unsigned __int64, unsigned int,
 
 void TESRegionList_GetDerivedData_NiPoint3(unsigned __int64 auiArg0, unsigned int aeFind, const NiPoint3& arPoint, unsigned __int64 apWorldSpace)
 {
-	Local18 kLocal18;
+	TESRegionPoint kLocal18;
 	TESRegionPoint_ctor(&kLocal18);
 	float v0 = arPoint.x;
 	float v1 = arPoint.y;
-	kLocal18.f0 = v0;
-	kLocal18.f4 = v1;
+	kLocal18.Point_x = v0;
+	kLocal18.Point_y = v1;
 	TESRegionList_GetDerivedData_TESRegionPoint(auiArg0, (unsigned int)aeFind, &kLocal18, apWorldSpace);
 }
 }   // namespace ns_TESRegionList_GetDerivedData_NiPoint3
@@ -809,7 +809,7 @@ extern void BSSimpleList_TESRegion_RemoveAll(void*, int, int);
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
 public:
-    void* vtbl;             // +0x00 (unused here; shape-compatible)
+    void* m_item;             // +0x00 (unused here; shape-compatible)
 
     Cls* BSSimpleList_TESRegion_scalar_deleting_dtor(int flags);
 };
@@ -860,40 +860,40 @@ void MemoryManager_UpdateInitState(void* heap, void* initState);
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 
 // Singly linked list whose first node is stored inline in the list.
-struct ListNode
+struct BSSimpleList_TESRegion_ptr
 {
-    void* item;
-    ListNode* next;
+    void* m_item;
+    BSSimpleList_TESRegion_ptr* m_pkNext;
 };
 
-typedef void (*NodeDeleter)(ListNode* node, void* context);
+typedef void (*NodeDeleter)(BSSimpleList_TESRegion_ptr* node, void* context);
 
-void BSSimpleList_TESRegion_RemoveAll(ListNode* node, int flags);
+void BSSimpleList_TESRegion_RemoveAll(BSSimpleList_TESRegion_ptr* node, int flags);
 
 // Removes the first node holding *item; the removed node goes to deleter, or is freed when there is none.
-void BSSimpleList_TESRegion_Remove(ListNode* list, void* const* item, NodeDeleter apDeallocateFn, void* apArg)
+void BSSimpleList_TESRegion_Remove(BSSimpleList_TESRegion_ptr* list, void* const* item, NodeDeleter apDeallocateFn, void* apArg)
 {
     void* value = *item;
     if (!value)
         return;
-    ListNode* second = list->next;
-    if (!second && !list->item)
+    BSSimpleList_TESRegion_ptr* second = list->m_pkNext;
+    if (!second && !list->m_item)
         return;
-    ListNode* prev = list;
-    ListNode* pkFirst = list;
+    BSSimpleList_TESRegion_ptr* prev = list;
+    BSSimpleList_TESRegion_ptr* pkFirst = list;
     do {
-        if (pkFirst->item == value)
+        if (pkFirst->m_item == value)
             break;
         prev = pkFirst;
-        pkFirst = pkFirst->next;
+        pkFirst = pkFirst->m_pkNext;
     } while (pkFirst);
     if (!pkFirst)
         return;
     if (pkFirst == list) {
         if (second) {
-            list->next = second->next;
-            list->item = second->item;
-            second->next = 0;
+            list->m_pkNext = second->m_pkNext;
+            list->m_item = second->m_item;
+            second->m_pkNext = 0;
             if (apDeallocateFn)
                 apDeallocateFn(second, apArg);
             else
@@ -904,11 +904,11 @@ void BSSimpleList_TESRegion_Remove(ListNode* list, void* const* item, NodeDelete
                 MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, second, false);
             }
         } else {
-            list->item = 0;
+            list->m_item = 0;
         }
     } else {
-        prev->next = pkFirst->next;
-        pkFirst->next = 0;
+        prev->m_pkNext = pkFirst->m_pkNext;
+        pkFirst->m_pkNext = 0;
         if (apDeallocateFn)
             apDeallocateFn(pkFirst, apArg);
         else
@@ -930,62 +930,62 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-struct ListNode
+struct BSSimpleList_TESRegion_ptr
 {
-    void* item;
-    ListNode* next;
+    void* m_item;
+    BSSimpleList_TESRegion_ptr* m_pkNext;
 };
 
-typedef void (*NodeDisposer)(ListNode* node, void* context);
+typedef void (*NodeDisposer)(BSSimpleList_TESRegion_ptr* node, void* context);
 
-inline void FreeListNode(ListNode* node)
+inline void FreeListNode(BSSimpleList_TESRegion_ptr* node)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
 }
 
-void BSSimpleList_TESRegion_RemoveAll(ListNode* head, NodeDisposer apDeallocateFn, void* apArg)
+void BSSimpleList_TESRegion_RemoveAll(BSSimpleList_TESRegion_ptr* head, NodeDisposer apDeallocateFn, void* apArg)
 {
-    while (head->next)
+    while (head->m_pkNext)
     {
-        ListNode* pkSave = head->next->next;
-        head->next->next = 0;
+        BSSimpleList_TESRegion_ptr* pkSave = head->m_pkNext->m_pkNext;
+        head->m_pkNext->m_pkNext = 0;
         if (apDeallocateFn)
         {
-            apDeallocateFn(head->next, apArg);
+            apDeallocateFn(head->m_pkNext, apArg);
         }
-        else if (ListNode* node = head->next)
+        else if (BSSimpleList_TESRegion_ptr* node = head->m_pkNext)
         {
             BSSimpleList_TESRegion_RemoveAll(node, 0, 0);
             FreeListNode(node);
         }
-        head->next = pkSave;
+        head->m_pkNext = pkSave;
     }
-    head->item = 0;
+    head->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_TESRegion_RemoveAll
 
 // @f4 0x1402932b0  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_TESRegion_RemoveHead {
-struct ListNode
+struct BSSimpleList_TESRegion_ptr
 {
-    void* item;
-    ListNode* next;
+    void* m_item;
+    BSSimpleList_TESRegion_ptr* m_pkNext;
 };
 
 // Hands out the first node's item and unlinks the node.
 struct ItemList
 {
-    void* current;
-    ListNode* head;
+    void* m_item;
+    BSSimpleList_TESRegion_ptr* m_pkNext;
 };
 
 struct NodePool;
 
-typedef void (*NodeCallback)(ListNode* node, void* context);
+typedef void (*NodeCallback)(BSSimpleList_TESRegion_ptr* node, void* context);
 
-void BSSimpleList_TESRegion_RemoveAll(ListNode* node, int arg1, int arg2);
+void BSSimpleList_TESRegion_RemoveAll(BSSimpleList_TESRegion_ptr* node, int arg1, int arg2);
 void MemoryManager_UpdateInitState(NodePool* pool, int* initState);
 void MemoryManager_Deallocate(NodePool* pool, void* memory, int flags);
 
@@ -994,12 +994,12 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void BSSimpleList_TESRegion_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
-    ListNode* pkNext = list->head;
+    BSSimpleList_TESRegion_ptr* pkNext = list->m_pkNext;
     if (pkNext != NULL)
     {
-        list->head = pkNext->next;
-        list->current = pkNext->item;
-        pkNext->next = NULL;
+        list->m_pkNext = pkNext->m_pkNext;
+        list->m_item = pkNext->m_item;
+        pkNext->m_pkNext = NULL;
 
         if (apDeallocateFn != NULL)
         {
@@ -1015,7 +1015,7 @@ void BSSimpleList_TESRegion_RemoveHead(ItemList* list, NodeCallback apDeallocate
     }
     else
     {
-        list->current = NULL;
+        list->m_item = NULL;
     }
 }
 }   // namespace ns_BSSimpleList_TESRegion_RemoveHead

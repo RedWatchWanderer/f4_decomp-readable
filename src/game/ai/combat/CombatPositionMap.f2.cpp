@@ -59,17 +59,17 @@ class Capsule {
 public:
   ShapeData shape;
   Segment axis;
-  float radius;
+  float fRadius;
   Capsule(const NiPoint3 &from, const NiPoint3 &to, float r)
-      : axis(from, to), radius(r) {}
+      : axis(from, to), fRadius(r) {}
 };
 } // namespace CombatMathUtilities
 
 class CombatController {
 public:
   char controllerState[0x48];
-  CombatState *state;
-  CombatInventory *ranges;
+  CombatState *pCombatState;
+  CombatInventory *pCombatInventory;
 };
 class ActorState;
 struct ActorStateMethods {
@@ -88,7 +88,7 @@ public:
   char referenceData[0x128];
   ActorState actorState;
   char actorData[0x328 - 0x138];
-  CombatController *combatController;
+  CombatController *pCombatController;
 };
 class CameraAim {
 public:
@@ -114,9 +114,9 @@ bool CombatPositionMap::CreateLOF(Actor *apActor, const NiPoint3 &arLocation,
   float fmaxRange;
   if (apActor == TESObjectREFR_pPlayerRefr)
     fmaxRange = CombatUtilities_CalculateAttackRange(apActor, 0);
-  else if (apActor->combatController &&
-           CombatController_IsFighting(apActor->combatController)) {
-    CombatInventory *ranges = apActor->combatController->ranges;
+  else if (apActor->pCombatController &&
+           CombatController_IsFighting(apActor->pCombatController)) {
+    CombatInventory *ranges = apActor->pCombatController->pCombatInventory;
     fmaxRange = ranges->fMaxRange - ranges->fActorExtents;
   } else
     fmaxRange = 0;
@@ -127,8 +127,8 @@ bool CombatPositionMap::CreateLOF(Actor *apActor, const NiPoint3 &arLocation,
   if (apActor == TESObjectREFR_pPlayerRefr &&
       static_cast<int>(apActor->actorState.weaponState) >= 3)
     lofLocation = pPlayer_2->target;
-  else if (!apActor->combatController ||
-           !CombatState_GetTargetLastVisibleLocation(apActor->combatController->state, lofLocation))
+  else if (!apActor->pCombatController ||
+           !CombatState_GetTargetLastVisibleLocation(apActor->pCombatController->pCombatState, lofLocation))
     return false;
   NiPoint3 actorLocation;
   actorLocation = arLocation;

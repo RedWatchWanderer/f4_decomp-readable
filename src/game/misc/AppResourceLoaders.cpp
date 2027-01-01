@@ -244,7 +244,7 @@ namespace ns_AppResourceLoaders_lambda_68a45d6a_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_TRI;
@@ -256,11 +256,11 @@ bool AppResourceLoaders_lambda_68a45d6a_operator_call(void* context, Entry** aHa
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_TRI;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -328,20 +328,20 @@ bool AppResourceLoaders_lambda_80639a3c_helper_func_cdecl(ManagedObject* const& 
 
 // @f4 0x140d11aa0  game/misc/AppResourceLoaders.cpp:32
 namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BGSBtoDB_DBTraits {
-struct Object
+struct BSResource_EntryDB_BGSBtoDB_DBTraits
 {
     uint8_t unknown000[0x108];
-    uint32_t unknown108;
+    uint32_t ResourcePriorityBase;
 };
 
 extern void* pIOManager_2;
 
-void IOManager_RegisterResourceDB(void* context, Object* object);
+void IOManager_RegisterResourceDB(void* context, BSResource_EntryDB_BGSBtoDB_DBTraits* object);
 
-void AppResourceLoaders_Register_BSResource_EntryDB_BGSBtoDB_DBTraits(Object* apInstance, uint32_t aPrio)
+void AppResourceLoaders_Register_BSResource_EntryDB_BGSBtoDB_DBTraits(BSResource_EntryDB_BGSBtoDB_DBTraits* apInstance, uint32_t aPrio)
 {
     IOManager_RegisterResourceDB(pIOManager_2, apInstance);
-    apInstance->unknown108 = aPrio;
+    apInstance->ResourcePriorityBase = aPrio;
 }
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BGSBtoDB_DBTraits
 

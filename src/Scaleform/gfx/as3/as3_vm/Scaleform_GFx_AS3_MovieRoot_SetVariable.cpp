@@ -126,17 +126,17 @@ struct Object : GCObject {
     Traits *pTraits;
 };
 struct SPtr {
-    GCObject *p;
-    SPtr(GCObject *obj) : p(obj) {
-        if (p)
-            p->AddRef();
+    GCObject *pObject;
+    SPtr(GCObject *obj) : pObject(obj) {
+        if (pObject)
+            pObject->AddRef();
     }
     ~SPtr() {
-        if (p) {
-            if (size_t(p) & 1)
-                p = reinterpret_cast<GCObject *>(size_t(p) - 1);
+        if (pObject) {
+            if (size_t(pObject) & 1)
+                pObject = reinterpret_cast<GCObject *>(size_t(pObject) - 1);
             else
-                p->Release();
+                pObject->Release();
         }
     }
 };
@@ -300,14 +300,14 @@ struct QName : Object {
 class Multiname {
   public:
     unsigned Kind;
-    SPtr Ns;
+    SPtr Obj;
     ScopedValue Name;
-    __forceinline Multiname(GCObject *ns, const Value &v) : Kind(0), Ns(ns) {
+    __forceinline Multiname(GCObject *ns, const Value &v) : Kind(0), Obj(ns) {
         QName *q = static_cast<QName *>(v.value.objects.first.obj);
         if (v.kind() >= Value::kObject && v.kind() <= Value::kThunkFunction && q && q->pTraits->type == 12 &&
             q->pTraits->isInstance()) {
             Name.Assign(q->localName);
-            Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_GASRefCountBase_SetPtr(&Ns, q->ns);
+            Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_GASRefCountBase_SetPtr(&Obj, q->ns);
             Kind &= ~6u;
         } else {
             Name.copyFrom(v);
@@ -325,9 +325,9 @@ class Multiname {
 class VM {
   public:
     char state[0xa8];
-    bool exception;
+    bool HandleException;
     char execution[0xff];
-    GCObject *publicNamespace;
+    GCObject *PublicNamespace;
     void OutputAndIgnoreException();
 };
 
@@ -367,8 +367,8 @@ class MovieRoot {
     VM *pAVM;
     char libraryState[0x110];
     struct StringManager {
-        ASStringNode *builtins[65];
-        ASStringManager *pManager;
+        ASStringNode *Builtins[65];
+        ASStringManager *pStringManager;
     } BuiltinsMgr;
 
   protected:
@@ -392,18 +392,18 @@ bool MovieRoot::ExtractPathAndName(const char *fullPath, ASString *ppath, ASStri
     const char *dot = findLastDot(fullPath);
     if (dot) {
         int len = static_cast<int>(dot - fullPath);
-        *pname = ASString(BuiltinsMgr.pManager->CreateStringNode(fullPath + len + 1));
-        *ppath = ASString(BuiltinsMgr.pManager->CreateStringNode(fullPath, len));
+        *pname = ASString(BuiltinsMgr.pStringManager->CreateStringNode(fullPath + len + 1));
+        *ppath = ASString(BuiltinsMgr.pStringManager->CreateStringNode(fullPath, len));
         return true;
     }
     return false;
 }
 // src: PC_PDB_2019 0x1420d3db0
 bool MovieRoot::SetVariable(const char *ppathToVar, const GFx::Value &value, Movie::SetVarType setType) {
-    ASString path(BuiltinsMgr.builtins[0]), name(BuiltinsMgr.builtins[0]);
+    ASString path(BuiltinsMgr.Builtins[0]), name(BuiltinsMgr.Builtins[0]);
     if (!ExtractPathAndName(ppathToVar, &path, &name)) {
-        name = ASString(BuiltinsMgr.pManager->CreateStringNode(ppathToVar));
-        path = ASString(BuiltinsMgr.pManager->CreateStringNode("root"));
+        name = ASString(BuiltinsMgr.pStringManager->CreateStringNode(ppathToVar));
+        path = ASString(BuiltinsMgr.pStringManager->CreateStringNode("root"));
     }
     const char *fullPath = path.pNode->pData;
     // Both exits release the parent without clearing its expired weak storage.
@@ -412,7 +412,7 @@ bool MovieRoot::SetVariable(const char *ppathToVar, const GFx::Value &value, Mov
     } parentVal;
     if (!GetASVariableAtPath(&parentVal, fullPath))
         return false;
-    Multiname prop(pAVM->publicNamespace, ScopedValue(name));
+    Multiname prop(pAVM->PublicNamespace, ScopedValue(name));
     ScopedValue putval;
     GFxValue2ASValue(value, &putval);
     Object *object = static_cast<Object *>(parentVal.value.objects.first.obj);
@@ -422,7 +422,7 @@ bool MovieRoot::SetVariable(const char *ppathToVar, const GFx::Value &value, Mov
         if (node)
             pMovieImpl->AddStickyVariableNode(path, node);
     }
-    if (pAVM->exception)
+    if (pAVM->HandleException)
         pAVM->OutputAndIgnoreException();
 
     return result;

@@ -19,9 +19,9 @@ struct Allocator
 };
 struct Lambda
 {
-	void* f0;
-	void* f8;
-	void* f10;
+	void* aTarget;
+	void* aVM;
+	void* abIngested;
 };
 struct FuncImpl
 {

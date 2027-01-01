@@ -79,9 +79,9 @@ struct Resource;
 struct TypedObject
 {
     uint8_t unk00[0x1a];
-    uint8_t type;
+    uint8_t cFormType;
     uint8_t unk1b[0x9d];
-    Resource* resource;
+    Resource* pParentCell;
 };
 
 struct SceneNode
@@ -93,19 +93,19 @@ struct SceneNode
 struct hkbBehaviorGraph
 {
     uint8_t unk00[0x30];
-    SceneNode* node;
+    SceneNode* m_userData;
 };
 
 struct hkbCharacter
 {
     uint8_t unk00[0x80];
-    hkbBehaviorGraph* holder;
+    hkbBehaviorGraph* m_behaviorGraph;
 };
 
 struct hkbContext
 {
-    hkbCharacter* parent;
-    hkbBehaviorGraph* holder;
+    hkbCharacter* m_character;
+    hkbBehaviorGraph* m_rootBehavior;
 };
 
 struct Description
@@ -132,20 +132,20 @@ void* TESObjectCELL_GetbhkWorld(Resource* resource);
 bool BSLimbIKModifierUtilityCastInfo::BSLimbIKModifierUtilityCastInfo_SetCastInfo(const hkbContext& source)
 {
     bool result = false;
-    hkbBehaviorGraph* prootBehavior = source.holder ? source.holder : source.parent->holder;
+    hkbBehaviorGraph* prootBehavior = source.m_rootBehavior ? source.m_rootBehavior : source.m_character->m_behaviorGraph;
     if (prootBehavior)
     {
-        SceneNode* panimGraph = prootBehavior->node;
+        SceneNode* panimGraph = prootBehavior->m_userData;
         if (panimGraph)
         {
             TypedObject* pRef = panimGraph->object;
             if (pRef)
             {
-                TypedObject* typed = pRef->type == 0x41 ? pRef : 0;
+                TypedObject* typed = pRef->cFormType == 0x41 ? pRef : 0;
                 if (typed)
                 {
                     void* scratch;
-                    Resource* resource = typed->resource;
+                    Resource* resource = typed->pParentCell;
                     uiGroup = Actor_GetCollisionFilter(typed, &scratch)->value;
                     if (resource)
                     {

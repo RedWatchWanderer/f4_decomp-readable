@@ -45,9 +45,9 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
 {
 public:
-    BSPointerHandle(const BSPointerHandle& arRhs) : uiHandle(arRhs.uiHandle) {}
+    BSPointerHandle(const BSPointerHandle& arRhs) : iBits(arRhs.iBits) {}
 
-    uint32_t uiHandle;
+    uint32_t iBits;
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -470,7 +470,7 @@ public:
 
     bool IsRequestComplete(BSTSmartPointer<BSPathingRequest>& request, bool* succeeded) const;
 
-    Actor* actor;  // 08
+    Actor* pActor;  // 08
 };
 
 // src: PC_PDB_2019 0x140f20a70
@@ -478,7 +478,7 @@ bool ActorMover::IsRequestComplete(BSTSmartPointer<BSPathingRequest>& arRequest,
 {
     bool complete = true;
     bool success = true;
-    BSTSmartPointer<MovementControllerNPC> controller(actor->QMovementControllerNPC());
+    BSTSmartPointer<MovementControllerNPC> controller(pActor->QMovementControllerNPC());
     if (controller.pObject) {
         IMovementQueryPathingState* pathing = controller.pObject->GetInterface(IMovementQueryPathingState_TypeString);
         if (pathing) {
@@ -1024,7 +1024,7 @@ public:
     virtual uint32_t GetType() const;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QDoor() const;
 
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 class MovementMessage {
@@ -1122,7 +1122,7 @@ bool ActorMover::GetNextTeleportDoorOnLoadedPath(BSPointerHandle<TESObjectREFR, 
                     const BSTSmartPointer<PathingDoor>& srcDoor = static_cast<MovementMessageActivateDoor*>(spaction.pPtr)->spDoor;
                     PathingDoor* door = srcDoor.pPtr;
                     if (srcDoor.pPtr)
-                        _InterlockedIncrement(&srcDoor.pPtr->refCount);
+                        _InterlockedIncrement(&srcDoor.pPtr->uiRefCount);
                     if (door && door->GetType() == PathingDoor_GetClassType()) {
                         bResult = true;
                         arhOutDoor = door->QDoor();
@@ -1130,7 +1130,7 @@ bool ActorMover::GetNextTeleportDoorOnLoadedPath(BSPointerHandle<TESObjectREFR, 
                     } else {
                         bResult = false;
                     }
-                    if (door && _InterlockedExchangeAdd(&door->refCount, -1) - 1 == 0)
+                    if (door && _InterlockedExchangeAdd(&door->uiRefCount, -1) - 1 == 0)
                         delete door;
                 } else {
                     bResult = false;

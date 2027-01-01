@@ -486,18 +486,18 @@ struct hkBoolLite {
 	operator int() const { return m_bool != 0; }
 };
 struct hkbVariableValue {
-	int m_word;
-	template <typename T> T get() const { return static_cast<T>(m_word); }
-	template <typename T> void set(T v) { m_word = static_cast<int>(v); }
+	int m_value;
+	template <typename T> T get() const { return static_cast<T>(m_value); }
+	template <typename T> void set(T v) { m_value = static_cast<int>(v); }
 };
 struct hkbVariableBounds { hkbVariableValue m_min; hkbVariableValue m_max; };
 struct hkbSyncVariableSetup {
 	char pad[0x30];
-	hkbVariableBounds* m_bounds;
+	hkbVariableBounds* m_variableBounds;
 	char pad1[0x40 - 0x38];
-	int m_boundsSize;
+	int m_numMinMaxVariableValues;
 };
-struct hkbVariableBindingSetBinding {
+struct hkbVariableBindingSet_Binding {
 	char pad[0x22];
 	unsigned char m_memberType;
 };
@@ -509,8 +509,8 @@ struct hkbVariableBindingSetUtils {
 	{
 		if (reverse) {
 			VariableType memberValue = static_cast<VariableType>(*memberDataPtr);
-			if (s.m_bounds && variableIndex < s.m_boundsSize) {
-				const hkbVariableBounds& bounds = s.m_bounds[variableIndex];
+			if (s.m_variableBounds && variableIndex < s.m_numMinMaxVariableValues) {
+				const hkbVariableBounds& bounds = s.m_variableBounds[variableIndex];
 				memberValue = hkMath::clamp(memberValue, bounds.m_min.get<VariableType>(), bounds.m_max.get<VariableType>());
 			}
 			value.set<VariableType>(memberValue);
@@ -531,12 +531,12 @@ struct hkbVariableBindingSetUtils {
 		return (oldValue != *memberDataPtr);
 	}
 	template <typename VariableType>
-	static bool copyVariableToMemberInternal(hkbSyncVariableSetup& syncVariableSetup, const hkbVariableBindingSetBinding& b, hkbVariableValue& value, int variableIndex, void* memberDataPtr, const bool reverse);
+	static bool copyVariableToMemberInternal(hkbSyncVariableSetup& syncVariableSetup, const hkbVariableBindingSet_Binding& b, hkbVariableValue& value, int variableIndex, void* memberDataPtr, const bool reverse);
 };
 
 // src: PC_PDB_2019 0x1418d1c70
 template <>
-bool hkbVariableBindingSetUtils::copyVariableToMemberInternal<signed char>(hkbSyncVariableSetup& syncVariableSetup, const hkbVariableBindingSetBinding& b, hkbVariableValue& value, int variableIndex, void* memberDataPtr, const bool reverse)
+bool hkbVariableBindingSetUtils::copyVariableToMemberInternal<signed char>(hkbSyncVariableSetup& syncVariableSetup, const hkbVariableBindingSet_Binding& b, hkbVariableValue& value, int variableIndex, void* memberDataPtr, const bool reverse)
 {
 	switch (b.m_memberType) {
 	case TYPE_BOOL:
@@ -779,14 +779,14 @@ unsigned short hkbVariableValue::get() const
 
 // @f4 0x1418d2480  Havok/behavior/behavior/variables/hkbVariableValue.inl:57
 namespace ns_hkbVariableValue_set_signed_char {
-class hkbVariableValue { public: int value; template<class T> void set(T input); };
+class hkbVariableValue { public: int m_value; template<class T> void set(T input); };
 // src: PC_PDB_2019 0x1418d2480
-template<> void hkbVariableValue::set<short>(short input) { value = static_cast<signed char>(input); }
+template<> void hkbVariableValue::set<short>(short input) { m_value = static_cast<signed char>(input); }
 }   // namespace ns_hkbVariableValue_set_signed_char
 
 // @f4 0x1418d2490  Havok/behavior/behavior/variables/hkbVariableValue.inl:57
-struct Obj { int f; void hkbVariableValue_set_short(short v); };
-void Obj::hkbVariableValue_set_short(short v) { f = v; }
+struct Obj { int m_value; void hkbVariableValue_set_short(short v); };
+void Obj::hkbVariableValue_set_short(short v) { m_value = v; }
 
 // @f4 0x1418d24a0  Havok/behavior/behavior/variables/hkbVariableValueSet.inl:85
 namespace ns_hkbVariableValueSet_accessObject {
@@ -848,28 +848,28 @@ namespace ns_hkArrayBase_hkbVariableBounds_begin {
 // src: PC_PDB_2019 0x1418d24d0  hkbVariableBindingSetUtils::MemberTypeToVariableTypeConverter
 struct hkbVariableBindingSetUtils
 {
-    void* ptr;                // 0x00
+    void* m_data;                // 0x00
     void* getPtr() const;
 };
 
 void* hkbVariableBindingSetUtils::getPtr() const
 {
-    return ptr;
+    return m_data;
 }
 }   // namespace ns_hkArrayBase_hkbVariableBounds_begin
 
 // @f4 0x1418d24e0  Havok/common/base/container/array/hkarray.inl:468
 namespace ns_hkArrayBase_hkbVariableInfo_begin {
 // src: PC_PDB_2019 0x1418d24e0  hkbVariableInfo* hkArrayBase<hkbVariableInfo>::begin()
-struct hkArrayBase_hkbVariableInfo_begin
+struct hkArrayBase_hkbVariableInfo
 {
-    void* ptr;                // 0x00
+    void* m_data;                // 0x00
     void* getPtr() const;
 };
 
-void* hkArrayBase_hkbVariableInfo_begin::getPtr() const
+void* hkArrayBase_hkbVariableInfo::getPtr() const
 {
-    return ptr;
+    return m_data;
 }
 }   // namespace ns_hkArrayBase_hkbVariableInfo_begin
 
@@ -1114,23 +1114,23 @@ struct hkbVariableBounds
 struct hkbSyncVariableSetup
 {
     uint8_t unknown000[0x30];
-    hkbVariableBounds* bindings;
+    hkbVariableBounds* m_variableBounds;
     uint8_t unknown038[0x8];
-    int32_t bindingCount;
+    int32_t m_numMinMaxVariableValues;
 };
 
 struct hkbVariableValue
 {
-    uint32_t memberValue;
+    uint32_t m_value;
 };
 
 void hkbVariableBindingSetUtils_VariableToMemberCopier_copy(hkbSyncVariableSetup& syncVariableSetup, hkbVariableValue& value, int variableIndex, signed char* memberDataPtr, const bool reverse)
 {
     if (reverse)
     {
-        hkbVariableBounds* bindings = syncVariableSetup.bindings;
+        hkbVariableBounds* bindings = syncVariableSetup.m_variableBounds;
         signed char result = *memberDataPtr;
-        if (bindings != NULL && variableIndex < syncVariableSetup.bindingCount)
+        if (bindings != NULL && variableIndex < syncVariableSetup.m_numMinMaxVariableValues)
         {
             hkbVariableBounds& binding = bindings[variableIndex];
             signed char lower = binding.variableIndex;
@@ -1140,11 +1140,11 @@ void hkbVariableBindingSetUtils_VariableToMemberCopier_copy(hkbSyncVariableSetup
             else if (result > upper)
                 result = upper;
         }
-        value.memberValue = result;
+        value.m_value = result;
     }
     else
     {
-        *memberDataPtr = static_cast<signed char>(value.memberValue);
+        *memberDataPtr = static_cast<signed char>(value.m_value);
     }
 }
 }   // namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_copy_hkbSyncVariableSetup
@@ -1210,23 +1210,23 @@ struct hkbVariableBounds
 struct hkbSyncVariableSetup
 {
     uint8_t unknown000[0x30];
-    hkbVariableBounds* ranges;
+    hkbVariableBounds* m_variableBounds;
     uint8_t unknown038[0x8];
-    int32_t rangeCount;
+    int32_t m_numMinMaxVariableValues;
 };
 
 struct hkbVariableValue
 {
-    int32_t value;
+    int32_t m_value;
 };
 
 void hkbVariableBindingSetUtils_VariableToMemberCopier_signed_char_int_copy(hkbSyncVariableSetup& syncVariableSetup, hkbVariableValue& value, int variableIndex, int* memberDataPtr, bool reverse)
 {
     if (reverse)
     {
-        hkbVariableBounds* ranges = syncVariableSetup.ranges;
+        hkbVariableBounds* ranges = syncVariableSetup.m_variableBounds;
         uint8_t member = (uint8_t)*memberDataPtr;
-        if (ranges && variableIndex < syncVariableSetup.rangeCount)
+        if (ranges && variableIndex < syncVariableSetup.m_numMinMaxVariableValues)
         {
             hkbVariableBounds& range = ranges[variableIndex];
             uint8_t minValue = range.minValue;
@@ -1240,11 +1240,11 @@ void hkbVariableBindingSetUtils_VariableToMemberCopier_signed_char_int_copy(hkbS
                 member = ((int8_t)member > (int8_t)maxValue) ? maxValue : member;
             }
         }
-        value.value = (int8_t)member;
+        value.m_value = (int8_t)member;
     }
     else
     {
-        *memberDataPtr = (int8_t)value.value;
+        *memberDataPtr = (int8_t)value.m_value;
     }
 }
 }   // namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_signed_char_int_copy
@@ -1340,7 +1340,7 @@ struct hkbSyncVariableSetup
     hkbVariableInfo* m_characterPropertyInfos;         // +0x28
     hkbVariableBounds* m_variableBounds;    // +0x30
     void* m_variableBoundsArray;            // +0x38
-    int m_numVariableBounds;                // +0x40
+    int m_numMinMaxVariableValues;                // +0x40
 };
 
 namespace hkbVariableBindingSetUtils {
@@ -1360,7 +1360,7 @@ void VariableToMemberCopier<VariableType, MemberType>::copy(hkbSyncVariableSetup
     if (reverse)
     {
         VariableType v = static_cast<VariableType>(*memberDataPtr);
-        if (syncVariableSetup.m_variableBounds && variableIndex < syncVariableSetup.m_numVariableBounds)
+        if (syncVariableSetup.m_variableBounds && variableIndex < syncVariableSetup.m_numMinMaxVariableValues)
         {
             const VariableType minValue = static_cast<VariableType>(syncVariableSetup.m_variableBounds[variableIndex].m_min.m_value);
             const VariableType maxValue = static_cast<VariableType>(syncVariableSetup.m_variableBounds[variableIndex].m_max.m_value);
@@ -1669,7 +1669,7 @@ namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_int_int_copy {
 
 struct hkbVariableValue
 {
-    int value;
+    int m_value;
 };
 
 
@@ -1696,11 +1696,11 @@ void hkbVariableBindingSetUtils_VariableToMemberCopier_int_int_copy(hkbSyncVaria
             else if (memberValue > upper)
                 memberValue = upper;
         }
-        value.value = memberValue;
+        value.m_value = memberValue;
     }
     else
     {
-        *memberDataPtr = value.value;
+        *memberDataPtr = value.m_value;
     }
 }
 }   // namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_int_int_copy
@@ -1763,16 +1763,16 @@ void hkbVariableBindingSetUtils::VariableToMemberCopier<int, float>::copy(hkbSyn
 // @f4 0x1418d2ad0  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:15
 namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_float_signed_char_copy {
 struct hkbVariableValue {
-	int m_word;
-	float getFloat() const { union { int i; float f; } u; u.i = m_word; return u.f; }
-	void setFloat(float f) { union { int i; float f; } u; u.f = f; m_word = u.i; }
+	int m_value;
+	float getFloat() const { union { int i; float f; } u; u.i = m_value; return u.f; }
+	void setFloat(float f) { union { int i; float f; } u; u.f = f; m_value = u.i; }
 };
 struct hkbVariableBounds { hkbVariableValue m_min; hkbVariableValue m_max; };
 struct hkbSyncVariableSetup {
 	char pad[0x30];
-	hkbVariableBounds* m_bounds;
+	hkbVariableBounds* m_variableBounds;
 	char pad1[0x40 - 0x38];
-	int m_boundsSize;
+	int m_numMinMaxVariableValues;
 };
 struct hkbVariableBindingSetUtils {
 	template <typename VariableType, typename MemberType>
@@ -1788,8 +1788,8 @@ void hkbVariableBindingSetUtils::VariableToMemberCopier<float, signed char>::cop
 	if (reverse) {
 		float memberValue = static_cast<float>(*memberDataPtr);
 		if (hkMath::isFinite(memberValue)) {
-			if (syncVariableSetup.m_bounds && variableIndex < syncVariableSetup.m_boundsSize) {
-				const hkbVariableBounds& bounds = syncVariableSetup.m_bounds[variableIndex];
+			if (syncVariableSetup.m_variableBounds && variableIndex < syncVariableSetup.m_numMinMaxVariableValues) {
+				const hkbVariableBounds& bounds = syncVariableSetup.m_variableBounds[variableIndex];
 				memberValue = hkMath::clamp(memberValue, bounds.m_min.getFloat(), bounds.m_max.getFloat());
 			}
 			value.setFloat(memberValue);
@@ -2023,10 +2023,10 @@ struct hkbVariableValue { int m_value; template<typename T> T get() const { unio
 struct hkbVariableBounds { hkbVariableValue m_min, m_max; };
 struct hkbSyncVariableSetup {
     char pad[0x30];
-    hkbVariableBounds* m_data;
-    int m_size;
-    int m_cap;
-    int m_count;
+    hkbVariableBounds* m_variableBounds;
+    int m_numVariableInfos;
+    int m_numCharacterPropertyInfos;
+    int m_numMinMaxVariableValues;
 };
 class hkbVariableBindingSetUtils {
 public:
@@ -2045,8 +2045,8 @@ void hkbVariableBindingSetUtils::VariableToMemberCopier<float, float>::copy(hkbS
     if (reverse) {
         float memberValue = *memberDataPtr;
         if (hkMath::isFinite(memberValue)) {
-            if (syncVariableSetup.m_data && variableIndex < syncVariableSetup.m_count) {
-                const hkbVariableBounds& b = syncVariableSetup.m_data[variableIndex];
+            if (syncVariableSetup.m_variableBounds && variableIndex < syncVariableSetup.m_numMinMaxVariableValues) {
+                const hkbVariableBounds& b = syncVariableSetup.m_variableBounds[variableIndex];
                 memberValue = hkMath::clamp(memberValue, b.m_min.get<float>(), b.m_max.get<float>());
             }
             value.set<float>(memberValue);

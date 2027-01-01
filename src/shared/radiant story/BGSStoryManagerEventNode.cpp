@@ -29,13 +29,13 @@ public:
     void InitializeData();
 
     unsigned char unknown000[0x60];
-    const BGSRegisteredStoryEvent* event;
+    const BGSRegisteredStoryEvent* pEvent;
 };
 
 void BGSStoryManagerEventNode::InitializeData()
 {
     BGSStoryManagerNodeBase::InitializeData();
-    event = 0;
+    pEvent = 0;
 }
 
 // @f4 0x1407f18c0  shared/radiant story/BGSStoryManagerEventNode.cpp:29
@@ -62,7 +62,7 @@ struct Local18
 struct Object
 {
 	char pad00[0x60];
-	unsigned __int64 u60;
+	unsigned __int64 pEvent;
 };
 
 unsigned char BGSStoryManagerNodeBase_Load();
@@ -85,7 +85,7 @@ unsigned char BGSStoryManagerEventNode_Load(Object* apThis, unsigned __int64 aui
 	TESFile_GetChunkData_uint(auiArg1, &kLocal18, 4);
 	TESFile_NextChunk(auiArg1);
 	unsigned int v0 = kLocal18.u0;
-	apThis->u60 = (unsigned __int64)v0;
+	apThis->pEvent = (unsigned __int64)v0;
 	}
 	return 1;
 }
@@ -216,15 +216,15 @@ public:
     const char* GetFormEditorID() const;
 
     unsigned char unknown018[0x48];
-    const BGSRegisteredStoryEvent* event;   // 060
+    const BGSRegisteredStoryEvent* pEvent;   // 060
 };
 
 const char* BGSStoryManagerEventNode::GetFormEditorID() const
 {
     if (IsFlagSet(3))
     {
-        if (event)
-            return event->QName();
+        if (pEvent)
+            return pEvent->QName();
         return "(No event)";
     }
     return "(Uninitialized event node)";
@@ -412,13 +412,13 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSStoryManagerEventNode, kSMEN
 
 // @f4 0x1407f1d30  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSStoryManagerEventNode_118_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSStoryManagerEventNode_118 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSStoryManagerEventNode_118_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSStoryManagerEventNode_118_GetFormName(ConcreteFormFactory_BGSStoryManagerEventNode_118* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSStoryManagerEventNode_118_GetFormName
 
@@ -445,13 +445,13 @@ OBJECT_CATEGORY_TYPE GetObjectCategory(const BGSStoryManagerEventNodeObjectFacto
 
 // @f4 0x1407f1d50  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_GetObjectName_BGSStoryManagerEventNode {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSStoryManagerEventNode_118_93_5 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_GetObjectName_BGSStoryManagerEventNode(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_GetObjectName_BGSStoryManagerEventNode(ConcreteObjectFormFactory_BGSStoryManagerEventNode_118_93_5* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_GetObjectName_BGSStoryManagerEventNode
 

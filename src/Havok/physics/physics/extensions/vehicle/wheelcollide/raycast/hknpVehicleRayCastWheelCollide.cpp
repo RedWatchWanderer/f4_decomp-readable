@@ -2027,14 +2027,14 @@ void hknpVehicleRayCastWheelCollide::getCollisionOutputFromCastResult(
 struct FloatEntry
 {
     uint8_t unk00[0x20];
-    float unk20;
+    float m_length;
     uint8_t unk24[0x0c];
 };
 
 struct TableHolder
 {
     uint8_t unk00[0x10];
-    FloatEntry* unk10;
+    FloatEntry* m_wheelParams_m_data;
 };
 
 struct BoneRecord
@@ -2049,43 +2049,43 @@ struct BoneRecord
 struct Input
 {
     uint8_t unk00[0x58];
-    TableHolder* unk58;
+    TableHolder* m_suspension;
     uint8_t unk60[0x20];
-    BoneRecord* unk80;
+    BoneRecord* m_wheelsInfo_m_data;
 };
 
 struct Output
 {
-    __m128 unk00;
-    __m128 unk10;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    float unk2c;
-    uint32_t unk30;
-    float unk34;
+    __m128 m_contactPoint_m_position;
+    __m128 m_contactPoint_m_separatingNormal;
+    uint32_t m_contactFriction;
+    uint32_t m_contactBodyId;
+    uint32_t m_contactShapeKey;
+    float m_currentSuspensionLength;
+    uint32_t m_suspensionClosingSpeed;
+    float m_suspensionScalingFactor;
 };
 
 void hknpVehicleRayCastWheelCollide_getCollisionOutputWithoutHit(void* unused, Input* input, uint8_t index, Output* out)
 {
-    float value = input->unk58->unk10[index].unk20;
-    BoneRecord* bone = &input->unk80[index];
+    float value = input->m_suspension->m_wheelParams_m_data[index].m_length;
+    BoneRecord* bone = &input->m_wheelsInfo_m_data[index];
 
-    out->unk24 = 0x7fffffff;
-    out->unk2c = value;
-    out->unk30 = 0;
-    out->unk00 = bone->unk40;
+    out->m_contactBodyId = 0x7fffffff;
+    out->m_currentSuspensionLength = value;
+    out->m_suspensionClosingSpeed = 0;
+    out->m_contactPoint_m_position = bone->unk40;
 
     __m128 zero = _mm_setzero_ps();
     __m128i bits = _mm_insert_epi16(_mm_castps_si128(zero), 0x8000, 1);
     __m128 signMask = _mm_castsi128_ps(_mm_shuffle_epi32(bits, 0));
     __m128 negated = _mm_xor_ps(signMask, bone->unk60);
-    __m128 swapped = _mm_unpackhi_ps(negated, (&out->unk10)[0]);
-    out->unk10 = _mm_shuffle_ps(negated, swapped, 0xC4);
+    __m128 swapped = _mm_unpackhi_ps(negated, (&out->m_contactPoint_m_separatingNormal)[0]);
+    out->m_contactPoint_m_separatingNormal = _mm_shuffle_ps(negated, swapped, 0xC4);
 
-    out->unk20 = 0;
-    out->unk34 = 1.0f;
-    out->unk10.m128_f32[3] = value;
+    out->m_contactFriction = 0;
+    out->m_suspensionScalingFactor = 1.0f;
+    out->m_contactPoint_m_separatingNormal.m128_f32[3] = value;
 }
 
 // @f4 0x141f9daa0  Havok/physics/physics/extensions/vehicle/wheelcollide/raycast/hknpVehicleRayCastWheelCollide.cpp:16
@@ -2100,7 +2100,7 @@ struct ReadAccessGuard
 };
 
 // src: PC_PDB_2019 hknpBodyId
-struct hknpBodyId { int m_serialAndIndex; };
+struct hknpBodyId { int m_value; };
 // src: PC_PDB_2019 hknpMotionId
 struct hknpMotionId { int m_value; };
 
@@ -2134,7 +2134,7 @@ public:
     const hknpBody& getBody(hknpBodyId id) const
     {
         ReadAccessGuard guard(const_cast<hknpThreadSafetyCheck&>(m_threadSafetyCheck));
-        return m_bodies[id.m_serialAndIndex];
+        return m_bodies[id.m_value];
     }
 
     const hknpMotion& getMotion(hknpMotionId id) const

@@ -93,9 +93,9 @@ namespace BSModelDB
     {
         struct ArgsType
         {
-            ArgsType() : uiUnknown00(0), uiUnknown04(0), bFlag0(true), bFlag1(false), bFlag2(true), bFlag3(true), bFlag4(false), bFlag5(true) {}
-            unsigned int uiUnknown00;
-            unsigned int uiUnknown04;
+            ArgsType() : eLODFadeMult(0), uiLoadLevel(0), bFlag0(true), bFlag1(false), bFlag2(true), bFlag3(true), bFlag4(false), bFlag5(true) {}
+            unsigned int eLODFadeMult;
+            unsigned int uiLoadLevel;
             bool bFlag0 : 1;
             bool bFlag1 : 1;
             bool bFlag2 : 1;
@@ -325,11 +325,11 @@ extern const NiPoint3 NiPoint3_ZERO;
 
 struct NiUpdateData
 {
-    NiUpdateData() : fTime(0.0f), pCamera(0), uiFlags(0), uiUnk18(0) {}
+    NiUpdateData() : fTime(0.0f), pCamera(0), uiFlags(0), FadeNodeDepth(0) {}
     float fTime;
     NiCamera* pCamera;
     uint64_t uiFlags;
-    uint32_t uiUnk18;
+    uint32_t FadeNodeDepth;
 };
 
 
@@ -399,9 +399,9 @@ public:
     virtual void OnVisible();
     virtual void AttachChild(void* apChild, bool abFlag);
     uint8_t unk008[0x58];
-    NiPoint3 m_kTranslate;
+    NiPoint3 m_kLocal_m_Translate;
     uint8_t unk06c[0x9c];
-    void SetLocalTranslate(const NiPoint3& arPt) { m_kTranslate = arPt; }
+    void SetLocalTranslate(const NiPoint3& arPt) { m_kLocal_m_Translate = arPt; }
     uint64_t m_uFlags;
     uint8_t unk110[0x90];
     float fCurrentFade;
@@ -806,7 +806,7 @@ void BGSAutoWater::GeneratePlaceableWater(TESObjectCELL* apCell, NiAVObject* apW
     pNode->m_uFlags |= 0x8000;
     pNode->fCurrentFade = 1.0f;
     pRef->Set3D(pNode, true);
-     pNode->m_kTranslate.Set(fX, fY, fHeight);
+     pNode->m_kLocal_m_Translate.Set(fX, fY, fHeight);
     pRef->kLocation.Set(fX, fY, fHeight);
 
     BSMultiBoundAABB* pmbshape = new BSMultiBoundAABB;

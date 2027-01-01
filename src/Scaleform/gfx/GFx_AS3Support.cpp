@@ -22,20 +22,20 @@ namespace ns_Scaleform_GFx_LoadProcess_AllocTag_Scaleform_GFx_AS3_DoAbc {
 struct LoadProcess;
 struct LoadTaskData;
 struct Object3;
-struct Object4;
+struct Scaleform_GFx_AS3_DoAbc;
 
 struct LoadProcess
 {
     uint8_t pad0[0x38];
-    LoadTaskData* m38; // +0x38
+    LoadTaskData* pLoadData; // +0x38
     void* AllocTag();
 };
 
 struct LoadTaskData
 {
     uint8_t pad0[0x10];
-    Object3* m10; // +0x10
-    void* m18; // +0x18
+    Object3* TagMemAllocator_pCurrent; // +0x10
+    void* TagMemAllocator_BytesLeft; // +0x18
 };
 
 struct Object3
@@ -44,10 +44,10 @@ struct Object3
     unsigned char m10; // +0x10
 };
 
-struct Object4
+struct Scaleform_GFx_AS3_DoAbc
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* pAbc; // +0x8
 };
 
 extern unsigned char Scaleform_GFx_AS3_DoAbc_vftable[];
@@ -55,25 +55,25 @@ void* Scaleform_GFx_DataAllocator_OverflowAlloc(void*, int, void*);
 
 void* LoadProcess::AllocTag()
 {
-    Object4* value6;
-    if ((unsigned __int64)((unsigned __int64)m38->m18) >= 0x10)
+    Scaleform_GFx_AS3_DoAbc* value6;
+    if ((unsigned __int64)((unsigned __int64)pLoadData->TagMemAllocator_BytesLeft) >= 0x10)
     {
-        LoadTaskData* value = m38;
-        void* value2 = m38->m18;
-        void* value3 = m38->m10;
-        m38->m10 = (Object3*)&m38->m10->m10;
-        value->m18 = ((uint8_t*)value2 - 0x10);
-        value6 = (Object4*)value3;
+        LoadTaskData* value = pLoadData;
+        void* value2 = pLoadData->TagMemAllocator_BytesLeft;
+        void* value3 = pLoadData->TagMemAllocator_pCurrent;
+        pLoadData->TagMemAllocator_pCurrent = (Object3*)&pLoadData->TagMemAllocator_pCurrent->m10;
+        value->TagMemAllocator_BytesLeft = ((uint8_t*)value2 - 0x10);
+        value6 = (Scaleform_GFx_AS3_DoAbc*)value3;
     }
     else
     {
-        void* result = Scaleform_GFx_DataAllocator_OverflowAlloc(&m38->m10, 0x10, m38);
-        value6 = (Object4*)result;
+        void* result = Scaleform_GFx_DataAllocator_OverflowAlloc(&pLoadData->TagMemAllocator_pCurrent, 0x10, pLoadData);
+        value6 = (Scaleform_GFx_AS3_DoAbc*)result;
     }
     if (value6 != 0)
     {
         value6->m0 = Scaleform_GFx_AS3_DoAbc_vftable;
-        (&value6->m8)[0] = 0;
+        (&value6->pAbc)[0] = 0;
         return value6;
     }
     return 0;
@@ -121,9 +121,9 @@ struct DataDesc
 struct AbcDataBuffer
 {
     uint8_t unk00[0x10];
-    DataDesc* block10;
+    DataDesc* Name;
     uint8_t unk18[0x08];
-    DataDesc* block20;
+    DataDesc* FileName;
 };
 
 struct MemoryHeap
@@ -148,11 +148,11 @@ void Scaleform_RefCountImplCore_dtor(void*);
 
 void Scaleform_GFx_AS3_AbcDataBuffer_dtor(AbcDataBuffer* owner)
 {
-    DataDesc* block20 = (DataDesc*)((uintptr_t)owner->block20 & ~(uintptr_t)3);
+    DataDesc* block20 = (DataDesc*)((uintptr_t)owner->FileName & ~(uintptr_t)3);
     if (_InterlockedDecrement(&block20->refCount) == 0)
         (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(block20);
 
-    DataDesc* block10 = (DataDesc*)((uintptr_t)owner->block10 & ~(uintptr_t)3);
+    DataDesc* block10 = (DataDesc*)((uintptr_t)owner->Name & ~(uintptr_t)3);
     if (_InterlockedDecrement(&block10->refCount) == 0)
         (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(block10);
 
@@ -297,33 +297,33 @@ namespace Scaleform
 
 // @f4 0x1422ede60  Scaleform/kernel/SF_RefCount.h:447
 namespace ns_Scaleform_Ptr_Scaleform_GFx_AS3_AbcDataBuffer_operator_assign {
-struct Object;
+struct Scaleform_Ptr_Scaleform_GFx_AS3_AbcDataBuffer;
 struct Object2;
 
-struct Object
+struct Scaleform_Ptr_Scaleform_GFx_AS3_AbcDataBuffer
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
-void Scaleform_RefCountImpl_AddRef(void*, Object*);
+void Scaleform_RefCountImpl_AddRef(void*, Scaleform_Ptr_Scaleform_GFx_AS3_AbcDataBuffer*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_AS3_AbcDataBuffer_operator_assign(Object2* apArg1, Object* src)
+void* Scaleform_Ptr_Scaleform_GFx_AS3_AbcDataBuffer_operator_assign(Object2* apArg1, Scaleform_Ptr_Scaleform_GFx_AS3_AbcDataBuffer* src)
 {
-    if (src->m0 != 0)
+    if (src->pObject != 0)
     {
-        Scaleform_RefCountImpl_AddRef(src->m0, src);
+        Scaleform_RefCountImpl_AddRef(src->pObject, src);
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->pObject != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m0);
+        Scaleform_RefCountImpl_Release(apArg1->pObject);
     }
-    apArg1->m0 = src->m0;
+    apArg1->pObject = src->pObject;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_AS3_AbcDataBuffer_operator_assign
@@ -1009,14 +1009,14 @@ struct LoadTaskData
 struct LoadProcess
 {
     uint8_t unk00[0x38];
-    LoadTaskData* buffer;
+    LoadTaskData* pLoadData;
 };
 
 void* Scaleform_GFx_DataAllocator_OverflowAlloc(uint8_t* buffer, uint32_t size);
 
 void* Scaleform_GFx_AS3Support_AllocRemoveObject2Tag(void* unused, LoadProcess* p)
 {
-    LoadTaskData* buffer = p->buffer;
+    LoadTaskData* buffer = p->pLoadData;
     uint8_t* result;
 
     if (buffer->TagMemAllocator_BytesLeft >= 0x10)
@@ -1054,12 +1054,12 @@ struct LoadTaskData
 struct LoadProcess
 {
     uint8_t unk00[0x38];
-    LoadTaskData* allocator;
+    LoadTaskData* pLoadData;
 };
 
 void* Scaleform_GFx_AS3Support_AllocRemoveObjectTag(void* unused, LoadProcess* p)
 {
-    LoadTaskData* allocator = p->allocator;
+    LoadTaskData* allocator = p->pLoadData;
     void* result;
 
     if (allocator->TagMemAllocator_BytesLeft >= 0x18)
@@ -1085,7 +1085,7 @@ void* Scaleform_GFx_AS3Support_AllocRemoveObjectTag(void* unused, LoadProcess* p
 // @f4 0x1422ee370  Scaleform/gfx/GFx_AS3Support.cpp:216
 namespace ns_Scaleform_GFx_AS3Support_CreateASIMEManager {
 struct MemoryHeap;
-struct Object2;
+struct Scaleform_Ptr_Scaleform_GFx_ASIMEManager;
 
 struct MemoryHeap
 {
@@ -1102,24 +1102,24 @@ struct MemoryHeap
     virtual void* vf10(int, int);
 };
 
-struct Object2
+struct Scaleform_Ptr_Scaleform_GFx_ASIMEManager
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void* Scaleform_GFx_AS3_IMEManager_ctor(void*);
 
-void* Scaleform_GFx_AS3Support_CreateASIMEManager(void* apArg1, Object2* apArg2)
+void* Scaleform_GFx_AS3Support_CreateASIMEManager(void* apArg1, Scaleform_Ptr_Scaleform_GFx_ASIMEManager* apArg2)
 {
     void* result = Scaleform_Memory_pGlobalHeap->vf10(0xe0, 0);
     if (result != 0)
     {
         void* result2 = Scaleform_GFx_AS3_IMEManager_ctor(result);
-        apArg2->m0 = result2;
+        apArg2->pObject = result2;
         return apArg2;
     }
-    apArg2->m0 = 0;
+    apArg2->pObject = 0;
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3Support_CreateASIMEManager
@@ -1206,13 +1206,13 @@ void Scaleform_GFx_AS3_DoAbc_ExecuteWithPriority(__int64 self)
 
 // @f4 0x1422eed00  Scaleform/gfx/GFx_LoadProcess.h:486
 struct SettingHolder {
-    uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t unk048; uint64_t unk050; uint64_t unk058; uint64_t unk060; uint64_t unk068; uint64_t unk070; uint64_t unk078; uint64_t unk080; uint64_t unk088; uint64_t unk090; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t unk0B0; uint64_t unk0B8; uint64_t unk0C0; uint64_t unk0C8; uint64_t unk0D0; uint64_t unk0D8; uint64_t unk0E0; uint64_t unk0E8; uint64_t unk0F0; uint64_t unk0F8; uint64_t unk100; uint64_t unk108; uint64_t unk110; uint64_t unk118; uint64_t unk120; uint64_t unk128; uint64_t unk130; uint64_t unk138; uint64_t unk140; uint64_t unk148; uint64_t unk150; uint64_t unk158; uint64_t unk160; uint64_t unk168; uint64_t unk170; uint64_t unk178; uint64_t unk180; uint64_t unk188; uint64_t unk190; uint64_t unk198; uint64_t unk1A0; uint64_t unk1A8; uint64_t unk1B0; uint64_t unk1B8; uint64_t unk1C0; uint64_t unk1C8; uint64_t unk1D0; uint64_t unk1D8; uint64_t unk1E0; uint64_t unk1E8; uint64_t unk1F0; uint64_t unk1F8; uint64_t unk200; uint64_t unk208; uint64_t unk210; uint64_t unk218; uint64_t unk220; uint64_t unk228; uint64_t unk230; uint64_t unk238; uint64_t unk240; uint64_t unk248; uint64_t unk250; uint64_t unk258; uint64_t unk260; uint64_t unk268; uint64_t unk270; uint64_t unk278; uint64_t unk280; uint64_t unk288; uint64_t unk290; uint64_t unk298; uint64_t unk2A0; uint64_t unk2A8; uint64_t unk2B0; uint64_t unk2B8; uint64_t unk2C0; uint64_t unk2C8; uint64_t unk2D0; uint64_t unk2D8; uint64_t unk2E0; uint64_t unk2E8; uint64_t unk2F0; uint64_t unk2F8; uint64_t unk300; uint64_t unk308; uint64_t unk310; uint64_t unk318; uint64_t unk320; uint64_t unk328; uint64_t unk330; uint64_t unk338; uint64_t unk340; uint64_t unk348; uint64_t unk350; uint64_t unk358; uint64_t unk360; uint64_t unk368; uint64_t unk370; uint64_t unk378; uint64_t unk380; uint64_t unk388; uint64_t unk390; uint64_t unk398; uint64_t unk3A0; uint64_t unk3A8; uint64_t unk3B0; uint64_t unk3B8; uint64_t unk3C0; uint64_t unk3C8; uint64_t unk3D0; uint64_t unk3D8; uint64_t unk3E0; uint64_t unk3E8; uint64_t unk3F0; uint64_t unk3F8; uint64_t unk400; uint64_t unk408;
-    uint32_t value;   // +0x410
+    uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t pLoadStates; uint64_t unk020; uint64_t unk028; uint64_t pBindProcess; uint64_t pLoadData; uint64_t pDataDef_Unsafe; uint64_t unk048; uint64_t unk050; uint64_t ProcessInfo_Stream_pLog; uint64_t ProcessInfo_Stream_pParseControl; uint64_t unk068; uint64_t ProcessInfo_Stream_pInput; uint64_t unk078; uint64_t unk080; uint64_t ProcessInfo_Stream_FileName_pHeap; uint64_t ProcessInfo_Stream_TagStack; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t ProcessInfo_Stream_pBuffer; uint64_t unk0B8; uint64_t unk0C0; uint64_t unk0C8; uint64_t unk0D0; uint64_t unk0D8; uint64_t unk0E0; uint64_t unk0E8; uint64_t unk0F0; uint64_t unk0F8; uint64_t unk100; uint64_t unk108; uint64_t unk110; uint64_t unk118; uint64_t unk120; uint64_t unk128; uint64_t unk130; uint64_t unk138; uint64_t unk140; uint64_t unk148; uint64_t unk150; uint64_t unk158; uint64_t unk160; uint64_t unk168; uint64_t unk170; uint64_t unk178; uint64_t unk180; uint64_t unk188; uint64_t unk190; uint64_t unk198; uint64_t unk1A0; uint64_t unk1A8; uint64_t unk1B0; uint64_t unk1B8; uint64_t unk1C0; uint64_t unk1C8; uint64_t unk1D0; uint64_t unk1D8; uint64_t unk1E0; uint64_t unk1E8; uint64_t unk1F0; uint64_t unk1F8; uint64_t unk200; uint64_t unk208; uint64_t unk210; uint64_t unk218; uint64_t unk220; uint64_t unk228; uint64_t unk230; uint64_t unk238; uint64_t unk240; uint64_t unk248; uint64_t unk250; uint64_t unk258; uint64_t unk260; uint64_t unk268; uint64_t unk270; uint64_t unk278; uint64_t unk280; uint64_t unk288; uint64_t unk290; uint64_t unk298; uint64_t unk2A0; uint64_t unk2A8; uint64_t unk2B0; uint64_t unk2B8; uint64_t unk2C0; uint64_t unk2C8; uint64_t unk2D0; uint64_t unk2D8; uint64_t unk2E0; uint64_t unk2E8; uint64_t unk2F0; uint64_t unk2F8; uint64_t unk300; uint64_t ProcessInfo_Header_mExporterInfo_SI_pPrefix; uint64_t ProcessInfo_Header_mExporterInfo_SI_pSWFName; uint64_t unk318; uint64_t ProcessInfo_Header_mExporterInfo_Prefix; uint64_t ProcessInfo_Header_mExporterInfo_SWFName; uint64_t ProcessInfo_Header_mExporterInfo_CodeOffsets_Data_Data; uint64_t ProcessInfo_Header_mExporterInfo_CodeOffsets_Data_Size; uint64_t ProcessInfo_Header_mExporterInfo_CodeOffsets_Data_Policy; uint64_t unk348; uint64_t unk350; uint64_t unk358; uint64_t pJpegTables; uint64_t unk368; uint64_t pTempBindData; uint64_t unk378; uint64_t unk380; uint64_t pImportDataLast; uint64_t pImportData; uint64_t pResourceData; uint64_t pResourceDataLast; uint64_t pFontData; uint64_t pFontDataLast; uint64_t unk3B8; uint64_t pTimelineDef; uint64_t unk3C8; uint64_t unk3D0; uint64_t unk3D8; uint64_t unk3E0; uint64_t unk3E8; uint64_t unk3F0; uint64_t InitActionTags_Data_Data; uint64_t InitActionTags_Data_Size; uint64_t InitActionTags_Data_Policy;
+    uint32_t ASInitActionTagsNum;   // +0x410
 };
 
 uint32_t Scaleform_GFx_LoadProcess_GetASInitActionTagsNum(SettingHolder* holder)
 {
-    return holder->value;
+    return holder->ASInitActionTagsNum;
 }
 
 // @f4 0x1422eed10  Scaleform/gfx/GFx_AS3Support.h:79

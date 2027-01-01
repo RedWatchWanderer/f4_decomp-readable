@@ -125,10 +125,10 @@ static_assert(sizeof(NiTimeController) == 72, "layout");
 
 struct NiTFlags
 {
-    unsigned short m_uiFlags;
+    unsigned short Flags;
 
-    void ClearBits(unsigned short mask) { m_uiFlags &= mask; }
-    void SetBits(unsigned short mask) { m_uiFlags |= mask; }
+    void ClearBits(unsigned short mask) { Flags &= mask; }
+    void SetBits(unsigned short mask) { Flags |= mask; }
 };
 
 class NiPathController;
@@ -147,7 +147,7 @@ public:
 
     __forceinline __declspec(nothrow) NiPathController() : NiTimeController()
     {
-        unsigned short* pFlags = &m_uFlags.m_uiFlags;
+        unsigned short* pFlags = &m_uFlags.Flags;
         m_spPathData = nullptr;
         m_spPctData = nullptr;
         *pFlags = 0;
@@ -311,14 +311,14 @@ struct ChunkWriterVtable
 struct ChunkWriter
 {
     ChunkWriterVtable* m_pVtable;  // +0x00
-    unsigned long long m_uiOffset; // +0x08
+    unsigned long long m_uiAbsoluteCurrentPos; // +0x08
 };
 
 // The record that carries the writer.  src: reasoned name
 struct ChunkRecord
 {
     char pad0[0x398];
-    ChunkWriter* m_pWriter;  // +0x398
+    ChunkWriter* m_pkIstr;  // +0x398
 };
 
 // The chunk data being written.  src: reasoned name
@@ -335,8 +335,8 @@ extern "C" void NiStream_ReadLinkID(ChunkRecord* aRecord);
 // src: reasoned name
 static __forceinline void WriteField(ChunkRecord* aRecord, Chunk* aChunk, unsigned int aOffset, unsigned int aSize)
 {
-    ChunkWriter* writer = aRecord->m_pWriter;
-    writer->m_uiOffset += writer->m_pVtable->m_pWrite(writer, (char*)aChunk + aOffset, aSize);
+    ChunkWriter* writer = aRecord->m_pkIstr;
+    writer->m_uiAbsoluteCurrentPos += writer->m_pVtable->m_pWrite(writer, (char*)aChunk + aOffset, aSize);
 }
 
 // Writes the chunk's five fields and flushes the record twice.
@@ -486,18 +486,18 @@ public:
     bool NiPathController_RegisterStreamables(NiStream& stream);
 
     unsigned char unknown010[0x48];
-    NiPosData* posData;
-    NiFloatData* floatData;
+    NiPosData* m_spPathData;
+    NiFloatData* m_spPctData;
 };
 
 bool NiPathController::NiPathController_RegisterStreamables(NiStream& kStream)
 {
     if (!NiTimeController::NiTimeController_RegisterStreamables(kStream))
         return false;
-    if (posData)
-        posData->RegisterStreamables(kStream);
-    if (floatData)
-        floatData->RegisterStreamables(kStream);
+    if (m_spPathData)
+        m_spPathData->RegisterStreamables(kStream);
+    if (m_spPctData)
+        m_spPctData->RegisterStreamables(kStream);
     return true;
 }
 }   // namespace ns_NiPathController_RegisterStreamables
@@ -1282,17 +1282,17 @@ public:
     void NiPathController_ProcessClone(NiCloningProcess& cloning);
 
     unsigned char unknown010[0x48];
-    NiPosData* posData;
-    NiFloatData* floatData;
+    NiPosData* m_spPathData;
+    NiFloatData* m_spPctData;
 };
 
 void NiPathController::NiPathController_ProcessClone(NiCloningProcess& kCloning)
 {
     NiTimeController::NiTimeController_ProcessClone(kCloning);
-    if (posData)
-        posData->ProcessClone(kCloning);
-    if (floatData)
-        floatData->ProcessClone(kCloning);
+    if (m_spPathData)
+        m_spPathData->ProcessClone(kCloning);
+    if (m_spPctData)
+        m_spPctData->ProcessClone(kCloning);
 }
 }   // namespace ns_NiPathController_ProcessClone
 
@@ -1305,10 +1305,10 @@ public:
     virtual ~NiTimeController_ctor_() throw();
     char data08[0x48 - 0x8];
 };
-struct NiTFlags_u16
+struct NiTFlags_unsigned_short_NiPathController
 {
-    NiTFlags_u16() throw() : m_uiFlags(0) {}
-    unsigned short m_uiFlags;
+    NiTFlags_unsigned_short_NiPathController() throw() : Flags(0) {}
+    unsigned short Flags;
 };
 
 // src: RTTI
@@ -1320,7 +1320,7 @@ public:
 protected:
     NiPathController(NiPosData* pkPathData, NiFloatData* pkPctData) throw();
 public:
-    NiTFlags_u16 m_uFlags;
+    NiTFlags_unsigned_short_NiPathController m_uFlags;
     unsigned int m_uiLastPathIdx;
     unsigned int m_uiLastPctIdx;
     NiPointer<NiPosData> m_spPathData;
@@ -1338,7 +1338,7 @@ public:
 NiPathController::NiPathController(NiPosData* pkPathData, NiFloatData* pkPctData) throw()
     : m_spPathData(pkPathData), m_spPctData(pkPctData)
 {
-    unsigned short* pf = &m_uFlags.m_uiFlags;
+    unsigned short* pf = &m_uFlags.Flags;
     *pf = 0;
     m_uiLastPathIdx = 0;
     m_uiLastPctIdx = 0;
@@ -1361,7 +1361,7 @@ namespace ns_NiPathController_GenPathInterp {
 class NiPosKey
 {
 public:
-    float time;
+    float m_fTime;
 
     const NiPosKey& At(unsigned int index, unsigned char stride) const
     {
@@ -1565,14 +1565,14 @@ struct PositionTrackingStream {
     typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
 
     const Transfer* dispatch;
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
 };
 
 // src: reasoned name from transferring four bytes and advancing by the actual transfer count.
 void TransferStreamWord(PositionTrackingStream* os, void* value)
 {
     const size_t transferred = os->dispatch[6](os, value, 4);
-    os->position += transferred;
+    os->m_uiAbsoluteCurrentPos += transferred;
 }
 
 // @f4 0x141c424a0  gamebryo/corelibs/nimain/NiStream.inl:22
@@ -1781,12 +1781,12 @@ void NiTFlags_unsigned_short_NiPathController_SetBit(uint16_t* flags, bool abTF,
 // @f4 0x141c42700  gamebryo/corelibs/nianimation/NiPathController.h:43
 namespace ns_NiPathController_SetBit {
 struct NiPathController {
-    char pad[0x48]; unsigned short flags;
+    char pad[0x48]; unsigned short m_uFlags;
     void NiPathController_SetBit(bool set, unsigned short mask);
 };
 void NiPathController::NiPathController_SetBit(bool bVal, unsigned short uMask) {
-    if (bVal) flags |= uMask;
-    else flags &= ~uMask;
+    if (bVal) m_uFlags |= uMask;
+    else m_uFlags &= ~uMask;
 }
 }   // namespace ns_NiPathController_SetBit
 

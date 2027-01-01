@@ -167,7 +167,7 @@ class TBO_InstanceData
 {
 public:
     TBO_InstanceDataVtbl* pVftable;   // 0x00
-    volatile long iRefCount;          // 0x08
+    volatile long uiRefCount;          // 0x08
 };
 
 // A form together with the instance data it is held with.
@@ -309,7 +309,7 @@ unsigned int TESContainer::ForEachContainerObject(const ContainerWalkFunc& arFun
                 false, false, false, false, false);
 
             TBO_InstanceData* pInstanceData = instance.spInstanceData;
-            if (pInstanceData != nullptr && _InterlockedDecrement(&pInstanceData->iRefCount) == 0)
+            if (pInstanceData != nullptr && _InterlockedDecrement(&pInstanceData->uiRefCount) == 0)
                 pInstanceData->pVftable->dtr_TBO_InstanceData(pInstanceData, 1);
         }
         else if (PowerArmor_IsPowerArmorBattery(pEntry->pObj) && *arFunc.uibatteryCount == 0)

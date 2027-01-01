@@ -85,8 +85,8 @@ public:
     uint64_t SourceFiles_pArray;
     uint32_t iFormFlags;   // 0x10
     uint32_t iFormID;   // 0x14
-    uint16_t usChangeFlags;   // 0x18
-    uint8_t formType;   // 0x1a
+    uint16_t sInGameFormFlags;   // 0x18
+    uint8_t cFormType;   // 0x1a
     uint8_t unk1b;
     uint32_t unk1c;
 };
@@ -238,7 +238,7 @@ public:
     uint64_t AVStorage_ModifiersA_pBuffer;
     uint64_t unk358;
     uint64_t unk360;
-    uint64_t unk368;
+    uint64_t AVStorage_AVLock;
     uint64_t pExclusiveBranch;
     uint64_t unk378;
     uint64_t unk380;
@@ -265,7 +265,7 @@ public:
     uint64_t spBiped_pPtr;
     uint64_t unk430;
     uint32_t PerkArrayLock_uiLock;
-    uint32_t uiBoolBits;   // 0x43c
+    uint32_t uiFlags;   // 0x43c
 };
 
 class AIProcess
@@ -274,7 +274,7 @@ public:
     uint64_t pMiddleLow;
     uint64_t pMiddleHigh;
     uint64_t pHigh;
-    uint64_t unk18;
+    uint64_t CurrentPackage_PackageLock;
     uint64_t CurrentPackage_pPackage;
     uint64_t CurrentPackage_pData;
     uint64_t unk30;
@@ -293,7 +293,7 @@ public:
     uint64_t unk98;
     uint64_t unka0;
     uint64_t pItemBeingUsed;
-    uint64_t unkb0;
+    uint64_t fCombatDelayTimer;
     uint64_t unkb8;
     uint64_t unkc0;
     uint64_t pTargetFormList;
@@ -378,10 +378,10 @@ extern __m128 DirectX_g_XMInfinity;
 
 struct BSPathingGoal
 {
-    float fAngle;   // 0x0
+    float TargetPoint_x;   // 0x0
     uint32_t TargetPoint_y;
     uint32_t TargetPoint_z;
-    float fAngleTolerance;   // 0xc
+    float fTargetAngleTolerance;   // 0xc
     uint32_t Location_Location_x;
     uint32_t Location_Location_y;
     uint32_t Location_Location_z;
@@ -419,17 +419,17 @@ struct BSPathingGoal
     void SetGoalAngle(float afAngle, float afTolerance, float afDefaultTolerance)
     {
         uiAngleType = 1;
-        fAngle = afAngle;
+        TargetPoint_x = afAngle;
         if (afTolerance != afDefaultTolerance)
         {
-            fAngleTolerance = afTolerance;
+            fTargetAngleTolerance = afTolerance;
         }
     }
 
     void SetGoalAngle(float afAngle)
     {
         uiAngleType = 1;
-        fAngle = afAngle;
+        TargetPoint_x = afAngle;
     }
 };
 
@@ -459,7 +459,7 @@ public:
     long uiRefCount;   // 0x8
     uint32_t unk0c;
     BSPathingLocation Start;   // 0x10
-    float fStartHeading;   // 0x40
+    float Start_Tangent;   // 0x40
     uint32_t unk44;
     BSPathingGoal goal;   // 0x48
     uint32_t unk84;
@@ -496,7 +496,7 @@ public:
 
     void SetStartHeading(float afHeading)
     {
-        fStartHeading = afHeading;
+        Start_Tangent = afHeading;
         Start.SetClientDataType(1);
     }
 };
@@ -516,35 +516,35 @@ template<class T0> struct BSTSmartPointerIntrusiveRefCount
 template<class T0, template<class> class T1> class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : ptr(0) {}
-    ~BSTSmartPointer() { T1<T0>::Release(ptr); }
+    BSTSmartPointer() : pPtr(0) {}
+    ~BSTSmartPointer() { T1<T0>::Release(pPtr); }
     BSTSmartPointer& operator=(T0* apObject)
     {
-        if (apObject != ptr)
+        if (apObject != pPtr)
         {
-            T0* pold = ptr;
+            T0* pold = pPtr;
             T1<T0>::Acquire(apObject);
-            ptr = apObject;
+            pPtr = apObject;
             T1<T0>::Release(pold);
         }
         return *this;
     }
-    T0* operator->() const { return ptr; }
+    T0* operator->() const { return pPtr; }
 
-    T0* ptr;   // 0x0
+    T0* pPtr;   // 0x0
 };
 typedef BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> BSTSmartPointerPathingRequest;
 
-struct BSPathingSolutionNode
+struct BSPathingNode
 {
-    NiPoint3 pos;   // 0x0
+    NiPoint3 Location_Location;   // 0x0
     uint32_t unk0c;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t Location_pNavMesh;
+    uint64_t Location_pNavMeshes;
+    uint64_t Location_spCell;
     uint64_t unk28;
-    uint64_t unk30;
-    NiPoint3 tangent;   // 0x38
+    uint64_t spActionAtNode;
+    NiPoint3 Tangent;   // 0x38
     uint32_t unk44;
 };
 
@@ -569,9 +569,9 @@ struct BSPathingSolution
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
-    BSPathingSolutionNode* pNodes;   // 0x90
+    BSPathingNode* CurrentPathingNodes_pBuffer;   // 0x90
     uint64_t unk98;
-    uint32_t uiNumNodes;   // 0xa0
+    uint32_t CurrentPathingNodes_iSize;   // 0xa0
 };
 
 struct Pathing
@@ -580,14 +580,14 @@ struct Pathing
 };
 
 
-struct BSTSmartPointerPathingSolution;
+struct BSTSmartPointer_BSPathingSolution;
 
 class IMovementInterface
 {
 public:
     virtual void M00();
     virtual void GetCurrentRequest();
-    virtual bool GetPathingSolution(BSTSmartPointerPathingSolution& arSolution);
+    virtual bool GetPathingSolution(BSTSmartPointer_BSPathingSolution& arSolution);
 };
 
 class MovementControllerNPC
@@ -606,10 +606,10 @@ struct BSTSmartPointerMovementController
 
 struct ActivationCompletionInfo
 {
-    ActivationCompletionInfo(RefrHandle ahActor, RefrHandle ahTarget, uint32_t auiType) : hActor(ahActor), hTarget(ahTarget), uiType(auiType) {}
+    ActivationCompletionInfo(RefrHandle ahActor, RefrHandle ahTarget, uint32_t auiType) : hActor(ahActor), hTarget(ahTarget), eType(auiType) {}
     RefrHandle hActor;
     RefrHandle hTarget;
-    uint32_t uiType;
+    uint32_t eType;
 };
 
 
@@ -827,13 +827,13 @@ inline BSPathingLocation::~BSPathingLocation()
     BSPathingLocation_dtor(this);
 }
 
-struct BSTSmartPointerPathingSolution
+struct BSTSmartPointer_BSPathingSolution
 {
-    BSPathingSolution* ptr;
-    BSTSmartPointerPathingSolution() : ptr(0) {}
-    ~BSTSmartPointerPathingSolution()
+    BSPathingSolution* pPtr;
+    BSTSmartPointer_BSPathingSolution() : pPtr(0) {}
+    ~BSTSmartPointer_BSPathingSolution()
     {
-        BSPathingSolution* psolution = ptr;
+        BSPathingSolution* psolution = pPtr;
         if (psolution)
         {
             if (_InterlockedDecrement(&psolution->uiRefCount) == 0)
@@ -882,12 +882,12 @@ inline bool IsFlagBitSet(uint32_t auiFlags, unsigned int auiBit)
 // Q14: our own stand-in for the actor's flag-bit test (a bit number, shifted then masked)
 inline bool IsBoolBitSet(const Actor* apActor, unsigned int auiBit)
 {
-    return ((apActor->uiBoolBits >> auiBit) & 1) != 0;
+    return ((apActor->uiFlags >> auiBit) & 1) != 0;
 }
 
 inline Actor* AsActor(TESObjectREFR* apRef)
 {
-    return (apRef->formType == 0x41) ? static_cast<Actor*>(apRef) : 0;
+    return (apRef->cFormType == 0x41) ? static_cast<Actor*>(apRef) : 0;
 }
 
 // Q14: our own stand-in for the engine's handle getter on a counted reference (null handle for an uncounted one)
@@ -978,7 +978,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
       float fRadius = pLocation->GetRadius();
       bool bIsFurniture = TESObjectREFR_IsFurniture(sptarget);
       if (bIsFurniture) {
-        if (!pCompletionInfo || pCompletionInfo->uiType != 1) {
+        if (!pCompletionInfo || pCompletionInfo->eType != 1) {
           AutoMemContext ctx(0x70);
           pCompletionInfo = new ActivationCompletionInfo(pactor->GetHandle(), htarget, 1);
           TESObjectREFR_Events_RegisterForFurniture(&vtable10);
@@ -1002,7 +1002,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
           bRecalcLoc = true;
         }
         if (!bAtTarget &&
-          ((AIProcess_GetFurnitureIndex(pprocess) == ~0u && !spRequest.ptr) ||
+          ((AIProcess_GetFurnitureIndex(pprocess) == ~0u && !spRequest.pPtr) ||
           ((bFailedPath || bFailedPathingToFurniture) && !Actor_IsWaitingOnPath(pactor)) ||
           bRecalcLoc ||
           (bLocationIsExactForFurniture && !AIProcess_GetFurnitureIdle(pprocess)))) {
@@ -1097,8 +1097,8 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
       } else {
         BSTSmartPointerPathingRequest spactorCurrentRequest;
         Actor_GetCurrentPathingRequest(pactor, spactorCurrentRequest);
-        if ((spRequest.ptr && spRequest.ptr == spactorCurrentRequest.ptr) ||
-          (spactorCurrentRequest.ptr && spactorCurrentRequest.ptr->GetType() == PathingRequestFlyLand_GetClassType())) {
+        if ((spRequest.pPtr && spRequest.pPtr == spactorCurrentRequest.pPtr) ||
+          (spactorCurrentRequest.pPtr && spactorCurrentRequest.pPtr->GetType() == PathingRequestFlyLand_GetClassType())) {
           bPathFailed = Actor_DidPathingFail(pactor);
           bNeedNewPath = Actor_IsPathingComplete(pactor);
           if (bNeedNewPath && !bPathFailed) {
@@ -1218,20 +1218,20 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
         if (TESObjectREFR_IsFurniture(sptarget) && !bCheckedIfCanMaintainSpeedAtGoal) {
           const BSTSmartPointerMovementController& spmc = Actor_QMovementControllerNPC(pactor);
           IMovementInterface* piface = spmc.ptr->GetInterface(IMovementQueryPathingState_TypeString);
-          BSTSmartPointerPathingSolution sppathSolution;
+          BSTSmartPointer_BSPathingSolution sppathSolution;
           if (piface) {
-            if (piface->GetPathingSolution(sppathSolution) && sppathSolution.ptr->uiNumNodes > 1) {
+            if (piface->GetPathingSolution(sppathSolution) && sppathSolution.pPtr->CurrentPathingNodes_iSize > 1) {
               BSPathingSpline spline;
               BSPathingSpline_ctor(&spline);
-              uint32_t lastIdx = sppathSolution.ptr->uiNumNodes - 2;
-              BSPathingSolutionNode* pnodes = sppathSolution.ptr->pNodes;
-              const BSPathingSolutionNode& rstart = pnodes[lastIdx];
-              const BSPathingSolutionNode& rend = pnodes[lastIdx + 1];
-              BSPathingSpline_SetKeys_NiPoint3(&spline, rstart.pos, rstart.tangent, rend.pos, rend.tangent, false);
+              uint32_t lastIdx = sppathSolution.pPtr->CurrentPathingNodes_iSize - 2;
+              BSPathingNode* pnodes = sppathSolution.pPtr->CurrentPathingNodes_pBuffer;
+              const BSPathingNode& rstart = pnodes[lastIdx];
+              const BSPathingNode& rend = pnodes[lastIdx + 1];
+              BSPathingSpline_SetKeys_NiPoint3(&spline, rstart.Location_Location, rstart.Tangent, rend.Location_Location, rend.Tangent, false);
               NiPoint3 vnearPathEnd;
               BSPathingSpline_Interpolate(&spline, 0.95f, vnearPathEnd);
-              BSPathingSolutionNode* pend = (sppathSolution.ptr->uiNumNodes == 0) ? 0 : &sppathSolution.ptr->pNodes[sppathSolution.ptr->uiNumNodes - 1];
-              NiPoint3 vpathEnd = pend->pos;
+              BSPathingNode* pend = (sppathSolution.pPtr->CurrentPathingNodes_iSize == 0) ? 0 : &sppathSolution.pPtr->CurrentPathingNodes_pBuffer[sppathSolution.pPtr->CurrentPathingNodes_iSize - 1];
+              NiPoint3 vpathEnd = pend->Location_Location;
               NiPoint3 vpathEndDir;
               vpathEndDir.x = vpathEnd.x - vnearPathEnd.x;
               vpathEndDir.y = vpathEnd.y - vnearPathEnd.y;

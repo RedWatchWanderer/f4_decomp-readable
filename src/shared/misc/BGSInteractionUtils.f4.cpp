@@ -548,7 +548,7 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    const char* data;
+    const char* pData;
 };
 
 // src: f4decomp_symbols.json (BehaviorNameRemappingSingleton::GetRemappedBehaviorName)
@@ -952,7 +952,7 @@ class BSFixedString {
 public:
     BSFixedString(const BSFixedString& aRHS);
 
-    const char* data;
+    const char* pData;
 };
 
 namespace AnimationClipDataSingleton {

@@ -34,17 +34,17 @@ struct BSTSmartPointer {
     T* pPtr;
 };
 
-struct ScatterEntry {
+struct BSTScatterTableEntry {
     BSTSmartPointer<BSScript::Object> Key;
     BSTSmartPointer<GameScript::Internal::CustomEventRelay> Value;
-    ScatterEntry* pNext;
+    BSTScatterTableEntry* pNext;
 };
 
-struct ScatterTable {
+struct BSTHashMap {
     char pad0[0x0c];
     unsigned int uiSize;
     char pad8[0x18];
-    ScatterEntry* pTable;
+    BSTScatterTableEntry* pTable;
 };
 
 struct MarkerScope {
@@ -64,7 +64,7 @@ namespace GameScript {
         char pad08[8];
         void* pVM;
         mutable BSSpinLock CustomEventLock;
-        ScatterTable CustomEventRelays;
+        BSTHashMap CustomEventRelays;
     };
 }
 
@@ -73,16 +73,16 @@ void GameScript::CustomEventHandler::PreSave(BSScript::IVMSaveLoadInterface& arS
     MarkerScope guard;
     BSAutoLock<BSSpinLock> autoLock(CustomEventLock);
 
-    ScatterEntry* pEntry = nullptr;
-    ScatterEntry* pEnd = nullptr;
-    ScatterEntry* pTable = this->CustomEventRelays.pTable;
+    BSTScatterTableEntry* pEntry = nullptr;
+    BSTScatterTableEntry* pEnd = nullptr;
+    BSTScatterTableEntry* pTable = this->CustomEventRelays.pTable;
     if (pTable != nullptr) {
         pEntry = this->CustomEventRelays.pTable;
         pEnd = &pTable[this->CustomEventRelays.uiSize];
         while (pEntry < pEnd ? pEntry->pNext == nullptr : false)
             ++pEntry;
     }
-    ScatterEntry* pLast;
+    BSTScatterTableEntry* pLast;
     if (this->CustomEventRelays.pTable != nullptr)
         pLast = &pTable[this->CustomEventRelays.uiSize];
     else
@@ -129,9 +129,9 @@ public:
 namespace BSStorageDefs {
 enum ErrorCode { kSuccess = 0 };
 struct StreamBuffer {
-    char* pBuffer;
-    unsigned __int64 uiSize;
-    char* pCurrent;
+    char* Capacity;
+    unsigned __int64 Buffer;
+    char* pHead;
 };
 }
 
@@ -148,12 +148,12 @@ public:
     template <class T>
     BSStorageDefs::ErrorCode SaveData(const T& aData) {
         BSStorageDefs::ErrorCode eResult;
-        if (UseStreamBuffer && pStreamBuffer) {
+        if (UseStreamBuffer && upStreamBuffer) {
             eResult = PrepareStreamBuffer(sizeof(T));
             if (eResult == BSStorageDefs::kSuccess) {
-                BSStorageDefs::StreamBuffer* pBuffer = pStreamBuffer;
-                *reinterpret_cast<T*>(pBuffer->pCurrent) = aData;
-                pBuffer->pCurrent += sizeof(T);
+                BSStorageDefs::StreamBuffer* pBuffer = upStreamBuffer;
+                *reinterpret_cast<T*>(pBuffer->pHead) = aData;
+                pBuffer->pHead += sizeof(T);
             }
         } else {
             eResult = Write(sizeof(T), reinterpret_cast<const char*>(&aData));
@@ -162,7 +162,7 @@ public:
     }
 
     volatile unsigned int uiRefCount;
-    BSStorageDefs::StreamBuffer* pStreamBuffer;
+    BSStorageDefs::StreamBuffer* upStreamBuffer;
     bool UseStreamBuffer;
 protected:
     BSStorageDefs::ErrorCode PrepareStreamBuffer(unsigned __int64 auiSize);
@@ -950,7 +950,7 @@ namespace GameScript
 
 			void AddRelay(const BSFixedString& asEventName, const ObjectPtr& apDestObj);
 
-			BSTHashMap<BSFixedString, BSTSmartPointer<TargetList>, BSTDefaultScatterTable> kEvents;   // 0x08
+			BSTHashMap<BSFixedString, BSTSmartPointer<TargetList>, BSTDefaultScatterTable> EventsMap;   // 0x08
 		};
 
 		// The objects a relayed event is sent to.
@@ -974,10 +974,10 @@ namespace GameScript
 void GameScript::Internal::CustomEventRelay::AddRelay(const BSFixedString& asEventName, const ObjectPtr& apDestObj)
 {
 	BSTSmartPointer<TargetList> plist;
-	if (!kEvents.kTable.GetAt(asEventName, plist) || !plist)
+	if (!EventsMap.kTable.GetAt(asEventName, plist) || !plist)
 	{
 		plist = new TargetList;
-		kEvents.kTable.Insert(asEventName, plist);
+		EventsMap.kTable.Insert(asEventName, plist);
 	}
 	plist->AddTarget(apDestObj);
 }
@@ -1327,14 +1327,14 @@ void BSScript_Object_IncRef(ObjectTypeInfo* type);
 int BSScript_Object_DecRef(ObjectTypeInfo* type);
 void BSScript_Object_dtor(ObjectTypeInfo* type);
 
-struct TypePtr {
-    TypePtr() : ptr(0) {}
-    TypePtr(const TypePtr& other) : ptr(other.ptr)
+struct BSTSmartPointer_BSScript_Object {
+    BSTSmartPointer_BSScript_Object() : ptr(0) {}
+    BSTSmartPointer_BSScript_Object(const BSTSmartPointer_BSScript_Object& other) : ptr(other.ptr)
     {
         if (other.ptr)
             BSScript_Object_IncRef(other.ptr);
     }
-    ~TypePtr()
+    ~BSTSmartPointer_BSScript_Object()
     {
         ObjectTypeInfo* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
@@ -1346,7 +1346,7 @@ struct TypePtr {
 };
 
 struct TypeEntry {
-    TypePtr key;
+    BSTSmartPointer_BSScript_Object key;
     TypeEntry* next;                        // +0x08
 };
 
@@ -1551,7 +1551,7 @@ struct CustomEventRelay {
     TypeMap EventsMap;                            // +0x08 (base at +0x10)
 };
 
-struct TypeMapPtr {
+struct BSTSmartPointer_GameScript_Internal_CustomEventRelay {
     void Assign(CustomEventRelay* p)
     {
         if (p)
@@ -1577,7 +1577,7 @@ public:
     virtual void V00(); virtual void SaveGame(); virtual void LoadGame(); virtual void MarkSaveInvalid();
     virtual void GetSaveGameVersion(); virtual void CleanupSave(); virtual void CleanupLoad(); virtual void DropAllRunningData();
     virtual void GetSaveHandleForObject(); virtual void SetSaveHandleForObject(); virtual void V0a();
-    virtual bool GetObjectBySaveHandle(uint64_t typeID, TypePtr* out);
+    virtual bool GetObjectBySaveHandle(uint64_t typeID, BSTSmartPointer_BSScript_Object* out);
     virtual void GetSaveHandleForStruct(); virtual void SetSaveHandleForStruct(); virtual void GetStructBySaveHandle(); virtual void GetSaveHandleForArray();
     virtual void SetSaveHandleForArray(); virtual void GetArrayBySaveHandle(); virtual void GetStackByID(); virtual void V13();
     virtual void V14();
@@ -1605,7 +1605,7 @@ public:
     virtual void PostCachedErrorToLogger(const ErrorMessage_BSScript_ICachedErrorMessage_dtor& error, int severity);
 };
 
-bool GameScript_Internal_CustomEventRelay_Load(BSStorage* aStorage, IVMSaveLoadInterface* aSaveLoadInterface, IVirtualMachine* arVM, bool* arbDataValid, TypeMapPtr* arpNewRelay)
+bool GameScript_Internal_CustomEventRelay_Load(BSStorage* aStorage, IVMSaveLoadInterface* aSaveLoadInterface, IVirtualMachine* arVM, bool* arbDataValid, BSTSmartPointer_GameScript_Internal_CustomEventRelay* arpNewRelay)
 {
     uint32_t count = 0;
     bool ok = ReadValue(aStorage, count);
@@ -1623,7 +1623,7 @@ bool GameScript_Internal_CustomEventRelay_Load(BSStorage* aStorage, IVMSaveLoadI
             uint64_t uiobjHandle = 0;
             ok = ReadValue(aStorage, uiobjHandle);
             if (ok) {
-                TypePtr ptarget;
+                BSTSmartPointer_BSScript_Object ptarget;
                 if (aSaveLoadInterface->GetObjectBySaveHandle(uiobjHandle, &ptarget)) {
                     uint32_t hash;
                     BSCRC32_GenerateCRC_uint64(&hash, ptarget.ptr, 0);
@@ -1633,7 +1633,7 @@ bool GameScript_Internal_CustomEventRelay_Load(BSStorage* aStorage, IVMSaveLoadI
                             uint32_t mask = targetSet.base.capacity - 1;
                             TypeEntry* e = &entries[hash & mask];
                             if (!e->next) {
-                                new (&e->key) TypePtr(ptarget);
+                                new (&e->key) BSTSmartPointer_BSScript_Object(ptarget);
                                 e->next = targetSet.base.sentinel;
                                 --targetSet.base.free;
                                 break;
@@ -1658,7 +1658,7 @@ bool GameScript_Internal_CustomEventRelay_Load(BSStorage* aStorage, IVMSaveLoadI
                                 TypeEntry* home = &entries[homeHash & (targetSet.base.capacity - 1)];
                                 if (e == home) {
                                     TypeEntry* next = e->next;
-                                    new (&slot->key) TypePtr(ptarget);
+                                    new (&slot->key) BSTSmartPointer_BSScript_Object(ptarget);
                                     slot->next = next;
                                     e->next = slot;
                                 } else {
@@ -1667,7 +1667,7 @@ bool GameScript_Internal_CustomEventRelay_Load(BSStorage* aStorage, IVMSaveLoadI
                                         prev = prev->next;
                                     memcpy_s(slot, sizeof(TypeEntry), e, sizeof(TypeEntry));
                                     prev->next = slot;
-                                    new (&e->key) TypePtr(ptarget);
+                                    new (&e->key) BSTSmartPointer_BSScript_Object(ptarget);
                                     e->next = targetSet.base.sentinel;
                                 }
                                 break;

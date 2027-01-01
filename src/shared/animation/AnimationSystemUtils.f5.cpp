@@ -102,16 +102,16 @@ public:
 
 template <class T> class BSTSmartPointer {
 public:
-    T *pPointer;
-    BSTSmartPointer() : pPointer(0) {}
+    T *pPtr;
+    BSTSmartPointer() : pPtr(0) {}
     static void Release(T *apPointer)
     {
         if (apPointer && !_InterlockedDecrement(&apPointer->iRefCount))
             delete apPointer;
     }
-    ~BSTSmartPointer() { Release(pPointer); }
-    T *operator->() const { return pPointer; }
-    operator bool() const { return pPointer != 0; }
+    ~BSTSmartPointer() { Release(pPtr); }
+    T *operator->() const { return pPtr; }
+    operator bool() const { return pPtr != 0; }
 };
 
 // view of IAnimationGraphManagerHolder's slot 4
@@ -127,7 +127,7 @@ public:
 class BoundAnimationData {
 public:
     char data[0x30];
-    float fDuration;
+    float Duration;
     void GetTranslationAtTime(float afTime, NiPoint3 &arOut) const;
     void GetRotationAtTime(float afTime, NiQuaternion &arOut) const;
 };
@@ -136,9 +136,9 @@ class AnimationClipDataSingleton {
 public:
     class AnimationClipData {
     public:
-        void *pClip;
-        BoundAnimationData *pBound;
-        AnimationClipData() : pClip(0), pBound(0) {}
+        void *pClipData;
+        BoundAnimationData *pAnimData;
+        AnimationClipData() : pClipData(0), pAnimData(0) {}
     };
     bool GetClipInformation(const SubgraphIdentifier &arIdentifierC, const BSFixedString &arClipNameC,
                             const BSFixedString &arAnimationNameC, AnimationClipData &arAnimClipData) const;
@@ -167,22 +167,22 @@ bool GetDeltaTransform(const IAnimationGraphManagerHolder &arHolder, float afSca
                 arbInBlendOnlyTransition = arbInBlendOnlyTransition ||
                     (clip.fWeight - clip.fPreviousWeight > FLT_EPSILON && clip.fPreviousWeight < 1.0f) ||
                     (clip.fWeight < FLT_EPSILON && clip.fPreviousWeight < FLT_EPSILON);
-                if (clipData.pBound && clipData.pClip && clip.fWeight > 0.0f) {
+                if (clipData.pAnimData && clipData.pClipData && clip.fWeight > 0.0f) {
                     NiPoint3 vorigtranslation = NiPoint3_ZERO;
                     NiPoint3 vnewtranslation = NiPoint3_ZERO;
                     float ftime = clip.fCurrentTime;
-                    if (ftime > clipData.pBound->fDuration)
-                        ftime = clipData.pBound->fDuration;
+                    if (ftime > clipData.pAnimData->Duration)
+                        ftime = clipData.pAnimData->Duration;
                     const float fprevTime = ftime - afDeltaTime * clip.fPlaybackSpeed;
-                    clipData.pBound->GetTranslationAtTime(fprevTime, vorigtranslation);
-                    clipData.pBound->GetTranslationAtTime(ftime, vnewtranslation);
+                    clipData.pAnimData->GetTranslationAtTime(fprevTime, vorigtranslation);
+                    clipData.pAnimData->GetTranslationAtTime(ftime, vnewtranslation);
                     vnewtranslation -= vorigtranslation;
                     vnewtranslation *= clip.fWeight;
 
                     NiQuaternion qorigRotation = NiQuaternion_IDENTITY;
                     NiQuaternion qnewRotation = NiQuaternion_IDENTITY;
-                    clipData.pBound->GetRotationAtTime(fprevTime, qorigRotation);
-                    clipData.pBound->GetRotationAtTime(ftime, qnewRotation);
+                    clipData.pAnimData->GetRotationAtTime(fprevTime, qorigRotation);
+                    clipData.pAnimData->GetRotationAtTime(ftime, qnewRotation);
                     qorigRotation.m_fW = -qorigRotation.m_fW;
                     NiQuaternion qdeltaRotation = qorigRotation;
                     qdeltaRotation *= qnewRotation;

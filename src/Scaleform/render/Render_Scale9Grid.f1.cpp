@@ -6,9 +6,9 @@ namespace ns_Scaleform_Alg_QuickSortSliced_ArrayStaticBuffPOD {
 namespace Scaleform {
 namespace Alg {
 struct TmpVertexType {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
+    uint32_t AreaCode;
+    uint32_t VerIdx;
+    uint32_t Slope;
 };
 struct ArrayStaticBuffPOD_TmpVertex {
     uint8_t unk00[0x378];

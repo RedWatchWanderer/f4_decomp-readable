@@ -32,11 +32,11 @@ class TESForm
 public:
     virtual ~TESForm();
 
-    TESFileArray* sourceFiles;          // 08  container of the files that define or change the form
-    uint32_t formFlags;         // 10
-    uint32_t formID;            // 14
-    uint16_t inGameFormFlags;   // 18
-    uint8_t formType;           // 1a
+    TESFileArray* SourceFiles;          // 08  container of the files that define or change the form
+    uint32_t iFormFlags;         // 10
+    uint32_t iFormID;            // 14
+    uint16_t sInGameFormFlags;   // 18
+    uint8_t cFormType;           // 1a
 };
 
 // src: RTTI (BGSKeyword: TESForm at 0)
@@ -121,7 +121,7 @@ public:
     void* keywordFormBase;                  // 50  IKeywordFormBase
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
+    uint64_t mLock;                         // 60
     uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
@@ -133,7 +133,7 @@ public:
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
     // src: modding-community layout (the parent cell)
-    TESObjectCELL* parentCell;              // b8
+    TESObjectCELL* pParentCell;              // b8
 };
 
 // src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0)
@@ -279,7 +279,7 @@ bool PackageLocation::IsAtLocation(Actor* apActor, unsigned int aiRadius)
 {
     // The answer stays false unless the test that belongs to the location's type is met.
     bool bAtLocation = false;
-    TESObjectCELL* pparent = apActor->parentCell;
+    TESObjectCELL* pparent = apActor->pParentCell;
     // Q14: the cases stand in the order of the compiled code; in ascending order of the location type the
     // function compiles to different code (4 bytes longer).
     switch (eLocType) {
@@ -331,7 +331,7 @@ bool PackageLocation::IsAtLocation(Actor* apActor, unsigned int aiRadius)
             // cell; otherwise it is taken as a worldspace.
             TESObjectCELL* pCell = 0;
             TESWorldSpace* pWorld = 0;
-            if (pform->formType == 63 && pparent && pparent->IsInterior())
+            if (pform->cFormType == 63 && pparent && pparent->IsInterior())
                 pCell = static_cast<TESObjectCELL*>(pform);
             else
                 pWorld = static_cast<TESWorldSpace*>(pform);

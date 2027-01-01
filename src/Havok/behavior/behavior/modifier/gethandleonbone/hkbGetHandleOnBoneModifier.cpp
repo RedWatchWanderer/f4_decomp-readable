@@ -38,7 +38,7 @@ class hkbGetHandleOnBoneModifier : public hkbNode {
 public:
     hkbGetHandleOnBoneModifier();
 
-    hkBool m_flag;                    // +0x50
+    hkBool m_enable;                    // +0x50
     hkbHandle* m_handleOut;              // +0x58
     void* m_localFrameName;         // +0x60
     short m_ragdollBoneIndex;       // +0x68
@@ -49,7 +49,7 @@ public:
 hkbGetHandleOnBoneModifier::hkbGetHandleOnBoneModifier()
     : hkbNode(HKB_NODE_TYPE_MODIFIER)
 {
-    ((void**)this)[m_flag.m_bool - 1] = &hkbGetHandleOnBoneModifier_vftable;
+    ((void**)this)[m_enable.m_bool - 1] = &hkbGetHandleOnBoneModifier_vftable;
     m_handleOut = nullptr;
     hkStringPtr_ctor(&m_localFrameName);
     m_ragdollBoneIndex = -1;
@@ -85,7 +85,7 @@ struct hkbGetHandleOnBoneModifier
     void* m0; // +0x0
     uint8_t pad8[0x50];
     hkbHandle* m_handleOut; // +0x58
-    unsigned char m60; // +0x60
+    void* m_localFrameName; // +0x60
 };
 
 extern unsigned char hkbGetHandleOnBoneModifier_vftable[];
@@ -114,7 +114,7 @@ static inline void HkRemoveReference(void* p)
 void hkbGetHandleOnBoneModifier_dtor(hkbGetHandleOnBoneModifier* apArg1)
 {
     apArg1->m0 = hkbGetHandleOnBoneModifier_vftable;
-    hkStringPtr_dtor(&apArg1->m60);
+    hkStringPtr_dtor(&apArg1->m_localFrameName);
     if (apArg1->m_handleOut != 0)
     {
         HkRemoveReference(apArg1->m_handleOut);

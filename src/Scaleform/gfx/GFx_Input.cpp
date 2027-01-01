@@ -13,18 +13,18 @@ struct InputEventsQueue;
 struct InputEventsQueue
 {
     uint8_t pad0[0x1f40];
-    void* m1f40; // +0x1f40
-    void* m1f48; // +0x1f48
+    void* StartPos; // +0x1f40
+    void* UsedEntries; // +0x1f48
     uint8_t pad1f50[0x8];
-    int m1f58; // +0x1f58
+    int LastMousePosMask; // +0x1f58
 };
 
 
 InputEventsQueue* Scaleform_GFx_InputEventsQueue_ctor(InputEventsQueue* apArg1)
 {
-    apArg1->m1f40 = 0;
-    apArg1->m1f48 = 0;
-    apArg1->m1f58 = 0;
+    apArg1->StartPos = 0;
+    apArg1->UsedEntries = 0;
+    apArg1->LastMousePosMask = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueue_ctor
@@ -33,17 +33,17 @@ InputEventsQueue* Scaleform_GFx_InputEventsQueue_ctor(InputEventsQueue* apArg1)
 namespace ns_Scaleform_GFx_MouseState_ctor {
 struct MouseState
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t TopmostEntity;
+    uint64_t PrevTopmostEntity;
+    uint64_t ActiveEntity;
+    uint64_t MouseButtonDownEntities_Data_Data;
+    uint64_t MouseButtonDownEntities_Data_Size;
+    uint64_t MouseButtonDownEntities_Data_Policy;
     uint64_t unk30;
-    uint64_t unk38;
-    uint32_t unk40;
-    uint32_t unk44;
-    uint32_t unk48;
+    uint64_t LastPosition;
+    uint32_t mPresetCursorType;
+    uint32_t CursorType;
+    uint32_t WheelDelta;
     uint8_t unk4c;
 };
 
@@ -51,11 +51,11 @@ MouseState* Scaleform_GFx_MouseState_ctor(MouseState* object)
 {
     memset(object, 0, 0x30);
     object->unk4c &= 0xe0;
-    object->unk44 = 0;
-    object->unk48 = 0;
+    object->CursorType = 0;
+    object->WheelDelta = 0;
     object->unk30 = 0;
-    object->unk38 = 0;
-    object->unk40 = 0xffffffff;
+    object->LastPosition = 0;
+    object->mPresetCursorType = 0xffffffff;
     return object;
 }
 }   // namespace ns_Scaleform_GFx_MouseState_ctor
@@ -106,7 +106,7 @@ namespace Scaleform { namespace GFx {
 class InputEventsQueueEntry
 {
 public:
-    uint32_t unknown000;
+    uint32_t t;
     uint8_t unknown004[4];
     int unknown008;
     double unknown010;
@@ -127,7 +127,7 @@ protected:
 void Scaleform_GFx_InputEventsQueue_AddAccelerometerEvent(Scaleform::GFx::InputEventsQueue* object, int idAcc, double timestamp, double accelerationX, double accelerationY, double accelerationZ)
 {
     Scaleform::GFx::InputEventsQueueEntry* entry = object->AddEmptyQueueEntry();
-    entry->unknown000 = 5;
+    entry->t = 5;
     entry->unknown008 = idAcc;
     entry->unknown010 = timestamp;
     entry->unknown018 = accelerationX;
@@ -141,29 +141,29 @@ namespace ns_Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry {
 struct InputEventsQueue
 {
     uint8_t unk00[0x1f40];
-    uint64_t head;
-    uint64_t tail;
+    uint64_t StartPos;
+    uint64_t UsedEntries;
     uint8_t* AddEmptyQueueEntry();
 };
 
 uint8_t*InputEventsQueue::AddEmptyQueueEntry()
 {
-    if (this->tail == 0x64)
+    if (this->UsedEntries == 0x64)
     {
-        ++head;
-        uint64_t next = head;
-        this->tail = 0x63;
+        ++StartPos;
+        uint64_t next = StartPos;
+        this->UsedEntries = 0x63;
         if (next == 0x64)
             next = 0;
-        head = next;
+        StartPos = next;
     }
 
-    uint64_t tail = this->tail;
-    uint64_t index = head + tail;
+    uint64_t tail = this->UsedEntries;
+    uint64_t index = StartPos + tail;
     if (index >= 0x64)
         index -= 0x64;
 
-    this->tail = tail + 1;
+    this->UsedEntries = tail + 1;
 
     return (uint8_t*)this + index * 0x50;
 }
@@ -171,9 +171,9 @@ uint8_t*InputEventsQueue::AddEmptyQueueEntry()
 
 // @f4 0x14220ad60  Scaleform/gfx/GFx_Input.cpp:222
 namespace ns_Scaleform_GFx_InputEventsQueue_AddGamePadAnalogEvent {
-struct EventData
+struct Scaleform_GFx_InputEventsQueueEntry
 {
-    uint32_t type;
+    uint32_t t;
     uint32_t unk04;
     uint32_t value;
     float    x;
@@ -181,12 +181,12 @@ struct EventData
     uint8_t  flag;
 };
 
-EventData* Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(void* self);
+Scaleform_GFx_InputEventsQueueEntry* Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(void* self);
 
 void Scaleform_GFx_InputEventsQueue_AddGamePadAnalogEvent(void* self, unsigned long code, float analogx, float analogy, uint8_t controllerIdx)
 {
-    EventData* data = Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(self);
-    data->type = 4;
+    Scaleform_GFx_InputEventsQueueEntry* data = Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(self);
+    data->t = 4;
     data->value = code;
     data->flag = controllerIdx;
     data->x = analogx;
@@ -241,7 +241,7 @@ struct KeyModifiers
 
 struct InputEventsQueueEntry
 {
-    unsigned long EventType;
+    unsigned long t;
     unsigned long m_4;
     unsigned long WcharCode;
     unsigned long Code;
@@ -268,7 +268,7 @@ extern InputEventsQueueEntry* Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(
 void InputEventsQueue::Scaleform_GFx_InputEventsQueue_AddKeyEvent(unsigned long code, unsigned char ascii, unsigned long wcharCode, bool isKeyDown, KeyModifiers specialKeysState, unsigned char keyboardIndex)
 {
     InputEventsQueueEntry* entry = Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(this);
-    entry->EventType = 1;
+    entry->t = 1;
     (&entry->Code)[0] = code;
     entry->Ascii = ascii;
     entry->WcharCode = wcharCode;
@@ -295,7 +295,7 @@ struct Object {
 
 struct InputEventsQueue {
     uint8_t unk00[0x1f58];
-    uint32_t mask;
+    uint32_t LastMousePosMask;
     Object* AddMouseButtonEvent(unsigned int index, layout::Render_Point_float* pos, unsigned int buttonsSt, uint8_t flags);
 };
 
@@ -305,7 +305,7 @@ Object* InputEventsQueue::AddMouseButtonEvent(unsigned int mouseIndex, layout::R
 {
     float x = pos->x;
     if (x != 1.17549435e-38f)
-        mask &= ~(1 << mouseIndex);
+        LastMousePosMask &= ~(1 << mouseIndex);
 
     Object* entry = reinterpret_cast<Object*>(Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(reinterpret_cast<RingBuffer*>(this)));
     entry->unk00 = 0;
@@ -328,17 +328,17 @@ struct Slot
 struct Container
 {
     uint8_t unk00[0x1f50];
-    Slot slots[1];
-    uint32_t mask;
+    Slot LastMousePos[1];
+    uint32_t LastMousePosMask;
 };
 
 void Scaleform_GFx_InputEventsQueue_AddMouseMove(Container* container, uint32_t index, const Slot* value)
 {
     if (index < 1)
     {
-        container->mask |= 1u << index;
-        container->slots[index].x = value->x;
-        container->slots[index].y = value->y;
+        container->LastMousePosMask |= 1u << index;
+        container->LastMousePos[index].x = value->x;
+        container->LastMousePos[index].y = value->y;
     }
 }
 
@@ -360,7 +360,7 @@ struct Object {
 
 struct InputEventsQueue {
     uint8_t unk00[0x1f58];
-    uint32_t mask;
+    uint32_t LastMousePosMask;
     Object* AddMouseWheel(unsigned int index, const float* value, int flags);
 };
 uint8_t* Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(RingBuffer*);
@@ -369,7 +369,7 @@ Object* InputEventsQueue::AddMouseWheel(unsigned int mouseIndex, const float* po
 {
     float v = pos[0];
     if (v != 1.17549435e-38f)
-        mask &= ~(1u << mouseIndex);
+        LastMousePosMask &= ~(1u << mouseIndex);
 
     Object* entry = reinterpret_cast<Object*>(Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(reinterpret_cast<RingBuffer*>(this)));
     entry->unk00 = 0;
@@ -394,7 +394,7 @@ namespace Scaleform
 		class InputEventsQueueEntry
 		{
 		public:
-			uint32_t type;
+			uint32_t t;
 			uint32_t pad04;
 			String* code;
 			String* level;
@@ -414,7 +414,7 @@ namespace Scaleform
 		void InputEventsQueue::AddStatusEvent(String* code, String* level, String* extensionId, String* contextId)
 		{
 			InputEventsQueueEntry* entry = Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(this);
-			entry->type = 7;
+			entry->t = 7;
 			(&entry->code)[0] = code;
 			entry->level = level;
 			entry->extensionId = extensionId;
@@ -493,14 +493,14 @@ UByte Scaleform::GFx::EventId::ConvertKeyCodeToAscii() const
 namespace ns_Scaleform_GFx_EventId_ConvertToButtonKeyCode {
 struct EventId {
     unsigned long long unk00;
-    unsigned int keyCode;
+    unsigned int KeyCode;
     unsigned char asciiCode;
 };
 
 // src: PC_PDB_2019 0x14220b0f0
 int LocalFn(const EventId* ev) {
     int res = 0;
-    switch (ev->keyCode) {
+    switch (ev->KeyCode) {
     case 37: res = 1; break;
     case 39: res = 2; break;
     case 36: res = 3; break;
@@ -533,7 +533,7 @@ namespace ns_Scaleform_ConstructorMov_Destruct_WeakPtr {
 class WeakPtrProxy
 {
 public:
-    int m_refCount;   // +0x00
+    int RefCount;   // +0x00
 };
 
 class MemoryHeap
@@ -556,17 +556,17 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-struct WeakPtrTo
+struct Scaleform_WeakPtr_Scaleform_GFx_InteractiveObject
 {
     WeakPtrProxy* pObject;   // +0x00
 };
 
-void Scaleform_ConstructorMov_Destruct_WeakPtr(WeakPtrTo* p)
+void Scaleform_ConstructorMov_Destruct_WeakPtr(Scaleform_WeakPtr_Scaleform_GFx_InteractiveObject* p)
 {
     WeakPtrProxy* pTarget = p->pObject;
     if (!pTarget)
         return;
-    if (--pTarget->m_refCount != 0)
+    if (--pTarget->RefCount != 0)
         return;
     Scaleform_Memory_pGlobalHeap->Free(pTarget);
 }
@@ -932,21 +932,21 @@ void ArrayBase<WeakArrayData>::Resize(size_t newSize) {
 
 // @f4 0x14220b5a0  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_WeakPtr_InteractiveObject {
-struct Object
+struct Scaleform_ArrayData
 {
-    void** elements;
-    uint64_t count;
+    void** Data;
+    uint64_t Size;
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_WeakPtr_InteractiveObject(Object* object, Object* other, uint64_t count);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_WeakPtr_InteractiveObject(Scaleform_ArrayData* object, Scaleform_ArrayData* other, uint64_t count);
 
-void Scaleform_ArrayData_Resize_WeakPtr_InteractiveObject(Object* object, uint64_t newSize)
+void Scaleform_ArrayData_Resize_WeakPtr_InteractiveObject(Scaleform_ArrayData* object, uint64_t newSize)
 {
-    uint64_t oldCount = object->count;
+    uint64_t oldCount = object->Size;
     Scaleform_ArrayDataBase_ResizeNoConstruct_WeakPtr_InteractiveObject(object, object, newSize);
     if (newSize > oldCount)
     {
-        void** element = object->elements + oldCount;
+        void** element = object->Data + oldCount;
         uint64_t remaining = newSize - oldCount;
         for (; remaining != 0; --remaining)
         {

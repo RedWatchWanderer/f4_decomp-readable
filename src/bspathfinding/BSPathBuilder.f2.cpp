@@ -20,10 +20,10 @@ public:
     void ClearCurrentDetailedPath();
     void SmoothHeights(const class BSPathingRequest* request);
     char m_unused00[0x88];
-    uint32_t m_startIndex;
-    uint32_t m_endIndex;
+    uint32_t iFirstLoadedVirtualNodeIndex;
+    uint32_t iLastLoadedVirtualNodeIndex;
     char m_unused90[0x10];
-    uint32_t m_nodeCount;
+    uint32_t CurrentPathingNodes_iSize;
 };
 
 class NullPathBuilderTracker {};
@@ -33,13 +33,13 @@ class BSPathingRequest
 public:
     IPathBuilderTracker& GetPathBuilderTracker() const;
     char m_unused00[0x3b];
-    uint8_t m_flags3b;
+    uint8_t Start_Location_uiClientData;
     char m_unused3c[0x54];
-    float m_distance;
+    float Goal_fNormalizedSpeedAtGoal;
     char m_unused94[0x2c];
-    float m_curvature;
+    float ActorAttributes_fRadius;
     char m_unusedc4[0x18];
-    uint8_t m_flags;
+    uint8_t ActorAttributes_ucTraversalFlags;
 };
 
 extern "C" IPathBuilderTracker* BSTSingletonImplicit_NullPathBuilderTracker_QInstance();
@@ -61,8 +61,8 @@ class BSPathBuilder
 {
 public:
     char m_unused00[0x38];
-    BSPathingRequest* m_request;
-    BSPathingSolution* m_solution;
+    BSPathingRequest* spRequest;
+    BSPathingSolution* spSolution;
 
 private:
     bool BuildDetailedPath(uint32_t index);
@@ -74,45 +74,45 @@ private:
 // src: PC_PDB_2019 0x142522500
 bool BSPathBuilder::BuildDetailedPath(uint32_t aiFirstHighLevelNode)
 {
-    m_solution->ClearCurrentDetailedPath();
+    spSolution->ClearCurrentDetailedPath();
     int ifirstLoadedNode = -1;
     int ilastLoadedNode = -1;
     if (!FindLoadedNodeIndices(aiFirstHighLevelNode, ifirstLoadedNode, ilastLoadedNode))
         return true;
 
-    m_solution->m_startIndex = ifirstLoadedNode;
-    m_solution->m_endIndex = ilastLoadedNode;
+    spSolution->iFirstLoadedVirtualNodeIndex = ifirstLoadedNode;
+    spSolution->iLastLoadedVirtualNodeIndex = ilastLoadedNode;
     bool bbuildDetailedPathRes = BuildDetailedPathForLoadedVirtualNodes();
     if (!bbuildDetailedPathRes)
     {
-        BSPathingSolution* solution = m_solution;
-        IPathBuilderTracker* tracker = m_request ? &m_request->GetPathBuilderTracker() : BSTSingletonImplicit_NullPathBuilderTracker_QInstance();
-        IPathBuilderTracker_Error(tracker, "Could not build detailed path for loaded virtual nodes %d through %d", solution->m_startIndex, solution->m_endIndex);
-        if (m_solution->m_nodeCount < 2)
+        BSPathingSolution* solution = spSolution;
+        IPathBuilderTracker* tracker = spRequest ? &spRequest->GetPathBuilderTracker() : BSTSingletonImplicit_NullPathBuilderTracker_QInstance();
+        IPathBuilderTracker_Error(tracker, "Could not build detailed path for loaded virtual nodes %d through %d", solution->iFirstLoadedVirtualNodeIndex, solution->iLastLoadedVirtualNodeIndex);
+        if (spSolution->CurrentPathingNodes_iSize < 2)
             return false;
     }
 
     BSPathBuilder_ApplyMeanderSettings(this);
-    if (m_request->m_flags & 8)
-        m_solution->SmoothHeights(m_request);
-    bool startTangent = BSPathing_AdjustPathStartTangent(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, m_request, *m_solution);
+    if (spRequest->ActorAttributes_ucTraversalFlags & 8)
+        spSolution->SmoothHeights(spRequest);
+    bool startTangent = BSPathing_AdjustPathStartTangent(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, spRequest, *spSolution);
     bool endTangent = false;
     if (bbuildDetailedPathRes)
-        endTangent = BSPathing_AdjustPathEndTangent(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, m_request, *m_solution);
+        endTangent = BSPathing_AdjustPathEndTangent(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, spRequest, *spSolution);
 
     if (bUseTangentSmoothingSC_uValue_str)
     {
-        BSPathing_ComputePathTangents(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *m_solution, startTangent, endTangent);
+        BSPathing_ComputePathTangents(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *spSolution, startTangent, endTangent);
         if (startTangent)
         {
-            RequestRef ref = { m_request };
-            if (!(ref.get()->m_flags3b & 8))
-                ValidateCurvatureOrClearTangentAtNode(*m_solution, 0, ref.get()->m_curvature);
+            RequestRef ref = { spRequest };
+            if (!(ref.get()->Start_Location_uiClientData & 8))
+                ValidateCurvatureOrClearTangentAtNode(*spSolution, 0, ref.get()->ActorAttributes_fRadius);
         }
         if (endTangent)
         {
-            if (m_request->m_distance == 0.0f)
-                ValidateCurvatureOrClearTangentAtNode(*m_solution, m_solution->m_nodeCount - 1, m_request->m_curvature);
+            if (spRequest->Goal_fNormalizedSpeedAtGoal == 0.0f)
+                ValidateCurvatureOrClearTangentAtNode(*spSolution, spSolution->CurrentPathingNodes_iSize - 1, spRequest->ActorAttributes_fRadius);
         }
     }
     return bbuildDetailedPathRes;
@@ -206,7 +206,7 @@ public:
   }
   virtual ~BSNavmesh();
   virtual unsigned QNavmeshID() const = 0;
-  unsigned refCount;
+  unsigned uiRefCount;
   BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator> Vertices;
   BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> Triangles;
   bool FindClosestOpenEdgeForLocation(const NiPoint3 &, float, unsigned short *,
@@ -362,7 +362,7 @@ class BSTSmallArray : public BSTSmallArrayHeapAllocator<sizeof(T) * N>
 public:
     const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->GetBuffer())[auiIndex]; }
 
-    unsigned int uiSize;
+    unsigned int iSize;
 };
 
 // src: PC_PDB_2019 (BSPathingSolution)

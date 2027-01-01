@@ -47,7 +47,7 @@ namespace ns_PipboyCompanionService_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -59,11 +59,11 @@ bool PipboyCompanionService_lambda_4b841932_operator_call(void* context, Entry**
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -135,7 +135,7 @@ struct PipboyCompanionService
 struct Object2
 {
     uint8_t pad0[0x8];
-    int m8;
+    int m_uiRefCount;
 };
 
 struct NiTexture
@@ -187,7 +187,7 @@ PipboyCompanionService::PipboyCompanionService()
         NiTexture* oldTexture = this->spLocalMapTexture;
         if (newTexture != 0)
         {
-            _InterlockedIncrement((long*)&newTexture->m8);
+            _InterlockedIncrement((long*)&newTexture->m_uiRefCount);
         }
         this->spLocalMapTexture = (NiTexture*)newTexture;
         if (oldTexture != 0)
@@ -217,7 +217,7 @@ struct PipboyCompanionService
     void* m1a0; // +0x1a0
     uint8_t pad1a8[0x18];
     NiTexture* spLocalMapTexture; // +0x1c0
-    unsigned char m1c8; // +0x1c8
+    unsigned char SerializationBuffer[0x30]; // +0x1c8
 };
 
 struct Object2
@@ -252,7 +252,7 @@ void PipboyCompanionService_dtor(PipboyCompanionService* apArg1)
     sub->m8 = PipboyCompanionService_vftable_LocalMapPostRendered;
     LocalMapRendered_UnregisterSink(sub);
     LocalMapPostRendered_UnregisterSink(&apArg1->m1a0);
-    BSByteBuffer_dtor(&apArg1->m1c8);
+    BSByteBuffer_dtor(apArg1->SerializationBuffer);
     if (apArg1->spLocalMapTexture != 0)
     {
         NiTexture* value5 = apArg1->spLocalMapTexture;
@@ -776,35 +776,35 @@ extern const void* Json_FastWriter_vftable[];
 struct FastWriter;
 void Json_Writer_dtor(FastWriter* writer);
 
-struct ScrapString
+struct std_basic_string_char
 {
     union
     {
         char buffer[16];
         char* pointer;
-    } text;
-    size_t size;
-    size_t capacity;
+    } _Bx;
+    size_t _Mysize;
+    size_t _Myres;
 
     void Tidy()
     {
-        if (capacity >= 16)
+        if (_Myres >= 16)
         {
-            char* memory = text.pointer;
+            char* memory = _Bx.pointer;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(memory, false);
         }
-        capacity = 15;
-        size = 0;
-        text.buffer[0] = 0;
+        _Myres = 15;
+        _Mysize = 0;
+        _Bx.buffer[0] = 0;
     }
 };
 
 struct FastWriter
 {
     const void* const* vtable;
-    ScrapString document;
+    std_basic_string_char document_;
 
     void Json_FastWriter_dtor();
 };
@@ -812,7 +812,7 @@ struct FastWriter
 void FastWriter::Json_FastWriter_dtor()
 {
     vtable = Json_FastWriter_vftable;
-    document.Tidy();
+    document_.Tidy();
     Json_Writer_dtor(this);
 }
 }   // namespace ns_Json_FastWriter_dtor
@@ -827,7 +827,7 @@ void MemoryManager_UpdateInitState(LocalMemoryManager*,int32_t*);
 void MemoryManager_Deallocate(void* allocator, void* block, bool aligned);
 void std_basic_string_char_std_char_traits_char_std_allocator_char_Assign_rv(void* destination, void* source);
 
-struct StringData
+struct std_basic_string_char
 {
     union
     {
@@ -835,15 +835,15 @@ struct StringData
         char inlineData[8];
     };
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t capacity;
+    uint64_t _Mysize;
+    uint64_t _Myres;
 };
 
-StringData* std_basic_string_operator_assign_PipboyCompanionService(StringData* object, void* _Right)
+std_basic_string_char* std_basic_string_operator_assign_PipboyCompanionService(std_basic_string_char* object, void* _Right)
 {
     if (object != _Right)
     {
-        if (object->capacity >= 0x10)
+        if (object->_Myres >= 0x10)
         {
             void* buffer = object->data;
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -851,8 +851,8 @@ StringData* std_basic_string_operator_assign_PipboyCompanionService(StringData* 
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buffer, false);
         }
 
-        object->capacity = 0xf;
-        object->unk10 = 0;
+        object->_Myres = 0xf;
+        object->_Mysize = 0;
         object->inlineData[0] = 0;
         std_basic_string_char_std_char_traits_char_std_allocator_char_Assign_rv(object, _Right);
     }
@@ -1098,7 +1098,7 @@ public:
 struct BSSpinLock
 {
     uint32_t OwningThread;
-    volatile long lockCount;
+    volatile long uiLockCount;
 };
 
 struct Backoff
@@ -1148,12 +1148,12 @@ void Service::BSCompanionService_PipboyCompanionService_Accept(Service* self)
             const unsigned long threadId = GetCurrentThreadId();
             if (kLock.OwningThread == threadId)
             {
-                _InterlockedIncrement(&kLock.lockCount);
+                _InterlockedIncrement(&kLock.uiLockCount);
             }
             else
             {
                 Backoff kBackoff;
-                while (_InterlockedCompareExchange(&kLock.lockCount, 1, 0) != 0)
+                while (_InterlockedCompareExchange(&kLock.uiLockCount, 1, 0) != 0)
                 {
                     kBackoff.Wait();
                 }
@@ -1166,17 +1166,17 @@ void Service::BSCompanionService_PipboyCompanionService_Accept(Service* self)
                 self->pConnection->Disconnect();
             }
 
-            const long count = kLock.lockCount;
+            const long count = kLock.uiLockCount;
             const long remaining = count - 1;
             if (remaining == 0)
             {
                 kLock.OwningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange(&kLock.lockCount, 0, count);
+                _InterlockedCompareExchange(&kLock.uiLockCount, 0, count);
             }
             else
             {
-                _InterlockedDecrement(&kLock.lockCount);
+                _InterlockedDecrement(&kLock.uiLockCount);
             }
         }
 
@@ -1206,20 +1206,20 @@ struct Container
     uint64_t unk00;
     uint64_t unk08;
     BSSpinLock lock;
-    uint64_t unk18_ptr;
+    uint64_t pConnection;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t flags);
 
 void BSCompanionService_PipboyCompanionService_CloseConnections(Container* container)
 {
-    if (container->unk18_ptr == 0)
+    if (container->pConnection == 0)
         return;
 
     BSSpinLock* lock = (BSSpinLock*)((char*)container + 0xc);
     BSSpinLock_Lock(lock, 0);
 
-    BSCompanionConnection* object = (BSCompanionConnection*)container->unk18_ptr;
+    BSCompanionConnection* object = (BSCompanionConnection*)container->pConnection;
     if (object != nullptr)
         object->Disconnect();
 
@@ -1279,7 +1279,7 @@ void BSTSingletonSDMBase_InitSDM_PipboyCompanionService()
 
 // @f4 0x1409feb40  bscompanion/bscompanionservice.inl:49
 namespace ns_BSCompanionService_PipboyCompanionService_Initialize {
-struct Object;
+struct BSCompanionService_PipboyCompanionService;
 
 struct Member48_Object
 {
@@ -1296,26 +1296,26 @@ struct BSCompanionThread
 	char data[0x70];
 };
 
-struct Object
+struct BSCompanionService_PipboyCompanionService
 {
 	char pad00[0x48];
 	Member48_Object k48;
-	unsigned char ua8;
+	unsigned char bShouldRun;
 	char pada9[0x7];
 	Memberb0_Object kb0;
 	BSCompanionThread k120;
-	unsigned char u190;
+	unsigned char bShouldCleanConnection;
 };
 
 void BSCompanionService_PipboyCompanionService_ServiceThreadFunc();
-void BSCompanionThread_Start(void*, void*, Object*, void*);
+void BSCompanionThread_Start(void*, void*, BSCompanionService_PipboyCompanionService*, void*);
 void BSCompanionService_PipboyCompanionService_ReceiveThreadFunc();
 void BSCompanionService_PipboyCompanionService_SendThreadFunc();
 
-void BSCompanionService_PipboyCompanionService_Initialize(Object* apThis)
+void BSCompanionService_PipboyCompanionService_Initialize(BSCompanionService_PipboyCompanionService* apThis)
 {
-	apThis->ua8 = 1;
-	apThis->u190 = 0;
+	apThis->bShouldRun = 1;
+	apThis->bShouldCleanConnection = 0;
 	BSCompanionThread_Start(&apThis->k48, BSCompanionService_PipboyCompanionService_ServiceThreadFunc, apThis, "BSCompanionService::Service");
 	BSCompanionThread_Start(&apThis->kb0, BSCompanionService_PipboyCompanionService_ReceiveThreadFunc, apThis, "BSCompanionService::Receive");
 	BSCompanionThread_Start(&apThis->k120, BSCompanionService_PipboyCompanionService_SendThreadFunc, apThis, "BSCompanionService::Send");
@@ -1539,16 +1539,16 @@ struct TextBuffer {
         char inlineText[0x10];  // +0x00
         char* heapText;         // +0x00
     };
-    size_t size;      // +0x10
-    size_t capacity;  // +0x18
+    size_t _Mysize;      // +0x10
+    size_t _Myres;  // +0x18
 };
 
 // Moves the contents of one buffer into another, leaving the source empty.
 // src: reasoned name
 void MoveText(TextBuffer* destination, TextBuffer* source)
 {
-    if (source->capacity < 0x10) {
-        size_t count = source->size + 1;
+    if (source->_Myres < 0x10) {
+        size_t count = source->_Mysize + 1;
         if (count != 0)
             memmove(destination, source, count);
     } else {
@@ -1557,10 +1557,10 @@ void MoveText(TextBuffer* destination, TextBuffer* source)
         source->heapText = NULL;
     }
 
-    destination->size = source->size;
-    destination->capacity = source->capacity;
-    source->capacity = 0xF;
-    source->size = 0;
+    destination->_Mysize = source->_Mysize;
+    destination->_Myres = source->_Myres;
+    source->_Myres = 0xF;
+    source->_Mysize = 0;
     source->inlineText[0] = 0;
 }
 

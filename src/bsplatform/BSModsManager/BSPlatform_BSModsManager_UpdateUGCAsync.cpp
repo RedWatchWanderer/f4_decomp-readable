@@ -11,15 +11,15 @@
 
 
 struct ContentString {
-  char *text;
-  unsigned short length, capacity;
-  const char *c_str() const { return text ? text : ""; }
+  char *pString;
+  unsigned short sLen, sMaxLen;
+  const char *c_str() const { return pString ? pString : ""; }
 };
 
 struct CategoryIterator {
-  ContentString *current;
+  ContentString *pCurrent;
   ~CategoryIterator() {}
-  CategoryIterator(const CategoryIterator &other) : current(other.current) {}
+  CategoryIterator(const CategoryIterator &other) : pCurrent(other.pCurrent) {}
 };
 class Categories : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
@@ -34,10 +34,10 @@ public:
       if (count) {
         size_t left = count;
         do {
-          char *text = s->text;
+          char *text = s->pString;
           if (text) {
             MemoryManager::Instance().Deallocate(text, false);
-            s->text = 0;
+            s->pString = 0;
           }
         } while (++s, --left);
       }
@@ -65,22 +65,22 @@ template <size_t N> struct EditString : std::_Container_base0 {
 };
 enum Platform {};
 struct Platforms {
-  Platform *first, *last, *end;
+  Platform *_Myfirst, *_Mylast, *_Myend;
   size_t count;
-  Platform items[10];
+  Platform m_buffer[10];
 };
 class UgcEditInfo {
 public:
   UgcEditInfo();
   ~UgcEditInfo();
   void AddCategory(const char *);
-  EditString<128> title;
-  bool hasTitle;
-  EditString<512> description;
-  bool hasDescription;
+  EditString<128> m_title;
+  bool m_titleSet;
+  EditString<512> m_description;
+  bool m_descriptionSet;
   char contentMetadata[0x1cdf];
   Platforms platforms;
-  bool hasPlatforms;
+  bool m_publicPlatformsSet;
   char remainingOptions[0x57];
 };
 } // namespace bnet
@@ -104,10 +104,10 @@ namespace BSPlatform {
 enum BNetResult {};
 enum BNetPlatform : int {};
 struct PlatformIterator {
-  BNetPlatform *current;
-  PlatformIterator(BNetPlatform *p) : current(p) {}
+  BNetPlatform *pCurrent;
+  PlatformIterator(BNetPlatform *p) : pCurrent(p) {}
   ~PlatformIterator() {}
-  PlatformIterator(const PlatformIterator &other) : current(other.current) {}
+  PlatformIterator(const PlatformIterator &other) : pCurrent(other.pCurrent) {}
 };
 class ContentPlatforms : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
@@ -279,27 +279,27 @@ extern Operation bnet_Ugc_EditContent(void *, const char *, const bnet::UgcEditI
 
 static __forceinline void pushPlatform(bnet::Platforms &p,
                                         const bnet::Platform &platform) {
-  if (&platform < p.last && p.first <= &platform) {
+  if (&platform < p._Mylast && p._Myfirst <= &platform) {
     // Growing the vector can invalidate a reference to one of its elements.
-    size_t offset = &platform - p.first;
-    if (p.last == p.end)
+    size_t offset = &platform - p._Myfirst;
+    if (p._Mylast == p._Myend)
       std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserve(&p, 1);
-    const bnet::Platform &source = p.first[offset];
-    new (p.last) bnet::Platform(source);
-    ++p.last;
+    const bnet::Platform &source = p._Myfirst[offset];
+    new (p._Mylast) bnet::Platform(source);
+    ++p._Mylast;
   } else {
-    if (p.last == p.end)
+    if (p._Mylast == p._Myend)
       std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserve(&p, 1);
-    new (p.last) bnet::Platform(platform);
-    ++p.last;
+    new (p._Mylast) bnet::Platform(platform);
+    ++p._Mylast;
   }
-  p.count = p.last - p.first;
+  p.count = p._Mylast - p._Myfirst;
 }
 
 static __forceinline void addPlatform(bnet::UgcEditInfo &edit,
                                        const bnet::Platform &platform) {
   bnet::Platforms &p = edit.platforms;
-  if (p.first != p.last) {
+  if (p._Myfirst != p._Mylast) {
     pushPlatform(p, platform);
   } else {
     size_t newSize = p.count + 1;
@@ -307,11 +307,11 @@ static __forceinline void addPlatform(bnet::UgcEditInfo &edit,
       bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10(&p, newSize);
       pushPlatform(p, platform);
     } else {
-      new (&p.items[newSize - 1]) bnet::Platform(platform);
+      new (&p.m_buffer[newSize - 1]) bnet::Platform(platform);
       ++p.count;
     }
   }
-  edit.hasPlatforms = true;
+  edit.m_publicPlatformsSet = true;
 }
 
 // RequestCompletion represents the by-value std::function here. Its inline
@@ -324,36 +324,36 @@ uint64_t BSModsManager::UpdateUGCAsync(const BSUserContent &arContent,
       pAccountManager->IsLoggedIn(true)) {
     bnet::UgcEditInfo ugcEditInfo;
     const char *text = arContent.sTitle.c_str();
-    ugcEditInfo.title.clear();
-    bnet_impl_detail_FixedString_Append_char_128(&ugcEditInfo.title, text);
-    ugcEditInfo.hasTitle = true;
+    ugcEditInfo.m_title.clear();
+    bnet_impl_detail_FixedString_Append_char_128(&ugcEditInfo.m_title, text);
+    ugcEditInfo.m_titleSet = true;
     text = arContent.sDescription.c_str();
-    ugcEditInfo.description.clear();
-    bnet_impl_detail_FixedString_Append_char_512_1_0(&ugcEditInfo.description, text);
-    ugcEditInfo.hasDescription = true;
+    ugcEditInfo.m_description.clear();
+    bnet_impl_detail_FixedString_Append_char_512_1_0(&ugcEditInfo.m_description, text);
+    ugcEditInfo.m_descriptionSet = true;
 
     Categories categories;
     BSPlatform_BSUserContent_GetCategories(&arContent, &categories);
     {
       CategoryIterator first = categories.BSTArray_begin_MainMenu_ModManager();
-      if (first.current != categories.BSTArray_end_MainMenu_ModManager().current) {
-        ContentString *it = first.current;
+      if (first.pCurrent != categories.BSTArray_end_MainMenu_ModManager().pCurrent) {
+        ContentString *it = first.pCurrent;
         do {
           ugcEditInfo.AddCategory(it->c_str());
           ++it;
-        } while (it != categories.BSTArray_end_MainMenu_ModManager().current);
+        } while (it != categories.BSTArray_end_MainMenu_ModManager().pCurrent);
       }
     }
     ContentPlatforms platforms;
     BSPlatform_BSUserContent_GetPlatforms(&arContent, &platforms);
     {
       PlatformIterator first = platforms.BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_begin_BSUserContent();
-      if (first.current != platforms.BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent().current) {
+      if (first.pCurrent != platforms.BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent().pCurrent) {
         PlatformIterator it = first;
         do {
-          addPlatform(ugcEditInfo, BSPlatform_GetBDKPlatform(*it.current));
-          ++it.current;
-        } while (it.current != platforms.BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent().current);
+          addPlatform(ugcEditInfo, BSPlatform_GetBDKPlatform(*it.pCurrent));
+          ++it.pCurrent;
+        } while (it.pCurrent != platforms.BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent().pCurrent);
       }
     }
 

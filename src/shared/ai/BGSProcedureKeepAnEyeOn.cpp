@@ -104,7 +104,7 @@ namespace ns_BGSProcedureKeepAnEyeOn_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -116,11 +116,11 @@ bool BGSProcedureKeepAnEyeOn_lambda_4b841932_operator_call(void* context, Entry*
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -237,7 +237,7 @@ inline void BSFixedString::Assign( const char* text )
 struct ProcedureFactoryTable // src: reasoned
 {
     uint8_t headerBytes[0x1818];
-    void*   entries;
+    void*   pTable;
 };
 
 template <class Key, class Base, unsigned int Capacity>
@@ -288,7 +288,7 @@ void RegisterProcedureKeepAnEyeOnFactory() // src: RTTI
         BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureKeepAnEyeOnParamTypes.data, 0 );
         uint32_t hash = crc;
         bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureKeepAnEyeOnParamTypes, &self, &existing ) )
+        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureKeepAnEyeOnParamTypes, &self, &existing ) )
         {
             BSTScatterTableBase_Rehash_IProcedure( table );
         }
@@ -439,7 +439,7 @@ struct IAIWorldLocation {
 class DetectionState {
 public:
     char pad[0x44];
-    unsigned int uiLevelBits;
+    unsigned int fLastDetectedTimeStamp;
     char pad2[8];
     unsigned int uiFlags;
 };
@@ -642,7 +642,7 @@ public:
     char pad[0x130 - 8];
     unsigned int uiFormFlags;
     char pad1[0x2d0 - 0x134];
-    unsigned int uiActorFlags;
+    unsigned int m_uFlags;
     bool IsKnockedOut() const;
     DetectionState* RequestDetectionState(Actor* target, DETECTION_PRIORITY priority);
     void InitiateKeepAnEyeOnPackage(Actor* target, const IPackageDataAIWorldLocationHandle* a, const IPackageDataAIWorldLocationHandle* b);
@@ -673,7 +673,7 @@ __forceinline static void* AllocFrom(void* pParams, unsigned int index, void* pD
 
 struct BGSProcedureKeepAnEyeOn {
     char pad[8];
-    char Params[8];
+    char Parameters_ParametersA_pBuffer[8];
     bool ConsiderPursuingActor(Actor* apTarget, BGSProcessContext& arContext) const;
 };
 
@@ -686,18 +686,18 @@ bool BGSProcedureKeepAnEyeOn::ConsiderPursuingActor(Actor* apTarget, BGSProcessC
     if (apTarget && ractor != apTarget && !apTarget->IsDead(0)
         && (apTarget->uiFormFlags & 0x1e0000) != 0x20000
         && !apTarget->IsKnockedOut()
-        && !((unsigned char)(apTarget->uiActorFlags >> 31) & 1)
+        && !((unsigned char)(apTarget->m_uFlags >> 31) & 1)
         && (apTarget->uiFormFlags & 0x1e0000) != 0x60000
         && rexecState->pFirst->Accepts(apTarget)
         && !(rexecState->pSecond && rexecState->pSecond->Accepts(apTarget))) {
         DetectionState* pstate = ractor->RequestDetectionState(apTarget, DETECTION_PRIORITY_NORMAL);
         unsigned int levelBits = 0;
-        if (pstate) levelBits = pstate->uiLevelBits;
+        if (pstate) levelBits = pstate->fLastDetectedTimeStamp;
         float level = *(float*)&levelBits;
         if (pstate && level > 0.0f && !((unsigned char)(pstate->uiFlags >> 3) & 1)) {
-            void* p1 = AllocFrom((void*)&Params, 1, arContext.rParams->PackageData);
+            void* p1 = AllocFrom((void*)&Parameters_ParametersA_pBuffer, 1, arContext.rParams->PackageData);
             IPackageDataAIWorldLocationHandle* loc1 = p1 ? (IPackageDataAIWorldLocationHandle*)((char*)p1 - 8) : 0;
-            void* p2 = AllocFrom((void*)&Params, 2, arContext.rParams->PackageData);
+            void* p2 = AllocFrom((void*)&Parameters_ParametersA_pBuffer, 2, arContext.rParams->PackageData);
             IPackageDataAIWorldLocationHandle* loc2 = p2 ? (IPackageDataAIWorldLocationHandle*)((char*)p2 - 8) : 0;
             ractor->InitiateKeepAnEyeOnPackage(apTarget, loc1, loc2);
             result = true;
@@ -1089,18 +1089,18 @@ struct BGSProcedureDialogueActivateExecState_InitLoadGame_Sub {
 
 struct BGSProcedureDialogueActivateExecState_InitLoadGame_Obj {
     uint64_t unk00;
-    BGSProcedureDialogueActivateExecState_InitLoadGame_Sub* unk08;
-    BGSProcedureDialogueActivateExecState_InitLoadGame_Sub* unk10;
+    BGSProcedureDialogueActivateExecState_InitLoadGame_Sub* pObservationLoc;
+    BGSProcedureDialogueActivateExecState_InitLoadGame_Sub* pEndPursuitLoc;
 };
 
 extern "C" void BGSProcedureKeepAnEyeOnExecState_InitLoadGame(BGSProcedureDialogueActivateExecState_InitLoadGame_Obj* self, void* apLoadGameBuffer)
 {
-    BGSProcedureDialogueActivateExecState_InitLoadGame_Sub* a = self->unk08;
+    BGSProcedureDialogueActivateExecState_InitLoadGame_Sub* a = self->pObservationLoc;
     if (a != nullptr) {
         void** vt = *reinterpret_cast<void***>(a);
         reinterpret_cast<void(*)(BGSProcedureDialogueActivateExecState_InitLoadGame_Sub*)>(vt[0x1A])(a);
     }
-    BGSProcedureDialogueActivateExecState_InitLoadGame_Sub* b = self->unk10;
+    BGSProcedureDialogueActivateExecState_InitLoadGame_Sub* b = self->pEndPursuitLoc;
     if (b != nullptr) {
         void** vt = *reinterpret_cast<void***>(b);
         reinterpret_cast<void(*)(BGSProcedureDialogueActivateExecState_InitLoadGame_Sub*, void*)>(vt[0x1A])(b, apLoadGameBuffer);
@@ -1153,10 +1153,10 @@ struct Val {
     }
 };
 
-struct Entry {
-    const char* key;
-    Val* val;
-    Entry* next;
+struct BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr {
+    const char* Key;
+    Val* Value;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* pNext;
 };
 
 extern "C" {
@@ -1164,45 +1164,45 @@ extern "C" {
     void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, const char* key, uint32_t seed);
 }
 
-struct Table {
+struct BSTFactoryManager {
     uint8_t unk00[0x0c];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t sentinelIdx;
-    Entry* sentinel;
+    uint32_t Factories_uiSize;
+    uint32_t Factories_uiFree;
+    uint32_t Factories_uiLastFree;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTerminator;
     uint8_t unk20[0x1820 - 0x20];
-    Entry* entries;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTable;
 
-    Entry* Find(uint32_t h, const BSFixedString& key) {
-        Entry* res = 0;
-        if (entries) {
-            Entry* cur = &entries[h & (capacity - 1)];
-            if (cur && cur->next) {
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Find(uint32_t h, const BSFixedString& key) {
+        BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* res = 0;
+        if (Factories_pTable) {
+            BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* cur = &Factories_pTable[h & (Factories_uiSize - 1)];
+            if (cur && cur->pNext) {
                 do {
-                    if (cur->key == key.data) {
+                    if (cur->Key == key.data) {
                         res = cur;
                         break;
                     }
-                    cur = cur->next;
-                } while (cur && cur != sentinel);
+                    cur = cur->pNext;
+                } while (cur && cur != Factories_pTerminator);
             }
         }
         return res;
     }
 };
 
-extern "C" Table* BSTSingletonImplicit_QInstance_IProcedure();
+extern "C" BSTFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 
 // Looks up a named entry in the scatter table and destroys its bound object.
 // src: reasoned name
 void DestroyNamedEntry() {
-    Table* tbl = BSTSingletonImplicit_QInstance_IProcedure();
+    BSTFactoryManager* tbl = BSTSingletonImplicit_QInstance_IProcedure();
     const BSFixedString& k = BGSProcedureTyped_ProcedureTypeName_kProcedureKeepAnEyeOnParamTypes;
     uint32_t h;
     BSCRC32_GenerateCRC_uint64(&h, k.data, 0);
-    Entry* found = tbl->Find(h, k);
-    if (found && found->val) {
-        Obj* obj = found->val->GetObj();
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* found = tbl->Find(h, k);
+    if (found && found->Value) {
+        Obj* obj = found->Value->GetObj();
         if (obj) {
             obj->Destroy();
         }

@@ -24,31 +24,31 @@ public:
     void TESForm_InitializeData();
 
     unsigned char pad08[0x12];
-    unsigned char formType;
+    unsigned char cFormType;
     unsigned char pad1b[0x5];
-    float params[15];
+    float Data[15];
 };
 
 BGSGodRays* BGSGodRays::BGSGodRays_ctor()
 {
     TESForm_ctor();
     this->BGSGodRays::~BGSGodRays();
-    params[0] = 0.18f;
-    params[1] = 0.46f;
-    params[2] = 1.0f;
-    params[3] = 1.0f;
-    params[4] = 1.0f;
-    params[5] = 1.0f;
-    params[6] = 1.0f;
-    params[7] = 0.5f;
-    params[8] = 0.25f;
-    params[9] = 1.0f;
-    params[10] = 3.0f;
-    params[11] = 2.0f;
-    params[12] = 4.0f;
-    params[13] = 0.0f;
-    params[14] = 0.75f;
-    formType = 0x9d;
+    Data[0] = 0.18f;
+    Data[1] = 0.46f;
+    Data[2] = 1.0f;
+    Data[3] = 1.0f;
+    Data[4] = 1.0f;
+    Data[5] = 1.0f;
+    Data[6] = 1.0f;
+    Data[7] = 0.5f;
+    Data[8] = 0.25f;
+    Data[9] = 1.0f;
+    Data[10] = 3.0f;
+    Data[11] = 2.0f;
+    Data[12] = 4.0f;
+    Data[13] = 0.0f;
+    Data[14] = 0.75f;
+    cFormType = 0x9d;
     TESForm_InitializeData();
     return this;
 }
@@ -114,9 +114,9 @@ public:
     template <class T> bool GetChunkDataStructStream(T& data);
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -253,9 +253,9 @@ bool BGSGodRays::Load(TESFile* apFile)
             case CHUNK_EDID: {
                 FormTypeScope scope(0x62);
                 ScrapBuffer buffer;
-                buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+                buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
                 char* editorID = buffer.m_data;
-                apFile->GetChunkData(editorID, apFile->m_chunkSize);
+                apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
                 SetFormEditorID(editorID);
                 buffer.MemoryManager_AutoScrapBuffer_dtor();
                 scope.Restore();
@@ -299,64 +299,64 @@ struct BGSGodRays;
 struct BGSGodRays
 {
     uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
+    unsigned char Data[0x3c]; // +0x20
 };
 
 void BGSGodRays_GodRaysData_Clear(void*);
 
 void BGSGodRays_ClearData(BGSGodRays* apArg1)
 {
-    BGSGodRays_GodRaysData_Clear(&apArg1->m20);
+    BGSGodRays_GodRaysData_Clear(apArg1->Data);
 }
 }   // namespace ns_BGSGodRays_ClearData
 
 // @f4 0x140373c20  shared/tesforms/world/BGSGodRays.cpp:89
 namespace ns_BGSGodRays_GodRaysData_LoadFrom {
-struct RayColor {
-    float red, green, blue;
+struct NiColor {
+    float r, g, b;
 };
 
 struct GodRaysData {
-    RayColor colorAir, colorBack, colorFwd;
-    float intensity, scatterAir, scatterBack, scatterFwd, phaseBack, phaseFwd;
+    NiColor ColorAir, ColorBack, ColorFwd;
+    float Intensity, ScatterAir, ScatterBack, ScatterFwd, PhaseBack, PhaseFwd;
 };
 
-struct FormDataReader {
-    unsigned char* buffer;
-    unsigned size;
-    const unsigned char* cursor;
+struct BSStreamer_ScrapStreamer {
+    unsigned char* BufferA;
+    unsigned uiSize;
+    const unsigned char* pLoc;
 
     void Read(float& value) {
         unsigned char* bytes = reinterpret_cast<unsigned char*>(&value);
         for (unsigned i = 0; i < sizeof(value); ++i) {
-            bytes[i] = *cursor;
-            ++cursor;
+            bytes[i] = *pLoc;
+            ++pLoc;
         }
     }
 
 };
 
 // src: RTTI BGSGodRays and the DATA subrecord layout
-void ReadGodRaysData(GodRaysData* data, FormDataReader* arStreamer)
+void ReadGodRaysData(GodRaysData* data, BSStreamer_ScrapStreamer* arStreamer)
 {
-    arStreamer->Read(data->colorBack.red);
-    arStreamer->Read(data->colorBack.green);
-    arStreamer->Read(data->colorBack.blue);
-    arStreamer->Read(data->colorFwd.red);
-    arStreamer->Read(data->colorFwd.green);
-    arStreamer->Read(data->colorFwd.blue);
-    arStreamer->Read(data->intensity);
-    arStreamer->Read(data->scatterAir);
-    arStreamer->Read(data->scatterBack);
-    arStreamer->Read(data->scatterFwd);
-    arStreamer->Read(data->phaseBack);
-    if (arStreamer->size >= 56) {
-        arStreamer->Read(data->colorAir.red);
-        arStreamer->Read(data->colorAir.green);
-        arStreamer->Read(data->colorAir.blue);
+    arStreamer->Read(data->ColorBack.r);
+    arStreamer->Read(data->ColorBack.g);
+    arStreamer->Read(data->ColorBack.b);
+    arStreamer->Read(data->ColorFwd.r);
+    arStreamer->Read(data->ColorFwd.g);
+    arStreamer->Read(data->ColorFwd.b);
+    arStreamer->Read(data->Intensity);
+    arStreamer->Read(data->ScatterAir);
+    arStreamer->Read(data->ScatterBack);
+    arStreamer->Read(data->ScatterFwd);
+    arStreamer->Read(data->PhaseBack);
+    if (arStreamer->uiSize >= 56) {
+        arStreamer->Read(data->ColorAir.r);
+        arStreamer->Read(data->ColorAir.g);
+        arStreamer->Read(data->ColorAir.b);
     }
-    if (arStreamer->size >= 60)
-        arStreamer->Read(data->phaseFwd);
+    if (arStreamer->uiSize >= 60)
+        arStreamer->Read(data->PhaseFwd);
 }
 }   // namespace ns_BGSGodRays_GodRaysData_LoadFrom
 
@@ -603,13 +603,13 @@ ENUM_FORM_ID GetBGSGodRaysFactoryFormID(const IFormFactory*)
 
 // @f4 0x1403743f0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSGodRays_157_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSGodRays_157 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSGodRays_157_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSGodRays_157_GetFormName(ConcreteFormFactory_BGSGodRays_157* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSGodRays_157_GetFormName
 
@@ -627,13 +627,13 @@ OBJECT_CATEGORY_TYPE GetBGSGodRaysFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x140374410  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSGodRays_157_125_6_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSGodRays_157_125_6 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSGodRays_157_125_6_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSGodRays_157_125_6_GetObjectName(ConcreteObjectFormFactory_BGSGodRays_157_125_6* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSGodRays_157_125_6_GetObjectName
 

@@ -70,8 +70,8 @@ struct DDSHeaderInfo {
     unsigned int pad44;
     unsigned int Format;      // 0x48
     unsigned int pad4c;
-    DDSDescr Descr;           // 0x50
-    unsigned char flag;       // 0x6c
+    DDSDescr DDSFmt;           // 0x50
+    unsigned char OppositeEndian;       // 0x6c
     unsigned char pad6d[3];
 };
 
@@ -122,8 +122,8 @@ bool DDSFileImageSource::ReadHeader() {
     if (pFile->Read(buf, 0x78) != 0x78) return false;
     if (!Scaleform_Render_DDS_Image_ParseDDSHeader(&HeaderInfo, buf, 0)) return false;
     if (HeaderInfo.Format == 0x35) pFile->Seek(0x14, 1);
-    HeaderInfo.flag = 0;
-    Scaleform_Render_DDS_DDSDescr_CalcShifts(&HeaderInfo.Descr);
+    HeaderInfo.OppositeEndian = 0;
+    Scaleform_Render_DDS_DDSDescr_CalcShifts(&HeaderInfo.DDSFmt);
     if (Format == 0) Format = HeaderInfo.Format;
     Size = ImageSize(HeaderInfo.Width, HeaderInfo.Height);
     ModifyTime = pFile->LTell();

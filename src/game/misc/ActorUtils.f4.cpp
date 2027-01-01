@@ -57,26 +57,26 @@ template<class A, class B> struct BSTTuple {
 };
 template<class T, class Alloc, unsigned N> class BSTObjectArena : private Alloc {
 public:
-    struct Page { T entries[N]; Page* next; };
-    Page* head;
-    Page** next;
-    Page* tail;
-    Page* freePages;
-    T* endPos;
-    T* beginPos;
-    unsigned size;
-    BSTObjectArena() : head(0), next(&head), tail(0), freePages(0), endPos(0), beginPos(0), size(0) {}
+    struct Page { T cBuffer[N]; Page* pNext; };
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    unsigned Size;
+    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
     ~BSTObjectArena();
 };
 typedef BSTTuple<ActorValueInfo const&, float> SavedValue;
 typedef BSTObjectArena<SavedValue, BSTObjectArenaScrapAlloc, 32> SavedValues;
 
 struct CollectDamageType {
-    TESRace*& race;
-    TESClass*& actorClass;
-    TESActorBase*& actorBase;
-    SavedValues& saved;
-    Actor& actor;
+    TESRace*& pactorRace;
+    TESClass*& pactorClass;
+    TESActorBase*& pactorBase;
+    SavedValues& saveValuesA;
+    Actor& arActor;
 };
 extern int ActorUtils_lambda_3150f22a_operator_call(CollectDamageType*, BGSDamageType*);
 
@@ -157,16 +157,16 @@ void CalculateDamageTypeResistances(Actor& arActor) {
         it.advance();
     }
     Actor_ResetArmorRating(&arActor);
-    SavedValues::Page* page = saveValuesA.head;
-    SavedValue* saved = saveValuesA.beginPos;
-    SavedValue* pageEnd = page->entries + 32;
-    for (unsigned remaining = saveValuesA.size; remaining; ) {
+    SavedValues::Page* page = saveValuesA.pHead;
+    SavedValue* saved = saveValuesA.pCurrHeadPos;
+    SavedValue* pageEnd = page->cBuffer + 32;
+    for (unsigned remaining = saveValuesA.Size; remaining; ) {
         --remaining;
         arActor.ModBaseActorValue(saved->first, saved->second);
         if (++saved >= pageEnd) {
-            page = page->next;
+            page = page->pNext;
             if (page) {
-                saved = page->entries;
+                saved = page->cBuffer;
                 pageEnd = saved + 32;
             }
         }
@@ -234,9 +234,9 @@ class BGSInventoryList
 {
 public:
     char cEventSource[0x58];
-    BSTArray<BGSInventoryItem> data;
+    BSTArray<BGSInventoryItem> DataA;
     char cData[0x8];
-    mutable BSReadWriteLock rwLock;
+    mutable BSReadWriteLock RWLock;
 };
 
 // src: PC_PDB_2019 (Actor: pInventoryList at 0xf8)
@@ -270,8 +270,8 @@ void ActorUtils::ModifyEquippedItemActorValueProperties(Actor& arActor)
     const BGSInventoryList* pList = arActor.pInventoryList;
     if (pList)
     {
-        BSAutoReadLock kLock(pList->rwLock);
-        for (BSTArray<BGSInventoryItem>::const_iterator it = pList->data.begin(), itEnd = pList->data.end(); it != itEnd; ++it)
+        BSAutoReadLock kLock(pList->RWLock);
+        for (BSTArray<BGSInventoryItem>::const_iterator it = pList->DataA.begin(), itEnd = pList->DataA.end(); it != itEnd; ++it)
         {
             if ((*it).IsEquipped(0) && kLambda.ActorUtils_lambda_1d0727b0_operator_call(*it) != BSContainer::Continue)
                 break;
@@ -687,15 +687,15 @@ template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer()
     {
-        T* pOld = pObject;
+        T* pOld = pPtr;
         if (pOld && _InterlockedDecrement(reinterpret_cast<long*>(&pOld->uiRefCount)) == 0)
             delete pOld;
     }
 
-    T* pObject;
+    T* pPtr;
 };
 
 class Actor;
@@ -936,12 +936,12 @@ class Actor : public TESObjectREFR
 public:
     void CreateAndAssignInteraction(Actor& arTarget, BSTSmartPointer<RefrInteraction>& arspInteraction);
     // Whether the actor can be snapped into an interaction (flag 1 of the flags at 0x43c).
-    bool GetAllowInteraction() const { return (uiFlags43C >> 1) & 1; }
+    bool GetAllowInteraction() const { return (uiFlags >> 1) & 1; }
 
     char cActorData030[0x2d0];
     AIProcess* pCurrentProcess;   // 0x300
     char cActorData308[0x134];
-    unsigned int uiFlags43C;      // 0x43c
+    unsigned int uiFlags;      // 0x43c
 };
 
 // src: PC_PDB_2019 (AIProcess)
@@ -1136,7 +1136,7 @@ struct BGSInventoryItemArray;
 struct BGSInventoryList {
     char Unknown00[0x58];
     char kItems[0x20];             // +0x58  BSTArray<BGSInventoryItem>
-    BSReadWriteLock kLock;         // +0x78
+    BSReadWriteLock RWLock;         // +0x78
 };
 
 namespace {
@@ -1144,7 +1144,7 @@ namespace {
 
     // The visitor handed to the inventory's ForEach: it captures the collection.  Reasoned name.
     struct CollectResistances {
-        ResistanceCollection* pCollection;
+        ResistanceCollection* arFunctor;
     };
 }
 
@@ -1178,7 +1178,7 @@ namespace {
             BGSInventoryList* pList = apTarget->pInventoryList;
             if (pList) {
                 const CollectResistances kVisitor = { this };
-                BSAutoReadLock kLocker(&pList->kLock);
+                BSAutoReadLock kLocker(&pList->RWLock);
                 BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b7a29f16(pList->kItems, kVisitor);
             }
         }

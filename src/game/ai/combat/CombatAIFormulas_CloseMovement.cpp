@@ -63,7 +63,7 @@ namespace ns_CombatAIFormulas_CloseMovement_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -75,11 +75,11 @@ bool CombatAIFormulas_CloseMovement_lambda_4b841932_operator_call(void* context,
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -267,29 +267,29 @@ class CombatEquipment
 class CombatInventory
 {
 public:
-    CombatController* pController; // name inferred
-    BSTArray<NiPointer<CombatInventoryItem> > itemsByCategory[7]; // constructor initializes seven arrays
-    BSTArray<BGSObjectInstance> uiUnknownB0; // meaning unknown
-    BSTArray<TESForm*> uiUnknownC8; // meaning unknown
-    uint64_t uiUnknownE0; // meaning unknown
-    BSTHashMap<BGSObjectInstance, unsigned> uiUnknownE8; // meaning unknown
-    BSTArray<BGSObjectInstance> uiUnknown118; // meaning unknown
-    CombatEquipment uiUnknown130; // meaning unknown
-    CombatEquipment uiUnknown160; // meaning unknown
-    BSTArray<class TimedItem> uiUnknown190; // meaning unknown
-    AITimer uiUnknown1A8; // meaning unknown
-    float fUnknown1B0; // meaning unknown
-    float fUnknown1B4; // meaning unknown
-    float fUnknown1B8; // meaning unknown
-    float fUnknown1BC; // meaning unknown
-    float fUnknown1C0; // meaning unknown
-    float fUnknown1C4; // meaning unknown
-    float fUnknown1C8; // meaning unknown
-    float fUnknown1CC; // meaning unknown
-    float fUnknown1D0; // meaning unknown
-    float fUnknown1D4; // meaning unknown
-    float fUnknown1D8; // meaning unknown
-    float fUnknown1DC; // meaning unknown
+    CombatController* pCombatController; // name inferred
+    BSTArray<NiPointer<CombatInventoryItem> > InventoryArray[7]; // constructor initializes seven arrays
+    BSTArray<BGSObjectInstance> PrimaryItemArray; // meaning unknown
+    BSTArray<TESForm*> SecondaryItemArray; // meaning unknown
+    uint64_t pEquipSlotArray; // meaning unknown
+    BSTHashMap<BGSObjectInstance, unsigned> ItemDataMap; // meaning unknown
+    BSTArray<BGSObjectInstance> DefaultEquipmentArray; // meaning unknown
+    CombatEquipment DesiredEquipment; // meaning unknown
+    CombatEquipment CurrentEquipment; // meaning unknown
+    BSTArray<class TimedItem> EquippedItemArray; // meaning unknown
+    AITimer UpdateTimer; // meaning unknown
+    float fMaxRange; // meaning unknown
+    float fOptimalMinRange; // meaning unknown
+    float fOptimalMaxRange; // meaning unknown
+    float fActorExtents; // meaning unknown
+    float fActorCollisionExtents; // meaning unknown
+    float fEffectiveDistanceMin; // meaning unknown
+    float fEffectiveDistanceMax; // meaning unknown
+    float fMaximumOffensiveRange; // meaning unknown
+    float fMaximumOptimalOffensiveRange; // meaning unknown
+    float fMinimumRange; // meaning unknown
+    float fOptimalRangeMult; // meaning unknown
+    float fDetectionRange; // meaning unknown
 };
 
 class AITimeStamp
@@ -302,10 +302,10 @@ public:
 class CombatState
 {
 public:
-    uint64_t uiUnknown0;    // meaning unknown
+    uint64_t UnreachableTargetArray_pBuffer;    // meaning unknown
     uint64_t uiUnknown8;    // meaning unknown
     uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
+    uint64_t pCombatController;   // meaning unknown
     uint64_t uiUnknown20;   // meaning unknown
     uint64_t uiUnknown28;   // meaning unknown
     uint64_t uiUnknown30;   // meaning unknown
@@ -313,8 +313,8 @@ public:
     uint64_t uiUnknown40;   // meaning unknown
     uint64_t uiUnknown48;   // meaning unknown
     uint64_t uiUnknown50;   // meaning unknown
-    uint32_t uiUnknown58;   // meaning unknown
-    AITimeStamp kLastAttackedTimestamp;  // +5C (name from the local this function reads it into)
+    uint32_t fLastAttackTimeStamp;   // meaning unknown
+    AITimeStamp fLastAttackedTimeStamp;  // +5C (name from the local this function reads it into)
 };
 
 class CombatRange
@@ -380,11 +380,11 @@ void CombatAIFormulas::CalcAdvanceRanges(Actor* apActor, Actor* apTarget, Combat
     {
         float foptimalRange = 0.0f;
         if (apActor->pCombatController)
-            foptimalRange = apActor->pCombatController->pCombatInventory->fUnknown1B4;
+            foptimalRange = apActor->pCombatController->pCombatInventory->fOptimalMinRange;
 
         float ftargetAttackRange = CombatUtilities_CalculateAttackRange(apTarget, apActor);
         AITimeStamp flastAttackedTimestamp = apActor->pCombatController
-            ? apActor->pCombatController->pCombatState->kLastAttackedTimestamp
+            ? apActor->pCombatController->pCombatState->fLastAttackedTimeStamp
             : AITimeStamp(-FLT_MAX);
 
         if (ftargetAttackRange > arRange.fMinRange + foptimalRange
@@ -575,23 +575,23 @@ extern float fCombatFlankingDistanceMin_uValue_str;
 extern float fCombatFlankingVarianceMax_uValue_str;
 extern float fCombatFlankingVarianceMin_uValue_str;
 
-struct Settings
+struct TESCombatStyle
 {
     char pad00[0x84];
-    float first;            // 0x84
+    float CloseRangeData_fFlankDistanceMult;            // 0x84
     char pad88[0x1c];
-    float second;           // 0xa4
+    float CloseRangeData_fFlankVarianceMult;           // 0xa4
 };
 
-Settings* Actor_GetCombatStyle();
+TESCombatStyle* Actor_GetCombatStyle();
 float CombatAIFormulas_Interpolate(float a, float b, float c);
 float BSRandom_Float(float a, float b);
 
 float CombatAIFormulas_CalcFlankDistance()
 {
-    Settings* pcombatStyle = Actor_GetCombatStyle();
-    float a = CombatAIFormulas_Interpolate(pcombatStyle->first, fCombatFlankingDistanceMin_uValue_str, fCombatFlankingDistanceMax_uValue_str);
-    float fvariance = CombatAIFormulas_Interpolate(pcombatStyle->second, fCombatFlankingVarianceMin_uValue_str, fCombatFlankingVarianceMax_uValue_str);
+    TESCombatStyle* pcombatStyle = Actor_GetCombatStyle();
+    float a = CombatAIFormulas_Interpolate(pcombatStyle->CloseRangeData_fFlankDistanceMult, fCombatFlankingDistanceMin_uValue_str, fCombatFlankingDistanceMax_uValue_str);
+    float fvariance = CombatAIFormulas_Interpolate(pcombatStyle->CloseRangeData_fFlankVarianceMult, fCombatFlankingVarianceMin_uValue_str, fCombatFlankingVarianceMax_uValue_str);
     return (BSRandom_Float(-fvariance, fvariance) + 1.0f) * a;
 }
 }   // namespace ns_CombatAIFormulas_CalcFlankDistance
@@ -609,7 +609,7 @@ struct ValueSource {
 
 struct Target {
     void* unk00;
-    void* unk08;
+    void* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -623,34 +623,34 @@ struct Target {
 };
 
 struct Context {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
-    void* unk70;
-    void* unk78;
-    void* unk80;
-    void* unk88;
-    void* unk90;
-    void* unk98;
-    void* unkA0;
-    void* unkA8;
-    void* unkB0;
-    void* unkB8;
-    void* unkC0;
-    void* unkC8;
-    void* unkD0;
-    void* current;
+    void* pABSORB_CHANCE;
+    void* pACTION_POINTS;
+    void* pAGGRESSION;
+    void* pAGILITY;
+    void* pAIM_STABILITY;
+    void* pALCHEMY;
+    void* pANIMATION_MULT;
+    void* pARMOR_PERKS;
+    void* pASSISTANCE;
+    void* pATTACK_DAMAGE_MULT;
+    void* pBLINDNESS;
+    void* pBLOCK;
+    void* pBLOODY_MESS;
+    void* pBOW_SPEED_BONUS;
+    void* pBOW_STAGGER_BONUS;
+    void* pBRAIN_CONDITION;
+    void* pCARRY_WEIGHT;
+    void* pCHARISMA;
+    void* pCOMBAT_HEALTH_REGEN_MULT;
+    void* pCONFIDENCE;
+    void* pCRITICAL_CHANCE;
+    void* pDAMAGE_RESISTANCE;
+    void* pDEAFNESS;
+    void* pENCHANTING;
+    void* pENDURANCE;
+    void* pENDURANCE_CONDITION;
+    void* pEXPERIENCE;
+    void* pHEALTH;
 };
 
 struct Scaler {
@@ -665,7 +665,7 @@ float Scaler::CombatAIFormulas_CalcDistractChance(Target* target)
 {
     float scale = Actor_GetDamagePerSecond(this, target);
     Context* ctx = BSTSingletonImplicit_ActorValue_QInstance();
-    float value = target->source.GetValue(ctx->current);
+    float value = target->source.GetValue(ctx->pHEALTH);
     return MapRangeClamped(value / scale, fCombatFlankingDistractTargetLifeTimeMin_uValue_str, fCombatFlankingDistractTargetLifeTimeMax_uValue_str, fCombatFlankingDistractChanceMin_uValue_str, fCombatFlankingDistractChanceMax_uValue_str);
 }
 

@@ -25,7 +25,7 @@ public:
   virtual int Seek(unsigned __int64, int) const = 0;
   virtual int Read(unsigned __int64, unsigned char *) const = 0;
   virtual int Write(unsigned __int64, const unsigned char *) = 0;
-  unsigned references;
+  unsigned uiRefCount;
 
   BSStorageDefs::StreamBuffer *upStreamBuffer;
   bool UseStreamBuffer;

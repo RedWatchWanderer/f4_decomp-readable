@@ -197,19 +197,19 @@ extern "C" bool CombatCoverSegment_CheckOverlap(const CombatCoverSegment* self, 
 // @f4 0x141003c30  game/ai/combat/CombatCoverMap.cpp:70
 struct FloatRange
 {
-    uint8_t m_auGap00[8];
-    float m_fMin;  // 0x08
-    float m_fMax;  // 0x0c
+    uint8_t pCoverLocation[8];
+    float fStart;  // 0x08
+    float fEnd;  // 0x0c
 };
 
 float CombatCoverSegment_CalculateDistance(FloatRange* self, float afOffset)
 {
-    if (afOffset > self->m_fMax)
-        return afOffset - self->m_fMax;
-    if (!(afOffset >= self->m_fMin))
-        return self->m_fMin - afOffset;
+    if (afOffset > self->fEnd)
+        return afOffset - self->fEnd;
+    if (!(afOffset >= self->fStart))
+        return self->fStart - afOffset;
     return 0.0f;
-    return self->m_fMin - afOffset;
+    return self->fStart - afOffset;
 }
 
 // @f4 0x141003c60  game/ai/combat/CombatCoverMap.cpp:85
@@ -319,13 +319,13 @@ public:
 
 class CombatCoverEdgeSegment {
 public:
-    int eType;
+    int eCoverType;
     short sIndex;
-    short sFlags;
-    float fStart[2];
+    short Flags;
+    float fOffsetArray[2];
     float fMinOffset;
     float fMaxOffset;
-    bool IsFlagSet(int iBit) const { return ((static_cast<unsigned int>(sFlags) >> iBit) & 1) != 0; }
+    bool IsFlagSet(int iBit) const { return ((static_cast<unsigned int>(Flags) >> iBit) & 1) != 0; }
 };
 
 
@@ -386,7 +386,7 @@ CombatCoverLocation* CombatCoverReservation::ReserveCover(const CombatCoverEdgeS
     const CombatCoverSearchData& searchData = apCoverSearch->SearchData;
     float fWidth;
     if (arCoverEdgeSegment.IsFlagSet(2))
-        fWidth = arCoverEdgeSegment.fStart[1] - arCoverEdgeSegment.fStart[0];
+        fWidth = arCoverEdgeSegment.fOffsetArray[1] - arCoverEdgeSegment.fOffsetArray[0];
     else
         fWidth = searchData.fActorRadius * 2.0f;
     float fReservationWidth = CombatCoverUtilities::CalculateReservationWidth(fWidth);
@@ -495,7 +495,7 @@ struct CombatCoverLocation;
 
 struct CombatCoverEdge {
     uint8_t pad00[72];
-    float fMaxOffset;
+    float fLength;
     uint8_t pad4C[12];
 };
 
@@ -516,7 +516,7 @@ void CombatCoverReservation::CombatCoverReservation_FindUnreservedSegment(float 
 
     if (!(afOffset > 0.0f)) {
         before = -1;
-    } else if (afOffset >= CoverEdge.fMaxOffset) {
+    } else if (afOffset >= CoverEdge.fLength) {
         after = count;
     } else {
         int found = -1;
@@ -638,26 +638,26 @@ public:
     BSTArrayIterator<T> begin()
     {
         T* first = 0;
-        if (uiSize) {
-            first = pData;
+        if (iSize) {
+            first = pBuffer;
         }
         return BSTArrayIterator<T>(first);
     }
     BSTArrayIterator<T> end()
     {
         T* last;
-        if (!uiSize) {
+        if (!iSize) {
             last = 0;
         } else {
-            last = pData + uiSize;
+            last = pBuffer + iSize;
         }
         return BSTArrayIterator<T>(last);
     }
 
-    T* pData;
-    uint32_t uiCapacity;
+    T* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad0c;
-    uint32_t uiSize;
+    uint32_t iSize;
 };
 
 class CombatCoverReservation {
@@ -711,9 +711,9 @@ struct RangeEntry
 struct RangeSet
 {
     uint8_t unk00[0x58];
-    RangeEntry* entries;
+    RangeEntry* SegmentArray_pBuffer;
     uint64_t unk60;
-    uint32_t count;
+    uint32_t SegmentArray_iSize;
 
     bool CombatCoverReservation_CheckOffset(float center, float width);
 };
@@ -721,10 +721,10 @@ struct RangeSet
 // Returns true when the span around center fits inside one unowned entry; an empty set accepts anything.
 bool RangeSet::CombatCoverReservation_CheckOffset(float center, float width)
 {
-    uint32_t count = this->count;
+    uint32_t count = this->SegmentArray_iSize;
     bool result = (count == 0);
     for (uint32_t i = 0; i < count; ++i) {
-        RangeEntry& entry = entries[i];
+        RangeEntry& entry = SegmentArray_pBuffer[i];
         if (entry.owner == 0 && entry.Fits(center, width))
             return true;
     }
@@ -753,8 +753,8 @@ template <> inline CombatCoverMap*& BSTSingletonSDM<CombatCoverMap>::Instance()
 }
 
 class BSReadWriteLock {
-    uint32_t writerThread;
-    volatile uint32_t lockState;
+    uint32_t uiWriterThread;
+    volatile uint32_t uiLock;
 
 public:
     BSReadWriteLock();
@@ -794,8 +794,8 @@ public:
 };
 
 class CombatCoverMap : public BSTSingletonSDM<CombatCoverMap> {
-    BSTHashMap<uint32_t, CombatCoverReservation*> reservations;
-    BSReadWriteLock lock;
+    BSTHashMap<uint32_t, CombatCoverReservation*> CoverMap;
+    BSReadWriteLock Lock;
 
 public:
     CombatCoverMap();
@@ -805,9 +805,9 @@ extern "C" const BSTScatterTableEntry<uint32_t, CombatCoverReservation*> BSTScat
 
 // src: PC_PDB_2019 0x141004e60
 CombatCoverMap::CombatCoverMap()
-    : reservations(&BSTScatterTableKernel_deadbeef_CombatCoverReservation), lock(BSReadWriteLock())
+    : CoverMap(&BSTScatterTableKernel_deadbeef_CombatCoverReservation), Lock(BSReadWriteLock())
 {
-    static_assert(offsetof(CombatCoverMap, lock) == 0x38, "cover map lock layout");
+    static_assert(offsetof(CombatCoverMap, Lock) == 0x38, "cover map lock layout");
 }
 }   // namespace ns_CombatCoverMap_ctor
 
@@ -950,7 +950,7 @@ __int64 __fastcall CombatCoverMap_lambda_df021635_operator_call(CombatCoverSegme
 struct TargetStruct
 {
     uint8_t unk00[0xac];
-    uint32_t flags;
+    uint32_t Flags;
 };
 
 extern "C" int32_t CombatCoverMap_lambda_37417139_operator_call(void* rcx, TargetStruct** arCoverSegment)
@@ -959,7 +959,7 @@ extern "C" int32_t CombatCoverMap_lambda_37417139_operator_call(void* rcx, Targe
 
     if (obj != nullptr)
     {
-        obj->flags |= 0x8000;
+        obj->Flags |= 0x8000;
     }
 
     return 1;
@@ -1001,7 +1001,7 @@ struct Object3;
 
 struct Object
 {
-    Object2* m0;
+    Object2* __this;
 };
 
 struct Object2
@@ -1013,35 +1013,35 @@ struct Object2
 struct Object3
 {
     uint8_t pad0[0x20];
-    void* m20;
+    void* pTable;
 };
 
-struct Object4
+struct CombatCoverReservation
 {
     uint8_t pad0[0x4c];
-    uint32_t m4c;
+    uint32_t CoverEdge_uiCoverKey;
 };
 
 extern "C" void BSCRC32_GenerateCRC_2(void*, int, int);
 extern "C" unsigned char BSTScatterTableKernel_SetAt_CombatCoverReservation_NoOpPreviousValueFunctor(Object3*, void*, uint32_t, void*, void*, void*);
 extern "C" void BSTScatterTableBase_Rehash_CombatCoverReservation(Object3*);
 
-int CombatCoverMap_lambda_96b28801_operator_call(Object* apArg1, Object4* apReservation)
+int CombatCoverMap_lambda_96b28801_operator_call(Object* apArg1, CombatCoverReservation* apReservation)
 {
-    uint32_t key = apReservation->m4c;
+    uint32_t key = apReservation->CoverEdge_uiCoverKey;
     uint32_t hash;
     char prev;
-    Object3* table = (Object3*)((uint8_t*)apArg1->m0 + 0x10);
+    Object3* table = (Object3*)((uint8_t*)apArg1->__this + 0x10);
 
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t hashValue = hash;
 
-    if (BSTScatterTableKernel_SetAt_CombatCoverReservation_NoOpPreviousValueFunctor(table, table->m20, hashValue, &key, &apReservation, &prev) == 0)
+    if (BSTScatterTableKernel_SetAt_CombatCoverReservation_NoOpPreviousValueFunctor(table, table->pTable, hashValue, &key, &apReservation, &prev) == 0)
     {
         do
         {
             BSTScatterTableBase_Rehash_CombatCoverReservation(table);
-        } while (BSTScatterTableKernel_SetAt_CombatCoverReservation_NoOpPreviousValueFunctor(table, table->m20, hashValue, &key, &apReservation, &prev) == 0);
+        } while (BSTScatterTableKernel_SetAt_CombatCoverReservation_NoOpPreviousValueFunctor(table, table->pTable, hashValue, &key, &apReservation, &prev) == 0);
     }
 
     return BSContainer::Continue;
@@ -1102,7 +1102,7 @@ namespace ns_CombatCoverMap_lambda_ba9d2494_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1114,11 +1114,11 @@ bool CombatCoverMap_lambda_ba9d2494_operator_call(void* context, Entry** aHandle
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1146,11 +1146,11 @@ bool CombatCoverMap_lambda_ba9d2494_helper_func_cdecl(ManagedObject* const& aHan
 
 // @f4 0x141005ec0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CombatCoverReservation {
-struct ScatterTableEntry
+struct BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr
 {
-    uint32_t key;
-    uint64_t value;
-    ScatterTableEntry* next;
+    uint32_t Key;
+    uint64_t Value;
+    BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* pNext;
 };
 
 struct ScatterTable
@@ -1159,34 +1159,34 @@ struct ScatterTable
     uint32_t capacity;
     uint32_t free;
     uint32_t good;
-    ScatterTableEntry* sentinel;
+    BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* sentinel;
 };
 
 // src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain and unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey)
+bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* apTable, uint32_t auiHashValue, const uint32_t* arKey)
 {
     bool removed = false;
     if (apTable) {
-        ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry* previous = 0;
+        BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* entry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (entry->pNext) {
+            BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* previous = 0;
             do {
-                if (entry->key == *arKey) {
+                if (entry->Key == *arKey) {
                     removed = true;
-                    ScatterTableEntry* next = entry->next;
+                    BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* next = entry->pNext;
                     if (next == table->sentinel) {
                         if (previous)
-                            previous->next = table->sentinel;
-                        entry->next = 0;
+                            previous->pNext = table->sentinel;
+                        entry->pNext = 0;
                     } else {
-                        entry->next = 0;
+                        entry->pNext = 0;
                         memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
+                        next->pNext = 0;
                     }
                     ++table->free;
                 } else {
                     previous = entry;
-                    entry = entry->next;
+                    entry = entry->pNext;
                 }
             } while (!removed && entry != table->sentinel);
         }
@@ -1205,22 +1205,22 @@ public:
     uint32_t CombatCoverMap_lambda_96b28801_operator_call(Item* item);
 };
 
-class ItemArray
+class BSTArray_CombatCoverReservation_ptr_BSScrapArrayAllocator
 {
 public:
-    bool empty() const { return count == 0; }
-    Item** begin() const { return empty() ? 0 : data; }
-    Item** end() const { return empty() ? 0 : data + count; }
+    bool empty() const { return iSize == 0; }
+    Item** begin() const { return empty() ? 0 : pBuffer; }
+    Item** end() const { return empty() ? 0 : pBuffer + iSize; }
 
     uint32_t BSTArray_ForEach_CombatCoverReservation(ItemVisitor* visitor);
 
     uint8_t unknown000[0x8];
-    Item** data;
+    Item** pBuffer;
     uint8_t unknown010[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
-uint32_t ItemArray::BSTArray_ForEach_CombatCoverReservation(ItemVisitor* functor)
+uint32_t BSTArray_CombatCoverReservation_ptr_BSScrapArrayAllocator::BSTArray_ForEach_CombatCoverReservation(ItemVisitor* functor)
 {
     uint32_t result = 1;
     for (Item* item : *this)
@@ -1238,14 +1238,14 @@ namespace ns_BSTArray_ForEach_CombatCoverSegment {
 class CombatCoverLocation;
 struct CombatCoverSegment
 {
-    CombatCoverLocation* pInner;
+    CombatCoverLocation* pCoverLocation;
     uint64_t unknown08;
 };
 
 struct InnerRecord
 {
-    uint64_t f0;
-    uint16_t f8;
+    uint64_t CoverEdge_hEdge_pNavMeshInfo;
+    uint16_t CoverEdge_hEdge_usTriangle;
     uint8_t pad[6];
     uint32_t f10[16];
     uint16_t f50;
@@ -1265,29 +1265,29 @@ struct MorphFunctor
 
 static int CombatCoverMap_lambda_df021635_operator_call(const void* functor, CombatCoverSegment* segment, ...)
 {
-    InnerData* dst = (InnerData*)segment->pInner;
+    InnerData* dst = (InnerData*)segment->pCoverLocation;
     if (!dst)
         return 1;
     dst->rec = ((const MorphFunctor*)functor)->pSrc[0];
     return 1;
 }
 
-struct CoverArray
+struct BSTArray_CombatCoverSegment
 {
-    CombatCoverSegment* data;
-    uint32_t capacity;
+    CombatCoverSegment* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad;
-    uint32_t size;
+    uint32_t iSize;
 };
 
-int BSTArray_ForEach_CombatCoverSegment(CoverArray* arr, const void* functor)
+int BSTArray_ForEach_CombatCoverSegment(BSTArray_CombatCoverSegment* arr, const void* functor)
 {
     CombatCoverSegment* end = nullptr;
     CombatCoverSegment* current = nullptr;
-    if (arr->size)
-        current = arr->data;
-    if (arr->size)
-        end = arr->data + arr->size;
+    if (arr->iSize)
+        current = arr->pBuffer;
+    if (arr->iSize)
+        end = arr->pBuffer + arr->iSize;
     int result = 1;
     for (; current != end; ++current)
     {
@@ -1301,44 +1301,44 @@ int BSTArray_ForEach_CombatCoverSegment(CoverArray* arr, const void* functor)
 
 // @f4 0x141006170  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_CombatCoverMap {
-struct TableEntry
+struct BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr
 {
-	uint32_t key;
-	void* value;
-	TableEntry* next;
+	uint32_t Key;
+	void* Value;
+	BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* pNext;
 };
 
-struct TableHeader
+struct BSTScatterTableKernel
 {
 	uint32_t unk00;
-	uint32_t capacity;
+	uint32_t uiSize;
 	uint64_t unk08;
-	TableEntry* sentinel;
+	BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* pTerminator;
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_CombatCoverMap(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
+bool BSTScatterTableKernel_GetAt_CombatCoverMap(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
 {
-	TableEntry* found = NULL;
+	BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* found = NULL;
 	if (apTable)
 	{
-		TableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-		if (entry && entry->next)
+		BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* entry = &apTable[auiHashValue & (table->uiSize - 1)];
+		if (entry && entry->pNext)
 		{
 			do
 			{
-				if (entry->key == *aKey)
+				if (entry->Key == *aKey)
 				{
 					found = entry;
 					break;
 				}
-				entry = entry->next;
-			} while (entry && entry != table->sentinel);
+				entry = entry->pNext;
+			} while (entry && entry != table->pTerminator);
 		}
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*aValue = found->value;
+		*aValue = found->Value;
 	return ok;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_CombatCoverMap
@@ -1385,75 +1385,75 @@ void BSTScatterTableBase_KillTable_uint_CombatCoverReservation(PoolOwner* owner,
 
 // @f4 0x1410063d0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_CombatCoverReservation_NoOpPreviousValueFunctor {
-struct HashEntry
+struct BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr
 {
-    uint32_t key;
-    uintptr_t value;
-    HashEntry* next;
+    uint32_t Key;
+    uintptr_t Value;
+    BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* pTerminator;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_CombatCoverReservation(HashTable* table, HashEntry* entries);
+extern BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* BSTScatterTableKernel_GetNewEntry_CombatCoverReservation(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
-inline void Fill(HashEntry* entry, HashEntry* next, const uint32_t* key, const uintptr_t* value)
+inline void Fill(BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* entry, BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* next, const uint32_t* key, const uintptr_t* value)
 {
-    entry->key = *key;
-    entry->value = *value;
-    entry->next = next;
+    entry->Key = *key;
+    entry->Value = *value;
+    entry->pNext = next;
 }
 
-inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
+inline BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* start, const uint32_t* key)
 {
-    HashEntry* entry = start;
+    BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* entry = start;
     do {
-        if (entry->key == *key) {
+        if (entry->Key == *key) {
             return entry;
         }
-        entry = entry->next;
-    } while (entry != table->chainEnd);
+        entry = entry->pNext;
+    } while (entry != table->pTerminator);
     return 0;
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_CombatCoverReservation_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_CombatCoverReservation_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            Fill(phead, table->chainEnd, aKey, aValue);
-            --table->freeCount;
+        BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+        if (!phead->pNext) {
+            Fill(phead, table->pTerminator, aKey, aValue);
+            --table->uiFree;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, phead, aKey);
+            BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* found = Find(table, phead, aKey);
             if (found) {
-                found->value = *aValue;
+                found->Value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_CombatCoverReservation(table, entries);
+                BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* pentry = BSTScatterTableKernel_GetNewEntry_CombatCoverReservation(table, entries);
                 if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-                    HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
+                    BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == home) {
-                        Fill(pentry, phead->next, aKey, aValue);
-                        phead->next = pentry;
+                        Fill(pentry, phead->pNext, aKey, aValue);
+                        phead->pNext = pentry;
                     } else {
-                        while (home->next != phead) {
-                            home = home->next;
+                        while (home->pNext != phead) {
+                            home = home->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->next = pentry;
-                        Fill(phead, table->chainEnd, aKey, aValue);
+                        home->pNext = pentry;
+                        Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -1470,22 +1470,22 @@ struct Key {
     uint32_t value;
 };
 
-struct Object {
+struct BSTScatterTableBase {
     char field_00[0x20];
-    void* field_20;
+    void* pTable;
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_CombatCoverReservation_NoOpPreviousValueFunctor(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_CombatCoverReservation(Object* object);
+bool BSTScatterTableKernel_SetAt_CombatCoverReservation_NoOpPreviousValueFunctor(BSTScatterTableBase* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_CombatCoverReservation(BSTScatterTableBase* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_uint_CombatCoverReservation_BSTScatterTableKernel(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_uint_CombatCoverReservation_BSTScatterTableKernel(BSTScatterTableBase* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
     BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_CombatCoverReservation_NoOpPreviousValueFunctor(object, object->field_20, value, aKey, aValue, arPreviousValue))
+    while (!BSTScatterTableKernel_SetAt_CombatCoverReservation_NoOpPreviousValueFunctor(object, object->pTable, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_CombatCoverReservation(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_CombatCoverReservation_BSTScatterTableKernel
@@ -1509,17 +1509,17 @@ namespace ns_BSTArray_CombatCoverReservation_BSScrapArrayAllocator_ctor {
 // Zeroes the three plain fields and constructs the embedded array.
 // src: reasoned name (list constructor)
 
-struct PointerListB {
-    void* unk00;                      // 0x00
+struct BSTArray_CombatCoverReservation_ptr_BSScrapArrayAllocator {
+    void* pScrapHeap;                      // 0x00
     BSTArrayHeapAllocator allocator;  // 0x08 data, 0x10 capacity
     BSTArrayBase base;                // 0x18 size
 };
 
 void* BSTArrayBase_ctor(BSTArrayBase* base);
 
-PointerListB* BSTArray_CombatCoverReservation_BSScrapArrayAllocator_ctor(PointerListB* self)
+BSTArray_CombatCoverReservation_ptr_BSScrapArrayAllocator* BSTArray_CombatCoverReservation_BSScrapArrayAllocator_ctor(BSTArray_CombatCoverReservation_ptr_BSScrapArrayAllocator* self)
 {
-    self->unk00 = 0;
+    self->pScrapHeap = 0;
     self->allocator.data = 0;
     self->allocator.capacity = 0;
     BSTArrayBase_ctor(&self->base);
@@ -1543,23 +1543,23 @@ Obj* BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x1410068e0
 namespace ns_BSScrapArray_CombatCoverReservation_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSScrapArray_CombatCoverReservation_ptr {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSScrapArray_CombatCoverReservation_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSScrapArray_CombatCoverReservation_ptr* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSScrapArray_CombatCoverReservation_dtor()
+void BSScrapArray_CombatCoverReservation_ptr::BSScrapArray_CombatCoverReservation_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -1569,23 +1569,23 @@ void AllocatorArray::BSScrapArray_CombatCoverReservation_dtor()
 
 // @f4 0x141006910  bscore/BSTArray.inl:155
 namespace ns_BSTArray_CombatCoverReservation_BSScrapArrayAllocator_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_CombatCoverReservation_ptr_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_CombatCoverReservation_BSScrapArrayAllocator_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_CombatCoverReservation_ptr_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_CombatCoverReservation_BSScrapArrayAllocator_dtor()
+void BSTArray_CombatCoverReservation_ptr_BSScrapArrayAllocator::BSTArray_CombatCoverReservation_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -1762,7 +1762,7 @@ struct ElementArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct Record {
     void operator delete(void* block) { MemoryManager_Deallocate(GetMemoryManager(), block, false); }
 
-    uint64_t unk00;
+    uint64_t CoverEdge_hEdge_pNavMeshInfo;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -1773,7 +1773,7 @@ struct Record {
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    ElementArray elements;
+    ElementArray SegmentArray;
 };
 
 // Deletes the record, when there is one. Always returns 1 so the walk goes on.
@@ -1795,15 +1795,15 @@ extern int MemoryManager_Instance_cbuffer;
 // Stand-in for the object this function initializes; the only field touched is the
 // 64-bit handle at offset 0x10, which is cleared on entry.
 struct TrackedObject {
-    int unk00;
+    int Key;
     int unk04;
-    void* unk08;
-    uint64_t handle10;
+    void* Value;
+    uint64_t pNext;
 };
 
 TrackedObject* BSTScatterTableEntry_scalar_deleting_dtor_CombatCoverReservation(TrackedObject* self, unsigned char flags)
 {
-    self->handle10 = 0;
+    self->pNext = 0;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2056,25 +2056,25 @@ void* BSTScatterTableHeapAllocator_Allocate_CombatCoverReservation(ArrayAllocato
 
 // @f4 0x141007150  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_128_Clear {
-struct SmallArray {
+struct BSTArray_float_BSTSmallArrayHeapAllocator_128 {
     uint32_t capacity;    // 0x00: high bit = inline storage
     uint32_t pad04;
     void* heap;           // 0x08
     char pad10[0x88 - 0x10];
-    uint32_t size;        // 0x88
+    uint32_t iSize;        // 0x88
 
     void* GetData() { return (capacity & 0x80000000) ? (void*)&heap : heap; }
     void BSTArray_float_BSTSmallArrayHeapAllocator_128_Clear(bool clear);
 };
 
-void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallArray* self, bool clear);
+void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTArray_float_BSTSmallArrayHeapAllocator_128* self, bool clear);
 
-void SmallArray::BSTArray_float_BSTSmallArrayHeapAllocator_128_Clear(bool abFreeMemory)
+void BSTArray_float_BSTSmallArrayHeapAllocator_128::BSTArray_float_BSTSmallArrayHeapAllocator_128_Clear(bool abFreeMemory)
 {
     if (GetData()) {
         if (abFreeMemory)
             BSTSmallArrayHeapAllocatorCore_Deallocate(this, abFreeMemory);
-        size = 0;
+        iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_128_Clear
@@ -2147,35 +2147,35 @@ void BSTScatterTableHeapAllocator_Deallocate_CombatCoverReservation(void*, void*
 
 // @f4 0x141007310  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_CombatCoverMap_2 {
-struct TableEntry {
-    uint32_t key;
+struct BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr {
+    uint32_t Key;
     uint32_t pad04;
-    uint64_t value;
-    TableEntry* next;
+    uint64_t Value;
+    BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* pNext;
 };
 
-struct HashTable {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    TableEntry* sentinel;
+    BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* pTerminator;
 
-    TableEntry* BSTScatterTableKernel_GetAt_CombatCoverMap_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
+    BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* BSTScatterTableKernel_GetAt_CombatCoverMap_2(BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_CombatCoverMap_2(TableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    TableEntry* res = 0;
+BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_CombatCoverMap_2(BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
+    BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* res = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
-        if (entry && entry->next) {
+        BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* entry = &apTable[aHashValue & (uiSize - 1)];
+        if (entry && entry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->key == k) {
+                if (entry->Key == k) {
                     res = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -2186,25 +2186,25 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_CombatCoverMap_2(TableEntry* 
 namespace ns_BSTScatterTableBase_GetAtImpl_CombatCoverReservation {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
 
-struct HashMap
+struct BSTScatterTableBase
 {
     uint32_t unk00;
-    uint32_t capacity;
-    uint32_t unk08;
-    uint32_t unk0C;
-    HashMapEntry* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    HashMapEntry* pTerminator;
     uint64_t unk18;
-    HashMapEntry* entries;
+    HashMapEntry* pTable;
 };
 
-bool BSTScatterTableBase_GetAtImpl_CombatCoverReservation(const HashMap* a_map, const uint32_t& aKey, void*& aValue)
+bool BSTScatterTableBase_GetAtImpl_CombatCoverReservation(const BSTScatterTableBase* a_map, const uint32_t& aKey, void*& aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, aKey, 0);
 
     const HashMapEntry* found = 0;
-    if (a_map->entries) {
-        const HashMapEntry* entry = &a_map->entries[hash & (a_map->capacity - 1)];
+    if (a_map->pTable) {
+        const HashMapEntry* entry = &a_map->pTable[hash & (a_map->uiSize - 1)];
         if (entry && entry->next) {
             do {
                 if (entry->key == aKey) {
@@ -2212,7 +2212,7 @@ bool BSTScatterTableBase_GetAtImpl_CombatCoverReservation(const HashMap* a_map, 
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != a_map->sentinel);
+            } while (entry && entry != a_map->pTerminator);
         }
     }
 
@@ -2227,17 +2227,17 @@ bool BSTScatterTableBase_GetAtImpl_CombatCoverReservation(const HashMap* a_map, 
 // @f4 0x141007440  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<uint, CombatCoverReservation*>: one slot of the hash table.
 struct UintCombatCoverReservationEntry {
-    uint32_t key;
-    void* value;
-    UintCombatCoverReservationEntry* next;
+    uint32_t Key;
+    void* Value;
+    UintCombatCoverReservationEntry* pNext;
 };
 
 // BSTScatterTableKernel for keys uint and values CombatCoverReservation*: the counts of a hash table.
 struct UintCombatCoverReservationEntryKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
     UintCombatCoverReservationEntry* GetNewEntry(UintCombatCoverReservationEntry* apTable);
@@ -2247,15 +2247,15 @@ struct UintCombatCoverReservationEntryKernel {
 UintCombatCoverReservationEntry* UintCombatCoverReservationEntryKernel::GetNewEntry(UintCombatCoverReservationEntry* apTable)
 {
     UintCombatCoverReservationEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -2385,7 +2385,7 @@ struct ScaledValueObject
 	void* unk00;
 	void* unk08;
 	void* unk10;
-	float m_value;  // 18
+	float fActorRadius;  // 18
 
 	float CombatCoverSearchData_QActorWidth() const;
 };
@@ -2393,7 +2393,7 @@ struct ScaledValueObject
 // Returns twice the value at +0x18.
 float ScaledValueObject::CombatCoverSearchData_QActorWidth() const
 {
-	return m_value * 2.0f;
+	return fActorRadius * 2.0f;
 }
 
 // @f4 0x141007690  game/ai/combat/CombatCoverMap.h:62
@@ -2432,13 +2432,13 @@ struct UnknownRecord
 {
     int unk00;
     int unk04;
-    int unk08;
+    int m_uiRefCount;
     int unk0c;
     int unk10;
     int unk14;
     int unk18;
     int unk1c;
-    int unk20;
+    int CoverEdge_hEdge_iEdgeIndex;
     int unk24;
     int unk28;
     int unk2c;
@@ -2446,18 +2446,18 @@ struct UnknownRecord
     int unk34;
     int unk38;
     int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-    int unk50;
-    int unk54;
-    int unk58;
-    int unk5c;
+    int CoverEdge_Normal_x;
+    int CoverEdge_Normal_y;
+    int CoverEdge_Normal_z;
+    int CoverEdge_EdgeVector_x;
+    int CoverEdge_EdgeVector_y;
+    int CoverEdge_EdgeVector_z;
+    int CoverEdge_fLength;
+    int CoverEdge_uiCoverKey;
 };
 int CombatCoverLocation_QCoverKey(const UnknownRecord* record)
 {
-    return record->unk5c;
+    return record->CoverEdge_uiCoverKey;
 }
 
 // @f4 0x1410076c0  game/ai/combat/CombatCoverMap.h:43
@@ -2469,7 +2469,7 @@ __int64 CombatCoverSegment_QCoverLocation(const __int64* value)
 // @f4 0x1410076d0  game/ai/combat/CombatCoverUtilities.h:502
 namespace ns_CombatCoverLocation_QCoverOffset {
 struct CombatCoverLocation {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8;
+    void* f000; void* f008; void* CoverEdge_hEdge_pNavMeshInfo; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8;
     float fCoverOffset;
     float QCoverOffset();
 };
@@ -2484,7 +2484,7 @@ float CombatCoverLocation::QCoverOffset()
 // @f4 0x1410076e0  game/ai/combat/CombatCoverUtilities.h:415
 namespace ns_CombatCoverSearch_QCurrentCoverOffset {
 struct CombatCoverSearch {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160;
+    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* SearchData_SecondaryThreatArray_pBuffer; void* f070; void* f078; void* SearchData_spAimController; void* CoverEdgeArray_pBuffer; void* f090; void* f098; void* CoverEdgeSegmentArray_pBuffer; void* f0a8; void* f0b0; void* CoverEdgeLocationArray_pBuffer; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* CoverKeySet_pTerminator; void* f0f0; void* CoverKeySet_pTable; void* f100; void* f108; void* f110; void* CoverLocationKeySet_pTerminator; void* f120; void* CoverLocationKeySet_pTable; void* pCoverSearchResult; void* pRequest; void* spSearchArea; void* f148; void* f150; void* f158; void* f160;
     float fCurrentCoverOffset;
     float QCurrentCoverOffset();
 };
@@ -2507,12 +2507,12 @@ struct CombatCoverEdge {
     uint64_t unk28;
     uint64_t unk30;
     uint32_t Normal_z;
-    uint8_t unk3C;
+    unsigned char EdgeVector[0xc];
     void* QEdgeVector();
 };
 
 void* CombatCoverEdge::QEdgeVector() {
-    return &unk3C;
+    return EdgeVector;
 }
 }   // namespace ns_CombatCoverEdge_QEdgeVector
 
@@ -2522,13 +2522,13 @@ struct FloatHolder
 {
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t unk08;
-    float value;
+    uint32_t fStart;
+    float fEnd;
 };
 
 float CombatCoverSegment_QEnd(FloatHolder* self)
 {
-    return self->value;
+    return self->fEnd;
 }
 
 // @f4 0x141007710  game/ai/combat/CombatCoverUtilities.h:108
@@ -2592,7 +2592,7 @@ int CombatCoverData_QLeftEdgeOpen(void* self) {
 // The object whose float at 0x48 is read.
 struct WideFloatHolder
 {
-    uint64_t unk00;
+    uint64_t hEdge_pNavMeshInfo;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -2601,12 +2601,12 @@ struct WideFloatHolder
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    float value;
+    float fLength;
 };
 
 float CombatCoverEdge_QLength(WideFloatHolder* self)
 {
-    return self->value;
+    return self->fLength;
 }
 
 // @f4 0x141007780  game/ai/combat/CombatCoverUtilities.h:216
@@ -2630,9 +2630,9 @@ float FloatInterval::CombatCoverEdgeSegment_QLength() const
 // An object with a signed 16-bit flag word at +0x6 (its earlier fields are not known here).
 struct ShortFlagObject
 {
-	int unk00;
+	int eCoverType;
 	short unk04;
-	short m_flags;  // 06
+	short Flags;  // 06
 
 	unsigned int CombatCoverData_QNarrowCover() const;
 };
@@ -2640,7 +2640,7 @@ struct ShortFlagObject
 // Bit 2 of the flag word, as 0 or 1.
 unsigned int ShortFlagObject::CombatCoverData_QNarrowCover() const
 {
-	return (m_flags & 4u) >> 2;
+	return (Flags & 4u) >> 2;
 }
 
 // @f4 0x1410077a0  game/ai/combat/CombatCoverUtilities.h:213
@@ -2658,29 +2658,29 @@ float CombatCoverEdgeSegment::QOffset(unsigned int auiDirection)
 
 // @f4 0x1410077b0  game/ai/combat/CombatCoverUtilities.h:115
 namespace ns_CombatCoverData_QRightEdgeOpen {
-struct Record
+struct CombatCoverData
 {
-    unsigned int field00;
+    unsigned int eCoverType;
     unsigned short field04;
-    short flags;
+    short Flags;
 };
 
 // src: reasoned - extracts bit one from the signed 16-bit flag field.
-int GetShortSecondFlag(const Record* record)
+int GetShortSecondFlag(const CombatCoverData* record)
 {
-    return (static_cast<unsigned int>(record->flags) & 2u) >> 1;
+    return (static_cast<unsigned int>(record->Flags) & 2u) >> 1;
 }
 }   // namespace ns_CombatCoverData_QRightEdgeOpen
 
 // @f4 0x1410077c0  game/ai/combat/CombatCoverMap.h:45
 struct C {
-    long long unk00;
-    float unk08;
+    long long pCoverLocation;
+    float fStart;
 };
 
 float CombatCoverSegment_QStart(C* self)
 {
-    return self->unk08;
+    return self->fStart;
 }
 
 // @f4 0x1410077d0  bscore/BSTScatterTable.h:163
@@ -2703,11 +2703,11 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Co
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_CombatCoverReservation {
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_CombatCoverReservation(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_CombatCoverReservation
 
@@ -2715,11 +2715,11 @@ void* BSTScatterTableDefaultKVStorage_QValue_CombatCoverReservation(UnkObject* s
 namespace ns_BSTScatterTableEntry_QValue_CombatCoverReservation {
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_CombatCoverReservation(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_CombatCoverReservation
 
@@ -2919,8 +2919,8 @@ class ScatterTable
 public:
     struct Entry
     {
-        uint32_t key;
-        uint64_t value;
+        uint32_t Key;
+        uint64_t Value;
         Entry* next;
     };
 
@@ -2935,12 +2935,12 @@ public:
     Iterator BSTScatterTableBase_RemoveAtImpl_CombatCoverReservation(Iterator position);
 
     unsigned char unknown000[4];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeIndex;
-    Entry* sentinel;  // ends every chain
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    Entry* pTerminator;  // ends every chain
     unsigned char unknown018[8];
-    Entry* entries;
+    Entry* pTable;
 };
 
 ScatterTable::Iterator ScatterTable::BSTScatterTableBase_RemoveAtImpl_CombatCoverReservation(Iterator aWhere)
@@ -2951,14 +2951,14 @@ ScatterTable::Iterator ScatterTable::BSTScatterTableBase_RemoveAtImpl_CombatCove
         if (entry->next)
         {
             Entry* freed;
-            if (entry->next == sentinel)
+            if (entry->next == pTerminator)
             {
-                Entry* pprev = &entries[HashKey(entry->key) & (capacity - 1)];
+                Entry* pprev = &pTable[HashKey(entry->Key) & (uiSize - 1)];
                 if (pprev != entry)
                 {
                     while (pprev->next != entry)
                         pprev = pprev->next;
-                    pprev->next = sentinel;
+                    pprev->next = pTerminator;
                 }
                 freed = entry;
                 ++entry;
@@ -2966,15 +2966,15 @@ ScatterTable::Iterator ScatterTable::BSTScatterTableBase_RemoveAtImpl_CombatCove
             else
             {
                 Entry* next = entry->next;
-                entry->key = next->key;
-                entry->value = next->value;
+                entry->Key = next->Key;
+                entry->Value = next->Value;
                 entry->next = next->next;
                 if (next < entry)
                     ++entry;
                 freed = next;
             }
             freed->next = 0;
-            ++freeCount;
+            ++uiFree;
         }
         while (IsEmptySlot(entry, aWhere.end))
             ++entry;
@@ -2985,58 +2985,58 @@ ScatterTable::Iterator ScatterTable::BSTScatterTableBase_RemoveAtImpl_CombatCove
 
 // @f4 0x141007b00  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_CombatCoverReservation {
-struct UnkMap
+struct BSTScatterTableBase
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pTerminator;
     uint64_t unk18;
-    void* entries;
+    void* pTable;
 };
 
 void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
-void* BSTScatterTableKernel_ConditionalRemoveAt_CombatCoverReservation(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
+void* BSTScatterTableKernel_ConditionalRemoveAt_CombatCoverReservation(BSTScatterTableBase* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
 
-void* BSTScatterTableBase_RemoveImpl_CombatCoverReservation(UnkMap* map, const uint32_t* aKey)
+void* BSTScatterTableBase_RemoveImpl_CombatCoverReservation(BSTScatterTableBase* map, const uint32_t* aKey)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
     bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_CombatCoverReservation(map, map->entries, hash, aKey, &found);
+    return BSTScatterTableKernel_ConditionalRemoveAt_CombatCoverReservation(map, map->pTable, hash, aKey, &found);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_CombatCoverReservation
 
 // @f4 0x141007b80  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_CombatCoverReservation_BSTScatterTableHeapAllocator {
 
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_CombatCoverReservation(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_CombatCoverReservation(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_CombatCoverReservation_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_CombatCoverReservation_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_CombatCoverReservation(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -3048,7 +3048,7 @@ bool BSTScatterTableKernel_SetAt_CombatCoverReservation_BSTScatterTableHeapAlloc
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }

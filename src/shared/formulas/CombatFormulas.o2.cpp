@@ -131,9 +131,9 @@ public:
 class TESForm {
 public:
   char formData[0x1a];
-  unsigned char formType;
+  unsigned char cFormType;
   const ActorValueOwner *valueOwner() const {
-    if (formType == 45)
+    if (cFormType == 45)
       return reinterpret_cast<const ActorValueOwner *>(
           reinterpret_cast<const char *>(this) + 0x130);
     return reinterpret_cast<const ActorValueOwner *>(
@@ -238,13 +238,13 @@ extern "C" float CombatFormulas_CalcWeaponDamagePerSecond(void* apActorForm, voi
 namespace ns_CombatFormulas_CalcWeaponAccuracy {
 struct BGSAimModel {
   unsigned char form[0x20];
-  float minCone, maxCone;
-  float coneIncreasePerShot, coneDecreasePerSecond;
-  unsigned coneDecreaseDelay;
-  float sneakMultiplier, recoilSpring, recoilSights;
-  float maxRecoil, minRecoil, hipMultiplier;
-  unsigned shotsForRunaway;
-  float recoilArc, recoilRotation, ironSightsMultiplier, stability;
+  float AimModelData_fAimModelMinConeDegrees, AimModelData_fAimModelMaxConeDegrees;
+  float AimModelData_fAimModelConeIncreasePerShot, AimModelData_fAimModelConeDecreasePerSec;
+  unsigned AimModelData_uAimModelConeDecreaseDelayMs;
+  float AimModelData_fAimModelConeSneakMultiplier, AimModelData_fAimModelRecoilDiminishSpringForce, AimModelData_fAimModelRecoilDiminishSightsMult;
+  float AimModelData_fAimModelRecoilMaxDegPerShot, AimModelData_fAimModelRecoilMinDegPerShot, AimModelData_fAimModelRecoilHipMult;
+  unsigned AimModelData_uAimModelRecoilShotsForRunaway;
+  float AimModelData_fAimModelRecoilArcDeg, AimModelData_fAimModelRecoilArcRotateDeg, AimModelData_fAimModelConeIronSightsMultiplier, AimModelData_fAimModelBaseStability;
 };
 
 struct Data {
@@ -258,17 +258,17 @@ struct TESObjectWEAP {
   unsigned char form[0x198];
   Data data;
 };
-struct WeaponInstance {
-  TESObjectWEAP *weapon;
-  Data *instance;
+struct BGSObjectInstanceT_TESObjectWEAP {
+  TESObjectWEAP *pObject;
+  Data *spInstanceData;
   BGSAimModel *aimModel() const {
-    return instance ? instance->aimModel : weapon->data.aimModel;
+    return spInstanceData ? spInstanceData->aimModel : pObject->data.aimModel;
   }
   unsigned char bonus() const {
-    return instance ? instance->cAccuracyBonus : weapon->data.cAccuracyBonus;
+    return spInstanceData ? spInstanceData->cAccuracyBonus : pObject->data.cAccuracyBonus;
   }
 };
-extern void BGSEntryPoint_HandleEntryPoint(unsigned, Actor *, const WeaponInstance *, float &);
+extern void BGSEntryPoint_HandleEntryPoint(unsigned, Actor *, const BGSObjectInstanceT_TESObjectWEAP *, float &);
 extern float TESObjectWEAP_GetShotsPerSecond(TESObjectWEAP *, Data *);
 extern float TESObjectWEAP_GetIronSightFOV(TESObjectWEAP *, Data *);
 extern float fWeaponAccuracyConeOfFireNormalizationMin_uValue_str, fWeaponAccuracyConeOfFireNormalizationMax_uValue_str, fWeaponAccuracyRecoilNormalizationMin_uValue_str, fWeaponAccuracyRecoilNormalizationMax_uValue_str;
@@ -287,7 +287,7 @@ inline float normalizedAccuracy(float value, float minimum, float maximum) {
 }
 
 // src: weapon accuracy game settings and the public aim model layout
-float ComputeWeaponAccuracy(const WeaponInstance *weapon, Actor *apActor) {
+float ComputeWeaponAccuracy(const BGSObjectInstanceT_TESObjectWEAP *weapon, Actor *apActor) {
   float score = 0.0f;
   BGSAimModel *paimModel = weapon->aimModel();
   if (paimModel) {
@@ -295,23 +295,23 @@ float ComputeWeaponAccuracy(const WeaponInstance *weapon, Actor *apActor) {
     if (apActor)
       BGSEntryPoint_HandleEntryPoint(0x86, apActor, weapon, modifier);
     float cone =
-        (paimModel->minCone + paimModel->maxCone) * paimModel->ironSightsMultiplier * modifier;
+        (paimModel->AimModelData_fAimModelMinConeDegrees + paimModel->AimModelData_fAimModelMaxConeDegrees) * paimModel->AimModelData_fAimModelConeIronSightsMultiplier * modifier;
     float coneScore =
         1.0f - normalizedAccuracy(cone, fWeaponAccuracyConeOfFireNormalizationMin_uValue_str, fWeaponAccuracyConeOfFireNormalizationMax_uValue_str);
-    float recoilMultiplier = TESObjectWEAP_GetShotsPerSecond(weapon->weapon, weapon->instance);
-    float shots = float(paimModel->shotsForRunaway);
-    float recoil = (paimModel->maxRecoil + paimModel->minRecoil) * recoilMultiplier /
+    float recoilMultiplier = TESObjectWEAP_GetShotsPerSecond(weapon->pObject, weapon->spInstanceData);
+    float shots = float(paimModel->AimModelData_uAimModelRecoilShotsForRunaway);
+    float recoil = (paimModel->AimModelData_fAimModelRecoilMaxDegPerShot + paimModel->AimModelData_fAimModelRecoilMinDegPerShot) * recoilMultiplier /
                    (shots > 0.0f ? shots : 1.0f);
     float recoilScore =
         1.0f - normalizedAccuracy(recoil, fWeaponAccuracyRecoilNormalizationMin_uValue_str, fWeaponAccuracyRecoilNormalizationMax_uValue_str);
     float viewScore =
-        normalizedAccuracy(TESObjectWEAP_GetIronSightFOV(weapon->weapon, weapon->instance),
+        normalizedAccuracy(TESObjectWEAP_GetIronSightFOV(weapon->pObject, weapon->spInstanceData),
                            fWeaponAccuracyFOVNormalizationMin_uValue_str, fWeaponAccuracyFOVNormalizationMax_uValue_str);
     score = fWeaponAccuracyConeOfFireWeight_uValue_str * coneScore + fWeaponAccuracyRecoilWeight_uValue_str * recoilScore +
             fWeaponAccuracyFOVWeight_uValue_str * viewScore;
     score += weapon->bonus() * 0.01f;
   } else {
-    int type = weapon->weapon->data.eType;
+    int type = weapon->pObject->data.eType;
     if (static_cast<unsigned>(type + 1) <= 7)
       score = fVATSMeleeChanceToHit_uValue_str;
   }
@@ -520,15 +520,15 @@ struct N_F920Actor {
 };
 
 // What the noise is computed for.
-struct N_F920Context {
-    N_F920Actor* actor;      // 00
+struct BGSObjectInstanceT_TESObjectWEAP {
+    N_F920Actor* pObject;      // 00
 };
 
 extern float fDamageUnarmedPenalty_uValue_str;  // the silenced multiplier
 extern float fCombatBoundWeaponDPSBonus_uValue_str;  // the loud bonus
 
 float HitData_PredictBaseDamage(TESForm* item);                           // the item's base noise
-float CombatFormulas_CalcWeaponAttacksPerSecond(TESForm* item, N_F920Context* context);   // the context's noise factor
+float CombatFormulas_CalcWeaponAttacksPerSecond(TESForm* item, BGSObjectInstanceT_TESObjectWEAP* context);   // the context's noise factor
 TESCombatStyle* Actor_GetCombatStyle(TESForm* item);                     // a type-0x41 item's noise data
 bool TESRace_QCanUseMeleeWeapons(void* mods);                                  // whether the mods silence the weapon
 
@@ -540,9 +540,9 @@ inline bool N_F920Bit(uint32_t flags, int bit)
 // src: reasoned name (the noise an item makes; the real name is not known yet).
 // 0 for a silent actor; otherwise the item's noise times the context factor, silenced by the weapon's mods unless the
 // actor has a stance, scaled by the noise data for the stance and raised for a loud actor.
-float CombatFormulas_CalcCombatWeaponDPS(TESForm* apActorForm, TESForm* apTargetForm, N_F920Context* arWeapon, const TESAmmo* apAmmo, TESCombatStyle* apCombatStyle)
+float CombatFormulas_CalcCombatWeaponDPS(TESForm* apActorForm, TESForm* apTargetForm, BGSObjectInstanceT_TESObjectWEAP* arWeapon, const TESAmmo* apAmmo, TESCombatStyle* apCombatStyle)
 {
-    if (arWeapon->actor && N_F920Bit(arWeapon->actor->flags, 6)) {
+    if (arWeapon->pObject && N_F920Bit(arWeapon->pObject->flags, 6)) {
         return 0.0f;
     }
     const float base = HitData_PredictBaseDamage(apActorForm);
@@ -564,11 +564,11 @@ float CombatFormulas_CalcCombatWeaponDPS(TESForm* apActorForm, TESForm* apTarget
             goto done;
         }
     }
-    if (weapon && !(arWeapon->actor && arWeapon->actor->stance) && weapon->pFormRace && TESRace_QCanUseMeleeWeapons(weapon->pFormRace)) {
+    if (weapon && !(arWeapon->pObject && arWeapon->pObject->stance) && weapon->pFormRace && TESRace_QCanUseMeleeWeapons(weapon->pFormRace)) {
         fdamagePerSecond *= fDamageUnarmedPenalty_uValue_str;
     }
     if (apCombatStyle) {
-        const int32_t stance = arWeapon->actor ? arWeapon->actor->stance : 0;
+        const int32_t stance = arWeapon->pObject ? arWeapon->pObject->stance : 0;
         if (stance) {
             if (static_cast<uint32_t>(stance - 7) <= 3) {
                 fdamagePerSecond *= apCombatStyle->GeneralData_fRangedScoreMult;
@@ -580,7 +580,7 @@ float CombatFormulas_CalcCombatWeaponDPS(TESForm* apActorForm, TESForm* apTarget
         }
     }
 done:
-    if (arWeapon->actor && N_F920Bit(arWeapon->actor->flags, 13)) {
+    if (arWeapon->pObject && N_F920Bit(arWeapon->pObject->flags, 13)) {
         fdamagePerSecond += fCombatBoundWeaponDPSBonus_uValue_str;
     }
     return fdamagePerSecond;
@@ -670,7 +670,7 @@ namespace ns_CombatFormulas_CalcStagger {
 class TBO_InstanceData {
 public:
     virtual ~TBO_InstanceData() throw();
-    long refCount;
+    long uiRefCount;
 };
 
 class BGSObjectInstance {
@@ -678,13 +678,13 @@ public:
     BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData) throw();
     ~BGSObjectInstance() throw()
     {
-        TBO_InstanceData* pData = pInstanceData;
-        if (pData && _InterlockedDecrement(&pData->refCount) == 0)
+        TBO_InstanceData* pData = spInstanceData;
+        if (pData && _InterlockedDecrement(&pData->uiRefCount) == 0)
             delete pData;
     }
 
     TESForm* pObject;
-    TBO_InstanceData* pInstanceData;
+    TBO_InstanceData* spInstanceData;
 };
 
 class TESActorBase {
@@ -907,7 +907,7 @@ class TBO_InstanceData
 {
 public:
 	virtual void Release(int a_delete);
-	long iRefCount;  // 08
+	long uiRefCount;  // 08
 };
 
 // src: PDB 1.10.155
@@ -942,7 +942,7 @@ extern "C" void BGSEntryPoint_HandleEntryPoint(int aiEntryPoint, Actor* apActor,
 
 static inline void ReleaseInstanceData(TBO_InstanceData* apInstanceData)
 {
-	if (apInstanceData != nullptr && _InterlockedDecrement(&apInstanceData->iRefCount) == 0)
+	if (apInstanceData != nullptr && _InterlockedDecrement(&apInstanceData->uiRefCount) == 0)
 		apInstanceData->Release(1);
 }
 
@@ -999,17 +999,17 @@ extern "C" float fActionPointsBlockBase_uValue_str;
 
 struct CombatFormulas_CalcBlockActionPointsDrain_Struct {
     uint8_t unk00[0x94];
-    float unk94;
+    float fTotalDamage;
     uint8_t unk98[0x08];
-    float unka0;
+    float fPercentBlocked;
     uint8_t unka4[0x08];
-    int32_t unkac;
+    int32_t eStagger;
 };
 
 extern "C" float CombatFormulas_CalcBlockActionPointsDrain(CombatFormulas_CalcBlockActionPointsDrain_Struct* arHitData)
 {
-    float fblockedDamage = arHitData->unka0 * arHitData->unk94;
-    float b = (float)arHitData->unkac * fActionPointsBlockStaggerMult_uValue_str + fActionPointsBlockBase_uValue_str;
+    float fblockedDamage = arHitData->fPercentBlocked * arHitData->fTotalDamage;
+    float b = (float)arHitData->eStagger * fActionPointsBlockStaggerMult_uValue_str + fActionPointsBlockBase_uValue_str;
     return fblockedDamage * fActionPointsBlockDmgMult_uValue_str + b;
 }
 
@@ -1026,34 +1026,34 @@ extern float fKnockdownAgilBase_uValue_str;
 extern float real_447a0000;
 
 struct Value {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    uint64_t unkb8;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
+    uint64_t pABSORB_CHANCE;
+    uint64_t pACTION_POINTS;
+    uint64_t pAGGRESSION;
+    uint64_t pAGILITY;
+    uint64_t pAIM_STABILITY;
+    uint64_t pALCHEMY;
+    uint64_t pANIMATION_MULT;
+    uint64_t pARMOR_PERKS;
+    uint64_t pASSISTANCE;
+    uint64_t pATTACK_DAMAGE_MULT;
+    uint64_t pBLINDNESS;
+    uint64_t pBLOCK;
+    uint64_t pBLOODY_MESS;
+    uint64_t pBOW_SPEED_BONUS;
+    uint64_t pBOW_STAGGER_BONUS;
+    uint64_t pBRAIN_CONDITION;
+    uint64_t pCARRY_WEIGHT;
+    uint64_t pCHARISMA;
+    uint64_t pCOMBAT_HEALTH_REGEN_MULT;
+    uint64_t pCONFIDENCE;
+    uint64_t pCRITICAL_CHANCE;
+    uint64_t pDAMAGE_RESISTANCE;
+    uint64_t pDEAFNESS;
+    uint64_t pENCHANTING;
+    uint64_t pENDURANCE;
+    uint64_t pENDURANCE_CONDITION;
+    uint64_t pEXPERIENCE;
+    uint64_t pHEALTH;
 };
 
 Value* BSTSingletonImplicit_ActorValue_QInstance();
@@ -1070,10 +1070,10 @@ uint32_t BSRandom_UnsignedInt_uint(uint32_t max);
 bool CombatFormulas_CheckKnockdown(ActorValueOwner* apActor, int aiDamage)
 {
     bool bresult = false;
-    uint64_t id = BSTSingletonImplicit_ActorValue_QInstance()->unkd8;
+    uint64_t id = BSTSingletonImplicit_ActorValue_QInstance()->pHEALTH;
     float fcurrentHealth = apActor->GetActorValue(id);
     if (fcurrentHealth > 0.0f && (fcurrentHealth - static_cast<float>(aiDamage)) > 0.0f) {
-        id = BSTSingletonImplicit_ActorValue_QInstance()->unkd8;
+        id = BSTSingletonImplicit_ActorValue_QInstance()->pHEALTH;
         float max = apActor->GetBaseActorValue(id);
         if (static_cast<float>(aiDamage) / max * real_42c80000 > fKnockdownBaseHealthThreshold_uValue_str) {
             bresult = true;
@@ -1296,17 +1296,17 @@ struct ValueHolder {
 
 struct CombatState {
     char pad[0x21];
-    uint8_t flag;
+    uint8_t bTargetLost;
 };
 
 struct CombatController {
     char pad[0x48];
-    CombatState* flag;
+    CombatState* pCombatState;
 };
 
 struct Actor {
     char pad[0x328];
-    CombatController* sub;
+    CombatController* pCombatController;
 };
 
 extern float fCombatAccuracyGroupMultMin_uValue_str;
@@ -1324,8 +1324,8 @@ float CombatFormulas_CalculateActorAccuracyMult(Actor* arActor) {
     faccuracyMult *= CombatAIFormulas_Interpolate(CombatAIFormulas_CalcGroupOffensiveMult(arActor), fCombatAccuracyGroupMultMin_uValue_str, fCombatAccuracyGroupMultMax_uValue_str);
     if (Actor_IsBlindFiring(arActor))
         faccuracyMult *= fCombatAccuracyBlindFireMult_uValue_str;
-    CombatController* sub = arActor->sub;
-    if (sub && sub->flag->flag != 0)
+    CombatController* sub = arActor->pCombatController;
+    if (sub && sub->pCombatState->bTargetLost != 0)
         faccuracyMult *= fCombatAccuracyTargetLostMult_uValue_str;
     return faccuracyMult;
 }
@@ -1382,9 +1382,9 @@ public:
 // <lambda_057807cb1de61585380160c06cc4c0cd>: counts the actor's crippled arm parts. Its third capture is not read by
 // the ForEachPart instance this function calls.
 struct CrippledArmCounter {
-    uint32_t& ruiCrippledArms;
-    const Actor& rActor;
-    uint16_t& rusUnused;
+    uint32_t& uicount;
+    const Actor& arActor;
+    uint16_t& arFunc;
 };
 
 class BGSBodyPartData {
@@ -1554,23 +1554,23 @@ public:
     void* pUnknown2D8;
     void* pUnknown2E0;
     void* pUnknown2E8;
-    TESForm* pUnknown2F0;
-    BGSLocation* pUnknown2F8;
+    TESForm* pEditorLocForm;
+    BGSLocation* pEditorLocation;
     AIProcess* pCurrentProcess;    // +0x300
-    ActorMover* pUnknown308;
-    BGSKeyword* pUnknown310;
-    MovementControllerNPC* pUnknown318;
-    TESPackage* pUnknown320;
-    CombatController* pUnknown328;
-    TESFaction* pUnknown330;
-    void* pUnknown338;
+    ActorMover* pActorMover;
+    BGSKeyword* pSpeakingAnimArchType;
+    MovementControllerNPC* spMovementController;
+    TESPackage* pInitialPackage;
+    CombatController* pCombatController;
+    TESFaction* pVendorFaction;
+    void* AVStorage_BaseValuesA_pBuffer;
     void* pUnknown340;
     void* pUnknown348;
-    void* pUnknown350;
+    void* AVStorage_ModifiersA_pBuffer;
     void* pUnknown358;
     void* pUnknown360;
     void* pUnknown368;
-    BGSDialogueBranch* pUnknown370;
+    BGSDialogueBranch* pExclusiveBranch;
     void* pUnknown378;
     void* pUnknown380;
     void* pUnknown388;
@@ -1589,11 +1589,11 @@ public:
     void* pUnknown3F0;
     void* pUnknown3F8;
     void* pUnknown400;
-    CastPowerItem* pUnknown408;
-    TESForm* pUnknown410;
-    TESRace* pUnknown418;
-    Perks* pUnknown420;
-    BipedAnim* pUnknown428;
+    CastPowerItem* pCastPowerItems;
+    TESForm* pSelectedPower;
+    TESRace* pRace;
+    Perks* pPerks;
+    BipedAnim* spBiped;
     void* pUnknown430;
     void* pUnknown438;
     void* pUnknown440;
@@ -1694,7 +1694,7 @@ struct EquippedWeaponCallback {
 };
 
 struct EquippedItemCallback {
-    EquippedWeaponCallback* pCallback;
+    EquippedWeaponCallback* arFunctor;
 };
 
 void AIProcess_ForEachEquippedItem_lambda_54d8df1c(AIProcess* apProcess, unsigned char aeFormType, EquippedItemCallback& arCallback);
@@ -1762,11 +1762,11 @@ struct LocalTESObjectWEAP {
 };
 
 // BGSObjectInstanceT<TESObjectWEAP>
-struct LocalBGSObjectInstanceT {
+struct BGSObjectInstanceT_TESObjectWEAP {
     LocalTESObjectWEAP* pObject;
     WeaponInstanceData* spInstanceData;
 
-    ~LocalBGSObjectInstanceT() throw() {
+    ~BGSObjectInstanceT_TESObjectWEAP() throw() {
         WeaponInstanceData* data = spInstanceData;
         if (data) {
             if (_InterlockedDecrement(&data->uiRefCount) == 0) {
@@ -1789,7 +1789,7 @@ struct Actor {
     // GetBodyPartData
     BGSBodyPartData* Actor_GetBodyPartData() const;
     // GetCurrentWeapon
-    LocalBGSObjectInstanceT Actor_GetCurrentWeapon(LocalBGSEquipIndex aIndex) const;
+    BGSObjectInstanceT_TESObjectWEAP Actor_GetCurrentWeapon(LocalBGSEquipIndex aIndex) const;
 };
 
 struct EmptyFunctor {
@@ -1797,9 +1797,9 @@ struct EmptyFunctor {
 
 // captured lambda state
 struct Closure {
-    uint32_t* pCount;
-    Actor* pActor;
-    EmptyFunctor* pFunctor;
+    uint32_t* uicount;
+    Actor* arActor;
+    EmptyFunctor* arFunc;
 };
 
 void BGSBodyPartData_ForEachPart_lambda_057807cb(BGSBodyPartData* apData, Closure& arClosure);
@@ -1817,9 +1817,9 @@ float CombatFormulas_CalculateAimCrippleWobble(Actor& arActor) {
     if (data) {
         EmptyFunctor functor;
         Closure closure;
-        closure.pCount = &count;
-        closure.pActor = &arActor;
-        closure.pFunctor = &functor;
+        closure.uicount = &count;
+        closure.arActor = &arActor;
+        closure.arFunc = &functor;
         BGSBodyPartData_ForEachPart_lambda_057807cb(data, closure);
     }
     float fwobble;
@@ -1830,7 +1830,7 @@ float CombatFormulas_CalculateAimCrippleWobble(Actor& arActor) {
     } else {
         fwobble = 0.0f;
     }
-    LocalBGSObjectInstanceT weapon = arActor.Actor_GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+    BGSObjectInstanceT_TESObjectWEAP weapon = arActor.Actor_GetCurrentWeapon(BGSEquipIndex_DEFAULT);
     uint32_t state = (arActor.uiStateFlags >> 14) & 0xf;
     if (((state - 6) & 0xfffffffd) == 0) {
         bool flagSet = false;
@@ -1899,7 +1899,7 @@ public:
 class BGSBodyPartData {
 public:
     uint8_t unk00[0x58];
-    BGSBodyPart* PartDataA[26];
+    BGSBodyPart* pPartArray[26];
 };
 
 class ActorValueOwner {
@@ -1930,7 +1930,7 @@ bool CombatFormulas::IsConditionCrippled(const Actor& arActor, const ActorValueI
     if (pbodyPartData) {
         bool bContinue = true;
         for (uint32_t i = 0; i < 26 && bContinue; ++i) {
-            BGSBodyPart* pPart = pbodyPartData->PartDataA[i];
+            BGSBodyPart* pPart = pbodyPartData->pPartArray[i];
             if (pPart) {
                 const ActorValueInfo* pValue = pPart->pActorValue;
                 if (pValue && pValue == &arActorValue) {
@@ -1949,9 +1949,9 @@ bool CombatFormulas::IsConditionCrippled(const Actor& arActor, const ActorValueI
 namespace ns_CombatFormulas_GetNumCrippledAttackConditions {
 struct Functor
 {
-    int* result;
-    void* self;
-    bool* found;
+    int* uicount;
+    void* arActor;
+    bool* arFunc;
 };
 
 void* Actor_GetBodyPartData();
@@ -1975,35 +1975,35 @@ namespace ns_CombatFormulas_CalcWeaponRanges {
 class Actor;
 extern "C" void BGSEntryPoint_HandleEntryPoint(int a, void* b, void* c, float* d);
 
-struct Cls {
-    void* unk00;
-    uint8_t* unk08;
+struct BGSObjectInstanceT_TESObjectWEAP {
+    void* pObject;
+    uint8_t* spInstanceData;
 };
 
-extern "C" void CombatFormulas_CalcWeaponRanges(Actor* apActor, Cls* b, float* arfMinRange, float* arfMaxRange)
+extern "C" void CombatFormulas_CalcWeaponRanges(Actor* apActor, BGSObjectInstanceT_TESObjectWEAP* b, float* arfMinRange, float* arfMaxRange)
 {
     *arfMaxRange = 0.0f;
     *arfMinRange = 0.0f;
-    if (b->unk00 == nullptr) {
+    if (b->pObject == nullptr) {
         return;
     }
     float scale = 1.0f;
     if (apActor != nullptr) {
         BGSEntryPoint_HandleEntryPoint(0x8d, apActor, b, &scale);
     }
-    uint8_t* p = b->unk08;
+    uint8_t* p = b->spInstanceData;
     float v0;
     if (p != nullptr) {
         v0 = *reinterpret_cast<float*>(p + 0xd0);
     } else {
-        v0 = *reinterpret_cast<float*>(static_cast<uint8_t*>(b->unk00) + 0x268);
+        v0 = *reinterpret_cast<float*>(static_cast<uint8_t*>(b->pObject) + 0x268);
     }
     *arfMinRange = v0 * scale;
     float v1;
     if (p != nullptr) {
         v1 = *reinterpret_cast<float*>(p + 0xd4);
     } else {
-        v1 = *reinterpret_cast<float*>(static_cast<uint8_t*>(b->unk00) + 0x26c);
+        v1 = *reinterpret_cast<float*>(static_cast<uint8_t*>(b->pObject) + 0x26c);
     }
     *arfMaxRange = v1 * scale;
 }
@@ -2029,7 +2029,7 @@ class TESForm;
 class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData();
-  long refCount;
+  long uiRefCount;
 };
 struct TESFormVtbl {
   void *slots[0x57];
@@ -2077,10 +2077,10 @@ public:
 class BGSProjectile {
 public:
   char formData[0xc0];
-  unsigned int uiFlags;
+  unsigned int Data_iFlags;
   char projectileData[0xe8 - 0xc4];
   BGSExplosion *pExplosionType;
-  bool IsExplosion() const { return (uiFlags >> 1) & 1; }
+  bool IsExplosion() const { return (Data_iFlags >> 1) & 1; }
   BGSExplosion *GetExplosion() const {
     if (IsExplosion() && pExplosionType)
       return pExplosionType;
@@ -2101,7 +2101,7 @@ public:
   BGSObjectInstance(TESForm *apObject, TBO_InstanceData *apInstanceData) throw();
   ~BGSObjectInstance() throw() {
     TBO_InstanceData *data = pInstanceData;
-    if (data && _InterlockedDecrement(&data->refCount) == 0)
+    if (data && _InterlockedDecrement(&data->uiRefCount) == 0)
       delete data;
   }
   TBO_InstanceData *GetInstanceData() const {
@@ -2187,28 +2187,28 @@ public:
     public:
         void* pUnknown00;
         void* pUnknown08;
-        void* pUnknown10;
-        void* pUnknown18;
-        void* pUnknown20;
-        void* pUnknown28;
-        void* pUnknown30;
-        void* pUnknown38;
-        void* pUnknown40;
-        void* pUnknown48;
-        void* pUnknown50;
-        void* pUnknown58;
-        void* pUnknown60;
-        void* pUnknown68;
-        void* pUnknown70;
-        void* pUnknown78;
-        void* pUnknown80;
-        void* pUnknown88;
-        void* pUnknown90;
-        void* pUnknown98;
-        void* pUnknownA0;
-        void* pUnknownA8;
-        void* pUnknownB0;
-        void* pUnknownB8;
+        void* pAttackSound;
+        void* pAttackSound2D;
+        void* pAttackLoop;
+        void* pAttackFailSound;
+        void* pIdleSound;
+        void* pEquipSound;
+        void* pUnEquipSound;
+        void* pFastEquipSound;
+        void* pBlockBashData;
+        void* pImpactDataSet;
+        void* pNPCAddAmmoList;
+        void* pAmmo;
+        void* pEquipSlot;
+        void* pEffect;
+        void* pKeywords;
+        void* pAimModel;
+        void* pZoomData;
+        void* pRangedData;
+        void* pEnchantments;
+        void* pMaterialSwapA;
+        void* pDamageTypesA;
+        void* pActorValuesA;
         void* pUnknownC0;
         void* pUnknownC8;
         float fMinRange;
@@ -2369,27 +2369,27 @@ struct Fallback
 };
 
 // The object this conversion runs on.  src: reasoned name
-struct Unit
+struct BGSObjectInstanceT_TESObjectWEAP
 {
-    Fallback* m_pFallback;   // +0x00
-    InstanceData*   m_pHolder;     // +0x08
+    Fallback* pObject;   // +0x00
+    InstanceData*   spInstanceData;     // +0x08
 };
 
 // Returns the unit's condition offset scaled to a percentage.  src: reasoned name
-float CombatFormulas_GetWeaponDisplayAccuracy(Unit* arWeapon)
+float CombatFormulas_GetWeaponDisplayAccuracy(BGSObjectInstanceT_TESObjectWEAP* arWeapon)
 {
     float fValue = CombatFormulas_CalcWeaponAccuracy(arWeapon);
 
-    if (arWeapon->m_pHolder != 0)
+    if (arWeapon->spInstanceData != 0)
     {
-        Node* pkeywords = arWeapon->m_pHolder->Query();
-        if (pkeywords != 0 && pkeywords->m_inner.Check(IgnoreWeapAccBonusInUI_pForm, arWeapon->m_pHolder))
+        Node* pkeywords = arWeapon->spInstanceData->Query();
+        if (pkeywords != 0 && pkeywords->m_inner.Check(IgnoreWeapAccBonusInUI_pForm, arWeapon->spInstanceData))
         {
             uint8_t ucIndex;
-            if (arWeapon->m_pHolder != 0)
-                ucIndex = arWeapon->m_pHolder->cAccuracyBonus;
+            if (arWeapon->spInstanceData != 0)
+                ucIndex = arWeapon->spInstanceData->cAccuracyBonus;
             else
-                ucIndex = arWeapon->m_pFallback->m_ucIndex2ce;
+                ucIndex = arWeapon->pObject->m_ucIndex2ce;
 
             fValue += (float)ucIndex * real_bc23d70a;
         }
@@ -2423,10 +2423,10 @@ namespace ns_CombatFormulas_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -2436,10 +2436,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool CombatFormulas_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -2454,16 +2454,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int CombatFormulas_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -2488,8 +2488,8 @@ public:
 };
 
 struct Callback {
-    bool*              result;   // 00
-    Checker* checker;  // 08
+    bool*              bres;   // 00
+    Checker* __this;  // 08
 
     uint32_t CombatFormulas_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
@@ -2497,7 +2497,7 @@ struct Callback {
 uint32_t Callback::CombatFormulas_lambda_8070c6ed_operator_call(void* a_key, Item* apSetting)
 {
     if (apSetting) {
-        *result &= checker->ReadSetting(apSetting);
+        *bres &= __this->ReadSetting(apSetting);
     }
     return BSContainer::Continue;
 }
@@ -2536,7 +2536,7 @@ struct ActorValueInfo {
     unsigned flagBits : 24;
     unsigned percentage : 1;
     unsigned upperFlags : 7;
-    unsigned valueType;
+    unsigned eAVType;
 };
 
 struct ActorValueRegistry {
@@ -2549,9 +2549,9 @@ struct ActorValueRegistry {
 ActorValueRegistry* BSTSingletonImplicit_ActorValue_QInstance();
 
 struct ResistanceSettings {
-    float damageFactor, damageBase;
-    float armorFactor, armorBase, reductionExponent;
-    float minReduction, maxReduction;
+    float fDamageFactor, fDamageBase;
+    float fResistanceFactor, fResistanceBase, fReductionExp;
+    float fMinDamageReduction, fMaxDamageReduction;
 };
 
 // Physical resistance settings.
@@ -2578,65 +2578,65 @@ extern float fPoisonDamageFactor_uValue_str, fPoisonDamageBase_uValue_str, fPois
 bool GetResistanceFactors(const ActorValueInfo* arResistance, ResistanceSettings* arFactors)
 {
     bool found = false;
-    if (!arResistance->percentage && arResistance->valueType == ActorValueInfo::Resistance) {
+    if (!arResistance->percentage && arResistance->eAVType == ActorValueInfo::Resistance) {
         found = true;
         if (arResistance == BSTSingletonImplicit_ActorValue_QInstance()->values[ActorValueRegistry::Physical]) {
-            arFactors->damageFactor = fPhysicalDamageFactor_uValue_str;
-            arFactors->damageBase = fPhysicalDamageBase_uValue_str;
-            arFactors->armorFactor = fPhysicalArmorFactor_uValue_str;
-            arFactors->armorBase = fPhysicalArmorBase_uValue_str;
-            arFactors->reductionExponent = fPhysicalArmorDmgReductionExp_uValue_str;
-            arFactors->minReduction = fPhysicalMinDamageReduction_uValue_str;
-            arFactors->maxReduction = fPhysicalMaxDamageReduction_uValue_str;
+            arFactors->fDamageFactor = fPhysicalDamageFactor_uValue_str;
+            arFactors->fDamageBase = fPhysicalDamageBase_uValue_str;
+            arFactors->fResistanceFactor = fPhysicalArmorFactor_uValue_str;
+            arFactors->fResistanceBase = fPhysicalArmorBase_uValue_str;
+            arFactors->fReductionExp = fPhysicalArmorDmgReductionExp_uValue_str;
+            arFactors->fMinDamageReduction = fPhysicalMinDamageReduction_uValue_str;
+            arFactors->fMaxDamageReduction = fPhysicalMaxDamageReduction_uValue_str;
         } else if (arResistance == BSTSingletonImplicit_ActorValue_QInstance()->values[ActorValueRegistry::Fire]) {
-            arFactors->damageFactor = fFireDamageFactor_uValue_str;
-            arFactors->damageBase = fFireDamageBase_uValue_str;
-            arFactors->armorFactor = fFireArmorFactor_uValue_str;
-            arFactors->armorBase = fFireArmorBase_uValue_str;
-            arFactors->reductionExponent = fFireArmorDmgReductionExp_uValue_str;
-            arFactors->minReduction = fFireMinDamageReduction_uValue_str;
-            arFactors->maxReduction = fFireMaxDamageReduction_uValue_str;
+            arFactors->fDamageFactor = fFireDamageFactor_uValue_str;
+            arFactors->fDamageBase = fFireDamageBase_uValue_str;
+            arFactors->fResistanceFactor = fFireArmorFactor_uValue_str;
+            arFactors->fResistanceBase = fFireArmorBase_uValue_str;
+            arFactors->fReductionExp = fFireArmorDmgReductionExp_uValue_str;
+            arFactors->fMinDamageReduction = fFireMinDamageReduction_uValue_str;
+            arFactors->fMaxDamageReduction = fFireMaxDamageReduction_uValue_str;
         } else if (arResistance == BSTSingletonImplicit_ActorValue_QInstance()->values[ActorValueRegistry::Frost]) {
-            arFactors->damageFactor = fFrostDamageFactor_uValue_str;
-            arFactors->damageBase = fFrostDamageBase_uValue_str;
-            arFactors->armorFactor = fFrostArmorFactor_uValue_str;
-            arFactors->armorBase = fFrostArmorBase_uValue_str;
-            arFactors->reductionExponent = fFrostArmorDmgReductionExp_uValue_str;
-            arFactors->minReduction = fFrostMinDamageReduction_uValue_str;
-            arFactors->maxReduction = fFrostMaxDamageReduction_uValue_str;
+            arFactors->fDamageFactor = fFrostDamageFactor_uValue_str;
+            arFactors->fDamageBase = fFrostDamageBase_uValue_str;
+            arFactors->fResistanceFactor = fFrostArmorFactor_uValue_str;
+            arFactors->fResistanceBase = fFrostArmorBase_uValue_str;
+            arFactors->fReductionExp = fFrostArmorDmgReductionExp_uValue_str;
+            arFactors->fMinDamageReduction = fFrostMinDamageReduction_uValue_str;
+            arFactors->fMaxDamageReduction = fFrostMaxDamageReduction_uValue_str;
         } else if (arResistance == BSTSingletonImplicit_ActorValue_QInstance()->values[ActorValueRegistry::Energy]) {
-            arFactors->damageFactor = fEnergyDamageFactor_uValue_str;
-            arFactors->damageBase = fEnergyDamageBase_uValue_str;
-            arFactors->armorFactor = fEnergyArmorFactor_uValue_str;
-            arFactors->armorBase = fEnergyArmorBase_uValue_str;
-            arFactors->reductionExponent = fEnergyArmorDmgReductionExp_uValue_str;
-            arFactors->minReduction = fEnergyMinDamageReduction_uValue_str;
-            arFactors->maxReduction = fEnergyMaxDamageReduction_uValue_str;
+            arFactors->fDamageFactor = fEnergyDamageFactor_uValue_str;
+            arFactors->fDamageBase = fEnergyDamageBase_uValue_str;
+            arFactors->fResistanceFactor = fEnergyArmorFactor_uValue_str;
+            arFactors->fResistanceBase = fEnergyArmorBase_uValue_str;
+            arFactors->fReductionExp = fEnergyArmorDmgReductionExp_uValue_str;
+            arFactors->fMinDamageReduction = fEnergyMinDamageReduction_uValue_str;
+            arFactors->fMaxDamageReduction = fEnergyMaxDamageReduction_uValue_str;
         } else if (arResistance == BSTSingletonImplicit_ActorValue_QInstance()->values[ActorValueRegistry::Electrical]) {
-            arFactors->damageFactor = fShockDamageFactor_uValue_str;
-            arFactors->damageBase = fShockDamageBase_uValue_str;
-            arFactors->armorFactor = fShockArmorFactor_uValue_str;
-            arFactors->armorBase = fShockArmorBase_uValue_str;
-            arFactors->reductionExponent = fShockArmorDmgReductionExp_uValue_str;
-            arFactors->minReduction = fShockMinDamageReduction_uValue_str;
-            arFactors->maxReduction = fShockMaxDamageReduction_uValue_str;
+            arFactors->fDamageFactor = fShockDamageFactor_uValue_str;
+            arFactors->fDamageBase = fShockDamageBase_uValue_str;
+            arFactors->fResistanceFactor = fShockArmorFactor_uValue_str;
+            arFactors->fResistanceBase = fShockArmorBase_uValue_str;
+            arFactors->fReductionExp = fShockArmorDmgReductionExp_uValue_str;
+            arFactors->fMinDamageReduction = fShockMinDamageReduction_uValue_str;
+            arFactors->fMaxDamageReduction = fShockMaxDamageReduction_uValue_str;
         } else if (arResistance == BSTSingletonImplicit_ActorValue_QInstance()->values[ActorValueRegistry::RadiationIngestion] ||
                    arResistance == BSTSingletonImplicit_ActorValue_QInstance()->values[ActorValueRegistry::RadiationExposure]) {
-            arFactors->damageFactor = fRadsDamageFactor_uValue_str;
-            arFactors->damageBase = fRadsDamageBase_uValue_str;
-            arFactors->armorFactor = fRadsArmorFactor_uValue_str;
-            arFactors->armorBase = fRadsArmorBase_uValue_str;
-            arFactors->reductionExponent = fRadsArmorDmgReductionExp_uValue_str;
-            arFactors->minReduction = fRadsMinDamageReduction_uValue_str;
-            arFactors->maxReduction = fRadsMaxDamageReduction_uValue_str;
+            arFactors->fDamageFactor = fRadsDamageFactor_uValue_str;
+            arFactors->fDamageBase = fRadsDamageBase_uValue_str;
+            arFactors->fResistanceFactor = fRadsArmorFactor_uValue_str;
+            arFactors->fResistanceBase = fRadsArmorBase_uValue_str;
+            arFactors->fReductionExp = fRadsArmorDmgReductionExp_uValue_str;
+            arFactors->fMinDamageReduction = fRadsMinDamageReduction_uValue_str;
+            arFactors->fMaxDamageReduction = fRadsMaxDamageReduction_uValue_str;
         } else if (arResistance == BSTSingletonImplicit_ActorValue_QInstance()->values[ActorValueRegistry::Poison]) {
-            arFactors->damageFactor = fPoisonDamageFactor_uValue_str;
-            arFactors->damageBase = fPoisonDamageBase_uValue_str;
-            arFactors->armorFactor = fPoisonArmorFactor_uValue_str;
-            arFactors->armorBase = fPoisonArmorBase_uValue_str;
-            arFactors->reductionExponent = fPoisonArmorDmgReductionExp_uValue_str;
-            arFactors->minReduction = fPoisonMinDamageReduction_uValue_str;
-            arFactors->maxReduction = fPoisonMaxDamageReduction_uValue_str;
+            arFactors->fDamageFactor = fPoisonDamageFactor_uValue_str;
+            arFactors->fDamageBase = fPoisonDamageBase_uValue_str;
+            arFactors->fResistanceFactor = fPoisonArmorFactor_uValue_str;
+            arFactors->fResistanceBase = fPoisonArmorBase_uValue_str;
+            arFactors->fReductionExp = fPoisonArmorDmgReductionExp_uValue_str;
+            arFactors->fMinDamageReduction = fPoisonMinDamageReduction_uValue_str;
+            arFactors->fMaxDamageReduction = fPoisonMaxDamageReduction_uValue_str;
         } else {
             found = false;
         }
@@ -2653,26 +2653,26 @@ extern "C" float CombatFormulas_lambda_a0c20160_operator_call(void* p0, float va
 // The argument object.  src: reasoned name
 struct ArgObject {
     uint8_t m_pad000[0x1a];
-    uint8_t m_ucKind1a;   // +0x1a
+    uint8_t cFormType;   // +0x1a
     uint8_t m_pad01b[5];
     void* m_pField20;     // +0x20
 };
 
 // The accumulator object.  src: reasoned name
 struct Accumulator {
-    void* m_pField0;   // +0x00
-    float* m_pField8;  // +0x08
+    void* calcLimbDamage;   // +0x00
+    float* ftotalLimbDamage;  // +0x08
 };
 
 // Combines the float into the accumulator.  src: reasoned name
 uint32_t CombatFormulas_lambda_c6672402_operator_call(Accumulator* self, ArgObject* apDamageTypeForm, float afDamageValue)
 {
-    if (apDamageTypeForm && apDamageTypeForm->m_ucKind1a == 0xc) {
+    if (apDamageTypeForm && apDamageTypeForm->cFormType == 0xc) {
         float result = afDamageValue;
         if (apDamageTypeForm->m_pField20)
-            result = CombatFormulas_lambda_a0c20160_operator_call(self->m_pField0, afDamageValue, apDamageTypeForm->m_pField20);
+            result = CombatFormulas_lambda_a0c20160_operator_call(self->calcLimbDamage, afDamageValue, apDamageTypeForm->m_pField20);
 
-        float* pOut = self->m_pField8;
+        float* pOut = self->ftotalLimbDamage;
         *pOut += result;
     }
     return BSContainer::Continue;
@@ -2851,10 +2851,10 @@ namespace ns_CombatFormulas_lambda_9505c0fb_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -2864,10 +2864,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool CombatFormulas_lambda_9505c0fb_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -2926,30 +2926,30 @@ namespace ns_CombatFormulas_lambda_8b8b7bb9_operator_call {
 // The object the counter lives on.  src: reasoned name
 struct CountHolder
 {
-    int* m_pCounter;   // +0x00
-    void* m_pField8;   // +0x08
-    void* m_pField10;  // +0x10
+    int* uicount;   // +0x00
+    void* arActor;   // +0x08
+    void* arFunc;  // +0x10
 };
 
 // The candidate that is checked.  src: reasoned name
-struct CountCandidate
+struct BGSBodyPart
 {
     char pad0[0x100];
-    void* m_pField100;  // +0x100
+    void* Data_pActorValue;  // +0x100
 };
 
 bool Actor_IsCrippled(void* aField8, void* aCandidate);
 
 // Counts the candidate when it is the current one.  src: reasoned name
-bool CombatFormulas_lambda_8b8b7bb9_operator_call(CountHolder* self, CountCandidate* arBodyPart)
+bool CombatFormulas_lambda_8b8b7bb9_operator_call(CountHolder* self, BGSBodyPart* arBodyPart)
 {
-    void* candidate = arBodyPart->m_pField100;
+    void* candidate = arBodyPart->Data_pActorValue;
     if (candidate)
     {
-        if (candidate == *(void**)self->m_pField10)
+        if (candidate == *(void**)self->arFunc)
         {
-            if (Actor_IsCrippled(self->m_pField8, candidate))
-                ++*self->m_pCounter;
+            if (Actor_IsCrippled(self->arActor, candidate))
+                ++*self->uicount;
         }
     }
     return true;
@@ -3041,58 +3041,58 @@ namespace ns_BGSTypedFormValuePair_ForEachPairFloat_lambda_c6672402 {
 struct Form
 {
     uint8_t unk00[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
     uint8_t unk1b[5];
     void* ptr;
 };
 
-struct ElementPair
+struct BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal
 {
-    Form* object;
-    uint32_t valueBits;
+    Form* First;
+    uint32_t Second;
 };
 
-struct PairArray
+struct BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal
 {
-    ElementPair* data;
+    BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal* pBuffer;
     uint8_t unk08[8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 struct Context
 {
-    void* unk00;
-    float* total;
+    void* calcLimbDamage;
+    float* ftotalLimbDamage;
 };
 
 extern "C" float CombatFormulas_lambda_a0c20160_operator_call(void* target, float value, void* data);
 
-void BGSTypedFormValuePair_ForEachPairFloat_lambda_c6672402(Context* arFunc, PairArray* array)
+void BGSTypedFormValuePair_ForEachPairFloat_lambda_c6672402(Context* arFunc, BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal* array)
 {
     if (!array)
         return;
 
-    ElementPair* end = 0;
-    ElementPair* begin = 0;
-    if (array->count != 0)
+    BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal* end = 0;
+    BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal* begin = 0;
+    if (array->iSize != 0)
     {
-        begin = array->data;
-        end = begin + array->count;
+        begin = array->pBuffer;
+        end = begin + array->iSize;
     }
 
-    for (ElementPair* pair = begin; pair != end; ++pair)
+    for (BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal* pair = begin; pair != end; ++pair)
     {
-        uint32_t valueBits = pair->valueBits;
-        Form* form = pair->object;
-        if (form && form->formType == 0xc)
+        uint32_t valueBits = pair->Second;
+        Form* form = pair->First;
+        if (form && form->cFormType == 0xc)
         {
             void* ptr = form->ptr;
             float value;
             if (ptr)
-                value = CombatFormulas_lambda_a0c20160_operator_call(arFunc->unk00, *(float*)&valueBits, ptr);
+                value = CombatFormulas_lambda_a0c20160_operator_call(arFunc->calcLimbDamage, *(float*)&valueBits, ptr);
             else
                 value = *(float*)&valueBits;
-            *arFunc->total = value + *arFunc->total;
+            *arFunc->ftotalLimbDamage = value + *arFunc->ftotalLimbDamage;
         }
     }
 }
@@ -3110,45 +3110,45 @@ struct BGSBodyPart {
 // The owner of the tracked-reference table.
 struct BGSBodyPartData {
     char beforeRefs[0x58];
-    BGSBodyPart* refs[26]; // +0x58
+    BGSBodyPart* pPartArray[26]; // +0x58
 };
 
 // The shared reference registry queried by BSTSingletonImplicit_ActorValue_QInstance.
-struct RefRegistry {
+struct ActorValue {
     char beforeNear[0x118];
-    void* nearRef;      // +0x118
+    void* pLEFT_ATTACK_CONDITION;      // +0x118
     char beforePrimary[0xd8];
-    void* primaryRef;   // +0x1f8
+    void* pRIGHT_ATTACK_CONDITION;   // +0x1f8
     char beforeExtra[0x128];
-    void* extraRef;     // +0x328
-    void* extraRef2;    // +0x330
+    void* pATTACK_CONDITION_ALT1;     // +0x328
+    void* pATTACK_CONDITION_ALT2;    // +0x330
 };
 
 // State supplied by the caller: a counter to bump and a probe reference.
 struct CountState {
-    int* count;   // +0x0
-    void* probe;  // +0x8
+    int* uicount;   // +0x0
+    void* arActor;  // +0x8
 };
 
-extern RefRegistry* BSTSingletonImplicit_ActorValue_QInstance();
+extern ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 extern bool Actor_IsCrippled(void* probe, void* handle);
 
 // BGSBodyPartData_ForEachPart_lambda_057807cb
 void BGSBodyPartData_ForEachPart_lambda_057807cb(BGSBodyPartData* owner, CountState* arFunctor)
 {
     for (int i = 0; i < 26; ++i) {
-        BGSBodyPart* ref = owner->refs[i];
+        BGSBodyPart* ref = owner->pPartArray[i];
         if (!ref)
             continue;
         void* handle = ref->Data_pActorValue;
         if (!handle)
             continue;
-        if (BSTSingletonImplicit_ActorValue_QInstance()->primaryRef == handle ||
-            BSTSingletonImplicit_ActorValue_QInstance()->nearRef == handle ||
-            BSTSingletonImplicit_ActorValue_QInstance()->extraRef == handle ||
-            BSTSingletonImplicit_ActorValue_QInstance()->extraRef2 == handle) {
-            if (Actor_IsCrippled(arFunctor->probe, handle))
-                ++*arFunctor->count;
+        if (BSTSingletonImplicit_ActorValue_QInstance()->pRIGHT_ATTACK_CONDITION == handle ||
+            BSTSingletonImplicit_ActorValue_QInstance()->pLEFT_ATTACK_CONDITION == handle ||
+            BSTSingletonImplicit_ActorValue_QInstance()->pATTACK_CONDITION_ALT1 == handle ||
+            BSTSingletonImplicit_ActorValue_QInstance()->pATTACK_CONDITION_ALT2 == handle) {
+            if (Actor_IsCrippled(arFunctor->arActor, handle))
+                ++*arFunctor->uicount;
         }
     }
 }
@@ -3211,9 +3211,9 @@ struct BGSBodyPart // src: reasoned
 // Lambda captured by value for GetCount (offsets from disassembly) // src: reasoned
 struct Lambda_8b8b7bb
 {
-    unsigned int *uiCount;          // +0
+    unsigned int *uicount;          // +0
     Actor *arActor;                 // +8
-    const ActorValueInfo **arActorValue; // +0x10 (pointer to pointer, per disassembly)
+    const ActorValueInfo **arFunc; // +0x10 (pointer to pointer, per disassembly)
 };
 
 // Actor::IsCrippled // src: PDB 1.10.155
@@ -3229,10 +3229,10 @@ void __fastcall BGSBodyPartData_ForEachPart_lambda_8b8b7bb9(BGSBodyPartData *thi
         {
             const ActorValueInfo *pActorValue = (*pPartArray)->pActorValue;
             if (pActorValue != nullptr
-                && pActorValue == *arFunctor->arActorValue
+                && pActorValue == *arFunctor->arFunc
                 && Actor_IsCrippled(arFunctor->arActor, pActorValue))
             {
-                ++*arFunctor->uiCount;
+                ++*arFunctor->uicount;
             }
         }
         ++pPartArray;
@@ -3379,43 +3379,43 @@ uint8_t BGSBodyPart_GetHealthPercent(BGSBodyPart* object)
 struct TargetStruct
 {
     uint64_t unk00[0x2b0 / 8];
-    uint32_t unk2b0;
+    uint32_t WeaponData_eHitBehavior;
 };
 
 struct SourceStruct
 {
     uint64_t unk00[0x118 / 8];
-    uint32_t unk118;
+    uint32_t eHitBehavior;
 };
 
 extern "C" int32_t TESObjectWEAP_GetHitBehavior(TargetStruct* self, SourceStruct* source)
 {
     if (source != nullptr)
     {
-        return (int32_t)source->unk118;
+        return (int32_t)source->eHitBehavior;
     }
 
-    return (int32_t)self->unk2b0;
+    return (int32_t)self->WeaponData_eHitBehavior;
 }
 
 // @f4 0x1406634a0  shared/tesforms/objects/TESObjectWEAP.h:691
 namespace ns_TESObjectWEAP_GetMaxRange {
 // src: reasoned name. Returns the effective value held by the optional source
 // record, falling back to this object's own value when no source is supplied.
-struct ValueSource {
+struct TESObjectWEAP_InstanceData {
     char pad[0xd4];
-    float value;
+    float fMaxRange;
 };
 
-struct ValueHolder {
+struct TESObjectWEAP {
     char pad[0x26c];
-    float value;
+    float WeaponData_fMaxRange;
 
-    float GetEffectiveValue(const ValueSource* source) const;
+    float GetEffectiveValue(const TESObjectWEAP_InstanceData* source) const;
 };
 
-float ValueHolder::GetEffectiveValue(const ValueSource* apData) const {
-    return apData ? apData->value : this->value;
+float TESObjectWEAP::GetEffectiveValue(const TESObjectWEAP_InstanceData* apData) const {
+    return apData ? apData->fMaxRange : this->WeaponData_fMaxRange;
 }
 }   // namespace ns_TESObjectWEAP_GetMaxRange
 
@@ -3538,16 +3538,16 @@ struct BGSObjectInstanceT_TESObjectWEAP_GetObjectInstanceData_Object
 {
     void* BGSObjectInstanceT_TESObjectWEAP_GetObjectInstanceData() const;
 
-    BGSObjectInstanceT_TESObjectWEAP_GetObjectInstanceData_Source* source; // 0x00
-    void*                 cached; // 0x08
+    BGSObjectInstanceT_TESObjectWEAP_GetObjectInstanceData_Source* pObject; // 0x00
+    void*                 spInstanceData; // 0x08
 };
 
 void* BGSObjectInstanceT_TESObjectWEAP_GetObjectInstanceData_Object::BGSObjectInstanceT_TESObjectWEAP_GetObjectInstanceData() const
 {
-    if (cached)
-        return cached;
-    if (source)
-        return source->GetValue();
+    if (spInstanceData)
+        return spInstanceData;
+    if (pObject)
+        return pObject->GetValue();
     return NULL;
 }
 
@@ -3591,20 +3591,20 @@ int NiMax(int iA, int iB) {
 // @f4 0x140663570  shared/ai/ActorValue.h:195
 namespace ns_ActorValue_QAIM_STABILITY {
 // The engine's process-wide singleton. Only the fields this unit touches are named.
-struct UnkSingleton {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
+struct ActorValue {
+    void* pABSORB_CHANCE;
+    void* pACTION_POINTS;
+    void* pAGGRESSION;
+    void* pAGILITY;
+    void* pAIM_STABILITY;
 };
 
-UnkSingleton* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 // Returns the pointer stored at offset 0x20 of the process-wide singleton.
 void* ActorValue_QAIM_STABILITY()
 {
-    return BSTSingletonImplicit_ActorValue_QInstance()->unk20;
+    return BSTSingletonImplicit_ActorValue_QInstance()->pAIM_STABILITY;
 }
 }   // namespace ns_ActorValue_QAIM_STABILITY
 
@@ -3612,116 +3612,116 @@ void* ActorValue_QAIM_STABILITY()
 namespace ns_ActorValue_QATTACK_CONDITION_ALT1 {
 // ActorValue_QATTACK_CONDITION_ALT1: the pointer at +0x328 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
-    uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
-    uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
-    uint64_t unk1E0;  // 1E0
-    uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
-    uint64_t unk240;  // 240
-    uint64_t unk248;  // 248
-    uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
-    uint64_t unk270;  // 270
-    uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
-    uint64_t unk2C0;  // 2C0
-    uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
-    uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
-    uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
-    uint64_t unk310;  // 310
-    uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
-    void*    value;  // 328
+struct ActorValue {
+    uint64_t pABSORB_CHANCE;  // 00
+    uint64_t pACTION_POINTS;  // 08
+    uint64_t pAGGRESSION;  // 10
+    uint64_t pAGILITY;  // 18
+    uint64_t pAIM_STABILITY;  // 20
+    uint64_t pALCHEMY;  // 28
+    uint64_t pANIMATION_MULT;  // 30
+    uint64_t pARMOR_PERKS;  // 38
+    uint64_t pASSISTANCE;  // 40
+    uint64_t pATTACK_DAMAGE_MULT;  // 48
+    uint64_t pBLINDNESS;  // 50
+    uint64_t pBLOCK;  // 58
+    uint64_t pBLOODY_MESS;  // 60
+    uint64_t pBOW_SPEED_BONUS;  // 68
+    uint64_t pBOW_STAGGER_BONUS;  // 70
+    uint64_t pBRAIN_CONDITION;  // 78
+    uint64_t pCARRY_WEIGHT;  // 80
+    uint64_t pCHARISMA;  // 88
+    uint64_t pCOMBAT_HEALTH_REGEN_MULT;  // 90
+    uint64_t pCONFIDENCE;  // 98
+    uint64_t pCRITICAL_CHANCE;  // A0
+    uint64_t pDAMAGE_RESISTANCE;  // A8
+    uint64_t pDEAFNESS;  // B0
+    uint64_t pENCHANTING;  // B8
+    uint64_t pENDURANCE;  // C0
+    uint64_t pENDURANCE_CONDITION;  // C8
+    uint64_t pEXPERIENCE;  // D0
+    uint64_t pHEALTH;  // D8
+    uint64_t pHEAL_RATE_MULT;  // E0
+    uint64_t pIDLE_CHATTER_TIME_MIN;  // E8
+    uint64_t pIDLE_CHATTER_TIME_MAX;  // F0
+    uint64_t pIGNORE_CRIPPLED_LIMBS;  // F8
+    uint64_t pINTELLIGENCE;  // 100
+    uint64_t pINVISIBILITY;  // 108
+    uint64_t pKARMA;  // 110
+    uint64_t pLEFT_ATTACK_CONDITION;  // 118
+    uint64_t pLEFT_ITEM_CHARGE;  // 120
+    uint64_t pLEFT_MOBILITY_CONDITION;  // 128
+    uint64_t pLEFT_WEAPON_SPEED_MULT;  // 130
+    uint64_t pLOCKPICKING;  // 138
+    uint64_t pLUCK;  // 140
+    uint64_t pMASS;  // 148
+    uint64_t pMELEE_DAMAGE;  // 150
+    uint64_t pMORALITY;  // 158
+    uint64_t pMOVEMENT_NOISE_MULT;  // 160
+    uint64_t pNIGHT_EYE_BONUS;  // 168
+    uint64_t pPERCEPTION;  // 170
+    uint64_t pPERCEPTION_CONDITION;  // 178
+    uint64_t pPICKPOCKET;  // 180
+    uint64_t pPOISON_RESISTANCE;  // 188
+    uint64_t pPOWER_ARMOR_BATTERY;  // 190
+    uint64_t pPOWER_ARMOR_HEAD_CONDITION;  // 198
+    uint64_t pPOWER_ARMOR_TORSO_CONDITION;  // 1A0
+    uint64_t pPOWER_ARMOR_LEFT_ARM_CONDITION;  // 1A8
+    uint64_t pPOWER_ARMOR_RIGHT_ARM_CONDITION;  // 1B0
+    uint64_t pPOWER_ARMOR_LEFT_LEG_CONDITION;  // 1B8
+    uint64_t pPOWER_ARMOR_RIGHT_LEG_CONDITION;  // 1C0
+    uint64_t pRAD_HEALTH_MAX;  // 1C8
+    uint64_t pRADS;  // 1D0
+    uint64_t pFATIGUE_AP_MAX;  // 1D8
+    uint64_t pFATIGUE;  // 1E0
+    uint64_t pREFLECT_DAMAGE;  // 1E8
+    uint64_t pRESTORE_CONDITION_RATE;  // 1F0
+    uint64_t pRIGHT_ATTACK_CONDITION;  // 1F8
+    uint64_t pRIGHT_ITEM_CHARGE;  // 200
+    uint64_t pRIGHT_MOBILITY_CONDITION;  // 208
+    uint64_t pROTATION_SPEED_CONDITION;  // 210
+    uint64_t pSHIELD_PERKS;  // 218
+    uint64_t pSHOUT_RECOVERY_MULT;  // 220
+    uint64_t pSNEAK;  // 228
+    uint64_t pSPEECHCRAFT;  // 230
+    uint64_t pSPEED_MULT;  // 238
+    uint64_t pSTAMINA;  // 240
+    uint64_t pSTRENGTH;  // 248
+    uint64_t pSUSPICIOUS;  // 250
+    uint64_t pTELEKINESIS;  // 258
+    uint64_t pUNARMED_DAMAGE;  // 260
+    uint64_t pVANS_PERK;  // 268
+    uint64_t pWARD_POWER;  // 270
+    uint64_t pWAITING_FOR_PLAYER;  // 278
+    uint64_t pWATER_BREATHING;  // 280
+    uint64_t pWATER_WALKING;  // 288
+    uint64_t pWEAPON_SPEED_MULT;  // 290
+    uint64_t pWEAP_RELOAD_SPEED_MULT;  // 298
+    uint64_t pRESTORE_HEALTH_RATE;  // 2A0
+    uint64_t pRESTORE_AP_RATE;  // 2A8
+    uint64_t pAP_RATE_MULT;  // 2B0
+    uint64_t pRESTORE_RADS_RATE;  // 2B8
+    uint64_t pRADS_RATE_MULT;  // 2C0
+    uint64_t pRESTORE_FATIGUE_RATE;  // 2C8
+    uint64_t pFATIGUE_RATE_MULT;  // 2D0
+    uint64_t pCONDITION_RATE_MULT;  // 2D8
+    uint64_t pFIRE_RESISTANCE;  // 2E0
+    uint64_t pELECTRICAL_RESISTANCE;  // 2E8
+    uint64_t pFROST_RESISTANCE;  // 2F0
+    uint64_t pMAGIC_RESISTANCE;  // 2F8
+    uint64_t pRAD_INGESTION_RESISTANCE;  // 300
+    uint64_t pRAD_EXPOSURE_RESISTANCE;  // 308
+    uint64_t pENERGY;  // 310
+    uint64_t pENERGY_RESISTANCE;  // 318
+    uint64_t pPARALYSIS;  // 320
+    void*    pATTACK_CONDITION_ALT1;  // 328
 };
 
-Inner* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* ActorValue_QATTACK_CONDITION_ALT1()
 {
-    return BSTSingletonImplicit_ActorValue_QInstance()->value;
+    return BSTSingletonImplicit_ActorValue_QInstance()->pATTACK_CONDITION_ALT1;
 }
 }   // namespace ns_ActorValue_QATTACK_CONDITION_ALT1
 
@@ -3729,117 +3729,117 @@ void* ActorValue_QATTACK_CONDITION_ALT1()
 namespace ns_ActorValue_QATTACK_CONDITION_ALT2 {
 // ActorValue_QATTACK_CONDITION_ALT2: the pointer at +0x330 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
-    uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
-    uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
-    uint64_t unk1E0;  // 1E0
-    uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
-    uint64_t unk240;  // 240
-    uint64_t unk248;  // 248
-    uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
-    uint64_t unk270;  // 270
-    uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
-    uint64_t unk2C0;  // 2C0
-    uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
-    uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
-    uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
-    uint64_t unk310;  // 310
-    uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
-    uint64_t unk328;  // 328
-    void*    value;  // 330
+struct ActorValue {
+    uint64_t pABSORB_CHANCE;  // 00
+    uint64_t pACTION_POINTS;  // 08
+    uint64_t pAGGRESSION;  // 10
+    uint64_t pAGILITY;  // 18
+    uint64_t pAIM_STABILITY;  // 20
+    uint64_t pALCHEMY;  // 28
+    uint64_t pANIMATION_MULT;  // 30
+    uint64_t pARMOR_PERKS;  // 38
+    uint64_t pASSISTANCE;  // 40
+    uint64_t pATTACK_DAMAGE_MULT;  // 48
+    uint64_t pBLINDNESS;  // 50
+    uint64_t pBLOCK;  // 58
+    uint64_t pBLOODY_MESS;  // 60
+    uint64_t pBOW_SPEED_BONUS;  // 68
+    uint64_t pBOW_STAGGER_BONUS;  // 70
+    uint64_t pBRAIN_CONDITION;  // 78
+    uint64_t pCARRY_WEIGHT;  // 80
+    uint64_t pCHARISMA;  // 88
+    uint64_t pCOMBAT_HEALTH_REGEN_MULT;  // 90
+    uint64_t pCONFIDENCE;  // 98
+    uint64_t pCRITICAL_CHANCE;  // A0
+    uint64_t pDAMAGE_RESISTANCE;  // A8
+    uint64_t pDEAFNESS;  // B0
+    uint64_t pENCHANTING;  // B8
+    uint64_t pENDURANCE;  // C0
+    uint64_t pENDURANCE_CONDITION;  // C8
+    uint64_t pEXPERIENCE;  // D0
+    uint64_t pHEALTH;  // D8
+    uint64_t pHEAL_RATE_MULT;  // E0
+    uint64_t pIDLE_CHATTER_TIME_MIN;  // E8
+    uint64_t pIDLE_CHATTER_TIME_MAX;  // F0
+    uint64_t pIGNORE_CRIPPLED_LIMBS;  // F8
+    uint64_t pINTELLIGENCE;  // 100
+    uint64_t pINVISIBILITY;  // 108
+    uint64_t pKARMA;  // 110
+    uint64_t pLEFT_ATTACK_CONDITION;  // 118
+    uint64_t pLEFT_ITEM_CHARGE;  // 120
+    uint64_t pLEFT_MOBILITY_CONDITION;  // 128
+    uint64_t pLEFT_WEAPON_SPEED_MULT;  // 130
+    uint64_t pLOCKPICKING;  // 138
+    uint64_t pLUCK;  // 140
+    uint64_t pMASS;  // 148
+    uint64_t pMELEE_DAMAGE;  // 150
+    uint64_t pMORALITY;  // 158
+    uint64_t pMOVEMENT_NOISE_MULT;  // 160
+    uint64_t pNIGHT_EYE_BONUS;  // 168
+    uint64_t pPERCEPTION;  // 170
+    uint64_t pPERCEPTION_CONDITION;  // 178
+    uint64_t pPICKPOCKET;  // 180
+    uint64_t pPOISON_RESISTANCE;  // 188
+    uint64_t pPOWER_ARMOR_BATTERY;  // 190
+    uint64_t pPOWER_ARMOR_HEAD_CONDITION;  // 198
+    uint64_t pPOWER_ARMOR_TORSO_CONDITION;  // 1A0
+    uint64_t pPOWER_ARMOR_LEFT_ARM_CONDITION;  // 1A8
+    uint64_t pPOWER_ARMOR_RIGHT_ARM_CONDITION;  // 1B0
+    uint64_t pPOWER_ARMOR_LEFT_LEG_CONDITION;  // 1B8
+    uint64_t pPOWER_ARMOR_RIGHT_LEG_CONDITION;  // 1C0
+    uint64_t pRAD_HEALTH_MAX;  // 1C8
+    uint64_t pRADS;  // 1D0
+    uint64_t pFATIGUE_AP_MAX;  // 1D8
+    uint64_t pFATIGUE;  // 1E0
+    uint64_t pREFLECT_DAMAGE;  // 1E8
+    uint64_t pRESTORE_CONDITION_RATE;  // 1F0
+    uint64_t pRIGHT_ATTACK_CONDITION;  // 1F8
+    uint64_t pRIGHT_ITEM_CHARGE;  // 200
+    uint64_t pRIGHT_MOBILITY_CONDITION;  // 208
+    uint64_t pROTATION_SPEED_CONDITION;  // 210
+    uint64_t pSHIELD_PERKS;  // 218
+    uint64_t pSHOUT_RECOVERY_MULT;  // 220
+    uint64_t pSNEAK;  // 228
+    uint64_t pSPEECHCRAFT;  // 230
+    uint64_t pSPEED_MULT;  // 238
+    uint64_t pSTAMINA;  // 240
+    uint64_t pSTRENGTH;  // 248
+    uint64_t pSUSPICIOUS;  // 250
+    uint64_t pTELEKINESIS;  // 258
+    uint64_t pUNARMED_DAMAGE;  // 260
+    uint64_t pVANS_PERK;  // 268
+    uint64_t pWARD_POWER;  // 270
+    uint64_t pWAITING_FOR_PLAYER;  // 278
+    uint64_t pWATER_BREATHING;  // 280
+    uint64_t pWATER_WALKING;  // 288
+    uint64_t pWEAPON_SPEED_MULT;  // 290
+    uint64_t pWEAP_RELOAD_SPEED_MULT;  // 298
+    uint64_t pRESTORE_HEALTH_RATE;  // 2A0
+    uint64_t pRESTORE_AP_RATE;  // 2A8
+    uint64_t pAP_RATE_MULT;  // 2B0
+    uint64_t pRESTORE_RADS_RATE;  // 2B8
+    uint64_t pRADS_RATE_MULT;  // 2C0
+    uint64_t pRESTORE_FATIGUE_RATE;  // 2C8
+    uint64_t pFATIGUE_RATE_MULT;  // 2D0
+    uint64_t pCONDITION_RATE_MULT;  // 2D8
+    uint64_t pFIRE_RESISTANCE;  // 2E0
+    uint64_t pELECTRICAL_RESISTANCE;  // 2E8
+    uint64_t pFROST_RESISTANCE;  // 2F0
+    uint64_t pMAGIC_RESISTANCE;  // 2F8
+    uint64_t pRAD_INGESTION_RESISTANCE;  // 300
+    uint64_t pRAD_EXPOSURE_RESISTANCE;  // 308
+    uint64_t pENERGY;  // 310
+    uint64_t pENERGY_RESISTANCE;  // 318
+    uint64_t pPARALYSIS;  // 320
+    uint64_t pATTACK_CONDITION_ALT1;  // 328
+    void*    pATTACK_CONDITION_ALT2;  // 330
 };
 
-Inner* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* ActorValue_QATTACK_CONDITION_ALT2()
 {
-    return BSTSingletonImplicit_ActorValue_QInstance()->value;
+    return BSTSingletonImplicit_ActorValue_QInstance()->pATTACK_CONDITION_ALT2;
 }
 }   // namespace ns_ActorValue_QATTACK_CONDITION_ALT2
 
@@ -3869,35 +3869,35 @@ void* ActorValue_QBLOCK() { return *(void**)((char*)BSTSingletonImplicit_ActorVa
 namespace ns_ActorValue_QCRITICAL_CHANCE {
 // ActorValue_QCRITICAL_CHANCE: the pointer at +0xA0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    void*    value;  // A0
+struct ActorValue {
+    uint64_t pABSORB_CHANCE;  // 00
+    uint64_t pACTION_POINTS;  // 08
+    uint64_t pAGGRESSION;  // 10
+    uint64_t pAGILITY;  // 18
+    uint64_t pAIM_STABILITY;  // 20
+    uint64_t pALCHEMY;  // 28
+    uint64_t pANIMATION_MULT;  // 30
+    uint64_t pARMOR_PERKS;  // 38
+    uint64_t pASSISTANCE;  // 40
+    uint64_t pATTACK_DAMAGE_MULT;  // 48
+    uint64_t pBLINDNESS;  // 50
+    uint64_t pBLOCK;  // 58
+    uint64_t pBLOODY_MESS;  // 60
+    uint64_t pBOW_SPEED_BONUS;  // 68
+    uint64_t pBOW_STAGGER_BONUS;  // 70
+    uint64_t pBRAIN_CONDITION;  // 78
+    uint64_t pCARRY_WEIGHT;  // 80
+    uint64_t pCHARISMA;  // 88
+    uint64_t pCOMBAT_HEALTH_REGEN_MULT;  // 90
+    uint64_t pCONFIDENCE;  // 98
+    void*    pCRITICAL_CHANCE;  // A0
 };
 
-Inner* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* ActorValue_QCRITICAL_CHANCE()
 {
-    return BSTSingletonImplicit_ActorValue_QInstance()->value;
+    return BSTSingletonImplicit_ActorValue_QInstance()->pCRITICAL_CHANCE;
 }
 }   // namespace ns_ActorValue_QCRITICAL_CHANCE
 
@@ -3922,114 +3922,114 @@ ActorValue* ActorValue_QELECTRICAL_RESISTANCE()
 namespace ns_ActorValue_QENERGY_RESISTANCE {
 // ActorValue_QENERGY_RESISTANCE: the pointer at +0x318 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
-    uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
-    uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
-    uint64_t unk1E0;  // 1E0
-    uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
-    uint64_t unk240;  // 240
-    uint64_t unk248;  // 248
-    uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
-    uint64_t unk270;  // 270
-    uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
-    uint64_t unk2C0;  // 2C0
-    uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
-    uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
-    uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
-    uint64_t unk310;  // 310
-    void*    value;  // 318
+struct ActorValue {
+    uint64_t pABSORB_CHANCE;  // 00
+    uint64_t pACTION_POINTS;  // 08
+    uint64_t pAGGRESSION;  // 10
+    uint64_t pAGILITY;  // 18
+    uint64_t pAIM_STABILITY;  // 20
+    uint64_t pALCHEMY;  // 28
+    uint64_t pANIMATION_MULT;  // 30
+    uint64_t pARMOR_PERKS;  // 38
+    uint64_t pASSISTANCE;  // 40
+    uint64_t pATTACK_DAMAGE_MULT;  // 48
+    uint64_t pBLINDNESS;  // 50
+    uint64_t pBLOCK;  // 58
+    uint64_t pBLOODY_MESS;  // 60
+    uint64_t pBOW_SPEED_BONUS;  // 68
+    uint64_t pBOW_STAGGER_BONUS;  // 70
+    uint64_t pBRAIN_CONDITION;  // 78
+    uint64_t pCARRY_WEIGHT;  // 80
+    uint64_t pCHARISMA;  // 88
+    uint64_t pCOMBAT_HEALTH_REGEN_MULT;  // 90
+    uint64_t pCONFIDENCE;  // 98
+    uint64_t pCRITICAL_CHANCE;  // A0
+    uint64_t pDAMAGE_RESISTANCE;  // A8
+    uint64_t pDEAFNESS;  // B0
+    uint64_t pENCHANTING;  // B8
+    uint64_t pENDURANCE;  // C0
+    uint64_t pENDURANCE_CONDITION;  // C8
+    uint64_t pEXPERIENCE;  // D0
+    uint64_t pHEALTH;  // D8
+    uint64_t pHEAL_RATE_MULT;  // E0
+    uint64_t pIDLE_CHATTER_TIME_MIN;  // E8
+    uint64_t pIDLE_CHATTER_TIME_MAX;  // F0
+    uint64_t pIGNORE_CRIPPLED_LIMBS;  // F8
+    uint64_t pINTELLIGENCE;  // 100
+    uint64_t pINVISIBILITY;  // 108
+    uint64_t pKARMA;  // 110
+    uint64_t pLEFT_ATTACK_CONDITION;  // 118
+    uint64_t pLEFT_ITEM_CHARGE;  // 120
+    uint64_t pLEFT_MOBILITY_CONDITION;  // 128
+    uint64_t pLEFT_WEAPON_SPEED_MULT;  // 130
+    uint64_t pLOCKPICKING;  // 138
+    uint64_t pLUCK;  // 140
+    uint64_t pMASS;  // 148
+    uint64_t pMELEE_DAMAGE;  // 150
+    uint64_t pMORALITY;  // 158
+    uint64_t pMOVEMENT_NOISE_MULT;  // 160
+    uint64_t pNIGHT_EYE_BONUS;  // 168
+    uint64_t pPERCEPTION;  // 170
+    uint64_t pPERCEPTION_CONDITION;  // 178
+    uint64_t pPICKPOCKET;  // 180
+    uint64_t pPOISON_RESISTANCE;  // 188
+    uint64_t pPOWER_ARMOR_BATTERY;  // 190
+    uint64_t pPOWER_ARMOR_HEAD_CONDITION;  // 198
+    uint64_t pPOWER_ARMOR_TORSO_CONDITION;  // 1A0
+    uint64_t pPOWER_ARMOR_LEFT_ARM_CONDITION;  // 1A8
+    uint64_t pPOWER_ARMOR_RIGHT_ARM_CONDITION;  // 1B0
+    uint64_t pPOWER_ARMOR_LEFT_LEG_CONDITION;  // 1B8
+    uint64_t pPOWER_ARMOR_RIGHT_LEG_CONDITION;  // 1C0
+    uint64_t pRAD_HEALTH_MAX;  // 1C8
+    uint64_t pRADS;  // 1D0
+    uint64_t pFATIGUE_AP_MAX;  // 1D8
+    uint64_t pFATIGUE;  // 1E0
+    uint64_t pREFLECT_DAMAGE;  // 1E8
+    uint64_t pRESTORE_CONDITION_RATE;  // 1F0
+    uint64_t pRIGHT_ATTACK_CONDITION;  // 1F8
+    uint64_t pRIGHT_ITEM_CHARGE;  // 200
+    uint64_t pRIGHT_MOBILITY_CONDITION;  // 208
+    uint64_t pROTATION_SPEED_CONDITION;  // 210
+    uint64_t pSHIELD_PERKS;  // 218
+    uint64_t pSHOUT_RECOVERY_MULT;  // 220
+    uint64_t pSNEAK;  // 228
+    uint64_t pSPEECHCRAFT;  // 230
+    uint64_t pSPEED_MULT;  // 238
+    uint64_t pSTAMINA;  // 240
+    uint64_t pSTRENGTH;  // 248
+    uint64_t pSUSPICIOUS;  // 250
+    uint64_t pTELEKINESIS;  // 258
+    uint64_t pUNARMED_DAMAGE;  // 260
+    uint64_t pVANS_PERK;  // 268
+    uint64_t pWARD_POWER;  // 270
+    uint64_t pWAITING_FOR_PLAYER;  // 278
+    uint64_t pWATER_BREATHING;  // 280
+    uint64_t pWATER_WALKING;  // 288
+    uint64_t pWEAPON_SPEED_MULT;  // 290
+    uint64_t pWEAP_RELOAD_SPEED_MULT;  // 298
+    uint64_t pRESTORE_HEALTH_RATE;  // 2A0
+    uint64_t pRESTORE_AP_RATE;  // 2A8
+    uint64_t pAP_RATE_MULT;  // 2B0
+    uint64_t pRESTORE_RADS_RATE;  // 2B8
+    uint64_t pRADS_RATE_MULT;  // 2C0
+    uint64_t pRESTORE_FATIGUE_RATE;  // 2C8
+    uint64_t pFATIGUE_RATE_MULT;  // 2D0
+    uint64_t pCONDITION_RATE_MULT;  // 2D8
+    uint64_t pFIRE_RESISTANCE;  // 2E0
+    uint64_t pELECTRICAL_RESISTANCE;  // 2E8
+    uint64_t pFROST_RESISTANCE;  // 2F0
+    uint64_t pMAGIC_RESISTANCE;  // 2F8
+    uint64_t pRAD_INGESTION_RESISTANCE;  // 300
+    uint64_t pRAD_EXPOSURE_RESISTANCE;  // 308
+    uint64_t pENERGY;  // 310
+    void*    pENERGY_RESISTANCE;  // 318
 };
 
-Inner* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* ActorValue_QENERGY_RESISTANCE()
 {
-    return BSTSingletonImplicit_ActorValue_QInstance()->value;
+    return BSTSingletonImplicit_ActorValue_QInstance()->pENERGY_RESISTANCE;
 }
 }   // namespace ns_ActorValue_QENERGY_RESISTANCE
 
@@ -4037,107 +4037,107 @@ void* ActorValue_QENERGY_RESISTANCE()
 namespace ns_ActorValue_QFIRE_RESISTANCE {
 // ActorValue_QFIRE_RESISTANCE: the pointer at +0x2E0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
-    uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
-    uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
-    uint64_t unk1E0;  // 1E0
-    uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
-    uint64_t unk240;  // 240
-    uint64_t unk248;  // 248
-    uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
-    uint64_t unk270;  // 270
-    uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
-    uint64_t unk2C0;  // 2C0
-    uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
-    uint64_t unk2D8;  // 2D8
-    void*    value;  // 2E0
+struct ActorValue {
+    uint64_t pABSORB_CHANCE;  // 00
+    uint64_t pACTION_POINTS;  // 08
+    uint64_t pAGGRESSION;  // 10
+    uint64_t pAGILITY;  // 18
+    uint64_t pAIM_STABILITY;  // 20
+    uint64_t pALCHEMY;  // 28
+    uint64_t pANIMATION_MULT;  // 30
+    uint64_t pARMOR_PERKS;  // 38
+    uint64_t pASSISTANCE;  // 40
+    uint64_t pATTACK_DAMAGE_MULT;  // 48
+    uint64_t pBLINDNESS;  // 50
+    uint64_t pBLOCK;  // 58
+    uint64_t pBLOODY_MESS;  // 60
+    uint64_t pBOW_SPEED_BONUS;  // 68
+    uint64_t pBOW_STAGGER_BONUS;  // 70
+    uint64_t pBRAIN_CONDITION;  // 78
+    uint64_t pCARRY_WEIGHT;  // 80
+    uint64_t pCHARISMA;  // 88
+    uint64_t pCOMBAT_HEALTH_REGEN_MULT;  // 90
+    uint64_t pCONFIDENCE;  // 98
+    uint64_t pCRITICAL_CHANCE;  // A0
+    uint64_t pDAMAGE_RESISTANCE;  // A8
+    uint64_t pDEAFNESS;  // B0
+    uint64_t pENCHANTING;  // B8
+    uint64_t pENDURANCE;  // C0
+    uint64_t pENDURANCE_CONDITION;  // C8
+    uint64_t pEXPERIENCE;  // D0
+    uint64_t pHEALTH;  // D8
+    uint64_t pHEAL_RATE_MULT;  // E0
+    uint64_t pIDLE_CHATTER_TIME_MIN;  // E8
+    uint64_t pIDLE_CHATTER_TIME_MAX;  // F0
+    uint64_t pIGNORE_CRIPPLED_LIMBS;  // F8
+    uint64_t pINTELLIGENCE;  // 100
+    uint64_t pINVISIBILITY;  // 108
+    uint64_t pKARMA;  // 110
+    uint64_t pLEFT_ATTACK_CONDITION;  // 118
+    uint64_t pLEFT_ITEM_CHARGE;  // 120
+    uint64_t pLEFT_MOBILITY_CONDITION;  // 128
+    uint64_t pLEFT_WEAPON_SPEED_MULT;  // 130
+    uint64_t pLOCKPICKING;  // 138
+    uint64_t pLUCK;  // 140
+    uint64_t pMASS;  // 148
+    uint64_t pMELEE_DAMAGE;  // 150
+    uint64_t pMORALITY;  // 158
+    uint64_t pMOVEMENT_NOISE_MULT;  // 160
+    uint64_t pNIGHT_EYE_BONUS;  // 168
+    uint64_t pPERCEPTION;  // 170
+    uint64_t pPERCEPTION_CONDITION;  // 178
+    uint64_t pPICKPOCKET;  // 180
+    uint64_t pPOISON_RESISTANCE;  // 188
+    uint64_t pPOWER_ARMOR_BATTERY;  // 190
+    uint64_t pPOWER_ARMOR_HEAD_CONDITION;  // 198
+    uint64_t pPOWER_ARMOR_TORSO_CONDITION;  // 1A0
+    uint64_t pPOWER_ARMOR_LEFT_ARM_CONDITION;  // 1A8
+    uint64_t pPOWER_ARMOR_RIGHT_ARM_CONDITION;  // 1B0
+    uint64_t pPOWER_ARMOR_LEFT_LEG_CONDITION;  // 1B8
+    uint64_t pPOWER_ARMOR_RIGHT_LEG_CONDITION;  // 1C0
+    uint64_t pRAD_HEALTH_MAX;  // 1C8
+    uint64_t pRADS;  // 1D0
+    uint64_t pFATIGUE_AP_MAX;  // 1D8
+    uint64_t pFATIGUE;  // 1E0
+    uint64_t pREFLECT_DAMAGE;  // 1E8
+    uint64_t pRESTORE_CONDITION_RATE;  // 1F0
+    uint64_t pRIGHT_ATTACK_CONDITION;  // 1F8
+    uint64_t pRIGHT_ITEM_CHARGE;  // 200
+    uint64_t pRIGHT_MOBILITY_CONDITION;  // 208
+    uint64_t pROTATION_SPEED_CONDITION;  // 210
+    uint64_t pSHIELD_PERKS;  // 218
+    uint64_t pSHOUT_RECOVERY_MULT;  // 220
+    uint64_t pSNEAK;  // 228
+    uint64_t pSPEECHCRAFT;  // 230
+    uint64_t pSPEED_MULT;  // 238
+    uint64_t pSTAMINA;  // 240
+    uint64_t pSTRENGTH;  // 248
+    uint64_t pSUSPICIOUS;  // 250
+    uint64_t pTELEKINESIS;  // 258
+    uint64_t pUNARMED_DAMAGE;  // 260
+    uint64_t pVANS_PERK;  // 268
+    uint64_t pWARD_POWER;  // 270
+    uint64_t pWAITING_FOR_PLAYER;  // 278
+    uint64_t pWATER_BREATHING;  // 280
+    uint64_t pWATER_WALKING;  // 288
+    uint64_t pWEAPON_SPEED_MULT;  // 290
+    uint64_t pWEAP_RELOAD_SPEED_MULT;  // 298
+    uint64_t pRESTORE_HEALTH_RATE;  // 2A0
+    uint64_t pRESTORE_AP_RATE;  // 2A8
+    uint64_t pAP_RATE_MULT;  // 2B0
+    uint64_t pRESTORE_RADS_RATE;  // 2B8
+    uint64_t pRADS_RATE_MULT;  // 2C0
+    uint64_t pRESTORE_FATIGUE_RATE;  // 2C8
+    uint64_t pFATIGUE_RATE_MULT;  // 2D0
+    uint64_t pCONDITION_RATE_MULT;  // 2D8
+    void*    pFIRE_RESISTANCE;  // 2E0
 };
 
-Inner* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* ActorValue_QFIRE_RESISTANCE()
 {
-    return BSTSingletonImplicit_ActorValue_QInstance()->value;
+    return BSTSingletonImplicit_ActorValue_QInstance()->pFIRE_RESISTANCE;
 }
 }   // namespace ns_ActorValue_QFIRE_RESISTANCE
 
@@ -4145,109 +4145,109 @@ void* ActorValue_QFIRE_RESISTANCE()
 namespace ns_ActorValue_QFROST_RESISTANCE {
 // ActorValue_QFROST_RESISTANCE: the pointer at +0x2F0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
-    uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
-    uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
-    uint64_t unk1E0;  // 1E0
-    uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
-    uint64_t unk240;  // 240
-    uint64_t unk248;  // 248
-    uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
-    uint64_t unk270;  // 270
-    uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
-    uint64_t unk2C0;  // 2C0
-    uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
-    uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
-    void*    value;  // 2F0
+struct ActorValue {
+    uint64_t pABSORB_CHANCE;  // 00
+    uint64_t pACTION_POINTS;  // 08
+    uint64_t pAGGRESSION;  // 10
+    uint64_t pAGILITY;  // 18
+    uint64_t pAIM_STABILITY;  // 20
+    uint64_t pALCHEMY;  // 28
+    uint64_t pANIMATION_MULT;  // 30
+    uint64_t pARMOR_PERKS;  // 38
+    uint64_t pASSISTANCE;  // 40
+    uint64_t pATTACK_DAMAGE_MULT;  // 48
+    uint64_t pBLINDNESS;  // 50
+    uint64_t pBLOCK;  // 58
+    uint64_t pBLOODY_MESS;  // 60
+    uint64_t pBOW_SPEED_BONUS;  // 68
+    uint64_t pBOW_STAGGER_BONUS;  // 70
+    uint64_t pBRAIN_CONDITION;  // 78
+    uint64_t pCARRY_WEIGHT;  // 80
+    uint64_t pCHARISMA;  // 88
+    uint64_t pCOMBAT_HEALTH_REGEN_MULT;  // 90
+    uint64_t pCONFIDENCE;  // 98
+    uint64_t pCRITICAL_CHANCE;  // A0
+    uint64_t pDAMAGE_RESISTANCE;  // A8
+    uint64_t pDEAFNESS;  // B0
+    uint64_t pENCHANTING;  // B8
+    uint64_t pENDURANCE;  // C0
+    uint64_t pENDURANCE_CONDITION;  // C8
+    uint64_t pEXPERIENCE;  // D0
+    uint64_t pHEALTH;  // D8
+    uint64_t pHEAL_RATE_MULT;  // E0
+    uint64_t pIDLE_CHATTER_TIME_MIN;  // E8
+    uint64_t pIDLE_CHATTER_TIME_MAX;  // F0
+    uint64_t pIGNORE_CRIPPLED_LIMBS;  // F8
+    uint64_t pINTELLIGENCE;  // 100
+    uint64_t pINVISIBILITY;  // 108
+    uint64_t pKARMA;  // 110
+    uint64_t pLEFT_ATTACK_CONDITION;  // 118
+    uint64_t pLEFT_ITEM_CHARGE;  // 120
+    uint64_t pLEFT_MOBILITY_CONDITION;  // 128
+    uint64_t pLEFT_WEAPON_SPEED_MULT;  // 130
+    uint64_t pLOCKPICKING;  // 138
+    uint64_t pLUCK;  // 140
+    uint64_t pMASS;  // 148
+    uint64_t pMELEE_DAMAGE;  // 150
+    uint64_t pMORALITY;  // 158
+    uint64_t pMOVEMENT_NOISE_MULT;  // 160
+    uint64_t pNIGHT_EYE_BONUS;  // 168
+    uint64_t pPERCEPTION;  // 170
+    uint64_t pPERCEPTION_CONDITION;  // 178
+    uint64_t pPICKPOCKET;  // 180
+    uint64_t pPOISON_RESISTANCE;  // 188
+    uint64_t pPOWER_ARMOR_BATTERY;  // 190
+    uint64_t pPOWER_ARMOR_HEAD_CONDITION;  // 198
+    uint64_t pPOWER_ARMOR_TORSO_CONDITION;  // 1A0
+    uint64_t pPOWER_ARMOR_LEFT_ARM_CONDITION;  // 1A8
+    uint64_t pPOWER_ARMOR_RIGHT_ARM_CONDITION;  // 1B0
+    uint64_t pPOWER_ARMOR_LEFT_LEG_CONDITION;  // 1B8
+    uint64_t pPOWER_ARMOR_RIGHT_LEG_CONDITION;  // 1C0
+    uint64_t pRAD_HEALTH_MAX;  // 1C8
+    uint64_t pRADS;  // 1D0
+    uint64_t pFATIGUE_AP_MAX;  // 1D8
+    uint64_t pFATIGUE;  // 1E0
+    uint64_t pREFLECT_DAMAGE;  // 1E8
+    uint64_t pRESTORE_CONDITION_RATE;  // 1F0
+    uint64_t pRIGHT_ATTACK_CONDITION;  // 1F8
+    uint64_t pRIGHT_ITEM_CHARGE;  // 200
+    uint64_t pRIGHT_MOBILITY_CONDITION;  // 208
+    uint64_t pROTATION_SPEED_CONDITION;  // 210
+    uint64_t pSHIELD_PERKS;  // 218
+    uint64_t pSHOUT_RECOVERY_MULT;  // 220
+    uint64_t pSNEAK;  // 228
+    uint64_t pSPEECHCRAFT;  // 230
+    uint64_t pSPEED_MULT;  // 238
+    uint64_t pSTAMINA;  // 240
+    uint64_t pSTRENGTH;  // 248
+    uint64_t pSUSPICIOUS;  // 250
+    uint64_t pTELEKINESIS;  // 258
+    uint64_t pUNARMED_DAMAGE;  // 260
+    uint64_t pVANS_PERK;  // 268
+    uint64_t pWARD_POWER;  // 270
+    uint64_t pWAITING_FOR_PLAYER;  // 278
+    uint64_t pWATER_BREATHING;  // 280
+    uint64_t pWATER_WALKING;  // 288
+    uint64_t pWEAPON_SPEED_MULT;  // 290
+    uint64_t pWEAP_RELOAD_SPEED_MULT;  // 298
+    uint64_t pRESTORE_HEALTH_RATE;  // 2A0
+    uint64_t pRESTORE_AP_RATE;  // 2A8
+    uint64_t pAP_RATE_MULT;  // 2B0
+    uint64_t pRESTORE_RADS_RATE;  // 2B8
+    uint64_t pRADS_RATE_MULT;  // 2C0
+    uint64_t pRESTORE_FATIGUE_RATE;  // 2C8
+    uint64_t pFATIGUE_RATE_MULT;  // 2D0
+    uint64_t pCONDITION_RATE_MULT;  // 2D8
+    uint64_t pFIRE_RESISTANCE;  // 2E0
+    uint64_t pELECTRICAL_RESISTANCE;  // 2E8
+    void*    pFROST_RESISTANCE;  // 2F0
 };
 
-Inner* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* ActorValue_QFROST_RESISTANCE()
 {
-    return BSTSingletonImplicit_ActorValue_QInstance()->value;
+    return BSTSingletonImplicit_ActorValue_QInstance()->pFROST_RESISTANCE;
 }
 }   // namespace ns_ActorValue_QFROST_RESISTANCE
 
@@ -4255,50 +4255,50 @@ void* ActorValue_QFROST_RESISTANCE()
 namespace ns_ActorValue_QLEFT_ATTACK_CONDITION {
 // ActorValue_QLEFT_ATTACK_CONDITION: the pointer at +0x118 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    void*    value;  // 118
+struct ActorValue {
+    uint64_t pABSORB_CHANCE;  // 00
+    uint64_t pACTION_POINTS;  // 08
+    uint64_t pAGGRESSION;  // 10
+    uint64_t pAGILITY;  // 18
+    uint64_t pAIM_STABILITY;  // 20
+    uint64_t pALCHEMY;  // 28
+    uint64_t pANIMATION_MULT;  // 30
+    uint64_t pARMOR_PERKS;  // 38
+    uint64_t pASSISTANCE;  // 40
+    uint64_t pATTACK_DAMAGE_MULT;  // 48
+    uint64_t pBLINDNESS;  // 50
+    uint64_t pBLOCK;  // 58
+    uint64_t pBLOODY_MESS;  // 60
+    uint64_t pBOW_SPEED_BONUS;  // 68
+    uint64_t pBOW_STAGGER_BONUS;  // 70
+    uint64_t pBRAIN_CONDITION;  // 78
+    uint64_t pCARRY_WEIGHT;  // 80
+    uint64_t pCHARISMA;  // 88
+    uint64_t pCOMBAT_HEALTH_REGEN_MULT;  // 90
+    uint64_t pCONFIDENCE;  // 98
+    uint64_t pCRITICAL_CHANCE;  // A0
+    uint64_t pDAMAGE_RESISTANCE;  // A8
+    uint64_t pDEAFNESS;  // B0
+    uint64_t pENCHANTING;  // B8
+    uint64_t pENDURANCE;  // C0
+    uint64_t pENDURANCE_CONDITION;  // C8
+    uint64_t pEXPERIENCE;  // D0
+    uint64_t pHEALTH;  // D8
+    uint64_t pHEAL_RATE_MULT;  // E0
+    uint64_t pIDLE_CHATTER_TIME_MIN;  // E8
+    uint64_t pIDLE_CHATTER_TIME_MAX;  // F0
+    uint64_t pIGNORE_CRIPPLED_LIMBS;  // F8
+    uint64_t pINTELLIGENCE;  // 100
+    uint64_t pINVISIBILITY;  // 108
+    uint64_t pKARMA;  // 110
+    void*    pLEFT_ATTACK_CONDITION;  // 118
 };
 
-Inner* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* ActorValue_QLEFT_ATTACK_CONDITION()
 {
-    return BSTSingletonImplicit_ActorValue_QInstance()->value;
+    return BSTSingletonImplicit_ActorValue_QInstance()->pLEFT_ATTACK_CONDITION;
 }
 }   // namespace ns_ActorValue_QLEFT_ATTACK_CONDITION
 
@@ -4306,53 +4306,53 @@ void* ActorValue_QLEFT_ATTACK_CONDITION()
 namespace ns_ActorValue_QLEFT_WEAPON_SPEED_MULT {
 // ActorValue_QLEFT_WEAPON_SPEED_MULT: the pointer at +0x130 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    void*    value;  // 130
+struct ActorValue {
+    uint64_t pABSORB_CHANCE;  // 00
+    uint64_t pACTION_POINTS;  // 08
+    uint64_t pAGGRESSION;  // 10
+    uint64_t pAGILITY;  // 18
+    uint64_t pAIM_STABILITY;  // 20
+    uint64_t pALCHEMY;  // 28
+    uint64_t pANIMATION_MULT;  // 30
+    uint64_t pARMOR_PERKS;  // 38
+    uint64_t pASSISTANCE;  // 40
+    uint64_t pATTACK_DAMAGE_MULT;  // 48
+    uint64_t pBLINDNESS;  // 50
+    uint64_t pBLOCK;  // 58
+    uint64_t pBLOODY_MESS;  // 60
+    uint64_t pBOW_SPEED_BONUS;  // 68
+    uint64_t pBOW_STAGGER_BONUS;  // 70
+    uint64_t pBRAIN_CONDITION;  // 78
+    uint64_t pCARRY_WEIGHT;  // 80
+    uint64_t pCHARISMA;  // 88
+    uint64_t pCOMBAT_HEALTH_REGEN_MULT;  // 90
+    uint64_t pCONFIDENCE;  // 98
+    uint64_t pCRITICAL_CHANCE;  // A0
+    uint64_t pDAMAGE_RESISTANCE;  // A8
+    uint64_t pDEAFNESS;  // B0
+    uint64_t pENCHANTING;  // B8
+    uint64_t pENDURANCE;  // C0
+    uint64_t pENDURANCE_CONDITION;  // C8
+    uint64_t pEXPERIENCE;  // D0
+    uint64_t pHEALTH;  // D8
+    uint64_t pHEAL_RATE_MULT;  // E0
+    uint64_t pIDLE_CHATTER_TIME_MIN;  // E8
+    uint64_t pIDLE_CHATTER_TIME_MAX;  // F0
+    uint64_t pIGNORE_CRIPPLED_LIMBS;  // F8
+    uint64_t pINTELLIGENCE;  // 100
+    uint64_t pINVISIBILITY;  // 108
+    uint64_t pKARMA;  // 110
+    uint64_t pLEFT_ATTACK_CONDITION;  // 118
+    uint64_t pLEFT_ITEM_CHARGE;  // 120
+    uint64_t pLEFT_MOBILITY_CONDITION;  // 128
+    void*    pLEFT_WEAPON_SPEED_MULT;  // 130
 };
 
-Inner* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* ActorValue_QLEFT_WEAPON_SPEED_MULT()
 {
-    return BSTSingletonImplicit_ActorValue_QInstance()->value;
+    return BSTSingletonImplicit_ActorValue_QInstance()->pLEFT_WEAPON_SPEED_MULT;
 }
 }   // namespace ns_ActorValue_QLEFT_WEAPON_SPEED_MULT
 
@@ -4417,61 +4417,61 @@ extern "C" uint64_t ActorValue_QMELEE_DAMAGE()
 namespace ns_ActorValue_QPERCEPTION {
 // ActorValue_QPERCEPTION: the pointer at +0x170 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    void*    value;  // 170
+struct ActorValue {
+    uint64_t pABSORB_CHANCE;  // 00
+    uint64_t pACTION_POINTS;  // 08
+    uint64_t pAGGRESSION;  // 10
+    uint64_t pAGILITY;  // 18
+    uint64_t pAIM_STABILITY;  // 20
+    uint64_t pALCHEMY;  // 28
+    uint64_t pANIMATION_MULT;  // 30
+    uint64_t pARMOR_PERKS;  // 38
+    uint64_t pASSISTANCE;  // 40
+    uint64_t pATTACK_DAMAGE_MULT;  // 48
+    uint64_t pBLINDNESS;  // 50
+    uint64_t pBLOCK;  // 58
+    uint64_t pBLOODY_MESS;  // 60
+    uint64_t pBOW_SPEED_BONUS;  // 68
+    uint64_t pBOW_STAGGER_BONUS;  // 70
+    uint64_t pBRAIN_CONDITION;  // 78
+    uint64_t pCARRY_WEIGHT;  // 80
+    uint64_t pCHARISMA;  // 88
+    uint64_t pCOMBAT_HEALTH_REGEN_MULT;  // 90
+    uint64_t pCONFIDENCE;  // 98
+    uint64_t pCRITICAL_CHANCE;  // A0
+    uint64_t pDAMAGE_RESISTANCE;  // A8
+    uint64_t pDEAFNESS;  // B0
+    uint64_t pENCHANTING;  // B8
+    uint64_t pENDURANCE;  // C0
+    uint64_t pENDURANCE_CONDITION;  // C8
+    uint64_t pEXPERIENCE;  // D0
+    uint64_t pHEALTH;  // D8
+    uint64_t pHEAL_RATE_MULT;  // E0
+    uint64_t pIDLE_CHATTER_TIME_MIN;  // E8
+    uint64_t pIDLE_CHATTER_TIME_MAX;  // F0
+    uint64_t pIGNORE_CRIPPLED_LIMBS;  // F8
+    uint64_t pINTELLIGENCE;  // 100
+    uint64_t pINVISIBILITY;  // 108
+    uint64_t pKARMA;  // 110
+    uint64_t pLEFT_ATTACK_CONDITION;  // 118
+    uint64_t pLEFT_ITEM_CHARGE;  // 120
+    uint64_t pLEFT_MOBILITY_CONDITION;  // 128
+    uint64_t pLEFT_WEAPON_SPEED_MULT;  // 130
+    uint64_t pLOCKPICKING;  // 138
+    uint64_t pLUCK;  // 140
+    uint64_t pMASS;  // 148
+    uint64_t pMELEE_DAMAGE;  // 150
+    uint64_t pMORALITY;  // 158
+    uint64_t pMOVEMENT_NOISE_MULT;  // 160
+    uint64_t pNIGHT_EYE_BONUS;  // 168
+    void*    pPERCEPTION;  // 170
 };
 
-Inner* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* ActorValue_QPERCEPTION()
 {
-    return BSTSingletonImplicit_ActorValue_QInstance()->value;
+    return BSTSingletonImplicit_ActorValue_QInstance()->pPERCEPTION;
 }
 }   // namespace ns_ActorValue_QPERCEPTION
 
@@ -4479,64 +4479,64 @@ void* ActorValue_QPERCEPTION()
 namespace ns_ActorValue_QPOISON_RESISTANCE {
 // ActorValue_QPOISON_RESISTANCE: the pointer at +0x188 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    void*    value;  // 188
+struct ActorValue {
+    uint64_t pABSORB_CHANCE;  // 00
+    uint64_t pACTION_POINTS;  // 08
+    uint64_t pAGGRESSION;  // 10
+    uint64_t pAGILITY;  // 18
+    uint64_t pAIM_STABILITY;  // 20
+    uint64_t pALCHEMY;  // 28
+    uint64_t pANIMATION_MULT;  // 30
+    uint64_t pARMOR_PERKS;  // 38
+    uint64_t pASSISTANCE;  // 40
+    uint64_t pATTACK_DAMAGE_MULT;  // 48
+    uint64_t pBLINDNESS;  // 50
+    uint64_t pBLOCK;  // 58
+    uint64_t pBLOODY_MESS;  // 60
+    uint64_t pBOW_SPEED_BONUS;  // 68
+    uint64_t pBOW_STAGGER_BONUS;  // 70
+    uint64_t pBRAIN_CONDITION;  // 78
+    uint64_t pCARRY_WEIGHT;  // 80
+    uint64_t pCHARISMA;  // 88
+    uint64_t pCOMBAT_HEALTH_REGEN_MULT;  // 90
+    uint64_t pCONFIDENCE;  // 98
+    uint64_t pCRITICAL_CHANCE;  // A0
+    uint64_t pDAMAGE_RESISTANCE;  // A8
+    uint64_t pDEAFNESS;  // B0
+    uint64_t pENCHANTING;  // B8
+    uint64_t pENDURANCE;  // C0
+    uint64_t pENDURANCE_CONDITION;  // C8
+    uint64_t pEXPERIENCE;  // D0
+    uint64_t pHEALTH;  // D8
+    uint64_t pHEAL_RATE_MULT;  // E0
+    uint64_t pIDLE_CHATTER_TIME_MIN;  // E8
+    uint64_t pIDLE_CHATTER_TIME_MAX;  // F0
+    uint64_t pIGNORE_CRIPPLED_LIMBS;  // F8
+    uint64_t pINTELLIGENCE;  // 100
+    uint64_t pINVISIBILITY;  // 108
+    uint64_t pKARMA;  // 110
+    uint64_t pLEFT_ATTACK_CONDITION;  // 118
+    uint64_t pLEFT_ITEM_CHARGE;  // 120
+    uint64_t pLEFT_MOBILITY_CONDITION;  // 128
+    uint64_t pLEFT_WEAPON_SPEED_MULT;  // 130
+    uint64_t pLOCKPICKING;  // 138
+    uint64_t pLUCK;  // 140
+    uint64_t pMASS;  // 148
+    uint64_t pMELEE_DAMAGE;  // 150
+    uint64_t pMORALITY;  // 158
+    uint64_t pMOVEMENT_NOISE_MULT;  // 160
+    uint64_t pNIGHT_EYE_BONUS;  // 168
+    uint64_t pPERCEPTION;  // 170
+    uint64_t pPERCEPTION_CONDITION;  // 178
+    uint64_t pPICKPOCKET;  // 180
+    void*    pPOISON_RESISTANCE;  // 188
 };
 
-Inner* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* ActorValue_QPOISON_RESISTANCE()
 {
-    return BSTSingletonImplicit_ActorValue_QInstance()->value;
+    return BSTSingletonImplicit_ActorValue_QInstance()->pPOISON_RESISTANCE;
 }
 }   // namespace ns_ActorValue_QPOISON_RESISTANCE
 
@@ -4544,112 +4544,112 @@ void* ActorValue_QPOISON_RESISTANCE()
 namespace ns_ActorValue_QRAD_EXPOSURE_RESISTANCE {
 // ActorValue_QRAD_EXPOSURE_RESISTANCE: the pointer at +0x308 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
-    uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
-    uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
-    uint64_t unk1E0;  // 1E0
-    uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
-    uint64_t unk240;  // 240
-    uint64_t unk248;  // 248
-    uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
-    uint64_t unk270;  // 270
-    uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
-    uint64_t unk2C0;  // 2C0
-    uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
-    uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
-    uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    void*    value;  // 308
+struct ActorValue {
+    uint64_t pABSORB_CHANCE;  // 00
+    uint64_t pACTION_POINTS;  // 08
+    uint64_t pAGGRESSION;  // 10
+    uint64_t pAGILITY;  // 18
+    uint64_t pAIM_STABILITY;  // 20
+    uint64_t pALCHEMY;  // 28
+    uint64_t pANIMATION_MULT;  // 30
+    uint64_t pARMOR_PERKS;  // 38
+    uint64_t pASSISTANCE;  // 40
+    uint64_t pATTACK_DAMAGE_MULT;  // 48
+    uint64_t pBLINDNESS;  // 50
+    uint64_t pBLOCK;  // 58
+    uint64_t pBLOODY_MESS;  // 60
+    uint64_t pBOW_SPEED_BONUS;  // 68
+    uint64_t pBOW_STAGGER_BONUS;  // 70
+    uint64_t pBRAIN_CONDITION;  // 78
+    uint64_t pCARRY_WEIGHT;  // 80
+    uint64_t pCHARISMA;  // 88
+    uint64_t pCOMBAT_HEALTH_REGEN_MULT;  // 90
+    uint64_t pCONFIDENCE;  // 98
+    uint64_t pCRITICAL_CHANCE;  // A0
+    uint64_t pDAMAGE_RESISTANCE;  // A8
+    uint64_t pDEAFNESS;  // B0
+    uint64_t pENCHANTING;  // B8
+    uint64_t pENDURANCE;  // C0
+    uint64_t pENDURANCE_CONDITION;  // C8
+    uint64_t pEXPERIENCE;  // D0
+    uint64_t pHEALTH;  // D8
+    uint64_t pHEAL_RATE_MULT;  // E0
+    uint64_t pIDLE_CHATTER_TIME_MIN;  // E8
+    uint64_t pIDLE_CHATTER_TIME_MAX;  // F0
+    uint64_t pIGNORE_CRIPPLED_LIMBS;  // F8
+    uint64_t pINTELLIGENCE;  // 100
+    uint64_t pINVISIBILITY;  // 108
+    uint64_t pKARMA;  // 110
+    uint64_t pLEFT_ATTACK_CONDITION;  // 118
+    uint64_t pLEFT_ITEM_CHARGE;  // 120
+    uint64_t pLEFT_MOBILITY_CONDITION;  // 128
+    uint64_t pLEFT_WEAPON_SPEED_MULT;  // 130
+    uint64_t pLOCKPICKING;  // 138
+    uint64_t pLUCK;  // 140
+    uint64_t pMASS;  // 148
+    uint64_t pMELEE_DAMAGE;  // 150
+    uint64_t pMORALITY;  // 158
+    uint64_t pMOVEMENT_NOISE_MULT;  // 160
+    uint64_t pNIGHT_EYE_BONUS;  // 168
+    uint64_t pPERCEPTION;  // 170
+    uint64_t pPERCEPTION_CONDITION;  // 178
+    uint64_t pPICKPOCKET;  // 180
+    uint64_t pPOISON_RESISTANCE;  // 188
+    uint64_t pPOWER_ARMOR_BATTERY;  // 190
+    uint64_t pPOWER_ARMOR_HEAD_CONDITION;  // 198
+    uint64_t pPOWER_ARMOR_TORSO_CONDITION;  // 1A0
+    uint64_t pPOWER_ARMOR_LEFT_ARM_CONDITION;  // 1A8
+    uint64_t pPOWER_ARMOR_RIGHT_ARM_CONDITION;  // 1B0
+    uint64_t pPOWER_ARMOR_LEFT_LEG_CONDITION;  // 1B8
+    uint64_t pPOWER_ARMOR_RIGHT_LEG_CONDITION;  // 1C0
+    uint64_t pRAD_HEALTH_MAX;  // 1C8
+    uint64_t pRADS;  // 1D0
+    uint64_t pFATIGUE_AP_MAX;  // 1D8
+    uint64_t pFATIGUE;  // 1E0
+    uint64_t pREFLECT_DAMAGE;  // 1E8
+    uint64_t pRESTORE_CONDITION_RATE;  // 1F0
+    uint64_t pRIGHT_ATTACK_CONDITION;  // 1F8
+    uint64_t pRIGHT_ITEM_CHARGE;  // 200
+    uint64_t pRIGHT_MOBILITY_CONDITION;  // 208
+    uint64_t pROTATION_SPEED_CONDITION;  // 210
+    uint64_t pSHIELD_PERKS;  // 218
+    uint64_t pSHOUT_RECOVERY_MULT;  // 220
+    uint64_t pSNEAK;  // 228
+    uint64_t pSPEECHCRAFT;  // 230
+    uint64_t pSPEED_MULT;  // 238
+    uint64_t pSTAMINA;  // 240
+    uint64_t pSTRENGTH;  // 248
+    uint64_t pSUSPICIOUS;  // 250
+    uint64_t pTELEKINESIS;  // 258
+    uint64_t pUNARMED_DAMAGE;  // 260
+    uint64_t pVANS_PERK;  // 268
+    uint64_t pWARD_POWER;  // 270
+    uint64_t pWAITING_FOR_PLAYER;  // 278
+    uint64_t pWATER_BREATHING;  // 280
+    uint64_t pWATER_WALKING;  // 288
+    uint64_t pWEAPON_SPEED_MULT;  // 290
+    uint64_t pWEAP_RELOAD_SPEED_MULT;  // 298
+    uint64_t pRESTORE_HEALTH_RATE;  // 2A0
+    uint64_t pRESTORE_AP_RATE;  // 2A8
+    uint64_t pAP_RATE_MULT;  // 2B0
+    uint64_t pRESTORE_RADS_RATE;  // 2B8
+    uint64_t pRADS_RATE_MULT;  // 2C0
+    uint64_t pRESTORE_FATIGUE_RATE;  // 2C8
+    uint64_t pFATIGUE_RATE_MULT;  // 2D0
+    uint64_t pCONDITION_RATE_MULT;  // 2D8
+    uint64_t pFIRE_RESISTANCE;  // 2E0
+    uint64_t pELECTRICAL_RESISTANCE;  // 2E8
+    uint64_t pFROST_RESISTANCE;  // 2F0
+    uint64_t pMAGIC_RESISTANCE;  // 2F8
+    uint64_t pRAD_INGESTION_RESISTANCE;  // 300
+    void*    pRAD_EXPOSURE_RESISTANCE;  // 308
 };
 
-Inner* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* ActorValue_QRAD_EXPOSURE_RESISTANCE()
 {
-    return BSTSingletonImplicit_ActorValue_QInstance()->value;
+    return BSTSingletonImplicit_ActorValue_QInstance()->pRAD_EXPOSURE_RESISTANCE;
 }
 }   // namespace ns_ActorValue_QRAD_EXPOSURE_RESISTANCE
 
@@ -4768,78 +4768,78 @@ extern "C" uint64_t ActorValue_QRAD_INGESTION_RESISTANCE()
 namespace ns_ActorValue_QRIGHT_ATTACK_CONDITION {
 // ActorValue_QRIGHT_ATTACK_CONDITION: the pointer at +0x1F8 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
-    uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
-    uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
-    uint64_t unk1E0;  // 1E0
-    uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    void*    value;  // 1F8
+struct ActorValue {
+    uint64_t pABSORB_CHANCE;  // 00
+    uint64_t pACTION_POINTS;  // 08
+    uint64_t pAGGRESSION;  // 10
+    uint64_t pAGILITY;  // 18
+    uint64_t pAIM_STABILITY;  // 20
+    uint64_t pALCHEMY;  // 28
+    uint64_t pANIMATION_MULT;  // 30
+    uint64_t pARMOR_PERKS;  // 38
+    uint64_t pASSISTANCE;  // 40
+    uint64_t pATTACK_DAMAGE_MULT;  // 48
+    uint64_t pBLINDNESS;  // 50
+    uint64_t pBLOCK;  // 58
+    uint64_t pBLOODY_MESS;  // 60
+    uint64_t pBOW_SPEED_BONUS;  // 68
+    uint64_t pBOW_STAGGER_BONUS;  // 70
+    uint64_t pBRAIN_CONDITION;  // 78
+    uint64_t pCARRY_WEIGHT;  // 80
+    uint64_t pCHARISMA;  // 88
+    uint64_t pCOMBAT_HEALTH_REGEN_MULT;  // 90
+    uint64_t pCONFIDENCE;  // 98
+    uint64_t pCRITICAL_CHANCE;  // A0
+    uint64_t pDAMAGE_RESISTANCE;  // A8
+    uint64_t pDEAFNESS;  // B0
+    uint64_t pENCHANTING;  // B8
+    uint64_t pENDURANCE;  // C0
+    uint64_t pENDURANCE_CONDITION;  // C8
+    uint64_t pEXPERIENCE;  // D0
+    uint64_t pHEALTH;  // D8
+    uint64_t pHEAL_RATE_MULT;  // E0
+    uint64_t pIDLE_CHATTER_TIME_MIN;  // E8
+    uint64_t pIDLE_CHATTER_TIME_MAX;  // F0
+    uint64_t pIGNORE_CRIPPLED_LIMBS;  // F8
+    uint64_t pINTELLIGENCE;  // 100
+    uint64_t pINVISIBILITY;  // 108
+    uint64_t pKARMA;  // 110
+    uint64_t pLEFT_ATTACK_CONDITION;  // 118
+    uint64_t pLEFT_ITEM_CHARGE;  // 120
+    uint64_t pLEFT_MOBILITY_CONDITION;  // 128
+    uint64_t pLEFT_WEAPON_SPEED_MULT;  // 130
+    uint64_t pLOCKPICKING;  // 138
+    uint64_t pLUCK;  // 140
+    uint64_t pMASS;  // 148
+    uint64_t pMELEE_DAMAGE;  // 150
+    uint64_t pMORALITY;  // 158
+    uint64_t pMOVEMENT_NOISE_MULT;  // 160
+    uint64_t pNIGHT_EYE_BONUS;  // 168
+    uint64_t pPERCEPTION;  // 170
+    uint64_t pPERCEPTION_CONDITION;  // 178
+    uint64_t pPICKPOCKET;  // 180
+    uint64_t pPOISON_RESISTANCE;  // 188
+    uint64_t pPOWER_ARMOR_BATTERY;  // 190
+    uint64_t pPOWER_ARMOR_HEAD_CONDITION;  // 198
+    uint64_t pPOWER_ARMOR_TORSO_CONDITION;  // 1A0
+    uint64_t pPOWER_ARMOR_LEFT_ARM_CONDITION;  // 1A8
+    uint64_t pPOWER_ARMOR_RIGHT_ARM_CONDITION;  // 1B0
+    uint64_t pPOWER_ARMOR_LEFT_LEG_CONDITION;  // 1B8
+    uint64_t pPOWER_ARMOR_RIGHT_LEG_CONDITION;  // 1C0
+    uint64_t pRAD_HEALTH_MAX;  // 1C8
+    uint64_t pRADS;  // 1D0
+    uint64_t pFATIGUE_AP_MAX;  // 1D8
+    uint64_t pFATIGUE;  // 1E0
+    uint64_t pREFLECT_DAMAGE;  // 1E8
+    uint64_t pRESTORE_CONDITION_RATE;  // 1F0
+    void*    pRIGHT_ATTACK_CONDITION;  // 1F8
 };
 
-Inner* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* ActorValue_QRIGHT_ATTACK_CONDITION()
 {
-    return BSTSingletonImplicit_ActorValue_QInstance()->value;
+    return BSTSingletonImplicit_ActorValue_QInstance()->pRIGHT_ATTACK_CONDITION;
 }
 }   // namespace ns_ActorValue_QRIGHT_ATTACK_CONDITION
 

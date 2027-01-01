@@ -465,7 +465,7 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* stack, int bytes);
 
 struct hkLifoAllocator {
     uint64_t unk00[2];
-    int32_t m_maxAllocSize;
+    int32_t m_slabSize;
     uint32_t pad14;
     uint8_t* m_cur;
     uint8_t* m_end;
@@ -482,7 +482,7 @@ Elem* hkAllocateStack_unsigned_int(int n) {
     int bytes = ((n * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
-    if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
+    if (bytes <= r->m_stack.m_slabSize && next <= r->m_stack.m_end) {
         r->m_stack.m_cur = next;
         return (Elem*)cur;
     }
@@ -616,23 +616,23 @@ hkLocalArray<uint32_t>::hkLocalArray(int capacity)
 
 // @f4 0x1416e7b90  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hknpMotionProperties {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hkFreeListArrayElement_hknpMotionProperties {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_dtor_hkFreeListArrayElement(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkArray_dtor_hkFreeListArrayElement(hkArray_hkFreeListArrayElement_hknpMotionProperties* array) {
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 64);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 64);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_dtor_hknpMotionProperties
 
@@ -641,11 +641,11 @@ namespace ns_hkBitFieldStorage_hkLocalArray_unsigned_int_dtor {
 struct hkLifoAllocator
 {
     char pad[0x10];
-    int slabSize;               // 0x10
+    int m_slabSize;               // 0x10
     int pad14;
-    char* current;              // 0x18
-    char* end;                  // 0x20
-    char* firstNonLifoEnd;      // 0x28
+    char* m_cur;              // 0x18
+    char* m_end;                  // 0x20
+    char* m_firstNonLifoEnd;      // 0x28
 };
 
 class hkMemoryAllocator
@@ -665,11 +665,11 @@ struct Element
 
 struct hkLocalArray
 {
-    Element* data;            // 0x00
-    int size;                           // 0x08
-    int capacityAndFlags;               // 0x0c
-    Element* localMemory;     // 0x10
-    int localCapacity;                  // 0x18
+    Element* m_data;            // 0x00
+    int m_size;                           // 0x08
+    int m_capacityAndFlags;               // 0x0c
+    Element* m_localMemory;     // 0x10
+    int m_initialCapacity;                  // 0x18
 
     void hkBitFieldStorage_hkLocalArray_unsigned_int_dtor();
 };
@@ -682,24 +682,24 @@ void hkLifoAllocator_slowBlockFree(hkLifoAllocator* allocator, void* block, int 
 
 void hkLocalArray::hkBitFieldStorage_hkLocalArray_unsigned_int_dtor()
 {
-    Element* local = localMemory;
-    if (local == data)
-        size = 0;
-    int bytes = (localCapacity * (int)sizeof(Element) + 127) & 0xffffff80;
+    Element* local = m_localMemory;
+    if (local == m_data)
+        m_size = 0;
+    int bytes = (m_initialCapacity * (int)sizeof(Element) + 127) & 0xffffff80;
     hkLifoAllocator* allocator = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int aligned = (bytes + 15) & 0xfffffff0;
-    if (bytes > allocator->slabSize || (char*)local + aligned != allocator->current || allocator->firstNonLifoEnd == (char*)local)
+    if (bytes > allocator->m_slabSize || (char*)local + aligned != allocator->m_cur || allocator->m_firstNonLifoEnd == (char*)local)
         hkLifoAllocator_slowBlockFree(allocator, local, aligned);
     else
-        allocator->current = (char*)local;
-    int flags = capacityAndFlags;
-    size = 0;
+        allocator->m_cur = (char*)local;
+    int flags = m_capacityAndFlags;
+    m_size = 0;
     if (flags >= 0) {
         hkMemoryAllocator& container = hkContainerHeapAllocator_s_alloc;
-        container.bufFree(data, (flags & 0x3fffffff) * (int)sizeof(Element));
+        container.bufFree(m_data, (flags & 0x3fffffff) * (int)sizeof(Element));
     }
-    data = 0;
-    capacityAndFlags = 0x80000000;
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkBitFieldStorage_hkLocalArray_unsigned_int_dtor
 
@@ -711,29 +711,29 @@ struct MemoryManager {
 };
 
 // The dynamically allocated block.  src: reasoned name
-struct BlockArray {
-    void* data;        // +0x00
-    uint32_t size;     // +0x08
-    uint32_t capacity; // +0x0c
+struct hkFreeListArray {
+    void* m_elements_m_data;        // +0x00
+    uint32_t m_elements_m_size;     // +0x08
+    uint32_t m_elements_m_capacityAndFlags; // +0x0c
 };
 
 extern "C" MemoryManager hkContainerHeapAllocator_s_alloc;
 
 // Frees the block's storage and resets the array.  src: reasoned name
-void hkFreeListArray_dtor_hknpMotionProperties(BlockArray* self)
+void hkFreeListArray_dtor_hknpMotionProperties(hkFreeListArray* self)
 {
-    uint32_t& count = self->size;
+    uint32_t& count = self->m_elements_m_size;
     count = 0;
 
-    uint32_t bytes = self->capacity & 0x3fffffff;
-    if ((int32_t)self->capacity >= 0) {
+    uint32_t bytes = self->m_elements_m_capacityAndFlags & 0x3fffffff;
+    if ((int32_t)self->m_elements_m_capacityAndFlags >= 0) {
         MemoryManager* manager = &hkContainerHeapAllocator_s_alloc;
         ((void (*)(MemoryManager*, void*, uint32_t))manager->vtable[4])(
-            manager, self->data, bytes * 64);
+            manager, self->m_elements_m_data, bytes * 64);
     }
 
-    self->data = NULL;
-    self->capacity = 0x80000000;
+    self->m_elements_m_data = NULL;
+    self->m_elements_m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkFreeListArray_dtor_hknpMotionProperties
 
@@ -747,17 +747,17 @@ extern "C" {
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct ThreadStore {
+struct hkLifoAllocator {
     char reserved0[0x10];
-    int32_t maxBlockBytes;      // +0x10
+    int32_t m_slabSize;      // +0x10
     char reserved14[4];
-    void* stackTop;             // +0x18
+    void* m_cur;             // +0x18
     char reserved20[8];
-    void* stackBase;            // +0x28
+    void* m_firstNonLifoEnd;            // +0x28
 };
 
 // Releases a block back into the thread-local small-block cache.
-void hkLifoAllocator_slowBlockFree(ThreadStore* store, void* block, int32_t bytes);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* store, void* block, int32_t bytes);
 
 // The heap allocator exposes a function table; slot 5 frees a buffer.
 struct AllocatorVTable {
@@ -775,40 +775,40 @@ struct Allocator {
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
 // A small array whose block may be recycled through the thread store.
-struct CachedArray {
-    void* data;          // +0x00
-    uint32_t count;      // +0x08
-    uint32_t capacity;   // +0x0c
-    void* block;         // +0x10
-    int32_t blockUnits;  // +0x18
+struct hkLocalArray_unsigned_int {
+    void* m_data;          // +0x00
+    uint32_t m_size;      // +0x08
+    uint32_t m_capacityAndFlags;   // +0x0c
+    void* m_localMemory;         // +0x10
+    int32_t m_initialCapacity;  // +0x18
 };
 
 // Clears the array and releases both of its blocks.  src: reasoned name (layout, allocator and TLS cache use)
-void releaseCachedArray(CachedArray* self)
+void releaseCachedArray(hkLocalArray_unsigned_int* self)
 {
-    void* block = self->block;
-    if (block == self->data)
-        self->count = 0;
+    void* block = self->m_localMemory;
+    if (block == self->m_data)
+        self->m_size = 0;
 
-    int32_t bytes = (self->blockUnits * 4 + 0x7f) & ~0x7f;
-    ThreadStore* store = static_cast<ThreadStore*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    int32_t bytes = (self->m_initialCapacity * 4 + 0x7f) & ~0x7f;
+    hkLifoAllocator* store = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int32_t aligned = (bytes + 0xf) & ~0xf;
 
-    if (bytes <= store->maxBlockBytes &&
-        static_cast<char*>(block) + aligned == store->stackTop &&
-        store->stackBase != block) {
-        store->stackTop = block;
+    if (bytes <= store->m_slabSize &&
+        static_cast<char*>(block) + aligned == store->m_cur &&
+        store->m_firstNonLifoEnd != block) {
+        store->m_cur = block;
     } else {
         hkLifoAllocator_slowBlockFree(store, block, aligned);
     }
 
-    uint32_t cap = self->capacity;
-    self->count = 0;
+    uint32_t cap = self->m_capacityAndFlags;
+    self->m_size = 0;
     if (static_cast<int32_t>(cap) >= 0) {
-        hkContainerHeapAllocator_s_alloc.vtable->FreeBuffer(&hkContainerHeapAllocator_s_alloc, self->data, (cap & 0x3fffffffu) * 4u);
+        hkContainerHeapAllocator_s_alloc.vtable->FreeBuffer(&hkContainerHeapAllocator_s_alloc, self->m_data, (cap & 0x3fffffffu) * 4u);
     }
-    self->data = nullptr;
-    self->capacity = 0x80000000u;
+    self->m_data = nullptr;
+    self->m_capacityAndFlags = 0x80000000u;
 }
 }   // namespace ns_hkLocalArray_unsigned_int_dtor
 
@@ -922,7 +922,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1416e7fe0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hknpMotionProperties {
-struct Element { __m128 normal, velocity; float friction, upFriction, downFriction, dynamic; int priority; };
+struct Element { __m128 normal, velocity; float m_pod_m_solverStabilizationSpeedThreshold, m_pod_m_solverStabilizationSpeedReduction, m_pod_m_maxDistSqrd, m_pod_m_maxRotSqrd; int m_pod_m_invBlockSize; };
 
 struct hkMemoryAllocator
 {
@@ -932,27 +932,27 @@ struct hkMemoryAllocator
     virtual void bufAlloc();
     virtual void bufFree(void*, int);
 };
-struct Array
+struct hkArrayBase_hkFreeListArrayElement_hknpMotionProperties
 {
-    Element* data;
-    int count;
-    int capacity;
+    Element* m_data;
+    int m_size;
+    int m_capacityAndFlags;
     void hkArrayBase_clearAndDeallocate_hknpMotionProperties(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_clearAndDeallocate_hknpMotionProperties(hkMemoryAllocator& alloc)
+void hkArrayBase_hkFreeListArrayElement_hknpMotionProperties::hkArrayBase_clearAndDeallocate_hknpMotionProperties(hkMemoryAllocator& alloc)
 {
-    count = 0;
-    if ((capacity & 0x80000000) == 0)
-        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
-    data = 0;
-    capacity = 0x80000000;
+    m_size = 0;
+    if ((m_capacityAndFlags & 0x80000000) == 0)
+        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hknpMotionProperties
 
 // @f4 0x1416e8040  Havok/common/base/types/hkSignalSlots.hxx:124
 namespace ns_hkSignal1_hknpMotionPropertiesId_fire {
-struct Arg { uint16_t v; };
+struct Arg { uint16_t m_value; };
 
 struct SignalSlot {
     union {
@@ -965,19 +965,19 @@ struct SignalSlot {
     virtual void Call(Arg arg) = 0;
 };
 
-struct Signal {
-    uintptr_t slots;
+struct hkSignal1_hknpMotionPropertiesId {
+    uintptr_t m_slots;
 
     void Fire(Arg arg);
 };
 
 // Fires a Havok signal, invoking active slots and unlinking/deleting marked ones.
 // src: PC_PDB_2019 0x1416e8040
-void Signal::Fire(Arg p0) {
-    slots &= ~2ull;
-    slots |= 1ull;
-    uintptr_t* prev = &slots;
-    SignalSlot* cur = reinterpret_cast<SignalSlot*>(slots & ~3ull);
+void hkSignal1_hknpMotionPropertiesId::Fire(Arg p0) {
+    m_slots &= ~2ull;
+    m_slots |= 1ull;
+    uintptr_t* prev = &m_slots;
+    SignalSlot* cur = reinterpret_cast<SignalSlot*>(m_slots & ~3ull);
     while (cur) {
         SignalSlot* next = reinterpret_cast<SignalSlot*>(cur->next & ~3ull);
         if (cur->flags & 3) {
@@ -994,15 +994,15 @@ void Signal::Fire(Arg p0) {
         }
         cur = next;
     }
-    slots &= ~3ull;
+    m_slots &= ~3ull;
 }
 }   // namespace ns_hkSignal1_hknpMotionPropertiesId_fire
 
 // @f4 0x1416e8130  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_hkFreeListArrayElement_hknpMotionProperties_reserveExactly {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-struct hkArray8 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArrayBase_hkFreeListArrayElement_hknpMotionProperties_reserveExactly(hkArray8* self, int32_t* res, void* alloc, int n) {
+struct hkArrayBase_hkFreeListArrayElement_hknpMotionProperties { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
+int32_t* hkArrayBase_hkFreeListArrayElement_hknpMotionProperties_reserveExactly(hkArrayBase_hkFreeListArrayElement_hknpMotionProperties* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         hkArrayUtil_reserve(res, alloc, self, n, 0x40);
@@ -1092,16 +1092,16 @@ hknpMotionPropertiesId hkFreeListArray<hknpMotionProperties, hknpMotionPropertie
 // @f4 0x1416e8200  Havok/common/base/container/bitfield/hkBitField.inl:76
 namespace ns_hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int_assignAll {
 // src: reasoned layout: a counted array of 32-bit values
-struct Array {
-    unsigned int* data;  // 00
-    int count;           // 08
+struct hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int {
+    unsigned int* m_storage_m_words_m_data;  // 00
+    int m_storage_m_words_m_size;           // 08
 };
 
 // src: reasoned; fills every element with the negated value. Name unknown.
-void hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int_assignAll(Array* array, unsigned int bitVal)
+void hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int_assignAll(hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int* array, unsigned int bitVal)
 {
-    unsigned int* p = array->data;
-    for (int i = array->count - 1; i >= 0; --i) {
+    unsigned int* p = array->m_storage_m_words_m_data;
+    for (int i = array->m_storage_m_words_m_size - 1; i >= 0; --i) {
         *p++ = 0u - bitVal;
     }
 }
@@ -1109,23 +1109,23 @@ void hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int_assignAll(Array*
 
 // @f4 0x1416e8260  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpMotionProperties {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hkFreeListArrayElement_hknpMotionProperties {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_hkFreeListArrayElement(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkArray_clearAndDeallocate_hkFreeListArrayElement(hkArray_hkFreeListArrayElement_hknpMotionProperties* array) {
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 64);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 64);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hknpMotionProperties
 
@@ -1166,24 +1166,24 @@ struct hknpMotionProperties
     uint32_t words[16];
 };
 
-struct BlockArray
+struct hkArrayBase_hknpMotionProperties
 {
-    hknpMotionProperties* data;
-    int count;
+    hknpMotionProperties* m_data;
+    int m_size;
 
     int hkArrayBase_hknpMotionProperties_indexOf(const hknpMotionProperties* key, int start, int end) const;
 };
 
-int BlockArray::hkArrayBase_hknpMotionProperties_indexOf(const hknpMotionProperties* t, int startIdx, int endIdx) const
+int hkArrayBase_hknpMotionProperties::hkArrayBase_hknpMotionProperties_indexOf(const hknpMotionProperties* t, int startIdx, int endIdx) const
 {
     if (endIdx < 0)
-        endIdx = count;
+        endIdx = m_size;
     for (int i = startIdx; i < endIdx; ++i)
     {
         bool equal = true;
         for (int w = 0; w < 16; ++w)
         {
-            if (data[i].words[w] - t->words[w] != 0)
+            if (m_data[i].words[w] - t->words[w] != 0)
             {
                 equal = false;
                 break;
@@ -1200,10 +1200,10 @@ int BlockArray::hkArrayBase_hknpMotionProperties_indexOf(const hknpMotionPropert
 namespace ns_hkArray_reserveExactly_hknpMotionProperties {
 // A Havok array header: data, element count, then capacity with flag bits.
 // src: reasoned name (hkArray layout)
-struct GrowArray {
-    void* data;       // +0x00
-    int32_t size;     // +0x08
-    int32_t capacity; // +0x0c
+struct hkArray_hkFreeListArrayElement_hknpMotionProperties {
+    void* m_data;       // +0x00
+    int32_t m_size;     // +0x08
+    int32_t m_capacityAndFlags; // +0x0c
 };
 
 // The heap allocator object the engine grows arrays with.  src: RTTI (hkMemoryAllocator)
@@ -1214,9 +1214,9 @@ extern "C" void* hkArrayUtil_reserve(void* result, void* allocator, void* array,
 
 // Reports whether the array can hold count elements, growing it through the
 // engine's array helper when it cannot.  src: reasoned name
-void* EnsureCapacity(GrowArray* array, uint32_t* result, int32_t size)
+void* EnsureCapacity(hkArray_hkFreeListArrayElement_hknpMotionProperties* array, uint32_t* result, int32_t size)
 {
-    if ((array->capacity & 0x3fffffff) < size) {
+    if ((array->m_capacityAndFlags & 0x3fffffff) < size) {
         hkArrayUtil_reserve(result, hkContainerHeapAllocator_s_alloc, array, size, 0x40);
         return result;
     }

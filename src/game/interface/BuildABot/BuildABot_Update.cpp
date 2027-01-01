@@ -84,11 +84,11 @@ public:
 typedef BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount> AnimGraphManagerPtr;
 
 struct BSAnimationUpdateData {
-  float fTimeStep;
-  NiPoint3* pPad08;
-  IPostAnimationChannelUpdateFunctor* pPad10;
+  float fDeltaTime;
+  NiPoint3* pOptionalEyePosition;
+  IPostAnimationChannelUpdateFunctor* pUpdateFunctor;
   unsigned char ucFlags[6];
-  BSAnimationUpdateData(float afTimeStep) : fTimeStep(afTimeStep), pPad08(0), pPad10(0) {
+  BSAnimationUpdateData(float afTimeStep) : fDeltaTime(afTimeStep), pOptionalEyePosition(0), pUpdateFunctor(0) {
     ucFlags[0] = 0;
     ucFlags[1] = 0;
     ucFlags[2] = 1;
@@ -105,20 +105,20 @@ class AnimationStreamLoadGame;
 extern void AnimationStreamLoadGame_dtor(AnimationStreamLoadGame *self);
 class AnimationStreamLoadGame {
 public:
-  AnimationStreamLoadGame(void *apData) : pVftable(AnimationStreamLoadGame_vftable), pData(apData) {}
+  AnimationStreamLoadGame(void *apData) : pVftable(AnimationStreamLoadGame_vftable), apLoadGameBuffer(apData) {}
   ~AnimationStreamLoadGame() { AnimationStreamLoadGame_dtor(this); }
   void **pVftable;
-  void *pData;
+  void *apLoadGameBuffer;
 };
 
 // The 3D root the reference returns from vtable slot 0x460 (flags at +0x108, scale at +0x118); not in the kit.
 class NiAVObject {
 public:
   char pad000[0x108];
-  unsigned long long uiFlags;
-  bool IsSelectiveUpdate() const { return ((uiFlags >> 0x25) & 1) != 0; }
+  unsigned long long m_uFlags;
+  bool IsSelectiveUpdate() const { return ((m_uFlags >> 0x25) & 1) != 0; }
   char pad110[0x8];
-  float fScale;
+  float fFadeAmount;
 };
 
 // The kit's TESObjectREFR and IAnimationGraphManagerHolder carry no usable virtual list: the slots the game calls.
@@ -139,16 +139,16 @@ class ExtraDataList;
 namespace BuildABot {
 struct ModTreeNode;
 struct ChangeRegistrationForTransformDelta {
-  Actor *pRobot;
-  bool bRegister;
+  Actor *rActor;
+  bool bRegisterScene;
 };
 } // namespace BuildABot
 struct VisithkbGraphFunctor {
-  BuildABot::ChangeRegistrationForTransformDelta *pFunctor;
+  BuildABot::ChangeRegistrationForTransformDelta *rFunctor;
 };
 struct NiUpdateData {
   float fTime;
-  long long iPad08;
+  long long pCamera;
   long long iCount;
   unsigned int FadeNodeDepth;
 };
@@ -243,10 +243,10 @@ void Update() {
       if (BuildABot_bQueueAnimInit) {
         if (AIProcess_AreInitialSubGraphsLoaded(actor->pCurrentProcess, *actor, IO_TASK_PRIORITY_INVALID)) {
           ChangeRegistrationForTransformDelta moveRegisterFunctor;
-          moveRegisterFunctor.pRobot = actor;
-          moveRegisterFunctor.bRegister = true;
+          moveRegisterFunctor.rActor = actor;
+          moveRegisterFunctor.bRegisterScene = true;
           VisithkbGraphFunctor hkbgraphVisitor;
-          hkbgraphVisitor.pFunctor = &moveRegisterFunctor;
+          hkbgraphVisitor.rFunctor = &moveRegisterFunctor;
           {
             AnimGraphManagerPtr spmanager;
             if (GetAnimationGraphManager(&AnimHolder(*actor), spmanager))
@@ -271,7 +271,7 @@ void Update() {
       if (Get3D(sprobot.m_pObject)) {
         NiUpdateData request;
         request.fTime = (float)appTimer_uiLastTime * 0.001f;
-        request.iPad08 = 0;
+        request.pCamera = 0;
         request.iCount = 1;
         request.FadeNodeDepth = 0;
         NiAVObject_Update(Get3D(sprobot.m_pObject), &request);
@@ -296,8 +296,8 @@ void Update() {
         AIProcess_Update3dModel(actor->pCurrentProcess, actor, false);
       }
       if (Get3D(actor)) {
-        if (1.0f > Get3D(actor)->fScale)
-          Get3D(actor)->fScale = 1.0f;
+        if (1.0f > Get3D(actor)->fFadeAmount)
+          Get3D(actor)->fFadeAmount = 1.0f;
       }
     }
   }

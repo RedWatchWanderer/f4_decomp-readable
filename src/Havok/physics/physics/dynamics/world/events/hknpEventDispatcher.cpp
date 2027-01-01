@@ -2674,7 +2674,7 @@ struct hknpEventHandlerInput {
     hknpSolverData* m_solverData;
     void* m_commandWriter;
     hknpSimulationThreadContext* m_simulationThreadContext;
-    int m_bodyIndex;
+    int m_bodiesAreReversed;
 };
 
 template <typename A, typename B>
@@ -2689,7 +2689,7 @@ void hkSignal2<const hknpEventHandlerInput&, const hknpEvent&>::fire(const hknpE
 
 struct hknpEventDispatcher {
     struct Entry {
-        unsigned short m_next;
+        unsigned short m_nextEntry;
         unsigned short m_eventType;
         unsigned int m_pad4;
         hkSignal2<const hknpEventHandlerInput&, const hknpEvent&> m_signal;
@@ -2703,11 +2703,11 @@ struct hknpEventDispatcher {
     void* m_commandWriter;
     hknpSimulationThreadContext* m_simulationThreadContext;
     void* m_pad30;
-    Entry* m_entries;
-    unsigned int m_entriesSize;
-    unsigned int m_entriesCap;
-    unsigned short* m_bodyHeads;
-    unsigned int m_bodyHeadsSize;
+    Entry* m_entryPool_m_data;
+    unsigned int m_entryPool_m_size;
+    unsigned int m_entryPool_m_capacityAndFlags;
+    unsigned short* m_bodyToEntryMap_m_data;
+    unsigned int m_bodyToEntryMap_m_size;
 };
 
 void hknpEventDispatcher::exec(const hkCommand& command) {
@@ -2716,44 +2716,44 @@ void hknpEventDispatcher::exec(const hkCommand& command) {
     handleInput.m_solverData = m_solverData;
     handleInput.m_commandWriter = m_commandWriter;
     handleInput.m_simulationThreadContext = m_simulationThreadContext;
-    handleInput.m_bodyIndex = 0;
+    handleInput.m_bodiesAreReversed = 0;
 
-    unsigned short idx = m_bodyHeads[0];
+    unsigned short idx = m_bodyToEntryMap_m_data[0];
     while (idx != 0xffff) {
-        Entry& e = m_entries[idx];
+        Entry& e = m_entryPool_m_data[idx];
         if (command.m_type == e.m_eventType) {
             e.m_signal.fire(handleInput, command);
         }
-        idx = m_entries[idx].m_next;
+        idx = m_entryPool_m_data[idx].m_nextEntry;
     }
 
     unsigned short type = command.m_type;
     if (type < 10) {
         for (int i = 0; i < 2; ++i) {
             int bodyId = static_cast<int>(command.m_bodyIds[i]);
-            if (static_cast<unsigned int>(bodyId) < m_bodyHeadsSize) {
-                handleInput.m_bodyIndex = i;
-                unsigned short bidx = m_bodyHeads[bodyId];
+            if (static_cast<unsigned int>(bodyId) < m_bodyToEntryMap_m_size) {
+                handleInput.m_bodiesAreReversed = i;
+                unsigned short bidx = m_bodyToEntryMap_m_data[bodyId];
                 while (bidx != 0xffff) {
-                    Entry& e = m_entries[bidx];
+                    Entry& e = m_entryPool_m_data[bidx];
                     if (command.m_type == e.m_eventType) {
                         e.m_signal.fire(handleInput, command);
                     }
-                    bidx = m_entries[bidx].m_next;
+                    bidx = m_entryPool_m_data[bidx].m_nextEntry;
                 }
             }
         }
     } else if ((unsigned short)(type - 11) <= 8) {
         int bodyId = static_cast<int>(command.m_bodyIds[0]);
-        if (static_cast<unsigned int>(bodyId) < m_bodyHeadsSize) {
-            handleInput.m_bodyIndex = 0;
-            unsigned short bidx = m_bodyHeads[bodyId];
+        if (static_cast<unsigned int>(bodyId) < m_bodyToEntryMap_m_size) {
+            handleInput.m_bodiesAreReversed = 0;
+            unsigned short bidx = m_bodyToEntryMap_m_data[bodyId];
             while (bidx != 0xffff) {
-                Entry& e = m_entries[bidx];
+                Entry& e = m_entryPool_m_data[bidx];
                 if (command.m_type == e.m_eventType) {
                     e.m_signal.fire(handleInput, command);
                 }
-                bidx = m_entries[bidx].m_next;
+                bidx = m_entryPool_m_data[bidx].m_nextEntry;
             }
         }
     }
@@ -2888,18 +2888,18 @@ void hknpEventDispatcher::flushRemainingEvents()
 
 // @f4 0x141774500  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_hknpEventDispatcher_Entry_getCapacity {
-struct Object;
+struct hkArrayBase_hknpEventDispatcher_Entry;
 
-struct Object
+struct hkArrayBase_hknpEventDispatcher_Entry
 {
     uint8_t pad0[0xc];
-    int mc; // +0xc
+    int m_capacityAndFlags; // +0xc
 };
 
 
-int hkArrayBase_hknpEventDispatcher_Entry_getCapacity(Object* apArg1)
+int hkArrayBase_hknpEventDispatcher_Entry_getCapacity(hkArrayBase_hknpEventDispatcher_Entry* apArg1)
 {
-    return apArg1->mc & 0x3fffffff;
+    return apArg1->m_capacityAndFlags & 0x3fffffff;
 }
 }   // namespace ns_hkArrayBase_hknpEventDispatcher_Entry_getCapacity
 
@@ -2908,14 +2908,14 @@ namespace ns_hkArrayBase_hknpEventDispatcher_Entry_getSize {
 // src: PC_PDB_2019 0x141774510  int hkArrayBase<hknpEventDispatcher::Entry>::getSize() const
 struct hkArrayBase
 {
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
+    void** m_data;              // 0x00
+    int m_size;                 // 0x08
     int getSize() const;
 };
 
 int hkArrayBase::getSize() const
 {
-    return size;
+    return m_size;
 }
 }   // namespace ns_hkArrayBase_hknpEventDispatcher_Entry_getSize
 

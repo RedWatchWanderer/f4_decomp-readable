@@ -44,8 +44,8 @@ public:
     };
 
     Movie()
-        : pBink(nullptr), pFrameBuffers(nullptr), pAudioBuffer(nullptr), playbackRate(1),
-          volume(1.0f), pan(0.0f), frameWidth(0), frameHeight(0), paused(false), loop(false) {}
+        : pBink(nullptr), pTextureSet(nullptr), pAudioBuffer(nullptr), PreferredAudioTrack(1),
+          fScale(1.0f), fXCoordOffset(0.0f), fYCoordOffset(0), ePlayingState(0), bLoading(false), Loop(false) {}
 
     virtual ~Movie();
     bool OpenBink(const PlaybackSettings& arSettings);
@@ -54,15 +54,15 @@ public:
 
 private:
     // src: reasoned names from the movie constructor's initial values
-    BINKTEXTURESET* pFrameBuffers;
+    BINKTEXTURESET* pTextureSet;
     void* pAudioBuffer;
-    unsigned int playbackRate;
-    float volume;
-    float pan;
-    unsigned int frameWidth;
-    unsigned int frameHeight;
-    bool paused;
-    bool loop;
+    unsigned int PreferredAudioTrack;
+    float fScale;
+    float fXCoordOffset;
+    unsigned int fYCoordOffset;
+    unsigned int ePlayingState;
+    bool bLoading;
+    bool Loop;
 };
 
 // src: PC_PDB_2019 0x142483c80
@@ -123,14 +123,14 @@ public:
     static void operator delete(void* memory) {
         MemoryManager::Instance().Deallocate(memory, false);
     }
-    Movie() : hBink(0), pTextureSet(0), unk18(0), unk20(1), fScale(1.0f),
-              unk28(0), unk2c(0), unk30(0), unk34(0) {}
-    BINK* hBink;
+    Movie() : pBink(0), pTextureSet(0), unk18(0), PreferredAudioTrack(1), fScale(1.0f),
+              fXCoordOffset(0), fYCoordOffset(0), ePlayingState(0), unk34(0) {}
+    BINK* pBink;
     BINKTEXTURESET* pTextureSet;
     void* unk18;
-    unsigned int unk20;
+    unsigned int PreferredAudioTrack;
     float fScale;
-    unsigned int unk28, unk2c, unk30;
+    unsigned int fXCoordOffset, fYCoordOffset, ePlayingState;
     unsigned short unk34;
 };
 
@@ -159,7 +159,7 @@ bool MoviePlayer::Play(const Movie::PlaybackSettings& arSettings, bool aAlreadyO
     ScopedMovieContext context;
     if (!aAlreadyOpened) {
         if (pCurrentMovie) {
-            BinkPause(pCurrentMovie->hBink, 1);
+            BinkPause(pCurrentMovie->pBink, 1);
             pPausedMovie = pCurrentMovie;
             pCurrentMovie = 0;
         }
@@ -181,7 +181,7 @@ bool MoviePlayer::Play(const Movie::PlaybackSettings& arSettings, bool aAlreadyO
     if (!pCurrentMovie && pPausedMovie) {
         pCurrentMovie = pPausedMovie;
         pPausedMovie = 0;
-        BinkPause(pCurrentMovie->hBink, 0);
+        BinkPause(pCurrentMovie->pBink, 0);
     }
     return played;
 }

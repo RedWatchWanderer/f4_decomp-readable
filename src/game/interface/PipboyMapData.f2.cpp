@@ -69,7 +69,7 @@ extern MapDataSingleton* pPlayer_2;
 
 class PipboyMapData {
     char reserved0[0x60];
-    char criticalSection[0x28];
+    char PipboyDataMutex[0x28];
     char reserved1[0x170];
     PipboyObject* pLocalPlayerMarker;
     PipboyObject* pWorldPlayerMarker;
@@ -93,7 +93,7 @@ void PipboyMapData::UpdatePlayerMarkerRotation()
     else if (!(fplayerAngle >= 0.0f))
         fplayerAngle = fmodf(fplayerAngle, fullCircle) + fullCircle;
 
-    void* lock = &criticalSection;
+    void* lock = &PipboyDataMutex;
     EnterCriticalSection(lock);
 
     PipboyPrimitiveValue<float>* localMarker =
@@ -231,7 +231,7 @@ public:
             pEntry = pEntry->pNext;
             if (!pEntry)
                 return nullptr;
-        } while (pEntry != pSentinel);
+        } while (pEntry != pTerminator);
         return nullptr;
     }
 
@@ -241,7 +241,7 @@ public:
         BSCRC32::GenerateCRC(uiHash, arKey.pData, 0);
         if (!pTable)
             return nullptr;
-        Entry* pEntry = &pTable[uiHash & (uiCapacity - 1)];
+        Entry* pEntry = &pTable[uiHash & (uiSize - 1)];
         if (!pEntry || !pEntry->pNext)
             return nullptr;
         return Search(pEntry, arKey);
@@ -249,9 +249,9 @@ public:
 
     uint64_t unk00;             // not identified yet
     uint32_t unk08;             // not identified yet
-    uint32_t uiCapacity;        // 0c
+    uint32_t uiSize;        // 0c
     uint64_t unk10;             // not identified yet
-    Entry* pSentinel;           // 18
+    Entry* pTerminator;           // 18
     uint64_t unk20;             // not identified yet
     Entry* pTable;              // 28
 };
@@ -495,9 +495,9 @@ struct PipboyFloat {
     virtual void SerializeChanges(void*, bool);
     virtual unsigned char GetType();
     virtual void ValueChanged();
-    unsigned id;
-    bool dirtyGame, dirtyCompanion;
-    void* parent;
+    unsigned uiId;
+    bool IsDirtyToGame, IsDirtyToCompanion;
+    void* pParentValue;
     float value;
 
     void set(const float& next) {
@@ -507,33 +507,33 @@ struct PipboyFloat {
         }
     }
 };
-struct PropertyEntry {
-    const char* key;
-    PipboyFloat* value;
-    PropertyEntry* next;
+struct BSTScatterTableEntry_BSFixedString_PipboyValue_ptr {
+    const char* Key;
+    PipboyFloat* Value;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pNext;
 };
 extern void BSCRC32_GenerateCRC_uint64(unsigned* hash, const char* key, unsigned seed);
-struct PipboyMembers {
+struct PipboyObject {
     void* methods;
-    unsigned id;
-    bool dirtyGame, dirtyCompanion;
-    void* parent;
+    unsigned uiId;
+    bool IsDirtyToGame, IsDirtyToCompanion;
+    void* pParentValue;
     void* mapState;
-    unsigned mapFlags, capacity, freeCount, lastFree;
-    PropertyEntry* sentinel;
+    unsigned mapFlags, MemberMap_uiSize, MemberMap_uiFree, MemberMap_uiLastFree;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* MemberMap_pTerminator;
     void* allocator;
-    PropertyEntry* entries;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* MemberMap_pTable;
 
-    PropertyEntry* find(const char* const& key) const {
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* find(const char* const& key) const {
         unsigned hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-        if (entries) {
-            PropertyEntry* entry = &entries[hash & (capacity - 1)];
-            if (entry && entry->next) {
+        if (MemberMap_pTable) {
+            BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* entry = &MemberMap_pTable[hash & (MemberMap_uiSize - 1)];
+            if (entry && entry->pNext) {
                 do {
-                    if (entry->key == key) break;
-                    entry = entry->next;
-                    if (entry && entry == sentinel) return 0;
+                    if (entry->Key == key) break;
+                    entry = entry->pNext;
+                    if (entry && entry == MemberMap_pTerminator) return 0;
                 } while (entry);
                 return entry;
             }
@@ -542,31 +542,31 @@ struct PipboyMembers {
     }
     void update(const char* const& key, const float& value) const throw() {
         PipboyFloat* field = 0;
-        PropertyEntry* entry = find(key);
-        if (entry) field = entry->value;
+        BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* entry = find(key);
+        if (entry) field = entry->Value;
         field->set(value);
     }
 };
 struct PipboyDataGroup {
     void* groupState[12];
-    BSCriticalSection lock;
+    BSCriticalSection PipboyDataMutex;
 };
 struct BSCriticalSectionGuard {
     BSCriticalSection* section;
     explicit BSCriticalSectionGuard(BSCriticalSection& s) : section(&s) { EnterCriticalSection(section); }
     ~BSCriticalSectionGuard() { if (section) LeaveCriticalSection(section); }
 };
-struct MapPoint {
+struct NiPoint2 {
     float x, y;
 };
 extern const char *PipboyMapData_MapExtentsNorthWestXKeySC, *PipboyMapData_MapExtentsNorthWestYKeySC, *PipboyMapData_MapExtentsNorthEastXKeySC,
                   *PipboyMapData_MapExtentsNorthEastYKeySC, *PipboyMapData_MapExtentsSouthWestXKeySC, *PipboyMapData_MapExtentsSouthWestYKeySC;
 
 // src: reasoned from the NWX, NWY, NEX, NEY, SWX and SWY property names
-void UpdatePipboyMapCorners(PipboyDataGroup* group, PipboyMembers* arExtents,
-                   const MapPoint& arNorthWest, const MapPoint& arNorthEast,
-                   const MapPoint& arSouthWest) {
-    BSCriticalSectionGuard scope(group->lock);
+void UpdatePipboyMapCorners(PipboyDataGroup* group, PipboyObject* arExtents,
+                   const NiPoint2& arNorthWest, const NiPoint2& arNorthEast,
+                   const NiPoint2& arSouthWest) {
+    BSCriticalSectionGuard scope(group->PipboyDataMutex);
     arExtents->update(PipboyMapData_MapExtentsNorthWestXKeySC, arNorthWest.x);
     arExtents->update(PipboyMapData_MapExtentsNorthWestYKeySC, arNorthWest.y);
     arExtents->update(PipboyMapData_MapExtentsNorthEastXKeySC, arNorthEast.x);
@@ -590,12 +590,12 @@ public:
 class BSPrecisionTimer
 {
 public:
-	BSPrecisionTimer() : iStartTime(0), iDuration(0) {}
+	BSPrecisionTimer() : iStartTime(0), iTargetTime(0) {}
 
 	static __int64 GetTimer();
 
 	__int64 iStartTime;
-	__int64 iDuration;
+	__int64 iTargetTime;
 };
 
 extern float BSPrecisionTimer_fFrequencyMS;
@@ -663,7 +663,7 @@ PipboyPrimitiveThrottledValue<unsigned char>::PipboyPrimitiveThrottledValue(Pipb
 	if (fDelayMs != -1.0f)
 	{
 		LastUpdateTimer.iStartTime = BSPrecisionTimer::GetTimer();
-		LastUpdateTimer.iDuration = (__int64)(fDelayMs * BSPrecisionTimer_fFrequencyMS);
+		LastUpdateTimer.iTargetTime = (__int64)(fDelayMs * BSPrecisionTimer_fFrequencyMS);
 	}
 }
 }   // namespace ns_PipboyPrimitiveThrottledValue_unsigned_char_ctor
@@ -677,12 +677,12 @@ namespace ns_PipboyPrimitiveThrottledValue_float_ctor {
 class BSPrecisionTimer
 {
 public:
-	BSPrecisionTimer() : iStartTime(0), iDuration(0) {}
+	BSPrecisionTimer() : iStartTime(0), iTargetTime(0) {}
 
 	static __int64 GetTimer();
 
 	__int64 iStartTime;
-	__int64 iDuration;
+	__int64 iTargetTime;
 };
 
 extern float BSPrecisionTimer_fFrequencyMS;
@@ -750,7 +750,7 @@ PipboyPrimitiveThrottledValue<float>::PipboyPrimitiveThrottledValue(PipboyThrott
 	if (fDelayMs != -1.0f)
 	{
 		LastUpdateTimer.iStartTime = BSPrecisionTimer::GetTimer();
-		LastUpdateTimer.iDuration = (__int64)(fDelayMs * BSPrecisionTimer_fFrequencyMS);
+		LastUpdateTimer.iTargetTime = (__int64)(fDelayMs * BSPrecisionTimer_fFrequencyMS);
 	}
 }
 }   // namespace ns_PipboyPrimitiveThrottledValue_float_ctor
@@ -769,12 +769,12 @@ public:
 class BSPrecisionTimer
 {
 public:
-	BSPrecisionTimer() : iStartTime(0), iDuration(0) {}
+	BSPrecisionTimer() : iStartTime(0), iTargetTime(0) {}
 
 	static __int64 GetTimer();
 
 	__int64 iStartTime;
-	__int64 iDuration;
+	__int64 iTargetTime;
 };
 
 extern float BSPrecisionTimer_fFrequencyMS;
@@ -842,7 +842,7 @@ PipboyPrimitiveThrottledValue<bool>::PipboyPrimitiveThrottledValue(PipboyThrottl
 	if (fDelayMs != -1.0f)
 	{
 		LastUpdateTimer.iStartTime = BSPrecisionTimer::GetTimer();
-		LastUpdateTimer.iDuration = (__int64)(fDelayMs * BSPrecisionTimer_fFrequencyMS);
+		LastUpdateTimer.iTargetTime = (__int64)(fDelayMs * BSPrecisionTimer_fFrequencyMS);
 	}
 }
 }   // namespace ns_PipboyPrimitiveThrottledValue_bool_ctor
@@ -1142,12 +1142,12 @@ struct ThresholdLambda
     bool std_Func_impl_Do_call_lambda_c0f98d04(const float& a_first, const float& a_second) const;
 
     void* vtable;
-    float threshold;
+    float _Callee;
 };
 
 bool ThresholdLambda::std_Func_impl_Do_call_lambda_c0f98d04(const float& a_first, const float& a_second) const
 {
-    return fabsf(a_second - a_first) > threshold;
+    return fabsf(a_second - a_first) > _Callee;
 }
 
 // @f4 0x140c309b0  VC/functional:239

@@ -197,9 +197,9 @@ void SetHavokReference(LocalHkRefPtr* references, int type, hkReferencedObject* 
 // @f4 0x1417699f0  Havok/common/base/container/commandstream/hkCommandStream.cpp:80
 namespace ns_hkPrimaryCommandDispatcher_exec {
 // src: reasoned; a message whose byte at +3 selects the handler
-struct Message {
+struct hkCommand {
     unsigned char unk00[3];
-    unsigned char kind;  // 03
+    unsigned char m_primaryType;  // 03
 };
 
 class hkSecondaryCommandDispatcher {
@@ -208,18 +208,18 @@ public:
     virtual void Slot01();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
-    virtual void* exec(const Message* message);
+    virtual void* exec(const hkCommand* message);
 };
 
 struct hkPrimaryCommandDispatcher {
     hkSecondaryCommandDispatcher* handlers[1];
-    void* exec(const Message* message) const;
+    void* exec(const hkCommand* message) const;
 };
 
 // src: reasoned; passes the message to slot 4 of the handler its kind selects. Name unknown.
-void* hkPrimaryCommandDispatcher::exec(const Message* command) const
+void* hkPrimaryCommandDispatcher::exec(const hkCommand* command) const
 {
-    return handlers[command->kind]->exec(command);
+    return handlers[command->m_primaryType]->exec(command);
 }
 }   // namespace ns_hkPrimaryCommandDispatcher_exec
 
@@ -414,18 +414,18 @@ void ErrorCommandDispatcher_print(ErrorCommandDispatcher*)
 namespace ns_hkBlockStream_Writer_reserve {
 void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(void* buffer, int size);
 
-struct Buffer {
-    void* unk00;      // 00
-    char* data;       // 08
-    int used;         // 10
+struct hkBlockStream_hkCommand_Writer {
+    void* m_blockStream;      // 00
+    char* m_currentBlock;       // 08
+    int m_currentByteLocation;         // 10
 };
 
 // src: reasoned; the next free spot in the inline 0xfe0-byte block, or hkBlockStreamBase_Writer_allocateAndAccessNewBlock when it would overflow. Name unknown.
-void* hkBlockStream_Writer_reserve(Buffer* buffer, int numBytes)
+void* hkBlockStream_Writer_reserve(hkBlockStream_hkCommand_Writer* buffer, int numBytes)
 {
-    long long used = buffer->used;
+    long long used = buffer->m_currentByteLocation;
     if ((int)used + numBytes <= 0xfe0) {
-        return buffer->data + 0x20 + used;
+        return buffer->m_currentBlock + 0x20 + used;
     }
     return hkBlockStreamBase_Writer_allocateAndAccessNewBlock(buffer, numBytes);
 }

@@ -72,7 +72,7 @@ struct BGSSceneActionPlayerDialogue
 {
 	void** pVtable;
 	char pad08[0x88];
-	volatile unsigned int u90;
+	volatile unsigned int iDialogueTarget;
 	char pad94[0x4];
 	volatile unsigned __int64 u98;
 	volatile unsigned __int64 ua0;
@@ -82,8 +82,8 @@ struct BGSSceneActionPlayerDialogue
 	volatile unsigned __int64 uc0;
 	volatile unsigned __int64 uc8;
 	volatile unsigned __int64 ud0;
-	volatile unsigned __int64 ud8;
-	volatile unsigned int ue0;
+	volatile unsigned __int64 pTopic;
+	volatile unsigned int ePlayerInput;
 };
 void BGSSceneActionConversationBase_ctor(BGSSceneActionPlayerDialogue* apThis);
 extern void* BGSSceneActionPlayerDialogue_vftable[];
@@ -91,10 +91,10 @@ extern void* BGSSceneActionPlayerDialogue_vftable[];
 BGSSceneActionPlayerDialogue* BGSSceneActionPlayerDialogue_ctor(BGSSceneActionPlayerDialogue* apThis)
 {
 	BGSSceneActionConversationBase_ctor(apThis);
-	apThis->u90 = 0xffffffff;
-	apThis->ue0 = 4;
+	apThis->iDialogueTarget = 0xffffffff;
+	apThis->ePlayerInput = 4;
 	apThis->pVtable = BGSSceneActionPlayerDialogue_vftable;
-	apThis->ud8 = 0;
+	apThis->pTopic = 0;
 	apThis->u98 = 0;
 	apThis->ub8 = 0;
 	apThis->ua0 = 0;
@@ -124,7 +124,7 @@ public:
     bool TESFile_GetChunkData_uint(void* buffer, uint32_t size);              // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
 };
 
 extern const uint32_t pNPCResponseTopicChunksA[4];                           // player topic chunks (NPOT NNGT NNUT NQUT)
@@ -158,9 +158,9 @@ class BGSSceneActionPlayerDialogue : public BGSSceneActionConversationBase
 public:
     virtual bool Load(TESFile* file);                             // slot 1
 
-    uint32_t m_dialogueTarget;      // 90 DTGT (DTID before form version 0x42)
-    TESTopic* m_playerTopics[4];    // 98
-    TESTopic* m_sharedTopics[4];    // b8
+    uint32_t iDialogueTarget;      // 90 DTGT (DTID before form version 0x42)
+    TESTopic* pNPCResponseTopicsA[4];    // 98
+    TESTopic* pNPCResponseSubtypeKeywordsA[4];    // b8
 };
 
 // src: RTTI (vtable slot 1 of BGSSceneActionPlayerDialogue)
@@ -176,28 +176,28 @@ bool BGSSceneActionPlayerDialogue::Load(TESFile* apFile)
             if (chunk == pNPCResponseTopicChunksA[i]) {
                 uint32_t uiid = 0;
                 apFile->TESFile_GetChunkData_uint(&uiid, 4);
-                m_playerTopics[i] = (TESTopic*)(uintptr_t)uiid;
+                pNPCResponseTopicsA[i] = (TESTopic*)(uintptr_t)uiid;
                 bhandled = true;
             } else if (chunk == pNPCResponseSubtypeChunksA[i]) {
                 uint32_t uiid = 0;
                 apFile->TESFile_GetChunkData_uint(&uiid, 4);
-                m_sharedTopics[i] = (TESTopic*)(uintptr_t)uiid;
+                pNPCResponseSubtypeKeywordsA[i] = (TESTopic*)(uintptr_t)uiid;
                 bhandled = true;
             }
         }
         if (!bhandled && !BGSSceneActionConversationBase_LoadChunk(apFile)) {
             switch (chunk) {
             case CHUNK_DTID:
-                if (apFile->m_formVersion < 0x42) {
+                if (apFile->m_currentform_sFormVersion < 0x42) {
                     uint32_t iid;
                     result = apFile->TESFile_GetChunkData_uint(&iid, 4);
-                    m_dialogueTarget = iid;
+                    iDialogueTarget = iid;
                 }
                 break;
             case CHUNK_DTGT: {
                 uint32_t iid;
                 result = apFile->TESFile_GetChunkData_uint(&iid, 4);
-                m_dialogueTarget = iid;
+                iDialogueTarget = iid;
                 break;
             }
             case CHUNK_ANAM:
@@ -235,7 +235,7 @@ class BGSScene : public TESForm
 {
 public:
     uint8_t pad20[0xa8 - 0x20];
-    TESQuest* m_parentQuest;    // a8
+    TESQuest* pParentQuest;    // a8
 };
 
 class TESTopic : public TESForm
@@ -244,7 +244,7 @@ public:
     void TESTopic_SetSceneforTopic(BGSScene* scene);                          // registers the scene with the topic
 
     uint8_t pad20[0x40 - 0x20];
-    TESQuest* m_ownerQuest;     // 40
+    TESQuest* pOwnerQuest;     // 40
 };
 
 
@@ -275,9 +275,9 @@ class BGSSceneActionPlayerDialogue : public BGSSceneActionConversationBase
 public:
     virtual void InitItem(BGSScene* scene);                       // slot 2
 
-    uint32_t m_dialogueTarget;      // 90
-    TESTopic* m_playerTopics[4];    // 98
-    BGSKeyword* m_playerKeywords[4]; // b8
+    uint32_t iDialogueTarget;      // 90
+    TESTopic* pNPCResponseTopicsA[4];    // 98
+    BGSKeyword* pNPCResponseSubtypeKeywordsA[4]; // b8
 };
 
 // src: RTTI (vtable slot 2 of BGSSceneActionPlayerDialogue)
@@ -285,11 +285,11 @@ void BGSSceneActionPlayerDialogue::InitItem(BGSScene* apParentScene)
 {
     BGSSceneActionConversationBase_InitItem(apParentScene);
     for (uint32_t i = 0; i < 4; ++i) {
-        if (FixupForm(m_playerTopics[i], apParentScene) && m_playerTopics[i]) {
-            m_playerTopics[i]->m_ownerQuest = apParentScene->m_parentQuest;
-            m_playerTopics[i]->TESTopic_SetSceneforTopic(apParentScene);
+        if (FixupForm(pNPCResponseTopicsA[i], apParentScene) && pNPCResponseTopicsA[i]) {
+            pNPCResponseTopicsA[i]->pOwnerQuest = apParentScene->pParentQuest;
+            pNPCResponseTopicsA[i]->TESTopic_SetSceneforTopic(apParentScene);
         }
-        FixupForm(m_playerKeywords[i], apParentScene);
+        FixupForm(pNPCResponseSubtypeKeywordsA[i], apParentScene);
     }
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_InitItem
@@ -317,7 +317,7 @@ struct Arg1
 struct BGSSceneActionPlayerDialogue
 {
 	char pad00[0x90];
-	unsigned int u90;
+	unsigned int iDialogueTarget;
 	char pad94[0x4];
 	unsigned __int64 u98;
 	unsigned __int64 ua0;
@@ -334,7 +334,7 @@ void BGSSceneActionConversationBase_Copy();
 void BGSSceneActionPlayerDialogue_Copy(BGSSceneActionPlayerDialogue* apThis, Arg1* apCopy)
 {
 	BGSSceneActionConversationBase_Copy();
-	apThis->u90 = apCopy->u90;
+	apThis->iDialogueTarget = apCopy->u90;
 	apThis->u98 = apCopy->u98;
 	apThis->ub8 = apCopy->ub8;
 	apThis->ua0 = apCopy->ua0;
@@ -371,7 +371,7 @@ struct Type_145aa4388
 struct BGSSceneActionPlayerDialogue
 {
 	char pad00[0xe0];
-	unsigned int ue0;
+	unsigned int ePlayerInput;
 };
 
 extern Type_145aa4388* pPlayer_2;
@@ -379,7 +379,7 @@ extern Type_145aa4388* pPlayer_2;
 void BGSSceneActionPlayerDialogue_SetInput(BGSSceneActionPlayerDialogue* apThis)
 {
 	Type_145aa4388* v0 = pPlayer_2;
-	apThis->ue0 = pPlayer_2->ud3c;
+	apThis->ePlayerInput = pPlayer_2->ud3c;
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_SetInput
 
@@ -390,7 +390,7 @@ void TESTopic_ResetChallengeInfos(__int64);
 struct BGSSceneActionPlayerDialogue
 {
     uint8_t pad[0x20]; // +0x0
-    void* topics[4]; // +0x20
+    void* pResponseTopicsA[4]; // +0x20
     void ResetSpeechChallengeInfo();
 };
 
@@ -405,7 +405,7 @@ void BGSSceneActionPlayerDialogue::ResetSpeechChallengeInfo()
     uint32_t index = 0;
     while (HasMore(index, count))
     {
-        void* topic = topics[index];
+        void* topic = pResponseTopicsA[index];
         if (topic != 0)
         {
             TESTopic_ResetChallengeInfos((__int64)topic);
@@ -440,12 +440,12 @@ struct BGSSceneActionPlayerDialogue
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
+    uint64_t pOutputModel;
+    uint64_t iHeadTrackTargetA_pBuffer;
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
-    uint64_t unk90;
+    uint64_t pCurrentTopic;
     uint64_t unk98;
     uint64_t unkA0;
     uint64_t unkA8;
@@ -455,7 +455,7 @@ struct BGSSceneActionPlayerDialogue
     uint64_t unkC8;
     uint64_t unkD0;
     uint64_t unkD8;
-    TESTopic* topic;
+    TESTopic* pTopic;
 };
 
 TESTopic* ReadTopic(Reader* reader)
@@ -467,7 +467,7 @@ TESTopic* ReadTopic(Reader* reader)
 
 void BGSSceneActionPlayerDialogue_LoadGame(BGSSceneActionPlayerDialogue* data, BGSScene* apParentScene, Reader* apLoadGameBuffer)
 {
-    data->topic = ReadTopic(apLoadGameBuffer);
+    data->pTopic = ReadTopic(apLoadGameBuffer);
     return BGSSceneAction_LoadGame(data, apParentScene, apLoadGameBuffer);
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_LoadGame
@@ -1055,7 +1055,7 @@ public:
 };
 class DialogueItem {
 public:
-  char data[0x18];
+  char lResponses[0x18];
   class TESTopicInfo *pInfo;
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -1075,13 +1075,13 @@ extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 class TESTopicInfo : public TESForm {
 public:
   char infoData[0x44 - 0x20];
-  unsigned short wFlags;
-  bool GetSaid() const throw() { return (wFlags >> 14) & 1; }
+  unsigned short m_Data_usFlags;
+  bool GetSaid() const throw() { return (m_Data_usFlags >> 14) & 1; }
 };
 class TESQuest : public TESForm {
 public:
   char questData[0x50 - 0x20];
-  unsigned uiInstanceID;
+  unsigned uiCurrentInstanceID;
 };
 
 extern bool TESTopicInfo_HasPrompt(TESTopicInfo const *self) throw();
@@ -1136,7 +1136,7 @@ void EvaluateSpeechChallengeText(TESTopicInfo *apInfo, unsigned char byActionTyp
     }
   }
   if (apParentQuest)
-    BGSQuestInstanceText_ParseString(strInfoText, apParentQuest, apParentQuest->uiInstanceID);
+    BGSQuestInstanceText_ParseString(strInfoText, apParentQuest, apParentQuest->uiCurrentInstanceID);
   DialogueMenuUtils_SetButtonText(byActionType, strInfoText, challenge, said);
 }
 }   // namespace ns_EvaluateSpeechChallengeText
@@ -1334,20 +1334,20 @@ struct Arr {
     }
 };
 
-struct ExtraObj {
+struct BGSSceneActionPlayerDialogue {
     void* vtbl;
     uint64_t pad08[12];
-    Arr arr;
+    Arr iHeadTrackTargetA;
 
     // Releases array storage and restores the base vtable.
     // src: reasoned name
-    ~ExtraObj();
+    ~BGSSceneActionPlayerDialogue();
 };
 
-ExtraObj::~ExtraObj() {
-    arr.Clear();
-    BSTArrayBase_dtor(&arr.base);
-    BSTArrayHeapAllocator_dtor(&arr.alloc);
+BGSSceneActionPlayerDialogue::~BGSSceneActionPlayerDialogue() {
+    iHeadTrackTargetA.Clear();
+    BSTArrayBase_dtor(&iHeadTrackTargetA.base);
+    BSTArrayHeapAllocator_dtor(&iHeadTrackTargetA.alloc);
     vtbl = BGSSceneAction_vftable;
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_dtor
@@ -1439,31 +1439,31 @@ BGSSceneActionPlayerDialogue* BGSSceneActionPlayerDialogue_scalar_deleting_dtor(
 // ActorValue_QCHARISMA: the pointer at +0x88 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
 struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    void*    value;  // 88
+    uint64_t pABSORB_CHANCE;  // 00
+    uint64_t pACTION_POINTS;  // 08
+    uint64_t pAGGRESSION;  // 10
+    uint64_t pAGILITY;  // 18
+    uint64_t pAIM_STABILITY;  // 20
+    uint64_t pALCHEMY;  // 28
+    uint64_t pANIMATION_MULT;  // 30
+    uint64_t pARMOR_PERKS;  // 38
+    uint64_t pASSISTANCE;  // 40
+    uint64_t pATTACK_DAMAGE_MULT;  // 48
+    uint64_t pBLINDNESS;  // 50
+    uint64_t pBLOCK;  // 58
+    uint64_t pBLOODY_MESS;  // 60
+    uint64_t pBOW_SPEED_BONUS;  // 68
+    uint64_t pBOW_STAGGER_BONUS;  // 70
+    uint64_t pBRAIN_CONDITION;  // 78
+    uint64_t pCARRY_WEIGHT;  // 80
+    void*    pCHARISMA;  // 88
 };
 
 Inner* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* ActorValue_QCHARISMA()
 {
-    return BSTSingletonImplicit_ActorValue_QInstance()->value;
+    return BSTSingletonImplicit_ActorValue_QInstance()->pCHARISMA;
 }
 
 // @f4 0x1429c0240  bsmain/bspointerhandlemanager.h:615

@@ -148,7 +148,7 @@ public:
     {
     public:
         char cHead[0x18];
-        ExtraDataList* pExtra;
+        ExtraDataList* spExtra;
         unsigned int uiCount;
         unsigned char ucFlags;   // the slot index in the low three bits, the equip state above it (its lowest bit: locked)
     };
@@ -158,12 +158,12 @@ public:
     {
     public:
         GetEquippedStackFunctor(const TESBoundObject* apObject, const BGSEquipSlot* apEquipSlot)
-            : pFoundStack(0), usStackID(0), pObject(apObject), pEquipSlot(apEquipSlot)
+            : pFoundStack(0), usFoundStackID(0), pObject(apObject), pEquipSlot(apEquipSlot)
         {
         }
 
         const Stack* pFoundStack;
-        unsigned short usStackID;
+        unsigned short usFoundStackID;
         const TESBoundObject* pObject;
         const BGSEquipSlot* pEquipSlot;
     };
@@ -215,7 +215,7 @@ public:
         char cSounds[0x58];
         TESAmmo* pAmmo;
         char cRanged[0x48];
-        void* pDamageTypes;
+        void* pActorValuesA;
         char cAttack[0x50];
         unsigned int uiFlags;
     };
@@ -451,9 +451,9 @@ public:
 class FlagRestartMagicShaderForActorFunctor
 {
 public:
-    explicit FlagRestartMagicShaderForActorFunctor(Actor* apActor) : pActor(apActor) {}
+    explicit FlagRestartMagicShaderForActorFunctor(Actor* apActor) : pEffectTarget(apActor) {}
 
-    Actor* pActor;
+    Actor* pEffectTarget;
 };
 
 // src: PC_PDB_2019 (ProcessLists)
@@ -569,7 +569,7 @@ void Actor::UnequipObject(TESBoundObject* apObject, ObjectEquipParams& arParams)
             BGSInventoryItem::GetEquippedStackFunctor func(apObject, arParams.pEquipSlot);
             pitem->ForEachStack(func);
             pstack = func.pFoundStack;
-            uiStackID = func.usStackID;
+            uiStackID = func.usFoundStackID;
         }
         if (pstack)
         {
@@ -589,7 +589,7 @@ void Actor::UnequipObject(TESBoundObject* apObject, ObjectEquipParams& arParams)
                 {
                 case ARMO_ID:
                 {
-                    BGSObjectInstance armor(apObject, pstack->pExtra->GetInstanceData());
+                    BGSObjectInstance armor(apObject, pstack->spExtra->GetInstanceData());
                     bool bfound = false;
                     TESObjectARMO::InstanceData* parmorData = static_cast<TESObjectARMO::InstanceData*>(armor.spInstanceData.pObject);
                     if (parmorData)
@@ -622,13 +622,13 @@ void Actor::UnequipObject(TESBoundObject* apObject, ObjectEquipParams& arParams)
                 case WEAP_ID:
                 {
                     bool bunequip = true;
-                    BGSObjectInstance weapon(apObject, pstack->pExtra->GetInstanceData());
+                    BGSObjectInstance weapon(apObject, pstack->spExtra->GetInstanceData());
                     bool bfound = false;
                     TESObjectWEAP::InstanceData* pweaponData = static_cast<TESObjectWEAP::InstanceData*>(weapon.spInstanceData.pObject);
                     if (pweaponData)
                     {
                         DamageTypeVisitor visit = { this, &bfound };
-                        BGSTypedFormValuePair_ForEachPair_lambda_ca9b9bcf(visit, pweaponData->pDamageTypes);
+                        BGSTypedFormValuePair_ForEachPair_lambda_ca9b9bcf(visit, pweaponData->pActorValuesA);
                     }
                     TESObjectWEAP* pweap = static_cast<TESObjectWEAP*>(weapon.pObject);
                     TESAmmo* pammo;
@@ -641,9 +641,9 @@ void Actor::UnequipObject(TESBoundObject* apObject, ObjectEquipParams& arParams)
                     {
                         if (this == TESObjectREFR_pPlayerRefr)
                         {
-                            if (pstack->pExtra->IsFavorite() && equipIndex.uiIndex == 0)
+                            if (pstack->spExtra->IsFavorite() && equipIndex.uiIndex == 0)
                             {
-                                BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->EquipItem(hitem.uiID, arParams.uiNumber, pstack->pExtra, false, arParams.pEquipSlot, false);
+                                BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->EquipItem(hitem.uiID, arParams.uiNumber, pstack->spExtra, false, arParams.pEquipSlot, false);
                                 bunequip = false;
                             }
                         }
@@ -658,9 +658,9 @@ void Actor::UnequipObject(TESBoundObject* apObject, ObjectEquipParams& arParams)
                             }
                         }
                     }
-                    if (pstack->pExtra->GetRemoveEnchantmentOnUnequip())
-                        BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RemoveItemExtra(hitem.uiID, REMOVE_ENCHANTMENT_ON_UNEQUIP_EXTRA, pstack->pExtra);
-                    EnchantmentItem* pench = TESEnchantableForm::GetFormEnchanting(weapon.pObject, pstack->pExtra);
+                    if (pstack->spExtra->GetRemoveEnchantmentOnUnequip())
+                        BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RemoveItemExtra(hitem.uiID, REMOVE_ENCHANTMENT_ON_UNEQUIP_EXTRA, pstack->spExtra);
+                    EnchantmentItem* pench = TESEnchantableForm::GetFormEnchanting(weapon.pObject, pstack->spExtra);
                     MagicSystem::CastingSource ecaster = GetMagicCastingSource(equipIndex);
                     long long ispellSlot = ecaster;   // the selected-spell slot of that casting source
                     if (RefreshItemCharge(static_cast<TESBoundObject*>(weapon.pObject)))

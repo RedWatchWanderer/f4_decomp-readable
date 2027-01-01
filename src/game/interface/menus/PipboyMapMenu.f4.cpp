@@ -159,117 +159,117 @@ public:
     void SetMapPageObj(Scaleform::GFx::Value& object);
 
     uint8_t pad000[0x30];  // src: reasoned (the page object starts at +0x30)
-    Scaleform::GFx::Value mapPageObj;
+    Scaleform::GFx::Value MapPageObj;
     uint8_t pad050[0xc];
-    bool texturesLoaded;  // src: reasoned (+0x5c)
+    bool bMapTexturesSentToMenu;  // src: reasoned (+0x5c)
 };
 
 // Keeps the movie's map page object; tells it at once when the map textures are already loaded.
 void PipboyMapMenu::SetMapPageObj(Scaleform::GFx::Value& arObj)
 {
     ScopedMemoryContext context(0x44);
-    mapPageObj.Scaleform_GFx_Value_operator_assign(arObj);
-    if (texturesLoaded) {
-        mapPageObj.Invoke("onMapTexturesLoaded", 0, 0, 0);
+    MapPageObj.Scaleform_GFx_Value_operator_assign(arObj);
+    if (bMapTexturesSentToMenu) {
+        MapPageObj.Invoke("onMapTexturesLoaded", 0, 0, 0);
     }
 }
 }   // namespace ns_PipboyMapMenu_SetMapPageObj
 
 // @f4 0x140b86000  game/interface/menus/PipboyMapMenu.cpp:398
 namespace ns_PipboyMapMenu_UpdateData {
-struct MovieInterface {void* methods; void* movie;};
-struct MovieValue;
-void Scaleform_GFx_Value_ObjectInterface_SetMember(MovieInterface*, void*, const char*, const MovieValue*, bool);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(MovieInterface*, MovieValue*, void*);
-bool Scaleform_GFx_Value_ObjectInterface_GetMember(MovieInterface*, void*, const char*, MovieValue*, bool);
-struct MovieValue {
-    MovieInterface* objectInterface;
+struct MovieInterface {void* methods; void* pMovieRoot;};
+struct Scaleform_GFx_Value;
+void Scaleform_GFx_Value_ObjectInterface_SetMember(MovieInterface*, void*, const char*, const Scaleform_GFx_Value*, bool);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(MovieInterface*, Scaleform_GFx_Value*, void*);
+bool Scaleform_GFx_Value_ObjectInterface_GetMember(MovieInterface*, void*, const char*, Scaleform_GFx_Value*, bool);
+struct Scaleform_GFx_Value {
+    MovieInterface* pObjectInterface;
     enum Type { Undefined, Boolean = 2, String = 6, Array = 9, UInt = 4, Number = 5, Display = 10, Mask = 0x8f } type;
-    union { uint32_t integer; double floating; void* object; bool boolean; const char* text; } data;
-    void* movieState;
-    MovieValue() : objectInterface(0), type(Undefined) {}
-    explicit MovieValue(bool v) : objectInterface(0), type(Boolean) { data.boolean = v; }
-    explicit MovieValue(const char* v) : objectInterface(0), type(String) { data.text = v; }
-    explicit MovieValue(uint32_t value) : objectInterface(0), type(UInt) { data.integer = value; }
-    explicit MovieValue(float value) : objectInterface(0), type(Number) { data.floating = value; }
-    ~MovieValue() { Clear(); }
+    union { uint32_t integer; double floating; void* object; bool boolean; const char* text; } mValue;
+    void* DataAux;
+    Scaleform_GFx_Value() : pObjectInterface(0), type(Undefined) {}
+    explicit Scaleform_GFx_Value(bool v) : pObjectInterface(0), type(Boolean) { mValue.boolean = v; }
+    explicit Scaleform_GFx_Value(const char* v) : pObjectInterface(0), type(String) { mValue.text = v; }
+    explicit Scaleform_GFx_Value(uint32_t value) : pObjectInterface(0), type(UInt) { mValue.integer = value; }
+    explicit Scaleform_GFx_Value(float value) : pObjectInterface(0), type(Number) { mValue.floating = value; }
+    ~Scaleform_GFx_Value() { Clear(); }
     void Release() {
         if ((static_cast<uint8_t>(static_cast<uint32_t>(type) >> 6) & 1) != 0)
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, data.object);
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.object);
     }
     void Clear() {
         if ((static_cast<uint8_t>(static_cast<uint32_t>(type) >> 6) & 1) != 0) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, data.object);
-            objectInterface = 0;
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.object);
+            pObjectInterface = 0;
         }
         type = Undefined;
     }
     Type GetType() const { return static_cast<Type>(type & Mask); }
     bool IsObject() const { return static_cast<uint32_t>(GetType() - 8) <= 3; }
-    void Get(const char* name, MovieValue& value) {
-        Scaleform_GFx_Value_ObjectInterface_GetMember(objectInterface, data.object, name, &value, GetType() == Display);
+    void Get(const char* name, Scaleform_GFx_Value& value) {
+        Scaleform_GFx_Value_ObjectInterface_GetMember(pObjectInterface, mValue.object, name, &value, GetType() == Display);
     }
-    void Set(const char* name, MovieValue& value) {
-        Scaleform_GFx_Value_ObjectInterface_SetMember(objectInterface, data.object, name, &value, (type & Mask) == Display);
+    void Set(const char* name, Scaleform_GFx_Value& value) {
+        Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, mValue.object, name, &value, (type & Mask) == Display);
     }
 };
 
 
-struct PipboyMapMenu { void* methods; MovieValue* display; };
+struct PipboyMapMenu { void* methods; Scaleform_GFx_Value* rDataObj; };
 struct PipObject;
-struct MapData { unsigned char mapObjects[0x228]; PipObject* world; PipObject* local; };
+struct MapData { unsigned char mapObjects[0x228]; PipObject* pWorldMapExtents; PipObject* pLocalMapExtents; };
 struct PipDataManager { unsigned char dataGroups[0x7f0]; MapData map; };
 extern PipDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
-struct PipNumber { unsigned char valueHeader[0x18]; float value; };
+struct PipboyPrimitiveValue_float { unsigned char valueHeader[0x18]; float Value; };
 extern FixedString PipboyMapData_MapExtentsNorthWestXKeySC, PipboyMapData_MapExtentsNorthWestYKeySC, PipboyMapData_MapExtentsNorthEastXKeySC, PipboyMapData_MapExtentsNorthEastYKeySC, PipboyMapData_MapExtentsSouthWestXKeySC, PipboyMapData_MapExtentsSouthWestYKeySC;
-PipNumber* PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(PipObject*, FixedString*);
+PipboyPrimitiveValue_float* PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(PipObject*, FixedString*);
 const char* PipboyMapData_GetCurrCellName(MapData*);
 const char* PipboyMapData_GetCurrWorldspaceName(MapData*);
 const char* PipboyMapData_GetWorldMapTextureName(MapData*);
-void PipboyMapMenu_UpdateMarkers(PipboyMapMenu*, MovieValue*, uint32_t);
-inline void SetCoordinate(MovieValue& corner, const char* axis, PipNumber* number) {
-    MovieValue coordinate(number->value);
+void PipboyMapMenu_UpdateMarkers(PipboyMapMenu*, Scaleform_GFx_Value*, uint32_t);
+inline void SetCoordinate(Scaleform_GFx_Value& corner, const char* axis, PipboyPrimitiveValue_float* number) {
+    Scaleform_GFx_Value coordinate(number->Value);
     corner.Set(axis, coordinate);
 }
 void PipboyMapMenu_UpdateData(PipboyMapMenu* menu) {
-    MovieValue currTab;
+    Scaleform_GFx_Value currTab;
     bool showingLocalMap = false;
-    menu->display->Get("CurrentTab", currTab);
-    if (currTab.GetType() == MovieValue::UInt) showingLocalMap = currTab.data.integer == 1;
-    MovieValue MarkersArrayObj;
-    menu->display->Get(showingLocalMap ? "LocalMapMarkers" : "WorldMapMarkers", MarkersArrayObj);
-    if (MarkersArrayObj.GetType() == MovieValue::Array)
+    menu->rDataObj->Get("CurrentTab", currTab);
+    if (currTab.GetType() == Scaleform_GFx_Value::UInt) showingLocalMap = currTab.mValue.integer == 1;
+    Scaleform_GFx_Value MarkersArrayObj;
+    menu->rDataObj->Get(showingLocalMap ? "LocalMapMarkers" : "WorldMapMarkers", MarkersArrayObj);
+    if (MarkersArrayObj.GetType() == Scaleform_GFx_Value::Array)
         PipboyMapMenu_UpdateMarkers(menu, &MarkersArrayObj, showingLocalMap ? MapMarker::MS_LOCAL : MapMarker::MS_WORLD);
     MapData* rmapData = &BSTSingletonSDMBase_pinstanceS_PipboyDataManager->map;
-    PipObject* rmapExtents = showingLocalMap ? rmapData->local : rmapData->world;
-    MovieValue mapNWCorner;
-    menu->display->Get(showingLocalMap ? "LocalMapNWCorner" : "WorldMapNWCorner", mapNWCorner);
+    PipObject* rmapExtents = showingLocalMap ? rmapData->pLocalMapExtents : rmapData->pWorldMapExtents;
+    Scaleform_GFx_Value mapNWCorner;
+    menu->rDataObj->Get(showingLocalMap ? "LocalMapNWCorner" : "WorldMapNWCorner", mapNWCorner);
     if (mapNWCorner.IsObject()) {
         SetCoordinate(mapNWCorner, "x", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(rmapExtents, &PipboyMapData_MapExtentsNorthWestXKeySC));
         SetCoordinate(mapNWCorner, "y", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(rmapExtents, &PipboyMapData_MapExtentsNorthWestYKeySC));
     }
-    MovieValue mapNECorner;
-    menu->display->Get(showingLocalMap ? "LocalMapNECorner" : "WorldMapNECorner", mapNECorner);
+    Scaleform_GFx_Value mapNECorner;
+    menu->rDataObj->Get(showingLocalMap ? "LocalMapNECorner" : "WorldMapNECorner", mapNECorner);
     if (mapNECorner.IsObject()) {
         SetCoordinate(mapNECorner, "x", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(rmapExtents, &PipboyMapData_MapExtentsNorthEastXKeySC));
         SetCoordinate(mapNECorner, "y", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(rmapExtents, &PipboyMapData_MapExtentsNorthEastYKeySC));
     }
-    MovieValue mapSWCorner;
-    menu->display->Get(showingLocalMap ? "LocalMapSWCorner" : "WorldMapSWCorner", mapSWCorner);
+    Scaleform_GFx_Value mapSWCorner;
+    menu->rDataObj->Get(showingLocalMap ? "LocalMapSWCorner" : "WorldMapSWCorner", mapSWCorner);
     if (mapSWCorner.IsObject()) {
         SetCoordinate(mapSWCorner, "x", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(rmapExtents, &PipboyMapData_MapExtentsSouthWestXKeySC));
         SetCoordinate(mapSWCorner, "y", PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(rmapExtents, &PipboyMapData_MapExtentsSouthWestYKeySC));
     }
     if (showingLocalMap) {
-        MovieValue location(PipboyMapData_GetCurrCellName(rmapData));
-        menu->display->Set("CurrLocationName", location);
+        Scaleform_GFx_Value location(PipboyMapData_GetCurrCellName(rmapData));
+        menu->rDataObj->Set("CurrLocationName", location);
     } else {
-        MovieValue location(PipboyMapData_GetCurrWorldspaceName(rmapData));
-        menu->display->Set("CurrLocationName", location);
+        Scaleform_GFx_Value location(PipboyMapData_GetCurrWorldspaceName(rmapData));
+        menu->rDataObj->Set("CurrLocationName", location);
     }
     {
-        MovieValue texture(PipboyMapData_GetWorldMapTextureName(rmapData));
-        menu->display->Set("WorldMapTextureName", texture);
+        Scaleform_GFx_Value texture(PipboyMapData_GetWorldMapTextureName(rmapData));
+        menu->rDataObj->Set("WorldMapTextureName", texture);
     }
 }
 }   // namespace ns_PipboyMapMenu_UpdateData
@@ -460,24 +460,24 @@ public:
     unsigned int worldLocMarker;   // 0x70, the reference handle of the location's map marker
 };
 
-class TESObjectREFRHandle;
-void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(TESObjectREFRHandle* handle, TESObjectREFR* ref);
+class BSPointerHandle_TESObjectREFR;
+void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(BSPointerHandle_TESObjectREFR* handle, TESObjectREFR* ref);
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 
 // BSPointerHandle<TESObjectREFR>: a reference handle (the inline create from a reference).
-class TESObjectREFRHandle
+class BSPointerHandle_TESObjectREFR
 {
 public:
-    TESObjectREFRHandle(unsigned int auiHandle) : uiHandle(auiHandle) {}
-    TESObjectREFRHandle(TESObjectREFR* apRef)
+    BSPointerHandle_TESObjectREFR(unsigned int auiHandle) : iBits(auiHandle) {}
+    BSPointerHandle_TESObjectREFR(TESObjectREFR* apRef)
     {
         if (apRef && apRef->handleRefObject.QRefCount() == 0)
-            uiHandle = BSUntypedPointerHandle_21_5_hNull;
+            iBits = BSUntypedPointerHandle_21_5_hNull;
         else
             BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(this, apRef);
     }
-    unsigned int uiHandle;
+    unsigned int iBits;
 };
 
 // NiPointer<TESObjectREFR>
@@ -509,7 +509,7 @@ public:
     TESObjectREFR* m_pObject;
 };
 
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const TESObjectREFRHandle& arHandle, TESObjectREFR*& arpRef);
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle_TESObjectREFR& arHandle, TESObjectREFR*& arpRef);
 
 struct HandleEntry
 {
@@ -520,9 +520,9 @@ struct HandleEntry
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 // @f4-second-body 0x14000ac90
-inline bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const TESObjectREFRHandle& arHandle, TESObjectREFRPtr& arSmartPointer)
+inline bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle_TESObjectREFR& arHandle, TESObjectREFRPtr& arSmartPointer)
 {
-    unsigned int bits = arHandle.uiHandle;
+    unsigned int bits = arHandle.iBits;
     if (bits)
     {
         unsigned int index = bits & 0x1fffff;
@@ -584,8 +584,8 @@ public:
     TeleportPath();
     ~TeleportPath();
 
-    BSTArray<TeleportPathEntry, BSTArrayHeapAllocator> PathA;   // 0x0
-    BSTArray<TeleportPathDoor, BSTArrayHeapAllocator> DoorA;   // 0x18
+    BSTArray<TeleportPathEntry, BSTArrayHeapAllocator> Spaces;   // 0x0
+    BSTArray<TeleportPathDoor, BSTArrayHeapAllocator> Doors;   // 0x18
     unsigned __int64 unk30;
     unsigned __int64 unk38;
     unsigned __int64 unk40;
@@ -597,7 +597,7 @@ class PathingLockData : public BSPathingLockData
 public:
     PathingLockData(const unsigned int* apActorHandle, bool abLockDoors);
     virtual ~PathingLockData();
-    unsigned __int64 unk008, unk010, unk018, unk020, unk028, unk030, unk038, unk040;
+    unsigned __int64 unk008, unk010, LockData_pActorBase, LockData_pKey1, LockData_pKey2, LockData_pOtherKeysA, unk038, unk040;
 };
 
 namespace BSPathing
@@ -856,10 +856,10 @@ void PipboyMapMenu::UpdateTravelLocationMarkers(Value& arMarkerArray, Movie* apM
         {
             BGSLocation* pLinked = static_cast<BGSLocation*>(TESForm_GetFormByNumericID(locLinked));
             BGSLocation* pUnlinked = static_cast<BGSLocation*>(TESForm_GetFormByNumericID(locUnlinked));
-            TESObjectREFRHandle linkedHandle(pLinked->worldLocMarker);
+            BSPointerHandle_TESObjectREFR linkedHandle(pLinked->worldLocMarker);
             TESObjectREFRPtr spLinkedMarker;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(linkedHandle, spLinkedMarker);
-            TESObjectREFRHandle unlinkedHandle(pUnlinked->worldLocMarker);
+            BSPointerHandle_TESObjectREFR unlinkedHandle(pUnlinked->worldLocMarker);
             TESObjectREFRPtr spUnlinkedMarker;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(unlinkedHandle, spUnlinkedMarker);
             // Q14: the linked marker is tested through the smart pointer, the unlinked one through a local copy
@@ -879,11 +879,11 @@ void PipboyMapMenu::UpdateTravelLocationMarkers(Value& arMarkerArray, Movie* apM
                 bool bFound = false;
                 bool matchingParents = false;
                 int door = 0x7fffffff;
-                for (int i = (int)retPath.PathA.GetSize() - 1; !bFound && i >= 0; --i)
+                for (int i = (int)retPath.Spaces.GetSize() - 1; !bFound && i >= 0; --i)
                 {
-                    if (retPath.PathA[i].bValid && (unsigned int)i < retPath.DoorA.GetSize())
+                    if (retPath.Spaces[i].bValid && (unsigned int)i < retPath.Doors.GetSize())
                     {
-                        TESObjectREFRHandle doorHandle(retPath.DoorA[i].pDoor);
+                        BSPointerHandle_TESObjectREFR doorHandle(retPath.Doors[i].pDoor);
                         TESObjectREFRPtr sptrackingRef;
                         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(doorHandle, sptrackingRef);
                         TESWorldSpace* pWorld = spLinkedMarker->GetWorldspace();
@@ -939,15 +939,15 @@ namespace GFx {
 class Value {
 public:
     Value() : pObjectInterface(nullptr), Type(VT_Undefined) {}
-    explicit Value(double number) : pObjectInterface(nullptr), Type(VT_Number) { Data.Number = number; }
+    explicit Value(double number) : pObjectInterface(nullptr), Type(VT_Number) { mValue.Number = number; }
     ~Value() {
         if ((static_cast<unsigned char>(Type >> 6) & 1) != 0)
-            pObjectInterface->ObjectRelease(this, Data.Object);
+            pObjectInterface->ObjectRelease(this, mValue.Object);
     }
 
-    bool PushBack(const Value& value) { return pObjectInterface->PushBack(Data.Object, value); }
+    bool PushBack(const Value& value) { return pObjectInterface->PushBack(mValue.Object, value); }
     bool SetMember(const char* name, const Value& value) {
-        return pObjectInterface->SetMember(Data.Object, name, value, (Type & 0x8f) == VT_DisplayObject);
+        return pObjectInterface->SetMember(mValue.Object, name, value, (Type & 0x8f) == VT_DisplayObject);
     }
 
 private:
@@ -964,7 +964,7 @@ private:
     union {
         void* Object;
         double Number;
-    } Data;
+    } mValue;
     uint64_t DataAux;
 };
 
@@ -1003,7 +1003,7 @@ public:
     T Value;
 };
 
-class PipboyMemberTable {
+class BSTHashMap_BSFixedString_PipboyValue_ptr_BSTDefaultScatterTable {
     struct Entry {
         BSFixedString Key;
         PipboyValue* Value;
@@ -1014,8 +1014,8 @@ class PipboyMemberTable {
         unsigned int crc;
         BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(key.data()), 0);
         const Entry* match = nullptr;
-        if (pEntries) {
-            const Entry* entry = &pEntries[crc & (Capacity - 1)];
+        if (pTable) {
+            const Entry* entry = &pTable[crc & (uiSize - 1)];
             if (entry && entry->pNext) {
                 do {
                     if (entry->Key == key) {
@@ -1023,18 +1023,18 @@ class PipboyMemberTable {
                         break;
                     }
                     entry = entry->pNext;
-                } while (entry && entry != pSentinel);
+                } while (entry && entry != pTerminator);
             }
         }
         return match;
     }
 
     unsigned char TableState[0xc];
-    unsigned int Capacity;
+    unsigned int uiSize;
     unsigned char AllocatorState[8];
-    const Entry* pSentinel;
+    const Entry* pTerminator;
     unsigned char PoolState[8];
-    Entry* pEntries;
+    Entry* pTable;
 
 public:
     template <class T>
@@ -1052,12 +1052,12 @@ public:
     template <class T>
     const PipboyPrimitiveValue<T>* GetPrimitiveMember(const BSFixedString& name) const {
         const PipboyPrimitiveValue<T>* value = nullptr;
-        Members.GetAt(name, value);
+        MemberMap.GetAt(name, value);
         return value;
     }
 
 private:
-    PipboyMemberTable Members;
+    BSTHashMap_BSFixedString_PipboyValue_ptr_BSTDefaultScatterTable MemberMap;
 };
 
 class MapMarker {
@@ -1131,24 +1131,24 @@ public:
         kManagedBit = 0x40
     };
 
-    Value() : objectInterface(0), type(kType_Undefined) {}
+    Value() : pObjectInterface(0), Type(kType_Undefined) {}
     ~Value()
     {
         if (IsManaged()) {
-            objectInterface->ObjectRelease(this, value.data);
+            pObjectInterface->ObjectRelease(this, mValue.data);
         }
     }
 
-    bool IsManaged() const { return (type & kManagedBit) != 0; }
-    bool PushBack(const Value& element) { return objectInterface->PushBack(value.data, element); }
+    bool IsManaged() const { return (Type & kManagedBit) != 0; }
+    bool PushBack(const Value& element) { return pObjectInterface->PushBack(mValue.data, element); }
 
-    ObjectInterface* objectInterface;  // 00
-    uint32_t type;                     // 08
+    ObjectInterface* pObjectInterface;  // 00
+    uint32_t Type;                     // 08
     union ValueUnion {
         void* data;
         double number;
-    } value;           // 10
-    uint64_t dataAux;  // 18
+    } mValue;           // 10
+    uint64_t DataAux;  // 18
 };
 } }
 
@@ -1164,7 +1164,7 @@ namespace BSCRC32 {
 // src: modding community (class name)
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
 };
 
 extern BSFixedString PipboyMapData_MarkerVisibleKeySC;
@@ -1178,46 +1178,46 @@ public:
 };
 
 // The member table of a Pip-Boy object, keyed by member name.
-class PipboyMemberTable {  // src: reasoned name
+class BSTHashMap_BSFixedString_PipboyValue_ptr_BSTDefaultScatterTable {  // src: reasoned name
 public:
     // One slot of the table; next is null while the slot is free.
     struct Entry {
-        BSFixedString key;
-        PipboyValue* value;
-        Entry* next;
+        BSFixedString Key;
+        PipboyValue* Value;
+        Entry* pNext;
     };
 
     Entry* GetEntry(uint32_t hash) const
     {
-        return entries ? &entries[hash & (capacity - 1)] : 0;
+        return pTable ? &pTable[hash & (uiSize - 1)] : 0;
     }
 
     Entry* Find(const BSFixedString& name) const
     {
         uint32_t hash;
-        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(name.data), 0);
+        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(name.pData), 0);
         Entry* found = 0;
         Entry* entry = GetEntry(hash);
-        if (entry && entry->next) {
+        if (entry && entry->pNext) {
             do {
-                if (entry->key.data == name.data) {
+                if (entry->Key.pData == name.pData) {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != pTerminator);
         }
         return found;
     }
 
     uint64_t unk00;
     uint32_t unk08;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t lastFree;
-    Entry* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    Entry* pTerminator;
     uint64_t unk20;
-    Entry* entries;
+    Entry* pTable;
 };
 
 // src: RTTI (class name)
@@ -1226,14 +1226,14 @@ public:
     PipboyValue* GetMember(const BSFixedString& name) const
     {
         PipboyValue* member = 0;
-        PipboyMemberTable::Entry* entry = members.Find(name);
+        BSTHashMap_BSFixedString_PipboyValue_ptr_BSTDefaultScatterTable::Entry* entry = MemberMap.Find(name);
         if (entry) {
-            member = entry->value;
+            member = entry->Value;
         }
         return member;
     }
 
-    PipboyMemberTable members;  // src: reasoned name
+    BSTHashMap_BSFixedString_PipboyValue_ptr_BSTDefaultScatterTable MemberMap;  // src: reasoned name
 };
 
 namespace MapMarker {
@@ -1548,10 +1548,10 @@ public:
     Value() : pObjectInterface(nullptr), Type(VT_Undefined) {}
     ~Value() {
         if ((static_cast<unsigned char>(Type >> 6) & 1) != 0)
-            pObjectInterface->ObjectRelease(this, Data);
+            pObjectInterface->ObjectRelease(this, mValue);
     }
 
-    bool PushBack(const Value& value) { return pObjectInterface->PushBack(Data, value); }
+    bool PushBack(const Value& value) { return pObjectInterface->PushBack(mValue, value); }
 
 private:
     class ObjectInterface {
@@ -1563,7 +1563,7 @@ private:
     enum ValueType : unsigned int { VT_Undefined };
     ObjectInterface* pObjectInterface;
     ValueType Type;
-    void* Data;
+    void* mValue;
     uint64_t DataAux;
 };
 
@@ -1602,7 +1602,7 @@ public:
     T Value;
 };
 
-class PipboyMemberTable {
+class BSTHashMap_BSFixedString_PipboyValue_ptr_BSTDefaultScatterTable {
     struct Entry {
         BSFixedString Key;
         PipboyValue* Value;
@@ -1613,8 +1613,8 @@ class PipboyMemberTable {
         unsigned int crc;
         BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(key.data()), 0);
         const Entry* match = nullptr;
-        if (pEntries) {
-            const Entry* entry = &pEntries[crc & (Capacity - 1)];
+        if (pTable) {
+            const Entry* entry = &pTable[crc & (uiSize - 1)];
             if (entry && entry->pNext) {
                 do {
                     if (entry->Key == key) {
@@ -1622,18 +1622,18 @@ class PipboyMemberTable {
                         break;
                     }
                     entry = entry->pNext;
-                } while (entry && entry != pSentinel);
+                } while (entry && entry != pTerminator);
             }
         }
         return match;
     }
 
     unsigned char TableState[0xc];
-    unsigned int Capacity;
+    unsigned int uiSize;
     unsigned char AllocatorState[8];
-    const Entry* pSentinel;
+    const Entry* pTerminator;
     unsigned char PoolState[8];
-    Entry* pEntries;
+    Entry* pTable;
 
 public:
     template <class T>
@@ -1651,12 +1651,12 @@ public:
     template <class T>
     const PipboyPrimitiveValue<T>* GetPrimitiveMember(const BSFixedString& name) const {
         const PipboyPrimitiveValue<T>* value = nullptr;
-        Members.GetAt(name, value);
+        MemberMap.GetAt(name, value);
         return value;
     }
 
 private:
-    PipboyMemberTable Members;
+    BSTHashMap_BSFixedString_PipboyValue_ptr_BSTDefaultScatterTable MemberMap;
 };
 
 class MapMarker {
@@ -1723,34 +1723,34 @@ struct PrimitiveValue : MemberValue
     T GetValue() const { return value; }
 };
 
-struct MemberEntry
+struct BSTScatterTableEntry_BSFixedString_PipboyValue_ptr
 {
-    const char*  key;
-    MemberValue* value;
-    MemberEntry* next;
+    const char*  Key;
+    MemberValue* Value;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pNext;
 };
 
 struct PipboyObject
 {
     uint8_t      pad00[0x24];
-    uint32_t     capacity;       // 24
+    uint32_t     MemberMap_uiSize;       // 24
     uint64_t     unk28;
-    MemberEntry* sentinel;       // 30
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* MemberMap_pTerminator;       // 30
     uint64_t     unk38;
-    MemberEntry* entries;        // 40
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* MemberMap_pTable;        // 40
 
-    MemberEntry* FindEntry(const char* key, uint32_t hash)
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* FindEntry(const char* key, uint32_t hash)
     {
-        MemberEntry* result = 0;
-        MemberEntry* entry = &entries[hash & (capacity - 1)];
-        if (entry && entry->next) {
+        BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* result = 0;
+        BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* entry = &MemberMap_pTable[hash & (MemberMap_uiSize - 1)];
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == key) {
+                if (entry->Key == key) {
                     result = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != MemberMap_pTerminator);
         }
         return result;
     }
@@ -1760,10 +1760,10 @@ struct PipboyObject
         MemberValue* result = 0;
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, name.pData, 0);
-        if (entries) {
-            MemberEntry* entry = FindEntry(name.pData, hash);
+        if (MemberMap_pTable) {
+            BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* entry = FindEntry(name.pData, hash);
             if (entry)
-                result = entry->value;
+                result = entry->Value;
         }
         return result;
     }
@@ -1808,7 +1808,7 @@ uint32_t ReadValue28(const ObjectWithValue28* object);
 struct Value
 {
     void*    pObjectInterface;
-    uint32_t type;
+    uint32_t Type;
     union {
         bool        bValue;
         int32_t     iValue;
@@ -1816,36 +1816,36 @@ struct Value
         double      nValue;
         const char* pString;
         void*       pData;
-    } value;
-    uint64_t dataAux;            // 18
+    } mValue;
+    uint64_t DataAux;            // 18
 
-    Value() : pObjectInterface(0), type(0) {}
-    Value(bool b) : pObjectInterface(0), type(2) { value.bValue = b; }
-    Value(int32_t v) : pObjectInterface(0), type(3) { value.iValue = v; }
-    Value(uint32_t v) : pObjectInterface(0), type(4) { value.uValue = v; }
-    Value(double v) : pObjectInterface(0), type(5) { value.nValue = v; }
-    Value(const char* s) : pObjectInterface(0), type(6) { value.pString = s; }
+    Value() : pObjectInterface(0), Type(0) {}
+    Value(bool b) : pObjectInterface(0), Type(2) { mValue.bValue = b; }
+    Value(int32_t v) : pObjectInterface(0), Type(3) { mValue.iValue = v; }
+    Value(uint32_t v) : pObjectInterface(0), Type(4) { mValue.uValue = v; }
+    Value(double v) : pObjectInterface(0), Type(5) { mValue.nValue = v; }
+    Value(const char* s) : pObjectInterface(0), Type(6) { mValue.pString = s; }
 
     ~Value()
     {
         if (IsManagedValue()) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, value.pData);
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.pData);
             pObjectInterface = 0;
         }
-        type = 0;
+        Type = 0;
     }
 
-    bool IsManagedValue() const { return (type & 0x40) != 0; }
-    bool IsDisplayObject() const { return (type & 0x8f) == 0x0a; }
+    bool IsManagedValue() const { return (Type & 0x40) != 0; }
+    bool IsDisplayObject() const { return (Type & 0x8f) == 0x0a; }
 
     bool SetMember(const char* name, const Value& val)
     {
-        return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, value.pData, name, &val, IsDisplayObject());
+        return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, mValue.pData, name, &val, IsDisplayObject());
     }
 
     bool PushBack(const Value& val)
     {
-        return Scaleform_GFx_Value_ObjectInterface_PushBack(pObjectInterface, value.pData, &val);
+        return Scaleform_GFx_Value_ObjectInterface_PushBack(pObjectInterface, mValue.pData, &val);
     }
 };
 
@@ -1855,13 +1855,13 @@ struct EntryContext
     Value* list;              // 08
 };
 
-inline MemberEntry* FindEntry(PipboyObject* object, const char* key, uint32_t hash)
+inline BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* FindEntry(PipboyObject* object, const char* key, uint32_t hash)
 {
-    MemberEntry* entry = &object->entries[hash & (object->capacity - 1)];
-    if (entry && entry->next) {
-        while (entry->key != key) {
-            entry = entry->next;
-            if (!entry || entry == object->sentinel) {
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* entry = &object->MemberMap_pTable[hash & (object->MemberMap_uiSize - 1)];
+    if (entry && entry->pNext) {
+        while (entry->Key != key) {
+            entry = entry->pNext;
+            if (!entry || entry == object->MemberMap_pTerminator) {
                 entry = 0;
                 break;
             }
@@ -1912,19 +1912,19 @@ public:
         void ObjectRelease(Value* value, void* object);
     };
 
-    Value() : objectInterface(0), type(kUndefined) {}
+    Value() : pObjectInterface(0), type(kUndefined) {}
     ~Value() {
         if (IsManagedValue()) {
-            objectInterface->ObjectRelease(this, value.object);
+            pObjectInterface->ObjectRelease(this, mValue.object);
         }
     }
 
     bool GetMember(const char* name, Value* result) const {
-        return objectInterface->GetMember(value.object, name, result, (type & kTypeMask) == kDisplayObject);
+        return pObjectInterface->GetMember(mValue.object, name, result, (type & kTypeMask) == kDisplayObject);
     }
 
     bool IsInt() const { return (type & kTypeMask) == kInt; }
-    int GetInt() const { return value.integer; }
+    int GetInt() const { return mValue.integer; }
 
     bool IsManagedValue() const { return ((type >> kManagedBit) & 1) != 0; }
 
@@ -1937,13 +1937,13 @@ private:
         kTypeMask = 0x8f
     };
 
-    ObjectInterface* objectInterface;
+    ObjectInterface* pObjectInterface;
     uint32_t type;
     union {
         void* object;
         int integer;
-    } value;
-    uintptr_t auxiliaryData;
+    } mValue;
+    uintptr_t DataAux;
 };
 }
 }
@@ -2039,18 +2039,18 @@ namespace Scaleform {
 namespace GFx {
 class Value {
 public:
-    Value(double number) : objectInterface(nullptr), type(VT_Number) { data.number = number; }
+    Value(double number) : pObjectInterface(nullptr), Type(VT_Number) { mValue.number = number; }
     ~Value() {
         if (IsManagedValue()) {
-            objectInterface->ObjectRelease(this, data.object);
-            objectInterface = nullptr;
+            pObjectInterface->ObjectRelease(this, mValue.object);
+            pObjectInterface = nullptr;
         }
-        type = VT_Undefined;
+        Type = VT_Undefined;
     }
 
-    bool IsDisplayObject() const { return (type & VTF_TypeMask) == VT_DisplayObject; }
+    bool IsDisplayObject() const { return (Type & VTF_TypeMask) == VT_DisplayObject; }
     bool Invoke(const char* method, Value* result, const Value* args, uint64_t count) const {
-        return objectInterface->Invoke(data.object, result, method, args, count, IsDisplayObject());
+        return pObjectInterface->Invoke(mValue.object, result, method, args, count, IsDisplayObject());
     }
 
 private:
@@ -2060,15 +2060,15 @@ private:
         void ObjectRelease(Value*, void*);
     };
     enum ValueType { VT_Undefined = 0, VT_Number = 5, VT_DisplayObject = 10, VTF_Managed = 0x40, VTF_TypeMask = 0x8f };
-    bool IsManagedValue() const { return (type & VTF_Managed) != 0; }
+    bool IsManagedValue() const { return (Type & VTF_Managed) != 0; }
 
-    ObjectInterface* objectInterface;
-    ValueType type;
+    ObjectInterface* pObjectInterface;
+    ValueType Type;
     union {
         double number;
         void* object;
-    } data;
-    uint64_t auxiliary;
+    } mValue;
+    uint64_t DataAux;
 };
 }
 }
@@ -2079,18 +2079,18 @@ public:
 
 private:
     char menuData[0x30];
-    Scaleform::GFx::Value mapPage;
+    Scaleform::GFx::Value MapPageObj;
 };
 
 // src: PC_PDB_2019 0x140b88260
 void PipboyMapMenu::OnLeftStickInput(float afXDelta, float afYDelta) {
     MemoryContextScope context(0x44);
-    if (mapPage.IsDisplayObject()) {
+    if (MapPageObj.IsDisplayObject()) {
         const float stickSpeed = fMapMoveSpeedMult_G_uValue_str;
         const float panX = stickSpeed * afXDelta * appTimer_fRealTimeDelta;
         const float panY = stickSpeed * afYDelta * appTimer_fRealTimeDelta;
         Scaleform::GFx::Value params[2] = { panX, panY };
-        mapPage.Invoke("OnLeftStickInput", nullptr, params, 2);
+        MapPageObj.Invoke("OnLeftStickInput", nullptr, params, 2);
     }
 }
 }   // namespace ns_PipboyMapMenu_OnLeftStickInput
@@ -2168,19 +2168,19 @@ public:
     void OnRightStickInput(float a2, float a3);
 
     char pad00[0x30 - 0x00];
-    Scaleform::GFx::Value::ObjectInterface* pInterface;  // 30
-    volatile uint32_t uiState;                           // 38
-    Scaleform::GFx::Value* pValue;                       // 40
+    Scaleform::GFx::Value::ObjectInterface* MapPageObj_pObjectInterface;  // 30
+    volatile uint32_t MapPageObj_Type;                           // 38
+    Scaleform::GFx::Value* MapPageObj_mValue;                       // 40
 };
 
 // src: PC_PDB_2019 0x140b883b0
 void PipboyMapMenu::OnRightStickInput(float afXDelta, float afYDelta)
 {
     ScrapHeapContextScope scope(0x44);
-    if ((uiState & 0x8f) == 0x0a)
+    if ((MapPageObj_Type & 0x8f) == 0x0a)
     {
         Scaleform::GFx::Value params[2] = { Scaleform::GFx::Value(afXDelta), Scaleform::GFx::Value(afYDelta) };
-        pInterface->Invoke(pValue, 0, "OnRightStickInput", params, 2, (uiState & 0x8f) == 0x0a);
+        MapPageObj_pObjectInterface->Invoke(MapPageObj_mValue, 0, "OnRightStickInput", params, 2, (MapPageObj_Type & 0x8f) == 0x0a);
     }
 }
 }   // namespace ns_PipboyMapMenu_OnRightStickInput
@@ -2239,34 +2239,34 @@ struct PrimitiveValue : MemberValue
     T GetValue() const { return value; }
 };
 
-struct MemberEntry
+struct BSTScatterTableEntry_BSFixedString_PipboyValue_ptr
 {
-    const char*  key;
-    MemberValue* value;
-    MemberEntry* next;
+    const char*  Key;
+    MemberValue* Value;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pNext;
 };
 
 struct PipboyObject
 {
     uint8_t      pad00[0x24];
-    uint32_t     capacity;       // 24
+    uint32_t     MemberMap_uiSize;       // 24
     uint64_t     unk28;
-    MemberEntry* sentinel;       // 30
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* MemberMap_pTerminator;       // 30
     uint64_t     unk38;
-    MemberEntry* entries;        // 40
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* MemberMap_pTable;        // 40
 
-    MemberEntry* FindEntry(const char* key, uint32_t hash)
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* FindEntry(const char* key, uint32_t hash)
     {
-        MemberEntry* result = 0;
-        MemberEntry* entry = &entries[hash & (capacity - 1)];
-        if (entry && entry->next) {
+        BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* result = 0;
+        BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* entry = &MemberMap_pTable[hash & (MemberMap_uiSize - 1)];
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == key) {
+                if (entry->Key == key) {
                     result = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != MemberMap_pTerminator);
         }
         return result;
     }
@@ -2276,10 +2276,10 @@ struct PipboyObject
         MemberValue* result = 0;
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, name.pData, 0);
-        if (entries) {
-            MemberEntry* entry = FindEntry(name.pData, hash);
+        if (MemberMap_pTable) {
+            BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* entry = FindEntry(name.pData, hash);
             if (entry)
-                result = entry->value;
+                result = entry->Value;
         }
         return result;
     }
@@ -2321,7 +2321,7 @@ uint32_t ReadValue28(const ObjectWithValue28* object);
 struct Value
 {
     void*    pObjectInterface;
-    uint32_t type;
+    uint32_t Type;
     union {
         bool        bValue;
         int32_t     iValue;
@@ -2330,14 +2330,14 @@ struct Value
         const char* pString;
         void*       mValue;
     } value;
-    uint64_t dataAux;            // 18
+    uint64_t DataAux;            // 18
 
-    Value() : pObjectInterface(0), type(0) {}
-    Value(bool b) : pObjectInterface(0), type(2) { value.bValue = b; }
-    Value(int32_t v) : pObjectInterface(0), type(3) { value.iValue = v; }
-    Value(uint32_t v) : pObjectInterface(0), type(4) { value.uValue = v; }
-    Value(double v) : pObjectInterface(0), type(5) { value.nValue = v; }
-    Value(const char* s) : pObjectInterface(0), type(6) { value.pString = s; }
+    Value() : pObjectInterface(0), Type(0) {}
+    Value(bool b) : pObjectInterface(0), Type(2) { value.bValue = b; }
+    Value(int32_t v) : pObjectInterface(0), Type(3) { value.iValue = v; }
+    Value(uint32_t v) : pObjectInterface(0), Type(4) { value.uValue = v; }
+    Value(double v) : pObjectInterface(0), Type(5) { value.nValue = v; }
+    Value(const char* s) : pObjectInterface(0), Type(6) { value.pString = s; }
 
     ~Value()
     {
@@ -2345,11 +2345,11 @@ struct Value
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, value.mValue);
             pObjectInterface = 0;
         }
-        type = 0;
+        Type = 0;
     }
 
-    bool IsManagedValue() const { return (type & 0x40) != 0; }
-    bool IsDisplayObject() const { return (type & 0x8f) == 0x0a; }
+    bool IsManagedValue() const { return (Type & 0x40) != 0; }
+    bool IsDisplayObject() const { return (Type & 0x8f) == 0x0a; }
 
     bool SetMember(const char* name, const Value& val)
     {
@@ -2398,10 +2398,10 @@ struct IndexPairArray : BSTArrayHeapAllocator, BSTArrayBase
 
 struct MarkerContext
 {
-    void**          movie;       // 00
-    Value*       entry;       // 08
-    IndexPairArray* pairs;       // 10
-    Value*       list;        // 18
+    void**          apMovie;       // 00
+    Value*       sfTravelLocationMarker;       // 08
+    IndexPairArray* linkedWorkshopLocs;       // 10
+    Value*       arMarkerArray;        // 18
 };
 
 PrimitiveValue<TextCopy_BSFixedStringCS_ctor_2>* PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyLogMenu(PipboyObject* object, BSFixedStringCS* name);
@@ -2423,38 +2423,38 @@ extern BSFixedStringCS PipboyMapData_LocationFormIdKeySC;
 int PipboyMapMenu_lambda_ccbe45fa_operator_call(MarkerContext* ctx, void* key, PipboyObject* object)
 {
     if (FindMember<bool>(object, PipboyMapData_MarkerVisibleKeySC)->value) {
-        Scaleform_GFx_Movie_CreateObject(*ctx->movie, ctx->entry, 0, 0, 0);
+        Scaleform_GFx_Movie_CreateObject(*ctx->apMovie, ctx->sfTravelLocationMarker, 0, 0, 0);
         {
             TextCopy_BSFixedStringCS_ctor_2 name = PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyLogMenu(object, &PipboyMapData_MarkerNameKeySC)->GetValue();
             uint32_t type = PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(object, &PipboyMapData_MarkerIconTypeKeySC)->value;
-            PipboyMapMenu_UpdateMarker(ctx->entry, object, TextRef_BSFixedStringCS_ctor_3(name).c_str(), type);
+            PipboyMapMenu_UpdateMarker(ctx->sfTravelLocationMarker, object, TextRef_BSFixedStringCS_ctor_3(name).c_str(), type);
         }
-        ctx->entry->SetMember("undiscovered", !PipboyObject_GetPrimitiveMember_bool_ToggleRadioStationCommand(object, &PipboyMapData_LocationDiscoveredFlagKeySC)->GetValue());
+        ctx->sfTravelLocationMarker->SetMember("undiscovered", !PipboyObject_GetPrimitiveMember_bool_ToggleRadioStationCommand(object, &PipboyMapData_LocationDiscoveredFlagKeySC)->GetValue());
         PrimitiveValue<bool>* pclearedStatus = PipboyObject_GetPrimitiveMember_bool_ToggleRadioStationCommand(object, &PipboyMapData_DungeonClearedStatusSC);
         if (pclearedStatus)
-            ctx->entry->SetMember("dungeonCleared", pclearedStatus->value);
+            ctx->sfTravelLocationMarker->SetMember("dungeonCleared", pclearedStatus->value);
         PrimitiveValue<bool>* pworkshopOwned = PipboyObject_GetPrimitiveMember_bool_ToggleRadioStationCommand(object, &PipboyMapData_WorkshopOwnedSC);
         if (pworkshopOwned)
-            ctx->entry->SetMember("workshopOwned", pworkshopOwned->value);
+            ctx->sfTravelLocationMarker->SetMember("workshopOwned", pworkshopOwned->value);
         PrimitiveValue<uint32_t>* pwsPopulation = PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(object, &PipboyMapData_WorkshopPopulationSC);
         if (pwsPopulation)
-            ctx->entry->SetMember("workshopPopulation", pwsPopulation->value);
+            ctx->sfTravelLocationMarker->SetMember("workshopPopulation", pwsPopulation->value);
         PrimitiveValue<float>* happy = PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(object, &PipboyMapData_WorkshopHappinessPctSC);
         if (happy)
-            ctx->entry->SetMember("workshopHappyPct", (double)happy->value);
+            ctx->sfTravelLocationMarker->SetMember("workshopHappyPct", (double)happy->value);
         if (PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(object, &PipboyMapData_LocationFormIdKeySC)) {
             uint32_t id = PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(object, &PipboyMapData_LocationFormIdKeySC)->value;
             if (id != 0xffffffff) {
-                IndexPairArray& pairs = *ctx->pairs;
+                IndexPairArray& pairs = *ctx->linkedWorkshopLocs;
                 for (IndexPairArray::iterator it = pairs.begin(), end = pairs.end(); it != end; ++it) {
                     if (it->first == id)
-                        it->first = ArraySize(ctx->list);
+                        it->first = ArraySize(ctx->arMarkerArray);
                     if (it->second == id)
-                        it->second = ArraySize(ctx->list);
+                        it->second = ArraySize(ctx->arMarkerArray);
                 }
             }
         }
-        ctx->list->PushBack(*ctx->entry);
+        ctx->arMarkerArray->PushBack(*ctx->sfTravelLocationMarker);
     }
     return BSContainer::Continue;
 }
@@ -2471,29 +2471,29 @@ public:
 };
 
 // src: the handle resolver's output
-struct SmartPtr {
-    SmartPtr() : pointer(nullptr) {}
+struct NiPointer_TESObjectREFR {
+    NiPointer_TESObjectREFR() : m_pObject(nullptr) {}
 
-    TESObjectREFR* pointer;
+    TESObjectREFR* m_pObject;
 };
 
-bool ResolveHandle(const uint32_t* handle, SmartPtr& result);
+bool ResolveHandle(const uint32_t* handle, NiPointer_TESObjectREFR& result);
 
 // src: the location's map marker handle
-struct ObjectRefHandle {
+struct BSPointerHandle_TESObjectREFR {
     uint32_t value;
 
-    bool GetSmartPointer(SmartPtr& result) const
+    bool GetSmartPointer(NiPointer_TESObjectREFR& result) const
     {
         return ResolveHandle(&value, result);
     }
 };
 
-static inline TESObjectREFR* ResolveMarkerReference(ObjectRefHandle handle)
+static inline TESObjectREFR* ResolveMarkerReference(BSPointerHandle_TESObjectREFR handle)
 {
-    SmartPtr resolved;
+    NiPointer_TESObjectREFR resolved;
     handle.GetSmartPointer(resolved);
-    return resolved.pointer;
+    return resolved.m_pObject;
 }
 
 class BGSLocation : public TESForm {
@@ -2508,20 +2508,20 @@ public:
     uint64_t pUnreportedCrimeFaction;
     uint64_t pMusicType;
     uint64_t pZone;
-    ObjectRefHandle worldLocationMarker;
+    BSPointerHandle_TESObjectREFR hWorldLocMarker;
 };
 
 // src: ownership of one resolved marker reference
-class MarkerReference {
+class BSPointerHandleSmartPointer {
 public:
-    explicit MarkerReference(TESObjectREFR* reference) : pointer(reference) {}
-    ~MarkerReference()
+    explicit BSPointerHandleSmartPointer(TESObjectREFR* reference) : m_pObject(reference) {}
+    ~BSPointerHandleSmartPointer()
     {
-        if (pointer)
-            pointer->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
 
-    TESObjectREFR* const pointer;
+    TESObjectREFR* const m_pObject;
 };
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
@@ -2562,25 +2562,25 @@ extern const BSFixedString PipboyMapData_MarkerVisibleKeySC;
 class PipboyObject : public PipboyValue {
 public:
     struct Entry {
-        BSFixedString name;
-        PipboyValue* property;
-        const Entry* next;
+        BSFixedString Key;
+        PipboyValue* Value;
+        const Entry* pNext;
     };
 
     const Entry* FindEntry(uint32_t crc, const BSFixedString& name) const throw()
     {
-        if (!entries)
+        if (!MemberMap_pTable)
             return nullptr;
-        const Entry* entry = &entries[crc & (capacity - 1)];
+        const Entry* entry = &MemberMap_pTable[crc & (MemberMap_uiSize - 1)];
         const Entry* match = nullptr;
-        if (entry && entry->next) {
+        if (entry && entry->pNext) {
             do {
-                if (entry->name.pData == name.pData) {
+                if (entry->Key.pData == name.pData) {
                     match = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != MemberMap_pTerminator);
         }
         return match;
     }
@@ -2592,17 +2592,17 @@ public:
         uint32_t crc;
         BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(name.pData), 0);
         if (const Entry* entry = FindEntry(crc, name))
-            property = entry->property;
+            property = entry->Value;
         return static_cast<const PipboyPrimitiveValue<T>*>(property);
     }
 
     uint64_t unknown18;
     uint32_t unknown20;
-    uint32_t capacity;
+    uint32_t MemberMap_uiSize;
     uint64_t unknown28;
-    const Entry* sentinel;
+    const Entry* MemberMap_pTerminator;
     uint64_t unknown38;
-    const Entry* entries;
+    const Entry* MemberMap_pTable;
 };
 
 // src: the captured map references and marker indices
@@ -2631,12 +2631,12 @@ namespace BSContainer {
 struct lambda_f1f1bb7acb73fefcb8df7877b23d295a {
     BSContainer::ForEachResult operator()(uint32_t, const PipboyObject* apTravelLocationMarker) const;
 
-    const MarkerReferences& references;
-    const uint32_t& referenceIndex;
-    MarkerIndices*& markerIndices;
-    const uint32_t& locationIndex;
-    const Scaleform::GFx::Value& markerArray;
-    uint32_t& markerIndex;
+    const MarkerReferences& retPath;
+    const uint32_t& door;
+    MarkerIndices*& linkedWorkshopLocs;
+    const uint32_t& index;
+    const Scaleform::GFx::Value& arMarkerArray;
+    uint32_t& markerArrayIndex;
 };
 
 // src: PC_PDB_2019 0x140b89950
@@ -2644,26 +2644,26 @@ BSContainer::ForEachResult lambda_f1f1bb7acb73fefcb8df7877b23d295a::operator()(u
 {
     const auto* formProperty = apTravelLocationMarker->GetPrimitiveMember<uint32_t>(PipboyMapData_LocationMarkerFormIdKeySC);
     TESForm* markerForm = TESForm_GetFormByNumericID(formProperty->value);
-    BGSLocation* location = references.entries[referenceIndex].reference->GetCurrentLocation();
-    const MarkerReference spmarkerRef(ResolveMarkerReference(location->worldLocationMarker));
-    if (spmarkerRef.pointer == markerForm) {
-        const MarkerIndices& indices = markerIndices[locationIndex];
-        uint32_t arraySize = markerArray.GetArraySize();
+    BGSLocation* location = retPath.entries[door].reference->GetCurrentLocation();
+    const BSPointerHandleSmartPointer spmarkerRef(ResolveMarkerReference(location->hWorldLocMarker));
+    if (spmarkerRef.m_pObject == markerForm) {
+        const MarkerIndices& indices = linkedWorkshopLocs[index];
+        uint32_t arraySize = arMarkerArray.GetArraySize();
         if (indices.first >= arraySize)
-            markerIndices[locationIndex].first = markerIndex;
+            linkedWorkshopLocs[index].first = markerArrayIndex;
         else
-            markerIndices[locationIndex].second = markerIndex;
+            linkedWorkshopLocs[index].second = markerArrayIndex;
     }
 
     const auto* countProperty = apTravelLocationMarker->GetPrimitiveMember<bool>(PipboyMapData_MarkerVisibleKeySC);
     if (countProperty->value)
-        ++markerIndex;
+        ++markerArrayIndex;
 
-    const MarkerIndices& firstIndices = markerIndices[locationIndex];
-    const uint32_t firstSize = markerArray.GetArraySize();
+    const MarkerIndices& firstIndices = linkedWorkshopLocs[index];
+    const uint32_t firstSize = arMarkerArray.GetArraySize();
     if (firstIndices.first < firstSize) {
-        const MarkerIndices& secondIndices = markerIndices[locationIndex];
-        const uint32_t secondSize = markerArray.GetArraySize();
+        const MarkerIndices& secondIndices = linkedWorkshopLocs[index];
+        const uint32_t secondSize = arMarkerArray.GetArraySize();
         if (secondIndices.second < secondSize)
             return BSContainer::kStop;
     }
@@ -2714,7 +2714,7 @@ namespace Scaleform
             }
 
             ObjectInterface* pObjectInterface;
-            unsigned int uiType;
+            unsigned int Type;
             void* pData;
         };
 
@@ -2740,20 +2740,20 @@ public:
     T GetValue() const { return Value; }
 };
 
-struct PipboyMemberMap
+struct BSTHashMap_BSFixedString_PipboyValue_ptr_BSTDefaultScatterTable
 {
     struct Entry
     {
         BSFixedString Key;
-        PipboyValue* pValue;
+        PipboyValue* Value;
         Entry* pNext;
     };
 
     Entry* Find(const BSFixedString& arName, unsigned int auiHash) const
     {
         Entry* pResult = 0;
-        if (pEntries) {
-            Entry* pEntry = &pEntries[auiHash & (uiCapacity - 1)];
+        if (pTable) {
+            Entry* pEntry = &pTable[auiHash & (uiSize - 1)];
             if (pEntry && pEntry->pNext) {
                 do {
                     if (pEntry->Key.pData == arName.pData) {
@@ -2761,7 +2761,7 @@ struct PipboyMemberMap
                         break;
                     }
                     pEntry = pEntry->pNext;
-                } while (pEntry && pEntry != pSentinel);
+                } while (pEntry && pEntry != pTerminator);
             }
         }
         return pResult;
@@ -2773,16 +2773,16 @@ struct PipboyMemberMap
         BSCRC32::GenerateCRC(uiHash, (unsigned __int64)arName.pData, 0);
         Entry* pEntry = Find(arName, uiHash);
         if (pEntry) {
-            arpValue = pEntry->pValue;
+            arpValue = pEntry->Value;
         }
     }
 
     char pad00[0x0c];
-    unsigned int uiCapacity;   // +0x0c
+    unsigned int uiSize;   // +0x0c
     char pad10[0x8];
-    Entry* pSentinel;          // +0x18
+    Entry* pTerminator;          // +0x18
     char pad20[0x8];
-    Entry* pEntries;           // +0x28
+    Entry* pTable;           // +0x28
 };
 
 class PipboyObject : public PipboyValue
@@ -2790,7 +2790,7 @@ class PipboyObject : public PipboyValue
 public:
     void GetMember(const BSFixedString& arName, PipboyValue*& arpValue) const
     {
-        Members.GetAt(arName, arpValue);
+        MemberMap.GetAt(arName, arpValue);
     }
 
     template <class T>
@@ -2802,7 +2802,7 @@ public:
     }
 
     char pad08[0x18 - 0x08];
-    PipboyMemberMap Members;   // +0x18
+    BSTHashMap_BSFixedString_PipboyValue_ptr_BSTDefaultScatterTable MemberMap;   // +0x18
 };
 
 template <>

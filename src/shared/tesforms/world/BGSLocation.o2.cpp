@@ -18,10 +18,10 @@ void GenerateCRC(unsigned &, unsigned, unsigned);
 }
 
 struct FormPair {
-  unsigned first, second;
+  unsigned First, Second;
 };
 struct SpecialRefMetaData {
-  unsigned flags, referenceState;
+  unsigned uiFlags, uiLastSeenTime;
 };
 struct PairArray : BSTArrayHeapAllocator, BSTArrayBase {
   void Resize(unsigned count) {
@@ -145,8 +145,8 @@ void BGSLocation::LoadGameStaticData(
     do {
       unsigned uirefID;
       SpecialRefMetaData metadata;
-      metadata.flags = 0;
-      metadata.referenceState = 0;
+      metadata.uiFlags = 0;
+      metadata.uiLastSeenTime = 0;
       apLoadGameBuffer->LoadFormID(uirefID);
       apLoadGameBuffer->LoadDataEndian(&metadata, sizeof(metadata), 1);
       unsigned hash;
@@ -172,8 +172,8 @@ void BGSLocation::LoadGameStaticData(
       pairs->Resize(count);
       for (unsigned i = 0; i < count; ++i) {
         FormPair &pair = static_cast<FormPair *>(pairs->data)[i];
-        apLoadGameBuffer->LoadFormID(pair.first);
-        apLoadGameBuffer->LoadFormID(pair.second);
+        apLoadGameBuffer->LoadFormID(pair.First);
+        apLoadGameBuffer->LoadFormID(pair.Second);
       }
       unsigned hash = Hash(uikeyID);
       while (!SetAt(hash, uikeyID, pairs))

@@ -193,14 +193,14 @@ template <class T, unsigned int DIM>
 class NiBSplineBasis
 {
 public:
-    NiBSplineBasis() : m_uiPoints(0), m_fMin(T(-1)), m_fMax(T(0)), m_uiColumns(DIM) {}
+    NiBSplineBasis() : m_iQuantity(0), m_fLastTime(T(-1)), m_iMin(T(0)), m_iMax(DIM) {}
 
 private:
-    unsigned int m_uiPoints;
+    unsigned int m_iQuantity;
     char padding[16];
-    T m_fMin;
-    T m_fMax;
-    unsigned int m_uiColumns;
+    T m_fLastTime;
+    T m_iMin;
+    unsigned int m_iMax;
 };
 
 class NiBSplineBasisData : public NiObject
@@ -244,12 +244,12 @@ struct TlsGuard {
     ~TlsGuard() { etMemContextS = prev; }
 };
 
-struct Basis {
-    uint32_t uiQuantity;
-    float fBasis[4];
-    float fLast;
-    uint32_t uiMin;
-    uint32_t uiMax;
+struct NiBSplineBasis_float_3 {
+    uint32_t m_iQuantity;
+    float m_afValue[4];
+    float m_fLastTime;
+    uint32_t m_iMin;
+    uint32_t m_iMax;
 };
 
 struct BaseObj {
@@ -259,7 +259,7 @@ struct BaseObj {
 };
 
 struct NiBSplineBasisData : public BaseObj {
-    Basis m_kBasisDegree3;
+    NiBSplineBasis_float_3 m_kBasisDegree3;
     NiBSplineBasisData() {
         vtbl = NiBSplineBasisData_vftable;
     }
@@ -275,10 +275,10 @@ NiBSplineBasisData* CreateClone(NiBSplineBasisData* self, void* kCloning) {
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x30, 0, false);
     NiBSplineBasisData* obj = mem ? new (mem) NiBSplineBasisData() : 0;
     if (obj) {
-        obj->m_kBasisDegree3.uiQuantity = 0;
-        obj->m_kBasisDegree3.fLast = -1.0f;
-        obj->m_kBasisDegree3.uiMin = 0;
-        obj->m_kBasisDegree3.uiMax = 3;
+        obj->m_kBasisDegree3.m_iQuantity = 0;
+        obj->m_kBasisDegree3.m_fLastTime = -1.0f;
+        obj->m_kBasisDegree3.m_iMin = 0;
+        obj->m_kBasisDegree3.m_iMax = 3;
     }
     NiObject_CopyMembers(self, obj, kCloning);
     obj->m_kBasisDegree3 = self->m_kBasisDegree3;
@@ -294,13 +294,13 @@ struct Arg1;
 struct NiBSplineBasisData
 {
 	char pad00[0x10];
-	unsigned int u10;
+	unsigned int m_kBasisDegree3_m_iQuantity;
 	unsigned int u14;
 	unsigned int u18;
 	unsigned int u1c;
 	unsigned int u20;
-	unsigned int u24;
-	unsigned int u28;
+	unsigned int m_kBasisDegree3_m_fLastTime;
+	unsigned int m_kBasisDegree3_m_iMin;
 	unsigned int m_kBasisDegree3_m_iMax;
     void CopyMembers(Arg1* apArg1);
 };
@@ -308,14 +308,14 @@ struct NiBSplineBasisData
 struct Arg1
 {
 	char pad00[0x10];
-	unsigned int u10;
+	unsigned int m_kBasisDegree3_m_iQuantity;
 	unsigned int u14;
 	unsigned int u18;
 	unsigned int u1c;
 	unsigned int u20;
-	unsigned int u24;
-	unsigned int u28;
-	unsigned int u2c;
+	unsigned int m_kBasisDegree3_m_fLastTime;
+	unsigned int m_kBasisDegree3_m_iMin;
+	unsigned int m_kBasisDegree3_m_iMax;
 };
 
 void NiObject_CopyMembers();
@@ -323,15 +323,15 @@ void NiObject_CopyMembers();
 void NiBSplineBasisData::CopyMembers(Arg1* pkDest)
 {
 	NiObject_CopyMembers();
-	pkDest->u10 = u10;
+	pkDest->m_kBasisDegree3_m_iQuantity = m_kBasisDegree3_m_iQuantity;
 	pkDest->u14 = u14;
 	pkDest->u18 = u18;
 	pkDest->u1c = u1c;
 	pkDest->u20 = u20;
-	pkDest->u24 = u24;
-	pkDest->u28 = u28;
+	pkDest->m_kBasisDegree3_m_fLastTime = m_kBasisDegree3_m_fLastTime;
+	pkDest->m_kBasisDegree3_m_iMin = m_kBasisDegree3_m_iMin;
 	unsigned int u2c2 = m_kBasisDegree3_m_iMax;
-	pkDest->u2c = u2c2;
+	pkDest->m_kBasisDegree3_m_iMax = u2c2;
 }
 }   // namespace ns_NiBSplineBasisData_CopyMembers
 

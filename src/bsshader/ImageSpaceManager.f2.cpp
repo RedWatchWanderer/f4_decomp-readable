@@ -32,7 +32,7 @@ struct Settings {
 struct Object {
     char pad00[0x80];
     char block[0x136];  // 80
-    bool active;        // 1B6
+    bool UseBokehDepthOfField;        // 1B6
 };
 void ImageSpaceData_ApplyBaseModifier(void* block, void* a, void* b, float d);
 void ImageSpaceData_ApplyModifierData(void* block, Settings* settings);
@@ -43,7 +43,7 @@ void ImageSpaceManager_ApplyModifier(Object* object, void* aMult, void* aAdd, Se
     ImageSpaceData_ApplyBaseModifier(object->block, aMult, aAdd, afStrength);
     ImageSpaceData_ApplyModifierData(object->block, aModData);
     if (aModData->strength > 0.0f) {
-        object->active = true;
+        object->UseBokehDepthOfField = true;
     }
 }
 
@@ -108,13 +108,13 @@ namespace ns_BSImagespaceShaderVLSSliceCoord_SetupGeometry {
 struct ShaderVector {
   float x, y, z, w;
 };
-struct ShaderMatrix {
-  __m128 rows[4];
+struct DirectX_XMMATRIX {
+  __m128 r[4];
   __m128 transform(__m128 v) const {
-    __m128 x = _mm_mul_ps(_mm_shuffle_ps(v, v, 0), rows[0]);
-    __m128 y = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), rows[1]);
-    __m128 z = _mm_mul_ps(_mm_shuffle_ps(v, v, 0xaa), rows[2]);
-    __m128 w = _mm_mul_ps(_mm_shuffle_ps(v, v, 0xff), rows[3]);
+    __m128 x = _mm_mul_ps(_mm_shuffle_ps(v, v, 0), r[0]);
+    __m128 y = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), r[1]);
+    __m128 z = _mm_mul_ps(_mm_shuffle_ps(v, v, 0xaa), r[2]);
+    __m128 w = _mm_mul_ps(_mm_shuffle_ps(v, v, 0xff), r[3]);
     return _mm_add_ps(_mm_add_ps(w, z), _mm_add_ps(y, x));
   }
 };
@@ -122,21 +122,21 @@ struct BSShadowFrustumLight {
   char scene[0x90];
   __m128 position;
   char settings[0x160];
-  float rangeEnd, rangeStart;
+  float fNearClip, fFarClip;
 };
 struct BSImagespaceShaderVLSSliceCoord {
   // src: RTTI and the geometry setup slot of the slice-coordinate shader.
   void SetupGeometry(BSRenderPass *pass);
   char shaderState[0x240];
-  BSShadowFrustumLight *light;
+  BSShadowFrustumLight *pLight;
 };
 struct ScatterShaderLayout {
   char header[0x58];
   unsigned char offsets[16];
 };
 struct ConstantGroup {
-  void *buffer;
-  float *data;
+  void *pBuffer;
+  float *pData;
 };
 union CameraPosition {
   __m128 simd;
@@ -148,7 +148,7 @@ struct DrawState {
   char cameraState[0x6b0 - 0x650];
   CameraPosition eye;
   char cameraMatrices[0x720 - 0x6c0];
-  ShaderMatrix view, projection;
+  DirectX_XMMATRIX view, projection;
 };
 struct ScatterRenderContext {
   char renderer[0x1b70];
@@ -184,7 +184,7 @@ static inline void setConstant(ConstantGroup &group, unsigned slot,
                                const ShaderVector &value) {
   unsigned char at = BSShader_pCurrentPixelShader->offsets[slot];
   if (at != 0xff) {
-    ShaderVector *out = reinterpret_cast<ShaderVector *>(group.data + at);
+    ShaderVector *out = reinterpret_cast<ShaderVector *>(group.pData + at);
     out->x = value.x;
     out->y = value.y;
     out->z = value.z;
@@ -192,23 +192,23 @@ static inline void setConstant(ConstantGroup &group, unsigned slot,
   }
 }
 
-extern ShaderMatrix *DirectX_XMMatrixMultiply(ShaderMatrix *, const ShaderMatrix *,
-                                   const ShaderMatrix *);
+extern DirectX_XMMATRIX *DirectX_XMMatrixMultiply(DirectX_XMMATRIX *, const DirectX_XMMATRIX *,
+                                   const DirectX_XMMATRIX *);
 void BSImagespaceShaderVLSSliceCoord::SetupGeometry(BSRenderPass *pass) {
   ScatterShaderLayout *layout = BSShader_pCurrentPixelShader;
   BSGraphics_CheckCurrentThread();
   ConstantGroup &group = *BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
-  if (group.buffer) {
+  if (group.pBuffer) {
     MappedResource mapped;
-    BSGraphics_pContext->methods->Map(BSGraphics_pContext, group.buffer, 0, 4, 0, &mapped);
-    group.data = static_cast<float *>(mapped.data);
+    BSGraphics_pContext->methods->Map(BSGraphics_pContext, group.pBuffer, 0, 4, 0, &mapped);
+    group.pData = static_cast<float *>(mapped.data);
   }
 
   DrawState &camera = drawState();
-  BSShadowFrustumLight *light = this->light;
+  BSShadowFrustumLight *light = this->pLight;
   __m128 position = _mm_sub_ps(light->position, camera.eye.simd);
   position.m128_f32[3] = 1.0f;
-  ShaderMatrix transform;
+  DirectX_XMMATRIX transform;
   DirectX_XMMatrixMultiply(&transform, &drawState().view, &drawState().projection);
   position = transform.transform(position);
   float inverseW = 1.0f / position.m128_f32[3];
@@ -218,8 +218,8 @@ void BSImagespaceShaderVLSSliceCoord::SetupGeometry(BSRenderPass *pass) {
   float x = coords.x, y = coords.y;
   unsigned char rangeSlot = BSShader_pCurrentPixelShader->offsets[0];
   if (rangeSlot != 0xff) {
-    float *out = group.data + rangeSlot;
-    float end = light->rangeEnd, start = light->rangeStart;
+    float *out = group.pData + rangeSlot;
+    float end = light->fNearClip, start = light->fFarClip;
     out[0] = (fabsf(x) > 1.0f || fabsf(y) > 1.0f) ? 0.0f : 1.0f;
     out[1] = end;
     out[2] = start;
@@ -228,14 +228,14 @@ void BSImagespaceShaderVLSSliceCoord::SetupGeometry(BSRenderPass *pass) {
   ShaderVector location = {x, y, 512.0f, 128.0f};
   setConstant(group, 1, location);
   BSGraphics_CheckCurrentThread();
-  if (group.buffer)
-    BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, group.buffer, 0);
+  if (group.pBuffer)
+    BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, group.pBuffer, 0);
   BSGraphics_CheckCurrentThread();
   DrawState &state = drawState();
-  if (group.buffer != state.pixelConstants) {
+  if (group.pBuffer != state.pixelConstants) {
     BSGraphics_pContext->methods->PSSetConstantBuffers(BSGraphics_pContext, 2, 1,
-                                                 &group.buffer);
-    state.pixelConstants = group.buffer;
+                                                 &group.pBuffer);
+    state.pixelConstants = group.pBuffer;
   }
 }
 }   // namespace ns_BSImagespaceShaderVLSSliceCoord_SetupGeometry
@@ -245,13 +245,13 @@ namespace ns_BSImagespaceShaderVLSSliceInterp_SetupGeometry {
 struct ShaderVector {
   float x, y, z, w;
 };
-struct ShaderMatrix {
-  __m128 rows[4];
+struct DirectX_XMMATRIX {
+  __m128 r[4];
   __m128 transform(__m128 v) const {
-    __m128 x = _mm_mul_ps(_mm_shuffle_ps(v, v, 0), rows[0]);
-    __m128 y = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), rows[1]);
-    __m128 z = _mm_mul_ps(_mm_shuffle_ps(v, v, 0xaa), rows[2]);
-    __m128 w = _mm_mul_ps(_mm_shuffle_ps(v, v, 0xff), rows[3]);
+    __m128 x = _mm_mul_ps(_mm_shuffle_ps(v, v, 0), r[0]);
+    __m128 y = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), r[1]);
+    __m128 z = _mm_mul_ps(_mm_shuffle_ps(v, v, 0xaa), r[2]);
+    __m128 w = _mm_mul_ps(_mm_shuffle_ps(v, v, 0xff), r[3]);
     return _mm_add_ps(_mm_add_ps(w, z), _mm_add_ps(y, x));
   }
 };
@@ -259,21 +259,21 @@ struct BSShadowFrustumLight {
   char scene[0x90];
   __m128 position;
   char settings[0x160];
-  float rangeEnd, rangeStart;
+  float fNearClip, fFarClip;
 };
 struct BSImagespaceShaderVLSSliceInterp {
   // src: RTTI and the geometry setup slot of the slice-interpolation shader.
   void SetupGeometry(BSRenderPass *pass);
   char shaderState[0x240];
-  BSShadowFrustumLight *light;
+  BSShadowFrustumLight *pLight;
 };
 struct ScatterShaderLayout {
   char header[0x58];
   unsigned char offsets[16];
 };
 struct ConstantGroup {
-  void *buffer;
-  float *data;
+  void *pBuffer;
+  float *pData;
 };
 union CameraPosition {
   __m128 simd;
@@ -285,7 +285,7 @@ struct DrawState {
   char cameraState[0x6b0 - 0x650];
   CameraPosition eye;
   char cameraMatrices[0x720 - 0x6c0];
-  ShaderMatrix view, projection;
+  DirectX_XMMATRIX view, projection;
 };
 struct ScatterRenderContext {
   char renderer[0x1b70];
@@ -321,7 +321,7 @@ static inline void setConstant(ConstantGroup &group, unsigned slot,
                                const ShaderVector &value) {
   unsigned char at = BSShader_pCurrentPixelShader->offsets[slot];
   if (at != 0xff) {
-    ShaderVector *out = reinterpret_cast<ShaderVector *>(group.data + at);
+    ShaderVector *out = reinterpret_cast<ShaderVector *>(group.pData + at);
     out->x = value.x;
     out->y = value.y;
     out->z = value.z;
@@ -329,23 +329,23 @@ static inline void setConstant(ConstantGroup &group, unsigned slot,
   }
 }
 
-extern ShaderMatrix *DirectX_XMMatrixMultiply(ShaderMatrix *, const ShaderMatrix *,
-                                   const ShaderMatrix *);
+extern DirectX_XMMATRIX *DirectX_XMMatrixMultiply(DirectX_XMMATRIX *, const DirectX_XMMATRIX *,
+                                   const DirectX_XMMATRIX *);
 void BSImagespaceShaderVLSSliceInterp::SetupGeometry(BSRenderPass *pass) {
   ScatterShaderLayout *layout = BSShader_pCurrentPixelShader;
   BSGraphics_CheckCurrentThread();
   ConstantGroup &group = *BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
-  if (group.buffer) {
+  if (group.pBuffer) {
     MappedResource mapped;
-    BSGraphics_pContext->methods->Map(BSGraphics_pContext, group.buffer, 0, 4, 0, &mapped);
-    group.data = static_cast<float *>(mapped.data);
+    BSGraphics_pContext->methods->Map(BSGraphics_pContext, group.pBuffer, 0, 4, 0, &mapped);
+    group.pData = static_cast<float *>(mapped.data);
   }
 
   DrawState &camera = drawState();
-  BSShadowFrustumLight *light = this->light;
+  BSShadowFrustumLight *light = this->pLight;
   __m128 position = _mm_sub_ps(light->position, camera.eye.simd);
   position.m128_f32[3] = 1.0f;
-  ShaderMatrix transform;
+  DirectX_XMMATRIX transform;
   DirectX_XMMatrixMultiply(&transform, &drawState().view, &drawState().projection);
   position = transform.transform(position);
   float inverseW = 1.0f / position.m128_f32[3];
@@ -355,8 +355,8 @@ void BSImagespaceShaderVLSSliceInterp::SetupGeometry(BSRenderPass *pass) {
   float x = coords.x, y = coords.y;
   unsigned char rangeSlot = BSShader_pCurrentPixelShader->offsets[0];
   if (rangeSlot != 0xff) {
-    float *out = group.data + rangeSlot;
-    float end = light->rangeEnd, start = light->rangeStart;
+    float *out = group.pData + rangeSlot;
+    float end = light->fNearClip, start = light->fFarClip;
     out[0] = (fabsf(x) > 1.0f || fabsf(y) > 1.0f) ? 0.0f : 1.0f;
     out[1] = start;
     out[2] = end;
@@ -364,14 +364,14 @@ void BSImagespaceShaderVLSSliceInterp::SetupGeometry(BSRenderPass *pass) {
   ShaderVector location = {x, y, 512.0f, 128.0f};
   setConstant(group, 1, location);
   BSGraphics_CheckCurrentThread();
-  if (group.buffer)
-    BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, group.buffer, 0);
+  if (group.pBuffer)
+    BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, group.pBuffer, 0);
   BSGraphics_CheckCurrentThread();
   DrawState &state = drawState();
-  if (group.buffer != state.pixelConstants) {
+  if (group.pBuffer != state.pixelConstants) {
     BSGraphics_pContext->methods->PSSetConstantBuffers(BSGraphics_pContext, 2, 1,
-                                                 &group.buffer);
-    state.pixelConstants = group.buffer;
+                                                 &group.pBuffer);
+    state.pixelConstants = group.pBuffer;
   }
 }
 }   // namespace ns_BSImagespaceShaderVLSSliceInterp_SetupGeometry

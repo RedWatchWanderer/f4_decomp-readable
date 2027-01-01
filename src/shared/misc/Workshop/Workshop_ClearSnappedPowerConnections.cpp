@@ -209,13 +209,13 @@ void PowerUtils_PowerGrid_GatherAndCachePowered(PowerUtils::PowerGrid* apGrid, S
 void TerminalUtils_EstablishTerminalLinks(TESObjectREFR* apItem);
 struct PoweredAfterLambda
 {
-    ScrapSet* poweredSetAfter;
-    __int64* diffCount;
+    ScrapSet* arPowerItemAfterSet;
+    __int64* apActionRef;
 };
 struct PoweredBeforeLambda
 {
-    ScrapSet* poweredSetBefore;
-    __int64* diffCount;
+    ScrapSet* arPowerItemBeforeSet;
+    __int64* apActionRef;
 };
 struct PoweredAfterShim
 {
@@ -290,15 +290,15 @@ namespace Workshop
                             }
                             __int64 diffCount = 0;
                             PoweredAfterLambda lambdaAfter;
-                            lambdaAfter.poweredSetAfter = &poweredSetAfter;
-                            lambdaAfter.diffCount = &diffCount;
+                            lambdaAfter.arPowerItemAfterSet = &poweredSetAfter;
+                            lambdaAfter.apActionRef = &diffCount;
                             PoweredAfterShim shimAfter;
                             shimAfter.rFunctor = &lambdaAfter;
                             if (poweredSetBefore.pRoot != nullptr)
                                 BSTBTreePolicy_IterateNode_lambda_da5f5823(poweredSetBefore.pRoot, &shimAfter);
                             PoweredBeforeLambda lambdaBefore;
-                            lambdaBefore.poweredSetBefore = &poweredSetBefore;
-                            lambdaBefore.diffCount = &diffCount;
+                            lambdaBefore.arPowerItemBeforeSet = &poweredSetBefore;
+                            lambdaBefore.apActionRef = &diffCount;
                             PoweredBeforeShim shimBefore;
                             shimBefore.rFunctor = &lambdaBefore;
                             if (poweredSetAfter.pRoot != nullptr)

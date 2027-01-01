@@ -298,17 +298,17 @@ struct MeshCombinerOrigin {
 class BSMeshCombinerUtility {
 public:
     struct VertexBufferCSData {
-        const MeshCombinerVertexTransform* transforms;
-        BSGraphics::StructuredBuffer* vertexTransformIndices;
-        BSGraphics::VertexBuffer* destination;
-        const MeshCombinerOrigin* origin;
-        uint64_t sourceDesc;
-        uint64_t destinationDesc;
-        unsigned int sourcePositionOffset;
-        unsigned int vertexCount;
-        unsigned int transformCount;
-        bool writeColors;
-        bool expandPositions;
+        const MeshCombinerVertexTransform* pShapeDatas;
+        BSGraphics::StructuredBuffer* pShapeIds;
+        BSGraphics::VertexBuffer* pVertexBuffer;
+        const MeshCombinerOrigin* pBoundingElement;
+        uint64_t SrcVertexDesc;
+        uint64_t DstVertexDesc;
+        unsigned int VertSizeIncrease;
+        unsigned int VertexCount;
+        unsigned int ShapeCount;
+        bool DoColorRemap;
+        bool Is32BitsPosition;
     };
 
     static void ProcessBuffers(VertexBufferCSData& data);
@@ -322,10 +322,10 @@ struct MeshCombinerConstants {
     unsigned int destinationTangentOffset;
     unsigned int sourceColorOffset;
     unsigned int destinationColorOffset;
-    unsigned int sourcePositionOffset;
-    unsigned int destinationStride;
-    MeshCombinerOrigin origin;
-    unsigned int vertexCount;
+    unsigned int PositionOffset;
+    unsigned int VertexDescSize;
+    MeshCombinerOrigin BoundingCenter;
+    unsigned int MaxNumThreads;
 };
 
 const uint64_t kNormalAttributes = (1ULL << 47) | (1ULL << 57);
@@ -352,50 +352,50 @@ void BSMeshCombinerUtility::ProcessBuffers(VertexBufferCSData& arVBufferData)
 
     const unsigned int groupShift = BSMeshCombinerComputeShader_Threads2ExponentS;
     const unsigned int groupSize = 1u << groupShift;
-    const unsigned int paddedCount = (groupSize - 1) + arVBufferData.vertexCount;
+    const unsigned int paddedCount = (groupSize - 1) + arVBufferData.VertexCount;
     const unsigned int groupsX = (paddedCount & ~(groupSize - 1)) >> groupShift;
 
-    unsigned int technique = arVBufferData.writeColors ? kWriteColors : 0;
-    if (arVBufferData.expandPositions) {
+    unsigned int technique = arVBufferData.DoColorRemap ? kWriteColors : 0;
+    if (arVBufferData.Is32BitsPosition) {
         technique |= kExpandPositions;
     }
 
     MeshCombinerConstants cbDesc;
-    const uint64_t destinationDesc = arVBufferData.destinationDesc;
+    const uint64_t destinationDesc = arVBufferData.DstVertexDesc;
     if (destinationDesc & kNormalAttributes) {
-        cbDesc.sourceNormalOffset = ((arVBufferData.sourceDesc >> 14) & kOffsetMask) + arVBufferData.sourcePositionOffset;
+        cbDesc.sourceNormalOffset = ((arVBufferData.SrcVertexDesc >> 14) & kOffsetMask) + arVBufferData.VertSizeIncrease;
         cbDesc.destinationNormalOffset = (destinationDesc >> 14) & kOffsetMask;
         technique |= kWriteNormals;
     }
     if (destinationDesc & kTangentAttributes) {
-        cbDesc.sourceTangentOffset = ((arVBufferData.sourceDesc >> 18) & kOffsetMask) + arVBufferData.sourcePositionOffset;
+        cbDesc.sourceTangentOffset = ((arVBufferData.SrcVertexDesc >> 18) & kOffsetMask) + arVBufferData.VertSizeIncrease;
         cbDesc.destinationTangentOffset = (destinationDesc >> 18) & kOffsetMask;
         technique |= kWriteTangents;
     }
-    if (arVBufferData.writeColors) {
+    if (arVBufferData.DoColorRemap) {
         technique |= kWriteColors;
-        cbDesc.sourceColorOffset = ((arVBufferData.sourceDesc >> 22) & kOffsetMask) + arVBufferData.sourcePositionOffset;
+        cbDesc.sourceColorOffset = ((arVBufferData.SrcVertexDesc >> 22) & kOffsetMask) + arVBufferData.VertSizeIncrease;
         cbDesc.destinationColorOffset = (destinationDesc >> 22) & kOffsetMask;
-        if (arVBufferData.sourceDesc & kColorAttributes) {
+        if (arVBufferData.SrcVertexDesc & kColorAttributes) {
             technique |= kReadColors;
         }
     }
 
-    cbDesc.sourcePositionOffset = arVBufferData.sourcePositionOffset;
-    cbDesc.vertexCount = arVBufferData.vertexCount;
-    cbDesc.destinationStride = static_cast<unsigned int>((destinationDesc & 0xf) << 2);
-    cbDesc.origin.x = arVBufferData.origin->x;
-    cbDesc.origin.y = arVBufferData.origin->y;
-    cbDesc.origin.z = arVBufferData.origin->z;
+    cbDesc.PositionOffset = arVBufferData.VertSizeIncrease;
+    cbDesc.MaxNumThreads = arVBufferData.VertexCount;
+    cbDesc.VertexDescSize = static_cast<unsigned int>((destinationDesc & 0xf) << 2);
+    cbDesc.BoundingCenter.x = arVBufferData.pBoundingElement->x;
+    cbDesc.BoundingCenter.y = arVBufferData.pBoundingElement->y;
+    cbDesc.BoundingCenter.z = arVBufferData.pBoundingElement->z;
 
     BSGraphics::StructuredBuffer* pshapeDataBuffer = BSGraphics_gRenderer.CreateStructuredBuffer(
-        80, arVBufferData.transformCount, false, false, arVBufferData.transforms, false, false);
+        80, arVBufferData.ShapeCount, false, false, arVBufferData.pShapeDatas, false, false);
     if (!hasRenderContext && !BSGraphics_pCurContext->context) {
         BSGraphics_gRenderer.BSGraphics_Renderer_Lock();
     }
     BSGraphics_gRenderer.CSSetStructuredBufferSR(0, pshapeDataBuffer);
-    BSGraphics_gRenderer.CSSetStructuredBufferSR(1, arVBufferData.vertexTransformIndices);
-    BSGraphics_gRenderer.BSGraphics_Renderer_CSSetBufferUAV_VertexBuffer(0, arVBufferData.destination);
+    BSGraphics_gRenderer.CSSetStructuredBufferSR(1, arVBufferData.pShapeIds);
+    BSGraphics_gRenderer.BSGraphics_Renderer_CSSetBufferUAV_VertexBuffer(0, arVBufferData.pVertexBuffer);
     BSGraphics_gRenderer.SetComputeConstants(reinterpret_cast<unsigned char*>(&cbDesc), sizeof(cbDesc));
     BSMeshCombinerComputeShader_pMeshCombinerCS->Run(technique, groupsX, 1, 1);
     BSGraphics_gRenderer.CSSetStructuredBufferSR(0, nullptr);

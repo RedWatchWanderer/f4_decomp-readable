@@ -39,19 +39,19 @@ void* hkString_memSet(void* dst, int value, uint32_t size) throw();
 
 struct Block
 {
-    Elem elems[10];
+    Elem m_modifiersPerFunction[10];
     uint64_t slots[19];
-    uint64_t last;
-    uint32_t count;
-    char buf[0x20];
+    uint64_t m_collisionFilter;
+    uint32_t m_globalBodyFlags;
+    char m_globalBodyFlagCounts[0x20];
 };
 
 Block* hknpModifierManager_ctor(Block* self)
 {
-    Elem* e = self->elems;
+    Elem* e = self->m_modifiersPerFunction;
     for (int i = 9; i >= 0; --i)
         hknpModifierManager_ModifierEntries_ctor(e++);
-    self->last = 0;
+    self->m_collisionFilter = 0;
     self->slots[0] = 0;
     self->slots[1] = 0;
     self->slots[2] = 0;
@@ -71,8 +71,8 @@ Block* hknpModifierManager_ctor(Block* self)
     self->slots[16] = 0;
     self->slots[17] = 0;
     self->slots[18] = 0;
-    self->count = 0;
-    hkString_memSet(self->buf, 0, 0x20);
+    self->m_globalBodyFlags = 0;
+    hkString_memSet(self->m_globalBodyFlagCounts, 0, 0x20);
     return self;
 }
 
@@ -80,19 +80,19 @@ Block* hknpModifierManager_ctor(Block* self)
 namespace ns_hknpModifierManager_dtor {
 
 // An object holding an hkRefPtr<T> at +0x5e8.  src: reasoned
-struct HavokReferenceOwner {
+struct hknpModifierManager {
     void ClearReference();
 
     uint8_t unk000[0x5e8];
-    hkReferencedObject* object;
+    hkReferencedObject* m_collisionFilter;
 };
 
 // src: reasoned name (drops the reference and clears the pointer)
-void HavokReferenceOwner::ClearReference()
+void hknpModifierManager::ClearReference()
 {
-    if (object)
-        object->removeReference();
-    object = 0;
+    if (m_collisionFilter)
+        m_collisionFilter->removeReference();
+    m_collisionFilter = 0;
 }
 }   // namespace ns_hknpModifierManager_dtor
 
@@ -229,7 +229,7 @@ namespace ns_hknpModifierManager_setSolver {
 // src: reasoned layout: eight pointer slots at +0x568
 struct hknpModifierManager {
     char unk000[0x568];
-    void* slots[8];  // 568
+    void* m_constraintSolvers[8];  // 568
     void setSolver(int i, hknpConstraintSolver* value);
 };
 
@@ -239,7 +239,7 @@ void hknpModifierManager::setSolver(int solverType, hknpConstraintSolver* solver
     if (solverType >= hknpConstraintSolverType::NUM_TYPES) {
         __debugbreak();
     }
-    slots[solverType] = solver;
+    m_constraintSolvers[solverType] = solver;
 }
 }   // namespace ns_hknpModifierManager_setSolver
 
@@ -248,7 +248,7 @@ namespace ns_hknpModifierManager_setCollisionDetector {
 // src: reasoned layout: eight pointer slots at +0x5a8
 struct hknpModifierManager {
     char unk000[0x5a8];
-    void* slots[8];  // 5a8
+    void* m_collisionDetectors[8];  // 5a8
     void setCollisionDetector(int i, hknpCollisionDetector* value);
 };
 
@@ -258,7 +258,7 @@ void hknpModifierManager::setCollisionDetector(int collisionType, hknpCollisionD
     if (collisionType >= hknpCollisionCacheType::NUM_TYPES) {
         __debugbreak();
     }
-    slots[collisionType] = detector;
+    m_collisionDetectors[collisionType] = detector;
 }
 }   // namespace ns_hknpModifierManager_setCollisionDetector
 
@@ -266,32 +266,32 @@ void hknpModifierManager::setCollisionDetector(int collisionType, hknpCollisionD
 namespace ns_hknpModifierManager_setCollisionFilter {
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
-struct LocalHkRefPtr {
+struct hkRefPtr_hknpCollisionFilter {
     // Takes the new reference, drops the old one.
-    __forceinline LocalHkRefPtr& operator=(hkReferencedObject* pointer)
+    __forceinline hkRefPtr_hknpCollisionFilter& operator=(hkReferencedObject* pointer)
     {
         if (pointer)
             pointer->addReference();
-        if (object)
-            object->removeReference();
-        object = pointer;
+        if (m_pntr)
+            m_pntr->removeReference();
+        m_pntr = pointer;
         return *this;
     }
-    hkReferencedObject* object;
+    hkReferencedObject* m_pntr;
 };
 
 // An object holding an hkRefPtr<T> at +0x5e8.  src: reasoned
-struct HavokReferenceOwner {
+struct hknpModifierManager {
     void SetReference(hkReferencedObject* pointer);
 
     uint8_t unk000[0x5e8];
-    LocalHkRefPtr object;
+    hkRefPtr_hknpCollisionFilter m_collisionFilter;
 };
 
 // src: reasoned name (replaces the held object)
-void HavokReferenceOwner::SetReference(hkReferencedObject* collisionFilter)
+void hknpModifierManager::SetReference(hkReferencedObject* collisionFilter)
 {
-    object = collisionFilter;
+    m_collisionFilter = collisionFilter;
 }
 }   // namespace ns_hknpModifierManager_setCollisionFilter
 

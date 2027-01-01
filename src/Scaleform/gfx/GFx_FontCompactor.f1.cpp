@@ -16,9 +16,9 @@ struct ArrayPaged {
         PageMask = PageSize - 1
     };
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t Size;
+    uint64_t NumPages;
+    uint64_t MaxPages;
     T** Pages;
 
     T& operator[](size_t i) {
@@ -309,7 +309,7 @@ namespace GFx {
 template <class Container>
 class PathDataDecoder {
 public:
-    const Container* pData;
+    const Container* Data;
 
     unsigned int ReadUInt30(unsigned int pos, unsigned int* pval) const;
 
@@ -359,7 +359,7 @@ typedef Scaleform::GFx::PathDataDecoder<Scaleform::ArrayPagedLH_POD<unsigned cha
 
 // src: PC_PDB_2019 0x142429c40
 unsigned int Scaleform::GFx::FontCompactor::navigateToEndGlyph(unsigned int pos) const {
-    DecoderType::EdgeReader reader(Decoder.pData);
+    DecoderType::EdgeReader reader(Decoder.Data);
     int t1;
     unsigned int numContours;
     pos += reader.ReadSInt15(pos, &t1);

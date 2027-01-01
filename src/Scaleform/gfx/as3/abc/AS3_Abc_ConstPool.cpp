@@ -10,54 +10,54 @@ struct ConstPool;
 struct ConstPool
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    void* m20; // +0x20
-    void* m28; // +0x28
-    void* m30; // +0x30
-    void* m38; // +0x38
-    void* m40; // +0x40
-    void* m48; // +0x48
-    void* m50; // +0x50
-    void* m58; // +0x58
-    void* m60; // +0x60
-    void* m68; // +0x68
-    void* m70; // +0x70
-    void* m78; // +0x78
-    void* m80; // +0x80
-    void* m88; // +0x88
-    void* m90; // +0x90
-    void* m98; // +0x98
+    void* ConstInt_Data_Data; // +0x10
+    void* ConstInt_Data_Size; // +0x18
+    void* ConstInt_Data_Policy; // +0x20
+    void* ConstUInt_Data_Data; // +0x28
+    void* ConstUInt_Data_Size; // +0x30
+    void* ConstUInt_Data_Policy; // +0x38
+    void* ConstStr_Data_Data; // +0x40
+    void* ConstStr_Data_Size; // +0x48
+    void* ConstStr_Data_Policy; // +0x50
+    void* ConstNamespace_Data_Data; // +0x58
+    void* ConstNamespace_Data_Size; // +0x60
+    void* ConstNamespace_Data_Policy; // +0x68
+    void* const_ns_set_Data_Data; // +0x70
+    void* const_ns_set_Data_Size; // +0x78
+    void* const_ns_set_Data_Policy; // +0x80
+    void* const_multiname_Data_Data; // +0x88
+    void* const_multiname_Data_Size; // +0x90
+    void* const_multiname_Data_Policy; // +0x98
     int ma0; // +0xa0
     uint8_t pada4[0x4];
-    void* ma8; // +0xa8
-    void* mb0; // +0xb0
+    void* any_namespace_NameURI_pStr; // +0xa8
+    void* any_namespace_NameURI_Size; // +0xb0
 };
 
 
 ConstPool* Scaleform_GFx_AS3_Abc_ConstPool_ctor(ConstPool* apArg1)
 {
-    apArg1->m10 = 0;
-    apArg1->m18 = 0;
-    apArg1->m20 = 0;
-    apArg1->m28 = 0;
-    apArg1->m30 = 0;
-    apArg1->m38 = 0;
-    apArg1->m40 = 0;
-    apArg1->m48 = 0;
-    apArg1->m50 = 0;
-    apArg1->m58 = 0;
-    apArg1->m60 = 0;
-    apArg1->m68 = 0;
-    apArg1->m70 = 0;
-    apArg1->m78 = 0;
-    apArg1->m80 = 0;
-    apArg1->m88 = 0;
-    apArg1->m90 = 0;
-    apArg1->m98 = 0;
+    apArg1->ConstInt_Data_Data = 0;
+    apArg1->ConstInt_Data_Size = 0;
+    apArg1->ConstInt_Data_Policy = 0;
+    apArg1->ConstUInt_Data_Data = 0;
+    apArg1->ConstUInt_Data_Size = 0;
+    apArg1->ConstUInt_Data_Policy = 0;
+    apArg1->ConstStr_Data_Data = 0;
+    apArg1->ConstStr_Data_Size = 0;
+    apArg1->ConstStr_Data_Policy = 0;
+    apArg1->ConstNamespace_Data_Data = 0;
+    apArg1->ConstNamespace_Data_Size = 0;
+    apArg1->ConstNamespace_Data_Policy = 0;
+    apArg1->const_ns_set_Data_Data = 0;
+    apArg1->const_ns_set_Data_Size = 0;
+    apArg1->const_ns_set_Data_Policy = 0;
+    apArg1->const_multiname_Data_Data = 0;
+    apArg1->const_multiname_Data_Size = 0;
+    apArg1->const_multiname_Data_Policy = 0;
     (&apArg1->ma0)[0] = 0;
-    apArg1->ma8 = "";
-    apArg1->mb0 = 0;
+    apArg1->any_namespace_NameURI_pStr = "";
+    apArg1->any_namespace_NameURI_Size = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_ConstPool_ctor
@@ -69,24 +69,24 @@ struct StringDataPtr;
 
 struct NamespaceInfo
 {
-    int m0; // +0x0
+    int Kind; // +0x0
     uint8_t pad4[0x4];
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* NameURI_pStr; // +0x8
+    void* NameURI_Size; // +0x10
 };
 
 struct StringDataPtr
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* pStr; // +0x0
+    void* Size; // +0x8
 };
 
 
 NamespaceInfo* Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor_NamespaceKind(NamespaceInfo* apArg1, int k, StringDataPtr* uri)
 {
-    apArg1->m0 = k;
-    apArg1->m8 = uri->m0;
-    apArg1->m10 = uri->m8;
+    apArg1->Kind = k;
+    apArg1->NameURI_pStr = uri->pStr;
+    apArg1->NameURI_Size = uri->Size;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor_NamespaceKind
@@ -98,7 +98,7 @@ struct Element {
 
 struct Holder {
     void* unk00;
-    Element* elements;
+    Element* Doubles;
 };
 
 float Scaleform_GFx_AS3_Abc_ReadDouble_unsigned_char(Element** element, uint64_t index);
@@ -107,7 +107,7 @@ float Scaleform_GFx_AS3_Abc_ConstPool_GetDouble(Holder* holder, uint64_t index)
 {
     if (index != 0)
     {
-        Element* element = &holder->elements[index - 1];
+        Element* element = &holder->Doubles[index - 1];
         return Scaleform_GFx_AS3_Abc_ReadDouble_unsigned_char(&element, index);
     }
     return 0.0f;
@@ -128,14 +128,14 @@ public:
     unsigned __int64 GetSize() const;
 
 private:
-    const unsigned char* m_pData;   // 0x00
+    const unsigned char* Data;   // 0x00
 };
 
 } } } } // namespace Scaleform::GFx::AS3::Abc
 
 unsigned __int64 Scaleform::GFx::AS3::Abc::NamespaceSetInfo::GetSize() const
 {
-    const unsigned char* ptr = m_pData;
+    const unsigned char* ptr = Data;
     return static_cast<unsigned int>(Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(ptr));
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_NamespaceSetInfo_GetSize
@@ -199,25 +199,25 @@ struct StringView {
 struct NamespaceInfo {
     uint32_t Kind;
     uint32_t pad04;
-    const char* NameStr;
-    size_t NameSize;
+    const char* NameURI_pStr;
+    size_t NameURI_Size;
 };
 
 class ConstPool {
 public:
     uint8_t pad00[0x40];
-    StringView* ConstStrData;
+    StringView* ConstStr_Data_Data;
     uint64_t pad48;
     uint64_t pad50;
-    NamespaceInfo* ConstNamespaceData;
+    NamespaceInfo* ConstNamespace_Data_Data;
     uint8_t pad60[0x40];
-    NamespaceInfo AnyNamespace;
+    NamespaceInfo any_namespace;
 
     const NamespaceInfo& GetNamespace(intptr_t ind) const {
         if (ind == 0) {
-            return AnyNamespace;
+            return any_namespace;
         }
-        return ConstNamespaceData[ind];
+        return ConstNamespace_Data_Data[ind];
     }
 };
 
@@ -234,7 +234,7 @@ public:
     }
 
     Scaleform::StringDataPtr GetName(const ConstPool& cp) const {
-        return cp.ConstStrData[static_cast<uint32_t>(NameIndex)].ToStringDataPtr();
+        return cp.ConstStr_Data_Data[static_cast<uint32_t>(NameIndex)].ToStringDataPtr();
     }
 
     bool IsBoolean(const ConstPool& cp) const;
@@ -244,7 +244,7 @@ bool Multiname::IsBoolean(const ConstPool& cp) const {
     if (IsQName()) {
         Scaleform::StringDataPtr name = GetName(cp);
         const NamespaceInfo& ns = cp.GetNamespace(Ind);
-        if ((ns.Kind & ~4u) == 0 && ns.NameSize == 0) {
+        if ((ns.Kind & ~4u) == 0 && ns.NameURI_Size == 0) {
             if (name == Scaleform::StringDataPtr("Boolean", 7)) {
                 return true;
             }
@@ -463,25 +463,25 @@ struct StringView {
 struct NamespaceInfo {
     uint32_t Kind;
     uint32_t pad04;
-    const char* NameStr;
-    size_t NameSize;
+    const char* NameURI_pStr;
+    size_t NameURI_Size;
 };
 
 class ConstPool {
 public:
     uint8_t pad00[0x40];
-    StringView* ConstStrData;
+    StringView* ConstStr_Data_Data;
     uint64_t pad48;
     uint64_t pad50;
-    NamespaceInfo* ConstNamespaceData;
+    NamespaceInfo* ConstNamespace_Data_Data;
     uint8_t pad60[0x40];
-    NamespaceInfo AnyNamespace;
+    NamespaceInfo any_namespace;
 
     const NamespaceInfo& GetNamespace(intptr_t ind) const {
         if (ind == 0) {
-            return AnyNamespace;
+            return any_namespace;
         }
-        return ConstNamespaceData[ind];
+        return ConstNamespace_Data_Data[ind];
     }
 };
 
@@ -498,7 +498,7 @@ public:
     }
 
     Scaleform::StringDataPtr GetName(const ConstPool& cp) const {
-        return cp.ConstStrData[static_cast<uint32_t>(NameIndex)].ToStringDataPtr();
+        return cp.ConstStr_Data_Data[static_cast<uint32_t>(NameIndex)].ToStringDataPtr();
     }
 
     bool IsInt(const ConstPool& cp) const;
@@ -508,7 +508,7 @@ bool Multiname::IsInt(const ConstPool& cp) const {
     if (IsQName()) {
         Scaleform::StringDataPtr name = GetName(cp);
         const NamespaceInfo& ns = cp.GetNamespace(Ind);
-        if ((ns.Kind & ~4u) == 0 && ns.NameSize == 0) {
+        if ((ns.Kind & ~4u) == 0 && ns.NameURI_Size == 0) {
             if (name == Scaleform::StringDataPtr("int", 3)) {
                 return true;
             }
@@ -582,25 +582,25 @@ struct StringView {
 struct NamespaceInfo {
     uint32_t Kind;
     uint32_t pad04;
-    const char* NameStr;
-    size_t NameSize;
+    const char* NameURI_pStr;
+    size_t NameURI_Size;
 };
 
 class ConstPool {
 public:
     uint8_t pad00[0x40];
-    StringView* ConstStrData;
+    StringView* ConstStr_Data_Data;
     uint64_t pad48;
     uint64_t pad50;
-    NamespaceInfo* ConstNamespaceData;
+    NamespaceInfo* ConstNamespace_Data_Data;
     uint8_t pad60[0x40];
-    NamespaceInfo AnyNamespace;
+    NamespaceInfo any_namespace;
 
     const NamespaceInfo& GetNamespace(intptr_t ind) const {
         if (ind == 0) {
-            return AnyNamespace;
+            return any_namespace;
         }
-        return ConstNamespaceData[ind];
+        return ConstNamespace_Data_Data[ind];
     }
 };
 
@@ -617,7 +617,7 @@ public:
     }
 
     Scaleform::StringDataPtr GetName(const ConstPool& cp) const {
-        return cp.ConstStrData[static_cast<uint32_t>(NameIndex)].ToStringDataPtr();
+        return cp.ConstStr_Data_Data[static_cast<uint32_t>(NameIndex)].ToStringDataPtr();
     }
 
     bool IsNumber(const ConstPool& cp) const;
@@ -627,7 +627,7 @@ bool Multiname::IsNumber(const ConstPool& cp) const {
     if (IsQName()) {
         Scaleform::StringDataPtr name = GetName(cp);
         const NamespaceInfo& ns = cp.GetNamespace(Ind);
-        if ((ns.Kind & ~4u) == 0 && ns.NameSize == 0) {
+        if ((ns.Kind & ~4u) == 0 && ns.NameURI_Size == 0) {
             if (name == Scaleform::StringDataPtr("Number", 6)) {
                 return true;
             }
@@ -832,25 +832,25 @@ struct StringView {
 struct NamespaceInfo {
     uint32_t Kind;
     uint32_t pad04;
-    const char* NameStr;
-    size_t NameSize;
+    const char* NameURI_pStr;
+    size_t NameURI_Size;
 };
 
 class ConstPool {
 public:
     uint8_t pad00[0x40];
-    StringView* ConstStrData;
+    StringView* ConstStr_Data_Data;
     uint64_t pad48;
     uint64_t pad50;
-    NamespaceInfo* ConstNamespaceData;
+    NamespaceInfo* ConstNamespace_Data_Data;
     uint8_t pad60[0x40];
-    NamespaceInfo AnyNamespace;
+    NamespaceInfo any_namespace;
 
     const NamespaceInfo& GetNamespace(intptr_t ind) const {
         if (ind == 0) {
-            return AnyNamespace;
+            return any_namespace;
         }
-        return ConstNamespaceData[ind];
+        return ConstNamespace_Data_Data[ind];
     }
 };
 
@@ -867,7 +867,7 @@ public:
     }
 
     Scaleform::StringDataPtr GetName(const ConstPool& cp) const {
-        return cp.ConstStrData[static_cast<uint32_t>(NameIndex)].ToStringDataPtr();
+        return cp.ConstStr_Data_Data[static_cast<uint32_t>(NameIndex)].ToStringDataPtr();
     }
 
     bool IsString(const ConstPool& cp) const;
@@ -877,7 +877,7 @@ bool Multiname::IsString(const ConstPool& cp) const {
     if (IsQName()) {
         Scaleform::StringDataPtr name = GetName(cp);
         const NamespaceInfo& ns = cp.GetNamespace(Ind);
-        if ((ns.Kind & ~4u) == 0 && ns.NameSize == 0) {
+        if ((ns.Kind & ~4u) == 0 && ns.NameURI_Size == 0) {
             if (name == Scaleform::StringDataPtr("String", 6)) {
                 return true;
             }
@@ -1021,31 +1021,31 @@ bool Multiname::IsUInt(const ConstPool& cp) const
 
 // @f4 0x1421b0770  Scaleform/gfx/as3/abc/AS3_Abc_ConstPool.cpp:168
 namespace ns_Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr {
-struct Object;
-struct Object2;
+struct Scaleform_GFx_AS3_Abc_StringView;
+struct Scaleform_StringDataPtr;
 
-struct Object
+struct Scaleform_GFx_AS3_Abc_StringView
 {
-    void* m0; // +0x0
+    void* Data; // +0x0
 };
 
-struct Object2
+struct Scaleform_StringDataPtr
 {
-    void* __restrict m0; // +0x0
-    void* m8; // +0x8
+    void* __restrict pStr; // +0x0
+    void* Size; // +0x8
 };
 
 void Scaleform_GFx_AS3_Abc_ReadStringPtr_unsigned_char(void*, void*, __int64);
-int Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(void*, Object2*);
+int Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(void*, Scaleform_StringDataPtr*);
 
-void* Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr(Object* apArg1, Object2* __restrict apArg2)
+void* Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr(Scaleform_GFx_AS3_Abc_StringView* apArg1, Scaleform_StringDataPtr* __restrict apArg2)
 {
     void* tmp;
-    tmp = apArg1->m0;
-    if (apArg1->m0 == 0)
+    tmp = apArg1->Data;
+    if (apArg1->Data == 0)
     {
-        apArg2->m0 = "";
-        apArg2->m8 = 0;
+        apArg2->pStr = "";
+        apArg2->Size = 0;
         return apArg2;
     }
     Scaleform_GFx_AS3_Abc_ReadStringPtr_unsigned_char(apArg2, &tmp, (__int64)(Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&tmp, apArg2)));

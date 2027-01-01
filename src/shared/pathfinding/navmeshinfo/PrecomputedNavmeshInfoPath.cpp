@@ -73,7 +73,7 @@ namespace ns_PrecomputedNavmeshInfoPath_lambda_de6c6672_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -85,11 +85,11 @@ bool PrecomputedNavmeshInfoPath_lambda_de6c6672_operator_call(void* context, Ent
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -147,21 +147,21 @@ namespace ns_AddUnique_TESObjectREFR_BSTObjectArenaScrapAlloc_32_PrecomputedNavm
 struct TESObjectREFR;
 
 // src: PC_PDB_2019 0x140755630 (BSTObjectArena<TESObjectREFR const*,BSTObjectArenaScrapAlloc,32>, size field only)
-struct Arena {
+struct BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32 {
     uint8_t pad[0x38];   // src: reasoned
-    uint32_t uiSize;     // src: reasoned
+    uint32_t Size;     // src: reasoned
 };
 
 // src: PC_PDB_2019 Find<TESObjectREFR const*,ArrayEqualFunctor,BSTObjectArenaScrapAlloc,...>
-int Find_TESObjectREFR_PrecomputedNavmeshInfoPath(Arena* arena, const TESObjectREFR* const* value, uint32_t* outIndex);
+int Find_TESObjectREFR_PrecomputedNavmeshInfoPath(BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32* arena, const TESObjectREFR* const* value, uint32_t* outIndex);
 // src: PC_PDB_2019 BSTObjectArena<...>::Reserve
-const TESObjectREFR** BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_PrecomputedNavmeshInfoPath(Arena* arena);
+const TESObjectREFR** BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_PrecomputedNavmeshInfoPath(BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32* arena);
 
-uint32_t AddUnique_TESObjectREFR_BSTObjectArenaScrapAlloc_32_PrecomputedNavmeshInfoPath(Arena& arObjectArena, const TESObjectREFR* const& arValue) {
+uint32_t AddUnique_TESObjectREFR_BSTObjectArenaScrapAlloc_32_PrecomputedNavmeshInfoPath(BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32& arObjectArena, const TESObjectREFR* const& arValue) {
     uint32_t index;
     uint32_t uielementIndex = Find_TESObjectREFR_PrecomputedNavmeshInfoPath(&arObjectArena, &arValue, &index);
     if (uielementIndex == (uint32_t)-1) {
-        uielementIndex = arObjectArena.uiSize;
+        uielementIndex = arObjectArena.Size;
         const TESObjectREFR** slot = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_PrecomputedNavmeshInfoPath(&arObjectArena);
         if (slot) {
             *slot = arValue;
@@ -188,20 +188,20 @@ int32_t Find_BSNavmeshInfo_PrecomputedNavmeshInfoPath(const void* self, const ui
 
 // @f4 0x140755700  bscore/bstarrayalg.h:220
 struct PointerArray {
-    void* vtbl;
-    const void** items;
+    void* pScrapHeap;
+    const void** pBuffer;
     signed char pad10[8];
-    uint32_t size;
+    uint32_t iSize;
 };
 
 int Find_BSNavmeshInfo_BSScrapArrayAllocator_BSNavmeshInfo_PrecomputedNavmeshInfoPath(PointerArray* array, LookupKey* key)
 {
     int found = -1;
-    for (unsigned int index = 0; index < array->size; ++index)
+    for (unsigned int index = 0; index < array->iSize; ++index)
     {
         if (found != -1)
             break;
-        const void** slot = array->items + index;
+        const void** slot = array->pBuffer + index;
         if (*slot == key->object)
             found = index;
     }
@@ -450,7 +450,7 @@ public:
 class TESDataHandler {
 public:
     BSContainer::ForEachResult ForEachInteriorCell(const ForEachReferenceFunc<FindRoadMarkersFunctor>& arFunc, TESObjectCELL* apStartCell);   // TESDataHandler::ForEachInteriorCell
-    uint64_t unk00;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk10;
     uint64_t unk18;
@@ -741,9 +741,9 @@ struct TESDataHandler {
 
 // Arguments and running result of a visit.
 struct ObjectVisitContext {
-    void* first;
-    void* second;
-    int result;
+    void* rFunc;
+    void* pStartCell;
+    int fer;
 };
 
 int TESWorldSpace_ForEachCell_ForEachReferenceFunc_FindRoadMarkersFunctor(void* object, void* first, void* second);
@@ -754,8 +754,8 @@ void TESDataHandler_ForEachFormOfType_TES(TESDataHandler* owner, int aeType, Obj
     ObjectList& list = owner->lists[aeType];
     for (ObjectList::Iterator it = list.begin(), end = list.end(); it != end; ++it) {
         if (*it) {
-            arFunc->result = TESWorldSpace_ForEachCell_ForEachReferenceFunc_FindRoadMarkersFunctor(*it, arFunc->first, arFunc->second);
-            if (!arFunc->result)
+            arFunc->fer = TESWorldSpace_ForEachCell_ForEachReferenceFunc_FindRoadMarkersFunctor(*it, arFunc->rFunc, arFunc->pStartCell);
+            if (!arFunc->fer)
                 break;
         }
     }
@@ -836,7 +836,7 @@ struct FindRoadMarkersFunctor {};
 
 template <class F>
 struct ForEachReferenceFunc {
-    const F* functor;
+    const F* rFunc;
 };
 
 class TESObjectCELL {
@@ -1015,22 +1015,22 @@ void* BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_ctor_PrecomputedN
 extern "C" void* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
 struct Cls {
-    void* unk00;
-    void* unk08;
+    void* rOutArray;
+    void* pRoadMarker;
 };
 
 extern "C" Cls* FindRoadMarkersFunctor_ctor(Cls* self, void* arg)
 {
-    self->unk00 = arg;
-    self->unk08 = nullptr;
+    self->rOutArray = arg;
+    self->pRoadMarker = nullptr;
     BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     void* rax = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     uint8_t* p = static_cast<uint8_t*>(rax);
     void* rcx = *reinterpret_cast<void**>(p + 0x8a0);
     if (rcx != nullptr && *(static_cast<uint8_t*>(rcx) + 0x1a) == 0x24) {
-        self->unk08 = rcx;
+        self->pRoadMarker = rcx;
     } else {
-        self->unk08 = nullptr;
+        self->pRoadMarker = nullptr;
     }
     return self;
 }
@@ -1113,18 +1113,18 @@ struct Object;
 
 struct Object
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned int u10;
+	unsigned __int64 rFunc;
+	unsigned __int64 pStartCell;
+	unsigned int fer;
 };
 
 unsigned int TESWorldSpace_ForEachCell_ForEachReferenceFunc_FindRoadMarkersFunctor(unsigned __int64, unsigned __int64, unsigned __int64);
 
 void TES_WorldspaceForEachCellFunctor_operator_call(Object* apThis, unsigned __int64 apForm)
 {
-	unsigned int r0 = TESWorldSpace_ForEachCell_ForEachReferenceFunc_FindRoadMarkersFunctor(apForm, apThis->u0, apThis->u8);
+	unsigned int r0 = TESWorldSpace_ForEachCell_ForEachReferenceFunc_FindRoadMarkersFunctor(apForm, apThis->rFunc, apThis->pStartCell);
 	unsigned __int64 v0 = r0;
-	apThis->u10 = (unsigned int)v0;
+	apThis->fer = (unsigned int)v0;
 }
 }   // namespace ns_TES_WorldspaceForEachCellFunctor_operator_call
 
@@ -1213,8 +1213,8 @@ private:
 typedef LocalBSTObjectArena<const TESObjectREFR*, LocalBSTObjectArenaScrapAlloc, 32> Arena;
 
 struct Functor {
-    Arena* pArena;
-    void* pRoad;
+    Arena* rOutArray;
+    void* pRoadMarker;
 
     int FindRoadMarkersFunctor_operator_call(TESObjectREFR* apRef);
 };
@@ -1222,8 +1222,8 @@ struct Functor {
 int Functor::FindRoadMarkersFunctor_operator_call(TESObjectREFR* apReference)
 {
     void* road = ((RefHdr*)apReference)->pRoad;
-    if (road && road == pRoad) {
-        Arena* a = pArena;
+    if (road && road == pRoadMarker) {
+        Arena* a = rOutArray;
         unsigned int idx = 0;
         bool found = Arena::Find(a, a->Begin(), apReference, idx);
         if (!found || idx == 0xFFFFFFFF) {
@@ -1323,69 +1323,69 @@ Cursor* BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Begin_Precomput
 
 // @f4 0x1407563a0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Clear_PrecomputedNavmeshInfoPath {
-struct Block {
-    void* items[32];
-    Block* next;
+struct BSTObjectArena_Page {
+    void* cBuffer[32];
+    BSTObjectArena_Page* pNext;
 };
 
-struct BlockList {
-    uint64_t field_00;
-    Block* head;
-    Block** headSlot;
-    Block* current;
-    Block* freeList;
-    void** field_28;
-    void** cursor;
-    uint32_t count;
+struct BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32 {
+    uint64_t pScrapHeap;
+    BSTObjectArena_Page* pHead;
+    BSTObjectArena_Page** ppTail;
+    BSTObjectArena_Page* pCurr;
+    BSTObjectArena_Page* pAvail;
+    void** pCurrAddPos;
+    void** pCurrHeadPos;
+    uint32_t Size;
 };
 
-void BSTObjectArenaScrapAlloc_Deallocate(BlockList* list, Block* block);
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32* list, BSTObjectArena_Page* block);
 
-inline void DiscardBlock(BlockList* list, Block* block, Block* next, bool release)
+inline void DiscardBlock(BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32* list, BSTObjectArena_Page* block, BSTObjectArena_Page* next, bool release)
 {
-    if (block == list->current) {
-        list->field_28 = 0;
-        list->cursor = 0;
-        list->headSlot = &list->head;
-        list->current = 0;
+    if (block == list->pCurr) {
+        list->pCurrAddPos = 0;
+        list->pCurrHeadPos = 0;
+        list->ppTail = &list->pHead;
+        list->pCurr = 0;
     } else {
-        list->cursor = reinterpret_cast<void**>(next);
+        list->pCurrHeadPos = reinterpret_cast<void**>(next);
     }
     if (release) {
         BSTObjectArenaScrapAlloc_Deallocate(list, block);
     } else {
-        block->next = list->freeList;
-        list->freeList = list->head;
+        block->pNext = list->pAvail;
+        list->pAvail = list->pHead;
     }
-    list->head = next;
+    list->pHead = next;
 }
 
 // Releases the chained blocks of a list, optionally freeing them.
-void BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Clear_PrecomputedNavmeshInfoPath(BlockList* list, bool abFreeMemory)
+void BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Clear_PrecomputedNavmeshInfoPath(BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32* list, bool abFreeMemory)
 {
-    if (list->count != 0) {
+    if (list->Size != 0) {
         do {
-            Block* block = list->head;
-            list->cursor += 1;
-            if (list->cursor >= block->items + 32)
-                DiscardBlock(list, block, block->next, abFreeMemory);
-            --list->count;
-        } while (list->count != 0);
+            BSTObjectArena_Page* block = list->pHead;
+            list->pCurrHeadPos += 1;
+            if (list->pCurrHeadPos >= block->cBuffer + 32)
+                DiscardBlock(list, block, block->pNext, abFreeMemory);
+            --list->Size;
+        } while (list->Size != 0);
     }
-    if (list->head != 0) {
+    if (list->pHead != 0) {
         do {
-            DiscardBlock(list, list->head, list->head->next, abFreeMemory);
-        } while (list->head != 0);
+            DiscardBlock(list, list->pHead, list->pHead->pNext, abFreeMemory);
+        } while (list->pHead != 0);
     }
-    list->current = 0;
-    list->field_28 = 0;
-    list->cursor = 0;
-    list->headSlot = &list->head;
+    list->pCurr = 0;
+    list->pCurrAddPos = 0;
+    list->pCurrHeadPos = 0;
+    list->ppTail = &list->pHead;
     if (abFreeMemory) {
-        while (list->freeList != 0) {
-            Block* next = list->freeList->next;
-            BSTObjectArenaScrapAlloc_Deallocate(list, list->freeList);
-            list->freeList = next;
+        while (list->pAvail != 0) {
+            BSTObjectArena_Page* next = list->pAvail->pNext;
+            BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
+            list->pAvail = next;
         }
     }
 }
@@ -1397,57 +1397,57 @@ namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_ClearFront
 // used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
 // when that block was also the last. The pool is a private stand-in.
 
-struct SlotBlock
+struct BSTObjectArena_Page
 {
-    void* slots[32];
-    SlotBlock* next;
+    void* cBuffer[32];
+    BSTObjectArena_Page* pNext;
 };
 
-struct SlotPool
+struct BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32
 {
     void BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_ClearFront(bool releaseBlock);
 
     uint8_t unknown000[8];
-    SlotBlock* head;
-    SlotBlock** tail;
-    SlotBlock* current;
-    SlotBlock* freeBlocks;
-    void** writeCursor;
-    void** readCursor;
-    uint32_t count;
+    BSTObjectArena_Page* pHead;
+    BSTObjectArena_Page** ppTail;
+    BSTObjectArena_Page* pCurr;
+    BSTObjectArena_Page* pAvail;
+    void** pCurrAddPos;
+    void** pCurrHeadPos;
+    uint32_t Size;
 };
 
-void BSTObjectArenaScrapAlloc_Deallocate(SlotPool* pool, SlotBlock* block);
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32* pool, BSTObjectArena_Page* block);
 
-void SlotPool::BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_ClearFront(bool abFreeMemory)
+void BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32::BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_ClearFront(bool abFreeMemory)
 {
-    ++readCursor;
-    if (readCursor >= head->slots + 32)
+    ++pCurrHeadPos;
+    if (pCurrHeadPos >= pHead->cBuffer + 32)
     {
-        SlotBlock* next = head->next;
-        if (head == current)
+        BSTObjectArena_Page* next = pHead->pNext;
+        if (pHead == pCurr)
         {
-            tail = &head;
-            writeCursor = 0;
-            readCursor = 0;
-            current = 0;
+            ppTail = &pHead;
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            pCurr = 0;
         }
         else
         {
-            readCursor = next->slots;
+            pCurrHeadPos = next->cBuffer;
         }
         if (abFreeMemory)
         {
-            BSTObjectArenaScrapAlloc_Deallocate(this, head);
+            BSTObjectArenaScrapAlloc_Deallocate(this, pHead);
         }
         else
         {
-            head->next = freeBlocks;
-            freeBlocks = head;
+            pHead->pNext = pAvail;
+            pAvail = pHead;
         }
-        head = next;
+        pHead = next;
     }
-    --count;
+    --Size;
 }
 }   // namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_ClearFront_PrecomputedNavmeshInfoPath
 

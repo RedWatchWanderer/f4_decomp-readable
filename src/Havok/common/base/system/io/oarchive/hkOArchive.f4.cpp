@@ -67,30 +67,30 @@ template <typename T>
 class hkRefPtr
 {
 public:
-    hkRefPtr(T* p = 0) : m_p(p)
+    hkRefPtr(T* p = 0) : m_pntr(p)
     {
-        if (m_p)
-            m_p->addReference();
+        if (m_pntr)
+            m_pntr->addReference();
     }
 
     ~hkRefPtr()
     {
-        if (m_p)
-            m_p->removeReference();
+        if (m_pntr)
+            m_pntr->removeReference();
     }
 
     hkRefPtr& operator=(T* p)
     {
-        if (m_p)
+        if (m_pntr)
         {
-            if (m_p != p)
-                m_p->removeReference();
+            if (m_pntr != p)
+                m_pntr->removeReference();
         }
-        m_p = p;
+        m_pntr = p;
         return *this;
     }
 
-    T* m_p;
+    T* m_pntr;
 };
 
 class hkStreamWriter : public hkReferencedObject

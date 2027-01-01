@@ -11,14 +11,14 @@
 
 
 struct CreationString {
-  char *text;
-  unsigned short length, capacity;
-  const char *c_str() const { return text ? text : ""; }
+  char *pString;
+  unsigned short sLen, sMaxLen;
+  const char *c_str() const { return pString ? pString : ""; }
 };
 
 struct CategoryIterator {
-  CreationString *current;
-  CategoryIterator(const CategoryIterator &other) : current(other.current) {}
+  CreationString *pCurrent;
+  CategoryIterator(const CategoryIterator &other) : pCurrent(other.pCurrent) {}
 };
 class Categories : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
@@ -33,10 +33,10 @@ public:
       if (count) {
         size_t left = count;
         do {
-          char *text = s->text;
+          char *text = s->pString;
           if (text) {
             MemoryManager::Instance().Deallocate(text, false);
-            s->text = 0;
+            s->pString = 0;
           }
         } while (++s, --left);
       }
@@ -63,22 +63,22 @@ template <size_t N> struct EditString : std::_Container_base0 {
   }
 };
 struct Platforms {
-  int *first, *last, *end;
+  int *_Myfirst, *_Mylast, *_Myend;
   size_t count;
-  int items[10];
+  int m_buffer[10];
 };
 class UgcEditInfo {
 public:
   UgcEditInfo();
   ~UgcEditInfo();
   void AddCategory(const char *);
-  EditString<128> title;
-  bool hasTitle;
-  EditString<512> description;
-  bool hasDescription;
+  EditString<128> m_title;
+  bool m_titleSet;
+  EditString<512> m_description;
+  bool m_descriptionSet;
   char contentMetadata[0x1cdf];
   Platforms platforms;
-  bool hasPlatforms;
+  bool m_publicPlatformsSet;
   char remainingOptions[0x57];
 };
 } // namespace bnet
@@ -100,23 +100,23 @@ typedef std::function<void(BNetResult, uint64_t)> Completion;
 class BSCreation {
 public:
   char header[8];
-  CreationString title, description;
+  CreationString sTitle, sDescription;
   char contentMetadata[0x50];
-  int platform;
+  int Platform;
   char publishData[0x1c];
-  CreationString contentID;
+  CreationString sContentId;
 };
 class BSBNetAccountManager {
 public:
   char accountData[16];
-  void *service;
-  void *GetService() const { return service; }
+  void *upUser_m_ptr;
+  void *GetService() const { return upUser_m_ptr; }
   bool IsLoggedIn(bool) const;
 };
 class BSBethesdaPlatform {
 public:
   char initializationData[10];
-  bool initialized;
+  bool bInitialized;
 };
 struct Operation;
 extern void bnet_impl_Observer_Release(Operation *);
@@ -210,48 +210,48 @@ extern Operation bnet_Ugc_EditContent(void *, const char *, const bnet::UgcEditI
 uint64_t BSCreationClubManager::UpdateCreationAsync(const BSCreation &arCreation,
                                                     Completion aCallback) {
   uint64_t uirequestId = uint64_t(-1);
-  if (pParent && pParent->initialized && pAccountManager &&
+  if (pParent && pParent->bInitialized && pAccountManager &&
       pAccountManager->IsLoggedIn(true)) {
     bnet::UgcEditInfo ugcEditInfo;
-    const char *text = arCreation.title.c_str();
-    ugcEditInfo.title.clear();
-    bnet_impl_detail_FixedString_Append_char_128(&ugcEditInfo.title, text);
-    ugcEditInfo.hasTitle = true;
-    text = arCreation.description.c_str();
-    ugcEditInfo.description.clear();
-    bnet_impl_detail_FixedString_Append_char_512_1_0(&ugcEditInfo.description, text);
-    ugcEditInfo.hasDescription = true;
+    const char *text = arCreation.sTitle.c_str();
+    ugcEditInfo.m_title.clear();
+    bnet_impl_detail_FixedString_Append_char_128(&ugcEditInfo.m_title, text);
+    ugcEditInfo.m_titleSet = true;
+    text = arCreation.sDescription.c_str();
+    ugcEditInfo.m_description.clear();
+    bnet_impl_detail_FixedString_Append_char_512_1_0(&ugcEditInfo.m_description, text);
+    ugcEditInfo.m_descriptionSet = true;
     {
-      int platform = BSPlatform_GetBDKPlatform(arCreation.platform);
+      int platform = BSPlatform_GetBDKPlatform(arCreation.Platform);
       bnet::Platforms &p = ugcEditInfo.platforms;
-      if (p.first != p.last) {
+      if (p._Myfirst != p._Mylast) {
         std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager_2(&p, &platform);
-        p.count = p.last - p.first;
+        p.count = p._Mylast - p._Myfirst;
       } else {
         size_t newSize = p.count + 1;
         if (newSize > 10) {
           bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10(&p, newSize);
           std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager_2(&p, &platform);
-          p.count = p.last - p.first;
+          p.count = p._Mylast - p._Myfirst;
         } else {
-          new (&p.items[newSize - 1]) int(platform);
+          new (&p.m_buffer[newSize - 1]) int(platform);
           ++p.count;
         }
       }
     }
-    ugcEditInfo.hasPlatforms = true;
+    ugcEditInfo.m_publicPlatformsSet = true;
     Categories categories;
     BSPlatform_BSCreation_GetCategories(&arCreation, &categories);
     {
       CategoryIterator first = categories.BSTArray_begin_MainMenu_ModManager();
       CategoryIterator last = categories.BSTArray_end_MainMenu_ModManager();
-      CreationString *s = first.current;
-      CreationString *end = last.current;
+      CreationString *s = first.pCurrent;
+      CreationString *end = last.pCurrent;
       for (; s != end; ++s)
         ugcEditInfo.AddCategory(s->c_str());
     }
     Operation asyncProxy =
-        bnet_Ugc_EditContent(pAccountManager->GetService(), arCreation.contentID.c_str(),
+        bnet_Ugc_EditContent(pAccountManager->GetService(), arCreation.sContentId.c_str(),
                       ugcEditInfo, UpdateCallback(this));
     uirequestId = asyncProxy.id;
     if (uirequestId != uint64_t(-1)) {

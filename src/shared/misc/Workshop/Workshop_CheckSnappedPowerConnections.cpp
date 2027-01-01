@@ -97,11 +97,11 @@ class ExtraDataList {
 public:
     void* refCount;
     BaseExtraList list;
-    mutable BSReadWriteLock lock;
+    mutable BSReadWriteLock ExtraRWLock;
 
     BSExtraData* GetByType(unsigned char type) const
     {
-        BSAutoReadLock l(lock);
+        BSAutoReadLock l(ExtraRWLock);
         return BaseExtraList_GetExtraData(&list, type);
     }
 };
@@ -198,10 +198,10 @@ struct GatherDirectlyConnectedSplines {
 };
 
 struct PowerLinkEndpoints {
-    RefHandle* hendpoint1;
-    unsigned* linkType1;
-    RefHandle* hendpoint2;
-    unsigned* linkType2;
+    RefHandle* arhSplineAttachPoint0;
+    unsigned* arLinkType0;
+    RefHandle* arhSplineAttachPoint1;
+    unsigned* arLinkType1;
 };
 // The call passes the four captured endpoint addresses in a stack object.
 extern void ExtraDataList_ForEachPowerLink_lambda_f072903c(ExtraDataList* self, PowerLinkEndpoints& arFunc);
@@ -290,10 +290,10 @@ void CheckSnappedPowerConnections(const Workshop::ContextData& arContext, TESObj
                                 // Q14: extra list read before the endpoint callback is built, to match the load order; not in the PDB list.
                                 ExtraDataList *links = spwire->spExtraList.pPtr;
                                 PowerLinkEndpoints getEndpoints;
-                                getEndpoints.hendpoint1 = &hendpoint1;
-                                getEndpoints.linkType1 = &linkType1;
-                                getEndpoints.hendpoint2 = &hendpoint2;
-                                getEndpoints.linkType2 = &linkType2;
+                                getEndpoints.arhSplineAttachPoint0 = &hendpoint1;
+                                getEndpoints.arLinkType0 = &linkType1;
+                                getEndpoints.arhSplineAttachPoint1 = &hendpoint2;
+                                getEndpoints.arLinkType1 = &linkType2;
                                 ExtraDataList_ForEachPowerLink_lambda_f072903c(links, getEndpoints);
                                 RefHandle itemHandle;
                                 RefrPointer spotherEnd(hendpoint1 == *TESObjectREFR_GetHandle(&arItem, &itemHandle) ? hendpoint2 : hendpoint1);

@@ -50,7 +50,7 @@ template <class T>
 class BSPointerHandle
 {
 public:
-    unsigned int uiHandle;
+    unsigned int iBits;
 };
 
 
@@ -75,8 +75,8 @@ public:
 FleePackage::~FleePackage()
 {
     AvoidRefsA.Clear();
-    hTeleportDoor.uiHandle = 0;
-    hRefFleeTo.uiHandle = 0;
+    hTeleportDoor.iBits = 0;
+    hRefFleeTo.iBits = 0;
 }
 }   // namespace ns_FleePackage_dtor
 
@@ -99,12 +99,12 @@ struct BSPathingAvoidNodeArray {
     BSPathingAvoidNodeArray() {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
-        uiRefCount = 0;
+        m_uiRefCount = 0;
     }
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
     unsigned unk14;
-    unsigned uiRefCount;
+    unsigned m_uiRefCount;
 };
 
 typedef BSTArray<unsigned, BSTArrayHeapAllocator> AvoidRefs;
@@ -137,7 +137,7 @@ public:
     BSPathingAvoidNodeArray* CreateAvoidNodeArray();
 
     char pad[0x40];
-    PackageTarget* pTarget;
+    PackageTarget* pPackTarg;
     char pad48[0xc8 - 0x48];
     AvoidRefs AvoidRefsA;
 };
@@ -155,8 +155,8 @@ BSPathingAvoidNodeArray* FleePackage::CreateAvoidNodeArray()
 {
     BSPathingAvoidNodeArray* pavoidNodeArray = new BSPathingAvoidNodeArray;
     float favoidNodeRadius;
-    if (pTarget) {
-        favoidNodeRadius = (float)pTarget->GetTargValue();
+    if (pPackTarg) {
+        favoidNodeRadius = (float)pPackTarg->GetTargValue();
         if (!(favoidNodeRadius > 256.0f))
             favoidNodeRadius = 256.0f;
     } else {

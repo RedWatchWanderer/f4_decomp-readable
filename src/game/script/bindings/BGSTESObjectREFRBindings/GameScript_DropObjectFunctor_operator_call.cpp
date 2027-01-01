@@ -178,39 +178,39 @@ namespace GameScript {
 class DropObjectFunctor {
 public:
   virtual BSScript::Variable operator()() throw();
-  unsigned refCount, stackID;
-  RefHandle dropper;
-  unsigned itemID;
-  int count;
-  bool disable;
-  BSScript::IVirtualMachine *vm;
+  unsigned uiRefCount, uiStackID;
+  RefHandle hkDropper;
+  unsigned uiItemToDropFormID;
+  int uiCountToDrop;
+  bool bIninitiallyDisabled;
+  BSScript::IVirtualMachine *pVM;
 };
 // src: PC_PDB_2019 0x141400fe0
 BSScript::Variable DropObjectFunctor::operator()() throw() {
   NiPointer<TESObjectREFR> holder;
-  RefResolver::GetSmartPointer(dropper, holder);
+  RefResolver::GetSmartPointer(hkDropper, holder);
 
   TESObjectREFR *dropped = 0;
   if (!holder.ptr)
-    vm->PostError("Cannot drop from a None object", stackID);
+    pVM->PostError("Cannot drop from a None object", uiStackID);
   else {
-    TESForm *pitemToDrop = TESForm_GetFormByNumericID(itemID);
+    TESForm *pitemToDrop = TESForm_GetFormByNumericID(uiItemToDropFormID);
     if (!pitemToDrop)
-      BSScript_IVirtualMachine_PostErrorToLogger_char_26(vm, "Cannot drop a None object", stackID, 2);
+      BSScript_IVirtualMachine_PostErrorToLogger_char_26(pVM, "Cannot drop a None object", uiStackID, 2);
     else if (pitemToDrop->IsBoundObject()) {
-      RemoveItemData data(pitemToDrop, count);
+      RemoveItemData data(pitemToDrop, uiCountToDrop);
       RefHandle removed;
       const RefHandle &handle = *RefActions::of(holder.ptr).RemoveItem(holder.ptr, &removed, data);
       NiPointer<TESObjectREFR> result;
       RefResolver::GetSmartPointer(handle, result);
       dropped = result.ptr;
-      if (disable && dropped)
+      if (bIninitiallyDisabled && dropped)
         RefActions::of(dropped).Disable(dropped);
     } else
-      GameScript_LogFormError_TESForm(pitemToDrop, "cannot be dropped, it has no 3d", vm, stackID, 2);
+      GameScript_LogFormError_TESForm(pitemToDrop, "cannot be dropped, it has no 3d", pVM, uiStackID, 2);
   }
   BSScript::Variable value;
-  BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSTESObjectREFRBindings(&value, dropped, vm);
+  BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSTESObjectREFRBindings(&value, dropped, pVM);
   return value;
 }
 }

@@ -56,23 +56,23 @@ struct __declspec(align(16)) NiPoint4 {
 
 class NiMatrix3 {
 public:
-    NiPoint4 row[3];
+    NiPoint4 m_pEntry[3];
 
     NiMatrix3() {}
     NiMatrix3& operator=(const NiMatrix3& other)
     {
         for (int i = 0; i < 3; ++i) {
-            const NiPoint4& source = other.row[i];
-            row[i].Set(source.x, source.y, source.z, source.w);
+            const NiPoint4& source = other.m_pEntry[i];
+            m_pEntry[i].Set(source.x, source.y, source.z, source.w);
         }
         return *this;
     }
     NiPoint3 operator*(const NiPoint3& pt) const
     {
         NiPoint3 r;
-        r.x = row[0].x * pt.x + row[1].x * pt.y + row[2].x * pt.z;
-        r.y = row[0].y * pt.x + row[1].y * pt.y + row[2].y * pt.z;
-        r.z = row[0].z * pt.x + row[1].z * pt.y + row[2].z * pt.z;
+        r.x = m_pEntry[0].x * pt.x + m_pEntry[1].x * pt.y + m_pEntry[2].x * pt.z;
+        r.y = m_pEntry[0].y * pt.x + m_pEntry[1].y * pt.y + m_pEntry[2].y * pt.z;
+        r.z = m_pEntry[0].z * pt.x + m_pEntry[1].z * pt.y + m_pEntry[2].z * pt.z;
         return r;
     }
 };
@@ -98,7 +98,7 @@ public:
 class BaseExtraList {
 public:
     BSExtraData* pHead;
-    void* pTail;
+    void* ppTail;
     void* pFlags;
 };
 
@@ -110,13 +110,13 @@ extern void ExtraDataList_SetWaterCurrentLinearVelocity(class ExtraDataList* sel
 class ExtraDataList {
 public:
     void* pRefCount;
-    BaseExtraList kExtraData;
-    mutable BSReadWriteLock kLock;
+    BaseExtraList ExtraData;
+    mutable BSReadWriteLock ExtraRWLock;
 
     BSExtraData* GetExtraData(unsigned char acType) const
     {
-        BSAutoReadLock kLocker(kLock);
-        return BaseExtraList_GetExtraData(&kExtraData, acType);
+        BSAutoReadLock kLocker(ExtraRWLock);
+        return BaseExtraList_GetExtraData(&ExtraData, acType);
     }
 };
 
@@ -128,7 +128,7 @@ class TESForm {
 public:
     virtual ~TESForm();
 
-    TESFileArray* pSourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -241,20 +241,20 @@ extern BSReadWriteLock NavMeshArray_ArrayAccessLock;
 
 class NavMeshArray {
 public:
-    NavMesh** pData;
-    uint32_t uiCapacity;
+    NavMesh** NavMeshes_pBuffer;
+    uint32_t NavMeshes_iAllocSize;
     uint32_t pad0C;
-    uint32_t uiSize;
+    uint32_t NavMeshes_iSize;
 
-    uint32_t GetSize() const { return uiSize; }
+    uint32_t GetSize() const { return NavMeshes_iSize; }
     __forceinline BSTSmartPointer<NavMesh> GetAt(uint32_t auiIndex) const
     {
         BSAutoReadLock kLocker(NavMeshArray_ArrayAccessLock);
         NavMesh* pMesh;
-        if (auiIndex >= uiSize)
+        if (auiIndex >= NavMeshes_iSize)
             pMesh = 0;
         else
-            pMesh = pData[auiIndex];
+            pMesh = NavMeshes_pBuffer[auiIndex];
         return BSTSmartPointer<NavMesh>(pMesh);
     }
 };
@@ -272,9 +272,9 @@ public:
 class BGSSaveLoadGame {
 public:
     char pad00[0x360];
-    uint32_t uiFlags;                                          // 360
+    uint32_t iGlobalFlags;                                          // 360
 
-    bool TestFlag(uint32_t auiBit) const { return (uiFlags >> auiBit) & 1; }
+    bool TestFlag(uint32_t auiBit) const { return (iGlobalFlags >> auiBit) & 1; }
 };
 
 extern void BGSSaveLoadGame_LoadCell(BGSSaveLoadGame* self, TESObjectCELL* apCell, BGSLoadFormBuffer& arBuffer);
@@ -309,9 +309,9 @@ static inline bool SetThreadAllowChanges(bool abValue)
 class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    ScrapHeap* pHeap;
-    void* pData;
-    uint32_t uiCapacity;
+    ScrapHeap* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 extern void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
@@ -334,31 +334,31 @@ public:
 
     BSScrapArray()
     {
-        allocator.pHeap = 0;
-        allocator.pData = 0;
-        allocator.uiCapacity = 0;
+        allocator.pScrapHeap = 0;
+        allocator.pBuffer = 0;
+        allocator.uiAllocSize = 0;
         BSTArrayBase_ctor(&base);
     }
     ~BSScrapArray()
     {
-        if (allocator.pData) {
+        if (allocator.pBuffer) {
             BSScrapArrayAllocator_Deallocate(&allocator);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
     uint32_t size() const { return base.size; }
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(allocator.pData)[auiIndex]; }
+    T& operator[](uint32_t auiIndex) { return static_cast<T*>(allocator.pBuffer)[auiIndex]; }
     void Add(const T& arItem)
     {
         ScrapFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         functor.allocator = &allocator;
         uint32_t uiIndex = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor),
-                                                 allocator.uiCapacity, sizeof(T));
+                                                 allocator.uiAllocSize, sizeof(T));
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         if (uiIndex != 0xffffffff) {
-            T* pItem = &static_cast<T*>(allocator.pData)[uiIndex];
+            T* pItem = &static_cast<T*>(allocator.pBuffer)[uiIndex];
             if (pItem)
                 *pItem = arItem;
         }
@@ -405,10 +405,10 @@ public:
     TESObjectLAND* pCellLand;                                           // 58
     float fWaterHeight;                                        // 60
     NavMeshArray* pNavMeshes;                                  // 68
-    NiPointer<TESObjectREFR>* pReferences;                               // 70
-    uint32_t uiReferencesCapacity;
+    NiPointer<TESObjectREFR>* ReferencesA_pBuffer;                               // 70
+    uint32_t ReferencesA_iAllocSize;
     uint32_t pad7C;
-    uint32_t uiReferencesSize;                                 // 80
+    uint32_t ReferencesA_iSize;                                 // 80
     uint32_t pad84;
     void* spAutoWater;                                         // 88
     char WaterSet[0x30];                                       // 90
@@ -469,8 +469,8 @@ void TESObjectCELL::InitItem(BGSLoadFormBuffer& arBuffer)
 
     TESObjectCELL_CellRefLockEnter(this);
     BSScrapArray<Actor*> initactorsA;
-    for (int i = uiReferencesSize - 1; i >= 0; --i) {
-        NiPointer<TESObjectREFR> spRef(pReferences[i].m_pObject);
+    for (int i = ReferencesA_iSize - 1; i >= 0; --i) {
+        NiPointer<TESObjectREFR> spRef(ReferencesA_pBuffer[i].m_pObject);
         if (spRef) {
             if (!spRef->IsInitialized()) {
                 Actor* pActor = spRef->cFormType == ACHR_ID ? static_cast<Actor*>(spRef.m_pObject) : 0;

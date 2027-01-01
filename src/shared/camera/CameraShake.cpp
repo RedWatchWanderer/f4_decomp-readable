@@ -25,8 +25,8 @@ public:
 
 // src: reasoned name. A visitor that ANDs the tester's answer for every item into a result flag.
 struct AllTestVisitor {
-    bool* result;           // 00
-    AllTestTester* tester;  // 08
+    bool* bres;           // 00
+    AllTestTester* __this;  // 08
 };
 
 // src: reasoned name (one instance of a visitor template). ANDs the tester's answer for a non-null item into the
@@ -34,7 +34,7 @@ struct AllTestVisitor {
 uint32_t CameraShake_lambda_b4f61d57_operator_call(AllTestVisitor* visitor, void* unused, AllTestItem* apSetting)
 {
     if (apSetting) {
-        *visitor->result &= visitor->tester->Test(apSetting);
+        *visitor->bres &= visitor->__this->Test(apSetting);
     }
     return BSContainer::Continue;
 }
@@ -56,8 +56,8 @@ public:
 
 // src: reasoned name. A visitor that ANDs the tester's answer for every item into a result flag.
 struct AllTestVisitorS4 {
-    bool* result;           // 00
-    AllTestTesterS4* tester;  // 08
+    bool* bres;           // 00
+    AllTestTesterS4* __this;  // 08
 };
 
 // src: reasoned name (one instance of a visitor template). ANDs the tester's answer for a non-null item into the
@@ -65,7 +65,7 @@ struct AllTestVisitorS4 {
 uint32_t CameraShake_lambda_8070c6ed_operator_call(AllTestVisitorS4* visitor, void* unused, AllTestItem* apSetting)
 {
     if (apSetting) {
-        *visitor->result &= visitor->tester->Test(apSetting);
+        *visitor->bres &= visitor->__this->Test(apSetting);
     }
     return BSContainer::Continue;
 }

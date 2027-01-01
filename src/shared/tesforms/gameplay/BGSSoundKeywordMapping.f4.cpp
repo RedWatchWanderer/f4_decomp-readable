@@ -486,8 +486,8 @@ public:
 // The keyword functor whose call operator is at 0x1402dbbf0
 struct BGSKeywordInitFunctor
 {
-    BGSSoundKeywordMapping* pMapping;
-    BSTSet<BGSKeyword*, BSTScatterTableDefaultHashPolicy<BGSKeyword*>>* pInitializedSet;
+    BGSSoundKeywordMapping* __this;
+    BSTSet<BGSKeyword*, BSTScatterTableDefaultHashPolicy<BGSKeyword*>>* initializedSet;
 };
 
 int BGSSoundKeywordMapping_lambda_40111c93_operator_call(BGSKeywordInitFunctor* a_functor, BGSKeyword* a_keyword);

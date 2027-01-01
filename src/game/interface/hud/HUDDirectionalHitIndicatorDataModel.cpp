@@ -71,16 +71,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int HUDDirectionalHitIndicatorDataModel_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -105,7 +105,7 @@ public:
 
 struct Callback {
     bool*              result;   // 00
-    Checker* checker;  // 08
+    Checker* __this;  // 08
 
     uint32_t HUDDirectionalHitIndicatorDataModel_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
@@ -113,7 +113,7 @@ struct Callback {
 uint32_t Callback::HUDDirectionalHitIndicatorDataModel_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
-        *result &= checker->Unk04(a_item);
+        *result &= __this->Unk04(a_item);
     }
     return 1;
 }
@@ -176,9 +176,9 @@ public:
     TESObjectREFR* GetCause() const;
 
     unsigned char hitState[0x90];
-    float damage;
+    float HitData_fHealthDamage;
     unsigned char additionalHitState[0x6c];
-    bool hasHitData;
+    bool bUsesHitData;
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -244,7 +244,7 @@ BSEventNotifyControl HUDDirectionalHitIndicatorDataModel::ProcessEvent(const TES
         if (arEvent.GetTarget() == player && arEvent.GetCause()) {
             TESObjectREFR* cause = arEvent.GetCause();
             Actor* actor = cause->formType == TESForm::kActorReference ? static_cast<Actor*>(cause) : 0;
-            if (actor && actor != pPlayer_2 && arEvent.hasHitData && !(arEvent.damage <= 0.0f)) {
+            if (actor && actor != pPlayer_2 && arEvent.bUsesHitData && !(arEvent.HitData_fHealthDamage <= 0.0f)) {
                 float screenX = 0.0f;
                 float screenY = 0.0f;
                 const NiPoint3& position = actor->GetLocationOnActor();
@@ -305,7 +305,7 @@ namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_2487a46b_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -317,11 +317,11 @@ bool HUDDirectionalHitIndicatorDataModel_lambda_2487a46b_operator_call(void* con
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -966,7 +966,7 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* base, Unknown_Functor& functor, u
 
 // A handle to an Actor.  src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
 struct Unknown_Handle {
-    uint32_t handle;
+    uint32_t iBits;
 };
 
 // One hit marker of the HUD.  src: PC_PDB_2019 HUDDirectionalHitIndicatorData
@@ -1090,18 +1090,18 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class LocalBSTEventSource {
+class BSTEventSource_HUDModeEvent {
 public:
-    LocalBSTEventSource();
-    EventSourceSpinLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
+    BSTEventSource_HUDModeEvent();
+    EventSourceSpinLock mLock;
+    EventSinkArray pSinksA;
+    EventSinkArray pPendingRegistersA;
+    EventSinkArray pPendingUnregistersA;
+    bool cNotifying;
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
+BSTEventSource_HUDModeEvent::BSTEventSource_HUDModeEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_HUDModeEvent_ctor
@@ -1119,18 +1119,18 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class LocalBSTEventSource {
+class BSTEventSource {
 public:
-    LocalBSTEventSource();
-    EventSourceSpinLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
+    BSTEventSource();
+    EventSourceSpinLock mLock;
+    EventSinkArray pSinksA;
+    EventSinkArray pPendingRegistersA;
+    EventSinkArray pPendingUnregistersA;
+    bool cNotifying;
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
+BSTEventSource::BSTEventSource() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_ctor_DirectionalHitIndicatorResultEvent
@@ -1148,18 +1148,18 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class LocalBSTEventSource {
+class BSTEventSource_DirectionalHitIndicatorResultEvent {
 public:
-    LocalBSTEventSource();
-    EventSourceSpinLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
+    BSTEventSource_DirectionalHitIndicatorResultEvent();
+    EventSourceSpinLock mLock;
+    EventSinkArray pSinksA;
+    EventSinkArray pPendingRegistersA;
+    EventSinkArray pPendingUnregistersA;
+    bool cNotifying;
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
+BSTEventSource_DirectionalHitIndicatorResultEvent::BSTEventSource_DirectionalHitIndicatorResultEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_DirectionalHitIndicatorResultEvent_ctor
@@ -1227,7 +1227,7 @@ struct EventSink {
 
 struct EventSource : EventSink, PadBase {
     uint8_t pad_mid[0x7];
-    LockFields lock;
+    LockFields DataLock;
     EventSource();
 };
 
@@ -1247,7 +1247,7 @@ EventSource::EventSource()
 namespace ns_DirectionalHitIndicatorResultEvent_ctor {
 // src: reasoned name. An optional value constructed in place, with its flag at +0x18.
 struct DirectionalHitIndicatorResultEvent {
-    char value[0x18];  // 00
+    char OptionalValue_AlignedBuffer[0x18];  // 00
     bool OptionalValue_hasValue;       // 18
 };
 
@@ -1416,7 +1416,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_HUDModeEvent
 {
     void *unk00;
     ArrayStub first;
@@ -1438,7 +1438,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_HUDModeEvent_dtor()
+void BSTEventSource_HUDModeEvent::BSTEventSource_HUDModeEvent_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -1457,7 +1457,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource
 {
     void *unk00;
     ArrayStub first;
@@ -1479,7 +1479,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_dtor_DirectionalHitIndicatorResultEvent()
+void BSTEventSource::BSTEventSource_dtor_DirectionalHitIndicatorResultEvent()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -1498,7 +1498,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_DirectionalHitIndicatorResultEvent
 {
     void *unk00;
     ArrayStub first;
@@ -1520,7 +1520,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_DirectionalHitIndicatorResultEvent_dtor()
+void BSTEventSource_DirectionalHitIndicatorResultEvent::BSTEventSource_DirectionalHitIndicatorResultEvent_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -1538,23 +1538,23 @@ struct PlainHeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name. An optional BSTArray: the array and whether there is one.
-struct OptionalHeapArray {
-    PlainHeapArray array;  // 00
-    bool present;          // 18
+struct BSTOptional_HUDDirectionalHitIndicatorDataArray {
+    PlainHeapArray AlignedBuffer;  // 00
+    bool hasValue;          // 18
 };
 
 // src: reasoned name (one instance of an optional reset template). Destroys the held array (freeing its block)
 // and clears the flag.
-void BSTOptional_HUDDirectionalHitIndicatorDataArray_dtor(OptionalHeapArray* optional)
+void BSTOptional_HUDDirectionalHitIndicatorDataArray_dtor(BSTOptional_HUDDirectionalHitIndicatorDataArray* optional)
 {
-    if (optional->present) {
-        if (optional->array.data) {
-            optional->array.Deallocate();
-            optional->array.size = 0;
+    if (optional->hasValue) {
+        if (optional->AlignedBuffer.data) {
+            optional->AlignedBuffer.Deallocate();
+            optional->AlignedBuffer.size = 0;
         }
-        BSTArrayBase_dtor(&optional->array);
-        BSTArrayHeapAllocator_dtor(&optional->array);
-        optional->present = false;
+        BSTArrayBase_dtor(&optional->AlignedBuffer);
+        BSTArrayHeapAllocator_dtor(&optional->AlignedBuffer);
+        optional->hasValue = false;
     }
 }
 }   // namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_dtor
@@ -1569,23 +1569,23 @@ struct PlainHeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name. An optional BSTArray: the array and whether there is one.
-struct OptionalHeapArray {
-    PlainHeapArray array;  // 00
-    bool present;          // 18
+struct BSTValueEvent_HUDDirectionalHitIndicatorDataArray {
+    PlainHeapArray OptionalValue_AlignedBuffer;  // 00
+    bool OptionalValue_hasValue;          // 18
 };
 
 // src: reasoned name (one instance of an optional reset template). Destroys the held array (freeing its block)
 // and clears the flag.
-void BSTValueEvent_HUDDirectionalHitIndicatorDataArray_dtor(OptionalHeapArray* optional)
+void BSTValueEvent_HUDDirectionalHitIndicatorDataArray_dtor(BSTValueEvent_HUDDirectionalHitIndicatorDataArray* optional)
 {
-    if (optional->present) {
-        if (optional->array.data) {
-            optional->array.Deallocate();
-            optional->array.size = 0;
+    if (optional->OptionalValue_hasValue) {
+        if (optional->OptionalValue_AlignedBuffer.data) {
+            optional->OptionalValue_AlignedBuffer.Deallocate();
+            optional->OptionalValue_AlignedBuffer.size = 0;
         }
-        BSTArrayBase_dtor(&optional->array);
-        BSTArrayHeapAllocator_dtor(&optional->array);
-        optional->present = false;
+        BSTArrayBase_dtor(&optional->OptionalValue_AlignedBuffer);
+        BSTArrayHeapAllocator_dtor(&optional->OptionalValue_AlignedBuffer);
+        optional->OptionalValue_hasValue = false;
     }
 }
 }   // namespace ns_BSTValueEvent_HUDDirectionalHitIndicatorDataArray_dtor
@@ -1997,7 +1997,7 @@ struct HUDModeEvent;
 struct BSTEventSink;
 
 // BSTArray<BSTEventSink<HUDModeEvent> *,BSTArrayHeapAllocator>  // src: PDB 1.10.155
-struct SinkArray
+struct BSTArray_BSTEventSink_HUDModeEvent__ptr
 {
     BSTEventSink** pBuffer; // +0x00
     uint32_t iAllocSize;    // +0x08
@@ -2009,7 +2009,7 @@ struct SinkArray
 struct HeapAllocatorFunctor
 {
     const void* vftable;
-    SinkArray* owner;
+    BSTArray_BSTEventSink_HUDModeEvent__ptr* owner;
 };
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>::`vftable'  // src: PDB 1.10.155
@@ -2019,7 +2019,7 @@ extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftabl
 uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* base, HeapAllocatorFunctor* functor, uint32_t allocSize, uint32_t itemSize);
 
 // BSTArray<BSTEventSink<HUDModeEvent> *,BSTArrayHeapAllocator>::Add  // src: PDB 1.10.155
-uint32_t BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_Add(SinkArray* array, BSTEventSink** aValue)
+uint32_t BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_Add(BSTArray_BSTEventSink_HUDModeEvent__ptr* array, BSTEventSink** aValue)
 {
     HeapAllocatorFunctor functor;
     functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -2084,30 +2084,30 @@ uint32_t BSTArray_Add_BSTEventSink_DirectionalHitIndicatorResultEvent(PointerArr
 // @f4 0x140a29ce0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_uint64_BSPointerHandle {
 // BSTTuple<unsigned___int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>
-struct BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215 {
-    BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215(const BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215& other)
+struct BSTTuple {
+    BSTTuple(const BSTTuple& other)
     {
-        value0 = other.value0;
-        value1 = other.value1;
+        First = other.First;
+        Second = other.Second;
     }
 
-    uint64_t value0;
-    uint32_t value1;
+    uint64_t First;
+    uint32_t Second;
 };
 
 // BSTArray<BSTTuple<unsigned___int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>, BSTArrayHeapAllocator>
 struct BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+    uint32_t Add(const BSTTuple& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215Array::Add(const BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215& aValue)
+uint32_t BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215Array::Add(const BSTTuple& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215));
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTuple));
     if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215*>(data)[iindex]) BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215(aValue);
+        new (&static_cast<BSTTuple*>(data)[iindex]) BSTTuple(aValue);
     }
     return iindex;
 }
@@ -2119,18 +2119,18 @@ namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_Add {
 struct HUDDirectionalHitIndicatorData {
     HUDDirectionalHitIndicatorData(const HUDDirectionalHitIndicatorData& other)
     {
-        value0 = other.value0;
-        value1 = other.value1;
-        value2 = other.value2;
-        value3 = other.value3;
-        value4 = other.value4;
+        TimeHitOccurred = other.TimeHitOccurred;
+        AngleToPlayer = other.AngleToPlayer;
+        CalculatedAlpha = other.CalculatedAlpha;
+        hWhoHitMe = other.hWhoHitMe;
+        IsNew = other.IsNew;
     }
 
-    uint64_t value0;
-    uint32_t value1;
-    uint32_t value2;
-    uint32_t value3;
-    uint8_t value4;
+    uint64_t TimeHitOccurred;
+    uint32_t AngleToPlayer;
+    uint32_t CalculatedAlpha;
+    uint32_t hWhoHitMe;
+    uint8_t IsNew;
 };
 
 // BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>
@@ -2440,43 +2440,43 @@ struct PlainHeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name. An optional BSTArray: the array and whether there is one.
-struct OptionalHeapArray {
-    PlainHeapArray array;  // 00
-    bool present;          // 18
+struct BSTOptional_HUDDirectionalHitIndicatorDataArray {
+    PlainHeapArray AlignedBuffer;  // 00
+    bool hasValue;          // 18
 };
 
 // src: reasoned name (one instance of an optional reset template). Destroys the held array (freeing its block)
 // and clears the flag.
-void BSTOptional_HUDDirectionalHitIndicatorDataArray_ClearValue(OptionalHeapArray* optional)
+void BSTOptional_HUDDirectionalHitIndicatorDataArray_ClearValue(BSTOptional_HUDDirectionalHitIndicatorDataArray* optional)
 {
-    if (optional->present) {
-        if (optional->array.data) {
-            optional->array.Deallocate();
-            optional->array.size = 0;
+    if (optional->hasValue) {
+        if (optional->AlignedBuffer.data) {
+            optional->AlignedBuffer.Deallocate();
+            optional->AlignedBuffer.size = 0;
         }
-        BSTArrayBase_dtor(&optional->array);
-        BSTArrayHeapAllocator_dtor(&optional->array);
-        optional->present = false;
+        BSTArrayBase_dtor(&optional->AlignedBuffer);
+        BSTArrayHeapAllocator_dtor(&optional->AlignedBuffer);
+        optional->hasValue = false;
     }
 }
 }   // namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_ClearValue
 
 // @f4 0x140a2a240  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_HUDDirectionalHitIndicatorData {
-struct ObjectHandle {
-    unsigned int value;
-    ObjectHandle(const ObjectHandle& other) : value(other.value) {}
+struct BSPointerHandle_Actor {
+    unsigned int iBits;
+    BSPointerHandle_Actor(const BSPointerHandle_Actor& other) : iBits(other.iBits) {}
 };
-extern ObjectHandle BSUntypedPointerHandle_21_5_hNull;
+extern BSPointerHandle_Actor BSUntypedPointerHandle_21_5_hNull;
 
 struct HUDDirectionalHitIndicatorData {
-    void* indicator;
-    float amount;
-    float direction;
-    ObjectHandle handle;
-    bool active;
+    void* TimeHitOccurred;
+    float AngleToPlayer;
+    float CalculatedAlpha;
+    BSPointerHandle_Actor hWhoHitMe;
+    bool IsNew;
 
-    HUDDirectionalHitIndicatorData() : indicator(0), amount(0.0f), handle(BSUntypedPointerHandle_21_5_hNull), active(true) {}
+    HUDDirectionalHitIndicatorData() : TimeHitOccurred(0), AngleToPlayer(0.0f), hWhoHitMe(BSUntypedPointerHandle_21_5_hNull), IsNew(true) {}
 };
 
 template <class T, class Allocator>
@@ -2523,9 +2523,9 @@ struct PlainHeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name. An optional BSTArray: the array and whether there is one (+0x18).
-struct OptionalPlainHeapArray {
-    PlainHeapArray array;  // 00
-    bool present;          // 18
+struct BSTOptional_HUDDirectionalHitIndicatorDataArray {
+    PlainHeapArray AlignedBuffer;  // 00
+    bool hasValue;          // 18
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);                  // BSTArrayBase's destructor
@@ -2533,16 +2533,16 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);  // BSTArrayH
 
 // src: reasoned name (one instance of an optional's destructor, written out as a free function). Frees the
 // array's block, runs its base destructors and marks the optional empty.
-void BSTOptional_HUDDirectionalHitIndicatorDataArray_DestructValue(OptionalPlainHeapArray* optional)
+void BSTOptional_HUDDirectionalHitIndicatorDataArray_DestructValue(BSTOptional_HUDDirectionalHitIndicatorDataArray* optional)
 {
-    PlainHeapArray* array = &optional->array;
+    PlainHeapArray* array = &optional->AlignedBuffer;
     if (array->data) {
         array->Deallocate();
         array->size = 0;
     }
     BSTArrayBase_dtor(array);
     BSTArrayHeapAllocator_dtor(array);
-    optional->present = false;
+    optional->hasValue = false;
 }
 }   // namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_DestructValue
 
@@ -2872,59 +2872,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_DirectionalHitIndicatorResultEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_DirectionalHitIndicatorResultEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_DirectionalHitIndicatorResultEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_DirectionalHitIndicatorResultEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_DirectionalHitIndicatorResultEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_DirectionalHitIndicatorResultEvent::BSTEventSource_DirectionalHitIndicatorResultEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_DirectionalHitIndicatorResultEvent_Notify
 
@@ -3133,18 +3133,18 @@ public:
 };
 
 // src: reasoned name. An object with a flag at +0x20 guarded by the lock at +0x28.
-struct LockedFlagF20L28 {
+struct BSTValueEventSource_DirectionalHitIndicatorResultEvent {
     char unk00[0x20];
-    bool flag;            // 20
+    bool OptionalValue_hasValue;            // 20
     char pad[0x7];
-    BSSpinLock lock;      // 28
+    BSSpinLock DataLock;      // 28
 };
 
 // src: reasoned name (one instance of a template). Reads the flag under the lock.
-bool BSTValueEventSource_DirectionalHitIndicatorResultEvent_QHasValue(LockedFlagF20L28* object)
+bool BSTValueEventSource_DirectionalHitIndicatorResultEvent_QHasValue(BSTValueEventSource_DirectionalHitIndicatorResultEvent* object)
 {
-    BSAutoSpinLock locker(&object->lock);
-    return object->flag;
+    BSAutoSpinLock locker(&object->DataLock);
+    return object->OptionalValue_hasValue;
 }
 }   // namespace ns_BSTValueEventSource_DirectionalHitIndicatorResultEvent_QHasValue
 
@@ -3176,22 +3176,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_HUDModeEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_HUDModeEvent_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_HUDModeEvent_RegisterSink(BSTEventSource_HUDModeEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -3221,19 +3221,19 @@ void BSTEventSource_HUDModeEvent_RegisterSink(EventSinkLists* source, void* pSin
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    uint32_t count = source->lock.lockCount;
+        source->pPendingUnregistersA.RemoveAt(index);
+    uint32_t count = source->mLock.lockCount;
     if (count - 1 == 0)
     {
-        source->lock.owningThread = 0;
+        source->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&source->lock.lockCount, 0, count);
+        _InterlockedCompareExchange((long*)&source->mLock.lockCount, 0, count);
     }
     else
     {
-        _InterlockedDecrement((long*)&source->lock.lockCount);
+        _InterlockedDecrement((long*)&source->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_HUDModeEvent_RegisterSink
@@ -3266,22 +3266,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_RegisterSink_DirectionalHitIndicatorResultEvent(EventSinkLists* source, void* pSink)
+void BSTEventSource_RegisterSink_DirectionalHitIndicatorResultEvent(BSTEventSource* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -3311,19 +3311,19 @@ void BSTEventSource_RegisterSink_DirectionalHitIndicatorResultEvent(EventSinkLis
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    uint32_t count = source->lock.lockCount;
+        source->pPendingUnregistersA.RemoveAt(index);
+    uint32_t count = source->mLock.lockCount;
     if (count - 1 == 0)
     {
-        source->lock.owningThread = 0;
+        source->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&source->lock.lockCount, 0, count);
+        _InterlockedCompareExchange((long*)&source->mLock.lockCount, 0, count);
     }
     else
     {
-        _InterlockedDecrement((long*)&source->lock.lockCount);
+        _InterlockedDecrement((long*)&source->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_RegisterSink_DirectionalHitIndicatorResultEvent
@@ -3492,21 +3492,21 @@ public:
 };
 
 // src: reasoned name. An object whose value at +8 is guarded by the lock at +0x28.
-struct LockedValueOwner28 {
+struct BSTValueEventSource_DirectionalHitIndicatorResultEvent {
     void* vtable;          // 00
-    char value[0x20];      // 08
-    BSSpinLock lock;       // 28
+    char OptionalValue[0x20];      // 08
+    BSSpinLock DataLock;       // 28
 };
 
 bool BSTOptional_HUDDirectionalHitIndicatorDataArray_SetValueIfDifferent(void* value, const void* newValue) throw();  // stores the value; whether it changed
-void BSTValueEventSource_DirectionalHitIndicatorResultEvent_BroadcastEvent(LockedValueOwner28* owner) throw();          // tells the owner's listeners
+void BSTValueEventSource_DirectionalHitIndicatorResultEvent_BroadcastEvent(BSTValueEventSource_DirectionalHitIndicatorResultEvent* owner) throw();          // tells the owner's listeners
 
 // src: reasoned name (one instance of a template). Under the lock, stores the value and, when it changed, tells
 // the listeners; returns whether it changed.
-bool BSTValueEventSource_SetValueIfDifferent_DirectionalHitIndicatorResultEvent(LockedValueOwner28* owner, const void* arValue)
+bool BSTValueEventSource_SetValueIfDifferent_DirectionalHitIndicatorResultEvent(BSTValueEventSource_DirectionalHitIndicatorResultEvent* owner, const void* arValue)
 {
-    BSAutoSpinLock locker(&owner->lock);
-    bool changed = BSTOptional_HUDDirectionalHitIndicatorDataArray_SetValueIfDifferent(owner->value, arValue);
+    BSAutoSpinLock locker(&owner->DataLock);
+    bool changed = BSTOptional_HUDDirectionalHitIndicatorDataArray_SetValueIfDifferent(owner->OptionalValue, arValue);
     if (changed) {
         BSTValueEventSource_DirectionalHitIndicatorResultEvent_BroadcastEvent(owner);
     }
@@ -3586,11 +3586,11 @@ struct BSTEventSink;
 // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     void UnregisterSink(BSTEventSink* sink);
 };
@@ -3600,25 +3600,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_RemoveFast(&sinks, sinkIdx, 1);
+            BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_RemoveFast(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_HUDModeEvent_UnregisterSink
 
@@ -3694,11 +3694,11 @@ struct BSTEventSink;
 // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     void UnregisterSink(BSTEventSink* sink);
 };
@@ -3708,25 +3708,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_DirectionalHitIndicatorResultEvent
 

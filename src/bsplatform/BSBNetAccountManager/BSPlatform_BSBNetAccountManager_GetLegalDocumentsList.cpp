@@ -24,17 +24,17 @@ void __cdecl operator delete(void* p) throw();
 template <class T, class Alloc>
 class BSTArray : public Alloc {
 public:
-    uint32_t size;
+    uint32_t iSize;
     uint32_t padSize;
     void Clear() {
         T* p = static_cast<T*>(this->data);
         if (p) {
-            uint32_t n = size;
+            uint32_t n = iSize;
             for (uint32_t i = 0; i < n; ++i) {
                 p[i].~T();
             }
             this->Deallocate();
-            size = 0;
+            iSize = 0;
         }
     }
 };
@@ -66,9 +66,9 @@ public:
 
 class BSBNetAccountManager {
     void GetLegalDocumentsListSyncCallback(BNetResult aeRes, uint64_t auiReqId, const BSTArray<BSLegalDocument, BSTArrayHeapAllocator>& arIn, BNetResult* apOutRes, BSTArray<BSLegalDocument, BSTArrayHeapAllocator>* apOut);
-    bool IsReady() const { return pPlatform && pPlatform->bInitialized; }
+    bool IsReady() const { return pParent && pParent->bInitialized; }
 public:
-    BSBethesdaPlatform* pPlatform;
+    BSBethesdaPlatform* pParent;
 
     uint64_t GetLegalDocumentsListAsync(bool abForce, Fn_t aCb);
     BNetResult GetLegalDocumentsList(bool abForce, BSTArray<BSLegalDocument, BSTArrayHeapAllocator>& arOut);
@@ -81,7 +81,7 @@ BNetResult BSBNetAccountManager::GetLegalDocumentsList(bool abDownloadContent, B
     arDocumentList.Clear();
     if (IsReady()) {
         uint64_t uirequestId = GetLegalDocumentsListAsync(abDownloadContent, std::bind(&BSBNetAccountManager::GetLegalDocumentsListSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult, &arDocumentList));
-        pPlatform->FlushRequest(uirequestId);
+        pParent->FlushRequest(uirequestId);
         return eresult;
     }
     return static_cast<BNetResult>(6);

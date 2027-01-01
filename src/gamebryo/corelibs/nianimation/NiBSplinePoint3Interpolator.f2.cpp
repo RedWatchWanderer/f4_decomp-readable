@@ -53,8 +53,8 @@ public:
     bool NiBSplinePoint3Interpolator_IsEqual(NiObject* object);
 
     unsigned char unknown010[0x20];
-    NiPoint3 value;
-    uint32_t handle;
+    NiPoint3 m_kPoint3Value;
+    uint32_t m_kPoint3CPHandle;
 };
 
 bool NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator_IsEqual(NiObject* pkObject)
@@ -63,8 +63,8 @@ bool NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator_IsEqual(NiObject* 
     if (NiBSplineInterpolator::NiBSplineInterpolator_IsEqual(pkObject))
     {
         NiBSplinePoint3Interpolator* other = static_cast<NiBSplinePoint3Interpolator*>(pkObject);
-        if (value.x == other->value.x && value.y == other->value.y && value.z == other->value.z)
-            equal = other->handle == handle;
+        if (m_kPoint3Value.x == other->m_kPoint3Value.x && m_kPoint3Value.y == other->m_kPoint3Value.y && m_kPoint3Value.z == other->m_kPoint3Value.z)
+            equal = other->m_kPoint3CPHandle == m_kPoint3CPHandle;
     }
     return equal;
 }
@@ -77,30 +77,30 @@ struct NiBSplineData {
 struct Interpolator {
     virtual void slot0();
     void* field08;
-    float lastTime;
+    float m_fLastTime;
     int field14;
-    float startTime,endTime;
-    NiBSplineData* spline;
-    void* controlData;
-    Point cached;
-    unsigned int startIndex;
+    float m_fStartTime,m_fEndTime;
+    NiBSplineData* m_spData;
+    void* m_spBasisData;
+    Point m_kPoint3Value;
+    unsigned int m_kPoint3CPHandle;
 
 
     bool NiBSplinePoint3Interpolator_Update_NiPoint3(float time,void* object,Point* output);
 };
 bool Interpolator::NiBSplinePoint3Interpolator_Update_NiPoint3(float fTime,void*,Point* kValue)
 {
-    if(lastTime==fTime){*kValue=cached;return true;}
-    if(startIndex!=0xffff) {
+    if(m_fLastTime==fTime){*kValue=m_kPoint3Value;return true;}
+    if(m_kPoint3CPHandle!=0xffff) {
         Point afValues;
         Point sampled;
-        spline->NiBSplineData_GetValueDegree3((fTime-startTime)/(endTime-startTime),&afValues,3,controlData,startIndex);
+        m_spData->NiBSplineData_GetValueDegree3((fTime-m_fStartTime)/(m_fEndTime-m_fStartTime),&afValues,3,m_spBasisData,m_kPoint3CPHandle);
         sampled.x=afValues.x;
         sampled.y=afValues.y;
         sampled.z=afValues.z;
-        cached=sampled;
+        m_kPoint3Value=sampled;
     }
-    *kValue=cached;
-    lastTime=fTime;
+    *kValue=m_kPoint3Value;
+    m_fLastTime=fTime;
     return true;
 }

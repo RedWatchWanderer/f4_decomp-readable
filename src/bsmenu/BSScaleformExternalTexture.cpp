@@ -31,7 +31,7 @@ struct BSScaleformExternalTexture
 {
     NiTexture* spGamebryoTexture; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    void* TexturePath; // +0x10
 };
 
 struct Object2
@@ -66,7 +66,7 @@ void BSScaleformExternalTexture_dtor(BSScaleformExternalTexture* apArg1)
     void* result6;
     if (apArg1->spGamebryoTexture == 0)
     {
-        result = BSFixedString_QLength(&apArg1->m10);
+        result = BSFixedString_QLength(&apArg1->TexturePath);
         if (result == 0)
         {
             goto L_38;
@@ -84,8 +84,8 @@ void BSScaleformExternalTexture_dtor(BSScaleformExternalTexture* apArg1)
             result3 = value3->DeleteThis();
         }
     }
-    result4 = BSFixedString_operator_shl(&apArg1->m10, 0);
-    result5 = BSFixedString_dtor(&apArg1->m10);
+    result4 = BSFixedString_operator_shl(&apArg1->TexturePath, 0);
+    result5 = BSFixedString_dtor(&apArg1->TexturePath);
     if (apArg1->spGamebryoTexture != 0)
     {
         value7 = apArg1->spGamebryoTexture;
@@ -106,7 +106,7 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
 struct NiTexture {
     void** vtable;
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct BSScaleformExternalTexture {
@@ -131,7 +131,7 @@ cleanup:
         NiTexture* obj = self->spGamebryoTexture;
         if (obj != nullptr) {
             self->spGamebryoTexture = nullptr;
-            if (_InterlockedDecrement(&obj->refCount) == 0) {
+            if (_InterlockedDecrement(&obj->m_uiRefCount) == 0) {
                 typedef void (*DtorFn)(NiTexture*);
                 DtorFn dtor = reinterpret_cast<DtorFn>(obj->vtable[1]);
                 dtor(obj);
@@ -153,7 +153,7 @@ struct BSScaleformExternalTexture
 {
     NiTexture* spGamebryoTexture; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    void* TexturePath; // +0x10
     bool SetTexture(Object4* apArg2);
 };
 
@@ -173,7 +173,7 @@ struct NiTexture
 struct Object4
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -198,7 +198,7 @@ bool BSScaleformExternalTexture::SetTexture(Object4* apNewTexture)
     {
         if (spGamebryoTexture == 0)
         {
-            result = BSFixedString_QLength(&m10);
+            result = BSFixedString_QLength(&TexturePath);
             if (0 == result)
             {
                 goto L_46;
@@ -216,14 +216,14 @@ bool BSScaleformExternalTexture::SetTexture(Object4* apNewTexture)
                 result4 = value3->DeleteThis();
             }
         }
-        result5 = BSFixedString_operator_shl(&m10, 0);
+        result5 = BSFixedString_operator_shl(&TexturePath, 0);
         if (spGamebryoTexture != (void*)apNewTexture)
         {
             value8 = spGamebryoTexture;
             if (0 != apNewTexture)
             {
                 value7 = spGamebryoTexture;
-                _InterlockedIncrement((long*)&apNewTexture->m8);
+                _InterlockedIncrement((long*)&apNewTexture->m_uiRefCount);
                 value8 = (NiTexture*)value7;
             }
             (&spGamebryoTexture)[0] = (NiTexture*)apNewTexture;
@@ -288,7 +288,7 @@ struct NiTextureVtbl
 struct NiTexture
 {
     NiTextureVtbl* vtbl;
-    long refCount;
+    long m_uiRefCount;
 };
 
 class BSScaleformExternalTexture
@@ -330,7 +330,7 @@ bool BSScaleformExternalTexture::LoadPNG(BSFixedString const& arTexturePath)
     if (texture != nullptr)
     {
         spGamebryoTexture = nullptr;
-        long count0 = _InterlockedDecrement(&texture->refCount);
+        long count0 = _InterlockedDecrement(&texture->m_uiRefCount);
         if (count0 == 0)
             texture->vtbl->Release(texture);
     }

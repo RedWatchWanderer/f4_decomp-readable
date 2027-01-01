@@ -634,28 +634,28 @@ void Face(const NiBox &kBox, int i0, int i1, int i2, NiPoint3 &rkPnt, const NiPo
 // @f4 0x141bfd9e0  gamebryo/corelibs/nicollision/NiDistSegBox.cpp:259
 namespace ns_Case0 {
 struct NiBox {
-    float center[3];
-    float axis[3][3];
-    float extent[3];
+    float m_kCenter[3];
+    float m_akAxis[3][3];
+    float m_afExtent[3];
 };
 
 void Case0(const NiBox &kBox, int i0, int i1, int i2, float rkPnt[3], const float rkDir[3],
                    float &fLParam, float &rfSqrDistance) {
-    float deltaI = rkPnt[i0] - kBox.extent[i0];
-    float deltaJ = rkPnt[i1] - kBox.extent[i1];
+    float deltaI = rkPnt[i0] - kBox.m_afExtent[i0];
+    float deltaJ = rkPnt[i1] - kBox.m_afExtent[i1];
     float fProd0 = rkDir[i1] * deltaI;
     float fProd1 = rkDir[i0] * deltaJ;
 
     if (fProd0 >= fProd1) {
-        rkPnt[i0] = kBox.extent[i0];
-        float opposite = rkPnt[i1] + kBox.extent[i1];
+        rkPnt[i0] = kBox.m_afExtent[i0];
+        float opposite = rkPnt[i1] + kBox.m_afExtent[i1];
         float residual = fProd0 - rkDir[i0] * opposite;
         if (residual >= 0.0f) {
             float lengthSquared = rkDir[i0] * rkDir[i0];
             lengthSquared += rkDir[i1] * rkDir[i1];
             float inverse = 1.0f / lengthSquared;
             rfSqrDistance += residual * residual * inverse;
-            rkPnt[i1] = -kBox.extent[i1];
+            rkPnt[i1] = -kBox.m_afExtent[i1];
             fLParam = -(rkDir[i0] * deltaI + rkDir[i1] * opposite) * inverse;
         } else {
             float inverse = 1.0f / rkDir[i0];
@@ -663,15 +663,15 @@ void Case0(const NiBox &kBox, int i0, int i1, int i2, float rkPnt[3], const floa
             fLParam = -deltaI * inverse;
         }
     } else {
-        rkPnt[i1] = kBox.extent[i1];
-        float opposite = rkPnt[i0] + kBox.extent[i0];
+        rkPnt[i1] = kBox.m_afExtent[i1];
+        float opposite = rkPnt[i0] + kBox.m_afExtent[i0];
         float residual = fProd1 - rkDir[i1] * opposite;
         if (residual >= 0.0f) {
             float lengthSquared = rkDir[i0] * rkDir[i0];
             lengthSquared += rkDir[i1] * rkDir[i1];
             float inverse = 1.0f / lengthSquared;
             rfSqrDistance += residual * residual * inverse;
-            rkPnt[i0] = -kBox.extent[i0];
+            rkPnt[i0] = -kBox.m_afExtent[i0];
             fLParam = -(rkDir[i1] * deltaJ + rkDir[i0] * opposite) * inverse;
         } else {
             float inverse = 1.0f / rkDir[i1];
@@ -679,14 +679,14 @@ void Case0(const NiBox &kBox, int i0, int i1, int i2, float rkPnt[3], const floa
             fLParam = -deltaJ * inverse;
         }
     }
-    if (rkPnt[i2] < -kBox.extent[i2]) {
-        float delta = rkPnt[i2] + kBox.extent[i2];
+    if (rkPnt[i2] < -kBox.m_afExtent[i2]) {
+        float delta = rkPnt[i2] + kBox.m_afExtent[i2];
         rfSqrDistance += delta * delta;
-        rkPnt[i2] = -kBox.extent[i2];
-    } else if (rkPnt[i2] > kBox.extent[i2]) {
-        float delta = rkPnt[i2] - kBox.extent[i2];
+        rkPnt[i2] = -kBox.m_afExtent[i2];
+    } else if (rkPnt[i2] > kBox.m_afExtent[i2]) {
+        float delta = rkPnt[i2] - kBox.m_afExtent[i2];
         rfSqrDistance += delta * delta;
-        rkPnt[i2] = kBox.extent[i2];
+        rkPnt[i2] = kBox.m_afExtent[i2];
     }
 }
 }   // namespace ns_Case0
@@ -697,7 +697,7 @@ void Case0(const NiBox &kBox, int i0, int i1, int i2, float rkPnt[3], const floa
 
 struct BoxShape {
     uint8_t pad00[0x30];
-    float halfExtents[3];
+    float m_afExtent[3];
 
     void Case00(int axis, int axisB, int axisC, float* rkPnt, const float* rkDir, float* fLParam,
                        float* rfSqrDistance);
@@ -706,24 +706,24 @@ struct BoxShape {
 // Clamps one coordinate into [-extent, extent], accumulating the squared distance moved.
 static inline void ClampAxis(const BoxShape* box, int axis, float* point, float* distSq)
 {
-    float extent = box->halfExtents[axis];
+    float extent = box->m_afExtent[axis];
     float value = point[axis];
     if (value < -extent) {
         float d = value + extent;
         *distSq += d * d;
-        point[axis] = -box->halfExtents[axis];
+        point[axis] = -box->m_afExtent[axis];
     } else if (value > extent) {
         float d = value - extent;
         *distSq += d * d;
-        point[axis] = box->halfExtents[axis];
+        point[axis] = box->m_afExtent[axis];
     }
 }
 
 void BoxShape::Case00(int axis, int axisB, int axisC, float* rkPnt, const float* rkDir, float* fLParam,
                              float* rfSqrDistance)
 {
-    *fLParam = (halfExtents[axis] - rkPnt[axis]) / rkDir[axis];
-    rkPnt[axis] = halfExtents[axis];
+    *fLParam = (m_afExtent[axis] - rkPnt[axis]) / rkDir[axis];
+    rkPnt[axis] = m_afExtent[axis];
     ClampAxis(this, axisB, rkPnt, rfSqrDistance);
     ClampAxis(this, axisC, rkPnt, rfSqrDistance);
 }

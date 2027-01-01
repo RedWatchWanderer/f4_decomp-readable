@@ -90,11 +90,11 @@ namespace BSScript {
         struct FunctionDebugInfo {
             static void operator delete(void* pvMem) { MemoryManager::GetSingleton().Deallocate(pvMem, false); }
 
-            unsigned int uiType;
+            unsigned int eFunctionType;
             BSFixedString sObjectName;
             BSFixedString sStateName;
             BSFixedString sFunctionName;
-            BSScrapArray<unsigned short> kLineNumbers;
+            BSScrapArray<unsigned short> InstructionLineNumberA;
         };
     }
 }

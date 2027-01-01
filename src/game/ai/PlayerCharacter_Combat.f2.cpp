@@ -55,8 +55,8 @@ extern void PlayCoverSound(bool abEnteringCover);
 struct SmartPtr;
 __declspec(noalias) bool ResolveHandle(const unsigned *, SmartPtr &);
 struct SmartPtr {
-    TESObjectREFR *p;
-    __forceinline SmartPtr(const unsigned *ahHandle) : p(0) { ResolveHandle(ahHandle, *this); }
+    TESObjectREFR *m_pObject;
+    __forceinline SmartPtr(const unsigned *ahHandle) : m_pObject(0) { ResolveHandle(ahHandle, *this); }
 };
 
 struct CamHolder {
@@ -84,13 +84,13 @@ extern float fPlayerCoverGunDownDelayTime_uValue_str;
 extern float fPlayerCoverGunUpDelayTime_uValue_str;
 
 struct PlayerCoverData {
-    NiPoint3 coverLocation;
-    NiPoint3 peekLocation;
-    float peekTimer;
-    float updateTimer;
-    float blockedTimer;
-    int peekState;
-    bool gunBlocked;
+    NiPoint3 CoverLocation;
+    NiPoint3 PeekLocation;
+    float fPeekTimer;
+    float fUpdateTimer;
+    float fBlockedTimer;
+    int ePeekState;
+    bool bGunBlocked;
 };
 
 class IAnimationGraphManagerHolder {
@@ -346,7 +346,7 @@ public:
     char pad0[0x48 - 8];
     IAnimationGraphManagerHolder holder;
     char pad0b[0xd0 - 0x48 - sizeof(void*)];
-    NiPoint3A location;
+    NiPoint3A data_Location;
     char pad1[0x134 - 0xe0];
     ActorStateFlags2 state2;
     char pad2[0x698 - 0x138];
@@ -356,8 +356,8 @@ public:
 };
 extern PlayerCharacter *pPlayer_2;
 inline NiPoint3 PlayerCharacter::GetCoverPos(float z) const {
-        const NiPoint3 &s = CoverData.peekState ? CoverData.peekLocation : CoverData.coverLocation;
-        return NiPoint3(s.x, s.y, z - pPlayer_2->location.z + s.z);
+        const NiPoint3 &s = CoverData.ePeekState ? CoverData.PeekLocation : CoverData.CoverLocation;
+        return NiPoint3(s.x, s.y, z - pPlayer_2->data_Location.z + s.z);
 }
 
 __forceinline bool IsWithin(TESObjectREFR *ref, float r) {
@@ -370,39 +370,39 @@ void PlayerCharacter::UpdateGunBlocked(float afUpdateTime) {
     float range = fPlayerCoverGunBlockedDistance_uValue_str;
     if (BSTSingletonSDMBase_pinstanceS_VATS->value) {
         Actor_GetAimVector(pPlayer_2, vector);
-        location = pPlayer_2->location;
+        location = pPlayer_2->data_Location;
         location.z += pPlayer_2->GetCurrentEyeLevel();
     } else {
         NiCamera_ViewPointToRay(Main_spWorldRoot->camera, 0.0f, 0.0f, location, vector);
         PlayerCharacter *pc = pPlayer_2;
-        location.z = pc->GetCurrentEyeLevel() + pc->location.z;
+        location.z = pc->GetCurrentEyeLevel() + pc->data_Location.z;
     }
     vector.x *= range;
     vector.y *= range;
     vector.z *= range;
-    location = CoverData.peekTimer >= 0.0f ? GetCoverPos(location.z)
+    location = CoverData.fPeekTimer >= 0.0f ? GetCoverPos(location.z)
         : location;
     bool bblocked = !(CalculatePickHitFraction(location, vector, true) >= 1.0f);
     if (!bblocked && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->active) {
         unsigned hRef = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->handle;
         SmartPtr spdialogueRef(&hRef);
-        TESObjectREFR *ref = spdialogueRef.p;
+        TESObjectREFR *ref = spdialogueRef.m_pObject;
         bblocked = ref && Actor_IsPointInAimCone(pPlayer_2, ref->location, DEG_1_PlayerCharacter_Combat * fPlayerDialogueGunDownAimConeAngle_uValue_str) &&
                    IsWithin(ref, fPlayerDialogueGunDownDistance_uValue_str);
         if (ref)
             ref->refObj.DecRefCount();
     }
-    float t = bblocked == CoverData.gunBlocked ? afUpdateTime + CoverData.blockedTimer : 0.0f;
-    CoverData.gunBlocked = bblocked;
-    CoverData.blockedTimer = t;
+    float t = bblocked == CoverData.bGunBlocked ? afUpdateTime + CoverData.fBlockedTimer : 0.0f;
+    CoverData.bGunBlocked = bblocked;
+    CoverData.fBlockedTimer = t;
     bool bgunDown = false;
     const ActorStateFlags2 &st = state2;
     if (st.nGunState != 6 && st.nGunState != 8) {
-        if (holder.GetGraphVariableImpl(0x18, &bgunDown) && CoverData.gunBlocked != bgunDown) {
-            float thresh = CoverData.gunBlocked ? fPlayerCoverGunDownDelayTime_uValue_str : fPlayerCoverGunUpDelayTime_uValue_str;
-            if (CoverData.blockedTimer >= thresh || afUpdateTime == 0.0f) {
-                Actor_ChangeGunState(this, CoverData.gunBlocked ? GUN_STATE_DOWN : GUN_STATE_NONE);
-                PlayCoverSound(!CoverData.gunBlocked);
+        if (holder.GetGraphVariableImpl(0x18, &bgunDown) && CoverData.bGunBlocked != bgunDown) {
+            float thresh = CoverData.bGunBlocked ? fPlayerCoverGunDownDelayTime_uValue_str : fPlayerCoverGunUpDelayTime_uValue_str;
+            if (CoverData.fBlockedTimer >= thresh || afUpdateTime == 0.0f) {
+                Actor_ChangeGunState(this, CoverData.bGunBlocked ? GUN_STATE_DOWN : GUN_STATE_NONE);
+                PlayCoverSound(!CoverData.bGunBlocked);
             }
         }
     }
@@ -414,8 +414,8 @@ void PlayerCharacter::UpdateGunBlocked(float afUpdateTime) {
 namespace ns_PlayerCharacter_CanEnterIronSights {
 class ActorStance {
 public:
-    bool a, b, c;
-    ActorStance(bool x, bool y, bool z) : a(x), b(y), c(z) {}
+    bool ucStance, ucStanceModifier, bMirrored;
+    ActorStance(bool x, bool y, bool z) : ucStance(x), ucStanceModifier(y), bMirrored(z) {}
 };
 
 class NiPoint3 {
@@ -475,13 +475,13 @@ struct GlobalFlags {
 extern GlobalFlags *BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
 struct PlayerCoverData {
-    NiPoint3 coverLocation;
-    NiPoint3 peekLocation;
-    float peekTimer;
-    float updateTimer;
-    float blockedTimer;
-    int peekState;
-    bool gunBlocked;
+    NiPoint3 CoverLocation;
+    NiPoint3 PeekLocation;
+    float fPeekTimer;
+    float fUpdateTimer;
+    float fBlockedTimer;
+    int ePeekState;
+    bool bGunBlocked;
 };
 
 class PlayerCharacter {
@@ -630,11 +630,11 @@ public:
     virtual void GetFullyLoaded3D();
     virtual bool Is3rdPersonVisible();
     char pad0[0xd0 - 8];
-    NiPoint3A location;
+    NiPoint3A data_Location;
     char pad1[0x134 - 0xe0];
     unsigned stateFlags;
     char pad2[0x300 - 0x138];
-    AIProcess *currentProcess;
+    AIProcess *pCurrentProcess;
     char pad3[0x698 - 0x308];
     PlayerCoverData CoverData;
     bool CanEnterIronSights();
@@ -645,20 +645,20 @@ bool PlayerCharacter::CanEnterIronSights() {
     bool bResult = true;
     if (PlayerCharacter_CanUseCover(this)) {
         PlayerCharacter_UpdateGunBlocked(this, 0.0f);
-        if (CoverData.gunBlocked) {
+        if (CoverData.bGunBlocked) {
             NiPoint3 location, vector;
             GetLineOfFireData(fPlayerCoverPeekLOFDistance.uValue.f, location, vector);
             NiPoint3 sideways = vector.Cross(NiPoint3_UNIT_Z);
             sideways.Unitize();
-            CoverData.peekState = 0;
+            CoverData.ePeekState = 0;
             if ((stateFlags & 0x3800) == 0x800) {
                 ActorStance stance(false, true, false);
-                if (CalculatePickHitFraction(NiPoint3(location.x, location.y, Actor_GetStanceEyeLevel(this, stance) + this->location.z), vector, true) >= 1.0f)
-                    CoverData.peekState = 1;
+                if (CalculatePickHitFraction(NiPoint3(location.x, location.y, Actor_GetStanceEyeLevel(this, stance) + this->data_Location.z), vector, true) >= 1.0f)
+                    CoverData.ePeekState = 1;
             }
-            unsigned uicount = CoverData.peekState == 1 ? iPlayerCoverPeekOverIntervalCount.uValue.u : iPlayerCoverPeekIntervalCount.uValue.u;
+            unsigned uicount = CoverData.ePeekState == 1 ? iPlayerCoverPeekOverIntervalCount.uValue.u : iPlayerCoverPeekIntervalCount.uValue.u;
             NiPoint3A offset(0.0f, 0.0f, fPlayerCoverMoveHeightCheck.uValue.f);
-            __m128 sum = _mm_add_ps(this->location.Load(), offset.Load());
+            __m128 sum = _mm_add_ps(this->data_Location.Load(), offset.Load());
             NiPoint3 checkMovementLocation(sum.m128_f32[0], sum.m128_f32[1], sum.m128_f32[2]);
             float buffer = fPlayerCoverPeekBufferDistance.uValue.f;
             float total = (float)uicount * fPlayerCoverPeekIntervalDistance.uValue.f + buffer;
@@ -667,30 +667,30 @@ bool PlayerCharacter::CanEnterIronSights() {
             float fmaxDistanceLeft = CalculatePickHitFraction(checkMovementLocation, -sideways * total, false) * total - rightBuffer;
             NiPoint3 far = NiPoint3_ZERO;
             for (unsigned i = 1; i <= uicount; ++i) {
-                if (CoverData.peekState > 1)
+                if (CoverData.ePeekState > 1)
                     break;
                 float dist = (float)i * fPlayerCoverPeekIntervalDistance.uValue.f;
                 NiPoint3 step = sideways * dist;
                 far = sideways * (fPlayerCoverPeekBufferDistance.uValue.f + dist);
                 if (!(dist > leftMax) && CalculatePickHitFraction(location + step, vector, true) >= 1.0f &&
                     CalculatePickHitFraction(location + far, vector, true) >= 1.0f) {
-                    CoverData.peekState = 3;
+                    CoverData.ePeekState = 3;
                 } else if (!(dist > fmaxDistanceLeft) && CalculatePickHitFraction(location - step, vector, true) >= 1.0f &&
                            CalculatePickHitFraction(location - far, vector, true) >= 1.0f) {
-                    CoverData.peekState = 2;
+                    CoverData.ePeekState = 2;
                 }
             }
-            if (CoverData.peekState != 0) {
-                CoverData.coverLocation = this->location;
-                CoverData.peekLocation = CoverData.peekState == 1 ? CoverData.coverLocation
-                                       : CoverData.peekState == 3 ? far + CoverData.coverLocation
-                                                                  : CoverData.coverLocation - far;
-                CoverData.peekTimer = -FLT_MAX;
+            if (CoverData.ePeekState != 0) {
+                CoverData.CoverLocation = this->data_Location;
+                CoverData.PeekLocation = CoverData.ePeekState == 1 ? CoverData.CoverLocation
+                                       : CoverData.ePeekState == 3 ? far + CoverData.CoverLocation
+                                                                  : CoverData.CoverLocation - far;
+                CoverData.fPeekTimer = -FLT_MAX;
             } else {
                 bResult = false;
             }
         }
-    } else if (currentProcess && AIProcess_IsInCombatFurniture(currentProcess)) {
+    } else if (pCurrentProcess && AIProcess_IsInCombatFurniture(pCurrentProcess)) {
         if (Is3rdPersonVisible())
             bResult = false;
     }
@@ -735,7 +735,7 @@ public:
 
 private:
     unsigned char playerData[0xa20 - sizeof(Actor)];
-    NiPointer<ImageSpaceModifierInstanceDOF> ironsightsModifier;
+    NiPointer<ImageSpaceModifierInstanceDOF> spIronsightsDOFInstance;
 };
 
 extern float fIronSightsDOFStrength_uValue_str;
@@ -752,14 +752,14 @@ void PlayerCharacter::UpdateImageSpaceIronsights(float afPickDistance)
     const unsigned int gunState = (actorState >> 14) & 0xf;
     const unsigned int raisedState = gunState - kGunRaised;
     if ((raisedState & ~(kGunRaisedAlternate - kGunRaised)) == 0) {
-        if (!ironsightsModifier) {
-            ironsightsModifier = ImageSpaceModifierInstanceDOF::Trigger(0.0f, fIronSightsDOFRange_uValue_str, 0.0f, 0.0f,
+        if (!spIronsightsDOFInstance) {
+            spIronsightsDOFInstance = ImageSpaceModifierInstanceDOF::Trigger(0.0f, fIronSightsDOFRange_uValue_str, 0.0f, 0.0f,
                                                                         iIronSightsDOFMode_uValue_str, fIronSightsDOFStrength_uValue_str, 0.0f);
-            if (ironsightsModifier)
-                ironsightsModifier->SetPermanent();
+            if (spIronsightsDOFInstance)
+                spIronsightsDOFInstance->SetPermanent();
         }
-        if (ironsightsModifier) {
-            const float fcurrentDist = ironsightsModifier->strength;
+        if (spIronsightsDOFInstance) {
+            const float fcurrentDist = spIronsightsDOFInstance->strength;
             float elapsed = appTimer_fDelta;
             if (!(afPickDistance > fcurrentDist))
                 elapsed = -elapsed;
@@ -785,7 +785,7 @@ void PlayerCharacter::UpdateImageSpaceIronsights(float afPickDistance)
                 fnewDist = maximum;
             else if (fnewDist < 0.0f)
                 fnewDist = 0.0f;
-            ironsightsModifier->strength = fnewDist;
+            spIronsightsDOFInstance->strength = fnewDist;
         }
     }
 }
@@ -826,31 +826,31 @@ struct Actor
     NiRefObject& HandleCount() { return Field<NiRefObject>(0x20); }
 };
 
-struct ActorHandle
+struct BSPointerHandle_Actor
 {
-    ActorHandle(const ActorHandle& other) : bits(other.bits) {}
-    uint32_t bits;
+    BSPointerHandle_Actor(const BSPointerHandle_Actor& other) : iBits(other.iBits) {}
+    uint32_t iBits;
 };
 
-struct ActorPointer
+struct BSPointerHandleSmartPointer
 {
-    ActorPointer() : pActor(0) {}
-    Actor* pActor;
+    BSPointerHandleSmartPointer() : m_pObject(0) {}
+    Actor* m_pObject;
 };
 
 extern Actor* pPlayer_2;
 
-bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle& handle, ActorPointer& actor);
+bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(BSPointerHandle_Actor& handle, BSPointerHandleSmartPointer& actor);
 bool ActorUtils_IsReconScopeTarget(const Actor& actor);
 const NiPoint3& Actor_GetLocationOnActor(Actor* actor);
 bool Actor_IsInCombatWithActor(Actor* actor, Actor* target);
 
-bool ShouldDisplayHUDMarker(ActorHandle ahActor, const NiPoint3& arPlayerPos, float aCompassDistSquare)
+bool ShouldDisplayHUDMarker(BSPointerHandle_Actor ahActor, const NiPoint3& arPlayerPos, float aCompassDistSquare)
 {
     bool display = false;
-    ActorPointer spactor;
+    BSPointerHandleSmartPointer spactor;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ahActor, spactor);
-    Actor* actor = spactor.pActor;
+    Actor* actor = spactor.m_pObject;
     if (actor)
     {
         if (actor->GetCurrentProcess() && !actor->IsDead(false))
@@ -894,7 +894,7 @@ void PlayerCharacter_AddActorToPlayerCombatList(const void* apPlayer, void* apAc
 struct CombatValue
 {
     char m_pad00[0x48];
-    float fValue; // 0x48
+    float fTargetLastSeenTimeStamp; // 0x48
 };
 
 struct CombatState
@@ -1165,13 +1165,13 @@ public:
     char m_pad08[0x320];
     CombatState* pState; // 0x328
     char m_pad330[0x50];
-    unsigned int uiFormID; // 0x380
+    unsigned int hCurrentCombatTarget; // 0x380
 };
 
 class PlayerEvaluateCombatFunctor
 {
 public:
-    int iCount; // 0x00
+    int uiActiveCombatantCount; // 0x00
 
     void operator()(Actor* apCombatant);
 };
@@ -1180,15 +1180,15 @@ void PlayerEvaluateCombatFunctor::operator()(Actor* apCombatant)
 {
     if (apCombatant->IsInCombat())
     {
-        if (apCombatant->uiFormID == hPlayer_2)
+        if (apCombatant->hCurrentCombatTarget == hPlayer_2)
         {
-            unsigned int uiValue = *(const unsigned int*)&apCombatant->pState->pValue->fValue;
+            unsigned int uiValue = *(const unsigned int*)&apCombatant->pState->pValue->fTargetLastSeenTimeStamp;
 
             float fDistance = AITimer_fTimer - *(const float*)&uiValue;
             if (fDistance < fCombatActiveCombatantLastSeenTime_uValue_str)
             {
                 if (CombatUtilities_IsInAttackRange(apCombatant, pPlayer_2, fCombatActiveCombatantAttackRangeDistance_uValue_str))
-                    ++iCount;
+                    ++uiActiveCombatantCount;
             }
 
             if (Actor_RequestDetectionLevel(pPlayer_2, apCombatant, DETECTION_PRIORITY_NORMAL) > 0)

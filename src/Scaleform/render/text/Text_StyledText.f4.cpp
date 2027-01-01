@@ -235,9 +235,9 @@ namespace Scaleform
 
                 TextBuffer Text;
                 void* pFormat;
-                void* unk20;
-                void* unk28;
-                void* unk30;
+                void* FormatInfo_Ranges_Data_Data;
+                void* FormatInfo_Ranges_Data_Size;
+                void* FormatInfo_Ranges_Data_Policy;
                 UPInt StartIndex;
                 unsigned UniqueId;
                 unsigned short ModCounter;
@@ -666,18 +666,18 @@ void Scaleform_Render_Text_ParagraphFormat_dtor(ParagraphFormat* object);
 void Scaleform_Render_Text_TextFormat_dtor(TextFormat* object);
 
 struct ParagraphFormat {
-    void* field0;
+    void* pAllocator;
     uint32_t refCount;
-    uint64_t field10;
+    uint64_t pTabStops;
     uint64_t field18;
     uint32_t field20;
 
-    ParagraphFormat() : field0(0), refCount(1), field10(0), field18(0), field20(0) {}
+    ParagraphFormat() : pAllocator(0), refCount(1), pTabStops(0), field18(0), field20(0) {}
     ~ParagraphFormat() { Scaleform_Render_Text_ParagraphFormat_dtor(this); }
 };
 
 struct TextFormat {
-    void* vfptr;
+    void* pAllocator;
     uint32_t refCount;
     uint8_t data[68];
 };
@@ -885,13 +885,13 @@ public:
     StyledText();
 
     ParagraphArray Paragraphs;     // 0x10
-    Ptr<void> unk28;                        // 0x28
+    Ptr<void> Paragraphs_Data_Policy;                        // 0x28
     Ptr<ParagraphFormat> pDefaultParagraphFormat;   // 0x30
     Ptr<TextFormat> pDefaultTextFormat;     // 0x38
-    bool unk40;                             // 0x40
+    bool RTFlags;                             // 0x40
 };
 
-StyledText::StyledText() : unk40(false)
+StyledText::StyledText() : RTFlags(false)
 {
     MemoryHeap* heap = Scaleform_Memory_pGlobalHeap->GetAllocHeap(this);
     void* mem = heap->Alloc(sizeof(ParagraphFormat), 0);
@@ -1318,7 +1318,7 @@ class Allocator
 {
 public:
     uint8_t unknown000[0x30];
-    Heap* heap;
+    Heap* pHeap;
 };
 
 class Paragraph
@@ -1333,7 +1333,7 @@ public:
 
 Scaleform::Render::Text::Paragraph* Scaleform_Render_Text_Allocator_AllocateParagraph_Paragraph(Scaleform::Render::Text::Allocator* allocator, const Scaleform::Render::Text::Paragraph& srcPara)
 {
-    Scaleform::Render::Text::Heap* heap = allocator->heap;
+    Scaleform::Render::Text::Heap* heap = allocator->pHeap;
     void* memory = heap->unknown050(0x48, 0);
     if (memory != NULL)
         return new (memory) Scaleform::Render::Text::Paragraph(srcPara, allocator);
@@ -1470,7 +1470,7 @@ namespace Scaleform
                         delete this;
                 }
 
-                void* unk00;
+                void* pAllocator;
                 int RefCount;
             };
 
@@ -3046,16 +3046,16 @@ namespace Scaleform
 						delete this;
 				}
 
-				uint64_t unk00;     // 00
+				uint64_t pAllocator;     // 00
 				int32_t  RefCount;  // 08
 			};
 
 			class Paragraph : public NewOverrideBase
 			{
 			public:
-				uint64_t                 unk00;       // 00
-				uint64_t                 unk08;       // 08
-				uint64_t                 unk10;       // 10
+				uint64_t                 Text_pText;       // 00
+				uint64_t                 Text_Size;       // 08
+				uint64_t                 Text_Allocated;       // 10
 				Ptr<ParagraphFormat>     pFormat;     // 18
 				ArrayDataBase<RangeData<Ptr<TextFormat> >, AllocatorLH<RangeData<Ptr<TextFormat> >, 2>, ArrayDefaultPolicy> FormatInfo;  // 20
 			};
@@ -3219,7 +3219,7 @@ class Paragraph {
 public:
   struct TextBuffer {
     wchar_t *pText;
-    size_t Size, Capacity;
+    size_t Size, Allocated;
     wchar_t *GetCharPtr(size_t i) const {
       return pText && i < Size ? pText + i : 0;
     }
@@ -3245,40 +3245,40 @@ class StyledText {
   char allocatorState[24];
   struct ParagraphArray {
     struct ParagraphPtrWrapper {
-      Paragraph *pObject;
-      operator Paragraph *() const { return pObject; }
+      Paragraph *pPara;
+      operator Paragraph *() const { return pPara; }
     };
-    ParagraphPtrWrapper *Data;
-    size_t Size, Capacity;
+    ParagraphPtrWrapper *Data_Data;
+    size_t Data_Size, Data_Policy;
     struct Iterator {
-      const ParagraphArray *array;
-      __int64 index;
+      const ParagraphArray *pArray;
+      __int64 CurIndex;
       Iterator(const ParagraphArray *a = 0, __int64 i = -1)
-          : array(a), index(i) {}
+          : pArray(a), CurIndex(i) {}
       bool IsFinished() const {
-        return !array || index < 0 || index >= int(array->Size);
+        return !pArray || CurIndex < 0 || CurIndex >= int(pArray->Data_Size);
       }
       void operator++() {
-        if (index < __int64(array->Size))
-          ++index;
+        if (CurIndex < __int64(pArray->Data_Size))
+          ++CurIndex;
       }
-      Paragraph *operator*() const { return array->Data[index].pObject; }
+      Paragraph *operator*() const { return pArray->Data_Data[CurIndex].pPara; }
     };
 
   } Paragraphs;
   ParagraphArray::Iterator Find(size_t pos, size_t *indexInPara) const {
     const ParagraphArray &array = Paragraphs;
-    __int64 first = 0, count = array.Size;
+    __int64 first = 0, count = array.Data_Size;
     while (count > 0) {
       __int64 half = count >> 1, mid = first + half;
-      if (array.Data[mid].pObject->CompareTo(pos) < 0) {
+      if (array.Data_Data[mid].pPara->CompareTo(pos) < 0) {
         first = mid + 1;
         count -= half + 1;
       } else
         count = half;
     }
-    if (size_t(first) < Paragraphs.Size &&
-        Paragraphs.Data[first].pObject->CompareTo(pos) == 0) {
+    if (size_t(first) < Paragraphs.Data_Size &&
+        Paragraphs.Data_Data[first].pPara->CompareTo(pos) == 0) {
       ParagraphArray::Iterator result(&Paragraphs, int(first));
       *indexInPara = pos - (*result)->StartIndex;
       return result;
@@ -4413,7 +4413,7 @@ namespace Scaleform
                         delete this;
                 }
 
-                void* unk00;
+                void* pAllocator;
                 int RefCount;
             };
 
@@ -4696,7 +4696,7 @@ namespace Scaleform
                         delete this;
                 }
 
-                void* unk00;
+                void* pAllocator;
                 int RefCount;
             };
 
@@ -6061,7 +6061,7 @@ public:
     void AddRef() { ++RefCount; }
     void Release() { if (--RefCount == 0) { this->~ParagraphFormat(); Scaleform_Memory_pGlobalHeap->Free(this); } }
     ParagraphFormat Merge(const ParagraphFormat& fmt) const;
-    uint64_t unk00;
+    uint64_t pAllocator;
     int RefCount;   // 08
     uint8_t rest[0x24];
 };
@@ -6069,10 +6069,10 @@ class Allocator { public: ParagraphFormat* AllocateParagraphFormat(const Paragra
 class Paragraph {
 public:
     void SetFormat(Allocator* pallocator, const ParagraphFormat& fmt);
-    uint64_t unk00, unk08, unk10;
+    uint64_t Text_pText, Text_Size, Text_Allocated;
     Ptr<ParagraphFormat> pFormat;   // 18
-    uint64_t unk20, unk28, unk30, unk38;
-    uint32_t unk40;
+    uint64_t FormatInfo_Ranges_Data_Data, FormatInfo_Ranges_Data_Size, FormatInfo_Ranges_Data_Policy, StartIndex;
+    uint32_t UniqueId;
     uint16_t ModCounter;            // 44
 };
 }}

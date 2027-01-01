@@ -50,7 +50,7 @@ bool BGSConveyorBelt_ContainsConveyorBelt(void* ar3d)
 
 // @f4 0x140056df0  shared/havok/BGSConveyorBelt.cpp:449
 namespace ns_BGSConveyorBelt_Add_NiAVObject {
-class NiAVObject { public: char unk00[0x60]; float tx, ty, tz; };
+class NiAVObject { public: char unk00[0x60]; float m_kLocal_m_Translate_x, m_kLocal_m_Translate_y, m_kLocal_m_Translate_z; };
 class hkVector4f { public: __m128 v; };
 class BSUtilities { public: static NiAVObject* GetObjectByName(NiAVObject* root, const BSFixedString& name, bool a, bool b); };
 extern BSFixedString ConveyorBeltsNodeNameSC;
@@ -72,9 +72,9 @@ Errors Add(TESObjectREFR& arReference, NiAVObject& ar3d)
         if (pconveyorVelocity3d)
         {
             float* f = (float*)&linVel;
-            f[0] = fBS2HkScaleSC_BGSConveyorBelt * pconveyorVelocity3d->tx;
-            f[1] = fBS2HkScaleSC_BGSConveyorBelt * pconveyorVelocity3d->ty;
-            f[2] = fBS2HkScaleSC_BGSConveyorBelt * pconveyorVelocity3d->tz;
+            f[0] = fBS2HkScaleSC_BGSConveyorBelt * pconveyorVelocity3d->m_kLocal_m_Translate_x;
+            f[1] = fBS2HkScaleSC_BGSConveyorBelt * pconveyorVelocity3d->m_kLocal_m_Translate_y;
+            f[2] = fBS2HkScaleSC_BGSConveyorBelt * pconveyorVelocity3d->m_kLocal_m_Translate_z;
             f[3] = 0.0f;
         }
         if (!ExtraInitActions::GetOrCreate(arReference)->Find(2))
@@ -95,7 +95,7 @@ struct ExtraValue;
 struct AlignedExtraValue
 {
     void** dispatch;
-    ExtraValue* next;
+    ExtraValue* upNext;
     uint64_t valueType;
     uint64_t valueFlags;
     __m128 value;
@@ -184,18 +184,18 @@ public:
     BSExtraData* GetExtraData(uint8_t type) const throw();
 
 private:
-    BSExtraData* head;
-    BSExtraData** tail;
-    const void* presenceBits;
+    BSExtraData* pHead;
+    BSExtraData** ppTail;
+    const void* pFlags;
 };
 
 // src: reasoned names from the reference count, list lookup, and read lock.
 class ExtraDataList
 {
 public:
-    uint32_t refCount;
-    BaseExtraList extraData;
-    BSReadWriteLock lock;
+    uint32_t uiRefCount;
+    BaseExtraList ExtraData;
+    BSReadWriteLock ExtraRWLock;
 };
 
 // src: PC_PDB_2019, reference layout with opaque subobjects.
@@ -256,8 +256,8 @@ bool BGSConveyorBelt::SetLinVelLocalSpace(
     ExtraDataList* extraList = arReference.spExtraList;
     ExtraInitActions* actions;
     {
-        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(extraList->lock);
-        actions = reinterpret_cast<ExtraInitActions*>(extraList->extraData.GetExtraData(kExtraInitActions));
+        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(extraList->ExtraRWLock);
+        actions = reinterpret_cast<ExtraInitActions*>(extraList->ExtraData.GetExtraData(kExtraInitActions));
     }
 
     if (actions)
@@ -373,7 +373,7 @@ struct LockedExtraData
 {
     uint64_t reserved00;
     ExtraDataList list;
-    BSReadWriteLock lock;
+    BSReadWriteLock ExtraRWLock;
 };
 
 struct TESObjectREFR
@@ -442,7 +442,7 @@ bool BGSConveyorBelt_SetReverse(TESObjectREFR& arReference, bool aReverse)
 {
     LockedExtraData* extraData = arReference.spExtraList;
     ReadGuard guard;
-    guard.Enter(extraData->lock);
+    guard.Enter(extraData->ExtraRWLock);
     ExtraDataRecord* extra = BaseExtraList_GetExtraData(&extraData->list, EXTRA_INITACTIONS);
     guard.Leave();
 
@@ -547,37 +547,37 @@ public:
     }
 };
 
-struct Holder
+struct BGSConveyorBelt_ConveyorBelt
 {
     char pad[0x10];
-    hkReferencedObject* ref;
+    hkReferencedObject* spSurfVel;
 };
 
 struct Ctx
 {
-    Holder* holder;
-    int* status;
+    BGSConveyorBelt_ConveyorBelt* __this;
+    int* res;
 };
 
 struct Arg;
 void* bhkNPCollisionObject_AccessWorld(Arg* arg);
-void BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(Holder* holder, void* obj, Arg* arg, int flag);
+void BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(BGSConveyorBelt_ConveyorBelt* holder, void* obj, Arg* arg, int flag);
 
 int BGSConveyorBelt_lambda_9ecf11c3_operator_call(Ctx* ctx, Arg* apColObj)
 {
     void* obj = bhkNPCollisionObject_AccessWorld(apColObj);
     if (obj)
     {
-        BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(ctx->holder, obj, apColObj, 0);
-        Holder* h = ctx->holder;
-        hkReferencedObject* r = h->ref;
+        BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(ctx->__this, obj, apColObj, 0);
+        BGSConveyorBelt_ConveyorBelt* h = ctx->__this;
+        hkReferencedObject* r = h->spSurfVel;
         if (r)
             r->Release();
-        h->ref = 0;
-        *ctx->status = 0;
+        h->spSurfVel = 0;
+        *ctx->res = 0;
         return BSVisit::Continue;
     }
-    *ctx->status = 3;
+    *ctx->res = 3;
     return BSVisit::Continue;
 }
 }   // namespace ns_BGSConveyorBelt_lambda_9ecf11c3_operator_call
@@ -694,75 +694,75 @@ bool BGSConveyorBelt_lambda_92d99a07_helper_func_cdecl(void** aHandle)
 
 // @f4 0x140057c60  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt {
-struct HashEntry
+struct BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr
 {
-    uint32_t key;
-    uintptr_t value;
-    HashEntry* next;
+    uint32_t Key;
+    uintptr_t Value;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* pTerminator;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_InitActionI(HashTable* table, HashEntry* entries);
+extern BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* BSTScatterTableKernel_GetNewEntry_InitActionI(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
-inline void Fill(HashEntry* entry, HashEntry* next, const uint32_t* key, const uintptr_t* value)
+inline void Fill(BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* entry, BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* next, const uint32_t* key, const uintptr_t* value)
 {
-    entry->key = *key;
-    entry->value = *value;
-    entry->next = next;
+    entry->Key = *key;
+    entry->Value = *value;
+    entry->pNext = next;
 }
 
-inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
+inline BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* start, const uint32_t* key)
 {
-    HashEntry* entry = start;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* entry = start;
     do {
-        if (entry->key == *key) {
+        if (entry->Key == *key) {
             return entry;
         }
-        entry = entry->next;
-    } while (entry != table->chainEnd);
+        entry = entry->pNext;
+    } while (entry != table->pTerminator);
     return 0;
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            Fill(phead, table->chainEnd, aKey, aValue);
-            --table->freeCount;
+        BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+        if (!phead->pNext) {
+            Fill(phead, table->pTerminator, aKey, aValue);
+            --table->uiFree;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, phead, aKey);
+            BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* found = Find(table, phead, aKey);
             if (found) {
-                found->value = *aValue;
+                found->Value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_InitActionI(table, entries);
+                BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_InitActionI(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-                    HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
+                    BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == home) {
-                        Fill(freeEntry, phead->next, aKey, aValue);
-                        phead->next = freeEntry;
+                        Fill(freeEntry, phead->pNext, aKey, aValue);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->next != phead) {
-                            home = home->next;
+                        while (home->pNext != phead) {
+                            home = home->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-                        home->next = freeEntry;
-                        Fill(phead, table->chainEnd, aKey, aValue);
+                        home->pNext = freeEntry;
+                        Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -779,22 +779,22 @@ extern "C" void BSCRC32_GenerateCRC_2(int* out, uint32_t key, int zero);
 extern "C" bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(void* self, void* array, int value, void* a4, void* a5, void* a6);
 extern "C" void BSTScatterTableBase_Rehash_InitActionI(void* self);
 
-struct Owner {
+struct BSTScatterTableBase {
     char pad00[8];
-    uint32_t field08;
+    uint32_t uiFree;
     char pad0c[0x18c];
-    void* array;
+    void* pTable;
 };
 
-bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSConveyorBelt(Owner* self, uint32_t* aKey, void* aValue, void* arPreviousValue)
+bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSConveyorBelt(BSTScatterTableBase* self, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     int value;
     BSCRC32_GenerateCRC_2(&value, *aKey, 0);
     int parsed = value;
-    bool bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(self, self->array, parsed, aKey, aValue, arPreviousValue);
+    bool bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(self, self->pTable, parsed, aKey, aValue, arPreviousValue);
     while (!bresult) {
         BSTScatterTableBase_Rehash_InitActionI(self);
-        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(self, self->array, parsed, aKey, aValue, arPreviousValue);
+        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(self, self->pTable, parsed, aKey, aValue, arPreviousValue);
     }
     return bresult;
 }
@@ -869,11 +869,11 @@ namespace BGSConveyorBelt
 
 struct TraverseVisitor
 {
-    BGSConveyorBelt::ConveyorBelt* m_pBelt;
+    BGSConveyorBelt::ConveyorBelt* __this;
 
     void operator()(hknpBSWorld& world, const bhkNPCollisionObject& object, hknpSurfaceVelocity* velocity) const
     {
-        m_pBelt->SetSurfaceVelocity(world, object, velocity);
+        __this->SetSurfaceVelocity(world, object, velocity);
     }
 };
 
@@ -1079,10 +1079,10 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_fc2cdbda(Node* apAVObject, Cont
 // @f4 0x140058260  Havok/physics/physics/base/threadsafetycheck/hknpThreadSafetyCheck.h:51
 namespace ns_hknpThreadSafetyCheck_Accessor_1_ctor {
 extern "C" void hknpThreadSafetyCheck_acquireWriteAccess(void*);
-struct S { void* field0; };
-S* hknpThreadSafetyCheck_Accessor_1_ctor(S* self, void* owner)
+struct hknpThreadSafetyCheck_Accessor_1 { void* m_owner; };
+hknpThreadSafetyCheck_Accessor_1* hknpThreadSafetyCheck_Accessor_1_ctor(hknpThreadSafetyCheck_Accessor_1* self, void* owner)
 {
-    self->field0 = owner;
+    self->m_owner = owner;
     hknpThreadSafetyCheck_acquireWriteAccess(owner);
     return self;
 }
@@ -1091,10 +1091,10 @@ S* hknpThreadSafetyCheck_Accessor_1_ctor(S* self, void* owner)
 // @f4 0x140058280  Havok/physics/physics/base/threadsafetycheck/hknpThreadSafetyCheck.h:51
 namespace ns_hknpThreadSafetyCheck_Accessor_0_ctor {
 extern "C" void hknpThreadSafetyCheck_acquireReadAccess(void*);
-struct S { void* field0; };
-S* hknpThreadSafetyCheck_Accessor_0_ctor(S* self, void* owner)
+struct hknpThreadSafetyCheck_Accessor_0 { void* m_owner; };
+hknpThreadSafetyCheck_Accessor_0* hknpThreadSafetyCheck_Accessor_0_ctor(hknpThreadSafetyCheck_Accessor_0* self, void* owner)
 {
-    self->field0 = owner;
+    self->m_owner = owner;
     hknpThreadSafetyCheck_acquireReadAccess(owner);
     return self;
 }
@@ -1157,7 +1157,7 @@ public:
     ConveyorBelt();
 
     void* vtable00;
-    uint64_t unk08;   // 08
+    uint64_t upNext;   // 08
     struct { uint64_t unk00; } spSurfVel;   // 10 hkRefPtr<hknpLinearSurfaceVelocity>
     uint8_t Target[0x8];   // 18 BSFixedString
     struct { __m128 unk00; } LinVelLS;   // 20 hkVector4f
@@ -1169,7 +1169,7 @@ public:
 
 BGSConveyorBelt::ConveyorBelt::ConveyorBelt()
 {
-    unk08 = 0;
+    upNext = 0;
     ((void**)this)[0] = BGSConveyorBelt_ConveyorBelt_vftable;
     spSurfVel.unk00 = 0;
     BSFixedString_ctor(&Target);
@@ -1259,8 +1259,8 @@ struct ConveyorBelt
 {
     void* m0; // +0x0
     InitActionI* m8; // +0x8
-    void* m10; // +0x10
-    unsigned char m18; // +0x18
+    void* spSurfVel; // +0x10
+    void* Target; // +0x18
 };
 
 struct InitActionI
@@ -1292,12 +1292,12 @@ static inline void HkRemoveReference(void* p)
 
 void BGSConveyorBelt_ConveyorBelt_dtor(ConveyorBelt* apArg1)
 {
-    BSFixedString_dtor(&apArg1->m18);
-    if (apArg1->m10 != 0)
+    BSFixedString_dtor(&apArg1->Target);
+    if (apArg1->spSurfVel != 0)
     {
-        HkRemoveReference(apArg1->m10);
+        HkRemoveReference(apArg1->spSurfVel);
     }
-    apArg1->m10 = 0;
+    apArg1->spSurfVel = 0;
     std::atomic_signal_fence(std::memory_order_seq_cst);
     (&apArg1->m0)[0] = InitActionI_vftable;
     if (apArg1->m8 != 0)
@@ -1312,15 +1312,15 @@ void BGSConveyorBelt_ConveyorBelt_dtor(ConveyorBelt* apArg1)
 namespace ns_bhkAutoWorldMark_dtor {
 extern "C" void hknpBSWorld_unmarkForRead(void*);
 extern "C" void hknpBSWorld_unmarkForWrite(void*);
-struct bhkAutoWorldMark { void* field0; uint32_t field8; };
+struct bhkAutoWorldMark { void* pWorld; uint32_t eMark; };
 void bhkAutoWorldMark_dtor(bhkAutoWorldMark* self)
 {
-    void* p = self->field0;
+    void* p = self->pWorld;
     if (p) {
-        if (self->field8 == 0) hknpBSWorld_unmarkForRead(p);
+        if (self->eMark == 0) hknpBSWorld_unmarkForRead(p);
         else hknpBSWorld_unmarkForWrite(p);
-        self->field0 = nullptr;
-        self->field8 = 2;
+        self->pWorld = nullptr;
+        self->eMark = 2;
     }
 }
 }   // namespace ns_bhkAutoWorldMark_dtor
@@ -1391,41 +1391,41 @@ void FreeAlignedAllocation(void* ptr)
 
 // @f4 0x1400587e0  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hknpLinearSurfaceVelocity_operator_assign {
-struct RefObj {
+struct hknpLinearSurfaceVelocity {
     void** vt;
-    volatile long ref;
+    volatile long m_memSizeAndRefCount;
 };
 
-struct Holder {
-    RefObj* ptr;
+struct hkRefPtr_hknpLinearSurfaceVelocity {
+    hknpLinearSurfaceVelocity* m_pntr;
 };
 
-void hkRefPtr_hknpLinearSurfaceVelocity_operator_assign(Holder* self, RefObj* e)
+void hkRefPtr_hknpLinearSurfaceVelocity_operator_assign(hkRefPtr_hknpLinearSurfaceVelocity* self, hknpLinearSurfaceVelocity* e)
 {
     if (e && *(uint16_t*)((char*)e + 0xa) != 0) {
         long old, nv;
         for (;;) {
-            old = e->ref;
+            old = e->m_memSizeAndRefCount;
             nv = (long)(((((uint32_t)old + 1u) ^ (uint32_t)old) & 0xffffu) ^ (uint32_t)old);
-            if (_InterlockedCompareExchange(&e->ref, nv, old) == old)
+            if (_InterlockedCompareExchange(&e->m_memSizeAndRefCount, nv, old) == old)
                 break;
         }
     }
-    RefObj* old = self->ptr;
+    hknpLinearSurfaceVelocity* old = self->m_pntr;
     if (old && *(uint16_t*)((char*)old + 0xa) != 0) {
         long o, nv;
         for (;;) {
-            o = old->ref;
+            o = old->m_memSizeAndRefCount;
             nv = (long)(((((uint32_t)o - 1u) ^ (uint32_t)o) & 0xffffu) ^ (uint32_t)o);
-            if (_InterlockedCompareExchange(&old->ref, nv, o) == o)
+            if (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, nv, o) == o)
                 break;
         }
         if ((uint16_t)nv == 0) {
             void** vt = old->vt;
-            ((void(*)(RefObj*))vt[3])(old);
+            ((void(*)(hknpLinearSurfaceVelocity*))vt[3])(old);
         }
     }
-    self->ptr = e;
+    self->m_pntr = e;
 }
 }   // namespace ns_hkRefPtr_hknpLinearSurfaceVelocity_operator_assign
 
@@ -1601,12 +1601,12 @@ class InitActionI
 public:
     virtual ~InitActionI()
     {
-        delete action;
+        delete upNext;
     }
 
     InitActionI* InitActionI_scalar_deleting_dtor(unsigned int a_flags);
 
-    OwnedAction* action;
+    OwnedAction* upNext;
 };
 
 InitActionI* InitActionI::InitActionI_scalar_deleting_dtor(unsigned int a_flags)
@@ -1712,36 +1712,36 @@ void* NiAVObject::GetLocalTransform() {
 // @f4 0x140058c40  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_InitActionI {
 // BSTScatterTableEntry<uint, IBSTCreator<InitActionI>*>: one slot of the hash table.
-struct UintIBSTCreatorInitActionIEntry {
-    uint32_t key;
-    void* value;
-    UintIBSTCreatorInitActionIEntry* next;
+struct BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr {
+    uint32_t Key;
+    void* Value;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* pNext;
 };
 
 // BSTScatterTableKernel for keys uint and values IBSTCreator<InitActionI>*: the counts of a hash table.
-struct UintIBSTCreatorInitActionIEntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    UintIBSTCreatorInitActionIEntry* BSTScatterTableKernel_GetNewEntry_InitActionI(UintIBSTCreatorInitActionIEntry* entries);
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* BSTScatterTableKernel_GetNewEntry_InitActionI(BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintIBSTCreatorInitActionIEntry* UintIBSTCreatorInitActionIEntryKernel::BSTScatterTableKernel_GetNewEntry_InitActionI(UintIBSTCreatorInitActionIEntry* apTable)
+BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_InitActionI(BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* apTable)
 {
-    UintIBSTCreatorInitActionIEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* presult = nullptr;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -1761,13 +1761,13 @@ uint32_t InitActionI::GetType() const
 
 // @f4 0x140058cd0  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_InitActionI {
-struct T58cd0 {
+struct BSTScatterTableKernel {
     char pad[4];
-    uint32_t count;
+    uint32_t uiSize;
 };
 
-void* BSTScatterTableKernel_HashToEntry_InitActionI(T58cd0* self, void* apTable, uint32_t auiHashValue) {
-    uint64_t idx = (uint64_t)(self->count - 1) & (uint64_t)auiHashValue;
+void* BSTScatterTableKernel_HashToEntry_InitActionI(BSTScatterTableKernel* self, void* apTable, uint32_t auiHashValue) {
+    uint64_t idx = (uint64_t)(self->uiSize - 1) & (uint64_t)auiHashValue;
     return (char*)apTable + idx * 24;
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_InitActionI
@@ -1776,18 +1776,18 @@ void* BSTScatterTableKernel_HashToEntry_InitActionI(T58cd0* self, void* apTable,
 struct ArrayObject
 {
     int32_t unk0;
-    int32_t count;
+    int32_t uiSize;
 };
 
 void BSTScatterTableKernel_InitializeTable_InitActionI(ArrayObject* obj, void** apTable)
 {
     if (!apTable)
         return;
-    if (obj->count == 0)
+    if (obj->uiSize == 0)
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int uisize = obj->count;
+    int uisize = obj->uiSize;
     while (uisize--)
     {
         *p = nullptr;
@@ -1888,21 +1888,21 @@ class NiAVObject {
 public:
     virtual void unk00();
     virtual void DeleteThis() throw();
-    volatile long m_refCount;  // 0x08
+    volatile long m_uiRefCount;  // 0x08
 };
 
 class BSFlattenedBoneRef {
 public:
-    BSFlattenedBoneRef() : spNode(0), unk08(-1) {}
+    BSFlattenedBoneRef() : spBaseObj(0), iBone(-1) {}
     ~BSFlattenedBoneRef() throw()
     {
-        NiAVObject* pObject = spNode;
-        if (pObject && _InterlockedDecrement(&pObject->m_refCount) == 0)
+        NiAVObject* pObject = spBaseObj;
+        if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
             pObject->DeleteThis();
     }
 
-    NiAVObject* spNode;  // 0x00
-    int unk08;                     // 0x08
+    NiAVObject* spBaseObj;  // 0x00
+    int iBone;                     // 0x08
 };
 
 class TESObjectREFR {
@@ -2055,7 +2055,7 @@ public:
     unsigned int BGSConveyorBelt_ConveyorBelt_OnDetach(TESObjectREFR& arReference);
     virtual void unk00();
     virtual void unk08();
-    void* unk08_pad;                       // 0x08
+    void* upNext;                       // 0x08
     void* spSurfVel;                       // 0x10
     BSFixedString Target;        // 0x18
     __m128 LinVelLS;                       // 0x20
@@ -2064,11 +2064,11 @@ public:
 };
 
 struct CollisionFunctor {
-    ConveyorBelt* pBelt;
+    ConveyorBelt* __this;
     unsigned int* pResult;
 
     CollisionFunctor(ConveyorBelt* apBelt, unsigned int* apResult)
-        : pBelt(apBelt), pResult(apResult) {}
+        : __this(apBelt), pResult(apResult) {}
     void operator()(NiAVObject* apObject) const;
 };
 
@@ -2087,7 +2087,7 @@ unsigned int ConveyorBelt::BGSConveyorBelt_ConveyorBelt_OnDetach(TESObjectREFR& 
             if (BSFlattenedBoneTree_GetBoneByName(pRoot, Target, refData))
             {
                 CollisionFunctor functor(this, &res);
-                BSVisit_TraverseScenegraphNPCollision_lambda_9ecf11c3(refData.spNode, functor);
+                BSVisit_TraverseScenegraphNPCollision_lambda_9ecf11c3(refData.spBaseObj, functor);
             }
             else
             {
@@ -2164,30 +2164,30 @@ void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t key, uint32_t seed);
 
 
 // Scatter table with a fixed inline buffer of 16 entries.
-struct FixedScatterTable {
+struct BSTScatterTableBase {
     uint32_t unk00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    ScatterEntry* sentinel;
-    ScatterEntry storage[16];
-    ScatterEntry* entries;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
+    ScatterEntry Buffer[16];
+    ScatterEntry* pTable;
 
     bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt_2(ScatterEntry* table, uint32_t hash, const ScatterEntry& entry);
     void BSTScatterTableBase_Rehash_InitActionI();
 };
 
 // Rebuilds the table in its buffer at the next capacity and re-inserts the old entries.
-void FixedScatterTable::BSTScatterTableBase_Rehash_InitActionI()
+void BSTScatterTableBase::BSTScatterTableBase_Rehash_InitActionI()
 {
-    uint32_t oldCapacity = capacity;
-    ScatterEntry* oldEntries = entries;
+    uint32_t oldCapacity = uiSize;
+    ScatterEntry* oldEntries = pTable;
     uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 16;
-    ScatterEntry* newEntries = storage;
-    capacity = newCapacity;
-    free = newCapacity;
-    entries = newEntries;
-    good = newCapacity;
+    ScatterEntry* newEntries = Buffer;
+    uiSize = newCapacity;
+    uiFree = newCapacity;
+    pTable = newEntries;
+    uiLastFree = newCapacity;
     if (newEntries) {
         ScatterEntry* entry = newEntries;
         uint32_t remaining = newCapacity;
@@ -2205,7 +2205,7 @@ void FixedScatterTable::BSTScatterTableBase_Rehash_InitActionI()
             if (entry->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt_2(entries, hash, *entry);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt_2(pTable, hash, *entry);
             }
             ++entry;
         }
@@ -2319,34 +2319,34 @@ void BGSConveyorBelt::ConveyorBelt::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer
 // @f4 0x140059330  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt_2 {
 
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_InitActionI(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_InitActionI(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_InitActionI(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -2358,7 +2358,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_B
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -2376,7 +2376,7 @@ namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreato
 struct RawMessageHandlerElem;
 struct BSTScatterTableEntry;
 
-class LocalBSTScatterTableBase;
+class BSTScatterTableBase;
 
 // BSCRC32::GenerateCRC
 extern void BSCRC32_GenerateCRC_2(uint32_t& result, uint32_t value, uint32_t seed);
@@ -2389,22 +2389,22 @@ inline uint32_t CalculateHash(const uint32_t& aKey)
 }
 
 // BSTScatterTableKernel::SetAt, BSTScatterTableBase::Rehash
-extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(LocalBSTScatterTableBase* self, BSTScatterTableEntry* entries, uint32_t hash, const uint32_t& key, RawMessageHandlerElem* const& value, NoOpPreviousValueFunctor& functor);
-extern void BSTScatterTableBase_Rehash_InitActionI(LocalBSTScatterTableBase* self);
+extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(BSTScatterTableBase* self, BSTScatterTableEntry* entries, uint32_t hash, const uint32_t& key, RawMessageHandlerElem* const& value, NoOpPreviousValueFunctor& functor);
+extern void BSTScatterTableBase_Rehash_InitActionI(BSTScatterTableBase* self);
 
-class LocalBSTScatterTableBase {
+class BSTScatterTableBase {
 public:
     void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSConveyorBelt_2(const uint32_t& aKey, RawMessageHandlerElem* const& aValue);
 
     char pad000[0x198];
-    BSTScatterTableEntry* entries;
+    BSTScatterTableEntry* pTable;
 };
 
-void LocalBSTScatterTableBase::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSConveyorBelt_2(const uint32_t& aKey, RawMessageHandlerElem* const& aValue)
+void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSConveyorBelt_2(const uint32_t& aKey, RawMessageHandlerElem* const& aValue)
 {
     const uint32_t hash = CalculateHash(aKey);
     NoOpPreviousValueFunctor functor;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(this, entries, hash, aKey, aValue, functor)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(this, pTable, hash, aKey, aValue, functor)) {
         BSTScatterTableBase_Rehash_InitActionI(this);
     }
 }
@@ -2420,10 +2420,10 @@ struct NiRefObject
     long m_uiRefCount;
 };
 
-struct SmartPointer
+struct BSFlattenedBoneRef
 {
-    NiRefObject* ptr;
-    int unk08;
+    NiRefObject* spBaseObj;
+    int iBone;
 };
 
 struct TESObjectREFR
@@ -2583,7 +2583,7 @@ struct ConveyorBelt
     void SetOn(TESObjectREFR* source, bool value);
 };
 
-bool BSFlattenedBoneTree_GetBoneByName(void* object, void* out, SmartPointer* result);
+bool BSFlattenedBoneTree_GetBoneByName(void* object, void* out, BSFlattenedBoneRef* result);
 void BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(NiRefObject* handle, ConveyorBelt** arg);
 
 void ConveyorBelt::SetOn(TESObjectREFR* arReference, bool aOn)
@@ -2600,17 +2600,17 @@ void ConveyorBelt::SetOn(TESObjectREFR* arReference, bool aOn)
     if (p3d == 0)
         return;
 
-    SmartPointer refData;
-    refData.ptr = 0;
-    refData.unk08 = -1;
+    BSFlattenedBoneRef refData;
+    refData.spBaseObj = 0;
+    refData.iBone = -1;
 
     if (BSFlattenedBoneTree_GetBoneByName(p3d, &Target, &refData))
     {
         ConveyorBelt* arg = this;
-        BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(refData.ptr, &arg);
+        BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(refData.spBaseObj, &arg);
     }
 
-    NiRefObject* handle = refData.ptr;
+    NiRefObject* handle = refData.spBaseObj;
     if (handle != 0)
     {
         if (_InterlockedDecrement(&handle->m_uiRefCount) == 0)
@@ -2637,7 +2637,7 @@ struct hknpMaterial
 };
 
 // hknpMaterialId
-struct LocalHknpMaterialId
+struct hknpMaterialId
 {
     unsigned short m_value;
 };
@@ -2664,10 +2664,10 @@ struct hknpMaterialLibrary
     char pad00[0x28];
     LocalHknpMaterial* m_entries_m_elements_m_data;                  // 0x28
 
-    LocalHknpMaterial& getEntry(LocalHknpMaterialId id) { return m_entries_m_elements_m_data[id.m_value]; }
+    LocalHknpMaterial& getEntry(hknpMaterialId id) { return m_entries_m_elements_m_data[id.m_value]; }
 
     // updateEntry
-    void hknpMaterialLibrary_updateEntry(LocalHknpMaterialId id, const LocalHknpMaterial& material) throw();
+    void hknpMaterialLibrary_updateEntry(hknpMaterialId id, const LocalHknpMaterial& material) throw();
 };
 
 // hknpThreadSafetyCheck
@@ -2691,16 +2691,16 @@ struct LocalHknpBodyId
 };
 
 // hknpCollisionFlags
-struct LocalHknpCollisionFlags
+struct hknpCollisionFlags
 {
-    unsigned int m_value;
+    unsigned int m_storage;
 };
 
 // hknpBody
-struct LocalHknpBody
+struct hknpBody
 {
     char pad00[0x70];
-    LocalHknpMaterialId m_materialId;              // 0x70
+    hknpMaterialId m_materialId;              // 0x70
 };
 
 // scoped read access
@@ -2744,16 +2744,16 @@ struct hknpBSWorld
     }
 
     // enableBodyFlags
-    void hknpWorld_enableBodyFlags(LocalHknpBodyId id, LocalHknpCollisionFlags flags, LocalRebuildCachesMode mode) throw();
+    void hknpWorld_enableBodyFlags(LocalHknpBodyId id, hknpCollisionFlags flags, LocalRebuildCachesMode mode) throw();
     // disableBodyFlags
-    void hknpWorld_disableBodyFlags(LocalHknpBodyId id, LocalHknpCollisionFlags flags, LocalRebuildCachesMode mode) throw();
+    void hknpWorld_disableBodyFlags(LocalHknpBodyId id, hknpCollisionFlags flags, LocalRebuildCachesMode mode) throw();
 };
 
 // bhkNPCollisionObject
 struct bhkNPCollisionObject
 {
     // GetBody
-    const LocalHknpBody* bhkNPCollisionObject_GetBody() const throw();
+    const hknpBody* bhkNPCollisionObject_GetBody() const throw();
     // GetBodyId
     LocalHknpBodyId bhkNPCollisionObject_GetBodyId() const throw();
 };
@@ -2767,12 +2767,12 @@ struct ConveyorBelt
 
 void ConveyorBelt::BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(hknpBSWorld& arWorld, const bhkNPCollisionObject& arColObj, hknpSurfaceVelocity* apSurfaceVel)
 {
-    LocalHknpMaterialId id = arColObj.bhkNPCollisionObject_GetBody()->m_materialId;
+    hknpMaterialId id = arColObj.bhkNPCollisionObject_GetBody()->m_materialId;
     LocalHknpMaterial material(arWorld.getMaterialLibrary()->getEntry(id));
     material.m_surfaceVelocity = apSurfaceVel;
     arWorld.accessMaterialLibrary()->hknpMaterialLibrary_updateEntry(id, material);
-    LocalHknpCollisionFlags flags;
-    flags.m_value = 0x2000000;
+    hknpCollisionFlags flags;
+    flags.m_storage = 0x2000000;
     if (apSurfaceVel)
         arWorld.hknpWorld_enableBodyFlags(arColObj.bhkNPCollisionObject_GetBodyId(), flags, REBUILD_BROAD_PHASE_CACHES);
     else
@@ -2785,21 +2785,21 @@ namespace ns_bhkAutoWorldMark_UnmarkWorld {
 extern "C" void hknpBSWorld_unmarkForRead(void*);
 extern "C" void hknpBSWorld_unmarkForWrite(void*);
 
-    struct bhkAutoWorldMark { void* f0; int f8;
+    struct bhkAutoWorldMark { void* pWorld; int eMark;
     void UnmarkWorld();
 };
 
 void bhkAutoWorldMark::UnmarkWorld()
 {
-    void* p = f0;
+    void* p = pWorld;
     if (!p)
         return;
-    if (f8 == 0)
+    if (eMark == 0)
         hknpBSWorld_unmarkForRead(p);
     else
         hknpBSWorld_unmarkForWrite(p);
-    f0 = 0;
-    f8 = 2;
+    pWorld = 0;
+    eMark = 2;
 }
 }   // namespace ns_bhkAutoWorldMark_UnmarkWorld
 
@@ -2917,17 +2917,17 @@ uint64_t hknpWorld_getMaterialLibrary(int64_t self)
 // @f4 0x140059890  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hknpLinearSurfaceVelocity_setAndDontIncrementRefCount {
 struct LocalVT { char pad[0x18]; void (*dtor)(void*); };
-struct hknpLinearSurfaceVelocity { LocalVT* vt; uint32_t ref; };
+struct hknpLinearSurfaceVelocity { LocalVT* vt; uint32_t m_memSizeAndRefCount; };
 
 void hkRefPtr_hknpLinearSurfaceVelocity_setAndDontIncrementRefCount(hknpLinearSurfaceVelocity** self, hknpLinearSurfaceVelocity* e)
 {
     hknpLinearSurfaceVelocity* old = *self;
-    if (old && old != e && (uint16_t)(old->ref >> 16) != 0) {
+    if (old && old != e && (uint16_t)(old->m_memSizeAndRefCount >> 16) != 0) {
         uint32_t o, n;
         do {
-            o = old->ref;
+            o = old->m_memSizeAndRefCount;
             n = (o & 0xffff0000u) | ((o - 1) & 0xffffu);
-        } while (_InterlockedCompareExchange((long*)&old->ref, n, o) != o);
+        } while (_InterlockedCompareExchange((long*)&old->m_memSizeAndRefCount, n, o) != o);
         if ((uint16_t)n == 0)
             old->vt->dtor(old);
     }
@@ -3012,14 +3012,14 @@ void init_bhkConvert_fBS2HkScaleSC_BGSConveyorBelt()
 
 // @f4 0x1429a2b20  shared/havok/BGSConveyorBelt.cpp:416
 namespace ns_init_BGSConveyorBelt_registerConveyorBelt {
-struct BSTScatterTable {
+struct BSTScatterTableBase {
     uint8_t pad[0x198];
-    void* entries;
+    void* pTable;
 };
 
 struct LocalBSTFactoryManager {
     uint64_t pad;
-    BSTScatterTable table;
+    BSTScatterTableBase table;
 };
 
 extern "C" {
@@ -3030,19 +3030,19 @@ extern "C" {
     int atexit(void (*func)(void));
     LocalBSTFactoryManager& BSTSingletonImplicit_QInstance_InitActionI();
     void BSCRC32_GenerateCRC_2(uint32_t& outHash, uint32_t key, uint32_t seed);
-    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(BSTScatterTable* tbl, void* entries, uint32_t hash, const uint32_t& key, void* const& val, NoOpPreviousValueFunctor& functor);
-    void BSTScatterTableBase_Rehash_InitActionI(BSTScatterTable* tbl);
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(BSTScatterTableBase* tbl, void* entries, uint32_t hash, const uint32_t& key, void* const& val, NoOpPreviousValueFunctor& functor);
+    void BSTScatterTableBase_Rehash_InitActionI(BSTScatterTableBase* tbl);
 }
 
-static inline void InsertEntry(BSTScatterTable* table, uint32_t keyVal, const uint32_t& keyRef, void* const& value) {
+static inline void InsertEntry(BSTScatterTableBase* table, uint32_t keyVal, const uint32_t& keyRef, void* const& value) {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(hash, keyVal, 0);
     uint32_t hh = hash;
     NoOpPreviousValueFunctor functor;
-    if (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(table, table->entries, hh, keyRef, value, functor)) {
+    if (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(table, table->pTable, hh, keyRef, value, functor)) {
         do {
             BSTScatterTableBase_Rehash_InitActionI(table);
-        } while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(table, table->entries, hh, keyRef, value, functor));
+        } while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(table, table->pTable, hh, keyRef, value, functor));
     }
 }
 

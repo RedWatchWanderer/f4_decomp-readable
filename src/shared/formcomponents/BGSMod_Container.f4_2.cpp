@@ -14,12 +14,12 @@ extern uint32_t iLootJoyEpicCollectionLevelsAllowedBelow_uValue_str;
 // The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
 class BSScrapArrayAllocator {
 public:
-    BSScrapArrayAllocator() : pAllocator(nullptr), data(nullptr), capacity(0) {}
+    BSScrapArrayAllocator() : pScrapHeap(nullptr), pBuffer(nullptr), uiAllocSize(0) {}
     void Deallocate();
 
-    ScrapHeap* pAllocator;
-    void* data;
-    uint32_t capacity;
+    ScrapHeap* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
@@ -66,14 +66,14 @@ public:
     }
     ~Unknown_Array()
     {
-        if (allocator.data) {
+        if (allocator.pBuffer) {
             allocator.Deallocate();
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    const uint32_t* Data() const { return static_cast<const uint32_t*>(allocator.data); }
+    const uint32_t* Data() const { return static_cast<const uint32_t*>(allocator.pBuffer); }
     const uint32_t& operator[](uint32_t auiIndex) const { return Data()[auiIndex]; }
 
     Unknown_Iterator begin() const
@@ -124,18 +124,18 @@ struct Unknown_Lambda {
     // Picks one index of arArray at random, from the highest-level ones when epic picks are preferred.
     uint32_t BGSMod_Container_lambda_bb911f9f_operator_call(const Unknown_Array& arArray) const;
 
-    const Unknown_Settings& settings;
-    const Unknown_Table& table;
+    const Unknown_Settings& arFilter;
+    const Unknown_Table& pmoddata;
 };
 
 // src: PC_PDB_2019 0x14004c2f0 (a lambda's operator())
 uint32_t Unknown_Lambda::BGSMod_Container_lambda_bb911f9f_operator_call(const Unknown_Array& arArray) const
 {
     uint32_t result = 0xffffffff;
-    if (settings.bPreferEpic) {
+    if (arFilter.bPreferEpic) {
         uint32_t maxLevel = 0;
         for (auto& index : arArray) {
-            uint32_t level = table.pEntries[index].ucLevel;
+            uint32_t level = pmoddata.pEntries[index].ucLevel;
             if (maxLevel <= level) {
                 maxLevel = level;
             }
@@ -145,14 +145,14 @@ uint32_t Unknown_Lambda::BGSMod_Container_lambda_bb911f9f_operator_call(const Un
             Unknown_Array epicA(arArray.base.size);
             for (auto& index : arArray) {
                 uint32_t item = index;
-                if (table.pEntries[item].ucLevel >= minLevel) {
+                if (pmoddata.pEntries[item].ucLevel >= minLevel) {
                     Unknown_Functor functor;
                     functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                     functor.allocator = &epicA.allocator;
-                    uint32_t added = epicA.base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), epicA.allocator.capacity, sizeof(uint32_t));
+                    uint32_t added = epicA.base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), epicA.allocator.uiAllocSize, sizeof(uint32_t));
                     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
                     if (added != 0xffffffff) {
-                        uint32_t* slot = static_cast<uint32_t*>(epicA.allocator.data) + added;
+                        uint32_t* slot = static_cast<uint32_t*>(epicA.allocator.pBuffer) + added;
                         if (slot) {
                             *slot = item;
                         }

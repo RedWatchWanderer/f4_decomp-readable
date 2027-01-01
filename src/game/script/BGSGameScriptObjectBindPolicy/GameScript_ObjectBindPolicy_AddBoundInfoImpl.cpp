@@ -68,10 +68,10 @@ namespace BSScript
 struct ScatterEntry
 {
     // A set keeps the key only: the value that goes with it is dropped
-    ScatterEntry(ScatterEntry* apNext, const unsigned __int64& arKey, const unsigned __int64&) : key(arKey), next(apNext) {}
+    ScatterEntry(ScatterEntry* apNext, const unsigned __int64& arKey, const unsigned __int64&) : Item(arKey), pNext(apNext) {}
 
-    unsigned __int64 key;
-    ScatterEntry* next;
+    unsigned __int64 Item;
+    ScatterEntry* pNext;
 };
 
 // The kernel's SetAt hands the value an entry held back to this functor; a set has none to hand back
@@ -99,7 +99,7 @@ struct ScatterTableBase
             {
                 aruiFreeCursor = (aruiFreeCursor - 1) & (auiCapacity - 1);
                 ScatterEntry* pCandidate = &apEntries[aruiFreeCursor];
-                if (!pCandidate->next)
+                if (!pCandidate->pNext)
                     pFree = pCandidate;
             } while (!pFree);
             --aruiFreeCount;
@@ -118,7 +118,7 @@ struct ScatterTableBase
             return false;
 
         ScatterEntry* pBucket = &apEntries[auiHash & (uiCapacity - 1)];
-        if (!pBucket->next)
+        if (!pBucket->pNext)
         {
             ConstructEntry(pBucket, pSentinel, arKey, arValue);
             --uiFreeCount;
@@ -128,33 +128,33 @@ struct ScatterTableBase
         ScatterEntry* pEntry = pBucket;
         do
         {
-            if (pEntry->key == arKey)
+            if (pEntry->Item == arKey)
             {
                 // a set stores no value: the previous one is handed back and dropped
-                aPreviousValueFunctor(pEntry->key);
+                aPreviousValueFunctor(pEntry->Item);
                 return true;
             }
-            pEntry = pEntry->next;
+            pEntry = pEntry->pNext;
         } while (pEntry != pSentinel);
 
         ScatterEntry* pFree = GetNewEntry(apEntries, uiFreeCount, uiFreeCursor, uiCapacity);
         if (!pFree)
             return false;
 
-        const unsigned int uiHomeHash = BSCRC32::CRC(pBucket->key);
+        const unsigned int uiHomeHash = BSCRC32::CRC(pBucket->Item);
         ScatterEntry* pHome = &apEntries[uiHomeHash & (uiCapacity - 1)];
         if (pBucket == pHome)
         {
-            ConstructEntry(pFree, pBucket->next, arKey, arValue);
-            pBucket->next = pFree;
+            ConstructEntry(pFree, pBucket->pNext, arKey, arValue);
+            pBucket->pNext = pFree;
         }
         else
         {
             ScatterEntry* pPrevious = pHome;
-            while (pPrevious->next != pBucket)
-                pPrevious = pPrevious->next;
+            while (pPrevious->pNext != pBucket)
+                pPrevious = pPrevious->pNext;
             memcpy(pFree, pBucket, sizeof(ScatterEntry));
-            pPrevious->next = pFree;
+            pPrevious->pNext = pFree;
             ConstructEntry(pBucket, pSentinel, arKey, arValue);
         }
         return true;
@@ -192,14 +192,14 @@ struct ScatterSet
         if (pEntry)
         {
             pEntry = &pEntry[uiHash & (table.uiCapacity - 1)];
-            while (pEntry->next)
+            while (pEntry->pNext)
             {
-                if (pEntry->key == arKey)
+                if (pEntry->Item == arKey)
                 {
                     pFound = pEntry;
                     break;
                 }
-                pEntry = pEntry->next;
+                pEntry = pEntry->pNext;
                 if (!pEntry || pEntry == table.pSentinel)
                     break;
             }

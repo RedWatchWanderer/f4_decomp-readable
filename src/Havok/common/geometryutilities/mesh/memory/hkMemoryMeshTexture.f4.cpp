@@ -18,41 +18,41 @@ public:
 };
 
 
-struct hkArray_unsigned_char_hkContainerHeapAllocator
+struct hkArray_unsigned_char
 {
-    hkArray_unsigned_char_hkContainerHeapAllocator() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_unsigned_char() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
-struct hkEnum_enum_hkMeshTexture_Format_signed_char
+struct hkEnum_hkMeshTexture_Format_signed_char
 {
-    hkEnum_enum_hkMeshTexture_Format_signed_char() : unk00(0) {}
+    hkEnum_hkMeshTexture_Format_signed_char() : m_storage(0) {}
 
-    uint8_t unk00;   // 00
+    uint8_t m_storage;   // 00
 };
 
 struct hkBool
 {
-    hkBool() : unk00(0) {}
+    hkBool() : m_bool(0) {}
 
-    uint8_t unk00;   // 00
+    uint8_t m_bool;   // 00
 };
 
-struct hkEnum_enum_hkMeshTexture_FilterMode_signed_char
+struct hkEnum_hkMeshTexture_FilterMode_signed_char
 {
-    hkEnum_enum_hkMeshTexture_FilterMode_signed_char() : unk00((uint8_t)0x2) {}
+    hkEnum_hkMeshTexture_FilterMode_signed_char() : m_storage((uint8_t)0x2) {}
 
-    uint8_t unk00;   // 00
+    uint8_t m_storage;   // 00
 };
 
-struct hkEnum_enum_hkMeshTexture_TextureUsageType_signe_e0b6
+struct hkEnum_hkMeshTexture_TextureUsageType_signed_char
 {
-    hkEnum_enum_hkMeshTexture_TextureUsageType_signe_e0b6() : unk00(0) {}
+    hkEnum_hkMeshTexture_TextureUsageType_signed_char() : m_storage(0) {}
 
-    uint8_t unk00;   // 00
+    uint8_t m_storage;   // 00
 };
 
 class hkMemoryMeshTexture : public hkMeshTexture
@@ -61,11 +61,11 @@ public:
     hkMemoryMeshTexture();
 
     hkStringPtr m_filename;   // 10
-    hkArray_unsigned_char_hkContainerHeapAllocator m_data;   // 18 hkArray<unsigned char,hkContainerHeapAllocator>
-    hkEnum_enum_hkMeshTexture_Format_signed_char m_format;   // 28 hkEnum<enum hkMeshTexture::Format,signed char>
+    hkArray_unsigned_char m_data;   // 18 hkArray<unsigned char,hkContainerHeapAllocator>
+    hkEnum_hkMeshTexture_Format_signed_char m_format;   // 28 hkEnum<enum hkMeshTexture::Format,signed char>
     hkBool m_hasMipMaps;   // 29 hkBool
-    hkEnum_enum_hkMeshTexture_FilterMode_signed_char m_filterMode;   // 2A hkEnum<enum hkMeshTexture::FilterMode,signed char>
-    hkEnum_enum_hkMeshTexture_TextureUsageType_signe_e0b6 m_usageHint;   // 2B hkEnum<enum hkMeshTexture::TextureUsageType,signed char>
+    hkEnum_hkMeshTexture_FilterMode_signed_char m_filterMode;   // 2A hkEnum<enum hkMeshTexture::FilterMode,signed char>
+    hkEnum_hkMeshTexture_TextureUsageType_signed_char m_usageHint;   // 2B hkEnum<enum hkMeshTexture::TextureUsageType,signed char>
     int m_textureCoordChannel;   // 2C
 };
 

@@ -28,12 +28,12 @@ struct __declspec(align(16)) NiPoint4 {
   }
 };
 struct NiMatrix3 {
-  NiPoint4 row[3];
+  NiPoint4 m_pEntry[3];
 };
 struct NiTransform {
-  NiMatrix3 rotate;
-  NiPoint3 translate;
-  float scale;
+  NiMatrix3 m_Rotate;
+  NiPoint3 m_Translate;
+  float m_fScale;
 };
 class NiNode;
 struct NiRefObject;
@@ -67,21 +67,21 @@ public:
   void AttachChild(NiNode *child, bool firstAvailable) {
     methods->attachChild(this, child, firstAvailable);
   }
-  const char *name;
-  NiTimeController* controller;
-  NiExtraDataContainer* extraData;
-  NiNode *parent;
-  NiTransform local, world;
-  NiBound worldBound;
-  NiTransform previousWorld;
-  NiCollisionObject* collisionObject;
-  unsigned __int64 flags;
-  void *userData;
-  float fadeAmount;
+  const char *m_kName;
+  NiTimeController* m_spControllers;
+  NiExtraDataContainer* pExtra;
+  NiNode *m_pkParent;
+  NiTransform m_kLocal, m_kWorld;
+  NiBound m_kWorldBound;
+  NiTransform m_kPreviousWorld;
+  NiCollisionObject* m_spCollisionObject;
+  unsigned __int64 m_uFlags;
+  void *uiUserData;
+  float fFadeAmount;
   unsigned meshLOD;
-  ChildArray children;
-  long dirtyState;
-  float meshLODFadeAmount;
+  ChildArray m_kChildren;
+  long DirtyState;
+  float fMeshLODFadeAmount;
 };
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -141,7 +141,7 @@ NiNode *BSFlattenedBoneTree::GetOrCreateBoneNode(int aiBone, bool &arDefer) {
       pNode = NiNode_ctor(storage, 0);
     if (arDefer) {
       rBone.bDeferredAttach = true;
-      flags |= 1ULL << 50;
+      m_uFlags |= 1ULL << 50;
       arDefer = false;
     } else {
       pParent->AttachChild(pNode, true);
@@ -149,12 +149,12 @@ NiNode *BSFlattenedBoneTree::GetOrCreateBoneNode(int aiBone, bool &arDefer) {
     rBone.spGBNode = pNode;
     ++iExpandedBoneCount;
     NiObjectNET_SetName(pNode, static_cast<BSFixedString &&>(rBone.Name));
-    pNode->local.rotate = rBone.Local.rotate;
-    pNode->local.translate = rBone.Local.translate;
-    pNode->local.scale = fabsf(rBone.Local.scale);
-    pNode->world = rBone.World;
-    if (parent) {
-      NiExtraData *pData = NiObjectNET_GetExtraData(parent, BSBoneMap_TagS);
+    pNode->m_kLocal.m_Rotate = rBone.Local.m_Rotate;
+    pNode->m_kLocal.m_Translate = rBone.Local.m_Translate;
+    pNode->m_kLocal.m_fScale = fabsf(rBone.Local.m_fScale);
+    pNode->m_kWorld = rBone.World;
+    if (m_pkParent) {
+      NiExtraData *pData = NiObjectNET_GetExtraData(m_pkParent, BSBoneMap_TagS);
       if (pData)
         BSBoneMap_AddBone(pData, pNode);
     }

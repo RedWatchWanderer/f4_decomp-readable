@@ -35,11 +35,11 @@ struct CloneNodesVisitor
 {
     BSContainer::ForEachResult BSDismember_lambda_cca81bb2_operator_call(NiAVObject* apObject);
 
-    BSDismember::CloneBoneFunctor* pFunctor;
-    const bool* pbFirst;
-    const bool* pbSecond;
-    const bool* pbThird;
-    BSTArray<NiNode*, BSScrapArrayAllocator>* pClones;
+    BSDismember::CloneBoneFunctor* __this;
+    const bool* bcloneNeeded;
+    const bool* abParentNeedsClone;
+    const bool* bcollisionNeeded;
+    BSTArray<NiNode*, BSScrapArrayAllocator>* childCloneA;
 };
 
 // src: reasoned from the code (a visitor of BSDismember::CloneBoneFunctor)
@@ -48,10 +48,10 @@ BSContainer::ForEachResult CloneNodesVisitor::BSDismember_lambda_cca81bb2_operat
     NiNode* pNode = apChild->IsNode();
     if (pNode)
     {
-        NiNode* pClone = pFunctor->DoClone(pNode, *pbFirst | *pbSecond, *pbThird);
+        NiNode* pClone = __this->DoClone(pNode, *bcloneNeeded | *abParentNeedsClone, *bcollisionNeeded);
         if (pClone)
         {
-            BSTArray<NiNode*, BSScrapArrayAllocator>& rClones = *pClones;
+            BSTArray<NiNode*, BSScrapArrayAllocator>& rClones = *childCloneA;
             const uint32_t uiCapacity = rClones.capacity;
             BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kAllocFunctor(&rClones);
             const uint32_t uiIndex = rClones.AddUninitialized(kAllocFunctor, uiCapacity, sizeof(NiNode*));

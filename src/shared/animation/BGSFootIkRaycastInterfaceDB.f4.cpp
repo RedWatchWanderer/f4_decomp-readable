@@ -25,7 +25,7 @@ extern BSSpinLock CachedCharacterMapLockS;
 template <class F>
 struct VisithkbGraphFunctor
 {
-    F* pFunctor;
+    F* rFunctor;
 };
 
 class BSAnimationGraphManager;
@@ -33,11 +33,11 @@ class BSAnimationGraphManager;
 // The query functor (anonymous namespace in the original): where to cache and the flags to fill.
 struct QueryFootIKGraphVarFunctor
 {
-    void* pCharacterCastMap;      // 00 BGSFootIkRaycastInterfaceDB::CharacterCastM
-    void* pCachedRaycastArray;    // 08 BGSFootIkRaycastInterfaceDB::CachedRaycastA
-    bool* pbSync;                 // 10
-    bool* pbCastResults;          // 18
-    bool* pbFootIKEnable;         // 20
+    void* rCharacterCastM;      // 00 BGSFootIkRaycastInterfaceDB::CharacterCastM
+    void* rCachedRaycastA;    // 08 BGSFootIkRaycastInterfaceDB::CachedRaycastA
+    bool* rbSync;                 // 10
+    bool* rbCastResults;          // 18
+    bool* rbFootIKEnable;         // 20
 };
 
 // src: PC_PDB_2019 (BSAnimationGraphManager, reduced)
@@ -385,10 +385,10 @@ namespace
     class hknpBSFootIKCollector : public hknpClosestHitCollector
     {
     public:
-        hknpBSFootIKCollector(bhkWorld* apWorld) : pWorld(apWorld) {}
+        hknpBSFootIKCollector(bhkWorld* apWorld) : rWorld(apWorld) {}
         virtual void addHit(const hknpCollisionResult& hit);
 
-        bhkWorld* pWorld;
+        bhkWorld* rWorld;
     };
 }
 
@@ -775,10 +775,10 @@ class TESRace
 {
 public:
     // Whether the race's collision ignores its own actor (flag 17; name assumed).
-    bool GetIgnoreSelfCollision() const { return (uiFlags >> 17) & 1; }
+    bool GetIgnoreSelfCollision() const { return (Data_iFlags >> 17) & 1; }
 
     char cData000[0x1a0];
-    unsigned int uiFlags;   // 0x1a0
+    unsigned int Data_iFlags;   // 0x1a0
 };
 
 // src: PC_PDB_2019 (Actor: its race at 0x418)
@@ -810,10 +810,10 @@ public:
     void ExtractCastInfo(BSPointerHandle<TESObjectREFR> ahRefr);
 
     char cData00[0x08];
-    BSPointerHandle<TESObjectREFR> hRef;   // 0x08
+    BSPointerHandle<TESObjectREFR> hRefr;   // 0x08
     void* pWorld;                          // 0x10
-    unsigned int uiCollisionGroup;         // 0x18
-    bool bIgnoreRef;                       // 0x1c (name assumed)
+    unsigned int uiGroup;         // 0x18
+    bool bUseWorldRaycast;                       // 0x1c (name assumed)
 };
 
 // Takes the reference's physics world and collision group for the cast (from its character controller or its 3D).
@@ -822,23 +822,23 @@ void CachedRaycastData::ExtractCastInfo(BSPointerHandle<TESObjectREFR> ahRefr)
 {
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRefr, spref);
-    bIgnoreRef = true;
-    hRef = BSUntypedPointerHandle_21_5_hNull;
+    bUseWorldRaycast = true;
+    hRefr = BSUntypedPointerHandle_21_5_hNull;
     pWorld = 0;
-    uiCollisionGroup = 0;
+    uiGroup = 0;
     if (spref)
     {
         Actor* pActor = spref->cFormType == FORM_TYPE_ACHR ? static_cast<Actor*>(spref.m_pObject) : 0;
         bhkCharacterController* pController;
         if (pActor && (pController = pActor->GetCharController()) != 0)
         {
-            bIgnoreRef = pActor->pRace && pActor->pRace->GetIgnoreSelfCollision();
-            uiCollisionGroup = pController->bhkNPCollisionObject_GetCollisionFilterInfo().GetSystemGroup();
+            bUseWorldRaycast = pActor->pRace && pActor->pRace->GetIgnoreSelfCollision();
+            uiGroup = pController->bhkNPCollisionObject_GetCollisionFilterInfo().GetSystemGroup();
             pWorld = pController->GetWorldImpl();
         }
         else
         {
-            bIgnoreRef = true;
+            bUseWorldRaycast = true;
             NiAVObject* p3d = spref->Get3D(false);
             if (p3d)
             {
@@ -847,24 +847,24 @@ void CachedRaycastData::ExtractCastInfo(BSPointerHandle<TESObjectREFR> ahRefr)
                 {
                     layout::hknpBSWorld* pSystem = bhkNPCollisionObject_GetWorld(pCollisionObject);
                     pWorld = pSystem ? pSystem->m_userData : 0;
-                    uiCollisionGroup = pCollisionObject->GetCollisionFilterInfo().GetSystemGroup();
+                    uiGroup = pCollisionObject->GetCollisionFilterInfo().GetSystemGroup();
                 }
             }
         }
     }
-    hRef = ahRefr;
+    hRefr = ahRefr;
 }
 }   // namespace ns_CachedRaycastData_ExtractCastInfo
 
 // @f4 0x140808dc0  bscore/BSTScatterTable.h:438
-struct ValT { uint32_t a; int32_t b; ValT(const ValT& o) : a(o.a), b(o.b) {} ValT& operator=(const ValT& o) { if (&o != this) { a = o.a; b = o.b; } return *this; } };
+struct ValT { uint32_t First; int32_t Second; ValT(const ValT& o) : First(o.First), Second(o.Second) {} ValT& operator=(const ValT& o) { if (&o != this) { First = o.First; Second = o.Second; } return *this; } };
 
 struct ScatterEntry {
-    uint64_t key;
-    ValT value;
-    ScatterEntry* next;
+    uint64_t Key;
+    ValT Value;
+    ScatterEntry* pNext;
     ScatterEntry(const uint64_t& newKey, const ValT& newValue, ScatterEntry* nextEntry)
-        : key(newKey), value(newValue), next(nextEntry) {}
+        : Key(newKey), Value(newValue), pNext(nextEntry) {}
 };
 
 struct ScatterTable;
@@ -885,35 +885,35 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[hash & (capacity - 1)];
-        if (!entry->next) {
+        if (!entry->pNext) {
             new (entry) ScatterEntry(*key, *value, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *key) {
-                    cur->value = *value;
+                if (cur->Key == *key) {
+                    cur->Value = *value;
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
                 ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_hkbCharacter(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, *value, entry->next);
-                        entry->next = freeEntry;
+                        new (freeEntry) ScatterEntry(*key, *value, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
+                        home->pNext = freeEntry;
                         new (entry) ScatterEntry(*key, *value, sentinel);
                     }
                     result = true;

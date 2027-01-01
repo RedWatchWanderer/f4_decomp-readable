@@ -678,7 +678,7 @@ struct BSTOptional {
     BSTOptional() : hasValue(false) {}
     BSTOptional(const BSTOptional& other) : hasValue(false) {
         if (other.hasValue) {
-            new (buffer) T(other.Get());
+            new (AlignedBuffer) T(other.Get());
             hasValue = true;
         }
     }
@@ -686,15 +686,15 @@ struct BSTOptional {
         if (hasValue)
             Get().~T();
     }
-    T& Get() { return *reinterpret_cast<T*>(buffer); }
-    const T& Get() const { return *reinterpret_cast<const T*>(buffer); }
+    T& Get() { return *reinterpret_cast<T*>(AlignedBuffer); }
+    const T& Get() const { return *reinterpret_cast<const T*>(AlignedBuffer); }
 
-    uint64_t buffer[(sizeof(T) + 7) / 8];
+    uint64_t AlignedBuffer[(sizeof(T) + 7) / 8];
     bool hasValue;
 };
 
-struct HUDMessageEventData {
-    BSTOptional<HUDMessageDisplayData> Data;
+struct BSTValueEventSink_HUDMessageDisplayDataEvent_BSTEventValueData {
+    BSTOptional<HUDMessageDisplayData> OptionalValue;
     bool EventReceived;
 };
 
@@ -702,14 +702,14 @@ template <class T>
 class BSTValueEventSink {
 public:
     virtual void SinkSlot0();
-    __forceinline HUDMessageEventData GetEventData() {
+    __forceinline BSTValueEventSink_HUDMessageDisplayDataEvent_BSTEventValueData GetEventData() {
         BSAutoLock<BSSpinLock> lock(DataLock);
-        HUDMessageEventData data(EventDataStruct);
+        BSTValueEventSink_HUDMessageDisplayDataEvent_BSTEventValueData data(EventDataStruct);
         EventDataStruct.EventReceived = false;
         return data;
     }
 
-    HUDMessageEventData EventDataStruct;
+    BSTValueEventSink_HUDMessageDisplayDataEvent_BSTEventValueData EventDataStruct;
     BSSpinLock DataLock;
 };
 
@@ -751,9 +751,9 @@ public:
 
 void HUDMessages::AddQueuedMessage() {
     if (MessageArray.GetArraySize() == 0) {
-        HUDMessageEventData nextMessage = NextMessageData.GetEventData();
-        if (nextMessage.EventReceived && nextMessage.Data.hasValue) {
-            const HUDMessageDisplayData& data = nextMessage.Data.Get();
+        BSTValueEventSink_HUDMessageDisplayDataEvent_BSTEventValueData nextMessage = NextMessageData.GetEventData();
+        if (nextMessage.EventReceived && nextMessage.OptionalValue.hasValue) {
+            const HUDMessageDisplayData& data = nextMessage.OptionalValue.Get();
             Scaleform::GFx::Value initParams[3] = { data.messageText.QString(), data.flag1, data.flag2 };
             BSGFxObject::BSGFxObjectInit initObj("HUDMessageItemData", initParams, 3);
             BSGFxObject newData(object.GetParentMovie(), initObj);
@@ -1767,14 +1767,14 @@ struct Optional {
     bool hasValue;
 };
 
-struct NameRecord {
-    NameRecord(const NameRecord& other);
+struct BSTValueEventSink_HUDMessageDisplayDataEvent_BSTEventValueData {
+    BSTValueEventSink_HUDMessageDisplayDataEvent_BSTEventValueData(const BSTValueEventSink_HUDMessageDisplayDataEvent_BSTEventValueData& other);
 
-    Optional<NameInfo> info;
-    bool flag;
+    Optional<NameInfo> OptionalValue;
+    bool EventReceived;
 };
 
-NameRecord::NameRecord(const NameRecord& other) : info(other.info), flag(other.flag) {
+BSTValueEventSink_HUDMessageDisplayDataEvent_BSTEventValueData::BSTValueEventSink_HUDMessageDisplayDataEvent_BSTEventValueData(const BSTValueEventSink_HUDMessageDisplayDataEvent_BSTEventValueData& other) : OptionalValue(other.OptionalValue), EventReceived(other.EventReceived) {
 }
 }   // namespace ns_BSTValueEventSink_BSTEventValueData_ctor_HUDMessageDisplayDataEvent
 
@@ -2383,17 +2383,17 @@ template void BSTOptional<ShowHUDMessageEvent>::Create(const ShowHUDMessageEvent
 
 // @f4 0x140a47a20  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_HasHUDMessagesEvent_SetValueIfDifferent {
-struct LockedValue
+struct BSTValueEventSource_HasHUDMessagesEvent
 {
     char field_0[8];
-    uint8_t value;
+    uint8_t OptionalValue_AlignedBuffer;
     uint8_t hasValue;
     char field_a[2];
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t flags);
-void BSTValueEventSource_HasHUDMessagesEvent_BroadcastEvent(LockedValue* object);
+void BSTValueEventSource_HasHUDMessagesEvent_BroadcastEvent(BSTValueEventSource_HasHUDMessagesEvent* object);
 
 struct SpinLockGuard
 {
@@ -2411,19 +2411,19 @@ struct SpinLockGuard
     }
 };
 
-inline bool Matches(const LockedValue* object, uint8_t hasValue, uint8_t newValue)
+inline bool Matches(const BSTValueEventSource_HasHUDMessagesEvent* object, uint8_t hasValue, uint8_t newValue)
 {
-    return hasValue != 0 && object->value == newValue ? 1 : 0;
+    return hasValue != 0 && object->OptionalValue_AlignedBuffer == newValue ? 1 : 0;
 }
 
 // Sets a cached byte under its lock; returns whether the value changed.
-bool BSTValueEventSource_HasHUDMessagesEvent_SetValueIfDifferent(LockedValue* object, const uint8_t* arValue)
+bool BSTValueEventSource_HasHUDMessagesEvent_SetValueIfDifferent(BSTValueEventSource_HasHUDMessagesEvent* object, const uint8_t* arValue)
 {
-    SpinLockGuard guard(&object->lock);
+    SpinLockGuard guard(&object->DataLock);
     uint8_t hadValue = object->hasValue;
     bool changed = !Matches(object, hadValue, *arValue);
     if (changed) {
-        object->value = *arValue;
+        object->OptionalValue_AlignedBuffer = *arValue;
         if (!hadValue)
             object->hasValue = 1;
         BSTValueEventSource_HasHUDMessagesEvent_BroadcastEvent(object);

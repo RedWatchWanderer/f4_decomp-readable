@@ -80,19 +80,19 @@ private:
 public:
   int kind() const { return flags & 31; }
   unsigned long flags;
-  void *bonus;
+  void *Bonus;
   union {
     void *object;
     unsigned index;
     bool boolean;
   } data;
   void *second;
-  Value() : flags(0), bonus(0) {}
+  Value() : flags(0), Bonus(0) {}
   Value(Scaleform::GFx::ASStringNode *node);
-  Value(unsigned i) : flags(3), bonus(0) { data.index = i; }
+  Value(unsigned i) : flags(3), Bonus(0) { data.index = i; }
   Value(Instances::fl_vec::Vector_String &obj) { Scaleform_GFx_AS3_Value_ctor_Object(this, &obj); }
   Value(const Value &src)
-      : flags(src.flags), bonus(src.bonus), data(src.data), second(src.second) {
+      : flags(src.flags), Bonus(src.Bonus), data(src.data), second(src.second) {
     if (src.kind() > 9) {
       if (flag(src.flags, 9))
         src.AddRefWeakRef();

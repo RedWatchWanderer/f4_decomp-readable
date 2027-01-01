@@ -18,23 +18,23 @@ void BSGraphics_Renderer_DecRef_VertexBuffer(void* owner, void* ptr);
 
 struct RefCountedHolder
 {
-    void* field0;
-    void* ptr;
+    void* uiVertexDesc;
+    void* pVB;
 };
 
 void BSGraphics_Renderer_SetVertexBuffer(void* owner, RefCountedHolder* apTriShape, void* apVB)
 {
-    if (apVB == apTriShape->ptr)
+    if (apVB == apTriShape->pVB)
         return;
 
     if (apVB)
         BSGraphics_Renderer_IncRef_VertexBuffer(owner, apVB);
 
-    void* oldPtr = apTriShape->ptr;
+    void* oldPtr = apTriShape->pVB;
     if (oldPtr)
         BSGraphics_Renderer_DecRef_VertexBuffer(owner, oldPtr);
 
-    apTriShape->ptr = apVB;
+    apTriShape->pVB = apVB;
 }
 
 // @f4 0x141d35760  bsgraphics/BSGraphicsRenderer_Common.cpp:98

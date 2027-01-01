@@ -98,7 +98,7 @@ public:
     }
 
     void* hknpVehicleSuspension_scalar_deleting_dtor(unsigned int auiFlags);
-    hkArray<Element, hkContainerHeapAllocator> m_array;
+    hkArray<Element, hkContainerHeapAllocator> m_wheelParams;
 };
 
 // The compiler-generated vector deleting destructor, written out under the placeholder name.

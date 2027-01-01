@@ -318,7 +318,7 @@ struct Arg;
 
 // An item with a part at +0x04.  src: reasoned name
 struct Item {
-    uint32_t unknown000;
+    uint32_t uiRefCount;
     Part part;
 };
 
@@ -338,7 +338,7 @@ struct Context;
 
 // An item with a part at +0x04.  src: reasoned name
 struct Item {
-    uint32_t unknown000;
+    uint32_t uiRefCount;
     Part part;
 };
 
@@ -411,14 +411,14 @@ struct Arg1;
 
 struct Arg1
 {
-	unsigned __int64 u0;
+	unsigned __int64 pPtr;
 };
 
 void RefAnimSounds_StopAllSounds(unsigned __int64);
 
 unsigned int BGSAnimAudioStateManager_lambda_ec90030d_helper_func_cdecl(void*, Arg1* arspSounds)
 {
-	RefAnimSounds_StopAllSounds(arspSounds->u0);
+	RefAnimSounds_StopAllSounds(arspSounds->pPtr);
 	return BSContainer::Continue;
 }
 }   // namespace ns_BGSAnimAudioStateManager_lambda_ec90030d_helper_func_cdecl
@@ -529,14 +529,14 @@ struct FindFirstFunctor
 {
 	uint32_t BGSAnimAudioStateManager_lambda_d652fd56_operator_call(TESBoundObject* const& a_target);
 
-	void** result;  // 00
-	void*  key;     // 08
+	void** psound;  // 00
+	void*  arTag;     // 08
 };
 
 uint32_t FindFirstFunctor::BGSAnimAudioStateManager_lambda_d652fd56_operator_call(TESBoundObject* const& arEquippedWeapon)
 {
-	*result = arEquippedWeapon->Find(key);
-	return *result == 0;
+	*psound = arEquippedWeapon->Find(arTag);
+	return *psound == 0;
 }
 }   // namespace ns_BGSAnimAudioStateManager_lambda_d652fd56_operator_call
 
@@ -683,8 +683,8 @@ struct Provider {
 // The link target: the slot written by the resolve and the argument handed to it.
 // src: reasoned name
 struct LinkTarget {
-    void** slot;      // 0x00
-    void* argument;   // 0x08
+    void** psound;      // 0x00
+    void* arTag;   // 0x08
 };
 
 // Resolves a value through the provider and stores it in the target slot.
@@ -694,8 +694,8 @@ bool Link_Resolve(LinkTarget** self, Provider** arEquippedItem)
 {
     LinkTarget* target = *self;
     Provider* provider = *arEquippedItem;
-    *target->slot = provider->vtable->Resolve(provider, target->argument);
-    return *target->slot == NULL;
+    *target->psound = provider->vtable->Resolve(provider, target->arTag);
+    return *target->psound == NULL;
 }
 }   // namespace ns_BGSAnimAudioStateManager_lambda_28440554_operator_call
 
@@ -752,22 +752,22 @@ extern "C" {
 }
 
 struct RmEntry {
-    uint32_t key;
+    uint32_t Key;
     uint32_t pad04;
-    uint64_t val;
-    RmEntry* next;
+    uint64_t Value;
+    RmEntry* pNext;
 };
 
 struct OutFunctor {
-    uint64_t* outVal;
+    uint64_t* pValueStore;
 };
 
 struct RmTable {
     uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
+    uint32_t uiSize;
+    uint32_t uiFree;
     uint32_t pad0c;
-    RmEntry* sentinel;
+    RmEntry* pTerminator;
 
     // Removes a matching key from the scatter table, copies out its value, and destroys the entry.
     // src: PC_PDB_2019 0x14016da90
@@ -777,31 +777,31 @@ struct RmTable {
 bool RmTable::ConditionalRemoveAt(RmEntry* apTable, uint32_t auiHashValue, const uint32_t& arKey, OutFunctor& arFunctor) {
     bool removed = false;
     if (apTable) {
-        RmEntry* cur = &apTable[auiHashValue & (capacity - 1)];
-        if (cur->next) {
+        RmEntry* cur = &apTable[auiHashValue & (uiSize - 1)];
+        if (cur->pNext) {
             uint32_t k = arKey;
             RmEntry* prev = 0;
             do {
-                if (cur->key == k) {
-                    BSTSmartPointer_operator_assign_RefAnimSounds_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager(arFunctor.outVal, &cur->val);
-                    RmEntry* next = cur->next;
+                if (cur->Key == k) {
+                    BSTSmartPointer_operator_assign_RefAnimSounds_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager(arFunctor.pValueStore, &cur->Value);
+                    RmEntry* next = cur->pNext;
                     removed = true;
-                    if (next == sentinel) {
+                    if (next == pTerminator) {
                         if (prev) {
-                            prev->next = sentinel;
+                            prev->pNext = pTerminator;
                         }
                         BSTScatterTableEntry_dtor_RefAnimSounds(cur);
                     } else {
                         BSTScatterTableEntry_dtor_RefAnimSounds(cur);
                         memcpy_s(cur, sizeof(RmEntry), next, sizeof(RmEntry));
-                        next->next = 0;
+                        next->pNext = 0;
                     }
-                    ++freeCount;
+                    ++uiFree;
                 } else {
                     prev = cur;
-                    cur = cur->next;
+                    cur = cur->pNext;
                 }
-            } while (!removed && cur != sentinel);
+            } while (!removed && cur != pTerminator);
         }
     }
     return removed;
@@ -819,7 +819,7 @@ class BSFixedString
 public:
     ~BSFixedString();
 
-    const char* data;
+    const char* pData;
 };
 
 inline void HeapFree(void* a_ptr)
@@ -840,22 +840,22 @@ struct AnimSoundEntry
     long DecRef() { return _InterlockedDecrement(&uiRefCount); }
 
     long uiRefCount;
-    uint32_t unk04;
+    uint32_t hSound_iSoundID;
     uint64_t unk08;
-    BSFixedString name;
+    BSFixedString NodeName;
 };
 
 struct NamedRefPtr
 {
     NamedRefPtr& operator=(const NamedRefPtr& a_rhs)
     {
-        AnimSoundEntry* incoming = a_rhs.ptr;
-        AnimSoundEntry* old = ptr;
+        AnimSoundEntry* incoming = a_rhs.pPtr;
+        AnimSoundEntry* old = pPtr;
         if (incoming != old) {
             if (incoming) {
                 incoming->IncRef();
             }
-            ptr = incoming;
+            pPtr = incoming;
             if (old && old->DecRef() == 0) {
                 delete old;
             }
@@ -863,15 +863,15 @@ struct NamedRefPtr
         return *this;
     }
 
-    AnimSoundEntry* ptr;
+    AnimSoundEntry* pPtr;
 };
 
 // One slot of a scatter table keyed by BSFixedString.
 struct NamedRefEntry
 {
-    BSFixedString key;
-    NamedRefPtr value;
-    NamedRefEntry* next;
+    BSFixedString Key;
+    NamedRefPtr Value;
+    NamedRefEntry* pNext;
 };
 
 void BSTScatterTableEntry_dtor_AnimSoundEntry(NamedRefEntry* a_entry);
@@ -879,20 +879,20 @@ void BSTScatterTableEntry_dtor_AnimSoundEntry(NamedRefEntry* a_entry);
 struct NamedRefTable
 {
     uint32_t unk00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t unk0C;
-    NamedRefEntry* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    NamedRefEntry* pTerminator;
 };
 
 // Copies the removed value out of the table.
 struct NamedRefCopyFunctor
 {
-    NamedRefPtr* result;
+    NamedRefPtr* pValueStore;
 
     void operator()(const NamedRefPtr& a_value) const
     {
-        *result = a_value;
+        *pValueStore = a_value;
     }
 };
 
@@ -901,30 +901,30 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_AnimSoundEntry(NamedRefTable* a_t
 {
     bool result = false;
     if (apTable) {
-        NamedRefEntry* entry = &apTable[auiHashValue & (a_this->capacity - 1)];
-        if (entry->next) {
+        NamedRefEntry* entry = &apTable[auiHashValue & (a_this->uiSize - 1)];
+        if (entry->pNext) {
             NamedRefEntry* prev = 0;
             do {
-                if (entry->key.data == arKey->data) {
-                    (*arFunctor)(entry->value);
-                    NamedRefEntry* next = entry->next;
+                if (entry->Key.pData == arKey->pData) {
+                    (*arFunctor)(entry->Value);
+                    NamedRefEntry* next = entry->pNext;
                     result = true;
-                    if (next == a_this->sentinel) {
+                    if (next == a_this->pTerminator) {
                         if (prev) {
-                            prev->next = a_this->sentinel;
+                            prev->pNext = a_this->pTerminator;
                         }
                         BSTScatterTableEntry_dtor_AnimSoundEntry(entry);
                     } else {
                         BSTScatterTableEntry_dtor_AnimSoundEntry(entry);
                         memcpy_s(entry, sizeof(NamedRefEntry), next, sizeof(NamedRefEntry));
-                        next->next = 0;
+                        next->pNext = 0;
                     }
-                    ++a_this->free;
+                    ++a_this->uiFree;
                 } else {
                     prev = entry;
-                    entry = entry->next;
+                    entry = entry->pNext;
                 }
-            } while (!result && entry != a_this->sentinel);
+            } while (!result && entry != a_this->pTerminator);
         }
     }
     return result;
@@ -941,59 +941,59 @@ void __fastcall BSTScatterTableEntry_dtor_AnimSoundEntry(void* obj);
 }
 
 struct IterEntry {
-    uint64_t key;
-    uint64_t val;
-    IterEntry* next;
+    uint64_t Key;
+    uint64_t Value;
+    IterEntry* pNext;
 };
 struct IterTable {
     uint32_t pad00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint32_t freeCount;
     uint32_t pad0c;
-    IterEntry* sentinel;
+    IterEntry* pTerminator;
     uint64_t pad18;
-    IterEntry* entries;
+    IterEntry* pTable;
     // src: PC_PDB_2019 0x14016def0
     void VisitAndPrune(void* visitor);
 };
 void IterTable::VisitAndPrune(void* visitor) {
     IterEntry* cur = 0;
     IterEntry* end = 0;
-    if (entries) {
-        cur = entries;
-        end = entries + capacity;
+    if (pTable) {
+        cur = pTable;
+        end = pTable + uiSize;
         bool go = true;
         while (go) {
-            if (cur >= end || cur->next) { go = false; } else { ++cur; }
+            if (cur >= end || cur->pNext) { go = false; } else { ++cur; }
         }
     }
-    IterEntry* end2 = entries ? entries + capacity : 0;
+    IterEntry* end2 = pTable ? pTable + uiSize : 0;
     uint32_t st = 1;
     while (cur != end2) {
         if (st != 1) {
             break;
         }
         bool doErase = false;
-        st = BGSAnimAudioStateManager_lambda_0d39bfce_operator_call(visitor, &cur->key, &cur->val, &doErase);
+        st = BGSAnimAudioStateManager_lambda_0d39bfce_operator_call(visitor, &cur->Key, &cur->Value, &doErase);
         if (doErase) {
             if (cur) {
-                IterEntry* next = cur->next;
+                IterEntry* next = cur->pNext;
                 if (next) {
                     IterEntry* toFree;
-                    if (next == sentinel) {
+                    if (next == pTerminator) {
                         uint32_t h;
-                        BSCRC32_GenerateCRC_uint64(&h, cur->key, 0);
-                        IterEntry* bucket = &entries[h & (capacity - 1)];
+                        BSCRC32_GenerateCRC_uint64(&h, cur->Key, 0);
+                        IterEntry* bucket = &pTable[h & (uiSize - 1)];
                         if (bucket != cur) {
-                            while (bucket->next != cur) { bucket = bucket->next; }
-                            bucket->next = sentinel;
+                            while (bucket->pNext != cur) { bucket = bucket->pNext; }
+                            bucket->pNext = pTerminator;
                         }
                         toFree = cur;
                         ++cur;
                     } else {
-                        BSFixedString_operator_assign(&cur->key, &next->key);
-                        BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager(&cur->val, &next->val);
-                        cur->next = next->next;
+                        BSFixedString_operator_assign(&cur->Key, &next->Key);
+                        BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager(&cur->Value, &next->Value);
+                        cur->pNext = next->pNext;
                         if (next < cur) { ++cur; }
                         toFree = next;
                     }
@@ -1002,11 +1002,11 @@ void IterTable::VisitAndPrune(void* visitor) {
                 }
                 bool go2 = true;
                 while (go2) {
-                    if (cur >= end || cur->next) { go2 = false; } else { ++cur; }
+                    if (cur >= end || cur->pNext) { go2 = false; } else { ++cur; }
                 }
             }
         } else {
-            do { ++cur; } while (cur < end && !cur->next);
+            do { ++cur; } while (cur < end && !cur->pNext);
         }
     }
 }
@@ -1115,14 +1115,14 @@ struct TESBoundObject
 
 struct Slot
 {
-    void** out;             // 0x00
-    void* arg;              // 0x08
+    void** psound;             // 0x00
+    void* arTag;              // 0x08
 };
 
 struct Query
 {
-    uint8_t* kind;          // 0x00
-    Slot** slot;  // 0x08
+    uint8_t* aeFormType;          // 0x00
+    Slot** arFunctor;  // 0x08
 };
 
 struct Entry
@@ -1152,11 +1152,11 @@ int Array::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e7548c45(Q
     for (; it != last; ++it)
     {
         TESBoundObject* obj = it->obj;
-        if (obj->cFormType == *functor->kind)
+        if (obj->cFormType == *functor->aeFormType)
         {
-            Slot* slot = *functor->slot;
-            *slot->out = obj->Resolve(slot->arg);
-            result = *slot->out == 0;
+            Slot* slot = *functor->arFunctor;
+            *slot->psound = obj->Resolve(slot->arTag);
+            result = *slot->psound == 0;
         }
         else
             result = 1;
@@ -1299,9 +1299,9 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    T* operator->() const { return ptr; }
+    T* operator->() const { return pPtr; }
 
-    T* ptr;
+    T* pPtr;
 };
 
 namespace {
@@ -1317,9 +1317,9 @@ struct AnimSoundEntry {
 class AnimSoundTable {
 public:
     struct Entry {
-        BSFixedString key;
-        BSTSmartPointer<AnimSoundEntry> value;
-        Entry* next;
+        BSFixedString Key;
+        BSTSmartPointer<AnimSoundEntry> Value;
+        Entry* pNext;
     };
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_788da6c5ea08fe4d0b93c55262e44eaf_>  // src: modding community (Buffout 4 PDB)
@@ -1327,9 +1327,9 @@ public:
     void BSTScatterTableBase_ForEachImpl_AnimSoundEntry(F& functor);
 
     uint32_t pad00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad08[0x18];
-    Entry* entries;
+    Entry* pTable;
 };
 
 // _lambda_788da6c5ea08fe4d0b93c55262e44eaf_: releases each sound (its type has no name in C++).
@@ -1347,25 +1347,25 @@ void AnimSoundTable::BSTScatterTableBase_ForEachImpl_AnimSoundEntry<ReleaseSound
 {
     Entry* entry = 0;
     Entry* last = 0;
-    if (entries) {
-        last = entries + capacity;
-        entry = entries;
+    if (pTable) {
+        last = pTable + uiSize;
+        entry = pTable;
         bool found = false;
         while (!found && entry < last) {
-            if (entry->next) {
+            if (entry->pNext) {
                 found = true;
             } else {
                 ++entry;
             }
         }
     }
-    Entry* stop = entries ? entries + capacity : 0;
+    Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::kContinue;
     while (entry != stop && result == BSContainer::kContinue) {
-        result = functor(entry->key, entry->value);
+        result = functor(entry->Key, entry->Value);
         do {
             ++entry;
-        } while (entry < last && !entry->next);
+        } while (entry < last && !entry->pNext);
     }
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_AnimSoundEntry
@@ -1403,22 +1403,22 @@ struct SharedResource;
 
 struct ResourcePointer
 {
-    SharedResource* resource;
+    SharedResource* pPtr;
 };
 
 struct ResourceEntry
 {
-    uint32_t key;
-    ResourcePointer value;
-    ResourceEntry* next;
+    uint32_t Key;
+    ResourcePointer Value;
+    ResourceEntry* pNext;
 };
 
 struct ResourceTable
 {
     uint32_t reserved00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t reserved08;
-    ResourceEntry* endOfChain;
+    ResourceEntry* pTerminator;
 };
 
 ResourcePointer& BSTSmartPointer_operator_assign_RefAnimSounds_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager(ResourcePointer* destination, const ResourcePointer& source);
@@ -1429,20 +1429,20 @@ inline ResourceEntry* FindResource(const ResourceTable* table, ResourceEntry* bu
     ResourceEntry* found = 0;
     if (buckets)
     {
-        ResourceEntry* entry = &buckets[(table->capacity - 1) & hash];
-        if (entry && entry->next)
+        ResourceEntry* entry = &buckets[(table->uiSize - 1) & hash];
+        if (entry && entry->pNext)
         {
             const uint32_t lookupKey = *key;
             do
             {
-                if (entry->key == lookupKey)
+                if (entry->Key == lookupKey)
                 {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
+                entry = entry->pNext;
             }
-            while (entry && entry != table->endOfChain);
+            while (entry && entry != table->pTerminator);
         }
     }
     return found;
@@ -1455,7 +1455,7 @@ bool BSTScatterTableKernel_GetAt_BGSAnimAudioStateManager_2(const ResourceTable*
     const bool result = entry != 0;
     if (result)
     {
-        BSTSmartPointer_operator_assign_RefAnimSounds_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager(aValue, entry->value);
+        BSTSmartPointer_operator_assign_RefAnimSounds_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager(aValue, entry->Value);
     }
     return result;
 }
@@ -1599,11 +1599,11 @@ struct RefCounted {
 
 struct Cls {
     uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint8_t unk10[0x10];
-    void* unk20;
+    void* pTable;
 };
 
 struct Entry {
@@ -1614,9 +1614,9 @@ struct Entry {
 
 extern "C" void BSTScatterTableBase_KillTable_AnimSoundEntry(Cls* self, void (*aFunctor)(void*, void*), uint8_t abFreeMemory)
 {
-    Entry* entry = static_cast<Entry*>(self->unk20);
+    Entry* entry = static_cast<Entry*>(self->pTable);
     if (entry != nullptr) {
-        uint32_t uisize = self->unk04;
+        uint32_t uisize = self->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
@@ -1639,20 +1639,20 @@ extern "C" void BSTScatterTableBase_KillTable_AnimSoundEntry(Cls* self, void (*a
             } while (uisize != 0);
         }
         if (abFreeMemory != 0) {
-            void* block = self->unk20;
+            void* block = self->pTable;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
-            self->unk04 = 0;
-            self->unk20 = nullptr;
+            self->uiSize = 0;
+            self->pTable = nullptr;
         }
     } else {
-        self->unk04 = 0;
+        self->uiSize = 0;
     }
-    uint32_t n = self->unk04;
-    self->unk08 = n;
-    self->unk0c = n;
+    uint32_t n = self->uiSize;
+    self->uiFree = n;
+    self->uiLastFree = n;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_AnimSoundEntry
 
@@ -1670,7 +1670,7 @@ struct FormTableSlot {
 };
 
 struct FormTableEntry {
-    uint32_t formID;
+    uint32_t Key;
     FormTableSlot slot;
 };
 
@@ -1747,7 +1747,7 @@ void ClearFormTable(FormTable* table, const void* aFunctor, bool abFreeMemory)
 namespace ns_BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager {
 struct RefAnimSounds {
     uint64_t unk00[6];
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 struct SmartPtr;
@@ -1756,21 +1756,21 @@ void BSTSmartPointer_operator_assign_RefAnimSounds_BSTSmartPointerIntrusiveRefCo
 }
 
 struct SmartPtr {
-    RefAnimSounds* ptr;
+    RefAnimSounds* pPtr;
 
-    SmartPtr(const SmartPtr& other) : ptr(other.ptr) {
-        if (other.ptr) {
-            _InterlockedIncrement(&other.ptr->refCount);
+    SmartPtr(const SmartPtr& other) : pPtr(other.pPtr) {
+        if (other.pPtr) {
+            _InterlockedIncrement(&other.pPtr->uiRefCount);
         }
     }
 };
 
 struct ScatterEntry {
-    uint32_t key;
-    SmartPtr value;
-    ScatterEntry* next;
+    uint32_t Key;
+    SmartPtr Value;
+    ScatterEntry* pNext;
     ScatterEntry(const uint32_t& newKey, const SmartPtr& newValue, ScatterEntry* nextEntry)
-        : key(newKey), value(newValue), next(nextEntry) {}
+        : Key(newKey), Value(newValue), pNext(nextEntry) {}
 };
 
 struct ScatterTable;
@@ -1791,35 +1791,35 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
+        if (!entry->pNext) {
             new (entry) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *aKey) {
-                    BSTSmartPointer_operator_assign_RefAnimSounds_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager(&cur->value, aValue);
+                if (cur->Key == *aKey) {
+                    BSTSmartPointer_operator_assign_RefAnimSounds_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager(&cur->Value, aValue);
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
                 ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_RefAnimSounds(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
+                        home->pNext = freeEntry;
                         new (entry) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
@@ -1842,7 +1842,7 @@ struct BSFixedString {
 };
 
 struct AnimSoundEntry {
-    volatile long refCount;
+    volatile long uiRefCount;
     uint32_t hSound_iSoundID;
     uint64_t unk08;
     uint64_t NodeName;
@@ -1856,17 +1856,17 @@ void BSFixedString_dtor(uint64_t* m);
 }
 
 struct SmartPtr {
-    AnimSoundEntry* ptr;
+    AnimSoundEntry* pPtr;
 
     __forceinline SmartPtr& operator=(const SmartPtr& other) {
-        AnimSoundEntry* old = ptr;
-        AnimSoundEntry* p = other.ptr;
+        AnimSoundEntry* old = pPtr;
+        AnimSoundEntry* p = other.pPtr;
         if (p != old) {
             if (p) {
-                _InterlockedIncrement(&p->refCount);
+                _InterlockedIncrement(&p->uiRefCount);
             }
-            ptr = p;
-            if (old && _InterlockedDecrement(&old->refCount) == 0) {
+            pPtr = p;
+            if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
                 BSFixedString_dtor(&old->NodeName);
                 if (MemoryManager_Instance_uiinitFence != 2) {
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1877,8 +1877,8 @@ struct SmartPtr {
         return *this;
     }
 
-    __forceinline SmartPtr(const SmartPtr& other) : ptr(other.ptr) {
-        if (other.ptr) { _InterlockedIncrement(&other.ptr->refCount); }
+    __forceinline SmartPtr(const SmartPtr& other) : pPtr(other.pPtr) {
+        if (other.pPtr) { _InterlockedIncrement(&other.pPtr->uiRefCount); }
     }
 };
 
@@ -1886,12 +1886,12 @@ struct ScatterEntry;
 extern "C" void BSTScatterTableKernel_ConstructEntry_AnimSoundEntry(ScatterEntry* dst, ScatterEntry* next, const BSFixedString* key, const SmartPtr* value);
 
 struct ScatterEntry {
-    BSFixedString key;
-    SmartPtr value;
-    ScatterEntry* next;
+    BSFixedString Key;
+    SmartPtr Value;
+    ScatterEntry* pNext;
 
     __forceinline ScatterEntry(ScatterEntry* nextEntry, const BSFixedString& newKey, const SmartPtr& newValue)
-        : key(newKey), value(newValue), next(nextEntry) {}
+        : Key(newKey), Value(newValue), pNext(nextEntry) {}
 };
 
 struct ScatterTable;
@@ -1912,35 +1912,35 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const BSF
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
+        if (!entry->pNext) {
             new (entry) ScatterEntry(sentinel, *aKey, *aValue);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key.pData == aKey->pData) {
-                    cur->value = *aValue;
+                if (cur->Key.pData == aKey->pData) {
+                    cur->Value = *aValue;
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
                 ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_AnimSoundEntry(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.pData, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key.pData, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_AnimSoundEntry(freeEntry, entry->next, aKey, aValue);
-                        entry->next = freeEntry;
+                        BSTScatterTableKernel_ConstructEntry_AnimSoundEntry(freeEntry, entry->pNext, aKey, aValue);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
+                        home->pNext = freeEntry;
                         BSTScatterTableKernel_ConstructEntry_AnimSoundEntry(entry, sentinel, aKey, aValue);
                     }
                     result = true;
@@ -1960,7 +1960,7 @@ struct Key {
 
 struct Object {
     char field_00[0x20];
-    void* field_20;
+    void* pTable;
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
@@ -1973,7 +1973,7 @@ void BSTScatterTableBase_SetAtImpl_BGSAnimAudioStateManager(Object* object, layo
     Key key;
     BSCRC32_GenerateCRC_2(&key, aKey->iBits, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager(object, object->field_20, value, aKey, aValue, arPreviousValue))
+    while (!BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager(object, object->pTable, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_RefAnimSounds(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSAnimAudioStateManager
@@ -2019,7 +2019,7 @@ struct BSTSmartPointer { AnimSoundEntry* pPtr; };   // the members used here
 struct TargetObject
 {
     uint8_t unknown000[0x8];
-    void* unknown008;
+    void* Value;
 };
 
 void BSFixedString_ctor_2(TargetObject* object, void* context);
@@ -2029,7 +2029,7 @@ extern "C" long _InterlockedIncrement(long* addend);
 TargetObject* BSTScatterTableDefaultKVStorage_ctor_AnimSoundEntry(TargetObject* object, void* aKey, BSTSmartPointer* aValue)
 {
     BSFixedString_ctor_2(object, aKey);
-    object->unknown008 = aValue->pPtr;
+    object->Value = aValue->pPtr;
     if (aValue->pPtr != NULL)
         _InterlockedIncrement((long*)aValue->pPtr);
     return object;
@@ -2042,24 +2042,24 @@ extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 
 struct AnimSoundEntry {
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 struct Result {
     BSFixedString str;
-    AnimSoundEntry* ref;
-    void* unk10;
+    AnimSoundEntry* Value;
+    void* pNext;
 };
 
 extern "C" Result* BSTScatterTableEntry_ctor_AnimSoundEntry(Result* self, void* apNext, const void* aKey, AnimSoundEntry** aValue)
 {
     BSFixedString_ctor_2(&self->str, aKey);
-    self->ref = *aValue;
+    self->Value = *aValue;
     AnimSoundEntry* ref = *aValue;
     if (ref != nullptr) {
-        _InterlockedIncrement(&ref->refCount);
+        _InterlockedIncrement(&ref->uiRefCount);
     }
-    self->unk10 = apNext;
+    self->pNext = apNext;
     return self;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_AnimSoundEntry
@@ -2077,8 +2077,8 @@ public:
 class BSSoundHandle
 {
 public:
-    BSSoundHandle() throw() : uiSoundID(0xFFFFFFFF), bAssumeSuccess(false), eState(0) {}
-    uint32_t uiSoundID;
+    BSSoundHandle() throw() : iSoundID(0xFFFFFFFF), bAssumeSuccess(false), eState(0) {}
+    uint32_t iSoundID;
     bool bAssumeSuccess;
     uint8_t eState;
 };
@@ -2087,18 +2087,18 @@ struct LocalAnimSoundEntry
 {
     LocalAnimSoundEntry(const BGSSoundDescriptorForm* apSound, float aMaxDistSq, const BSFixedString& arNodeName, bool aActive, bool aIsLoop) throw();
 
-    uint32_t uiCount;
+    uint32_t uiRefCount;
     BSSoundHandle hSound;
-    BSFixedString sNodeName;
+    BSFixedString NodeName;
     const BGSSoundDescriptorForm* pSound;
-    float fMaxDistSq;
-    bool bActive;
-    bool bIsLoop;
+    float MaxDistSq;
+    bool Active;
+    bool IsLoop;
 };
 
 // src: PC_PDB_2019 0x14016f210 (`anonymous namespace'::AnimSoundEntry::AnimSoundEntry)
 LocalAnimSoundEntry::LocalAnimSoundEntry(const BGSSoundDescriptorForm* apSound, float aMaxDistSq, const BSFixedString& arNodeName, bool aActive, bool aIsLoop) throw()
-    : uiCount(0), sNodeName(arNodeName), pSound(apSound), fMaxDistSq(aMaxDistSq), bActive(aActive), bIsLoop(aIsLoop)
+    : uiRefCount(0), NodeName(arNodeName), pSound(apSound), MaxDistSq(aMaxDistSq), Active(aActive), IsLoop(aIsLoop)
 {
 }
 }   // namespace ns_AnimSoundEntry_ctor
@@ -2114,7 +2114,7 @@ extern "C" char MemoryManager_Instance_cbuffer;
 
 struct Cls {
     uint8_t unk00[8];
-    void* ptr08;
+    void* Value;
 };
 
 struct Node {
@@ -2125,7 +2125,7 @@ struct Node {
 
 extern "C" void HandleDetail_AsKeyStorage_dtor_RefAnimSounds(Cls* self)
 {
-    Node* node = static_cast<Node*>(self->ptr08);
+    Node* node = static_cast<Node*>(self->Value);
     if (node != nullptr) {
         if (_InterlockedDecrement(&node->refCount30) == 0) {
             BSTScatterTableBase_KillTable_AnimSoundEntry(node->unk08, &BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry_address, true);
@@ -2149,7 +2149,7 @@ extern "C" char MemoryManager_Instance_cbuffer;
 
 struct Cls {
     uint8_t unk00[8];
-    void* ptr08;
+    void* Value;
 };
 
 struct Node {
@@ -2160,7 +2160,7 @@ struct Node {
 
 extern "C" void BSTScatterTableDefaultKVStorage_dtor_RefAnimSounds(Cls* self)
 {
-    Node* node = static_cast<Node*>(self->ptr08);
+    Node* node = static_cast<Node*>(self->Value);
     if (node != nullptr) {
         if (_InterlockedDecrement(&node->refCount30) == 0) {
             BSTScatterTableBase_KillTable_AnimSoundEntry(node->unk08, &BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry_address, true);
@@ -2226,8 +2226,8 @@ struct RefAnimSounds
 struct TableHandle
 {
     void* allocator;
-    RefAnimSounds* shared;
-    BucketEntry* current;
+    RefAnimSounds* Value;
+    BucketEntry* pNext;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2240,8 +2240,8 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned
 
 void BSTScatterTableEntry_dtor_RefAnimSounds(TableHandle* handle)
 {
-    RefAnimSounds* shared = handle->shared;
-    handle->current = 0;
+    RefAnimSounds* shared = handle->Value;
+    handle->pNext = 0;
 
     if (shared && _InterlockedDecrement(&shared->references) == 0)
     {
@@ -2263,8 +2263,8 @@ extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct Cls {
     uint8_t unk00[8];
-    void* unk08;
-    uint64_t unk10;
+    void* Value;
+    uint64_t pNext;
 };
 
 struct RefCounted {
@@ -2273,8 +2273,8 @@ struct RefCounted {
 
 extern "C" void BSTScatterTableEntry_dtor_AnimSoundEntry(Cls* self)
 {
-    RefCounted* rbx = static_cast<RefCounted*>(self->unk08);
-    self->unk10 = 0;
+    RefCounted* rbx = static_cast<RefCounted*>(self->Value);
+    self->pNext = 0;
     if (rbx != nullptr) {
         if (_InterlockedDecrement(&rbx->refCount) == 0) {
             BSFixedString_dtor(reinterpret_cast<uint8_t*>(rbx) + 0x10);
@@ -2311,17 +2311,17 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct RefCounted {
-    volatile long refCount;
-    uint32_t unk04;
+    volatile long uiRefCount;
+    uint32_t hSound_iSoundID;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t NodeName;
 };
 
 extern "C" void BSTSmartPointer_AnimSoundEntry_BSTSmartPointerIntrusiveRefCount_dtor(RefCounted** self)
 {
     RefCounted* obj = *self;
     if (obj != nullptr) {
-        if (_InterlockedDecrement(&obj->refCount) == 0) {
+        if (_InterlockedDecrement(&obj->uiRefCount) == 0) {
             BSFixedString_dtor(reinterpret_cast<uint8_t*>(obj) + 0x10);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2408,10 +2408,10 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct RefCounted {
-    volatile long refCount;
-    uint32_t unk04;
+    volatile long uiRefCount;
+    uint32_t hSound_iSoundID;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t NodeName;
 };
 
 extern "C" RefCounted** BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager(RefCounted** self, RefCounted** aRhs)
@@ -2420,11 +2420,11 @@ extern "C" RefCounted** BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartP
     RefCounted* current = *self;
     if (incoming != current) {
         if (incoming != nullptr) {
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->uiRefCount);
         }
         *self = incoming;
         if (current != nullptr) {
-            if (_InterlockedDecrement(&current->refCount) == 0) {
+            if (_InterlockedDecrement(&current->uiRefCount) == 0) {
                 BSFixedString_dtor(reinterpret_cast<uint8_t*>(current) + 0x10);
                 if (MemoryManager_Instance_uiinitFence != 2) {
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2489,18 +2489,18 @@ struct RefCounted {
 };
 
 struct Cls {
-    void* ptr;
+    void* pPtr;
 };
 
 extern "C" Cls* BSTSmartPointer_operator_assign_RefAnimSounds_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager(Cls* self, void** aRhs)
 {
     void* rax = *aRhs;
-    void* rdi = self->ptr;
+    void* rdi = self->pPtr;
     if (rax != rdi) {
         if (rax != nullptr) {
             _InterlockedIncrement(&reinterpret_cast<RefCounted*>(rax)->refCount);
         }
-        self->ptr = rax;
+        self->pPtr = rax;
         if (rdi != nullptr) {
             if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(rdi)->refCount) == 0) {
                 BSTScatterTableBase_KillTable_AnimSoundEntry(reinterpret_cast<uint8_t*>(rdi) + 8, &BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry_address, true);
@@ -2526,23 +2526,23 @@ extern "C" void* BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry_address;
 
 struct RefCounted {
     uint8_t unk00[0x30];
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 struct Cls {
-    RefCounted* ptr;
+    RefCounted* pPtr;
 };
 
 extern "C" Cls* BSTSmartPointer_operator_assign_RefAnimSounds_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager_2(Cls* self, RefCounted* apRhs)
 {
-    RefCounted* old = self->ptr;
+    RefCounted* old = self->pPtr;
     if (apRhs != old) {
         if (apRhs != nullptr) {
-            _InterlockedIncrement(&apRhs->refCount);
+            _InterlockedIncrement(&apRhs->uiRefCount);
         }
-        self->ptr = apRhs;
+        self->pPtr = apRhs;
         if (old != nullptr) {
-            if (_InterlockedDecrement(&old->refCount) == 0) {
+            if (_InterlockedDecrement(&old->uiRefCount) == 0) {
                 BSTScatterTableBase_KillTable_AnimSoundEntry(reinterpret_cast<uint8_t*>(old) + 8, &BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry_address, true);
                 if (MemoryManager_Instance_uiinitFence != 2U) {
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2797,17 +2797,17 @@ void BSTScatterTableHeapAllocator_Deallocate_AnimSoundEntry(void*, void* apBlock
 // @f4 0x1401700a0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BGSAnimAudioStateManager_3 {
 struct TableEntry {
-    uint32_t key;
+    uint32_t Key;
     uint32_t pad04;
-    uint64_t value;
-    TableEntry* next;
+    uint64_t Value;
+    TableEntry* pNext;
 };
 
 struct HashTable {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    TableEntry* sentinel;
+    TableEntry* pTerminator;
 
     TableEntry* BSTScatterTableKernel_GetAt_BGSAnimAudioStateManager_3(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
@@ -2815,16 +2815,16 @@ struct HashTable {
 TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSAnimAudioStateManager_3(TableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
     TableEntry* res = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
-        if (entry && entry->next) {
+        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
+        if (entry && entry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->key == k) {
+                if (entry->Key == k) {
                     res = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -2835,9 +2835,9 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSAnimAudioStateManager_3(Ta
 namespace ns_BSTScatterTableKernel_GetAt_BGSAnimAudioStateManager_4 {
 struct HashTable {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    TableEntry* sentinel;
+    TableEntry* pTerminator;
 
     TableEntry* BSTScatterTableKernel_GetAt_BGSAnimAudioStateManager_4(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
@@ -2845,7 +2845,7 @@ struct HashTable {
 TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSAnimAudioStateManager_4(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
+        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
         if (entry && entry->next) {
             uint64_t k = aKey;
             do {
@@ -2854,7 +2854,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSAnimAudioStateManager_4(Ta
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != sentinel);
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -2889,40 +2889,40 @@ class ScatterTable
 public:
     struct Entry
     {
-        uint32_t key;
+        uint32_t Key;
         unsigned char unknown004[4];
         Value value;
-        Entry* next;
+        Entry* pNext;
     };
 
     bool BSTScatterTableBase_GetAtImpl_RefAnimSounds(const uint32_t& key, Value& value);
 
     unsigned char unknown000[4];
-    uint32_t capacity;
+    uint32_t uiSize;
     unsigned char unknown008[8];
-    Entry* sentinel;
+    Entry* pTerminator;
     unsigned char unknown018[8];
-    Entry* entries;
+    Entry* pTable;
 };
 
 bool ScatterTable::BSTScatterTableBase_GetAtImpl_RefAnimSounds(const uint32_t& aKey, Value& aValue)
 {
     uint32_t hash = HashKey(aKey);
     Entry* found = 0;
-    if (entries)
+    if (pTable)
     {
-        Entry* entry = &entries[hash & (capacity - 1)];
-        if (entry && entry->next)
+        Entry* entry = &pTable[hash & (uiSize - 1)];
+        if (entry && entry->pNext)
         {
             do
             {
-                if (entry->key == aKey)
+                if (entry->Key == aKey)
                 {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != pTerminator);
         }
     }
     bool result = found != 0;
@@ -2936,11 +2936,11 @@ bool ScatterTable::BSTScatterTableBase_GetAtImpl_RefAnimSounds(const uint32_t& a
 namespace ns_BSTScatterTableBase_GetAtImpl_AnimSoundEntry {
 struct HashTable {
     uint32_t field_00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    HashEntry* sentinel;
+    HashEntry* pTerminator;
     uint64_t field_18;
-    HashEntry* entries;
+    HashEntry* pTable;
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
@@ -2953,8 +2953,8 @@ bool BSTScatterTableBase_GetAtImpl_AnimSoundEntry(HashTable* table, BSFixedStrin
     BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
 
     HashEntry* found = 0;
-    if (table->entries) {
-        HashEntry* entry = &table->entries[hash & (table->capacity - 1)];
+    if (table->pTable) {
+        HashEntry* entry = &table->pTable[hash & (table->uiSize - 1)];
         if (entry && entry->next) {
             do {
                 if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
@@ -2962,7 +2962,7 @@ bool BSTScatterTableBase_GetAtImpl_AnimSoundEntry(HashTable* table, BSFixedStrin
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != table->sentinel);
+            } while (entry && entry != table->pTerminator);
         }
     }
 
@@ -2977,17 +2977,17 @@ bool BSTScatterTableBase_GetAtImpl_AnimSoundEntry(HashTable* table, BSFixedStrin
 namespace ns_BSTScatterTableKernel_GetNewEntry_RefAnimSounds {
 // BSTScatterTableEntry<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTSmartPointer<`anonymous_namespace'::RefAnimSounds,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnonymous_namespace_RefAnimSoundsBSTSmartPointerIntrusiveRefCountEntry {
-    uint32_t key;
-    void* value;
-    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnonymous_namespace_RefAnimSoundsBSTSmartPointerIntrusiveRefCountEntry* next;
+    uint32_t Key;
+    void* Value;
+    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnonymous_namespace_RefAnimSoundsBSTSmartPointerIntrusiveRefCountEntry* pNext;
 };
 
 // BSTScatterTableKernel for keys BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>> and values BSTSmartPointer<`anonymous_namespace'::RefAnimSounds,BSTSmartPointerIntrusiveRefCount>: the counts of a hash table.
 struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnonymous_namespace_RefAnimSoundsBSTSmartPointerIntrusiveRefCountEntryKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
     BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnonymous_namespace_RefAnimSoundsBSTSmartPointerIntrusiveRefCountEntry* BSTScatterTableKernel_GetNewEntry_RefAnimSounds(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnonymous_namespace_RefAnimSoundsBSTSmartPointerIntrusiveRefCountEntry* entries);
@@ -2997,15 +2997,15 @@ struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnony
 BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnonymous_namespace_RefAnimSoundsBSTSmartPointerIntrusiveRefCountEntry* BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnonymous_namespace_RefAnimSoundsBSTSmartPointerIntrusiveRefCountEntryKernel::BSTScatterTableKernel_GetNewEntry_RefAnimSounds(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnonymous_namespace_RefAnimSoundsBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
     BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnonymous_namespace_RefAnimSoundsBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -3015,17 +3015,17 @@ BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnonymous_na
 namespace ns_BSTScatterTableKernel_GetNewEntry_AnimSoundEntry {
 // BSTScatterTableEntry<BSFixedString, BSTSmartPointer<`anonymous_namespace'::AnimSoundEntry,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct BSFixedStringBSTSmartPointerAnonymous_namespace_AnimSoundEntryBSTSmartPointerIntrusiveRefCountEntry {
-    void* key;
-    void* value;
-    BSFixedStringBSTSmartPointerAnonymous_namespace_AnimSoundEntryBSTSmartPointerIntrusiveRefCountEntry* next;
+    void* Key;
+    void* Value;
+    BSFixedStringBSTSmartPointerAnonymous_namespace_AnimSoundEntryBSTSmartPointerIntrusiveRefCountEntry* pNext;
 };
 
 // BSTScatterTableKernel for keys BSFixedString and values BSTSmartPointer<`anonymous_namespace'::AnimSoundEntry,BSTSmartPointerIntrusiveRefCount>: the counts of a hash table.
 struct BSFixedStringBSTSmartPointerAnonymous_namespace_AnimSoundEntryBSTSmartPointerIntrusiveRefCountEntryKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
     BSFixedStringBSTSmartPointerAnonymous_namespace_AnimSoundEntryBSTSmartPointerIntrusiveRefCountEntry* BSTScatterTableKernel_GetNewEntry_AnimSoundEntry(BSFixedStringBSTSmartPointerAnonymous_namespace_AnimSoundEntryBSTSmartPointerIntrusiveRefCountEntry* entries);
@@ -3035,15 +3035,15 @@ struct BSFixedStringBSTSmartPointerAnonymous_namespace_AnimSoundEntryBSTSmartPoi
 BSFixedStringBSTSmartPointerAnonymous_namespace_AnimSoundEntryBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTSmartPointerAnonymous_namespace_AnimSoundEntryBSTSmartPointerIntrusiveRefCountEntryKernel::BSTScatterTableKernel_GetNewEntry_AnimSoundEntry(BSFixedStringBSTSmartPointerAnonymous_namespace_AnimSoundEntryBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
     BSFixedStringBSTSmartPointerAnonymous_namespace_AnimSoundEntryBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -3237,7 +3237,7 @@ extern "C" void* MemoryManager_Instance_cbuffer;
 struct RefAnimSounds {
     uint8_t unk00[8];
     uint8_t unk08[0x28];
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 extern "C" void BSTSmartPointerIntrusiveRefCount_RefAnimSounds_Release(RefAnimSounds* apPtr)
@@ -3245,7 +3245,7 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_RefAnimSounds_Release(RefAnimSo
     if (apPtr == nullptr) {
         return;
     }
-    if (_InterlockedDecrement(&apPtr->refCount) == 0) {
+    if (_InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSTScatterTableBase_KillTable_AnimSoundEntry(&apPtr->unk08, &BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry_address, true);
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3267,16 +3267,16 @@ struct FormScatterTable
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
         void* item = value;
-        return BSTScatterTableKernel_ConditionalRemoveAt_RefAnimSounds(entries, hash, key, &item);
+        return BSTScatterTableKernel_ConditionalRemoveAt_RefAnimSounds(pTable, hash, key, &item);
     }
 
     uint32_t unk00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t grow;
-    void* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
     void* unk18;
-    void* entries;
+    void* pTable;
 };
 
 struct FormScatterMap
@@ -3335,7 +3335,7 @@ struct Arg;
 
 // An 8-byte value passed by copy.  src: reasoned name
 struct Value {
-    void* data;
+    void* pValueStore;
 };
 
 void BSTScatterTableKernel_ConditionalRemoveAt_RefAnimSounds(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
@@ -3344,7 +3344,7 @@ void BSTScatterTableKernel_ConditionalRemoveAt_RefAnimSounds(Arg* a, Arg* b, Arg
 void BSTScatterTableKernel_RemoveAt_RefAnimSounds(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = aValue;
+    functor.pValueStore = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_RefAnimSounds(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_RefAnimSounds
@@ -3355,7 +3355,7 @@ struct Arg;
 
 // An 8-byte value passed by copy.  src: reasoned name
 struct Value {
-    void* data;
+    void* pValueStore;
 };
 
 void BSTScatterTableKernel_ConditionalRemoveAt_AnimSoundEntry(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
@@ -3364,7 +3364,7 @@ void BSTScatterTableKernel_ConditionalRemoveAt_AnimSoundEntry(Arg* a, Arg* b, Ar
 void BSTScatterTableKernel_RemoveAt_AnimSoundEntry(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = aValue;
+    functor.pValueStore = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_AnimSoundEntry(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_AnimSoundEntry
@@ -3469,7 +3469,7 @@ struct MapValue;
 struct IdMap
 {
     uint8_t headerData[0x20];
-    MapEntry* entries;  // 0x20
+    MapEntry* pTable;  // 0x20
 };
 
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, int seed);
@@ -3481,7 +3481,7 @@ void BSTScatterTableBase_RemoveAtImpl_BGSAnimAudioStateManager_2(IdMap* map, con
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
     MapValue* entryValue = value;
-    BSTScatterTableKernel_ConditionalRemoveAt_RefAnimSounds(map, map->entries, hash, aKey, &entryValue);
+    BSTScatterTableKernel_ConditionalRemoveAt_RefAnimSounds(map, map->pTable, hash, aKey, &entryValue);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSAnimAudioStateManager_2
 
@@ -3493,13 +3493,13 @@ struct BSFixedString {
 
 struct EntryValue;
 struct EntryReference {
-    EntryValue* pointer;
+    EntryValue* pPtr;
 };
 
 struct TableEntry {
-    BSFixedString key;
-    EntryReference value;
-    TableEntry* next;
+    BSFixedString Key;
+    EntryReference Value;
+    TableEntry* pNext;
 };
 
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uintptr_t value, uint32_t seed);
@@ -3508,18 +3508,18 @@ extern void BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartPointerIntrus
 extern void BSTScatterTableEntry_dtor_AnimSoundEntry(TableEntry* entry);
 
 struct TableIterator {
-    TableEntry* current;
-    TableEntry* end;
+    TableEntry* pCurr;
+    TableEntry* pEnd;
 
-    TableIterator(TableEntry* entry, TableEntry* limit) : current(entry), end(limit) {}
+    TableIterator(TableEntry* entry, TableEntry* limit) : pCurr(entry), pEnd(limit) {}
 
     void SkipEmpty() {
         bool found = false;
-        while (!found && current < end) {
-            if (current->next)
+        while (!found && pCurr < pEnd) {
+            if (pCurr->pNext)
                 found = true;
             else
-                ++current;
+                ++pCurr;
         }
     }
 };
@@ -3537,26 +3537,26 @@ struct ResourceTable {
 };
 
 TableIterator ResourceTable::BSTScatterTableBase_RemoveAtImpl_BSFixedString_BSTSmartPointer_AnimSoundEntry_BGSAnimAudioStateManager(const TableIterator& aWhere) {
-    TableEntry* current = aWhere.current;
+    TableEntry* current = aWhere.pCurr;
     if (current) {
-        TableEntry* removed = current->next;
+        TableEntry* removed = current->pNext;
         if (removed) {
             if (removed == endOfChain) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uintptr_t>(current->key.pData), 0);
+                BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uintptr_t>(current->Key.pData), 0);
                 TableEntry* first = entries + ((capacity - 1) & hash);
                 if (first != current) {
                     TableEntry* previous = first;
-                    while (previous->next != current)
-                        previous = previous->next;
-                    previous->next = endOfChain;
+                    while (previous->pNext != current)
+                        previous = previous->pNext;
+                    previous->pNext = endOfChain;
                 }
                 removed = current;
                 ++current;
             } else {
-                BSFixedString_operator_assign(&current->key, &removed->key);
-                BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager(&current->value, &removed->value);
-                current->next = removed->next;
+                BSFixedString_operator_assign(&current->Key, &removed->Key);
+                BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager(&current->Value, &removed->Value);
+                current->pNext = removed->pNext;
                 if (removed < current)
                     ++current;
             }
@@ -3564,11 +3564,11 @@ TableIterator ResourceTable::BSTScatterTableBase_RemoveAtImpl_BSFixedString_BSTS
             ++freeCount;
         }
 
-        TableIterator next(current, aWhere.end);
+        TableIterator next(current, aWhere.pEnd);
         next.SkipEmpty();
-        current = next.current;
+        current = next.pCurr;
     }
-    return TableIterator(current, aWhere.end);
+    return TableIterator(current, aWhere.pEnd);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSFixedString_BSTSmartPointer_AnimSoundEntry_BGSAnimAudioStateManager
 
@@ -3644,10 +3644,10 @@ namespace ns_BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager_3 {
 struct ScatterTable
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
 extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_RefAnimSounds(ScatterTable* table, ScatterEntry* entries);
@@ -3658,17 +3658,17 @@ bool BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager_3(ScatterTable* table,
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_RefAnimSounds(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -3680,7 +3680,7 @@ bool BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager_3(ScatterTable* table,
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }

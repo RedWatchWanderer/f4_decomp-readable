@@ -37,8 +37,8 @@ struct Mid : public Base {
 };
 
 struct LocalOp : public Mid {
-    Arr a1;
-    Arr a2;
+    Arr m_localPNTBs;
+    Arr m_localUnpackedPNTBs;
 
     // Constructs mesh operator with identifier, empty arrays, and operator name.
     // src: reasoned name
@@ -114,14 +114,14 @@ class hclBoneSpaceMeshMeshDeformPNTBOperator : public hclOperator_hclBoneSpaceMe
 public:
     virtual ~hclBoneSpaceMeshMeshDeformPNTBOperator() throw();
 
-    hkArray<Element1> arrayB;     // 0x98
-    hkArray<Element0> arrayA;     // 0xa8
+    hkArray<Element1> m_localPNTBs;     // 0x98
+    hkArray<Element0> m_localUnpackedPNTBs;     // 0xa8
 };
 
 hclBoneSpaceMeshMeshDeformPNTBOperator::~hclBoneSpaceMeshMeshDeformPNTBOperator() throw()
 {
-    arrayA.clearAndDeallocate();
-    arrayB.clearAndDeallocate();
+    m_localUnpackedPNTBs.clearAndDeallocate();
+    m_localPNTBs.clearAndDeallocate();
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_dtor
 
@@ -148,8 +148,8 @@ struct Object;
 struct Object
 {
 	char pad00[0x20];
-	unsigned int u20;
-	unsigned int u24;
+	unsigned int m_inputBufferIdx;
+	unsigned int m_outputBufferIdx;
 	char pad28[0x18];
 	Member40_Object k40;
 };
@@ -160,12 +160,12 @@ void hclBoneSpaceDeformer_flagVerticesWritten(void*, unsigned __int64, unsigned 
 
 void hclBoneSpaceMeshMeshDeformPNTBOperator_getBufferUsage(Object* apThis, unsigned __int64 auiArg1)
 {
-	hclBufferUsageTracker_flagTrianglesRead(auiArg1, apThis->u20);
-	hclBufferUsageTracker_flagAllVerticesRead(auiArg1, apThis->u20, hclBufferUsage::COMPONENT_POSITION);
-	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, auiArg1, apThis->u24, hclBufferUsage::COMPONENT_POSITION);
-	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, auiArg1, apThis->u24, hclBufferUsage::COMPONENT_NORMAL);
-	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, auiArg1, apThis->u24, hclBufferUsage::COMPONENT_TANGENT);
-	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, auiArg1, apThis->u24, hclBufferUsage::COMPONENT_BITANGENT);
+	hclBufferUsageTracker_flagTrianglesRead(auiArg1, apThis->m_inputBufferIdx);
+	hclBufferUsageTracker_flagAllVerticesRead(auiArg1, apThis->m_inputBufferIdx, hclBufferUsage::COMPONENT_POSITION);
+	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, auiArg1, apThis->m_outputBufferIdx, hclBufferUsage::COMPONENT_POSITION);
+	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, auiArg1, apThis->m_outputBufferIdx, hclBufferUsage::COMPONENT_NORMAL);
+	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, auiArg1, apThis->m_outputBufferIdx, hclBufferUsage::COMPONENT_TANGENT);
+	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, auiArg1, apThis->m_outputBufferIdx, hclBufferUsage::COMPONENT_BITANGENT);
 }
 
 // @f4 0x141eb6b80  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPNTBOperatorCpu.cpp:46

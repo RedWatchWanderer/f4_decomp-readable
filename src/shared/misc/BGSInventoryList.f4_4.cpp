@@ -155,13 +155,13 @@ public:
 
     bool HasType(unsigned char aeType)
     {
-        BSAutoReadLock kLock(kExtraRWLock);
-        return kBaseList.HasExtra(aeType);
+        BSAutoReadLock kLock(ExtraRWLock);
+        return ExtraData.HasExtra(aeType);
     }
 
     void* unk00;
-    BaseExtraList kBaseList;
-    BSReadWriteLock kExtraRWLock;
+    BaseExtraList ExtraData;
+    BSReadWriteLock ExtraRWLock;
 };
 
 bool ContainsFromAliasExtraData(const ExtraDataList* apList);
@@ -172,7 +172,7 @@ class TESForm
 public:
     virtual ~TESForm();
 
-    TESFileArray* pSourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;

@@ -53,7 +53,7 @@ public:
 class BGSConstructibleObject : public TESForm {
 public:
     char recipeData[0x50 - sizeof(TESForm)];
-    Components* requiredItems;
+    Components* pRequiredItemA;
     char conditions[0x20];
     BGSTypedKeywordValueArray<9> keywords;
     static BGSConstructibleObject* FindRecipe(const TESForm*);
@@ -138,7 +138,7 @@ struct Accumulator {
 struct ProcessRecipe {
     Counts& counts;
     void operator()(BGSConstructibleObject* recipe) const {
-        Components* items = recipe->requiredItems;
+        Components* items = recipe->pRequiredItemA;
         Accumulator output = {counts};
         if (items) {
             RequirementIterator item = {Begin(*items)};

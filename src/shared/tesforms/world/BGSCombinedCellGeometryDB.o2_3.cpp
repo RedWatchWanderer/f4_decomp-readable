@@ -96,9 +96,9 @@ public:
     virtual void UnknownVirtual238();
     virtual void UnknownVirtual240();
     virtual void UnknownVirtual248();
-    TESFileArray* pUnknown08;   // meaning unknown
-    unsigned int uiUnknown10;   // meaning unknown
-    unsigned int uiUnknown14;   // meaning unknown
+    TESFileArray* SourceFiles;   // meaning unknown
+    unsigned int iFormFlags;   // meaning unknown
+    unsigned int iFormID;   // meaning unknown
     unsigned long long uiUnknown18;   // meaning unknown
 };
 
@@ -189,14 +189,14 @@ public:
     unsigned long long uiUnknown48;   // meaning unknown
     unsigned long long uiUnknown50;   // meaning unknown
     unsigned long long uiUnknown58;   // meaning unknown
-    unsigned long long uiUnknown60;   // meaning unknown
-    unsigned long long uiUnknown68;   // meaning unknown
+    unsigned long long mLock;   // meaning unknown
+    unsigned long long pSinksA_pBuffer;   // meaning unknown
     unsigned long long uiUnknown70;   // meaning unknown
     unsigned long long uiUnknown78;   // meaning unknown
-    unsigned long long uiUnknown80;   // meaning unknown
+    unsigned long long pPendingRegistersA_pBuffer;   // meaning unknown
     unsigned long long uiUnknown88;   // meaning unknown
     unsigned long long uiUnknown90;   // meaning unknown
-    unsigned long long uiUnknown98;   // meaning unknown
+    unsigned long long pPendingUnregistersA_pBuffer;   // meaning unknown
     unsigned long long uiUnknownA0;   // meaning unknown
     unsigned long long uiUnknownA8;   // meaning unknown
     unsigned long long uiUnknownB0;   // meaning unknown

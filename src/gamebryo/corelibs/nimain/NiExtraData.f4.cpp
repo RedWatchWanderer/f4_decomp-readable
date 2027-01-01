@@ -34,7 +34,7 @@ struct AutoMemContext {
 
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     BSFixedString() { BSFixedString_ctor(this); }
 };
 
@@ -42,7 +42,7 @@ class __declspec(novtable) NiObject {
 public:
     NiObject() { NiObject_ctor(this); }
     virtual ~NiObject();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 class NiExtraData : public NiObject {
@@ -100,25 +100,25 @@ protected:
     int FindIndex(const BSFixedString& arKey) const;
 
 public:
-    NiExtraData** m_ppkExtraData;     // +0x00
-    uint32_t m_uiCapacity;            // +0x08
+    NiExtraData** ExtraA_pBuffer;     // +0x00
+    uint32_t ExtraA_iAllocSize;            // +0x08
     uint32_t m_uiUnknown0C;           // +0x0C
-    uint32_t m_uiSize;                // +0x10
+    uint32_t ExtraA_iSize;                // +0x10
     uint32_t m_uiUnknown14;           // +0x14
-    mutable BSReadWriteLock m_kLock;  // +0x18
+    mutable BSReadWriteLock Lock;  // +0x18
 };
 
 int NiExtraDataContainer::FindIndex(const BSFixedString& arKey) const
 {
-    BSAutoReadLock kLock(&m_kLock);
+    BSAutoReadLock kLock(&Lock);
     const char* key = arKey.QString();
     int index = -1;
-    for (uint32_t i = 0; i < m_uiSize; ++i)
+    for (uint32_t i = 0; i < ExtraA_iSize; ++i)
     {
         NiExtraData* data;
         {
-            BSAutoReadLock kArrayLock(&m_kLock);
-            data = m_ppkExtraData[i];
+            BSAutoReadLock kArrayLock(&Lock);
+            data = ExtraA_pBuffer[i];
         }
         if (data && data->m_kName.QString() == key)
         {
@@ -332,11 +332,11 @@ public:
     unsigned __int64 BinaryWrite(const void* apBuffer, unsigned __int64 auiBytes)
     {
         const unsigned __int64 uiWritten = Write(apBuffer, auiBytes);
-        uiAbsoluteCurrentPos += uiWritten;
+        m_uiAbsoluteCurrentPos += uiWritten;
         return uiWritten;
     }
 
-    unsigned __int64 uiAbsoluteCurrentPos;   // 0x08
+    unsigned __int64 m_uiAbsoluteCurrentPos;   // 0x08
 };
 
 // src: Gamebryo (NiStream: the output stream at 0x3a0; slot 11 saves an object's link id)
@@ -357,7 +357,7 @@ public:
     virtual void SaveLinkID(const NiObject* apObject) throw();   // slot 11 (+0x58)
 
     char cStreamData[0x3a0 - 0x8];
-    NiBinaryStream* pOStr;   // 0x3a0
+    NiBinaryStream* m_pkOstr;   // 0x3a0
 };
 
 // src: PC_PDB_2019 (NiExtraDataContainer: the extra data at 0x0, its lock at 0x18)
@@ -366,25 +366,25 @@ class NiExtraDataContainer
 protected:
     void SaveBinary(NiStream& arStream);
 
-    BSTArray<NiExtraData*> kExtraData;   // 0x00
-    BSReadWriteLock kLock;               // 0x18
+    BSTArray<NiExtraData*> ExtraA;   // 0x00
+    BSReadWriteLock Lock;               // 0x18
 };
 
 // Saves the links to the extra data that is saved: their count, then each link.
 // src: PC_PDB_2019 0x141b96d70
 void NiExtraDataContainer::SaveBinary(NiStream& arStream)
 {
-    BSAutoReadLock kLocker(&kLock);
+    BSAutoReadLock kLocker(&Lock);
     unsigned int uistream = 0;
-    for (BSTArray<NiExtraData*>::iterator it = kExtraData.begin(), itEnd = kExtraData.end(); it != itEnd; ++it)
+    for (BSTArray<NiExtraData*>::iterator it = ExtraA.begin(), itEnd = ExtraA.end(); it != itEnd; ++it)
     {
         if ((*it)->IsStreamable())
             ++uistream;
     }
-    arStream.pOStr->BinaryWrite(&uistream, sizeof(uistream));
+    arStream.m_pkOstr->BinaryWrite(&uistream, sizeof(uistream));
     if (uistream)
     {
-        for (BSTArray<NiExtraData*>::iterator it = kExtraData.begin(), itEnd = kExtraData.end(); it != itEnd; ++it)
+        for (BSTArray<NiExtraData*>::iterator it = ExtraA.begin(), itEnd = ExtraA.end(); it != itEnd; ++it)
         {
             if (*it && (*it)->IsStreamable())
                 arStream.SaveLinkID(*it);

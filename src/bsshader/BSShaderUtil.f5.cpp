@@ -165,21 +165,21 @@ public:
     void UpdateQueuedLight(BSLight* apLight);
 
     unsigned char pad140[0x18];
-    void* pLightListData;                // 0x158
-    unsigned int uiLightListCap;         // 0x160
+    void* lLightList_pBuffer;                // 0x158
+    unsigned int lLightList_iAllocSize;         // 0x160
     unsigned int uiLightListAlloc;       // 0x164
-    unsigned int uiLightListSize;        // 0x168
+    unsigned int lLightList_iSize;        // 0x168
     unsigned int pad16C;
-    void* pShadowLightListData;          // 0x170
-    unsigned int uiShadowLightListCap;   // 0x178
+    void* lShadowLightList_pBuffer;          // 0x170
+    unsigned int lShadowLightList_iAllocSize;   // 0x178
     unsigned int uiShadowLightListAlloc; // 0x17c
-    unsigned int uiShadowLightListSize;  // 0x180
+    unsigned int lShadowLightList_iSize;  // 0x180
     unsigned char pad184[0x174];
     float fWorldWetnessLevel;            // 0x2f8
     unsigned char pad2FC[0x34];
 
-    unsigned short GetLightCount() const { return static_cast<unsigned short>(uiLightListSize); }
-    unsigned short GetShadowLightCount() const { return static_cast<unsigned short>(uiShadowLightListSize); }
+    unsigned short GetLightCount() const { return static_cast<unsigned short>(lLightList_iSize); }
+    unsigned short GetShadowLightCount() const { return static_cast<unsigned short>(lShadowLightList_iSize); }
 };
 
 class BSRenderPass
@@ -310,7 +310,7 @@ public:
     void RenderEffect(ImageSpaceEffectEnum aeEffect, int aiSource, int aiTarget, ImageSpaceEffectParam* apParam);
 
     unsigned char pad00[0x18];
-    ImageSpaceEffect** ppEffectList; // 0x18 (NiTPrimitiveArray::m_pBase at +0x10 + 0x08)
+    ImageSpaceEffect** pEffectList_m_pBase; // 0x18 (NiTPrimitiveArray::m_pBase at +0x10 + 0x08)
 };
 
 template <class T, class Alloc, unsigned int N>
@@ -647,7 +647,7 @@ void BSShaderUtil::RenderSceneDeferred(
     BSGraphics_RenderTargetManager_SyncRenderTarget(&BSGraphics_gRenderTargetManager, 32, 5);
     BSGraphics_RenderTargetManager_SyncDepthTarget(&BSGraphics_gRenderTargetManager, 1);
 
-    if (ImageSpaceManager_pInstance->ppEffectList[ImageSpaceManager::EFFECT_SAO]->IsActive())
+    if (ImageSpaceManager_pInstance->pEffectList_m_pBase[ImageSpaceManager::EFFECT_SAO]->IsActive())
     {
         BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(0, -1, BSGraphics::SRTM_NO_CLEAR);
         BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(1, -1, BSGraphics::SRTM_NO_CLEAR);
@@ -660,7 +660,7 @@ void BSShaderUtil::RenderSceneDeferred(
         ImageSpaceManager_pInstance->RenderEffect(ImageSpaceManager::EFFECT_SAO, 0, 37, 0);
     }
 
-    if (ImageSpaceManager_pInstance->ppEffectList[ImageSpaceManager::EFFECT_SAO_CS]->IsActive())
+    if (ImageSpaceManager_pInstance->pEffectList_m_pBase[ImageSpaceManager::EFFECT_SAO_CS]->IsActive())
     {
         BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(0, -1, BSGraphics::SRTM_NO_CLEAR);
         BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(1, -1, BSGraphics::SRTM_NO_CLEAR);
@@ -677,7 +677,7 @@ void BSShaderUtil::RenderSceneDeferred(
     {
         ImageSpaceEffectScalableAmbientObscuranceCS_IsDownscaled = false;
         static_cast<ImageSpaceEffectScalableAmbientObscuranceCS*>(
-            ImageSpaceManager_pInstance->ppEffectList[ImageSpaceManager::EFFECT_SAO_CS])->ActivateFullResolution();
+            ImageSpaceManager_pInstance->pEffectList_m_pBase[ImageSpaceManager::EFFECT_SAO_CS])->ActivateFullResolution();
         DrawWorld::NvidiaHBAO();
     }
 
@@ -916,10 +916,10 @@ void BSShaderUtil::RenderSceneDeferred(
     {
         uiCompositePass = 0x68;
     }
-    if (ImageSpaceManager_pInstance->ppEffectList[ImageSpaceManager::EFFECT_AO]->IsActive() ||
-        ImageSpaceManager_pInstance->ppEffectList[ImageSpaceManager::EFFECT_SAO]->IsActive() ||
+    if (ImageSpaceManager_pInstance->pEffectList_m_pBase[ImageSpaceManager::EFFECT_AO]->IsActive() ||
+        ImageSpaceManager_pInstance->pEffectList_m_pBase[ImageSpaceManager::EFFECT_SAO]->IsActive() ||
         static_cast<ImageSpaceEffectScalableAmbientObscuranceCS*>(
-            ImageSpaceManager_pInstance->ppEffectList[ImageSpaceManager::EFFECT_SAO_CS])->AOEnabled)
+            ImageSpaceManager_pInstance->pEffectList_m_pBase[ImageSpaceManager::EFFECT_SAO_CS])->AOEnabled)
     {
         uiCompositePass |= 0x200;
     }

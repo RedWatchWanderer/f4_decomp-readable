@@ -25,7 +25,7 @@ struct hkbMoveBoneAttachmentModifier
     uint8_t pad5c[0x4];
     uint8_t m60; // +0x60
     uint8_t pad61[0x7];
-    unsigned char m68; // +0x68
+    void* m_localFrame; // +0x68
 };
 
 extern unsigned char hkbMoveBoneAttachmentModifier_vftable[];
@@ -39,7 +39,7 @@ void* hkbMoveBoneAttachmentModifier_ctor(hkbMoveBoneAttachmentModifier* apArg1)
     (&apArg1->m0)[0] = hkbMoveBoneAttachmentModifier_vftable;
     (&apArg1->m_activateEventId)[0] = 0xffffffff;
     hkStringPtr_ctor(&apArg1->m60);
-    hkStringPtr_ctor(&apArg1->m68);
+    hkStringPtr_ctor(&apArg1->m_localFrame);
     return apArg1;
 }
 }   // namespace ns_hkbMoveBoneAttachmentModifier_ctor
@@ -58,20 +58,20 @@ struct hkbMoveBoneAttachmentModifier
     uint8_t pad5c[0x4];
     unsigned char m60; // +0x60
     uint8_t pad61[0x7];
-    unsigned char m68; // +0x68
+    void* m_localFrame; // +0x68
 };
 
 struct Object2
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0x7];
-    int m58; // +0x58
+    int m_activateEventId; // +0x58
     uint8_t pad5c[0x4];
     unsigned char m60; // +0x60
     uint8_t pad61[0x7];
-    unsigned char m68; // +0x68
+    void* m_localFrame; // +0x68
 };
 
 extern unsigned char hkbModifier_vftable[];
@@ -83,11 +83,11 @@ void* hkbMoveBoneAttachmentModifier_ctor_2(Object2* apArg1, hkbMoveBoneAttachmen
 {
     hkbNode_ctor(apArg1, other);
     apArg1->m0 = hkbModifier_vftable;
-    apArg1->m50 = other->m_enable_m_bool;
+    apArg1->m_enable = other->m_enable_m_bool;
     apArg1->m0 = hkbMoveBoneAttachmentModifier_vftable;
-    apArg1->m58 = other->m_activateEventId;
+    apArg1->m_activateEventId = other->m_activateEventId;
     hkStringPtr_ctor_2(&apArg1->m60, &other->m60);
-    hkStringPtr_ctor_2(&apArg1->m68, &other->m68);
+    hkStringPtr_ctor_2(&apArg1->m_localFrame, &other->m_localFrame);
     return apArg1;
 }
 }   // namespace ns_hkbMoveBoneAttachmentModifier_ctor_2
@@ -117,19 +117,19 @@ struct ActivateEvent
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_userData;
+    uint64_t m_name;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
     uint64_t unk50;
-    int32_t eventType;
+    int32_t m_activateEventId;
     uint32_t unk5c;
-    uint64_t attachment;
-    uint64_t localFrame;
+    uint64_t m_attachment;
+    uint64_t m_localFrame;
 };
 
 int hkString_strLen(uint64_t handle);
@@ -137,20 +137,20 @@ void hkStringPtr_operator_assign_char(void* errorSink, const char* message);
 
 bool hkbMoveBoneAttachmentModifier_isValid(ActivateEvent* event, void* unused, void* errorSink)
 {
-    if (event->eventType == -1)
+    if (event->m_activateEventId == -1)
     {
         hkStringPtr_operator_assign_char(errorSink, "An activate event must be specified.");
         return false;
     }
 
-    uint64_t localFrame = event->localFrame & ~1ull;
+    uint64_t localFrame = event->m_localFrame & ~1ull;
     if (localFrame == 0 || hkString_strLen(localFrame) < 1)
     {
         hkStringPtr_operator_assign_char(errorSink, "A local frame must be specified.");
         return false;
     }
 
-    uint64_t attachment = event->attachment & ~1ull;
+    uint64_t attachment = event->m_attachment & ~1ull;
     if (attachment == 0 || hkString_strLen(attachment) < 1)
     {
         hkStringPtr_operator_assign_char(errorSink, "An attachment must be specified.");
@@ -171,13 +171,13 @@ struct hkbNode
 {
     void* vtable;
     unsigned char rest[0x3b];
-    unsigned char flags;
+    unsigned char m_type;
     unsigned char tail[0x1c];
 };
 
 struct hkStringPtr
 {
-    void* data;
+    void* m_stringAndFlag;
 };
 
 extern void hkbNode_ctor_hkFinishLoadedObjectFlag(hkbNode* node, hkFinishLoadedObjectFlag flag);
@@ -186,8 +186,8 @@ extern void hkStringPtr_ctor_hkFinishLoadedObjectFlag(hkStringPtr* string, hkFin
 struct hkbMoveBoneAttachmentModifier
 {
     hkbNode base;
-    hkStringPtr attachment;
-    hkStringPtr localFrame;
+    hkStringPtr m_attachment;
+    hkStringPtr m_localFrame;
     unsigned char tail[0x18];
 
     hkbMoveBoneAttachmentModifier(hkFinishLoadedObjectFlag flag);
@@ -197,10 +197,10 @@ hkbMoveBoneAttachmentModifier::hkbMoveBoneAttachmentModifier(hkFinishLoadedObjec
 {
     hkbNode_ctor_hkFinishLoadedObjectFlag(&base, flag);
     base.vtable = hkbMoveBoneAttachmentModifier_vftable;
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&attachment, flag);
-    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&localFrame, flag);
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&m_attachment, flag);
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&m_localFrame, flag);
     if (flag.m_finishing != 0)
-        base.flags = 0x53;
+        base.m_type = 0x53;
 }
 }   // namespace ns_hkbMoveBoneAttachmentModifier_ctor_hkFinishLoadedObjectFlag
 
@@ -213,7 +213,7 @@ struct hkbMoveBoneAttachmentModifier
     uint8_t pad0[0x60];
     unsigned char m60; // +0x60
     uint8_t pad61[0x7];
-    unsigned char m68; // +0x68
+    void* m_localFrame; // +0x68
 };
 
 void hkStringPtr_dtor(void*);
@@ -221,7 +221,7 @@ void hkbNode_dtor(void*);
 
 void hkbMoveBoneAttachmentModifier_dtor(hkbMoveBoneAttachmentModifier* apArg1)
 {
-    hkStringPtr_dtor(&apArg1->m68);
+    hkStringPtr_dtor(&apArg1->m_localFrame);
     hkStringPtr_dtor(&apArg1->m60);
     hkbNode_dtor(apArg1);
 }

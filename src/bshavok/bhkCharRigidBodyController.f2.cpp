@@ -97,7 +97,7 @@ class bhkPhysicsSystem {
 public:
   virtual ~bhkPhysicsSystem();
   virtual void DeleteThis();
-  long refCount;
+  long m_uiRefCount;
   void *spSystemData, *spSystemInstance;
   bool ActivateOnAdd;
   void* operator new(size_t size) throw() {
@@ -170,9 +170,9 @@ void bhkCharRigidBodyController::InitPhysicsSystemImpl(const bhkCharacterControl
   bhkPhysicsSystem* system = new bhkPhysicsSystem(*pdata);
   bhkPhysicsSystem* previous = spSystem;
   if (previous != system) {
-    if (system) _InterlockedIncrement(&system->refCount);
+    if (system) _InterlockedIncrement(&system->m_uiRefCount);
     spSystem = system;
-    if (previous && !_InterlockedDecrement(&previous->refCount)) previous->DeleteThis();
+    if (previous && !_InterlockedDecrement(&previous->m_uiRefCount)) previous->DeleteThis();
   }
   spSystem->ActivateOnAdd = true;
   pdata->removeReference();

@@ -237,16 +237,16 @@ template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 namespace ns_hkbEventRangeData_dtor {
 // src: PC_PDB_2019 0x141de2ca0
 
-struct hkbClipTrigger {
+struct hkbEventRangeData {
     uint8_t unk00[0x10];
-    hkRefObj* m_pntr;
+    hkRefObj* m_event_m_payload;
 };
 
-void target(hkbClipTrigger* self) {
-    if (self->m_pntr) {
-        self->m_pntr->removeReference();
+void target(hkbEventRangeData* self) {
+    if (self->m_event_m_payload) {
+        self->m_event_m_payload->removeReference();
     }
-    self->m_pntr = nullptr;
+    self->m_event_m_payload = nullptr;
 }
 }   // namespace ns_hkbEventRangeData_dtor
 

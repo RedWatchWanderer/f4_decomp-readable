@@ -15,7 +15,7 @@ class QueuedNodeAttaches {
     NiNode* node;
     void* context;
     struct AttachQueue {
-        void* data;
+        void* pHead;
     } attaches;
 public:
     ~QueuedNodeAttaches() throw()

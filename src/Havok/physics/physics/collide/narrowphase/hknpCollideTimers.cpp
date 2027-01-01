@@ -75,17 +75,17 @@ struct hkMonitorStream {
 
 struct hknpCvxCvxDetectorTimers {
     typedef hkMonitorStream::TimerCommand TimerCommand;
-    TimerCommand m_cvx;
+    TimerCommand m_CvxCvx;
     TimerCommand m_checkContactCache;
     unsigned m_maxRotationExceeded;
     unsigned m_maxPositionExceeded;
     TimerCommand m_reuseContactCache;
-    unsigned m_numCachesReused;
+    unsigned m_reuseContactCache_m_compositeNumCachesReused;
     unsigned m_pad;
-    TimerCommand m_cvxReuse;
-    TimerCommand m_gsk;
-    unsigned m_rerunGsk;
-    unsigned m_skipped;
+    TimerCommand m_cvxCvxTimers_m_CvxCvx;
+    TimerCommand m_cvxCvxTimers_m_Gsk;
+    unsigned m_cvxCvxTimers_m_rerunGskBecauseOfNormal;
+    unsigned m_cvxCvxTimers_m_skippedSinceNoPredictedHit;
     TimerCommand m_buildJac;
 
     void exportTimers(hkMonitorStream& stream);
@@ -110,23 +110,23 @@ void hknpCvxCvxDetectorTimers::exportTimers(hkMonitorStream& stream)
     stream.timerEnd(m_checkContactCache, cap);
     if ((unsigned)m_reuseContactCache.m_time1) {
         stream.command("YtreuseContactCache", cap);
-        if (m_numCachesReused)
-            stream.addValue("MicompositeNumCachesReused", m_numCachesReused, cap);
+        if (m_reuseContactCache_m_compositeNumCachesReused)
+            stream.addValue("MicompositeNumCachesReused", m_reuseContactCache_m_compositeNumCachesReused, cap);
         stream.timerEnd(m_reuseContactCache, cap);
     }
     stream.command("YtCvxCvx", cap);
     stream.command("YtGsk", cap);
-    if (m_rerunGsk)
-        stream.addValue("MirerunGskBecauseOfNormal", m_rerunGsk, cap);
-    if (m_skipped)
-        stream.addValue("MiskippedSinceNoPredictedHit", m_skipped, cap);
-    stream.timerEnd(m_gsk, cap);
-    stream.timerEnd(m_cvxReuse, cap);
+    if (m_cvxCvxTimers_m_rerunGskBecauseOfNormal)
+        stream.addValue("MirerunGskBecauseOfNormal", m_cvxCvxTimers_m_rerunGskBecauseOfNormal, cap);
+    if (m_cvxCvxTimers_m_skippedSinceNoPredictedHit)
+        stream.addValue("MiskippedSinceNoPredictedHit", m_cvxCvxTimers_m_skippedSinceNoPredictedHit, cap);
+    stream.timerEnd(m_cvxCvxTimers_m_Gsk, cap);
+    stream.timerEnd(m_cvxCvxTimers_m_CvxCvx, cap);
     if ((unsigned)m_buildJac.m_time1) {
         stream.command("YtbuildJac", cap);
         stream.timerEndTimes(m_buildJac, cap);
     }
-    stream.timerEndTimes(m_cvx, cap);
+    stream.timerEndTimes(m_CvxCvx, cap);
 }
 }   // namespace ns_hknpCvxCvxDetectorTimers_exportTimers
 
@@ -257,14 +257,14 @@ struct hknpCvxCompositeKeysTimers {
     TimerCommand m_getData;
     TimerCommand m_getLeafShapes;
     TimerCommand m_createNewCache;
-    TimerCommand m_cvx;
-    TimerCommand m_gsk;
-    unsigned m_rerunGsk;
-    unsigned m_skipped;
-    TimerCommand m_vsPlane;
+    TimerCommand m_cvxCvxTimers_m_CvxCvx;
+    TimerCommand m_cvxCvxTimers_m_Gsk;
+    unsigned m_cvxCvxTimers_m_rerunGskBecauseOfNormal;
+    unsigned m_cvxCvxTimers_m_skippedSinceNoPredictedHit;
+    TimerCommand m_CvxVsPlane;
     TimerCommand m_pad2;
-    TimerCommand m_weld;
-    TimerCommand m_modifiers;
+    TimerCommand m_weldingModifier;
+    TimerCommand m_processModifiers;
 
     void exportTimers(hkMonitorStream& stream);
 };
@@ -286,23 +286,23 @@ void hknpCvxCompositeKeysTimers::exportTimers(hkMonitorStream& stream)
     stream.timerEndTimes(m_createNewCache, cap);
     stream.command("YtCvxCvx", cap);
     stream.command("YtGsk", cap);
-    if (m_rerunGsk)
-        stream.addValue("MirerunGskBecauseOfNormal", m_rerunGsk, cap);
-    if (m_skipped)
-        stream.addValue("MiskippedSinceNoPredictedHit", m_skipped, cap);
-    stream.timerEnd(m_gsk, cap);
-    stream.timerEnd(m_cvx, cap);
-    if ((unsigned)m_vsPlane.m_time1) {
+    if (m_cvxCvxTimers_m_rerunGskBecauseOfNormal)
+        stream.addValue("MirerunGskBecauseOfNormal", m_cvxCvxTimers_m_rerunGskBecauseOfNormal, cap);
+    if (m_cvxCvxTimers_m_skippedSinceNoPredictedHit)
+        stream.addValue("MiskippedSinceNoPredictedHit", m_cvxCvxTimers_m_skippedSinceNoPredictedHit, cap);
+    stream.timerEnd(m_cvxCvxTimers_m_Gsk, cap);
+    stream.timerEnd(m_cvxCvxTimers_m_CvxCvx, cap);
+    if ((unsigned)m_CvxVsPlane.m_time1) {
         stream.command("YtCvxVsPlane", cap);
-        stream.timerEndTimes(m_vsPlane, cap);
+        stream.timerEndTimes(m_CvxVsPlane, cap);
     }
-    if ((unsigned)m_weld.m_time1) {
+    if ((unsigned)m_weldingModifier.m_time1) {
         stream.command("YtweldingModifier", cap);
-        stream.timerEndTimes(m_weld, cap);
+        stream.timerEndTimes(m_weldingModifier, cap);
     }
-    if ((unsigned)m_modifiers.m_time1) {
+    if ((unsigned)m_processModifiers.m_time1) {
         stream.command("YtprocessModifiers", cap);
-        stream.timerEndTimes(m_modifiers, cap);
+        stream.timerEndTimes(m_processModifiers, cap);
     }
 }
 }   // namespace ns_hknpCvxCompositeKeysTimers_exportTimers
@@ -374,15 +374,15 @@ struct hknpCvxCompositeKeysTimers {
 
 struct hknpCvxCompositeTimers {
     typedef hkMonitorStream::TimerCommand Timer;
-    Timer composite;
-    Timer queryAabb;
-    Timer sort;
-    unsigned numHits;
-    Timer reuse;
-    unsigned numReused;
-    Timer checkCache;
-    unsigned maxRotationExceeded;
-    unsigned maxPositionExceeded;
+    Timer m_CvxVsComposite;
+    Timer m_queryAabbTimers_m_queryAabb;
+    Timer m_queryAabbTimers_m_sort;
+    unsigned m_queryAabbTimers_m_numHits;
+    Timer m_reuseContactCacheTimers_m_reuseContactCache;
+    unsigned m_reuseContactCacheTimers_m_compositeNumCachesReused;
+    Timer m_checkCacheTimers_m_checkContactCache;
+    unsigned m_checkCacheTimers_m_maxRotationExceeded;
+    unsigned m_checkCacheTimers_m_maxPositionExceeded;
     hknpCvxCompositeKeysTimers keys;
     void exportTimers(hkMonitorStream* stream);
 };
@@ -390,7 +390,7 @@ struct hknpCvxCompositeTimers {
 // src: PC_PDB_2019 0x1419d1eb0
 void hknpCvxCompositeTimers::exportTimers(hkMonitorStream* stream)
 {
-    if (!static_cast<unsigned>(composite.m_time1))
+    if (!static_cast<unsigned>(m_CvxVsComposite.m_time1))
         return;
     char* end = stream->m_end;
     char* cap = stream->m_capacityMinus16;
@@ -400,27 +400,27 @@ void hknpCvxCompositeTimers::exportTimers(hkMonitorStream* stream)
         stream->m_end = reinterpret_cast<char*>(command + 1);
     }
     stream->command("YtQueryAabb", cap);
-    if (numHits)
-        stream->addValue("MinumHits", numHits, cap);
-    if (static_cast<unsigned>(sort.m_time1)) {
+    if (m_queryAabbTimers_m_numHits)
+        stream->addValue("MinumHits", m_queryAabbTimers_m_numHits, cap);
+    if (static_cast<unsigned>(m_queryAabbTimers_m_sort.m_time1)) {
         stream->command("Ytsort", cap);
-        stream->timerEnd(sort, cap);
+        stream->timerEnd(m_queryAabbTimers_m_sort, cap);
     }
-    stream->timerEnd(queryAabb, cap);
-    if (static_cast<unsigned>(reuse.m_time1)) {
+    stream->timerEnd(m_queryAabbTimers_m_queryAabb, cap);
+    if (static_cast<unsigned>(m_reuseContactCacheTimers_m_reuseContactCache.m_time1)) {
         stream->command("YtreuseContactCache", cap);
-        if (numReused)
-            stream->addValue("MicompositeNumCachesReused", numReused, cap);
-        stream->timerEnd(reuse, cap);
+        if (m_reuseContactCacheTimers_m_compositeNumCachesReused)
+            stream->addValue("MicompositeNumCachesReused", m_reuseContactCacheTimers_m_compositeNumCachesReused, cap);
+        stream->timerEnd(m_reuseContactCacheTimers_m_reuseContactCache, cap);
     }
     stream->command("YtcheckContactCache", cap);
-    if (maxRotationExceeded)
-        stream->addValue("MimaxRotationExceeded", maxRotationExceeded, cap);
-    if (maxPositionExceeded)
-        stream->addValue("MimaxPositionExceeded", maxPositionExceeded, cap);
-    stream->timerEnd(checkCache, cap);
+    if (m_checkCacheTimers_m_maxRotationExceeded)
+        stream->addValue("MimaxRotationExceeded", m_checkCacheTimers_m_maxRotationExceeded, cap);
+    if (m_checkCacheTimers_m_maxPositionExceeded)
+        stream->addValue("MimaxPositionExceeded", m_checkCacheTimers_m_maxPositionExceeded, cap);
+    stream->timerEnd(m_checkCacheTimers_m_checkContactCache, cap);
     keys.exportTimers(stream);
-    stream->timerEndTimes(composite, stream->m_capacityMinus16);
+    stream->timerEndTimes(m_CvxVsComposite, stream->m_capacityMinus16);
 }
 }   // namespace ns_hknpCvxCompositeTimers_exportTimers
 
@@ -441,21 +441,21 @@ struct hknpCompositeCompositeTimers
 {
     uint8_t pad0[0x8];
     void* m8;
-    int m10;
+    int m_CompositeVsComposite_m_callCount;
     uint8_t pad14[0xc];
     void* m20;
     void* m28;
-    Object3 m30;
-    Object3 m48;
-    int m60;
+    Object3 m_queryAabbTimers_m_queryAabb;
+    Object3 m_queryAabbTimers_m_sort;
+    int m_queryAabbTimers_m_numHits;
     uint8_t pad64[0x4];
-    Object3 m68;
-    int m80;
-    int m84;
+    Object3 m_checkCacheTimers_m_checkContactCache;
+    int m_checkCacheTimers_m_maxRotationExceeded;
+    int m_checkCacheTimers_m_maxPositionExceeded;
     unsigned char m88;
     uint8_t pad89[0xff];
-    Object3 m188;
-    int m1a0;
+    Object3 m_reuseContactCacheTimers_m_reuseContactCache;
+    int m_reuseContactCacheTimers_m_compositeNumCachesReused;
     void exportTimers(hkMonitorStream* apArg2);
 };
 
@@ -471,7 +471,7 @@ void hknpCvxCompositeKeysTimers_exportTimers(void*, void*);
 
 void hknpCompositeCompositeTimers::exportTimers(hkMonitorStream* stream)
 {
-    if (m10 != 0)
+    if (m_CompositeVsComposite_m_callCount != 0)
     {
         Object3* value = stream->m_end_m_storage;
         Object3* value3 = stream->m_capacityMinus16_m_storage;
@@ -492,15 +492,15 @@ void hknpCompositeCompositeTimers::exportTimers(hkMonitorStream* stream)
             stream->m_end_m_storage->m0 = "YtQueryAabb";
             stream->m_end_m_storage = (Object3*)((uint8_t*)value5 + 8);
         }
-        if (m60 != 0 && stream->m_end_m_storage < value3)
+        if (m_queryAabbTimers_m_numHits != 0 && stream->m_end_m_storage < value3)
         {
             Object3* value6 = stream->m_end_m_storage;
             stream->m_end_m_storage->m0 = "MinumHits";
-            float value7 = (float)((__int64)((unsigned int)m60));
+            float value7 = (float)((__int64)((unsigned int)m_queryAabbTimers_m_numHits));
             stream->m_end_m_storage = (Object3*)&value6->m10;
             *(float*)&value6->m8 = value7;
         }
-        if (*(int*)&m48.m10 != 0)
+        if (*(int*)&m_queryAabbTimers_m_sort.m10 != 0)
         {
             if (stream->m_end_m_storage < value3)
             {
@@ -511,7 +511,7 @@ void hknpCompositeCompositeTimers::exportTimers(hkMonitorStream* stream)
             if (stream->m_end_m_storage < value3)
             {
                 Object3* value9 = stream->m_end_m_storage;
-                *value9 = m48;
+                *value9 = m_queryAabbTimers_m_sort;
                 value9->m0 = "Wt";
                 stream->m_end_m_storage = value9 + 1;
             }
@@ -519,7 +519,7 @@ void hknpCompositeCompositeTimers::exportTimers(hkMonitorStream* stream)
         if (stream->m_end_m_storage < value3)
         {
             Object3* value10 = stream->m_end_m_storage;
-            *value10 = m30;
+            *value10 = m_queryAabbTimers_m_queryAabb;
             value10->m0 = "Wt";
             stream->m_end_m_storage = value10 + 1;
         }
@@ -531,7 +531,7 @@ void hknpCompositeCompositeTimers::exportTimers(hkMonitorStream* stream)
             (&value11->m0)[0] = "Wt";
             stream->m_end_m_storage = (Object3*)((uint8_t*)value11 + 0x18);
         }
-        if (*(int*)&m188.m10 != 0)
+        if (*(int*)&m_reuseContactCacheTimers_m_reuseContactCache.m10 != 0)
         {
             if (stream->m_end_m_storage < value3)
             {
@@ -539,18 +539,18 @@ void hknpCompositeCompositeTimers::exportTimers(hkMonitorStream* stream)
                 stream->m_end_m_storage->m0 = "YtreuseContactCache";
                 stream->m_end_m_storage = (Object3*)((uint8_t*)value12 + 8);
             }
-            if (m1a0 != 0 && stream->m_end_m_storage < value3)
+            if (m_reuseContactCacheTimers_m_compositeNumCachesReused != 0 && stream->m_end_m_storage < value3)
             {
                 Object3* value13 = stream->m_end_m_storage;
                 stream->m_end_m_storage->m0 = "MicompositeNumCachesReused";
-                float value14 = (float)((__int64)((unsigned int)m1a0));
+                float value14 = (float)((__int64)((unsigned int)m_reuseContactCacheTimers_m_compositeNumCachesReused));
                 stream->m_end_m_storage = (Object3*)&value13->m10;
                 *(float*)&value13->m8 = value14;
             }
             if (stream->m_end_m_storage < value3)
             {
                 Object3* value15 = stream->m_end_m_storage;
-                *value15 = m188;
+                *value15 = m_reuseContactCacheTimers_m_reuseContactCache;
                 value15->m0 = "Wt";
                 stream->m_end_m_storage = value15 + 1;
             }
@@ -561,26 +561,26 @@ void hknpCompositeCompositeTimers::exportTimers(hkMonitorStream* stream)
             stream->m_end_m_storage->m0 = "YtcheckContactCache";
             stream->m_end_m_storage = (Object3*)((uint8_t*)value16 + 8);
         }
-        if (m80 != 0 && stream->m_end_m_storage < value3)
+        if (m_checkCacheTimers_m_maxRotationExceeded != 0 && stream->m_end_m_storage < value3)
         {
             Object3* value17 = stream->m_end_m_storage;
             stream->m_end_m_storage->m0 = "MimaxRotationExceeded";
-            float value18 = (float)((__int64)((unsigned int)m80));
+            float value18 = (float)((__int64)((unsigned int)m_checkCacheTimers_m_maxRotationExceeded));
             stream->m_end_m_storage = (Object3*)&value17->m10;
             *(float*)&value17->m8 = value18;
         }
-        if (m84 != 0 && stream->m_end_m_storage < value3)
+        if (m_checkCacheTimers_m_maxPositionExceeded != 0 && stream->m_end_m_storage < value3)
         {
             Object3* value19 = stream->m_end_m_storage;
             stream->m_end_m_storage->m0 = "MimaxPositionExceeded";
-            float value20 = (float)((__int64)((unsigned int)m84));
+            float value20 = (float)((__int64)((unsigned int)m_checkCacheTimers_m_maxPositionExceeded));
             stream->m_end_m_storage = (Object3*)&value19->m10;
             *(float*)&value19->m8 = value20;
         }
         if (stream->m_end_m_storage < value3)
         {
             Object3* value21 = stream->m_end_m_storage;
-            *value21 = m68;
+            *value21 = m_checkCacheTimers_m_checkContactCache;
             value21->m0 = "Wt";
             stream->m_end_m_storage = value21 + 1;
         }
@@ -589,7 +589,7 @@ void hknpCompositeCompositeTimers::exportTimers(hkMonitorStream* stream)
         {
             Object3* value23 = stream->m_end_m_storage;
             (*(void**)&value23->m8) = m8;
-            value23->m10 = (uint64_t)(*(void**)&m10);
+            value23->m10 = (uint64_t)(*(void**)&m_CompositeVsComposite_m_callCount);
             (&value23->m0)[0] = "Wt";
             stream->m_end_m_storage = (Object3*)((uint8_t*)value23 + 0x18);
         }
@@ -613,10 +613,10 @@ public:
     void clear(bool enabled);
 
 private:
-    hknpCvxCvxDetectorTimers m_cvxCvx;
-    hknpSdfDetectorTimers m_sdf;
-    hknpCvxCompositeTimers m_cvxComposite;
-    hknpCompositeCompositeTimers m_compositeComposite;
+    hknpCvxCvxDetectorTimers m_cvxCvxTimers;
+    hknpSdfDetectorTimers m_sdfTimers;
+    hknpCvxCompositeTimers m_cvxCompositeTimers;
+    hknpCompositeCompositeTimers m_compositeCompositeTimers;
     bool m_enabled;
 };
 

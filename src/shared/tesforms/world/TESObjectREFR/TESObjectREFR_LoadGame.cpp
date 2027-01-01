@@ -37,7 +37,7 @@ public:
 };
 class ExtraDataList {
 public:
-  unsigned int refCount;
+  unsigned int uiRefCount;
   BaseExtraList ExtraData;
   BSReadWriteLock ExtraRWLock;
   void LoadGame(BGSLoadFormBuffer *);
@@ -85,12 +85,12 @@ struct ReferenceDispatch {
   void (*SetObjectReference)(TESObjectREFR *, TESBoundObject *);
 };
 struct __declspec(align(16)) OBJ_REFR {
-  float angle[4], location[4];
-  TESBoundObject *objectReference;
+  float Angle[4], Location[4];
+  TESBoundObject *pObjectReference;
 };
 struct LOADED_REF_DATA {
-  void *waterType;
-  NiAVObject *pData3D;
+  void *HandleList;
+  NiAVObject *m_spData3D;
 };
 class TESObjectCELL;
 class TESObjectREFR : public TESForm {
@@ -132,7 +132,7 @@ void TESObjectREFR::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     unsigned formID = 0;
     apLoadGameBuffer->LoadFormID(formID);
     TESBoundObject *object = dynamic_cast<TESBoundObject *>(TESForm_GetFormByNumericID(formID));
-    if (object != data.objectReference && object) {
+    if (object != data.pObjectReference && object) {
       Dispatch()->Set3D(this, 0, true);
       Dispatch()->SetObjectReference(this, object);
     }
@@ -155,7 +155,7 @@ void TESObjectREFR::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     spExtraList->LoadGame(apLoadGameBuffer);
     ExtraReferenceHandles *handles = spExtraList->GetReferenceHandles();
     if (handles) {
-      if (!TESContainer_ContainerCanHoldType(data.objectReference->cFormType) || handles->containerRef == BSUntypedPointerHandle_21_5_hNull)
+      if (!TESContainer_ContainerCanHoldType(data.pObjectReference->cFormType) || handles->containerRef == BSUntypedPointerHandle_21_5_hNull)
         spExtraList->RemoveExtra(handles, true);
       else if (handles->originalRef == BSUntypedPointerHandle_21_5_hNull) {
         handles->originalRef = GetHandle().index;
@@ -171,10 +171,10 @@ void TESObjectREFR::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     BGSSaveLoadGame_QueueSubBuffer(pSaveLoadGame, QUEUED_SUB_BUFFER_ANIMATION, apLoadGameBuffer, 0);
   if (!AsActor() && apLoadGameBuffer->HasChange(22))
     ExtraDataList_ToggleAction(spExtraList, OBJECT_ACTION_OPEN_BY_DEFAULT);
-  if (HasFormFlag(24) && pLoadedData && pLoadedData->pData3D &&
+  if (HasFormFlag(24) && pLoadedData && pLoadedData->m_spData3D &&
       spExtraList->GetObjectHealth() != -1.0f) {
     BGSDestructibleObjectForm *pdestruct =
-        BGSDestructibleObjectForm::GetDestructionForm(data.objectReference);
+        BGSDestructibleObjectForm::GetDestructionForm(data.pObjectReference);
     if (pdestruct && pdestruct->UpdateCurrentDamageStage(this, false))
       UpdateAddonNodeSounds(false);
   }

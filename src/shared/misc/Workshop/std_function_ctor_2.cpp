@@ -10,9 +10,9 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 struct Closure
 {
-    void* first;
-    void* second;
-    void* third;
+    void* bvalid;
+    void* __this;
+    void* arNode;
 };
 
 struct Implementation
@@ -24,8 +24,8 @@ struct Implementation
 
 struct Callback
 {
-    void* space[3];
-    Implementation* implementation;
+    void* _Space[3];
+    Implementation* _Impl;
 };
 
 inline void* operator new(size_t size)
@@ -41,7 +41,7 @@ Callback* std_function_ctor_lambda_929d9fe2(Callback* callback, Closure& _Func)
     Implementation* object = std::allocator<Implementation>().allocate(1);
     object->vtable = &std_Func_impl_vftable_lambda_929d9fe2;
     object->closure = _Func;
-    callback->implementation = object;
+    callback->_Impl = object;
     return callback;
 }
 

@@ -14,7 +14,7 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 
 struct FixedText
 {
-    const char* data;
+    const char* pData;
 };
 
 template <class T>
@@ -27,32 +27,32 @@ struct PrimitiveValue : MemberValue
 
 struct MemberEntry
 {
-    const char*  key;
-    MemberValue* value;
-    MemberEntry* next;
+    const char*  Key;
+    MemberValue* Value;
+    MemberEntry* pNext;
 };
 
 struct PipboyObject
 {
     uint8_t      pad00[0x24];
-    uint32_t     capacity;       // 24
+    uint32_t     MemberMap_uiSize;       // 24
     uint64_t     unk28;
-    MemberEntry* sentinel;       // 30
+    MemberEntry* MemberMap_pTerminator;       // 30
     uint64_t     unk38;
-    MemberEntry* entries;        // 40
+    MemberEntry* MemberMap_pTable;        // 40
 
     MemberEntry* FindEntry(const char* key, uint32_t hash)
     {
         MemberEntry* result = 0;
-        MemberEntry* entry = &entries[hash & (capacity - 1)];
-        if (entry && entry->next) {
+        MemberEntry* entry = &MemberMap_pTable[hash & (MemberMap_uiSize - 1)];
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == key) {
+                if (entry->Key == key) {
                     result = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != MemberMap_pTerminator);
         }
         return result;
     }
@@ -61,11 +61,11 @@ struct PipboyObject
     {
         MemberValue* result = 0;
         uint32_t hash;
-        BSCRC32_GenerateCRC_uint64(&hash, name.data, 0);
-        if (entries) {
-            MemberEntry* entry = FindEntry(name.data, hash);
+        BSCRC32_GenerateCRC_uint64(&hash, name.pData, 0);
+        if (MemberMap_pTable) {
+            MemberEntry* entry = FindEntry(name.pData, hash);
             if (entry)
-                result = entry->value;
+                result = entry->Value;
         }
         return result;
     }
@@ -74,7 +74,7 @@ struct PipboyObject
 struct ObjectWithValue28
 {
     uint8_t        pad00[0x18];
-    PipboyObject** items;        // 18
+    PipboyObject** Elements_pBuffer;        // 18
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
@@ -103,18 +103,18 @@ static inline void HeapFree(void* memory)
 
 struct TextBuffer
 {
-    char*    data;               // 00
-    uint16_t length;             // 08
-    uint16_t capacity;           // 0A
+    char*    pString;               // 00
+    uint16_t sLen;             // 08
+    uint16_t sMaxLen;           // 0A
 
-    const char* c_str() const { return data ? data : ""; }
+    const char* c_str() const { return pString ? pString : ""; }
 
     void Copy(const TextBuffer& source)
     {
         const char* text = source.c_str();
-        data = 0;
-        length = 0;
-        capacity = 0;
+        pString = 0;
+        sLen = 0;
+        sMaxLen = 0;
         BSStringT_char_1_DynamicMemoryManagementPol_Set(this, text, 0);
     }
 };
@@ -126,11 +126,11 @@ struct OwnedText
 
     OwnedText(TextBuffer& buffer)
     {
-        text = buffer.data ? buffer.data : "";
-        data = buffer.data;
-        buffer.data = 0;
-        buffer.length = 0;
-        buffer.capacity = 0;
+        text = buffer.pString ? buffer.pString : "";
+        data = buffer.pString;
+        buffer.pString = 0;
+        buffer.sLen = 0;
+        buffer.sMaxLen = 0;
     }
 
     ~OwnedText()
@@ -169,7 +169,7 @@ uint32_t ReadValue28(const ObjectWithValue28* object);
 struct GFxValue
 {
     void*    pObjectInterface;
-    uint32_t type;
+    uint32_t Type;
     union {
         bool        bValue;
         int32_t     iValue;
@@ -177,45 +177,45 @@ struct GFxValue
         double      nValue;
         const char* pString;
         void*       pData;
-    } value;
-    uint64_t dataAux;            // 18
+    } mValue;
+    uint64_t DataAux;            // 18
 
-    GFxValue() : pObjectInterface(0), type(0) {}
-    GFxValue(bool b) : pObjectInterface(0), type(2) { value.bValue = b; }
-    GFxValue(int32_t v) : pObjectInterface(0), type(3) { value.iValue = v; }
-    GFxValue(uint32_t v) : pObjectInterface(0), type(4) { value.uValue = v; }
-    GFxValue(double v) : pObjectInterface(0), type(5) { value.nValue = v; }
-    GFxValue(const char* s) : pObjectInterface(0), type(6) { value.pString = s; }
+    GFxValue() : pObjectInterface(0), Type(0) {}
+    GFxValue(bool b) : pObjectInterface(0), Type(2) { mValue.bValue = b; }
+    GFxValue(int32_t v) : pObjectInterface(0), Type(3) { mValue.iValue = v; }
+    GFxValue(uint32_t v) : pObjectInterface(0), Type(4) { mValue.uValue = v; }
+    GFxValue(double v) : pObjectInterface(0), Type(5) { mValue.nValue = v; }
+    GFxValue(const char* s) : pObjectInterface(0), Type(6) { mValue.pString = s; }
 
     ~GFxValue()
     {
         if (IsManagedValue()) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, value.pData);
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.pData);
             pObjectInterface = 0;
         }
-        type = 0;
+        Type = 0;
     }
 
     void SetUndefined()
     {
         if (IsManagedValue()) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, value.pData);
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.pData);
             pObjectInterface = 0;
         }
-        type = 0;
+        Type = 0;
     }
 
-    bool IsManagedValue() const { return (type & 0x40) != 0; }
-    bool IsDisplayObject() const { return (type & 0x8f) == 0x0a; }
+    bool IsManagedValue() const { return (Type & 0x40) != 0; }
+    bool IsDisplayObject() const { return (Type & 0x8f) == 0x0a; }
 
     bool SetMember(const char* name, const GFxValue& val)
     {
-        return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, value.pData, name, &val, IsDisplayObject());
+        return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, mValue.pData, name, &val, IsDisplayObject());
     }
 
     bool PushBack(const GFxValue& val)
     {
-        return Scaleform_GFx_Value_ObjectInterface_PushBack(pObjectInterface, value.pData, &val);
+        return Scaleform_GFx_Value_ObjectInterface_PushBack(pObjectInterface, mValue.pData, &val);
     }
 };
 
@@ -238,15 +238,15 @@ struct Movie
 
 struct MoviePtr
 {
-    Movie* object;
+    Movie* pObject;
 
-    Movie* operator->() const { return object; }
+    Movie* operator->() const { return pObject; }
 };
 
 struct EntryContext
 {
-    MoviePtr* movie;             // 00
-    GFxValue* list;              // 08
+    MoviePtr* spMovie;             // 00
+    GFxValue* PerkChainArrayObj;              // 08
 };
 
 ObjectWithValue28* PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(PipboyObject* object, FixedText* name);
@@ -259,7 +259,7 @@ int PipboyPerksMenu_lambda_9e60007a_operator_call(EntryContext* ctx, PipboyObjec
     uint32_t rank = FindMember<uint32_t>(arPerkChain, PipboyPerksData_PerkChainRankKeySC)->value;
     if (shown && rank) {
         GFxValue PerkChainObj;
-        Scaleform_GFx_Movie_CreateObject(ctx->movie->object, &PerkChainObj, 0, 0, 0);
+        Scaleform_GFx_Movie_CreateObject(ctx->spMovie->pObject, &PerkChainObj, 0, 0, 0);
         ObjectWithValue28* descriptions = PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(arPerkChain, &PipboyPerksData_PerkChainPerksKeySC);
         uint32_t maxRank = PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu(arPerkChain, &PipboyPerksData_PerkChainMaxRankKeySC)->value;
         PerkChainObj.SetMember("clipName", PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu(arPerkChain, &PipboyPerksData_PerkChainClipKeySC)->value);
@@ -270,13 +270,13 @@ int PipboyPerksMenu_lambda_9e60007a_operator_call(EntryContext* ctx, PipboyObjec
         PerkChainObj.SetMember("available", rank < maxRank);
         GFxValue descArray;
         GFxValue tempStr;
-        Scaleform_GFx_Movie_CreateArray(ctx->movie->object, &descArray);
+        Scaleform_GFx_Movie_CreateArray(ctx->spMovie->pObject, &descArray);
         for (uint32_t i = 0; i < maxRank; ++i) {
-            PipboyObject* sub = descriptions->items[i];
+            PipboyObject* sub = descriptions->Elements_pBuffer[i];
             {
                 TextBuffer buffer;
                 buffer.Copy(FindMember<TextBuffer>(sub, PipboyPerksData_PerkDescriptionKeySC)->value);
-                MoviePtr movie = *ctx->movie;
+                MoviePtr movie = *ctx->spMovie;
                 OwnedText text(buffer);
                 movie->UIUtils_CreateManagedString(&tempStr, text.c_str());
             }
@@ -284,7 +284,7 @@ int PipboyPerksMenu_lambda_9e60007a_operator_call(EntryContext* ctx, PipboyObjec
             tempStr.SetUndefined();
         }
         PerkChainObj.SetMember("descriptions", descArray);
-        ctx->list->PushBack(PerkChainObj);
+        ctx->PerkChainArrayObj->PushBack(PerkChainObj);
     }
     return BSContainer::Continue;
 }

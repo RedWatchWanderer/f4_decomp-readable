@@ -74,7 +74,7 @@ extern "C" void NiBinaryStream_dtor(void* self);
 struct NiMemStream {
     void* vtable;
     uint64_t m_uiAbsoluteCurrentPos;
-    void* buffer;
+    void* m_pBuffer;
     uint64_t m_uiPos;
     uint64_t m_uiEnd;
     uint64_t m_uiAllocSize;
@@ -86,7 +86,7 @@ extern "C" void NiMemStream_dtor(NiMemStream* self)
 {
     self->vtable = &NiMemStream_vftable;
     if (self->m_bUserMemory == 0 && self->m_bFreeze == 0) {
-        NiFree_NiMemoryDefines(self->buffer);
+        NiFree_NiMemoryDefines(self->m_pBuffer);
     }
     NiBinaryStream_dtor(self);
 }
@@ -107,30 +107,30 @@ struct Arg1;
 struct Object
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
+	unsigned __int64 m_pBuffer;
+	unsigned __int64 m_uiPos;
+	unsigned __int64 m_uiEnd;
 };
 
 struct Arg1
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
+	unsigned __int64 pvBuffer;
+	unsigned __int64 uiTotalSize;
+	unsigned __int64 uiBufferAllocSize;
+	unsigned __int64 uiBufferReadSize;
+	unsigned __int64 uiBufferPos;
+	unsigned __int64 uiStreamPos;
 };
 
 void NiMemStream_GetBufferInfo(Object* apThis, Arg1* aInfo)
 {
-	aInfo->u0 = apThis->u10;
-	aInfo->u8 = apThis->u20;
-	aInfo->u10 = apThis->u20;
-	aInfo->u18 = apThis->u20;
-	aInfo->u20 = apThis->u18;
-	unsigned __int64 u182 = apThis->u18;
-	aInfo->u28 = u182;
+	aInfo->pvBuffer = apThis->m_pBuffer;
+	aInfo->uiTotalSize = apThis->m_uiEnd;
+	aInfo->uiBufferAllocSize = apThis->m_uiEnd;
+	aInfo->uiBufferReadSize = apThis->m_uiEnd;
+	aInfo->uiBufferPos = apThis->m_uiPos;
+	unsigned __int64 u182 = apThis->m_uiPos;
+	aInfo->uiStreamPos = u182;
 }
 
 // @f4 0x141b403a0  gamebryo/corelibs/nisystem/NiMemStream.cpp:129
@@ -157,17 +157,17 @@ public:
     void Seek(int64_t offset);
 
     unsigned char unknown010[0x8];
-    size_t position;   // the read/write position in the buffer
+    size_t m_uiPos;   // the read/write position in the buffer
     unsigned char unknown020[0x8];
-    size_t size;       // the end of the buffer's data
+    size_t m_uiAllocSize;       // the end of the buffer's data
 };
 
 void NiMemStream::Seek(int64_t iNumBytes)
 {
-    int64_t iValue = static_cast<int64_t>(position) + iNumBytes;
-    if (iValue >= 0 && static_cast<size_t>(iValue) < size)
+    int64_t iValue = static_cast<int64_t>(m_uiPos) + iNumBytes;
+    if (iValue >= 0 && static_cast<size_t>(iValue) < m_uiAllocSize)
     {
-        position = iValue;
+        m_uiPos = iValue;
         absoluteCurrentPos = iValue;
     }
 }
@@ -176,18 +176,18 @@ void NiMemStream::Seek(int64_t iNumBytes)
 // @f4 0x141b403c0  gamebryo/corelibs/nisystem/NiMemStream.cpp:117
 struct Record
 {
-    unsigned __int64 field00, field08;
-    void* object;
-    unsigned __int64 field18, field20, field28;
-    unsigned char field30;
-    unsigned char accessed;
+    unsigned __int64 field00, m_uiAbsoluteCurrentPos;
+    void* m_pBuffer;
+    unsigned __int64 m_uiPos, m_uiEnd, m_uiAllocSize;
+    unsigned char m_bUserMemory;
+    unsigned char m_bFreeze;
 };
 
 // src: reasoned - returns the object pointer and marks the record as accessed.
 void* GetObjectAndMarkAccessed(Record* record)
 {
-    void* object = record->object;
-    record->accessed = 1;
+    void* object = record->m_pBuffer;
+    record->m_bFreeze = 1;
     return object;
 }
 
@@ -206,12 +206,12 @@ struct UnknownRecord
     int unk24;
     int unk28;
     int unk2c;
-    unsigned char unk30;
-    unsigned char unk31;
+    unsigned char m_bUserMemory;
+    unsigned char m_bFreeze;
 };
 void NiMemStream_Freeze(UnknownRecord* record, unsigned char bFreeze)
 {
-    record->unk31 = bFreeze;
+    record->m_bFreeze = bFreeze;
 }
 
 // @f4 0x141b403e0  gamebryo/corelibs/nisystem/NiMemStream.cpp:65

@@ -162,7 +162,7 @@ struct Arg2 {
 
 struct Host {
     uint64_t unk00[10];
-    uint64_t unk50;
+    uint64_t m_kModifierName;
 };
 
 extern "C" bool NiPSysModifierCtlr_InterpTargetIsCorrectType(Host* self, Arg2* arg2);
@@ -175,7 +175,7 @@ bool NiPSysGravityStrengthCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pkTar
         Item** pItem = &n->item;
         n = n->next;
         Item* item = *pItem;
-        if (item && item->unk10 == self->unk50) {
+        if (item && item->unk10 == self->m_kModifierName) {
             for (RTTI* r = item->GetRTTI(); r; r = r->base) {
                 if (r == (RTTI*)NiPSysGravityModifier_ms_RTTI) {
                     return true;
@@ -199,13 +199,13 @@ struct Object
     void NiPSysGravityStrengthCtlr_GetTargetFloatValue(uint32_t* fValue) const;
 
     uint8_t unk00[0x58];
-    Inner* inner; // 0x58
+    Inner* m_pkModifier; // 0x58
 };
 
 // Copies the inner object's value out.
 void Object::NiPSysGravityStrengthCtlr_GetTargetFloatValue(uint32_t* fValue) const
 {
-    *fValue = inner->value;
+    *fValue = m_pkModifier->value;
 }
 
 // @f4 0x141c73800  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:53
@@ -274,7 +274,7 @@ const NiRTTI* NiPSysGravityStrengthCtlr::GetRTTI() const
 // @f4 0x141c738a0  gamebryo/corelibs/niparticle/NiPSysGravityModifier.inl:46
 namespace ns_NiPSysGravityModifier_GetStrength {
 struct NiPSysGravityModifier {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040;
+    void* f000; void* f008; void* m_kName; void* f018; void* m_pkTarget; void* f028; void* m_pkGravityObj; void* f038; void* f040;
     float m_fStrength;
     float GetStrength();
 };

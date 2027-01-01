@@ -22,9 +22,9 @@ public:
     virtual size_t DoRead(void* buffer, size_t bytes);
 
     virtual size_t DoWrite(const void* buffer, size_t bytes);
-    template<class T> void Read(T& value) { absoluteCurrentPos += DoRead(&value, sizeof(T)); }
-    void ReadBytes(void* data, unsigned int size) { absoluteCurrentPos += DoRead(data, size); }
-    size_t absoluteCurrentPos;
+    template<class T> void Read(T& value) { m_uiAbsoluteCurrentPos += DoRead(&value, sizeof(T)); }
+    void ReadBytes(void* data, unsigned int size) { m_uiAbsoluteCurrentPos += DoRead(data, size); }
+    size_t m_uiAbsoluteCurrentPos;
 };
 
 class NiStream
@@ -84,11 +84,11 @@ public:
     {
     public:
         static void* operator new[](size_t size) throw() { return MemoryManager::GetSingleton()->Allocate(size, 0, false); }
-        BSGraphics::TriShape* shape;
-        unsigned __int64 vertexDesc;
+        BSGraphics::TriShape* pRendererData;
+        unsigned __int64 uiVertexDesc;
         void* buffers[8];
         unsigned int counts;
-        Partition() : shape(0), vertexDesc(0)
+        Partition() : pRendererData(0), uiVertexDesc(0)
         {
             buffers[0] = 0;
             buffers[1] = 0;
@@ -250,7 +250,7 @@ struct NiObjectMethods {
 };
 struct BSGeometrySegmentData {
     const NiObjectMethods* methods;
-    int refCount;
+    int m_uiRefCount;
     char data[0x40 - 12];
     BSGeometrySegmentData();
     void EnableAllSegments();
@@ -391,9 +391,9 @@ void NiSkinPartition::Partition::LoadBinary(NiStream& kStream, void* apVB, bool 
             BSGeometrySegmentData* old = spSegmentData;
             if (old != pSegData) {
                 if (pSegData)
-                    _InterlockedIncrement((long*)&pSegData->refCount);
+                    _InterlockedIncrement((long*)&pSegData->m_uiRefCount);
                 spSegmentData = pSegData;
-                if (old && _InterlockedDecrement((long*)&old->refCount) == 0)
+                if (old && _InterlockedDecrement((long*)&old->m_uiRefCount) == 0)
                     old->methods->deleteThis(old);
             }
             spSegmentData->methods->loadBinary(spSegmentData, kStream);

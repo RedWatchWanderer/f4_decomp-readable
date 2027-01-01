@@ -82,11 +82,11 @@ template <class T, class Policy>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer(T* apObject) : m_pObject(apObject) { }
+    BSTSmartPointer(T* apObject) : pPtr(apObject) { }
 
     ~BSTSmartPointer()
     {
-        T* const pObject = m_pObject;
+        T* const pObject = pPtr;
         if (pObject != 0
             && _InterlockedDecrement(reinterpret_cast<long*>(&pObject->uiRefCount)) == 0)
         {
@@ -94,7 +94,7 @@ public:
         }
     }
 
-    T* m_pObject;
+    T* pPtr;
 
 private:
     BSTSmartPointer(const BSTSmartPointer&);
@@ -114,8 +114,8 @@ public:
     virtual ~TESForm();
 
     uint64_t SourceFiles_pArray;
-    unsigned int uiFormFlags;               // +0x10
-    unsigned int uiFormID;                  // +0x14
+    unsigned int iFormFlags;               // +0x10
+    unsigned int iFormID;                  // +0x14
     uint64_t unk018;
 };
 
@@ -263,7 +263,7 @@ class BGSObjectInstanceT : public BGSObjectInstance
 public:
     BGSObjectInstanceT() : BGSObjectInstance(0, 0) { }
     BGSObjectInstanceT(const BGSObjectInstance& arInstance)
-        : BGSObjectInstance(arInstance.pObject, arInstance.spInstanceData.m_pObject) { }
+        : BGSObjectInstance(arInstance.pObject, arInstance.spInstanceData.pPtr) { }
 
     T* QObject() const { return static_cast<T*>(pObject); }
 };
@@ -470,8 +470,8 @@ public:
     float fProjectileDelay;                                                 // +0x50
     NiPoint3 AnticipatedLocation;                                           // +0x54
     NiPoint3 AnticipatedRotation;                                           // +0x60
-    float fAnticipatedAimAngleX;                                            // +0x6c
-    float fAnticipatedAimAngleY;                                            // +0x70
+    float AnticipatedAimAngles_x;                                            // +0x6c
+    float AnticipatedAimAngles_y;                                            // +0x70
     NiPoint3 AnticipatedFireLocation;                                       // +0x74
     NiPoint3 TargetLocation;                                                // +0x80
     NiPoint3 TargetLocationOffset;                                          // +0x8c
@@ -613,8 +613,8 @@ struct CombatActorRef
 // alive, and the pointer to use (the resolved one, or the controller's cached one).
 struct CombatActorPtr
 {
-    NiPointer<Actor> spActor;
-    Actor* pActor;
+    NiPointer<Actor> spObject;
+    Actor* pObject;
 };
 
 // The weapon's fire time when its attack data names no fire seconds.
@@ -681,21 +681,21 @@ CombatBehaviorContextThrow::CombatBehaviorContextThrow(const CombatInventoryItem
     CombatActorPtr spattacker;
     if (kRef.hActor.iBits)
     {
-        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kRef.hActor, spattacker.spActor);
-        spattacker.pActor = spattacker.spActor.m_pObject;
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kRef.hActor, spattacker.spObject);
+        spattacker.pObject = spattacker.spObject.m_pObject;
     }
     else
     {
-        spattacker.pActor = kRef.pActor;
+        spattacker.pObject = kRef.pActor;
     }
 
     Weapon = apEquippedItem->QItem();
-    EquipIndex = spattacker.pActor->GetEquipIndex(apEquippedItem->Slot.pEquipSlot);
+    EquipIndex = spattacker.pObject->GetEquipIndex(apEquippedItem->Slot.pEquipSlot);
 
     TESAmmo* const pammo =
         static_cast<const CombatInventoryItemRanged*>(apEquippedItem)->QAmmo();
     BGSProjectile* const pprojectile = static_cast<BGSProjectile*>(ResolveOverrideWithFallbacks(
-        Weapon.pObject, pammo, Weapon.spInstanceData.m_pObject));
+        Weapon.pObject, pammo, Weapon.spInstanceData.pPtr));
 
     if (pprojectile != 0)
     {
@@ -722,7 +722,7 @@ CombatBehaviorContextThrow::CombatBehaviorContextThrow(const CombatInventoryItem
         const BGSEquipIndex kOwnerIndex = EquipIndex;
         unsigned int uiOwnerID;
         if (Weapon.pObject != 0)
-            uiOwnerID = Weapon.pObject->uiFormID << 8;
+            uiOwnerID = Weapon.pObject->iFormID << 8;
         else
             uiOwnerID = 0;
         pAimOwner->uiOwnerID = uiOwnerID | kOwnerIndex.uiIndex;
@@ -732,7 +732,7 @@ CombatBehaviorContextThrow::CombatBehaviorContextThrow(const CombatInventoryItem
             spAimController.m_pObject->Flags.SetMask(0x1000);
 
         WeaponInstanceData* const pInstanceData =
-            static_cast<WeaponInstanceData*>(Weapon.spInstanceData.m_pObject);
+            static_cast<WeaponInstanceData*>(Weapon.spInstanceData.pPtr);
         TESObjectWEAP* const pWeapon = Weapon.QObject();
 
         float fFireSeconds = TESObjectWEAP_fDefaultFireSeconds;

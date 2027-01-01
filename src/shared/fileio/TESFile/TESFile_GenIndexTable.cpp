@@ -34,30 +34,30 @@ struct Unknown_ContextScope {
 class Unknown_Item {
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pThreadSafeParent;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t ThreadSafeFileMap_pTerminator;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t ThreadSafeFileMap_pTable;
+    uint64_t spPageCache;
+    uint64_t m_pLockedFile;
+    uint64_t m_pFile;
+    uint64_t pFormUserDataBitArray;
+    uint64_t pFormVersionBitArray;
+    uint64_t pFormIDBitArray;
     char unk70[8];
 };
 
 struct Unknown_ItemNode {
-    Unknown_Item* item;
-    Unknown_ItemNode* next;
+    Unknown_Item* m_item;
+    Unknown_ItemNode* m_pkNext;
 };
 
 struct Unknown_NameNode {
-    const char* item;
-    Unknown_NameNode* next;
+    const char* m_item;
+    Unknown_NameNode* m_pkNext;
 };
 
 class TESFile {
@@ -191,16 +191,16 @@ bool TESFile::TESFile_GenIndexTable(Unknown_ItemNode* pFileList)
     uint32_t index = 0;
     bool result = true;
     m_pMasterPtrs = found;
-    for (; names && names->item; names = names->next, ++index) {
+    for (; names && names->m_item; names = names->m_pkNext, ++index) {
         Unknown_ItemNode* node = pFileList;
-        while (node && node->item) {
-            Unknown_Item* item = node->item;
-            if (!_stricmp(names->item, item->unk70)) {
+        while (node && node->m_item) {
+            Unknown_Item* item = node->m_item;
+            if (!_stricmp(names->m_item, item->unk70)) {
                 found[index] = item;
                 break;
             }
-            node = node->next;
-            if (!node || !node->item) {
+            node = node->m_pkNext;
+            if (!node || !node->m_item) {
                 found[index] = nullptr;
                 result = false;
             }

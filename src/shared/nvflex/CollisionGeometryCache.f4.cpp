@@ -798,13 +798,13 @@ public:
             explicit ScopedRead(hknpThreadSafetyCheck& c) : check(c) { check.acquireReadAccess(); }
             ~ScopedRead() { check.releaseReadAccess(); }
         } lock(threadCheck);
-        const hknpBody& result = bodies[static_cast<int>(id.value())];
+        const hknpBody& result = m_bodyManager_m_bodies_m_data[static_cast<int>(id.value())];
         return result;
     }
 
     // Partial view of the world storage used by the inlined body lookup.
     unsigned char worldData[32];
-    const hknpBody* bodies;
+    const hknpBody* m_bodyManager_m_bodies_m_data;
     unsigned char simulationData[1640];
     mutable hknpThreadSafetyCheck threadCheck;
 };
@@ -1312,48 +1312,48 @@ namespace NVFlex
         FlexTriangleMesh* CreateTriangleMesh(hknpShape const* parent, unsigned int key);
 
     private:
-        unsigned __int64 unk00;  // 000: objectInfoArray
+        unsigned __int64 objectInfoArray_pBuffer;  // 000: objectInfoArray
         unsigned __int64 unk08;
         unsigned __int64 unk10;
         unsigned __int64 unk18;  // 018: objectMap
         unsigned __int64 unk20;
         unsigned __int64 unk28;
-        unsigned __int64 unk30;
+        unsigned __int64 objectMap_pTerminator;
         unsigned __int64 unk38;
-        unsigned __int64 unk40;
+        unsigned __int64 objectMap_pTable;
         BSTFlexHashMap<ShapeRef, FlexTriangleMesh*> meshMap;      // 048
         BSTFlexHashMap<FlexTriangleMesh*, CachedShape> meshUsage; // 078
-        unsigned __int64 unkA8;  // 0A8: triangleIndices .. shapePrevRotations
+        unsigned __int64 triangleIndices_pBuffer;  // 0A8: triangleIndices .. shapePrevRotations
         unsigned __int64 unkB0;
         unsigned __int64 unkB8;
-        unsigned __int64 unkC0;
+        unsigned __int64 triangleVertices_pBuffer;
         unsigned __int64 unkC8;
         unsigned __int64 unkD0;
-        unsigned __int64 unkD8;
+        unsigned __int64 shapeGeometries_pBuffer;
         unsigned __int64 unkE0;
         unsigned __int64 unkE8;
-        unsigned __int64 unkF0;
+        unsigned __int64 shapeFlags_pBuffer;
         unsigned __int64 unkF8;
         unsigned __int64 unk100;
-        unsigned __int64 unk108;
+        unsigned __int64 shapeOffsets_pBuffer;
         unsigned __int64 unk110;
         unsigned __int64 unk118;
-        unsigned __int64 unk120;
+        unsigned __int64 shapeAabbMins_pBuffer;
         unsigned __int64 unk128;
         unsigned __int64 unk130;
-        unsigned __int64 unk138;
+        unsigned __int64 shapeAabbMaxs_pBuffer;
         unsigned __int64 unk140;
         unsigned __int64 unk148;
-        unsigned __int64 unk150;
+        unsigned __int64 shapePositions_pBuffer;
         unsigned __int64 unk158;
         unsigned __int64 unk160;
-        unsigned __int64 unk168;
+        unsigned __int64 shapeRotations_pBuffer;
         unsigned __int64 unk170;
         unsigned __int64 unk178;
-        unsigned __int64 unk180;
+        unsigned __int64 shapePrevPositions_pBuffer;
         unsigned __int64 unk188;
         unsigned __int64 unk190;
-        unsigned __int64 unk198;
+        unsigned __int64 shapePrevRotations_pBuffer;
         unsigned __int64 unk1A0;
         unsigned __int64 unk1A8;
         int updateCounter; // 1B0

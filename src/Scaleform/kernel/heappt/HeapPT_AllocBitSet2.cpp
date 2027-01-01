@@ -10,16 +10,16 @@ void Scaleform_HeapPT_FreeBin_ctor(void* state);
 
 struct Object
 {
-    uint64_t count;
-    uint64_t mask;
-    uint8_t unknown010;
+    uint64_t MinAlignShift;
+    uint64_t MinAlignMask;
+    unsigned char Bin[0x620];
 };
 
 Object* Scaleform_HeapPT_AllocBitSet2_ctor(Object* object, uint64_t count)
 {
-    object->count = count;
-    object->mask = (uint64_t(1) << count) - 1;
-    Scaleform_HeapPT_FreeBin_ctor(&object->unknown010);
+    object->MinAlignShift = count;
+    object->MinAlignMask = (uint64_t(1) << count) - 1;
+    Scaleform_HeapPT_FreeBin_ctor(object->Bin);
     return object;
 }
 
@@ -192,8 +192,8 @@ struct FreeBin {
 };
 
 struct AllocBitSet2 {
-    size_t minAlignShift; // +0x00
-    uint64_t unk08;       // +0x08
+    size_t MinAlignShift; // +0x00
+    uint64_t MinAlignMask;       // +0x08
     FreeBin bin;         // +0x10
     uint8_t* Alloc(size_t size, HeapSegment** outSeg);
 };
@@ -205,9 +205,9 @@ extern "C" {
 }
 
 uint8_t* AllocBitSet2::Alloc(size_t bytes, HeapSegment** allocSeg) {
-    TreeNode* node = Scaleform_HeapPT_FreeBin_PullBest_2(&bin, bytes >> minAlignShift);
+    TreeNode* node = Scaleform_HeapPT_FreeBin_PullBest_2(&bin, bytes >> MinAlignShift);
     if (node) {
-        size_t shift = minAlignShift;
+        size_t shift = MinAlignShift;
         HeapSegment* seg = node->seg;
         uint8_t* pData = seg->pData;
         size_t blocks = bytes >> shift;
@@ -332,19 +332,19 @@ void Scaleform::HeapPT::AllocBitSet2::Free(Scaleform::Heap::HeapSegment* seg, vo
 extern "C" uint32_t Scaleform_Heap_BitSet2_GetAlignShift(void* params, int64_t value, uint64_t raw);
 
 struct ShiftInfo {
-    int64_t shift;
+    int64_t MinAlignShift;
 };
 
 struct Params {
     char before[0x38];
-    int64_t origin;
+    int64_t pData;
     int64_t result;
 };
 
 uint64_t Scaleform_HeapPT_AllocBitSet2_GetAlignShift(ShiftInfo* info, Params* params, int64_t value, uint64_t raw) {
-    int64_t shift = info->shift;
+    int64_t shift = info->MinAlignShift;
     uint64_t shiftedRaw = raw >> shift;
-    uint32_t rounded = Scaleform_Heap_BitSet2_GetAlignShift(&params->result, (value - params->origin) >> shift, shiftedRaw);
+    uint32_t rounded = Scaleform_Heap_BitSet2_GetAlignShift(&params->result, (value - params->pData) >> shift, shiftedRaw);
     return rounded + shift;
 }
 
@@ -870,12 +870,12 @@ struct Arg1;
 struct Arg1
 {
 	char pad00[0x38];
-	unsigned __int64 u38;
+	unsigned __int64 pData;
 };
 
 void Scaleform_HeapPT_FreeBin_Pull(unsigned __int64, unsigned __int64);
 
 void Scaleform_HeapPT_AllocBitSet2_ReleaseSegment(unsigned __int64 auiArg0, Arg1* apArg1)
 {
-	Scaleform_HeapPT_FreeBin_Pull(auiArg0 + 0x10, apArg1->u38);
+	Scaleform_HeapPT_FreeBin_Pull(auiArg0 + 0x10, apArg1->pData);
 }

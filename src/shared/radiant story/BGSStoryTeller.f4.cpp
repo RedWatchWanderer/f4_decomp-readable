@@ -306,7 +306,7 @@ protected:
 };
 // The stop visitor receives a single capture, the owning story teller.
 struct StopQuestVisitor {
-  BGSStoryTeller *owner;
+  BGSStoryTeller *__this;
 };
 extern void BSTArray_ConditionalRemove_lambda_b6de64c6(QuestArray &, const StopQuestVisitor &, bool);
 typedef int QuestComparison(TESQuest *const &, TESQuest *const &);
@@ -945,12 +945,12 @@ struct PackedRecord {
 };
 
 struct PackedRecordArray {
-    PackedRecord* data;
+    PackedRecord* pBuffer;
 };
 
 // Copy-constructs count records from value starting at index.
 void BSTArray_ConstructItems_BGSStoryTeller(PackedRecordArray* array, uint32_t index, uint32_t count, const PackedRecord* value) {
-    PackedRecord* record = &array->data[index];
+    PackedRecord* record = &array->pBuffer[index];
     for (uint32_t i = 0; i < count; ++i, ++record) {
         if (record) {
             new (record) PackedRecord(*value);
@@ -1159,16 +1159,16 @@ class TESGlobal;
 class TESTopicInfo : public TESForm {
 public:
     bool IsInfoGroup() const { return (iFormFlags & (1 << 6)) != 0; }
-    bool CanResetGroup() const { return (infoFlags & (1 << 11)) == 0; }
+    bool CanResetGroup() const { return (m_Data_usFlags & (1 << 11)) == 0; }
     void ClearChildInfoSaidData();
 
-    TESTopic* parentTopic;
-    TESGlobal* resetGlobal;
-    TESTopicInfo* sharedInfo;
-    TESCondition conditions;
-    uint16_t infoIndex;
-    uint8_t uiUnknown42;  // meaning unknown
-    uint16_t infoFlags;
+    TESTopic* pParentTopic;
+    TESGlobal* pResetGlobal;
+    TESTopicInfo* pDataInfo;
+    TESCondition objConditions;
+    uint16_t iInfoIndex;
+    uint8_t ucSubtitlePriority;  // meaning unknown
+    uint16_t m_Data_usFlags;
 };
 
 class TESTopic {
@@ -1223,7 +1223,7 @@ void GetRunningQuestTopicInfoFunctor::PickRandomTopic()
     if (!pgroup || !pgroup->IsInfoGroup())
         return;
 
-    TESTopic* topic = pgroup->parentTopic;
+    TESTopic* topic = pgroup->pParentTopic;
     typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> HandleInterface;
     NiPointer<TESObjectREFR> spactor;
     HandleInterface::GetSmartPointer(query.actor, spactor);

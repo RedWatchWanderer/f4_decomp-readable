@@ -25,16 +25,16 @@ public:
 
 struct hclVectorBuffer
 {
-    const void* pUnknown00; // meaning unknown
-    hkUint32 uiUnknown08; // meaning unknown
-    hkUint8 uiUnknown0C; // meaning unknown
-    hkUint32 uiUnknown10; // meaning unknown
+    const void* m_bufferStart; // meaning unknown
+    hkUint32 m_numElements; // meaning unknown
+    hkUint8 m_stride; // meaning unknown
+    hkUint32 m_flags; // meaning unknown
 };
 
 struct hclTriangleBuffer
 {
-    const void* pUnknown00; // meaning unknown
-    hkUint32 uiUnknown08; // meaning unknown
+    const void* m_bufferStart; // meaning unknown
+    hkUint32 m_numElements; // meaning unknown
 };
 
 class hclBuffer : public hkReferencedObject
@@ -78,13 +78,13 @@ void hclSimpleMeshBoneDeformOperator::executeCpu(const hclBuffer& inputMesh, hcl
         cursor->uiUnknown08 = static_cast<hkUint32>(__rdtsc());
         monitor->pUnknown08 = cursor + 1;
     }
-    if (!inputMesh.m_triangles.uiUnknown08)
+    if (!inputMesh.m_triangles.m_numElements)
         return;
 
     const TriangleBonePair* pairs = m_triangleBonePairs.begin();
     const hkMatrix4f* locals = m_localBoneTransforms.begin();
-    const hkUint16* triangles = static_cast<const hkUint16*>(inputMesh.m_triangles.pUnknown00);
-    const hkVector4f* positions = static_cast<const hkVector4f*>(inputMesh.m_positions.pUnknown00);
+    const hkUint16* triangles = static_cast<const hkUint16*>(inputMesh.m_triangles.m_bufferStart);
+    const hkVector4f* positions = static_cast<const hkVector4f*>(inputMesh.m_positions.m_bufferStart);
     hkMatrix4f* transforms = outputTransformSet.m_transforms.begin();
     const int count = m_triangleBonePairs.getSize();
     for (int i = 0; i < count; ++i, ++pairs, ++locals)

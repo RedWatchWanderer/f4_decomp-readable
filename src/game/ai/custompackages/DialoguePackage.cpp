@@ -304,8 +304,8 @@ struct DialoguePackageLoadView {
     uint32_t unkCC;   // CC (a reference handle)
     uint32_t unkD0;   // D0 (a form ID)
     uint32_t unkD4;   // D4 (a form ID)
-    uint8_t unkD8;    // D8
-    uint8_t unkD9;    // D9
+    uint8_t bActorHeadTrack;    // D8
+    uint8_t bCreatedPack;    // D9
 };
 
 void TESPackage_LoadGame(DialoguePackageLoadView* package, DialoguePackageLoadBuffer* buffer);  // TESPackage's load
@@ -318,8 +318,8 @@ void DialoguePackage_LoadGame(DialoguePackageLoadView* package, DialoguePackageL
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(buffer, &package->unkD0);
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(buffer, &package->unkD4);
     BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(buffer, &package->unkCC);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &package->unkD8, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &package->unkD9, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &package->bActorHeadTrack, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &package->bCreatedPack, 1, 1);
 }
 
 // @f4 0x140f52d10  game/ai/custompackages/DialoguePackage.cpp:110

@@ -95,13 +95,13 @@ hclBoneSpaceMeshMeshDeformPNTBOperator::hclBoneSpaceMeshMeshDeformPNTBOperator()
 namespace ns_hkArray_dtor_hclBoneSpaceDeformer_LocalBlockPNTB {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclBoneSpaceDeformer_LocalBlockPNTB {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_dtor_hclBoneSpaceDeformer_LocalBlockPNTB(hkArray48* self) {
+void hkArray_dtor_hclBoneSpaceDeformer_LocalBlockPNTB(hkArray_hclBoneSpaceDeformer_LocalBlockPNTB* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -117,8 +117,8 @@ namespace ns_hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedPNTB {
 typedef void (*BufFreeFn)(void* self, void* p, int numBytes);
 struct HeapAllocator { BufFreeFn* vtable; };
 extern HeapAllocator hkContainerHeapAllocator_s_alloc;
-struct hkArray1024 { void* data; int size; int capacityAndFlags; void clearAndDeallocate(); };
-void hkArray1024::clearAndDeallocate() { size = 0; if (capacityAndFlags >= 0) hkContainerHeapAllocator_s_alloc.vtable[4](&hkContainerHeapAllocator_s_alloc, data, (capacityAndFlags & 0x3fffffff) * 1024); data = 0; capacityAndFlags = 0x80000000; }
+struct hkArray_hclBoneSpaceDeformer_LocalBlockUnpackedPNTB { void* m_data; int m_size; int m_capacityAndFlags; void clearAndDeallocate(); };
+void hkArray_hclBoneSpaceDeformer_LocalBlockUnpackedPNTB::clearAndDeallocate() { m_size = 0; if (m_capacityAndFlags >= 0) hkContainerHeapAllocator_s_alloc.vtable[4](&hkContainerHeapAllocator_s_alloc, m_data, (m_capacityAndFlags & 0x3fffffff) * 1024); m_data = 0; m_capacityAndFlags = 0x80000000; }
 }   // namespace ns_hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedPNTB
 
 // @f4 0x141df6ce0  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPNTBOperator.h:21
@@ -226,7 +226,7 @@ struct LocalBlockUnpackedPNTB
     unsigned char unknown000[0x400];
 };
 
-class hkArray
+class hkArrayBase_hclBoneSpaceDeformer_LocalBlockUnpackedPNTB
 {
 public:
     enum
@@ -237,24 +237,24 @@ public:
 
     void hkArrayBase_clearAndDeallocate_hclBoneSpaceDeformer(hkMemoryAllocator& allocator);
 
-    LocalBlockUnpackedPNTB* _data;
-    int32_t _size;
-    int32_t _capacityAndFlags;
+    LocalBlockUnpackedPNTB* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
-void hkArray::hkArrayBase_clearAndDeallocate_hclBoneSpaceDeformer(hkMemoryAllocator& alloc)
+void hkArrayBase_hclBoneSpaceDeformer_LocalBlockUnpackedPNTB::hkArrayBase_clearAndDeallocate_hclBoneSpaceDeformer(hkMemoryAllocator& alloc)
 {
-    _size = 0;
-    if ((_capacityAndFlags & kDontDeallocate) == 0)
+    m_size = 0;
+    if ((m_capacityAndFlags & kDontDeallocate) == 0)
     {
-        alloc.bufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(LocalBlockUnpackedPNTB));
-        _data = 0;
-        _capacityAndFlags = kDontDeallocate;
+        alloc.bufFree(m_data, (m_capacityAndFlags & kCapacityMask) * sizeof(LocalBlockUnpackedPNTB));
+        m_data = 0;
+        m_capacityAndFlags = kDontDeallocate;
     }
     else
     {
-        _data = 0;
-        _capacityAndFlags = kDontDeallocate;
+        m_data = 0;
+        m_capacityAndFlags = kDontDeallocate;
     }
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedPNTB
@@ -263,13 +263,13 @@ void hkArray::hkArrayBase_clearAndDeallocate_hclBoneSpaceDeformer(hkMemoryAlloca
 namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockPNTB {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclBoneSpaceDeformer_LocalBlockPNTB {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockPNTB(hkArray48* self) {
+void hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockPNTB(hkArray_hclBoneSpaceDeformer_LocalBlockPNTB* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -285,8 +285,8 @@ namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedP
 typedef void (*BufFreeFn)(void* self, void* p, int numBytes);
 struct HeapAllocator { BufFreeFn* vtable; };
 extern HeapAllocator hkContainerHeapAllocator_s_alloc;
-struct hkArray1024 { void* data; int size; int capacityAndFlags; void clearAndDeallocate(); };
-void hkArray1024::clearAndDeallocate() { size = 0; if (capacityAndFlags >= 0) hkContainerHeapAllocator_s_alloc.vtable[4](&hkContainerHeapAllocator_s_alloc, data, (capacityAndFlags & 0x3fffffff) * 1024); data = 0; capacityAndFlags = 0x80000000; }
+struct hkArray_hclBoneSpaceDeformer_LocalBlockUnpackedPNTB { void* m_data; int m_size; int m_capacityAndFlags; void clearAndDeallocate(); };
+void hkArray_hclBoneSpaceDeformer_LocalBlockUnpackedPNTB::clearAndDeallocate() { m_size = 0; if (m_capacityAndFlags >= 0) hkContainerHeapAllocator_s_alloc.vtable[4](&hkContainerHeapAllocator_s_alloc, m_data, (m_capacityAndFlags & 0x3fffffff) * 1024); m_data = 0; m_capacityAndFlags = 0x80000000; }
 }   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedPNTB
 
 // @f4 0x142b0b4b0  Havok/cloth/cloth/classes/reflections/hclBoneSpaceMeshMeshDeformPNTBOperatorReflection.cpp:62

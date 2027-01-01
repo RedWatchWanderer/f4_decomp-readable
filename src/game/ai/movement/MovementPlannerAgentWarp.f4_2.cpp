@@ -204,15 +204,15 @@ struct BSPathingActorAttributes {
 class BSPathingRequest {
 public:
     virtual ~BSPathingRequest() throw();
-    long refs;
+    long uiRefCount;
     BSPathingStart Start;
     BSPathingGoal Goal;
     BSPathingRestrictions Restrictions;
     BSPathingSearchParameters SearchParameters;
     BSPathingActorAttributes ActorAttributes;
     char requestData[0x140 - 0xe0];
-    void IncRefCount() { _InterlockedIncrement(&refs); }
-    void DecRefCount() { if (!_InterlockedDecrement(&refs)) delete this; }
+    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
+    void DecRefCount() { if (!_InterlockedDecrement(&uiRefCount)) delete this; }
     void SetStart(const BSPathingLocation& loc) {
         unsigned char flags=Start.Location.uiClientData;
         Start.Location=loc;
@@ -249,7 +249,7 @@ public:
 extern IMovementAvoidanceManager* BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS;
 class MovementPlannerAgentWarp {
     char agentState[0x10];
-    IMovementState* movement;
+    IMovementState* pMovementState;
     char warpState[0x90-0x18];
     Actor* pActor;
     bool BuildBackwardRequest(BSTSmartPointer<BSPathingRequest>&,const BSPathingRequest&,BSTSmartPointer<BSPathingSolution>);
@@ -261,7 +261,7 @@ bool MovementPlannerAgentWarp::BuildBackwardRequest(BSTSmartPointer<BSPathingReq
     bool result = false;
     if (pActor) {
         BSPathingLocation backwardEndLoc;
-        movement->methods->getPathingLocation(movement,backwardEndLoc);
+        pMovementState->methods->getPathingLocation(pMovementState,backwardEndLoc);
         FindTriangleForLocationTraversableFilter filter(pActor->GetTraversalFlags(),0.0f,64.0f);
         backwardEndLoc.ResolveToClosestNavmeshAndTriangle(filter);
         BSPathingLocation backwardStartLoc;

@@ -54,14 +54,14 @@ int hkAlgorithm_binarySearch(void* key, void* items, int numItems, CompareFunc c
 // @f4 0x141ffe300  Havok/geometry/collide/datastructures/planar/utils/hkcdPlanarGeometryWeldUtil.cpp:22
 struct hkIntVectorData
 {
-    __m128i values;     // three integer coordinates
+    __m128i m_quad;     // three integer coordinates
 };
 
 // Sort order of the integer planes in hkcdPlanarGeometryWeldUtil::weldPlanes: by the third coordinate, then the second, then the first.
 int hkcdPlaneWeldUtilImpl_vectorLess(const hkIntVectorData& left, const hkIntVectorData& right)
 {
-    const __m128i leftValues = left.values;
-    const __m128i rightValues = right.values;
+    const __m128i leftValues = left.m_quad;
+    const __m128i rightValues = right.m_quad;
     const int equalMask = _mm_movemask_ps(_mm_castsi128_ps(_mm_cmpeq_epi32(rightValues, leftValues))) & 3;
     const int lessMask = _mm_movemask_ps(_mm_castsi128_ps(_mm_cmpgt_epi32(rightValues, leftValues))) & 7;
     return (0xfaf8faf0u >> ((lessMask << 2) | equalMask)) & 1;     // the table holds the answer for every combination of the masks

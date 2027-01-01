@@ -23,36 +23,36 @@ namespace Scaleform {
 namespace GFx {
 class Value {
 public:
-    Value(double number) : objectInterface(nullptr), type(Number) { data.number = number; }
+    Value(double number) : pObjectInterface(nullptr), Type(Number) { mValue.number = number; }
     ~Value()
     {
         if (IsManaged()) {
-            objectInterface->ObjectRelease(this, data.object);
-            objectInterface = nullptr;
+            pObjectInterface->ObjectRelease(this, mValue.object);
+            pObjectInterface = nullptr;
         }
-        type = Undefined;
+        Type = Undefined;
     }
 
     bool Invoke(const char* name, Value* result, const Value* args, size_t argCount)
     {
-        return objectInterface->Invoke(data.object, result, name, args, argCount, (type & TypeMask) == DisplayObject);
+        return pObjectInterface->Invoke(mValue.object, result, name, args, argCount, (Type & TypeMask) == DisplayObject);
     }
 
 private:
-    bool IsManaged() const { return (static_cast<unsigned char>(type >> 6) & 1) != 0; }
+    bool IsManaged() const { return (static_cast<unsigned char>(Type >> 6) & 1) != 0; }
     enum { Undefined = 0, Number = 5, DisplayObject = 10, Managed = 0x40, TypeMask = 0x8F };
     class ObjectInterface {
     public:
         bool Invoke(void*, Value*, const char*, const Value*, size_t, bool);
         void ObjectRelease(Value*, void*);
     };
-    ObjectInterface* objectInterface;
-    unsigned type;
+    ObjectInterface* pObjectInterface;
+    unsigned Type;
     union {
         double number;
         void* object;
-    } data;
-    void* auxiliaryData;
+    } mValue;
+    void* DataAux;
 };
 }
 }
@@ -116,19 +116,19 @@ namespace Scaleform {
 namespace GFx {
 class Value {
 public:
-    Value(double number) : objectInterface(nullptr), type(kNumber) { data.number = number; }
+    Value(double number) : pObjectInterface(nullptr), Type(kNumber) { mValue.number = number; }
     ~Value()
     {
         if (IsManagedValue()) {
-            objectInterface->ObjectRelease(this, data.object);
-            objectInterface = nullptr;
+            pObjectInterface->ObjectRelease(this, mValue.object);
+            pObjectInterface = nullptr;
         }
-        type = kUndefined;
+        Type = kUndefined;
     }
 
     bool Invoke(const char* method, Value* result, const Value* args, size_t count)
     {
-        return objectInterface->Invoke(data.object, result, method, args, count, IsDisplayObject());
+        return pObjectInterface->Invoke(mValue.object, result, method, args, count, IsDisplayObject());
     }
 
 private:
@@ -145,16 +145,16 @@ private:
         void ObjectRelease(Value* value, void* object);
     };
 
-    bool IsManagedValue() const { return (static_cast<unsigned char>(type >> 6) & 1) != 0; }
-    bool IsDisplayObject() const { return (type & kTypeMask) == kDisplayObject; }
+    bool IsManagedValue() const { return (static_cast<unsigned char>(Type >> 6) & 1) != 0; }
+    bool IsDisplayObject() const { return (Type & kTypeMask) == kDisplayObject; }
 
-    ObjectInterface* objectInterface;
-    ValueType type;
+    ObjectInterface* pObjectInterface;
+    ValueType Type;
     union {
         void* object;
         double number;
-    } data;
-    uintptr_t auxiliaryData;
+    } mValue;
+    uintptr_t DataAux;
 };
 }
 }
@@ -472,7 +472,7 @@ class BSFixedString {
 public:
     BSFixedString(const char* string);
     ~BSFixedString();
-    const char* data;
+    const char* pData;
 };
 
 enum UI_MESSAGE_TYPE { UI_MESSAGE_1 = 1, UI_MESSAGE_3 = 3 };

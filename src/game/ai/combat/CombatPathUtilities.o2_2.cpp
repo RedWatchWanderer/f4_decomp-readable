@@ -4553,31 +4553,31 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestFlight, CombatPathDestinationActor>.  src: RTTI
-struct CombatPathT_SharedPathT_CoveredPath_RequestFlight_DestinationActor {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0xb8];
     const void* const* destinationVtable;
     char unknownd8[0x38];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatCoveredPath@@@@VCombatPathRequestFlight@@VCombatPathDestinationActor@@@@6B@
 extern const void* const CombatPathT_vftable_84[];
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatCoveredPath@@@@VCombatPathRequestFlight@@VCombatPathDestinationActor@@@@6BCombatPathDestinationActor@@@ (offset 0xd0)
 extern const void* const CombatPathT_vftable_85[];
-void CombatPath_Fail(CombatPathT_SharedPathT_CoveredPath_RequestFlight_DestinationActor* path);
-void CombatSharedPathT_CombatCoveredPath_dtor(CombatPathT_SharedPathT_CoveredPath_RequestFlight_DestinationActor* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatSharedPathT_CombatCoveredPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_SharedPathT_CoveredPath_RequestFlight_DestinationActor* CombatPathT_SharedPathT_CoveredPath_RequestFlight_DestinationActor_ScalarDeletingDestructor(CombatPathT_SharedPathT_CoveredPath_RequestFlight_DestinationActor* path, uint32_t flags)
+CombatPathT* CombatPathT_SharedPathT_CoveredPath_RequestFlight_DestinationActor_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_84;
     path->destinationVtable = CombatPathT_vftable_85;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatSharedPathT_CombatCoveredPath_dtor(path);
@@ -4598,26 +4598,26 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestFlight, CombatPathDestinationLocation>.  src: RTTI
-struct CombatPathFlightLocation {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0xb8];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatCoveredPath@@@@VCombatPathRequestFlight@@VCombatPathDestinationLocation@@@@6B@
 extern const void* const CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation[];
-void CombatPath_Fail(CombatPathFlightLocation* path);
-void CombatSharedPathT_CombatCoveredPath_dtor(CombatPathFlightLocation* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatSharedPathT_CombatCoveredPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathFlightLocation* CombatPathFlightLocation_ScalarDeletingDestructor(CombatPathFlightLocation* path, uint32_t flags)
+CombatPathT* CombatPathFlightLocation_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatSharedPathT_CombatCoveredPath_dtor(path);
@@ -4638,31 +4638,31 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestFlight, CombatPathDestinationRef>.  src: RTTI
-struct CombatPathT_SharedPathT_CoveredPath_RequestFlight_DestinationRef {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0xb8];
     const void* const* destinationVtable;
     char unknownd8[0x30];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatCoveredPath@@@@VCombatPathRequestFlight@@VCombatPathDestinationRef@@@@6B@
 extern const void* const CombatPathT_vftable_76[];
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatCoveredPath@@@@VCombatPathRequestFlight@@VCombatPathDestinationRef@@@@6BCombatPathDestinationRef@@@ (offset 0xd0)
 extern const void* const CombatPathT_vftable_77[];
-void CombatPath_Fail(CombatPathT_SharedPathT_CoveredPath_RequestFlight_DestinationRef* path);
-void CombatSharedPathT_CombatCoveredPath_dtor(CombatPathT_SharedPathT_CoveredPath_RequestFlight_DestinationRef* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatSharedPathT_CombatCoveredPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_SharedPathT_CoveredPath_RequestFlight_DestinationRef* CombatPathT_SharedPathT_CoveredPath_RequestFlight_DestinationRef_ScalarDeletingDestructor(CombatPathT_SharedPathT_CoveredPath_RequestFlight_DestinationRef* path, uint32_t flags)
+CombatPathT* CombatPathT_SharedPathT_CoveredPath_RequestFlight_DestinationRef_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_76;
     path->destinationVtable = CombatPathT_vftable_77;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatSharedPathT_CombatCoveredPath_dtor(path);
@@ -4683,26 +4683,26 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestFlyingAttack, CombatPathDestinationNone>.  src: RTTI
-struct CombatPathT_SharedPathT_CoveredPath_RequestFlyingAttack_DestinationNone {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0xb8];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatCoveredPath@@@@VCombatPathRequestFlyingAttack@@VCombatPathDestinationNone@@@@6B@
 extern const void* const CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack[];
-void CombatPath_Fail(CombatPathT_SharedPathT_CoveredPath_RequestFlyingAttack_DestinationNone* path);
-void CombatSharedPathT_CombatCoveredPath_dtor(CombatPathT_SharedPathT_CoveredPath_RequestFlyingAttack_DestinationNone* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatSharedPathT_CombatCoveredPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_SharedPathT_CoveredPath_RequestFlyingAttack_DestinationNone* CombatPathT_SharedPathT_CoveredPath_RequestFlyingAttack_DestinationNone_ScalarDeletingDestructor(CombatPathT_SharedPathT_CoveredPath_RequestFlyingAttack_DestinationNone* path, uint32_t flags)
+CombatPathT* CombatPathT_SharedPathT_CoveredPath_RequestFlyingAttack_DestinationNone_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatSharedPathT_CombatCoveredPath_dtor(path);
@@ -4723,29 +4723,29 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestHover, CombatPathDestinationNone>.  src: RTTI
-struct CombatPathT_SharedPathT_CoveredPath_RequestHover_DestinationNone {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0xb8];
-    CombatPathRefObject* sharedData;
-    char request[8];
+    CombatPathRefObject* spRequest;
+    char DestinationArray_pBuffer[8];
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatCoveredPath@@@@VCombatPathRequestHover@@VCombatPathDestinationNone@@@@6B@
 extern const void* const CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover[];
-void CombatPath_Fail(CombatPathT_SharedPathT_CoveredPath_RequestHover_DestinationNone* path);
+void CombatPath_Fail(CombatPathT* path);
 void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor(void* request);
-void CombatSharedPathT_CombatCoveredPath_dtor(CombatPathT_SharedPathT_CoveredPath_RequestHover_DestinationNone* path);
+void CombatSharedPathT_CombatCoveredPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_SharedPathT_CoveredPath_RequestHover_DestinationNone* CombatPathT_SharedPathT_CoveredPath_RequestHover_DestinationNone_ScalarDeletingDestructor(CombatPathT_SharedPathT_CoveredPath_RequestHover_DestinationNone* path, uint32_t flags)
+CombatPathT* CombatPathT_SharedPathT_CoveredPath_RequestHover_DestinationNone_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor(path->request);
-    CombatPathRefObject* shared = path->sharedData;
+    BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor(path->DestinationArray_pBuffer);
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatSharedPathT_CombatCoveredPath_dtor(path);
@@ -4766,26 +4766,26 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestLanding, CombatPathDestinationLocation>.  src: RTTI
-struct CombatPathT_SharedPathT_CoveredPath_RequestLanding_DestinationLocation {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0xb8];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatCoveredPath@@@@VCombatPathRequestLanding@@VCombatPathDestinationLocation@@@@6B@
 extern const void* const CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding[];
-void CombatPath_Fail(CombatPathT_SharedPathT_CoveredPath_RequestLanding_DestinationLocation* path);
-void CombatSharedPathT_CombatCoveredPath_dtor(CombatPathT_SharedPathT_CoveredPath_RequestLanding_DestinationLocation* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatSharedPathT_CombatCoveredPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_SharedPathT_CoveredPath_RequestLanding_DestinationLocation* CombatPathT_SharedPathT_CoveredPath_RequestLanding_DestinationLocation_ScalarDeletingDestructor(CombatPathT_SharedPathT_CoveredPath_RequestLanding_DestinationLocation* path, uint32_t flags)
+CombatPathT* CombatPathT_SharedPathT_CoveredPath_RequestLanding_DestinationLocation_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatSharedPathT_CombatCoveredPath_dtor(path);
@@ -4852,26 +4852,26 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestOrbit, CombatPathDestinationLocation>.  src: RTTI
-struct CombatPathT_SharedPathT_CoveredPath_RequestOrbit_DestinationLocation {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0xb8];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatCoveredPath@@@@VCombatPathRequestOrbit@@VCombatPathDestinationLocation@@@@6B@
 extern const void* const CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit[];
-void CombatPath_Fail(CombatPathT_SharedPathT_CoveredPath_RequestOrbit_DestinationLocation* path);
-void CombatSharedPathT_CombatCoveredPath_dtor(CombatPathT_SharedPathT_CoveredPath_RequestOrbit_DestinationLocation* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatSharedPathT_CombatCoveredPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_SharedPathT_CoveredPath_RequestOrbit_DestinationLocation* CombatPathT_SharedPathT_CoveredPath_RequestOrbit_DestinationLocation_ScalarDeletingDestructor(CombatPathT_SharedPathT_CoveredPath_RequestOrbit_DestinationLocation* path, uint32_t flags)
+CombatPathT* CombatPathT_SharedPathT_CoveredPath_RequestOrbit_DestinationLocation_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatSharedPathT_CombatCoveredPath_dtor(path);
@@ -4892,26 +4892,26 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestRotatePath, CombatPathDestinationLocation>.  src: RTTI
-struct CombatPathT_SharedPathT_CoveredPath_RequestRotatePath_DestinationLocation {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0xb8];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatCoveredPath@@@@VCombatPathRequestRotatePath@@VCombatPathDestinationLocation@@@@6B@
 extern const void* const CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath[];
-void CombatPath_Fail(CombatPathT_SharedPathT_CoveredPath_RequestRotatePath_DestinationLocation* path);
-void CombatSharedPathT_CombatCoveredPath_dtor(CombatPathT_SharedPathT_CoveredPath_RequestRotatePath_DestinationLocation* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatSharedPathT_CombatCoveredPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_SharedPathT_CoveredPath_RequestRotatePath_DestinationLocation* CombatPathT_SharedPathT_CoveredPath_RequestRotatePath_DestinationLocation_ScalarDeletingDestructor(CombatPathT_SharedPathT_CoveredPath_RequestRotatePath_DestinationLocation* path, uint32_t flags)
+CombatPathT* CombatPathT_SharedPathT_CoveredPath_RequestRotatePath_DestinationLocation_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatSharedPathT_CombatCoveredPath_dtor(path);
@@ -4932,31 +4932,31 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestStandard, CombatPathDestinationActor>.  src: RTTI
-struct CombatPathT_SharedPathT_CoveredPath_RequestStandard_DestinationActor {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0xb8];
     const void* const* destinationVtable;
     char unknownd8[0x38];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatCoveredPath@@@@VCombatPathRequestStandard@@VCombatPathDestinationActor@@@@6B@
 extern const void* const CombatPathT_vftable_51[];
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatCoveredPath@@@@VCombatPathRequestStandard@@VCombatPathDestinationActor@@@@6BCombatPathDestinationActor@@@ (offset 0xd0)
 extern const void* const CombatPathT_vftable_52[];
-void CombatPath_Fail(CombatPathT_SharedPathT_CoveredPath_RequestStandard_DestinationActor* path);
-void CombatSharedPathT_CombatCoveredPath_dtor(CombatPathT_SharedPathT_CoveredPath_RequestStandard_DestinationActor* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatSharedPathT_CombatCoveredPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_SharedPathT_CoveredPath_RequestStandard_DestinationActor* CombatPathT_SharedPathT_CoveredPath_RequestStandard_DestinationActor_ScalarDeletingDestructor(CombatPathT_SharedPathT_CoveredPath_RequestStandard_DestinationActor* path, uint32_t flags)
+CombatPathT* CombatPathT_SharedPathT_CoveredPath_RequestStandard_DestinationActor_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_51;
     path->destinationVtable = CombatPathT_vftable_52;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatSharedPathT_CombatCoveredPath_dtor(path);
@@ -4977,26 +4977,26 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestStandard, CombatPathDestinationLocation>.  src: RTTI
-struct CombatPathT_SharedPathT_CoveredPath_RequestStandard_DestinationLocation {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0xb8];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatCoveredPath@@@@VCombatPathRequestStandard@@VCombatPathDestinationLocation@@@@6B@
 extern const void* const CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation[];
-void CombatPath_Fail(CombatPathT_SharedPathT_CoveredPath_RequestStandard_DestinationLocation* path);
-void CombatSharedPathT_CombatCoveredPath_dtor(CombatPathT_SharedPathT_CoveredPath_RequestStandard_DestinationLocation* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatSharedPathT_CombatCoveredPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_SharedPathT_CoveredPath_RequestStandard_DestinationLocation* CombatPathT_SharedPathT_CoveredPath_RequestStandard_DestinationLocation_ScalarDeletingDestructor(CombatPathT_SharedPathT_CoveredPath_RequestStandard_DestinationLocation* path, uint32_t flags)
+CombatPathT* CombatPathT_SharedPathT_CoveredPath_RequestStandard_DestinationLocation_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatSharedPathT_CombatCoveredPath_dtor(path);
@@ -5017,31 +5017,31 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestStandard, CombatPathDestinationRef>.  src: RTTI
-struct CombatPathT_SharedPathT_CoveredPath_RequestStandard_DestinationRef {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0xb8];
     const void* const* destinationVtable;
     char unknownd8[0x30];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatCoveredPath@@@@VCombatPathRequestStandard@@VCombatPathDestinationRef@@@@6B@
 extern const void* const CombatPathT_vftable_43[];
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatCoveredPath@@@@VCombatPathRequestStandard@@VCombatPathDestinationRef@@@@6BCombatPathDestinationRef@@@ (offset 0xd0)
 extern const void* const CombatPathT_vftable_44[];
-void CombatPath_Fail(CombatPathT_SharedPathT_CoveredPath_RequestStandard_DestinationRef* path);
-void CombatSharedPathT_CombatCoveredPath_dtor(CombatPathT_SharedPathT_CoveredPath_RequestStandard_DestinationRef* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatSharedPathT_CombatCoveredPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_SharedPathT_CoveredPath_RequestStandard_DestinationRef* CombatPathT_SharedPathT_CoveredPath_RequestStandard_DestinationRef_ScalarDeletingDestructor(CombatPathT_SharedPathT_CoveredPath_RequestStandard_DestinationRef* path, uint32_t flags)
+CombatPathT* CombatPathT_SharedPathT_CoveredPath_RequestStandard_DestinationRef_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_43;
     path->destinationVtable = CombatPathT_vftable_44;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatSharedPathT_CombatCoveredPath_dtor(path);
@@ -5062,26 +5062,26 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestStraightPath, CombatPathDestinationLocation>.  src: RTTI
-struct CombatPathT_SharedPathT_CoveredPath_RequestStraightPath_DestinationLocation {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0xb8];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatCoveredPath@@@@VCombatPathRequestStraightPath@@VCombatPathDestinationLocation@@@@6B@
 extern const void* const CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath[];
-void CombatPath_Fail(CombatPathT_SharedPathT_CoveredPath_RequestStraightPath_DestinationLocation* path);
-void CombatSharedPathT_CombatCoveredPath_dtor(CombatPathT_SharedPathT_CoveredPath_RequestStraightPath_DestinationLocation* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatSharedPathT_CombatCoveredPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_SharedPathT_CoveredPath_RequestStraightPath_DestinationLocation* CombatPathT_SharedPathT_CoveredPath_RequestStraightPath_DestinationLocation_ScalarDeletingDestructor(CombatPathT_SharedPathT_CoveredPath_RequestStraightPath_DestinationLocation* path, uint32_t flags)
+CombatPathT* CombatPathT_SharedPathT_CoveredPath_RequestStraightPath_DestinationLocation_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatSharedPathT_CombatCoveredPath_dtor(path);
@@ -5173,31 +5173,31 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestFlight, CombatPathDestinationActor>.  src: RTTI
-struct CombatPathT_SharedPathT_Path_RequestFlight_DestinationActor {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x80];
     const void* const* destinationVtable;
     char unknowna0[0x38];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatPath@@@@VCombatPathRequestFlight@@VCombatPathDestinationActor@@@@6B@
 extern const void* const CombatPathT_vftable_82[];
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatPath@@@@VCombatPathRequestFlight@@VCombatPathDestinationActor@@@@6BCombatPathDestinationActor@@@ (offset 0x98)
 extern const void* const CombatPathT_vftable_83[];
-void CombatPath_Fail(CombatPathT_SharedPathT_Path_RequestFlight_DestinationActor* path);
-void CombatSharedPathT_CombatPath_dtor_CombatPath(CombatPathT_SharedPathT_Path_RequestFlight_DestinationActor* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatSharedPathT_CombatPath_dtor_CombatPath(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_SharedPathT_Path_RequestFlight_DestinationActor* CombatPathT_SharedPathT_Path_RequestFlight_DestinationActor_ScalarDeletingDestructor(CombatPathT_SharedPathT_Path_RequestFlight_DestinationActor* path, uint32_t flags)
+CombatPathT* CombatPathT_SharedPathT_Path_RequestFlight_DestinationActor_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_82;
     path->destinationVtable = CombatPathT_vftable_83;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatSharedPathT_CombatPath_dtor_CombatPath(path);
@@ -5218,26 +5218,26 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestFlight, CombatPathDestinationLocation>.  src: RTTI
-struct CombatPathT_SharedPathT_Path_RequestFlight_DestinationLocation {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x80];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatPath@@@@VCombatPathRequestFlight@@VCombatPathDestinationLocation@@@@6B@
 extern const void* const CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation[];
-void CombatPath_Fail(CombatPathT_SharedPathT_Path_RequestFlight_DestinationLocation* path);
-void CombatSharedPathT_CombatPath_dtor_CombatPath(CombatPathT_SharedPathT_Path_RequestFlight_DestinationLocation* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatSharedPathT_CombatPath_dtor_CombatPath(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_SharedPathT_Path_RequestFlight_DestinationLocation* CombatPathT_SharedPathT_Path_RequestFlight_DestinationLocation_ScalarDeletingDestructor(CombatPathT_SharedPathT_Path_RequestFlight_DestinationLocation* path, uint32_t flags)
+CombatPathT* CombatPathT_SharedPathT_Path_RequestFlight_DestinationLocation_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatSharedPathT_CombatPath_dtor_CombatPath(path);
@@ -5258,31 +5258,31 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestFlight, CombatPathDestinationRef>.  src: RTTI
-struct CombatPathT_SharedPathT_Path_RequestFlight_DestinationRef {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x80];
     const void* const* destinationVtable;
     char unknowna0[0x30];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatPath@@@@VCombatPathRequestFlight@@VCombatPathDestinationRef@@@@6B@
 extern const void* const CombatPathT_vftable_74[];
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatPath@@@@VCombatPathRequestFlight@@VCombatPathDestinationRef@@@@6BCombatPathDestinationRef@@@ (offset 0x98)
 extern const void* const CombatPathT_vftable_75[];
-void CombatPath_Fail(CombatPathT_SharedPathT_Path_RequestFlight_DestinationRef* path);
-void CombatSharedPathT_CombatPath_dtor_CombatPath(CombatPathT_SharedPathT_Path_RequestFlight_DestinationRef* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatSharedPathT_CombatPath_dtor_CombatPath(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_SharedPathT_Path_RequestFlight_DestinationRef* CombatPathT_SharedPathT_Path_RequestFlight_DestinationRef_ScalarDeletingDestructor(CombatPathT_SharedPathT_Path_RequestFlight_DestinationRef* path, uint32_t flags)
+CombatPathT* CombatPathT_SharedPathT_Path_RequestFlight_DestinationRef_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_74;
     path->destinationVtable = CombatPathT_vftable_75;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatSharedPathT_CombatPath_dtor_CombatPath(path);
@@ -5303,26 +5303,26 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestFlyingAttack, CombatPathDestinationNone>.  src: RTTI
-struct CombatPathT_SharedPathT_Path_RequestFlyingAttack_DestinationNone {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x80];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatPath@@@@VCombatPathRequestFlyingAttack@@VCombatPathDestinationNone@@@@6B@
 extern const void* const CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack[];
-void CombatPath_Fail(CombatPathT_SharedPathT_Path_RequestFlyingAttack_DestinationNone* path);
-void CombatSharedPathT_CombatPath_dtor_CombatPath(CombatPathT_SharedPathT_Path_RequestFlyingAttack_DestinationNone* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatSharedPathT_CombatPath_dtor_CombatPath(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_SharedPathT_Path_RequestFlyingAttack_DestinationNone* CombatPathT_SharedPathT_Path_RequestFlyingAttack_DestinationNone_ScalarDeletingDestructor(CombatPathT_SharedPathT_Path_RequestFlyingAttack_DestinationNone* path, uint32_t flags)
+CombatPathT* CombatPathT_SharedPathT_Path_RequestFlyingAttack_DestinationNone_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatSharedPathT_CombatPath_dtor_CombatPath(path);
@@ -5343,29 +5343,29 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestHover, CombatPathDestinationNone>.  src: RTTI
-struct CombatPathT_SharedPathT_Path_RequestHover_DestinationNone {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x80];
-    CombatPathRefObject* sharedData;
-    char request[8];
+    CombatPathRefObject* spRequest;
+    char DestinationArray_pBuffer[8];
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatPath@@@@VCombatPathRequestHover@@VCombatPathDestinationNone@@@@6B@
 extern const void* const CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone[];
-void CombatPath_Fail(CombatPathT_SharedPathT_Path_RequestHover_DestinationNone* path);
+void CombatPath_Fail(CombatPathT* path);
 void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor(void* request);
-void CombatSharedPathT_CombatPath_dtor_CombatPath(CombatPathT_SharedPathT_Path_RequestHover_DestinationNone* path);
+void CombatSharedPathT_CombatPath_dtor_CombatPath(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_SharedPathT_Path_RequestHover_DestinationNone* CombatPathT_SharedPathT_Path_RequestHover_DestinationNone_ScalarDeletingDestructor(CombatPathT_SharedPathT_Path_RequestHover_DestinationNone* path, uint32_t flags)
+CombatPathT* CombatPathT_SharedPathT_Path_RequestHover_DestinationNone_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor(path->request);
-    CombatPathRefObject* shared = path->sharedData;
+    BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor(path->DestinationArray_pBuffer);
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatSharedPathT_CombatPath_dtor_CombatPath(path);
@@ -5386,26 +5386,26 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestLanding, CombatPathDestinationLocation>.  src: RTTI
-struct CombatPathT_SharedPathT_Path_RequestLanding_DestinationLocation {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x80];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatPath@@@@VCombatPathRequestLanding@@VCombatPathDestinationLocation@@@@6B@
 extern const void* const CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestLanding[];
-void CombatPath_Fail(CombatPathT_SharedPathT_Path_RequestLanding_DestinationLocation* path);
-void CombatSharedPathT_CombatPath_dtor_CombatPath(CombatPathT_SharedPathT_Path_RequestLanding_DestinationLocation* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatSharedPathT_CombatPath_dtor_CombatPath(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_SharedPathT_Path_RequestLanding_DestinationLocation* CombatPathT_SharedPathT_Path_RequestLanding_DestinationLocation_ScalarDeletingDestructor(CombatPathT_SharedPathT_Path_RequestLanding_DestinationLocation* path, uint32_t flags)
+CombatPathT* CombatPathT_SharedPathT_Path_RequestLanding_DestinationLocation_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestLanding;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatSharedPathT_CombatPath_dtor_CombatPath(path);
@@ -5472,26 +5472,26 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestOrbit, CombatPathDestinationLocation>.  src: RTTI
-struct CombatPathT_SharedPathT_Path_RequestOrbit_DestinationLocation {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x80];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatPath@@@@VCombatPathRequestOrbit@@VCombatPathDestinationLocation@@@@6B@
 extern const void* const CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestOrbit[];
-void CombatPath_Fail(CombatPathT_SharedPathT_Path_RequestOrbit_DestinationLocation* path);
-void CombatSharedPathT_CombatPath_dtor_CombatPath(CombatPathT_SharedPathT_Path_RequestOrbit_DestinationLocation* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatSharedPathT_CombatPath_dtor_CombatPath(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_SharedPathT_Path_RequestOrbit_DestinationLocation* CombatPathT_SharedPathT_Path_RequestOrbit_DestinationLocation_ScalarDeletingDestructor(CombatPathT_SharedPathT_Path_RequestOrbit_DestinationLocation* path, uint32_t flags)
+CombatPathT* CombatPathT_SharedPathT_Path_RequestOrbit_DestinationLocation_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestOrbit;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatSharedPathT_CombatPath_dtor_CombatPath(path);
@@ -5512,26 +5512,26 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestRotatePath, CombatPathDestinationLocation>.  src: RTTI
-struct CombatPathT_SharedPathT_Path_RequestRotatePath_DestinationLocation {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x80];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatPath@@@@VCombatPathRequestRotatePath@@VCombatPathDestinationLocation@@@@6B@
 extern const void* const CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath[];
-void CombatPath_Fail(CombatPathT_SharedPathT_Path_RequestRotatePath_DestinationLocation* path);
-void CombatSharedPathT_CombatPath_dtor_CombatPath(CombatPathT_SharedPathT_Path_RequestRotatePath_DestinationLocation* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatSharedPathT_CombatPath_dtor_CombatPath(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_SharedPathT_Path_RequestRotatePath_DestinationLocation* CombatPathT_SharedPathT_Path_RequestRotatePath_DestinationLocation_ScalarDeletingDestructor(CombatPathT_SharedPathT_Path_RequestRotatePath_DestinationLocation* path, uint32_t flags)
+CombatPathT* CombatPathT_SharedPathT_Path_RequestRotatePath_DestinationLocation_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatSharedPathT_CombatPath_dtor_CombatPath(path);
@@ -5552,31 +5552,31 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestStandard, CombatPathDestinationActor>.  src: RTTI
-struct CombatPathT_SharedPathT_Path_RequestStandard_DestinationActor {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x80];
     const void* const* destinationVtable;
     char unknowna0[0x38];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatPath@@@@VCombatPathRequestStandard@@VCombatPathDestinationActor@@@@6B@
 extern const void* const CombatPathT_vftable_49[];
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatPath@@@@VCombatPathRequestStandard@@VCombatPathDestinationActor@@@@6BCombatPathDestinationActor@@@ (offset 0x98)
 extern const void* const CombatPathT_vftable_50[];
-void CombatPath_Fail(CombatPathT_SharedPathT_Path_RequestStandard_DestinationActor* path);
-void CombatSharedPathT_CombatPath_dtor_CombatPath(CombatPathT_SharedPathT_Path_RequestStandard_DestinationActor* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatSharedPathT_CombatPath_dtor_CombatPath(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_SharedPathT_Path_RequestStandard_DestinationActor* CombatPathT_SharedPathT_Path_RequestStandard_DestinationActor_ScalarDeletingDestructor(CombatPathT_SharedPathT_Path_RequestStandard_DestinationActor* path, uint32_t flags)
+CombatPathT* CombatPathT_SharedPathT_Path_RequestStandard_DestinationActor_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_49;
     path->destinationVtable = CombatPathT_vftable_50;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatSharedPathT_CombatPath_dtor_CombatPath(path);
@@ -5597,26 +5597,26 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestStandard, CombatPathDestinationLocation>.  src: RTTI
-struct CombatPathT_SharedPathT_Path_RequestStandard_DestinationLocation {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x80];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatPath@@@@VCombatPathRequestStandard@@VCombatPathDestinationLocation@@@@6B@
 extern const void* const CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation[];
-void CombatPath_Fail(CombatPathT_SharedPathT_Path_RequestStandard_DestinationLocation* path);
-void CombatSharedPathT_CombatPath_dtor_CombatPath(CombatPathT_SharedPathT_Path_RequestStandard_DestinationLocation* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatSharedPathT_CombatPath_dtor_CombatPath(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_SharedPathT_Path_RequestStandard_DestinationLocation* CombatPathT_SharedPathT_Path_RequestStandard_DestinationLocation_ScalarDeletingDestructor(CombatPathT_SharedPathT_Path_RequestStandard_DestinationLocation* path, uint32_t flags)
+CombatPathT* CombatPathT_SharedPathT_Path_RequestStandard_DestinationLocation_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatSharedPathT_CombatPath_dtor_CombatPath(path);
@@ -5637,31 +5637,31 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestStandard, CombatPathDestinationRef>.  src: RTTI
-struct CombatPathT_SharedPathT_Path_RequestStandard_DestinationRef {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x80];
     const void* const* destinationVtable;
     char unknowna0[0x30];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatPath@@@@VCombatPathRequestStandard@@VCombatPathDestinationRef@@@@6B@
 extern const void* const CombatPathT_vftable_41[];
 // src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatPath@@@@VCombatPathRequestStandard@@VCombatPathDestinationRef@@@@6BCombatPathDestinationRef@@@ (offset 0x98)
 extern const void* const CombatPathT_vftable_42[];
-void CombatPath_Fail(CombatPathT_SharedPathT_Path_RequestStandard_DestinationRef* path);
-void CombatSharedPathT_CombatPath_dtor_CombatPath(CombatPathT_SharedPathT_Path_RequestStandard_DestinationRef* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatSharedPathT_CombatPath_dtor_CombatPath(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_SharedPathT_Path_RequestStandard_DestinationRef* CombatPathT_SharedPathT_Path_RequestStandard_DestinationRef_ScalarDeletingDestructor(CombatPathT_SharedPathT_Path_RequestStandard_DestinationRef* path, uint32_t flags)
+CombatPathT* CombatPathT_SharedPathT_Path_RequestStandard_DestinationRef_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_41;
     path->destinationVtable = CombatPathT_vftable_42;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatSharedPathT_CombatPath_dtor_CombatPath(path);
@@ -5809,34 +5809,34 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyStandard>, CombatPathDestinationFollowActor>.  src: RTTI
-struct CombatPathT_CoveredPath_RequestGeneric_GoalPolicyFollow_SearchPolicyStandard_DestinationFollowActor {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x60];
     const void* const* destinationVtable;
     char unknown80[0x40];
-    CombatPathRefObject* sharedData;
-    char request[8];
+    CombatPathRefObject* spRequest;
+    char GoalData_pSearch[8];
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@VCombatCoveredPath@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFollow@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationFollowActor@@@@6B@
 extern const void* const CombatPathT_vftable_88[];
 // src: RTTI vtable ??_7?$CombatPathT@VCombatCoveredPath@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFollow@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationFollowActor@@@@6BCombatPathDestinationFollowActor@@@ (offset 0x78)
 extern const void* const CombatPathT_vftable_89[];
-void CombatPath_Fail(CombatPathT_CoveredPath_RequestGeneric_GoalPolicyFollow_SearchPolicyStandard_DestinationFollowActor* path);
+void CombatPath_Fail(CombatPathT* path);
 void CombatPathingGoalPolicyFollow_dtor(void* request);
-void CombatCoveredPath_dtor(CombatPathT_CoveredPath_RequestGeneric_GoalPolicyFollow_SearchPolicyStandard_DestinationFollowActor* path);
+void CombatCoveredPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_CoveredPath_RequestGeneric_GoalPolicyFollow_SearchPolicyStandard_DestinationFollowActor* CombatPathT_CoveredPath_RequestGeneric_GoalPolicyFollow_SearchPolicyStandard_DestinationFollowActor_ScalarDeletingDestructor(CombatPathT_CoveredPath_RequestGeneric_GoalPolicyFollow_SearchPolicyStandard_DestinationFollowActor* path, uint32_t flags)
+CombatPathT* CombatPathT_CoveredPath_RequestGeneric_GoalPolicyFollow_SearchPolicyStandard_DestinationFollowActor_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_88;
     path->destinationVtable = CombatPathT_vftable_89;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathingGoalPolicyFollow_dtor(path->request);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathingGoalPolicyFollow_dtor(path->GoalData_pSearch);
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatCoveredPath_dtor(path);
@@ -5856,22 +5856,22 @@ struct MemoryManager;
 struct CombatPathingRequest
 {
     virtual ~CombatPathingRequest();
-    volatile long references;
+    volatile long uiRefCount;
 };
 
 struct FlightRequest
 {
     const void* dispatch;
     uint8_t requestState[0x38];
-    CombatPathingRequest* destination;
+    CombatPathingRequest* spRequest;
 };
 
-struct FlightCombatPath
+struct CombatPathT
 {
     const void* dispatch;
     uint64_t pathData;
-    uint32_t actorHandle;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint8_t coveredPathState[0x60];
     FlightRequest request;
 };
@@ -5881,20 +5881,20 @@ extern const void* CombatPathT_vftable_81[];
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void CombatPath_Fail(FlightCombatPath* path);
-void CombatCoveredPath_dtor(FlightCombatPath* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatCoveredPath_dtor(CombatPathT* path);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
-FlightCombatPath* CombatPathT_scalar_deleting_dtor_CombatPathRequestFlight(FlightCombatPath* path, uint32_t deletionFlags)
+CombatPathT* CombatPathT_scalar_deleting_dtor_CombatPathRequestFlight(CombatPathT* path, uint32_t deletionFlags)
 {
     path->dispatch = CombatPathT_vftable_80;
     path->request.dispatch = CombatPathT_vftable_81;
-    if (path->state - 1u <= 3u)
+    if (path->eState - 1u <= 3u)
         CombatPath_Fail(path);
 
-    CombatPathingRequest* destination = path->request.destination;
-    if (destination && !_InterlockedDecrement(&destination->references))
+    CombatPathingRequest* destination = path->request.spRequest;
+    if (destination && !_InterlockedDecrement(&destination->uiRefCount))
         delete destination;
 
     CombatCoveredPath_dtor(path);
@@ -5916,26 +5916,26 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatCoveredPath, CombatPathRequestFlight, CombatPathDestinationLocation>.  src: RTTI
-struct CombatPathT_CoveredPath_RequestFlight_DestinationLocation {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x60];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@VCombatCoveredPath@@VCombatPathRequestFlight@@VCombatPathDestinationLocation@@@@6B@
 extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation[];
-void CombatPath_Fail(CombatPathT_CoveredPath_RequestFlight_DestinationLocation* path);
-void CombatCoveredPath_dtor(CombatPathT_CoveredPath_RequestFlight_DestinationLocation* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatCoveredPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_CoveredPath_RequestFlight_DestinationLocation* CombatPathT_CoveredPath_RequestFlight_DestinationLocation_ScalarDeletingDestructor(CombatPathT_CoveredPath_RequestFlight_DestinationLocation* path, uint32_t flags)
+CombatPathT* CombatPathT_CoveredPath_RequestFlight_DestinationLocation_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatCoveredPath_dtor(path);
@@ -5956,31 +5956,31 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatCoveredPath, CombatPathRequestFlight, CombatPathDestinationRef>.  src: RTTI
-struct CombatPathT_CoveredPath_RequestFlight_DestinationRef {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x60];
     const void* const* destinationVtable;
     char unknown80[0x30];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@VCombatCoveredPath@@VCombatPathRequestFlight@@VCombatPathDestinationRef@@@@6B@
 extern const void* const CombatPathT_vftable_72[];
 // src: RTTI vtable ??_7?$CombatPathT@VCombatCoveredPath@@VCombatPathRequestFlight@@VCombatPathDestinationRef@@@@6BCombatPathDestinationRef@@@ (offset 0x78)
 extern const void* const CombatPathT_vftable_73[];
-void CombatPath_Fail(CombatPathT_CoveredPath_RequestFlight_DestinationRef* path);
-void CombatCoveredPath_dtor(CombatPathT_CoveredPath_RequestFlight_DestinationRef* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatCoveredPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_CoveredPath_RequestFlight_DestinationRef* CombatPathT_CoveredPath_RequestFlight_DestinationRef_ScalarDeletingDestructor(CombatPathT_CoveredPath_RequestFlight_DestinationRef* path, uint32_t flags)
+CombatPathT* CombatPathT_CoveredPath_RequestFlight_DestinationRef_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_72;
     path->destinationVtable = CombatPathT_vftable_73;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatCoveredPath_dtor(path);
@@ -6001,26 +6001,26 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatCoveredPath, CombatPathRequestFlyingAttack, CombatPathDestinationNone>.  src: RTTI
-struct CombatPathT_CoveredPath_RequestFlyingAttack_DestinationNone {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x60];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@VCombatCoveredPath@@VCombatPathRequestFlyingAttack@@VCombatPathDestinationNone@@@@6B@
 extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone[];
-void CombatPath_Fail(CombatPathT_CoveredPath_RequestFlyingAttack_DestinationNone* path);
-void CombatCoveredPath_dtor(CombatPathT_CoveredPath_RequestFlyingAttack_DestinationNone* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatCoveredPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_CoveredPath_RequestFlyingAttack_DestinationNone* CombatPathT_CoveredPath_RequestFlyingAttack_DestinationNone_ScalarDeletingDestructor(CombatPathT_CoveredPath_RequestFlyingAttack_DestinationNone* path, uint32_t flags)
+CombatPathT* CombatPathT_CoveredPath_RequestFlyingAttack_DestinationNone_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatCoveredPath_dtor(path);
@@ -6041,29 +6041,29 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatCoveredPath, CombatPathRequestHover, CombatPathDestinationNone>.  src: RTTI
-struct CombatPathT_CoveredPath_RequestHover_DestinationNone {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x60];
-    CombatPathRefObject* sharedData;
-    char request[8];
+    CombatPathRefObject* spRequest;
+    char DestinationArray_pBuffer[8];
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@VCombatCoveredPath@@VCombatPathRequestHover@@VCombatPathDestinationNone@@@@6B@
 extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone[];
-void CombatPath_Fail(CombatPathT_CoveredPath_RequestHover_DestinationNone* path);
+void CombatPath_Fail(CombatPathT* path);
 void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor(void* request);
-void CombatCoveredPath_dtor(CombatPathT_CoveredPath_RequestHover_DestinationNone* path);
+void CombatCoveredPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_CoveredPath_RequestHover_DestinationNone* CombatPathT_CoveredPath_RequestHover_DestinationNone_ScalarDeletingDestructor(CombatPathT_CoveredPath_RequestHover_DestinationNone* path, uint32_t flags)
+CombatPathT* CombatPathT_CoveredPath_RequestHover_DestinationNone_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor(path->request);
-    CombatPathRefObject* shared = path->sharedData;
+    BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor(path->DestinationArray_pBuffer);
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatCoveredPath_dtor(path);
@@ -6084,26 +6084,26 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatCoveredPath, CombatPathRequestLanding, CombatPathDestinationLocation>.  src: RTTI
-struct CombatPathT_CoveredPath_RequestLanding_DestinationLocation {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x60];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@VCombatCoveredPath@@VCombatPathRequestLanding@@VCombatPathDestinationLocation@@@@6B@
 extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation[];
-void CombatPath_Fail(CombatPathT_CoveredPath_RequestLanding_DestinationLocation* path);
-void CombatCoveredPath_dtor(CombatPathT_CoveredPath_RequestLanding_DestinationLocation* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatCoveredPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_CoveredPath_RequestLanding_DestinationLocation* CombatPathT_CoveredPath_RequestLanding_DestinationLocation_ScalarDeletingDestructor(CombatPathT_CoveredPath_RequestLanding_DestinationLocation* path, uint32_t flags)
+CombatPathT* CombatPathT_CoveredPath_RequestLanding_DestinationLocation_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatCoveredPath_dtor(path);
@@ -6170,26 +6170,26 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatCoveredPath, CombatPathRequestOrbit, CombatPathDestinationLocation>.  src: RTTI
-struct CombatPathT_CoveredPath_RequestOrbit_DestinationLocation {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x60];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@VCombatCoveredPath@@VCombatPathRequestOrbit@@VCombatPathDestinationLocation@@@@6B@
 extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation[];
-void CombatPath_Fail(CombatPathT_CoveredPath_RequestOrbit_DestinationLocation* path);
-void CombatCoveredPath_dtor(CombatPathT_CoveredPath_RequestOrbit_DestinationLocation* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatCoveredPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_CoveredPath_RequestOrbit_DestinationLocation* CombatPathT_CoveredPath_RequestOrbit_DestinationLocation_ScalarDeletingDestructor(CombatPathT_CoveredPath_RequestOrbit_DestinationLocation* path, uint32_t flags)
+CombatPathT* CombatPathT_CoveredPath_RequestOrbit_DestinationLocation_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatCoveredPath_dtor(path);
@@ -6210,26 +6210,26 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatCoveredPath, CombatPathRequestRotatePath, CombatPathDestinationLocation>.  src: RTTI
-struct CombatPathT_CoveredPath_RequestRotatePath_DestinationLocation {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x60];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@VCombatCoveredPath@@VCombatPathRequestRotatePath@@VCombatPathDestinationLocation@@@@6B@
 extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation[];
-void CombatPath_Fail(CombatPathT_CoveredPath_RequestRotatePath_DestinationLocation* path);
-void CombatCoveredPath_dtor(CombatPathT_CoveredPath_RequestRotatePath_DestinationLocation* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatCoveredPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_CoveredPath_RequestRotatePath_DestinationLocation* CombatPathT_CoveredPath_RequestRotatePath_DestinationLocation_ScalarDeletingDestructor(CombatPathT_CoveredPath_RequestRotatePath_DestinationLocation* path, uint32_t flags)
+CombatPathT* CombatPathT_CoveredPath_RequestRotatePath_DestinationLocation_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatCoveredPath_dtor(path);
@@ -6250,31 +6250,31 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatCoveredPath, CombatPathRequestStandard, CombatPathDestinationActor>.  src: RTTI
-struct CombatPathT_CoveredPath_RequestStandard_DestinationActor {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x60];
     const void* const* destinationVtable;
     char unknown80[0x38];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@VCombatCoveredPath@@VCombatPathRequestStandard@@VCombatPathDestinationActor@@@@6B@
 extern const void* const CombatPathT_vftable_47[];
 // src: RTTI vtable ??_7?$CombatPathT@VCombatCoveredPath@@VCombatPathRequestStandard@@VCombatPathDestinationActor@@@@6BCombatPathDestinationActor@@@ (offset 0x78)
 extern const void* const CombatPathT_vftable_48[];
-void CombatPath_Fail(CombatPathT_CoveredPath_RequestStandard_DestinationActor* path);
-void CombatCoveredPath_dtor(CombatPathT_CoveredPath_RequestStandard_DestinationActor* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatCoveredPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_CoveredPath_RequestStandard_DestinationActor* CombatPathT_CoveredPath_RequestStandard_DestinationActor_ScalarDeletingDestructor(CombatPathT_CoveredPath_RequestStandard_DestinationActor* path, uint32_t flags)
+CombatPathT* CombatPathT_CoveredPath_RequestStandard_DestinationActor_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_47;
     path->destinationVtable = CombatPathT_vftable_48;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatCoveredPath_dtor(path);
@@ -6295,26 +6295,26 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatCoveredPath, CombatPathRequestStandard, CombatPathDestinationLocation>.  src: RTTI
-struct CombatPathT_CoveredPath_RequestStandard_DestinationLocation {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x60];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@VCombatCoveredPath@@VCombatPathRequestStandard@@VCombatPathDestinationLocation@@@@6B@
 extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation[];
-void CombatPath_Fail(CombatPathT_CoveredPath_RequestStandard_DestinationLocation* path);
-void CombatCoveredPath_dtor(CombatPathT_CoveredPath_RequestStandard_DestinationLocation* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatCoveredPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_CoveredPath_RequestStandard_DestinationLocation* CombatPathT_CoveredPath_RequestStandard_DestinationLocation_ScalarDeletingDestructor(CombatPathT_CoveredPath_RequestStandard_DestinationLocation* path, uint32_t flags)
+CombatPathT* CombatPathT_CoveredPath_RequestStandard_DestinationLocation_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatCoveredPath_dtor(path);
@@ -6335,31 +6335,31 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatCoveredPath, CombatPathRequestStandard, CombatPathDestinationRef>.  src: RTTI
-struct CombatPathT_CoveredPath_RequestStandard_DestinationRef {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x60];
     const void* const* destinationVtable;
     char unknown80[0x30];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@VCombatCoveredPath@@VCombatPathRequestStandard@@VCombatPathDestinationRef@@@@6B@
 extern const void* const CombatPathT_vftable_39[];
 // src: RTTI vtable ??_7?$CombatPathT@VCombatCoveredPath@@VCombatPathRequestStandard@@VCombatPathDestinationRef@@@@6BCombatPathDestinationRef@@@ (offset 0x78)
 extern const void* const CombatPathT_vftable_40[];
-void CombatPath_Fail(CombatPathT_CoveredPath_RequestStandard_DestinationRef* path);
-void CombatCoveredPath_dtor(CombatPathT_CoveredPath_RequestStandard_DestinationRef* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatCoveredPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_CoveredPath_RequestStandard_DestinationRef* CombatPathT_CoveredPath_RequestStandard_DestinationRef_ScalarDeletingDestructor(CombatPathT_CoveredPath_RequestStandard_DestinationRef* path, uint32_t flags)
+CombatPathT* CombatPathT_CoveredPath_RequestStandard_DestinationRef_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_39;
     path->destinationVtable = CombatPathT_vftable_40;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatCoveredPath_dtor(path);
@@ -6380,26 +6380,26 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatCoveredPath, CombatPathRequestStraightPath, CombatPathDestinationLocation>.  src: RTTI
-struct CombatPathT_CoveredPath_RequestStraightPath_DestinationLocation {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x60];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@VCombatCoveredPath@@VCombatPathRequestStraightPath@@VCombatPathDestinationLocation@@@@6B@
 extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequestStraightPath_CombatPathDestinationLocation[];
-void CombatPath_Fail(CombatPathT_CoveredPath_RequestStraightPath_DestinationLocation* path);
-void CombatCoveredPath_dtor(CombatPathT_CoveredPath_RequestStraightPath_DestinationLocation* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatCoveredPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_CoveredPath_RequestStraightPath_DestinationLocation* CombatPathT_CoveredPath_RequestStraightPath_DestinationLocation_ScalarDeletingDestructor(CombatPathT_CoveredPath_RequestStraightPath_DestinationLocation* path, uint32_t flags)
+CombatPathT* CombatPathT_CoveredPath_RequestStraightPath_DestinationLocation_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestStraightPath_CombatPathDestinationLocation;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatCoveredPath_dtor(path);
@@ -6466,34 +6466,34 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyStandard>, CombatPathDestinationFollowActor>.  src: RTTI
-struct CombatPathT_Path_RequestGeneric_GoalPolicyFollow_SearchPolicyStandard_DestinationFollowActor {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x28];
     const void* const* destinationVtable;
     char unknown48[0x40];
-    CombatPathRefObject* sharedData;
-    char request[8];
+    CombatPathRefObject* spRequest;
+    char GoalData_pSearch[8];
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@VCombatPath@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFollow@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationFollowActor@@@@6B@
 extern const void* const CombatPathT_vftable_86[];
 // src: RTTI vtable ??_7?$CombatPathT@VCombatPath@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFollow@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationFollowActor@@@@6BCombatPathDestinationFollowActor@@@ (offset 0x40)
 extern const void* const CombatPathT_vftable_87[];
-void CombatPath_Fail(CombatPathT_Path_RequestGeneric_GoalPolicyFollow_SearchPolicyStandard_DestinationFollowActor* path);
+void CombatPath_Fail(CombatPathT* path);
 void CombatPathingGoalPolicyFollow_dtor(void* request);
-void CombatPath_dtor(CombatPathT_Path_RequestGeneric_GoalPolicyFollow_SearchPolicyStandard_DestinationFollowActor* path);
+void CombatPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_Path_RequestGeneric_GoalPolicyFollow_SearchPolicyStandard_DestinationFollowActor* CombatPathT_Path_RequestGeneric_GoalPolicyFollow_SearchPolicyStandard_DestinationFollowActor_ScalarDeletingDestructor(CombatPathT_Path_RequestGeneric_GoalPolicyFollow_SearchPolicyStandard_DestinationFollowActor* path, uint32_t flags)
+CombatPathT* CombatPathT_Path_RequestGeneric_GoalPolicyFollow_SearchPolicyStandard_DestinationFollowActor_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_86;
     path->destinationVtable = CombatPathT_vftable_87;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathingGoalPolicyFollow_dtor(path->request);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathingGoalPolicyFollow_dtor(path->GoalData_pSearch);
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatPath_dtor(path);
@@ -6514,31 +6514,31 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatPath, CombatPathRequestFlight, CombatPathDestinationActor>.  src: RTTI
-struct CombatPathT_Path_RequestFlight_DestinationActor {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x28];
     const void* const* destinationVtable;
     char unknown48[0x38];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@VCombatPath@@VCombatPathRequestFlight@@VCombatPathDestinationActor@@@@6B@
 extern const void* const CombatPathT_vftable_78[];
 // src: RTTI vtable ??_7?$CombatPathT@VCombatPath@@VCombatPathRequestFlight@@VCombatPathDestinationActor@@@@6BCombatPathDestinationActor@@@ (offset 0x40)
 extern const void* const CombatPathT_vftable_79[];
-void CombatPath_Fail(CombatPathT_Path_RequestFlight_DestinationActor* path);
-void CombatPath_dtor(CombatPathT_Path_RequestFlight_DestinationActor* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_Path_RequestFlight_DestinationActor* CombatPathT_Path_RequestFlight_DestinationActor_ScalarDeletingDestructor(CombatPathT_Path_RequestFlight_DestinationActor* path, uint32_t flags)
+CombatPathT* CombatPathT_Path_RequestFlight_DestinationActor_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_78;
     path->destinationVtable = CombatPathT_vftable_79;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatPath_dtor(path);
@@ -6559,26 +6559,26 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatPath, CombatPathRequestFlight, CombatPathDestinationLocation>.  src: RTTI
-struct CombatPathT_Path_RequestFlight_DestinationLocation {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x28];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@VCombatPath@@VCombatPathRequestFlight@@VCombatPathDestinationLocation@@@@6B@
 extern const void* const CombatPathT_vftable_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation[];
-void CombatPath_Fail(CombatPathT_Path_RequestFlight_DestinationLocation* path);
-void CombatPath_dtor(CombatPathT_Path_RequestFlight_DestinationLocation* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_Path_RequestFlight_DestinationLocation* CombatPathT_Path_RequestFlight_DestinationLocation_ScalarDeletingDestructor(CombatPathT_Path_RequestFlight_DestinationLocation* path, uint32_t flags)
+CombatPathT* CombatPathT_Path_RequestFlight_DestinationLocation_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatPath_dtor(path);
@@ -6599,31 +6599,31 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatPath, CombatPathRequestFlight, CombatPathDestinationRef>.  src: RTTI
-struct CombatPathT_Path_RequestFlight_DestinationRef {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x28];
     const void* const* destinationVtable;
     char unknown48[0x30];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@VCombatPath@@VCombatPathRequestFlight@@VCombatPathDestinationRef@@@@6B@
 extern const void* const CombatPathT_vftable_70[];
 // src: RTTI vtable ??_7?$CombatPathT@VCombatPath@@VCombatPathRequestFlight@@VCombatPathDestinationRef@@@@6BCombatPathDestinationRef@@@ (offset 0x40)
 extern const void* const CombatPathT_vftable_71[];
-void CombatPath_Fail(CombatPathT_Path_RequestFlight_DestinationRef* path);
-void CombatPath_dtor(CombatPathT_Path_RequestFlight_DestinationRef* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_Path_RequestFlight_DestinationRef* CombatPathT_Path_RequestFlight_DestinationRef_ScalarDeletingDestructor(CombatPathT_Path_RequestFlight_DestinationRef* path, uint32_t flags)
+CombatPathT* CombatPathT_Path_RequestFlight_DestinationRef_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_70;
     path->destinationVtable = CombatPathT_vftable_71;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatPath_dtor(path);
@@ -6644,26 +6644,26 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatPath, CombatPathRequestFlyingAttack, CombatPathDestinationNone>.  src: RTTI
-struct CombatPathT_Path_RequestFlyingAttack_DestinationNone {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x28];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@VCombatPath@@VCombatPathRequestFlyingAttack@@VCombatPathDestinationNone@@@@6B@
 extern const void* const CombatPathT_vftable_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone[];
-void CombatPath_Fail(CombatPathT_Path_RequestFlyingAttack_DestinationNone* path);
-void CombatPath_dtor(CombatPathT_Path_RequestFlyingAttack_DestinationNone* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_Path_RequestFlyingAttack_DestinationNone* CombatPathT_Path_RequestFlyingAttack_DestinationNone_ScalarDeletingDestructor(CombatPathT_Path_RequestFlyingAttack_DestinationNone* path, uint32_t flags)
+CombatPathT* CombatPathT_Path_RequestFlyingAttack_DestinationNone_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatPath_dtor(path);
@@ -6784,26 +6784,26 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatPath, CombatPathRequestLanding, CombatPathDestinationLocation>.  src: RTTI
-struct CombatPathT_Path_RequestLanding_DestinationLocation {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x28];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@VCombatPath@@VCombatPathRequestLanding@@VCombatPathDestinationLocation@@@@6B@
 extern const void* const CombatPathT_vftable_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation[];
-void CombatPath_Fail(CombatPathT_Path_RequestLanding_DestinationLocation* path);
-void CombatPath_dtor(CombatPathT_Path_RequestLanding_DestinationLocation* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_Path_RequestLanding_DestinationLocation* CombatPathT_Path_RequestLanding_DestinationLocation_ScalarDeletingDestructor(CombatPathT_Path_RequestLanding_DestinationLocation* path, uint32_t flags)
+CombatPathT* CombatPathT_Path_RequestLanding_DestinationLocation_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatPath_dtor(path);
@@ -6870,26 +6870,26 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatPath, CombatPathRequestOrbit, CombatPathDestinationLocation>.  src: RTTI
-struct CombatPathT_Path_RequestOrbit_DestinationLocation {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x28];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@VCombatPath@@VCombatPathRequestOrbit@@VCombatPathDestinationLocation@@@@6B@
 extern const void* const CombatPathT_vftable_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation[];
-void CombatPath_Fail(CombatPathT_Path_RequestOrbit_DestinationLocation* path);
-void CombatPath_dtor(CombatPathT_Path_RequestOrbit_DestinationLocation* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_Path_RequestOrbit_DestinationLocation* CombatPathT_Path_RequestOrbit_DestinationLocation_ScalarDeletingDestructor(CombatPathT_Path_RequestOrbit_DestinationLocation* path, uint32_t flags)
+CombatPathT* CombatPathT_Path_RequestOrbit_DestinationLocation_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatPath_dtor(path);
@@ -6910,26 +6910,26 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatPath, CombatPathRequestRotatePath, CombatPathDestinationLocation>.  src: RTTI
-struct CombatPathT_Path_RequestRotatePath_DestinationLocation {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x28];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@VCombatPath@@VCombatPathRequestRotatePath@@VCombatPathDestinationLocation@@@@6B@
 extern const void* const CombatPathT_vftable_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation[];
-void CombatPath_Fail(CombatPathT_Path_RequestRotatePath_DestinationLocation* path);
-void CombatPath_dtor(CombatPathT_Path_RequestRotatePath_DestinationLocation* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_Path_RequestRotatePath_DestinationLocation* CombatPathT_Path_RequestRotatePath_DestinationLocation_ScalarDeletingDestructor(CombatPathT_Path_RequestRotatePath_DestinationLocation* path, uint32_t flags)
+CombatPathT* CombatPathT_Path_RequestRotatePath_DestinationLocation_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatPath_dtor(path);
@@ -6950,31 +6950,31 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatPath, CombatPathRequestStandard, CombatPathDestinationActor>.  src: RTTI
-struct CombatPathT_Path_RequestStandard_DestinationActor {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x28];
     const void* const* destinationVtable;
     char unknown48[0x38];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@VCombatPath@@VCombatPathRequestStandard@@VCombatPathDestinationActor@@@@6B@
 extern const void* const CombatPathT_vftable_45[];
 // src: RTTI vtable ??_7?$CombatPathT@VCombatPath@@VCombatPathRequestStandard@@VCombatPathDestinationActor@@@@6BCombatPathDestinationActor@@@ (offset 0x40)
 extern const void* const CombatPathT_vftable_46[];
-void CombatPath_Fail(CombatPathT_Path_RequestStandard_DestinationActor* path);
-void CombatPath_dtor(CombatPathT_Path_RequestStandard_DestinationActor* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_Path_RequestStandard_DestinationActor* CombatPathT_Path_RequestStandard_DestinationActor_ScalarDeletingDestructor(CombatPathT_Path_RequestStandard_DestinationActor* path, uint32_t flags)
+CombatPathT* CombatPathT_Path_RequestStandard_DestinationActor_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_45;
     path->destinationVtable = CombatPathT_vftable_46;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatPath_dtor(path);
@@ -6994,35 +6994,35 @@ struct MemoryManager;
 struct CombatPathingRequest
 {
     virtual ~CombatPathingRequest();
-    volatile long references;
+    volatile long uiRefCount;
 };
 
-struct LocationCombatPath
+struct CombatPathT
 {
     const void* vtable;
     std::aligned_storage<0xc, 4>::type baseState;
-    uint32_t status;
+    uint32_t eState;
     std::aligned_storage<0x28, 8>::type requestState;
-    CombatPathingRequest* destination;
+    CombatPathingRequest* spRequest;
 };
 
 extern const void* CombatPathT_vftable_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation[];
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void CombatPath_Fail(LocationCombatPath* path);
-void CombatPath_dtor(LocationCombatPath* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatPath_dtor(CombatPathT* path);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
-LocationCombatPath* CombatPathT_scalar_deleting_dtor_CombatPathRequestStandard(LocationCombatPath* path, uint32_t flags)
+CombatPathT* CombatPathT_scalar_deleting_dtor_CombatPathRequestStandard(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation;
-    if (path->status - 1u <= 3u)
+    if (path->eState - 1u <= 3u)
         CombatPath_Fail(path);
 
-    CombatPathingRequest* destination = path->destination;
-    if (destination && _InterlockedDecrement(&destination->references) == 0)
+    CombatPathingRequest* destination = path->spRequest;
+    if (destination && _InterlockedDecrement(&destination->uiRefCount) == 0)
         delete destination;
 
     CombatPath_dtor(path);
@@ -7044,31 +7044,31 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatPath, CombatPathRequestStandard, CombatPathDestinationRef>.  src: RTTI
-struct CombatPathT_Path_RequestStandard_DestinationRef {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x28];
     const void* const* destinationVtable;
     char unknown48[0x30];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@VCombatPath@@VCombatPathRequestStandard@@VCombatPathDestinationRef@@@@6B@
 extern const void* const CombatPathT_vftable_37[];
 // src: RTTI vtable ??_7?$CombatPathT@VCombatPath@@VCombatPathRequestStandard@@VCombatPathDestinationRef@@@@6BCombatPathDestinationRef@@@ (offset 0x40)
 extern const void* const CombatPathT_vftable_38[];
-void CombatPath_Fail(CombatPathT_Path_RequestStandard_DestinationRef* path);
-void CombatPath_dtor(CombatPathT_Path_RequestStandard_DestinationRef* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_Path_RequestStandard_DestinationRef* CombatPathT_Path_RequestStandard_DestinationRef_ScalarDeletingDestructor(CombatPathT_Path_RequestStandard_DestinationRef* path, uint32_t flags)
+CombatPathT* CombatPathT_Path_RequestStandard_DestinationRef_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_37;
     path->destinationVtable = CombatPathT_vftable_38;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatPath_dtor(path);
@@ -7089,26 +7089,26 @@ void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // CombatPathT<CombatPath, CombatPathRequestStraightPath, CombatPathDestinationLocation>.  src: RTTI
-struct CombatPathT_Path_RequestStraightPath_DestinationLocation {
+struct CombatPathT {
     const void* const* vtable;
     char unknown08[0x0c];
-    uint32_t state;
+    uint32_t eState;
     char unknown18[0x28];
-    CombatPathRefObject* sharedData;
+    CombatPathRefObject* spRequest;
 };
 
 // src: RTTI vtable ??_7?$CombatPathT@VCombatPath@@VCombatPathRequestStraightPath@@VCombatPathDestinationLocation@@@@6B@
 extern const void* const CombatPathT_vftable_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation[];
-void CombatPath_Fail(CombatPathT_Path_RequestStraightPath_DestinationLocation* path);
-void CombatPath_dtor(CombatPathT_Path_RequestStraightPath_DestinationLocation* path);
+void CombatPath_Fail(CombatPathT* path);
+void CombatPath_dtor(CombatPathT* path);
 
 // src: RTTI (scalar deleting destructor, vtable slot 0 of the CombatPathT above)
-CombatPathT_Path_RequestStraightPath_DestinationLocation* CombatPathT_Path_RequestStraightPath_DestinationLocation_ScalarDeletingDestructor(CombatPathT_Path_RequestStraightPath_DestinationLocation* path, uint32_t flags)
+CombatPathT* CombatPathT_Path_RequestStraightPath_DestinationLocation_ScalarDeletingDestructor(CombatPathT* path, uint32_t flags)
 {
     path->vtable = CombatPathT_vftable_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation;
-    if (path->state - 1 <= 3)
+    if (path->eState - 1 <= 3)
         CombatPath_Fail(path);
-    CombatPathRefObject* shared = path->sharedData;
+    CombatPathRefObject* shared = path->spRequest;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         delete shared;
     CombatPath_dtor(path);
@@ -7183,15 +7183,15 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
 
-struct Object
+struct CombatPathingRequestGeneric
 {
 	char pad00[0x168];
 	CombatPathingGoalPolicyFollow k168;
 };
 void CombatPathingGoalPolicyFollow_dtor(void* apThis);
-void CombatPathingRequest_dtor(Object* apThis);
+void CombatPathingRequest_dtor(CombatPathingRequestGeneric* apThis);
 
-Object* CombatPathingRequestGeneric_scalar_deleting_dtor_CombatPathingGoalPolicyFollow(Object* apThis, unsigned int auiFlags)
+CombatPathingRequestGeneric* CombatPathingRequestGeneric_scalar_deleting_dtor_CombatPathingGoalPolicyFollow(CombatPathingRequestGeneric* apThis, unsigned int auiFlags)
 {
 	CombatPathingGoalPolicyFollow_dtor(&apThis->k168);
 	CombatPathingRequest_dtor(apThis);
@@ -7360,30 +7360,30 @@ namespace ns_BSTArray_Add_CombatPathUtilities {
 // The same machine code as BSTArray<BSTTuple<uint,uint>,BSTArrayHeapAllocator>::Add(BSTTuple<uint,uint>&) (0x1403890f0); the declarations below are named after that copy's types.
 
 // BSTTuple<uint,uint>
-struct BSTTupleUintUint {
-    BSTTupleUintUint(const BSTTupleUintUint& other)
+struct BSTTuple {
+    BSTTuple(const BSTTuple& other)
     {
-        value0 = other.value0;
-        value1 = other.value1;
+        First = other.First;
+        Second = other.Second;
     }
 
-    uint32_t value0;
-    uint32_t value1;
+    uint32_t First;
+    uint32_t Second;
 };
 
 // BSTArray<BSTTuple<uint,uint>, BSTArrayHeapAllocator>
 struct BSTTupleUintUintArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_CombatPathUtilities(const BSTTupleUintUint& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+    uint32_t BSTArray_Add_CombatPathUtilities(const BSTTuple& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTTupleUintUintArray::BSTArray_Add_CombatPathUtilities(const BSTTupleUintUint& aValue)
+uint32_t BSTTupleUintUintArray::BSTArray_Add_CombatPathUtilities(const BSTTuple& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleUintUint));
+    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTuple));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTTupleUintUint*>(data)[index]) BSTTupleUintUint(aValue);
+        new (&static_cast<BSTTuple*>(data)[index]) BSTTuple(aValue);
     }
     return index;
 }
@@ -7451,7 +7451,7 @@ struct ElementArray {
 };
 
 struct Container {
-    uint64_t field_00;
+    uint64_t pScrapHeap;
     ElementArray elements;
 };
 
@@ -7494,7 +7494,7 @@ struct ElementArray {
 };
 
 struct Container {
-    uint64_t field_00;
+    uint64_t pScrapHeap;
     ElementArray elements;
 };
 
@@ -8494,30 +8494,30 @@ struct CombatPathingRequest {
     long uiRefCount;
 };
 
-struct Ptr {
-    CombatPathingRequest* ptr;
+struct CombatPathRequest {
+    CombatPathingRequest* spRequest;
     CombatPathingRequest* Assign(CombatPathingRequest* rhs) {
-        CombatPathingRequest* old = ptr;
+        CombatPathingRequest* old = spRequest;
         if (rhs != old) {
             if (rhs) _InterlockedIncrement(&rhs->uiRefCount);
-            ptr = rhs;
+            spRequest = rhs;
             if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
                 delete old;
             }
         }
-        return ptr;
+        return spRequest;
     }
 };
 
 // Allocates a child object of size 0x1e8, attaches it, and updates the pointer.
 // src: reasoned name
-CombatPathingRequest* AttachNewChild(Ptr* self) {
+CombatPathingRequest* AttachNewChild(CombatPathRequest* self) {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1e8, 0, false);
     CombatPathingRequest* obj = mem ? (CombatPathingRequest*)CombatPathingRequestGeneric_ctor_CombatPathUtilities_2(mem) : 0;
-    self->ptr->CopyTo(obj);
+    self->spRequest->CopyTo(obj);
     return self->Assign(obj);
 }
 }   // namespace ns_CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFollow
@@ -8553,26 +8553,26 @@ public:
     virtual void Function01();
     virtual void CopyTo(CombatPathingRequest* other);
 
-    long refCount;  // 0x08
+    long uiRefCount;  // 0x08
     uint8_t pad0c[0x168 - 0x0c];
 };
 
 // Counted pointer to a pathing request.
-struct RequestPointer
+struct CombatPathRequest_CombatPathingRequestAdapter
 {
-    RequestPointer() : request(0) {}
+    CombatPathRequest_CombatPathingRequestAdapter() : spRequest(0) {}
 
-    CombatPathingRequest* request;
+    CombatPathingRequest* spRequest;
 
-    RequestPointer& operator=(CombatPathingRequest* newRequest)
+    CombatPathRequest_CombatPathingRequestAdapter& operator=(CombatPathingRequest* newRequest)
     {
-        CombatPathingRequest* old = request;
+        CombatPathingRequest* old = spRequest;
         if (newRequest != old)
         {
             if (newRequest)
-                _InterlockedIncrement(&newRequest->refCount);
-            request = newRequest;
-            if (old && _InterlockedDecrement(&old->refCount) == 0)
+                _InterlockedIncrement(&newRequest->uiRefCount);
+            spRequest = newRequest;
+            if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
                 old->DeleteThis(1);
         }
         return *this;
@@ -8588,17 +8588,17 @@ public:
 
     virtual void DeleteThis(uint32_t flags);
 
-    RequestPointer adapted;  // 0x168
+    CombatPathRequest_CombatPathingRequestAdapter adapted;  // 0x168
 };
 
 // Replaces the request with an adapter carrying a copy of its settings; returns the new request.
-CombatPathingRequest* RequestPointer::CombatPathRequest_CombatPathingRequestAdapter_CloneRequest()
+CombatPathingRequest* CombatPathRequest_CombatPathingRequestAdapter::CombatPathRequest_CombatPathingRequestAdapter_CloneRequest()
 {
     void* memory = GameHeapAlloc(sizeof(CombatPathingRequestAdapter));
     CombatPathingRequestAdapter* adapter = memory ? new (memory) CombatPathingRequestAdapter() : 0;
-    request->CopyTo(adapter);
+    spRequest->CopyTo(adapter);
     *this = adapter;
-    return request;
+    return spRequest;
 }
 }   // namespace ns_CombatPathRequest_CombatPathingRequestAdapter_CloneRequest
 
@@ -8619,30 +8619,30 @@ struct CombatPathingRequest {
     long uiRefCount;
 };
 
-struct Ptr {
-    CombatPathingRequest* ptr;
+struct CombatPathRequest_CombatPathingRequestMultiGoal {
+    CombatPathingRequest* spRequest;
     CombatPathingRequest* Assign(CombatPathingRequest* rhs) {
-        CombatPathingRequest* old = ptr;
+        CombatPathingRequest* old = spRequest;
         if (rhs != old) {
             if (rhs) _InterlockedIncrement(&rhs->uiRefCount);
-            ptr = rhs;
+            spRequest = rhs;
             if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
                 delete old;
             }
         }
-        return ptr;
+        return spRequest;
     }
 };
 
 // Allocates a child object of size 0x1a0, attaches it, and updates the pointer.
 // src: reasoned name
-CombatPathingRequest* AttachNewChild(Ptr* self) {
+CombatPathingRequest* AttachNewChild(CombatPathRequest_CombatPathingRequestMultiGoal* self) {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1a0, 0, false);
     CombatPathingRequest* pnewRequest = mem ? (CombatPathingRequest*)CombatPathingRequestMultiGoal_ctor(mem) : 0;
-    self->ptr->CopyTo(pnewRequest);
+    self->spRequest->CopyTo(pnewRequest);
     return self->Assign(pnewRequest);
 }
 }   // namespace ns_CombatPathRequest_CombatPathingRequestMultiGoal_CloneRequest
@@ -8663,7 +8663,7 @@ extern "C" char CombatPathingRequestStandard_vftable[];
 // Pathing request object: refcounted at +8.  src: reasoned name
 struct CombatPathingRequestStandard {
     void** vtable;          // +0
-    volatile long refs;     // +8
+    volatile long uiRefCount;     // +8
     char pad00c[0x160];
 };
 
@@ -8694,10 +8694,10 @@ CombatPathingRequestStandard* CombatPathRequest_CombatPathingRequestStandard_Clo
     CombatPathingRequestStandard* current = *slot;
     if (obj != current) {
         if (obj)
-            _InterlockedIncrement(&obj->refs);
+            _InterlockedIncrement(&obj->uiRefCount);
         *slot = obj;
         if (current) {
-            if (_InterlockedDecrement(&current->refs) == 0)
+            if (_InterlockedDecrement(&current->uiRefCount) == 0)
                 ((PathVtbl*)current->vtable)->destroy(current, 1);
             return *slot;
         }
@@ -11486,7 +11486,7 @@ BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
 
 struct CombatPathDestinations
 {
-    void* unk00;
+    void* spRequest;
     BSTArrayHeapAllocator unk08;
     BSTArrayBase unk18;
 };
@@ -11779,7 +11779,7 @@ struct Result1;
 
 struct Member78_Result1
 {
-	char data[0x8];
+	char spRequest[0x8];
 };
 
 struct Result1

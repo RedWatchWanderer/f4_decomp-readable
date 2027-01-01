@@ -158,7 +158,7 @@ public:
     virtual void v5();
     virtual uint64_t Write(const void* data, uint32_t size);
 
-    uint64_t position;      // 0x08
+    uint64_t m_uiAbsoluteCurrentPos;      // 0x08
 };
 
 struct Data
@@ -174,15 +174,15 @@ public:
     void NiAnimationKey_SaveBinary(Data* data);
 
     char pad00[0x3a0];
-    Stream* stream;   // 0x3a0
+    Stream* m_pkOstr;   // 0x3a0
 };
 
 void Saver::NiBoolKey_SaveBinary(Data* pkKey)
 {
     NiAnimationKey_SaveBinary(pkKey);
     bool flag = pkKey->flag != 0;
-    Stream* s = stream;
-    s->position += s->Write(&flag, 1);
+    Stream* s = m_pkOstr;
+    s->m_uiAbsoluteCurrentPos += s->Write(&flag, 1);
 }
 
 // @f4 0x141c4d180  gamebryo/corelibs/nianimation/NiBoolKey.cpp:133

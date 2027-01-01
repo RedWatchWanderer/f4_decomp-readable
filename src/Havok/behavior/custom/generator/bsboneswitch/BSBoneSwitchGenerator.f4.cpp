@@ -203,8 +203,8 @@ class BSBoneSwitchGeneratorBoneData : public hkReferencedObject
 
 class BSBoneSwitchGenerator : public hkbGenerator
 {
-    hkbGenerator* m_defaultGenerator;
-    hkArray<BSBoneSwitchGeneratorBoneData*> m_children;
+    hkbGenerator* m_pDefaultGenerator;
+    hkArray<BSBoneSwitchGeneratorBoneData*> m_ChildrenA;
 
     BSBoneSwitchGenerator(const BSBoneSwitchGenerator&);
 
@@ -214,14 +214,14 @@ public:
 
 // src: PDB 1.10.155
 BSBoneSwitchGenerator::BSBoneSwitchGenerator(const BSBoneSwitchGenerator& arToCopy)
-    : hkbGenerator(arToCopy), m_defaultGenerator(arToCopy.m_defaultGenerator)
+    : hkbGenerator(arToCopy), m_pDefaultGenerator(arToCopy.m_pDefaultGenerator)
 {
     m_userData |= 1;
-    const int childCount = arToCopy.m_children.getSize();
-    m_children.reserveExactly(childCount);
+    const int childCount = arToCopy.m_ChildrenA.getSize();
+    m_ChildrenA.reserveExactly(childCount);
     for (int i = 0; i < childCount; ++i) {
-        BSBoneSwitchGeneratorBoneData* child = new BSBoneSwitchGeneratorBoneData(*arToCopy.m_children[i]);
-        m_children.pushBack(child);
+        BSBoneSwitchGeneratorBoneData* child = new BSBoneSwitchGeneratorBoneData(*arToCopy.m_ChildrenA[i]);
+        m_ChildrenA.pushBack(child);
     }
 }
 }   // namespace ns_BSBoneSwitchGenerator_ctor_2

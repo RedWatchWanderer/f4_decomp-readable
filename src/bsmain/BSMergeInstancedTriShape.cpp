@@ -135,29 +135,29 @@ struct BSMergeInstancedTriShape
 struct Local1
 {
     uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    void* unk10;
+    uint32_t m_kCloneMap_uiSize;
+    uint32_t m_kCloneMap_uiFree;
+    uint32_t m_kCloneMap_uiLastFree;
+    void* m_kCloneMap_pTerminator;
     uint64_t unk18;
-    void* unk20;
+    void* m_kCloneMap_pTable;
     uint64_t unk28;
 };
 
 struct Local2
 {
     uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    void* unk10;
+    uint32_t m_kProcessMap_uiSize;
+    uint32_t m_kProcessMap_uiFree;
+    uint32_t m_kProcessMap_uiLastFree;
+    void* m_kProcessMap_pTerminator;
     uint64_t unk18;
-    void* unk20;
-    uint32_t unk28;
-    uint8_t unk2c;
-    float unk30;
-    float unk34;
-    float unk38;
+    void* m_kProcessMap_pTable;
+    uint32_t m_eCopyType;
+    uint8_t m_cAppendChar;
+    float Scale_x;
+    float Scale_y;
+    float Scale_z;
 };
 
 struct StackData
@@ -180,21 +180,21 @@ BSMergeInstancedTriShape* BSMergeInstancedTriShape_ctor_BSTriShape(BSMergeInstan
     shape->pLookupTableBuffer = 0;
 
     StackData dummyProcess;
-    dummyProcess.local1.unk04 = 0;
-    dummyProcess.local1.unk08 = 0;
-    dummyProcess.local1.unk0c = 0;
-    dummyProcess.local2.unk30 = NiPoint3_UNIT_ALL;
-    dummyProcess.local2.unk34 = NiPoint3_UNIT_ALL_y;
-    dummyProcess.local2.unk38 = NiPoint3_UNIT_ALL_z;
-    dummyProcess.local1.unk10 = &BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
-    dummyProcess.local1.unk20 = 0;
-    dummyProcess.local2.unk10 = &BSTScatterTableKernel_deadbeef_NiObject_bool_256;
-    dummyProcess.local2.unk04 = 0;
-    dummyProcess.local2.unk08 = 0;
-    dummyProcess.local2.unk28 = NiObjectNET_ms_eCopyType;
-    dummyProcess.local2.unk0c = 0;
-    dummyProcess.local2.unk20 = 0;
-    dummyProcess.local2.unk2c = NiObjectNET_ms_cAppendCharacter;
+    dummyProcess.local1.m_kCloneMap_uiSize = 0;
+    dummyProcess.local1.m_kCloneMap_uiFree = 0;
+    dummyProcess.local1.m_kCloneMap_uiLastFree = 0;
+    dummyProcess.local2.Scale_x = NiPoint3_UNIT_ALL;
+    dummyProcess.local2.Scale_y = NiPoint3_UNIT_ALL_y;
+    dummyProcess.local2.Scale_z = NiPoint3_UNIT_ALL_z;
+    dummyProcess.local1.m_kCloneMap_pTerminator = &BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
+    dummyProcess.local1.m_kCloneMap_pTable = 0;
+    dummyProcess.local2.m_kProcessMap_pTerminator = &BSTScatterTableKernel_deadbeef_NiObject_bool_256;
+    dummyProcess.local2.m_kProcessMap_uiSize = 0;
+    dummyProcess.local2.m_kProcessMap_uiFree = 0;
+    dummyProcess.local2.m_eCopyType = NiObjectNET_ms_eCopyType;
+    dummyProcess.local2.m_kProcessMap_uiLastFree = 0;
+    dummyProcess.local2.m_kProcessMap_pTable = 0;
+    dummyProcess.local2.m_cAppendChar = NiObjectNET_ms_cAppendCharacter;
 
     BSTriShape_CopyMembers(apTriShapeToCopy, shape, &dummyProcess.scratch);
     BSTScatterTableBase_dtor_NiObject_bool_256(&dummyProcess.local2);
@@ -503,12 +503,12 @@ struct BSFadeNode_QCurrentMeshLODFadingLevel_Object
     uint32_t BSFadeNode_QCurrentMeshLODFadingLevel() const;
 
     uint8_t unk000[0x11e];
-    uint8_t flags; // 0x11e
+    uint8_t ucCurrentMeshLODLevel; // 0x11e
 };
 
 uint32_t BSFadeNode_QCurrentMeshLODFadingLevel_Object::BSFadeNode_QCurrentMeshLODFadingLevel() const
 {
-    return flags | 0x80;
+    return ucCurrentMeshLODLevel | 0x80;
 }
 
 // @f4 0x141cd8420  bsshader/BSFadeNode.h:299

@@ -23,10 +23,10 @@ public:
     struct ActivationRecord
     {
         HksObject* m_base;              // 0x00
-        const hksInstruction* retaddr;  // 0x08
+        const hksInstruction* m_returnAddress;  // 0x08
         int16_t m_tailCallDepth;        // 0x10 (HKS ActivationRecord layout, community headers)
         int16_t m_numVarargs;           // 0x12
-        int numExpectedReturns;         // 0x14
+        int m_numExpectedReturns;         // 0x14
     };
 
     template <int N>
@@ -49,9 +49,9 @@ struct lua_State
     char header[0x18];
     hks::CallStack m_callStack;     // 0x18
     char pad[0x48 - 0x18 - sizeof(hks::CallStack)];
-    HksObject* m_base;              // 0x48
-    HksObject* m_top;               // 0x50
-    HksObject* m_last;              // 0x58
+    HksObject* m_apistack_top;              // 0x48
+    HksObject* m_apistack_base;               // 0x50
+    HksObject* m_apistack_alloc_top;              // 0x58
 };
 
 namespace hks {
@@ -67,17 +67,17 @@ HksObject* CallStack::functionCall<0>(lua_State* s, int numExpectedReturns, HksO
         rec = m_current + 1;
     }
     m_current = rec;
-    rec->m_base = s->m_top;
-    rec->numExpectedReturns = numExpectedReturns;
+    rec->m_base = s->m_apistack_base;
+    rec->m_numExpectedReturns = numExpectedReturns;
     rec->m_tailCallDepth = 0;
     rec->m_numVarargs = 0;
-    rec->retaddr = retaddr;
-    s->m_top = function + 1;
-    s->m_base = arg_end;
-    if ((int)(s->m_last - arg_end) < 20)
+    rec->m_returnAddress = retaddr;
+    s->m_apistack_base = function + 1;
+    s->m_apistack_top = arg_end;
+    if ((int)(s->m_apistack_alloc_top - arg_end) < 20)
     {
         s->m_callStack.growApiStack(s, 20);
-        return s->m_top;
+        return s->m_apistack_base;
     }
     return function + 1;
 }

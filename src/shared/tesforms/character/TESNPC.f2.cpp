@@ -208,16 +208,16 @@ struct MorphSlider
 struct TESNPC
 {
     unsigned char m_unknown[0x1B8];
-    Owner* m_morphSliderTable;
+    Owner* pFormRace;
 
     const char* GetMorphNameForSlider(unsigned int sliderID, float value);
 };
 
 const char* TESNPC::GetMorphNameForSlider(unsigned int auiSliderID, float afVal)
 {
-    if (m_morphSliderTable)
+    if (pFormRace)
     {
-        MorphSlider* pslider = static_cast<MorphSlider*>(ScatterTableFindValue(m_morphSliderTable, auiSliderID));
+        MorphSlider* pslider = static_cast<MorphSlider*>(ScatterTableFindValue(pFormRace, auiSliderID));
         if (pslider)
         {
             const char*name = !(afVal < 0.0f) ? pslider->positiveName.QString() : pslider->negativeName.QString();
@@ -461,7 +461,7 @@ class TESRace : public TESForm
 {
 public:
     char m_pad2[0x180 - 0x18];
-    float height[2];  // +0x180, by sex
+    float Data_fHeight[2];  // +0x180, by sex
 };
 
 float BSRandom_Float0To1Seed(uint32_t seed);
@@ -473,18 +473,18 @@ public:
     float GetHeight(const TESObjectREFR& ref, const TESRace* useRace);
 
     char m_pad2[0x1b8 - 0x18];
-    TESRace* race;      // +0x1b8
+    TESRace* pFormRace;      // +0x1b8
     char m_pad3[0x284 - 0x1c0];
-    float minHeight;    // +0x284
-    float maxHeight;    // +0x288
+    float fHeight;    // +0x284
+    float fHeightMax;    // +0x288
 };
 
 // src: reasoned name. The NPC's height for a reference: a per-reference pick between the NPC's min and max height,
 // scaled by the race's height for the NPC's sex (the player's base NPC, form 7, keeps the default scale).
 float TESNPC::GetHeight(const TESObjectREFR& arRef, const TESRace* apOverrideRace)
 {
-    float height = minHeight;
-    float range = maxHeight - minHeight;
+    float height = fHeight;
+    float range = fHeightMax - fHeight;
     if (range != 0.0f)
         height += BSRandom_Float0To1Seed(arRef.formID) * range;
 
@@ -492,12 +492,12 @@ float TESNPC::GetHeight(const TESObjectREFR& arRef, const TESRace* apOverrideRac
     if (formID != 7)
     {
         if (!apOverrideRace)
-            apOverrideRace = race;
+            apOverrideRace = pFormRace;
         if (apOverrideRace)
         {
             SEX sex = GetSex();
             if ((uint32_t)sex <= SEX_FEMALE)
-                scale = apOverrideRace->height[sex];
+                scale = apOverrideRace->Data_fHeight[sex];
             else
                 scale = 0.0f;
         }
@@ -893,7 +893,7 @@ public:
 	void SetBodyMorphRegionValue(BGSCharacterMorph::BODY_MORPH_REGION aeRegion, float afValue);
 
 	uint8_t unk00[0x2d8];
-	BSTArray<float, BSTArrayHeapAllocator>* pBodyMorphRegionsA;
+	BSTArray<float, BSTArrayHeapAllocator>* pMorphRegionSliderValuesA;
 };
 
 void TESNPC::SetBodyMorphRegionValue(BGSCharacterMorph::BODY_MORPH_REGION aeRegion, float afValue)
@@ -906,37 +906,37 @@ void TESNPC::SetBodyMorphRegionValue(BGSCharacterMorph::BODY_MORPH_REGION aeRegi
 	if (afValue == 0.0f)
 	{
 		bool ballDefault = true;
-		if (pBodyMorphRegionsA)
+		if (pMorphRegionSliderValuesA)
 		{
 			for (uint32_t i = 0; ballDefault && i < BGSCharacterMorph::BMR_COUNT; ++i)
 			{
-				if (i != aeRegion && (*pBodyMorphRegionsA)[i] != 0.0f)
+				if (i != aeRegion && (*pMorphRegionSliderValuesA)[i] != 0.0f)
 					ballDefault = false;
 			}
 		}
 		if (ballDefault)
 		{
-			BSTArray<float, BSTArrayHeapAllocator>* pArray = pBodyMorphRegionsA;
+			BSTArray<float, BSTArrayHeapAllocator>* pArray = pMorphRegionSliderValuesA;
 			if (pArray)
 			{
 				pArray->~BSTArray();
 				GetMemoryManager().Deallocate(pArray, false);
 			}
-			pBodyMorphRegionsA = 0;
+			pMorphRegionSliderValuesA = 0;
 		}
 		else
 		{
-			(*pBodyMorphRegionsA)[aeRegion] = 0.0f;
+			(*pMorphRegionSliderValuesA)[aeRegion] = 0.0f;
 		}
 	}
 	else
 	{
-		if (!pBodyMorphRegionsA)
+		if (!pMorphRegionSliderValuesA)
 		{
-			pBodyMorphRegionsA = new BSTArray<float, BSTArrayHeapAllocator>(BGSCharacterMorph::BMR_COUNT);
-			pBodyMorphRegionsA->AddDefault(BGSCharacterMorph::BMR_COUNT);
+			pMorphRegionSliderValuesA = new BSTArray<float, BSTArrayHeapAllocator>(BGSCharacterMorph::BMR_COUNT);
+			pMorphRegionSliderValuesA->AddDefault(BGSCharacterMorph::BMR_COUNT);
 		}
-		(*pBodyMorphRegionsA)[aeRegion] = afValue;
+		(*pMorphRegionSliderValuesA)[aeRegion] = afValue;
 	}
 }
 }   // namespace ns_TESNPC_SetBodyMorphRegionValue
@@ -1111,7 +1111,7 @@ struct Point3 {
 };
 
 extern const Point3 NiPoint3_UNIT_ALL;
-struct PointAdjustment { float negativeY, negativeZ, positiveY, positiveZ; };
+struct BGSCharacterMorph_BONE_MODIFIER_MIN_MAX { float fMinY, fMinZ, fMaxY, fMaxZ; };
 struct ShapeContext;
 struct ShapeIndex;
 struct VertexBlend {
@@ -1122,7 +1122,7 @@ struct VertexBlend {
     ShapeContext* context;
 };
 unsigned TESActorBase_GetSex(ShapeContext*);
-const PointAdjustment* TESRace_GetBodyMorphBoneModifiers(ShapeIndex*, unsigned, Shape*);
+const BGSCharacterMorph_BONE_MODIFIER_MIN_MAX* TESRace_GetBodyMorphBoneModifiers(ShapeIndex*, unsigned, Shape*);
 float TESNPC_GetBodyMorphRegionValue_BSFixedString(ShapeContext*, Shape*);
 
 void TESNPC_lambda_ded00be0_operator_call(VertexBlend& blend, Shape* arBoneName, const Point3* arBoneBaseScales) {
@@ -1132,11 +1132,11 @@ void TESNPC_lambda_ded00be0_operator_call(VertexBlend& blend, Shape* arBoneName,
     Point3 point = arBoneBaseScales[0] * weights.x + arBoneBaseScales[1] * weights.y + arBoneBaseScales[2] * weights.z;
     ShapeContext* context = blend.context;
     *blend.output = point - average * *blend.scale;
-    const PointAdjustment* pmodifiers = TESRace_GetBodyMorphBoneModifiers(*blend.index, TESActorBase_GetSex(context), arBoneName);
+    const BGSCharacterMorph_BONE_MODIFIER_MIN_MAX* pmodifiers = TESRace_GetBodyMorphBoneModifiers(*blend.index, TESActorBase_GetSex(context), arBoneName);
     if (pmodifiers) {
         float sliderValue = TESNPC_GetBodyMorphRegionValue_BSFixedString(blend.context, arBoneName);
-        float interpY = sliderValue < 0.0f ? fabsf(sliderValue) * pmodifiers->negativeY : fabsf(sliderValue) * pmodifiers->positiveY;
-        float interpZ = sliderValue < 0.0f ? fabsf(sliderValue) * pmodifiers->negativeZ : fabsf(sliderValue) * pmodifiers->positiveZ;
+        float interpY = sliderValue < 0.0f ? fabsf(sliderValue) * pmodifiers->fMinY : fabsf(sliderValue) * pmodifiers->fMaxY;
+        float interpZ = sliderValue < 0.0f ? fabsf(sliderValue) * pmodifiers->fMinZ : fabsf(sliderValue) * pmodifiers->fMaxZ;
         blend.output->y += interpY;
         blend.output->z += interpZ;
     }
@@ -1227,10 +1227,10 @@ struct PositionMap {
 
 };
 struct lambda_7ea81543200614987cce10756ce56dcb {
-    VertexMap*& vertices;
-    VertexBlend& blend;
-    NiPoint3& position;
-    PositionMap*& positions;
+    VertexMap*& pboneBaseScales;
+    VertexBlend& fnGetBoneScales;
+    NiPoint3& scales;
+    PositionMap*& arpMap;
     unsigned operator()(NiAVObject* apObj) const;
 };
 
@@ -1244,12 +1244,12 @@ unsigned lambda_7ea81543200614987cce10756ce56dcb::operator()(NiAVObject* apObj) 
                 BSFixedString name;
                 BSFixedString_ctor_char(&name, cname);
                 const NiPoint3* value;
-                if (vertices->Get(name, value)) {
-                    TESNPC_lambda_ded00be0_operator_call(&blend, name, value);
-                    if (position != NiPoint3_UNIT_ALL) {
-                        if (!positions)
-                            positions = new PositionMap;
-                        positions->kernel.SetAt(name, position);
+                if (pboneBaseScales->Get(name, value)) {
+                    TESNPC_lambda_ded00be0_operator_call(&fnGetBoneScales, name, value);
+                    if (scales != NiPoint3_UNIT_ALL) {
+                        if (!arpMap)
+                            arpMap = new PositionMap;
+                        arpMap->kernel.SetAt(name, scales);
                     }
                 }
                 BSFixedString_dtor(&name);
@@ -1270,15 +1270,15 @@ namespace BGSCharacterMorph {
 struct Transform {
     bool GetIsIdentity() const;
 
-    NiPoint3 translation;
-    NiPoint3 rotation;
-    NiPoint3 scale;
+    NiPoint3 kPosition;
+    NiPoint3 kRotation;
+    NiPoint3 kScale;
 };
 
 // src: PC_PDB_2019 0x1405cfe90
 bool Transform::GetIsIdentity() const
 {
-    return NiPoint3_ZERO == translation && NiPoint3_ZERO == rotation && NiPoint3_ZERO == scale;
+    return NiPoint3_ZERO == kPosition && NiPoint3_ZERO == kRotation && NiPoint3_ZERO == kScale;
 }
 }
 }   // namespace ns_BGSCharacterMorph_Transform_GetIsIdentity

@@ -53,10 +53,10 @@ namespace ns_BGSTextureSet_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -66,10 +66,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BGSTextureSet_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -205,9 +205,9 @@ public:
     bool GetChunkData(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -331,7 +331,7 @@ public:
     virtual ~TESTexture();
     void LoadTextureChunk(TESFile* file);                            // loads a texture path
 
-    BSFixedString m_textureName;    // 08
+    BSFixedString TextureName;    // 08
 };
 
 class TESFullName
@@ -404,11 +404,11 @@ class BGSTextureSet : public TESBoundObject, public BSTextureSet
 public:
     bool Load(TESFile* file);
 
-    BSFixedString m_materialName;   // 78
-    TESTexture m_textures[8];       // 80
-    DecalData* m_decalData;         // 100
-    uint16_t m_flags;               // 108
-    ID m_textureIDs[8];     // 10c
+    BSFixedString cMaterialName;   // 78
+    TESTexture TexturesA[8];       // 80
+    DecalData* pDecalData;         // 100
+    uint16_t iFlags;               // 108
+    ID TextureFileIDA[8];     // 10c
 };
 
 // src: RTTI (BGSTextureSet vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
@@ -426,9 +426,9 @@ bool BGSTextureSet::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -446,47 +446,47 @@ bool BGSTextureSet::Load(TESFile* apFile)
             break;
         }
         case CHUNK_TX00:
-            m_textures[0].LoadTextureChunk(apFile);
+            TexturesA[0].LoadTextureChunk(apFile);
             break;
         case CHUNK_TX01:
-            m_textures[1].LoadTextureChunk(apFile);
+            TexturesA[1].LoadTextureChunk(apFile);
             break;
         case CHUNK_TX03:
-            m_textures[2].LoadTextureChunk(apFile);
+            TexturesA[2].LoadTextureChunk(apFile);
             break;
         case CHUNK_TX04:
-            m_textures[3].LoadTextureChunk(apFile);
+            TexturesA[3].LoadTextureChunk(apFile);
             break;
         case CHUNK_TX05:
-            m_textures[4].LoadTextureChunk(apFile);
+            TexturesA[4].LoadTextureChunk(apFile);
             break;
         case CHUNK_TX02:
-            m_textures[5].LoadTextureChunk(apFile);
+            TexturesA[5].LoadTextureChunk(apFile);
             break;
         case CHUNK_TX06:
-            m_textures[6].LoadTextureChunk(apFile);
+            TexturesA[6].LoadTextureChunk(apFile);
             break;
         case CHUNK_TX07:
-            m_textures[7].LoadTextureChunk(apFile);
+            TexturesA[7].LoadTextureChunk(apFile);
             break;
         case CHUNK_DNAM:
-            apFile->GetChunkData(&m_flags, 2);
+            apFile->GetChunkData(&iFlags, 2);
             break;
         case CHUNK_MNAM: {
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* name = buffer.m_data;
             apFile->GetChunkData(name);
-            m_materialName = name;
+            cMaterialName = name;
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             break;
         }
         case CHUNK_DODT:
-            if (!m_decalData) {
+            if (!pDecalData) {
                 void* memory = GetMemoryManager().Allocate(sizeof(DecalData), 0, false);
-                m_decalData = memory ? static_cast<DecalData*>(memory)->DecalData_ctor() : 0;
+                pDecalData = memory ? static_cast<DecalData*>(memory)->DecalData_ctor() : 0;
             }
-            LoadDecalData(*m_decalData, apFile);
+            LoadDecalData(*pDecalData, apFile);
             break;
         case CHUNK_STCP:
             LoadSoundTagComponent(apFile);
@@ -500,7 +500,7 @@ bool BGSTextureSet::Load(TESFile* apFile)
         chunk = apFile->GetTESChunk();
     }
     for (uint32_t i = 0; i < 8; ++i)
-        BSTextureDB_GetDBID(m_textures[i].m_textureName.BSFixedString_QString(), &m_textureIDs[i]);
+        BSTextureDB_GetDBID(TexturesA[i].TextureName.BSFixedString_QString(), &TextureFileIDA[i]);
     SetInitialized(true);
     outer.Restore();
     return true;
@@ -738,7 +738,7 @@ public:
 
     void SetTextureName(char* apName) throw();
 
-    void* textureName;   // 08
+    void* TextureName;   // 08
 };
 
 // src: PC_PDB_2019 (TESBoundObject, reduced)
@@ -876,19 +876,19 @@ struct StringSlot
 struct BGSTextureSet
 {
     uint8_t unk00[0x78];
-    BSFixedString name;
+    BSFixedString cMaterialName;
     uint64_t unk80;
     StringSlot slots[8];
-    uint16_t flags;
+    uint16_t iFlags;
     uint8_t unk10a[0x66];
     BSFixedString secondaryName;
-    uint8_t flag178;
+    uint8_t MaterialData_bSpecularEnabled;
     uint8_t unk179[0x4f];
-    BSFixedString tertiaryName;
+    BSFixedString MaterialData_rootMaterialPath;
     uint8_t unk1d0[0x30];
-    uint8_t flag200;
+    uint8_t MaterialData_bModelSpaceNormals;
     uint8_t unk201[0x13f];
-    BSShaderTextureSet* provider;
+    BSShaderTextureSet* MaterialData_spTextureSet;
     void GetTexturesFromMaterial();
 };
 
@@ -912,22 +912,22 @@ namespace BSMaterialDB
 
 void BGSTextureSet::GetTexturesFromMaterial()
 {
-    if (!name.QLength())
+    if (!cMaterialName.QLength())
         return;
 
-    const char* text = name.QString();
+    const char* text = cMaterialName.QString();
     if (BSMaterialDB::Demand(text, *(BSShaderData*)&secondaryName, false) == ::BSResource::EC_NONE)
         ;
     else
     {
-        name = "";
+        cMaterialName = "";
         return;
     }
 
     uint32_t i = 0;
     while (i < 8)
     {
-        const char* slotText = provider ? provider->GetTextureFilename(i) : 0;
+        const char* slotText = MaterialData_spTextureSet ? MaterialData_spTextureSet->GetTextureFilename(i) : 0;
         AllocationContextScope outer;
         outer.Enter(0x62);
         if ((int)i < 8)
@@ -941,24 +941,24 @@ void BGSTextureSet::GetTexturesFromMaterial()
         outer.Leave();
     }
 
-    if (flag200)
-        flags |= 4;
+    if (MaterialData_bModelSpaceNormals)
+        iFlags |= 4;
     else
     {
         uint32_t clearMask = 0xfffb;
-        flags &= clearMask;
+        iFlags &= clearMask;
     }
 
-    if (flag178)
+    if (MaterialData_bSpecularEnabled)
     {
         uint32_t clearMask = 0xfffe;
-        flags &= clearMask;
+        iFlags &= clearMask;
     }
     else
-        flags |= 1;
+        iFlags |= 1;
 
-    if (tertiaryName.QLength())
-        BSMaterialDB::Demand(tertiaryName.QString(), *(BSShaderData*)&secondaryName, false);
+    if (MaterialData_rootMaterialPath.QLength())
+        BSMaterialDB::Demand(MaterialData_rootMaterialPath.QString(), *(BSShaderData*)&secondaryName, false);
 }
 }   // namespace ns_BGSTextureSet_GetTexturesFromMaterial
 
@@ -1027,10 +1027,10 @@ namespace ns_BGSTextureSet_lambda_32b20dc3_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1040,10 +1040,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BGSTextureSet_lambda_32b20dc3_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -1126,7 +1126,7 @@ struct BSShaderTextureSet
 {
     void* m_pVtable;               // +0x00
     uint8_t m_auGap08[8];          // +0x08
-    uint8_t m_auTextures[10 * 8];  // +0x10
+    uint8_t pTextureNames[10 * 8];  // +0x10
 };
 
 extern "C" void NiObject_ctor(void* self);
@@ -1140,7 +1140,7 @@ BSShaderTextureSet* BSShaderTextureSet_Construct(BSShaderTextureSet* self)
     NiObject_ctor(self);
     self->m_pVtable = BSShaderTextureSet_vftable;
 
-    void** pTexture = (void**)self->m_auTextures;
+    void** pTexture = (void**)self->pTextureNames;
     for (int i = 9; i >= 0; --i)
         BSFixedString_ctor(pTexture++);
 
@@ -1330,7 +1330,7 @@ namespace ns_BSShaderTextureSet_scalar_deleting_dtor {
 struct BSShaderTextureSet {
     void** vtable;
     uint32_t m_uiRefCount;
-    void* textures[10];
+    void* pTextureNames[10];
 };
 
 void BSFixedString_dtor(void* string);
@@ -1345,7 +1345,7 @@ extern char MemoryManager_Instance_cbuffer;
 // Scalar deleting destructor of the texture set: releases the ten texture path strings, then the base object.
 BSShaderTextureSet* BSShaderTextureSet_scalar_deleting_dtor(BSShaderTextureSet* object, uint32_t flags)
 {
-    void** texture = object->textures + 10;
+    void** texture = object->pTextureNames + 10;
     for (int i = 9; i >= 0; --i) {
         --texture;
         BSFixedString_dtor(texture);
@@ -1454,13 +1454,13 @@ ENUM_FORM_ID GetBGSTextureSetFactoryFormID(const IFormFactory*)
 
 // @f4 0x1404c4840  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSTextureSet_9_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSTextureSet_9 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSTextureSet_9_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSTextureSet_9_GetFormName(ConcreteFormFactory_BGSTextureSet_9* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSTextureSet_9_GetFormName
 
@@ -1478,13 +1478,13 @@ OBJECT_CATEGORY_TYPE GetBGSTextureSetFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x1404c4860  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSTextureSet_9_35_4_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSTextureSet_9_35_4 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSTextureSet_9_35_4_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSTextureSet_9_35_4_GetObjectName(ConcreteObjectFormFactory_BGSTextureSet_9_35_4* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSTextureSet_9_35_4_GetObjectName
 

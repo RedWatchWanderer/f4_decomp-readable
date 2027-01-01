@@ -97,12 +97,12 @@ protected:
 };
 
 class FILEFile : public RefCountImplCore {
-    String fileName;
-    bool opened;
-    FILE* stream;
-    int openFlags;
-    int errorCode;
-    int lastOperation;
+    String FileName;
+    bool Opened;
+    FILE* fs;
+    int OpenFlags;
+    int ErrorCode;
+    int LastOp;
 
     void init();
 
@@ -112,9 +112,9 @@ public:
 
 // src: reasoned; initializes the file object, copies the path, then opens the stream.
 FILEFile::FILEFile(const char* pfileName, int flags, int)
-    : RefCountImplCore(Scaleform_FILEFile_vftable), fileName(pfileName)
+    : RefCountImplCore(Scaleform_FILEFile_vftable), FileName(pfileName)
 {
-    openFlags = flags;
+    OpenFlags = flags;
     init();
 }
 }

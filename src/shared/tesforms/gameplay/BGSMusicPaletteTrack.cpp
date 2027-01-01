@@ -47,7 +47,7 @@ struct BGSMusicPaletteTrack
     void* vtable;
     uint64_t unk08;
     uint64_t pConditions;
-    TrackArray arrays[3];
+    TrackArray pLayersA[3];
     uint32_t field60;
     uint32_t field64;
     uint32_t field68;
@@ -67,7 +67,7 @@ BGSMusicPaletteTrack* BGSMusicPaletteTrack_ctor(BGSMusicPaletteTrack* object)
 {
     BGSMusicTrack_ctor(object);
     object->vtable = BGSMusicPaletteTrack_vftable;
-    TrackArray* array = object->arrays;
+    TrackArray* array = object->pLayersA;
     int index = 2;
     do {
         BSTArrayHeapAllocator_ctor(&array->storage);
@@ -142,41 +142,41 @@ class BGSMusicPaletteTrack : public BGSMusicTrack
 private:
     void DoUpdate() override;
 
-    BSTArray<BSIMusicTrack*> m_tracks[3];
-    int m_trackIndices[3];
-    float m_duration;
-    float m_fadeOut;
-    uint64_t m_startTime;
+    BSTArray<BSIMusicTrack*> pLayersA[3];
+    int pPlayingIndexA[3];
+    float fDuration;
+    float fFadeOutTime;
+    uint64_t uiPlayTime;
 };
 
 // src: PC_PDB_2019 0x1404b6ca0
 void BGSMusicPaletteTrack::DoUpdate()
 {
-    const unsigned int uiDuration = BSAudioUtil::SecondsToMilliseconds(m_duration);
+    const unsigned int uiDuration = BSAudioUtil::SecondsToMilliseconds(fDuration);
     if (GetPlaybackState() != Finishing && GetPlaybackState() != Finished) {
         for (int group = 0; group < 3; ++group) {
-            int& currentIndex = m_trackIndices[group];
+            int& currentIndex = pPlayingIndexA[group];
             bool selectTrack;
             if (currentIndex >= 0) {
-                m_tracks[group][currentIndex]->Update();
-                selectTrack = m_tracks[group][currentIndex]->PlaybackStatus() == Finished;
+                pLayersA[group][currentIndex]->Update();
+                selectTrack = pLayersA[group][currentIndex]->PlaybackStatus() == Finished;
             } else {
                 selectTrack = true;
             }
             unsigned int uinewIndex = -1;
-            if (selectTrack && BGSMusicUtil::PickRandomTrack(uinewIndex, m_tracks[group], m_tracks[group].size > 1,
+            if (selectTrack && BGSMusicUtil::PickRandomTrack(uinewIndex, pLayersA[group], pLayersA[group].size > 1,
                                                             currentIndex)) {
                 currentIndex = uinewIndex;
-                m_tracks[group][currentIndex]->Play();
+                pLayersA[group][currentIndex]->Play();
             }
         }
         if (GetPlaybackState() == Playing) {
             const uint64_t now = GetTickCount64();
-            const unsigned int fadeOut = BSAudioUtil::SecondsToMilliseconds(m_fadeOut);
-            if (now - m_startTime > uiDuration - fadeOut)
-                Finish(false, m_fadeOut);
+            const unsigned int fadeOut = BSAudioUtil::SecondsToMilliseconds(fFadeOutTime);
+            if (now - uiPlayTime > uiDuration - fadeOut)
+                Finish(false, fFadeOutTime);
         }
-    } else if (GetPlaybackState() == Finishing && GetTickCount64() - m_startTime > uiDuration) {
+    } else if (GetPlaybackState() == Finishing && GetTickCount64() - uiPlayTime > uiDuration) {
         m_playbackState = Finished;
     }
 }
@@ -315,8 +315,8 @@ class BGSMusicPaletteTrack : public BGSMusicTrack
 public:
     void DoPause();   // src: CommonLibF4 FormComponents.h (BSIMusicTrack slot 03; vtable from the f4decomp symbol map)
 
-    BSTArray<BSIMusicTrack*> unknown018[3];   // 018
-    int32_t unknown060[3];                    // 060
+    BSTArray<BSIMusicTrack*> pLayersA[3];   // 018
+    int32_t pPlayingIndexA[3];                    // 060
     unsigned char unknown06C[0x14];
     uint64_t uiPauseTime;                      // 080
 };
@@ -325,8 +325,8 @@ void BGSMusicPaletteTrack::DoPause()
 {
     for (uint32_t i = 0; i < 3; ++i)
     {
-        if (unknown060[i] >= 0)
-            unknown018[i][unknown060[i]]->DoPause();
+        if (pPlayingIndexA[i] >= 0)
+            pLayersA[i][pPlayingIndexA[i]]->DoPause();
     }
     uiPauseTime = GetTickCount64();
     trackStatus = 2;
@@ -385,8 +385,8 @@ class BGSMusicPaletteTrack : public BGSMusicTrack
 public:
     void DoFinish(bool immediate, float fadeTime);   // src: CommonLibF4 FormComponents.h (BSIMusicTrack slot 04; vtable from the f4decomp symbol map)
 
-    BSTArray<BSIMusicTrack*> unknown018[3];   // 018
-    int32_t unknown060[3];                    // 060
+    BSTArray<BSIMusicTrack*> pLayersA[3];   // 018
+    int32_t pPlayingIndexA[3];                    // 060
     unsigned char unknown06C[0x14];
     uint64_t uiPauseTime;                      // 080
 };
@@ -395,8 +395,8 @@ void BGSMusicPaletteTrack::DoFinish(bool abImmediate, float afFadeTime)
 {
     for (uint32_t i = 0; i < 3; ++i)
     {
-        if (unknown060[i] >= 0)
-            unknown018[i][unknown060[i]]->DoFinish(abImmediate, afFadeTime);
+        if (pPlayingIndexA[i] >= 0)
+            pLayersA[i][pPlayingIndexA[i]]->DoFinish(abImmediate, afFadeTime);
     }
     trackStatus = 3;
 }
@@ -430,7 +430,7 @@ union FormRef
 struct FormRefArray
 {
     FormRef* data;    // 0x00
-    uint32_t capacity;          // 0x08
+    uint32_t iAllocSize;          // 0x08
     uint32_t pad0c;
     uint32_t size;              // 0x10
 
@@ -471,9 +471,9 @@ struct BSIMusicTrack
     virtual void DoFinish(uint8_t flag, float value) = 0;
 };
 
-struct Entry
+struct BSTArray_BSIMusicTrack_ptr
 {
-    BSIMusicTrack** elements;
+    BSIMusicTrack** pBuffer;
     uint8_t DoUpdate[0x10];
 };
 
@@ -487,8 +487,8 @@ struct FinishFunctor
 struct BGSMusicPaletteTrack
 {
     uint8_t unknown000[0x18];
-    Entry entries[3];
-    uint32_t indices[3];
+    BSTArray_BSIMusicTrack_ptr pLayersA[3];
+    uint32_t pPlayingIndexA[3];
     void ForEachPlayingSubTrack(const FinishFunctor* source);
 };
 
@@ -496,13 +496,13 @@ void BGSMusicPaletteTrack::ForEachPlayingSubTrack(const FinishFunctor* arFunc)
 {
     for (uint32_t i = 0; i < 3; ++i)
     {
-        uint32_t index = indices[i];
+        uint32_t index = pPlayingIndexA[i];
         if ((int32_t)index >= 0)
         {
             uint8_t flag = arFunc->bImmediate;
             float value = arFunc->fFadeTime;
-            Entry* entry = &entries[i];
-            BSIMusicTrack* element = entry->elements[index];
+            BSTArray_BSIMusicTrack_ptr* entry = &pLayersA[i];
+            BSIMusicTrack* element = entry->pBuffer[index];
             element->DoFinish(flag, value);
         }
     }
@@ -589,7 +589,7 @@ namespace ns_BGSMusicPaletteTrack_ForEachSubTrack_InitTrackFunctor {
 struct PluginFile;
 struct InitTrackFunctor
 {
-    void* fileGroup;
+    void* pOwner;
 };
 
 struct MusicTrack
@@ -619,30 +619,30 @@ struct MusicTrackForm
 
 struct TrackArrayStorage
 {
-    MusicTrack** entries;
-    uint32_t capacity;
+    MusicTrack** pBuffer;
+    uint32_t iAllocSize;
 };
 
-struct TrackArray
+struct BSTArray_BSIMusicTrack_ptr
 {
     TrackArrayStorage storage;
-    uint32_t count;
+    uint32_t iSize;
 
     MusicTrack** Begin() const
     {
-        return !count ? 0 : storage.entries;
+        return !iSize ? 0 : storage.pBuffer;
     }
 
     MusicTrack** End() const
     {
-        return !count ? 0 : storage.entries + count;
+        return !iSize ? 0 : storage.pBuffer + iSize;
     }
 };
 
 struct BGSMusicPaletteTrack
 {
     MusicTrack track;
-    TrackArray layers[3];
+    BSTArray_BSIMusicTrack_ptr pLayersA[3];
     void ForEachSubTrack(const InitTrackFunctor* context);
 };
 
@@ -665,14 +665,14 @@ void BGSMusicPaletteTrack::ForEachSubTrack(const InitTrackFunctor* arFunc)
 {
     for (size_t layer = 0; layer < 3; ++layer)
     {
-        const TrackArray& tracks = layers[layer];
+        const BSTArray_BSIMusicTrack_ptr& tracks = pLayersA[layer];
         MusicTrack** entry = tracks.Begin();
         MusicTrack** end = tracks.End();
         for (; entry != end; ++entry)
         {
             if (*entry)
             {
-                MusicTrackForm* form = ResolveTrack(reinterpret_cast<MusicTrackForm*>(*entry), arFunc->fileGroup);
+                MusicTrackForm* form = ResolveTrack(reinterpret_cast<MusicTrackForm*>(*entry), arFunc->pOwner);
                 *entry = form ? &form->track : 0;
             }
         }
@@ -711,75 +711,75 @@ void BSTScatterTableBase_KillTable_BSIMusicTrack(void* self, VisitFn fn, bool re
 
 // @f4 0x1404b7460  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack {
-struct HashEntry
+struct BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr
 {
-    uint32_t key;
-    uintptr_t value;
-    HashEntry* next;
+    uint32_t Key;
+    uintptr_t Value;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* pTerminator;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSIMusicTrack(HashTable* table, HashEntry* entries);
+extern BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* BSTScatterTableKernel_GetNewEntry_BSIMusicTrack(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
-inline void Fill(HashEntry* entry, HashEntry* next, const uint32_t* key, const uintptr_t* value)
+inline void Fill(BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* entry, BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* next, const uint32_t* key, const uintptr_t* value)
 {
-    entry->key = *key;
-    entry->value = *value;
-    entry->next = next;
+    entry->Key = *key;
+    entry->Value = *value;
+    entry->pNext = next;
 }
 
-inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
+inline BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* start, const uint32_t* key)
 {
-    HashEntry* entry = start;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* entry = start;
     do {
-        if (entry->key == *key) {
+        if (entry->Key == *key) {
             return entry;
         }
-        entry = entry->next;
-    } while (entry != table->chainEnd);
+        entry = entry->pNext;
+    } while (entry != table->pTerminator);
     return 0;
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            Fill(phead, table->chainEnd, aKey, aValue);
-            --table->freeCount;
+        BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+        if (!phead->pNext) {
+            Fill(phead, table->pTerminator, aKey, aValue);
+            --table->uiFree;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, phead, aKey);
+            BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* found = Find(table, phead, aKey);
             if (found) {
-                found->value = *aValue;
+                found->Value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSIMusicTrack(table, entries);
+                BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_BSIMusicTrack(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-                    HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
+                    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == home) {
-                        Fill(freeEntry, phead->next, aKey, aValue);
-                        phead->next = freeEntry;
+                        Fill(freeEntry, phead->pNext, aKey, aValue);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->next != phead) {
-                            home = home->next;
+                        while (home->pNext != phead) {
+                            home = home->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-                        home->next = freeEntry;
-                        Fill(phead, table->chainEnd, aKey, aValue);
+                        home->pNext = freeEntry;
+                        Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -809,14 +809,14 @@ inline uint32_t HashKey(const uint32_t& key)
 
 // A BSTScatterTable with a fixed in-place allocator (field names after CommonLibF4); a private stand-in until
 // include/ has the type.
-class ScatterTable
+class BSTScatterTableBase
 {
 public:
     struct Entry
     {
-        uint32_t key;
-        uint64_t value;
-        Entry* next;
+        uint32_t Key;
+        uint64_t Value;
+        Entry* pNext;
     };
 
     // Inserts into a table with room; false when it has none. The last argument is a one-byte out flag that
@@ -826,13 +826,13 @@ public:
     void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack(const uint32_t& key, const uint64_t& value, bool& flag);
 
     unsigned char unknown000[0xd8];
-    Entry* entries;
+    Entry* pTable;
 };
 
-void ScatterTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack(const uint32_t& aKey, const uint64_t& aValue, bool& arPreviousValue)
+void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack(const uint32_t& aKey, const uint64_t& aValue, bool& arPreviousValue)
 {
     uint32_t hash = HashKey(aKey);
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(entries, hash, aKey, aValue, arPreviousValue))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(pTable, hash, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_BSIMusicTrack();
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack
@@ -938,22 +938,22 @@ struct Record {
 };
 
 // Owner layout as used here.
-struct Owner {
+struct BSTScatterTableBase {
     uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint8_t unk_10[0xc8];
-    Record* records;
+    Record* pTable;
 };
 
 extern void BSTScatterTableKernel_NoOpFunctor_BSIMusicTrack(Record* record, uint64_t* payload);
 
 // Releases each record that holds a pointer, then empties the table.
-void BSTScatterTableBase_dtor_BSIMusicTrack(Owner* owner) {
-    Record* records = owner->records;
+void BSTScatterTableBase_dtor_BSIMusicTrack(BSTScatterTableBase* owner) {
+    Record* records = owner->pTable;
     if (records != 0) {
-        uint32_t remaining = owner->count;
+        uint32_t remaining = owner->uiSize;
         if (remaining != 0) {
             do {
                 --remaining;
@@ -964,14 +964,14 @@ void BSTScatterTableBase_dtor_BSIMusicTrack(Owner* owner) {
                 ++records;
             } while (remaining != 0);
         }
-        owner->count = 0;
-        owner->field_08 = 0;
-        owner->records = 0;
+        owner->uiSize = 0;
+        owner->uiFree = 0;
+        owner->pTable = 0;
     } else {
-        owner->count = 0;
-        owner->field_08 = 0;
+        owner->uiSize = 0;
+        owner->uiFree = 0;
     }
-    owner->field_0c = 0;
+    owner->uiLastFree = 0;
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSIMusicTrack
 
@@ -983,7 +983,7 @@ struct Object2;
 struct BGSMusicPaletteTrack
 {
     uint8_t pad0[0x60];
-    unsigned char m60; // +0x60
+    unsigned char pPlayingIndexA[0xc]; // +0x60
 };
 
 struct Object2
@@ -1001,7 +1001,7 @@ void BSTArrayHeapAllocator_dtor(Object2*);
 
 void BGSMusicPaletteTrack_dtor(BGSMusicPaletteTrack* apArg1)
 {
-    Object2* sub = (Object2*)&apArg1->m60;
+    Object2* sub = (Object2*)apArg1->pPlayingIndexA;
     int cur2 = 2;
     do
     {
@@ -1035,13 +1035,13 @@ struct FinishFunctor_operator_call_Functor
 {
     int32_t FinishFunctor_operator_call(FinishFunctor_operator_call_Target** apTrack);
 
-    uint8_t index; // 0x00
-    float   value; // 0x04
+    uint8_t bImmediate; // 0x00
+    float   fFadeTime; // 0x04
 };
 
 int32_t FinishFunctor_operator_call_Functor::FinishFunctor_operator_call(FinishFunctor_operator_call_Target** apTrack)
 {
-    (*apTrack)->DoFinish(index, value);
+    (*apTrack)->DoFinish(bImmediate, fFadeTime);
     return BSContainer::Continue;
 }
 
@@ -1268,19 +1268,19 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // BSTScatterTableEntry<uint, IBSTCreator<BSIMusicTrack>*>: one slot of the hash table.
-struct UintIBSTCreatorBSIMusicTrackEntry {
-    uint32_t key;
-    void* value;
-    UintIBSTCreatorBSIMusicTrackEntry* next;
+struct BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr {
+    uint32_t Key;
+    void* Value;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* pNext;
 
     // BSTScatterTableEntry::`scalar deleting destructor'  // src: modding community (Buffout 4 PDB)
-    UintIBSTCreatorBSIMusicTrackEntry* BSTScatterTableEntry_scalar_deleting_dtor_BSIMusicTrack(uint32_t flags);
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* BSTScatterTableEntry_scalar_deleting_dtor_BSIMusicTrack(uint32_t flags);
 };
 
 // Destroys the entry (it only clears its link) and frees it when bit 0 of flags is set.
-UintIBSTCreatorBSIMusicTrackEntry* UintIBSTCreatorBSIMusicTrackEntry::BSTScatterTableEntry_scalar_deleting_dtor_BSIMusicTrack(uint32_t flags)
+BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr::BSTScatterTableEntry_scalar_deleting_dtor_BSIMusicTrack(uint32_t flags)
 {
-    next = nullptr;
+    pNext = nullptr;
     if (flags & 1) {
         GetMemoryManager().MemoryManager_Deallocate(this, false);
     }
@@ -1525,13 +1525,13 @@ public:
     uint32_t trackIndex0; // 0x60
     uint32_t trackIndex1; // 0x64
     uint32_t trackIndex2; // 0x68
-    float duration; // 0x6c
+    float fDuration; // 0x6c
 };
 
 // Total playing time of the track, in seconds.  src: reasoned name
 float BGSMusicPaletteTrack::GetDuration()
 {
-    return duration;
+    return fDuration;
 }
 }   // namespace ns_BGSMusicPaletteTrack_GetDurationImpl
 
@@ -1547,45 +1547,45 @@ int64_t BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uin
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner_1404b8060 {
     uint8_t unknown0[8];
-    int value;
+    int eTrackStatus;
 };
 
 // Reads the value through argument 1.
-int BSIMusicTrack_GetMusicStatus(Owner_1404b8060* p) { return p->value; }
+int BSIMusicTrack_GetMusicStatus(Owner_1404b8060* p) { return p->eTrackStatus; }
 
 // @f4 0x1404b8070  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSIMusicTrack {
 // BSTScatterTableEntry<uint, IBSTCreator<BSIMusicTrack>*>: one slot of the hash table.
-struct UintIBSTCreatorBSIMusicTrackEntry {
-    uint32_t key;
-    void* value;
-    UintIBSTCreatorBSIMusicTrackEntry* next;
+struct BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr {
+    uint32_t Key;
+    void* Value;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* pNext;
 };
 
 // BSTScatterTableKernel for keys uint and values IBSTCreator<BSIMusicTrack>*: the counts of a hash table.
-struct UintIBSTCreatorBSIMusicTrackEntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    UintIBSTCreatorBSIMusicTrackEntry* BSTScatterTableKernel_GetNewEntry_BSIMusicTrack(UintIBSTCreatorBSIMusicTrackEntry* entries);
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* BSTScatterTableKernel_GetNewEntry_BSIMusicTrack(BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintIBSTCreatorBSIMusicTrackEntry* UintIBSTCreatorBSIMusicTrackEntryKernel::BSTScatterTableKernel_GetNewEntry_BSIMusicTrack(UintIBSTCreatorBSIMusicTrackEntry* apTable)
+BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_BSIMusicTrack(BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* apTable)
 {
-    UintIBSTCreatorBSIMusicTrackEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* presult = nullptr;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -1932,18 +1932,18 @@ void BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_Remove(void* storage, uint32_t
 
 // @f4 0x1404b84b0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveAt {
-struct Iterator {
-    Iterator(void** p) : ptr(p) {}
-    Iterator(const Iterator& other) : ptr(other.ptr) {}
-    ~Iterator() {}
+struct BSTArrayIterator_BSIMusicTrack_ptr {
+    BSTArrayIterator_BSIMusicTrack_ptr(void** p) : pCurrent(p) {}
+    BSTArrayIterator_BSIMusicTrack_ptr(const BSTArrayIterator_BSIMusicTrack_ptr& other) : pCurrent(other.pCurrent) {}
+    ~BSTArrayIterator_BSIMusicTrack_ptr() {}
 
-    void** ptr;
+    void** pCurrent;
 };
 
 struct PointerArray {
-    Iterator BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveAt(Iterator pos);
+    BSTArrayIterator_BSIMusicTrack_ptr BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveAt(BSTArrayIterator_BSIMusicTrack_ptr pos);
 
-    uint32_t IndexOf(Iterator it) { return (uint32_t)(it.ptr - Data()); }
+    uint32_t IndexOf(BSTArrayIterator_BSIMusicTrack_ptr it) { return (uint32_t)(it.pCurrent - Data()); }
     void** Data() { return static_cast<void**>(allocator.data); }
 
     void Clear()
@@ -1967,38 +1967,38 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveAt(Iterator aWhere)
+BSTArrayIterator_BSIMusicTrack_ptr PointerArray::BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveAt(BSTArrayIterator_BSIMusicTrack_ptr aWhere)
 {
     uint32_t index = IndexOf(aWhere);
     RemoveAt(index);
     if (base.size == 0) {
-        return Iterator(0);
+        return BSTArrayIterator_BSIMusicTrack_ptr(0);
     }
-    return Iterator(Data() + index);
+    return BSTArrayIterator_BSIMusicTrack_ptr(Data() + index);
 }
 }   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveAt
 
 // @f4 0x1404b8550  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
-struct Iterator {
-    Iterator(void** p) : ptr(p) {}
-    Iterator(const Iterator& other) : ptr(other.ptr) {}
-    ~Iterator() {}
+struct BSTArrayIterator_BSIMusicTrack_ptr {
+    BSTArrayIterator_BSIMusicTrack_ptr(void** p) : pCurrent(p) {}
+    BSTArrayIterator_BSIMusicTrack_ptr(const BSTArrayIterator_BSIMusicTrack_ptr& other) : pCurrent(other.pCurrent) {}
+    ~BSTArrayIterator_BSIMusicTrack_ptr() {}
 
-    void** ptr;
+    void** pCurrent;
 };
 
 struct PointerArray {
-    Iterator BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator pos);
+    BSTArrayIterator_BSIMusicTrack_ptr BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(BSTArrayIterator_BSIMusicTrack_ptr pos);
 
-    uint32_t IndexOf(Iterator it) { return (uint32_t)(it.ptr - Data()); }
+    uint32_t IndexOf(BSTArrayIterator_BSIMusicTrack_ptr it) { return (uint32_t)(it.pCurrent - Data()); }
     void** Data() { return static_cast<void**>(allocator.data); }
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator aWhere)
+BSTArrayIterator_BSIMusicTrack_ptr PointerArray::BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(BSTArrayIterator_BSIMusicTrack_ptr aWhere)
 {
     uint32_t index = IndexOf(aWhere);
     uint32_t count = base.size - index - 1;
@@ -2008,9 +2008,9 @@ Iterator PointerArray::BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveFast_B
     }
     base.MoveItems(allocator.data, index, base.size - moved, moved, sizeof(void*));
     if (--base.size == 0) {
-        return Iterator(0);
+        return BSTArrayIterator_BSIMusicTrack_ptr(0);
     }
-    return Iterator(Data() + index);
+    return BSTArrayIterator_BSIMusicTrack_ptr(Data() + index);
 }
 }   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
@@ -2036,34 +2036,34 @@ void BSIMusicTrackPtrArray::BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveF
 // @f4 0x1404b8650  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack_2 {
 
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSIMusicTrack(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSIMusicTrack(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSIMusicTrack(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -2075,7 +2075,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -2089,27 +2089,27 @@ namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreato
 // Retry helper: builds a key from a value, then asks the owner object to
 // accept the key, advancing it once per attempt until it is accepted.
 
-struct Unk1402cd100 {
+struct BSTScatterTableBase {
     uint8_t pad[0xd8];
-    void* field_d8;
+    void* pTable;
 };
 
 extern void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t value, uint32_t arg);
-extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(Unk1402cd100* self, void* field, uint32_t key, uint32_t* value, void* extra,
+extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(BSTScatterTableBase* self, void* field, uint32_t key, uint32_t* value, void* extra,
                           void* result);
-extern void BSTScatterTableBase_Rehash_BSIMusicTrack(Unk1402cd100* self);
+extern void BSTScatterTableBase_Rehash_BSIMusicTrack(BSTScatterTableBase* self);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(Unk1402cd100* self, uint32_t* aKey, void* aValue)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(BSTScatterTableBase* self, uint32_t* aKey, void* aValue)
 {
     uint32_t key;
     uint8_t result;
 
     BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t id = key;
-    if (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(self, self->field_d8, id, aKey, aValue, &result)) {
+    if (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(self, self->pTable, id, aKey, aValue, &result)) {
         do {
             BSTScatterTableBase_Rehash_BSIMusicTrack(self);
-        } while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(self, self->field_d8, id, aKey, aValue, &result));
+        } while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(self, self->pTable, id, aKey, aValue, &result));
     }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2
@@ -2124,7 +2124,7 @@ extern char atexit_registerBGSMusicPaletteTrack;
 
 struct Registry {
     uint8_t pad_00[0xd8];
-    void* table;
+    void* pTable;
 };
 
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, int flag_a, int flag_b);
@@ -2148,7 +2148,7 @@ int init_registerBGSMusicPaletteTrack() {
         uint32_t key;
         BSCRC32_GenerateCRC_2(&key, id, 0);
         uint32_t hash = key;
-        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(registry, registry->table, hash, &id, &factory, &result)) {
+        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(registry, registry->pTable, hash, &id, &factory, &result)) {
             BSTScatterTableBase_Rehash_BSIMusicTrack(registry);
         }
     }

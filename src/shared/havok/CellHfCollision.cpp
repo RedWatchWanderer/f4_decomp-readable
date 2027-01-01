@@ -263,7 +263,7 @@ struct hkReferencedObject {
     virtual void Reserved1();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
-    volatile long refAndFlags;
+    volatile long m_memSizeAndRefCount;
 };
 
 void MemoryManager_AutoScrapBuffer_ctor_uint64(char**, unsigned int, unsigned int);
@@ -274,23 +274,23 @@ void BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Add_hkRefPtr_hknpShape(Si
 
 static void AddRef(hkReferencedObject* p)
 {
-    if (p && (((unsigned short*)&p->refAndFlags)[1] != 0)) {
+    if (p && (((unsigned short*)&p->m_memSizeAndRefCount)[1] != 0)) {
         long old, desired;
         do {
-            old = p->refAndFlags;
+            old = p->m_memSizeAndRefCount;
             desired = old ^ (((old + 1) ^ old) & 0xffff);
-        } while (_InterlockedCompareExchange(&p->refAndFlags, desired, old) != old);
+        } while (_InterlockedCompareExchange(&p->m_memSizeAndRefCount, desired, old) != old);
     }
 }
 
 static void Release(hkReferencedObject* p)
 {
-    if (p && (((unsigned short*)&p->refAndFlags)[1] != 0)) {
+    if (p && (((unsigned short*)&p->m_memSizeAndRefCount)[1] != 0)) {
         long old, desired;
         do {
-            old = p->refAndFlags;
+            old = p->m_memSizeAndRefCount;
             desired = old ^ (((old - 1) ^ old) & 0xffff);
-        } while (_InterlockedCompareExchange(&p->refAndFlags, desired, old) != old);
+        } while (_InterlockedCompareExchange(&p->m_memSizeAndRefCount, desired, old) != old);
         if ((desired & 0xffff) == 0)
             p->deleteThisReferencedObject();
     }
@@ -706,32 +706,32 @@ struct hknpShape
     virtual void calcAabb(void* node, Bound* out);
 };
 
-struct Node
+struct hknpBody
 {
     char pad00[0x48];
-    hknpShape* shape;     // 0x48
+    hknpShape* m_shape;     // 0x48
 };
 
-Node* bhkNPCollisionObject_GetBody(void* object);
+hknpBody* bhkNPCollisionObject_GetBody(void* object);
 
 class BoundAccumulator
 {
 public:
     int CellHfCollision_lambda_03967178_operator_call(void* object);
 
-    Bound* total;     // 0x00
+    Bound* arAabb;     // 0x00
 };
 
 int BoundAccumulator::CellHfCollision_lambda_03967178_operator_call(void* pcolObj)
 {
     if (pcolObj)
     {
-        Node* pbody = bhkNPCollisionObject_GetBody(pcolObj);
-        if (pbody && pbody->shape)
+        hknpBody* pbody = bhkNPCollisionObject_GetBody(pcolObj);
+        if (pbody && pbody->m_shape)
         {
             Bound aabb;
-            pbody->shape->calcAabb(pbody, &aabb);
-            Bound* t = total;
+            pbody->m_shape->calcAabb(pbody, &aabb);
+            Bound* t = arAabb;
             __m128 lo = t->min;
             __m128 hi = t->max;
             t->min = _mm_min_ps(lo, aabb.min);
@@ -743,14 +743,14 @@ int BoundAccumulator::CellHfCollision_lambda_03967178_operator_call(void* pcolOb
 }   // namespace ns_CellHfCollision_lambda_03967178_operator_call
 
 // @f4 0x14005cea0  bscore/BSTArray.inl:629
-struct Outer_cea0 { void* data; uint32_t cap; char pad[4]; BSTArrayBase array; };
+struct Outer_cea0 { void* pBuffer; uint32_t iAllocSize; char pad[4]; BSTArrayBase array; };
 uint32_t BSTArray_Add_NiPointer_bhkNPCollisionObject(Outer_cea0* self, void* obj)
 {
-    uint32_t cap = self->cap;
+    uint32_t cap = self->iAllocSize;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> f((BSTArrayHeapAllocator*)self);
     uint32_t idx = self->array.AddUninitialized(f, cap, 8);
     if (idx != 0xFFFFFFFFu) {
-        void* data = self->data;
+        void* data = self->pBuffer;
         void** slot = (void**)((char*)data + (uint64_t)idx * 8);
         if (slot) {
             *slot = obj;
@@ -884,18 +884,18 @@ struct Node
     hknpShape* source; // 0x48
 };
 
-struct ObjList
+struct BSTArray_NiPointer_bhkNPCollisionObject
 {
-    void** data;        // 0x00
-    uint32_t capacity;  // 0x08
+    void** pBuffer;        // 0x00
+    uint32_t iAllocSize;  // 0x08
     uint32_t pad0c;
-    uint32_t size;      // 0x10
+    uint32_t iSize;      // 0x10
 
-    void** begin() { return size == 0 ? 0 : data; }
-    void** end() { return size == 0 ? 0 : data + size; }
+    void** begin() { return iSize == 0 ? 0 : pBuffer; }
+    void** end() { return iSize == 0 ? 0 : pBuffer + iSize; }
 };
 
-int BSTArray_ForEach_lambda_03967178(ObjList* list, Bounds** functor)
+int BSTArray_ForEach_lambda_03967178(BSTArray_NiPointer_bhkNPCollisionObject* list, Bounds** functor)
 {
     void** it = list->begin();
     void** last = list->end();
@@ -1087,18 +1087,18 @@ struct Functor
 };
 
 struct It { NiPointer<bhkNPCollisionObject>* p; It(NiPointer<bhkNPCollisionObject>* a) : p(a) {} bool operator!=(const It& o) const { return p != o.p; } void operator++() { ++p; } NiPointer<bhkNPCollisionObject>& operator*() const { return *p; } };
-struct PtrArray
+struct BSTArray_NiPointer_bhkNPCollisionObject
 {
-    NiPointer<bhkNPCollisionObject>* data;
-    unsigned int capacity;
+    NiPointer<bhkNPCollisionObject>* pBuffer;
+    unsigned int iAllocSize;
     unsigned int pad0c;
-    unsigned int size;
-    It begin() { return !size ? 0 : data; }
-    It end() { return !size ? 0 : data + size; }
+    unsigned int iSize;
+    It begin() { return !iSize ? 0 : pBuffer; }
+    It end() { return !iSize ? 0 : pBuffer + iSize; }
 };
 
 // src: PC_PDB_2019 0x14005d2a0
-BSContainer::ForEachResult BSTArray_ForEach_lambda_d499f39c(PtrArray* self, const Functor& functor)
+BSContainer::ForEachResult BSTArray_ForEach_lambda_d499f39c(BSTArray_NiPointer_bhkNPCollisionObject* self, const Functor& functor)
 {
     for (It it = self->begin(), e = self->end(); it != e; ++it)
         functor(*it);
@@ -1222,7 +1222,7 @@ namespace ns_hkArrayUtil_destruct_hknpConstraintCinfo {
 // class key unknown (no RTTI)
 class hknpConstraintCinfo {
 public:
-    hkRefPtr<hkReferencedObject> m_object;  // src: reasoned (the one member with a destructor)
+    hkRefPtr<hkReferencedObject> m_constraintData;  // src: reasoned (the one member with a destructor)
     uint8_t pad08[0x10];  // src: reasoned (the loop step)
 };
 
@@ -1542,32 +1542,32 @@ hknpBodyCinfo::hknpBodyCinfo(const hknpBodyCinfo& other) :
 namespace ns_hknpPhysicsSystemData_ctor_CellHfCollision {
 struct hkStringPtr
 {
-	char data[0x8];
+	char m_stringAndFlag[0x8];
 };
 
 struct hknpPhysicsSystemData
 {
 	void** pVtable;
-	volatile unsigned int u8;
+	volatile unsigned int m_memSizeAndRefCount;
 	char pad0c[0x4];
-	volatile unsigned __int64 u10;
-	volatile unsigned int u18;
-	volatile unsigned int u1c;
-	volatile unsigned __int64 u20;
-	volatile unsigned int u28;
-	volatile unsigned int u2c;
-	volatile unsigned __int64 u30;
-	volatile unsigned int u38;
-	volatile unsigned int u3c;
-	volatile unsigned __int64 u40;
-	volatile unsigned int u48;
-	volatile unsigned int u4c;
-	volatile unsigned __int64 u50;
-	volatile unsigned int u58;
-	volatile unsigned int u5c;
-	volatile unsigned __int64 u60;
-	volatile unsigned int u68;
-	volatile unsigned int u6c;
+	volatile unsigned __int64 m_materials_m_data;
+	volatile unsigned int m_materials_m_size;
+	volatile unsigned int m_materials_m_capacityAndFlags;
+	volatile unsigned __int64 m_motionProperties_m_data;
+	volatile unsigned int m_motionProperties_m_size;
+	volatile unsigned int m_motionProperties_m_capacityAndFlags;
+	volatile unsigned __int64 m_motionCinfos_m_data;
+	volatile unsigned int m_motionCinfos_m_size;
+	volatile unsigned int m_motionCinfos_m_capacityAndFlags;
+	volatile unsigned __int64 m_bodyCinfos_m_data;
+	volatile unsigned int m_bodyCinfos_m_size;
+	volatile unsigned int m_bodyCinfos_m_capacityAndFlags;
+	volatile unsigned __int64 m_constraintCinfos_m_data;
+	volatile unsigned int m_constraintCinfos_m_size;
+	volatile unsigned int m_constraintCinfos_m_capacityAndFlags;
+	volatile unsigned __int64 m_referencedObjects_m_data;
+	volatile unsigned int m_referencedObjects_m_size;
+	volatile unsigned int m_referencedObjects_m_capacityAndFlags;
 	hkStringPtr m_name;
 };
 extern void* hknpPhysicsSystemData_vftable[];
@@ -1575,26 +1575,26 @@ void hkStringPtr_ctor(void* apThis);
 
 hknpPhysicsSystemData* hknpPhysicsSystemData_ctor_CellHfCollision(hknpPhysicsSystemData* apThis)
 {
-	apThis->u8 = 0xffff0001;
+	apThis->m_memSizeAndRefCount = 0xffff0001;
 	apThis->pVtable = hknpPhysicsSystemData_vftable;
-	apThis->u1c = 0x80000000;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->u2c = 0x80000000;
-	apThis->u30 = 0;
-	apThis->u38 = 0;
-	apThis->u3c = 0x80000000;
-	apThis->u40 = 0;
-	apThis->u48 = 0;
-	apThis->u4c = 0x80000000;
-	apThis->u50 = 0;
-	apThis->u58 = 0;
-	apThis->u5c = 0x80000000;
-	apThis->u60 = 0;
-	apThis->u68 = 0;
-	apThis->u6c = 0x80000000;
+	apThis->m_materials_m_capacityAndFlags = 0x80000000;
+	apThis->m_materials_m_data = 0;
+	apThis->m_materials_m_size = 0;
+	apThis->m_motionProperties_m_data = 0;
+	apThis->m_motionProperties_m_size = 0;
+	apThis->m_motionProperties_m_capacityAndFlags = 0x80000000;
+	apThis->m_motionCinfos_m_data = 0;
+	apThis->m_motionCinfos_m_size = 0;
+	apThis->m_motionCinfos_m_capacityAndFlags = 0x80000000;
+	apThis->m_bodyCinfos_m_data = 0;
+	apThis->m_bodyCinfos_m_size = 0;
+	apThis->m_bodyCinfos_m_capacityAndFlags = 0x80000000;
+	apThis->m_constraintCinfos_m_data = 0;
+	apThis->m_constraintCinfos_m_size = 0;
+	apThis->m_constraintCinfos_m_capacityAndFlags = 0x80000000;
+	apThis->m_referencedObjects_m_data = 0;
+	apThis->m_referencedObjects_m_size = 0;
+	apThis->m_referencedObjects_m_capacityAndFlags = 0x80000000;
 	hkStringPtr_ctor(&apThis->m_name);
 	return apThis;
 }
@@ -1602,10 +1602,10 @@ hknpPhysicsSystemData* hknpPhysicsSystemData_ctor_CellHfCollision(hknpPhysicsSys
 
 // @f4 0x14005df10  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_dtor {
-struct ScrapArr {
-    RefBase** data;
+struct BSTArray_NiPointer_bhkNPCollisionObject {
+    RefBase** pBuffer;
     uint64_t cap;
-    uint32_t size;
+    uint32_t iSize;
 
     void BSTArrayHeapAllocator_Deallocate();
     void BSTArrayHeapAllocator_dtor();
@@ -1615,11 +1615,11 @@ struct ScrapArr {
 void BSTArrayBase_dtor(uint32_t* pSize);
 
 // src: reasoned name (clear refcounted scrap array and release allocator)
-void ScrapArr::BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_dtor() {
-    RefBase** p = data;
+void BSTArray_NiPointer_bhkNPCollisionObject::BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_dtor() {
+    RefBase** p = pBuffer;
     if (p) {
-        if (size) {
-            size_t i = size;
+        if (iSize) {
+            size_t i = iSize;
             do {
                 if (*p) {
                     (*p)->DecRefCount();
@@ -1629,9 +1629,9 @@ void ScrapArr::BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_dto
             } while (i);
         }
         BSTArrayHeapAllocator_Deallocate();
-        size = 0;
+        iSize = 0;
     }
-    BSTArrayBase_dtor(&size);
+    BSTArrayBase_dtor(&iSize);
     BSTArrayHeapAllocator_dtor();
 }
 }   // namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_dtor
@@ -1641,21 +1641,21 @@ namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_dtor {
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 typedef void (*Fn)(void*, void*, uint32_t);
 
-struct Arr {
-    void* data;
-    uint32_t f8;
-    uint32_t flags;
+struct hkArray_unsigned_short {
+    void* m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArray_unsigned_short_hkContainerHeapAllocator_dtor(Arr* self)
+void hkArray_unsigned_short_hkContainerHeapAllocator_dtor(hkArray_unsigned_short* self)
 {
-    uint32_t n = self->flags;
-    self->f8 = 0;
+    uint32_t n = self->m_capacityAndFlags;
+    self->m_size = 0;
     if ((int)n >= 0) {
-        ((Fn*)hkContainerHeapAllocator_s_alloc)[4]((void*)&hkContainerHeapAllocator_s_alloc, self->data, (n & 0x3fffffffu) * 2u);
+        ((Fn*)hkContainerHeapAllocator_s_alloc)[4]((void*)&hkContainerHeapAllocator_s_alloc, self->m_data, (n & 0x3fffffffu) * 2u);
     }
-    self->data = nullptr;
-    self->flags = 0x80000000u;
+    self->m_data = nullptr;
+    self->m_capacityAndFlags = 0x80000000u;
 }
 }   // namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_dtor
 
@@ -1696,18 +1696,18 @@ public:
 
     void hkArray_unsigned_int_hkContainerHeapAllocator_dtor();
 
-    uint32_t* _data;
-    int32_t _size;
-    int32_t _capacityAndFlags;
+    uint32_t* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 void hkArray::hkArray_unsigned_int_hkContainerHeapAllocator_dtor()
 {
-    _size = 0;
-    if ((_capacityAndFlags & kDontDeallocate) == 0)
-        ContainerAllocator().bufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(uint32_t));
-    _data = 0;
-    _capacityAndFlags = kDontDeallocate;
+    m_size = 0;
+    if ((m_capacityAndFlags & kDontDeallocate) == 0)
+        ContainerAllocator().bufFree(m_data, (m_capacityAndFlags & kCapacityMask) * sizeof(uint32_t));
+    m_data = 0;
+    m_capacityAndFlags = kDontDeallocate;
 }
 }   // namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_dtor
 
@@ -1765,21 +1765,21 @@ namespace ns_hkArray_hknpMotionCinfo_hkContainerHeapAllocator_dtor {
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 typedef void (*Fn)(void*, void*, uint32_t);
 
-struct Arr {
-    void* data;
-    uint32_t f8;
-    uint32_t flags;
+struct hkArray_hknpMotionCinfo {
+    void* m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArray_hknpMotionCinfo_hkContainerHeapAllocator_dtor(Arr* self)
+void hkArray_hknpMotionCinfo_hkContainerHeapAllocator_dtor(hkArray_hknpMotionCinfo* self)
 {
-    uint32_t n = self->flags;
-    self->f8 = 0;
+    uint32_t n = self->m_capacityAndFlags;
+    self->m_size = 0;
     if ((int)n >= 0) {
-        ((Fn*)hkContainerHeapAllocator_s_alloc)[4]((void*)&hkContainerHeapAllocator_s_alloc, self->data, (n & 0x3fffffffu) * 0x70);
+        ((Fn*)hkContainerHeapAllocator_s_alloc)[4]((void*)&hkContainerHeapAllocator_s_alloc, self->m_data, (n & 0x3fffffffu) * 0x70);
     }
-    self->data = nullptr;
-    self->flags = 0x80000000u;
+    self->m_data = nullptr;
+    self->m_capacityAndFlags = 0x80000000u;
 }
 }   // namespace ns_hkArray_hknpMotionCinfo_hkContainerHeapAllocator_dtor
 
@@ -1839,44 +1839,44 @@ inline hkMemoryAllocator& GetAllocator()
 }
 
 // A counted pointer to such an object.
-struct RefPtr
+struct hkRefPtr_hkReferencedObject
 {
     void Release()
     {
-        if (object)
+        if (m_pntr)
         {
-            object->RemoveReference();
+            m_pntr->RemoveReference();
         }
-        object = NULL;
+        m_pntr = NULL;
     }
 
-    hkReferencedObject* object;
+    hkReferencedObject* m_pntr;
 };
 
-struct Array
+struct hkArray_hkRefPtr_hkReferencedObject
 {
     void hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_dtor();
 
-    RefPtr*      data;             // 0x00
-    int32_t                size;             // 0x08
-    int32_t                capacityAndFlags; // 0x0C, negative when the storage is not owned
+    hkRefPtr_hkReferencedObject*      m_data;             // 0x00
+    int32_t                m_size;             // 0x08
+    int32_t                m_capacityAndFlags; // 0x0C, negative when the storage is not owned
 };
 
 // Releases every element, last first, then frees the storage.
-void Array::hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_dtor()
+void hkArray_hkRefPtr_hkReferencedObject::hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_dtor()
 {
-    RefPtr* elements = data;
-    for (int32_t i = size - 1; i >= 0; --i)
+    hkRefPtr_hkReferencedObject* elements = m_data;
+    for (int32_t i = m_size - 1; i >= 0; --i)
     {
         elements[i].Release();
     }
-    size = 0;
-    if (capacityAndFlags >= 0)
+    m_size = 0;
+    if (m_capacityAndFlags >= 0)
     {
-        GetAllocator().bufFree(data, (capacityAndFlags & 0x3FFFFFFF) * sizeof(RefPtr));
+        GetAllocator().bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(hkRefPtr_hkReferencedObject));
     }
-    data = NULL;
-    capacityAndFlags = 0x80000000;
+    m_data = NULL;
+    m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_dtor_CellHfCollision
 
@@ -2076,18 +2076,18 @@ public:
 
     void hkArray_hknpMotionProperties_hkContainerHeapAllocator_dtor();
 
-    hknpMotionProperties* _data;
-    int32_t _size;
-    int32_t _capacityAndFlags;
+    hknpMotionProperties* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 void hkArray::hkArray_hknpMotionProperties_hkContainerHeapAllocator_dtor()
 {
-    _size = 0;
-    if ((_capacityAndFlags & kDontDeallocate) == 0)
-        ContainerAllocator().bufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(hknpMotionProperties));
-    _data = 0;
-    _capacityAndFlags = kDontDeallocate;
+    m_size = 0;
+    if ((m_capacityAndFlags & kDontDeallocate) == 0)
+        ContainerAllocator().bufFree(m_data, (m_capacityAndFlags & kCapacityMask) * sizeof(hknpMotionProperties));
+    m_data = 0;
+    m_capacityAndFlags = kDontDeallocate;
 }
 }   // namespace ns_hkArray_hknpMotionProperties_hkContainerHeapAllocator_dtor
 
@@ -2097,20 +2097,20 @@ struct hkRefPtr_hkReferencedObject_dtor_Object {
     virtual void Unknown01();
     virtual void Unknown02();
     virtual void deleteThisReferencedObject();
-    volatile long bits;
+    volatile long m_memSizeAndRefCount;
 };
 
 // Drops a reference held by the pointer: atomically decrements the low 16-bit count and destroys the object at zero.
 void hkRefPtr_hkReferencedObject_dtor(hkRefPtr_hkReferencedObject_dtor_Object** pointer)
 {
     hkRefPtr_hkReferencedObject_dtor_Object* object = *pointer;
-    if (object && *((uint16_t*)&object->bits + 1)) {
+    if (object && *((uint16_t*)&object->m_memSizeAndRefCount + 1)) {
         long oldBits;
         long newBits;
         do {
-            oldBits = object->bits;
+            oldBits = object->m_memSizeAndRefCount;
             newBits = (oldBits & 0xffff0000) | ((oldBits - 1) & 0xffff);
-        } while (_InterlockedCompareExchange(&object->bits, newBits, oldBits) != oldBits);
+        } while (_InterlockedCompareExchange(&object->m_memSizeAndRefCount, newBits, oldBits) != oldBits);
         if ((uint16_t)newBits == 0) {
             object->deleteThisReferencedObject();
         }
@@ -2304,18 +2304,18 @@ public:
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 
-struct IndexArrays {
+struct hknpSparseCompactMap_unsigned_short {
     void hknpSparseCompactMap_unsigned_short_dtor();
 
     uint64_t unk00;
-    hkArray<uint16_t> first;
-    hkArray<uint16_t> second;
+    hkArray<uint16_t> m_primaryKeyToIndex;
+    hkArray<uint16_t> m_valueAndSecondaryKeys;
 };
 
 // Frees both index arrays.
-void IndexArrays::hknpSparseCompactMap_unsigned_short_dtor() {
-    second.clearAndDeallocate();
-    first.clearAndDeallocate();
+void hknpSparseCompactMap_unsigned_short::hknpSparseCompactMap_unsigned_short_dtor() {
+    m_valueAndSecondaryKeys.clearAndDeallocate();
+    m_primaryKeyToIndex.clearAndDeallocate();
 }
 }   // namespace ns_hknpSparseCompactMap_unsigned_short_dtor
 
@@ -2395,20 +2395,20 @@ struct HavokReferenceOwnerPart {
 };
 
 // An object with a member at +0x20 and an hkRefPtr<T> at +0x58.  src: reasoned
-struct HavokReferenceOwner {
+struct hknpBodyCinfo {
     void Release();
 
     uint8_t unk00[0x20];
     HavokReferenceOwnerPart part;
-    hkReferencedObject* object;
+    hkReferencedObject* m_localFrame;
 };
 
 // src: reasoned name (drops the held reference, then destroys the member at +0x20)
-void HavokReferenceOwner::Release()
+void hknpBodyCinfo::Release()
 {
-    if (object)
-        object->removeReference();
-    object = 0;
+    if (m_localFrame)
+        m_localFrame->removeReference();
+    m_localFrame = 0;
     hkStringPtr_dtor(&part);
 }
 }   // namespace ns_hknpBodyCinfo_dtor
@@ -2502,17 +2502,17 @@ inline void ReleaseMemory(void* memory, uint32_t size)
 }
 
 // Growable array of 32-bit values; the capacity's top bit marks storage that must not be released.
-struct ValueArray
+struct hkArray_unsigned_int
 {
-    uint32_t* data;
-    uint32_t size;
-    int32_t capacity;
+    uint32_t* m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 // An entry that owns a value array.
 struct MinMaxLevel
 {
-    ValueArray values;
+    hkArray_unsigned_int m_minMaxData;
     uint64_t reserved;
 };
 
@@ -2531,15 +2531,15 @@ void hknpMinMaxQuadTree::hknpMinMaxQuadTree_dtor()
     MinMaxLevel* entries = m_coarseTreeData_m_data;
     for (int64_t index = (int32_t)(m_coarseTreeData_m_size - 1); index >= 0; --index)
     {
-        ValueArray& values = entries[index].values;
-        int32_t valueCapacity = values.capacity;
-        values.size = 0;
+        hkArray_unsigned_int& values = entries[index].m_minMaxData;
+        int32_t valueCapacity = values.m_capacityAndFlags;
+        values.m_size = 0;
         if (valueCapacity >= 0)
         {
-            ReleaseMemory(values.data, (valueCapacity & 0x3fffffff) * 4);
+            ReleaseMemory(values.m_data, (valueCapacity & 0x3fffffff) * 4);
         }
-        values.data = 0;
-        values.capacity = (int32_t)0x80000000;
+        values.m_data = 0;
+        values.m_capacityAndFlags = (int32_t)0x80000000;
     }
     int32_t entryCapacity = m_coarseTreeData_m_capacityAndFlags;
     m_coarseTreeData_m_size = 0;
@@ -2738,26 +2738,26 @@ void Cls::hknpPhysicsSystemData_operator_delete(uint64_t nbytes)
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiCollisionObject_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -2780,14 +2780,14 @@ class NiRefObject {
 public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 };
 #endif
 
 NiRefObject** NiPointer_bhkNPCollisionObject_scalar_deleting_dtor(NiRefObject** object, unsigned int flags)
 {
     NiRefObject* referenced = *object;
-    if (referenced && _InterlockedDecrement(&referenced->refCount) == 0) {
+    if (referenced && _InterlockedDecrement(&referenced->m_uiRefCount) == 0) {
         referenced->DeleteThis();
     }
     if (flags & 1) {
@@ -3106,13 +3106,13 @@ class BSTArray
 public:
     unsigned int AddUninitialized();
     char m_pad[8];
-    unsigned int m_size;
+    unsigned int iAllocSize;
 };
 
 // src: PC_PDB_2019 0x14005f340
 unsigned int BSTArray::AddUninitialized()
 {
-    unsigned int n = m_size;
+    unsigned int n = iAllocSize;
     void* vt = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     Functor f;
     f.m_vtable = vt;
@@ -3123,15 +3123,15 @@ unsigned int BSTArray::AddUninitialized()
 
 // @f4 0x14005f380  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Clear {
-struct Object;
+struct BSTArray_NiPointer_bhkNPCollisionObject;
 struct Object2;
 struct NiRefObject;
 
-struct Object
+struct BSTArray_NiPointer_bhkNPCollisionObject
 {
-    void* m0; // +0x0
+    void* pBuffer; // +0x0
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int iSize; // +0x10
 };
 
 struct Object2
@@ -3147,18 +3147,18 @@ struct NiRefObject
 };
 
 
-void BSTArrayHeapAllocator_Deallocate(Object*);
+void BSTArrayHeapAllocator_Deallocate(BSTArray_NiPointer_bhkNPCollisionObject*);
 
-void BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Clear(Object* apArg1, unsigned char abFreeMemory)
+void BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Clear(BSTArray_NiPointer_bhkNPCollisionObject* apArg1, unsigned char abFreeMemory)
 {
-    Object2* value7 = (Object2*)apArg1->m0;
-    if (apArg1->m0 != 0)
+    Object2* value7 = (Object2*)apArg1->pBuffer;
+    if (apArg1->pBuffer != 0)
     {
-        Object2* value6 = (Object2*)apArg1->m0;
-        if (apArg1->m10 != 0)
+        Object2* value6 = (Object2*)apArg1->pBuffer;
+        if (apArg1->iSize != 0)
         {
-            void* value = apArg1->m0;
-            int value2 = apArg1->m10;
+            void* value = apArg1->pBuffer;
+            int value2 = apArg1->iSize;
             Object2* cur = (Object2*)value;
             unsigned __int64 cur2 = (unsigned int)value2;
             do
@@ -3181,7 +3181,7 @@ void BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Clear(Object*
         {
             BSTArrayHeapAllocator_Deallocate(apArg1);
         }
-        apArg1->m10 = 0;
+        apArg1->iSize = 0;
         value7 = value6;
     }
 }
@@ -3296,33 +3296,33 @@ struct RefTarget
     virtual void unk138();
     virtual void SetSceneGraphObject(void* owner);
 
-    long refCount;
-    void* owner;
+    long m_uiRefCount;
+    void* m_pkSceneObject;
 };
 
 struct Owner
 {
     uint8_t unk000[0x100];
-    RefTarget* target;
+    RefTarget* m_spCollisionObject;
 };
 
 void NiAVObject_SetCollisionObject(Owner* owner, RefTarget* incoming)
 {
-    RefTarget* previous = owner->target;
+    RefTarget* previous = owner->m_spCollisionObject;
 
     if (previous != incoming)
     {
         if (incoming != 0)
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->m_uiRefCount);
 
-        owner->target = incoming;
+        owner->m_spCollisionObject = incoming;
 
-        if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
+        if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
             previous->DeleteThis();
     }
 
-    RefTarget* target = owner->target;
-    if (target != 0 && target->owner != owner)
+    RefTarget* target = owner->m_spCollisionObject;
+    if (target != 0 && target->m_pkSceneObject != owner)
         target->SetSceneGraphObject(owner);
 }
 
@@ -3336,26 +3336,26 @@ class hkArrayBase
 public:
     void _clearAndDeallocate(hkMemoryAllocator& allocator);
 
-    uint16_t* _data;
-    int32_t _size;
-    int32_t _capacityAndFlags;
+    uint16_t* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
-    int32_t capacityAndFlags = _capacityAndFlags;
-    _size = 0;
+    int32_t capacityAndFlags = m_capacityAndFlags;
+    m_size = 0;
     if (capacityAndFlags >= 0)
     {
         int32_t byteCount = (capacityAndFlags & 0x3FFFFFFF) * sizeof(uint16_t);
-        alloc.bufFree(_data, byteCount);
-        _data = 0;
-        _capacityAndFlags = 0x80000000;
+        alloc.bufFree(m_data, byteCount);
+        m_data = 0;
+        m_capacityAndFlags = 0x80000000;
     }
     else
     {
-        _data = 0;
-        _capacityAndFlags = 0x80000000;
+        m_data = 0;
+        m_capacityAndFlags = 0x80000000;
     }
 }
 }   // namespace ns_hkArrayBase_unsigned_short_clearAndDeallocate
@@ -3466,25 +3466,25 @@ public:
 
     void _clearAndDeallocate(hkMemoryAllocator& allocator);
 
-    hknpMotionCinfo* _data;
-    int32_t _size;
-    int32_t _capacityAndFlags;
+    hknpMotionCinfo* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
-    int32_t capacity = _capacityAndFlags;
-    _size = 0;
+    int32_t capacity = m_capacityAndFlags;
+    m_size = 0;
     if (capacity >= 0)
     {
-        alloc.bufFree(_data, (capacity & kCapacityMask) * sizeof(hknpMotionCinfo));
-        _data = 0;
-        _capacityAndFlags = kDontDeallocate;
+        alloc.bufFree(m_data, (capacity & kCapacityMask) * sizeof(hknpMotionCinfo));
+        m_data = 0;
+        m_capacityAndFlags = kDontDeallocate;
     }
     else
     {
-        _data = 0;
-        _capacityAndFlags = kDontDeallocate;
+        m_data = 0;
+        m_capacityAndFlags = kDontDeallocate;
     }
 }
 }   // namespace ns_hkArrayBase_hknpMotionCinfo_clearAndDeallocate
@@ -3684,26 +3684,26 @@ struct hknpMaterial
     uint8_t unk00[0x50];
 };
 
-struct EntryArray
+struct hkArrayBase_hknpMaterial
 {
-    hknpMaterial* data;
-    int32_t size;
-    uint32_t capacityBits;
+    hknpMaterial* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserveMore(void*,LocalObject*,int);
 void hknpMaterial_ctor(hknpMaterial* entry);
 
-hknpMaterial* hkArrayBase_hknpMaterial_expandOne(EntryArray* array, void* alloc)
+hknpMaterial* hkArrayBase_hknpMaterial_expandOne(hkArrayBase_hknpMaterial* array, void* alloc)
 {
-    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, (LocalObject*)array, 0x50);
 
-    hknpMaterial* slot = array->data + array->size;
+    hknpMaterial* slot = array->m_data + array->m_size;
     if (slot != 0)
         hknpMaterial_ctor(slot);
 
-    hknpMaterial* result = array->data + array->size;
-    array->size = array->size + 1;
+    hknpMaterial* result = array->m_data + array->m_size;
+    array->m_size = array->m_size + 1;
     return result;
 }
 }   // namespace ns_hkArrayBase_hknpMaterial_expandOne
@@ -3715,26 +3715,26 @@ struct hknpBodyCinfo
     uint8_t unk00[0x60];
 };
 
-struct LocalObject
+struct hkArrayBase_hknpBodyCinfo
 {
-    hknpBodyCinfo* data;
-    int32_t size;
-    uint32_t capacityBits;
+    hknpBodyCinfo* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserveMore(void* lock, LocalObject* array, int itemSize);
+void hkArrayUtil_reserveMore(void* lock, hkArrayBase_hknpBodyCinfo* array, int itemSize);
 void hknpBodyCinfo_ctor_CellHfCollision(hknpBodyCinfo* dest, const void* source);
 
-void hkArrayBase_hknpBodyCinfo_pushBack(LocalObject* array, void* alloc, const void* t)
+void hkArrayBase_hknpBodyCinfo_pushBack(hkArrayBase_hknpBodyCinfo* array, void* alloc, const void* t)
 {
-    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, array, 0x60);
 
-    hknpBodyCinfo* slot = array->data + array->size;
+    hknpBodyCinfo* slot = array->m_data + array->m_size;
     if (slot != 0)
         hknpBodyCinfo_ctor_CellHfCollision(slot, t);
 
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArrayBase_hknpBodyCinfo_pushBack
 
@@ -3801,25 +3801,25 @@ struct hknpMaterial
     uint64_t unk48;
 };
 
-struct EntryArray
+struct hkArrayBase_hknpMaterial
 {
-    hknpMaterial* data;
-    int32_t size;
-    uint32_t capacityBits;
+    hknpMaterial* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserveMore(void*,LocalObject*,int);
 void hknpMaterial_ctor_2(hknpMaterial* dest, const void* source);
 
-void hkArrayBase_hknpMaterial_pushBack(EntryArray* array, void* alloc, const void* t)
+void hkArrayBase_hknpMaterial_pushBack(hkArrayBase_hknpMaterial* array, void* alloc, const void* t)
 {
-    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, (LocalObject*)array, 0x50);
 
-    hknpMaterial* slot = &array->data[array->size];
+    hknpMaterial* slot = &array->m_data[array->m_size];
     if (slot != 0)
         hknpMaterial_ctor_2(slot, t);
 
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArrayBase_hknpMaterial_pushBack
 
@@ -3838,35 +3838,35 @@ int hknpBSHeightFieldShape::hknpBSHeightFieldShape_calcSize()
 
 // @f4 0x14005fde0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_unsigned_short_clear {
-struct Object;
+struct hkArrayBase_unsigned_short;
 
-struct Object
+struct hkArrayBase_unsigned_short
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_size; // +0x8
 };
 
 
-void hkArrayBase_unsigned_short_clear(Object* apArg1)
+void hkArrayBase_unsigned_short_clear(hkArrayBase_unsigned_short* apArg1)
 {
-    apArg1->m8 = 0;
+    apArg1->m_size = 0;
 }
 }   // namespace ns_hkArrayBase_unsigned_short_clear
 
 // @f4 0x14005fdf0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_unsigned_int_clear {
-struct Object;
+struct hkArrayBase_unsigned_int;
 
-struct Object
+struct hkArrayBase_unsigned_int
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_size; // +0x8
 };
 
 
-void hkArrayBase_unsigned_int_clear(Object* apArg1)
+void hkArrayBase_unsigned_int_clear(hkArrayBase_unsigned_int* apArg1)
 {
-    apArg1->m8 = 0;
+    apArg1->m_size = 0;
 }
 }   // namespace ns_hkArrayBase_unsigned_int_clear
 
@@ -4208,25 +4208,25 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct Buffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
+struct hkArray_hknpMotionCinfo {
+    void* m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 
-void hkArray_hknpMotionCinfo_hkContainerHeapAllocator_clearAndDeallocate(Buffer* buffer)
+void hkArray_hknpMotionCinfo_hkContainerHeapAllocator_clearAndDeallocate(hkArray_hknpMotionCinfo* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->field08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 0x70;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_hknpMotionCinfo_hkContainerHeapAllocator_clearAndDeallocate
 
@@ -4606,17 +4606,17 @@ void hkAabb::includeAabb(const hkAabb& aabb)
 
 // @f4 0x140060af0  Havok/common/base/types/hkhandle.h:78
 namespace ns_hkHandle_unsigned_int_2147483647_hknpMotionIdBaseDiscriminant_invalid {
-struct Object;
+struct hkHandle_unsigned_int_2147483647_hknpMotionIdBaseDiscriminant;
 
-struct Object
+struct hkHandle_unsigned_int_2147483647_hknpMotionIdBaseDiscriminant
 {
-    int m0; // +0x0
+    int m_value; // +0x0
 };
 
 
-Object* hkHandle_unsigned_int_2_hknpMotionIdBaseDiscriminant_invalid(Object* apArg1)
+hkHandle_unsigned_int_2147483647_hknpMotionIdBaseDiscriminant* hkHandle_unsigned_int_2_hknpMotionIdBaseDiscriminant_invalid(hkHandle_unsigned_int_2147483647_hknpMotionIdBaseDiscriminant* apArg1)
 {
-    apArg1->m0 = 0x7fffffff;
+    apArg1->m_value = 0x7fffffff;
     return apArg1;
 }
 }   // namespace ns_hkHandle_unsigned_int_2147483647_hknpMotionIdBaseDiscriminant_invalid
@@ -4697,11 +4697,11 @@ namespace ns_hkArray_hknpMaterial_hkContainerHeapAllocator_pushBack {
 class Object;
 
 
-struct EntryArray
+struct hkArray_hknpMaterial
 {
-    hknpMaterial* data;
-    int32_t size;
-    uint32_t capacityBits;
+    hknpMaterial* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern Object hkContainerHeapAllocator_s_alloc;
@@ -4709,16 +4709,16 @@ extern Object hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 void hknpMaterial_ctor_2(hknpMaterial* dest, const hknpMaterial* src);
 
-void hkArray_hknpMaterial_hkContainerHeapAllocator_pushBack(EntryArray* array, const hknpMaterial* e)
+void hkArray_hknpMaterial_hkContainerHeapAllocator_pushBack(hkArray_hknpMaterial* array, const hknpMaterial* e)
 {
-    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x50);
 
-    hknpMaterial* slot = array->data + array->size;
+    hknpMaterial* slot = array->m_data + array->m_size;
     if (slot != 0)
         hknpMaterial_ctor_2(slot, e);
 
-    array->size++;
+    array->m_size++;
 }
 }   // namespace ns_hkArray_hknpMaterial_hkContainerHeapAllocator_pushBack
 

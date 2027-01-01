@@ -456,21 +456,21 @@ struct PipboyStringValue : public PipboyValue
     BSFixedStringCS value;   // 0x18
 };
 
-struct PipboyUIntValue : public PipboyValue
+struct PipboyPrimitiveValue_unsigned_int : public PipboyValue
 {
     virtual void ClearDirtyToGame();
     virtual void Serialize();
     virtual void SerializeChanges();
     virtual void GetType();
     virtual void OnValueChanged();   // 0x28
-    unsigned int value;           // 0x18 (after the base)
+    unsigned int Value;           // 0x18 (after the base)
 };
 
 class PipboyObject;
 struct PipboyArray
 {
     char pad[0x18];
-    PipboyObject** data;
+    PipboyObject** Elements_pBuffer;
 };
 
 class PipboyObject
@@ -482,7 +482,7 @@ public:
 
 extern "C" PipboyArray* PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(PipboyObject* apObject, const unsigned long long* apKey);
 extern "C" unsigned int PipboyArray_GetSize(PipboyArray* apArray);
-extern "C" PipboyUIntValue* PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu(PipboyObject* apObject, const unsigned long long* apKey);
+extern "C" PipboyPrimitiveValue_unsigned_int* PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu(PipboyObject* apObject, const unsigned long long* apKey);
 
 extern "C" const unsigned long long PipboyWorkshopData_WorkshopDataListKeySC;
 extern "C" const unsigned long long PipboyWorkshopData_ValueKeySC;
@@ -491,8 +491,8 @@ extern "C" const char* PipboyWorkshopData_TextKeySC;
 namespace Workshop {
 struct WorkshopModeEvent
 {
-    TESObjectREFR* rWorkshopRef;
-    bool abOpening;
+    TESObjectREFR* spWorkshop;
+    bool Start;
 };
 }
 
@@ -527,8 +527,8 @@ BSEventNotifyControl PipboyWorkshopData::ProcessEvent(const Workshop::WorkshopMo
     unsigned int hash1;
     unsigned int hash2;
     unsigned int hash3;
-    if (!arEvt.abOpening) {
-        TESObjectREFR* ref = arEvt.rWorkshopRef;
+    if (!arEvt.Start) {
+        TESObjectREFR* ref = arEvt.spWorkshop;
         if (ref) {
             unsigned int formID = ref->iFormID;
             ScatterEntry<unsigned int, PipboyObject*>* found = WorkshopMap.Find(formID, formID, hash1);
@@ -539,7 +539,7 @@ BSEventNotifyControl PipboyWorkshopData::ProcessEvent(const Workshop::WorkshopMo
                     unsigned int count = PipboyArray_GetSize(items);
                     BSFixedStringCS workshopItemName;
                     for (unsigned int i = 0; i < count; ++i) {
-                        PipboyObject* item = items->data[i];
+                        PipboyObject* item = items->Elements_pBuffer[i];
                         PipboyStringValue* nameValue = 0;
                         item->members.Get(PipboyWorkshopData_TextKeySC, (unsigned long long)PipboyWorkshopData_TextKeySC, hash2, nameValue);
                         {
@@ -549,10 +549,10 @@ BSEventNotifyControl PipboyWorkshopData::ProcessEvent(const Workshop::WorkshopMo
                         unsigned int (*fn)(const TESObjectREFR&);
                         bool hasGetter = GetValueFunctions.GetAt(workshopItemName.pData, (unsigned long long)workshopItemName.pData, hash3, fn);
                         if (hasGetter) {
-                                                        PipboyUIntValue* prim = PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu(item, &PipboyWorkshopData_ValueKeySC);
+                                                        PipboyPrimitiveValue_unsigned_int* prim = PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu(item, &PipboyWorkshopData_ValueKeySC);
                             unsigned int v = fn(*ref);
-                            if (prim->value != v) {
-                                prim->value = v;
+                            if (prim->Value != v) {
+                                prim->Value = v;
                                 prim->OnValueChanged();
                             }
                         }
@@ -581,7 +581,7 @@ class BGSDefaultObject
 {
 public:
     char pad[0x20];
-    ActorValueInfo* pObject; // 0x20 (the default object's form)
+    ActorValueInfo* pForm; // 0x20 (the default object's form)
 };
 
 class BSFixedStringCS
@@ -601,7 +601,7 @@ private:
 
 void PipboyWorkshopData::PopulateEntry(const TESObjectREFR& arWorkshop, const BGSDefaultObject& arObject, unsigned int (*const& arGetValue)(const TESObjectREFR&), PipboyArray& arData)
 {
-    ActorValueInfo* pInfo = arObject.pObject;
+    ActorValueInfo* pInfo = arObject.pForm;
     if (pInfo)
     {
         BSFixedStringCS name(pInfo->GetActorValueName());
@@ -754,10 +754,10 @@ public:
     explicit BSFixedStringCS(const char* text);
     ~BSFixedStringCS();
 
-    uintptr_t InternedKey() const { return reinterpret_cast<uintptr_t>(entry); }
+    uintptr_t InternedKey() const { return reinterpret_cast<uintptr_t>(pData); }
 
 private:
-    const char* entry;
+    const char* pData;
 };
 
 namespace BSCRC32 {

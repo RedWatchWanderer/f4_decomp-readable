@@ -28,11 +28,11 @@ struct BSFastNavmeshTriHandle {
     unsigned short triangle;
 };
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
-    NiPoint3 position;
+    NiPoint3 Location;
     BSFastNavmeshTriLocation &operator=(const BSFastNavmeshTriLocation &rhs) {
         mesh = rhs.mesh;
         triangle = rhs.triangle;
-        position.Copy(rhs.position);
+        Location.Copy(rhs.Location);
         return *this;
     }
     unsigned __int64 Key() const { return static_cast<unsigned __int64>(mesh->GetID() << 16) | triangle; }
@@ -58,8 +58,8 @@ template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BST
 class SearchNode {
   public:
     char searchData[80];
-    SearchNode **previousLink;
-    SearchNode *next;
+    SearchNode **ppPrevNode;
+    SearchNode *pNextNode;
 };
 class BSNavmeshSearch;
 void AStarSearch_ClearSearchData_BSFastNavmeshTriLocation(BSNavmeshSearch *);
@@ -79,8 +79,8 @@ class BSNavmeshSearch {
     SearchNode *pBestNodeSoFar;
     SearchNode *pLastSearchedNode;
     SearchNode *pStartAStarNode;
-    __int64 startTime, timeLimit;
-    char connectedNodes[40];
+    __int64 SearchTimer_iStartTime, SearchTimer_iTargetTime;
+    char ConnectedNodes[40];
     bool bIsRunningInTasklet;
     BSFastNavmeshTriLocation StartNode, GoalNode;
     INavmeshSearchFilterSet *pFilters;
@@ -92,7 +92,7 @@ class BSNavmeshSearch {
             pStartAStarNode = node;
     }
     bool FinishSearch(SearchNode *&best) {
-        while (pLastSearchedNode && (!timeLimit || BSPrecisionTimer_GetTimer() - startTime <= timeLimit)) {
+        while (pLastSearchedNode && (!SearchTimer_iTargetTime || BSPrecisionTimer_GetTimer() - SearchTimer_iStartTime <= SearchTimer_iTargetTime)) {
             if (!AStarSearch_BuildPathStep_BSFastNavmeshTriLocation(this))
                 continue;
             best = pBestNodeSoFar;
@@ -109,14 +109,14 @@ class BSNavmeshSearch {
             SearchNode *&head = Buckets[i];
             if (head) {
                 first = head;
-                if (first->next) {
-                    first->next->previousLink = &head;
-                    head = head->next;
+                if (first->pNextNode) {
+                    first->pNextNode->ppPrevNode = &head;
+                    head = head->pNextNode;
                 } else {
                     head = 0;
                 }
-                first->previousLink = 0;
-                first->next = 0;
+                first->ppPrevNode = 0;
+                first->pNextNode = 0;
                 break;
             }
         }
@@ -145,9 +145,9 @@ bool BSNavmeshSearch::BuildNodePath(const BSFastNavmeshTriLocation &arStartNode,
     StartNode = arStartNode;
     GoalNode = arGoalNode;
     float maxDistance = 0.0f;
-    const float dx = StartNode.position.x - GoalNode.position.x;
-    const float dy = StartNode.position.y - GoalNode.position.y;
-    const float dz = StartNode.position.z - GoalNode.position.z;
+    const float dx = StartNode.Location.x - GoalNode.Location.x;
+    const float dy = StartNode.Location.y - GoalNode.Location.y;
+    const float dz = StartNode.Location.z - GoalNode.Location.z;
     float squared = dx * dx;
     squared += dy * dy;
     squared += dz * dz;
@@ -158,7 +158,7 @@ bool BSNavmeshSearch::BuildNodePath(const BSFastNavmeshTriLocation &arStartNode,
     if (apOptionalStartsArray) {
         for (unsigned i = 0; i < apOptionalStartsArray->GetSize(); ++i) {
             const BSFastNavmeshTriLocation &start = (*apOptionalStartsArray)[i];
-            distance = start.position.DistanceTo(GoalNode.position);
+            distance = start.Location.DistanceTo(GoalNode.Location);
             AddStartNode(start.Key(), (*apOptionalStartsArray)[i], distance);
             if (distance > maxDistance)
                 maxDistance = distance;

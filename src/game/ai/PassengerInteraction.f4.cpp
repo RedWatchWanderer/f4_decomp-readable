@@ -922,26 +922,26 @@ public:
 
 template <class T> class NiPointer {
 public:
-    NiPointer() : pObject(0) {}
+    NiPointer() : m_pObject(0) {}
     ~NiPointer() {
-        if (pObject)
-            pObject->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
     void Set(T* apObject) {
-        T* pold = pObject;
+        T* pold = m_pObject;
         if (pold != apObject) {
             if (apObject)
                 apObject->IncRefCount();
-            pObject = apObject;
+            m_pObject = apObject;
             if (pold)
                 pold->DecRefCount();
         }
     }
-    T* get() const { return pObject; }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-    T& operator*() const { return *pObject; }
-    T* pObject;
+    T* get() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+    T& operator*() const { return *m_pObject; }
+    T* m_pObject;
 };
 
 class CFilter {
@@ -1423,9 +1423,9 @@ namespace BSVisit { enum BSVisitControl { kContinue = 0, kStop = 1 }; }
 struct PassengerAttachLambda {
     BSVisit::BSVisitControl PassengerInteraction_lambda_1f95e83f_operator_call(NiNode* apNode) const;
 
-    NiNode*& rpResult;
-    BGSKeyword*& rpSource;
-    NiAVObject*& rpAttach;
+    NiNode*& pattachNode;
+    BGSKeyword*& apSeatKeyword;
+    NiAVObject*& apModel;
 };
 
 // src: PC_PDB_2019 0x1409c6870
@@ -1433,9 +1433,9 @@ BSVisit::BSVisitControl PassengerAttachLambda::PassengerInteraction_lambda_1f95e
 {
     BSVisit::BSVisitControl eResult = BSVisit::kContinue;
     if (apNode) {
-        NiNode* pAttach = rpAttach ? rpAttach->IsNode() : 0;
-        rpResult = BSConnectPoint::FindOrCreateNode(apNode, BSFixedString(rpSource->GetNodeName()), 0, pAttach, PassengerInteraction_lambda_0511b069_helper_func_cdecl);
-        if (rpResult)
+        NiNode* pAttach = apModel ? apModel->IsNode() : 0;
+        pattachNode = BSConnectPoint::FindOrCreateNode(apNode, BSFixedString(apSeatKeyword->GetNodeName()), 0, pAttach, PassengerInteraction_lambda_0511b069_helper_func_cdecl);
+        if (pattachNode)
             eResult = BSVisit::kStop;
     }
     return eResult;
@@ -1536,7 +1536,7 @@ struct ExtraDataList
     uint8_t unknown000[0x8];
     BaseExtraList ExtraData;
     uint8_t unknown009[0x17];
-    BSReadWriteLock unknown020;
+    BSReadWriteLock ExtraRWLock;
 };
 
 class TESObjectREFR
@@ -1553,7 +1553,7 @@ void TESObjectREFR::PassengerInteraction_ForEachPassengerInteraction_lambda_e11a
     ExtraDataList* container = spExtraList;
     Entry* entry;
     {
-        BSAutoReadLock lock(&container->unknown020);
+        BSAutoReadLock lock(&container->ExtraRWLock);
         entry = container->ExtraData.BaseExtraList_GetExtraData(EXTRA_ACTOR_INTERACTION);
     }
     if (entry)

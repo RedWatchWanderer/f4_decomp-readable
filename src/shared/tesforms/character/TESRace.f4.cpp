@@ -595,14 +595,14 @@ class TESRace : public TESForm
 public:
     BGSCharacterMorph::Slider& CreateMorphSlider(unsigned int auiSpecifyID);
 
-    uint64_t unk020; uint64_t unk028;                                            // TESFullName (+0x020)
+    uint64_t unk020; uint64_t strFullName;                                            // TESFullName (+0x020)
     uint64_t unk030; uint64_t unk038; uint64_t unk040;                           // TESDescription (+0x030)
-    uint64_t unk048; uint64_t unk050;                                            // TESSpellList (+0x048)
-    uint64_t unk058; uint64_t unk060;                                            // BGSSkinForm (+0x058)
+    uint64_t unk048; uint64_t pSpellData;                                            // TESSpellList (+0x048)
+    uint64_t unk058; uint64_t pFormSkin;                                            // BGSSkinForm (+0x058)
     uint64_t unk068; uint64_t unk070;                                            // BGSBipedObjectForm (+0x068)
-    uint64_t unk078; uint64_t unk080; uint64_t unk088; uint64_t unk090;          // BGSKeywordForm (+0x078)
-    uint64_t unk098; uint64_t unk0a0;                                            // BGSAttackDataForm (+0x098)
-    uint64_t unk0a8; uint64_t unk0b0;                                            // BGSPropertySheet (+0x0a8)
+    uint64_t unk078; uint64_t unk080; uint64_t pKeywordsA; uint64_t unk090;          // BGSKeywordForm (+0x078)
+    uint64_t unk098; uint64_t spAttackDataMap;                                            // BGSAttackDataForm (+0x098)
+    uint64_t unk0a8; uint64_t pProperties;                                            // BGSPropertySheet (+0x0a8)
     uint64_t unk0b8;                                                             // BGSPreloadable (+0x0b8)
     uint64_t pSkeletonModel[12];                                                 // +0x0c0 (96 B)
     uint64_t pSkeletonChargenModel[12];                                          // +0x120 (96 B)
@@ -757,7 +757,7 @@ public:
 struct FaceRelatedData
 {
     char cData00[0x40];
-    BSTArray<BGSFacialBoneRegion*>* pFacialBoneRegions;   // 0x40
+    BSTArray<BGSFacialBoneRegion*>* pFacialBoneRegionsA;   // 0x40
 };
 
 // src: PC_PDB_2019 (TESRace: the face data of each sex at 0x698)
@@ -778,9 +778,9 @@ bool TESRace::RemoveFacialBoneRegion(unsigned int auiID)
     for (unsigned int uiSex = 0; !bRemoved && uiSex < 2; ++uiSex)
     {
         FaceRelatedData* pData = pFaceRelatedData[uiSex];
-        if (pData && pData->pFacialBoneRegions)
+        if (pData && pData->pFacialBoneRegionsA)
         {
-            BSTArray<BGSFacialBoneRegion*>& rRegions = *pData->pFacialBoneRegions;
+            BSTArray<BGSFacialBoneRegion*>& rRegions = *pData->pFacialBoneRegionsA;
             BSTArrayIterator<BGSFacialBoneRegion*> it = rRegions.begin();
             BSContainer::ForEachResult eResult = BSContainer::Continue;
             while (it != rRegions.end() && eResult == BSContainer::Continue)
@@ -803,10 +803,10 @@ namespace ns_TESRace_ImportBodyMorphBoneModifiers {
 namespace Json {
 enum ValueType { nullValue };
 class Value {
-  unsigned __int64 value;
+  unsigned __int64 value_;
   unsigned typeAndFlags;
-  void *comments;
-  size_t start, limit;
+  void *comments_;
+  size_t start_, limit_;
 
 public:
   explicit Value(ValueType = nullValue) throw();
@@ -823,7 +823,7 @@ extern bool ReadJSONFile(const char *, Json::Value &) throw();
 extern int FormatTextBuffer(char *, size_t, const char *, ...) throw();
 class BSFixedString {
 public:
-  const char *data;
+  const char *pData;
   BSFixedString(const char *) throw();
   BSFixedString(const BSFixedString &) throw();
   ~BSFixedString() throw();
@@ -871,7 +871,7 @@ struct BoneTable {
         sentinel(static_cast<BoneEntry *>(s)), entries(0) {}
   static unsigned Hash(const BSFixedString &key) {
     unsigned hash;
-    BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<size_t>(key.data), 0);
+    BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<size_t>(key.pData), 0);
     return hash;
   }
   __forceinline bool Insert(BoneEntry *table, unsigned hash,
@@ -887,7 +887,7 @@ struct BoneTable {
     }
     BoneEntry *slot = target;
     do {
-      if (slot->key.data == key.data) {
+      if (slot->key.pData == key.pData) {
         slot->value = value;
         return true;
       }
@@ -930,16 +930,16 @@ struct MorphMap {
 extern char BSTScatterTableKernel_deadbeef_BoneBaseScales, BSTScatterTableKernel_deadbeef_BONE_MODIFIER_MIN_MAX;
 class TESRace;
 struct ClearMap {
-  TESRace *race;
-  SEX &sex;
+  TESRace *__this;
+  SEX &aeSex;
 };
 extern void TESRace_lambda_f9b0a358_operator_call(const ClearMap *) throw();
 extern const char *sexName[];
 class TESRace {
 public:
   struct BodyMorphData {
-    MorphMap morphs, modifiers;
-    BodyMorphData() : morphs(&BSTScatterTableKernel_deadbeef_BoneBaseScales), modifiers(&BSTScatterTableKernel_deadbeef_BONE_MODIFIER_MIN_MAX) {}
+    MorphMap BoneBaseScales, BoneModifiers;
+    BodyMorphData() : BoneBaseScales(&BSTScatterTableKernel_deadbeef_BoneBaseScales), BoneModifiers(&BSTScatterTableKernel_deadbeef_BONE_MODIFIER_MIN_MAX) {}
     ~BodyMorphData() throw();
   };
   struct Methods {
@@ -988,12 +988,12 @@ bool TESRace::ImportBodyMorphBoneModifiers(SEX aeSex, bool aClearIfNotFound) {
       BSFixedString cbone(entry["bone"].asCString());
       Modifier *modifier =
           new (Allocate<Modifier>()) Modifier(minY, minZ, maxY, maxZ);
-      pBodyMorphData[aeSex]->modifiers.table.Set(cbone, modifier);
+      pBodyMorphData[aeSex]->BoneModifiers.table.Set(cbone, modifier);
     }
     imported = true;
   } else {
     BodyMorphData *data = pBodyMorphData[aeSex];
-    if (data && data->morphs.table.Empty()) {
+    if (data && data->BoneBaseScales.table.Empty()) {
       data->~BodyMorphData();
       MemoryManager_Deallocate(GetMemoryManager(), data, false);
       pBodyMorphData[aeSex] = 0;
@@ -1210,12 +1210,12 @@ public:
         ~BodyMorphData();
 
         HashMap<BoneBaseScales*, &BSTScatterTableKernel_deadbeef_BoneBaseScales> BoneBaseScalesMap;
-        HashMap<void*, &BSTScatterTableKernel_deadbeef_BONE_MODIFIER_MIN_MAX> BoneModifiersMap;
+        HashMap<void*, &BSTScatterTableKernel_deadbeef_BONE_MODIFIER_MIN_MAX> BoneModifiers;
     };
 
     struct ClearMapFunctor {
-        TESRace* pRace;
-        SEX* peSex;
+        TESRace* __this;
+        SEX* aeSex;
     };
 
     virtual void VirtualSlots00();
@@ -1329,7 +1329,7 @@ bool TESRace::ImportBodyMorphBoneBaseScales(SEX aeSex, bool aClearIfNotFound)
             bImported = true;
         } else {
             BodyMorphData* pData = pBodyMorphData[aeSex];
-            if (pData && pData->BoneModifiersMap.Empty() && pData->BoneBaseScalesMap.Empty()) {
+            if (pData && pData->BoneModifiers.Empty() && pData->BoneBaseScalesMap.Empty()) {
                 pData->~BodyMorphData();
                 MemoryManager::GetSingleton().Deallocate(pData, false);
                 pBodyMorphData[aeSex] = 0;
@@ -1349,10 +1349,10 @@ namespace Json {
 enum ValueType { nullValue };
 // The 40-byte JsonCpp value.
 class Value {
-  unsigned __int64 value;
+  unsigned __int64 value_;
   unsigned typeAndFlags;
-  void *comments;
-  size_t start, limit;
+  void *comments_;
+  size_t start_, limit_;
 
 public:
   explicit Value(ValueType type = nullValue);
@@ -1418,9 +1418,9 @@ template <class T> __forceinline unsigned ArrayAdd(BSTArray<T, BSTArrayHeapAlloc
 
 namespace BGSCharacterMorph {
 struct Transform {
-  NiPoint3 Position;
-  NiPoint3 Rotation;
-  NiPoint3 Scale;
+  NiPoint3 kPosition;
+  NiPoint3 kRotation;
+  NiPoint3 kScale;
 };
 
 struct TransformMinMax {
@@ -1476,11 +1476,11 @@ public:
 
   Transform DefaultTransform;                              // 0x00
   BGSLocalizedString Name;                                 // 0x28
-  BSFixedString AssociatedMorphGroup;                      // 0x30
-  int AssociatedTintGroup;                                 // 0x38
-  int AssociatedHeadPartType;                              // 0x3c
+  BSFixedString cAssociatedMorphGroupName;                      // 0x30
+  int AssociatedTintSlot;                                 // 0x38
+  int eAssociatedHeadPartType;                              // 0x3c
   BoneTable BoneMinMaxMap;                                 // 0x40
-  BSTArray<unsigned, BSTArrayHeapAllocator> MorphSliders;  // 0x70
+  BSTArray<unsigned, BSTArrayHeapAllocator> AssociatedMorphSlidersA;  // 0x70
   unsigned uiID;                                           // 0x88
 };
 } // namespace BGSCharacterMorph
@@ -1555,9 +1555,9 @@ static __forceinline void ReadPoint(const Json::Value &arkPoint, NiPoint3 &arPoi
 }
 
 static __forceinline void ReadTransform(const Json::Value &arkTransform, BGSCharacterMorph::Transform &arTransform) {
-  ReadPoint(arkTransform["Position"], arTransform.Position);
-  ReadPoint(arkTransform["Rotation"], arTransform.Rotation);
-  ReadPoint(arkTransform["Scale"], arTransform.Scale);
+  ReadPoint(arkTransform["Position"], arTransform.kPosition);
+  ReadPoint(arkTransform["Rotation"], arTransform.kRotation);
+  ReadPoint(arkTransform["Scale"], arTransform.kScale);
 }
 
 // src: PC_PDB_2019 0x140605ad0
@@ -1597,12 +1597,12 @@ bool TESRace::ReadFacialBoneRegions(SEX aeSex) {
       }
       ReadTransform(kregion["Defaults"], pregion->DefaultTransform);
       if (kregion.isMember("AssociatedMorphGroup"))
-        pregion->AssociatedMorphGroup = kregion["AssociatedMorphGroup"].asCString();
+        pregion->cAssociatedMorphGroupName = kregion["AssociatedMorphGroup"].asCString();
       if (kregion.isMember("AssociatedTintGroup")) {
         const char *pgroup = kregion["AssociatedTintGroup"].asCString();
         for (unsigned k = 0; k < 26; ++k) {
           if (_stricmp(pgroup, GetFaceTintCategoryName(k)) == 0) {
-            pregion->AssociatedTintGroup = k;
+            pregion->AssociatedTintSlot = k;
             break;
           }
         }
@@ -1611,7 +1611,7 @@ bool TESRace::ReadFacialBoneRegions(SEX aeSex) {
         const char *ptype = kregion["AssociatedHeadPartType"].asCString();
         for (unsigned k = 0; k < BGSHeadPart::HEAD_PART_TYPE_COUNT; ++k) {
           if (_stricmp(ptype, BGSHeadPart::QHeadPartTypeName(static_cast<BGSHeadPart::HeadPartType>(k))) == 0) {
-            pregion->AssociatedHeadPartType = k;
+            pregion->eAssociatedHeadPartType = k;
             break;
           }
         }
@@ -1620,7 +1620,7 @@ bool TESRace::ReadFacialBoneRegions(SEX aeSex) {
         const Json::Value &ksliders = kregion["AssociatedMorphSliders"];
         for (unsigned k = 0; k < ksliders.size(); ++k) {
           unsigned uislider = ksliders[k].asUInt();
-          ArrayAdd(pregion->MorphSliders, uislider);
+          ArrayAdd(pregion->AssociatedMorphSlidersA, uislider);
         }
       }
       if (kregion.isMember("IsNeckRegion"))
@@ -1802,13 +1802,13 @@ float TESRace::CalculateMeleeAttackTime(const TESObjectWEAP* apWeapon) const
 
 struct FixedStringArrayOwner
 {
-    void* vtable;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
+    void* pScrapHeap;
+    void* pHead;
+    void* ppTail;
+    void* pCurr;
+    void* pAvail;
     BSTArrayHeapAllocator stringsAllocator;
-    BSTArrayBase strings;
+    BSTArrayBase Size;
 };
 
 void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(FixedStringArrayOwner* a_owner);
@@ -1817,7 +1817,7 @@ int BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Add_char(FixedStrin
 {
     void* slot = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(a_owner);
     new (slot) BSFixedString(a_string);
-    return a_owner->strings.size - 1;
+    return a_owner->Size.size - 1;
 }
 
 // @f4 0x14060c2a0  shared/formcomponents/TESForm.h:231

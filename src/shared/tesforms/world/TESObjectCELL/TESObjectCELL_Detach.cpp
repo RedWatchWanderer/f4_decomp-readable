@@ -37,11 +37,11 @@ class AddCellGrassTask {
   public:
     virtual void Destroy(unsigned auiFlags);
     char pad08[0x28];
-    long m_uiRefCount;
+    long iRefCount;
     char pad34[0x3c];
     bool bCancel;
     void DecRefCount() {
-        long refs = _InterlockedDecrement(&m_uiRefCount);
+        long refs = _InterlockedDecrement(&iRefCount);
         if (refs == 0)
             Destroy(1);
     }
@@ -54,12 +54,12 @@ template <class T, class Alloc, unsigned N> class BSTObjectArena : private Alloc
         T values[N];
         Page *next;
     };
-    Page *head, **next, *tail, *free;
-    T *endValue, *firstValue;
+    Page *pHead, **next, *tail, *pAvail;
+    T *pCurrAddPos, *pCurrHeadPos;
     unsigned size;
 
   public:
-    BSTObjectArena() : head(0), next(&head), tail(0), free(0), endValue(0), firstValue(0), size(0) {}
+    BSTObjectArena() : pHead(0), next(&pHead), tail(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), size(0) {}
     ~BSTObjectArena();
     struct Iterator {
         T *value;
@@ -75,12 +75,12 @@ template <class T, class Alloc, unsigned N> class BSTObjectArena : private Alloc
         }
     };
     Iterator end() const {
-        T *v = endValue;
+        T *v = pCurrAddPos;
         if (tail && v >= tail->values + N && tail->next)
             v = tail->next->values;
         return Iterator(v, 0);
     }
-    Iterator begin() const { return firstValue == endValue ? end() : Iterator(head ? firstValue : 0, head); }
+    Iterator begin() const { return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? pCurrHeadPos : 0, pHead); }
 };
 typedef BSTObjectArena<NiPointer<TESObjectREFR>, BSTObjectArenaScrapAlloc, 32> RefArena;
 
@@ -104,7 +104,7 @@ template <class T> class CellArray : public BSTArray<T, BSTArrayHeapAllocator> {
 };
 
 struct CellAttachDetachEvent {
-    class TESObjectCELL *pCell;
+    class TESObjectCELL *rCell;
     int eType;
 };
 extern void CellAttachDetachEventSource_NotifyCellAttachDetach(const CellAttachDetachEvent &arEvt);
@@ -143,8 +143,8 @@ class TESDataHandler {
 class BGSSaveLoadGame {
   public:
     char pad000[0x360];
-    unsigned uiFlags;
-    bool GetSaveFlag() const { return (uiFlags >> 1) & 1; }
+    unsigned iGlobalFlags;
+    bool GetSaveFlag() const { return (iGlobalFlags >> 1) & 1; }
     void RemoveChanges(TESForm *apForm);
 };
 class BGSLargeRefData {
@@ -184,9 +184,9 @@ struct DetachSetting {
 };
 struct VisibilityEntry {
     char pad00[0xc];
-    volatile unsigned uiState;
+    volatile unsigned Ctrl;
     char pad10[0x10];
-    void *pData;
+    void *Data;
 };
 struct LOADED_CELL_DATA {
     char pad000[0xd8];
@@ -260,8 +260,8 @@ class TESObjectCELL : public TESForm {
     bool IsVisibilityLoaded() const {
         if (!hVisibilityData)
             return false;
-        unsigned uiState = hVisibilityData->uiState & 0x70000000;
-        return (uiState == 0x30000000 || uiState == 0x40000000) && hVisibilityData->pData;
+        unsigned uiState = hVisibilityData->Ctrl & 0x70000000;
+        return (uiState == 0x30000000 || uiState == 0x40000000) && hVisibilityData->Data;
     }
     bool UseWideCellCoords() const {
         if (pCellDataExterior) {

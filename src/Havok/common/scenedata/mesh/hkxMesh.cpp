@@ -32,16 +32,16 @@ Object* hkxMesh_ctor(Object* apArg1)
 struct ItemList {
     uint64_t unk00;
     uint64_t unk08;
-    void** items;
-    int count;
+    void** m_sections_m_data;
+    int m_sections_m_size;
 };
 
 void hkxMeshSection_collectVertexPositions(void* item, void* arg);
 
 void hkxMesh_collectVertexPositions(ItemList* list, void* arg)
 {
-    for (int i = 0; i < list->count; ++i) {
-        hkxMeshSection_collectVertexPositions(list->items[i], arg);
+    for (int i = 0; i < list->m_sections_m_size; ++i) {
+        hkxMeshSection_collectVertexPositions(list->m_sections_m_data[i], arg);
     }
 }
 
@@ -627,7 +627,7 @@ template void hkArrayBase<hkGeometry::Triangle>::_insertAt(hkMemoryAllocator& al
 // @f4 0x141a88d80  Havok/common/base/container/array/hkarray.inl:400
 namespace ns_hkArrayBase_hkVector4f_insertAt {
 class hkMemoryAllocator;
-class hkVector4f { public: float v[4]; };
+class hkVector4f { public: float m_quad[4]; };
 
 template <class T> class hkArrayBase
 {

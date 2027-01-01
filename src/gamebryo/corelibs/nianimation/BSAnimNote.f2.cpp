@@ -7,15 +7,15 @@ bool NiObject_IsEqual(void* self, void* other);
 struct BSAnimNote
 {
     char pad[0x10];
-    int type;
-    float time;
+    int eType;
+    float fTime;
 
     bool BSAnimNote_IsEqual(BSAnimNote* other);
 };
 
 bool BSAnimNote::BSAnimNote_IsEqual(BSAnimNote* apObject)
 {
-    if (NiObject_IsEqual(this, apObject) && type == apObject->type && time == apObject->time)
+    if (NiObject_IsEqual(this, apObject) && eType == apObject->eType && fTime == apObject->fTime)
         return true;
     return false;
 }

@@ -28,23 +28,23 @@ enum CopyEventDataAction {
 template <class T>
 class BSTOptional {
 public:
-    BSTOptional(const BSTOptional& arOther) : bHasValue(false) {
-        if (arOther.bHasValue) {
-            Value = arOther.Value;
-            bHasValue = true;
+    BSTOptional(const BSTOptional& arOther) : hasValue(false) {
+        if (arOther.hasValue) {
+            AlignedBuffer = arOther.AlignedBuffer;
+            hasValue = true;
         }
     }
 
-    bool HasValue() const { return bHasValue; }
-    const T& GetValue() const { return Value; }
+    bool HasValue() const { return hasValue; }
+    const T& GetValue() const { return AlignedBuffer; }
     void Reset() {
-        if (bHasValue) {
-            bHasValue = false;
+        if (hasValue) {
+            hasValue = false;
         }
     }
 
-    T Value;
-    bool bHasValue;
+    T AlignedBuffer;
+    bool hasValue;
 };
 
 
@@ -54,27 +54,27 @@ class BSTValueEventSink : public BSTEventSink<T> {
 public:
     class BSTEventValueData {
     public:
-        BSTEventValueData(const BSTOptional<T>& arValue, const bool& abChanged) : Value(arValue), bChanged(abChanged) {}
+        BSTEventValueData(const BSTOptional<T>& arValue, const bool& abChanged) : OptionalValue(arValue), EventReceived(abChanged) {}
 
-        BSTOptional<T> Value;
-        bool bChanged;
+        BSTOptional<T> OptionalValue;
+        bool EventReceived;
     };
 
     BSTEventValueData CopyEventData(CopyEventDataAction aeAction) {
-        BSAutoLock<BSSpinLock> kLock(Lock);
-        BSTEventValueData kData(OptValue, bChanged);
+        BSAutoLock<BSSpinLock> kLock(DataLock);
+        BSTEventValueData kData(EventDataStruct_OptionalValue, EventDataStruct_EventReceived);
         if ((aeAction & CEDA_CLEAR_CHANGED) != 0) {
-            bChanged = false;
+            EventDataStruct_EventReceived = false;
         }
         if ((aeAction & CEDA_CLEAR_VALUE) != 0) {
-            OptValue.Reset();
+            EventDataStruct_OptionalValue.Reset();
         }
         return kData;
     }
 
-    BSTOptional<T> OptValue;  // 0x08
-    bool bChanged;            // 0x0A
-    BSSpinLock Lock;          // 0x0C
+    BSTOptional<T> EventDataStruct_OptionalValue;  // 0x08
+    bool EventDataStruct_EventReceived;            // 0x0A
+    BSSpinLock DataLock;          // 0x0C
 };
 
 struct HUDRolloverIsCrime {
@@ -95,8 +95,8 @@ public:
 // Switches the crosshair to the warning colour when the rollover target changed and is a crime.
 void HUDCrosshair::UpdateCrosshairColor() {
     BSTValueEventSink<HUDRolloverIsCrime>::BSTEventValueData currentCrime = RolloverIsCrime.CopyEventData(CEDA_CLEAR_CHANGED);
-    if (currentCrime.bChanged) {
-        const bool bWarning = currentCrime.Value.HasValue() && currentCrime.Value.GetValue().bIsCrime;
+    if (currentCrime.EventReceived) {
+        const bool bWarning = currentCrime.OptionalValue.HasValue() && currentCrime.OptionalValue.GetValue().bIsCrime;
         SetDisplayWarningColor(bWarning);
     }
 }
@@ -428,7 +428,7 @@ public:
     void CreateAndSetFiltersToHUD(HUDColorTypes type, float alpha);
 
     uint8_t pad58[0x38];
-    PointerArray<BSGFxShaderFXTarget*> shaderFXObjects;  // +90
+    PointerArray<BSGFxShaderFXTarget*> ShaderFXObjectsA;  // +90
     uint8_t padA8[0x8];
 };
 
@@ -464,8 +464,8 @@ HUDCrosshair::FXCrosshairBase::FXCrosshairBase(const Scaleform::GFx::Value& arVa
       CrosshairTicks_mc(*GetChildElement(this, GFxValue(), "CrosshairTicks_mc")),
       CrosshairClips_mc(*GetChildElement(this, GFxValue(), "CrosshairClips_mc"))
 {
-    shaderFXObjects.Add(&CrosshairTicks_mc);
-    shaderFXObjects.Add(&CrosshairClips_mc);
+    ShaderFXObjectsA.Add(&CrosshairTicks_mc);
+    ShaderFXObjectsA.Add(&CrosshairClips_mc);
 }
 }   // namespace ns_HUDCrosshair_FXCrosshairBase_ctor
 
@@ -480,17 +480,17 @@ public:
     GFxValue& Storage() throw() { return *this; }
 
 private:
-    GFxObjectInterface* interface;
-    uint32_t type;
-    bool IsManaged() const { return (type >> 6) & 1; }
-    void* object;
+    GFxObjectInterface* pObjectInterface;
+    uint32_t Type;
+    bool IsManaged() const { return (Type >> 6) & 1; }
+    void* mValue;
 };
 
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(GFxObjectInterface*, GFxValue*, void*) throw();
 
 inline GFxValue::~GFxValue() throw() {
     if (IsManaged())
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(interface, this, object);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue);
 }
 
 GFxValue* BSGFxObject_GetMember(GFxValue*, GFxValue&, const char*) throw();
@@ -506,64 +506,64 @@ protected:
 struct ApplyColorUpdateEvent;
 
 
-class BSGFxShaderFXTarget_ctor_Scaleform_Value_;
+class BSGFxShaderFXTarget;
 
 struct DisplayChildren {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase entries;
 
-    void Add(BSGFxShaderFXTarget_ctor_Scaleform_Value_* display) {
+    void Add(BSGFxShaderFXTarget* display) {
         const uint32_t capacity = allocator.capacity;
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocate(&allocator);
         const uint32_t index = entries.AddUninitialized(allocate, capacity, sizeof(display));
-        BSGFxShaderFXTarget_ctor_Scaleform_Value_** data =
-            static_cast<BSGFxShaderFXTarget_ctor_Scaleform_Value_**>(allocator.data);
-        BSGFxShaderFXTarget_ctor_Scaleform_Value_** slot = data + index;
+        BSGFxShaderFXTarget** data =
+            static_cast<BSGFxShaderFXTarget**>(allocator.data);
+        BSGFxShaderFXTarget** slot = data + index;
         if (slot)
             *slot = display;
     }
 };
 
-class __declspec(novtable) BSGFxShaderFXTarget_ctor_Scaleform_Value_
+class __declspec(novtable) BSGFxShaderFXTarget
     : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
-    BSGFxShaderFXTarget_ctor_Scaleform_Value_(const GFxValue&) throw();
+    BSGFxShaderFXTarget(const GFxValue&) throw();
 
     virtual void UpdateDisplay();
     virtual void ProcessEvent();
 
 protected:
-    unsigned char effects[0x38];
-    DisplayChildren children;
+    unsigned char ShaderFX[0x38];
+    DisplayChildren ShaderFXObjectsA;
     void* effectOwner;
 };
 
 
 
 namespace HUDCrosshair { namespace FXCrosshairBase {
-class FXCrosshairTicks : public BSGFxShaderFXTarget_ctor_Scaleform_Value_ { // src: named vtables
+class FXCrosshairTicks : public BSGFxShaderFXTarget { // src: named vtables
 public:
     FXCrosshairTicks(const GFxValue& parent);
     virtual void UpdateDisplay();
     virtual void ProcessEvent();
 
 private:
-    BSGFxShaderFXTarget_ctor_Scaleform_Value_ up;
-    BSGFxShaderFXTarget_ctor_Scaleform_Value_ down;
-    BSGFxShaderFXTarget_ctor_Scaleform_Value_ left;
-    BSGFxShaderFXTarget_ctor_Scaleform_Value_ right;
+    BSGFxShaderFXTarget Tick_Up_mc;
+    BSGFxShaderFXTarget Tick_Down_mc;
+    BSGFxShaderFXTarget Tick_Left_mc;
+    BSGFxShaderFXTarget Tick_Right_mc;
 };
 
 FXCrosshairTicks::FXCrosshairTicks(const GFxValue& arValue)
-    : BSGFxShaderFXTarget_ctor_Scaleform_Value_(arValue),
-      up(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "Up")),
-      down(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "Down")),
-      left(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "Left")),
-      right(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "Right")) {
-    children.Add(&up);
-    children.Add(&down);
-    children.Add(&left);
-    children.Add(&right);
+    : BSGFxShaderFXTarget(arValue),
+      Tick_Up_mc(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "Up")),
+      Tick_Down_mc(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "Down")),
+      Tick_Left_mc(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "Left")),
+      Tick_Right_mc(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "Right")) {
+    ShaderFXObjectsA.Add(&Tick_Up_mc);
+    ShaderFXObjectsA.Add(&Tick_Down_mc);
+    ShaderFXObjectsA.Add(&Tick_Left_mc);
+    ShaderFXObjectsA.Add(&Tick_Right_mc);
 }
 }
 }

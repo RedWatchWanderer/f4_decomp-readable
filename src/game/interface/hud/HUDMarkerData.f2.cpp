@@ -126,8 +126,8 @@ class ActorValueChangedEvent;
 
 
 struct OBJ_REFR {
-    NiPoint3A angle;
-    NiPoint3A location;
+    NiPoint3A Angle;
+    NiPoint3A Location;
     TESBoundObject* pObjectReference;
 };
 
@@ -264,7 +264,7 @@ HUDMarkerData::HUDMarkerData(
     SetMarkerLocation(tMarkerLocation, arTargetREFR.GetDisplayLocation(), fZOffset);
 
     NiPoint3 TargetDisplacementToPlayer =
-        arTargetREFR.data.location - pPlayer_2->data.location;
+        arTargetREFR.data.Location - pPlayer_2->data.Location;
 
     fDistanceToPlayerSqr = (eMarkerIconType == kMarkerIconQuestDoor)
         ? (TargetDisplacementToPlayer.x * TargetDisplacementToPlayer.x
@@ -406,14 +406,14 @@ extern float fMapMarkerMinPercentSize_uValue_str;
 extern float fCompMarkerHeight_uValue_str;
 
 struct HUDMarkerData {
-    uint32_t hRef;
+    uint32_t hMarkerTarget;
     float tMarkerLocation[3];
     float MovieCoords[2];
     float fHeading;
     float fDistanceToPlayerSqr;
     float fMarkerDisplayDistance;
     int eMarkerIconType;
-    int eRelativeMarker;
+    int eRelativeMarkerHeight;
     char pad[12];
     float CalculateLocationMarkerScale() const;
 };
@@ -557,7 +557,7 @@ private:
 
     unsigned int hMarkerTarget;
     float tMarkerLocation[3];
-    float movieCoords[2];
+    float MovieCoords[2];
     float fHeading;
     float fDistanceToPlayerSqr;
     float fMarkerDisplayDistance;

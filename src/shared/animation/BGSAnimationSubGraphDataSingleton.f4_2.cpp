@@ -97,8 +97,8 @@ public:
     BSReadWriteLock();
 
 private:
-    unsigned writerThread;
-    volatile unsigned lockState;
+    unsigned uiWriterThread;
+    volatile unsigned uiLock;
 };
 
 class BGSAnimationSubGraphDataSingleton
@@ -108,14 +108,14 @@ public:
     BGSAnimationSubGraphDataSingleton();
 
 private:
-    SubGraphIndexMap raceIndex;
-    BSTArray<ListTable> raceSubGraphs;
-    BSReadWriteLock lock;
+    SubGraphIndexMap RaceToSubGraphDataIndexMap;
+    BSTArray<ListTable> RaceSubGraphDataA;
+    BSReadWriteLock DataLock;
 };
 
 // src: PDB 1.10.155
 BGSAnimationSubGraphDataSingleton::BGSAnimationSubGraphDataSingleton()
-    : raceIndex(), raceSubGraphs(), lock(BSReadWriteLock())
+    : RaceToSubGraphDataIndexMap(), RaceSubGraphDataA(), DataLock(BSReadWriteLock())
 {}
 }   // namespace ns_BGSAnimationSubGraphDataSingleton_ctor
 
@@ -222,12 +222,12 @@ extern bool BSSubBehaviorUtils_CreateID_BSTObjectArena(const char* apGraphFilena
 extern unsigned CalculateKeywordArrayRank(const BSTSmallArray<const BGSKeyword*, 1>& arKeywordA);
 
 struct SubgraphIdentifier {
-    unsigned __int64 identifier;
+    unsigned __int64 ulIdentifier;
     SubgraphIdentifier() { SubgraphIdentifier_ctor_BSSubGraphDataTypes(this); }
 };
 
 class BSFixedString {
-    const char* data;
+    const char* pData;
 public:
     BSFixedString(const BSFixedString& other) { BSFixedString_ctor_2(this, other); }
 };

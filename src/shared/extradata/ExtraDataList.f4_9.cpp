@@ -72,7 +72,7 @@ void* AllocateDefaultAlignedBytes(size_t stSize);
 // src: PC_PDB_2019 (class name)
 class BSExtraData {
 public:
-    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), ucType(aeType) {}
+    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
     static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
@@ -80,7 +80,7 @@ public:
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 // ExtraDataList::GetByType (bound in the shared symbol map)
@@ -177,7 +177,7 @@ public:
 
     BSExtraData* pNext;  // 08
     uint16_t usFlags;    // 10
-    uint8_t ucType;      // 12
+    uint8_t cEtype;      // 12
 };
 
 class TESObjectREFR;
@@ -211,7 +211,7 @@ public:
 // src: PC_PDB_2019 (struct name).  Reasoned fields.
 struct PACKAGE_DATA {
     uint32_t iPackFlags;     // 00
-    uint8_t cPackageType;    // 04
+    uint8_t cPackType;    // 04
 };
 
 // src: PC_PDB_2019 (class and member names)
@@ -230,10 +230,10 @@ public:
     ExtraPackage(TESPackage* apPack, int aiIndex, const PackageTag* apTag, bool abComplete, bool abActivated, bool abDoneOnce);
     virtual ~ExtraPackage();
 
-    TESPackage* pPackage;      // 18
-    int iIndex;                // 20
+    TESPackage* pPack;      // 18
+    int iindex;                // 20
     ObjectRefHandle hTarget;   // 24
-    bool bComplete;            // 28
+    bool bActionComplete;            // 28
     bool bActivated;           // 29
     bool bDoneOnce;            // 2A
 };
@@ -256,14 +256,14 @@ void ExtraDataList::SetPackageExtra(TESPackage* apPack, int aiIndex, BSPointerHa
 {
     ScopedMemoryContext context(94);
     if (apPack) {
-        if ((!apPack->GetIsCreated() || apPack->PackData.cPackageType == 1) && !apPack->IsNeverToRun() &&
-            (uint8_t)(apPack->PackData.cPackageType - 0x17) > 1) {
+        if ((!apPack->GetIsCreated() || apPack->PackData.cPackType == 1) && !apPack->IsNeverToRun() &&
+            (uint8_t)(apPack->PackData.cPackType - 0x17) > 1) {
             ExtraPackage* pExtra = static_cast<ExtraPackage*>(ExtraDataList_GetExtraData(this, kExtraData_Package));
             if (pExtra) {
-                pExtra->pPackage = apPack;
-                pExtra->iIndex = aiIndex;
+                pExtra->pPack = apPack;
+                pExtra->iindex = aiIndex;
                 pExtra->hTarget = ahRef;
-                pExtra->bComplete = abcomplete;
+                pExtra->bActionComplete = abcomplete;
                 pExtra->bActivated = abactivated;
                 pExtra->bDoneOnce = abDoneOnce;
             } else {

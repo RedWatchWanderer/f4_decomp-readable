@@ -171,16 +171,16 @@ public:
     virtual ~BSNavmesh();
     virtual uint32_t QNavmeshID() const;
 
-    void IncRef() { _InterlockedIncrement(&refCount); }
+    void IncRef() { _InterlockedIncrement(&uiRefCount); }
     void DecRef()
     {
-        if (_InterlockedDecrement(&refCount) == 0) {
+        if (_InterlockedDecrement(&uiRefCount) == 0) {
             delete this;
         }
     }
     const BSNavmeshTriangle* GetTriangle(uint16_t index) const { return (const BSNavmeshTriangle*)Triangles.data + index; }
 
-    long refCount;                         // +0x08
+    long uiRefCount;                         // +0x08
     BSNavmeshArray<NiPoint3> Vertices;     // +0x10
     BSNavmeshArray<BSNavmeshTriangle> Triangles;   // +0x28
 };
@@ -471,38 +471,38 @@ template <class Data, class Link> struct DefaultConstructNodeHelper {
   explicit DefaultConstructNodeHelper(Heap &arHeap) : rHeap(arHeap) {}
   AStarNode<Data, Link> *Create() const { return rHeap.AllocateNode(); }
 };
-struct NodeIndex;
+struct BSTBTreePolicy;
 // The insertion passes the map policy and the addresses of both stack slots.
-extern bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchClosePoint_2(NodeIndex *self, const unsigned __int64 &arKey,
+extern bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchClosePoint_2(BSTBTreePolicy *self, const unsigned __int64 &arKey,
                           Node *const &arValue);
-struct NodeIndex {
+struct BSTBTreePolicy {
   struct Entry {
-    unsigned __int64 key;
-    Node *value;
+    unsigned __int64 First;
+    Node *Second;
   };
   struct Page {
-    Entry entries[84];
-    Page *children[85];
-    unsigned count;
+    Entry Entries[84];
+    Page *pNodes[85];
+    unsigned uiUsedEntries;
   };
   unsigned uiActiveEntry, uiAllocatedSize;
-  Page *root, *pAvailNodes;
+  Page *pRoot, *pAvailNodes;
   bool Find(unsigned __int64 k, Node *&out) const {
-    for (Page *page = root; page;) {
-      const unsigned count = page->count;
+    for (Page *page = pRoot; page;) {
+      const unsigned count = page->uiUsedEntries;
       unsigned low = 0, high = count;
       while (low < high) {
         unsigned mid = (low + high) / 2;
-        if (k <= page->entries[mid].key)
+        if (k <= page->Entries[mid].First)
           high = mid;
         else
           low = mid + 1;
       }
-      if (high < count && page->entries[high].key == k) {
-        out = page->entries[high].value;
+      if (high < count && page->Entries[high].First == k) {
+        out = page->Entries[high].Second;
         return true;
       }
-      page = page->children[high];
+      page = page->pNodes[high];
     }
     return false;
   }
@@ -515,7 +515,7 @@ protected:
   AStarNodeHeap<Data, Link, 512> NodeHeap;
   struct NodeMap {
     char traits[8];
-    NodeIndex policy;
+    BSTBTreePolicy policy;
   } AStarNodeMap;
   char searchData[0x168 - 0x68];
   enum NodeResult { Created, Improved, Unchanged };
@@ -523,7 +523,7 @@ protected:
   __forceinline NodeResult
   GetOrCreateAStarNode(unsigned __int64 key, float cost, const Helper &arHelper,
                        Node *&pnode) {
-    NodeIndex &index = AStarNodeMap.policy;
+    BSTBTreePolicy &index = AStarNodeMap.policy;
     if (index.Find(key, pnode)) {
       if (cost >= pnode->fCost)
         return Unchanged;

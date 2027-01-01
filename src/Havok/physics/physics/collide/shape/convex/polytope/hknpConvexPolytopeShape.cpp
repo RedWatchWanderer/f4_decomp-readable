@@ -186,23 +186,23 @@ hknpConvexPolytopeShape::hknpConvexPolytopeShape(hkFinishLoadedObjectFlag flag) 
 struct Layout
 {
     uint8_t unk00[0x30];
-    uint16_t unk30;
-    uint16_t unk32;
+    uint16_t m_vertices_m_size;
+    uint16_t m_vertices_m_offset;
     uint8_t unk34[0xc];
-    uint16_t unk40;
-    uint16_t unk42;
-    uint16_t unk44;
-    uint16_t unk46;
-    uint16_t unk48;
-    uint16_t unk4a;
+    uint16_t m_planes_m_size;
+    uint16_t m_planes_m_offset;
+    uint16_t m_faces_m_size;
+    uint16_t m_faces_m_offset;
+    uint16_t m_indices_m_size;
+    uint16_t m_indices_m_offset;
 };
 
 uint32_t hknpConvexPolytopeShape_calcSize(Layout* layout)
 {
-    int32_t a = ((int32_t)layout->unk30 + 3) * 16 + layout->unk32;
-    int32_t b = ((int32_t)layout->unk40 + 4) * 16 + layout->unk42;
-    int32_t c = layout->unk46 + ((int32_t)layout->unk44 + 0x11) * 4;
-    int32_t d = (int32_t)layout->unk48 + 0x48 + layout->unk4a;
+    int32_t a = ((int32_t)layout->m_vertices_m_size + 3) * 16 + layout->m_vertices_m_offset;
+    int32_t b = ((int32_t)layout->m_planes_m_size + 4) * 16 + layout->m_planes_m_offset;
+    int32_t c = layout->m_faces_m_offset + ((int32_t)layout->m_faces_m_size + 0x11) * 4;
+    int32_t d = (int32_t)layout->m_indices_m_size + 0x48 + layout->m_indices_m_offset;
 
     int32_t result = 0x50;
     if (a > b) b = a;
@@ -516,7 +516,7 @@ class hknpConvexPolytopeShape : public PolytopeBase
 {
 public:
     uint8_t unknown008[0x3c];
-    uint16_t faceCount;
+    uint16_t m_faces_m_size;
 
     float calcMinAngleBetweenFaces() const;
 };
@@ -524,7 +524,7 @@ public:
 float hknpConvexPolytopeShape::calcMinAngleBetweenFaces() const
 {
     int minAngle = 0xff;
-    int faceTotal = faceCount;
+    int faceTotal = m_faces_m_size;
     int faceIndex = 0;
 
     for (; faceIndex < faceTotal; ++faceIndex)

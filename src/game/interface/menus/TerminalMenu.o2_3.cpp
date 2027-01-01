@@ -53,9 +53,9 @@ using Scaleform::GFx::Value;
 
 class BSFixedString {
 public:
-  const char *pString;
+  const char *pData;
   BSFixedString(const char *) throw();
-  bool operator==(const BSFixedString &arRHS) const throw() { return pString == arRHS.pString; }
+  bool operator==(const BSFixedString &arRHS) const throw() { return pData == arRHS.pData; }
 };
 
 namespace InterfaceStrings {
@@ -109,13 +109,13 @@ class TerminalMenu {
 public:
   enum Mode { MODE_0, TMM_HACK, TMM_LOGIN, TMM_LIST, TMM_TEXT, TMM_IMAGE, MODE_6, TMM_WAITING_FOR_PAPYRUS };
   char base[0x20];
-  Value menuObj;
+  Value MenuObj;
   char pad40[0x1d0 - 0x40];
-  PointerArray stack;
+  PointerArray HistoryA;
   char pad1e8[0x240 - 0x1d0 - sizeof(PointerArray)];
   int eMode;
   char pad244[0x261 - 0x240 - sizeof(int)];
-  bool bActive;
+  bool CancelPressRegistered;
 
   bool OnButtonEventRelease(const BSFixedString &arUserEvent);
   void UpdateBackButtonText() throw();
@@ -136,18 +136,18 @@ bool TerminalMenu::OnButtonEventRelease(const BSFixedString &arEventName) {
       bhandled = true;
     }
   } else if (arEventName == QCancel()) {
-    if (bActive) {
+    if (CancelPressRegistered) {
       if (eMode == TMM_TEXT) {
-        menuObj.Invoke("FinishAnimatingText", 0, 0, 0);
+        MenuObj.Invoke("FinishAnimatingText", 0, 0, 0);
         SetMode(TMM_LIST);
         bhandled = true;
-      } else if (stack.size == 0) {
+      } else if (HistoryA.size == 0) {
         UIMessageQueue *pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         pQueue->AddMessage(InterfaceStrings::QTerminalMenu(), UI_MESSAGE_HIDE);
         bhandled = true;
       } else if (eMode == TMM_LIST) {
-        TerminalMenuUtils_pTerminalObj = stack.back();
-        --stack.size;
+        TerminalMenuUtils_pTerminalObj = HistoryA.back();
+        --HistoryA.size;
         UpdateBackButtonText();
         PopulateList();
         bhandled = true;
@@ -157,7 +157,7 @@ bool TerminalMenu::OnButtonEventRelease(const BSFixedString &arEventName) {
     if (arEventName == UserEvents::QAccept() || arEventName == UserEvents::QActivate()) {
       if (eMode == TMM_HACK) {
         if (IsTextAnimating()) {
-          menuObj.Invoke("FinishAnimatingText", 0, 0, 0);
+          MenuObj.Invoke("FinishAnimatingText", 0, 0, 0);
           bhandled = true;
         } else if (eMode == TMM_HACK) {
           if ((HackingGame_ucFlags & 1) && !(HackingGame_ucFlags & 4)) {
@@ -168,11 +168,11 @@ bool TerminalMenu::OnButtonEventRelease(const BSFixedString &arEventName) {
         }
       } else if (eMode == TMM_LOGIN || eMode == TMM_TEXT) {
         Value isDone;
-        menuObj.Invoke("IsDisplayTextDone", &isDone, 0, 0);
+        MenuObj.Invoke("IsDisplayTextDone", &isDone, 0, 0);
         if (isDone.GetBool())
           SetMode(TMM_LIST);
         else
-          menuObj.Invoke("DisplayTextNextPage", 0, 0, 0);
+          MenuObj.Invoke("DisplayTextNextPage", 0, 0, 0);
         bhandled = true;
       } else if (eMode == TMM_IMAGE) {
         SetMode(TMM_LIST);

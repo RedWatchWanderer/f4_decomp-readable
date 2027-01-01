@@ -8,14 +8,14 @@ extern float AITimer_fTimer;   // the present time
 class CombatBehaviorContextChargingMovement
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
+    uint64_t spAimController, spTargetLocation, unk10, spChargeTargetLocation, unk20, spPriorityTarget, unk30, unk38;
     float AllowChargeRoar_fTimeStamp;
-    float disengageAllowedTime;   // 0x44
+    float AllowDisengage;   // 0x44
     void DelayDisengage();
 };
 
 // src: reasoned name (starts the wait given by the setting fCombatChargingAllowDisengageDelay)
 void CombatBehaviorContextChargingMovement::DelayDisengage()
 {
-    disengageAllowedTime = fCombatChargingAllowDisengageDelay.Float() + AITimer_fTimer;
+    AllowDisengage = fCombatChargingAllowDisengageDelay.Float() + AITimer_fTimer;
 }

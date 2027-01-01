@@ -56,10 +56,10 @@ namespace ns_BGSScenePhase_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -69,10 +69,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BGSScenePhase_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -170,7 +170,7 @@ public:
     // src: PC_PDB_2019 0x14072aa30
     void Load(TESFile* apFile);
 
-    TESConditionItem* head;  // 00  src: reasoned name
+    TESConditionItem* pHead;  // 00  src: reasoned name
 };
 
 // src: PC_PDB_2019 (struct name)
@@ -178,8 +178,8 @@ struct SCENE_QUESTSTAGEDATA {
     // src: PC_PDB_2019 0x14058a540
     SCENE_QUESTSTAGEDATA();
 
-    uint16_t startStage;     // 00  src: reasoned name
-    uint16_t completeStage;  // 02  src: reasoned name
+    uint16_t usBeginStageID;     // 00  src: reasoned name
+    uint16_t usEndStageID;  // 02  src: reasoned name
 };
 
 // src: PC_PDB_2019 (class name)
@@ -190,9 +190,9 @@ public:
     // src: PC_PDB_2019 0x14059f280
     void SetQuestStages(uint16_t aStartStage, uint16_t aCompleteStage);
 
-    TESCondition startConditions;     // 00  src: reasoned name
-    TESCondition completeConditions;  // 08  src: reasoned name
-    uint16_t flags;                   // 10  src: reasoned name
+    TESCondition StartConditions;     // 00  src: reasoned name
+    TESCondition CompletionConditions;  // 08  src: reasoned name
+    uint16_t iPhaseFlags;                   // 10  src: reasoned name
 };
 
 // src: PC_PDB_2019 0x14059edc0
@@ -212,18 +212,18 @@ bool BGSScenePhase::Load(TESFile* apFile)
             break;
         case CIDA_ID:
             if (iconditions) {
-                completeConditions.Load(apFile);
+                CompletionConditions.Load(apFile);
             } else {
-                startConditions.Load(apFile);
+                StartConditions.Load(apFile);
             }
             break;
         case FNAM_ID:
-            apFile->GetChunkData(&flags, 2);
+            apFile->GetChunkData(&iPhaseFlags, 2);
             break;
         case SCQS_ID: {
             SCENE_QUESTSTAGEDATA kdata;
             apFile->GetChunkData(&kdata, 4);
-            SetQuestStages(kdata.startStage, kdata.completeStage);
+            SetQuestStages(kdata.usBeginStageID, kdata.usEndStageID);
             break;
         }
         case kNextChunk:
@@ -243,50 +243,50 @@ struct Owner;
 struct Link {
     void TESCondition_InitItem(Owner* owner);
 
-    void* target;
+    void* pHead;
 };
 
 struct Owner {
     uint8_t unk00[0x30];
-    struct Registration** registrations;
+    struct Registration** PhasesA_pBuffer;
     uint64_t capacity;
-    uint32_t count;
+    uint32_t PhasesA_iSize;
     uint8_t unk44[0xb0 - 0x44];
-    void* active;
+    void* pTemplateScene;
 };
 
 struct Registration {
     __forceinline bool IsPersistent() const {
-        return (flags & 1) != 0;
+        return (iPhaseFlags & 1) != 0;
     }
     __forceinline bool IsRegistered() const {
-        return ((flags >> 2) & 1) != 0;
+        return ((iPhaseFlags >> 2) & 1) != 0;
     }
 
     void BGSScenePhase_InitItem(Owner* owner);
 
-    Link first;
-    Link second;
-    uint16_t flags;
+    Link StartConditions;
+    Link CompletionConditions;
+    uint16_t iPhaseFlags;
 };
 
 // Detaches the registration from owner.
 void Registration::BGSScenePhase_InitItem(Owner* owner) {
-    first.TESCondition_InitItem(owner);
-    second.TESCondition_InitItem(owner);
-    if (!IsPersistent() || owner->active) {
+    StartConditions.TESCondition_InitItem(owner);
+    CompletionConditions.TESCondition_InitItem(owner);
+    if (!IsPersistent() || owner->pTemplateScene) {
         if (IsRegistered()) {
-            uint32_t count = owner->count;
+            uint32_t count = owner->PhasesA_iSize;
             int32_t index = -1;
             for (uint32_t i = 0; i < count; ++i) {
                 if (index != -1) {
                     break;
                 }
-                if (owner->registrations[i] == this) {
+                if (owner->PhasesA_pBuffer[i] == this) {
                     index = i;
                 }
             }
-            flags &= 0xfffb;
+            iPhaseFlags &= 0xfffb;
         }
     }
 }
@@ -599,8 +599,8 @@ struct SCENE_QUESTSTAGEDATA
 {
     SCENE_QUESTSTAGEDATA();
 
-    uint16_t usBeginStage;      // 00
-    uint16_t usEndStage;        // 02
+    uint16_t usBeginStageID;      // 00
+    uint16_t usEndStageID;        // 02
 };
 
 typedef BSTScatterTableTraits<const BGSScenePhase*, SCENE_QUESTSTAGEDATA, BSTScatterTableDefaultKVStorage,
@@ -627,8 +627,8 @@ void BGSScenePhase::SetQuestStages(uint16_t ausBeginStage, uint16_t ausEndStage)
         AllQuestStageDataMap_at_8_BGSScenePhase.Remove(this);
     } else {
         SCENE_QUESTSTAGEDATA kstageData;
-        kstageData.usBeginStage = ausBeginStage;
-        kstageData.usEndStage = ausEndStage;
+        kstageData.usBeginStageID = ausBeginStage;
+        kstageData.usEndStageID = ausEndStage;
         AllQuestStageDataMap_at_8_BGSScenePhase.SetAt(this, kstageData);
     }
 }
@@ -755,8 +755,8 @@ struct Member14_Object
 struct BGSScenePhase
 {
 	char pad00[0x12];
-	Member12_Object k12;
-	Member13_Object k13;
+	Member12_Object bActive;
+	Member13_Object bScriptEndRun;
 	Member14_Object k14;
     void LoadGame(unsigned __int64 auiArg1);
 };
@@ -766,8 +766,8 @@ void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, uns
 void BGSScenePhase::LoadGame(unsigned __int64 apLoadGameBuffer)
 {
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &k14, 1, 1);
-	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &k13, 1, 1);
-	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &k12, 1, 1);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bScriptEndRun, 1, 1);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bActive, 1, 1);
 }
 }   // namespace ns_BGSScenePhase_LoadGame
 
@@ -776,44 +776,44 @@ extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
 struct Src {
     uint8_t unk00[0x12];
-    uint8_t unk12;
-    uint8_t unk13;
-    uint8_t unk14;
+    uint8_t bActive;
+    uint8_t bScriptEndRun;
+    uint8_t bRunEnd;
 };
 
 struct Dst {
     uint8_t unk00[8];
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
 extern "C" void BGSScenePhase_SaveGame(Src* src, Dst* apSaveGameBuffer)
 {
-    uint32_t idx = apSaveGameBuffer->size;
-    uint8_t b0 = src->unk14;
+    uint32_t idx = apSaveGameBuffer->iBufferPosition;
+    uint8_t b0 = src->bRunEnd;
     ++idx;
-    if (idx > apSaveGameBuffer->capacity) {
+    if (idx > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    apSaveGameBuffer->data[apSaveGameBuffer->size] = b0;
-    apSaveGameBuffer->size = idx;
+    apSaveGameBuffer->Buffer[apSaveGameBuffer->iBufferPosition] = b0;
+    apSaveGameBuffer->iBufferPosition = idx;
 
-    uint8_t b1 = src->unk13;
+    uint8_t b1 = src->bScriptEndRun;
     ++idx;
-    if (idx > apSaveGameBuffer->capacity) {
+    if (idx > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    apSaveGameBuffer->data[apSaveGameBuffer->size] = b1;
-    apSaveGameBuffer->size = idx;
+    apSaveGameBuffer->Buffer[apSaveGameBuffer->iBufferPosition] = b1;
+    apSaveGameBuffer->iBufferPosition = idx;
 
-    uint8_t b2 = src->unk12;
+    uint8_t b2 = src->bActive;
     ++idx;
-    if (idx > apSaveGameBuffer->capacity) {
+    if (idx > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    apSaveGameBuffer->data[apSaveGameBuffer->size] = b2;
-    apSaveGameBuffer->size = idx;
+    apSaveGameBuffer->Buffer[apSaveGameBuffer->iBufferPosition] = b2;
+    apSaveGameBuffer->iBufferPosition = idx;
 }
 
 // @f4 0x14059f880  shared/tesforms/character/BGSScenePhase.cpp:432
@@ -913,10 +913,10 @@ namespace ns_BGSScenePhase_lambda_35707c0f_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -926,10 +926,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BGSScenePhase_lambda_35707c0f_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -1067,36 +1067,36 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
 
 // @f4 0x14059fc70  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BGSScenePhase {
-struct Entry {
-    uint64_t key;
-    uint32_t value;
+struct BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA {
+    uint64_t Key;
+    uint32_t Value;
     uint32_t pad;
-    Entry* next;
+    BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* pNext;
 };
-struct Table {
+struct BSTScatterTableKernel {
     uint32_t pad0;
-    uint32_t cap;
+    uint32_t uiSize;
     void* pad8;
-    Entry* sentinel;
+    BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* pTerminator;
 };
-bool BSTScatterTableKernel_GetAt_BGSScenePhase(Table* t, Entry* apTable, uint32_t auiHashValue, uint64_t* aKey, uint32_t* aValue) {
-    Entry* found = 0;
+bool BSTScatterTableKernel_GetAt_BGSScenePhase(BSTScatterTableKernel* t, BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* apTable, uint32_t auiHashValue, uint64_t* aKey, uint32_t* aValue) {
+    BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* found = 0;
     if (apTable) {
-        Entry* e = &apTable[auiHashValue & (t->cap - 1)];
-        if (e && e->next) {
+        BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* e = &apTable[auiHashValue & (t->uiSize - 1)];
+        if (e && e->pNext) {
             uint64_t k = *aKey;
             do {
-                if (e->key == k) {
+                if (e->Key == k) {
                     found = e;
                     break;
                 }
-                e = e->next;
-            } while (e && e != t->sentinel);
+                e = e->pNext;
+            } while (e && e != t->pTerminator);
         }
     }
     bool ok = (found != 0);
     if (ok) {
-        *aValue = found->value;
+        *aValue = found->Value;
     }
     return ok;
 }
@@ -1144,75 +1144,75 @@ void BSTScatterTableBase_KillTable_BGSScenePhase(PoolOwner* owner, void (*aFunct
 
 // @f4 0x14059fda0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_NoOpPreviousValueFunctor {
-struct HashEntry
+struct BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA
 {
-    uint64_t key;
-    uint32_t value;
-    HashEntry* next;
+    uint64_t Key;
+    uint32_t Value;
+    BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* pTerminator;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSScenePhase(HashTable* table, HashEntry* entries);
+extern BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* BSTScatterTableKernel_GetNewEntry_BGSScenePhase(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-inline void Construct(HashEntry* entry, const uint64_t* key, const uint32_t* value, HashEntry* next)
+inline void Construct(BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* entry, const uint64_t* key, const uint32_t* value, BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* next)
 {
-    entry->key = *key;
-    entry->value = *value;
-    entry->next = next;
+    entry->Key = *key;
+    entry->Value = *value;
+    entry->pNext = next;
 }
 
-inline HashEntry* Find(HashTable* table, HashEntry* start, const uint64_t* key)
+inline BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* start, const uint64_t* key)
 {
-    HashEntry* entry = start;
+    BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* entry = start;
     do {
-        if (entry->key == *key) {
+        if (entry->Key == *key) {
             return entry;
         }
-        entry = entry->next;
-    } while (entry != table->chainEnd);
+        entry = entry->pNext;
+    } while (entry != table->pTerminator);
     return 0;
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
+bool BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            Construct(phead, aKey, aValue, table->chainEnd);
-            --table->freeCount;
+        BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+        if (!phead->pNext) {
+            Construct(phead, aKey, aValue, table->pTerminator);
+            --table->uiFree;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, phead, aKey);
+            BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* found = Find(table, phead, aKey);
             if (found) {
-                found->value = *aValue;
+                found->Value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSScenePhase(table, entries);
+                BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* pentry = BSTScatterTableKernel_GetNewEntry_BGSScenePhase(table, entries);
                 if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-                    HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
+                    BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == home) {
-                        Construct(pentry, aKey, aValue, phead->next);
-                        phead->next = pentry;
+                        Construct(pentry, aKey, aValue, phead->pNext);
+                        phead->pNext = pentry;
                     } else {
-                        while (home->next != phead) {
-                            home = home->next;
+                        while (home->pNext != phead) {
+                            home = home->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->next = pentry;
-                        Construct(phead, aKey, aValue, table->chainEnd);
+                        home->pNext = pentry;
+                        Construct(phead, aKey, aValue, table->pTerminator);
                     }
                     inserted = true;
                 }
@@ -1248,15 +1248,15 @@ extern "C" void REFREventCallbacks_IEventCallbackFactory_RegisterFactory(void* s
 
 struct Cls {
     void* vtable;
-    char name[0x50];
-    void* unk58;
+    char pType[0x50];
+    void* pNext;
 };
 
 extern "C" Cls* REFREventCallbacks_ConcreteEventCallbackFactory_ctor_ScenePhaseResultsCallBack(Cls* self, const char* apType)
 {
-    self->unk58 = nullptr;
+    self->pNext = nullptr;
     self->vtable = &REFREventCallbacks_ConcreteEventCallbackFactory_vftable_ScenePhaseResultsCallBack;
-    strncpy_s(self->name, 0x50, apType, 0x4F);
+    strncpy_s(self->pType, 0x50, apType, 0x4F);
     REFREventCallbacks_IEventCallbackFactory_RegisterFactory(self);
     return self;
 }
@@ -1336,10 +1336,10 @@ extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 struct Obj {
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t unk08;
+    uint32_t uiRefCount;
     uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
+    uint32_t uiSceneFormID;
+    uint32_t uiPhaseID;
 };
 
 struct Res {
@@ -1354,8 +1354,8 @@ struct Res {
 
 extern "C" void ScenePhaseResultsCallBack_operator_call(Obj* self)
 {
-    uint32_t index = self->unk14;
-    Res* res = static_cast<Res*>(TESForm_GetFormByNumericID(self->unk10));
+    uint32_t index = self->uiPhaseID;
+    Res* res = static_cast<Res*>(TESForm_GetFormByNumericID(self->uiSceneFormID));
     if (res != nullptr && (res->flags & 1) != 0 && res->count > index) {
         void** items = static_cast<void**>(res->unk30);
         uint8_t* item = static_cast<uint8_t*>(items[index]);
@@ -1487,20 +1487,20 @@ template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer(T* apObject = 0) : pObject(apObject) { if (pObject) RefManager::Acquire(pObject); }
-    ~BSTSmartPointer() { if (pObject) RefManager::Release(pObject); }
+    BSTSmartPointer(T* apObject = 0) : pPtr(apObject) { if (pPtr) RefManager::Acquire(pPtr); }
+    ~BSTSmartPointer() { if (pPtr) RefManager::Release(pPtr); }
     BSTSmartPointer& operator=(T* apObject)
     {
         BSTSmartPointer kTemp(apObject);
-        if (pObject != kTemp.pObject)
+        if (pPtr != kTemp.pPtr)
         {
-            T* pOld = pObject;
-            pObject = kTemp.pObject;
-            kTemp.pObject = pOld;
+            T* pOld = pPtr;
+            pPtr = kTemp.pPtr;
+            kTemp.pPtr = pOld;
         }
         return *this;
     }
-    T* pObject;
+    T* pPtr;
 };
 
 class BSIntrusiveRefCounted
@@ -1586,24 +1586,24 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSScenePhase(void*, void* apBlock)
 // @f4 0x1405a05c0  bscore/BSTScatterTable.h:301
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
-    uint64_t key;          // 00
+    uint64_t Key;          // 00
     uint64_t value;        // 08
-    ScatterEntry24* next;  // 10  NULL = free slot; the table's sentinel ends a chain
+    ScatterEntry24* pNext;  // 10  NULL = free slot; the table's sentinel ends a chain
 };
 
 // Header of the table (only the members these functions touch).
 struct ScatterTable24 {
     uint32_t pad00;            // 00
-    uint32_t capacity;         // 04  power of two
-    uint32_t freeCount;        // 08
-    uint32_t freeIndex;        // 0C  where the search for a free slot resumes
-    ScatterEntry24* sentinel;  // 10  end-of-chain marker
+    uint32_t uiSize;         // 04  power of two
+    uint32_t uiFree;        // 08
+    uint32_t uiLastFree;        // 0C  where the search for a free slot resumes
+    ScatterEntry24* pTerminator;  // 10  end-of-chain marker
 };
 
 // The slot a hash maps to.
 inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entries, uint32_t hash)
 {
-    return &entries[hash & (table->capacity - 1)];
+    return &entries[hash & (table->uiSize - 1)];
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
@@ -1612,14 +1612,14 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_BGSScenePhase_2(ScatterTable24* tabl
     ScatterEntry24* result = NULL;
     if (entries) {
         ScatterEntry24* entry = SlotFor(table, entries, hash);
-        if (entry && entry->next) {
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == *key) {
+                if (entry->Key == *key) {
                     result = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != table->sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != table->pTerminator);
         }
     }
     return result;
@@ -1660,46 +1660,46 @@ bool BSTScatterTableBase_GetAtImpl_BGSScenePhase(uint8_t* self, const uint64_t* 
 namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_ScenePhaseResultsCallBack {
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    unsigned char pType[0x50];
 };
 
 void* REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_ScenePhaseResultsCallBack(UnkObject* self) {
-    return &self->unk08;
+    return self->pType;
 }
 }   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_ScenePhaseResultsCallBack
 
 // @f4 0x1405a06d0  bscore/BSTScatterTable.h:236
 struct ScatterSlot {
-    void* key;
+    void* Key;
     void* value;
-    void* link;
+    void* pNext;
 };
 
 struct ScatterState {
     uint32_t reserved;
-    uint32_t capacity;
-    uint32_t count;
-    uint32_t hint;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
 };
 
 // src: reasoned name; masked probe of scatter-table slots beside BSTScatterTable::Grow at 0x1405a0900.
 ScatterSlot* FindFreeScatterSlot(ScatterState* state, ScatterSlot* apTable) {
     ScatterSlot* result = nullptr;
-    if (state->count == 0) {
+    if (state->uiFree == 0) {
         return result;
     }
-    uint32_t mask = state->capacity - 1;
-    size_t hint = state->hint;
+    uint32_t mask = state->uiSize - 1;
+    size_t hint = state->uiLastFree;
     do {
         uint32_t index = uint32_t(hint - 1) & mask;
         hint = index;
         ScatterSlot* pentry = &apTable[index];
-        state->hint = uint32_t(hint);
-        if (pentry->link == nullptr) {
+        state->uiLastFree = uint32_t(hint);
+        if (pentry->pNext == nullptr) {
             result = pentry;
         }
     } while (result == nullptr);
-    --state->count;
+    --state->uiFree;
     return result;
 }
 
@@ -1716,10 +1716,10 @@ struct ObjectWithPointer58 {
   void *unk40;
   void *unk48;
   void *unk50;
-  void *pointer58;
+  void *pNext;
 };
 
-void *REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_ScenePhaseResultsCallBack(ObjectWithPointer58 *object) { return object->pointer58; }
+void *REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_ScenePhaseResultsCallBack(ObjectWithPointer58 *object) { return object->pNext; }
 
 // @f4 0x1405a0740  shared/tesforms/character/BGSScenePhase.cpp:63
 namespace ns_ScenePhaseResultsCallBack_GetType {
@@ -1795,12 +1795,12 @@ void BSTScatterTableKernel_NoOpFunctor_BGSScenePhase()
 namespace ns_BGSScenePhase_QCompletionConditions {
 struct BGSScenePhase {
     uint64_t StartConditions;
-    uint8_t unk08;
+    void* CompletionConditions;
     void* QCompletionConditions();
 };
 
 void* BGSScenePhase::QCompletionConditions() {
-    return &unk08;
+    return &CompletionConditions;
 }
 }   // namespace ns_BGSScenePhase_QCompletionConditions
 
@@ -1828,24 +1828,24 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSScenePhase()
 // @f4 0x1405a08e0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSScenePhase {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    unsigned char Value[0x4];
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_BGSScenePhase(UnkObject* self) {
-    return &self->unk08;
+    return self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSScenePhase
 
 // @f4 0x1405a08f0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BGSScenePhase {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    unsigned char Value[0x4];
 };
 
 void* BSTScatterTableEntry_QValue_BGSScenePhase(UnkObject* self) {
-    return &self->unk08;
+    return self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BGSScenePhase
 
@@ -1887,7 +1887,7 @@ struct BSTScatterTable {
     struct Entry {
         Key key;
         Value value;
-        Entry* next;
+        Entry* pNext;
     };
 
     uint32_t tableFlags;
@@ -1933,7 +1933,7 @@ void BSTScatterTable<uint64_t, uint64_t, ActorCombatTargetMapTag>::Grow() {
     if (newEntries) {
         Entry* cur = newEntries;
         for (uint32_t count = newCapacity; count != 0; --count) {
-            cur->next = nullptr;
+            cur->pNext = nullptr;
             ++cur;
         }
     }
@@ -1943,7 +1943,7 @@ void BSTScatterTable<uint64_t, uint64_t, ActorCombatTargetMapTag>::Grow() {
         uint32_t uioldsize = oldCapacity;
         while (uioldsize != 0) {
             --uioldsize;
-            if (pentry->next != nullptr) {
+            if (pentry->pNext != nullptr) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
                 BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
@@ -2045,12 +2045,12 @@ public:
     template <class T>
     int32_t WriteValue(const T& a_value)
     {
-        if (UseStreamBuffer && buffer) {
+        if (UseStreamBuffer && upStreamBuffer) {
             int32_t result = BSStorage_PrepareStreamBuffer(sizeof(T));
             if (result != 0) {
                 return result;
             }
-            StreamBuffer* buf = buffer;
+            StreamBuffer* buf = upStreamBuffer;
             *reinterpret_cast<T*>(buf->pHead) = a_value;
             buf->pHead += sizeof(T);
             return 0;
@@ -2059,7 +2059,7 @@ public:
     }
 
     uint64_t                 unk08;   // 08
-    StreamBuffer* buffer;  // 10
+    StreamBuffer* upStreamBuffer;  // 10
     bool                     UseStreamBuffer;  // 18
 };
 
@@ -2173,15 +2173,15 @@ struct Owner58
 	void*      field40;
 	void*      field48;
 	void*      field50;
-	Handler58* current;
+	Handler58* pNext;
 };
 
 void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_ScenePhaseResultsCallBack(Owner58* a_this, Handler58* apFactory)
 {
-	if (a_this->current) {
-		apFactory->SetNext(a_this->current);
+	if (a_this->pNext) {
+		apFactory->SetNext(a_this->pNext);
 	}
-	a_this->current = apFactory;
+	a_this->pNext = apFactory;
 }
 
 // @f4 0x1429d5430  bsmain/bspointerhandlemanager.h:615

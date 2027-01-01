@@ -92,11 +92,11 @@ struct Point {
   Point(const Point &p) : x(p.x), y(p.y), z(p.z) {}
 };
 struct NiMatrix3 {
-  __m128 row[3];
+  __m128 m_pEntry[3];
   NiMatrix3(const NiMatrix3 &other) {
-    _mm_store_ps((float *)&row[0], _mm_load_ps((const float *)&other.row[0]));
-    _mm_store_ps((float *)&row[1], _mm_load_ps((const float *)&other.row[1]));
-    _mm_store_ps((float *)&row[2], _mm_load_ps((const float *)&other.row[2]));
+    _mm_store_ps((float *)&m_pEntry[0], _mm_load_ps((const float *)&other.m_pEntry[0]));
+    _mm_store_ps((float *)&m_pEntry[1], _mm_load_ps((const float *)&other.m_pEntry[1]));
+    _mm_store_ps((float *)&m_pEntry[2], _mm_load_ps((const float *)&other.m_pEntry[2]));
   }
 };
 struct BSMultiBoundShape;
@@ -124,7 +124,7 @@ struct BSMultiBoundOBB : BSMultiBoundAABB {
 };
 struct Bound {
   char sceneState[0x18];
-  NiPointer<BSMultiBoundShape> shape;
+  NiPointer<BSMultiBoundShape> spShape;
 };
 extern Bound *BSMultiBound_ctor(void *);
 struct ReleaseQueue {
@@ -146,14 +146,14 @@ struct ResourceManager {
 extern ResourceManager *BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(Texture *);
 
-struct TextureRef {
-  Texture *texture;
-  TextureRef() : texture(0) {}
-  void take(TextureRef &other) {
-    Texture *old = texture;
-    if (other.texture != old) {
-      TextureRef transferred;
-      std::swap(transferred.texture, other.texture);
+struct BSResource_RHandleType {
+  Texture *pEntry;
+  BSResource_RHandleType() : pEntry(0) {}
+  void take(BSResource_RHandleType &other) {
+    Texture *old = pEntry;
+    if (other.pEntry != old) {
+      BSResource_RHandleType transferred;
+      std::swap(transferred.pEntry, other.pEntry);
       *this = transferred;
       if (old) {
         ResourceManager *manager = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -166,18 +166,18 @@ struct TextureRef {
 namespace BSDeferredDecal {
 struct BSDFDecal : NiRefObject {
   virtual ~BSDFDecal();
-  TextureRef textures[10];
-  NiPointer<NiRefObject> parent;
-  Bound *bound;
-  NiMatrix3 rotation;
+  BSResource_RHandleType hTextureHandles[10];
+  NiPointer<NiRefObject> spDynamicObject;
+  Bound *pMultibound;
+  NiMatrix3 kProjection;
   Point position;
   __declspec(align(16)) Point dimensions;
-  float falloff, opacity;
-  unsigned short layer;
-  unsigned char flags, mode, age, fade;
+  float fParallaxOcclusionScale, fAlpha;
+  unsigned short uiStencilRef;
+  unsigned char ucSubTex, maxParralaxOcclusionSteps, bMultiplicative, bUseGBufferNormals;
   unsigned short state;
-  unsigned char channel;
-  BSDFDecal(const Point &, const NiMatrix3 &, float, float, float, TextureRef *,
+  unsigned char bParallaxOcclusionShadows;
+  BSDFDecal(const Point &, const NiMatrix3 &, float, float, float, BSResource_RHandleType *,
             unsigned char, unsigned short, NiRefObject *, float, unsigned char,
             unsigned char);
 };
@@ -186,35 +186,35 @@ struct BSDFDecal : NiRefObject {
 // src: PC_PDB_2019 0x14280ddc0
 BSDeferredDecal::BSDFDecal::BSDFDecal(
     const Point &aOrigin, const NiMatrix3 &aProjection, float afWidth, float afHeight, float afDepth,
-    TextureRef *ahTextureHandles, unsigned char aucSubTex, unsigned short auiStencilRef,
+    BSResource_RHandleType *ahTextureHandles, unsigned char aucSubTex, unsigned short auiStencilRef,
     NiRefObject *apDynamicObject, float aParallaxOcclusionScale, unsigned char aParallaxOcclusionShadows,
     unsigned char aMaxParralaxOcclusionSteps)
-    : parent(apDynamicObject), rotation(aProjection), position(aOrigin) {
-  opacity = 1.f;
+    : spDynamicObject(apDynamicObject), kProjection(aProjection), position(aOrigin) {
+  fAlpha = 1.f;
   dimensions.x = afWidth;
   dimensions.y = afHeight;
   dimensions.z = afDepth;
-  falloff = aParallaxOcclusionScale;
-  layer = auiStencilRef;
-  flags = aucSubTex;
-  mode = aMaxParralaxOcclusionSteps;
-  age = 0;
-  fade = 1;
+  fParallaxOcclusionScale = aParallaxOcclusionScale;
+  uiStencilRef = auiStencilRef;
+  ucSubTex = aucSubTex;
+  maxParralaxOcclusionSteps = aMaxParralaxOcclusionSteps;
+  bMultiplicative = 0;
+  bUseGBufferNormals = 1;
   state = 0;
-  channel = aParallaxOcclusionShadows;
+  bParallaxOcclusionShadows = aParallaxOcclusionShadows;
   // Q14: explicit stride offset keeps SIB base/index order [rdi + r15 + 0x10].
   ptrdiff_t decalDelta =
       reinterpret_cast<char *>(this) - reinterpret_cast<char *>(ahTextureHandles);
   for (unsigned i = 0; i < 10; ++i) {
-    TextureRef *srcSlot = ahTextureHandles + i;
-    TextureRef *dstSlot = reinterpret_cast<TextureRef *>(
+    BSResource_RHandleType *srcSlot = ahTextureHandles + i;
+    BSResource_RHandleType *dstSlot = reinterpret_cast<BSResource_RHandleType *>(
         reinterpret_cast<char *>(srcSlot) + decalDelta +
-        offsetof(BSDFDecal, textures));
+        offsetof(BSDFDecal, hTextureHandles));
     dstSlot->take(*srcSlot);
   }
   if (auiStencilRef == 0) {
     void *mem = allocate(sizeof(Bound), 0, false);
-    bound = mem ? BSMultiBound_ctor(mem) : 0;
+    pMultibound = mem ? BSMultiBound_ctor(mem) : 0;
     void *storage = allocate(sizeof(BSMultiBoundOBB), 16, true);
     BSMultiBoundOBB *box =
         storage
@@ -222,11 +222,11 @@ BSDeferredDecal::BSDFDecal::BSDFDecal(
                   BSMultiBoundOBB(position,
                                   Point(dimensions.x * .5f, dimensions.y * .5f,
                                         dimensions.z * .5f),
-                                  rotation)
+                                  kProjection)
             : 0;
-    bound->shape.set(box);
+    pMultibound->spShape.set(box);
   } else
-    bound = 0;
+    pMultibound = 0;
 }
 }   // namespace ns_BSDeferredDecal_BSDFDecal_ctor_float
 
@@ -274,11 +274,11 @@ struct Point {
   Point(const Point &p) : x(p.x), y(p.y), z(p.z) {}
 };
 struct NiMatrix3 {
-  __m128 row[3];
+  __m128 m_pEntry[3];
   NiMatrix3(const NiMatrix3 &other) {
-    _mm_store_ps((float *)&row[0], _mm_load_ps((const float *)&other.row[0]));
-    _mm_store_ps((float *)&row[1], _mm_load_ps((const float *)&other.row[1]));
-    _mm_store_ps((float *)&row[2], _mm_load_ps((const float *)&other.row[2]));
+    _mm_store_ps((float *)&m_pEntry[0], _mm_load_ps((const float *)&other.m_pEntry[0]));
+    _mm_store_ps((float *)&m_pEntry[1], _mm_load_ps((const float *)&other.m_pEntry[1]));
+    _mm_store_ps((float *)&m_pEntry[2], _mm_load_ps((const float *)&other.m_pEntry[2]));
   }
 };
 struct BSMultiBoundShape;
@@ -306,7 +306,7 @@ struct BSMultiBoundOBB : BSMultiBoundAABB {
 };
 struct Bound {
   char sceneState[0x18];
-  NiPointer<BSMultiBoundShape> shape;
+  NiPointer<BSMultiBoundShape> spShape;
 };
 extern Bound *BSMultiBound_ctor(void *);
 struct ReleaseQueue {
@@ -328,14 +328,14 @@ struct ResourceManager {
 extern ResourceManager *BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(Texture *);
 
-struct TextureRef {
-  Texture *texture;
-  TextureRef() : texture(0) {}
-  void take(TextureRef &other) {
-    Texture *old = texture;
-    if (other.texture != old) {
-      TextureRef transferred;
-      std::swap(transferred.texture, other.texture);
+struct BSResource_RHandleType {
+  Texture *pEntry;
+  BSResource_RHandleType() : pEntry(0) {}
+  void take(BSResource_RHandleType &other) {
+    Texture *old = pEntry;
+    if (other.pEntry != old) {
+      BSResource_RHandleType transferred;
+      std::swap(transferred.pEntry, other.pEntry);
       *this = transferred;
       if (old) {
         ResourceManager *manager = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -345,50 +345,50 @@ struct TextureRef {
     }
   }
 };
-struct DecalData {
+struct DECAL_CREATION_DATA {
   char placement[0x68];
-  NiPointer<NiRefObject> parent;
+  NiPointer<NiRefObject> spAVObj;
   char attachment[0x1c];
   Point dimensions;
-  char materialState[8];
-  float falloff;
+  char pParentCell[8];
+  float fParallaxOcclusionScale;
   char surface[0x28];
-  unsigned char flags, blend, channel, modes[3], mode;
+  unsigned char cSubTex, bPermanent, bParallaxOcclusionShadows, modes[3], ucParallaxOcclusionMaxPasses;
   char renderFlags[0xe1 - 0xd3];
-  unsigned char fade;
+  unsigned char bUseGbufferNormal;
 };
 namespace BSDeferredDecal {
 struct BSDFDecal : NiRefObject {
   virtual ~BSDFDecal();
-  TextureRef textures[10];
-  NiPointer<NiRefObject> parent;
-  Bound *bound;
-  NiMatrix3 rotation;
+  BSResource_RHandleType hTextureHandles[10];
+  NiPointer<NiRefObject> spDynamicObject;
+  Bound *pMultibound;
+  NiMatrix3 kProjection;
   Point position;
   __declspec(align(16)) Point dimensions;
-  float falloff, opacity;
-  unsigned short layer;
-  unsigned char flags, mode, age, fade;
+  float fParallaxOcclusionScale, fAlpha;
+  unsigned short uiStencilRef;
+  unsigned char ucSubTex, maxParralaxOcclusionSteps, bMultiplicative, bUseGBufferNormals;
   unsigned short state;
-  unsigned char channel;
-  BSDFDecal(const Point &, const NiMatrix3 &, const DecalData &, TextureRef *,
+  unsigned char bParallaxOcclusionShadows;
+  BSDFDecal(const Point &, const NiMatrix3 &, const DECAL_CREATION_DATA &, BSResource_RHandleType *,
             unsigned short);
 };
 } // namespace BSDeferredDecal
 // Constructs a deferred decal and its bounds from the creation data.
 // src: PC_PDB_2019 0x14280e140
 BSDeferredDecal::BSDFDecal::BSDFDecal(const Point &aOrigin, const NiMatrix3 &aProjection,
-                                     const DecalData &arDecalData, TextureRef *ahTextureHandles,
+                                     const DECAL_CREATION_DATA &arDecalData, BSResource_RHandleType *ahTextureHandles,
                                      unsigned short auiStencilRef)
-    : parent(arDecalData.parent), rotation(aProjection), position(aOrigin),
-      dimensions(arDecalData.dimensions), falloff(arDecalData.falloff), opacity(1.f),
-      layer(auiStencilRef), flags(arDecalData.flags), mode(arDecalData.mode), age(0),
-      fade(arDecalData.fade), state(0), channel(arDecalData.channel) {
+    : spDynamicObject(arDecalData.spAVObj), kProjection(aProjection), position(aOrigin),
+      dimensions(arDecalData.dimensions), fParallaxOcclusionScale(arDecalData.fParallaxOcclusionScale), fAlpha(1.f),
+      uiStencilRef(auiStencilRef), ucSubTex(arDecalData.cSubTex), maxParralaxOcclusionSteps(arDecalData.ucParallaxOcclusionMaxPasses), bMultiplicative(0),
+      bUseGBufferNormals(arDecalData.bUseGbufferNormal), state(0), bParallaxOcclusionShadows(arDecalData.bParallaxOcclusionShadows) {
   for (unsigned i = 0; i < 10; ++i)
-    textures[i].take(ahTextureHandles[i]);
+    hTextureHandles[i].take(ahTextureHandles[i]);
   if (auiStencilRef == 0) {
     void *mem = allocate(sizeof(Bound), 0, false);
-    bound = mem ? BSMultiBound_ctor(mem) : 0;
+    pMultibound = mem ? BSMultiBound_ctor(mem) : 0;
     void *storage = allocate(sizeof(BSMultiBoundOBB), 16, true);
     BSMultiBoundOBB *box =
         storage
@@ -396,11 +396,11 @@ BSDeferredDecal::BSDFDecal::BSDFDecal(const Point &aOrigin, const NiMatrix3 &aPr
                   BSMultiBoundOBB(position,
                                   Point(dimensions.x * .5f, dimensions.y * .5f,
                                         dimensions.z * .5f),
-                                  rotation)
+                                  kProjection)
             : 0;
-    bound->shape.set(box);
+    pMultibound->spShape.set(box);
   } else
-    bound = 0;
+    pMultibound = 0;
 }
 }   // namespace ns_BSDeferredDecal_BSDFDecal_ctor_DECAL_CREATION_DATA
 
@@ -432,7 +432,7 @@ struct TextureEntryQueue
 {
     void* pHead;   // 0x00
     void* pTail;   // 0x08
-    void* pLock;   // 0x10
+    void* ppTail;   // 0x10
 };
 
 void BSResource_EntryQueue_Push_NiTexture(TextureEntryQueue* apQueue, BSResource::EntryBase* apEntry);   // BSResource::EntryQueue<...>::Push
@@ -1266,7 +1266,7 @@ public:
 class BSPortalGraph {
 public:
     unsigned char pad00[0x40];
-    BSTArray<NiPointer<BSMultiBoundRoom>, BSTArrayHeapAllocator> kRooms; // +0x40
+    BSTArray<NiPointer<BSMultiBoundRoom>, BSTArrayHeapAllocator> lMultiBoundRoomList; // +0x40
 };
 
 class NiTexture;
@@ -1287,9 +1287,9 @@ public:
     unsigned char padC0[0x78];
     BSPortalGraph* pPortalGraph;      // +0x138
     unsigned char pad140[0x18];
-    NiTexture* pGoboData;                  // +0x158
+    NiTexture* spGoboTexture;                  // +0x158
     unsigned char pad160[0x12];
-    bool bFlag172;                    // +0x172
+    bool bDynamicLight;                    // +0x172
     unsigned char pad173[0x45];
     BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> kAccumArray; // +0x1b8
 };
@@ -1299,7 +1299,7 @@ void UpdateQueuedLightHelper_AddToAccumArray(ShadowSceneNode* apNode, BSLight* a
 class ShadowSceneNode {
 public:
     unsigned char pad00[0x238];
-    BSPortalGraph* pPortalGraph; // +0x238
+    BSPortalGraph* pBSPortalGraph; // +0x238
 
     void UpdateQueuedLight(BSLight* apLight);
 };
@@ -1309,13 +1309,13 @@ void ShadowSceneNode::UpdateQueuedLight(BSLight* apSSLight)
 {
     MemoryContext context(27);
 
-    if (!apSSLight->IsShadowLight() || (pPortalGraph && pPortalGraph->kRooms.size != 0)) {
+    if (!apSSLight->IsShadowLight() || (pBSPortalGraph && pBSPortalGraph->lMultiBoundRoomList.size != 0)) {
         NiLight* pNiLight = apSSLight->spLight.ptr;
         if ((pNiLight->m_uFlags & 1) != 0 || pNiLight->m_fDimmer < 0.05f) {
             apSSLight->RemoveAllObjects();
         } else {
-            apSSLight->pPortalGraph = pPortalGraph;
-            const bool bUseMainScene = apSSLight->bFlag172 && (this == BSShaderManager_St);
+            apSSLight->pPortalGraph = pBSPortalGraph;
+            const bool bUseMainScene = apSSLight->bDynamicLight && (this == BSShaderManager_St);
 
             if (!apSSLight->IsShadowLight()) {
                 apSSLight->InsertUnusedFence();
@@ -1325,12 +1325,12 @@ void ShadowSceneNode::UpdateQueuedLight(BSLight* apSSLight)
             if (paccumA) {
                 paccumA->Clear(false);
                 UpdateQueuedLightHelper_AddToAccumArray(this, apSSLight, paccumA, bUseMainScene);
-            } else if (pPortalGraph && pPortalGraph->kRooms.size != 0) {
+            } else if (pBSPortalGraph && pBSPortalGraph->lMultiBoundRoomList.size != 0) {
                 NiBound klightbound;
                 NiLight* pLight = apSSLight->spLight.ptr;
                 klightbound.SetCenterAndRadius(pLight->m_kWorldTranslate, pLight->m_fRadius);
 
-                for (auto& spRoom : pPortalGraph->kRooms) {
+                for (auto& spRoom : pBSPortalGraph->lMultiBoundRoomList) {
                     BSMultiBoundRoom* pRoom = spRoom.ptr;
                     if (pRoom) {
                         if (pRoom->CheckBound(klightbound)) {
@@ -1350,7 +1350,7 @@ void ShadowSceneNode::UpdateQueuedLight(BSLight* apSSLight)
         }
     }
 
-    if (apSSLight->pGoboData && !apSSLight->IsShadowLight()) {
+    if (apSSLight->spGoboTexture && !apSSLight->IsShadowLight()) {
         apSSLight->UpdateGoboProjection();
     }
 }
@@ -1723,24 +1723,24 @@ public:
   unsigned char pad10[0x20];
   NiColor kNearColor;     // 0x30
   NiColor kFarColor;      // 0x3c
-  float fNearDistance;     // 0x48
-  float fNearFarDistance;  // 0x4c
-  float fFarNearDistance;  // 0x50
-  float fFarDistance;      // 0x54
+  float fStartDistance;     // 0x48
+  float fEndDistance;  // 0x4c
+  float fStartWaterDistance;  // 0x50
+  float fEndWaterDistance;      // 0x54
   unsigned char pad58[0x18];
   NiColor kAmbient;       // 0x70
-  float fNearScale;        // 0x7c
-  float fFarScale;         // 0x80
+  float fPower;        // 0x7c
+  float fClamp;         // 0x80
   unsigned char pad84[4];
 
   void SetDistances(float afNear, float afNearFar, float afNearScale, float afFarScale, float afFarNear,
                     float afFar) throw() {
-    fNearDistance = afNear;
-    fNearFarDistance = afNearFar;
-    fNearScale = afNearScale;
-    fFarScale = afFarScale;
-    fFarNearDistance = afFarNear;
-    fFarDistance = afFar;
+    fStartDistance = afNear;
+    fEndDistance = afNearFar;
+    fPower = afNearScale;
+    fClamp = afFarScale;
+    fStartWaterDistance = afFarNear;
+    fEndWaterDistance = afFar;
   }
 };
 

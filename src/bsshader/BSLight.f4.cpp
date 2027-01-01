@@ -254,16 +254,16 @@ public:
     void ClearRenderPasses();
 
     uint8_t unk00[0xe0];
-    BSSpinLock lock;          // +0xe0
-    Node* head;     // +0xe8
+    BSSpinLock FadeNodeListLock;          // +0xe0
+    Node* kGeomListFence;     // +0xe8
 };
 
 // src: PC_PDB_2019 0x14285c4d0
 // Clears the render passes of every node in the light's list under the lock, then forgets the list.
 void BSLight::ClearRenderPasses()
 {
-    Node* kiter = head;
-    BSAutoLock<BSSpinLock> guard(lock);
+    Node* kiter = kGeomListFence;
+    BSAutoLock<BSSpinLock> guard(FadeNodeListLock);
     while (kiter) {
         void*& object = kiter->object;
         kiter = kiter->next;
@@ -271,7 +271,7 @@ void BSLight::ClearRenderPasses()
             BSShaderUtil_InvalidateRenderPasses(object);
         }
     }
-    head = 0;
+    kGeomListFence = 0;
 }
 }   // namespace ns_BSLight_ClearRenderPasses
 
@@ -543,7 +543,7 @@ public:
 template<class T>
 class FadeNodeListT : public NiTPointerListBase<NiTPointerAllocator<uint64_t>, T>
 {
-    NiTListItem<T>* initialItem; // inferred from the constructor
+    NiTListItem<T>* pFence; // inferred from the constructor
 };
 
 class BSLight : public NiRefObject

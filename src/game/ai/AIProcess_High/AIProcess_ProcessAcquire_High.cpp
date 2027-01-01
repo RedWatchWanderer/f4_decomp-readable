@@ -110,10 +110,10 @@ static inline void InitiateGetUpPackage(Actor* actor)
 
 class TESObjectLIGH : public TESBoundObject {
 public:
-    bool IsCarryable() const { return (lightFlags & (1u << 1)) != 0; }
+    bool IsCarryable() const { return (data_flags & (1u << 1)) != 0; }
 
     unsigned char pad_0020[0x134];
-    unsigned int lightFlags;
+    unsigned int data_flags;
 };
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -212,8 +212,8 @@ private:
 enum PACKAGE_PROCEDURE_TYPE { kEatProcedure = 5, kExploreAcquireGeneric = 0x18 };
 
 struct PackageSchedule {
-    char month, dayOfWeek, date, hour, minute;
-    int duration;
+    char PSData_eMonth, PSData_eDayOfWeek, PSData_cDate, PSData_cHour, PSData_cMin;
+    int PSData_iDuration;
 };
 
 class TESPackage : public TESForm {
@@ -225,12 +225,12 @@ public:
     static PACKAGE_OBJECT_TYPE GetObjectTypeFromForm(TESForm*);
     virtual bool IsActorAtLocation(Actor* actor, bool useRadius, float radius, bool allowSitSleep);
 
-    uint32_t packageFlags;
-    uint8_t packageType;
+    uint32_t PackData_iPackFlags;
+    uint8_t PackData_cPackType;
     char beforeTarget[0x40 - 0x25];
-    PackageTarget* target;
-    char beforeSchedule[0x50 - 0x48];
-    PackageSchedule schedule;
+    PackageTarget* pPackTarg;
+    char pIdleCollection[0x50 - 0x48];
+    PackageSchedule packSched;
     char beforeProcedureType[0xc0 - 0x5c];
     PACKAGE_PROCEDURE_TYPE procedureType;
 };
@@ -246,19 +246,19 @@ public:
 // src: PC_PDB_2019 (ObjectstoAcquire)
 struct ObjectstoAcquire {
     enum Acquisition { kBuy = 3, kSteal = 4, kPickPocket = 5, kKill = 6 };
-    ObjectRefHandle reference;
-    TESBoundObject* object;
-    int amount;
-    int wantedValue;
-    BSTSmartPointer<const ExtraDataList, BSTSmartPointerIntrusiveRefCount> extra;
-    Acquisition acquisition;
-    bool steal;
-    bool kill;
+    ObjectRefHandle hRef;
+    TESBoundObject* pObject;
+    int iamount;
+    int iWantValue;
+    BSTSmartPointer<const ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtra;
+    Acquisition eType;
+    bool bSteal;
+    bool bKill;
 };
 
-static_assert(offsetof(ObjectstoAcquire, reference) == 0, "acquisition handle");
-static_assert(offsetof(ObjectstoAcquire, object) == 8, "requested object");
-static_assert(offsetof(ObjectstoAcquire, acquisition) == 0x20, "acquisition mode");
+static_assert(offsetof(ObjectstoAcquire, hRef) == 0, "acquisition handle");
+static_assert(offsetof(ObjectstoAcquire, pObject) == 8, "requested object");
+static_assert(offsetof(ObjectstoAcquire, eType) == 0x20, "acquisition mode");
 static_assert(sizeof(ObjectstoAcquire) == 0x28, "acquisition entry");
 typedef BSSimpleList<ObjectstoAcquire*> AcquireList;
 // Equivalent to BSSimpleList<T>::IsEmpty() (checks next link then head item).
@@ -267,7 +267,7 @@ extern "C" void AcquireList_Remove_BSSimpleList_ObjectstoAcquire_Remove(AcquireL
 
 struct MiddleHighProcessData {
     char beforeAcquiredObjectType[0x490];
-    PACKAGE_OBJECT_TYPE acquiredObjectType;
+    PACKAGE_OBJECT_TYPE eUseItem;
 };
 
 static inline bool KeepsEquipment(const ActorPackage* package) { return (package->iModifiedPackageFlag & (1u << 21)) != 0; }
@@ -296,14 +296,14 @@ void AIProcess::ProcessAcquire_High(Actor* apActor)
 
         NiPointer<TESObjectREFR> sptarget;
         ObjectRefHandleManager::GetSmartPointer(this->hTarget, sptarget);
-        PackageTarget* target = pPack->target;
+        PackageTarget* target = pPack->pPackTarg;
         if (!CheckIfHasObject_High(apActor, ainumb)) {
             if (!sptarget || IsDeleted(sptarget) || IsDisabled(sptarget) || !this->pAcquireObject) {
                 SetTargetForPackage(apActor);
                 ObjectRefHandleManager::GetSmartPointer(this->hTarget, sptarget);
             }
 
-            if (pPack->packageType == TESPackage::kPackageMode0 &&
+            if (pPack->PackData_cPackType == TESPackage::kPackageMode0 &&
                 (target->GetTargObjectType() == kWeaponObject ||
                  (target->GetTargObjectType() >= kFirstEquipmentObject && target->GetTargObjectType() <= kLastEquipmentObject))) {
                 ProcessActivate_High(apActor, true);
@@ -321,7 +321,7 @@ void AIProcess::ProcessAcquire_High(Actor* apActor)
                         AddToProcedureIndexRunning(apActor, -1);
                         this->pAcquireObject = this->ObjectList.m_item;
                         AcquireList_Remove_BSSimpleList_ObjectstoAcquire_Remove(&this->ObjectList, this->pAcquireObject, 0, 0);
-                        SetTarget(apActor, this->pAcquireObject->reference);
+                        SetTarget(apActor, this->pAcquireObject->hRef);
                     }
                 }
             } else if (CheckIfHasObject_High(apActor, ainumb)) {
@@ -329,9 +329,9 @@ void AIProcess::ProcessAcquire_High(Actor* apActor)
                     AddToProcedureIndexRunning(apActor, 1);
                     return;
                 }
-                if (!pPack->IsActorAtLocation(apActor, false, -1.0f, false) && pPack->packageType == TESPackage::kPackageMode3) {
+                if (!pPack->IsActorAtLocation(apActor, false, -1.0f, false) && pPack->PackData_cPackType == TESPackage::kPackageMode3) {
                     SetProcedureIndexRunning(0);
-                } else if (pPack->procedureType == kExploreAcquireGeneric && pPack->schedule.duration == 0) {
+                } else if (pPack->procedureType == kExploreAcquireGeneric && pPack->packSched.PSData_iDuration == 0) {
                     AddToProcedureIndexRunning(apActor, 2);
                     return;
                 } else {
@@ -341,16 +341,16 @@ void AIProcess::ProcessAcquire_High(Actor* apActor)
                 if (!sptarget || IsDeleted(sptarget) || IsDisabled(sptarget))
                     SetTargetForPackage(apActor);
 
-                if (pPack->packageType == TESPackage::kPackageMode8 || pPack->packageType == TESPackage::kPackageMode16) {
-                    if (pPack->target && pPack->target->GetTargType() != kReferenceTarget &&
-                        pPack->target->GetTargType() != kLinkedReferenceTarget && !pPack->GetPackageSearchLocation()) {
+                if (pPack->PackData_cPackType == TESPackage::kPackageMode8 || pPack->PackData_cPackType == TESPackage::kPackageMode16) {
+                    if (pPack->pPackTarg && pPack->pPackTarg->GetTargType() != kReferenceTarget &&
+                        pPack->pPackTarg->GetTargType() != kLinkedReferenceTarget && !pPack->GetPackageSearchLocation()) {
                         ClearTarget();
                         AddToProcedureIndexRunning(apActor, 1);
                         goto finished;
                     }
 
                     PACKAGE_OBJECT_TYPE objectType =
-                        sptarget ? TESPackage::GetObjectTypeFromForm(sptarget->data.pObjectReference) : pPack->target->GetTargObjectType();
+                        sptarget ? TESPackage::GetObjectTypeFromForm(sptarget->data.pObjectReference) : pPack->pPackTarg->GetTargObjectType();
                     switch (objectType) {
                     case kActivatorObject:
                     case kBookObject:
@@ -362,7 +362,7 @@ void AIProcess::ProcessAcquire_High(Actor* apActor)
                     case kMiscObject:
                     case kObjectCategory26:
                     case kObjectCategory27:
-                        this->pMiddleHigh->acquiredObjectType = objectType;
+                        this->pMiddleHigh->eUseItem = objectType;
                         AddToProcedureIndexRunning(apActor, 1);
                         goto finished;
                     case kLightObject: {
@@ -371,7 +371,7 @@ void AIProcess::ProcessAcquire_High(Actor* apActor)
                             static_cast<TESObjectLIGH*>(sptarget->data.pObjectReference) : 0;
                         if (plight && !plight->IsCarryable())
                             AddToProcedureIndexRunning(apActor, 1);
-                        this->pMiddleHigh->acquiredObjectType = objectType;
+                        this->pMiddleHigh->eUseItem = objectType;
                         goto finished;
                     }
                     default:
@@ -386,11 +386,11 @@ void AIProcess::ProcessAcquire_High(Actor* apActor)
 
                 if (AsActor(sptarget)) {
                     if (this->pAcquireObject) {
-                        if (this->pAcquireObject->acquisition == ObjectstoAcquire::kPickPocket)
+                        if (this->pAcquireObject->eType == ObjectstoAcquire::kPickPocket)
                             ProcessPickPocket_High(apActor);
-                        else if (this->pAcquireObject->acquisition == ObjectstoAcquire::kKill)
+                        else if (this->pAcquireObject->eType == ObjectstoAcquire::kKill)
                             ProcessKill_High(apActor);
-                        else if (this->pAcquireObject->acquisition == ObjectstoAcquire::kBuy)
+                        else if (this->pAcquireObject->eType == ObjectstoAcquire::kBuy)
                             ProcessBuyObject_High(apActor);
                         else
                             ProcessActivate_High(apActor, false);
@@ -399,17 +399,17 @@ void AIProcess::ProcessAcquire_High(Actor* apActor)
                     }
                 } else if (this->pAcquireObject) {
                     NiPointer<TESObjectREFR> spref;
-                    ObjectRefHandleManager::GetSmartPointer(this->pAcquireObject->reference, spref);
+                    ObjectRefHandleManager::GetSmartPointer(this->pAcquireObject->hRef, spref);
                     TESObjectREFR* lookAt = spref;
                     SetActionHeadTrackTarget(apActor, lookAt);
-                    if (this->pAcquireObject->acquisition == ObjectstoAcquire::kSteal)
+                    if (this->pAcquireObject->eType == ObjectstoAcquire::kSteal)
                         ProcessSteal_High(apActor);
                     else if (this->CurrentPackage.pPackage->procedureType == kEatProcedure)
                         ProcessActivate_High(apActor, false);
                     else
                         ProcessActivate_High(apActor, true);
                 } else {
-                    bool bSameTarget = (pPack->target && pPack->target->GetReference() == sptarget);
+                    bool bSameTarget = (pPack->pPackTarg && pPack->pPackTarg->GetReference() == sptarget);
                     if (!bSameTarget)
                         AddToProcedureIndexRunning(apActor, 1);
                     else

@@ -43,10 +43,10 @@ namespace BSModelDB
     {
         struct ArgsType
         {
-            ArgsType() : uiLODFadeMult(0), uiTexLoadLevel(0), bSpecialSubIndex(1), bLoadTextures(0), bPostProcess(1), bCreateFadeNode(1), bBuildCollision(0), bFaceGenModel(1) {}
+            ArgsType() : eLODFadeMult(0), uiLoadLevel(0), bSpecialSubIndex(1), bLoadTextures(0), bPostProcess(1), bCreateFadeNode(1), bBuildCollision(0), bFaceGenModel(1) {}
 
-            unsigned int uiLODFadeMult;    // 0x0
-            unsigned int uiTexLoadLevel;   // 0x4
+            unsigned int eLODFadeMult;    // 0x0
+            unsigned int uiLoadLevel;   // 0x4
             unsigned char bSpecialSubIndex : 1;   // 0x8
             unsigned char bLoadTextures : 1;
             unsigned char bPostProcess : 1;
@@ -176,7 +176,7 @@ namespace BSResource
     {
     public:
         unsigned char pad00[0x18];
-        T Result;
+        T pNext;
     };
 
     template <class EntryT>

@@ -24,7 +24,7 @@ public:
     {
         Atoms(hkFinishLoadedObjectFlag f);
         char pad00[0x156 - 0x20];
-        char m_coneLimitStabilization;      // 0x156
+        char m_coneLimit_m_memOffsetToAngleOffset;      // 0x156
         char pad157[0x180 - 0x157];
     };
 
@@ -35,6 +35,6 @@ public:
 hkpRagdollConstraintData::hkpRagdollConstraintData(hkFinishLoadedObjectFlag f)
     : hkpConstraintData(f), m_atoms(f)
 {
-    if (f.m_finishing && m_atoms.m_coneLimitStabilization)
+    if (f.m_finishing && m_atoms.m_coneLimit_m_memOffsetToAngleOffset)
         setConeLimitStabilization(true);
 }

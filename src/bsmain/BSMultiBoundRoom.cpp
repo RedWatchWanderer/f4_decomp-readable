@@ -66,10 +66,10 @@ void BSMultiBoundRoom_IsEqual(void)
 
 // @f4 0x141caaa80  bsmain/BSMultiBoundRoom.cpp:34
 namespace ns_BSMultiBoundRoom_ctor {
-struct MultiBound;
+struct BSMultiBoundNode;
 struct ArrayHeap;
 struct ArrayCount;
-void BSMultiBoundNode_ctor(MultiBound* bound) throw();
+void BSMultiBoundNode_ctor(BSMultiBoundNode* bound) throw();
 void BSTArrayHeapAllocator_ctor(ArrayHeap* heap) throw();
 void BSTArrayBase_ctor(ArrayCount* count) throw();
 
@@ -78,14 +78,14 @@ extern void* BSMultiBoundRoom_vftable[];
 
 // src: BSTArray.h note
 struct ArrayHeap {
-    void* data;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t iAllocSize;
     ArrayHeap() { BSTArrayHeapAllocator_ctor(this); }
 };
 
 // src: BSTArray.h note
 struct ArrayCount {
-    uint32_t size;
+    uint32_t iSize;
     ArrayCount() { BSTArrayBase_ctor(this); }
 };
 
@@ -104,32 +104,32 @@ struct Span {
 };
 
 // src: reasoned name
-struct MultiBound {
+struct BSMultiBoundNode {
     void** vtable;
     char unknown008[0x100];
-    uint64_t flags;
+    uint64_t m_uFlags;
     char unknown110[0x40];
-    MultiBound() { BSMultiBoundNode_ctor(this); }
+    BSMultiBoundNode() { BSMultiBoundNode_ctor(this); }
 };
 
 // src: RTTI BSMultiBoundRoom
-struct RoomHead : MultiBound {
+struct RoomHead : BSMultiBoundNode {
     RoomHead() { vtable = BSMultiBoundRoom_vftable; }
 };
 
 // src: RTTI BSMultiBoundRoom
 struct MultiBoundRoom : RoomHead {
-    Span joints;
-    Span portals;
-    Span shapes;
-    Array rooms;
+    Span kPortalList;
+    Span lOccluderList;
+    Span kJoinedMultiBoundList;
+    Array kLights;
 
     MultiBoundRoom();
 };
 
 MultiBoundRoom::MultiBoundRoom()
 {
-    flags |= 0x800;
+    m_uFlags |= 0x800;
 }
 }   // namespace ns_BSMultiBoundRoom_ctor
 
@@ -335,9 +335,9 @@ void BSMultiBoundRoom_AddOccluder(uint64_t self, uint64_t apOccluder)
 
 // @f4 0x141caae90  bsmain/BSMultiBoundRoom.cpp:157
 struct KeyedListNode168 {
-    KeyedListNode168* next;  // +0x00
-    uint64_t unk08;          // +0x08
-    uint64_t key;            // +0x10
+    KeyedListNode168* m_pkNext;  // +0x00
+    uint64_t m_pkPrev;          // +0x08
+    uint64_t m_element;            // +0x10
 };
 
 struct KeyedList168 {
@@ -357,9 +357,9 @@ public:
 static inline KeyedListNode168* FindNode(KeyedList168* list, uint64_t key) {
     KeyedListNode168* node = list->head;
     while (node) {
-        const uint64_t* nodeKey = &node->key;
+        const uint64_t* nodeKey = &node->m_element;
         KeyedListNode168* current = node;
-        node = node->next;
+        node = node->m_pkNext;
         if (key == *nodeKey) {
             return current;
         }
@@ -472,21 +472,21 @@ struct BSMultiBound {
     void* vtable;
     void* unk08;
     void* unk10;
-    BSMultiBoundShape* shape;  // 18
+    BSMultiBoundShape* spShape;  // 18
 };
 
 // src: modding community (Gamebryo NiTPointerList node: next, previous, element)
-struct MultiBoundListNode {
-    MultiBoundListNode* next;      // 00
-    MultiBoundListNode* previous;  // 08
-    BSMultiBound* element;         // 10
+struct NiTListItem_NiPointer_BSMultiBound {
+    NiTListItem_NiPointer_BSMultiBound* m_pkNext;      // 00
+    NiTListItem_NiPointer_BSMultiBound* m_pkPrev;  // 08
+    BSMultiBound* m_element;         // 10
 };
 
 // src: modding community (Gamebryo NiTPointerList::GetNext: the element at the position, then step to the next node)
-inline BSMultiBound* const& GetNextBound(MultiBoundListNode*& position)
+inline BSMultiBound* const& GetNextBound(NiTListItem_NiPointer_BSMultiBound*& position)
 {
-    BSMultiBound* const& element = position->element;
-    position = position->next;
+    BSMultiBound* const& element = position->m_element;
+    position = position->m_pkNext;
     return element;
 }
 
@@ -538,7 +538,7 @@ public:
     void* m_kChildren_m_pBase;
     void* unk130;
     void* unk138;
-    BSMultiBound* multiBound;        // 140
+    BSMultiBound* spMultiBound;        // 140
     void* unk148;
     void* kPortalList_m_pkHead;
     void* kPortalList_m_pkTail;
@@ -546,24 +546,24 @@ public:
     void* lOccluderList_m_pkHead;
     void* lOccluderList_m_pkTail;
     void* unk178;
-    MultiBoundListNode* portals;     // 180
+    NiTListItem_NiPointer_BSMultiBound* kJoinedMultiBoundList_m_pkHead;     // 180
     void* kJoinedMultiBoundList_m_pkTail;
-    uint32_t portalCount;            // 190
+    uint32_t kJoinedMultiBoundList_m_kAllocator;            // 190
 };
 
 // src: RTTI (slot 70 of BSMultiBoundRoom's vtable) and a reasoned name. Tests the room's own bound, then each portal's
 // bound, keeping the last non-zero answer and stopping once it is 1.
 uint32_t TestRoomSlot43(BSMultiBoundRoom* room, void* aTargetBound)
 {
-    uint32_t result = room->multiBound->shape->CheckBound(aTargetBound);
-    if (result != 1 && room->portalCount != 0) {
-        MultiBoundListNode* kiter = room->portals;
+    uint32_t result = room->spMultiBound->spShape->CheckBound(aTargetBound);
+    if (result != 1 && room->kJoinedMultiBoundList_m_kAllocator != 0) {
+        NiTListItem_NiPointer_BSMultiBound* kiter = room->kJoinedMultiBoundList_m_pkHead;
         do {
             if (!kiter) {
                 break;
             }
             BSMultiBound* portal = GetNextBound(kiter);
-            uint32_t portalResult = portal->shape->CheckBound(aTargetBound);
+            uint32_t portalResult = portal->spShape->CheckBound(aTargetBound);
             if (portalResult != 0) {
                 result = portalResult;
             }
@@ -629,21 +629,21 @@ struct BSMultiBound {
     void* vtable;
     void* unk08;
     void* unk10;
-    BSMultiBoundShape* shape;  // 18
+    BSMultiBoundShape* spShape;  // 18
 };
 
 // src: modding community (Gamebryo NiTPointerList node: next, previous, element)
-struct MultiBoundListNode {
-    MultiBoundListNode* next;      // 00
-    MultiBoundListNode* previous;  // 08
-    BSMultiBound* element;         // 10
+struct NiTListItem_NiPointer_BSMultiBound {
+    NiTListItem_NiPointer_BSMultiBound* m_pkNext;      // 00
+    NiTListItem_NiPointer_BSMultiBound* m_pkPrev;  // 08
+    BSMultiBound* m_element;         // 10
 };
 
 // src: modding community (Gamebryo NiTPointerList::GetNext: the element at the position, then step to the next node)
-inline BSMultiBound* const& GetNextBound(MultiBoundListNode*& position)
+inline BSMultiBound* const& GetNextBound(NiTListItem_NiPointer_BSMultiBound*& position)
 {
-    BSMultiBound* const& element = position->element;
-    position = position->next;
+    BSMultiBound* const& element = position->m_element;
+    position = position->m_pkNext;
     return element;
 }
 
@@ -695,7 +695,7 @@ public:
     void* m_kChildren_m_pBase;
     void* unk130;
     void* unk138;
-    BSMultiBound* multiBound;        // 140
+    BSMultiBound* spMultiBound;        // 140
     void* unk148;
     void* kPortalList_m_pkHead;
     void* kPortalList_m_pkTail;
@@ -703,24 +703,24 @@ public:
     void* lOccluderList_m_pkHead;
     void* lOccluderList_m_pkTail;
     void* unk178;
-    MultiBoundListNode* portals;     // 180
+    NiTListItem_NiPointer_BSMultiBound* kJoinedMultiBoundList_m_pkHead;     // 180
     void* kJoinedMultiBoundList_m_pkTail;
-    uint32_t portalCount;            // 190
+    uint32_t kJoinedMultiBoundList_m_kAllocator;            // 190
 };
 
 // src: RTTI (slot 69 of BSMultiBoundRoom's vtable) and a reasoned name. Tests the room's own bound, then each portal's
 // bound, keeping the last non-zero answer and stopping once it is 1.
 uint32_t TestRoomSlot42(BSMultiBoundRoom* room, void* aTargetBound)
 {
-    uint32_t result = room->multiBound->shape->CheckBound(aTargetBound);
-    if (result != 1 && room->portalCount != 0) {
-        MultiBoundListNode* kiter = room->portals;
+    uint32_t result = room->spMultiBound->spShape->CheckBound(aTargetBound);
+    if (result != 1 && room->kJoinedMultiBoundList_m_kAllocator != 0) {
+        NiTListItem_NiPointer_BSMultiBound* kiter = room->kJoinedMultiBoundList_m_pkHead;
         do {
             if (!kiter) {
                 break;
             }
             BSMultiBound* portal = GetNextBound(kiter);
-            uint32_t portalResult = portal->shape->CheckBound(aTargetBound);
+            uint32_t portalResult = portal->spShape->CheckBound(aTargetBound);
             if (portalResult != 0) {
                 result = portalResult;
             }
@@ -823,9 +823,9 @@ template<class T> class NiTObjectArray
 {
 public:
     virtual ~NiTObjectArray();
-    T* data;
-    unsigned short capacity, freeIndex, size, growth;
-    T& operator[](unsigned int i) const { return data[i]; }
+    T* m_pBase;
+    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
+    T& operator[](unsigned int i) const { return m_pBase[i]; }
 };
 class NiNode : public NiAVObject
 {
@@ -883,7 +883,7 @@ void BSMultiBoundRoom::UpdateWorldBound()
         return;
     }
 
-    unsigned int isize = children.freeIndex;
+    unsigned int isize = children.m_usSize;
     worldBound.m_iRadiusAsInt = 0;
     unsigned int i = 0;
     for (; i < isize; ++i)
@@ -970,26 +970,26 @@ struct NodeAllocator;
 
 void BSPointerAllocator_Deallocate(NodeAllocator* allocator, ListNode* node);
 
-struct NodeList
+struct NiTPointerList_BSOcclusionShape_ptr
 {
-    ListNode* head;
-    ListNode* tail;
-    unsigned int count;
+    ListNode* m_pkHead;
+    ListNode* m_pkTail;
+    unsigned int m_kAllocator;
 };
 
-void NiTPointerList_BSOcclusionShape_dtor(NodeList* list)
+void NiTPointerList_BSOcclusionShape_dtor(NiTPointerList_BSOcclusionShape_ptr* list)
 {
-    ListNode* node = list->head;
+    ListNode* node = list->m_pkHead;
     while (node)
     {
         ListNode* cur = node;
         node = node->next;
         cur->link = 0;
-        BSPointerAllocator_Deallocate(reinterpret_cast<NodeAllocator*>(&list->count), cur);
+        BSPointerAllocator_Deallocate(reinterpret_cast<NodeAllocator*>(&list->m_kAllocator), cur);
     }
-    list->count = 0;
-    list->head = 0;
-    list->tail = 0;
+    list->m_kAllocator = 0;
+    list->m_pkHead = 0;
+    list->m_pkTail = 0;
 }
 }   // namespace ns_NiTPointerList_BSOcclusionShape_dtor
 
@@ -1008,26 +1008,26 @@ struct NodeAllocator;
 
 void BSPointerAllocator_Deallocate(NodeAllocator* allocator, ListNode* node);
 
-struct NodeList
+struct NiTPointerList_BSPortal_ptr
 {
-    ListNode* head;
-    ListNode* tail;
-    unsigned int count;
+    ListNode* m_pkHead;
+    ListNode* m_pkTail;
+    unsigned int m_kAllocator;
 };
 
-void NiTPointerList_BSPortal_dtor(NodeList* list)
+void NiTPointerList_BSPortal_dtor(NiTPointerList_BSPortal_ptr* list)
 {
-    ListNode* node = list->head;
+    ListNode* node = list->m_pkHead;
     while (node)
     {
         ListNode* cur = node;
         node = node->next;
         cur->link = 0;
-        BSPointerAllocator_Deallocate(reinterpret_cast<NodeAllocator*>(&list->count), cur);
+        BSPointerAllocator_Deallocate(reinterpret_cast<NodeAllocator*>(&list->m_kAllocator), cur);
     }
-    list->count = 0;
-    list->head = 0;
-    list->tail = 0;
+    list->m_kAllocator = 0;
+    list->m_pkHead = 0;
+    list->m_pkTail = 0;
 }
 }   // namespace ns_NiTPointerList_BSPortal_dtor
 
@@ -1046,26 +1046,26 @@ struct NodeAllocator;
 
 void BSPointerAllocator_Deallocate(NodeAllocator* allocator, ListNode* node);
 
-struct NodeList
+struct NiTPointerListBase
 {
-    ListNode* head;
-    ListNode* tail;
-    unsigned int count;
+    ListNode* m_pkHead;
+    ListNode* m_pkTail;
+    unsigned int m_kAllocator;
 };
 
-void NiTPointerListBase_dtor_BSOcclusionShape(NodeList* list)
+void NiTPointerListBase_dtor_BSOcclusionShape(NiTPointerListBase* list)
 {
-    ListNode* node = list->head;
+    ListNode* node = list->m_pkHead;
     while (node)
     {
         ListNode* cur = node;
         node = node->next;
         cur->link = 0;
-        BSPointerAllocator_Deallocate(reinterpret_cast<NodeAllocator*>(&list->count), cur);
+        BSPointerAllocator_Deallocate(reinterpret_cast<NodeAllocator*>(&list->m_kAllocator), cur);
     }
-    list->count = 0;
-    list->head = 0;
-    list->tail = 0;
+    list->m_kAllocator = 0;
+    list->m_pkHead = 0;
+    list->m_pkTail = 0;
 }
 }   // namespace ns_NiTPointerListBase_dtor_BSOcclusionShape
 
@@ -1084,26 +1084,26 @@ struct NodeAllocator;
 
 void BSPointerAllocator_Deallocate(NodeAllocator* allocator, ListNode* node);
 
-struct NodeList
+struct NiTPointerListBase
 {
-    ListNode* head;
-    ListNode* tail;
-    unsigned int count;
+    ListNode* m_pkHead;
+    ListNode* m_pkTail;
+    unsigned int m_kAllocator;
 };
 
-void NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSPortal_dtor(NodeList* list)
+void NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSPortal_dtor(NiTPointerListBase* list)
 {
-    ListNode* node = list->head;
+    ListNode* node = list->m_pkHead;
     while (node)
     {
         ListNode* cur = node;
         node = node->next;
         cur->link = 0;
-        BSPointerAllocator_Deallocate(reinterpret_cast<NodeAllocator*>(&list->count), cur);
+        BSPointerAllocator_Deallocate(reinterpret_cast<NodeAllocator*>(&list->m_kAllocator), cur);
     }
-    list->count = 0;
-    list->head = 0;
-    list->tail = 0;
+    list->m_kAllocator = 0;
+    list->m_pkHead = 0;
+    list->m_pkTail = 0;
 }
 }   // namespace ns_NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSPortal_dtor
 
@@ -1132,32 +1132,32 @@ void* BSMultiBoundRoom_scalar_deleting_dtor(void* apArg1, int apArg2)
 namespace ns_NiTPointerListBase_AddTail_BSOcclusionShape {
 extern "C" void* BSPointerAllocator_Allocate(void* self);
 
-struct List {
-    void* head;
-    void* tail;
-    uint32_t count;
+struct NiTPointerListBase {
+    void* m_pkHead;
+    void* m_pkTail;
+    uint32_t m_kAllocator;
     uint32_t pad14;
 };
 
-struct Node {
-    Node* next;
-    Node* prev;
-    void* value;
+struct NiTListItem_BSOcclusionShape_ptr {
+    NiTListItem_BSOcclusionShape_ptr* m_pkNext;
+    NiTListItem_BSOcclusionShape_ptr* m_pkPrev;
+    void* m_element;
 };
 
-extern "C" void NiTPointerListBase_AddTail_BSOcclusionShape(List* self, void** element)
+extern "C" void NiTPointerListBase_AddTail_BSOcclusionShape(NiTPointerListBase* self, void** element)
 {
-    Node* pkNode = static_cast<Node*>(BSPointerAllocator_Allocate(reinterpret_cast<uint8_t*>(self) + 0x10));
-    pkNode->value = *element;
-    pkNode->next = nullptr;
-    pkNode->prev = static_cast<Node*>(self->tail);
-    if (self->tail != nullptr) {
-        static_cast<Node*>(self->tail)->next = pkNode;
+    NiTListItem_BSOcclusionShape_ptr* pkNode = static_cast<NiTListItem_BSOcclusionShape_ptr*>(BSPointerAllocator_Allocate(reinterpret_cast<uint8_t*>(self) + 0x10));
+    pkNode->m_element = *element;
+    pkNode->m_pkNext = nullptr;
+    pkNode->m_pkPrev = static_cast<NiTListItem_BSOcclusionShape_ptr*>(self->m_pkTail);
+    if (self->m_pkTail != nullptr) {
+        static_cast<NiTListItem_BSOcclusionShape_ptr*>(self->m_pkTail)->m_pkNext = pkNode;
     } else {
-        self->head = pkNode;
+        self->m_pkHead = pkNode;
     }
-    self->count++;
-    self->tail = pkNode;
+    self->m_kAllocator++;
+    self->m_pkTail = pkNode;
 }
 }   // namespace ns_NiTPointerListBase_AddTail_BSOcclusionShape
 
@@ -1191,20 +1191,20 @@ class NiPointer
 public:
 	void Release()
 	{
-		if (m_object) {
-			m_object->DecRefCount();
+		if (m_pObject) {
+			m_pObject->DecRefCount();
 		}
 	}
 
-	T* m_object;
+	T* m_pObject;
 };
 
 // An entry handed to the owner: a reference-counted pointer at +0x10.
-struct ListEntry
+struct NiTListItem_NiPointer_BSMultiBound
 {
-	void* m_unk00;  // 00
-	void* m_unk08;  // 08
-	NiPointer<NiRefObject> m_object10;  // 10
+	void* m_pkNext;  // 00
+	void* m_pkPrev;  // 08
+	NiPointer<NiRefObject> m_element;  // 10
 };
 
 // The owner's member at +0x10 that takes the entry (BSPointerAllocator_Deallocate).
@@ -1212,25 +1212,25 @@ struct EntryList
 {
 	void* m_head;  // 00
 
-	void BSPointerAllocator_Deallocate(ListEntry* a_entry);
+	void BSPointerAllocator_Deallocate(NiTListItem_NiPointer_BSMultiBound* a_entry);
 };
 
 struct EntryListOwner
 {
-	void* m_unk00;  // 00
-	void* m_unk08;  // 08
+	void* m_pkHead;  // 00
+	void* m_pkTail;  // 08
 	EntryList m_list;  // 10
 
-	void NiTPointerListBase_DeleteItem_BSMultiBound(ListEntry* a_entry);
+	void NiTPointerListBase_DeleteItem_BSMultiBound(NiTListItem_NiPointer_BSMultiBound* a_entry);
 };
 
 // Drops the entry's pointer at +0x10 (set to null, the old object released), then hands the entry to the list at
 // +0x10.
-void EntryListOwner::NiTPointerListBase_DeleteItem_BSMultiBound(ListEntry* pkItem)
+void EntryListOwner::NiTPointerListBase_DeleteItem_BSMultiBound(NiTListItem_NiPointer_BSMultiBound* pkItem)
 {
-	NiRefObject* old = pkItem->m_object10.m_object;
+	NiRefObject* old = pkItem->m_element.m_pObject;
 	if (old) {
-		pkItem->m_object10.m_object = 0;
+		pkItem->m_element.m_pObject = 0;
 		old->DecRefCount();
 	}
 	m_list.BSPointerAllocator_Deallocate(pkItem);
@@ -1256,29 +1256,29 @@ const NiRTTI* BSMultiBoundRoom::GetRTTI() const
 
 // @f4 0x141cab6b0  gamebryo/corelibs/nimain/nitpointerlistbase.inl:43
 namespace ns_NiTPointerListBase_NewItem_BSOcclusionShape {
-struct Object;
+struct NiTPointerListBase;
 
-struct Object
+struct NiTPointerListBase
 {
     uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
+    unsigned char m_kAllocator[0x4]; // +0x10
 };
 
 void* BSPointerAllocator_Allocate(void*) throw();
 
-void NiTPointerListBase_NewItem_BSOcclusionShape(Object* apArg1)
+void NiTPointerListBase_NewItem_BSOcclusionShape(NiTPointerListBase* apArg1)
 {
-    BSPointerAllocator_Allocate(&apArg1->m10);
+    BSPointerAllocator_Allocate(apArg1->m_kAllocator);
 }
 }   // namespace ns_NiTPointerListBase_NewItem_BSOcclusionShape
 
 // @f4 0x141cab6c0  bsmain/BSCullingProcess.h:425
 struct Obj {
     char m_pad_0x0[0x188];
-    void* m_value;
+    void* pCompoundFrustum;
 };
 
-void* BSCullingProcess_QCompoundFrustum(Obj* self) { return self->m_value; }
+void* BSCullingProcess_QCompoundFrustum(Obj* self) { return self->pCompoundFrustum; }
 
 // @f4 0x141cab6d0  gamebryo/corelibs/nimain/nitpointerlistbase.inl:323
 namespace ns_NiTPointerListBase_Remove_BSOcclusionShape {
@@ -1353,26 +1353,26 @@ struct NodeAllocator;
 
 void BSPointerAllocator_Deallocate(NodeAllocator* allocator, ListNode* node);
 
-struct NodeList
+struct NiTPointerListBase
 {
-    ListNode* head;
-    ListNode* tail;
-    unsigned int count;
+    ListNode* m_pkHead;
+    ListNode* m_pkTail;
+    unsigned int m_kAllocator;
 };
 
-void NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSPortal_RemoveAll(NodeList* list)
+void NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSPortal_RemoveAll(NiTPointerListBase* list)
 {
-    ListNode* pkCurr = list->head;
+    ListNode* pkCurr = list->m_pkHead;
     while (pkCurr)
     {
         ListNode* pkDel = pkCurr;
         pkCurr = pkCurr->next;
         pkDel->link = 0;
-        BSPointerAllocator_Deallocate(reinterpret_cast<NodeAllocator*>(&list->count), pkDel);
+        BSPointerAllocator_Deallocate(reinterpret_cast<NodeAllocator*>(&list->m_kAllocator), pkDel);
     }
-    list->count = 0;
-    list->head = 0;
-    list->tail = 0;
+    list->m_kAllocator = 0;
+    list->m_pkHead = 0;
+    list->m_pkTail = 0;
 }
 }   // namespace ns_NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSPortal_RemoveAll
 
@@ -1383,46 +1383,46 @@ struct NiTListItem
 {
     NiTListItem* m_pkNext;    // +0x00
     NiTListItem* m_pkPrev;    // +0x08
-    NiRefObject* m_spObject;  // +0x10
+    NiRefObject* m_element;  // +0x10
 };
 
 // Node storage of the list.
-struct NiTListPool
+struct NiTListBase_AntiBloatAllocator
 {
     uint32_t m_uiCount;   // +0x00
 };
 
-struct NiTList
+struct NiTPointerListBase
 {
-    NiTListItem* m_pkFirst;   // +0x00
-    NiTListItem* m_pkLast;    // +0x08
-    NiTListPool m_kPool;      // +0x10
+    NiTListItem* m_pkHead;   // +0x00
+    NiTListItem* m_pkTail;    // +0x08
+    NiTListBase_AntiBloatAllocator m_kAllocator;      // +0x10
 };
 
-extern void BSPointerAllocator_Deallocate(NiTListPool* pool, NiTListItem* item);
+extern void BSPointerAllocator_Deallocate(NiTListBase_AntiBloatAllocator* pool, NiTListItem* item);
 
 // src: reasoned name (list node storage)
-void NiTPointerListBase_RemoveAll_BSMultiBound(NiTList* list)
+void NiTPointerListBase_RemoveAll_BSMultiBound(NiTPointerListBase* list)
 {
-    NiTListItem* pkCurr = list->m_pkFirst;
+    NiTListItem* pkCurr = list->m_pkHead;
     while (pkCurr)
     {
         NiTListItem* pkDel = pkCurr;
         pkCurr = pkCurr->m_pkNext;
 
-        if (pkDel->m_spObject)
+        if (pkDel->m_element)
         {
-            NiRefObject* object = pkDel->m_spObject;
-            pkDel->m_spObject = 0;
+            NiRefObject* object = pkDel->m_element;
+            pkDel->m_element = 0;
             object->DecRefCount();
         }
 
-        BSPointerAllocator_Deallocate(&list->m_kPool, pkDel);
+        BSPointerAllocator_Deallocate(&list->m_kAllocator, pkDel);
     }
 
-    list->m_kPool.m_uiCount = 0;
-    list->m_pkFirst = 0;
-    list->m_pkLast = 0;
+    list->m_kAllocator.m_uiCount = 0;
+    list->m_pkHead = 0;
+    list->m_pkTail = 0;
 }
 }   // namespace ns_NiTPointerListBase_RemoveAll_BSMultiBound
 
@@ -1431,44 +1431,44 @@ namespace ns_NiTPointerListBase_RemoveHead_BSOcclusionShape {
 struct ListItem;
 
 // Node of a doubly linked pointer list (NiTPointerList layout).
-struct ListNode
+struct NiTListItem_BSOcclusionShape_ptr
 {
-    ListNode* next;
-    ListNode* prev;  // 0x08
-    ListItem* item;  // 0x10
+    NiTListItem_BSOcclusionShape_ptr* m_pkNext;
+    NiTListItem_BSOcclusionShape_ptr* m_pkPrev;  // 0x08
+    ListItem* m_element;  // 0x10
 };
 
 // The list's node allocator; the element count is its first field.
-struct NodeAllocator
+struct NiTListBase_AntiBloatAllocator
 {
-    uint32_t count;
+    uint32_t m_uiCount;
 };
 
 // Doubly linked list of item pointers.
-struct PointerList
+struct NiTPointerListBase
 {
-    ListNode* head;
-    ListNode* tail;           // 0x08
-    NodeAllocator allocator;  // 0x10
+    NiTListItem_BSOcclusionShape_ptr* m_pkHead;
+    NiTListItem_BSOcclusionShape_ptr* m_pkTail;           // 0x08
+    NiTListBase_AntiBloatAllocator m_kAllocator;  // 0x10
 
     ListItem* NiTPointerListBase_RemoveHead_BSOcclusionShape();
 };
 
-void BSPointerAllocator_Deallocate(NodeAllocator* allocator, ListNode* node);
+void BSPointerAllocator_Deallocate(NiTListBase_AntiBloatAllocator* allocator, NiTListItem_BSOcclusionShape_ptr* node);
 
 // Unlinks the first node, returns it to the allocator and hands back its item.
-ListItem* PointerList::NiTPointerListBase_RemoveHead_BSOcclusionShape()
+ListItem* NiTPointerListBase::NiTPointerListBase_RemoveHead_BSOcclusionShape()
 {
-    ListNode* pkNode = head;
-    head = pkNode->next;
-    if (head)
-        head->prev = 0;
+    NiTListItem_BSOcclusionShape_ptr* pkNode = m_pkHead;
+    m_pkHead = pkNode->m_pkNext;
+    if (m_pkHead)
+        m_pkHead->m_pkPrev = 0;
     else
-        tail = 0;
-    ListItem* element = pkNode->item;
-    pkNode->item = 0;
-    BSPointerAllocator_Deallocate(&allocator, pkNode);
-    --allocator.count;
+        m_pkTail = 0;
+    ListItem* element = pkNode->m_element;
+    pkNode->m_element = 0;
+    BSPointerAllocator_Deallocate(&m_kAllocator, pkNode);
+    --m_kAllocator.m_uiCount;
     return element;
 }
 }   // namespace ns_NiTPointerListBase_RemoveHead_BSOcclusionShape
@@ -1574,35 +1574,35 @@ BSOcclusionShape* NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, BSOc
 
 // @f4 0x141cab910  gamebryo/corelibs/nimain/nitpointerlistbase.inl:124
 namespace ns_NiTPointerListBase_RemoveTail_BSOcclusionShape {
-struct Node
+struct NiTListItem_BSOcclusionShape_ptr
 {
-    Node* next;
-    Node* prev;
-    void* value;
+    NiTListItem_BSOcclusionShape_ptr* m_pkNext;
+    NiTListItem_BSOcclusionShape_ptr* m_pkPrev;
+    void* m_element;
 };
 
-struct List
+struct NiTPointerListBase
 {
-    Node* first;
-    Node* last;
-    uint32_t count;
+    NiTListItem_BSOcclusionShape_ptr* m_pkHead;
+    NiTListItem_BSOcclusionShape_ptr* m_pkTail;
+    uint32_t m_kAllocator;
 };
 
-void BSPointerAllocator_Deallocate(uint32_t* count, Node* node);
+void BSPointerAllocator_Deallocate(uint32_t* count, NiTListItem_BSOcclusionShape_ptr* node);
 
-void* NiTPointerListBase_RemoveTail_BSOcclusionShape(List* list)
+void* NiTPointerListBase_RemoveTail_BSOcclusionShape(NiTPointerListBase* list)
 {
-    Node* pkNode = list->last;
-    Node* prev = pkNode->prev;
-    list->last = prev;
+    NiTListItem_BSOcclusionShape_ptr* pkNode = list->m_pkTail;
+    NiTListItem_BSOcclusionShape_ptr* prev = pkNode->m_pkPrev;
+    list->m_pkTail = prev;
     if (prev)
-        prev->next = nullptr;
+        prev->m_pkNext = nullptr;
     else
-        list->first = nullptr;
-    void* element = pkNode->value;
-    pkNode->value = nullptr;
-    BSPointerAllocator_Deallocate(&list->count, pkNode);
-    --list->count;
+        list->m_pkHead = nullptr;
+    void* element = pkNode->m_element;
+    pkNode->m_element = nullptr;
+    BSPointerAllocator_Deallocate(&list->m_kAllocator, pkNode);
+    --list->m_kAllocator;
     return element;
 }
 }   // namespace ns_NiTPointerListBase_RemoveTail_BSOcclusionShape

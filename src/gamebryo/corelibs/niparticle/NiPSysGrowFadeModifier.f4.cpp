@@ -22,8 +22,8 @@ int field24;
 int field28;
 int field2c;
 UnknownBase_NiPSysModifier_ctor() throw();void NiPSysModifier_CopyMembers(UnknownBase_NiPSysModifier_ctor*,Clone*);};
-struct NiPSysGrowFadeModifier: UnknownBase_NiPSysModifier_ctor {virtual void slot0();float a;short b;float c;short d;float e;
- NiPSysGrowFadeModifier() throw():a(0),b(0),c(0),d(0),e(0){}
+struct NiPSysGrowFadeModifier: UnknownBase_NiPSysModifier_ctor {virtual void slot0();float m_fGrowTime;short m_usGrowGeneration;float m_fFadeTime;short m_usFadeGeneration;float m_fBaseScale;
+ NiPSysGrowFadeModifier() throw():m_fGrowTime(0),m_usGrowGeneration(0),m_fFadeTime(0),m_usFadeGeneration(0),m_fBaseScale(0){}
  UnknownBase_NiPSysModifier_ctor* CreateClone(Clone*);
 };
 UnknownBase_NiPSysModifier_ctor* NiPSysGrowFadeModifier::CreateClone(Clone* kCloning){
@@ -32,7 +32,7 @@ UnknownBase_NiPSysModifier_ctor* NiPSysGrowFadeModifier::CreateClone(Clone* kClo
  void* memory=MemoryManager_Instance_cbuffer.Allocate(sizeof(NiPSysGrowFadeModifier),0,false);
  NiPSysGrowFadeModifier* p=memory?new(memory)NiPSysGrowFadeModifier:0;
  NiPSysModifier_CopyMembers(p,kCloning);
- p->a=a;p->b=b;p->c=c;p->d=d;p->e=e;
+ p->m_fGrowTime=m_fGrowTime;p->m_usGrowGeneration=m_usGrowGeneration;p->m_fFadeTime=m_fFadeTime;p->m_usFadeGeneration=m_usFadeGeneration;p->m_fBaseScale=m_fBaseScale;
  return p;
 }
 }   // namespace ns_NiPSysGrowFadeModifier_CreateClone
@@ -126,13 +126,13 @@ struct Object
 {
 	void** pVtable;
 	char pad08[0x28];
-	float f30;
-	unsigned short u34;
+	float m_fGrowTime;
+	unsigned short m_usGrowGeneration;
 	char pad36[0x2];
-	float f38;
-	unsigned short u3c;
+	float m_fFadeTime;
+	unsigned short m_usFadeGeneration;
 	char pad3e[0x2];
-	float f40;
+	float m_fBaseScale;
 };
 
 extern void* NiPSysGrowFadeModifier_vftable[];
@@ -141,11 +141,11 @@ void NiPSysModifier_ctor_BSFixedString(Object*, const BSFixedString&, unsigned i
 Object* NiPSysGrowFadeModifier_ctor_char(Object* apThis, const char* apArg1, float afArg2, unsigned short auiArg3, float afArg4, unsigned short auiArg5, float afArg6)
 {
 	NiPSysModifier_ctor_BSFixedString(apThis, BSFixedString(apArg1), 0xbb8);
-	apThis->u34 = (unsigned short)((unsigned short)auiArg3);
-	apThis->f30 = afArg2;
-	apThis->f38 = afArg4;
+	apThis->m_usGrowGeneration = (unsigned short)((unsigned short)auiArg3);
+	apThis->m_fGrowTime = afArg2;
+	apThis->m_fFadeTime = afArg4;
 	apThis->pVtable = NiPSysGrowFadeModifier_vftable;
-	apThis->f40 = afArg6;
-	apThis->u3c = (unsigned short)((unsigned short)auiArg5);
+	apThis->m_fBaseScale = afArg6;
+	apThis->m_usFadeGeneration = (unsigned short)((unsigned short)auiArg5);
 	return apThis;
 }

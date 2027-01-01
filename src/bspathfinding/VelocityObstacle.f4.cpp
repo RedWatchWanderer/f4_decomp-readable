@@ -85,9 +85,9 @@ public:
 
 // A vertex of a navmesh, named by the mesh and the vertex's index in it.
 struct BSFastNavmeshVertHandle {
-    BSFastNavmeshVertHandle(const BSFastNavmeshVertHandle& arOther) : pNavmesh(arOther.pNavmesh), usVertex(arOther.usVertex) {}
+    BSFastNavmeshVertHandle(const BSFastNavmeshVertHandle& arOther) : pNavMesh(arOther.pNavMesh), usVertex(arOther.usVertex) {}
 
-    BSNavmesh* pNavmesh;
+    BSNavmesh* pNavMesh;
     unsigned short usVertex;
 };
 

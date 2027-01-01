@@ -246,8 +246,8 @@ public:
 
     hkArray<FileNameMeshNamePair> m_skinNames;
     hkArray<FileNameMeshNamePair> m_boneAttachmentNames;
-    hkArray<hkStringPtr> m_animationNames;
-    hkArray<hkStringPtr> m_animationFilenames;
+    hkArray<hkStringPtr> m_animationBundleNameData;
+    hkArray<hkStringPtr> m_animationBundleFilenameData;
     hkArray<hkStringPtr> m_characterPropertyNames;
 };
 
@@ -256,7 +256,7 @@ struct hkbRigidBodySetup
     hkUint32 m_collisionFilterInfo;
     hkInt8 m_type;
     hkRefPtr<hkReferencedObject> m_shapeSetup;
-    hkStringPtr m_shapeSetupName;
+    hkStringPtr m_shapeSetup_m_fileName;
 };
 
 struct hkbCharacterControllerSetup

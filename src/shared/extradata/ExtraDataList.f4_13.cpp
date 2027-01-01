@@ -64,7 +64,7 @@ public:
 
     BSExtraData* pNext;  // 08
     uint16_t usFlags;    // 10
-    uint8_t ucType;      // 12
+    uint8_t cEtype;      // 12
 };
 
 class TESObjectREFR;
@@ -75,7 +75,7 @@ public:
     explicit ExtraAction(uint8_t aeAction);
     virtual ~ExtraAction();
 
-    uint8_t ucAction;              // 18
+    uint8_t eAction;              // 18
     TESObjectREFR* pActionRef;     // 20
 };
 
@@ -89,7 +89,7 @@ public:
 
     BSExtraData* pHead;        // 00
     BSExtraData** ppTail;      // 08
-    uint8_t* pPresenceBits;    // 10
+    uint8_t* pFlags;    // 10
 };
 
 // src: PC_PDB_2019 (class and member names)
@@ -111,11 +111,11 @@ void ExtraDataList::SetActionFlag(OBJECT_ACTION aeType)
     if (pExtra) {
         if (aeType == OBJECT_ACTION_RESET && !pExtra->pActionRef) {
             BSAutoLock<BSReadWriteLock, BSAutoWriteLockPolicy> kLock(ExtraRWLock);
-            BSExtraData* pRemoved = ExtraData.UnlinkExtra(pExtra->ucType);
+            BSExtraData* pRemoved = ExtraData.UnlinkExtra(pExtra->cEtype);
             if (pRemoved)
                 delete pRemoved;
         } else {
-            pExtra->ucAction = static_cast<uint8_t>(aeType);
+            pExtra->eAction = static_cast<uint8_t>(aeType);
         }
     } else if (aeType != OBJECT_ACTION_RESET) {
         AddExtra(new ExtraAction(static_cast<uint8_t>(aeType)));
@@ -181,7 +181,7 @@ public:
 
     BSExtraData* pNext;  // 08
     uint16_t usFlags;    // 10
-    uint8_t ucType;      // 12
+    uint8_t cEtype;      // 12
 };
 
 class TESObjectREFR;
@@ -192,7 +192,7 @@ public:
     explicit ExtraAction(TESObjectREFR* apActionRef);
     virtual ~ExtraAction();
 
-    uint8_t ucAction;              // 18
+    uint8_t eAction;              // 18
     TESObjectREFR* pActionRef;     // 20
 };
 
@@ -206,7 +206,7 @@ public:
 
     BSExtraData* pHead;        // 00
     BSExtraData** ppTail;      // 08
-    uint8_t* pPresenceBits;    // 10
+    uint8_t* pFlags;    // 10
 };
 
 // src: PC_PDB_2019 (class and member names)
@@ -226,9 +226,9 @@ void ExtraDataList::SetActionRef(TESObjectREFR* apRefIn)
     ScopedMemoryContext context(94);
     ExtraAction* pExtra = static_cast<ExtraAction*>(ExtraDataList_GetExtraData(this, kExtraData_Action));
     if (pExtra) {
-        if (pExtra->ucAction == OBJECT_ACTION_RESET && !apRefIn) {
+        if (pExtra->eAction == OBJECT_ACTION_RESET && !apRefIn) {
             BSAutoLock<BSReadWriteLock, BSAutoWriteLockPolicy> kLock(ExtraRWLock);
-            BSExtraData* pRemoved = ExtraData.UnlinkExtra(pExtra->ucType);
+            BSExtraData* pRemoved = ExtraData.UnlinkExtra(pExtra->cEtype);
             if (pRemoved)
                 delete pRemoved;
         } else {

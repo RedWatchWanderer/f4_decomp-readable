@@ -73,16 +73,16 @@ namespace ns_CellInitialData_Initialize_ExteriorCellInitialDataChar {
 struct ExteriorCellInitialDataChar
 {
     uint16_t sWorldSpaceIDIndex;
-    int8_t a;
-    int8_t b;
+    int8_t cCellX;
+    int8_t cCellY;
     int32_t iDetachTime;
 };
 
 struct CellInitialData
 {
     int32_t iWorldSpaceID;
-    int32_t a;
-    int32_t b;
+    int32_t iCellX;
+    int32_t iCellY;
     int32_t iDetachTime;
     void Initialize(ExteriorCellInitialDataChar* src);
 };
@@ -94,8 +94,8 @@ int BGSSaveLoadFormIDMap_GetFormID(void* table, uint32_t id);
 
 void CellInitialData::Initialize(ExteriorCellInitialDataChar* apExteriorCellInitialDataChar)
 {
-    a = apExteriorCellInitialDataChar->a;
-    b = apExteriorCellInitialDataChar->b;
+    iCellX = apExteriorCellInitialDataChar->cCellX;
+    iCellY = apExteriorCellInitialDataChar->cCellY;
     iDetachTime = apExteriorCellInitialDataChar->iDetachTime;
     iWorldSpaceID = BGSSaveLoadFormIDMap_GetFormID(pSaveLoadGame->table, apExteriorCellInitialDataChar->sWorldSpaceIDIndex);
 }
@@ -391,9 +391,9 @@ namespace ns_BGSSaveLoadInitialData_GetInitialDataType_TESForm {
 class TESForm {
 public:
     uint8_t pad00[0x14];
-    uint32_t formID;  // src: modding community
+    uint32_t iFormID;  // src: modding community
     uint8_t pad18[2];
-    uint8_t formType;  // src: modding community
+    uint8_t cFormType;  // src: modding community
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -409,8 +409,8 @@ public:
 // The kind of initial data a changed form saves.  src: modding community (Buffout 4 PDB)
 uint32_t BGSSaveLoadInitialData::GetInitialDataType(TESForm* apForm, BGSChangeFlags aiChangeFlags)
 {
-    ENUM_FORM_ID formType = static_cast<ENUM_FORM_ID>(apForm->formType);
-    return GetInitialDataType(apForm->formID, formType, aiChangeFlags);
+    ENUM_FORM_ID formType = static_cast<ENUM_FORM_ID>(apForm->cFormType);
+    return GetInitialDataType(apForm->iFormID, formType, aiChangeFlags);
 }
 }   // namespace ns_BGSSaveLoadInitialData_GetInitialDataType_TESForm
 
@@ -908,14 +908,14 @@ public:
   virtual void FormMethod71();
   virtual void FormMethod72();
   virtual void FormMethod73();
-  TESFileArray* pSourceFiles;
-  unsigned uiFormFlags;
-  unsigned uiFormID;
-  unsigned short usInGameFormFlags;
+  TESFileArray* SourceFiles;
+  unsigned iFormFlags;
+  unsigned iFormID;
+  unsigned short sInGameFormFlags;
   unsigned char cFormType;
-  bool GetFormFlag(unsigned bit) const { return (uiFormFlags >> bit) & 1; }
+  bool GetFormFlag(unsigned bit) const { return (iFormFlags >> bit) & 1; }
   ENUM_FORM_ID GetFormType() const { return (ENUM_FORM_ID)cFormType; }
-  unsigned GetFormID() const { return uiFormID; }
+  unsigned GetFormID() const { return iFormID; }
   static TESForm *GetFormByNumericID(unsigned aiSearchID);
   void SetInGameFormFlags(unsigned short ausFlags, bool abBool);
 };
@@ -1009,11 +1009,11 @@ public:
   unsigned angleAlignment;
   NiPoint3 Location;
   unsigned locAlignment;
-  TESForm *pBaseObject;
+  TESForm *data_pObjectReference;
   void *renderState;
   LOADED_REF_DATA *pLoadedData;
-  BGSInventoryList* refState;
-  ExtraDataList *pExtraList;
+  BGSInventoryList* pInventoryList;
+  ExtraDataList *spExtraList;
 };
 class BGSSaveGameBuffer {
 public:
@@ -1049,7 +1049,7 @@ public:
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 public:
   char fileData[8];
-  unsigned char ucVersion;
+  unsigned char Header_cVersion;
 };
 class BGSSaveLoadFormIDMap {
 public:
@@ -1064,7 +1064,7 @@ public:
 extern BGSSaveLoadGame *pSaveLoadGame;
 class BGSLoadGameSubBuffer {
 public:
-  void *pData;
+  void *Buffer;
   void SaveGame(BGSSaveGameBuffer *);
 };
 #pragma pack(push, 1)
@@ -1079,17 +1079,17 @@ template <class T> struct ExteriorCellData {
   T x, y;
   unsigned detach;
 };
-struct RefLocationData {
-  BGSNumericIDIndex location;
-  NiPoint3 pos, angle;
+struct ReferenceLocationInitialData {
+  BGSNumericIDIndex LocationIDIndex;
+  NiPoint3 Location, Angle;
 };
-struct CreatedRefData : RefLocationData {
-  unsigned char flags;
-  BGSNumericIDIndex base;
+struct CreatedReferenceInitialData : ReferenceLocationInitialData {
+  unsigned char cCreatedReferenceFlags;
+  BGSNumericIDIndex BoundIDIndex;
 };
-struct MovedRefData : RefLocationData {
-  BGSNumericIDIndex original;
-  short x, y;
+struct MovedReferenceInitialData : ReferenceLocationInitialData {
+  BGSNumericIDIndex OriginalLocationIDIndex;
+  short sOriginalCellX, sOriginalCellY;
 };
 #pragma pack(pop)
 extern int TESObjectCELL_GetDataX(TESObjectCELL const *);
@@ -1159,10 +1159,10 @@ BGSSaveLoadInitialData::SaveInitialData(BGSSaveFormBuffer *apSaveGameBuffer,
   case Location: {
     TESObjectREFR *ref = static_cast<TESObjectREFR *>(apForm);
     TESForm *location = GetSaveLocationFormForRef_TESObjectREFR(ref);
-    RefLocationData refLocationData;
-    refLocationData.location.SetNumericID(location->uiFormID);
-    refLocationData.pos = ref->Location;
-    refLocationData.angle = ref->Angle;
+    ReferenceLocationInitialData refLocationData;
+    refLocationData.LocationIDIndex.SetNumericID(location->iFormID);
+    refLocationData.Location = ref->Location;
+    refLocationData.Angle = ref->Angle;
     apSaveGameBuffer->SaveData(
         reinterpret_cast<const unsigned char *>(&refLocationData),
         sizeof(refLocationData));
@@ -1171,16 +1171,16 @@ BGSSaveLoadInitialData::SaveInitialData(BGSSaveFormBuffer *apSaveGameBuffer,
   case Created: {
     TESObjectREFR *ref = static_cast<TESObjectREFR *>(apForm);
     TESForm *location = GetSaveLocationFormForRef_TESObjectREFR(ref);
-    CreatedRefData createdRefData;
-    createdRefData.location.SetNumericID(location->uiFormID);
-    createdRefData.pos = ref->Location;
-    createdRefData.angle = ref->Angle;
-    createdRefData.base.SetNumericID(TESObjectREFR_GetOriginalObjectReference(ref)->uiFormID);
-    createdRefData.flags = 1;
+    CreatedReferenceInitialData createdRefData;
+    createdRefData.LocationIDIndex.SetNumericID(location->iFormID);
+    createdRefData.Location = ref->Location;
+    createdRefData.Angle = ref->Angle;
+    createdRefData.BoundIDIndex.SetNumericID(TESObjectREFR_GetOriginalObjectReference(ref)->iFormID);
+    createdRefData.cCreatedReferenceFlags = 1;
     if (TESObjectREFR_GetRefPersists(ref)) {
-      createdRefData.flags |= 2;
+      createdRefData.cCreatedReferenceFlags |= 2;
       if (TESObjectREFR_GetPermanentlyPersistent(ref))
-        createdRefData.flags |= 8;
+        createdRefData.cCreatedReferenceFlags |= 8;
     }
     apSaveGameBuffer->SaveData(
         reinterpret_cast<const unsigned char *>(&createdRefData),
@@ -1190,21 +1190,21 @@ BGSSaveLoadInitialData::SaveInitialData(BGSSaveFormBuffer *apSaveGameBuffer,
   case Moved: {
     TESObjectREFR *ref = static_cast<TESObjectREFR *>(apForm);
     TESForm *location = GetSaveLocationFormForRef_TESObjectREFR(ref);
-    MovedRefData movedRefData;
-    movedRefData.location.SetNumericID(location->uiFormID);
-    movedRefData.pos = ref->Location;
-    movedRefData.angle = ref->Angle;
+    MovedReferenceInitialData movedRefData;
+    movedRefData.LocationIDIndex.SetNumericID(location->iFormID);
+    movedRefData.Location = ref->Location;
+    movedRefData.Angle = ref->Angle;
     NiPoint3 editorLoc, editorAngle;
     TESForm *peditorLocationForm = 0;
     if (ref->GetEditorLocation(editorLoc, editorAngle, peditorLocationForm,
                                0)) {
-      movedRefData.original.SetNumericID(peditorLocationForm->uiFormID);
-      movedRefData.x = (short)WorldToCellCoord(editorLoc.x);
-      movedRefData.y = (short)WorldToCellCoord(editorLoc.y);
+      movedRefData.OriginalLocationIDIndex.SetNumericID(peditorLocationForm->iFormID);
+      movedRefData.sOriginalCellX = (short)WorldToCellCoord(editorLoc.x);
+      movedRefData.sOriginalCellY = (short)WorldToCellCoord(editorLoc.y);
     } else {
-      movedRefData.x = 0;
-      movedRefData.y = 0;
-      TESForm *baseObject = ref->pBaseObject;
+      movedRefData.sOriginalCellX = 0;
+      movedRefData.sOriginalCellY = 0;
+      TESForm *baseObject = ref->data_pObjectReference;
       unsigned refID = ref->GetFormID();
       unsigned baseID = baseObject->GetFormID();
       SaveGameWarning("Could not get editor location for reference '%s' (%08X) of type '%s' (%08X), %s", ref->GetFormEditorID(), refID,
@@ -1219,11 +1219,11 @@ BGSSaveLoadInitialData::SaveInitialData(BGSSaveFormBuffer *apSaveGameBuffer,
   }
   TESObjectREFR *ref = apForm->AsReference();
   if (ref && aiChangeFlags.GetFlag(2)) {
-    BGSLoadGameSubBuffer savedHavokData = ExtraDataList_GetSavedHavokData(ref->pExtraList);
+    BGSLoadGameSubBuffer savedHavokData = ExtraDataList_GetSavedHavokData(ref->spExtraList);
     if ((ref->Get3D() &&
          (ref->pLoadedData ? ref->pLoadedData->HasHavok() : false)) ||
-        !savedHavokData.pData) {
-      unsigned char ucversion = apSaveGameBuffer->ucVersion;
+        !savedHavokData.Buffer) {
+      unsigned char ucversion = apSaveGameBuffer->Header_cVersion;
       apSaveGameBuffer->SaveData(&ucversion, 1);
       unsigned isizePosition = apSaveGameBuffer->StartVariableSizedValue();
       unsigned start = apSaveGameBuffer->uiPosition;
@@ -1357,7 +1357,7 @@ namespace ns_BGSSaveLoadInitialData_lambda_73d13b16_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1369,11 +1369,11 @@ bool BGSSaveLoadInitialData_lambda_73d13b16_operator_call(void* context, Entry**
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

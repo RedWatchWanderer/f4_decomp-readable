@@ -58,12 +58,12 @@ class NiCloningProcess
     CloneMap cloneMap;
     void* pad2;
     ProcessedMap processMap;
-    unsigned copyType;
-    unsigned char appendChar;
-    NiPoint3 scale;
-    NiCloningProcess() : copyType(NiObjectNET_ms_eCopyType), appendChar(NiObjectNET_ms_cAppendCharacter)
+    unsigned m_eCopyType;
+    unsigned char m_cAppendChar;
+    NiPoint3 Scale;
+    NiCloningProcess() : m_eCopyType(NiObjectNET_ms_eCopyType), m_cAppendChar(NiObjectNET_ms_cAppendCharacter)
     {
-        scale.x = scale.y = scale.z = 1.0f;
+        Scale.x = Scale.y = Scale.z = 1.0f;
     }
 };
 
@@ -216,13 +216,13 @@ extern ModelDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(Entry*);
 struct ModelHandle
 {
-    Entry* entry;
-    ModelHandle() : entry(0) {}
+    Entry* pEntry;
+    ModelHandle() : pEntry(0) {}
     ~ModelHandle()
     {
-        if (entry)
+        if (pEntry)
         {
-            Entry* released = entry;
+            Entry* released = pEntry;
             ModelDB* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
             if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(released))
                 db->ReleaseQueue.Push(released, 511);
@@ -231,13 +231,13 @@ struct ModelHandle
 };
 struct ModelArgs
 {
-    int lod;
-    unsigned loadLevel;
+    int eLODFadeMult;
+    unsigned uiLoadLevel;
     unsigned char prepareAfterLoad : 1, faceGenModel : 1, useErrorMarker : 1, performProcess : 1,
         createFadeNode : 1, loadTextures : 1;
     ModelArgs(int aLod = 0, unsigned aLoadLevel = 0, bool aPrepare = true, bool aFaceGen = false,
               bool aErrorMarker = true, bool aProcess = true, bool aFade = false, bool aTextures = true)
-        : lod(aLod), loadLevel(aLoadLevel), prepareAfterLoad(aPrepare), faceGenModel(aFaceGen),
+        : eLODFadeMult(aLod), uiLoadLevel(aLoadLevel), prepareAfterLoad(aPrepare), faceGenModel(aFaceGen),
           useErrorMarker(aErrorMarker), performProcess(aProcess), createFadeNode(aFade),
           loadTextures(aTextures)
     {
@@ -298,7 +298,7 @@ NiAVObject* BipedAnim::LoadAndAttachAddOn(TESModel* apModel, BIPED_OBJECT aeAtta
     if (!BSModelDB_Demand_BSResource(path, handle, argstype))
     {
         NiCloningProcess cloneData;
-        source = handle.entry->node;
+        source = handle.pEntry->node;
         if (part)
             BSModelDB_HandleListHead_Add(&part->HandleList, handle);
         NiPointer<NiNode> clone;

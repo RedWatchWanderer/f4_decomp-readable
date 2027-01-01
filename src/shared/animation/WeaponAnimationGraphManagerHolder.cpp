@@ -23,7 +23,7 @@ struct WeaponAnimationGraphManagerHolder
     void* m8; // +0x8
     int uiRefCount; // +0x10
     uint8_t pad14[4];
-    void* __restrict m18; // +0x18
+    void* __restrict spAnimationGraphManager; // +0x18
     int hOwner_iBits; // +0x20
 };
 
@@ -37,7 +37,7 @@ void* WeaponAnimationGraphManagerHolder_ctor(WeaponAnimationGraphManagerHolder* 
     apThis->uiRefCount = 0;
     (&apThis->m0)[0] = WeaponAnimationGraphManagerHolder_vftable_IAnimationGraphManagerHolder;
     apThis->m8 = WeaponAnimationGraphManagerHolder_vftable_BSTEventSink;
-    (&apThis->m18)[0] = 0;
+    (&apThis->spAnimationGraphManager)[0] = 0;
     (&apThis->hOwner_iBits)[0] = 0;
     return apThis;
 }
@@ -55,14 +55,14 @@ struct WeaponAnimationGraphManagerHolder {
     void* vtable;
     void* vtable08;
     uint64_t unk10;
-    RefCounted* ptr18;
+    RefCounted* spAnimationGraphManager;
 };
 
 extern "C" void WeaponAnimationGraphManagerHolder_dtor(WeaponAnimationGraphManagerHolder* self)
 {
     self->vtable = &WeaponAnimationGraphManagerHolder_vftable_IAnimationGraphManagerHolder;
     self->vtable08 = &WeaponAnimationGraphManagerHolder_vftable_BSTEventSink;
-    RefCounted* p = self->ptr18;
+    RefCounted* p = self->spAnimationGraphManager;
     if (p != nullptr) {
         if (_InterlockedDecrement(&p->refCount) == 0) {
             void** vt = *reinterpret_cast<void***>(p);
@@ -127,53 +127,53 @@ public:
 
     void DecRef()
     {
-        if (_InterlockedDecrement(&refCount) == 0) {
+        if (_InterlockedDecrement(&uiRefCount) == 0) {
             delete this;
         }
     }
 
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // src: reasoned name. A counted smart pointer.
 struct OutCountedDPointer {
-    OutCountedD* object;  // 00
+    OutCountedD* pPtr;  // 00
 };
 
 // src: reasoned name. An owner with a counted member at +0x18.
 struct OutCountedDOwner18 {
     char unk00[0x18];
-    OutCountedD* member;  // 18
+    OutCountedD* spAnimationGraphManager;  // 18
 };
 
 // src: reasoned name (one instance of a getter template). Copies the owner's member into the smart pointer (taking a
 // reference, dropping the old one) and says whether there is one.
 bool WeaponAnimationGraphManagerHolder_GetAnimationGraphManagerImpl(OutCountedDOwner18* owner, OutCountedDPointer* result)
 {
-    OutCountedD* object = owner->member;
-    OutCountedD* old = result->object;
+    OutCountedD* object = owner->spAnimationGraphManager;
+    OutCountedD* old = result->pPtr;
     if (object != old) {
         if (object) {
-            _InterlockedIncrement(&object->refCount);
+            _InterlockedIncrement(&object->uiRefCount);
         }
-        result->object = object;
+        result->pPtr = object;
         if (old) {
             old->DecRef();
         }
     }
-    return result->object != 0;
+    return result->pPtr != 0;
 }
 
 // @f4 0x1408226c0  shared/animation/WeaponAnimationGraphManagerHolder.cpp:108
 namespace ns_WeaponAnimationGraphManagerHolder_SetAnimationGraphManagerImpl {
 struct BSAnimationGraphManager {
     virtual ~BSAnimationGraphManager();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 struct WeaponAnimationGraphManagerHolder {
     char unknown[0x18];
-    BSAnimationGraphManager* manager;
+    BSAnimationGraphManager* spAnimationGraphManager;
 
     bool SetAnimationGraphManagerImpl(BSAnimationGraphManager* const& value);
 };
@@ -181,13 +181,13 @@ struct WeaponAnimationGraphManagerHolder {
 bool WeaponAnimationGraphManagerHolder::SetAnimationGraphManagerImpl(BSAnimationGraphManager* const& arspAnimGraphMgr)
 {
     BSAnimationGraphManager* next = arspAnimGraphMgr;
-    BSAnimationGraphManager* previous = manager;
+    BSAnimationGraphManager* previous = spAnimationGraphManager;
     if (next != previous) {
         if (next) {
-            _InterlockedIncrement(&next->refCount);
+            _InterlockedIncrement(&next->uiRefCount);
         }
-        manager = next;
-        if (previous && _InterlockedDecrement(&previous->refCount) == 0) {
+        spAnimationGraphManager = next;
+        if (previous && _InterlockedDecrement(&previous->uiRefCount) == 0) {
             delete previous;
         }
     }
@@ -256,14 +256,14 @@ struct WeaponAnimationGraphManagerHolder {
     char reserved[8];
     GraphUpdateState update;
     char reserved10[0x10];
-    unsigned int context;
+    unsigned int hOwner;
 };
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 void BSTEventSource_BSAnimationGraphEvent_RegisterSink(GraphUpdateState* graphState, GraphUpdateState* managerState);
 
 bool WeaponAnimationGraphManagerHolder_SetupAnimEventSinks(WeaponAnimationGraphManagerHolder* holder, AnimationGraph* const* aspNewGraph) {
-    if (*aspNewGraph && holder->context != BSUntypedPointerHandle_21_5_hNull) {
+    if (*aspNewGraph && holder->hOwner != BSUntypedPointerHandle_21_5_hNull) {
         BSTEventSource_BSAnimationGraphEvent_RegisterSink(&(*aspNewGraph)->update, &holder->update);
     }
     return *aspNewGraph != 0;
@@ -460,11 +460,11 @@ bool WeaponAnimationGraphManagerHolder_lambda_a9dbbb9f_helper_func_cdecl(void* c
 // @f4 0x140822b60
 namespace ns_WeaponAnimationGraphManagerHolder_scalar_deleting_dtor {
 // Reference: saved FNV nimaterialcolorcontroller.cpp retained-member/base/delete workflow; target's secondary event-sink vptr transitions independently resolved.
-struct BSAnimationGraphManager {virtual ~BSAnimationGraphManager();long count;};inline void Release(BSAnimationGraphManager* p){if(p && !_InterlockedDecrement(&p->count))delete p;}
+struct BSAnimationGraphManager {virtual ~BSAnimationGraphManager();long uiRefCount;};inline void Release(BSAnimationGraphManager* p){if(p && !_InterlockedDecrement(&p->uiRefCount))delete p;}
 struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;extern const unsigned char WeaponAnimationGraphManagerHolder_vftable_IAnimationGraphManagerHolder[],WeaponAnimationGraphManagerHolder_vftable_BSTEventSink[],BSTEventSink_BSAnimationGraphEvent_vftable[];
 // src: original RTTI WeaponAnimationGraphManagerHolder and BSTEventSink<BSAnimationGraphEvent>.
-struct WeaponAnimationGraphManagerHolder {const void* vtable0;const void* vtable8;void* field10;BSAnimationGraphManager* child;void IAnimationGraphManagerHolder_dtor();WeaponAnimationGraphManagerHolder* WeaponAnimationGraphManagerHolder_scalar_deleting_dtor(unsigned);};
-WeaponAnimationGraphManagerHolder* WeaponAnimationGraphManagerHolder::WeaponAnimationGraphManagerHolder_scalar_deleting_dtor(unsigned flags){vtable0=WeaponAnimationGraphManagerHolder_vftable_IAnimationGraphManagerHolder;vtable8=WeaponAnimationGraphManagerHolder_vftable_BSTEventSink;Release(child);vtable8=BSTEventSink_BSAnimationGraphEvent_vftable;IAnimationGraphManagerHolder_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
+struct WeaponAnimationGraphManagerHolder {const void* vtable0;const void* vtable8;void* field10;BSAnimationGraphManager* spAnimationGraphManager;void IAnimationGraphManagerHolder_dtor();WeaponAnimationGraphManagerHolder* WeaponAnimationGraphManagerHolder_scalar_deleting_dtor(unsigned);};
+WeaponAnimationGraphManagerHolder* WeaponAnimationGraphManagerHolder::WeaponAnimationGraphManagerHolder_scalar_deleting_dtor(unsigned flags){vtable0=WeaponAnimationGraphManagerHolder_vftable_IAnimationGraphManagerHolder;vtable8=WeaponAnimationGraphManagerHolder_vftable_BSTEventSink;Release(spAnimationGraphManager);vtable8=BSTEventSink_BSAnimationGraphEvent_vftable;IAnimationGraphManagerHolder_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
 }   // namespace ns_WeaponAnimationGraphManagerHolder_scalar_deleting_dtor
 
 // @f4 0x142a6cac0  bsmain/bspointerhandlemanager.h:615

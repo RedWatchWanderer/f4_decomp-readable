@@ -51,10 +51,10 @@ namespace ns_BGSSceneActionPackage_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -64,10 +64,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BGSSceneActionPackage_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -186,7 +186,7 @@ public:
     static void AddCompileIndex(uint32_t& formID, TESFile* file);
 
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;         // 1a
+    uint8_t cFormType;         // 1a
     uint8_t pad1b[0x20 - 0x1b];
 };
 
@@ -239,25 +239,25 @@ public:
     virtual void InitItem(BGSScene* scene);                       // slot 2
 
     uint64_t unk20;                 // 20
-    PackageArray m_packages;        // 28
+    PackageArray PackagesA;        // 28
 };
 
 // src: RTTI (vtable slot 2 of BGSSceneActionPackage)
 void BGSSceneActionPackage::InitItem(BGSScene* apParentScene)
 {
     BGSSceneAction_InitItem(apParentScene);
-    for (uint32_t i = 0; i < m_packages.size; ++i) {
-        uint32_t iid = (uint32_t)(uintptr_t)m_packages.data_()[i];
+    for (uint32_t i = 0; i < PackagesA.size; ++i) {
+        uint32_t iid = (uint32_t)(uintptr_t)PackagesA.data_()[i];
         TESForm::AddCompileIndex(iid, apParentScene->GetFile(-1));
         if (iid) {
             TESForm* form = TESForm_GetFormByNumericID(iid);
-            if (form && form->m_formType == 0x52 && ((TESPackage*)form)->TESPackage_QInterruptOverrideType() != PIO_COMBAT)
-                m_packages.data_()[i] = (TESPackage*)form;
+            if (form && form->cFormType == 0x52 && ((TESPackage*)form)->TESPackage_QInterruptOverrideType() != PIO_COMBAT)
+                PackagesA.data_()[i] = (TESPackage*)form;
             else
                 iid = 0;
         }
         if (!iid) {
-            m_packages.RemoveAt(i);
+            PackagesA.RemoveAt(i);
             --i;
         }
     }
@@ -306,8 +306,8 @@ uint64_t BGSSceneActionPackage_EndAction(uint64_t self)
 namespace ns_BGSSceneActionPackage_CleanUpActionActor {
 struct BGSSceneActionPackage;
 struct Object3;
-struct Object4;
-struct Object5;
+struct Actor;
+struct AIProcess;
 struct Object6;
 struct NiRefObject;
 
@@ -334,18 +334,18 @@ struct Object3
     unsigned char m1a; // +0x1a
 };
 
-struct Object4
+struct Actor
 {
     uint8_t pad0[0x300];
-    Object5* m300; // +0x300
+    AIProcess* pCurrentProcess; // +0x300
     uint8_t pad308[0x134];
-    int m43c; // +0x43c
+    int uiFlags; // +0x43c
 };
 
-struct Object5
+struct AIProcess
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* CurrentPackage_pPackage; // +0x20
 };
 
 struct Object6
@@ -363,9 +363,9 @@ struct NiRefObject
 
 
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*);
-unsigned char BGSScene_IsScenePackageActionActive(void*, void*, Object4*);
+unsigned char BGSScene_IsScenePackageActionActive(void*, void*, Actor*);
 void* TESQuest_GetAliasedRef(void*, void*, int);
-void* AIProcess_CheckforNewPackage(void*, Object4*, unsigned char);
+void* AIProcess_CheckforNewPackage(void*, Actor*, unsigned char);
 
 void BGSSceneActionPackage_CleanUpActionActor(BGSSceneActionPackage* apThis, BGSScene* apParentScene)
 {
@@ -380,29 +380,29 @@ void BGSSceneActionPackage_CleanUpActionActor(BGSSceneActionPackage* apThis, BGS
     {
         value3 = ((void**)apThis->PackagesA_pBuffer)[(unsigned int)apThis->iCurrentPackIndex];
     }
-    Object4* value18 = 0;
+    Actor* value18 = 0;
     void* value19 = spref;
     if (spref != 0)
     {
-        Object4* value13 = 0;
+        Actor* value13 = 0;
         Object6* value14 = (Object6*)spref;
         if (value3 != 0)
         {
-            Object4* value11 = (Object4*)(spref->m1a == 0x41 ? spref : 0);
+            Actor* value11 = (Actor*)(spref->m1a == 0x41 ? spref : 0);
             void* value12 = spref;
             if ((spref->m1a == 0x41 ? spref : 0) != 0)
             {
-                Object4* sub = (Object4*)(spref->m1a == 0x41 ? spref : 0);
+                Actor* sub = (Actor*)(spref->m1a == 0x41 ? spref : 0);
                 void* value9 = spref;
-                void* value10 = sub->m300;
-                if (sub->m300 != 0 && sub->m300->m20 == value3)
+                void* value10 = sub->pCurrentProcess;
+                if (sub->pCurrentProcess != 0 && sub->pCurrentProcess->CurrentPackage_pPackage == value3)
                 {
                     void* value5 = spref;
-                    void* value6 = sub->m300;
+                    void* value6 = sub->pCurrentProcess;
                     unsigned char result3 = BGSScene_IsScenePackageActionActive(apParentScene, value3, sub);
                     if (result3 == 0)
                     {
-                        sub->m43c &= -2;
+                        sub->uiFlags &= -2;
                         if ((((uint8_t)(apThis->iFlags >> 7) & 1)) == 0)
                         {
                             AIProcess_CheckforNewPackage(value6, sub, 1);
@@ -443,11 +443,11 @@ struct BGSSceneActionPackage {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t index;
+    uint32_t iCurrentPackIndex;
     uint32_t unk24;
     uint64_t PackagesA_pBuffer;
     uint64_t unk30;
-    uint32_t count;
+    uint32_t PackagesA_iSize;
 };
 
 void BGSSceneAction_LoadGame(BGSSceneActionPackage* package, LoadContext* context, SaveStream* stream) throw();
@@ -455,9 +455,9 @@ void BGSSceneAction_LoadGame(BGSSceneActionPackage* package, LoadContext* contex
 // Reads the selected index, keeps it inside the list, then lets the base loader continue.
 void BGSSceneActionPackage::LoadGame(LoadContext* context, SaveStream* stream) throw()
 {
-    BGSLoadGameBuffer_LoadDataEndian(stream, &index, 4, 4);
-    if (index >= count) {
-        index = count - 1;
+    BGSLoadGameBuffer_LoadDataEndian(stream, &iCurrentPackIndex, 4, 4);
+    if (iCurrentPackIndex >= PackagesA_iSize) {
+        iCurrentPackIndex = PackagesA_iSize - 1;
     }
     BGSSceneAction_LoadGame(this, context, stream);
 }
@@ -471,29 +471,29 @@ struct SceneWriteBuffer
     void* allocator;
     uint8_t* data;
     uint32_t capacity;
-    uint32_t length;
+    uint32_t iBufferPosition;
 
     void WritePackageId(uint32_t id)
     {
-        const uint32_t newLength = length + sizeof(id);
+        const uint32_t newLength = iBufferPosition + sizeof(id);
         if (newLength > capacity)
             BGSSaveGameBuffer_ExpandBuffer(this, newLength);
-        memcpy(data + length, &id, sizeof(id));
-        length = newLength;
+        memcpy(data + iBufferPosition, &id, sizeof(id));
+        iBufferPosition = newLength;
     }
 };
 
 struct SceneActionPackage
 {
     std::aligned_storage<0x20, 8>::type actionState;
-    uint32_t packageId;
+    uint32_t iCurrentPackIndex;
 };
 
 void BGSSceneAction_SaveGame(const SceneActionPackage* action, SceneWriteBuffer* buffer);
 
 void BGSSceneActionPackage_SaveGame(const SceneActionPackage* action, SceneWriteBuffer* buffer)
 {
-    buffer->WritePackageId(action->packageId);
+    buffer->WritePackageId(action->iCurrentPackIndex);
     BGSSceneAction_SaveGame(action, buffer);
 }
 
@@ -833,10 +833,10 @@ namespace ns_BGSSceneActionPackage_lambda_c070f5e4_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -846,10 +846,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BGSSceneActionPackage_lambda_c070f5e4_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -984,93 +984,93 @@ uint32_t BSTArray_ForEach_TESPackage(ItemArray* items, Context* functor)
 // ActorValue_QWAITING_FOR_PLAYER: the pointer at +0x278 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
 struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
-    uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
-    uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
-    uint64_t unk1E0;  // 1E0
-    uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
-    uint64_t unk240;  // 240
-    uint64_t unk248;  // 248
-    uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
-    uint64_t unk270;  // 270
-    void*    value;  // 278
+    uint64_t pABSORB_CHANCE;  // 00
+    uint64_t pACTION_POINTS;  // 08
+    uint64_t pAGGRESSION;  // 10
+    uint64_t pAGILITY;  // 18
+    uint64_t pAIM_STABILITY;  // 20
+    uint64_t pALCHEMY;  // 28
+    uint64_t pANIMATION_MULT;  // 30
+    uint64_t pARMOR_PERKS;  // 38
+    uint64_t pASSISTANCE;  // 40
+    uint64_t pATTACK_DAMAGE_MULT;  // 48
+    uint64_t pBLINDNESS;  // 50
+    uint64_t pBLOCK;  // 58
+    uint64_t pBLOODY_MESS;  // 60
+    uint64_t pBOW_SPEED_BONUS;  // 68
+    uint64_t pBOW_STAGGER_BONUS;  // 70
+    uint64_t pBRAIN_CONDITION;  // 78
+    uint64_t pCARRY_WEIGHT;  // 80
+    uint64_t pCHARISMA;  // 88
+    uint64_t pCOMBAT_HEALTH_REGEN_MULT;  // 90
+    uint64_t pCONFIDENCE;  // 98
+    uint64_t pCRITICAL_CHANCE;  // A0
+    uint64_t pDAMAGE_RESISTANCE;  // A8
+    uint64_t pDEAFNESS;  // B0
+    uint64_t pENCHANTING;  // B8
+    uint64_t pENDURANCE;  // C0
+    uint64_t pENDURANCE_CONDITION;  // C8
+    uint64_t pEXPERIENCE;  // D0
+    uint64_t pHEALTH;  // D8
+    uint64_t pHEAL_RATE_MULT;  // E0
+    uint64_t pIDLE_CHATTER_TIME_MIN;  // E8
+    uint64_t pIDLE_CHATTER_TIME_MAX;  // F0
+    uint64_t pIGNORE_CRIPPLED_LIMBS;  // F8
+    uint64_t pINTELLIGENCE;  // 100
+    uint64_t pINVISIBILITY;  // 108
+    uint64_t pKARMA;  // 110
+    uint64_t pLEFT_ATTACK_CONDITION;  // 118
+    uint64_t pLEFT_ITEM_CHARGE;  // 120
+    uint64_t pLEFT_MOBILITY_CONDITION;  // 128
+    uint64_t pLEFT_WEAPON_SPEED_MULT;  // 130
+    uint64_t pLOCKPICKING;  // 138
+    uint64_t pLUCK;  // 140
+    uint64_t pMASS;  // 148
+    uint64_t pMELEE_DAMAGE;  // 150
+    uint64_t pMORALITY;  // 158
+    uint64_t pMOVEMENT_NOISE_MULT;  // 160
+    uint64_t pNIGHT_EYE_BONUS;  // 168
+    uint64_t pPERCEPTION;  // 170
+    uint64_t pPERCEPTION_CONDITION;  // 178
+    uint64_t pPICKPOCKET;  // 180
+    uint64_t pPOISON_RESISTANCE;  // 188
+    uint64_t pPOWER_ARMOR_BATTERY;  // 190
+    uint64_t pPOWER_ARMOR_HEAD_CONDITION;  // 198
+    uint64_t pPOWER_ARMOR_TORSO_CONDITION;  // 1A0
+    uint64_t pPOWER_ARMOR_LEFT_ARM_CONDITION;  // 1A8
+    uint64_t pPOWER_ARMOR_RIGHT_ARM_CONDITION;  // 1B0
+    uint64_t pPOWER_ARMOR_LEFT_LEG_CONDITION;  // 1B8
+    uint64_t pPOWER_ARMOR_RIGHT_LEG_CONDITION;  // 1C0
+    uint64_t pRAD_HEALTH_MAX;  // 1C8
+    uint64_t pRADS;  // 1D0
+    uint64_t pFATIGUE_AP_MAX;  // 1D8
+    uint64_t pFATIGUE;  // 1E0
+    uint64_t pREFLECT_DAMAGE;  // 1E8
+    uint64_t pRESTORE_CONDITION_RATE;  // 1F0
+    uint64_t pRIGHT_ATTACK_CONDITION;  // 1F8
+    uint64_t pRIGHT_ITEM_CHARGE;  // 200
+    uint64_t pRIGHT_MOBILITY_CONDITION;  // 208
+    uint64_t pROTATION_SPEED_CONDITION;  // 210
+    uint64_t pSHIELD_PERKS;  // 218
+    uint64_t pSHOUT_RECOVERY_MULT;  // 220
+    uint64_t pSNEAK;  // 228
+    uint64_t pSPEECHCRAFT;  // 230
+    uint64_t pSPEED_MULT;  // 238
+    uint64_t pSTAMINA;  // 240
+    uint64_t pSTRENGTH;  // 248
+    uint64_t pSUSPICIOUS;  // 250
+    uint64_t pTELEKINESIS;  // 258
+    uint64_t pUNARMED_DAMAGE;  // 260
+    uint64_t pVANS_PERK;  // 268
+    uint64_t pWARD_POWER;  // 270
+    void*    pWAITING_FOR_PLAYER;  // 278
 };
 
 Inner* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* ActorValue_QWAITING_FOR_PLAYER()
 {
-    return BSTSingletonImplicit_ActorValue_QInstance()->value;
+    return BSTSingletonImplicit_ActorValue_QInstance()->pWAITING_FOR_PLAYER;
 }
 
 // @f4 0x1429d5110  bsmain/bspointerhandlemanager.h:615

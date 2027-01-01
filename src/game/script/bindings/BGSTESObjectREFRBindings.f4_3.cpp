@@ -44,7 +44,7 @@ public:
     char pHead[0x08];
     BaseExtraList list;
     char unk18[0x08];
-    BSReadWriteLock lock;
+    BSReadWriteLock ExtraRWLock;
 
     void SetAttachRef(BSPointerHandle<class TESObjectREFR, BSUntypedPointerHandle<21, 5> > handle);
     void AddAttachRefChild(BSPointerHandle<class TESObjectREFR, BSUntypedPointerHandle<21, 5> > handle);
@@ -80,7 +80,7 @@ public:
 class TESObjectREFR : public TESForm {
 public:
     char ppTail[0xf8];
-    ExtraDataList* extraList;
+    ExtraDataList* spExtraList;
 
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetHandle();
     void StoreRefAttachNodeInitialPosition();
@@ -96,7 +96,7 @@ void AttachRefHelper(TESObjectREFR* arAttachParent, TESObjectREFR* arAttachChild
     }
 
     arAttachChild->AddChange(0x40000000);
-    ExtraDataList* childExtra = arAttachChild->extraList;
+    ExtraDataList* childExtra = arAttachChild->spExtraList;
     childExtra->SetAttachRef(arAttachParent->GetHandle());
     arAttachChild->SetInGameFormFlags(4, true);
     arAttachParent->SetInGameFormFlags(4, true);
@@ -106,17 +106,17 @@ void AttachRefHelper(TESObjectREFR* arAttachParent, TESObjectREFR* arAttachChild
         if (arAttachParent->Get3D()) {
             bool has = false;
             {
-                ExtraDataList* extra = arAttachParent->extraList;
-                BSAutoLock<BSReadWriteLock, BSAutoReadLockPolicy> lock(extra->lock);
+                ExtraDataList* extra = arAttachParent->spExtraList;
+                BSAutoLock<BSReadWriteLock, BSAutoReadLockPolicy> lock(extra->ExtraRWLock);
                 has = extra->list.HasExtra(EXTRA_ATTACH_REF_CHILDREN);
             }
             if (!has) {
-                arAttachParent->extraList->AddAttachRefChild(hchildRef);
+                arAttachParent->spExtraList->AddAttachRefChild(hchildRef);
                 arAttachParent->StoreRefAttachNodeInitialPosition();
                 break;
             }
         }
-        arAttachParent->extraList->AddAttachRefChild(hchildRef);
+        arAttachParent->spExtraList->AddAttachRefChild(hchildRef);
     } while (false);
 
     if (arAttachChild->Get3D()) {

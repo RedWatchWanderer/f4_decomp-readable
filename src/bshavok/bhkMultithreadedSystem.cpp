@@ -478,7 +478,7 @@ extern "C" {
     void bhkThreadPool_ProcessJobQueueFn_address(void*);
 }
 
-struct BSNonReentrantSpinLock { volatile long m_lock; };
+struct BSNonReentrantSpinLock { volatile long uiLock; };
 
 struct hkThreadPool {
     void* m_vtable;                          // +0x00
@@ -499,7 +499,7 @@ struct Retry { unsigned int n; };
 void bhkThreadPool::processJobQueue(hkJobQueue* apJobQueue, hkJobType) {
     LockRef lock = { &JobListProtect };
     Retry retry = { 0 };
-    while (_InterlockedCompareExchange(&lock.p->m_lock, 1, 0) != 0) {
+    while (_InterlockedCompareExchange(&lock.p->uiLock, 1, 0) != 0) {
         if (retry.n < 10000) { ++retry.n; Sleep(0); }
         else Sleep(1);
     }
@@ -512,7 +512,7 @@ void bhkThreadPool::processJobQueue(hkJobQueue* apJobQueue, hkJobType) {
         BSJobs_JobList_AddJob(pJobList, &bhkThreadPool_ProcessJobQueueFn_address, apJobQueue, 0);
     BSJobs_JobList_Submit(pJobList, 0, false);
 
-    if (lock.p) { _mm_mfence(); _InterlockedExchange(&lock.p->m_lock, 0); }
+    if (lock.p) { _mm_mfence(); _InterlockedExchange(&lock.p->uiLock, 0); }
 }
 }   // namespace ns_bhkThreadPool_processJobQueue
 

@@ -13,8 +13,8 @@ class MinBoundingSphereFinder {
 public:
   class SimplexBoundingSphere {
   public:
-    hkVector4f sphere, orientation;
-    hkSimdFloat32 toleranceRadiusSquared;
+    hkVector4f posAndRadSq, descriptor;
+    hkSimdFloat32 radPlusEpsSq;
     hkInplaceArray<hkVector4f, 4> simplex;
     hkArray<hkVector4f> pending;
 
@@ -32,8 +32,8 @@ int MinBoundingSphereFinder_SimplexBoundingSphere_GetFirstExternalVert(MinBoundi
   hkSimdFloat32 best = g_vectorfConstants_33_m128_f32_0;
   for (int i = 0; i < verts.getSize(); ++i) {
     hkVector4f offset;
-    offset.setSub(verts[i], self->sphere);
-    if (offset.lengthSquared<3>().isGreaterEqual(self->toleranceRadiusSquared)) {
+    offset.setSub(verts[i], self->posAndRadSq);
+    if (offset.lengthSquared<3>().isGreaterEqual(self->radPlusEpsSq)) {
       const hkSimdFloat32 distance = verts[i].dot<3>(orientation);
       if (distance.isLess(best)) {
         best = distance;
@@ -50,19 +50,19 @@ void MinBoundingSphereFinder::SimplexBoundingSphere::Expand(const hkVector4f &ne
   int size = simplex.getSize();
   switch (size) {
   case 1:
-    sphere = newVert;
-    sphere.setW(g_vectorfConstants_2_m128_f32_0);
+    posAndRadSq = newVert;
+    posAndRadSq.setW(g_vectorfConstants_2_m128_f32_0);
     break;
   case 2: {
-    sphere.add(newVert);
-    sphere.mul(g_vectorfConstants_18_m128_f32_0);
+    posAndRadSq.add(newVert);
+    posAndRadSq.mul(g_vectorfConstants_18_m128_f32_0);
     hkVector4f offset;
-    offset.setSub(newVert, sphere);
+    offset.setSub(newVert, posAndRadSq);
     hkVector4f squared;
     squared.setMul(offset, offset);
     const hkSimdFloat32 radiusSq = squared.horizontalAdd<3>();
-    sphere.setW(radiusSq);
-    orientation = offset;
+    posAndRadSq.setW(radiusSq);
+    descriptor = offset;
     break;
   }
   case 3:
@@ -71,15 +71,15 @@ void MinBoundingSphereFinder::SimplexBoundingSphere::Expand(const hkVector4f &ne
     hkVector4f &projected = size == 3 ? oblique : altitude;
     hkVector4f &remainder = size == 3 ? altitude : oblique;
     hkVector4f delta;
-    delta.setSub(newVert, sphere);
-    const hkSimdFloat32& dot = delta.dot<3>(orientation);
-    const hkSimdFloat32 ratio = orientation.lengthSquared<3>().reciprocal() * dot;
-    projected.setMul(orientation, ratio);
+    delta.setSub(newVert, posAndRadSq);
+    const hkSimdFloat32& dot = delta.dot<3>(descriptor);
+    const hkSimdFloat32 ratio = descriptor.lengthSquared<3>().reciprocal() * dot;
+    projected.setMul(descriptor, ratio);
     remainder = delta;
     remainder.sub(projected);
     hkSimdFloat32 obliqueSq = oblique.lengthSquared<3>();
     hkSimdFloat32 altitudeSq = altitude.lengthSquared<3>();
-    hkSimdFloat32 radiusSq = sphere.getComponent<3>();
+    hkSimdFloat32 radiusSq = posAndRadSq.getComponent<3>();
     if (obliqueSq.isGreater(radiusSq)) {
       hkInplaceArray<hkVector4f, 4> oldSimplex(simplex);
       simplex.clear();
@@ -101,8 +101,8 @@ void MinBoundingSphereFinder::SimplexBoundingSphere::Expand(const hkVector4f &ne
         const ptrdiff_t last = 3 - ptrdiff_t(a) - ptrdiff_t(b);
         hkVector4f offset;
         const hkVector4f& remaining = oldSimplex.begin()[last];
-        offset.setSub(remaining, sphere);
-        if (offset.lengthSquared<3>().isGreaterEqual(toleranceRadiusSquared))
+        offset.setSub(remaining, posAndRadSq);
+        if (offset.lengthSquared<3>().isGreaterEqual(radPlusEpsSq))
         {
           char assertBuf[512];
           hkErrStream ostr(assertBuf, sizeof(assertBuf));
@@ -117,10 +117,10 @@ void MinBoundingSphereFinder::SimplexBoundingSphere::Expand(const hkVector4f &ne
     } else {
       hkSimdFloat32 factor = ((altitudeSq + obliqueSq - radiusSq) * g_vectorfConstants_18_m128_f32_0) * altitudeSq.reciprocal();
       altitude.mul(factor);
-      sphere.add(altitude);
+      posAndRadSq.add(altitude);
       hkVector4f offset;
-      offset.setSub(newVert, sphere);
-      sphere.setW(offset.lengthSquared<3>());
+      offset.setSub(newVert, posAndRadSq);
+      posAndRadSq.setW(offset.lengthSquared<3>());
       if (size == 3) {
         hkVector4f first, second;
         const hkVector4f& a = simplex[0];
@@ -128,23 +128,23 @@ void MinBoundingSphereFinder::SimplexBoundingSphere::Expand(const hkVector4f &ne
         const hkVector4f& c = simplex[2];
         first.setSub(a, b);
         second.setSub(b, c);
-        orientation.setCross(first, second);
+        descriptor.setCross(first, second);
       }
     }
     break;
   }
   }
-  const hkSimdFloat32 square = sphere.getComponent<3>();
+  const hkSimdFloat32 square = posAndRadSq.getComponent<3>();
   const hkVector4fComparison& nonpositive = square.lessEqualZero();
-  toleranceRadiusSquared = square.sqrt<HK_ACC_23_BIT, HK_SQRT_IGNORE>();
-  toleranceRadiusSquared.zeroIfTrue(nonpositive);
-  toleranceRadiusSquared.add(epsilon_hkGeometryUtility);
-  const hkSimdFloat32 tolerance = toleranceRadiusSquared;
-  toleranceRadiusSquared.mul(tolerance);
+  radPlusEpsSq = square.sqrt<HK_ACC_23_BIT, HK_SQRT_IGNORE>();
+  radPlusEpsSq.zeroIfTrue(nonpositive);
+  radPlusEpsSq.add(epsilon_hkGeometryUtility);
+  const hkSimdFloat32 tolerance = radPlusEpsSq;
+  radPlusEpsSq.mul(tolerance);
   for (int i = 0; i < pending.getSize(); ++i) {
     hkVector4f offset;
-    offset.setSub(pending[i], sphere);
-    if (offset.lengthSquared<3>().isGreaterEqual(toleranceRadiusSquared)) {
+    offset.setSub(pending[i], posAndRadSq);
+    if (offset.lengthSquared<3>().isGreaterEqual(radPlusEpsSq)) {
       hkVector4f temp = pending[i];
       pending.removeAt(i);
       Expand(temp);

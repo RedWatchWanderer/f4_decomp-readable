@@ -105,7 +105,7 @@ public:
 
     ScrapHeap* pScrapHeap;
     void* pBuffer;
-    unsigned int uiCapacity;
+    unsigned int uiAllocSize;
 };
 
 template <class T>

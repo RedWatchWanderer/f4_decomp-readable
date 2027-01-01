@@ -46,8 +46,8 @@ private:
 };
 
 struct PacketHeader {
-  unsigned __int64 type;
-  unsigned __int64 length;
+  unsigned __int64 m_sentinel;
+  unsigned __int64 m_length;
 };
 
 static inline unsigned __int64 NetworkToHost64(unsigned __int64 value) {
@@ -67,7 +67,7 @@ int netTransportTCPIP::Receive(unsigned __int64 &len, char *&data) {
   if (recv(m_sock, reinterpret_cast<char *>(&packHeader), sizeof(packHeader), 0) <
       static_cast<int>(sizeof(PacketHeader)))
     return Disconnect();
-  const unsigned __int64 size = NetworkToHost64(packHeader.length);
+  const unsigned __int64 size = NetworkToHost64(packHeader.m_length);
   testBufferOverFlow(size, false);
   unsigned __int64 received = 0;
   while (received < size) {

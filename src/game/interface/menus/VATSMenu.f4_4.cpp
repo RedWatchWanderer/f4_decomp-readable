@@ -256,8 +256,8 @@ extern void BSInputEnableManager_EnableUserEvent(BSInputEnableManager* self, uns
                           bool abEnable, int aeSenderID);
 class BSInputEnableLayer {
 public:
-  unsigned GetLayerIndex() const { return uiLayerIndex; }
-  unsigned int uiLayerIndex;
+  unsigned GetLayerIndex() const { return uiLayerID; }
+  unsigned int uiLayerID;
 };
 
 class VATSCommand : public BSIntrusiveRefCounted {
@@ -304,10 +304,10 @@ public:
 
 class VATSCommandTargetEvent {
 public:
-  VATSCommandTargetEvent() : bHasTarget(false) {}
-  ~VATSCommandTargetEvent() { bHasTarget = false; }
-  unsigned int hTarget;
-  bool bHasTarget;
+  VATSCommandTargetEvent() : OptionalValue_hasValue(false) {}
+  ~VATSCommandTargetEvent() { OptionalValue_hasValue = false; }
+  unsigned int OptionalValue_AlignedBuffer;
+  bool OptionalValue_hasValue;
 };
 class VATSForcedEnemyHealthPercentEvent {
 public:
@@ -464,10 +464,10 @@ namespace VATSCamera {
 struct __declspec(align(16)) StateOutput {
   StateOutput& operator=(const StateOutput& arRhs);
   const NiMatrix3& GetRotation() const { return Rotation; }
-  NiPoint3& GetPosition() { return Position; }
-  const NiPoint3& GetPosition() const { return Position; }
+  NiPoint3& GetPosition() { return Translation; }
+  const NiPoint3& GetPosition() const { return Translation; }
   NiMatrix3 Rotation; // 0x00
-  NiPoint3 Position;  // 0x30
+  NiPoint3 Translation;  // 0x30
   float GetFOV() const { return fFOV; }
   float fFOV; // 0x3c
 };
@@ -483,9 +483,9 @@ public:
   struct Data {
     Data(const NiPointer<TESObjectREFR>& aspTarget, const StateOutput& arState);
     ~Data();
-    NiPointer<TESObjectREFR> spTarget;
-    void* pUnknown08;
-    const StateOutput* pSavedState;
+    NiPointer<TESObjectREFR> spREFRTarget;
+    void* spObjectTarget;
+    const StateOutput* State;
   };
 };
 class ActorLookCameraState : public BaseState {
@@ -509,13 +509,13 @@ public:
                       const NiMatrix3& arInitialRotation, float afInitialFOV);
   BaseState* GetCurrentState() const { return pCurrentState; }
   void SetCurrentState(BaseState* apState, float afTransitionSec);
-  StateOutput& GetOutput() { return Output; }
-  const StateOutput& GetOutput() const { return Output; }
-  StateOutput Output; // 0x00
+  StateOutput& GetOutput() { return CurrentStateData; }
+  const StateOutput& GetOutput() const { return CurrentStateData; }
+  StateOutput CurrentStateData; // 0x00
   char pad40[0x80 - 0x40];
   BaseState* pCurrentState; // 0x80
   char pad88[0xa0 - 0x88];
-  bool bUnknownA0; // 0xa0
+  bool bApplyTransform; // 0xa0
 };
 class Camera : public BaseCamera {
 public:
@@ -583,7 +583,7 @@ void CollectPotentialTargets(bool abOnlyAccumulated);
 struct TargetHeading {
   bool operator==(unsigned auiTargetIndex) const { return uiTargetIndex == auiTargetIndex; }
   unsigned uiTargetIndex;
-  float fHeading;
+  float fHeadingOffset;
 };
 struct ActionInfo {
   NiPointer<TESObjectREFR> spTarget;
@@ -603,14 +603,14 @@ class VatsMenuObj;
 struct TargetPriorityClosure {
   int operator()(unsigned a, unsigned b) const;
   TargetPriorityClosure(VatsMenuObj* menu, NiPoint3& position, NiPoint3& direction)
-      : pThis(menu), pcamPos(&position), pcamVec(&direction) {}
-  VatsMenuObj* pThis;
+      : __this(menu), pcamPos(&position), pcamVec(&direction) {}
+  VatsMenuObj* __this;
   NiPoint3* pcamPos;
   NiPoint3* pcamVec;
 };
 // The action visitor shares the initial aim object with the caller.
 struct AimObjClosure {
-  NiPointer<NiAVObject>* pspinitialAimObj;
+  NiPointer<NiAVObject>* spinitialAimObj;
 };
 struct ActionListFunctor {
   explicit ActionListFunctor(const AimObjClosure& fn) : pFunc(&fn) {}
@@ -826,7 +826,7 @@ void VatsMenuObj::SetMenuState(MenuStateIndex aeState) {
   case MS_FREE_LOOK: {
     VATSCamera::StateOutput freeLookState;
     freeLookState.Rotation = GetSavedCameraState().Rotation;
-    freeLookState.Position = GetSavedCameraState().GetPosition();
+    freeLookState.Translation = GetSavedCameraState().GetPosition();
     freeLookState.fFOV = NiMax(fVATSFreeLookFOVPercent.uValue.f * GetSavedCameraState().GetFOV(),
                                GetCamera().GetOutput().GetFOV());
     GetCamera().ActivateState<VATSCamera::ActorLookCameraState>(
@@ -879,7 +879,7 @@ void VatsMenuObj::SetMenuState(MenuStateIndex aeState) {
     RefreshActions(false);
     Invoke("ShowPlaybackButtons", 0);
     TaskQueueInterface::GetSingleton()->QueueVATSEffectDisable();
-    GetCamera().bUnknownA0 = false;
+    GetCamera().bApplyTransform = false;
     PlayerCamera::GetSingleton()->SetEnabled(true);
     BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, GetInputLayer()->GetLayerIndex(), 2, false, 2);
     if (!IsPlayerCoverPeeking())

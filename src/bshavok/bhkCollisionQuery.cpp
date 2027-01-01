@@ -376,8 +376,8 @@ struct bhkCollisionQueryRequest;
 
 struct bhkCollisionQueryRequest
 {
-    __m128 m0; // +0x0
-    __m128 m10; // +0x10
+    __m128 From; // +0x0
+    __m128 To; // +0x10
     uint8_t pad20[0x10];
     void* CustomCollideLayers; // +0x30
     hknpShape* spShape_m_pntr; // +0x38
@@ -392,8 +392,8 @@ extern __m128 g_vectorfConstants_2_m128_f32_0;
 
 bhkCollisionQueryRequest::bhkCollisionQueryRequest()
 {
-    this->m0 = g_vectorfConstants_2_m128_f32_0;
-    (&this->m10)[0] = g_vectorfConstants_2_m128_f32_0;
+    this->From = g_vectorfConstants_2_m128_f32_0;
+    (&this->To)[0] = g_vectorfConstants_2_m128_f32_0;
     this->CustomCollideLayers = 0;
     this->spShape_m_pntr = 0;
     this->uiFilter = 0;
@@ -404,13 +404,13 @@ bhkCollisionQueryRequest::bhkCollisionQueryRequest()
 
 // @f4 0x141dbedf0  bshavok/bhkCollisionQuery.cpp:52
 namespace ns_bhkCollisionQueryRequest_ctor_hknpRayCastQuery {
-struct Object
+struct hknpRayCastQuery
 {
     uint8_t pad_00[0xC];
-    uint32_t filterData;
+    uint32_t m_filterData_m_collisionFilterInfo;
     uint8_t pad_10[0x10];
-    __m128 origin;
-    __m128 direction;
+    __m128 m_ray_m_origin;
+    __m128 m_ray_m_direction;
 };
 
 inline __m128 SplatW(__m128 v)
@@ -418,10 +418,10 @@ inline __m128 SplatW(__m128 v)
     return _mm_shuffle_ps(v, v, 0xFF);
 }
 
-class Object2
+class bhkCollisionQueryRequest
 {
 public:
-    Object2(const Object& arQuery, unsigned char aucResultCount);
+    bhkCollisionQueryRequest(const hknpRayCastQuery& arQuery, unsigned char aucResultCount);
 
     __m128 From;
     __m128 To;
@@ -434,17 +434,17 @@ public:
 };
 
 // src: PC_PDB_2019 0x141dbedf0
-Object2::Object2(const Object& arQuery, unsigned char aucResultCount)
+bhkCollisionQueryRequest::bhkCollisionQueryRequest(const hknpRayCastQuery& arQuery, unsigned char aucResultCount)
 {
-    From = arQuery.origin;
+    From = arQuery.m_ray_m_origin;
     CustomCollideLayers = 0;
     spShape = 0;
-    (&uiFilter)[0] = arQuery.filterData;
+    (&uiFilter)[0] = arQuery.m_filterData_m_collisionFilterInfo;
     uiFlags = 0;
     reinterpret_cast<uint8_t*>(&uiFlags)[1] = 0;
     uiResultIdx = 0xFFFFFFFF;
     uiFlags |= aucResultCount << 8;
-    To = _mm_add_ps(_mm_mul_ps(SplatW(_mm_load_ps(reinterpret_cast<const float*>(&arQuery.direction))), arQuery.direction), arQuery.origin);
+    To = _mm_add_ps(_mm_mul_ps(SplatW(_mm_load_ps(reinterpret_cast<const float*>(&arQuery.m_ray_m_direction))), arQuery.m_ray_m_direction), arQuery.m_ray_m_origin);
 }
 }   // namespace ns_bhkCollisionQueryRequest_ctor_hknpRayCastQuery
 
@@ -523,7 +523,7 @@ struct HkReferencedObject
 struct hknpClosestPointsQuery
 {
     unsigned char m_padding0[0x0c];
-    unsigned int m_filterInfo;
+    unsigned int m_filterData_m_collisionFilterInfo;
     unsigned char m_padding1[0x10];
     hknpShape* m_shape;
     float m_maxDistance;
@@ -582,7 +582,7 @@ bhkCollisionQueryRequest::bhkCollisionQueryRequest(const hknpClosestPointsQuery&
     }
     spShape = shape;
 
-    unsigned int filter = arQuery.m_filterInfo;
+    unsigned int filter = arQuery.m_filterData_m_collisionFilterInfo;
     unsigned int count = aucResultCount;
     uiFlags = 2;
     uiFilter = filter;
@@ -841,7 +841,7 @@ bool bhkCollisionQueryRequest::InitializeCommand(hknpShapeCastQuery& arQuery, hk
 namespace ns_bhkCollisionQueryResult_HasHit {
 struct hknpCollisionResult {
     char unused0[0x58];
-    uint32_t active;
+    uint32_t m_queryType;
     char unused5c[4];
 };
 
@@ -857,7 +857,7 @@ bool bhkCollisionQueryResult::HasHit() const
     bool found = false;
     if (uiResultSize && pCollisionResultA) {
         for (uint32_t ui = 0; ui < uiResultSize && !found; ++ui) {
-            found = pCollisionResultA[ui].active != 0;
+            found = pCollisionResultA[ui].m_queryType != 0;
         }
     }
     return found;
@@ -868,28 +868,28 @@ bool bhkCollisionQueryResult::HasHit() const
 struct CountedItem
 {
     char pad00[0x58];
-    uint32_t flag;
+    uint32_t m_queryType;
     char pad5c[0x60 - 0x5c];
 };
 
 struct CountedArray
 {
-    CountedItem* items;
-    uint32_t count;
+    CountedItem* pCollisionResultA;
+    uint32_t uiResultSize;
 };
 
 int bhkCollisionQueryResult_GetHitCount(CountedArray* array)
 {
     int uihitCount = 0;
-    uint32_t count = array->count;
+    uint32_t count = array->uiResultSize;
     if (count == 0)
         return uihitCount;
-    CountedItem* item = array->items;
+    CountedItem* item = array->pCollisionResultA;
     if (item == 0)
         return uihitCount;
     for (uint32_t i = 0; i < count; ++i)
     {
-        if (item->flag != 0)
+        if (item->m_queryType != 0)
             ++uihitCount;
         item = (CountedItem*)((char*)item + 0x60);
     }
@@ -901,7 +901,7 @@ namespace ns_bhkCollisionQueryResult_FillCollector_hknpAllHitsCollector {
 struct hknpCollisionResult
 {
 	char pad00[0x58];
-	unsigned int uiHitBody;
+	unsigned int m_queryType;
 	char pad5C[4];
 };
 
@@ -940,7 +940,7 @@ bool bhkCollisionQueryResult::FillCollector(hknpAllHitsCollector& arHitCollector
 		{
 			for (unsigned int i = 0; i < uiResultSize; ++i)
 			{
-				if (pCollisionResultA[i].uiHitBody != 0)
+				if (pCollisionResultA[i].m_queryType != 0)
 					++uiHits;
 			}
 		}
@@ -1031,8 +1031,8 @@ struct bhkWorld {
 
 struct hknpQueryFilterData {
     uint32_t m_filterInfo;
-    uint32_t m_extra;
-    uint64_t m_rest;
+    uint32_t m_collisionFilterInfo;
+    uint64_t m_userData;
 };
 
 struct hknpCollisionQuery {
@@ -1048,13 +1048,13 @@ struct bhkCollisionQueryRequest {
 
 struct hknpBSCustomCollisionFilter {
     volatile void* vtable;
-    volatile uint32_t m_filterInfo;
+    volatile uint32_t m_memSizeAndRefCount;
     volatile uint32_t reserved0;
-    volatile unsigned char m_queryType;
+    volatile unsigned char m_type;
     volatile unsigned char reserved1[7];
-    volatile uint64_t m_collideLayers;
-    volatile uint32_t m_customFilterInfo;
-    volatile unsigned char m_flag;
+    volatile uint64_t CollideAgainstLayers;
+    volatile uint32_t CustomFilter;
+    volatile unsigned char IgnoreNoCollisionFlag;
     volatile unsigned char reserved2[3];
 };
 
@@ -1062,7 +1062,7 @@ template <class T>
 struct hkLocalArray {
     T* m_data;
     int m_size;
-    int m_capacity;
+    int m_capacityAndFlags;
     T* m_localMemory;
     int m_initialCapacity;
 };
@@ -1094,7 +1094,7 @@ void InitializeCollisionFilter(hknpCollisionQuery& arCollisionQuery,
         return;
     }
 
-    if (arCustomCollisionFilterA.m_size == (arCustomCollisionFilterA.m_capacity & 0x3fffffff))
+    if (arCustomCollisionFilterA.m_size == (arCustomCollisionFilterA.m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, &arCustomCollisionFilterA,
                                   sizeof(hknpBSCustomCollisionFilter));
 
@@ -1102,26 +1102,26 @@ void InitializeCollisionFilter(hknpCollisionQuery& arCollisionQuery,
         &arCustomCollisionFilterA.m_data[arCustomCollisionFilterA.m_size];
     if (pDefault)
     {
-        pDefault->m_filterInfo = 0xffff0001;
-        pDefault->m_queryType = hknpCollisionQueryType::GET_CLOSEST_POINTS;
+        pDefault->m_memSizeAndRefCount = 0xffff0001;
+        pDefault->m_type = hknpCollisionQueryType::GET_CLOSEST_POINTS;
         pDefault->vtable = hknpBSCustomCollisionFilter_vftable;
-        pDefault->m_collideLayers = 0;
-        pDefault->m_customFilterInfo = 0;
-        pDefault->m_flag = 0;
+        pDefault->CollideAgainstLayers = 0;
+        pDefault->CustomFilter = 0;
+        pDefault->IgnoreNoCollisionFlag = 0;
     }
 
     hknpBSCustomCollisionFilter* pFilter =
         &arCustomCollisionFilterA.m_data[arCustomCollisionFilterA.m_size];
     arCustomCollisionFilterA.m_size = arCustomCollisionFilterA.m_size + 1;
     const uint64_t layers = arQueryRequest.CustomCollideLayers;
-    pFilter->m_customFilterInfo = 0;
-    pFilter->m_collideLayers = layers;
-    pFilter->m_queryType = hknpCollisionQueryType::GET_CLOSEST_POINTS;
-    pFilter->m_flag = 0;
-    pFilter->m_customFilterInfo = arCollisionQuery.m_filterData.m_extra;
+    pFilter->CustomFilter = 0;
+    pFilter->CollideAgainstLayers = layers;
+    pFilter->m_type = hknpCollisionQueryType::GET_CLOSEST_POINTS;
+    pFilter->IgnoreNoCollisionFlag = 0;
+    pFilter->CustomFilter = arCollisionQuery.m_filterData.m_collisionFilterInfo;
     uint32_t newExtra = hknpBSCustomCollisionFilter_QueryFilterValueSC;
     arCollisionQuery.m_filter = reinterpret_cast<hknpCollisionFilter*>(pFilter);
-    arCollisionQuery.m_filterData.m_extra = newExtra;
+    arCollisionQuery.m_filterData.m_collisionFilterInfo = newExtra;
 }
 }   // namespace ns_InitializeCollisionFilter
 
@@ -1228,25 +1228,25 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct ScratchHeap
+struct hkLifoAllocator
 {
     char pad00[0x10];
-    int limit;              // 0x10
-    char* cursor;           // 0x18
-    char* end;              // 0x20
+    int m_slabSize;              // 0x10
+    char* m_cur;           // 0x18
+    char* m_end;              // 0x20
 };
 
-void* hkLifoAllocator_allocateFromNewSlab(ScratchHeap* heap, int size);
+void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* heap, int size);
 
 void* hkAllocateStack_hknpClosestPointsQuery(int n)
 {
-    ScratchHeap* heap = (ScratchHeap*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkLifoAllocator* heap = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int bytes = (n * 0x38 + 0x7f) & ~0x7f;
-    char* mem = heap->cursor;
+    char* mem = heap->m_cur;
     char* newCursor = mem + bytes;
-    if (bytes <= heap->limit && newCursor <= heap->end)
+    if (bytes <= heap->m_slabSize && newCursor <= heap->m_end)
     {
-        heap->cursor = newCursor;
+        heap->m_cur = newCursor;
         return mem;
     }
     return hkLifoAllocator_allocateFromNewSlab(heap, bytes);
@@ -1465,27 +1465,27 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 void* hkLifoAllocator_allocateFromNewSlab(void* arena, int bytes);
 
 // Per-thread scratch arena header.
-struct ThreadScratchArena {
+struct hkMemoryRouter {
     uint64_t unk00;    // +0x00
-    uint64_t unk08;    // +0x08
-    int limit;         // +0x10  largest request served directly from the arena
+    uint64_t m_stack_m_impl;    // +0x08
+    int m_stack_m_slabSize;         // +0x10  largest request served directly from the arena
     int unk14;         // +0x14
-    char* cur;         // +0x18  next free address
-    char* end;         // +0x20  end of the arena
+    char* m_stack_m_cur;         // +0x18  next free address
+    char* m_stack_m_end;         // +0x20  end of the arena
 };
 
 // Allocates a scratch block from the caller's thread-local arena.  src: reasoned name.
 void* hkAllocateStack_hkTransformf(int n)
 {
-    ThreadScratchArena* mem = (ThreadScratchArena*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryRouter* mem = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int bytes = n * 64;
     bytes += 0x7f;
     bytes &= ~0x7f;
-    char* old = mem->cur;
+    char* old = mem->m_stack_m_cur;
     char* next = old + bytes;
-    if (bytes > mem->limit || (uintptr_t)next > (uintptr_t)mem->end)
+    if (bytes > mem->m_stack_m_slabSize || (uintptr_t)next > (uintptr_t)mem->m_stack_m_end)
         return hkLifoAllocator_allocateFromNewSlab(mem, bytes);
-    mem->cur = next;
+    mem->m_stack_m_cur = next;
     return old;
 }
 }   // namespace ns_hkAllocateStack_hkTransformf
@@ -1862,7 +1862,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIn
 extern unsigned long hkMemoryRouter_s_memoryRouter; // hkMemoryRouter thread-local index
 
 // The per-thread stack allocator, the first member of hkMemoryRouter.
-struct hkLifoAllocatorState {
+struct hkLifoAllocator {
     void* vtable;
     void* m_impl;
     int m_slabSize;
@@ -1871,13 +1871,13 @@ struct hkLifoAllocatorState {
     void* m_firstNonLifoEnd;
 };
 
-void hkLifoAllocator_slowBlockFree(hkLifoAllocatorState* allocator, void* p, int numBytes);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* allocator, void* p, int numBytes);
 
 // src: reasoned name (frees a stack block of 40-byte elements, rounded to 128 bytes, from the thread's LIFO allocator)
 void hkDeallocateStack40(void* ptr, int n)
 {
     int numBytes = (n * 40 + 127) & ~127;
-    hkLifoAllocatorState* lifo = static_cast<hkLifoAllocatorState*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int alignedBytes = (numBytes + 15) & ~15;
     if (numBytes <= lifo->m_slabSize && static_cast<char*>(ptr) + alignedBytes == lifo->m_cur && lifo->m_firstNonLifoEnd != ptr) {
         lifo->m_cur = ptr;
@@ -1892,49 +1892,49 @@ namespace ns_hkLocalArray_hknpShape_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 // Per-thread scrap heap cursor; only the fields the fast path reads are named.
-struct ScrapHeapCursor {
+struct hkLifoAllocator {
     uint8_t reserved[0x10];
-    int32_t limit;
-    uint8_t* cursor;
-    uint8_t* end;
+    int32_t m_slabSize;
+    uint8_t* m_cur;
+    uint8_t* m_end;
 };
 
 // Array header written by this function: data pointer, element count, owner flag and capacity.
-struct ScrapArrayHeader {
-    void* data;
-    uint32_t size;
-    int32_t flags;
-    void* block;
-    int32_t capacity;
+struct hkLocalArray_hknpShape_ptr {
+    void* m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
+    void* m_localMemory;
+    int32_t m_initialCapacity;
 };
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-void* hkLifoAllocator_allocateFromNewSlab(ScrapHeapCursor* heap, int32_t bytes);
+void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* heap, int32_t bytes);
 
-ScrapArrayHeader* hkLocalArray_hknpShape_ctor(ScrapArrayHeader* self, int32_t capacity)
+hkLocalArray_hknpShape_ptr* hkLocalArray_hknpShape_ctor(hkLocalArray_hknpShape_ptr* self, int32_t capacity)
 {
     uint8_t* block = nullptr;
-    self->flags = 0x80000000;
-    self->capacity = capacity;
-    self->data = block;
-    self->size = 0;
+    self->m_capacityAndFlags = 0x80000000;
+    self->m_initialCapacity = capacity;
+    self->m_data = block;
+    self->m_size = 0;
 
     if (capacity != 0) {
-        ScrapHeapCursor* heap = static_cast<ScrapHeapCursor*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        hkLifoAllocator* heap = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
         int32_t bytes = (capacity * 8 + 0x7f) & -0x80;
-        uint8_t* cursor = heap->cursor;
+        uint8_t* cursor = heap->m_cur;
         uint8_t* next = cursor + bytes;
-        if (bytes > heap->limit || next > heap->end) {
+        if (bytes > heap->m_slabSize || next > heap->m_end) {
             block = static_cast<uint8_t*>(hkLifoAllocator_allocateFromNewSlab(heap, bytes));
         } else {
-            heap->cursor = next;
+            heap->m_cur = next;
             block = cursor;
         }
     }
 
-    self->data = block;
-    self->block = block;
-    self->flags = capacity | static_cast<int32_t>(0x80000000u);
+    self->m_data = block;
+    self->m_localMemory = block;
+    self->m_capacityAndFlags = capacity | static_cast<int32_t>(0x80000000u);
     return self;
 }
 }   // namespace ns_hkLocalArray_hknpShape_ctor
@@ -2122,7 +2122,7 @@ static void* allocateStack(int capacity)
     return cur;
 }
 
-struct hkLocalArrayShapeCastQuery
+struct hkLocalArray_hknpShapeCastQuery
 {
     void* m_data;            // 0x0
     int m_size;              // 0x8
@@ -2131,7 +2131,7 @@ struct hkLocalArrayShapeCastQuery
     int m_initialCapacity;   // 0x18
 };
 
-hkLocalArrayShapeCastQuery* hkLocalArray_hknpShapeCastQuery_ctor(hkLocalArrayShapeCastQuery* self, int capacity)
+hkLocalArray_hknpShapeCastQuery* hkLocalArray_hknpShapeCastQuery_ctor(hkLocalArray_hknpShapeCastQuery* self, int capacity)
 {
     self->m_capacityAndFlags = 0x80000000;
     self->m_initialCapacity = capacity;
@@ -2228,53 +2228,53 @@ namespace ns_hkLocalArray_hkTransformf_ctor {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-struct ScratchArena
+struct hkLifoAllocator
 {
     uint64_t backingState[2];
-    int32_t maxBumpSize;
-    char* cursor;
-    char* limit;
+    int32_t m_slabSize;
+    char* m_cur;
+    char* m_end;
 };
 
-char* hkLifoAllocator_allocateFromNewSlab(ScratchArena* arena, int32_t bytes);
+char* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* arena, int32_t bytes);
 
-inline char* AllocateScratch(ScratchArena* arena, int32_t bytes)
+inline char* AllocateScratch(hkLifoAllocator* arena, int32_t bytes)
 {
-    char* current = arena->cursor;
+    char* current = arena->m_cur;
     char* next = current + bytes;
-    if (bytes > arena->maxBumpSize || next > arena->limit)
+    if (bytes > arena->m_slabSize || next > arena->m_end)
     {
         return hkLifoAllocator_allocateFromNewSlab(arena, bytes);
     }
-    arena->cursor = next;
+    arena->m_cur = next;
     return current;
 }
 
-struct ScratchArray
+struct hkLocalArray_hkTransformf
 {
-    char* data;
-    int32_t size;
-    int32_t capacityAndFlags;
-    char* initialStorage;
-    int32_t initialCapacity;
+    char* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
+    char* m_localMemory;
+    int32_t m_initialCapacity;
 };
 
-ScratchArray* hkLocalArray_hkTransformf_ctor(ScratchArray* array, int32_t capacity)
+hkLocalArray_hkTransformf* hkLocalArray_hkTransformf_ctor(hkLocalArray_hkTransformf* array, int32_t capacity)
 {
-    array->data = 0;
-    array->size = 0;
-    array->capacityAndFlags = INT_MIN;
-    array->initialCapacity = capacity;
+    array->m_data = 0;
+    array->m_size = 0;
+    array->m_capacityAndFlags = INT_MIN;
+    array->m_initialCapacity = capacity;
 
     char* storage = 0;
     if (capacity)
     {
-        ScratchArena* arena = static_cast<ScratchArena*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        hkLifoAllocator* arena = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
         storage = AllocateScratch(arena, (capacity * 64 + 127) & -128);
     }
-    array->data = storage;
-    array->initialStorage = storage;
-    array->capacityAndFlags = capacity | INT_MIN;
+    array->m_data = storage;
+    array->m_localMemory = storage;
+    array->m_capacityAndFlags = capacity | INT_MIN;
     return array;
 }
 }   // namespace ns_hkLocalArray_hkTransformf_ctor
@@ -2362,23 +2362,23 @@ hkLocalArray<hknpBSCustomCollisionFilter>::hkLocalArray(int capacity)
 
 // @f4 0x141dc0570  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpShape_hkContainerHeapAllocator_dtor {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hknpShape_ptr {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hknpShape_hkContainerHeapAllocator_dtor(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkArray_hknpShape_hkContainerHeapAllocator_dtor(hkArray_hknpShape_ptr* array) {
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 8);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 8);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_hknpShape_hkContainerHeapAllocator_dtor
 
@@ -2386,26 +2386,26 @@ void hkArray_hknpShape_hkContainerHeapAllocator_dtor(PhysicsArrayStorage* array)
 namespace ns_hkArray_hknpClosestPointsQuery_hkContainerHeapAllocator_dtor {
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
-struct Array {
-    void* data;
-    int32_t size;
-    int32_t capAndFlags;
+struct hkArray_hknpClosestPointsQuery {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 
     // Resets element count to zero and deallocates owned array storage.
     // src: reasoned name
     void ClearAndDeallocate();
 };
 
-void Array::ClearAndDeallocate() {
-    int32_t cap = capAndFlags;
-    size = 0;
+void hkArray_hknpClosestPointsQuery::ClearAndDeallocate() {
+    int32_t cap = m_capacityAndFlags;
+    m_size = 0;
     if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(data, (cap & 0x3fffffff) * 0x38);
-        data = 0;
-        capAndFlags = (int32_t)0x80000000u;
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (cap & 0x3fffffff) * 0x38);
+        m_data = 0;
+        m_capacityAndFlags = (int32_t)0x80000000u;
     } else {
-        data = 0;
-        capAndFlags = (int32_t)0x80000000u;
+        m_data = 0;
+        m_capacityAndFlags = (int32_t)0x80000000u;
     }
 }
 }   // namespace ns_hkArray_hknpClosestPointsQuery_hkContainerHeapAllocator_dtor
@@ -2424,26 +2424,26 @@ struct hkMemoryAllocator
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct SolverArray
+struct hkArray_hknpRayCastQuery
 {
-    hknpRayCastQuery* entries;
-    int32_t count;
-    int32_t capacityAndFlags;
+    hknpRayCastQuery* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 
     void hkArray_hknpRayCastQuery_hkContainerHeapAllocator_dtor();
 };
 
-void SolverArray::hkArray_hknpRayCastQuery_hkContainerHeapAllocator_dtor()
+void hkArray_hknpRayCastQuery::hkArray_hknpRayCastQuery_hkContainerHeapAllocator_dtor()
 {
-    const int32_t capacity = capacityAndFlags;
-    count = 0;
+    const int32_t capacity = m_capacityAndFlags;
+    m_size = 0;
     if (capacity >= 0)
     {
         hkMemoryAllocator* heap = &hkContainerHeapAllocator_s_alloc;
-        heap->bufFree(entries, (capacity & 0x3fffffff) * sizeof(hknpRayCastQuery));
+        heap->bufFree(m_data, (capacity & 0x3fffffff) * sizeof(hknpRayCastQuery));
     }
-    entries = 0;
-    capacityAndFlags = INT32_MIN;
+    m_data = 0;
+    m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_hknpRayCastQuery_hkContainerHeapAllocator_dtor
 
@@ -2451,13 +2451,13 @@ void SolverArray::hkArray_hknpRayCastQuery_hkContainerHeapAllocator_dtor()
 namespace ns_hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_dtor {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hknpShapeCastQuery {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_dtor(hkArray48* self) {
+void hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_dtor(hkArray_hknpShapeCastQuery* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -2472,13 +2472,13 @@ void hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_dtor(hkArray48* self) {
 namespace ns_hkArray_hkRotationf_hkContainerHeapAllocator_dtor {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hkRotationf {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_hkRotationf_hkContainerHeapAllocator_dtor(hkArray48* self) {
+void hkArray_hkRotationf_hkContainerHeapAllocator_dtor(hkArray_hkRotationf* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -2545,14 +2545,14 @@ template hkArray<hknpBSCustomCollisionFilter, hkContainerHeapAllocator>::~hkArra
 namespace ns_hkLocalArray_hknpShape_dtor {
 struct ScratchSlab;
 
-struct ThreadScratchAllocator
+struct hkLifoAllocator
 {
     void** dispatch;
-    ScratchSlab* activeSlab;
-    int32_t smallAllocationLimit;
-    char* cursor;
-    char* slabLimit;
-    char* slabStart;
+    ScratchSlab* m_impl;
+    int32_t m_slabSize;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
 };
 
 struct hkMemoryAllocator
@@ -2567,43 +2567,43 @@ struct hkMemoryAllocator
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-void hkLifoAllocator_slowBlockFree(ThreadScratchAllocator* allocator, char* memory, int32_t bytes);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* allocator, char* memory, int32_t bytes);
 
-struct ScratchArray
+struct hkLocalArray_hknpShape_ptr
 {
-    uint64_t* blocks;
-    int32_t count;
-    int32_t capacityAndFlags;
-    uint64_t* scratchBlocks;
-    int32_t scratchCount;
+    uint64_t* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
+    uint64_t* m_localMemory;
+    int32_t m_initialCapacity;
 
     void hkLocalArray_hknpShape_dtor();
 };
 
-void ScratchArray::hkLocalArray_hknpShape_dtor()
+void hkLocalArray_hknpShape_ptr::hkLocalArray_hknpShape_dtor()
 {
-    uint64_t* scratch = scratchBlocks;
-    if (scratch == blocks)
-        count = 0;
+    uint64_t* scratch = m_localMemory;
+    if (scratch == m_data)
+        m_size = 0;
 
-    const int32_t bytes = (scratchCount * static_cast<int32_t>(sizeof(uint64_t)) + 127) & ~127;
-    ThreadScratchAllocator* allocator = static_cast<ThreadScratchAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    const int32_t bytes = (m_initialCapacity * static_cast<int32_t>(sizeof(uint64_t)) + 127) & ~127;
+    hkLifoAllocator* allocator = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     const int32_t alignedBytes = (bytes + 15) & ~15;
     char* memory = reinterpret_cast<char*>(scratch);
-    if (bytes <= allocator->smallAllocationLimit && memory + alignedBytes == allocator->cursor && allocator->slabStart != memory)
-        allocator->cursor = memory;
+    if (bytes <= allocator->m_slabSize && memory + alignedBytes == allocator->m_cur && allocator->m_firstNonLifoEnd != memory)
+        allocator->m_cur = memory;
     else
         hkLifoAllocator_slowBlockFree(allocator, memory, alignedBytes);
 
-    const int32_t capacity = capacityAndFlags;
-    count = 0;
+    const int32_t capacity = m_capacityAndFlags;
+    m_size = 0;
     if (capacity >= 0)
     {
         hkMemoryAllocator* heap = &hkContainerHeapAllocator_s_alloc;
-        heap->bufFree(blocks, (capacity & 0x3fffffff) * sizeof(uint64_t));
+        heap->bufFree(m_data, (capacity & 0x3fffffff) * sizeof(uint64_t));
     }
-    blocks = 0;
-    capacityAndFlags = INT32_MIN;
+    m_data = 0;
+    m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkLocalArray_hknpShape_dtor
 
@@ -2755,30 +2755,30 @@ void hknpFixedClosestHitCollector_operator_delete(void* p)
 namespace ns_bhkCollisionQueryRequest_operator_assign {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 struct Object;
-struct Object2;
+struct bhkCollisionQueryRequest;
 
 struct Object
 {
-    __m128 m0; // +0x0
-    __m128 m10; // +0x10
-    __m128 m20; // +0x20
-    void* m30; // +0x30
-    void* m38; // +0x38
-    int m40; // +0x40
-    int m44; // +0x44
-    int m48; // +0x48
+    __m128 From; // +0x0
+    __m128 To; // +0x10
+    __m128 Vec; // +0x20
+    void* CustomCollideLayers; // +0x30
+    void* spShape; // +0x38
+    int uiFilter; // +0x40
+    int uiFlags; // +0x44
+    int uiResultIdx; // +0x48
 };
 
-struct Object2
+struct bhkCollisionQueryRequest
 {
-    __m128 m0; // +0x0
-    __m128 m10; // +0x10
-    __m128 m20; // +0x20
-    void* m30; // +0x30
-    void* m38; // +0x38
-    int m40; // +0x40
-    int m44; // +0x44
-    int m48; // +0x48
+    __m128 From; // +0x0
+    __m128 To; // +0x10
+    __m128 Vec; // +0x20
+    void* CustomCollideLayers; // +0x30
+    void* spShape; // +0x38
+    int uiFilter; // +0x40
+    int uiFlags; // +0x44
+    int uiResultIdx; // +0x48
 };
 
 static inline void HkAddReference(void* p)
@@ -2816,24 +2816,24 @@ static inline void HkRemoveReference(void* p)
 }
 
 // bhkCollisionQueryRequest::operator= in the 2019 PC symbols; placeholder name kept (unspellable name (lambda/anonymous/operator): bhkCollisionQueryRequest::operator=)
-void* bhkCollisionQueryRequest_operator_assign(Object2* apArg1, Object* apArg2)
+void* bhkCollisionQueryRequest_operator_assign(bhkCollisionQueryRequest* apArg1, Object* apArg2)
 {
-    apArg1->m0 = apArg2->m0;
-    apArg1->m10 = apArg2->m10;
-    apArg1->m20 = apArg2->m20;
-    apArg1->m30 = apArg2->m30;
-    if (apArg2->m38 != 0)
+    apArg1->From = apArg2->From;
+    apArg1->To = apArg2->To;
+    apArg1->Vec = apArg2->Vec;
+    apArg1->CustomCollideLayers = apArg2->CustomCollideLayers;
+    if (apArg2->spShape != 0)
     {
-        HkAddReference(apArg2->m38);
+        HkAddReference(apArg2->spShape);
     }
-    if (apArg1->m38 != 0)
+    if (apArg1->spShape != 0)
     {
-        HkRemoveReference(apArg1->m38);
+        HkRemoveReference(apArg1->spShape);
     }
-    apArg1->m38 = apArg2->m38;
-    apArg1->m40 = apArg2->m40;
-    apArg1->m44 = apArg2->m44;
-    apArg1->m48 = apArg2->m48;
+    apArg1->spShape = apArg2->spShape;
+    apArg1->uiFilter = apArg2->uiFilter;
+    apArg1->uiFlags = apArg2->uiFlags;
+    apArg1->uiResultIdx = apArg2->uiResultIdx;
     return apArg1;
 }
 }   // namespace ns_bhkCollisionQueryRequest_operator_assign
@@ -2920,23 +2920,23 @@ public:
     virtual void bufFree(void* block, uint32_t bytes);
 };
 
-struct Object2 {
-    void* data;
-    uint32_t field08;
-    int32_t count;
+struct hkArrayBase_hknpClosestPointsQuery {
+    void* m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
-void hkArrayBase_hknpClosestPointsQuery_clearAndDeallocate(Object2* buffer, hkMemoryAllocator* alloc)
+void hkArrayBase_hknpClosestPointsQuery_clearAndDeallocate(hkArrayBase_hknpClosestPointsQuery* buffer, hkMemoryAllocator* alloc)
 {
-    int32_t count = buffer->count;
-    buffer->field08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 0x38;
-        alloc->bufFree(buffer->data, numBytes);
+        alloc->bufFree(buffer->m_data, numBytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArrayBase_hknpClosestPointsQuery_clearAndDeallocate
 
@@ -3127,14 +3127,14 @@ template void hkArrayBase<hknpBSCustomCollisionFilter>::_clearAndDeallocate(hkMe
 
 // @f4 0x141dc1430  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hknpBSCustomCollisionFilter_expandOne {
-struct Object;
+struct hkArrayBase_hknpBSCustomCollisionFilter;
 struct Object2;
 
-struct Object
+struct hkArrayBase_hknpBSCustomCollisionFilter
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    int m_capacityAndFlags; // +0xc
 };
 
 struct Object2
@@ -3150,17 +3150,17 @@ struct Object2
 };
 
 extern unsigned char hknpBSCustomCollisionFilter_vftable[];
-void hkArrayUtil_reserveMore(void*, Object*, int);
+void hkArrayUtil_reserveMore(void*, hkArrayBase_hknpBSCustomCollisionFilter*, int);
 
-void* hkArrayBase_hknpBSCustomCollisionFilter_expandOne(Object* apArg1, void* alloc)
+void* hkArrayBase_hknpBSCustomCollisionFilter_expandOne(hkArrayBase_hknpBSCustomCollisionFilter* apArg1, void* alloc)
 {
-    if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
+    if (apArg1->m_size == (apArg1->m_capacityAndFlags & 0x3fffffff))
     {
         hkArrayUtil_reserveMore(alloc, apArg1, 0x28);
     }
-    if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40) != 0)
+    if (((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 40) != 0)
     {
-        Object2* sub = (Object2*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40);
+        Object2* sub = (Object2*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 40);
         sub->m8 = 0xffff0001;
         sub->m10 = 4;
         sub->m0 = hknpBSCustomCollisionFilter_vftable;
@@ -3168,8 +3168,8 @@ void* hkArrayBase_hknpBSCustomCollisionFilter_expandOne(Object* apArg1, void* al
         sub->m20 = 0;
         sub->m24 = 0;
     }
-    void* value5 = (uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40;
-    apArg1->m8 = apArg1->m8 + 1;
+    void* value5 = (uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 40;
+    apArg1->m_size = apArg1->m_size + 1;
     return value5;
 }
 }   // namespace ns_hkArrayBase_hknpBSCustomCollisionFilter_expandOne
@@ -3274,29 +3274,29 @@ namespace ns_hkArrayBase_hknpRayCastQuery_pushBack {
 extern "C" void hkArrayUtil_reserveMore(hkMemoryAllocator& alloc, void* self, int size);
 
 struct Query {
-    uint64_t a, b, c, d;
-    __m128 e, f, g;
-    uint32_t tail;
+    uint64_t m_filter, b, m_filterData_m_userData, d;
+    __m128 m_ray_m_origin, m_ray_m_direction, m_ray_m_invDirection;
+    uint32_t m_flags;
 };
 
-struct Array {
-    void* data;
-    uint32_t size;
-    uint32_t flags;
+struct hkArrayBase_hknpRayCastQuery {
+    void* m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void PushBack(Array* self, hkMemoryAllocator& alloc, const Query& t)
+void PushBack(hkArrayBase_hknpRayCastQuery* self, hkMemoryAllocator& alloc, const Query& t)
 {
-    uint32_t cap = self->flags & 0x3fffffff;
-    if (self->size == cap) hkArrayUtil_reserveMore(alloc, self, 0x60);
-    int32_t idx = (int32_t)self->size;
-    Query* dst = (Query*)((uint8_t*)self->data + (int64_t)idx * 0x60);
+    uint32_t cap = self->m_capacityAndFlags & 0x3fffffff;
+    if (self->m_size == cap) hkArrayUtil_reserveMore(alloc, self, 0x60);
+    int32_t idx = (int32_t)self->m_size;
+    Query* dst = (Query*)((uint8_t*)self->m_data + (int64_t)idx * 0x60);
     if (dst) {
-        dst->a = t.a; dst->b = t.b; dst->c = t.c; dst->d = t.d;
-        dst->e = t.e; dst->f = t.f; dst->g = t.g;
-        dst->tail = t.tail;
+        dst->m_filter = t.m_filter; dst->b = t.b; dst->m_filterData_m_userData = t.m_filterData_m_userData; dst->d = t.d;
+        dst->m_ray_m_origin = t.m_ray_m_origin; dst->m_ray_m_direction = t.m_ray_m_direction; dst->m_ray_m_invDirection = t.m_ray_m_invDirection;
+        dst->m_flags = t.m_flags;
     }
-    ++self->size;
+    ++self->m_size;
 }
 }   // namespace ns_hkArrayBase_hknpRayCastQuery_pushBack
 
@@ -3373,27 +3373,27 @@ struct hkRotationf
     __m128 unk20;
 };
 
-struct EntryArray
+struct hkArrayBase_hkRotationf
 {
-    hkRotationf* data;
-    int32_t size;
-    uint32_t capacity;
+    hkRotationf* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*, void*, int);
 
-void hkArrayBase_hkRotationf_pushBack(EntryArray* array, void* alloc, const hkRotationf* t)
+void hkArrayBase_hkRotationf_pushBack(hkArrayBase_hkRotationf* array, void* alloc, const hkRotationf* t)
 {
-    if (array->size == (int32_t)(array->capacity & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, array, 0x30);
 
-    hkRotationf* slot = array->data + array->size;
+    hkRotationf* slot = array->m_data + array->m_size;
     slot->unk00 = t->unk00;
     slot->unk10 = t->unk10;
     slot->unk20 = t->unk20;
 
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArrayBase_hkRotationf_pushBack
 
@@ -3616,14 +3616,14 @@ template void hkArray<Elem, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141dc1920  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_clearAndDeallocate {
-struct Object;
+struct hkArray_hknpShapeCastQuery;
 struct hkMemoryAllocator;
 
-struct Object
+struct hkArray_hknpShapeCastQuery
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    int m_capacityAndFlags; // +0xc
 };
 
 struct hkMemoryAllocator
@@ -3637,16 +3637,16 @@ struct hkMemoryAllocator
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-void hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_clearAndDeallocate(Object* apArg1)
+void hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_clearAndDeallocate(hkArray_hknpShapeCastQuery* apArg1)
 {
-    int value = apArg1->mc;
-    apArg1->m8 = 0;
+    int value = apArg1->m_capacityAndFlags;
+    apArg1->m_size = 0;
     if (value >= 0)
     {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m0, (value & 0x3fffffff) * 0x80);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_data, (value & 0x3fffffff) * 0x80);
     }
-    apArg1->m0 = 0;
-    apArg1->mc = 0x80000000;
+    apArg1->m_data = 0;
+    apArg1->m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_clearAndDeallocate
 
@@ -3927,44 +3927,44 @@ struct hknpRayCastQuery
     uint64_t unk08;
     uint64_t m_filterData_m_userData;
     uint64_t unk18;
-    __m128 unk20;
-    __m128 unk30;
-    __m128 unk40;
+    __m128 m_ray_m_origin;
+    __m128 m_ray_m_direction;
+    __m128 m_ray_m_invDirection;
     uint32_t m_flags;
     uint32_t unk54;
     uint64_t unk58;
 };
 
-struct EntryArray
+struct hkArray_hknpRayCastQuery
 {
-    hknpRayCastQuery* data;
-    int32_t size;
-    uint32_t capacityBits;
+    hknpRayCastQuery* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 
-void hkArray_hknpRayCastQuery_hkContainerHeapAllocator_pushBack(EntryArray* array, const hknpRayCastQuery* e)
+void hkArray_hknpRayCastQuery_hkContainerHeapAllocator_pushBack(hkArray_hknpRayCastQuery* array, const hknpRayCastQuery* e)
 {
-    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x60);
 
-    hknpRayCastQuery* slot = array->data + array->size;
+    hknpRayCastQuery* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
         slot->m_filter = e->m_filter;
         slot->unk08 = e->unk08;
         slot->m_filterData_m_userData = e->m_filterData_m_userData;
         slot->unk18 = e->unk18;
-        slot->unk20 = e->unk20;
-        slot->unk30 = e->unk30;
-        slot->unk40 = e->unk40;
+        slot->m_ray_m_origin = e->m_ray_m_origin;
+        slot->m_ray_m_direction = e->m_ray_m_direction;
+        slot->m_ray_m_invDirection = e->m_ray_m_invDirection;
         slot->m_flags = e->m_flags;
     }
 
-    array->size++;
+    array->m_size++;
 }
 }   // namespace ns_hkArray_hknpRayCastQuery_hkContainerHeapAllocator_pushBack
 
@@ -3979,9 +3979,9 @@ struct hknpShapeCastQuery
     uint64_t m_filterData_m_userData;
     uint64_t unk18;
     uint64_t m_shape;
-    __m128 unk30;
-    __m128 unk40;
-    __m128 unk50;
+    __m128 m_ray_m_origin;
+    __m128 m_ray_m_direction;
+    __m128 m_ray_m_invDirection;
     uint32_t m_accuracy;
     uint32_t m_startTolerance;
     uint32_t m_hitTolerance;
@@ -3990,23 +3990,23 @@ struct hknpShapeCastQuery
     uint64_t unk78;
 };
 
-struct EntryArray
+struct hkArray_hknpShapeCastQuery
 {
-    hknpShapeCastQuery* data;
-    int32_t size;
-    uint32_t capacityBits;
+    hknpShapeCastQuery* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 
-void hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_pushBack(EntryArray* array, const hknpShapeCastQuery* e)
+void hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_pushBack(hkArray_hknpShapeCastQuery* array, const hknpShapeCastQuery* e)
 {
-    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x80);
 
-    hknpShapeCastQuery* slot = array->data + array->size;
+    hknpShapeCastQuery* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
         slot->m_filter = e->m_filter;
@@ -4014,16 +4014,16 @@ void hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_pushBack(EntryArray* ar
         slot->m_filterData_m_userData = e->m_filterData_m_userData;
         slot->unk18 = e->unk18;
         slot->m_shape = e->m_shape;
-        slot->unk30 = e->unk30;
-        slot->unk40 = e->unk40;
-        slot->unk50 = e->unk50;
+        slot->m_ray_m_origin = e->m_ray_m_origin;
+        slot->m_ray_m_direction = e->m_ray_m_direction;
+        slot->m_ray_m_invDirection = e->m_ray_m_invDirection;
         slot->m_accuracy = e->m_accuracy;
         slot->m_startTolerance = e->m_startTolerance;
         slot->m_hitTolerance = e->m_hitTolerance;
         slot->m_body = e->m_body;
     }
 
-    array->size++;
+    array->m_size++;
 }
 }   // namespace ns_hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_pushBack
 

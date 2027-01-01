@@ -181,23 +181,23 @@ public:
 };
 
 struct BSSpinLock {
-    BSSpinLock() : owningThread(0), lockCount(0) {}
+    BSSpinLock() : OwningThread(0), uiLockCount(0) {}
 
-    uint32_t owningThread;
-    volatile uint32_t lockCount;
+    uint32_t OwningThread;
+    volatile uint32_t uiLockCount;
 };
 
 class BGSTerrainManager {
 public:
     struct CullState {
         CullState()
-            : bCullRoot(false), unknown001(false), unknown002(false), bCullObjects(false), unknown004(false) {}
+            : bCullRoot(false), bCullLand(false), bCullTrees(false), bCullObjects(false), bCullInstanced(false) {}
 
         bool bCullRoot;
-        bool unknown001;
-        bool unknown002;
+        bool bCullLand;
+        bool bCullTrees;
         bool bCullObjects;
-        bool unknown004;
+        bool bCullInstanced;
     };
 
     struct QuickCullData {
@@ -454,10 +454,10 @@ public:
     void UpdateFade();
 
     // Whether any fade (in, out or a pending one) still runs.
-    bool IsFading() const { return (uiFlags & 0x38000) != 0; }
+    bool IsFading() const { return (uiNodeState & 0x38000) != 0; }
 
     char cData00[0x40];
-    unsigned int uiFlags;   // 0x40
+    unsigned int uiNodeState;   // 0x40
 };
 
 // src: PC_PDB_2019 (BGSTerrainManager: the fading nodes at 0xe8)
@@ -467,14 +467,14 @@ public:
     void UpdateNodeFade();
 
     char cData00[0xe8];
-    BSTArray<BGSTerrainNode*> FadingNodes;   // 0xe8
+    BSTArray<BGSTerrainNode*> FadeNodeA;   // 0xe8
 };
 
 // Advances the fade of every fading node and drops the nodes whose fade has ended.
 // src: PC_PDB_2019 0x1407c2390
 void BGSTerrainManager::UpdateNodeFade()
 {
-    FadingNodes.ConditionalRemove([](BGSTerrainNode* apNode, bool& rbRemove) -> BSContainer::ForEachResult
+    FadeNodeA.ConditionalRemove([](BGSTerrainNode* apNode, bool& rbRemove) -> BSContainer::ForEachResult
     {
         apNode->UpdateFade();
         rbRemove = !apNode->IsFading();
@@ -777,8 +777,8 @@ struct NiUpdateData
 {
     float fTime;
     NiCamera* pCamera;
-    unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
-    NiUpdateData() : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
+    unsigned Flags, RenderObjects, FadeNodeDepth;
+    NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 };
 class NiAVObject
 {
@@ -1042,15 +1042,15 @@ class BGSTerrainNode
 public:
     void UpdateFade();                  // 0x1407c5c20
 
-    BGSTerrainManager* pUnk00;                      // 0x00
-    void* pUnk08;                      // 0x08
-    void* pUnk10;                      // 0x10
-    void* pUnk18;                      // 0x18
-    void* pUnk20;                      // 0x20
-    void* pUnk28;                      // 0x28
-    BGSTerrainNode* pUnk30;                      // 0x30
-    BGSTerrainNode* pUnk38;                      // 0x38
-    unsigned int uiFlags;               // 0x40 src: reasoned name (state bits; 0x38000 keep the node in the fade list)
+    BGSTerrainManager* pManager;                      // 0x00
+    void* ChunkHandle;                      // 0x08
+    void* BlockHandle;                      // 0x10
+    void* TreeHandle;                      // 0x18
+    void* MapChunkHandle;                      // 0x20
+    void* MapBlockHandle;                      // 0x28
+    BGSTerrainNode* pChildren;                      // 0x30
+    BGSTerrainNode* pParent;                      // 0x38
+    unsigned int uiNodeState;               // 0x40 src: reasoned name (state bits; 0x38000 keep the node in the fade list)
 };
 
 // The functor the terrain fade update hands to ConditionalRemove.  src: PC_PDB_2019 (<lambda_03b557a20f648fdc90a7d988c219609e>)
@@ -1059,7 +1059,7 @@ struct lambda_03b557a20f648fdc90a7d988c219609e
     BSContainer::ForEachResult operator()(BGSTerrainNode* apNode, bool& abShouldDelete) const
     {
         apNode->UpdateFade();
-        if ((apNode->uiFlags & 0x38000) == 0)
+        if ((apNode->uiNodeState & 0x38000) == 0)
             abShouldDelete = true;
         return BSContainer::kContinue;
     }

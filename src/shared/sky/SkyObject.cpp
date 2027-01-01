@@ -11,14 +11,14 @@ namespace ns_SkyObject_ctor {
 struct SkyObject
 {
 	void** pVtable;
-	volatile unsigned __int64 u8;
+	volatile unsigned __int64 spRoot;
 };
 extern void* SkyObject_vftable[];
 
 SkyObject* SkyObject_ctor(SkyObject* apThis)
 {
 	apThis->pVtable = SkyObject_vftable;
-	apThis->u8 = 0;
+	apThis->spRoot = 0;
 	return apThis;
 }
 }   // namespace ns_SkyObject_ctor
@@ -70,11 +70,11 @@ void SkyObject_dtor(SkyObject* self)
 // @f4 0x140658c00  shared/sky/SkyObject.cpp:43
 struct UnkObject {
     uint64_t unk00;
-    void* unk08;
+    void* spRoot;
 };
 
 void* SkyObject_GetRoot(UnkObject* self) {
-    return self->unk08;
+    return self->spRoot;
 }
 
 // @f4 0x140658c10  shared/sky/SkyObject.cpp:52
@@ -87,7 +87,7 @@ struct Object4;
 struct SkyObject
 {
     uint8_t pad0[0x8];
-    NiNode* m8; // +0x8
+    NiNode* spRoot; // +0x8
     void InitSkyObj(Object4* apArg2);
 };
 
@@ -189,16 +189,16 @@ void SkyObject::InitSkyObj(Object4* apSkyRoot)
         Object2* result3 = (Object2*)(NiNode_ctor(result2, 0));
         value4 = result3;
     }
-    if (m8 != (void*)value4)
+    if (spRoot != (void*)value4)
     {
-        NiNode* value6 = m8;
+        NiNode* value6 = spRoot;
         if (value4 != 0)
         {
-            void* value5 = m8;
+            void* value5 = spRoot;
             _InterlockedIncrement((long*)&value4->m8);
             value6 = (NiNode*)value5;
         }
-        m8 = (NiNode*)value4;
+        spRoot = (NiNode*)value4;
         if (value6 != 0)
         {
             long count0 = _InterlockedDecrement((long*)&value6->m_uiRefCount);
@@ -208,11 +208,11 @@ void SkyObject::InitSkyObj(Object4* apSkyRoot)
             }
         }
     }
-    m8->m_uFlags |= 2;
-    m8->m_uFlags |= 0x20;
+    spRoot->m_uFlags |= 2;
+    spRoot->m_uFlags |= 0x20;
     if (apSkyRoot != 0)
     {
-        apSkyRoot->AttachChild(m8, 1);
+        apSkyRoot->AttachChild(spRoot, 1);
     }
 }
 }   // namespace ns_SkyObject_InitSkyObj

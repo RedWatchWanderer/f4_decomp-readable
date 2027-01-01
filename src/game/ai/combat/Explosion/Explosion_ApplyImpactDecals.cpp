@@ -52,20 +52,20 @@ class bhkPickData;
 class NiAVObject : public NiRefObject
 {
 public:
-    uint64_t unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068, unk070,
+    uint64_t m_kName, m_spControllers, pExtra, m_pkParent, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068, unk070,
         unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8;
-    NiPoint3 kWorldBoundCenter;   // 0xb0
+    NiPoint3 m_kWorldBound_m_kCenter;   // 0xb0
     float fWorldBoundRadius;      // 0xbc
 };
 
 // src: PC_PDB_2019 (LOADED_REF_DATA: the flags at their offset)
 struct LOADED_REF_DATA
 {
-    uint64_t unk000, unk008, unk010, unk018;
-    unsigned short usFlags;   // 0x20
+    uint64_t HandleList, m_spData3D, pCurrentWaterType, unk018;
+    unsigned short iFlags;   // 0x20
 
     // Q14: one bit of the loaded data's flags
-    bool GetFlag(unsigned int auiBit) const { return ((usFlags >> auiBit) & 1) != 0; }
+    bool GetFlag(unsigned int auiBit) const { return ((iFlags >> auiBit) & 1) != 0; }
 };
 
 // src: PDB 1.10.155 (the reference: bases, the virtual slots up to the projectile test, members at their offsets)
@@ -185,12 +185,12 @@ public:
     // Q14: one of the loaded data's flags, false without loaded data
     bool GetLoadedFlag(unsigned int auiBit) const { return pLoadedData ? pLoadedData->GetFlag(auiBit) : false; }
 
-    uint64_t unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078, unk080, unk088, unk090,
-        unk098, unk0a0, unk0a8, unk0b0;
+    uint64_t unk030, unk038, unk040, unk048, unk050, unk058, mLock, pSinksA_pBuffer, unk070, unk078, pPendingRegistersA_pBuffer, unk088, unk090,
+        pPendingUnregistersA_pBuffer, unk0a0, unk0a8, unk0b0;
     TESObjectCELL* pParentCell;    // 0xb8
     OBJ_REFR data;                 // 0xc0
     LOADED_REF_DATA* pLoadedData;  // 0xf0
-    uint64_t unk0f8, unk100, unk108;
+    uint64_t pInventoryList, spExtraList, unk108;
 };
 
 float TESObjectREFR_GetModelBoundSize(TESObjectREFR* apRef);   // TESObjectREFR::GetModelBoundXYSize
@@ -220,7 +220,7 @@ public:
     bool IsBodyStatic() const;
 
     uint64_t unk000, unk008;
-    NiAVObject* pSceneObject;   // 0x10
+    NiAVObject* m_pkSceneObject;   // 0x10
 };
 
 
@@ -246,51 +246,51 @@ public:
         return m_bodies[aId.value()];
     }
 
-    hkUint64 unknown010;
-    hkUint64 unknown018;
+    hkUint64 m_bodyManager_m_world;
+    hkUint64 m_bodyManager_m_motionManager;
     hkArray<hknpBody> m_bodies;       // 0x20
     hkUint64 unknown030;
-    hkUint64 unknown038;
+    hkUint64 m_bodyManager_m_previousAabbs_m_data;
     hkUint64 unknown040;
-    hkUint64 unknown048;
+    hkUint64 m_bodyManager_m_bodyNames_m_data;
     hkUint64 unknown050;
-    hkUint64 unknown058;
+    hkUint64 m_bodyManager_m_propertyMap_m_elem;
     hkUint64 unknown060;
     hkUint64 unknown068;
     hkUint64 unknown070;
-    hkUint64 unknown078;
+    hkUint64 m_bodyManager_m_activeBodyIds_m_data;
     hkUint64 unknown080;
-    hkUint64 unknown088;
+    hkUint64 m_bodyManager_m_bodyIdToCellIndexMap_m_data;
     hkUint64 unknown090;
-    hkUint64 unknown098;
+    hkUint64 m_bodyManager_m_scheduledBodyChanges_m_data;
     hkUint64 unknown0a0;
-    hkUint64 unknown0a8;
+    hkUint64 m_bodyManager_m_scheduledBodyChangeIndices_m_data;
     hkUint64 unknown0b0;
-    hkUint64 unknown0b8;
+    hkUint64 m_bodyManager_m_bodiesToAddAsActive_m_data;
     hkUint64 unknown0c0;
-    hkUint64 unknown0c8;
+    hkUint64 m_bodyManager_m_bodiesToAddAsInactive_m_data;
     hkUint64 unknown0d0;
-    hkUint64 unknown0d8;
-    hkUint64 unknown0e0;
+    hkUint64 m_motionManager_m_bodyManager;
+    hkUint64 m_motionManager_m_motions_m_data;
     hkUint64 unknown0e8;
     hkUint64 unknown0f0;
     hkUint64 unknown0f8;
     hkUint64 unknown100;
-    hkUint64 unknown108;
+    hkUint64 m_motionManager_m_activeMotionGrid_m_data;
     hkUint64 unknown110;
     hkUint64 unknown118;
-    hkUint64 unknown120;
-    hkUint64 unknown128;
+    hkUint64 m_constraintManager_m_world;
+    hkUint64 m_constraintManager_m_constraintBuffer;
     hkUint64 unknown130;
     hkUint64 unknown138;
     hkUint64 unknown140;
     hkUint64 unknown148;
-    hkUint64 unknown150;
-    hkUint64 unknown158;
-    hkUint64 unknown160;
-    hkUint64 unknown168;
-    hkUint64 unknown170;
-    hkUint64 unknown178;
+    hkUint64 m_modifierManager;
+    hkUint64 m_persistentStreamAllocator;
+    hkUint64 m_stepLocalStreamAllocator;
+    hkUint64 m_simulation;
+    hkUint64 m_spaceSplitter;
+    hkUint64 m_broadPhase;
     hkUint64 unknown180;
     hkUint64 unknown188;
     hkUint64 unknown190;
@@ -305,15 +305,15 @@ public:
     hkUint64 unknown1d8;
     hkUint64 unknown1e0;
     hkUint64 unknown1e8;
-    hkUint64 unknown1f0;
-    hkUint64 unknown1f8;
-    hkUint64 unknown200;
+    hkUint64 m_collisionCacheManager;
+    hkUint64 m_collisionDispatcher;
+    hkUint64 m_collisionQueryDispatcher;
     hkUint64 unknown208;
-    hkUint64 unknown210;
+    hkUint64 m_lastFrameContactData_m_allocator;
     hkUint64 unknown218;
-    hkUint64 unknown220;
+    hkUint64 m_lastFrameContactData_m_blockStreamPpu;
     hkUint64 unknown228;
-    hkUint64 unknown230;
+    hkUint64 m_lastFrameContactData_m_blocks_m_data;
     hkUint64 unknown238;
     hkUint64 unknown240;
     hkUint64 unknown248;
@@ -342,8 +342,8 @@ public:
     hkUint64 unknown300;
     hkUint64 unknown308;
     hkUint64 unknown310;
-    hkUint64 unknown318;
-    hkUint64 unknown320;
+    hkUint64 m_contactSolver;
+    hkUint64 m_constraintAtomSolver;
     hkUint64 unknown328;
     hkUint64 unknown330;
     hkUint64 unknown338;
@@ -386,72 +386,72 @@ public:
     hkUint64 unknown460;
     hkUint64 unknown468;
     hkUint64 unknown470;
-    hkUint64 unknown478;
+    hkUint64 m_solverVelocities_m_data;
     hkUint64 unknown480;
-    hkUint64 unknown488;
+    hkUint64 m_solverSumVelocities_m_data;
     hkUint64 unknown490;
     hkUint64 unknown498;
-    hkUint64 unknown4a0;
+    hkUint64 m_deactivationManager;
     hkUint64 unknown4a8;
-    hkUint64 unknown4b0;
-    hkUint64 unknown4b8;
-    hkUint64 unknown4c0;
-    hkUint64 unknown4c8;
-    hkUint64 unknown4d0;
-    hkUint64 unknown4d8;
-    hkUint64 unknown4e0;
-    hkUint64 unknown4e8;
-    hkUint64 unknown4f0;
-    hkUint64 unknown4f8;
-    hkUint64 unknown500;
-    hkUint64 unknown508;
-    hkUint64 unknown510;
-    hkUint64 unknown518;
-    hkUint64 unknown520;
-    hkUint64 unknown528;
-    hkUint64 unknown530;
-    hkUint64 unknown538;
-    hkUint64 unknown540;
-    hkUint64 unknown548;
-    hkUint64 unknown550;
-    hkUint64 unknown558;
-    hkUint64 unknown560;
-    hkUint64 unknown568;
-    hkUint64 unknown570;
-    hkUint64 unknown578;
-    hkUint64 unknown580;
-    hkUint64 unknown588;
-    hkUint64 unknown590;
-    hkUint64 unknown598;
-    hkUint64 unknown5a0;
-    hkUint64 unknown5a8;
+    hkUint64 m_signals_m_worldDestroyed;
+    hkUint64 m_signals_m_worldShifted;
+    hkUint64 m_signals_m_bodyBufferFull;
+    hkUint64 m_signals_m_bodyBufferChanged;
+    hkUint64 m_signals_m_bodyCreated;
+    hkUint64 m_signals_m_bodyAdded;
+    hkUint64 m_signals_m_bodyRemoved;
+    hkUint64 m_signals_m_bodyDestroyed;
+    hkUint64 m_signals_m_motionBufferFull;
+    hkUint64 m_signals_m_motionBufferChanged;
+    hkUint64 m_signals_m_motionCreated;
+    hkUint64 m_signals_m_motionDestroyed;
+    hkUint64 m_signals_m_staticBodyMoved;
+    hkUint64 m_signals_m_bodySwitchStaticDynamic;
+    hkUint64 m_signals_m_bodyAttached;
+    hkUint64 m_signals_m_bodyDetached;
+    hkUint64 m_signals_m_bodyShapeChanged;
+    hkUint64 m_signals_m_bodyChanged;
+    hkUint64 m_signals_m_constraintBufferFull;
+    hkUint64 m_signals_m_constraintBufferChanged;
+    hkUint64 m_signals_m_constraintCreated;
+    hkUint64 m_signals_m_constraintDestroyed;
+    hkUint64 m_signals_m_constraintEnabled;
+    hkUint64 m_signals_m_constraintDisabled;
+    hkUint64 m_signals_m_immediateConstraintAdded;
+    hkUint64 m_signals_m_preCollide;
+    hkUint64 m_signals_m_postCollide;
+    hkUint64 m_signals_m_preSolve;
+    hkUint64 m_signals_m_postSolve;
+    hkUint64 m_commandDispatcher;
+    hkUint64 m_traceDispatcher;
+    hkUint64 m_userData;
     hkUint64 unknown5b0;
     hkUint64 unknown5b8;
-    hkUint64 unknown5c0;
-    hkUint64 unknown5c8;
-    hkUint64 unknown5d0;
-    hkUint64 unknown5d8;
-    hkUint64 unknown5e0;
+    hkUint64 m_defaultModifierSet;
+    hkUint64 m_materialLibrary;
+    hkUint64 m_motionPropertiesLibrary;
+    hkUint64 m_qualityLibrary;
+    hkUint64 m_dirtyMaterials_m_storage_m_words_m_data;
     hkUint64 unknown5e8;
     hkUint64 unknown5f0;
-    hkUint64 unknown5f8;
+    hkUint64 m_dirtyQualities_m_storage_m_words_m_data;
     hkUint64 unknown600;
     hkUint64 unknown608;
-    hkUint64 unknown610;
+    hkUint64 m_shapeManager_m_mutableShapeInfos_m_data;
     hkUint64 unknown618;
-    hkUint64 unknown620;
+    hkUint64 m_shapeManager_m_freeMutableShapeInfos_m_data;
     hkUint64 unknown628;
     hkUint64 unknown630;
-    hkUint64 unknown638;
-    hkUint64 unknown640;
-    hkUint64 unknown648;
-    hkUint64 unknown650;
+    hkUint64 m_shapeTagCodec;
+    hkUint64 m_nullShapeTagCodec;
+    hkUint64 m_eventDispatcher;
+    hkUint64 m_internalPhysicsCommandDispatcher;
     hkUint64 unknown658;
-    hkUint64 unknown660;
-    hkUint64 unknown668;
+    hkUint64 m_postCollideTask;
+    hkUint64 m_postSolveTask;
     hkUint64 unknown670;
-    hkUint64 unknown678;
-    hkUint64 unknown680;
+    hkUint64 m_simulationContext;
+    hkUint64 m_actionManager;
     hkUint64 unknown688;
     hknpThreadSafetyCheck m_threadSafetyCheck;   // 0x690
 };
@@ -464,17 +464,17 @@ public:
 
     hkUint64 unknown000;
     hkUint64 unknown008;
-    hkUint64 unknown010;
-    hkUint64 unknown018;
+    hkUint64 spTaskQueue;
+    hkUint64 StepListenerA_pBuffer;
     hkUint64 unknown020;
     hkUint64 unknown028;
-    hkUint64 unknown030;
-    hkUint64 unknown038;
-    hkUint64 unknown040;
-    hkUint64 unknown048;
+    hkUint64 spBehaviorInterface;
+    hkUint64 CharProxyManagerLock;
+    hkUint64 CharRigidBodyManagerLock;
+    hkUint64 StepListenerALock;
     hkUint64 unknown050;
     hkUint64 unknown058;
-    hknpBSWorld* pWorld;   // 0x60
+    hknpBSWorld* spWorldNP;   // 0x60
 };
 
 class TESObjectCELL
@@ -600,7 +600,7 @@ public:
     virtual const hknpCollisionResult* getHits() const;
 
     hkInplaceArray<hknpCollisionResult, 10> m_hits;   // 0x20
-    hkRefPtr<const hknpBSWorld> m_spWorld;            // 0x3f0
+    hkRefPtr<const hknpBSWorld> spLatentWorld;            // 0x3f0
 };
 
 
@@ -717,7 +717,7 @@ public:
     float fSpecular;                        // 0xb0
     float fDecalEpsilon;                    // 0xb4
     float fPlacementRadius;                 // 0xb8
-    NiColor kVertexColor;                   // 0xbc
+    NiColor fVertexColor;                   // 0xbc
     int iBodyParts;                         // 0xc8
     unsigned char cSubTex;                  // 0xcc
     bool bPermanent;                        // 0xcd
@@ -767,7 +767,7 @@ class TESModel : public BaseFormComponent
 public:
     virtual const char* GetModel();   // slot 7 (+0x38)
 
-    uint64_t unk008, unk010, unk018, unk020, unk028;
+    uint64_t cModel, pTexturesA, pMaterialsA, pAddonsA, unk028;
 };
 
 // src: PC_PDB_2019 (BGSImpactData: the model, Data, the texture sets and DData at their offsets)
@@ -789,7 +789,7 @@ public:
     hkUint64 unknown060;
     BGSTextureSet* pDecalTextureSet;      // 0x68
     BGSTextureSet* pDecalTextureSet2;     // 0x70
-    hkUint64 unknown078, unknown080, unknown088, unknown090;
+    hkUint64 pSound1, pSound2, pExplosion, pHazard;
     DecalData DData;                      // 0x98
 };
 
@@ -826,15 +826,15 @@ public:
     // src: PC_PDB_2019 (ImpactSoundData: members at their offsets)
     struct ImpactSoundData
     {
-        BGSImpactData* pImpactData;     // 0x00
-        const NiPoint3A* pLocation;     // 0x08
-        NiAVObject* pObject;            // 0x10
-        void* pSound1;                  // 0x18
-        void* pSound2;                  // 0x20
+        BGSImpactData* rImpactData;     // 0x00
+        const NiPoint3A* rLocation;     // 0x08
+        NiAVObject* pObjectToFollow;            // 0x10
+        void* pSoundHandle1;                  // 0x18
+        void* pSoundHandle2;                  // 0x20
         bool bPlaySound1;               // 0x28
         bool bPlaySound2;               // 0x29
-        bool bSwapSounds;               // 0x2a
-        void* pUnk30;                   // 0x30
+        bool bLowPriority;               // 0x2a
+        void* pPool;                   // 0x30
     };
     struct ImpactSoundDebugData
     {
@@ -1148,7 +1148,7 @@ void Explosion::ApplyImpactDecals()
         uiFlags |= Explosion_Flags::DECALS_PLACED;
         bhkWorld* pworld = pParentCell->GetHavokWorld();
         StartTimeBudget(fDebrisDecalTimer.Float());
-        hknpBSWorld* pNpWorld = pworld->pWorld;
+        hknpBSWorld* pNpWorld = pworld->spWorldNP;
         for (int i = 0; !TimeBudgetExpired() && !bDone && i < Collector.getNumHits(); ++i)
         {
             const hknpCollisionResult& rResult = Collector.getHits()[i];
@@ -1206,7 +1206,7 @@ void Explosion::ApplyImpactDecals()
                                     pickNormal.y *= -1.0f;
                                     pickNormal.z *= -1.0f;
                                 }
-                                const hknpBody& rBody = pParentCell->GetHavokWorld()->pWorld->getBody(rHit.m_hitBodyInfo.m_bodyId);
+                                const hknpBody& rBody = pParentCell->GetHavokWorld()->spWorldNP->getBody(rHit.m_hitBodyInfo.m_bodyId);
                                 uiMaterial = bhkUtilFunctions::GetMaterialForShape(rBody.m_shape, rHit.m_hitBodyInfo.m_shapeKey);
                             }
                             else if (!spHitRef || !AsActor(spHitRef))
@@ -1257,12 +1257,12 @@ void Explosion::ApplyImpactDecals()
                                     for (int k = 0; !TimeBudgetExpired() && k < collector.m_hits.getSize(); ++k)
                                     {
                                         const hknpCollisionResult& rDecalHit = collector.m_hits[k];
-                                        const hknpBody& rDecalBody = pworld->pWorld->getBody(rDecalHit.m_hitBodyInfo.m_bodyId);
+                                        const hknpBody& rDecalBody = pworld->spWorldNP->getBody(rDecalHit.m_hitBodyInfo.m_bodyId);
                                         bool bFilterGroup1 = CFilter(rDecalBody.m_collisionFilterInfo).GetGroup() == 1;
                                         if (bhkUtilFunctions::GetMaterialForShape(rDecalBody.m_shape, rDecalHit.m_hitBodyInfo.m_shapeKey) == uiMaterial || bFilterGroup7)
                                         {
                                             bhkNPCollisionObject* pCollisionObject = reinterpret_cast<bhkNPCollisionObject*>(rDecalBody.m_userData);
-                                            NiAVObject* pDecalObject = pCollisionObject ? pCollisionObject->pSceneObject : 0;
+                                            NiAVObject* pDecalObject = pCollisionObject ? pCollisionObject->m_pkSceneObject : 0;
                                             NiPointer<TESObjectREFR> spDecalRef = TESObjectREFR::FindReferenceFor3D(pDecalObject);
                                             if (!bFilterGroup1 && CFilter(rDecalBody.m_collisionFilterInfo).GetGroup() != 7 && (!spDecalRef || !BGSDecalManager::IsValidDecalImpact(spDecalRef)))
                                                 continue;
@@ -1289,7 +1289,7 @@ void Explosion::ApplyImpactDecals()
                                             data.bMultiplicativeBlending = (pImpact->DData.cFlags >> 4) & 1;
                                             data.bParallaxOcclusionShadows = pImpact->DData.cFlags & 1;
                                             data.ucParallaxOcclusionMaxPasses = pImpact->DData.cParallaxPasses;
-                                            data.kVertexColor = NiColor(pImpact->DData.ucColorR * (1.0f / 255.0f), pImpact->DData.ucColorG * (1.0f / 255.0f),
+                                            data.fVertexColor = NiColor(pImpact->DData.ucColorR * (1.0f / 255.0f), pImpact->DData.ucColorG * (1.0f / 255.0f),
                                                 pImpact->DData.ucColorB * (1.0f / 255.0f));
                                             pcell->AddDecal(data, false);
                                         }
@@ -1307,15 +1307,15 @@ void Explosion::ApplyImpactDecals()
                                     }
                                 }
                                 BGSImpactManager::ImpactSoundData soundData;
-                                soundData.pImpactData = pImpact;
-                                soundData.pLocation = &contactPoint;
-                                soundData.pObject = 0;
-                                soundData.pSound1 = 0;
-                                soundData.pSound2 = 0;
+                                soundData.rImpactData = pImpact;
+                                soundData.rLocation = &contactPoint;
+                                soundData.pObjectToFollow = 0;
+                                soundData.pSoundHandle1 = 0;
+                                soundData.pSoundHandle2 = 0;
                                 soundData.bPlaySound1 = true;
                                 soundData.bPlaySound2 = true;
-                                soundData.bSwapSounds = false;
-                                soundData.pUnk30 = 0;
+                                soundData.bLowPriority = false;
+                                soundData.pPool = 0;
                                 BGSImpactManager::ImpactSoundDebugData debugData;
                                 BSTSingletonSDMBase_pinstanceS_BGSImpactManager->PlayImpactDataSounds(soundData, debugData);
                             }

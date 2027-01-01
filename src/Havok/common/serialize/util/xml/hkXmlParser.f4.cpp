@@ -135,40 +135,40 @@ public:
 template <class T> class hkTree {
 public:
   struct Node {
-    Node *firstChild, *nextSibling, *parent;
-    T value;
-    Node(const T &v) : firstChild(0), nextSibling(0), parent(0), value(v) {}
+    Node *m_firstChild, *m_nextSibling, *m_parent;
+    T m_value;
+    Node(const T &v) : m_firstChild(0), m_nextSibling(0), m_parent(0), m_value(v) {}
   };
-  Node *root;
+  Node *m_root;
   void remove(Node *);
   Node *appendChild(Node *parent, const T &v) {
     void *memory =
         hkMemoryRouter::getInstance().heap().blockAlloc(sizeof(Node));
     Node *child = new (memory) Node(v);
-    child->parent = parent;
+    child->m_parent = parent;
     if (parent) {
-      if (parent->firstChild) {
-        Node *last = parent->firstChild;
-        while (last->nextSibling)
-          last = last->nextSibling;
-        last->nextSibling = child;
+      if (parent->m_firstChild) {
+        Node *last = parent->m_firstChild;
+        while (last->m_nextSibling)
+          last = last->m_nextSibling;
+        last->m_nextSibling = child;
       } else
-        parent->firstChild = child;
+        parent->m_firstChild = child;
     } else {
-      if (root) {
-        Node *last = root;
-        while (last->nextSibling)
-          last = last->nextSibling;
-        last->nextSibling = child;
+      if (m_root) {
+        Node *last = m_root;
+        while (last->m_nextSibling)
+          last = last->m_nextSibling;
+        last->m_nextSibling = child;
       } else
-        root = child;
+        m_root = child;
     }
     return child;
   }
   void clear() {
-    if (root) {
-      remove(root);
-      root = 0;
+    if (m_root) {
+      remove(m_root);
+      m_root = 0;
     }
   }
 };
@@ -187,8 +187,8 @@ public:
   typedef hkTree<hkRefPtr<Node>> Tree;
   virtual hkResult nextNode(Node **, hkStreamReader *);
   virtual hkResult expandNode(StartElement *, Tree &, hkStreamReader *);
-  char parserState[0x10];
-  hkStringPtr error;
+  char m_pendingNodes[0x10];
+  hkStringPtr m_lastError;
 };
 // src: PC_PDB_2019 0x141944610
 hkResult hkXmlParser::expandNode(StartElement *start, Tree &tree,
@@ -207,21 +207,21 @@ hkResult hkXmlParser::expandNode(StartElement *start, Tree &tree,
       node = 0;
       break;
     case Node::END: {
-      Node *opening = parent->value.val();
+      Node *opening = parent->m_value.val();
       EndElement *closing = static_cast<EndElement *>(node);
       if (opening->type == Node::START) {
         StartElement *element = static_cast<StartElement *>(opening);
         if (element->name != closing->name.cString()) {
-          error.printf("Expected tag to end '%s' but got '%s'",
+          m_lastError.printf("Expected tag to end '%s' but got '%s'",
                        element->name.cString(), closing->name.cString());
           return HK_FAILURE;
         }
       }
       if (opening->type != Node::START) {
-        error.printf("Unexpected end tag '%s'", closing->name.cString());
+        m_lastError.printf("Unexpected end tag '%s'", closing->name.cString());
         return HK_FAILURE;
       }
-      parent = parent->parent;
+      parent = parent->m_parent;
       delete node;
       if (!parent)
         return HK_SUCCESS;
@@ -235,10 +235,10 @@ hkResult hkXmlParser::expandNode(StartElement *start, Tree &tree,
     }
   }
   if (parent) {
-    Node *opening = parent->value.val();
+    Node *opening = parent->m_value.val();
     StartElement *element =
         opening->type == Node::START ? static_cast<StartElement *>(opening) : 0;
-    error.printf("Missing closing tag of '%s'", element->name.cString());
+    m_lastError.printf("Missing closing tag of '%s'", element->name.cString());
   }
   return HK_FAILURE;
 }
@@ -248,8 +248,8 @@ hkResult hkXmlParser::expandNode(StartElement *start, Tree &tree,
 const char* eatWhite(const char* s);
 
 struct AttrPair {
-    hkStringPtr m_name;
-    hkStringPtr m_value;
+    hkStringPtr name;
+    hkStringPtr value;
 };
 
 static inline bool isWhite(char c) {
@@ -265,7 +265,7 @@ hkResult parseAttributes(const char* s, hkArray<AttrPair>& attrs) {
                 return HK_FAILURE;
             }
         }
-        attr.m_name.set(nameStart, (int)(s - nameStart));
+        attr.name.set(nameStart, (int)(s - nameStart));
         s = eatWhite(s);
         if (*s != '=') {
             return HK_FAILURE;
@@ -281,7 +281,7 @@ hkResult parseAttributes(const char* s, hkArray<AttrPair>& attrs) {
                 return HK_FAILURE;
             }
         }
-        attr.m_value.set(valStart, (int)(s - valStart));
+        attr.value.set(valStart, (int)(s - valStart));
         attrs.pushBack(attr);
     }
     return HK_SUCCESS;

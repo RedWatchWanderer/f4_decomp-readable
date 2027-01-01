@@ -147,8 +147,8 @@ class BSPathingNode
 public:
     ~BSPathingNode();
 
-    BSPathingLocation Position;
-    MovementMessage* spAction;
+    BSPathingLocation Location;
+    MovementMessage* spActionAtNode;
     NiPoint3 Tangent;
 };
 

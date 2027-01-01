@@ -189,26 +189,26 @@ public:
   char processState[0x43c - 0x308];
   unsigned char bEvaluateLocked : 1;
   char pad43d[3];
-  unsigned uiPackageFlags;
+  unsigned uiMoreFlags;
 };
 inline Actor *TESObjectREFR::AsActor() { return formType == 65 ? static_cast<Actor *>(this) : 0; }
 template <class T> class NiPointer {
 public:
-  T *ptr;
+  T *m_pObject;
   explicit NiPointer(const ObjectHandle &h);
   void Set(T *value) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (value != old) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->release();
     }
   }
   ~NiPointer() {
-    if (ptr)
-      ptr->release();
+    if (m_pObject)
+      m_pObject->release();
   }
 };
 struct HandleEntry {
@@ -226,14 +226,14 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index)
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index)
         out.Set(0);
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
-template <class T> NiPointer<T>::NiPointer(const ObjectHandle &h) : ptr(0) {
+template <class T> NiPointer<T>::NiPointer(const ObjectHandle &h) : m_pObject(0) {
   BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(h, *this);
 }
 extern Actor *TESObjectREFR_pPlayerRefr;
@@ -293,7 +293,7 @@ static __forceinline bool IsParalyzed(const Actor *apActor) {
 void BGSSceneActionPackage::StartAction(BGSScene *apParentScene) {
   bActive = true;
   NiPointer<TESObjectREFR> spref(apParentScene->pParentQuest->GetAliasedRef(iActorID));
-  TESObjectREFR *ref = spref.ptr;
+  TESObjectREFR *ref = spref.m_pObject;
   if (ref) {
     Actor *actor = ref->AsActor();
     if (ref->IsDead(true) || ref->TestFormFlag(11) || ref->TestFormFlag(5) || !actor ||
@@ -305,9 +305,9 @@ void BGSSceneActionPackage::StartAction(BGSScene *apParentScene) {
       CalculateCurrentScenePackage(apParentScene, actor);
       TESPackage *newPackage = Actor_GetCurrentPackage(actor);
       if (TestFlag(7))
-        actor->uiPackageFlags |= 0x10;
+        actor->uiMoreFlags |= 0x10;
       else
-        actor->uiPackageFlags &= ~0x10;
+        actor->uiMoreFlags &= ~0x10;
       if (actor->IsDead(true) || actor->TestFormFlag(11) || actor->TestFormFlag(5) || !actor->pCurrentProcess)
         EndAction(apParentScene);
       else if (actor == TESObjectREFR_pPlayerRefr) {
@@ -430,7 +430,7 @@ public:
     void* keywordFormBase;                  // 50  IKeywordFormBase
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
+    uint64_t mLock;                         // 60
     uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
@@ -442,7 +442,7 @@ public:
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
     // src: modding-community layout (the parent cell, then a 16-byte rotation and a 16-byte position)
-    TESObjectCELL* parentCell;              // b8
+    TESObjectCELL* pParentCell;              // b8
     NiPoint3 angle;                         // c0
     float unkcc;                            // cc
     NiPoint3 location;                      // d0
@@ -777,10 +777,10 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointe
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 
 struct SmartPtr {
-    SmartPtr() : object(0) {}
-    ~SmartPtr() { if (object) object->DecRefCount(); }
+    SmartPtr() : m_pObject(0) {}
+    ~SmartPtr() { if (m_pObject) m_pObject->DecRefCount(); }
 
-    TESObjectREFR* object;
+    TESObjectREFR* m_pObject;
 };
 
 bool ResolveHandle(const uint32_t* handle, SmartPtr& result);
@@ -800,7 +800,7 @@ public:
 class BGSScene {
 public:
     char beforeParentQuest[0xa8];
-    TESQuest* parentQuest;
+    TESQuest* pParentQuest;
 };
 
 class BGSSceneAction {
@@ -822,17 +822,17 @@ public:
     virtual bool IsPackageActive(BGSScene* scene, TESPackage* package, Actor* actor) const;
 
 private:
-    uint32_t currentPackageIndex;
-    BSTArray<TESPackage*> packages;
+    uint32_t iCurrentPackIndex;
+    BSTArray<TESPackage*> PackagesA;
 };
 
 // src: PC_PDB_2019 0x14059c2d0
 bool BGSSceneActionPackage::IsPackageActive(BGSScene* apParentScene, TESPackage* apPackage, Actor* apActor) const
 {
     bool active = false;
-    if (packages.size && packages[currentPackageIndex] == apPackage) {
-        const SmartPtr spref = GetSmartPointer(apParentScene->parentQuest->GetAliasedRef(actorAliasID));
-        if (spref.object == apActor)
+    if (PackagesA.size && PackagesA[iCurrentPackIndex] == apPackage) {
+        const SmartPtr spref = GetSmartPointer(apParentScene->pParentQuest->GetAliasedRef(actorAliasID));
+        if (spref.m_pObject == apActor)
             active = true;
     }
     return active;

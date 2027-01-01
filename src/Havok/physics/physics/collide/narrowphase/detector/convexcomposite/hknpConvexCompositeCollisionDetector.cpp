@@ -161,27 +161,27 @@ extern hkResult hknpStreamContactSolver_reuseJacobian(const hknpSimulationThread
                               hknpCsUint8Reader *, hknpCsContactJacInjector *);
 class hknpCollisionCacheWriter {
 public:
-  void *m_stream;
+  void *m_blockStream;
   char *m_currentBlock;
-  int m_currentByteOffset, m_currentBlockNumElems;
+  int m_currentByteLocation, m_currentBlockNumElems;
   hknpManifoldCollisionCache *reserve() {
     return static_cast<hknpManifoldCollisionCache *>(
-        m_currentByteOffset + 384 <= 4064
-            ? (m_currentBlock + 32 + m_currentByteOffset)
+        m_currentByteLocation + 384 <= 4064
+            ? (m_currentBlock + 32 + m_currentByteLocation)
             : hkBlockStreamBase_Writer_allocateAndAccessNewBlock(this));
   }
 };
 class hknpCollisionCacheConsumer {
 public:
-  void *m_block;
-  const char *m_current;
-  int m_numElementsInOtherBlocks, m_numElementsToReadInThisBlock;
+  void *m_currentBlock;
+  const char *m_currentByteLocation;
+  int m_numElementsToReadInOtherBlocks, m_numElementsToReadInThisBlock;
   const hknpManifoldCollisionCache *advance(int size) {
-    const char *next = m_current + size;
+    const char *next = m_currentByteLocation + size;
     int left = m_numElementsToReadInThisBlock - 1;
     m_numElementsToReadInThisBlock = left;
     if (left > 0)
-      m_current = next;
+      m_currentByteLocation = next;
     else
       next = static_cast<const char *>(hkBlockStreamBase_Consumer_freeAndAdvanceToNewBlock(this));
     return reinterpret_cast<const hknpManifoldCollisionCache *>(next);
@@ -207,7 +207,7 @@ struct hknpJacobianConsumer {
 };
 struct hknpReuseContactCacheTimers {
   struct TimerCommand {
-    const char *name;
+    const char *m_commandAndMonitor;
     unsigned m_time0, m_time1;
   };
   struct MultiTimer {
@@ -216,24 +216,24 @@ struct hknpReuseContactCacheTimers {
   } m_reuseContactCache;
   hkPadSpu<unsigned> m_compositeNumCachesReused;
 };
-struct MultiTimerScope {
-  hknpReuseContactCacheTimers::MultiTimer &cmd;
+struct hkMultiTimerScopeHelper {
+  hknpReuseContactCacheTimers::MultiTimer &m_timer;
   // The monitoring mode stays fixed for the duration of the cache pass.
-  hknpReuseContactCacheTimers::TimerCommand m_start;
-  __forceinline MultiTimerScope(hknpReuseContactCacheTimers::MultiTimer &c)
-      : cmd(c) {
-    if (!cmd.m_timerCommand.m_time1)
-      m_start.m_time0 = (unsigned)__rdtsc();
+  hknpReuseContactCacheTimers::TimerCommand m_scopeTime;
+  __forceinline hkMultiTimerScopeHelper(hknpReuseContactCacheTimers::MultiTimer &c)
+      : m_timer(c) {
+    if (!m_timer.m_timerCommand.m_time1)
+      m_scopeTime.m_time0 = (unsigned)__rdtsc();
   }
   __forceinline void end() {
-    if (!cmd.m_timerCommand.m_time1) {
-      unsigned end = (unsigned)__rdtsc(), start = m_start.m_time0;
+    if (!m_timer.m_timerCommand.m_time1) {
+      unsigned end = (unsigned)__rdtsc(), start = m_scopeTime.m_time0;
       if (start > end) {
-        cmd.m_timerCommand.m_time0 += end - start - 1;
-        ++cmd.m_callCount;
+        m_timer.m_timerCommand.m_time0 += end - start - 1;
+        ++m_timer.m_callCount;
       } else {
-        cmd.m_timerCommand.m_time0 += end - start;
-        ++cmd.m_callCount;
+        m_timer.m_timerCommand.m_time0 += end - start;
+        ++m_timer.m_callCount;
       }
     }
   }
@@ -261,11 +261,11 @@ void hknpConvexCompositeCollisionDetector::reuseConvexWithComposite(
     hknpJacobianConsumer *__restrict jacobianConsumer,
     hknpCsContactJacInjector *__restrict jacInjector,
     hknpReuseContactCacheTimers *__restrict collideTimers) {
-  MultiTimerScope _multiTimerHelper772(collideTimers->m_reuseContactCache);
+  hkMultiTimerScopeHelper _multiTimerHelper772(collideTimers->m_reuseContactCache);
   collideTimers->m_compositeNumCachesReused += numKeys;
   const hknpManifoldCollisionCache *src =
       reinterpret_cast<const hknpManifoldCollisionCache *>(
-          srcChildCacheConsumer->m_current);
+          srcChildCacheConsumer->m_currentByteLocation);
   // The writer reserves a separate output range for the cache copy.
   hknpManifoldCollisionCache *__restrict dst = childCacheWriter->reserve();
   int linearTim =
@@ -296,7 +296,7 @@ void hknpConvexCompositeCollisionDetector::reuseConvexWithComposite(
     dst->m_linearTim = static_cast<hkUint16>(
         hkMath::max2(0, int(dst->m_linearTim) - linearTim));
     ++childCacheWriter->m_currentBlockNumElems;
-    childCacheWriter->m_currentByteOffset += dst->m_sizeDiv16 * 16;
+    childCacheWriter->m_currentByteLocation += dst->m_sizeDiv16 * 16;
     dst = childCacheWriter->reserve();
   }
   _multiTimerHelper772.end();
@@ -336,7 +336,7 @@ struct hknpMaterial {
 };
 struct hknpMotionProperties {
   enum FlagsEnum : int;
-  unsigned m_exclusive;
+  unsigned m_isExclusive;
   hkFlags<FlagsEnum, unsigned> m_flags;
   char m_properties[56];
 };
@@ -672,7 +672,7 @@ public:
     hkHalf m_massChangerHeavyObjectFactor;
     hkHalf m_softContactForceFactor;
     hkHalf m_softContactDampFactor;
-    hkUFloat8 m_softContactSeparationVelocity;
+    hkUFloat8 m_softContactSeperationVelocity;
     hknpSurfaceVelocity* m_surfaceVelocity;
     hkHalf m_disablingCollisionsBetweenCvxCvxDynamicObjectsDistance;
     hkUint64 m_userData;
@@ -794,7 +794,7 @@ class hknpSparseCompactMap
 {
 public:
     hkUint32 m_secondaryKeyMask;
-    hkUint32 m_secondaryKeyBits;
+    hkUint32 m_sencondaryKeyBits;
     hkArray<hkUint16> m_primaryKeyToIndex;
     hkArray<StoreT> m_valueAndSecondaryKeys;
 
@@ -804,7 +804,7 @@ public:
         if (m_secondaryKeyMask == 0xffffffffu)
             return 0xffffffffu;
         hkUint32 secondaryKey = key & m_secondaryKeyMask;
-        hkUint32 primaryKey = key >> m_secondaryKeyBits;
+        hkUint32 primaryKey = key >> m_sencondaryKeyBits;
         hkUint32 lo = m_primaryKeyToIndex[primaryKey];
         hkUint32 hi = m_primaryKeyToIndex[primaryKey + 1];
         while (lo < hi)
@@ -817,7 +817,7 @@ public:
             else if (valueKey < secondaryKey)
                 lo = mid + 1;
             else
-                return value >> m_secondaryKeyBits;
+                return value >> m_sencondaryKeyBits;
         }
         return 0xffffffffu;
     }
@@ -1351,7 +1351,7 @@ struct hknpShapeCollector {
         m_transformOut.setColumn<2>(transform.getColumn<2>());
         m_transformOut.setColumn<3>(transform.getColumn<3>());
         m_scaleOut = hkVector4f::getConstant<HK_QUADREAL_1>();
-        m_numShapeTags = 0;
+        m_shapeTagPath_m_size = 0;
         m_flags.setAll(SCALE_IDENTITY);
         if (transform.getRotation().isApproximatelyEqualSimd(hkRotationf::getIdentity(), hkSimdFloat32::getConstant<HK_QUADREAL_EPS>())) {
             m_flags.orWith(ROTATION_IDENTITY);
@@ -1396,7 +1396,7 @@ struct hknpShapeCollector {
     const hknpShape* m_parentShape;
     hknpShapeKeyPath m_parentShapeKeyPath;
     char m_shapeTagPath[0x100];
-    int m_numShapeTags;
+    int m_shapeTagPath_m_size;
     hkVector4f m_vertices[40];
     hkUint16 m_shapeTags[10];
     hkUint16 m_trianglesFlags[10];

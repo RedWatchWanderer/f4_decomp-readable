@@ -156,14 +156,14 @@ public:
     static void AddCompileIndex(unsigned int& formID, TESFile* file);
     static TESForm* GetFormByNumericID(unsigned int formID);
     void SetInitialized(bool initialized);
-    bool IsInitialized() { return (formFlags >> 3) & 1; }
+    bool IsInitialized() { return (iFormFlags >> 3) & 1; }
 
 protected:
-    TESFileArray* sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
+    TESFileArray* SourceFiles;
+    unsigned int iFormFlags;
+    unsigned int iFormID;
+    unsigned short sInGameFormFlags;
+    unsigned char cFormType;
 };
 
 // src: PC_PDB_2019 (iterator type)
@@ -337,7 +337,7 @@ struct SimpleArray {
 // array of form IDs that scripts added later.
 struct BGSListForm {
     uint8_t header[0x20];
-    SimpleArray<TESForm*> forms;
+    SimpleArray<TESForm*> ArrayOfForms;
     SimpleArray<uint32_t>* pScriptAddedTempFormA;
     TESForm* GetItemAtIndex(uint32_t index);
 };
@@ -355,8 +355,8 @@ TESForm* BGSListForm::GetItemAtIndex(uint32_t auiIndex)
         }
     }
     auiIndex -= count;
-    if (auiIndex < forms.size())
-        form = forms[auiIndex];
+    if (auiIndex < ArrayOfForms.size())
+        form = ArrayOfForms[auiIndex];
     return form;
 }
 }   // namespace ns_BGSListForm_GetItemAtIndex
@@ -380,8 +380,8 @@ struct SimpleArray {
 // array of form IDs that scripts added later.
 struct BGSListForm {
     uint8_t header[0x20];
-    SimpleArray<TESForm*> forms;
-    SimpleArray<uint32_t>* addedIDs;
+    SimpleArray<TESForm*> ArrayOfForms;
+    SimpleArray<uint32_t>* pScriptAddedTempFormA;
     TESForm* GetItemAtIndex(uint32_t index);
 };
 
@@ -389,17 +389,17 @@ TESForm* BGSListForm::GetItemAtIndex(uint32_t auiIndex)
 {
     TESForm* form = 0;
     uint32_t count = 0;
-    if (addedIDs) {
-        count = addedIDs->size();
+    if (pScriptAddedTempFormA) {
+        count = pScriptAddedTempFormA->size();
         if (auiIndex < count) {
-            form = TESForm_GetFormByNumericID((*addedIDs)[auiIndex]);
+            form = TESForm_GetFormByNumericID((*pScriptAddedTempFormA)[auiIndex]);
             if (form)
                 return form;
         }
     }
     auiIndex -= count;
-    if (auiIndex < forms.size())
-        form = forms[auiIndex];
+    if (auiIndex < ArrayOfForms.size())
+        form = ArrayOfForms[auiIndex];
     return form;
 }
 }   // namespace ns_BGSListForm_GetItemAtIndex_2
@@ -409,20 +409,20 @@ TESForm* BGSListForm::GetItemAtIndex(uint32_t auiIndex)
 // src: reasoned (name unknown)
 struct Object {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     void**   data;  // 20
     uint32_t capacity;  // 28
     uint32_t unk2C;  // 2C
-    uint32_t count;  // 30
+    uint32_t ArrayOfForms_iSize;  // 30
 
     void* BGSListForm_GetItemAtFormListIndex(uint32_t a_index);
 };
 
 void* Object::BGSListForm_GetItemAtFormListIndex(uint32_t a_index)
 {
-    return a_index < count ? data[a_index] : 0;
+    return a_index < ArrayOfForms_iSize ? data[a_index] : 0;
 }
 
 // @f4 0x1404b0960  shared/tesforms/gameplay/BGSListForm.cpp:244
@@ -450,13 +450,13 @@ public:
     bool ContainsOnlyType(uint32_t type) const;
 
     uint8_t unk00[0x20];
-    FormArray forms;                   // +0x20
+    FormArray ArrayOfForms;                   // +0x20
 };
 
 bool BGSListForm::ContainsOnlyType(uint32_t aeType) const
 {
-    bool result = !forms.empty();
-    for (TESForm* form : forms) {
+    bool result = !ArrayOfForms.empty();
+    for (TESForm* form : ArrayOfForms) {
         result = form->formType == aeType;
         if (!result)
             break;
@@ -469,11 +469,11 @@ bool BGSListForm::ContainsOnlyType(uint32_t aeType) const
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint8_t unknown0[48];
-    int value;
+    int ArrayOfForms_iSize;
 };
 
 // Reads the value through argument 1.
-int BGSListForm_QSizeOfArray(Owner* p) { return p->value; }
+int BGSListForm_QSizeOfArray(Owner* p) { return p->ArrayOfForms_iSize; }
 
 // @f4 0x1404b0c70  shared/tesforms/gameplay/BGSListForm.cpp:316
 namespace ns_BGSListForm_RemoveScriptAddedForm {
@@ -550,7 +550,7 @@ struct BGSSaveFormBuffer
     uint32_t iBufferSize;           // 0x10
     uint32_t iBufferPosition;       // 0x14
     char pad18[3];
-    uint32_t flags;                 // 0x1b
+    uint32_t Header_iChangeFlags;                 // 0x1b
 };
 #pragma pack(pop)
 
@@ -575,7 +575,7 @@ void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveFormBuffer* buffer, const Local
 void BGSListForm_SaveGame(BGSListForm* form, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     TESForm_SaveGame(form, apSaveGameBuffer);
-    if (apSaveGameBuffer->flags & 0x80000000)
+    if (apSaveGameBuffer->Header_iChangeFlags & 0x80000000)
     {
         uint32_t value = form->iScriptAddedFormCount;
         uint32_t newPosition = apSaveGameBuffer->iBufferPosition + sizeof(uint32_t);
@@ -812,8 +812,8 @@ class BGSLoadFormBuffer
 {
 public:
     unsigned char unknown000[0x40];
-    uint32_t changeFlags;           // 040: the changes this load restores
-    uint32_t revertedChangeFlags;   // 044: the changes a revert undoes
+    uint32_t iChangeFlags;           // 040: the changes this load restores
+    uint32_t iOldChangeFlags;   // 044: the changes a revert undoes
 };
 
 
@@ -833,7 +833,7 @@ public:
 void BGSListForm::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESForm::Revert(apLoadGameBuffer);
-    if (apLoadGameBuffer->revertedChangeFlags & kFormListAddedForm)
+    if (apLoadGameBuffer->iOldChangeFlags & kFormListAddedForm)
         RemoveAllScriptAddedForms();
 }
 
@@ -856,7 +856,7 @@ struct SimpleArray {
 // array of form IDs that scripts added later.
 struct BGSListForm {
     uint8_t header[0x20];
-    SimpleArray<TESForm*> forms;
+    SimpleArray<TESForm*> ArrayOfForms;
     SimpleArray<uint32_t>* pScriptAddedTempFormA;
     TESForm* FindItemAtIndex(uint32_t index);
 };
@@ -874,8 +874,8 @@ TESForm* BGSListForm::FindItemAtIndex(uint32_t auiIndex)
         }
     }
     auiIndex -= count;
-    if (auiIndex < forms.size())
-        form = forms[auiIndex];
+    if (auiIndex < ArrayOfForms.size())
+        form = ArrayOfForms[auiIndex];
     return form;
 }
 }   // namespace ns_BGSListForm_FindItemAtIndex
@@ -887,7 +887,7 @@ struct Form;
 
 struct LoadContext
 {
-    SaveReader* reader;
+    SaveReader* __this;
 };
 
 union FormReference
@@ -903,7 +903,7 @@ Form* TESForm_GetFormByNumericID(uint32_t formId);
 int BGSListForm_lambda_ececaa8c_operator_call(LoadContext* context, FormReference* it, bool* abRemove)
 {
     uint32_t formId = it->formId;
-    void* mapping = TESForm_GetFile(context->reader, -1);
+    void* mapping = TESForm_GetFile(context->__this, -1);
     TESForm_AddCompileIndex(&formId, mapping);
     Form* form = TESForm_GetFormByNumericID(formId);
     if (form)
@@ -1123,20 +1123,20 @@ void MemoryManager_UpdateInitState(void* context, void* kind);
 void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
-struct ArrayObject {
+struct BSTArray_unsigned_int {
     BSTArrayHeapAllocator allocator;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 // Releases the array contents, then frees the object itself when the
 // destructor flags ask for deallocation.
-void* BSTArray_unsigned_int_BSTArrayHeapAllocator_scalar_deleting_dtor(ArrayObject* object, uint32_t flags)
+void* BSTArray_unsigned_int_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_unsigned_int* object, uint32_t flags)
 {
     if (object->allocator.data != 0) {
         object->allocator.Deallocate();
-        object->size = 0;
+        object->iSize = 0;
     }
-    BSTArrayBase_dtor(&object->size);
+    BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1266,7 +1266,7 @@ public:
     BGSListForm* BGSListForm_scalar_deleting_dtor(uint32_t flags);
     void         ClearData(); // empties the list
 
-    Array forms; // 0x20
+    Array ArrayOfForms; // 0x20
 };
 
 // Deleting destructor: empties the list, frees the array, runs the form destructor and frees the list when bit 0 is set.
@@ -1275,7 +1275,7 @@ BGSListForm* BGSListForm::BGSListForm_scalar_deleting_dtor(uint32_t flags)
     // A destructor first reinstalls its own vtable; the trivial constructor does exactly that.
     this->BGSListForm::BGSListForm();
     ClearData();
-    forms.Destroy();
+    ArrayOfForms.Destroy();
     TESForm_dtor(this);
     if (flags & 1)
     {
@@ -1299,13 +1299,13 @@ ENUM_FORM_ID GetBGSListFormFactoryFormID(const IFormFactory*)
 
 // @f4 0x1404b1660  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSListForm_94_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSListForm_94 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSListForm_94_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSListForm_94_GetFormName(ConcreteFormFactory_BGSListForm_94* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSListForm_94_GetFormName
 
@@ -1323,13 +1323,13 @@ OBJECT_CATEGORY_TYPE GetBGSListFormFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x1404b1680  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSListForm_94_38_4_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSListForm_94_38_4 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSListForm_94_38_4_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSListForm_94_38_4_GetObjectName(ConcreteObjectFormFactory_BGSListForm_94_38_4* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSListForm_94_38_4_GetObjectName
 

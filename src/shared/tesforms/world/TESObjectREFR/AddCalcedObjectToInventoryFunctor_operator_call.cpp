@@ -29,26 +29,26 @@ template <class T,
           template <class> class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-  BSTSmartPointer() throw() : pObject(0) {}
-  BSTSmartPointer(const BSTSmartPointer &rhs) throw() : pObject(rhs.pObject) {
-    if (pObject)
-      _InterlockedIncrement(&pObject->uiRefCount);
+  BSTSmartPointer() throw() : pPtr(0) {}
+  BSTSmartPointer(const BSTSmartPointer &rhs) throw() : pPtr(rhs.pPtr) {
+    if (pPtr)
+      _InterlockedIncrement(&pPtr->uiRefCount);
   }
   ~BSTSmartPointer() throw() {
-    if (pObject && !_InterlockedDecrement(&pObject->uiRefCount))
-      delete pObject;
+    if (pPtr && !_InterlockedDecrement(&pPtr->uiRefCount))
+      delete pPtr;
   }
   BSTSmartPointer &operator=(T *rhs) throw() {
-    if (pObject != rhs) {
+    if (pPtr != rhs) {
       if (rhs)
         _InterlockedIncrement(&rhs->uiRefCount);
-      if (pObject && !_InterlockedDecrement(&pObject->uiRefCount))
-        delete pObject;
-      pObject = rhs;
+      if (pPtr && !_InterlockedDecrement(&pPtr->uiRefCount))
+        delete pPtr;
+      pPtr = rhs;
     }
     return *this;
   }
-  T *pObject;
+  T *pPtr;
 };
 template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -70,29 +70,29 @@ public:
   bool IsDefault() const throw();
   void AddToExtraDataList(BSTSmartPointer<ExtraDataList>,
                           TESBoundObject *) const throw();
-  TESForm *ownerForm;
+  TESForm *pOwnerForm;
   union {
     TESForm *ownerGlobal;
     int ownerRank;
   } conditional;
-  float healthMult;
+  float fHealthMult;
 };
 struct KeywordChance {
   BGSKeyword *keyword;
   unsigned chance;
 };
 struct INSTANCE_FILTER {
-  unsigned levelOverride;
-  unsigned char tierStartLevel, altLevelsPerTier;
-  bool epic;
-  BSScrapArray<KeywordChance> keywordChances;
+  unsigned uiLevelOverride;
+  unsigned char cTierStartLevel, cAltLevelsPerTier;
+  bool bEpic;
+  BSScrapArray<KeywordChance> KeywordChanceA;
 };
 struct CALCED_OBJECT {
-  TESBoundObject *object;
-  const char *overrideName;
-  int count;
-  ContainerItemExtra itemExtra;
-  INSTANCE_FILTER instanceFilter;
+  TESBoundObject *pObject;
+  const char *pOverrideName;
+  int iCount;
+  ContainerItemExtra ItemExtra;
+  INSTANCE_FILTER InstanceFilter;
 };
 class TESLeveledList {
 public:
@@ -181,7 +181,7 @@ extern int BSTArray_ForEach_CALCED_OBJECT(BSScrapArray<CALCED_OBJECT> *,
 // src: PC_PDB_2019 0x1404279d0
 BSContainer::ForEachResult AddCalcedObjectToInventoryFunctor::operator()(
     const CALCED_OBJECT &arObject) throw() {
-  unsigned remaining = arObject.count;
+  unsigned remaining = arObject.iCount;
   PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(
       bSilent, false);
   if (remaining) {
@@ -191,38 +191,38 @@ BSContainer::ForEachResult AddCalcedObjectToInventoryFunctor::operator()(
       BSTSmartPointer<ExtraDataList> extra;
       extra = new ExtraDataList;
       if (pLevItemSource)
-        extra.pObject->SetLevelItemExtra(pLevItemSource->iFormID);
-      if (!arObject.itemExtra.IsDefault())
-        arObject.itemExtra.AddToExtraDataList(extra, arObject.object);
+        extra.pPtr->SetLevelItemExtra(pLevItemSource->iFormID);
+      if (!arObject.ItemExtra.IsDefault())
+        arObject.ItemExtra.AddToExtraDataList(extra, arObject.pObject);
       bool instanced = false;
-      if (arObject.object &&
+      if (arObject.pObject &&
           BGSMod::Template::Items::CreateInstanceDataForObjectAndExtra(
-              *arObject.object, *extra.pObject, &arObject.instanceFilter,
+              *arObject.pObject, *extra.pPtr, &arObject.InstanceFilter,
               false)) {
         count = 1;
         instanced = true;
       }
-      if (arObject.overrideName)
-        extra.pObject->SetOverrideName(arObject.overrideName);
+      if (arObject.pOverrideName)
+        extra.pPtr->SetOverrideName(arObject.pOverrideName);
       TESObjectMISC *misc =
-          arObject.object && arObject.object->cFormType == 0x23
-              ? static_cast<TESObjectMISC *>(arObject.object)
+          arObject.pObject && arObject.pObject->cFormType == 0x23
+              ? static_cast<TESObjectMISC *>(arObject.pObject)
               : 0;
       if (misc && misc->IsMod()) {
         BGSMod::Attachment::Mod *mod = misc->GetDefaultMod();
         if (mod)
-          extra.pObject->SetModRank(BGSMod::Attachment::Mod::CalculateModRank(
-              0, *mod, arObject.instanceFilter, false));
+          extra.pPtr->SetModRank(BGSMod::Attachment::Mod::CalculateModRank(
+              0, *mod, arObject.InstanceFilter, false));
       }
       if (instanced) {
         Actor *actor = AsActor(&rRef);
-        if ((!actor || !rRef.Dead()) && arObject.object->cFormType == 0x2b) {
+        if ((!actor || !rRef.Dead()) && arObject.pObject->cFormType == 0x2b) {
           TESObjectWEAP::InstanceData *data =
               static_cast<TESObjectWEAP::InstanceData *>(
-                  extra.pObject->GetInstanceData());
+                  extra.pPtr->GetInstanceData());
           TESLevItem *ammo = data
                                  ? data->pNPCAddAmmoList
-                                 : static_cast<TESObjectWEAP *>(arObject.object)
+                                 : static_cast<TESObjectWEAP *>(arObject.pObject)
                                        ->weaponData.pNPCAddAmmoList;
           if (ammo) {
             BSScrapArray<CALCED_OBJECT> objects;
@@ -233,7 +233,7 @@ BSContainer::ForEachResult AddCalcedObjectToInventoryFunctor::operator()(
           }
         }
       }
-      rRef.AddInventoryItem(arObject.object, extra, count, 0, 0, 0);
+      rRef.AddInventoryItem(arObject.pObject, extra, count, 0, 0, 0);
       remaining -= count;
     } while (remaining);
   }

@@ -33,9 +33,9 @@ public:
 class NiAVObject {
 public:
     char transforms[0xa0];
-    NiPoint3 worldTranslate;
-    float worldScale;
-    NiPoint3 boundCenter;
+    NiPoint3 m_kWorld_m_Translate;
+    float m_kWorld_m_fScale;
+    NiPoint3 m_kWorldBound_m_kCenter;
     union { float boundRadius; unsigned boundRadiusBits; };
 };
 class hkbGeneratorOutput {
@@ -55,7 +55,7 @@ public:
 class hkaSkeleton {
 public:
     char beforeBoneCount[0x30];
-    int numBones;
+    int m_bones_m_size;
 };
 class hkbFootIkDriverInfo;
 class hkbCharacterData {
@@ -157,7 +157,7 @@ void BShkbAnimationGraph::UpdateImpl(const BSAnimationUpdateData &arUpdateData) 
             !bControlsGamebryoAnimation && (!arUpdateData.bVisible || pLastOutput->HasPose())) {
             float fdistSquared = FLT_MAX;
             if (spSkeletonRoot && arUpdateData.bVisible)
-                fdistSquared = spSkeletonRoot->worldTranslate.SquaredDistance(*arUpdateData.pOptionalEyePosition);
+                fdistSquared = spSkeletonRoot->m_kWorld_m_Translate.SquaredDistance(*arUpdateData.pOptionalEyePosition);
             if (spSkeletonRoot && spSkeletonRoot->boundRadiusBits != 0) {
                 float scale = 80.0f / spSkeletonRoot->boundRadius;
                 fdistSquared *= scale * scale;
@@ -199,7 +199,7 @@ void BShkbAnimationGraph::UpdateImpl(const BSAnimationUpdateData &arUpdateData) 
     if (bGenerate && bUpdate) {
         unsigned short numBones;
         if (arUpdateData.bForceUpdate) {
-            int bones = CharacterInstance.m_setup->m_animationSkeleton->numBones;
+            int bones = CharacterInstance.m_setup->m_animationSkeleton->m_bones_m_size;
             int mappings = static_cast<int>(BoneMappingA.size);
             numBones = static_cast<unsigned short>(mappings < bones ? mappings : bones);
         } else {

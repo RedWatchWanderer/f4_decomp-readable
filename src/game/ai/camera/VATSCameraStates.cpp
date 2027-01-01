@@ -78,10 +78,10 @@ class NiAVObject
 {
 public:
     char acPad[0xa0];
-    NiPoint3 kWorldTranslation;
+    NiPoint3 m_kWorld_m_Translate;
 };
 
-class NiPointerNiAVObject
+class NiPointer_NiAVObject
 {
 public:
     NiAVObject* m_pObject;
@@ -91,8 +91,8 @@ public:
 class StateOutput
 {
 public:
-    NiMatrix3 kRotation;
-    NiPoint3 kTranslation;
+    NiMatrix3 Rotation;
+    NiPoint3 Translation;
     float fFOV;
 };
 
@@ -118,15 +118,15 @@ inline void ApplyMovingOffset(bool bMoving, NiPoint3& rkPosition)
     rkPosition.z += pkActor->data.Location.z;
 }
 
-extern "C" void VATSCamera_ModFuncLookAtObject_Execute(StateOutput& arOutput, const NiPointerNiAVObject& arspInput)
+extern "C" void VATSCamera_ModFuncLookAtObject_Execute(StateOutput& arOutput, const NiPointer_NiAVObject& arspInput)
 {
     NiAVObject* pkObject = arspInput.m_pObject;
     if (pkObject == 0)
         return;
 
-    float fDx = pkObject->kWorldTranslation.x - arOutput.kTranslation.x;
-    float fDz = pkObject->kWorldTranslation.z - arOutput.kTranslation.z;
-    float fDy = pkObject->kWorldTranslation.y - arOutput.kTranslation.y;
+    float fDx = pkObject->m_kWorld_m_Translate.x - arOutput.Translation.x;
+    float fDz = pkObject->m_kWorld_m_Translate.z - arOutput.Translation.z;
+    float fDy = pkObject->m_kWorld_m_Translate.y - arOutput.Translation.y;
     NiPoint3 partDir;
     partDir.x = fDx;
     partDir.y = fDy;
@@ -135,10 +135,10 @@ extern "C" void VATSCamera_ModFuncLookAtObject_Execute(StateOutput& arOutput, co
     float fPitch = MovementUtils_ComputePitchFromVector(partDir);
     float fNegPitch = -fPitch;
     float fHeading = MovementUtils_ComputeHeadingFromVector(partDir);
-    NiMatrix3_FromEulerAnglesZXY(&arOutput.kRotation, fHeading, fNegPitch, 0.0f);
+    NiMatrix3_FromEulerAnglesZXY(&arOutput.Rotation, fHeading, fNegPitch, 0.0f);
     arOutput.fFOV = fDefaultFOV_uValue_str;
 
-    ApplyMovingOffset(Actor_IsOnMovingObject(pPlayer_2, false), arOutput.kTranslation);
+    ApplyMovingOffset(Actor_IsOnMovingObject(pPlayer_2, false), arOutput.Translation);
 }
 }   // namespace ns_VATSCamera_ModFuncLookAtObject_Execute
 
@@ -157,7 +157,7 @@ namespace VATSCamera {
     };
 }
 
-struct MovingActor {
+struct Actor {
     char pad00[0xd0];
     float x;
     float y;
@@ -165,10 +165,10 @@ struct MovingActor {
 };
 
 void NiMatrix3_FromEulerAnglesZXY(NiMatrix3* matrix, float x, float y, float z);
-bool Actor_IsOnMovingObject(MovingActor* actor, bool check);
+bool Actor_IsOnMovingObject(Actor* actor, bool check);
 void PlayerCamera_Get1stPersonCameraPosition(void* camera, NiPoint3* out);
 
-extern MovingActor* pPlayer_2;
+extern Actor* pPlayer_2;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 // src: PC_PDB_2019 0x14083e940
@@ -178,7 +178,7 @@ void VATSCamera::ModFuncLookAtEuler::Execute(StateOutput& arOutput, const NiPoin
     NiMatrix3_FromEulerAnglesZXY(output, arInput.z, arInput.x, arInput.y);
     if (Actor_IsOnMovingObject(pPlayer_2, false)) {
         PlayerCamera_Get1stPersonCameraPosition(BSTSingletonSDMBase_pinstanceS_PlayerCamera, (NiPoint3*)((uint8_t*)output + 0x30));
-        MovingActor* actor = pPlayer_2;
+        Actor* actor = pPlayer_2;
         NiPoint3* translation = (NiPoint3*)((uint8_t*)output + 0x30);
         translation->x = translation->x + actor->x;
         translation->y = translation->y + actor->y;
@@ -195,40 +195,40 @@ void VATSCamera::ModFuncLookAtEuler::Execute(StateOutput& arOutput, const NiPoin
 
 struct VATSCamera_StateOutput
 {
-    NiMatrix3 matrix;
+    NiMatrix3 Rotation;
 };
 
 void VATSCamera_ModFuncInputLookAt_Execute(VATSCamera_StateOutput& arOutput, const NiPoint2& arInput)
 {
     NiPoint3 currentEuler;
-    arOutput.matrix.ToEulerAnglesZYX(currentEuler.z, currentEuler.y, currentEuler.x);
+    arOutput.Rotation.ToEulerAnglesZYX(currentEuler.z, currentEuler.y, currentEuler.x);
     currentEuler.x -= arInput.y;
     currentEuler.z += arInput.x;
-    arOutput.matrix.FromEulerAnglesZXY(currentEuler.z, currentEuler.x, currentEuler.y);
+    arOutput.Rotation.FromEulerAnglesZXY(currentEuler.z, currentEuler.x, currentEuler.y);
 }
 
 // @f4 0x14083ea70  game/ai/camera/VATSCameraStates.cpp:201
 namespace ns_VATSCamera_ModFuncFOVSpring_Execute {
-struct DampedPosition
+struct VATSCamera_ModFuncSpringData_float
 {
     float position;
-    float velocity;
-    float stiffness;
-    float timeStep;
+    float SpringState_Velocity;
+    float SpringState_fSpringConstant;
+    float fTimeDelta;
 };
 
 struct StateOutput
 {
     uint8_t controllerState[0x3c];
-    float position;
+    float fFOV;
 };
 
-void BSSpring_SpringState_float_Simulate(DampedPosition* spring, float timeStep, const float* target);
+void BSSpring_SpringState_float_Simulate(VATSCamera_ModFuncSpringData_float* spring, float timeStep, const float* target);
 
-void VATSCamera_ModFuncFOVSpring_Execute(StateOutput* arOutput, DampedPosition* arInput)
+void VATSCamera_ModFuncFOVSpring_Execute(StateOutput* arOutput, VATSCamera_ModFuncSpringData_float* arInput)
 {
-    float& position = arOutput->position;
-    BSSpring_SpringState_float_Simulate(arInput, arInput->timeStep, &position);
+    float& position = arOutput->fFOV;
+    BSSpring_SpringState_float_Simulate(arInput, arInput->fTimeDelta, &position);
     memcpy(&position, &arInput->position, sizeof(position));
 }
 }   // namespace ns_VATSCamera_ModFuncFOVSpring_Execute
@@ -257,12 +257,12 @@ extern const NiPoint3 NiPoint3_ZERO;
 class VATSCamera {
 public:
     struct StateOutput {
-        NiMatrix3 rotation;
+        NiMatrix3 Rotation;
     };
 
     template <class T> class ModFuncSpringData : public BSSpring::SpringState<T> {
     public:
-        float deltaTime;
+        float fTimeDelta;
     };
 
     struct ModFuncEulerAngleSpring {
@@ -273,7 +273,7 @@ public:
 // src: PC_PDB_2019 0x14083eab0
 void VATSCamera::ModFuncEulerAngleSpring::Execute(StateOutput& arOutput, ModFuncSpringData<NiPoint3>& arInput) {
     NiPoint3 eulerRotation;
-    arOutput.rotation.ToEulerAnglesZYX(eulerRotation.components[2], eulerRotation.components[1], eulerRotation.components[0]);
+    arOutput.Rotation.ToEulerAnglesZYX(eulerRotation.components[2], eulerRotation.components[1], eulerRotation.components[0]);
     const float pi = 3.14159265358979323846f;
     const float negativePi = -pi;
     const float fullTurn = 2.0f * pi;
@@ -286,11 +286,11 @@ void VATSCamera::ModFuncEulerAngleSpring::Execute(StateOutput& arOutput, ModFunc
         }
         arInput.position.components[axis] = fangleDelta;
     }
-    arInput.Simulate(arInput.deltaTime, NiPoint3_ZERO);
+    arInput.Simulate(arInput.fTimeDelta, NiPoint3_ZERO);
     for (unsigned int axis = 0; axis < 3; ++axis) {
         eulerRotation.components[axis] += arInput.position.components[axis];
     }
-    arOutput.rotation.FromEulerAnglesZXY(eulerRotation.components[2], eulerRotation.components[0], eulerRotation.components[1]);
+    arOutput.Rotation.FromEulerAnglesZXY(eulerRotation.components[2], eulerRotation.components[0], eulerRotation.components[1]);
 }
 }   // namespace ns_VATSCamera_ModFuncEulerAngleSpring_Execute
 
@@ -356,15 +356,15 @@ public:
     void VATSCamera_BaseState_Update(void* object);
 
     uint8_t Call[0x8];
-    ModifierBase** items;
+    ModifierBase** Mods_pBuffer;
     uint8_t unknown010[0x8];
-    uint32_t count;
+    uint32_t Mods_iSize;
 };
 
 void BaseState::VATSCamera_BaseState_Update(void* arCurrentData)
 {
-    ModifierBase** begin = count == 0 ? 0 : items;
-    ModifierBase** end = count == 0 ? 0 : items + count;
+    ModifierBase** begin = Mods_iSize == 0 ? 0 : Mods_pBuffer;
+    ModifierBase** end = Mods_iSize == 0 ? 0 : Mods_pBuffer + Mods_iSize;
     for (ModifierBase** element = begin; element != end; ++element)
     {
         ModifierBase* item = *element;
@@ -442,9 +442,9 @@ namespace VATSCamera {
 struct ModFuncStateCopy;
 
 struct StateOutput {
-    StateOutput() : kRotate(NiMatrix3_IDENTITY), kTranslate(NiPoint3_ZERO), fFOV(0.0f) {}
-    NiMatrix3 kRotate;    // field names are guesses
-    NiPoint3 kTranslate;
+    StateOutput() : Rotation(NiMatrix3_IDENTITY), Translation(NiPoint3_ZERO), fFOV(0.0f) {}
+    NiMatrix3 Rotation;    // field names are guesses
+    NiPoint3 Translation;
     float fFOV;
 };
 
@@ -454,8 +454,8 @@ struct ModifierBase {
 
 template <class Func, class Output>
 struct Modifier : ModifierBase {
-    Modifier(Output& arOutput) : pOutput(&arOutput) {}
-    Output* pOutput;
+    Modifier(Output& arOutput) : rData(&arOutput) {}
+    Output* rData;
 };
 
 class BaseState {
@@ -489,28 +489,28 @@ StationaryCameraState::StationaryCameraState()
 // src: modding community (TESObjectREFR: its BSHandleRefObject reference count at +0x28)
 struct CountedReference28 {
     char unk00[0x28];
-    volatile long refCount;  // 28
+    volatile long m_uiRefCount;  // 28
 };
 
 // src: reasoned name. A held reference, an empty word and an extra value.
 struct HeldReferenceEntry {
-    CountedReference28* reference;  // 00
-    void* unk08;                    // 08
-    void* extra;                    // 10
+    CountedReference28* spREFRTarget;  // 00
+    void* spObjectTarget;                    // 08
+    void* State;                    // 10
 };
 
 // src: reasoned name. Fills the entry: takes a reference to the source's object, clears the middle word and stores
 // the extra value.
 HeldReferenceEntry* VATSCamera_LookAtCameraState_Data_ctor_TESObjectREFR(HeldReferenceEntry* entry, CountedReference28* const* source, void* extra)
 {
-    entry->reference = *source;
+    entry->spREFRTarget = *source;
     CountedReference28* reference = *source;
     if (reference) {
-        _InterlockedIncrement(&reference->refCount);
+        _InterlockedIncrement(&reference->m_uiRefCount);
     }
-    entry->reference = reference;
-    entry->unk08 = 0;
-    entry->extra = extra;
+    entry->spREFRTarget = reference;
+    entry->spObjectTarget = 0;
+    entry->State = extra;
     return entry;
 }
 
@@ -518,28 +518,28 @@ HeldReferenceEntry* VATSCamera_LookAtCameraState_Data_ctor_TESObjectREFR(HeldRef
 // src: reasoned name. An object with its reference count at +8.
 struct CountedObject8 {
     void* unk00;
-    volatile long refCount;  // 08
+    volatile long m_uiRefCount;  // 08
 };
 
 // src: reasoned name. An empty word, a held object and an extra value.
 struct HeldObjectEntry {
-    void* unk00;              // 00
-    CountedObject8* object;   // 08
-    void* extra;              // 10
+    void* spREFRTarget;              // 00
+    CountedObject8* spObjectTarget;   // 08
+    void* State;              // 10
 };
 
 // src: reasoned name. Fills the entry: clears the first word, takes a reference to the source's object and stores
 // the extra value.
 HeldObjectEntry* VATSCamera_LookAtCameraState_Data_ctor_NiAVObject(HeldObjectEntry* entry, CountedObject8* const* aspObjectTarget, void* arState)
 {
-    entry->unk00 = 0;
-    entry->object = *aspObjectTarget;
+    entry->spREFRTarget = 0;
+    entry->spObjectTarget = *aspObjectTarget;
     CountedObject8* object = *aspObjectTarget;
     if (object) {
-        _InterlockedIncrement(&object->refCount);
+        _InterlockedIncrement(&object->m_uiRefCount);
     }
-    entry->object = object;
-    entry->extra = arState;
+    entry->spObjectTarget = object;
+    entry->State = arState;
     return entry;
 }
 
@@ -574,9 +574,9 @@ public:
     public:
         // The look-at state's targets.  src: PC_PDB_2019 0x14083ef00
         struct Data {
-            TESObjectREFR* m_pRefr;    // +0x00
-            NiAVObject* m_pObj;        // +0x08
-            const void* m_state;       // +0x10
+            TESObjectREFR* spREFRTarget;    // +0x00
+            NiAVObject* spObjectTarget;        // +0x08
+            const void* State;       // +0x10
             ~Data();
         };
     };
@@ -585,7 +585,7 @@ public:
 // Releases both targets.
 VATSCamera::LookAtCameraState::Data::~Data()
 {
-    NiAVObject* pObj = m_pObj;
+    NiAVObject* pObj = spObjectTarget;
     if (pObj)
     {
         long refs = _InterlockedDecrement(&pObj->m_uiRefCount);
@@ -593,7 +593,7 @@ VATSCamera::LookAtCameraState::Data::~Data()
             pObj->DeleteThis();
     }
 
-    TESObjectREFR* pRefr = m_pRefr;
+    TESObjectREFR* pRefr = spREFRTarget;
     if (pRefr)
     {
         BSHandleRefObject* pRef = &pRefr->m_handleRef;
@@ -614,12 +614,12 @@ struct NiRefObject;
 struct LookAtCameraState
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* Mods_pBuffer; // +0x8
     uint8_t pad10[0x8];
-    int m18; // +0x18
+    int Mods_iSize; // +0x18
     uint8_t pad1c[0x4];
-    TESObjectREFR* m20; // +0x20
-    NiAVObject* __restrict m28; // +0x28
+    TESObjectREFR* spLookAtTarget; // +0x20
+    NiAVObject* __restrict spLookAtPart; // +0x28
 };
 
 struct NiAVObject
@@ -652,20 +652,20 @@ void BSTArrayHeapAllocator_dtor(void*);
 void VATSCamera_LookAtCameraState_dtor(LookAtCameraState* apArg1)
 {
     apArg1->m0 = VATSCamera_LookAtCameraState_vftable;
-    if (apArg1->m28 != 0)
+    if (apArg1->spLookAtPart != 0)
     {
         NiAVObject* value;
-        value = apArg1->m28;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m28->m_uiRefCount);
+        value = apArg1->spLookAtPart;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spLookAtPart->m_uiRefCount);
         if (count0 == 0)
         {
             value->DeleteThis();
         }
     }
     int value6 = -1;
-    if (apArg1->m20 != 0)
+    if (apArg1->spLookAtTarget != 0)
     {
-        NiRefObject* __restrict sub = (NiRefObject*)&apArg1->m20->m20;
+        NiRefObject* __restrict sub = (NiRefObject*)&apArg1->spLookAtTarget->m20;
         long result2 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
         if (0 == ((result2) & 0x3ff))
         {
@@ -674,13 +674,13 @@ void VATSCamera_LookAtCameraState_dtor(LookAtCameraState* apArg1)
         value6 = result2;
     }
     (&apArg1->m0)[0] = VATSCamera_BaseState_vftable;
-    if (apArg1->m8 != 0)
+    if (apArg1->Mods_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apArg1->m8);
-        apArg1->m18 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apArg1->Mods_pBuffer);
+        apArg1->Mods_iSize = 0;
     }
-    BSTArrayBase_dtor(&apArg1->m18);
-    BSTArrayHeapAllocator_dtor(&apArg1->m8);
+    BSTArrayBase_dtor(&apArg1->Mods_iSize);
+    BSTArrayHeapAllocator_dtor(&apArg1->Mods_pBuffer);
 }
 }   // namespace ns_VATSCamera_LookAtCameraState_dtor
 
@@ -823,23 +823,23 @@ void VATSCamera::LookAtCameraState::Activate(const Data &arData) {
 
 // @f4 0x14083f650  game/ai/camera/VATSCameraStates.cpp:342
 namespace ns_VATSCamera_LookAtCameraState_PreUpdate {
-struct CameraAngles {
-    float first;
-    float second;
-    float third;
+struct NiPoint3 {
+    float x;
+    float y;
+    float z;
 };
 
 struct StateOutput {
     float rotation[3][4];
     float translation[3];
     float scale;
-    void GetAngles(CameraAngles& output) const;
+    void GetAngles(NiPoint3& output) const;
 };
 
 void NiMatrix3_ToEulerAnglesZYX(const StateOutput* transform, float& third, float& second, float& first);
-inline void StateOutput::GetAngles(CameraAngles& output) const
+inline void StateOutput::GetAngles(NiPoint3& output) const
 {
-    NiMatrix3_ToEulerAnglesZYX(this, output.third, output.second, output.first);
+    NiMatrix3_ToEulerAnglesZYX(this, output.z, output.y, output.x);
 }
 
 extern float fVATSLookAtPositionSpring_uValue_str;
@@ -851,35 +851,35 @@ namespace VATSCamera {
 
 struct LookAtCameraState {
     char unknown0[0x30];
-    CameraAngles angles;
+    NiPoint3 RotationSpringData_SpringState_Position;
     char unknown1[0xc];
-    float angleResponse;
-    float angleTime;
-    float scale;
+    float RotationSpringData_SpringState_fSpringConstant;
+    float RotationSpringData_fTimeDelta;
+    float FOVSpringData_SpringState_Position;
     char unknown2[4];
-    float positionResponse;
-    float positionTime;
+    float FOVSpringData_SpringState_fSpringConstant;
+    float FOVSpringData_fTimeDelta;
     char unknown3[0x18];
-    float transitionTime;
+    float LookAtRefrData_fTimeDelta;
     char unknown4[0x5c];
-    float firstSetting;
+    float TargetPositionSpring_fSpringConstant;
     char unknown5[8];
-    float secondSetting;
+    float TargetMaxExtentSpring_fSpringConstant;
 
     void PreUpdate(const StateOutput* transform, float duration);
 };
 
 void LookAtCameraState::PreUpdate(const StateOutput* arPrevState, float afTimeDelta)
 {
-    firstSetting = fVATSLookAtPositionSpring_uValue_str;
-    secondSetting = fVATSLookAtExtentSpring_uValue_str;
-    transitionTime = afTimeDelta;
-    angleResponse = fVATSRotationSpring_uValue_str;
-    arPrevState->GetAngles(angles);
-    angleTime = afTimeDelta;
-    positionResponse = fVATSFOVSpring_uValue_str;
-    scale = arPrevState->scale;
-    positionTime = afTimeDelta;
+    TargetPositionSpring_fSpringConstant = fVATSLookAtPositionSpring_uValue_str;
+    TargetMaxExtentSpring_fSpringConstant = fVATSLookAtExtentSpring_uValue_str;
+    LookAtRefrData_fTimeDelta = afTimeDelta;
+    RotationSpringData_SpringState_fSpringConstant = fVATSRotationSpring_uValue_str;
+    arPrevState->GetAngles(RotationSpringData_SpringState_Position);
+    RotationSpringData_fTimeDelta = afTimeDelta;
+    FOVSpringData_SpringState_fSpringConstant = fVATSFOVSpring_uValue_str;
+    FOVSpringData_SpringState_Position = arPrevState->scale;
+    FOVSpringData_fTimeDelta = afTimeDelta;
 }
 
 }
@@ -938,13 +938,13 @@ public:
     virtual ~ActorLookCameraState() throw();
 
     char pad20[0x70 - 0x20];
-    TargetObject* target; // 0x70
+    TargetObject* spActor; // 0x70
 };
 
 // Destructor: releases the target reference, then runs the base destructor.
 ActorLookCameraState::~ActorLookCameraState() throw()
 {
-    TargetObject* t = target;
+    TargetObject* t = spActor;
     if (t)
     {
         HandleRefObject* h = &t->handleRef;
@@ -1291,7 +1291,7 @@ uint32_t VATSCameraStates_lambda_a233cf68_operator_call(VisitedItem* const& item
 // @f4 0x14083fd10  game/ai/camera/VATSCameraStates.cpp:243
 // Object whose first member is the value handed to the callback.
 struct CallbackSource {
-    void* value;
+    void* arCurrentData;
 };
 
 // Interface invoked through the vtable's first slot.
@@ -1301,7 +1301,7 @@ struct Invokable {
 
 int VATSCameraStates_lambda_0a09fba7_operator_call(CallbackSource* source, Invokable* apMod)
 {
-    apMod->Call(source->value);
+    apMod->Call(source->arCurrentData);
     return true;
 }
 
@@ -1377,8 +1377,8 @@ struct ResourceManager;
 struct ResourceEntry
 {
     void* resource;
-    uint32_t referenceCount;
-    volatile uint32_t flags;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern ResourceManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1388,13 +1388,13 @@ bool VATSCameraStates_lambda_537940fc_operator_call(void*, ResourceEntry* const*
 {
     ResourceEntry* entry = *aHandle;
     ResourceManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    const uint32_t state = entry->flags & 0x70000000u;
+    const uint32_t state = entry->Ctrl & 0x70000000u;
     if (state == 0x10000000u || state == 0x20000000u)
     {
         ResourceQueue* queue = reinterpret_cast<ResourceQueue*>(
             reinterpret_cast<unsigned char*>(manager) + 0x100);
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(queue, entry);
-        static_cast<void>(entry->flags);
+        static_cast<void>(entry->Ctrl);
     }
     return true;
 }
@@ -1613,20 +1613,20 @@ public:
     virtual void unknown000(Element* element);
 };
 
-class ElementArray
+class BSTArray_VATSCamera_ModifierBase_ptr
 {
 public:
     uint32_t BSTArray_ForEach_VATSCamera(Element** source);
 
-    ModifierBase** items;
+    ModifierBase** pBuffer;
     uint8_t unknown008[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
-uint32_t ElementArray::BSTArray_ForEach_VATSCamera(Element** functor)
+uint32_t BSTArray_VATSCamera_ModifierBase_ptr::BSTArray_ForEach_VATSCamera(Element** functor)
 {
-    ModifierBase** current = count == 0 ? 0 : items;
-    ModifierBase** end = count == 0 ? 0 : items + count;
+    ModifierBase** current = iSize == 0 ? 0 : pBuffer;
+    ModifierBase** end = iSize == 0 ? 0 : pBuffer + iSize;
     for (; current != end; ++current)
     {
         ModifierBase* item = *current;
@@ -1825,13 +1825,13 @@ struct ItemArray : BSTArrayHeapAllocator {
 
 struct StationaryCameraState {
     void* vtable;
-    ItemArray items;
+    ItemArray Mods;
 };
 
 StationaryCameraState* VATSCamera_StationaryCameraState_scalar_deleting_dtor(StationaryCameraState* object, int flags)
 {
     object->vtable = VATSCamera_BaseState_vftable;
-    object->items.Destroy();
+    object->Mods.Destroy();
 
     if ((flags & 1) != 0)
     {
@@ -1863,13 +1863,13 @@ uint32_t BSTArray_VATSCamera_ModifierBase_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x1408408e0  game/ai/camera/VATSCameraStates.h:124
 namespace ns_VATSCamera_Modifier_Call_ModFuncEulerAngleSpring {
-struct Obj {
+struct VATSCamera_Modifier {
     char m_pad_0[0x8];
-    void* m_v;
+    void* rData;
 };
 
 extern "C" void VATSCamera_ModFuncEulerAngleSpring_Execute(unsigned __int64, void*);
-void VATSCamera_Modifier_Call_ModFuncEulerAngleSpring(Obj* self, unsigned __int64 arOutput) { VATSCamera_ModFuncEulerAngleSpring_Execute(arOutput, self->m_v); }
+void VATSCamera_Modifier_Call_ModFuncEulerAngleSpring(VATSCamera_Modifier* self, unsigned __int64 arOutput) { VATSCamera_ModFuncEulerAngleSpring_Execute(arOutput, self->rData); }
 }   // namespace ns_VATSCamera_Modifier_Call_ModFuncEulerAngleSpring
 
 // @f4 0x1408408f0  game/ai/camera/VATSCameraStates.h:124
@@ -1883,9 +1883,9 @@ struct FOVSpringState {
 };
 
 // The modifier holds its spring state through a pointer at +8.
-struct FOVSpringModifier {
+struct VATSCamera_Modifier {
     void* vtable;
-    FOVSpringState* spring;
+    FOVSpringState* rData;
 };
 
 // The object whose field receives the spring output.
@@ -1897,8 +1897,8 @@ struct StateOutput {
 void BSSpring_SpringState_float_Simulate(FOVSpringState* spring, float target, float* out);
 
 // Advances the spring toward its target and copies the current value into the output field.
-void VATSCamera_Modifier_Call_ModFuncFOVSpring(FOVSpringModifier* self, StateOutput* arOutput) {
-    FOVSpringState* spring = self->spring;
+void VATSCamera_Modifier_Call_ModFuncFOVSpring(VATSCamera_Modifier* self, StateOutput* arOutput) {
+    FOVSpringState* spring = self->rData;
     BSSpring_SpringState_float_Simulate(spring, spring->target, &arOutput->fFOV);
     arOutput->fFOV = spring->current;
 }
@@ -1906,35 +1906,35 @@ void VATSCamera_Modifier_Call_ModFuncFOVSpring(FOVSpringModifier* self, StateOut
 
 // @f4 0x140840930  game/ai/camera/VATSCameraStates.h:124
 namespace ns_VATSCamera_Modifier_VATSCamera_ModFuncLookAtEuler_NiPoint3_Call {
-struct Obj {
+struct VATSCamera_Modifier_VATSCamera_ModFuncLookAtEuler_NiPoint3 {
     char m_pad_0[0x8];
-    void* m_v;
+    void* rData;
 };
 
 extern "C" void VATSCamera_ModFuncLookAtEuler_Execute(unsigned __int64, void*);
-void VATSCamera_Modifier_VATSCamera_ModFuncLookAtEuler_NiPoint3_Call(Obj* self, unsigned __int64 arOutput) { VATSCamera_ModFuncLookAtEuler_Execute(arOutput, self->m_v); }
+void VATSCamera_Modifier_VATSCamera_ModFuncLookAtEuler_NiPoint3_Call(VATSCamera_Modifier_VATSCamera_ModFuncLookAtEuler_NiPoint3* self, unsigned __int64 arOutput) { VATSCamera_ModFuncLookAtEuler_Execute(arOutput, self->rData); }
 }   // namespace ns_VATSCamera_Modifier_VATSCamera_ModFuncLookAtEuler_NiPoint3_Call
 
 // @f4 0x140840940  game/ai/camera/VATSCameraStates.h:124
 namespace ns_VATSCamera_Modifier_Call_ModFuncLookAtObject {
-struct Obj {
+struct VATSCamera_Modifier {
     char m_pad_0[0x8];
-    void* m_v;
+    void* rData;
 };
 
 extern "C" void VATSCamera_ModFuncLookAtObject_Execute(unsigned __int64, void*);
-void VATSCamera_Modifier_Call_ModFuncLookAtObject(Obj* self, unsigned __int64 arOutput) { VATSCamera_ModFuncLookAtObject_Execute(arOutput, self->m_v); }
+void VATSCamera_Modifier_Call_ModFuncLookAtObject(VATSCamera_Modifier* self, unsigned __int64 arOutput) { VATSCamera_ModFuncLookAtObject_Execute(arOutput, self->rData); }
 }   // namespace ns_VATSCamera_Modifier_Call_ModFuncLookAtObject
 
 // @f4 0x140840950  game/ai/camera/VATSCameraStates.h:124
 namespace ns_VATSCamera_Modifier_Call_ModFuncLookAtRefr {
-struct Obj {
+struct VATSCamera_Modifier {
     char m_pad_0[0x8];
-    void* m_v;
+    void* rData;
 };
 
 extern "C" void VATSCamera_ModFuncLookAtRefr_Execute(unsigned __int64, void*);
-void VATSCamera_Modifier_Call_ModFuncLookAtRefr(Obj* self, unsigned __int64 arOutput) { VATSCamera_ModFuncLookAtRefr_Execute(arOutput, self->m_v); }
+void VATSCamera_Modifier_Call_ModFuncLookAtRefr(VATSCamera_Modifier* self, unsigned __int64 arOutput) { VATSCamera_ModFuncLookAtRefr_Execute(arOutput, self->rData); }
 }   // namespace ns_VATSCamera_Modifier_Call_ModFuncLookAtRefr
 
 // @f4 0x140840960  game/ai/camera/VATSCameraStates.h:124

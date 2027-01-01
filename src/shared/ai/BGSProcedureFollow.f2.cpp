@@ -22,8 +22,8 @@ class TESWorldSpace;
 class TESObjectCELL {
 public:
     char formAndComponents[0x40];
-    unsigned short cellFlags;
-    bool HasFlag(unsigned bit) const { return ((cellFlags >> bit) & 1) != 0; }
+    unsigned short sCellFlags;
+    bool HasFlag(unsigned bit) const { return ((sCellFlags >> bit) & 1) != 0; }
 };
 class BSHandleRefObject {
 public:
@@ -64,7 +64,7 @@ public:
     bool IsDead(bool notInProcess) { return (*reinterpret_cast<Methods**>(this))->IsDead(this, notInProcess); }
     char referenceState[0x88];
     TESObjectCELL* pParentCell;
-    char rotation[16];
+    char data_Angle[16];
     NiPoint3 location;
     char referenceTail[0x110-0xdc];
     bool HasFormFlag(unsigned bit) const { return ((formFlags >> bit) & 1) != 0; }
@@ -83,7 +83,7 @@ public:
 };
 class BGSProcessContext {
 public:
-    struct Data { Actor* pActor; } *pData;
+    struct Data { Actor* rProcessingActor; } *rParams;
     void SetNodeSucceeded() throw();
     void SetNodeFailed() throw();
 };
@@ -103,18 +103,18 @@ extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern float DEG_45_BGSProcedureFollow;
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -136,29 +136,29 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         handle.value = 0;
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
     RefManager;
 struct BSPathingGoal {
-    float fTargetAngle;
+    float TargetPoint_x;
     char facingPoint[8];
     float fTargetAngleTolerance;
     char goalData[0x3b-0x10];
-    unsigned char flags;
+    unsigned char Location_uiClientData;
     void SetPointToFace(const NiPoint3&, float) throw();
     void SetAngleToFace(const float& angle, const float& tolerance) {
-        flags &= ~8;
-        flags |= 4;
+        Location_uiClientData &= ~8;
+        Location_uiClientData |= 4;
         const float limit = tolerance;
-        fTargetAngle = angle;
+        TargetPoint_x = angle;
         if (limit != FLT_MIN) fTargetAngleTolerance = limit;
     }
 };
@@ -225,17 +225,17 @@ protected:
 // src: PC_PDB_2019 0x1406de620
 void BGSProcedureFollowExecState::ProcessLow(BGSProcessContext& arContext, bool abRideHorse)
 {
-    Actor* actor = arContext.pData->pActor;
+    Actor* actor = arContext.rParams->rProcessingActor;
     NiPointer<TESObjectREFR> sptarget;
     RefManager::GetSmartPointer(hTarget, sptarget);
     if (bWarnToLeave) {
-        TESObjectCELL* cell = sptarget.ptr->pParentCell;
+        TESObjectCELL* cell = sptarget.m_pObject->pParentCell;
         if (!cell || !cell->HasFlag(9) || actor->pParentCell != cell) {
             arContext.SetNodeSucceeded();
             return;
         }
     }
-    TESObjectREFR* target = sptarget.ptr;
+    TESObjectREFR* target = sptarget.m_pObject;
     if (target->IsDead(false) || target->HasFormFlag(5) || target->HasFormFlag(11)) {
         arContext.SetNodeFailed();
         return;
@@ -244,28 +244,28 @@ void BGSProcedureFollowExecState::ProcessLow(BGSProcessContext& arContext, bool 
     RequestPointer<PathingRequest> spcurrentRequest;
     Actor_GetCurrentPathingRequest(actor, &spcurrentRequest);
     if (spRequest.ptr != spcurrentRequest.ptr) spRequest.Set(0);
-    Actor* leader = sptarget.ptr->formType == 65 ? static_cast<Actor*>(sptarget.ptr) : 0;
+    Actor* leader = sptarget.m_pObject->formType == 65 ? static_cast<Actor*>(sptarget.m_pObject) : 0;
     if (leader) {
         TaskQueueInterface* queue = TaskQueueInterface_pInstance;
         queue->QueueAddFollower(leader->GetActorHandle(), actor->GetActorHandle(), (fFollowRadiusMin + fFollowRadiusMax) * 0.5f);
     }
     if ((pEndWhenFollowerAtLocation && pEndWhenFollowerAtLocation->Contains(actor)) ||
-        (pEndWhenLeaderAtLocation && pEndWhenLeaderAtLocation->Contains(sptarget.ptr)) ||
-        (pEndWhenLeaderLeavesLocation && !pEndWhenLeaderLeavesLocation->Contains(sptarget.ptr))) {
+        (pEndWhenLeaderAtLocation && pEndWhenLeaderAtLocation->Contains(sptarget.m_pObject)) ||
+        (pEndWhenLeaderLeavesLocation && !pEndWhenLeaderLeavesLocation->Contains(sptarget.m_pObject))) {
         arContext.SetNodeSucceeded();
         return;
     }
     if (spRequest.ptr && !Actor_IsPathingComplete(actor)) return;
     const float radius = fFollowRadiusMax;
-    if (!(TESObjectREFR_GetDistanceSqFromReference(actor, sptarget.ptr, false, false, true) > radius * radius ||
+    if (!(TESObjectREFR_GetDistanceSqFromReference(actor, sptarget.m_pObject, false, false, true) > radius * radius ||
           pEndWhenFollowerAtLocation || pEndWhenLeaderAtLocation || pEndWhenLeaderLeavesLocation)) return;
     if (BGSProcedureBase_MountOrDismountHorse(arContext, abRideHorse)) return;
     ScopedMemoryContext memory;
-    const NiPoint3& position = sptarget.ptr->location;
+    const NiPoint3& position = sptarget.m_pObject->location;
     RequestPointer<PathingRequest> request = new PathingRequest;
     {
         RequestPointer<BSPathingRequest> base(request);
-        TESObjectREFR* ref = sptarget.ptr;
+        TESObjectREFR* ref = sptarget.m_pObject;
         TESObjectCELL* cell = ref->pParentCell;
         Actor_BuildRequest_TESObjectCELL(actor, base, position, cell, TESObjectREFR_GetWorldSpace(ref), fFollowRadiusMin, 0, false);
     }
@@ -276,10 +276,10 @@ void BGSProcedureFollowExecState::ProcessLow(BGSProcessContext& arContext, bool 
             request.ptr->Goal.SetAngleToFace(rotAngles.z, DEG_45_BGSProcedureFollow);
         } else request.ptr->Goal.SetPointToFace(leader->location, DEG_45_BGSProcedureFollow);
     }
-    request.ptr->SetActorAvoidanceParametersIgnoreOneActor(sptarget.ptr->formID);
+    request.ptr->SetActorAvoidanceParametersIgnoreOneActor(sptarget.m_pObject->formID);
     BSPathingGoal& goal = request.ptr->Goal;
-    goal.flags &= ~1;
-    goal.flags |= 2;
+    goal.Location_uiClientData &= ~1;
+    goal.Location_uiClientData |= 2;
     Actor_SetPathfindingGoal_BSTSmartPointer(actor, request);
     spRequest.Set(request.ptr);
 }
@@ -336,7 +336,7 @@ class Actor {
 public:
     void* pFormVtable;
     unsigned char formData[0xc8];
-    NiPoint3A position;
+    NiPoint3A data_Location;
     unsigned char referenceData[0x48];
     IMovementState movementState;
 };
@@ -426,7 +426,7 @@ bool BGSProcedureFollowExecState::ValidateTargetNotFollowingPathRequest(BGSProce
                        (buildState != 0 && !hasGoalAngleToFace && targetMoving);
         } else if (spTargetNotFollowingPathRequest && spTargetNotFollowingPathNextPath && apTarget) {
             const BSPathingPoint* pgoalNode = spTargetNotFollowingPathNextPath->GetLastPoint();
-            const NiPoint3A& targetPosition = apTarget->position;
+            const NiPoint3A& targetPosition = apTarget->data_Location;
             if (pgoalNode && (pgoalNode->direction.x != 0.0f || pgoalNode->direction.y != 0.0f)) {
                 const NiPoint3A lastPoint(pgoalNode->position);
                 if ((lastPoint - targetPosition).SqrLength() > aMinRadiusSqr &&
@@ -471,10 +471,10 @@ struct MotionMethods
     void (*angularVelocity)(const IMovementState*, NiPoint3&);
 };
 
-struct __declspec(align(16)) Velocity
+struct __declspec(align(16)) MovementVector
 {
-    NiPoint3A angles;
-    float speed;
+    NiPoint3A EulerAngles;
+    float fSpeed;
 };
 // GetDirectionAngles takes the movement interface before its angle output and heading flag.
 extern void IMovementState_GetDirectionAngles(const IMovementState*, NiPoint3&, bool);
@@ -518,20 +518,20 @@ void CalculateAnticipatedTargetLocation(const Actor& arTarget, float aTimeDelta,
             __declspec(align(16)) NiPoint3A angular(NiPoint3::ZERO);
             methods->angularVelocity(&motion, angular);
             float yawRotationSpeed = angular.z;
-            Velocity movement_WS;
+            MovementVector movement_WS;
             {
                 __declspec(align(16)) NiPoint3A targetDirection_WS;
                 IMovementState_GetDirectionAngles(&motion, targetDirection_WS, true);
-                movement_WS.speed = speed;
-                movement_WS.angles = static_cast<const NiPoint3&>(targetDirection_WS);
+                movement_WS.fSpeed = speed;
+                movement_WS.EulerAngles = static_cast<const NiPoint3&>(targetDirection_WS);
             }
             __declspec(align(16)) NiPoint3A movementVector_WS(NiPoint3::ZERO);
             float moveX = movementVector_WS.x, moveY = movementVector_WS.y;
             if (speed > 0)
             {
-                MovementUtils::ComputeDirectionFromEulerAngles(movement_WS.angles, movementVector_WS);
-                moveX = movementVector_WS.x * movement_WS.speed;
-                moveY = movementVector_WS.y * movement_WS.speed;
+                MovementUtils::ComputeDirectionFromEulerAngles(movement_WS.EulerAngles, movementVector_WS);
+                moveX = movementVector_WS.x * movement_WS.fSpeed;
+                moveY = movementVector_WS.y * movement_WS.fSpeed;
             }
             movementVector_WS.y = moveY;
             movementVector_WS.x = moveX;

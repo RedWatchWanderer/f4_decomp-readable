@@ -66,24 +66,24 @@ using BSScript::PropertyGroupInfo;
 typedef BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> VMPtr;
 
 struct TypePtr {
-    ObjectTypeInfo* p;
-    explicit TypePtr(ObjectTypeInfo* type) : p(0) {
+    ObjectTypeInfo* pPtr;
+    explicit TypePtr(ObjectTypeInfo* type) : pPtr(0) {
         if (type) {
             _InterlockedIncrement(reinterpret_cast<long*>(&type->uiRefCount));
-            p = type;
+            pPtr = type;
         }
     }
     __forceinline ~TypePtr() {
-        ObjectTypeInfo* type = p;
+        ObjectTypeInfo* type = pPtr;
         if (type && !type->DecRef()) delete type;
     }
 };
 
 struct GroupPtr {
-    PropertyGroupInfo* p;
-    GroupPtr() : p(0) {}
+    PropertyGroupInfo* pPtr;
+    GroupPtr() : pPtr(0) {}
     __forceinline ~GroupPtr() {
-        PropertyGroupInfo* group = p;
+        PropertyGroupInfo* group = pPtr;
         if (group && !group->DecRef()) {
             group->~PropertyGroupInfo();
             MemoryManager::Instance().Deallocate(group, false);
@@ -138,16 +138,16 @@ struct TimerFunction {
 };
 // Each timer visitor carries three words of inline storage and a dispatch pointer.
 struct TimerCallback {
-    void* storage[3];
-    TimerFunction* target;
+    void* Functor__Space[3];
+    TimerFunction* Functor__Impl;
     __forceinline void Reset(TimerMethods* table, BSTThreadScrapSTLAllocator<void>) {
-        target = new (storage) TimerFunction(table);
+        Functor__Impl = new (Functor__Space) TimerFunction(table);
     }
     explicit TimerCallback(TimerMethods& table) {
         Reset(&table, BSTThreadScrapSTLAllocator<void>());
     }
     __forceinline ~TimerCallback() {
-        if (target) target->methods->destroy(target, static_cast<void*>(target) != storage);
+        if (Functor__Impl) Functor__Impl->methods->destroy(Functor__Impl, static_cast<void*>(Functor__Impl) != Functor__Space);
     }
 };
 extern void GameScript_TimerEventHandler_ForEachTimer(GameScript::TimerEventHandler const*, const Object&, const TimerCallback&);
@@ -236,11 +236,11 @@ static __forceinline void SortNames(NameArray& names) {
 extern void TESScriptFunctions_Console_lambda_e4ea931f_operator_call(const void*);
 // The visitors share their print flags and parent headers by reference.
 struct PrintHeader {
-    bool& printed;
+    bool& bheaderPrinted;
     const void* context;
     void Print() const {
-        if (!printed) {
-            printed = true;
+        if (!bheaderPrinted) {
+            bheaderPrinted = true;
             TESScriptFunctions_Console_lambda_e4ea931f_operator_call(context);
         }
     }
@@ -253,7 +253,7 @@ struct ScriptHeader {
         if (!printed) {
             printed = true;
             parent.Print();
-            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("%s:", type.p->sName.QString());
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("%s:", type.pPtr->sName.QString());
         }
     }
 };
@@ -272,34 +272,34 @@ struct VariableHeader {
     }
 };
 struct PropertyGroupPrinter {
-    GroupPtr& ungrouped;
-    bool& printed;
-    ObjectPtr& obj;
-    TypePtr& type;
-    NameArray& names;
-    const VMPtr& vm;
-    const BSFixedString& pattern;
-    ScriptHeader& header;
+    GroupPtr& pungroupedGroup;
+    bool& bprintedProperties;
+    ObjectPtr& spobj;
+    TypePtr& ptype;
+    NameArray& svarNamesA;
+    const VMPtr& apVM;
+    const BSFixedString& asVarMatchPattern;
+    ScriptHeader& printLocalHeader;
 };
 struct PropertyPrinter {
-    bool& filtering;
-    const BSFixedString& pattern;
-    TypePtr& type;
-    LocalHeader& header;
-    ObjectPtr& obj;
-    const VMPtr& vm;
-    NameArray& names;
-    bool& printed;
+    bool& bfilteringForVariables;
+    const BSFixedString& asVarMatchPattern;
+    TypePtr& apType;
+    LocalHeader& printLocalHeader;
+    ObjectPtr& apObj;
+    const VMPtr& apVM;
+    NameArray& arVarNamesA;
+    bool& bprintedProperties;
 };
 struct VariablePrinter {
-    bool& filtering;
-    const BSFixedString& pattern;
-    ScriptHeader& header;
-    VariableHeader& varHeader;
-    bool& printed;
-    ObjectPtr& obj;
-    TypePtr& type;
-    const VMPtr& vm;
+    bool& bfilteringForVariables;
+    const BSFixedString& asVarMatchPattern;
+    ScriptHeader& printLocalHeader;
+    VariableHeader& printVarHeader;
+    bool& bprintedVars;
+    ObjectPtr& spobj;
+    TypePtr& ptype;
+    const VMPtr& apVM;
 };
 extern int BSTArray_ForEach_lambda_b74e43da(GroupArray*, const PropertyGroupPrinter&);
 extern int TESScriptFunctions_Console_lambda_821bd9e7_operator_call(const PropertyPrinter*, const BSFixedString&);
@@ -327,7 +327,7 @@ bool PrintPapyrusObject(Object* apObj, const VMPtr& apVM, const BSFixedString& a
     bool printed = false;
     bool bfilteringForVariables = asVarMatchPattern.QLength() != 0;
     TypePtr ptype(apObj->pType);
-    if (ptype.p) {
+    if (ptype.pPtr) {
         bool blocalHeaderPrinted = false;
         ScriptHeader printLocalHeader = { blocalHeaderPrinted, aPrintHeader, ptype };
         if (!bfilteringForVariables) {
@@ -338,20 +338,20 @@ bool PrintPapyrusObject(Object* apObj, const VMPtr& apVM, const BSFixedString& a
         }
         NameArray svarNamesA;
         VariableNameCollector collector = { svarNamesA };
-        CollectNames(ptype.p, collector);
+        CollectNames(ptype.pPtr, collector);
         SortNames(svarNamesA);
         GroupArray ppropertyGroupsA;
-        BSScript_ObjectTypeInfo_MergePropertyGroups(ptype.p, ppropertyGroupsA, 0);
+        BSScript_ObjectTypeInfo_MergePropertyGroups(ptype.pPtr, ppropertyGroupsA, 0);
         bool bprintedProperties = false;
         ObjectPtr spobj(apObj);
         GroupPtr pungroupedGroup;
         PropertyGroupPrinter groups = { pungroupedGroup, bprintedProperties, spobj, ptype,
                                         svarNamesA, apVM, asVarMatchPattern, printLocalHeader };
         BSTArray_ForEach_lambda_b74e43da(&ppropertyGroupsA, groups);
-        if (pungroupedGroup.p) {
+        if (pungroupedGroup.pPtr) {
             bool printedGroup = false;
             bool filtering = asVarMatchPattern.QLength() != 0;
-            PropertyGroupInfo* group = pungroupedGroup.p;
+            PropertyGroupInfo* group = pungroupedGroup.pPtr;
             bool printedHeader;
             if (group->kPropertyNames.size > 0) {
                 printedHeader = false;

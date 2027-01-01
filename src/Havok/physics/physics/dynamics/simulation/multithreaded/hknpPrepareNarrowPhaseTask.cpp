@@ -16,20 +16,20 @@ struct Object;
 struct Object
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    void* m18; // +0x18
+    void* m_simulationContext; // +0x10
+    void* m_simulation; // +0x18
 };
 
 extern unsigned char hknpPrepareNarrowPhaseTask_vftable[];
 
 Object* hknpPrepareNarrowPhaseTask_ctor(Object* apArg1, void* apArg2, void* apArg3)
 {
-    apArg1->m8 = 0xffff0001;
-    apArg1->m10 = apArg2;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
+    apArg1->m_simulationContext = apArg2;
     apArg1->m0 = hknpPrepareNarrowPhaseTask_vftable;
-    apArg1->m18 = apArg3;
+    apArg1->m_simulation = apArg3;
     return apArg1;
 }
 

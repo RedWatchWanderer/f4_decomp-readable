@@ -84,10 +84,10 @@ namespace ns_Atmosphere_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -97,10 +97,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool Atmosphere_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -154,14 +154,14 @@ public:
 
 struct Ptr
 {
-    NiRefObject* p;
-    Ptr() throw() : p(0) {}
+    NiRefObject* m_pObject;
+    Ptr() throw() : m_pObject(0) {}
     void Reset() throw()
     {
-        NiRefObject* old = p;
+        NiRefObject* old = m_pObject;
         if (old)
         {
-            p = 0;
+            m_pObject = 0;
             if (AtomicDecrement(&old->refCount) == 0)
                 old->DeleteThis();
         }
@@ -173,20 +173,20 @@ class Atmosphere : public Base_SkyObject_ctor
 public:
     Atmosphere() throw();
 
-    Ptr a;            // 0x10
-    Ptr b;            // 0x18
-    Ptr c;            // 0x20
-    Ptr d;            // 0x28
-    bool flag;                  // 0x30
+    Ptr spAtmosphere;            // 0x10
+    Ptr spFog;            // 0x18
+    Ptr spSkyQuadNode;            // 0x20
+    Ptr spSkyQuad;            // 0x28
+    bool bUpdateFogDistance;                  // 0x30
 };
 
 Atmosphere::Atmosphere() throw()
 {
-    a.Reset();
-    d.Reset();
-    c.Reset();
-    b.Reset();
-    flag = true;
+    spAtmosphere.Reset();
+    spSkyQuad.Reset();
+    spSkyQuadNode.Reset();
+    spFog.Reset();
+    bUpdateFogDistance = true;
 }
 }   // namespace ns_Atmosphere_ctor
 
@@ -394,10 +394,10 @@ namespace ns_Atmosphere_lambda_e6a5b772_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -407,10 +407,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool Atmosphere_lambda_e6a5b772_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -467,26 +467,26 @@ bool Atmosphere_lambda_e1dd500f_helper_func_cdecl(void* const& aHandle)
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSFogProperty_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }

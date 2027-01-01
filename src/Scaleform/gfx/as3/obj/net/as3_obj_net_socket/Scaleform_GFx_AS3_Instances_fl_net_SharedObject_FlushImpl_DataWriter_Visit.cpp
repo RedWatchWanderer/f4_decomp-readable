@@ -175,8 +175,8 @@ struct ObjectMap {
     Entry entries[1];
   } *pTable;
   struct NodeRef {
-    Object *const &key;
-    Object *const &value;
+    Object *const &pFirst;
+    Object *const &pSecond;
   };
   __forceinline __int64 findIndex(Object *key) const {
     if (!pTable)

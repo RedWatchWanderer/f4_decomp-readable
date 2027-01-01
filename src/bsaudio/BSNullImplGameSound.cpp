@@ -90,14 +90,14 @@ void BSNullImplGameSound_HandleExternalOpen(void* context)
 // @f4 0x141af52c0  bsaudio/BSNullImplGameSound.cpp:23
 struct Record
 {
-    unsigned __int64 field00, field08, field10, field18, field20, field28, field30, field38, field40, field48, field50, field58, field60, field68, field70, field78, field80, field88, field90;
-    unsigned int flags;
+    unsigned __int64 field00, field08, field10, field18, field20, field28, field30, field38, field40, field48, field50, QueuedMessages_pHead, QueuedMessages_pTail, spSource, pCategory, pOutputModel, pEffectChain, uiLastPositionSetTime, field90;
+    unsigned int uiStateFlags;
 };
 
 // src: reasoned - sets flag bit four and reports success.
 bool SetFourthFlagAndSucceed(Record* record)
 {
-    record->flags |= 0x10;
+    record->uiStateFlags |= 0x10;
     return true;
 }
 
@@ -168,16 +168,16 @@ int BSNullImplGameSound_GetCurrentPlaybackPosition(const BSNullImplGameSound*)
 // @f4 0x141af5380  bsaudio/BSNullImplGameSound.cpp:30
 struct Cls {
     uint8_t unk00[0x98];
-    uint32_t flags;
+    uint32_t uiStateFlags;
 };
 
 extern "C" void BSNullImplGameSound_PlayImpl(Cls* self)
 {
-    uint32_t v = self->flags;
+    uint32_t v = self->uiStateFlags;
     v = v | 0x80U;
     std::atomic_signal_fence(std::memory_order_seq_cst);
     v = v & ~0x200U;
-    self->flags = v;
+    self->uiStateFlags = v;
 }
 
 // @f4 0x141af53a0  bsaudio/BSNullImplGameSound.cpp:37

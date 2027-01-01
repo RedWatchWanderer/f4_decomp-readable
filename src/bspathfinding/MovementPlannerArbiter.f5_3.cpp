@@ -69,7 +69,7 @@ public:
     ~ObstacleMovingSphere();
     bool CheckVelocity(const NiPoint3& arLocation, const NiPoint3& arVelocity, float& arfTimeOfImpact, float& arfTimeOfExit) const;
 
-    NiPoint3 Position;   // +0x00
+    NiPoint3 SphereData_Center;   // +0x00
     float fRadius;       // +0x0c
     NiPoint3 Velocity;   // +0x10
 };
@@ -291,14 +291,14 @@ public:
 // src: PC_PDB_2019 (anonymous-namespace VelocitySample: heading, speed, polygon test flag)
 namespace {
 struct VelocitySample {
-    VelocitySample(float afAngle, float afSpeed, bool abCheckPolygons) : fAngle(afAngle), fSpeed(afSpeed), bCheckPolygons(abCheckPolygons) {}
+    VelocitySample(float afAngle, float afSpeed, bool abCheckPolygons) : fAngle(afAngle), fSpeed(afSpeed), bCheckObstacles(abCheckPolygons) {}
     // Q14: a member-wise copy constructor: the game copies the three fields one by one into the new element (the
     // implicit copy moves them as a qword and a byte: 60 rows)
-    VelocitySample(const VelocitySample& arSample) : fAngle(arSample.fAngle), fSpeed(arSample.fSpeed), bCheckPolygons(arSample.bCheckPolygons) {}
+    VelocitySample(const VelocitySample& arSample) : fAngle(arSample.fAngle), fSpeed(arSample.fSpeed), bCheckObstacles(arSample.bCheckObstacles) {}
 
     float fAngle;
     float fSpeed;
-    bool bCheckPolygons;
+    bool bCheckObstacles;
 };
 }  // namespace
 
@@ -306,7 +306,7 @@ struct VelocitySample {
 class MovementPlannerArbiter {
 public:
     struct StateData {
-        float fTimeBlocked;
+        float fTimeSinceLastUnblockedTranslation;
         uint32_t pad04;
     };
 
@@ -379,7 +379,7 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(MovementHandlerUpdate
                     fignore = 3.402823466e+38f;
                     if (!robstacleMovingSphereIteratorC.CheckVelocity(currentGoal, NiPoint3::ZERO, fminTOI, fignore)) {
                         if (fminTOI == 0.0f) {
-                            const float fdistanceToObstacle = (robstacleMovingSphereIteratorC.Position - currentGoal).Length();
+                            const float fdistanceToObstacle = (robstacleMovingSphereIteratorC.SphereData_Center - currentGoal).Length();
                             bGoalBlocked = fdistanceToObstacle + fcurrentGoalRadius - robstacleMovingSphereIteratorC.fRadius <= 0.0f;
                             if (bGoalBlocked) {
                                 bGoalBlocked = fdistanceToGoal > fdistanceToObstacle;
@@ -432,7 +432,7 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(MovementHandlerUpdate
                 const NiPoint3 velocity = direction * rsample.fSpeed;
                 fminTOI = 3.402823466e+38f;
                 bool bClear = CheckVelocityAgainstMovingSpheres(arRetUpdateData.MovingSphereObstacles, location, velocity, bIgnoreGoal, fminTOI);
-                if (rsample.bCheckPolygons) {
+                if (rsample.bCheckObstacles) {
                     bClear = CheckVelocityAgainstPolygons(arRetUpdateData.PolygonObstacles, location, velocity, fmaxTime, fminTOI) && bClear;
                 }
                 bDone = bClear || fminTOI >= fMaxCollisionTimeSC.uValue.f;
@@ -442,11 +442,11 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(MovementHandlerUpdate
     }
 
     if (bFoundTranslation) {
-        State.fTimeBlocked = 0.0f;
+        State.fTimeSinceLastUnblockedTranslation = 0.0f;
     } else {
         arRetUpdateData.Translation.EulerAngles = desiredAngles;
         arRetUpdateData.Translation.fSpeed = 0.0f;
-        State.fTimeBlocked += appTimer_fDelta;
+        State.fTimeSinceLastUnblockedTranslation += appTimer_fDelta;
     }
 }
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

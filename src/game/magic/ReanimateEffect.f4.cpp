@@ -131,9 +131,9 @@ namespace RagdollSystemUtils
 {
     struct HasRagdollFunctor
     {
-        HasRagdollFunctor() : bHasRagdoll(false) {}
+        HasRagdollFunctor() : bSuccess(false) {}
 
-        bool bHasRagdoll;   // name is a guess: set when a graph has a ragdoll
+        bool bSuccess;   // name is a guess: set when a graph has a ragdoll
     };
 }
 
@@ -503,7 +503,7 @@ public:
     NiPointer<TESObjectREFR> spTargetRef;   // +10 name is a guess
     BGSAction* pAction;                     // +18 name is a guess
     ACTIONPRIORITY ePriority;               // +20 name is a guess
-    Data data;                              // +24 name is a guess
+    Data ActionData;                              // +24 name is a guess
 };
 
 class TESIdleForm;
@@ -601,10 +601,10 @@ public:
 
     // PC_PDB_2019 field names; the types of the first two members are reduced to their sizes.
     uint64_t uiUnknown10;                    // meaning unknown (HitEffectController)
-    uint64_t uiUnknown18;                    // meaning unknown (HitEffectController)
+    uint64_t HitEffectController_pEffect;                    // meaning unknown (HitEffectController)
     uint64_t uiUnknown20;                    // meaning unknown (HitEffectController)
     uint64_t uiUnknown28;                    // meaning unknown (HitEffectController)
-    uint64_t uiUnknown30;                    // meaning unknown (PersistentSound)
+    uint64_t PersistentSound;                    // meaning unknown (PersistentSound)
     BSPointerHandle<Actor> hCaster;          // +38
     NiPointer<NiNode> spSourceNode;          // +40
     MagicItem* pSpell;                       // +48
@@ -664,7 +664,7 @@ void ReanimateEffect::Start()
             RagdollSystemUtils::HasRagdollFunctor hasRagdollFunct;
             spcommandedActor->ForEachAnimationGraph(hasRagdollFunct);
 
-            if (hasRagdollFunct.bHasRagdoll)
+            if (hasRagdollFunct.bSuccess)
             {
                 IAnimationGraphManagerHolder_SetGraphVariable_int(spcommandedActor, FixedStrings_strGetUpType, 0);
                 // default object 104: the get-up action (name is a guess)

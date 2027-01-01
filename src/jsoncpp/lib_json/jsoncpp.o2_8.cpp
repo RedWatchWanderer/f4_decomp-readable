@@ -6,11 +6,11 @@
 // @f4 0x1414954a0  VC/xtree:1508
 struct TreeNode
 {
-    TreeNode* left;
-    TreeNode* parent;
-    TreeNode* right;
-    char color;
-    char isNil;
+    TreeNode* _Left;
+    TreeNode* _Parent;
+    TreeNode* _Right;
+    char _Color;
+    char _Isnil;
 };
 
 struct TreeIterator
@@ -32,16 +32,16 @@ struct TreeIterator
 
     TreeIterator& operator++()
     {
-        if (node->isNil)
+        if (node->_Isnil)
             return *this;
-        if (!node->right->isNil)
+        if (!node->_Right->_Isnil)
         {
-            node = leftmost(node->right);
+            node = leftmost(node->_Right);
         }
         else
         {
             TreeNode* parent;
-            while (!(parent = node->parent)->isNil && node == parent->right)
+            while (!(parent = node->_Parent)->_Isnil && node == parent->_Right)
                 node = parent;
             node = parent;
         }
@@ -50,8 +50,8 @@ struct TreeIterator
 
     static TreeNode* leftmost(TreeNode* start)
     {
-        while (!start->left->isNil)
-            start = start->left;
+        while (!start->_Left->_Isnil)
+            start = start->_Left;
         return start;
     }
     TreeIterator operator++(int)
@@ -64,8 +64,8 @@ struct TreeIterator
 
 struct Tree
 {
-    TreeNode* head;
-    size_t count;
+    TreeNode* _Myhead;
+    size_t _Mysize;
 
     void std_Tree_Erase_Tset_traits_basic_string(TreeNode* node);
     TreeIterator std_Tree_erase_Tset_traits_basic_string_char_jsoncpp_2(TreeIterator position);
@@ -75,14 +75,14 @@ struct Tree
 // Erases the range [first, last) of a tree and returns the iterator after it.
 TreeIterator Tree::std_Tree_erase_Tset_traits_basic_string_char_jsoncpp(TreeIterator first, TreeIterator last)
 {
-    if (first.node == head->left && last.node == head)
+    if (first.node == _Myhead->_Left && last.node == _Myhead)
     {
-        std_Tree_Erase_Tset_traits_basic_string(head->parent);
-        head->parent = head;
-        head->left = head;
-        head->right = head;
-        count = 0;
-        return TreeIterator(head->left);
+        std_Tree_Erase_Tset_traits_basic_string(_Myhead->_Parent);
+        _Myhead->_Parent = _Myhead;
+        _Myhead->_Left = _Myhead;
+        _Myhead->_Right = _Myhead;
+        _Mysize = 0;
+        return TreeIterator(_Myhead->_Left);
     }
     while (first != last)
         std_Tree_erase_Tset_traits_basic_string_char_jsoncpp_2(first++);
@@ -94,11 +94,11 @@ namespace ns_std_Tree_erase_Tset_traits_basic_string_char_jsoncpp_2 {
 namespace std {__declspec(dllimport) __declspec(noreturn) void _Xout_of_range(const char*);}
 void operator_delete_BGSAIWorldLocation(void*);
 struct SmallString{union{char buffer[16];char* pointer;};size_t size,capacity;~SmallString(){if(capacity>=16)operator_delete_BGSAIWorldLocation(pointer);capacity=15;size=0;buffer[0]=0;}};
-struct EraseNode{EraseNode* _Left;EraseNode* _Parent;EraseNode* _Right;char _Color;char _Isnil;SmallString value;};
+struct std__Tree_node{std__Tree_node* _Left;std__Tree_node* _Parent;std__Tree_node* _Right;char _Color;char _Isnil;SmallString _Myval;};
 template<class T> void SwapValue(T& a,T& b){T t=a;a=b;b=t;}
-struct EraseTree{
- typedef EraseNode* _Nodeptr;
- EraseNode* _Myhead;size_t _Mysize;
+struct std__Tree{
+ typedef std__Tree_node* _Nodeptr;
+ std__Tree_node* _Myhead;size_t _Mysize;
  enum {_Red,_Black};
     static char& _Color(_Nodeptr _Pnode)
     {
@@ -147,16 +147,16 @@ struct EraseTree{
 
  struct const_iterator {
   _Nodeptr _Ptr;
-  const_iterator():_Ptr(0){} const_iterator(_Nodeptr p,const EraseTree*):_Ptr(p){}
+  const_iterator():_Ptr(0){} const_iterator(_Nodeptr p,const std__Tree*):_Ptr(p){}
   _Nodeptr _Mynode()const{return _Ptr;}
   void Increment(){if(!_Isnil(_Right(_Ptr)))_Ptr=_Min(_Right(_Ptr));else{_Nodeptr p;while(!_Isnil(p=_Parent(_Ptr))&&_Ptr==_Right(p))_Ptr=p;_Ptr=p;}}
  };
- struct iterator:const_iterator{iterator(_Nodeptr p,const EraseTree* t):const_iterator(p,t){}};
+ struct iterator:const_iterator{iterator(_Nodeptr p,const std__Tree* t):const_iterator(p,t){}};
  iterator _Make_iter(const_iterator p)const{return iterator(p._Ptr,this);}
  void std_Tree_Lrotate_Tset_traits_basic_string(_Nodeptr);void std_Tree_Rrotate_Tset_traits_basic_string(_Nodeptr);
  iterator std_Tree_erase_Tset_traits_basic_string_char_jsoncpp_2(const_iterator);
 };
-EraseTree::iterator EraseTree::std_Tree_erase_Tset_traits_basic_string_char_jsoncpp_2(const_iterator _Where)
+std__Tree::iterator std__Tree::std_Tree_erase_Tset_traits_basic_string_char_jsoncpp_2(const_iterator _Where)
 
 {  // erase element at _Where
 
@@ -304,7 +304,7 @@ EraseTree::iterator EraseTree::std_Tree_erase_Tset_traits_basic_string_char_json
         _Color(_Fixnode) = _Black;  // ensure stopping node is black
     }
 
-    _Erasednode->~EraseNode();
+    _Erasednode->~std__Tree_node();
     operator_delete_BGSAIWorldLocation(_Erasednode);
 
     if (0 < _Mysize)

@@ -22,8 +22,8 @@ public:
     void* unk18;
     NiParticleSystem* m_pkTarget;
     void* unk28;
-    NiPoint3 boundOffset;   // 30
-    NiPoint3 boundExtent;   // 3C
+    NiPoint3 BoundOffset;   // 30
+    NiPoint3 BoundExtents;   // 3C
 };
 
 bool NiPSysModifier_IsEqual(BSPSysRecycleBoundModifier* modifier, BSPSysRecycleBoundModifier* other);  // NiPSysModifier::IsEqual
@@ -34,8 +34,8 @@ bool IsEqual(BSPSysRecycleBoundModifier* modifier, BSPSysRecycleBoundModifier* a
 {
     bool bequal = NiPSysModifier_IsEqual(modifier, apObject);
     if (bequal) {
-        bequal &= SamePoint(apObject->boundOffset, modifier->boundOffset);
-        bequal &= SamePoint(apObject->boundExtent, modifier->boundExtent);
+        bequal &= SamePoint(apObject->BoundOffset, modifier->BoundOffset);
+        bequal &= SamePoint(apObject->BoundExtents, modifier->BoundExtents);
     }
     return bequal;
 }

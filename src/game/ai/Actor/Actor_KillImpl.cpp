@@ -48,24 +48,24 @@ struct BSHandleRefObject {
 
 struct Counted {
     virtual ~Counted();
-    volatile long count;
+    volatile long uiRefCount;
     static void Release(Counted* object) {
-        if (object && !_InterlockedDecrement(&object->count))
+        if (object && !_InterlockedDecrement(&object->uiRefCount))
             delete object;
     }
 };
 
 class CountedOwner {
 public:
-    CountedOwner() : pointer(0) {}
-    ~CountedOwner() { Counted::Release(pointer); }
-    operator Counted*() const { return pointer; }
-    Counted** Receive() { return &pointer; }
+    CountedOwner() : pPtr(0) {}
+    ~CountedOwner() { Counted::Release(pPtr); }
+    operator Counted*() const { return pPtr; }
+    Counted** Receive() { return &pPtr; }
 
 private:
     CountedOwner(const CountedOwner&);
     CountedOwner& operator=(const CountedOwner&);
-    Counted* pointer;
+    Counted* pPtr;
 };
 
 struct IAnimationGraphManagerHolder {
@@ -312,8 +312,8 @@ extern void TESWorldSpace_RemoveFromSky(void*, Actor*);
 namespace ActorSounds { void ReleaseLivingSounds(Actor& actor); }
 struct UnequipFunctor {};
 struct EquippedItemVisitor {
-    explicit EquippedItemVisitor(const UnequipFunctor& aFunctor) : pFunctor(&aFunctor) {}
-    const UnequipFunctor* pFunctor;
+    explicit EquippedItemVisitor(const UnequipFunctor& aFunctor) : arFunctor(&aFunctor) {}
+    const UnequipFunctor* arFunctor;
 };
 extern void AIProcess_ForEachEquippedItem_lambda_db9b5a7e(AIProcess*, unsigned char, const EquippedItemVisitor&);
 extern void CombatManager_ForEachCombatant_lambda_c1df2447(void*, Actor**);
@@ -353,13 +353,13 @@ extern void* InteractionUtils_GetStayInFurnitureOnDeathKeyword();
 extern void* TESWorldSpace_GetCellFromWorldCoord(void*, NiPoint3*);
 extern void AIProcess_KnockExplosion(AIProcess*, Actor*, NiPoint3*, float), Actor_StopInteractingQuick(Actor*, bool, bool, bool);
 struct __declspec(align(16)) ActorVisitor {
-    void* allocator;
-    void* first;
-    void** cursor;
-    size_t count;
+    void* pScrapHeap;
+    void* pHead;
+    void** ppTail;
+    size_t pCurr;
     __m128i elements01;
-    void* element2;
-    unsigned capacity;
+    void* pCurrHeadPos;
+    unsigned Size;
 };
 extern void BSTObjectArenaScrapAllocBase_ctor(ActorVisitor*), TESObjectREFR_ForEachInteraction_lambda_0b4ea719(Actor*, ActorVisitor*), BSTObjectArena_ForEach_Actor(ActorVisitor*, void*), BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_dtor(ActorVisitor*);
 extern bool AIProcess_GetRagdollPenetrationUtil(AIProcess*, Counted**);
@@ -382,7 +382,7 @@ extern void TESObjectREFR_SetMarkerUsed(Actor*, unsigned, Actor*, void*, bool);
 extern void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const unsigned*, Actor**);
 extern ActionObject* AIProcess_GetPoseBound(AIProcess*);
 extern void TESNPC_MakeFriendIntoEnemyofPlayer(void*), TESObjectREFR_SetSceneDialogueActionsComplete(Actor*), BGSScene_EvaluateOutsideActorAction(void*, Actor*, void*, void*);
-struct Item { void* base; Counted* instance; };
+struct Item { void* pObject; Counted* spInstanceData; };
 extern void BGSObjectInstance_ctor_TESForm(Item*, Actor*, void*), BGSEntryPoint_HandleEntryPoint(unsigned, Actor*, Item*, void*);
 extern bool CombatController_IsActoraCombatTarget(void*, Actor*), Actor_ShouldAttackWithoutCrime(Actor*, Actor*);
 extern void* Actor_GetCrimeTrackingFaction(Actor*);
@@ -413,7 +413,7 @@ private:
 };
 extern bool BaseExtraList_HasExtra(void*, unsigned char);
 extern void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(unsigned*, Actor**);
-struct ActionTarget { Actor* target; bool secondary, queued, force; };
+struct ActionTarget { Actor* pTarget; bool bChangeMotionOnAttachments, bSetUnlockedBoneConstraintsEnabled, bWarnOnFailure; };
 extern void Actor_RagdollInstant(Actor*, ActionTarget*);
 extern void* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 class TESIdleForm;
@@ -471,7 +471,7 @@ extern unsigned Main_iSceneIsComplex;
 extern float fDeathSoundMaxDistance_uValue_str;
 extern float TESObjectREFR_GetDistanceSqFromReference(Actor*, Actor*, bool, bool, bool);
 extern void TESObjectREFR_Events_SendDying(const NiPointer<Actor>*, const NiPointer<Actor>*);
-struct DeathEvent { unsigned victim, killer; void* location; unsigned flags, relationship; };
+struct DeathEvent { unsigned hVictim, hKiller; void* pLocation; unsigned iCrimeStatus, iRelationshipRanktoKillerBeforeDeath; };
 extern int BGSRelationship_GetRelationshipLevel_TESNPC(void*, void*);
 extern unsigned BGSRelationship_iNumericValueForRelationShip[], BGSKillActorEvent_uiIndex;
 extern void* TESObjectREFR_GetCurrentLocation(Actor*), *BSTSingletonImplicit_BGSStoryEventManager_QInstance(), *PowerArmor_GetLinkedFurnitureKeyword();
@@ -504,9 +504,9 @@ extern void* ExtraDataList_GetLevCreaOriginalBase(void*);
 extern void TES_AddDeadCount(void*, void*, unsigned), BGSLocation_SetRefMetaDataFlag(unsigned, unsigned, bool), BGSLocation_CheckLocationCleared(void*, bool, bool);
 extern bool TESObjectREFR_HasLocationRefType(Actor*, bool), BGSLocation_IsBoss(Actor*);
 extern void ExtraDataList_RemoveTrespassPackage(void*), AIProcess_SetDyingTimer(AIProcess*, float), Actor_DoDeathStuff(Actor*);
-struct GraphWorld { void* world; bool enabled; GraphWorld(void* apWorld, bool abEnabled) : world(apWorld), enabled(abEnabled) {} };
-struct GraphMode { unsigned mode; bool immediate; };
-struct GraphBlend { bool blendIn, blendOut; };
+struct GraphWorld { void* pWorld; bool bSuccess; GraphWorld(void* apWorld, bool abEnabled) : pWorld(apWorld), bSuccess(abEnabled) {} };
+struct GraphMode { unsigned eType; bool bSuccess; };
+struct GraphBlend { bool bSuccess, bEnabled; };
 struct RagdollSetup { unsigned mode; void* skeleton; void* pose; unsigned short f0, f1; RagdollSetup() : mode(0), skeleton(0), pose(0), f0(0), f1(0) {} };
 extern void bhkUtilFunctions_SetLayer(void*, unsigned), TESHavokUtilities_NotifyReferenceOfDynamicMovement(Actor*, bool);
 extern void BSAnimationGraphManager_ForEachAnimationGraph_AddRagdollToWorldFunctor(Counted*, bool*), BSAnimationGraphManager_ForEachAnimationGraph_ChangeMotionOnAttachments(Counted*, GraphMode*), BSAnimationGraphManager_ForEachAnimationGraph_SetUnlockedBoneConstraintsEnabledFunctor(Counted*, GraphBlend*);
@@ -622,12 +622,12 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
         if (RefrInteraction_IsInteractionTarget(spinteraction, this)) {
             ActorVisitor riderA;
             BSTObjectArenaScrapAllocBase_ctor(&riderA);
-            riderA.first = 0;
-            riderA.cursor = &riderA.first;
-            riderA.count = 0;
+            riderA.pHead = 0;
+            riderA.ppTail = &riderA.pHead;
+            riderA.pCurr = 0;
             riderA.elements01 = _mm_setzero_si128();
-            riderA.element2 = 0;
-            riderA.capacity = 0;
+            riderA.pCurrHeadPos = 0;
+            riderA.Size = 0;
             TESObjectREFR_ForEachInteraction_lambda_0b4ea719(this, &riderA);
             struct CanRagdollFunctor {} canRagdollAtCurrentLocation;
             CanRagdollFunctor* output = &canRagdollAtCurrentLocation;
@@ -711,7 +711,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
             BGSObjectInstance_ctor_TESForm(&victim, this, 0);
             BGSEntryPoint_HandleEntryPoint(9, pPlayer_2, &victim, this);
             if (Member<unsigned>(BSTSingletonSDMBase_pinstanceS_VATS, 0x40) == 1) ++Member<unsigned>(BSTSingletonSDMBase_pinstanceS_VATS, 0x80);
-            Counted::Release(victim.instance);
+            Counted::Release(victim.spInstanceData);
         }
         if (apAttacker && (!Member<void*>(this, 0x328) || CombatController_IsActoraCombatTarget(Member<void*>(this, 0x328), apAttacker))) {
             if (bAggressor || Actor_ShouldAttackWithoutCrime(this, apAttacker)) Flags() &= ~4u;
@@ -755,12 +755,12 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
                         Item victim;
                         BGSObjectInstance_ctor_TESForm(&victim, this, 0);
                         BGSEntryPoint_HandleEntryPoint(0x52, pPlayer_2, &victim, &freward);
-                        Counted::Release(victim.instance);
+                        Counted::Release(victim.spInstanceData);
                     }
                     Item weapon;
                     Actor_GetCurrentWeapon(pPlayer_2, &weapon, BGSEquipIndex_DEFAULT);
-                    Actor_RewardExperience(pPlayer_2, freward, 0, this, weapon.base);
-                    Counted::Release(weapon.instance);
+                    Actor_RewardExperience(pPlayer_2, freward, 0, this, weapon.pObject);
+                    Counted::Release(weapon.spInstanceData);
                 }
             }
         }

@@ -96,18 +96,18 @@ class MemoryFile : public File {
 public:
     MemoryFile(const String& fileName, const UByte* pBuffer, UPInt buffSize) : FilePath(fileName)
     {
-        pFileData = pBuffer;
-        FileDataSize = (int)buffSize;
+        FileData = pBuffer;
+        FileSize = (int)buffSize;
         FileIndex = 0;
-        Valid = !fileName.IsEmpty() && pBuffer && FileDataSize > 0;
+        Valid = !fileName.IsEmpty() && pBuffer && FileSize > 0;
     }
 
     virtual const char* GetFilePath();
     virtual bool IsValid();
 
     String FilePath;          // 10
-    const UByte* pFileData;   // 18
-    int FileDataSize;         // 20
+    const UByte* FileData;   // 18
+    int FileSize;         // 20
     int FileIndex;            // 24
     bool Valid;               // 28
 };
@@ -153,8 +153,8 @@ public:
     char unk08[0x28 - 0x08];
     ImageFormat Format;       // 28
     char unk2c[0x38 - 0x2c];
-    const UByte* pFileData;   // 38
-    UPInt FileSize;           // 40
+    const UByte* FileData_Data_Data;   // 38
+    UPInt FileData_Data_Size;           // 40
     char unk48[0x50 - 0x48];
 };
 
@@ -169,7 +169,7 @@ public:
 
 bool MemoryBufferImage::Decode(ImageData* pdest, CopyScanlineFunc copyScanline, void* arg) const
 {
-    MemoryFile file(FilePath, pFileData, FileSize);
+    MemoryFile file(FilePath, FileData_Data_Data, FileData_Data_Size);
     File* pin = &file;
     if (pin->IsValid()) {
         LibPNGInput* input = new LibPNGInput(pin);

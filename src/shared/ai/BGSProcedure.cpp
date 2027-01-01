@@ -107,10 +107,10 @@ namespace ns_BGSProcedure_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -120,10 +120,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BGSProcedure_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -249,18 +249,18 @@ class BGSPackageFlagOverrides
 {
 public:
     BGSPackageFlagOverrides()
-        : uiSetFlags(0), uiClearFlags(0), sSetInterruptFlags(0), sClearInterruptFlags(0), cPreferredSpeed(0)
+        : iPackageFlagsOverrideToTrue(0), iPackageFlagsOverrideToFalse(0), iInterruptFlagsOverrideToTrue(0), iInterruptFlagsOverrideToFalse(0), ucPreferredSpeed(0)
     {
     }
 
     void Load(TESFile* apFile);
     void Load_DEPRECATED(TESFile* apFile);
 
-    uint32_t uiSetFlags;                // 00
-    uint32_t uiClearFlags;              // 04
-    uint16_t sSetInterruptFlags;        // 08
-    uint16_t sClearInterruptFlags;      // 0a
-    uint8_t cPreferredSpeed;            // 0c
+    uint32_t iPackageFlagsOverrideToTrue;                // 00
+    uint32_t iPackageFlagsOverrideToFalse;              // 04
+    uint16_t iInterruptFlagsOverrideToTrue;        // 08
+    uint16_t iInterruptFlagsOverrideToFalse;      // 0a
+    uint8_t ucPreferredSpeed;            // 0c
 };
 
 // src: PC_PDB_2019 (vtable slots from the code)
@@ -367,9 +367,9 @@ void BGSProcedureBase_SetParameterListToPointerMode(BGSProcedureBase* self, void
 namespace ns_BGSProcedureBase_Validate {
 // Provenance: BGSProcedureBase, virtual function slot 6 (RTTI).
 struct ProcedureContext {
-    void* field0;
-    void* field8;
-    void* field10;
+    void* rProcessingActor;
+    void* pQuest;
+    void* PackageData;
 };
 
 class TESQuest;
@@ -393,11 +393,11 @@ struct BGSProcedureVTable {
 
 struct BGSProcedureBase {
     BGSProcedureVTable* vtable;
-    ProcedureEntry* entries;
+    ProcedureEntry* Parameters_ParametersA_pBuffer;
     unsigned char gap10[8];
-    uint32_t count;
+    uint32_t Parameters_ParametersA_iSize;
     unsigned char gap1c[4];
-    bool pointerEntries;
+    bool Parameters_bPointerMode;
 };
 
 struct ProcedureVTable {
@@ -412,10 +412,10 @@ struct ResolvedProcedure {
 bool BGSProcedureBase_Validate(BGSProcedureBase* self, ProcedureContext** arContext)
 {
     ProcedureContext* context = *arContext;
-    uint32_t count = self->count;
-    void* manager = context->field10;
-    void* second = context->field8;
-    void* first = context->field0;
+    uint32_t count = self->Parameters_ParametersA_iSize;
+    void* manager = context->PackageData;
+    void* second = context->pQuest;
+    void* first = context->rProcessingActor;
 
     bool ok = true;
     BGSPackageDataValidationContext validateContext;
@@ -426,9 +426,9 @@ bool BGSProcedureBase_Validate(BGSProcedureBase* self, ProcedureContext** arCont
         if (!self->vtable->isValid(self, i))
             continue;
 
-        ProcedureEntry* p = &self->entries[i];
+        ProcedureEntry* p = &self->Parameters_ParametersA_pBuffer[i];
         ResolvedProcedure* ppackData;
-        if (self->pointerEntries)
+        if (self->Parameters_bPointerMode)
             ppackData = *(ResolvedProcedure**)p;
         else
             ppackData = (ResolvedProcedure*)BGSPackageDataList_GetByUID(manager, p->id);
@@ -518,9 +518,9 @@ public:
 
 struct AILocationContext
 {
-    void* first;
-    void* second;
-    void* third;
+    void* rUser;
+    void* rPackageData;
+    void* pQuest;
 };
 
 class IAIWorldLocationHandle
@@ -545,9 +545,9 @@ public:
 
     struct ParameterArray
     {
-        void** data;        // 0x08
+        void** ParametersA_pBuffer;        // 0x08
         char pad[0x10];
-        bool pointers;      // 0x20
+        bool bPointerMode;      // 0x20
     };
 
     ParameterArray Parameters;
@@ -566,8 +566,8 @@ IPackageDataAIWorldLocationHandle* BGSProcedureBase::AllocateLocation(BGSProcess
     arpLocation = 0;
     BGSPackageDataList* list = arContext.rParams.pDataList;
     IPackageData* data;
-    void** slot = &Parameters.data[aiParamIndex];
-    if (Parameters.pointers)
+    void** slot = &Parameters.ParametersA_pBuffer[aiParamIndex];
+    if (Parameters.bPointerMode)
         data = *(IPackageData**)slot;
     else
         data = list->GetByUID(*(uint8_t*)slot);
@@ -645,8 +645,8 @@ void ParameterArray::BGSProcedureBase_ParameterArray_Copy(const ParameterArray& 
 
 // @f4 0x1406c09b0  shared/ai/BGSProcedure.cpp:313
 namespace ns_BGSProcedureBase_ParameterArray_GetParam {
-struct BSTArray_Parameter { void* pBuffer; char pad08[0x10]; };   // the members used here
-struct ParameterArray { BSTArray_Parameter ParametersA; bool bPointerMode; };   // the members used here
+struct BSTArray_BGSProcedureBase_ParameterArray_Parameter { void* pBuffer; char pad08[0x10]; };   // the members used here
+struct ParameterArray { BSTArray_BGSProcedureBase_ParameterArray_Parameter ParametersA; bool bPointerMode; };   // the members used here
 
 // name: 85 callers in package/procedure code
 
@@ -667,8 +667,8 @@ void* PackageDataArray_GetAt(ParameterArray* self, uint32_t aiIndex, void* aPack
 
 // @f4 0x1406c09e0  shared/ai/BGSProcedure.cpp:332
 namespace ns_BGSProcedureBase_ParameterArray_GetParam_2 {
-struct BSTArray_Parameter { void* pBuffer; char pad08[0x10]; };   // the members used here
-struct ParameterArray { BSTArray_Parameter ParametersA; bool bPointerMode; };   // the members used here
+struct BSTArray_BGSProcedureBase_ParameterArray_Parameter { void* pBuffer; char pad08[0x10]; };   // the members used here
+struct ParameterArray { BSTArray_BGSProcedureBase_ParameterArray_Parameter ParametersA; bool bPointerMode; };   // the members used here
 
 // name: 85 callers in package/procedure code
 
@@ -777,12 +777,12 @@ struct ParameterArray
 {
     void BGSProcedureBase_ParameterArray_SetPointerMode(Resolver* resolver);
 
-    Entry* begin() { return size == 0 ? NULL : entries; }
-    Entry* end() { return size == 0 ? NULL : entries + size; }
+    Entry* begin() { return ParametersA_iSize == 0 ? NULL : ParametersA_pBuffer; }
+    Entry* end() { return ParametersA_iSize == 0 ? NULL : ParametersA_pBuffer + ParametersA_iSize; }
 
-    Entry* entries;  // 0x00
+    Entry* ParametersA_pBuffer;  // 0x00
     uint64_t         unk08;
-    uint32_t         size;     // 0x10
+    uint32_t         ParametersA_iSize;     // 0x10
     uint32_t         unk14;
     bool             bPointerMode; // 0x18
 };
@@ -864,26 +864,26 @@ union ResettableEntry {
     uint8_t state;
 };
 
-struct ResettableEntryBuffer {
-    ResettableEntry* entries;
+struct BGSProcedureBase_ParameterArray {
+    ResettableEntry* ParametersA_pBuffer;
     size_t capacity;
     size_t size;
-    bool clearWholeEntry;
+    bool bPointerMode;
 };
 
-void BSTArray_SetSize_BGSProcedureBase(ResettableEntryBuffer* buffer, uint32_t count);
+void BSTArray_SetSize_BGSProcedureBase(BGSProcedureBase_ParameterArray* buffer, uint32_t count);
 
 // src: reasoned name from the reset loop for each entry representation.
-void ResetEntries(ResettableEntryBuffer* buffer, uint32_t aiSize)
+void ResetEntries(BGSProcedureBase_ParameterArray* buffer, uint32_t aiSize)
 {
     BSTArray_SetSize_BGSProcedureBase(buffer, aiSize);
-    if (buffer->clearWholeEntry) {
+    if (buffer->bPointerMode) {
         for (uint32_t index = 0; index < aiSize; ++index) {
-            buffer->entries[index].value = 0;
+            buffer->ParametersA_pBuffer[index].value = 0;
         }
     } else {
         for (uint32_t index = 0; index < aiSize; ++index) {
-            buffer->entries[index].state = 0xFF;
+            buffer->ParametersA_pBuffer[index].state = 0xFF;
         }
     }
 }
@@ -969,13 +969,13 @@ struct Type1_0;
 
 struct Arg1
 {
-	Type1_0* p0;
+	Type1_0* rParams;
 };
 
 struct Type1_0
 {
 	char pad00[0x30];
-	unsigned char u30;
+	unsigned char bPackageDone;
 };
 
 void BGSProcessContext_SetNodeSucceeded(Arg1*);
@@ -983,8 +983,8 @@ void BGSProcessContext_SetNodeSucceeded(Arg1*);
 void BGSProcedureDone_Process(void*, Arg1* arContext)
 {
 	BGSProcessContext_SetNodeSucceeded(arContext);
-	Type1_0* v0 = arContext->p0;
-	arContext->p0->u30 = 1;
+	Type1_0* v0 = arContext->rParams;
+	arContext->rParams->bPackageDone = 1;
 }
 
 // @f4 0x1406c0d90  shared/ai/BGSProcedure.cpp:38
@@ -1025,7 +1025,7 @@ inline void BSFixedString::Assign( const char* text )
 struct ProcedureFactoryTable // src: reasoned
 {
     uint8_t headerBytes[0x1818];
-    void*   entries;
+    void*   pTable;
 };
 
 template <class Key, class Base, unsigned int Capacity>
@@ -1076,7 +1076,7 @@ void RegisterProcedureDoneFactory() // src: RTTI
         BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes.data, 0 );
         uint32_t hash = crc;
         bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes, &self, &existing ) )
+        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes, &self, &existing ) )
         {
             BSTScatterTableBase_Rehash_IProcedure( table );
         }
@@ -1134,10 +1134,10 @@ struct Val {
     }
 };
 
-struct Entry {
-    const char* key;
-    Val* val;
-    Entry* next;
+struct BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr {
+    const char* Key;
+    Val* Value;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* pNext;
 };
 
 extern "C" {
@@ -1145,45 +1145,45 @@ extern "C" {
     void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, const char* key, uint32_t seed);
 }
 
-struct Table {
+struct BSTFactoryManager {
     uint8_t unk00[0x0c];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t sentinelIdx;
-    Entry* sentinel;
+    uint32_t Factories_uiSize;
+    uint32_t Factories_uiFree;
+    uint32_t Factories_uiLastFree;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTerminator;
     uint8_t unk20[0x1820 - 0x20];
-    Entry* entries;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTable;
 
-    Entry* Find(uint32_t h, const BSFixedString& key) {
-        Entry* res = 0;
-        if (entries) {
-            Entry* cur = &entries[h & (capacity - 1)];
-            if (cur && cur->next) {
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Find(uint32_t h, const BSFixedString& key) {
+        BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* res = 0;
+        if (Factories_pTable) {
+            BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* cur = &Factories_pTable[h & (Factories_uiSize - 1)];
+            if (cur && cur->pNext) {
                 do {
-                    if (cur->key == key.data) {
+                    if (cur->Key == key.data) {
                         res = cur;
                         break;
                     }
-                    cur = cur->next;
-                } while (cur && cur != sentinel);
+                    cur = cur->pNext;
+                } while (cur && cur != Factories_pTerminator);
             }
         }
         return res;
     }
 };
 
-extern "C" Table* BSTSingletonImplicit_QInstance_IProcedure();
+extern "C" BSTFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 
 // Looks up a named entry in the scatter table and destroys its bound object.
 // src: PC_PDB_2019 0x1406c0f20
 void DestroyNamedEntry() {
-    Table* tbl = BSTSingletonImplicit_QInstance_IProcedure();
+    BSTFactoryManager* tbl = BSTSingletonImplicit_QInstance_IProcedure();
     const BSFixedString& k = BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
     uint32_t h;
     BSCRC32_GenerateCRC_uint64(&h, k.data, 0);
-    Entry* found = tbl->Find(h, k);
-    if (found && found->val) {
-        Obj* obj = found->val->GetObj();
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* found = tbl->Find(h, k);
+    if (found && found->Value) {
+        Obj* obj = found->Value->GetObj();
         if (obj) {
             obj->Destroy();
         }
@@ -1252,10 +1252,10 @@ namespace ns_BGSProcedure_lambda_a21d88f4_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1265,10 +1265,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BGSProcedure_lambda_a21d88f4_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -1456,7 +1456,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray  params;  // 08
+    ParameterArray  Parameters;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };

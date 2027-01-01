@@ -166,14 +166,14 @@ extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* apThis);
 // the hotkey slot a walk marks as taken; the closure of <lambda_8d3d776e83064d999a207615cffbdb36>
 struct HotkeyCapture
 {
-    char* pSlot;   // 0x0
+    char* copenHotkey;   // 0x0
 };
 
 // the container walk's functor: the item it hands on and the capture above; <lambda_16c8da74ebde66f40ec5bf77190664d2>
 struct ContainerFunctor
 {
-    BGSInventoryItem* pItem;   // 0x0
-    HotkeyCapture* pCapture;   // 0x8
+    BGSInventoryItem* ritem;   // 0x0
+    HotkeyCapture* arFunctor;   // 0x8
 };
 
 // src: PDB 1.10.155  BSTArray<BGSInventoryItem,BSTArrayHeapAllocator>::ForEach
@@ -300,7 +300,7 @@ namespace GameScript
                     copenHotkey = iSlot;
 
                     HotkeyCapture capture;
-                    capture.pSlot = &copenHotkey;
+                    capture.copenHotkey = &copenHotkey;
 
                     BGSInventoryList* pInventoryList = pPlayer_2->pInventoryList;
                     if (pInventoryList != nullptr)
@@ -315,8 +315,8 @@ namespace GameScript
                         if (pContainer != nullptr)
                         {
                             ContainerFunctor functor;
-                            functor.pItem = BGSInventoryItem_GetScratchItem();
-                            functor.pCapture = &capture;
+                            functor.ritem = BGSInventoryItem_GetScratchItem();
+                            functor.arFunctor = &capture;
                             TESContainer_ForEachContainerObject_lambda_16c8da74(pContainer, &functor);
                         }
                     }

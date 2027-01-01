@@ -65,9 +65,9 @@ class TESCombatStyle
 {
 public:
     char pad00[0x50];
-    float fMultA;               // 0x50
-    float fMultB;               // 0x54
-    float fMultC;               // 0x58
+    float MeleeData_fAttackIncapacitatedMult;               // 0x50
+    float MeleeData_fPowerAttackIncapacitatedMult;               // 0x54
+    float MeleeData_fPowerAttackBlockingMult;               // 0x58
 };
 
 class Actor : public TESObjectREFR
@@ -97,12 +97,12 @@ float CombatAIFormulas::CalcAttackChance(Actor* apActor, Actor* apTarget, BGSAtt
     if (CombatUtilities::IsTargetIncapacitated(apTarget))
     {
         TESCombatStyle* pcombatStyle = apActor->GetCombatStyle();
-        fchance *= apAttackData->IsBlockable() ? pcombatStyle->fMultB : pcombatStyle->fMultA;
+        fchance *= apAttackData->IsBlockable() ? pcombatStyle->MeleeData_fPowerAttackIncapacitatedMult : pcombatStyle->MeleeData_fAttackIncapacitatedMult;
     }
     else if (apAttackData->IsBlockable())
     {
         if (apTarget->GetBlocking() && CombatUtilities::IsTargetWithinStrikeAngle(apTarget, apActor, 0, 1.0f, 0, false))
-            fchance *= apActor->GetCombatStyle()->fMultC;
+            fchance *= apActor->GetCombatStyle()->MeleeData_fPowerAttackBlockingMult;
     }
     return fchance;
 }
@@ -165,10 +165,10 @@ public:
     uint64_t m_field1C0;
     uint64_t m_field1C8;
     uint64_t m_field1D0;
-    uint32_t uiFlags;
+    uint32_t Data_uiFlags2;
 
     bool CanCripple() const {
-        return (static_cast<uint8_t>(uiFlags >> 19) & 1) != 0;
+        return (static_cast<uint8_t>(Data_uiFlags2 >> 19) & 1) != 0;
     }
 };
 
@@ -178,17 +178,17 @@ public:
     uint64_t m_field40;
     uint64_t m_field48;
     uint64_t m_field50;
-    AITimeStamp kLastAttackTime;
+    AITimeStamp fLastAttackTimeStamp;
 
     AITimeStamp GetLastAttackTime() const {
-        return kLastAttackTime;
+        return fLastAttackTimeStamp;
     }
 };
 
 class CombatController {
 public:
     Block64 m_blk0;
-    uint64_t m_field40;
+    uint64_t pCombatGroup;
     CombatState* pCombatState;
 };
 
@@ -206,11 +206,11 @@ public:
     Block64 m_blk9;
     Block64 m_blk10;
     Block64 m_blk11;
-    uint64_t m_field300;
-    uint64_t m_field308;
-    uint64_t m_field310;
-    uint64_t m_field318;
-    uint64_t m_field320;
+    uint64_t pCurrentProcess;
+    uint64_t pActorMover;
+    uint64_t pSpeakingAnimArchType;
+    uint64_t spMovementController;
+    uint64_t pInitialPackage;
     CombatController* pCombatController;
     Block64 m_blk12;
     Block64 m_blk13;
@@ -218,8 +218,8 @@ public:
     uint64_t m_field3F0;
     uint64_t m_field3F8;
     uint64_t m_field400;
-    uint64_t m_field408;
-    uint64_t m_field410;
+    uint64_t pCastPowerItems;
+    uint64_t pSelectedPower;
     TESRace* pRace;
 
     TESCombatStyle* GetCombatStyle() const;

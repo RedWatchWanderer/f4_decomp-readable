@@ -9,9 +9,9 @@
 namespace ns_hkMemoryTracker_isBasicType {
 void* hkMemoryTracker_findTypeDefinition(void* a1, void* a2);
 
-struct ResultFlag
+struct hkBool
 {
-    uint8_t value;
+    uint8_t m_bool;
 };
 
 struct Object
@@ -20,13 +20,13 @@ struct Object
     uint8_t check;
 };
 
-ResultFlag* hkMemoryTracker_isBasicType(void* a1, ResultFlag* flag, void* name)
+hkBool* hkMemoryTracker_isBasicType(void* a1, hkBool* flag, void* name)
 {
     Object* entry = (Object*)hkMemoryTracker_findTypeDefinition(a1, name);
     if (entry == 0) {
-        flag->value = 0;
+        flag->m_bool = 0;
     } else {
-        flag->value = (entry->check == 0);
+        flag->m_bool = (entry->check == 0);
     }
     return flag;
 }

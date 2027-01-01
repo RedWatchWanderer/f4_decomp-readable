@@ -97,8 +97,8 @@ public:
     std::aligned_storage<0x30, 8>::type sceneLinks;
     NiTransform local;
     NiTransform world;
-    NiTransform previousWorld;
-    NiCollisionObject* pCollisionObject;
+    NiTransform m_kPreviousWorld;
+    NiCollisionObject* m_spCollisionObject;
     uint64_t flags;
 };
 
@@ -196,8 +196,8 @@ public:
 class ExtraDismemberedLimbs : public BSExtraData
 {
 public:
-    unsigned short limbs;
-    unsigned short hiddenLimbs;
+    unsigned short sLimbs;
+    unsigned short AppliedTo3D;
 };
 
 class ExtraAnimGraphPreload : public BSExtraData, public IAnimationGraphManagerHolder
@@ -206,7 +206,7 @@ public:
     std::aligned_storage<0x130, 8>::type graphState;
     RefHandle hFurniture;
     unsigned short state;
-    bool ready;
+    bool bUse;
 };
 
 // src: reasoned scoped read lock
@@ -359,7 +359,7 @@ void DoUpdate3dModel(AIProcess* process, Actor* apActor, unsigned short ausUpdat
                 BSAutoReadLock locker(&extras->lock);
                 preload = static_cast<ExtraAnimGraphPreload*>(extras->list.GetExtraData(EXTRA_ANIM_GRAPH_PRELOAD));
             }
-            if (preload && preload->ready)
+            if (preload && preload->bUse)
             {
                 NiPointer<TESObjectREFR> spfurniture;
                 RefHandles::GetSmartPointer(preload->hFurniture, spfurniture);
@@ -440,7 +440,7 @@ void DoUpdate3dModel(AIProcess* process, Actor* apActor, unsigned short ausUpdat
                     {
                         ExtraDismemberedLimbs* pdismemberedlimbsExtra = apActor->spExtraList.pPtr->GetDismembermentExtra();
                         if (pdismemberedlimbsExtra)
-                            pdismemberedlimbsExtra->hiddenLimbs = 0;
+                            pdismemberedlimbsExtra->AppliedTo3D = 0;
                     }
                     TESObjectREFR_ReplaceModel(apActor);
                     if (resetForce)

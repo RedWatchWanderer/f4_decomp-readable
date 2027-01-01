@@ -57,40 +57,40 @@ void INavmeshSearchFilterSet_dtor(void* p);                       // filter-set 
 template <class T> class BSScrapArray { public: char opaque[32]; };
 
 // A released-by-reference-count array of avoid nodes held by the filter set.
-struct BSTArrayRefCountedBSPathingAvoidNode { char opaque[8]; };
+struct BSTArrayRefCountedBSPathingAvoidNode { char pBuffer[8]; };
 
 // An intrusive-reference-counted target released with an argument of one.
-struct IntrusiveRefTarget {
+struct BSPathingLockData {
     void* vftable;
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 // The allocator and array bookkeeping of the small avoid-node array.
-struct SmallArrayPart {
+struct NavmeshSearchTriangleFlagFilter {
     uint32_t flags;
     uint32_t reserved0;
     void* data;
     char inlineStorage[0x38];
-    uint32_t size;
+    uint32_t FlagFilters_FlagCostsA_iSize;
     char tail[8];
 };
 
 // Layout of the filter set built by the constructor.
-struct FiltersLayout {
+struct BSNavmeshSearchFilters {
     char base[0x10];
     char navmeshes[0x128];
-    IntrusiveRefTarget* navmeshRef;      // +0x138
+    BSPathingLockData* DoorFilter_spActorLockData;      // +0x138
     char gap[0x18];
-    SmallArrayPart small;                // +0x158
-    BSTArrayRefCountedBSPathingAvoidNode* avoidNodes; // +0x1b0
+    NavmeshSearchTriangleFlagFilter TriangleFlagsFilter;                // +0x158
+    BSTArrayRefCountedBSPathingAvoidNode* AvoidNodeFilter; // +0x1b0
     char tail[8];
 };
 
 class NavMeshSearchSLPoint {
     char base[0x1e0];
-    const BSPathingRequest* currentRequest;                         // +0x1e0
-    const BSScrapArray<const BSNavmeshInfo*>* badNodes;             // +0x1e8
-    const BSScrapArray<BSFastNavmeshEdgeHandle>* highLevelSolution; // +0x1f0
+    const BSPathingRequest* rCurrentRequest;                         // +0x1e0
+    const BSScrapArray<const BSNavmeshInfo*>* rBadNodes;             // +0x1e8
+    const BSScrapArray<BSFastNavmeshEdgeHandle>* rHighLevelSolution; // +0x1f0
 public:
     // src: PC_PDB_2019 0x14078d860
     bool BuildPathToSafeStraightLine(BSFastNavmeshTriLocation& arStartNode, BSFastNavmeshTriLocation& arGoalNode, BSScrapArray<BSFastNavmeshTriLocation>& arNodesA, BSScrapArray<BSFastNavmeshEdgeHandle>& arLinksA);
@@ -98,21 +98,21 @@ public:
 
 bool NavMeshSearchSLPoint::BuildPathToSafeStraightLine(BSFastNavmeshTriLocation& arStartNode, BSFastNavmeshTriLocation& arGoalNode, BSScrapArray<BSFastNavmeshTriLocation>& arNodesA, BSScrapArray<BSFastNavmeshEdgeHandle>& arLinksA)
 {
-    FiltersLayout filters;
-    BSNavmeshSearchFilters_ctor(&filters, currentRequest, highLevelSolution, badNodes);
+    BSNavmeshSearchFilters filters;
+    BSNavmeshSearchFilters_ctor(&filters, rCurrentRequest, rHighLevelSolution, rBadNodes);
     const bool result = BSNavmeshSearch_BuildNodePath(this, &arStartNode, &arGoalNode, &arNodesA, &arLinksA, &filters, 0);
 
-    if (filters.avoidNodes)
-        BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(filters.avoidNodes);
-    if ((filters.small.flags & 0x80000000u) || filters.small.data) {
-        BSTSmallArrayHeapAllocatorCore_Deallocate(&filters.small);
-        filters.small.size = 0;
+    if (filters.AvoidNodeFilter)
+        BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(filters.AvoidNodeFilter);
+    if ((filters.TriangleFlagsFilter.flags & 0x80000000u) || filters.TriangleFlagsFilter.data) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(&filters.TriangleFlagsFilter);
+        filters.TriangleFlagsFilter.FlagFilters_FlagCostsA_iSize = 0;
     }
-    BSTArrayBase_dtor(&filters.small.size);
-    IntrusiveRefTarget* ref = filters.navmeshRef;
+    BSTArrayBase_dtor(&filters.TriangleFlagsFilter.FlagFilters_FlagCostsA_iSize);
+    BSPathingLockData* ref = filters.DoorFilter_spActorLockData;
     if (ref) {
-        if (_InterlockedDecrement(&ref->refCount) == 0) {
-            typedef void (__fastcall* ReleaseFn)(IntrusiveRefTarget*, int);
+        if (_InterlockedDecrement(&ref->uiRefCount) == 0) {
+            typedef void (__fastcall* ReleaseFn)(BSPathingLockData*, int);
             (reinterpret_cast<ReleaseFn*>(ref->vftable))[0](ref, 1);
         }
     }

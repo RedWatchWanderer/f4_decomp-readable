@@ -28,9 +28,9 @@ extern __declspec(thread) uint32_t etMemContextS;
 
 class BSFixedString {
 public:
-    bool operator==(const BSFixedString& rhs) const { return data == rhs.data; }
+    bool operator==(const BSFixedString& rhs) const { return pData == rhs.pData; }
 
-    void* data;
+    void* pData;
 };
 
 enum UI_MESSAGE_TYPE {
@@ -66,7 +66,7 @@ public:
 
     void* unk10;
     void* pString;
-    BSFixedString fsData;
+    BSFixedString FixedString;
     bool bData;
 };
 
@@ -172,13 +172,13 @@ public:
     void AddMessage(const BSFixedString& arMenu, UI_MESSAGE_TYPE aType);
 };
 
-struct NoUserWarningCallback_BSSystemUtility_SetNoUserWarningCallback {
-    NoUserWarningCallback_BSSystemUtility_SetNoUserWarningCallback(const void* apVtbl) : pVtbl(apVtbl) { pImpl = this; }
-    NoUserWarningCallback_BSSystemUtility_SetNoUserWarningCallback(const NoUserWarningCallback_BSSystemUtility_SetNoUserWarningCallback& arOther);
+struct std_function_void_void {
+    std_function_void_void(const void* apVtbl) : pVtbl(apVtbl) { _Impl = this; }
+    std_function_void_void(const std_function_void_void& arOther);
 
     const void* pVtbl;
     void* unk08[2];
-    void* pImpl;
+    void* _Impl;
 };
 
 extern const void* const std_Func_impl_vftable_lambda_c4414c9f[];
@@ -188,7 +188,7 @@ public:
     static BSSystemUtility& QInstance();
     bool GetUserSignedIn() const;
     void AuthenticateUser();
-    void BSSystemUtility_SetNoUserWarningCallback_(NoUserWarningCallback_BSSystemUtility_SetNoUserWarningCallback aCallback);
+    void BSSystemUtility_SetNoUserWarningCallback_(std_function_void_void aCallback);
     void DisplayNoUserWarningDialog();
 
     char unk00[0xa8];
@@ -249,10 +249,10 @@ struct MainState {
     bool bResetGame;
 };
 
-struct InputState {
+struct TES {
     char unk00[0xc5];
-    bool unkC5;
-    bool unkC6;
+    bool bRunningCellTests;
+    bool bRunningCellTests2;
 };
 
 namespace SendHUDMessage {
@@ -265,7 +265,7 @@ extern BGSSaveLoadManager* pSaveLoadManager;
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern MainState* appMain;
-extern InputState* tes_2;
+extern TES* tes_2;
 extern uint16_t uMainMenuMusicFadeTimeMS_uValue_str;
 extern BSSoundHandle nsMainMenu_hMainMenuMusicHandle;
 extern bool bAutoSkipMainMenuLogin_uValue_str;
@@ -367,10 +367,10 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
                 catHndl.Pause(false, fadeTime + 1000);
             }
         }
-        if (arMessage.QData() && arMessage.QData()->fsData == InterfaceStrings::QClosingAllMenus())
+        if (arMessage.QData() && arMessage.QData()->FixedString == InterfaceStrings::QClosingAllMenus())
             BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel->Hide();
-        InputState* tes = tes_2;
-        bool inputBusy = tes && (tes->unkC5 || tes->unkC6);
+        TES* tes = tes_2;
+        bool inputBusy = tes && (tes->bRunningCellTests || tes->bRunningCellTests2);
         bool exiting = appMain->bQuitGame || Main::CheckForExit() || appMain->bResetGame;
         if (eMainMenuExitCondition == 0 && !inputBusy && !exiting) {
             Main::DoBeforeNewOrLoad();
@@ -385,7 +385,7 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
             BSUIMessageData::SendUIStringMessage(InterfaceStrings::QMainMenu(), kUserEvent, MainMenu_RefreshUserNameAndIconFS);
         }
         if (arMessage.QData() && arMessage.QData()->bData) {
-            if (arMessage.QData()->fsData == InterfaceStrings::QRefreshMenu()) {
+            if (arMessage.QData()->FixedString == InterfaceStrings::QRefreshMenu()) {
                 uiMovie.Invoke("BackOutFromLoadGame");
                 eMainMenuExitCondition = 0;
                 nsMainMenu_MenuReadyForInput = true;
@@ -413,12 +413,12 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
     case kUserEvent:
         if (arMessage.QData()) {
             BSUIMessageData* data = arMessage.QData();
-            if (data->fsData == MainMenu_UserSignEventFS) {
+            if (data->FixedString == MainMenu_UserSignEventFS) {
                 bool unchanged = !HasModPluginOrderChanged();
                 if (ShouldUpdateModManager())
                     AttemptCloseModManager();
                 if (unchanged)
-                    BSSystemUtility::QInstance().BSSystemUtility_SetNoUserWarningCallback_(NoUserWarningCallback_BSSystemUtility_SetNoUserWarningCallback(std_Func_impl_vftable_lambda_c4414c9f));
+                    BSSystemUtility::QInstance().BSSystemUtility_SetNoUserWarningCallback_(std_function_void_void(std_Func_impl_vftable_lambda_c4414c9f));
                 if (data->bData) {
                     BSSaveDataSystemUtility::QInstance().ValidateUserAsync(MainMenu_UserValidatedCB);
                 } else {
@@ -429,7 +429,7 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
                         queue->AddMessage(InterfaceStrings::QCreationClubMenu(), kHide);
                     }
                 }
-            } else if (data->fsData == MainMenu_ValidateUserFinishedFS) {
+            } else if (data->FixedString == MainMenu_ValidateUserFinishedFS) {
                 if (!BSTSingletonSDMBase_pinstanceS_BSPlatform->bInitialized)
                     BSTSingletonSDMBase_pinstanceS_BSPlatform->Initialize(false, 0);
                 BSTSingletonSDMBase_pinstanceS_BSPlatform->GetBlacklistAsync(StartMenuBase::InitialGetBlacklistCallback);
@@ -448,7 +448,7 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
                     uiMovie.Invoke("ReturnToMainState");
                     ShowEngagementPrompt();
                 }
-            } else if (data->fsData == MainMenu_LoadSaveListFinishedFS) {
+            } else if (data->FixedString == MainMenu_LoadSaveListFinishedFS) {
                 uiMovie.Invoke("InitMenu");
                 OnMenuInit();
                 nsMainMenu_MenuReadyForInput = true;
@@ -459,7 +459,7 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
                     BSSystemUtility::QInstance().AuthenticateUser();
                     LoginFunctions::OnLoginFinished();
                 }
-            } else if (data->fsData == MainMenu_RefreshUserNameAndIconFS) {
+            } else if (data->FixedString == MainMenu_RefreshUserNameAndIconFS) {
                 ShowGamerTagAndIcon(BSSystemUtility::QInstance().GetUserSignedIn());
             }
         }
@@ -477,7 +477,7 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
 
 // @f4 0x1412a1020  game/interface/menus/MainMenu.cpp:1863
 namespace ns_MainMenu_Call {
-struct ObjectInterface { void* methods; void* movie; };
+struct ObjectInterface { void* methods; void* pMovieRoot; };
 struct Value;
 void Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface*, void*, const char*, const Value*, bool);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, Value*, void*);
@@ -530,20 +530,20 @@ struct Params {
 struct MainMenu {
     void* methods;
     uint8_t pad08[0x18];
-    Value menuObject;
-    void* movie;
+    Value MenuObj;
+    void* pUIMovie;
     uint8_t pad48[0x10];
-    uint32_t flags;
+    uint32_t uiMenuFlags;
     uint8_t pad5c[0x214];
-    uint32_t selectedIndex;
+    uint32_t iQueuedLoadIndex;
     uint8_t pad274;
-    bool b275;
-    bool b276;
-    bool b277;
+    bool bQueueStartNewGame;
+    bool bQueueContinueGame;
+    bool bCreditScreen;
     uint8_t pad278;
-    bool b279;
+    bool bMainBinkShown;
     uint8_t pad27a;
-    bool b27b;
+    bool DebounceMainListPress;
 };
 
 void* AllocateDefaultAlignedBytes(size_t size);
@@ -653,8 +653,8 @@ void MainMenu_Call(MainMenu* menu, Params* params) {
     StartMenuBase_Call(menu, params);
     switch (static_cast<int32_t>(reinterpret_cast<intptr_t>(params->pUserData))) {
     case 0:
-        if (menu->b27b)
-            menu->b27b = false;
+        if (menu->DebounceMainListPress)
+            menu->DebounceMainListPress = false;
         else
             UISaveLoadManager_PerformSaveValidityChecks(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager, MainMenu_CreateContinueConfirmation, 0);
         break;
@@ -662,7 +662,7 @@ void MainMenu_Call(MainMenu* menu, Params* params) {
         MainMenu_NotifyMenuOfNewGame(menu);
         break;
     case 2:
-        menu->b276 = true;
+        menu->bQueueContinueGame = true;
         MainMenu_ShowLoading(menu, true);
         break;
     case 3:
@@ -670,7 +670,7 @@ void MainMenu_Call(MainMenu* menu, Params* params) {
         LoadingMenu_bLoadingToNewGame_S = true;
         MainMenu_ShowLoading(menu, true);
         AppResourceCaching_Pause();
-        menu->b275 = true;
+        menu->bQueueStartNewGame = true;
         break;
     case 5:
         if (params->ArgCount == 2 && params->pArgs[0].GetType() == Value::Array && params->pArgs[1].GetType() == Value::UInt)
@@ -683,21 +683,21 @@ void MainMenu_Call(MainMenu* menu, Params* params) {
     case 11:
         if (params->ArgCount == 1 && params->pArgs[0].GetType() == Value::Int) {
             MainMenu_ShowLoading(menu, true);
-            menu->selectedIndex = params->pArgs[0].data.integer;
+            menu->iQueuedLoadIndex = params->pArgs[0].data.integer;
         }
         break;
     case 15:
         StartMenuBase_QuitToDesktop(menu);
         break;
     case 33:
-        menu->flags |= 0x400;
+        menu->uiMenuFlags |= 0x400;
         IMenu_RefreshPlatform(menu);
-        if (!menu->b279)
+        if (!menu->bMainBinkShown)
             MoviePlayer_StopCurrentMovie(pMoviePlayer);
         break;
     case 53: {
-        menu->b277 = true;
-        menu->menuObject.Invoke("SetToCredits", 0, 0, 0);
+        menu->bCreditScreen = true;
+        menu->MenuObj.Invoke("SetToCredits", 0, 0, 0);
         void* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         UIMessageQueue_AddMessage(queue, InterfaceStrings_QCreditsMenu(), UIMT_SHOW);
         break;
@@ -723,7 +723,7 @@ void MainMenu_Call(MainMenu* menu, Params* params) {
                 Value entry;
                 for (uint32_t i = 0; i < 7; ++i) {
                     const char* name = BSGameDataSystemUtility_GetDLCMasterFile(i);
-                    Scaleform_GFx_Movie_CreateObject(menu->movie, &entry, 0, 0, 0);
+                    Scaleform_GFx_Movie_CreateObject(menu->pUIMovie, &entry, 0, 0, 0);
                     entry.Set("text", Value(name));
                     bool installed = BSSystemUtility_GetAdditionalContentIsInstalled(BSSystemUtility_QInstance(), i + 1) || BSSystemUtility_GetAdditionalContentIsDownloaded(BSSystemUtility_QInstance(), i + 1);
                     entry.Set("installed", Value(installed));
@@ -971,7 +971,7 @@ public:
     void ShowLoading(bool loading);
 
     uint8_t pad000[0x20];  // src: reasoned (the menu object starts at +0x20)
-    Scaleform::GFx::Value menuObj;
+    Scaleform::GFx::Value MenuObj;
 };
 
 // Shows or hides the loading state of the menu movie.
@@ -980,7 +980,7 @@ void MainMenu::ShowLoading(bool aShowBlack)
     nsMainMenu_MenuReadyForInput = false;
     ScopedMemoryContext context(0x44);
     Scaleform::GFx::Value showBlack(aShowBlack);
-    menuObj.Invoke("SetToLoading", 0, &showBlack, 1);
+    MenuObj.Invoke("SetToLoading", 0, &showBlack, 1);
 }
 }   // namespace ns_MainMenu_ShowLoading
 
@@ -1008,42 +1008,42 @@ namespace Scaleform {
                 kDisplayObject = 10
             };
 
-            Value(const char* text) : objectInterface(0), type(kString) { value.string = text; }
+            Value(const char* text) : pObjectInterface(0), Type(kString) { mValue.string = text; }
             ~Value()
             {
                 if (IsManaged()) {
-                    objectInterface->ObjectRelease(this, value.data);
-                    objectInterface = 0;
+                    pObjectInterface->ObjectRelease(this, mValue.data);
+                    pObjectInterface = 0;
                 }
-                type = 0;
+                Type = 0;
             }
 
             Value& operator=(const char* text)
             {
                 if (IsManaged()) {
-                    objectInterface->ObjectRelease(this, value.data);
-                    objectInterface = 0;
+                    pObjectInterface->ObjectRelease(this, mValue.data);
+                    pObjectInterface = 0;
                 }
-                value.string = text;
-                type = kString;
+                mValue.string = text;
+                Type = kString;
                 return *this;
             }
 
-            bool IsManaged() const { return (type & kManagedBit) != 0; }
-            bool IsDisplayObject() const { return (type & kTypeMask) == kDisplayObject; }
+            bool IsManaged() const { return (Type & kManagedBit) != 0; }
+            bool IsDisplayObject() const { return (Type & kTypeMask) == kDisplayObject; }
             bool Invoke(const char* name, Value* result, const Value* args, uint64_t numArgs)
             {
-                return objectInterface->Invoke(value.data, result, name, args, numArgs, IsDisplayObject());
+                return pObjectInterface->Invoke(mValue.data, result, name, args, numArgs, IsDisplayObject());
             }
 
-            ObjectInterface* objectInterface;
-            uint32_t type;
+            ObjectInterface* pObjectInterface;
+            uint32_t Type;
             union {
                 double number;
                 const char* string;
                 void* data;
-            } value;
-            uint64_t dataAux;
+            } mValue;
+            uint64_t DataAux;
         };
     }
 }
@@ -1120,30 +1120,30 @@ public:
         void ObjectRelease(Value* value, void* object);
     };
 
-    Value() : objectInterface(nullptr), type(VT_Undefined) {}
+    Value() : pObjectInterface(nullptr), Type(VT_Undefined) {}
 
     void SetBoolean(bool boolean)
     {
         if (IsManagedValue()) {
-            objectInterface->ObjectRelease(this, data.object);
-            objectInterface = nullptr;
+            pObjectInterface->ObjectRelease(this, mValue.object);
+            pObjectInterface = nullptr;
         }
-        type = VT_Boolean;
-        data.boolean = boolean;
+        Type = VT_Boolean;
+        mValue.boolean = boolean;
     }
 
     ~Value()
     {
         if (IsManagedValue()) {
-            objectInterface->ObjectRelease(this, data.object);
-            objectInterface = nullptr;
+            pObjectInterface->ObjectRelease(this, mValue.object);
+            pObjectInterface = nullptr;
         }
-        type = VT_Undefined;
+        Type = VT_Undefined;
     }
 
     bool Invoke(const char* method, Value* result, const Value* args, size_t argCount) const
     {
-        return objectInterface->Invoke(data.object, result, method, args, argCount, IsDisplayObject());
+        return pObjectInterface->Invoke(mValue.object, result, method, args, argCount, IsDisplayObject());
     }
 
     bool IsUndefined() const { return GetType() == VT_Undefined; }
@@ -1156,17 +1156,17 @@ private:
         VTF_TypeMask = 0x8f
     };
 
-    ValueType GetType() const { return static_cast<ValueType>(type & VTF_TypeMask); }
+    ValueType GetType() const { return static_cast<ValueType>(Type & VTF_TypeMask); }
     bool IsDisplayObject() const { return GetType() == VT_DisplayObject; }
-    bool IsManagedValue() const { return (static_cast<unsigned char>(type >> 6) & 1) != 0; }
+    bool IsManagedValue() const { return (static_cast<unsigned char>(Type >> 6) & 1) != 0; }
 
-    ObjectInterface* objectInterface;
-    ValueType type;
+    ObjectInterface* pObjectInterface;
+    ValueType Type;
     union {
         bool boolean;
         void* object;
-    } data;
-    size_t dataAux;
+    } mValue;
+    size_t DataAux;
 };
 }
 }
@@ -1379,7 +1379,7 @@ class MainMenu
 {
 public:
     char cPad00[0x20];
-    Scaleform::GFx::Value menuObj;   // 0x20 (IMenu::menuObj)
+    Scaleform::GFx::Value MenuObj;   // 0x20 (IMenu::menuObj)
 
 private:
     void InvokeSetAllowSkip(bool aSkip, bool aSplash);
@@ -1392,7 +1392,7 @@ void MainMenu::InvokeSetAllowSkip(bool aSkip, bool aSplash)
     Scaleform::GFx::Value args[2];
     args[0] = aSkip;
     args[1] = aSplash;
-    menuObj.Invoke("SetAllowSkip", 0, args, 2);
+    MenuObj.Invoke("SetAllowSkip", 0, args, 2);
 }
 }   // namespace ns_MainMenu_InvokeSetAllowSkip
 
@@ -2073,25 +2073,25 @@ namespace Scaleform
                 void ObjectRelease(Value* value, void* object);   // ObjectRelease
             };
 
-            Value(const char* text) : _objectInterface(0), _type(kString) { _value.string = text; }
+            Value(const char* text) : pObjectInterface(0), Type(kString) { mValue.string = text; }
 
             ~Value()
             {
                 if (IsManagedValue())
                     ReleaseManagedValue();
-                _type = kUndefined;
+                Type = kUndefined;
             }
 
-            int GetType() const { return _type & kTypeMask; }
+            int GetType() const { return Type & kTypeMask; }
             bool IsUndefined() const { return GetType() == kUndefined; }
             bool IsNull() const { return GetType() == kNull; }
             bool IsDisplayObject() const { return GetType() == kDisplayObject; }
-            bool IsManagedValue() const { return (_type & kManagedBit) != 0; }
-            void ReleaseManagedValue() { _objectInterface->ObjectRelease(this, _value.data); }
+            bool IsManagedValue() const { return (Type & kManagedBit) != 0; }
+            void ReleaseManagedValue() { pObjectInterface->ObjectRelease(this, mValue.data); }
 
             bool Invoke(const char* name, Value* result, const Value* args, size_t numArgs)
             {
-                return _objectInterface->Invoke(_value.data, result, name, args, numArgs, IsDisplayObject());
+                return pObjectInterface->Invoke(mValue.data, result, name, args, numArgs, IsDisplayObject());
             }
 
             union ValueUnion
@@ -2100,9 +2100,9 @@ namespace Scaleform
                 void* data;
             };
 
-            ObjectInterface* _objectInterface;
-            int _type;
-            ValueUnion _value;
+            ObjectInterface* pObjectInterface;
+            int Type;
+            ValueUnion mValue;
         };
     }
 }
@@ -2362,7 +2362,7 @@ extern Scaleform::GFx::Value LoginFunctions_LoginObj;
 extern Scaleform::GFx::Value LoginFunctions_ManagerObj;
 
 struct LoginCallbackLambda {
-    int32_t authId;
+    int32_t aiLegalDocIndex;
 
     void operator()(BSPlatform::BNetResult aeResult, void* apFormal) const;
 };
@@ -2373,7 +2373,7 @@ void LoginCallbackLambda::operator()(BSPlatform::BNetResult aeResult, void* apFo
     if (aeResult == BSPlatform::kBNetSuccess) {
         bool allMatched = true;
         for (uint32_t i = 0; i < LoginFunctions_LegalDocsA.size; ++i) {
-            if (authId == LoginFunctions_LegalDocsA[i].id) {
+            if (aiLegalDocIndex == LoginFunctions_LegalDocsA[i].id) {
                 LoginFunctions_DocsAcceptedA[i] = true;
             }
         }

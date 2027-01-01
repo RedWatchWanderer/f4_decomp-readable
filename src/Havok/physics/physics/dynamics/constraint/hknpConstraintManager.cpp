@@ -142,8 +142,8 @@ public:
     struct Iterator
     {
         hknpConstraint* m_constraints;
-        unsigned int m_capacity;
-        hknpConstraintId m_currentId;
+        unsigned int m_numConstraints;
+        hknpConstraintId m_index;
 
         Iterator(const hknpConstraintManager& mgr);
     };
@@ -165,11 +165,11 @@ public:
 hknpConstraintManager::~hknpConstraintManager()
 {
     Iterator it(*this);
-    hknpConstraintId id = it.m_currentId;
+    hknpConstraintId id = it.m_index;
     if (id.isValid())
     {
         hknpConstraint* constraints = it.m_constraints;
-        unsigned int capacity = it.m_capacity;
+        unsigned int capacity = it.m_numConstraints;
         while (id.isValid())
         {
             hknpConstraint_scalar_deleting_dtor(&m_constraintBuffer[id.value()], 0);
@@ -403,11 +403,11 @@ hkBool hknpConstraintManager::relocateConstraintBuffer(hknpConstraint* buffer, u
 
 // @f4 0x141761c10  Havok/physics/physics/dynamics/constraint/hknpConstraintManager.cpp:236
 struct Node {
-    uint32_t unk00;
+    uint32_t m_bodyIdA;
     uint32_t next;
     uint32_t unk08;
     uint32_t unk0c;
-    uint32_t unk10;
+    uint32_t m_id;
     uint32_t unk14;
     uint32_t unk18;
     uint32_t unk1c;
@@ -422,32 +422,32 @@ struct Node {
 struct List {
     uint32_t unk00;
     uint32_t unk04;
-    Node* nodes;
-    uint32_t unk10;
+    Node* m_constraintBuffer;
+    uint32_t m_capacity;
     uint32_t unk14;
-    uint32_t head;
-    uint32_t unk1c;
-    uint32_t unk20;
-    uint32_t count;
+    uint32_t m_firstDestroyedConstraintId;
+    uint32_t m_firstFreeConstraintId;
+    uint32_t m_numAllocatedConstraints;
+    uint32_t m_numDestroyedConstraints;
 };
 
 uint32_t hknpConstraintManager_freeDestroyedConstraintIds(List* list)
 {
-    uint32_t result = list->count;
-    uint32_t head = list->head;
+    uint32_t result = list->m_numDestroyedConstraints;
+    uint32_t head = list->m_firstDestroyedConstraintId;
 
     if (head != 0x7FFFFFFF) {
-        Node* nodes = list->nodes;
+        Node* nodes = list->m_constraintBuffer;
         Node* node = &nodes[head];
         uint32_t next = node->next;
         while (next != 0x7FFFFFFF) {
             node = &nodes[next];
             next = node->next;
         }
-        node->next = list->unk1c;
-        (&list->unk1c)[0] = list->head;
-        list->head = 0x7FFFFFFF;
-        list->count = 0;
+        node->next = list->m_firstFreeConstraintId;
+        (&list->m_firstFreeConstraintId)[0] = list->m_firstDestroyedConstraintId;
+        list->m_firstDestroyedConstraintId = 0x7FFFFFFF;
+        list->m_numDestroyedConstraints = 0;
     }
 
     return result;

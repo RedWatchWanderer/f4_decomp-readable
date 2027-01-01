@@ -223,7 +223,7 @@ class Actor : public TESObjectREFR, public MagicTarget, public ActorState {};
 class MovementAgent {
 public:
     virtual ~MovementAgent();
-    unsigned int uiUnknown08;       // meaning unknown
+    unsigned int uiRefCount;       // meaning unknown
     IMovementState* pMovementState; // inferred from the default movement state
 };
 
@@ -478,7 +478,7 @@ void MovementPlannerAgentWarp::ResetStateToIdle()
 // @f4 0x142aaf970  game/ai/movement/MovementPlannerAgentWarp.cpp:48
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     BSFixedString(const char* str);
 };
 
@@ -504,7 +504,7 @@ void BSTScatterTableBase_Rehash_MovementAgent(BSTScatterTable* table);
 
 static inline uint32_t HashFixedString(const BSFixedString& str) {
     uint32_t crc;
-    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.data), 0);
+    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.pData), 0);
     return crc;
 }
 

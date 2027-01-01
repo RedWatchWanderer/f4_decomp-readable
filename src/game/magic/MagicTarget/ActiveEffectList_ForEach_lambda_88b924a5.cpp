@@ -22,11 +22,11 @@ public:BSTArrayConstIterator<T> begin()const{if(size==0)return BSTArrayConstIter
 };
 // Reasoned name and captures for MagicTarget.cpp's lambda_88b924a527baae1bef60a24c38e8a3c8.
 struct StopAtMatchingSpell {
- MagicItem* const& spell;BSContainer::ForEachResult& result;
+ MagicItem* const& paddictionItem;BSContainer::ForEachResult& eresult;
  BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect>& entry)const {
   ActiveEffect* effect=entry.get();
-  if(effect&&effect->pSpell==spell)result=BSContainer::Stop;
-  return result;
+  if(effect&&effect->pSpell==paddictionItem)eresult=BSContainer::Stop;
+  return eresult;
  }
 };
 class ActiveEffectList {

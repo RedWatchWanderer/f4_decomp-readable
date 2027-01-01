@@ -19,7 +19,7 @@ public:
     unsigned char m_flags, m_type;
   };
   struct Tracks {
-    int m_sizeBytes, m_numTracks;
+    int m_masterHeader_m_numBytes, m_numTracks;
     int reserved[2];
     TrackHeader m_trackHeaders[1];
   };

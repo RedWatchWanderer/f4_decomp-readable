@@ -303,7 +303,7 @@ struct BSVirtualPathingNode {
     MovementMessage* spActionAtNode;
 };
 struct BSPathingSolution {
-    unsigned refCount;
+    unsigned uiRefCount;
     struct {
         unsigned capacity;
         union {
@@ -318,9 +318,9 @@ struct BSPathingSolution {
 };
 struct CombatNavmeshSearch {
     virtual ~CombatNavmeshSearch();
-    long refCount;
+    long uiRefCount;
     void DecRef() {
-        if (_InterlockedDecrement(&refCount) == 0)
+        if (_InterlockedDecrement(&uiRefCount) == 0)
             delete this;
     }
 };
@@ -335,7 +335,7 @@ struct CombatPathingRequest {
         void *precedingMethods[12];
         void (*FinishSearch)(CombatPathingRequest *, CombatNavmeshSearch *);
     } *methods;
-    unsigned refCount;
+    unsigned uiRefCount;
     struct {
         BSPathingLocation location;
         float radius;
@@ -443,8 +443,8 @@ struct NiPoint3 {
     }
 };
 struct PathTriangle {
-    const void *navigation;
-    unsigned short triangle;
+    const void *pNavMesh;
+    unsigned short usTriangle;
 };
 struct CombatNavmeshSearchNode {
     PathTriangle surface;
@@ -452,7 +452,7 @@ struct CombatNavmeshSearchNode {
     unsigned char traversalData[12];
 
     bool operator==(const CombatNavmeshSearchNode &other) const {
-        return surface.navigation == other.surface.navigation && surface.triangle == other.surface.triangle &&
+        return surface.pNavMesh == other.surface.pNavMesh && surface.usTriangle == other.surface.usTriangle &&
                Location == other.Location;
     }
 };

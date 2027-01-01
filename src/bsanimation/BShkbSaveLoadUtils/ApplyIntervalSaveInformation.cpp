@@ -64,21 +64,21 @@ public:
 namespace BShkbUtils {
     // src: reasoned (24 bytes: two names and three flags)
     struct SavedIntervalTransitionInfo {
-        BSFixedString kStateName;
-        BSFixedString kEventName;
-        bool bWildcard;
-        bool bUseTriggerInterval;
-        bool bUseInitiateInterval;
+        BSFixedString ToStateName;
+        BSFixedString EventName;
+        bool bWildcardTransition;
+        bool bInsideInitiateInterval;
+        bool bInsideTriggerInterval;
     };
 }
 
 // src: reasoned (BSScrapArray<BShkbUtils::SavedIntervalTransitionInfo>: scrap heap, buffer, capacity, size)
 struct SavedIntervalArray {
-    void* heap;
-    BShkbUtils::SavedIntervalTransitionInfo* data;
-    unsigned int capacity;
+    void* pScrapHeap;
+    BShkbUtils::SavedIntervalTransitionInfo* pBuffer;
+    unsigned int uiAllocSize;
     unsigned int pad14;
-    unsigned int size;      // 0x18 (BSTArrayBase after the 24-byte allocator)
+    unsigned int iSize;      // 0x18 (BSTArrayBase after the 24-byte allocator)
 };
 
 void ApplyIntervalSaveInformation(const hkbBehaviorGraph& arLocalBehavior, hkbStateMachine& arStateMachine,
@@ -96,14 +96,14 @@ void ApplyIntervalSaveInformation(const hkbBehaviorGraph& arLocalBehavior, hkbSt
     const hkArray<hkbTransitionInfo>* pWildcardTransitions = !arStateMachine.m_wildcardTransitions ? 0 : &arStateMachine.m_wildcardTransitions->m_transitions;
     hkArray<unsigned char>* pWildcardFlags = &arStateMachine.m_wildcardTransitionFlags;
 
-    unsigned int uiEnd = arIntervalDataA.size;
+    unsigned int uiEnd = arIntervalDataA.iSize;
     if ((unsigned int)(usStartIndex + usNumDataToUse) < uiEnd)
         uiEnd = usStartIndex + usNumDataToUse;
 
     for (unsigned int i = usStartIndex; i < uiEnd; ++i) {
-        const BShkbUtils::SavedIntervalTransitionInfo& rData = arIntervalDataA.data[i];
-        const hkArray<hkbTransitionInfo>* pTransitions = rData.bWildcard ? pWildcardTransitions : pStateTransitions;
-        hkArray<unsigned char>* pFlags = rData.bWildcard ? pWildcardFlags : pStateFlags;
+        const BShkbUtils::SavedIntervalTransitionInfo& rData = arIntervalDataA.pBuffer[i];
+        const hkArray<hkbTransitionInfo>* pTransitions = rData.bWildcardTransition ? pWildcardTransitions : pStateTransitions;
+        hkArray<unsigned char>* pFlags = rData.bWildcardTransition ? pWildcardFlags : pStateFlags;
 
         bool bFound = false;
         for (int j = 0; !bFound && pTransitions && j < pTransitions->getSize(); ++j) {
@@ -112,10 +112,10 @@ void ApplyIntervalSaveInformation(const hkbBehaviorGraph& arLocalBehavior, hkbSt
                 int iToStateIndex = arStateMachine.getStateIndex(rTransition.m_toStateId);
                 if (iToStateIndex >= 0 && iToStateIndex < arStateMachine.m_states.getSize() &&
                     rTransition.m_eventId >= 0 && rTransition.m_eventId <= pStringData->m_eventNames.getSize()) {
-                    if (rData.kStateName == (const char*)(arStateMachine.m_states[iToStateIndex]->m_name & ~1ULL)) {
-                        if (rData.kEventName == (const char*)(pStringData->m_eventNames[rTransition.m_eventId] & ~1ULL)) {
-                            (*pFlags)[j] = rData.bUseTriggerInterval ? ((*pFlags)[j] | 2) : ((*pFlags)[j] & ~2);
-                            (*pFlags)[j] = rData.bUseInitiateInterval ? ((*pFlags)[j] | 1) : ((*pFlags)[j] & ~1);
+                    if (rData.ToStateName == (const char*)(arStateMachine.m_states[iToStateIndex]->m_name & ~1ULL)) {
+                        if (rData.EventName == (const char*)(pStringData->m_eventNames[rTransition.m_eventId] & ~1ULL)) {
+                            (*pFlags)[j] = rData.bInsideInitiateInterval ? ((*pFlags)[j] | 2) : ((*pFlags)[j] & ~2);
+                            (*pFlags)[j] = rData.bInsideTriggerInterval ? ((*pFlags)[j] | 1) : ((*pFlags)[j] & ~1);
                             bFound = true;
                         }
                     }

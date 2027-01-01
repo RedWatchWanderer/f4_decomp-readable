@@ -241,7 +241,7 @@ void* BSSegmentedTriShape_scalar_deleting_dtor(BSSegmentedTriShape* apArg1, int 
 struct RefObject {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 // An object holding a counted pointer at +0x120.  src: reasoned name
@@ -258,9 +258,9 @@ void Holder::NiGeometry_AttachProperty(RefObject* apProp)
     RefObject* old = object;
     if (old != apProp) {
         if (apProp)
-            _InterlockedIncrement(&apProp->refCount);
+            _InterlockedIncrement(&apProp->m_uiRefCount);
         object = apProp;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
+        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
             old->DeleteThis();
     }
 }

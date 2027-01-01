@@ -17,7 +17,7 @@ struct hknpSpaceSplitter {
 
 struct SplitterTarget_777260 {
     hkUint64 m_pad;
-    hkArray<hknpSpaceSplitter::Link> m_links;
+    hkArray<hknpSpaceSplitter::Link> m_linksSortedForMultithreadedSolving;
 
     void init(int n);
 };
@@ -31,8 +31,8 @@ void SplitterTarget_777260::init(int n) {
             sortedTasks.pushBack(l);
         }
     }
-    m_links.setSize(sortedTasks.getSize());
-    hknpSpaceSplitter::scheduleLinks(n, numLinks, sortedTasks.begin(), m_links.begin());
+    m_linksSortedForMultithreadedSolving.setSize(sortedTasks.getSize());
+    hknpSpaceSplitter::scheduleLinks(n, numLinks, sortedTasks.begin(), m_linksSortedForMultithreadedSolving.begin());
 }
 }   // namespace ns_hknpSpaceSplitter_initSortedLinks
 
@@ -41,13 +41,13 @@ namespace ns_hknpSpaceSplitter_scheduleLinks {
 extern void hkBitFieldBase_setSizeAndFill(void *self, int startBit, int numNewBits,
                           int fillValue);
 struct OccupiedCells {
-  hkArray<unsigned> words;
-  int numBits;
-  OccupiedCells(int n) : numBits(0) { hkBitFieldBase_setSizeAndFill(this, 0, n, 0); }
+  hkArray<unsigned> m_storage_m_words;
+  int m_storage_m_numBits;
+  OccupiedCells(int n) : m_storage_m_numBits(0) { hkBitFieldBase_setSizeAndFill(this, 0, n, 0); }
   int get(int index) const {
-    return (words[hkLong(index) >> 5] >> (index & 31)) & 1;
+    return (m_storage_m_words[hkLong(index) >> 5] >> (index & 31)) & 1;
   }
-  void set(int index) { words[hkLong(index) >> 5] |= 1u << (index & 31); }
+  void set(int index) { m_storage_m_words[hkLong(index) >> 5] |= 1u << (index & 31); }
 };
 class hknpSpaceSplitter {
 public:

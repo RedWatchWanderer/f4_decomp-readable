@@ -50,10 +50,10 @@ namespace ns_BSFaceGenModelMap_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -63,10 +63,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BSFaceGenModelMap_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -76,8 +76,8 @@ bool BSFaceGenModelMap_lambda_4b841932_operator_call(void* unused, Record** aHan
 namespace ns_BSFaceGenModelMap_ctor {
 
 class BSReadWriteLock {
-    uint32_t writerThread;
-    volatile uint32_t lockState;
+    uint32_t uiWriterThread;
+    volatile uint32_t uiLock;
 
 public:
     BSReadWriteLock();
@@ -184,14 +184,14 @@ struct BSFaceGenModelMap
 {
     char pad00[8];
     Table table;  // 0x08
-    BSReadWriteLock lock;   // 0x30
+    BSReadWriteLock Lock;   // 0x30
 
     bool BSFaceGenModelMap_Remove(const uint64_t* key);
 };
 
 bool BSFaceGenModelMap::BSFaceGenModelMap_Remove(const uint64_t* arKey)
 {
-    BSAutoWriteLock guard(&lock);
+    BSAutoWriteLock guard(&Lock);
     Table* t = &table;
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(hash, *arKey, 0);
@@ -218,10 +218,10 @@ namespace ns_BSFaceGenModelMap_lambda_49cf2494_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_TRI;
@@ -231,10 +231,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(DispatchSink* sink, Recor
 bool BSFaceGenModelMap_lambda_49cf2494_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_TRI;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -267,67 +267,67 @@ struct NiRefObject
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct RefPtr
+struct NiPointer_BSFaceGenModelMap_Entry
 {
-    NiRefObject* object;
+    NiRefObject* m_pObject;
 
-    RefPtr& operator=(NiRefObject* rhs)
+    NiPointer_BSFaceGenModelMap_Entry& operator=(NiRefObject* rhs)
     {
-        NiRefObject* old = object;
+        NiRefObject* old = m_pObject;
         if (old != rhs)
         {
             if (rhs)
-                _InterlockedIncrement(&rhs->refCount);
-            object = rhs;
-            if (old && _InterlockedDecrement(&old->refCount) == 0)
+                _InterlockedIncrement(&rhs->m_uiRefCount);
+            m_pObject = rhs;
+            if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
                 old->DeleteThis();
         }
         return *this;
     }
 };
 
-struct HashEntry
+struct BSTScatterTableEntry
 {
-    unsigned __int64 key;
-    NiRefObject* value;
-    HashEntry* next;
+    unsigned __int64 Key;
+    NiRefObject* Value;
+    BSTScatterTableEntry* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     unsigned int pad0;
-    unsigned int capacity;
+    unsigned int uiSize;
     unsigned __int64 free;
-    HashEntry* eol;
+    BSTScatterTableEntry* pTerminator;
 
-    bool Get(HashEntry* entries, unsigned int hash, const BSFixedString* key, RefPtr& out);
+    bool Get(BSTScatterTableEntry* entries, unsigned int hash, const BSFixedString* key, NiPointer_BSFaceGenModelMap_Entry& out);
 };
 
-bool HashTable::Get(HashEntry* apTable, unsigned int auiHashValue, const BSFixedString* aKey, RefPtr& aValue)
+bool BSTScatterTableKernel::Get(BSTScatterTableEntry* apTable, unsigned int auiHashValue, const BSFixedString* aKey, NiPointer_BSFaceGenModelMap_Entry& aValue)
 {
-    HashEntry* found = 0;
+    BSTScatterTableEntry* found = 0;
     if (apTable)
     {
-        HashEntry* entry = &apTable[auiHashValue & (capacity - 1)];
-        if (entry && entry->next)
+        BSTScatterTableEntry* entry = &apTable[auiHashValue & (uiSize - 1)];
+        if (entry && entry->pNext)
         {
             do
             {
-                if (entry->key == reinterpret_cast<unsigned __int64>(aKey->pData))
+                if (entry->Key == reinterpret_cast<unsigned __int64>(aKey->pData))
                 {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != eol);
+                entry = entry->pNext;
+            } while (entry && entry != pTerminator);
         }
     }
     bool result = found != 0;
     if (result)
-        aValue = found->value;
+        aValue = found->Value;
     return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap
@@ -345,50 +345,50 @@ struct BSFixedString {
 struct NiRefObject {
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
-struct NiPtr {
-    NiRefObject* ptr;
+struct NiPointer_BSFaceGenModelMap_Entry {
+    NiRefObject* m_pObject;
 
-    __forceinline NiPtr& operator=(const NiPtr& other) {
-        NiRefObject* old = ptr;
-        NiRefObject* p = other.ptr;
+    __forceinline NiPointer_BSFaceGenModelMap_Entry& operator=(const NiPointer_BSFaceGenModelMap_Entry& other) {
+        NiRefObject* old = m_pObject;
+        NiRefObject* p = other.m_pObject;
         if (old != p) {
             if (p) {
-                _InterlockedIncrement(&p->refCount);
+                _InterlockedIncrement(&p->m_uiRefCount);
             }
-            ptr = p;
-            if (old && _InterlockedDecrement(&old->refCount) == 0) {
+            m_pObject = p;
+            if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0) {
                 old->DeleteThis();
             }
         }
         return *this;
     }
 
-    __forceinline NiPtr(const NiPtr& other) : ptr(other.ptr) {
-        NiRefObject* p = other.ptr;
+    __forceinline NiPointer_BSFaceGenModelMap_Entry(const NiPointer_BSFaceGenModelMap_Entry& other) : m_pObject(other.m_pObject) {
+        NiRefObject* p = other.m_pObject;
         if (p) {
-            _InterlockedIncrement(&p->refCount);
+            _InterlockedIncrement(&p->m_uiRefCount);
         }
-        ptr = p;
+        m_pObject = p;
     }
 };
 
-struct ScatterEntry;
-extern "C" void BSTScatterTableKernel_ConstructEntry_BSFaceGenModelMap(ScatterEntry* dst, ScatterEntry* next, const BSFixedString* key, const NiPtr* value);
+struct BSTScatterTableEntry;
+extern "C" void BSTScatterTableKernel_ConstructEntry_BSFaceGenModelMap(BSTScatterTableEntry* dst, BSTScatterTableEntry* next, const BSFixedString* key, const NiPointer_BSFaceGenModelMap_Entry* value);
 
-struct ScatterEntry {
-    BSFixedString key;
-    NiPtr value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry {
+    BSFixedString Key;
+    NiPointer_BSFaceGenModelMap_Entry Value;
+    BSTScatterTableEntry* pNext;
 
-    __forceinline ScatterEntry(ScatterEntry* nextEntry, const BSFixedString& newKey, const NiPtr& newValue)
-        : key(newKey), value(newValue), next(nextEntry) {}
+    __forceinline BSTScatterTableEntry(BSTScatterTableEntry* nextEntry, const BSFixedString& newKey, const NiPointer_BSFaceGenModelMap_Entry& newValue)
+        : Key(newKey), Value(newValue), pNext(nextEntry) {}
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSFaceGenModelMap(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSFaceGenModelMap(ScatterTable* table, BSTScatterTableEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, void* key, uint32_t seed);
 
 struct ScatterTable {
@@ -396,44 +396,44 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const BSFixedString* key, const NiPtr* value);
+    BSTScatterTableEntry* sentinel;
+    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const BSFixedString* key, const NiPointer_BSFaceGenModelMap_Entry* value);
 };
 
 // src: PC_PDB_2019 0x140680ec0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const BSFixedString* aKey, const NiPtr* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSFixedString* aKey, const NiPointer_BSFaceGenModelMap_Entry* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(sentinel, *aKey, *aValue);
+        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
+            new (entry) BSTScatterTableEntry(sentinel, *aKey, *aValue);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry* cur = entry;
             do {
-                if (cur->key.pData == aKey->pData) {
-                    cur->value = *aValue;
+                if (cur->Key.pData == aKey->pData) {
+                    cur->Value = *aValue;
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFaceGenModelMap(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFaceGenModelMap(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.pData, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key.pData, 0);
+                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_BSFaceGenModelMap(freeEntry, entry->next, aKey, aValue);
-                        entry->next = freeEntry;
+                        BSTScatterTableKernel_ConstructEntry_BSFaceGenModelMap(freeEntry, entry->pNext, aKey, aValue);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
+                        home->pNext = freeEntry;
                         BSTScatterTableKernel_ConstructEntry_BSFaceGenModelMap(entry, sentinel, aKey, aValue);
                     }
                     result = true;
@@ -448,14 +448,14 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const BSF
 // @f4 0x140681070  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap {
 // Header of a scatter (open hash) table: only the slot array pointer is used here.
-struct ScatterTableHeader20 {
+struct BSTScatterTableBase {
     uint8_t pad00[0x20];  // 00
-    void* entries;      // 20  slot array
+    void* pTable;      // 20  slot array
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);  // hashes a 64-bit key
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap(ScatterTableHeader20* table, void* entries, uint32_t hash, const uint64_t* key, void* arg1, void* arg2);  // tries to insert
-void BSTScatterTableBase_Rehash_BSFaceGenModelMap(ScatterTableHeader20* table);  // grows the table
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap(BSTScatterTableBase* table, void* entries, uint32_t hash, const uint64_t* key, void* arg1, void* arg2);  // tries to insert
+void BSTScatterTableBase_Rehash_BSFaceGenModelMap(BSTScatterTableBase* table);  // grows the table
 
 // The table's hash of a key.
 inline uint32_t HashKey(uint64_t key)
@@ -466,10 +466,10 @@ inline uint32_t HashKey(uint64_t key)
 }
 
 // src: reasoned name (real name unknown). Hashes the key, then inserts it, growing the table until the insert finds room.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap(ScatterTableHeader20* table, const uint64_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap(BSTScatterTableBase* table, const uint64_t* aKey, void* aValue, void* arPreviousValue)
 {
     const uint32_t hash = HashKey(*aKey);
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap(table, table->entries, hash, aKey, aValue, arPreviousValue)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap(table, table->pTable, hash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_BSFaceGenModelMap(table);
     }
 }
@@ -491,34 +491,34 @@ struct BSFixedString
 
 
 // Counted pointer: copying takes a reference.
-struct RefPointer
+struct NiPointer_BSFaceGenModelMap_Entry
 {
-    RefObject* object;
+    RefObject* m_pObject;
 
-    RefPointer(const RefPointer& other) : object(other.object) { Attach(other.object); }
+    NiPointer_BSFaceGenModelMap_Entry(const NiPointer_BSFaceGenModelMap_Entry& other) : m_pObject(other.m_pObject) { Attach(other.m_pObject); }
 
     // Takes a reference on the new object and points at it.
     void Attach(RefObject* newObject)
     {
         if (newObject)
             _InterlockedIncrement(&newObject->refCount);
-        object = newObject;
+        m_pObject = newObject;
     }
 };
 
 // A name paired with a counted object.
 struct NamedReference
 {
-    BSFixedString name;
-    RefPointer object;  // 0x08
+    BSFixedString Key;
+    NiPointer_BSFaceGenModelMap_Entry Value;  // 0x08
 
-    NamedReference(const char* text, const RefPointer& source) : name(text), object(source) {}
+    NamedReference(const char* text, const NiPointer_BSFaceGenModelMap_Entry& source) : Key(text), Value(source) {}
 
-    NamedReference* BSTScatterTableDefaultKVStorage_ctor_BSFaceGenModelMap(const char* text, const RefPointer& source);
+    NamedReference* BSTScatterTableDefaultKVStorage_ctor_BSFaceGenModelMap(const char* text, const NiPointer_BSFaceGenModelMap_Entry& source);
 };
 
 // Constructor: interns the name and takes a reference on the object.
-NamedReference* NamedReference::BSTScatterTableDefaultKVStorage_ctor_BSFaceGenModelMap(const char* aKey, const RefPointer& aValue)
+NamedReference* NamedReference::BSTScatterTableDefaultKVStorage_ctor_BSFaceGenModelMap(const char* aKey, const NiPointer_BSFaceGenModelMap_Entry& aValue)
 {
     this->NamedReference::NamedReference(aKey, aValue);
     return this;
@@ -560,14 +560,14 @@ struct Object2
     void* m10;
 };
 
-struct Object
+struct BSTScatterTableBase
 {
     uint8_t pad0[0x4];
-    int m4;
+    int uiSize;
     uint8_t pad8[0x4];
-    int mc;
+    int uiLastFree;
     uint8_t pad10[0x10];
-    void* m20;
+    void* pTable;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -577,13 +577,13 @@ void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*);
 
-void BSTScatterTableBase_dtor_BSFaceGenModelMap(Object* apArg1)
+void BSTScatterTableBase_dtor_BSFaceGenModelMap(BSTScatterTableBase* apArg1)
 {
-    Object2* pTable = (Object2*)apArg1->m20;
+    Object2* pTable = (Object2*)apArg1->pTable;
     void* zero = nullptr;
     if (pTable != nullptr)
     {
-        uint32_t count = (uint32_t)apArg1->m4;
+        uint32_t count = (uint32_t)apArg1->uiSize;
         if (count != 0)
         {
             do
@@ -607,19 +607,19 @@ void BSTScatterTableBase_dtor_BSFaceGenModelMap(Object* apArg1)
                 pTable = (Object2*)((uint8_t*)pTable + 0x18);
             } while (count != 0);
         }
-        Object2* block = (Object2*)apArg1->m20;
+        Object2* block = (Object2*)apArg1->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, 0);
         *(void**)((uint8_t*)apArg1 + 4) = zero;
-        apArg1->m20 = zero;
-        apArg1->mc = 0;
+        apArg1->pTable = zero;
+        apArg1->uiLastFree = 0;
         return;
     }
     *(void**)((uint8_t*)apArg1 + 4) = zero;
-    apArg1->mc = 0;
+    apArg1->uiLastFree = 0;
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSFaceGenModelMap
 
@@ -629,21 +629,21 @@ struct Entry
 {
     virtual ~Entry();
     virtual void DeleteThis();
-    volatile long referenceCount;
+    volatile long m_uiRefCount;
 };
 
-struct Object
+struct BSTScatterTableDefaultKVStorage
 {
-    void* dispatch;
-    Entry* retained;
+    void* Key;
+    Entry* Value;
 };
 
-void BSFixedString_dtor(Object* object);
+void BSFixedString_dtor(BSTScatterTableDefaultKVStorage* object);
 
-void BSTScatterTableDefaultKVStorage_dtor_BSFaceGenModelMap(Object* object)
+void BSTScatterTableDefaultKVStorage_dtor_BSFaceGenModelMap(BSTScatterTableDefaultKVStorage* object)
 {
-    Entry* retained = object->retained;
-    if (retained && !_InterlockedDecrement(&retained->referenceCount))
+    Entry* retained = object->Value;
+    if (retained && !_InterlockedDecrement(&retained->m_uiRefCount))
         retained->DeleteThis();
     BSFixedString_dtor(object);
 }
@@ -741,14 +741,14 @@ public:
 
 	long DecRefCount()
 	{
-		long count = _InterlockedDecrement(&m_refCount);
+		long count = _InterlockedDecrement(&m_uiRefCount);
 		if (count == 0) {
 			DeleteThis();
 		}
 		return count;
 	}
 
-	volatile long m_refCount;  // 08
+	volatile long m_uiRefCount;  // 08
 };
 
 template <class T>
@@ -757,12 +757,12 @@ class NiPointer
 public:
 	void Release()
 	{
-		if (m_object) {
-			m_object->DecRefCount();
+		if (m_pObject) {
+			m_pObject->DecRefCount();
 		}
 	}
 
-	T* m_object;
+	T* m_pObject;
 };
 // The base part (one pointer-sized field); BSFixedString_operator_assign copies it from another.
 struct CopiedBase814d0
@@ -774,29 +774,29 @@ struct CopiedBase814d0
 
 // A record over that base: a reference-counted pointer at +8 and a pointer-sized value at +0x10. BSTScatterTableEntry_operator_assign_BSFaceGenModelMap is its
 // copy assignment: the base part, the pointer as a counted assignment written out, then the value; returns *this.
-struct PointerRecord814d0 : CopiedBase814d0
+struct BSTScatterTableEntry : CopiedBase814d0
 {
-	NiPointer<NiRefObject> m_object;  // 08
-	void*                  m_value;   // 10
+	NiPointer<NiRefObject> Value;  // 08
+	void*                  pNext;   // 10
 
-	PointerRecord814d0& BSTScatterTableEntry_operator_assign_BSFaceGenModelMap(const PointerRecord814d0& a_source);
+	BSTScatterTableEntry& BSTScatterTableEntry_operator_assign_BSFaceGenModelMap(const BSTScatterTableEntry& a_source);
 };
 
-PointerRecord814d0& PointerRecord814d0::BSTScatterTableEntry_operator_assign_BSFaceGenModelMap(const PointerRecord814d0& aRhs)
+BSTScatterTableEntry& BSTScatterTableEntry::BSTScatterTableEntry_operator_assign_BSFaceGenModelMap(const BSTScatterTableEntry& aRhs)
 {
 	CopiedBase814d0::BSFixedString_operator_assign(aRhs);
-	NiRefObject* old = m_object.m_object;
-	NiRefObject* object = aRhs.m_object.m_object;
+	NiRefObject* old = Value.m_pObject;
+	NiRefObject* object = aRhs.Value.m_pObject;
 	if (old != object) {
 		if (object) {
-			_InterlockedIncrement(&object->m_refCount);
+			_InterlockedIncrement(&object->m_uiRefCount);
 		}
-		m_object.m_object = object;
+		Value.m_pObject = object;
 		if (old) {
 			old->DecRefCount();
 		}
 	}
-	m_value = aRhs.m_value;
+	pNext = aRhs.pNext;
 	return *this;
 }
 }   // namespace ns_BSTScatterTableEntry_operator_assign_BSFaceGenModelMap
@@ -839,21 +839,21 @@ OwnedRef** NiPointer_BSFaceGenModelMap_Entry_operator_assign(OwnedRef** destinat
 
 // @f4 0x140681610
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFaceGenModelMap {
-struct Object;
+struct BSTScatterTableEntry;
 struct NiRefObject;
 
-struct Object
+struct BSTScatterTableEntry
 {
     uint8_t pad0[0x8];
-    NiRefObject* m8; // +0x8
-    void* m10; // +0x10
+    NiRefObject* Value; // +0x8
+    void* pNext; // +0x10
 };
 
 struct NiRefObject
 {
     virtual void vf0();
     virtual void* vf1(int);
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -863,13 +863,13 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BSFaceGenModelMap(Object* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSFaceGenModelMap(BSTScatterTableEntry* apArg1, int apArg2)
 {
-    apArg1->m10 = 0;
-    if (apArg1->m8 != 0)
+    apArg1->pNext = 0;
+    if (apArg1->Value != 0)
     {
-        NiRefObject* value = apArg1->m8;
-        if (_InterlockedDecrement((long*)&apArg1->m8->m8) == 0)
+        NiRefObject* value = apArg1->Value;
+        if (_InterlockedDecrement((long*)&apArg1->Value->m_uiRefCount) == 0)
         {
             value->vf1(apArg2);
         }
@@ -965,13 +965,13 @@ extern "C" void BSFixedString_ctor_2(void* dst, void* src);
 
 struct Entry {
     uint64_t unk00;
-    volatile long refcount;
+    volatile long m_uiRefCount;
 };
 
-struct Obj {
-    uint64_t unk00;
-    Entry* ref;
-    void* unk10;
+struct BSTScatterTableEntry {
+    uint64_t Key;
+    Entry* Value;
+    void* pNext;
 };
 
 static __forceinline void SetRef(Entry** dst, Entry** src) {
@@ -979,18 +979,18 @@ static __forceinline void SetRef(Entry** dst, Entry** src) {
     *dst = r;
     r = *src;
     if (r) {
-        _InterlockedIncrement(&r->refcount);
+        _InterlockedIncrement(&r->m_uiRefCount);
     }
     *dst = r;
 }
 
-void BSTScatterTableKernel_ConstructEntry_BSFaceGenModelMap(Obj* apEntry, void* apNext, void* aKey, Entry** aValue) {
+void BSTScatterTableKernel_ConstructEntry_BSFaceGenModelMap(BSTScatterTableEntry* apEntry, void* apNext, void* aKey, Entry** aValue) {
     if (!apEntry) {
         return;
     }
     BSFixedString_ctor_2(apEntry, aKey);
-    SetRef(&apEntry->ref, aValue);
-    apEntry->unk10 = apNext;
+    SetRef(&apEntry->Value, aValue);
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFaceGenModelMap
 
@@ -1015,17 +1015,17 @@ void BSTScatterTableHeapAllocator_Deallocate_BSFaceGenModelMap(void*, void* apBl
 namespace ns_BSTScatterTableKernel_DestructEntry_BSFaceGenModelMap {
 extern "C" void BSFixedString_dtor(void* self);
 
-struct BSTScatterTableEntry_dtor_BSFaceGenModelMap_Struct
+struct BSTScatterTableEntry
 {
-    uint64_t unk00;
-    void* unk08;
-    uint64_t unk10;
+    uint64_t Key;
+    void* Value;
+    uint64_t pNext;
 };
 
-extern "C" void BSTScatterTableKernel_DestructEntry_BSFaceGenModelMap(BSTScatterTableEntry_dtor_BSFaceGenModelMap_Struct* apEntry)
+extern "C" void BSTScatterTableKernel_DestructEntry_BSFaceGenModelMap(BSTScatterTableEntry* apEntry)
 {
-    apEntry->unk10 = 0;
-    void* p = apEntry->unk08;
+    apEntry->pNext = 0;
+    void* p = apEntry->Value;
     if (p != nullptr) {
         long* refcount = reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(p) + 8);
         if (_InterlockedDecrement(refcount) == 0) {
@@ -1044,9 +1044,9 @@ struct FaceGenResource;
 
 struct FaceGenCacheEntry
 {
-    const FaceGenKey* key;
-    FaceGenResource* resource;
-    FaceGenCacheEntry* next;
+    const FaceGenKey* Key;
+    FaceGenResource* Value;
+    FaceGenCacheEntry* pNext;
 };
 
 struct FaceGenCacheTable
@@ -1088,41 +1088,41 @@ bool BSTHashMapBase_GetAt_BSFaceGenModelMap(FaceGenCache* cache, const FaceGenKe
 // @f4 0x140681990  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap_2 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
-struct ScatterEntry24 {
-    uint64_t key;          // 00
-    uint64_t value;        // 08
-    ScatterEntry24* next;  // 10  NULL = free slot; the table's sentinel ends a chain
+struct BSTScatterTableEntry {
+    uint64_t Key;          // 00
+    uint64_t Value;        // 08
+    BSTScatterTableEntry* pNext;  // 10  NULL = free slot; the table's sentinel ends a chain
 };
 
 // Header of the table (only the members these functions touch).
-struct ScatterTable24 {
+struct BSTScatterTableKernel {
     uint32_t pad00;            // 00
-    uint32_t capacity;         // 04  power of two
-    uint32_t freeCount;        // 08
-    uint32_t freeIndex;        // 0C  where the search for a free slot resumes
-    ScatterEntry24* sentinel;  // 10  end-of-chain marker
+    uint32_t uiSize;         // 04  power of two
+    uint32_t uiFree;        // 08
+    uint32_t uiLastFree;        // 0C  where the search for a free slot resumes
+    BSTScatterTableEntry* pTerminator;  // 10  end-of-chain marker
 };
 
 // The slot a hash maps to.
-inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entries, uint32_t hash)
+inline BSTScatterTableEntry* SlotFor(const BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t hash)
 {
-    return &entries[hash & (table->capacity - 1)];
+    return &entries[hash & (table->uiSize - 1)];
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap_2(ScatterTable24* table, ScatterEntry24* apTable, uint32_t aHashValue, const BSFixedString* aKey)
+BSTScatterTableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap_2(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t aHashValue, const BSFixedString* aKey)
 {
-    ScatterEntry24* result = NULL;
+    BSTScatterTableEntry* result = NULL;
     if (apTable) {
-        ScatterEntry24* entry = SlotFor(table, apTable, aHashValue);
-        if (entry && entry->next) {
+        BSTScatterTableEntry* entry = SlotFor(table, apTable, aHashValue);
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
+                if (entry->Key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     result = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != table->sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != table->pTerminator);
         }
     }
     return result;
@@ -1133,56 +1133,56 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_
 namespace ns_BSTScatterTableBase_GetAtImpl_BSFaceGenModelMap {
 // BSTScatterTableBase_GetAtImpl_BSFaceGenModelMap: hash a 64-bit key, then look its owner up in a table.
 // Callees: BSCRC32_GenerateCRC_uint64 (hash), BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap (table lookup).
-struct TargetObj {
+struct BSTScatterTableBase {
     char pad[0x20];
-    void* table;
+    void* pTable;
 };
 
 extern "C" {
 uint32_t BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap(TargetObj* obj, void* table, uint32_t hash, void* key, void** value);
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap(BSTScatterTableBase* obj, void* table, uint32_t hash, void* key, void** value);
 }
 
-void BSTScatterTableBase_GetAtImpl_BSFaceGenModelMap(TargetObj* self, BSFixedString* aKey, void** aValue) {
+void BSTScatterTableBase_GetAtImpl_BSFaceGenModelMap(BSTScatterTableBase* self, BSFixedString* aKey, void** aValue) {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
-    BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap(self, self->table, hash, aKey, aValue);
+    BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap(self, self->pTable, hash, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFaceGenModelMap
 
 // @f4 0x140681a50  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSFaceGenModelMap {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
-struct ScatterEntry24 {
-    uint64_t key;          // 00
-    uint64_t value;        // 08
-    ScatterEntry24* next;  // 10  NULL = free slot; the table's sentinel ends a chain
+struct BSTScatterTableEntry {
+    uint64_t Key;          // 00
+    uint64_t Value;        // 08
+    BSTScatterTableEntry* pNext;  // 10  NULL = free slot; the table's sentinel ends a chain
 };
 
 // Header of the table (only the members these functions touch).
-struct ScatterTable24 {
+struct BSTScatterTableKernel {
     uint32_t pad00;            // 00
-    uint32_t capacity;         // 04  power of two
-    uint32_t freeCount;        // 08
-    uint32_t freeIndex;        // 0C  where the search for a free slot resumes
-    ScatterEntry24* sentinel;  // 10  end-of-chain marker
+    uint32_t uiSize;         // 04  power of two
+    uint32_t uiFree;        // 08
+    uint32_t uiLastFree;        // 0C  where the search for a free slot resumes
+    BSTScatterTableEntry* pTerminator;  // 10  end-of-chain marker
 };
 
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BSFaceGenModelMap(ScatterTable24* table, ScatterEntry24* apTable)
+BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSFaceGenModelMap(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable)
 {
-    ScatterEntry24* presult = NULL;
-    const uint32_t freeCount = table->freeCount;
+    BSTScatterTableEntry* presult = NULL;
+    const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->capacity - 1;
+        const uint32_t mask = table->uiSize - 1;
         do {
-            table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* pentry = &apTable[table->freeIndex];
-            if (!pentry->next) {
+            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
+            if (!pentry->pNext) {
                 presult = pentry;
             }
         } while (!presult);
-        table->freeCount = freeCount - 1;
+        table->uiFree = freeCount - 1;
     }
     return presult;
 }
@@ -1356,15 +1356,15 @@ struct NiRefObject {
     long m_uiRefCount;
 };
 
-struct StringKey {
-    const char* data;
+struct BSFixedString {
+    const char* pData;
 };
 
 // One slot of the scatter table: key, value, chain link (null = slot free).
-struct ScatterEntry {
-    StringKey key;
-    NiRefObject* value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry {
+    BSFixedString Key;
+    NiRefObject* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 struct ScatterTable {
@@ -1372,45 +1372,45 @@ struct ScatterTable {
     unsigned int capacity;
     unsigned int freeCount;
     unsigned int lastFree;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
     void* allocator;
-    ScatterEntry* entries;
+    BSTScatterTableEntry* entries;
 };
 
-struct ScatterIterator {
-    ScatterEntry* current;
-    ScatterEntry* end;
+struct BSTScatterTableBase_Iterator {
+    BSTScatterTableEntry* pCurr;
+    BSTScatterTableEntry* pEnd;
 };
 
 // First used slot at or after entry, or the iterator's end when there is none.
-inline ScatterEntry* ScatterTable_SkipFree(ScatterEntry* entry, ScatterIterator* where)
+inline BSTScatterTableEntry* ScatterTable_SkipFree(BSTScatterTableEntry* entry, BSTScatterTableBase_Iterator* where)
 {
-    while (entry < where->end && entry->next == 0 && (++entry, entry >= (ScatterEntry*)0)) {
+    while (entry < where->pEnd && entry->pNext == 0 && (++entry, entry >= (BSTScatterTableEntry*)0)) {
     }
     return entry;
 }
 
 void BSCRC32_GenerateCRC_uint64(unsigned int* hash, const char* data, unsigned int seed);
-void BSTScatterTableEntry_operator_assign_BSFaceGenModelMap(ScatterEntry* dest, ScatterEntry* source);
-void BSFixedString_dtor(StringKey* key);
+void BSTScatterTableEntry_operator_assign_BSFaceGenModelMap(BSTScatterTableEntry* dest, BSTScatterTableEntry* source);
+void BSFixedString_dtor(BSFixedString* key);
 
 // Removes the entry an iterator points at and returns an iterator to the next used slot.
 // src: reasoned name (scatter-table erase by iterator: unlinks the entry, releases its value and key)
-ScatterIterator* ScatterTable_Erase(ScatterTable* table, ScatterIterator* result, ScatterIterator* aWhere)
+BSTScatterTableBase_Iterator* ScatterTable_Erase(ScatterTable* table, BSTScatterTableBase_Iterator* result, BSTScatterTableBase_Iterator* aWhere)
 {
-    ScatterEntry* entry = aWhere->current;
+    BSTScatterTableEntry* entry = aWhere->pCurr;
     if (entry) {
-        ScatterEntry* next = entry->next;
+        BSTScatterTableEntry* next = entry->pNext;
         if (next) {
             if (next == table->sentinel) {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_uint64(&hash, entry->key.data, 0);
-                ScatterEntry* bucket = &table->entries[hash & (table->capacity - 1)];
+                BSCRC32_GenerateCRC_uint64(&hash, entry->Key.pData, 0);
+                BSTScatterTableEntry* bucket = &table->entries[hash & (table->capacity - 1)];
                 if (bucket != entry) {
-                    while (bucket->next != entry) {
-                        bucket = bucket->next;
+                    while (bucket->pNext != entry) {
+                        bucket = bucket->pNext;
                     }
-                    bucket->next = table->sentinel;
+                    bucket->pNext = table->sentinel;
                 }
                 next = entry;
                 ++entry;
@@ -1420,18 +1420,18 @@ ScatterIterator* ScatterTable_Erase(ScatterTable* table, ScatterIterator* result
                     ++entry;
                 }
             }
-            NiRefObject* value = next->value;
-            next->next = 0;
+            NiRefObject* value = next->Value;
+            next->pNext = 0;
             if (value && _InterlockedDecrement(&value->m_uiRefCount) == 0) {
                 value->DeleteThis();
             }
-            BSFixedString_dtor(&next->key);
+            BSFixedString_dtor(&next->Key);
             ++table->freeCount;
         }
         entry = ScatterTable_SkipFree(entry, aWhere);
     }
-    result->end = aWhere->end;
-    result->current = entry;
+    result->pEnd = aWhere->pEnd;
+    result->pCurr = entry;
     return result;
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSFaceGenModelMap
@@ -1461,14 +1461,14 @@ public:
 
 	long DecRefCount()
 	{
-		long count = _InterlockedDecrement(&m_refCount);
+		long count = _InterlockedDecrement(&m_uiRefCount);
 		if (count == 0) {
 			DeleteThis();
 		}
 		return count;
 	}
 
-	volatile long m_refCount;  // 08
+	volatile long m_uiRefCount;  // 08
 };
 
 template <class T>
@@ -1477,12 +1477,12 @@ class NiPointer
 public:
 	void Release()
 	{
-		if (m_object) {
-			m_object->DecRefCount();
+		if (m_pObject) {
+			m_pObject->DecRefCount();
 		}
 	}
 
-	T* m_object;
+	T* m_pObject;
 };
 // The base part (one pointer-sized field); BSFixedString_operator_assign copies it from another.
 struct CopiedBase81ed0
@@ -1494,23 +1494,23 @@ struct CopiedBase81ed0
 
 // A record over that base with a reference-counted pointer at +8. BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BSFaceGenModelMap_BSFaceGenModelMap copies the base part, then the pointer
 // as a counted assignment written out.
-struct PointerRecord81ed0 : CopiedBase81ed0
+struct BSTScatterTableDefaultKVStorage : CopiedBase81ed0
 {
-	NiPointer<NiRefObject> m_object;  // 08
+	NiPointer<NiRefObject> Value;  // 08
 
-	void BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BSFaceGenModelMap_BSFaceGenModelMap(const PointerRecord81ed0& a_source);
+	void BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BSFaceGenModelMap_BSFaceGenModelMap(const BSTScatterTableDefaultKVStorage& a_source);
 };
 
-void PointerRecord81ed0::BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BSFaceGenModelMap_BSFaceGenModelMap(const PointerRecord81ed0& aRhs)
+void BSTScatterTableDefaultKVStorage::BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BSFaceGenModelMap_BSFaceGenModelMap(const BSTScatterTableDefaultKVStorage& aRhs)
 {
 	CopiedBase81ed0::BSFixedString_operator_assign(aRhs);
-	NiRefObject* old = m_object.m_object;
-	NiRefObject* object = aRhs.m_object.m_object;
+	NiRefObject* old = Value.m_pObject;
+	NiRefObject* object = aRhs.Value.m_pObject;
 	if (old != object) {
 		if (object) {
-			_InterlockedIncrement(&object->m_refCount);
+			_InterlockedIncrement(&object->m_uiRefCount);
 		}
-		m_object.m_object = object;
+		Value.m_pObject = object;
 		if (old) {
 			old->DecRefCount();
 		}
@@ -1529,14 +1529,14 @@ public:
 
 	long DecRefCount()
 	{
-		long count = _InterlockedDecrement(&m_refCount);
+		long count = _InterlockedDecrement(&m_uiRefCount);
 		if (count == 0) {
 			DeleteThis();
 		}
 		return count;
 	}
 
-	volatile long m_refCount;  // 08
+	volatile long m_uiRefCount;  // 08
 };
 
 template <class T>
@@ -1545,12 +1545,12 @@ class NiPointer
 public:
 	void Release()
 	{
-		if (m_object) {
-			m_object->DecRefCount();
+		if (m_pObject) {
+			m_pObject->DecRefCount();
 		}
 	}
 
-	T* m_object;
+	T* m_pObject;
 };
 // The base part (one pointer-sized field); BSFixedString_operator_assign copies it from another.
 struct BSFixedString
@@ -1562,23 +1562,23 @@ struct BSFixedString
 
 // A record over that base with a reference-counted pointer at +8. BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BSFaceGenModelMap_BSFaceGenModelMap_2 copies the base part from one source
 // and takes the pointer from another (a counted assignment written out).
-struct PointerRecord81f20 : BSFixedString
+struct BSTScatterTableDefaultKVStorage : BSFixedString
 {
-	NiPointer<NiRefObject> m_object;  // 08
+	NiPointer<NiRefObject> Value;  // 08
 
 	void BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BSFaceGenModelMap_BSFaceGenModelMap_2(const BSFixedString& a_base, const NiPointer<NiRefObject>& a_object);
 };
 
-void PointerRecord81f20::BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BSFaceGenModelMap_BSFaceGenModelMap_2(const BSFixedString& aKey, const NiPointer<NiRefObject>& aValue)
+void BSTScatterTableDefaultKVStorage::BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BSFaceGenModelMap_BSFaceGenModelMap_2(const BSFixedString& aKey, const NiPointer<NiRefObject>& aValue)
 {
 	BSFixedString::BSFixedString_operator_assign(aKey);
-	NiRefObject* old = m_object.m_object;
-	NiRefObject* object = aValue.m_object;
+	NiRefObject* old = Value.m_pObject;
+	NiRefObject* object = aValue.m_pObject;
 	if (old != object) {
 		if (object) {
-			_InterlockedIncrement(&object->m_refCount);
+			_InterlockedIncrement(&object->m_uiRefCount);
 		}
-		m_object.m_object = object;
+		Value.m_pObject = object;
 		if (old) {
 			old->DecRefCount();
 		}

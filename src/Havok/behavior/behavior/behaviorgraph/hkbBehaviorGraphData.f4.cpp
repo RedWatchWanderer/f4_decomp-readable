@@ -112,21 +112,21 @@ struct Elem6 {
 class hkbBehaviorGraphData : public hkReferencedObject {
 public:
     virtual ~hkbBehaviorGraphData();
-    hkPodArray<uint32_t> m_unk10;         // +0x10
-    hkPodArray<Elem6> m_unk20;            // +0x20
-    hkPodArray<Elem6> m_unk30;            // +0x30
-    hkPodArray<uint32_t> m_unk40;         // +0x40
-    hkPodArray<uint64_t> m_unk50;         // +0x50
-    hkReferencedObject* m_unk60;          // +0x60
-    hkReferencedObject* m_unk68;          // +0x68
+    hkPodArray<uint32_t> m_attributeDefaults;         // +0x10
+    hkPodArray<Elem6> m_variableInfos;            // +0x20
+    hkPodArray<Elem6> m_characterPropertyInfos;            // +0x30
+    hkPodArray<uint32_t> m_eventInfos;         // +0x40
+    hkPodArray<uint64_t> m_variableBounds;         // +0x50
+    hkReferencedObject* m_variableInitialValues;          // +0x60
+    hkReferencedObject* m_stringData;          // +0x68
 };
 
 hkbBehaviorGraphData::~hkbBehaviorGraphData() {
-    m_unk60->removeReference();
-    if (m_unk68) {
-        m_unk68->removeReference();
+    m_variableInitialValues->removeReference();
+    if (m_stringData) {
+        m_stringData->removeReference();
     }
-    m_unk68 = 0;
+    m_stringData = 0;
 }
 }   // namespace ns_hkbBehaviorGraphData_dtor
 

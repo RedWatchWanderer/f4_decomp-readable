@@ -587,11 +587,11 @@ struct ActorValueOwner
     virtual float GetBaseActorValue(const ActorValueInfo* apValue) const; // +0x18
 };
 
-struct ObjectRefHandle
+struct BSPointerHandle_TESObjectREFR
 {
-    uint32_t handle;
-    ObjectRefHandle() : handle(0) {}
-    ObjectRefHandle(const ObjectRefHandle& arOther) : handle(arOther.handle) {}
+    uint32_t iBits;
+    BSPointerHandle_TESObjectREFR() : iBits(0) {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& arOther) : iBits(arOther.iBits) {}
 };
 
 struct TESObjectREFR
@@ -604,7 +604,7 @@ struct TESObjectREFR
         return avOwner.GetBaseActorValue(apValue);
     }
 
-    ObjectRefHandle GetHandle(); // GetHandle
+    BSPointerHandle_TESObjectREFR GetHandle(); // GetHandle
 };
 
 struct ScriptEventItem
@@ -685,14 +685,14 @@ struct DataHandler
 
 extern DataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern BSReadWriteLock Workshop_RecalculateResourcesALock;
-extern SimpleArray<ObjectRefHandle> Workshop_RecalculateResourcesA;
+extern SimpleArray<BSPointerHandle_TESObjectREFR> Workshop_RecalculateResourcesA;
 extern float Workshop_RecalculateResourcesTimer;
 extern float Workshop_fRecalculateResourcesMaxTime_uValue_str;
 
 extern void Workshop_HandleReferenceEvent(TESObjectREFR& arWorkshop, TESObjectREFR& arReference, bool abDestroyed);
 extern ActorValue& BSTSingletonImplicit_ActorValue_QInstance();
 extern void Workshop_CalculatePowerRating(const TESObjectREFR& arWorkshop);
-extern uint32_t AddUnique_BSPointerHandle_TESObjectREFR(SimpleArray<ObjectRefHandle>& arArray, const ObjectRefHandle& arHandle);
+extern uint32_t AddUnique_BSPointerHandle_TESObjectREFR(SimpleArray<BSPointerHandle_TESObjectREFR>& arArray, const BSPointerHandle_TESObjectREFR& arHandle);
 
 namespace Workshop
 {
@@ -812,7 +812,7 @@ struct TESBoundObject
     void* vtable;
     TESFileArray* SourceFiles;
     uint32_t iFormFlags;
-    uint32_t formID;
+    uint32_t iFormID;
 };
 
 struct TESObjectREFR
@@ -820,7 +820,7 @@ struct TESObjectREFR
     void* vtable;
     TESFileArray* SourceFiles;
     uint32_t iFormFlags;
-    uint32_t formID;
+    uint32_t iFormID;
     uint16_t sInGameFormFlags;
     uint8_t cFormType;
     uint8_t reserved1b[0xc5];
@@ -854,7 +854,7 @@ bool Workshop_WorkshopCanSelectRef(TESObjectREFR* reference)
     {
         base = reference->data_pObjectReference;
     }
-    uint32_t formID = base->formID;
+    uint32_t formID = base->iFormID;
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, formID, 0);
     if (Workshop_ScrappableItemsMap_pTable)
@@ -920,7 +920,7 @@ struct TESObjectREFR  // src: PDB 1.10.155
     char pad58[0xe0 - 0x58];
     TESBoundObject* pObjectReference;  // 0xe0
     char padE8[0x100 - 0xe8];
-    ExtraDataList* pExtraList;                  // 0x100
+    ExtraDataList* spExtraList;                  // 0x100
 };
 
 // Workshop::WorkshopCanScrapRef  // src: PDB 1.10.155
@@ -977,7 +977,7 @@ bool Workshop_WorkshopCanScrapRef(TESObjectREFR* arRef, bool aIgnoreInventory)
 
         result = false;
         if (inventoryItem && !aIgnoreInventory)
-            result = ExtraDataList_GetExtraData(arRef->pExtraList, EXTRA_OBJECTINSTANCE) != nullptr;
+            result = ExtraDataList_GetExtraData(arRef->spExtraList, EXTRA_OBJECTINSTANCE) != nullptr;
     }
 
 done:
@@ -1028,13 +1028,13 @@ class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
-    bool IsDeleted() const { return (formFlags >> 5) & 1; }
+    bool IsDeleted() const { return (iFormFlags >> 5) & 1; }
 
-    TESFileArray* formData;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    FormType formType;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    FormType cFormType;
 };
 
 class TESBoundObject : public TESForm {};
@@ -1055,7 +1055,7 @@ public:
 struct OBJ_REFR {
     __m128 angles;
     __m128 position;
-    TESBoundObject* objectReference;
+    TESBoundObject* pObjectReference;
 };
 
 #define REFERENCE_VIRTUAL_SLOT(n) virtual void UnmodeledVirtual##n();
@@ -1075,8 +1075,8 @@ public:
 
     TESBoundObject* GetOriginalObjectReference() const;
     TESBoundObject* GetWorkshopBase() const {
-        const TESObjectREFR* actorReference = formType == kActorReference ? this : 0;
-        return actorReference ? GetOriginalObjectReference() : data.objectReference;
+        const TESObjectREFR* actorReference = cFormType == kActorReference ? this : 0;
+        return actorReference ? GetOriginalObjectReference() : data.pObjectReference;
     }
 
     TESObjectCELL* pParentCell;
@@ -1099,7 +1099,7 @@ public:
     bool IsTrue(TESObjectREFR* actionRef, TESObjectREFR* targetRef) const;
 
 private:
-    TESConditionItem* head;
+    TESConditionItem* pHead;
 };
 class BGSConstructibleObject : public TESForm, public BGSPickupPutdownSounds, public TESDescription {
 public:
@@ -1119,16 +1119,16 @@ unsigned int GetStoredItemCount(const TESForm& item);
 bool WorkshopCanCreateRef(const TESObjectREFR* apWorkshop, const TESObjectREFR& arRef) {
     bool bvalid = false;
     const bool isNotActor = arRef.IsProjectile() == 0;
-    if (!TESContainer::ContainerCanHoldForm(arRef.data.objectReference) || !isNotActor) {
+    if (!TESContainer::ContainerCanHoldForm(arRef.data.pObjectReference) || !isNotActor) {
         const TESForm* base = arRef.GetWorkshopBase();
         if (base) {
-            const BGSConstructibleObject* recipe = GetRecipe(arRef.GetWorkshopBase()->formID);
+            const BGSConstructibleObject* recipe = GetRecipe(arRef.GetWorkshopBase()->iFormID);
             if (recipe && !recipe->IsDeleted() && recipe->pCreatedItem &&
                 (!apWorkshop || apWorkshop->HasKeyword(recipe->pBenchKeyword, 0)) &&
                 (GetStoredItemCount(*base) || recipe->Conditions.IsTrue(pPlayer_2, pPlayer_2))) {
                 const TESForm* createdItem = recipe->pCreatedItem;
                 bvalid = base == createdItem;
-                if (!bvalid && createdItem && createdItem->formType == kFormList) {
+                if (!bvalid && createdItem && createdItem->cFormType == kFormList) {
                     bvalid = static_cast<const BGSListForm*>(createdItem)->GetItemIndex(base) >= 0;
                 }
             }
@@ -1148,11 +1148,11 @@ struct NiRefObject
     virtual void Destroy();
     virtual void DeleteThis();
 
-    volatile long referenceCount;
+    volatile long m_uiRefCount;
 
     void Release()
     {
-        uint32_t previous = _InterlockedExchangeAdd(&referenceCount, -1);
+        uint32_t previous = _InterlockedExchangeAdd(&m_uiRefCount, -1);
         if (((previous - 1) & 0x3ff) == 0)
             DeleteThis();
     }
@@ -1161,11 +1161,11 @@ struct NiRefObject
 struct WorldReference
 {
     const void* vtable;
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formId;
-    uint16_t loadFlags;
-    uint8_t formType;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
     NiRefObject handle;
 };
 
@@ -1174,29 +1174,29 @@ extern ReferenceHandle Workshop_hPlacementItem;
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const ReferenceHandle* handle, WorldReference** result);
 bool Workshop_WorkshopCanSelectRef(WorldReference* reference);
 
-struct ResolvedReference
+struct BSPointerHandleSmartPointer
 {
-    WorldReference* pointer;
+    WorldReference* m_pObject;
 
-    ResolvedReference() : pointer(0) {}
+    BSPointerHandleSmartPointer() : m_pObject(0) {}
 
     bool Matches() const
     {
-        return pointer && Workshop_WorkshopCanSelectRef(pointer);
+        return m_pObject && Workshop_WorkshopCanSelectRef(m_pObject);
     }
 
     void Release() const
     {
-        if (pointer)
-            pointer->handle.Release();
+        if (m_pObject)
+            m_pObject->handle.Release();
     }
 };
 
 bool Workshop_CanSelectPlacementRef()
 {
-    ResolvedReference spref;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&Workshop_hPlacementItem, &spref.pointer);
-    ResolvedReference resolved = spref;
+    BSPointerHandleSmartPointer spref;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&Workshop_hPlacementItem, &spref.m_pObject);
+    BSPointerHandleSmartPointer resolved = spref;
     bool result = resolved.Matches();
     resolved.Release();
     return result;
@@ -1310,9 +1310,9 @@ struct hknpShapeQueryInfo {
         m_parentShape = other.m_parentShape;
         m_shapeKeyPath = other.m_shapeKeyPath;
         m_shapeToWorld = other.m_shapeToWorld;
-        m_shapeAabb = other.m_shapeAabb;
+        m_shapeKeyMask = other.m_shapeKeyMask;
         m_shapeIsScaled = other.m_shapeIsScaled;
-        m_shapeHasFlippedFaces = other.m_shapeHasFlippedFaces;
+        m_shapeScaleMode = other.m_shapeScaleMode;
         m_shapeConvexRadius = other.m_shapeConvexRadius;
         m_shapeScale = other.m_shapeScale;
         m_shapeScaleOffset = other.m_shapeScaleOffset;
@@ -1323,22 +1323,22 @@ struct hknpShapeQueryInfo {
     hkPadSpu<const hknpShape*> m_parentShape;     // 10
     hknpShapeKeyPath m_shapeKeyPath;    // 18
     hkPadSpu<const hkTransformf*> m_shapeToWorld;  // 20
-    hkPadSpu<const void*> m_shapeAabb;            // 28
+    hkPadSpu<const void*> m_shapeKeyMask;            // 28
     hkPadSpu<float> m_shapeConvexRadius;          // 30
     hkPadSpu<int> m_shapeIsScaled;                // 34
-    hkPadSpu<int> m_shapeHasFlippedFaces;         // 38
+    hkPadSpu<int> m_shapeScaleMode;         // 38
     hkVector4f m_shapeScale;             // 40
     hkVector4f m_shapeScaleOffset;       // 50
 };
 
 
-struct QueryTarget {
-    uint64_t q00;                       // 00
+struct hknpClosestPointsQuery {
+    uint64_t m_filter;                       // 00
     hknpQueryFilterData m_filterData;   // 08
     uint64_t q18;                       // 18
     const hknpShape* m_shape;           // 20
     uint64_t q28;                       // 28
-    uint64_t q30;                       // 30
+    uint64_t m_body;                       // 30
 };
 
 // stand-in: hknpShapeTagCodec
@@ -1357,7 +1357,7 @@ struct hknpCollisionQueryContext;
 // stand-in: the dispatcher of shape queries
 struct hknpCollisionQueryDispatcher {
     // runs the query against a shape (not bound yet)
-    void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
+    void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
         const void* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget,
         bool swapped, void* collector);
 };
@@ -1368,7 +1368,7 @@ struct hknpCollisionQueryContext {
 };
 
 // src: reasoned name (Havok hknp: the shape query of a static compound shape, run against every instance in use)
-void QueryStaticCompoundShapeInstances(hknpCollisionQueryContext* queryContext, const QueryTarget& query, const hknpShapeQueryInfo& queryShapeInfo,
+void QueryStaticCompoundShapeInstances(hknpCollisionQueryContext* queryContext, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
     const void* targetShape, const void* targetShapeFilterData, const void* targetShapeInfo, const hkTransformf& queryToTarget, bool queryAndTargetSwapped,
     void* collector)
 {
@@ -1386,7 +1386,7 @@ void QueryStaticCompoundShapeInstances(hknpCollisionQueryContext* queryContext, 
         hknpShapeQueryInfo instanceShapeInfo = queryShapeInfo;
         instanceShapeInfo.m_shapeKeyPath.appendSubKey(iter.getIndex(), shape->m_numShapeKeyBits);
         instanceShapeInfo.m_shapeToWorld = &queryChildToWorld;
-        instanceShapeInfo.m_shapeAabb = 0;
+        instanceShapeInfo.m_shapeKeyMask = 0;
         instanceShapeInfo.m_shapeConvexRadius = childShape->m_convexRadius;
 
         __m128 scale = instance.m_scale.m_quad;
@@ -1394,12 +1394,12 @@ void QueryStaticCompoundShapeInstances(hknpCollisionQueryContext* queryContext, 
         diff = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(diff), 1), 1));
         if ((_mm_movemask_ps(_mm_cmple_ps(diff, g_vectorfConstants_35_m128_f32_0.m_quad)) & 7) != 7) {
             instanceShapeInfo.m_shapeIsScaled = 1;
-            instanceShapeInfo.m_shapeHasFlippedFaces = ~(instance.m_transform.m_col[0].m_quad.m128_u32[3] >> 5) & 1;
+            instanceShapeInfo.m_shapeScaleMode = ~(instance.m_transform.m_col[0].m_quad.m128_u32[3] >> 5) & 1;
             instanceShapeInfo.m_shapeScale.m_quad = scale;
             instanceShapeInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
         }
 
-        QueryTarget childQuery = query;
+        hknpClosestPointsQuery childQuery = query;
         childQuery.m_shape = childShape;
         if (queryContext->m_shapeTagCodec)
             queryContext->m_shapeTagCodec->decode(instance.m_shapeTag, 4, queryShapeInfo.m_body, queryShapeInfo.m_rootShape, shape,
@@ -1427,7 +1427,7 @@ void hknpClosestPointFuncs_compoundVsCompound_Workshop(void* object, DispatchSou
 struct Ref
 {
     uint8_t unk00[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 bool Actor_IsImmobile(Ref* object);
@@ -1438,7 +1438,7 @@ Ref* Workshop_IsTurret_2(Ref* object)
     Ref* pactor = 0;
 
     if (object != 0) {
-        pactor = object->formType == 0x41 ? object : 0;
+        pactor = object->cFormType == 0x41 ? object : 0;
         if (pactor != 0 && Actor_IsImmobile(pactor) && !Workshop_IsMannequin(object))
             return pactor;
     }
@@ -1447,10 +1447,10 @@ Ref* Workshop_IsTurret_2(Ref* object)
 
 // @f4 0x1401fb0a0  shared/misc/Workshop.cpp:224
 namespace ns_Workshop_IsDamagedTurret {
-struct Data
+struct ActorValue
 {
     uint8_t unk00[0xd8];
-    void*   key; // 0xd8
+    void*   pHEALTH; // 0xd8
 };
 
 // An embedded evaluator: slot 1 returns a value for a key.
@@ -1467,7 +1467,7 @@ struct Object
 };
 
 Object* Workshop_IsTurret();
-Data*   BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue*   BSTSingletonImplicit_ActorValue_QInstance();
 
 // True when the current object's evaluated value is not positive.
 bool Workshop_IsDamagedTurret()
@@ -1475,8 +1475,8 @@ bool Workshop_IsDamagedTurret()
     Object* pturret = Workshop_IsTurret();
     if (pturret)
     {
-        Data* data = BSTSingletonImplicit_ActorValue_QInstance();
-        if (!(pturret->evaluator.GetActorValue(data->key) > 0.0f))
+        ActorValue* data = BSTSingletonImplicit_ActorValue_QInstance();
+        if (!(pturret->evaluator.GetActorValue(data->pHEALTH) > 0.0f))
         {
             return true;
         }
@@ -1507,9 +1507,9 @@ class BGSInventoryList;
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy> class BSTSmartPointer {
 public:
-    T* operator->() const { return ptr; }
+    T* operator->() const { return pPtr; }
 private:
-    T* ptr;
+    T* pPtr;
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
     public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,
@@ -1571,9 +1571,9 @@ struct NiAVObject {
 struct NiRefObject {
     virtual void Slot000();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 
-    long Decrement() { return _InterlockedDecrement(&refCount); }
+    long Decrement() { return _InterlockedDecrement(&m_uiRefCount); }
 };
 
 class TESObjectREFR {
@@ -1603,14 +1603,14 @@ public:
 struct RefHandle { void* value; };
 typedef BSSimpleList<RefHandle> RefNode;
 
-struct RefSmartPtr { TESObjectREFR* m_pObject; };
+struct BSPointerHandleSmartPointer { TESObjectREFR* m_pObject; };
 
 struct NiUpdateData {
     float fTime;
     float pad;
-    unsigned long long camA;
+    unsigned long long pCamera;
     unsigned long long camB;
-    unsigned int camC;
+    unsigned int FadeNodeDepth;
 };
 
 namespace Workshop {
@@ -1626,7 +1626,7 @@ void Workshop::UpdateAttachRefChildrenTransform(TESObjectREFR* apRefr)
 
     RefNode* node = children;
     while (node != nullptr) {
-        RefSmartPtr spchild;
+        BSPointerHandleSmartPointer spchild;
         spchild.m_pObject = nullptr;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&node->m_item, &spchild);
         TESObjectREFR* child = spchild.m_pObject;
@@ -1635,9 +1635,9 @@ void Workshop::UpdateAttachRefChildrenTransform(TESObjectREFR* apRefr)
             if (av != nullptr) {
                 NiUpdateData updateData;
                 updateData.fTime = 0.0f;
-                updateData.camA = 0;
+                updateData.pCamera = 0;
                 updateData.camB = 0;
-                updateData.camC = 0;
+                updateData.FadeNodeDepth = 0;
                 void* controller = NiObjectNET_GetController(av, BSAttachRefController_ms_RTTI);
                 if (controller != nullptr) {
                     ((NiTimeController *)controller)->Update(*(::NiUpdateData *)&updateData);
@@ -1769,18 +1769,18 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    if (ptr)
-      ptr->ReleaseHandleRef();
+    if (m_pObject)
+      m_pObject->ReleaseHandleRef();
   }
   NiPointer &operator=(T *other) {
-    if (ptr != other) {
-      T *old = ptr;
+    if (m_pObject != other) {
+      T *old = m_pObject;
       if (other)
         other->IncRefCount();
-      ptr = other;
+      m_pObject = other;
       if (old)
         old->ReleaseHandleRef();
     }
@@ -1814,14 +1814,14 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(entry.pointer);
     if (!(entry.iHandleEntryBits & 0x4000000) ||
         (entry.iHandleEntryBits & 0x3e00000) != age ||
-        (spSmartPointerOut.ptr->m_uiRefCount >> 11) != index) {
+        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != index) {
       aHandle.handle = 0;
       spSmartPointerOut = 0;
     }
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.ptr != 0;
+  return spSmartPointerOut.m_pObject != 0;
 }
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
     ReferenceHandles;
@@ -1902,7 +1902,7 @@ void UpdateMovingStackedItems(const TESObjectREFR &arWorkshop,
     auto &item = *first;
     NiPointer<TESObjectREFR> sprefr;
     ReferenceHandles::GetSmartPointer(item.handle, sprefr);
-    if (sprefr.ptr) {
+    if (sprefr.m_pObject) {
       NiTransform parentTransformWS;
       parentTransformWS.m_Translate.x = arTransl.x;
       parentTransformWS.m_Translate.y = arTransl.y;
@@ -1916,9 +1916,9 @@ void UpdateMovingStackedItems(const TESObjectREFR &arWorkshop,
       float itemRot = 0, y = 0, x = 0;
       childTransformWS.m_Rotate.ToEulerAnglesZYX(itemRot, y, x);
       float angle = itemRot;
-      sprefr.ptr->SetLocationOnReference(itemLoc);
-      sprefr.ptr->SetAngleOnReferenceZ(angle);
-      AddUnique_BSPointerHandle_TESObjectREFR(Workshop_UpdatePositionItemsA, sprefr.ptr->GetHandle());
+      sprefr.m_pObject->SetLocationOnReference(itemLoc);
+      sprefr.m_pObject->SetAngleOnReferenceZ(angle);
+      AddUnique_BSPointerHandle_TESObjectREFR(Workshop_UpdatePositionItemsA, sprefr.m_pObject->GetHandle());
       if (!IsLocationWithinBuildableArea(arWorkshop, itemLoc))
         Workshop_StackLocationsValid = false;
     }
@@ -2265,16 +2265,16 @@ extern "C" void BGSListForm_ForEachInList_lambda_251a9a04(void* aList, void* aFu
 
 extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
-struct TESFormLike {
+struct TESForm {
     void* vftable;
-    void* sourceFiles;
+    void* SourceFiles;
     char pad_10[0xa];
-    unsigned char formType;  // +0x1a
+    unsigned char cFormType;  // +0x1a
 };
 
 struct LambdaClosure {
-    unsigned char* retVal;  // +0x0  the outer result flag
-    void* container;        // +0x8  captured array/list container
+    unsigned char* bretVal;  // +0x0  the outer result flag
+    void* __this;        // +0x8  captured array/list container
 };
 
 struct FormFunctor {
@@ -2287,21 +2287,21 @@ struct RetValFunctor {
 };
 
 // <lambda_251a9a0428dea41ea9ddd4e3921f872e>::operator()  // src: PC_PDB_2019 0x1402121a0
-bool Workshop_lambda_251a9a04_operator_call(LambdaClosure* self, TESFormLike* apForm)
+bool Workshop_lambda_251a9a04_operator_call(LambdaClosure* self, TESForm* apForm)
 {
     if (apForm != nullptr)
     {
-        int cFormType = apForm->formType;
+        int cFormType = apForm->cFormType;
         switch (cFormType)
         {
         case 4:
         {
-            FormFunctor* container = (FormFunctor*)self->container;
+            FormFunctor* container = (FormFunctor*)self->__this;
             if (apForm != container->pElements)
             {
                 RetValFunctor functor;
                 functor.retVal = reinterpret_cast<unsigned char*>(&apForm);
-                functor.context = self->retVal;
+                functor.context = self->bretVal;
                 TESDataHandler_ForEachFormOfType_lambda_cc0c30fc((void*)BSTSingletonSDMBase_pinstanceS_TESDataHandler, COBJ_ID, &functor);
             }
             break;
@@ -2311,15 +2311,15 @@ bool Workshop_lambda_251a9a04_operator_call(LambdaClosure* self, TESFormLike* ap
             unsigned char localResult = 0;
             RetValFunctor functor;
             functor.retVal = &localResult;
-            functor.context = self->container;
+            functor.context = self->__this;
             BGSListForm_ForEachInList_lambda_251a9a04(apForm, &functor);
-            *self->retVal |= localResult;
+            *self->bretVal |= localResult;
             break;
         }
         }
     }
 
-    return *self->retVal == 0;
+    return *self->bretVal == 0;
 }
 }   // namespace ns_Workshop_lambda_251a9a04_operator_call
 
@@ -2349,18 +2349,18 @@ struct Search
 {
     int32_t Workshop_lambda_cc0c30fc_operator_call(void* reference);
 
-    BGSKeyword** form;  // 0x00
-    bool*            found; // 0x08
+    BGSKeyword** apForm;  // 0x00
+    bool*            bretVal; // 0x08
 };
 
 // Records a hit when the reference matches the form (or any form, when it is the player's current one). Always continues.
 int32_t Search::Workshop_lambda_cc0c30fc_operator_call(void* apCObjForm)
 {
-    if (*form && !(*form)->IsDeleted())
+    if (*apForm && !(*apForm)->IsDeleted())
     {
         Player* player = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-        if (Workshop_WorkshopCanShowRecipe(apCObjForm, player->current == *form ? NULL : *form))
-            *found = true;
+        if (Workshop_WorkshopCanShowRecipe(apCObjForm, player->current == *apForm ? NULL : *apForm))
+            *bretVal = true;
     }
     return BSContainer::Continue;
 }
@@ -2420,31 +2420,31 @@ public:
     void* fieldc8;
     void* fieldd0;
     void* fieldd8;
-    TESBoundObject* baseForm;
+    TESBoundObject* data_pObjectReference;
 };
 
-struct SmartPtr {
-    TESObjectREFR* ptr;
+struct NiPointer_TESObjectREFR {
+    TESObjectREFR* m_pObject;
 };
 
 extern BGSKeyword* Workshop_WorkshopContainerLinkKeyword_pForm;
-bool ResolveHandle(const uint32_t* handle, SmartPtr& out);
+bool ResolveHandle(const uint32_t* handle, NiPointer_TESObjectREFR& out);
 const uint32_t* TESObjectREFR_GetHandle(TESObjectREFR* ref, uint32_t* handle);
 
 // Workshop_GetWorkshopContainer: points out at the reference's linked reference, or at its own handle for one form type.
-void Workshop_GetWorkshopContainer(TESObjectREFR& self, SmartPtr& arspOutWorkshopCont)
+void Workshop_GetWorkshopContainer(TESObjectREFR& self, NiPointer_TESObjectREFR& arspOutWorkshopCont)
 {
-    if (self.baseForm->cFormType == CONT_ID) {
+    if (self.data_pObjectReference->cFormType == CONT_ID) {
         uint32_t handle;
         const uint32_t* h = TESObjectREFR_GetHandle(&self, &handle);
         ResolveHandle(h, arspOutWorkshopCont);
         return;
     }
     TESObjectREFR* linked = self.GetLinkedRef(Workshop_WorkshopContainerLinkKeyword_pForm);
-    TESObjectREFR* old = arspOutWorkshopCont.ptr;
+    TESObjectREFR* old = arspOutWorkshopCont.m_pObject;
     if (old != linked) {
         if (linked) _InterlockedIncrement((long*)&linked->refPart.m_uiRefCount);
-        arspOutWorkshopCont.ptr = linked;
+        arspOutWorkshopCont.m_pObject = linked;
         if (old) {
             NiRefObject* part = &old->refPart;
             if (((uint32_t)_InterlockedExchangeAdd((long*)&part->m_uiRefCount, -1) - 1 & 0x3ff) == 0)
@@ -2640,7 +2640,7 @@ struct lambda_2d05d3c4a723e7b941bfcf93fc91bcfe
 // <lambda_9f4fa36a795b03867aa439c5b8cce08c> (by-reference capture of the filter keyword)
 struct lambda_9f4fa36a795b03867aa439c5b8cce08c
 {
-    BGSKeyword* const& rpFilterKeyword;
+    BGSKeyword* const& pscrappableKeyword;
 
     BSContainer::ForEachResult operator()(TESForm* apForm) const;
 };
@@ -2654,7 +2654,7 @@ BSContainer::ForEachResult lambda_9f4fa36a795b03867aa439c5b8cce08c::operator()(T
         TESForm* pcreatedItem = precipe->pCreatedItem;
         if (pcreatedItem)
         {
-            bool scrappable = rpFilterKeyword ? precipe->FilterKeywordA.HasKeyword(rpFilterKeyword) : false;
+            bool scrappable = pscrappableKeyword ? precipe->FilterKeywordA.HasKeyword(pscrappableKeyword) : false;
             if (pcreatedItem->cFormType == kFormType_BGSListForm)
             {
                 lambda_2d05d3c4a723e7b941bfcf93fc91bcfe kFunctor = { scrappable, precipe };
@@ -2687,14 +2687,14 @@ BSContainer::ForEachResult lambda_9f4fa36a795b03867aa439c5b8cce08c::operator()(T
 namespace ns_Workshop_lambda_2d05d3c4_operator_call {
 struct Object;
 struct Object2;
-struct Object3;
+struct TESForm;
 struct Object4;
 struct Object5;
 
 struct Object
 {
-    Object2* m0; // +0x0
-    Object4* m8; // +0x8
+    Object2* scrappable; // +0x0
+    Object4* precipe; // +0x8
 };
 
 struct Object2
@@ -2702,10 +2702,10 @@ struct Object2
     unsigned char m0; // +0x0
 };
 
-struct Object3
+struct TESForm
 {
     uint8_t pad0[0x14];
-    int m14; // +0x14
+    int iFormID; // +0x14
 };
 
 struct Object4
@@ -2725,10 +2725,10 @@ extern void* Workshop_ScrappableItemsMap_pTable;
 extern void* Workshop_BuildableItemsMap_pTable;
 unsigned char BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(void*, void*, int, void*, void*, void*);
 void BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(void*);
-unsigned char TESContainer_ContainerCanHoldForm(Object3*);
+unsigned char TESContainer_ContainerCanHoldForm(TESForm*);
 void BSCRC32_GenerateCRC_2(void*, int, int);
 
-int Workshop_lambda_2d05d3c4_operator_call(Object* apArg1, Object3* apCreatedListItem)
+int Workshop_lambda_2d05d3c4_operator_call(Object* apArg1, TESForm* apCreatedListItem)
 {
     int tmp;
     int tmp2;
@@ -2737,11 +2737,11 @@ int Workshop_lambda_2d05d3c4_operator_call(Object* apArg1, Object3* apCreatedLis
     unsigned __int64 value10 = (unsigned __int64)apCreatedListItem;
     if (apCreatedListItem != 0)
     {
-        if (apArg1->m0->m0 != 0)
+        if (apArg1->scrappable->m0 != 0)
         {
-            Object5* value2 = apArg1->m8->m0;
-            tmp = apCreatedListItem->m14;
-            int value3 = apCreatedListItem->m14;
+            Object5* value2 = apArg1->precipe->m0;
+            tmp = apCreatedListItem->iFormID;
+            int value3 = apCreatedListItem->iFormID;
             tmp3 = value2->m14;
             BSCRC32_GenerateCRC_2(&tmp2, value3, 0);
             int value4 = tmp2;
@@ -2758,9 +2758,9 @@ int Workshop_lambda_2d05d3c4_operator_call(Object* apArg1, Object3* apCreatedLis
         unsigned __int64 value9 = (unsigned __int64)apCreatedListItem;
         if (TESContainer_ContainerCanHoldForm(apCreatedListItem) == 0)
         {
-            Object5* value6 = apArg1->m8->m0;
-            tmp = apCreatedListItem->m14;
-            int value7 = apCreatedListItem->m14;
+            Object5* value6 = apArg1->precipe->m0;
+            tmp = apCreatedListItem->iFormID;
+            int value7 = apCreatedListItem->iFormID;
             tmp3 = value6->m14;
             BSCRC32_GenerateCRC_2(&tmp2, value7, 0);
             int value8 = tmp2;
@@ -2883,7 +2883,7 @@ struct Collector
 {
     uint32_t Workshop_lambda_1ffa9604_operator_call(Item* item);
 
-    List* list; // 0x00
+    List* arOUTWorkshopsA; // 0x00
 };
 
 // Adds the item to the list when its filter accepts the current context; always returns 1.
@@ -2891,7 +2891,7 @@ uint32_t Collector::Workshop_lambda_1ffa9604_operator_call(Item* apRef)
 {
     if (Workshop_WorkshopKeyword_pForm && apRef->filter.HasKeyword(Workshop_WorkshopKeyword_pForm, NULL))
     {
-        Item** slot = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(list);
+        Item** slot = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(arOUTWorkshopsA);
         if (slot)
         {
             *slot = apRef;
@@ -2974,10 +2974,10 @@ bool Workshop_IsReferenceWithinBuildableArea(TESObjectREFR* reference, void* fil
 // The state a search for the closest matching reference keeps between calls.
 struct ClosestReferenceSearch
 {
-    const Point3* origin;
-    float* closestDistanceSquared;
-    void* filter;
-    TESObjectREFR** closest;
+    const Point3* refPosition;
+    float* nearestDistance2;
+    void* arRef;
+    TESObjectREFR** pnearestWorkshop;
 
     int Workshop_lambda_3f2169cc_operator_call(TESObjectREFR* reference);
 };
@@ -2989,9 +2989,9 @@ int ClosestReferenceSearch::Workshop_lambda_3f2169cc_operator_call(TESObjectREFR
     if (keyword && apTestWorkshopRef->keywords.HasKeyword(keyword, 0))
     {
         AlignedPoint point;
-        point.lanes.x = origin->x;
-        point.lanes.y = origin->y;
-        point.lanes.z = origin->z;
+        point.lanes.x = refPosition->x;
+        point.lanes.y = refPosition->y;
+        point.lanes.z = refPosition->z;
         __m128 offset = _mm_sub_ps(apTestWorkshopRef->position, point.quad);
         offset = _mm_mul_ps(offset, offset);
         __m128 rest = _mm_shuffle_ps(offset, offset, 0x99);
@@ -2999,10 +2999,10 @@ int ClosestReferenceSearch::Workshop_lambda_3f2169cc_operator_call(TESObjectREFR
         rest = _mm_shuffle_ps(rest, rest, 0x55);
         offset = _mm_add_ss(offset, rest);
         float distanceSquared = _mm_cvtss_f32(offset);
-        if (!(distanceSquared >= *closestDistanceSquared) && Workshop_IsReferenceWithinBuildableArea(apTestWorkshopRef, filter))
+        if (!(distanceSquared >= *nearestDistance2) && Workshop_IsReferenceWithinBuildableArea(apTestWorkshopRef, arRef))
         {
-            *closestDistanceSquared = distanceSquared;
-            *closest = apTestWorkshopRef;
+            *nearestDistance2 = distanceSquared;
+            *pnearestWorkshop = apTestWorkshopRef;
         }
     }
     return BSContainer::Continue;
@@ -3022,14 +3022,14 @@ struct PackageForm {
 void TESObjectCELL_ForEachReference_lambda_3f2169cc(PackageForm* form, void* data);
 
 struct MatchContext {
-    PackageForm** target;
-    void* data;
+    PackageForm** prefCell;
+    void* findNearestWorkshopFunctor;
 };
 
 // Visitor: handles form when it links to the same thing as the target; always continues.
 uint32_t Workshop_lambda_1b331e43_operator_call(MatchContext* context, PackageForm* form) {
-    if (form->GetLinked() == (*context->target)->GetLinked()) {
-        TESObjectCELL_ForEachReference_lambda_3f2169cc(form, context->data);
+    if (form->GetLinked() == (*context->prefCell)->GetLinked()) {
+        TESObjectCELL_ForEachReference_lambda_3f2169cc(form, context->findNearestWorkshopFunctor);
     }
     return 1;
 }
@@ -3041,14 +3041,14 @@ struct Target;
 void Workshop_AggregateItemAndCount_TESBoundObject(Target* target);
 
 struct Holder {
-    Target* target;
+    Target* arRewardsA;
 };
 
 // Handles the target when the flag is set; always continues.
 int Workshop_lambda_36dd993d_operator_call(Holder* holder, Arg* arItem, int aCount)
 {
     if (aCount)
-        Workshop_AggregateItemAndCount_TESBoundObject(holder->target);
+        Workshop_AggregateItemAndCount_TESBoundObject(holder->arRewardsA);
     return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_36dd993d_operator_call
@@ -3072,66 +3072,66 @@ struct ReadLockGuard {
 
 struct FormBase {
     uint8_t pad0[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 struct InvItem {
-    FormBase* object;
-    void* stack;
+    FormBase* pObject;
+    void* spStackData;
 };
 
 struct InvArray {
     InvItem* data;
-    uint32_t cap;
+    uint32_t iAllocSize;
     uint32_t pad;
-    uint32_t size;
+    uint32_t iSize;
 
-    bool empty() const { return size == 0; }
+    bool empty() const { return iSize == 0; }
     InvItem* begin() const { return empty() ? 0 : data; }
-    InvItem* end() const { return empty() ? 0 : data + size; }
+    InvItem* end() const { return empty() ? 0 : data + iSize; }
 };
 
 struct InvList {
     uint8_t pad0[0x58];
-    InvArray items;
+    InvArray DataA;
     uint8_t pad70[0x8];
-    uint64_t rwLock;
+    uint64_t RWLock;
 };
 
 struct RefrObj {
     uint8_t pad0[0xe0];
-    FormBase* baseObj;
+    FormBase* data_pObjectReference;
     uint8_t padE8[0x10];
-    InvList* invList;
+    InvList* pInventoryList;
 };
 
 struct ContainerClosure {
-    void* scratch;
-    FormBase*** foundPtr;
+    void* ritem;
+    FormBase*** arFunctor;
 };
 
 struct SmartPtrArg {
-    void* ptr;
-    SmartPtrArg() : ptr(0) {}
-    SmartPtrArg(const SmartPtrArg& o) : ptr(o.ptr) {}
+    void* pPtr;
+    SmartPtrArg() : pPtr(0) {}
+    SmartPtrArg(const SmartPtrArg& o) : pPtr(o.pPtr) {}
 };
 
 extern "C" void Workshop_FindAndRemoveHolotapeFromTerminal(RefrObj* self) {
-    if (self->baseObj->formType != 0x37) {
+    if (self->data_pObjectReference->cFormType != 0x37) {
         return;
     }
 
     FormBase* found = 0;
     {
         FormBase** foundPtr = &found;
-        InvList* inv = self->invList;
+        InvList* inv = self->pInventoryList;
         if (inv) {
-            ReadLockGuard guard(&inv->rwLock);
-            InvItem* it = inv->items.begin();
-            InvItem* end = inv->items.end();
+            ReadLockGuard guard(&inv->RWLock);
+            InvItem* it = inv->DataA.begin();
+            InvItem* end = inv->DataA.end();
             if (it != end) {
-                FormBase* obj = it->object;
-                if (obj && obj->formType == 0x32) {
+                FormBase* obj = it->pObject;
+                if (obj && obj->cFormType == 0x32) {
                     *foundPtr = obj;
                 }
             }
@@ -3140,8 +3140,8 @@ extern "C" void Workshop_FindAndRemoveHolotapeFromTerminal(RefrObj* self) {
             if (cont) {
                 void* scratch = BGSInventoryItem_GetScratchItem();
                 ContainerClosure closure;
-                closure.scratch = scratch;
-                closure.foundPtr = &foundPtr;
+                closure.ritem = scratch;
+                closure.arFunctor = &foundPtr;
                 TESContainer_ForEachContainerObject_lambda_36a0db9a(cont, &closure);
             }
         }
@@ -3310,18 +3310,18 @@ uint32_t Workshop_lambda_df449300_helper_func_cdecl(void* self)
 // @f4 0x140219bc0  shared/misc/Workshop.cpp:13472
 namespace ns_Workshop_lambda_fa8d5452_operator_call {
 struct EventSource;
-struct EventTarget
+struct TESObjectREFR
 {
     const void* dispatch;
-    EventSource* source;
-    uint32_t flags;
+    EventSource* SourceFiles;
+    uint32_t iFormFlags;
 
-    bool NeedsReset() const { return (flags >> 11) & 1; }
+    bool NeedsReset() const { return (iFormFlags >> 11) & 1; }
 };
 
-void TESObjectREFR_Enable(EventTarget* target, bool enabled);
+void TESObjectREFR_Enable(TESObjectREFR* target, bool enabled);
 
-uint32_t Workshop_lambda_fa8d5452_operator_call(void*, EventTarget* arChild)
+uint32_t Workshop_lambda_fa8d5452_operator_call(void*, TESObjectREFR* arChild)
 {
     if (arChild->NeedsReset())
         TESObjectREFR_Enable(arChild, false);

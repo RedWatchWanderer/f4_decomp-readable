@@ -111,10 +111,10 @@ bool BGSProcedureTravel_lambda_3917b636_operator_call(lambda_3917b636* key, layo
 namespace ns_BGSProcedureTravel_lambda_4b841932_operator_call {
 // A record whose top flag bits give its kind.
 struct Record {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 
@@ -128,10 +128,10 @@ bool BGSProcedureTravel_lambda_4b841932_operator_call(void* unused, Record** aHa
 {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -514,7 +514,7 @@ public:
     virtual void InitActorLocation();
     virtual void InitActorAnimPose(BGSProcessContext& context);
 
-    uint8_t array[0x20];            // 0x08
+    uint8_t Parameters[0x20];            // 0x08
 };
 
 inline bool HasFlag(void* array, void* key)
@@ -529,7 +529,7 @@ void BGSProcedureTravel::InitActorAnimPose(BGSProcessContext& arContext)
     Actor* actor = arContext.rExecState->actor;
     if (!actor || !actor->InitLoadGame())
         InitExecState(&arContext);
-    if (HasFlag(array, arContext.rParams->PackageData))
+    if (HasFlag(Parameters, arContext.rParams->PackageData))
     {
         Target* target = arContext.rParams->rProcessingActor;
         if (Actor_CanUseMount(target))
@@ -586,7 +586,7 @@ inline void BSFixedString::Assign( const char* text )
 struct ProcedureFactoryTable // src: reasoned
 {
     uint8_t headerBytes[0x1818];
-    void*   entries;
+    void*   pTable;
 };
 
 template <class Key, class Base, unsigned int Capacity>
@@ -637,7 +637,7 @@ void RegisterProcedureTravelFactory() // src: RTTI
         BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes.data, 0 );
         uint32_t hash = crc;
         bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes, &self, &existing ) )
+        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes, &self, &existing ) )
         {
             BSTScatterTableBase_Rehash_IProcedure( table );
         }
@@ -652,9 +652,9 @@ namespace ns_BGSProcedureTravelExecState_ctor {
 struct BGSProcedureTravelExecState
 {
 	void** pVtable;
-	volatile unsigned __int64 u8;
-	volatile unsigned __int64 u10;
-	volatile unsigned __int64 u18;
+	volatile unsigned __int64 pDestination;
+	volatile unsigned __int64 pPackLocData;
+	volatile unsigned __int64 spRequest;
 	volatile unsigned __int64 u20;
 	volatile unsigned short u28;
 };
@@ -663,9 +663,9 @@ extern void* BGSProcedureTravelExecState_vftable[];
 BGSProcedureTravelExecState* BGSProcedureTravelExecState_ctor(BGSProcedureTravelExecState* apThis)
 {
 	apThis->pVtable = BGSProcedureTravelExecState_vftable;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
+	apThis->pDestination = 0;
+	apThis->pPackLocData = 0;
+	apThis->spRequest = 0;
 	apThis->u28 = 0;
 	apThis->u20 = 1;
 	return apThis;
@@ -747,9 +747,9 @@ TravelHandleOwner* BSTFactoryManager_GetFactory_IAIWorldLocation(void* context, 
 class BGSProcedureTravelExecState {
 public:
     void* unk00;
-    IAIWorldLocation* pending;
+    IAIWorldLocation* pDestination;
     char unk10[0x19];
-    bool released;
+    bool bTriggeredLandingProcedure;
 
     void ResetTravel();
 };
@@ -757,20 +757,20 @@ public:
 // BGSProcedureTravelExecState, virtual function slot 2.  src: reasoned name
 void BGSProcedureTravelExecState::ResetTravel()
 {
-    IAIWorldLocation* pending = this->pending;
+    IAIWorldLocation* pending = this->pDestination;
     if (pending) {
         void* handle = pending->QType();
         void* context = BSTSingletonImplicit_QInstance_IAIWorldLocation();
         TravelHandleOwner* owner = BSTFactoryManager_GetFactory_IAIWorldLocation(context, handle);
         if (owner)
             owner->Destroy(pending);
-        this->pending = nullptr;
-        this->released = false;
+        this->pDestination = nullptr;
+        this->bTriggeredLandingProcedure = false;
         return;
     }
 
-    this->pending = nullptr;
-    this->released = false;
+    this->pDestination = nullptr;
+    this->bTriggeredLandingProcedure = false;
 }
 }   // namespace ns_BGSProcedureTravelExecState_RecycleChildren
 
@@ -789,12 +789,12 @@ struct SourceObject {
 // The destination object.  src: reasoned name
 struct Self {
     uint8_t m_pad00[0x08];
-    void* m_pField08;      // +0x08
-    uint64_t m_uField10;   // +0x10
+    void* pDestination;      // +0x08
+    uint64_t pPackLocData;   // +0x10
     uint8_t m_pad18[0x08];
     uint64_t m_uField20;   // +0x20
-    bool m_bField28;       // +0x28
-    bool m_bField29;       // +0x29
+    bool bAllowWarpingInDialogue;       // +0x28
+    bool bTriggeredLandingProcedure;       // +0x29
 };
 
 // Stores the produced value and resets the state fields.  src: reasoned name
@@ -806,11 +806,11 @@ void BGSProcedureTravelExecState_Init(Self* self, SourceObject* apDestination)
 {
     void* pResult = apDestination->m_pVTable->slot1(apDestination);
 
-    self->m_uField10 = 0;
+    self->pPackLocData = 0;
     self->m_uField20 = 1;
-    self->m_pField08 = pResult;
-    self->m_bField28 = false;
-    self->m_bField29 = false;
+    self->pDestination = pResult;
+    self->bAllowWarpingInDialogue = false;
+    self->bTriggeredLandingProcedure = false;
 }
 
 // @f4 0x140702790  shared/ai/BGSProcedureTravel.cpp:288
@@ -820,18 +820,18 @@ struct Type2_0;
 
 struct Arg1
 {
-	Type1_0* p0;
+	Type1_0* rParams;
 };
 
 struct Type1_0
 {
-	Type2_0* p0;
+	Type2_0* rProcessingActor;
 };
 
 struct Type2_0
 {
 	char pad00[0x300];
-	unsigned __int64 u300;
+	unsigned __int64 pCurrentProcess;
 };
 
 unsigned int Actor_GetProcessLevel(Type2_0*);
@@ -841,10 +841,10 @@ unsigned __int64 BGSProcedureTravelExecState_ProcessHigh(unsigned __int64, Arg1*
 
 unsigned __int64 BGSProcedureTravelExecState_Process(unsigned __int64 auiArg0, Arg1* apArg1, unsigned char auiArg2)
 {
-	Type2_0* ractor = apArg1->p0->p0;
+	Type2_0* ractor = apArg1->rParams->rProcessingActor;
 	unsigned __int64 v1;
-	v1 = (unsigned __int64)apArg1->p0;
-	if (apArg1->p0->p0->u300)
+	v1 = (unsigned __int64)apArg1->rParams;
+	if (apArg1->rParams->rProcessingActor->pCurrentProcess)
 	{
 	unsigned int processLevel = Actor_GetProcessLevel(ractor);
 	if ((unsigned int)processLevel)
@@ -1352,7 +1352,7 @@ struct Part {
 // An object with an optional part at +0x8.  src: reasoned name
 struct Owner {
     char unknown000[0x8];
-    Part* part;
+    Part* pDestination;
 
     void BGSProcedureTravelExecState_InitLoadGame(Arg* apLoadGameBuffer);
 };
@@ -1360,8 +1360,8 @@ struct Owner {
 // Forwards the argument to the part, if there is one.
 void Owner::BGSProcedureTravelExecState_InitLoadGame(Arg* apLoadGameBuffer)
 {
-    if (part)
-        part->InitLoadGame(apLoadGameBuffer);
+    if (pDestination)
+        pDestination->InitLoadGame(apLoadGameBuffer);
 }
 
 // @f4 0x140704780  shared/ai/BGSProcedureTravel.cpp:668
@@ -1518,10 +1518,10 @@ struct Val {
     }
 };
 
-struct Entry {
-    const char* key;
-    Val* val;
-    Entry* next;
+struct BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr {
+    const char* Key;
+    Val* Value;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* pNext;
 };
 
 extern "C" {
@@ -1529,45 +1529,45 @@ extern "C" {
     void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, const char* key, uint32_t seed);
 }
 
-struct Table {
+struct BSTFactoryManager {
     uint8_t unk00[0x0c];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t sentinelIdx;
-    Entry* sentinel;
+    uint32_t Factories_uiSize;
+    uint32_t Factories_uiFree;
+    uint32_t Factories_uiLastFree;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTerminator;
     uint8_t unk20[0x1820 - 0x20];
-    Entry* entries;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTable;
 
-    Entry* Find(uint32_t h, const BSFixedString& key) {
-        Entry* res = 0;
-        if (entries) {
-            Entry* cur = &entries[h & (capacity - 1)];
-            if (cur && cur->next) {
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Find(uint32_t h, const BSFixedString& key) {
+        BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* res = 0;
+        if (Factories_pTable) {
+            BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* cur = &Factories_pTable[h & (Factories_uiSize - 1)];
+            if (cur && cur->pNext) {
                 do {
-                    if (cur->key == key.data) {
+                    if (cur->Key == key.data) {
                         res = cur;
                         break;
                     }
-                    cur = cur->next;
-                } while (cur && cur != sentinel);
+                    cur = cur->pNext;
+                } while (cur && cur != Factories_pTerminator);
             }
         }
         return res;
     }
 };
 
-extern "C" Table* BSTSingletonImplicit_QInstance_IProcedure();
+extern "C" BSTFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 
 // Looks up a named entry in the scatter table and destroys its bound object.
 // src: reasoned name
 void DestroyNamedEntry() {
-    Table* tbl = BSTSingletonImplicit_QInstance_IProcedure();
+    BSTFactoryManager* tbl = BSTSingletonImplicit_QInstance_IProcedure();
     const BSFixedString& k = BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes;
     uint32_t h;
     BSCRC32_GenerateCRC_uint64(&h, k.data, 0);
-    Entry* found = tbl->Find(h, k);
-    if (found && found->val) {
-        Obj* obj = found->val->GetObj();
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* found = tbl->Find(h, k);
+    if (found && found->Value) {
+        Obj* obj = found->Value->GetObj();
         if (obj) {
             obj->Destroy();
         }
@@ -1633,7 +1633,7 @@ namespace ns_BGSProcedureTravel_lambda_1127fe56_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1645,11 +1645,11 @@ bool BGSProcedureTravel_lambda_1127fe56_operator_call(void* context, Entry** aHa
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1681,8 +1681,8 @@ struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
 struct TypeMatcher {
-    const uint8_t* type;
-    Target** target;
+    const uint8_t* aeFormType;
+    Target** arFunctor;
 };
 
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
@@ -1690,8 +1690,8 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot
 // Passes the form to the target when it has the wanted type; always continues.
 int BGSProcedureTravel_lambda_621980e0_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*arEquippedItem)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
+    if ((*arEquippedItem)->formType == *matcher->aeFormType)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->arFunctor, arEquippedItem);
     return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureTravel_lambda_621980e0_operator_call
@@ -1752,42 +1752,42 @@ PathingRequest** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFl
 
 // @f4 0x140704e40  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_621980e0 {
-struct Record
+struct TESForm
 {
     uint8_t unknown000[0x1a];
-    uint8_t unknown01a;
+    uint8_t cFormType;
 };
 
-struct Element
+struct EquippedItem
 {
-    Record* record;
+    TESForm* Item_pObject;
     uint8_t unknown008[0x20];
 };
 
-struct ElementArray
+struct BSTArray_EquippedItem
 {
-    Element* begin() const { return count == 0 ? 0 : data; }
-    Element* end() const { return count == 0 ? 0 : data + count; }
+    EquippedItem* begin() const { return iSize == 0 ? 0 : pBuffer; }
+    EquippedItem* end() const { return iSize == 0 ? 0 : pBuffer + iSize; }
 
-    Element* data;
+    EquippedItem* pBuffer;
     uint8_t unknown008[8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 struct Context
 {
-    const uint8_t* key;
-    void** receiver;
+    const uint8_t* aeFormType;
+    void** arFunctor;
 };
 
-void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, Element& element);
+void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, EquippedItem& element);
 
-int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_621980e0(ElementArray* array, Context* functor)
+int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_621980e0(BSTArray_EquippedItem* array, Context* functor)
 {
-    for (Element& element : *array)
+    for (EquippedItem& element : *array)
     {
-        if (element.record->unknown01a == *functor->key)
-            BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*functor->receiver, element);
+        if (element.Item_pObject->cFormType == *functor->aeFormType)
+            BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*functor->arFunctor, element);
     }
     return BSContainer::Continue;
 }
@@ -1855,13 +1855,13 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_6de19dfe_lambda_650ba21a(BGSEquipSl
 
 // @f4 0x140705010  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_04b6ef10 {
-struct EntryTarget {
+struct TESForm {
     char field_00[0x1a];
-    uint8_t kind;
+    uint8_t cFormType;
 };
 
-struct ListEntry {
-    EntryTarget* target;
+struct EquippedItem {
+    TESForm* Item_pObject;
     char field_08[0x20];
 };
 
@@ -1870,18 +1870,18 @@ struct EntryArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ListEntry* begin() const {
-        return base.size == 0 ? 0 : static_cast<ListEntry*>(allocator.data);
+    EquippedItem* begin() const {
+        return base.size == 0 ? 0 : static_cast<EquippedItem*>(allocator.data);
     }
-    ListEntry* end() const {
-        return base.size == 0 ? 0 : static_cast<ListEntry*>(allocator.data) + base.size;
+    EquippedItem* end() const {
+        return base.size == 0 ? 0 : static_cast<EquippedItem*>(allocator.data) + base.size;
     }
 };
 
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* container);
 EntryArray* AIProcess_GetEquippedItemArray(void* container);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* target, ListEntry* entry);
+void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* target, EquippedItem* entry);
 
 int AIProcess_ForEachEquippedItem_lambda_04b6ef10(void* container, uint8_t aeFormType, void* const* arFunctor)
 {
@@ -1891,8 +1891,8 @@ int AIProcess_ForEachEquippedItem_lambda_04b6ef10(void* container, uint8_t aeFor
     }
     EntryArray* entries = AIProcess_GetEquippedItemArray(container);
     if (entries) {
-        for (ListEntry& entry : *entries) {
-            if (entry.target->kind == aeFormType) {
+        for (EquippedItem& entry : *entries) {
+            if (entry.Item_pObject->cFormType == aeFormType) {
                 BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*arFunctor, &entry);
             }
         }
@@ -2058,7 +2058,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray  params;  // 08
+    ParameterArray  Parameters;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -2377,16 +2377,16 @@ void BSTDerivedCreator_BGSProcedureTravel_IProcedure_Destroy(void*, IProcedure* 
 // Stand-in for the object whose flags word sits at +0x20.
 struct Unk705600 {
     void* unk00;
-    void* unk08;
+    void* SourceFiles;
     void* unk10;
     void* unk18;
-    unsigned int unk20;
+    unsigned int PackData_iPackFlags;
 };
 
 // src: reasoned name - returns bit 1 of the flags word at +0x20.
 bool TESPackage_GetMustReachLocation(Unk705600* obj)
 {
-    return ((obj->unk20 >> 1) & 1) ? true : false;
+    return ((obj->PackData_iPackFlags >> 1) & 1) ? true : false;
 }
 
 // @f4 0x140705610  shared/ai/BGSProcedure.h:354
@@ -2527,15 +2527,15 @@ void PathingRequestFly_SetHeightOffsetMin(void* self, float value)
 // Stand-in for the object whose byte field at 0x1d is written.
 struct UnkObject {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
-    uint8_t unk1c;
-    uint8_t unk1d;
+    uint64_t pInitialLocation;
+    uint64_t pInitialTarget;
+    uint32_t hInitialRef;
+    uint8_t bRandomizeLocationInInterior;
+    uint8_t bRandomizeLocationAtPerimeter;
 };
 
 void BGSVisitProceduresInitActorLocation_SetRandomizeLocationAtPerimeter(UnkObject* self, char abRandomize) {
-    self->unk1d = abRandomize;
+    self->bRandomizeLocationAtPerimeter = abRandomize;
 }
 
 // @f4 0x1407056f0  shared/pathfinding/searches/PathingRequestFly.h:141

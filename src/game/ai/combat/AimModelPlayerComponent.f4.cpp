@@ -9,7 +9,7 @@ struct __declspec(align(16)) NiPoint3A {
 };
 
 struct __declspec(align(16)) NiMatrix3 {
-    NiPoint3A entry[3];
+    NiPoint3A m_pEntry[3];
 };
 
 struct __declspec(align(16)) NiNode {
@@ -56,7 +56,7 @@ void GetPlayerAimVec(NiPoint3A& arAimVec)
                       ((float (__stdcall*)(void*))(*(void***)player)[0xc7])(player),
                       Actor_GetLooking(player),
                       0.0f);
-        arAimVec.v = aimRot.entry[1].v;
+        arAimVec.v = aimRot.m_pEntry[1].v;
     }
 }
 

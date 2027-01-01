@@ -70,12 +70,12 @@ public:
 class BSDynamicLines : public BSLines
 {
 public:
-    BSDynamicLines() : uiUnk170(0), pUnk180(0) { cGeometryType = 0xD; }
+    BSDynamicLines() : uiDynamicDataSize(0), pDynamicData(0) { cGeometryType = 0xD; }
     virtual NiObject* CreateClone(NiCloningProcess& arCloning);
     void CopyMembers(BSDynamicLines* apDest, NiCloningProcess& arCloning);
-    unsigned int uiUnk170;
-    InitializedSpinLock kLock;      // +0x174
-    void* pUnk180;
+    unsigned int uiDynamicDataSize;
+    InitializedSpinLock DynamicDataAccessSpinLock;      // +0x174
+    void* pDynamicData;
 };
 
 // src: PC_PDB_2019 0x142976810

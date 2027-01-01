@@ -224,9 +224,9 @@ public:
     template <class T> bool GetChunkDataStructStream(T& data);    // reads a versioned struct
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -380,7 +380,7 @@ struct BGSLocalizedString
     void LoadChunk(TESFile& file);          // LoadChunk
     void BSFixedStringCS_dtor();                       // destructor (BSFixedStringCS)
 
-    const char* m_data;
+    const char* StringData;
 };
 
 // src: symbol map (TESFullName::SetSparseFullName)
@@ -447,9 +447,9 @@ bool TESObjectSTAT::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -532,13 +532,13 @@ public:
     TESFile* GetFile(int32_t index);
     static void AddCompileIndex(uint32_t& formID, TESFile* file);
 
-    bool IsDeleted() const { return ((formFlags >> 3) & 1) != 0; }
+    bool IsDeleted() const { return ((iFormFlags >> 3) & 1) != 0; }
 
-    uint64_t SourceFiles_pArray;
-    uint32_t formFlags;
-    uint32_t formID;
+    uint64_t SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     uint16_t sInGameFormFlags;
-    uint8_t formType;
+    uint8_t cFormType;
     uint8_t unk1b;
 };
 
@@ -565,7 +565,7 @@ void TESObjectSTAT::TESObjectSTAT_InitItemImpl() {
             TESForm::AddCompileIndex(uitempint, GetFile(-1));
             pform = TESForm_GetFormByNumericID(uitempint);
         }
-        if (pform && pform->formType == 0x82) {
+        if (pform && pform->cFormType == 0x82) {
             data_pMaterialObj = pform;
             TESForm_SetInitialized(true);
             return;
@@ -706,10 +706,10 @@ namespace ns_TESObjectSTAT_lambda_27d86ce5_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -719,10 +719,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool TESObjectSTAT_lambda_27d86ce5_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -965,13 +965,13 @@ ENUM_FORM_ID GetTESObjectSTATFactoryFormID(const IFormFactory*)
 
 // @f4 0x140346f30  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESObjectSTAT_36_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_TESObjectSTAT_36 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_TESObjectSTAT_36_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_TESObjectSTAT_36_GetFormName(ConcreteFormFactory_TESObjectSTAT_36* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectSTAT_36_GetFormName
 
@@ -989,13 +989,13 @@ OBJECT_CATEGORY_TYPE GetTESObjectSTATFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x140346f50  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESObjectSTAT_36_8_3_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_TESObjectSTAT_36_8_3 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_TESObjectSTAT_36_8_3_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_TESObjectSTAT_36_8_3_GetObjectName(ConcreteObjectFormFactory_TESObjectSTAT_36_8_3* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectSTAT_36_8_3_GetObjectName
 
@@ -1021,10 +1021,10 @@ float TESObjectSTAT_QLeafAmplitude(const void* record)
 // @f4 0x140346f80  shared/tesforms/objects/TESObjectSTAT.h:129
 struct Obj {
     char m_pad_0x0[0xe0];
-    float m_value;
+    float data_fLeafFrequency;
 };
 
-float TESObjectSTAT_QLeafFrequency(Obj* self) { return self->m_value; }
+float TESObjectSTAT_QLeafFrequency(Obj* self) { return self->data_fLeafFrequency; }
 
 // @f4 0x140346f90  bsshader/BSLeafAnimNode.h:52
 void BSLeafAnimNode_SetFrequency(BSLeafAnimNode* self, float afFrequency)

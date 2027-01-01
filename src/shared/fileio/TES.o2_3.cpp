@@ -153,13 +153,13 @@ struct TESObjectCELL
 struct TES
 {
 	uint8_t pad00[0x48];
-	int iCenterX;				// 0x48
-	int iCenterY;				// 0x4C
-	int iCenterX2;				// 0x50
-	int iCenterY2;				// 0x54
+	int iCurrentGridX;				// 0x48
+	int iCurrentGridY;				// 0x4C
+	int iCurrentQueuedX;				// 0x50
+	int iCurrentQueuedY;				// 0x54
 	TESObjectCELL* pInteriorCell;	// 0x58
 	uint8_t pad60[0xD8 - 0x60];
-	uintptr_t unkD8;			// 0xD8
+	uintptr_t pWorldSpace;			// 0xD8
 	bool IsCellInLoadedArea(TESObjectCELL* apCell, bool abIncludeQueued);
 };
 
@@ -174,21 +174,21 @@ bool TES::IsCellInLoadedArea(TESObjectCELL* apCell, bool abIncludeQueued)
 		cellLand = 0;
 	else
 		cellLand = (TESObjectCELL*)apCell->unkC8;
-	if (this->unkD8 != (uintptr_t)cellLand)
+	if (this->pWorldSpace != (uintptr_t)cellLand)
 		return false;
 	int icellx;
 	int icelly;
 	apCell->GetDataXandY(icellx, icelly);
 	int minx;
 	int miny;
-	minx = this->iCenterX - (int)(uGridsToLoad.uValue.u >> 1);
-	miny = this->iCenterY - (int)(uGridsToLoad.uValue.u >> 1);
+	minx = this->iCurrentGridX - (int)(uGridsToLoad.uValue.u >> 1);
+	miny = this->iCurrentGridY - (int)(uGridsToLoad.uValue.u >> 1);
 	if (icellx >= minx && icellx < minx + (int)uGridsToLoad.uValue.u && icelly >= miny && icelly < miny + (int)uGridsToLoad.uValue.u)
 		return true;
 	if (abIncludeQueued)
 	{
-		int minx2 = this->iCenterX2 - (int)(uGridsToLoad.uValue.u >> 1);
-		int miny2 = this->iCenterY2 - (int)(uGridsToLoad.uValue.u >> 1);
+		int minx2 = this->iCurrentQueuedX - (int)(uGridsToLoad.uValue.u >> 1);
+		int miny2 = this->iCurrentQueuedY - (int)(uGridsToLoad.uValue.u >> 1);
 		if (icellx >= minx2 && icellx < minx2 + (int)uGridsToLoad.uValue.u && icelly >= miny2 && icelly < miny2 + (int)uGridsToLoad.uValue.u)
 			return true;
 	}
@@ -200,7 +200,7 @@ bool TES::IsCellInLoadedArea(TESObjectCELL* apCell, bool abIncludeQueued)
 struct Item
 {
     uint8_t pad00[0x44];
-    uint8_t type;               // 0x44
+    uint8_t cCellState;               // 0x44
 };
 
 struct Checker
@@ -212,7 +212,7 @@ bool Checker::TES_IsCellLoaded(Item* item, bool flag)
     bool result = false;
     if (item)
     {
-        int type = item->type;
+        int type = item->cCellState;
         switch (type)
         {
         case 3:
@@ -316,9 +316,9 @@ void TES::GetLoadedAreaRect(tagRECT& aOutRect, float afOffsetInside)
 
 // @f4 0x1400f74c0  shared/fileio/TES.cpp:1390
 namespace ns_TES_LineIntersectsLoadedCells {
-struct tagRECT { int a; int b; int c; int d; };
+struct tagRECT { int left; int top; int right; int bottom; };
 struct Flag { char pad[0x58]; void* active; };
-    struct TES { char pad0[0x48]; int cellX; int cellY; char pad1[0x88]; void* extra;
+    struct TES { char pad0[0x48]; int iCurrentGridX; int iCurrentGridY; char pad1[0x88]; void* pWorldSpace;
     void* LineIntersectsLoadedCells(void* a, void* b, NiPoint3& pos, float margin);
 };
 
@@ -336,13 +336,13 @@ void* TES::LineIntersectsLoadedCells(void* aStartPt, void* aEndPt, NiPoint3& aOu
     int m = (int)afOffsetInside;
     int half = (unsigned)uGridsToLoad_uValue_str >> 1;
     tagRECT loadedRect;
-    loadedRect.a = ((cellX - half) << 12) + m;
-    loadedRect.d = ((cellY - half) << 12) + m;
-    loadedRect.c = ((half + 1 + cellX) << 12) - m;
-    loadedRect.b = ((half + 1 + cellY) << 12) - m;
+    loadedRect.left = ((iCurrentGridX - half) << 12) + m;
+    loadedRect.bottom = ((iCurrentGridY - half) << 12) + m;
+    loadedRect.right = ((half + 1 + iCurrentGridX) << 12) - m;
+    loadedRect.top = ((half + 1 + iCurrentGridY) << 12) - m;
     void* pIntersectCell = 0;
     if (TES_LineVsRect(&loadedRect, aStartPt, aEndPt, &aOutputIntersectPt))
-        pIntersectCell = TESDataHandler_GetCellFromWorldCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, aOutputIntersectPt.x, aOutputIntersectPt.y, extra, 0);
+        pIntersectCell = TESDataHandler_GetCellFromWorldCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, aOutputIntersectPt.x, aOutputIntersectPt.y, pWorldSpace, 0);
     return pIntersectCell;
 }
 }   // namespace ns_TES_LineIntersectsLoadedCells
@@ -439,8 +439,8 @@ struct TES
     void* __restrict pTACCallbackData;
     TESRegion* pTACRegionFilter;
     Sky* pSky;
-    ImageSpaceModifierInstance* listActiveImageSpaceModifiers0;
-    void* listActiveImageSpaceModifiers1;
+    ImageSpaceModifierInstance* listActiveImageSpaceModifiers_m_item;
+    void* listActiveImageSpaceModifiers_m_pkNext;
     unsigned int iTotalToLoad;
     unsigned int iLoaded;
     unsigned __int64 CellCaptureStartTime;
@@ -595,24 +595,24 @@ struct TESQueuedHandles {
     uint32_t unk24;
     uint32_t unk28;
     uint32_t unk2c;
-    volatile long refCount;
+    volatile long iRefCount;
 };
 
-struct Object {
+struct BSAutoQueuedResourceCollection_TESModelDB_TESQueuedHandles {
     void** vtable;
-    TESQueuedHandles* ptr;
+    TESQueuedHandles* spCollection;
 };
 
-extern "C" void BSAutoQueuedResourceCollection_TESModelDB_TESQueuedHandles_dtor(Object* self)
+extern "C" void BSAutoQueuedResourceCollection_TESModelDB_TESQueuedHandles_dtor(BSAutoQueuedResourceCollection_TESModelDB_TESQueuedHandles* self)
 {
     self->vtable = &BSAutoQueuedResourceCollection_TESModelDB_TESQueuedHandles_vftable;
-    TESQueuedHandles* p = self->ptr;
+    TESQueuedHandles* p = self->spCollection;
     if (p != nullptr) {
         QueuedFile_QueueMe(p);
     }
-    TESQueuedHandles* q = self->ptr;
+    TESQueuedHandles* q = self->spCollection;
     if (q != nullptr) {
-        if (_InterlockedDecrement(&q->refCount) == 0) {
+        if (_InterlockedDecrement(&q->iRefCount) == 0) {
             FUN_VTABLE_DTOR dtor = reinterpret_cast<FUN_VTABLE_DTOR>(q->vtable[0]);
             dtor(q, 1);
         }
@@ -661,13 +661,13 @@ struct ImageSpaceModifierInstance {
 // A node of the intrusive list.  src: reasoned name
 struct Node {
     char pad00[8];
-    Node* next;      // +0x08
+    Node* m_pkNext;      // +0x08
 };
 
 // The owner destroyed here.  src: reasoned name
-struct Owner {
-    ImageSpaceModifierInstance* object;   // +0x00
-    Node* head;           // +0x08
+struct BSSimpleList_NiPointer_ImageSpaceModifierInstance {
+    ImageSpaceModifierInstance* m_item;   // +0x00
+    Node* m_pkNext;           // +0x08
 };
 
 // Frees one node block through the memory manager.  src: reasoned name
@@ -679,30 +679,30 @@ static __forceinline void FreeNode(void* block)
 }
 
 // Destroys the node list and releases the reference-counted object.  src: reasoned name
-void BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor(Owner* self)
+void BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor(BSSimpleList_NiPointer_ImageSpaceModifierInstance* self)
 {
-    while (self->head != NULL) {
-        Node* next = self->head->next;
-        self->head->next = NULL;
+    while (self->m_pkNext != NULL) {
+        Node* next = self->m_pkNext->m_pkNext;
+        self->m_pkNext->m_pkNext = NULL;
 
-        Node* node = self->head;
+        Node* node = self->m_pkNext;
         if (node != NULL) {
-            BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor((Owner*)node);
+            BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor((BSSimpleList_NiPointer_ImageSpaceModifierInstance*)node);
             FreeNode(node);
         }
 
-        self->head = next;
+        self->m_pkNext = next;
     }
 
-    if (self->object != NULL) {
-        ImageSpaceModifierInstance* object = self->object;
-        self->object = NULL;
+    if (self->m_item != NULL) {
+        ImageSpaceModifierInstance* object = self->m_item;
+        self->m_item = NULL;
         long count = _InterlockedDecrement((long*)&object->m_uiRefCount);
         if (count == 0)
             object->DeleteThis();
     }
 
-    ImageSpaceModifierInstance* remaining = self->object;
+    ImageSpaceModifierInstance* remaining = self->m_item;
     if (remaining != NULL && _InterlockedDecrement((long*)&remaining->m_uiRefCount) == 0)
         remaining->DeleteThis();
 }
@@ -785,23 +785,23 @@ void BGSDefaultObjectPtrArray::BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_d
 
 // @f4 0x1401062f0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESObjectCELL_BSScrapArrayAllocator_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_TESObjectCELL_ptr_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_TESObjectCELL_BSScrapArrayAllocator_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_TESObjectCELL_ptr_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_TESObjectCELL_BSScrapArrayAllocator_dtor()
+void BSTArray_TESObjectCELL_ptr_BSScrapArrayAllocator::BSTArray_TESObjectCELL_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -980,22 +980,22 @@ struct CellAttachDetachEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 
 // BSTEventSource<CellAttachDetachEvent>
-struct CellAttachDetachEventSource {
-    BSSpinLock lock;
-    CellAttachDetachEventSinkPtrArray sinks;
-    CellAttachDetachEventSinkPtrArray pendingRegisters;
-    CellAttachDetachEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_CellAttachDetachEvent {
+    BSSpinLock mLock;
+    CellAttachDetachEventSinkPtrArray pSinksA;
+    CellAttachDetachEventSinkPtrArray pPendingRegistersA;
+    CellAttachDetachEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_CellAttachDetachEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void CellAttachDetachEventSource::BSTEventSource_CellAttachDetachEvent_dtor()
+void BSTEventSource_CellAttachDetachEvent::BSTEventSource_CellAttachDetachEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_CellAttachDetachEvent_dtor
 
@@ -1035,22 +1035,22 @@ struct LoadingStatusChanged_EventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayB
 
 
 // BSTEventSource<LoadingStatusChanged::Event>
-struct LoadingStatusChanged_EventSource {
-    BSSpinLock lock;
-    LoadingStatusChanged_EventSinkPtrArray sinks;
-    LoadingStatusChanged_EventSinkPtrArray pendingRegisters;
-    LoadingStatusChanged_EventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_LoadingStatusChanged_Event {
+    BSSpinLock mLock;
+    LoadingStatusChanged_EventSinkPtrArray pSinksA;
+    LoadingStatusChanged_EventSinkPtrArray pPendingRegistersA;
+    LoadingStatusChanged_EventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_LoadingStatusChanged_Event_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void LoadingStatusChanged_EventSource::BSTEventSource_LoadingStatusChanged_Event_dtor()
+void BSTEventSource_LoadingStatusChanged_Event::BSTEventSource_LoadingStatusChanged_Event_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_LoadingStatusChanged_Event_dtor
 
@@ -1065,15 +1065,15 @@ struct NiRefObject {
 };
 
 // A counted reference; dropping the last one deletes the object.
-struct RefPointer {
-    ~RefPointer();
+struct NiPointer_ImageSpaceModifierInstance {
+    ~NiPointer_ImageSpaceModifierInstance();
 
-    NiRefObject* object;
+    NiRefObject* m_pObject;
 };
 
-RefPointer::~RefPointer()
+NiPointer_ImageSpaceModifierInstance::~NiPointer_ImageSpaceModifierInstance()
 {
-    NiRefObject* released = object;
+    NiRefObject* released = m_pObject;
     if (released && _InterlockedDecrement(&released->m_uiRefCount) == 0)
         released->DeleteThis();
 }
@@ -1081,7 +1081,7 @@ RefPointer::~RefPointer()
 
 // @f4 0x140106700  gamebryo/corelibs/nimain/nismartpointer.h:119
 namespace ns_NiPointer_LoadedAreaBound_dtor {
-struct LoadedAreaBound { virtual void slot0();virtual void DeleteThis();long count; }; struct Handle { LoadedAreaBound* object;void NiPointer_LoadedAreaBound_dtor(); };void Handle::NiPointer_LoadedAreaBound_dtor(){ LoadedAreaBound* current=object; if(current && _InterlockedDecrement(&current->count)==0) current->DeleteThis(); }
+struct LoadedAreaBound { virtual void slot0();virtual void DeleteThis();long m_uiRefCount; }; struct NiPointer_LoadedAreaBound { LoadedAreaBound* m_pObject;void NiPointer_LoadedAreaBound_dtor(); };void NiPointer_LoadedAreaBound::NiPointer_LoadedAreaBound_dtor(){ LoadedAreaBound* current=m_pObject; if(current && _InterlockedDecrement(&current->m_uiRefCount)==0) current->DeleteThis(); }
 }   // namespace ns_NiPointer_LoadedAreaBound_dtor
 
 // @f4 0x140106720  gamebryo/corelibs/nimain/nismartpointer.h:119
@@ -1089,18 +1089,18 @@ struct LoadedAreaBound { virtual void slot0();virtual void DeleteThis();long cou
 struct RefObject271 {
     virtual void Slot00();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct Pointer271 {
-    RefObject271* ptr;
+    RefObject271* m_pObject;
     void NiPointer_NiDirectionalLight_dtor();
 };
 
 void Pointer271::NiPointer_NiDirectionalLight_dtor()
 {
-    RefObject271* object = ptr;
-    if (object && !InterlockedDecrement(&object->refCount))
+    RefObject271* object = m_pObject;
+    if (object && !InterlockedDecrement(&object->m_uiRefCount))
         object->DeleteThis();
 }
 
@@ -1109,13 +1109,13 @@ struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
 void NiPointer_NiTexture_dtor(RefCounted** apObject)
 {
 	RefCounted* pObject = *apObject;
-	if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0)
+	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
 		pObject->DeleteThis();
 }
 
@@ -1253,25 +1253,25 @@ namespace ns_BSTSmartPointer_operator_assign_TESModelDB {
 struct IOTask {
     virtual ~IOTask();
     char unknown008[0x28];
-    volatile long refCount;
+    volatile long iRefCount;
 };
 
 // A counted pointer.  src: modding community (BSTSmartPointer)
-struct RefPtr {
-    IOTask* object;
+struct BSTSmartPointer {
+    IOTask* pPtr;
 
-    RefPtr* BSTSmartPointer_operator_assign_TESModelDB(IOTask* other);
+    BSTSmartPointer* BSTSmartPointer_operator_assign_TESModelDB(IOTask* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_TESModelDB(IOTask* apRhs)
+BSTSmartPointer* BSTSmartPointer::BSTSmartPointer_operator_assign_TESModelDB(IOTask* apRhs)
 {
-    IOTask* old = object;
+    IOTask* old = pPtr;
     if (apRhs != old) {
         if (apRhs)
-            _InterlockedIncrement(&apRhs->refCount);
-        object = apRhs;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
+            _InterlockedIncrement(&apRhs->iRefCount);
+        pPtr = apRhs;
+        if (old && _InterlockedDecrement(&old->iRefCount) == 0)
             delete old;
     }
     return this;
@@ -1289,21 +1289,21 @@ struct NiRefObject {
     long m_uiRefCount;                       // 0x08
 };
 
-struct RefCell42a {
-    NiRefObject* held;              // 0x00
+struct NiPointer_BSFadeNode {
+    NiRefObject* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSFadeNode_operator_assign_TES(RefCell42a* self, NiRefObject* apObject)
+NiPointer_BSFadeNode* NiPointer_BSFadeNode_operator_assign_TES(NiPointer_BSFadeNode* self, NiRefObject* apObject)
 {
-    NiRefObject* ptmp = self->held;
+    NiRefObject* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
@@ -1343,21 +1343,21 @@ struct NiRefObject {
     long m_uiRefCount;                       // 0x08
 };
 
-struct RefCell42a {
-    NiRefObject* held;              // 0x00
+struct NiPointer_LoadedAreaBound {
+    NiRefObject* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_LoadedAreaBound_operator_assign(RefCell42a* self, NiRefObject* apObject)
+NiPointer_LoadedAreaBound* NiPointer_LoadedAreaBound_operator_assign(NiPointer_LoadedAreaBound* self, NiRefObject* apObject)
 {
-    NiRefObject* ptmp = self->held;
+    NiRefObject* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
@@ -1397,21 +1397,21 @@ struct NiRefObject {
     long m_uiRefCount;                       // 0x08
 };
 
-struct RefCell42a {
-    NiRefObject* held;              // 0x00
+struct NiPointer_NiTexture {
+    NiRefObject* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiTexture_operator_assign_TES(RefCell42a* self, NiRefObject* apObject)
+NiPointer_NiTexture* NiPointer_NiTexture_operator_assign_TES(NiPointer_NiTexture* self, NiRefObject* apObject)
 {
-    NiRefObject* ptmp = self->held;
+    NiRefObject* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
@@ -1446,15 +1446,15 @@ namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_BSMaterialDB {
 
 void BSFixedString_operator_assign(RefPtr* self, const RefPtr* rhs);
 
-struct FlaggedHolder {
-    uint8_t flag;
-    RefPtr ref;
+struct BSResource_EntryDBTraits_CArgs {
+    uint8_t UserArgs;
+    RefPtr NameText;
 };
 
-FlaggedHolder* BSResource_EntryDBTraits_CArgs_operator_assign_BSMaterialDB(FlaggedHolder* self, const FlaggedHolder* arRhs)
+BSResource_EntryDBTraits_CArgs* BSResource_EntryDBTraits_CArgs_operator_assign_BSMaterialDB(BSResource_EntryDBTraits_CArgs* self, const BSResource_EntryDBTraits_CArgs* arRhs)
 {
-    self->flag = arRhs->flag;
-    BSFixedString_operator_assign(&self->ref, &arRhs->ref);
+    self->UserArgs = arRhs->UserArgs;
+    BSFixedString_operator_assign(&self->NameText, &arRhs->NameText);
     return self;
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_BSMaterialDB
@@ -1494,7 +1494,7 @@ public:
 
 	long DecRefCount()
 	{
-		long count = _InterlockedDecrement(&m_refCount);
+		long count = _InterlockedDecrement(&iRefCount);
 		if (count == 0) {
 			DeletingDestructor(1);
 		}
@@ -1506,7 +1506,7 @@ public:
 	void*         pRight;       // 18
 	void*         ppRoot;       // 20
 	void*         uiParentAndBlack;       // 28
-	volatile long m_refCount;  // 30
+	volatile long iRefCount;  // 30
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1540,7 +1540,7 @@ NiPointer<IOTask>& LazyObjectOwner106db0::BSAutoQueuedResourceCollection_operato
 		IOTask* old = m_object.m_object;
 		if (object != old) {
 			if (object) {
-				_InterlockedIncrement(&object->m_refCount);
+				_InterlockedIncrement(&object->iRefCount);
 			}
 			m_object.m_object = object;
 			if (old) {

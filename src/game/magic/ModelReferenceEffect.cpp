@@ -190,7 +190,7 @@ struct LocalBSFixedString
 {
     LocalBSFixedString() { BSFixedString_ctor(this); }
 
-    const char* data;
+    const char* pData;
 };
 
 template <class T>
@@ -249,8 +249,8 @@ struct LocalSimpleAnimationGraphManagerHolder
     LocalSimpleAnimationGraphManagerHolder() { SimpleAnimationGraphManagerHolder_ctor(this); }
 
     void** vftable;          // 00
-    void* graphManager;      // 08
-    void* loadingGraph;      // 10
+    void* spAnimationGraphManager;      // 08
+    void* spLoadingTask;      // 10
 };
 
 struct LocalBSTEventSink
@@ -268,9 +268,9 @@ struct ModelReferenceEffectBases : LocalReferenceEffect, LocalSimpleAnimationGra
     }
 };
 
-struct LocalModelReferenceEffect : ModelReferenceEffectBases
+struct ModelReferenceEffect : ModelReferenceEffectBases
 {
-    LocalModelReferenceEffect(ReferenceEffectController& arController);
+    ModelReferenceEffect(ReferenceEffectController& arController);
 
     LocalRefAttachTechniqueInput HitEffectArtData; // 68
     BGSLoadGameSubBuffer LoadedDataSubBuffer; // B0
@@ -280,7 +280,7 @@ struct LocalModelReferenceEffect : ModelReferenceEffectBases
     unsigned int uiFlags;                               // D0
 };
 
-LocalModelReferenceEffect::LocalModelReferenceEffect(ReferenceEffectController& arController) : ModelReferenceEffectBases(arController), uiFlags(0)
+ModelReferenceEffect::ModelReferenceEffect(ReferenceEffectController& arController) : ModelReferenceEffectBases(arController), uiFlags(0)
 {
     pArtObject = arController.GetHitEffectArt();
 }
@@ -302,7 +302,7 @@ public:
     ~BSFixedString() throw();
 
 private:
-    const char* text;
+    const char* pData;
 };
 
 class TESFile;
@@ -403,20 +403,20 @@ public:
 };
 
 struct BSAnimationUpdateData {
-    float timeDelta;
-    void* updateContext;
-    void* eventContext;
+    float fDeltaTime;
+    void* pOptionalEyePosition;
+    void* pUpdateFunctor;
     unsigned char updateMode;
     bool forceUpdate;
-    bool pauseAnimation;
-    bool updateGraph;
-    bool updateNodes;
-    bool dispatchEvents;
+    bool bForceUpdate;
+    bool bCanInterpolate;
+    bool bVisible;
+    bool bEnableFootIK;
 
     explicit BSAnimationUpdateData(float delta)
-        : timeDelta(delta), updateContext(nullptr), eventContext(nullptr), updateMode(0),
-          forceUpdate(false), pauseAnimation(false), updateGraph(true),
-          updateNodes(true), dispatchEvents(true)
+        : fDeltaTime(delta), pOptionalEyePosition(nullptr), pUpdateFunctor(nullptr), updateMode(0),
+          forceUpdate(false), bForceUpdate(false), bCanInterpolate(true),
+          bVisible(true), bEnableFootIK(true)
     {}
 };
 
@@ -456,23 +456,23 @@ public:
 
     virtual bool Deactivate(float easeOutTime, bool transition) throw();
 
-    unsigned int refCount;
-    BSFixedString name;
-    unsigned int arraySize;
-    unsigned int arrayGrowBy;
-    void* interpolators;
-    void* interpolatorIDs;
-    float weight;
-    void* textKeys;
-    CycleType cycleType;
-    float frequency;
-    float lastTime;
-    float startTime;
-    float stopTime;
-    float lastWeightedTime;
-    float lastScaledTime;
-    void* owner;
-    AnimState state;
+    unsigned int m_uiRefCount;
+    BSFixedString m_kName;
+    unsigned int m_uiArraySize;
+    unsigned int m_uiArrayGrowBy;
+    void* m_pkInterpArray;
+    void* m_pkIDTagArray;
+    float m_fSeqWeight;
+    void* m_spTextKeys;
+    CycleType m_eCycleType;
+    float m_fFrequency;
+    float m_fBeginKeyTime;
+    float m_fEndKeyTime;
+    float m_fLastTime;
+    float m_fWeightedLastTime;
+    float m_fLastScaledTime;
+    void* m_pkOwner;
+    AnimState m_eState;
 };
 
 class NiControllerManager {
@@ -619,9 +619,9 @@ bool ModelReferenceEffect::Update(float afTimeDelta) throw()
                 }
 
                 NiControllerSequence* sequence = manager->GetSequenceByName(name_ModelReferenceEffect_2);
-                if (sequence && !(sequence->startTime >= sequence->stopTime) &&
-                    sequence->state != NiControllerSequence::kInactive &&
-                    (sequence->cycleType == NiControllerSequence::kClamp || finished)) {
+                if (sequence && !(sequence->m_fEndKeyTime >= sequence->m_fLastTime) &&
+                    sequence->m_eState != NiControllerSequence::kInactive &&
+                    (sequence->m_eCycleType == NiControllerSequence::kClamp || finished)) {
                     finished = true;
                     sequence->Deactivate(0.0f, false);
                     lifetime = age;
@@ -787,11 +787,11 @@ public:
                 SaveDataEndian(&aValue, sizeof(T), sizeof(T), 0);
             } else {
                 const T copy = aValue;
-                const uint32_t uiSize = m_size + sizeof(T);
-                if (uiSize > m_capacity)
+                const uint32_t uiSize = iBufferPosition + sizeof(T);
+                if (uiSize > iBufferSize)
                     ExpandBuffer(uiSize);
-                *(T*)(m_buffer + m_size) = copy;
-                m_size = uiSize;
+                *(T*)(Buffer + iBufferPosition) = copy;
+                iBufferPosition = uiSize;
             }
         }
     }
@@ -800,9 +800,9 @@ protected:
     void ExpandBuffer(uint32_t auiSize);
 
 public:
-    char* m_buffer;         // 08
-    uint32_t m_capacity;    // 10
-    uint32_t m_size;        // 14
+    char* Buffer;         // 08
+    uint32_t iBufferSize;    // 10
+    uint32_t iBufferPosition;        // 14
 };
 
 class BGSArtObject;
@@ -815,7 +815,7 @@ public:
 };
 
 // src: PC_PDB_2019 (NiPointer<NiAVObject>)
-struct NiAVObjectPointer
+struct NiPointer_NiAVObject
 {
     NiAVObject* m_pObject;
 };
@@ -929,7 +929,7 @@ public:
     void* LoadedDataSubBuffer;                  // b0 BGSLoadGameSubBuffer
     BGSArtObject* pArtObject;                   // b8
     BGSArtObjectCloneTask* spCloneTask;                          // c0 NiPointer<BGSArtObjectCloneTask>
-    NiAVObjectPointer spArtObject3D;            // c8
+    NiPointer_NiAVObject spArtObject3D;            // c8
     uint32_t uiFlags;                           // d0
 };
 
@@ -945,10 +945,10 @@ void ModelReferenceEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
         const uint8_t ucversion = apSaveGameBuffer->GetVersion();
         apSaveGameBuffer->Write(ucversion);
         const uint32_t isizePosition = apSaveGameBuffer->StartVariableSizedValue();
-        const uint32_t uiposition = apSaveGameBuffer->m_size;
+        const uint32_t uiposition = apSaveGameBuffer->iBufferPosition;
         if (!SaveAnimationGraphManager(*saveStream, pSaveLoadGame->GetSaveAnimationGraphs()))
             TESObjectREFR::SaveControllerManager(pmanager, apSaveGameBuffer, -1.0f);
-        apSaveGameBuffer->SaveVariableSizedValue(apSaveGameBuffer->m_size - uiposition, isizePosition);
+        apSaveGameBuffer->SaveVariableSizedValue(apSaveGameBuffer->iBufferPosition - uiposition, isizePosition);
         saveStream->AnimationStreamSaveGame::~AnimationStreamSaveGame();
     }
     const uint32_t uisaveFlags = uiFlags & ~::ModelReferenceEffect::ART_READY;
@@ -1585,7 +1585,7 @@ class NiNode;
 struct RefAttachTechniqueInput
 {
     const void* const* vtable;
-    NiNode* data;
+    NiNode* spRoot;
 
     void BSAttachTechniques_AttachTechniqueInput_SetRoot(TargetItem* item);
 };
@@ -1609,7 +1609,7 @@ struct ModelReferenceEffect
     TESObjectCELL* pCell;
     void* unk20;
     void* unk28;
-    ReferenceEffectController* listener;
+    ReferenceEffectController* pController;
     void* unk38;
     void* unk40;
     void* unk48;
@@ -1639,17 +1639,17 @@ struct ModelReferenceEffect
 // Refreshes the tracked item when the owner actor is the global actor and tells the listener.
 void ModelReferenceEffect::ModelReferenceEffect_SwitchFirstThirdPerson()
 {
-    if ((flags & 1) && listener)
+    if ((flags & 1) && pController)
     {
         Actor* ptargetActor = ReferenceEffect_GetTargetActor();
         if (ptargetActor && ptargetActor == TESObjectREFR_pPlayerRefr)
         {
-            void* pfromNode = slot.data;
+            void* pfromNode = slot.spRoot;
             ModelReferenceEffect_DetachHitEffectArt();
             TargetItem* item = ptargetActor->GetCurrent3D()->IsNode();
             slot.BSAttachTechniques_AttachTechniqueInput_SetRoot(item);
             ModelReferenceEffect_AttachHitEffectArt();
-            listener->SwitchAttachedRoot(pfromNode, item);
+            pController->SwitchAttachedRoot(pfromNode, item);
         }
     }
 }
@@ -1663,7 +1663,7 @@ class BSAnimationGraphManager {
 public:
     virtual ~BSAnimationGraphManager();  // slot 0 (1 frees the memory)
 
-    volatile long refCount;  // 08
+    volatile long uiRefCount;  // 08
 };
 
 // src: modding community (an NiPointer to a node, released by hand)
@@ -1673,7 +1673,7 @@ struct ModelReferenceNodePointer {
     void Release() throw()
     {
         BSAnimationGraphManager* released = object;
-        if (released && _InterlockedDecrement(&released->refCount) == 0) {
+        if (released && _InterlockedDecrement(&released->uiRefCount) == 0) {
             delete released;
         }
     }
@@ -1718,16 +1718,16 @@ void ModelReferenceEffect_PostChangeAnimationManager(ModelReferenceEffect* base,
 
 // @f4 0x140c76440  game/magic/ModelReferenceEffect.cpp:652
 namespace ns_ModelReferenceEffect_SetupAnimEventSinks {
-struct Object;
+struct BSTSmartPointer_BShkbAnimationGraph;
 struct ModelReferenceEffect;
 struct BShkbAnimationGraph;
 struct Object4;
 struct Object5;
 struct NiRefObject;
 
-struct Object
+struct BSTSmartPointer_BShkbAnimationGraph
 {
-    BShkbAnimationGraph* m0; // +0x0
+    BShkbAnimationGraph* pPtr; // +0x0
 };
 
 struct ModelReferenceEffect
@@ -1766,11 +1766,11 @@ struct NiRefObject
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*);
 void* BSTEventSource_BSAnimationGraphEvent_RegisterSink(void*, void*);
 
-bool ModelReferenceEffect_SetupAnimEventSinks(ModelReferenceEffect* apArg1, Object* apArg2)
+bool ModelReferenceEffect_SetupAnimEventSinks(ModelReferenceEffect* apArg1, BSTSmartPointer_BShkbAnimationGraph* apArg2)
 {
     Object4* sptarget;
     int tmp2;
-    if (apArg2->m0 != 0)
+    if (apArg2->pPtr != 0)
     {
         void* value;
         if (((uint8_t*)apArg1 - 0x48) != 0)
@@ -1781,7 +1781,7 @@ bool ModelReferenceEffect_SetupAnimEventSinks(ModelReferenceEffect* apArg1, Obje
         {
             value = 0;
         }
-        BSTEventSource_BSAnimationGraphEvent_RegisterSink(&apArg2->m0->m68, value);
+        BSTEventSource_BSAnimationGraphEvent_RegisterSink(&apArg2->pPtr->m68, value);
         tmp2 = ((ModelReferenceEffect*)((uint8_t*)apArg1 - 0x10))->m0;
         sptarget = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &sptarget);
@@ -1789,7 +1789,7 @@ bool ModelReferenceEffect_SetupAnimEventSinks(ModelReferenceEffect* apArg1, Obje
         if (sptarget != 0)
         {
             Object5* value5 = (Object5*)sptarget;
-            BSTEventSource_BSAnimationGraphEvent_RegisterSink(&apArg2->m0->m68, &sptarget->m38);
+            BSTEventSource_BSAnimationGraphEvent_RegisterSink(&apArg2->pPtr->m68, &sptarget->m38);
             NiRefObject* sub = (NiRefObject*)&value5->m20;
             long result4 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
             if (((result4 - 1) & 0x3ff) == 0)
@@ -1812,13 +1812,13 @@ struct LoadBuffer {
 };
 
 
-struct StreamObject {
+struct AnimationStreamLoadGame {
     void** vtbl;
-    LoadBuffer* buffer;
+    LoadBuffer* apLoadGameBuffer;
 };
 
 struct Locals {
-    StreamObject stream;
+    AnimationStreamLoadGame stream;
     LoadBuffer buffer;
     BGSLoadFormData sub;
 };
@@ -1844,10 +1844,10 @@ void MemoryManager_UpdateInitState(void* allocator, void* state);
 void BGSLoadGameBuffer_ctor(LoadBuffer* buffer);
 void BGSLoadFormData_ctor(BGSLoadFormData* sub);
 void BGSLoadGameSubBuffer_CreateLoadFormData(void** slot, LoadBuffer* buffer, int flags);
-bool IAnimationGraphManagerHolder_LoadAnimationGraphManager(void* stream, StreamObject* source);
+bool IAnimationGraphManagerHolder_LoadAnimationGraphManager(void* stream, AnimationStreamLoadGame* source);
 void* NiControllerManager_GetNiControllerManager(void* handle);
 void TESObjectREFR_LoadControllerManager(void* obj, LoadBuffer* buffer, float value);
-void AnimationStreamLoadGame_dtor(StreamObject* stream);
+void AnimationStreamLoadGame_dtor(AnimationStreamLoadGame* stream);
 void BGSLoadGameBuffer_dtor(LoadBuffer* buffer);
 
 void ModelReferenceEffect::RestoreLoadedAnimationData()
@@ -1862,7 +1862,7 @@ void ModelReferenceEffect::RestoreLoadedAnimationData()
         BGSLoadGameSubBuffer_CreateLoadFormData(bufferSlot, &loadStream.buffer, 0);
 
         loadStream.stream.vtbl = AnimationStreamLoadGame_vftable;
-        loadStream.stream.buffer = &loadStream.buffer;
+        loadStream.stream.apLoadGameBuffer = &loadStream.buffer;
         if (!IAnimationGraphManagerHolder_LoadAnimationGraphManager(&stream, &loadStream.stream)) {
             void* obj = NiControllerManager_GetNiControllerManager(spArtObject3D);
             if (obj != 0)
@@ -1956,7 +1956,7 @@ namespace ns_ModelReferenceEffect_lambda_0ce778e0_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1968,11 +1968,11 @@ bool ModelReferenceEffect_lambda_0ce778e0_operator_call(void* context, Entry** a
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -2030,7 +2030,7 @@ namespace ns_ModelReferenceEffect_lambda_c1ca08a1_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -2042,11 +2042,11 @@ bool ModelReferenceEffect_lambda_c1ca08a1_operator_call(void* context, Entry** a
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

@@ -82,7 +82,7 @@ struct BSFadeNodeCuller {
 };
 
 struct HighActorCuller : MobIterOperator {
-    BSFadeNodeCuller mCuller;  // +0x10
+    BSFadeNodeCuller Culler;  // +0x10
     NiPointer spMBNode;   // +0x130
     NiPointer spMB;       // +0x138
     NiPointer spMBSphere; // +0x140

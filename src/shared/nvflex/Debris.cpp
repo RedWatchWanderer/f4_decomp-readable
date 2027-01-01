@@ -121,13 +121,13 @@ template <class T> struct DebrisArray : BSTArrayHeapAllocator, BSTArrayBase {
   }
 };
 struct DebrisTemplate {
-  void *geometry;
+  void *path;
   FlexExtAsset *asset;
   ~DebrisTemplate() {
     if (asset)
       flexExtDestroyAsset(asset);
-    if (geometry)
-      Free(geometry);
+    if (path)
+      Free(path);
   }
   static void operator delete(void *block) { Free(block); }
 };
@@ -376,8 +376,8 @@ struct DebrisTemplate;
 
 struct DebrisTemplate
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* path; // +0x0
+    void* asset; // +0x8
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -390,17 +390,17 @@ void NVFlex_UnloadDebris(DebrisTemplate* t)
 {
     if (t != 0)
     {
-        if (t->m8 != 0)
+        if (t->asset != 0)
         {
-            flexExtDestroyAsset(t->m8);
+            flexExtDestroyAsset(t->asset);
         }
-        void* value3 = t->m0;
-        if (t->m0 != 0)
+        void* value3 = t->path;
+        if (t->path != 0)
         {
-            void* value2 = t->m0;
+            void* value2 = t->path;
             if (MemoryManager_Instance_uiinitFence != 2)
             {
-                void* value = t->m0;
+                void* value = t->path;
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 value2 = value;
             }
@@ -461,7 +461,7 @@ extern void *AllocateDefaultAlignedBytes(size_t);
 namespace NVFlex {
 enum DebrisType { UnknownDebris = 25 };
 struct DebrisTemplate {
-  void *geometry, *asset;
+  void *path, *asset;
   float scale, frequency, normalVelocity, randomVelocity, lifetime;
 };
 struct CreatureDebris {
@@ -952,18 +952,18 @@ uint64_t std_basic_filebuf_char_std_char_traits_char_ctor(uint64_t self, uint64_
 
 // @f4 0x140260b90  VC/xstring:791
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_Debris {
-struct StrRep {
+struct std_basic_string_char {
     union { char buf[16]; char* ptr; };
-    uint64_t size;
-    uint64_t cap;
+    uint64_t _Mysize;
+    uint64_t _Myres;
 };
 
 void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(void* self, const char* s, uint64_t n);
 
-StrRep* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_Debris(StrRep* self, const char* _Ptr)
+std_basic_string_char* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_Debris(std_basic_string_char* self, const char* _Ptr)
 {
-    self->cap = 15;
-    self->size = 0;
+    self->_Myres = 15;
+    self->_Mysize = 0;
     self->buf[0] = 0;
     uint64_t n;
     if (!*_Ptr) n = 0; else n = strlen(_Ptr);
@@ -1056,9 +1056,9 @@ struct Stream {
     VTable* vtable;
 };
 
-struct Result {
-    Stream* stream;
-    uint8_t good;
+struct std_basic_ostream_char_sentry {
+    Stream* _Myostr;
+    uint8_t _Ok;
 };
 
 extern StreamBuf* (*imp_rdbuf_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_streambuf_DU_char_traits_D_std_2_XZ)(void* stream);
@@ -1071,19 +1071,19 @@ static inline void* getIos(Stream* stream)
     return reinterpret_cast<char*>(stream) + stream->vtable->unk04;
 }
 
-Result* std_basic_ostream_sentry_ctor(Result* out, Stream* _Ostr)
+std_basic_ostream_char_sentry* std_basic_ostream_sentry_ctor(std_basic_ostream_char_sentry* out, Stream* _Ostr)
 {
-    out->stream = _Ostr;
+    out->_Myostr = _Ostr;
 
     if (imp_rdbuf_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_streambuf_DU_char_traits_D_std_2_XZ(getIos(_Ostr)))
-        imp_rdbuf_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_streambuf_DU_char_traits_D_std_2_XZ(getIos(out->stream))->_Lock();
+        imp_rdbuf_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_streambuf_DU_char_traits_D_std_2_XZ(getIos(out->_Myostr))->_Lock();
 
     if (imp_good_ios_base_std_QEBA_NXZ(getIos(_Ostr))) {
         if (imp_tie_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_ostream_DU_char_traits_D_std_2_XZ(getIos(_Ostr)))
             imp_flush_basic_ostream_DU_char_traits_D_std_std_QEAAAEAV12_XZ(imp_tie_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_ostream_DU_char_traits_D_std_2_XZ(getIos(_Ostr)));
     }
 
-    out->good = imp_good_ios_base_std_QEBA_NXZ(getIos(_Ostr));
+    out->_Ok = imp_good_ios_base_std_QEBA_NXZ(getIos(_Ostr));
     return out;
 }
 }   // namespace ns_std_basic_ostream_sentry_ctor
@@ -1231,33 +1231,33 @@ extern "C" {
     extern void (*imp_1_basic_streambuf_DU_char_traits_D_std_std_UEAA_XZ)(void* obj);
 }
 
-struct FileBuf
+struct std_basic_filebuf_char
 {
     void* vptr;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
+    void* _Gfirst;
+    void* _Pfirst;
+    void* _IGfirst;
+    void* _IPfirst;
+    void* _Gnext;
+    void* _Pnext;
+    void* _IGnext;
+    void* _IPnext;
     void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    char* getStart;
-    char* getEnd;
-    void* unk78;
-    char unk80;
-    char unk81;
+    void* _IGcount;
+    void* _IPcount;
+    void* _Plocale;
+    char* _Set_eback;
+    char* _Set_egptr;
+    void* _Pcvt;
+    char _Mychar;
+    char _Wrotesome;
     char unk82;
     char unk83;
     char unk84;
     char unk85;
     char unk86;
     char unk87;
-    bool flag88;
+    bool _Closef;
     uint8_t unk89;
     uint8_t unk8a;
     uint8_t unk8b;
@@ -1265,24 +1265,24 @@ struct FileBuf
     uint8_t unk8d;
     uint8_t unk8e;
     uint8_t unk8f;
-    void* field90;
+    void* _Myfile;
 };
 
 void std_basic_filebuf_char_std_char_traits_char_close(void* obj);
 
-void std_basic_filebuf_char_std_char_traits_char_dtor(FileBuf* obj)
+void std_basic_filebuf_char_std_char_traits_char_dtor(std_basic_filebuf_char* obj)
 {
-    bool hasField = obj->field90 != 0;
+    bool hasField = obj->_Myfile != 0;
     obj->vptr = &std_basic_filebuf_char_std_char_traits_char_vftable;
     if (hasField)
     {
         char* current = imp_eback_basic_streambuf_DU_char_traits_D_std_std_IEBAPEADXZ(obj);
-        if (current == &obj->unk80)
+        if (current == &obj->_Mychar)
         {
-            imp_setg_basic_streambuf_DU_char_traits_D_std_std_IEAAXPEAD00_Z(obj, obj->getStart, obj->getEnd, obj->getEnd);
+            imp_setg_basic_streambuf_DU_char_traits_D_std_std_IEAAXPEAD00_Z(obj, obj->_Set_eback, obj->_Set_egptr, obj->_Set_egptr);
         }
     }
-    if (obj->flag88)
+    if (obj->_Closef)
     {
         std_basic_filebuf_char_std_char_traits_char_close(obj);
     }
@@ -1373,17 +1373,17 @@ namespace std
 
 typedef std::basic_ostream<char, std::char_traits<char> > OutputStream;
 
-struct StreamBufferLock
+struct std_basic_ostream_char__Sentry_base
 {
-    OutputStream* stream;
+    OutputStream* _Myostr;
 
     void std_basic_ostream_Sentry_base_dtor();
 };
 
-void StreamBufferLock::std_basic_ostream_Sentry_base_dtor()
+void std_basic_ostream_char__Sentry_base::std_basic_ostream_Sentry_base_dtor()
 {
-    if (stream->rdbuf())
-        stream->rdbuf()->_Unlock();
+    if (_Myostr->rdbuf())
+        _Myostr->rdbuf()->_Unlock();
 }
 }   // namespace ns_std_basic_ostream_Sentry_base_dtor
 
@@ -1557,20 +1557,20 @@ void MemoryManager_UpdateInitState(void* context, void* kind);
 void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
-struct ArrayObject {
+struct BSTArray_NVFlex_DebrisTemplate_ptr {
     BSTArrayHeapAllocator allocator;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 // Releases the array contents, then frees the object itself when the
 // destructor flags ask for deallocation.
-void* BSTArray_scalar_deleting_dtor_NVFlex(ArrayObject* object, uint32_t flags)
+void* BSTArray_scalar_deleting_dtor_NVFlex(BSTArray_NVFlex_DebrisTemplate_ptr* object, uint32_t flags)
 {
     if (object->allocator.data != 0) {
         object->allocator.Deallocate();
-        object->size = 0;
+        object->iSize = 0;
     }
-    BSTArrayBase_dtor(&object->size);
+    BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1600,7 +1600,7 @@ void MemoryManager_Deallocate(char* mgr, void* p, bool align);  // MemoryManager
 
 extern "C" char std_basic_filebuf_char_std_char_traits_char_vftable[];  // ??_7?$basic_filebuf@DU?$char_traits@D@std@@@std@@6B@
 
-struct BasicFilebuf
+struct std_basic_filebuf_char
 {
     void* vftable;     // 0x00
     char pad1[0x60];   // 0x08..0x67
@@ -1610,7 +1610,7 @@ struct BasicFilebuf
     bool _Closef;      // 0x88
     char pad3[7];      // 0x89..0x8f
     void* _Myfile;     // 0x90
-    ~BasicFilebuf() {}
+    ~std_basic_filebuf_char() {}
     void operator delete(void* p)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1621,7 +1621,7 @@ struct BasicFilebuf
 
 void* std_basic_filebuf_char_std_char_traits_char_scalar_deleting_dtor(void* p, unsigned int flags)
 {
-    BasicFilebuf* self = (BasicFilebuf*)p;
+    std_basic_filebuf_char* self = (std_basic_filebuf_char*)p;
     self->vftable = std_basic_filebuf_char_std_char_traits_char_vftable;
     if (self->_Myfile != 0)
     {
@@ -2437,12 +2437,12 @@ void std_basic_filebuf_char_std_char_traits_char_Initcvt(FBX* pthis, const cvt_t
 struct FileHolder
 {
     uint8_t unk00[0x90];
-    FILE* file;
+    FILE* _Myfile;
 };
 
 void std_basic_filebuf_char_std_char_traits_char_Lock(FileHolder* holder)
 {
-    FILE* file = holder->file;
+    FILE* file = holder->_Myfile;
     if (file != 0)
         _lock_file(file);
 }
@@ -2476,10 +2476,10 @@ protected:
 }
 
 // The buffer that owns the read area.  src: reasoned name
-struct StreamBuffer : std::basic_streambuf<char, std::char_traits<char> > {
+struct std_basic_filebuf_char : std::basic_streambuf<char, std::char_traits<char> > {
     uint8_t m_pad000[0x68];
-    char* m_pField68;         // +0x68
-    char* m_pField70;         // +0x70
+    char* _Set_eback;         // +0x68
+    char* _Set_egptr;         // +0x70
     uint8_t m_pad078[0x08];
     char m_buffer[0x100];     // +0x80
 
@@ -2487,10 +2487,10 @@ struct StreamBuffer : std::basic_streambuf<char, std::char_traits<char> > {
 };
 
 // Resets the read area when it has been fully consumed.  src: reasoned name
-void StreamBuffer::std_basic_filebuf_char_std_char_traits_char_Reset_back()
+void std_basic_filebuf_char::std_basic_filebuf_char_std_char_traits_char_Reset_back()
 {
     if (eback() == m_buffer)
-        setg(m_pField68, m_pField70, m_pField70);
+        setg(_Set_eback, _Set_egptr, _Set_egptr);
 }
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_Reset_back
 
@@ -2526,39 +2526,39 @@ namespace std
     };
 }
 
-class FilePutbackBuffer : public std::basic_streambuf<char, std::char_traits<char> >
+class std_basic_filebuf_char : public std::basic_streambuf<char, std::char_traits<char> >
 {
-    char* savedBegin;
-    char* savedEnd;
-    const void* conversion;
-    char putback;
+    char* _Set_eback;
+    char* _Set_egptr;
+    const void* _Pcvt;
+    char _Mychar;
 
 public:
     void std_basic_filebuf_char_std_char_traits_char_Set_back();
 };
 
-void FilePutbackBuffer::std_basic_filebuf_char_std_char_traits_char_Set_back()
+void std_basic_filebuf_char::std_basic_filebuf_char_std_char_traits_char_Set_back()
 {
-    if (eback() != &putback)
+    if (eback() != &_Mychar)
     {
-        savedBegin = eback();
-        savedEnd = egptr();
+        _Set_eback = eback();
+        _Set_egptr = egptr();
     }
-    setg(&putback, &putback, &putback + 1);
+    setg(&_Mychar, &_Mychar, &_Mychar + 1);
 }
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_Set_back
 
 // @f4 0x140262450  VC/fstream:361
 namespace ns_std_basic_filebuf_char_std_char_traits_char_Unlock {
-struct Object
+struct std_basic_filebuf_char
 {
     uint8_t unknown000[0x90];
-    FILE* file;
+    FILE* _Myfile;
 };
 
-void std_basic_filebuf_char_std_char_traits_char_Unlock(Object* object)
+void std_basic_filebuf_char_std_char_traits_char_Unlock(std_basic_filebuf_char* object)
 {
-    FILE* file = object->file;
+    FILE* file = object->_Myfile;
     if (file != nullptr)
         _unlock_file(file);
 }
@@ -2713,26 +2713,26 @@ String& String::Append(size_t _Count, char _Ch)
 
 // @f4 0x140262900  VC/xstring:1148
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris_2 {
-struct SmallString
+struct std_basic_string_char
 {
     union
     {
         char buffer[16];
         char* allocation;
     };
-    size_t length;
-    size_t capacity;
+    size_t _Mysize;
+    size_t _Myres;
 
     char* Data()
     {
-        return sizeof(buffer) <= capacity ? std::addressof(*allocation) : buffer;
+        return sizeof(buffer) <= _Myres ? std::addressof(*allocation) : buffer;
     }
 
     void EndAt(size_t count)
     {
-        length = count;
+        _Mysize = count;
         char* destination;
-        if (capacity >= sizeof(buffer))
+        if (_Myres >= sizeof(buffer))
         {
             destination = allocation;
         }
@@ -2752,7 +2752,7 @@ struct SmallString
         else
         {
             char* destination;
-            if (capacity >= sizeof(buffer))
+            if (_Myres >= sizeof(buffer))
             {
                 destination = allocation;
             }
@@ -2767,26 +2767,26 @@ struct SmallString
     bool Grow(size_t count);
 };
 
-void std_basic_string_char_std_char_traits_char_std_allocator_char_Copy(SmallString* string, size_t requestedCapacity, size_t oldLength);
+void std_basic_string_char_std_char_traits_char_std_allocator_char_Copy(std_basic_string_char* string, size_t requestedCapacity, size_t oldLength);
 
-__forceinline bool SmallString::Grow(size_t count)
+__forceinline bool std_basic_string_char::Grow(size_t count)
 {
     if (count > SIZE_MAX - 1)
     {
         std::_Xlength_error("string too long");
     }
-    if (capacity < count)
+    if (_Myres < count)
     {
-        std_basic_string_char_std_char_traits_char_std_allocator_char_Copy(this, count, length);
+        std_basic_string_char_std_char_traits_char_std_allocator_char_Copy(this, count, _Mysize);
     }
     else if (count == 0)
     {
-        std::char_traits<char>::assign(Data()[length = count], char());
+        std::char_traits<char>::assign(Data()[_Mysize = count], char());
     }
     return 0 < count;
 }
 
-SmallString* std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris_2(SmallString* string, size_t _Count, char _Ch)
+std_basic_string_char* std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris_2(std_basic_string_char* string, size_t _Count, char _Ch)
 {
     if (_Count == SIZE_MAX)
     {
@@ -2813,38 +2813,38 @@ namespace ns_std_basic_filebuf_char_std_char_traits_char_close {
 extern int std_basic_filebuf_char_std_char_traits_char_Init_Stinit;
 
 // Stand-in for the standard file stream buffer (closes the C stream).
-class FileBuffer : public std::basic_streambuf<char> {
+class std_basic_filebuf_char : public std::basic_streambuf<char> {
 public:
     bool std_basic_filebuf_char_std_char_traits_char_Endwrite();
-    FileBuffer* std_basic_filebuf_char_std_char_traits_char_close();
+    std_basic_filebuf_char* std_basic_filebuf_char_std_char_traits_char_close();
 
-    void* unk68;
-    void* unk70;
-    void* converter;
-    char putBackChar;
-    bool wroteSome;
-    int state;
-    bool closeFile;
-    FILE* file;
+    void* _Set_eback;
+    void* _Set_egptr;
+    void* _Pcvt;
+    char _Mychar;
+    bool _Wrotesome;
+    int _State;
+    bool _Closef;
+    FILE* _Myfile;
 };
 
-FileBuffer* FileBuffer::std_basic_filebuf_char_std_char_traits_char_close()
+std_basic_filebuf_char* std_basic_filebuf_char::std_basic_filebuf_char_std_char_traits_char_close()
 {
-    FileBuffer* result = this;
-    if (file == 0)
+    std_basic_filebuf_char* result = this;
+    if (_Myfile == 0)
         result = 0;
     else {
         if (!std_basic_filebuf_char_std_char_traits_char_Endwrite())
             result = 0;
-        if (fclose(file) != 0)
+        if (fclose(_Myfile) != 0)
             result = 0;
     }
-    closeFile = false;
-    wroteSome = false;
+    _Closef = false;
+    _Wrotesome = false;
     _Init();
-    file = 0;
-    state = std_basic_filebuf_char_std_char_traits_char_Init_Stinit;
-    converter = 0;
+    _Myfile = 0;
+    _State = std_basic_filebuf_char_std_char_traits_char_Init_Stinit;
+    _Pcvt = 0;
     return result;
 }
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_close
@@ -2866,19 +2866,19 @@ std::error_condition error_category::std_error_category_default_error_condition(
 // Private stand-ins (Q5 debt): the table root pointer lives at +0x00 and its
 // element index at +0x10; the addressed cell (not its value) is written out.
 struct RootObj {
-    unsigned long long base;       // 0x00 — qword array pointer
+    unsigned long long pBuffer;       // 0x00 — qword array pointer
     unsigned long long f08;        // 0x08
-    unsigned int index;            // 0x10
+    unsigned int iSize;            // 0x10
 };
 
 unsigned long long* BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_end(RootObj* src, unsigned long long* dst)
 {
-    if (src->index == 0) {
+    if (src->iSize == 0) {
         *dst = 0;
         return dst;
     }
-    unsigned long long* cells = reinterpret_cast<unsigned long long*>(src->base);
-    *dst = reinterpret_cast<unsigned long long>(cells + src->index);
+    unsigned long long* cells = reinterpret_cast<unsigned long long*>(src->pBuffer);
+    *dst = reinterpret_cast<unsigned long long>(cells + src->iSize);
     return dst;
 }
 
@@ -2898,14 +2898,14 @@ bool std_char_traits_char_eq_int_type(const int *first, const int *second)
 // @f4 0x140262b80  VC/system_error:415
 // A lookup key: an owning object and an id.
 struct QueryKey {
-    uint32_t id;
-    const void* owner;
+    uint32_t _Myval;
+    const void* _Mycat;
 };
 
 // Tells whether the key belongs to `owner` and carries `id`.
 bool std_error_category_equivalent_error_code(const void* owner, const QueryKey* key, uint32_t id)
 {
-    return owner == key->owner && key->id == id;
+    return owner == key->_Mycat && key->_Myval == id;
 }
 
 // @f4 0x140262ba0  VC/system_error:408
@@ -2930,22 +2930,22 @@ std::string& EraseStringSuffix(std::string& text, std::string::size_type _Off)
 namespace ns_std_basic_filebuf_char_std_char_traits_char_imbue {
 std::codecvt_base* std_use_facet_std_codecvt_char_char_int(const std::locale& locale);
 
-struct StreamBufferLayout {
+struct std_basic_filebuf_char {
     uint8_t unknown000[0x78];
-    std::codecvt_base* facet;
+    std::codecvt_base* _Pcvt;
 };
 
 struct InitAccess : std::basic_streambuf<char> {
     using std::basic_streambuf<char>::_Init;
 };
 
-void std_basic_filebuf_char_std_char_traits_char_imbue(StreamBufferLayout* object, const std::locale& _Loc)
+void std_basic_filebuf_char_std_char_traits_char_imbue(std_basic_filebuf_char* object, const std::locale& _Loc)
 {
     std::codecvt_base* facet = std_use_facet_std_codecvt_char_char_int(_Loc);
     if (facet->always_noconv())
-        object->facet = 0;
+        object->_Pcvt = 0;
     else {
-        object->facet = facet;
+        object->_Pcvt = facet;
         ((InitAccess*)object)->_Init();
     }
 }
@@ -2955,10 +2955,10 @@ void std_basic_filebuf_char_std_char_traits_char_imbue(StreamBufferLayout* objec
 namespace ns_std_Generic_error_category_message {
 namespace std { __declspec(dllimport) const char* __cdecl _Syserror_map(int); }
 
-struct StrRep {
+struct std_basic_string_char {
     union { char buf[16]; char* ptr; };
-    uint64_t size;
-    uint64_t cap;
+    uint64_t _Mysize;
+    uint64_t _Myres;
 };
 
 void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(void* self, const char* s, uint64_t n);
@@ -2966,15 +2966,15 @@ void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris
 struct _Generic_error_category {
     virtual void v0();
     virtual void name();
-    StrRep* message(StrRep* out, int err);
+    std_basic_string_char* message(std_basic_string_char* out, int err);
 };
 
-StrRep* _Generic_error_category::message(StrRep* out, int _Errcode)
+std_basic_string_char* _Generic_error_category::message(std_basic_string_char* out, int _Errcode)
 {
     const char* s = std::_Syserror_map(_Errcode);
     if (!s) s = "unknown error";
-    out->cap = 15;
-    out->size = 0;
+    out->_Myres = 15;
+    out->_Mysize = 0;
     out->buf[0] = 0;
     uint64_t n;
     if (!*s) n = 0; else n = strlen(s);
@@ -3059,7 +3059,7 @@ extern "C" bool std_basic_filebuf_char_std_char_traits_char_Endwrite(void* self)
 extern "C" void std_basic_filebuf_char_std_char_traits_char_Reset_back(void* self);
 
 // The file buffer members this step touches.  src: RTTI
-class FileBuffer : public std::basic_streambuf<char, std::char_traits<char> >
+class std_basic_filebuf_char : public std::basic_streambuf<char, std::char_traits<char> >
 {
 public:
     StreamPosition seekoff(long long off, int way);
@@ -3076,7 +3076,7 @@ private:
 };
 
 // Changes the file position by off in the given direction.  src: RTTI
-StreamPosition FileBuffer::seekoff(long long _Off, int _Way)
+StreamPosition std_basic_filebuf_char::seekoff(long long _Off, int _Way)
 {
     fpos_t _Fileposition;
 
@@ -3102,40 +3102,40 @@ namespace std {
 __declspec(dllimport) extern const long long _BADOFF;
 }
 
-struct StreamPos {
-    long long offset;
-    fpos_t position;
-    int state;
+struct std_fpos_int {
+    long long _Myoff;
+    fpos_t _Fpos;
+    int _Mystate;
 
-    StreamPos(long long off, fpos_t pos, int st) : offset(off), position(pos), state(st) {}
+    std_fpos_int(long long off, fpos_t pos, int st) : _Myoff(off), _Fpos(pos), _Mystate(st) {}
 };
 
-struct FileBuf {
+struct std_basic_filebuf_char {
     char pad[0x84];
-    int state;
+    int _State;
     char pad2[0x90 - 0x88];
-    FILE* file;
+    FILE* _Myfile;
 
-    StreamPos SeekPos(StreamPos pos);
+    std_fpos_int SeekPos(std_fpos_int pos);
 };
 
-bool std_basic_filebuf_char_std_char_traits_char_Endwrite(FileBuf* buf);
-void std_basic_filebuf_char_std_char_traits_char_Reset_back(FileBuf* buf);
+bool std_basic_filebuf_char_std_char_traits_char_Endwrite(std_basic_filebuf_char* buf);
+void std_basic_filebuf_char_std_char_traits_char_Reset_back(std_basic_filebuf_char* buf);
 
 // src: reasoned name (standard library file buffer, seek to a stored position)
-StreamPos FileBuf::SeekPos(StreamPos _Pos)
+std_fpos_int std_basic_filebuf_char::SeekPos(std_fpos_int _Pos)
 {
-    fpos_t _Fileposition = _Pos.position;
-    long long offset = _Pos.offset;
-    if (this->file == 0 || !std_basic_filebuf_char_std_char_traits_char_Endwrite(this)
-        || fsetpos(this->file, &_Fileposition) != 0
-        || (offset != 0 && _fseeki64(this->file, offset, SEEK_CUR) != 0)
-        || fgetpos(this->file, &_Fileposition) != 0) {
-        return StreamPos(std::_BADOFF, 0, 0);
+    fpos_t _Fileposition = _Pos._Fpos;
+    long long offset = _Pos._Myoff;
+    if (this->_Myfile == 0 || !std_basic_filebuf_char_std_char_traits_char_Endwrite(this)
+        || fsetpos(this->_Myfile, &_Fileposition) != 0
+        || (offset != 0 && _fseeki64(this->_Myfile, offset, SEEK_CUR) != 0)
+        || fgetpos(this->_Myfile, &_Fileposition) != 0) {
+        return std_fpos_int(std::_BADOFF, 0, 0);
     }
-    this->state = _Pos.state;
+    this->_State = _Pos._Mystate;
     std_basic_filebuf_char_std_char_traits_char_Reset_back(this);
-    return StreamPos(0, _Fileposition, this->state);
+    return std_fpos_int(0, _Fileposition, this->_State);
 }
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_seekpos
 
@@ -3228,7 +3228,7 @@ std::basic_filebuf<char, std::char_traits<char> >::setbuf(char* _Buffer, __int64
 // @f4 0x1402636c0  VC/fstream:590
 namespace ns_std_basic_filebuf_char_std_char_traits_char_sync {
 // The file stream buffer of the C++ runtime, as far as this function uses it.
-struct FileBuffer
+struct std_basic_filebuf_char
 {
     virtual void unk00();
     virtual void _Lock();
@@ -3238,13 +3238,13 @@ struct FileBuffer
     int std_basic_filebuf_char_std_char_traits_char_sync();
 
     uint8_t unk08[0x88];
-    FILE*   file; // 0x90
+    FILE*   _Myfile; // 0x90
 };
 
 // sync: flushes the put area and the C stream; -1 only when the C stream fails to flush.
-int FileBuffer::std_basic_filebuf_char_std_char_traits_char_sync()
+int std_basic_filebuf_char::std_basic_filebuf_char_std_char_traits_char_sync()
 {
-    return (file == NULL || overflow(EOF) == EOF || 0 <= fflush(file)) ? 0 : -1;
+    return (_Myfile == NULL || overflow(EOF) == EOF || 0 <= fflush(_Myfile)) ? 0 : -1;
 }
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_sync
 

@@ -27,15 +27,15 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 template<class T> class NiPointer {
 public:
-    T *ptr;
-    NiPointer() : ptr(0) {}
-    ~NiPointer() { if (ptr) ptr->DecRefCount(); }
+    T *m_pObject;
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
     void Set(T *object) {
-        if (ptr != object) {
-            T *old = ptr;
+        if (m_pObject != object) {
+            T *old = m_pObject;
             if (object)
                 object->IncRefCount();
-            ptr = object;
+            m_pObject = object;
             if (old)
                 old->DecRefCount();
         }
@@ -55,12 +55,12 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
         HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
         out.Set(static_cast<TESObjectREFR *>(entry.object));
         if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-            (out.ptr->m_uiRefCount >> 11) != index)
+            (out.m_pObject->m_uiRefCount >> 11) != index)
             out.Set(0);
     } else {
         out.Set(0);
     }
-    return out.ptr != 0;
+    return out.m_pObject != 0;
 }
 
 extern void ExtraDataList_dtor(ExtraDataList *);
@@ -79,13 +79,13 @@ public:
     }
 };
 struct ExtraOwner {
-    ExtraDataList *ptr;
-    ExtraOwner(ExtraDataList *extra) : ptr(extra) {
-        if (ptr)
-            _InterlockedIncrement(reinterpret_cast<long *>(&ptr->uiRefCount));
+    ExtraDataList *pPtr;
+    ExtraOwner(ExtraDataList *extra) : pPtr(extra) {
+        if (pPtr)
+            _InterlockedIncrement(reinterpret_cast<long *>(&pPtr->uiRefCount));
     }
     ~ExtraOwner() {
-        ExtraDataList *extra = ptr;
+        ExtraDataList *extra = pPtr;
         if (extra)
             extra->Release();
     }
@@ -124,10 +124,10 @@ struct KeywordChance {
     unsigned chance;
 };
 struct INSTANCE_FILTER {
-    unsigned levelOverride;
-    unsigned char tierStartLevel, altLevelsPerTier;
-    bool epic;
-    BSScrapArray<KeywordChance> keywordChances;
+    unsigned uiLevelOverride;
+    unsigned char cTierStartLevel, cAltLevelsPerTier;
+    bool bEpic;
+    BSScrapArray<KeywordChance> KeywordChanceA;
 };
 class ContainerItemExtra {
     TESForm *pOwnerForm;
@@ -202,9 +202,9 @@ TESObjectREFR *PlaceAtMeHelper(const NiPoint3 &aPos, const NiPoint3 &aRot, TESOb
                         unsigned count = unsigned(item.count) < auiCount ? item.count : auiCount;
                         ExtraOwner extra(new (MemoryManager::Instance().Allocate(
                             sizeof(ExtraDataList), 0, false)) ExtraDataList);
-                        extra.ptr->SetCount(short(count < 32767 ? count : 32767));
+                        extra.pPtr->SetCount(short(count < 32767 ? count : 32767));
                         NEW_REFR_DATA refData(aPos, aRot, item.object, apCell, apWorld,
-                                              extra.ptr, 0, abForcePersist, abInitiallyDisable);
+                                              extra.pPtr, 0, abForcePersist, abInitiallyDisable);
                         handle = BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData);
                         auiCount -= count;
                         item.count = 0;
@@ -215,8 +215,8 @@ TESObjectREFR *PlaceAtMeHelper(const NiPoint3 &aPos, const NiPoint3 &aRot, TESOb
                         NiPointer<TESObjectREFR> spplacedref;
                         RefHandle placed = handle;
                         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(placed, spplacedref);
-                        if (item.overrideName && spplacedref.ptr)
-                            spplacedref.ptr->spExtraList.pPtr->SetOverrideName(item.overrideName);
+                        if (item.overrideName && spplacedref.m_pObject)
+                            spplacedref.m_pObject->spExtraList.pPtr->SetOverrideName(item.overrideName);
                         --item.count;
                         --auiCount;
                     }
@@ -229,9 +229,9 @@ TESObjectREFR *PlaceAtMeHelper(const NiPoint3 &aPos, const NiPoint3 &aRot, TESOb
         TESBoundObject *object = static_cast<TESBoundObject *>(&arObject);
         if (object->cFormType == kAmmo) {
             ExtraOwner extra(new (operator_new(sizeof(ExtraDataList))) ExtraDataList);
-            extra.ptr->SetCount(short(auiCount < 32767 ? auiCount : 32767));
+            extra.pPtr->SetCount(short(auiCount < 32767 ? auiCount : 32767));
             NEW_REFR_DATA refData(aPos, aRot, object, apCell, apWorld,
-                                  extra.ptr, 0, abForcePersist, abInitiallyDisable);
+                                  extra.pPtr, 0, abForcePersist, abInitiallyDisable);
             handle = BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData);
         } else {
             NEW_REFR_DATA refData(aPos, aRot, object, apCell, apWorld,
@@ -244,8 +244,8 @@ TESObjectREFR *PlaceAtMeHelper(const NiPoint3 &aPos, const NiPoint3 &aRot, TESOb
         NiPointer<TESObjectREFR> spplacedref;
         RefHandle placed = handle;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(placed, spplacedref);
-        if (spplacedref.ptr) {
-            pplacedRef = spplacedref.ptr;
+        if (spplacedref.m_pObject) {
+            pplacedRef = spplacedref.m_pObject;
             if (abTransient)
                 TESObjectREFR_SetWantsDelete(pplacedRef, true);
             if (apAttachParent)

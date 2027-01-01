@@ -83,7 +83,7 @@ uint64_t Scaleform_GFx_ZLibFile_ctor(ZLibFile* self, uint8_t* psourceFile)
 // @f4 0x1423ffc60  Scaleform/gfx/GFx_ZLibFile.cpp:77
 namespace ns_Scaleform_GFx_ZLibFileImpl_ctor {
 // The zlib stream state (Windows x64 layout: uLong is 32 bits).  src: zlib 1.2.7 (z_stream)
-struct z_stream {
+struct z_stream_s {
     const uint8_t* next_in;
     uint32_t avail_in;
     uint32_t total_in;
@@ -100,7 +100,7 @@ struct z_stream {
     uint32_t reserved;
 };
 
-int32_t inflateInit_2(z_stream* stream, const char* version, int32_t streamSize);
+int32_t inflateInit_2(z_stream_s* stream, const char* version, int32_t streamSize);
 
 // The zlib version string the stream is checked against ("1.2.7").
 
@@ -121,52 +121,52 @@ void Scaleform_RefCountImpl_AddRef(File* source);
 void Scaleform_RefCountImpl_Release(File* source);
 
 // A counted pointer to a source stream.  src: modding community (BSTSmartPointer)
-class SourcePointer {
+class Scaleform_Ptr_Scaleform_File {
 public:
-    SourcePointer() : object(0) {}
-    SourcePointer& operator=(File* incoming) {
+    Scaleform_Ptr_Scaleform_File() : pObject(0) {}
+    Scaleform_Ptr_Scaleform_File& operator=(File* incoming) {
         if (incoming) {
             Scaleform_RefCountImpl_AddRef(incoming);
         }
-        if (object) {
-            Scaleform_RefCountImpl_Release(object);
+        if (pObject) {
+            Scaleform_RefCountImpl_Release(pObject);
         }
-        object = incoming;
+        pObject = incoming;
         return *this;
     }
-    File* operator->() const { return object; }
+    File* operator->() const { return pObject; }
 
-    File* object;
+    File* pObject;
 };
 
 // The part of the inflated output not handed out yet.
 struct PendingRange {
-    uint32_t offset;
-    uint32_t size;
+    uint32_t BacktrackTail;
+    uint32_t BacktrackSize;
 };
 
 // Inflates data read from a source stream.  src: reasoned name (wraps zlib inflate)
-struct InflateReader {
-    InflateReader(File* source);
+struct Scaleform_GFx_ZLibFileImpl {
+    Scaleform_GFx_ZLibFileImpl(File* source);
 
-    SourcePointer source;
-    z_stream stream;
-    uint32_t sourceSize;
-    uint32_t sourceRead;
-    bool finished;
-    uint32_t failed;
-    uint32_t pending;
+    Scaleform_Ptr_Scaleform_File pIn;
+    z_stream_s ZStream;
+    uint32_t InitialStreamPos;
+    uint32_t LogicalStreamPos;
+    bool AtEofFlag;
+    uint32_t ErrorCode;
+    uint32_t UserPos;
     PendingRange range;
 };
 
 // Takes source (holding a reference) and starts inflating it.
-InflateReader::InflateReader(File* pin) {
-    source = pin;
-    sourceSize = pin->Tell();
-    sourceRead = 0;
-    finished = false;
-    failed = 0;
-    z_stream* zs = &stream;
+Scaleform_GFx_ZLibFileImpl::Scaleform_GFx_ZLibFileImpl(File* pin) {
+    pIn = pin;
+    InitialStreamPos = pin->Tell();
+    LogicalStreamPos = 0;
+    AtEofFlag = false;
+    ErrorCode = 0;
+    z_stream_s* zs = &ZStream;
     zs->zalloc = Scaleform_GFx_ZLibAllocFunc;
     zs->opaque = this;
     zs->next_in = 0;
@@ -177,12 +177,12 @@ InflateReader::InflateReader(File* pin) {
     zs->data_type = 0;
     zs->adler = 0;
     zs->reserved = 0;
-    if (inflateInit_2(zs, "1.2.7", sizeof(z_stream)) != 0) {
-        failed = 1;
+    if (inflateInit_2(zs, "1.2.7", sizeof(z_stream_s)) != 0) {
+        ErrorCode = 1;
     } else {
-        range.offset = 0;
-        range.size = 0;
-        pending = 0;
+        range.BacktrackTail = 0;
+        range.BacktrackSize = 0;
+        UserPos = 0;
     }
 }
 }   // namespace ns_Scaleform_GFx_ZLibFileImpl_ctor
@@ -282,13 +282,13 @@ extern "C" void Scaleform_RefCountImpl_Release(void* self);
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
 struct ZLibFileImpl {
-    void* ptr;
+    void* pIn;
 };
 
 extern "C" ZLibFileImpl* Scaleform_GFx_ZLibFileImpl_scalar_deleting_dtor(ZLibFileImpl* self, uint32_t flags)
 {
-    if (self->ptr != nullptr) {
-        Scaleform_RefCountImpl_Release(self->ptr);
+    if (self->pIn != nullptr) {
+        Scaleform_RefCountImpl_Release(self->pIn);
     }
     if (flags & 1) {
         void* obj = Scaleform_Memory_pGlobalHeap;
@@ -401,10 +401,10 @@ bool Scaleform_GFx_ZLibFile_Flush()
 // @f4 0x1423fff90  Scaleform/gfx/GFx_ZLibFile.cpp:464
 struct Obj {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pImpl;
 };
 
-int Scaleform_GFx_ZLibFile_GetErrorCode(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x6c) : 0; }
+int Scaleform_GFx_ZLibFile_GetErrorCode(Obj* self) { return self->pImpl ? *(int*)(self->pImpl + 0x6c) : 0; }
 
 // @f4 0x1423fffa0  Scaleform/gfx/GFx_ZLibFile.cpp:424
 class Scaleform_GFx_ZLibFile_GetFilePath_Object
@@ -420,13 +420,13 @@ struct Scaleform_GFx_ZLibFile_GetFilePath_Owner
     void* Scaleform_GFx_ZLibFile_GetFilePath();
 
     uint8_t                 unk00[0x10];
-    Scaleform_GFx_ZLibFile_GetFilePath_Object** handle; // 0x10
+    Scaleform_GFx_ZLibFile_GetFilePath_Object** pImpl; // 0x10
 };
 
 void* Scaleform_GFx_ZLibFile_GetFilePath_Owner::Scaleform_GFx_ZLibFile_GetFilePath()
 {
-    if (handle)
-        return (*handle)->GetFilePath();
+    if (pImpl)
+        return (*pImpl)->GetFilePath();
     return NULL;
 }
 
@@ -629,7 +629,7 @@ public:
 
 struct ZLibFileImpl
 {
-    File* source;
+    File* pIn;
     z_stream_s stream;
     uint8_t unk28[0x64 - 0x28];
     uint32_t LogicalStreamPos;
@@ -637,7 +637,7 @@ struct ZLibFileImpl
     uint8_t unk69[3];
     uint32_t ErrorCode;
     uint8_t unk70[0x107c - 0x70];
-    uint8_t input[0x1000];
+    uint8_t DataBuffer[0x1000];
 
     uint32_t Scaleform_GFx_ZLibFileImpl_InflateFromStream(uint8_t* buffer, int size);
 };
@@ -652,10 +652,10 @@ uint32_t ZLibFileImpl::Scaleform_GFx_ZLibFileImpl_InflateFromStream(uint8_t* dst
     {
         if (stream.avail_in == 0)
         {
-            int read = source->Read(input, 0x1000);
+            int read = pIn->Read(DataBuffer, 0x1000);
             if (read == 0)
                 break;
-            stream.next_in = input;
+            stream.next_in = DataBuffer;
             stream.avail_in = read;
         }
         int result = inflate(&stream, 2);
@@ -835,19 +835,19 @@ uint64_t Scaleform_GFx_ZLibFileImpl_Reset(uint64_t self)
 
 // @f4 0x1424003f0  Scaleform/gfx/GFx_ZLibFile.cpp:379
 struct Scaleform_GFx_ZLibFileImpl_RewindUnusedBytes_Struct {
-    void* unk00;
+    void* pIn;
     uint32_t unk08;
     uint32_t unk0c;
-    uint32_t unk10;
+    uint32_t ZStream_avail_in;
 };
 
 extern "C" void Scaleform_GFx_ZLibFileImpl_RewindUnusedBytes(Scaleform_GFx_ZLibFileImpl_RewindUnusedBytes_Struct* self)
 {
-    if (self->unk10 > 0) {
-        void* obj = self->unk00;
+    if (self->ZStream_avail_in > 0) {
+        void* obj = self->pIn;
         uint32_t result = reinterpret_cast<Scaleform::File*>(obj)->Tell();
-        void* obj2 = self->unk00;
-        uint32_t arg = result - self->unk10;
+        void* obj2 = self->pIn;
+        uint32_t arg = result - self->ZStream_avail_in;
         reinterpret_cast<Scaleform::File*>(obj2)->Seek(arg, 0);
     }
 }
@@ -927,22 +927,22 @@ void Scaleform_GFx_ZLibFile_SkipBytes(ZLibFile* apThis, unsigned __int64 numByte
 struct Target
 {
     char pad00[0x70];
-    int value;                  // 0x70
+    int UserPos;                  // 0x70
 };
 
 struct Holder
 {
     char pad00[0x10];
-    Target* target;   // 0x10
+    Target* pImpl;   // 0x10
 
     int Scaleform_GFx_ZLibFile_Tell();
 };
 
 int Holder::Scaleform_GFx_ZLibFile_Tell()
 {
-    if (!target)
+    if (!pImpl)
         return -1;
-    return target->value;
+    return pImpl->UserPos;
 }
 
 // @f4 0x142400590  Scaleform/gfx/GFx_ZLibFile.cpp:473

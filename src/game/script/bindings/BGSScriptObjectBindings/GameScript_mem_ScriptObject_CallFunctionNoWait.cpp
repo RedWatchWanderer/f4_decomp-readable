@@ -117,7 +117,7 @@ namespace BSScript
     private:
         void Cleanup();
 
-        uint64_t uiType;    // +0x00
+        uint64_t VarType;    // +0x00
         uint64_t uiValue;   // +0x08
     };
 

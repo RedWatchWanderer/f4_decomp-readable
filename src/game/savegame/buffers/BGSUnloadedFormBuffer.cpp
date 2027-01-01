@@ -41,19 +41,19 @@ uint32_t LoadGameSizeFromBuffer(char* buf, uint32_t& outSize, SIZE_TYPE sizeType
 void SaveGameSizeToFile(BGSSaveLoadFile* file, uint32_t size, SIZE_TYPE sizeType);
 
 struct FormBuffer {
-    char* data;
+    char* Buffer;
 };
 
 struct ChangeFlags {
-    uint32_t v;
+    uint32_t iFlags;
 };
 
 void BGSUnloadedFormBuffer_Save(FormBuffer* self, BGSSaveLoadFile* apFile, uint32_t aiFormID, ChangeFlags aiChangeFlags) {
-    char* pbuffer = self->data;
+    char* pbuffer = self->Buffer;
     char* ptempBuffer = pbuffer + 2;
     ChangeFormHeader hdr;
     hdr.id.SetNumericID(aiFormID);
-    hdr.changeFlags = aiChangeFlags.v;
+    hdr.changeFlags = aiChangeFlags.iFlags;
     hdr.type = static_cast<uint8_t>(pbuffer[0]);
     hdr.version = static_cast<uint8_t>(pbuffer[1]);
     apFile->Write(&hdr, sizeof(hdr));
@@ -83,9 +83,9 @@ struct BGSUnloadedFormBuffer {
 };
 
 struct Header {
-    uint8_t unk00;
-    uint8_t unk00_hi;
-    uint8_t unk02;
+    uint8_t FormIDIndex_cData1;
+    uint8_t FormIDIndex_cData2;
+    uint8_t FormIDIndex_cData3;
     uint8_t unk03[4];
     uint8_t unk07[2];
 };
@@ -99,9 +99,9 @@ void SaveGameSizeToBuffer(uint8_t* dest, uint32_t size, uint32_t sizeType);
 void BGSUnloadedFormBuffer::Load(Object* apFile)
 {
     Header header;
-    header.unk00 = 0;
-    header.unk00_hi = 0;
-    header.unk02 = 0;
+    header.FormIDIndex_cData1 = 0;
+    header.FormIDIndex_cData2 = 0;
+    header.FormIDIndex_cData3 = 0;
     *(uint32_t*)&header.unk03 = 0;
     *(uint16_t*)&header.unk07 = 0;
 
@@ -250,11 +250,11 @@ uint32_t BGSUnloadedFormBuffer_GetSizeType(char* self)
 // @f4 0x140d0b0e0  game/savegame/buffers/BGSLoadGameBuffer.h:68
 struct UnkObject {
     uint64_t unk00;
-    void* unk08;
+    void* Buffer_pBuffer;
 };
 
 void* BGSLoadGameBuffer_QBufferPtr(UnkObject* self) {
-    return self->unk08;
+    return self->Buffer_pBuffer;
 }
 
 // @f4 0x140d0b0f0  game/savegame/buffers/BGSSaveLoadBuffer.h:83

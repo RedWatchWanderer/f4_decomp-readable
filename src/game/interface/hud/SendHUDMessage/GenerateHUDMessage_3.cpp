@@ -59,9 +59,9 @@ public:
 
     // src: reasoned names (set from GenerateHUDMessage's parameters)
     char cPad08[0x18 - 0x08];
-    BSFixedString sType;        // 18
+    BSFixedString MessageType;        // 18
     char cPad20[0x28 - 0x20];
-    BSFixedStringCS sText;      // 28
+    BSFixedStringCS String;      // 28
     char cPad30[0x3c - 0x30];
     bool bFlag;                 // 3C
     char cPad3D[0x48 - 0x3d];
@@ -89,9 +89,9 @@ void GenerateHUDMessage(const BSFixedString& arType, bool abFlag, const char* ap
     {
         std::unique_ptr<HUDData> phudData(new HUDData);
         HUDData* pData = phudData.get();   // Q14: the fields are filled through the raw pointer (kept in a register across the calls)
-        pData->sType = arType;
+        pData->MessageType = arType;
         pData->bFlag = abFlag;
-        pData->sText << apString;
+        pData->String << apString;
         pData->fValue = afValue;
         UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;   // Q14: the queue is read before the menu name is fetched
         pQueue->AddMessage(InterfaceStrings::QHUDMenu(), UI_MESSAGE_UPDATE, phudData);

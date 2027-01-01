@@ -150,7 +150,7 @@ public:
     hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
     uint8_t m_cachedBindables[0x10];                       // +18
     bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanges;                               // +29
+    bool m_hasEnableChanged;                               // +29
 };
 // A node of a behavior graph.  src: modding community (Buffout 4 PDB)
 class hkbNode : public hkbBindable {
@@ -321,15 +321,15 @@ struct Elem16 {
 class hkbJigglerModifier : public hkbNode {
 public:
     virtual ~hkbJigglerModifier();
-    hkPodArray<hkReferencedObject*> m_unk58; // +0x58
+    hkPodArray<hkReferencedObject*> m_jigglerGroups; // +0x58
     uint8_t unk68[0x08];                     // +0x68
-    hkPodArray<Elem16> m_unk70;              // +0x70
-    hkPodArray<Elem16> m_unk80;              // +0x80
+    hkPodArray<Elem16> m_currentVelocitiesWS;              // +0x70
+    hkPodArray<Elem16> m_currentPositions;              // +0x80
 };
 
 hkbJigglerModifier::~hkbJigglerModifier() {
-    for (int32_t i = 0; i < m_unk58.m_size; ++i) {
-        m_unk58.m_data[i]->removeReference();
+    for (int32_t i = 0; i < m_jigglerGroups.m_size; ++i) {
+        m_jigglerGroups.m_data[i]->removeReference();
     }
 }
 }   // namespace ns_hkbJigglerModifier_dtor

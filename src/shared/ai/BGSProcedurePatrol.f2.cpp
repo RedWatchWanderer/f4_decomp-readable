@@ -226,13 +226,13 @@ public:
 class PatrolActorPackageData {
 public:
   void *vtable;
-  int patrolState;
+  int eState;
   RefHandle GetCurrentReference() throw();
 };
 class BGSProcessContext;
 struct CleanupContext {
-  Actor *actor;
-  void *packageContext;
+  Actor *rActor;
+  void *rActorPackage;
 };
 class IProcedureTreeExecState {
 public:
@@ -255,11 +255,11 @@ class BGSProcedurePatrolExecState {
 public:
   char treeState[0x10];
   PatrolActorPackageData *pPatrolData;
-  IProcedureTreeExecState *pIdleMarkerState;
+  IProcedureTreeExecState *pUseIdleMarkerExecState;
   char travelState[0x28];
-  BSTSmartPointer<PathingRequest> spCurrentRequest;
+  BSTSmartPointer<PathingRequest> spPathRequest;
   char queueState[0x28];
-  bool bPathThroughReference;
+  bool bPathThroughMarker;
 
 protected:
   friend class BGSProcedurePatrol;
@@ -272,8 +272,8 @@ struct BGSProcessParams {
 };
 class BGSProcessContext {
 public:
-  BGSProcessParams *pData;
-  BGSProcedurePatrolExecState *pExecState;
+  BGSProcessParams *rParams;
+  BGSProcedurePatrolExecState *rExecState;
   void SetNodeFailed() throw();
 };
 extern BGSAIOperationsMeter *BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
@@ -295,23 +295,23 @@ protected:
 void BGSProcedurePatrol::StartTravelToRef(BGSProcessContext &arContext,
                                           bool abRideHorse,
                                           bool abImperative) const throw() {
-  BGSProcedurePatrolExecState &state = *arContext.pExecState;
-  bool wasPathThrough = state.bPathThroughReference;
-  state.bPathThroughReference = false;
-  if (state.pIdleMarkerState) {
-    CleanupContext cleanUpContext = {arContext.pData->rProcessingActor,
-                                     arContext.pData->rActorPackage};
-    state.pIdleMarkerState->CleanUp(cleanUpContext);
-    IProcedureTreeExecState *old = state.pIdleMarkerState;
+  BGSProcedurePatrolExecState &state = *arContext.rExecState;
+  bool wasPathThrough = state.bPathThroughMarker;
+  state.bPathThroughMarker = false;
+  if (state.pUseIdleMarkerExecState) {
+    CleanupContext cleanUpContext = {arContext.rParams->rProcessingActor,
+                                     arContext.rParams->rActorPackage};
+    state.pUseIdleMarkerExecState->CleanUp(cleanUpContext);
+    IProcedureTreeExecState *old = state.pUseIdleMarkerExecState;
     if (old) {
       const BSFixedString &name = old->GetName();
       StateFactory *factory = BSTFactoryManager_GetFactory_IProcedureTreeExecState(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), name);
       if (factory)
         factory->Destroy(old);
     }
-    state.pIdleMarkerState = 0;
+    state.pUseIdleMarkerExecState = 0;
   }
-  Actor &actor = *arContext.pData->rProcessingActor;
+  Actor &actor = *arContext.rParams->rProcessingActor;
   if (BGSProcedureBase_MountOrDismountHorse(arContext, abRideHorse))
     return;
   if (actor.movement.IsFlying() && !actor.movement.IsCruising())
@@ -327,7 +327,7 @@ void BGSProcedurePatrol::StartTravelToRef(BGSProcessContext &arContext,
     if (process) {
       process->SetTarget(&actor, href);
       BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->LogPathing();
-      BSTSmartPointer<PathingRequest> &request = state.spCurrentRequest;
+      BSTSmartPointer<PathingRequest> &request = state.spPathRequest;
       BuildAppropriatePathingRequest(arContext, *spref,
                                      state.GetPatrolPointRadius(), request);
       if (!actor.pCurrentProcess->GetCurrentHeadTrackType()) {
@@ -337,16 +337,16 @@ void BGSProcedurePatrol::StartTravelToRef(BGSProcessContext &arContext,
         else if (spref->IsHeadingMarkerReference())
           request->Goal.SetHeading(spref->Angle.z);
       }
-      state.bPathThroughReference =
+      state.bPathThroughMarker =
           ShouldPathThroughReference(arContext, *spref);
       if (wasPathThrough)
         request->Start.SetHeading(actor.movement.GetMovementHeading());
-      state.pPatrolData->patrolState = 2;
-      if (!state.bPathThroughReference)
+      state.pPatrolData->eState = 2;
+      if (!state.bPathThroughMarker)
         request->Goal.fNormalizedSpeedAtGoal = 0;
       actor.SetPathfindingGoal(request.pPtr);
       PathingRequest *pathThrough =
-          state.bPathThroughReference ? request.pPtr : 0;
+          state.bPathThroughMarker ? request.pPtr : 0;
       SetDesiredMoveModeAndPathingSpeed_AIProcess(actor, *process, pathThrough,
                     actor.GetDistanceSqFromReference(spref, false, false, true),
                     state.GetPatrolPointRadius());
@@ -639,8 +639,8 @@ struct BGSProcessParams {
 };
 class BGSProcessContext {
 public:
-  BGSProcessParams *pData;
-  BGSProcedurePatrolExecState *pExecState;
+  BGSProcessParams *rParams;
+  BGSProcedurePatrolExecState *rExecState;
   void SetNodeFailed() throw();
 };
 class BGSProcedurePatrol {
@@ -671,8 +671,8 @@ extern const float BSPathingRequest_fDefaultActorRadiusC;
 // src: PC_PDB_2019 0x1406ef2c0
 void BGSProcedurePatrol::StartTravelToRefLow(BGSProcessContext &arContext,
                                              bool abRideHorse) const throw() {
-  Actor *ractor = arContext.pData->rProcessingActor;
-  BGSProcedurePatrolExecState *state = arContext.pExecState;
+  Actor *ractor = arContext.rParams->rProcessingActor;
+  BGSProcedurePatrolExecState *state = arContext.rExecState;
   AIProcess *pproc = ractor->pCurrentProcess;
   if (!pproc)
     return;
@@ -859,11 +859,11 @@ struct BGSProcessParams {
 };
 class BGSProcessContext {
 public:
-  BGSProcessParams *pData;
-  BGSProcedurePatrolExecState *pExecState;
+  BGSProcessParams *rParams;
+  BGSProcedurePatrolExecState *rExecState;
   void SetNodeFailed() throw();
   void AtReference() {
-    BGSProcedurePatrolExecState *current = pExecState;
+    BGSProcedurePatrolExecState *current = rExecState;
     current->pPatrolData->fCurrentTimeAtReference = 0;
     current->pPatrolData->eState = ::PatrolActorPackageData::PATROL_STATE_AT_REF;
   }
@@ -878,8 +878,8 @@ extern PlayerCharacter *pPlayer_2;
 class ActorPackage {
 public:
   char packageAndTarget[0x24];
-  unsigned flags;
-  bool HasFlag(unsigned bit) const { return (flags >> bit) & 1; }
+  unsigned iModifiedPackageFlag;
+  bool HasFlag(unsigned bit) const { return (iModifiedPackageFlag >> bit) & 1; }
 };
 class BSPathingLocation {
 public:
@@ -935,8 +935,8 @@ float BGSProcedurePatrol::TravelingToNextRefLow(BGSProcessContext &arContext,
                                                 bool abRideHorse,
                                                 float afTimeRemaining) const
     throw() {
-  Actor *ractor = arContext.pData->rProcessingActor;
-  BGSProcedurePatrolExecState *state = arContext.pExecState;
+  Actor *ractor = arContext.rParams->rProcessingActor;
+  BGSProcedurePatrolExecState *state = arContext.rExecState;
   AIProcess *pproc = ractor->pCurrentProcess;
   if (!pproc)
     return 0;
@@ -1061,19 +1061,19 @@ public:
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 template <class T> class NiPointer {
 public:
-  T *ptr;
+  T *m_pObject;
   explicit NiPointer(const RefHandle &h) throw();
-  NiPointer() throw() : ptr(0) {}
+  NiPointer() throw() : m_pObject(0) {}
   ~NiPointer() throw() {
-    if (ptr)
-      ptr->DecRefCount();
+    if (m_pObject)
+      m_pObject->DecRefCount();
   }
   void Set(T *value) throw() {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         value->IncRefCount();
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->DecRefCount();
     }
@@ -1103,13 +1103,13 @@ public:
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) ||
           ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) !=
+          (static_cast<unsigned>(spSmartPointerOut.m_pObject->refCount) >> 11) !=
               index) {
         aHandle.handle = 0;
         spSmartPointerOut.Set(0);
       }
     }
-    return spSmartPointerOut.ptr != 0;
+    return spSmartPointerOut.m_pObject != 0;
   }
 
   static bool GetSmartPointer(
@@ -1124,17 +1124,17 @@ public:
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) ||
           ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) !=
+          (static_cast<unsigned>(spSmartPointerOut.m_pObject->refCount) >> 11) !=
               index) {
         spSmartPointerOut.Set(0);
       }
     }
-    return spSmartPointerOut.ptr != 0;
+    return spSmartPointerOut.m_pObject != 0;
   }
 };
 template <>
 inline NiPointer<TESObjectREFR>::NiPointer(const RefHandle &h) throw()
-    : ptr(0) {
+    : m_pObject(0) {
   BSPointerHandleManagerInterface<TESObjectREFR,
                                   HandleManager>::GetSmartPointer(h, *this);
 }
@@ -1210,11 +1210,11 @@ float BGSProcedurePatrol::AtRefLow(BGSProcessContext &arContext,
   NiPointer<TESObjectREFR> spref;
   BSPointerHandleManagerInterface<TESObjectREFR,
                                   HandleManager>::GetSmartPointer(href, spref);
-  if (!spref.ptr) {
+  if (!spref.m_pObject) {
     BGSProcessContext_SetNodeFailed(&arContext);
     return 0;
   }
-  TESObjectREFR *ref = spref.ptr;
+  TESObjectREFR *ref = spref.m_pObject;
   float waitTime = BGSProcedurePatrol_GetWaitTimeForPatrolPoint(this, arContext.GetPackageData(), ref);
   const float currentTime = state.data->fCurrentTimeAtReference;
   float wait = waitTime - currentTime;
@@ -1229,9 +1229,9 @@ float BGSProcedurePatrol::AtRefLow(BGSProcessContext &arContext,
       return 0;
     }
     NiPointer<TESObjectREFR> spnewref(state.data->GetCurrentReference());
-    if (spnewref.ptr &&
-        (spnewref.ptr == ref || ref->GetPosition().DistanceSquared(
-                                    spnewref.ptr->GetPosition()) < 0.001f))
+    if (spnewref.m_pObject &&
+        (spnewref.m_pObject == ref || ref->GetPosition().DistanceSquared(
+                                    spnewref.m_pObject->GetPosition()) < 0.001f))
       remaining = 0;
     RefHandle hnewRef = state.data->GetCurrentReference();
     if (href == hnewRef) {
@@ -1254,7 +1254,7 @@ struct NiRefObject
 {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long count;              // 0x08
+    volatile long m_uiRefCount;              // 0x08
 };
 
 class TESBoundObject
@@ -1300,15 +1300,15 @@ struct TESObjectREFR
     char pad00[0x20];
     NiRefObject handleRefObject;   // 0x20
     char pad30[0xe0 - 0x30];
-    TESBoundObject* baseObject;            // 0xe0
+    TESBoundObject* data_pObjectReference;            // 0xe0
 };
 
-struct SmartPtr
+struct BSPointerHandleSmartPointer
 {
-    TESObjectREFR* ptr;
+    TESObjectREFR* m_pObject;
 };
 
-bool ResolveHandle(const uint32_t* handle, SmartPtr& out);
+bool ResolveHandle(const uint32_t* handle, BSPointerHandleSmartPointer& out);
 const uint32_t* PatrolActorPackageData_GetCurrentReference(void* patrolData, uint32_t* out) throw();
 
 extern const float BSPathingRequest_fDefaultActorRadiusC;
@@ -1326,14 +1326,14 @@ float BGSProcedurePatrolExecState::GetPatrolPointRadius()
 {
     float fradius = fStandardPatrolPointRadius;
     uint32_t handle;
-    SmartPtr spref;
+    BSPointerHandleSmartPointer spref;
     const uint32_t* resolved = PatrolActorPackageData_GetCurrentReference(pPatrolData, &handle);
-    spref.ptr = 0;
+    spref.m_pObject = 0;
     ResolveHandle(resolved, spref);
-    TESObjectREFR* refr = spref.ptr;
+    TESObjectREFR* refr = spref.m_pObject;
     if (refr)
     {
-        TESBoundObject* base = refr->baseObject;
+        TESBoundObject* base = refr->data_pObjectReference;
         if (base->cFormType == IDLM_ID)
             fradius = BSPathingRequest_fDefaultActorRadiusC;
         else if (fradius == 0.0f || base->IsHeadingMarker())
@@ -1342,7 +1342,7 @@ float BGSProcedurePatrolExecState::GetPatrolPointRadius()
                 fradius = BSPathingRequest_fDefaultActorRadiusC;
         }
         NiRefObject* o = &refr->handleRefObject;
-        if (((_InterlockedExchangeAdd(&o->count, -1) - 1) & 0x3ff) == 0)
+        if (((_InterlockedExchangeAdd(&o->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
             o->DeleteThis();
     }
     return fradius;

@@ -35,26 +35,26 @@ static const ReferenceQueries *Queries(const TESObjectREFR *reference)
 template <class T> class NiPointer
 {
   public:
-    T *ptr;
-    NiPointer() : ptr(nullptr)
+    T *m_pObject;
+    NiPointer() : m_pObject(nullptr)
     {
     }
     void Swap(NiPointer &other)
     {
-        T *old = ptr;
-        ptr = other.ptr;
-        other.ptr = old;
+        T *old = m_pObject;
+        m_pObject = other.m_pObject;
+        other.m_pObject = old;
     }
-    T *operator->() const { return ptr; }
-    operator T *() const { return ptr; }
+    T *operator->() const { return m_pObject; }
+    operator T *() const { return m_pObject; }
     NiPointer &operator=(const NiPointer &other)
     {
-        if (ptr != other.ptr)
+        if (m_pObject != other.m_pObject)
         {
-            T *previous = ptr;
-            if (other.ptr)
-                other.ptr->IncRefCount();
-            ptr = other.ptr;
+            T *previous = m_pObject;
+            if (other.m_pObject)
+                other.m_pObject->IncRefCount();
+            m_pObject = other.m_pObject;
             if (previous)
                 previous->DecRefCount();
         }
@@ -62,12 +62,12 @@ template <class T> class NiPointer
     }
     NiPointer &operator=(T *incoming)
     {
-        T *previous = ptr;
+        T *previous = m_pObject;
         if (previous != incoming)
         {
             if (incoming)
                 incoming->IncRefCount();
-            ptr = incoming;
+            m_pObject = incoming;
             if (previous)
                 previous->DecRefCount();
         }
@@ -75,8 +75,8 @@ template <class T> class NiPointer
     }
     ~NiPointer()
     {
-        if (ptr)
-            ptr->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
 
   private:
@@ -111,7 +111,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(Handle &handle
         reference = static_cast<T *>(entry.object);
         if (!(entry.state & (1u << 26)) ||
             (entry.state & 0x3e00000) != generation ||
-            (reference.ptr->BSHandleRefObject::m_uiRefCount >> 11) != index)
+            (reference.m_pObject->BSHandleRefObject::m_uiRefCount >> 11) != index)
         {
             handle.iBits = 0;
             reference = nullptr;
@@ -121,7 +121,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(Handle &handle
     {
         reference = nullptr;
     }
-    return reference.ptr != nullptr;
+    return reference.m_pObject != nullptr;
 }
 
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> ReferenceHandles;
@@ -348,20 +348,20 @@ struct PackageSchedule
 {
     unsigned char calendar[5];
     unsigned char padding[3];
-    unsigned int duration;
+    unsigned int PSData_iDuration;
 };
-static_assert(offsetof(PackageSchedule, duration) == 8, "package schedule duration");
+static_assert(offsetof(PackageSchedule, PSData_iDuration) == 8, "package schedule duration");
 
 struct TESPackage : TESForm // src: PC_PDB_2019
 {
     const NiPoint3 GetLocationCoord(Actor *);
     TESObjectREFR *GetLocationReference(Actor *);
     float GetPackageRadiusActorToRefTarget(Actor *, bool);
-    const PackageSchedule *GetSchedule() const { return &schedule; }
+    const PackageSchedule *GetSchedule() const { return &packSched; }
 
     bool UsesLocationGoal() const
     {
-        return ((flags >> 2) & 1u) != 0;
+        return ((PackData_iPackFlags >> 2) & 1u) != 0;
     }
     bool GetOncePerDay();
     bool GetIsCreated();
@@ -371,19 +371,19 @@ struct TESPackage : TESForm // src: PC_PDB_2019
     virtual bool IsActorAtSecondLocation(Actor *, Actor *, bool, float, bool);
     virtual bool IsActorAtRefTarget(Actor *, int);
 
-    unsigned int flags;
-    unsigned char type;
+    unsigned int PackData_iPackFlags;
+    unsigned char PackData_cPackType;
     unsigned char pad1[0x13];
-    PackageLocation *location;
+    PackageLocation *pPackLoc;
     unsigned char locationFields[0x50 - 0x40];
-    PackageSchedule schedule;
+    PackageSchedule packSched;
     unsigned char scheduleEnd[0xc0 - 0x5c];
-    int procedureType;
+    int ePROCEDURE_TYPE;
 };
 
-static_assert(offsetof(TESPackage, schedule) == 0x50, "package schedule");
-static_assert(offsetof(TESPackage, flags) == 0x20, "package flags");
-static_assert(offsetof(TESPackage, procedureType) == 0xc0, "package procedure type");
+static_assert(offsetof(TESPackage, packSched) == 0x50, "package schedule");
+static_assert(offsetof(TESPackage, PackData_iPackFlags) == 0x20, "package flags");
+static_assert(offsetof(TESPackage, ePROCEDURE_TYPE) == 0xc0, "package procedure type");
 
 static inline bool PackageForcesRun(const ActorPackage &package)
 {
@@ -400,7 +400,7 @@ static __forceinline void ReleaseAcquire(AIProcess *process)
 static __forceinline void FinishAcquisition(AIProcess *process, TESPackage *package)
 {
     if (process->pAcquireObject && process->iNumberItemsActivate <= 0)
-        AIProcess_SetProcedureIndexRunning(process, Procedure_GetProcedureCount(package->procedureType) - 1);
+        AIProcess_SetProcedureIndexRunning(process, Procedure_GetProcedureCount(package->ePROCEDURE_TYPE) - 1);
     else if (process->pAcquireObject)
     {
         AIProcess_ClearTarget(process);
@@ -410,7 +410,7 @@ static __forceinline void FinishAcquisition(AIProcess *process, TESPackage *pack
 static __forceinline void EndProcedureAction(AIProcess *process, TESPackage *package)
 {
     SetByteBitAtDEMask1(reinterpret_cast<unsigned char *>(process), true);
-    const int type = package->procedureType;
+    const int type = package->ePROCEDURE_TYPE;
     if (Procedure_Action[type][AIProcess_GetCurrentProcedureIndex(process)] == 0x37)
         AIProcess_SetCurrentActionComplete(process, true);
 }
@@ -527,7 +527,7 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
     }
 
     ObjectRefHandle originalTarget = hTarget;
-    if (package->type == 0x1c)
+    if (package->PackData_cPackType == 0x1c)
     {
         if (target == pPlayer_2 && pHigh != nullptr && pHigh->b574 != 0)
         {
@@ -601,7 +601,7 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
                     {
                         AIProcess_ClearFurniture(this, *apActor, SIT_SLEEP_COUNT);
                         if (abInterateindex)
-                            if (package->procedureType == 2)
+                            if (package->ePROCEDURE_TYPE == 2)
                                 AIProcess_AddToProcedureIndexRunning(this, apActor, -1);
                             else
                                 AIProcess_AddToProcedureIndexRunning(this, apActor, 1);
@@ -627,10 +627,10 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
         if (!moveMode && !pathingFailed)
         {
             TESPackage *runOnce = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this);
-            if ((!runOnce || AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this)->type != 0x1c) && Actor_IsInSittingSleepingState(apActor, false))
+            if ((!runOnce || AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this)->PackData_cPackType != 0x1c) && Actor_IsInSittingSleepingState(apActor, false))
             {
-                if (package->type == 0x1c && package->location && package->location->GetLocReference() &&
-                    TESObjectREFR_IsFurniture(package->location->GetLocReference()))
+                if (package->PackData_cPackType == 0x1c && package->pPackLoc && package->pPackLoc->GetLocReference() &&
+                    TESObjectREFR_IsFurniture(package->pPackLoc->GetLocReference()))
                     return false;
                 Queries(apActor)->InitiateGetUpPackage(apActor);
                 return false;
@@ -701,7 +701,7 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
             ActorPackage *actorPackage = AIProcess_GetActorPackageThatIsRunning(this);
             const unsigned char forceRun = apActor->bForceRun;
             if (forceRun || PackageForcesRun(*actorPackage) ||
-                Queries(apActor)->QueryCombatController(apActor) || package->type == 0x15)
+                Queries(apActor)->QueryCombatController(apActor) || package->PackData_cPackType == 0x15)
                 ActorState_DoSetMoveMode(&(*apActor), 0x80);
             return false;
         }
@@ -817,8 +817,8 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
                 AIProcess_ProcessGetUpOneHour(enteringActor->pCurrentProcess, enteringActor);
                 return false;
             }
-            if (package->procedureType == 0x14 && package->GetOncePerDay() &&
-                package->GetSchedule() && package->GetSchedule()->duration == 0)
+            if (package->ePROCEDURE_TYPE == 0x14 && package->GetOncePerDay() &&
+                package->GetSchedule() && package->GetSchedule()->PSData_iDuration == 0)
             {
                 AIProcess_AddToProcedureIndexRunning(this, apActor, 2);
                 Actor_SetRunOnceExtraPackage(apActor, package, Calendar_GetDay(reinterpret_cast<void *>(BSTSingletonSDMBase_pinstanceS_Calendar)));
@@ -830,7 +830,7 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
         }
         if (!package->UsesLocationGoal())
         {
-            if (package->type == 2)
+            if (package->PackData_cPackType == 2)
             {
                 if (Actor *targetActor = AsActor(target))
                 {
@@ -947,7 +947,7 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
                 AIProcess_ClearActionHeadTrackTarget(this, apActor, true);
                 goto completedAcquire;
             }
-            if (package->type == 7)
+            if (package->PackData_cPackType == 7)
             {
                 AIProcess_AddToProcedureIndexRunning(this, apActor, 1);
                 return true;
@@ -987,11 +987,11 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
             }
             return false;
         }
-        if (package->type == 2)
+        if (package->PackData_cPackType == 2)
         {
             if (Actor *targetActor = AsActor(target))
             {
-                if (Actor_GetCurrentPackage(targetActor) && Actor_GetCurrentPackage(targetActor)->procedureType == 6)
+                if (Actor_GetCurrentPackage(targetActor) && Actor_GetCurrentPackage(targetActor)->ePROCEDURE_TYPE == 6)
                     AIProcess_AddToProcedureIndexRunning(targetActor->pCurrentProcess, targetActor, 1);
                 else
                 {

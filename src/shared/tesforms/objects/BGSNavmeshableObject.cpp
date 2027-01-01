@@ -6,7 +6,7 @@
 
 // @f4 0x1402f7880  shared/tesforms/objects/BGSNavmeshableObject.cpp:22
 struct Component {
-    void* unk00;
+    void* spEmbeddedNavmesh;
 };
 
 struct Form {
@@ -42,7 +42,7 @@ struct NavMesh {
     uintptr_t reserved18;
     uintptr_t reserved20;
     uintptr_t reserved28;
-    volatile long referenceCount;
+    volatile long uiRefCount;
 };
 
 struct ObjectRef {
@@ -56,9 +56,9 @@ void ObjectRef::BGSNavmeshableObject_SetEmbeddedNavmesh(const ObjectRef& arspNav
     NavMesh* previous = object;
     if (incoming != previous) {
         if (incoming)
-            _InterlockedIncrement(&incoming->referenceCount);
+            _InterlockedIncrement(&incoming->uiRefCount);
         object = incoming;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0)
+        if (previous && _InterlockedDecrement(&previous->uiRefCount) == 0)
             delete previous;
     }
 }
@@ -69,7 +69,7 @@ struct RefCounted
 {
     virtual ~RefCounted();
     uint8_t unknown008[0x28];
-    long refCount;
+    long uiRefCount;
 };
 
 void BGSNavmeshableObject_GetEmbeddedNavmesh(RefCounted** target, RefCounted** source)
@@ -79,11 +79,11 @@ void BGSNavmeshableObject_GetEmbeddedNavmesh(RefCounted** target, RefCounted** s
     if (current == other)
         return;
     if (current != NULL)
-        _InterlockedIncrement(&current->refCount);
+        _InterlockedIncrement(&current->uiRefCount);
     *source = current;
     if (other != NULL)
     {
-        if (_InterlockedDecrement(&other->refCount) == 0)
+        if (_InterlockedDecrement(&other->uiRefCount) == 0)
             delete other;
     }
 }
@@ -109,22 +109,22 @@ struct NavMesh
     long uiRefCount;
 };
 
-struct RefHandle
+struct BSTSmartPointer_NavMesh
 {
-    NavMesh* object;
+    NavMesh* pPtr;
 };
 
-RefHandle* BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_assign_BGSNavmeshableObject(RefHandle* handle, NavMesh** aRhs)
+BSTSmartPointer_NavMesh* BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_assign_BGSNavmeshableObject(BSTSmartPointer_NavMesh* handle, NavMesh** aRhs)
 {
     NavMesh* incoming = *aRhs;
-    NavMesh* previous = handle->object;
+    NavMesh* previous = handle->pPtr;
 
     if (incoming != previous)
     {
         if (incoming != 0)
             _InterlockedIncrement(&incoming->uiRefCount);
 
-        handle->object = incoming;
+        handle->pPtr = incoming;
 
         if (previous != 0 && _InterlockedDecrement(&previous->uiRefCount) == 0)
             delete previous;

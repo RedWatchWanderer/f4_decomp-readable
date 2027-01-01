@@ -97,7 +97,7 @@ class NiNode : public NiAVObject
 {
 public:
     void* m_kChildren;              // 120
-    uint64_t uiUnk128;              // 128
+    uint64_t m_kChildren_m_pBase;              // 128
     uint64_t uiUnk130;              // 130
     uint64_t uiUnk138;              // 138
 };

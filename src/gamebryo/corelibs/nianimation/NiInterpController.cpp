@@ -299,7 +299,7 @@ public:
 class BSGeometry : public NiAVObject {
 public:
     uint8_t unk28[0x130 - 0x28];
-    NiPointer<NiProperty> m_spProperties[2];
+    NiPointer<NiProperty> spProperties[2];
 };
 
 // src: PC_PDB_2019 (class name)
@@ -337,7 +337,7 @@ void NiInterpController::GuaranteeTimeRange(NiAVObject* pkObject, float fStartTi
     BSGeometry* pgeom = pkObject->IsGeometry();
     if (pgeom) {
         for (int i = 0; i < 2; ++i) {
-            NiProperty* pkProperty = pgeom->m_spProperties[i];
+            NiProperty* pkProperty = pgeom->spProperties[i];
             if (pkProperty) {
                 for (NiTimeController* pkControl = pkProperty->GetControllers(); pkControl;
                      pkControl = pkControl->GetNext()) {
@@ -370,7 +370,7 @@ struct Object
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned short u10;
+	unsigned short m_uFlags;
 };
 
 extern void* NiInterpController_vftable[];
@@ -380,7 +380,7 @@ Object* NiInterpController_ctor(Object* apThis)
 {
 	NiTimeController_ctor();
 	apThis->pVtable = NiInterpController_vftable;
-	apThis->u10 = apThis->u10 & 0xffdf;
+	apThis->m_uFlags = apThis->m_uFlags & 0xffdf;
 	return apThis;
 }
 

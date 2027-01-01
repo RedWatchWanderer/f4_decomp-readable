@@ -61,14 +61,14 @@ public:
 
 // A handle to a reference.
 struct ObjectRefHandle {
-  ObjectRefHandle() : uiHandle(0) {}
-  ObjectRefHandle(const ObjectRefHandle &aRhs) : uiHandle(aRhs.uiHandle) {}
+  ObjectRefHandle() : iBits(0) {}
+  ObjectRefHandle(const ObjectRefHandle &aRhs) : iBits(aRhs.iBits) {}
 
   bool operator==(const ObjectRefHandle &aRhs) const {
-    return uiHandle == aRhs.uiHandle;
+    return iBits == aRhs.iBits;
   }
 
-  unsigned int uiHandle;
+  unsigned int iBits;
 };
 
 class BGSInventoryItem {
@@ -123,14 +123,14 @@ struct Event {
   Event(unsigned short ausChangeType, ObjectRefHandle ahOwner,
         TESBoundObject *apObjAffected, unsigned int auiCount,
         unsigned int auiStackID)
-      : usChangeType(ausChangeType), hOwner(ahOwner),
-        pObjAffected(apObjAffected), uiCount(auiCount), uiStackID(auiStackID) {}
+      : ChangeType(ausChangeType), hOwner(ahOwner),
+        pObjAffected(apObjAffected), uiCount(auiCount), uiStackId(auiStackID) {}
 
-  unsigned short usChangeType;
+  unsigned short ChangeType;
   ObjectRefHandle hOwner;
   TESBoundObject *pObjAffected;
   unsigned int uiCount;
-  unsigned int uiStackID;
+  unsigned int uiStackId;
 };
 } // namespace BGSInventoryListEvent
 

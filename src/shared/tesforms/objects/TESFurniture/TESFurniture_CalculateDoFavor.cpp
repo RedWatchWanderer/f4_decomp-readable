@@ -249,7 +249,7 @@ public:
     virtual COMMAND_REFUSAL_TYPE CalculateDoFavor(Actor* apActor, bool abOwned, TESObjectREFR* apTarget, float afDistance) const;
 
     uint8_t aFurnData[0x15c]; // +0x20..+0x17b
-    uint32_t uiFurnFlags;     // +0x17c
+    uint32_t iFurnFlags;     // +0x17c
 };
 
 extern TESObjectREFR* pPlayer_2;
@@ -260,7 +260,7 @@ COMMAND_REFUSAL_TYPE TESFurniture::CalculateDoFavor(Actor* apActor, bool abOwned
     COMMAND_REFUSAL_TYPE eResult = kRefusal_None;
     bool bRefused = true;
 
-    if (abOwned && (uiFurnFlags & 0x80000000u) > 0)
+    if (abOwned && (iFurnFlags & 0x80000000u) > 0)
     {
         apActor->pCurrentProcess->ProcessGreet(
             apActor, DT_FAVORS, kSubtype_RefuseOwned, pPlayer_2, 0, false, false, true, false);

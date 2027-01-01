@@ -78,9 +78,9 @@ struct Object;
 struct Object
 {
 	char pad00[0x10];
-	unsigned int u10;
+	unsigned int uiMode;
 	char pad14[0x4];
-	unsigned __int64 u18;
+	unsigned __int64 uiTimeout;
 };
 
 extern char TerminalRunResultsCallback_RunCallbackCS[];
@@ -93,17 +93,17 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 void TerminalRunResultsCallback_Run(Object* apThis)
 {
 	EnterCriticalSection(TerminalRunResultsCallback_RunCallbackCS);
-	if (apThis->u18)
+	if (apThis->uiTimeout)
 	{
-	unsigned int u102 = apThis->u10;
+	unsigned int u102 = apThis->uiMode;
 	if (u102 < 8)
 	{
 	unsigned __int64 terminalMenu = InterfaceStrings_QTerminalMenu();
 	BSUIMessageData_SendUIStringUIntMessage(terminalMenu, UIMT_USER_EVENT, TerminalRunResultsCallback_sCallbackTypeC, u102);
 	}
 	}
-	apThis->u10 = 0xffffffff;
-	apThis->u18 = 0;
+	apThis->uiMode = 0xffffffff;
+	apThis->uiTimeout = 0;
 	LeaveCriticalSection(TerminalRunResultsCallback_RunCallbackCS);
 }
 
@@ -118,10 +118,10 @@ void TerminalRunResultsCallback_Save(void)
 
 // @f4 0x140bd31f0  bscore/bsstring.h:717
 struct StaticString {
-    char buf[0x15];
-    char* data;
-    uint16_t len;
-    uint16_t cap;
+    char pMemberString[0x15];
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 
     // Copies up to maxLen characters into fixed inline buffer storage.
     // src: reasoned name
@@ -136,9 +136,9 @@ bool StaticString::Set(const char* src, size_t maxLen) {
     } else {
         ++maxLen;
     }
-    if (maxLen > cap) {
-        data = buf;
-        cap = 0x15;
+    if (maxLen > sMaxLen) {
+        pString = pMemberString;
+        sMaxLen = 0x15;
         if (maxLen > 0x15) {
             maxLen = 0x15;
         }
@@ -146,27 +146,27 @@ bool StaticString::Set(const char* src, size_t maxLen) {
     if (maxLen <= slen) {
         slen = maxLen - 1;
     }
-    if (data) {
+    if (pString) {
         if (src) {
-            if (cap >= 1) {
-                size_t copyCap = (cap < slen) ? cap : slen;
-                if (src + slen > data && data + copyCap > src) {
-                    memmove_s(data, copyCap, src, slen);
+            if (sMaxLen >= 1) {
+                size_t copyCap = (sMaxLen < slen) ? sMaxLen : slen;
+                if (src + slen > pString && pString + copyCap > src) {
+                    memmove_s(pString, copyCap, src, slen);
                 } else {
-                    memcpy_s(data, copyCap, src, slen);
+                    memcpy_s(pString, copyCap, src, slen);
                 }
-                data[slen] = '\0';
-                len = (uint16_t)(slen <= 0xffff ? slen : 0xffff);
+                pString[slen] = '\0';
+                sLen = (uint16_t)(slen <= 0xffff ? slen : 0xffff);
             } else {
-                len = 0;
+                sLen = 0;
             }
         } else if (maxLen) {
-            *data = '\0';
-            len = 0;
+            *pString = '\0';
+            sLen = 0;
         } else {
-            data = 0;
-            len = 0;
-            cap = 0;
+            pString = 0;
+            sLen = 0;
+            sMaxLen = 0;
         }
     }
     return slen != 0;
@@ -196,7 +196,7 @@ class BSTScatterTable {
 public:
     // src: modding community
     struct Entry {
-        uint64_t key;
+        uint64_t Key;
         uint64_t value;
         Entry* next;
     };
@@ -229,7 +229,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TerminalMenu_2(Entry* entries,
         } else {
             Entry* freeSlot = BSTScatterTableKernel_GetNewEntry_TerminalMenu(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+            BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
             Entry* pcoll = &entries[existingHash & (capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(freeSlot, sizeof(Entry), entry, sizeof(Entry));
@@ -289,16 +289,16 @@ struct ItemSlot
 	void* unk40;
 	void* unk48;
 	void* unk50;
-	Item* item;
+	Item* pNext;
 
 	void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TerminalRunResultsCallback(Item* apFactory);
 };
 
 void ItemSlot::REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TerminalRunResultsCallback(Item* apFactory)
 {
-	if (item)
-		apFactory->SetNext(item);
-	item = apFactory;
+	if (pNext)
+		apFactory->SetNext(pNext);
+	pNext = apFactory;
 }
 
 // @f4 0x140bd3690  bscore/BSTArray.inl:1300
@@ -307,16 +307,16 @@ struct Record16 {
     uint8_t unknown000[0x10];
 };
 
-struct RecordArray {
-    Record16* elements;
+struct BSTArray_HackingGame_WordMapping {
+    Record16* pBuffer;
 };
 
 void BSTArrayInternal_SwapElements(Record16* first, Record16* second, Record16* result, uint64_t size);
 
-void BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_Swap(RecordArray* object, uint32_t aiIndex1, uint32_t aiIndex2)
+void BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_Swap(BSTArray_HackingGame_WordMapping* object, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     Record16 result;
-    BSTArrayInternal_SwapElements(object->elements + aiIndex1, object->elements + aiIndex2, &result, sizeof(Record16));
+    BSTArrayInternal_SwapElements(object->pBuffer + aiIndex1, object->pBuffer + aiIndex2, &result, sizeof(Record16));
 }
 }   // namespace ns_BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_Swap
 

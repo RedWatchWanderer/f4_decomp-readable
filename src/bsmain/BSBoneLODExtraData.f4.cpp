@@ -16,17 +16,17 @@ struct NiBinaryStream {
     virtual void GetBufferInfo(BufferInfo& info);
     virtual size_t DoRead(void* data, size_t size) = 0;
     virtual size_t DoWrite(const void* data, size_t size) = 0;
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
 
     void ReadBytes(void* data, size_t size) {
-        position += DoRead(data, size);
+        m_uiAbsoluteCurrentPos += DoRead(data, size);
     }
 };
 
 class NiStream {
 public:
     uint8_t unknown00[0x398];
-    NiBinaryStream* input;
+    NiBinaryStream* m_pkIstr;
 };
 
 class NiExtraData {
@@ -42,7 +42,7 @@ public:
     BSFixedString(const char* string) throw();
     ~BSFixedString() throw();
 
-    const char* data;
+    const char* pData;
 };
 
 
@@ -71,7 +71,7 @@ void BSBoneLODExtraData_LoadBinary(BSBoneLODExtraData* self, NiStream& stream, v
 {
     self->NiExtraData::LoadBinary(stream);
     uint32_t count;
-    stream.input->ReadBytes(&count, 4);
+    stream.m_pkIstr->ReadBytes(&count, 4);
     if (count != 0)
     {
         self->bones.BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_SetSize(count);
@@ -79,7 +79,7 @@ void BSBoneLODExtraData_LoadBinary(BSBoneLODExtraData* self, NiStream& stream, v
         BSFixedString name("");
         for (uint32_t i = 0; i < count; ++i)
         {
-            stream.input->ReadBytes(&loadedBoneLOD, 4);
+            stream.m_pkIstr->ReadBytes(&loadedBoneLOD, 4);
             NiStream_LoadFixedString(stream, name);
             BoneLOD* e = &self->bones.data[i];
             e->value = loadedBoneLOD;
@@ -107,12 +107,12 @@ void NiExtraData_SetName(void*, void*);
 void BSFixedString_ctor_char(void*, const char*);
 
 struct Alloc {
-    void* data; // +0x0
-    uint32_t capacity; // +0x8
+    void* pBuffer; // +0x0
+    uint32_t iAllocSize; // +0x8
 };
 
 struct Count {
-    uint32_t size; // +0x0
+    uint32_t iSize; // +0x0
 };
 
 struct MarkerArray {
@@ -128,7 +128,7 @@ struct MarkerArray {
 struct NodeBase {
     void* vtable; // +0x0
     uint64_t refCount; // +0x8
-    void* name; // +0x10
+    void* m_kName; // +0x10
     __forceinline NodeBase() {
         NiExtraData_ctor(this);
         ((void**)this)[0] = BSBoneLODExtraData_vftable;
@@ -180,7 +180,7 @@ public:
     BSFixedString(const BSFixedString& aString);
     ~BSFixedString();
 
-    void* pString;
+    void* pData;
 };
 
 // A bone and the distance from which it is used.  src: PC_PDB_2019 (BSBoneLODTuple layout)
@@ -260,8 +260,8 @@ public:
     void AddBoneLODData(uint32_t auiDistance, const BSFixedString& aBoneName);
 
     void* vtable;
-    uint32_t refCount;
-    void* name;
+    uint32_t m_uiRefCount;
+    void* m_kName;
     Unknown_Array BoneLODA;
 };
 

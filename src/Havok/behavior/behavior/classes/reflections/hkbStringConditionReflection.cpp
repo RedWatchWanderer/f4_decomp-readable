@@ -19,12 +19,12 @@ void* hkbStringCondition_staticClass()
 // @f4 0x141de76c0  Havok/behavior/behavior/classes/reflections/hkbStringConditionReflection.cpp:77
 namespace ns_finishLoadedObjecthkbStringCondition {
 // src: PC_PDB_2019 0x141de76c0
-class hkFinishLoadedObjectFlag { public: int unk00; };
+class hkFinishLoadedObjectFlag { public: int m_finishing; };
 
 struct hkStringPtr {
     hkStringPtr(hkFinishLoadedObjectFlag finishing) {
         uint64_t a = 1, b = 2, c = 3, d = 4;
-        a = a + finishing.unk00; b = b * a; c = c + b; d = d * c;
+        a = a + finishing.m_finishing; b = b * a; c = c + b; d = d * c;
         a = a + d; b = b * a; c = c + b; d = d * c;
         a = a + d; b = b * a; c = c + b; d = d * c;
         a = a + d; b = b * a; c = c + b; d = d * c;
@@ -77,7 +77,7 @@ namespace ns_getVtablehkbStringCondition {
 extern "C" uint8_t hkbStringCondition_vftable;
 
 struct Sub {
-    uint64_t unk00;
+    uint64_t m_stringAndFlag;
 };
 
 struct Object {
@@ -115,11 +115,11 @@ public:
 
 private:
     __int64 m_unknown08;   // 0x08
-    hkStringPtr m_string;  // 0x10
+    hkStringPtr m_conditionString;  // 0x10
 };
 
 hkbStringCondition::hkbStringCondition(hkFinishLoadedObjectFlag flag)
-    : m_string(flag)
+    : m_conditionString(flag)
 {
 }
 
@@ -131,7 +131,7 @@ struct hkbStringCondition
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    void* m_conditionString; // +0x10
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -139,7 +139,7 @@ void hkStringPtr_dtor(void*);
 
 void* hkbStringCondition_dtor(hkbStringCondition* apArg1)
 {
-    hkStringPtr_dtor(&apArg1->m10);
+    hkStringPtr_dtor(&apArg1->m_conditionString);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -180,17 +180,17 @@ struct AllocatorBlock {
 // hkbStringCondition layout from the PDB.
 struct hkbStringCondition {
     void* vftable;
-    unsigned int memSizeAndRefCount;
+    unsigned int m_memSizeAndRefCount;
     unsigned int pad;
-    void* conditionString;
+    void* m_conditionString;
 };
 
 void* hkbStringCondition_scalar_deleting_dtor(hkbStringCondition* object, unsigned int flags)
 {
-    hkStringPtr_dtor(&object->conditionString);
+    hkStringPtr_dtor(&object->m_conditionString);
     object->vftable = (void*)hkBaseObject_vftable;
     if ((flags & 1) != 0) {
-        unsigned short memSize = (unsigned short)(object->memSizeAndRefCount >> 16);
+        unsigned short memSize = (unsigned short)(object->m_memSizeAndRefCount >> 16);
         unsigned int size = 24;
         if (memSize != 0xFFFF)
             size = memSize;

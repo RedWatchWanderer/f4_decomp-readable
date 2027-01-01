@@ -46,14 +46,14 @@ public:
 
 private:
     uint8_t referenceData[0xD0];
-    NiPoint3A location;
+    NiPoint3A data_Location;
     uint8_t actorData[0x300 - 0xE0];
     AIProcess* pCurrentProcess;
 };
 
 // src: PC_PDB_2019 0x140d703b0
 NiPoint3A Actor::GetUnderWaterLocationOnReference() const {
-    NiPoint3A result(location);
+    NiPoint3A result(data_Location);
     if (ShouldBeRagdolled() && pCurrentProcess) {
         const bhkNPCollisionObject* ppose = pCurrentProcess->GetPoseBound();
         if (ppose) {

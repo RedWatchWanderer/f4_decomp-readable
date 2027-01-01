@@ -786,14 +786,14 @@ namespace {
 class ActorTargetCheck : public ProcessLists::GetActorsFilter {
 public:
     ActorTargetCheck(const NiPoint3& point, Actor* ownerActor, const BSTArray<BSPointerHandle<Actor>, BSTArrayHeapAllocator>& targets)
-        : origin(&point), owner(ownerActor), pastTargets(&targets)
+        : rOrigin(&point), pCaster(ownerActor), phPastTargetsA(&targets)
     {
     }
     virtual bool IsValid(Actor* actor);
 
-    const NiPoint3* origin;
-    Actor* owner;
-    const BSTArray<BSPointerHandle<Actor>, BSTArrayHeapAllocator>* pastTargets;
+    const NiPoint3* rOrigin;
+    Actor* pCaster;
+    const BSTArray<BSPointerHandle<Actor>, BSTArrayHeapAllocator>* phPastTargetsA;
 };
 }
 
@@ -892,7 +892,7 @@ public:
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   unsigned char referenceData[136];
-  TESObjectCELL* parentCell;
+  TESObjectCELL* pParentCell;
 };
 class Actor : public TESObjectREFR {};
 class BGSExplosion;
@@ -918,7 +918,7 @@ struct BGSProjectile {
 class InstanceData {
 public:
   virtual ~InstanceData();
-  long refs;
+  long uiRefCount;
   char properties[92];
   void *ammo;
 };
@@ -928,11 +928,11 @@ struct Weapon {
 };
 class BGSObjectInstance {
 public:
-  Weapon *object;
-  InstanceData *instanceData;
+  Weapon *pObject;
+  InstanceData *spInstanceData;
   ~BGSObjectInstance() {
-    InstanceData *p = instanceData;
-    if (p && !_InterlockedDecrement(&p->refs))
+    InstanceData *p = spInstanceData;
+    if (p && !_InterlockedDecrement(&p->uiRefCount))
       delete p;
   }
   BGSObjectInstance &operator=(const BGSObjectInstance &);
@@ -1080,11 +1080,11 @@ void ChainExplosion::LaunchProjectile() {
   data.pHomingTarget = sptarget.ptr;
   data.pProjectileBase = pOriginalProjectileBase;
   data.FromWeapon = SourceWeapon;
-  if (SourceWeapon.object) {
-    if (SourceWeapon.instanceData)
-      data.pFromAmmo = SourceWeapon.instanceData->ammo;
+  if (SourceWeapon.pObject) {
+    if (SourceWeapon.spInstanceData)
+      data.pFromAmmo = SourceWeapon.spInstanceData->ammo;
     else
-      data.pFromAmmo = SourceWeapon.object->ammo;
+      data.pFromAmmo = SourceWeapon.pObject->ammo;
   } else
     data.pFromAmmo = 0;
   const BGSProjectileData &projectileData = pOriginalProjectileBase->Data;
@@ -1097,8 +1097,8 @@ void ChainExplosion::LaunchProjectile() {
   data.fZAngle = angle.z;
   TESObjectREFR *owner = spshooter.ptr;
   data.pShooter = owner;
-  void *cell = targetActor ? targetActor->parentCell
-               : owner     ? owner->parentCell
+  void *cell = targetActor ? targetActor->pParentCell
+               : owner     ? owner->pParentCell
                            : 0;
   data.pParentCell = cell;
   data.pSpell = pSpell;

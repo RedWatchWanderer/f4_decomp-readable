@@ -14,18 +14,18 @@ struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 
 // A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Ptr_Scaleform_Render_GradientData {
+    Object* pObject;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_GradientData_ctor_Render_Gradients(Object* other);
+    Scaleform_Ptr_Scaleform_Render_GradientData* Scaleform_Ptr_Scaleform_Render_GradientData_ctor_Render_Gradients(Object* other);
 };
 
 // Takes a reference to the new object.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_GradientData_ctor_Render_Gradients(Object* pobj)
+Scaleform_Ptr_Scaleform_Render_GradientData* Scaleform_Ptr_Scaleform_Render_GradientData::Scaleform_Ptr_Scaleform_Render_GradientData_ctor_Render_Gradients(Object* pobj)
 {
     if (pobj)
         Scaleform_RefCountImpl_AddRef(pobj);
-    object = pobj;
+    pObject = pobj;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_GradientData_ctor_Render_Gradients
@@ -113,7 +113,7 @@ struct RampColor {
 };
 
 struct LinearColor {
-  unsigned short red, green, blue, alpha;
+  unsigned short r, g, b, alpha;
 
   static inline unsigned short linear(unsigned char channel, float gamma) {
     return (unsigned short)floorf(powf(channel / 255.0f, gamma) * 65535.0f +
@@ -121,9 +121,9 @@ struct LinearColor {
   }
   inline void set(const Color &color, float gamma) {
     unsigned short a = color.Channels.Alpha;
-    red = linear(color.Channels.Red, gamma);
-    green = linear(color.Channels.Green, gamma);
-    blue = linear(color.Channels.Blue, gamma);
+    r = linear(color.Channels.Red, gamma);
+    g = linear(color.Channels.Green, gamma);
+    b = linear(color.Channels.Blue, gamma);
     alpha = (a << 8) | a;
   }
   static __forceinline int interpolate(unsigned short low, unsigned short high,
@@ -176,11 +176,11 @@ GradientRamp::GradientRamp(const GradientRecord *records, unsigned recordCount,
       if (gamma == 1.0f) {
         for (unsigned firstPixel = start; start < end; ++start) {
           c.red = LinearColor::interpolate(
-              c1.red, c2.red, int(start - firstPixel + 1), span, true);
+              c1.r, c2.r, int(start - firstPixel + 1), span, true);
           c.green = LinearColor::interpolate(
-              c1.green, c2.green, int(start - firstPixel + 1), span, true);
+              c1.g, c2.g, int(start - firstPixel + 1), span, true);
           c.blue = LinearColor::interpolate(
-              c1.blue, c2.blue, int(start - firstPixel + 1), span, true);
+              c1.b, c2.b, int(start - firstPixel + 1), span, true);
           c.alpha = LinearColor::interpolate(
               c1.alpha, c2.alpha, int(start - firstPixel + 1), span, true);
           *reinterpret_cast<RampColor *>(&Ramp[start * 4]) = c;
@@ -189,24 +189,24 @@ GradientRamp::GradientRamp(const GradientRecord *records, unsigned recordCount,
         for (unsigned firstPixel = start; start < end; ++start) {
           c.red = LinearColor::encode(
               LinearColor::interpolate(
-                  c1.red, c2.red, int(start - firstPixel + 1), span, false),
+                  c1.r, c2.r, int(start - firstPixel + 1), span, false),
               inverseGamma);
           c.green = LinearColor::encode(
               LinearColor::interpolate(
-                  c1.green, c2.green, int(start - firstPixel + 1), span, false),
+                  c1.g, c2.g, int(start - firstPixel + 1), span, false),
               inverseGamma);
           c.blue = LinearColor::encode(
               LinearColor::interpolate(
-                  c1.blue, c2.blue, int(start - firstPixel + 1), span, false),
+                  c1.b, c2.b, int(start - firstPixel + 1), span, false),
               inverseGamma);
           c.alpha = LinearColor::interpolate(
               c1.alpha, c2.alpha, int(start - firstPixel + 1), span, true);
           *reinterpret_cast<RampColor *>(&Ramp[start * 4]) = c;
         }
       }
-      c.red = c2.red >> 8;
-      c.green = c2.green >> 8;
-      c.blue = c2.blue >> 8;
+      c.red = c2.r >> 8;
+      c.green = c2.g >> 8;
+      c.blue = c2.b >> 8;
       c.alpha = c2.alpha >> 8;
     }
     if (end < 256) {
@@ -297,12 +297,12 @@ void Scaleform_Render_GradientImage_dtor(GradientImage* apThis)
 // @f4 0x142367030  Scaleform/render/Render_Gradients.cpp:112
 struct FilterStage
 {
-    uint8_t operation;
-    uint32_t operand;
+    uint8_t Ratio;
+    uint32_t ColorV;
 
     bool Equals(const FilterStage& other) const
     {
-        return operation == other.operation && operand == other.operand;
+        return Ratio == other.Ratio && ColorV == other.ColorV;
     }
 };
 
@@ -339,16 +339,16 @@ bool Scaleform_Render_GradientData_operator_eq(const FilterDescription* filter, 
 
 // @f4 0x1423670b0  Scaleform/render/Render_Gradients.h:51
 namespace ns_Scaleform_Render_GradientRecord_operator_eq {
-struct Object
+struct Scaleform_Render_GradientRecord
 {
-    uint8_t unknown000;
+    uint8_t Ratio;
     uint8_t unknown001[0x3];
-    uint32_t unknown004;
+    uint32_t ColorV;
 };
 
-bool Scaleform_Render_GradientRecord_operator_eq(const Object* first, const Object* other)
+bool Scaleform_Render_GradientRecord_operator_eq(const Scaleform_Render_GradientRecord* first, const Scaleform_Render_GradientRecord* other)
 {
-    if (first->unknown000 == other->unknown000 && first->unknown004 == other->unknown004)
+    if (first->Ratio == other->Ratio && first->ColorV == other->ColorV)
         return true;
     return false;
 }
@@ -356,11 +356,11 @@ bool Scaleform_Render_GradientRecord_operator_eq(const Object* first, const Obje
 
 // @f4 0x1423670d0  Scaleform/render/Render_Gradients.h:55
 struct ActionKey {
-    bool operator==(const ActionKey& other) const { return type == other.type && id == other.id; }
+    bool operator==(const ActionKey& other) const { return Ratio == other.Ratio && ColorV == other.ColorV; }
     bool operator!=(const ActionKey& other) const;
 
-    uint8_t type;
-    uint32_t id;
+    uint8_t Ratio;
+    uint32_t ColorV;
 };
 
 bool ActionKey::operator!=(const ActionKey& other) const {
@@ -440,7 +440,7 @@ struct GradientData
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* m18; // +0x18
+    void* pRecords; // +0x18
 };
 
 struct MemoryHeap
@@ -466,7 +466,7 @@ void Scaleform_RefCountImplCore_dtor(GradientData*);
 
 GradientData* Scaleform_Render_GradientData_scalar_deleting_dtor(GradientData* apArg1, int apArg2)
 {
-    void* value = apArg1->m18;
+    void* value = apArg1->pRecords;
     apArg1->m0 = Scaleform_Render_GradientData_vftable;
     if (value != 0)
     {
@@ -490,8 +490,8 @@ struct GradientImage
 {
 	char* p0;
 	char pad08[0x20];
-	unsigned __int64 u28;
-	unsigned __int64 u30;
+	unsigned __int64 pManager;
+	unsigned __int64 pData;
 };
 
 class MemoryHeap
@@ -522,12 +522,12 @@ void Scaleform_Render_Image_dtor(GradientImage*);
 GradientImage* Scaleform_Render_GradientImage_scalar_deleting_dtor(GradientImage* apThis, unsigned int auiArg1)
 {
 	apThis->p0 = Scaleform_Render_GradientImage_vftable;
-	unsigned __int64 u282 = apThis->u28;
+	unsigned __int64 u282 = apThis->pManager;
 	if (u282)
 	{
 	Scaleform_Render_PrimitiveFillManager_removeGradient(u282, apThis);
 	}
-	unsigned __int64 u302 = apThis->u30;
+	unsigned __int64 u302 = apThis->pData;
 	if (u302)
 	{
 	Scaleform_RefCountImpl_Release(u302);
@@ -692,10 +692,10 @@ void* Scaleform_Render_GradientImage_GetAsImage(void* value)
 // @f4 0x142367d00  Scaleform/render/Render_Gradients.h:89
 struct Obj {
     char m_pad[0x20];
-    float m_value;
+    float FocalRatio;
 };
 
-float Scaleform_Render_GradientData_GetFocalRatio(Obj* self) { return self->m_value; }
+float Scaleform_Render_GradientData_GetFocalRatio(Obj* self) { return self->FocalRatio; }
 
 // @f4 0x142367d10  Scaleform/render/Render_Gradients.h:160
 // Returns the fixed value 0x1; what the value means is not known yet.
@@ -709,13 +709,13 @@ namespace ns_Scaleform_Render_GradientData_GetGradientType {
 struct GradientData {
     void* f00;
     void* f08;
-    unsigned char f10;
-    unsigned char value11;
+    unsigned char LinearRGB;
+    unsigned char Type;
     unsigned char GetGradientType();
 };
 
 unsigned char GradientData::GetGradientType() {
-    return value11;
+    return Type;
 }
 }   // namespace ns_Scaleform_Render_GradientData_GetGradientType
 
@@ -794,8 +794,8 @@ UPInt GradientData::GetHashValue(float morphRatio) const
 // A key of a byte and a 32-bit value.
 struct ByteAndValueKey
 {
-	unsigned char m_byte;   // 00
-	unsigned int m_value;   // 04
+	unsigned char Ratio;   // 00
+	unsigned int ColorV;   // 04
 
 	unsigned int Scaleform_Render_GradientRecord_GetHashValue() const;
 };
@@ -803,7 +803,7 @@ struct ByteAndValueKey
 // Hash of the key: the value folded with its high half and the byte.
 unsigned int ByteAndValueKey::Scaleform_Render_GradientRecord_GetHashValue() const
 {
-	return (m_value >> 16) ^ m_byte ^ m_value;
+	return (ColorV >> 16) ^ Ratio ^ ColorV;
 }
 
 // @f4 0x142367da0  Scaleform/render/Render_Gradients.h:159
@@ -832,12 +832,12 @@ struct GradientData {
     void* f00;
     void* f08;
     void* f10;
-    void* value18;
+    void* pRecords;
     void* GetRecords();
 };
 
 void* GradientData::GetRecords() {
-    return value18;
+    return pRecords;
 }
 }   // namespace ns_Scaleform_Render_GradientData_GetRecords
 
@@ -1696,9 +1696,9 @@ namespace Render
 
 struct GradientRecord
 {
-    uint8_t Byte0;
+    uint8_t Ratio;
     uint8_t pad1[3];
-    uint32_t Dword4;
+    uint32_t ColorV;
 };
 
 class GradientData : public RefCountBase<GradientData, 257>
@@ -1748,8 +1748,8 @@ bool GradientData::SetRecordCount(unsigned short count, bool tmpHeap)
             do
             {
                 GradientRecord* pSrc = (GradientRecord*)((__int64)pRecords + (__int64)pDst + negBase);
-                pDst->Byte0 = pSrc->Byte0;
-                pDst->Dword4 = pSrc->Dword4;
+                pDst->Ratio = pSrc->Ratio;
+                pDst->ColorV = pSrc->ColorV;
                 ++pDst;
             }
             while (--n);

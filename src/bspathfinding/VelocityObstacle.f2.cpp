@@ -98,14 +98,14 @@ public:
     uint64_t m_unknown80;
     uint64_t m_unknown88;
     uint64_t m_unknown90;
-    uint32_t m_numSides;
+    uint32_t Vertices_iSize;
 };
 
 bool VelocityObstacle_Polygon_GetSide(Polygon* self, const NiPoint3& point)
 {
     float bestDist = FLT_MAX;
     int best = -1;
-    for (uint32_t i = 0; i < self->m_numSides - 1; ++i)
+    for (uint32_t i = 0; i < self->Vertices_iSize - 1; ++i)
     {
         float dist = BSNavmeshMath::DistanceFromSegment(point, self->m_points[i], self->m_points[i + 1], 0, 0);
         if (dist < bestDist)
@@ -250,9 +250,9 @@ namespace VelocityObstacle
     // src: PC_PDB_2019 (MovingSphere, 0x1C bytes: a sphere (centre and radius) moving at a velocity)
     struct MovingSphere
     {
-        NiPoint3 kCenter;    // 0x00
+        NiPoint3 Center;    // 0x00
         float fRadius;       // 0x0C
-        NiPoint3 kVelocity;  // 0x10
+        NiPoint3 Velocity;  // 0x10
     };
 
     // src: PC_PDB_2019 (ObstacleMovingSphere: the moving sphere to keep clear of)
@@ -274,8 +274,8 @@ bool VelocityObstacle::ObstacleMovingSphere::CheckVelocity(const NiPoint3& arAct
     bool bClear = false;
     if (arVector.x * arVector.x + arVector.y * arVector.y + arVector.z * arVector.z > 0.010000001f)
     {
-        const NiPoint3 kRelative = arActorPos + arVector - SphereData.kVelocity - arActorPos;
-        bClear = BSNavmeshMath::RaySphereIntersection(arActorPos, kRelative, SphereData.kCenter, SphereData.fRadius, arfRetFirstIntersection, arfRetLastIntersection) == 0;
+        const NiPoint3 kRelative = arActorPos + arVector - SphereData.Velocity - arActorPos;
+        bClear = BSNavmeshMath::RaySphereIntersection(arActorPos, kRelative, SphereData.Center, SphereData.fRadius, arfRetFirstIntersection, arfRetLastIntersection) == 0;
         if (!bClear)
         {
             bClear = arfRetLastIntersection < 0.0f;
@@ -290,8 +290,8 @@ bool VelocityObstacle::ObstacleMovingSphere::CheckVelocity(const NiPoint3& arAct
     }
     else
     {
-        const float fDeltaX = arActorPos.x - SphereData.kCenter.x;
-        const float fDeltaY = arActorPos.y - SphereData.kCenter.y;
+        const float fDeltaX = arActorPos.x - SphereData.Center.x;
+        const float fDeltaY = arActorPos.y - SphereData.Center.y;
         if (fDeltaX * fDeltaX + fDeltaY * fDeltaY > SphereData.fRadius * SphereData.fRadius)
             arfRetFirstIntersection = FLT_MAX;
         else
@@ -562,34 +562,34 @@ public:
 };
 struct VertHandle;
 typedef ScrapArray<VertHandle> EdgeList;
-struct Arena;
+struct BSTObjectArena;
 extern void BSTObjectArenaScrapAllocBase_ctor(void *) throw();
-extern void BSTObjectArena_dtor_BSNavmesh(Arena *) throw();
-struct Arena {
-  void *heap, *head, **next, *tail, *free, *endValue, *firstValue;
+extern void BSTObjectArena_dtor_BSNavmesh(BSTObjectArena *) throw();
+struct BSTObjectArena {
+  void *pScrapHeap, *pHead, **ppTail, *pCurr, *pAvail, *pCurrAddPos, *pCurrHeadPos;
   unsigned size;
-  Arena() {
+  BSTObjectArena() {
     BSTObjectArenaScrapAllocBase_ctor(this);
-    head = 0;
-    next = &head;
-    tail = 0;
-    free = 0;
-    endValue = 0;
-    firstValue = 0;
+    pHead = 0;
+    ppTail = &pHead;
+    pCurr = 0;
+    pAvail = 0;
+    pCurrAddPos = 0;
+    pCurrHeadPos = 0;
     size = 0;
   }
-  ~Arena() { BSTObjectArena_dtor_BSNavmesh(this); }
+  ~BSTObjectArena() { BSTObjectArena_dtor_BSNavmesh(this); }
 };
 struct EdgeVisitor;
 extern void BSPathing_EdgeFoundVisitor_dtor(EdgeVisitor *) throw();
 struct EdgeVisitor {
   const void *const *methods;
   ScrapArray<EdgeList *> *lists;
-  Arena *meshes;
+  BSTObjectArena *meshes;
   NiPoint3 center;
   float radius;
   bool facingOnly;
-  EdgeVisitor(ScrapArray<EdgeList *> &a, Arena &m, const NiPoint3 &p, float r)
+  EdgeVisitor(ScrapArray<EdgeList *> &a, BSTObjectArena &m, const NiPoint3 &p, float r)
       : methods(VelocityObstacle_Utilities_BuildOpenEdgeListsVisitor_vftable), lists(&a), meshes(&m), center(p), radius(r),
         facingOnly(true) {
     if (a.data)
@@ -639,7 +639,7 @@ bool DoBuildVOsFromNavmeshEdges<BSScrapArrayAllocator>(
         &arRetObstaclesA) {
   ScrapArray<EdgeList *> edgesA;
   edgesA.Reserve(32);
-  Arena keepMeshesAroundA;
+  BSTObjectArena keepMeshesAroundA;
   EdgeVisitor buildEdgeListFunctor(edgesA, keepMeshesAroundA, arCenter.Location,
                                    afDist);
   BSPathing_ForEachOpenEdgeWithinRadius(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, arCenter, afDist, 3, buildEdgeListFunctor);

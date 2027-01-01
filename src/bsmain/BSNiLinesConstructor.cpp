@@ -27,14 +27,14 @@ extern unsigned int MemoryManager_Instance_uiinitFence;  // uiinitFence
 class NiNode {
 public:
     void* vtable;
-    volatile long uiRefCount;
+    volatile long m_uiRefCount;
 };
 
-struct NiPointerNode {
-    NiNode* ptr;
-    NiPointerNode(NiNode* node) : ptr(node) {
+struct NiPointer_NiNode {
+    NiNode* m_pObject;
+    NiPointer_NiNode(NiNode* node) : m_pObject(node) {
         if (node)
-            _InterlockedIncrement(&node->uiRefCount);
+            _InterlockedIncrement(&node->m_uiRefCount);
     }
 };
 
@@ -44,7 +44,7 @@ public:
     NiPoint3* pVertexArray;
     NiColorA* pColorArray;
     unsigned char* pBoolArray;
-    NiPointerNode spParentNode;
+    NiPointer_NiNode spParentNode;
 
     BSNiLinesConstructor(NiNode* apParent);  // src: PC_PDB_2019 0x141d03510
 };

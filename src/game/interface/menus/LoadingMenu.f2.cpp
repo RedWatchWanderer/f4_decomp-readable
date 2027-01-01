@@ -21,12 +21,12 @@ class ThumbstickEvent {
 public:
   virtual ~ThumbstickEvent();
   char inputData[0x1c];
-  int handled;
-  char userEvent[8];
-  int idCode;
-  bool disabled;
-  float xValue;
-  float yValue;
+  int eHandled;
+  char strUserEvent[8];
+  int iIDCode;
+  bool bDisabled;
+  float fXValue;
+  float fYValue;
 };
 
 extern float fLoadingModel_ThumbstickAxisMin_uValue_str;
@@ -73,30 +73,30 @@ protected:
 
 // src: PC_PDB_2019 0x141297940
 void LoadingMenu::HandleEvent(const ThumbstickEvent *apEvent) {
-  if (apEvent->idCode == 12 && AllowRotation) {
+  if (apEvent->iIDCode == 12 && AllowRotation) {
     if (!RightStickReady) {
-      if (apEvent->xValue == 0.0f && apEvent->yValue == 0.0f)
+      if (apEvent->fXValue == 0.0f && apEvent->fYValue == 0.0f)
         RightStickReady = true;
       else
         RightStickWasPreviouslyActive = true;
       return;
     }
-    float dx = apEvent->xValue;
+    float dx = apEvent->fXValue;
     if (fabsf(dx) <= fLoadingModel_ThumbstickAxisMin_uValue_str)
       return;
     float fx = dx * fFrameTimeDelta * fLoadingModel_ThumbstickToRotateSpeed_uValue_str;
     LastUserInteractTime = LastAdvanceMovieTime;
     RotateModel(-fx);
-  } else if (apEvent->idCode == 11) {
+  } else if (apEvent->iIDCode == 11) {
     if (!LeftStickReady) {
-      if (apEvent->xValue == 0.0f && apEvent->yValue == 0.0f)
+      if (apEvent->fXValue == 0.0f && apEvent->fYValue == 0.0f)
         LeftStickReady = true;
       else
         LeftStickWasPreviouslyActive = true;
       return;
     }
-    float dx = fabsf(apEvent->xValue) >= fLoadingModel_ThumbstickAxisMin_uValue_str ? apEvent->xValue : 0.0f;
-    float dy = fabsf(apEvent->yValue) < fLoadingModel_ThumbstickAxisMin_uValue_str ? 0.0f : apEvent->yValue;
+    float dx = fabsf(apEvent->fXValue) >= fLoadingModel_ThumbstickAxisMin_uValue_str ? apEvent->fXValue : 0.0f;
+    float dy = fabsf(apEvent->fYValue) < fLoadingModel_ThumbstickAxisMin_uValue_str ? 0.0f : apEvent->fYValue;
     NiPoint2 delta;
     delta.x = fFrameTimeDelta * dx * fLoadingModel_ThumbstickToPanSpeed_uValue_str;
     delta.y = fFrameTimeDelta * dy * fLoadingModel_ThumbstickToPanSpeed_uValue_str;
@@ -105,7 +105,7 @@ void LoadingMenu::HandleEvent(const ThumbstickEvent *apEvent) {
   } else {
     return;
   }
-  const_cast<ThumbstickEvent *>(apEvent)->handled = 2;
+  const_cast<ThumbstickEvent *>(apEvent)->eHandled = 2;
   AutoRotate = false;
 }
 }   // namespace ns_LoadingMenu_HandleEvent_ThumbstickEvent
@@ -198,13 +198,13 @@ public:
   }
 };
 
-struct ModelEntry {
-  char header[0xc];
-  volatile unsigned flags;
+struct BSResource_Entry {
+  char NameID[0xc];
+  volatile unsigned Ctrl;
   char modelState[0x10];
-  NiAVObject *model;
+  NiAVObject *Data;
   bool isReady() const {
-    unsigned state = flags & 0x70000000;
+    unsigned state = Ctrl & 0x70000000;
     return state == 0x30000000 || state == 0x40000000;
   }
 };
@@ -215,15 +215,15 @@ protected:
 
 public:
   char uiState[0x118];
-  ModelEntry *entry;
+  BSResource_Entry *hForegroundModel;
   char entryState[0x7c];
-  float angle, fModelMinAggregateRotation, fModelMaxAggregateRotation;
+  float fModelAggregateRotation, fModelMinAggregateRotation, fModelMaxAggregateRotation;
   char transformState[0x28];
-  BasisMatrix basis;
+  BasisMatrix InitialRotation;
   char updateState[0x10];
   unsigned long long LastAdvanceMovieTime;
   char timeState[0x10];
-  unsigned long long lastRotationTime;
+  unsigned long long LastRotationTime;
   char animationState[0x46];
   bool AutoRotateInvert;
 };
@@ -236,26 +236,26 @@ public:
 
 // src: PC_PDB_2019 0x141298c50
 void LoadingMenu::RotateModel(float afDelta) {
-  if (!entry || !entry->isReady())
+  if (!hForegroundModel || !hForegroundModel->isReady())
     return;
-  ModelEntry *current = entry;
-  if (!current->model)
+  BSResource_Entry *current = hForegroundModel;
+  if (!current->Data)
     return;
-  float degrees = (angle + afDelta) * RAD_TO_DEG_LoadingMenu;
+  float degrees = (fModelAggregateRotation + afDelta) * RAD_TO_DEG_LoadingMenu;
   if (afDelta < 0 && fModelMinAggregateRotation > -180.0f) {
     if (degrees < fModelMinAggregateRotation)
-      afDelta = fModelMinAggregateRotation * DEG_TO_RAD_LoadingMenu - angle;
+      afDelta = fModelMinAggregateRotation * DEG_TO_RAD_LoadingMenu - fModelAggregateRotation;
   } else if (afDelta > 0 && fModelMaxAggregateRotation < 180.0f &&
              degrees > fModelMaxAggregateRotation) {
-    afDelta = fModelMaxAggregateRotation * DEG_TO_RAD_LoadingMenu - angle;
+    afDelta = fModelMaxAggregateRotation * DEG_TO_RAD_LoadingMenu - fModelAggregateRotation;
   }
   if (fabsf(afDelta) > 0.0001) {
-    angle += afDelta;
+    fModelAggregateRotation += afDelta;
     BasisMatrix rotation;
-    rotation.set(XMMatrixRotationZ(-angle));
-    current->model->setRotation(rotation * basis);
-    bhkNPCollisionObject::ResetSim(this->entry->model, true);
-    lastRotationTime = LastAdvanceMovieTime;
+    rotation.set(XMMatrixRotationZ(-fModelAggregateRotation));
+    current->Data->setRotation(rotation * InitialRotation);
+    bhkNPCollisionObject::ResetSim(this->hForegroundModel->Data, true);
+    LastRotationTime = LastAdvanceMovieTime;
   } else
     AutoRotateInvert = !AutoRotateInvert;
 }
@@ -263,10 +263,10 @@ void LoadingMenu::RotateModel(float afDelta) {
 
 // @f4 0x1412990f0  game/interface/menus/LoadingMenu.cpp:1088
 namespace ns_LoadingMenu_AdjustZoom {
-struct ZoomPoint {
+struct NiPoint3 {
   float x, y, z;
-  ZoomPoint minus(const ZoomPoint &rhs) const {
-    ZoomPoint result = {x - rhs.x, y - rhs.y, z - rhs.z};
+  NiPoint3 minus(const NiPoint3 &rhs) const {
+    NiPoint3 result = {x - rhs.x, y - rhs.y, z - rhs.z};
     return result;
   }
   float squaredLength() const {
@@ -289,13 +289,13 @@ struct ZoomPoint {
     }
   }
 };
-struct __declspec(align(16)) SceneTransform {
-  float rotation[3][4];
-  ZoomPoint translation;
-  float scale;
+struct __declspec(align(16)) NiTransform {
+  float m_Rotate[3][4];
+  NiPoint3 m_Translate;
+  float m_fScale;
 };
 struct SceneBound {
-  ZoomPoint center;
+  NiPoint3 m_kCenter;
   float radius;
 };
 // Keep the live count next to the vfptr in an 8-aligned base.
@@ -306,7 +306,7 @@ struct NiRefObject {
   char objectData[0x24];
 };
 struct LoadingSceneNode : NiRefObject {
-  SceneTransform local, world;
+  NiTransform local, world;
   SceneBound bound;
   void retain() { _InterlockedIncrement(&m_uiRefCount); }
   void release() {
@@ -314,44 +314,44 @@ struct LoadingSceneNode : NiRefObject {
       DeleteThis();
   }
 };
-struct LoadingNodePtr {
-  LoadingSceneNode *node;
-  LoadingNodePtr(LoadingSceneNode *value = 0) : node(value) {
-    if (node)
-      node->retain();
+struct NiPointer_NiNode {
+  LoadingSceneNode *m_pObject;
+  NiPointer_NiNode(LoadingSceneNode *value = 0) : m_pObject(value) {
+    if (m_pObject)
+      m_pObject->retain();
   }
-  LoadingNodePtr(const LoadingNodePtr &value) {
-    LoadingSceneNode *ptr = value.node;
+  NiPointer_NiNode(const NiPointer_NiNode &value) {
+    LoadingSceneNode *ptr = value.m_pObject;
     if (ptr)
       ptr->retain();
-    node = ptr;
+    m_pObject = ptr;
   }
-  ~LoadingNodePtr() {
-    if (node)
-      node->release();
+  ~NiPointer_NiNode() {
+    if (m_pObject)
+      m_pObject->release();
   }
 };
-struct LoadingModelEntry {
-  char resourceKey[12];
-  volatile unsigned int state;
+struct BSResource_Entry {
+  char NameID[12];
+  volatile unsigned int Ctrl;
   char resourceLinks[16];
-  LoadingNodePtr model;
+  NiPointer_NiNode Data;
   bool ready() const {
-    unsigned int stage = state & 0x70000000;
+    unsigned int stage = Ctrl & 0x70000000;
     return stage == 0x30000000 || stage == 0x40000000;
   }
 };
-struct LoadingModelView {
+struct LoadingMenu {
   char menuData[0x118];
-  LoadingModelEntry *resource;
-  LoadingSceneNode *camera;
+  BSResource_Entry *hForegroundModel;
+  LoadingSceneNode *pZoomTarget;
   char inputData[0x84];
-  float zoom, minimumZoom, maximumZoom;
+  float CurrentZoom, MinZoom, MaxZoom;
   char modelData[0x48];
-  float maximumX, maximumZ, minimumX, minimumZ;
-  unsigned __int64 currentState;
+  float CalcedPanMaxima_x, CalcedPanMaxima_y, CalcedPanMinima_x, CalcedPanMinima_y;
+  unsigned __int64 LastAdvanceMovieTime;
   char transitionData[0x18];
-  unsigned __int64 previousState;
+  unsigned __int64 LastZoomTime;
 };
 struct LoadingSceneManager;
 extern LoadingSceneManager *BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel;
@@ -365,41 +365,41 @@ inline float ClampZoom(float value, float low, float high) {
   return value;
 }
 
-void LoadingMenu_AdjustZoom(LoadingModelView *view, float aDelta) throw() {
+void LoadingMenu_AdjustZoom(LoadingMenu *view, float aDelta) throw() {
   static_assert(offsetof(LoadingSceneNode, m_uiRefCount) == 8, "references");
   static_assert(offsetof(LoadingSceneNode, local) == 0x30, "local");
   static_assert(offsetof(LoadingSceneNode, bound) == 0xb0, "bound");
   float next =
-      ClampZoom(view->zoom + aDelta, view->minimumZoom, view->maximumZoom);
-  float change = next - view->zoom;
+      ClampZoom(view->CurrentZoom + aDelta, view->MinZoom, view->MaxZoom);
+  float change = next - view->CurrentZoom;
   if (fabsf(change) > 0.0f) {
-    view->zoom = next;
-    LoadingNodePtr model = view->resource && view->resource->ready()
-                               ? LoadingNodePtr(view->resource->model)
-                               : LoadingNodePtr();
+    view->CurrentZoom = next;
+    NiPointer_NiNode model = view->hForegroundModel && view->hForegroundModel->ready()
+                               ? NiPointer_NiNode(view->hForegroundModel->Data)
+                               : NiPointer_NiNode();
     void *scene = BackgroundScreenModel_GetRenderer(BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel);
-    if (model.node && scene) {
-      ZoomPoint direction = {0.0f, 1.0f, 0.0f};
-      if (view->camera) {
-        direction = view->camera->world.translation;
+    if (model.m_pObject && scene) {
+      NiPoint3 direction = {0.0f, 1.0f, 0.0f};
+      if (view->pZoomTarget) {
+        direction = view->pZoomTarget->world.m_Translate;
         direction.normalize();
       }
-      float distance = change * model.node->bound.radius;
+      float distance = change * model.m_pObject->bound.radius;
       direction.x *= distance;
       direction.y *= distance;
       direction.z *= distance;
-      ZoomPoint position = model.node->local.translation.minus(direction);
-      if (view->minimumX > position.x)
-        position.x = view->minimumX;
-      if (view->maximumX < position.x)
-        position.x = view->maximumX;
-      if (view->minimumZ > position.z)
-        position.z = view->minimumZ;
-      if (view->maximumZ < position.z)
-        position.z = view->maximumZ;
-      model.node->local.translation = position;
+      NiPoint3 position = model.m_pObject->local.m_Translate.minus(direction);
+      if (view->CalcedPanMinima_x > position.x)
+        position.x = view->CalcedPanMinima_x;
+      if (view->CalcedPanMaxima_x < position.x)
+        position.x = view->CalcedPanMaxima_x;
+      if (view->CalcedPanMinima_y > position.z)
+        position.z = view->CalcedPanMinima_y;
+      if (view->CalcedPanMaxima_y < position.z)
+        position.z = view->CalcedPanMaxima_y;
+      model.m_pObject->local.m_Translate = position;
     }
-    view->previousState = view->currentState;
+    view->LastZoomTime = view->LastAdvanceMovieTime;
   }
 }
 }   // namespace ns_LoadingMenu_AdjustZoom
@@ -440,14 +440,14 @@ public:
       return *this;
     }
   };
-  __declspec(align(16)) Row row[3];
+  __declspec(align(16)) Row m_pEntry[3];
   static void TransformVertices(const NiMatrix3 &rot, const NiPoint3 &trn,
                             unsigned int uiVertexCount,
                             const NiPoint3 *pInVertex, NiPoint3 *pOutVertex);
 };
 class NiTransform {
 public:
-  NiMatrix3 rotate;
+  NiMatrix3 m_Rotate;
   union {
     float packed[4];
     struct {
@@ -464,7 +464,7 @@ class DynamicTriShape;
 class TriShapeDataAccess {
 public:
   char pad00[0x28];
-  unsigned char *pVertexData;
+  unsigned char *pData;
 };
 class Renderer {
 public:
@@ -491,14 +491,14 @@ public:
   virtual void IsTriStrips();
   virtual BSDynamicTriShape *IsTriShape();
   char pad08[0x68];
-  NiTransform kWorld;
+  NiTransform m_kWorld;
 };
 
 class BSDynamicTriShape {
 public:
   char pad00[0x148];
-  BSGraphics::DynamicTriShape *pDynamicData;
-  uint64_t vertexDesc;
+  BSGraphics::DynamicTriShape *pRendererData;
+  uint64_t uiVertexDesc;
   char pad158[0xc];
   unsigned short usVertexCount;
   uint64_t BSGeometry_GetVertexDesc() const;
@@ -537,13 +537,13 @@ struct Closure {
 // src: PC_PDB_2019 0x141299b30
 int Closure::LoadingMenu_lambda_b09249c7_operator_call(BSGeometry *apGeom) {
   BSDynamicTriShape *tri = apGeom->IsTriShape();
-  BSGraphics::DynamicTriShape *dyn = tri ? tri->pDynamicData : 0;
+  BSGraphics::DynamicTriShape *dyn = tri ? tri->pRendererData : 0;
   unsigned int j = 0;
   if (dyn) {
     NiTransform ktrans;
-    ktrans.rotate = apGeom->kWorld.rotate;
+    ktrans.m_Rotate = apGeom->m_kWorld.m_Rotate;
     ktrans.scale = 1.0f;
-    ktrans.setVector(apGeom->kWorld.vector());
+    ktrans.setVector(apGeom->m_kWorld.vector());
     unsigned int vertCount = tri->usVertexCount;
 
     NiPoint3 *verts = static_cast<NiPoint3 *>(
@@ -553,8 +553,8 @@ int Closure::LoadingMenu_lambda_b09249c7_operator_call(BSGeometry *apGeom) {
 
     BSGraphics::TriShapeDataAccess *paccess =
         BSGraphics_gRenderer.GetTriShapeDataAccess(dyn, true);
-    unsigned char *pvertices = paccess->pVertexData;
-    unsigned int stride = (tri->vertexDesc << 2) & 0x3c;
+    unsigned char *pvertices = paccess->pData;
+    unsigned int stride = (tri->uiVertexDesc << 2) & 0x3c;
     uint64_t desc = tri->BSGeometry_GetVertexDesc();
     uint64_t flags = desc & 0x40100000000000ULL;
     int r = (flags == 0x40100000000000ULL || flags == 0) ? 1 : 0;
@@ -565,7 +565,7 @@ int Closure::LoadingMenu_lambda_b09249c7_operator_call(BSGeometry *apGeom) {
       else
         StoreFloat3(&verts[i], LoadHalf4(reinterpret_cast<const unsigned short *>(pvertices + i * stride)));
     }
-    NiMatrix3::TransformVertices(ktrans.rotate, ktrans.translate, vertCount, verts, world);
+    NiMatrix3::TransformVertices(ktrans.m_Rotate, ktrans.translate, vertCount, verts, world);
     for (; j < vertCount; ++j) {
       if (world[j].x > maxX)
         maxX = world[j].x;

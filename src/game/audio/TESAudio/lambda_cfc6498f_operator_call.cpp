@@ -38,45 +38,45 @@ public:
   TESSoundDefs::RepeaterData RepeatData;
 };
 struct RepeaterData {
-  long refCount;
-  BSSoundHandle sound;
-  TESSound *source;
-  float timeRemaining;
+  long uiRefCount;
+  BSSoundHandle CurrSound;
+  TESSound *rSoundBase;
+  float Countdown;
   __forceinline ~RepeaterData() {
-    if (sound.iSoundID != ~0u)
-      BSSoundHandle_FadeOutAndRelease(&sound, 500);
+    if (CurrSound.iSoundID != ~0u)
+      BSSoundHandle_FadeOutAndRelease(&CurrSound, 500);
   }
   static void operator delete(void *p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 struct RepeaterPtr {
-  RepeaterData *p;
-  RepeaterPtr(const RepeaterPtr &other) : p(other.p) {
-    if (p)
-      _InterlockedIncrement(&p->refCount);
+  RepeaterData *pPtr;
+  RepeaterPtr(const RepeaterPtr &other) : pPtr(other.pPtr) {
+    if (pPtr)
+      _InterlockedIncrement(&pPtr->uiRefCount);
   }
   __forceinline ~RepeaterPtr() {
-    RepeaterData *held = p;
-    if (held && !_InterlockedDecrement(&held->refCount))
+    RepeaterData *held = pPtr;
+    if (held && !_InterlockedDecrement(&held->uiRefCount))
       delete held;
   }
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    if (ptr)
-      ptr->DecRefCount();
+    if (m_pObject)
+      m_pObject->DecRefCount();
   }
-  T *operator->() const { return ptr; }
-  T &operator*() const { return *ptr; }
-  operator T *() const { return ptr; }
+  T *operator->() const { return m_pObject; }
+  T &operator*() const { return *m_pObject; }
+  operator T *() const { return m_pObject; }
   NiPointer &operator=(T *apObject) {
-    T *pold = ptr;
+    T *pold = m_pObject;
     if (pold != apObject) {
       if (apObject)
         apObject->IncRefCount();
-      ptr = apObject;
+      m_pObject = apObject;
       if (pold)
         pold->DecRefCount();
     }
@@ -103,14 +103,14 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     HandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) != iIndex) {
+        (static_cast<unsigned>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) != iIndex) {
       aHandle.iBits = 0;
       spSmartPointerOut = 0;
     }
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.ptr != 0;
+  return spSmartPointerOut.m_pObject != 0;
 }
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefResolver;
 
@@ -123,20 +123,20 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 // src: PC_PDB_2019 0x140c929c0
 int TESAudio_lambda_cfc6498f_operator_call(UpdateRepeater *self, RefHandle &aRepeaterRefHndl, RepeaterPtr aspRepeaterData,
                   bool &arShouldRemove) throw() {
-  BSSoundHandle &sound = aspRepeaterData.p->sound;
+  BSSoundHandle &sound = aspRepeaterData.pPtr->CurrSound;
   if (!BSSoundHandle_IsPaused(&sound)) {
-    float remaining = aspRepeaterData.p->timeRemaining - self->frameTime;
+    float remaining = aspRepeaterData.pPtr->Countdown - self->frameTime;
     if (remaining <= 0.0f) {
       NiPointer<TESObjectREFR> sprepeaterRef;
       RefResolver::GetSmartPointer(aRepeaterRefHndl, sprepeaterRef);
-      if (!sprepeaterRef.ptr)
+      if (!sprepeaterRef.m_pObject)
         arShouldRemove = true;
       else {
-        TESSound *source = aspRepeaterData.p->source;
+        TESSound *source = aspRepeaterData.pPtr->rSoundBase;
         BGSSoundDescriptorForm *descriptor = source->pDescriptor;
         if (!source->RepeatData.Stackable)
           BSSoundHandle_Release(&sound, false);
-        float distance = BSAudioManager_GetListenerDistance(&BSAudioManager_QInstance(), sprepeaterRef.ptr->data.Location);
+        float distance = BSAudioManager_GetListenerDistance(&BSAudioManager_QInstance(), sprepeaterRef.m_pObject->data.Location);
         BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), sound, *descriptor, distance, 16, 0);
         NiPoint3A beamPos, offset;
         beamPos.x = NiPoint3_ZERO.x;
@@ -145,17 +145,17 @@ int TESAudio_lambda_cfc6498f_operator_call(UpdateRepeater *self, RefHandle &aRep
         offset.x = NiPoint3_ZERO.x;
         offset.y = NiPoint3_ZERO.y;
         offset.z = NiPoint3_ZERO.z;
-        if (TESSound_CalcBeamData(*sprepeaterRef.ptr, beamPos, offset)) {
+        if (TESSound_CalcBeamData(*sprepeaterRef.m_pObject, beamPos, offset)) {
           BSSoundHandle_SetPosition(&sound, beamPos);
           BSSoundHandle_SetBeamEnd(&sound, offset);
         } else
-          BSSoundHandle_SetPosition(&sound, sprepeaterRef.ptr->data.Location);
+          BSSoundHandle_SetPosition(&sound, sprepeaterRef.m_pObject->data.Location);
         BSSoundHandle_Play(&sound);
-        source = aspRepeaterData.p->source;
+        source = aspRepeaterData.pPtr->rSoundBase;
         remaining = BSRandom_Float(source->RepeatData.MinDelay, source->RepeatData.MaxDelay);
       }
     }
-    aspRepeaterData.p->timeRemaining = remaining;
+    aspRepeaterData.pPtr->Countdown = remaining;
   }
   return BSContainer::Continue;
 }

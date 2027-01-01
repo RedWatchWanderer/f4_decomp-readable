@@ -109,7 +109,7 @@ public:
     BSFixedString();
     ~BSFixedString();
 
-    const char* data;
+    const char* pData;
 };
 
 extern void BGSLoadGameBuffer_LoadStringA_BSFixedString(BGSLoadGameBuffer* buffer, BSFixedString* out);
@@ -139,7 +139,7 @@ public:
     static void Load(BGSLoadFormBuffer* buffer, CombatBehaviorThread* thread);
 
     char pad0[0x138];
-    const CombatBehaviorTreeNode* pRootNode;
+    const CombatBehaviorTreeNode* pCurrentNode;
     char pad1[0x18];
     CombatBehaviorController* pController;
 };
@@ -183,7 +183,7 @@ void CombatBehaviorAcquireResource::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer
 
         void* memory = MemoryManager_Instance_cbuffer.Allocate(0x198, 0, false);
         pChildThread = memory ? new (memory) CombatBehaviorThread(pthread->pController, pthread) : 0;
-        pChildThread->Descend(pthread->pRootNode);
+        pChildThread->Descend(pthread->pCurrentNode);
         CombatBehaviorThread::Load(apLoadGameBuffer, pChildThread);
     }
 }
@@ -197,7 +197,7 @@ public:
     BSFixedString();
     ~BSFixedString();
 
-    void* pHandle;
+    void* pData;
 };
 
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer

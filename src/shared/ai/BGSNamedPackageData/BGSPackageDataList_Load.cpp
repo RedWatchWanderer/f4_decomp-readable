@@ -99,7 +99,7 @@ public:
     BSFixedString(const char* apString);
     ~BSFixedString();
 
-    const char* pString;
+    const char* pData;
 };
 
 // A record field's type.  src: PC_PDB_2019 CHUNK_ID
@@ -156,13 +156,13 @@ public:
     bool GetAt(const BSFixedString& arKey, const IBSTCreator*& arpValue)
     {
         uint32_t hash;
-        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(arKey.pString), 0);
+        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(arKey.pData), 0);
         Entry* found = nullptr;
         if (entries) {
             Entry* entry = GetBucket(hash);
             if (entry && entry->next) {
                 do {
-                    if (entry->key == arKey.pString) {
+                    if (entry->key == arKey.pData) {
                         found = entry;
                         break;
                     }

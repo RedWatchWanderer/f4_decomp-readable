@@ -42,7 +42,7 @@ public:
     bool IsSpline() const;
 
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
@@ -80,12 +80,12 @@ public:
     uint64_t unk20;
     uint64_t unk28;
     uint64_t spBehaviorInterface_m_pntr;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
+    uint64_t CharProxyManagerLock;
+    uint64_t CharRigidBodyManagerLock;
+    uint64_t StepListenerALock;
     uint64_t unk50;
     uint64_t unk58;
-    hknpBSWorld* pWorld;
+    hknpBSWorld* spWorldNP;
 };
 
 class TESObjectCELL
@@ -197,21 +197,21 @@ public:
     hknpBSCustomCollisionFilter(hkUint64 aMask)
     {
         m_type = TYPE_USER;
-        m_mask = aMask;
-        m_enabled = false;
-        m_flags = 0x60000;
+        CollideAgainstLayers = aMask;
+        IgnoreNoCollisionFlag = false;
+        CustomFilter = 0x60000;
     }
 
-    hkUint64 m_mask;
-    hkUint32 m_flags;
-    bool m_enabled;
+    hkUint64 CollideAgainstLayers;
+    hkUint32 CustomFilter;
+    bool IgnoreNoCollisionFlag;
 };
 
 
 struct hknpBodyPair
 {
-    hkUint32 m_a;
-    hkUint32 m_b;
+    hkUint32 m_startTolerance;
+    hkUint32 m_hitTolerance;
 };
 
 
@@ -226,11 +226,11 @@ struct hknpShapeCastQuery
         m_filterData.m_materialId = 0xffff;
         m_levelOfDetail = 0;
         m_accuracy = 0.001f;
-        m_unk70 = 0;
+        m_body = 0;
         hkVector4f dir;
         dir.setSub(end, start);
-        m_bodies.m_a = 0;
-        m_bodies.m_b = 0;
+        m_bodies.m_startTolerance = 0;
+        m_bodies.m_hitTolerance = 0;
         m_ray.m_direction.setXYZ_W(dir, hkVector4f::getConstant<HK_QUADREAL_1>());
         m_ray.m_direction.zeroIfTrue(m_ray.m_direction.equalZero());
         hkVector4f invDir;
@@ -247,7 +247,7 @@ struct hknpShapeCastQuery
     hkcdRay m_ray;
     hkReal m_accuracy;
     hknpBodyPair m_bodies;
-    hkUint64 m_unk70;
+    hkUint64 m_body;
 };
 
 struct hknpCollisionQueryType
@@ -364,7 +364,7 @@ struct WorldReadLocker
     {
         iMode = 0;
         if (!bhkAutoWorldMark_UseEmptyMarks) {
-            pWorld = apWorld->pWorld;
+            pWorld = apWorld->spWorldNP;
             if (pWorld)
                 hknpBSWorld_markForRead(pWorld);
         } else {
@@ -441,7 +441,7 @@ bool InteractionUtils::SphereCast(const NiPoint3& arStartNiPtC, const NiPoint3& 
         TESObjectCELL* pCell = arInteractionRefC.pParentCell;
         bhkWorld* pworld = pCell ? pCell->GetHavokWorld() : BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS->pHavokWorld;
         if (pworld) {
-            hknpBSWorld* pHkWorld = pworld->pWorld;
+            hknpBSWorld* pHkWorld = pworld->spWorldNP;
             if (pHkWorld) {
                 hknpBSCustomCollisionFilter customFilter(0xb5c02650eULL);
                 shapeCastQuery.m_filterData.m_collisionFilterInfo = hknpBSCustomCollisionFilter_QueryFilterValueSC;

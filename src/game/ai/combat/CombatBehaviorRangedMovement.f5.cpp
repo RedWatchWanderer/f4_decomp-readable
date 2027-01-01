@@ -672,7 +672,7 @@ public:
     uint64_t EquippedItemArray_pBuffer;
     uint64_t unk198;
     uint64_t unk1a0;
-    uint64_t unk1a8;
+    uint64_t UpdateTimer;
     float fMaxRange;
     uint32_t fOptimalMinRange;
     uint64_t unk1b8;
@@ -689,9 +689,9 @@ public:
     bool CheckStraightPath(NiPoint3& aLocation, float afSpeed, float afRadius, CombatFlagsT<int> aFlags) const;
     bool CheckAim(const ActorStance& aStance, const NiPoint3& aLocation, const NiPoint3& aTargetLocation) const;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetAttackerHandle() const { return hAttacker; }
-    CombatHandlePtrProxy<Actor> GetAttacker() const { return CombatHandlePtrProxy<Actor>(pCachedAttacker, GetAttackerHandle()); }
+    CombatHandlePtrProxy<Actor> GetAttacker() const { return CombatHandlePtrProxy<Actor>(spCachedAttacker, GetAttackerHandle()); }
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetTargetHandle() const { return hTarget; }
-    CombatHandlePtrProxy<Actor> GetTarget() const { return CombatHandlePtrProxy<Actor>(pCachedTarget, GetTargetHandle()); }
+    CombatHandlePtrProxy<Actor> GetTarget() const { return CombatHandlePtrProxy<Actor>(spCachedTarget, GetTargetHandle()); }
 
     uint64_t unk000;
     uint64_t unk008;
@@ -699,7 +699,7 @@ public:
     uint64_t Map_pTerminator;
     uint64_t unk020;
     uint64_t Map_pTable;
-    uint64_t unk030;
+    uint64_t Lock;
     uint64_t unk038;
     CombatGroup* pCombatGroup;
     CombatState* pCombatState;
@@ -711,7 +711,7 @@ public:
     uint64_t unk070;
     uint64_t unk078;
     uint64_t pCurrentCombatStyle;
-    uint64_t unk088;
+    uint64_t UpdateTimer;
     uint64_t unk090;
     uint64_t AimControllerArray_pBuffer;
     uint64_t unk0a0;
@@ -741,8 +741,8 @@ public:
     uint64_t unk160;
     uint64_t BehaviorTreeMap_pTable;
     uint64_t unk170;
-    Actor* pCachedAttacker;
-    Actor* pCachedTarget;
+    Actor* spCachedAttacker;
+    Actor* spCachedTarget;
 };
 
 class CombatBehaviorController
@@ -1518,7 +1518,7 @@ public:
     uint32_t unk20;
     uint16_t unk24;
     uint8_t bTargetLOS;
-    bool bUnk27;
+    bool bTarget360LOS;
 };
 
 class CombatInventory
@@ -1577,11 +1577,11 @@ public:
     uint64_t EquippedItemArray_pBuffer;
     uint64_t unk198;
     uint64_t unk1A0;
-    uint64_t unk1A8;
-    float fMaximumRange;
-    float fUnk1B4;
-    float fUnk1B8;
-    float fPathRadius;
+    uint64_t UpdateTimer;
+    float fMaxRange;
+    float fOptimalMinRange;
+    float fOptimalMaxRange;
+    float fActorExtents;
 };
 
 class CombatObject : public NiRefObject
@@ -1625,8 +1625,8 @@ public:
 class CombatController
 {
 public:
-    CombatHandlePtrProxy<Actor> GetAttacker() const { return CombatHandlePtrProxy<Actor>(pCachedAttacker, hAttacker); }
-    CombatHandlePtrProxy<Actor> GetTarget() const { return CombatHandlePtrProxy<Actor>(pCachedTarget, hTarget); }
+    CombatHandlePtrProxy<Actor> GetAttacker() const { return CombatHandlePtrProxy<Actor>(spCachedAttacker, hAttacker); }
+    CombatHandlePtrProxy<Actor> GetTarget() const { return CombatHandlePtrProxy<Actor>(spCachedTarget, hTarget); }
 
     uint64_t unk00;
     uint64_t unk08;
@@ -1634,11 +1634,11 @@ public:
     uint64_t Map_pTerminator;
     uint64_t unk20;
     uint64_t Map_pTable;
-    uint64_t unk30;
+    uint64_t Lock;
     uint64_t unk38;
     uint64_t pCombatGroup;
-    CombatState* pState;
-    CombatInventory* pInventory;
+    CombatState* pCombatState;
+    CombatInventory* pCombatInventory;
     uint64_t pCombatBlackboard;
     uint64_t pBehaviorController;
     ActorHandle hAttacker;
@@ -1646,12 +1646,12 @@ public:
     uint64_t unk70;
     uint64_t unk78;
     uint64_t pCurrentCombatStyle;
-    uint64_t unk88;
+    uint64_t UpdateTimer;
     uint64_t unk90;
     uint64_t AimControllerArray_pBuffer;
     uint64_t unkA0;
     uint64_t unkA8;
-    CombatAimSource* pAimSource;
+    CombatAimSource* pActiveAimController;
     uint64_t pCurrentAimController;
     uint64_t ViewControllerArray_pBuffer;
     uint64_t unkC8;
@@ -1676,8 +1676,8 @@ public:
     uint64_t unk160;
     uint64_t BehaviorTreeMap_pTable;
     uint64_t unk170;
-    Actor* pCachedAttacker;
-    Actor* pCachedTarget;
+    Actor* spCachedAttacker;
+    Actor* spCachedTarget;
 };
 
 // CombatController::CheckMovement (PC_PDB_2019 0x1408a10f0, params arWorldLoc, afRadius). The PDB types the location
@@ -1755,7 +1755,7 @@ public:
     template <class T>
     T* GetCurrentContext()
     {
-        ObjectPtr frame = CurrentFrame;
+        ObjectPtr frame = ContextPtr;
         return reinterpret_cast<T*>(frame.pStack->pData + frame.pStack->GetFrame(frame.uiIndex).uiDataOffset + MaintainOptimalRangeRestrictionTimer_uiOffset);
     }
     uint64_t Stack_pBuffer;
@@ -1795,12 +1795,12 @@ public:
     uint64_t unk110;
     uint64_t unk118;
     uint64_t unk120;
-    ObjectPtr CurrentFrame;
+    ObjectPtr ContextPtr;
     uint64_t pCurrentNode;
     uint64_t pPreviousNode;
     uint64_t unk148;
     uint64_t unk150;
-    CombatBehaviorController* pBehaviorController;
+    CombatBehaviorController* pController;
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -1994,7 +1994,7 @@ class CombatPathingGoalPolicyFindAttackLocation : public CombatPathingGoalPolicy
 public:
     CombatPathingGoalPolicyFindAttackLocation(CombatAimController* apAimController, const CombatRange& arOptimalRange, const CombatRange& arMaximumRange)
         : spAimController(apAimController), OptimalRange(arOptimalRange), MaximumRange(arMaximumRange),
-          Location1(NiPoint3::ZERO.x, NiPoint3_ZERO_y, NiPoint3_ZERO_z), Location2(NiPoint3::ZERO.x, NiPoint3_ZERO_y, NiPoint3_ZERO_z)
+          LOSLocationOffset(NiPoint3::ZERO.x, NiPoint3_ZERO_y, NiPoint3_ZERO_z), GoalLocation(NiPoint3::ZERO.x, NiPoint3_ZERO_y, NiPoint3_ZERO_z)
  {}
     CombatPathingGoalPolicyFindAttackLocation(const CombatPathingGoalPolicyFindAttackLocation& arOther);
     ~CombatPathingGoalPolicyFindAttackLocation();
@@ -2007,9 +2007,9 @@ public:
     CombatRange OptimalRange;
     CombatRange MaximumRange;
     CombatPathingZeroBlock Zero;
-    NiPoint3 Location1;
-    NiPoint3 Location2;
-    CombatHashMapStandIn Map;
+    NiPoint3 LOSLocationOffset;
+    NiPoint3 GoalLocation;
+    CombatHashMapStandIn NodeMap;
 };
 
 class CombatPathingRequestBase;
@@ -2176,7 +2176,7 @@ static void StartTimer(AITimer& arTimer, float afInterval)
 
 static CombatController* GetCombatController()
 {
-    return CombatBehaviorController_pCurrentThread->pBehaviorController->pCombatController;
+    return CombatBehaviorController_pCurrentThread->pController->pCombatController;
 }
 
 class CombatBehaviorAcquireOptimalRange : public CombatBehaviorContextAction<CombatBehaviorContextRangedMovement>
@@ -2196,8 +2196,8 @@ void CombatBehaviorAcquireOptimalRange::Enter()
     NiPoint3 targetLocation(NiPoint3::ZERO);
     CombatController* pcombatController = GetCombatController();
     CombatBehaviorContextRangedMovement* pcontext = GetContext();
-    if (AITimer_fTimer - pcontext->Timer.fStartTime >= pcontext->Timer.fTargetTime && pcombatController->pAimSource
-        && pcombatController->pState->GetTargetLastSuspectedLocation(targetLocation))
+    if (AITimer_fTimer - pcontext->Timer.fStartTime >= pcontext->Timer.fTargetTime && pcombatController->pActiveAimController
+        && pcombatController->pCombatState->GetTargetLastSuspectedLocation(targetLocation))
     {
         CombatRange optimalRange;
         CombatAIFormulas::CalcOptimalRanges(spattacker, targetLocation, optimalRange);
@@ -2213,16 +2213,16 @@ void CombatBehaviorAcquireOptimalRange::Enter()
             if (fMinimumRange >= fOptimalMin)
                 fMinimumRange = fOptimalMin;
         }
-        CombatRange maximumRange(fMinimumRange, CombatRange(optimalRange.fMaxRange, pcombatController->pInventory->fMaximumRange).ClampDistance(fDistance - fCombatAcquireOptimalRangeMinMovementDistance_uValue_str));
+        CombatRange maximumRange(fMinimumRange, CombatRange(optimalRange.fMaxRange, pcombatController->pCombatInventory->fMaxRange).ClampDistance(fDistance - fCombatAcquireOptimalRangeMinMovementDistance_uValue_str));
         if (CombatController_CheckMovement_NiPoint3(pcombatController, targetLocation, maximumRange.fMaxRange))
         {
-            NiPointer<CombatAimController> spAimController(pcombatController->pAimSource->Clone());
+            NiPointer<CombatAimController> spAimController(pcombatController->pActiveAimController->Clone());
             spAimController->Flags |= 2;
             spAimController->ClearAim();
             CombatPathingGoalPolicyFindAttackLocation findAttackLocationGoal(spAimController, optimalRange, maximumRange);
             CombatPathDestinationLocation findAttackLocationDestination(targetLocation, sptarget->GetSpace(),
-                pcombatController->pInventory->fPathRadius);
-            CombatFlagsT<__int64> iFlags = { GetCombatController()->pState->bUnk27 ? 2 : (static_cast<__int64>(static_cast<unsigned int>(fCombatAcquireOptimalRangeFindPartnerDistance_uValue_str)) << 48) | 0x300008002i64 };
+                pcombatController->pCombatInventory->fActorExtents);
+            CombatFlagsT<__int64> iFlags = { GetCombatController()->pCombatState->bTarget360LOS ? 2 : (static_cast<__int64>(static_cast<unsigned int>(fCombatAcquireOptimalRangeFindPartnerDistance_uValue_str)) << 48) | 0x300008002i64 };
             NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath, CombatPathUtilities::CreateGenericPath(spattacker, findAttackLocationGoal,
                 CombatPathingSearchPolicyStandard(), findAttackLocationDestination, iFlags));
             float fAvoidRadius = fDistance - 32.0f;
@@ -2412,12 +2412,12 @@ public:
     uint64_t unk10;
     uint64_t pCombatController;
     uint8_t bTargetDetected;
-    bool bUnk21;
+    bool bTargetLost;
     uint8_t bTargetKnown;
     uint8_t bTargetSuspected;
     uint16_t unk24;
     uint8_t bTargetLOS;
-    bool bUnk27;
+    bool bTarget360LOS;
 };
 
 class CombatObject : public NiRefObject
@@ -2468,8 +2468,8 @@ public:
 class CombatController
 {
 public:
-    CombatHandlePtrProxy<Actor> GetAttacker() const { return CombatHandlePtrProxy<Actor>(pCachedAttacker, hAttacker); }
-    CombatHandlePtrProxy<Actor> GetTarget() const { return CombatHandlePtrProxy<Actor>(pCachedTarget, hTarget); }
+    CombatHandlePtrProxy<Actor> GetAttacker() const { return CombatHandlePtrProxy<Actor>(spCachedAttacker, hAttacker); }
+    CombatHandlePtrProxy<Actor> GetTarget() const { return CombatHandlePtrProxy<Actor>(spCachedTarget, hTarget); }
 
     bool CheckAim(const NiPoint3& arLocation) const;
     bool CheckLocation(const NiPoint3& arLocation, float afTime, CombatFlagsT<int> aFlags) const;
@@ -2508,8 +2508,8 @@ public:
     uint64_t BehaviorTreeMap[6];                     // +0x140
     unsigned int uiCacheCount;                       // +0x170
     unsigned int unk174;
-    Actor* pCachedAttacker;                         // +0x178
-    Actor* pCachedTarget;                            // +0x180
+    Actor* spCachedAttacker;                         // +0x178
+    Actor* spCachedTarget;                            // +0x180
 };
 
 // CombatController::SetStance-like request taken when the attacker steps out of cover range.
@@ -2596,7 +2596,7 @@ public:
     float GetLength();
 
     BGSActionData ActionData;                                        // +0x000
-    BSScrapArray<AnimationSystemUtils::UtilsClipData> ClipDataArray;  // +0x060
+    BSScrapArray<AnimationSystemUtils::UtilsClipData> ClipData;  // +0x060
     uint64_t unk80;                                                  // +0x080
 };
 
@@ -2611,9 +2611,9 @@ public:
 
     uint64_t unk88;                                  // +0x088
     uint32_t MovementVector_z;                                  // +0x090
-    NiPoint3 Location;                               // +0x094
+    NiPoint3 EndLocation;                               // +0x094
     float fMovementDirection;                                     // +0x0a0
-    float fDistance;                                 // +0x0a4
+    float fMovementDistance;                                 // +0x0a4
 };
 
 
@@ -2645,7 +2645,7 @@ public:
         T* pHeap;
         char aLocal[N * sizeof(T)];
     };
-    unsigned int uiSize;
+    unsigned int iSize;
 };
 
 class CombatBehaviorController;
@@ -2784,13 +2784,13 @@ void CombatBehaviorAdjustRange::Enter()
         Actor_IsPointInAimCone(spattacker, rtargetLocation, DEG_60_CombatBehaviorRangedMovement))
     {
         CombatState* pcombatState = pcombatController->pCombatState;
-        if (!pcombatState->bUnk21)
+        if (!pcombatState->bTargetLost)
         {
             const NiPoint3& rattackerLocation = spattacker->data.Location;
 
             NiPoint3 targetVec = rattackerLocation - rtargetLocation;
             const float ftargetDistance = targetVec.UnitizeGetLength();
-            const bool bflag = pcombatState->bUnk27;
+            const bool bflag = pcombatState->bTarget360LOS;
 
             CombatRange optimalRange;
             CombatAIFormulas::CalcOptimalRanges(spattacker, rtargetLocation, optimalRange);
@@ -2858,7 +2858,7 @@ void CombatBehaviorAdjustRange::Enter()
                             CombatMovementAnimation shuffleAnim(spattacker, CombatAnimation::ANIM_SHUFFLE,
                                                                 newLocation - rattackerLocation);
 
-                            const float fanimDistance = shuffleAnim.fDistance;
+                            const float fanimDistance = shuffleAnim.fMovementDistance;
                             float fminDistance = fanimDistance * fCombatAdjustRangeShuffleDistanceMult.Float();
                             const float fmaxShort = fanimDistance - fCombatAdjustRangeShuffleDistanceOffset.Float();
                             if (fminDistance >= fmaxShort)
@@ -2867,11 +2867,11 @@ void CombatBehaviorAdjustRange::Enter()
                                 fminDistance = 0.0f;
 
                             if (shuffleAnim.FindAnimation(fminDistance, fanimDistance, 0.0f, DEG_180_CombatBehaviorRangedMovement) &&
-                                pcombatController->CheckLocation(shuffleAnim.Location, shuffleAnim.GetLength(), iflags))
+                                pcombatController->CheckLocation(shuffleAnim.EndLocation, shuffleAnim.GetLength(), iflags))
                             {
                                 NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath, shuffleAnim.Execute()
                                                            ? CombatPathUtilities::CreateAnimatedPath(
-                                                                 spattacker, shuffleAnim.Location,
+                                                                 spattacker, shuffleAnim.EndLocation,
                                                                  0)
                                                            : 0);
                             }

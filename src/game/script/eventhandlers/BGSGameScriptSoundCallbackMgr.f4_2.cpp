@@ -101,12 +101,12 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-  BSTSmartPointer() : ptr(0) {}
+  BSTSmartPointer() : pPtr(0) {}
   BSTSmartPointer &operator=(const BSTSmartPointer &o) {
-    T *old = ptr;
-    T *next = o.ptr;
+    T *old = pPtr;
+    T *next = o.pPtr;
     if (old != next) {
-      ptr = next;
+      pPtr = next;
       if (next)
         _InterlockedIncrement(&next->refCount);
       if (old && _InterlockedDecrement(&old->refCount) == 0)
@@ -115,12 +115,12 @@ public:
     return *this;
   }
   ~BSTSmartPointer() {
-    T *object = ptr;
+    T *object = pPtr;
     if (object && _InterlockedDecrement(&object->refCount) == 0)
       delete object;
   }
-  T *operator->() const { return ptr; }
-  T *ptr;
+  T *operator->() const { return pPtr; }
+  T *pPtr;
 };
 
 namespace GameScript {
@@ -166,7 +166,7 @@ struct BSIntrusiveRefCounted {
   BSIntrusiveRefCounted() : uiRefCount(0) {}
 };
 struct WaitingOnSoundScripts : public BSIntrusiveRefCounted {
-  BSTArray<SuspendedScript, BSTArrayHeapAllocator> SuspendedScripts;
+  BSTArray<SuspendedScript, BSTArrayHeapAllocator> kScripts;
 };
 }
 
@@ -197,15 +197,15 @@ bool SoundCallbackMgr::LoadGame(const BSStorage &akStorage) {
     bResult = akStorage.Read(4, (unsigned char *)&uiSoundID) == 0;
     if (bResult) {
       SoundMgrInternal::WaitingOnSoundScripts tempCallbacks;
-      bResult = LoadSuspendedScriptArray(akStorage, tempCallbacks.SuspendedScripts);
+      bResult = LoadSuspendedScriptArray(akStorage, tempCallbacks.kScripts);
       if (bResult) {
         BSScript::Variable kReturn((BSScript::TypeInfo(BSScript::TypeInfo::kBool)));
         kReturn.SetBool(false);
-        for (unsigned j = 0; j < tempCallbacks.SuspendedScripts.size; ++j) {
-          SuspendedScript &kScript = tempCallbacks.SuspendedScripts[j];
+        for (unsigned j = 0; j < tempCallbacks.kScripts.size; ++j) {
+          SuspendedScript &kScript = tempCallbacks.kScripts[j];
           kScript.pVM->ReturnFromLatent(kScript.uiStackID, kReturn);
         }
-        tempCallbacks.SuspendedScripts.clear();
+        tempCallbacks.kScripts.clear();
       }
     }
   }
@@ -313,12 +313,12 @@ public:
 
 class Variable {
 public:
-    Variable(const TypeInfo& aType) : varType(aType), uiValue(0) {}
+    Variable(const TypeInfo& aType) : VarType(aType), uiValue(0) {}
     ~Variable() { Cleanup(); }
 
     void SetBool(bool abValue)
     {
-        if (varType.GetRawType() == TypeInfo::kBool)
+        if (VarType.GetRawType() == TypeInfo::kBool)
             uiValue = abValue ? 1 : 0;
     }
 
@@ -326,7 +326,7 @@ private:
     void Cleanup();
 
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     uint64_t uiValue;
 };
 

@@ -394,10 +394,10 @@ struct StackFrame {
     StackFrame* QPreviousFrame() const { return pPreviousFrame; }
     Variable& QSelf() { return kSelf; }
 
-    void* pParent;
+    void* rkParent;
     StackFrame* pPreviousFrame;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pOwningFunction;
+    uint64_t pOwningObjectType;
     uint64_t unk20;
     Variable kSelf;
 };
@@ -417,8 +417,8 @@ public:
     }
 
     uint32_t unk04;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t rkPolicy;
+    uint64_t pProfilePolicy;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -430,8 +430,8 @@ public:
     uint64_t unk58;
     StackFrame* pTop;
     uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
+    uint64_t kReturnValue_VarType;
+    uint64_t kReturnValue_uiValue;
     uint32_t uiStackID;
 };
 
@@ -968,36 +968,36 @@ struct BSTBTreePolicy {
     friend struct BSTBTree<K, V, EntryT, Alloc, NodeSize, Flag>;
     struct EntryAccum;
     struct Node {
-        K keys[6];
-        Node* children[7];
-        uint32_t count;
+        K Entries[6];
+        Node* pNodes[7];
+        uint32_t uiUsedEntries;
         uint32_t uiPad6C[5];
 
-        uint32_t QEntryCount() const { return count; }
-        const K& QKey(uint32_t aIdx) const { return keys[aIdx]; }
-        Node* QLeftEntryNode(uint32_t aIdx) const { return children[aIdx]; }
+        uint32_t QEntryCount() const { return uiUsedEntries; }
+        const K& QKey(uint32_t aIdx) const { return Entries[aIdx]; }
+        Node* QLeftEntryNode(uint32_t aIdx) const { return pNodes[aIdx]; }
         void SetFromAccum(uint32_t aIdx, const EntryAccum& arAccum) {
-            new (&keys[aIdx]) K(arAccum.key);
-            children[aIdx + 1] = arAccum.rightChild;
+            new (&Entries[aIdx]) K(arAccum.key);
+            pNodes[aIdx + 1] = arAccum.pNode;
         }
     };
     struct EntryAccum {
-        EntryAccum() : key(), rightChild(0) {}
+        EntryAccum() : key(), pNode(0) {}
         K key;
-        Node* rightChild;
+        Node* pNode;
     };
     struct NoOpFunctor {};
     template <class F>
     struct PreviousValueInvokedDetect {
-        PreviousValueInvokedDetect(F& aFn) : pFunctor(&aFn), count(1) {}
-        F* pFunctor;
-        uint32_t count;
+        PreviousValueInvokedDetect(F& aFn) : rHandler(&aFn), uiUniqueKey(1) {}
+        F* rHandler;
+        uint32_t uiUniqueKey;
     };
 
     BSTBTreePolicy() : alloc(), uiSize(0), uiCapacity(6), pRoot(0), pFreeList(0) {
         Node* n = static_cast<Node*>(alloc.Allocate(NodeSize));
-        n->count = 0;
-        n->children[0] = 0;
+        n->uiUsedEntries = 0;
+        n->pNodes[0] = 0;
         pRoot = n;
     }
 
@@ -1021,12 +1021,12 @@ struct BSTBTreePolicy {
         bool bInserted = InsertEntry(root, split, accum, aKey, aVal, detect, abOnlyIfNotPresent);
         if (split != 0) {
             Node* newRoot = NewNode();
-            newRoot->count = 1;
-            newRoot->children[0] = root;
+            newRoot->uiUsedEntries = 1;
+            newRoot->pNodes[0] = root;
             newRoot->SetFromAccum(0, accum);
             arpNode = newRoot;
         }
-        uiSize += detect.count;
+        uiSize += detect.uiUniqueKey;
         return bInserted;
     }
 
@@ -1034,9 +1034,9 @@ struct BSTBTreePolicy {
     bool InsertEntryAtRoot(const K& aKey, const V& aVal, F& aFn, bool abOnlyIfNotPresent) {
         if (!pRoot) {
             Node* n = NewNode();
-            n->count = 0;
+            n->uiUsedEntries = 0;
             pRoot = n;
-            n->children[0] = 0;
+            n->pNodes[0] = 0;
         }
         return InsertEntry(pRoot, aKey, aVal, aFn, abOnlyIfNotPresent);
     }

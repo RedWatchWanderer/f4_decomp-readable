@@ -184,24 +184,24 @@ public:
     struct PostCreationCallback
     {
         PostCreationCallback(MagicCaster& arCaster, bool abLoadCast, EffectItem* apEffectItem, EffectItem* apDominantEffect, float afEffectivenessMult, bool abAdjust, bool abTargetLoc, const NiPoint3& arLocation, Projectile* apProjectile)
-            : pVTable(&MagicCaster_PostCreationCallback_vftable), rCaster(arCaster), pEffectItem(apEffectItem), pDominantEffect(apDominantEffect), pProjectile(apProjectile), fEffectivenessMult(afEffectivenessMult), rLocation(arLocation), bLoadCast(abLoadCast), bAdjustOnlyHostileEffectiveness(abAdjust), bTargetLocationEffectAppliedToCaster(abTargetLoc), bApplied(false), bApplied2(false)
+            : pVTable(&MagicCaster_PostCreationCallback_vftable), rCaster(arCaster), pEffectItem(apEffectItem), pDominantEffect(apDominantEffect), pProjectile(apProjectile), fEffectivenessMult(afEffectivenessMult), rLocation(arLocation), bLoadCast(abLoadCast), bAdjustOnlyHostileEffectiveness(abAdjust), bTargetLocationEffectAppliedToCaster(abTargetLoc), bProjectileCollision(false), bDualCasting(false)
         {
-            pCasterActor = arCaster.GetCasterAsActor();
+            pActorCaster = arCaster.GetCasterAsActor();
         }
         ~PostCreationCallback() { MagicTarget_IPostCreationModification_dtor(this); }
         void* pVTable;                  // 0x0
         MagicCaster& rCaster;           // 0x8
         EffectItem* pEffectItem;        // 0x10
         EffectItem* pDominantEffect;    // 0x18
-        Actor* pCasterActor;            // 0x20
+        Actor* pActorCaster;            // 0x20
         Projectile* pProjectile;        // 0x28
         float fEffectivenessMult;       // 0x30
         const NiPoint3& rLocation;      // 0x38
         bool bLoadCast;                 // 0x40
         bool bAdjustOnlyHostileEffectiveness;      // 0x41
         bool bTargetLocationEffectAppliedToCaster; // 0x42
-        bool bApplied;                  // 0x43
-        bool bApplied2;                 // 0x44
+        bool bProjectileCollision;                  // 0x43
+        bool bDualCasting;                 // 0x44
     };
 
     virtual ~MagicCaster();

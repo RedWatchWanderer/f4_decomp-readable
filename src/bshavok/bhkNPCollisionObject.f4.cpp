@@ -143,7 +143,7 @@ struct hknpMotionCinfo
     unsigned char m_properties[4];
     float m_inverseMass;
     unsigned char m_limits[0x18];
-    hkVector4f m_inverseInertia;
+    hkVector4f m_inverseInertiaLocal;
     hkVector4f m_centerOfMassWorld;
     hkQuaternionf m_orientation;
     hkVector4f m_linearVelocity;
@@ -161,7 +161,7 @@ public:
 
     hkTransformf m_transform;
     hkUint32 m_flags;
-    unsigned char m_materialAndQuality[4];
+    unsigned char m_collisionFilterInfo[4];
     const hknpShape* m_shape;
     unsigned char m_broadPhaseState[0x14];
     hknpBodyId m_nextAttachedBodyId;
@@ -263,8 +263,8 @@ public:
 
 private:
     unsigned char m_collisionObjectBase[0x20];
-    bhkPhysicsSystem* m_physicsSystem;
-    unsigned int m_bodyIndex;
+    bhkPhysicsSystem* spSystem;
+    unsigned int uiSystemBodyIdx;
 };
 
 static_assert(sizeof(hknpBodyCinfo) == 0x60, "hknpBodyCinfo layout");
@@ -276,13 +276,13 @@ static_assert(offsetof(hknpWorld, m_threadSafetyCheck) == 0x690, "hknpWorld layo
 // src: shared symbols
 void bhkNPCollisionObject::SetMotionType(hknpMotionPropertiesId::Preset aeType) const
 {
-    const bhkPhysicsSystem* const system = m_physicsSystem;
-    const hknpBodyId bodyId = system ? system->GetBodyId(m_bodyIndex) : hknpBodyId::invalid();
+    const bhkPhysicsSystem* const system = spSystem;
+    const hknpBodyId bodyId = system ? system->GetBodyId(uiSystemBodyIdx) : hknpBodyId::invalid();
     if (!bodyId.isValid()) {
         return;
     }
 
-    const hknpBSWorld& world = *m_physicsSystem->getWorld();
+    const hknpBSWorld& world = *spSystem->getWorld();
     const hknpBody& body = world.getBody(bodyId);
     if (aeType == hknpMotionPropertiesId::KEYFRAMED) {
         if (body.m_flags & hknpBody::IS_KEYFRAMED) {
@@ -297,10 +297,10 @@ void bhkNPCollisionObject::SetMotionType(hknpMotionPropertiesId::Preset aeType) 
                 bodyInfo.m_orientation.set(body.m_transform.getRotation());
                 keyframedMotion.initializeAsKeyFramed(&bodyInfo, 1);
             }
-            const hknpMotionId motionId = m_physicsSystem->accessWorld()->createMotion(keyframedMotion);
-            m_physicsSystem->accessWorld()->setBodyMotion(bodyId, motionId, hknpWorld::REBUILD_CACHES);
+            const hknpMotionId motionId = spSystem->accessWorld()->createMotion(keyframedMotion);
+            spSystem->accessWorld()->setBodyMotion(bodyId, motionId, hknpWorld::REBUILD_CACHES);
         } else {
-            m_physicsSystem->accessWorld()->setBodyKeyframed(bodyId, hknpWorld::REBUILD_CACHES);
+            spSystem->accessWorld()->setBodyKeyframed(bodyId, hknpWorld::REBUILD_CACHES);
         }
         return;
     }
@@ -309,43 +309,43 @@ void bhkNPCollisionObject::SetMotionType(hknpMotionPropertiesId::Preset aeType) 
         if (!(body.m_flags & (hknpBody::IS_STATIC | hknpBody::IS_KEYFRAMED))) {
             return;
         }
-        const hknpMotionId cinfoMotionId = bhkPhysicsSystem_GetBodyCinfo(m_physicsSystem, m_bodyIndex).m_motionId;
+        const hknpMotionId cinfoMotionId = bhkPhysicsSystem_GetBodyCinfo(spSystem, uiSystemBodyIdx).m_motionId;
         if (!cinfoMotionId.isValid()) {
             return;
         }
-        const float finvMass = m_physicsSystem->GetMotionCinfo(cinfoMotionId.value()).m_inverseMass;
+        const float finvMass = spSystem->GetMotionCinfo(cinfoMotionId.value()).m_inverseMass;
         if (!(finvMass > 0.0f)) {
             return;
         }
         if (body.m_flags & hknpBody::IS_KEYFRAMED) {
             const hknpMotionId motionId = body.m_motionId;
-            const hknpBSWorld& motionWorld = *m_physicsSystem->getWorld();
+            const hknpBSWorld& motionWorld = *spSystem->getWorld();
             const hknpMotion& motion = motionWorld.getMotion(motionId);
             if (motion.m_firstAttachedBodyId != bodyId) {
                 return;
             }
             float attachedMass;
             if (body.m_nextAttachedBodyId != bodyId && body.m_nextAttachedBodyId.isValid()) {
-                attachedMass = bhkUtilFunctions::ComputeAttachedBodySystemMass(*m_physicsSystem->getWorld(), bodyId);
-                m_physicsSystem->accessWorld()->setBodyMass(bodyId, attachedMass);
-                m_physicsSystem->accessWorld()->rebuildMotionMassProperties(
+                attachedMass = bhkUtilFunctions::ComputeAttachedBodySystemMass(*spSystem->getWorld(), bodyId);
+                spSystem->accessWorld()->setBodyMass(bodyId, attachedMass);
+                spSystem->accessWorld()->rebuildMotionMassProperties(
                     body.m_motionId, hknpWorld::REBUILD_MASS_PROPERTIES_NOW);
             } else {
                 attachedMass = 1.0f / finvMass;
             }
-            m_physicsSystem->accessWorld()->setBodyMass(bodyId, attachedMass);
+            spSystem->accessWorld()->setBodyMass(bodyId, attachedMass);
         } else {
-            bhkPhysicsSystem* const system = m_physicsSystem;
+            bhkPhysicsSystem* const system = spSystem;
             const hknpMotionCinfo& originalMotion = system->GetMotionCinfo(cinfoMotionId.value());
             hknpBSWorld* const writableWorld = system->accessWorld();
             const hknpMotionId motionId = writableWorld->createMotion(originalMotion);
-            m_physicsSystem->accessWorld()->setBodyMotion(bodyId, motionId, hknpWorld::REBUILD_CACHES);
+            spSystem->accessWorld()->setBodyMotion(bodyId, motionId, hknpWorld::REBUILD_CACHES);
         }
         return;
     }
 
     if (aeType == hknpMotionPropertiesId::STATIC && !(body.m_flags & hknpBody::IS_STATIC)) {
-        m_physicsSystem->accessWorld()->setBodyStatic(bodyId, hknpWorld::REBUILD_CACHES);
+        spSystem->accessWorld()->setBodyStatic(bodyId, hknpWorld::REBUILD_CACHES);
     }
 }
 }   // namespace ns_bhkNPCollisionObject_SetMotionType
@@ -701,7 +701,7 @@ public:
 
 class __declspec(align(16)) NiMatrix3 {
 public:
-    __m128 entry[3];
+    __m128 m_pEntry[3];
 };
 
 class __declspec(align(16)) NiTransform {
@@ -898,7 +898,7 @@ public:
     virtual ~NiCollisionObject();
 
     unsigned int m_uiRefCount;    // 08
-    NiAVObject* m_pSceneObject;   // 10
+    NiAVObject* m_pkSceneObject;   // 10
 };
 
 class bhkNPCollisionObjectBase : public NiCollisionObject {
@@ -923,9 +923,9 @@ public:
 
 static inline void NiToHkTransform(const NiTransform& kIn, hkTransformf& kOut)
 {
-    kOut.getRotation().getColumn<0>().m_quad = _mm_and_ps(kIn.m_Rotate.entry[0], DirectX_g_XMMask3);
-    kOut.getRotation().getColumn<1>().m_quad = _mm_and_ps(kIn.m_Rotate.entry[1], DirectX_g_XMMask3);
-    kOut.getRotation().getColumn<2>().m_quad = _mm_and_ps(kIn.m_Rotate.entry[2], DirectX_g_XMMask3);
+    kOut.getRotation().getColumn<0>().m_quad = _mm_and_ps(kIn.m_Rotate.m_pEntry[0], DirectX_g_XMMask3);
+    kOut.getRotation().getColumn<1>().m_quad = _mm_and_ps(kIn.m_Rotate.m_pEntry[1], DirectX_g_XMMask3);
+    kOut.getRotation().getColumn<2>().m_quad = _mm_and_ps(kIn.m_Rotate.m_pEntry[2], DirectX_g_XMMask3);
     _mm_store_si128(reinterpret_cast<__m128i*>(&kOut.getTranslation()),
                     _mm_or_si128(_mm_castps_si128(_mm_mul_ps(*reinterpret_cast<const __m128*>(&kIn.m_Translate),
                                                              vBS2HkScaleSC_bhkNPCollisionObject)),
@@ -936,9 +936,9 @@ static inline void NiToHkTransform(const NiTransform& kIn, hkTransformf& kOut)
 static inline void HkToNiTransform(const hkTransformf& kIn, NiTransform& kOut)
 {
     const __m128 kMask = DirectX_g_XMMask3;
-    kOut.m_Rotate.entry[0] = _mm_and_ps(kIn.getRotation().getColumn<0>().m_quad, kMask);
-    kOut.m_Rotate.entry[1] = _mm_and_ps(kIn.getRotation().getColumn<1>().m_quad, kMask);
-    kOut.m_Rotate.entry[2] = _mm_and_ps(kIn.getRotation().getColumn<2>().m_quad, kMask);
+    kOut.m_Rotate.m_pEntry[0] = _mm_and_ps(kIn.getRotation().getColumn<0>().m_quad, kMask);
+    kOut.m_Rotate.m_pEntry[1] = _mm_and_ps(kIn.getRotation().getColumn<1>().m_quad, kMask);
+    kOut.m_Rotate.m_pEntry[2] = _mm_and_ps(kIn.getRotation().getColumn<2>().m_quad, kMask);
     __m128& kTranslate = *reinterpret_cast<__m128*>(&kOut.m_Translate);
     kTranslate = _mm_castsi128_ps(_mm_or_si128(
         _mm_castps_si128(_mm_and_ps(kTranslate, DirectX_g_XMMaskW)),
@@ -948,7 +948,7 @@ static inline void HkToNiTransform(const hkTransformf& kIn, NiTransform& kOut)
 // src: PC_PDB_2019 0x141d81170
 void bhkNPCollisionObject::UpdateWorldData(NiUpdateData&)
 {
-    NiAVObject* pkObject = m_pSceneObject;
+    NiAVObject* pkObject = m_pkSceneObject;
     hknpBodyId bodyId = spSystem ? spSystem->GetBodyId(uiSystemBodyIdx) : hknpBodyId(0x7fffffff);
     if (!pkObject)
         return;
@@ -984,7 +984,7 @@ void bhkNPCollisionObject::UpdateWorldData(NiUpdateData&)
         pkObject->UpdateWorldData(0);
         if ((kBody.m_flags & hknpBody::IS_STATIC) || kMotion.m_firstAttachedBodyId == bodyId) {
             hkTransformf worldTransf;
-            NiToHkTransform(m_pSceneObject->m_kWorld, worldTransf);
+            NiToHkTransform(m_pkSceneObject->m_kWorld, worldTransf);
             if ((kBody.m_flags & hknpBody::IS_DYNAMIC) && bhkWorld_fPhysicsUpdateTimeS > 0.0f && !NeedsWorldUpdate()) {
                 hkQuaternionf worldOrientation;
                 worldOrientation.set(worldTransf.getRotation());

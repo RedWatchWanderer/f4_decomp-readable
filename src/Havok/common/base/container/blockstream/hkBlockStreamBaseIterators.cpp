@@ -15,34 +15,34 @@ struct Stream
 {
     uint64_t m_allocator;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_blockStreamPpu;
     uint64_t unk18;
-    void** unk20;
+    void** m_blocks_m_data;
 };
 
 struct Reader
 {
-    void* data;
-    void* chars;
-    uint32_t unk10;
-    uint32_t length;
+    void* m_currentBlock;
+    void* m_currentByteLocation;
+    uint32_t m_numElementsToReadInOtherBlocks;
+    uint32_t m_numElementsToReadInThisBlock;
     void setToStartOfStream(Stream* source);
 };
 
 void Reader::setToStartOfStream(Stream* stream)
 {
-    void* block = *stream->unk20;
-    data = block;
+    void* block = *stream->m_blocks_m_data;
+    m_currentBlock = block;
 
     void* chars = (uint8_t*)block + 0x20;
-    this->chars = chars;
+    this->m_currentByteLocation = chars;
 
     uint32_t length = *(uint16_t*)block;
-    this->length = length;
-    unk10 = 0x7fffffff;
+    this->m_numElementsToReadInThisBlock = length;
+    m_numElementsToReadInOtherBlocks = 0x7fffffff;
     if (length == 0)
         chars = 0;
-    this->chars = chars;
+    this->m_currentByteLocation = chars;
 }
 }   // namespace ns_hkBlockStreamBase_Reader_setToStartOfStream
 
@@ -51,15 +51,15 @@ namespace ns_hkBlockStreamBase_Reader_setToRange {
 struct Range {
     char* m_startBlock;
     uint16_t m_startByteLocation;
-    uint16_t prefix;
+    uint16_t m_startBlockNumElements;
     uint32_t m_numElements;
 };
 
 struct Reader {
-    char* base;
-    char* region;
-    uint32_t remaining;
-    uint32_t prefix;
+    char* m_currentBlock;
+    char* m_currentByteLocation;
+    uint32_t m_numElementsToReadInOtherBlocks;
+    uint32_t m_numElementsToReadInThisBlock;
     void setToRange(const Range* source);
 };
 
@@ -67,21 +67,21 @@ void Reader::setToRange(const Range* range)
 {
     uint32_t count = range->m_numElements;
     if (count == 0) {
-        this->region = 0;
+        this->m_currentByteLocation = 0;
         return;
     }
     char* data = range->m_startBlock;
     uint16_t skip = range->m_startByteLocation;
     char* region = data + 0x20 + skip;
-    base = data;
+    m_currentBlock = data;
     char* empty = 0;
-    uint32_t prefix = range->prefix;
+    uint32_t prefix = range->m_startBlockNumElements;
     uint32_t remaining = count - prefix;
-    this->prefix = prefix;
+    this->m_numElementsToReadInThisBlock = prefix;
     if (prefix == 0)
         region = empty;
-    this->remaining = remaining;
-    this->region = region;
+    this->m_numElementsToReadInOtherBlocks = remaining;
+    this->m_currentByteLocation = region;
 }
 }   // namespace ns_hkBlockStreamBase_Reader_setToRange
 
@@ -93,7 +93,7 @@ struct Block
 {
     uint16_t unknown000;
     uint8_t unknown002[0x06];
-    Block* unknown008;
+    Block* m_next;
     uint8_t unknown010[0x10];
     uint8_t unknown020;
     uint8_t unknown021[0x5f];
@@ -102,28 +102,28 @@ struct Block
 
 struct Reader
 {
-    Block* unknown000;
-    void const* unknown008;
-    int32_t unknown010;
-    int32_t unknown014;
+    Block* m_currentBlock;
+    void const* m_currentByteLocation;
+    int32_t m_numElementsToReadInOtherBlocks;
+    int32_t m_numElementsToReadInThisBlock;
     void const* advanceToNewBlock();
 };
 
 void const*Reader::advanceToNewBlock()
 {
-    int32_t remaining = unknown010;
+    int32_t remaining = m_numElementsToReadInOtherBlocks;
     if (remaining == 0)
     {
-        unknown000 = NULL;
-        unknown008 = NULL;
+        m_currentBlock = NULL;
+        m_currentByteLocation = NULL;
         return NULL;
     }
-    Block* block = unknown000;
-    Block* next = block->unknown008;
-    unknown000 = next;
+    Block* block = m_currentBlock;
+    Block* next = block->m_next;
+    m_currentBlock = next;
     if (next == NULL)
     {
-        unknown008 = NULL;
+        m_currentByteLocation = NULL;
         return NULL;
     }
     int32_t count = next->unknown000;
@@ -132,15 +132,15 @@ void const*Reader::advanceToNewBlock()
         chunk = count;
     if (chunk <= 0)
     {
-        unknown008 = NULL;
+        m_currentByteLocation = NULL;
         return NULL;
     }
     void const* advanced = &next->unknown020;
     int32_t newRemaining = remaining - chunk;
-    unknown014 = chunk;
-    unknown008 = advanced;
-    unknown010 = newRemaining;
-    _mm_prefetch((char const*)next->unknown008, _MM_HINT_NTA);
+    m_numElementsToReadInThisBlock = chunk;
+    m_currentByteLocation = advanced;
+    m_numElementsToReadInOtherBlocks = newRemaining;
+    _mm_prefetch((char const*)next->m_next, _MM_HINT_NTA);
     _mm_prefetch((char const*)&next->unknown080, _MM_HINT_NTA);
     return advanced;
 }
@@ -158,30 +158,30 @@ public:
     {
     public:
         uint8_t unknown000[0x20];
-        void** unknown020;
+        void** m_blocks_m_data;
     };
 
     class Writer
     {
     public:
-        Stream* stream;
-        void* unknown008;
-        uint32_t unknown010;
-        uint32_t unknown014;
-        hkThreadLocalBlockStreamAllocator* allocator;
+        Stream* m_blockStream;
+        void* m_currentBlock;
+        uint32_t m_currentByteLocation;
+        uint32_t m_currentBlockNumElems;
+        hkThreadLocalBlockStreamAllocator* m_tlAllocator;
     };
 };
 
 void hkBlockStreamBase_Writer_setToStartOfStream(hkBlockStreamBase::Writer* writer, hkThreadLocalBlockStreamAllocator* allocator, hkBlockStreamBase::Stream* blockStream)
 {
-    void** blocks = blockStream->unknown020;
+    void** blocks = blockStream->m_blocks_m_data;
     void* first = *blocks;
-    writer->unknown010 = 0;
-    writer->unknown014 = 0;
-    writer->allocator = allocator;
-    writer->stream = blockStream;
+    writer->m_currentByteLocation = 0;
+    writer->m_currentBlockNumElems = 0;
+    writer->m_tlAllocator = allocator;
+    writer->m_blockStream = blockStream;
     _mm_prefetch((const char*)first, _MM_HINT_NTA);
-    writer->unknown008 = first;
+    writer->m_currentBlock = first;
 }
 }   // namespace ns_hkBlockStreamBase_Writer_setToStartOfStream
 
@@ -219,7 +219,7 @@ public:
 	public:
 		uint8_t unk00[0x10];
 		int m_currentByteLocation;     // 10
-		int m_numElementsInCurrentBlock;  // 14
+		int m_currentBlockNumElems;  // 14
 	};
 };
 
@@ -232,14 +232,14 @@ void hkBlockStreamBase::Writer::batchReserveAndAdvance(int numReservations, int 
 	const int numInBlock = Min2(numReservations, (0xFE0 - byteLocation) / numBytesPerReservation);
 	if (numInBlock > 0) {
 		m_currentByteLocation = numInBlock * numBytesPerReservation + byteLocation;
-		m_numElementsInCurrentBlock += numInBlock;
+		m_currentBlockNumElems += numInBlock;
 		numReservations -= numInBlock;
 	}
 	const int perBlock = 0xFE0 / numBytesPerReservation;
 	while (numReservations > 0) {
 		const int num = Min2(numReservations, perBlock);
 		allocateAndAccessNewBlock();
-		m_numElementsInCurrentBlock += num;
+		m_currentBlockNumElems += num;
 		m_currentByteLocation += num * numBytesPerReservation;
 		numReservations -= num;
 	}
@@ -248,92 +248,92 @@ void hkBlockStreamBase::Writer::batchReserveAndAdvance(int numReservations, int 
 
 // @f4 0x14175e740  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.cpp:327
 namespace ns_hkBlockStreamBase_Writer_finalize {
-struct Object
+struct hkBlockStreamBase_Stream
 {
     uint8_t unk00[8];
-    uint32_t written;
+    uint32_t m_numTotalElements;
     uint8_t unk0c[0x1c];
-    int unk28;
+    int m_blocks_m_size;
 };
 
-struct Object2
+struct hkBlockStreamBase_Block
 {
-    uint32_t value;
-    uint64_t unk08;
+    uint32_t m_numElementsAndBytesUsed;
+    uint64_t m_next;
 };
 
 struct Writer
 {
-    Object* buffer;
-    Object2* current;
-    uint32_t unk10;
-    uint32_t length;
-    void* source;
+    hkBlockStreamBase_Stream* m_blockStream;
+    hkBlockStreamBase_Block* m_currentBlock;
+    uint32_t m_currentByteLocation;
+    uint32_t m_currentBlockNumElems;
+    void* m_tlAllocator;
     void finalize();
 };
 
-void hkBlockStreamBase_Stream_popBack(Object* buffer, void* source);
+void hkBlockStreamBase_Stream_popBack(hkBlockStreamBase_Stream* buffer, void* source);
 
 void Writer::finalize()
 {
-    uint32_t length = this->length;
+    uint32_t length = this->m_currentBlockNumElems;
 
-    if (length == 0 && buffer->unk28 > 1)
+    if (length == 0 && m_blockStream->m_blocks_m_size > 1)
     {
-        hkBlockStreamBase_Stream_popBack(buffer, source);
-        this->current = 0;
+        hkBlockStreamBase_Stream_popBack(m_blockStream, m_tlAllocator);
+        this->m_currentBlock = 0;
         return;
     }
 
-    uint32_t high = unk10;
-    Object2* current = this->current;
-    current->unk08 = 0;
-    current->value = ((uint16_t)high << 16) | (uint16_t)length;
-    buffer->written += length;
-    this->current = 0;
+    uint32_t high = m_currentByteLocation;
+    hkBlockStreamBase_Block* current = this->m_currentBlock;
+    current->m_next = 0;
+    current->m_numElementsAndBytesUsed = ((uint16_t)high << 16) | (uint16_t)length;
+    m_blockStream->m_numTotalElements += length;
+    this->m_currentBlock = 0;
 }
 }   // namespace ns_hkBlockStreamBase_Writer_finalize
 
 // @f4 0x14175e7b0  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.cpp:429
 struct Node {
-    uint32_t packedValue;
-    uint32_t unk04;
-    Node* next;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint32_t m_numElementsAndBytesUsed;
+    uint32_t m_blockIndexInStream;
+    Node* m_next;
+    uint64_t m_allocator;
+    uint64_t m_blockStream;
     uint64_t payload;
 };
 
 struct Owner {
-    uint64_t unk00;
-    uint32_t count;
+    uint64_t m_allocator;
+    uint32_t m_numTotalElements;
     uint32_t unk0c;
 };
 
 struct Cursor {
-    Owner* owner;
-    Node* node;
-    uint32_t key;
-    uint32_t count;
-    void* context;
+    Owner* m_blockStream;
+    Node* m_currentBlock;
+    uint32_t m_currentByteLocation;
+    uint32_t m_currentBlockNumElems;
+    void* m_tlAllocator;
 };
 
 Node* hkBlockStreamBase_Stream_blockAlloc(Owner* owner, void* context);
 
 uint64_t* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(Cursor* cursor)
 {
-    Node* result = hkBlockStreamBase_Stream_blockAlloc(cursor->owner, cursor->context);
+    Node* result = hkBlockStreamBase_Stream_blockAlloc(cursor->m_blockStream, cursor->m_tlAllocator);
 
-    uint32_t key = cursor->key;
-    uint32_t count = cursor->count;
-    Node* oldNode = cursor->node;
+    uint32_t key = cursor->m_currentByteLocation;
+    uint32_t count = cursor->m_currentBlockNumElems;
+    Node* oldNode = cursor->m_currentBlock;
 
-    oldNode->next = result;
-    oldNode->packedValue = ((uint16_t)key << 16) | (uint16_t)count;
-    cursor->owner->count += count;
-    cursor->node = result;
-    cursor->key = 0;
-    cursor->count = 0;
+    oldNode->m_next = result;
+    oldNode->m_numElementsAndBytesUsed = ((uint16_t)key << 16) | (uint16_t)count;
+    cursor->m_blockStream->m_numTotalElements += count;
+    cursor->m_currentBlock = result;
+    cursor->m_currentByteLocation = 0;
+    cursor->m_currentBlockNumElems = 0;
 
     return &result->payload;
 }
@@ -379,14 +379,14 @@ namespace ns_hkBlockStreamBase_Consumer_setToRange {
 class hkThreadLocalBlockStreamAllocator;
 struct Consumer
 {
-    uint64_t unk00;
-    void* object08;
-    uint32_t unk10;
-    uint32_t value14;
-    void* target18;
-    uint32_t value20;
+    uint64_t m_currentBlock;
+    void* m_currentByteLocation;
+    uint32_t m_numElementsToReadInOtherBlocks;
+    uint32_t m_numElementsToReadInThisBlock;
+    void* m_blockStream;
+    uint32_t m_numElementsToFreeInThisBlock;
     uint32_t unk24;
-    void* arg28;
+    void* m_allocator;
 };
 
 struct Range
@@ -399,7 +399,7 @@ struct Range
 struct Stream
 {
     uint8_t unk00[0x18];
-    uint8_t flag18;
+    uint8_t m_partiallyFreed;
 };
 
 void hkBlockStreamBase_Reader_setToRange(Consumer* result, Range* source, Stream* target, void* arg4);
@@ -408,20 +408,20 @@ void hkBlockStreamBase_Consumer_setToRange(Consumer* result, hkThreadLocalBlockS
 {
     if (range->m_numElements == 0)
     {
-        result->object08 = 0;
+        result->m_currentByteLocation = 0;
         return;
     }
 
-    stream->flag18 = 1;
+    stream->m_partiallyFreed = 1;
     hkBlockStreamBase_Reader_setToRange(result, range, stream, streamPpu);
 
-    uint32_t value = result->value14;
-    result->value20 = value;
-    result->target18 = stream;
-    result->arg28 = allocator;
+    uint32_t value = result->m_numElementsToReadInThisBlock;
+    result->m_numElementsToFreeInThisBlock = value;
+    result->m_blockStream = stream;
+    result->m_allocator = allocator;
 
     if (range->m_startBlock == 0 || range->m_numElements == 0)
-        result->value20 = 0;
+        result->m_numElementsToFreeInThisBlock = 0;
 }
 }   // namespace ns_hkBlockStreamBase_Consumer_setToRange
 
@@ -432,13 +432,13 @@ struct Block;
 
 struct Consumer
 {
-    Block* m0; // +0x0
+    Block* m_currentBlock; // +0x0
     uint8_t pad8[0xc];
-    int m14; // +0x14
-    void* m18; // +0x18
-    int m20; // +0x20
+    int m_numElementsToReadInThisBlock; // +0x14
+    void* m_blockStream; // +0x18
+    int m_numElementsToFreeInThisBlock; // +0x20
     uint8_t pad24[0x4];
-    void* m28; // +0x28
+    void* m_allocator; // +0x28
     void* freeAndAdvanceToNewBlock();
 };
 
@@ -446,7 +446,7 @@ struct Block
 {
     unsigned short m0; // +0x0
     uint8_t pad2[0x2];
-    int m4; // +0x4
+    int m_blockIndexInStream; // +0x4
 };
 
 
@@ -455,13 +455,13 @@ void* hkBlockStreamBase_Reader_advanceToNewBlock(Consumer*);
 
 void* Consumer::freeAndAdvanceToNewBlock()
 {
-    Block* value = m0;
-    int value2 = m20;
+    Block* value = m_currentBlock;
+    int value2 = m_numElementsToFreeInThisBlock;
     void* result = hkBlockStreamBase_Reader_advanceToNewBlock(this);
-    m20 = m14;
+    m_numElementsToFreeInThisBlock = m_numElementsToReadInThisBlock;
     if (value->m0 == value2)
     {
-        hkBlockStreamBase_Stream_freeBlockWithIndex(m18, m28, value, value->m4);
+        hkBlockStreamBase_Stream_freeBlockWithIndex(m_blockStream, m_allocator, value, value->m_blockIndexInStream);
     }
     else
     {
@@ -486,7 +486,7 @@ struct Block
 {
     unsigned short m_numElements;   // 0x00
     unsigned short m_capacity;      // 0x02
-    int m_blockIndex;               // 0x04
+    int m_blockIndexInStream;               // 0x04
 };
 
 class Stream
@@ -518,7 +518,7 @@ void RandomAccessConsumer::consumeCurrentBlock()
         Block* block = m_currentBlock;
         if (block->m_numElements == m_numElementsToFreeInCurrentBlock)
         {
-            m_blockStream->freeBlockWithIndex(m_allocator, block, block->m_blockIndex);
+            m_blockStream->freeBlockWithIndex(m_allocator, block, block->m_blockIndexInStream);
         }
         else
         {
@@ -608,9 +608,9 @@ char* hkAddByteOffsetConst_hkBlockStreamBase_Block(char* a, size_t b) {
 
 // @f4 0x14175ea10  Havok/common/base/container/blockstream/hkblockstreambaseblock.inl:81
 namespace ns_hkBlockStreamBase_Block_atomicDecreaseElementCount {
-class hkBlockStreamBase { public: class Block { public: volatile long elementCount; void atomicDecreaseElementCount(int numElementsToFree); }; };
+class hkBlockStreamBase { public: class Block { public: volatile long m_numElementsAndBytesUsed; void atomicDecreaseElementCount(int numElementsToFree); }; };
 // src: PC_PDB_2019 0x14175ea10
-void hkBlockStreamBase::Block::atomicDecreaseElementCount(int numElementsToFree) { _InterlockedExchangeAdd(&elementCount, -numElementsToFree); }
+void hkBlockStreamBase::Block::atomicDecreaseElementCount(int numElementsToFree) { _InterlockedExchangeAdd(&m_numElementsAndBytesUsed, -numElementsToFree); }
 }   // namespace ns_hkBlockStreamBase_Block_atomicDecreaseElementCount
 
 // @f4 0x14175ea20  Havok/common/base/thread/criticalsection/win32/hkWin32CriticalSection.inl:59
@@ -622,13 +622,13 @@ namespace ns_hkBlockStreamBase_Block_begin {
 struct Block
 {
     char pad[32];
-    char f;
+    unsigned char m_data[0xfe0];
     void* begin();
 };
 
 void* Block::begin()
 {
-    return &f;
+    return m_data;
 }
 }   // namespace ns_hkBlockStreamBase_Block_begin
 
@@ -726,13 +726,13 @@ unsigned short Block::getBytesUsed()
 // src: PC_PDB_2019 0x14175ea70  hkBlockStreamBase::Consumer::getCurrentBlock
 struct Consumer
 {
-    void* currentBlock;       // 0x00
+    void* m_currentBlock;       // 0x00
     void* getCurrentBlock();
 };
 
 void* Consumer::getCurrentBlock()
 {
-    return currentBlock;
+    return m_currentBlock;
 }
 
 // @f4 0x14175ea80  Havok/common/base/container/blockstream/hkblockstreambaseblock.inl:76
@@ -747,13 +747,13 @@ public:
     public:
         void setBytesUsed(unsigned short bytesUsed);
 
-        uint32_t bytesUsedAndFlags;
+        uint32_t m_numElementsAndBytesUsed;
     };
 };
 
 void hkBlockStreamBase::Block::setBytesUsed(unsigned short numBytes)
 {
-    bytesUsedAndFlags = (bytesUsedAndFlags & 0xffff) | (static_cast<uint32_t>(numBytes) << 16);
+    m_numElementsAndBytesUsed = (m_numElementsAndBytesUsed & 0xffff) | (static_cast<uint32_t>(numBytes) << 16);
 }
 }   // namespace ns_hkBlockStreamBase_Block_setBytesUsed
 

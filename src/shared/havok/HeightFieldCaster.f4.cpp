@@ -17,10 +17,10 @@ class TESObjectLAND {
 public:
   struct LoadedData {
     char quadrants[0x6568];
-    float minHeight;
+    float fBaseHeight;
   };
   char landRecord[64];
-  LoadedData *loadedData;
+  LoadedData *pLoadedData;
   bool GetLandHeight(const NiPoint3 &, float &);
 };
 class TESObjectCELL {
@@ -65,22 +65,22 @@ struct PickedReference {
 };
 extern void BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet(void *);
 class HeightFieldCaster {
-  char pickedReferences[32];
-  TESObjectCELL *cell, *skyCell;
-  hknpBSMaterialProperties *materialProperties;
-  hkReferencedObject *shape;
+  char WarnedRef[32];
+  TESObjectCELL *pCell, *pSkyCell;
+  hknpBSMaterialProperties *pMaterialProperties;
+  hkReferencedObject *spShape;
 
 public:
-  float castHeight, radius, scaledDistance;
+  float fCastLen, fRadius, fMaxHeight;
   HeightFieldCaster(TESObjectCELL *, hknpBSMaterialProperties *, float, float,
                     float);
   bool operator()(NiPoint3A &, NiPointer<TESObjectREFR> &, unsigned short &,
                   bool &);
   ~HeightFieldCaster() {
-    if (shape)
-      shape->removeReference();
-    shape = 0;
-    BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet(pickedReferences);
+    if (spShape)
+      spShape->removeReference();
+    spShape = 0;
+    BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet(WarnedRef);
   }
 };
 
@@ -112,7 +112,7 @@ bool MakeNewHF(TESObjectCELL &arCell, float *apBuffer,
   bool generated = true;
   if (!world || !land)
     return false;
-  float baseHeight = land->loadedData ? land->loadedData->minHeight : 0.0f;
+  float baseHeight = land->pLoadedData ? land->pLoadedData->fBaseHeight : 0.0f;
   __declspec(align(16)) NiPoint3A cellPos;
   arCell.GetWorldXandY(cellPos.x, cellPos.y);
   cellPos.z = 0.0f;
@@ -134,7 +134,7 @@ bool MakeNewHF(TESObjectCELL &arCell, float *apBuffer,
         unsigned short materialData = 0xffff;
         float flandHeight;
         land->GetLandHeight(pos, flandHeight);
-        pos.z = flandHeight + caster.castHeight;
+        pos.z = flandHeight + caster.fCastLen;
         bool castSucceded = true;
         const bool hit = caster(pos, spref, materialData, castSucceded);
         const PickedReference pickedRef = {spref.m_pObject};

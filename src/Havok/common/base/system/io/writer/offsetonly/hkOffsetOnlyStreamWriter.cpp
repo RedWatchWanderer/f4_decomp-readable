@@ -70,8 +70,8 @@ struct Gauge
 {
     uint64_t unk00;
     uint64_t unk08;
-    int32_t current;
-    int32_t maximum;
+    int32_t m_offset;
+    int32_t m_eofOffset;
 };
 
 int32_t* hkOffsetOnlyStreamWriter_seek(Gauge* gauge, int32_t* out, int32_t value, uint32_t mode)
@@ -79,20 +79,20 @@ int32_t* hkOffsetOnlyStreamWriter_seek(Gauge* gauge, int32_t* out, int32_t value
     switch (mode)
     {
     case 0:
-        gauge->current = value;
+        gauge->m_offset = value;
         break;
     case 1:
-        gauge->current += value;
+        gauge->m_offset += value;
         break;
     case 2:
-        gauge->current = gauge->maximum - value;
+        gauge->m_offset = gauge->m_eofOffset - value;
         break;
     }
-    int32_t max = gauge->maximum;
+    int32_t max = gauge->m_eofOffset;
     *out = 0;
-    if (gauge->current > max)
-        max = gauge->current;
-    gauge->maximum = max;
+    if (gauge->m_offset > max)
+        max = gauge->m_offset;
+    gauge->m_eofOffset = max;
     return out;
 }
 
@@ -101,13 +101,13 @@ int32_t* hkOffsetOnlyStreamWriter_seek(Gauge* gauge, int32_t* out, int32_t value
 struct hkOffsetOnlyStreamWriter_tell
 {
     uint8_t pad0[0x10];   // 0x00
-    int value;                // 0x10
+    int m_offset;                // 0x10
     int get() const;
 };
 
 int hkOffsetOnlyStreamWriter_tell::get() const
 {
-    return value;
+    return m_offset;
 }
 
 // @f4 0x1419348a0  Havok/common/base/system/io/writer/offsetonly/hkOffsetOnlyStreamWriter.h:17

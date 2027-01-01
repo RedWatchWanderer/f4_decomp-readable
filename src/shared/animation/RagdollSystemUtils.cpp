@@ -21,7 +21,7 @@ public:
 
 // src: reasoned name. A visitor remembering whether an object passed.
 struct FirstPassedVisitor {
-    bool found;  // 00
+    bool bSuccess;  // 00
 };
 
 // src: reasoned name (one instance of a visitor template). Remembers whether an object passes the test; asks for the
@@ -29,9 +29,9 @@ struct FirstPassedVisitor {
 uint32_t RagdollSystemUtils_HasRagdollFunctor_operator_call(FirstPassedVisitor* visitor, SlotOneTested** aspGraph)
 {
     if (*aspGraph) {
-        visitor->found = visitor->found || (*aspGraph)->HasRagdollImpl();
+        visitor->bSuccess = visitor->bSuccess || (*aspGraph)->HasRagdollImpl();
     }
-    return visitor->found == false;
+    return visitor->bSuccess == false;
 }
 
 // @f4 0x1408210c0  shared/animation/RagdollSystemUtils.cpp:26
@@ -46,7 +46,7 @@ struct Object
 
 struct Visitor
 {
-    bool found;
+    bool bSuccess;
 
     int RagdollSystemUtils_RemoveRagdollFromWorldFunctor_operator_call(Object** aspGraph);
 };
@@ -55,7 +55,7 @@ int Visitor::RagdollSystemUtils_RemoveRagdollFromWorldFunctor_operator_call(Obje
 {
     Object* object = *aspGraph;
     if (object)
-        found = found || object->RemoveRagdollFromPhysicsWorldImpl();
+        bSuccess = bSuccess || object->RemoveRagdollFromPhysicsWorldImpl();
     return BSContainer::Continue;
 }
 
@@ -71,7 +71,7 @@ public:
 
 // src: reasoned name. A visitor remembering whether any object passed.
 struct AnyPassedVisitor {
-    bool any;  // 00
+    bool bSuccess;  // 00
 };
 
 // src: reasoned name (one instance of a visitor template). Remembers whether any object passes the test; always
@@ -79,7 +79,7 @@ struct AnyPassedVisitor {
 uint32_t RagdollSystemUtils_AddRagdollToWorldFunctor_operator_call(AnyPassedVisitor* visitor, SlotThreeTested** aspGraph)
 {
     if (*aspGraph) {
-        visitor->any = visitor->any || (*aspGraph)->AddRagdollToPhysicsWorldImpl();
+        visitor->bSuccess = visitor->bSuccess || (*aspGraph)->AddRagdollToPhysicsWorldImpl();
     }
     return BSContainer::Continue;
 }
@@ -98,18 +98,18 @@ public:
 };
 
 // src: reasoned name. A functor holding the argument and whether it visited anything.
-struct VisitFunctor {
-    void* argument;  // 00
-    bool visited;  // 08
+struct RagdollSystemUtils_SetPhysicsWorldFunctor {
+    void* pWorld;  // 00
+    bool bSuccess;  // 08
 };
 
 // src: reasoned name (one instance of a functor template). Visits the item with the stored argument when there is
 // one and notes it; asks to continue.
-uint32_t RagdollSystemUtils_SetPhysicsWorldFunctor_operator_call(VisitFunctor* functor, BSIRagdollDriver* const* aspGraph)
+uint32_t RagdollSystemUtils_SetPhysicsWorldFunctor_operator_call(RagdollSystemUtils_SetPhysicsWorldFunctor* functor, BSIRagdollDriver* const* aspGraph)
 {
     if (*aspGraph) {
-        (*aspGraph)->SetPhysicsWorldImpl(functor->argument);
-        functor->visited = true;
+        (*aspGraph)->SetPhysicsWorldImpl(functor->pWorld);
+        functor->bSuccess = true;
     }
     return BSContainer::Continue;
 }
@@ -130,7 +130,7 @@ public:
 
 // src: reasoned name. A visitor that runs each item and records that it saw one.
 struct FlaggedRunVisitor {
-    bool visited;  // 00
+    bool bSuccess;  // 00
 };
 
 // src: reasoned name (one instance of a visitor template). Runs the item when there is one, marks the visitor as
@@ -139,7 +139,7 @@ uint32_t RagdollSystemUtils_ResetRagdollFunctor_operator_call(FlaggedRunVisitor*
 {
     if (*aspGraph) {
         (*aspGraph)->ResetRagdollImpl();
-        visitor->visited = true;
+        visitor->bSuccess = true;
     }
     return BSContainer::Continue;
 }
@@ -160,17 +160,17 @@ public:
 };
 
 // src: reasoned name. A functor that remembers whether it visited anything.
-struct VisitAnyFunctor {
-    bool visited;  // 00
+struct RagdollSystemUtils_InitRagdollFunctor {
+    bool bSuccess;  // 00
 };
 
 // src: reasoned name (one instance of a functor template). Visits the object when there is one and notes it;
 // always asks to continue.
-uint32_t RagdollSystemUtils_InitRagdollFunctor_operator_call(VisitAnyFunctor* functor, BSIRagdollDriver** aspGraph)
+uint32_t RagdollSystemUtils_InitRagdollFunctor_operator_call(RagdollSystemUtils_InitRagdollFunctor* functor, BSIRagdollDriver** aspGraph)
 {
     if (*aspGraph) {
         (*aspGraph)->InitRagdollImpl();
-        functor->visited = true;
+        functor->bSuccess = true;
     }
     return BSContainer::Continue;
 }
@@ -193,17 +193,17 @@ public:
 };
 
 // src: reasoned name. A functor that remembers whether it visited anything.
-struct VisitAnyFunctor {
-    bool visited;  // 00
+struct RagdollSystemUtils_UpdateRagdollConstraints {
+    bool bSuccess;  // 00
 };
 
 // src: reasoned name (one instance of a functor template). Visits the object when there is one and notes it;
 // always asks to continue.
-uint32_t RagdollSystemUtils_UpdateRagdollConstraints_operator_call(VisitAnyFunctor* functor, BSIRagdollDriver** aspGraph)
+uint32_t RagdollSystemUtils_UpdateRagdollConstraints_operator_call(RagdollSystemUtils_UpdateRagdollConstraints* functor, BSIRagdollDriver** aspGraph)
 {
     if (*aspGraph) {
         (*aspGraph)->UpdateRagdollConstraintsImpl();
-        functor->visited = true;
+        functor->bSuccess = true;
     }
     return BSContainer::Continue;
 }
@@ -232,8 +232,8 @@ public:
 struct ApplyModeVisitor {
     uint32_t RagdollSystemUtils_SetRagdollGraphSyncFunctor_operator_call(ModeTarget* const& aspGraph);
 
-    bool applied;  // 00
-    uint8_t mode;  // 01
+    bool bSuccess;  // 00
+    uint8_t bGraphSync;  // 01
 };
 
 // Applies the mode to a non-null object, notes it, and asks for the next one.
@@ -241,8 +241,8 @@ uint32_t ApplyModeVisitor::RagdollSystemUtils_SetRagdollGraphSyncFunctor_operato
 {
     ModeTarget* object = aspGraph;
     if (object) {
-        object->SetMode(mode);
-        applied = true;
+        object->SetMode(bGraphSync);
+        bSuccess = true;
     }
     return BSContainer::Continue;
 }
@@ -265,18 +265,18 @@ public:
 };
 
 // src: reasoned name. A functor holding the argument and whether it visited anything.
-struct VisitFunctor {
-    uint32_t argument;  // 00
-    bool visited;  // 04
+struct RagdollSystemUtils_ChangeMotionOnAttachments {
+    uint32_t eType;  // 00
+    bool bSuccess;  // 04
 };
 
 // src: reasoned name (one instance of a functor template). Visits the item with the stored argument when there is
 // one and notes it; asks to continue.
-uint32_t RagdollSystemUtils_ChangeMotionOnAttachments_operator_call(VisitFunctor* functor, BSIRagdollDriver* const* aspGraph)
+uint32_t RagdollSystemUtils_ChangeMotionOnAttachments_operator_call(RagdollSystemUtils_ChangeMotionOnAttachments* functor, BSIRagdollDriver* const* aspGraph)
 {
     if (*aspGraph) {
-        (*aspGraph)->ChangeMotionOnAttachmentsImpl(functor->argument);
-        functor->visited = true;
+        (*aspGraph)->ChangeMotionOnAttachmentsImpl(functor->eType);
+        functor->bSuccess = true;
     }
     return BSContainer::Continue;
 }
@@ -301,17 +301,17 @@ public:
 };
 
 // src: reasoned name. A functor that remembers whether it visited anything.
-struct VisitAnyFunctor {
-    bool visited;  // 00
+struct RagdollSystemUtils_RemoveAttachmentsFromWorldFunctor {
+    bool bSuccess;  // 00
 };
 
 // src: reasoned name (one instance of a functor template). Visits the object when there is one and notes it;
 // always asks to continue.
-uint32_t RagdollSystemUtils_RemoveAttachmentsFromWorldFunctor_operator_call(VisitAnyFunctor* functor, BSIRagdollDriver** aspGraph)
+uint32_t RagdollSystemUtils_RemoveAttachmentsFromWorldFunctor_operator_call(RagdollSystemUtils_RemoveAttachmentsFromWorldFunctor* functor, BSIRagdollDriver** aspGraph)
 {
     if (*aspGraph) {
         (*aspGraph)->RemoveAttachmentsFromWorldImpl();
-        functor->visited = true;
+        functor->bSuccess = true;
     }
     return BSContainer::Continue;
 }
@@ -337,17 +337,17 @@ public:
 };
 
 // src: reasoned name. A functor that remembers whether it visited anything.
-struct VisitAnyFunctor {
-    bool visited;  // 00
+struct RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor {
+    bool bSuccess;  // 00
 };
 
 // src: reasoned name (one instance of a functor template). Visits the object when there is one and notes it;
 // always asks to continue.
-uint32_t RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor_operator_call(VisitAnyFunctor* functor, BSIRagdollDriver** aspGraph)
+uint32_t RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor_operator_call(RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor* functor, BSIRagdollDriver** aspGraph)
 {
     if (*aspGraph) {
         (*aspGraph)->RestoreOriginalMassInRagdollImpl();
-        functor->visited = true;
+        functor->bSuccess = true;
     }
     return BSContainer::Continue;
 }
@@ -375,18 +375,18 @@ public:
 };
 
 // src: reasoned name. A functor holding the argument and whether it visited anything.
-struct VisitFunctor {
-    float argument;  // 00
-    bool visited;  // 04
+struct RagdollSystemUtils_EaseInRagdollConstraints {
+    float fDuration;  // 00
+    bool bSuccess;  // 04
 };
 
 // src: reasoned name (one instance of a functor template). Visits the item with the stored argument when there is
 // one and notes it; asks to continue.
-uint32_t RagdollSystemUtils_EaseInRagdollConstraints_operator_call(VisitFunctor* functor, BSIRagdollDriver* const* aspGraph)
+uint32_t RagdollSystemUtils_EaseInRagdollConstraints_operator_call(RagdollSystemUtils_EaseInRagdollConstraints* functor, BSIRagdollDriver* const* aspGraph)
 {
     if (*aspGraph) {
-        (*aspGraph)->EaseInConstraintsImpl(functor->argument);
-        functor->visited = true;
+        (*aspGraph)->EaseInConstraintsImpl(functor->fDuration);
+        functor->bSuccess = true;
     }
     return BSContainer::Continue;
 }
@@ -415,18 +415,18 @@ public:
 };
 
 // src: reasoned name. A functor holding the argument and whether it visited anything.
-struct VisitFunctor {
-    bool visited;     // 00
-    uint8_t argument; // 01
+struct RagdollSystemUtils_SetUnlockedBoneConstraintsEnabledFunctor {
+    bool bSuccess;     // 00
+    uint8_t bEnabled; // 01
 };
 
 // src: reasoned name (one instance of a functor template). Visits the item with the stored argument when there is
 // one and notes it; asks to continue.
-uint32_t RagdollSystemUtils_SetUnlockedBoneConstraintsEnabledFunctor_operator_call(VisitFunctor* functor, BSIRagdollDriver* const* aspGraph)
+uint32_t RagdollSystemUtils_SetUnlockedBoneConstraintsEnabledFunctor_operator_call(RagdollSystemUtils_SetUnlockedBoneConstraintsEnabledFunctor* functor, BSIRagdollDriver* const* aspGraph)
 {
     if (*aspGraph) {
-        (*aspGraph)->SetConstraintsEnabledForUnlockedBonesImpl(functor->argument);
-        functor->visited = true;
+        (*aspGraph)->SetConstraintsEnabledForUnlockedBonesImpl(functor->bEnabled);
+        functor->bSuccess = true;
     }
     return BSContainer::Continue;
 }
@@ -456,17 +456,17 @@ public:
 };
 
 // src: reasoned name. A functor that remembers whether it visited anything.
-struct VisitAnyFunctor {
-    bool visited;  // 00
+struct RagdollSystemUtils_UpdateRagdollConstraintStateFunctor {
+    bool bSuccess;  // 00
 };
 
 // src: reasoned name (one instance of a functor template). Visits the object when there is one and notes it;
 // always asks to continue.
-uint32_t RagdollSystemUtils_UpdateRagdollConstraintStateFunctor_operator_call(VisitAnyFunctor* functor, BSIRagdollDriver** aspGraph)
+uint32_t RagdollSystemUtils_UpdateRagdollConstraintStateFunctor_operator_call(RagdollSystemUtils_UpdateRagdollConstraintStateFunctor* functor, BSIRagdollDriver** aspGraph)
 {
     if (*aspGraph) {
         (*aspGraph)->UpdateRagdollConstraintStateImpl();
-        functor->visited = true;
+        functor->bSuccess = true;
     }
     return BSContainer::Continue;
 }
@@ -497,18 +497,18 @@ public:
 };
 
 // src: reasoned name. A functor holding the argument and whether it visited anything.
-struct VisitFunctor {
-    void* argument;  // 00
-    bool visited;   // 08
+struct RagdollSystemUtils_GetRagdollPoseAABBFunctor {
+    void* rRagdollPoseAABB;  // 00
+    bool bSuccess;   // 08
 };
 
 // src: reasoned name (one instance of a functor template). Visits the item with the stored argument when there is
 // one and notes it; asks to continue.
-uint32_t RagdollSystemUtils_GetRagdollPoseAABBFunctor_operator_call(VisitFunctor* functor, BSIRagdollDriver* const* aspGraph)
+uint32_t RagdollSystemUtils_GetRagdollPoseAABBFunctor_operator_call(RagdollSystemUtils_GetRagdollPoseAABBFunctor* functor, BSIRagdollDriver* const* aspGraph)
 {
     if (*aspGraph) {
-        (*aspGraph)->GetRagdollPoseAABBImpl(functor->argument);
-        functor->visited = true;
+        (*aspGraph)->GetRagdollPoseAABBImpl(functor->rRagdollPoseAABB);
+        functor->bSuccess = true;
     }
     return BSContainer::Continue;
 }
@@ -545,9 +545,9 @@ class QueryVisitor {
 public:
     bool RagdollSystemUtils_GetRagdollPhysicsWorldFunctor_operator_call(QueriedObject* const& aspGraph);
 
-    void* result;  // 00
-    void* extra;   // 08
-    bool asked;    // 10
+    void* pWorld;  // 00
+    void* pbhkWorld;   // 08
+    bool bSuccess;    // 10
 };
 
 // Lets a non-null object fill in the result and the extra field, notes that it asked, and returns whether there is
@@ -556,10 +556,10 @@ bool QueryVisitor::RagdollSystemUtils_GetRagdollPhysicsWorldFunctor_operator_cal
 {
     QueriedObject* target = aspGraph;
     if (target) {
-        target->Fill(this, &extra);
-        asked = true;
+        target->Fill(this, &pbhkWorld);
+        bSuccess = true;
     }
-    return result == 0;
+    return pWorld == 0;
 }
 
 // @f4 0x1408213f0  shared/animation/RagdollSystemUtils.cpp:200
@@ -593,8 +593,8 @@ public:
 struct OfferVisitor {
     uint32_t RagdollSystemUtils_RagdollInstanceCreated_operator_call(OfferTarget* const& aspGraph);
 
-    OfferedValue* value;  // 00
-    bool offered;         // 08
+    OfferedValue* pWorld;  // 00
+    bool bSuccess;         // 08
 };
 
 // Offers the value to a non-null object, notes it, and asks for the next one.
@@ -602,8 +602,8 @@ uint32_t OfferVisitor::RagdollSystemUtils_RagdollInstanceCreated_operator_call(O
 {
     OfferTarget* object = aspGraph;
     if (object) {
-        object->Offer(value);
-        offered = true;
+        object->Offer(pWorld);
+        bSuccess = true;
     }
     return BSContainer::Continue;
 }
@@ -638,18 +638,18 @@ public:
 };
 
 // src: reasoned name. A functor holding the argument and whether it visited anything.
-struct VisitFunctor {
-    uint8_t argument;  // 00
-    bool visited;   // 01
+struct RagdollSystemUtils_SetRagdollInWorldCacheValue {
+    uint8_t InWorld;  // 00
+    bool bSuccess;   // 01
 };
 
 // src: reasoned name (one instance of a functor template). Visits the item with the stored argument when there is
 // one and notes it; asks to continue.
-uint32_t RagdollSystemUtils_SetRagdollInWorldCacheValue_operator_call(VisitFunctor* functor, BSIRagdollDriver* const* aspGraph)
+uint32_t RagdollSystemUtils_SetRagdollInWorldCacheValue_operator_call(RagdollSystemUtils_SetRagdollInWorldCacheValue* functor, BSIRagdollDriver* const* aspGraph)
 {
     if (*aspGraph) {
-        (*aspGraph)->SetRagdollInWorldCacheValueImpl(functor->argument);
-        functor->visited = true;
+        (*aspGraph)->SetRagdollInWorldCacheValueImpl(functor->InWorld);
+        functor->bSuccess = true;
     }
     return BSContainer::Continue;
 }
@@ -680,7 +680,7 @@ namespace ns_RagdollSystemUtils_lambda_17628846_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -692,11 +692,11 @@ bool RagdollSystemUtils_lambda_17628846_operator_call(void* context, Entry** aHa
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

@@ -25,7 +25,7 @@ namespace BSResource {
     template<class T, class Args> class Entry;
     template<class Traits> class EntryDB {
     public:
-        struct ReleaseQueue { size_t lock; void* head; void** tail; };
+        struct ReleaseQueue { size_t lock; void* pHead; void** ppTail; };
         struct EntryBucketQueue {
             ReleaseQueue buckets[64];
             volatile unsigned step;
@@ -105,7 +105,7 @@ public:
 class BSFadeNode : public NiNode {
 public:
     char nodeState[0xd8];
-    unsigned __int64 flags;
+    unsigned __int64 m_uFlags;
 };
 class BSTempEffectGeometryDecal : public BSTempEffect {
 public:
@@ -139,7 +139,7 @@ BSTempEffectGeometryDecal::~BSTempEffectGeometryDecal()
             NiNode *parentAfterDetach = spDecalGeometry.m_pObject->parent;
             NiPointer<BSFadeNode> fade(BSFadeNode_FindParentFadeNode(parentAfterDetach));
             if (fade.m_pObject)
-                fade.m_pObject->flags &= ~(1ull << 30);
+                fade.m_pObject->m_uFlags &= ~(1ull << 30);
         }
         spDecalGeometry.reset();
     }
@@ -239,12 +239,12 @@ extern uint64_t appTimer_uiLastTime;
 class NiUpdateData
 {
 public:
-    NiUpdateData(float afTime = 0.0f) : fTime(afTime), pCamera(0), uiFlags(0), uiUpdateMode(0) {}
+    NiUpdateData(float afTime = 0.0f) : fTime(afTime), pCamera(0), uiFlags(0), FadeNodeDepth(0) {}
 
     float fTime;
     NiCamera* pCamera;
     uint64_t uiFlags;
-    uint32_t uiUpdateMode;
+    uint32_t FadeNodeDepth;
 };
 
 class NiNode;

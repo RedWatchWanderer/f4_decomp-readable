@@ -62,8 +62,8 @@ struct hkRefPtr {
 };
 
 struct hkbEventProperty {
-    int32_t id;          // +0x00
-    hkRefPtr payload;    // +0x08
+    int32_t m_id;          // +0x00
+    hkRefPtr m_payload;    // +0x08
 };
 
 class hkbNode_ctor_ {
@@ -87,40 +87,40 @@ public:
     BSEventEveryNEventsModifier(const BSEventEveryNEventsModifier& o);
     virtual ~BSEventEveryNEventsModifier();
 
-    hkbEventProperty eventToCheckFor;  // +0x58
-    hkbEventProperty eventToSend;      // +0x68
-    char numEventsBeforeSend;          // +0x78
-    char minNumEventsBeforeSend;       // +0x79
-    char maxNumEventsBeforeSend;       // +0x7a
-    int32_t numEventsSeen;             // +0x7c
-    char randomize;                    // +0x80
+    hkbEventProperty m_eventToCheckFor;  // +0x58
+    hkbEventProperty m_eventToSend;      // +0x68
+    char m_numberOfEventsBeforeSend;          // +0x78
+    char m_minimumNumberOfEventsBeforeSend;       // +0x79
+    char m_randomizeNumberOfEvents;       // +0x7a
+    int32_t m_numberOfEventsSeen;             // +0x7c
+    char m_calculatedNumberOfEventsBeforeSend;                    // +0x80
 };
 
 BSEventEveryNEventsModifier::BSEventEveryNEventsModifier(const BSEventEveryNEventsModifier& arToCopy)
     : hkbModifier(arToCopy)
 {
-    eventToCheckFor.id = arToCopy.eventToCheckFor.id;
-    eventToCheckFor.payload.pntr = 0;
+    m_eventToCheckFor.m_id = arToCopy.m_eventToCheckFor.m_id;
+    m_eventToCheckFor.m_payload.pntr = 0;
     {
-        hkReferencedObject* e = arToCopy.eventToCheckFor.payload.pntr;
+        hkReferencedObject* e = arToCopy.m_eventToCheckFor.m_payload.pntr;
         if (e)
             AddReference(e);
-        if (eventToCheckFor.payload.pntr)
-            RemoveReference(eventToCheckFor.payload.pntr);
-        eventToCheckFor.payload.pntr = e;
-    }    eventToSend.id = arToCopy.eventToSend.id;
-    eventToSend.payload.pntr = 0;
+        if (m_eventToCheckFor.m_payload.pntr)
+            RemoveReference(m_eventToCheckFor.m_payload.pntr);
+        m_eventToCheckFor.m_payload.pntr = e;
+    }    m_eventToSend.m_id = arToCopy.m_eventToSend.m_id;
+    m_eventToSend.m_payload.pntr = 0;
     {
-        hkReferencedObject* e = arToCopy.eventToSend.payload.pntr;
+        hkReferencedObject* e = arToCopy.m_eventToSend.m_payload.pntr;
         if (e)
             AddReference(e);
-        if (eventToSend.payload.pntr)
-            RemoveReference(eventToSend.payload.pntr);
-        eventToSend.payload.pntr = e;
-    }    numEventsBeforeSend = arToCopy.numEventsBeforeSend;
-    minNumEventsBeforeSend = arToCopy.minNumEventsBeforeSend;
-    maxNumEventsBeforeSend = arToCopy.maxNumEventsBeforeSend;
-    numEventsSeen = arToCopy.numEventsSeen;
-    randomize = arToCopy.randomize;
+        if (m_eventToSend.m_payload.pntr)
+            RemoveReference(m_eventToSend.m_payload.pntr);
+        m_eventToSend.m_payload.pntr = e;
+    }    m_numberOfEventsBeforeSend = arToCopy.m_numberOfEventsBeforeSend;
+    m_minimumNumberOfEventsBeforeSend = arToCopy.m_minimumNumberOfEventsBeforeSend;
+    m_randomizeNumberOfEvents = arToCopy.m_randomizeNumberOfEvents;
+    m_numberOfEventsSeen = arToCopy.m_numberOfEventsSeen;
+    m_calculatedNumberOfEventsBeforeSend = arToCopy.m_calculatedNumberOfEventsBeforeSend;
     flags.bits |= 3;
 }

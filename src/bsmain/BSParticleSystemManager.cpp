@@ -118,19 +118,19 @@ struct Object
     int m170;
 };
 
-struct Array
+struct NiTObjectArray_NiPointer_NiAVObject
 {
     uint8_t pad0[0x10];
-    unsigned short m10;
+    unsigned short m_usMaxSize;
     uint8_t pad12[0x4];
-    unsigned short m16;
+    unsigned short m_usGrowBy;
     void SetSize(unsigned int);
     void SetAt(unsigned int, void* const&);
     void SetAtAndGrow(unsigned int idx, void* const& val)
     {
-        if (idx >= m10)
+        if (idx >= m_usMaxSize)
         {
-            SetSize(m16 + idx);
+            SetSize(m_usGrowBy + idx);
         }
         SetAt(idx, val);
     }
@@ -139,7 +139,7 @@ struct Array
 struct BSParticleSystemManager
 {
     uint8_t pad0[0x120];
-    Array m_kChildren;
+    NiTObjectArray_NiPointer_NiAVObject m_kChildren;
 };
 
 extern unsigned char ParticleSystemManagerLock[];
@@ -150,11 +150,11 @@ void BSReadWriteLock_UnlockWrite(void*);
 void NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(void*, unsigned int, void*);
 void NiAVObject_AttachParent(void*, void*);
 
-static inline void SetAtAndGrow2(Array* arr, unsigned int idx, void* const& val)
+static inline void SetAtAndGrow2(NiTObjectArray_NiPointer_NiAVObject* arr, unsigned int idx, void* const& val)
 {
-    if (idx >= arr->m10)
+    if (idx >= arr->m_usMaxSize)
     {
-        NiTArray_SetSize_NiAVObject_NiTNewInterface(arr, arr->m16 + idx);
+        NiTArray_SetSize_NiAVObject_NiTNewInterface(arr, arr->m_usGrowBy + idx);
     }
     NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(arr, idx, (void*)&val);
 }
@@ -243,7 +243,7 @@ template <class T>
 class NiPointer
 {
 public:
-    T* object;
+    T* m_pObject;
 };
 
 class NiAVObject : public NiRefObject
@@ -270,17 +270,17 @@ void BSParticleSystemManager::DetachChild(NiAVObject* pkChild, NiPointer<NiAVObj
     BSReadWriteLock_LockForWrite(&ParticleSystemManagerLock);
 
     NiPointer<NiAVObject> spChild;
-    spChild.object = 0;
+    spChild.m_pObject = 0;
     NiNode::DetachChild(pkChild, spChild);
 
-    NiAVObject* oldObject = aspAVObject.object;
-    NiAVObject* newObject = spChild.object;
+    NiAVObject* oldObject = aspAVObject.m_pObject;
+    NiAVObject* newObject = spChild.m_pObject;
     if (oldObject != newObject)
     {
         NiAVObject* retained = newObject;
         if (newObject)
             _InterlockedIncrement(&newObject->refCount);
-        aspAVObject.object = retained;
+        aspAVObject.m_pObject = retained;
         if (oldObject)
         {
             long count0 = _InterlockedDecrement(&oldObject->refCount);
@@ -289,7 +289,7 @@ void BSParticleSystemManager::DetachChild(NiAVObject* pkChild, NiPointer<NiAVObj
         }
     }
 
-    NiAVObject* local = spChild.object;
+    NiAVObject* local = spChild.m_pObject;
     if (local)
     {
         if (_InterlockedDecrement(&local->refCount) == 0)
@@ -494,7 +494,7 @@ class Counted {
 public:
     virtual void Slot00();
     virtual void DeleteThis();
-    volatile long refCount;  // 08
+    volatile long m_uiRefCount;  // 08
 };
 
 // src: reasoned; clears the pointer the fourth argument holds and drops its reference. Name unknown.
@@ -503,7 +503,7 @@ void BSParticleSystemManager_SetAt_NiPointer(void* unused0, void* unused1, void*
     Counted* object = *aspAVObject;
     if (object) {
         *aspAVObject = 0;
-        if (_InterlockedDecrement(&object->refCount) == 0) {
+        if (_InterlockedDecrement(&object->m_uiRefCount) == 0) {
             object->DeleteThis();
         }
     }
@@ -660,17 +660,17 @@ struct EntryTable
 {
     void** unk000;
     uint8_t unk008[0x120];
-    void** entries;
+    void** m_kChildren_m_pBase;
     uint8_t unk130[0x2];
-    uint16_t count;
+    uint16_t m_kChildren_m_usSize;
 };
 
 void BSParticleSystemManager_ClearAllParticles(EntryTable* table)
 {
-    uint16_t count = table->count;
+    uint16_t count = table->m_kChildren_m_usSize;
     for (uint32_t i = 0; i < count; ++i)
     {
-        void* pkChild = table->entries[i];
+        void* pkChild = table->m_kChildren_m_pBase[i];
         if (pkChild != 0)
             BSMasterParticleSystem_ClearAllParticles(pkChild);
     }
@@ -736,14 +736,14 @@ public:
     uint8_t active;                     // 0x17e
 };
 
-struct Array
+struct NiTObjectArray_NiPointer_NiAVObject
 {
     void* pad00;
-    Item** data;              // 0x08
+    Item** m_pBase;              // 0x08
 };
 
 int BSMasterParticleSystem_GetChildParticleCount(Item* item);
-void NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(Array* array, uint32_t index, Item** value);
+void NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(NiTObjectArray_NiPointer_NiAVObject* array, uint32_t index, Item** value);
 
 class BSParticleSystemManager
 {
@@ -751,12 +751,12 @@ public:
     void BSParticleSystemManager_UpdateChild(void* arg, uint32_t index);
 
     char pad00[0x120];
-    Array items;              // 0x120
+    NiTObjectArray_NiPointer_NiAVObject items;              // 0x120
 };
 
 void BSParticleSystemManager::BSParticleSystemManager_UpdateChild(void* updateData, uint32_t auiIndex)
 {
-    Item** slot = &items.data[auiIndex];
+    Item** slot = &items.m_pBase[auiIndex];
     Item* pmasterpsys = *slot;
     if (pmasterpsys)
     {
@@ -1095,7 +1095,7 @@ namespace
 {
     struct CullChildMarkersFunctor
     {
-        bool cull;
+        bool bCull;
     };
 }
 
@@ -1143,7 +1143,7 @@ void BSParticleSystemManager::FlushAddQueue()
                 if (root)
                 {
                     CullChildMarkersFunctor functor;
-                    functor.cull = true;
+                    functor.bCull = true;
                     BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_BSParticleSystemManager(root, functor);
                     if (root->GetRTTI() == &BSMasterParticleSystem_ms_RTTI)
                     {
@@ -1353,8 +1353,8 @@ void* field18;
 void* field20;
 void* field28;
 void* field30;
-void* field38;
-Modifier* next;
+void* m_pkTarget;
+Modifier* m_spNext;
 void* field48;
 void* field50;
 void* field58;
@@ -1376,9 +1376,9 @@ virtual void IsSubIndexTriShape();
 virtual void IsNiGeometry();
 virtual void IsNiTriBasedGeom();
 virtual void IsNiTriShape();
-virtual void* Category();void* field8;void* field10;Modifier* modifiers;
-void* field20;
-void* field28;
+virtual void* Category();void* field8;void* m_kName;Modifier* m_spControllers;
+void* pExtra;
+void* m_pkParent;
 void* field30;
 void* field38;
 void* field40;
@@ -1405,9 +1405,9 @@ void* fielde0;
 void* fielde8;
 void* fieldf0;
 void* fieldf8;
-void* field100;
-void* field108;
-void* field110;
+void* m_spCollisionObject;
+void* m_uFlags;
+void* uiUserData;
 void* field118;
 void* field120;
 Object** children;unsigned short capacity,count,field134,field136;
@@ -1424,7 +1424,7 @@ void* field180;
 void* field188;
 void* field190;
 unsigned field198;unsigned short field19c;bool marked;};
-bool BSParticleSystemManager_ReplaceEmitterRecurse(Object* apObject,BSMasterParticleSystem* apMasterSystem){if(!apObject)return false;if(apObject->Category()){if(apObject->GetRTTI()==NiParticleSystem_ms_RTTI){apObject->marked=true;Modifier* modifier=apObject->modifiers;while(modifier){if(modifier->GetRTTI()==BSPSysMultiTargetEmitterCtlr_ms_RTTI){modifier->context=apMasterSystem;return true;}modifier=modifier->next;}}return false;}else{Object* node=apObject?apObject->AsNode():0;if(node){unsigned count=node->count;for(unsigned i=0;i<count;++i){Object* child=node->children[i];if(child && !BSParticleSystemManager_ReplaceEmitterRecurse(child,apMasterSystem))return false;}}}return true;}
+bool BSParticleSystemManager_ReplaceEmitterRecurse(Object* apObject,BSMasterParticleSystem* apMasterSystem){if(!apObject)return false;if(apObject->Category()){if(apObject->GetRTTI()==NiParticleSystem_ms_RTTI){apObject->marked=true;Modifier* modifier=apObject->m_spControllers;while(modifier){if(modifier->GetRTTI()==BSPSysMultiTargetEmitterCtlr_ms_RTTI){modifier->context=apMasterSystem;return true;}modifier=modifier->m_spNext;}}return false;}else{Object* node=apObject?apObject->AsNode():0;if(node){unsigned count=node->count;for(unsigned i=0;i<count;++i){Object* child=node->children[i];if(child && !BSParticleSystemManager_ReplaceEmitterRecurse(child,apMasterSystem))return false;}}}return true;}
 }   // namespace ns_BSParticleSystemManager_ReplaceEmitterRecurse
 
 // @f4 0x141cd6950  bsmain/BSParticleSystemManager.cpp:514
@@ -1486,7 +1486,7 @@ class NiObjectNET : public NiObject
 public:
     BSFixedString m_kName;
     NiPointer<NiTimeController> m_spControllers;   // 0x18
-    NiExtraDataContainer* m_pkExtraData;
+    NiExtraDataContainer* pExtra;
 };
 
 
@@ -1749,7 +1749,7 @@ namespace ns_BSParticleSystemManager_lambda_30d21a7c_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1761,11 +1761,11 @@ bool BSParticleSystemManager_lambda_30d21a7c_operator_call(void* context, Entry*
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -2124,7 +2124,7 @@ public:
 // Visitor that applies one state to every marker object.
 struct MarkerVisitor
 {
-    bool state;
+    bool bCull;
 
     uint32_t CullChildMarkersFunctor_operator_call_BSParticleSystemManager(NiAVObject* object);
 };
@@ -2137,7 +2137,7 @@ uint32_t MarkerVisitor::CullChildMarkersFunctor_operator_call_BSParticleSystemMa
         if (name && *name &&
             (BSstristr_BGSModelMaterialSwap(name, "EditorMarker") || BSstristr_BGSModelMaterialSwap(name, "LRTMarker") ||
              BSstristr_BGSModelMaterialSwap(name, "AnimInteractionMarker") || BSstristr_BGSModelMaterialSwap(name, "FurnitureMarker")))
-            apObject->SetAppCulled(state);
+            apObject->SetAppCulled(bCull);
     }
     return BSVisit::Continue;
 }
@@ -2393,16 +2393,16 @@ public:
     virtual uint16_t GetCount();
 };
 
-struct Element
+struct NiParticles
 {
     char pad00[0x160];
-    NiParticlesData* inner;     // 0x160
+    NiParticlesData* m_spModelData;     // 0x160
 };
 
 struct BSMasterParticleSystem
 {
     char pad00[0x158];
-    Element** elements;   // 0x158
+    NiParticles** ChildParticles_pBuffer;   // 0x158
     uint32_t ChildParticles_iAllocSize;              // 0x160
     uint32_t pad164;
     uint32_t ChildParticles_iSize;                 // 0x168
@@ -2414,7 +2414,7 @@ uint32_t BSMasterParticleSystem::BSMasterParticleSystem_GetChildParticleCount()
 {
     uint32_t total = 0;
     for (uint32_t i = 0; i < ChildParticles_iSize; ++i)
-        total += elements[i]->inner->GetCount();
+        total += ChildParticles_pBuffer[i]->m_spModelData->GetCount();
     return total;
 }
 }   // namespace ns_BSMasterParticleSystem_GetChildParticleCount

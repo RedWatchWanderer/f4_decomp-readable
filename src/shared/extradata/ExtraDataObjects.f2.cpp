@@ -26,9 +26,9 @@ struct ObjectReference;
 struct Form
 {
     const void* methods;
-    const void* sourceFiles;
+    const void* pKey;
     uint32_t flags;
-    uint32_t formId;
+    uint32_t uiNumTries;
 };
 
 extern ObjectReference* pPlayer_2;
@@ -38,7 +38,7 @@ bool REFR_LOCK_IsBroken(const Form* form)
 {
     float fhasPerk = 0.0f;
     BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::IGNORE_BROKEN_LOCK, pPlayer_2, &fhasPerk);
-    return form->formId >= (fhasPerk != 0.0f ? 2u : 1u);
+    return form->uiNumTries >= (fhasPerk != 0.0f ? 2u : 1u);
 }
 
 // @f4 0x1400b8810  shared/extradata/ExtraDataObjects.cpp:1148
@@ -166,67 +166,67 @@ struct FadeNode {
   float fade;
   bool flagged(unsigned bit) const { return ((flags >> bit) & 1) != 0; }
 };
-struct SceneObject {
+struct NiAVObject {
   void **vtable;
   unsigned char objectState[0x100];
-  Tick flags;
-  bool isNode() const { return ((flags >> 14) & 1) != 0; }
+  Tick m_uFlags;
+  bool isNode() const { return ((m_uFlags >> 14) & 1) != 0; }
   FadeNode *asNode() {
-    typedef FadeNode *(*GetNode)(SceneObject *);
+    typedef FadeNode *(*GetNode)(NiAVObject *);
     return reinterpret_cast<GetNode>(vtable[6])(this);
   }
 };
-struct FadeEntry {
-  SceneObject *object;
-  Tick queued;
-  void *context;
+struct ExtraAttachedArrows3D_DataItem {
+  NiAVObject *spArrow3D;
+  Tick uiTimeStamp;
+  void *pSource;
   bool complete() const {
-    if (!object || !object->isNode())
+    if (!spArrow3D || !spArrow3D->isNode())
       return false;
-    FadeNode *n = object->asNode();
+    FadeNode *n = spArrow3D->asNode();
     return n && ((!n->flagged(15) && BSFadeNode_bFadeEnabled && n->fade <= 0.0f) ||
                  (n->flagged(38) && n->fade == 1.0f));
   }
   bool transitioning() const {
-    if (!object || !object->isNode())
+    if (!spArrow3D || !spArrow3D->isNode())
       return false;
-    FadeNode *n = object->asNode();
+    FadeNode *n = spArrow3D->asNode();
     return n && (n->flagged(38) || (n->fade > 0.0f && n->fade < 1.0f));
   }
   void beginFade() const {
-    if (!object || !object->isNode())
+    if (!spArrow3D || !spArrow3D->isNode())
       return;
-    FadeNode *n = object->asNode();
+    FadeNode *n = spArrow3D->asNode();
     if (n) {
       n->flags &= ~(Tick(1) << 15);
       n->flags |= Tick(1) << 38;
     }
   }
 };
-extern void ExtraAttachedArrows3D_DataItem_ReplaceWithNULL(FadeEntry *);
+extern void ExtraAttachedArrows3D_DataItem_ReplaceWithNULL(ExtraAttachedArrows3D_DataItem *);
 struct ExtraAttachedArrows3D {
   unsigned char metadata[0x18];
-  FadeEntry *DataArray_pBuffer;
+  ExtraAttachedArrows3D_DataItem *DataArray_pBuffer;
   unsigned __int64 capacity;
   unsigned DataArray_iSize;
   unsigned cursorState;
-  unsigned short tail, head;
+  unsigned short usNextStorage, usOldestStorage;
   bool expired(unsigned short i) const {
-    FadeEntry *first = DataArray_pBuffer;
+    ExtraAttachedArrows3D_DataItem *first = DataArray_pBuffer;
     Tick now = GetTickCount64();
-    return float(now - first[i].queued) >= fAttachedArrowAgeMax_uValue_str * 1000.0f;
+    return float(now - first[i].uiTimeStamp) >= fAttachedArrowAgeMax_uValue_str * 1000.0f;
   }
     void Update(bool checkFade);
 };
 
 void ExtraAttachedArrows3D::Update(bool abFade) {
-  unsigned short index = head;
+  unsigned short index = usOldestStorage;
   const unsigned short start = index;
   while (expired(index)) {
     if (!abFade || DataArray_pBuffer[index].complete()) {
       ExtraAttachedArrows3D_DataItem_ReplaceWithNULL(&DataArray_pBuffer[index]);
-      if (++head == DataArray_iSize)
-        head = 0;
+      if (++usOldestStorage == DataArray_iSize)
+        usOldestStorage = 0;
     } else if (!DataArray_pBuffer[index].transitioning()) {
       DataArray_pBuffer[index].beginFade();
     }
@@ -263,7 +263,7 @@ class NiObjectNET : public NiObject
 public:
     const char* m_kName;
     NiTimeController* m_spControllers;
-    NiExtraDataContainer* m_spExtraData;
+    NiExtraDataContainer* pExtra;
 };
 
 class NiAVObject : public NiObjectNET
@@ -531,7 +531,7 @@ struct NiPoint3 {
 };
 
 struct NiMatrix3 {
-    __declspec(align(16)) float rows[3][4];
+    __declspec(align(16)) float m_pEntry[3][4];
 };
 
 extern void NiMatrix3_FromEulerAnglesXYZ(NiMatrix3* rotation, float x, float y, float z);
@@ -543,7 +543,7 @@ struct PathEndpoint {
 struct ExtraRefrPath {
     NiPoint3 controlPoints[2];
     PathEndpoint start, end;
-    float duration, limit, elapsed;
+    float fSpeed, fMaxRotSpeed, fCurrentParameter;
     unsigned int eType;
     void SetupSpline(const NiPoint3& startPosition, const NiPoint3& startAngles, const NiPoint3& endPosition, const NiPoint3& endAngles, float scale, float duration, float limit);
 };
@@ -591,12 +591,12 @@ void ExtraRefrPath::SetupSpline(const NiPoint3& arStartPos,
 
     NiMatrix3 startRot, goalRot;
     NiMatrix3_FromEulerAnglesXYZ(&startRot, this->start.angles.axis[0], this->start.angles.axis[1], this->start.angles.axis[2]);
-    this->start.tangent.SetScaled(startRot.rows[1], afTangentMagnitude);
+    this->start.tangent.SetScaled(startRot.m_pEntry[1], afTangentMagnitude);
     NiMatrix3_FromEulerAnglesXYZ(&goalRot, this->end.angles.axis[0], this->end.angles.axis[1], this->end.angles.axis[2]);
-    this->end.tangent.SetScaled(goalRot.rows[1], afTangentMagnitude);
-    this->duration = afSpeed;
-    this->limit = afMaxRotSpeed == 0.0f ? FLT_MAX : afMaxRotSpeed;
-    elapsed = 0.0f;
+    this->end.tangent.SetScaled(goalRot.m_pEntry[1], afTangentMagnitude);
+    this->fSpeed = afSpeed;
+    this->fMaxRotSpeed = afMaxRotSpeed == 0.0f ? FLT_MAX : afMaxRotSpeed;
+    fCurrentParameter = 0.0f;
     eType = ::ExtraRefrPath::SPLINE;
 }
 }   // namespace ns_ExtraRefrPath_SetupSpline
@@ -604,32 +604,32 @@ void ExtraRefrPath::SetupSpline(const NiPoint3& arStartPos,
 // @f4 0x1400c3fb0  shared/extradata/ExtraDataObjects.cpp:5364
 struct Cmp6 {
     char unk00[0x58];
-    float f0;
-    float f1;
-    float f2;
-    float f3;
-    float f4;
-    float f5;
+    float kAngularVelocity_x;
+    float kAngularVelocity_y;
+    float kAngularVelocity_z;
+    float kLinearVelocity_x;
+    float kLinearVelocity_y;
+    float kLinearVelocity_z;
 };
 
 bool ExtraWaterCurrentZoneData_CompareImpl(const Cmp6* a, const Cmp6* b)
 {
-    return a->f0 != b->f0 || a->f1 != b->f1 || a->f2 != b->f2
-        || a->f3 != b->f3 || a->f4 != b->f4 || a->f5 != b->f5;
+    return a->kAngularVelocity_x != b->kAngularVelocity_x || a->kAngularVelocity_y != b->kAngularVelocity_y || a->kAngularVelocity_z != b->kAngularVelocity_z
+        || a->kLinearVelocity_x != b->kLinearVelocity_x || a->kLinearVelocity_y != b->kLinearVelocity_y || a->kLinearVelocity_z != b->kLinearVelocity_z;
 }
 
 // @f4 0x1400c4c50  shared/extradata/ExtraDataObjects.cpp:5610
 // Stand-in for ExtraBendableSplineParams.
 struct LocalExtraBendableSplineParams {
     void* vftable;       // 00
-    void* next;          // 08
+    void* pNext;          // 08
     char pad10[8];
-    float startRadius;   // 18
-    float endRadius;     // 1C
-    float waviness;      // 20
-    float slack;         // 24
-    float thickness;     // 28
-    bool detached;       // 2C
+    float Data_fSlack;   // 18
+    float Data_fThickness;     // 1C
+    float Data_HalfExtents_x;      // 20
+    float Data_HalfExtents_y;         // 24
+    float Data_HalfExtents_z;     // 28
+    bool Data_bEndDetached;       // 2C
 
     bool ExtraBendableSplineParams_CompareImpl(const LocalExtraBendableSplineParams* arCompare) const;
 };
@@ -637,8 +637,8 @@ struct LocalExtraBendableSplineParams {
 // src: RTTI - ExtraBendableSplineParams, virtual function slot 1: whether `arCompare` holds different parameters.
 bool LocalExtraBendableSplineParams::ExtraBendableSplineParams_CompareImpl(const LocalExtraBendableSplineParams* arCompare) const
 {
-    return startRadius != arCompare->startRadius || endRadius != arCompare->endRadius || waviness != arCompare->waviness ||
-           slack != arCompare->slack || thickness != arCompare->thickness || detached != arCompare->detached;
+    return Data_fSlack != arCompare->Data_fSlack || Data_fThickness != arCompare->Data_fThickness || Data_HalfExtents_x != arCompare->Data_HalfExtents_x ||
+           Data_HalfExtents_y != arCompare->Data_HalfExtents_y || Data_HalfExtents_z != arCompare->Data_HalfExtents_z || Data_bEndDetached != arCompare->Data_bEndDetached;
 }
 
 // @f4 0x1400c4eb0  shared/extradata/ExtraDataObjects.cpp:5619
@@ -673,13 +673,13 @@ bool ExtraBendableSplineParams::IsDefault()
 // @f4 0x1400c6170  shared/extradata/ExtraDataObjects.cpp:5942
 struct Cmp2 {
     char unk00[0x18];
-    float f0;
-    float f1;
+    float fMinDistance;
+    float fMaxDistance;
 };
 
 bool ExtraRangedDistOverride_CompareImpl(const Cmp2* a, const Cmp2* arCompare)
 {
-    return a->f1 != arCompare->f1 || a->f0 != arCompare->f0;
+    return a->fMaxDistance != arCompare->fMaxDistance || a->fMinDistance != arCompare->fMinDistance;
 }
 
 // @f4 0x1400c6340  shared/extradata/ExtraDataObjects.cpp:5985
@@ -687,16 +687,16 @@ bool ExtraRangedDistOverride_CompareImpl(const Cmp2* a, const Cmp2* arCompare)
 namespace TESObjectACTIDefs {
 struct RadioReceiverData
 {
-    void* pSound;
-    float fStaticPercentage;
-    float fRange;
-    bool bEnabled;
-    bool bAlwaysOn;
+    void* pOutputOverride;
+    float fFrequency;
+    float fVolume;
+    bool bActive;
+    bool NoStatic;
 
     bool operator==(const RadioReceiverData& o) const
     {
-        return pSound == o.pSound && fStaticPercentage == o.fStaticPercentage && fRange == o.fRange &&
-               bEnabled == o.bEnabled && bAlwaysOn == o.bAlwaysOn;
+        return pOutputOverride == o.pOutputOverride && fFrequency == o.fFrequency && fVolume == o.fVolume &&
+               bActive == o.bActive && NoStatic == o.NoStatic;
     }
 };
 }
@@ -724,33 +724,33 @@ struct CmpFields {
     int unk0c;
     int unk10;
     int unk14;
-    int unk18;
-    float flt1c;
-    float flt20;
-    uint8_t byte24;
+    int TransmitterToRepeat;
+    float InnerRadius;
+    float OuterRadius;
+    uint8_t UnlimitedRange;
 };
 
 bool ExtraRadioRepeater_CompareImpl(CmpFields* p, CmpFields* arCompare)
 {
-    return p->unk18 != arCompare->unk18
-        || p->flt1c != arCompare->flt1c
-        || p->flt20 != arCompare->flt20
-        || p->byte24 != arCompare->byte24;
+    return p->TransmitterToRepeat != arCompare->TransmitterToRepeat
+        || p->InnerRadius != arCompare->InnerRadius
+        || p->OuterRadius != arCompare->OuterRadius
+        || p->UnlimitedRange != arCompare->UnlimitedRange;
 }
 
 // @f4 0x1400c8380  shared/extradata/ExtraDataObjects.cpp:6963
 struct S {
     char pad00[0x18];
-    uint64_t unk18;
-    float f20, f24, f28;
+    uint64_t pWorldSpace;
+    float kOffset_x, kOffset_y, kOffset_z;
 };
 
 bool ExtraInteriorLODWorldspace_CompareImpl(S* p, S* arCompare)
 {
-    return arCompare->unk18 != p->unk18
-        || arCompare->f20 != p->f20
-        || arCompare->f24 != p->f24
-        || arCompare->f28 != p->f28;
+    return arCompare->pWorldSpace != p->pWorldSpace
+        || arCompare->kOffset_x != p->kOffset_x
+        || arCompare->kOffset_y != p->kOffset_y
+        || arCompare->kOffset_z != p->kOffset_z;
 }
 
 // @f4 0x1400cbc10  bscore/bstarrayalg.inl:495

@@ -64,10 +64,10 @@ template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
-    T* operator->() const { return pObject; }
-    T& operator*() const { return *pObject; }
+    T* operator->() const { return pPtr; }
+    T& operator*() const { return *pPtr; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 namespace BSScript

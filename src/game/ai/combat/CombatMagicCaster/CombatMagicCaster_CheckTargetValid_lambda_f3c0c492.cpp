@@ -4,19 +4,19 @@
 #include "types/EffectItem.h"
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() throw() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() throw() : m_pObject(0) {}
 
   ~NiPointer() throw() {
-    if (ptr)
-      ptr->BSHandleRefObject::DecRefCount();
+    if (m_pObject)
+      m_pObject->BSHandleRefObject::DecRefCount();
   }
   void Set(T *value) throw() {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         value->BSHandleRefObject::IncRefCount();
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->BSHandleRefObject::DecRefCount();
     }
@@ -41,12 +41,12 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->m_uiRefCount) >> 11) != index) {
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
@@ -64,15 +64,15 @@ struct ActorSource {
       : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
 struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
+  NiPointer<Actor> spObject;
+  Actor *pObject;
   ~ActorRef() throw() {}
   explicit ActorRef(const ActorSource &source) throw() {
     if (source.handle.iBits) {
-      ActorManager::GetSmartPointer(source.handle, held);
-      actor = held.ptr;
+      ActorManager::GetSmartPointer(source.handle, spObject);
+      pObject = spObject.m_pObject;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -80,8 +80,8 @@ struct ActorRef {
 class CombatController {
 public:
   char state[0x58];
-  class CombatBlackboard *pBlackboard;   // 58
-  char state2[0x8];
+  class CombatBlackboard *pCombatBlackboard;   // 58
+  char pBehaviorController[0x8];
   unsigned hAttacker, hTarget;     // 68
   char actorState[0x108];
   Actor *spCachedAttacker, *spCachedTarget;   // 178
@@ -108,7 +108,7 @@ public:
     MagicItem *(*GetMagicItem)(const CombatInventoryItemMagic *) throw();
   } *methods;
   char itemState[0x30];
-  class EffectItem* pEffectItem;
+  class EffectItem* pEffect;
   MagicItem *GetMagicItem() const throw() { return methods->GetMagicItem(this); }
 };
 
@@ -135,13 +135,13 @@ template<> bool CombatMagicCaster::CheckTargetValid<TargetFilter>(
     const CombatController* apCombatController, const CombatInventoryItemMagic* apMagicItem,
     const TargetFilter& arFunctor) throw() {
   ActorRef spattacker(apCombatController->Attacker());
-  if (apMagicItem->pEffectItem->pEffectSetting->eDelivery == 0 && apMagicItem->pEffectItem->GetArea() > 0) {
+  if (apMagicItem->pEffect->pEffectSetting->eDelivery == 0 && apMagicItem->pEffect->GetArea() > 0) {
     const float scale = fMagicUnitsPerFoot_uValue_str;
-    float radius = apMagicItem->pEffectItem->GetArea() * scale;
-    return CombatMagicCaster_FindAreaEffectTarget_lambda_f3c0c492(apCombatController, apMagicItem, spattacker.actor->data.Location, radius, arFunctor).iBits != BSUntypedPointerHandle_21_5_hNull.iBits;
+    float radius = apMagicItem->pEffect->GetArea() * scale;
+    return CombatMagicCaster_FindAreaEffectTarget_lambda_f3c0c492(apCombatController, apMagicItem, spattacker.pObject->data.Location, radius, arFunctor).iBits != BSUntypedPointerHandle_21_5_hNull.iBits;
   }
   ActorSource target = apMagicItem->GetMagicItem()->GetDelivery() == 0
                        ? apCombatController->Attacker() : apCombatController->Target();
   ActorRef sptarget(target);
-  return sptarget.actor && arFunctor(spattacker.actor, sptarget.actor);
+  return sptarget.pObject && arFunctor(spattacker.pObject, sptarget.pObject);
 }

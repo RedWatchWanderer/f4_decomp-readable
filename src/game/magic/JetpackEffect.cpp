@@ -465,7 +465,7 @@ struct JetpackEffect
 
 struct Member70_Type
 {
-	char data[0x8];
+	char mLock[0x8];
 };
 
 struct Type

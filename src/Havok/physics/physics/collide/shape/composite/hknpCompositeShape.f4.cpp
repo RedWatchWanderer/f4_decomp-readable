@@ -32,10 +32,10 @@ namespace hknpSparseCompactMapUtil
 template <class T>
 struct hknpSparseCompactMap
 {
-    hkUint32 uiUnknown00;
-    hkUint32 uiUnknown04;
-    hkArray<hkUint16> unknownArray08;
-    hkArray<T> unknownArray18;
+    hkUint32 m_secondaryKeyMask;
+    hkUint32 m_sencondaryKeyBits;
+    hkArray<hkUint16> m_primaryKeyToIndex;
+    hkArray<T> m_valueAndSecondaryKeys;
 
     void buildMap(int, int, int, hknpSparseCompactMapUtil::Entry*, int);
 };

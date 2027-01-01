@@ -34,19 +34,19 @@ protected:
 
     float m_fLastTime;
     unsigned char m_interpolatorTail[4];
-    unsigned char m_ucFlags;
+    unsigned char m_uFlags;
     unsigned char m_ucArraySize;
     unsigned char m_ucInterpCount;
     unsigned char m_ucSingleIdx;
-    unsigned char m_ucHighPriority;
-    unsigned char m_ucNextHighPriority;
+    unsigned char m_cHighPriority;
+    unsigned char m_cNextHighPriority;
     struct InterpArrayItem;
     InterpArrayItem* m_pkInterpArray;
-    NiInterpolator* m_spSingleInterpolator;
+    NiInterpolator* m_pkSingleInterpolator;
     float m_fWeightThreshold;
     float m_fSingleTime;
-    float m_fHighWeightSum;
-    float m_fNextHighWeightSum;
+    float m_fHighSumOfWeights;
+    float m_fNextHighSumOfWeights;
     float m_fHighEaseSpinner;
 };
 
@@ -64,11 +64,11 @@ extern const float NiBlendInterpolator_INVALID_TIME;
 extern const unsigned char NiInterpolator_INVALID_BOOL;
 
 inline bool NiBlendBoolInterpolator::UpdateSingleValue(float time, NiObjectNET* target, bool& value) {
-    if (m_ucFlags & MANAGER_CONTROLLED)
+    if (m_uFlags & MANAGER_CONTROLLED)
         time = m_fSingleTime;
     if (time == NiBlendInterpolator_INVALID_TIME)
         return false;
-    if (m_spSingleInterpolator->Update(time, target, value)) {
+    if (m_pkSingleInterpolator->Update(time, target, value)) {
         m_bBoolValue = value;
         return true;
     }

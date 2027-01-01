@@ -69,7 +69,7 @@ struct hkpVelocityConstraintMotor : hkpConstraintMotor
 {
     float m_tau;
     float m_velocityTarget;
-    bool m_useVelocityTargetFromConstraint;
+    bool m_useVelocityTargetFromConstraintTargets;
 };
 
 struct hkpSpringDamperConstraintMotor : hkpConstraintMotor
@@ -129,7 +129,7 @@ extern "C" void hkCalcMotorData(const hkpConstraintMotor* someMotor,
     case hkpConstraintMotor::TYPE_VELOCITY:
     {
         const hkpVelocityConstraintMotor& motor = *static_cast<const hkpVelocityConstraintMotor*>(someMotor);
-        if (motor.m_useVelocityTargetFromConstraint)
+        if (motor.m_useVelocityTargetFromConstraintTargets)
             targetVelocity = (input->m_deltaTarget + input->m_positionError) * input->m_stepInfo->m_invMicroStepDeltaTime;
         else
             targetVelocity = motor.m_velocityTarget;
@@ -249,18 +249,18 @@ void hk1dLinearVelocityMotorBeginJacobian(const hkVector4f& directionOfConstrain
 
 // @f4 0x141a7b000  Havok/physics/constraintsolver/constraint/motor/hkpMotorBuildJacobian.cpp:179
 struct hk1dLinearVelocityMotorInfo {
-    float targetVelocity;
-    float tau;
-    float minForce;
-    float maxForce;
-    float damping;
-    float velocityTarget;
+    float m_targetPosition;
+    float m_targetVelocity;
+    float m_maxForce;
+    float m_minForce;
+    float m_tau;
+    float m_damping;
 };
 
 struct hkConstraintQueryIn {
     float pad00;
-    float subStepDeltaTime;
-    float subStepInvDeltaTime;
+    float m_microStepDeltaTime;
+    float m_subStepInvDeltaTime;
 };
 
 struct hkJacobian {
@@ -280,7 +280,7 @@ struct hkJacobian {
 };
 
 struct hkConstraintQueryOut {
-    hkJacobian* jacobianSchemas;
+    hkJacobian* m_jacobianSchemas;
 };
 
 // src: PC_PDB_2019 0x141a7b000
@@ -290,29 +290,29 @@ extern "C" void hk1dLinearVelocityMotorCommitJacobian(
     hkJacobian* jac,
     hkConstraintQueryOut* out)
 {
-    jac->rhs = in->subStepInvDeltaTime * info->targetVelocity;
-    hkJacobian* schema = out->jacobianSchemas;
+    jac->rhs = in->m_subStepInvDeltaTime * info->m_targetPosition;
+    hkJacobian* schema = out->m_jacobianSchemas;
     schema->f00 += FLT_EPSILON;
     schema->type = 10;
-    schema->minImpulse = info->minForce * in->subStepDeltaTime;
-    schema->maxImpulse = info->maxForce * in->subStepDeltaTime;
-    schema->tau = info->tau;
-    schema->damping = info->damping;
-    schema->velocityTarget = info->velocityTarget;
-    out->jacobianSchemas = schema + 1;
+    schema->minImpulse = info->m_maxForce * in->m_microStepDeltaTime;
+    schema->maxImpulse = info->m_minForce * in->m_microStepDeltaTime;
+    schema->tau = info->m_targetVelocity;
+    schema->damping = info->m_tau;
+    schema->velocityTarget = info->m_damping;
+    out->m_jacobianSchemas = schema + 1;
 }
 
 // @f4 0x141a7b070  Havok/common/base/types/hkBaseTypes.h:878
 // src: PC_PDB_2019 0x141a7b070  hkpConstraintQueryStepInfo const* hkPadSpu<hkpConstraintQueryStepInfo const*>::operator->(void) const
 struct hkPadSpu_hkpConstraintQueryStepInfo_operator_arrow
 {
-    void* ptr;                // 0x00
+    void* m_storage;                // 0x00
     void* getPtr() const;
 };
 
 void* hkPadSpu_hkpConstraintQueryStepInfo_operator_arrow::getPtr() const
 {
-    return ptr;
+    return m_storage;
 }
 
 // @f4 0x141a7b080  Havok/physics/constraintsolver/jacobian/hkpJacobian1dLinearMotorSchema.h:23

@@ -154,23 +154,23 @@ enum GFSDK_GodraysLib_Status { GFSDK_GODRAYS_STATUS_OK = 0 };
 __declspec(dllimport) GFSDK_GodraysLib_Status GFSDK_GodraysLib_GetInternalDepth(
     GFSDK_GodraysLib_Ctx *, ID3D11DepthStencilView **);
 
-struct RenderPassState {
-    unsigned int dirty;
+struct BSGraphics_RendererShadowState {
+    unsigned int uiDirty;
     unsigned flags[4];
-    unsigned vertexViewsDirty;
-    unsigned samplerDirty;
+    unsigned uiPSTextureDirty;
+    unsigned uiPSTextureStateDirty;
     unsigned char shaderBindings[0xc];
-    bool useTexture;
+    bool bReadOnlyDepth;
     unsigned char renderBindings[0xa8 - 0x29];
-    unsigned int depthMode;
+    unsigned int eDepthStencilDepthMode;
 };
 struct RenderPassContext {
     unsigned char contextData[0x1b70];
-    RenderPassState state;
+    BSGraphics_RendererShadowState state;
 };
 extern __declspec(thread) RenderPassContext *BSGraphics_pCurContext;
 extern RenderPassContext *BSGraphics_pDefaultContext;
-inline RenderPassState &CurrentPassState() {
+inline BSGraphics_RendererShadowState &CurrentPassState() {
     return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
 }
 
@@ -222,17 +222,17 @@ void SetupDepthPass() {
         pLibDepthTarget->AddRef();
     }
     {
-        RenderPassState &state = CurrentPassState();
-        if (state.depthMode != 3) {
-            state.dirty |= 4;
-            state.depthMode = 3;
+        BSGraphics_RendererShadowState &state = CurrentPassState();
+        if (state.eDepthStencilDepthMode != 3) {
+            state.uiDirty |= 4;
+            state.eDepthStencilDepthMode = 3;
         }
     }
     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 10, BSGraphics::SRTM_NO_CLEAR, 0, false);
     {
-        RenderPassState &state = CurrentPassState();
-        state.dirty |= 1;
-        state.useTexture = false;
+        BSGraphics_RendererShadowState &state = CurrentPassState();
+        state.uiDirty |= 1;
+        state.bReadOnlyDepth = false;
     }
     for (unsigned i = 0; i < 8; i++)
         BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, i, -1, BSGraphics::SRTM_NO_CLEAR);
@@ -399,10 +399,10 @@ struct ID3D11BlendState;
 enum GFSDK_GodraysLib_UpsampleQuality { LowQuality };
 struct GFSDK_GodraysLib_PostProcessDesc {
   NiColor fogLight;
-  float blendFactor;
-  bool applyFog, applySky;
-  float fogLightScale, filterThreshold, filterScale;
-  XMFLOAT4X4 viewProjection;
+  float vHazeIntensity;
+  bool bDoFog, bIgnoreSkyFog;
+  float fMultiScatter, fTemporalFactor, fFilterThreshold;
+  XMFLOAT4X4 mUnjitteredViewProj;
 };
 __declspec(dllimport) GFSDK_GodraysLib_Status GFSDK_GodraysLib_ApplyLighting(
     GFSDK_GodraysLib_Ctx *, ID3D11DeviceContext *, ID3D11RenderTargetView *, ID3D11ShaderResourceView *,
@@ -483,18 +483,18 @@ struct PostprocessSettings {
 void ApplyLighting(NiCamera *apViewerCam, PostprocessSettings *apPost, NiColor *apFogLight) {
   ID3D11DeviceContext *context = BSGraphics_pContext;
   GFSDK_GodraysLib_PostProcessDesc postprocessDesc;
-  postprocessDesc.blendFactor = apPost->fIntensity;
+  postprocessDesc.vHazeIntensity = apPost->fIntensity;
   if (apFogLight) {
     postprocessDesc.fogLight.r = apFogLight->r;
     postprocessDesc.fogLight.g = apFogLight->g;
     postprocessDesc.fogLight.b = apFogLight->b;
-    postprocessDesc.applyFog = NVGodrays_fog_enabled;
+    postprocessDesc.bDoFog = NVGodrays_fog_enabled;
   } else
-    postprocessDesc.applyFog = false;
-  postprocessDesc.fogLightScale = NVGodrays_fog_multiscatter;
-  postprocessDesc.filterThreshold = NVGodrays_TEMPORAL_FACTOR;
-  postprocessDesc.applySky = true;
-  postprocessDesc.filterScale = NVGodrays_TEMPORAL_FILTER_THRESHOLD;
+    postprocessDesc.bDoFog = false;
+  postprocessDesc.fMultiScatter = NVGodrays_fog_multiscatter;
+  postprocessDesc.fTemporalFactor = NVGodrays_TEMPORAL_FACTOR;
+  postprocessDesc.bIgnoreSkyFog = true;
+  postprocessDesc.fFilterThreshold = NVGodrays_TEMPORAL_FILTER_THRESHOLD;
   XMMATRIX viewer_view, viewer_proj, viewer_viewproj;
   BSGraphics_State_CalculateCameraViewProj(&BSGraphics_gState, viewer_view, viewer_proj, viewer_viewproj,
                 CameraAxis(apViewerCam->m_kWorld.m_Rotate.m_pEntry[0]),
@@ -504,7 +504,7 @@ void ApplyLighting(NiCamera *apViewerCam, PostprocessSettings *apPost, NiColor *
   NiPoint3 viewer_origin = apViewerCam->m_kWorld.m_Translate;
   XMMATRIX view = XMMatrixMultiply(XMMatrixTranslation(-viewer_origin.x, -viewer_origin.y, -viewer_origin.z),
                                    viewer_view);
-  XMStoreFloat4x4(&postprocessDesc.viewProjection, XMMatrixMultiply(view, viewer_proj));
+  XMStoreFloat4x4(&postprocessDesc.mUnjitteredViewProj, XMMatrixMultiply(view, viewer_proj));
   unsigned sceneTarget = BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget(&BSGraphics_gRenderTargetManager, 1);
   unsigned depthTarget = BSGraphics_RenderTargetManager_GetPlatformTargetFromDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1);
   GFSDK_GodraysLib_ApplyLighting(NVGodrays_godrays_ctx, context,

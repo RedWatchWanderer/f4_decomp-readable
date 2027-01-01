@@ -11,18 +11,18 @@ template<class T>
 class NiPointer
 {
 public:
-    NiPointer() : pObject(nullptr) {}
+    NiPointer() : m_pObject(nullptr) {}
     void Release()
     {
-        if (pObject)
-            pObject->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
 
-    T& operator*() const { return *pObject; }
-    T* get() const { return pObject; }
+    T& operator*() const { return *m_pObject; }
+    T* get() const { return m_pObject; }
 
 private:
-    T* pObject;
+    T* m_pObject;
 };
 
 // src: MovementParameters vtable and the reference count used by its smart pointer

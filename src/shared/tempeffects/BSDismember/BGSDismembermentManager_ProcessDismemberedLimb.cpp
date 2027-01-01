@@ -15,8 +15,8 @@
 
 class BSFixedString {
 public:
-    const char* data;
-    bool operator!=(const BSFixedString& rhs) const { return data != rhs.data; }
+    const char* pData;
+    bool operator!=(const BSFixedString& rhs) const { return pData != rhs.pData; }
 };
 
 extern BSFixedString FixedStrings_strLimbNodeName;
@@ -56,11 +56,11 @@ public:
 
 class NiTransform {
 public:
-    NiMatrix3 rotate;
-    NiPoint3 translate;
-    float scale;
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
 
-    NiTransform() : scale(1.0f) {}
+    NiTransform() : m_fScale(1.0f) {}
     void InvertNonUniform(NiTransform& out) const;
     NiTransform operator*(const NiTransform& rhs) const;
 };
@@ -106,9 +106,9 @@ extern void NiObjectNET_SetName(NiObjectNET*, const BSFixedString&);
 
 class NiAVObject : public NiObjectNET {
 public:
-    NiNode* parent;
+    NiNode* m_pkParent;
     NiTransform localTransform;
-    NiTransform worldTransform;
+    NiTransform m_kWorld;
     uint8_t pad_b0[0x50];
 
     virtual void IsSwitchNode();
@@ -282,7 +282,7 @@ extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 class AIProcess {
 public:
     uint8_t pad_00[0xdf];
-    uint8_t processLevel;
+    uint8_t ucProcessLevel;
 
     void DeferHideDismemberedLimb(BGSBodyPartDefs::LIMB_ENUM, NiNode*, NiNode*, bool);
 };
@@ -478,12 +478,12 @@ public:
 class Actor : public TESObjectREFR {
 public:
     uint8_t pad_110[0x1f0];
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
     uint8_t pad_308[0x7c];
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > attackerHandle;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hMyKiller;
 
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetKillerHandle() const {
-        return attackerHandle;
+        return hMyKiller;
     }
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetActorHandle();
     bool GetWeaponMovement(BGSEquipIndex, NiPoint3&);
@@ -510,19 +510,19 @@ extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 struct DISMEMBERMENT_CREATION_DATA {
     uint8_t pad_00[0x40];
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > targetHandle;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hActor;
     uint8_t pad_44[0x4];
-    NiAVObject* headOrRootNode;
-    NiNode* limbSourceNode;
+    NiAVObject* spModelRoot;
+    NiNode* spDismemberBone;
     uint8_t pad_58[0x34];
-    BGSBodyPartDefs::LIMB_ENUM limbEnum;
-    uint32_t dismemberType;
+    BGSBodyPartDefs::LIMB_ENUM eLimb;
+    uint32_t eDismemberCause;
     uint8_t pad_94[0x4];
-    bool skipVelocity;
+    bool bAlreadyDismembered;
     uint8_t pad_99[0x2];
-    bool isDeferred;
+    bool bExplode;
     uint8_t pad_9c[0x1];
-    bool flag9d;
+    bool bModelSwapDismemberment;
 };
 
 class BGSDismembermentManager {
@@ -548,7 +548,7 @@ class hknpBSWorld;
 class bhkWorld {
 public:
     uint8_t pad_00[0x60];
-    hknpBSWorld* hknpWorld;
+    hknpBSWorld* spWorldNP;
 
     static bool SetDismemberedLimb(NiAVObject*, bool, bool);
     bool AddObjects(NiAVObject*, bool, bool, unsigned int, bool, const bhkIAddToWorld*);
@@ -580,12 +580,12 @@ struct BSTSmartPointerIntrusiveRefCount {
 template <class T, template <class> class RefCount = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    T* ptr;
-    BSTSmartPointer() : ptr(0) {}
+    T* pPtr;
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer() {
-        RefCount<T>::Release(ptr);
+        RefCount<T>::Release(pPtr);
     }
-    T* operator->() const { return ptr; }
+    T* operator->() const { return pPtr; }
 };
 
 class VATSCommand {
@@ -598,8 +598,8 @@ public:
 class BGSCameraShot {
 public:
     uint8_t pad_00[0x64];
-    uint32_t locationType;
-    uint32_t targetType;
+    uint32_t Data_eLocation;
+    uint32_t Data_eTarget;
 
     void SetCameraLocation(NiAVObject*);
     void SetCameraTarget(NiAVObject*);
@@ -608,7 +608,7 @@ public:
 class VATS {
 public:
     uint8_t pad_00[0x40];
-    uint32_t mode;
+    uint32_t eMode;
 
     bool GetCurrentAction(BSTSmartPointer<VATSCommand>&) const;
     BGSCameraShot* GetCurrentCamera() const;
@@ -619,14 +619,14 @@ extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 class NiCamera;
 class NiUpdateData {
 public:
-    float time;
+    float fTime;
     uint16_t pad_04;
     int16_t pad_04_hi;
-    NiCamera* ptr1;
+    NiCamera* pCamera;
     void* ptr2;
-    uint32_t flags;
+    uint32_t FadeNodeDepth;
 
-    NiUpdateData() : time(0.0f), ptr1(0), ptr2(0), flags(0) {}
+    NiUpdateData() : fTime(0.0f), pCamera(0), ptr2(0), FadeNodeDepth(0) {}
 };
 
 class BSPhysicsWorldLock {
@@ -637,7 +637,7 @@ public:
     BSPhysicsWorldLock(bhkWorld* world) : mode(1) {
         if (!bhkAutoWorldMark_UseEmptyMarks) {
             if (world) {
-                hknpWorld = world->hknpWorld;
+                hknpWorld = world->spWorldNP;
                 if (hknpWorld) {
                     hknpBSWorld_markForWrite(hknpWorld);
                 }
@@ -668,7 +668,7 @@ static inline Actor* CastToActor(TESObjectREFR* ref) {
 // src: PC_PDB_2019 0x1402adf20
 void BGSDismembermentManager::ProcessDismemberedLimb(const DISMEMBERMENT_CREATION_DATA& arInput, NiPointer<NiNode>& aspLimb, NiPointer<NiNode>& aspPrevLimb)
 {
-    const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hcopy(arInput.targetHandle);
+    const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hcopy(arInput.hActor);
     NiPointer<TESObjectREFR> spactorhandle;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hcopy, spactorhandle);
     Actor* actor = CastToActor(spactorhandle);
@@ -681,7 +681,7 @@ void BGSDismembermentManager::ProcessDismemberedLimb(const DISMEMBERMENT_CREATIO
     NiNode* pseveredNode = dismemberObj ? dismemberObj->IsNode() : 0;
     bhkWorld* world = actor->parentCell->GetHavokWorld();
 
-    bool isHomerun = (arInput.dismemberType == 6);
+    bool isHomerun = (arInput.eDismemberCause == 6);
 
     if (pseveredNode == 0) {
         pseveredNode = new NiNode(0);
@@ -700,23 +700,23 @@ void BGSDismembermentManager::ProcessDismemberedLimb(const DISMEMBERMENT_CREATIO
         aspPrevLimb = 0;
     }
 
-    if (!aspPrevLimb && arInput.limbSourceNode->childrenData && arInput.limbSourceNode->childrenSize &&
+    if (!aspPrevLimb && arInput.spDismemberBone->childrenData && arInput.spDismemberBone->childrenSize &&
         actor->HasCollision()) {
-        RemoveCollisionFromChildren(world, *arInput.limbSourceNode, arInput.limbEnum);
+        RemoveCollisionFromChildren(world, *arInput.spDismemberBone, arInput.eLimb);
     }
 
     if (aspLimb != 0) {
         NiAVObject* foundObj = BSUtilities::GetObjectByName(aspLimb, FixedStrings_strWeapon, true, true);
-        if (foundObj && foundObj != aspLimb && foundObj->parent && !(*actor->VFunc_162())->flag_e78) {
-            foundObj->parent->DetachChild(foundObj);
+        if (foundObj && foundObj != aspLimb && foundObj->m_pkParent && !(*actor->VFunc_162())->flag_e78) {
+            foundObj->m_pkParent->DetachChild(foundObj);
         }
 
         if (aspPrevLimb) {
             bhkUtilFunctions::MoveCollisionToNewObject(aspPrevLimb, aspLimb);
             if (spactorhandle->stateFlag != 1) {
-                BipedAnim::RunBiped3DDetach(arInput.targetHandle, aspPrevLimb, false);
+                BipedAnim::RunBiped3DDetach(arInput.hActor, aspPrevLimb, false);
             } else {
-                TaskQueueInterface_pInstance->QueueBiped3DDetach(arInput.targetHandle, aspPrevLimb, false);
+                TaskQueueInterface_pInstance->QueueBiped3DDetach(arInput.hActor, aspPrevLimb, false);
             }
         }
 
@@ -725,8 +725,8 @@ void BGSDismembermentManager::ProcessDismemberedLimb(const DISMEMBERMENT_CREATIO
 
             NiTransform rot;
             NiTransform rotMult;
-            actor3D->worldTransform.InvertNonUniform(rotMult);
-            rot = rotMult * arInput.limbSourceNode->worldTransform;
+            actor3D->m_kWorld.InvertNonUniform(rotMult);
+            rot = rotMult * arInput.spDismemberBone->m_kWorld;
             aspLimb->localTransform = rot;
         }
 
@@ -756,7 +756,7 @@ void BGSDismembermentManager::ProcessDismemberedLimb(const DISMEMBERMENT_CREATIO
             world->AddObjects(aspLimb, true, false, 0, true, 0);
             bhkWorld::SetMotion(aspLimb, hknpMotionPropertiesId::kPreset_Dynamic, true, true, true);
 
-            if (!arInput.skipVelocity) {
+            if (!arInput.bAlreadyDismembered) {
                 NiPointer<Actor> spkiller;
                 NiPoint3A direction(NiPoint3::ZERO);
                 BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(actor->GetKillerHandle(), spkiller);
@@ -776,36 +776,36 @@ void BGSDismembermentManager::ProcessDismemberedLimb(const DISMEMBERMENT_CREATIO
         }
     }
 
-    arInput.limbSourceNode->SetAppCulled(true);
+    arInput.spDismemberBone->SetAppCulled(true);
 
     if (actor->HasCollision() &&
-        RemoveCollisionFromChildren(world, *arInput.limbSourceNode, arInput.limbEnum)) {
+        RemoveCollisionFromChildren(world, *arInput.spDismemberBone, arInput.eLimb)) {
         IAnimationGraphManagerHolder_Retarget3D(&actor->animGraphHolder, false);
     }
 
-    if (arInput.isDeferred && actor->currentProcess && actor->currentProcess->processLevel <= 1 && aspLimb) {
-        actor->currentProcess->DeferHideDismemberedLimb(arInput.limbEnum, arInput.limbSourceNode, aspLimb, arInput.isDeferred);
+    if (arInput.bExplode && actor->pCurrentProcess && actor->pCurrentProcess->ucProcessLevel <= 1 && aspLimb) {
+        actor->pCurrentProcess->DeferHideDismemberedLimb(arInput.eLimb, arInput.spDismemberBone, aspLimb, arInput.bExplode);
     } else {
-        actor->HideDismemberedLimb(arInput.limbEnum, arInput.limbSourceNode, aspLimb, arInput.isDeferred);
+        actor->HideDismemberedLimb(arInput.eLimb, arInput.spDismemberBone, aspLimb, arInput.bExplode);
     }
 
-    if (arInput.flag9d && aspPrevLimb) {
+    if (arInput.bModelSwapDismemberment && aspPrevLimb) {
         BSVisit_TraverseScenegraphNodes_lambda_9a7bc4a3(aspLimb, PrevLimbFunctor(aspPrevLimb));
     }
 
-    if (!arInput.isDeferred && BSTSingletonSDMBase_pinstanceS_VATS->mode == 1 && aspLimb) {
+    if (!arInput.bExplode && BSTSingletonSDMBase_pinstanceS_VATS->eMode == 1 && aspLimb) {
         BSTSmartPointer<VATSCommand> spcommand;
-        if (BSTSingletonSDMBase_pinstanceS_VATS->GetCurrentAction(spcommand) && spcommand->limbEnum == arInput.limbEnum) {
+        if (BSTSingletonSDMBase_pinstanceS_VATS->GetCurrentAction(spcommand) && spcommand->limbEnum == arInput.eLimb) {
             NiPointer<TESObjectREFR> sptarget;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(spcommand->targetHandle, sptarget);
             Actor* vatsActor = CastToActor(sptarget);
             if (vatsActor && vatsActor == actor) {
                 BGSCameraShot* cam = BSTSingletonSDMBase_pinstanceS_VATS->GetCurrentCamera();
                 if (cam) {
-                    if (cam->locationType == 2) {
+                    if (cam->Data_eLocation == 2) {
                         cam->SetCameraLocation(aspLimb);
                     }
-                    if (cam->targetType == 2) {
+                    if (cam->Data_eTarget == 2) {
                         cam->SetCameraTarget(aspLimb);
                     }
                 }
@@ -813,16 +813,16 @@ void BGSDismembermentManager::ProcessDismemberedLimb(const DISMEMBERMENT_CREATIO
         }
     }
 
-    if (arInput.limbEnum == BGSBodyPartDefs::kLimb_Torso && arInput.isDeferred) {
+    if (arInput.eLimb == BGSBodyPartDefs::kLimb_Torso && arInput.bExplode) {
         struct AVVisitor {
             uint8_t dummy;
         };
         AVVisitor avVisitor = {};
-        BSVisit_TraverseScenegraphAVObjects_lambda_ff083842(arInput.headOrRootNode, &avVisitor);
+        BSVisit_TraverseScenegraphAVObjects_lambda_ff083842(arInput.spModelRoot, &avVisitor);
 
         BSPhysicsWorldLock worldLock(world);
         unsigned int headGroup = 0;
-        BSVisit_TraverseScenegraphNPCollision_lambda_39606f33(arInput.headOrRootNode, HeadGroupFunctor(headGroup));
+        BSVisit_TraverseScenegraphNPCollision_lambda_39606f33(arInput.spModelRoot, HeadGroupFunctor(headGroup));
         BSVisit_TraverseScenegraphNPCollision_lambda_8108fa60(dismemberObj, HeadGroupFunctor(headGroup));
     }
 }

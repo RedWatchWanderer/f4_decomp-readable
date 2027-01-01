@@ -126,13 +126,13 @@ public:
     class ModCountFunctor : public StackDataWriteFunctor {
     public:
         ModCountFunctor(unsigned int auiCount) {
-            uiCount = auiCount;
+            iDelta = auiCount;
             bChanged = false;
             bWriteData = false;
         }
         virtual bool WriteDataImpl(TESBoundObject& arObj, Stack& arStack);
 
-        unsigned int uiCount;
+        unsigned int iDelta;
     };
 
     unsigned int SumStackCounts() const;
@@ -151,19 +151,19 @@ namespace BGSInventoryListEvent {
             TESBoundObject* apObj,
             unsigned int auiCount = 0,
             unsigned int auiStackID = 0)
-            : usType(ausType)
+            : ChangeType(ausType)
             , hOwner(ahOwner)
-            , pObject(apObj)
+            , pObjAffected(apObj)
             , uiCount(auiCount)
-            , uiStackID(auiStackID)
+            , uiStackId(auiStackID)
         {
         }
 
-        uint16_t usType;
+        uint16_t ChangeType;
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hOwner;
-        TESBoundObject* pObject;
+        TESBoundObject* pObjAffected;
         unsigned int uiCount;
-        unsigned int uiStackID;
+        unsigned int uiStackId;
     };
 }
 

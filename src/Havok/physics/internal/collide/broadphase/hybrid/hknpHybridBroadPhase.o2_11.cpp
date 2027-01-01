@@ -52,11 +52,11 @@ struct hknpShapeQueryInfo {
     const hkTransformf* m_shapeToWorld;
     unsigned long long m_shapeKeyPath;
     const hknpShapeKeyMask* m_shapeKeyMask;
-    float m_convexRadius;
-    unsigned int m_flags;
-    unsigned int m_shapeTag;
-    hkVector4f m_scale;
-    hkVector4f m_offset;
+    float m_shapeConvexRadius;
+    unsigned int m_shapeIsScaled;
+    unsigned int m_shapeScaleMode;
+    hkVector4f m_shapeScale;
+    hkVector4f m_shapeScaleOffset;
 };
 
 class hknpCollisionQueryCollector {
@@ -131,9 +131,9 @@ void hknpShapeQueryInterface::queryPoint(hknpCollisionQueryContext* queryContext
     hkMonitorStream* _timerStreamPtr195 = static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
     _timerStreamPtr195->recordTimer("TtQueryPoint");
     hknpShapeQueryInfo targetShapeInfoWithConvexRadius = {targetShapeInfo.m_body, targetShapeInfo.m_rootShape, targetShapeInfo.m_parentShape,
-                                   targetShapeInfo.m_shapeToWorld, targetShapeInfo.m_shapeKeyPath, 0, targetShapeInfo.m_convexRadius,
-                                   targetShapeInfo.m_flags, targetShapeInfo.m_shapeTag, targetShapeInfo.m_scale, targetShapeInfo.m_offset};
-    targetShapeInfoWithConvexRadius.m_convexRadius = targetShape.getConvexRadius();
+                                   targetShapeInfo.m_shapeToWorld, targetShapeInfo.m_shapeKeyPath, 0, targetShapeInfo.m_shapeConvexRadius,
+                                   targetShapeInfo.m_shapeIsScaled, targetShapeInfo.m_shapeScaleMode, targetShapeInfo.m_shapeScale, targetShapeInfo.m_shapeScaleOffset};
+    targetShapeInfoWithConvexRadius.m_shapeConvexRadius = targetShape.getConvexRadius();
     collector->limitEarlyOutThreshold(query.m_maxDistance);
     targetShape.queryPointImpl(queryContext, query, targetShapeFilterData, targetShapeInfoWithConvexRadius, collector);
     _timerStreamPtr195->recordTimer("Et");
@@ -149,7 +149,7 @@ struct hkAabb16
 {
     void setExtentsOfCenters(const hkAabb16* aabbs, int numAabbs);
     uint16_t m_min[3];
-    uint16_t m_shapeKeyByte;
+    uint16_t m_key;
     uint16_t m_max[3];
     uint16_t m_pad;
 };
@@ -206,7 +206,7 @@ void recomputeLeafCSpaces(TreeU* tree, const TreeU::Node* leaf, UpdateHelper& uH
         int leafIdx = uHelper.m_idxMap[leafDataIdx];
         hkAabb16& centersAabb = uHelper.m_leafSpace[leafIdx];
         centersAabb.setExtentsOfCenters(leafData.m_aabbs, (int)leafData.m_numAabbs);
-        centersAabb.m_shapeKeyByte = 0;
+        centersAabb.m_key = 0;
     }
     else
     {

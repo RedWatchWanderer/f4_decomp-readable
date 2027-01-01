@@ -196,7 +196,7 @@ public:
     virtual void OnVisible(NiCullingProcess&);
     void Update(NiUpdateData& akData);
     BSFixedString m_kName;
-    uint64_t m_spControllers_m_pObject;     uint64_t unk020;
+    uint64_t m_spControllers_m_pObject;     uint64_t pExtra;
     NiNode* m_pkParent;
     NiTransform m_kLocal;
     NiTransform m_kWorld;
@@ -279,22 +279,22 @@ namespace BSSkin
     struct BoneDataEntry
     {
         uint64_t unk000;         uint64_t unk008;
-        NiTransform transform;
+        NiTransform Transform;
     };
     class BoneData
     {
     public:
         uint64_t unk000;         uint64_t unk008;
-        BoneDataEntry* pEntries;
+        BoneDataEntry* DataA_pBuffer;
     };
     class Instance
     {
     public:
-        uint64_t unk000;         uint64_t unk008;         uint64_t unk010;         uint64_t m_spControllers_m_pObject;         uint64_t unk020;         uint64_t unk028;         uint64_t unk030;         uint64_t unk038;
+        uint64_t unk000;         uint64_t unk008;         uint64_t BoneA_pBuffer;         uint64_t m_spControllers_m_pObject;         uint64_t unk020;         uint64_t BoneTransA_pBuffer;         uint64_t unk030;         uint64_t unk038;
         BoneData* spBoneData;
-        uint64_t unk048;         uint64_t unk050;         uint64_t unk058;
+        uint64_t pRootParent;         uint64_t pScaleA;         uint64_t ProcessingBonesLock;
         NiTransform kPivotOriginOffset;
-        uint64_t unk0a0;         uint64_t unk0a8;         uint64_t unk0b0;         uint64_t unk0b8;
+        uint64_t pvBoneMatrices;         uint64_t pvPrevBoneMatrices;         uint64_t unk0b0;         uint64_t unk0b8;
     };
 }
 class BSGeometry : public NiAVObject
@@ -616,7 +616,7 @@ void CalculateValidDismembermentLocationsLambda::operator()(NiAVObject* apBoneNo
                     unsigned int uiBoneIndex = BSDismember::FindSkinnedBoneIndex(pSkinInstance, kBoneName);
                     if (uiBoneIndex == 0xffffffffu)
                         break;
-                    bonedataxform = pSkinInstance->spBoneData->pEntries[uiBoneIndex].transform;
+                    bonedataxform = pSkinInstance->spBoneData->DataA_pBuffer[uiBoneIndex].Transform;
                     NiTransform pivotoffset;
                     pivotoffset = pSkinInstance->kPivotOriginOffset;
                     NiTransform invpivotoffset;

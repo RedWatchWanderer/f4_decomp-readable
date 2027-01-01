@@ -48,8 +48,8 @@ struct hkbDelayedModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x58];
-    int m60; // +0x60
-    int m64; // +0x64
+    int m_delaySeconds; // +0x60
+    int m_durationSeconds; // +0x64
     int m_secondsElapsed; // +0x68
     unsigned char m_isActive; // +0x6c
 };
@@ -57,8 +57,8 @@ struct hkbDelayedModifier
 struct Object2
 {
     uint8_t pad0[0x60];
-    int m60; // +0x60
-    int m64; // +0x64
+    int m_delaySeconds; // +0x60
+    int m_durationSeconds; // +0x64
 };
 
 extern unsigned char hkbDelayedModifier_vftable[];
@@ -68,8 +68,8 @@ void* hkbDelayedModifier_ctor_2(hkbDelayedModifier* apArg1, Object2* mod)
 {
     hkbModifierWrapper_ctor(apArg1, mod);
     apArg1->m0 = hkbDelayedModifier_vftable;
-    apArg1->m60 = mod->m60;
-    apArg1->m64 = mod->m64;
+    apArg1->m_delaySeconds = mod->m_delaySeconds;
+    apArg1->m_durationSeconds = mod->m_durationSeconds;
     apArg1->m_secondsElapsed = 0;
     apArg1->m_isActive = 0;
     return apArg1;
@@ -83,16 +83,16 @@ struct hkbDelayedModifier;
 struct hkbDelayedModifier
 {
     uint8_t pad0[0x68];
-    int m68; // +0x68
-    unsigned char m6c; // +0x6c
+    int m_secondsElapsed; // +0x68
+    unsigned char m_isActive; // +0x6c
 };
 
 unsigned char hkbDelayedModifier_isChildActive(hkbDelayedModifier*);
 
 void hkbDelayedModifier_activate(hkbDelayedModifier* apArg1)
 {
-    apArg1->m68 = 0;
-    apArg1->m6c = hkbDelayedModifier_isChildActive(apArg1);
+    apArg1->m_secondsElapsed = 0;
+    apArg1->m_isActive = hkbDelayedModifier_isChildActive(apArg1);
 }
 }   // namespace ns_hkbDelayedModifier_activate
 
@@ -275,15 +275,15 @@ public:
     virtual void modify(const hkbContext& context, hkbGeneratorOutput& output);
 
     unsigned char m_reserved00[0x50];
-    hkbModifier*  m_pModifier;                        // +0x58
+    hkbModifier*  m_modifier;                        // +0x58
     unsigned char m_reserved60[0x6c - 0x60];
-    bool          m_bEnabled;                         // +0x6c
+    bool          m_isActive;                         // +0x6c
 };
 
 void hkbDelayedModifier::modify(const hkbContext& context, hkbGeneratorOutput& inOut)
 {
-    if (m_bEnabled)
-        hkbModifierUtils::modify(context, *m_pModifier, inOut, 0.0f);
+    if (m_isActive)
+        hkbModifierUtils::modify(context, *m_modifier, inOut, 0.0f);
 }
 }   // namespace ns_hkbDelayedModifier_modify
 
@@ -311,9 +311,9 @@ struct Object6;
 struct hkbDelayedModifier
 {
     bool pad0[0x58];
-    hkbModifier* m58;
+    hkbModifier* m_modifier;
     uint8_t pad60[0xc];
-    unsigned char m6c;
+    unsigned char m_isActive;
 };
 
 struct hkbModifier
@@ -383,9 +383,9 @@ void hkbDelayedModifier_modifySyncInfo(hkbDelayedModifier* apArg1, hkbContext* _
     unsigned char result3;
     void* __restrict result4;
     void* result5;
-    if (apArg1->m6c != 0 && apArg1->m58->m_enable != 0)
+    if (apArg1->m_isActive != 0 && apArg1->m_modifier->m_enable != 0)
     {
-        auto t2 = apArg1->m58;
+        auto t2 = apArg1->m_modifier;
         result = (Object6*)(hkbBehaviorGraph_getNodeClone(0 != context->m_rootBehavior ? (context->m_rootBehavior) : (context->m_character->m_behaviorGraph), t2, syncInfo));
         result2 = hkStringPtr_ctor(&tmp);
         auto t3 = context->m_character->m_behaviorGraph;

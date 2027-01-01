@@ -61,7 +61,7 @@ public:
 
     void* hkUuidPseudoRandomGenerator_scalar_deleting_dtor(unsigned int auiFlags);
 
-    hkMT19937RandomGenerator m_member10;
+    hkMT19937RandomGenerator m_randomGenerator;
 };
 
 // The compiler-generated scalar deleting destructor, written out under the placeholder name.

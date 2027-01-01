@@ -45,8 +45,8 @@ struct NiRefObject {
 // The LOD/scene data object: two heap blocks over the reference base.
 // src: RTTI (??_7BGSLOSData@@6B@)
 struct BGSLOSData : NiRefObject {
-    void* m_pBlock10;  // 0x10
-    void* m_pBlock18;  // 0x18
+    void* pLOSData;  // 0x10
+    void* pQuadGridOffsetArray;  // 0x18
 
     ~BGSLOSData() throw();
 };
@@ -56,8 +56,8 @@ struct BGSLOSData : NiRefObject {
 // destructor calls it)
 BGSLOSData::~BGSLOSData()
 {
-    FreeBlock(m_pBlock10);
-    FreeBlock(m_pBlock18);
+    FreeBlock(pLOSData);
+    FreeBlock(pQuadGridOffsetArray);
 }
 }   // namespace ns_BGSLOSData_dtor
 

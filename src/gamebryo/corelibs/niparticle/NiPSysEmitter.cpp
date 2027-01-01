@@ -91,21 +91,21 @@ struct NiBinaryStream
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t absolutePos;
+	size_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiStream
 {
 	char pad000[0x200];
-	uint32_t fileVersion;  // +0x200
+	uint32_t m_uiNifFileVersion;  // +0x200
 	char pad204[0x398 - 0x204];
-	NiBinaryStream* istr;  // +0x398
+	NiBinaryStream* m_pkIstr;  // +0x398
 };
 
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
-	NiBinaryStream* s = stream->istr;
-	s->absolutePos += s->DoRead(value, bytes);
+	NiBinaryStream* s = stream->m_pkIstr;
+	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -114,17 +114,17 @@ void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysEmitter
 {
 	char pad00[0x34];
-	float speed;                // +0x34
-	float speedVar;             // +0x38
-	float declination;          // +0x3C
-	float declinationVar;       // +0x40
-	float planarAngle;          // +0x44
-	float planarAngleVar;       // +0x48
-	NiColorA initialColor;      // +0x4C
-	float initialRadius;        // +0x5C
-	float radiusVar;            // +0x60
-	float lifeSpan;             // +0x64
-	float lifeSpanVar;          // +0x68
+	float m_fSpeed;                // +0x34
+	float m_fSpeedVar;             // +0x38
+	float m_fDeclination;          // +0x3C
+	float m_fDeclinationVar;       // +0x40
+	float m_fPlanarAngle;          // +0x44
+	float m_fPlanarAngleVar;       // +0x48
+	NiColorA m_kInitialColor;      // +0x4C
+	float m_fInitialRadius;        // +0x5C
+	float m_fRadiusVar;            // +0x60
+	float m_fLifeSpan;             // +0x64
+	float m_fLifeSpanVar;          // +0x68
 };
 
 void NiPSysModifier_LoadBinary(NiPSysEmitter* self, NiStream* stream);
@@ -133,18 +133,18 @@ void NiColorA_LoadBinary(NiColorA* color, NiStream* stream);
 void NiPSysEmitter_LoadBinary(NiPSysEmitter* self, NiStream& kStream)
 {
 	NiPSysModifier_LoadBinary(self, &kStream);
-	StreamRead(&kStream, &self->speed, 4);
-	StreamRead(&kStream, &self->speedVar, 4);
-	StreamRead(&kStream, &self->declination, 4);
-	StreamRead(&kStream, &self->declinationVar, 4);
-	StreamRead(&kStream, &self->planarAngle, 4);
-	StreamRead(&kStream, &self->planarAngleVar, 4);
-	NiColorA_LoadBinary(&self->initialColor, &kStream);
-	StreamRead(&kStream, &self->initialRadius, 4);
-	if (kStream.fileVersion >= 0x0A030002)
-		StreamRead(&kStream, &self->radiusVar, 4);
-	StreamRead(&kStream, &self->lifeSpan, 4);
-	StreamRead(&kStream, &self->lifeSpanVar, 4);
+	StreamRead(&kStream, &self->m_fSpeed, 4);
+	StreamRead(&kStream, &self->m_fSpeedVar, 4);
+	StreamRead(&kStream, &self->m_fDeclination, 4);
+	StreamRead(&kStream, &self->m_fDeclinationVar, 4);
+	StreamRead(&kStream, &self->m_fPlanarAngle, 4);
+	StreamRead(&kStream, &self->m_fPlanarAngleVar, 4);
+	NiColorA_LoadBinary(&self->m_kInitialColor, &kStream);
+	StreamRead(&kStream, &self->m_fInitialRadius, 4);
+	if (kStream.m_uiNifFileVersion >= 0x0A030002)
+		StreamRead(&kStream, &self->m_fRadiusVar, 4);
+	StreamRead(&kStream, &self->m_fLifeSpan, 4);
+	StreamRead(&kStream, &self->m_fLifeSpanVar, 4);
 }
 }   // namespace ns_NiPSysEmitter_LoadBinary
 
@@ -389,15 +389,15 @@ struct NiPSysEmitter
 
 struct Object2
 {
-    unsigned int m0;
-    int m4;
-    unsigned int m8;
-    int mc;
+    unsigned int r;
+    int g;
+    unsigned int b;
+    int a;
 };
 
 struct StackObj40
 {
-    char data[8];
+    char pData[8];
 };
 
 extern "C" int8_t NiPSysEmitter_vftable[];
@@ -418,11 +418,11 @@ void* NiPSysEmitter_ctor_char(NiPSysEmitter* apArg1, const char* pcName, uint32_
     apArg1->m_fDeclinationVar = fDeclinationVar;
     apArg1->m_fPlanarAngle = fPlanarAngle;
     apArg1->m_fPlanarAngleVar = fPlanarAngleVar;
-    apArg1->m_kInitialColor_r = kInitialColor->m0;
-    apArg1->m_kInitialColor_g = kInitialColor->m4;
-    apArg1->m_kInitialColor_b = kInitialColor->m8;
+    apArg1->m_kInitialColor_r = kInitialColor->r;
+    apArg1->m_kInitialColor_g = kInitialColor->g;
+    apArg1->m_kInitialColor_b = kInitialColor->b;
     int value4;
-    value4 = kInitialColor->mc;
+    value4 = kInitialColor->a;
     apArg1->m_fScale = 0x3f800000;
     apArg1->m_fInitialRadius = fInitialRadius;
     apArg1->m_fRadiusVar = fRadiusVar;
@@ -472,11 +472,11 @@ public:
     uint32_t m_kInitialColor_g;    // 0x50
     uint32_t m_kInitialColor_b;    // 0x54
     uint32_t m_kInitialColor_a;    // 0x58
-    float g0;       // 0x5c
-    float g1;       // 0x60
-    uint32_t h0;    // 0x64
-    uint32_t h1;    // 0x68
-    float i;        // 0x6c
+    float m_fInitialRadius;       // 0x5c
+    float m_fRadiusVar;       // 0x60
+    uint32_t m_fLifeSpan;    // 0x64
+    uint32_t m_fLifeSpanVar;    // 0x68
+    float m_fScale;        // 0x6c
 };
 
 #pragma pack(pop)
@@ -484,7 +484,7 @@ public:
 // src: RTTI (vtable ??_7NiPSysEmitter@@6B@)
 NiPSysEmitter::NiPSysEmitter() throw() :
     m_kInitialColor_r(NiColorA_WHITE), m_kInitialColor_g(NiColorA_WHITE_g), m_kInitialColor_b(NiColorA_WHITE_b), m_kInitialColor_a(NiColorA_WHITE_a),
-    g0(1.0f), g1(0.0f), h0(0), h1(0), i(1.0f)
+    m_fInitialRadius(1.0f), m_fRadiusVar(0.0f), m_fLifeSpan(0), m_fLifeSpanVar(0), m_fScale(1.0f)
 {
 }
 }   // namespace ns_NiPSysEmitter_ctor
@@ -535,9 +535,9 @@ struct NiParticlesData {
     long long unk18;
     long long unk20;
     long long unk28;
-    long long unk30;
-    long long unk38;
-    long long unk40;
+    long long m_pkRotations;
+    long long pPositions;
+    long long pColors;
     void* m_pfRadii;
     void* GetRadii();
 };
@@ -556,16 +556,16 @@ struct C {
     long long unk18;
     long long unk20;
     long long unk28;
-    long long unk30;
-    long long unk38;
-    long long unk40;
-    long long unk48;
-    void* unk50;
+    long long m_pkRotations;
+    long long pPositions;
+    long long pColors;
+    long long m_pfRadii;
+    void* m_pfSizes;
 };
 
 void* NiParticlesData_GetSizes(C* self)
 {
-    return self->unk50;
+    return self->m_pfSizes;
 }
 
 // @f4 0x141c63760  gamebryo/corelibs/nimain/NiParticlesData.inl:140
@@ -620,14 +620,14 @@ struct NiParticlesData {
     long long unk18;
     long long unk20;
     long long unk28;
-    long long unk30;
-    long long unk38;
-    long long unk40;
-    long long unk48;
-    long long unk50;
-    long long unk58;
-    long long unk60;
-    long long unk68;
+    long long m_pkRotations;
+    long long pPositions;
+    long long pColors;
+    long long m_pfRadii;
+    long long m_pfSizes;
+    long long m_pfRotationAngles;
+    long long m_pkRotationAxes;
+    long long m_pkSubTextureOffsets;
     void* m_pucTextureIndices;
     void* GetTextureIndices();
 };

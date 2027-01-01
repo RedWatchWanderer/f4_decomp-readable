@@ -18,19 +18,19 @@ struct Allocator
 	~Allocator() {}
 };
 struct Conv { Conv() {} Conv(const Conv&) {} };
-struct Callable { int a, b, c, d; Conv kConv; void* e; void* f; int g; };
+struct Callable { int _Object_Arg1Converter, _Object_Arg2Converter, _Object_Arg3Converter, _Object_Arg4Converter; Conv _Object_Arg5Converter; void* _Object_TheEvent; void* _Object_rVM; int _Object_uiArgCount; };
 struct FuncImpl
 {
 	void** vptr;
-	Callable kCallable;
-	Allocator kAlloc;
-	FuncImpl(const Callable& a, const Allocator&) : vptr(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_2), kCallable(a) {}
+	Callable _Callee;
+	Allocator _Myal;
+	FuncImpl(const Callable& a, const Allocator&) : vptr(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_2), _Callee(a) {}
 };
 
 void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_12(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
 		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }

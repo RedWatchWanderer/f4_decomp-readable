@@ -346,12 +346,12 @@ class hknpDecoratorShape
 {
 public:
     uint8_t unknown000[0x30];
-    hknpShape* decorated;
+    hknpShape* m_coreShape;
 };
 
 int hknpDecoratorShape_getSupportingFace(const hknpDecoratorShape* object, const hkVector4f& direction, const hkVector4f& surfacePoint, const hkcdGsk::Cache* gskCache, bool useB, unsigned int prevFaceId, hkVector4f& planeOut, int& minAngleOut)
 {
-    hknpShape* shape = object->decorated;
+    hknpShape* shape = object->m_coreShape;
     return shape->getSupportingFace(direction, surfacePoint, gskCache, useB, prevFaceId, planeOut, minAngleOut);
 }
 }   // namespace ns_hknpDecoratorShape_getSupportingFace

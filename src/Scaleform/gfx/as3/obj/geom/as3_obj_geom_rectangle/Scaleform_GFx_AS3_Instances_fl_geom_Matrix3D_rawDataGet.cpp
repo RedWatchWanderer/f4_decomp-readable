@@ -40,11 +40,11 @@ class Traits;
 class VM {
 public:
   char vmData[0x1f8];
-  const ClassTraits::Traits *numberTraits;
+  const ClassTraits::Traits *TraitsNumber;
   enum ErrorID { OutOfRange = 1125 };
   class Error {
   public:
-    int Code;
+    int ID;
     StringNode *Message;
     Error(ErrorID id, VM &vm);
     ~Error() {
@@ -69,9 +69,9 @@ public:
       void *V1;
       void *V2;
     } VS;
-  } Data;
+  } value;
   Value() : Flags(0), Bonus(0) {}
-  explicit Value(double n) : Flags(4), Bonus(0) { Data.number = n; }
+  explicit Value(double n) : Flags(4), Bonus(0) { value.number = n; }
   ~Value() {
     if (int(Flags & 31) > 9) {
       if (static_cast<unsigned char>(Flags >> 9) & 1)
@@ -127,7 +127,7 @@ public:
     Value coerced;
     if (!CheckCoerce(tr, v, coerced))
       return false;
-    Values.Data[i] = coerced.Data.number;
+    Values.Data[i] = coerced.value.number;
     return true;
   }
 };
@@ -168,7 +168,7 @@ void Matrix3D::rawDataGet(SPtr<fl_vec::Vector_double> &result) {
   for (int i = 0; i < 16; ++i) {
     Value v(reinterpret_cast<double *>(m4d.M)[i]);
     fl_vec::Vector_double *vector = result.pObject;
-    if (!vector->V.Set(i, v, *vector->pTraits->pVM->numberTraits))
+    if (!vector->V.Set(i, v, *vector->pTraits->pVM->TraitsNumber))
       return;
   }
 }

@@ -46,12 +46,12 @@ public:
 };
 
 struct hknpBodyId {
-    uint32_t m_serialAndIndex;
+    uint32_t m_value;
 
     static __forceinline hknpBodyId invalid()
     {
         hknpBodyId id;
-        id.m_serialAndIndex = 0x7fffffff;
+        id.m_value = 0x7fffffff;
         return id;
     }
 };
@@ -98,7 +98,7 @@ struct hknpCollisionResult {
 
         __forceinline BodyInfo()
         {
-            m_bodyId.m_serialAndIndex = 0x7fffffff;
+            m_bodyId.m_value = 0x7fffffff;
             m_shapeMaterialId = 0xffff;
             m_shapeKey = 0xffffffff;
             m_shapeCollisionFilterInfo = 0;

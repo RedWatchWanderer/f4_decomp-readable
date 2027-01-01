@@ -136,21 +136,21 @@ struct OutputStream
     virtual void Unused20();
     virtual uint64_t Write(void* data, uint32_t size);  // 0x28
 
-    uint64_t m_uiOffset;  // 0x08
+    uint64_t m_uiAbsoluteCurrentPos;  // 0x08
 };
 
 // The argument: the stream pointer sits at 0x398.  src: reasoned name
 struct WriteArg
 {
     uint8_t m_auGap00[0x398];
-    OutputStream* m_pStream;  // 0x398
+    OutputStream* m_pkIstr;  // 0x398
 };
 
 // The writer: the bytes at 0x50 are appended to the stream.  src: reasoned name
 struct WrittenObject
 {
     uint8_t m_auGap00[0x50];
-    uint32_t m_uiField50;  // 0x50
+    uint32_t uiType;  // 0x50
 };
 
 // src: reasoned name — writes the object's 4-byte field to the argument's stream.
@@ -158,8 +158,8 @@ void BSEffectShaderPropertyColorController_LoadBinary(WrittenObject* self, Write
 {
     NiPoint3InterpController_LoadBinary(self, arg);
 
-    OutputStream* stream = arg->m_pStream;
-    stream->m_uiOffset += stream->Write(&self->m_uiField50, 4);
+    OutputStream* stream = arg->m_pkIstr;
+    stream->m_uiAbsoluteCurrentPos += stream->Write(&self->uiType, 4);
 }
 
 // @f4 0x1428c62a0  bsshader/BSEffectShaderPropertyColorController.cpp:57
@@ -190,19 +190,19 @@ struct Stream {
     virtual void Unknown04();
     virtual void Unknown05();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x3a0.  src: reasoned name
 struct File {
     char unknown000[0x3a0];
-    Stream* stream;
+    Stream* m_pkOstr;
 };
 
 // A record with a 4-byte field at +0x50.  src: reasoned name
 struct Record {
     char unknown000[0x50];
-    uint32_t value;
+    uint32_t uiType;
 
     void BSEffectShaderPropertyColorController_SaveBinary(File* file);
 };
@@ -213,8 +213,8 @@ void NiPoint3InterpController_SaveBinary(Record* record, File* file);
 void Record::BSEffectShaderPropertyColorController_SaveBinary(File* file)
 {
     NiPoint3InterpController_SaveBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 4);
+    Stream* s = file->m_pkOstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&uiType, 4);
 }
 
 // @f4 0x1428c6310  bsshader/BSEffectShaderPropertyColorController.cpp:90
@@ -309,10 +309,10 @@ public:
     BSEffectShaderPropertyColorController();
     virtual ~BSEffectShaderPropertyColorController();
 
-    uint32_t value;  // 50
+    uint32_t uiType;  // 50
 };
 
-BSEffectShaderPropertyColorController::BSEffectShaderPropertyColorController() : value(0)
+BSEffectShaderPropertyColorController::BSEffectShaderPropertyColorController() : uiType(0)
 {
 }
 }   // namespace ns_BSEffectShaderPropertyColorController_ctor
@@ -363,21 +363,21 @@ struct BSEffectShaderProperty
 
 struct NiUpdateData
 {
-    float time;
+    float fTime;
 };
 
 struct BSEffectShaderPropertyColorController
 {
     void* vtbl;
     uint8_t pad8[8];
-    uint16_t flags;             // +0x10
+    uint16_t m_uFlags;             // +0x10
     uint8_t pad12[0x1e];
-    float scaledTime;           // +0x30
+    float m_fScaledTime;           // +0x30
     uint8_t pad34[4];
-    BSEffectShaderProperty* target; // +0x38
+    BSEffectShaderProperty* m_pkTarget; // +0x38
     uint8_t pad40[8];
-    NiInterpolator* interp;     // +0x48
-    uint32_t variable;          // +0x50
+    NiInterpolator* m_spInterpolator;     // +0x48
+    uint32_t uiType;          // +0x50
 
     void Update(NiUpdateData& data);
 };
@@ -388,19 +388,19 @@ bool NiTimeController_DontDoUpdate(BSEffectShaderPropertyColorController* self, 
 
 void BSEffectShaderPropertyColorController::Update(NiUpdateData& UpdateData)
 {
-    if ((bool)((flags >> 5) & 1))
+    if ((bool)((m_uFlags >> 5) & 1))
     {
-        scaledTime = NiInterpController_INVALID_TIME;
+        m_fScaledTime = NiInterpController_INVALID_TIME;
     }
-    else if (NiTimeController_DontDoUpdate(this, UpdateData.time))
+    else if (NiTimeController_DontDoUpdate(this, UpdateData.fTime))
     {
-        if (!interp || !interp->vtbl->AlwaysUpdate(interp))
+        if (!m_spInterpolator || !m_spInterpolator->vtbl->AlwaysUpdate(m_spInterpolator))
             return;
     }
-    if (!interp)
+    if (!m_spInterpolator)
         return;
     NiColor col;
-    if (interp->vtbl->Update(interp, scaledTime, target, &col))
+    if (m_spInterpolator->vtbl->Update(m_spInterpolator, m_fScaledTime, m_pkTarget, &col))
     {
         if (!(col.r >= 0.0f))
             col.r = 0.0f;
@@ -408,10 +408,10 @@ void BSEffectShaderPropertyColorController::Update(NiUpdateData& UpdateData)
             col.g = 0.0f;
         if (!(col.b >= 0.0f))
             col.b = 0.0f;
-        uint32_t var = variable;
+        uint32_t var = uiType;
         if (var == 0)
         {
-            BSEffectShaderProperty* prop = target;
+            BSEffectShaderProperty* prop = m_pkTarget;
             prop->material->baseColorR = col.r;
             prop->material->baseColorG = col.g;
             prop->material->baseColorB = col.b;
@@ -419,7 +419,7 @@ void BSEffectShaderPropertyColorController::Update(NiUpdateData& UpdateData)
         else
         {
             uint32_t offset = BSEffectShaderPropertyColorController_uiOffsetTableA[var];
-            *(NiColor*)((uint8_t*)target + offset) = col;
+            *(NiColor*)((uint8_t*)m_pkTarget + offset) = col;
         }
     }
 }
@@ -473,17 +473,17 @@ extern const uint32_t BSEffectShaderPropertyColorController_uiOffsetTableA[];
 
 struct BSEffectShaderPropertyColorController {
     char unknown0[0x38];
-    const unsigned char* property;
+    const unsigned char* m_pkTarget;
     char unknown1[0x10];
-    uint32_t colorIndex;
+    uint32_t uiType;
 
     void GetTargetPoint3Value(NiPoint3& color) const;
 };
 
 void BSEffectShaderPropertyColorController::GetTargetPoint3Value(NiPoint3& kValue) const
 {
-    const uint32_t offset = BSEffectShaderPropertyColorController_uiOffsetTableA[colorIndex];
-    const NiPoint3& source = *reinterpret_cast<const NiPoint3*>(property + offset);
+    const uint32_t offset = BSEffectShaderPropertyColorController_uiOffsetTableA[uiType];
+    const NiPoint3& source = *reinterpret_cast<const NiPoint3*>(m_pkTarget + offset);
     kValue.x = source.x;
     kValue.y = source.y;
     kValue.z = source.z;

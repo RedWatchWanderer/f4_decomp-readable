@@ -18,8 +18,8 @@ struct Object
 {
 	void** pVtable;
 	char pad08[0xa8];
-	unsigned __int64 ub0;
-	unsigned __int64 ub8;
+	unsigned __int64 spEffectsTexture;
+	unsigned __int64 spVScanTexture;
 };
 extern void* ImageSpaceEffectVatsTarget_vftable[];
 void ImageSpaceEffect_ctor(Object* apThis);
@@ -28,8 +28,8 @@ Object* ImageSpaceEffectVatsTarget_ctor(Object* apThis)
 {
 	ImageSpaceEffect_ctor(apThis);
 	apThis->pVtable = ImageSpaceEffectVatsTarget_vftable;
-	apThis->ub0 = 0;
-	apThis->ub8 = 0;
+	apThis->spEffectsTexture = 0;
+	apThis->spVScanTexture = 0;
 	return apThis;
 }
 
@@ -40,43 +40,43 @@ struct NiRefObject
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    volatile long refCount; // 0x08
+    volatile long m_uiRefCount; // 0x08
 };
 
 
 // src: Gamebryo (NiTArray)
-struct ObjectArray
+struct NiTPrimitiveArray_ImageSpaceEffectParam_ptr
 {
     void SetAt(uint16_t index, ImageSpaceEffectParam* element)
     {
-        if (index >= highWater)
+        if (index >= m_usSize)
         {
-            highWater = index + 1;
+            m_usSize = index + 1;
             if (element)
             {
-                ++count;
+                ++m_usESize;
             }
         }
         else if (element)
         {
-            if (!items[index])
+            if (!m_pBase[index])
             {
-                ++count;
+                ++m_usESize;
             }
         }
-        else if (items[index])
+        else if (m_pBase[index])
         {
-            --count;
+            --m_usESize;
         }
-        items[index] = element;
+        m_pBase[index] = element;
     }
 
     void*             vtable;    // 0x00
-    ImageSpaceEffectParam** items;     // 0x08
-    uint16_t          capacity;  // 0x10
-    uint16_t          highWater; // 0x12
-    uint16_t          count;     // 0x14
-    uint16_t          growBy;    // 0x16
+    ImageSpaceEffectParam** m_pBase;     // 0x08
+    uint16_t          m_usMaxSize;  // 0x10
+    uint16_t          m_usSize; // 0x12
+    uint16_t          m_usESize;     // 0x14
+    uint16_t          m_usGrowBy;    // 0x16
 };
 
 // src: RTTI
@@ -90,17 +90,17 @@ struct ImageSpaceEffectVatsTarget
     void ImageSpaceEffectVatsTarget_dtor();
 
     uint8_t               unk08[0x20];
-    ObjectArray effects;  // 0x28
+    NiTPrimitiveArray_ImageSpaceEffectParam_ptr pEffectParamList;  // 0x28
     uint8_t               unk40[0x70];
-    NiRefObject*          texture0; // 0xB0
-    NiRefObject*          texture1; // 0xB8
+    NiRefObject*          spEffectsTexture; // 0xB0
+    NiRefObject*          spVScanTexture; // 0xB8
 };
 
 inline void Release(NiRefObject* object)
 {
     if (object)
     {
-        long count = _InterlockedDecrement(&object->refCount);
+        long count = _InterlockedDecrement(&object->m_uiRefCount);
         if (count == 0)
         {
             object->DeleteThis();
@@ -113,13 +113,13 @@ inline void Release(NiRefObject* object)
 void ImageSpaceEffectVatsTarget::ImageSpaceEffectVatsTarget_dtor()
 {
     this->ImageSpaceEffectVatsTarget::ImageSpaceEffectVatsTarget();
-    if (effects.items[0])
+    if (pEffectParamList.m_pBase[0])
     {
-        delete effects.items[0];
-        effects.SetAt(0, NULL);
+        delete pEffectParamList.m_pBase[0];
+        pEffectParamList.SetAt(0, NULL);
     }
-    Release(texture1);
-    Release(texture0);
+    Release(spVScanTexture);
+    Release(spEffectsTexture);
     ImageSpaceEffect_dtor();
 }
 }   // namespace ns_ImageSpaceEffectVatsTarget_dtor
@@ -132,8 +132,8 @@ struct ModeEntry {
     char pad[24];
 };
 
-struct Vec3f {
-    float x, y, z;
+struct NiColor {
+    float r, g, b;
 };
 
 struct RenderTarget;
@@ -149,8 +149,8 @@ extern float BSGraphics_gRenderTargetManager_fDynamicHeightRatio;
 extern float ImageSpaceEffectVatsTarget_fVScanState;
 extern float ImageSpaceEffectVatsTarget_fBrightness;
 extern float fVatsEffectScanlineFrequency_uValue_str;
-extern Vec3f ImageSpaceEffectVatsTarget_VatsEffectColor_Linearized;
-extern Vec3f ImageSpaceEffectVatsTarget_OverrideColor_Linearized;
+extern NiColor ImageSpaceEffectVatsTarget_VatsEffectColor_Linearized;
+extern NiColor ImageSpaceEffectVatsTarget_OverrideColor_Linearized;
 extern float ImageSpaceEffectVatsTarget_fBurstAmount;
 extern bool ImageSpaceEffectVatsTarget_UseOverrideColor;
 
@@ -162,25 +162,25 @@ struct ImageSpaceEffectVatsTarget {
     char pad0[0x30];
     void** pEffectParamList_m_pBase;
     char pad1[0x10];
-    ViewHolder* holder;
+    ViewHolder* pTextures_m_pBase;
 
     bool ImageSpaceEffectVatsTarget_UpdateParams();
 };
 
 bool ImageSpaceEffectVatsTarget::ImageSpaceEffectVatsTarget_UpdateParams() {
-    ImageSpaceTexture_SetFilterMode(holder->source, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
+    ImageSpaceTexture_SetFilterMode(pTextures_m_pBase->source, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
     void* stage = *pEffectParamList_m_pBase;
-    int uidest = ImageSpaceTexture_GetRenderTarget(holder->mode);
+    int uidest = ImageSpaceTexture_GetRenderTarget(pTextures_m_pBase->mode);
     float one = 1.0f;
     uint32_t h = (uint32_t)((float)BSGraphics_gRenderTargetManager[uidest].height * BSGraphics_gRenderTargetManager_fDynamicHeightRatio);
     uint32_t w = (uint32_t)((float)BSGraphics_gRenderTargetManager[uidest].width * BSGraphics_gRenderTargetManager_fDynamicWidthRatio);
     float ftexelSizeY = one / (float)h;
     float ftexelSizeX = one / (float)w;
     ImageSpaceShaderParam_SetPixelConstant_2(stage, 0, ftexelSizeX, ftexelSizeY, 0.0f, 0.0f);
-    const Vec3f* rcolor = ImageSpaceEffectVatsTarget_UseOverrideColor ? &ImageSpaceEffectVatsTarget_OverrideColor_Linearized : &ImageSpaceEffectVatsTarget_VatsEffectColor_Linearized;
+    const NiColor* rcolor = ImageSpaceEffectVatsTarget_UseOverrideColor ? &ImageSpaceEffectVatsTarget_OverrideColor_Linearized : &ImageSpaceEffectVatsTarget_VatsEffectColor_Linearized;
     void* stage2 = *pEffectParamList_m_pBase;
     ImageSpaceShaderParam_SetPixelConstant_2(stage2, 1, ImageSpaceEffectVatsTarget_fBurstAmount, ImageSpaceEffectVatsTarget_fVScanState, ImageSpaceEffectVatsTarget_fBrightness, fVatsEffectScanlineFrequency_uValue_str);
-    ImageSpaceShaderParam_SetPixelConstant_2(stage2, 2, rcolor->x, rcolor->y, rcolor->z, one);
+    ImageSpaceShaderParam_SetPixelConstant_2(stage2, 2, rcolor->r, rcolor->g, rcolor->b, one);
     return true;
 }
 }   // namespace ns_ImageSpaceEffectVatsTarget_UpdateParams

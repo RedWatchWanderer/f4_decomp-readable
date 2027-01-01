@@ -428,7 +428,7 @@ public:
     ~BSTValueEventSource();
     int ProcessEvent(const BSTValueRequestEvent<T>& event, void* source);
 
-    BSTValueEventSlot<T> value;
+    BSTValueEventSlot<T> OptionalValue;
 };
 
 // Unregisters from the request source and resets the source; the stored value is destroyed afterwards.
@@ -557,16 +557,16 @@ public:
     // BSTValueEventSource<DirectionalHitIndicatorResultEvent>::BroadcastEvent  // src: modding community (Buffout 4 PDB)
     void BroadcastEvent();
 
-    BSTOptional<ValueType> optionalValue;
-    BSSpinLock dataLock;
+    BSTOptional<ValueType> OptionalValue;
+    BSSpinLock DataLock;
 };
 
 // Drops the held value and announces that there is none.  src: modding community (Buffout 4 PDB)
 template <>
 void BSTValueEventSource<DirectionalHitIndicatorResultEvent>::ClearValue()
 {
-    BSAutoLock locker(dataLock);
-    optionalValue.Reset();
+    BSAutoLock locker(DataLock);
+    OptionalValue.Reset();
     BroadcastEvent();
 }
 }   // namespace ns_BSTValueEventSource_DirectionalHitIndicatorResultEvent_ClearValue
@@ -597,19 +597,19 @@ typedef BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator> HUDDirec
 template <class T>
 class BSTOptional {
 public:
-    BSTOptional() : bHasValue(false) {}
-    BSTOptional(const T& arValue) : bHasValue(false) {
-        new (kStorage) T(arValue);
-        bHasValue = true;
+    BSTOptional() : hasValue(false) {}
+    BSTOptional(const T& arValue) : hasValue(false) {
+        new (AlignedBuffer) T(arValue);
+        hasValue = true;
     }
     ~BSTOptional() {
-        if (bHasValue)
-            reinterpret_cast<T*>(kStorage)->~T();
+        if (hasValue)
+            reinterpret_cast<T*>(AlignedBuffer)->~T();
     }
-    bool HasValue() const { return bHasValue; }
-    const T& Value() const { return *reinterpret_cast<const T*>(kStorage); }
-    __declspec(align(8)) char kStorage[sizeof(T)];   // 00
-    bool bHasValue;                                  // 18
+    bool HasValue() const { return hasValue; }
+    const T& Value() const { return *reinterpret_cast<const T*>(AlignedBuffer); }
+    __declspec(align(8)) char AlignedBuffer[sizeof(T)];   // 00
+    bool hasValue;                                  // 18
 };
 
 struct DirectionalHitIndicatorResultEvent {

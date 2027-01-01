@@ -128,12 +128,12 @@ public:
             m_collisionFilterInfo = 0;
             m_materialId = 0xffff;
             m_userData = 0;
-            m_filter = 0;
+            m_collisionFilter = 0;
             m_bodies = 0;
         }
 
         hkAabb16 m_aabb;
-        const hknpCollisionFilter* m_filter;
+        const hknpCollisionFilter* m_collisionFilter;
         hkUint16 m_materialId;
         hkUint32 m_collisionFilterInfo;
         hkUint64 m_userData;
@@ -171,7 +171,7 @@ public:
 
     __forceinline bool isBodyPendingAdd(hknpBodyId bodyId) const
     {
-        const int changeIndex = m_bodyIdToScheduledBodyChange[bodyId.value()];
+        const int changeIndex = m_scheduledBodyChangeIndices[bodyId.value()];
         if (changeIndex != 0x7fffffff)
         {
             return m_scheduledBodyChanges[changeIndex].m_pendingAddIndex != 0x7fffffff;
@@ -181,7 +181,7 @@ public:
 
     __forceinline void setScheduledBodyFlags(hknpBodyId bodyId, ScheduledBodyFlags flags)
     {
-        int& changeIndex = m_bodyIdToScheduledBodyChange[bodyId.value()];
+        int& changeIndex = m_scheduledBodyChangeIndices[bodyId.value()];
         ScheduledBodyChange* change;
         if (changeIndex != 0x7fffffff)
         {
@@ -198,13 +198,13 @@ public:
     }
 
     hknpWorld* m_world;
-    hknpMotionManager* m_unk08;
+    hknpMotionManager* m_motionManager;
     hkArray<hknpBody> m_bodies;                           // 0x10
     char m_pad20[0x8];
     hkArray<hkAabb16> m_previousAabbs;                    // 0x28
     char m_pad38[0x50];
     hkArray<ScheduledBodyChange> m_scheduledBodyChanges;  // 0x88
-    hkArray<int> m_bodyIdToScheduledBodyChange;           // 0x98
+    hkArray<int> m_scheduledBodyChangeIndices;           // 0x98
     char m_pada8[0x20];
 };
 
@@ -299,9 +299,9 @@ public:
     char m_pad1f0[0x4a0 - 0x1f0];
     hknpDeactivationManager* m_deactivationManager;         // 0x4a0
     char m_pad4a8[0x518 - 0x4a8];
-    hkSignal3<hknpWorld*, hknpBodyId, bool> m_bodySwitchStaticDynamicSignal;   // 0x518 (m_signals) src: reasoned name
+    hkSignal3<hknpWorld*, hknpBodyId, bool> m_signals_m_bodySwitchStaticDynamic;   // 0x518 (m_signals) src: reasoned name
     char m_pad520[0x538 - 0x520];
-    hkSignal2<hknpWorld*, hknpBodyId> m_bodyChangedSignal;                     // 0x538 (m_signals) src: reasoned name
+    hkSignal2<hknpWorld*, hknpBodyId> m_signals_m_bodyChanged;                     // 0x538 (m_signals) src: reasoned name
     char m_pad540[0x690 - 0x540];
     hknpThreadSafetyCheck m_threadSafetyCheck;              // 0x690
 };
@@ -375,10 +375,10 @@ void hknpWorld::setBodyMotion(hknpBodyId bodyId, hknpMotionId motionId, RebuildC
                 }
             }
         }
-        m_bodySwitchStaticDynamicSignal.fire(this, bodyId, false);
+        m_signals_m_bodySwitchStaticDynamic.fire(this, bodyId, false);
         // Q14: the changed signal fires at the end of each branch (the compiler merges the three calls into one tail);
         // this order of the merged tail decides the r12/rbx/r13 restore order
-        m_bodyChangedSignal.fire(this, bodyId);
+        m_signals_m_bodyChanged.fire(this, bodyId);
     }
     else if (motionId.value() == hknpMotionId::STATIC)
     {
@@ -428,8 +428,8 @@ void hknpWorld::setBodyMotion(hknpBodyId bodyId, hknpMotionId motionId, RebuildC
                 }
             }
         }
-        m_bodySwitchStaticDynamicSignal.fire(this, bodyId, true);
-        m_bodyChangedSignal.fire(this, bodyId);
+        m_signals_m_bodySwitchStaticDynamic.fire(this, bodyId, true);
+        m_signals_m_bodyChanged.fire(this, bodyId);
     }
     else
     {
@@ -450,7 +450,7 @@ void hknpWorld::setBodyMotion(hknpBodyId bodyId, hknpMotionId motionId, RebuildC
             registerBodyAtActiveList(bodyId, motionId);
             rebuildBodyCollisionCaches(bodyId);
         }
-        m_bodyChangedSignal.fire(this, bodyId);
+        m_signals_m_bodyChanged.fire(this, bodyId);
     }
 }
 

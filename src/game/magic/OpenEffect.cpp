@@ -115,7 +115,7 @@ public:
 // src: RTTI (.?AVOpenEffect@@, an ActiveEffect); fields from this function
 struct OpenEffectView {
     uint8_t unk00[0x58];
-    OpenEffectTarget* target;   // 58
+    OpenEffectTarget* pTarget;   // 58
 };
 
 void* TESObjectREFR_GetLock(OpenEffectReference* reference);       // the reference's lock data
@@ -128,8 +128,8 @@ void TESObjectREFR_UnLock(OpenEffectReference* reference);        // unlocks the
 // is locked and the effect's magnitude ranks at least as high as the lock.
 void OpenEffect_Start(OpenEffectView* effect)
 {
-    OpenEffectReference* ptarget = effect->target->GetTargetStatsObject();
-    if (ptarget && !effect->target->MagicTargetIsActor()) {
+    OpenEffectReference* ptarget = effect->pTarget->GetTargetStatsObject();
+    if (ptarget && !effect->pTarget->MagicTargetIsActor()) {
         void* plock = TESObjectREFR_GetLock(ptarget);
         int32_t espellLevel = REFR_LOCK_NumericValueToEnum(static_cast<int32_t>(ActiveEffect_GetMagnitude(effect)));
         int32_t elockLevel = REFR_LOCK_NumericValueToEnum(TESObjectREFR_GetLockLevel(ptarget));
@@ -151,9 +151,9 @@ struct MagicTarget
     virtual bool MagicTargetIsActor();       // vtable +0x18
 };
 
-struct Owner
+struct ActiveEffectFactory_CheckTargetArgs
 {
-    MagicTarget* service;   // 0x00
+    MagicTarget* pTarget;   // 0x00
 };
 
 // The input query behind the two button codes.  src: reasoned name
@@ -161,11 +161,11 @@ extern "C" bool TESObjectREFR_IsReferenceFormType(int code);
 
 // Whether the owner's service is present and active, is not blocked, and one
 // of the two input buttons is held.  src: reasoned name
-extern "C" bool CheckOpenEffectTarget(Owner* arArgs)
+extern "C" bool CheckOpenEffectTarget(ActiveEffectFactory_CheckTargetArgs* arArgs)
 {
-    return arArgs->service
-        && arArgs->service->GetTargetStatsObject()
-        && !arArgs->service->MagicTargetIsActor()
+    return arArgs->pTarget
+        && arArgs->pTarget->GetTargetStatsObject()
+        && !arArgs->pTarget->MagicTargetIsActor()
         && (TESObjectREFR_IsReferenceFormType(DOOR_ID) || TESObjectREFR_IsReferenceFormType(CONT_ID));
 }
 }   // namespace ns_CheckOpenEffectTarget
@@ -305,7 +305,7 @@ namespace ns_OpenEffect_lambda_7e0e31dc_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -317,11 +317,11 @@ bool OpenEffect_lambda_7e0e31dc_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

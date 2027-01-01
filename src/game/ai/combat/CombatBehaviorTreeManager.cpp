@@ -69,18 +69,18 @@ bool CombatBehaviorTreeManager_lambda_4b841932_operator_call(void* context, Mana
 // @f4 0x1410c9f80  game/ai/combat/CombatBehaviorTreeManager.cpp:18
 namespace ns_CombatBehaviorTreeManager_RegisterBehaviorTree {
 struct BSFixedString {
-    const char* data;
+    const char* pData;
 };
 
 struct CombatBehaviorTree {
     void* vtbl;
-    BSFixedString name;
+    BSFixedString Name;
 };
 
-struct CombatBehaviorTreeMapEntry {
-    BSFixedString key;
-    CombatBehaviorTree* value;
-    CombatBehaviorTreeMapEntry* next;
+struct BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr {
+    BSFixedString Key;
+    CombatBehaviorTree* Value;
+    BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* pNext;
 };
 
 struct CombatBehaviorTreeMap {
@@ -88,9 +88,9 @@ struct CombatBehaviorTreeMap {
     uint32_t size;
     uint32_t freeCount;
     uint32_t freeOffset;
-    CombatBehaviorTreeMapEntry* sentinel;
+    BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* sentinel;
     void* allocator;
-    CombatBehaviorTreeMapEntry* entries;
+    BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* entries;
 };
 
 struct CombatBehaviorTreeManager {
@@ -102,7 +102,7 @@ struct CombatBehaviorTreeManager {
 
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, const char* data, uint32_t seed);
 extern "C" bool BSTScatterTableKernel_SetAt_CombatBehaviorTreeManager(CombatBehaviorTreeMap* map,
-                              CombatBehaviorTreeMapEntry* entries,
+                              BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* entries,
                               uint32_t hash,
                               const BSFixedString* key,
                               CombatBehaviorTree* const* value,
@@ -111,26 +111,26 @@ extern "C" void BSTScatterTableBase_Rehash_CombatBehaviorTreeManager(CombatBehav
 
 inline uint32_t ComputeHash(const BSFixedString& key) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, key.data, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key.pData, 0);
     return hash;
 }
 
 // src: reasoned
 void CombatBehaviorTreeManager::RegisterTree(CombatBehaviorTree* apTree) {
-    BSFixedString* key = &apTree->name;
+    BSFixedString* key = &apTree->Name;
     CombatBehaviorTreeMap* map = &trees;
 
     bool found = false;
     uint32_t hash = ComputeHash(*key);
-    CombatBehaviorTreeMapEntry* entry =
+    BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* entry =
         map->entries ? &map->entries[hash & (map->size - 1)] : nullptr;
-    if (entry && entry->next) {
+    if (entry && entry->pNext) {
         do {
-            if (entry->key.data == key->data) {
+            if (entry->Key.pData == key->pData) {
                 found = true;
                 break;
             }
-            entry = entry->next;
+            entry = entry->pNext;
         } while (entry && entry != map->sentinel);
     }
 
@@ -148,28 +148,28 @@ void CombatBehaviorTreeManager::RegisterTree(CombatBehaviorTree* apTree) {
 namespace ns_CombatBehaviorTreeManager_FindTree {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct Entry { uint64_t key; void* value; Entry* next; };
+struct BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr { uint64_t Key; void* Value; BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* pNext; };
 
-struct Table {
+struct BSTDefaultScatterTable_BSFixedString_CombatBehaviorTree_ptr {
     uint8_t pad0[0x4];
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad8[0x8];
-    Entry* sentinel;
+    BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* pTerminator;
     uint8_t pad18[0x8];
-    Entry* entries;
+    BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* pTable;
 
-    __forceinline Entry* find(const uint64_t& key)
+    __forceinline BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* find(const uint64_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-        Entry* result = 0;
-        if (entries) {
-            Entry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* result = 0;
+        if (pTable) {
+            BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    if (e->Key == key) { result = e; break; }
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -178,16 +178,16 @@ struct Table {
 
 struct Owner {
     uint8_t pad0[0x8];
-    Table table;
+    BSTDefaultScatterTable_BSFixedString_CombatBehaviorTree_ptr table;
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
 void* ScatterTableFindValue(Owner* table, const uint64_t& arTreeName)
 {
     void* value = 0;
-    Entry* e = table->table.find(arTreeName);
+    BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* e = table->table.find(arTreeName);
     if (e)
-        value = e->value;
+        value = e->Value;
     return value;
 }
 }   // namespace ns_CombatBehaviorTreeManager_FindTree
@@ -196,11 +196,11 @@ void* ScatterTableFindValue(Owner* table, const uint64_t& arTreeName)
 namespace ns_CombatBehaviorTreeManager_FindRoot {
 
 
-struct CombatBehaviorTreeEntry
+struct BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr
 {
-    BSFixedString kKey;                        // 0x00
-    CombatBehaviorTree* pValue;                // 0x08
-    CombatBehaviorTreeEntry* pNext;  // 0x10
+    BSFixedString Key;                        // 0x00
+    CombatBehaviorTree* Value;                // 0x08
+    BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* pNext;  // 0x10
 };
 
 struct CombatBehaviorTreeIterator
@@ -224,8 +224,8 @@ struct CombatBehaviorTreeIterator
         return pEntry != arRHS.pEntry;
     }
 
-    CombatBehaviorTreeEntry* pEntry;
-    CombatBehaviorTreeEntry* pEnd;
+    BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* pEntry;
+    BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* pEnd;
 };
 
 struct CombatBehaviorTreeMap
@@ -233,10 +233,10 @@ struct CombatBehaviorTreeMap
     CombatBehaviorTreeIterator begin() const
     {
         CombatBehaviorTreeIterator it = { 0, 0 };
-        if (pEntries)
+        if (BehaviorTreeMap_pTable)
         {
-            it.pEnd = pEntries + uiSize;
-            it.pEntry = pEntries;
+            it.pEnd = BehaviorTreeMap_pTable + uiSize;
+            it.pEntry = BehaviorTreeMap_pTable;
             while (it.AtFreeSlot())
                 ++it.pEntry;
         }
@@ -245,7 +245,7 @@ struct CombatBehaviorTreeMap
 
     CombatBehaviorTreeIterator end() const
     {
-        CombatBehaviorTreeEntry* pLast = pEntries ? pEntries + uiSize : 0;
+        BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* pLast = BehaviorTreeMap_pTable ? BehaviorTreeMap_pTable + uiSize : 0;
         CombatBehaviorTreeIterator it = { pLast, pLast };
         return it;
     }
@@ -253,17 +253,17 @@ struct CombatBehaviorTreeMap
     void GetAt(const CombatBehaviorTreeIterator& arIter, CombatBehaviorTree*& arpValue) const
     {
         if (arIter.pEntry)
-            arpValue = arIter.pEntry->pValue;
+            arpValue = arIter.pEntry->Value;
     }
 
     void* pVtable;                                // 0x00
     uint32_t uiPad08;                             // 0x08
     uint32_t uiSize;                              // 0x0c
-    uint32_t uiFreeCount;                         // 0x10
-    uint32_t uiFreeOffset;                        // 0x14
-    CombatBehaviorTreeEntry* pSentinel; // 0x18
+    uint32_t BehaviorTreeMap_uiFree;                         // 0x10
+    uint32_t BehaviorTreeMap_uiLastFree;                        // 0x14
+    BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* BehaviorTreeMap_pTerminator; // 0x18
     uint64_t unk20;                               // 0x20
-    CombatBehaviorTreeEntry* pEntries;  // 0x28
+    BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* BehaviorTreeMap_pTable;  // 0x28
 };
 
 class CombatBehaviorTreeManager : public BSTSingletonImplicit<CombatBehaviorTreeManager>
@@ -1032,10 +1032,10 @@ public:
     }
     static void operator delete(void* block);
 
-    const char* name;              // 08 (BSFixedString)
-    CombatBehaviorTreeNode* parent; // 10
-    void* children;                 // 18
-    uint32_t childCount;            // 20
+    const char* Name;              // 08 (BSFixedString)
+    CombatBehaviorTreeNode* pParent; // 10
+    void* pChildArray;                 // 18
+    uint32_t uiChildCount;            // 20
 };
 
 // src: RTTI
@@ -1086,15 +1086,15 @@ void CombatBehaviorStack::Deallocate()
 // @f4 0x1410ca850  bscore/BSTScatterTable.h:342
 // Chained hash node: key, mapped value and the link to the next node in the bucket.
 struct HashChainNode {
-    uint64_t key;
-    uint64_t value;
-    HashChainNode* next;
+    uint64_t Key;
+    uint64_t Value;
+    HashChainNode* pNext;
 };
 
 // Map header: bucket count (a power of two) and the chain terminator.
 struct HashChainMap {
     uint32_t reserved0;
-    uint32_t bucketCount;
+    uint32_t uiSize;
     uint64_t reserved8;
     HashChainNode* end;
 };
@@ -1103,22 +1103,22 @@ bool BSTScatterTableKernel_GetAt_CombatBehaviorTreeManager(HashChainMap* self, H
 {
     HashChainNode* found = nullptr;
     if (buckets != nullptr) {
-        HashChainNode* node = &buckets[(self->bucketCount - 1) & hash];
-        if (node != nullptr && node->next != nullptr) {
+        HashChainNode* node = &buckets[(self->uiSize - 1) & hash];
+        if (node != nullptr && node->pNext != nullptr) {
             uint64_t key = *keyPtr;
             do {
-                if (node->key == key) {
+                if (node->Key == key) {
                     found = node;
                     break;
                 }
-                node = node->next;
+                node = node->pNext;
             } while (node != nullptr && node != self->end);
         }
     }
 
     bool ok = found != nullptr;
     if (ok) {
-        *valuePtr = found->value;
+        *valuePtr = found->Value;
     }
     return ok;
 }
@@ -1131,19 +1131,19 @@ class BSFixedString
 public:
 	BSFixedString(const BSFixedString& a_other) throw();
 
-	const char* m_data;
+	const char* pData;
 };
 
 // One slot of a scatter table keyed by an engine string: key, value, next in chain (the sentinel ends a chain,
 // null marks a free slot).
-struct ScatterEntry
+struct BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr
 {
-	BSFixedString m_key;           // 00
-	void* m_value;                 // 08
-	ScatterEntry* m_next;     // 10
+	BSFixedString Key;           // 00
+	void* Value;                 // 08
+	BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* pNext;     // 10
 
-	ScatterEntry(const BSFixedString& a_key, void* const& a_value, ScatterEntry* a_next) :
-		m_key(a_key), m_value(a_value), m_next(a_next)
+	BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr(const BSFixedString& a_key, void* const& a_value, BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* a_next) :
+		Key(a_key), Value(a_value), pNext(a_next)
 	{
 	}
 };
@@ -1152,7 +1152,7 @@ struct ScatterEntry
 void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
 
 // Builds an entry in place (null-tested) from its next link, key and value.
-void BSTScatterTableKernel_ConstructEntry_CombatBehaviorTreeManager(ScatterEntry* a_entry, ScatterEntry* a_next, const BSFixedString& a_key, void* const& a_value);
+void BSTScatterTableKernel_ConstructEntry_CombatBehaviorTreeManager(BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* a_entry, BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* a_next, const BSFixedString& a_key, void* const& a_value);
 
 struct ScatterTable
 {
@@ -1160,56 +1160,56 @@ struct ScatterTable
 	uint32_t m_size;               // 04
 	uint32_t m_free;               // 08
 	uint32_t m_lastFree;           // 0C
-	ScatterEntry* m_eolPtr;   // 10
+	BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* m_eolPtr;   // 10
 
-	ScatterEntry* BSTScatterTableKernel_GetNewEntry_CombatBehaviorTreeManager(ScatterEntry* a_entries);
+	BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* BSTScatterTableKernel_GetNewEntry_CombatBehaviorTreeManager(BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* a_entries);
 
 	// The entry holding the key in the chain that starts at a_start, or null.
-	ScatterEntry* Find(ScatterEntry* a_start, const BSFixedString& a_key) const
+	BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* Find(BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* a_start, const BSFixedString& a_key) const
 	{
-		ScatterEntry* iter = a_start;
+		BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* iter = a_start;
 		do {
-			if (iter->m_key.m_data == a_key.m_data) {
+			if (iter->Key.pData == a_key.pData) {
 				return iter;
 			}
-			iter = iter->m_next;
+			iter = iter->pNext;
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_CombatBehaviorTreeManager(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_CombatBehaviorTreeManager(BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_CombatBehaviorTreeManager(ScatterEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
+bool ScatterTable::BSTScatterTableKernel_SetAt_CombatBehaviorTreeManager(BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
 	if (a_entries) {
-		ScatterEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
-		if (!entry->m_next) {
-			new (entry) ScatterEntry(aKey, aValue, m_eolPtr);
+		BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* entry = &a_entries[auiHashValue & (m_size - 1)];
+		if (!entry->pNext) {
+			new (entry) BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr(aKey, aValue, m_eolPtr);
 			--m_free;
 			inserted = true;
 		} else {
-			ScatterEntry* found = Find(entry, aKey);
+			BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* found = Find(entry, aKey);
 			if (found) {
-				found->m_value = aValue;
+				found->Value = aValue;
 				inserted = true;
 			} else {
-				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatBehaviorTreeManager(a_entries);
+				BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatBehaviorTreeManager(a_entries);
 				if (freeEntry) {
 					unsigned int hash;
-					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
-					ScatterEntry* home = &a_entries[hash & (m_size - 1)];
+					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->Key.pData, 0);
+					BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_CombatBehaviorTreeManager(freeEntry, entry->m_next, aKey, aValue);
-						entry->m_next = freeEntry;
+						BSTScatterTableKernel_ConstructEntry_CombatBehaviorTreeManager(freeEntry, entry->pNext, aKey, aValue);
+						entry->pNext = freeEntry;
 					} else {
-						ScatterEntry* prev = home;
-						while (prev->m_next != entry) {
-							prev = prev->m_next;
+						BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* prev = home;
+						while (prev->pNext != entry) {
+							prev = prev->pNext;
 						}
-						memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-						prev->m_next = freeEntry;
+						memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr), entry, sizeof(BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr));
+						prev->pNext = freeEntry;
 						BSTScatterTableKernel_ConstructEntry_CombatBehaviorTreeManager(entry, m_eolPtr, aKey, aValue);
 					}
 					inserted = true;
@@ -1259,7 +1259,7 @@ void BSFixedString_ctor_2(void* dst, const void* src);
 struct PairItem {
     const char* name;
     uint64_t val;
-    uint64_t unk10;
+    uint64_t pNext;
 
     PairItem* BSTScatterTableEntry_ctor_CombatBehaviorTreeManager(uint64_t apNext, const void* aKey, const uint64_t& aValue);
 };
@@ -1267,7 +1267,7 @@ struct PairItem {
 PairItem* PairItem::BSTScatterTableEntry_ctor_CombatBehaviorTreeManager(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
     BSFixedString_ctor_2(&name, aKey);
     val = aValue;
-    unk10 = apNext;
+    pNext = apNext;
     return this;
 }
 
@@ -1305,8 +1305,8 @@ extern "C" void BSTArrayHeapAllocator_ctor(void* storage);
 extern "C" void BSTArrayBase_ctor(void* count);
 
 // A four-byte value passed by value to the constructor.
-struct TagValue {
-    uint32_t value;
+struct CombatFlagsT_int {
+    uint32_t Flags;
 };
 
 // An owning array: heap storage, the element count, and a tag supplied at construction.
@@ -1317,11 +1317,11 @@ struct CombatBehaviorParallel {
     uint32_t Flags;                    // 0x18
 };
 
-extern "C" CombatBehaviorParallel* CombatBehaviorParallel_ctor(CombatBehaviorParallel* self, TagValue aFlags)
+extern "C" CombatBehaviorParallel* CombatBehaviorParallel_ctor(CombatBehaviorParallel* self, CombatFlagsT_int aFlags)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
-    self->Flags = aFlags.value;
+    self->Flags = aFlags.Flags;
     return self;
 }
 }   // namespace ns_CombatBehaviorParallel_ctor
@@ -1430,9 +1430,9 @@ void* CombatBehaviorParallel_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x1410cae10  game/ai/combat/CombatBehaviorTreeNode.inl:48
 struct BehaviorStack
 {
-    char* data;                 // 0x000
+    char* Stack_pBuffer;                 // 0x000
     char pad008[0x120 - 0x8];
-    uint32_t frame;             // 0x120
+    uint32_t uiStackPosition;             // 0x120
 };
 
 void CombatBehaviorParallel_Abort(void* behavior);
@@ -1440,7 +1440,7 @@ void CombatBehaviorParallel_Abort(void* behavior);
 // CombatBehaviorTreeNodeObjectBase<CombatBehaviorParallel> slot 5: runs CombatBehaviorParallel_Abort on the current frame's behavior.
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Abort(void* node, BehaviorStack* stack)
 {
-    CombatBehaviorParallel_Abort(stack->data + stack->frame);
+    CombatBehaviorParallel_Abort(stack->Stack_pBuffer + stack->uiStackPosition);
 }
 
 // @f4 0x1410cae20  bscore/BSTScatterTable.h:1665
@@ -1487,27 +1487,27 @@ extern "C" void BSTArrayBase_ctor(void* self);
 extern "C" void CombatBehaviorParallel_Enter(void* self);
 
 struct Cls {
-    void* data;
+    void* Stack_pBuffer;
     uint8_t unk08[0x4];
-    uint32_t count;
+    uint32_t Stack_uiSize;
     uint8_t unk10[0x110];
-    uint32_t offset120;
+    uint32_t uiStackPosition;
 };
 
 extern "C" void CombatBehaviorTreeNodeObject_CombatBehaviorParallel_Enter(Cls* self, Cls* apThread)
 {
-    uint32_t oldCount = apThread->count;
+    uint32_t oldCount = apThread->Stack_uiSize;
     uint32_t newCount = oldCount + 0x20;
     CombatBehaviorStack_CheckBuffer(apThread, newCount);
-    uint32_t prev = apThread->count;
-    apThread->count = newCount;
-    uint8_t* p = static_cast<uint8_t*>(apThread->data) + prev;
+    uint32_t prev = apThread->Stack_uiSize;
+    apThread->Stack_uiSize = newCount;
+    uint8_t* p = static_cast<uint8_t*>(apThread->Stack_pBuffer) + prev;
     if (p != nullptr) {
         BSTArrayHeapAllocator_ctor(p);
         BSTArrayBase_ctor(p + 0x10);
         *reinterpret_cast<uint32_t*>(p + 0x18) = 0;
     }
-    uint8_t* q = static_cast<uint8_t*>(apThread->data) + apThread->offset120;
+    uint8_t* q = static_cast<uint8_t*>(apThread->Stack_pBuffer) + apThread->uiStackPosition;
     CombatBehaviorParallel_Enter(q);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorParallel_Enter
@@ -1532,9 +1532,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Exit(void* param_se
 // @f4 0x1410cb120  bscore/BSTScatterTable.h:301
 struct HashTable {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t unk08;
-    TableEntry* sentinel;
+    TableEntry* pTerminator;
 
     TableEntry* BSTScatterTableKernel_GetAt_CombatBehaviorTreeManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
@@ -1542,7 +1542,7 @@ struct HashTable {
 TableEntry* HashTable::BSTScatterTableKernel_GetAt_CombatBehaviorTreeManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
     TableEntry* res = 0;
     if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+        TableEntry* entry = &table[hash & (uiSize - 1)];
         if (entry && entry->next) {
             uint64_t k = key;
             do {
@@ -1551,7 +1551,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_CombatBehaviorTreeManager_2(T
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != sentinel);
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -1561,24 +1561,24 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_CombatBehaviorTreeManager_2(T
 namespace ns_BSTScatterTableBase_GetAtImpl_CombatBehaviorTreeManager {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-struct HashMap
+struct BSTScatterTableBase
 {
     uint32_t unk00;
-    uint32_t capacity;
-    uint32_t unk08;
-    uint32_t unk0C;
-    HashEntry* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    HashEntry* pTerminator;
     uint64_t unk18;
-    HashEntry* entries;
+    HashEntry* pTable;
 };
 
-bool BSTScatterTableBase_GetAtImpl_CombatBehaviorTreeManager(HashMap* map, const BSFixedString* aKey, uint64_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_CombatBehaviorTreeManager(BSTScatterTableBase* map, const BSFixedString* aKey, uint64_t* aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
     HashEntry* found = nullptr;
-    if (map->entries) {
-        HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
+    if (map->pTable) {
+        HashEntry* entry = &map->pTable[hash & (map->uiSize - 1)];
         if (entry && entry->next) {
             do {
                 if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
@@ -1586,7 +1586,7 @@ bool BSTScatterTableBase_GetAtImpl_CombatBehaviorTreeManager(HashMap* map, const
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != map->sentinel);
+            } while (entry && entry != map->pTerminator);
         }
     }
     bool result = found != nullptr;
@@ -1620,30 +1620,30 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_GetClassType()
 // @f4 0x1410cb280  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_CombatBehaviorTreeManager {
 // BSTScatterTableEntry: pNext at 0x10, 24 bytes total // src: PDB 1.10.155
-struct ScatterEntry
+struct BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr
 {
-    void* key;             // 0x00
-    void* value;           // 0x08
-    ScatterEntry* pNext;   // 0x10
+    void* Key;             // 0x00
+    void* Value;           // 0x08
+    BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* pNext;   // 0x10
 };
 
 // BSTScatterTableKernel: gap0@0 (1 byte), uiSize@4, uiFree@8, uiLastFree@C, pTerminator@10 // src: PDB 1.10.155
-struct ScatterKernel
+struct BSTScatterTableKernel
 {
     char gap0;
     unsigned int uiSize;
     unsigned int uiFree;
     unsigned int uiLastFree;
-    ScatterEntry* pTerminator;
+    BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* pTerminator;
 
-    ScatterEntry* BSTScatterTableKernel_GetNewEntry_CombatBehaviorTreeManager(ScatterEntry* apTable);
+    BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* BSTScatterTableKernel_GetNewEntry_CombatBehaviorTreeManager(BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* apTable);
 };
 
 // BSTScatterTableKernel<...>::GetNewEntry  // src: PDB 1.10.155
-ScatterEntry* ScatterKernel::BSTScatterTableKernel_GetNewEntry_CombatBehaviorTreeManager(ScatterEntry* apTable)
+BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_CombatBehaviorTreeManager(BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* apTable)
 {
     unsigned int freeCount = uiFree;
-    ScatterEntry* presult = nullptr;
+    BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* presult = nullptr;
     if (freeCount != 0)
     {
         unsigned int mask = uiSize - 1;
@@ -1687,48 +1687,48 @@ extern "C" void BSTArrayBase_ctor(void* self);
 extern "C" void CombatBehaviorParallel_LoadGame(void* self, void* arg);
 
 struct Cls {
-    void* unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
+    void* Stack_pBuffer;
+    uint32_t Stack_uiBufferSize;
+    uint32_t Stack_uiSize;
     uint8_t unk10[0x110];
-    uint32_t unk120;
+    uint32_t uiStackPosition;
 };
 
 extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_LoadGame(Cls* self, Cls* apThread, void* apLoadGameBuffer)
 {
-    uint32_t ebx = apThread->unk0c + 0x20;
+    uint32_t ebx = apThread->Stack_uiSize + 0x20;
     CombatBehaviorStack_CheckBuffer(apThread, ebx);
-    uint32_t eax = apThread->unk0c;
-    apThread->unk0c = ebx;
-    uint8_t* rbx = static_cast<uint8_t*>(apThread->unk00) + eax;
+    uint32_t eax = apThread->Stack_uiSize;
+    apThread->Stack_uiSize = ebx;
+    uint8_t* rbx = static_cast<uint8_t*>(apThread->Stack_pBuffer) + eax;
     if (rbx != nullptr) {
         BSTArrayHeapAllocator_ctor(rbx);
         BSTArrayBase_ctor(rbx + 0x10);
         *reinterpret_cast<uint32_t*>(rbx + 0x18) = 0;
     }
-    void* rcx = static_cast<uint8_t*>(apThread->unk00) + apThread->unk120;
+    void* rcx = static_cast<uint8_t*>(apThread->Stack_pBuffer) + apThread->uiStackPosition;
     CombatBehaviorParallel_LoadGame(rcx, apLoadGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_LoadGame
 
 // @f4 0x1410cb480  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_CombatBehaviorTreeManager {
-struct ScatterEntry
+struct BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr
 {
-	void* key;
-	void* value;
-	ScatterEntry* next;
+	void* Key;
+	void* Value;
+	BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* pNext;
 };
 
-struct ScatterTable
+struct BSTScatterTableBase
 {
 	uint32_t unk00;
-	uint32_t capacity;
-	uint32_t freeCount;
-	uint32_t freeOffset;
-	ScatterEntry* sentinel;
+	uint32_t uiSize;
+	uint32_t uiFree;
+	uint32_t uiLastFree;
+	BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* pTerminator;
 	void* unk18;
-	ScatterEntry* entries;
+	BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* pTable;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1738,43 +1738,43 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_CombatBehaviorTreeManager_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSTScatterTableKernel_SetAt_CombatBehaviorTreeManager_2(BSTScatterTableBase* table, BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* entries, uint32_t hash, BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_CombatBehaviorTreeManager(ScatterTable* table)
+void BSTScatterTableBase_Rehash_CombatBehaviorTreeManager(BSTScatterTableBase* table)
 {
-	uint32_t oldCapacity = table->capacity;
-	ScatterEntry* poldTable = table->entries;
+	uint32_t oldCapacity = table->uiSize;
+	BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* poldTable = table->pTable;
 	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	ScatterEntry* entries = static_cast<ScatterEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(ScatterEntry), 0, false));
-	table->capacity = newCapacity;
-	table->freeCount = newCapacity;
-	table->entries = entries;
-	table->freeOffset = newCapacity;
+	BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* entries = static_cast<BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr*>(
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr), 0, false));
+	table->uiSize = newCapacity;
+	table->uiFree = newCapacity;
+	table->pTable = entries;
+	table->uiLastFree = newCapacity;
 	if (entries)
 	{
-		ScatterEntry* slot = entries;
+		BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* slot = entries;
 		for (uint32_t n = newCapacity; n != 0; --n)
 		{
-			slot->next = NULL;
+			slot->pNext = NULL;
 			++slot;
 		}
 	}
 	if (!poldTable)
 		return;
-	ScatterEntry* pentry = poldTable;
+	BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* pentry = poldTable;
 	uint32_t uioldsize = oldCapacity;
 	while (uioldsize)
 	{
 		--uioldsize;
-		if (pentry->next)
+		if (pentry->pNext)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-			BSTScatterTableKernel_SetAt_CombatBehaviorTreeManager_2(table, table->entries, hash, pentry);
+			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
+			BSTScatterTableKernel_SetAt_CombatBehaviorTreeManager_2(table, table->pTable, hash, pentry);
 		}
 		++pentry;
 	}
@@ -1788,7 +1788,7 @@ void BSTScatterTableBase_Rehash_CombatBehaviorTreeManager(ScatterTable* table)
 // Table that holds a base pointer and a 32-bit element index at 0x120.
 struct LookupSource
 {
-    void* unk000;   // 0x000
+    void* Stack_pBuffer;   // 0x000
     void* unk008;   // 0x008
     void* unk010;   // 0x010
     void* unk018;   // 0x018
@@ -1824,7 +1824,7 @@ struct LookupSource
     void* unk108;   // 0x108
     void* unk110;   // 0x110
     void* unk118;   // 0x118
-    uint32_t unk120;   // 0x120
+    uint32_t uiStackPosition;   // 0x120
 };
 
 // Consumes one element of the table together with the caller's argument.
@@ -1833,7 +1833,7 @@ void CombatBehaviorParallel_SaveGame(void* element, void* arg);
 // Resolves the source's element and forwards it.
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_SaveGame(void* unused, LookupSource* source, void* arg)
 {
-    CombatBehaviorParallel_SaveGame(static_cast<char*>(source->unk000) + source->unk120, arg);
+    CombatBehaviorParallel_SaveGame(static_cast<char*>(source->Stack_pBuffer) + source->uiStackPosition, arg);
 }
 
 // @f4 0x1410cb5b0  bscore/bsthashmap.h:182
@@ -1856,34 +1856,34 @@ void BSTHashMapBase_SetAt_CombatBehaviorTree(Object* apArg1)
 
 // @f4 0x1410cb5c0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_CombatBehaviorTreeManager_2 {
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_CombatBehaviorTreeManager(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_CombatBehaviorTreeManager(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_CombatBehaviorTreeManager_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_CombatBehaviorTreeManager_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_CombatBehaviorTreeManager(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -1895,7 +1895,7 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorTreeManager_2(ScatterTable* table
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -1923,13 +1923,13 @@ void BSTScatterTableBase_SetAtImpl_CombatBehaviorTreeManager_2(HashMap* map, voi
 
 // @f4 0x1410cb7d0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 struct Ptr {
-    unsigned __int64 m_base;
+    unsigned __int64 Stack_pBuffer;
     char m_pad_0x8[0x118];
-    unsigned m_off;
+    unsigned uiStackPosition;
 };
 
 extern "C" void CombatBehaviorParallel_Update(unsigned __int64, Ptr*);
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Update(int, Ptr* p) { CombatBehaviorParallel_Update(p->m_off + p->m_base, p); }
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Update(int, Ptr* p) { CombatBehaviorParallel_Update(p->uiStackPosition + p->Stack_pBuffer, p); }
 
 // @f4 0x1410cb7e0  game/ai/combat/CombatBehaviorTreeNode.h:89
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Validate {

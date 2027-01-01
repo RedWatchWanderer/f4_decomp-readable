@@ -9,9 +9,9 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 struct NameRef {
-  const char *data;
-  size_t length;
-  NameRef(const char *p, size_t n) : data(p), length(n) {}
+  const char *pStr;
+  size_t Size;
+  NameRef(const char *p, size_t n) : pStr(p), Size(n) {}
 };
 struct VM {
   char systemState[416];

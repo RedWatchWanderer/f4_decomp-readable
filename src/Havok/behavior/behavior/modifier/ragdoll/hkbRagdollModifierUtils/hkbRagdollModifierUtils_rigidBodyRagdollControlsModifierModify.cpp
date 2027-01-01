@@ -22,7 +22,7 @@ class hkbNode : public hkbBindable
     hkStringPtr m_name;
     hkInt16 m_id;
     hkUint8 m_cloneState;
-    hkUint8 m_nodeType;
+    hkUint8 m_type;
     hkbNodeInfo* m_nodeInfo;
 };
 

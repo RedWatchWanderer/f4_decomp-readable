@@ -81,8 +81,8 @@ extern BGSAction* ActionLegsCritical_pForm;
 
 class ActorValueInfo : public TESForm {
 public:
-    bool IsNonScriptModifiable() const { return (uiAVFlags >> 3) & 1; }
-    bool IsAllowPositiveDamage() const { return (uiAVFlags >> 26) & 1; }
+    bool IsNonScriptModifiable() const { return (uFlags >> 3) & 1; }
+    bool IsAllowPositiveDamage() const { return (uFlags >> 26) & 1; }
 
     uint64_t unk_020;
     uint64_t strFullName_StringData_pData;
@@ -126,7 +126,7 @@ public:
     uint64_t unk_158;
     uint64_t strAbbreviation_StringData_pData;
     uint32_t iOldActorValue;
-    uint32_t uiAVFlags;
+    uint32_t uFlags;
     uint32_t eAVType;
 };
 
@@ -177,7 +177,7 @@ class TESObjectREFR
 public:
     uint64_t ActorValueEventSource[11];
     TESObjectCELL* pParentCell;
-    uint64_t objRefrData[6];
+    uint64_t data[6];
     LOADED_REF_DATA* pLoadedData;
     BGSInventoryList* pInventoryList;
     ExtraDataList* spExtraList;
@@ -231,8 +231,8 @@ public:
     template <class Functor>
     void ForEachBodyPart(Functor aFunctor) {
         for (int i = 0; i < 26; ++i) {
-            if (pParts[i]) {
-                aFunctor(pParts[i]);
+            if (pPartArray[i]) {
+                aFunctor(pPartArray[i]);
             }
         }
     }
@@ -244,7 +244,7 @@ public:
     uint64_t pAddonsA;
     uint64_t unk_048;
     uint64_t unk_050;
-    BGSBodyPart* pParts[26];
+    BGSBodyPart* pPartArray[26];
 };
 
 class Actor : public TESObjectREFR {
@@ -681,8 +681,8 @@ protected:
 class ActionOutput {
 public:
     ActionOutput() : iResult(0) {}
-    BSFixedString cEvent;
-    BSFixedString cTargetEvent;
+    BSFixedString AnimEvent;
+    BSFixedString TargetAnimEvent;
     uint32_t iResult;
 };
 
@@ -899,14 +899,14 @@ class DoorTeleportData
 {
 public:
     uint64_t pTransitionCell;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > linkedDoor;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hLinkedDoor;
 };
 
 struct REFR_LOCK
 {
     uint64_t unk00;
     uint64_t pKey;
-    unsigned char uiFlags;
+    unsigned char cFlags;
 };
 
 const NiPoint3& TESObjectREFR_GetLinkedDoorTeleportPosition(TESObjectREFR* pDoorRef);
@@ -1181,10 +1181,10 @@ public:
     ~TeleportPath();
     float ComputeLength();
 
-    PathArray<BSPathingDoor, BSTArrayHeapAllocator> doors;
-    PathArray<TeleportDoorEntry, BSTArrayHeapAllocator> doorPositions;
-    NiPoint3 startPosition;
-    NiPoint3 endPosition;
+    PathArray<BSPathingDoor, BSTArrayHeapAllocator> Spaces;
+    PathArray<TeleportDoorEntry, BSTArrayHeapAllocator> Doors;
+    NiPoint3 Start;
+    NiPoint3 End;
     uint64_t unk48;
 };
 
@@ -1225,8 +1225,8 @@ struct BSScrapNavmeshInfoPath
 {
     BSScrapNavmeshInfoPath();
 
-    PathArray<BSPathingDoor*, BSScrapArrayAllocator> paths;
-    BSTArray<BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator> doors;
+    PathArray<BSPathingDoor*, BSScrapArrayAllocator> Infos;
+    BSTArray<BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator> Doors;
 };
 
 class BSNavmeshInfoSearch
@@ -1236,7 +1236,7 @@ public:
     virtual ~BSNavmeshInfoSearch();
     bool Pathfind(BSPathingLockData* pLockData, const NiPoint3& startPoint, const BSNavmeshInfo* pStartInfo, const NiPoint3& goalPoint, const BSNavmeshInfo* pGoalInfo, BSScrapNavmeshInfoPath& path, BSPathing::DOOR_LOCK_DISPOSITION eDisposition, bool bIgnoreLocks);
 
-    uint64_t unk008, unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8, unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178, unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8, unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238;
+    uint64_t unk008, NodeHeap_Arena_pHead, NodeHeap_Arena_ppTail, NodeHeap_Arena_pCurr, NodeHeap_Arena_pAvail, NodeHeap_Arena_pCurrAddPos, NodeHeap_Arena_pCurrHeadPos, unk040, unk048, unk050, AStarNodeMap_pRoot, AStarNodeMap_pAvailNodes, unk068, unk070, unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8, unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, pBestNodeSoFar, pLastSearchedNode, pStartAStarNode, SearchTimer_iStartTime, SearchTimer_iTargetTime, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178, unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8, unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208, pStartMesh, unk218, unk220, pGoalMesh, pActorLockData, unk238;
 };
 
 extern const __m128 DirectX_g_XMInfinity;
@@ -1275,24 +1275,24 @@ bool Script::CalcLowPathToPointFunction(const SCRIPT_PARAMETER* apParameters, co
     if (BSTSingletonSDMBase_pinstanceS_Pathing->BuildLowPath(startLoc, goalLoc, &teleportPath, &lockData, (BSPathing::DOOR_LOCK_DISPOSITION)(iignorelocks != 0), true))
     {
         unsigned int uiDoorIndex = 0;
-        for (; uiDoorIndex < teleportPath.doorPositions.size; ++uiDoorIndex)
+        for (; uiDoorIndex < teleportPath.Doors.size; ++uiDoorIndex)
         {
-            if (teleportPath.doors[uiDoorIndex].bWorldspace)
+            if (teleportPath.Spaces[uiDoorIndex].bWorldspace)
                 {
                     ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                    unsigned int formID = teleportPath.doors[uiDoorIndex].pWorldSpace->iFormID;
-                    log->PrintLine("Worldspace %s (%08x)", teleportPath.doors[uiDoorIndex].pWorldSpace->GetFormEditorID(), formID);
+                    unsigned int formID = teleportPath.Spaces[uiDoorIndex].pWorldSpace->iFormID;
+                    log->PrintLine("Worldspace %s (%08x)", teleportPath.Spaces[uiDoorIndex].pWorldSpace->GetFormEditorID(), formID);
                 }
             else
                 {
                     ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                    unsigned int formID = teleportPath.doors[uiDoorIndex].pCell->iFormID;
-                    log->PrintLine("Interior cell %s (%08x)", teleportPath.doors[uiDoorIndex].pCell->GetFormEditorID(), formID);
+                    unsigned int formID = teleportPath.Spaces[uiDoorIndex].pCell->iFormID;
+                    log->PrintLine("Interior cell %s (%08x)", teleportPath.Spaces[uiDoorIndex].pCell->GetFormEditorID(), formID);
                 }
 
-            BSPathingLocation startLoc2 = (uiDoorIndex == 0) ? BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pPlayer_2) : BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(teleportPath.doorPositions[uiDoorIndex - 1].position, teleportPath.doors[uiDoorIndex].pCell, teleportPath.doors[uiDoorIndex].pWorldSpace);
+            BSPathingLocation startLoc2 = (uiDoorIndex == 0) ? BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pPlayer_2) : BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(teleportPath.Doors[uiDoorIndex - 1].position, teleportPath.Spaces[uiDoorIndex].pCell, teleportPath.Spaces[uiDoorIndex].pWorldSpace);
             Pathing* pPathing = BSTSingletonSDMBase_pinstanceS_Pathing;
-            BSPathingLocation goalLoc2 = pPathing->MakePathingLocation(TESObjectREFR_GetLinkedDoorTeleportPosition(teleportPath.doorPositions[uiDoorIndex].pDoorRef), teleportPath.doors[uiDoorIndex].pCell, teleportPath.doors[uiDoorIndex].pWorldSpace);
+            BSPathingLocation goalLoc2 = pPathing->MakePathingLocation(TESObjectREFR_GetLinkedDoorTeleportPosition(teleportPath.Doors[uiDoorIndex].pDoorRef), teleportPath.Spaces[uiDoorIndex].pCell, teleportPath.Spaces[uiDoorIndex].pWorldSpace);
             bool bSegmentFound = true;
             FindTriangleForLocationTraversableFilter filter(pPlayer_2->GetTraversalFlags(), 0.0f, 64.0f);
             if (startLoc2.ResolveNavMeshInfo(filter) && goalLoc2.ResolveNavMeshInfo(filter))
@@ -1303,9 +1303,9 @@ bool Script::CalcLowPathToPointFunction(const SCRIPT_PARAMETER* apParameters, co
                     bSegmentFound = false;
                 else
                 {
-                    for (unsigned int uiIndex = 0; uiIndex < infoPath.doors.size; ++uiIndex)
+                    for (unsigned int uiIndex = 0; uiIndex < infoPath.Doors.size; ++uiIndex)
                     {
-                        if (infoPath.doors[uiIndex].pPtr != NULL)
+                        if (infoPath.Doors[uiIndex].pPtr != NULL)
                             bSegmentFound = false;
                     }
                 }
@@ -1317,8 +1317,8 @@ bool Script::CalcLowPathToPointFunction(const SCRIPT_PARAMETER* apParameters, co
                 if (uiDoorIndex > 0)
                 {
                     ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                    TESObjectREFR* pCurrentDoor = teleportPath.doorPositions[uiDoorIndex].pDoorRef;
-                    TESObjectREFR* pPreviousDoor = teleportPath.doorPositions[uiDoorIndex - 1].pDoorRef;
+                    TESObjectREFR* pCurrentDoor = teleportPath.Doors[uiDoorIndex].pDoorRef;
+                    TESObjectREFR* pPreviousDoor = teleportPath.Doors[uiDoorIndex - 1].pDoorRef;
                     unsigned int curID = pCurrentDoor->iFormID;
                     unsigned int prevID = pPreviousDoor->iFormID;
                     log->PrintLine("Could not find navmesh path from Door %s (0x%08x) to Door %s (0x%08x)", pPreviousDoor->GetFormEditorID(), prevID, pCurrentDoor->GetFormEditorID(), curID);
@@ -1326,7 +1326,7 @@ bool Script::CalcLowPathToPointFunction(const SCRIPT_PARAMETER* apParameters, co
                 else
                 {
                     ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                    TESObjectREFR* pDoor = teleportPath.doorPositions[uiDoorIndex].pDoorRef;
+                    TESObjectREFR* pDoor = teleportPath.Doors[uiDoorIndex].pDoorRef;
                     unsigned int fid = pDoor->iFormID;
                     log->PrintLine("Could not find navmesh path from the Start to Door %s (0x%08x)", pDoor->GetFormEditorID(), fid);
                 }
@@ -1336,8 +1336,8 @@ bool Script::CalcLowPathToPointFunction(const SCRIPT_PARAMETER* apParameters, co
             float fSegmentLength;
             if (uiDoorIndex > 0)
             {
-                const NiPoint3& doorPos = teleportPath.doorPositions[uiDoorIndex].pDoorRef->data.Location;
-                const NiPoint3& prevPos = teleportPath.doorPositions[uiDoorIndex - 1].position;
+                const NiPoint3& doorPos = teleportPath.Doors[uiDoorIndex].pDoorRef->data.Location;
+                const NiPoint3& prevPos = teleportPath.Doors[uiDoorIndex - 1].position;
                 __declspec(align(16)) NiPoint3A segmentOffset;   // the game keeps this point 16-byte aligned (header question: NiPoint3A declares no alignment)
                 segmentOffset.x = prevPos.x - doorPos.x;
                 segmentOffset.y = prevPos.y - doorPos.y;
@@ -1346,29 +1346,29 @@ bool Script::CalcLowPathToPointFunction(const SCRIPT_PARAMETER* apParameters, co
             }
             else
             {
-                const NiPoint3& doorPos = teleportPath.doorPositions[uiDoorIndex].pDoorRef->data.Location;
+                const NiPoint3& doorPos = teleportPath.Doors[uiDoorIndex].pDoorRef->data.Location;
                 __declspec(align(16)) NiPoint3A segmentOffset;
-                segmentOffset.x = teleportPath.startPosition.x - doorPos.x;
-                segmentOffset.y = teleportPath.startPosition.y - doorPos.y;
-                segmentOffset.z = teleportPath.startPosition.z - doorPos.z;
+                segmentOffset.x = teleportPath.Start.x - doorPos.x;
+                segmentOffset.y = teleportPath.Start.y - doorPos.y;
+                segmentOffset.z = teleportPath.Start.z - doorPos.z;
                 fSegmentLength = AlignedLengthXYZ(segmentOffset);
             }
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Travel %f units", fSegmentLength);
 
-            TESObjectREFR* pDoorRef = teleportPath.doorPositions[uiDoorIndex].pDoorRef;
+            TESObjectREFR* pDoorRef = teleportPath.Doors[uiDoorIndex].pDoorRef;
             DoorTeleportData* pTeleport = TESObjectREFR_GetTeleport(pDoorRef);
             BSStringT<char, -1, DynamicMemoryManagementPol> flagtext;
-            if (TESObjectREFR_GetLock(pDoorRef) != NULL && (TESObjectREFR_GetLock(pDoorRef)->uiFlags & 1) != 0)
+            if (TESObjectREFR_GetLock(pDoorRef) != NULL && (TESObjectREFR_GetLock(pDoorRef)->cFlags & 1) != 0)
                 flagtext += "-Locked";
             NiPointer<TESObjectREFR> splinkedDoor;
             // Q14: the linked-door handle is passed as a temporary copy, as the listing shows.
-            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >(pTeleport->linkedDoor), splinkedDoor);
+            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >(pTeleport->hLinkedDoor), splinkedDoor);
             if (((unsigned char)(pDoorRef->iFormFlags >> 11) & 1) != 0 || (splinkedDoor != NULL && ((unsigned char)(splinkedDoor->iFormFlags >> 11) & 1) != 0))
                 flagtext += "-Disabled";
             if (TESObjectREFR_GetMinUseDoor(pDoorRef) || TESObjectREFR_GetMinUseDoor(splinkedDoor))
                 flagtext += "-MinUse";
             {
-                TESObjectREFR* pActivateDoor = teleportPath.doorPositions[uiDoorIndex].pDoorRef;
+                TESObjectREFR* pActivateDoor = teleportPath.Doors[uiDoorIndex].pDoorRef;
                 const char* pcFlags = flagtext.c_str();
                 unsigned int formID = pActivateDoor->iFormID;
                 ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -1376,20 +1376,20 @@ bool Script::CalcLowPathToPointFunction(const SCRIPT_PARAMETER* apParameters, co
             }
         }
 
-        if (teleportPath.doors[uiDoorIndex].bWorldspace)
+        if (teleportPath.Spaces[uiDoorIndex].bWorldspace)
             {
                 ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                unsigned int formID = teleportPath.doors[uiDoorIndex].pWorldSpace->iFormID;
-                log->PrintLine("Worldspace %s (%08x)", teleportPath.doors[uiDoorIndex].pWorldSpace->GetFormEditorID(), formID);
+                unsigned int formID = teleportPath.Spaces[uiDoorIndex].pWorldSpace->iFormID;
+                log->PrintLine("Worldspace %s (%08x)", teleportPath.Spaces[uiDoorIndex].pWorldSpace->GetFormEditorID(), formID);
             }
         else
             {
                 ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                unsigned int formID = teleportPath.doors[uiDoorIndex].pCell->iFormID;
-                log->PrintLine("Interior cell %s (%08x)", teleportPath.doors[uiDoorIndex].pCell->GetFormEditorID(), formID);
+                unsigned int formID = teleportPath.Spaces[uiDoorIndex].pCell->iFormID;
+                log->PrintLine("Interior cell %s (%08x)", teleportPath.Spaces[uiDoorIndex].pCell->GetFormEditorID(), formID);
             }
 
-        BSPathingLocation startLoc3 = (uiDoorIndex == 0) ? BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pPlayer_2) : BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(teleportPath.doorPositions[uiDoorIndex - 1].position, teleportPath.doors[uiDoorIndex].pCell, teleportPath.doors[uiDoorIndex].pWorldSpace);
+        BSPathingLocation startLoc3 = (uiDoorIndex == 0) ? BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pPlayer_2) : BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(teleportPath.Doors[uiDoorIndex - 1].position, teleportPath.Spaces[uiDoorIndex].pCell, teleportPath.Spaces[uiDoorIndex].pWorldSpace);
         BSPathingLocation goalLoc3 = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(apRefObject);
         bool bGoalFound = true;
         FindTriangleForLocationTraversableFilter filter(pPlayer_2->GetTraversalFlags(), 0.0f, 64.0f);
@@ -1406,7 +1406,7 @@ bool Script::CalcLowPathToPointFunction(const SCRIPT_PARAMETER* apParameters, co
         {
             if (uiDoorIndex != 0)
             {
-                TESObjectREFR* pPreviousDoor = teleportPath.doorPositions[uiDoorIndex - 1].pDoorRef;
+                TESObjectREFR* pPreviousDoor = teleportPath.Doors[uiDoorIndex - 1].pDoorRef;
                 {
                     ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                     unsigned int formID = pPreviousDoor->iFormID;
@@ -1419,10 +1419,10 @@ bool Script::CalcLowPathToPointFunction(const SCRIPT_PARAMETER* apParameters, co
         }
 
         float fFinalLength;
-        if (teleportPath.doorPositions.size == 0)
-            fFinalLength = (teleportPath.startPosition - teleportPath.endPosition).Length();
+        if (teleportPath.Doors.size == 0)
+            fFinalLength = (teleportPath.Start - teleportPath.End).Length();
         else
-            fFinalLength = (teleportPath.doorPositions[uiDoorIndex - 1].position - teleportPath.endPosition).Length();
+            fFinalLength = (teleportPath.Doors[uiDoorIndex - 1].position - teleportPath.End).Length();
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Travel %f units", fFinalLength);
 
         float fTotalDistance = teleportPath.ComputeLength();
@@ -1592,7 +1592,7 @@ public:
 
 class ExtraDataList {
 public:
-    long refCount;
+    long uiRefCount;
     uint32_t unk04;
     ~ExtraDataList();
     void SetOverrideName(const char*);
@@ -1607,7 +1607,7 @@ public:
     ~ExtraDataPtr() {
         ExtraDataList* p = ptr;
         if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
+            if (_InterlockedDecrement(&p->uiRefCount) == 0) {
                 p->~ExtraDataList();
                 MemoryManager::Instance().Deallocate(p, false);
             }
@@ -1623,14 +1623,14 @@ public:
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
     uint64_t unkb0;
@@ -1639,10 +1639,10 @@ public:
     uint64_t unkc8;
     NiPoint3 position;
     uint32_t unkdc;
-    uint64_t unke0;
+    uint64_t data_pObjectReference;
     uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
     ExtraDataList* spExtraList;
     short GetCalcLevel() const;
     unsigned short GetCalcLevel(bool) const;
@@ -1794,13 +1794,13 @@ public:
         virtual void unk08();
         virtual void unk10();
         virtual void DeleteThis();
-        long countAndFlags;
+        long m_memSizeAndRefCount;
     };
     bhkPickData(CFilter, const NiPoint3&, const NiPoint3&);
     bool HasHit() const;
-    uint64_t unk00;
+    uint64_t npCastQuery_m_filter;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t npCastQuery_m_filterData_m_userData;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -1817,28 +1817,28 @@ public:
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t npResult_m_queryBodyInfo_m_shapeUserData;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t npResult_m_hitBodyInfo_m_shapeUserData;
     uint64_t unkb8;
-    Picked* pickedRef;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    Picked* spCastWorld;
+    uint64_t CustomCollideLayers;
+    uint64_t pnpCollector;
     uint64_t unkd8;
     ~bhkPickData() { ReleasePicked(); }
     void ReleasePicked() {
-        Picked* ref = pickedRef;
+        Picked* ref = spCastWorld;
         if (!ref)
             return;
-        if (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(&ref->countAndFlags) + 2) == 0)
+        if (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(&ref->m_memSizeAndRefCount) + 2) == 0)
             return;
         long expected;
         long updated;
         do {
-            expected = ref->countAndFlags;
+            expected = ref->m_memSizeAndRefCount;
             updated = (expected & 0xffff0000) | ((expected - 1) & 0xffff);
-        } while (_InterlockedCompareExchange(&ref->countAndFlags, updated, expected) != expected);
+        } while (_InterlockedCompareExchange(&ref->m_memSizeAndRefCount, updated, expected) != expected);
         if ((uint16_t)updated == 0)
             ref->DeleteThis();
     }
@@ -1846,27 +1846,27 @@ public:
 
 struct NEW_REFR_DATA {
     virtual void Unk00();
-    NiPoint3 position;
-    NiPoint3 rotation;
-    void* objectForm;
-    void* pParentCell;
-    void* worldSpace;
-    void* unk38;
-    void* unk40a;
-    void* unk40b;
+    NiPoint3 kLocation;
+    NiPoint3 kDirection;
+    void* pObject;
+    void* pInterior;
+    void* pWorld;
+    void* pReference;
+    void* pAddPrimitive;
+    void* pAdditionalData;
     ExtraDataPtr spExtra;
-    void* unk58;
-    void* unk60;
-    uint16_t unk68;
-    unsigned char forcePersist;
-    unsigned char unk6b;
-    unsigned char unk6c;
-    unsigned char unk6d;
+    void* pInstanceFilter;
+    void* pModExtra;
+    uint16_t uiMaxLevel;
+    unsigned char bForcePersist;
+    unsigned char bClearStillLoadingFlag;
+    unsigned char bInitializeScripts;
+    unsigned char bInitiallyDisabled;
 
     NEW_REFR_DATA(const NiPoint3& pos, const NiPoint3& rot, void* form, TESWorldSpace* ws, void* cell, void* extra, bool persist)
-        : position(pos), rotation(rot), objectForm(form), pParentCell(cell), worldSpace(ws),
-          unk38(0), unk40a(0), unk40b(0), unk58(extra), unk60(0), unk68(0),
-          forcePersist(persist), unk6b(1), unk6c(1), unk6d(0) {}
+        : kLocation(pos), kDirection(rot), pObject(form), pInterior(cell), pWorld(ws),
+          pReference(0), pAddPrimitive(0), pAdditionalData(0), pInstanceFilter(extra), pModExtra(0), uiMaxLevel(0),
+          bForcePersist(persist), bClearStillLoadingFlag(1), bInitializeScripts(1), bInitiallyDisabled(0) {}
 };
 
 class TESDataHandler {

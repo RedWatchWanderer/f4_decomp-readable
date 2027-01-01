@@ -11,15 +11,15 @@ class PipboyValue {
 public:
     PipboyValue(uint64_t value);
     virtual ~PipboyValue();
-    uint32_t id;
-    uint8_t flagA;
-    uint8_t flagB;
+    uint32_t uiId;
+    uint8_t IsDirtyToGame;
+    uint8_t IsDirtyToCompanion;
     uint8_t pade[0x2];
-    uint64_t value;
+    uint64_t pParentValue;
 };
 
 PipboyValue::PipboyValue(uint64_t value)
-    : id((uint32_t)PipboyValue_uiNextIdS), flagA(1), flagB(1), value(value)
+    : uiId((uint32_t)PipboyValue_uiNextIdS), IsDirtyToGame(1), IsDirtyToCompanion(1), pParentValue(value)
 {
     ++PipboyValue_uiNextIdS;
 }
@@ -45,12 +45,12 @@ PipboyValue::~PipboyValue()
 struct CounterObject
 {
     void *unk00;
-    int unk08;
+    int uiId;
 };
 
 int PipboyValue_GetId(CounterObject *self)
 {
-    return self->unk08;
+    return self->uiId;
 }
 
 // @f4 0x140c47b20  game/interface/PipboyValue.cpp:98
@@ -93,20 +93,20 @@ void PipboyValue::PipboyValue_SerializeChanges(Stream** arSerializer)
 
 struct FlagNode {
     uint32_t pad[3];
-    uint8_t initialized;
-    uint8_t done;
+    uint8_t IsDirtyToGame;
+    uint8_t IsDirtyToCompanion;
     uint8_t pad2[2];
-    FlagNode* next;
+    FlagNode* pParentValue; // here a list link: next
 };
 
 void MarkNodeChainDone(FlagNode* node)
 {
     for (;;) {
-        if (node->initialized && node->done)
+        if (node->IsDirtyToGame && node->IsDirtyToCompanion)
             return;
-        node->initialized = 1;
-        node->done = 1;
-        node = node->next;
+        node->IsDirtyToGame = 1;
+        node->IsDirtyToCompanion = 1;
+        node = node->pParentValue;
         if (!node)
             return;
     }
@@ -119,21 +119,21 @@ struct PipboyValue_SetDirtyToGame_Node
     void PipboyValue_SetDirtyToGame();
 
     uint8_t          unk00[0xc];
-    bool             marked; // 0xc
+    bool             IsDirtyToGame; // 0xc
     uint8_t          unkPad[3];
-    PipboyValue_SetDirtyToGame_Node*     parent; // 0x10
+    PipboyValue_SetDirtyToGame_Node*     pParentValue; // 0x10
 };
 
 void PipboyValue_SetDirtyToGame_Node::PipboyValue_SetDirtyToGame()
 {
     PipboyValue_SetDirtyToGame_Node* node = this;
-    if (node->marked)
+    if (node->IsDirtyToGame)
         return;
     do
     {
-        node->marked = true;
-        node = node->parent;
-    } while (node && !node->marked);
+        node->IsDirtyToGame = true;
+        node = node->pParentValue;
+    } while (node && !node->IsDirtyToGame);
 }
 
 // @f4 0x140c47be0  game/interface/PipboyValue.cpp:83
@@ -143,21 +143,21 @@ struct PipboyValue_SetDirtyToCompanion_Node
     void PipboyValue_SetDirtyToCompanion();
 
     uint8_t          unk00[0xd];
-    bool             marked; // 0xd
+    bool             IsDirtyToCompanion; // 0xd
     uint8_t          unkPad[2];
-    PipboyValue_SetDirtyToCompanion_Node*     parent; // 0x10
+    PipboyValue_SetDirtyToCompanion_Node*     pParentValue; // 0x10
 };
 
 void PipboyValue_SetDirtyToCompanion_Node::PipboyValue_SetDirtyToCompanion()
 {
     PipboyValue_SetDirtyToCompanion_Node* node = this;
-    if (node->marked)
+    if (node->IsDirtyToCompanion)
         return;
     do
     {
-        node->marked = true;
-        node = node->parent;
-    } while (node && !node->marked);
+        node->IsDirtyToCompanion = true;
+        node = node->pParentValue;
+    } while (node && !node->IsDirtyToCompanion);
 }
 
 // @f4 0x140c47c10  bscompanion/BSBinarySerializer.h:46

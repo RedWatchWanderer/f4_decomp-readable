@@ -123,16 +123,16 @@ namespace NiCollisionUtils
 namespace ns_NiCollisionUtils_BoundingVolumeFindIntersect {
 struct NiCollisionData {
     char collisionState[0x24];
-    NiPoint3 worldVelocity;
+    NiPoint3 m_kWorldVelocity;
     char boundsState[8];
-    NiBoundingVolume* modelVolume;
-    NiBoundingVolume* worldVolume;
+    NiBoundingVolume* m_pkModelABV;
+    NiBoundingVolume* m_pkWorldABV;
 };
 struct NiAVObject {
     char transformState[0xb0];
-    NiBound worldBound;
-    char sceneState[0x40];
-    NiCollisionData* collision;
+    NiBound m_kWorldBound;
+    char m_kPreviousWorld[0x40];
+    NiCollisionData* m_spCollisionObject;
 };
 
 extern NiBoundingVolume* NiBoundingVolume_ConvertToSphereBV_Fast(const NiBound&);
@@ -146,28 +146,28 @@ extern bool NiBound_FindIntersect(float, const NiBound&, const NiPoint3&,
 bool NiCollisionUtils_BoundingVolumeFindIntersect(float fTime, NiAVObject* pkObj1, NiAVObject* pkObj2,
                    float& fIntrTime, NiPoint3& kIntrPoint, bool bCalcNormals,
                    NiPoint3& kNormal0, NiPoint3& kNormal1) {
-    NiCollisionData* pkData1 = pkObj1->collision;
-    NiCollisionData* pkData2 = pkObj2->collision;
+    NiCollisionData* pkData1 = pkObj1->m_spCollisionObject;
+    NiCollisionData* pkData2 = pkObj2->m_spCollisionObject;
     if (!pkData1 || !pkData2)
         return false;
-    if (pkData1->modelVolume) {
-        if (pkData2->modelVolume) {
-            const NiBoundingVolume* volumeA = pkData1->worldVolume;
-            const NiBoundingVolume* volumeB = pkData2->worldVolume;
-            return NiBoundingVolume_FindIntersect(fTime, *volumeA, pkData1->worldVelocity, *volumeB, pkData2->worldVelocity,
+    if (pkData1->m_pkModelABV) {
+        if (pkData2->m_pkModelABV) {
+            const NiBoundingVolume* volumeA = pkData1->m_pkWorldABV;
+            const NiBoundingVolume* volumeB = pkData2->m_pkWorldABV;
+            return NiBoundingVolume_FindIntersect(fTime, *volumeA, pkData1->m_kWorldVelocity, *volumeB, pkData2->m_kWorldVelocity,
                                 fIntrTime, kIntrPoint, bCalcNormals, kNormal0, kNormal1);
         }
-        const NiBoundingVolume* volumeA = pkData1->worldVolume;
-        return NiBoundingVolume_FindIntersect(fTime, *volumeA, pkData1->worldVelocity, *NiBoundingVolume_ConvertToSphereBV_Fast(pkObj2->worldBound), pkData2->worldVelocity,
+        const NiBoundingVolume* volumeA = pkData1->m_pkWorldABV;
+        return NiBoundingVolume_FindIntersect(fTime, *volumeA, pkData1->m_kWorldVelocity, *NiBoundingVolume_ConvertToSphereBV_Fast(pkObj2->m_kWorldBound), pkData2->m_kWorldVelocity,
                                 fIntrTime, kIntrPoint, bCalcNormals, kNormal0, kNormal1);
     }
-    if (pkData2->modelVolume) {
-        const NiBoundingVolume* volumeB = pkData2->worldVolume;
-        return NiBoundingVolume_FindIntersect(fTime, *NiBoundingVolume_ConvertToSphereBV_Fast(pkObj1->worldBound), pkData1->worldVelocity, *volumeB, pkData2->worldVelocity,
+    if (pkData2->m_pkModelABV) {
+        const NiBoundingVolume* volumeB = pkData2->m_pkWorldABV;
+        return NiBoundingVolume_FindIntersect(fTime, *NiBoundingVolume_ConvertToSphereBV_Fast(pkObj1->m_kWorldBound), pkData1->m_kWorldVelocity, *volumeB, pkData2->m_kWorldVelocity,
                                 fIntrTime, kIntrPoint, bCalcNormals, kNormal0, kNormal1);
     }
-    return NiBound_FindIntersect(fTime, pkObj1->worldBound, pkData1->worldVelocity,
-                        pkObj2->worldBound, pkData2->worldVelocity,
+    return NiBound_FindIntersect(fTime, pkObj1->m_kWorldBound, pkData1->m_kWorldVelocity,
+                        pkObj2->m_kWorldBound, pkData2->m_kWorldVelocity,
                         fIntrTime, kIntrPoint, bCalcNormals, kNormal0, kNormal1);
 }
 }   // namespace ns_NiCollisionUtils_BoundingVolumeFindIntersect
@@ -201,9 +201,9 @@ public:
     NiPoint3* m_pkWorldNormal;   // +0x68
     uint16_t m_usNumVertices;    // +0x70
     uint16_t m_usTriangleCount;  // +0x72
-    uint16_t m_usActiveTriangleCount; // +0x74
+    uint16_t m_usNumTriangles; // +0x74
 
-    unsigned short GetActiveTriangleCount() const { return m_usActiveTriangleCount; }
+    unsigned short GetActiveTriangleCount() const { return m_usNumTriangles; }
     const NiPoint3& GetWorldVelocity() const { return m_kWorldVelocity; }
     bool GetWorldTriangle(unsigned short usTriangle, NiPoint3*& pkP0, NiPoint3*& pkP1, NiPoint3*& pkP2);
 };
@@ -347,7 +347,7 @@ public:
     uint64_t m_pkWorldVertex;
     uint64_t m_pkWorldNormal;
     uint32_t unk70;
-    unsigned short m_usTriangles;     // +0x74
+    unsigned short m_usNumTriangles;     // +0x74
 };
 
 template <class T> class NiPointer
@@ -419,8 +419,8 @@ int NiCollisionUtils::TriTriFindIntersect(float fTime, NiAVObject* pkGeom1, NiAV
     if (!pkData1 || !pkData2)
         return NiCollisionGroup::CONTINUE_COLLISIONS;
 
-    unsigned short usTris1 = pkData1->m_usTriangles;
-    unsigned short usTris2 = pkData2->m_usTriangles;
+    unsigned short usTris1 = pkData1->m_usNumTriangles;
+    unsigned short usTris2 = pkData2->m_usNumTriangles;
     for (unsigned short i = 0; i < usTris1; i++)
     {
         for (unsigned short j = 0; j < usTris2; j++)
@@ -474,16 +474,16 @@ struct NiTransform {
       w = v.w;
     }
   };
-  Row rotation[3];
-  NiPoint3 translate;
-  float scale;
-  NiTransform() : scale(1.0f) {}
+  Row m_Rotate[3];
+  NiPoint3 m_Translate;
+  float m_fScale;
+  NiTransform() : m_fScale(1.0f) {}
   void set(const NiTransform &other) {
-    rotation[0].set(other.rotation[0]);
-    rotation[1].set(other.rotation[1]);
-    rotation[2].set(other.rotation[2]);
-    translate.set(other.translate);
-    scale = other.scale;
+    m_Rotate[0].set(other.m_Rotate[0]);
+    m_Rotate[1].set(other.m_Rotate[1]);
+    m_Rotate[2].set(other.m_Rotate[2]);
+    m_Translate.set(other.m_Translate);
+    m_fScale = other.m_fScale;
   }
 };
 struct CollisionVolume;
@@ -585,16 +585,16 @@ struct NiTransform {
       w = v.w;
     }
   };
-  Row rotation[3];
-  NiPoint3 translate;
-  float scale;
-  NiTransform() : scale(1.0f) {}
+  Row m_Rotate[3];
+  NiPoint3 m_Translate;
+  float m_fScale;
+  NiTransform() : m_fScale(1.0f) {}
   void set(const NiTransform &other) {
-    rotation[0].set(other.rotation[0]);
-    rotation[1].set(other.rotation[1]);
-    rotation[2].set(other.rotation[2]);
-    translate.set(other.translate);
-    scale = other.scale;
+    m_Rotate[0].set(other.m_Rotate[0]);
+    m_Rotate[1].set(other.m_Rotate[1]);
+    m_Rotate[2].set(other.m_Rotate[2]);
+    m_Translate.set(other.m_Translate);
+    m_fScale = other.m_fScale;
   }
 };
 struct CollisionVolume;
@@ -629,8 +629,8 @@ struct TriangleView {
 struct Intersect {
   char objects[0x20];
   float fTime;
-  NiPoint3 point, normalA, normalB;
-  TriangleView *triangleA, *appkTri2;
+  NiPoint3 kPoint, kNormal0, kNormal1;
+  TriangleView *appkTri1, *appkTri2;
 };
 extern void NiCollisionData_CreateWorldVertices(CollisionData *);
 extern void NiCollisionData_UpdateWorldVertices(CollisionData *);
@@ -672,10 +672,10 @@ int NiCollisionUtils_TriToBndVolFindIntersect(float fTime, NiAVObject *pkTBG, Ni
     TriangleView apkVerts;
     if (NiCollisionData_GetWorldTriangle(pkTriData, i, apkVerts.a, apkVerts.b, apkVerts.c) &&
         NiBoundingVolume_FindTriIntersect(fTime, pkB2, pkABVData->velocity, apkVerts.a, apkVerts.b,
-                      apkVerts.c, pkTriData->velocity, kIntr.fTime, kIntr.point,
-                      bCalcNormals, kIntr.normalA, kIntr.normalB)) {
+                      apkVerts.c, pkTriData->velocity, kIntr.fTime, kIntr.kPoint,
+                      bCalcNormals, kIntr.kNormal0, kIntr.kNormal1)) {
       if (pkTriData == pkData1)
-        kIntr.triangleA = &apkVerts;
+        kIntr.appkTri1 = &apkVerts;
       else
         kIntr.appkTri2 = &apkVerts;
       bCollision = true;

@@ -61,11 +61,11 @@ namespace ns_BGSSaveLoadHeader_LoadHeaderData {
 extern __declspec(thread) int32_t etMemContextS;   // current allocation context of this thread
 extern const char* pSaveGameHeaderString;                   // expected header string
 
-struct StoredPair {
-    int32_t first;
-    int32_t second;
+struct BSTPoint2_unsigned_int_BSTPointDefaultOps_unsigned_int {
+    int32_t x;
+    int32_t y;
 };
-extern StoredPair BSTPoint2_unsigned_int_BSTPointDefaultOps_unsigned_int_ZERO;                    // default pair values
+extern BSTPoint2_unsigned_int_BSTPointDefaultOps_unsigned_int BSTPoint2_unsigned_int_BSTPointDefaultOps_unsigned_int_ZERO;                    // default pair values
 
 struct AllocationContextScope {
     int32_t previous;
@@ -99,8 +99,8 @@ void BGSSaveLoadFileEntry_SetSaveTime(BGSSaveLoadFileEntry* record, int32_t firs
 
 struct RecordReader {
     void* stream;
-    uint64_t position;
-    uint64_t size;
+    uint64_t Buffer_pBuffer;
+    uint64_t Buffer_pScrapHeap;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -129,9 +129,9 @@ struct NamedForm {
 };
 
 struct Point2 {
-    float x;
-    float y;
-    Point2() : x(0.0f), y(0.0f) {}
+    float fLevelProgress;
+    float fLevelThreshold;
+    Point2() : fLevelProgress(0.0f), fLevelThreshold(0.0f) {}
 };
 
 struct BGSSaveLoadFileEntry {
@@ -197,20 +197,20 @@ void BGSSaveLoadHeader_LoadHeaderData(SaveLoader* apFile, BGSSaveLoadFileEntry& 
             float fthreshold = 0.0f;
             loadBuffer.Read(fprogress);
             loadBuffer.Read(fthreshold);
-            arFileEntry.offset.x = fprogress;
-            arFileEntry.offset.y = fthreshold;
+            arFileEntry.offset.fLevelProgress = fprogress;
+            arFileEntry.offset.fLevelThreshold = fthreshold;
             int32_t uilowTime;
             loadBuffer.Read(uilowTime);
             int32_t uihighTime;
             loadBuffer.Read(uihighTime);
             BGSSaveLoadFileEntry_SetSaveTime(&arFileEntry, uilowTime, uihighTime);
-            StoredPair screenShotDims;
-            screenShotDims.first = BSTPoint2_unsigned_int_BSTPointDefaultOps_unsigned_int_ZERO.first;
-            screenShotDims.second = BSTPoint2_unsigned_int_BSTPointDefaultOps_unsigned_int_ZERO.second;
-            loadBuffer.Read(screenShotDims.first);
-            loadBuffer.Read(screenShotDims.second);
-            arFileEntry.iScreenshotWidth = screenShotDims.first;
-            arFileEntry.iScreenshotHeight = screenShotDims.second;
+            BSTPoint2_unsigned_int_BSTPointDefaultOps_unsigned_int screenShotDims;
+            screenShotDims.x = BSTPoint2_unsigned_int_BSTPointDefaultOps_unsigned_int_ZERO.x;
+            screenShotDims.y = BSTPoint2_unsigned_int_BSTPointDefaultOps_unsigned_int_ZERO.y;
+            loadBuffer.Read(screenShotDims.x);
+            loadBuffer.Read(screenShotDims.y);
+            arFileEntry.iScreenshotWidth = screenShotDims.x;
+            arFileEntry.iScreenshotHeight = screenShotDims.y;
             arFileEntry.iScreenshotOffset = BGSSaveLoadFile_GetFilePosition(apFile);
         }
         BGSLoadGameBuffer_dtor(&loadBuffer);
@@ -248,15 +248,15 @@ struct NiTexture {
 };
 
 // A smart pointer to a texture.
-struct TexturePointer {
-    NiTexture* object;
+struct NiPointer_NiTexture {
+    NiTexture* m_pObject;
 
-    TexturePointer& operator=(NiTexture* texture)
+    NiPointer_NiTexture& operator=(NiTexture* texture)
     {
-        NiTexture* old = object;
+        NiTexture* old = m_pObject;
         if (old != texture) {
             _InterlockedIncrement(&texture->m_uiRefCount);
-            object = texture;
+            m_pObject = texture;
             if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
                 old->DeleteThis();
         }
@@ -276,7 +276,7 @@ NiTexture* NiTexture_CreateEmpty(const FixedString* name, uint32_t flags, uint32
 void* BSGraphics_Renderer_CreateTextureFromBuffer(RendererTextures* textures, uint32_t width, uint32_t height, const void* pixels, bool a, bool b, uint32_t format, uint32_t usage, bool c);
 
 // Reads one level of an image into scrap memory and wraps it in a new renderer texture.
-void BGSSaveLoadHeader_LoadScreenshot(TexturePointer* out, ImageReader* apFile, uint32_t aiOffset, uint32_t aiWidth, uint32_t aiHeight, int type, uint32_t aeUsage)
+void BGSSaveLoadHeader_LoadScreenshot(NiPointer_NiTexture* out, ImageReader* apFile, uint32_t aiOffset, uint32_t aiWidth, uint32_t aiHeight, int type, uint32_t aeUsage)
 {
     BGSSaveLoadFile_SeekSet(apFile, aiOffset);
     if (MemoryManager_Instance_uiinitFence != 2)

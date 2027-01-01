@@ -521,17 +521,17 @@ class GetBestWeaponFunctor : public InventoryScoringFunctor
 {
 public:
     GetBestWeaponFunctor(const TESObjectREFR* apRef, COMBAT_WEAPON_TYPE aeCombatWeaponType, WEAPON_TYPE aeWeaponType, bool abBestWeapon)
-        : InventoryScoringFunctor(apRef), eCombatWeaponType(aeCombatWeaponType), eWeaponType(aeWeaponType), iSkill(-1)
+        : InventoryScoringFunctor(apRef), eCombatWeaponType(aeCombatWeaponType), eWeaponType(aeWeaponType), eBipedObject(-1)
     {
         if (abBestWeapon)
-            iSkill = static_cast<unsigned int>(aeWeaponType) <= 11 ? weaponToBipedObject[aeWeaponType] : 0x20;
+            eBipedObject = static_cast<unsigned int>(aeWeaponType) <= 11 ? weaponToBipedObject[aeWeaponType] : 0x20;
     }
 
     virtual BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem, const BGSObjectInstance& arInstance);
 
     COMBAT_WEAPON_TYPE eCombatWeaponType;  // 28
     WEAPON_TYPE eWeaponType;               // 2c
-    int iSkill;                            // 30
+    int eBipedObject;                            // 30
 };
 
 struct InstanceDataList

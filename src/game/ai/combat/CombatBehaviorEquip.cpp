@@ -132,11 +132,11 @@ public:
 class CombatInventoryItem:public CombatFormObject {};
 template<class T> class NiPointer {
 public:
-    T* ptr;
-    NiPointer():ptr(0) {}
+    T* m_pObject;
+    NiPointer():m_pObject(0) {}
     NiPointer& operator=(T* value) {
-        T* old=ptr;
-        if(old!=value){if(value)value->IncRefCount();ptr=value;if(old)old->DecRefCount();}
+        T* old=m_pObject;
+        if(old!=value){if(value)value->IncRefCount();m_pObject=value;if(old)old->DecRefCount();}
         return *this;
     }
 };
@@ -194,24 +194,24 @@ class CombatInventoryItem {
 public:
     virtual ~CombatInventoryItem();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
-class CombatInventoryItemPtr {
+class NiPointer_CombatInventoryItem {
 public:
-    CombatInventoryItemPtr& operator=(CombatInventoryItem* p) throw()
+    NiPointer_CombatInventoryItem& operator=(CombatInventoryItem* p) throw()
     {
-        CombatInventoryItem* old = object;
+        CombatInventoryItem* old = m_pObject;
         if (old != p) {
             if (p)
-                _InterlockedIncrement(&p->refCount);
-            object = p;
-            if (old && AtomicDecrement(&old->refCount) == 0)
+                _InterlockedIncrement(&p->m_uiRefCount);
+            m_pObject = p;
+            if (old && AtomicDecrement(&old->m_uiRefCount) == 0)
                 old->DeleteThis();
         }
         return *this;
     }
-    CombatInventoryItem* object;
+    CombatInventoryItem* m_pObject;
 };
 
 class CombatEquipment {
@@ -251,7 +251,7 @@ public:
     bool CheckEquipmentChanged();
 
     uint32_t uiSlot;                // 0x00
-    CombatInventoryItemPtr spItem;  // 0x08
+    NiPointer_CombatInventoryItem spItem;  // 0x08
     bool bEquipped;                 // 0x10
 };
 
@@ -260,8 +260,8 @@ bool CombatBehaviorEquipContext::CheckEquipmentChanged()
 {
     CombatInventory* pcombatInventory = CombatBehaviorController_pCurrentThread->obj->controller->inventory;
     CombatInventoryItem* pnewItem = pcombatInventory->equipment.GetItem((uint16_t)(1 << uiSlot));
-    if (pnewItem == spItem.object || !pcombatInventory->CanEquip(uiSlot, pnewItem)) {
-        if (!bEquipped || !spItem.object || pcombatInventory->IsItemEquipped(spItem.object))
+    if (pnewItem == spItem.m_pObject || !pcombatInventory->CanEquip(uiSlot, pnewItem)) {
+        if (!bEquipped || !spItem.m_pObject || pcombatInventory->IsItemEquipped(spItem.m_pObject))
             return false;
     }
     spItem = pnewItem;
@@ -300,15 +300,15 @@ class CombatBehaviorEquipContext
 public:
     bool CanEquipItem() const;
 
-    unsigned int slot;                  // 0x00
-    CombatInventoryItem* item;          // 0x08
+    unsigned int uiSlot;                  // 0x00
+    CombatInventoryItem* spItem;          // 0x08
 };
 
 // Condition of the "Check Equip" node: the item can still be equipped in the slot.
 bool CombatBehaviorEquipContext::CanEquipItem() const
 {
     CombatInventory* inventory = CombatBehaviorController_pCurrentThread->behavior->pCombatController->inventory;
-    return inventory->CanEquip(slot, item);
+    return inventory->CanEquip(uiSlot, spItem);
 }
 
 // @f4 0x141106120  game/ai/combat/CombatBehaviorEquip.cpp:68
@@ -380,29 +380,29 @@ void BGSSaveGameBuffer_ExpandBuffer(OutputStream* stream, uint32_t size) throw()
 
 struct OutputStream {
     uint64_t unk00;
-    uint8_t* buffer;
-    uint32_t capacity;
-    uint32_t position;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
 static void Append(OutputStream* stream, uint32_t value) throw()
 {
-    uint32_t end = stream->position + 4;
-    if (end > stream->capacity) {
+    uint32_t end = stream->iBufferPosition + 4;
+    if (end > stream->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(stream, end);
     }
-    *reinterpret_cast<uint32_t*>(stream->buffer + stream->position) = value;
-    stream->position = end;
+    *reinterpret_cast<uint32_t*>(stream->Buffer + stream->iBufferPosition) = value;
+    stream->iBufferPosition = end;
 }
 
 static void Append(OutputStream* stream, uint8_t value) throw()
 {
-    uint32_t end = stream->position + 1;
-    if (end > stream->capacity) {
+    uint32_t end = stream->iBufferPosition + 1;
+    if (end > stream->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(stream, end);
     }
-    stream->buffer[stream->position] = value;
-    stream->position = end;
+    stream->Buffer[stream->iBufferPosition] = value;
+    stream->iBufferPosition = end;
 }
 
 class CombatInventoryItem;
@@ -444,7 +444,7 @@ void BGSLoadGameBuffer_LoadDataEndian(LoadSource* a_source, void* a_buffer, unsi
 struct CombatBehaviorEquipContext
 {
 	unsigned int           uiSlot;   // 00
-	NiPointer<NiRefObject> m_object;  // 08
+	NiPointer<NiRefObject> spItem;  // 08
 	bool                   bEquipped;    // 10
 
 	void CombatBehaviorEquipContext_LoadGame(LoadSource* a_source);
@@ -453,7 +453,7 @@ struct CombatBehaviorEquipContext
 void CombatBehaviorEquipContext::CombatBehaviorEquipContext_LoadGame(LoadSource* apLoadGameBuffer)
 {
 	CombatStaticBlackboard_LoadGame_CombatBehaviorEquipContext(this, apLoadGameBuffer);
-	m_object = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(apLoadGameBuffer);
+	spItem = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(apLoadGameBuffer);
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uiSlot, 4, 4);
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bEquipped, 1, 1);
 }
@@ -473,7 +473,7 @@ namespace ns_CombatBehaviorEquipSpell_Update {
 struct Actor;
 
 // A pointer handle whose 32-bit bits live at offset zero.  // src: reasoned
-struct ActorHandle
+struct BSPointerHandle_Actor
 {
     unsigned iBits;
 };
@@ -491,7 +491,7 @@ struct CombatHandlePtr
 extern "C" unsigned char BSUntypedPointerHandle_21_5_hNull[];  // hNull handle bits  // src: PDB 1.10.155
 extern "C" unsigned tls_index;  // module TLS index
 
-extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(ActorHandle* handle, CombatHandlePtr* result);  // GetSmartPointer
+extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(BSPointerHandle_Actor* handle, CombatHandlePtr* result);  // GetSmartPointer
 
 // Refcounted subobject embedded in Actor; slot 1 deletes the object.
 // src: PDB 1.10.155
@@ -511,7 +511,7 @@ struct Actor
     unsigned weaponStateBits;  // ActorState bits: nWeaponState at bit 1
 };
 
-struct ActorSmartPtr  // src: PDB 1.10.155
+struct NiPointer_Actor  // src: PDB 1.10.155
 {
     Actor* m_pObject;
 };
@@ -520,9 +520,9 @@ struct ActorSmartPtr  // src: PDB 1.10.155
 struct CombatController
 {
     char pad0[0x68];
-    ActorHandle hAttacker;
+    BSPointerHandle_Actor hAttacker;
     char pad6C[0x178 - 0x6C];
-    ActorSmartPtr spCachedAttacker;
+    NiPointer_Actor spCachedAttacker;
 };
 
 // src: PDB 1.10.155
@@ -567,7 +567,7 @@ void CombatBehaviorEquipSpell::Update()
     CombatHandlePtr spattacker;
     spattacker.savedAttacker = attacker;
     spattacker.spObject = nullptr;
-    ActorHandle* handle = (ActorHandle*)&spattacker.handleBits;
+    BSPointerHandle_Actor* handle = (BSPointerHandle_Actor*)&spattacker.handleBits;
     handle->iBits = iBits;
 
     Actor* heldActor = nullptr;
@@ -731,7 +731,7 @@ namespace ns_CombatBehaviorEquip_lambda_9c64fc20_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -743,11 +743,11 @@ bool CombatBehaviorEquip_lambda_9c64fc20_operator_call(void* context, Entry** aH
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

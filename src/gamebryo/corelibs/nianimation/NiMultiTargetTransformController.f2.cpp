@@ -62,13 +62,13 @@ class NiAVObject {
 public:
     bool GetSelectiveUpdate() const { return (m_uFlags >> 1) & 1; }
 
-    void SetTranslate(const NiPoint3& kTranslate) { m_kLocal_Translate = kTranslate; }
-    void SetScale(float fScale) { m_kLocal_fScale = fScale; }
+    void SetTranslate(const NiPoint3& kTranslate) { m_kLocal_m_Translate = kTranslate; }
+    void SetScale(float fScale) { m_kLocal_m_fScale = fScale; }
 
     uint8_t unk00[0x30];
-    NiMatrix3 m_kLocal_Rotate;
-    NiPoint3 m_kLocal_Translate;
-    float m_kLocal_fScale;
+    NiMatrix3 m_kLocal_m_Rotate;
+    NiPoint3 m_kLocal_m_Translate;
+    float m_kLocal_m_fScale;
     uint8_t unk70[0x108 - 0x70];
     uint64_t m_uFlags;
 };
@@ -184,7 +184,7 @@ void NiMultiTargetTransformController::Update(NiUpdateData& UpdateData)
                     m_ppkTargets[us]->SetTranslate(kTransform.m_kTranslate);
                 }
                 if (kTransform.IsRotateValid()) {
-                    kTransform.m_kRotate.ToRotation(m_ppkTargets[us]->m_kLocal_Rotate);
+                    kTransform.m_kRotate.ToRotation(m_ppkTargets[us]->m_kLocal_m_Rotate);
                 }
                 if (kTransform.IsScaleValid()) {
                     m_ppkTargets[us]->SetScale(fabsf(kTransform.m_fScale));

@@ -17,20 +17,20 @@ extern "C" void* HUDCRC32_HDT_OBJECTIVE_ADDED;
 
 struct Cls {
     uint8_t unk00[8];
-    bool field_08;
-    bool field_09;
+    bool bCompleted;
+    bool OrWithPrevious;
 };
 
 extern "C" Cls* nsHUDTypes_ObjectiveData_ctor_HUDNotificationEvent(Cls* self, layout::HUDNotificationEvent* arEvent)
 {
     BSFixedStringCS_ctor_2(self, &arEvent->MessageTitle);
-    self->field_08 = arEvent->MessageType.pData != HUDCRC32_HDT_OBJECTIVE_ADDED;
+    self->bCompleted = arEvent->MessageType.pData != HUDCRC32_HDT_OBJECTIVE_ADDED;
     if (arEvent->MessageType.pData == HUDCRC32_HDT_OBJECTIVE_ADDED &&
         (*reinterpret_cast<uint8_t*>(&arEvent->pObjective->uiFlags) & 1) > 0) {
-        self->field_09 = true;
+        self->OrWithPrevious = true;
         return self;
     }
-    self->field_09 = false;
+    self->OrWithPrevious = false;
     return self;
 }
 

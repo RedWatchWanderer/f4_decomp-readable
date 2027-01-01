@@ -16,20 +16,20 @@
 extern "C" void BSFixedString_ctor_char(void* self, const char* str);
 
 struct Cls {
-    void* field00;
-    void* field08;
-    uint8_t field10;
-    uint8_t field11;
-    uint8_t field12;
+    void* MessageText;
+    void* SoundName;
+    uint8_t CanBeThrottled;
+    uint8_t IsWarningMessage;
+    uint8_t IsRadioMessage;
 };
 
 extern "C" Cls* ShowHUDMessageEvent_ctor_char(Cls* self, const char* a, const char* b, uint8_t c, uint8_t d, uint8_t e)
 {
     BSFixedString_ctor_char(self, a);
-    BSFixedString_ctor_char(&self->field08, b);
-    self->field11 = d;
-    self->field10 = c;
-    self->field12 = e;
+    BSFixedString_ctor_char(&self->SoundName, b);
+    self->IsWarningMessage = d;
+    self->CanBeThrottled = c;
+    self->IsRadioMessage = e;
     return self;
 }
 
@@ -130,10 +130,10 @@ namespace ns_HUDEvents_lambda_0bec3b8c_operator_call {
 struct ResourceEntry
 {
     void* unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 
-    uint32_t GetState() const { return flags & 0x70000000; }
+    uint32_t GetState() const { return Ctrl & 0x70000000; }
 };
 
 struct ResourceLoader

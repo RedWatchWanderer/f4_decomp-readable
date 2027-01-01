@@ -366,15 +366,15 @@ public:
 };
 
 class SortKey {
-    const SortKeyInterface* pInterface;
-    const void* pData;
+    const SortKeyInterface* pImpl;
+    const void* Data;
 
 public:
     SortKey(SortKeyType, BlendMode);
-    SortKey(const SortKey& other) : pInterface(other.pInterface), pData(other.pData) {
-        pInterface->AddRef(pData);
+    SortKey(const SortKey& other) : pImpl(other.pImpl), Data(other.Data) {
+        pImpl->AddRef(Data);
     }
-    ~SortKey() { pInterface->Release(pData); }
+    ~SortKey() { pImpl->Release(Data); }
 };
 
 class Bundle;
@@ -443,14 +443,14 @@ public:
 // A counted reference: the manager that owns the handle, and the handle.
 struct SortKey
 {
-    SortKey(const SortKey& other) : manager(other.manager), handle(other.handle)
+    SortKey(const SortKey& other) : pImpl(other.pImpl), Data(other.Data)
     {
-        manager->AddRef(handle);
+        pImpl->AddRef(Data);
     }
-    ~SortKey() { manager->Release(handle); }
+    ~SortKey() { pImpl->Release(Data); }
 
-    SortKeyInterface* manager;
-    void* handle;
+    SortKeyInterface* pImpl;
+    void* Data;
 };
 
 struct ViewMatrix3DState
@@ -463,28 +463,28 @@ SortKey Scaleform_Render_SortKey_ctor_Matrix3x4Ref(uint32_t kind, void* source);
 
 struct BundleEntry
 {
-    void* unk00;
-    void* unk08;
+    void* pNextPattern;
+    void* pChain;
     uint32_t unk10;
     uint32_t unk14;
-    SortKey ref;
-    void* unk28;
-    uint8_t unk30;
+    SortKey Key;
+    void* pBundle;
+    uint8_t Removed;
     uint8_t unk31[7];
-    void* owner;
+    void* pSourceNode;
 };
 
 inline void InitEntry(BundleEntry* entry, const SortKey& ref, void* owner)
 {
-    entry->unk00 = 0;
-    entry->unk08 = 0;
+    entry->pNextPattern = 0;
+    entry->pChain = 0;
     entry->unk10 = 0;
-    entry->ref.manager = ref.manager;
-    entry->ref.handle = ref.handle;
-    entry->ref.manager->AddRef(entry->ref.handle);
-    entry->unk28 = 0;
-    entry->owner = owner;
-    entry->unk30 = 0;
+    entry->Key.pImpl = ref.pImpl;
+    entry->Key.Data = ref.Data;
+    entry->Key.pImpl->AddRef(entry->Key.Data);
+    entry->pBundle = 0;
+    entry->pSourceNode = owner;
+    entry->Removed = 0;
 }
 
 extern const uint8_t Scaleform_Render_ViewMatrix3DEffect_vftable[];   // the object's vtable
@@ -493,10 +493,10 @@ struct ViewMatrix3DEffect
 {
     const void* vtbl;
     void* pNext;
-    uint32_t unk10;
+    uint32_t Length;
     uint32_t unk14;
-    BundleEntry first;
-    BundleEntry second;
+    BundleEntry StartEntry;
+    BundleEntry EndEntry;
 
     ViewMatrix3DEffect* Scaleform_Render_ViewMatrix3DEffect_ctor(void* owner, ViewMatrix3DState* source, void* context);
 };
@@ -505,9 +505,9 @@ ViewMatrix3DEffect* ViewMatrix3DEffect::Scaleform_Render_ViewMatrix3DEffect_ctor
 {
     pNext = next;
     vtbl = Scaleform_Render_ViewMatrix3DEffect_vftable;
-    unk10 = 0;
-    InitEntry(&first, Scaleform_Render_SortKey_ctor_Matrix3x4Ref(10, state->unk08), node);
-    InitEntry(&second, Scaleform_Render_SortKey_ctor_Matrix3x4Ref(Scaleform::Render::SortKey_ViewMatrix3DEnd, 0), node);
+    Length = 0;
+    InitEntry(&StartEntry, Scaleform_Render_SortKey_ctor_Matrix3x4Ref(10, state->unk08), node);
+    InitEntry(&EndEntry, Scaleform_Render_SortKey_ctor_Matrix3x4Ref(Scaleform::Render::SortKey_ViewMatrix3DEnd, 0), node);
     return this;
 }
 }   // namespace ns_Scaleform_Render_ViewMatrix3DEffect_ctor
@@ -588,10 +588,10 @@ namespace Scaleform
         class SortKey
         {
         public:
-            ~SortKey() { pImpl->Release(pData); }
+            ~SortKey() { pImpl->Release(Data); }
 
             SortKeyInterface* pImpl;
-            void* pData;
+            void* Data;
         };
 
         class BundleEntry
@@ -612,7 +612,7 @@ namespace Scaleform
             SortKey Key;
             Ptr<Bundle> pBundle;
             void* unk30;
-            void* unk38;
+            void* pSourceNode;
         };
 
         class MatrixPoolImpl
@@ -763,10 +763,10 @@ namespace Scaleform
         class SortKey
         {
         public:
-            ~SortKey() { pImpl->Release(pData); }
+            ~SortKey() { pImpl->Release(Data); }
 
             SortKeyInterface* pImpl;
-            void* pData;
+            void* Data;
         };
 
         class BundleEntry
@@ -787,7 +787,7 @@ namespace Scaleform
             SortKey Key;
             Ptr<Bundle> pBundle;
             void* unk30;
-            void* unk38;
+            void* pSourceNode;
         };
 
         class MatrixPoolImpl
@@ -939,10 +939,10 @@ namespace Scaleform
         class SortKey
         {
         public:
-            ~SortKey() { pImpl->Release(pData); }
+            ~SortKey() { pImpl->Release(Data); }
 
             SortKeyInterface* pImpl;
-            void* pData;
+            void* Data;
         };
 
         class BundleEntry
@@ -963,7 +963,7 @@ namespace Scaleform
             SortKey Key;
             Ptr<Bundle> pBundle;
             void* unk30;
-            void* unk38;
+            void* pSourceNode;
         };
 
         class MatrixPoolImpl
@@ -1051,7 +1051,7 @@ namespace Scaleform
 namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_dtor {
 struct Bundle {
     uint8_t unk00[8];
-    int32_t refCount;
+    int32_t RefCount;
 };
 
 void Scaleform_RefCountNTSImpl_Release(Bundle* object);
@@ -1063,7 +1063,7 @@ struct Ref {
     Ref(Bundle* const& source)
     {
         if (source != 0)
-            ++source->refCount;
+            ++source->RefCount;
         object = source;
     }
     ~Ref()
@@ -1081,36 +1081,36 @@ struct SortKeyInterface {
 
 struct BundleEntry {
     uint8_t unk00[0x18];
-    SortKeyInterface* releaser;     // 0x18
-    void* handle;                     // 0x20
-    Bundle* held;          // 0x28
+    SortKeyInterface* Key_pImpl;     // 0x18
+    void* Key_Data;                     // 0x20
+    Bundle* pBundle;          // 0x28
     uint8_t unk30[0x10];
 
     void Destroy()
     {
-        if (held != 0) {
-            Ref temp(held);
+        if (pBundle != 0) {
+            Ref temp(pBundle);
             Scaleform_Render_Bundle_RemoveEntry(temp.object, this);
         }
-        if (held != 0)
-            Scaleform_RefCountNTSImpl_Release(held);
-        releaser->Release(handle);
+        if (pBundle != 0)
+            Scaleform_RefCountNTSImpl_Release(pBundle);
+        Key_pImpl->Release(Key_Data);
     }
 };
 
 struct ProjectionMatrix3DEffect {
     const void* vtable;               // 0x00
     uint8_t unk08[0x10];
-    BundleEntry slotA;             // 0x18
-    BundleEntry slotB;             // 0x58
+    BundleEntry StartEntry;             // 0x18
+    BundleEntry EndEntry;             // 0x58
 };
 
 extern const void* Scaleform_Render_CacheEffect_vftable;
 
 void Scaleform_Render_ProjectionMatrix3DEffect_dtor(ProjectionMatrix3DEffect* self)
 {
-    self->slotB.Destroy();
-    self->slotA.Destroy();
+    self->EndEntry.Destroy();
+    self->StartEntry.Destroy();
     self->vtable = &Scaleform_Render_CacheEffect_vftable;
 }
 }   // namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_dtor
@@ -1121,7 +1121,7 @@ struct Counted;
 
 struct Bundle {
     uint8_t unk00[8];
-    int32_t refCount;
+    int32_t RefCount;
 };
 void Scaleform_RefCountNTSImpl_Release(Counted*);
 void Scaleform_Render_Bundle_RemoveEntry(Counted*,void*);
@@ -1132,7 +1132,7 @@ struct Ref {
     Ref(Bundle* const& source)
     {
         if (source != 0)
-            ++source->refCount;
+            ++source->RefCount;
         object = source;
     }
     ~Ref()
@@ -1150,36 +1150,36 @@ struct SortKeyInterface {
 
 struct BundleEntry {
     uint8_t unk00[0x18];
-    SortKeyInterface* releaser;     // 0x18
-    void* handle;                     // 0x20
-    Bundle* held;          // 0x28
+    SortKeyInterface* Key_pImpl;     // 0x18
+    void* Key_Data;                     // 0x20
+    Bundle* pBundle;          // 0x28
     uint8_t unk30[0x10];
 
     void Destroy()
     {
-        if (held != 0) {
-            Ref temp(held);
+        if (pBundle != 0) {
+            Ref temp(pBundle);
             Scaleform_Render_Bundle_RemoveEntry((Counted*)temp.object, this);
         }
-        if (held != 0)
-            Scaleform_RefCountNTSImpl_Release((Counted*)held);
-        releaser->Release(handle);
+        if (pBundle != 0)
+            Scaleform_RefCountNTSImpl_Release((Counted*)pBundle);
+        Key_pImpl->Release(Key_Data);
     }
 };
 
 struct UserDataEffect {
     const void* vtable;               // 0x00
     uint8_t unk08[0x10];
-    BundleEntry slotA;             // 0x18
-    BundleEntry slotB;             // 0x58
+    BundleEntry StartEntry;             // 0x18
+    BundleEntry EndEntry;             // 0x58
 };
 
 extern const void* Scaleform_Render_CacheEffect_vftable;
 
 void Scaleform_Render_UserDataEffect_dtor(UserDataEffect* self)
 {
-    self->slotB.Destroy();
-    self->slotA.Destroy();
+    self->EndEntry.Destroy();
+    self->StartEntry.Destroy();
     self->vtable = &Scaleform_Render_CacheEffect_vftable;
 }
 }   // namespace ns_Scaleform_Render_UserDataEffect_dtor
@@ -1190,7 +1190,7 @@ struct Counted;
 
 struct Bundle {
     uint8_t unk00[8];
-    int32_t refCount;
+    int32_t RefCount;
 };
 void Scaleform_RefCountNTSImpl_Release(Counted*);
 void Scaleform_Render_Bundle_RemoveEntry(Counted*,void*);
@@ -1201,7 +1201,7 @@ struct Ref {
     Ref(Bundle* const& source)
     {
         if (source != 0)
-            ++source->refCount;
+            ++source->RefCount;
         object = source;
     }
     ~Ref()
@@ -1219,36 +1219,36 @@ struct SortKeyInterface {
 
 struct BundleEntry {
     uint8_t unk00[0x18];
-    SortKeyInterface* releaser;     // 0x18
-    void* handle;                     // 0x20
-    Bundle* held;          // 0x28
+    SortKeyInterface* Key_pImpl;     // 0x18
+    void* Key_Data;                     // 0x20
+    Bundle* pBundle;          // 0x28
     uint8_t unk30[0x10];
 
     void Destroy()
     {
-        if (held != 0) {
-            Ref temp(held);
+        if (pBundle != 0) {
+            Ref temp(pBundle);
             Scaleform_Render_Bundle_RemoveEntry((Counted*)temp.object, this);
         }
-        if (held != 0)
-            Scaleform_RefCountNTSImpl_Release((Counted*)held);
-        releaser->Release(handle);
+        if (pBundle != 0)
+            Scaleform_RefCountNTSImpl_Release((Counted*)pBundle);
+        Key_pImpl->Release(Key_Data);
     }
 };
 
 struct ViewMatrix3DEffect {
     const void* vtable;               // 0x00
     uint8_t unk08[0x10];
-    BundleEntry slotA;             // 0x18
-    BundleEntry slotB;             // 0x58
+    BundleEntry StartEntry;             // 0x18
+    BundleEntry EndEntry;             // 0x58
 };
 
 extern const void* Scaleform_Render_CacheEffect_vftable;
 
 void Scaleform_Render_ViewMatrix3DEffect_dtor(ViewMatrix3DEffect* self)
 {
-    self->slotB.Destroy();
-    self->slotA.Destroy();
+    self->EndEntry.Destroy();
+    self->StartEntry.Destroy();
     self->vtable = &Scaleform_Render_CacheEffect_vftable;
 }
 }   // namespace ns_Scaleform_Render_ViewMatrix3DEffect_dtor
@@ -2395,18 +2395,18 @@ public:
 enum SortKeyType { SortKey_ViewMatrix3D = 10 };
 
 class SortKey {
-    const SortKeyInterface* pInterface;
-    const void* pData;
+    const SortKeyInterface* pImpl;
+    const void* Data;
 
 public:
     SortKey(SortKeyType type, const Matrix3x4Ref<float>* matrix);
-    ~SortKey() { pInterface->Release(pData); }
+    ~SortKey() { pImpl->Release(Data); }
     SortKey& operator=(const SortKey& other)
     {
-        other.pInterface->AddRef(other.pData);
-        pInterface->Release(pData);
-        pInterface = other.pInterface;
-        pData = other.pData;
+        other.pImpl->AddRef(other.Data);
+        pImpl->Release(Data);
+        pImpl = other.pImpl;
+        Data = other.Data;
         return *this;
     }
 };
@@ -2421,7 +2421,7 @@ class BundleEntry {
     BundleEntry* pNextPattern;
     BundleEntry* pChain;
     unsigned short ChainHeight;
-    unsigned short BundleIndex;
+    unsigned short IndexHint;
     SortKey Key;
     Ptr<Bundle> pBundle;
 
@@ -2433,7 +2433,7 @@ public:
             bundle->RemoveEntry(this);
         }
         pBundle.Clear();
-        BundleIndex = 0;
+        IndexHint = 0;
     }
     void SetKey(const SortKey& key) { Key = key; }
 };

@@ -60,14 +60,14 @@ struct hkbDetectCloseToGroundModifierOutput
 struct hkbDetectCloseToGroundModifier
 {
     char pad00[0x78];
-    unsigned char value;
+    unsigned char m_isCloseToGround;
 
     void getInternalState(hkbDetectCloseToGroundModifierOutput* out) const;
 };
 
 void hkbDetectCloseToGroundModifier::getInternalState(hkbDetectCloseToGroundModifierOutput* internalStateOut) const
 {
-    internalStateOut->value = value;
+    internalStateOut->value = m_isCloseToGround;
 }
 }   // namespace ns_hkbDetectCloseToGroundModifier_getInternalState
 
@@ -83,14 +83,14 @@ struct hkbDetectCloseToGroundModifierRecord
 struct hkbDetectCloseToGroundModifier
 {
     char pad00[0x78];
-    unsigned char value;
+    unsigned char m_isCloseToGround;
 
     void setInternalState(const hkbDetectCloseToGroundModifierRecord* in);
 };
 
 void hkbDetectCloseToGroundModifier::setInternalState(const hkbDetectCloseToGroundModifierRecord* internalStateIn)
 {
-    value = internalStateIn->value;
+    m_isCloseToGround = internalStateIn->value;
 }
 }   // namespace ns_hkbDetectCloseToGroundModifier_setInternalState
 
@@ -100,14 +100,14 @@ struct Object;
 struct Object
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
 };
 
 extern unsigned char hkbDetectCloseToGroundModifierInternalState_vftable[];
 
 Object* hkbDetectCloseToGroundModifierInternalState_ctor(Object* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkbDetectCloseToGroundModifierInternalState_vftable;
     return apArg1;
 }

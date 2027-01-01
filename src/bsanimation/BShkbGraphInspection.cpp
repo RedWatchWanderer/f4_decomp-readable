@@ -133,9 +133,9 @@ class hkbNode;
 class hkbBindable : public hkReferencedObject {
 public:
     hkbVariableBindingSet* m_variableBindingSet;
-    hkbBindable** m_cachedBindablesData;
-    int m_cachedBindablesSize;
-    int m_cachedBindablesCapacity;
+    hkbBindable** m_cachedBindables_m_data;
+    int m_cachedBindables_m_size;
+    int m_cachedBindables_m_capacityAndFlags;
     bool m_areBindablesCached;
     bool m_hasEnableChanged;
 };
@@ -167,9 +167,9 @@ public:
     // src: PC_PDB_2019 hkbStateMachine::StateInfo (layout)
     class StateInfo : public hkbBindable {
     public:
-        hkbStateListener** m_listenersData;
-        int m_listenersSize;
-        int m_listenersCapacity;
+        hkbStateListener** m_listeners_m_data;
+        int m_listeners_m_size;
+        int m_listeners_m_capacityAndFlags;
         void* m_enterNotifyEvents;
         void* m_exitNotifyEvents;
         void* m_transitions;
@@ -195,9 +195,9 @@ public:
     int8_t m_startStateMode;
     int8_t m_selfTransitionMode;
     bool m_isActive;
-    StateInfo** m_statesData;
-    int m_statesSize;
-    int m_statesCapacity;
+    StateInfo** m_states_m_data;
+    int m_states_m_size;
+    int m_states_m_capacityAndFlags;
 };
 
 // src: PC_PDB_2019 hkbContext (layout, up to the behavior)
@@ -260,13 +260,13 @@ protected:
 // src: PC_PDB_2019 0x14172aa00
 bool SearchAllStateMachineChildrenFunctor::operator()(const hkbContext& arContext, hkbStateMachine& arStateMachine, RecursionParameters& arRecursionParams, BSScrapArray<StateRecursionData>& arNodesToRecurse)
 {
-    int inumStates = arStateMachine.m_statesSize;
+    int inumStates = arStateMachine.m_states_m_size;
     hkbBehaviorGraph* plocalBehavior = arContext.m_behavior;
     if (arNodesToRecurse.size + inumStates > arNodesToRecurse.capacity) {
         arNodesToRecurse.Reserve(arNodesToRecurse.size + inumStates);
     }
     for (int i = 0; i < inumStates; ++i) {
-        hkbStateMachine::StateInfo* rstateInfo = arStateMachine.m_statesData[i];
+        hkbStateMachine::StateInfo* rstateInfo = arStateMachine.m_states_m_data[i];
         hkbGenerator* generator = CheckStateInfo(arStateMachine, i);
         if (generator) {
             StateRecursionData data;
@@ -455,16 +455,16 @@ struct QueryResult;
 struct WorldObject
 {
     std::aligned_storage<0x80, 8>::type objectState;
-    CollisionWorld* world;
+    CollisionWorld* m_behaviorGraph;
 };
 
 struct QueryContext
 {
-    WorldObject* object;
-    CollisionWorld* world;
+    WorldObject* m_character;
+    CollisionWorld* m_rootBehavior;
     std::aligned_storage<0x40, 8>::type queryState;
-    CollisionFilter* filter;
-    CollisionConfig* config;
+    CollisionFilter* m_physicsInterface;
+    CollisionConfig* m_attachmentManager;
 };
 
 QueryContext* hkbContext_ctor_hkbCharacter(QueryContext* context, WorldObject* object, CollisionFilter* filter, CollisionConfig* config);
@@ -475,7 +475,7 @@ bool BShkbUtils_GraphInspection(const Query* arConfig, WorldObject* arCharacter,
 {
     QueryContext context;
     hkbContext_ctor_hkbCharacter(&context, arCharacter, 0, 0);
-    CollisionWorld* pgraph = arCharacter->world;
+    CollisionWorld* pgraph = arCharacter->m_behaviorGraph;
     const bool hit = pgraph && BShkbUtils_GraphInspectionFromNode(arConfig, arInspect, &context, pgraph);
     hkbContext_dtor(&context);
     return hit;
@@ -499,13 +499,13 @@ struct hkbBehaviorGraph;
 struct hkbCharacter
 {
     char data[0x80];
-    hkbBehaviorGraph* behavior;
+    hkbBehaviorGraph* m_behaviorGraph;
 };
 
 struct hkbBehaviorGraph
 {
     char data[0x110];
-    hkbVariableValueSet* wildcardFlags;
+    hkbVariableValueSet* m_variableValueSet;
     char data2[0x178 - 0x118];
     void* m_internalToRootVariableIdMap_m_data;
 };
@@ -521,15 +521,15 @@ public:
 
 struct hkArray
 {
-    void* data;
-    int size;
-    int capacity;
+    void* m_data;
+    int m_size;
+    int m_capacityAndFlags;
 };
 
 struct StateInfo
 {
     char data[0x58];
-    hkbGenerator* clip;
+    hkbGenerator* m_generator;
 };
 
 class hkbStateMachine
@@ -564,7 +564,7 @@ hkbGenerator* FindClipInStateMachine(hkbStateMachine& arStateMachine, const hkbC
     const hkbContext* context = &arContext;
     int stateId = aiStartStateID;
 
-    if (aiStartStateID == -1 && arStateMachine.m_states.size > 0)
+    if (aiStartStateID == -1 && arStateMachine.m_states.m_size > 0)
     {
         stateId = arStateMachine.m_startStateId;
         if (!abInitiallyInactive)
@@ -573,12 +573,12 @@ hkbGenerator* FindClipInStateMachine(hkbStateMachine& arStateMachine, const hkbC
         if (arStateMachine.m_startStateMode == 1)
         {
             hkbBehaviorGraph* root = arContext.m_rootBehavior;
-            hkbBehaviorGraph* graph = root ? root : arContext.m_character->behavior;
+            hkbBehaviorGraph* graph = root ? root : arContext.m_character->m_behaviorGraph;
             if (!graph)
                 goto foundState;
             if (!root)
-                root = arContext.m_character->behavior;
-            if (!root->wildcardFlags)
+                root = arContext.m_character->m_behaviorGraph;
+            if (!root->m_variableValueSet)
                 goto foundState;
             hkbBehaviorGraph* behavior = arContext.m_behavior;
             if (!behavior)
@@ -591,12 +591,12 @@ hkbGenerator* FindClipInStateMachine(hkbStateMachine& arStateMachine, const hkbC
 
 foundState:
     int index = arStateMachine.getStateIndex(stateId);
-    if (index < 0 || index >= arStateMachine.m_states.size)
+    if (index < 0 || index >= arStateMachine.m_states.m_size)
         return nullptr;
 
     index = arStateMachine.getStateIndex(stateId);
-    StateInfo* info = ((StateInfo**)arStateMachine.m_states.data)[index];
-    hkbGenerator* clip = info->clip;
+    StateInfo* info = ((StateInfo**)arStateMachine.m_states.m_data)[index];
+    hkbGenerator* clip = info->m_generator;
     return clip ? clip : nullptr;
 }
 }   // namespace ns_FindClipInStateMachine
@@ -673,23 +673,23 @@ struct ScrapArrayItem
 
 
 // The array itself: the allocator state followed by the live element count.
-struct ScrapArray : BSScrapArrayAllocator
+struct BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator : BSScrapArrayAllocator
 {
-    uint32_t count;          // 0x18
+    uint32_t iSize;          // 0x18
 };
 
 void BSTArrayBase_SetAllocSize(uint32_t* count, BSTArrayAllocatorFunctor<BSScrapArrayAllocator>* allocator,
                    uint32_t capacity, uint32_t required, uint32_t itemSize);
 
 // Makes room for `extraCount` more elements, growing the block when the count would pass the capacity.
-void AllocateSufficient_BShkbUtils_StateRecursionData_BSScrapArrayAllocator(ScrapArray* arArray, uint32_t auiNumToAdd)
+void AllocateSufficient_BShkbUtils_StateRecursionData_BSScrapArrayAllocator(BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator* arArray, uint32_t auiNumToAdd)
 {
-    const uint32_t required = arArray->count + auiNumToAdd;
+    const uint32_t required = arArray->iSize + auiNumToAdd;
     const uint32_t capacity = arArray->capacity;
     if (required > capacity)
     {
         BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(arArray);
-        BSTArrayBase_SetAllocSize(&arArray->count, &allocator, capacity, required, sizeof(ScrapArrayItem));
+        BSTArrayBase_SetAllocSize(&arArray->iSize, &allocator, capacity, required, sizeof(ScrapArrayItem));
     }
 }
 }   // namespace ns_AllocateSufficient_BShkbUtils_StateRecursionData_BSScrapArrayAllocator
@@ -828,23 +828,23 @@ BlockTree* BSTScrapSet_hkbNode_ctor_uint(BlockTree* tree)
 
 // @f4 0x14172cc00
 namespace ns_BSScrapArray_BShkbUtils_StateRecursionData_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSScrapArray_BShkbUtils_StateRecursionData {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSScrapArray_BShkbUtils_StateRecursionData_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSScrapArray_BShkbUtils_StateRecursionData* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSScrapArray_BShkbUtils_StateRecursionData_dtor()
+void BSScrapArray_BShkbUtils_StateRecursionData::BSScrapArray_BShkbUtils_StateRecursionData_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -854,23 +854,23 @@ void AllocatorArray::BSScrapArray_BShkbUtils_StateRecursionData_dtor()
 
 // @f4 0x14172cc30  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator_dtor()
+void BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator::BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }

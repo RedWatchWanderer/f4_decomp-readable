@@ -113,16 +113,16 @@ struct BoxAxis {
 
 struct Box {
   BoxAttributes attributes;
-  __declspec(align(16)) BoxAxis axes[3];
-  NiPoint3 center, extent;
+  __declspec(align(16)) BoxAxis Orientation[3];
+  NiPoint3 Center, HalfExtents;
 
   void setRotation(float angle) {
     float sine, cosine;
     DirectX_XMScalarSinCos(&sine, &cosine, angle);
     __m128 right = _mm_unpacklo_ps(_mm_set_ss(cosine), _mm_set_ss(sine));
-    axes[0] = right;
-    axes[1] = _mm_mul_ps(_mm_shuffle_ps(right, right, 0xe1), DirectX_g_XMNegateX);
-    axes[2] = DirectX_g_XMIdentityR2;
+    Orientation[0] = right;
+    Orientation[1] = _mm_mul_ps(_mm_shuffle_ps(right, right, 0xe1), DirectX_g_XMNegateX);
+    Orientation[2] = DirectX_g_XMIdentityR2;
   }
 };
 
@@ -154,12 +154,12 @@ void CombatMathUtilities_CreateBoundingBox(const ScrapPoints &arLocationArray, f
   lo -= arOffset;
   Box box;
   const NiPoint3 span = hi - lo;
-  box.extent.x = span.x * 0.5f;
-  box.extent.y = span.y * 0.5f;
-  box.extent.z = span.z * 0.5f;
-  BSUtilities_RotateVector_2((lo + hi) * 0.5f, -afDirection, box.center, 2);
-  const NiPoint3 worldCenter = box.center + center;
+  box.HalfExtents.x = span.x * 0.5f;
+  box.HalfExtents.y = span.y * 0.5f;
+  box.HalfExtents.z = span.z * 0.5f;
+  BSUtilities_RotateVector_2((lo + hi) * 0.5f, -afDirection, box.Center, 2);
+  const NiPoint3 worldCenter = box.Center + center;
   box.setRotation(-afDirection);
-  box.center = worldCenter;
+  box.Center = worldCenter;
   arBox = box;
 }

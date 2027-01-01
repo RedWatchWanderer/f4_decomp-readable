@@ -17,38 +17,38 @@ extern float NiPoint3_UNIT_ALL_z;
 // Hash table with an end-of-list sentinel, cleared by BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256.
 struct HashTableA
 {
-    HashTableA() : capacity(0), freeCount(0), freeOffset(0), sentinel(&BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256), entries(0) {}
+    HashTableA() : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(&BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256), pTable(0) {}
     ~HashTableA() { BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(this); }
 
     uint32_t unk00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-    uint32_t* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    uint32_t* pTerminator;
     uint64_t unk18;
-    void* entries;
+    void* pTable;
 };
 
 // Hash table with an end-of-list sentinel, cleared by BSTScatterTableBase_dtor_NiObject_bool_256.
 struct HashTableB
 {
-    HashTableB() : capacity(0), freeCount(0), freeOffset(0), sentinel(&BSTScatterTableKernel_deadbeef_NiObject_bool_256), entries(0) {}
+    HashTableB() : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(&BSTScatterTableKernel_deadbeef_NiObject_bool_256), pTable(0) {}
     ~HashTableB() { BSTScatterTableBase_dtor_NiObject_bool_256(this); }
 
     uint32_t unk00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-    uint32_t* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    uint32_t* pTerminator;
     uint64_t unk18;
-    void* entries;
+    void* pTable;
 };
 
 struct RequestData
 {
     RequestData()
-        : unk60(NiObjectNET_ms_eCopyType), unk64(NiObjectNET_ms_cAppendCharacter), unk68(NiPoint3_UNIT_ALL), unk6C(NiPoint3_UNIT_ALL_y),
-          unk70(NiPoint3_UNIT_ALL_z)
+        : m_eCopyType(NiObjectNET_ms_eCopyType), m_cAppendChar(NiObjectNET_ms_cAppendCharacter), Scale_x(NiPoint3_UNIT_ALL), Scale_y(NiPoint3_UNIT_ALL_y),
+          Scale_z(NiPoint3_UNIT_ALL_z)
     {
     }
 
@@ -56,11 +56,11 @@ struct RequestData
     HashTableA unk08;
     uint64_t unk30;
     HashTableB unk38;
-    uint32_t unk60;
-    uint8_t unk64;
-    float unk68;
-    float unk6C;
-    float unk70;
+    uint32_t m_eCopyType;
+    uint8_t m_cAppendChar;
+    float Scale_x;
+    float Scale_y;
+    float Scale_z;
 };
 
 struct NiObject

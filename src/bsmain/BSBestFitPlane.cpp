@@ -139,7 +139,7 @@ struct Transform
     char pad10[8];
     float c;                // 0x18
     char pad1c[0x20];
-    uint8_t keepSign;       // 0x3c
+    uint8_t m_bIsRotation;       // 0x3c
 };
 
 void SinglePrecision_Eigen_Tridiagonal(Transform* self);
@@ -151,7 +151,7 @@ void SinglePrecision_Eigen_DecrSortEigenStuff(Transform* self)
     SinglePrecision_Eigen_Tridiagonal(self);
     SinglePrecision_Eigen_QLAlgorithm(self);
     SinglePrecision_Eigen_DecreasingSort(self);
-    if (!self->keepSign)
+    if (!self->m_bIsRotation)
     {
         self->a = -self->a;
         self->b = -self->b;

@@ -9,18 +9,18 @@ public:
     // Appends one byte, growing the buffer when it is full.  src: reasoned name
     void WriteByte(uint8_t a_value)
     {
-        const uint32_t newPosition = position + 1;
-        if (newPosition > capacity) {
+        const uint32_t newPosition = iBufferPosition + 1;
+        if (newPosition > iBufferSize) {
             ExpandBuffer(newPosition);
         }
-        buffer[position] = a_value;
-        position = newPosition;
+        Buffer[iBufferPosition] = a_value;
+        iBufferPosition = newPosition;
     }
 
     uint64_t unk00;
-    uint8_t* buffer;
-    uint32_t capacity;
-    uint32_t position;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 
 protected:
     void ExpandBuffer(uint32_t a_size);   // src: PC_PDB_2019 0x140d0a110
@@ -101,7 +101,7 @@ public:
     explicit PathingStreamSaveGame(BGSSaveGameBuffer* a_buffer);   // src: PC_PDB_2019 0x140f3fe10
     virtual ~PathingStreamSaveGame();                               // src: PC_PDB_2019 0x140f3fe30
 
-    BGSSaveGameBuffer* buffer;
+    BGSSaveGameBuffer* apSaveGameBuffer;
 };
 
 class CombatPathingSearchPolicyStandard
@@ -110,7 +110,7 @@ public:
     void SaveGame(BGSSaveGameBuffer* a_buffer) const;
 
     uint64_t pSearch;
-    BSTSmartPointer<BSPathingRequest> object;
+    BSTSmartPointer<BSPathingRequest> pRequest;
     bool bBackwardSearch;
     bool bLargeActor;
     bool bCanWalk;
@@ -122,7 +122,7 @@ public:
 void CombatPathingSearchPolicyStandard::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 {
     PathingStreamSaveGame stream(apSaveGameBuffer);
-    BSTSmartPointer<BSPathingRequest> sprequest(object);
+    BSTSmartPointer<BSPathingRequest> sprequest(pRequest);
     BSPathingStream::Trait<BSTSmartPointer<BSPathingRequest> >::Write(stream, sprequest);
     apSaveGameBuffer->WriteByte(bBackwardSearch);
     apSaveGameBuffer->WriteByte(bLargeActor);

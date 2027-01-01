@@ -56,13 +56,13 @@ int hkSocket_ReaderAdapter_read(ReaderAdapter* stream, void* buf, int nbytes)
 
 // @f4 0x141997800  Havok/common/base/system/io/socket/hkSocket.cpp:188
 namespace ns_hkSocket_ReaderAdapter_isOk {
-struct Object;
+struct hkSocket_ReaderAdapter;
 struct hkSocket;
 
-struct Object
+struct hkSocket_ReaderAdapter
 {
     uint8_t pad0[0x10];
-    hkSocket* m10; // +0x10
+    hkSocket* m_socket; // +0x10
 };
 
 struct hkSocket
@@ -75,9 +75,9 @@ struct hkSocket
 };
 
 
-void* hkSocket_ReaderAdapter_isOk(Object* apArg1, void* apArg2)
+void* hkSocket_ReaderAdapter_isOk(hkSocket_ReaderAdapter* apArg1, void* apArg2)
 {
-    apArg1->m10->isOk(apArg2);
+    apArg1->m_socket->isOk(apArg2);
     return apArg2;
 }
 }   // namespace ns_hkSocket_ReaderAdapter_isOk
@@ -118,13 +118,13 @@ int hkSocket_WriterAdapter_write(WriterAdapter* stream, char* buf, int nbytes)
 
 // @f4 0x1419978b0  Havok/common/base/system/io/socket/hkSocket.cpp:210
 namespace ns_hkSocket_WriterAdapter_isOk {
-struct Object;
+struct hkSocket_WriterAdapter;
 struct hkSocket;
 
-struct Object
+struct hkSocket_WriterAdapter
 {
     uint8_t pad0[0x10];
-    hkSocket* m10; // +0x10
+    hkSocket* m_socket; // +0x10
 };
 
 struct hkSocket
@@ -137,9 +137,9 @@ struct hkSocket
 };
 
 
-void* hkSocket_WriterAdapter_isOk(Object* apArg1, void* apArg2)
+void* hkSocket_WriterAdapter_isOk(hkSocket_WriterAdapter* apArg1, void* apArg2)
 {
-    apArg1->m10->isOk(apArg2);
+    apArg1->m_socket->isOk(apArg2);
     return apArg2;
 }
 }   // namespace ns_hkSocket_WriterAdapter_isOk

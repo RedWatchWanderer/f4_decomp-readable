@@ -33,9 +33,9 @@ struct hkbBehaviorReferenceGenerator
     uint8_t pad8[0x48];
     unsigned char m50; // +0x50
     uint8_t pad51[0x27];
-    void* m78; // +0x78
+    void* m_syncInfo; // +0x78
     uint8_t pad80[0x8];
-    unsigned char m88; // +0x88
+    void* m_behaviorName; // +0x88
 };
 
 extern unsigned char hkbGenerator_vftable[];
@@ -50,8 +50,8 @@ void* hkbBehaviorReferenceGenerator_ctor(hkbBehaviorReferenceGenerator* apArg1)
     apArg1->m0 = hkbGenerator_vftable;
     hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
     apArg1->m0 = hkbBehaviorReferenceGenerator_vftable;
-    apArg1->m78 = 0;
-    hkStringPtr_ctor(&apArg1->m88);
+    apArg1->m_syncInfo = 0;
+    hkStringPtr_ctor(&apArg1->m_behaviorName);
     return apArg1;
 }
 }   // namespace ns_hkbBehaviorReferenceGenerator_ctor
@@ -119,11 +119,11 @@ struct hkbBehaviorReferenceGenerator
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
-    void* m30; // +0x30
+    void* m_userData; // +0x30
     uint8_t pad38[0x50];
     unsigned char m88; // +0x88
     uint8_t pad89[0x7];
-    void* m90; // +0x90
+    void* m_behavior; // +0x90
 };
 
 extern unsigned char hkbBehaviorReferenceGenerator_vftable[];
@@ -152,9 +152,9 @@ static inline void HkRemoveReference(void* p)
 void hkbBehaviorReferenceGenerator_dtor(hkbBehaviorReferenceGenerator* apArg1)
 {
     apArg1->m0 = hkbBehaviorReferenceGenerator_vftable;
-    if (apArg1->m90 != 0 && apArg1->m30 == 0)
+    if (apArg1->m_behavior != 0 && apArg1->m_userData == 0)
     {
-        HkRemoveReference(apArg1->m90);
+        HkRemoveReference(apArg1->m_behavior);
     }
     hkStringPtr_dtor(&apArg1->m88);
     hkbGenerator_dtor(apArg1);
@@ -394,9 +394,9 @@ struct hkbCharacter
 struct hkbBehaviorReferenceGenerator
 {
     uint8_t pad0[0x78];
-    hkbGeneratorSyncInfo* m78; // +0x78
+    hkbGeneratorSyncInfo* m_syncInfo; // +0x78
     uint8_t pad80[0x10];
-    void* m90; // +0x90
+    void* m_behavior; // +0x90
 };
 
 struct Object4
@@ -436,9 +436,9 @@ void hkbBehaviorReferenceGenerator_updateSync(hkbBehaviorReferenceGenerator* apA
     {
         value = context.m_character->m_behaviorGraph;
     }
-    Object4* result = (Object4*)(hkbBehaviorGraph_getNodeClone(value, apArg1->m90));
+    Object4* result = (Object4*)(hkbBehaviorGraph_getNodeClone(value, apArg1->m_behavior));
     void* value8 = result->m78;
-    if (apArg1->m78 == 0)
+    if (apArg1->m_syncInfo == 0)
     {
         void* value3 = result->m78;
         Object5* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -449,11 +449,11 @@ void hkbBehaviorReferenceGenerator_updateSync(hkbBehaviorReferenceGenerator* apA
             void* result4 = hkbGeneratorSyncInfo_ctor(result3);
             value7 = result4;
         }
-        apArg1->m78 = (hkbGeneratorSyncInfo*)value7;
+        apArg1->m_syncInfo = (hkbGeneratorSyncInfo*)value7;
         value8 = value3;
     }
-    hkbGeneratorSyncInfo* value9 = apArg1->m78;
-    hkString_memCpy(apArg1->m78, value8, 0xa8);
+    hkbGeneratorSyncInfo* value9 = apArg1->m_syncInfo;
+    hkString_memCpy(apArg1->m_syncInfo, value8, 0xa8);
     value9->m_isMirrored = 0;
 }
 }   // namespace ns_hkbBehaviorReferenceGenerator_updateSync
@@ -466,7 +466,7 @@ class hkbBehaviorGraph
 {
 public:
     uint8_t unknown000[8];
-    uint32_t referenceCount;
+    uint32_t m_memSizeAndRefCount;
 };
 
 class hkbBehaviorReferenceGenerator
@@ -477,22 +477,22 @@ public:
     uint8_t unknown000[0x30];
     uint64_t m_userData;
     uint8_t unknown038[0x58];
-    hkbBehaviorGraph* behaviorReference;
+    hkbBehaviorGraph* m_behavior;
 };
 
 void hkbBehaviorReferenceGenerator::setBehavior(hkbBehaviorGraph* behavior)
 {
-    behaviorReference = behavior;
-    if (behavior != 0 && m_userData == 0 && ((behavior->referenceCount >> 16) & 0xFFFF) != 0)
+    m_behavior = behavior;
+    if (behavior != 0 && m_userData == 0 && ((behavior->m_memSizeAndRefCount >> 16) & 0xFFFF) != 0)
     {
         uint32_t current;
         uint32_t updated;
         do
         {
-            current = behavior->referenceCount;
+            current = behavior->m_memSizeAndRefCount;
             updated = (current + 1) ^ current;
             updated = (updated & 0xffff) ^ current;
-        } while (_InterlockedCompareExchange((long*)&behavior->referenceCount, (long)updated, (long)current) != (long)current);
+        } while (_InterlockedCompareExchange((long*)&behavior->m_memSizeAndRefCount, (long)updated, (long)current) != (long)current);
     }
 }
 

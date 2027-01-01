@@ -167,11 +167,11 @@ protected:
 class BGSProcessContext {
 public:
   struct Data {
-    Actor *pActor;
-  } *pData;
-  IProcedureTreeExecState *pExecState;
+    Actor *rProcessingActor;
+  } *rParams;
+  IProcedureTreeExecState *rExecState;
   void SetNodeFailed();
-  Actor *GetActor() const { return pData->pActor; }
+  Actor *GetActor() const { return rParams->rProcessingActor; }
 };
 
 class BGSProcedureDialogueActivate {
@@ -189,7 +189,7 @@ void BGSProcedureDialogueActivate::Process(BGSProcessContext &arContext) const {
   if (!arContext.GetActor()->pCurrentProcess)
     return;
   BGSProcedureDialogueActivateExecState *rexecState =
-      static_cast<BGSProcedureDialogueActivateExecState *>(arContext.pExecState);
+      static_cast<BGSProcedureDialogueActivateExecState *>(arContext.rExecState);
   NiPointer<TESObjectREFR> spactorToSpeakTo;
   RefrHandles::GetSmartPointer(rexecState->GetActorToSpeakTo(), spactorToSpeakTo);
   if (!spactorToSpeakTo) {
@@ -324,7 +324,7 @@ public:
     BSTSmartPointer<BSPathingRequest> spPathRequest;     // +0x18
     BSPointerHandle<Actor> hActorToSpeakTo;              // +0x20
     float fEventWaitTimer;                               // +0x24
-    uint64_t uiUnknown28;                                // +0x28 BGSTopicSubtypeUnion TopicSelection (layout unknown)
+    uint64_t TopicSelection;                                // +0x28 BGSTopicSubtypeUnion TopicSelection (layout unknown)
     BGSProcedureDialogueExecState* pDialogueExecState;   // +0x30
     bool bHeadTrackTarget;                               // +0x38
     bool bSceneRequested;                                // +0x39
@@ -359,7 +359,7 @@ public:
     uint64_t SourceFiles_pArray;
     uint64_t field10;
     uint64_t field18;
-    uint32_t flags;
+    uint32_t PackData_iPackFlags;
 };
 
 class BSHandleRefObject
@@ -399,35 +399,35 @@ template <class T>
 class NiPointer
 {
 public:
-    NiPointer() : pObject(0) {}
+    NiPointer() : m_pObject(0) {}
     ~NiPointer()
     {
-        if (pObject != 0)
-            pObject->refObject.DecRefCount();
+        if (m_pObject != 0)
+            m_pObject->refObject.DecRefCount();
     }
 
     NiPointer& operator=(T* obj)
     {
-        if (pObject != obj)
+        if (m_pObject != obj)
         {
             if (obj != 0)
                 obj->refObject.IncRefCount();
-            T* prev = pObject;
-            pObject = obj;
+            T* prev = m_pObject;
+            m_pObject = obj;
             if (prev != 0)
                 prev->refObject.DecRefCount();
         }
         return *this;
     }
 
-    T* pObject;
+    T* m_pObject;
 };
 
 template <int Bits, int GenBits>
 class BSUntypedPointerHandle
 {
 public:
-    uint32_t handle;
+    uint32_t iBits;
 };
 
 template <class T, class Handle>
@@ -453,7 +453,7 @@ class BSPointerHandleManagerInterface
 public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& handle, NiPointer<T>& outPtr)
     {
-        uint32_t raw = handle.handle.handle;
+        uint32_t raw = handle.handle.iBits;
         if (raw != 0)
         {
             uint32_t index = raw & 0x1FFFFFu;
@@ -462,9 +462,9 @@ public:
             T* candidate = entry.object ? reinterpret_cast<T*>(reinterpret_cast<char*>(entry.object) - 0x20) : 0;
             outPtr = candidate;
             if ((entry.flags & 0x4000000u) == 0 || (entry.flags & 0x3E00000u) != age ||
-                ((static_cast<uint32_t>(outPtr.pObject->refObject.uiRefCount) >> 11) != index))
+                ((static_cast<uint32_t>(outPtr.m_pObject->refObject.uiRefCount) >> 11) != index))
             {
-                handle.handle.handle = 0;
+                handle.handle.iBits = 0;
                 outPtr = 0;
             }
         }
@@ -472,7 +472,7 @@ public:
         {
             outPtr = 0;
         }
-        return outPtr.pObject != 0;
+        return outPtr.m_pObject != 0;
     }
 };
 
@@ -587,12 +587,12 @@ void BGSProcedureDialogueActivateExecState::RecycleChildren()
 {
     NiPointer<Actor> spactorToSpeakTo;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActorToSpeakTo, spactorToSpeakTo);
-    if (spactorToSpeakTo.pObject != 0)
+    if (spactorToSpeakTo.m_pObject != 0)
     {
-        TESPackage* ppack = spactorToSpeakTo.pObject->GetCurrentPackage();
-        if (ppack != 0 && ((static_cast<uint8_t>(ppack->flags >> 5)) & 1) != 0)
+        TESPackage* ppack = spactorToSpeakTo.m_pObject->GetCurrentPackage();
+        if (ppack != 0 && ((static_cast<uint8_t>(ppack->PackData_iPackFlags >> 5)) & 1) != 0)
         {
-            spactorToSpeakTo.pObject->EndInterruptPackage(false);
+            spactorToSpeakTo.m_pObject->EndInterruptPackage(false);
         }
     }
 
@@ -825,7 +825,7 @@ public:
     PathingStreamLoadGame(BGSLoadGameBuffer* apBuffer);
     virtual ~PathingStreamLoadGame();
 
-    BGSLoadGameBuffer* pBuffer;
+    BGSLoadGameBuffer* apLoadGameBuffer;
 };
 
 // src: PC_PDB_2019 (BSPathingStream::Trait<T>)
@@ -1208,10 +1208,10 @@ public:
     bool IsDeleted() const { return (uint8_t)(iFormFlags >> 5) & 1; }
     bool IsDisabled() const { return (uint8_t)(iFormFlags >> 11) & 1; }
 
-    TESFile** pSourceFiles;
+    TESFile** SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
-    uint16_t iInGameFormFlags;
+    uint16_t sInGameFormFlags;
     uint8_t cFormType;
 };
 
@@ -1228,7 +1228,7 @@ public:
 class Actor : public TESObjectREFR {
 public:
     uint8_t unk030[0x2d0];
-    AIProcess* currentProcess;  // +0x300
+    AIProcess* pCurrentProcess;  // +0x300
 
     // Actor::IsPathingComplete.  src: PC_PDB_2019 0x140daf7c0
     bool IsPathingComplete();
@@ -1361,7 +1361,7 @@ public:
 
     uint32_t iLocation;
     uint32_t iActor1;
-    uint32_t iActor2;
+    uint32_t hActor1;
 };
 
 // BGSDialogueEvent's registered story event index (static member).
@@ -1406,7 +1406,7 @@ void BGSProcedureDialogueActivateExecState::ProcessLow(BGSProcessContext& arCont
 {
     Actor* ractor = arContext.rParams.pActor;
     NiPointer<Actor> sptargetActor;
-    if (ractor->currentProcess) {
+    if (ractor->pCurrentProcess) {
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActorToSpeakTo, sptargetActor);
         if (sptargetActor) {
             if (!sptargetActor->IsDeleted() && !sptargetActor->IsDisabled()) {
@@ -1469,7 +1469,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray unk08;
+    ParameterArray Parameters;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

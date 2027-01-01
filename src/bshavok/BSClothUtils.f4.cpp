@@ -307,7 +307,7 @@ public:
     class SetForEachConstShimFunctor
     {
     public:
-        const FUNCTOR* m_pFunctor;   // 0x00
+        const FUNCTOR* rFunctor;   // 0x00
     };
 
     // src: reasoned (the set's ForEach wraps the functor in the shim and walks the table)
@@ -315,7 +315,7 @@ public:
     void ForEach(const FUNCTOR& arFunctor) const
     {
         SetForEachConstShimFunctor<FUNCTOR> shim;
-        shim.m_pFunctor = &arFunctor;
+        shim.rFunctor = &arFunctor;
         BSTScatterTableBase_ForEachImpl_lambda_fbc51225(&shim);
     }
 
@@ -808,28 +808,28 @@ public:
     // src: PC_PDB_2019 0x141db2020
     virtual ~BSTriShapeBuffer();
 
-    NiPointer<BSTriShape> shape;
-    __m128* tempBuffer0;
-    __m128* tempBuffer1;
-    __m128* tempBuffer2;
-    __m128* tempBuffer3;
+    NiPointer<BSTriShape> spTriShape;
+    __m128* pPositionBuffer;
+    __m128* pNormalBuffer;
+    __m128* pBiNormalBuffer;
+    __m128* pTangentBuffer;
 };
 
 BSTriShapeBuffer::~BSTriShapeBuffer()
 {
-    __m128* buffer0 = tempBuffer0;
+    __m128* buffer0 = pPositionBuffer;
     if (buffer0) {
         MemoryManager::Instance().Deallocate(buffer0, true);
     }
-    __m128* buffer1 = tempBuffer1;
+    __m128* buffer1 = pNormalBuffer;
     if (buffer1) {
         MemoryManager::Instance().Deallocate(buffer1, true);
     }
-    __m128* buffer2 = tempBuffer2;
+    __m128* buffer2 = pBiNormalBuffer;
     if (buffer2) {
         MemoryManager::Instance().Deallocate(buffer2, true);
     }
-    __m128* buffer3 = tempBuffer3;
+    __m128* buffer3 = pTangentBuffer;
     if (buffer3) {
         MemoryManager::Instance().Deallocate(buffer3, true);
     }

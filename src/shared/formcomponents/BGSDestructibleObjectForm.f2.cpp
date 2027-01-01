@@ -109,7 +109,7 @@ public:
     static void AddCompileIndex(unsigned int& auiFormID, TESFile* apFile);
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
 
-    TESFileArray* pSourceFiles;          // 0x08
+    TESFileArray* SourceFiles;          // 0x08
     unsigned int iFormFlags;     // 0x10
     unsigned int iFormID;        // 0x14
     unsigned short sInGameFormFlags; // 0x18
@@ -124,32 +124,32 @@ public:
     unsigned long long unk020;
     unsigned long long unk028;
     unsigned long long unk030;
-    unsigned long long unk038;
+    unsigned long long ObjectTemplate_ItemA_pBuffer;
     unsigned long long unk040;
     unsigned long long unk048;
     unsigned long long unk050;
-    unsigned long long unk058;
-    unsigned long long unk060;
+    unsigned long long PreviewTransform_pTransform;
+    unsigned long long SoundTagComponent;
     unsigned long long unk068;
-    unsigned long long unk070;
+    unsigned long long strFullName;
     unsigned long long unk078;
-    unsigned long long unk080;
-    unsigned long long unk088;
-    unsigned long long unk090;
-    unsigned long long unk098;
+    unsigned long long cModel;
+    unsigned long long pTexturesA;
+    unsigned long long pMaterialsA;
+    unsigned long long pAddonsA;
     unsigned long long unk0a0;
     unsigned long long unk0a8;
-    unsigned long long unk0b0;
+    unsigned long long pFormEnchanting;
     unsigned long long unk0b8;
     unsigned long long unk0c0;
     unsigned long long unk0c8;
-    unsigned long long unk0d0;
-    unsigned long long unk0d8;
-    unsigned long long unk0e0;
-    unsigned long long unk0e8;
-    unsigned long long unk0f0;
-    unsigned long long unk0f8;
-    unsigned long long unk100;
+    unsigned long long pFormImageSpaceModifying;
+    unsigned long long Data_pLight;
+    unsigned long long Data_pSound1;
+    unsigned long long Data_pSound2;
+    unsigned long long Data_pImpactDataSet;
+    unsigned long long Data_pImpactPlacedObject;
+    unsigned long long Data_pSpawnProjectile;
     unsigned long long unk108;
     unsigned long long unk110;
     unsigned long long unk118;
@@ -193,8 +193,8 @@ struct DestructibleObjectStage
     };                           // 0x10
     unsigned int iDebrisCount;          // 0x18
     unsigned int pad1c;          // 0x1c
-    BGSModelMaterialSwap* pModel; // 0x20
-    void* pReplacementName;      // 0x28
+    BGSModelMaterialSwap* pReplacementModel; // 0x20
+    void* cSequenceName;      // 0x28
 };
 
 struct DestructibleObjectData
@@ -245,8 +245,8 @@ void BGSDestructibleObjectForm::InitComponent(TESForm* apOwner)
             if (!pData->ppStages[i]->pDebris && apOwner)
                 apOwner->GetFormEditorIDLength();
         }
-        if (pData->ppStages[i]->pModel)
-            pData->ppStages[i]->pModel->InitComponent(apOwner);
+        if (pData->ppStages[i]->pReplacementModel)
+            pData->ppStages[i]->pReplacementModel->InitComponent(apOwner);
     }
 
     if (pData)
@@ -317,7 +317,7 @@ public:
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 class TESBoundObject : public TESForm {};
-struct OBJ_REFR { NiPoint3A rotation, position; TESBoundObject* baseObject; }; // inferred from reference transform and base-form uses
+struct OBJ_REFR { NiPoint3A Angle, Location; TESBoundObject* pObjectReference; }; // inferred from reference transform and base-form uses
 
 class ExtraDataList
 {
@@ -376,21 +376,21 @@ public:
 class DestructibleObjectStage
 {
 public:
-    unsigned char uiUnknown00; // meaning unknown
-    unsigned char healthPercent;
-    unsigned int selfDamage;
-    BGSExplosion* explosion;
-    BGSDebris* debris;
-    unsigned int debrisCount;
-    BGSModelMaterialSwap* replacementModel;
+    unsigned char cModelDamageStage; // meaning unknown
+    unsigned char cHealthPercentage;
+    unsigned int iSelfDamagePerSecond;
+    BGSExplosion* pExplosion;
+    BGSDebris* pDebris;
+    unsigned int iDebrisCount;
+    BGSModelMaterialSwap* pReplacementModel;
 };
 
 class DestructibleObjectData
 {
 public:
-    unsigned int maxHealth;
-    unsigned char stageCount;
-    DestructibleObjectStage** stages;
+    unsigned int iHealth;
+    unsigned char cNumStages;
+    DestructibleObjectStage** pStagesArray;
 };
 
 class BGSDestructibleObjectForm : public BaseFormComponent
@@ -417,27 +417,27 @@ void BGSDestructibleObjectForm::ApplyTerminalDamage(TESObjectREFR* apRef)
         return;
 
     unsigned char healthPercent = static_cast<unsigned char>(
-        RoundUpToWholeFloat(fcurrentHealth * 100.0f / pData->maxHealth));
+        RoundUpToWholeFloat(fcurrentHealth * 100.0f / pData->iHealth));
     unsigned char clastStageHealthPercent = 100;
     unsigned int selfDamage = 0;
     TESModel* model = 0;
-    for (unsigned int i = 0; i < pData->stageCount; ++i)
+    for (unsigned int i = 0; i < pData->cNumStages; ++i)
     {
-        DestructibleObjectStage* pstage = pData->stages[i];
-        if (pstage->healthPercent < healthPercent)
+        DestructibleObjectStage* pstage = pData->pStagesArray[i];
+        if (pstage->cHealthPercentage < healthPercent)
         {
             if (!selfDamage)
                 break;
-            if (pstage->replacementModel)
-                model = pstage->replacementModel;
+            if (pstage->pReplacementModel)
+                model = pstage->pReplacementModel;
         }
-        clastStageHealthPercent = pstage->healthPercent;
-        selfDamage = pstage->selfDamage;
+        clastStageHealthPercent = pstage->cHealthPercentage;
+        selfDamage = pstage->iSelfDamagePerSecond;
     }
 
     if (clastStageHealthPercent < healthPercent)
     {
-        apRef->spExtraList.pPtr->SetObjectHealth(clastStageHealthPercent * 0.01f * pData->maxHealth);
+        apRef->spExtraList.pPtr->SetObjectHealth(clastStageHealthPercent * 0.01f * pData->iHealth);
         if (model)
         {
             if (static_cast<bool>((apRef->sInGameFormFlags >> 2) & 1))
@@ -446,7 +446,7 @@ void BGSDestructibleObjectForm::ApplyTerminalDamage(TESObjectREFR* apRef)
                 apRef->DetachAllChildRef3D();
             }
             apRef->Set3D(0, true);
-            apRef->spExtraList.pPtr->SetModelSwap(model, apRef->data.baseObject);
+            apRef->spExtraList.pPtr->SetModelSwap(model, apRef->data.pObjectReference);
             if (static_cast<bool>((apRef->sInGameFormFlags >> 2) & 1))
             {
                 apRef->AttachToParentRef3D();
@@ -468,17 +468,17 @@ class TESBoundObject : public TESForm {
 template <class T, class RefCount>
 class BSTSmartPointer {
 public:
-    T* operator->() const { return pObject; }
-    T* pObject;  // +0x0
+    T* operator->() const { return pPtr; }
+    T* pPtr;  // +0x0
 };
 
 class BSTSmartPointerIntrusiveRefCount;
 
 class OBJ_REFR {
 public:
-    float angle[4];                   // +0x00
-    float location[4];                // +0x10
-    TESBoundObject* objectReference;  // +0x20
+    float Angle[4];                   // +0x00
+    float Location[4];                // +0x10
+    TESBoundObject* pObjectReference;  // +0x20
     uint64_t unk28;                   // +0x28
 };
 
@@ -486,7 +486,7 @@ class BGSInventoryList;
 
 class TESObjectREFR {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0;
+    uint64_t unk00, SourceFiles, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, mLock, pSinksA_pBuffer, unk70, unk78, pPendingRegistersA_pBuffer, unk88, unk90, pPendingUnregistersA_pBuffer, unkA0, unkA8, unkB0;
     TESObjectCELL* pParentCell;                                               // +0xb8
     OBJ_REFR data;                                                            // +0xc0
     LOADED_REF_DATA* pLoadedData;                                             // +0xf0
@@ -497,9 +497,9 @@ public:
 
 class DestructibleObjectData {
 public:
-    uint32_t uiHealth;                    // +0x0
+    uint32_t iHealth;                    // +0x0
     uint8_t cNumStages;                   // +0x4
-    DestructibleObjectStage** ppStages;   // +0x8
+    DestructibleObjectStage** pStagesArray;   // +0x8
 };
 
 
@@ -516,7 +516,7 @@ public:
 int BGSDestructibleObjectForm::CalcDestructionStage(TESObjectREFR* apRef)
 {
     if (apRef) {
-        BGSDestructibleObjectForm* pdestform = GetDestructionForm(apRef->data.objectReference);
+        BGSDestructibleObjectForm* pdestform = GetDestructionForm(apRef->data.pObjectReference);
         DestructibleObjectData* pdestdata = pdestform ? pdestform->pData : 0;
         int i = 0;
         if (pdestdata) {
@@ -528,7 +528,7 @@ int BGSDestructibleObjectForm::CalcDestructionStage(TESObjectREFR* apRef)
                     fCeil += 1.0f;
                 uint8_t cPercent = (uint8_t)fCeil;
                 for (; i < pdestdata->cNumStages; ++i) {
-                    if (pdestdata->ppStages[i]->cHealthPercentage < cPercent)
+                    if (pdestdata->pStagesArray[i]->cHealthPercentage < cPercent)
                         return i;
                 }
                 return pdestdata->cNumStages;
@@ -550,36 +550,36 @@ struct DestructibleData* BGSDestructibleObjectForm_GetDestructionForm(void*);
 
 struct Explosive {
     uint8_t base00[0x120];
-    float f120;
-    float f124;
-    float f128;
+    float Data_fDamage;
+    float Data_fInnerRadius;
+    float Data_fOuterRadius;
 };
 
 struct Stage {
     uint64_t q00;
-    Explosive* exp;
+    Explosive* pExplosion;
 };
 
 struct StageList {
-    uint32_t d00;
-    uint8_t count;
+    uint32_t iHealth;
+    uint8_t cNumStages;
     uint8_t align05[3];
-    Stage** stages;
+    Stage** pStagesArray;
 };
 
 struct DestructibleData {
     uint64_t q00;
-    StageList* list;
+    StageList* pData;
 };
 
 // src: PC_PDB_2019 0x14013cb10
 bool LocalFn(void* self) {
     DestructibleData* pdestructionForm = BGSDestructibleObjectForm_GetDestructionForm(self);
-    if (pdestructionForm && pdestructionForm->list) {
-        uint32_t count = pdestructionForm->list->count;
+    if (pdestructionForm && pdestructionForm->pData) {
+        uint32_t count = pdestructionForm->pData->cNumStages;
         for (uint32_t i = 0; i < count; ++i) {
-            Explosive* pexplosion = pdestructionForm->list->stages[i]->exp;
-            if (pexplosion && pexplosion->f128 >= fDangerousObjectExplosionRadius_uValue_str && pexplosion->f120 >= fDangerousObjectExplosionDamage_uValue_str) {
+            Explosive* pexplosion = pdestructionForm->pData->pStagesArray[i]->pExplosion;
+            if (pexplosion && pexplosion->Data_fOuterRadius >= fDangerousObjectExplosionRadius_uValue_str && pexplosion->Data_fDamage >= fDangerousObjectExplosionDamage_uValue_str) {
                 return true;
             }
         }
@@ -634,14 +634,14 @@ struct DestructibleObjectStage {
     uint8_t cModelDamageStage;          // +0x0
     uint8_t cHealthPercentage;          // +0x1
     uint8_t cFlags;                     // +0x2
-    uint32_t uiSelfDamagePerSecond;     // +0x4
+    uint32_t iSelfDamagePerSecond;     // +0x4
     BGSExplosion* pExplosion;           // +0x8
 };
 
 struct DestructibleObjectData {
-    uint32_t uiHealth;                  // +0x0
+    uint32_t iHealth;                  // +0x0
     uint8_t cNumStages;                 // +0x4
-    DestructibleObjectStage** ppStages; // +0x8
+    DestructibleObjectStage** pStagesArray; // +0x8
 };
 
 
@@ -694,14 +694,14 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionTerminalTime(unsigne
 {
     float fterminalTime = 0.0f;
     uint32_t uiDamagePerSecond = 0;
-    float fcurrentHealth = (float)pData->uiHealth * (float)acCurrentHealthPercentage * 0.01f;
+    float fcurrentHealth = (float)pData->iHealth * (float)acCurrentHealthPercentage * 0.01f;
     for (uint32_t i = 0; i < pData->cNumStages; ++i) {
-        DestructibleObjectStage* pstage = pData->ppStages[i];
+        DestructibleObjectStage* pstage = pData->pStagesArray[i];
         if (pstage->cHealthPercentage < acCurrentHealthPercentage) {
             if (!uiDamagePerSecond) {
                 break;
             }
-            float fnewHealth = (float)pData->uiHealth * (float)pstage->cHealthPercentage * 0.01f;
+            float fnewHealth = (float)pData->iHealth * (float)pstage->cHealthPercentage * 0.01f;
             fterminalTime += (fcurrentHealth - fnewHealth) / (float)uiDamagePerSecond;
             fcurrentHealth = fnewHealth;
             if (apOutIsObjectBeingDestroyed && !*apOutIsObjectBeingDestroyed) {
@@ -716,7 +716,7 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionTerminalTime(unsigne
                 return fterminalTime;
             }
         }
-        uiDamagePerSecond = pstage->uiSelfDamagePerSecond;
+        uiDamagePerSecond = pstage->iSelfDamagePerSecond;
     }
     return -1.0f;
 }
@@ -735,10 +735,10 @@ public:
 
 struct DestructibleObjectData
 {
-	unsigned int health;              // 00
-	uint8_t numStages;                // 04
+	unsigned int iHealth;              // 00
+	uint8_t cNumStages;                // 04
 	uint8_t pad05[3];
-	DestructibleObjectStage** stagesArray;  // 08
+	DestructibleObjectStage** pStagesArray;  // 08
 };
 
 inline float NiCeil(float f)
@@ -774,8 +774,8 @@ unsigned int BGSDestructibleObjectForm::GetSelfDamage(TESObjectREFR* apRef, floa
 	const float fPercent = afHealth * 100.0f / (float)pdestruct->GetMaxHealth(apRef);
 	const uint8_t ucPercent = (uint8_t)NiCeil(fPercent);
 	unsigned int uidamagePerSecond = 0;
-	for (unsigned int i = 0; i < pdata->numStages; ++i) {
-		DestructibleObjectStage* pstage = pdata->stagesArray[i];
+	for (unsigned int i = 0; i < pdata->cNumStages; ++i) {
+		DestructibleObjectStage* pstage = pdata->pStagesArray[i];
 		if (pstage->cHealthPercentage < ucPercent)
 			break;
 		uidamagePerSecond = pstage->iSelfDamagePerSecond;
@@ -798,8 +798,8 @@ public:
     virtual NiAVObject* IsFadeNode();
 
     char pad08[0x108 - 0x08];
-    uint64_t uiFlags;
-    void SetFlag37() { uiFlags |= 0x2000000000ull; }
+    uint64_t m_uFlags;
+    void SetFlag37() { m_uFlags |= 0x2000000000ull; }
     char pad110[0x1a0 - 0x110];
     float f1a0;
     float f1a4;
@@ -880,7 +880,7 @@ public:
     uint64_t SourceFiles_pArray;
     uint32_t iFormFlags;
     uint32_t iFormID;
-    uint16_t cInGameFormFlags;
+    uint16_t sInGameFormFlags;
     uint8_t pad1a[6];
 
 };
@@ -1059,7 +1059,7 @@ public:
     char pade8[0xf0 - 0xe8];
     LOADED_REF_DATA* pLoadedData;
     char padf8[0x100 - 0xf8];
-    ExtraDataList* pExtraList;
+    ExtraDataList* spExtraList;
 
     bool LoadedFlag() const { return pLoadedData ? pLoadedData->Flag0() : false; }
 };
@@ -1141,19 +1141,19 @@ void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* apRef)
     if (!( TestBit32(apRef->iFormFlags, 24) ))
         return;
     BGSDestructibleObjectForm* pForm = GetDestructionForm(apRef->pObjectReference);
-    if (apRef->pExtraList->GetObjectHealth() != -1.0f)
+    if (apRef->spExtraList->GetObjectHealth() != -1.0f)
     {
-        RemoveObjectHealthExtraData(apRef->pExtraList);
+        RemoveObjectHealthExtraData(apRef->spExtraList);
         if (TestBit32(apRef->iFormFlags, 23))
             apRef->SetDestroyed(false);
-        if (apRef->pExtraList->GetModelSwap())
+        if (apRef->spExtraList->GetModelSwap())
         {
-            RemoveModelSwapExtraData(apRef->pExtraList);
+            RemoveModelSwapExtraData(apRef->spExtraList);
             if (apRef->Get3D())
             {
                 bool bAllow = !(BGSSaveLoadGame_iThreadSpecificFlags & 1);
                 BGSSaveLoadGame_iThreadSpecificFlags |= 1;
-                if (TestBit32(apRef->cInGameFormFlags, 2))
+                if (TestBit32(apRef->sInGameFormFlags, 2))
                 {
                     apRef->DetachFromParentRef3D();
                     apRef->DetachAllChildRef3D();
@@ -1167,7 +1167,7 @@ void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* apRef)
                     if (pav)
                     {
                         NiAVObject* pNode = pav->v004();
-                        if (pNode && TestBit(pNode->uiFlags, 14))
+                        if (pNode && TestBit(pNode->m_uFlags, 14))
                         {
                             NiAVObject* pGeom = pNode->IsFadeNode();
                             if (pGeom)
@@ -1175,7 +1175,7 @@ void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* apRef)
                                 pGeom->f1b4 = 1.0f;
                                 pGeom->f1a4 = 1.0f;
                                 pGeom->f1a0 = 1.0f;
-                                uint64_t* pu = &pGeom->uiFlags; *pu |= 0x2000000000ull;
+                                uint64_t* pu = &pGeom->m_uFlags; *pu |= 0x2000000000ull;
 
 
                             }
@@ -1183,7 +1183,7 @@ void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* apRef)
                     }
                     if (!apRef->LoadedFlag())
                         apRef->InitHavok();
-                    if (TestBit32(apRef->cInGameFormFlags, 2))
+                    if (TestBit32(apRef->sInGameFormFlags, 2))
                     {
                         apRef->AttachToParentRef3D();
                         apRef->AttachAllChildRef3D();

@@ -131,7 +131,7 @@ void BSLightingShaderPropertyFloatController_CopyMembers(TargetObject* self, Tar
 namespace ns_BSLightingShaderPropertyFloatController_LoadBinary {
 struct BSLightingShaderPropertyFloatController {
     uint8_t unknown000[0x50];
-    uint8_t unknown050;
+    uint32_t uiType;
 };
 
 struct VirtualObjectBase {
@@ -158,7 +158,7 @@ void BSLightingShaderPropertyFloatController_LoadBinary(BSLightingShaderProperty
 {
     NiFloatInterpController_LoadBinary(source, &kStream);
     NiBinaryStream* object = kStream.m_pkIstr;
-    object->m_uiAbsoluteCurrentPos += object->DoRead(&source->unknown050, 4);
+    object->m_uiAbsoluteCurrentPos += object->DoRead(&source->uiType, 4);
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_LoadBinary
 
@@ -206,7 +206,7 @@ struct NiBinaryStream : AccumulatorBase {
 
 struct BSLightingShaderPropertyFloatController {
     uint8_t unknown000[0x50];
-    uint8_t unknown050;
+    uint32_t uiType;
 };
 
 struct NiStream {
@@ -220,7 +220,7 @@ void BSLightingShaderPropertyFloatController_SaveBinary(BSLightingShaderProperty
 {
     NiFloatInterpController_SaveBinary(object, &kStream);
     NiBinaryStream* accumulator = kStream.m_pkOstr;
-    void* buffer = &object->unknown050;
+    void* buffer = &object->uiType;
     uint64_t amount = accumulator->DoWrite(buffer, 4);
     accumulator->m_uiAbsoluteCurrentPos += amount;
 }
@@ -320,10 +320,10 @@ public:
     BSLightingShaderPropertyFloatController();
     virtual ~BSLightingShaderPropertyFloatController();
 
-    uint32_t value;  // 50
+    uint32_t uiType;  // 50
 };
 
-BSLightingShaderPropertyFloatController::BSLightingShaderPropertyFloatController() : value(0)
+BSLightingShaderPropertyFloatController::BSLightingShaderPropertyFloatController() : uiType(0)
 {
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_ctor
@@ -375,21 +375,21 @@ struct BSLightingShaderProperty
 
 struct NiUpdateData
 {
-    float time;
+    float fTime;
 };
 
 struct BSLightingShaderPropertyFloatController
 {
     void* vtbl;
     uint8_t pad8[8];
-    uint16_t flags;             // +0x10
+    uint16_t m_uFlags;             // +0x10
     uint8_t pad12[0x1e];
-    float scaledTime;           // +0x30
+    float m_fScaledTime;           // +0x30
     uint8_t pad34[4];
-    BSLightingShaderProperty* target; // +0x38
+    BSLightingShaderProperty* m_pkTarget; // +0x38
     uint8_t pad40[8];
-    NiInterpolator* interp;     // +0x48
-    uint32_t variable;          // +0x50
+    NiInterpolator* m_spInterpolator;     // +0x48
+    uint32_t uiType;          // +0x50
 
     void Update(NiUpdateData& data);
 };
@@ -402,22 +402,22 @@ bool NiTimeController_DontDoUpdate(BSLightingShaderPropertyFloatController* self
 
 void BSLightingShaderPropertyFloatController::Update(NiUpdateData& UpdateData)
 {
-    if ((bool)((flags >> 5) & 1))
+    if ((bool)((m_uFlags >> 5) & 1))
     {
-        scaledTime = NiInterpController_INVALID_TIME;
+        m_fScaledTime = NiInterpController_INVALID_TIME;
     }
-    else if (NiTimeController_DontDoUpdate(this, UpdateData.time))
+    else if (NiTimeController_DontDoUpdate(this, UpdateData.fTime))
     {
-        if (!interp || !interp->vtbl->AlwaysUpdate(interp))
+        if (!m_spInterpolator || !m_spInterpolator->vtbl->AlwaysUpdate(m_spInterpolator))
             return;
     }
     float fValue;
-    if (interp && interp->vtbl->Update(interp, scaledTime, target, &fValue))
+    if (m_spInterpolator && m_spInterpolator->vtbl->Update(m_spInterpolator, m_fScaledTime, m_pkTarget, &fValue))
     {
-        uint32_t var = variable;
+        uint32_t var = uiType;
         if (var == 11)
         {
-            target->alpha = fValue;
+            m_pkTarget->alpha = fValue;
             return;
         }
         size_t slot;
@@ -427,18 +427,18 @@ void BSLightingShaderPropertyFloatController::Update(NiUpdateData& UpdateData)
         }
         else
         {
-            uint32_t feature = target->material->vtbl->GetFeature(target->material);
-            if (variable == 3 && feature != 7)
+            uint32_t feature = m_pkTarget->material->vtbl->GetFeature(m_pkTarget->material);
+            if (uiType == 3 && feature != 7)
                 return;
-            if (variable - 4 <= 3 && feature != 11)
+            if (uiType - 4 <= 3 && feature != 11)
                 return;
-            if (variable == 8 && feature != 1)
+            if (uiType == 8 && feature != 1)
                 return;
-            if (variable - 16 <= 3 && feature != 10)
+            if (uiType - 16 <= 3 && feature != 10)
                 return;
-            slot = BSLightingShaderPropertyFloatController_uiFloatOffsetTableA[variable];
+            slot = BSLightingShaderPropertyFloatController_uiFloatOffsetTableA[uiType];
         }
-        ((float*)target->material)[slot] = fValue;
+        ((float*)m_pkTarget->material)[slot] = fValue;
     }
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_Update
@@ -541,15 +541,15 @@ public:
     void GetTargetFloatValue(float& fValue) const;
 
     unsigned char unknown008[0x30];
-    BSShaderProperty* target;
+    BSShaderProperty* m_pkTarget;
     unsigned char unknown040[0x10];
-    uint32_t controlledVariable;
+    uint32_t uiType;
 };
 
 void BSLightingShaderPropertyFloatController::GetTargetFloatValue(float& fValue) const
 {
-    uint32_t index = BSLightingShaderPropertyFloatController_uiFloatOffsetTableA[controlledVariable];
-    const float* floats = reinterpret_cast<const float*>(target->material);
+    uint32_t index = BSLightingShaderPropertyFloatController_uiFloatOffsetTableA[uiType];
+    const float* floats = reinterpret_cast<const float*>(m_pkTarget->material);
     fValue = floats[index];
 }
 
@@ -700,12 +700,12 @@ public:
     const char* GetCtlrID();
 
     unsigned char unknown008[0x48];
-    uint32_t controlledVariable;
+    uint32_t uiType;
 };
 
 const char* BSLightingShaderPropertyFloatController::GetCtlrID()
 {
-    return BSLightingShaderPropertyFloatController_GetCtlrID_pID2Str[controlledVariable];
+    return BSLightingShaderPropertyFloatController_GetCtlrID_pID2Str[uiType];
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_GetCtlrID
 
@@ -728,9 +728,9 @@ namespace ns_BSLightingShaderPropertyFloatController_QTarget {
 struct FloatBlock {
     void* unk00;
     void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
+    void* m_kName;
+    void* m_spControllers;
+    void* pExtra;
     void* unk28;
     void* unk30;
     void* unk38;
@@ -821,14 +821,14 @@ struct UnkObject {
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    int unk50;
+    uint64_t m_pkTarget;
+    uint64_t m_spNext;
+    uint64_t m_spInterpolator;
+    int uiType;
 };
 
 void BSLightingShaderPropertyFloatController_SetType(UnkObject* self, int auiType) {
-    self->unk50 = auiType;
+    self->uiType = auiType;
 }
 
 // @f4 0x142b4fb60  bsshader/BSLightingShaderPropertyFloatController.cpp:22

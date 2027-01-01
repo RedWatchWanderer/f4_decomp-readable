@@ -15,12 +15,12 @@
 
 class NiMatrix3 {
 public:
-  float entry[3][4];
+  float m_pEntry[3][4];
   NiPoint3 operator*(const NiPoint3 &p) const {
     NiPoint3 result;
-    result.x = entry[0][0] * p.x + entry[0][1] * p.y + entry[0][2] * p.z;
-    result.y = entry[1][0] * p.x + entry[1][1] * p.y + entry[1][2] * p.z;
-    result.z = entry[2][0] * p.x + entry[2][1] * p.y + entry[2][2] * p.z;
+    result.x = m_pEntry[0][0] * p.x + m_pEntry[0][1] * p.y + m_pEntry[0][2] * p.z;
+    result.y = m_pEntry[1][0] * p.x + m_pEntry[1][1] * p.y + m_pEntry[1][2] * p.z;
+    result.z = m_pEntry[2][0] * p.x + m_pEntry[2][1] * p.y + m_pEntry[2][2] * p.z;
     return result;
   }
 };

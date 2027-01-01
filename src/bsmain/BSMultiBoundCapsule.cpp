@@ -56,18 +56,18 @@ public:
         return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
     }
 
-    NiPoint3 pointA;   // 0x18
-    NiPoint3 pointB;   // 0x24
-    float radius;                // 0x30
+    NiPoint3 PointA;   // 0x18
+    NiPoint3 PointB;   // 0x24
+    float Radius;                // 0x30
 };
 
 BSMultiBoundCapsule* BSMultiBoundCapsule::Clone(void* arCloneData)
 {
     BSMultiBoundCapsule* pobj = new BSMultiBoundCapsule();
     BSMultiBoundShape_CopyMembers(this, pobj, arCloneData);
-    pobj->pointA = pointA;
-    pobj->pointB = pointB;
-    pobj->radius = radius;
+    pobj->PointA = PointA;
+    pobj->PointB = PointB;
+    pobj->Radius = Radius;
     return pobj;
 }
 }   // namespace ns_BSMultiBoundCapsule_CreateClone
@@ -112,7 +112,7 @@ struct Cls {
 
 struct Cls_arg {
     uint8_t unk00[0x398];
-    void* ptr398;
+    void* m_pkIstr;
 };
 
 extern "C" void BSMultiBoundCapsule_LoadBinary(Cls* self, Cls_arg* arg)
@@ -120,7 +120,7 @@ extern "C" void BSMultiBoundCapsule_LoadBinary(Cls* self, Cls_arg* arg)
     BSMultiBoundShape_LoadBinary(self);
     NiPoint3_LoadBinary(self->unk18, arg);
     NiPoint3_LoadBinary(self->unk24, arg);
-    void* p = arg->ptr398;
+    void* p = arg->m_pkIstr;
     void** vtbl = *reinterpret_cast<void***>(p);
     uint64_t r = reinterpret_cast<uint64_t (__fastcall*)(void*, void*, uint32_t)>(vtbl[5])(p, self->unk30, 4);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(p) + 8) += r;
@@ -283,13 +283,13 @@ public:
 
 struct Object {
     char unk00[0x18];
-    Target* target;  // 18
+    Target* spShape;  // 18
 };
 
 // src: reasoned; vtable slot 40 of the object target, returning 0 (a visitor). Name unknown.
 int BSMultiBoundCapsule_CheckBound_BSMultiBound(void* unused, const Object* object)
 {
-    object->target->QType();
+    object->spShape->QType();
     return BSMultiBoundShape::BS_INTERSECT_NONE;
 }
 
@@ -421,27 +421,27 @@ struct TargetStruct
 {
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t unk08;
+    uint32_t m_uiRefCount;
     uint32_t unk0c;
-    uint32_t unk10;
+    uint32_t kCullResult;
     uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
+    uint32_t PointA_x;
+    uint32_t PointA_y;
+    uint32_t PointA_z;
 };
 
 struct SourceStruct
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
+    uint32_t x;
+    uint32_t y;
+    uint32_t z;
 };
 
 extern "C" void BSMultiBoundCapsule_SetPointA(TargetStruct* dest, SourceStruct* arPointA)
 {
-    dest->unk18 = arPointA->unk00;
-    dest->unk1c = arPointA->unk04;
-    dest->unk20 = arPointA->unk08;
+    dest->PointA_x = arPointA->x;
+    dest->PointA_y = arPointA->y;
+    dest->PointA_z = arPointA->z;
 }
 
 // @f4 0x141cfd560  bsmain/BSMultiBoundCapsule.h:66

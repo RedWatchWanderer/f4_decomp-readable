@@ -70,7 +70,7 @@ struct LocalVM {
 };
 
 struct VMHolder {
-    LocalVM* vm;
+    LocalVM* pPtr;
 };
 
 // Registers TESLevSpell native functions with the Papyrus virtual machine.
@@ -86,7 +86,7 @@ void BindTESLevSpellToScript(VMHolder* holder) {
     } else {
         obj0 = 0;
     }
-    holder->vm->BindNativeMethod(obj0);
+    holder->pPtr->BindNativeMethod(obj0);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -104,7 +104,7 @@ void BindTESLevSpellToScript(VMHolder* holder) {
     } else {
         obj1 = 0;
     }
-    holder->vm->BindNativeMethod(obj1);
+    holder->pPtr->BindNativeMethod(obj1);
 }
 
 // @f4 0x1413f3980  bsscript/bsscriptnativefunctionimpl.inl:56
@@ -144,8 +144,8 @@ public:
 
 template <class T1, class T2>
 struct BSTTuple {
-    T1 first;
-    T2 second;
+    T1 First;
+    T2 Second;
 };
 
 struct BSAutoMemContext {
@@ -357,8 +357,8 @@ public:
     {
         BSAutoMemContext kMemCtx(0x12);
         kRetType = GetRawType<RetT>::Get(apVM);
-        kDescTable.pEntries[0].second = GetRawType<Arg0>::Get(apVM);
-        kDescTable.pEntries[1].second = GetRawType<Arg1>::Get(apVM);
+        kDescTable.pEntries[0].Second = GetRawType<Arg0>::Get(apVM);
+        kDescTable.pEntries[1].Second = GetRawType<Arg1>::Get(apVM);
     }
 
     virtual ~NativeFunction2();

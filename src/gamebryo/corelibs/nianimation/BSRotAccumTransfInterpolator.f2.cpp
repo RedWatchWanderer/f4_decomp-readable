@@ -188,7 +188,7 @@ public:
     unsigned short m_usLastTransIdx;
     unsigned short m_usLastRotIdx;
     unsigned short m_usLastScaleIdx;
-    bool m_bPose;
+    bool bPose;
 };
 
 class BSRotAccumTransfInterpolator : public NiTransformInterpolator
@@ -201,7 +201,7 @@ public:
 
 bool BSRotAccumTransfInterpolator::Update(float afTime, NiObjectNET* apInterpTarget, NiQuatTransform& arValue)
 {
-    if (m_bPose)
+    if (bPose)
     {
         m_fLastTime = afTime;
         arValue = m_kTransformValue;

@@ -90,7 +90,7 @@ struct PipboyUInt : PipboyValue {
   unsigned value;
 };
 struct PipboyArray : PipboyValue {
-  PipboyValue **data;
+  PipboyValue **Elements_pBuffer;
 };
 class PipboyObject : public PipboyValue {
 public:
@@ -111,25 +111,25 @@ public:
   };
   struct StackList {
     struct Node {
-      Node *next;
-      Node *prev;
-      StackEntry *value;
+      Node *pNext;
+      Node *pPrev;
+      StackEntry *Data;
     };
     struct iterator {
       Node *node;
       bool operator!=(const iterator &arRhs) const {
         return node != arRhs.node;
       }
-      void operator++() { node = node->next; }
-      StackEntry *operator*() const { return node->value; }
+      void operator++() { node = node->pNext; }
+      StackEntry *operator*() const { return node->Data; }
     };
-    Node *head;
+    Node *StackEntries;
     iterator begin() const {
-      iterator it = {head ? head->next : 0};
+      iterator it = {StackEntries ? StackEntries->pNext : 0};
       return it;
     }
     iterator end() const {
-      iterator it = {head};
+      iterator it = {StackEntries};
       return it;
     }
   };
@@ -158,7 +158,7 @@ void PipboyInventoryData::PopulateComparisonInfoForSection(
   PipboyArray *items = rInventoryObject.Get<PipboyArray>(arrayKey);
   if (items) {
     for (unsigned i = 0; i < PipboyArray_GetSize(items); ++i) {
-      PipboyObject *object = static_cast<PipboyObject *>(items->data[i]);
+      PipboyObject *object = static_cast<PipboyObject *>(items->Elements_pBuffer[i]);
       int id = object->Get<PipboyUInt>(PipboyInventoryData_FormIDKeySC)->value;
       if (ItemEntries.Find(id)) {
         ItemEntry *pitemEntry;

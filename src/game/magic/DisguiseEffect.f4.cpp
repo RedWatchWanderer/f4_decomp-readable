@@ -45,10 +45,10 @@ class TESFile;
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
 class TESForm : public BaseFormComponent {
 public:
-    TESFile** pSourceFiles;
+    TESFile** SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
-    uint16_t iInGameFormFlags;
+    uint16_t sInGameFormFlags;
     uint8_t cFormType;
 };
 

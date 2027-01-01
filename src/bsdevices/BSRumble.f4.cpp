@@ -9,8 +9,8 @@
 // @f4 0x141b26070  bsdevices/BSRumble.cpp:119
 namespace ns_Rumble_AddDiscreteRumble {
 struct RumbleEntry {
-    float intensity;
-    float time;
+    float fIntensity;
+    float fTime;
 };
 
 struct RumbleArr : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -45,8 +45,8 @@ void AddDiscreteRumble(RUMBLE_TYPE aeType, float afIntensity, float afTime) {
     AutoMemContext ctx(0x56);
     RumbleLock.Lock();
     RumbleEntry dtemp;
-    dtemp.time = afTime;
-    dtemp.intensity = afIntensity;
+    dtemp.fTime = afTime;
+    dtemp.fIntensity = afIntensity;
     if (aeType == RUMBLE_RIGHT) {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&SmallMotorDiscreteA);
         uint32_t idx = SmallMotorDiscreteA.AddUninitialized(functor, SmallMotorDiscreteA.capacity, sizeof(RumbleEntry));

@@ -137,9 +137,9 @@ struct MovementMaxSpeeds {
     {
         for (int i = 0; i < 7; ++i)
             for (int j = 0; j < 4; ++j)
-                fSpeeds[i][j] = 0.0f;
+                Speeds[i][j] = 0.0f;
     }
-    float fSpeeds[7][4];
+    float Speeds[7][4];
 };
 
 class IMovementState {
@@ -307,10 +307,10 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(MovementHandlerAg
                                 NiPoint3 currentRotationSpeed;
                                 float fsprintSpeed = 0.0f;
                                 pMovementController->DoGetRotationSpeed(currentRotationSpeed);
-                                if (pQuery->GetSprintSpeed(maxSpeeds.fSpeeds[2][3], currentRotationSpeed.z,
+                                if (pQuery->GetSprintSpeed(maxSpeeds.Speeds[2][3], currentRotationSpeed.z,
                                                            arUpdateData.rUpdateData.fSpeedDC, arUpdateData.rUpdateData.fMaxDeceleration,
-                                                           maxSpeeds.fSpeeds[6][3], arUpdateData.rUpdateData.fPredictedGoalPathingDistance, fsprintSpeed) &&
-                                    fsprintSpeed >= maxSpeeds.fSpeeds[2][3]) {
+                                                           maxSpeeds.Speeds[6][3], arUpdateData.rUpdateData.fPredictedGoalPathingDistance, fsprintSpeed) &&
+                                    fsprintSpeed >= maxSpeeds.Speeds[2][3]) {
                                     NiPoint3A pointOnPath;
                                     NiPoint3A location;
                                     NiPoint3 tangentOnPath;
@@ -341,7 +341,7 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(MovementHandlerAg
                                     }
                                 }
                             } else {
-                                bStart = arUpdateData.rUpdateData.fCurrentSpeed + 5.0f >= maxSpeeds.fSpeeds[2][3];
+                                bStart = arUpdateData.rUpdateData.fCurrentSpeed + 5.0f >= maxSpeeds.Speeds[2][3];
                             }
                         }
                     }
@@ -350,8 +350,8 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(MovementHandlerAg
                 if (bSprinting) {
                     if (!bStart)
                         pThis->DoSprintAction(false);
-                    const float fSprint = maxSpeeds.fSpeeds[6][3];
-                    const float fRun = maxSpeeds.fSpeeds[4][3];
+                    const float fSprint = maxSpeeds.Speeds[6][3];
+                    const float fRun = maxSpeeds.Speeds[4][3];
                     MovementHandlerUpdateDataSmallDelta& rData = arUpdateData.rUpdateData;
                     rData.fSpeedD0 = fRun;
                     rData.fSpeedD8 = fSprint;

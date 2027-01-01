@@ -265,7 +265,7 @@ class hkBlockStreamBase
 
         hkBlockStreamAllocator *m_allocator;
         int m_numTotalElements;
-        Stream *m_blockStreamPPU;
+        Stream *m_blockStreamPpu;
         bool m_partiallyFreed, m_zeroNewBlocks, m_isLocked, m_spuWronglySentConsumedBlockStreamBack;
         hkInplaceArrayAligned16<Block *, 24> m_blocks;
         void clear(hkThreadLocalBlockStreamAllocator *);
@@ -277,11 +277,11 @@ class hkThreadLocalBlockStreamAllocator
 {
   public:
     int m_threadId;
-    hkPadSpu<hkBlockStreamAllocator *> m_allocator;
+    hkPadSpu<hkBlockStreamAllocator *> m_blockStreamAllocator;
     hkPadSpu<unsigned int> m_numFreeBlocks;
     hkBlockStreamBase::Block *m_freeBlocks[8];
     hkThreadLocalBlockStreamAllocator(hkBlockStreamAllocator *bsAllocator, int threadId)
-        : m_allocator(bsAllocator), m_numFreeBlocks(0)
+        : m_blockStreamAllocator(bsAllocator), m_numFreeBlocks(0)
     {
         m_threadId = threadId;
     }
@@ -302,11 +302,11 @@ class hkIntSpaceUtil
     void set(const hkAabb &);
 
     // members
-    hkVector4 bitOffsetLow;  // 0x00
-    hkVector4 bitOffsetHigh; // 0x10
-    hkVector4 bitScale;      // 0x20
-    hkVector4 bitScaleInv;   // 0x30
-    hkAabb aabb;             // 0x40
+    hkVector4 m_bitOffsetLow;  // 0x00
+    hkVector4 m_bitOffsetHigh; // 0x10
+    hkVector4 m_bitScale;      // 0x20
+    hkVector4 m_bitScaleInv;   // 0x30
+    hkAabb m_aabb;             // 0x40
 };
 class hknpSolverInfo
 {
@@ -390,23 +390,23 @@ class hknpBodyManager
     static_assert(sizeof(ScheduledBodyChange) == 0x0C, "public layout");
 
     // members
-    hknpWorld *world;                                    // 0x00
-    hknpMotionManager *motionManager;                    // 0x08
-    hkArray<hknpBody> bodies;                            // 0x10
-    bool bodyBufferIsUserOwned;                          // 0x20
-    hknpBodyId firstFreeBodyId;                          // 0x24
-    hkArray<hkAabb16> previousAabbs;                     // 0x28
-    hkArray<hkStringPtr> bodyNames;                      // 0x38
-    hkMap<unsigned short, PropertyBuffer *> propertyMap; // 0x48
-    unsigned int numAllocatedBodies;                     // 0x58
-    unsigned int numMarkedBodies;                        // 0x5C
-    unsigned int peakBodyIndex;                          // 0x60
-    hkArray<hknpBodyId> activeBodyIds;                   // 0x68
-    hkArray<unsigned char> bodyIdToCellIndexMap;         // 0x78
-    hkArray<ScheduledBodyChange> scheduledBodyChanges;   // 0x88
-    hkArray<unsigned int> scheduledBodyChangeIndices;    // 0x98
-    hkArray<hknpBodyId> bodiesToAddAsActive;             // 0xA8
-    hkArray<hknpBodyId> bodiesToAddAsInactive;           // 0xB8
+    hknpWorld *m_world;                                    // 0x00
+    hknpMotionManager *m_motionManager;                    // 0x08
+    hkArray<hknpBody> m_bodies;                            // 0x10
+    bool m_bodyBufferIsUserOwned;                          // 0x20
+    hknpBodyId m_firstFreeBodyId;                          // 0x24
+    hkArray<hkAabb16> m_previousAabbs;                     // 0x28
+    hkArray<hkStringPtr> m_bodyNames;                      // 0x38
+    hkMap<unsigned short, PropertyBuffer *> m_propertyMap; // 0x48
+    unsigned int m_numAllocatedBodies;                     // 0x58
+    unsigned int m_numMarkedBodies;                        // 0x5C
+    unsigned int m_peakBodyIndex;                          // 0x60
+    hkArray<hknpBodyId> m_activeBodyIds;                   // 0x68
+    hkArray<unsigned char> m_bodyIdToCellIndexMap;         // 0x78
+    hkArray<ScheduledBodyChange> m_scheduledBodyChanges;   // 0x88
+    hkArray<unsigned int> m_scheduledBodyChangeIndices;    // 0x98
+    hkArray<hknpBodyId> m_bodiesToAddAsActive;             // 0xA8
+    hkArray<hknpBodyId> m_bodiesToAddAsInactive;           // 0xB8
 };
 class hknpMotionManager
 {
@@ -425,16 +425,16 @@ class hknpMotionManager
     static_assert(sizeof(CellData) == 0x10, "public layout");
 
     // members
-    hknpBodyManager *_bodyManager;       // 0x00
-    hkArray<hknpMotion> _motions;        // 0x08
-    bool _motionBufferIsUserOwned;       // 0x18
-    hknpMotionId _firstFreeMotionId;     // 0x1C
-    hknpMotionId _firstMarkedMotionId;   // 0x20
-    unsigned int _numAllocatedMotions;   // 0x24
-    unsigned int _numMarkedMotions;      // 0x28
-    unsigned int _peakMotionIndex;       // 0x2C
-    hkArray<CellData> _activeMotionGrid; // 0x30
-    bool _isLocked;                      // 0x40
+    hknpBodyManager *m_bodyManager;       // 0x00
+    hkArray<hknpMotion> m_motions;        // 0x08
+    bool m_motionBufferIsUserOwned;       // 0x18
+    hknpMotionId m_firstFreeMotionId;     // 0x1C
+    hknpMotionId m_firstMarkedMotionId;   // 0x20
+    unsigned int m_numAllocatedMotions;   // 0x24
+    unsigned int m_numMarkedMotions;      // 0x28
+    unsigned int m_peakMotionIndex;       // 0x2C
+    hkArray<CellData> m_activeMotionGrid; // 0x30
+    bool m_isLocked;                      // 0x40
 };
 class hknpConstraintManager
 {
@@ -443,15 +443,15 @@ class hknpConstraintManager
 
     ~hknpConstraintManager();
     // members
-    hknpWorld *world;                                                                            // 0x00
-    hknpConstraint *constraintBuffer;                                                            // 0x08
-    unsigned int capacity;                                                                       // 0x10
-    bool constraintBufferIsUserOwned;                                                            // 0x14
-    hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> firstDestroyedConstraintId; // 0x18
-    hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> firstFreeConstraintId;      // 0x1C
-    unsigned int numAllocatedConstraints;                                                        // 0x20
-    unsigned int numDestroyedConstraints;                                                        // 0x24
-    hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> peakConstraintId;           // 0x28
+    hknpWorld *m_world;                                                                            // 0x00
+    hknpConstraint *m_constraintBuffer;                                                            // 0x08
+    unsigned int m_capacity;                                                                       // 0x10
+    bool m_constraintBufferIsUserOwned;                                                            // 0x14
+    hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> m_firstDestroyedConstraintId; // 0x18
+    hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> m_firstFreeConstraintId;      // 0x1C
+    unsigned int m_numAllocatedConstraints;                                                        // 0x20
+    unsigned int m_numDestroyedConstraints;                                                        // 0x24
+    hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> m_peakConstraintId;           // 0x28
 };
 class hknpCollisionCacheManager
 {
@@ -569,7 +569,7 @@ class hknpSpaceSplitter : public hkBaseObject
     }
     static void operator delete(void *, unsigned __int64);
     unsigned char m_splitterState[24];
-    int m_numCells;
+    int m_numLinks;
 };
 class hknpBroadPhase
 {
@@ -654,12 +654,12 @@ class hknpInternalCommandProcessor : public hkSecondaryCommandDispatcher
 {
   public:
     hknpWorld *m_world;
-    hknpSolverData* m_commandData;
-    hknpSimulationThreadContext* m_commandContext;
+    hknpSolverData* m_solverData;
+    hknpSimulationThreadContext* m_simulationThreadContext;
     hknpInternalCommandProcessor(hknpWorld *world) : m_world(world)
     {
-        m_commandContext = 0;
-        m_commandData = 0;
+        m_simulationThreadContext = 0;
+        m_solverData = 0;
     }
 };
 class hkDebugCommandProcessor : public hkSecondaryCommandDispatcher
@@ -683,7 +683,7 @@ class hknpMotionPropertiesLibrary : public hkReferencedObject
     hknpMotionPropertiesLibrary(int);
     virtual ~hknpMotionPropertiesLibrary();
     void initialize(const hknpWorld *);
-    hkSignal1<hknpMaterialId> m_entryAdded, m_entryModified, m_entryRemoved;
+    hkSignal1<hknpMaterialId> m_entryAddedSignal, m_entryModifiedSignal, m_entryRemovedSignal;
     hkFreeListArray<hknpMotionProperties, hknpMaterialId> m_entries;
 };
 class hknpMaterialLibrary : public hkReferencedObject
@@ -912,12 +912,12 @@ void shapeCastFlipped(hknpCollisionQueryContext *, const hknpShapeCastQuery &, c
 typedef void (*hknpQueryDispatchFunction)();
 struct hknpQueryDispatchTable
 {
-    hknpQueryDispatchFunction m_functions[11][11];
+    hknpQueryDispatchFunction m_dispatchTable[11][11];
     void Reset(hknpQueryDispatchFunction defaultFunction, hknpQueryDispatchFunction compositeFunction,
                              unsigned int enabledTypes = ~0u)
     {
-        hknpQueryDispatchFunction *compositeEntries = m_functions[0];
-        hknpQueryDispatchFunction(*entries)[11] = m_functions;
+        hknpQueryDispatchFunction *compositeEntries = m_dispatchTable[0];
+        hknpQueryDispatchFunction(*entries)[11] = m_dispatchTable;
         for (int row = 0; row < 11; ++row, ++entries, ++compositeEntries)
         {
 
@@ -943,12 +943,12 @@ struct hknpQueryDispatchTable
             const unsigned int typeBit = 1u << i;
             if ((enabledTypes & typeBit) == typeBit)
             {
-                m_functions[8][i] = collection;
-                m_functions[i][8] = collectionFlipped;
-                m_functions[7][i] = compound;
-                m_functions[i][7] = compoundFlipped;
-                m_functions[9][i] = scaled;
-                m_functions[i][9] = scaledFlipped;
+                m_dispatchTable[8][i] = collection;
+                m_dispatchTable[i][8] = collectionFlipped;
+                m_dispatchTable[7][i] = compound;
+                m_dispatchTable[i][7] = compoundFlipped;
+                m_dispatchTable[9][i] = scaled;
+                m_dispatchTable[i][9] = scaledFlipped;
             }
         }
     }
@@ -960,17 +960,17 @@ struct hknpQueryDispatchTable
         for (int i = 0; i < 10; ++i)
         {
             if (i == 1)
-                m_functions[type][1] = flippedFunction;
+                m_dispatchTable[type][1] = flippedFunction;
             const unsigned int typeBit = 1u << i;
             if ((enabledTypes & typeBit) == typeBit)
-                m_functions[i][type] = castFunction;
+                m_dispatchTable[i][type] = castFunction;
         }
     }
     // Forced inline: the plain-inline form differs by a measured extent; the hknp header is not in the shipped SDK.
     __forceinline void initializeShapeCast()
     {
         Reset(notImplementedShapeCast_hknpWorld, nopShapeCast_hknpWorld);
-        m_functions[1][1] = hknpCastShapeFuncs_castShapeConvex_hknpWorld;
+        m_dispatchTable[1][1] = hknpCastShapeFuncs_castShapeConvex_hknpWorld;
         registerPrimitiveCast(
             6, ~0u, hknpCastShapeFuncs_castShapeFunc_hknpHeightFieldShape_hknpWorld,
             reinterpret_cast<hknpQueryDispatchFunction>(&hknpCastShapeFuncsType::shapeCastFlipped));
@@ -988,62 +988,62 @@ struct hknpQueryDispatchTable
             reinterpret_cast<hknpQueryDispatchFunction>(&LocalHknpCastShapeFuncs::shapeCastFlipped));
         registerSpecialTypes(~0u, unwrapMaskedShapeShapeCastFunc_0_hknpWorld, unwrapMaskedShapeShapeCastFunc_1_hknpWorld, unwrapLodShapeShapeCastFunc_0_hknpWorld, unwrapLodShapeShapeCastFunc_1_hknpWorld, unwrapScaledConvexShapeShapeCastFunc_0_hknpWorld,
                              unwrapScaledConvexShapeShapeCastFunc_1_hknpWorld);
-        m_functions[8][8] = unwrapMaskedShapeShapeCastFunc_2_hknpWorld;
-        m_functions[7][7] = unwrapLodShapeShapeCastFunc_2_hknpWorld;
-        m_functions[9][9] = unwrapScaledConvexShapeShapeCastFunc_2_hknpWorld;
+        m_dispatchTable[8][8] = unwrapMaskedShapeShapeCastFunc_2_hknpWorld;
+        m_dispatchTable[7][7] = unwrapLodShapeShapeCastFunc_2_hknpWorld;
+        m_dispatchTable[9][9] = unwrapScaledConvexShapeShapeCastFunc_2_hknpWorld;
     }
     // Forced inline: the plain-inline form differs by a measured extent; the hknp header is not in the shipped SDK.
     __forceinline void initializeClosestPoints()
     {
         Reset(notImplementedClosestPoints_hknpWorld, nopClosestPoints_hknpWorld);
-        m_functions[4][2] = hknpClosestPointFuncs_compoundVsShape_hknpWorld;
-        m_functions[1][1] = hknpClosestPointFuncs_convexVsConvex_hknpWorld;
-        m_functions[3][3] = hknpClosestPointFuncs_externMeshVsShape_hknpWorld;
-        m_functions[1][2] = hknpClosestPointFuncs_convexVsCompressedMesh_hknpWorld;
-        m_functions[3][2] = hknpClosestPointFuncs_externMeshVsShape_hknpWorld;
-        m_functions[2][1] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsCompressedMesh_hknpWorld;
-        m_functions[3][6] = hknpClosestPointFuncs_externMeshVsShape_hknpWorld;
-        m_functions[1][3] = hknpClosestPointFuncs_convexVsExternMesh_hknpWorld;
-        m_functions[3][1] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsExternMesh_hknpWorld;
-        m_functions[1][4] = hknpClosestPointFuncs_convexVsStaticCompound_hknpWorld;
-        m_functions[2][4] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_hknpWorld;
-        m_functions[4][1] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsStaticCompound_hknpWorld;
-        m_functions[4][3] = hknpClosestPointFuncs_compoundVsShape_hknpWorld;
-        m_functions[1][5] = hknpClosestPointFuncs_convexVsDynamicCompound_hknpWorld;
-        m_functions[3][4] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_hknpWorld;
-        m_functions[5][1] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsDynamicCompound_hknpWorld;
-        m_functions[4][6] = hknpClosestPointFuncs_compoundVsShape_hknpWorld;
-        m_functions[1][6] = hknpClosestPointFuncs_convexVsHeightField_hknpWorld;
-        m_functions[6][4] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_hknpWorld;
-        m_functions[6][1] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsHeightField_hknpWorld;
-        m_functions[5][2] = hknpClosestPointFuncs_compoundVsShape_hknpWorld;
-        m_functions[2][2] = hknpClosestPointFuncs_compressedMeshVsCompressedMesh_hknpWorld;
-        m_functions[2][5] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_hknpWorld;
-        m_functions[6][2] = hknpClosestPointFuncs_heightFieldVsCompressedMesh_hknpWorld;
-        m_functions[5][3] = hknpClosestPointFuncs_compoundVsShape_hknpWorld;
-        m_functions[2][6] = hknpClosestPointFuncs_getClosestPointsFlipped_heightFieldVsCompressedMesh_hknpWorld;
-        m_functions[3][5] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_hknpWorld;
-        m_functions[6][6] = hknpClosestPointFuncs_heightFieldVsHeightfield_hknpWorld;
-        m_functions[5][6] = hknpClosestPointFuncs_compoundVsShape_hknpWorld;
-        m_functions[2][3] = hknpClosestPointFuncs_getClosestPointsFlipped_externMeshVsShape_hknpWorld;
-        m_functions[6][3] = hknpClosestPointFuncs_getClosestPointsFlipped_externMeshVsShape_hknpWorld;
-        m_functions[6][5] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_hknpWorld;
-        m_functions[4][4] = hknpClosestPointFuncs_compoundVsCompound_hknpWorld;
-        m_functions[4][5] = hknpClosestPointFuncs_compoundVsCompound_hknpWorld;
-        m_functions[5][4] = hknpClosestPointFuncs_compoundVsCompound_hknpWorld;
-        m_functions[5][5] = hknpClosestPointFuncs_compoundVsCompound_hknpWorld;
+        m_dispatchTable[4][2] = hknpClosestPointFuncs_compoundVsShape_hknpWorld;
+        m_dispatchTable[1][1] = hknpClosestPointFuncs_convexVsConvex_hknpWorld;
+        m_dispatchTable[3][3] = hknpClosestPointFuncs_externMeshVsShape_hknpWorld;
+        m_dispatchTable[1][2] = hknpClosestPointFuncs_convexVsCompressedMesh_hknpWorld;
+        m_dispatchTable[3][2] = hknpClosestPointFuncs_externMeshVsShape_hknpWorld;
+        m_dispatchTable[2][1] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsCompressedMesh_hknpWorld;
+        m_dispatchTable[3][6] = hknpClosestPointFuncs_externMeshVsShape_hknpWorld;
+        m_dispatchTable[1][3] = hknpClosestPointFuncs_convexVsExternMesh_hknpWorld;
+        m_dispatchTable[3][1] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsExternMesh_hknpWorld;
+        m_dispatchTable[1][4] = hknpClosestPointFuncs_convexVsStaticCompound_hknpWorld;
+        m_dispatchTable[2][4] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_hknpWorld;
+        m_dispatchTable[4][1] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsStaticCompound_hknpWorld;
+        m_dispatchTable[4][3] = hknpClosestPointFuncs_compoundVsShape_hknpWorld;
+        m_dispatchTable[1][5] = hknpClosestPointFuncs_convexVsDynamicCompound_hknpWorld;
+        m_dispatchTable[3][4] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_hknpWorld;
+        m_dispatchTable[5][1] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsDynamicCompound_hknpWorld;
+        m_dispatchTable[4][6] = hknpClosestPointFuncs_compoundVsShape_hknpWorld;
+        m_dispatchTable[1][6] = hknpClosestPointFuncs_convexVsHeightField_hknpWorld;
+        m_dispatchTable[6][4] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_hknpWorld;
+        m_dispatchTable[6][1] = hknpClosestPointFuncs_getClosestPointsFlipped_convexVsHeightField_hknpWorld;
+        m_dispatchTable[5][2] = hknpClosestPointFuncs_compoundVsShape_hknpWorld;
+        m_dispatchTable[2][2] = hknpClosestPointFuncs_compressedMeshVsCompressedMesh_hknpWorld;
+        m_dispatchTable[2][5] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_hknpWorld;
+        m_dispatchTable[6][2] = hknpClosestPointFuncs_heightFieldVsCompressedMesh_hknpWorld;
+        m_dispatchTable[5][3] = hknpClosestPointFuncs_compoundVsShape_hknpWorld;
+        m_dispatchTable[2][6] = hknpClosestPointFuncs_getClosestPointsFlipped_heightFieldVsCompressedMesh_hknpWorld;
+        m_dispatchTable[3][5] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_hknpWorld;
+        m_dispatchTable[6][6] = hknpClosestPointFuncs_heightFieldVsHeightfield_hknpWorld;
+        m_dispatchTable[5][6] = hknpClosestPointFuncs_compoundVsShape_hknpWorld;
+        m_dispatchTable[2][3] = hknpClosestPointFuncs_getClosestPointsFlipped_externMeshVsShape_hknpWorld;
+        m_dispatchTable[6][3] = hknpClosestPointFuncs_getClosestPointsFlipped_externMeshVsShape_hknpWorld;
+        m_dispatchTable[6][5] = hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_hknpWorld;
+        m_dispatchTable[4][4] = hknpClosestPointFuncs_compoundVsCompound_hknpWorld;
+        m_dispatchTable[4][5] = hknpClosestPointFuncs_compoundVsCompound_hknpWorld;
+        m_dispatchTable[5][4] = hknpClosestPointFuncs_compoundVsCompound_hknpWorld;
+        m_dispatchTable[5][5] = hknpClosestPointFuncs_compoundVsCompound_hknpWorld;
         registerSpecialTypes(~0u, unwrapMaskedShapeClosestPointsFunc_0_hknpWorld, unwrapMaskedShapeClosestPointsFunc_1_hknpWorld, unwrapLodShapeClosestPointsFunc_0_hknpWorld, unwrapLodShapeClosestPointsFunc_1_hknpWorld, unwrapScaledConvexShapeClosestPointsFunc_0_hknpWorld,
                              unwrapScaledConvexShapeClosestPointsFunc_1_hknpWorld);
-        m_functions[8][8] = unwrapMaskedShapeClosestPointsFunc_2_hknpWorld;
-        m_functions[7][7] = unwrapLodShapeClosestPointsFunc_2_hknpWorld;
-        m_functions[9][9] = unwrapScaledConvexShapeClosestPointsFunc_2_hknpWorld;
+        m_dispatchTable[8][8] = unwrapMaskedShapeClosestPointsFunc_2_hknpWorld;
+        m_dispatchTable[7][7] = unwrapLodShapeClosestPointsFunc_2_hknpWorld;
+        m_dispatchTable[9][9] = unwrapScaledConvexShapeClosestPointsFunc_2_hknpWorld;
     }
 };
 class hknpCollisionQueryDispatcherBase
 {
   public:
-    int m_shapeTypeToDispatchType[20];
-    hknpQueryDispatchTable m_closestPoints, m_shapeCast;
+    int m_baseTypeMap[20];
+    hknpQueryDispatchTable m_closestPointsDispatchTable, m_shapeCastDispatchTable;
     static __forceinline void *operator new(unsigned __int64 size)
     {
         return hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(size));
@@ -1103,11 +1103,11 @@ class hknpCollisionQueryDispatcherBase
                 type = 11;
                 break;
             }
-            m_shapeTypeToDispatchType[i] = type;
+            m_baseTypeMap[i] = type;
         }
 
-        m_closestPoints.initializeClosestPoints();
-        m_shapeCast.initializeShapeCast();
+        m_closestPointsDispatchTable.initializeClosestPoints();
+        m_shapeCastDispatchTable.initializeShapeCast();
     }
 };
 
@@ -1454,8 +1454,8 @@ hknpWorld::hknpWorld(const hknpWorldCinfo &cinfo)
       m_constraintManager(0, cinfo.m_userConstraintBuffer, cinfo.m_constraintBufferCapacity), m_contactSolver(0),
       m_userData(0), m_actionManager(0)
 {
-    m_bodyManager.world = this;
-    m_constraintManager.world = this;
+    m_bodyManager.m_world = this;
+    m_constraintManager.m_world = this;
     m_simulationStage = SIMULATION_DONE;
     m_gravity = cinfo.m_gravity;
     m_collisionTolerance.setFromFloat(cinfo.m_collisionTolerance);
@@ -1553,7 +1553,7 @@ hknpWorld::hknpWorld(const hknpWorldCinfo &cinfo)
     m_deleteCachesOnDeactivation = cinfo.m_deleteCachesOnDeactivation;
     m_motionManager.initialize(cinfo.m_userMotionBuffer, cinfo.m_motionBufferCapacity, &m_bodyManager,
                                *m_spaceSplitter);
-    m_bodyManager.motionManager = &m_motionManager;
+    m_bodyManager.m_motionManager = &m_motionManager;
     int extra = 0;
     if (cinfo.m_simulationType != hknpWorldCinfo::SIMULATION_TYPE_SINGLE_THREADED)
         extra = 0x210;
@@ -1570,7 +1570,7 @@ hknpWorld::hknpWorld(const hknpWorldCinfo &cinfo)
     m_contactSolverType = m_contactSolver->getContactSolverType();
     {
         hkThreadLocalBlockStreamAllocator alloc(m_persistentStreamAllocator.val(), -1);
-        m_collisionCacheManager = new hknpCollisionCacheManager(&alloc, m_spaceSplitter->m_numCells);
+        m_collisionCacheManager = new hknpCollisionCacheManager(&alloc, m_spaceSplitter->m_numLinks);
         alloc.clear();
         m_lastFrameContactData.initBlockStream(&alloc, false);
     }
@@ -2195,7 +2195,7 @@ class hkBlockStreamBase
       public:
         hkBlockStreamAllocator *m_allocator;
         int m_numTotalElements;
-        Stream *m_blockStreamPPU;
+        Stream *m_blockStreamPpu;
         bool m_partiallyFreed, m_zeroNewBlocks, m_isLocked, m_spuWronglySentConsumedBlockStreamBack;
         hkInplaceArrayAligned16<Block *, 24> m_blocks;
         void clear(hkThreadLocalBlockStreamAllocator *__restrict);
@@ -2207,12 +2207,12 @@ class hkThreadLocalBlockStreamAllocator
 {
   public:
     int m_threadId;
-    hkBlockStreamAllocator *m_allocator;
+    hkBlockStreamAllocator *m_blockStreamAllocator;
     unsigned int m_numFreeBlocks;
     hkBlockStreamBase::Block *m_freeBlocks[8];
     __forceinline hkThreadLocalBlockStreamAllocator(hkBlockStreamAllocator *allocator)
     {
-        m_allocator = allocator;
+        m_blockStreamAllocator = allocator;
         m_numFreeBlocks = 0;
         m_threadId = -1;
     }
@@ -2676,35 +2676,35 @@ class hknpWorldSignals
     static_assert(sizeof(PostSolveSignal) == 0x08, "public layout");
 
     // members
-    WorldDestroyedSignal worldDestroyed;                     // 0x00
-    WorldShiftedSignal worldShifted;                         // 0x08
-    BodyBufferFullSignal bodyBufferFull;                     // 0x10
-    BodyBufferChangedSignal bodyBufferChanged;               // 0x18
-    BodyCreatedSignal bodyCreated;                           // 0x20
-    BodyAddedSignal bodyAdded;                               // 0x28
-    BodyRemovedSignal bodyRemoved;                           // 0x30
-    BodyDestroyedSignal bodyDestroyed;                       // 0x38
-    MotionBufferFullSignal motionBufferFull;                 // 0x40
-    MotionBufferChangedSignal motionBufferChanged;           // 0x48
-    MotionCreatedSignal motionCreated;                       // 0x50
-    MotionDestroyedSignal motionDestroyed;                   // 0x58
-    StaticBodyMovedSignal staticBodyMoved;                   // 0x60
-    BodySwitchStaticDynamicSignal bodySwitchStaticDynamic;   // 0x68
-    BodyAttachToCompoundSignal bodyAttached;                 // 0x70
-    BodyDetachToCompoundSignal bodyDetached;                 // 0x78
-    BodyShapeSetSignal bodyShapeChanged;                     // 0x80
-    BodyChangedSignal bodyChanged;                           // 0x88
-    ConstraintBufferFullSignal constraintBufferFull;         // 0x90
-    ConstraintBufferChangedSignal constraintBufferChanged;   // 0x98
-    ConstraintCreatedSignal constraintCreated;               // 0xA0
-    ConstraintDestroyedSignal constraintDestroyed;           // 0xA8
-    ConstraintEnabledSignal constraintEnabled;               // 0xB0
-    ConstraintDisabledSignal constraintDisabled;             // 0xB8
-    ImmediateConstraintAddedSignal immediateConstraintAdded; // 0xC0
-    PreCollideSignal preCollide;                             // 0xC8
-    PostCollideSignal postCollide;                           // 0xD0
-    PreSolveSignal preSolve;                                 // 0xD8
-    PostSolveSignal postSolve;                               // 0xE0
+    WorldDestroyedSignal m_worldDestroyed;                     // 0x00
+    WorldShiftedSignal m_worldShifted;                         // 0x08
+    BodyBufferFullSignal m_bodyBufferFull;                     // 0x10
+    BodyBufferChangedSignal m_bodyBufferChanged;               // 0x18
+    BodyCreatedSignal m_bodyCreated;                           // 0x20
+    BodyAddedSignal m_bodyAdded;                               // 0x28
+    BodyRemovedSignal m_bodyRemoved;                           // 0x30
+    BodyDestroyedSignal m_bodyDestroyed;                       // 0x38
+    MotionBufferFullSignal m_motionBufferFull;                 // 0x40
+    MotionBufferChangedSignal m_motionBufferChanged;           // 0x48
+    MotionCreatedSignal m_motionCreated;                       // 0x50
+    MotionDestroyedSignal m_motionDestroyed;                   // 0x58
+    StaticBodyMovedSignal m_staticBodyMoved;                   // 0x60
+    BodySwitchStaticDynamicSignal m_bodySwitchStaticDynamic;   // 0x68
+    BodyAttachToCompoundSignal m_bodyAttached;                 // 0x70
+    BodyDetachToCompoundSignal m_bodyDetached;                 // 0x78
+    BodyShapeSetSignal m_bodyShapeChanged;                     // 0x80
+    BodyChangedSignal m_bodyChanged;                           // 0x88
+    ConstraintBufferFullSignal m_constraintBufferFull;         // 0x90
+    ConstraintBufferChangedSignal m_constraintBufferChanged;   // 0x98
+    ConstraintCreatedSignal m_constraintCreated;               // 0xA0
+    ConstraintDestroyedSignal m_constraintDestroyed;           // 0xA8
+    ConstraintEnabledSignal m_constraintEnabled;               // 0xB0
+    ConstraintDisabledSignal m_constraintDisabled;             // 0xB8
+    ImmediateConstraintAddedSignal m_immediateConstraintAdded; // 0xC0
+    PreCollideSignal m_preCollide;                             // 0xC8
+    PostCollideSignal m_postCollide;                           // 0xD0
+    PreSolveSignal m_preSolve;                                 // 0xD8
+    PostSolveSignal m_postSolve;                               // 0xE0
 };
 
 struct __declspec(align(16)) hknpSolverVelocity
@@ -2820,7 +2820,7 @@ hknpWorld::~hknpWorld()
                                                    &hknpWorldEx::onMaterialAddedSignal);
     m_qualityLibrary->m_qualityModified.hkSignal1_unsubscribe_hknpBodyQualityId(reinterpret_cast<hknpWorldEx *>(this),
                                                       &hknpWorldEx::onQualityModifiedSignal);
-    m_signals.worldDestroyed.fire(this);
+    m_signals.m_worldDestroyed.fire(this);
     if (m_collisionQueryDispatcher)
         freeThreadBlock(m_collisionQueryDispatcher, 0x7e0);
     hknpActionManager *actionManager = m_actionManager;
@@ -3032,16 +3032,16 @@ struct __declspec(align(16)) hknpWorldCinfo {
     hkBlockStreamAllocator* m_persistentStreamAllocator;
     hkRefPtr<hknpMaterialLibrary> m_materialLibrary;
     hkRefPtr<hknpMotionPropertiesLibrary> m_motionPropertiesLibrary;
-    hkRefPtr<hknpBodyQualityLibrary> m_bodyQualityLibrary;
+    hkRefPtr<hknpBodyQualityLibrary> m_qualityLibrary;
     unsigned char m_simulationType;
     unsigned char m_r3[15];
     hkVector4f m_gravity;
     unsigned char m_enableDeactivation;
-    unsigned char m_enableWelding;
+    unsigned char m_mergeEventsBeforeDispatch;
     unsigned char m_enableContactCaching;
     unsigned char m_r4[13];
-    hkVector4f m_broadPhaseAabbMin;
-    hkVector4f m_broadPhaseAabbMax;
+    hkVector4f m_broadPhaseAabb_m_min;
+    hkVector4f m_broadPhaseAabb_m_max;
     unsigned char m_r5[8];
     hkRefPtr<hknpCollisionFilter> m_collisionFilter;
     hkRefPtr<hknpBroadPhaseConfig> m_broadPhaseConfig;
@@ -3051,8 +3051,8 @@ struct __declspec(align(16)) hknpWorldCinfo {
     float m_solverDamp;
     int m_solverMicrosteps;
     int m_solverIterations;
-    int m_maxApproachVelocity;
-    unsigned int m_r7;
+    int m_defaultSolverTimestep;
+    unsigned int m_maxApproachSpeedForHighQualitySolver;
     unsigned char m_enableSolverDynamicScheduling;
     unsigned char m_r8[3];
     int m_unitScale;
@@ -3061,30 +3061,30 @@ struct __declspec(align(16)) hknpWorldCinfo {
 class hknpWorld {
 public:
     unsigned char m_f0[0x2c];
-    int m_bodyCapacityAndFlags;
+    int m_bodyManager_m_bodies_m_capacityAndFlags;
     unsigned char m_f1[0xbc];
-    int m_motionCapacityAndFlags;
+    int m_motionManager_m_motions_m_capacityAndFlags;
     unsigned char m_f2[0x40];
-    int m_constraintCapacity;
+    int m_constraintManager_m_capacity;
     unsigned char m_f3[0x1c];
     hknpSimulationContext* m_simContext;
     hkBlockStreamAllocator* m_persistentStreamAllocator;
     unsigned char m_f4[0x60];
-    hkVector4f m_broadPhaseAabbMin;
-    hkVector4f m_broadPhaseAabbMax;
+    hkVector4f m_intSpaceUtil_m_aabb_m_min;
+    hkVector4f m_intSpaceUtil_m_aabb_m_max;
     hkSimdFloat32 m_collisionTolerance;
     unsigned char m_f5[0x18];
-    unsigned char m_enableDeactivation;
+    unsigned char m_contactCachingEnabled;
     unsigned char m_f6[0x127];
-    int m_solverTau;
+    int m_solverInfo_m_tau;
     unsigned char m_f7[0xc];
-    hkSimdFloat32 m_solverDamp;
+    hkSimdFloat32 m_solverInfo_m_damping;
     unsigned char m_f8[0x94];
-    int m_solverMicrosteps;
+    int m_solverInfo_m_numSteps;
     unsigned int m_solverInfo_m_invNumSteps;
-    int m_solverIterations;
+    int m_solverInfo_m_numMicroSteps;
     unsigned int m_f10[2];
-    int m_maxApproachVelocity;
+    int m_solverInfo_m_expectedDeltaTime;
     unsigned char m_f11[0x9c];
     unsigned char m_enableSolverDynamicScheduling;
     unsigned char m_f12[7];
@@ -3094,14 +3094,14 @@ public:
     unsigned char m_f14[8];
     hkRefPtr<hknpMaterialLibrary> m_materialLibrary;
     hkRefPtr<hknpMotionPropertiesLibrary> m_motionPropertiesLibrary;
-    hkRefPtr<hknpBodyQualityLibrary> m_bodyQualityLibrary;
+    hkRefPtr<hknpBodyQualityLibrary> m_qualityLibrary;
     unsigned char m_f15[0x58];
-    hkRefPtr<hknpBroadPhaseConfig> m_broadPhaseConfig;
-    hkRefPtr<hknpBroadPhaseConfig> m_defaultBroadPhaseConfig;
+    hkRefPtr<hknpBroadPhaseConfig> m_shapeTagCodec;
+    hkRefPtr<hknpBroadPhaseConfig> m_nullShapeTagCodec;
     unsigned char m_f16[0x40];
     unsigned char m_simulationType;
-    unsigned char m_enableWelding;
-    unsigned char m_enableContactCaching;
+    unsigned char m_mergeEventsBeforeDispatch;
+    unsigned char m_leavingBroadPhaseBehavior;
     unsigned char m_f17[5];
     hknpThreadSafetyCheck m_threadSafetyCheck;
 
@@ -3111,34 +3111,34 @@ public:
 // src: PC_PDB_2019 0x1414bc970
 void hknpWorld::getCinfo(hknpWorldCinfo& cinfo) const {
     hknpReadLock lock(m_threadSafetyCheck);
-    cinfo.m_bodyBufferCapacity = m_bodyCapacityAndFlags & 0x3fffffff;
-    cinfo.m_motionBufferCapacity = m_motionCapacityAndFlags & 0x3fffffff;
-    cinfo.m_constraintBufferCapacity = m_constraintCapacity;
+    cinfo.m_bodyBufferCapacity = m_bodyManager_m_bodies_m_capacityAndFlags & 0x3fffffff;
+    cinfo.m_motionBufferCapacity = m_motionManager_m_motions_m_capacityAndFlags & 0x3fffffff;
+    cinfo.m_constraintBufferCapacity = m_constraintManager_m_capacity;
     cinfo.m_persistentStreamAllocator = m_persistentStreamAllocator;
     cinfo.m_materialLibrary = m_materialLibrary;
     cinfo.m_motionPropertiesLibrary = m_motionPropertiesLibrary;
-    cinfo.m_bodyQualityLibrary = m_bodyQualityLibrary;
-    cinfo.m_enableWelding = m_enableWelding;
+    cinfo.m_qualityLibrary = m_qualityLibrary;
+    cinfo.m_mergeEventsBeforeDispatch = m_mergeEventsBeforeDispatch;
     cinfo.m_simulationType = m_simulationType;
-    cinfo.m_broadPhaseAabbMin = m_broadPhaseAabbMin;
-    cinfo.m_broadPhaseAabbMax = m_broadPhaseAabbMax;
+    cinfo.m_broadPhaseAabb_m_min = m_intSpaceUtil_m_aabb_m_min;
+    cinfo.m_broadPhaseAabb_m_max = m_intSpaceUtil_m_aabb_m_max;
     cinfo.m_collisionFilter = m_simContext->m_collisionFilter;
     cinfo.m_collisionTolerance = _mm_cvtss_f32(m_collisionTolerance.m_real);
-    cinfo.m_enableDeactivation = m_enableDeactivation;
+    cinfo.m_enableDeactivation = m_contactCachingEnabled;
     cinfo.m_unitScale = m_solverInfo->m_solverIterations;
     cinfo.m_enableSolverDynamicScheduling = m_enableSolverDynamicScheduling;
     cinfo.m_gravity = m_gravity;
-    cinfo.m_solverTau = m_solverTau;
-    cinfo.m_solverDamp = _mm_cvtss_f32(m_solverDamp.m_real);
-    cinfo.m_maxApproachVelocity = m_maxApproachVelocity;
-    cinfo.m_solverMicrosteps = m_solverMicrosteps;
-    cinfo.m_solverIterations = m_solverIterations;
-    if (m_broadPhaseConfig.m_pntr == m_defaultBroadPhaseConfig.m_pntr) {
+    cinfo.m_solverTau = m_solverInfo_m_tau;
+    cinfo.m_solverDamp = _mm_cvtss_f32(m_solverInfo_m_damping.m_real);
+    cinfo.m_defaultSolverTimestep = m_solverInfo_m_expectedDeltaTime;
+    cinfo.m_solverMicrosteps = m_solverInfo_m_numSteps;
+    cinfo.m_solverIterations = m_solverInfo_m_numMicroSteps;
+    if (m_shapeTagCodec.m_pntr == m_nullShapeTagCodec.m_pntr) {
         cinfo.m_broadPhaseConfig = 0;
     } else {
-        cinfo.m_broadPhaseConfig = m_broadPhaseConfig;
+        cinfo.m_broadPhaseConfig = m_shapeTagCodec;
     }
-    cinfo.m_enableContactCaching = m_enableContactCaching;
+    cinfo.m_enableContactCaching = m_leavingBroadPhaseBehavior;
 
 }
 }   // namespace ns_hknpWorld_getCinfo
@@ -3917,21 +3917,21 @@ struct hkTask {
 
 struct TaskInfo {
     hkTask* m_task;
-    int m_numDependencies;
+    int m_multiplicity;
 };
 
 struct hkTaskGraph {
     hkTaskGraph()
-        : m_nodes(0), m_numNodes(0), m_nodesCapacityAndFlags(0x80000000), m_deps(0), m_numDeps(0), m_depsCapacityAndFlags(0x80000000)
+        : m_tasks_m_data(0), m_tasks_m_size(0), m_tasks_m_capacityAndFlags(0x80000000), m_dependencies_m_data(0), m_dependencies_m_size(0), m_dependencies_m_capacityAndFlags(0x80000000)
     {
     }
     ~hkTaskGraph();
-    TaskInfo* m_nodes;
-    int m_numNodes;
-    int m_nodesCapacityAndFlags;
-    void* m_deps;
-    int m_numDeps;
-    int m_depsCapacityAndFlags;
+    TaskInfo* m_tasks_m_data;
+    int m_tasks_m_size;
+    int m_tasks_m_capacityAndFlags;
+    void* m_dependencies_m_data;
+    int m_dependencies_m_size;
+    int m_dependencies_m_capacityAndFlags;
 };
 
 struct hkTaskGraphId {
@@ -3968,11 +3968,11 @@ void hknpWorld::stepSolve(hknpSolverData*& solverData, hkTaskQueue* taskQueue)
     for (;;) {
         hkTaskGraph taskGraph;
         hknpWorld_generateSolveTasks(this, solverData, &taskGraph);
-        if (taskGraph.m_numNodes == 0)
+        if (taskGraph.m_tasks_m_size == 0)
             break;
-        int numNodes = taskGraph.m_numNodes;
-        if (numNodes == 1 && taskGraph.m_nodes->m_numDependencies == numNodes) {
-            TaskInfo* node = taskGraph.m_nodes;
+        int numNodes = taskGraph.m_tasks_m_size;
+        if (numNodes == 1 && taskGraph.m_tasks_m_data->m_multiplicity == numNodes) {
+            TaskInfo* node = taskGraph.m_tasks_m_data;
             stream.timer("TtSolve");
             node->m_task->process();
             stream.timer("Et");
@@ -4070,7 +4070,7 @@ public:
     uint8_t unk000[0x10];
     hknpBodyManager m_bodyManager;                                  // 10
     uint8_t unk038[0x4c0 - 0x38];
-    hkSignal2<hknpWorld*, hknpBodyManager*> m_bodyBufferFullSignal; // 4c0
+    hkSignal2<hknpWorld*, hknpBodyManager*> m_signals_m_bodyBufferFull; // 4c0
     uint8_t unk4c8[0x690 - 0x4c8];
     hknpThreadSafetyCheck m_threadSafetyCheck;                      // 690
 };
@@ -4082,7 +4082,7 @@ hknpBodyId hknpWorld::reserveBodyId()
     if (!getBodyManager()->m_firstFreeBodyId.isValid()) {
         // No free body left: free the destroyed ones, and tell the listeners when that did not help
         if (m_bodyManager.freeDestroyedBodyIds() == 0) {
-            m_bodyBufferFullSignal.fire(this, &m_bodyManager);
+            m_signals_m_bodyBufferFull.fire(this, &m_bodyManager);
             m_bodyManager.freeDestroyedBodyIds();
         }
     }
@@ -4161,7 +4161,7 @@ class hknpThreadSafetyCheck
 {
     unsigned int m_state;
     unsigned char unk_0004_0008[4];
-    unsigned char unk_0008_0030[0x28];
+    unsigned char m_criticalSection[0x28];
     hkBool m_enabled;
     unsigned char unk_0031_0038[7];
 public:
@@ -4314,7 +4314,7 @@ struct hknpWorldSignals
 {
     unsigned char unk_0000_0010[0x10];
     hkSignal2<hknpWorld*, hknpBodyManager*> m_bodyBufferFull;
-    unsigned char unk_0018_0020[8];
+    unsigned char m_bodyBufferChanged[8];
     hkSignal3<hknpWorld*, const hknpBodyCinfo*, hknpBodyId> m_bodyCreated;
 };
 
@@ -4495,12 +4495,12 @@ extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream TLS slot
 
 struct hknpBodyId
 {
-    unsigned int m_serialAndIndex;
+    unsigned int m_value;
 };
 
 struct hknpMotionId
 {
-    unsigned int m_serialAndIndex;
+    unsigned int m_value;
 };
 
 namespace hknpActivationMode
@@ -4632,7 +4632,7 @@ public:
     hkUint8 m_deactivationEnabled;
     hknpDeactivationManager* m_deactivationManager;
     hkUint8 m_unk4a8[0x38];
-    hkUlong m_bodyRemovedSlots;                                        // m_signals.m_bodyRemoved
+    hkUlong m_signals_m_bodyRemoved;                                        // m_signals.m_bodyRemoved
     hkUint8 m_unk4e8[0x1a8];
     hknpThreadSafetyCheck m_threadSafetyCheck;
 };
@@ -4657,7 +4657,7 @@ void hknpWorld::removeBodies(const hknpBodyId* bodyIds, int numBodies, hknpActiv
     for (int i = 0; i < numBodies; i++)
     {
         hknpBodyId bodyId = bodyIds[i];
-        int changeIndex = m_scheduledBodyChangeIndices[bodyId.m_serialAndIndex];
+        int changeIndex = m_scheduledBodyChangeIndices[bodyId.m_value];
         if (changeIndex != 0x7fffffff)
         {
             hknpScheduledBodyChange& change = m_scheduledBodyChanges[changeIndex];
@@ -4669,7 +4669,7 @@ void hknpWorld::removeBodies(const hknpBodyId* bodyIds, int numBodies, hknpActiv
                 if (index != last)
                 {
                     hknpBodyId lastId = list[last];
-                    m_scheduledBodyChanges[m_scheduledBodyChangeIndices[lastId.m_serialAndIndex]].m_pendingAddIndex = index;
+                    m_scheduledBodyChanges[m_scheduledBodyChangeIndices[lastId.m_value]].m_pendingAddIndex = index;
                     list[index] = lastId;
                 }
                 list.popBack();
@@ -4679,13 +4679,13 @@ void hknpWorld::removeBodies(const hknpBodyId* bodyIds, int numBodies, hknpActiv
             }
         }
 
-        hknpBody& body = m_bodies[bodyId.m_serialAndIndex];
+        hknpBody& body = m_bodies[bodyId.m_value];
         if (!body.isAddedToWorldInc())
             continue;
 
         numRemovedFromBroadPhase++;
 
-        if (m_bodyRemovedSlots & ~hkUlong(3))
+        if (m_signals_m_bodyRemoved & ~hkUlong(3))
         {
             hkMonitorStream& stream = *static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
             if (stream.m_end < stream.m_capacityMinus16)
@@ -4696,10 +4696,10 @@ void hknpWorld::removeBodies(const hknpBodyId* bodyIds, int numBodies, hknpActiv
                 stream.m_end = reinterpret_cast<char*>(h + 1);
             }
 
-            m_bodyRemovedSlots &= ~hkUlong(2);
-            m_bodyRemovedSlots |= 1;
-            hkUlong* prevNext = &m_bodyRemovedSlots;
-            for (hkSlot* slot = reinterpret_cast<hkSlot*>(m_bodyRemovedSlots & ~hkUlong(3)); slot; )
+            m_signals_m_bodyRemoved &= ~hkUlong(2);
+            m_signals_m_bodyRemoved |= 1;
+            hkUlong* prevNext = &m_signals_m_bodyRemoved;
+            for (hkSlot* slot = reinterpret_cast<hkSlot*>(m_signals_m_bodyRemoved & ~hkUlong(3)); slot; )
             {
                 hkSlot* next = reinterpret_cast<hkSlot*>(slot->m_next & ~hkUlong(3));
                 if (hkUint32(slot->m_next) & 3)
@@ -4722,7 +4722,7 @@ void hknpWorld::removeBodies(const hknpBodyId* bodyIds, int numBodies, hknpActiv
                 }
                 slot = next;
             }
-            m_bodyRemovedSlots &= ~hkUlong(3);
+            m_signals_m_bodyRemoved &= ~hkUlong(3);
 
             if (stream.m_end < stream.m_capacityMinus16)
             {
@@ -4758,7 +4758,7 @@ void hknpWorld::removeBodies(const hknpBodyId* bodyIds, int numBodies, hknpActiv
 
     for (int i = 0; i < numBodies; i++)
     {
-        hknpBody& body = m_bodies[bodyIds[i].m_serialAndIndex];
+        hknpBody& body = m_bodies[bodyIds[i].m_value];
         body.m_broadPhaseId = 0xffffffff;
         hkUint32* fp = reinterpret_cast<hkUint32*>(&body.m_flags);
         hkUint32 f = *fp;
@@ -5339,9 +5339,9 @@ public:
     hknpConstraintId allocateConstraint();
     int freeDestroyedConstraintIds();
 
-    void* m_unk00;                          // 0x00
+    void* m_world;                          // 0x00
     hkArray<hknpConstraint> m_constraints;  // 0x08
-    hkUint32 m_unk18;                       // 0x18
+    hkUint32 m_firstDestroyedConstraintId;                       // 0x18
     hknpConstraintId m_firstFreeConstraintId;   // 0x1c  src: reasoned name
 };
 
@@ -5364,7 +5364,7 @@ public:
     void fire(P0 p0, P1 p1, P2 p2);
 
     void* m_slots;
-    void* m_unk08;
+    void* m_constraintDestroyed;
 };
 
 struct hknpActivationMode
@@ -5796,7 +5796,7 @@ struct hknpBody
     char m_pad2[0x16];
 };
 
-struct hknpBodyList
+struct hkArray_hknpBody
 {
     hknpBody* m_data;
     int m_size;
@@ -5806,25 +5806,25 @@ struct hknpBodyList
 struct hknpBodyManager
 {
     char m_pad0[0x10];
-    hknpBodyList m_bodies;
+    hkArray_hknpBody m_bodies;
     char m_pad1[0xA8];
 };
 
-struct hknpBodyIdList
+struct hkInplaceArray_hknpBodyId_512
 {
     hknpBodyId* m_data;
     int m_size;
     int m_capacityAndFlags;
     hknpBodyId m_storage[512];
 
-    hknpBodyIdList()
+    hkInplaceArray_hknpBodyId_512()
     {
         m_data = m_storage;
         m_size = 0;
         m_capacityAndFlags = (int)0x80000000 | 512;
     }
 
-    ~hknpBodyIdList() { clearAndDeallocate(); }
+    ~hkInplaceArray_hknpBodyId_512() { clearAndDeallocate(); }
 
     void clearAndDeallocate()
     {
@@ -5860,7 +5860,7 @@ public:
     virtual void getExtents();
     virtual void findAllPairs();
     virtual void findNewPairs();
-    virtual void queryAabb(const AabbQuery& query, hknpBodyIdList& bodyIds);
+    virtual void queryAabb(const AabbQuery& query, hkInplaceArray_hknpBodyId_512& bodyIds);
 };
 
 class hknpDeactivationManager;
@@ -5915,7 +5915,7 @@ void hknpWorld::activateBodiesInAabb(const hkAabb16& aabb)
     WriteScope scope(&m_threadSafetyCheck);
     hknpBroadPhase* broadPhase = getBroadPhase();
     hknpBroadPhase::AabbQuery query;
-    hknpBodyIdList bodyIds;
+    hkInplaceArray_hknpBodyId_512 bodyIds;
     query.m_aabb16 = aabb;
     query.m_filterData.m_collisionFilterInfo = 0;
     query.m_filterData.m_userData = 0;
@@ -5938,9 +5938,9 @@ void hknpWorld::activateBodiesInAabb(const hkAabb16& aabb)
 // @f4 0x1414c0bb0  Havok/physics/physics/dynamics/world/hknpWorld.cpp:1886
 namespace ns_hknpWorld_activateBodiesInAabb_uint {
 struct __declspec(align(16)) hkAabb16 {
-    uint16_t min[3];
+    uint16_t m_min[3];
     uint16_t m_key;
-    uint16_t max[3];
+    uint16_t m_max[3];
     uint16_t m_key1;
 };
 
@@ -5955,37 +5955,37 @@ struct hkMemoryAllocator {
     virtual void bufFree(void* p, int numBytes) throw();   // frees a buffer
 };
 
-struct BodyIdArray {
-    BodyIdArray() : data(storage), size(0), capacityAndFlags(0x80000200) {}
-    ~BodyIdArray()
+struct hkInplaceArray_hknpBodyId_512 {
+    hkInplaceArray_hknpBodyId_512() : m_data(m_storage), m_size(0), m_capacityAndFlags(0x80000200) {}
+    ~hkInplaceArray_hknpBodyId_512()
     {
-        size = 0;
-        if (capacityAndFlags >= 0)
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(data,(capacityAndFlags & 0x3fffffff) * 4);
-        data = 0;
-        capacityAndFlags = 0x80000000;
+        m_size = 0;
+        if (m_capacityAndFlags >= 0)
+            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(m_data,(m_capacityAndFlags & 0x3fffffff) * 4);
+        m_data = 0;
+        m_capacityAndFlags = 0x80000000;
     }
-    uint32_t* data;
-    int32_t size;
-    int32_t capacityAndFlags;
-    uint32_t storage[512];
+    uint32_t* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
+    uint32_t m_storage[512];
 };
 
 struct Query {
     Query()
     {
-        filterInfo = 0;
-        materialId = 0xffff;
-        userData = 0;
-        filter = 0;
-        bodies = 0;
+        m_filterData_m_collisionFilterInfo = 0;
+        m_filterData_m_materialId = 0xffff;
+        m_filterData_m_userData = 0;
+        m_collisionFilter = 0;
+        m_bodies = 0;
     }
     hkAabb16 aabb;
-    void* filter;
-    uint16_t materialId;
-    uint32_t filterInfo;
-    uint64_t userData;
-    void* bodies;
+    void* m_collisionFilter;
+    uint16_t m_filterData_m_materialId;
+    uint32_t m_filterData_m_collisionFilterInfo;
+    uint64_t m_filterData_m_userData;
+    void* m_bodies;
 };
 
 struct hknpBroadPhase {
@@ -5999,13 +5999,13 @@ struct hknpBroadPhase {
     virtual void getExtents();
     virtual void findAllPairs();
     virtual void findNewPairs();
-    virtual void queryAabb(const Query& query, BodyIdArray& bodyIds) throw();   // box query
+    virtual void queryAabb(const Query& query, hkInplaceArray_hknpBodyId_512& bodyIds) throw();   // box query
 };
 
 class hknpCollisionFilter;
 struct hknpModifierManager {
     char pad00[0x5e8];
-    hknpCollisionFilter* filter;
+    hknpCollisionFilter* m_collisionFilter;
 };
 
 struct hknpThreadSafetyCheck {
@@ -6033,12 +6033,12 @@ struct hknpWorld {
     void* getFilter()
     {
         ReadAccess access(m_threadSafetyCheck);
-        return modifierManager->filter;
+        return m_modifierManager->m_collisionFilter;
     }
     char pad00[0x20];
-    hknpBody* bodies;
+    hknpBody* m_bodyManager_m_bodies_m_data;
     char pad28[0x128];
-    hknpModifierManager* modifierManager;
+    hknpModifierManager* m_modifierManager;
     char pad158[0x20];
     hknpBroadPhase* m_broadPhase;
     char pad180[0x510];
@@ -6046,20 +6046,20 @@ struct hknpWorld {
     void activateBodiesInAabb(const hkAabb16& aabb, uint32_t collisionFilterInfo, uint8_t broadphaseLayer);
 };
 
-void hknpWorld_activateBodies(hknpWorld*, const BodyIdArray&, uint8_t) throw();
+void hknpWorld_activateBodies(hknpWorld*, const hkInplaceArray_hknpBodyId_512&, uint8_t) throw();
 
 // Activates the bodies whose bounds overlap the box, for the given filter value and layer.
 void hknpWorld::activateBodiesInAabb(const hkAabb16& aabb, uint32_t collisionFilterInfo, uint8_t broadphaseLayer)
 {
     WriteAccess writeAccess(m_threadSafetyCheck);
     { ReadAccess readAccess(m_threadSafetyCheck); }
-    BodyIdArray bodyIds;
+    hkInplaceArray_hknpBodyId_512 bodyIds;
     Query query;
     query.aabb = aabb;
     void* filter = getFilter();
-    query.bodies = bodies;
-    query.filter = filter;
-    query.filterInfo = collisionFilterInfo;
+    query.m_bodies = m_bodyManager_m_bodies_m_data;
+    query.m_collisionFilter = filter;
+    query.m_filterData_m_collisionFilterInfo = collisionFilterInfo;
     m_broadPhase->queryAabb(query, bodyIds);
     hknpWorld_activateBodies(this, bodyIds, broadphaseLayer);
 }
@@ -6173,7 +6173,7 @@ void hknpWorld::activateBodies(const hkArrayBase<hknpBodyId>& bodyIds, hkUint8 b
 namespace ns_hknpWorld_linkBodyDeactivation {
 struct hknpBodyId
 {
-    uint32_t m_serialAndIndex;
+    uint32_t m_value;
 };
 
 class hknpThreadSafetyCheck
@@ -6355,8 +6355,8 @@ public:
 class hknpSimulationThreadContext {
 public:
     hkUint8 m_pad0[0x270];
-    hkThreadLocalBlockStreamAllocator* m_alloc1; // +0x270
-    hkThreadLocalBlockStreamAllocator* m_alloc2; // +0x278
+    hkThreadLocalBlockStreamAllocator* m_tempAllocator; // +0x270
+    hkThreadLocalBlockStreamAllocator* m_heapAllocator; // +0x278
     hkUint8 m_pad1[0x40];
     hkArray<void*> m_arr;                      // +0x2c0
     hkUint8 m_pad2[0x110];
@@ -6375,11 +6375,11 @@ public:
 class hknpWorld {
 public:
     hkUint8 m_pad0[0x158];
-    hkBlockStreamAllocator* m_blockStreamAllocator; // +0x158
+    hkBlockStreamAllocator* m_persistentStreamAllocator; // +0x158
     hkUint8 m_pad1[0x90];
-    hkUint8* m_cacheBase;                           // +0x1f0
+    hkUint8* m_collisionCacheManager;                           // +0x1f0
     hkUint8 m_pad2[0x10];
-    hkUint8 m_flag;                                 // +0x208
+    hkUint8 m_contactCachingEnabled;                                 // +0x208
     hkUint8 m_pad3[0x297];
     hknpDeactivationManager* m_deactivationManager; // +0x4a0
     hkUint8 m_pad4[0x1e8];
@@ -6401,13 +6401,13 @@ void hknpWorld::garbageCollectAllInactiveCaches() {
     hknpSimulationThreadContext threadContext;
     hknpCommandGrid grid;
     grid.init(1);
-    threadContext.init(this, &grid, m_blockStreamAllocator, -1, true, m_flag != 0);
+    threadContext.init(this, &grid, m_persistentStreamAllocator, -1, true, m_contactCachingEnabled != 0);
     m_deactivationManager->garbageCollectAllInactiveCaches(
         threadContext,
-        (hknpCollisionCacheStream*)(m_cacheBase + 0x600),
-        (hknpCollisionCacheStream*)(m_cacheBase + 0x700));
+        (hknpCollisionCacheStream*)(m_collisionCacheManager + 0x600),
+        (hknpCollisionCacheStream*)(m_collisionCacheManager + 0x700));
     threadContext.dispatchCommands(0);
-    threadContext.shutdownThreadContext(threadContext.m_alloc1, threadContext.m_alloc2);
+    threadContext.shutdownThreadContext(threadContext.m_tempAllocator, threadContext.m_heapAllocator);
 }
 }   // namespace ns_hknpWorld_garbageCollectInactiveCacheStreams
 
@@ -6865,13 +6865,13 @@ public:
 	uint8_t m_pad048[0x90];
 	hknpMotionManager m_motionManager;
 	uint8_t m_pad0D9[0x7f];
-	hkBlockStreamAllocator* m_blockStreamAllocator;
+	hkBlockStreamAllocator* m_persistentStreamAllocator;
 	uint8_t m_pad160[0x10];
 	hknpSpaceSplitter* m_spaceSplitter;
 	uint8_t m_pad178[0x78];
 	hknpCollisionCacheManager* m_collisionCacheManager;
 	uint8_t m_pad1F8[0x10];
-	hkBool m_enableDeactivation;
+	hkBool m_contactCachingEnabled;
 	uint8_t m_pad209[0x297];
 	hknpDeactivationManager* m_deactivationManager;
 	uint8_t m_pad4A8[0x1e8];
@@ -6901,7 +6901,7 @@ void hknpWorld::deleteAllCaches()
 	m_deactivationManager->m_newActivatedCacheRanges.clear();
 	m_deactivationManager->m_activatedBodyPairsWithoutCache.clear();
 
-	hkThreadLocalBlockStreamAllocator heapAllocator(m_blockStreamAllocator, -1);
+	hkThreadLocalBlockStreamAllocator heapAllocator(m_persistentStreamAllocator, -1);
 
 	m_collisionCacheManager->m_cacheGrid.clearGrid();
 
@@ -6930,7 +6930,7 @@ void hknpWorld::deleteAllCaches()
 		hknpSimulationThreadContext threadContext;
 		hknpCommandGrid grid;
 		grid.setSize(1);
-		threadContext.init(this, &grid, m_blockStreamAllocator, -1, true, m_enableDeactivation);
+		threadContext.init(this, &grid, m_persistentStreamAllocator, -1, true, m_contactCachingEnabled);
 
 		hknpCollisionCacheStream activatedCdCaches(threadContext.m_heapAllocator);
 		hknpCollisionCacheStream activatedChildCdCaches(threadContext.m_heapAllocator);
@@ -7501,7 +7501,7 @@ public:
     static void filterBodyPairs(hknpWorld* world, hkArray<hknpBodyIdPair>& pairs);
 
     uint8_t unk000[0xc00];
-    hkArray<hknpBodyIdPair> m_newPairs;   // c00
+    hkArray<hknpBodyIdPair> m_forcedNewBodyPairs;   // c00
 };
 
 class hknpWorld
@@ -7537,7 +7537,7 @@ void hknpWorld::freeDestroyedObjects()
     bodyManager->freeDestroyedBodyIds();
     m_motionManager.deleteMarkedMotions();
     m_constraintManager.freeDestroyedConstraintIds();
-    hknpCollisionCacheManager::filterBodyPairs(this, m_collisionCacheManager->m_newPairs);
+    hknpCollisionCacheManager::filterBodyPairs(this, m_collisionCacheManager->m_forcedNewBodyPairs);
 }
 }   // namespace ns_hknpWorld_freeDestroyedObjects
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -8515,7 +8515,7 @@ class hknpBodyManager {
     struct ScheduledBodyChange {
         unsigned m_bodyId;
         unsigned short m_flags, m_padding;
-        unsigned m_changeIndex;
+        unsigned m_pendingAddIndex;
     };
     class hknpWorld *m_world;
     class hknpMotionManager *m_motionManager;
@@ -8608,13 +8608,13 @@ class hknpShapeManager {
     char m_storage[32];
 
   public:
-    hkBool m_anyShapeMutated;
+    hkBool m_isAnyShapeMutated;
     void processMutatedShapes(hknpWorld *);
 };
 class hkBlockStreamAllocator;
 struct hknpStepInput {
     float m_deltaTime;
-    hkBlockStreamAllocator *m_scratchBlockStreamAllocator;
+    hkBlockStreamAllocator *m_stepLocalStreamAllocator;
 };
 class hknpSimulationThreadContext {
     char m_storage[0x3e0];
@@ -8662,7 +8662,7 @@ class hknpWorld : public hkReferencedObject {
     char m_solverBuffers[0x30];
     hknpDeactivationManager *m_deactivationManager;
     char m_signalsBeforePreCollide[0xd0];
-    hkUlong m_preCollideSignal;
+    hkUlong m_signals_m_preCollide;
     char m_signalsAfterPreCollide[0x30];
     hkVector4f m_gravity;
     char m_libraries[0x20];
@@ -8709,7 +8709,7 @@ void hknpWorldEx::preCollide(const hknpStepInput &stepInput) {
         limit = monitor.m_capacityMinus16.val();
         monitor.timer(limit, "Et");
     }
-    if (m_shapeManager.m_anyShapeMutated) {
+    if (m_shapeManager.m_isAnyShapeMutated) {
         monitor.timer(limit, "TtUpdateCachesOfMutatedShapes");
         m_shapeManager.processMutatedShapes(this);
         limit = monitor.m_capacityMinus16.val();
@@ -8735,14 +8735,14 @@ void hknpWorldEx::preCollide(const hknpStepInput &stepInput) {
     m_constraintManager.freeDestroyedConstraintIds();
     monitor.timer(monitor.m_capacityMinus16.val(), "StAddBodies");
     commitAddBodies();
-    if (m_preCollideSignal & ~hkUlong(3)) {
+    if (m_signals_m_preCollide & ~hkUlong(3)) {
         monitor.timer(monitor.m_capacityMinus16.val(), "StPreCollideSignal");
-        hkSignal2_hknpWorld_hknpStepInput_fire_2(&m_preCollideSignal, this, stepInput);
+        hkSignal2_hknpWorld_hknpStepInput_fire_2(&m_signals_m_preCollide, this, stepInput);
     }
     m_threadSafetyCheck.acquireReadAccess();
     m_threadSafetyCheck.releaseReadAccess();
     m_simulationStage = PRE_COLLIDE;
-    m_stepLocalStreamAllocator = stepInput.m_scratchBlockStreamAllocator;
+    m_stepLocalStreamAllocator = stepInput.m_stepLocalStreamAllocator;
     hknpSolverInfo_setStepInfo(&m_solverInfo, m_gravity, m_collisionTolerance.getReal(), stepInput.m_deltaTime,
                   m_solverInfo.m_numSteps, m_solverInfo.m_numMicroSteps);
     monitor.timer(monitor.m_capacityMinus16.val(), "StCreateSimulationContext");

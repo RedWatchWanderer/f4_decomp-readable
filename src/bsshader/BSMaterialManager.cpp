@@ -290,11 +290,11 @@ template <class T> struct BSTAtomicValue {
   void releaseWriter(T desired) { _InterlockedExchange((long *)&value, desired); }
 };
 struct BSSafeSleep {
-  unsigned attempts;
-  BSSafeSleep() : attempts(0) {}
+  unsigned uiCounter;
+  BSSafeSleep() : uiCounter(0) {}
   void wait() {
-    if (attempts < 10000) {
-      ++attempts;
+    if (uiCounter < 10000) {
+      ++uiCounter;
       Sleep(0);
     } else
       Sleep(1);
@@ -309,7 +309,7 @@ public:
   virtual unsigned ComputeCRC32(unsigned, bool) const;
   virtual BSShaderMaterial *GetDefault() const;
   virtual unsigned GetType() const;
-  long refs;
+  long uiRefCount;
   float kTexCoordOffset[2][2], kTexCoordScale[2][2];
   unsigned uiHashKey, uiUniqueCode;
 };
@@ -331,7 +331,7 @@ public:
 void BSMaterialManager::UnregisterMaterial(BSShaderMaterial *apMaterial) {
   if (!bActive)
     return;
-  if (_InterlockedDecrement(&apMaterial->refs) != 0)
+  if (_InterlockedDecrement(&apMaterial->uiRefCount) != 0)
     return;
   if (apMaterial->uiHashKey == ~0u) {
     delete apMaterial;
@@ -350,7 +350,7 @@ void BSMaterialManager::UnregisterMaterial(BSShaderMaterial *apMaterial) {
     i = (5 * i + 1) & mask;
     --remaining;
   }
-  if (apMaterial->refs == 0) {
+  if (apMaterial->uiRefCount == 0) {
     if (entryIndex != ~0u) {
       ppTable[entryIndex] = &deadbeef;
       --Active;

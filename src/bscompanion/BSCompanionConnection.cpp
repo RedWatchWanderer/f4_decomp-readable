@@ -55,10 +55,10 @@ struct BSSpinLockInit : public BSSpinLock {
 
 class BSPrecisionTimer {
 public:
-    BSPrecisionTimer() : iStartTime(0), iLastTime(0) {}
+    BSPrecisionTimer() : iStartTime(0), iTargetTime(0) {}
 
     __int64 iStartTime;
-    __int64 iLastTime;
+    __int64 iTargetTime;
 };
 
 class BSSemaphore {
@@ -129,12 +129,12 @@ struct ReceiveCoreImplementation : ReceiveCoreImplementationBase {
     ReceiveCallableObject<ReceiveCoreCallable> Callee;
 };
 // Type-erased receive callback with room for a small callable in place.
-class ReceiveFunction {
+class std_function {
 public:
-    ReceiveFunction() : pImplementation(0) {}
+    std_function() : _Impl(0) {}
 
     template <class Callable>
-    ReceiveFunction& operator=(Callable&& arCallable)
+    std_function& operator=(Callable&& arCallable)
     {
         Tidy();
         Reset(std::forward<Callable>(arCallable));
@@ -142,25 +142,25 @@ public:
     }
 
 private:
-    bool IsLocal() const { return pImplementation == static_cast<const void*>(&Space); }
+    bool IsLocal() const { return _Impl == static_cast<const void*>(&_Space); }
 
     void Tidy()
     {
-        if (pImplementation) {
-            pImplementation->DeleteThis(!IsLocal());
-            pImplementation = 0;
+        if (_Impl) {
+            _Impl->DeleteThis(!IsLocal());
+            _Impl = 0;
         }
     }
 
     void Reset(ReceiveCoreCallable&& arCallable)
     {
-        void* pWhere = &Space;
+        void* pWhere = &_Space;
         ReceiveCoreImplementation* pNew = ::new (pWhere) ReceiveCoreImplementation(std::forward<ReceiveCoreCallable>(arCallable));
-        pImplementation = reinterpret_cast<ReceiveCallbackBase*>(pNew);
+        _Impl = reinterpret_cast<ReceiveCallbackBase*>(pNew);
     }
 
-    uint64_t Space[3];
-    ReceiveCallbackBase* pImplementation;
+    uint64_t _Space[3];
+    ReceiveCallbackBase* _Impl;
 };
 
 namespace Json {
@@ -182,7 +182,7 @@ public:
     BSSemaphore SendSemaphore;
     unsigned char* pSendMessageHeader;
     BSByteBuffer ReceiveBuffer;
-    ReceiveFunction ReceiveCoreFunc;
+    std_function ReceiveCoreFunc;
 };
 
 // src: PC_PDB_2019 0x141b0ab70
@@ -229,17 +229,17 @@ struct BSCompanionMessage  // src: PDB 1.10.155
     bool DeleteOnConsume;
 };
 
-struct MessageNode  // src: PDB 1.10.155
+struct BSTListNode_BSCompanionConnection_BSCompanionMessage  // src: PDB 1.10.155
 {
-    MessageNode* pNext;
-    MessageNode* pPrev;
+    BSTListNode_BSCompanionConnection_BSCompanionMessage* pNext;
+    BSTListNode_BSCompanionConnection_BSCompanionMessage* pPrev;
     BSCompanionMessage Data;
 };
 
-struct JsonNode  // src: PDB 1.10.155
+struct BSTListNode_Json_Value  // src: PDB 1.10.155
 {
-    JsonNode* pNext;
-    JsonNode* pPrev;
+    BSTListNode_Json_Value* pNext;
+    BSTListNode_Json_Value* pPrev;
     unsigned char Data[0x10];
 };
 
@@ -249,20 +249,20 @@ struct CallbackVtbl  // src: PDB 1.10.155
     void (*DeleteThis)(void* impl, bool local);
 };
 
-struct StoredCallback  // src: PDB 1.10.155
+struct std_function  // src: PDB 1.10.155
 {
-    unsigned char opaque[0x18];
+    unsigned char _Space[0x18];
     void* _Impl;
 };
 
-struct MessageList  // src: PDB 1.10.155
+struct BSTList  // src: PDB 1.10.155
 {
-    MessageNode* pList;
+    BSTListNode_BSCompanionConnection_BSCompanionMessage* pList;
 };
 
-struct JsonList  // src: PDB 1.10.155
+struct BSTList_Json_Value_BSTListHeapAllocator  // src: PDB 1.10.155
 {
-    JsonNode* pList;
+    BSTListNode_Json_Value* pList;
 };
 
 struct BSCompanionConnection  // src: PDB 1.10.155
@@ -270,19 +270,19 @@ struct BSCompanionConnection  // src: PDB 1.10.155
     const unsigned char* __vftable;          // 0x00
     BSPrecisionTimer KeepAliveReceiveTimer;  // 0x08
     BSSpinLock SendQueueLock;                // 0x18
-    MessageList SendQueue;                   // 0x20
+    BSTList SendQueue;                   // 0x20
     BSSpinLock ReceptionQueueLock;           // 0x28
-    JsonList ReceptionQueue;                 // 0x30
+    BSTList_Json_Value_BSTListHeapAllocator ReceptionQueue;                 // 0x30
     BSSemaphore SendSemaphore;               // 0x38
     unsigned char* pSendMessageHeader;       // 0x40
     BSByteBuffer ReceiveBuffer;              // 0x48
-    StoredCallback ReceiveCoreFunc;          // 0x78
+    std_function ReceiveCoreFunc;          // 0x78
 
     ~BSCompanionConnection();
 };
 
 // First node of a list, or null when the list has no sentinel.  // src: PDB 1.10.155
-static inline MessageNode* ListFirst(MessageList* list)
+static inline BSTListNode_BSCompanionConnection_BSCompanionMessage* ListFirst(BSTList* list)
 {
     if (list->pList != nullptr)
         return list->pList->pNext;
@@ -298,8 +298,8 @@ BSCompanionConnection::~BSCompanionConnection()
 
     // Free the payload of every sent message that owns its data.
     unsigned char* pData;
-    MessageNode* sendList = self->SendQueue.pList;
-    MessageNode* node = ListFirst(&self->SendQueue);
+    BSTListNode_BSCompanionConnection_BSCompanionMessage* sendList = self->SendQueue.pList;
+    BSTListNode_BSCompanionConnection_BSCompanionMessage* node = ListFirst(&self->SendQueue);
     if (node != sendList)
     {
         do
@@ -321,7 +321,7 @@ BSCompanionConnection::~BSCompanionConnection()
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, header, false);
 
     // Release the stored receive callback.
-    StoredCallback* callback = &self->ReceiveCoreFunc;
+    std_function* callback = &self->ReceiveCoreFunc;
     void* impl = callback->_Impl;
     if (impl != nullptr)
     {
@@ -343,13 +343,13 @@ BSCompanionConnection::~BSCompanionConnection()
     CloseHandle(self->SendSemaphore.hSemaphore);
 
     // Destroy the received JSON values and free their nodes.
-    JsonNode* receiveList = self->ReceptionQueue.pList;
+    BSTListNode_Json_Value* receiveList = self->ReceptionQueue.pList;
     if (receiveList != nullptr)
     {
-        JsonNode* receiveNode = receiveList->pNext;
+        BSTListNode_Json_Value* receiveNode = receiveList->pNext;
         if (receiveNode != receiveList)
         {
-            JsonNode* next;
+            BSTListNode_Json_Value* next;
             do
             {
                 next = receiveNode->pNext;
@@ -362,7 +362,7 @@ BSCompanionConnection::~BSCompanionConnection()
         }
         self->ReceptionQueue.pList->pPrev = self->ReceptionQueue.pList;
         self->ReceptionQueue.pList->pNext = self->ReceptionQueue.pList;
-        JsonNode* receiveHead = self->ReceptionQueue.pList;
+        BSTListNode_Json_Value* receiveHead = self->ReceptionQueue.pList;
         if (receiveHead != nullptr)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -373,13 +373,13 @@ BSCompanionConnection::~BSCompanionConnection()
     }
 
     // Free the send queue nodes and its sentinel.
-    MessageNode* sendHeadList = self->SendQueue.pList;
+    BSTListNode_BSCompanionConnection_BSCompanionMessage* sendHeadList = self->SendQueue.pList;
     if (sendHeadList != nullptr)
     {
-        MessageNode* sendNode = sendHeadList->pNext;
+        BSTListNode_BSCompanionConnection_BSCompanionMessage* sendNode = sendHeadList->pNext;
         if (sendNode != sendHeadList)
         {
-            MessageNode* next;
+            BSTListNode_BSCompanionConnection_BSCompanionMessage* next;
             do
             {
                 next = sendNode->pNext;
@@ -391,7 +391,7 @@ BSCompanionConnection::~BSCompanionConnection()
         }
         self->SendQueue.pList->pPrev = self->SendQueue.pList;
         self->SendQueue.pList->pNext = self->SendQueue.pList;
-        MessageNode* sendHead = self->SendQueue.pList;
+        BSTListNode_BSCompanionConnection_BSCompanionMessage* sendHead = self->SendQueue.pList;
         if (sendHead != nullptr)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -431,7 +431,7 @@ struct BSPrecisionTimer
     static long long GetTimer();
 };
 
-struct SpinCount { unsigned int count; };
+struct BSSafeSleep { unsigned int uiCounter; };
 
 class BSCompanionConnection
 {
@@ -452,30 +452,30 @@ private:
 
 public:
 
-    long long startTime;
-    long long timeout;
+    long long KeepAliveReceiveTimer_iStartTime;
+    long long KeepAliveReceiveTimer_iTargetTime;
 };
 
 // src: PC_PDB_2019 0x141b0af00
 void BSCompanionConnection::ReceiveRoutine()
 {
     float scale = fKeepAliveReceiveTimeoutMs_uValue_str;
-    startTime = BSPrecisionTimer::GetTimer();
-    timeout = static_cast<long long>(BSPrecisionTimer_fFrequencyMS * scale);
-    SpinCount sleeper = { 0 };
+    KeepAliveReceiveTimer_iStartTime = BSPrecisionTimer::GetTimer();
+    KeepAliveReceiveTimer_iTargetTime = static_cast<long long>(BSPrecisionTimer_fFrequencyMS * scale);
+    BSSafeSleep sleeper = { 0 };
     while (IsRunning())
     {
         Receive();
-        if (sleeper.count < 10000)
+        if (sleeper.uiCounter < 10000)
         {
-            ++sleeper.count;
+            ++sleeper.uiCounter;
             Sleep(0);
         }
         else
             Sleep(1);
         if (IsConnected())
         {
-            if (BSPrecisionTimer::GetTimer() - startTime > timeout)
+            if (BSPrecisionTimer::GetTimer() - KeepAliveReceiveTimer_iStartTime > KeepAliveReceiveTimer_iTargetTime)
                 OnTimeout();
         }
     }
@@ -746,9 +746,9 @@ struct SpinLockGuardb0b380
 };
 
 // A node of a circular list: the next node first.
-struct ListNodeb0b380
+struct BSTListNode_Json_Value
 {
-	ListNodeb0b380* m_next;  // 00
+	BSTListNode_Json_Value* pNext;  // 00
 };
 
 // An object with a spin lock at +0x28 and a circular list at +0x30.
@@ -759,8 +759,8 @@ struct BSCompanionConnection
 	void*            KeepAliveReceiveTimer_iTargetTime;   // 10
 	void*            SendQueueLock;   // 18
 	void*            SendQueue;   // 20
-	BSSpinLock       m_lock;  // 28
-	ListNodeb0b380*  m_head;  // 30
+	BSSpinLock       ReceptionQueueLock;  // 28
+	BSTListNode_Json_Value*  ReceptionQueue;  // 30
 
 	bool BSCompanionConnection_IsReceptionQueueEmpty();
 };
@@ -768,8 +768,8 @@ struct BSCompanionConnection
 // Under the lock: true when the list has no node or only the head that points back at itself.
 bool BSCompanionConnection::BSCompanionConnection_IsReceptionQueueEmpty()
 {
-	SpinLockGuardb0b380 guard(&m_lock);
-	return !m_head || m_head->m_next == m_head;
+	SpinLockGuardb0b380 guard(&ReceptionQueueLock);
+	return !ReceptionQueue || ReceptionQueue->pNext == ReceptionQueue;
 }
 }   // namespace ns_BSCompanionConnection_IsReceptionQueueEmpty
 
@@ -806,7 +806,7 @@ struct BSAutoLock
 
 struct Holder
 {
-    char* data;
+    char* pNext;
 };
 
 struct BSCompanionConnection
@@ -814,13 +814,13 @@ struct BSCompanionConnection
     void* BSCompanionConnection_UnqueueReceivedMessage(void* out);
 
     char pad[0x28];
-    BSSpinLock lock;            // 0x28
+    BSSpinLock ReceptionQueueLock;            // 0x28
     Holder* ReceptionQueue;   // 0x30
 };
 
 void* BSCompanionConnection::BSCompanionConnection_UnqueueReceivedMessage(void* out)
 {
-    BSAutoLock guard(&lock);
+    BSAutoLock guard(&ReceptionQueueLock);
     Json_Value_ctor_jsoncpp(out, *(char**)ReceptionQueue + 0x10);
     BSTList_Json_Value_BSTListHeapAllocator_RemoveFirst(&ReceptionQueue);
     return out;
@@ -861,16 +861,16 @@ struct BSAutoLock
 struct BSCompanionConnection
 {
     char pad00[0x28];
-    BSSpinLock lock;        // 0x28
-    char member[8];         // 0x30
+    BSSpinLock ReceptionQueueLock;        // 0x28
+    char ReceptionQueue[8];         // 0x30
 
     void BSCompanionConnection_ClearReceptionQueue();
 };
 
 void BSCompanionConnection::BSCompanionConnection_ClearReceptionQueue()
 {
-    BSAutoLock guard(&lock);
-    BSTList_Json_Value_BSTListHeapAllocator_Clear(member);
+    BSAutoLock guard(&ReceptionQueueLock);
+    BSTList_Json_Value_BSTListHeapAllocator_Clear(ReceptionQueue);
 }
 }   // namespace ns_BSCompanionConnection_ClearReceptionQueue
 
@@ -948,7 +948,7 @@ struct BSSpinLock
 
 struct SettingsTree
 {
-    void* root;
+    void* pList;
 };
 
 struct BSCompanionConnection
@@ -1017,10 +1017,10 @@ struct FuncImpl
     FuncCopyVTable* VTable; // 0x00
 };
 
-struct FunctionObject // src: PDB 1.10.155
+struct std_function // src: PDB 1.10.155
 {
-    char Storage[0x18]; // 0x00
-    void* Impl;         // 0x18
+    char _Space[0x18]; // 0x00
+    void* _Impl;         // 0x18
 };
 
 union MessageSizeStorage
@@ -1033,11 +1033,11 @@ union MessageSizeStorage
 struct BSCompanionConnection // src: PDB 1.10.155
 {
     void** VTable;                    // 0x00
-    int64_t StartTime;                // 0x08
-    int64_t TargetTime;               // 0x10
+    int64_t KeepAliveReceiveTimer_iStartTime;                // 0x08
+    int64_t KeepAliveReceiveTimer_iTargetTime;               // 0x10
     char Pad18[0x30];                 // 0x18
     BSByteBuffer ReceiveBuffer;       // 0x48
-    FunctionObject ReceiveCoreFunc;   // 0x78
+    std_function ReceiveCoreFunc;   // 0x78
     void Receive();
 };
 
@@ -1045,20 +1045,20 @@ void BSCompanionConnection::Receive() // src: PC_PDB_2019 0x141b0b610
 {
     BSByteBuffer_Clear(&ReceiveBuffer);
 
-    FunctionObject* coreFunc = &ReceiveCoreFunc;
-    FuncImpl* impl = (FuncImpl*)coreFunc->Impl;
-    FunctionObject source;
+    std_function* coreFunc = &ReceiveCoreFunc;
+    FuncImpl* impl = (FuncImpl*)coreFunc->_Impl;
+    std_function source;
     if (impl == nullptr)
     {
-        source.Impl = nullptr;
+        source._Impl = nullptr;
     }
     else if (impl == (FuncImpl*)coreFunc)
     {
-        source.Impl = impl->VTable->Copy(impl, &source);
+        source._Impl = impl->VTable->Copy(impl, &source);
     }
     else
     {
-        source.Impl = impl->VTable->Copy(impl, nullptr);
+        source._Impl = impl->VTable->Copy(impl, nullptr);
     }
 
     if (!BSByteBuffer_Write_function(&ReceiveBuffer, &source, 5))
@@ -1077,8 +1077,8 @@ void BSCompanionConnection::Receive() // src: PC_PDB_2019 0x141b0b610
     }
 
     float timeout = fKeepAliveReceiveTimeoutMs_uValue_str;
-    StartTime = BSPrecisionTimer_GetTimer();
-    TargetTime = (int64_t)(float)(BSPrecisionTimer_fFrequencyMS * timeout);
+    KeepAliveReceiveTimer_iStartTime = BSPrecisionTimer_GetTimer();
+    KeepAliveReceiveTimer_iTargetTime = (int64_t)(float)(BSPrecisionTimer_fFrequencyMS * timeout);
 
     if (messageType == 0)
         return;
@@ -1127,9 +1127,9 @@ struct SpinLockGuardb0b870
 };
 
 // A node of a circular list: the next node first.
-struct ListNodeb0b870
+struct BSTListNode_BSCompanionConnection_BSCompanionMessage
 {
-	ListNodeb0b870* m_next;  // 00
+	BSTListNode_BSCompanionConnection_BSCompanionMessage* pNext;  // 00
 };
 
 // An object with a spin lock at +0x18 and a circular list at +0x20.
@@ -1138,8 +1138,8 @@ struct BSCompanionConnection
 	void*            unk00;   // 00
 	void*            KeepAliveReceiveTimer_iStartTime;   // 08
 	void*            KeepAliveReceiveTimer_iTargetTime;   // 10
-	BSSpinLock       m_lock;  // 18
-	ListNodeb0b870*  m_head;  // 20
+	BSSpinLock       SendQueueLock;  // 18
+	BSTListNode_BSCompanionConnection_BSCompanionMessage*  SendQueue;  // 20
 
 	bool BSCompanionConnection_IsSendQueueEmpty();
 };
@@ -1147,8 +1147,8 @@ struct BSCompanionConnection
 // Under the lock: true when the list has no node or only the head that points back at itself.
 bool BSCompanionConnection::BSCompanionConnection_IsSendQueueEmpty()
 {
-	SpinLockGuardb0b870 guard(&m_lock);
-	return !m_head || m_head->m_next == m_head;
+	SpinLockGuardb0b870 guard(&SendQueueLock);
+	return !SendQueue || SendQueue->pNext == SendQueue;
 }
 }   // namespace ns_BSCompanionConnection_IsSendQueueEmpty
 
@@ -1156,26 +1156,26 @@ bool BSCompanionConnection::BSCompanionConnection_IsSendQueueEmpty()
 namespace ns_std_function_operator_assign_uchar {
 extern "C" void* std_Func_impl_vftable_uchar;
 
-struct Cls {
+struct std_function {
     void* vtable;
     uint64_t unk08;
     uint64_t unk10;
-    void* ptr18;
+    void* _Impl;
 };
 
-extern "C" Cls* std_function_operator_assign_uchar(Cls* self, void** _Func)
+extern "C" std_function* std_function_operator_assign_uchar(std_function* self, void** _Func)
 {
-    void* p = self->ptr18;
+    void* p = self->_Impl;
     if (p != nullptr) {
         void** vt = *reinterpret_cast<void***>(p);
         bool flag = (p != self) ? true : false;
         reinterpret_cast<void(*)(void*, bool)>(vt[4])(p, flag);
-        self->ptr18 = nullptr;
+        self->_Impl = nullptr;
     }
     self->vtable = &std_Func_impl_vftable_uchar;
     self->unk08 = *reinterpret_cast<uint64_t*>(_Func);
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    self->ptr18 = self;
+    self->_Impl = self;
     return self;
 }
 }   // namespace ns_std_function_operator_assign_uchar
@@ -1251,7 +1251,7 @@ SharedObject* std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int6
 // @f4 0x141b0bc90  bscore/bstlist.inl:138
 namespace ns_BSTList_dtor_BSCompanionConnection {
 class BSTListNode_BSCompanionMessage;
-struct BSTList_BSCompanionMessage { BSTListNode_BSCompanionMessage* pList; };   // the members used here
+struct BSTList { BSTListNode_BSCompanionMessage* pList; };   // the members used here
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1259,7 +1259,7 @@ void BSTList_Clear_BSCompanionConnection(void*);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSTList_dtor_BSCompanionConnection(BSTList_BSCompanionMessage* apArg1)
+void BSTList_dtor_BSCompanionConnection(BSTList* apArg1)
 {
     BSTList_Clear_BSCompanionConnection(apArg1);
     void* obj = apArg1->pList;
@@ -1278,7 +1278,7 @@ void BSTList_dtor_BSCompanionConnection(BSTList_BSCompanionMessage* apArg1)
 // @f4 0x141b0bcf0  bscore/bstlist.inl:138
 namespace ns_BSTList_Json_Value_BSTListHeapAllocator_dtor {
 class BSTListNode_Value;
-struct BSTList_Value { BSTListNode_Value* pList; };   // the members used here
+struct BSTList_Json_Value_BSTListHeapAllocator { BSTListNode_Value* pList; };   // the members used here
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1286,7 +1286,7 @@ void BSTList_Json_Value_BSTListHeapAllocator_Clear(void*);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSTList_Json_Value_BSTListHeapAllocator_dtor(BSTList_Value* apArg1)
+void BSTList_Json_Value_BSTListHeapAllocator_dtor(BSTList_Json_Value_BSTListHeapAllocator* apArg1)
 {
     BSTList_Json_Value_BSTListHeapAllocator_Clear(apArg1);
     void* obj = apArg1->pList;
@@ -1420,9 +1420,9 @@ struct BSCompanionMessage
 
 struct BSTListNode
 {
-    BSTListNode* next;
-    BSTListNode* prev;
-    BSCompanionMessage value;
+    BSTListNode* pNext;
+    BSTListNode* pPrev;
+    BSCompanionMessage Data;
 };
 
 static inline void* AllocateListNode()
@@ -1436,14 +1436,14 @@ static inline void* AllocateListNode()
     return MemoryManager_Allocate(allocator, size, flags, alignment);
 }
 
-struct BSTListBSCompanionMessage
+struct BSTList
 {
     BSTListNode* pList;
 
     bool BSTList_AddBack_BSCompanionConnection(const BSCompanionMessage& aValue);
 };
 
-bool BSTListBSCompanionMessage::BSTList_AddBack_BSCompanionConnection(const BSCompanionMessage& aValue)
+bool BSTList::BSTList_AddBack_BSCompanionConnection(const BSCompanionMessage& aValue)
 {
     bool result = false;
     if (pList == 0)
@@ -1451,8 +1451,8 @@ bool BSTListBSCompanionMessage::BSTList_AddBack_BSCompanionConnection(const BSCo
         pList = (BSTListNode*)AllocateListNode();
         if (pList != 0)
         {
-            pList->next = pList;
-            pList->prev = pList;
+            pList->pNext = pList;
+            pList->pPrev = pList;
         }
     }
     if (pList != 0)
@@ -1463,10 +1463,10 @@ bool BSTListBSCompanionMessage::BSTList_AddBack_BSCompanionConnection(const BSCo
             BSCompanionMessage* value = (BSCompanionMessage*)((uint8_t*)node + 0x10);
             if (value != 0)
                 *value = aValue;
-            node->next = pList;
-            node->prev = pList->prev;
-            pList->prev->next = node;
-            (&pList->prev)[0] = node;
+            node->pNext = pList;
+            node->pPrev = pList->pPrev;
+            pList->pPrev->pNext = node;
+            (&pList->pPrev)[0] = node;
             result = true;
         }
     }
@@ -1514,15 +1514,15 @@ void* BSTListHeapAllocator_Json_Value_Allocate()
 namespace ns_BSTList_Clear_BSCompanionConnection {
 struct MemoryPool;
 
-struct ListNode
+struct BSTListNode_BSCompanionConnection_BSCompanionMessage
 {
-    ListNode* next;
-    ListNode* prev;
+    BSTListNode_BSCompanionConnection_BSCompanionMessage* pNext;
+    BSTListNode_BSCompanionConnection_BSCompanionMessage* pPrev;
 };
 
-struct ListOwner
+struct BSTList
 {
-    ListNode* head;
+    BSTListNode_BSCompanionConnection_BSCompanionMessage* pList;
 };
 
 void MemoryManager_UpdateInitState(MemoryPool* pool, int* initState);
@@ -1531,21 +1531,21 @@ void MemoryManager_Deallocate(MemoryPool* pool, void* memory, int flags);
 extern MemoryPool MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-void BSTList_Clear_BSCompanionConnection(ListOwner* owner)
+void BSTList_Clear_BSCompanionConnection(BSTList* owner)
 {
-    if (owner->head != NULL)
+    if (owner->pList != NULL)
     {
-        ListNode* pcurrent = owner->head->next;
-        while (pcurrent != owner->head)
+        BSTListNode_BSCompanionConnection_BSCompanionMessage* pcurrent = owner->pList->pNext;
+        while (pcurrent != owner->pList)
         {
-            ListNode* pnext = pcurrent->next;
+            BSTListNode_BSCompanionConnection_BSCompanionMessage* pnext = pcurrent->pNext;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pcurrent, 0);
             pcurrent = pnext;
         }
-        owner->head->prev = owner->head;
-        owner->head->next = owner->head;
+        owner->pList->pPrev = owner->pList;
+        owner->pList->pNext = owner->pList;
     }
 }
 }   // namespace ns_BSTList_Clear_BSCompanionConnection
@@ -1558,37 +1558,37 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-struct Node {
-    Node* next;
-    Node* prev;
-    uint64_t unk10;
+struct BSTListNode_Json_Value {
+    BSTListNode_Json_Value* pNext;
+    BSTListNode_Json_Value* pPrev;
+    uint64_t Data_value_;
     uint64_t unk18;
 };
 
-struct List {
-    Node* head;
+struct BSTList_Json_Value_BSTListHeapAllocator {
+    BSTListNode_Json_Value* pList;
 };
 
-extern "C" void BSTList_Json_Value_BSTListHeapAllocator_Clear(List* self)
+extern "C" void BSTList_Json_Value_BSTListHeapAllocator_Clear(BSTList_Json_Value_BSTListHeapAllocator* self)
 {
-    Node* head = self->head;
+    BSTListNode_Json_Value* head = self->pList;
     if (head != nullptr) {
-        Node* pcurrent = head->next;
+        BSTListNode_Json_Value* pcurrent = head->pNext;
         if (pcurrent != head) {
             do {
-                Node* pnext = pcurrent->next;
-                Json_Value_dtor(&pcurrent->unk10);
+                BSTListNode_Json_Value* pnext = pcurrent->pNext;
+                Json_Value_dtor(&pcurrent->Data_value_);
                 if (MemoryManager_Instance_uiinitFence != 2) {
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
                 MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pcurrent, false);
                 pcurrent = pnext;
-            } while (pcurrent != self->head);
+            } while (pcurrent != self->pList);
         }
-        Node* h = self->head;
-        h->prev = h;
-        Node* h2 = self->head;
-        h2->next = h2;
+        BSTListNode_Json_Value* h = self->pList;
+        h->pPrev = h;
+        BSTListNode_Json_Value* h2 = self->pList;
+        h2->pNext = h2;
     }
 }
 }   // namespace ns_BSTList_Json_Value_BSTListHeapAllocator_Clear
@@ -1600,28 +1600,28 @@ extern "C" char MemoryManager_Instance_cbuffer;
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint32_t size, uint32_t a, uint32_t b);
 
-struct Node {
-    Node* next;
-    Node* prev;
+struct BSTListNode_BSCompanionConnection_BSCompanionMessage {
+    BSTListNode_BSCompanionConnection_BSCompanionMessage* pNext;
+    BSTListNode_BSCompanionConnection_BSCompanionMessage* pPrev;
 };
 
-struct List {
-    Node* head;
+struct BSTList {
+    BSTListNode_BSCompanionConnection_BSCompanionMessage* pList;
 };
 
-extern "C" bool BSTList_CreateList_BSCompanionConnection(List* self)
+extern "C" bool BSTList_CreateList_BSCompanionConnection(BSTList* self)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Node* node = static_cast<Node*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, 0));
-    self->head = node;
+    BSTListNode_BSCompanionConnection_BSCompanionMessage* node = static_cast<BSTListNode_BSCompanionConnection_BSCompanionMessage*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, 0));
+    self->pList = node;
     if (node != nullptr) {
-        node->next = node;
-        Node* head = self->head;
-        head->prev = head;
+        node->pNext = node;
+        BSTListNode_BSCompanionConnection_BSCompanionMessage* head = self->pList;
+        head->pPrev = head;
     }
-    return self->head != nullptr;
+    return self->pList != nullptr;
 }
 }   // namespace ns_BSTList_CreateList_BSCompanionConnection
 
@@ -1634,33 +1634,33 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
-struct ListLink
+struct BSTListNode_Json_Value
 {
-    ListLink* next;
-    ListLink* previous;
+    BSTListNode_Json_Value* pNext;
+    BSTListNode_Json_Value* pPrev;
 };
 
-struct LinkedList
+struct BSTList_Json_Value_BSTListHeapAllocator
 {
-    ListLink* sentinel;
+    BSTListNode_Json_Value* pList;
 
     int32_t BSTList_Json_Value_BSTListHeapAllocator_CreateList();
 };
 
-int32_t LinkedList::BSTList_Json_Value_BSTListHeapAllocator_CreateList()
+int32_t BSTList_Json_Value_BSTListHeapAllocator::BSTList_Json_Value_BSTListHeapAllocator_CreateList()
 {
     const size_t nodeSize = 56;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    sentinel = static_cast<ListLink*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, nodeSize, 0, false));
-    if (sentinel)
+    pList = static_cast<BSTListNode_Json_Value*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, nodeSize, 0, false));
+    if (pList)
     {
-        sentinel->next = sentinel;
-        sentinel->previous = sentinel;
+        pList->pNext = pList;
+        pList->pPrev = pList;
     }
-    return sentinel != 0 ? 1 : 0;
+    return pList != 0 ? 1 : 0;
 }
 }   // namespace ns_BSTList_Json_Value_BSTListHeapAllocator_CreateList
 
@@ -1675,31 +1675,31 @@ void MemoryManager_UpdateInitState(MemoryManager* singleton, int* state);
 
 struct Value
 {
-    void* first;    // 00
-    void* second;   // 08
+    void* pData;    // 00
+    void* Length;   // 08
     void* third;    // 10
 };
 
-struct Node
+struct BSTListNode_BSCompanionConnection_BSCompanionMessage
 {
-    Node* next;    // 00
-    Node* prev;    // 08
-    Value value;   // 10
+    BSTListNode_BSCompanionConnection_BSCompanionMessage* pNext;    // 00
+    BSTListNode_BSCompanionConnection_BSCompanionMessage* pPrev;    // 08
+    Value Data;   // 10
 };
 
 class List
 {
 public:
-    Node* BuyNode(const Value& value);
+    BSTListNode_BSCompanionConnection_BSCompanionMessage* BuyNode(const Value& value);
 };
 
-Node* List::BuyNode(const Value& aP0)
+BSTListNode_BSCompanionConnection_BSCompanionMessage* List::BuyNode(const Value& aP0)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Node* node = (Node*)MemoryManager_Instance_cbuffer.Allocate(sizeof(Node), 0, false);
+    BSTListNode_BSCompanionConnection_BSCompanionMessage* node = (BSTListNode_BSCompanionConnection_BSCompanionMessage*)MemoryManager_Instance_cbuffer.Allocate(sizeof(BSTListNode_BSCompanionConnection_BSCompanionMessage), 0, false);
     if (node)
-        ::new ((void*)&node->value) Value(aP0);
+        ::new ((void*)&node->Data) Value(aP0);
     return node;
 }
 }   // namespace ns_BSTList_CreateNode_BSCompanionConnection
@@ -1710,7 +1710,7 @@ struct Result1;
 
 struct Value
 {
-	char data[0x8];
+	char value_[0x8];
 };
 
 struct Result1
@@ -1783,14 +1783,14 @@ void BSTListHeapAllocator_Json_Value_Deallocate(void*, void* apNode)
 // @f4 0x141b0c590  bscore/bstlist.inl:1077
 namespace ns_BSTList_DestroyList_BSCompanionConnection {
 class BSTListNode_BSCompanionMessage;
-struct BSTList_BSCompanionMessage { BSTListNode_BSCompanionMessage* pList; };   // the members used here
+struct BSTList { BSTListNode_BSCompanionMessage* pList; };   // the members used here
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSTList_DestroyList_BSCompanionConnection(BSTList_BSCompanionMessage* apArg1)
+void BSTList_DestroyList_BSCompanionConnection(BSTList* apArg1)
 {
     void* lValue = apArg1->pList;
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -1805,14 +1805,14 @@ void BSTList_DestroyList_BSCompanionConnection(BSTList_BSCompanionMessage* apArg
 // @f4 0x141b0c5e0  bscore/bstlist.inl:1077
 namespace ns_BSTList_Json_Value_BSTListHeapAllocator_DestroyList {
 class BSTListNode_Value;
-struct BSTList_Value { BSTListNode_Value* pList; };   // the members used here
+struct BSTList_Json_Value_BSTListHeapAllocator { BSTListNode_Value* pList; };   // the members used here
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSTList_Json_Value_BSTListHeapAllocator_DestroyList(BSTList_Value* apArg1)
+void BSTList_Json_Value_BSTListHeapAllocator_DestroyList(BSTList_Json_Value_BSTListHeapAllocator* apArg1)
 {
     void* lValue = apArg1->pList;
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -1826,20 +1826,20 @@ void BSTList_Json_Value_BSTListHeapAllocator_DestroyList(BSTList_Value* apArg1)
 
 // @f4 0x141b0c740  bscore/bstlist.inl:921
 namespace ns_BSTList_RemoveFirst {
-struct ListNode
+struct BSTListNode_BSCompanionConnection_BSCompanionMessage
 {
-    ListNode* previous;
-    ListNode* next;
+    BSTListNode_BSCompanionConnection_BSCompanionMessage* pNext;
+    BSTListNode_BSCompanionConnection_BSCompanionMessage* pPrev;
 };
 
 struct NodeList
 {
-    ListNode* head;
+    BSTListNode_BSCompanionConnection_BSCompanionMessage* pNext;
 };
 
-struct Object
+struct BSTList
 {
-    NodeList* list;
+    NodeList* pList;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1847,15 +1847,15 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
 
-void BSTList_RemoveFirst(Object* object)
+void BSTList_RemoveFirst(BSTList* object)
 {
-    NodeList* list = object->list;
-    ListNode* pnode = list->head;
+    NodeList* list = object->pList;
+    BSTListNode_BSCompanionConnection_BSCompanionMessage* pnode = list->pNext;
 
-    pnode->next->previous = pnode->previous;
-    pnode->previous->next = pnode->next;
-    pnode->next = NULL;
-    pnode->previous = NULL;
+    pnode->pPrev->pNext = pnode->pNext;
+    pnode->pNext->pPrev = pnode->pPrev;
+    pnode->pPrev = NULL;
+    pnode->pNext = NULL;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1872,23 +1872,23 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-struct Node {
-    Node* next;
-    Node* prev;
+struct BSTListNode_Json_Value {
+    BSTListNode_Json_Value* pNext;
+    BSTListNode_Json_Value* pPrev;
     uint8_t unk10[0x10];
 };
 
-struct List {
-    Node* head;
+struct BSTList_Json_Value_BSTListHeapAllocator {
+    BSTListNode_Json_Value* pList;
 };
 
-extern "C" void BSTList_Json_Value_BSTListHeapAllocator_RemoveFirst(List* self)
+extern "C" void BSTList_Json_Value_BSTListHeapAllocator_RemoveFirst(BSTList_Json_Value_BSTListHeapAllocator* self)
 {
-    Node* pnode = self->head->next;
-    pnode->prev->next = pnode->next;
-    pnode->next->prev = pnode->prev;
-    pnode->prev = nullptr;
-    pnode->next = nullptr;
+    BSTListNode_Json_Value* pnode = self->pList->pNext;
+    pnode->pPrev->pNext = pnode->pNext;
+    pnode->pNext->pPrev = pnode->pPrev;
+    pnode->pPrev = nullptr;
+    pnode->pNext = nullptr;
     Json_Value_dtor(&pnode->unk10);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

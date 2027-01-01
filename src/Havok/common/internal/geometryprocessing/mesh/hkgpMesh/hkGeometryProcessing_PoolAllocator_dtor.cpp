@@ -26,14 +26,14 @@ class PoolAllocator
 public:
     ~PoolAllocator()
     {
-        while (m_pFirst)
+        while (m_firstPool)
         {
-            PoolBlock* pNode = m_pFirst;
+            PoolBlock* pNode = m_firstPool;
 
             if (pNode->m_pPrev)
                 pNode->m_pPrev->m_pNext = pNode->m_pNext;
             else
-                m_pFirst = pNode->m_pNext;
+                m_firstPool = pNode->m_pNext;
 
             if (pNode->m_pNext)
                 pNode->m_pNext->m_pPrev = pNode->m_pPrev;
@@ -43,7 +43,7 @@ public:
         }
     }
 
-    PoolBlock* m_pFirst;
+    PoolBlock* m_firstPool;
 };
 
 template class PoolAllocator<0xC20>;

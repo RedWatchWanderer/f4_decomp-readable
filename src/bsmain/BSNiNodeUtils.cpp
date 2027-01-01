@@ -21,7 +21,7 @@ void BSNiNodeUtils_ReparentSkinInstances(void* apRoot, void* apNewParent)
 
 // @f4 0x141cf9ad0  bsmain/bsnodevisitation.h:394
 namespace ns_BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils {
-struct Node_141cf9ad0;
+struct NiNode;
 struct Leaf_141cf9ad0;
 
 class NiAVObject {
@@ -30,7 +30,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual Node_141cf9ad0* IsNode();
+    virtual NiNode* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -42,11 +42,11 @@ struct Leaf_141cf9ad0 {
     void* target;
 };
 
-struct Node_141cf9ad0 {
+struct NiNode {
     uint8_t field00[0x128];
-    NiAVObject** children;
-    uint16_t capacity;
-    uint16_t count;
+    NiAVObject** m_kChildren_m_pBase;
+    uint16_t m_kChildren_m_usMaxSize;
+    uint16_t m_kChildren_m_usSize;
 };
 
 int BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(NiAVObject* apAVObject, void** visitor)
@@ -57,12 +57,12 @@ int BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(NiAVObject* apAVObject, vo
             if (leaf->target)
                 *(void**)((uint8_t*)leaf->target + 0x48) = *visitor;
         }
-        if (Node_141cf9ad0* pnode = apAVObject->IsNode()) {
-            uint32_t icount = pnode->count;
+        if (NiNode* pnode = apAVObject->IsNode()) {
+            uint32_t icount = pnode->m_kChildren_m_usSize;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
-                NiAVObject* child = pnode->children[i];
+                NiAVObject* child = pnode->m_kChildren_m_pBase[i];
                 result = BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(child, visitor);
             }
         }
@@ -74,12 +74,12 @@ int BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(NiAVObject* apAVObject, vo
 // @f4 0x141cf9ba0  bsmain/BSNiNodeUtils.cpp:25
 struct GeometryVisitTarget {
     char pad000[0x48];
-    void* value;
+    void* pRootParent;
 };
 
 struct VisitedGeometry {
     char pad000[0x140];
-    GeometryVisitTarget* target;
+    GeometryVisitTarget* spSkinInstance;
 };
 
 class VisitedObject
@@ -97,7 +97,7 @@ public:
 };
 
 struct GeometryValueVisitor {
-    void* value;
+    void* pNewParent;
 };
 
 // src: reasoned name (scene-graph visit callback: copies the visitor's value into each geometry's target, keeps going)
@@ -105,8 +105,8 @@ int GeometryValueVisitor_Visit(GeometryValueVisitor* visitor, VisitedObject* apA
 {
     if (apAVObject) {
         VisitedGeometry* pgeom = apAVObject->IsGeometry();
-        if (pgeom && pgeom->target)
-            pgeom->target->value = visitor->value;
+        if (pgeom && pgeom->spSkinInstance)
+            pgeom->spSkinInstance->pRootParent = visitor->pNewParent;
     }
     return BSVisit::Continue;
 }

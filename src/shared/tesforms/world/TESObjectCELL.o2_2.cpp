@@ -21,78 +21,78 @@
 
 // @f4 0x1403df160  bscore/BSTObjectArena.h:551
 namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_end {
-struct PagedBuffer
+struct BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32
 {
     uint8_t unknown000[0x18];
-    Page* page;
+    Page* pCurr;
     uint8_t unknown020[0x8];
-    unsigned char* start;
+    unsigned char* pCurrAddPos;
 
     Position BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_end() const;
 };
 
-Position PagedBuffer::BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_end() const
+Position BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32::BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_end() const
 {
-    unsigned char* where = start;
-    if (page && where >= page->data + 0x100 && page->next)
-        where = page->next->data;
+    unsigned char* where = pCurrAddPos;
+    if (pCurr && where >= pCurr->data + 0x100 && pCurr->next)
+        where = pCurr->next->data;
     return Position(where, 0);
 }
 }   // namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_end
 
 // @f4 0x1403df1a0  bscore/BSTObjectArena.h:551
 namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_end {
-struct Result
+struct BSTObjectArena_Iterator
 {
-    char* ptr;
-    uint64_t extra;
+    char* pCurrPos;
+    uint64_t pCurrPage;
 };
 
-struct Source
+struct BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32
 {
     char pad00[0x18];
-    char* base;                 // 0x18
+    char* pCurr;                 // 0x18
     char pad20[0x28 - 0x20];
-    char* fallback;             // 0x28
+    char* pCurrAddPos;             // 0x28
 
-    Result* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_end(Result* out);
+    BSTObjectArena_Iterator* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_end(BSTObjectArena_Iterator* out);
 };
 
-Result* Source::BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_end(Result* out)
+BSTObjectArena_Iterator* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32::BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_end(BSTObjectArena_Iterator* out)
 {
-    char* result = fallback;
-    if (base)
+    char* result = pCurrAddPos;
+    if (pCurr)
     {
-        char** slot = (char**)(base + 0x100);
+        char** slot = (char**)(pCurr + 0x100);
         if (result >= (char*)slot)
         {
             if (*slot)
                 result = *slot;
         }
     }
-    out->ptr = result;
-    out->extra = 0;
+    out->pCurrPos = result;
+    out->pCurrPage = 0;
     return out;
 }
 }   // namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_end
 
 // @f4 0x1403df1e0  bscore/BSTObjectArena.h:551
 namespace ns_BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_end {
-struct PagedBuffer
+struct BSTObjectArena
 {
     uint8_t unknown000[0x18];
-    Page* page;
+    Page* pCurr;
     uint8_t unknown020[0x8];
-    unsigned char* start;
+    unsigned char* pCurrAddPos;
 
     Position BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_end() const;
 };
 
-Position PagedBuffer::BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_end() const
+Position BSTObjectArena::BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_end() const
 {
-    unsigned char* where = start;
-    if (page && where >= page->data + 0x100 && page->next)
-        where = page->next->data;
+    unsigned char* where = pCurrAddPos;
+    if (pCurr && where >= pCurr->data + 0x100 && pCurr->next)
+        where = pCurr->next->data;
     return Position(where, 0);
 }
 }   // namespace ns_BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_end
@@ -127,11 +127,11 @@ unsigned int hkPtrAndInt_hkSlot_unsigned_int_3_getInt(Self* self)
 // @f4 0x1403df270  gamebryo/corelibs/nimain/nismartpointer.h:191
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
-    uint64_t value;
+    uint64_t m_pObject;
 };
 
 // Reads the value through argument 1.
-uint64_t NiPointer_BSLeafAnimNode_getPtr(Owner* p) { return p->value; }
+uint64_t NiPointer_BSLeafAnimNode_getPtr(Owner* p) { return p->m_pObject; }
 
 // @f4 0x1403df280  Havok/common/base/types/hkPtrAndInt.inl:36
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
@@ -321,22 +321,22 @@ struct hknpShapeQueryInfo
     const hkTransformf* m_shapeToWorld;
     unsigned __int64 m_shapeKeyMask_m_storage;
     float m_shapeConvexRadius_m_storage;
-    int m_g;
-    int m_h;
+    int m_shapeIsScaled;
+    int m_shapeScaleMode;
     int m_pad;
-    hkVector4f m_i;
-    hkVector4f m_j;
+    hkVector4f m_shapeScale;
+    hkVector4f m_shapeScaleOffset;
     hknpShapeQueryInfo()
     {
         m_a = _mm_setzero_si128();
         m_shapeKeyPath_m_size = 0;
         m_parentShape_m_storage = 0;
-        m_i = xmm_3f8000003f8000003f8000003f800000;
-        m_j.setZero();
+        m_shapeScale = xmm_3f8000003f8000003f8000003f800000;
+        m_shapeScaleOffset.setZero();
         m_shapeConvexRadius_m_storage = 0.0f;
         m_shapeKeyMask_m_storage = 0;
-        m_g = 0;
-        m_h = 0;
+        m_shapeIsScaled = 0;
+        m_shapeScaleMode = 0;
     }
 };
 struct hkTimerEntry

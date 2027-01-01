@@ -100,8 +100,8 @@ class BSOrientedBoxConstructor : public BSShapeConstructor
 {
   public:
     virtual bool CreateTriangleData(ShapePoints &points, void *attributes, ShapeIndices &indices) const;
-    NiPoint3 start, end;
-    float halfWidth, height;
+    NiPoint3 LeftVertex, RightVertex;
+    float fDepth, fHeight;
     virtual bool CreateWireData(ShapePoints &points, void *attributes, ShapeEdges &edges) const;
 };
 
@@ -110,19 +110,19 @@ bool BSOrientedBoxConstructor::CreateTriangleData(ShapePoints &arVertexArray, vo
     arVertexArray.setSize(8);
     arIndicesArray.setSize(36);
     NiPoint3 up(0.0f, 0.0f, 1.0f);
-    NiPoint3 side = (start - end).cross(up);
+    NiPoint3 side = (LeftVertex - RightVertex).cross(up);
     side.z = 0.0f;
     side.unitize();
-    side = side * halfWidth;
-    NiPoint3 lift(0.0f, 0.0f, height);
-    arVertexArray[0] = end - side + lift;
-    arVertexArray[1] = end + side + lift;
-    arVertexArray[2] = end - side;
-    arVertexArray[3] = end + side;
-    arVertexArray[4] = start - side + lift;
-    arVertexArray[5] = start + side + lift;
-    arVertexArray[6] = start - side;
-    arVertexArray[7] = start + side;
+    side = side * fDepth;
+    NiPoint3 lift(0.0f, 0.0f, fHeight);
+    arVertexArray[0] = RightVertex - side + lift;
+    arVertexArray[1] = RightVertex + side + lift;
+    arVertexArray[2] = RightVertex - side;
+    arVertexArray[3] = RightVertex + side;
+    arVertexArray[4] = LeftVertex - side + lift;
+    arVertexArray[5] = LeftVertex + side + lift;
+    arVertexArray[6] = LeftVertex - side;
+    arVertexArray[7] = LeftVertex + side;
 
     arIndicesArray[0] = 4;
     arIndicesArray[1] = 6;
@@ -258,32 +258,32 @@ class BSOrientedBoxConstructor : public BSShapeConstructor
 {
   public:
     virtual bool CreateTriangleData(ShapePoints &points, void *attributes, ShapeIndices &indices) const;
-    NiPoint3 start, end;
-    float halfWidth, height;
+    NiPoint3 LeftVertex, RightVertex;
+    float fDepth, fHeight;
     virtual bool CreateWireData(ShapePoints &points, void *attributes, ShapeEdges &edges) const;
 };
 
 bool BSOrientedBoxConstructor::CreateWireData(ShapePoints &arVertexArray, void *, ShapeEdges &arBoolArray) const
 {
     NiPoint3 up(0.0f, 0.0f, 1.0f);
-    NiPoint3 side = (start - end).cross(up);
+    NiPoint3 side = (LeftVertex - RightVertex).cross(up);
     side.z = 0.0f;
     side.unitize();
-    side = side * halfWidth;
-    NiPoint3 lift(0.0f, 0.0f, height);
+    side = side * fDepth;
+    NiPoint3 lift(0.0f, 0.0f, fHeight);
     arVertexArray.setSize(16);
     arBoolArray.setSize(16);
 
     // Trace the top and bottom outlines, then the remaining vertical edges.
-    arVertexArray[0] = start + side + lift;
-    arVertexArray[1] = end + side + lift;
-    arVertexArray[2] = end - side + lift;
-    arVertexArray[3] = start - side + lift;
+    arVertexArray[0] = LeftVertex + side + lift;
+    arVertexArray[1] = RightVertex + side + lift;
+    arVertexArray[2] = RightVertex - side + lift;
+    arVertexArray[3] = LeftVertex - side + lift;
     arVertexArray[4] = arVertexArray[0];
-    arVertexArray[5] = start + side;
-    arVertexArray[6] = start - side;
-    arVertexArray[7] = end - side;
-    arVertexArray[8] = end + side;
+    arVertexArray[5] = LeftVertex + side;
+    arVertexArray[6] = LeftVertex - side;
+    arVertexArray[7] = RightVertex - side;
+    arVertexArray[8] = RightVertex + side;
     arVertexArray[9] = arVertexArray[5];
     arVertexArray[10] = arVertexArray[3];
     arVertexArray[11] = arVertexArray[6];

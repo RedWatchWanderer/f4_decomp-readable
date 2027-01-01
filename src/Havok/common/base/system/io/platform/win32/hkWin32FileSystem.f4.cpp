@@ -132,12 +132,12 @@ namespace hkUtf8
     };
 }
 
-struct FindDataW
+struct _WIN32_FIND_DATAW
 {
     unsigned long dwFileAttributes;
-    unsigned long ftCreationLow, ftCreationHigh;
-    unsigned long ftLastAccessLow, ftLastAccessHigh;
-    unsigned long ftLastWriteLow, ftLastWriteHigh;
+    unsigned long ftCreationTime_dwLowDateTime, ftCreationTime_dwHighDateTime;
+    unsigned long ftLastAccessTime_dwLowDateTime, ftLastAccessTime_dwHighDateTime;
+    unsigned long ftLastWriteTime_dwLowDateTime, ftLastWriteTime_dwHighDateTime;
     unsigned long nFileSizeHigh;
     unsigned long nFileSizeLow;
     unsigned long dwReserved0;
@@ -147,7 +147,7 @@ struct FindDataW
 };
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetFileAttributesW(const wchar_t* name);
-extern "C" __declspec(dllimport) void* __stdcall FindFirstFileW(const wchar_t* name, FindDataW* data);
+extern "C" __declspec(dllimport) void* __stdcall FindFirstFileW(const wchar_t* name, _WIN32_FIND_DATAW* data);
 extern "C" __declspec(dllimport) int __stdcall FindClose(void* h);
 extern "C" __declspec(dllimport) int __cdecl isalpha(int c);
 
@@ -171,7 +171,7 @@ static __int64 s_combineHiLoDwords(unsigned int hi, unsigned int lo, ...)       
 int hkWin32FileSystem_stat(hkWin32FileSystem* self, const char* path, hkFileSystem::Entry& entryOut)
 {
     hkStringBuf sb = path; s_convertFileNameToNative(sb);
-    FindDataW findData;
+    _WIN32_FIND_DATAW findData;
     while (sb.endsWith("\\"))
     {
         sb.chompEnd(1);
@@ -197,7 +197,7 @@ int hkWin32FileSystem_stat(hkWin32FileSystem* self, const char* path, hkFileSyst
             self,
             path,
             findData.dwFileAttributes & 0x10 ? hkFileSystem::Entry::F_ISDIR : hkFileSystem::Entry::F_ISFILE,
-            s_convertWindowsFiletimeToUnixTime(findData.ftLastWriteHigh, findData.ftLastWriteLow),
+            s_convertWindowsFiletimeToUnixTime(findData.ftLastWriteTime_dwHighDateTime, findData.ftLastWriteTime_dwLowDateTime),
             s_combineHiLoDwords(findData.nFileSizeHigh, findData.nFileSizeLow));
         FindClose(h);
         return hkFileSystem_Result::RESULT_OK;
@@ -265,7 +265,7 @@ public:
 class hkWin32FileSystemIterator : public hkFileSystem::Iterator {
 public:
     hkFileSystem* m_fs;     // +0x10
-    hkStringPtr m_dir;      // +0x18
+    hkStringPtr m_top;      // +0x18
     hkStringPtr m_wildcard; // +0x20
     HANDLE m_handle;        // +0x28
 
@@ -275,7 +275,7 @@ public:
 bool hkWin32FileSystemIterator::next(hkFileSystem::Entry& e) {
     _WIN32_FIND_DATAW findData;
     if (m_handle == 0) {
-        hkStringBuf pattern(m_dir);
+        hkStringBuf pattern(m_top);
         pattern.pathAppend((m_wildcard.cString() ? hkStringPtr(m_wildcard) : hkStringPtr("*")).cString(), 0, 0);
         s_convertFileNameToNative(&pattern);
         m_handle = FindFirstFileW(hkUtf8::WideFromUtf8(pattern.cString()), &findData);
@@ -283,7 +283,7 @@ bool hkWin32FileSystemIterator::next(hkFileSystem::Entry& e) {
             return false;
         }
         if (hkFileSystem::Iterator::nameAcceptable(hkUtf8::Utf8FromWide(findData.cFileName), 0)) {
-            s_entryFromFindData(&e, m_fs, m_dir.cString(), &findData);
+            s_entryFromFindData(&e, m_fs, m_top.cString(), &findData);
             return true;
         }
     }
@@ -294,7 +294,7 @@ bool hkWin32FileSystemIterator::next(hkFileSystem::Entry& e) {
 
     while (FindNextFileW(m_handle, &findData)) {
         if (hkFileSystem::Iterator::nameAcceptable(hkUtf8::Utf8FromWide(findData.cFileName), 0)) {
-            s_entryFromFindData(&e, m_fs, m_dir.cString(), &findData);
+            s_entryFromFindData(&e, m_fs, m_top.cString(), &findData);
             return true;
         }
     }

@@ -23,8 +23,8 @@ void* InterfaceStrings_QMainMenu();
 
 struct Key
 {
-    void* value;
-    uint8_t flag;
+    void* MenuName;
+    uint8_t bOpening;
 };
 
 struct State
@@ -37,19 +37,19 @@ struct State
 int BSIdleInputWatcher_ProcessEvent(State* state, Key* arEvent)
 {
     void* a = *(void**)InterfaceStrings_QLoadingMenu();
-    if (arEvent->value == a)
+    if (arEvent->MenuName == a)
         goto matched;
 
     void* b = *(void**)InterfaceStrings_QConsole();
-    if (arEvent->value == b)
+    if (arEvent->MenuName == b)
         goto matched;
 
     void* c = *(void**)InterfaceStrings_QMainMenu();
-    if (arEvent->value != c)
+    if (arEvent->MenuName != c)
         return Continue;
 
 matched:
-    if (arEvent->flag != 0)
+    if (arEvent->bOpening != 0)
     {
         ++state->counter;
         return Continue;
@@ -66,16 +66,16 @@ matched:
 // src: reasoned name. An object with a tick stamp at +0x78 and a frozen flag at +0x81.
 struct TickStampOwner {
     char unk00[0x78];
-    ULONGLONG stamp;  // 78
-    char unk80;
-    bool frozen;      // 81
+    ULONGLONG uiLastInputTime;  // 78
+    char byDisableCount;
+    bool bIsInputIdle;      // 81
 };
 
 // src: reasoned name. Stamps the object with the current tick count unless it is frozen.
 void BSIdleInputWatcher_ResetInputTime(TickStampOwner* owner)
 {
-    if (!owner->frozen) {
-        owner->stamp = GetTickCount64();
+    if (!owner->bIsInputIdle) {
+        owner->uiLastInputTime = GetTickCount64();
     }
 }
 
@@ -87,7 +87,7 @@ extern "C" __declspec(dllimport) uint64_t __stdcall GetTickCount64();
 
 
 struct IdleInputEvent {
-    bool bIdle;
+    bool bStarting;
 };
 
 template <class T>
@@ -95,14 +95,14 @@ class BSTEventSource {
 public:
     void Notify(const T& arEvent);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
@@ -118,7 +118,7 @@ public:
     virtual const BSFixedString& QUserEvent() const;
 
     uint32_t eDevice;
-    int32_t iDeviceID;
+    int32_t _DeviceID;
     uint32_t eEventType;
     InputEvent* pNext;
     uint32_t uiTimeCode;
@@ -187,7 +187,7 @@ void BSIdleInputWatcher::PerformInputProcessing(const InputEvent* apQueueHead) {
                 if (bIsInputIdle) {
                     bIsInputIdle = false;
                     IdleInputEvent kEvent;
-                    kEvent.bIdle = false;
+                    kEvent.bStarting = false;
                     kEventSource.Notify(kEvent);
                 }
             }
@@ -198,7 +198,7 @@ void BSIdleInputWatcher::PerformInputProcessing(const InputEvent* apQueueHead) {
         if (static_cast<float>(GetTickCount64() - uiLastInputTime) > fSecsBeforeIdle_uValue_str * 1000.0f) {
             bIsInputIdle = true;
             IdleInputEvent kEvent;
-            kEvent.bIdle = true;
+            kEvent.bStarting = true;
             kEventSource.Notify(kEvent);
         }
     }
@@ -366,18 +366,18 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class LocalBSTEventSource {
+class BSTEventSource_IdleInputEvent {
 public:
-    LocalBSTEventSource();
-    EventSourceSpinLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
+    BSTEventSource_IdleInputEvent();
+    EventSourceSpinLock mLock;
+    EventSinkArray pSinksA;
+    EventSinkArray pPendingRegistersA;
+    EventSinkArray pPendingUnregistersA;
+    bool cNotifying;
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
+BSTEventSource_IdleInputEvent::BSTEventSource_IdleInputEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_IdleInputEvent_ctor
@@ -418,7 +418,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_IdleInputEvent
 {
     void *unk00;
     ArrayStub first;
@@ -440,7 +440,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_IdleInputEvent_dtor()
+void BSTEventSource_IdleInputEvent::BSTEventSource_IdleInputEvent_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -679,59 +679,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_IdleInputEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_IdleInputEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_IdleInputEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_IdleInputEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_IdleInputEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_IdleInputEvent::BSTEventSource_IdleInputEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_IdleInputEvent_Notify
 

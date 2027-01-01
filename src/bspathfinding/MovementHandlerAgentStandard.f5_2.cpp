@@ -496,10 +496,10 @@ class MovementHandlerAgentStandard : public MovementAgent, public IMovementHandl
 public:
     struct StateData
     {
-        MovementLargeDelta::IdleSelectionData Idle;      // 0x0
-        NiPoint3A unk10;                                  // 0x10
-        NiPoint3A unk20;                                  // 0x20
-        NiPoint3A MomentumVectorRotationVelocity;         // 0x30
+        MovementLargeDelta::IdleSelectionData IdleEnums;      // 0x0
+        NiPoint3A TweenedRotationDelta;                                  // 0x10
+        NiPoint3A TweenedDelta;                                  // 0x20
+        NiPoint3A LastFrameMomentumVectorRotationVelocity;         // 0x30
         int eState;                                       // 0x40
         bool bLastFrameNonAnimatedNoSpeedRotateTowardsDesired; // 0x44
         uint64_t unk48;
@@ -790,12 +790,12 @@ static const float fNormalizedRunSpeed = 2.0f;
 // @f4-second-body 0x142552ee0
 inline void MovementHandlerAgentStandard::UpdateLastFrameMovementDataBasedOnRequestedAnimation(float& arfLastFrameSpeed, NiPoint3A& arLastFrameMovement_BS, NiPoint3A& arLastFrameAngularVelocity) const
 {
-    if (State.Idle.ToState.eToSpeed == MovementLargeDelta::STANDING)
+    if (State.IdleEnums.ToState.eToSpeed == MovementLargeDelta::STANDING)
         arfLastFrameSpeed = 0.0f;
     else if (arfLastFrameSpeed < fMinMovingSpeed)
-        arfLastFrameSpeed = pController->DenormalizeSpeed(State.Idle.ToState.eToSpeed == MovementLargeDelta::RUNNING ? fNormalizedRunSpeed : fNormalizedWalkSpeed);
+        arfLastFrameSpeed = pController->DenormalizeSpeed(State.IdleEnums.ToState.eToSpeed == MovementLargeDelta::RUNNING ? fNormalizedRunSpeed : fNormalizedWalkSpeed);
 
-    if (State.Idle.ToState.eToDirection == MovementLargeDelta::TO_FACING_FORWARD || State.Idle.ToState.eToDirection == MovementLargeDelta::TO_FACING_RIGHT || State.Idle.ToState.eToDirection == MovementLargeDelta::TO_FACING_BACKWARD)
+    if (State.IdleEnums.ToState.eToDirection == MovementLargeDelta::TO_FACING_FORWARD || State.IdleEnums.ToState.eToDirection == MovementLargeDelta::TO_FACING_RIGHT || State.IdleEnums.ToState.eToDirection == MovementLargeDelta::TO_FACING_BACKWARD)
         arLastFrameMovement_BS = NiPoint3::ZERO;
     arLastFrameAngularVelocity = NiPoint3::ZERO;
 }
@@ -803,11 +803,11 @@ inline void MovementHandlerAgentStandard::UpdateLastFrameMovementDataBasedOnRequ
 // src: PC_PDB_2019 0x142551650
 void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta& arUpdateData)
 {
-    State.unk20 = NiPoint3::ZERO;
-    State.unk10 = NiPoint3::ZERO;
+    State.TweenedDelta = NiPoint3::ZERO;
+    State.TweenedRotationDelta = NiPoint3::ZERO;
     AlignedPoint3A lastFrameMomentumVectorRotationVelocity;
-    lastFrameMomentumVectorRotationVelocity = State.MomentumVectorRotationVelocity;
-    State.MomentumVectorRotationVelocity = NiPoint3::ZERO;
+    lastFrameMomentumVectorRotationVelocity = State.LastFrameMomentumVectorRotationVelocity;
+    State.LastFrameMomentumVectorRotationVelocity = NiPoint3::ZERO;
 
     AlignedPoint3A lastFrameOrientation_WS;
     pController->GetEulerAngles(lastFrameOrientation_WS);
@@ -860,7 +860,7 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
     {
         UpdateLastFrameMovementDataBasedOnRequestedAnimation(flastFrameMovementSpeed, lastFrameMovementAngle_BS, lastFrameAngularVelocity);
         State.eState = MovementHandlerAgentStandard_STATE::SMOOTHING;
-        State.Idle.ToState.Clear();
+        State.IdleEnums.ToState.Clear();
     }
 
     AlignedPoint3A desiredOrientation_lastFrameOrientationBS = desiredOrientation_WS - lastFrameOrientation_WS;
@@ -932,8 +932,8 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
                 const float fspeed = arUpdateData.rUpdateData.Translation.fSpeed;
                 bidleSelected = SelectIdleForMovementParameters(arUpdateData.rUpdateData, lastFrameMovement_BS, lastFrameAngularVelocity, desiredOrientation_lastFrameOrientationBS, desiredMovementAngle_BS, fspeed, bpathIdleTried, idleEnums);
                 if (!bidleSelected
-                    && !(idleEnums.FromState.eFromSpeed == State.Idle.FromState.eFromSpeed && idleEnums.FromState.eFromDirection == State.Idle.FromState.eFromDirection
-                         && idleEnums.ToState.eToSpeed == State.Idle.ToState.eToSpeed && idleEnums.ToState.eToDirection == State.Idle.ToState.eToDirection)
+                    && !(idleEnums.FromState.eFromSpeed == State.IdleEnums.FromState.eFromSpeed && idleEnums.FromState.eFromDirection == State.IdleEnums.FromState.eFromDirection
+                         && idleEnums.ToState.eToSpeed == State.IdleEnums.ToState.eToSpeed && idleEnums.ToState.eToDirection == State.IdleEnums.ToState.eToDirection)
                     && idleEnums.FromState.eFromSpeed == MovementLargeDelta::STANDING && idleEnums.ToState.eToSpeed != MovementLargeDelta::STANDING
                     && fabsf(desiredOrientation_lastFrameOrientationBS.z) > fMaxAngleToConsiderForwardC_MovementHandlerAgentStandard)
                 {
@@ -955,7 +955,7 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
                 arUpdateData.rOutputDataSoFar.fSpeed = flastFrameMovementSpeed;
             }
         }
-        State.Idle = idleEnums;
+        State.IdleEnums = idleEnums;
 
         if (bidleSelected || arUpdateData.rUpdateData.fTimeDelta == 0.0f)
             break;
@@ -1007,10 +1007,10 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
             }
         }
 
-        State.MomentumVectorRotationVelocity = SubtractPoints(outMovementVector_WS.EulerAngles, lastFrameMovementAngle_WS);
-        MovementUtils::WrapEulerAngleVector(State.MomentumVectorRotationVelocity);
+        State.LastFrameMomentumVectorRotationVelocity = SubtractPoints(outMovementVector_WS.EulerAngles, lastFrameMovementAngle_WS);
+        MovementUtils::WrapEulerAngleVector(State.LastFrameMomentumVectorRotationVelocity);
         // Q14: the momentum divided before the orientation difference is taken
-        DividePointInPlace(State.MomentumVectorRotationVelocity, arUpdateData.rUpdateData.fTimeDelta);
+        DividePointInPlace(State.LastFrameMomentumVectorRotationVelocity, arUpdateData.rUpdateData.fTimeDelta);
         AlignedPoint3A outVectorDiffFromLast = outOrientation_WS - lastFrameOrientation_WS;
         MovementUtils::WrapEulerAngleVector(outVectorDiffFromLast);
         arUpdateData.rOutputDataSoFar.AngularVelocity = DividePoint(outVectorDiffFromLast, arUpdateData.rUpdateData.fTimeDelta);

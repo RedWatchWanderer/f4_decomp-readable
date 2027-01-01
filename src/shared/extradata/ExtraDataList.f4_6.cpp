@@ -62,7 +62,7 @@ public:
 // src: PC_PDB_2019 (class name)
 class BSExtraData {
 public:
-    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), ucType(aeType) {}
+    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
     static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
@@ -70,7 +70,7 @@ public:
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 // src: PC_PDB_2019 (class name).  Reasoned field.
@@ -150,7 +150,7 @@ enum EXTRA_DATA_TYPE {
 // src: PC_PDB_2019 (class name)
 class BSExtraData {
 public:
-    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), ucType(aeType) {}
+    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
     static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
@@ -158,7 +158,7 @@ public:
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 // ExtraDataList::GetByType (bound in the shared symbol map)
@@ -248,7 +248,7 @@ enum EXTRA_DATA_TYPE {
 // src: PC_PDB_2019 (class name)
 class BSExtraData {
 public:
-    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), ucType(aeType) {}
+    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
     static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
@@ -256,7 +256,7 @@ public:
 
     BSExtraData* pNext;  // 08
     uint16_t usFlags;    // 10
-    uint8_t ucType;      // 12
+    uint8_t cEtype;      // 12
 };
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apAllocator);  // BSTArrayHeapAllocator::BSTArrayHeapAllocator
@@ -303,9 +303,9 @@ public:
 
     bool HasType(uint8_t aeType) const
     {
-        if (!pPresenceBits)
+        if (!pFlags)
             return false;
-        return ((pPresenceBits[aeType >> 3] >> (aeType % 8)) & 1) != 0;
+        return ((pFlags[aeType >> 3] >> (aeType % 8)) & 1) != 0;
     }
 
     BSExtraData* GetByType(uint8_t aeType) const
@@ -313,7 +313,7 @@ public:
         BSExtraData* pFound = nullptr;
         if (HasType(aeType)) {
             for (BSExtraData* pExtra = pHead; pExtra && !pFound; pExtra = pExtra->pNext) {
-                if (pExtra->ucType == aeType) {
+                if (pExtra->cEtype == aeType) {
                     pFound = pExtra;
                 }
             }
@@ -323,7 +323,7 @@ public:
 
     BSExtraData* pHead;        // 00
     BSExtraData** ppTail;      // 08
-    uint8_t* pPresenceBits;    // 10
+    uint8_t* pFlags;    // 10
 };
 
 // src: PC_PDB_2019 (class and member names)

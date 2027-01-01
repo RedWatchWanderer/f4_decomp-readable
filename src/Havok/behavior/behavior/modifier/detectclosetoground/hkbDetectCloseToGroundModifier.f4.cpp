@@ -123,7 +123,7 @@ public:
 
     void* hkbDetectCloseToGroundModifier_scalar_deleting_dtor(uint32_t flags);
 
-    SharedRef shared;         // 0x60
+    SharedRef m_closeToGroundEvent_m_payload;         // 0x60
     char pad68[0x80 - 0x68];
 };
 

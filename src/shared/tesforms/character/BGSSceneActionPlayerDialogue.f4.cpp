@@ -255,7 +255,7 @@ public:
 class ExtraSayToTopicInfo {
 public:
   char data[0x51];
-  bool bEndSceneAction;
+  bool bVoiceDone;
 };
 class DialogueResponse {
 public:
@@ -276,7 +276,7 @@ public:
   char header[0xa8];
   TESQuest *pParentQuest;
   char state[0xe0 - 0xb0];
-  bool bFaceTarget;
+  bool bShouldNotRotateToTrack;
 };
 extern ExtraSayToTopicInfo *ExtraDataList_GetSayToExtra(ExtraDataList const *self) throw();
 extern DialogueItem *AIProcess_GetGreetingInfo(AIProcess *self) throw();
@@ -323,14 +323,14 @@ public:
 // src: PC_PDB_2019 0x1402c4d80
 void BGSSceneActionPlayerDialogue::EndAction(BGSScene *apParentScene) {
   if (!QFaceHeadTrackTarget(apParentScene))
-    apParentScene->bFaceTarget = false;
+    apParentScene->bShouldNotRotateToTrack = false;
   BSPointerHandleSmartPointer<TESObjectREFR> spref(
       apParentScene->pParentQuest->GetAliasedRef(iActorID));
   if (spref) {
     if (!spref->AsActor() && bActionComplete) {
       ExtraSayToTopicInfo *psayextra = ExtraDataList_GetSayToExtra(spref->spExtraList);
       if (psayextra) {
-        psayextra->bEndSceneAction = true;
+        psayextra->bVoiceDone = true;
         Methods(spref)->UpdateSayTo(spref, false);
       }
     } else {

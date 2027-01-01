@@ -86,8 +86,8 @@ extern __m128 hkMath_hkSse_floatTwo;
 struct hknpSolverInfo
 {
     char pad[0x60];
-    float invValue[4];
-    float refinedValue[4];
+    float m_distanceToLinearTim[4];
+    float m_linearTimToDistance[4];
     void setMaxTimDistance(float x);
 };
 
@@ -104,10 +104,10 @@ void hknpSolverInfo::setMaxTimDistance(float d)
     float inv = 32767.0f / d;
     SimdFloat4 v(inv);
     __m128 r = _mm_rcp_ps(v);
-    _mm_store_ps(invValue, v);
+    _mm_store_ps(m_distanceToLinearTim, v);
     __m128 product = _mm_mul_ps(v, r);
     __m128 refined = _mm_sub_ps(hkMath_hkSse_floatTwo, product);
     __m128 result = _mm_mul_ps(refined, r);
-    _mm_store_ps(refinedValue, result);
+    _mm_store_ps(m_linearTimToDistance, result);
 }
 }   // namespace ns_hknpSolverInfo_setMaxTimDistance

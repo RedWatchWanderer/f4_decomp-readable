@@ -27,7 +27,7 @@ extern char MemoryManager_Instance_cbuffer[];
 
 
 class BSFixedString {
-    const char* text;
+    const char* pData;
 public:
     BSFixedString(const BSFixedString& source);
 };
@@ -274,8 +274,8 @@ class BinkMovieStoppedPlayingEvent;
 namespace nsPlayBinkMenu {
     // What the movie menu was opened with.  src: PC_PDB_2019 (struct name); layout src: reasoned
     struct InitData {
-        BSFixedString movieName;   // +00
-        uint32_t flags;            // +08  bit 1 skippable, bit 2 pause sound, bit 3 pause music
+        BSFixedString Filename;   // +00
+        uint32_t DataFlags;            // +08  bit 1 skippable, bit 2 pause sound, bit 3 pause music
     };
     // The message that opens the movie menu.  src: reasoned
     class InitMessageData : public IUIMessageData {
@@ -361,8 +361,8 @@ public:
     // The message's data, if any.  src: PC_PDB_2019 (bound name)
     virtual IUIMessageData* QData();
 
-    BSFixedString menu;           // +08
-    UI_MESSAGE_TYPE type;         // +10
+    BSFixedString Menu;           // +08
+    UI_MESSAGE_TYPE eType;         // +10
 };
 
 
@@ -528,8 +528,8 @@ public:
 namespace nsPlayBinkMenu {
     // What the movie menu was opened with.  src: PC_PDB_2019 (struct name); layout src: reasoned
     struct InitData {
-        BSFixedString movieName;   // +00
-        uint32_t flags;            // +08  bit 1 skippable, bit 2 pause sound, bit 3 pause music
+        BSFixedString Filename;   // +00
+        uint32_t DataFlags;            // +08  bit 1 skippable, bit 2 pause sound, bit 3 pause music
     };
 }
 
@@ -549,14 +549,14 @@ public:
 UI_MESSAGE_RESULTS PlayBinkMenu::ProcessMessage(UIMessage& arMessage)
 {
     UI_MESSAGE_RESULTS result;
-    switch (arMessage.type) {
+    switch (arMessage.eType) {
     case kMessage_Show: {
         BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::kContext_Menu);
         BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::kContext_PlayBinkMenu);
-        if (static_cast<bool>((MenuInitData.flags >> 2) & 1)) {
+        if (static_cast<bool>((MenuInitData.DataFlags >> 2) & 1)) {
             pMoviePlayer->MuteAudio();
         }
-        if (static_cast<bool>((MenuInitData.flags >> 3) & 1)) {
+        if (static_cast<bool>((MenuInitData.DataFlags >> 3) & 1)) {
             pMoviePlayer->PauseMusic();
         }
         BSSysInfoSystemUtility::LANGUAGE languageC = BSSysInfoSystemUtility::GetLanguage(sLanguage.uValue.str);
@@ -566,9 +566,9 @@ UI_MESSAGE_RESULTS PlayBinkMenu::ProcessMessage(UIMessage& arMessage)
         BSSystemUtility::QInstance();
         BSSysInfoSystemUtility::QInstance();
         const char* suffixText = suffix.c_str();
-        Movie::PlaybackSettings settings = Movie::PlaybackSettings::Create(const_cast<char*>(MenuInitData.movieName.QString()), 4,
+        Movie::PlaybackSettings settings = Movie::PlaybackSettings::Create(const_cast<char*>(MenuInitData.Filename.QString()), 4,
             const_cast<char*>(suffixText), BSSysInfoSystemUtility::GetEFIGSLanguage(languageC));
-        if (static_cast<bool>((MenuInitData.flags >> 1) & 1)) {
+        if (static_cast<bool>((MenuInitData.DataFlags >> 1) & 1)) {
             settings.bSkippable = 1;
         } else {
             settings.bSkippable = 0;
@@ -587,10 +587,10 @@ UI_MESSAGE_RESULTS PlayBinkMenu::ProcessMessage(UIMessage& arMessage)
                 BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent->source.UnregisterSink(sink);
             }
         }
-        if (static_cast<bool>((MenuInitData.flags >> 2) & 1)) {
+        if (static_cast<bool>((MenuInitData.DataFlags >> 2) & 1)) {
             pMoviePlayer->UnmuteAudio();
         }
-        if (static_cast<bool>((MenuInitData.flags >> 3) & 1)) {
+        if (static_cast<bool>((MenuInitData.DataFlags >> 3) & 1)) {
             pMoviePlayer->UnPauseMusic();
         }
         Main_bGameSystemsShouldUpdate = true;
@@ -751,7 +751,7 @@ struct SmallArray {
 struct UIMessageQueue {
     char field_000[8];
     SmallArray MessagesA;
-    BSSpinLock lock;
+    BSSpinLock UIMessagesLock;
     void AddMessage(void* source, int count, UIMessage** objectSlot);
 };
 
@@ -772,7 +772,7 @@ struct SpinLockGuard {
 // Hands an object to a helper, then appends it to the container's array under the lock.
 void UIMessageQueue::AddMessage(void* arMenu, int aeType, UIMessage** aspMessage)
 {
-    SpinLockGuard guard(&lock);
+    SpinLockGuard guard(&UIMessagesLock);
     UIMessage_SetMenuAndType(*aspMessage, arMenu, aeType);
     UIMessage* object = *aspMessage;
     *aspMessage = 0;

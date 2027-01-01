@@ -144,7 +144,7 @@ typedef BSPointerHandleSmartPointer<TESObjectREFR> ObjectRefSmartPointer;
 class ActorCause {
 public:
     bool IsValid();
-    ActorHandle actor;
+    ActorHandle hActor;
 };
 
 
@@ -333,7 +333,7 @@ public:
 class TBO_InstanceData {
 public:
     virtual ~TBO_InstanceData();
-    long refCount;
+    long uiRefCount;
     unsigned char data[0x6c];
     MagicItem* criticalEffect;
     unsigned char weaponData[0x98];
@@ -348,10 +348,10 @@ public:
     // Q14: the instance data pointer read once before the release
     ~BGSObjectInstance() {
         TBO_InstanceData* pInstanceData = instanceData;
-        if (pInstanceData && _InterlockedDecrement(&pInstanceData->refCount) == 0)
+        if (pInstanceData && _InterlockedDecrement(&pInstanceData->uiRefCount) == 0)
             delete pInstanceData;
     }
-    TESForm* object;
+    TESForm* pObject;
     TBO_InstanceData* instanceData;
 };
 class BGSAttackData {
@@ -366,7 +366,7 @@ public:
     BGSObjectInstanceT(T* apObject, TBO_InstanceData* apInstanceData) : BGSObjectInstance(apObject, apInstanceData) {}
     BGSObjectInstanceT(const BGSObjectInstance& arInstance) : BGSObjectInstance(arInstance) {}
     // Q14: the typed form, read at each use
-    T* GetObject() const { return static_cast<T*>(object); }
+    T* GetObject() const { return static_cast<T*>(pObject); }
 };
 
 
@@ -386,8 +386,8 @@ public:
     ~HitData();
     void InitializeHitData(Actor*, Actor*, float);
     struct DamageImpactData {
-        NiPoint3A position;
-        NiPoint3A direction;
+        NiPoint3A kLocation;
+        NiPoint3A kNormal;
         unsigned char impactDetails[0x20];
     } ImpactData;
     ActorHandle hAggressor;
@@ -474,7 +474,7 @@ public:
     unsigned char processState[0x20];
     CombatController* pCombatController;
     unsigned char combatState[0x50];
-    unsigned currentCombatTarget;
+    unsigned hCurrentCombatTarget;
     unsigned char combatData[0x94];
     TESRace* pRace;
     unsigned char raceState[0x1c];
@@ -543,7 +543,7 @@ public:
     unsigned char itemData[0x1f0];
     MagicItem* criticalEffect;
     unsigned char combatData[0x98];
-    int damageType;
+    int WeaponData_eHitBehavior;
     unsigned char attackData[0x1b];
     unsigned char attackType;
 };
@@ -551,44 +551,44 @@ extern TESObjectWEAP* pDefaultUnarmedWeapon;
 class TESRace {
 public:
     unsigned char raceData[0x1a0];
-    unsigned uiRaceFlags;
-    bool GetRaceFlag(unsigned auiBit) const { return ((uiRaceFlags >> auiBit) & 1) != 0; }
+    unsigned Data_iFlags;
+    bool GetRaceFlag(unsigned auiBit) const { return ((Data_iFlags >> auiBit) & 1) != 0; }
     unsigned char attackData[0x454];
-    TESObjectWEAP* unarmedWeapon;
+    TESObjectWEAP* pUnarmedWeapon;
     // Q14: the race's unarmed weapon, falling back to the default unarmed weapon
-    TESObjectWEAP* GetUnarmedWeapon() const { return unarmedWeapon ? unarmedWeapon : pDefaultUnarmedWeapon; }
+    TESObjectWEAP* GetUnarmedWeapon() const { return pUnarmedWeapon ? pUnarmedWeapon : pDefaultUnarmedWeapon; }
 };
 class ActorValueInfo {
 public:
     unsigned char metadata[0x170];
-    int type;
+    int eAVType;
 };
 struct HitReactionData {
-    BSFixedString startBone, endBone, lateral, vertical, twist;
+    BSFixedString ChainStart, ChainEnd, VariableX, VariableY, VariableZ;
 };
 class BGSBodyPart {
 public:
-    BSFixedString node;
+    BSFixedString NodeName;
     unsigned char nodeData[0x10];
-    HitReactionData reaction;
+    HitReactionData RuntimeHitReactionData;
     unsigned char limbData[0xc0];
-    ActorValueInfo* condition;
+    ActorValueInfo* Data_pActorValue;
     unsigned char damageData[0xc];
     enum FLAGS { Severable = 1, HitReaction = 2, HitReactionDefault = 4, Explodable = 8, HeadTracking = 0x20, Absolute = 0x40 };
-    bool GetFlag(FLAGS aeFlag) const { return (ucFlags & aeFlag) != 0; }
-    unsigned char ucFlags, ucReplacement, ucHealthPercent, reserved[2], ucGoreCount;
+    bool GetFlag(FLAGS aeFlag) const { return (Data_cFlags & aeFlag) != 0; }
+    unsigned char Data_cFlags, Data_cType, Data_cHealthPercent, reserved[2], Data_ucNonLethalDismembermentChance;
 };
 class BGSBodyPartData {
 public:
     BGSBodyPart* GetBodyPart(BGSBodyPartDefs::LIMB_ENUM) const;
     unsigned char limbData[0x128];
-    HitReactionData reaction;
+    HitReactionData DefaultHitReactionData;
 };
 class BGSExplosion {
 public:
     unsigned char explosionData[0x134];
-    unsigned uiExplosionFlags;
-    bool GetExplosionFlag(unsigned auiBit) const { return ((uiExplosionFlags >> auiBit) & 1) != 0; }
+    unsigned Data_uiFlags;
+    bool GetExplosionFlag(unsigned auiBit) const { return ((Data_uiFlags >> auiBit) & 1) != 0; }
 };
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -626,7 +626,7 @@ public:
     void FromRotation(const NiMatrix3&);
     void Slerp(float, const NiQuaternion&, const NiQuaternion&);
     void ToRotation(NiMatrix3&) const;
-    float w, x, y, z;
+    float m_fW, m_fX, m_fY, m_fZ;
 };
 class NiAVObject {
 public:
@@ -697,10 +697,10 @@ protected:
 class TESIdleForm;
 class ActionOutput {
 public:
-    ActionOutput() : uiResult(0), pSequence(0), pAnimObjIdle(0), uiSequenceIndex(0) {}
-    BSFixedString sAnimEvent;    // 0x28 in the action data
-    BSFixedString sTargetEvent;  // 0x30
-    unsigned int uiResult;       // 0x38
+    ActionOutput() : iResult(0), pSequence(0), pAnimObjIdle(0), uiSequenceIndex(0) {}
+    BSFixedString AnimEvent;    // 0x28 in the action data
+    BSFixedString TargetAnimEvent;  // 0x30
+    unsigned int iResult;       // 0x38
     TESIdleForm* pSequence;                 // 0x40
     TESIdleForm* pAnimObjIdle;                 // 0x48
     unsigned int uiSequenceIndex;          // 0x50
@@ -746,7 +746,7 @@ extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 // Q14: the closure of the local lambda livedismember: the captured actor and its call operator
 struct DismemberTest {
-    Actor* pActor;
+    Actor* __this;
     bool Actor_Combat_lambda_41f4d82f_operator_call() const;
 };
 extern float fCritEffectOnDeathPercent_uValue_str, fCombatSpeakHitChance_uValue_str, fCombatSpeakHitThreshold_uValue_str, fGetHitPainMult_uValue_str, fHitReactionTimer_uValue_str, fKnockbackForceMax_uValue_str, fKnockbackTime_uValue_str;
@@ -807,7 +807,7 @@ void Actor::DoHitMe(const HitData& arData)
     if (spsourceRef && !spaggressor) {
         ActorCause* pcause = spsourceRef->GetActorCause();
         if (pcause && pcause->IsValid())
-            spactorCause = ActorSmartPointer(pcause->actor);
+            spactorCause = ActorSmartPointer(pcause->hActor);
     }
 
     if (fhealthDamage > 0.0f || arData.fTargetedLimbDamage != 0.0f) {
@@ -878,10 +878,10 @@ void Actor::DoHitMe(const HitData& arData)
                     bool bknockedDown = false;
                     for (const Explosion::ExplodedLimb& limb : *plimbs) {
                         pbodyPart = pbodyPartData->GetBodyPart(limb.limb);
-                        if (!pbodyPart || !(plimbCondition = pbodyPart->condition) || plimbCondition->type != 5)
+                        if (!pbodyPart || !(plimbCondition = pbodyPart->Data_pActorValue) || plimbCondition->eAVType != 5)
                             continue;
                         const float fpreviousCondition = GetActorValue(*plimbCondition);
-                        const unsigned char uchealthPercent = pbodyPart->ucHealthPercent;
+                        const unsigned char uchealthPercent = pbodyPart->Data_cHealthPercent;
                         const float fmaxHealth = QPermanentActorValue(*BSTSingletonImplicit<ActorValue>::QInstance().health);
                         const float flimbHealth = fmaxHealth * (uchealthPercent * 0.01f);
                         float fconditionPercent = fadjustedDamage / flimbHealth * 100.0f;
@@ -913,7 +913,7 @@ void Actor::DoHitMe(const HitData& arData)
                     BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ModifyDecapitationChance, spaggressor, &weaponInstance, &thisInstance, &fdecapitate);
                 if (arData.eDamageLimb != BGSBodyPartDefs::NoLimb && pbodyPartData) {
                     pbodyPart = pbodyPartData->GetBodyPart(arData.eDamageLimb);
-                    if (pbodyPart && (plimbCondition = pbodyPart->condition) && plimbCondition->type == 5) {
+                    if (pbodyPart && (plimbCondition = pbodyPart->Data_pActorValue) && plimbCondition->eAVType == 5) {
                         const float fpreviousCondition = GetActorValue(*plimbCondition);
                         float fdamage = arData.fTargetedLimbDamage;
                         BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ModifyIncomingLimbDamage, this, &aggressorInstance, &weaponInstance, &fdamage);
@@ -943,7 +943,7 @@ void Actor::DoHitMe(const HitData& arData)
             if (spsourceRef) {
                 if (spsourceRef->AsActor())
                     source = BGSObjectInstanceT<TESForm>(spsourceRef->extraData->GetLevCreaOriginalBase(), 0);
-                if (!source.object)
+                if (!source.pObject)
                     source = BGSObjectInstanceT<TESForm>(spsourceRef->baseObject, 0);
             } else {
                 source = arData.Weapon;
@@ -984,15 +984,15 @@ void Actor::DoHitMe(const HitData& arData)
             const DismemberTest livedismember = { this };
             const BGSObjectInstanceT<TESObjectWEAP>& weapon = arData.Weapon;
             const TESObjectWEAP* pweapon = weapon.GetObject();
-            if (pweapon && (weapon.instanceData ? weapon.instanceData->damageType : pweapon->damageType) == 3)
+            if (pweapon && (weapon.instanceData ? weapon.instanceData->damageType : pweapon->WeaponData_eHitBehavior) == 3)
                 source = BGSObjectInstanceT<TESForm>(0, 0);
-            if (source.object && !GetEssential(true) && (IsDead(false) || (pbodyPart && pbodyPart->ucGoreCount > 0 && plimbCondition))) {
+            if (source.pObject && !GetEssential(true) && (IsDead(false) || (pbodyPart && pbodyPart->Data_ucNonLethalDismembermentChance > 0 && plimbCondition))) {
                 using namespace BGSBodyPartDefs;
                 bool bexplosion = false;
                 if (spsourceRef && spsourceRef->AsExplosion())
                     bexplosion = true;
                 CAUSE_OF_DEATH ecause = OtherDeath;
-                switch (source.object->cFormType) {
+                switch (source.pObject->cFormType) {
                 case WEAP_ID: ecause = fdecapitate != 0.0f ? DecapitationDeath : MeleeDeath; break;
                 case ALCH_ID: ecause = FireDeath; break;
                 case PGRE_ID: case EXPL_ID: ecause = ExplosionDeath; break;
@@ -1014,7 +1014,7 @@ void Actor::DoHitMe(const HitData& arData)
                     DismemberLimbs(hitData, source, ecause, false, false, false);
                 } else if (bdismember &&
                     ((!pbodyPart->GetFlag(BGSBodyPart::Severable) && !pbodyPart->GetFlag(BGSBodyPart::Explodable)) ||
-                     (!pbodyPart->ucReplacement && pbodyPart->GetFlag(BGSBodyPart::Absolute)))) {
+                     (!pbodyPart->Data_cType && pbodyPart->GetFlag(BGSBodyPart::Absolute)))) {
                     BGSBodyPart* ptorso = pbodyPartData ? pbodyPartData->GetBodyPart(BGSBodyPartDefs::Torso) : 0;
                     if (ptorso && ptorso->GetFlag(BGSBodyPart::Explodable) && ptorso->GetFlag(BGSBodyPart::Absolute)) {
                         HitData hitData;
@@ -1063,7 +1063,7 @@ void Actor::DoHitMe(const HitData& arData)
                     const float fpushBack = arData.fPushBack > 0.0f ? arData.fPushBack :
                         CombatFormulas::GetKnockbackSpeed(this, static_cast<int>(ftotalDamage));
                     float fknockbackSpeed = fpushBack;
-                    NiPoint3 delta = position - AlignedPoint3A(NiPoint3(spaggressor ? spaggressor->GetLocation() : arData.ImpactData.position));
+                    NiPoint3 delta = position - AlignedPoint3A(NiPoint3(spaggressor ? spaggressor->GetLocation() : arData.ImpactData.kLocation));
                     if (fknockbackSpeed > fKnockbackForceMax_uValue_str)
                         fknockbackSpeed = fKnockbackForceMax_uValue_str;
                     BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ModifyKnockbackSpeed, this, &fknockbackSpeed);
@@ -1084,22 +1084,22 @@ void Actor::DoHitMe(const HitData& arData)
                         NiAVObject* pcontact;
                         if (!pbodyPart) {
                             hkSphere hitSphere;
-                            hitSphere.center = _mm_and_ps(_mm_mul_ps(_mm_load_ps(&arData.ImpactData.position.x), vBS2HkScaleSC_Actor_Combat),
+                            hitSphere.center = _mm_and_ps(_mm_mul_ps(_mm_load_ps(&arData.ImpactData.kLocation.x), vBS2HkScaleSC_Actor_Combat),
                                 DirectX::g_XMMask3);
                             hitSphere.radius = fBS2HkScaleSC_Actor_Combat * 20.0f;
                             pcontact = TESHavokUtilities::GetClosestBipedAVObject(p3d, hitSphere, false);
                         } else {
-                            pcontact = BSUtilities::GetObjectByName(p3d, pbodyPart->node, true, true);
+                            pcontact = BSUtilities::GetObjectByName(p3d, pbodyPart->NodeName, true, true);
                         }
                         for (unsigned ui = 0; ui < 26; ++ui) {
                             pbodyPart = pbodyPartData->GetBodyPart(static_cast<BGSBodyPartDefs::LIMB_ENUM>(ui));
                             if (!pbodyPart)
                                 continue;
-                            const HitReactionData& chain = pbodyPart->GetFlag(BGSBodyPart::HitReaction) ? pbodyPart->reaction : pbodyPartData->reaction;
-                            if (!chain.startBone.QLength() || !chain.endBone.QLength())
+                            const HitReactionData& chain = pbodyPart->GetFlag(BGSBodyPart::HitReaction) ? pbodyPart->RuntimeHitReactionData : pbodyPartData->DefaultHitReactionData;
+                            if (!chain.ChainStart.QLength() || !chain.ChainEnd.QLength())
                                 continue;
-                            NiAVObject* pstart = BSUtilities::GetObjectByName(p3d, chain.startBone, true, true);
-                            NiAVObject* pend = BSUtilities::GetObjectByName(p3d, chain.endBone, true, true);
+                            NiAVObject* pstart = BSUtilities::GetObjectByName(p3d, chain.ChainStart, true, true);
+                            NiAVObject* pend = BSUtilities::GetObjectByName(p3d, chain.ChainEnd, true, true);
                             if (!pstart || !pend || pstart == pend)
                                 continue;
                             bool bwithinChain = false;
@@ -1126,8 +1126,8 @@ void Actor::DoHitMe(const HitData& arData)
                             const NiPoint3 right = midChainRot * rightWS;
                             const NiPoint3 lateral = CrossProduct(chainDir, right);
                             const NiPoint3 vertical = CrossProduct(chainDir, lateral);
-                            const NiPoint3 twist = CrossProduct(chainDir, arData.ImpactData.direction);
-                            NiPoint3 chainStartToContactDir = arData.ImpactData.position - AlignedPoint3A(pstart->worldPosition);
+                            const NiPoint3 twist = CrossProduct(chainDir, arData.ImpactData.kNormal);
+                            NiPoint3 chainStartToContactDir = arData.ImpactData.kLocation - AlignedPoint3A(pstart->worldPosition);
                             chainStartToContactDir.Unitize();
                             float fweight = chainStartToContactDir.Dot(chainDir);
                             if (fweight > 1.0f)
@@ -1136,14 +1136,14 @@ void Actor::DoHitMe(const HitData& arData)
                                 fweight = 0.0f;
 
                             const NiPoint3 closest = pstart->worldPosition + chainOffset * fweight;
-                            const float flateral = AlignedDot(arData.ImpactData.direction, AlignedPoint3A(lateral));
-                            SetGraphVariable(chain.lateral, flateral * -90.0f * fweight);
-                            const float fvertical = AlignedDot(arData.ImpactData.direction, AlignedPoint3A(vertical));
-                            SetGraphVariable(chain.vertical, fvertical * -90.0f * fweight);
-                            NiPoint3 closestDir = arData.ImpactData.position - AlignedPoint3A(closest);
+                            const float flateral = AlignedDot(arData.ImpactData.kNormal, AlignedPoint3A(lateral));
+                            SetGraphVariable(chain.VariableX, flateral * -90.0f * fweight);
+                            const float fvertical = AlignedDot(arData.ImpactData.kNormal, AlignedPoint3A(vertical));
+                            SetGraphVariable(chain.VariableY, fvertical * -90.0f * fweight);
+                            NiPoint3 closestDir = arData.ImpactData.kLocation - AlignedPoint3A(closest);
                             closestDir.Unitize();
                             const float ftwist = closestDir * twist;
-                            SetGraphVariable(chain.twist, ftwist * -90.0f * fweight);
+                            SetGraphVariable(chain.VariableZ, ftwist * -90.0f * fweight);
                             pprocess->SetHitReactionTimer(fHitReactionTimer_uValue_str);
                         }
                     }

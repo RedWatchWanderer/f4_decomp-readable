@@ -30,8 +30,8 @@ class bhkNPCollisionObject
 public:
     void* vtbl;
     uint64_t unk08;
-    NiAVObject* sceneObject;
-    NiAVObject* GetSceneObject() const { return sceneObject; }
+    NiAVObject* m_pkSceneObject;
+    NiAVObject* GetSceneObject() const { return m_pkSceneObject; }
     const hknpShape* GetShape() const;
     static bhkNPCollisionObject* Getbhk(const hknpBSWorld*, const hknpBodyId&);
     CFilter GetCollisionFilterInfo() const;
@@ -48,7 +48,7 @@ void ComputeBodyTransf_NiAVObject(NiAVObject* object, const NiTransform& localTr
 static_assert(offsetof(NiTransform, m_Translate) == 0x30, "translation offset");
 static_assert(offsetof(NiTransform, m_fScale) == 0x3c, "scale offset");
 static_assert(sizeof(NiTransform) == 0x40, "transform size");
-static_assert(offsetof(bhkNPCollisionObject, sceneObject) == 0x10, "scene object offset");
+static_assert(offsetof(bhkNPCollisionObject, m_pkSceneObject) == 0x10, "scene object offset");
 
 
 #include "Workshop_PlacementItemData.h"
@@ -188,11 +188,11 @@ struct hknpRayCastQuery : hknpCollisionQuery
     // body as the kept copy 0x140237980: flags set after the end points
     hknpRayCastQuery(hkVector4fParameter start, hkVector4fParameter end)
     {
-        hkcdRay_setEndPoints_r6(ray, start, end, hkSimdFloat32::getConstant<HK_QUADREAL_1>());
-        flags = 0;
+        hkcdRay_setEndPoints_r6(m_ray, start, end, hkSimdFloat32::getConstant<HK_QUADREAL_1>());
+        m_flags = 0;
     }
-    hkcdRay ray;
-    unsigned int flags;
+    hkcdRay m_ray;
+    unsigned int m_flags;
 };
 
 class hknpCollisionQueryCollector;
@@ -206,9 +206,9 @@ struct hknpThreadSafetyCheck {
 class hknpBody
 {
 public:
-    hkTransformf transform;
-    unsigned int flags;
-    unsigned int collisionFilterInfo;
+    hkTransformf m_transform;
+    unsigned int m_flags;
+    unsigned int m_collisionFilterInfo;
     uint64_t m_shape;
     uint64_t unk050;
     uint64_t unk058;
@@ -474,7 +474,7 @@ public:
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
-    const hknpModifierManager* queryConfiguration;
+    const hknpModifierManager* m_modifierManager;
     uint64_t m_persistentStreamAllocator_m_pntr;
     uint64_t m_stepLocalStreamAllocator;
     uint64_t m_simulation;
@@ -656,17 +656,17 @@ class hknpBSCustomCollisionFilter
 public:
     virtual bool isCollisionEnabled(int aQueryType, hknpBodyId aBodyIdA, hknpBodyId aBodyIdB) const;
     hknpBSCustomCollisionFilter(unsigned __int64 mask, unsigned int filterGroup)
-        : flags(0xffff0001), type(4),
-          layerMask(mask), option(false)
+        : m_memSizeAndRefCount(0xffff0001), m_type(4),
+          CollideAgainstLayers(mask), IgnoreNoCollisionFlag(false)
     {
-        group = filterGroup;
+        CustomFilter = filterGroup;
     }
-    unsigned int flags;
+    unsigned int m_memSizeAndRefCount;
     unsigned int unknown0c;
-    unsigned char type;
-    unsigned __int64 layerMask;
-    unsigned int group;
-    bool option;
+    unsigned char m_type;
+    unsigned __int64 CollideAgainstLayers;
+    unsigned int CustomFilter;
+    bool IgnoreNoCollisionFlag;
 };
 
 struct hknpBodyId : public hkHandle<unsigned int, 0x7fffffff, hknpBodyId>
@@ -692,12 +692,12 @@ struct BodyInfo
     {
         m_bodyId = hknpBodyId(0x7fffffff);
         m_shapeKey = 0xffffffff;
-        materialId = HitMaterialId::invalid();
+        m_shapeMaterialId = HitMaterialId::invalid();
         m_shapeCollisionFilterInfo = 0;
         m_shapeUserData = 0;
     }
     hknpBodyId m_bodyId;
-    HitMaterialId materialId;
+    HitMaterialId m_shapeMaterialId;
     unsigned int m_shapeKey;
     unsigned int m_shapeCollisionFilterInfo;
     unsigned __int64 m_shapeUserData;
@@ -709,18 +709,18 @@ struct hknpCollisionResult
     void reset()
     {
         queryType = 0;
-        position.setZero();
-        normal.setZero();
-        fraction = 3.40282e38f;
-        queryBody.reset();
-        targetBody.reset();
+        m_position.setZero();
+        m_normal.setZero();
+        m_fraction = 3.40282e38f;
+        m_queryBodyInfo.reset();
+        m_hitBodyInfo.reset();
     }
-    hkVector4f position;
-    hkVector4f normal;
-    float fraction;
+    hkVector4f m_position;
+    hkVector4f m_normal;
+    float m_fraction;
     unsigned int unknown24;
-    BodyInfo queryBody;
-    BodyInfo targetBody;
+    BodyInfo m_queryBodyInfo;
+    BodyInfo m_hitBodyInfo;
     unsigned __int64 queryType;
 };
 
@@ -771,11 +771,11 @@ public:
 
 typedef Workshop::ForwardCastCollector ForwardRayCollectorState;
 
-static_assert(offsetof(hknpBSCustomCollisionFilter, layerMask) == 0x18, "filter mask offset");
-static_assert(offsetof(hknpBSCustomCollisionFilter, option) == 0x24, "filter option offset");
+static_assert(offsetof(hknpBSCustomCollisionFilter, CollideAgainstLayers) == 0x18, "filter mask offset");
+static_assert(offsetof(hknpBSCustomCollisionFilter, IgnoreNoCollisionFlag) == 0x24, "filter option offset");
 static_assert(sizeof(BodyInfo) == 0x18, "hit body fields size");
-static_assert(offsetof(ForwardRayCollectorState, hit) + offsetof(hknpCollisionResult, fraction) == 0x40, "collector fraction offset");
-static_assert(offsetof(ForwardRayCollectorState, hit) + offsetof(hknpCollisionResult, targetBody) == 0x60, "target body offset");
+static_assert(offsetof(ForwardRayCollectorState, hit) + offsetof(hknpCollisionResult, m_fraction) == 0x40, "collector fraction offset");
+static_assert(offsetof(ForwardRayCollectorState, hit) + offsetof(hknpCollisionResult, m_hitBodyInfo) == 0x60, "target body offset");
 static_assert(offsetof(ForwardRayCollectorState, hitValid) == 0x80, "hit state offset");
 static_assert(offsetof(ForwardRayCollectorState, world) == 0x90, "collector world offset");
 
@@ -971,7 +971,7 @@ void* BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(
 void* BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Reserve(ForwardBodyArena& arena);
 
 // Scene-graph collision traversal helper.
-struct ForwardSceneScan { unsigned int* count; };
+struct ForwardSceneScan { unsigned int* lotherCount; };
 int BSVisit_TraverseScenegraphNPCollision_lambda_e42b014b(NiAVObject*, ForwardSceneScan&);
 
 
@@ -999,24 +999,24 @@ extern const TESObjectREFR* pPlayer_2;
 class CFilter
 {
 public:
-    CFilter() : flags(0) {}
-    unsigned int flags;
+    CFilter() : uiFilter(0) {}
+    unsigned int uiFilter;
 };
 
 struct hknpShapeCastQuery : hknpCollisionQuery
 {
     hknpShapeCastQuery(const hknpShape& sourceShape, hkVector4fParameter start, hkVector4fParameter end)
-        : shape(&sourceShape), accuracy(0.001f)
+        : m_shape(&sourceShape), m_accuracy(0.001f)
     {
         // body as the kept copy 0x140065000
         m_body_m_storage = 0;
         m_startTolerance_m_storage = 0.0f;
         m_hitTolerance_m_storage = 0.0f;
-        hkcdRay_setEndPoints_r21(ray, start, end, hkSimdFloat32::getConstant<HK_QUADREAL_1>());
+        hkcdRay_setEndPoints_r21(m_ray, start, end, hkSimdFloat32::getConstant<HK_QUADREAL_1>());
     }
-    const hknpShape* shape;
-    hkcdRay ray;
-    float accuracy;
+    const hknpShape* m_shape;
+    hkcdRay m_ray;
+    float m_accuracy;
     float m_startTolerance_m_storage;
     float m_hitTolerance_m_storage;
     hknpBody* m_body_m_storage;
@@ -1031,24 +1031,24 @@ public:
     virtual void reset();
 
     virtual void addHit(const hknpCollisionResult&);
-    const hknpBSWorld* world;
-    const TESObjectREFR* ignoredReference;
-    void* unknownA0;
-    hknpBodyId lastBody;
-    bool optionAC;
-    bool optionAD;
-    bool optionAE;
+    const hknpBSWorld* pPhysicsWorld;
+    const TESObjectREFR* pIgnoreRef;
+    void* pSettledRef;
+    hknpBodyId SettledCombinedObjectBody;
+    bool bCheckHitReference;
+    bool AllStaticsStackable;
+    bool IgnoreFrustumCheck;
 };
 }
 
-static_assert(offsetof(hknpShapeCastQuery, shape) == 0x20, "shape pointer offset");
-static_assert(offsetof(hknpShapeCastQuery, ray) + offsetof(hkcdRay, m_origin) == 0x30, "shape origin offset");
-static_assert(offsetof(hknpShapeCastQuery, ray) + offsetof(hkcdRay, m_invDirection) == 0x50, "shape inverse offset");
-static_assert(offsetof(hknpShapeCastQuery, accuracy) == 0x60, "shape accuracy offset");
+static_assert(offsetof(hknpShapeCastQuery, m_shape) == 0x20, "shape pointer offset");
+static_assert(offsetof(hknpShapeCastQuery, m_ray) + offsetof(hkcdRay, m_origin) == 0x30, "shape origin offset");
+static_assert(offsetof(hknpShapeCastQuery, m_ray) + offsetof(hkcdRay, m_invDirection) == 0x50, "shape inverse offset");
+static_assert(offsetof(hknpShapeCastQuery, m_accuracy) == 0x60, "shape accuracy offset");
 static_assert(offsetof(hknpShapeCastQuery, m_body_m_storage) == 0x70, "shape final pointer offset");
 static_assert(sizeof(Workshop::hknpWorkshopCastCollector) == 0xb0, "collector extent");
-static_assert(offsetof(Workshop::hknpWorkshopCastCollector, hit) + offsetof(hknpCollisionResult, fraction) == 0x40, "fraction offset");
-static_assert(offsetof(Workshop::hknpWorkshopCastCollector, hit) + offsetof(hknpCollisionResult, targetBody) == 0x60, "body offset");
+static_assert(offsetof(Workshop::hknpWorkshopCastCollector, hit) + offsetof(hknpCollisionResult, m_fraction) == 0x40, "fraction offset");
+static_assert(offsetof(Workshop::hknpWorkshopCastCollector, hit) + offsetof(hknpCollisionResult, m_hitBodyInfo) == 0x60, "body offset");
 static_assert(offsetof(Workshop::hknpWorkshopCastCollector, hitValid) == 0x80, "hit offset");
 
 void hknpBSWorld_unmarkForRead(void* object);
@@ -1383,7 +1383,7 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
                 curTransf.m_Translate.x = arCurTransl.x; curTransf.m_Translate.y = arCurTransl.y; curTransf.m_Translate.z = arCurTransl.z;
                 curTransf.m_Rotate.FromEulerAnglesZXY(arCurEulerRot.z, arCurEulerRot.x, arCurEulerRot.y);
                 curTransf.m_fScale = 1.0f;
-                TESObjectREFR* pBodyRef = TESObjectREFR_FindReferenceFor3D(collision.sceneObject);
+                TESObjectREFR* pBodyRef = TESObjectREFR_FindReferenceFor3D(collision.m_pkSceneObject);
                 if (pBodyRef)
                 {
                     NiAVObject* object = reinterpret_cast<const TESObjectREFRBounds*>(pBodyRef)->Get3D();
@@ -1441,7 +1441,7 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
 
                     if (collector.hitValid)
                     {
-                        const hknpBodyId& body = collector.hit.targetBody.m_bodyId;
+                        const hknpBodyId& body = collector.hit.m_hitBodyInfo.m_bodyId;
                         TESObjectREFR* pref = TESHavokUtilities::FindBodyIdRef(*world.physicsWorld, body);
                         if (pref)
                         {
@@ -1453,7 +1453,7 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
                                 if (scene)
                                 {
                                     // Read body collision filter info under world read lock.
-                                    const unsigned int filterInfo = world.physicsWorld->getBody(body).collisionFilterInfo;
+                                    const unsigned int filterInfo = world.physicsWorld->getBody(body).m_collisionFilterInfo;
                                     unsigned int lotherCount = 0;
                                     ForwardSceneScan scan = {&lotherCount};
                                     BSVisit_TraverseScenegraphNPCollision_lambda_e42b014b(scene, scan);
@@ -1470,12 +1470,12 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
                             }
                             AddUnique(hitRefsA, pref);
                         }
-                        else if (FilterGroup(collector.hit.targetBody.m_shapeCollisionFilterInfo) == 7)
+                        else if (FilterGroup(collector.hit.m_hitBodyInfo.m_shapeCollisionFilterInfo) == 7)
                             AddUnique(hitBodiesA, body);
 
-                        hitLocWS[i] = collector.hit.position;
-                        const float distance = query.ray.m_direction.length<3, HK_ACC_MID, HK_SQRT_SET_ZERO>().getReal() * collector.hit.fraction;
-                        hitNormWS[i] = collector.hit.normal;
+                        hitLocWS[i] = collector.hit.m_position;
+                        const float distance = query.m_ray.m_direction.length<3, HK_ACC_MID, HK_SQRT_SET_ZERO>().getReal() * collector.hit.m_fraction;
+                        hitNormWS[i] = collector.hit.m_normal;
                         if (!(distance >= nearest))
                             nearest = distance;
                         fhitWeight[i] = 1.0f;
@@ -1646,13 +1646,13 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
                         hkVector4f castEnd;
                         castEnd.setAdd(castStart, arCastVector);
                         hknpShapeCastQuery query(*shape, castStart, castEnd);
-                        query.m_filterData.m_collisionFilterInfo = pBody->GetCollisionFilterInfo().flags;
+                        query.m_filterData.m_collisionFilterInfo = pBody->GetCollisionFilterInfo().uiFilter;
                         // Read default world query filter under read access lock.
                         const void* queryFilter;
                         {
                             hknpBSWorld& filterWorld = *world.physicsWorld;
                             BodyReadAccess access(filterWorld.m_threadSafetyCheck);
-                            queryFilter = filterWorld.queryConfiguration->m_collisionFilter;
+                            queryFilter = filterWorld.m_modifierManager->m_collisionFilter;
                         }
                         query.m_filter = queryFilter;
 
@@ -1665,10 +1665,10 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
                         if (collector.hitValid)
                         {
                             hkSimdFloat32 numerator;
-                            const float hitFraction = collector.hit.fraction;
+                            const float hitFraction = collector.hit.m_fraction;
                             numerator.m_real = _mm_load_ss(&hitFraction);
                             numerator.m_real = _mm_shuffle_ps(numerator.m_real, numerator.m_real, 0);
-                            const __m128 direction = query.ray.m_direction.getQuad();
+                            const __m128 direction = query.m_ray.m_direction.getQuad();
                             const __m128 w = _mm_shuffle_ps(direction, direction, 0xff);
                             const __m128 reciprocal = _mm_rcp_ps(w);
                             const __m128 refined = _mm_mul_ps(_mm_sub_ps(*reinterpret_cast<const __m128*>(hkMath::hkSse_floatTwo), _mm_mul_ps(reciprocal, w)), reciprocal);
@@ -1684,11 +1684,11 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
                             arCurTransl.z += niCastResult.z;
                             if (niCastResult.z > arGroundInfo.GroundHeight)
                             {
-                                const hknpBodyId& bodyId = collector.hit.targetBody.m_bodyId;
+                                const hknpBodyId& bodyId = collector.hit.m_hitBodyInfo.m_bodyId;
                                 TESObjectREFR* pHitRef = TESHavokUtilities::FindBodyIdRef(*world.physicsWorld, bodyId);
                                 if (pHitRef)
                                     AddUnique_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Workshop(arClampedRefsA, pHitRef);
-                                else if (FilterGroup(collector.hit.targetBody.m_shapeCollisionFilterInfo) == 7)
+                                else if (FilterGroup(collector.hit.m_hitBodyInfo.m_shapeCollisionFilterInfo) == 7)
                                     AddUnique_hknpBodyId_BSTObjectArenaScrapAlloc_32(arClampedBodiesA, bodyId);
                                 result = true;
                             }

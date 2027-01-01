@@ -192,9 +192,9 @@ public:
 
     struct Request
     {
-        unsigned int uiRequestKind;             // name is a guess: 1 for a constant buffer request
+        unsigned int RequestId;             // name is a guess: 1 for a constant buffer request
         BSEventFlag* pEventToSignal;            // name is a guess
-        uint64_t uiUnknown10;                   // meaning unknown
+        uint64_t pNext;                   // meaning unknown
         BufferCreationRequest kBufferRequest;   // name is a guess
         uint64_t uiUnknown30;                   // meaning unknown
     };
@@ -242,7 +242,7 @@ BSGraphics::ImmutableConstantBuffer* BSD3DResourceCreator::AddImmutableConstantB
 
     RequestAvailable.Wait();
     Request* pRequest = ResourceRequestQueue.kUnknownB.Next();
-    pRequest->uiRequestKind = 1;
+    pRequest->RequestId = 1;
     pRequest->kBufferRequest.TypeToCreate = arRequest.TypeToCreate;
     pRequest->kBufferRequest.DataSize = arRequest.DataSize;
     pRequest->kBufferRequest.bBypassHeap = arRequest.bBypassHeap;

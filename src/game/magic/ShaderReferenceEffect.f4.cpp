@@ -71,12 +71,12 @@ public:
     ShaderReferenceEffect();
     virtual ~ShaderReferenceEffect();
 
-    BSMagicShaderParticles data48;    // +0x48
-    PtrArray array68;                   // +0x68
-    PtrArray array80;                   // +0x80
-    PtrArray array98;                   // +0x98
-    PtrArray arrayB0;                   // +0xb0
-    BSSoundHandle ids;
+    BSMagicShaderParticles Particles;    // +0x48
+    PtrArray TextureRequestA;                   // +0x68
+    PtrArray AddOnObjects;                   // +0x80
+    PtrArray ModelHandlesA;                   // +0x98
+    PtrArray TargetArray;                   // +0xb0
+    BSSoundHandle hSoundHandle;
     NiTexture* spTextureShaderTexture_m_pObject;
     NiTexture* spTextureBlockOutTexture_m_pObject;
     NiTexture* spTexturePaletteTexture_m_pObject;
@@ -227,10 +227,10 @@ public:
 
 class BSSoundHandle {
 public:
-  BSSoundHandle() throw() : uiID(0xffffffff), bAssumeSuccess(false), uiState(0) {}
-  unsigned uiID;
+  BSSoundHandle() throw() : iSoundID(0xffffffff), bAssumeSuccess(false), eState(0) {}
+  unsigned iSoundID;
   bool bAssumeSuccess;
-  unsigned char uiState;
+  unsigned char eState;
 };
 
 struct TextureRequest {
@@ -350,10 +350,10 @@ class TESFile;
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
 class TESForm : public BaseFormComponent {
 public:
-    TESFile** pSourceFiles;
+    TESFile** SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
-    uint16_t iInGameFormFlags;
+    uint16_t sInGameFormFlags;
     uint8_t cFormType;
 };
 
@@ -401,8 +401,8 @@ public:
 
     // Fields of the other bases, not used here.
     uint64_t unk30; uint64_t pMaterialsA; uint64_t pAddonsA; uint64_t unk48; uint64_t unk50; uint64_t unk58;
-    uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78; uint64_t unk80; uint64_t unk88;
-    uint64_t unk90; uint64_t unk98; uint64_t unka0; uint64_t unka8; uint64_t unkb0;
+    uint64_t mLock; uint64_t pSinksA_pBuffer; uint64_t unk70; uint64_t unk78; uint64_t pPendingRegistersA_pBuffer; uint64_t unk88;
+    uint64_t unk90; uint64_t pPendingUnregistersA_pBuffer; uint64_t unka0; uint64_t unka8; uint64_t unkb0;
     TESObjectCELL* pParentCell;  // +0xb8
 };
 
@@ -546,7 +546,7 @@ public:
     uint64_t unke0;
     uint64_t unke8;
     uint32_t Data_fFillTextureVScale;
-    uint8_t ucParticleFlags;  // +0xf4
+    uint8_t Data_ucBoneDepth;  // +0xf4
 };
 
 // Particles spawned over an object's geometry.  src: PC_PDB_2019 BSMagicShaderParticles
@@ -559,7 +559,7 @@ public:
 
     uint64_t spProtoSystem_pEntry;
     uint64_t spParticlesRoot_m_pObject;
-    bool bApplied;  // +0x10
+    bool bHasData;  // +0x10
     uint64_t pFilter;
 };
 
@@ -616,7 +616,7 @@ public:
     uint64_t TargetArray_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
+    uint64_t hSoundHandle;
     uint64_t spTextureShaderTexture_m_pObject;
     uint64_t spTextureBlockOutTexture_m_pObject;
     uint64_t spTexturePaletteTexture_m_pObject;
@@ -654,9 +654,9 @@ void ShaderReferenceEffect::UpdatePosition()
         } else {
             uiFlags &= ~1;
         }
-        if (Particles.bApplied && pRoot) {
+        if (Particles.bHasData && pRoot) {
             Particles.Remove();
-            Particles.Apply(pRoot->IsNode(), pEffectData->ucParticleFlags);
+            Particles.Apply(pRoot->IsNode(), pEffectData->Data_ucBoneDepth);
             if (sptarget && sptarget->pParentCell) {
                 sptarget->pParentCell->AttachReference3D(sptarget, false, true);
             }
@@ -671,19 +671,19 @@ namespace ns_ShaderReferenceEffect_Update3D {
 // addr: 0x140c80d20
 
 
-struct Handle
+struct BSPointerHandle_TESObjectREFR
 {
-    Handle() : handle(0) {}
-    Handle(const Handle& o) : handle(o.handle) {}
-    const uint32_t* Get() const { return &handle; }
-    uint32_t handle;
+    BSPointerHandle_TESObjectREFR() : iBits(0) {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& o) : iBits(o.iBits) {}
+    const uint32_t* Get() const { return &iBits; }
+    uint32_t iBits;
 };
 
 struct NiRefObject
 {
     virtual void v0();
     virtual void DeleteThis() throw();
-    volatile long count;
+    volatile long m_uiRefCount;
 };
 
 
@@ -832,35 +832,35 @@ public:
     virtual void v139();
     virtual NiObject* Get3D() throw();
     char pad08[8];
-    uint32_t formFlags;
+    uint32_t iFormFlags;
     char pad14[0x20 - 0x14];
     NiRefObject handleRefObject;
-    bool IsDeleted() const { return (formFlags >> 11) & 1; }
-    bool IsDisabled() const { return (formFlags >> 5) & 1; }
+    bool IsDeleted() const { return (iFormFlags >> 11) & 1; }
+    bool IsDisabled() const { return (iFormFlags >> 5) & 1; }
 };
 
-struct SmartPtr
+struct NiPointer_TESObjectREFR
 {
-    TESObjectREFR* ptr;
+    TESObjectREFR* m_pObject;
 };
 
-struct RefPtr
+struct BSPointerHandleSmartPointer
 {
-    TESObjectREFR* ptr;
-    ~RefPtr() throw()
+    TESObjectREFR* m_pObject;
+    ~BSPointerHandleSmartPointer() throw()
     {
-        if (ptr)
+        if (m_pObject)
         {
-            NiRefObject* o = &ptr->handleRefObject;
-            if (((_InterlockedExchangeAdd(&o->count, -1) - 1) & 0x3ff) == 0)
+            NiRefObject* o = &m_pObject->handleRefObject;
+            if (((_InterlockedExchangeAdd(&o->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
                 o->DeleteThis();
         }
     }
-    operator TESObjectREFR*() const { return ptr; }
-    TESObjectREFR* operator->() const { return ptr; }
+    operator TESObjectREFR*() const { return m_pObject; }
+    TESObjectREFR* operator->() const { return m_pObject; }
 };
 
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, SmartPtr& smartPtr) throw();
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, NiPointer_TESObjectREFR& smartPtr) throw();
 
 
 class BSMagicShaderParticles
@@ -945,13 +945,13 @@ public:
     virtual void e064();
     virtual NiAVObject* GetAttachRoot() throw();
     char pad08[0x38 - 0x08];
-    Handle target;
+    BSPointerHandle_TESObjectREFR hTarget;
     char pad3C[0x48 - 0x3c];
     BSMagicShaderParticles Particles;
     char pad49[0x58 - 0x49];
-    bool bParticles;
+    bool Particles_bHasData;
     char pad59[0xf0 - 0x59];
-    TESEffectShader* pEffectShader;
+    TESEffectShader* pEffectData;
     BSEffectShaderData* pEffectShaderData;
 
     void ShaderReferenceEffect_Update3D();
@@ -960,19 +960,19 @@ public:
 // src: public symbol name, PC_PDB_2019 0x140c80d20
 void ShaderReferenceEffect::ShaderReferenceEffect_Update3D()
 {
-    if (!pEffectShader || !pEffectShaderData)
+    if (!pEffectData || !pEffectShaderData)
         return;
 
-    SmartPtr resolved;
-    resolved.ptr = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(Handle(target).Get(), resolved);
-    RefPtr sptarget;
-    sptarget.ptr = resolved.ptr;
+    NiPointer_TESObjectREFR resolved;
+    resolved.m_pObject = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(BSPointerHandle_TESObjectREFR(hTarget).Get(), resolved);
+    BSPointerHandleSmartPointer sptarget;
+    sptarget.m_pObject = resolved.m_pObject;
 
     if (sptarget && !sptarget->IsDeleted() && !sptarget->IsDisabled())
-        pEffectShader->TESEffectShader_StartEffectShader(GetAttachRoot(), pEffectShaderData, false);
+        pEffectData->TESEffectShader_StartEffectShader(GetAttachRoot(), pEffectShaderData, false);
 
-    if (bParticles)
+    if (Particles_bHasData)
         Particles.BSMagicShaderParticles_Update3D(*sptarget->Get3D()->IsNode());
 }
 }   // namespace ns_ShaderReferenceEffect_Update3D
@@ -1483,11 +1483,11 @@ private:
         Type (*getType)(const BSTempEffect*);
     };
 
-    float lifetime;
-    TESObjectCELL* cell;
-    float age;
-    bool initialized;
-    unsigned int effectID;
+    float fLifetime;
+    TESObjectCELL* pCell;
+    float fAge;
+    bool bInitialized;
+    unsigned int uiEffectID;
 };
 
 class ReferenceEffect : public BSTempEffect {
@@ -1512,22 +1512,22 @@ private:
 
     void ClearTextureRequests();
 
-    BSMagicShaderParticles particles;
-    BSTArray<TextureRequest> textureRequests;
-    BSTArray<NiPointer<NiAVObject> > attachedNodes;
-    BSTArray<ModelHandle> modelRequests;
-    BSTArray<NiPointer<NiAVObject> > modelNodes;
-    uint32_t particleHandle;
+    BSMagicShaderParticles Particles;
+    BSTArray<TextureRequest> TextureRequestA;
+    BSTArray<NiPointer<NiAVObject> > AddOnObjects;
+    BSTArray<ModelHandle> ModelHandlesA;
+    BSTArray<NiPointer<NiAVObject> > TargetArray;
+    uint32_t hSoundHandle_iSoundID;
     uint16_t particleHandleFlags;
     NiPointer<NiTexture> fillTexture;
-    NiPointer<NiTexture> particleTexture;
-    NiPointer<NiTexture> holesTexture;
-    TESBoundObject* textureState;
-    TESEffectShader* effectShader;
-    BSEffectShaderData* effectShaderData;
-    NiPointer<NiAVObject> attachRoot;
+    NiPointer<NiTexture> spTextureBlockOutTexture;
+    NiPointer<NiTexture> spTexturePaletteTexture;
+    TESBoundObject* pWornObject;
+    TESEffectShader* pEffectData;
+    BSEffectShaderData* pEffectShaderData;
+    NiPointer<NiAVObject> spLastRootNode;
     float shaderTimesAndScales[4];
-    unsigned int shaderFlags;
+    unsigned int uiFlags;
 };
 
 static_assert(sizeof(ReferenceEffect) == 0x48, "Reference effect layout");
@@ -1535,12 +1535,12 @@ static_assert(sizeof(ShaderReferenceEffect) == 0x120, "Shader reference effect l
 
 class TESEffectShader {
 public:
-    bool LacksMembraneShader() const { return (flags & kNoMembraneShader) == kNoMembraneShader; }
+    bool LacksMembraneShader() const { return (Data_uiFlags & kNoMembraneShader) == kNoMembraneShader; }
     enum { kNoMembraneShader = 1 };
 
 private:
     unsigned char stateBeforeShaderFlags[0xe8];
-    unsigned int flags;
+    unsigned int Data_uiFlags;
 };
 
 class TESFileArray;
@@ -1563,11 +1563,11 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
 class TESRace {
 public:
-    bool BlocksShaderStacking() const { return (flags >> 29) & 1; }
+    bool BlocksShaderStacking() const { return (Data_iFlags >> 29) & 1; }
 
 private:
     unsigned char stateBeforeFlags[0x1a0];
-    uint32_t flags;
+    uint32_t Data_iFlags;
 };
 
 class Actor : public TESObjectREFR {
@@ -1579,14 +1579,14 @@ private:
     TESRace* race;
 };
 
-struct SmartPtr {
-    SmartPtr() : object(0) {}
-    ~SmartPtr() { if (object) object->DecRefCount(); }
+struct BSPointerHandleSmartPointer {
+    BSPointerHandleSmartPointer() : m_pObject(0) {}
+    ~BSPointerHandleSmartPointer() { if (m_pObject) m_pObject->DecRefCount(); }
 
-    TESObjectREFR* object;
+    TESObjectREFR* m_pObject;
 };
 
-bool ResolveHandle(const uint32_t* handle, SmartPtr& result);
+bool ResolveHandle(const uint32_t* handle, BSPointerHandleSmartPointer& result);
 
 // src: PC_PDB_2019 0x140c81400
 bool ShaderReferenceEffect::GetStackableMatch(BSTempEffect* effect) const
@@ -1595,18 +1595,18 @@ bool ShaderReferenceEffect::GetStackableMatch(BSTempEffect* effect) const
         return false;
 
     const ShaderReferenceEffect* other = static_cast<ShaderReferenceEffect*>(effect);
-    const TESEffectShader* shader = other->effectShader;
+    const TESEffectShader* shader = other->pEffectData;
     const bool hasMembrane = shader && !shader->LacksMembraneShader();
-    const bool nonStackable = static_cast<unsigned char>(other->shaderFlags >> 6) & 1;
+    const bool nonStackable = static_cast<unsigned char>(other->uiFlags >> 6) & 1;
     if (nonStackable || !hasMembrane || target.value != other->target.value)
         return false;
 
     bool match = true;
     const ObjectRefHandle targetHandle = target;
-    SmartPtr sptarget;
+    BSPointerHandleSmartPointer sptarget;
     ResolveHandle(&targetHandle.value, sptarget);
-    const Actor* actor = sptarget.object
-        ? (sptarget.object->GetFormType() == ACHR_ID ? static_cast<Actor*>(sptarget.object) : 0)
+    const Actor* actor = sptarget.m_pObject
+        ? (sptarget.m_pObject->GetFormType() == ACHR_ID ? static_cast<Actor*>(sptarget.m_pObject) : 0)
         : 0;
     const TESRace* prace = actor ? actor->GetRace() : 0;
     if (prace && prace->BlocksShaderStacking())
@@ -1884,7 +1884,7 @@ public:
 class BSMagicShaderParticles {
 public:
   char particleState[0x10];
-  bool bEnabled;
+  bool bHasData;
   char particleState2[0x20 - 0x11];
   void Remove() throw();
 };
@@ -1998,7 +1998,7 @@ void ShaderReferenceEffect::DetachImpl() {
                                     pEffectShaderData);
   }
   spLastRootNode = 0;
-  if (Particles.bEnabled) {
+  if (Particles.bHasData) {
     Particles.Remove();
     if (sptarget && !sptarget->IsDisabled() && !sptarget->IsDeleted() &&
         sptarget->parentCell)

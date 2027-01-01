@@ -58,7 +58,7 @@ extern "C" void* BSInputEventUser_vftable;
 
 struct NiAVObject {
     void** vtable;
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct ThirdPersonState {
@@ -74,7 +74,7 @@ extern "C" void FurnitureCameraState_dtor(ThirdPersonState* self)
     self->vtable = &ThirdPersonState_vftable;
     NiAVObject* ref = self->spAnimatedBone_m_pObject;
     if (ref != nullptr) {
-        if (_InterlockedDecrement(&ref->refCount) == 0) {
+        if (_InterlockedDecrement(&ref->m_uiRefCount) == 0) {
             reinterpret_cast<void(*)(NiAVObject*)>(ref->vtable[1])(ref);
         }
     }
@@ -91,7 +91,7 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    volatile long handleRefCount;  // 08
+    volatile long m_uiRefCount;  // 08
 };
 
 // src: modding community (TESObjectREFR: vtable slot 199 gives a float; its BSHandleRefObject base at +0x20)
@@ -303,14 +303,14 @@ public:
 };
 
 // src: modding community (an NiPointer to a reference, released by hand)
-struct CameraTargetPointer {
-    CameraTargetReference* object;
+struct NiPointer_Actor {
+    CameraTargetReference* m_pObject;
 
     void Release() throw()
     {
-        if (object) {
-            NiRefObject* ref = &object->handleRef;
-            if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
+        if (m_pObject) {
+            NiRefObject* ref = &m_pObject->handleRef;
+            if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3FF) == 0) {
                 ref->DeleteThis();
             }
         }
@@ -318,7 +318,7 @@ struct CameraTargetPointer {
 };
 
 class PlayerCamera;
-bool PlayerCamera_GetCameraTarget(PlayerCamera* camera, CameraTargetPointer* target) throw();  // the camera's target reference
+bool PlayerCamera_GetCameraTarget(PlayerCamera* camera, NiPointer_Actor* target) throw();  // the camera's target reference
 void PlayerCamera_SetAllowAutoVanityMode(PlayerCamera* camera, bool flag) throw();                 // a camera update with the state's flag
 void Actor_SetLooking(CameraTargetReference* target, float value) throw();      // a target update
 
@@ -335,10 +335,10 @@ struct FurnitureCameraState {
 void FurnitureCameraState_End(FurnitureCameraState* state)
 {
     PlayerCamera_SetAllowAutoVanityMode(state->rCamera, state->bPrevAllowAutoVanity);
-    CameraTargetPointer target;
-    target.object = 0;
+    NiPointer_Actor target;
+    target.m_pObject = 0;
     if (PlayerCamera_GetCameraTarget(state->rCamera, &target)) {
-        Actor_SetLooking(target.object, 0.0f);
+        Actor_SetLooking(target.m_pObject, 0.0f);
     }
     target.Release();
 }
@@ -379,7 +379,7 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    volatile long handleRefCount;  // 08
+    volatile long m_uiRefCount;  // 08
 };
 
 // src: modding community (TESObjectREFR: vtable slot 199 gives a float; its BSHandleRefObject base at +0x20)
@@ -591,21 +591,21 @@ public:
 };
 
 // src: modding community (an NiPointer to a reference, released by hand)
-struct CameraTargetPointer {
-    Actor* object;
+struct NiPointer_Actor {
+    Actor* m_pObject;
 
     void Release() throw()
     {
-        if (object) {
-            NiRefObject* ref = &object->handleRef;
-            if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
+        if (m_pObject) {
+            NiRefObject* ref = &m_pObject->handleRef;
+            if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3FF) == 0) {
                 ref->DeleteThis();
             }
         }
     }
 };
 
-bool PlayerCamera_GetCameraTarget(PlayerCamera* camera, CameraTargetPointer* target) throw();  // the camera's target reference
+bool PlayerCamera_GetCameraTarget(PlayerCamera* camera, NiPointer_Actor* target) throw();  // the camera's target reference
 
 void NiQuaternion_FromEulerAnglesXYZ(NiQuaternion* rotation, float x, float y, float z) throw();  // builds the rotation from angles
 
@@ -627,9 +627,9 @@ struct FurnitureCameraState {
 void FurnitureCameraState_GetRotation(const FurnitureCameraState* state, NiQuaternion* arRotation)
 {
     if (state->bUseCurrentHeading) {
-        CameraTargetPointer target;
-        target.object = 0;
-        float value = PlayerCamera_GetCameraTarget(state->rCamera, &target) ? target.object->GetHeading() : 0.0f;
+        NiPointer_Actor target;
+        target.m_pObject = 0;
+        float value = PlayerCamera_GetCameraTarget(state->rCamera, &target) ? target.m_pObject->GetHeading() : 0.0f;
         NiQuaternion_FromEulerAnglesXYZ(arRotation, state->fPitch, 0.0f, value + state->fYaw);
         target.Release();
     } else {
@@ -777,19 +777,19 @@ public:
 };
 class NiMatrix3 {
 public:
-  __m128 rows[3];
+  __m128 m_pEntry[3];
   void set(const RotationMatrix &m) {
-    rows[0] = m.x;
-    rows[1] = m.y;
-    rows[2] = m.z;
+    m_pEntry[0] = m.x;
+    m_pEntry[1] = m.y;
+    m_pEntry[2] = m.z;
   }
   NiPoint3 operator*(const NiPoint3 &p) const {
-    NiPoint3 out = {p.x * rows[0].m128_f32[0] + p.y * rows[1].m128_f32[0] +
-                        p.z * rows[2].m128_f32[0],
-                    p.x * rows[0].m128_f32[1] + p.y * rows[1].m128_f32[1] +
-                        p.z * rows[2].m128_f32[1],
-                    p.x * rows[0].m128_f32[2] + p.y * rows[1].m128_f32[2] +
-                        p.z * rows[2].m128_f32[2]};
+    NiPoint3 out = {p.x * m_pEntry[0].m128_f32[0] + p.y * m_pEntry[1].m128_f32[0] +
+                        p.z * m_pEntry[2].m128_f32[0],
+                    p.x * m_pEntry[0].m128_f32[1] + p.y * m_pEntry[1].m128_f32[1] +
+                        p.z * m_pEntry[2].m128_f32[1],
+                    p.x * m_pEntry[0].m128_f32[2] + p.y * m_pEntry[1].m128_f32[2] +
+                        p.z * m_pEntry[2].m128_f32[2]};
     return out;
   }
 };
@@ -823,25 +823,25 @@ struct Actor {
   float heading() { return methods->getHeading(this); }
   float GetEyeLevel();
 };
-struct ActorPointer {
-  Actor *actor;
-  ActorPointer() : actor(0) {}
-  Actor *operator->() const { return actor; }
-  operator Actor *() const { return actor; }
+struct NiPointer_Actor {
+  Actor *m_pObject;
+  NiPointer_Actor() : m_pObject(0) {}
+  Actor *operator->() const { return m_pObject; }
+  operator Actor *() const { return m_pObject; }
   void release() {
-    if (actor) {
-      actor->handle.release();
+    if (m_pObject) {
+      m_pObject->handle.release();
     }
   }
 };
 struct PlayerCamera {
-  bool PlayerCamera_GetCameraTarget(ActorPointer &);
+  bool PlayerCamera_GetCameraTarget(NiPointer_Actor &);
   bool ApplyCameraCaster(const NiPoint3 &, NiPoint3 &, Actor *&, void *);
   void CollideAndFadeOutActor(NiPoint3 &, Actor *&, bool);
 };
 class FurnitureCameraState {
   char state[0x18];
-  PlayerCamera *camera;
+  PlayerCamera *rCamera;
   char orbit[0x13c - 0x20];
   NiPoint3 FocusTranslate;
   float fZoom;
@@ -852,8 +852,8 @@ protected:
 // src: PDB FurnitureCameraState::GetTranslation.
 void FurnitureCameraState::GetTranslation(NiPoint3 &arTranslation,
                                           const NiMatrix3 &arRotation) const {
-  ActorPointer sptarget;
-  if (this->camera->PlayerCamera_GetCameraTarget(sptarget)) {
+  NiPointer_Actor sptarget;
+  if (this->rCamera->PlayerCamera_GetCameraTarget(sptarget)) {
     arTranslation = sptarget->methods->getNode(sptarget, false)->translation;
     arTranslation.z += sptarget->GetEyeLevel();
     NiMatrix3 focusRot;
@@ -865,8 +865,8 @@ void FurnitureCameraState::GetTranslation(NiPoint3 &arTranslation,
     NiPoint3 casterOrigin = {p.x, p.y, p.z};
     casterOrigin.z += sptarget->GetEyeLevel();
     Actor *pcollideActor;
-    this->camera->ApplyCameraCaster(casterOrigin, arTranslation, pcollideActor, 0);
-    this->camera->CollideAndFadeOutActor(arTranslation, pcollideActor, true);
+    this->rCamera->ApplyCameraCaster(casterOrigin, arTranslation, pcollideActor, 0);
+    this->rCamera->CollideAndFadeOutActor(arTranslation, pcollideActor, true);
   }
   sptarget.release();
 }

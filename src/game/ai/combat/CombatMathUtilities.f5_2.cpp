@@ -247,11 +247,11 @@ public:
 
 class LineSegment {
 public:
-    NiPoint3 GetEnd() const { return Start + Direction; }
+    NiPoint3 GetEnd() const { return Start + Vector; }
 
     NiPoint3 Start;
-    NiPoint3 Direction;
-    float fLength;
+    NiPoint3 Vector;
+    float fSquaredLength;
 };
 
 class Capsule : public ShapeT<Capsule> {
@@ -290,7 +290,7 @@ inline NiPoint3 CalculateSupport(const Capsule& arCapsule, const NiPoint3& arDir
     NiPoint3 normal = arDir;
     normal.Unitize();
     // the segment end lying further along the direction, pushed out by the radius
-    return ((DotProduct(normal, arCapsule.Segment.Direction) > 0.0f)
+    return ((DotProduct(normal, arCapsule.Segment.Vector) > 0.0f)
                 ? arCapsule.Segment.GetEnd()
                 : NiPoint3(arCapsule.Segment.Start.x, arCapsule.Segment.Start.y, arCapsule.Segment.Start.z))
         + normal * arCapsule.fRadius;
@@ -416,11 +416,11 @@ public:
 
 class LineSegment {
 public:
-    NiPoint3 GetEnd() const { return Start + Direction; }
+    NiPoint3 GetEnd() const { return Start + Vector; }
 
     NiPoint3 Start;
-    NiPoint3 Direction;
-    float fLength;
+    NiPoint3 Vector;
+    float fSquaredLength;
 };
 
 class Capsule : public ShapeT<Capsule> {
@@ -447,7 +447,7 @@ inline NiPoint3 CalculateSupport(const Capsule& arCapsule, const NiPoint3& arDir
     NiPoint3 normal = arDir;
     normal.Unitize();
     // the segment end lying further along the direction, pushed out by the radius
-    return ((DotProduct(normal, arCapsule.Segment.Direction) > 0.0f)
+    return ((DotProduct(normal, arCapsule.Segment.Vector) > 0.0f)
                 ? arCapsule.Segment.GetEnd()
                 : NiPoint3(arCapsule.Segment.Start.x, arCapsule.Segment.Start.y, arCapsule.Segment.Start.z))
         + normal * arCapsule.fRadius;

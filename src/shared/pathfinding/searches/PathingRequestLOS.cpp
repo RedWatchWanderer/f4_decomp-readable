@@ -18,7 +18,7 @@ namespace ns_PathingRequestLOS_ctor_2 {
 struct BSPathingLOSGridMap
 {
     uint8_t reserved0[0x80];
-    long refCount;
+    long iRefCount;
 };
 
 struct ArrayStorage
@@ -55,7 +55,7 @@ PathingRequestLOS* PathingRequestLOS::PathingRequestLOS_ctor_2(const PathingRequ
     this->vftable = PathingRequestLOS_vftable;
     this->spLOSGridMap = aRequest.spLOSGridMap;
     if (aRequest.spLOSGridMap != 0)
-        _InterlockedIncrement(&aRequest.spLOSGridMap->refCount);
+        _InterlockedIncrement(&aRequest.spLOSGridMap->iRefCount);
     BSTArrayHeapAllocator_ctor(&this->IgnoreLocations.allocator);
     BSTArrayBase_ctor(&this->IgnoreLocations.base);
     this->fIgnoreLocationRadius = aRequest.fIgnoreLocationRadius;
@@ -112,7 +112,7 @@ struct BSPathingLOSGridMap
 
 struct SubObject
 {
-    uint64_t unk00;
+    uint64_t pBuffer;
     uint64_t unk08;
     uint64_t unk10;
 };
@@ -122,72 +122,72 @@ struct FloatGroup
     float x;
     float y;
     float z;
-    float w;
+    float fSearchCenterRadius;
 };
 
-struct State
+struct PathingRequestLOS
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t Start_Location_pNavMesh;
+    uint64_t Start_Location_pNavMeshes;
+    uint64_t Start_Location_spCell;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
+    uint64_t Goal_Location_pNavMesh;
+    uint64_t Goal_Location_pNavMeshes;
+    uint64_t Goal_Location_spCell;
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t Restrictions_spAvoidNodeArray;
     uint64_t unka0;
     uint64_t unka8;
     uint64_t unkb0;
     uint64_t unkb8;
     uint64_t unkc0;
     uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t ActorAttributes_spLockData;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
     uint64_t unkf0;
     uint64_t unkf8;
-    uint64_t unk100;
+    uint64_t spDefaultParameters;
     uint64_t unk108;
     uint64_t unk110;
     uint64_t unk118;
-    uint64_t unk120;
+    uint64_t OptionalStartArray_pBuffer;
     uint64_t unk128;
     uint64_t unk130;
     uint64_t unk138;
-    BSPathingLOSGridMap* refObject;
+    BSPathingLOSGridMap* spLOSGridMap;
     SubObject subObject;
-    uint32_t unk160;
+    uint32_t fIgnoreLocationRadius;
     FloatGroup floatGroup;
 };
 
-void BSPathingRequest_CopyTo(State* source, State* destination);
+void BSPathingRequest_CopyTo(PathingRequestLOS* source, PathingRequestLOS* destination);
 void BSTArray_CopyTo_NiPoint3(SubObject* source, SubObject* destination);
 
-void PathingRequestLOS_CopyTo(State* source, State* apDest)
+void PathingRequestLOS_CopyTo(PathingRequestLOS* source, PathingRequestLOS* apDest)
 {
     BSPathingRequest_CopyTo(source, apDest);
 
-    BSPathingLOSGridMap* incoming = source->refObject;
-    BSPathingLOSGridMap* previous = apDest->refObject;
+    BSPathingLOSGridMap* incoming = source->spLOSGridMap;
+    BSPathingLOSGridMap* previous = apDest->spLOSGridMap;
     if (incoming != previous)
     {
         if (incoming != 0)
             _InterlockedIncrement(&incoming->iRefCount);
 
-        apDest->refObject = incoming;
+        apDest->spLOSGridMap = incoming;
 
         if (previous != 0 && _InterlockedDecrement(&previous->iRefCount) == 0)
             previous->unk00(1);
@@ -195,16 +195,16 @@ void PathingRequestLOS_CopyTo(State* source, State* apDest)
 
     BSTArray_CopyTo_NiPoint3(&source->subObject, &apDest->subObject);
 
-    apDest->unk160 = source->unk160;
+    apDest->fIgnoreLocationRadius = source->fIgnoreLocationRadius;
 
     __m128 f0 = _mm_load_ss(&source->floatGroup.x);
     __m128 f1 = _mm_load_ss(&source->floatGroup.y);
     __m128 f2 = _mm_load_ss(&source->floatGroup.z);
-    __m128 f3 = _mm_load_ss(&source->floatGroup.w);
+    __m128 f3 = _mm_load_ss(&source->floatGroup.fSearchCenterRadius);
     _mm_store_ss(&apDest->floatGroup.x, f0);
     _mm_store_ss(&apDest->floatGroup.y, f1);
     _mm_store_ss(&apDest->floatGroup.z, f2);
-    _mm_store_ss(&apDest->floatGroup.w, f3);
+    _mm_store_ss(&apDest->floatGroup.fSearchCenterRadius, f3);
 }
 }   // namespace ns_PathingRequestLOS_CopyTo
 
@@ -473,7 +473,7 @@ extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingReque
 
 struct FactoryManager {
     uint8_t field_0[0x618];
-    void* registry;
+    void* pTable;
 };
 
 struct FactoryInstance {
@@ -500,7 +500,7 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestLOS(Factory* 
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->pTable, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestLOS;
@@ -817,26 +817,26 @@ void BSTDerivedCreator_PathingRequestLOS_BSPathingRequest_Destroy(void*, BSPathi
 struct RefCountedAt80
 {
     uint8_t data[0x80];
-    long    refCount;   // +0x80
+    long    iRefCount;   // +0x80
 };
 
 void BSPathingLOSGridMap_IncRef(RefCountedAt80* object)
 {
-    _InterlockedIncrement(&object->refCount);
+    _InterlockedIncrement(&object->iRefCount);
 }
 
 // @f4 0x140797740  bscore/BSTArray.inl:367
 // An object with a 32-bit field at 0x08; the words below it are not read here.
 struct Word08Holder
 {
-    uint64_t unk00;
-    uint32_t word08;   // 0x08
+    uint64_t pBuffer;
+    uint32_t iAllocSize;   // 0x08
 };
 
 // Reads the object's 32-bit field at 0x08.
 uint32_t BSTArray_NiPoint3_BSTArrayHeapAllocator_QAllocSize(Word08Holder* target)
 {
-    return target->word08;
+    return target->iAllocSize;
 }
 
 // @f4 0x140797750  bspathfinding/bspathingstreamhelper.h:239
@@ -860,14 +860,14 @@ struct Visitor {
 
 // One entry of the array: three 32-bit fields.  src: reasoned name
 struct Entry {
-    int32_t field0;  // 0x00
-    int32_t field4;  // 0x04
-    int32_t field8;  // 0x08
+    int32_t x;  // 0x00
+    int32_t y;  // 0x04
+    int32_t z;  // 0x08
 };
 
 // The container whose first word points at the entry array.  src: reasoned name
 struct Container {
-    Entry* entries;  // 0x00
+    Entry* pBuffer;  // 0x00
 };
 
 // Prepares the container for the reported number of entries.  src: traced callee
@@ -882,10 +882,10 @@ bool Visitor_VisitEntries(Visitor* visitor, Container* container)
     BSTArray_NiPoint3_BSTArrayHeapAllocator_SetSize(container, (uint32_t)isize);
 
     for (uint32_t i = 0; i < (uint32_t)isize; ++i) {
-        Entry* entry = &container->entries[i];
-        visitor->vtable->visit(visitor, &entry->field0);
-        visitor->vtable->visit(visitor, &entry->field4);
-        visitor->vtable->visit(visitor, &entry->field8);
+        Entry* entry = &container->pBuffer[i];
+        visitor->vtable->visit(visitor, &entry->x);
+        visitor->vtable->visit(visitor, &entry->y);
+        visitor->vtable->visit(visitor, &entry->z);
     }
 
     return true;
@@ -913,18 +913,18 @@ void Array::BSTArray_NiPoint3_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllo
 // @f4 0x140797880  bspathfinding/bspathingstreamhelper.h:226
 namespace ns_BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Write {
 // An element of the source data: three consecutive floats.
-struct Vector3Data {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 };
 
 // Stand-in for the source array: data pointer at 0x00, element count at 0x10.
-struct SourceArray {
-    const Vector3Data* data;
+struct BSTArray_NiPoint3 {
+    const NiPoint3* pBuffer;
     uint32_t reserved0;
     uint32_t reserved1;
-    uint32_t count;
+    uint32_t iSize;
 };
 
 // Stand-in sink: virtual add(float) lives in vtable slot 1 (+0x08),
@@ -938,13 +938,13 @@ public:
     virtual void reserve(uint32_t count) = 0;
 };
 
-bool BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Write(BSPathingStreamWrite* arStream, const SourceArray* arVal) {
-    uint32_t count = arVal->count;
+bool BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Write(BSPathingStreamWrite* arStream, const BSTArray_NiPoint3* arVal) {
+    uint32_t count = arVal->iSize;
     arStream->reserve(count);
     if (count == 0)
         return true;
     for (uint32_t i = 0; i < count; ++i) {
-        const Vector3Data& v = arVal->data[i];
+        const NiPoint3& v = arVal->pBuffer[i];
         arStream->add(v.x);
         arStream->add(v.y);
         arStream->add(v.z);

@@ -203,23 +203,23 @@ class BSTObjectArena : public TAllocator
 public:
     struct Page
     {
-        T aData[uiPageSize];
+        T cBuffer[uiPageSize];
         Page* pNext;
     };
 
     void RemoveHeadPage(bool abFree)
     {
         Page* pNext = pHead->pNext;
-        if (pHead == pCurrPage)
+        if (pHead == pCurr)
         {
             pCurrAddPos = 0;
             pCurrHeadPos = 0;
             ppTail = &pHead;
-            pCurrPage = 0;
+            pCurr = 0;
         }
         else
         {
-            pCurrHeadPos = pNext->aData;
+            pCurrHeadPos = pNext->cBuffer;
         }
         if (abFree)
         {
@@ -228,49 +228,49 @@ public:
         }
         else
         {
-            pHead->pNext = pFreePages;
-            pFreePages = pHead;
+            pHead->pNext = pAvail;
+            pAvail = pHead;
             pHead = pNext;
         }
     }
 
     void Clear(bool abFree)
     {
-        while (uiSize)
+        while (Size)
         {
             ++pCurrHeadPos;
-            if (pCurrHeadPos >= pHead->aData + uiPageSize)
+            if (pCurrHeadPos >= pHead->cBuffer + uiPageSize)
             {
                 RemoveHeadPage(abFree);
             }
-            --uiSize;
+            --Size;
         }
         while (pHead)
         {
             RemoveHeadPage(abFree);
         }
         ppTail = &pHead;
-        pCurrPage = 0;
+        pCurr = 0;
         pCurrAddPos = 0;
         pCurrHeadPos = 0;
         if (abFree)
         {
-            while (pFreePages)
+            while (pAvail)
             {
-                Page* pNext = pFreePages->pNext;
-                this->Deallocate(pFreePages);
-                pFreePages = pNext;
+                Page* pNext = pAvail->pNext;
+                this->Deallocate(pAvail);
+                pAvail = pNext;
             }
         }
     }
 
     Page* pHead;
     Page** ppTail;
-    Page* pCurrPage;
-    Page* pFreePages;
+    Page* pCurr;
+    Page* pAvail;
     T* pCurrAddPos;
     T* pCurrHeadPos;
-    unsigned int uiSize;
+    unsigned int Size;
 };
 
 template <class TKey, class TValue>
@@ -321,7 +321,7 @@ struct BSTScrapHashMap
     unsigned int uiFree;
     unsigned int uiLastFree;
     Entry* pTerminator;
-    ScrapHeap* pScrapHeap;
+    ScrapHeap* pThreadScrapHeap;
     Entry* pTable;
 };
 
@@ -482,39 +482,39 @@ template <class K, class V>
 class BSTScrapHashMap {
 public:
     struct Entry {
-        K key;
-        V value;
+        K Key;
+        V Value;
         Entry* pNext;
     };
     bool GetAt(const K& akKey, V& arValue) const {
         unsigned int uiCRC;
         BSCRC32::GenerateCRC(uiCRC, (unsigned __int64)akKey.pData, 0);
         Entry* pFound = 0;
-        if (pEntries) {
-            Entry* pEntry = &pEntries[uiCRC & (uiCapacity - 1)];
+        if (pTable) {
+            Entry* pEntry = &pTable[uiCRC & (uiSize - 1)];
             if (pEntry && pEntry->pNext) {
                 do {
-                    if (pEntry->key == akKey) {
+                    if (pEntry->Key == akKey) {
                         pFound = pEntry;
                         break;
                     }
                     pEntry = pEntry->pNext;
-                } while (pEntry && pEntry != pSentinel);
+                } while (pEntry && pEntry != pTerminator);
             }
         }
         bool bFound = pFound != 0;
-        if (bFound) arValue = pFound->value;
+        if (bFound) arValue = pFound->Value;
         return bFound;
     }
 
     uint64_t unk00;
     uint32_t unk08;
-    uint32_t uiCapacity;
+    uint32_t uiSize;
     uint32_t uiFree;
-    uint32_t uiGood;
-    Entry* pSentinel;
-    ScrapHeap* pHeap;
-    Entry* pEntries;
+    uint32_t uiLastFree;
+    Entry* pTerminator;
+    ScrapHeap* pThreadScrapHeap;
+    Entry* pTable;
 };
 
 namespace BSScript {
@@ -649,8 +649,8 @@ namespace BSScript {
 
 struct VDescEntry_
 {
-    BSFixedString kName;
-    uint64_t kType;
+    BSFixedString First;
+    uint64_t Second;
 };
 
 }
@@ -685,21 +685,21 @@ public:
     {
         const VDescEntry_& GetEntry(unsigned int idx) const;
         VDescEntry_* pEntries;
-        uint16_t uiParamCount;
-        uint16_t uiTotalEntries;
+        uint16_t usParamCount;
+        uint16_t usTotalEntries;
     } kDescTable;
 };
 
 inline const VDescEntry_& NativeFunctionStub::VDescTable_::GetEntry(unsigned int idx) const
 {
-    if (idx < uiTotalEntries)
+    if (idx < usTotalEntries)
         return pEntries[idx];
     if (!(BSScript_Internal_VDescTable_QEmpty_local_static_guard & 1))
     {
         BSScript_Internal_VDescTable_QEmpty_local_static_guard |= 1;
-        new (&BSScript_Internal_VDescTable_QEmpty_instance.kName) BSFixedString();
-        BSScript_Internal_VDescTable_QEmpty_instance.kType = 0;
-        *reinterpret_cast<uint32_t*>(&BSScript_Internal_VDescTable_QEmpty_instance.kType) = 0;
+        new (&BSScript_Internal_VDescTable_QEmpty_instance.First) BSFixedString();
+        BSScript_Internal_VDescTable_QEmpty_instance.Second = 0;
+        *reinterpret_cast<uint32_t*>(&BSScript_Internal_VDescTable_QEmpty_instance.Second) = 0;
         atexit(atexit_BSScript_Internal_VDescTable_QEmpty_instance);
     }
     return BSScript_Internal_VDescTable_QEmpty_instance;
@@ -708,10 +708,10 @@ inline const VDescEntry_& NativeFunctionStub::VDescTable_::GetEntry(unsigned int
 // src: PC_PDB_2019 0x142710470
 bool NativeFunctionStub::GetVarNameForStackIndex(unsigned int auiIndex, BSFixedString& arsVariableName) const
 {
-    const bool bValid = auiIndex < kDescTable.uiTotalEntries;
+    const bool bValid = auiIndex < kDescTable.usTotalEntries;
     if (bValid)
     {
-        arsVariableName = kDescTable.GetEntry(auiIndex).kName;
+        arsVariableName = kDescTable.GetEntry(auiIndex).First;
     }
     else
     {
@@ -733,11 +733,11 @@ bool NativeFunctionStub::GetVarNameForStackIndex(unsigned int auiIndex, BSFixedS
 namespace ns_BSScript_StringAsType {
 class BSFixedString {
 public:
-  const char *entry;
+  const char *pData;
   BSFixedString(const BSFixedString &);
   ~BSFixedString();
   const char *QString() const;
-  bool operator==(const BSFixedString &rhs) const { return entry == rhs.entry; }
+  bool operator==(const BSFixedString &rhs) const { return pData == rhs.pData; }
 };
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
@@ -1041,9 +1041,9 @@ extern bool BSScript_Internal_SortAndWriteVarEntries_lambda_70ad86ec(BSStorage& 
 
 struct WriteTypeClosure
 {
-    bool& bSuccess;
-    const BSScript::Internal::WritableStringTable& rStringTable;
-    BSStorage& rStorage;
+    bool& bsuccess;
+    const BSScript::Internal::WritableStringTable& rstringTable;
+    BSStorage& arOutput;
 };
 
 // The visitor receives its captures in the first argument, followed by the name and type.
@@ -1051,32 +1051,32 @@ struct WriteTypeClosure
 BSContainer::ForEachResult BSScriptUtilities_lambda_7a04f86c_operator_call(WriteTypeClosure* apClosure, const BSFixedString& asTypeName,
                                          const BSTSmartPointer<BSScript::ObjectTypeInfo>& apObjTypeInfo)
 {
-    apClosure->bSuccess = apClosure->bSuccess &&
-        apClosure->rStringTable.WriteString(apClosure->rStorage, asTypeName);
+    apClosure->bsuccess = apClosure->bsuccess &&
+        apClosure->rstringTable.WriteString(apClosure->arOutput, asTypeName);
 
     BSTSmartPointer<BSScript::ObjectTypeInfo> pParent = apObjTypeInfo->pParentTypeInfo;
     if (pParent.get()) {
-        apClosure->bSuccess = apClosure->bSuccess &&
-            apClosure->rStringTable.WriteString(apClosure->rStorage, pParent->sName);
+        apClosure->bsuccess = apClosure->bsuccess &&
+            apClosure->rstringTable.WriteString(apClosure->arOutput, pParent->sName);
     } else {
-        apClosure->bSuccess = apClosure->bSuccess &&
-            apClosure->rStringTable.WriteString(apClosure->rStorage, BSFixedString::QEmptyString());
+        apClosure->bsuccess = apClosure->bsuccess &&
+            apClosure->rstringTable.WriteString(apClosure->arOutput, BSFixedString::QEmptyString());
     }
 
     if (apObjTypeInfo->IsLinked()) {
-        apClosure->bSuccess = apClosure->bSuccess &&
-            apClosure->rStorage.Write<unsigned int>(apObjTypeInfo->GetOwnVariableCount()) == BSStorageDefs::kNone;
-        if (apClosure->bSuccess) {
+        apClosure->bsuccess = apClosure->bsuccess &&
+            apClosure->arOutput.Write<unsigned int>(apObjTypeInfo->GetOwnVariableCount()) == BSStorageDefs::kNone;
+        if (apClosure->bsuccess) {
             BSTScrapHashMap<BSFixedString, unsigned int> variableHash;
             apObjTypeInfo->GetVariableHash(variableHash, false);
-            apClosure->bSuccess = BSScript_Internal_SortAndWriteVarEntries_lambda_70ad86ec(apClosure->rStorage, apClosure->rStringTable, variableHash,
+            apClosure->bsuccess = BSScript_Internal_SortAndWriteVarEntries_lambda_70ad86ec(apClosure->arOutput, apClosure->rstringTable, variableHash,
                                                 pParent.get() ? pParent->GetVariableCount() : 0,
                                                 VariableTypeClosure(apObjTypeInfo));
         }
     } else {
-        apClosure->bSuccess = apClosure->bSuccess && apClosure->rStorage.WriteData<unsigned int>(0) == 0;
+        apClosure->bsuccess = apClosure->bsuccess && apClosure->arOutput.WriteData<unsigned int>(0) == 0;
     }
-    return apClosure->bSuccess ? BSContainer::kContinue : BSContainer::kStop;
+    return apClosure->bsuccess ? BSContainer::kContinue : BSContainer::kStop;
 }
 }   // namespace ns_BSScriptUtilities_lambda_7a04f86c_operator_call
 
@@ -1166,7 +1166,7 @@ class StructTypeInfo {
 public:
   virtual ~StructTypeInfo();
   void GetVariableHash(BSTScrapHashMap<BSFixedString, unsigned int> &arOutMemberVariableHash) const;
-  unsigned int iRefCount;                                    // BSIntrusiveRefCounted (IComplexType)
+  unsigned int uiRefCount;                                    // BSIntrusiveRefCounted (IComplexType)
   BSFixedString sName;                                       // 0x10
   void *pContainingObjTypeInfo;                              // 0x18: BSTSmartPointer<ObjectTypeInfo>
   struct : BSTArrayHeapAllocator, BSTArrayBase {} Variables; // 0x20: BSTArray<StructVar> (nested type: layout only)
@@ -1198,29 +1198,29 @@ extern bool BSScript_Internal_SortAndWriteVarEntries_lambda_3074a605(BSStorage &
 
 // captures of lambda_0a851708 (BSScriptUtilities.cpp), in capture order
 struct WriteTypeClosure {
-  bool &bSuccess;
-  const BSScript::Internal::WritableStringTable &rStringTable;
-  BSStorage &rStorage;
+  bool &bsuccess;
+  const BSScript::Internal::WritableStringTable &rstringTable;
+  BSStorage &arOutput;
 };
 
 // <lambda_0a85170852a15ac57c5d1fca0283d6a4>::operator(), written as a plain function over its closure
 // src: PC_PDB_2019 0x142711780
 BSContainer::ForEachResult BSScriptUtilities_lambda_0a851708_operator_call(WriteTypeClosure *apClosure, const BSFixedString &asTypeName,
                                          const BSTSmartPointer<BSScript::StructTypeInfo> &apStructTypeInfo) {
-  apClosure->bSuccess = apClosure->bSuccess && apClosure->rStringTable.WriteString(apClosure->rStorage, asTypeName);
+  apClosure->bsuccess = apClosure->bsuccess && apClosure->rstringTable.WriteString(apClosure->arOutput, asTypeName);
   if (apStructTypeInfo->eLinkedValid == ::BSScript::StructTypeInfo::LINKED_VALID) {
-    apClosure->bSuccess = apClosure->bSuccess &&
-                          apClosure->rStorage.Write<unsigned int>(apStructTypeInfo->Variables.size) == BSStorageDefs::kNone;
-    if (apClosure->bSuccess) {
+    apClosure->bsuccess = apClosure->bsuccess &&
+                          apClosure->arOutput.Write<unsigned int>(apStructTypeInfo->Variables.size) == BSStorageDefs::kNone;
+    if (apClosure->bsuccess) {
       BSTScrapHashMap<BSFixedString, unsigned int> variableHash;
       apStructTypeInfo->GetVariableHash(variableHash);
       VariableTypeClosure getType = {apStructTypeInfo};
-      apClosure->bSuccess = BSScript_Internal_SortAndWriteVarEntries_lambda_3074a605(apClosure->rStorage, apClosure->rStringTable, variableHash, 0, getType);
+      apClosure->bsuccess = BSScript_Internal_SortAndWriteVarEntries_lambda_3074a605(apClosure->arOutput, apClosure->rstringTable, variableHash, 0, getType);
     }
   } else {
-    apClosure->bSuccess = apClosure->bSuccess && apClosure->rStorage.Write<unsigned int>(0) == BSStorageDefs::kNone;
+    apClosure->bsuccess = apClosure->bsuccess && apClosure->arOutput.Write<unsigned int>(0) == BSStorageDefs::kNone;
   }
-  return apClosure->bSuccess ? BSContainer::kContinue : BSContainer::kStop;
+  return apClosure->bsuccess ? BSContainer::kContinue : BSContainer::kStop;
 }
 }   // namespace ns_BSScriptUtilities_lambda_0a851708_operator_call
 
@@ -1262,8 +1262,8 @@ public:
 template <class T> class BSTSmartPointer
 {
 public:
-    T* operator->() const { return pPtr; }
-    T* pPtr;
+    T* operator->() const { return apObjTypeInfo; }
+    T* apObjTypeInfo;
 };
 
 struct TypeHolder
@@ -1273,26 +1273,26 @@ struct TypeHolder
 
 struct Lambda
 {
-    bool& rbSuccess;
-    BSStorage& rStorage;
-    TypeHolder* const& rpHolder;
-    const BSScript::Internal::WritableStringTable& rStringTable;
+    bool& bsuccess;
+    BSStorage& arOutput;
+    TypeHolder* const& aGetType;
+    const BSScript::Internal::WritableStringTable& arStringTable;
     BSContainer::ForEachResult operator()(const BSFixedString& arName) const;
 };
 
 BSContainer::ForEachResult Lambda::operator()(const BSFixedString& arName) const
 {
-    BSScript::TypeInfo kType = rpHolder->spType->GetVariable(arName, true);
-    const BSScript::Internal::WritableStringTable& kTable = rStringTable;
-    BSStorage& kStorage = rStorage;
+    BSScript::TypeInfo kType = aGetType->spType->GetVariable(arName, true);
+    const BSScript::Internal::WritableStringTable& kTable = arStringTable;
+    BSStorage& kStorage = arOutput;
     bool bResult = kTable.WriteString(kStorage, arName);
     {
         BSFixedString kTypeName;
         BSScript::TypeAsString(kType, kTypeName);
         bResult = bResult && kTable.WriteString(kStorage, kTypeName);
     }
-    rbSuccess = bResult;
-    return rbSuccess ? BSContainer::kContinue : BSContainer::kStop;
+    bsuccess = bResult;
+    return bsuccess ? BSContainer::kContinue : BSContainer::kStop;
 }
 }   // namespace ns_BSScriptUtilities_lambda_f85adb58_operator_call
 
@@ -1318,10 +1318,10 @@ struct ScrapArray : BSScrapArrayAllocator, BSTArrayBase
 
 struct SaveTypeInfo
 {
-    volatile long refCount;
+    volatile long uiRefCount;
     uint32_t pad04;
-    BSFixedString name;
-    ScrapArray entries;
+    BSFixedString asParentType;
+    ScrapArray VariableIndicies;
 };
 
 struct SaveTypeInfoBlock
@@ -1330,68 +1330,68 @@ struct SaveTypeInfoBlock
     SaveTypeInfo info;
 };
 
-struct ScatterEntry
+struct BSTScatterTableEntry
 {
-    BSFixedString key;
-    SaveTypeInfo* value;
-    ScatterEntry* next;
+    BSFixedString Key;
+    SaveTypeInfo* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 typedef void (*KillFunctor)(const BSFixedString&, SaveTypeInfo* const&);
 
-struct ScatterTable
+struct BSTScatterTableBase
 {
     uint32_t pad00;
-    uint32_t size;
-    uint32_t freeCount;
-    uint32_t lastFree;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint64_t pad10;
-    ScrapHeap* heap;
-    ScatterEntry* table;
+    ScrapHeap* pThreadScrapHeap;
+    BSTScatterTableEntry* pTable;
 
     void BSTScatterTableBase_KillTable_ReadableTypeTable(KillFunctor functor, bool freeMemory);
 };
 
-void ScatterTable::BSTScatterTableBase_KillTable_ReadableTypeTable(KillFunctor aFunctor, bool abFreeMemory)
+void BSTScatterTableBase::BSTScatterTableBase_KillTable_ReadableTypeTable(KillFunctor aFunctor, bool abFreeMemory)
 {
-    ScatterEntry* entry = table;
+    BSTScatterTableEntry* entry = pTable;
     if (entry)
     {
-        uint32_t remaining = size;
+        uint32_t remaining = uiSize;
         if (remaining)
         {
             do
             {
                 --remaining;
-                if (entry->next)
+                if (entry->pNext)
                 {
-                    aFunctor(entry->key, entry->value);
-                    SaveTypeInfo* value = entry->value;
-                    entry->next = 0;
-                    if (value && _InterlockedDecrement(&value->refCount) == 0)
+                    aFunctor(entry->Key, entry->Value);
+                    SaveTypeInfo* value = entry->Value;
+                    entry->pNext = 0;
+                    if (value && _InterlockedDecrement(&value->uiRefCount) == 0)
                     {
                         value->~SaveTypeInfo();
                         SaveTypeInfoBlock* block = (SaveTypeInfoBlock*)((char*)value - 8);
                         block->heap->Deallocate(block);
                     }
-                    entry->key.~BSFixedString();
+                    entry->Key.~BSFixedString();
                 }
                 ++entry;
             } while (remaining != 0);
         }
         if (abFreeMemory)
         {
-            heap->Deallocate(table);
-            size = 0;
-            table = 0;
+            pThreadScrapHeap->Deallocate(pTable);
+            uiSize = 0;
+            pTable = 0;
         }
     }
     else
     {
-        size = 0;
+        uiSize = 0;
     }
-    freeCount = size;
-    lastFree = size;
+    uiFree = uiSize;
+    uiLastFree = uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_ReadableTypeTable
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -2184,7 +2184,7 @@ class BSTScrapHashMap : public BSTHashMapPad, public BSTScatterTableBase<K, V> {
 namespace BSScript {
 class TypeInfo {
 public:
-    unsigned __int64 uiData;
+    unsigned __int64 uData;
 };
 bool TypeAsString(const TypeInfo& akTypeInfo, BSFixedString& arsTypeAsString);
 
@@ -2204,7 +2204,7 @@ public:
         return pStringMap->GetAt(aString, uiIndex) && WriteSizedInt(uiIndex, arOutput);
     }
 
-    void* pStrings;                                    // 0x00
+    void* spStringTable;                                    // 0x00
     BSTHashMap<BSFixedString, unsigned int>* pStringMap;   // 0x08
 
 private:
@@ -2216,8 +2216,8 @@ private:
 template <class T>
 class BSTSmartPointer {
 public:
-    T* operator->() const { return pPtr; }
-    T* pPtr;
+    T* operator->() const { return apStructTypeInfo; }
+    T* apStructTypeInfo;
 };
 
 struct OrderNamesClosure {
@@ -2494,7 +2494,7 @@ class BSTScrapHashMap : public BSTHashMapPad, public BSTScatterTableBase<K, V> {
 namespace BSScript {
 class TypeInfo {
 public:
-    unsigned __int64 uiData;
+    unsigned __int64 uData;
 };
 bool TypeAsString(const TypeInfo& akTypeInfo, BSFixedString& arsTypeAsString);
 
@@ -2514,7 +2514,7 @@ public:
         return pStringMap->GetAt(aString, uiIndex) && WriteSizedInt(uiIndex, arOutput);
     }
 
-    void* pStrings;                                    // 0x00
+    void* spStringTable;                                    // 0x00
     BSTHashMap<BSFixedString, unsigned int>* pStringMap;   // 0x08
 
 private:
@@ -2610,9 +2610,9 @@ public:
     ~BSFixedString();
     BSFixedString& operator=(const char* text);
 
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
-    const void* data;
+    const void* pData;
 };
 
 
@@ -2636,14 +2636,14 @@ class Owner;
 
 struct OwnerLink
 {
-    Owner* owner;
+    Owner* sstructTypeName;
 };
 
 struct ErrorValue
 {
     uint8_t unknown000[0x8];
-    OwnerLink* link;
-    BSFixedString text;
+    OwnerLink* Functor;
+    BSFixedString sCachedValue;
 };
 
 class Destination;
@@ -2654,14 +2654,14 @@ void BSFixedString_operator_assign(Destination* destination, const BSFixedString
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_03f6be17_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
-    if (value->text == EmptyString())
+    if (value->sCachedValue == EmptyString())
     {
         char buffer[0x400];
-        Owner* owner = value->link->owner;
+        Owner* owner = value->Functor->sstructTypeName;
         FormatTextBuffer(buffer, sizeof(buffer), "Unable to get type %s referenced by the save game. Structs of this type will not be loaded.", BSFixedString_QString(owner));
-        value->text = buffer;
+        value->sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_03f6be17_GetErrorMsg
 
@@ -2681,9 +2681,9 @@ public:
     ~BSFixedString();
     BSFixedString& operator=(const char* text);
 
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
-    const void* data;
+    const void* pData;
 };
 
 
@@ -2707,14 +2707,14 @@ class Owner;
 
 struct OwnerLink
 {
-    Owner* owner;
+    Owner* sobjTypeName;
 };
 
 struct ErrorValue
 {
     uint8_t unknown000[0x8];
-    OwnerLink* link;
-    BSFixedString text;
+    OwnerLink* Functor;
+    BSFixedString sCachedValue;
 };
 
 class Destination;
@@ -2725,13 +2725,13 @@ void BSFixedString_operator_assign(Destination* destination, const BSFixedString
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_b9d7b298_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
-    if (value->text == EmptyString())
+    if (value->sCachedValue == EmptyString())
     {
         char buffer[0x400];
-        Owner* owner = value->link->owner;
+        Owner* owner = value->Functor->sobjTypeName;
         FormatTextBuffer(buffer, sizeof(buffer), "Unable to get type %s referenced by the save game. Objects of this type will not be loaded.", BSFixedString_QString(owner));
-        value->text = buffer;
+        value->sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b9d7b298_GetErrorMsg

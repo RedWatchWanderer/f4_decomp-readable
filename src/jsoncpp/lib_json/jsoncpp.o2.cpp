@@ -24,15 +24,15 @@ namespace Json
     };
 }
 
-struct std_pair_Json_Value_CZString_Json_Value_ctor
+struct std_pair_Json_Value_CZString_Json_Value
 {
     Json::Value::CZString first;
     Json::Value second;
 
-    std_pair_Json_Value_CZString_Json_Value_ctor(const Json::Value::CZString& val1, Json::Value&& val2, void** formal);
+    std_pair_Json_Value_CZString_Json_Value(const Json::Value::CZString& val1, Json::Value&& val2, void** formal);
 };
 
-std_pair_Json_Value_CZString_Json_Value_ctor::std_pair_Json_Value_CZString_Json_Value_ctor(const Json::Value::CZString& _Val1, Json::Value&& _Val2, void** formal)
+std_pair_Json_Value_CZString_Json_Value::std_pair_Json_Value_CZString_Json_Value(const Json::Value::CZString& _Val1, Json::Value&& _Val2, void** formal)
     : first(_Val1), second(_Val2)
 {
 }
@@ -41,8 +41,8 @@ std_pair_Json_Value_CZString_Json_Value_ctor::std_pair_Json_Value_CZString_Json_
 // @f4 0x1414825f0  VC/iomanip:277
 struct Fn
 {
-    void (*m_pfn)(void* a1, void* a2);  // 0x00
-    void* m_pArg;                        // 0x08
+    void (*_Pfun)(void* a1, void* a2);  // 0x00
+    void* _Manarg;                        // 0x08
 };
 
 void* std_operator_cast_char_std_char_traits_char_int64(void* self, Fn* fn)
@@ -52,7 +52,7 @@ void* std_operator_cast_char_std_char_traits_char_int64(void* self, Fn* fn)
         p = self;
     else
         p = (char*)self + *(int*)(*(char**)self + 4);
-    fn->m_pfn(p, fn->m_pArg);
+    fn->_Pfun(p, fn->_Manarg);
     return self;
 }
 
@@ -66,15 +66,15 @@ struct PathHolder {
 bool std_Equal(PathNode* node, PathHolder* holder, PathNode* other);
 
 struct PathKey {
-    PathHolder* holder;
-    uint64_t id;
+    PathHolder* _Myhead;
+    uint64_t _Mysize;
 };
 
 // Whether two keys refer to the same node and id.
 bool std_operator_eq_Tmap_traits(const PathKey* key, const PathKey* other) {
-    if (key->id == other->id) {
-        PathHolder* otherHolder = other->holder;
-        PathHolder* holder = key->holder;
+    if (key->_Mysize == other->_Mysize) {
+        PathHolder* otherHolder = other->_Myhead;
+        PathHolder* holder = key->_Myhead;
         if (std_Equal(holder->node, holder, otherHolder->node)) {
             return true;
         }

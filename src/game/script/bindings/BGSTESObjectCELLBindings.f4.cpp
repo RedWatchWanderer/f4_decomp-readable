@@ -28,11 +28,11 @@ struct ObjectTypeInfo {
     long uiRefCount;
 };
 
-struct TypePtr {
-    ObjectTypeInfo* ptr;
-    TypePtr() : ptr(0) {}
-    ~TypePtr() {
-        ObjectTypeInfo* p = ptr;
+struct BSTSmartPointer_BSScript_ObjectTypeInfo {
+    ObjectTypeInfo* pPtr;
+    BSTSmartPointer_BSScript_ObjectTypeInfo() : pPtr(0) {}
+    ~BSTSmartPointer_BSScript_ObjectTypeInfo() {
+        ObjectTypeInfo* p = pPtr;
         if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
@@ -41,7 +41,7 @@ struct TypePtr {
 
 struct Variable {
     VarType type;
-    uint64_t value;
+    uint64_t uiValue;
 };
 
 struct IObjectHandlePolicy {
@@ -74,7 +74,7 @@ struct IVirtualMachine {
 extern "C" {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
+VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, BSTSmartPointer_BSScript_ObjectTypeInfo* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
 void BSScript_Internal_BindCObject_TESNPC_BGSTESObjectCELLBindings(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
@@ -115,8 +115,8 @@ static inline void ResetVar(Variable* v, const VarType& t) {
     Variable old;
     old.type = v->type;
     v->type = t;
-    old.value = v->value;
-    v->value = 0;
+    old.uiValue = v->uiValue;
+    v->uiValue = 0;
     BSScript_Variable_Cleanup(&old);
 }
 
@@ -124,15 +124,15 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 // src: reasoned name
 Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
-    out->value = 0;
+    out->uiValue = 0;
     if (obj) {
         VarType vt;
         {
-            TypePtr tp;
+            BSTSmartPointer_BSScript_ObjectTypeInfo tp;
             VarType tmp;
             VarType def;
             VarType* p;
-            if (arVM->ResolveType(0x2d, &tp.ptr)) {
+            if (arVM->ResolveType(0x2d, &tp.pPtr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -164,15 +164,15 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 namespace ns_BSScript_Internal_CreateVarFromValue_TESFaction_BGSTESObjectCELLBindings {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
-struct TypePtr {
-    ObjectTypeInfo* ptr;
-    TypePtr() : ptr(0) {}
-    ~TypePtr() {
-        ObjectTypeInfo* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+struct BSTSmartPointer_BSScript_ObjectTypeInfo {
+    ObjectTypeInfo* pPtr;
+    BSTSmartPointer_BSScript_ObjectTypeInfo() : pPtr(0) {}
+    ~BSTSmartPointer_BSScript_ObjectTypeInfo() {
+        ObjectTypeInfo* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
     }
@@ -180,7 +180,7 @@ struct TypePtr {
 
 struct Variable {
     VarType type;
-    uint64_t value;
+    uint64_t uiValue;
 };
 
 struct IObjectHandlePolicy {
@@ -213,7 +213,7 @@ struct IVirtualMachine {
 extern "C" {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
+VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, BSTSmartPointer_BSScript_ObjectTypeInfo* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
 void BSScript_Internal_BindCObject_TESFaction_BGSTESObjectCELLBindings(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
@@ -254,8 +254,8 @@ static inline void ResetVar(Variable* v, const VarType& t) {
     Variable old;
     old.type = v->type;
     v->type = t;
-    old.value = v->value;
-    v->value = 0;
+    old.uiValue = v->uiValue;
+    v->uiValue = 0;
     BSScript_Variable_Cleanup(&old);
 }
 
@@ -263,15 +263,15 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 // src: reasoned name
 Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
-    out->value = 0;
+    out->uiValue = 0;
     if (obj) {
         VarType vt;
         {
-            TypePtr tp;
+            BSTSmartPointer_BSScript_ObjectTypeInfo tp;
             VarType tmp;
             VarType def;
             VarType* p;
-            if (arVM->ResolveType(0xe, &tp.ptr)) {
+            if (arVM->ResolveType(0xe, &tp.pPtr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -336,8 +336,8 @@ public:
 
 template <class T1, class T2>
 struct BSTTuple {
-    T1 first;
-    T2 second;
+    T1 First;
+    T2 Second;
 };
 
 struct BSAutoMemContext {
@@ -549,7 +549,7 @@ public:
     {
         BSAutoMemContext kMemCtx(0x12);
         kRetType = GetRawType<RetT>::Get(apVM);
-        kDescTable.pEntries[0].second = GetRawType<Arg0>::Get(apVM);
+        kDescTable.pEntries[0].Second = GetRawType<Arg0>::Get(apVM);
     }
 
     virtual ~NativeFunction1();
@@ -643,10 +643,10 @@ struct IVirtualMachine
 };
 
 // One parameter of a native function: its name and its type.
-struct ScriptParameter_1413f91a0
+struct BSTTuple_BSFixedString_BSScript_TypeInfo
 {
-	void* m_name;
-	ScriptTypeInfo_1413f91a0 m_type;
+	void* First;
+	ScriptTypeInfo_1413f91a0 Second;
 };
 
 // The common part of a native script function.
@@ -658,7 +658,7 @@ struct ScriptNativeFunctionBase_1413f91a0
 	void* m_objectName;
 	void* m_stateName;
 	ScriptTypeInfo_1413f91a0 m_returnType;
-	ScriptParameter_1413f91a0* m_parameters;
+	BSTTuple_BSFixedString_BSScript_TypeInfo* m_parameters;
 	void* m_parameterCount;
 	bool m_isStatic;
 	void* m_docString;
@@ -680,21 +680,21 @@ static ScriptTypeInfo_1413f91a0 ObjectParameterType(IVirtualMachine* a_vm, unsig
 }
 
 // A native function of one parameter of TESObjectCELL returning nothing (TESNPC*).
-struct ScriptNativeFunction1_1413f91a0 : ScriptNativeFunctionBase_1413f91a0
+struct BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_ptr : ScriptNativeFunctionBase_1413f91a0
 {
-	void* m_callback;
+	void* pStub;
 
-	ScriptNativeFunction1_1413f91a0* BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_ctor(const char* a_name, const char* a_objectName, void* a_callback, IVirtualMachine** a_vm);
+	BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_ptr* BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_ctor(const char* a_name, const char* a_objectName, void* a_callback, IVirtualMachine** a_vm);
 };
 
-ScriptNativeFunction1_1413f91a0* ScriptNativeFunction1_1413f91a0::BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_ctor(const char* asName, const char* asObjName, void* apStub, IVirtualMachine** apVM)
+BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_ptr* BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_ptr::BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_ctor(const char* asName, const char* asObjName, void* apStub, IVirtualMachine** apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(asName, asObjName, false, 1);
-	m_callback = apStub;
+	pStub = apStub;
 	m_vtable = &BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_vftable;
 	ScriptStateScope_1413f91a0 stateScope;
 	m_returnType = RawParameterType(0, false);
-	m_parameters[0].m_type = ObjectParameterType(*apVM, 0x2d);
+	m_parameters[0].Second = ObjectParameterType(*apVM, 0x2d);
 	stateScope.Restore();
 	return this;
 }
@@ -728,19 +728,19 @@ struct TypeInfo_1413f9970
 };
 
 // A script variable: a type word and a value word. Releases its contents when it goes out of scope.
-struct Variable_1413f9970
+struct BSScript_Variable
 {
-	~Variable_1413f9970() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+	~BSScript_Variable() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
 
 	// Takes over the other variable's contents by exchanging them with its own.
-	Variable_1413f9970& operator=(Variable_1413f9970&& arOther)
+	BSScript_Variable& operator=(BSScript_Variable&& arOther)
 	{
-		std::swap(arOther.kType, kType);
+		std::swap(arOther.VarType, VarType);
 		std::swap(arOther.uiValue, uiValue);
 		return *this;
 	}
 
-	TypeInfo_1413f9970 kType;  // 00
+	TypeInfo_1413f9970 VarType;  // 00
 	uint64_t uiValue;          // 08
 };
 
@@ -752,15 +752,15 @@ void* BSScript_Internal_CreateVarFromValue_TESFaction_BGSTESObjectCELLBindings(v
 
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectCELL_TESFaction(Variable_1413f9970& arSelf,
+bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectCELL_TESFaction(BSScript_Variable& arSelf,
 	Return_1413f9970* (*apStub)(IVirtualMachine_1413f9970*, unsigned int, Self_1413f9970*), VirtualMachine_1413f9970* apVM,
-	unsigned int auiStackID, Variable_1413f9970& arRetValue)
+	unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_1413f9970* self = reinterpret_cast<Self_1413f9970*>(BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
 	if (self) {
 		bSuccess = true;
-		Variable_1413f9970 kResult;
+		BSScript_Variable kResult;
 		BSScript_Internal_CreateVarFromValue_TESFaction_BGSTESObjectCELLBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_1413f9970*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
@@ -796,19 +796,19 @@ struct TypeInfo_1413f9a10
 };
 
 // A script variable: a type word and a value word. Releases its contents when it goes out of scope.
-struct Variable_1413f9a10
+struct BSScript_Variable
 {
-	~Variable_1413f9a10() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+	~BSScript_Variable() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
 
 	// Takes over the other variable's contents by exchanging them with its own.
-	Variable_1413f9a10& operator=(Variable_1413f9a10&& arOther)
+	BSScript_Variable& operator=(BSScript_Variable&& arOther)
 	{
-		std::swap(arOther.kType, kType);
+		std::swap(arOther.VarType, VarType);
 		std::swap(arOther.uiValue, uiValue);
 		return *this;
 	}
 
-	TypeInfo_1413f9a10 kType;  // 00
+	TypeInfo_1413f9a10 VarType;  // 00
 	uint64_t uiValue;          // 08
 };
 
@@ -820,15 +820,15 @@ void* BSScript_Internal_CreateVarFromValue_TESNPC_BGSTESObjectCELLBindings(void*
 
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectCELL_TESNPC(Variable_1413f9a10& arSelf,
+bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectCELL_TESNPC(BSScript_Variable& arSelf,
 	Return_1413f9a10* (*apStub)(IVirtualMachine_1413f9a10*, unsigned int, Self_1413f9a10*), VirtualMachine_1413f9a10* apVM,
-	unsigned int auiStackID, Variable_1413f9a10& arRetValue)
+	unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_1413f9a10* self = reinterpret_cast<Self_1413f9a10*>(BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
 	if (self) {
 		bSuccess = true;
-		Variable_1413f9a10 kResult;
+		BSScript_Variable kResult;
 		BSScript_Internal_CreateVarFromValue_TESNPC_BGSTESObjectCELLBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_1413f9a10*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}

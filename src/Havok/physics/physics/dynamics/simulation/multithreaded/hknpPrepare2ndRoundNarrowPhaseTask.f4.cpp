@@ -245,7 +245,7 @@ public:
     hkUint8 m_data0[0x58];
     hkArray<hknpIslandId> m_islandsMarkedForActivation;
     hkUint8 m_data1[0xb0 - 0x68];
-    int m_numActivatedCaches;
+    int m_activatedBodyPairsWithoutCache_m_size;
 };
 
 
@@ -253,9 +253,9 @@ class hknpConstraintManager
 {
 public:
     hknpWorld* m_world;
-    hknpConstraint* m_constraints;
+    hknpConstraint* m_constraintBuffer;
     hkUint8 m_data0[0x20 - 0x10];
-    int m_numConstraints;
+    int m_numAllocatedConstraints;
 };
 
 class hknpThreadSafetyReadScope
@@ -272,7 +272,7 @@ public:
     __forceinline int getNumConstraints()
     {
         hknpThreadSafetyReadScope scope(m_threadSafetyCheck);
-        return m_constraintManager.m_numConstraints;
+        return m_constraintManager.m_numAllocatedConstraints;
     }
 
     hkUint8 m_data0[0x120];
@@ -317,20 +317,20 @@ class hknpNarrowPhaseTask : public hkTask
 public:
     struct NewPairSubTask
     {
-        __forceinline NewPairSubTask() : m_p20(0), m_b30(false), m_i50(0), m_i54(0), m_p70(0) {}
+        __forceinline NewPairSubTask() : m_jacobianRange_m_next(0), m_jacobianRange_m_solverId(false), m_jacobianRange_m_solveStateInfo_totalBytes(0), m_jacobianRange_m_solveStateInfo_maxNumPoints(0), m_commandRange_m_next(0) {}
 
         hknpCollisionCacheRange m_cacheRange;
         hkBlockStreamBase::Range m_r10;
-        void* m_p20;
+        void* m_jacobianRange_m_next;
         hkUint64 m_u28;
-        hkBool m_b30;
+        hkBool m_jacobianRange_m_solverId;
         hkUint8 m_pad31[0xf];
-        hkBlockStreamBase::Range m_r40;
-        int m_i50;
-        int m_i54;
+        hkBlockStreamBase::Range m_jacobianRange_m_tempsRange;
+        int m_jacobianRange_m_solveStateInfo_totalBytes;
+        int m_jacobianRange_m_solveStateInfo_maxNumPoints;
         hkUint64 m_u58;
         hkBlockStreamBase::Range m_r60;
-        void* m_p70;
+        void* m_commandRange_m_next;
         hkUint64 m_u78;
     };
 
@@ -348,8 +348,8 @@ public:
         void sortReactivated(hknpWorld* world, const hknpConstraint* constraints, const hkArray<hknpIslandId>& islands);
 
         hkUint8 m_data0[0x10];
-        __forceinline int getLastReactivated() const { return m_firstReactivated + m_numReactivated - 1; }
-        int m_firstReactivated;
+        __forceinline int getLastReactivated() const { return m_numActive + m_numReactivated - 1; }
+        int m_numActive;
         int m_numReactivated;
     };
 
@@ -436,7 +436,7 @@ void hknpPrepare2ndRoundNarrowPhaseTask::process()
     hknpCollisionCacheManager* cdCacheMgr = world->m_collisionCacheManager;
     hkArray<hknpCollisionCacheRange> cacheRanges;
     cacheRanges.reserve(m_newBodyPairsStream.getTotalNumElems() + cdCacheMgr->m_newCacheStream.getTotalNumElems()
-        + deactivationMgr->m_numActivatedCaches + cdCacheMgr->m_forcedNewBodyPairs.getSize());
+        + deactivationMgr->m_activatedBodyPairsWithoutCache_m_size + cdCacheMgr->m_forcedNewBodyPairs.getSize());
 
     if (world->m_deactivationEnabled)
     {
@@ -457,9 +457,9 @@ void hknpPrepare2ndRoundNarrowPhaseTask::process()
         {
             HK_TIMER_CMD("TtPrepareConstraints");
             world->m_deactivationManager->sortIslandsMarkedForActivation();
-            const hknpConstraint* constraints = world->m_constraintManager.m_constraints;
+            const hknpConstraint* constraints = world->m_constraintManager.m_constraintBuffer;
             m_constraintStates->sortReactivated(world, constraints, world->m_deactivationManager->m_islandsMarkedForActivation);
-            m_reactivatedConstraintGroups->init(world, *m_constraintStates, m_constraintStates->m_firstReactivated,
+            m_reactivatedConstraintGroups->init(world, *m_constraintStates, m_constraintStates->m_numActive,
                 m_constraintStates->getLastReactivated(), constraints);
             HK_TIMER_CMD("Et");
         }

@@ -24,9 +24,9 @@ extern float fCombatDismemberedLimbVelocity_uValue_str;
 class NiAVObject {
 public:
     char pad00[0xa0];
-    NiPoint3 m_kWorldTranslate;
+    NiPoint3 m_kWorld_m_Translate;
     char padac[4];
-    NiPoint3 m_kWorldBoundCenter;
+    NiPoint3 m_kWorldBound_m_kCenter;
 };
 
 namespace BGSBodyPartDefs {
@@ -91,9 +91,9 @@ void BGSDismembermentManager::AddDismembermentVelocityToLimb(Actor const& arActo
 
     BGSBodyPartDefs::LIMB_ENUM limb = BGSBodyPartDefs::LIMB_NONE;
     NiAVObject* ptorso3d = ActorUtils::GetBodyPart3D(arActor, limb, false, false);
-    const NiPoint3& ractorCenter = ptorso3d ? ptorso3d->m_kWorldTranslate : pactor3d->m_kWorldBoundCenter;
+    const NiPoint3& ractorCenter = ptorso3d ? ptorso3d->m_kWorld_m_Translate : pactor3d->m_kWorldBound_m_kCenter;
 
-    NiPoint3 diff = arLimb3d.m_kWorldTranslate - ractorCenter;
+    NiPoint3 diff = arLimb3d.m_kWorld_m_Translate - ractorCenter;
     float len = sqrtf(diff.y * diff.y + diff.x * diff.x + diff.z * diff.z);
     if (len > 1e-6f) {
         float inv = 1.0f / len;
@@ -273,21 +273,21 @@ struct StringHolder
     void* str;
 };
 
-struct CutData
+struct DISMEMBERMENT_CREATION_DATA
 {
     uint8_t pad0[0x80];
-    float f80;
+    float fCutOffset;
     uint8_t pad84[0x10];
-    uint32_t i94;
+    uint32_t uiSeg;
 };
 
 struct ResultData
 {
-    CutData* data;
-    StringHolder* nameHolder;
-    float* best;
-    float* threshold;
-    uint8_t* changed;
+    DISMEMBERMENT_CREATION_DATA* arInput;
+    StringHolder* apBone;
+    float* aOffset;
+    float* flastdiff;
+    uint8_t* returnValue;
 };
 
 
@@ -299,21 +299,21 @@ int BSDismember_lambda_49bfad98_operator_call(ResultData* apArg1, SourceObj** ar
     VTable59* vtbl = source->vtbl;
     void* psegdata = ((void* (*)(void*))vtbl->fn1d8)(source);
 
-    StringHolder* nameHolder = apArg1->nameHolder;
+    StringHolder* nameHolder = apArg1->apBone;
     void* name = nameHolder->str;
-    CutData* data = apArg1->data;
+    DISMEMBERMENT_CREATION_DATA* data = apArg1->arInput;
 
-    float fclosestValidOffset = BSGeometrySegmentData_FindClosestValidCutOffset(psegdata, data->i94, (uint8_t*)name + 0x10, (&data->f80)[0]);
+    float fclosestValidOffset = BSGeometrySegmentData_FindClosestValidCutOffset(psegdata, data->uiSeg, (uint8_t*)name + 0x10, (&data->fCutOffset)[0]);
 
     if (fclosestValidOffset != FLT_MAX)
     {
-        float* best = apArg1->best;
-        float* threshold = apArg1->threshold;
+        float* best = apArg1->aOffset;
+        float* threshold = apArg1->flastdiff;
         float diff = fclosestValidOffset - *best;
         diff = diff < 0.0f ? -diff : diff;
         if (diff < *threshold)
         {
-            uint8_t* changed = apArg1->changed;
+            uint8_t* changed = apArg1->returnValue;
             *best = fclosestValidOffset;
             *changed = 1;
         }
@@ -357,39 +357,39 @@ public:
 struct NiNode
 {
     uint8_t pad[0x10];
-    BSFixedString name;
+    BSFixedString m_kName;
 };
 
 struct Functor
 {
-    DISMEMBERMENT_CREATION_DATA* pCut;            // 0x00
-    NiNode** ppNameOwner;              // 0x08
-    float* pfBest;                      // 0x10
-    float* pfTolerance;                 // 0x18
-    bool* pbFound;                      // 0x20
+    DISMEMBERMENT_CREATION_DATA* arInput;            // 0x00
+    NiNode** apBone;              // 0x08
+    float* aOffset;                      // 0x10
+    float* flastdiff;                 // 0x18
+    bool* returnValue;                      // 0x20
 };
 
-struct Array
+struct BSTArray_NiPointer_BSSubIndexTriShape
 {
-    BSSubIndexTriShape** data;
+    BSSubIndexTriShape** pBuffer;
     uint64_t capacity;
-    unsigned int size;
+    unsigned int iSize;
 };
 
 
-int BSTArray_ForEach_lambda_49bfad98(Array* self, const Functor* functor)
+int BSTArray_ForEach_lambda_49bfad98(BSTArray_NiPointer_BSSubIndexTriShape* self, const Functor* functor)
 {
-    BSSubIndexTriShape** it = self->size == 0 ? 0 : self->data;
-    BSSubIndexTriShape** end = self->size == 0 ? 0 : self->data + self->size;
+    BSSubIndexTriShape** it = self->iSize == 0 ? 0 : self->pBuffer;
+    BSSubIndexTriShape** end = self->iSize == 0 ? 0 : self->pBuffer + self->iSize;
     for (; it != end; ++it) {
         BSGeometrySegmentData* seg = (*it)->GetSegmentData();
-        NiNode* o = *functor->ppNameOwner;
-        float f = BSGeometrySegmentData_FindClosestValidCutOffset(seg, functor->pCut->uiSeg, &o->name, functor->pCut->fCutOffset);
+        NiNode* o = *functor->apBone;
+        float f = BSGeometrySegmentData_FindClosestValidCutOffset(seg, functor->arInput->uiSeg, &o->m_kName, functor->arInput->fCutOffset);
         if (f != 3.402823466e+38F) {
-            float d = f - *functor->pfBest;
-            if (!((d < 0.0f ? -d : d) >= *functor->pfTolerance)) {
-                *functor->pfBest = f;
-                *functor->pbFound = true;
+            float d = f - *functor->aOffset;
+            if (!((d < 0.0f ? -d : d) >= *functor->flastdiff)) {
+                *functor->aOffset = f;
+                *functor->returnValue = true;
             }
         }
     }

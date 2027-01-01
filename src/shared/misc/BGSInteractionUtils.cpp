@@ -92,16 +92,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int BGSInteractionUtils_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -126,8 +126,8 @@ public:
 };
 
 struct Callback {
-    bool*              result;   // 00
-    Checker* checker;  // 08
+    bool*              bres;   // 00
+    Checker* __this;  // 08
 
     uint32_t BGSInteractionUtils_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
@@ -135,7 +135,7 @@ struct Callback {
 uint32_t Callback::BGSInteractionUtils_lambda_8070c6ed_operator_call(void* a_key, Item* apSetting)
 {
     if (apSetting) {
-        *result &= checker->ReadSetting(apSetting);
+        *bres &= __this->ReadSetting(apSetting);
     }
     return BSContainer::Continue;
 }
@@ -167,20 +167,20 @@ struct AnimationClipData { const ClipGeneratorData* pClipData; const BoundAnimat
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 struct InteractionCombatData {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint8_t unk20;
+    uint64_t ClipData_pClipData;
+    uint64_t ClipData_pAnimData;
+    uint64_t Identifier;
+    uint64_t EventName;
+    uint8_t bMotionDriven;
 };
 
 extern "C" InteractionCombatData* InteractionUtils_InteractionCombatData_ctor(InteractionCombatData* self, const AnimationClipData* arClipData, const SubgraphIdentifier* arIdentifier, const void* arEventName, bool abMotionDriven)
 {
-    self->unk00 = reinterpret_cast<uint64_t>(arClipData->pClipData);
-    self->unk08 = reinterpret_cast<uint64_t>(arClipData->pAnimData);
-    self->unk10 = arIdentifier->ulIdentifier;
-    BSFixedString_ctor_2(&self->unk18, arEventName);
-    self->unk20 = abMotionDriven;
+    self->ClipData_pClipData = reinterpret_cast<uint64_t>(arClipData->pClipData);
+    self->ClipData_pAnimData = reinterpret_cast<uint64_t>(arClipData->pAnimData);
+    self->Identifier = arIdentifier->ulIdentifier;
+    BSFixedString_ctor_2(&self->EventName, arEventName);
+    self->bMotionDriven = abMotionDriven;
     return self;
 }
 }   // namespace ns_InteractionUtils_InteractionCombatData_ctor
@@ -200,31 +200,31 @@ void IAnimationEventDataForEachFunctor_dtor(void*) throw();
 class BSFixedString {
 public:
     ~BSFixedString() throw();
-    const char* data;
+    const char* pData;
 };
 
 class BSScrapArrayAllocator {
 public:
-    ScrapHeap* allocator;
-    void* data;
-    uint32_t capacity;
+    ScrapHeap* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 template <typename T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
 public:
     BSScrapArray(uint32_t initialCapacity) {
-        allocator = 0;
-        data = 0;
-        capacity = 0;
+        pScrapHeap = 0;
+        pBuffer = 0;
+        uiAllocSize = 0;
         BSTArrayBase_ctor(this);
         BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
         BSTArrayBase_InitialReserve(static_cast<BSTArrayBase*>(this), &functor, initialCapacity, sizeof(T));
     }
 
     ~BSScrapArray() throw() {
-        if (data) {
-            T* p = static_cast<T*>(data);
+        if (pBuffer) {
+            T* p = static_cast<T*>(pBuffer);
             if (size) {
                 uint64_t count = size;
                 do {
@@ -240,17 +240,17 @@ public:
     }
 
     void Reserve(uint32_t newCapacity) {
-        if (newCapacity > capacity) {
+        if (newCapacity > uiAllocSize) {
             BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-            BSTArrayBase_SetAllocSize(static_cast<BSTArrayBase*>(this), &functor, capacity, newCapacity, sizeof(T));
+            BSTArrayBase_SetAllocSize(static_cast<BSTArrayBase*>(this), &functor, uiAllocSize, newCapacity, sizeof(T));
         }
     }
 };
 
-struct Entry {
-    BSFixedString str1;
-    BSFixedString str2;
-    void* ptr;
+struct BGSBehaviorRootData {
+    BSFixedString IdleManagerRootToUse;
+    BSFixedString BehaviorRootFilename;
+    void* Identifier;
     uint64_t unk18;
 };
 
@@ -260,9 +260,9 @@ struct OutEntry {
 
 struct InteractionCombatDataCollectFunctor {
     virtual void Run() {}
-    void* ptr;
-    void* out;
-    bool found;
+    void* Identifier;
+    void* rCombatData;
+    bool bSuccess;
 };
 
 
@@ -270,19 +270,19 @@ bool InteractionUtils_CollectCombatData_IKeywordFormBase(TESRace* arRace, uint32
 {
     bool result = false;
     BSScrapArray<void*> subGraphIDA(0x10);
-    BSScrapArray<Entry> rootDataA(0x10);
+    BSScrapArray<BGSBehaviorRootData> rootDataA(0x10);
 
     CollectQualifyingSubgraphsForRaceHelper(arRace->iFormID, BGSAnimationSubGraphDataSingleton::SGR_WEAPON, 0, apActor, arWeaponA, &subGraphIDA);
     if (CreateIdleRootArray(arRace, aeSex, &subGraphIDA, &rootDataA)) {
         arCombatData->Reserve(arCombatData->size + 0x20);
         for (uint32_t i = 0; i < rootDataA.size; ++i) {
-            Entry& entry = static_cast<Entry*>(rootDataA.data)[i];
+            BGSBehaviorRootData& entry = static_cast<BGSBehaviorRootData*>(rootDataA.pBuffer)[i];
             InteractionCombatDataCollectFunctor collectFunctor;
-            collectFunctor.ptr = entry.ptr;
-            collectFunctor.out = arCombatData;
-            collectFunctor.found = false;
-            AnimationEventLookupSingleton_ForEachImportantEventData(&entry.str2, &collectFunctor);
-            result = collectFunctor.found || result;
+            collectFunctor.Identifier = entry.Identifier;
+            collectFunctor.rCombatData = arCombatData;
+            collectFunctor.bSuccess = false;
+            AnimationEventLookupSingleton_ForEachImportantEventData(&entry.BehaviorRootFilename, &collectFunctor);
+            result = collectFunctor.bSuccess || result;
             IAnimationEventDataForEachFunctor_dtor(&collectFunctor);
         }
     }
@@ -314,22 +314,22 @@ struct TESObjectREFR
     StopFormPart* data_pObjectReference;
 };
 
-struct StopResultInfo
+struct BSScrapArray_InteractionUtils_MarkerData
 {
     char pad00[0x18];
-    int found;
+    int iSize;
 };
 
 struct StopVisitContext
 {
-    void* first;
-    TESObjectREFR* owner;
-    void* second;
-    int value;
-    StopResultInfo* result;
-    bool active;
-    bool option;
-    bool stop;
+    void* rInteractingRef;
+    TESObjectREFR* rInteractionRef;
+    void* rInteractingRace;
+    int InteractingSex;
+    BSScrapArray_InteractionUtils_MarkerData* rMarkerDataA;
+    bool bQueryFirst;
+    bool bCollideWithPlayer;
+    bool bEntering;
 };
 
 bool TESObjectREFR_IsFurniture(TESObjectREFR* owner);
@@ -347,18 +347,18 @@ static inline bool HasType(StopFormPart* form, unsigned char type)
     return form && form->formType == type;
 }
 
-bool InteractionUtils_GetAllAvailableEntryPoints(void* arInteractingObject, void* arInteractingRace, int aInteractingSex, bool abForPlayer, bool abCollideWithPlayer, TESObjectREFR* arInteractionObject, StopResultInfo* arMarkerDataA)
+bool InteractionUtils_GetAllAvailableEntryPoints(void* arInteractingObject, void* arInteractingRace, int aInteractingSex, bool abForPlayer, bool abCollideWithPlayer, TESObjectREFR* arInteractionObject, BSScrapArray_InteractionUtils_MarkerData* arMarkerDataA)
 {
     StopVisitContext functor;
-    functor.first = arInteractingObject;
-    functor.owner = arInteractionObject;
-    functor.second = arInteractingRace;
-    functor.value = aInteractingSex;
-    functor.result = arMarkerDataA;
-    functor.option = abCollideWithPlayer;
-    functor.stop = true;
+    functor.rInteractingRef = arInteractingObject;
+    functor.rInteractionRef = arInteractionObject;
+    functor.rInteractingRace = arInteractingRace;
+    functor.InteractingSex = aInteractingSex;
+    functor.rMarkerDataA = arMarkerDataA;
+    functor.bCollideWithPlayer = abCollideWithPlayer;
+    functor.bEntering = true;
     StopFormPart* current = GetForm(arInteractionObject);
-    functor.active = abForPlayer && current && TESFurniture_IsFirstOnly(arInteractionObject);
+    functor.bQueryFirst = abForPlayer && current && TESFurniture_IsFirstOnly(arInteractionObject);
 
     StopFormPart* form = arInteractionObject->data_pObjectReference;
     if (!HasType(arInteractionObject->data_pObjectReference, 0x2a) && !HasType(arInteractionObject->data_pObjectReference, 0x37))
@@ -373,7 +373,7 @@ bool InteractionUtils_GetAllAvailableEntryPoints(void* arInteractingObject, void
             status = CollectMarkerDataFunctor_operator_call(&functor, i, &form->entries[i]);
         ++i;
     }
-    return arMarkerDataA->found ? true : false;
+    return arMarkerDataA->iSize ? true : false;
 }
 }   // namespace ns_InteractionUtils_GetAllAvailableEntryPoints
 
@@ -401,22 +401,22 @@ struct TESObjectREFR
     FormPart* data_pObjectReference;
 };
 
-struct ResultInfo
+struct BSScrapArray_InteractionUtils_MarkerData
 {
     char pad00[0x18];
-    int found;
+    int iSize;
 };
 
 struct VisitContext
 {
-    void* first;
-    TESObjectREFR* owner;
-    void* second;
-    int value;
-    ResultInfo* result;
-    bool active;
-    bool option;
-    bool stop;
+    void* rInteractingRef;
+    TESObjectREFR* rInteractionRef;
+    void* rInteractingRace;
+    int InteractingSex;
+    BSScrapArray_InteractionUtils_MarkerData* rMarkerDataA;
+    bool bQueryFirst;
+    bool bCollideWithPlayer;
+    bool bEntering;
 };
 
 bool TESObjectREFR_IsFurniture(TESObjectREFR* owner);
@@ -434,18 +434,18 @@ static inline bool HasType(FormPart* form, unsigned char type)
     return form && form->formType == type;
 }
 
-bool InteractionUtils_GetAllAvailableExitPoints(void* arInteractingObject, void* arInteractingRace, int aInteractingSex, bool abForPlayer, bool abCollideWithPlayer, TESObjectREFR* arInteractionObject, ResultInfo* arMarkerDataA)
+bool InteractionUtils_GetAllAvailableExitPoints(void* arInteractingObject, void* arInteractingRace, int aInteractingSex, bool abForPlayer, bool abCollideWithPlayer, TESObjectREFR* arInteractionObject, BSScrapArray_InteractionUtils_MarkerData* arMarkerDataA)
 {
     VisitContext functor;
-    functor.first = arInteractingObject;
-    functor.owner = arInteractionObject;
-    functor.second = arInteractingRace;
-    functor.value = aInteractingSex;
-    functor.result = arMarkerDataA;
-    functor.option = abCollideWithPlayer;
-    functor.stop = false;
+    functor.rInteractingRef = arInteractingObject;
+    functor.rInteractionRef = arInteractionObject;
+    functor.rInteractingRace = arInteractingRace;
+    functor.InteractingSex = aInteractingSex;
+    functor.rMarkerDataA = arMarkerDataA;
+    functor.bCollideWithPlayer = abCollideWithPlayer;
+    functor.bEntering = false;
     FormPart* current = GetForm(arInteractionObject);
-    functor.active = abForPlayer && current && TESFurniture_IsFirstOnly(arInteractionObject);
+    functor.bQueryFirst = abForPlayer && current && TESFurniture_IsFirstOnly(arInteractionObject);
 
     FormPart* form = arInteractionObject->data_pObjectReference;
     if (!HasType(arInteractionObject->data_pObjectReference, 0x2a) && !HasType(arInteractionObject->data_pObjectReference, 0x37))
@@ -460,7 +460,7 @@ bool InteractionUtils_GetAllAvailableExitPoints(void* arInteractingObject, void*
             status = CollectMarkerDataFunctor_operator_call(&functor, i, &form->entries[i]);
         ++i;
     }
-    return arMarkerDataA->found ? true : false;
+    return arMarkerDataA->iSize ? true : false;
 }
 }   // namespace ns_InteractionUtils_GetAllAvailableExitPoints
 
@@ -814,7 +814,7 @@ void* InteractionUtils_GetFurnitureAllowExitThroughGeometryKeyword()
 struct UnknownData
 {
     uint8_t unknown000[0x1a];
-    uint8_t unknown01a;
+    uint8_t cFormType;
 };
 
 extern UnknownData* FurnitureAllowEnterThroughGeometryDO_SC_pForm;
@@ -822,7 +822,7 @@ extern UnknownData* FurnitureAllowEnterThroughGeometryDO_SC_pForm;
 UnknownData* InteractionUtils_GetFurnitureAllowEnterThroughGeometryKeyword()
 {
     UnknownData* object = FurnitureAllowEnterThroughGeometryDO_SC_pForm;
-    if (object != NULL && object->unknown01a == 4)
+    if (object != NULL && object->cFormType == 4)
         return object;
     return NULL;
 }
@@ -929,13 +929,13 @@ struct CollectedSubgraph
 struct CollectSubgraphs
 {
     const void* vtable;
-    SubgraphFilter* filter;
-    ScrapArray<FixedString> names;
-    SubgraphProperties* properties;
-    ScrapArray<FixedString>* output;
-    ScrapArray<CollectedSubgraph> collected;
-    uint32_t matchedGraphs;
-    bool found;
+    SubgraphFilter* pActor;
+    ScrapArray<FixedString> ActorKeywordA;
+    SubgraphProperties* rTargetA;
+    ScrapArray<FixedString>* rSubGraphA;
+    ScrapArray<CollectedSubgraph> CollectedData;
+    uint32_t uiMaxActorKeywordMatch;
+    bool bSuccess;
 };
 
 extern AnimationGraphManager* BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton;
@@ -956,17 +956,17 @@ bool CollectQualifyingSubgraphsForRaceHelper(uint32_t auiRaceID, uint32_t aeRole
     CollectQualifyingSubgraphsFunctor_ctor(&mycollectFunctor, apActor, arTargetA, arSubGraphA);
     BGSAnimationSubGraphDataSingleton_ForEachDataOfRace_Role(BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton, auiRaceID, &aeRole, abFirst, &mycollectFunctor);
 
-    for (uint32_t index = 0; index < mycollectFunctor.collected.count; ++index)
-        AddUnique_SubgraphIdentifier_BSScrapArrayAllocator(mycollectFunctor.output, mycollectFunctor.collected.allocator.entries[index].name);
+    for (uint32_t index = 0; index < mycollectFunctor.CollectedData.count; ++index)
+        AddUnique_SubgraphIdentifier_BSScrapArrayAllocator(mycollectFunctor.rSubGraphA, mycollectFunctor.CollectedData.allocator.entries[index].name);
 
-    const bool found = mycollectFunctor.found;
-    BSTArray_CollectQualifyingSubgraphsHelperData_BSScrapArrayAllocator_dtor(&mycollectFunctor.collected);
-    if (mycollectFunctor.names.allocator.entries)
+    const bool found = mycollectFunctor.bSuccess;
+    BSTArray_CollectQualifyingSubgraphsHelperData_BSScrapArrayAllocator_dtor(&mycollectFunctor.CollectedData);
+    if (mycollectFunctor.ActorKeywordA.allocator.entries)
     {
-        BSScrapArrayAllocator_Deallocate(&mycollectFunctor.names.allocator);
-        mycollectFunctor.names.count = 0;
+        BSScrapArrayAllocator_Deallocate(&mycollectFunctor.ActorKeywordA.allocator);
+        mycollectFunctor.ActorKeywordA.count = 0;
     }
-    BSTArrayBase_dtor(&mycollectFunctor.names.count);
+    BSTArrayBase_dtor(&mycollectFunctor.ActorKeywordA.count);
     return found;
 }
 }   // namespace ns_CollectQualifyingSubgraphsForRaceHelper
@@ -1018,7 +1018,7 @@ void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(BSStaticStringT_260* 
 
 struct __declspec(align(16)) BSStaticStringT_260
 {
-    char sBuffer[0x104];       // 0x000
+    char pMemberString[0x104];       // 0x000
     char* pString;            // 0x108
     unsigned short sLen;      // 0x110
     unsigned short sMaxLen;   // 0x112
@@ -1275,37 +1275,37 @@ int GetIdlesAndCreateInteractionData(TESRace* arRace, int aeSex, int auiAction, 
 // @f4 0x14019ced0  shared/misc/BGSInteractionUtils.cpp:553
 namespace ns_BGSInteractionUtils_lambda_13c96be8_operator_call {
 struct Object;
-struct Arg1;
+struct BGSBehaviorRootData;
 
 struct Object
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
+	unsigned __int64 interactionIdleA;
+	unsigned __int64 arIdleForm;
+	unsigned __int64 arDynamicAnimationName;
 };
 
 struct Member8_Arg1
 {
-	char data[0x8];
+	char pData[0x8];
 };
 
 struct Member10_Arg1
 {
-	char data[0x8];
+	char ulIdentifier[0x8];
 };
 
-struct Arg1
+struct BGSBehaviorRootData
 {
 	char pad00[0x8];
-	Member8_Arg1 k8;
-	Member10_Arg1 k10;
+	Member8_Arg1 BehaviorRootFilename;
+	Member10_Arg1 Identifier;
 };
 
 void BSTArray_Add_CollectQualifyingIdlesHelperData(unsigned __int64, unsigned __int64, void*, unsigned __int64, void*);
 
-unsigned int BGSInteractionUtils_lambda_13c96be8_operator_call(Object* apThis, Arg1* arRootData)
+unsigned int BGSInteractionUtils_lambda_13c96be8_operator_call(Object* apThis, BGSBehaviorRootData* arRootData)
 {
-	BSTArray_Add_CollectQualifyingIdlesHelperData(apThis->u0, apThis->u8, &arRootData->k8, apThis->u10, &arRootData->k10);
+	BSTArray_Add_CollectQualifyingIdlesHelperData(apThis->interactionIdleA, apThis->arIdleForm, &arRootData->BehaviorRootFilename, apThis->arDynamicAnimationName, &arRootData->Identifier);
 	return BSContainer::Continue;
 }
 }   // namespace ns_BGSInteractionUtils_lambda_13c96be8_operator_call
@@ -1553,7 +1553,7 @@ struct CollectQualifyingSubgraphsHelperData {
 };
 
 struct SubgraphIdentifier {  // src: PDB 1.10.155
-    uint64_t identifier;
+    uint64_t ulIdentifier;
 };
 
 struct BSTSmallArray_BGSKeyword {
@@ -1597,7 +1597,7 @@ uint32_t BSTArray_Add_CollectQualifyingSubgraphsHelperData(
             static_cast<CollectQualifyingSubgraphsHelperData*>(thisPtr->allocator.data) + iindex;
         if (record != nullptr) {
             BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BSTSmallArrayHeapAllocator(record, aP1);
-            record->identifier = aP0->identifier;
+            record->identifier = aP0->ulIdentifier;
             record->flags = aP2;
         }
     }
@@ -1618,24 +1618,24 @@ struct BSTArrayAllocatorFunctor {
     void* m_pArray;
 };
 
-struct Array {
+struct BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator {
     uint8_t m_o0[0x8];
-    void* m_o8;
-    uint32_t m_o10;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint8_t m_o14[0x4];
     uint8_t m_o18[0x8];
 };
 
-uint32_t BSTArray_Add_BGSInteractionUtils(Array* pThis, void* aP0, void* aP1, void* aP2, uint8_t aP3) {
+uint32_t BSTArray_Add_BGSInteractionUtils(BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator* pThis, void* aP0, void* aP1, void* aP2, uint8_t aP3) {
     BSTArrayAllocatorFunctor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.m_pArray = pThis;
 
-    uint32_t iindex = BSTArrayBase_AddUninitialized(&pThis->m_o18, &functor, pThis->m_o10, 0x20);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&pThis->m_o18, &functor, pThis->uiAllocSize, 0x20);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
 
     if (iindex != 0xFFFFFFFFu) {
-        void* pElem = reinterpret_cast<uint8_t*>(pThis->m_o8) + (static_cast<size_t>(iindex) << 5);
+        void* pElem = reinterpret_cast<uint8_t*>(pThis->pBuffer) + (static_cast<size_t>(iindex) << 5);
         if (pElem != nullptr) {
             BGSBehaviorRootData_ctor_BSFixedString(pElem, aP0, aP1, aP2, aP3);
         }
@@ -1659,41 +1659,41 @@ struct BSTArrayAllocatorFunctor_Scrap {
     void* m_o08;
 };
 
-struct Elem {
-    uint64_t m_o00;
-    uint64_t m_o08;
-    uint32_t m_o10;
+struct InteractionUtils_InteractionData {
+    uint64_t ClipData_pScrapHeap;
+    uint64_t ClipData_pBuffer;
+    uint32_t ClipData_uiAllocSize;
     uint32_t m_o14;
     uint64_t m_o18;
-    uint64_t m_o20;
-    uint64_t m_o28;
-    uint64_t m_o30;
+    uint64_t Identifier;
+    uint64_t DynamicAnimationFilename;
+    uint64_t rIdleToPlay;
 };
 
-struct Array {
-    uint64_t m_o00;
-    Elem* m_o08;
-    uint32_t m_o10;
+struct BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator {
+    uint64_t pScrapHeap;
+    InteractionUtils_InteractionData* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t m_o14;
     uint8_t m_o18[8];
 };
 
-uint32_t BSTArray_Add_InteractionData(Array* pThis, uint64_t aP0, const void* aP1, const SubgraphIdentifier* aP2) {
+uint32_t BSTArray_Add_InteractionData(BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator* pThis, uint64_t aP0, const void* aP1, const SubgraphIdentifier* aP2) {
     BSTArrayAllocatorFunctor_Scrap functor;
     functor.m_o00 = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.m_o08 = pThis;
-    uint32_t idx = BSTArrayBase_AddUninitialized(pThis->m_o18, &functor, pThis->m_o10, 0x38);
+    uint32_t idx = BSTArrayBase_AddUninitialized(pThis->m_o18, &functor, pThis->uiAllocSize, 0x38);
     functor.m_o00 = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (idx != (uint32_t)-1) {
-        Elem* pElem = &pThis->m_o08[(uint64_t)idx];
+        InteractionUtils_InteractionData* pElem = &pThis->pBuffer[(uint64_t)idx];
         if (pElem) {
-            pElem->m_o00 = 0;
-            pElem->m_o08 = 0;
-            pElem->m_o10 = 0;
+            pElem->ClipData_pScrapHeap = 0;
+            pElem->ClipData_pBuffer = 0;
+            pElem->ClipData_uiAllocSize = 0;
             BSTArrayBase_ctor(&pElem->m_o18);
-            pElem->m_o20 = aP2->ulIdentifier;
-            BSFixedString_ctor_2(&pElem->m_o28, aP1);
-            pElem->m_o30 = aP0;
+            pElem->Identifier = aP2->ulIdentifier;
+            BSFixedString_ctor_2(&pElem->DynamicAnimationFilename, aP1);
+            pElem->rIdleToPlay = aP0;
         }
     }
     return idx;
@@ -1710,17 +1710,17 @@ struct BSTArrayAllocatorFunctor {
     void* m_o8;
 };
 
-struct Elem {
-    uint64_t m_o0;
-    uint64_t m_o8;
-    uint64_t m_o10;
-    uint64_t m_o18;
+struct CollectQualifyingIdlesHelperData {
+    uint64_t IdentifierC;
+    uint64_t GraphForIdentifierC;
+    uint64_t DynamicAnimationFilenameC;
+    uint64_t rIdleFormC;
 };
 
-struct Array {
-    uint64_t m_o0;
-    Elem* m_o8;
-    uint32_t m_o10;
+struct BSTArray_CollectQualifyingIdlesHelperData_BSScrapArrayAllocator {
+    uint64_t pScrapHeap;
+    CollectQualifyingIdlesHelperData* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t m_o14;
     uint8_t m_o18;
 };
@@ -1728,19 +1728,19 @@ struct Array {
 extern uint32_t BSTArrayBase_AddUninitialized(void* pBase, BSTArrayAllocatorFunctor* pFunctor, uint32_t uSize, uint32_t uElemSize);
 extern void BSFixedString_ctor_2(void* pDst, const void* pSrc);
 
-uint32_t BSTArray_Add_CollectQualifyingIdlesHelperData(Array* pThis, uint64_t aP0, const void* aP1, const void* aP2, const SubgraphIdentifier* aP3) {
+uint32_t BSTArray_Add_CollectQualifyingIdlesHelperData(BSTArray_CollectQualifyingIdlesHelperData_BSScrapArrayAllocator* pThis, uint64_t aP0, const void* aP1, const void* aP2, const SubgraphIdentifier* aP3) {
     BSTArrayAllocatorFunctor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.m_o8 = pThis;
-    uint32_t iindex = BSTArrayBase_AddUninitialized(&pThis->m_o18, &functor, pThis->m_o10, 0x20);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&pThis->m_o18, &functor, pThis->uiAllocSize, 0x20);
     functor.m_o0 = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (iindex != 0xFFFFFFFF) {
-        Elem* pDst = &pThis->m_o8[iindex];
+        CollectQualifyingIdlesHelperData* pDst = &pThis->pBuffer[iindex];
         if (pDst) {
-            pDst->m_o0 = aP3->ulIdentifier;
-            BSFixedString_ctor_2(&pDst->m_o8, aP1);
-            BSFixedString_ctor_2(&pDst->m_o10, aP2);
-            pDst->m_o18 = aP0;
+            pDst->IdentifierC = aP3->ulIdentifier;
+            BSFixedString_ctor_2(&pDst->GraphForIdentifierC, aP1);
+            BSFixedString_ctor_2(&pDst->DynamicAnimationFilenameC, aP2);
+            pDst->rIdleFormC = aP0;
         }
     }
     return iindex;
@@ -1787,10 +1787,10 @@ namespace ns_BSTArray_IKeywordFormBase_BSScrapArrayAllocator_Add_TESObjectREFR {
 // src: reasoned name
 
 
-struct ScrapArray {
-    void* heap;
-    const void** data;
-    uint32_t capacity;
+struct BSTArray_IKeywordFormBase_ptr_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    const void** pBuffer;
+    uint32_t uiAllocSize;
     uint32_t pad14;
     BSTArrayBase base;
 };
@@ -1800,13 +1800,13 @@ struct TESObjectREFR {
     char sub;
 };
 
-uint32_t BSTArray_IKeywordFormBase_BSScrapArrayAllocator_Add_TESObjectREFR(ScrapArray* array, const TESObjectREFR* aP0)
+uint32_t BSTArray_IKeywordFormBase_BSScrapArrayAllocator_Add_TESObjectREFR(BSTArray_IKeywordFormBase_ptr_BSScrapArrayAllocator* array, const TESObjectREFR* aP0)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(
         reinterpret_cast<BSScrapArrayAllocator*>(array));
-    uint32_t index = array->base.AddUninitialized(functor, array->capacity, sizeof(const void*));
+    uint32_t index = array->base.AddUninitialized(functor, array->uiAllocSize, sizeof(const void*));
     if (index != 0xffffffff) {
-        new (array->data + index) const void*(aP0 ? &aP0->sub : 0);
+        new (array->pBuffer + index) const void*(aP0 ? &aP0->sub : 0);
     }
     return index;
 }
@@ -1863,24 +1863,24 @@ namespace ns_AddUnique_BSFixedString_BSTObjectArenaScrapAlloc_32 {
 void BSFixedString_ctor_2(void* dest, const void* source); // copies a name string
 
 // src: reasoned (a name table)
-struct NameTable
+struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32
 {
     int32_t AddUnique_BSFixedString_BSTObjectArenaScrapAlloc_32(const void* name);
     int32_t Find_BSFixedString_BSTObjectArenaScrapAlloc_32_BSTObjectArena(const void* name, uint32_t* hint);
     void*   BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(); // adds an empty slot
 
     uint8_t unk00[0x38];
-    int32_t count; // 0x38
+    int32_t Size; // 0x38
 };
 
 // The index of the name, adding it when it is missing.
-int32_t NameTable::AddUnique_BSFixedString_BSTObjectArenaScrapAlloc_32(const void* arValue)
+int32_t BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32::AddUnique_BSFixedString_BSTObjectArenaScrapAlloc_32(const void* arValue)
 {
     uint32_t hint;
     int32_t uielementIndex = Find_BSFixedString_BSTObjectArenaScrapAlloc_32_BSTObjectArena(arValue, &hint);
     if (uielementIndex == -1)
     {
-        uielementIndex = count;
+        uielementIndex = Size;
         void* slot = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve();
         if (slot)
             BSFixedString_ctor_2(slot, arValue);
@@ -1893,8 +1893,8 @@ int32_t NameTable::AddUnique_BSFixedString_BSTObjectArenaScrapAlloc_32(const voi
 namespace ns_AllocateSufficient_BGSBehaviorRootData_BSScrapArrayAllocator {
 struct ScrapHeap;
 
-struct ScrapArray : BSScrapArrayAllocator {
-    uint32_t size;
+struct BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator : BSScrapArrayAllocator {
+    uint32_t iSize;
 };
 
 struct ScrapAllocatorView {
@@ -1906,13 +1906,13 @@ extern const void* const BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[
 bool BSTArrayBase_SetAllocSize(uint32_t* size, ScrapAllocatorView* allocator,
                    uint32_t capacity, uint32_t requested, uint32_t elementSize);
 
-void AllocateSufficient_BGSBehaviorRootData_BSScrapArrayAllocator(ScrapArray* arArray, uint32_t auiNumToAdd)
+void AllocateSufficient_BGSBehaviorRootData_BSScrapArrayAllocator(BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator* arArray, uint32_t auiNumToAdd)
 {
     const uint32_t elementSize = 32;
-    const uint32_t requested = arArray->size + auiNumToAdd;
+    const uint32_t requested = arArray->iSize + auiNumToAdd;
     if (requested > arArray->capacity) {
         ScrapAllocatorView allocator = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, arArray };
-        BSTArrayBase_SetAllocSize(&arArray->size, &allocator, arArray->capacity, requested, elementSize);
+        BSTArrayBase_SetAllocSize(&arArray->iSize, &allocator, arArray->capacity, requested, elementSize);
     }
 }
 }   // namespace ns_AllocateSufficient_BGSBehaviorRootData_BSScrapArrayAllocator
@@ -1931,7 +1931,7 @@ struct ScrapAllocatorFunctor {
 };
 
 struct BSTArrayBase {
-    uint32_t size;
+    uint32_t iSize;
     bool BSTArrayBase_SetAllocSize(ScrapAllocatorFunctor& allocator, uint32_t capacity,
                        uint32_t requested, uint32_t elementSize);
 };
@@ -1947,7 +1947,7 @@ extern const void* const BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[
 
 extern "C" void AllocateSufficient_CollectQualifyingIdlesHelperData(RE::ScrapArrayStorage& arArray, uint32_t auiNumToAdd)
 {
-    const uint32_t requested = arArray.elements.size + auiNumToAdd;
+    const uint32_t requested = arArray.elements.iSize + auiNumToAdd;
     if (requested > arArray.allocator.capacity) {
         RE::ScrapAllocatorFunctor allocator = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, &arArray.allocator };
         arArray.elements.BSTArrayBase_SetAllocSize(allocator, arArray.allocator.capacity, requested, 32);
@@ -1965,21 +1965,21 @@ class BSScrapArrayAllocator;
 
 extern "C" bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
-struct Array {
-    uint64_t f0;
-    uint64_t f8;
-    uint32_t capacity;
+struct BSTArray {
+    uint64_t pScrapHeap;
+    uint64_t pBuffer;
+    uint32_t uiAllocSize;
     uint32_t pad;
     BSTArrayBase base;
 
     void AllocateSufficient_InteractionCombatData(uint32_t n);
 };
 
-void Array::AllocateSufficient_InteractionCombatData(uint32_t auiNumToAdd)
+void BSTArray::AllocateSufficient_InteractionCombatData(uint32_t auiNumToAdd)
 {
-    if (base.size + auiNumToAdd > capacity) {
+    if (base.size + auiNumToAdd > uiAllocSize) {
         BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor((BSScrapArrayAllocator*)this);
-        BSTArrayBase_SetAllocSize(&base, functor, capacity, base.size + auiNumToAdd, 0x28);
+        BSTArrayBase_SetAllocSize(&base, functor, uiAllocSize, base.size + auiNumToAdd, 0x28);
     }
 }
 }   // namespace ns_AllocateSufficient_InteractionCombatData
@@ -1993,21 +1993,21 @@ class BSScrapArrayAllocator;
 
 extern "C" bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
-struct Array {
-    uint64_t f0;
-    uint64_t f8;
-    uint32_t capacity;
+struct BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator {
+    uint64_t pScrapHeap;
+    uint64_t pBuffer;
+    uint32_t uiAllocSize;
     uint32_t pad;
     BSTArrayBase base;
 
     void AllocateSufficient_InteractionData(uint32_t n);
 };
 
-void Array::AllocateSufficient_InteractionData(uint32_t auiNumToAdd)
+void BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator::AllocateSufficient_InteractionData(uint32_t auiNumToAdd)
 {
-    if (base.size + auiNumToAdd > capacity) {
+    if (base.size + auiNumToAdd > uiAllocSize) {
         BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor((BSScrapArrayAllocator*)this);
-        BSTArrayBase_SetAllocSize(&base, functor, capacity, base.size + auiNumToAdd, 0x38);
+        BSTArrayBase_SetAllocSize(&base, functor, uiAllocSize, base.size + auiNumToAdd, 0x38);
     }
 }
 }   // namespace ns_AllocateSufficient_InteractionData
@@ -2067,18 +2067,18 @@ struct Item
     uint32_t unk2c;
 };
 
-struct Owner
+struct BSTArray
 {
-    uint64_t unk00;
-    Item* items;
+    uint64_t pScrapHeap;
+    Item* pBuffer;
 };
 
 void BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BSTSmallArrayHeapAllocator(Item* item, void* context);
 
-void BSTArray_ConstructItems_CollectQualifyingSubgraphsHelperData(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount, void** aP0, void* aP1, uint32_t aP2)
+void BSTArray_ConstructItems_CollectQualifyingSubgraphsHelperData(BSTArray* owner, uint32_t aiStartIndex, uint32_t aiCount, void** aP0, void* aP1, uint32_t aP2)
 {
     uint64_t wideIndex = aiStartIndex;
-    Item* item = &owner->items[wideIndex];
+    Item* item = &owner->pBuffer[wideIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (item != 0)
@@ -2099,21 +2099,21 @@ void BGSBehaviorRootData_ctor_BSFixedString(void* item, void* a2, void* a3, void
 
 struct Item
 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+    void* IdleManagerRootToUse;
+    void* BehaviorRootFilename;
+    void* Identifier;
     void* unk18;
 };
 
-struct Owner
+struct BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator
 {
-    void* unk00;
-    Item* items;
+    void* pScrapHeap;
+    Item* pBuffer;
 };
 
-void BSTArray_ConstructItems_BGSInteractionUtils(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount, void* aP0, void* aP1, void* aP2, uint8_t aP3)
+void BSTArray_ConstructItems_BGSInteractionUtils(BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator* owner, uint32_t aiStartIndex, uint32_t aiCount, void* aP0, void* aP1, void* aP2, uint8_t aP3)
 {
-    Item* item = &owner->items[aiStartIndex];
+    Item* item = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (item != 0)
@@ -2129,21 +2129,21 @@ void BGSBehaviorRootData_ctor_BSFixedString(void* item, void* a2, void* a3, void
 
 struct Item
 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+    void* IdleManagerRootToUse;
+    void* BehaviorRootFilename;
+    void* Identifier;
     void* unk18;
 };
 
-struct Owner
+struct BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator
 {
-    void* unk00;
-    Item* items;
+    void* pScrapHeap;
+    Item* pBuffer;
 };
 
-void BSTArray_ConstructItems_BGSInteractionUtils_2(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount, void* aP0, void* aP1, void* aP2, uint8_t aP3)
+void BSTArray_ConstructItems_BGSInteractionUtils_2(BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator* owner, uint32_t aiStartIndex, uint32_t aiCount, void* aP0, void* aP1, void* aP2, uint8_t aP3)
 {
-    Item* item = &owner->items[aiStartIndex];
+    Item* item = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (item != 0)
@@ -2161,10 +2161,10 @@ extern void BGSBehaviorRootData_ctor_BSFixedString(BGSBehaviorRootData*, const B
                           const SubgraphIdentifier&, bool) throw();
 
 struct BGSBehaviorRootData {
-    BSFixedString idleManagerRootToUse;
-    BSFixedString behaviorRootFilename;
-    SubgraphIdentifier identifier;
-    bool firstPerson;
+    BSFixedString IdleManagerRootToUse;
+    BSFixedString BehaviorRootFilename;
+    SubgraphIdentifier Identifier;
+    bool bFirstPerson;
 
     BGSBehaviorRootData(const BSFixedString& root, const BSFixedString& filename,
                         const SubgraphIdentifier& id, bool first) {
@@ -2204,56 +2204,56 @@ struct BSFixedString
     BSFixedString* BSFixedString_ctor_2(const BSFixedString* source);
 };
 
-struct ScrapAllocator
+struct BSScrapArray_AnimationSystemUtils_UtilsClipData
 {
-    ScrapHeap* heap;
-    void* buffer;
-    uint32_t capacity;
+    ScrapHeap* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 struct ScratchArray
 {
-    ScrapAllocator allocator;
+    BSScrapArray_AnimationSystemUtils_UtilsClipData allocator;
     uint32_t count;
 
     void Initialize()
     {
-        allocator.heap = 0;
-        allocator.buffer = 0;
-        allocator.capacity = 0;
+        allocator.pScrapHeap = 0;
+        allocator.pBuffer = 0;
+        allocator.uiAllocSize = 0;
         BSTArrayBase_ctor(&count);
     }
 
     static void BSTArrayBase_ctor(uint32_t* count);
 };
 
-struct ScratchRecord
+struct InteractionUtils_InteractionData
 {
-    ScratchArray contents;
-    RecordValue* value;
-    BSFixedString name;
-    RecordContext* context;
+    ScratchArray ClipData;
+    RecordValue* Identifier;
+    BSFixedString DynamicAnimationFilename;
+    RecordContext* rIdleToPlay;
 
     void Initialize(RecordContext* owner, const BSFixedString& label, RecordValue* const& data)
     {
-        contents.Initialize();
-        value = data;
-        name.BSFixedString_ctor_2(&label);
-        context = owner;
+        ClipData.Initialize();
+        Identifier = data;
+        DynamicAnimationFilename.BSFixedString_ctor_2(&label);
+        rIdleToPlay = owner;
     }
 };
 
-struct ScratchRecords
+struct BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator
 {
-    ScrapHeap* heap;
-    ScratchRecord* entries;
+    ScrapHeap* pScrapHeap;
+    InteractionUtils_InteractionData* pBuffer;
 };
 
-void BSTArray_ConstructItems_InteractionUtils(ScratchRecords* records, uint32_t aiStartIndex, uint32_t aiCount,
+void BSTArray_ConstructItems_InteractionUtils(BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator* records, uint32_t aiStartIndex, uint32_t aiCount,
                    RecordContext* aP0, const BSFixedString& aP1, RecordValue* const& aP2)
 {
 
-    ScratchRecord* record = records->entries + aiStartIndex;
+    InteractionUtils_InteractionData* record = records->pBuffer + aiStartIndex;
     for (uint32_t index = 0; index < aiCount; ++index, ++record)
     {
         if (record)
@@ -2269,16 +2269,16 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // The allocator of a BSScrapArray.  src: RTTI (BSScrapArrayAllocator)
-struct Unknown_Allocator {
-    void* heap;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_TESIdleForm_ptr_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
 struct Unknown_Functor {
     const void* const* vtable;
-    Unknown_Allocator* allocator;
+    BSTArray_TESIdleForm_ptr_BSScrapArrayAllocator* allocator;
 };
 
 class Unknown_Array;
@@ -2306,7 +2306,7 @@ public:
 // A BSScrapArray of pointers.
 class Unknown_Array {
 public:
-    void** Data() const { return static_cast<void**>(allocator.data); }
+    void** Data() const { return static_cast<void**>(allocator.pBuffer); }
 
     Unknown_Iterator<void*> begin() const
     {
@@ -2332,7 +2332,7 @@ public:
         Unknown_Functor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, 8);
+        uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.uiAllocSize, 8);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xffffffff) {
             new (&Data()[index]) void*(item);
@@ -2341,7 +2341,7 @@ public:
 
     bool CopyTo(Unknown_Array& other) const;
 
-    Unknown_Allocator allocator;
+    BSTArray_TESIdleForm_ptr_BSScrapArrayAllocator allocator;
     BSTArrayBase base;
 };
 
@@ -2356,11 +2356,11 @@ bool Unknown_Array::CopyTo(Unknown_Array& arDestArray) const
         BSTArray_TESIdleForm_BSScrapArrayAllocator_SetSize(&arDestArray, base.size);
         return true;
     }
-    if (arDestArray.allocator.capacity < base.size) {
+    if (arDestArray.allocator.uiAllocSize < base.size) {
         Unknown_Functor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         functor.allocator = &arDestArray.allocator;
-        if (!BSTArrayBase_SetAllocSize(&arDestArray.base, functor, arDestArray.allocator.capacity, base.size, 8)) {
+        if (!BSTArrayBase_SetAllocSize(&arDestArray.base, functor, arDestArray.allocator.uiAllocSize, base.size, 8)) {
             return false;
         }
     }
@@ -2381,11 +2381,11 @@ bool Unknown_Array::CopyTo(Unknown_Array& arDestArray) const
 namespace ns_Find_CollectQualifyingSubgraphsHelperData {
 struct SearchEntry
 {
-    void* subject;
-    void* owner;
+    void* ActorKeywordA_pScrapHeap;
+    void* ActorKeywordA_pBuffer;
     void* payload;
     void* context;
-    uint64_t identifier;
+    uint64_t Identifier;
     uint64_t flags;
 };
 
@@ -2531,41 +2531,41 @@ int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* val
 
 // @f4 0x14019f290  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_13c96be8 {
-struct Entry
+struct BGSBehaviorRootData
 {
-    uint64_t field00;
-    uint64_t field08;
-    uint64_t field10;
+    uint64_t IdleManagerRootToUse;
+    uint64_t BehaviorRootFilename;
+    uint64_t Identifier;
     uint64_t field18;
 };
 
 struct Visitor
 {
-    void* a;
-    void* b;
-    void* c;
+    void* interactionIdleA;
+    void* arIdleForm;
+    void* arDynamicAnimationName;
 };
 
-struct EntryList
+struct BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator
 {
-    void* unknown00;            // 0x00
-    Entry* data;      // 0x08
-    uint32_t capacity;          // 0x10
+    void* pScrapHeap;            // 0x00
+    BGSBehaviorRootData* pBuffer;      // 0x08
+    uint32_t uiAllocSize;          // 0x10
     uint32_t pad14;
-    uint32_t size;              // 0x18
+    uint32_t iSize;              // 0x18
 
-    Entry* begin() { return size == 0 ? 0 : data; }
-    Entry* end() { return size == 0 ? 0 : data + size; }
+    BGSBehaviorRootData* begin() { return iSize == 0 ? 0 : pBuffer; }
+    BGSBehaviorRootData* end() { return iSize == 0 ? 0 : pBuffer + iSize; }
 };
 
 void BSTArray_Add_CollectQualifyingIdlesHelperData(void* a, void* b, uint64_t* field08, void* c, uint64_t* field10);
 
-int BSTArray_ForEach_lambda_13c96be8(EntryList* list, Visitor* functor)
+int BSTArray_ForEach_lambda_13c96be8(BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator* list, Visitor* functor)
 {
-    Entry* it = list->begin();
-    Entry* last = list->end();
+    BGSBehaviorRootData* it = list->begin();
+    BGSBehaviorRootData* last = list->end();
     for (; it != last; ++it)
-        BSTArray_Add_CollectQualifyingIdlesHelperData(functor->a, functor->b, &it->field08, functor->c, &it->field10);
+        BSTArray_Add_CollectQualifyingIdlesHelperData(functor->interactionIdleA, functor->arIdleForm, &it->BehaviorRootFilename, functor->arDynamicAnimationName, &it->Identifier);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_13c96be8
@@ -2709,9 +2709,9 @@ namespace ns_BSScrapArray_CollectQualifyingIdlesHelperData_ctor {
 class BSScrapArrayAllocator
 {
 public:
-    ScrapHeap* allocator;
-    void* data;
-    unsigned int capacity;
+    ScrapHeap* pScrapHeap;
+    void* pBuffer;
+    unsigned int uiAllocSize;
 };
 
 
@@ -2734,9 +2734,9 @@ struct ScrapEntry32Array
 
 ScrapEntry32Array* ScrapEntry32Array::BSScrapArray_CollectQualifyingIdlesHelperData_ctor(unsigned int auiReserveSize)
 {
-    allocator.allocator = 0;
-    allocator.data = 0;
-    allocator.capacity = 0;
+    allocator.pScrapHeap = 0;
+    allocator.pBuffer = 0;
+    allocator.uiAllocSize = 0;
     BSTArrayBase_ctor(&base);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
     BSTArrayBase_InitialReserve(&base, &functor, auiReserveSize, sizeof(Entry32));
@@ -2747,24 +2747,24 @@ ScrapEntry32Array* ScrapEntry32Array::BSScrapArray_CollectQualifyingIdlesHelperD
 // @f4 0x14019fa20  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_CollectQualifyingSubgraphsHelperData_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSScrapArray_CollectQualifyingSubgraphsHelperData {
 public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
+    void* pScrapHeap;          // +0x00
+    void* pBuffer;          // +0x08
+    uint32_t uiAllocSize;       // +0x10
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSScrapArray_CollectQualifyingSubgraphsHelperData_ctor();
+    BSScrapArray_CollectQualifyingSubgraphsHelperData* BSScrapArray_CollectQualifyingSubgraphsHelperData_ctor();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSScrapArray_CollectQualifyingSubgraphsHelperData_ctor()
+BSScrapArray_CollectQualifyingSubgraphsHelperData* BSScrapArray_CollectQualifyingSubgraphsHelperData::BSScrapArray_CollectQualifyingSubgraphsHelperData_ctor()
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&f18);
     return this;
 }
@@ -2773,24 +2773,24 @@ Cls* Cls::BSScrapArray_CollectQualifyingSubgraphsHelperData_ctor()
 // @f4 0x14019fa50  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_InteractionUtils_EntryPoint_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSScrapArray_InteractionUtils_EntryPoint {
 public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
+    void* pScrapHeap;          // +0x00
+    void* pBuffer;          // +0x08
+    uint32_t uiAllocSize;       // +0x10
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSScrapArray_InteractionUtils_EntryPoint_ctor();
+    BSScrapArray_InteractionUtils_EntryPoint* BSScrapArray_InteractionUtils_EntryPoint_ctor();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSScrapArray_InteractionUtils_EntryPoint_ctor()
+BSScrapArray_InteractionUtils_EntryPoint* BSScrapArray_InteractionUtils_EntryPoint::BSScrapArray_InteractionUtils_EntryPoint_ctor()
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&f18);
     return this;
 }
@@ -2809,7 +2809,7 @@ public:
 
 struct BSTArrayCount
 {
-    uint32_t count;
+    uint32_t iSize;
 };
 
 
@@ -2839,24 +2839,24 @@ ScrapArray* ScrapArray::BSScrapArray_InteractionUtils_InteractionData_ctor_uint(
 // @f4 0x14019faf0  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_InteractionUtils_MarkerData_ctor_BGSInteractionUtils {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSScrapArray_InteractionUtils_MarkerData {
 public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
+    void* pScrapHeap;          // +0x00
+    void* pBuffer;          // +0x08
+    uint32_t uiAllocSize;       // +0x10
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSScrapArray_InteractionUtils_MarkerData_ctor();
+    BSScrapArray_InteractionUtils_MarkerData* BSScrapArray_InteractionUtils_MarkerData_ctor();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSScrapArray_InteractionUtils_MarkerData_ctor()
+BSScrapArray_InteractionUtils_MarkerData* BSScrapArray_InteractionUtils_MarkerData::BSScrapArray_InteractionUtils_MarkerData_ctor()
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&f18);
     return this;
 }
@@ -2865,24 +2865,24 @@ Cls* Cls::BSScrapArray_InteractionUtils_MarkerData_ctor()
 // @f4 0x14019fb20  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_AnimationSystemUtils_UtilsClipData_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSScrapArray_AnimationSystemUtils_UtilsClipData {
 public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
+    void* pScrapHeap;          // +0x00
+    void* pBuffer;          // +0x08
+    uint32_t uiAllocSize;       // +0x10
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSScrapArray_AnimationSystemUtils_UtilsClipData_ctor();
+    BSScrapArray_AnimationSystemUtils_UtilsClipData* BSScrapArray_AnimationSystemUtils_UtilsClipData_ctor();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSScrapArray_AnimationSystemUtils_UtilsClipData_ctor()
+BSScrapArray_AnimationSystemUtils_UtilsClipData* BSScrapArray_AnimationSystemUtils_UtilsClipData::BSScrapArray_AnimationSystemUtils_UtilsClipData_ctor()
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&f18);
     return this;
 }
@@ -3047,24 +3047,24 @@ ArrayStorage<BSScrapArrayAllocator>* BSTArray_CollectQualifyingIdlesHelperData_B
 // @f4 0x14019fd10  bscore/BSTArray.inl:43
 namespace ns_BSTArray_CollectQualifyingSubgraphsHelperData_BSScrapArrayAllocator_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSTArray {
 public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
+    void* pScrapHeap;          // +0x00
+    void* pBuffer;          // +0x08
+    uint32_t uiAllocSize;       // +0x10
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSTArray_CollectQualifyingSubgraphsHelperData_BSScrapArrayAllocator_ctor();
+    BSTArray* BSTArray_CollectQualifyingSubgraphsHelperData_BSScrapArrayAllocator_ctor();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSTArray_CollectQualifyingSubgraphsHelperData_BSScrapArrayAllocator_ctor()
+BSTArray* BSTArray::BSTArray_CollectQualifyingSubgraphsHelperData_BSScrapArrayAllocator_ctor()
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&f18);
     return this;
 }
@@ -3073,24 +3073,24 @@ Cls* Cls::BSTArray_CollectQualifyingSubgraphsHelperData_BSScrapArrayAllocator_ct
 // @f4 0x14019fd40  bscore/BSTArray.inl:43
 namespace ns_BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator {
 public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
+    void* pScrapHeap;          // +0x00
+    void* pBuffer;          // +0x08
+    uint32_t uiAllocSize;       // +0x10
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_ctor();
+    BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator* BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_ctor();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_ctor()
+BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator* BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator::BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_ctor()
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&f18);
     return this;
 }
@@ -3154,24 +3154,24 @@ ScrapArray56* ScrapArray56::BSTArray_InteractionUtils_InteractionData_BSScrapArr
 // @f4 0x14019fde0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_ctor_BGSInteractionUtils {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator {
 public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
+    void* pScrapHeap;          // +0x00
+    void* pBuffer;          // +0x08
+    uint32_t uiAllocSize;       // +0x10
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_ctor();
+    BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator* BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_ctor();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_ctor()
+BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator* BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator::BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_ctor()
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&f18);
     return this;
 }
@@ -3180,24 +3180,24 @@ Cls* Cls::BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_ctor()
 // @f4 0x14019fe10  bscore/BSTArray.inl:43
 namespace ns_BSTArray_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSTArray {
 public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
+    void* pScrapHeap;          // +0x00
+    void* pBuffer;          // +0x08
+    uint32_t uiAllocSize;       // +0x10
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSTArray_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_ctor();
+    BSTArray* BSTArray_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_ctor();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSTArray_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_ctor()
+BSTArray* BSTArray::BSTArray_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_ctor()
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&f18);
     return this;
 }
@@ -3285,9 +3285,9 @@ extern const void* const CollectQualifyingSubgraphsFunctor_vftable[];
 // An array of pointers taken from a scrap heap.
 struct PointerScrapArray
 {
-    void* heap;         // 0x00
-    void* data;         // 0x08
-    uint32_t capacity;  // 0x10
+    void* pScrapHeap;         // 0x00
+    void* pBuffer;         // 0x08
+    uint32_t uiAllocSize;  // 0x10
     uint32_t unk14;     // 0x14
     BSTArrayBase base;  // 0x18
 };
@@ -3319,18 +3319,18 @@ CollectQualifyingSubgraphsFunctor* CollectQualifyingSubgraphsFunctor_ctor(Collec
     PointerScrapArray* entries = &collector->ActorKeywordA;
     collector->pActor = apActor;
     collector->dispatch = CollectQualifyingSubgraphsFunctor_vftable;
-    entries->heap = nullptr;
-    entries->data = nullptr;
-    entries->capacity = 0;
+    entries->pScrapHeap = nullptr;
+    entries->pBuffer = nullptr;
+    entries->uiAllocSize = 0;
     BSTArrayBase_ctor(&entries->base.size);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(reinterpret_cast<BSScrapArrayAllocator*>(entries));
     BSTArrayBase_InitialReserve(&entries->base.size, &functor, 0x20, 8);
     collector->rTargetA = arTargetA;
     collector->rSubGraphA = arSubGraphA;
     PointerScrapArray* extra = &collector->CollectedData;
-    extra->heap = nullptr;
-    extra->data = nullptr;
-    extra->capacity = 0;
+    extra->pScrapHeap = nullptr;
+    extra->pBuffer = nullptr;
+    extra->uiAllocSize = 0;
     BSTArrayBase_ctor(&extra->base.size);
     collector->uiMaxActorKeywordMatch = 0;
     collector->bSuccess = 0;
@@ -3396,9 +3396,9 @@ struct MarkerData;
 struct MarkerData
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned int u18;
+	unsigned __int64 EntriesA_pScrapHeap;
+	unsigned __int64 EntriesA_pBuffer;
+	unsigned int EntriesA_uiAllocSize;
 	char pad1c[0x4];
 	Member20_Object k20;
 };
@@ -3407,9 +3407,9 @@ void BSTArrayBase_ctor(void*);
 
 MarkerData* InteractionUtils_MarkerData_ctor(MarkerData* apThis)
 {
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
+	apThis->EntriesA_pScrapHeap = 0;
+	apThis->EntriesA_pBuffer = 0;
+	apThis->EntriesA_uiAllocSize = 0;
 	BSTArrayBase_ctor(&apThis->k20);
 	return apThis;
 }
@@ -3534,23 +3534,23 @@ void BSScrapArray_AnimationSystemUtils_UtilsClipData_dtor(void* self)
 
 // @f4 0x1401a0550  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_dtor_BGSInteractionUtils {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_TESIdleForm_ptr_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_TESIdleForm_BSScrapArrayAllocator_dtor_BGSInteractionUtils();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_TESIdleForm_ptr_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_TESIdleForm_BSScrapArrayAllocator_dtor_BGSInteractionUtils()
+void BSTArray_TESIdleForm_ptr_BSScrapArrayAllocator::BSTArray_TESIdleForm_BSScrapArrayAllocator_dtor_BGSInteractionUtils()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -3560,23 +3560,23 @@ void AllocatorArray::BSTArray_TESIdleForm_BSScrapArrayAllocator_dtor_BGSInteract
 
 // @f4 0x1401a0580  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTTuple_IDLE_ANIM_ROOT_unsigned_int_BSScrapArrayAllocator_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_BSTTuple_IDLE_ANIM_ROOT_unsigned_int_BSScrapArrayAllocator_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_BSTTuple_IDLE_ANIM_ROOT_unsigned_int_BSScrapArrayAllocator_dtor()
+void BSTArray::BSTArray_BSTTuple_IDLE_ANIM_ROOT_unsigned_int_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -3597,19 +3597,19 @@ struct Element {
     uint64_t unk18;
 };
 
-struct Array {
-    uint64_t unk00;
-    Element* data;
-    uint32_t unk10;
+struct BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator {
+    uint64_t pScrapHeap;
+    Element* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unk14;
-    uint32_t size;
+    uint32_t iSize;
 };
 
-extern "C" void BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_dtor(Array* self)
+extern "C" void BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_dtor(BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator* self)
 {
-    Element* data = self->data;
+    Element* data = self->pBuffer;
     if (data != nullptr) {
-        uint32_t size = self->size;
+        uint32_t size = self->iSize;
         if (size != 0) {
             Element* p = data;
             for (uint32_t i = 0; i < size; ++i) {
@@ -3619,9 +3619,9 @@ extern "C" void BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_dtor(Array* s
             }
         }
         BSScrapArrayAllocator_Deallocate(self);
-        self->size = 0;
+        self->iSize = 0;
     }
-    BSTArrayBase_dtor(&self->size);
+    BSTArrayBase_dtor(&self->iSize);
 }
 }   // namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_dtor
 
@@ -3687,23 +3687,23 @@ void BSTArray_CollectQualifyingSubgraphsHelperData_BSScrapArrayAllocator_dtor(la
 
 // @f4 0x1401a0720  bscore/BSTArray.inl:155
 namespace ns_BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_dtor()
+void BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator::BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -3725,12 +3725,12 @@ void BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_dtor(void* 
 
 // @f4 0x1401a0770  bscore/BSTArray.inl:155
 namespace ns_BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_dtor {
-struct BSTArray_MarkerData { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
+struct BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
 
 extern void BSTArrayBase_dtor(uint64_t);
 extern void BSScrapArrayAllocator_Deallocate(uint64_t);
 
-void BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_dtor(BSTArray_MarkerData* self)
+void BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_dtor(BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator* self)
 {
   uint32_t *value1;
   uint64_t value2;
@@ -3761,32 +3761,32 @@ void BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_dtor(BSTArray_Ma
 namespace ns_BSTArray_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_dtor {
 // One 32-byte element of the array; its destructor is not named yet.
 struct Element {
-    void* first;
-    void* second;
+    void* pClipData;
+    void* pAnimData;
     uint64_t unk10;
     uint64_t unk18;
 };
 
 // The allocator in front of the array: an owning heap, the element block and its capacity.
-struct ScrapAllocator {
-    void* heap;
-    Element* data;
-    uint32_t capacity;
+struct BSTArray {
+    void* pScrapHeap;
+    Element* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 struct Array {
-    ScrapAllocator allocator;
+    BSTArray allocator;
     BSTArrayBase base;
 };
 
 void AnimationSystemUtils_UtilsClipData_dtor(Element* element);
-void BSScrapArrayAllocator_Deallocate(ScrapAllocator* allocator);
+void BSScrapArrayAllocator_Deallocate(BSTArray* allocator);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 
 // Destroys every element, frees the block and tears down the array base.
 void BSTArray_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_dtor(Array* array)
 {
-    Element* element = array->allocator.data;
+    Element* element = array->allocator.pBuffer;
     if (element) {
         uint32_t count = array->base.size;
         for (uint32_t i = 0; i < count; ++i) {
@@ -3881,24 +3881,24 @@ void CollectQualifyingSubgraphsHelperData::CollectQualifyingSubgraphsHelperData_
 namespace ns_InteractionUtils_InteractionData_dtor {
 // The scrap-heap block of a BSTArray.
 struct ScrapArrayBlock {
-    void* heap;
-    void* data;
-    uint32_t capacity;
+    void* ClipData_pScrapHeap;
+    void* ClipData_pBuffer;
+    uint32_t ClipData_uiAllocSize;
 };
 
 // A 32-byte element of the list.
 struct NamedListEntry {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pClipData;
+    uint64_t pAnimData;
     uint64_t unk10;
     uint64_t unk18;
 };
 
-struct NamedEntryList {
+struct InteractionUtils_InteractionData {
     ScrapArrayBlock allocator;
     BSTArrayBase base;
-    uint64_t unk20;
-    void* name;
+    uint64_t Identifier;
+    void* DynamicAnimationFilename;
 };
 
 void BSFixedString_dtor(void* name);
@@ -3907,10 +3907,10 @@ void BSScrapArrayAllocator_Deallocate(ScrapArrayBlock* allocator);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 
 // src: reasoned name (releases the name, destroys every 32-byte entry, then frees the array)
-void NamedEntryList_Destroy(NamedEntryList* list)
+void NamedEntryList_Destroy(InteractionUtils_InteractionData* list)
 {
-    BSFixedString_dtor(&list->name);
-    NamedListEntry* entry = (NamedListEntry*)list->allocator.data;
+    BSFixedString_dtor(&list->DynamicAnimationFilename);
+    NamedListEntry* entry = (NamedListEntry*)list->allocator.ClipData_pBuffer;
     if (entry) {
         if (list->base.size) {
             uint64_t remaining = list->base.size;
@@ -4247,7 +4247,7 @@ public:
 
     ScrapHeap* pScrapHeap;
     void* pBuffer;
-    unsigned int uiCapacity;
+    unsigned int uiAllocSize;
 };
 
 template <class T>
@@ -4467,16 +4467,16 @@ uint32_t BSTArray_TESIdleForm_BSScrapArrayAllocator_Add_BGSInteractionUtils(Scra
 
 // @f4 0x1401a13d0  bscore/BSTArray.inl:584
 struct HitRecord {
-    __forceinline HitRecord(const HitRecord& rhs) : a(rhs.a), b(rhs.b), c(rhs.c), d(rhs.d), e(rhs.e), f(rhs.f), g(rhs.g), h(rhs.h) {}
+    __forceinline HitRecord(const HitRecord& rhs) : Position_x(rhs.Position_x), Position_y(rhs.Position_y), Position_z(rhs.Position_z), pIdle(rhs.pIdle), SubGraphID(rhs.SubGraphID), fRotation(rhs.fRotation), fLeftFootAnimTime(rhs.fLeftFootAnimTime), fRightFootAnimTime(rhs.fRightFootAnimTime) {}
 
-    uint32_t a;
-    uint32_t b;
-    uint32_t c;
-    uint64_t d;
-    uint64_t e;
-    uint32_t f;
-    uint32_t g;
-    uint32_t h;
+    uint32_t Position_x;
+    uint32_t Position_y;
+    uint32_t Position_z;
+    uint64_t pIdle;
+    uint64_t SubGraphID;
+    uint32_t fRotation;
+    uint32_t fLeftFootAnimTime;
+    uint32_t fRightFootAnimTime;
 };
 
 struct HitRecordArray {
@@ -4766,8 +4766,8 @@ public:
     class AnimationClipData
     {
     public:
-        uint64_t a;
-        uint64_t b;
+        uint64_t pClipData;
+        uint64_t pAnimData;
     };
 
     bool GetClipInformation(const SubgraphIdentifier& arIdentifier, const BSFixedString& arClipName, AnimationClipData& arData) const;
@@ -4805,7 +4805,7 @@ struct ImportantEventData
         BSFixedString* heap;                    // 0x10
         BSFixedString local[1];
     };
-    uint32_t size;                              // 0x18
+    uint32_t ClipGeneratorNameA_iSize;                              // 0x18
     uint32_t pad1c;
     bool bMotionDriven;                         // 0x20
 
@@ -4838,7 +4838,7 @@ public:
 BSContainer::ForEachResult InteractionCombatDataCollectFunctor::AnimationEventDataOperator(const ImportantEventData& arEventData)
 {
     AnimationClipDataSingleton::AnimationClipData clipData = {0, 0};
-    if (arEventData.size && BGSAttackDataUtils::IsCombatEvent(arEventData.EventName.QString()))
+    if (arEventData.ClipGeneratorNameA_iSize && BGSAttackDataUtils::IsCombatEvent(arEventData.EventName.QString()))
     {
         if (BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton->GetClipInformation(Identifier, arEventData.First(), clipData))
         {
@@ -4914,18 +4914,18 @@ struct Element {
     uint64_t unk18;
 };
 
-struct Container {
-    uint64_t unk00;
-    Element* data;
+struct BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator {
+    uint64_t pScrapHeap;
+    Element* pBuffer;
     uint64_t unk10;
-    uint32_t size;
+    uint32_t iSize;
 };
 
-extern "C" void BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_Clear(Container* self, uint8_t abFreeMemory)
+extern "C" void BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_Clear(BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator* self, uint8_t abFreeMemory)
 {
-    Element* data = self->data;
+    Element* data = self->pBuffer;
     if (data != nullptr) {
-        uint32_t size = self->size;
+        uint32_t size = self->iSize;
         if (size != 0) {
             Element* p = data;
             for (uint32_t i = 0; i < size; ++i) {
@@ -4937,7 +4937,7 @@ extern "C" void BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_Clear(Contain
         if (abFreeMemory != 0) {
             BSScrapArrayAllocator_Deallocate(self);
         }
-        self->size = 0;
+        self->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_Clear
@@ -5081,21 +5081,21 @@ void BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_Clear(int64
 
 // @f4 0x1401a1b60  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_Clear {
-struct MarkerDataElement {
+struct InteractionUtils_MarkerData {
     uint64_t first;
-    uint8_t allocator[8];
-    void* data;
-    uint32_t capacity;
+    uint8_t EntriesA_pScrapHeap[8];
+    void* EntriesA_pBuffer;
+    uint32_t EntriesA_uiAllocSize;
     uint32_t pad;
     uint32_t size;
     uint32_t tail;
 };
 
-struct MarkerDataArray {
+struct BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator {
     uint32_t reserved[2];
-    MarkerDataElement* data;
+    InteractionUtils_MarkerData* pBuffer;
     uint8_t pad[8];
-    uint32_t size;
+    uint32_t iSize;
 };
 
 void BSTArrayBase_dtor(uint32_t* size);
@@ -5103,11 +5103,11 @@ void BSScrapArrayAllocator_Deallocate(void* allocator);
 
 // BSTArray<InteractionUtils::MarkerData, BSScrapArrayAllocator>::Clear  // src: PDB 1.10.155
 // Clears every element's inner array, optionally releases the outer storage, and resets the size.
-void ClearMarkerDataArray(MarkerDataArray* array, bool abFreeMemory)
+void ClearMarkerDataArray(BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator* array, bool abFreeMemory)
 {
-    MarkerDataElement* element = array->data;
+    InteractionUtils_MarkerData* element = array->pBuffer;
     if (element) {
-        uint32_t count = array->size;
+        uint32_t count = array->iSize;
         if (count) {
             uint64_t remaining = count;
             uint32_t* innerSize = &element->size;
@@ -5124,7 +5124,7 @@ void ClearMarkerDataArray(MarkerDataArray* array, bool abFreeMemory)
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(array);
         }
-        array->size = 0;
+        array->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_Clear
@@ -5134,22 +5134,22 @@ namespace ns_BSTArray_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_C
 extern "C" void AnimationSystemUtils_UtilsClipData_dtor(void*);
 extern "C" void BSScrapArrayAllocator_Deallocate(void*);
 struct Elem {
-    uint64_t v0;
-    uint64_t v1;
+    uint64_t pClipData;
+    uint64_t pAnimData;
     uint64_t v2;
     uint64_t v3;
 };
-struct Arr {
-    uint64_t u0;
-    Elem* data;
-    uint32_t cap;
+struct BSTArray {
+    uint64_t pScrapHeap;
+    Elem* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unk14;
-    uint32_t size;
+    uint32_t iSize;
 };
-void BSTArray_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_Clear(Arr* arr, bool abFreeMemory) {
-    Elem* p = arr->data;
+void BSTArray_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_Clear(BSTArray* arr, bool abFreeMemory) {
+    Elem* p = arr->pBuffer;
     if (p) {
-        uint32_t n = arr->size;
+        uint32_t n = arr->iSize;
         if (n) {
             uint64_t cnt = n;
             do {
@@ -5161,7 +5161,7 @@ void BSTArray_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_Clear(Arr
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(arr);
         }
-        arr->size = 0;
+        arr->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_Clear
@@ -5200,38 +5200,38 @@ extern "C" void CollectQualifyingSubgraphsFunctor_CollateData(CollectQualifyingS
 namespace ns_BSTArray_ConstructDefaultItems_InteractionUtils {
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct Slot {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
+struct BSScrapArray_InteractionUtils_EntryPoint {
+    uint64_t pScrapHeap;
+    uint64_t pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unk14;
     BSTArrayBase tail;
     uint32_t unk1C;
 };
 
-struct Entry {
+struct InteractionUtils_MarkerData {
     uint64_t unk00;
-    Slot slot;
+    BSScrapArray_InteractionUtils_EntryPoint slot;
 };
 
-static inline void InitSlot(Slot* s)
+static inline void InitSlot(BSScrapArray_InteractionUtils_EntryPoint* s)
 {
-    s->unk00 = 0;
-    s->unk08 = 0;
-    s->unk10 = 0;
+    s->pScrapHeap = 0;
+    s->pBuffer = 0;
+    s->uiAllocSize = 0;
     BSTArrayBase_ctor(&s->tail);
 }
 
-struct EntryList {
-    uint64_t unk00;
-    Entry* data;
+struct BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator {
+    uint64_t pScrapHeap;
+    InteractionUtils_MarkerData* pBuffer;
 
     void BSTArray_ConstructDefaultItems_InteractionUtils(uint32_t index, uint32_t count);
 };
 
-void EntryList::BSTArray_ConstructDefaultItems_InteractionUtils(uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator::BSTArray_ConstructDefaultItems_InteractionUtils(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* e = data + aiStartIndex;
+    InteractionUtils_MarkerData* e = pBuffer + aiStartIndex;
     if (aiCount) {
         size_t n = aiCount;
         do {
@@ -5276,28 +5276,28 @@ void BSTArray<BGSBehaviorRootData, BSScrapArrayAllocator>::DestructItems(unsigne
 namespace ns_BSTArray_DestructItems_CollectQualifyingIdlesHelperData {
 void BSFixedString_dtor(void* member);
 
-struct Entry
+struct CollectQualifyingIdlesHelperData
 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
+    void* IdentifierC;
+    void* GraphForIdentifierC;
+    void* DynamicAnimationFilenameC;
+    void* rIdleFormC;
 };
 
-struct Owner
+struct BSTArray_CollectQualifyingIdlesHelperData_BSScrapArrayAllocator
 {
-    void* unk00;
-    Entry* entries;
+    void* pScrapHeap;
+    CollectQualifyingIdlesHelperData* pBuffer;
 };
 
 // Releases both members of each entry in the range [index, index + count).
-void BSTArray_DestructItems_CollectQualifyingIdlesHelperData(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_DestructItems_CollectQualifyingIdlesHelperData(BSTArray_CollectQualifyingIdlesHelperData_BSScrapArrayAllocator* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entry = &owner->entries[aiStartIndex];
+    CollectQualifyingIdlesHelperData* entry = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        BSFixedString_dtor(&entry->unk10);
-        BSFixedString_dtor(&entry->unk08);
+        BSFixedString_dtor(&entry->DynamicAnimationFilenameC);
+        BSFixedString_dtor(&entry->GraphForIdentifierC);
         ++entry;
     }
 }
@@ -5305,29 +5305,29 @@ void BSTArray_DestructItems_CollectQualifyingIdlesHelperData(Owner* owner, uint3
 
 // @f4 0x1401a1df0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_CollectQualifyingSubgraphsHelperData {
-struct InnerArray {
-    uint64_t unk00;
-    void* data;
-    uint32_t capacity;
+struct CollectQualifyingSubgraphsHelperData {
+    uint64_t ActorKeywordA_pScrapHeap;
+    void* ActorKeywordA_pBuffer;
+    uint32_t ActorKeywordA_uiAllocSize;
     uint32_t unk14;
     BSTArrayBase base;
-    uint64_t unk20;
+    uint64_t Identifier;
     uint64_t unk28;
 };
 
-void BSScrapArrayAllocator_Deallocate(InnerArray* array);
+void BSScrapArrayAllocator_Deallocate(CollectQualifyingSubgraphsHelperData* array);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 
-struct InnerArrayList {
-    uint64_t unk00;
-    InnerArray* data;
+struct BSTArray {
+    uint64_t pScrapHeap;
+    CollectQualifyingSubgraphsHelperData* pBuffer;
 };
 
 // Destroys count inner arrays starting at index.
-void BSTArray_DestructItems_CollectQualifyingSubgraphsHelperData(InnerArrayList* list, uint32_t aiStartIndex, uint32_t aiCount) {
-    InnerArray* ploc = &list->data[aiStartIndex];
+void BSTArray_DestructItems_CollectQualifyingSubgraphsHelperData(BSTArray* list, uint32_t aiStartIndex, uint32_t aiCount) {
+    CollectQualifyingSubgraphsHelperData* ploc = &list->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i, ++ploc) {
-        if (ploc->data) {
+        if (ploc->ActorKeywordA_pBuffer) {
             BSScrapArrayAllocator_Deallocate(ploc);
             ploc->base.size = 0;
         }
@@ -5405,15 +5405,15 @@ void BSTArray<InteractionUtils::MarkerData, BSScrapArrayAllocator>::DestructItem
 namespace ns_BSTArray_DestructItems_AnimationSystemUtils {
 void AnimationSystemUtils_UtilsClipData_dtor(void* entry);
 
-struct EntryOwner
+struct BSTArray
 {
     uint8_t unk00[8];
-    uint8_t* entries;
+    uint8_t* pBuffer;
 };
 
-void BSTArray_DestructItems_AnimationSystemUtils(EntryOwner* owner, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_DestructItems_AnimationSystemUtils(BSTArray* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    uint8_t* ploc = owner->entries + ((uint64_t)aiStartIndex << 5);
+    uint8_t* ploc = owner->pBuffer + ((uint64_t)aiStartIndex << 5);
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         AnimationSystemUtils_UtilsClipData_dtor(ploc);
@@ -5544,7 +5544,7 @@ namespace ns_BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_Rem
 class BSFixedString {
 public:
     ~BSFixedString() throw();
-    const char* text;
+    const char* pData;
 };
 
 struct InnerItem {
@@ -5555,15 +5555,15 @@ void AnimationSystemUtils_UtilsClipData_dtor(InnerItem*) throw();
 void BSTArrayBase_dtor(BSTArrayBase*) throw();
 void BSTArray_DestructItems_InteractionUtils(void* self, uint32_t index, uint32_t count) throw();
 
-struct Entry {
+struct InteractionUtils_InteractionData {
     BSScrapArrayAllocator allocator;   // 0x00
     BSTArrayBase items;                // 0x18
     uint8_t pad1c[0xc];
-    BSFixedString name;                // 0x28
+    BSFixedString DynamicAnimationFilename;                // 0x28
     uint8_t pad30[8];
 
     void Destroy() {
-        name.~BSFixedString();
+        DynamicAnimationFilename.~BSFixedString();
         InnerItem* inner = (InnerItem*)allocator.data;
         if (inner) {
             uint32_t n = items.size;
@@ -5582,20 +5582,20 @@ struct Entry {
     }
 };
 
-struct EntryArray {
-    void* unknown00;
-    Entry* data;             // 0x08
-    uint32_t capacity;                 // 0x10
+struct BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    InteractionUtils_InteractionData* pBuffer;             // 0x08
+    uint32_t uiAllocSize;                 // 0x10
     uint32_t pad14;
     BSTArrayBase base;                 // 0x18
 
     void BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_Remove(uint32_t index, uint32_t count);
 };
 
-void EntryArray::BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_Remove(uint32_t aiIndex, uint32_t aiHowMany)
+void BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator::BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_Remove(uint32_t aiIndex, uint32_t aiHowMany)
 {
     if (aiHowMany == base.size) {
-        Entry* entry = data;
+        InteractionUtils_InteractionData* entry = pBuffer;
         if (entry) {
             uint32_t n = base.size;
             if (n != 0) {
@@ -5610,7 +5610,7 @@ void EntryArray::BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator
         }
     } else {
         BSTArray_DestructItems_InteractionUtils(this, aiIndex, aiHowMany);
-        base.MoveItems(data, aiIndex, aiIndex + aiHowMany, base.size - aiIndex - aiHowMany, sizeof(Entry));
+        base.MoveItems(pBuffer, aiIndex, aiIndex + aiHowMany, base.size - aiIndex - aiHowMany, sizeof(InteractionUtils_InteractionData));
         base.size -= aiHowMany;
     }
 }
@@ -5984,9 +5984,9 @@ hknpSphereShape* hknpSphereShape::createInPlace(hkVector4f const& center, float 
 
 // @f4 0x1401a2c90  bscore/BSTArray.inl:297
 namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_end {
-struct BSTArray_TESIdleForm { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
+struct BSTArray_TESIdleForm_ptr_BSScrapArrayAllocator { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
 
-int64_t * BSTArray_TESIdleForm_BSScrapArrayAllocator_end(BSTArray_TESIdleForm* argument1,int64_t *argument2)
+int64_t * BSTArray_TESIdleForm_BSScrapArrayAllocator_end(BSTArray_TESIdleForm_ptr_BSScrapArrayAllocator* argument1,int64_t *argument2)
 {
   if (argument1->iSize == 0) {
     *argument2 = 0;
@@ -6032,20 +6032,20 @@ struct MarkerIterator {
 };
 
 // src: PC_PDB_2019 0x1401a2d20 (BSTArray end; name unverified)
-class MarkerArray {
+class BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator {
 public:
     MarkerIterator BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_end();
 private:
-    void* allocator; void* data; void* unk10; uint32_t count;
+    void* pScrapHeap; void* pBuffer; void* unk10; uint32_t iSize;
 };
 
-MarkerIterator MarkerArray::BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_end()
+MarkerIterator BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator::BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_end()
 {
     MarkerIterator result;
-    if (count == 0) {
+    if (iSize == 0) {
         result.ptr = nullptr;
     } else {
-        result.ptr = (InteractionUtils::MarkerData*)((char*)data + count * sizeof(InteractionUtils::MarkerData));
+        result.ptr = (InteractionUtils::MarkerData*)((char*)pBuffer + iSize * sizeof(InteractionUtils::MarkerData));
     }
     return result;
 }
@@ -6053,9 +6053,9 @@ MarkerIterator MarkerArray::BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAll
 
 // @f4 0x1401a2d50  bscore/BSTArray.inl:308
 namespace ns_BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_end {
-struct BSTArray_MarkerData { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
+struct BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
 
-int64_t * BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_end(BSTArray_MarkerData* argument1,int64_t *argument2)
+int64_t * BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_end(BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator* argument1,int64_t *argument2)
 {
   if (argument1->iSize == 0) {
     *argument2 = 0;
@@ -6228,13 +6228,13 @@ struct LocalHkVector4Comparison
 struct hkSimdFloat32
 {
     LocalHkVector4Comparison hkSimdFloat32_greater(const hkSimdFloat32& other) const; // greater
-    __m128 quad;
+    __m128 m_real;
 };
 
 LocalHkVector4Comparison hkSimdFloat32::hkSimdFloat32_greater(const hkSimdFloat32& a) const
 {
     LocalHkVector4Comparison result;
-    result.mask = _mm_cmplt_ps(a.quad, quad);
+    result.mask = _mm_cmplt_ps(a.m_real, m_real);
     return result;
 }
 }   // namespace ns_hkSimdFloat32_greater
@@ -6327,12 +6327,12 @@ void hkMxVectorf_4_moveLoad(Source* __restrict a, Source* __restrict v)
 // @f4 0x1401a3200  Havok/common/base/types/hkBaseTypes.h:799
 namespace ns_hkFlags_hknpShape_FlagsEnum_unsigned_short_orWith {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
-    uint16_t value;
+struct hkFlags_hknpShape_FlagsEnum_unsigned_short {
+    uint16_t m_storage;
 };
 
 // Updates the object's field in place.
-void hkFlags_hknpShape_FlagsEnum_unsigned_short_orWith(Owner* p, uint16_t s) { p->value |= s; }
+void hkFlags_hknpShape_FlagsEnum_unsigned_short_orWith(hkFlags_hknpShape_FlagsEnum_unsigned_short* p, uint16_t s) { p->m_storage |= s; }
 }   // namespace ns_hkFlags_hknpShape_FlagsEnum_unsigned_short_orWith
 
 // @f4 0x1401a3210  Havok/common/base/math/vector/mx/hkmxvectorf.inl:187
@@ -6358,7 +6358,7 @@ extern "C" void hkMatrix3f_setIdentity(void* self)
 // @f4 0x1401a3260  Havok/common/base/object/HkReferencedObject.inl:44
 struct PackedFlags {
     uint8_t unk00[8];
-    long bits;
+    long m_memSizeAndRefCount;
 };
 
 // Atomically replaces the upper 16 bits of the packed word, keeping the lower 16.
@@ -6366,9 +6366,9 @@ void hkReferencedObject_setMemorySizeAndFlags(PackedFlags* flags, uint32_t newMe
 {
     newMemSizeAndFlags <<= 16;
     for (;;) {
-        long oldVal = flags->bits;
+        long oldVal = flags->m_memSizeAndRefCount;
         long newVal = (oldVal & 0xffff) | newMemSizeAndFlags;
-        if (_InterlockedCompareExchange(&flags->bits, newVal, oldVal) == oldVal)
+        if (_InterlockedCompareExchange(&flags->m_memSizeAndRefCount, newVal, oldVal) == oldVal)
             break;
     }
 }
@@ -6452,19 +6452,19 @@ namespace ns_hkSimdFloat32_setSelect {
 // src: Havok hkVector4Comparison
 struct hkVector4fComparison
 {
-    __m128 mask;
+    __m128 m_mask;
 };
 
 // src: Havok hkVector4
 struct hkSimdFloat32
 {
     void hkSimdFloat32_setSelect(const hkVector4fComparison& comp, const hkSimdFloat32& a, const hkSimdFloat32& b); // setSelect
-    __m128 quad;
+    __m128 m_real;
 };
 
 void hkSimdFloat32::hkSimdFloat32_setSelect(const hkVector4fComparison& comp, const hkSimdFloat32& trueValue, const hkSimdFloat32& falseValue)
 {
-    quad = _mm_or_ps(_mm_and_ps(comp.mask, trueValue.quad), _mm_andnot_ps(comp.mask, falseValue.quad));
+    m_real = _mm_or_ps(_mm_and_ps(comp.m_mask, trueValue.m_real), _mm_andnot_ps(comp.m_mask, falseValue.m_real));
 }
 }   // namespace ns_hkSimdFloat32_setSelect
 

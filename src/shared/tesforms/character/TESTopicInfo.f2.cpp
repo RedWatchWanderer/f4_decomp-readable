@@ -16,7 +16,7 @@ public:
 struct TESTopic
 {
     uint8_t pad00[0x30];
-    uint8_t flags;
+    uint8_t m_Data_cFlags;
 };
 
 class TESGlobal;
@@ -40,9 +40,9 @@ public:
 
     uint8_t pad08[0x18];
     TESTopic* pParentTopic;
-    TESGlobal* pSharedInfo;
+    TESGlobal* pResetGlobal;
     uint8_t pad30[0x13];
-    uint8_t cSaidOnce;
+    uint8_t bSaidOnce;
     union
     {
         uint16_t usFlags;
@@ -52,7 +52,7 @@ public:
             uint8_t ucFlagsHigh;
         };
     };
-    uint16_t usResetHours;
+    uint16_t m_Data_usTimeUntilReset;
 
     TESTopicInfo* GetParentInfoGroup() const;
     void SetChildInfoSaid(const TESTopicInfo& arChild);
@@ -62,16 +62,16 @@ public:
 // src: PC_PDB_2019 0x140623580
 void TESTopicInfo::SetAllSaidTrackingData()
 {
-    if (pParentTopic->flags & 1) {
+    if (pParentTopic->m_Data_cFlags & 1) {
         usFlags |= 0x8000;
     }
 
     if ((static_cast<uint8_t>(usFlags >> 4) & 1) == 0) {
-        cSaidOnce = 1;
+        bSaidOnce = 1;
         SetChangeFlag(0x80000000);
     }
 
-    if (static_cast<float>(usResetHours) * (1.0f / 65535.0f) != 0.0f || pSharedInfo != 0) {
+    if (static_cast<float>(m_Data_usTimeUntilReset) * (1.0f / 65535.0f) != 0.0f || pResetGlobal != 0) {
         pPlayer_2->AddSayOnceTopicInfo(this);
     }
 

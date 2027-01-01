@@ -15,9 +15,9 @@ public:
 };
 
 struct FutFileHandle {
-    FILE* file;
-    void close() { fclose(file); file = 0; }
-    ~FutFileHandle() { if (file) fclose(file); }
+    FILE* fPtr;
+    void close() { fclose(fPtr); fPtr = 0; }
+    ~FutFileHandle() { if (fPtr) fclose(fPtr); }
 };
 
 extern "C" char MemoryManager_Instance_cbuffer[];
@@ -37,12 +37,12 @@ inline void operator delete(void* ptr) throw()
 // src: PC_PDB_2019 0x14292df80
 bool FutBinaryFileC::isCorrectFileId(const std::string& fname) {
     FutFileHandle fp = { fopen(fname.c_str(), "rb") };
-    if (!fp.file) {
+    if (!fp.fPtr) {
         futSetLastError(FileOpenError, fname);
         return false;
     }
     std::vector<char> buff(fileId.size() + 1);
-    if (fread(&buff[0], fileId.size(), 1, fp.file) != 1) {
+    if (fread(&buff[0], fileId.size(), 1, fp.fPtr) != 1) {
         fp.close();
         futSetLastError(FileReadError, fname);
         return false;

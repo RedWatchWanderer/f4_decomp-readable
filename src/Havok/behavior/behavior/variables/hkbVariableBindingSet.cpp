@@ -19,9 +19,9 @@ struct hkbSyncVariableSetup { char pad[8]; };
 struct hkbBehaviorGraph { char pad0[0xc8]; void* m_rootGenerator; char pad1[0x1ac - 0xd0]; bool m_hasChanged; bool m_changed2; };
 
 struct hkbVariableBindingSet {
-	struct Binding { char pad[0x10]; int m_memberOffset; char pad2[0x28 - 0x14]; };
+	struct Binding { char pad[0x10]; int m_offsetInObjectPlusOne; char pad2[0x28 - 0x14]; };
 	void* vptr; char pad[8];
-	Binding* m_data; int m_size; int m_cap; int m_indexOfBindingToEnable;
+	Binding* m_data; int m_size; int m_bindings_m_capacityAndFlags; int m_indexOfBindingToEnable;
 	void copyVariablesToMembers(hkbSyncVariableSetup& syncVariableSetup, bool reverse, hkbBindable* bindable, hkbBehaviorGraph* rootBehavior) throw();
 };
 struct hkbVariableBindingSetUtils {
@@ -35,7 +35,7 @@ void hkbVariableBindingSet::copyVariablesToMembers(hkbSyncVariableSetup& syncVar
 		const int n = m_size;
 		for (int i = 0; i < n; i++) {
 			const Binding& b = *(m_data + i);
-			if (0 < (&b.m_memberOffset)[0]) {
+			if (0 < (&b.m_offsetInObjectPlusOne)[0]) {
 				hkbVariableBindingSetUtils::copyVariablesToMembersInternal(syncVariableSetup, b, i == m_indexOfBindingToEnable, bindable, reverse);
 			}
 		}
@@ -112,25 +112,25 @@ public:
     hkStringPtr(const char* s) throw();
     hkStringPtr(const hkStringPtr& o) throw();
     ~hkStringPtr() throw();
-    const char* m_s;
+    const char* m_stringAndFlag;
 };
 struct Binding {
-    hkStringPtr memberPath;
-    void* memberClass;
-    int offsetInObjectPlusOne;
-    int offsetInArrayPlusOne;
-    int rootVariableIndex;
-    int variableIndex;
-    char bitIndex;
-    char bindingType;
-    char memberType;
-    char variableType;
-    char flags;
-    Binding(const char* p) throw() : memberPath(p) {}
+    hkStringPtr m_memberPath;
+    void* m_memberClass;
+    int m_offsetInObjectPlusOne;
+    int m_offsetInArrayPlusOne;
+    int m_rootVariableIndex;
+    int m_variableIndex;
+    char m_bitIndex;
+    char m_bindingType;
+    char m_memberType;
+    char m_variableType;
+    char m_flags;
+    Binding(const char* p) throw() : m_memberPath(p) {}
     void* operator new(unsigned long long, void* p) throw() { return p; }
     void operator delete(void*, void*) throw() {}
 };
-struct BindingArray {
+struct hkArray_hkbVariableBindingSet_Binding {
     Binding* m_data;
     int m_size;
     int m_capacityAndFlags;
@@ -138,7 +138,7 @@ struct BindingArray {
 class hkbVariableBindingSet {
 public:
     char base[0x10];
-    BindingArray m_bindings;
+    hkArray_hkbVariableBindingSet_Binding m_bindings;
     int m_indexOfBindingToEnable;
     void addBinding(const char* memberPath, int variableIndex, int bindingType, int bitIndex);
 };
@@ -147,16 +147,16 @@ void hkbVariableBindingSet::addBinding(const char* memberPath, int variableIndex
     if (hkString::strCmp(memberPath, "enable") == 0)
         m_indexOfBindingToEnable = m_bindings.m_size;
     Binding binding(memberPath);
-    binding.memberClass = 0;
-    binding.offsetInObjectPlusOne = 0;
-    binding.offsetInArrayPlusOne = 0;
-    binding.rootVariableIndex = -1;
-    binding.variableIndex = variableIndex;
-    binding.bitIndex = (char)bitIndex;
-    binding.bindingType = (char)bindingType;
-    binding.memberType = 0;
-    binding.variableType = -1;
-    binding.flags = 0;
+    binding.m_memberClass = 0;
+    binding.m_offsetInObjectPlusOne = 0;
+    binding.m_offsetInArrayPlusOne = 0;
+    binding.m_rootVariableIndex = -1;
+    binding.m_variableIndex = variableIndex;
+    binding.m_bitIndex = (char)bitIndex;
+    binding.m_bindingType = (char)bindingType;
+    binding.m_memberType = 0;
+    binding.m_variableType = -1;
+    binding.m_flags = 0;
     if (m_bindings.m_size == (m_bindings.m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, &m_bindings, sizeof(Binding));
     Binding* dst = m_bindings.m_data + m_bindings.m_size;
@@ -216,15 +216,15 @@ namespace ns_hkbVariableBindingSet_removeAllBindings {
 
 struct Binding
 {
-    hkStringPtr unknown000;
+    hkStringPtr m_memberPath;
     uint8_t unknown008[0x20];
 };
 
 struct hkbVariableBindingSet
 {
     uint8_t unknown000[0x10];
-    Binding* bindings;
-    int count;
+    Binding* m_bindings_m_data;
+    int m_bindings_m_size;
     uint8_t unknown01c[0x4];
     int m_indexOfBindingToEnable;
     void removeAllBindings();
@@ -232,12 +232,12 @@ struct hkbVariableBindingSet
 
 void hkbVariableBindingSet::removeAllBindings()
 {
-    Binding* bindings = this->bindings;
-    int count = this->count;
+    Binding* bindings = this->m_bindings_m_data;
+    int count = this->m_bindings_m_size;
     for (int index = count - 1; index >= 0; --index)
-        bindings[index].unknown000.~hkStringPtr();
+        bindings[index].m_memberPath.~hkStringPtr();
     m_indexOfBindingToEnable = -1;
-    this->count = 0;
+    this->m_bindings_m_size = 0;
 }
 }   // namespace ns_hkbVariableBindingSet_removeAllBindings
 
@@ -359,11 +359,11 @@ struct hkVariant
     const hkClass* m_class;        // src: PDB 1.10.155
 };
 
-struct hkArrayChar
+struct hkArray_char
 {
     char* m_data;  // src: PDB 1.10.155
     int m_size;    // src: PDB 1.10.155
-    int m_capacity;// src: PDB 1.10.155
+    int m_capacityAndFlags;// src: PDB 1.10.155
 };
 
 struct hkbVariableBindingSet
@@ -395,7 +395,7 @@ extern "C"
 // findMemberByPath writes a full hkClassMember::Type enum. Only the
 // destination in Binding is packed into one byte.
 typedef int MemberTypeOut;
-void* hkbUtils_findMemberByPath(hkbBindable* bindable, const char* path, MemberTypeOut* type, const hkClass** memberClass, const hkClassMember** classMember, hkArrayChar** arrayPtr);
+void* hkbUtils_findMemberByPath(hkbBindable* bindable, const char* path, MemberTypeOut* type, const hkClass** memberClass, const hkClassMember** classMember, hkArray_char** arrayPtr);
 const hkVariant* hkClassMember_getAttribute(const hkClassMember* member, const char* attributeName);
 }
 
@@ -404,7 +404,7 @@ void hkbVariableBindingSet::initMemberOffsetsInternal(Binding& binding, hkbBinda
     const char* memberPath = binding.m_memberPath;
     MemberTypeOut type;
     const hkClassMember* classMember = nullptr;
-    hkArrayChar* arrayPtr = nullptr;
+    hkArray_char* arrayPtr = nullptr;
 
     void* member = hkbUtils_findMemberByPath(
         bindable,
@@ -527,53 +527,53 @@ void hkArrayUtil::destruct<hkbVariableBindingSet::Binding>(
 // @f4 0x1419b6860
 namespace ns_hkbVariableBindingSet_Binding_ctor {
 struct Binding;
-struct Object2;
+struct hkbVariableBindingSet_Binding;
 
 struct Binding
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
-    int m10; // +0x10
-    int m14; // +0x14
-    int m18; // +0x18
-    int m1c; // +0x1c
-    unsigned char m20; // +0x20
-    unsigned char m21; // +0x21
-    unsigned char m22; // +0x22
-    unsigned char m23; // +0x23
-    unsigned char m24; // +0x24
+    void* m_memberClass; // +0x8
+    int m_offsetInObjectPlusOne; // +0x10
+    int m_offsetInArrayPlusOne; // +0x14
+    int m_rootVariableIndex; // +0x18
+    int m_variableIndex; // +0x1c
+    unsigned char m_bitIndex; // +0x20
+    unsigned char m_bindingType; // +0x21
+    unsigned char m_memberType; // +0x22
+    unsigned char m_variableType; // +0x23
+    unsigned char m_flags; // +0x24
 };
 
-struct Object2
+struct hkbVariableBindingSet_Binding
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
-    int m10; // +0x10
-    int m14; // +0x14
-    int m18; // +0x18
-    int m1c; // +0x1c
-    unsigned char m20; // +0x20
-    unsigned char m21; // +0x21
-    unsigned char m22; // +0x22
-    unsigned char m23; // +0x23
-    unsigned char m24; // +0x24
+    void* m_memberClass; // +0x8
+    int m_offsetInObjectPlusOne; // +0x10
+    int m_offsetInArrayPlusOne; // +0x14
+    int m_rootVariableIndex; // +0x18
+    int m_variableIndex; // +0x1c
+    unsigned char m_bitIndex; // +0x20
+    unsigned char m_bindingType; // +0x21
+    unsigned char m_memberType; // +0x22
+    unsigned char m_variableType; // +0x23
+    unsigned char m_flags; // +0x24
 };
 
 void hkStringPtr_ctor_2(void*, void*);
 
-void* hkbVariableBindingSet_Binding_ctor(Object2* apArg1, Binding* apArg2)
+void* hkbVariableBindingSet_Binding_ctor(hkbVariableBindingSet_Binding* apArg1, Binding* apArg2)
 {
     hkStringPtr_ctor_2(apArg1, apArg2);
-    apArg1->m8 = apArg2->m8;
-    apArg1->m10 = apArg2->m10;
-    apArg1->m14 = apArg2->m14;
-    apArg1->m18 = apArg2->m18;
-    apArg1->m1c = apArg2->m1c;
-    apArg1->m20 = apArg2->m20;
-    apArg1->m21 = apArg2->m21;
-    apArg1->m22 = apArg2->m22;
-    apArg1->m23 = apArg2->m23;
-    apArg1->m24 = apArg2->m24;
+    apArg1->m_memberClass = apArg2->m_memberClass;
+    apArg1->m_offsetInObjectPlusOne = apArg2->m_offsetInObjectPlusOne;
+    apArg1->m_offsetInArrayPlusOne = apArg2->m_offsetInArrayPlusOne;
+    apArg1->m_rootVariableIndex = apArg2->m_rootVariableIndex;
+    apArg1->m_variableIndex = apArg2->m_variableIndex;
+    apArg1->m_bitIndex = apArg2->m_bitIndex;
+    apArg1->m_bindingType = apArg2->m_bindingType;
+    apArg1->m_memberType = apArg2->m_memberType;
+    apArg1->m_variableType = apArg2->m_variableType;
+    apArg1->m_flags = apArg2->m_flags;
     return apArg1;
 }
 }   // namespace ns_hkbVariableBindingSet_Binding_ctor
@@ -590,21 +590,21 @@ public:
     hkStringPtr(char const*);
     ~hkStringPtr();
 
-    uint8_t data[0x8];
+    uint8_t m_stringAndFlag[0x8];
 };
 
-struct hkEnum_enum_hkbVariableBindingSet_Binding_Bindin_40c9
+struct hkEnum_hkbVariableBindingSet_Binding_BindingType_signed_char
 {
-    hkEnum_enum_hkbVariableBindingSet_Binding_Bindin_40c9(uint8_t aunk00) : unk00(aunk00) {}
+    hkEnum_hkbVariableBindingSet_Binding_BindingType_signed_char(uint8_t aunk00) : m_storage(aunk00) {}
 
-    uint8_t unk00;   // 00
+    uint8_t m_storage;   // 00
 };
 
-struct hkEnum_enum_hkClassMember_Type_unsigned_char
+struct hkEnum_hkClassMember_Type_unsigned_char
 {
-    hkEnum_enum_hkClassMember_Type_unsigned_char() : unk00(0) {}
+    hkEnum_hkClassMember_Type_unsigned_char() : m_storage(0) {}
 
-    uint8_t unk00;   // 00
+    uint8_t m_storage;   // 00
 };
 
 struct hkFlags_enum_hkbVariableBindingSet_Binding_Inter_478d
@@ -629,8 +629,8 @@ public:
     int m_rootVariableIndex;   // 18
     int m_variableIndex;   // 1C
     char m_bitIndex;   // 20
-    hkEnum_enum_hkbVariableBindingSet_Binding_Bindin_40c9 m_bindingType;   // 21 hkEnum<enum hkbVariableBindingSet::Binding::BindingType,signed char>
-    hkEnum_enum_hkClassMember_Type_unsigned_char m_memberType;   // 22 hkEnum<enum hkClassMember::Type,unsigned char>
+    hkEnum_hkbVariableBindingSet_Binding_BindingType_signed_char m_bindingType;   // 21 hkEnum<enum hkbVariableBindingSet::Binding::BindingType,signed char>
+    hkEnum_hkClassMember_Type_unsigned_char m_memberType;   // 22 hkEnum<enum hkClassMember::Type,unsigned char>
     char m_variableType;   // 23
     hkFlags_enum_hkbVariableBindingSet_Binding_Inter_478d m_flags;   // 24 hkFlags<enum hkbVariableBindingSet::Binding::InternalBindingFlags,signed char>
 };
@@ -864,30 +864,30 @@ template class hkArrayBase<hkbVariableBindingSet::Binding>;
 
 // @f4 0x1419b6bb0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbVariableBindingSet_Binding_pushBack {
-struct Object;
+struct hkArrayBase_hkbVariableBindingSet_Binding;
 struct Binding;
 struct Object3;
 
-struct Object
+struct hkArrayBase_hkbVariableBindingSet_Binding
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    int m_capacityAndFlags; // +0xc
 };
 
 struct Binding
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
-    int m10; // +0x10
-    int m14; // +0x14
-    int m18; // +0x18
-    int m1c; // +0x1c
-    unsigned char m20; // +0x20
-    unsigned char m21; // +0x21
-    unsigned char m22; // +0x22
-    unsigned char m23; // +0x23
-    unsigned char m24; // +0x24
+    void* m_memberClass; // +0x8
+    int m_offsetInObjectPlusOne; // +0x10
+    int m_offsetInArrayPlusOne; // +0x14
+    int m_rootVariableIndex; // +0x18
+    int m_variableIndex; // +0x1c
+    unsigned char m_bitIndex; // +0x20
+    unsigned char m_bindingType; // +0x21
+    unsigned char m_memberType; // +0x22
+    unsigned char m_variableType; // +0x23
+    unsigned char m_flags; // +0x24
 };
 
 struct Object3
@@ -906,32 +906,32 @@ struct Object3
 };
 
 void hkStringPtr_ctor_2(void*, void*);
-void hkArrayUtil_reserveMore(void*, Object*, int);
+void hkArrayUtil_reserveMore(void*, hkArrayBase_hkbVariableBindingSet_Binding*, int);
 
-void hkArrayBase_hkbVariableBindingSet_Binding_pushBack(Object* apArg1, void* alloc, Binding* t)
+void hkArrayBase_hkbVariableBindingSet_Binding_pushBack(hkArrayBase_hkbVariableBindingSet_Binding* apArg1, void* alloc, Binding* t)
 {
-    if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
+    if (apArg1->m_size == (apArg1->m_capacityAndFlags & 0x3fffffff))
     {
         hkArrayUtil_reserveMore(alloc, apArg1, 0x28);
     }
-    void* value4 = (uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40;
-    if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40) != 0)
+    void* value4 = (uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 40;
+    if (((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 40) != 0)
     {
-        Object3* value2 = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40);
-        hkStringPtr_ctor_2((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40, t);
-        value2->m8 = t->m8;
-        value2->m10 = t->m10;
-        value2->m14 = t->m14;
-        value2->m18 = t->m18;
-        value2->m1c = t->m1c;
-        value2->m20 = t->m20;
-        value2->m21 = t->m21;
-        value2->m22 = t->m22;
-        value2->m23 = t->m23;
-        value2->m24 = t->m24;
+        Object3* value2 = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 40);
+        hkStringPtr_ctor_2((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 40, t);
+        value2->m8 = t->m_memberClass;
+        value2->m10 = t->m_offsetInObjectPlusOne;
+        value2->m14 = t->m_offsetInArrayPlusOne;
+        value2->m18 = t->m_rootVariableIndex;
+        value2->m1c = t->m_variableIndex;
+        value2->m20 = t->m_bitIndex;
+        value2->m21 = t->m_bindingType;
+        value2->m22 = t->m_memberType;
+        value2->m23 = t->m_variableType;
+        value2->m24 = t->m_flags;
         value4 = value2;
     }
-    ++apArg1->m8;
+    ++apArg1->m_size;
 }
 }   // namespace ns_hkArrayBase_hkbVariableBindingSet_Binding_pushBack
 
@@ -1004,7 +1004,7 @@ struct Binding
     char pad08[0x20];
 };
 
-struct hkArray_Binding
+struct hkArray_hkbVariableBindingSet_Binding
 {
     enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
 
@@ -1015,7 +1015,7 @@ struct hkArray_Binding
     int m_capacityAndFlags;                 // 0x0C
 };
 
-void hkArray_Binding::hkArray_clearAndDeallocate_hkbVariableBindingSet()
+void hkArray_hkbVariableBindingSet_Binding::hkArray_clearAndDeallocate_hkbVariableBindingSet()
 {
     Binding* data = m_data;
     for (int i = m_size - 1; i >= 0; --i)

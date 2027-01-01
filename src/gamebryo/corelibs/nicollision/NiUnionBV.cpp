@@ -14,7 +14,7 @@
 
 // @f4 0x141bf1f50  gamebryo/corelibs/nicollision/NiUnionBV.cpp:355
 namespace ns_NiUnionBV_LoadBinary {
-struct NiBinaryStream{virtual void v0();virtual void v1();virtual void Seek();virtual void GetPosition();virtual void GetBufferInfo();virtual size_t Read(void*,unsigned);size_t read;};struct NiStream{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;void* field1e8;void* field1f0;void* field1f8;void* field200;void* field208;void* field210;void* field218;void* field220;void* field228;void* field230;void* field238;void* field240;void* field248;void* field250;void* field258;void* field260;void* field268;void* field270;void* field278;void* field280;void* field288;void* field290;void* field298;void* field2a0;void* field2a8;void* field2b0;void* field2b8;void* field2c0;void* field2c8;void* field2d0;void* field2d8;void* field2e0;void* field2e8;void* field2f0;void* field2f8;void* field300;void* field308;void* field310;void* field318;void* field320;void* field328;void* field330;void* field338;void* field340;void* field348;void* field350;void* field358;void* field360;void* field368;void* field370;void* field378;void* field380;void* field388;void* field390;NiBinaryStream* reader;void* NiBoundingVolume_CreateFromStream();};struct NiUnionBV{void NiBoundingVolume_LoadBinary(NiStream*);void NiUnionBV_AddBoundingVolume(void*);void NiUnionBV_LoadBinary(NiStream*);};void NiUnionBV::NiUnionBV_LoadBinary(NiStream* stream){NiBoundingVolume_LoadBinary(stream);unsigned uiSize;NiBinaryStream* reader=stream->reader;reader->read+=reader->Read(&uiSize,4);for(unsigned i=0;i<uiSize;++i)NiUnionBV_AddBoundingVolume(stream->NiBoundingVolume_CreateFromStream());}
+struct NiBinaryStream{virtual void v0();virtual void v1();virtual void Seek();virtual void GetPosition();virtual void GetBufferInfo();virtual size_t Read(void*,unsigned);size_t m_uiAbsoluteCurrentPos;};struct NiStream{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;void* field1e8;void* field1f0;void* field1f8;void* field200;void* field208;void* field210;void* field218;void* field220;void* field228;void* field230;void* field238;void* field240;void* field248;void* field250;void* field258;void* field260;void* field268;void* field270;void* field278;void* field280;void* field288;void* field290;void* field298;void* field2a0;void* field2a8;void* field2b0;void* field2b8;void* field2c0;void* field2c8;void* field2d0;void* field2d8;void* field2e0;void* field2e8;void* field2f0;void* field2f8;void* field300;void* field308;void* m_pkSearchPath;void* field318;void* m_kObjects_m_pBase;void* field328;void* field330;void* field338;void* m_kObjectSizes_m_pBase;void* field348;void* field350;void* field358;void* m_kTopObjects_m_pBase;void* field368;void* field370;void* field378;void* m_kFixedStrings_m_pBase;void* field388;void* field390;NiBinaryStream* m_pkIstr;void* NiBoundingVolume_CreateFromStream();};struct NiUnionBV{void NiBoundingVolume_LoadBinary(NiStream*);void NiUnionBV_AddBoundingVolume(void*);void NiUnionBV_LoadBinary(NiStream*);};void NiUnionBV::NiUnionBV_LoadBinary(NiStream* stream){NiBoundingVolume_LoadBinary(stream);unsigned uiSize;NiBinaryStream* reader=stream->m_pkIstr;reader->m_uiAbsoluteCurrentPos+=reader->Read(&uiSize,4);for(unsigned i=0;i<uiSize;++i)NiUnionBV_AddBoundingVolume(stream->NiBoundingVolume_CreateFromStream());}
 }   // namespace ns_NiUnionBV_LoadBinary
 
 // @f4 0x141bf1fd0  gamebryo/corelibs/nicollision/NiUnionBV.cpp:368
@@ -63,9 +63,9 @@ public:
     virtual ~NiUnionBV();
 
     void* unk08;
-    NiBoundingVolume** volumes;  // 10 (array storage)
+    NiBoundingVolume** m_kBoundingVolume_m_pBase;  // 10 (array storage)
     uint16_t m_kBoundingVolume_m_usMaxSize;
-    uint16_t volumeCount;        // 1A
+    uint16_t m_kBoundingVolume_m_usSize;        // 1A
 };
 
 // src: modding community (Gamebryo NiBoundingVolume: slot 1 saves the volume to a stream)
@@ -82,10 +82,10 @@ void NiBoundingVolume_SaveBinary(NiUnionBV* volume, NiStream& stream);  // NiBou
 void SaveBinary(NiUnionBV* volume, NiStream& stream)
 {
     NiBoundingVolume_SaveBinary(volume, stream);
-    unsigned int count = volume->volumeCount;
+    unsigned int count = volume->m_kBoundingVolume_m_usSize;
     PairSaveBinary(stream, count);
-    for (unsigned int i = 0; i < volume->volumeCount; ++i) {
-        NiBoundingVolume* pkABV = reinterpret_cast<NiBoundingVolume*>(volume->volumes[i]);
+    for (unsigned int i = 0; i < volume->m_kBoundingVolume_m_usSize; ++i) {
+        NiBoundingVolume* pkABV = reinterpret_cast<NiBoundingVolume*>(volume->m_kBoundingVolume_m_pBase[i]);
         if (pkABV) {
             pkABV->SaveBinary(stream);
         }
@@ -121,9 +121,9 @@ extern "C" void NiUnionBV_dtor(NiUnionBV* self)
 // @f4 0x141bf2110  gamebryo/corelibs/nicollision/NiUnionBV.cpp:51
 namespace ns_NiUnionBV_AddBoundingVolume {
 class NiBoundingVolume;
-struct Array_NiUnionBV_AddBoundingVolume {void* vtable;void** data;unsigned short capacity,end,count,grow;void NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize(unsigned);void Set(unsigned i,void* const& value){if(i>=end){end=(unsigned short)(i+1);if(value)++count;}else if(value){if(!data[i])++count;}else if(data[i])--count;data[i]=value;}unsigned Add(void* const& value){void* element=value;if(!element)return 0xffffffffu;unsigned short i;for(i=0;i<end;++i){if(!data[i]){data[i]=element;++count;return i;}}unsigned n=end;if(n>=capacity)NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize(n+grow);Set(n,value);return n;}};
-struct NiUnionBV {void* first;Array_NiUnionBV_AddBoundingVolume array;void NiUnionBV_AddBoundingVolume(void*);};
-void NiUnionBV::NiUnionBV_AddBoundingVolume(void* pkABV){if(!pkABV)return;for(unsigned i=0;i<array.end;++i)if(pkABV==array.data[i])return;array.Add(pkABV);}
+struct NiTPrimitiveArray_NiBoundingVolume_ptr {void* vtable;void** m_pBase;unsigned short m_usMaxSize,m_usSize,m_usESize,m_usGrowBy;void NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize(unsigned);void Set(unsigned i,void* const& value){if(i>=m_usSize){m_usSize=(unsigned short)(i+1);if(value)++m_usESize;}else if(value){if(!m_pBase[i])++m_usESize;}else if(m_pBase[i])--m_usESize;m_pBase[i]=value;}unsigned Add(void* const& value){void* element=value;if(!element)return 0xffffffffu;unsigned short i;for(i=0;i<m_usSize;++i){if(!m_pBase[i]){m_pBase[i]=element;++m_usESize;return i;}}unsigned n=m_usSize;if(n>=m_usMaxSize)NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize(n+m_usGrowBy);Set(n,value);return n;}};
+struct NiUnionBV {void* first;NiTPrimitiveArray_NiBoundingVolume_ptr m_kBoundingVolume;void NiUnionBV_AddBoundingVolume(void*);};
+void NiUnionBV::NiUnionBV_AddBoundingVolume(void* pkABV){if(!pkABV)return;for(unsigned i=0;i<m_kBoundingVolume.m_usSize;++i)if(pkABV==m_kBoundingVolume.m_pBase[i])return;m_kBoundingVolume.Add(pkABV);}
 }   // namespace ns_NiUnionBV_AddBoundingVolume
 
 // @f4 0x141bf2270  gamebryo/corelibs/nicollision/NiUnionBV.cpp:81
@@ -182,17 +182,17 @@ public:
     virtual ~NiUnionBV();
 
     void* unk08;
-    NiBoundingVolume** volumes;  // 10 (array storage)
+    NiBoundingVolume** m_kBoundingVolume_m_pBase;  // 10 (array storage)
     uint16_t m_kBoundingVolume_m_usMaxSize;
-    uint16_t volumeCount;        // 1A
+    uint16_t m_kBoundingVolume_m_usSize;        // 1A
 };
 
 // src: modding community (NiBoundingVolume::UpdateWorldData, slot 5, here NiUnionBV's) and RTTI. Each member volume
 // is moved into world space from the matching member of the model union.
 void UpdateWorldData(NiUnionBV* bv, const NiUnionBV& kModelABV, const NiTransform& kWorld)
 {
-    for (uint32_t i = 0; i < bv->volumeCount; ++i) {
-        bv->volumes[i]->UpdateWorldData(*kModelABV.volumes[i], kWorld);
+    for (uint32_t i = 0; i < bv->m_kBoundingVolume_m_usSize; ++i) {
+        bv->m_kBoundingVolume_m_pBase[i]->UpdateWorldData(*kModelABV.m_kBoundingVolume_m_pBase[i], kWorld);
     }
 }
 }   // namespace ns_NiUnionBV_UpdateWorldData
@@ -223,7 +223,7 @@ public:
 
 // NiTArray for NiBoundingVolume* - layout from PDB 1.10.155 NiTArray
 // src: PDB 1.10.155
-struct NiTArray_NiBoundingVolumePtr {
+struct NiTPrimitiveArray_NiBoundingVolume_ptr {
     void* vftable;                          // +0x00
     NiBoundingVolume** m_pBase;             // +0x08
     unsigned short m_usMaxSize;             // +0x10
@@ -234,7 +234,7 @@ struct NiTArray_NiBoundingVolumePtr {
 
 class __declspec(align(8)) NiUnionBV : public NiBoundingVolume {
 public:
-    NiTArray_NiBoundingVolumePtr m_kBoundingVolume;   // +0x08
+    NiTPrimitiveArray_NiBoundingVolume_ptr m_kBoundingVolume;   // +0x08
     unsigned int m_uiWhichObjectIntersect;            // +0x20
 
     // Explicitly redeclare Copy from base to ensure vtable resolution
@@ -332,13 +332,13 @@ struct NiBoundingVolume
 
 struct BoundingVolumeList
 {
-    NiBoundingVolume** m_ppkBase;
-    unsigned short m_usUnk04;
+    NiBoundingVolume** m_pBase;
+    unsigned short m_usMaxSize;
     unsigned short m_usSize;
 
     NiBoundingVolume*& GetAt(unsigned int ui)
     {
-        return m_ppkBase[ui];
+        return m_pBase[ui];
     }
     unsigned short GetSize() const
     {
@@ -498,7 +498,7 @@ public:
         bool bCalcNormals, NiPoint3& kNormal0, NiPoint3& kNormal1);
 };
 
-class NiBVArray {
+class NiTPrimitiveArray_NiBoundingVolume_ptr {
 public:
     virtual void Slot0();
     NiBoundingVolume** m_pBase;
@@ -512,7 +512,7 @@ public:
     static bool UnionUnionFindIntersect(float fTime, const NiBoundingVolume& kABV0, const NiPoint3& kV0,
         const NiBoundingVolume& kABV1, const NiPoint3& kV1, float& fIntrTime, NiPoint3& kIntrPt,
         bool bCalcNormals, NiPoint3& kNormal0, NiPoint3& kNormal1);
-    NiBVArray m_kBoundingVolume;
+    NiTPrimitiveArray_NiBoundingVolume_ptr m_kBoundingVolume;
     unsigned int m_uiWhichObjectIntersect;
 };
 
@@ -581,7 +581,7 @@ bool NiUnionBV_UnionTriFindIntersect(float fTime, SearchNode* kABV0, void* kV0, 
 // @f4 0x141bf2bf0  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_ctor {
 // NiTArray<NiBoundingVolume*, NiTMallocInterface<NiBoundingVolume*>> (Gamebryo array of 8-byte NiBoundingVolume* elements: base, max size, size, used size, grow-by).  src: RTTI
-struct NiTArray_NiBoundingVolume {
+struct NiTArray {
     const void* const* vtable;
     void** m_pBase;
     uint16_t m_usMaxSize;
@@ -596,7 +596,7 @@ extern const void* const NiTArray_NiBoundingVolume_NiTMallocInterface_NiBounding
 void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTArray<NiBoundingVolume*, NiTMallocInterface<NiBoundingVolume*>>(maxSize, growBy)
-NiTArray_NiBoundingVolume* ConstructNiTArray_NiBoundingVolume(NiTArray_NiBoundingVolume* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
+NiTArray* ConstructNiTArray_NiBoundingVolume(NiTArray* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_vftable;
     array->m_usMaxSize = uiMaxSize;
@@ -616,7 +616,7 @@ NiTArray_NiBoundingVolume* ConstructNiTArray_NiBoundingVolume(NiTArray_NiBoundin
 namespace ns_NiTPrimitiveArray_NiBoundingVolume_ctor {
 // NiTPrimitiveArray<NiBoundingVolume*>, a NiTArray<NiBoundingVolume*, NiTMallocInterface<NiBoundingVolume*>> (Gamebryo array of 8-byte elements: base, max size, size, used size,
 // grow-by).  src: RTTI
-struct NiTPrimitiveArray_NiBoundingVolume {
+struct NiTPrimitiveArray_NiBoundingVolume_ptr {
     const void* const* vtable;
     void** m_pBase;
     uint16_t m_usMaxSize;
@@ -632,7 +632,7 @@ extern const void* const NiTPrimitiveArray_NiBoundingVolume_vftable[];
 void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTPrimitiveArray<NiBoundingVolume*>(maxSize, growBy) (base constructor inlined)
-NiTPrimitiveArray_NiBoundingVolume* ConstructNiTPrimitiveArray_NiBoundingVolume(NiTPrimitiveArray_NiBoundingVolume* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
+NiTPrimitiveArray_NiBoundingVolume_ptr* ConstructNiTPrimitiveArray_NiBoundingVolume(NiTPrimitiveArray_NiBoundingVolume_ptr* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_vftable;
     array->m_usMaxSize = uiMaxSize;
@@ -690,10 +690,10 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool ali
 template <class T, class Allocator>
 class NiTArray
 {
-    T* elements;
+    T* m_pBase;
 
 public:
-    virtual ~NiTArray() throw() { NiFree_NiMemoryDefines(elements); }
+    virtual ~NiTArray() throw() { NiFree_NiMemoryDefines(m_pBase); }
     NiTArray* NiTPrimitiveArray_NiBoundingVolume_scalar_deleting_dtor(uint32_t flags);
 };
 
@@ -719,41 +719,41 @@ extern const unsigned char NiUnionBV_vftable[];
 extern const unsigned char NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_vftable[];
 extern const unsigned char NiBoundingVolume_vftable[];
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);void NiFree_NiMemoryDefines(void*);
-struct NiUnionBV{const void* vptr;const void* secondary;void* table;void NiUnionBV_RemoveAllBoundingVolumes();NiUnionBV* NiUnionBV_scalar_deleting_dtor(unsigned);};
-NiUnionBV* NiUnionBV::NiUnionBV_scalar_deleting_dtor(unsigned flags){vptr=NiUnionBV_vftable;NiUnionBV_RemoveAllBoundingVolumes();void* data=table;secondary=NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_vftable;NiFree_NiMemoryDefines(data);vptr=NiBoundingVolume_vftable;if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
+struct NiUnionBV{const void* vptr;const void* secondary;void* m_kBoundingVolume_m_pBase;void NiUnionBV_RemoveAllBoundingVolumes();NiUnionBV* NiUnionBV_scalar_deleting_dtor(unsigned);};
+NiUnionBV* NiUnionBV::NiUnionBV_scalar_deleting_dtor(unsigned flags){vptr=NiUnionBV_vftable;NiUnionBV_RemoveAllBoundingVolumes();void* data=m_kBoundingVolume_m_pBase;secondary=NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_vftable;NiFree_NiMemoryDefines(data);vptr=NiBoundingVolume_vftable;if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
 }   // namespace ns_NiUnionBV_scalar_deleting_dtor
 
 // @f4 0x141bf2f30  gamebryo/corelibs/nimain/NiTArray.inl:209
 namespace ns_NiTArray_AddFirstEmpty_NiBoundingVolume {
-struct Array{void* vtable;void** data;unsigned short capacity,end,count,grow;void NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize(unsigned);void Set(unsigned i,void* const& value){if(i>=end){end=(unsigned short)(i+1);if(value)++count;}else if(value){if(!data[i])++count;}else if(data[i])--count;data[i]=value;}unsigned NiTArray_AddFirstEmpty_NiBoundingVolume(void* const&);};
-unsigned Array::NiTArray_AddFirstEmpty_NiBoundingVolume(void* const& value){void* element=value;if(!element)return 0xffffffffu;unsigned short i;for(i=0;i<end;++i){if(!data[i]){data[i]=element;++count;return i;}}unsigned n=end;if(n>=capacity)NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize(n+grow);Set(n,value);return n;}
+struct NiTArray{void* vtable;void** m_pBase;unsigned short m_usMaxSize,m_usSize,m_usESize,m_usGrowBy;void NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize(unsigned);void Set(unsigned i,void* const& value){if(i>=m_usSize){m_usSize=(unsigned short)(i+1);if(value)++m_usESize;}else if(value){if(!m_pBase[i])++m_usESize;}else if(m_pBase[i])--m_usESize;m_pBase[i]=value;}unsigned NiTArray_AddFirstEmpty_NiBoundingVolume(void* const&);};
+unsigned NiTArray::NiTArray_AddFirstEmpty_NiBoundingVolume(void* const& value){void* element=value;if(!element)return 0xffffffffu;unsigned short i;for(i=0;i<m_usSize;++i){if(!m_pBase[i]){m_pBase[i]=element;++m_usESize;return i;}}unsigned n=m_usSize;if(n>=m_usMaxSize)NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize(n+m_usGrowBy);Set(n,value);return n;}
 }   // namespace ns_NiTArray_AddFirstEmpty_NiBoundingVolume
 
 // @f4 0x141bf30e0  gamebryo/corelibs/nimain/NiTArray.inl:151
 namespace ns_NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetAt {
 // src: FNV sparse NiTArray SetAt reference; concrete template identity unknown.
-struct Array{void* vptr;void** data;unsigned short capacity,size,occupied,growth;void NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetAt(unsigned,void* const&);};
-void Array::NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetAt(unsigned uiIndex,void* const& element){if(uiIndex>=size){size=(unsigned short)(uiIndex+1);if(element)++occupied;}else if(element){if(!data[uiIndex])++occupied;}else if(data[uiIndex])--occupied;data[uiIndex]=element;}
+struct NiTArray{void* vptr;void** m_pBase;unsigned short m_usMaxSize,m_usSize,m_usESize,m_usGrowBy;void NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetAt(unsigned,void* const&);};
+void NiTArray::NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetAt(unsigned uiIndex,void* const& element){if(uiIndex>=m_usSize){m_usSize=(unsigned short)(uiIndex+1);if(element)++m_usESize;}else if(element){if(!m_pBase[uiIndex])++m_usESize;}else if(m_pBase[uiIndex])--m_usESize;m_pBase[uiIndex]=element;}
 }   // namespace ns_NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetAt
 
 // @f4 0x141bf3150  gamebryo/corelibs/nimain/NiTArray.inl:189
 namespace ns_NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetAtGrow {
-struct Object
+struct NiTArray
 {
     uint8_t unknown000[0x10];
-    uint16_t count;
+    uint16_t m_usMaxSize;
     uint8_t unknown012[0x4];
-    uint16_t offset;
+    uint16_t m_usGrowBy;
 };
 
-void NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize(Object* object, uint32_t index);
-void NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetAt(Object* object, uint32_t index, void* context);
+void NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize(NiTArray* object, uint32_t index);
+void NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetAt(NiTArray* object, uint32_t index, void* context);
 
-uint32_t NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetAtGrow(Object* object, uint32_t uiIndex, void* element)
+uint32_t NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetAtGrow(NiTArray* object, uint32_t uiIndex, void* element)
 {
-    if (uiIndex >= object->count)
+    if (uiIndex >= object->m_usMaxSize)
     {
-        NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize(object, object->offset + uiIndex);
+        NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize(object, object->m_usGrowBy + uiIndex);
     }
     NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetAt(object, uiIndex, element);
     return uiIndex;
@@ -766,50 +766,50 @@ namespace ns_NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSi
 // block is reallocated, and the vacated slots of the new block are nulled.
 // count tracks the number of non-null entries in the array.
 
-struct PointerArray
+struct NiTArray
 {
     void* vtable;
-    void** data;
-    uint16_t capacity;
-    uint16_t size;
-    uint16_t count;
+    void** m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
+    uint16_t m_usESize;
 };
 
 void* NiMalloc_uint64(size_t size);
 void NiFree_NiMemoryDefines(void* memory);
 
-void NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize(PointerArray* array, uint16_t uiMaxSize)
+void NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize(NiTArray* array, uint16_t uiMaxSize)
 {
-    if (uiMaxSize == array->capacity)
+    if (uiMaxSize == array->m_usMaxSize)
         return;
 
-    if (uiMaxSize < array->size)
+    if (uiMaxSize < array->m_usSize)
     {
-        for (uint16_t i = uiMaxSize; i < array->size; ++i)
+        for (uint16_t i = uiMaxSize; i < array->m_usSize; ++i)
         {
-            if (array->data[i])
+            if (array->m_pBase[i])
             {
-                array->data[i] = 0;
-                --array->count;
+                array->m_pBase[i] = 0;
+                --array->m_usESize;
             }
         }
-        array->size = uiMaxSize;
+        array->m_usSize = uiMaxSize;
     }
 
-    void** pSaveBase = array->data;
-    array->capacity = uiMaxSize;
+    void** pSaveBase = array->m_pBase;
+    array->m_usMaxSize = uiMaxSize;
 
     if (uiMaxSize != 0)
     {
-        array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
-        for (uint16_t i = 0; i < array->size; ++i)
-            array->data[i] = pSaveBase[i];
-        for (uint16_t j = array->size; j < array->capacity; ++j)
-            array->data[j] = 0;
+        array->m_pBase = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
+        for (uint16_t i = 0; i < array->m_usSize; ++i)
+            array->m_pBase[i] = pSaveBase[i];
+        for (uint16_t j = array->m_usSize; j < array->m_usMaxSize; ++j)
+            array->m_pBase[j] = 0;
     }
     else
     {
-        array->data = 0;
+        array->m_pBase = 0;
     }
 
     NiFree_NiMemoryDefines(pSaveBase);
@@ -835,9 +835,9 @@ struct UnknownRecord
     int unk14;
     int unk18;
     int unk1c;
-    int unk20;
+    int m_uiWhichObjectIntersect;
 };
 int NiUnionBV_WhichObjectIntersect(const UnknownRecord* record)
 {
-    return record->unk20;
+    return record->m_uiWhichObjectIntersect;
 }

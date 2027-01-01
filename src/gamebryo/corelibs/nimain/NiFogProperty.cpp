@@ -108,15 +108,15 @@ struct NiFogProperty
 struct Arg1
 {
 	char pad00[0x28];
-	unsigned short u28;
+	unsigned short m_uFlags;
 	char pad2a[0x2];
-	unsigned int u2c;
-	unsigned int u30;
-	unsigned int u34;
-	unsigned int u38;
-	unsigned int u3c;
-	unsigned int u40;
-	unsigned int u44;
+	unsigned int m_fDepth;
+	unsigned int m_kNearColor_r;
+	unsigned int m_kNearColor_g;
+	unsigned int m_kNearColor_b;
+	unsigned int m_kFarColor_r;
+	unsigned int m_kFarColor_g;
+	unsigned int m_kFarColor_b;
 };
 
 void NiProperty_CopyMembers();
@@ -124,15 +124,15 @@ void NiProperty_CopyMembers();
 void NiFogProperty::CopyMembers(Arg1* pkDest)
 {
 	NiProperty_CopyMembers();
-	pkDest->u28 = (unsigned short)u28;
-	pkDest->u2c = u2c;
-	pkDest->u30 = u30;
-	pkDest->u34 = u34;
-	pkDest->u38 = u38;
-	pkDest->u3c = u3c;
-	pkDest->u40 = u40;
+	pkDest->m_uFlags = (unsigned short)u28;
+	pkDest->m_fDepth = u2c;
+	pkDest->m_kNearColor_r = u30;
+	pkDest->m_kNearColor_g = u34;
+	pkDest->m_kNearColor_b = u38;
+	pkDest->m_kFarColor_r = u3c;
+	pkDest->m_kFarColor_g = u40;
 	unsigned int u442 = m_kFarColor_b;
-	pkDest->u44 = u442;
+	pkDest->m_kFarColor_b = u442;
 }
 }   // namespace ns_NiFogProperty_CopyMembers
 
@@ -161,9 +161,9 @@ struct NiStream {
 // NiFogProperty layout: the fields the loader touches.
 struct NiFogProperty {
     unsigned char inherited[0x28];
-    uint16_t fogMode;
-    uint32_t fogDensity;
-    float color[3];
+    uint16_t m_uFlags;
+    uint32_t m_fDepth;
+    float m_kNearColor[3];
 };
 
 // src: NiFogProperty_LoadBinary (name unknown; owner NiFogProperty virtual slot 27).
@@ -174,10 +174,10 @@ void NiFogProperty_LoadBinary(NiFogProperty* self, NiStream& kStream)
 {
     NiProperty_LoadBinary(self, &kStream);
     NiBinaryStream* stream = kStream.m_pkIstr;
-    stream->m_uiAbsoluteCurrentPos += stream->read(&self->fogMode, 2);
+    stream->m_uiAbsoluteCurrentPos += stream->read(&self->m_uFlags, 2);
     stream = kStream.m_pkIstr;
-    stream->m_uiAbsoluteCurrentPos += stream->read(&self->fogDensity, 4);
-    NiColor_LoadBinary(&self->color, &kStream);
+    stream->m_uiAbsoluteCurrentPos += stream->read(&self->m_fDepth, 4);
+    NiColor_LoadBinary(&self->m_kNearColor, &kStream);
 }
 }   // namespace ns_NiFogProperty_LoadBinary
 
@@ -378,17 +378,17 @@ struct NiBinaryStream {
 };
 
 // The reader's stream sits at +0x398.  src: reasoned name
-struct Reader {
+struct NiStream {
     char unknown000[0x398];
-    NiBinaryStream* stream;
+    NiBinaryStream* m_pkIstr;
 
     void NiStreamLoadBinary_NiTFlags_unsigned_short_NiFogProperty(void* buffer);
 };
 
 // Reads 2 bytes and moves the stream on by what was read.
-void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_NiFogProperty(void* value)
+void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_short_NiFogProperty(void* value)
 {
-    NiBinaryStream* s = stream;
+    NiBinaryStream* s = m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(value, 2);
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiFogProperty
@@ -408,17 +408,17 @@ struct NiBinaryStream {
 };
 
 // The reader's stream sits at +0x3a0.  src: reasoned name
-struct Reader {
+struct NiStream {
     char unknown000[0x3a0];
-    NiBinaryStream* stream;
+    NiBinaryStream* m_pkOstr;
 
     void NiStreamSaveBinary_NiTFlags_unsigned_short_NiFogProperty(void* buffer);
 };
 
 // Reads 2 bytes and moves the stream on by what was read.
-void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_NiFogProperty(void* value)
+void NiStream::NiStreamSaveBinary_NiTFlags_unsigned_short_NiFogProperty(void* value)
 {
-    NiBinaryStream* s = stream;
+    NiBinaryStream* s = m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(value, 2);
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiFogProperty
@@ -452,8 +452,8 @@ public:
     NiFogProperty() throw();
     virtual void DeleteThis();
 
-    uint16_t flags;             // 0x28
-    float depth;                // 0x2c
+    uint16_t m_uFlags;             // 0x28
+    float m_fDepth;                // 0x2c
     Colors colors;    // 0x30
 };
 
@@ -462,9 +462,9 @@ NiFogProperty::NiFogProperty() throw()
     colors.q[0] = 0;
     colors.q[1] = 0;
     colors.q[2] = 0;
-    flags = 0;
-    depth = 1.0f;
-    uint16_t* w = &flags;
+    m_uFlags = 0;
+    m_fDepth = 1.0f;
+    uint16_t* w = &m_uFlags;
     *w &= 0xfff9;
     colors.c1[0] = NiColor_BLACK;
     colors.c1[1] = NiColor_BLACK_g;
@@ -482,26 +482,26 @@ NiFogProperty::NiFogProperty() throw()
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiFogProperty_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -561,7 +561,7 @@ public:
     virtual void Unk00();
     virtual void DeleteThis();  // 08
 
-        volatile long refCount;  // 08
+        volatile long m_uiRefCount;  // 08
 };
 
 struct Object {
@@ -572,7 +572,7 @@ struct Object {
 
 void Object::NiPointer_NiFogProperty_Release(NiFogProperty* apObject)
 {
-    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+    if (apObject && _InterlockedDecrement(&apObject->m_uiRefCount) == 0) {
         apObject->DeleteThis();
     }
 }
@@ -589,12 +589,12 @@ class BitFieldMerge
 public:
     BitFieldMerge* Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos);
 
-    unsigned short m_field;   // +0x00
+    unsigned short Flags;   // +0x00
 };
 
 BitFieldMerge* BitFieldMerge::Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos)
 {
-    m_field = (unsigned short)((m_field & ~aMask) | (aVal << aPos));
+    Flags = (unsigned short)((Flags & ~aMask) | (aVal << aPos));
     return this;
 }
 

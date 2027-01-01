@@ -344,10 +344,10 @@ namespace ns_hkpTwistLimitConstraintAtom_ctor {
 // addr: 0x14192ca70
 // src: REASONED: small value/type descriptor constructor
 
-struct Value
+struct hkEnum_hkpConstraintAtom_AtomType_unsigned_short
 {
-    unsigned short m_bits;
-    Value(int v) { m_bits = (unsigned short)v; }
+    unsigned short m_storage;
+    hkEnum_hkpConstraintAtom_AtomType_unsigned_short(int v) { m_storage = (unsigned short)v; }
 };
 
 class Descriptor
@@ -355,7 +355,7 @@ class Descriptor
 public:
     Descriptor();
 
-    Value m_value;  // +0x00
+    hkEnum_hkpConstraintAtom_AtomType_unsigned_short m_value;  // +0x00
     unsigned char   m_type;   // +0x02
 };
 

@@ -106,7 +106,7 @@ public:
         return m_kChildren.GetAt(i);
     }
     NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;   // 0x120
-    unsigned int m_uiAccumulatedNodeCount;
+    unsigned int DirtyState;
     char pad13c[4];
 };
 
@@ -568,15 +568,15 @@ class NiAVObject {
 public:
     NiAVObjectVirtuals *pVirtuals;
     char objectData[0xa8];
-    NiBound WorldBound;
+    NiBound m_kWorldBound;
     char properties[0x48];
-    unsigned __int64 uiFlags;
+    unsigned __int64 m_uFlags;
     NiNode *IsNode() { return pVirtuals->IsNode(this); }
     void *IsSwitchNode() { return pVirtuals->IsSwitchNode(this); }
-    bool QAppCulled() const { return (uiFlags & 1) != 0; }
-    bool QFlag14() const { return ((uiFlags >> 14) & 1) != 0; }
-    bool QCastsShadow() const { return !((uiFlags >> 40) & 1); }
-    const NiBound &QWorldBound() const { return WorldBound; }
+    bool QAppCulled() const { return (m_uFlags & 1) != 0; }
+    bool QFlag14() const { return ((m_uFlags >> 14) & 1) != 0; }
+    bool QCastsShadow() const { return !((m_uFlags >> 40) & 1); }
+    const NiBound &QWorldBound() const { return m_kWorldBound; }
 };
 class NiNode : public NiAVObject {
 public:
@@ -623,16 +623,16 @@ struct CullingBatch {
 };
 class BSCullingGroup {
 public:
-    unsigned char cullingData[0x60];
-    SmallRecordQueue smallRecords;
+    unsigned char pCullingPlanes[0x60];
+    SmallRecordQueue kP1SubGroupA;
     CullingBatch firstPrimary;
     CullingBatch secondPrimary;
     CullingBatch secondary;
-    BSCompoundFrustum* firstPending;
-    NiCamera* lastPending;
-    bool bState;
+    BSCompoundFrustum* pCompoundFrustum;
+    NiCamera* pCamera;
+    bool bUseExistingVis;
     bool bActive;
-    bool bSkipShadow;
+    bool bIgnorePrecull;
     void StartAdding(const NiCamera *apCamera);
     void SetCompoundFrustum(BSCompoundFrustum *apCompoundFrustum);
     void Add(NiAVObject *apObj, const NiBound &aBound, unsigned int aFlags);
@@ -692,7 +692,7 @@ struct ObjectArray : BSTArray<NiAVObject *, BSTArrayHeapAllocator> {
 };
 struct BSPortalGraph {
     char graphData[0x58];
-    ObjectArray AlwaysRenderArray;
+    ObjectArray m_kAlwaysRenderChildren;
 };
 struct BSPortalGraphEntry {
     char entryData[0x10];
@@ -709,7 +709,7 @@ class BSGeometryListCullingProcess : public BSCullingProcess {
 public:
     void ClearCollectedGeometry();
     char cullingData[0x18];
-    const NiCamera *pCamera;
+    const NiCamera *m_pkCamera;
     char cullingData2[0x130];
     BSPortalGraphEntry *pPortalGraphEntry;
     char cullingData3[0x30];
@@ -732,7 +732,7 @@ public:
 class BSShaderAccumulator {
 public:
     char accumulatorData[0x10];
-    const NiCamera *pCamera;
+    const NiCamera *m_pkCamera;
 };
 struct CameraHolder {
     char holderData[0x18];
@@ -800,7 +800,7 @@ void MainAccum() {
     DrawWorld_pDrawWorldGeomListCullProc1->ClearCollectedGeometry();
     DrawWorld_p1stPerson->SetEnabled(true);
     BSPortalGraphEntry *pentry = DrawWorld_pDrawWorldGeomListCullProc0->pPortalGraphEntry;
-    DrawWorld_spDrawWorldAccum->pCamera = DrawWorld_pVisCamera;
+    DrawWorld_spDrawWorldAccum->m_pkCamera = DrawWorld_pVisCamera;
     BSGraphics_gState.SetCameraData(DrawWorld_pVisCamera, false, 0.0f, 1.0f);
     BSShaderManager_spCamera = DrawWorld_pVisCamera;
     DrawWorld_pCullingProcess->pCamera = DrawWorld_pVisCamera;
@@ -814,7 +814,7 @@ void MainAccum() {
     DrawWorld_kCullingGroup[0].StartAdding(DrawWorld_pVisCamera);
     DrawWorld_kCullingGroup[0].bActive = true;
     DrawWorld_kCullingGroup[0].SetCompoundFrustum(pfrustum);
-    DrawWorld_kCullingGroup[0].bSkipShadow = bforlocalshadowsonly;
+    DrawWorld_kCullingGroup[0].bIgnorePrecull = bforlocalshadowsonly;
     DrawWorld_kCullingGroup[1].StartAdding(DrawWorld_pVisCamera);
     DrawWorld_kCullingGroup[1].bActive = true;
     DrawWorld_kCullingGroup[1].SetCompoundFrustum(pfrustum);
@@ -825,10 +825,10 @@ void MainAccum() {
     if (!BSPreCulledObjects::QEnabled() || bforlocalshadowsonly) {
         BSPortalGraph *pgraph = pentry->pPortalGraph;
         BSCullingGroup &rcullingGroup = DrawWorld_kRoomAndPortalGroups[DrawWorld_kRoomAndPortalGroups.AddDefault()];
-        rcullingGroup.StartAdding(DrawWorld_pDrawWorldGeomListCullProc0->pCamera);
+        rcullingGroup.StartAdding(DrawWorld_pDrawWorldGeomListCullProc0->m_pkCamera);
         rcullingGroup.bActive = true;
         rcullingGroup.SetCompoundFrustum(0);
-        for (NiAVObject *&object : pgraph->AlwaysRenderArray) {
+        for (NiAVObject *&object : pgraph->m_kAlwaysRenderChildren) {
             if (object->QAppCulled())
                 continue;
             NiNode *pnode = object->IsNode();
@@ -901,9 +901,9 @@ void MainAccum() {
     DrawWorld_pDrawWorldGeomListCullProc1->SetAccumulator(0);
     if (pfrustum)
         pfrustum->PrethreadOpList();
-    DrawWorld_pDrawWorldGeomListCullProc0->pCamera = DrawWorld_pVisCamera;
+    DrawWorld_pDrawWorldGeomListCullProc0->m_pkCamera = DrawWorld_pVisCamera;
     DrawWorld_pDrawWorldGeomListCullProc0->pCompoundFrustum = pfrustum;
-    DrawWorld_pDrawWorldGeomListCullProc1->pCamera = DrawWorld_pVisCamera;
+    DrawWorld_pDrawWorldGeomListCullProc1->m_pkCamera = DrawWorld_pVisCamera;
     DrawWorld_pDrawWorldGeomListCullProc1->pCompoundFrustum = pfrustum;
     BSShaderUtil::AccumulateSceneArray(DrawWorld_pVisCamera, DrawWorld_kAccumOneA, *DrawWorld_pDrawWorldGeomListCullProc0, false);
     BSShaderUtil::AccumulateSceneArray(DrawWorld_pVisCamera, DrawWorld_kAccumTwoA, *DrawWorld_pDrawWorldGeomListCullProc1, false);
@@ -948,9 +948,9 @@ namespace ns_DrawWorld_Restore1stPersonToWorld {
 class NiAVObject : public NiRefObject {
 public:
     char pad10[0x60 - 0x10];
-    NiPoint3 m_kLocalTranslate;  // 60
+    NiPoint3 m_kLocal_m_Translate;  // 60
     char pad6c[0xa0 - 0x6c];
-    NiPoint3 m_kWorldTranslate;  // A0
+    NiPoint3 m_kWorld_m_Translate;  // A0
     char padac[0x108 - 0xac];
     unsigned __int64 m_uFlags;   // 108
 };
@@ -1054,9 +1054,9 @@ void DrawWorld::Restore1stPersonToWorld()
         DrawWorld_Additional1stPersonGeom.base.size = 0;
     }
 
-    DrawWorld_sp1stPersonCamera->m_kWorldTranslate = DrawWorld_k1stPersonCameraLocation;
+    DrawWorld_sp1stPersonCamera->m_kWorld_m_Translate = DrawWorld_k1stPersonCameraLocation;
     BSThreadStagesManager::SetThreadStage(DrawWorld_ui1stPersonThreadStage);
-    DrawWorld_pShadowSceneNode->kEyePosition = DrawWorld_pCamera->pEyeObject->m_kLocalTranslate;
+    DrawWorld_pShadowSceneNode->kEyePosition = DrawWorld_pCamera->pEyeObject->m_kLocal_m_Translate;
     BSShaderManager::SetRenderMode(0);
 }
 }   // namespace ns_DrawWorld_Restore1stPersonToWorld
@@ -1295,11 +1295,11 @@ namespace BSResource
     struct EntryBase
     {
         char pad_00[0xc];
-        volatile unsigned int uiCtrl;   // 0x0c (atomic state word, updated via interlocked ops)
+        volatile unsigned int Ctrl;   // 0x0c (atomic state word, updated via interlocked ops)
 
         bool IsLoaded() const
         {
-            unsigned int uiState = uiCtrl & 0x70000000;
+            unsigned int uiState = Ctrl & 0x70000000;
             return uiState == 0x30000000 || uiState == 0x40000000;
         }
     };
@@ -1747,14 +1747,14 @@ public:
     enum CullMode { kNormal, kAllPass };
 
     void SetCamera(const NiCamera* camera) { m_pkCamera = camera; }
-    void SetCullMode(CullMode mode) { m_cullMode = mode; }
+    void SetCullMode(CullMode mode) { kCullMode = mode; }
     void SetAccumulator(NiAccumulator* accumulator);
 
 private:
     unsigned char stateBeforeCamera[0x18];
     const NiCamera* m_pkCamera;
     unsigned char stateBeforeCullMode[0x138];
-    CullMode m_cullMode;
+    CullMode kCullMode;
 };
 
 class ImageSpaceManager

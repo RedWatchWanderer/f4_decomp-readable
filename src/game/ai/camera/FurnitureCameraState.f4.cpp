@@ -47,13 +47,13 @@ private:
 
 template <class T> class NiPointer {
 public:
-    NiPointer() : ptr(0) {}
-    ~NiPointer() { if (ptr) ptr->DecRefCount(); }
-    T* get() const { return ptr; }
-    T* operator->() const { return ptr; }
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
+    T* get() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
 
 private:
-    T* ptr;
+    T* m_pObject;
 };
 
 class PlayerCamera : public TESCamera {

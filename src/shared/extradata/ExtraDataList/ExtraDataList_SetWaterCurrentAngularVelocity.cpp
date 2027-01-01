@@ -22,7 +22,7 @@ namespace BSCurrent
     public:
         enum TYPE { NONE };
         uint8_t pad00[0x10];
-        __m128 velocity;            // 0x10
+        __m128 Angular;            // 0x10
     };
 
     class ActionArray
@@ -65,7 +65,7 @@ void ExtraDataList::SetWaterCurrentAngularVelocity(const NiPoint3& arVelocity)
         }
         else
         {
-            BSCurrent::Velocities::SetVel(vang, pglobalAction->velocity);
+            BSCurrent::Velocities::SetVel(vang, pglobalAction->Angular);
         }
     }
 }

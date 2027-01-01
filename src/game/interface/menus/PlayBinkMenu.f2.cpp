@@ -5,26 +5,26 @@
 // src: reasoned layout: the object at +0x18 of the UI singleton, its count at +0x30
 struct BinkMenuStack {
     uint8_t unk00[0x30];
-    uint32_t count;  // 30
+    uint32_t ePlayingState;  // 30
 
     bool HasEntries() const
     {
-        return count != 0;
+        return ePlayingState != 0;
     }
 };
 
 // src: reasoned layout from this function (a UI singleton)
 struct BinkUIView {
     void* unk00;
-    void* unk08;
-    void* unk10;
-    BinkMenuStack* stack;  // 18
+    void* hMovieLoadingThreadHandle;
+    void* hSequenceThreadHandle;
+    BinkMenuStack* pCurrentMovie;  // 18
     uint8_t unk20[0x21];
-    bool unk41;            // 41
+    bool bStopSequence;            // 41
 
     bool HasMenus() const
     {
-        return stack ? stack->HasEntries() : false;
+        return pCurrentMovie ? pCurrentMovie->HasEntries() : false;
     }
 };
 
@@ -40,40 +40,40 @@ void MoviePlayer_StopSequence(BinkUIView* ui);                                  
 // src: modding community (Scaleform GFx::Value as the game uses it: object interface, type, data). Only what this
 // function needs: a bool value, the managed-bit release, the display-object test and SetMember.
 struct BinkMenuValue {
-    void* objectInterface;  // 00
-    uint32_t type;          // 08 2 = bool; 0x40 = managed
+    void* pObjectInterface;  // 00
+    uint32_t Type;          // 08 2 = bool; 0x40 = managed
     uint32_t pad0C;
-    void* data;             // 10
+    void* mValue;             // 10
 
-    BinkMenuValue(bool value) : objectInterface(0), type(2)
+    BinkMenuValue(bool value) : pObjectInterface(0), Type(2)
     {
-        *reinterpret_cast<bool*>(&data) = value;
+        *reinterpret_cast<bool*>(&mValue) = value;
     }
     ~BinkMenuValue()
     {
         if (IsManagedValue()) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, data);
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue);
         }
     }
     bool IsManagedValue() const
     {
-        return ((type >> 6) & 1) != 0;
+        return ((Type >> 6) & 1) != 0;
     }
     bool IsDisplayObject() const
     {
-        return (type & 0x8F) == 10;
+        return (Type & 0x8F) == 10;
     }
     bool SetMember(const char* name, const BinkMenuValue& value)
     {
-        return Scaleform_GFx_Value_ObjectInterface_SetMember(objectInterface, data, name, value, IsDisplayObject());
+        return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, mValue, name, value, IsDisplayObject());
     }
 };
 
 // src: reasoned layout from this function: the button event (its value at +0x38, held time at +0x3C)
 struct BinkButtonEvent {
     uint8_t unk00[0x38];
-    float value;        // 38
-    float heldDownSecs; // 3C
+    float fValue;        // 38
+    float fHeldDownSecs; // 3C
 };
 
 // src: RTTI (.?AVPlayBinkMenu@@, its BSInputEventUser part); fields from this function
@@ -112,7 +112,7 @@ struct PlayBinkMenuButtonView {
 // closes the menu.
 void OnButtonEvent(PlayBinkMenuButtonView* menu, BinkButtonEvent* apEvent)
 {
-    if (apEvent->value == 0.0f && !(0.0f > apEvent->heldDownSecs)) {
+    if (apEvent->fValue == 0.0f && !(0.0f > apEvent->fHeldDownSecs)) {
         if (menu->unkE0 == 0) {
             menu->menuObject.SetMember("allowConfirm", BinkMenuValue(true));
             menu->unkE0 = menu->unkD8;

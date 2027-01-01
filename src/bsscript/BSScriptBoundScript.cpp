@@ -548,7 +548,7 @@ extern void *BSScript_BoundScript_scalar_deleting_dtor(void *, unsigned) throw()
 
 class BSFixedString {
 public:
-  const char *data;
+  const char *pData;
   BSFixedString() throw();
   BSFixedString(const BSFixedString &) throw();
   BSFixedString &operator=(const BSFixedString &) throw();
@@ -583,14 +583,14 @@ public:
     BSFixedString name;
     SimpleValue value;
   };
-  volatile long refCount;
+  volatile long uiRefCount;
   BSFixedString sType;
   DiffType eDiffType : 3;
   unsigned uiPropertyCount : 29;
 
   __forceinline BoundScript(const BSFixedString &asType, DiffType aeDiff,
                             unsigned count) throw()
-      : refCount(0), sType(asType), eDiffType(aeDiff), uiPropertyCount(count) {
+      : uiRefCount(0), sType(asType), eDiffType(aeDiff), uiPropertyCount(count) {
     for (unsigned i = 0; i < uiPropertyCount; ++i)
       new (&properties()[i]) PropertySetting();
   }
@@ -603,13 +603,13 @@ public:
 };
 
 struct BoundScriptPtr {
-  BoundScript *p;
+  BoundScript *pPtr;
 };
 
 struct MapEntry {
-  BSFixedString key;
-  BoundScript::SimpleValue value;
-  void *next;
+  BSFixedString Key;
+  BoundScript::SimpleValue Value;
+  void *pNext;
 };
 struct ScrapMap {
   void *vtable;
@@ -619,7 +619,7 @@ struct ScrapMap {
 };
 
 static __forceinline bool IsEmpty(const MapEntry *cur, const MapEntry *end) throw() {
-  return cur < end && cur->next == 0;
+  return cur < end && cur->pNext == 0;
 }
 
 struct MemoryContext {
@@ -637,12 +637,12 @@ void BoundScript::Create(BoundScriptPtr &arOutResult, const BSFixedString &asTyp
   unsigned count = arMap.capacity - arMap.freeSlots;
   void *mem = MemoryManager::Instance().Allocate(((unsigned __int64)count << 5) + 0x18, 0, false);
   BoundScript *script = mem ? new (mem) BoundScript(asType, aeDiffType, count) : 0;
-  BoundScript *old = arOutResult.p;
+  BoundScript *old = arOutResult.pPtr;
   if (script != old) {
     if (script)
-      _InterlockedIncrement(&script->refCount);
-    arOutResult.p = script;
-    if (old && _InterlockedDecrement(&old->refCount) == 0)
+      _InterlockedIncrement(&script->uiRefCount);
+    arOutResult.pPtr = script;
+    if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
       BSScript_BoundScript_scalar_deleting_dtor(old, 1);
   }
   MapEntry *it = 0, *last = 0;
@@ -656,15 +656,15 @@ void BoundScript::Create(BoundScriptPtr &arOutResult, const BSFixedString &asTyp
   unsigned idx = 0;
   while (it != end) {
     PropertySetting &dst = *reinterpret_cast<PropertySetting *>(
-        reinterpret_cast<char *>(arOutResult.p) + (((unsigned __int64)idx++ << 5) + 0x18));
+        reinterpret_cast<char *>(arOutResult.pPtr) + (((unsigned __int64)idx++ << 5) + 0x18));
     SimpleValue &value = dst.value;
     if (it) {
-      dst.name = it->key;
-      value = it->value;
+      dst.name = it->Key;
+      value = it->Value;
     }
     do {
       ++it;
-    } while (it < last && !it->next);
+    } while (it < last && !it->pNext);
   }
 }
 }
@@ -1188,116 +1188,116 @@ struct ScriptEntryTable {
     ScriptTableEntry entries[1];
 };
 
-struct ScriptEntryTables {
-    const ScriptEntryTable* base;
-    const ScriptEntryTable* overrides;
+struct BSScript_MergedBoundScript {
+    const ScriptEntryTable* pkChildScript;
+    const ScriptEntryTable* pkParentScript;
 };
 
-struct ScriptSearchNode {
-    BSFixedString keys[6];
-    ScriptSearchNode* next;
+struct BSTBTreePolicy_Node {
+    BSFixedString Entries[6];
+    BSTBTreePolicy_Node* next;
     const void* values[6];
-    uint32_t count;
+    uint32_t uiUsedEntries;
 };
 
-struct ScriptSearchTree {
-    void* allocator;
-    uint32_t count;
-    uint32_t capacity;
-    ScriptSearchNode* head;
-    ScriptSearchNode* freeNodes;
+struct BSTScrapSet_BSFixedString {
+    void* Map_pScrapHeap;
+    uint32_t Map_uiActiveEntry;
+    uint32_t Map_uiAllocatedSize;
+    BSTBTreePolicy_Node* Map_pRoot;
+    BSTBTreePolicy_Node* Map_pAvailNodes;
 };
 
-struct ScriptStringMatch {
-    BSFixedString name;
-    const void* value;
+struct BSTBTreePolicy_EntryAccum {
+    BSFixedString Entry;
+    const void* pNode;
 };
 
-struct ScriptMatchList {
-    uint16_t* indices;
-    uint32_t count;
+struct BSTBTreePolicy_PreviousValueInvokedDetect {
+    uint16_t* rHandler;
+    uint32_t uiUniqueKey;
 };
 
-void BSTObjectArenaScrapAllocBase_ctor(ScriptSearchTree* tree);
+void BSTObjectArenaScrapAllocBase_ctor(BSTScrapSet_BSFixedString* tree);
 void BSFixedString_ctor(BSFixedString* string);
 void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString& source);
 void BSFixedString_dtor(BSFixedString* string);
-ScriptSearchNode* BSTObjectArenaScrapAlloc_Allocate(ScriptSearchTree* tree, size_t size);
-void BSTBTreePolicy_SetAtImpl_BSFixedString_BSTScrapSet(ScriptSearchTree* tree, const ScriptTableEntry* first, const ScriptTableEntry* last);
-void BSTBTreePolicy_InsertEntry_BSFixedString_PreviousValueInvokedDetect(ScriptSearchTree* tree, ScriptSearchNode* node, uint32_t* addNode,
-                  ScriptStringMatch* match, const ScriptTableEntry* first, const ScriptTableEntry* last,
-                  ScriptMatchList* matches, bool includeExisting);
-void BSTBTreePolicy_dtor_BSFixedString_BSTScrapSet(ScriptSearchTree* tree);
+BSTBTreePolicy_Node* BSTObjectArenaScrapAlloc_Allocate(BSTScrapSet_BSFixedString* tree, size_t size);
+void BSTBTreePolicy_SetAtImpl_BSFixedString_BSTScrapSet(BSTScrapSet_BSFixedString* tree, const ScriptTableEntry* first, const ScriptTableEntry* last);
+void BSTBTreePolicy_InsertEntry_BSFixedString_PreviousValueInvokedDetect(BSTScrapSet_BSFixedString* tree, BSTBTreePolicy_Node* node, uint32_t* addNode,
+                  BSTBTreePolicy_EntryAccum* match, const ScriptTableEntry* first, const ScriptTableEntry* last,
+                  BSTBTreePolicy_PreviousValueInvokedDetect* matches, bool includeExisting);
+void BSTBTreePolicy_dtor_BSFixedString_BSTScrapSet(BSTScrapSet_BSFixedString* tree);
 
 // src: reasoned name from the table traversal and accumulated match count
-uint32_t CountScriptEntryMatches(const ScriptEntryTables* tables)
+uint32_t CountScriptEntryMatches(const BSScript_MergedBoundScript* tables)
 {
-    ScriptSearchTree kpropertyNames;
+    BSTScrapSet_BSFixedString kpropertyNames;
     BSTObjectArenaScrapAllocBase_ctor(&kpropertyNames);
-    kpropertyNames.count = 0;
-    kpropertyNames.capacity = 6;
-    kpropertyNames.head = nullptr;
-    kpropertyNames.freeNodes = nullptr;
+    kpropertyNames.Map_uiActiveEntry = 0;
+    kpropertyNames.Map_uiAllocatedSize = 6;
+    kpropertyNames.Map_pRoot = nullptr;
+    kpropertyNames.Map_pAvailNodes = nullptr;
 
-    ScriptSearchNode* root = BSTObjectArenaScrapAlloc_Allocate(&kpropertyNames, 0x80);
-    root->count = 0;
+    BSTBTreePolicy_Node* root = BSTObjectArenaScrapAlloc_Allocate(&kpropertyNames, 0x80);
+    root->uiUsedEntries = 0;
     root->next = nullptr;
-    kpropertyNames.head = root;
+    kpropertyNames.Map_pRoot = root;
 
-    if (tables->base) {
-        for (uint32_t index = 0; index < (tables->base->unitCount >> 3); ++index) {
-            const ScriptTableEntry* entry = &tables->base->entries[index];
+    if (tables->pkChildScript) {
+        for (uint32_t index = 0; index < (tables->pkChildScript->unitCount >> 3); ++index) {
+            const ScriptTableEntry* entry = &tables->pkChildScript->entries[index];
             BSTBTreePolicy_SetAtImpl_BSFixedString_BSTScrapSet(&kpropertyNames, entry, entry);
         }
     }
 
-    if (tables->overrides) {
-        for (uint32_t index = 0; index < (tables->overrides->unitCount >> 3); ++index) {
-            const ScriptTableEntry* entry = &tables->overrides->entries[index];
-            if (!kpropertyNames.head) {
-                ScriptSearchNode* node = kpropertyNames.freeNodes;
+    if (tables->pkParentScript) {
+        for (uint32_t index = 0; index < (tables->pkParentScript->unitCount >> 3); ++index) {
+            const ScriptTableEntry* entry = &tables->pkParentScript->entries[index];
+            if (!kpropertyNames.Map_pRoot) {
+                BSTBTreePolicy_Node* node = kpropertyNames.Map_pAvailNodes;
                 if (node) {
-                    kpropertyNames.freeNodes = node->next;
+                    kpropertyNames.Map_pAvailNodes = node->next;
                 } else {
                     node = BSTObjectArenaScrapAlloc_Allocate(&kpropertyNames, 0x80);
-                    kpropertyNames.capacity += 6;
+                    kpropertyNames.Map_uiAllocatedSize += 6;
                 }
-                node->count = 0;
-                kpropertyNames.head = node;
+                node->uiUsedEntries = 0;
+                kpropertyNames.Map_pRoot = node;
                 node->next = nullptr;
             }
 
-            ScriptStringMatch match;
-            BSFixedString_ctor(&match.name);
-            match.value = nullptr;
+            BSTBTreePolicy_EntryAccum match;
+            BSFixedString_ctor(&match.Entry);
+            match.pNode = nullptr;
             uint32_t addNode = 0;
             uint16_t matchIndex;
-            ScriptMatchList matches;
-            matches.indices = &matchIndex;
-            matches.count = 1;
-            ScriptSearchNode* head = kpropertyNames.head;
+            BSTBTreePolicy_PreviousValueInvokedDetect matches;
+            matches.rHandler = &matchIndex;
+            matches.uiUniqueKey = 1;
+            BSTBTreePolicy_Node* head = kpropertyNames.Map_pRoot;
             BSTBTreePolicy_InsertEntry_BSFixedString_PreviousValueInvokedDetect(&kpropertyNames, head, &addNode, &match, entry, entry, &matches, false);
 
             if (addNode) {
-                ScriptSearchNode* node = kpropertyNames.freeNodes;
+                BSTBTreePolicy_Node* node = kpropertyNames.Map_pAvailNodes;
                 if (node) {
-                    kpropertyNames.freeNodes = node->next;
+                    kpropertyNames.Map_pAvailNodes = node->next;
                 } else {
                     node = BSTObjectArenaScrapAlloc_Allocate(&kpropertyNames, 0x80);
-                    kpropertyNames.capacity += 6;
+                    kpropertyNames.Map_uiAllocatedSize += 6;
                 }
-                node->count = 1;
+                node->uiUsedEntries = 1;
                 node->next = head;
-                BSFixedString_ctor_2(&node->keys[0], match.name);
-                node->values[0] = match.value;
-                kpropertyNames.head = node;
+                BSFixedString_ctor_2(&node->Entries[0], match.Entry);
+                node->values[0] = match.pNode;
+                kpropertyNames.Map_pRoot = node;
             }
-            kpropertyNames.count += matches.count;
-            BSFixedString_dtor(&match.name);
+            kpropertyNames.Map_uiActiveEntry += matches.uiUniqueKey;
+            BSFixedString_dtor(&match.Entry);
         }
     }
 
-    const uint32_t count = kpropertyNames.count;
+    const uint32_t count = kpropertyNames.Map_uiActiveEntry;
     BSTBTreePolicy_dtor_BSFixedString_BSTScrapSet(&kpropertyNames);
     return count;
 }
@@ -1309,15 +1309,15 @@ struct Part {
     uint32_t bits;  // 10
 };
 struct Pair {
-    Part* first;
-    Part* second;
+    Part* pkChildScript;
+    Part* pkParentScript;
 };
 
 // The combined size in bytes (bits / 8) of both parts.
 uint32_t BSScript_MergedBoundScript_GetMaxPropertyCount(const Pair* pair)
 {
-    uint32_t first = pair->first ? pair->first->bits >> 3 : 0;
-    uint32_t second = pair->second ? pair->second->bits >> 3 : 0;
+    uint32_t first = pair->pkChildScript ? pair->pkChildScript->bits >> 3 : 0;
+    uint32_t second = pair->pkParentScript ? pair->pkParentScript->bits >> 3 : 0;
     return second + first;
 }
 
@@ -1330,8 +1330,8 @@ struct Object4;
 
 struct Object
 {
-    Object3* m0; // +0x0
-    Object2* m8; // +0x8
+    Object3* pstructElementsA; // +0x0
+    Object2* uicurElement; // +0x8
 };
 
 struct Object2
@@ -1352,7 +1352,7 @@ struct Object4
 
 struct BSFixedString26ff
 {
-    void* data;
+    void* pData;
 };
 
 struct Entry26ff
@@ -1374,7 +1374,7 @@ int BSScriptBoundScript_lambda_ed52ef63_operator_call(Object* apArg1, void* asNa
     Entry26ff entry;
     BSFixedString_ctor_2(&entry.name, asName, aValue);
     BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(entry.value, aValue);
-    Object4* value = (Object4*)((uint8_t*)apArg1->m0->m0 + (((unsigned __int64)(unsigned int)apArg1->m8->m0) << 5));
+    Object4* value = (Object4*)((uint8_t*)apArg1->pstructElementsA->m0 + (((unsigned __int64)(unsigned int)apArg1->uicurElement->m0) << 5));
     BSFixedString26ff tmp3;
     BSFixedString_ctor_3(&tmp3, &entry.name);
     BSFixedString_operator_assign_2(&entry.name, value);
@@ -1383,7 +1383,7 @@ int BSScriptBoundScript_lambda_ed52ef63_operator_call(Object* apArg1, void* asNa
     BSSwap_BSScript_BoundScript_SimpleValue(&value->m8, entry.value);
     BSScript_BoundScript_SimpleValue_DestructValue(entry.value);
     BSFixedString_dtor(&entry.name);
-    ++apArg1->m8->m0;
+    ++apArg1->uicurElement->m0;
     return BSContainer::Continue;
 }
 }   // namespace ns_BSScriptBoundScript_lambda_ed52ef63_operator_call
@@ -1507,37 +1507,37 @@ void BSTBTreePolicy_ClearEachImpl_BSFixedString_BSTScrapSet(void* self, void* ar
 namespace ns_BSTBTreePolicy_ClearNode_BSFixedString_BSTScrapSet {
 void BSFixedString_dtor(BSFixedString* name);
 
-struct TreeNode
+struct BSTBTreePolicy_Node
 {
-    BSFixedString keys[6];       // +0x00
-    TreeNode* children[7];       // +0x30
-    uint32_t count;              // +0x68
+    BSFixedString Entries[6];       // +0x00
+    BSTBTreePolicy_Node* pNodes[7];       // +0x30
+    uint32_t uiUsedEntries;              // +0x68
 };
 
-struct NodeTree
+struct BSTBTreePolicy
 {
-    void* allocator;             // +0x00
-    uint32_t unk08;              // +0x08
-    uint32_t freeCount;          // +0x0C
-    void* unk10;                 // +0x10
-    TreeNode* freeList;          // +0x18
+    void* pScrapHeap;             // +0x00
+    uint32_t uiActiveEntry;              // +0x08
+    uint32_t uiAllocatedSize;          // +0x0C
+    void* pRoot;                 // +0x10
+    BSTBTreePolicy_Node* pAvailNodes;          // +0x18
 
-    void BSTObjectArenaScrapAlloc_Deallocate(TreeNode* node);
-    void BSTBTreePolicy_ClearNode_BSFixedString_BSTScrapSet(TreeNode** slot, void* context, bool release);
+    void BSTObjectArenaScrapAlloc_Deallocate(BSTBTreePolicy_Node* node);
+    void BSTBTreePolicy_ClearNode_BSFixedString_BSTScrapSet(BSTBTreePolicy_Node** slot, void* context, bool release);
 };
 
 // Releases a node and its whole subtree: each child before its key, then the last child; the node
 // itself is either freed or pushed onto the tree's free list. The slot is cleared afterwards.
-void NodeTree::BSTBTreePolicy_ClearNode_BSFixedString_BSTScrapSet(TreeNode** appNode, void* arFunctor, bool abFreeMemory)
+void BSTBTreePolicy::BSTBTreePolicy_ClearNode_BSFixedString_BSTScrapSet(BSTBTreePolicy_Node** appNode, void* arFunctor, bool abFreeMemory)
 {
-    TreeNode* pnode = *appNode;
+    BSTBTreePolicy_Node* pnode = *appNode;
     if (pnode)
     {
-        uint32_t uientry = pnode->count;
+        uint32_t uientry = pnode->uiUsedEntries;
         if (uientry)
         {
-            BSFixedString* key = pnode->keys;
-            TreeNode** ppcurr = pnode->children;
+            BSFixedString* key = pnode->Entries;
+            BSTBTreePolicy_Node** ppcurr = pnode->pNodes;
             do
             {
                 BSTBTreePolicy_ClearNode_BSFixedString_BSTScrapSet(ppcurr, arFunctor, abFreeMemory);
@@ -1550,13 +1550,13 @@ void NodeTree::BSTBTreePolicy_ClearNode_BSFixedString_BSTScrapSet(TreeNode** app
         if (abFreeMemory)
         {
             BSTObjectArenaScrapAlloc_Deallocate(pnode);
-            freeCount -= 6;
+            uiAllocatedSize -= 6;
         }
         else
         {
-            pnode->children[0] = freeList;
-            pnode->count = 0;
-            freeList = pnode;
+            pnode->pNodes[0] = pAvailNodes;
+            pnode->uiUsedEntries = 0;
+            pAvailNodes = pnode;
         }
     }
     *appNode = 0;
@@ -1571,7 +1571,7 @@ public:
     BSFixedString(const BSFixedString& other) throw();
     ~BSFixedString() throw();
 
-    const char* data;
+    const char* pData;
 };
 
 void BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(void* dst, const void* src) throw();
@@ -1592,15 +1592,15 @@ struct PropertySetting
     SimpleValue value;  // 0x08
 };
 
-struct EntryArray
+struct BSTArray
 {
-    void* unknown00;
-    PropertySetting* data;  // 0x08
+    void* pScrapHeap;
+    PropertySetting* pBuffer;  // 0x08
 };
 
-void BSTArray_ConstructItems_BoundScript(EntryArray* array, uint32_t aiStartIndex, uint32_t aiCount, const PropertySetting* aP0)
+void BSTArray_ConstructItems_BoundScript(BSTArray* array, uint32_t aiStartIndex, uint32_t aiCount, const PropertySetting* aP0)
 {
-    PropertySetting* dest = array->data + aiStartIndex;
+    PropertySetting* dest = array->pBuffer + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         new (dest) PropertySetting(*aP0);
@@ -1664,12 +1664,12 @@ public:
 
 // A hash table: property names to values.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
-class PropertyTable {
+class BSTScatterTableBase {
 public:
     struct Entry {
-        BSFixedString key;
-        BSScript::BoundScript::SimpleValue value;
-        Entry* next;
+        BSFixedString Key;
+        BSScript::BoundScript::SimpleValue Value;
+        Entry* pNext;
     };
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_ed52ef639a81ab429eb20fc90f4a2884_>  // src: modding community (Buffout 4 PDB)
@@ -1677,9 +1677,9 @@ public:
     void BSTScatterTableBase_ForEachImpl_lambda_ed52ef63(F& functor);
 
     uint32_t pad00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad08[0x18];
-    Entry* entries;
+    Entry* pTable;
 };
 
 // _lambda_ed52ef639a81ab429eb20fc90f4a2884_: the work done on each property (its type has no name in C++).
@@ -1692,29 +1692,29 @@ struct Worked52ef63 {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void PropertyTable::BSTScatterTableBase_ForEachImpl_lambda_ed52ef63<Worked52ef63>(Worked52ef63& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_ed52ef63<Worked52ef63>(Worked52ef63& functor)
 {
     Entry* entry = 0;
     Entry* last = 0;
-    if (entries) {
-        last = entries + capacity;
-        entry = entries;
+    if (pTable) {
+        last = pTable + uiSize;
+        entry = pTable;
         bool found = false;
         while (!found && entry < last) {
-            if (entry->next) {
+            if (entry->pNext) {
                 found = true;
             } else {
                 ++entry;
             }
         }
     }
-    Entry* stop = entries ? entries + capacity : 0;
+    Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::kContinue;
     while (entry != stop && result == BSContainer::kContinue) {
-        result = functor(entry->key, entry->value);
+        result = functor(entry->Key, entry->Value);
         do {
             ++entry;
-        } while (entry < last && !entry->next);
+        } while (entry < last && !entry->pNext);
     }
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_ed52ef63
@@ -1725,35 +1725,35 @@ struct Node {
     char field_00[0x30];
     Node* next;
     char field_38[0x30];
-    uint32_t field_68;
+    uint32_t uiUsedEntries;
 };
 
-struct Pool {
+struct BSTBTreePolicy {
     char field_00[0xc];
-    uint32_t count;
-    Node* root;
-    Node* freeList;
+    uint32_t uiAllocatedSize;
+    Node* pRoot;
+    Node* pAvailNodes;
 };
 
-Node* BSTObjectArenaScrapAlloc_Allocate(Pool* pool, uint32_t size);
-bool BSTBTreePolicy_InsertEntry_BSFixedString_BSTScrapSet(Pool* pool, Node** slot, void* first, void* second, void* third, bool flag);
+Node* BSTObjectArenaScrapAlloc_Allocate(BSTBTreePolicy* pool, uint32_t size);
+bool BSTBTreePolicy_InsertEntry_BSFixedString_BSTScrapSet(BSTBTreePolicy* pool, Node** slot, void* first, void* second, void* third, bool flag);
 
 // Creates the root node from the free list (or a fresh allocation) when absent, then forwards the arguments.
-bool BSTBTreePolicy_InsertEntryAtRoot_BSFixedString_BSTScrapSet(Pool* pool, void* arKey, void* arValue, void* arPreviousValue, bool abRequireUnique)
+bool BSTBTreePolicy_InsertEntryAtRoot_BSFixedString_BSTScrapSet(BSTBTreePolicy* pool, void* arKey, void* arValue, void* arPreviousValue, bool abRequireUnique)
 {
-    if (!pool->root) {
-        Node* node = pool->freeList;
+    if (!pool->pRoot) {
+        Node* node = pool->pAvailNodes;
         if (node) {
-            pool->freeList = node->next;
+            pool->pAvailNodes = node->next;
         } else {
             node = BSTObjectArenaScrapAlloc_Allocate(pool, 0x80);
-            pool->count += 6;
+            pool->uiAllocatedSize += 6;
         }
-        node->field_68 = 0;
-        pool->root = node;
+        node->uiUsedEntries = 0;
+        pool->pRoot = node;
         node->next = 0;
     }
-    return BSTBTreePolicy_InsertEntry_BSFixedString_BSTScrapSet(pool, &pool->root, arKey, arValue, arPreviousValue, abRequireUnique);
+    return BSTBTreePolicy_InsertEntry_BSFixedString_BSTScrapSet(pool, &pool->pRoot, arKey, arValue, arPreviousValue, abRequireUnique);
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_BSFixedString_BSTScrapSet
 
@@ -1944,7 +1944,7 @@ void* BSTBTreePolicy_EntryAccum_ctor_BSFixedString_BSTScrapSet(layout::BSTBTreeP
 // @f4 0x1427009f0
 namespace ns_BSScript_BoundScript_PropertySetting_ctor_BSScriptBoundScript {
 struct PropertySetting {
-    char head[8];
+    char name[8];
     char value[1];  // 08
 };
 void BSFixedString_ctor_2(PropertySetting* object);
@@ -1993,7 +1993,7 @@ Entry::Entry()
 // @f4 0x142700a50  bsscript/BSScriptBoundScript.cpp:77
 namespace ns_BSScript_StructElement_ctor_BSFixedString {
 struct StructElement {
-    char head[8];
+    char sName[8];
     char value[1];  // 08
 };
 void BSFixedString_ctor_2(StructElement* object);
@@ -2113,9 +2113,9 @@ public:
     struct NoOpFunctor {};
 
     struct Node {
-        Entry aEntries[6];
-        Node* pChildren[7];
-        uint32_t uiEntryCount;
+        Entry Entries[6];
+        Node* pNodes[7];
+        uint32_t uiUsedEntries;
     };
 
     ~BSTBTreePolicy();
@@ -2136,11 +2136,11 @@ BSTBTreePolicy<BSFixedString, BSFixedString, BSTScrapSet<BSFixedString>::Entry, 
     Node** ppRoot = &pRoot;
     Node* pNode = *ppRoot;
     if (pNode) {
-        uint32_t uiCount = pNode->uiEntryCount;
+        uint32_t uiCount = pNode->uiUsedEntries;
         if (uiCount > 0) {
             NoOpFunctor kFunctor;
-            Node** ppChild = pNode->pChildren;
-            BSTScrapSet<BSFixedString>::Entry* pEntry = pNode->aEntries;
+            Node** ppChild = pNode->pNodes;
+            BSTScrapSet<BSFixedString>::Entry* pEntry = pNode->Entries;
             do {
                 ClearNode(ppChild, kFunctor, true);
                 pEntry->key.~BSFixedString();
@@ -2156,7 +2156,7 @@ BSTBTreePolicy<BSFixedString, BSFixedString, BSTScrapSet<BSFixedString>::Entry, 
     *ppRoot = 0;
     for (Node* pAvail = pAvailNodes; pAvail; ) {
         Node* pCur = pAvail;
-        pAvail = pAvail->pChildren[0];
+        pAvail = pAvail->pNodes[0];
         BSTObjectArenaScrapAlloc::Deallocate(pCur);
     }
     uiActiveEntry = 0;
@@ -2195,7 +2195,7 @@ void BSScript_BoundScript_SimpleValue_DestructValue(void* member);
 
 // A named entry: the name, then its data.
 struct StructElement {
-    FixedString name;  // 00
+    FixedString sName;  // 00
     char data[8];               // 08
 
     void BSScript_StructElement_dtor();
@@ -2205,7 +2205,7 @@ struct StructElement {
 void StructElement::BSScript_StructElement_dtor()
 {
     BSScript_BoundScript_SimpleValue_DestructValue(data);
-    BSFixedString_dtor(&name);
+    BSFixedString_dtor(&sName);
 }
 }   // namespace ns_BSScript_StructElement_dtor
 
@@ -2351,7 +2351,7 @@ StructElement& StructElement::operator=(const StructElement& other) {
 // @f4 0x142700e70  bsscript/BSScriptBoundScript.cpp:104
 namespace ns_BSScript_StructElement_operator_eq {
 struct Key {
-    void* type;     // 00
+    void* sName;     // 00
     char rest[1];   // 08
 };
 bool BSScript_BoundScript_SimpleValue_operator_eq(void* a, void* b);
@@ -2359,7 +2359,7 @@ bool BSScript_BoundScript_SimpleValue_operator_eq(void* a, void* b);
 // True when both keys have the same type and BSScript_BoundScript_SimpleValue_operator_eq says their rests are equal.
 bool BSScript_StructElement_operator_eq(Key* a, Key* arOther)
 {
-    if (a->type == arOther->type && BSScript_BoundScript_SimpleValue_operator_eq(a->rest, arOther->rest)) {
+    if (a->sName == arOther->sName && BSScript_BoundScript_SimpleValue_operator_eq(a->rest, arOther->rest)) {
         return true;
     }
     return false;
@@ -2440,7 +2440,7 @@ namespace ns_BSScript_StructElement_vector_deleting_dtor {
 struct Scratch;
 
 struct StringSlot {
-    void* unk00;
+    void* pData;
 };
 
 struct StructElement {
@@ -2593,24 +2593,24 @@ public:
     uint8_t unknown000[8];
 };
 
-struct Entry
+struct BSTBTreePolicy_EntryAccum
 {
     BSFixedString name;
-    uint64_t value;
+    uint64_t pNode;
 };
 
-struct Source
+struct BSTBTreePolicy_Node
 {
-    BSFixedString names[6];
+    BSFixedString Entries[6];
     uint64_t values[1];
 };
 
-void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSFixedString_BSTScrapSet(Entry* entry, Source* apNode, uint32_t auiIndex)
+void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSFixedString_BSTScrapSet(BSTBTreePolicy_EntryAccum* entry, BSTBTreePolicy_Node* apNode, uint32_t auiIndex)
 {
     entry->name.~BSFixedString();
     const size_t size = sizeof(BSFixedString);
-    memcpy_s(&entry->name, size, &apNode->names[auiIndex], size);
-    entry->value = apNode->values[auiIndex + 1];
+    memcpy_s(&entry->name, size, &apNode->Entries[auiIndex], size);
+    entry->pNode = apNode->values[auiIndex + 1];
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSFixedString_BSTScrapSet
 
@@ -2621,7 +2621,7 @@ class BSFixedString
 {
 public:
     ~BSFixedString();
-    void* data;
+    void* pData;
 };
 
 struct BSTArray_Clear_PropertySetting_Value
@@ -2631,34 +2631,34 @@ struct BSTArray_Clear_PropertySetting_Value
 };
 
 // A named value (32 bytes).
-struct BSTArray_Clear_PropertySetting_Entry
+struct BSScript_BoundScript_PropertySetting
 {
     BSFixedString       name;  // 0x00
     BSTArray_Clear_PropertySetting_Value value; // 0x08
 };
 
 // Reasoned: a BSTArray of named values.
-struct BSTArray_Clear_PropertySetting_Array
+struct BSTArray
 {
     void BSScrapArrayAllocator_Deallocate(); // frees the storage
     void BSTArray_Clear_PropertySetting(bool freeMemory);
 
-    uint64_t             unk00;
-    BSTArray_Clear_PropertySetting_Entry* data;     // 0x08
-    uint32_t             capacity; // 0x10
+    uint64_t             pScrapHeap;
+    BSScript_BoundScript_PropertySetting* pBuffer;     // 0x08
+    uint32_t             uiAllocSize; // 0x10
     uint32_t             unk14;
-    uint32_t             size;     // 0x18
+    uint32_t             iSize;     // 0x18
 };
 
 // Destroys the entries; frees the storage too when asked.
-void BSTArray_Clear_PropertySetting_Array::BSTArray_Clear_PropertySetting(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_PropertySetting(bool abFreeMemory)
 {
-    BSTArray_Clear_PropertySetting_Entry* entry = data;
+    BSScript_BoundScript_PropertySetting* entry = pBuffer;
     if (entry)
     {
-        if (size)
+        if (iSize)
         {
-            uint64_t remaining = size;
+            uint64_t remaining = iSize;
             do
             {
                 entry->value.BSScript_BoundScript_SimpleValue_DestructValue();
@@ -2668,7 +2668,7 @@ void BSTArray_Clear_PropertySetting_Array::BSTArray_Clear_PropertySetting(bool a
         }
         if (abFreeMemory)
             BSScrapArrayAllocator_Deallocate();
-        size = 0;
+        iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_Clear_PropertySetting
@@ -2920,13 +2920,13 @@ void* BSTBTreePolicy_NewNode_BSFixedString_BSTScrapSet(layout::BSTBTreePolicy_BS
 // @f4 0x142701790  bscore/BSTScatterTable.h:1030
 namespace ns_BSTScatterTableBase_ReserveImpl_BoundScript {
 struct Heap;
-struct Entry
+struct BSTScatterTableEntry
 {
-    uint64_t key;
+    uint64_t Key;
     uint64_t value;
     uint64_t hash;
     uint64_t state;
-    Entry* next;
+    BSTScatterTableEntry* pNext;
 };
 
 struct HashTable
@@ -2935,9 +2935,9 @@ struct HashTable
     uint32_t capacity;
     uint32_t available;
     uint32_t freeHint;
-    Entry* sentinel;
+    BSTScatterTableEntry* sentinel;
     Heap* heap;
-    Entry* entries;
+    BSTScatterTableEntry* entries;
 };
 
 void* ScrapHeap_Allocate(Heap* heap, size_t bytes, uint32_t alignment);
@@ -2953,15 +2953,15 @@ void BSTScatterTableBase_ReserveImpl_BoundScript(HashTable* table, uint32_t auiS
         while (capacity < auiSize && steps--)
             capacity *= 2;
 
-        table->entries = static_cast<Entry*>(ScrapHeap_Allocate(table->heap, sizeof(Entry) * capacity, 16));
+        table->entries = static_cast<BSTScatterTableEntry*>(ScrapHeap_Allocate(table->heap, sizeof(BSTScatterTableEntry) * capacity, 16));
         if (table->entries)
         {
             table->capacity = capacity;
             table->available = capacity;
             table->freeHint = capacity;
-            Entry* entry = table->entries;
+            BSTScatterTableEntry* entry = table->entries;
             for (; capacity != 0; --capacity, ++entry)
-                entry->next = 0;
+                entry->pNext = 0;
         }
     }
 }
@@ -2984,38 +2984,38 @@ struct MapBlock
 
 struct InsertResult;
 
-struct BlockMap
+struct BSTBTreePolicy
 {
     void BSTBTreePolicy_SetAtImpl_BSFixedString_BSTScrapSet(void* key, void* value);
     MapBlock* BSTObjectArenaScrapAlloc_Allocate(uint32_t size);   // allocates a block
     void BSTBTreePolicy_InsertEntry_BSFixedString_BSTScrapSet(MapBlock** root, void* key, void* value, InsertResult** result, bool replace);
 
     uint8_t unknown000[0xc];
-    int32_t units;
-    MapBlock* root;
-    MapBlock* spare;
+    int32_t uiAllocatedSize;
+    MapBlock* pRoot;
+    MapBlock* pAvailNodes;
 };
 
-void BlockMap::BSTBTreePolicy_SetAtImpl_BSFixedString_BSTScrapSet(void* arKey, void* arValue)
+void BSTBTreePolicy::BSTBTreePolicy_SetAtImpl_BSFixedString_BSTScrapSet(void* arKey, void* arValue)
 {
-    if (!root)
+    if (!pRoot)
     {
-        MapBlock* block = spare;
+        MapBlock* block = pAvailNodes;
         if (block)
         {
-            spare = block->next;
+            pAvailNodes = block->next;
         }
         else
         {
             block = BSTObjectArenaScrapAlloc_Allocate(sizeof(MapBlock));
-            units += 6;
+            uiAllocatedSize += 6;
         }
         block->count = 0;
-        root = block;
+        pRoot = block;
         block->next = 0;
     }
     InsertResult* functor;
-    BSTBTreePolicy_InsertEntry_BSFixedString_BSTScrapSet(&root, arKey, arValue, &functor, false);
+    BSTBTreePolicy_InsertEntry_BSFixedString_BSTScrapSet(&pRoot, arKey, arValue, &functor, false);
 }
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_BSFixedString_BSTScrapSet
 

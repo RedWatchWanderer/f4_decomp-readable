@@ -5,25 +5,25 @@
 struct PassMask
 {
     void* vtable;
-    bool* entries;
-    unsigned short capacity;
-    unsigned short extent;
-    unsigned short occupied;
-    unsigned short growBy;
+    bool* m_pBase;
+    unsigned short m_usMaxSize;
+    unsigned short m_usSize;
+    unsigned short m_usESize;
+    unsigned short m_usGrowBy;
 
     void SetAt(unsigned short index, bool enabled)
     {
-        if (index >= extent) {
-            extent = index + 1;
+        if (index >= m_usSize) {
+            m_usSize = index + 1;
             if (enabled)
-                ++occupied;
-        } else if (entries[index]) {
+                ++m_usESize;
+        } else if (m_pBase[index]) {
             if (!enabled)
-                --occupied;
+                --m_usESize;
         } else if (enabled) {
-            ++occupied;
+            ++m_usESize;
         }
-        entries[index] = enabled;
+        m_pBase[index] = enabled;
     }
 };
 

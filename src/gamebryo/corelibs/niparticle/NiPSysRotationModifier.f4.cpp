@@ -15,11 +15,11 @@ struct NiPSysRotationModifier {
     uint64_t field_28;
     void* initialAxis;
     void* randomAxis;
-    float rotationSpeed;
-    float rotationSpeedVariation;
-    float rotationAngle;
-    bool randomInitialAxis;
-    bool hasInitialAxis;
+    float m_kInitialAxis_x;
+    float m_kInitialAxis_y;
+    float m_kInitialAxis_z;
+    bool m_bRandomInitialAxis;
+    bool m_bRandomRotSpeedSign;
 };
 
 struct HeapManager;
@@ -59,11 +59,11 @@ NiPSysRotationModifier* NiPSysRotationModifier_CreateObject() {
         pkObject->vtable = &NiPSysRotationModifier_vftable;
         pkObject->initialAxis = 0;
         pkObject->randomAxis = 0;
-        pkObject->rotationSpeed = NiPoint3_UNIT_X;
-        (&pkObject->rotationSpeedVariation)[0] = NiPoint3_UNIT_X_y;
-        pkObject->rotationAngle = NiPoint3_UNIT_X_z;
-        (&pkObject->randomInitialAxis)[0] = true;
-        pkObject->hasInitialAxis = false;
+        pkObject->m_kInitialAxis_x = NiPoint3_UNIT_X;
+        (&pkObject->m_kInitialAxis_y)[0] = NiPoint3_UNIT_X_y;
+        pkObject->m_kInitialAxis_z = NiPoint3_UNIT_X_z;
+        (&pkObject->m_bRandomInitialAxis)[0] = true;
+        pkObject->m_bRandomRotSpeedSign = false;
     }
     return pkObject;
 }
@@ -101,9 +101,9 @@ struct NiPSysRotationModifier
 
 struct Arg8
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
+	unsigned int x;
+	unsigned int y;
+	unsigned int z;
 };
 
 extern void* NiPSysRotationModifier_vftable[];
@@ -117,9 +117,9 @@ NiPSysRotationModifier* NiPSysRotationModifier_ctor(NiPSysRotationModifier* apTh
 	apThis->m_fInitialRotSpeedVar = fInitialRotSpeedVar;
 	apThis->m_fInitialRotAngle = fInitialRotAngle;
 	apThis->m_fInitialRotAngleVar = fInitialRotAngleVar;
-	apThis->m_kInitialAxis_x = kInitialAxis->u0;
-	apThis->m_kInitialAxis_y = kInitialAxis->u4;
-	apThis->m_kInitialAxis_z = kInitialAxis->u8;
+	apThis->m_kInitialAxis_x = kInitialAxis->x;
+	apThis->m_kInitialAxis_y = kInitialAxis->y;
+	apThis->m_kInitialAxis_z = kInitialAxis->z;
 	apThis->m_bRandomInitialAxis = (unsigned char)((unsigned char)bRandomInitialAxis);
 	apThis->m_bRandomRotSpeedSign = (unsigned char)((unsigned char)bRandomRotSpeedSign);
 	return apThis;

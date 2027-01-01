@@ -85,7 +85,7 @@ class hknpConvexPolytopeShape : public hknpConvexShape
 {
 public:
 	hkRelArray<hkVector4f> m_planes;  // 0x40
-	hkUint32 m_unk44;                 // 0x44
+	hkUint32 m_faces;                 // 0x44
 	hkUint64 m_unk48;                 // 0x48
 };
 
@@ -224,10 +224,10 @@ struct hknpShapeCollector
 
 struct hknpManifoldCollisionCache
 {
-	hknpShapeKey m_shapeKey;  // 0x00
-	hkUint32 m_unk04;         // 0x04
+	hknpShapeKey m_bodyA;  // 0x00
+	hkUint32 m_bodyB;         // 0x04
 
-	hknpShapeKey getShapeKey() const { return m_shapeKey; }
+	hknpShapeKey getShapeKey() const { return m_bodyA; }
 };
 
 struct hknpManifold
@@ -627,14 +627,14 @@ struct hknpShapeCollector {
     const hknpShape *m_parentShape;
     hknpShapeKeyPath m_parentShapeKeyPath;
     char m_shapeTagPath[256];
-    int m_numShapeTags;
+    int m_shapeTagPath_m_size;
     hkVector4f m_vertices[40];
     unsigned short m_shapeTags[10], m_trianglesFlags[10];
     float m_convexRadius;
     __declspec(align(16)) unsigned char m_shapeBuffer[2048];
     int m_debugNumShapesStored;
     hknpShapeCollector(hknpTriangleShape *prototype)
-        : m_triangleShapePrototype(prototype), m_numShapeTags(0) {}
+        : m_triangleShapePrototype(prototype), m_shapeTagPath_m_size(0) {}
 };
 struct hknpManifoldCollisionCache { union { unsigned m_bodyIdA; unsigned m_shapeKey; }; };
 struct hknpManifold : hkcdManifold4 {
@@ -698,7 +698,7 @@ hknpWeldingUtil::motionWeldSetupResult hknpWeldingUtil::setupMotionWeldConfigBod
         collector.m_parentShapeKeyPath.reset();
         collector.m_transformOut = bodyTransform;
         collector.m_scaleOut = hkVector4f::getConstant<HK_QUADREAL_1>();
-        collector.m_numShapeTags = 0;
+        collector.m_shapeTagPath_m_size = 0;
         collector.m_flags = 8;
         const hkSimdFloat32 epsilon = hkSimdFloat32::getConstant<HK_QUADREAL_EPS>();
         if (bodyTransform.getRotation().isApproximatelyEqualSimd(hkMatrix3f::getIdentity(), epsilon)) {

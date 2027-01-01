@@ -17,8 +17,8 @@ class BGSSaveGameBuffer {
 public:
   virtual ~BGSSaveGameBuffer();
   char *pBuffer;
-  unsigned uiBufferSize;
-  unsigned uiBufferPosition;
+  unsigned iBufferSize;
+  unsigned iBufferPosition;
 
   void SaveVariableSizedValue(unsigned aiVariableValue);
   void SaveFormID(const TESForm *apForm, unsigned aiUnusuedMetaDataArg);
@@ -27,11 +27,11 @@ public:
                       unsigned auiElementSize, unsigned aiUnusuedMetaDataArg);
 
   template <class T> void Write(T aValue) {
-    unsigned uiNewPosition = uiBufferPosition + sizeof(T);
-    if (uiNewPosition > uiBufferSize)
+    unsigned uiNewPosition = iBufferPosition + sizeof(T);
+    if (uiNewPosition > iBufferSize)
       ExpandBuffer(uiNewPosition);
-    *reinterpret_cast<T *>(pBuffer + uiBufferPosition) = aValue;
-    uiBufferPosition = uiNewPosition;
+    *reinterpret_cast<T *>(pBuffer + iBufferPosition) = aValue;
+    iBufferPosition = uiNewPosition;
   }
   template <class T> void SaveData(const T *apData, unsigned auiSize) {
     if (auiSize == sizeof(T))
@@ -61,8 +61,8 @@ class CombatTargetLocationSearchResult : public CombatObject {};
 
 template <class T> class NiPointer {
 public:
-  T *pObject;
-  NiPointer() : pObject(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
 };
 
 struct ActorRefHolder {
@@ -85,7 +85,7 @@ public:
   float fAngles[4];
 };
 struct CombatTargetLocationData {
-  unsigned uiID;
+  unsigned uiTriangleKey;
   CombatTargetLocationAngle Angle;
   NiPoint3 Location;
 };
@@ -111,7 +111,7 @@ static __forceinline Actor *GetActor(
   NiPointer<Actor> spActor;
   BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
       ahHandle, spActor);
-  return spActor.pObject;
+  return spActor.m_pObject;
 }
 
 static __forceinline void SaveHandle(
@@ -136,7 +136,7 @@ void CombatTargetLocationSearch::SaveGame(
   for (unsigned i = 0; i < uiCount; ++i) {
     const CombatTargetLocationData &Data = static_cast<const CombatTargetLocationData *>(
         GoalLocationArray.QBuffer())[i];
-    apSaveGameBuffer->SaveData(&Data.uiID, sizeof(Data.uiID));
+    apSaveGameBuffer->SaveData(&Data.uiTriangleKey, sizeof(Data.uiTriangleKey));
     Data.Angle.SaveGame(apSaveGameBuffer);
     apSaveGameBuffer->SaveData(&Data.Location, sizeof(Data.Location));
   }

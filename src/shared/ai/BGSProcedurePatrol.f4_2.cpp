@@ -211,7 +211,7 @@ public:
     bool IsPathingComplete() const;
 
     char pad0c0[0x300 - 0xc0];
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 class ActorMover
@@ -233,8 +233,8 @@ public:
 
 struct BuildPathingLocationArrayFromRefs
 {
-    BuildPathingLocationArrayFromRefs(BSScrapArray<BSPathingLocation>& arPoints) : pPoints(&arPoints) {}
-    BSScrapArray<BSPathingLocation>* pPoints;
+    BuildPathingLocationArrayFromRefs(BSScrapArray<BSPathingLocation>& arPoints) : rLocationsA(&arPoints) {}
+    BSScrapArray<BSPathingLocation>* rLocationsA;
 };
 
 void BSTArray_ForEach_BuildPathingLocationArrayFromRefs(BSTArray<BSPointerHandle<TESObjectREFR>, BSTArrayHeapAllocator>* apArray, BuildPathingLocationArrayFromRefs& arFunctor);
@@ -381,8 +381,8 @@ void BGSProcedurePatrol::ProcessStaticPath(BGSProcessContext& arContext) const
         }
     }
 done:
-    if (ractor->currentProcess)
-        ractor->currentProcess->SetActorsAnimation(ractor, 0x41, true);
+    if (ractor->pCurrentProcess)
+        ractor->pCurrentProcess->SetActorsAnimation(ractor, 0x41, true);
 }
 }   // namespace ns_BGSProcedurePatrol_ProcessStaticPath
 
@@ -429,7 +429,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray unk08;
+    ParameterArray Parameters;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

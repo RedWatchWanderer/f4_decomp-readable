@@ -29,18 +29,18 @@ hkbTimerModifierInternalState* hkbTimerModifier_createInternalState()
 struct OutputEvent {
     int unk00;
     int unk04;
-    int unk08;
+    int m_memSizeAndRefCount;
     int unk0c;
     int value;
 };
 
 struct TimerModifier {
     int unk00[28];
-    int unk70;
+    int m_secondsElapsed;
 };
 
 void hkbTimerModifier_getInternalState(TimerModifier* self, OutputEvent* out) {
-    out->value = self->unk70;
+    out->value = self->m_secondsElapsed;
 }
 
 // @f4 0x141fd4430  Havok/behavior/behavior/modifier/timer/hkbTimerModifierInternalState.cpp:28
@@ -58,14 +58,14 @@ struct Object;
 struct Object
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
 };
 
 extern unsigned char hkbTimerModifierInternalState_vftable[];
 
 Object* hkbTimerModifierInternalState_ctor(Object* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkbTimerModifierInternalState_vftable;
     return apArg1;
 }

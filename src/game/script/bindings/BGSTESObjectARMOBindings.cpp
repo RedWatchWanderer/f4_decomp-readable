@@ -10,13 +10,13 @@
 
 // @f4 0x1413f7b30  game/script/bindings/BGSTESObjectARMOBindings.cpp:20
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 29 as "Armor".  src: STRING "Armor"
 void GameScript_BindTESObjectARMOTypeToScript(Holder* holder)
 {
-    holder->sink->Report(29, "Armor");
+    holder->pPtr->Report(29, "Armor");
 }
 
 // @f4 0x142adb4f0  bsscript/bsscriptconstants.h:46

@@ -29,15 +29,15 @@ extern "C" {
     extern void* BGSModelMaterialSwap_vftable;
 }
 
-struct BGSModelMaterialSwap { void* vtbl; char pad[0x28]; uint64_t ptr; uint32_t bits; };
+struct BGSModelMaterialSwap { void* vtbl; char pad[0x28]; uint64_t pSwapForm; uint32_t fColorRemappingIndex; };
 
 BGSModelMaterialSwap* BGSModelMaterialSwap_ctor(BGSModelMaterialSwap* self)
 {
     TESModel_ctor(self);
     self->vtbl = &BGSModelMaterialSwap_vftable;
     TESModel_InitializeDataComponent(self);
-    self->ptr = 0;
-    self->bits = 0x7f7fffff;
+    self->pSwapForm = 0;
+    self->fColorRemappingIndex = 0x7f7fffff;
     return self;
 }
 }   // namespace ns_BGSModelMaterialSwap_ctor
@@ -80,13 +80,13 @@ extern "C" {
     void TESModel_InitializeDataComponent(void* self);
 }
 
-struct S { char pad[0x30]; uint64_t ptr; uint32_t bits; };
+struct S { char pad[0x30]; uint64_t pSwapForm; uint32_t fColorRemappingIndex; };
 
 void BGSModelMaterialSwap_InitializeDataComponent(S* self)
 {
     TESModel_InitializeDataComponent(self);
-    self->ptr = 0;
-    self->bits = 0x7f7fffff;
+    self->pSwapForm = 0;
+    self->fColorRemappingIndex = 0x7f7fffff;
 }
 
 // @f4 0x140052d30  shared/formcomponents/BGSModelMaterialSwap.cpp:109
@@ -198,14 +198,14 @@ public:
     virtual void IsSwitchNode();
     virtual NiNode* IsNode();
 
-    uint64_t unk008, unk010, unk018, unk020;
-    uint64_t unk028, unk030, unk038, unk040;
+    uint64_t unk008, m_kName, m_spControllers, pExtra;
+    uint64_t m_pkParent, unk030, unk038, unk040;
     uint64_t unk048, unk050, unk058, unk060;
     uint64_t unk068, unk070, unk078, unk080;
     uint64_t unk088, unk090, unk098, unk0a0;
     uint64_t unk0a8, unk0b0, unk0b8, unk0c0;
     uint64_t unk0c8, unk0d0, unk0d8, unk0e0;
-    uint64_t unk0e8, unk0f0, unk0f8, unk100;
+    uint64_t unk0e8, unk0f0, unk0f8, m_spCollisionObject;
     uint64_t m_uFlags;
 
     bool GetAppCulledOrFlag() const
@@ -261,8 +261,8 @@ extern IRendererResourceManager* IRendererResourceManager_pInstance;
 struct SwapMaterialsFunctor
 {
     NiAVObject* ap3D;
-    float fBaseColorRemap;
-    float fOverrideColorRemap;
+    float fbaseColorRemappingIndex;
+    float fcolorRemappingIndexOverride;
     BSTextureDB::QueuedHandles* apRequestOnlyTask;
 };
 
@@ -271,7 +271,7 @@ void BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_ForEach_lambda_56e6984b(cons
 class BGSModelMaterialSwap
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28;
+    uint64_t unk00, cModel, pTexturesA, pMaterialsA, pAddonsA, unk28;
     BGSMaterialSwap* pSwapForm;
     float fColorRemappingIndex;
 
@@ -311,8 +311,8 @@ void BGSModelMaterialSwap::SwapMaterials(
         if (pswapA)
         {
             SwapMaterialsFunctor functor;
-            functor.fBaseColorRemap = fbaseColorRemappingIndex;
-            functor.fOverrideColorRemap = fOverrideColorRemap;
+            functor.fbaseColorRemappingIndex = fbaseColorRemappingIndex;
+            functor.fcolorRemappingIndexOverride = fOverrideColorRemap;
             functor.ap3D = ap3D;
             functor.apRequestOnlyTask = apRequestOnlyTask;
             BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_ForEach_lambda_56e6984b(pswapA, functor);
@@ -323,7 +323,7 @@ void BGSModelMaterialSwap::SwapMaterials(
 
 // @f4 0x140053240  shared/formcomponents/BGSModelMaterialSwap.cpp:564
 namespace ns_BGSModelMaterialSwap_CountMaterials {
-struct CountVisitContext { uint32_t* count; };
+struct CountVisitContext { uint32_t* uimaterialCount; };
 extern void BSVisit_TraverseScenegraphGeometries_lambda_1124bcae(void* source, CountVisitContext* context);
 
 // src: reasoned name; accumulates the count produced by the source visitor.
@@ -338,10 +338,10 @@ uint32_t CountVisitedObjects(void* ap3D)
 
 // @f4 0x140053740  shared/formcomponents/BGSModelMaterialSwap.cpp:551
 struct FloatOperationContext {
-    void* target;
-    float firstValue;
-    float secondValue;
-    void* state;
+    void* ap3D;
+    float fbaseColorRemappingIndex;
+    float fcolorRemappingIndexOverride;
+    void* apRequestOnlyTask;
 };
 extern void BGSModelMaterialSwap_Apply(void* target, const void* object, float firstValue, float secondValue, void* state);
 
@@ -349,7 +349,7 @@ extern void BGSModelMaterialSwap_Apply(void* target, const void* object, float f
 int ApplyObjectFloatValues(FloatOperationContext* context, const void* apSwap)
 {
     if (apSwap)
-        BGSModelMaterialSwap_Apply(context->target, apSwap, context->firstValue, context->secondValue, context->state);
+        BGSModelMaterialSwap_Apply(context->ap3D, apSwap, context->fbaseColorRemappingIndex, context->fcolorRemappingIndexOverride, context->apRequestOnlyTask);
     return 1;
 }
 
@@ -398,7 +398,7 @@ struct CountTarget
 
 struct KindCounter
 {
-	uint32_t* count;
+	uint32_t* uimaterialCount;
 
 	int32_t BGSModelMaterialSwap_lambda_1124bcae_operator_call(CountTarget* a_target);
 };
@@ -408,7 +408,7 @@ int32_t KindCounter::BGSModelMaterialSwap_lambda_1124bcae_operator_call(CountTar
 	NiObject* pprop = apGeometry->object;
 	if (pprop && (pprop->IsKindOf(&BSLightingShaderProperty_ms_RTTI) || pprop->IsKindOf(&BSEffectShaderProperty_ms_RTTI))) {
 		if (BSFixedString_QLength(pprop->state))
-			++*count;
+			++*uimaterialCount;
 	}
 	return BSVisit::Continue;
 }
@@ -519,18 +519,18 @@ struct SwapArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 struct SwapFunctor {
-    void* target;
-    float scaleA;
-    float scaleB;
-    void* extra;
+    void* ap3D;
+    float fbaseColorRemappingIndex;
+    float fcolorRemappingIndexOverride;
+    void* apRequestOnlyTask;
 };
 
 struct SwapVisitContext {
-    float* scaleB;
-    BGSMaterialSwap** swap;
-    void** extra;
-    void** target;
-    float* scaleA;
+    float* afColorRemappingIndexOverride;
+    BGSMaterialSwap** apSwap;
+    void** apRequestOnlyTask;
+    void** ap3D;
+    float* afBaseColorRemappingIndex;
 };
 
 void BSVisit_TraverseScenegraphGeometries_lambda_c3b424f4(void* target, SwapVisitContext* context);
@@ -549,18 +549,18 @@ uint32_t BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_ForEach_lambda_56e6984b(
     for (; it != end; ++it) {
         BGSMaterialSwap* item = *it;
         if (item) {
-            void* extra = functor.extra;
-            float scaleB = functor.scaleB;
-            float scaleA = functor.scaleA;
+            void* extra = functor.apRequestOnlyTask;
+            float scaleB = functor.fcolorRemappingIndexOverride;
+            float scaleA = functor.fbaseColorRemappingIndex;
             BGSMaterialSwap* swap = item;
-            void* target = functor.target;
+            void* target = functor.ap3D;
             if (target) {
                 SwapVisitContext context;
-                context.scaleB = &scaleB;
-                context.swap = &swap;
-                context.extra = &extra;
-                context.target = &target;
-                context.scaleA = &scaleA;
+                context.afColorRemappingIndexOverride = &scaleB;
+                context.apSwap = &swap;
+                context.apRequestOnlyTask = &extra;
+                context.ap3D = &target;
+                context.afBaseColorRemappingIndex = &scaleA;
                 BSVisit_TraverseScenegraphGeometries_lambda_c3b424f4(target, &context);
             }
         }
@@ -912,12 +912,12 @@ public:
 
 private:
     const void* vtable;
-    BSFixedString model;
+    BSFixedString cModel;
 };
 
 const char* BGSModelMaterialSwap::TESModel_GetModel_BGSModelMaterialSwap() const
 {
-    return BSFixedString_QString(&model);
+    return BSFixedString_QString(&cModel);
 }
 }   // namespace ns_TESModel_GetModel_BGSModelMaterialSwap
 
@@ -936,7 +936,7 @@ uint8_t GetThreadLocalInstanceFlag()
 struct Record
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
+    unsigned __int64 SourceFiles;
     unsigned int flags;
 };
 unsigned char TESForm_GetTemporary(const Record* record)
@@ -961,25 +961,25 @@ uint64_t BSShaderProperty::GetWritableMaterial() const
 
 // @f4 0x1400540f0  gamebryo/corelibs/nimain/NiObject.h:152
 namespace ns_NiObject_IsKindOf_BGSModelMaterialSwap {
-struct Node {
-    void* f0;
-    Node* next;
+struct NiRTTI {
+    void* m_pcName;
+    NiRTTI* m_pkBaseRTTI; // here a list link: next
 };
 
 class Iface {
 public:
     virtual void a() {}
     virtual void b() {}
-    virtual Node* GetRTTI() { return 0; }
+    virtual NiRTTI* GetRTTI() { return 0; }
 };
 
 bool NiObject_IsKindOf_BGSModelMaterialSwap(Iface* self, Iface* pkRTTI)
 {
-    Node* pkTmp = self->GetRTTI();
+    NiRTTI* pkTmp = self->GetRTTI();
     while (pkTmp) {
         if ((Iface*)pkTmp == pkRTTI)
             return true;
-        pkTmp = pkTmp->next;
+        pkTmp = pkTmp->m_pkBaseRTTI;
     }
     return false;
 }
@@ -1026,13 +1026,13 @@ public:
     bool ApplyMaterial();
 
     char unk00[0x58];
-    BSShaderMaterial* shaderMaterial;
+    BSShaderMaterial* pMaterial;
 };
 
 // Sets the property's own material on it again when the material is free to apply.  src: modding community (F4SE 0.6.23)
 bool BSLightingShaderProperty::ApplyMaterial()
 {
-    BSShaderMaterial* material = shaderMaterial;
+    BSShaderMaterial* material = pMaterial;
     bool bnotUnique = material->uiUniqueCode == 0;
     if (bnotUnique) {
         BSShaderProperty_SetMaterial(this, material, true);
@@ -1046,21 +1046,21 @@ namespace ns_BSResource_EntryQueue_Push_BSShaderData {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long millis);
 
 // A node in the guarded link list; the slot that links the next node sits at +0x18.
-struct LinkNode {
+struct BSResource_Entry {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    LinkNode* next;         // +0x18
+    uint64_t pStream;
+    BSResource_Entry* pNext;         // +0x18
 };
 
 // The guarded list this function appends to (stand-in until include/ has it: Q5).
-struct LinkQueue {
+struct BSResource_EntryQueue {
     BSSpinLock lock;        // +0x00 owningThread is the acquire/release word
-    LinkNode* head;         // +0x08
-    LinkNode** tail;        // +0x10 slot the next node is linked into
+    BSResource_Entry* pHead;         // +0x08
+    BSResource_Entry** ppTail;        // +0x10 slot the next node is linked into
 };
 
-void BSResource_EntryQueue_Push_BSShaderData(LinkQueue* queue, LinkNode* apEntry)
+void BSResource_EntryQueue_Push_BSShaderData(BSResource_EntryQueue* queue, BSResource_Entry* apEntry)
 {
     if (!apEntry) return;
 
@@ -1075,8 +1075,8 @@ void BSResource_EntryQueue_Push_BSShaderData(LinkQueue* queue, LinkNode* apEntry
     }
 
     _mm_mfence();
-    *queue->tail = apEntry;
-    queue->tail = &apEntry->next;
+    *queue->ppTail = apEntry;
+    queue->ppTail = &apEntry->pNext;
     _mm_mfence();
 
     _InterlockedExchange((long*)&queue->lock.owningThread, 0);
@@ -1111,10 +1111,10 @@ struct PendingNode;
 // One per-frame pending list (24 bytes).
 struct PendingQueue
 {
-    uint32_t lock;
+    uint32_t Lock;
     uint32_t unk04;
-    PendingNode* head;
-    PendingNode** tailLink;
+    PendingNode* pHead;
+    PendingNode** ppTail;
 };
 
 // Ring of 32 per-frame queues followed by the current frame index.
@@ -1190,13 +1190,13 @@ public:
     // Queues the entry in the bucket of the previous frame.
     void PushPrevious(T* apEntry)
     {
-        uint32_t previous = uiCurrent + (N - 1);
+        uint32_t previous = uiStep + (N - 1);
         const uint32_t* index = &previous;
-        Queues[*index & (N - 1)].Push(apEntry);
+        Buckets[*index & (N - 1)].Push(apEntry);
     }
 
-    EntryQueue<T> Queues[N];
-    uint32_t uiCurrent;
+    EntryQueue<T> Buckets[N];
+    uint32_t uiStep;
 };
 
 }
@@ -1243,7 +1243,7 @@ struct BSMaterialReleaseQueue
         BSSpinLock Lock;          // 0x00
         unsigned int uiPad08;     // 0x08
         unsigned int uiPad0C;     // 0x0C
-        BSMaterialEntry* pWrite;  // 0x10
+        BSMaterialEntry* ppTail;  // 0x10
     };
 
     Bucket Buckets[32];             // 0x000

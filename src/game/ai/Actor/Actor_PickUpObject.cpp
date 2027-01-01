@@ -58,8 +58,8 @@ struct PickUpVisitor {
     Actor* actor;
 };
 struct ItemFilter {
-    unsigned char* type;
-    PickUpVisitor** visitor;
+    unsigned char* aeFormType;
+    PickUpVisitor** arFunctor;
 };
 
 struct ActorCalls {

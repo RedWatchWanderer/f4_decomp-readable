@@ -77,15 +77,15 @@ struct ActorSource {
   ActorSource(ActorHandleCopy h, Actor *ptr)
       : direct(ptr), handle(!ptr ? h : BSUntypedPointerHandle_21_5_hNull) {}
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.id.iBits) {
-      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle.id, held);
-      actor = held.ptr;
+      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle.id, spObject);
+      pObject = spObject.ptr;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -116,7 +116,7 @@ extern __declspec(thread) CombatBehaviorThread *CombatBehaviorController_pCurren
 
 class CombatPath : public NiRefObject {
 public:
-  ActorHandle actorHandle;
+  ActorHandle hActor;
   unsigned eState;
   int eLastState;
   bool moving() const {
@@ -214,9 +214,9 @@ void CombatBehaviorSearchTakeCover::Update() {
     }
   } else if (AITimer_fTimer - WaitTimer.fStartTime >= WaitTimer.fTargetTime) {
     CombatController *controller = CombatBehaviorController_pCurrentThread->GetCombatController();
-    ActorRef spattacker(
+    CombatHandlePtr_Actor spattacker(
         ActorSource(controller->hAttacker, controller->spCachedAttacker));
-    Actor *actor = spattacker.actor;
+    Actor *actor = spattacker.pObject;
 
     if (inCover(*actor) && !exitingCover(actor) && spCoverLocation->test(11) &&
         CombatCoverActorUtilities_StartAttackFromCover(actor)) {

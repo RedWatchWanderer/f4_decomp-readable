@@ -242,10 +242,10 @@ class Actor : public TESObjectREFR {
 public:
     bool IsKnockedOut() const;
     int RequestDetectionLevel(Actor *apTarget, DETECTION_PRIORITY aePriority);
-    bool TestBoolFlag(unsigned int auiBit) const { return ((uiBoolFlags >> auiBit) & 1) != 0; }
+    bool TestBoolFlag(unsigned int auiBit) const { return ((m_uFlags >> auiBit) & 1) != 0; }
 
     char pad_0030[0x2d0 - 0x30];
-    unsigned int uiBoolFlags;
+    unsigned int m_uFlags;
     char pad_02d4[0x300 - 0x2d4];
     AIProcess *pCurrentProcess;
     char pad_0308[0x380 - 0x308];
@@ -480,9 +480,9 @@ class Actor : public TESObjectREFR {
 public:
     void StopMoving(float afDelta);
     char pad30[0x300 - 0x30];
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
     char pad308[0x37c - 0x308];
-    BSPointerHandle<Actor> dialogueItemTarget;
+    BSPointerHandle<Actor> hDialogueItemTarget;
 };
 
 static inline BSPointerHandle<Actor> GetHandle(Actor* apObject)
@@ -540,7 +540,7 @@ public:
 void SpectatorPackage::MakeCombatComment(Actor* apActor, bool bflag)
 {
     if (!bflag) {
-        apActor->currentProcess->SetGreetingFlag(false);
+        apActor->pCurrentProcess->SetGreetingFlag(false);
         apActor->StopMoving(1.0f);
         return;
     }
@@ -551,10 +551,10 @@ void SpectatorPackage::MakeCombatComment(Actor* apActor, bool bflag)
         if (sptarget) {
             Actor* ptarget = sptarget->cFormType == ACHR_ID ? sptarget.pObject : 0;
             if (ptarget) {
-                if (apActor->currentProcess && !apActor->currentProcess->GetGreetingFlag()
+                if (apActor->pCurrentProcess && !apActor->pCurrentProcess->GetGreetingFlag()
                     && !((float)rnone >= fAISocialchanceForConversation_uValue_str) && fConversationTimer <= 0.0f) {
-                    apActor->dialogueItemTarget = GetHandle(ptarget);
-                    apActor->currentProcess->ProcessGreet(apActor, DT_MISCELLANEOUS, DIALOGUE_SUBTYPE_OBSERVE_COMBAT, sptarget, 0, false, false, true, false);
+                    apActor->hDialogueItemTarget = GetHandle(ptarget);
+                    apActor->pCurrentProcess->ProcessGreet(apActor, DT_MISCELLANEOUS, DIALOGUE_SUBTYPE_OBSERVE_COMBAT, sptarget, 0, false, false, true, false);
                     fConversationTimer = fAISpectatorCommentTimer_uValue_str;
                 }
                 fConversationTimer -= appTimer_fDelta;
@@ -621,16 +621,16 @@ public:
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorHandleManager;
 class SpectatorThreatInfo {
 public:
-    ActorHandle hThreatSource;   // 00  src: reasoned name (the actor making the threat)
-    ActorHandle hThreatTarget;   // 04  src: reasoned name (the actor it threatens)
-    int32_t uiUnknown08; // meaning unknown
-    uint64_t uiUnknown10; // meaning unknown
-    float uiUnknown18; // meaning unknown
-    NiPoint3 uiUnknown1C; // meaning unknown
-    NiPoint3 uiUnknown28; // meaning unknown
-    bool uiUnknown34; // meaning unknown
-    bool uiUnknown35; // meaning unknown
-    NiPointer<NiRefObject> uiUnknown38; // meaning unknown
+    ActorHandle hSource;   // 00  src: reasoned name (the actor making the threat)
+    ActorHandle hTarget;   // 04  src: reasoned name (the actor it threatens)
+    int32_t eThreatLevel; // meaning unknown
+    uint64_t iLastPerceivedTime; // meaning unknown
+    float fRadius; // meaning unknown
+    NiPoint3 LastKnownPosSource; // meaning unknown
+    NiPoint3 LastKnownPosTarget; // meaning unknown
+    bool bHasSource; // meaning unknown
+    bool bHasTarget; // meaning unknown
+    NiPointer<NiRefObject> spDebugGeometry; // meaning unknown
     void SetupThreatFromActorToCombatTarget(Actor&);
 };
 template<> class BSTArray<SpectatorThreatInfo, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -663,10 +663,10 @@ void SpectatorPackage::AddThreatFromActorToCombatTarget(Actor& aSourceActor)
     const unsigned int count = ThreatInfoList.size;
     for (__int64 i = 0; i < count; ++i) {
         SpectatorThreatInfo* entry = static_cast<SpectatorThreatInfo*>(ThreatInfoList.data) + i;
-        ActorHandle source = entry->hThreatSource;
+        ActorHandle source = entry->hSource;
         NiPointer<Actor> spthreatSource;
         ActorHandleManager::GetSmartPointer(source, spthreatSource);
-        ActorHandle victim = entry->hThreatTarget;
+        ActorHandle victim = entry->hTarget;
         NiPointer<Actor> spthreatTarget;
         ActorHandleManager::GetSmartPointer(victim, spthreatTarget);
         if (spthreatSource.m_pObject == &aSourceActor && spthreatTarget.m_pObject == sptargetActor.m_pObject) {

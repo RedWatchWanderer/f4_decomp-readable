@@ -415,7 +415,7 @@ public:
 
 struct GlyphCacheParams {
     GlyphCacheParams()
-        : TextureWidth(1024), TextureHeight(1024), MaxNumTextures(1), MaxSlotHeight(48), SlotPadding(2),
+        : TextureWidth(1024), TextureHeight(1024), NumTextures(1), MaxSlotHeight(48), SlotPadding(2),
           TexUpdWidth(256), TexUpdHeight(512), MaxRasterScale(1.0f), MaxVectorCacheSize(500),
           FauxItalicAngle(0.25f), FauxBoldRatio(0.045f), OutlineRatio(0.01f), ShadowQuality(1.0f),
           UseAutoFit(true), UseVectorOnFullCache(true), FenceWaitOnFullCache(true)
@@ -424,7 +424,7 @@ struct GlyphCacheParams {
 
     uint32_t TextureWidth;
     uint32_t TextureHeight;
-    uint32_t MaxNumTextures;
+    uint32_t NumTextures;
     uint32_t MaxSlotHeight;
     uint32_t SlotPadding;
     uint32_t TexUpdWidth;

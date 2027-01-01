@@ -24,9 +24,9 @@ void ScrapHeap_Deallocate(ScrapHeap* aHeap, void* aMem);                        
 
 struct Entry
 {
-	BSFixedString key;
-	void* value;
-	Entry* next;
+	BSFixedString Key;
+	void* Value;
+	Entry* pNext;
 };
 
 struct NoOp {};
@@ -75,22 +75,22 @@ struct Table
 		if (entries)
 		{
 			Entry* e = &entries[hash & (capacity - 1)];
-			if (e && e->next)
+			if (e && e->pNext)
 			{
 				do
 				{
-					if (e->key.pData == aKey.pData)
+					if (e->Key.pData == aKey.pData)
 					{
 						result = e;
 						break;
 					}
-					e = e->next;
+					e = e->pNext;
 				} while (e && e != terminator);
 			}
 		}
 		bool found = result != 0;
 		if (found)
-			aValue.Assign(*(BSScript::ObjectTypeInfo**)&result->value);
+			aValue.Assign(*(BSScript::ObjectTypeInfo**)&result->Value);
 		return found;
 	}
 };
@@ -156,36 +156,36 @@ struct ScrapMap
 
 struct ObjectPtr
 {
-	BSScript::ObjectTypeInfo* p;
+	BSScript::ObjectTypeInfo* pPtr;
 
-	ObjectPtr() : p(0) {}
+	ObjectPtr() : pPtr(0) {}
 	~ObjectPtr()
 	{
-		BSScript::ObjectTypeInfo* q = p;
+		BSScript::ObjectTypeInfo* q = pPtr;
 		if (q && _InterlockedDecrement(&q->uiRefCount) == 0)
 			q->Dtor(1);
 	}
 	void Assign(BSScript::ObjectTypeInfo* const& aNew)
 	{
-		if (aNew != p)
+		if (aNew != pPtr)
 		{
-			BSScript::ObjectTypeInfo* old = p;
+			BSScript::ObjectTypeInfo* old = pPtr;
 			BSScript::ObjectTypeInfo* q = aNew;
 			if (q)
 				_InterlockedIncrement(&q->uiRefCount);
-			p = q;
+			pPtr = q;
 			if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
 				old->Dtor(1);
 		}
 	}
 	void Set(BSScript::ObjectTypeInfo* aNew)
 	{
-		if (aNew != p)
+		if (aNew != pPtr)
 		{
-			BSScript::ObjectTypeInfo* old = p;
+			BSScript::ObjectTypeInfo* old = pPtr;
 			if (aNew)
 				_InterlockedIncrement(&aNew->uiRefCount);
-			p = aNew;
+			pPtr = aNew;
 			if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
 				old->Dtor(1);
 		}
@@ -222,7 +222,7 @@ namespace BSScript
 			char pad00[0x90];
 			ScrapMap Variables;
 			BSFixedString sName;
-			BSFixedString sParentName;
+			BSFixedString sParentClass;
 			BSFixedString sAutoStateName;
 			unsigned char bConst;
 			char padD9[3];
@@ -243,7 +243,7 @@ namespace BSScript
 		{
 			BSFixedString sName;
 			char pad08[8];
-			ScrapMap Variables;
+			ScrapMap UserFlagCrossRef;
 			BSFixedString sAutoStateName;
 			char pad48[0x120];
 			ScrapMap Properties;
@@ -290,13 +290,13 @@ namespace BSScript
 
 struct LinkerFunctor
 {
-	BSScript::LinkerProcessor* p;
-	BSScript::UnlinkedTypes::Object* o;
-	BSScript::Internal::LinkedType* l;
+	BSScript::LinkerProcessor* __this;
+	BSScript::UnlinkedTypes::Object* unlinkedClass;
+	BSScript::Internal::LinkedType* linkData;
 };
 struct CopyKV
 {
-	ScrapMap* dest;
+	ScrapMap* pTarget;
 };
 
 void BSScript_Internal_LinkedType_ctor(BSScript::Internal::LinkedType* aThis);                                   // LinkedType::LinkedType
@@ -320,7 +320,7 @@ void BSScript::LinkerProcessor::LoadAndLinkClass(BSFixedString const& asName, bo
 {
 	ObjectPtr pobjTypeInfo;
 	bool bFound = rClassMap.table.Get(asName, pobjTypeInfo);
-	if (!bFound || !pobjTypeInfo.p)
+	if (!bFound || !pobjTypeInfo.pPtr)
 	{
 		void* pMem = MemoryManager::Instance().Allocate(0x58, 0, false);
 		ObjectTypeInfo* pNew = pMem ? BSScript_ObjectTypeInfo_ctor(pMem, &asName) : 0;
@@ -333,17 +333,17 @@ void BSScript::LinkerProcessor::LoadAndLinkClass(BSFixedString const& asName, bo
 			BSTScatterTableBase_Rehash_BSScript_ObjectTypeInfo_BSTSmartPointerIntrusiveRefCount(pTable);
 	}
 
-	unsigned int uiState = pobjTypeInfo.p->uiFlags & 3;
+	unsigned int uiState = pobjTypeInfo.pPtr->uiFlags & 3;
 	if (uiState == 0 || (abForceReload && uiState != 1))
 	{
-		BSScript_ObjectTypeInfo_Clear(pobjTypeInfo.p, true);
+		BSScript_ObjectTypeInfo_Clear(pobjTypeInfo.pPtr, true);
 
 		Internal::LinkedType linkData;
 		BSScript_Internal_LinkedType_ctor(&linkData);
 		linkData.bValid = false;
 		BSFixedString_operator_assign(&linkData.sName, &asName);
 		linkData.uiUserFlags = 0;
-		pobjTypeInfo.p->uiFlags = (pobjTypeInfo.p->uiFlags & ~2u) | 1;
+		pobjTypeInfo.pPtr->uiFlags = (pobjTypeInfo.pPtr->uiFlags & ~2u) | 1;
 
 		UnlinkedTypes::Object unlinkedClass;
 		BSScript_UnlinkedTypes_Object_ctor(&unlinkedClass);
@@ -352,14 +352,14 @@ void BSScript::LinkerProcessor::LoadAndLinkClass(BSFixedString const& asName, bo
 		{
 			linkData.bValid = true;
 			BSScript_LinkerProcessor_ConvertChildStructs(this, &unlinkedClass, &pobjTypeInfo, abForceReload);
-			if (!BSScript_LinkerProcessor_LinkParent(this, &linkData, &unlinkedClass.sParentName)) linkData.bValid = false;
+			if (!BSScript_LinkerProcessor_LinkParent(this, &linkData, &unlinkedClass.sParentClass)) linkData.bValid = false;
 			linkData.uiUserFlags = unlinkedClass.uiUserFlags;
 			linkData.bConst = unlinkedClass.bConst;
 			BSFixedString_operator_assign(&linkData.sAutoStateName, &unlinkedClass.sAutoStateName);
 			BSFixedString_operator_assign(&linkData.sDocString, &unlinkedClass.sDocString);
 
-			linkData.Variables.table.Clear();
-			CopyKV copy = { &linkData.Variables };
+			linkData.UserFlagCrossRef.table.Clear();
+			CopyKV copy = { &linkData.UserFlagCrossRef };
 			BSTScatterTableBase_ForEachImpl_uchar_BSTDefaultScrapScatterTable(&unlinkedClass.Variables.table, &copy);
 
 			if (!BSScript_LinkerProcessor_ConvertObjectVariables(this, &unlinkedClass, &linkData)) linkData.bValid = false;
@@ -377,8 +377,8 @@ void BSScript::LinkerProcessor::LoadAndLinkClass(BSFixedString const& asName, bo
 			linkData.bValid = false;
 		}
 
-		BSScript_ObjectTypeInfo_CopyFromLinkedData(pobjTypeInfo.p, &linkData, &rErrorHandler);
-		if ((pobjTypeInfo.p->uiFlags & 3) == 3)
+		BSScript_ObjectTypeInfo_CopyFromLinkedData(pobjTypeInfo.pPtr, &linkData, &rErrorHandler);
+		if ((pobjTypeInfo.pPtr->uiFlags & 3) == 3)
 		{
 			ObjectsToTypecheckA.Add(unlinkedClass.sName);
 		}

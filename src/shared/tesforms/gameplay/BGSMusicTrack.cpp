@@ -35,10 +35,10 @@ namespace ns_BGSMusicTrack_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -48,10 +48,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BGSMusicTrack_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -87,16 +87,16 @@ public:
     bool TestCanPlay();
 
     unsigned char unknown000[0x10];
-    TESCondition* conditions;
+    TESCondition* pConditions;
 };
 
 bool BGSMusicTrack::TestCanPlay()
 {
-    if (conditions)
+    if (pConditions)
     {
         PlayerCharacter* pPlayer = PlayerCharacter::GetSingleton();
         if (pPlayer)
-            return conditions->IsTrue(pPlayer, pPlayer);
+            return pConditions->IsTrue(pPlayer, pPlayer);
         return false;
     }
     return true;
@@ -107,9 +107,9 @@ bool BGSMusicTrack::TestCanPlay()
 struct RC { virtual ~RC(); unsigned int rc; RC() : rc(0) {} };
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 // src: RTTI
-struct BGSMusicTrack : RC { virtual ~BGSMusicTrack(); void* m10; BGSMusicTrack(); };
+struct BGSMusicTrack : RC { virtual ~BGSMusicTrack(); void* pConditions; BGSMusicTrack(); };
 // src: RTTI
-BGSMusicTrack::BGSMusicTrack() : m10(0) {}
+BGSMusicTrack::BGSMusicTrack() : pConditions(0) {}
 
 // @f4 0x1404ba1f0  shared/tesforms/gameplay/BGSMusicTrack.cpp:38
 namespace ns_BGSMusicTrack_dtor {
@@ -282,10 +282,10 @@ namespace ns_BGSMusicTrack_lambda_fed41dad_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -295,10 +295,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BGSMusicTrack_lambda_fed41dad_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }

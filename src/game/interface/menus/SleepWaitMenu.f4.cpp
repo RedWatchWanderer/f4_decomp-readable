@@ -230,7 +230,7 @@ __forceinline BSTGlobalEvent::EventSource<BGSAppPausedEvent>* GetAppPausedEventS
 
 // The handle of a game object.  src: PC_PDB_2019 (class name BSPointerHandle); layout src: reasoned
 struct ObjectHandle {
-    uint32_t handle;
+    uint32_t iBits;
 };
 // The empty handle.  src: reasoned
 extern const ObjectHandle BSUntypedPointerHandle_21_5_hNull;
@@ -512,8 +512,8 @@ public:
     virtual IUIMessageData* GetEventData() const;
     virtual IUIMessageData* QData() const;
 
-    BSFixedString menuName;
-    UI_MESSAGE_TYPE type;
+    BSFixedString Menu;
+    UI_MESSAGE_TYPE eType;
 };
 
 class UIMessageQueue
@@ -556,27 +556,27 @@ class Value
         void* object;
     };
 
-    ObjectInterface* objectInterface;
-    unsigned int type;
-    Data data;
-    uint64_t auxiliaryData;
+    ObjectInterface* pObjectInterface;
+    unsigned int Type;
+    Data mValue;
+    uint64_t DataAux;
 
-    unsigned int GetType() const { return type & kTypeMask; }
+    unsigned int GetType() const { return Type & kTypeMask; }
     bool IsDisplayObject() const { return GetType() == kDisplayObject; }
-    bool IsManagedValue() const { return ((type >> 6) & 1) != 0; }
+    bool IsManagedValue() const { return ((Type >> 6) & 1) != 0; }
 
 public:
-    Value() : objectInterface(nullptr), type(kUndefined) {}
-    explicit Value(bool value) : objectInterface(nullptr), type(kBoolean) { data.boolean = value; }
-    explicit Value(int value) : objectInterface(nullptr), type(kInt) { data.integer = value; }
+    Value() : pObjectInterface(nullptr), Type(kUndefined) {}
+    explicit Value(bool value) : pObjectInterface(nullptr), Type(kBoolean) { mValue.boolean = value; }
+    explicit Value(int value) : pObjectInterface(nullptr), Type(kInt) { mValue.integer = value; }
 
     ~Value()
     {
         if (IsManagedValue()) {
-            objectInterface->ObjectRelease(this, data.object);
-            objectInterface = nullptr;
+            pObjectInterface->ObjectRelease(this, mValue.object);
+            pObjectInterface = nullptr;
         }
-        type = kUndefined;
+        Type = kUndefined;
     }
 
     bool IsObject() const
@@ -584,21 +584,21 @@ public:
         return GetType() - kObject <= kClosure - kObject;
     }
 
-    int GetInt() const { return data.integer; }
+    int GetInt() const { return mValue.integer; }
 
     bool GetMember(const char* name, Value* result) const
     {
-        return objectInterface->GetMember(data.object, name, result, IsDisplayObject());
+        return pObjectInterface->GetMember(mValue.object, name, result, IsDisplayObject());
     }
 
     bool SetMember(const char* name, const Value& value)
     {
-        return objectInterface->SetMember(data.object, name, value, IsDisplayObject());
+        return pObjectInterface->SetMember(mValue.object, name, value, IsDisplayObject());
     }
 
     bool Invoke(const char* name, Value* result, const Value* args, size_t count)
     {
-        return objectInterface->Invoke(data.object, result, name, args, count, IsDisplayObject());
+        return pObjectInterface->Invoke(mValue.object, result, name, args, count, IsDisplayObject());
     }
 };
 }
@@ -610,11 +610,11 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCountPolicy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
-    T* ptr;
+    T* pPtr;
 
 public:
-    T* get() const { return ptr; }
-    T* operator->() const { return ptr; }
+    T* get() const { return pPtr; }
+    T* operator->() const { return pPtr; }
 };
 
 namespace UserEvents
@@ -658,7 +658,7 @@ class PlayerCharacter
     unsigned char actorState[0xb6c];
 
 public:
-    unsigned int sleepSecondsRemaining;
+    unsigned int uiSleepSeconds;
     void PlayerSleep();
     void InterruptSleep();
 };
@@ -675,7 +675,7 @@ namespace HoursPassed
 {
 struct Event
 {
-    bool sleeping;
+    bool bSleeping;
 };
 }
 
@@ -738,13 +738,13 @@ class BGSAppPausedEvent;
 
 class SleepWaitMenu : public GameMenuBase, public BSTEventSink<BGSAppPausedEvent>
 {
-    ObjectRefHandle bed;
-    BSTSmartPointer<BSInputEnableLayer> inputLayer;
-    BSGFxShaderFXTarget* background;
-    float elapsedSeconds;
-    bool sleeping;
-    bool waiting;
-    bool appPaused;
+    ObjectRefHandle hFurnitureRef;
+    BSTSmartPointer<BSInputEnableLayer> spDisableGetUpLayer;
+    BSGFxShaderFXTarget* pBGRect_mc;
+    float fElapsedRestingSecs;
+    bool bSleeping;
+    bool bResting;
+    bool bPauseUpdate;
 
 protected:
     void UpdateCurrentTime();
@@ -757,35 +757,35 @@ public:
 UI_MESSAGE_RESULTS SleepWaitMenu::ProcessMessage(UIMessage& message)
 {
     UI_MESSAGE_RESULTS result = kHandled;
-    switch (message.type) {
+    switch (message.eType) {
     case kUpdate:
-        if (waiting && menuObject.IsObject() && !appPaused) {
-            elapsedSeconds += appTimer_fDelta;
-            if (elapsedSeconds >= 1.0f) {
+        if (bResting && menuObject.IsObject() && !bPauseUpdate) {
+            fElapsedRestingSecs += appTimer_fDelta;
+            if (fElapsedRestingSecs >= 1.0f) {
                 pPlayer_2->PlayerSleep();
 
                 Scaleform::GFx::Value ihours;
                 menuObject.GetMember("hours", &ihours);
 
                 const int secondsPerHour = 3600;
-                const int hoursRemaining = (pPlayer_2->sleepSecondsRemaining + secondsPerHour - 1) /
+                const int hoursRemaining = (pPlayer_2->uiSleepSeconds + secondsPerHour - 1) /
                                            secondsPerHour;
                 if (hoursRemaining == 0) {
                     ScopedMemoryContext context(MemoryContext::kSleepWait);
-                    elapsedSeconds = 0.0f;
-                    waiting = false;
+                    fElapsedRestingSecs = 0.0f;
+                    bResting = false;
                     UIMessageQueue& queue = *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
                     queue.AddMessage(InterfaceStrings::QSleepWaitMenu(), kHide);
 
-                    HoursPassed::Event event = { sleeping };
+                    HoursPassed::Event event = { bSleeping };
                     HoursPassed_QEventSource()->Notify(event);
                 } else if (ihours.GetInt() > hoursRemaining) {
-                    elapsedSeconds = 0.0f;
+                    fElapsedRestingSecs = 0.0f;
                     const Scaleform::GFx::Value hoursDelta(-1);
                     menuObject.Invoke("ModifyHours", nullptr, &hoursDelta, 1);
                     UpdateCurrentTime();
 
-                    HoursPassed::Event event = { sleeping };
+                    HoursPassed::Event event = { bSleeping };
                     HoursPassed_QEventSource()->Notify(event);
                 }
             }
@@ -795,25 +795,25 @@ UI_MESSAGE_RESULTS SleepWaitMenu::ProcessMessage(UIMessage& message)
         if (message.QData()) {
             const BSUIMessageData* data = static_cast<const BSUIMessageData*>(message.QData());
             const SleepWaitMenuData* sleepWaitData = static_cast<const SleepWaitMenuData*>(data->payload);
-            bed = sleepWaitData->bed;
-            sleeping = sleepWaitData->sleeping;
+            hFurnitureRef = sleepWaitData->bed;
+            bSleeping = sleepWaitData->sleeping;
         }
         menuObject.SetMember("hours", Scaleform::GFx::Value(iDefaultWaitHours_uValue_str));
         {
-            const Scaleform::GFx::Value sleepMode(sleeping);
+            const Scaleform::GFx::Value sleepMode(bSleeping);
             menuObject.Invoke("SetSleeping", nullptr, &sleepMode, 1);
         }
         break;
     case kHide:
-        if (waiting) {
+        if (bResting) {
             pPlayer_2->InterruptSleep();
             UIUtils::PlayMenuSound(InterfaceStrings::QSoundMenuCancel().QString());
         }
         SendHUDMessage_RefreshMeters();
-        if (!sleeping && BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::IsValid(bed) &&
-            !inputLayer.get()) {
-            BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->AllocateNewLayer(inputLayer, "Waiting for wait menu");
-            inputLayer->EnableUserEvent(UserEvents::kActivate, false, UserEvents::kDefaultSender);
+        if (!bSleeping && BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::IsValid(hFurnitureRef) &&
+            !spDisableGetUpLayer.get()) {
+            BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->AllocateNewLayer(spDisableGetUpLayer, "Waiting for wait menu");
+            spDisableGetUpLayer->EnableUserEvent(UserEvents::kActivate, false, UserEvents::kDefaultSender);
         }
         break;
     default:
@@ -897,10 +897,10 @@ private:
 };
 
 struct SleepWaitRequest {
-    BSPointerHandle<TESObjectREFR> furniture;
-    bool sleeping;
+    BSPointerHandle<TESObjectREFR> hFurnitureRef;
+    bool Sleeping;
 
-    SleepWaitRequest(const BSPointerHandle<TESObjectREFR>& ref, bool sleep) : furniture(ref), sleeping(sleep) {}
+    SleepWaitRequest(const BSPointerHandle<TESObjectREFR>& ref, bool sleep) : hFurnitureRef(ref), Sleeping(sleep) {}
     void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
 };
 static_assert(sizeof(SleepWaitRequest) == 8, "Sleep/wait message payload layout");
@@ -935,28 +935,28 @@ namespace Scaleform {
 namespace GFx {
 class Value {
 public:
-    Value() : objectInterface(nullptr), type(kUndefined) {}
-    explicit Value(bool value) : objectInterface(nullptr), type(kBoolean) { data.boolean = value; }
+    Value() : pObjectInterface(nullptr), Type(kUndefined) {}
+    explicit Value(bool value) : pObjectInterface(nullptr), Type(kBoolean) { mValue.boolean = value; }
     ~Value() {
         if (IsManagedValue()) {
-            objectInterface->ObjectRelease(this, data.object);
-            objectInterface = nullptr;
+            pObjectInterface->ObjectRelease(this, mValue.object);
+            pObjectInterface = nullptr;
         }
-        type = kUndefined;
+        Type = kUndefined;
     }
 
     bool GetMember(const char* name, Value* result) const {
-        return objectInterface->GetMember(data.object, name, result, IsDisplayObject());
+        return pObjectInterface->GetMember(mValue.object, name, result, IsDisplayObject());
     }
     bool Invoke(const char* name, Value* result = nullptr, const Value* args = nullptr, size_t count = 0) {
-        return objectInterface->Invoke(data.object, result, name, args, count, IsDisplayObject());
+        return pObjectInterface->Invoke(mValue.object, result, name, args, count, IsDisplayObject());
     }
-    int GetInt() const { return data.integer; }
+    int GetInt() const { return mValue.integer; }
 
 private:
     enum { kUndefined, kBoolean = 2, kDisplayObject = 10, kManagedBit = 6, kTypeMask = 0x8f };
-    bool IsManagedValue() const { return ((type >> kManagedBit) & 1) != 0; }
-    bool IsDisplayObject() const { return (type & kTypeMask) == kDisplayObject; }
+    bool IsManagedValue() const { return ((Type >> kManagedBit) & 1) != 0; }
+    bool IsDisplayObject() const { return (Type & kTypeMask) == kDisplayObject; }
     class ObjectInterface {
     public:
         bool GetMember(void*, const char*, Value*, bool) const;
@@ -964,14 +964,14 @@ private:
         void ObjectRelease(Value*, void*);
     };
 
-    ObjectInterface* objectInterface;
-    unsigned int type;
+    ObjectInterface* pObjectInterface;
+    unsigned int Type;
     union {
         void* object;
         int integer;
         bool boolean;
-    } data;
-    void* auxiliaryData;
+    } mValue;
+    void* DataAux;
 };
 }
 }
@@ -1002,7 +1002,7 @@ public:
     void Sleep(int hours);
 
     char actorState[0x300];
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 extern PlayerCharacter* pPlayer_2;
@@ -1011,31 +1011,31 @@ class SleepWaitMenu {
     void OnAccept();
 
     char menuBase[0x20];
-    Scaleform::GFx::Value menuObj;
+    Scaleform::GFx::Value MenuObj;
     char menuState[0xa8];
-    BSPointerHandle<TESObjectREFR> furniture;
+    BSPointerHandle<TESObjectREFR> hFurnitureRef;
     char timingState[0x14];
-    unsigned int elapsedHours;
-    bool sleeping;
-    bool waiting;
+    unsigned int fElapsedRestingSecs;
+    bool bSleeping;
+    bool bResting;
 };
 
 // src: PC_PDB_2019 0x1412b1720
 void SleepWaitMenu::OnAccept() {
-    if (!waiting) {
+    if (!bResting) {
         Scaleform::GFx::Value ihours;
-        menuObj.GetMember("hours", &ihours);
-        if (sleeping) {
-            menuObj.Invoke("FadeInBackgroundRect");
-            pPlayer_2->currentProcess->SetPlayerBed(furniture);
+        MenuObj.GetMember("hours", &ihours);
+        if (bSleeping) {
+            MenuObj.Invoke("FadeInBackgroundRect");
+            pPlayer_2->pCurrentProcess->SetPlayerBed(hFurnitureRef);
             pPlayer_2->Sleep(ihours.GetInt());
         } else {
             pPlayer_2->Wait(ihours.GetInt());
         }
         Scaleform::GFx::Value bwaiting(true);
-        menuObj.Invoke("SetWaiting", nullptr, &bwaiting, 1);
-        waiting = true;
-        elapsedHours = 0;
+        MenuObj.Invoke("SetWaiting", nullptr, &bwaiting, 1);
+        bResting = true;
+        fElapsedRestingSecs = 0;
     }
 }
 }   // namespace ns_SleepWaitMenu_OnAccept

@@ -70,15 +70,15 @@ struct ActorSource {
   ActorHandleCopy handle;
   ActorSource(Actor *a, const ActorHandle &h) : direct(a), handle(a ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.iBits) {
-      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, held);
-      actor = held;
+      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, spObject);
+      pObject = spObject;
     } else
-      actor = source.direct;
+      pObject = source.direct;
   }
 };
 
@@ -139,8 +139,8 @@ public:
 };
 template <class T> class SweptShape : public Shape {
 public:
-  T shape;
-  NiPoint3 sweep;
+  T mShape;
+  NiPoint3 Translation;
   SweptShape();
 };
 void CreateMovingCapsule(Actor *apActor, const NiPoint3 &arVector, SweptShape<Capsule> &arMovingCapsule);
@@ -149,7 +149,7 @@ void CreateMovingCapsule(Actor *apActor, const NiPoint3 &arVector, SweptShape<Ca
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Capsule, CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 extern NiPoint3 NiPoint3_ZERO;
 inline CombatMathUtilities::Capsule::Capsule() : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), p0(NiPoint3_ZERO), p1(NiPoint3_ZERO), r0(0), r1(0) {}
-template <class T> inline CombatMathUtilities::SweptShape<T>::SweptShape() : Shape(CombatMathUtilities_ShapeT_uiShapeType_Capsule), sweep(NiPoint3_ZERO) {}
+template <class T> inline CombatMathUtilities::SweptShape<T>::SweptShape() : Shape(CombatMathUtilities_ShapeT_uiShapeType_Capsule), Translation(NiPoint3_ZERO) {}
 
 class CombatThreatMap {
 public:
@@ -210,7 +210,7 @@ public:
 
 struct CombatState {
   char targetInformation[0x7c];
-  float fThreatValue;
+  float fThreatScore;
 };
 
 class CombatController {
@@ -279,10 +279,10 @@ struct CombatBehaviorContextAvoidThreat {
 class CombatBehaviorThread {
 public:
   char stackAndExecutionState[0x128];
-  ObjectPtr current;
+  ObjectPtr ContextPtr;
   char pad[0x158 - 0x128 - sizeof(ObjectPtr)];
   CombatBehaviorController *pController;
-  ObjectPtr GetCurrent() const { return current; }
+  ObjectPtr GetCurrent() const { return ContextPtr; }
   CombatBehaviorContextAvoidThreat *GetContext() const {
     ObjectPtr cur = GetCurrent();
     BehaviorFrames *frames = cur.pThread;
@@ -432,10 +432,10 @@ void CombatBehaviorDodgeThreat::Enter() {
   CombatBehaviorContextAvoidThreat *context = CombatBehaviorController_pCurrentThread->GetContext();
   bool bSuccess;
   if (context->spThreat) {
-    float fThreatScore = CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatState->fThreatValue;
+    float fThreatScore = CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatState->fThreatScore;
     CombatController *state = CombatBehaviorController_pCurrentThread->pController->pCombatController;
-    ActorRef spattacker(ActorSource(state->spCachedAttacker, ActorHandleCopy(state->hAttacker)));
-    Actor *attacker = spattacker.actor;
+    CombatHandlePtr_Actor spattacker(ActorSource(state->spCachedAttacker, ActorHandleCopy(state->hAttacker)));
+    Actor *attacker = spattacker.pObject;
     SmartPtr<BSPathingSolution> spcurrentPath;
     if (Actor_IsPathing(attacker) &&
         (Actor_GetCurrentPathingRequest(attacker, &spcurrentPath),
@@ -627,15 +627,15 @@ struct ActorSource {
     ActorHandle handle;
     ActorSource(Actor *ptr, ActorHandle h) : direct(ptr) { handle.iBits = (ptr ? BSUntypedPointerHandle_21_5_hNull : h).iBits; }
 };
-struct ActorRef {
-    NiPointer<Actor> held;
-    Actor *actor;
-    explicit ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+    NiPointer<Actor> spObject;
+    Actor *pObject;
+    explicit CombatHandlePtr_Actor(const ActorSource &source) {
         if (source.handle.iBits) {
-            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, held);
-            actor = held;
+            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, spObject);
+            pObject = spObject;
         } else {
-            actor = source.direct;
+            pObject = source.direct;
         }
     }
 };
@@ -803,8 +803,8 @@ void CombatBehaviorAvoidThreat::Update() {
     if (WaitTimer.fTargetTime > -FLT_MAX) {
         if (WaitTimer.Elapsed() || CheckThreatTimer.Elapsed()) {
             CombatController *controller = Controller();
-            ActorRef spattacker(ActorSource(controller->spCachedAttacker, controller->hAttacker));
-            Actor *attacker = spattacker.actor;
+            CombatHandlePtr_Actor spattacker(ActorSource(controller->spCachedAttacker, controller->hAttacker));
+            Actor *attacker = spattacker.pObject;
 
             ThreatCheck check = {BSTSingletonSDMBase_pinstanceS_CombatThreatMap};
             float thresholdFactor = fCombatAvoidThreatThreatScorePercentage_uValue_str;
@@ -827,8 +827,8 @@ void CombatBehaviorAvoidThreat::Update() {
         CombatDialogueManager_StartDialogue_CombatController(BSTSingletonSDMBase_pinstanceS_CombatDialogueManager, Controller(), 3, 31, false, -1.0f);
         CombatController_ClearStance(Controller());
         CombatController *controller = Controller();
-        ActorRef spattacker(ActorSource(controller->spCachedAttacker, controller->hAttacker));
-        Actor *attacker = spattacker.actor;
+        CombatHandlePtr_Actor spattacker(ActorSource(controller->spCachedAttacker, controller->hAttacker));
+        Actor *attacker = spattacker.pObject;
 
         float chance = fCombatAvoidThreatSprintChance_uValue_str;
         if (BSRandom_Float0To1() <= chance) {
@@ -863,8 +863,8 @@ void CombatBehaviorAvoidThreat::Update() {
     } else if (spPath->eState == ::CombatPath::FOLLOWING && CheckThreatTimer.Elapsed()) {
         EndLocation endLocation;
         CombatController *controller = Controller();
-        ActorRef spattacker(ActorSource(controller->spCachedAttacker, controller->hAttacker));
-        Actor *attacker = spattacker.actor;
+        CombatHandlePtr_Actor spattacker(ActorSource(controller->spCachedAttacker, controller->hAttacker));
+        Actor *attacker = spattacker.pObject;
 
         if (!spAimController &&
             CombatThreatMap_CalculateThreatScore_NiPoint3_CombatThreat(BSTSingletonSDMBase_pinstanceS_CombatThreatMap, attacker, attacker->data.Location, 0, fCombatAvoidThreatCalculateThreatScoreTime_uValue_str, 0) <= 0) {

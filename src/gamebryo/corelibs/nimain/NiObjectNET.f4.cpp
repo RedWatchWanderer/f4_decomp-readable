@@ -333,20 +333,20 @@ struct AutoWriteLock {
 
 struct RefObj {
     uint8_t unk00[8];
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct Obj {
     BSTArrayHeapAllocator alloc;
     BSTArrayBase base;
     uint32_t unk14;
-    BSReadWriteLock lock18;
+    BSReadWriteLock Lock;
 };
 
 extern "C" void NiExtraDataContainer_CheckLargeSize(Obj* self);
 
 void NiExtraDataContainer_Add(Obj* self, RefObj* obj) {
-    AutoWriteLock guard(&self->lock18);
+    AutoWriteLock guard(&self->Lock);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> func(&self->alloc);
     uint32_t idx = self->base.AddUninitialized(func, self->alloc.capacity, sizeof(RefObj*));
     if (idx != static_cast<uint32_t>(-1)) {
@@ -354,7 +354,7 @@ void NiExtraDataContainer_Add(Obj* self, RefObj* obj) {
         if (slot) {
             *slot = obj;
             if (obj) {
-                _InterlockedIncrement(&obj->refCount);
+                _InterlockedIncrement(&obj->m_uiRefCount);
             }
         }
     }

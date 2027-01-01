@@ -33,19 +33,19 @@ struct NiTransform;
 extern const NiTransform NiTransform_IDENTITY;
 
 struct NiTransform {
-  NiMatrix3 rotation;
-  NiPoint3 translate;
-  float scale;
+  NiMatrix3 m_Rotate;
+  NiPoint3 m_Translate;
+  float m_fScale;
   NiTransform(const NiTransform &other)
-      : rotation(other.rotation), scale(1.0f) {
-    _mm_store_ps(&translate.x, _mm_load_ps(&other.translate.x));
+      : m_Rotate(other.m_Rotate), m_fScale(1.0f) {
+    _mm_store_ps(&m_Translate.x, _mm_load_ps(&other.m_Translate.x));
   }
 };
 struct SceneEventData {
-  NiTransform transform;
-  unsigned group;
+  NiTransform Offset;
+  unsigned uiLinkCRC;
   BSFixedString BehaviorGraphName;
-  SceneEventData() : transform(NiTransform_IDENTITY), group(0) {}
+  SceneEventData() : Offset(NiTransform_IDENTITY), uiLinkCRC(0) {}
 };
 struct NamedPlacement {
   BSFixedString key;
@@ -130,15 +130,15 @@ bool GetMatchingSyncEvent_SubgraphIdentifier_BGSSynchronizedAnimationManager(con
     for (PlacementIterator it = list.begin();
          it.position != list.end().position; ++it) {
       NamedPlacement &pair = *it.position;
-      if (pair.value.group == arSceneData.group && &pair.value != &arSceneData) {
+      if (pair.value.uiLinkCRC == arSceneData.uiLinkCRC && &pair.value != &arSceneData) {
         if (!best) {
           best = &pair.value;
           arFoundEvent = pair.key;
         } else {
           float previousDistance =
-              best->transform.translate.distance(arSceneData.transform.translate);
-          float candidateDistance = pair.value.transform.translate.distance(
-              arSceneData.transform.translate);
+              best->Offset.m_Translate.distance(arSceneData.Offset.m_Translate);
+          float candidateDistance = pair.value.Offset.m_Translate.distance(
+              arSceneData.Offset.m_Translate);
           if (candidateDistance > previousDistance) {
             best = &pair.value;
             arFoundEvent = pair.key;

@@ -57,7 +57,7 @@ namespace ns_ScopeMenu_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -69,11 +69,11 @@ bool ScopeMenu_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -264,8 +264,8 @@ public:
   virtual ~UIMessage();
   virtual void Visit();
   virtual ScopeMessageData *QData() throw();
-  BSFixedString menu;
-  UI_MESSAGE_TYPE type;
+  BSFixedString Menu;
+  UI_MESSAGE_TYPE eType;
 };
 struct BGSZoomData {
   char cameraData[0x24];
@@ -275,7 +275,7 @@ struct BGSZoomData {
 };
 struct InstanceData {
   virtual ~InstanceData();
-  long refs;
+  long uiRefCount;
   char fields[0x84];
   BGSZoomData *zoom;
 };
@@ -286,12 +286,12 @@ public:
 };
 template <class T> class BGSObjectInstanceT {
 public:
-  T *object;
-  InstanceData *instanceData;
+  T *pObject;
+  InstanceData *spInstanceData;
   ~BGSObjectInstanceT() throw() {
-    InstanceData *data = instanceData;
+    InstanceData *data = spInstanceData;
     if (data) {
-      unsigned remaining = _InterlockedDecrement(&data->refs);
+      unsigned remaining = _InterlockedDecrement(&data->uiRefCount);
       if (remaining == 0)
         delete data;
     }
@@ -321,7 +321,7 @@ class ImageSpaceModifierInstance {
 public:
   virtual ~ImageSpaceModifierInstance();
   virtual void DeleteThis();
-  long refs;
+  long m_uiRefCount;
 };
 class ImageSpaceModifierInstanceForm : public ImageSpaceModifierInstance {};
 class IFadeDoneCallback {
@@ -332,9 +332,9 @@ public:
 namespace ScopeMenuUtil {
 class FadeCallback : public IFadeDoneCallback {
 public:
-  int state;
-  ScopeMenu *menu;
-  bool interrupted;
+  int eState;
+  ScopeMenu *spMenu;
+  bool bFadeInterrupted;
   char fadeData[7];
   static void *operator new(size_t size) { return operator_new(size); }
   explicit FadeCallback(void *) throw();
@@ -377,9 +377,9 @@ public:
 // src: PC_PDB_2019 0x140bb7290
 UI_MESSAGE_RESULTS ScopeMenu::ProcessMessage(UIMessage &arMessage) throw() {
   UI_MESSAGE_RESULTS result = kPassOn;
-  if (arMessage.menu.pData == InterfaceStrings_QScopeMenu().pData) {
+  if (arMessage.Menu.pData == InterfaceStrings_QScopeMenu().pData) {
     ScopeMessageData *data = arMessage.QData() ? arMessage.QData() : 0;
-    switch (arMessage.type) {
+    switch (arMessage.eType) {
     case kUpdate:
       if (!data)
         break;
@@ -390,16 +390,16 @@ UI_MESSAGE_RESULTS ScopeMenu::ProcessMessage(UIMessage &arMessage) throw() {
         ScopeMenuUtil_FadeCallback_Transition(spFadeCallback, 1);
       } else if (data->action == 1 && spFadeCallback) {
         FadeCallback *callback = spFadeCallback;
-        int previous = callback->state;
-        callback->state = 4;
+        int previous = callback->eState;
+        callback->eState = 4;
         if (previous != 4) {
           if (previous != 3)
-            callback->interrupted = true;
-          if (callback->menu)
-            ScopeMenu_OnExitingFade(callback->menu);
-          if (callback->menu)
-            Scaleform_RefCountImpl_Release(callback->menu);
-          callback->menu = 0;
+            callback->bFadeInterrupted = true;
+          if (callback->spMenu)
+            ScopeMenu_OnExitingFade(callback->spMenu);
+          if (callback->spMenu)
+            Scaleform_RefCountImpl_Release(callback->spMenu);
+          callback->spMenu = 0;
           SendHUDMessage_PopHudMode(HUDMode_QScopeMenu());
           SendUIMessage_ShowFaderMenu(false, true, fScopeExitingFadeOutSec_uValue_str, false, 0.0f, callback,
                         false, 1);
@@ -414,7 +414,7 @@ UI_MESSAGE_RESULTS ScopeMenu::ProcessMessage(UIMessage &arMessage) throw() {
           ImageSpaceModifierInstance *old = spImageSpaceMod;
           if (old) {
             spImageSpaceMod = 0;
-            unsigned remaining = _InterlockedDecrement(&old->refs);
+            unsigned remaining = _InterlockedDecrement(&old->m_uiRefCount);
             if (remaining == 0)
               old->DeleteThis();
           }
@@ -426,9 +426,9 @@ UI_MESSAGE_RESULTS ScopeMenu::ProcessMessage(UIMessage &arMessage) throw() {
         bWasIn3rdPerson = pPlayer_2->methods->IsThirdPerson(pPlayer_2);
         BGSObjectInstanceT<TESObjectWEAP> weapon =
             pPlayer_2->Actor_GetCurrentWeapon(BGSEquipIndex_DEFAULT);
-        BGSZoomData *zoom = weapon.object
-                             ? (weapon.instanceData ? weapon.instanceData->zoom
-                                                    : weapon.object->zoom)
+        BGSZoomData *zoom = weapon.pObject
+                             ? (weapon.spInstanceData ? weapon.spInstanceData->zoom
+                                                    : weapon.pObject->zoom)
                              : 0;
         unsigned objectType = menuObj.Type & Value::VTC_TypeMask;
         if (objectType - 8 <= 3) {
@@ -453,7 +453,7 @@ UI_MESSAGE_RESULTS ScopeMenu::ProcessMessage(UIMessage &arMessage) throw() {
       if (data && data->action == 3)
         result = kHandled;
       else if (spFadeCallback) {
-        if (spFadeCallback->state == 5) {
+        if (spFadeCallback->eState == 5) {
           FadeCallback *callback = spFadeCallback;
           spFadeCallback = 0;
           if (callback) {
@@ -493,7 +493,7 @@ struct Object2
 {
     virtual void vf0(int);
     virtual void* vf1();
-    int m8;
+    int uiRefCount;
     uint8_t padc[0x84];
     void* m90;
 };
@@ -530,10 +530,10 @@ struct Object7
     unsigned char me01;
 };
 
-struct StackObj20
+struct BGSObjectInstanceT_TESObjectWEAP
 {
-    Object3* m0;
-    Object2* m8;
+    Object3* pObject;
+    Object2* spInstanceData;
 };
 
 extern "C" void* IMenu_SetMenuCanBeVisible(void*, unsigned char);
@@ -550,7 +550,7 @@ extern "C" Object7* pPlayer_2;
 
 void ScopeMenu::OnEnteringFade()
 {
-    StackObj20 weapon;
+    BGSObjectInstanceT_TESObjectWEAP weapon;
     Object4* value6;
     ImageSpaceModifierInstance* value10;
     void* value5;
@@ -568,14 +568,14 @@ void ScopeMenu::OnEnteringFade()
     }
     result3 = TaskQueueInterface_QueueCullPlayerGeometry(TaskQueueInterface_pInstance, true, true);
     result4 = Actor_GetCurrentWeapon(pPlayer_2, &weapon, BGSEquipIndex_DEFAULT);
-    if (weapon.m0 != 0)
+    if (weapon.pObject != 0)
     {
-        if (weapon.m8 != 0)
+        if (weapon.spInstanceData != 0)
         {
-            value6 = (Object4*)weapon.m8->m90;
+            value6 = (Object4*)weapon.spInstanceData->m90;
             goto L_82;
         }
-        value5 = weapon.m0->m228;
+        value5 = weapon.pObject->m228;
     }
     else
     {
@@ -608,10 +608,10 @@ L_82:
         }
     }
     pPlayer_2->me01 |= 4;
-    if (weapon.m8 != 0)
+    if (weapon.spInstanceData != 0)
     {
-        Object2* value12 = weapon.m8;
-        if (_InterlockedDecrement((long*)&weapon.m8->m8) == 0)
+        Object2* value12 = weapon.spInstanceData;
+        if (_InterlockedDecrement((long*)&weapon.spInstanceData->uiRefCount) == 0)
         {
             value12->vf0(1);
         }
@@ -850,18 +850,18 @@ struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 
 // A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Ptr_ScopeMenu {
+    Object* pObject;
 
-    ObjectPtr* Scaleform_Ptr_ScopeMenu_ctor(Object* other);
+    Scaleform_Ptr_ScopeMenu* Scaleform_Ptr_ScopeMenu_ctor(Object* other);
 };
 
 // Takes a reference to the new object.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_ScopeMenu_ctor(Object* pobj)
+Scaleform_Ptr_ScopeMenu* Scaleform_Ptr_ScopeMenu::Scaleform_Ptr_ScopeMenu_ctor(Object* pobj)
 {
     if (pobj)
         Scaleform_RefCountImpl_AddRef(pobj);
-    object = pobj;
+    pObject = pobj;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_ScopeMenu_ctor
@@ -907,22 +907,22 @@ namespace ScopeMenuUtil
     {
     public:
         virtual void Callback();
-        uint32_t field10;
+        uint32_t eState;
         uint32_t pad14;
-        void* object;
-        uint8_t field20;
+        void* spMenu;
+        uint8_t bFadeInterrupted;
         FadeCallback(void* object);
-        __forceinline void ClearFlag() { field20 = 0; }
+        __forceinline void ClearFlag() { bFadeInterrupted = 0; }
     };
 }
 
 ScopeMenuUtil::FadeCallback::FadeCallback(void* arMenu)
 {
-    field10 = 0;
+    eState = 0;
     if (arMenu != 0)
         Scaleform_RefCountImpl_AddRef(arMenu);
-    this->object = arMenu;
-    uint8_t* flag = &field20;
+    this->spMenu = arMenu;
+    uint8_t* flag = &bFadeInterrupted;
     *flag = 0;
 }
 }   // namespace ns_ScopeMenuUtil_FadeCallback_ctor
@@ -946,20 +946,20 @@ void ScopeMenuUtil_FadeCallback_dtor(char* self)
 // @f4 0x140bb7f10  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_ScopeMenuUtil {
 // A counted pointer.  src: modding community (BSTSmartPointer)
-struct RefPtr {
-    RefObject* object;
+struct BSTSmartPointer_ScopeMenuUtil_FadeCallback {
+    RefObject* pPtr;
 
-    RefPtr* BSTSmartPointer_operator_assign_ScopeMenuUtil(RefObject* other);
+    BSTSmartPointer_ScopeMenuUtil_FadeCallback* BSTSmartPointer_operator_assign_ScopeMenuUtil(RefObject* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_ScopeMenuUtil(RefObject* apRhs)
+BSTSmartPointer_ScopeMenuUtil_FadeCallback* BSTSmartPointer_ScopeMenuUtil_FadeCallback::BSTSmartPointer_operator_assign_ScopeMenuUtil(RefObject* apRhs)
 {
-    RefObject* old = object;
+    RefObject* old = pPtr;
     if (apRhs != old) {
         if (apRhs)
             _InterlockedIncrement(&apRhs->refCount);
-        object = apRhs;
+        pPtr = apRhs;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             delete old;
     }
@@ -969,22 +969,22 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_ScopeMenuUtil(RefObject* apRhs)
 
 // @f4 0x140bb7f50  Scaleform/src/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_ScopeMenu_operator_assign {
-struct ReferenceHolder
+struct Scaleform_Ptr_ScopeMenu
 {
-    void* unknown000;
+    void* pObject;
 };
 
 void Scaleform_RefCountImpl_AddRef(void* value);
 void Scaleform_RefCountImpl_Release(void* value);
 
-ReferenceHolder* Scaleform_Ptr_ScopeMenu_operator_assign(ReferenceHolder* object, void* psrc)
+Scaleform_Ptr_ScopeMenu* Scaleform_Ptr_ScopeMenu_operator_assign(Scaleform_Ptr_ScopeMenu* object, void* psrc)
 {
     if (psrc != NULL)
         Scaleform_RefCountImpl_AddRef(psrc);
-    void* previousValue = object->unknown000;
+    void* previousValue = object->pObject;
     if (previousValue != NULL)
         Scaleform_RefCountImpl_Release(previousValue);
-    object->unknown000 = psrc;
+    object->pObject = psrc;
     return object;
 }
 }   // namespace ns_Scaleform_Ptr_ScopeMenu_operator_assign
@@ -1023,12 +1023,12 @@ struct FadeCallback {
     void*    vtable;   // 0x00
     uint64_t unk08;    // 0x08
     uint64_t unk10;    // 0x10
-    void*    unk18;    // 0x18
+    void*    spMenu;    // 0x18
 };
 
 FadeCallback* ScopeMenuUtil_FadeCallback_scalar_deleting_dtor(FadeCallback* self, int flag)
 {
-    void* owned = self->unk18;
+    void* owned = self->spMenu;
     if (owned)
         Scaleform_RefCountImpl_Release(owned);
     self->vtable = IFadeDoneCallback_vftable;
@@ -1073,9 +1073,9 @@ extern "C" void Scaleform_RefCountImpl_Release(void* aObject);
 struct FadeCallback
 {
     char pad000[0x10];
-    unsigned int m_u10;  // 0x10
+    unsigned int eState;  // 0x10
     char pad014[0x04];
-    void* m_p18;         // 0x18
+    void* spMenu;         // 0x18
     void Disable();
 };
 
@@ -1083,11 +1083,11 @@ struct FadeCallback
 // src: reasoned name
 void FadeCallback::Disable()
 {
-    if (m_p18 != NULL)
-        Scaleform_RefCountImpl_Release(m_p18);
-    void** pObject = &m_p18;
+    if (spMenu != NULL)
+        Scaleform_RefCountImpl_Release(spMenu);
+    void** pObject = &spMenu;
     *pObject = NULL;
-    m_u10 = 6;
+    eState = 6;
 }
 }   // namespace ns_ScopeMenuUtil_FadeCallback_Disable
 
@@ -1109,32 +1109,32 @@ public:
     virtual void Dummy0();
     virtual void ScopeMenuUtil_FadeCallback_OnFadeComplete();
     void* pad08;
-    int state;
-    void* target;
-    bool skip;
+    int eState;
+    void* spMenu;
+    bool bFadeInterrupted;
 };
 
 void FadeCallback::Dummy0() {}
 
 void FadeCallback::ScopeMenuUtil_FadeCallback_OnFadeComplete()
 {
-    if (skip) {
-        skip = false;
+    if (bFadeInterrupted) {
+        bFadeInterrupted = false;
         return;
     }
-    switch (state) {
+    switch (eState) {
     case 1:
-        state = 2;
-        if (target)
-            ns_ScopeMenuUtil_FadeCallback_OnFadeComplete::ScopeMenu_OnEnteringFade(target);
+        eState = 2;
+        if (spMenu)
+            ns_ScopeMenuUtil_FadeCallback_OnFadeComplete::ScopeMenu_OnEnteringFade(spMenu);
         ns_ScopeMenuUtil_FadeCallback_OnFadeComplete::SendUIMessage_ShowFaderMenu(0, true, fScopeEnteringFadeOutSec_uValue_str, 0, 0.0f, this, false, 1);
         ns_ScopeMenuUtil_FadeCallback_OnFadeComplete::SendHUDMessage_PushHudMode(ns_ScopeMenuUtil_FadeCallback_OnFadeComplete::HUDMode_QScopeMenu());
         break;
     case 2:
-        state = 3;
+        eState = 3;
         break;
     case 4:
-        state = 5;
+        eState = 5;
         void* d = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         ns_ScopeMenuUtil_FadeCallback_OnFadeComplete::UIMessageQueue_AddMessage(d, ns_ScopeMenuUtil_FadeCallback_OnFadeComplete::InterfaceStrings_QScopeMenu(), UIMT_HIDE);
         break;
@@ -1198,15 +1198,15 @@ struct WeaponInstance_140bb8340
 struct WeaponObject_140bb8340
 {
     virtual void unk00(int32_t flags) = 0;
-    long refCount;
+    long uiRefCount;
     int8_t unk0c[0x8c];
     EffectData_140bb8340* effect;
 };
 
-struct WeaponResult_140bb8340
+struct BGSObjectInstanceT_TESObjectWEAP
 {
-    WeaponInstance_140bb8340* instance;
-    WeaponObject_140bb8340* weapon;
+    WeaponInstance_140bb8340* pObject;
+    WeaponObject_140bb8340* spInstanceData;
 };
 
 extern "C" {
@@ -1229,11 +1229,11 @@ extern "C" const Object5_140bb8340& HUDMode_QScopeMenu();
 extern "C" void SendHUDMessage_PopHudMode(const Object5_140bb8340& mode);
 extern "C" void SendHUDMessage_PushHudMode(const Object5_140bb8340& mode);
 extern "C" void SendUIMessage_ShowFaderMenu(bool first, bool second, float duration, bool fourth, float fifth, FadeCallback* callback, bool seventh, int32_t eighth);
-extern "C" void Actor_GetCurrentWeapon(Object2_140bb8340* actor,WeaponResult_140bb8340* result, int32_t equipIndex);
+extern "C" void Actor_GetCurrentWeapon(Object2_140bb8340* actor,BGSObjectInstanceT_TESObjectWEAP* result, int32_t equipIndex);
 
 static inline void BSScript_NativeFunction0_Actor_int_HasStub_helper_140bb8340(WeaponObject_140bb8340* object)
 {
-    if (_InterlockedDecrement(&object->refCount) == 0)
+    if (_InterlockedDecrement(&object->uiRefCount) == 0)
         object->unk00(1);
 }
 
@@ -1249,16 +1249,16 @@ void FadeCallback::Transition(int32_t aeTargetState)
         if (previousState != 0)
             bFadeInterrupted = 1;
         {
-            WeaponResult_140bb8340 weap;
+            BGSObjectInstanceT_TESObjectWEAP weap;
             Actor_GetCurrentWeapon(pPlayer_2, &weap, BGSEquipIndex_DEFAULT);
             float fade;
-            if (weap.instance != 0)
+            if (weap.pObject != 0)
             {
                 float speed;
-                if (weap.weapon != 0 && weap.weapon->effect != 0)
-                    speed = weap.weapon->effect->speed;
-                else if (weap.instance->effect != 0)
-                    speed = weap.instance->effect->speed;
+                if (weap.spInstanceData != 0 && weap.spInstanceData->effect != 0)
+                    speed = weap.spInstanceData->effect->speed;
+                else if (weap.pObject->effect != 0)
+                    speed = weap.pObject->effect->speed;
                 else
                     speed = TESObjectWEAP_fDefaultSightedTransitionSeconds;
                 fade = speed - 0.1f;
@@ -1271,8 +1271,8 @@ void FadeCallback::Transition(int32_t aeTargetState)
             }
             SendUIMessage_ShowFaderMenu(true, true, fade, true, 0.0f, this, false, 1u);
             BSFadeNode_bMeshLODEnabled = 0;
-            if (weap.weapon != 0)
-                BSScript_NativeFunction0_Actor_int_HasStub_helper_140bb8340(weap.weapon);
+            if (weap.spInstanceData != 0)
+                BSScript_NativeFunction0_Actor_int_HasStub_helper_140bb8340(weap.spInstanceData);
         }
         break;
 

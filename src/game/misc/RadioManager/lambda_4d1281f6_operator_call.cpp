@@ -110,7 +110,7 @@ public:
 
 class BSSoundHandle {
 public:
-    BSSoundHandle() : soundID(0xffffffff), flags(0), state(0) {}
+    BSSoundHandle() : iSoundID(0xffffffff), bAssumeSuccess(0), eState(0) {}
     unsigned char GetSoundType_BSSoundHandle_IsValid() const;
     bool IsPlaying() const;
     bool IsPaused() const;
@@ -121,9 +121,9 @@ public:
     void SetSoundCategory(const BSISoundCategory* category, unsigned short fade);
 
 private:
-    unsigned int soundID;
-    unsigned char flags;
-    unsigned char state;
+    unsigned int iSoundID;
+    unsigned char bAssumeSuccess;
+    unsigned char eState;
 };
 
 class BSAudioManager {
@@ -146,8 +146,8 @@ struct ReceiverData {
 
 struct SceneChannel {
     struct Handles {
-        BSSoundHandle source;
-        BSSoundHandle playback;
+        BSSoundHandle hVoice;
+        BSSoundHandle hMusic;
     };
 
     typedef BSTScatterTableEntry<ObjectRefHandle, Handles, BSTScatterTableDefaultKVStorage> Entry;
@@ -186,9 +186,9 @@ extern "C" ReceiverData* pPipboyReceiver; // pPipboyReceiver
 
 // The table uses this receiver callback when synchronizing a scene.
 struct lambda_4d1281f606b1a74235cff0b5d9b32cf9 {
-    ReceiverData& receiver;
-    bool& synchronized;
-    SceneChannel*& channel;
+    ReceiverData& arNewRcvrData;
+    bool& bsynced;
+    SceneChannel*& apChannel;
 
     BSContainer::ForEachResult operator()(const ObjectRefHandle& ahReceiver, SceneChannel::Handles& ahHandles) const;
 };
@@ -198,17 +198,17 @@ BSContainer::ForEachResult lambda_4d1281f606b1a74235cff0b5d9b32cf9::operator()(
     const ObjectRefHandle& ahReceiver, SceneChannel::Handles& ahHandles) const
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    if (!(ahReceiver == receiver.reference) &&
-        (ahHandles.playback.GetSoundType_BSSoundHandle_IsValid() || ahHandles.source.GetSoundType_BSSoundHandle_IsValid())) {
+    if (!(ahReceiver == arNewRcvrData.reference) &&
+        (ahHandles.hMusic.GetSoundType_BSSoundHandle_IsValid() || ahHandles.hVoice.GetSoundType_BSSoundHandle_IsValid())) {
         // Q14: Set the iteration result before publishing synchronization.
         result = BSContainer::kStop;
-        synchronized = true;
-        bool bisPipboy = &receiver == pPipboyReceiver;
+        bsynced = true;
+        bool bisPipboy = &arNewRcvrData == pPipboyReceiver;
         SceneChannel::Handles newHandles;
         BGSSoundCategory* pradioCat = bisPipboy ? BGSAudio_QPipboyRadioSoundCategory() : BGSAudio_QWorldRadioSoundCategory();
         // Q14: Name the enclosing references captured by both sound updates.
-        SceneChannel*& scene = channel;
-        ReceiverData& destination = receiver;
+        SceneChannel*& scene = apChannel;
+        ReceiverData& destination = arNewRcvrData;
         auto sync = [&](BSSoundHandle& sound, BSSoundHandle& original, unsigned int flags) {
             if (original.GetSoundType_BSSoundHandle_IsValid()) {
                 BSAudioManager_QInstance()->GetSyncedPlaybackSoundHandle(sound, original, flags);
@@ -221,9 +221,9 @@ BSContainer::ForEachResult lambda_4d1281f606b1a74235cff0b5d9b32cf9::operator()(
                     sound.Play();
             }
         };
-        sync(newHandles.playback, ahHandles.playback, 0x8090);
-        sync(newHandles.source, ahHandles.source, 0x90);
-        channel->receivers.Set(receiver.reference, newHandles);
+        sync(newHandles.hMusic, ahHandles.hMusic, 0x8090);
+        sync(newHandles.hVoice, ahHandles.hVoice, 0x90);
+        apChannel->receivers.Set(arNewRcvrData.reference, newHandles);
     }
     return result;
 }

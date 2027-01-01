@@ -49,10 +49,10 @@ public:
 class BSBNetAccountManager {
     void LinkSyncCallback(BNetResult aeRes, uint64_t auiReqId, BNetResult* apOutRes);
 public:
-    BSBethesdaPlatform* pPlatform;
+    BSBethesdaPlatform* pParent;
     void* pPad08;
-    void* pSession;
-    void (*pfnSessionCleanup)(void*);
+    void* upUser_m_ptr;
+    void (*upUser_m_deleter)(void*);
 
     bool IsLoggedIn(bool abCheck) const;
     uint64_t LinkSteamAsync(uint8_t* apTicket, uint64_t auiSize, Fn_t aCb);
@@ -65,7 +65,7 @@ BNetResult BSBNetAccountManager::LinkSteam(uint8_t* apAppTicket, uint64_t auiTic
     BNetResult eresult = static_cast<BNetResult>(4);
     if (IsLoggedIn(false)) {
         uint64_t uirequestId = LinkSteamAsync(apAppTicket, auiTicketSize, std::bind(&BSBNetAccountManager::LinkSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
-        pPlatform->FlushRequest(uirequestId);
+        pParent->FlushRequest(uirequestId);
         return eresult;
     }
     return static_cast<BNetResult>(7);

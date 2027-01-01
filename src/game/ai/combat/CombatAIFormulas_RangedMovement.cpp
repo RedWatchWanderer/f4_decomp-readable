@@ -58,16 +58,16 @@ extern "C" float fCombatRangedMovementMinWaitTimeMin_uValue_str;
 extern "C" float fCombatRangedMovementMaxWaitTimeMax_uValue_str;
 extern "C" float fCombatRangedMovementMaxWaitTimeMin_uValue_str;
 
-struct Cls {
+struct TESCombatStyle {
     uint8_t unk00[0xb4];
-    float unk_b4;
+    float LongRangeData_fWaitMult;
 };
 
 extern "C" void CombatAIFormulas_CalcRangedMovementWaitTime()
 {
-    Cls* pcombatStyle = static_cast<Cls*>(Actor_GetCombatStyle());
-    float fminTime = CombatAIFormulas_Interpolate(pcombatStyle->unk_b4, fCombatRangedMovementMinWaitTimeMin_uValue_str, fCombatRangedMovementMinWaitTimeMax_uValue_str);
-    float fmaxTime = CombatAIFormulas_Interpolate(pcombatStyle->unk_b4, fCombatRangedMovementMaxWaitTimeMin_uValue_str, fCombatRangedMovementMaxWaitTimeMax_uValue_str);
+    TESCombatStyle* pcombatStyle = static_cast<TESCombatStyle*>(Actor_GetCombatStyle());
+    float fminTime = CombatAIFormulas_Interpolate(pcombatStyle->LongRangeData_fWaitMult, fCombatRangedMovementMinWaitTimeMin_uValue_str, fCombatRangedMovementMinWaitTimeMax_uValue_str);
+    float fmaxTime = CombatAIFormulas_Interpolate(pcombatStyle->LongRangeData_fWaitMult, fCombatRangedMovementMaxWaitTimeMin_uValue_str, fCombatRangedMovementMaxWaitTimeMax_uValue_str);
     BSRandom_Float(fminTime, fmaxTime);
 }
 }   // namespace ns_CombatAIFormulas_CalcRangedMovementWaitTime
@@ -105,10 +105,10 @@ extern float fCombatStrafeChanceTargetAimBonus_uValue_str;
 
 float LerpByFactor(float t, float a, float b);
 
-struct Stats
+struct TESCombatStyle
 {
     char pad00[0xa8];
-    float value;                // 0xa8
+    float LongRangeData_fStrafeMult;                // 0xa8
 };
 
 struct Target;
@@ -122,7 +122,7 @@ struct Subsystem
 struct Actor
 {
     char pad00[0xd0];
-    char position[0x10];        // 0xd0
+    char data_Location[0x10];        // 0xd0
     char pad_e0[0x128 - 0xe0];
     char field128[0x10];        // 0x128
 
@@ -131,7 +131,7 @@ struct Actor
 
 bool IMovementState_CanStrafe(void* field) throw();
 bool Actor_GetMaximumAimHeadingAngles(Actor* owner, float* a, float* b) throw();
-Stats* Actor_GetCombatStyle(Actor* owner) throw();
+TESCombatStyle* Actor_GetCombatStyle(Actor* owner) throw();
 bool Actor_IsPointInAimCone(Target* target, void* position, float radius) throw();
 
 float Actor::CombatAIFormulas_CalcStrafeChance(Target* apTarget)
@@ -141,8 +141,8 @@ float Actor::CombatAIFormulas_CalcStrafeChance(Target* apTarget)
     float fchance = 0.0f;
     if (IMovementState_CanStrafe(&field128) || (Actor_GetMaximumAimHeadingAngles(this, &a, &fmaxAimHeadingRight) && a >= DEG_90_CombatAIFormulas_RangedMovement && fmaxAimHeadingRight >= DEG_90_CombatAIFormulas_RangedMovement))
     {
-        fchance = LerpByFactor(Actor_GetCombatStyle(this)->value, fCombatStrafeChanceMin_uValue_str, fCombatStrafeChanceMax_uValue_str);
-        if (Actor_IsPointInAimCone(apTarget, position, DEG_1_CombatAIFormulas_RangedMovement * fCombatStrafeChanceTargetAimCone_uValue_str))
+        fchance = LerpByFactor(Actor_GetCombatStyle(this)->LongRangeData_fStrafeMult, fCombatStrafeChanceMin_uValue_str, fCombatStrafeChanceMax_uValue_str);
+        if (Actor_IsPointInAimCone(apTarget, data_Location, DEG_1_CombatAIFormulas_RangedMovement * fCombatStrafeChanceTargetAimCone_uValue_str))
             fchance += fCombatStrafeChanceTargetAimBonus_uValue_str;
     }
     return fchance;
@@ -229,23 +229,23 @@ extern "C" {
 extern "C" float fCombatCrouchTimeMax_uValue_str;
 extern "C" float fCombatCrouchTimeMin_uValue_str;
 
-struct Actor_GetCombatStyle_Result {
+struct TESCombatStyle {
     uint8_t unk00[0xb0];
-    float val;
+    float LongRangeData_fCrouchMult;
 };
 
 float CombatAIFormulas_CalcCrouchTime() {
-    Actor_GetCombatStyle_Result* pcombatStyle = static_cast<Actor_GetCombatStyle_Result*>(Actor_GetCombatStyle());
-    float ftime = CombatAIFormulas_Interpolate(pcombatStyle->val, fCombatCrouchTimeMin_uValue_str, fCombatCrouchTimeMax_uValue_str);
+    TESCombatStyle* pcombatStyle = static_cast<TESCombatStyle*>(Actor_GetCombatStyle());
+    float ftime = CombatAIFormulas_Interpolate(pcombatStyle->LongRangeData_fCrouchMult, fCombatCrouchTimeMin_uValue_str, fCombatCrouchTimeMax_uValue_str);
     return BSRandom_Float(fCombatCrouchTimeMin_uValue_str, ftime);
 }
 }   // namespace ns_CombatAIFormulas_CalcCrouchTime
 
 // @f4 0x141241830  game/ai/combat/CombatAIFormulas_RangedMovement.cpp:208
 struct Pair {
-    Pair() : first(0.0f), second(0.0f) {}
-    float first;
-    float second;
+    Pair() : fMinRange(0.0f), fMaxRange(0.0f) {}
+    float fMinRange;
+    float fMaxRange;
 };
 void CombatAIFormulas_CalcOptimalRanges(void* a, void* b, Pair* out);
 
@@ -253,7 +253,7 @@ float CombatAIFormulas_CalcOptimalMaxRange(void* arActor, void* arTargetLocation
 {
     Pair optimalRange;
     CombatAIFormulas_CalcOptimalRanges(arActor, arTargetLocation, &optimalRange);
-    return optimalRange.second;
+    return optimalRange.fMaxRange;
 }
 
 // @f4 0x141241860  game/ai/combat/CombatAIFormulas_RangedMovement.cpp:218
@@ -321,7 +321,7 @@ namespace ns_CombatAIFormulas_RangedMovement_lambda_3de0ea8d_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -333,11 +333,11 @@ bool CombatAIFormulas_RangedMovement_lambda_3de0ea8d_operator_call(void* context
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

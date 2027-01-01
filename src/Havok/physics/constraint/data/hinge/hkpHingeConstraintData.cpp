@@ -187,10 +187,10 @@ struct Check {
     float unk08;
 };
 
-struct Object {
+struct hkpHingeConstraintData {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_userData;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -210,20 +210,20 @@ struct Object {
     uint64_t unk98;
     uint64_t unka0;
     uint64_t unka8;
-    uint16_t unkB0;
-    uint8_t flagB2;
-    uint8_t unkB3;
-    uint32_t unkB4;
+    uint16_t m_atoms_m_setupStabilization_m_type;
+    uint8_t m_atoms_m_setupStabilization_m_enabled;
+    uint8_t m_atoms_m_setupStabilization_m_padding;
+    uint32_t m_atoms_m_setupStabilization_m_maxLinImpulse;
     uint64_t unkB8;
     uint64_t unkC0;
     uint64_t unkC8;
-    uint16_t unkD0;
-    uint8_t flagD2;
+    uint16_t m_atoms_m_ballSocket_m_type;
+    uint8_t m_atoms_m_ballSocket_m_solvingMethod;
 };
 
-bool* hkpHingeConstraintData_isValid(Object* object, bool* result)
+bool* hkpHingeConstraintData_isValid(hkpHingeConstraintData* object, bool* result)
 {
-    if (object->flagD2 == 0 && object->flagB2 == 0) {
+    if (object->m_atoms_m_ballSocket_m_solvingMethod == 0 && object->m_atoms_m_setupStabilization_m_enabled == 0) {
         *result = false;
         return result;
     }
@@ -312,14 +312,14 @@ class hkpHingeConstraintData
 {
 public:
     uint8_t unknown008[0xcb];
-    uint8_t notifiedBodyIndex;
+    uint8_t m_atoms_m_ballSocket_m_bodiesToNotify;
 
     virtual void setBodyToNotify(int bodyIdx);
 };
 
 void hkpHingeConstraintData_setBodyToNotify(hkpHingeConstraintData* object, int bodyIdx)
 {
-    object->notifiedBodyIndex = (uint8_t)(1 << bodyIdx);
+    object->m_atoms_m_ballSocket_m_bodiesToNotify = (uint8_t)(1 << bodyIdx);
 }
 }   // namespace ns_hkpHingeConstraintData_setBodyToNotify
 
@@ -359,9 +359,9 @@ public:
 	virtual void setSolvingMethod(hkpConstraintAtom::SolvingMethod method);
 
 	char m_prefix[0xaa];        // 0x8 .. 0xb1
-	unsigned char m_atomByte;   // 0xb2
+	unsigned char m_atoms_m_setupStabilization_m_enabled;   // 0xb2
 	char m_gap[0x1f];           // 0xb3 .. 0xd1
-	unsigned char m_flagByte;   // 0xd2
+	unsigned char m_atoms_m_ballSocket_m_solvingMethod;   // 0xd2
 };
 
 void hkpHingeConstraintData::setSolvingMethod(hkpConstraintAtom::SolvingMethod method)
@@ -369,12 +369,12 @@ void hkpHingeConstraintData::setSolvingMethod(hkpConstraintAtom::SolvingMethod m
 	switch (method)
 	{
 	case hkpConstraintAtom::SOLVING_METHOD_0:
-		m_atomByte = 1;
-		m_flagByte = 0;
+		m_atoms_m_setupStabilization_m_enabled = 1;
+		m_atoms_m_ballSocket_m_solvingMethod = 0;
 		break;
 	case hkpConstraintAtom::SOLVING_METHOD_1:
-		m_atomByte = 0;
-		m_flagByte = 1;
+		m_atoms_m_setupStabilization_m_enabled = 0;
+		m_atoms_m_ballSocket_m_solvingMethod = 1;
 		break;
 	}
 }
@@ -383,18 +383,18 @@ void hkpHingeConstraintData::setSolvingMethod(hkpConstraintAtom::SolvingMethod m
 // @f4 0x14192edd0  Havok/physics/constraint/data/hinge/hkpHingeConstraintData.cpp:165
 namespace ns_hkpHingeConstraintData_getInertiaStabilizationFactor {
 struct Object;
-struct Object2;
+struct hkResult;
 struct Object3;
 
 struct Object
 {
     uint8_t pad0[0xdc];
-    int mdc; // +0xdc
+    int m_atoms_m_ballSocket_m_inertiaStabilizationFactor; // +0xdc
 };
 
-struct Object2
+struct hkResult
 {
-    int m0; // +0x0
+    int m_enum; // +0x0
 };
 
 struct Object3
@@ -403,10 +403,10 @@ struct Object3
 };
 
 
-Object2* hkpHingeConstraintData_getInertiaStabilizationFactor(Object* apArg1, Object2* apArg2, Object3* inertiaStabilizationFactorOut)
+hkResult* hkpHingeConstraintData_getInertiaStabilizationFactor(Object* apArg1, hkResult* apArg2, Object3* inertiaStabilizationFactorOut)
 {
-    int value = apArg1->mdc;
-    apArg2->m0 = 0;
+    int value = apArg1->m_atoms_m_ballSocket_m_inertiaStabilizationFactor;
+    apArg2->m_enum = 0;
     inertiaStabilizationFactorOut->m0 = value;
     return apArg2;
 }
@@ -426,7 +426,7 @@ struct hkpHingeConstraintData
 {
     __int64 m_q00;
     __int64 m_q08;
-    __int64 m_q10;
+    __int64 m_userData;
     __int64 m_q18;
     __int64 m_q20;
     __int64 m_q28;
@@ -451,7 +451,7 @@ struct hkpHingeConstraintData
     __int64 m_qc0;
     __int64 m_qc8;
     __int64 m_qd0;
-    float m_qd8;
+    float m_atoms_m_ballSocket_m_breachImpulse;
     float m_inertiaStabilizationFactor;
 };
 
@@ -475,21 +475,21 @@ int* hkpHingeConstraintData_setInertiaStabilizationFactor(hkpHingeConstraintData
 // @f4 0x14192ee40  Havok/physics/constraint/data/hinge/hkpHingeConstraintData.cpp:94
 struct SizeInfo
 {
-    uint32_t size;
-    uint32_t kind;
+    uint32_t m_sizeOfExternalRuntime;
+    uint32_t m_numSolverResults;
 };
 
 void hkpHingeConstraintData_getRuntimeInfo(uint32_t unused, uint8_t flag, SizeInfo* info)
 {
     if (flag)
     {
-        info->kind = 5;
-        info->size = 0x28;
+        info->m_numSolverResults = 5;
+        info->m_sizeOfExternalRuntime = 0x28;
     }
     else
     {
-        info->size = 0;
-        info->kind = 0;
+        info->m_sizeOfExternalRuntime = 0;
+        info->m_numSolverResults = 0;
     }
 }
 

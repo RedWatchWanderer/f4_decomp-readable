@@ -147,8 +147,8 @@ public:
 class LineSegment {
 public:
   NiPoint3 Start;
-  NiPoint3 Direction;
-  float fLength;
+  NiPoint3 Vector;
+  float fSquaredLength;
 };
 class Capsule : public ShapeT<Capsule> {
 public:
@@ -160,10 +160,10 @@ __declspec(noalias) NiPoint3 CalculateSupport(const Capsule &arCapsule, const Ni
 // Q14: the game inlines CalculateSupport(Capsule) in the GJK loop only (its first call stays a call); a
 // __forceinline twin of the same body stands for that one inlined site.
 __forceinline NiPoint3 CalculateSupportInlined(const Capsule &arCapsule, const NiPoint3 &arDirection) {
-  const NiPoint3 &kAxis = arCapsule.Segment.Direction;
+  const NiPoint3 &kAxis = arCapsule.Segment.Vector;
   NiPoint3 kDir(arDirection.x, arDirection.y, arDirection.z);
   Unitize(kDir);
-  return (Dot(kDir, kAxis) > 0.0f ? arCapsule.Segment.Start + arCapsule.Segment.Direction : NiPoint3(arCapsule.Segment.Start.x, arCapsule.Segment.Start.y, arCapsule.Segment.Start.z)) + kDir * arCapsule.fRadius;
+  return (Dot(kDir, kAxis) > 0.0f ? arCapsule.Segment.Start + arCapsule.Segment.Vector : NiPoint3(arCapsule.Segment.Start.x, arCapsule.Segment.Start.y, arCapsule.Segment.Start.z)) + kDir * arCapsule.fRadius;
 }
 
 
@@ -339,8 +339,8 @@ public:
 class LineSegment {
 public:
   NiPoint3 Start;
-  NiPoint3 Direction;
-  float fLength;
+  NiPoint3 Vector;
+  float fSquaredLength;
 };
 class Point : public ShapeT<Point> {
 public:
@@ -367,8 +367,8 @@ NiPoint3 CalculateSupport(const Capsule &arCapsule, const NiPoint3 &arDirection)
 __forceinline NiPoint3 CalculateSupportInlined(const Capsule &arCapsule, const NiPoint3 &arDirection) {
   NiPoint3 kDir(arDirection.x, arDirection.y, arDirection.z);
   Unitize(kDir);
-  const NiPoint3 &kAxis = arCapsule.Segment.Direction;
-  return (Dot(kDir, kAxis) > 0.0f ? NiPoint3(arCapsule.Segment.Start.x + arCapsule.Segment.Direction.x, arCapsule.Segment.Direction.y + arCapsule.Segment.Start.y, arCapsule.Segment.Direction.z + arCapsule.Segment.Start.z) : NiPoint3(arCapsule.Segment.Start.x, arCapsule.Segment.Start.y, arCapsule.Segment.Start.z)) + kDir * arCapsule.fRadius;
+  const NiPoint3 &kAxis = arCapsule.Segment.Vector;
+  return (Dot(kDir, kAxis) > 0.0f ? NiPoint3(arCapsule.Segment.Start.x + arCapsule.Segment.Vector.x, arCapsule.Segment.Vector.y + arCapsule.Segment.Start.y, arCapsule.Segment.Vector.z + arCapsule.Segment.Start.z) : NiPoint3(arCapsule.Segment.Start.x, arCapsule.Segment.Start.y, arCapsule.Segment.Start.z)) + kDir * arCapsule.fRadius;
 }
 
 inline NiPoint3 &operator+=(NiPoint3 &a, const NiPoint3 &b) { a.x += b.x; a.y += b.y; a.z += b.z; return a; }
@@ -483,13 +483,13 @@ class Capsule {
 public:
   unsigned int shapeType;
   struct LineSegment {
-    NiPoint3 start, direction;
-    float lengthSquared;
+    NiPoint3 start, Vector;
+    float fSquaredLength;
     const NiPoint3 &Start() const { return start; }
-    NiPoint3 End() const { return start + direction; }
-    NiPoint3 End2() const { return NiPoint3(direction.x + start.x, direction.y + start.y, direction.z + start.z); }
-  } segment;
-  float radius;
+    NiPoint3 End() const { return start + Vector; }
+    NiPoint3 End2() const { return NiPoint3(Vector.x + start.x, Vector.y + start.y, Vector.z + start.z); }
+  } Segment;
+  float fRadius;
 };
 } // namespace CombatMathUtilities
 
@@ -556,16 +556,16 @@ NiPoint3 CalculateSupport(const Capsule &arCapsule, const NiPoint3 &arDirection)
 static __forceinline NiPoint3 SupportInlined(const Capsule &c, const NiPoint3 &d) {
   NiPoint3 unit = CopyPoint(d);
   Unitize(unit);
-  return (Dot(unit, c.segment.direction) > 0.0f ? c.segment.End()
-                                               : CopyPoint(c.segment.Start())) +
-         unit * c.radius;
+  return (Dot(unit, c.Segment.Vector) > 0.0f ? c.Segment.End()
+                                               : CopyPoint(c.Segment.Start())) +
+         unit * c.fRadius;
 }
 
 // Q14: second loop-site twin (end point as a three-float constructor, start copied member-wise).
 static __forceinline NiPoint3 SupportInlined2(const Capsule &c, const NiPoint3 &d) {
   NiPoint3 unit = CopyPoint(d);
   Unitize(unit);
-  return (Dot(unit, c.segment.direction) > 0.0f ? c.segment.End2() : NiPoint3(c.segment.start.x, c.segment.start.y, c.segment.start.z)) + unit * c.radius;
+  return (Dot(unit, c.Segment.Vector) > 0.0f ? c.Segment.End2() : NiPoint3(c.Segment.start.x, c.Segment.start.y, c.Segment.start.z)) + unit * c.fRadius;
 }
 
 inline NiPoint3 Support(const Capsule &a, const Capsule &b, const NiPoint3 &d) {

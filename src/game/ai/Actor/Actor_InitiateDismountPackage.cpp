@@ -112,7 +112,7 @@ public:
         bool bCheckActors;        // 0x1
         bool bCheckGround;        // 0x2
         bool bCheckEnvironment;   // 0x3
-        bool bCheckHitTolerance;  // 0x4
+        bool bUseHitToleranceCheck;  // 0x4
     };
 
     virtual void vfunc000();   // slot 0
@@ -211,13 +211,13 @@ public:
     uint64_t SourceFiles_pArray;   // 0x8
     uint64_t unknown10;   // 0x10
     uint64_t unknown18;   // 0x18
-    unsigned int uiPackFlags;   // 0x20
+    unsigned int PackData_iPackFlags;   // 0x20
     unsigned int unknown24;   // 0x24
     uint64_t unknown28;   // 0x28
     uint64_t pPackData;   // 0x30
     uint64_t pPackLoc;   // 0x38
-    PackageTarget* pPackTarget;   // 0x40
-    PackageTarget* GetPackTarget() const { return pPackTarget; }   // stand-in accessor (the target is read before the handle is built)
+    PackageTarget* pPackTarg;   // 0x40
+    PackageTarget* GetPackTarget() const { return pPackTarg; }   // stand-in accessor (the target is read before the handle is built)
     uint64_t pIdleCollection;   // 0x48
     uint64_t unknown050;   // 0x50
     uint64_t unknown058;   // 0x58
@@ -233,7 +233,7 @@ public:
     uint64_t OnChange_pIdle;   // 0xa8
     uint64_t unknown0b0;   // 0xb0
     uint64_t unknown0b8;   // 0xb8
-    int eProcedureType;   // 0xc0
+    int ePROCEDURE_TYPE;   // 0xc0
 };
 
 class TESRace
@@ -316,8 +316,8 @@ public:
     uint64_t pMiddleLow;   // 0x0
     uint64_t pMiddleHigh;   // 0x8
     uint64_t pHigh;   // 0x10
-    uint64_t unknown18;   // 0x18
-    TESPackage* pCurrentPackage;   // 0x20
+    uint64_t CurrentPackage_PackageLock;   // 0x18
+    TESPackage* CurrentPackage_pPackage;   // 0x20
     uint64_t CurrentPackage_pData;   // 0x28
     uint64_t unknown030;   // 0x30
     uint64_t unknown038;   // 0x38
@@ -335,7 +335,7 @@ public:
     uint64_t unknown098;   // 0x98
     uint64_t unknown0a0;   // 0xa0
     uint64_t pItemBeingUsed;   // 0xa8
-    uint64_t unknown0b0;   // 0xb0
+    uint64_t fCombatDelayTimer;   // 0xb0
     uint64_t unknown0b8;   // 0xb8
     uint64_t unknown0c0;   // 0xc0
     uint64_t pTargetFormList;   // 0xc8
@@ -678,7 +678,7 @@ public:
     uint64_t AVStorage_ModifiersA_pBuffer;   // 0x350
     uint64_t unknown358;   // 0x358
     uint64_t unknown360;   // 0x360
-    uint64_t unknown368;   // 0x368
+    uint64_t AVStorage_AVLock;   // 0x368
     uint64_t pExclusiveBranch;   // 0x370
     uint64_t unknown378;   // 0x378
     uint64_t unknown380;   // 0x380
@@ -785,7 +785,7 @@ bool Actor::InitiateDismountPackage()
                                 checkGoodType.bCheckActors = false;
                                 checkGoodType.bCheckGround = true;
                                 checkGoodType.bCheckEnvironment = true;
-                                checkGoodType.bCheckHitTolerance = true;
+                                checkGoodType.bUseHitToleranceCheck = true;
                                 CFilter filter = pcontroller->bhkNPCollisionObject_GetCollisionFilterInfo();
                                 bool bRestoreNoCollision;   // assigned on each path
                                 if (filter.GetLayer() == L_CHARCONTROLLER)
@@ -813,17 +813,17 @@ bool Actor::InitiateDismountPackage()
                                 pPlayer->SetAIControlledFromPosition(true);
                             }
                             TESPackage* ppackage = TESPackage::CreatePackage(PTYPE_DISMOUNT);
-                            ppackage->uiPackFlags &= ~6u;
+                            ppackage->PackData_iPackFlags &= ~6u;
                             PackageLocation loc;
                             loc.SetLocReference(this);
                             ppackage->SetPackageLocation(&loc);
                             PackageTarget target;
                             ppackage->SetPackageTarget(&target);
-                            ppackage->eProcedureType = 0x16;
-                            ppackage->pPackTarget->SetTargType(PACK_TARG_REFERENCE);
+                            ppackage->ePROCEDURE_TYPE = 0x16;
+                            ppackage->pPackTarg->SetTargType(PACK_TARG_REFERENCE);
                             ppackage->GetPackTarget()->SetTargReference(spmount->GetHandle());
-                            if (pCurrentProcess->pCurrentPackage)
-                                ppackage->CopyAllFlags(pCurrentProcess->pCurrentPackage);
+                            if (pCurrentProcess->CurrentPackage_pPackage)
+                                ppackage->CopyAllFlags(pCurrentProcess->CurrentPackage_pPackage);
                             pCurrentProcess->ComputeLastTimeProcessed();
                             PutCreatedPackage(ppackage, true, true, false);
                             uiFlags |= 8;

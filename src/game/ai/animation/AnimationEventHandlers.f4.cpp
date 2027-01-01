@@ -451,8 +451,8 @@ struct SheatheActorCapture {
 };
 
 struct SheatheItemVisitor {
-    uint8_t* type;
-    SheatheActorCapture* capture;
+    uint8_t* aeFormType;
+    SheatheActorCapture* arFunctor;
 };
 
 struct EquippedItemArray {
@@ -832,10 +832,10 @@ public:
     NiPoint3 GroundLocation;
 };
 template<class T> struct BSTSmartPointer {
-    T* ptr;
-    BSTSmartPointer() : ptr(0) {}
+    T* pPtr;
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer() {
-        T* object = ptr;
+        T* object = pPtr;
         if (object && !_InterlockedDecrement(&object->refCount)) delete object;
     }
 };
@@ -878,8 +878,8 @@ protected:
 bool FlightCrashLandStartHandler::executeHandler(Actor& arActor, const BSFixedString&) {
     BSTSmartPointer<BSPathingRequest> sprequest;
     Actor_GetCurrentPathingRequest(&arActor, sprequest);
-    if (sprequest.ptr && sprequest.ptr->GetType() == PathingRequestFlyLand_GetClassType()) {
-        PathingRequestFlyLand* request = static_cast<PathingRequestFlyLand*>(sprequest.ptr);
+    if (sprequest.pPtr && sprequest.pPtr->GetType() == PathingRequestFlyLand_GetClassType()) {
+        PathingRequestFlyLand* request = static_cast<PathingRequestFlyLand*>(sprequest.pPtr);
         arActor.SetLocationOnReference(request->GroundLocation);
         arActor.SetAngleOnReference(NiPoint3(0, 0, request->Goal.GetZAngle()));
         const RefHandle landing = request->hLandingRef;
@@ -1135,14 +1135,14 @@ struct GetRagdollPhysicsWorldFunctor
 
 struct ResetRagdollFunctor
 {
-    ResetRagdollFunctor() : bUnk00(false) {}
-    bool bUnk00;
+    ResetRagdollFunctor() : bSuccess(false) {}
+    bool bSuccess;
 };
 
 struct HasRagdollFunctor
 {
-    HasRagdollFunctor() : bHasRagdoll(false) {}
-    bool bHasRagdoll;
+    HasRagdollFunctor() : bSuccess(false) {}
+    bool bSuccess;
 };
 }
 
@@ -1321,7 +1321,7 @@ public:
     virtual void IsReadyForAttach();
     virtual void Unk_8B();
     virtual NiAVObject* Get3D() const;
-    TESFileArray* pSourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -1435,7 +1435,7 @@ bool AddRagdollHandler::executeHandler(Actor& arActor, const BSFixedString&)
                 if (arActor.GetAnimationGraphManager(spManager))
                     spManager.pObject->ForEachAnimationGraph(hasRagdollFunct);
             }
-            if (!hasRagdollFunct.bHasRagdoll && !arActor.QFlag08())
+            if (!hasRagdollFunct.bSuccess && !arActor.QFlag08())
                 TESHavokUtilities::NotifyReferenceOfDynamicMovement(arActor, true);
         }
     }
@@ -1535,7 +1535,7 @@ public:
     const BSTSmartPointer<MovementControllerNPC>& QMovementControllerNPC() const;
 
     unsigned char unknown0[0x328];
-    CombatEventSource* pCombatEventSource;   // 0x328
+    CombatEventSource* pCombatController;   // 0x328
 };
 
 template <class A, class B>
@@ -1557,9 +1557,9 @@ bool MotionDrivenHandler::executeHandler(Actor& arActor, const BSFixedString&)
     MemoryContextScope Context(0x4c);
     IMovementMotionDrivenControl* pControl = QueryMovementInterface<IMovementMotionDrivenControl>(arActor.QMovementControllerNPC());
     if (pControl) {
-        if (arActor.pCombatEventSource && !pControl->IsMotionDriven()) {
+        if (arActor.pCombatController && !pControl->IsMotionDriven()) {
             const CombatMotionStateChangeEvent kEvent(&arActor, pControl->IsAllowRotation() ? 2u : 1u);
-            arActor.pCombatEventSource->NotifyInternal(kEvent);
+            arActor.pCombatController->NotifyInternal(kEvent);
         }
         pControl->ReleaseInterface();
     }
@@ -1657,7 +1657,7 @@ public:
     const BSTSmartPointer<MovementControllerNPC>& QMovementControllerNPC() const;
 
     unsigned char unknown0[0x328];
-    CombatEventSource* pCombatEventSource;   // 0x328
+    CombatEventSource* pCombatController;   // 0x328
 };
 
 template <class A, class B>
@@ -1680,9 +1680,9 @@ bool AnimationDrivenHandler::executeHandler(Actor& arActor, const BSFixedString&
     MemoryContextScope Context(0x4c);
     IMovementMotionDrivenControl* pControl = QueryMovementInterface<IMovementMotionDrivenControl>(arActor.QMovementControllerNPC());
     if (pControl) {
-        if (arActor.pCombatEventSource && !pControl->IsAnimationDriven()) {
+        if (arActor.pCombatController && !pControl->IsAnimationDriven()) {
             const CombatMotionStateChangeEvent kEvent(&arActor, pControl->IsAllowRotation() ? 2u : 0u, 1u);
-            arActor.pCombatEventSource->NotifyInternal(kEvent);
+            arActor.pCombatController->NotifyInternal(kEvent);
         }
         pControl->EndQuery();
     }
@@ -1780,7 +1780,7 @@ public:
     const BSTSmartPointer<MovementControllerNPC>& QMovementControllerNPC() const;
 
     unsigned char unknown0[0x328];
-    CombatEventSource* pCombatEventSource;   // 0x328
+    CombatEventSource* pCombatController;   // 0x328
 };
 
 template <class A, class B>
@@ -1803,9 +1803,9 @@ bool AllowRotationHandler::executeHandler(Actor& arActor, const BSFixedString&)
     MemoryContextScope Context(0x4c);
     IMovementMotionDrivenControl* pControl = QueryMovementInterface<IMovementMotionDrivenControl>(arActor.QMovementControllerNPC());
     if (pControl) {
-        if (arActor.pCombatEventSource && !pControl->IsAllowRotation()) {
+        if (arActor.pCombatController && !pControl->IsAllowRotation()) {
             const CombatMotionStateChangeEvent kEvent(&arActor, pControl->IsAnimationDriven() ? 1u : 0u, 2u);
-            arActor.pCombatEventSource->NotifyInternal(kEvent);
+            arActor.pCombatController->NotifyInternal(kEvent);
         }
         pControl->CancelQuery();
     }
@@ -1861,7 +1861,7 @@ class bhkWorld
 public:
     static bool SetMotion(NiAVObject* apObject, hknpMotionPropertiesId::Preset aePreset, bool abActivate, bool abRecurse, bool abForce);
     char cUnk00[0x60];
-    hknpBSWorld* pWorld;
+    hknpBSWorld* spWorldNP;
 };
 
 namespace bhkUtilFunctions
@@ -1892,7 +1892,7 @@ public:
     {
         if (!bhkAutoWorldMark_UseEmptyMarks)
         {
-            pWorld = apWorld ? apWorld->pWorld : 0;
+            pWorld = apWorld ? apWorld->spWorldNP : 0;
             if (pWorld)
                 pWorld->markForWrite();
         }
@@ -1938,29 +1938,29 @@ struct ResetRagdollFunctor
 
 struct HasRagdollFunctor
 {
-    HasRagdollFunctor() : bHasRagdoll(false) {}
-    bool bHasRagdoll;
+    HasRagdollFunctor() : bSuccess(false) {}
+    bool bSuccess;
 };
 
 struct SetPhysicsWorldFunctor
 {
-    SetPhysicsWorldFunctor(bhkWorld* apWorld) : pWorld(apWorld), bUnk08(false) {}
+    SetPhysicsWorldFunctor(bhkWorld* apWorld) : pWorld(apWorld), bSuccess(false) {}
     bhkWorld* pWorld;
-    bool bUnk08;
+    bool bSuccess;
 };
 
 struct EaseInRagdollConstraints
 {
-    EaseInRagdollConstraints(float afTime) : fTime(afTime), bUnk04(false) {}
-    float fTime;
-    bool bUnk04;
+    EaseInRagdollConstraints(float afTime) : fDuration(afTime), bSuccess(false) {}
+    float fDuration;
+    bool bSuccess;
 };
 
 struct SetRagdollGraphSyncFunctor
 {
-    SetRagdollGraphSyncFunctor(bool abSync, bool abUnk01) : bSync(abSync), bUnk01(abUnk01) {}
-    bool bSync;
-    bool bUnk01;
+    SetRagdollGraphSyncFunctor(bool abSync, bool abUnk01) : bSuccess(abSync), bGraphSync(abUnk01) {}
+    bool bSuccess;
+    bool bGraphSync;
 };
 }
 
@@ -2139,7 +2139,7 @@ public:
     virtual void IsReadyForAttach();
     virtual void Unk_8B();
     virtual NiAVObject* Get3D() const;
-    TESFileArray* pSourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -2265,7 +2265,7 @@ bool RagdollStartHandler::executeHandler(Actor& arActor, const BSFixedString&)
         if (arActor.GetAnimationGraphManager(spManager))
             spManager.pObject->ForEachAnimationGraph(hasRagdollFunct);
     }
-    if (hasRagdollFunct.bHasRagdoll)
+    if (hasRagdollFunct.bSuccess)
     {
         if (arActor.pCurrentProcess)
             arActor.pCurrentProcess->SetAllowDeathForce(true);
@@ -2325,15 +2325,15 @@ namespace ns_MountDismountEndHandler_executeHandler {
 class Actor : public TESForm, public BSHandleRefObject
 {
 public:
-	bool GetMount(class NiPointerActor& arMount) const;   // Actor::GetMount
+	bool GetMount(class NiPointer_Actor& arMount) const;   // Actor::GetMount
 	void SetMountDismount(bool abFlag);                                    // Actor::SetMountDismount
 };
 
-class NiPointerActor
+class NiPointer_Actor
 {
 public:
-	NiPointerActor() : m_pObject(0) {}
-	~NiPointerActor()
+	NiPointer_Actor() : m_pObject(0) {}
+	~NiPointer_Actor()
 	{
 		if (m_pObject)
 			m_pObject->DecRefCount();
@@ -2361,7 +2361,7 @@ public:
 // src: PC_PDB_2019 0x140f6dd50
 bool MountDismountEndHandler::executeHandler(Actor& arActor, const BSFixedString&)
 {
-	NiPointerActor spmount;
+	NiPointer_Actor spmount;
 	if (arActor.GetMount(spmount)) {
 		arActor.SetMountDismount(false);
 		spmount->SetMountDismount(false);
@@ -2439,13 +2439,13 @@ class TESActionData : public BGSActionData
 public:
     TESActionData(ACTIONPRIORITY aePriority, TESObjectREFR* apSource, BGSAction* apAction, TESObjectREFR* apTarget,
                   Data aData)
-        : BGSActionData(aePriority, apSource, apAction, apTarget, aData), uiResult(0), uiAnimFlags(0)
+        : BGSActionData(aePriority, apSource, apAction, apTarget, aData), uiSequenceIndex(0), uiAnimFlags(0)
     {
     }
     virtual ~TESActionData() {}
     virtual bool DoIt();
 
-    uint32_t uiResult;       // 50
+    uint32_t uiSequenceIndex;       // 50
     uint32_t pad54;          // 54
     uint32_t uiAnimFlags;    // 58
 };
@@ -2484,8 +2484,8 @@ class TESForm;
 struct FormVirtuals { void* entries[51]; TESObjectREFR* (*asReference)(TESForm*); void* referenceEntries[88]; NiAVObject* (*get3D)(TESObjectREFR*); };
 class TESForm { public: FormVirtuals* methods; };
 class TESBoundObject : public TESForm {};
-class TBO_InstanceData { public: virtual ~TBO_InstanceData(); long references; };
-class BGSObjectInstance { TESForm* form; TBO_InstanceData* data; public: BGSObjectInstance(TESForm*,TBO_InstanceData*); ~BGSObjectInstance() { TBO_InstanceData* held=data; if(held && !_InterlockedDecrement(&held->references)) delete held; } };
+class TBO_InstanceData { public: virtual ~TBO_InstanceData(); long uiRefCount; };
+class BGSObjectInstance { TESForm* pObject; TBO_InstanceData* spInstanceData; public: BGSObjectInstance(TESForm*,TBO_InstanceData*); ~BGSObjectInstance() { TBO_InstanceData* held=spInstanceData; if(held && !_InterlockedDecrement(&held->uiRefCount)) delete held; } };
 class AIProcess { public: TESForm* GetCurrentRetrieveTarget() const; void SetCurrentRetrieveTarget(TESForm*,Actor*); };
 class ExtraDataList { public: TBO_InstanceData* GetInstanceData() const; };
 class TESObjectREFR : public TESForm { public:
@@ -2497,7 +2497,7 @@ class TESObjectREFR : public TESForm { public:
 class Actor : public TESObjectREFR { public: void QueueAttachDogObject(ENUM_FORM_ID,NiAVObject*,TESBoundObject*); };
 class IKeywordFormBase { public: virtual ~IKeywordFormBase(); virtual bool HasKeyword(BGSKeyword*,TBO_InstanceData*) const=0; };
 class BGSKeywordForm { public: static BGSKeywordForm* GetFormAsKeywordForm(TESForm*); IKeywordFormBase* Keywords() { return reinterpret_cast<IKeywordFormBase*>(reinterpret_cast<char*>(this)+8); } };
-namespace AttachReference { struct Event { Actor* actor; }; void SendEvent(Event&); }
+namespace AttachReference { struct Event { Actor* rActor; }; void SendEvent(Event&); }
 extern BGSKeyword* DogmeatCanNotCarryKeyword_pForm;
 extern TESObjectREFR* pPlayer_2;
 extern int GetExtraDataStackCount(const void*);
@@ -2587,7 +2587,7 @@ class BGSObjectInstance {
 public:
     BGSObjectInstance(TESForm* apForm, TBO_InstanceData* apInstanceData);
 
-    TESForm* pForm;          // 0x00
+    TESForm* pObject;          // 0x00
     BSFixedString sName;     // 0x08
 };
 
@@ -3116,7 +3116,7 @@ class bhkWorld
 {
 public:
     hkUint8 pad00[0x60];
-    hknpBSWorld* pWorld;   // 60
+    hknpBSWorld* spWorldNP;   // 60
 };
 
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
@@ -3145,7 +3145,7 @@ public:
         {
             if (apWorld)
             {
-                pWorld = apWorld->pWorld;
+                pWorld = apWorld->spWorldNP;
                 if (pWorld)
                     Mark();
             }
@@ -3277,8 +3277,8 @@ public:
     IAnimationGraphManagerHolder kGraphHolder;   // 48
     hkUint8 pad058[0xb8 - 0x58];
     TESObjectCELL* pParentCell;                  // B8
-    NiPoint3A kAngle;                            // C0
-    NiPoint3A kLocation;                         // D0
+    NiPoint3A data_Angle;                            // C0
+    NiPoint3A data_Location;                         // D0
     hkUint8 pad0e0[0x110 - 0xe0];
 };
 
@@ -3326,7 +3326,7 @@ bool GetUpStartImpl(Actor& arActor)
         pcon->uiFlags334 = 0;
         pcon->uiFlags338 = 0;
 
-        float fAngle = -arActor.kAngle.z;
+        float fAngle = -arActor.data_Angle.z;
         float fHalfAngle = fAngle * 0.5f;
         float fSin = sinf(fHalfAngle);
         float fCos = cosf(fHalfAngle);
@@ -3337,7 +3337,7 @@ bool GetUpStartImpl(Actor& arActor)
         rot.m_vec.m_quad.m128_f32[2] = afQuat[2];
         rot.m_vec.m_quad.m128_f32[3] = afQuat[3];
         pcon->ApplyRotation(rot, true);
-        pcon->SetPosition(arActor.kLocation);
+        pcon->SetPosition(arActor.data_Location);
 
         hknpCharacterState::hknpCharacterStateType eState = hknpCharacterState::HKNP_CHARACTER_IN_AIR;
         if (pw)
@@ -3516,7 +3516,7 @@ public:
     void* keywordFormBase;                  // 50  IKeywordFormBase
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
+    uint64_t mLock;                         // 60
     uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
@@ -3528,7 +3528,7 @@ public:
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
     // src: modding-community layout (the parent cell, then a 16-byte rotation and a 16-byte position)
-    TESObjectCELL* parentCell;              // b8
+    TESObjectCELL* pParentCell;              // b8
     uint64_t unkc0;                         // c0
     uint64_t unkc8;                         // c8
     uint64_t unkd0;                         // d0
@@ -3770,7 +3770,7 @@ void HandleSightedStageChangeEvent(Actor& arActor, const BSFixedString& arPayloa
 
 // @f4 0x140f71b00  bsanimation/BSAnimationGraphManager.h:157
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor {
-struct Element { void* item; };
+struct Element { void* pPtr; };
 
 struct ElementList {
     uint32_t capacityFlags;
@@ -3784,7 +3784,7 @@ struct BSAnimationGraphManager {
     char field_00[0x40];
     ElementList spGraphA;
     char field_58[0x70];
-    BSSpinLock lock;
+    BSSpinLock slUpdateLock;
     void ForEachAnimationGraph(void* context);
 };
 
@@ -3816,7 +3816,7 @@ void BSAnimationGraphManager::ForEachAnimationGraph(void* arFunctor)
 {
     TagScope tag(0x73);
     {
-        AutoLock guard(&lock);
+        AutoLock guard(&slUpdateLock);
         uint32_t result = 1;
         for (uint32_t index = 0; index < spGraphA.base.size && result == 1; ++index)
             result = RagdollSystemUtils_GetRagdollPhysicsWorldFunctor_operator_call(arFunctor, &spGraphA.begin()[index]);
@@ -3833,7 +3833,7 @@ struct BGSObjectInstance {TESBoundObject* object;TBO_InstanceData* instanceData;
 class EquippedWeaponData {
 public:unsigned int AttackState()const{return *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this)+56);}
 };
-template<class T>class NiPointer {public:T* object;};
+template<class T>class NiPointer {public:T* m_pObject;};
 class EquippedItem {public:BGSObjectInstance Item;const BGSEquipSlot* pEquipSlot;BGSEquipIndex EquipIndex;NiPointer<EquippedItemData> spData;};
 template<class T>class BSTArrayConstIterator {
  const T* item;
@@ -3855,7 +3855,7 @@ struct AttackStateResult {
 };
 struct EquippedAttackVisitor {
  AttackStateResult& result;
- BSContainer::ForEachResult operator()(const EquippedItem& item)const{return result(item.spData.object);}
+ BSContainer::ForEachResult operator()(const EquippedItem& item)const{return result(item.spData.m_pObject);}
 };
 class AIProcess {public:template<class F>BSContainer::ForEachResult ForEachEquippedItem(unsigned char,const F&)const;};
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(const AIProcess*);
@@ -3929,35 +3929,35 @@ inline uint32_t HashKey(const uint32_t& key)
 
 class Value;
 
-class ScatterTable
+class BSTDefaultScatterTable
 {
 public:
     struct Entry
     {
-        uint32_t key;
+        uint32_t Key;
         uint8_t unknown004[4];
         Value* value;
-        Entry* next;
+        Entry* pNext;
     };
 
     bool GetAt(const uint32_t& key, Value*& value)
     {
         uint32_t hash = HashKey(key);
         Entry* found = 0;
-        if (entries)
+        if (pTable)
         {
-            Entry* entry = &entries[hash & (capacity - 1)];
-            if (entry && entry->next)
+            Entry* entry = &pTable[hash & (uiSize - 1)];
+            if (entry && entry->pNext)
             {
                 do
                 {
-                    if (entry->key == key)
+                    if (entry->Key == key)
                     {
                         found = entry;
                         break;
                     }
-                    entry = entry->next;
-                } while (entry && entry != sentinel);
+                    entry = entry->pNext;
+                } while (entry && entry != pTerminator);
             }
         }
         bool result = found != 0;
@@ -3967,11 +3967,11 @@ public:
     }
 
     uint8_t unknown000[4];
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t unknown008[8];
-    Entry* sentinel;
+    Entry* pTerminator;
     uint8_t unknown018[8];
-    Entry* entries;
+    Entry* pTable;
 };
 
 class Argument;
@@ -3985,13 +3985,13 @@ struct CombatEventSource
     bool CombatEventSource_IsRegistered_CombatMotionStateChangeEvent(Argument* argument);
 
     uint8_t unknown000[8];
-    ScatterTable table;
-    BSSpinLock lock;
+    BSTDefaultScatterTable table;
+    BSSpinLock Lock;
 };
 
 bool CombatEventSource::CombatEventSource_IsRegistered_CombatMotionStateChangeEvent(Argument* arDelegate)
 {
-    AutoLock guard(lock);
+    AutoLock guard(Lock);
     bool result = false;
     uint32_t key = CombatEventT_CombatMotionStateChangeEvent_uiEventID;
     Value* value;
@@ -4003,7 +4003,7 @@ bool CombatEventSource::CombatEventSource_IsRegistered_CombatMotionStateChangeEv
 
 // @f4 0x140f72280  game/ai/combat/CombatEvent.inl:157
 namespace ns_CombatEventSource_NotifyInternal_CombatMotionStateChangeEvent {
-struct Callback;
+struct CombatDelegateBase;
 struct CombatEventSource;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -4012,7 +4012,7 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
 void BSTArray_CopyTo_CombatDelegateBase(void* list, void* array);
-bool CombatEventSource_IsRegistered_CombatMotionStateChangeEvent(CombatEventSource* table, Callback* callback);
+bool CombatEventSource_IsRegistered_CombatMotionStateChangeEvent(CombatEventSource* table, CombatDelegateBase* callback);
 
 extern uint32_t CombatEventT_CombatMotionStateChangeEvent_uiEventID;
 
@@ -4038,52 +4038,52 @@ struct ScopedLock {
 };
 
 // One registered callback: two words of context and the function to call.
-struct Callback {
-    void* field_00;
+struct CombatDelegateBase {
+    void* pObjectPtr_pPointer;
     void* field_08;
-    void (*function)(Callback* callback, void* argument);
+    void (*pFunction)(CombatDelegateBase* callback, void* argument);
 };
 
 // An array of callbacks with room for 16 in place before it uses the heap.
-struct CallbackArray {
+struct BSTSmallArray_CombatDelegateBase_16 {
     struct Allocator {
         Allocator() : capacity(0), local(1) {}
 
         uint32_t capacity : 31;
         uint32_t local : 1;
         union {
-            Callback* heap;
-            Callback buffer[16];
+            CombatDelegateBase* heap;
+            CombatDelegateBase buffer[16];
         };
     };
 
-    CallbackArray() { BSTArrayBase_ctor(&base); }
+    BSTSmallArray_CombatDelegateBase_16() { BSTArrayBase_ctor(&base); }
 
-    ~CallbackArray()
+    ~BSTSmallArray_CombatDelegateBase_16()
     {
         if (data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    Callback* data() { return allocator.local ? allocator.buffer : allocator.heap; }
+    CombatDelegateBase* data() { return ExtendedBuffer.local ? ExtendedBuffer.buffer : ExtendedBuffer.heap; }
 
-    Allocator allocator;
+    Allocator ExtendedBuffer;
     BSTArrayBase base;
 };
 
 // One bucket entry of the key-to-list table.
-struct TableEntry {
-    uint32_t key;
-    void* value;
-    TableEntry* next;
+struct BSTScatterTableEntry {
+    uint32_t Key;
+    void* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 // The result of a lookup: the entry and whether there was one.
 struct TableLookup {
-    TableEntry* entry;
+    BSTScatterTableEntry* entry;
     bool found;
 };
 
@@ -4091,25 +4091,25 @@ struct CombatEventSource {
     uint8_t field_00[0xc];
     uint32_t Map_uiSize;
     uint8_t field_10[0x8];
-    TableEntry* Map_pTerminator;
+    BSTScatterTableEntry* Map_pTerminator;
     uint8_t field_20[0x8];
-    TableEntry* Map_pTable;
-    BSSpinLock lock;
+    BSTScatterTableEntry* Map_pTable;
+    BSSpinLock Lock;
     uint32_t uiRegisteredEvents;
     uint32_t uiModifiedCount;
 
-    TableEntry* entryFor(uint32_t key, uint32_t hash)
+    BSTScatterTableEntry* entryFor(uint32_t key, uint32_t hash)
     {
-        TableEntry* result = NULL;
+        BSTScatterTableEntry* result = NULL;
         if (Map_pTable) {
-            TableEntry* entry = &Map_pTable[hash & (Map_uiSize - 1)];
-            if (entry && entry->next) {
+            BSTScatterTableEntry* entry = &Map_pTable[hash & (Map_uiSize - 1)];
+            if (entry && entry->pNext) {
                 do {
-                    if (entry->key == key) {
+                    if (entry->Key == key) {
                         result = entry;
                         break;
                     }
-                    entry = entry->next;
+                    entry = entry->pNext;
                 } while (entry && entry != Map_pTerminator);
             }
         }
@@ -4131,7 +4131,7 @@ bool CombatEventSource::NotifyInternal(void* arEvent)
 {
     bool called = false;
     if ((uiRegisteredEvents & (1 << CombatEventT_CombatMotionStateChangeEvent_uiEventID)) > 0) {
-        ScopedLock guard(&lock);
+        ScopedLock guard(&Lock);
 
         uint32_t key = CombatEventT_CombatMotionStateChangeEvent_uiEventID;
         uint32_t stamp = uiModifiedCount;
@@ -4140,14 +4140,14 @@ bool CombatEventSource::NotifyInternal(void* arEvent)
 
         TableLookup found = find(key, hash);
         if (found.found) {
-            void* list = found.entry->value;
-            CallbackArray arrayCopy;
+            void* list = found.entry->Value;
+            BSTSmallArray_CombatDelegateBase_16 arrayCopy;
             BSTArray_CopyTo_CombatDelegateBase(list, &arrayCopy);
 
             for (uint32_t i = 0; i < arrayCopy.base.size; ++i) {
-                Callback* callback = &arrayCopy.data()[i];
+                CombatDelegateBase* callback = &arrayCopy.data()[i];
                 if (uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatMotionStateChangeEvent(this, callback)) {
-                    callback->function(callback, arEvent);
+                    callback->pFunction(callback, arEvent);
                     called = true;
                 }
             }

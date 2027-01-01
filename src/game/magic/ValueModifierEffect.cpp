@@ -725,15 +725,15 @@ public:
 
     float ActiveEffect_GetMagnitude();
     void ApplyAccumulatedValue();
-    bool IsAccumulationDisabled() const { return (flags >> 7) & 1; }
+    bool IsAccumulationDisabled() const { return (uiFlags >> 7) & 1; }
 
     void* unk08[10];
-    MagicTarget* target;            // 58
+    MagicTarget* pTarget;            // 58
     void* unk60[4];
-    float accumulatedValue;         // 80
-    unsigned int flags;             // 84
+    float fMagnitude;         // 80
+    unsigned int uiFlags;             // 84
     void* unk88[2];
-    ActorValueInfo* actorValue;     // 98
+    ActorValueInfo* pWhichActorValue;     // 98
 };
 
 // src: reasoned name (vtable slot 28 of AccumulatingValueModifierEffect, RTTI): clamps the magnitude so the
@@ -741,23 +741,23 @@ public:
 void AccumulatingValueModifierEffect::ApplyAccumulatedValue()
 {
     float magnitude = ActiveEffect_GetMagnitude();
-    if (!IsAccumulationDisabled() && target) {
-        Actor* actor = MagicTarget_GetTargetAsActor(target);
-        if (actor && !(actorValue->GetFlags() & ~2u) &&
-            actorValue != BSTSingletonImplicit_ActorValue_QInstance()->GetHealth()) {
+    if (!IsAccumulationDisabled() && pTarget) {
+        Actor* actor = MagicTarget_GetTargetAsActor(pTarget);
+        if (actor && !(pWhichActorValue->GetFlags() & ~2u) &&
+            pWhichActorValue != BSTSingletonImplicit_ActorValue_QInstance()->GetHealth()) {
             if (!(magnitude > 0.0f)) {
-                float result = actor->GetActorValueOwner()->GetActorValue(actorValue) + magnitude;
+                float result = actor->GetActorValueOwner()->GetActorValue(pWhichActorValue) + magnitude;
                 if (!(result >= 0.0f)) {
                     magnitude -= result;
                 }
             }
         }
     }
-    accumulatedValue = magnitude;
-    Actor* actor = target ? MagicTarget_GetTargetAsActor(target) : 0;
+    fMagnitude = magnitude;
+    Actor* actor = pTarget ? MagicTarget_GetTargetAsActor(pTarget) : 0;
     ModifyActorValue(actor, ActiveEffect_GetMagnitude(), 0);
-    if (target) {
-        MagicTarget_AdjustResistedEffects(target, actorValue);
+    if (pTarget) {
+        MagicTarget_AdjustResistedEffects(pTarget, pWhichActorValue);
     }
 }
 }   // namespace ns_ValueModifierEffect_ModifyOnStart
@@ -954,9 +954,9 @@ class Actor {
 public:
     ActorVtbl* vtbl;  // 00
     uint8_t unk008[0x2d0 - 0x8];
-    uint32_t boolFlags;        // 2D0
+    uint32_t m_uFlags;        // 2D0
 
-    bool GetSkillFlag() const { return (boolFlags >> 18) & 1; }
+    bool GetSkillFlag() const { return (m_uFlags >> 18) & 1; }
 };
 
 class MagicTarget {
@@ -984,19 +984,19 @@ protected:
 
 public:
     uint8_t unk008[0x58 - 0x8];
-    MagicTarget* target;          // 58
+    MagicTarget* pTarget;          // 58
     uint8_t unk060[0x98 - 0x60];
-    ActorValueInfo* actorValue;   // 98
+    ActorValueInfo* pWhichActorValue;   // 98
 };
 
 bool ValueModifierEffect::CheckCustomSkillUseConditions() const
 {
     bool result = true;
-    Actor* targetActor = target->GetTargetAsActor();
-    if (actorValue == BSTSingletonImplicit<ActorValue>::QInstance().av270
-        || actorValue == BSTSingletonImplicit<ActorValue>::QInstance().avA8) {
+    Actor* targetActor = pTarget->GetTargetAsActor();
+    if (pWhichActorValue == BSTSingletonImplicit<ActorValue>::QInstance().av270
+        || pWhichActorValue == BSTSingletonImplicit<ActorValue>::QInstance().avA8) {
         result = targetActor->vtbl->CanUseSkill(targetActor);
-    } else if (actorValue == BSTSingletonImplicit<ActorValue>::QInstance().av280) {
+    } else if (pWhichActorValue == BSTSingletonImplicit<ActorValue>::QInstance().av280) {
         result = targetActor->GetSkillFlag();
     }
     return result;
@@ -1096,7 +1096,7 @@ namespace ns_ValueModifierEffect_lambda_123fb89b_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1108,11 +1108,11 @@ bool ValueModifierEffect_lambda_123fb89b_operator_call(void* context, Entry** aH
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1215,23 +1215,23 @@ struct SourceByte {
     uint8_t value;              // +0x00
 };
 
-struct CompareByte {
+struct TESForm {
     uint64_t unk00;             // +0x00
-    uint64_t unk08;             // +0x08
+    uint64_t SourceFiles;             // +0x08
     uint64_t unk10;             // +0x10
-    uint16_t unk18;             // +0x18
-    uint8_t  code;              // +0x1a
+    uint16_t sInGameFormFlags;             // +0x18
+    uint8_t  cFormType;              // +0x1a
 };
 
 struct CallArg;
 struct Holder { CallArg* target; };
 struct Wrapper { Holder* holder; };
 struct Arg1 { SourceByte* byteSource; Wrapper* chain; };
-struct Arg2 { CompareByte* cmp; };
-void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(CallArg*, Arg2*);
+struct EquippedItem { TESForm* Item_pObject; };
+void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(CallArg*, EquippedItem*);
 
-int ValueModifierEffect_lambda_c2cbe7f1_operator_call(Arg1* a, Arg2* arEquippedItem) {
-    if (arEquippedItem->cmp->code == a->byteSource->value)
+int ValueModifierEffect_lambda_c2cbe7f1_operator_call(Arg1* a, EquippedItem* arEquippedItem) {
+    if (arEquippedItem->Item_pObject->cFormType == a->byteSource->value)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(a->chain->holder->target, arEquippedItem);
     return BSContainer::Continue;
 }

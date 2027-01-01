@@ -45,7 +45,7 @@ public:
     BGSOutfit();
     virtual ~BGSOutfit();
 
-    LocalBSTArray<void*> items;    // 0x20
+    LocalBSTArray<void*> OutfitItemA;    // 0x20
 };
 
 BGSOutfit::BGSOutfit()
@@ -61,23 +61,23 @@ struct EightByteArrayStorage {
     uint64_t* data;
     uint32_t capacity;
 };
-struct EightByteArray : EightByteArrayStorage {
-    uint32_t size;
+struct BSTArray_TESForm_ptr : EightByteArrayStorage {
+    uint32_t iSize;
 };
 struct HeapAllocatorView {
     const void* dispatch;
-    EightByteArray* array;
+    BSTArray_TESForm_ptr* array;
 };
 extern "C" const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern "C" bool BSTArrayBase_SetAllocSize(uint32_t* size, HeapAllocatorView* allocator,
                               uint32_t capacity, uint32_t requested, uint32_t elementSize);
 
-extern "C" void AllocateSufficient_TESForm_BSTArrayHeapAllocator(EightByteArray* arArray, uint32_t auiNumToAdd)
+extern "C" void AllocateSufficient_TESForm_BSTArrayHeapAllocator(BSTArray_TESForm_ptr* arArray, uint32_t auiNumToAdd)
 {
-    const uint32_t requested = arArray->size + auiNumToAdd;
+    const uint32_t requested = arArray->iSize + auiNumToAdd;
     if (requested > arArray->capacity) {
         HeapAllocatorView allocator = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, arArray };
-        BSTArrayBase_SetAllocSize(&arArray->size, &allocator, arArray->capacity, requested, sizeof(uint64_t));
+        BSTArrayBase_SetAllocSize(&arArray->iSize, &allocator, arArray->capacity, requested, sizeof(uint64_t));
     }
 }
 }   // namespace ns_AllocateSufficient_TESForm_BSTArrayHeapAllocator
@@ -323,13 +323,13 @@ ENUM_FORM_ID GetBGSOutfitFactoryFormID(const IFormFactory*)
 
 // @f4 0x1402f8d20  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSOutfit_128_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSOutfit_128 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSOutfit_128_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSOutfit_128_GetFormName(ConcreteFormFactory_BGSOutfit_128* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSOutfit_128_GetFormName
 
@@ -345,13 +345,13 @@ OBJECT_CATEGORY_TYPE GetBGSOutfitFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x1402f8d40  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSOutfit_128_83_1_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSOutfit_128_83_1 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSOutfit_128_83_1_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSOutfit_128_83_1_GetObjectName(ConcreteObjectFormFactory_BGSOutfit_128_83_1* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSOutfit_128_83_1_GetObjectName
 
@@ -368,12 +368,12 @@ OBJECT_TYPE GetBGSOutfitFactoryObjectType(const IFormFactory*)
 // @f4 0x1402f8d60  bscore/BSTArray.inl:367
 struct UnknownRecord
 {
-    __int64 unk00;
-    int unk08;
+    __int64 pBuffer;
+    int iAllocSize;
 };
 int BSTArray_TESForm_BSTArrayHeapAllocator_QAllocSize(const UnknownRecord* record)
 {
-    return record->unk08;
+    return record->iAllocSize;
 }
 
 // @f4 0x1402f8d70  bscore/BSTArray.inl:451

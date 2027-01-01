@@ -239,7 +239,7 @@ class hknpWorld {
 public:
   char referenceState[16];
   hknpBodyManager m_bodyManager;
-  hknpBodyManager* motionManagerBodyManager;
+  hknpBodyManager* m_motionManager_m_bodyManager;
   hkArray<hknpMotion> m_motions;
   char simulationState[376 - 240];
   hknpBroadPhase *m_broadPhase;
@@ -466,7 +466,7 @@ class hknpWorld : public hkReferencedObject {
 public:
   hknpBodyManager m_bodyManager;
   hknpMotionManager m_motionManager;
-  char simulationState[336 - 288];
+  char m_constraintManager[336 - 288];
   hknpModifierManager *m_modifierManager;
   char spatialManagers[0x20];
   hknpBroadPhase *m_broadPhase;
@@ -988,14 +988,14 @@ struct hknpIdxRange {
 template<class T>
 class hknpGrid {
 public:
-    T* m_cells;     // +0x00
-    int m_numCells; // +0x08
+    T* m_entries_m_data;     // +0x00
+    int m_entries_m_size; // +0x08
 
     __forceinline int findCell(int globalIdx, int lo, int hi) const {
         --hi;
         while (lo <= hi) {
             int mid = (hi + lo) / 2;
-            const hknpIdxRange& r = m_cells[mid];
+            const hknpIdxRange& r = m_entries_m_data[mid];
             if (r.m_start > globalIdx) {
                 hi = mid - 1;
             } else if (globalIdx < r.m_start + r.m_numElements) {
@@ -1093,8 +1093,8 @@ public:
         if (!useIdxGrid) {
             return m_activeMotionGrid[0][globalSolverId];
         }
-        int cellIdx = grid->findCell(globalSolverId, 0, grid->m_numCells);
-        int localIdx = globalSolverId - grid->m_cells[cellIdx].m_start;
+        int cellIdx = grid->findCell(globalSolverId, 0, grid->m_entries_m_size);
+        int localIdx = globalSolverId - grid->m_entries_m_data[cellIdx].m_start;
         return m_activeMotionGrid[cellIdx][localIdx];
     }
 };
@@ -1159,7 +1159,7 @@ void hknpDeactivationStepInfo::createDeactivatedIslands(
                 const hknpMotion& motion = w.getMotion(body.m_motionId);
                 int globalSolverId = motion.m_solverId;
                 if (useIdxGrid) {
-                    globalSolverId += cellIdxToGlobalSolverId->m_cells[motion.m_cellIndex].m_start;
+                    globalSolverId += cellIdxToGlobalSolverId->m_entries_m_data[motion.m_cellIndex].m_start;
                 }
                 int root = m_unionFind->findRootOfNode(globalSolverId);
                 forcedDeactivationRoots.pushBack(root);

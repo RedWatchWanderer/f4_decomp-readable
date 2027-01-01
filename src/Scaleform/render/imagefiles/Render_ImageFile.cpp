@@ -301,8 +301,8 @@ struct Item {
 
 struct Container {
     uint64_t unk00;
-    Item** items;
-    uint64_t count;
+    Item** Handlers_Data_Data;
+    uint64_t Handlers_Data_Size;
 };
 
 uint32_t Scaleform_Render_ImageFileHandlerRegistry_DetectFormat(Container* container, Item** result, void* a, void* b, void* c)
@@ -311,9 +311,9 @@ uint32_t Scaleform_Render_ImageFileHandlerRegistry_DetectFormat(Container* conta
     Item* localResult;
     Item** out = result ? result : &localResult;
 
-    for (uint64_t index = 0; index < container->count; ++index) {
-        if (container->items[index]->unk10()) {
-            item = container->items[index];
+    for (uint64_t index = 0; index < container->Handlers_Data_Size; ++index) {
+        if (container->Handlers_Data_Data[index]->unk10()) {
+            item = container->Handlers_Data_Data[index];
             if (item->unk20(a, b, c)) {
                 *out = item;
                 return item->unk08();
@@ -344,8 +344,8 @@ public:
     ImageFileReader* GetReader(ImageFileFormat format);
 
     uint8_t unknown000[8];
-    ImageFileReader** readers;
-    uint64_t count;
+    ImageFileReader** Handlers_Data_Data;
+    uint64_t Handlers_Data_Size;
 };
 
 class ImageFileReader
@@ -358,12 +358,12 @@ public:
 
 ImageFileReader* ImageFileHandlerRegistry::GetReader(ImageFileFormat format)
 {
-    for (uint64_t index = 0; index < count; ++index)
+    for (uint64_t index = 0; index < Handlers_Data_Size; ++index)
     {
-        if (!readers[index]->unknown010())
+        if (!Handlers_Data_Data[index]->unknown010())
             continue;
-        if (readers[index]->unknown008() == format)
-            return readers[index];
+        if (Handlers_Data_Data[index]->unknown008() == format)
+            return Handlers_Data_Data[index];
     }
     return nullptr;
 }
@@ -391,23 +391,23 @@ public:
 
 class ImageFileWriter : public ImageFileHandler {};
 
-struct ImageFileHandlerArray {
-    ImageFileHandler** data;
-    size_t count;
-    size_t capacity;
+struct Scaleform_Array_Scaleform_Render_ImageFileHandler_ptr_2 {
+    ImageFileHandler** Data_Data;
+    size_t Data_Size;
+    size_t Data_Policy;
 };
 
 class ImageFileHandlerRegistry {
 public:
     ImageFileWriter* GetWriter(ImageFileFormat format);
     void* vfptr;
-    ImageFileHandlerArray Handlers;
+    Scaleform_Array_Scaleform_Render_ImageFileHandler_ptr_2 Handlers;
 };
 
 ImageFileWriter* ImageFileHandlerRegistry::GetWriter(ImageFileFormat format) {
-    for (size_t i = 0; i < Handlers.count; ++i) {
-        if (Handlers.data[i]->IsWriter() && Handlers.data[i]->GetFormat() == format)
-            return static_cast<ImageFileWriter*>(Handlers.data[i]);
+    for (size_t i = 0; i < Handlers.Data_Size; ++i) {
+        if (Handlers.Data_Data[i]->IsWriter() && Handlers.Data_Data[i]->GetFormat() == format)
+            return static_cast<ImageFileWriter*>(Handlers.Data_Data[i]);
     }
     return 0;
 }

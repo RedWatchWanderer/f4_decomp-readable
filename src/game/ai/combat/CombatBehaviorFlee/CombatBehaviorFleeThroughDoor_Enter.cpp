@@ -69,14 +69,14 @@ struct ActorSource {
   }
 };
 struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
+  NiPointer<Actor> spObject;
+  Actor *pObject;
   explicit ActorRef(const ActorSource &source) {
     if (source.handle.iBits) {
-      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, held);
-      actor = held.ptr;
+      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, spObject);
+      pObject = spObject.ptr;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -153,7 +153,7 @@ public:
   CombatGroup *pCombatGroup;
   char groupState[0x10];
   CombatBlackboard *pCombatBlackboard;
-  char blackboardState[8];
+  char pBehaviorController[8];
   ActorHandle hAttacker, hTarget;
   char behaviorState[0x108];
   NiPointer<Actor> spCachedAttacker;
@@ -174,8 +174,8 @@ extern void CombatBehaviorThread_Ascend(CombatBehaviorThread *self);
 
 inline CombatController *CurrentController() { return CombatBehaviorController_pCurrentThread->pController->pCombatController; }
 struct DoorTimeTuple {
-  TESObjectREFR *pRef;
-  float fTime;
+  TESObjectREFR *First;
+  float Second;
 };
 extern char LastFleeDoorKey;
 // The blackboard fills the tuple through a hidden second argument.
@@ -183,8 +183,8 @@ extern DoorTimeTuple &CombatBlackboard_GetValue_BSTTuple_TESObjectREFR_AITimeSta
 
 template <class T> struct DoorArena {
   struct Chunk {
-    T entries[32];
-    Chunk *next;
+    T cBuffer[32];
+    Chunk *pNext;
   };
   struct Iterator {
     T *entry;
@@ -193,28 +193,28 @@ template <class T> struct DoorArena {
     T &operator*() const { return *entry; }
     bool operator!=(const Iterator &other) const { return entry != other.entry; }
     Iterator &operator++() {
-      if (++entry >= block->entries + 32) {
-        block = block->next;
+      if (++entry >= block->cBuffer + 32) {
+        block = block->pNext;
         if (block)
-          entry = block->entries;
+          entry = block->cBuffer;
       }
       return *this;
     }
   };
   BSTObjectArenaScrapAllocBase allocator;
-  Chunk *head, **tailLink, *tail, *freeBlocks;
-  T *write, *read;
-  unsigned count;
-  DoorArena() : head(0), tailLink(&head), tail(0), freeBlocks(0), write(0), read(0), count(0) {}
+  Chunk *pHead, **ppTail, *pCurr, *pAvail;
+  T *pCurrAddPos, *pCurrHeadPos;
+  unsigned Size;
+  DoorArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
   ~DoorArena() { BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_dtor_Workshop(); }
   void BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_dtor_Workshop();
   Iterator end() const {
-    T *limit = write;
-    if (tail && limit >= tail->entries + 32 && tail->next)
-      limit = tail->next->entries;
+    T *limit = pCurrAddPos;
+    if (pCurr && limit >= pCurr->cBuffer + 32 && pCurr->pNext)
+      limit = pCurr->pNext->cBuffer;
     return Iterator(limit, 0);
   }
-  Iterator begin() const { return read == write ? end() : Iterator(head ? read : 0, head); }
+  Iterator begin() const { return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? pCurrHeadPos : 0, pHead); }
 };
 // DoorArena models the 32-entry chunks and the return queue passed as the fifth argument.
 extern unsigned int Pathing_FindTeleportDoorsForLocation(Pathing *self, TESForm *apSpace, NiPoint3 const &arLocation, float afRadius,
@@ -300,7 +300,7 @@ inline bool RandomChance(float afChance) { return !(BSRandom_Float0To1() > afCha
 class CombatBehaviorFleeBase {
 public:
   NiPointer<CombatPath> spPath;
-  NiPointer<CombatDisableAimController> spAim;
+  NiPointer<CombatDisableAimController> spAimController;
 };
 class CombatBehaviorFleeThroughDoor : public CombatBehaviorFleeBase {
 public:
@@ -313,22 +313,22 @@ void CombatBehaviorFleeThroughDoor::Enter() {
   ActorRef spattacker(ActorSource(state->spCachedAttacker.ptr, ActorHandle(state->hAttacker)));
   state = CurrentController();
   ActorRef sptarget(ActorSource(state->spCachedTarget.ptr, ActorHandle(state->hTarget)));
-  if (!IsFlagSet(spattacker.actor->pRace->Data.iFlags, 20) && RandomChance(fCombatFleeUseDoorChance_uValue_str) &&
-      TESObjectREFR_GetSpace(sptarget.actor) == TESObjectREFR_GetSpace(spattacker.actor)) {
+  if (!IsFlagSet(spattacker.pObject->pRace->Data.iFlags, 20) && RandomChance(fCombatFleeUseDoorChance_uValue_str) &&
+      TESObjectREFR_GetSpace(sptarget.pObject) == TESObjectREFR_GetSpace(spattacker.pObject)) {
     CombatController *pController = CurrentController();
-    float fattackerRadius = Actor_GetRadius(spattacker.actor);
-    float fSpeed = CombatPath_CalculateSpeed_Actor(spattacker.actor, 5);
+    float fattackerRadius = Actor_GetRadius(spattacker.pObject);
+    float fSpeed = CombatPath_CalculateSpeed_Actor(spattacker.pObject, 5);
     DoorTimeTuple lastFleeDoorData;
     CombatBlackboard_GetValue_BSTTuple_TESObjectREFR_AITimeStamp(pController->pCombatBlackboard, lastFleeDoorData, &LastFleeDoorKey);
     TESObjectREFR *pClosestDoor = 0;
     float fMaxDistance = fCombatFleeDoorDistanceMax_uValue_str;
     float fClosestDistanceSq = fMaxDistance * fMaxDistance;
     TESObjectREFR *pLastDoor =
-        fCombatFleeLastDoorRestrictTime_uValue_str > AITimer_fTimer - lastFleeDoorData.fTime ? lastFleeDoorData.pRef : 0;
+        fCombatFleeLastDoorRestrictTime_uValue_str > AITimer_fTimer - lastFleeDoorData.Second ? lastFleeDoorData.First : 0;
     BGSWorldLocation closestDoorTeleportWorldLoc(NiPoint3::ZERO);
     DoorArena<TESObjectREFR *> doorArray;
     Pathing *pPathing = BSTSingletonSDMBase_pinstanceS_Pathing;
-    Pathing_FindTeleportDoorsForLocation(pPathing, TESObjectREFR_GetSpace(spattacker.actor), spattacker.actor->data.Location, fMaxDistance,
+    Pathing_FindTeleportDoorsForLocation(pPathing, TESObjectREFR_GetSpace(spattacker.pObject), spattacker.pObject->data.Location, fMaxDistance,
                   doorArray);
     for (TESObjectREFR *const &rpDoor : doorArray) {
       TESObjectREFR *pDoor = rpDoor;
@@ -341,7 +341,7 @@ void CombatBehaviorFleeThroughDoor::Enter() {
         if (!pLinked || pLinked == pLastDoor || IsFlagSet(pLinked->iFormFlags, 11) ||
             IsFlagSet(pLinked->iFormFlags, 5))
           continue;
-        if (bEncounterZoneTargetRestrict_uValue_str && !CombatUtilities_CheckEncounterZoneBoundary(spattacker.actor, TESObjectREFR_GetEncounterZone(pLinked)))
+        if (bEncounterZoneTargetRestrict_uValue_str && !CombatUtilities_CheckEncounterZoneBoundary(spattacker.pObject, TESObjectREFR_GetEncounterZone(pLinked)))
           continue;
         BGSWorldLocation doorWorldLocation;
         TESObjectREFR_GetWorldLocation(pDoor, doorWorldLocation);
@@ -353,7 +353,7 @@ void CombatBehaviorFleeThroughDoor::Enter() {
           continue;
         if (CombatGroup_FindTargetNearLocation(pController->pCombatGroup, doorWorldLocation, fCombatFleeDoorTargetCheckDistance_uValue_str, false))
           continue;
-        float fDistanceSq = CombatUtilities_CalculateDistanceSquared_TESObjectREFR(spattacker.actor, pDoor);
+        float fDistanceSq = CombatUtilities_CalculateDistanceSquared_TESObjectREFR(spattacker.pObject, pDoor);
         if (CombatThreatMap_CheckLocationForThreats(BSTSingletonSDMBase_pinstanceS_CombatThreatMap, ActorHandle(CurrentController()->hAttacker), doorWorldLocation.Point,
                           fattackerRadius, sqrtf(fDistanceSq) / fSpeed))
           continue;
@@ -365,9 +365,9 @@ void CombatBehaviorFleeThroughDoor::Enter() {
       }
     }
     if (pClosestDoor) {
-      spPath = CombatPathUtilities_CreatePath_BGSWorldLocation(spattacker.actor, closestDoorTeleportWorldLoc, CombatPath_DEFAULT_RADIUS, 7);
+      spPath = CombatPathUtilities_CreatePath_BGSWorldLocation(spattacker.pObject, closestDoorTeleportWorldLoc, CombatPath_DEFAULT_RADIUS, 7);
       CombatPath *pPath = spPath.ptr;
-      bool walk = Actor_DoesSwim(spattacker.actor);
+      bool walk = Actor_DoesSwim(spattacker.pObject);
       PathState *movement = pPath->GetState();
       if (walk)
         movement->movementFlags |= 2;
@@ -375,9 +375,9 @@ void CombatBehaviorFleeThroughDoor::Enter() {
         movement->movementFlags &= ~2;
       CombatBehaviorContextFlee_AddFleeAvoidNodes(spPath.ptr, FLT_MAX);
       spPath.ptr->Start();
-      spAim = new CombatDisableAimController(CurrentController(), CombatAimController::VERY_HIGH,
+      spAimController = new CombatDisableAimController(CurrentController(), CombatAimController::VERY_HIGH,
                                              CommandFlag(0));
-      CombatDisableAimController *aim = spAim.ptr;
+      CombatDisableAimController *aim = spAimController.ptr;
       if (AITimer_fTimer - aim->UpdateTimer.fStartTime >= aim->UpdateTimer.fTargetTime && aim->IsClear(1))
         aim->Update();
     }

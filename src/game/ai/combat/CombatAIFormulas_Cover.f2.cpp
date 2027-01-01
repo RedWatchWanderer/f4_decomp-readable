@@ -55,7 +55,7 @@ extern float AITimer_fTimer;   // current game time
 struct TimedLink
 {
     char unk00[0x48];
-    CombatState* record;  // 48
+    CombatState* pCombatState;  // 48
 };
 
 float CombatAIFormulas_Interpolate_3(float value, float a, float b, float c);
@@ -66,14 +66,14 @@ struct Scored
     float CombatAIFormulas_CalcCoverBlindFireChance();
 
     char unk000[0x328];
-    TimedLink* link;      // 328
+    TimedLink* pCombatController;      // 328
 };
 
 float Scored::CombatAIFormulas_CalcCoverBlindFireChance()
 {
     float result = CombatAIFormulas_Interpolate_3(CombatAIFormulas_CalcDefensiveMultOffset(), fCombatCoverBlindFireChanceMin_uValue_str, fCombatCoverBlindFireChanceMid_uValue_str, fCombatCoverBlindFireChanceMax_uValue_str);
-    if (link) {
-        AITimeStamp stamp = link->record->fLastAttackedTimeStamp;
+    if (pCombatController) {
+        AITimeStamp stamp = pCombatController->pCombatState->fLastAttackedTimeStamp;
         if (AITimer_fTimer - stamp.fTimeStamp < fCombatCoverBlindFireChanceBonusLastAttackedTime_uValue_str)
             result *= fCombatCoverBlindFireChanceBonusMult_uValue_str;
     }

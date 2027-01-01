@@ -68,7 +68,7 @@ public:
     hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
     uint8_t m_cachedBindables[0x10];                       // +18
     bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanges;                               // +29
+    bool m_hasEnableChanged;                               // +29
 };
 // A node of a behavior graph.  src: modding community (Buffout 4 PDB)
 class hkbNode : public hkbBindable {
@@ -132,10 +132,10 @@ struct hkbEventsFromRangeModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x58];
-    void* m60; // +0x60
-    void* m68; // +0x68
-    int m70; // +0x70
-    int m74; // +0x74
+    void* m_eventRanges; // +0x60
+    void* m_wasActiveInPreviousFrame_m_data; // +0x68
+    int m_wasActiveInPreviousFrame_m_size; // +0x70
+    int m_wasActiveInPreviousFrame_m_capacityAndFlags; // +0x74
 };
 
 struct hkMemoryAllocator
@@ -173,19 +173,19 @@ static inline void HkRemoveReference(void* p)
 void hkbEventsFromRangeModifier_dtor(hkbEventsFromRangeModifier* apArg1)
 {
     apArg1->m0 = hkbEventsFromRangeModifier_vftable;
-    int value = (&apArg1->m74)[0];
-    apArg1->m70 = 0;
+    int value = (&apArg1->m_wasActiveInPreviousFrame_m_capacityAndFlags)[0];
+    apArg1->m_wasActiveInPreviousFrame_m_size = 0;
     if (value >= 0)
     {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m68, value & 0x3fffffff);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_wasActiveInPreviousFrame_m_data, value & 0x3fffffff);
     }
-    apArg1->m68 = 0;
-    (&apArg1->m74)[0] = 0x80000000;
-    if (apArg1->m60 != 0)
+    apArg1->m_wasActiveInPreviousFrame_m_data = 0;
+    (&apArg1->m_wasActiveInPreviousFrame_m_capacityAndFlags)[0] = 0x80000000;
+    if (apArg1->m_eventRanges != 0)
     {
-        HkRemoveReference(apArg1->m60);
+        HkRemoveReference(apArg1->m_eventRanges);
     }
-    apArg1->m60 = 0;
+    apArg1->m_eventRanges = 0;
     hkbNode_dtor(apArg1);
 }
 }   // namespace ns_hkbEventsFromRangeModifier_dtor
@@ -541,17 +541,17 @@ class hkbEventsFromRangeModifier : public hkbModifier {
 public:
   virtual ~hkbEventsFromRangeModifier();
   char pad3[0x10];      // 0x58 inputValue, lowerBound, eventRanges
-  hkBool* m_wasActiveData; // 0x68
-  int m_wasActiveSize;   // 0x70
-  uint32_t m_wasActiveCap; // 0x74
+  hkBool* m_wasActiveInPreviousFrame_m_data; // 0x68
+  int m_wasActiveInPreviousFrame_m_size;   // 0x70
+  uint32_t m_wasActiveInPreviousFrame_m_capacityAndFlags; // 0x74
   hkbEventsFromRangeModifier(hkFinishLoadedObjectFlag f);
 };
 hkbEventsFromRangeModifier::hkbEventsFromRangeModifier(hkFinishLoadedObjectFlag f)
   : hkbModifier(f)
 {
-  m_wasActiveData = 0;
-  m_wasActiveSize = 0;
-  m_wasActiveCap = 0x80000000;
+  m_wasActiveInPreviousFrame_m_data = 0;
+  m_wasActiveInPreviousFrame_m_size = 0;
+  m_wasActiveInPreviousFrame_m_capacityAndFlags = 0x80000000;
   if (f.m_finishing) m_flagByte = 0x4a;
 }
 
@@ -773,27 +773,27 @@ void hkbEventsFromRangeModifier_operator_delete(GameObject* object, uint64_t ind
 
 // @f4 0x141ed4910
 namespace ns_hkbEventRangeData_operator_assign {
-struct Object;
+struct hkbEventRangeData;
 struct Object2;
 
-struct Object
+struct hkbEventRangeData
 {
-    int m0; // +0x0
+    int m_upperBound; // +0x0
     uint8_t pad4[0x4];
-    int m8; // +0x8
+    int m_event_m_id; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    unsigned char m18; // +0x18
+    void* m_event_m_payload; // +0x10
+    unsigned char m_eventMode; // +0x18
 };
 
 struct Object2
 {
-    int m0; // +0x0
+    int m_upperBound; // +0x0
     uint8_t pad4[0x4];
-    int m8; // +0x8
+    int m_event_m_id; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    unsigned char m18; // +0x18
+    void* m_event_m_payload; // +0x10
+    unsigned char m_eventMode; // +0x18
 };
 
 static inline void HkAddReference(void* p)
@@ -830,23 +830,23 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkbEventRangeData_operator_assign(Object2* apArg1, Object* apArg2)
+void* hkbEventRangeData_operator_assign(Object2* apArg1, hkbEventRangeData* apArg2)
 {
-    apArg1->m0 = apArg2->m0;
-    apArg1->m8 = apArg2->m8;
-    void* value3 = apArg2->m10;
-    if (apArg2->m10 != 0)
+    apArg1->m_upperBound = apArg2->m_upperBound;
+    apArg1->m_event_m_id = apArg2->m_event_m_id;
+    void* value3 = apArg2->m_event_m_payload;
+    if (apArg2->m_event_m_payload != 0)
     {
-        void* value2 = apArg2->m10;
-        HkAddReference(apArg2->m10);
+        void* value2 = apArg2->m_event_m_payload;
+        HkAddReference(apArg2->m_event_m_payload);
         value3 = value2;
     }
-    if (apArg1->m10 != 0)
+    if (apArg1->m_event_m_payload != 0)
     {
-        HkRemoveReference(apArg1->m10);
+        HkRemoveReference(apArg1->m_event_m_payload);
     }
-    apArg1->m10 = value3;
-    apArg1->m18 = apArg2->m18;
+    apArg1->m_event_m_payload = value3;
+    apArg1->m_eventMode = apArg2->m_eventMode;
     return apArg1;
 }
 }   // namespace ns_hkbEventRangeData_operator_assign
@@ -886,21 +886,21 @@ struct HashTable;
 
 struct LocalHashSlot
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
 struct LocalHashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
 LocalHashSlot* hkArrayBase_hkbEventRangeData_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         const int doubled = count * 2;
@@ -910,7 +910,7 @@ LocalHashSlot* hkArrayBase_hkbEventRangeData_reserve(LocalHashTable* table, Loca
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -918,15 +918,15 @@ LocalHashSlot* hkArrayBase_hkbEventRangeData_reserve(LocalHashTable* table, Loca
 // @f4 0x141ed4ab0  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_hkBool_reserveExactly {
 // src: placeholder name hkArrayBase_hkBool_reserveExactly (the real member is an hkArray method; shape and callee from local disassembly)
-struct hkResult { int res; hkResult(int r) : res(r) {} };
+struct hkResult { int m_enum; hkResult(int r) : m_enum(r) {} };
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
-struct hkArrayStub {
-    void *data; int size; int capacityAndFlags;
+struct hkArrayBase_hkBool {
+    void *m_data; int m_size; int m_capacityAndFlags;
     hkResult hkArrayBase_hkBool_reserveExactly(hkMemoryAllocator &allocator, int numElem);
 };
-hkResult hkArrayStub::hkArrayBase_hkBool_reserveExactly(hkMemoryAllocator &alloc, int n)
+hkResult hkArrayBase_hkBool::hkArrayBase_hkBool_reserveExactly(hkMemoryAllocator &alloc, int n)
 {
-    if ((capacityAndFlags & 0x3fffffff) < n)
+    if ((m_capacityAndFlags & 0x3fffffff) < n)
         return hkArrayUtil::_reserve(alloc, this, n, 1);
     return hkResult(0);
 }

@@ -80,8 +80,8 @@ public:
         const bool bDifferent = !(*this == aValue);
         if (bDifferent)
         {
-            if (bInitialized)
-                Value = aValue;
+            if (hasValue)
+                AlignedBuffer = aValue;
             else
                 Create(aValue);
         }
@@ -89,16 +89,16 @@ public:
     }
 
     // src: reasoned (an unset value equals nothing)
-    bool operator==(const T& aValue) const { return bInitialized && aValue == Value; }
+    bool operator==(const T& aValue) const { return hasValue && aValue == AlignedBuffer; }
 
     void Create(const T& aValue)
     {
-        Value = aValue;
-        bInitialized = true;
+        AlignedBuffer = aValue;
+        hasValue = true;
     }
 
-    T Value;              // 0x00
-    bool bInitialized;    // 0x10
+    T AlignedBuffer;              // 0x00
+    bool hasValue;    // 0x10
 };
 
 // The event the fader menu sends when its fade color changes.  src: reasoned (value type)
@@ -117,7 +117,7 @@ public:
 
     bool SetValueIfDifferent(const typename T::DataType& aValue)
     {
-        BSAutoLock<BSSpinLock> locker(Lock);
+        BSAutoLock<BSSpinLock> locker(DataLock);
         const bool bChanged = OptionalValue.SetValueIfDifferent(aValue);
         if (bChanged)
             BroadcastEvent();
@@ -126,16 +126,16 @@ public:
 
     void ClearValueIfHasValue()
     {
-        BSAutoLock<BSSpinLock> locker(Lock);
-        if (OptionalValue.bInitialized)
+        BSAutoLock<BSSpinLock> locker(DataLock);
+        if (OptionalValue.hasValue)
         {
-            OptionalValue.bInitialized = false;
+            OptionalValue.hasValue = false;
             BroadcastEvent();
         }
     }
 
     BSTOptional<typename T::DataType> OptionalValue;   // 0x08
-    BSSpinLock Lock;                                   // 0x1c
+    BSSpinLock DataLock;                                   // 0x1c
 };
 
 class GameMenuBase
@@ -146,7 +146,7 @@ public:
 
     unsigned __int64 uiUnknown08[3];        // 0x08
     Scaleform::GFx::Value MenuObj;          // 0x20
-    Scaleform::GFx::Movie* uiMovie;         // 0x40
+    Scaleform::GFx::Movie* pUIMovie;         // 0x40
 };
 
 class FaderMenu : public GameMenuBase
@@ -181,11 +181,11 @@ void FaderMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
         MenuObj.Invoke("updateFade", 0, elapsedGameSecs);
     }
 
-    if (bFadeIsVisible && uiMovie)
+    if (bFadeIsVisible && pUIMovie)
     {
         NiColorA fadeColor = bFadeIsBlack ? NiColorA_BLACK : NiColorA_WHITE;
         Scaleform::GFx::Value fadeValue;
-        Scaleform_GFx_Movie_GetVariable(uiMovie, &fadeValue, "root1.Menu_mc.FadeValue");
+        Scaleform_GFx_Movie_GetVariable(pUIMovie, &fadeValue, "root1.Menu_mc.FadeValue");
         fadeColor.a = fadeValue.IsUndefined() ? 0.0f : static_cast<float>(fadeValue.GetNumber());
         FaderDisplayState.SetValueIfDifferent(fadeColor);
     }

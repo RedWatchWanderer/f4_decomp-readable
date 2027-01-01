@@ -191,12 +191,12 @@ public: // members
     BSTValueEventSink_HUDTutorialTextEvent();
 
     SinkVtableSlot vtable;
-    uint8_t value[8];
+    uint8_t EventDataStruct_OptionalValue_AlignedBuffer[8];
     SinkFlag hasValue;
     uint8_t pad11[7];
-    SinkFlag pending;
+    SinkFlag EventDataStruct_EventReceived;
     uint8_t pad19[7];
-    SinkLock lock;
+    SinkLock DataLock;
 };
 
 // the value event source and the value request source this sink registers with, created on first use
@@ -560,59 +560,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent::BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_Notify
 
@@ -650,12 +650,12 @@ struct OptionalOneString {
 };
 
 // src: reasoned name. A value-event sink holding one optional string, seen as its fields.
-struct OneStringSinkFields {
+struct BSTValueEventSink_HUDTutorialTextEvent {
     void* vtable;             // 00
-    OptionalOneString value;  // 08
-    bool changed;             // 18
+    OptionalOneString EventDataStruct_OptionalValue;  // 08
+    bool EventDataStruct_EventReceived;             // 18
     char pad19[7];            // 19
-    BSSpinLock lock;          // 20
+    BSSpinLock DataLock;          // 20
 };
 
 void BSFixedString_operator_assign(void* string, const void* other) throw();  // the string's assignment
@@ -665,10 +665,10 @@ void BSFixedString_dtor(void* string) throw();                     // the string
 // src: reasoned name (one instance of the BSTValueEventSink<Event> template; which event is not recorded where it
 // can be read). Under the lock, takes the value sent (or forgets the held one when the event has none) and marks
 // it changed.
-void BSTValueEventSink_HUDTutorialTextEvent_OnEventReceived(OneStringSinkFields* sink, const OptionalOneString* arRHS)
+void BSTValueEventSink_HUDTutorialTextEvent_OnEventReceived(BSTValueEventSink_HUDTutorialTextEvent* sink, const OptionalOneString* arRHS)
 {
-    BSAutoSpinLock locker(&sink->lock);
-    OptionalOneString* held = &sink->value;
+    BSAutoSpinLock locker(&sink->DataLock);
+    OptionalOneString* held = &sink->EventDataStruct_OptionalValue;
     if (arRHS != held) {
         if (arRHS->present) {
             if (held->present) {
@@ -682,7 +682,7 @@ void BSTValueEventSink_HUDTutorialTextEvent_OnEventReceived(OneStringSinkFields*
             held->present = false;
         }
     }
-    sink->changed = true;
+    sink->EventDataStruct_EventReceived = true;
 }
 }   // namespace ns_BSTValueEventSink_HUDTutorialTextEvent_OnEventReceived
 
@@ -761,11 +761,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     // BSTEventSource<T>::RegisterSink instantiation; exact owner unverified
     void BSTEventSource_HUDTutorialTextEvent_RegisterSink(BSTEventSink* sink);
@@ -776,24 +776,24 @@ void BSTEventSource::BSTEventSource_HUDTutorialTextEvent_RegisterSink(BSTEventSi
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingRegistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingRegistersA.Push(pSink);
         }
     } else {
-        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(pSink);
+        if (pSinksA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pSinksA.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(pSink);
+    uint32_t unregIdx = pPendingUnregistersA.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingUnregisters.RemoveFast(unregIdx);
+        pPendingUnregistersA.RemoveFast(unregIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_HUDTutorialTextEvent_RegisterSink
 
@@ -869,11 +869,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void BSTEventSource_HUDTutorialTextEvent_UnregisterSink(BSTEventSink* sink);
@@ -884,25 +884,25 @@ void BSTEventSource::BSTEventSource_HUDTutorialTextEvent_UnregisterSink(BSTEvent
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTEventSink_HUDTutorialTextEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_HUDTutorialTextEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_HUDTutorialTextEvent_UnregisterSink
 

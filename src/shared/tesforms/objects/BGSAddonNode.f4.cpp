@@ -33,14 +33,14 @@ extern "C" {
 
 struct Model {
     uint8_t pad00[0x30];
-    uint64_t f30;
-    float f38;
+    uint64_t pSwapForm;
+    float fColorRemappingIndex;
     uint32_t pad3C;
 };
 
 struct File {
     uint8_t pad00[0x2b8];
-    uint32_t chunkSize;
+    uint32_t m_actualChunkSize;
 };
 
 struct TlsGuard {
@@ -50,7 +50,7 @@ struct TlsGuard {
 };
 
 struct Buf {
-    void* p;
+    void* pPtr;
     Buf(uint32_t sz) { MemoryManager_AutoScrapBuffer_ctor_uint64(this, sz, 8); }
     ~Buf() { MemoryManager_AutoScrapBuffer_dtor(this); }
 };
@@ -127,11 +127,11 @@ struct Form {
     virtual void* __fastcall Call220() { return 0; }
     uint8_t pad08[96];
     Model modl;
-    float dataA8;
+    float iIndex;
     uint32_t padAC;
-    uint64_t fB0;
-    uint64_t fB8;
-    uint32_t fC0;
+    uint64_t pSound;
+    uint64_t pLight;
+    uint32_t Data;
 
     // src: reasoned name
     bool __fastcall Load(File* file);
@@ -155,14 +155,14 @@ bool __fastcall Form::Load(File* file) {
             float v = 0.0f;
             TESFile_GetChunkData_uint(file, &v, 4);
             Model* m = this ? &modl : 0;
-            m->f38 = v;
+            m->fColorRemappingIndex = v;
             break;
         }
         case 0x44494445: {
             TlsGuard guard(0x62);
-            Buf buf(file->chunkSize);
-            void* p = buf.p;
-            TESFile_GetChunkData_uint(file, p, file->chunkSize);
+            Buf buf(file->m_actualChunkSize);
+            void* p = buf.pPtr;
+            TESFile_GetChunkData_uint(file, p, file->m_actualChunkSize);
             Call1D8(p);
             break;
         }
@@ -186,25 +186,25 @@ bool __fastcall Form::Load(File* file) {
             uint32_t v = 0;
             TESFile_GetChunkData_uint(file, &v, 4);
             Model* m = this ? &modl : 0;
-            m->f30 = v;
+            m->pSwapForm = v;
             break;
         }
         case 0x41544144:
-            TESFile_GetChunkData_uint(file, &dataA8, 4);
+            TESFile_GetChunkData_uint(file, &iIndex, 4);
             break;
         case 0x4d414e44:
-            TESFile_GetChunkData_uint(file, &fC0, 4);
+            TESFile_GetChunkData_uint(file, &Data, 4);
             break;
         case 0x4d414e4c: {
             uint32_t v = 0;
             TESFile_GetChunkData_uint(file, &v, 4);
-            fB8 = v;
+            pLight = v;
             break;
         }
         case 0x4d414e53: {
             uint32_t v = 0;
             TESFile_GetChunkData_uint(file, &v, 4);
-            fB0 = v;
+            pSound = v;
             break;
         }
         }
@@ -230,17 +230,17 @@ struct SpinWait {
 };
 
 struct BSNonReentrantSpinLock {
-  volatile long value;
+  volatile long uiLock;
   void acquire() {
     SpinWait spin;
-    while (_InterlockedCompareExchange(&value, 1, 0) != 0) {
+    while (_InterlockedCompareExchange(&uiLock, 1, 0) != 0) {
       spin.wait();
     }
     _mm_mfence();
   }
   void release() {
     _mm_mfence();
-    _InterlockedExchange(&value, 0);
+    _InterlockedExchange(&uiLock, 0);
   }
 };
 
@@ -257,8 +257,8 @@ struct QueueGuard {
 
 struct ReleaseQueue {
   unsigned __int64 lock;
-  EntryBase* head;
-  EntryBase** tail;
+  EntryBase* pHead;
+  EntryBase** ppTail;
 };
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void* apEntry);
 extern void BSResource_EntryQueue_Push_NiNode(void* self, void* apEntry);
@@ -275,10 +275,10 @@ struct ModelDB {
   } ReleaseQueueData;
 };
 extern ModelDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-struct ModelHandleType {
-  EntryBase* entry;
-  ~ModelHandleType() {
-    EntryBase* released = entry;
+struct BSResource_RHandleType {
+  EntryBase* pEntry;
+  ~BSResource_RHandleType() {
+    EntryBase* released = pEntry;
     if (released) {
       ModelDB* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
       if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(released))
@@ -288,13 +288,13 @@ struct ModelHandleType {
 };
 
 struct ArgsType {
-  int lod;
-  unsigned loadLevel;
+  int eLODFadeMult;
+  unsigned uiLoadLevel;
   unsigned char prepareAfterLoad : 1, faceGenModel : 1, useErrorMarker : 1, performProcess : 1, createFadeNode : 1,
       loadTextures : 1;
   ArgsType(int aLod = 0, unsigned aLoadLevel = 0, bool aPrepare = true, bool aFaceGen = false,
            bool aErrorMarker = true, bool aProcess = true, bool aFade = false, bool aTextures = true)
-      : lod(aLod), loadLevel(aLoadLevel), prepareAfterLoad(aPrepare), faceGenModel(aFaceGen),
+      : eLODFadeMult(aLod), uiLoadLevel(aLoadLevel), prepareAfterLoad(aPrepare), faceGenModel(aFaceGen),
         useErrorMarker(aErrorMarker), performProcess(aProcess), createFadeNode(aFade), loadTextures(aTextures) {}
 };
 
@@ -339,7 +339,7 @@ void BGSAddonNode::AddMasterParticleSystemToManager(BSValueNode* apValueNode)
     if (apValueNode)
       BSValueNode_ReserveAssociatedObject(apValueNode, pretMPS);
   } else {
-    ModelHandleType handle = {0};
+    BSResource_RHandleType handle = {0};
     ArgsType args;
     BSModelDB_Request(GetModel(), &handle, &args, 1);
     BSParticleSystemManager_QueueMPS(BSParticleSystemManager_spInstance, &handle, Data.Test(1), iIndex, Data.usMasterParticleSystemCap, apValueNode);

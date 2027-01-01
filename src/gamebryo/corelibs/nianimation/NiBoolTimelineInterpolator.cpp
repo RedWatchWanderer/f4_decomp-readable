@@ -169,11 +169,11 @@ struct TargetObject {
     uint64_t unk_field_2;
     uint64_t unk_field_3;
     uint64_t unk_field_4;
-    RefCounted* refCounted;
+    RefCounted* m_spBoolData;
 };
 
 void NiBoolTimelineInterpolator_dtor(TargetObject* self) {
-    RefCounted* rc = self->refCounted;
+    RefCounted* rc = self->m_spBoolData;
     if (rc != nullptr) {
         if (_InterlockedDecrement((long*)&rc->refCount) == 0) {
             RefCountedVTable* vtable = *(RefCountedVTable**)rc;

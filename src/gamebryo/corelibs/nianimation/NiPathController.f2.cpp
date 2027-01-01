@@ -39,9 +39,9 @@ class NiPosData : public NiObject
 public:
     virtual bool IsEqual(NiObject* pkObject);
 
-    uint32_t GetNumVertices() const { return m_uiNumVertices; }
+    uint32_t GetNumVertices() const { return m_uiNumKeys; }
 
-    uint32_t m_uiNumVertices;   // 0x10
+    uint32_t m_uiNumKeys;   // 0x10
 };
 
 
@@ -112,19 +112,19 @@ struct NiPoint3 {
 struct NiPosData {
   char object[0x10];
   unsigned count;
-  unsigned char *keys;
-  int type;
-  unsigned char stride;
+  unsigned char *m_pkKeys;
+  int m_eType;
+  unsigned char m_ucKeySize;
 };
 typedef void (*Derivative)(float, const void *, const void *, NiPoint3 &);
 extern Derivative NiAnimationKey_ms_interpd1s_6[];
 struct NiPathController {
   char controller[0x58];
-  NiPosData *path;
-  NiFloatData* percentageData;
-  float *lengths;
-  float totalLength;
-  unsigned count() const { return path ? path->count : 0; }
+  NiPosData *m_spPathData;
+  NiFloatData* m_spPctData;
+  float *m_pfPartialLength;
+  float m_fTotalLength;
+  unsigned count() const { return m_spPathData ? m_spPathData->count : 0; }
   float PathLength(unsigned first, unsigned next, float t);
 };
 void NiPathController_GetPercentLoc(NiPathController *controller, float fPercent,
@@ -146,14 +146,14 @@ void NiPathController_GetPercentLoc(NiPathController *controller, float fPercent
   }
   if (fPercent > 1.0f)
     fPercent = fmodf(fPercent, 1.0f);
-  float fLength = fPercent * controller->totalLength;
+  float fLength = fPercent * controller->m_fTotalLength;
   float fDist = 0.0f, fTime = 0.0f;
   unsigned ui0 = 0, ui1 = 1;
   for (; ui0 < uiNumPathKeys - 1; ++ui0, ++ui1) {
-    if (fLength <= controller->lengths[ui1]) {
-      fDist = fLength - controller->lengths[ui0];
+    if (fLength <= controller->m_pfPartialLength[ui1]) {
+      fDist = fLength - controller->m_pfPartialLength[ui0];
       fTime = fDist /
-          (controller->lengths[ui1] - controller->lengths[ui0]);
+          (controller->m_pfPartialLength[ui1] - controller->m_pfPartialLength[ui0]);
       break;
     }
   }
@@ -161,14 +161,14 @@ void NiPathController_GetPercentLoc(NiPathController *controller, float fPercent
     float fDiff = controller->PathLength(ui0, ui1, fTime) - fDist;
     if (fabsf(fDiff) <= 0.0001f)
       break;
-    NiPosData *path = controller->path;
+    NiPosData *path = controller->m_spPathData;
     unsigned char *keys;
     int type;
     unsigned char stride;
     if (path) {
-      type = path->type;
-      stride = path->stride;
-      keys = path->keys;
+      type = path->m_eType;
+      stride = path->m_ucKeySize;
+      keys = path->m_pkKeys;
     } else {
       type = 0;
       keys = 0;
@@ -282,7 +282,7 @@ namespace ns_NiPathController_PathSpeed {
 class NiPosKey
 {
 public:
-    float time;
+    float m_fTime;
 
     const NiPosKey& At(unsigned int index, unsigned char stride) const
     {

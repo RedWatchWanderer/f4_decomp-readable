@@ -19,13 +19,13 @@ struct hkbTimerModifier
 {
     void* __restrict m0;
     uint8_t pad8[0x48];
-    unsigned char m50;
+    unsigned char m_enable;
     uint8_t pad51[0x7];
-    int m58;
+    int m_alarmTimeSeconds;
     uint8_t pad5c[0x4];
     unsigned int m60;
     uint8_t pad64[0x4];
-    void* m68;
+    void* m_alarmEvent_m_payload;
     int32_t m_secondsElapsed;
 };
 
@@ -34,10 +34,10 @@ void hkbNode_ctor_hkbNodeType(void*, int) throw();
 void* hkbTimerModifier_ctor(hkbTimerModifier* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, HKB_NODE_TYPE_TIMER_MODIFIER);
-    apArg1->m50 = 1;
+    apArg1->m_enable = 1;
     (&apArg1->m0)[0] = hkbTimerModifier_vftable;
-    (&apArg1->m58)[0] = 0;
-    apArg1->m68 = 0;
+    (&apArg1->m_alarmTimeSeconds)[0] = 0;
+    apArg1->m_alarmEvent_m_payload = 0;
     (&apArg1->m60)[0] = 0xffffffff;
     apArg1->m_secondsElapsed = 0;
     return apArg1;
@@ -277,7 +277,7 @@ public:
 	void* hkbTimerModifier_scalar_deleting_dtor(uint32_t flags);
 
 	char pad10[0x58];
-	hkbEventPayload* shared;       // 0x68
+	hkbEventPayload* m_alarmEvent_m_payload;       // 0x68
 	char pad70[8];
 };
 
@@ -285,10 +285,10 @@ void hkbNode_dtor(hkbTimerModifier* self) throw();
 
 void* hkbTimerModifier::hkbTimerModifier_scalar_deleting_dtor(uint32_t flags)
 {
-	hkbEventPayload* s = shared;
+	hkbEventPayload* s = m_alarmEvent_m_payload;
 	if (s)
 		s->Release();
-	shared = 0;
+	m_alarmEvent_m_payload = 0;
 	hkbNode_dtor(this);
 	if (flags & 1)
 		operator delete(this, sizeof(*this));

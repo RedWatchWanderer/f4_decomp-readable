@@ -31,7 +31,7 @@ class TESResponse {
 public:
   struct RespData {
     unsigned short uiPercent;
-    unsigned char responseNumber;
+    unsigned char ucResponseID;
     bool bUseEmotion;
   };
   void *ResponseText;

@@ -77,14 +77,14 @@ struct ActorSource {
     ActorSource(Actor *a, const ActorHandle &h) : direct(a), handle(a ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
 struct ActorRef {
-    NiPointer<Actor> held;
-    Actor *actor;
+    NiPointer<Actor> spObject;
+    Actor *pObject;
     ActorRef(const ActorSource &source) {
         if (source.handle.iBits) {
-            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, held);
-            actor = held;
+            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, spObject);
+            pObject = spObject;
         } else
-            actor = source.direct;
+            pObject = source.direct;
     }
 };
 
@@ -132,8 +132,8 @@ struct ActionInput {
 };
 struct ActorStance {
     unsigned short state;
-    unsigned char weapon;
-    ActorStance() : state(0), weapon(0) {}
+    unsigned char bMirrored;
+    ActorStance() : state(0), bMirrored(0) {}
 };
 class CombatPath : public NiRefObject {
   public:
@@ -246,8 +246,8 @@ void CombatBehaviorGunReloadBehindCover::Enter() {
     ActorRef spattacker(ActorSource(active->spCachedAttacker, ActorHandleCopy(active->hAttacker)));
     active = CombatBehaviorController_pCurrentThread->pController->pCombatController;
     ActorRef sptarget(ActorSource(active->spCachedTarget, ActorHandleCopy(active->hTarget)));
-    Actor *actor = spattacker.actor;
-    Actor *target = sptarget.actor;
+    Actor *actor = spattacker.pObject;
+    Actor *target = sptarget.pObject;
     CombatController *pcombatController = CombatBehaviorController_pCurrentThread->pController->pCombatController;
     if (pcombatController->pCombatState->bTarget360LOS && CanStrafe(*actor) &&
         Actor_IsPointInAimCone(actor, target->data.Location, DEG_45_CombatBehaviorRangedGun) && !Actor_GetMobilityCrippled(actor)) {

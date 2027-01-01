@@ -159,17 +159,17 @@ public:
     {
         if (arProxy.hHandle.iHandle)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
-    NiPointer<T> spPointer;  // +00
-    T* pPointer;             // +08
+    NiPointer<T> spObject;  // +00
+    T* pObject;             // +08
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -314,8 +314,8 @@ class CombatBehaviorStack
 {
 public:
     char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
+    unsigned uiBufferSize;  // name inferred from buffer growth
+    unsigned uiSize;  // name inferred from stack allocation
 };
 
 template <class T, class U>
@@ -337,7 +337,7 @@ public:
     struct ObjectPtr
     {
         CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackPosition;   // name inferred
+        unsigned int uiStackIndex;   // name inferred
     };
     enum STATUS : int;
     enum STATE : int;
@@ -417,7 +417,7 @@ public:
     NiPointer<TESObjectREFR> spTargetRef;  // name inferred
     BGSAction* pAction;                    // name inferred
     ACTIONPRIORITY ePriority;              // name inferred
-    Data data;                             // name inferred
+    Data ActionData;                             // name inferred
 };
 
 class ActionOutput
@@ -475,7 +475,7 @@ void CombatBehaviorContextMagic::ReadyCast() const
     if (spAimController->fFireTime == 0.0f)
     {
         CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
-        CombatAnimation releaseAnim(spattacker.pPointer, pMagicCaster->GetReleaseAction(), ActionInput::Data(0.0f));
+        CombatAnimation releaseAnim(spattacker.pObject, pMagicCaster->GetReleaseAction(), ActionInput::Data(0.0f));
         float ftime = 0.0f;
         if (releaseAnim.Check() && releaseAnim.GetEventData(pMagicCaster->GetReleaseEvent(), ftime))
             spAimController->fFireTime = ftime;

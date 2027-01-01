@@ -634,7 +634,7 @@ enum ForEachResult
 struct CommandedActorData
 {
     unsigned int hCommandedActor;      // 0x00 BSPointerHandle<Actor>
-    ActiveEffect* pState;       // 0x08
+    ActiveEffect* pActiveEffect;       // 0x08
 };
 
 
@@ -670,13 +670,13 @@ public:
     BSContainer::ForEachResult operator()(CommandedActorData& arData)
     {
         BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        if (arData.hCommandedActor == pQuery->hCommandedActor && arData.pState == pQuery->pState)
+        if (arData.hCommandedActor == pQuery->hCommandedActor && arData.pActiveEffect == pQuery->pActiveEffect)
         {
             bFound = true;
             pBest = 0;
             eResult = BSContainer::kStop;
         }
-        else if (!pBest || !arData.pState || (pBest->pState && arData.pState->fElapsedSeconds > pBest->pState->fElapsedSeconds))
+        else if (!pBest || !arData.pActiveEffect || (pBest->pActiveEffect && arData.pActiveEffect->fElapsedSeconds > pBest->pActiveEffect->fElapsedSeconds))
         {
             pBest = &arData;
         }

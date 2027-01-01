@@ -392,7 +392,7 @@ class hkbCharacterSetup {
 public:
     uint64_t m_unk00;
     uint64_t m_unk08;
-    uint64_t m_unk10;
+    uint64_t m_retargetingSkeletonMappers_m_data;
     uint64_t m_unk18;
     hkaSkeleton* m_animationSkeleton;
 };
@@ -401,19 +401,19 @@ class hkbCharacter {
 public:
     uint64_t m_unk00;
     uint64_t m_unk08;
-    uint64_t m_unk10;
+    uint64_t m_nearbyCharacters_m_data;
     uint64_t m_unk18;
-    uint64_t m_unk20;
+    uint64_t m_userData;
     uint64_t m_unk28;
-    uint64_t m_unk30;
-    uint64_t m_unk38;
-    uint64_t m_unk40;
-    uint64_t m_unk48;
-    uint64_t m_unk50;
-    uint64_t m_unk58;
-    uint64_t m_unk60;
-    uint64_t m_unk68;
-    uint64_t m_unk70;
+    uint64_t m_generatorOutput;
+    uint64_t m_name;
+    uint64_t m_ragdollDriver;
+    uint64_t m_ragdollInterface;
+    uint64_t m_characterControllerDriver;
+    uint64_t m_footIkDriver;
+    uint64_t m_handIkDriver;
+    uint64_t m_dockingDriver;
+    uint64_t m_aiControlDriver;
     hkbCharacterSetup* m_setup;
 };
 
@@ -434,14 +434,14 @@ class hkbModifier {
 public:
     virtual void update(const hkbContext& context, float timestep);
     uint64_t m_unk08;
-    uint64_t m_unk10;
-    uint64_t m_unk18;
+    uint64_t m_variableBindingSet;
+    uint64_t m_cachedBindables_m_data;
     uint64_t m_unk20;
     uint64_t m_unk28;
-    uint64_t m_unk30;
-    uint64_t m_unk38;
+    uint64_t m_userData;
+    uint64_t m_name;
     uint64_t m_unk40;
-    uint64_t m_unk48;
+    uint64_t m_nodeInfo;
     hkBool m_enable;
 };
 
@@ -813,16 +813,16 @@ public:
     uint8_t m_directAtOn_m_bool;
     uint8_t m_target_m_storage;
     uint8_t m_context_m_storage;
-    uint16_t sourceBoneIndex;
+    uint16_t m_sourceBoneIndex;
     uint8_t m_offsetsCharacterRelative_m_bool;
-    uint16_t startBoneIndex;
-    uint16_t endBoneIndex;
-    float limitHeadingDegrees;
-    float limitPitchDegrees;
-    float offsetHeadingDegrees;
-    float offsetPitchDegrees;
-    float onGain;
-    float offGain;
+    uint16_t m_startBoneIndex;
+    uint16_t m_endBoneIndex;
+    float m_limitHeadingDegreesCCW;
+    float m_limitHeadingDegreesCW;
+    float m_limitPitchDegreesUp;
+    float m_limitPitchDegreesDown;
+    float m_onGain;
+    float m_offGain;
     uint32_t m_onLeadIn;
     uint32_t m_offLeadIn;
     uint32_t m_initialHeadingOffset;
@@ -846,16 +846,16 @@ public:
     uint32_t m_pitchOffset;
     uint8_t m_buseSourceBonePoseCapture_m_bool;
     uint32_t m_sourceBonePoseGain;
-    __m128 fieldE0;
-    __m128 fieldF0;
-    __m128 field100;
+    __m128 m_sourceBonePoseCapture_m_translation;
+    __m128 m_sourceBonePoseCapture_m_rotation;
+    __m128 m_sourceBonePoseCapture_m_scale;
     DirectAtVectorState tracking;
     uint8_t m_snapToTarget_m_bool;
     uint32_t m_timeStep;
     uint8_t m_directAtTarget_m_bool;
-    __m128 field160;
-    hkQsTransformf reference;
-    DirectAtRuntimeChain runtimeChain;
+    __m128 m_targetLocation;
+    hkQsTransformf m_worldTransform;
+    DirectAtRuntimeChain m_boneChainIndices;
 };
 
 BSDirectAtModifier::BSDirectAtModifier(const BSDirectAtModifier& mod)
@@ -863,16 +863,16 @@ BSDirectAtModifier::BSDirectAtModifier(const BSDirectAtModifier& mod)
       m_directAtOn_m_bool(mod.m_directAtOn_m_bool),
       m_target_m_storage(mod.m_target_m_storage),
       m_context_m_storage(mod.m_context_m_storage),
-      sourceBoneIndex(mod.sourceBoneIndex),
+      m_sourceBoneIndex(mod.m_sourceBoneIndex),
       m_offsetsCharacterRelative_m_bool(mod.m_offsetsCharacterRelative_m_bool),
-      startBoneIndex(mod.startBoneIndex),
-      endBoneIndex(mod.endBoneIndex),
-      limitHeadingDegrees(mod.limitHeadingDegrees),
-      limitPitchDegrees(mod.limitPitchDegrees),
-      offsetHeadingDegrees(mod.offsetHeadingDegrees),
-      offsetPitchDegrees(mod.offsetPitchDegrees),
-      onGain(mod.onGain),
-      offGain(mod.offGain),
+      m_startBoneIndex(mod.m_startBoneIndex),
+      m_endBoneIndex(mod.m_endBoneIndex),
+      m_limitHeadingDegreesCCW(mod.m_limitHeadingDegreesCCW),
+      m_limitHeadingDegreesCW(mod.m_limitHeadingDegreesCW),
+      m_limitPitchDegreesUp(mod.m_limitPitchDegreesUp),
+      m_limitPitchDegreesDown(mod.m_limitPitchDegreesDown),
+      m_onGain(mod.m_onGain),
+      m_offGain(mod.m_offGain),
       m_onLeadIn(mod.m_onLeadIn),
       m_offLeadIn(mod.m_offLeadIn),
       m_initialHeadingOffset(mod.m_initialHeadingOffset),
@@ -896,15 +896,15 @@ BSDirectAtModifier::BSDirectAtModifier(const BSDirectAtModifier& mod)
       m_pitchOffset(mod.m_pitchOffset),
       m_buseSourceBonePoseCapture_m_bool(mod.m_buseSourceBonePoseCapture_m_bool),
       m_sourceBonePoseGain(mod.m_sourceBonePoseGain),
-      fieldE0(mod.fieldE0),
-      fieldF0(mod.fieldF0),
-      field100(mod.field100),
+      m_sourceBonePoseCapture_m_translation(mod.m_sourceBonePoseCapture_m_translation),
+      m_sourceBonePoseCapture_m_rotation(mod.m_sourceBonePoseCapture_m_rotation),
+      m_sourceBonePoseCapture_m_scale(mod.m_sourceBonePoseCapture_m_scale),
       tracking(mod.tracking),
       m_snapToTarget_m_bool(mod.m_snapToTarget_m_bool),
       m_timeStep(mod.m_timeStep),
       m_directAtTarget_m_bool(mod.m_directAtTarget_m_bool),
-      field160(mod.field160),
-      reference(mod.reference)
+      m_targetLocation(mod.m_targetLocation),
+      m_worldTransform(mod.m_worldTransform)
 {
 }
 }   // namespace ns_BSDirectAtModifier_ctor_2
@@ -1009,10 +1009,10 @@ struct ArrayAllocator;
 struct AllocatorVtable {void* slots[4];void (*FreeArray)(ArrayAllocator*,void*,unsigned);};
 struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigned size){vtable->FreeArray(this,data,size);}};
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
-struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
+struct hkArray_short {void* m_data;int m_size;unsigned m_capacityAndFlags;void release(unsigned elementSize){unsigned cap=m_capacityAndFlags;m_size=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(m_data,(cap&0x3fffffffu)*elementSize);m_data=0;m_capacityAndFlags=0x80000000u;}};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void blockFree(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};struct BSDirectAtModifier{void* vtable;unsigned short field08,size;unsigned field0c;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;ArrayStorage array;void hkbNode_dtor();BSDirectAtModifier* BSDirectAtModifier_scalar_deleting_dtor(unsigned);};
-BSDirectAtModifier* BSDirectAtModifier::BSDirectAtModifier_scalar_deleting_dtor(unsigned flags){array.release(2);hkbNode_dtor();if(flags&1){unsigned bytes=size==0xffff?0x1b0:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->blockFree(this,bytes);}return this;}
+struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void blockFree(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};struct BSDirectAtModifier{void* vtable;unsigned short field08,size;unsigned field0c;void* m_variableBindingSet;void* m_cachedBindables_m_data;void* field20;void* field28;void* m_userData;void* m_name;void* field40;void* m_nodeInfo;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;hkArray_short m_boneChainIndices;void hkbNode_dtor();BSDirectAtModifier* BSDirectAtModifier_scalar_deleting_dtor(unsigned);};
+BSDirectAtModifier* BSDirectAtModifier::BSDirectAtModifier_scalar_deleting_dtor(unsigned flags){m_boneChainIndices.release(2);hkbNode_dtor();if(flags&1){unsigned bytes=size==0xffff?0x1b0:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->blockFree(this,bytes);}return this;}
 }   // namespace ns_BSDirectAtModifier_scalar_deleting_dtor
 
 // @f4 0x141f66410  Havok/behavior/custom/modifier/bsdirectat/BSIDirectAtModifierSingleton.h:33

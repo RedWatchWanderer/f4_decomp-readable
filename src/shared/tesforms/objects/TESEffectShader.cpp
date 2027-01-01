@@ -60,15 +60,15 @@ bool HolderStub::TESEffectShader_lambda_3763db3e_operator_call(layout::HandleLis
 namespace ns_TESEffectShader_lambda_b4f61d57_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
-    void* first;
-    void* second;
+    void* bres;
+    void* __this;
 };
 
 // Initializes the record from the two arguments and returns it.
 PairB220* TESEffectShader_lambda_b4f61d57_ctor(PairB220* self, void* _Bres, void* _This)
 {
-    self->first = _Bres;
-    self->second = _This;
+    self->bres = _Bres;
+    self->__this = _This;
     return self;
 }
 }   // namespace ns_TESEffectShader_lambda_b4f61d57_ctor
@@ -85,8 +85,8 @@ struct EntryPredicate
 
 struct AccumulatingVisitor
 {
-    bool* passed;
-    EntryPredicate* predicate;
+    bool* bres;
+    EntryPredicate* __this;
 
     uint32_t TESEffectShader_lambda_b4f61d57_operator_call(const void* collection, const VisitEntry* entry);
 };
@@ -94,7 +94,7 @@ struct AccumulatingVisitor
 uint32_t AccumulatingVisitor::TESEffectShader_lambda_b4f61d57_operator_call(const void*, const VisitEntry* entry)
 {
     if (entry)
-        *passed &= predicate->Accept(entry);
+        *bres &= __this->Accept(entry);
     return 1;
 }
 
@@ -115,8 +115,8 @@ public:
 };
 
 struct Callback {
-    bool*              result;   // 00
-    Checker* checker;  // 08
+    bool*              bres;   // 00
+    Checker* __this;  // 08
 
     uint32_t TESEffectShader_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
@@ -124,7 +124,7 @@ struct Callback {
 uint32_t Callback::TESEffectShader_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
-        *result &= checker->Unk04(a_item);
+        *bres &= __this->Unk04(a_item);
     }
     return 1;
 }
@@ -133,9 +133,9 @@ uint32_t Callback::TESEffectShader_lambda_8070c6ed_operator_call(void* a_key, It
 struct SoundDescriptor;
 
 struct ShaderData {
-    uint32_t sourceBlend;
-    uint32_t blendOperation;
-    uint32_t depthTest;
+    uint32_t eTextureBlendModeSource;
+    uint32_t eTextureBlendOperation;
+    uint32_t eTextureZTestFunction;
     uint32_t fillColor1;
     float fillFadeInTime;
     float fillHoldTime;
@@ -145,61 +145,61 @@ struct ShaderData {
     float fillPulseFrequency;
     float fillScrollU;
     float fillScrollV;
-    float edgeFalloff;
-    uint32_t edgeColor;
-    float edgeFadeInTime;
-    float edgeHoldTime;
-    float edgeFadeOutTime;
-    float edgePersistentAlpha;
-    float edgePulseAmplitude;
-    float edgePulseFrequency;
+    float fEdgeExponentValue;
+    uint32_t uiEdgeColor;
+    float fEdgeAlphaFadeInTime;
+    float fEdgeAlphaFullTime;
+    float fEdgeAlphaFadeOutTime;
+    float fEdgeAlphaPersistentPercent;
+    float fEdgeAlphaPulseAmplitude;
+    float fEdgeAlphaPulseFrequency;
     float fillFullAlpha;
-    float edgeFullAlpha;
-    uint32_t destinationBlend;
-    float holeStartTime;
-    float holeEndTime;
-    float holeStartValue;
-    float holeEndValue;
-    SoundDescriptor* ambientSound;
+    float fEdgeAlphaFullPercent;
+    uint32_t eTextureBlendModeDest;
+    float fAlphaTestStartTime;
+    float fAlphaTestEndTime;
+    float fAlphaTestStartValue;
+    float fAlphaTestEndValue;
+    SoundDescriptor* pAmbientSound;
     uint32_t fillColor2;
     uint32_t fillColor3;
     float fillColorScales[3];
     float fillColorTimes[3];
-    uint32_t flags;
-    float textureScaleU;
-    float textureScaleV;
-    uint8_t extraShaderOption;
+    uint32_t uiFlags;
+    float fFillTextureUScale;
+    float fFillTextureVScale;
+    uint8_t ucBoneDepth;
 };
 
 struct ShaderRecordReader {
-    const uint8_t* buffer;
-    uint32_t size;
-    const uint8_t* cursor;
-    uint16_t formVersion;
+    const uint8_t* BufferA;
+    uint32_t uiSize;
+    const uint8_t* pLoc;
+    uint16_t usVersion;
 
     template <class T>
     void Read(T& value)
     {
         uint8_t* bytes = reinterpret_cast<uint8_t*>(&value);
         for (size_t index = 0; index < sizeof(value); ++index) {
-            bytes[index] = *cursor;
-            ++cursor;
+            bytes[index] = *pLoc;
+            ++pLoc;
         }
     }
 
     void Skip(size_t size)
     {
-        cursor += size;
+        pLoc += size;
     }
 };
 
 void EffectShaderData_LoadFrom(ShaderData* shader, ShaderRecordReader& reader)
 {
     uint32_t ambientSoundId = 0;
-    if (reader.formVersion >= 106) {
-        reader.Read(shader->sourceBlend);
-        reader.Read(shader->blendOperation);
-        reader.Read(shader->depthTest);
+    if (reader.usVersion >= 106) {
+        reader.Read(shader->eTextureBlendModeSource);
+        reader.Read(shader->eTextureBlendOperation);
+        reader.Read(shader->eTextureZTestFunction);
         reader.Read(shader->fillColor1);
         reader.Read(shader->fillFadeInTime);
         reader.Read(shader->fillHoldTime);
@@ -209,37 +209,37 @@ void EffectShaderData_LoadFrom(ShaderData* shader, ShaderRecordReader& reader)
         reader.Read(shader->fillPulseFrequency);
         reader.Read(shader->fillScrollU);
         reader.Read(shader->fillScrollV);
-        reader.Read(shader->edgeFalloff);
-        reader.Read(shader->edgeColor);
-        reader.Read(shader->edgeFadeInTime);
-        reader.Read(shader->edgeHoldTime);
-        reader.Read(shader->edgeFadeOutTime);
-        reader.Read(shader->edgePersistentAlpha);
-        reader.Read(shader->edgePulseAmplitude);
-        reader.Read(shader->edgePulseFrequency);
+        reader.Read(shader->fEdgeExponentValue);
+        reader.Read(shader->uiEdgeColor);
+        reader.Read(shader->fEdgeAlphaFadeInTime);
+        reader.Read(shader->fEdgeAlphaFullTime);
+        reader.Read(shader->fEdgeAlphaFadeOutTime);
+        reader.Read(shader->fEdgeAlphaPersistentPercent);
+        reader.Read(shader->fEdgeAlphaPulseAmplitude);
+        reader.Read(shader->fEdgeAlphaPulseFrequency);
         reader.Read(shader->fillFullAlpha);
-        reader.Read(shader->edgeFullAlpha);
-        reader.Read(shader->destinationBlend);
-        reader.Read(shader->holeStartTime);
-        reader.Read(shader->holeEndTime);
-        reader.Read(shader->holeStartValue);
-        reader.Read(shader->holeEndValue);
+        reader.Read(shader->fEdgeAlphaFullPercent);
+        reader.Read(shader->eTextureBlendModeDest);
+        reader.Read(shader->fAlphaTestStartTime);
+        reader.Read(shader->fAlphaTestEndTime);
+        reader.Read(shader->fAlphaTestStartValue);
+        reader.Read(shader->fAlphaTestEndValue);
         reader.Read(ambientSoundId);
         reader.Read(shader->fillColor2);
         reader.Read(shader->fillColor3);
-        reader.Read(shader->extraShaderOption);
+        reader.Read(shader->ucBoneDepth);
         for (size_t key = 0; key < 3; ++key)
             reader.Read(shader->fillColorScales[key]);
         for (size_t key = 0; key < 3; ++key)
             reader.Read(shader->fillColorTimes[key]);
-        reader.Read(shader->flags);
-        reader.Read(shader->textureScaleU);
-        reader.Read(shader->textureScaleV);
+        reader.Read(shader->uiFlags);
+        reader.Read(shader->fFillTextureUScale);
+        reader.Read(shader->fFillTextureVScale);
     } else {
         reader.Skip(1);
-        reader.Read(shader->sourceBlend);
-        reader.Read(shader->blendOperation);
-        reader.Read(shader->depthTest);
+        reader.Read(shader->eTextureBlendModeSource);
+        reader.Read(shader->eTextureBlendOperation);
+        reader.Read(shader->eTextureZTestFunction);
         reader.Read(shader->fillColor1);
         reader.Read(shader->fillFadeInTime);
         reader.Read(shader->fillHoldTime);
@@ -249,22 +249,22 @@ void EffectShaderData_LoadFrom(ShaderData* shader, ShaderRecordReader& reader)
         reader.Read(shader->fillPulseFrequency);
         reader.Read(shader->fillScrollU);
         reader.Read(shader->fillScrollV);
-        reader.Read(shader->edgeFalloff);
-        reader.Read(shader->edgeColor);
-        reader.Read(shader->edgeFadeInTime);
-        reader.Read(shader->edgeHoldTime);
-        reader.Read(shader->edgeFadeOutTime);
-        reader.Read(shader->edgePersistentAlpha);
-        reader.Read(shader->edgePulseAmplitude);
-        reader.Read(shader->edgePulseFrequency);
+        reader.Read(shader->fEdgeExponentValue);
+        reader.Read(shader->uiEdgeColor);
+        reader.Read(shader->fEdgeAlphaFadeInTime);
+        reader.Read(shader->fEdgeAlphaFullTime);
+        reader.Read(shader->fEdgeAlphaFadeOutTime);
+        reader.Read(shader->fEdgeAlphaPersistentPercent);
+        reader.Read(shader->fEdgeAlphaPulseAmplitude);
+        reader.Read(shader->fEdgeAlphaPulseFrequency);
         reader.Read(shader->fillFullAlpha);
-        reader.Read(shader->edgeFullAlpha);
-        reader.Read(shader->destinationBlend);
+        reader.Read(shader->fEdgeAlphaFullPercent);
+        reader.Read(shader->eTextureBlendModeDest);
         reader.Skip(152); // Legacy particle and add-on fields.
-        reader.Read(shader->holeStartTime);
-        reader.Read(shader->holeEndTime);
-        reader.Read(shader->holeStartValue);
-        reader.Read(shader->holeEndValue);
+        reader.Read(shader->fAlphaTestStartTime);
+        reader.Read(shader->fAlphaTestEndTime);
+        reader.Read(shader->fAlphaTestStartValue);
+        reader.Read(shader->fAlphaTestEndValue);
         reader.Skip(44); // Legacy edge and add-on animation fields.
         reader.Read(ambientSoundId);
         reader.Read(shader->fillColor2);
@@ -274,12 +274,12 @@ void EffectShaderData_LoadFrom(ShaderData* shader, ShaderRecordReader& reader)
         for (size_t key = 0; key < 3; ++key)
             reader.Read(shader->fillColorTimes[key]);
         reader.Skip(40); // Legacy particle color and frame settings.
-        reader.Read(shader->flags);
-        reader.Read(shader->textureScaleU);
-        reader.Read(shader->textureScaleV);
+        reader.Read(shader->uiFlags);
+        reader.Read(shader->fFillTextureUScale);
+        reader.Read(shader->fFillTextureVScale);
         reader.Skip(2); // Legacy emit depth.
     }
-    shader->ambientSound = reinterpret_cast<SoundDescriptor*>(static_cast<uintptr_t>(ambientSoundId));
+    shader->pAmbientSound = reinterpret_cast<SoundDescriptor*>(static_cast<uintptr_t>(ambientSoundId));
 }
 
 // @f4 0x1403110f0  shared/tesforms/objects/TESEffectShader.cpp:116
@@ -323,7 +323,7 @@ struct TESEffectShader
     uint8_t pad109[0xf];
     unsigned char m118; // +0x118
     uint8_t pad119[0xf];
-    BSGeometry* m128; // +0x128
+    BSGeometry* spShareableGeometry; // +0x128
 };
 
 struct BSGeometry
@@ -344,10 +344,10 @@ void TESEffectShader_dtor(TESEffectShader* apArg1)
 {
     apArg1->m0 = TESEffectShader_vftable_TESForm;
     apArg1->m20 = TESEffectShader_vftable_TESModel;
-    if (apArg1->m128 != 0)
+    if (apArg1->spShareableGeometry != 0)
     {
-        BSGeometry* value = apArg1->m128;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m128->m_uiRefCount);
+        BSGeometry* value = apArg1->spShareableGeometry;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spShareableGeometry->m_uiRefCount);
         if (count0 == 0)
         {
             value->DeleteThis();
@@ -398,9 +398,9 @@ public:
     bool GetChunkData(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -524,7 +524,7 @@ public:
     virtual ~TESTexture();
     void LoadTextureChunk(TESFile* file);                            // loads a texture path
 
-    BSFixedString m_textureName;    // 08
+    BSFixedString TextureName;    // 08
 };
 
 class TESFullName
@@ -585,10 +585,10 @@ class TESEffectShader : public TESForm, public TESModel
 public:
     virtual bool Load(TESFile* file);
 
-    EffectShaderData m_data;                // 50 DATA / DNAM
+    EffectShaderData Data;                // 50 DATA / DNAM
     TESTexture m_fillTexture;               // f8 ICON
-    TESTexture m_holesTexture;              // 108 NAM7
-    TESTexture m_membranePaletteTexture;    // 118 NAM8
+    TESTexture BlockOutTexture;              // 108 NAM7
+    TESTexture PaletteTexture;    // 118 NAM8
 };
 
 // src: symbol map (TESEffectShader::Load)
@@ -608,9 +608,9 @@ bool TESEffectShader::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -635,24 +635,24 @@ bool TESEffectShader::Load(TESFile* apFile)
             m_fillTexture.LoadTextureChunk(apFile);
             break;
         case CHUNK_NAM7:
-            m_holesTexture.LoadTextureChunk(apFile);
+            BlockOutTexture.LoadTextureChunk(apFile);
             break;
         case CHUNK_NAM8:
-            m_membranePaletteTexture.LoadTextureChunk(apFile);
+            PaletteTexture.LoadTextureChunk(apFile);
             break;
         case CHUNK_DATA:
-            if (apFile->m_formVersion < 0x3e)
-                LoadData(apFile, &m_data, sizeof(m_data));
+            if (apFile->m_currentform_sFormVersion < 0x3e)
+                LoadData(apFile, &Data, sizeof(Data));
             else
                 LoadData(apFile, 0, 0);
             break;
         case CHUNK_DNAM: {
             BSStreamer::ScrapStreamer stream;
-            stream.m_size = apFile->m_chunkSize;
+            stream.m_size = apFile->m_actualChunkSize;
             stream.Allocate();
-            stream.Start(apFile->m_formVersion);
+            stream.Start(apFile->m_currentform_sFormVersion);
             if (apFile->GetChunkData(stream.m_data, stream.m_size))
-                m_data.LoadFrom(stream);
+                Data.LoadFrom(stream);
             stream.Free();
             break;
         }
@@ -773,7 +773,7 @@ struct BSShaderProperty {
 
 struct BSEffectShaderData {
     void* unk00;
-    bool (*DeleteThis)(void* target);
+    bool (*pNodeFilterFunction)(void* target);
 };
 
 struct ChildObject {
@@ -797,14 +797,14 @@ struct NiAVObject {
     virtual void* IsGeometry();
 
     void* unk08Data;
-    BSFixedString name;
+    BSFixedString m_kName;
     uint8_t unk18Pad[0x120];
     BSShaderProperty* unk138;
 };
 
 struct TESEffectShader {
     uint8_t unk00[0xe8];
-    uint32_t flags;
+    uint32_t Data_uiFlags;
     uint32_t StartEffectShader(NiAVObject* object, BSEffectShaderData* effectData, bool useAll);
 };
 
@@ -852,12 +852,12 @@ uint32_t TESEffectShader::StartEffectShader(NiAVObject* apObject,
             goto done;
         if (!pshaderprop->AcceptsEffectData())
             goto done;
-        if (apObject->name.pData == screenGeomName.pData)
+        if (apObject->m_kName.pData == screenGeomName.pData)
             goto done;
-        if (apObject->name.pData == screenDustGeomName_TESEffectShader.pData)
+        if (apObject->m_kName.pData == screenDustGeomName_TESEffectShader.pData)
             goto done;
 
-        unsigned char flagByte = static_cast<unsigned char>(this->flags >> 5);
+        unsigned char flagByte = static_cast<unsigned char>(this->Data_uiFlags >> 5);
         if ((flagByte & 1) != 0)
         {
             uint64_t value = pshaderprop->ulFlags;
@@ -884,9 +884,9 @@ checkFlag:
             goto done;
         if (apEffectShaderData != 0)
         {
-            if (apEffectShaderData->DeleteThis != 0)
+            if (apEffectShaderData->pNodeFilterFunction != 0)
             {
-                if (apEffectShaderData->DeleteThis(&children->unk10))
+                if (apEffectShaderData->pNodeFilterFunction(&children->unk10))
                     goto done;
             }
         }
@@ -948,7 +948,7 @@ struct NiNode {
     char pad0[0x10];
     BSFixedString m_kName;   // 0x10
     char pad1[0x110];
-    NiAVObject** m_pChildren;   // 0x128
+    NiAVObject** m_kChildren_m_pBase;   // 0x128
     char pad2[0x2];
     unsigned short m_usSize;   // 0x132
 };
@@ -992,7 +992,7 @@ void TESEffectShader::StopEffectShader(NiAVObject* apObject,
                 return;
         }
         for (unsigned int i = 0; i < pNode->m_usSize;
-             StopEffectShader(pNode->m_pChildren[i++], apEffectShaderData))
+             StopEffectShader(pNode->m_kChildren_m_pBase[i++], apEffectShaderData))
         {
         }
     }
@@ -1026,12 +1026,12 @@ public:
 
 private:
 	uint8_t _pad0[0x60];
-	float fFillEffectFadeInTime;       // +0x60
-	float fFillEffectFullTime;         // +0x64
-	float fFillEffectFadeOutTime;      // +0x68
-	float fFillEffectPersistentAlpha;  // +0x6c
+	float Data_fFillAlphaFadeInTime;       // +0x60
+	float Data_fFillAlphaFullTime;         // +0x64
+	float Data_fFillAlphaFadeOutTime;      // +0x68
+	float Data_fFillAlphaPersistentPercent;  // +0x6c
 	uint8_t _pad1[0x30];
-	float fFillEffectFullAlpha;        // +0xa0
+	float Data_fFillAlphaFullPercent;        // +0xa0
 };
 
 float TESEffectShader::AnimateFillEffectAlpha(
@@ -1045,11 +1045,11 @@ float TESEffectShader::AnimateFillEffectAlpha(
 		afTimeDelta,
 		afTime,
 		abFade,
-		fFillEffectFadeInTime,
-		fFillEffectFadeOutTime,
-		fFillEffectFullTime,
-		fFillEffectFullAlpha,
-		fFillEffectPersistentAlpha,
+		Data_fFillAlphaFadeInTime,
+		Data_fFillAlphaFadeOutTime,
+		Data_fFillAlphaFullTime,
+		Data_fFillAlphaFullPercent,
+		Data_fFillAlphaPersistentPercent,
 		0.05f);
 }
 
@@ -1058,13 +1058,13 @@ extern float fEffectShaderFillEdgeMinFadeRate_uValue_str;
 
 struct ObjectState {
     uint8_t unk00[0x88];
-    float unk88;
-    float unk8c;
-    float unk90;
-    volatile float unk94;
+    float Data_fEdgeAlphaFadeInTime;
+    float Data_fEdgeAlphaFullTime;
+    float Data_fEdgeAlphaFadeOutTime;
+    volatile float Data_fEdgeAlphaPersistentPercent;
     uint8_t unk98[0xc];
-    float unka4;
-    __forceinline ObjectState(const ObjectState& rhs_) { unk88 = rhs_.unk88; unk8c = rhs_.unk8c; unk90 = rhs_.unk90; unk94 = rhs_.unk94; unka4 = rhs_.unka4; memcpy(unk00, rhs_.unk00, sizeof(unk00)); memcpy(unk98, rhs_.unk98, sizeof(unk98)); }
+    float Data_fEdgeAlphaFullPercent;
+    __forceinline ObjectState(const ObjectState& rhs_) { Data_fEdgeAlphaFadeInTime = rhs_.Data_fEdgeAlphaFadeInTime; Data_fEdgeAlphaFullTime = rhs_.Data_fEdgeAlphaFullTime; Data_fEdgeAlphaFadeOutTime = rhs_.Data_fEdgeAlphaFadeOutTime; Data_fEdgeAlphaPersistentPercent = rhs_.Data_fEdgeAlphaPersistentPercent; Data_fEdgeAlphaFullPercent = rhs_.Data_fEdgeAlphaFullPercent; memcpy(unk00, rhs_.unk00, sizeof(unk00)); memcpy(unk98, rhs_.unk98, sizeof(unk98)); }
     ObjectState() {}
 };
 
@@ -1075,8 +1075,8 @@ void TESEffectShader_AnimateValue(ObjectState* state, float f1, float f2, float 
 void TESEffectShader_AnimateEdgeEffectAlpha(ObjectState* state, float f1, float f2, float f3, uint8_t flag)
 {
     TESEffectShader_AnimateValue(state, f1, f2, f3, flag,
-                  state->unk88, state->unk90, state->unk8c, state->unka4,
-                  state->unk94, fEffectShaderFillEdgeMinFadeRate_uValue_str);
+                  state->Data_fEdgeAlphaFadeInTime, state->Data_fEdgeAlphaFadeOutTime, state->Data_fEdgeAlphaFullTime, state->Data_fEdgeAlphaFullPercent,
+                  state->Data_fEdgeAlphaPersistentPercent, fEffectShaderFillEdgeMinFadeRate_uValue_str);
 }
 
 // @f4 0x140312450  shared/tesforms/objects/TESEffectShader.cpp:667
@@ -1227,14 +1227,14 @@ unsigned int LocalFn(int flag) {
 struct CheckNodeFilter_Object
 {
     uint8_t unk00[0x08];
-    void* func;
+    void* pNodeFilterFunction;
 };
 
 extern "C" uint8_t CheckNodeFilter(CheckNodeFilter_Object* apData, void* arNodeName)
 {
     if (apData != nullptr)
     {
-        void* func = apData->func;
+        void* func = apData->pNodeFilterFunction;
         if (func != nullptr)
         {
             typedef uint8_t (*FuncPtr)(void*);
@@ -1573,13 +1573,13 @@ ENUM_FORM_ID GetTESEffectShaderFactoryFormID(const IFormFactory*)
 
 // @f4 0x140313210  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESEffectShader_88_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_TESEffectShader_88 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_TESEffectShader_88_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_TESEffectShader_88_GetFormName(ConcreteFormFactory_TESEffectShader_88* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_TESEffectShader_88_GetFormName
 
@@ -1597,13 +1597,13 @@ OBJECT_CATEGORY_TYPE GetTESEffectShaderFactoryObjectCategory(const IFormFactory*
 
 // @f4 0x140313230  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESEffectShader_88_31_6_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_TESEffectShader_88_31_6 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_TESEffectShader_88_31_6_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_TESEffectShader_88_31_6_GetObjectName(ConcreteObjectFormFactory_TESEffectShader_88_31_6* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESEffectShader_88_31_6_GetObjectName
 
@@ -1616,14 +1616,14 @@ int ConcreteObjectFormFactory_TESEffectShader_88_31_6_GetObjectType()
 // @f4 0x140313250  shared/tesforms/objects/TESEffectShader.h:163
 struct C {
     long long unk00;
-    long long unk08;
+    long long SourceFiles;
     long long unk10;
     long long unk18;
     long long unk20;
-    long long unk28;
-    long long unk30;
-    long long unk38;
-    long long unk40;
+    long long cModel;
+    long long pTexturesA;
+    long long pMaterialsA;
+    long long pAddonsA;
     long long unk48;
     long long unk50;
     long long unk58;
@@ -1636,12 +1636,12 @@ struct C {
     long long unk90;
     long long unk98;
     long long unka0;
-    unsigned int unka8;
+    unsigned int Data_eTextureBlendModeDest;
 };
 
 unsigned int TESEffectShader_GetTextureBlendModeDest(C* self)
 {
-    return self->unka8;
+    return self->Data_eTextureBlendModeDest;
 }
 
 // @f4 0x140313260  shared/tesforms/objects/TESEffectShader.h:160
@@ -1709,21 +1709,21 @@ BGSSoundDescriptorForm* TESEffectShader::QAmbientSound() { return Data_pAmbientS
 struct ValueHolderC0
 {
     uint64_t unk00; // 00
-    uint64_t unk08; // 08
-    uint64_t unk10; // 10
-    uint64_t unk18; // 18
-    uint64_t unk20; // 20
+    uint64_t pNodeFilterFunction; // 08
+    uint64_t spBaseTexture; // 10
+    uint64_t spPaletteTexture; // 18
+    uint64_t spBlockOutTexture; // 20
     uint64_t unk28; // 28
     uint64_t unk30; // 30
     uint64_t unk38; // 38
     uint64_t unk40; // 40
     uint64_t unk48; // 48
-    float unk50;    // 50
+    float fBaseFillAlpha;    // 50
 };
 
 float BSEffectShaderData_QBaseFillAlpha(ValueHolderC0* holder)
 {
-    return holder->unk50;
+    return holder->fBaseFillAlpha;
 }
 
 // @f4 0x1403132d0  bsshader/shaders/BSEffectShaderData.h:175
@@ -1731,22 +1731,22 @@ float BSEffectShaderData_QBaseFillAlpha(ValueHolderC0* holder)
 struct ValueHolder
 {
     uint64_t unk00; // 00
-    uint64_t unk08; // 08
-    uint64_t unk10; // 10
-    uint64_t unk18; // 18
-    uint64_t unk20; // 20
+    uint64_t pNodeFilterFunction; // 08
+    uint64_t spBaseTexture; // 10
+    uint64_t spPaletteTexture; // 18
+    uint64_t spBlockOutTexture; // 20
     uint64_t unk28; // 28
     uint64_t unk30; // 30
     uint64_t unk38; // 38
     uint64_t unk40; // 40
     uint64_t unk48; // 48
-    float unk50;    // 50
-    float unk54;    // 54
+    float fBaseFillAlpha;    // 50
+    float fBaseRimAlpha;    // 54
 };
 
 float BSEffectShaderData_QBaseRimAlpha(ValueHolder* holder)
 {
-    return holder->unk54;
+    return holder->fBaseRimAlpha;
 }
 
 // @f4 0x1403132e0  bsshader/shaders/BSEffectShaderData.h:340
@@ -1767,23 +1767,23 @@ void* BSEffectShaderData::QNodeFilterFunction() {
 struct ValueHolderF0
 {
     uint64_t unk00; // 00
-    uint64_t unk08; // 08
-    uint64_t unk10; // 10
-    uint64_t unk18; // 18
-    uint64_t unk20; // 20
+    uint64_t pNodeFilterFunction; // 08
+    uint64_t spBaseTexture; // 10
+    uint64_t spPaletteTexture; // 18
+    uint64_t spBlockOutTexture; // 20
     uint64_t unk28; // 28
     uint64_t unk30; // 30
     uint64_t unk38; // 38
     uint64_t unk40; // 40
     uint64_t unk48; // 48
-    float unk50;    // 50
-    float unk54;    // 54
-    float unk58;    // 58
+    float fBaseFillAlpha;    // 50
+    float fBaseRimAlpha;    // 54
+    float fUOffset;    // 58
 };
 
 float BSEffectShaderData_QUOffset(ValueHolderF0* holder)
 {
-    return holder->unk58;
+    return holder->fUOffset;
 }
 
 // @f4 0x140313300  bsshader/shaders/BSEffectShaderData.h:195
@@ -1791,23 +1791,23 @@ float BSEffectShaderData_QUOffset(ValueHolderF0* holder)
 struct ValueHolder00
 {
     uint64_t unk00; // 00
-    uint64_t unk08; // 08
-    uint64_t unk10; // 10
-    uint64_t unk18; // 18
-    uint64_t unk20; // 20
+    uint64_t pNodeFilterFunction; // 08
+    uint64_t spBaseTexture; // 10
+    uint64_t spPaletteTexture; // 18
+    uint64_t spBlockOutTexture; // 20
     uint64_t unk28; // 28
     uint64_t unk30; // 30
     uint64_t unk38; // 38
     uint64_t unk40; // 40
     uint64_t unk48; // 48
     uint64_t unk50; // 50
-    float unk58;    // 58
-    float unk5c;    // 5C
+    float fUOffset;    // 58
+    float fVOffset;    // 5C
 };
 
 float BSEffectShaderData_QVOffset(ValueHolder00* holder)
 {
-    return holder->unk5c;
+    return holder->fVOffset;
 }
 
 // @f4 0x140313310  bsshader/shaders/BSEffectShaderData.h:334
@@ -2117,7 +2117,7 @@ namespace ns_BSEffectShaderData_SetPaletteTexture {
 struct NiTexture {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 // An object holding a counted pointer at +0x18.  src: reasoned name
@@ -2134,9 +2134,9 @@ void BSEffectShaderData::BSEffectShaderData_SetPaletteTexture(NiTexture* apTex)
     NiTexture* old = spPaletteTexture;
     if (old != apTex) {
         if (apTex)
-            _InterlockedIncrement(&apTex->refCount);
+            _InterlockedIncrement(&apTex->m_uiRefCount);
         spPaletteTexture = apTex;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
+        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
             old->DeleteThis();
     }
 }
@@ -2246,10 +2246,10 @@ void BSEffectShaderData::SetVOffset(float afOffset) { fVOffset = afOffset; }
 // @f4 0x1403134d0  bsshader/shaders/BSEffectShaderData.h:220
 struct ObjectWithFloat64 {
   void *unk00;
-  void *unk08;
-  void *unk10;
-  void *unk18;
-  void *unk20;
+  void *pNodeFilterFunction;
+  void *spBaseTexture;
+  void *spPaletteTexture;
+  void *spBlockOutTexture;
   void *unk28;
   void *unk30;
   void *unk38;
@@ -2257,12 +2257,12 @@ struct ObjectWithFloat64 {
   void *unk48;
   void *unk50;
   void *unk58;
-  uint32_t unk60;
-  float value64;
+  uint32_t fUScale;
+  float fVScale;
 };
 
 void BSEffectShaderData_SetVScale(ObjectWithFloat64 *object, float afScale) {
-  object->value64 = afScale;
+  object->fVScale = afScale;
 }
 
 // @f4 0x1403134e0  bsshader/shaders/BSEffectShaderData.h:270

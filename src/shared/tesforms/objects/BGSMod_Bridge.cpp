@@ -69,7 +69,7 @@ bool IsLeftFloatNotGreater(const Record* aValue, const Record* apTest)
 // @f4 0x1402f0980  shared/tesforms/objects/BGSMod_Bridge.cpp:33
 struct LocalS
 {
-    int unk00;
+    int eOP;
     int unk04;
     int unk08;
 };

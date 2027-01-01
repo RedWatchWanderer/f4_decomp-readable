@@ -24,16 +24,16 @@
 
 // @f4 0x1401cc590  shared/misc/BSMagicShaderParticles.cpp:124
 struct BlockLinks {
-    void* previous;
-    void* next;
+    void* spProtoSystem;
+    void* spParticlesRoot;
     uint32_t flags;
     uint32_t pad;
-    void* tail;
+    void* pFilter;
 };
 BlockLinks* BSMagicShaderParticles_ctor(BlockLinks* self) {
-    memset(&self->previous, 0, 8);
-    self->next = 0;
-    self->tail = 0;
+    memset(&self->spProtoSystem, 0, 8);
+    self->spParticlesRoot = 0;
+    self->pFilter = 0;
     self->flags = 0x1000000;
     return self;
 }
@@ -68,9 +68,9 @@ class BSMagicShaderParticles
 public:
     void Load(const char* apSourceNIF, bool abForce);
 
-    ModelHandle kModel;
+    ModelHandle spProtoSystem;
     char pad8[8];
-    bool bFailed;
+    bool bHasData;
 };
 
 // src: PC_PDB_2019 0x1401cc650
@@ -78,9 +78,9 @@ void BSMagicShaderParticles::Load(const char* apSourceNIF, bool abForce)
 {
     BSModelDB::DBTraits::ArgsType kArgs;
     if (!abForce)
-        bFailed = BSModelDB_Request(apSourceNIF, kModel, kArgs, 1) != BSResource::EC_NOT_EXIST;
+        bHasData = BSModelDB_Request(apSourceNIF, spProtoSystem, kArgs, 1) != BSResource::EC_NOT_EXIST;
     else
-        bFailed = BSModelDB_Demand_BSResource(apSourceNIF, kModel, kArgs) != BSResource::EC_NOT_EXIST;
+        bHasData = BSModelDB_Demand_BSResource(apSourceNIF, spProtoSystem, kArgs) != BSResource::EC_NOT_EXIST;
 }
 }   // namespace ns_BSMagicShaderParticles_Load
 
@@ -108,15 +108,15 @@ namespace ns_BSMagicShaderParticles_QReady {
 // sit inside a whole word, the held object is reached through a whole pointer, and
 // the answer is a byte.  Nothing else about either object is known, so the fields
 // before the ones used are left as filler rather than guessed at.
-struct Flagged
+struct BSResource_Entry
 {
     char         unused[0x0c];   // nothing before the flags is used here
-    unsigned int flags;
+    unsigned int Ctrl;
 };
 
 struct BSMagicShaderParticles
 {
-    Flagged* spProtoSystem;
+    BSResource_Entry* spProtoSystem;
     char     unused[0x08];       // nothing between the two used here is modelled
     bool     bHasData;
     bool QReady();
@@ -126,10 +126,10 @@ bool BSMagicShaderParticles::QReady()
 {
     if (bHasData)
     {
-        Flagged* flagged = spProtoSystem;
+        BSResource_Entry* flagged = spProtoSystem;
         if (flagged != 0)
         {
-            switch (flagged->flags & 0x70000000)
+            switch (flagged->Ctrl & 0x70000000)
             {
                 case 0x30000000:
                 case 0x40000000:
@@ -343,9 +343,9 @@ struct BSMagicShaderParticles {
 };
 
 struct Context {
-    BSMagicShaderParticles* owner;
-    BSTPointerArray2* arr;
-    void* target;
+    BSMagicShaderParticles* __this;
+    BSTPointerArray2* emitters;
+    void* arNode;
 };
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
@@ -361,9 +361,9 @@ void BSMagicShaderParticles::Update3D(void* arNode)
     BSTArrayHeapAllocator_ctor(&emitters);
     BSTArrayBase_ctor(&emitters);
     Context ctx;
-    ctx.owner = this;
-    ctx.arr = &emitters;
-    ctx.target = arNode;
+    ctx.__this = this;
+    ctx.emitters = &emitters;
+    ctx.arNode = arNode;
     BSVisit_TraverseScenegraphAVObjects_lambda_dd558914(spParticlesRoot, &ctx);
     SetupMSTarget_NiAVObject_BSTArray(arNode, &emitters, pFilter);
     if (emitters.data != 0)
@@ -399,22 +399,22 @@ struct NodeBase
     virtual void* DeleteThis();
     int m_uiRefCount;
     uint8_t padc[0x1c];
-    NiNode* m28;
+    NiNode* m_pkParent;
 };
 
-struct FlagsObj
+struct BSXFlags
 {
     uint8_t pad0[0x18];
-    int m18;
+    int m_iValue;
 };
 
-struct RefObj
+struct BSFadeNode
 {
     virtual void vf0();
     virtual void* DeleteThis();
     int m_uiRefCount;
     uint8_t padc[0xfc];
-    __int64 m108;
+    __int64 m_uFlags;
 };
 
 struct NiNode
@@ -489,9 +489,9 @@ struct StopFlag
 };
 
 extern "C" void BSVisit_TraverseScenegraphAVObjects_lambda_4d73cf71(void*, const bool&);
-extern "C" FlagsObj* BSXFlags_Find(void*);
-extern "C" RefObj* BSFadeNode_FindParentFadeNode(void*);
-extern "C" void* BSFadeNode_AtomicUpdateGeomArray(RefObj*, int);
+extern "C" BSXFlags* BSXFlags_Find(void*);
+extern "C" BSFadeNode* BSFadeNode_FindParentFadeNode(void*);
+extern "C" void* BSFadeNode_AtomicUpdateGeomArray(BSFadeNode*, int);
 
 void BSMagicShaderParticles::Remove()
 {
@@ -500,13 +500,13 @@ void BSMagicShaderParticles::Remove()
         void* value = spParticlesRoot_m_pObject;
         StopFlag flag = {};
         BSVisit_TraverseScenegraphAVObjects_lambda_4d73cf71(value, flag.stopped);
-        NodeBase* value9 = (NodeBase *)(spParticlesRoot_m_pObject->m28);
-        if (spParticlesRoot_m_pObject->m28 != 0)
+        NodeBase* value9 = (NodeBase *)(spParticlesRoot_m_pObject->m_pkParent);
+        if (spParticlesRoot_m_pObject->m_pkParent != 0)
         {
-            NiNode* value3 = spParticlesRoot_m_pObject->m28;
-            FlagsObj* result2 = BSXFlags_Find(spParticlesRoot_m_pObject->m28);
-            result2->m18 &= -0x401;
-            RefObj* result3 = BSFadeNode_FindParentFadeNode(spParticlesRoot_m_pObject);
+            NiNode* value3 = spParticlesRoot_m_pObject->m_pkParent;
+            BSXFlags* result2 = BSXFlags_Find(spParticlesRoot_m_pObject->m_pkParent);
+            result2->m_iValue &= -0x401;
+            BSFadeNode* result3 = BSFadeNode_FindParentFadeNode(spParticlesRoot_m_pObject);
             if (result3 != 0)
             {
                 _InterlockedIncrement((long*)&result3->m_uiRefCount);
@@ -514,7 +514,7 @@ void BSMagicShaderParticles::Remove()
             value3->DetachChild(spParticlesRoot_m_pObject);
             if (result3 != 0)
             {
-                result3->m108 &= -0x40000001;
+                result3->m_uFlags &= -0x40000001;
                 BSFadeNode_AtomicUpdateGeomArray(result3, 0);
                 long count0 = _InterlockedDecrement((long*)&result3->m_uiRefCount);
                 if (count0 == 0)
@@ -567,12 +567,12 @@ void BSMagicShaderParticles::BSMagicShaderParticles_Stop()
 
 // @f4 0x1401cca70  shared/misc/BSMagicShaderParticles.cpp:319
 struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+    uint64_t spProtoSystem;
+    void* spParticlesRoot;
 };
 
 void* BSMagicShaderParticles_QParticleRoot(UnkObject* self) {
-    return self->unk08;
+    return self->spParticlesRoot;
 }
 
 // @f4 0x1401cca80  shared/misc/BSMagicShaderParticles.cpp:30
@@ -624,12 +624,12 @@ struct TriShape
 {
     uint64_t uiVertexDesc;
     uint8_t reserved008[0x138];
-    void* skinInstance;
-    void* rendererData;
+    void* spSkinInstance;
+    void* pRendererData;
     uint64_t vertexDesc;
     uint64_t reserved158;
-    uint32_t triangleCount;
-    uint16_t vertexCount;
+    uint32_t TriangleCount;
+    uint16_t VertexCount;
 
     TriShapeDataAccess* BSGraphics_Utility_GetTriShapeDataAccess(bool forRead);
     BuiltGeometry* CreatePositionData();
@@ -638,9 +638,9 @@ struct TriShape
 // Builds a geometry object from the shape's mapped vertex and index data, or returns null without renderer data.
 BuiltGeometry* TriShape::CreatePositionData()
 {
-    uint32_t uinumverts = vertexCount;
-    uint32_t indexCount = triangleCount * 3;
-    if (rendererData)
+    uint32_t uinumverts = VertexCount;
+    uint32_t indexCount = TriangleCount * 3;
+    if (pRendererData)
     {
         TriShapeDataAccess* pdata = BSGraphics_Utility_GetTriShapeDataAccess(true);
         char* vertexData = pdata->pData;
@@ -649,7 +649,7 @@ BuiltGeometry* TriShape::CreatePositionData()
         vertexDescInfo.VertexSize = (uint32_t)((vertexDesc << 2) & 0x3C);
         vertexDescInfo.PositionOffset = (uint32_t)((vertexDesc >> 2) & 0x3C);
         vertexDescInfo.NormalOffset = (uint32_t)((vertexDesc >> 14) & 0x3C);
-        bool hasSkinData = skinInstance != 0;
+        bool hasSkinData = spSkinInstance != 0;
         if (hasSkinData)
         {
             vertexDescInfo.SkinDataOffset = (uint32_t)((vertexDesc >> 26) & 0x3C);
@@ -708,7 +708,7 @@ public:
     bool AddExtraData(NiExtraData*);
     BSFixedString m_kName;
     NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* m_pExtraData;
+    NiExtraDataContainer* pExtra;
 };
 
 template <class T, class Owner>
@@ -1039,9 +1039,9 @@ public:
 };
 
 // The settings the visitor reads.
-struct Unknown_Settings {
+struct BSMagicShaderParticles {
     char unk00[0x13];
-    bool unk13;
+    bool bUseSizeAdjustments;
 };
 
 // A BSTArray of mesh emitters on the heap allocator.
@@ -1070,9 +1070,9 @@ class Unknown_Visitor {
 public:
     uint32_t BSMagicShaderParticles_lambda_dd558914_operator_call(NiAVObject* apObj);
 
-    Unknown_Settings* settings;
+    BSMagicShaderParticles* __this;
     Unknown_Array* emitters;
-    NiAVObject* emitter;
+    NiAVObject* arNode;
 };
 
 uint32_t Unknown_Visitor::BSMagicShaderParticles_lambda_dd558914_operator_call(NiAVObject* apObj)
@@ -1088,10 +1088,10 @@ uint32_t Unknown_Visitor::BSMagicShaderParticles_lambda_dd558914_operator_call(N
                     meshEmitter->m_kGeomEmitterArray.RemoveAll();
                     meshEmitter->bGeomListChanged = true;
                     meshEmitter->m_eEmissionType = NiPSysMeshEmitter_MeshEmissionType::NI_EMIT_FROM_FACE_SURFACE;
-                    meshEmitter->bUseEmitterSizeAdjustments = settings->unk13;
+                    meshEmitter->bUseEmitterSizeAdjustments = __this->bUseSizeAdjustments;
                     emitters->Add(meshEmitter);
                 } else if (modifier->IsKindOf(BSPSysInheritVelocityModifier_ms_RTTI)) {
-                    static_cast<BSPSysInheritVelocityModifier*>(modifier)->SetEmitter(emitter);
+                    static_cast<BSPSysInheritVelocityModifier*>(modifier)->SetEmitter(arNode);
                 }
             }
         }
@@ -1582,21 +1582,21 @@ struct AutoTag {
     ~AutoTag() { etMemContextS = prev; }
 };
 
-struct Handler {
+struct NiObjectNET {
     uint64_t unk00[4];
-    SubMap* subMap;
+    SubMap* pExtra;
 
     void Dispatch(void* a2, void* a3);
 };
 
 // Lazily initializes the sub-map under a TLS memory context and dispatches to it.
 // src: PC_PDB_2019 0x1401cd600
-void Handler::Dispatch(void* arKey, void* arFunc) {
+void NiObjectNET::Dispatch(void* arKey, void* arFunc) {
     AutoTag tag(0x3c);
-    if (!subMap) {
+    if (!pExtra) {
         void* mem = MemoryManager_Allocate(GetMemMgr(), sizeof(SubMap), 0, false);
         SubMap* created = mem ? NiExtraDataContainer_ctor(mem, 1) : NULL;
-        if (_InterlockedCompareExchange64((long long*)&subMap, (long long)created, 0) != 0 && created) {
+        if (_InterlockedCompareExchange64((long long*)&pExtra, (long long)created, 0) != 0 && created) {
             {
                 AutoWriteLock guard(&created->lock);
             }
@@ -1604,7 +1604,7 @@ void Handler::Dispatch(void* arKey, void* arFunc) {
             MemoryManager_Deallocate(GetMemMgr(), created, false);
         }
     }
-    NiExtraDataContainer_GetOrCreate_lambda_13df97d2(subMap, arKey, arFunc);
+    NiExtraDataContainer_GetOrCreate_lambda_13df97d2(pExtra, arKey, arFunc);
 }
 }   // namespace ns_NiObjectNET_GetOrCreateExtraData_lambda_13df97d2
 
@@ -1807,7 +1807,7 @@ public:
     BSTArrayHeapAllocator allocator;      // 0x00
     BSTArrayBase base;                    // 0x10
     char pad14[4];
-    BSSpinLock_BSReadWriteLock_ctor lock;        // 0x18
+    BSSpinLock_BSReadWriteLock_ctor Lock;        // 0x18
 };
 
 NiExtraDataContainer* NiExtraDataContainer::NiExtraDataContainer_ctor(uint32_t auiCount)
@@ -1816,7 +1816,7 @@ NiExtraDataContainer* NiExtraDataContainer::NiExtraDataContainer_ctor(uint32_t a
     BSTArrayBase_ctor(&base);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
     BSTArrayBase_InitialReserve(&base, functor, auiCount, 8);
-    lock.BSSpinLock_BSReadWriteLock_ctor::BSSpinLock_BSReadWriteLock_ctor();
+    Lock.BSSpinLock_BSReadWriteLock_ctor::BSSpinLock_BSReadWriteLock_ctor();
     return this;
 }
 }   // namespace ns_NiExtraDataContainer_ctor
@@ -1848,12 +1848,12 @@ void NiPSysMeshEmitterPtrArray::BSTArray_NiPSysMeshEmitter_BSTArrayHeapAllocator
 
 // @f4 0x1401cdb60  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_dtor {
-struct Elem { RefBase* obj; };
+struct NiPointer_NiExtraData { RefBase* m_pObject; };
 
-struct ScrapArr {
-    Elem* data;
+struct BSTArray_NiPointer_NiExtraData {
+    NiPointer_NiExtraData* pBuffer;
     uint64_t cap;
-    uint32_t size;
+    uint32_t iSize;
 
     void BSTArrayHeapAllocator_Deallocate();
     void BSTArrayHeapAllocator_dtor();
@@ -1863,23 +1863,23 @@ struct ScrapArr {
 void BSTArrayBase_dtor(uint32_t* pSize);
 
 // src: reasoned name (clear refcounted scrap array and release allocator)
-void ScrapArr::BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_dtor() {
-    Elem* p = data;
+void BSTArray_NiPointer_NiExtraData::BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_dtor() {
+    NiPointer_NiExtraData* p = pBuffer;
     if (p) {
-        if (size) {
-            size_t i = size;
+        if (iSize) {
+            size_t i = iSize;
             do {
-                if (p->obj) {
-                    p->obj->DecRefCount();
+                if (p->m_pObject) {
+                    p->m_pObject->DecRefCount();
                 }
                 ++p;
                 --i;
             } while (i);
         }
         BSTArrayHeapAllocator_Deallocate();
-        size = 0;
+        iSize = 0;
     }
-    BSTArrayBase_dtor(&size);
+    BSTArrayBase_dtor(&iSize);
     BSTArrayHeapAllocator_dtor();
 }
 }   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_dtor
@@ -1920,14 +1920,14 @@ class NiRefObject {
 public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 };
 #endif
 
 NiRefObject** NiPointer_NiExtraData_scalar_deleting_dtor(NiRefObject** object, unsigned int flags)
 {
     NiRefObject* referenced = *object;
-    if (referenced && _InterlockedDecrement(&referenced->refCount) == 0) {
+    if (referenced && _InterlockedDecrement(&referenced->m_uiRefCount) == 0) {
         referenced->DeleteThis();
     }
     if (flags & 1) {
@@ -2021,32 +2021,32 @@ void NiPSysMeshEmitterPtrArray::Clear(bool abFreeMemory)
 
 // @f4 0x1401cded0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Clear {
-struct Elem8 {
-    RefBase* obj;
+struct NiPointer_NiExtraData {
+    RefBase* m_pObject;
 };
 struct Elem16 {
     RefBase* obj;
     uint64_t unk08;
 };
 
-struct ScrapArr {
-    Elem8* data;
+struct BSTArray_NiPointer_NiExtraData {
+    NiPointer_NiExtraData* pBuffer;
     uint64_t cap;
-    uint32_t size;
+    uint32_t iSize;
 
     void BSTArrayHeapAllocator_Deallocate();
     void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Clear(bool freeMem);
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
-    Elem8* p = data;
+void BSTArray_NiPointer_NiExtraData::BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
+    NiPointer_NiExtraData* p = pBuffer;
     if (p) {
-        if (size) {
-            size_t i = size;
+        if (iSize) {
+            size_t i = iSize;
             do {
-                if (p->obj) {
-                    p->obj->DecRefCount();
+                if (p->m_pObject) {
+                    p->m_pObject->DecRefCount();
                 }
                 ++p;
                 --i;
@@ -2055,7 +2055,7 @@ void ScrapArr::BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Clear(bool a
         if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
-        size = 0;
+        iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Clear
@@ -2094,10 +2094,10 @@ void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_InitialReserve(void* s
 struct UnkRefObject {
     virtual void Unk00();
     virtual void DeleteThis();
-    long refCount;      // 0x08
+    long m_uiRefCount;      // 0x08
 
     bool DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
+        long count = _InterlockedDecrement(&m_uiRefCount);
         return count == 0;
     }
 };
@@ -2105,24 +2105,24 @@ struct UnkRefObject {
 // Pointer array with a 16-bit element count.
 struct UnkPointerArray {
     uint64_t unk00;         // 0x00
-    UnkRefObject** data;    // 0x08
-    uint16_t capacity;      // 0x10
-    uint16_t size;          // 0x12
-    uint16_t growBy;        // 0x14
+    UnkRefObject** m_pBase;    // 0x08
+    uint16_t m_usMaxSize;      // 0x10
+    uint16_t m_usSize;          // 0x12
+    uint16_t m_usESize;        // 0x14
 };
 
 // NiTArray_RemoveAll_BSTriShape: releases every element, then marks the array empty.
 void NiTArray_RemoveAll_BSTriShape(UnkPointerArray* self) {
-    for (uint16_t i = 0; i < self->size; ++i) {
-        UnkRefObject* item = self->data[i];
+    for (uint16_t i = 0; i < self->m_usSize; ++i) {
+        UnkRefObject* item = self->m_pBase[i];
         if (item) {
-            self->data[i] = 0;
+            self->m_pBase[i] = 0;
             if (item->DecRefCount())
                 item->DeleteThis();
         }
     }
-    self->size = 0;
-    self->growBy = 0;
+    self->m_usSize = 0;
+    self->m_usESize = 0;
 }
 
 // @f4 0x1401ce1b0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.inl:26
@@ -2165,7 +2165,7 @@ public:
 
 private:
     uint8_t m_unk000[0xa0];
-    bool m_bDirty;                              // +0xa0
+    bool bGeomListChanged;                              // +0xa0
     uint8_t m_unk0a1[0xb8 - 0xa1];
     GeometryEmitterArray m_kGeometryEmitters;   // +0xb8
 };
@@ -2184,7 +2184,7 @@ void NiPSysMeshEmitter::RemoveAllGeometryEmitters()
 
     m_kGeometryEmitters.SetSize(0);
     m_kGeometryEmitters.SetGrowBy(0);
-    m_bDirty = true;
+    bGeomListChanged = true;
 }
 }   // namespace ns_NiPSysMeshEmitter_RemoveAllGeometryEmitters
 

@@ -201,7 +201,7 @@ public:
     void CreateAndSetFiltersToHUD(HUDColorTypes type, float alpha);
 
     uint8_t pad58[0x38];
-    PointerArray<BSGFxShaderFXTarget*> shaderFXObjects;  // +90
+    PointerArray<BSGFxShaderFXTarget*> ShaderFXObjectsA;  // +90
     uint8_t padA8[0x8];
 };
 
@@ -286,7 +286,7 @@ HUDCriticalMeter::HUDCriticalMeter(const Scaleform::GFx::Value& arFlashObject, c
     displayState = 1;
     currentValue = pPlayer_2->starCount;
     maxValue = iHUDElementDisplayTimeShort_uValue_str;
-    shaderFXObjects.Add(&CritMeterStars_mc);
+    ShaderFXObjectsA.Add(&CritMeterStars_mc);
 }
 }   // namespace ns_HUDCriticalMeter_ctor
 

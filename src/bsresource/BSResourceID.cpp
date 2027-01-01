@@ -30,8 +30,8 @@ char* BSResource_RemapTable_ctor(char* table) {
 // A pair of 32-bit values at +0x0 and +0x4.
 struct IntPair
 {
-	int m_first;   // 00
-	int m_second;  // 04
+	int uiFile;   // 00
+	int uiExt;  // 04
 
 	IntPair* BSResource_FileID_ctor_uint(int auiFile, int auiExt);
 };
@@ -39,8 +39,8 @@ struct IntPair
 // Sets both values and returns the pair.
 IntPair* IntPair::BSResource_FileID_ctor_uint(int auiFile, int auiExt)
 {
-	m_first = auiFile;
-	m_second = auiExt;
+	uiFile = auiFile;
+	uiExt = auiExt;
 	return this;
 }
 

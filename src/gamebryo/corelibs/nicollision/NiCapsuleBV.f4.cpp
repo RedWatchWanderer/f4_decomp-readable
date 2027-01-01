@@ -110,10 +110,10 @@ public:
 
 private:
     float Pseudodistance(const NiPoint3& velocity0, const NiPoint3& velocity1, float time) const override;
-    const NiCapsuleBV& capsule;
-    const NiSphereBV& sphere;
-    float inverseRadiusSquared;
-    float segmentParameter;
+    const NiCapsuleBV& m_kCapsule;
+    const NiSphereBV& m_kSphere;
+    float m_fInvRadiusSumSqr;
+    float m_fParameter;
 };
 
 static_assert(sizeof(NiIntersector) == 0x40, "NiIntersector layout");

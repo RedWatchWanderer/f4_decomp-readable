@@ -113,9 +113,9 @@ struct QuestInstanceDataCollectFunc
             bool bStoresText = (apAlias->uiFlags >> 8) & 1;    // src: reasoned (flag 0x100: the alias fills quest text)
             if (bStoresText) {
                 AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(0x6c), false, 0, 0);
-                if (!pInstanceData)
-                    pInstanceData = new BGSQuestInstanceText(uiInstanceID);
-                pInstanceData->AddAlias(apAlias, pQuest);
+                if (!pData)
+                    pData = new BGSQuestInstanceText(uiInstanceID);
+                pData->AddAlias(apAlias, pQuest);
             }
         }
         return BSContainer::kContinue;
@@ -126,16 +126,16 @@ struct QuestInstanceDataCollectFunc
     {
         if (apGlobal) {
             AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(0x6c), false, 0, 0);
-            if (!pInstanceData)
-                pInstanceData = new BGSQuestInstanceText(uiInstanceID);
-            pInstanceData->AddGlobal(apGlobal);
+            if (!pData)
+                pData = new BGSQuestInstanceText(uiInstanceID);
+            pData->AddGlobal(apGlobal);
         }
         return BSContainer::kContinue;
     }
 
     const TESQuest* pQuest;                    // src: reasoned
     unsigned int uiInstanceID;                 // src: reasoned
-    BGSQuestInstanceText* pInstanceData;       // src: reasoned
+    BGSQuestInstanceText* pData;       // src: reasoned
 };
 
 // src: PC_PDB_2019 0x140574be0
@@ -145,9 +145,9 @@ BGSQuestInstanceText* BGSQuestInstanceText::CreateInstanceData(const TESQuest* a
     apQuest->pAliasesA.ForEach(kCollect);
     if (apQuest->pTextGlobalA)
         apQuest->pTextGlobalA->ForEach(kCollect);
-    if (!kCollect.pInstanceData && apQuest->HasJournalEntry())
-        kCollect.pInstanceData = new BGSQuestInstanceText(auiInstanceID);
-    return kCollect.pInstanceData;
+    if (!kCollect.pData && apQuest->HasJournalEntry())
+        kCollect.pData = new BGSQuestInstanceText(auiInstanceID);
+    return kCollect.pData;
 }
 }   // namespace ns_BGSQuestInstanceText_CreateInstanceData
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -545,7 +545,7 @@ public:
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
 
     char cData00[0x1a];
-    unsigned char ucFormType;   // 0x1a
+    unsigned char cFormType;   // 0x1a
 };
 
 class TESNPC;
@@ -574,7 +574,7 @@ public:
     const char* GetChildAssociationLabel() const;
 
     char cData00[0x20];
-    TESNPC* pParent;   // 0x20
+    TESNPC* pNPC1;   // 0x20
 };
 
 extern BSFixedString PlayerLabel;   // "Player"
@@ -630,7 +630,7 @@ struct BGSQuestInstanceText
     };
 
     char cData00[8];
-    BSTArray<AliasForm, BSTArrayHeapAllocator> AliasFormsA;   // 0x08
+    BSTArray<AliasForm, BSTArrayHeapAllocator> StringDataA;   // 0x08
 };
 
 // Finds the entry of an alias.
@@ -668,8 +668,8 @@ struct InstanceDataParserFunc
             if (pAlias)
             {
                 FindAliasFormVisitor kFinder = { pAlias->uiAliasID, 0 };
-                pTextData->AliasFormsA.ForEach(kFinder);
-                if (kFinder.pForm && kFinder.pForm->ucFormType == 0x2d)
+                pTextData->StringDataA.ForEach(kFinder);
+                if (kFinder.pForm && kFinder.pForm->cFormType == 0x2d)
                 {
                     arpNPC = reinterpret_cast<TESNPC*>(kFinder.pForm);
                 }
@@ -696,7 +696,7 @@ const char* InstanceDataParserFunc::GetRelationshipText(const char* apSubTag, co
     const BGSRelationship* prel = BGSRelationship::GetRelationship(pFirst, pSecond);
     if (prel)
     {
-        pLabel = prel->pParent == pFirst ? prel->GetParentAssociationLabel() : prel->GetChildAssociationLabel();
+        pLabel = prel->pNPC1 == pFirst ? prel->GetParentAssociationLabel() : prel->GetChildAssociationLabel();
     }
     return pLabel;
 }

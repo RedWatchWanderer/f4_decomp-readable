@@ -13,18 +13,18 @@
 struct Obj
 {
     char pad00[0x94];
-    int16_t a;     // 0x94
-    int16_t b;     // 0x96
+    int16_t m_motor_m_initializedOffset;     // 0x94
+    int16_t m_motor_m_previousTargetPositionOffset;     // 0x96
 };
 
 Obj* hkpLinearClearanceConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(Obj* self, int flag)
 {
-    self->a = -1;
-    self->b = -1;
+    self->m_motor_m_initializedOffset = -1;
+    self->m_motor_m_previousTargetPositionOffset = -1;
     if (flag)
     {
-        self->a = 0x70;
-        self->b = 0x74;
+        self->m_motor_m_initializedOffset = 0x70;
+        self->m_motor_m_previousTargetPositionOffset = 0x74;
     }
     return self;
 }
@@ -325,7 +325,7 @@ public:
 
 	struct Atoms
 	{
-		unsigned short m_transformsAtomType;
+		unsigned short m_transforms_m_type;
 		unsigned short m_transformsAtomPad;
 		unsigned int m_transformsAtomFlags[3];
 
@@ -334,7 +334,7 @@ public:
 
 		unsigned char m_atomsTail[0x4b];
 
-		unsigned char m_linLimitPad;
+		unsigned char m_ang_m_numConstrainedAxes;
 	};
 
 	void setInBodySpace(Type type, hkVector4f const& pivotA, hkVector4f const& pivotB,
@@ -378,7 +378,7 @@ void hkpLinearClearanceConstraintData::setInBodySpace(Type type, hkVector4f cons
 	transformB.getColumn(2).setCross(transformB.getColumn(0), transformB.getColumn(1));
 
 	const hkInt8 ConstraintAxes[3] = { 3, 2, 0 };
-	m_atoms.m_linLimitPad = ConstraintAxes[type];
+	m_atoms.m_ang_m_numConstrainedAxes = ConstraintAxes[type];
 }
 }   // namespace ns_hkpLinearClearanceConstraintData_setInBodySpace
 #pragma pop_macro("hkSse_floatHalf")
@@ -439,17 +439,17 @@ public:
 struct Holder
 {
     char pad[0xc0];
-    Shared* ptr;
+    Shared* m_atoms_m_motor_m_motor;
 };
 
 void hkpLinearClearanceConstraintData_setMotor(Holder* self, Shared* incoming)
 {
     if (incoming)
         incoming->AddRef();
-    Shared* old = self->ptr;
+    Shared* old = self->m_atoms_m_motor_m_motor;
     if (old)
         old->Release();
-    self->ptr = incoming;
+    self->m_atoms_m_motor_m_motor = incoming;
 }
 
 // @f4 0x141f73820  Havok/physics/constraint/data/clearance/hkpLinearClearanceConstraintData.cpp:159
@@ -477,9 +477,9 @@ class hkpLinearClearanceConstraintData : public hkpConstraintData
 public:
     virtual hkBool isValid() const;
     char pad08[0x28];
-    hkRotationf m_rotationA;   // +0x30
+    hkRotationf m_atoms_m_transforms_m_transformA_m_rotation;   // +0x30
     char pad60[0x10];
-    hkRotationf m_rotationB;   // +0x70
+    hkRotationf m_atoms_m_transforms_m_transformB_m_rotation;   // +0x70
     char padA0[0x5b];
     unsigned char m_type;      // +0xfb
     char padFC[0x0c];
@@ -490,7 +490,7 @@ public:
 
 hkBool hkpLinearClearanceConstraintData::isValid() const
 {
-    return m_rotationA.isOrthonormal() && m_rotationB.isOrthonormal() &&
+    return m_atoms_m_transforms_m_transformA_m_rotation.isOrthonormal() && m_atoms_m_transforms_m_transformB_m_rotation.isOrthonormal() &&
            m_linLimit0.m_max >= m_linLimit0.m_min &&
            m_linLimit1.m_max >= m_linLimit1.m_min &&
            m_linLimit2.m_max >= m_linLimit2.m_min &&
@@ -511,15 +511,15 @@ struct Object;
 
 struct Object
 {
-    int m0; // +0x0
-    int m4; // +0x4
+    int m_sizeOfExternalRuntime; // +0x0
+    int m_numSolverResults; // +0x4
 };
 
 
 void hkpLinearClearanceConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, Object* apArg3)
 {
-    apArg3->m4 = 0xe;
-    apArg3->m0 = 0x78;
+    apArg3->m_numSolverResults = 0xe;
+    apArg3->m_sizeOfExternalRuntime = 0x78;
 }
 
 // @f4 0x141f73900  Havok/physics/constraint/data/clearance/hkpLinearClearanceConstraintData.h:70
@@ -528,52 +528,52 @@ void hkpLinearClearanceConstraintData_getRuntimeInfo(void* apArg1, void* apArg2,
 // it is written and read back without further synchronisation.
 // src: reasoned name
 struct InitTarget {
-    volatile uint16_t kind;                 // 0x000
+    volatile uint16_t m_transforms_m_type;                 // 0x000
     unsigned char unknown002[0x8e];
-    volatile uint16_t rangeValue;           // 0x090
-    volatile uint8_t rangeEnabled;          // 0x092
+    volatile uint16_t m_motor_m_type;           // 0x090
+    volatile uint8_t m_motor_m_isEnabled;          // 0x092
     unsigned char unknown093[1];
-    volatile int16_t rangeLow;             // 0x094
-    volatile int16_t rangeHigh;            // 0x096
+    volatile int16_t m_motor_m_initializedOffset;             // 0x094
+    volatile int16_t m_motor_m_previousTargetPositionOffset;            // 0x096
     unsigned char unknown098[0x10];
-    volatile uint16_t slotA8Value;          // 0x0a8
-    volatile uint8_t slotA8Enabled;         // 0x0aa
+    volatile uint16_t m_friction0_m_type;          // 0x0a8
+    volatile uint8_t m_friction0_m_isEnabled;         // 0x0aa
     unsigned char unknown0ab[0x0d];
-    volatile uint16_t slotB8Value;          // 0x0b8
-    volatile uint8_t slotB8Enabled;         // 0x0ba
+    volatile uint16_t m_friction1_m_type;          // 0x0b8
+    volatile uint8_t m_friction1_m_isEnabled;         // 0x0ba
     unsigned char unknown0bb[0x0d];
-    volatile uint16_t slotC8Value;          // 0x0c8
-    volatile uint8_t slotC8Enabled;         // 0x0ca
+    volatile uint16_t m_friction2_m_type;          // 0x0c8
+    volatile uint8_t m_friction2_m_isEnabled;         // 0x0ca
     unsigned char unknown0cb[0x0d];
-    volatile uint16_t slotD8Value;          // 0x0d8
+    volatile uint16_t m_ang_m_type;          // 0x0d8
     unsigned char unknown0da[0x0e];
-    volatile uint16_t slotE8Value;          // 0x0e8
+    volatile uint16_t m_linLimit0_m_type;          // 0x0e8
     unsigned char unknown0ea[0x0e];
-    volatile uint16_t slotF8Value;          // 0x0f8
+    volatile uint16_t m_linLimit1_m_type;          // 0x0f8
     unsigned char unknown0fa[0x0e];
-    volatile uint16_t slot108Value;         // 0x108
+    volatile uint16_t m_linLimit2_m_type;         // 0x108
 };
 
 // Initialises the object's parameter table and returns it.  src: reasoned name
 InitTarget* hkpLinearClearanceConstraintData_Atoms_ctor(InitTarget* self)
 {
-    self->kind = 2;
-    self->rangeValue = 0xb;
-    self->rangeEnabled = 1;
-    self->rangeLow = -1;
-    self->rangeHigh = -1;
+    self->m_transforms_m_type = 2;
+    self->m_motor_m_type = 0xb;
+    self->m_motor_m_isEnabled = 1;
+    self->m_motor_m_initializedOffset = -1;
+    self->m_motor_m_previousTargetPositionOffset = -1;
 
-    self->slotA8Value = 0xa;
-    self->slotA8Enabled = 1;
-    self->slotB8Value = 0xa;
-    self->slotB8Enabled = 1;
-    self->slotC8Value = 0xa;
-    self->slotC8Enabled = 1;
+    self->m_friction0_m_type = 0xa;
+    self->m_friction0_m_isEnabled = 1;
+    self->m_friction1_m_type = 0xa;
+    self->m_friction1_m_isEnabled = 1;
+    self->m_friction2_m_type = 0xa;
+    self->m_friction2_m_isEnabled = 1;
 
-    self->slotD8Value = 0xd;
-    self->slotE8Value = 9;
-    self->slotF8Value = 9;
-    self->slot108Value = 9;
+    self->m_ang_m_type = 0xd;
+    self->m_linLimit0_m_type = 9;
+    self->m_linLimit1_m_type = 9;
+    self->m_linLimit2_m_type = 9;
     return self;
 }
 

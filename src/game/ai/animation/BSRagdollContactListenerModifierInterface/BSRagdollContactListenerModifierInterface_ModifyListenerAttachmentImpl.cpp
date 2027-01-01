@@ -23,11 +23,11 @@ struct hkbBoneIndexArray {
 class BSRagdollContactListenerModifier : public hkReferencedObject {
   public:
     char modifierState[0x68 - sizeof(hkReferencedObject)];
-    hkbBoneIndexArray *bones;
+    hkbBoneIndexArray *m_bones;
 };
 struct hknpBodyId {
-    unsigned value;
-    explicit hknpBodyId(unsigned id = 0x7fffffff) : value(id) {}
+    unsigned m_value;
+    explicit hknpBodyId(unsigned id = 0x7fffffff) : m_value(id) {}
 };
 struct hkaSkeleton {
     char state[0x30];
@@ -35,15 +35,15 @@ struct hkaSkeleton {
 };
 class hknpRagdoll : public hkReferencedObject {
   public:
-    char ragdollState[0x18 - sizeof(hkReferencedObject)];
+    char m_data[0x18 - sizeof(hkReferencedObject)];
     hknpBSWorld *m_world;
-    hkArray<hknpBodyId> bodies;
-    char skeletonData[0x10];
+    hkArray<hknpBodyId> m_bodyIds;
+    char m_constraintIds[0x10];
     hkaSkeleton *m_skeleton;
     int *m_boneToBodyMap_m_data;
     hknpBodyId GetBody(short bone) const {
         int index = m_boneToBodyMap_m_data[bone];
-        return index != -1 ? bodies[index] : hknpBodyId();
+        return index != -1 ? m_bodyIds[index] : hknpBodyId();
     }
 };
 class hkbnpRagdollInterface {
@@ -54,17 +54,17 @@ class hkbnpRagdollInterface {
 class hknpRagdollData {
   public:
     char ragdollState[0x60];
-    hkArray<hkReferencedObject *> properties;
+    hkArray<hkReferencedObject *> m_referencedObjects;
 };
 struct BitField {
-    hkArray<unsigned> words;
-    int numBits;
+    hkArray<unsigned> m_storage_m_words;
+    int m_storage_m_numBits;
     // The bit field is the receiver and the call returns a result object.
     hkResult hkBitFieldBase_trySetSize(int, int, int);
-    void Set(int index) { words.begin()[hkLong(index) >> 5] |= 1u << (index & 31); }
+    void Set(int index) { m_storage_m_words.begin()[hkLong(index) >> 5] |= 1u << (index & 31); }
 };
 struct ContactListenerData {
-    char listenerState[0x30];
+    char SystemSet[0x30];
     hkRefPtr<hknpRagdoll> ragdoll;
     hkRefPtr<BSRagdollContactListenerModifier> modifier;
     BitField contactBones;
@@ -134,8 +134,8 @@ struct AttachVisitor {
         : listener(owner), data(contact) {}
 };
 struct DetachVisitor {
-    BSRagdollContactListenerModifier *listener;
-    const hkbContext *context;
+    BSRagdollContactListenerModifier *arListener;
+    const hkbContext *arContext;
 };
 // The attachment call passes the address of the two captured pointers.
 extern void BSVisit_TraverseScenegraphNPCollision_lambda_500810f2(NiAVObject *, const AttachVisitor &);
@@ -155,13 +155,13 @@ void BSRagdollContactListenerModifierInterface::ModifyListenerAttachmentImpl(
             unsigned index = BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_Add(&ContactListenerDataA_2);
             ContactListenerDataA_2[index].ragdoll = interface->ragdoll;
             ContactListenerDataA_2[index].modifier = &arListener;
-            const hkArray<short> &bones = arListener.bones->m_boneIndices;
+            const hkArray<short> &bones = arListener.m_bones->m_boneIndices;
             int numBones = interface->ragdoll->m_skeleton->m_bones_m_size;
             BitField *contacts = &ContactListenerDataA_2[index].contactBones;
             contacts->hkBitFieldBase_trySetSize(0, numBones, 0);
             hknpBSWorld *world = interface->ragdoll->m_world;
             BoneMap *map = 0;
-            const hkArray<hkReferencedObject *> &properties = hkbnpRagdollInterface_getRagdollData(interface)->properties;
+            const hkArray<hkReferencedObject *> &properties = hkbnpRagdollInterface_getRagdollData(interface)->m_referencedObjects;
             for (int n = 0; n < properties.getSize() && !map; ++n) {
                 if (properties[n] && properties[n]->getClassType() == &hkbnpRagdollSkeletonRemapDataClass_sInstance)
                     map = static_cast<BoneMap *>(properties[n]);

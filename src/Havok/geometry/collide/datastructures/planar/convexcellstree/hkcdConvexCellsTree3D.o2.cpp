@@ -71,11 +71,11 @@ public:
         m_planes->getPlane(planeId, planeOut);
     }
 
-    __forceinline const hkcdPlanarGeometryPolygonCollection& getPolygons() const { return *m_polygons; }
+    __forceinline const hkcdPlanarGeometryPolygonCollection& getPolygons() const { return *m_polys; }
 
 private:
     hkRefPtr<hkcdPlanarGeometryPlanesCollection> m_planes;
-    hkRefPtr<hkcdPlanarGeometryPolygonCollection> m_polygons;
+    hkRefPtr<hkcdPlanarGeometryPolygonCollection> m_polys;
 };
 
 class hkcdConvexCellsTree3D : public hkcdPlanarEntity
@@ -86,8 +86,8 @@ public:
 private:
     hkRefPtr<hkcdConvexCellsCollection> m_cells;
     hkRefPtr<hkcdPlanarGeometry> m_mesh;
-    hkcdPlanarGeometryPolygonCollection::PolygonId m_boundaryPolygons[6];
-    bool m_buildConnectivity;
+    hkcdPlanarGeometryPolygonCollection::PolygonId m_boundingPolys[6];
+    bool m_buildCellConnectivity;
 };
 
 // src: PC_PDB_2019 0x141fdc600
@@ -103,7 +103,7 @@ void hkcdConvexCellsTree3D::createSplittingPolygon(PlaneId splitPlaneId, PlaneId
     absN.setFlipSign(normal, negative);
     const int axis = absN.getIndexOfMaxComponent<3>();
     const int face = (2 * axis) | ((negative.getMask() >> axis) & 1);
-    const hkcdPlanarGeometryPolygonCollection::PolygonId polygonId = m_boundaryPolygons[face];
+    const hkcdPlanarGeometryPolygonCollection::PolygonId polygonId = m_boundingPolys[face];
 
     const hkcdPlanarGeometryPolygonCollection& polygons = m_mesh->getPolygons();
     const hkUint32* polygon = polygons.getPolygonWords(polygonId);

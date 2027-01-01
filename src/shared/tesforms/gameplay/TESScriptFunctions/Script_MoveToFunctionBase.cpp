@@ -70,7 +70,7 @@ public:
 class NiAVObject {
 public:
   char objectData[0x30];
-  NiTransform local;
+  NiTransform m_kLocal;
 };
 extern void NiAVObject_Update(NiAVObject *, NiUpdateData &);
 class bhkNPCollisionObject {
@@ -233,9 +233,9 @@ void Script::MoveToFunctionBase(TESObjectREFR *apMoveRef, TESObjectREFR *apTarge
     TESObjectREFR_SetAngleOnReference(apMoveRef, rotation);
     if (pCell && tes_2->IsCellLoaded(pCell, false)) {
       if (NiAVObject *p3D = Dispatch(apMoveRef)->Get3D(apMoveRef)) {
-        p3D->local.m_Translate = apMoveRef->data.Location;
+        p3D->m_kLocal.m_Translate = apMoveRef->data.Location;
         NiMatrix3 rot;
-        CopyRotation(p3D->local.m_Rotate, TESObjectREFR_GetOrientation(apMoveRef, rot));
+        CopyRotation(p3D->m_kLocal.m_Rotate, TESObjectREFR_GetOrientation(apMoveRef, rot));
         bhkNPCollisionObject::ResetSim(p3D, true);
         NiUpdateData UpdateData;
         NiAVObject_Update(p3D, UpdateData);

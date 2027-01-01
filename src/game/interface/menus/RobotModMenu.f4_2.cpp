@@ -298,11 +298,11 @@ public:
     BSExtraData* GetByType(unsigned char aeType)
     {
         BSAutoReadLock lock(&ExtraRWLock);
-        return BaseList.GetExtraData(aeType);
+        return ExtraData.GetExtraData(aeType);
     }
 
     void* pVTable;
-    BaseExtraList BaseList;
+    BaseExtraList ExtraData;
     BSReadWriteLock ExtraRWLock;
 };
 
@@ -312,7 +312,7 @@ public:
     virtual ~TESForm();
 
     unsigned char pad08[0x12];
-    unsigned char formType;
+    unsigned char cFormType;
 };
 
 class TESBoundObject;
@@ -323,11 +323,11 @@ public:
     const char* GetDisplayFullName();
 
     unsigned char pad30[0xd0];
-    ExtraDataList* pExtraList;
+    ExtraDataList* spExtraList;
 };
 
 
-class BSUntypedPointerHandle
+class BSPointerHandle_TESObjectREFR
 {
 public:
     unsigned int iHandle;
@@ -339,7 +339,7 @@ public:
     ObjectRefHandle(const ObjectRefHandle& arRHS) : raw(arRHS.raw) {}
     const unsigned int* GetBits() const { return &raw.iHandle; }
 
-    BSUntypedPointerHandle raw;
+    BSPointerHandle_TESObjectREFR raw;
 };
 
 __declspec(noalias) bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const unsigned int* apHandle, NiPointer<TESObjectREFR>& arSmartPointer);
@@ -458,8 +458,8 @@ public:
     void Deallocate();
 
     ScrapHeap* pScrapHeap;
-    void* data;
-    unsigned int capacity;
+    void* pBuffer;
+    unsigned int uiAllocSize;
 };
 
 template <class T>
@@ -469,20 +469,20 @@ public:
     ScrapArray()
     {
         pScrapHeap = 0;
-        data = 0;
-        capacity = 0;
+        pBuffer = 0;
+        uiAllocSize = 0;
         BSTArrayBase_ctor(this);
     }
     ~ScrapArray()
     {
-        if (data) {
+        if (pBuffer) {
             Deallocate();
             size = 0;
         }
         BSTArrayBase_dtor(this);
     }
-    ArrayIterator<T> begin() { T* first = (T*)data; if (!size) first = 0; return ArrayIterator<T>(first); }
-    ArrayIterator<T> end() { return ArrayIterator<T>(!size ? 0 : (T*)data + size); }
+    ArrayIterator<T> begin() { T* first = (T*)pBuffer; if (!size) first = 0; return ArrayIterator<T>(first); }
+    ArrayIterator<T> end() { return ArrayIterator<T>(!size ? 0 : (T*)pBuffer + size); }
 };
 
 template <class T>
@@ -559,7 +559,7 @@ struct ModsVisitor
 
 struct ModsVisitorRef
 {
-    ModsVisitor* pVisitor;
+    ModsVisitor* arFunctor;
 };
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_3a1663c6(BSExtraData* apInstanceData, ModsVisitorRef* apVisitor);
@@ -574,9 +574,9 @@ public:
     }
 
     unsigned char pad08[0x18];
-    Scaleform::GFx::Value menuObj;
+    Scaleform::GFx::Value MenuObj;
     unsigned char pad40[0xa8];
-    TESObjectREFR* pContainer;
+    TESObjectREFR* spWorkbenchContainerRef;
     unsigned char padf0[0x160];
     unsigned char Filter[0x10];
     unsigned char pad260[0x60a];
@@ -591,7 +591,7 @@ void RobotModMenu::BaseBotBuildConfirmed()
     NiPointer<TESObjectREFR> sprobot;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(pHandle, sprobot);
     TESObjectREFR* obj = sprobot;
-    BSExtraData* pInstanceData = obj->pExtraList->GetByType(0x35);
+    BSExtraData* pInstanceData = obj->spExtraList->GetByType(0x35);
 
     HeapArray<WorkbenchMenuBase::ModChoiceData> Mods;
     bool tmp = false;
@@ -605,7 +605,7 @@ void RobotModMenu::BaseBotBuildConfirmed()
     if (pbaseBotRecipe) {
         GenerateBestRecipe(pbaseBotRecipe->pRecipe, Filter, &totalConsumedItems);
         nsWorkbenchUtils::GiveSpareChangeToPlayer(pbaseBotRecipe->pRecipe, totalConsumedItems,
-                                                  pContainer ? pContainer : pPlayer_2, false);
+                                                  spWorkbenchContainerRef ? spWorkbenchContainerRef : pPlayer_2, false);
     }
     for (FormValuePair item : totalConsumedItems)
         RemoveItemFromWorkshopContainers((TESBoundObject*)item.GetForm(), item.GetValue());
@@ -614,14 +614,14 @@ void RobotModMenu::BaseBotBuildConfirmed()
             QueueCraftingComponent(component.pForm);
     }
 
-    Actor* pActor = obj->formType == 0x41 ? (Actor*)obj : 0;
+    Actor* pActor = obj->cFormType == 0x41 ? (Actor*)obj : 0;
     char name[260] = { 0, 0 };
     unsigned int suffix = BSRandom::UnsignedInt(0, 999);
     FormatTextBuffer(name, 260, "%s-%u", (pActor)->GetDisplayFullName(), suffix);
     SetName(name);
     bBaseBotBuilt = true;
-    menuObj.SetMember("alternateTextEnabled", Scaleform::GFx::Value(false));
-    menuObj.Invoke("UpdateButtons");
+    MenuObj.SetMember("alternateTextEnabled", Scaleform::GFx::Value(false));
+    MenuObj.Invoke("UpdateButtons");
     NiPointer<TESObjectREFR> spRobot(obj);
     spRobot.m_pObject = sprobot.m_pObject;
     TESObjectREFR_Events::SendOnPlayerCreateRobot(spRobot);

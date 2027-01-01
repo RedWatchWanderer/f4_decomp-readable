@@ -434,7 +434,7 @@ public:
     BSActorPathingMessage();
     ~BSActorPathingMessage();
 
-    int eResult;
+    int msgType;
     BSPathingRequestPtr spRequest;
     BSPathingSolutionPtr spSolution;
 };
@@ -916,15 +916,15 @@ class BGSProcessParams
 {
 public:
     float QSeconds() const { return fSeconds; }
-    Actor& QActor() const { return rActor; }
+    Actor& QActor() const { return rProcessingActor; }
 
-    Actor& rActor;
+    Actor& rProcessingActor;
     TESQuest* pQuest;
-    void* pPackageData;
-    void* pPackage;
-    void* pVisitor;
+    void* PackageData;
+    void* rActorPackage;
+    void* rVisitor;
     float fSeconds;                                  // 0x28
-    int iProcessLevel;
+    int eProcessLevel;
     bool bPackageDone;                               // 0x30
 };
 
@@ -1097,11 +1097,11 @@ namespace
 // Lets the follower join the fight against the combat groups that attack its leader
 struct EnterIntoCombatToProtectLeaderFunctor
 {
-    EnterIntoCombatToProtectLeaderFunctor(Actor* apActor, AIProcess* apProcess) : pActor(apActor), pProcess(apProcess), bEnteredCombat(false) {}
+    EnterIntoCombatToProtectLeaderFunctor(Actor* apActor, AIProcess* apProcess) : pActor(apActor), pProc(apProcess), bEntered(false) {}
 
     Actor* pActor;
-    AIProcess* pProcess;
-    bool bEnteredCombat;
+    AIProcess* pProc;
+    bool bEntered;
 };
 }
 
@@ -1334,7 +1334,7 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
         {
             EnterIntoCombatToProtectLeaderFunctor functor(pActor, pProcess);
             CombatManager_ForEachCombatGroupTargetingActor_EnterIntoCombatToProtectLeaderFunctor(BSTSingletonSDMBase_pinstanceS_CombatManager, functor, pLeader);
-            if (functor.bEnteredCombat)
+            if (functor.bEntered)
                 return;
         }
     }

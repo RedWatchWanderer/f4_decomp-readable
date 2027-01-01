@@ -98,7 +98,7 @@ public:
     }
 
     void* hknpVehicleDefaultBrake_scalar_deleting_dtor(unsigned int auiFlags);
-    hkArray<Element, hkContainerHeapAllocator> m_array;
+    hkArray<Element, hkContainerHeapAllocator> m_wheelBrakingProperties;
     uint8_t unk20[0x28 - 0x20];
 };
 

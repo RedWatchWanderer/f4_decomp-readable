@@ -370,7 +370,7 @@ public:
 
 class ActorValueInfo {
 public:
-    bool QFlag1() const { return ((uiFlags >> 1) & 1) != 0; }
+    bool QFlag1() const { return ((uFlags >> 1) & 1) != 0; }
 
     Unk40 unk000;
     Unk40 unk040;
@@ -383,8 +383,8 @@ public:
     void* unk158;
     void* strAbbreviation_StringData_pData;
     uint32_t iOldActorValue;
-    uint32_t uiFlags;
-    int32_t eType;
+    uint32_t uFlags;
+    int32_t eAVType;
 };
 
 class BGSPropertySheet {
@@ -500,7 +500,7 @@ public:
     struct HeadRelatedData {
         static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
-        void* unk00;
+        void* pHairColor;
     };
 
     virtual void InitializeData();
@@ -587,7 +587,7 @@ void TESNPC::InitializeData()
     BSTArray<ActorValueInfo*>& rInfos = BSTSingletonSDMBase_pinstanceS_TESDataHandler->kActorValueInfos;
     for (BSTArray<ActorValueInfo*>::iterator it = rInfos.begin(), itEnd = rInfos.end(); it != itEnd; ++it) {
         ActorValueInfo* pInfo = *it;
-        if (pInfo && pInfo->eType == 1 && !pInfo->QFlag1())
+        if (pInfo && pInfo->eAVType == 1 && !pInfo->QFlag1())
             SetPropertyValue(*pInfo, 0.0f);
     }
     SetPropertyValue(*BSTSingletonImplicit<ActorValue>::QInstance().pHEALTH, 0.0f);
@@ -623,9 +623,9 @@ extern const uint32_t BSTScatterTableKernel_deadbeef_BSFixedString_NiPoint3;
 template <class T>
 class NiPointer {
 public:
-    NiPointer() : pointer(0) {}
+    NiPointer() : m_pObject(0) {}
 
-    T* pointer;
+    T* m_pObject;
 };
 
 template <unsigned int IndexBits, unsigned int AgeBits>
@@ -699,7 +699,7 @@ void TESNPC::ScaleSkinBones(ReferenceHandle ahRequester, NiAVObject* apRoot, con
     NiPointer<TESObjectREFR> sprequester;
     BoneScaleMap* pmap = &kboneScaleMap;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRequester, sprequester);
-    TESObjectREFR* const object = sprequester.pointer;
+    TESObjectREFR* const object = sprequester.m_pObject;
 
     if (!weight && object) {
         NiPoint3 referenceWeight;
@@ -766,8 +766,8 @@ public:
 template <class TMapKey, class TMapValue>
 struct BSTScatterTableEntry
 {
-    TMapKey key;        // 00
-    TMapValue value;    // 08
+    TMapKey Key;        // 00
+    TMapValue Value;    // 08
     BSTScatterTableEntry* pNext;   // 18
 };
 
@@ -790,7 +790,7 @@ public:
             {
                 do
                 {
-                    if (pEntry->key.pData == arKey.pData)
+                    if (pEntry->Key.pData == arKey.pData)
                     {
                         pFound = pEntry;
                         break;
@@ -810,9 +810,9 @@ public:
         bool bFound = pEntry != 0;
         if (bFound)
         {
-            arValue.x = pEntry->value.x;
-            arValue.y = pEntry->value.y;
-            arValue.z = pEntry->value.z;
+            arValue.x = pEntry->Value.x;
+            arValue.y = pEntry->Value.y;
+            arValue.z = pEntry->Value.z;
         }
         return bFound;
     }
@@ -1315,8 +1315,8 @@ namespace ns_TESNPC_GetRootBehaviorGraphName_TESRace {
 class TESRace {
 public:
   char pad[0x2e8];
-  TESModel behaviorGraph[2];
-  BSFixedString rootBehaviorGraphName[2];
+  TESModel pBehaviorGraph[2];
+  BSFixedString pRootBehaviorGraphName[2];
 };
 namespace FilePathUtilities {
 bool SplitPath(const char *apFilePath, BSStaticStringT<260> &arsDirName,
@@ -1341,18 +1341,18 @@ bool TESNPC::GetRootBehaviorGraphName(const TESRace &arRace, SEX aeSex,
                                       bool abFirst) {
   bool result = false;
   if (!abFirst) {
-    arOutFileName = arRace.rootBehaviorGraphName[aeSex];
+    arOutFileName = arRace.pRootBehaviorGraphName[aeSex];
     result = arOutFileName.QLength() != 0;
   }
   if (!result) {
     BSFixedString firstPersonProject;
     const char *project;
     if (abFirst && AnimationSystemUtils::GetPotentialFirstPersonProject(
-                       arRace.behaviorGraph[aeSex].GetModel(),
+                       arRace.pBehaviorGraph[aeSex].GetModel(),
                        firstPersonProject))
       project = firstPersonProject.QString();
     else
-      project = arRace.behaviorGraph[aeSex].GetModel();
+      project = arRace.pBehaviorGraph[aeSex].GetModel();
     BSStaticStringT<260> rootgraphname;
     BSStaticStringT<260> rootdir;
     BSStaticStringT<260> filename;
@@ -1426,17 +1426,17 @@ class TESForm {
 public:
     virtual ~TESForm();
 
-    TESFile** sourceFiles;
+    TESFile** SourceFiles;
     enum RecordFlag : uint32_t {
         kTemporary = 1u << 14
     };
 
-    uint32_t formFlags;
-    uint32_t formID;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
 
     bool IsTemporary() const
     {
-        return (formFlags & kTemporary) != 0;
+        return (iFormFlags & kTemporary) != 0;
     }
 };
 
@@ -1478,7 +1478,7 @@ private:
 // src: reasoned name, removes a form's editor ID from the lookup table
 void RemoveFormEditorID(TESForm* form)
 {
-    if (!form || form->IsTemporary() || !form->formID) {
+    if (!form || form->IsTemporary() || !form->iFormID) {
         return;
     }
 
@@ -1698,7 +1698,7 @@ class TESRace {
   public:
     char raceData[0x698];
     struct FaceData {
-        const BGSCharacterTint::Template::Groups *groups;
+        const BGSCharacterTint::Template::Groups *pTintingTemplate;
     };
     FaceData *pFaceRelatedData[2];
 };
@@ -1717,7 +1717,7 @@ class TESActorBase : public TESForm {
 
 class TESNPC : public TESActorBase {
   public:
-    TESRace *pRace;
+    TESRace *pFormRace;
     char npcData[0x2ea - 0x1c0];
     unsigned char uiBodyTintColorR, uiBodyTintColorG, uiBodyTintColorB, uiBodyTintColorA;
     char tintData[0x300 - 0x2ee];
@@ -1744,9 +1744,9 @@ void TESNPC::CalculateBodyTintColor(NiColorA &arResult, Entry *apSkinToneTinting
                 BGSCharacterTint_Entries_CopyFrom(&tintingArray, *pPlayer_2->pTintingData);
             else if (pTintingData)
                 BGSCharacterTint_Entries_CopyFrom(&tintingArray, *pTintingData);
-            TESRace *race = pRace;
+            TESRace *race = pFormRace;
             TESRace::FaceData *face = race ? race->pFaceRelatedData[TESActorBase_GetSex(this)] : 0;
-            BGSCharacterTint_Entries_MakeContiguous(&tintingArray, face ? face->groups : 0);
+            BGSCharacterTint_Entries_MakeContiguous(&tintingArray, face ? face->pTintingTemplate : 0);
             tint = tintingArray.GetFirstEntryForSlot(12);
         }
 
@@ -1843,11 +1843,11 @@ public:
     const VTable* Virtuals() const { return *reinterpret_cast<const VTable* const*>(this); }
     virtual ~TESForm();
 
-    uint64_t sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFlags;
-    uint8_t formType;
+    uint64_t SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
     uint8_t field1B[5];
 };
 
@@ -1903,22 +1903,22 @@ public:
     void SetCalcLevelMax(uint16_t value) { SetFormComponentWord9(this, value); }
     TESActorBaseData& GetActorBaseData() { return *this; }
 
-    uint32_t actorFlags;
-    int16_t xpValueOffset;
-    uint16_t level;
-    uint16_t calcLevelMin;
-    uint16_t calcLevelMax;
-    uint16_t dispositionBase;
-    uint16_t templateUseFlags;
-    uint16_t bleedoutOverride;
+    uint32_t actorData_iActorBaseFlags;
+    int16_t actorData_sXPValueOffset;
+    uint16_t actorData_sLevel;
+    uint16_t actorData_usCalcLevelMin;
+    uint16_t actorData_usCalcLevelMax;
+    uint16_t actorData_usBaseDisposition;
+    uint16_t actorData_sTemplateUseFlags;
+    uint16_t actorData_sBleedoutOverride;
     uint8_t beforeDeathItem[6];
-    TESLevItem* deathItem;
-    BGSVoiceType* voiceType;
+    TESLevItem* pDeathItem;
+    BGSVoiceType* pVoiceType;
     uint8_t remainingActorData[0x38];
 
 protected:
-    bool HasCreatureSounds() const { return (actorFlags >> 8) & 1; }
-    bool UsesPlayerLevel() const { return (actorFlags >> 7) & 1; }
+    bool HasCreatureSounds() const { return (actorData_iActorBaseFlags >> 8) & 1; }
+    bool UsesPlayerLevel() const { return (actorData_iActorBaseFlags >> 7) & 1; }
     void CopyFactions(const TESActorBaseData& source);
 };
 
@@ -2054,7 +2054,7 @@ private:
                                  TESObjectARMO*& farSkin, uint16_t& npcValue, const TESNPC& source)
     {
         TESObjectARMO* templateSkin = source.skin;
-        const uint16_t disposition = data.dispositionBase;
+        const uint16_t disposition = data.actorData_usBaseDisposition;
         skin = templateSkin;
         farSkin = source.farSkin;
         npcValue = source.npcValue;
@@ -2076,9 +2076,9 @@ private:
 };
 
 struct NPCTemplateResolver {
-    TESNPC* npc;
-    TESNPC*& source;
-    TESActorBase**& templates;
+    TESNPC* __this;
+    TESNPC*& pactor;
+    TESActorBase**& appForceTemplateA;
 
     // Selects the template for the requested flag and resolves its own template if needed.
     TESNPC* TESNPC_lambda_7de9b697_operator_call(TESActorBaseData::TEMPLATE_USE_FLAG flag);
@@ -2109,7 +2109,7 @@ void TESNPC::CopyFromTemplateForms(TESActorBase** appForceTemplateA)
         return;
     }
 
-    TESObjectREFR_Events::SendResolveNPCTemplatesEvent(formID);
+    TESObjectREFR_Events::SendResolveNPCTemplatesEvent(iFormID);
     TESNPC* pactor = 0;
     NPCTemplateResolver getactortocopy = {this, pactor, appForceTemplateA};
 
@@ -2127,15 +2127,15 @@ void TESNPC::CopyFromTemplateForms(TESActorBase** appForceTemplateA)
     if ((pactor = getactortocopy.TESNPC_lambda_7de9b697_operator_call(kBaseData)) && GetTemplateUseFlag(kBaseData)) {
         TESFullName::CopyComponent(static_cast<TESFullName*>(pactor));
         shortName = pactor->shortName;
-        SetFlags(actorFlags ^ ((pactor->actorFlags ^ actorFlags) & 0x90284a));
+        SetFlags(actorData_iActorBaseFlags ^ ((pactor->actorData_iActorBaseFlags ^ actorData_iActorBaseFlags) & 0x90284a));
         BGSNativeTerminalForm::CopyComponent(static_cast<BGSNativeTerminalForm*>(pactor));
     }
 
     if ((pactor = getactortocopy.TESNPC_lambda_7de9b697_operator_call(kTraits)) && GetTemplateUseFlag(kTraits)) {
-        deathItem = pactor->deathItem;
-        SetVoiceType(pactor->voiceType);
-        SetFlagBit(1, (pactor->actorFlags >> 0) & 1, true);
-        SetFlagBit(0x80000, (pactor->actorFlags >> 19) & 1, true);
+        pDeathItem = pactor->pDeathItem;
+        SetVoiceType(pactor->pVoiceType);
+        SetFlagBit(1, (pactor->actorData_iActorBaseFlags >> 0) & 1, true);
+        SetFlagBit(0x80000, (pactor->actorData_iActorBaseFlags >> 19) & 1, true);
 
         TESRace* oldRace = race;
         race = pactor->race;
@@ -2180,19 +2180,19 @@ void TESNPC::CopyFromTemplateForms(TESActorBase** appForceTemplateA)
 
     if ((pactor = getactortocopy.TESNPC_lambda_7de9b697_operator_call(kStats)) && GetTemplateUseFlag(kStats)) {
         SetClass(pactor->GetClass());
-        SetLevel(pactor->level);
-        SetFlagBit(0x80, (pactor->actorFlags >> 7) & 1, true);
-        SetCalcLevelMin(pactor->calcLevelMin);
-        SetCalcLevelMax(pactor->calcLevelMax);
-        SetXPValueOffset(pactor->xpValueOffset);
+        SetLevel(pactor->actorData_sLevel);
+        SetFlagBit(0x80, (pactor->actorData_iActorBaseFlags >> 7) & 1, true);
+        SetCalcLevelMin(pactor->actorData_usCalcLevelMin);
+        SetCalcLevelMax(pactor->actorData_usCalcLevelMax);
+        SetXPValueOffset(pactor->actorData_sXPValueOffset);
         BGSPropertySheet::CopyComponent(static_cast<BGSPropertySheet*>(pactor), this);
         if (UsesPlayerLevel()) {
             Virtuals()->SetAutoCalc(this, true);
         } else {
             Virtuals()->SetAutoCalc(this, pactor->Virtuals()->GetAutoCalc(pactor));
         }
-        SetFlagBit(0x40000, (pactor->actorFlags >> 18) & 1, true);
-        bleedoutOverride = pactor->bleedoutOverride;
+        SetFlagBit(0x40000, (pactor->actorData_iActorBaseFlags >> 18) & 1, true);
+        actorData_sBleedoutOverride = pactor->actorData_sBleedoutOverride;
     }
 
     if ((pactor = getactortocopy.TESNPC_lambda_7de9b697_operator_call(kFactions)) && GetTemplateUseFlag(kFactions)) {
@@ -2254,9 +2254,9 @@ namespace ns_TESNPC_InitWornObject {
 extern const unsigned BGSEquipIndex_DEFAULT;
 class BGSEquipIndex {
 public:
-  unsigned index;
-  BGSEquipIndex() : index(BGSEquipIndex_DEFAULT) {}
-  BGSEquipIndex(unsigned value) : index(value) {}
+  unsigned uiIndex;
+  BGSEquipIndex() : uiIndex(BGSEquipIndex_DEFAULT) {}
+  BGSEquipIndex(unsigned value) : uiIndex(value) {}
 };
 struct EquipSlotData {
   BGSEquipSlot *slot;
@@ -2356,9 +2356,9 @@ extern void TESObjectARMO_AddToBiped(const BGSObjectInstanceT<TESObjectARMO> &, 
 class TESNPC {
 public:
   char actorBaseState[0x70];
-  unsigned actorFlags;
+  unsigned actorData_iActorBaseFlags;
   char npcState[0x144];
-  TESRace *race;
+  TESRace *pFormRace;
   bool InitWornObject(const BipedPtr &aspBipedAnim,
                       const BGSObjectInstance &arObject);
 };
@@ -2377,13 +2377,13 @@ bool TESNPC::InitWornObject(const BipedPtr &aspBipedAnim,
                     armor.spInstanceData.pointer)
                     ->usIndex
               : static_cast<TESObjectARMO *>(armor.pObject)->data.usIndex;
-      TESObjectARMO_AddToBiped(armor, race, aspBipedAnim, actorFlags & 1, index);
+      TESObjectARMO_AddToBiped(armor, pFormRace, aspBipedAnim, actorData_iActorBaseFlags & 1, index);
       initialized = true;
       break;
     }
     case TESForm::Light: {
       BGSEquipIndex index =
-          race ? race->GetEquipIndexForForm(arObject.pObject,
+          pFormRace ? pFormRace->GetEquipIndexForForm(arObject.pObject,
                                             arObject.spInstanceData)
                : BGSEquipIndex();
       BipedAnim_SetBipedTorch(aspBipedAnim.pointer,
@@ -2393,7 +2393,7 @@ bool TESNPC::InitWornObject(const BipedPtr &aspBipedAnim,
     }
     case TESForm::Weapon: {
       BGSEquipIndex index =
-          race ? race->GetEquipIndexForForm(arObject.pObject,
+          pFormRace ? pFormRace->GetEquipIndexForForm(arObject.pObject,
                                             arObject.spInstanceData)
                : BGSEquipIndex();
       BipedAnim_SetBipedWeapon(aspBipedAnim.pointer,
@@ -2669,15 +2669,15 @@ class TESRace {
 public:
     unsigned char unmodeledRaceData[0x1a0];
     enum { kFaceGenHeadBit = 1 };
-    BitFlags32 raceFlags;
+    BitFlags32 Data_iFlags;
 };
 
 struct ReplaceFacePresetsVisitor {
-    TESRace** race;
-    SEX* sex;
-    bool* useDefaultPresets;
+    TESRace** prace;
+    SEX* esex;
+    bool* abWarn;
     UsedMorphGroups* usedGroups;
-    TESNPC* actor;
+    TESNPC* __this;
 };
 
 struct Table : BSTScatterTableBase<FacePresetTraits> {
@@ -2707,31 +2707,31 @@ public:
 
 private:
     unsigned char unmodeledActorData[0x1b8];
-    TESRace* race;
+    TESRace* pFormRace;
     unsigned char unmodeledCustomizationData[0x138];
-    FacePresetData* facePresetData;
+    FacePresetData* pMorphSliderValues;
 };
 
 // src: PC_PDB_2019 0x1405ba2e0
 void TESNPC::ReplaceInvalidFacePresets(bool abWarn) {
-    if (!facePresetData) {
+    if (!pMorphSliderValues) {
         return;
     }
 
-    TESRace* prace = race;
+    TESRace* prace = pFormRace;
     if (!prace) {
         return;
     }
 
-    if (prace->raceFlags.Test(TESRace::kFaceGenHeadBit)) {
+    if (prace->Data_iFlags.Test(TESRace::kFaceGenHeadBit)) {
         SEX esex = GetSex();
         UsedMorphGroups usedGroups;
-        facePresetData->presets.ForEachRemovable(this, prace, esex, abWarn, usedGroups);
+        pMorphSliderValues->presets.ForEachRemovable(this, prace, esex, abWarn, usedGroups);
         return;
     }
 
-    delete facePresetData;
-    facePresetData = nullptr;
+    delete pMorphSliderValues;
+    pMorphSliderValues = nullptr;
 }
 }   // namespace ns_TESNPC_ReplaceInvalidFacePresets
 
@@ -2813,12 +2813,12 @@ public:
     SEX GetSex();
     // src: reasoned names (TESRaceForm's race at +0x1b8; actor base flag bit 2 marks a character-creation preset)
     TESRace* GetRace() const { return pFormRace; }
-    bool IsCharGenFacePreset() const { return static_cast<bool>((uiActorBaseFlags >> 2) & 1); }
+    bool IsCharGenFacePreset() const { return static_cast<bool>((actorData_iActorBaseFlags >> 2) & 1); }
 
     static void FillCharGenPresetList(TESRace* apRace, SEX aeSex, BSScrapArray<TESNPC*>& arOutList);
 
     char pad00[0x70];
-    uint32_t uiActorBaseFlags;   // 0x70
+    uint32_t actorData_iActorBaseFlags;   // 0x70
     char pad74[0x1b8 - 0x74];
     TESRace* pFormRace;          // 0x1b8
 };
@@ -2895,24 +2895,24 @@ void BSFaceGenManager_ApplyCharGenMorphToHeadPart(void* manager, void* a, void* 
 
 struct Functor
 {
-    void** source;
-    void* table;
-    void** first;
-    void** second;
+    void** prace;
+    void* __this;
+    void** apHeadNode;
+    void** apHeadPart;
 
     int TESNPC_lambda_33965105_operator_call(uint32_t id, float value);
 };
 
 int Functor::TESNPC_lambda_33965105_operator_call(uint32_t auiID, float afValue)
 {
-    Entry* entry = TESRace_GetMorphPreset(*source);
+    Entry* entry = TESRace_GetMorphPreset(*prace);
     if (entry) {
-        float v = TESNPC_GetMorphSliderValue(table, entry->type);
-        BSFaceGenManager_ApplyCharGenMorphToHeadPart(BSTSingletonSDMBase_pinstanceS_BSFaceGenManager, *first, *second, &entry->name, v);
+        float v = TESNPC_GetMorphSliderValue(__this, entry->type);
+        BSFaceGenManager_ApplyCharGenMorphToHeadPart(BSTSingletonSDMBase_pinstanceS_BSFaceGenManager, *apHeadNode, *apHeadPart, &entry->name, v);
     } else {
-        BSFixedString cmorphName(TESNPC_GetMorphNameForSlider(table, auiID, afValue));
+        BSFixedString cmorphName(TESNPC_GetMorphNameForSlider(__this, auiID, afValue));
         if (BSFixedString_QLength(&cmorphName))
-            BSFaceGenManager_ApplyCharGenMorphToHeadPart(BSTSingletonSDMBase_pinstanceS_BSFaceGenManager, *first, *second, &cmorphName, afValue < 0.0f ? -afValue : afValue);
+            BSFaceGenManager_ApplyCharGenMorphToHeadPart(BSTSingletonSDMBase_pinstanceS_BSFaceGenManager, *apHeadNode, *apHeadPart, &cmorphName, afValue < 0.0f ? -afValue : afValue);
     }
     return BSContainer::Continue;
 }
@@ -3132,12 +3132,12 @@ extern const BSFixedString BSFaceGenBaseMorphExtraData_sTag;   // the base-morph
 struct lambda_3566300ad7e65a34460ec788c255b07d
 {
     lambda_3566300ad7e65a34460ec788c255b07d(BSTriShape*& arpShape, BSTriShape*& arpSkinnedGeometry)
-        : rpShape(arpShape), rpSkinnedGeometry(arpSkinnedGeometry)
+        : ptriShape(arpShape), pcustomTriShape(arpSkinnedGeometry)
     {
     }
 
-    BSTriShape*& rpShape;
-    BSTriShape*& rpSkinnedGeometry;
+    BSTriShape*& ptriShape;
+    BSTriShape*& pcustomTriShape;
 };
 
 struct lambda_eff6b177c3625158bbdc37e2ee7911d3;
@@ -3477,20 +3477,20 @@ void BGSObjectInstanceExtra::ForEachObjectModPropertyModAndRank<
 // @f4 0x1405c85a0  shared/fileio/TESFile.h:638
 namespace ns_TESFile_GetChunkDataStructStream_BGSCharacterMorph_Transform {
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
-struct ScrapBuffer
+struct BSStreamer_ScrapStreamer
 {
-    ScrapBuffer(uint32_t a_size) :
-        size(a_size)
+    BSStreamer_ScrapStreamer(uint32_t a_size) :
+        uiSize(a_size)
     {
         BSStreamer_ScrapAllocator_Allocate();
     }
-    ~ScrapBuffer() { BSStreamer_ScrapAllocator_Free(); }
+    ~BSStreamer_ScrapStreamer() { BSStreamer_ScrapAllocator_Free(); }
 
     void BSStreamer_ScrapAllocator_Allocate();
     void BSStreamer_ScrapAllocator_Free();
 
-    void* data;      // 00
-    uint32_t size;   // 08
+    void* BufferA;      // 00
+    uint32_t uiSize;   // 08
 };
 
 // Scrap buffer plus a write position and the format version it was filled with.
@@ -3500,9 +3500,9 @@ struct ScrapStreamer
         buffer(a_size)
     {}
 
-    ScrapBuffer buffer;   // 00
+    BSStreamer_ScrapStreamer buffer;   // 00
     void* pLoc;        // 10
-    uint16_t version;     // 18
+    uint16_t usVersion;     // 18
 };
 
 bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
@@ -3511,9 +3511,9 @@ void BGSCharacterMorph_Transform_LoadFrom(void* a_target, ScrapStreamer* a_buffe
 bool TESFile_GetChunkDataStructStream_BGSCharacterMorph_Transform(SaveSource* a_source, void* aStruct)
 {
     ScrapStreamer buffer(a_source->dataSize);
-    buffer.pLoc = buffer.buffer.data;
-    buffer.version = a_source->version;
-    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
+    buffer.pLoc = buffer.buffer.BufferA;
+    buffer.usVersion = a_source->version;
+    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.BufferA, buffer.buffer.uiSize);
     if (bres) {
         BGSCharacterMorph_Transform_LoadFrom(aStruct, &buffer);
     }
@@ -3524,20 +3524,20 @@ bool TESFile_GetChunkDataStructStream_BGSCharacterMorph_Transform(SaveSource* a_
 // @f4 0x1405c8620  shared/fileio/TESFile.h:638
 namespace ns_TESFile_GetChunkDataStructStream_BGSCharacterTint_Entry {
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
-struct ScrapBuffer
+struct BSStreamer_ScrapStreamer
 {
-    ScrapBuffer(uint32_t a_size) :
-        size(a_size)
+    BSStreamer_ScrapStreamer(uint32_t a_size) :
+        uiSize(a_size)
     {
         BSStreamer_ScrapAllocator_Allocate();
     }
-    ~ScrapBuffer() { BSStreamer_ScrapAllocator_Free(); }
+    ~BSStreamer_ScrapStreamer() { BSStreamer_ScrapAllocator_Free(); }
 
     void BSStreamer_ScrapAllocator_Allocate();
     void BSStreamer_ScrapAllocator_Free();
 
-    void* data;      // 00
-    uint32_t size;   // 08
+    void* BufferA;      // 00
+    uint32_t uiSize;   // 08
 };
 
 // Scrap buffer plus a write position and the format version it was filled with.
@@ -3547,9 +3547,9 @@ struct ScrapStreamer
         buffer(a_size)
     {}
 
-    ScrapBuffer buffer;   // 00
+    BSStreamer_ScrapStreamer buffer;   // 00
     void* pLoc;        // 10
-    uint16_t version;     // 18
+    uint16_t usVersion;     // 18
 };
 
 bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
@@ -3558,9 +3558,9 @@ void BGSCharacterTint_Entry_LoadFrom(void* a_target, ScrapStreamer* a_buffer);
 bool TESFile_GetChunkDataStructStream_BGSCharacterTint_Entry(SaveSource* a_source, void* aStruct)
 {
     ScrapStreamer buffer(a_source->dataSize);
-    buffer.pLoc = buffer.buffer.data;
-    buffer.version = a_source->version;
-    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
+    buffer.pLoc = buffer.buffer.BufferA;
+    buffer.usVersion = a_source->version;
+    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.BufferA, buffer.buffer.uiSize);
     if (bres) {
         BGSCharacterTint_Entry_LoadFrom(aStruct, &buffer);
     }
@@ -3655,22 +3655,22 @@ template unsigned int RemoveAllEqual<BGSHeadPart*, ArrayEqualFunctor<BGSHeadPart
 namespace ns_BSTScatterTableKernel_SetAt_BGSCharacterMorph_Transform_NoOpPreviousValueFunctor {
 struct Transform { uint32_t v[9]; };
 extern "C" void BGSCharacterMorph_Transform_operator_assign(Transform* dst, const Transform* src);
-struct ScatterEntry;
+struct BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform;
 struct ScatterTable;
 
 extern "C" {
-void BSTScatterTableKernel_ConstructEntry_Transform(ScatterEntry* dst, ScatterEntry* next, const uint32_t* key, const Transform* value);
+void BSTScatterTableKernel_ConstructEntry_Transform(BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* dst, BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* next, const uint32_t* key, const Transform* value);
 }
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_Transform(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* BSTScatterTableKernel_GetNewEntry_Transform(ScatterTable* table, BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-struct ScatterEntry {
-    uint32_t key;
-    Transform value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform {
+    uint32_t Key;
+    Transform Value;
+    BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* pNext;
 
-    __forceinline ScatterEntry(ScatterEntry* nextEntry, const uint32_t& newKey, const Transform& newValue) {
-        key = newKey; for (int i = 0; i < 9; ++i) value.v[i] = newValue.v[i]; next = nextEntry;
+    __forceinline BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform(BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* nextEntry, const uint32_t& newKey, const Transform& newValue) {
+        Key = newKey; for (int i = 0; i < 9; ++i) Value.v[i] = newValue.v[i]; pNext = nextEntry;
     }
 };
 
@@ -3679,45 +3679,45 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* sentinel;
 
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const Transform* value);
+    bool SetAt(BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* entries, uint32_t hash, const uint32_t* key, const Transform* value);
 };
 
 // src: PC_PDB_2019 0x1405c9bc0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const Transform* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* entries, uint32_t auiHashValue, const uint32_t* aKey, const Transform* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(sentinel, *aKey, *aValue);
+        BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* entry = &entries[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
+            new (entry) BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform(sentinel, *aKey, *aValue);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* cur = entry;
             do {
-                if (cur->key == *aKey) {
-                    BGSCharacterMorph_Transform_operator_assign(&cur->value, aValue);
+                if (cur->Key == *aKey) {
+                    BGSCharacterMorph_Transform_operator_assign(&cur->Value, aValue);
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_Transform(this, entries);
+                BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* freeEntry = BSTScatterTableKernel_GetNewEntry_Transform(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
+                    BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_Transform(freeEntry, entry->next, aKey, aValue);
-                        entry->next = freeEntry;
+                        BSTScatterTableKernel_ConstructEntry_Transform(freeEntry, entry->pNext, aKey, aValue);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform), entry, sizeof(BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform));
+                        home->pNext = freeEntry;
                         BSTScatterTableKernel_ConstructEntry_Transform(entry, sentinel, aKey, aValue);
                     }
                     result = true;

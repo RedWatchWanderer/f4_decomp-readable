@@ -46,13 +46,13 @@ namespace Movement
     // Speeds per direction row; each row holds the speeds of one direction. // src: reasoned
     struct MaxSpeeds
     {
-        float fSpeeds[7][4];  // 0x00
+        float Speeds[7][4];  // 0x00
     };
 }
 
 struct CurrentMovementData
 {
-    NiPoint3A Speed;          // 0x00 // src: reasoned
+    NiPoint3A MovementSpeed;          // 0x00 // src: reasoned
     NiPoint3A RotationSpeed;  // 0x10 // src: reasoned
 };
 
@@ -60,7 +60,7 @@ struct DesiredMovementData
 {
     NiPoint3A Position;     // 0x00 // src: reasoned
     NiPoint3A Orientation;  // 0x10 // src: reasoned
-    NiPoint3A Speed;        // 0x20 // src: reasoned
+    NiPoint3A MovementSpeed;        // 0x20 // src: reasoned
     NiPoint3A RotationSpeed;  // 0x30 // src: reasoned
 };
 
@@ -81,14 +81,14 @@ namespace MovementLargeDelta
 
     struct CurrentState
     {
-        SPEED eSpeed;              // 0x00
-        FROM_DIRECTION eDirection;  // 0x04
+        SPEED eFromSpeed;              // 0x00
+        FROM_DIRECTION eFromDirection;  // 0x04
     };
 
     struct DesiredState
     {
-        SPEED eSpeed;            // 0x00
-        TO_DIRECTION eDirection;  // 0x04
+        SPEED eToSpeed;            // 0x00
+        TO_DIRECTION eToDirection;  // 0x04
     };
 
     struct IdleSelectionData
@@ -118,43 +118,43 @@ __forceinline float BSAngleWrap(float afAngle)
 // src: PC_PDB_2019 0x1424f34f0
 void MovementLargeDelta::GenerateIdleSelectionEnums(const IdleSelectionMovementData& arSelectionData, IdleSelectionData& arOutIdleEnums)
 {
-    const NiPoint3A& rDesiredSpeed = arSelectionData.DesiredMovement.Speed;
-    float fCurrentSpeed = arSelectionData.CurrentMovement.Speed.Length();
+    const NiPoint3A& rDesiredSpeed = arSelectionData.DesiredMovement.MovementSpeed;
+    float fCurrentSpeed = arSelectionData.CurrentMovement.MovementSpeed.Length();
     float fDesiredSpeed = rDesiredSpeed.Length();
 
     int exDirC = rDesiredSpeed.x >= 0.0f;
     int iForwardRow = (rDesiredSpeed.y < 0.0f) + 2;
     int edirToUseC = fabsf(rDesiredSpeed.x) > fabsf(rDesiredSpeed.y) ? exDirC : iForwardRow;
-    float fhalfwayBetweenWalkingAndRunning = (arSelectionData.Speeds.fSpeeds[edirToUseC][2] + arSelectionData.Speeds.fSpeeds[edirToUseC][1]) * 0.5f;
+    float fhalfwayBetweenWalkingAndRunning = (arSelectionData.Speeds.Speeds[edirToUseC][2] + arSelectionData.Speeds.Speeds[edirToUseC][1]) * 0.5f;
 
     if (fCurrentSpeed < 5.0f)
     {
-        arOutIdleEnums.FromState.eSpeed = STANDING;
-        arOutIdleEnums.FromState.eDirection = FROM_FORWARD;
+        arOutIdleEnums.FromState.eFromSpeed = STANDING;
+        arOutIdleEnums.FromState.eFromDirection = FROM_FORWARD;
     }
     else
     {
-        arOutIdleEnums.FromState.eSpeed = fCurrentSpeed < fhalfwayBetweenWalkingAndRunning ? WALKING : RUNNING;
+        arOutIdleEnums.FromState.eFromSpeed = fCurrentSpeed < fhalfwayBetweenWalkingAndRunning ? WALKING : RUNNING;
 
         float fHeading;
-        if (arSelectionData.CurrentMovement.Speed.x == 0.0f && arSelectionData.CurrentMovement.Speed.y == 0.0f)
+        if (arSelectionData.CurrentMovement.MovementSpeed.x == 0.0f && arSelectionData.CurrentMovement.MovementSpeed.y == 0.0f)
             fHeading = 0.0f;
         else
-            fHeading = BSAngleWrap(NiPoint3_GetZAngleFromVector(&arSelectionData.CurrentMovement.Speed));
+            fHeading = BSAngleWrap(NiPoint3_GetZAngleFromVector(&arSelectionData.CurrentMovement.MovementSpeed));
 
         float fAbsHeading = fabsf(fHeading);
         if (fAbsHeading < fMaxAngleToConsiderForwardC_MovementLargeDelta)
-            arOutIdleEnums.FromState.eDirection = FROM_FORWARD;
+            arOutIdleEnums.FromState.eFromDirection = FROM_FORWARD;
         else if (fAbsHeading >= DEG_135_MovementLargeDelta)
-            arOutIdleEnums.FromState.eDirection = FROM_BACKWARD;
+            arOutIdleEnums.FromState.eFromDirection = FROM_BACKWARD;
         else
-            arOutIdleEnums.FromState.eDirection = fHeading > 0.0f ? FROM_RIGHT : FROM_LEFT;
+            arOutIdleEnums.FromState.eFromDirection = fHeading > 0.0f ? FROM_RIGHT : FROM_LEFT;
     }
 
     if (fDesiredSpeed < 5.0f)
-        arOutIdleEnums.ToState.eSpeed = STANDING;
+        arOutIdleEnums.ToState.eToSpeed = STANDING;
     else
-        arOutIdleEnums.ToState.eSpeed = fhalfwayBetweenWalkingAndRunning - fDesiredSpeed <= -0.0001f ? RUNNING : WALKING;
+        arOutIdleEnums.ToState.eToSpeed = fhalfwayBetweenWalkingAndRunning - fDesiredSpeed <= -0.0001f ? RUNNING : WALKING;
 
     float fdesiredAngle = BSAngleWrap(arSelectionData.DesiredMovement.Orientation.z);
 
@@ -168,15 +168,15 @@ void MovementLargeDelta::GenerateIdleSelectionEnums(const IdleSelectionMovementD
 
         float fAbsHeading = fabsf(fHeading);
         if (fAbsHeading < fMaxAngleToConsiderForwardC_MovementLargeDelta)
-            arOutIdleEnums.ToState.eDirection = TO_FORWARD;
+            arOutIdleEnums.ToState.eToDirection = TO_FORWARD;
         else if (fAbsHeading >= DEG_135_MovementLargeDelta)
-            arOutIdleEnums.ToState.eDirection = TO_BACKWARD;
+            arOutIdleEnums.ToState.eToDirection = TO_BACKWARD;
         else
-            arOutIdleEnums.ToState.eDirection = fHeading > 0.0f ? TO_RIGHT : TO_LEFT;
+            arOutIdleEnums.ToState.eToDirection = fHeading > 0.0f ? TO_RIGHT : TO_LEFT;
     }
     else if (fdesiredAngle > 0.0f)
-        arOutIdleEnums.ToState.eDirection = fdesiredAngle < DEG_135_MovementLargeDelta ? TO_TURN_RIGHT : TO_TURN_BACKWARD;
+        arOutIdleEnums.ToState.eToDirection = fdesiredAngle < DEG_135_MovementLargeDelta ? TO_TURN_RIGHT : TO_TURN_BACKWARD;
     else
-        arOutIdleEnums.ToState.eDirection = fdesiredAngle > -DEG_135_MovementLargeDelta ? TO_TURN_LEFT : TO_TURN_BACKWARD;
+        arOutIdleEnums.ToState.eToDirection = fdesiredAngle > -DEG_135_MovementLargeDelta ? TO_TURN_LEFT : TO_TURN_BACKWARD;
 }
 #pragma pop_macro("NI_TWO_PI")

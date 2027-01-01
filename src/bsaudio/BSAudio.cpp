@@ -49,24 +49,24 @@ struct Record
     unsigned char unk11;
     unsigned char unk12;
     unsigned char unk13;
-    unsigned char value;
+    unsigned char bInitialized;
 };
 bool BSAudio_Init(Record* record)
 {
-    record->value = 0x1u;
+    record->bInitialized = 0x1u;
     return true;
 }
 
 // @f4 0x141aee400  bsaudio/BSAudio.cpp:46
 struct UnkObject {
     uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint8_t unk14;
+    uint64_t pListener;
+    uint32_t uiOutputChannels;
+    uint8_t bInitialized;
 };
 
 void BSAudio_Shutdown(UnkObject* self) {
-    self->unk14 = 0;
+    self->bInitialized = 0;
 }
 
 // @f4 0x141aee410  bsaudio/BSAudio.cpp:52
@@ -76,13 +76,13 @@ extern NiPoint3 NiPoint3_INFINITY_POINT3;
 // The part's member at +0x8.  src: reasoned name
 struct BSAudioListener {
     char unknown000[0x8];
-    NiPoint3 member;
+    NiPoint3 ListenerPosition;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
 struct BSAudio {
     char unknown000[0x8];
-    BSAudioListener* part;
+    BSAudioListener* pListener;
 
     NiPoint3* BSAudio_GetListenerPosition() const;
 };
@@ -90,7 +90,7 @@ struct BSAudio {
 // The part's member, or the default when there is no part.
 NiPoint3* BSAudio::BSAudio_GetListenerPosition() const
 {
-    return part ? &part->member : &NiPoint3_INFINITY_POINT3;
+    return pListener ? &pListener->ListenerPosition : &NiPoint3_INFINITY_POINT3;
 }
 }   // namespace ns_BSAudio_GetListenerPosition
 
@@ -102,7 +102,7 @@ extern NiPoint3 NiPoint3_UNIT_X;
 // An object with an optional part at +0x8.  src: reasoned name
 struct BSAudio {
     char unknown000[0x8];
-    BSAudioListener* part;
+    BSAudioListener* pListener;
 
     NiPoint3* BSAudio_GetListenerFront() const;
 };
@@ -110,7 +110,7 @@ struct BSAudio {
 // The part's member, or the default when there is no part.
 NiPoint3* BSAudio::BSAudio_GetListenerFront() const
 {
-    return part ? &part->FrontOrientation : &NiPoint3_UNIT_X;
+    return pListener ? &pListener->FrontOrientation : &NiPoint3_UNIT_X;
 }
 }   // namespace ns_BSAudio_GetListenerFront
 
@@ -124,7 +124,7 @@ struct Data
 struct Holder
 {
     void* unknown00;
-    Data* data;       // 0x08
+    Data* pListener;       // 0x08
 };
 
 extern char NiPoint3_UNIT_Z;      // empty default
@@ -132,7 +132,7 @@ extern char NiPoint3_UNIT_Z;      // empty default
 // The holder's payload, or the shared empty default when it has no data.
 void* BSAudio_GetListenerTop(Holder* holder)
 {
-    return holder->data ? holder->data->payload : (void*)&NiPoint3_UNIT_Z;
+    return holder->pListener ? holder->pListener->payload : (void*)&NiPoint3_UNIT_Z;
 }
 
 // @f4 0x141aee470  bsaudio/BSAudio.cpp:71
@@ -167,18 +167,18 @@ void BSAudio_GetDeviceInfo(BSNullImplAudio*)
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned int u10;
-	unsigned char u14;
+	unsigned __int64 pListener;
+	unsigned int uiOutputChannels;
+	unsigned char bInitialized;
 };
 extern void* BSAudio_vftable[];
 
 Object* BSAudio_ctor(Object* apThis)
 {
 	apThis->pVtable = BSAudio_vftable;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u14 = 0;
+	apThis->pListener = 0;
+	apThis->uiOutputChannels = 0;
+	apThis->bInitialized = 0;
 	return apThis;
 }
 

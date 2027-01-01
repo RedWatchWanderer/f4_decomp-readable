@@ -25,9 +25,9 @@ struct Data
 {
     uint16_t first[3];      // 0x00
     uint16_t second[3];     // 0x06
-    float scale;            // 0x0c
+    float fHeight;            // 0x0c
     uint32_t id;            // 0x10
-    uint8_t flag;           // 0x14
+    uint8_t ucTraversalFlags;           // 0x14
 
     void BSNavmeshTriangle_Write(Stream* stream);
 };
@@ -40,8 +40,8 @@ void Data::BSNavmeshTriangle_Write(Stream* aStream)
     p = second;
     n = 3;
     do { aStream->WriteUInt16(*p); ++p; --n; } while (n != 0);
-    aStream->WriteFloat(scale);
-    aStream->WriteUInt8(flag);
+    aStream->WriteFloat(fHeight);
+    aStream->WriteUInt8(ucTraversalFlags);
     aStream->WriteUInt32(id);
 }
 
@@ -72,11 +72,11 @@ struct BSPathingStreamRead {
 extern float BSNavmeshTriangle_fMinHeightS;
 
 struct LoadedEntry {
-    uint16_t first[3];
-    uint16_t second[3];
-    float value;
-    uint32_t flags;
-    uint8_t options;
+    uint16_t Vertices[3];
+    uint16_t Triangles[3];
+    float fHeight;
+    uint32_t TriangleFlags;
+    uint8_t ucTraversalFlags;
 };
 
 // Reads the entry; data older than version 0x3a has no value or options, so the value gets the default and the
@@ -84,25 +84,25 @@ struct LoadedEntry {
 void BSNavmeshTriangle_Read(LoadedEntry* entry, BSPathingStreamRead& aStream)
 {
     for (int i = 0; i < 3; ++i)
-        aStream.ReadUInt16(&entry->first[i]);
+        aStream.ReadUInt16(&entry->Vertices[i]);
     for (int i = 0; i < 3; ++i)
-        aStream.ReadUInt16(&entry->second[i]);
+        aStream.ReadUInt16(&entry->Triangles[i]);
     if (aStream.GetVersion() >= 0x3a) {
-        aStream.ReadFloat(&entry->value);
-        aStream.ReadUInt8(&entry->options);
+        aStream.ReadFloat(&entry->fHeight);
+        aStream.ReadUInt8(&entry->ucTraversalFlags);
     }
-    aStream.ReadUInt32(&entry->flags);
+    aStream.ReadUInt32(&entry->TriangleFlags);
     if (aStream.GetVersion() < 0x3a) {
-        entry->value = BSNavmeshTriangle_fMinHeightS;
-        entry->options = 0;
-        if (entry->flags & 0x10)
-            entry->options |= 1;
-        if (entry->flags & 0x40)
-            entry->options |= 2;
-        if (entry->flags & 0x200)
-            entry->options |= 4;
-        if (entry->flags & 0x1000)
-            entry->options |= 8;
+        entry->fHeight = BSNavmeshTriangle_fMinHeightS;
+        entry->ucTraversalFlags = 0;
+        if (entry->TriangleFlags & 0x10)
+            entry->ucTraversalFlags |= 1;
+        if (entry->TriangleFlags & 0x40)
+            entry->ucTraversalFlags |= 2;
+        if (entry->TriangleFlags & 0x200)
+            entry->ucTraversalFlags |= 4;
+        if (entry->TriangleFlags & 0x1000)
+            entry->ucTraversalFlags |= 8;
     }
 }
 

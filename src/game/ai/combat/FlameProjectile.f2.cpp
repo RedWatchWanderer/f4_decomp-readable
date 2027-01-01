@@ -85,7 +85,7 @@ class NiNode : public NiAVObject {
 public:
 	char unk008[0x120];
 	NiAVObject** m_pBase;
-	uint16_t m_usCapacity;
+	uint16_t m_kChildren_m_usMaxSize;
 	uint16_t m_usSize;
 
 	uint16_t GetArrayCount() const { return m_usSize; }
@@ -277,10 +277,10 @@ public:
 class CFilter {
 public:
     CFilter() {}
-    explicit CFilter(unsigned v) : value(v) {}
-    unsigned short GetGroup() const { return static_cast<unsigned short>(value >> 16); }
-    void SetGroup(unsigned short g) { value = (static_cast<unsigned>(g) << 16) | (value & 0xffff); }
-    unsigned value;
+    explicit CFilter(unsigned v) : uiFilter(v) {}
+    unsigned short GetGroup() const { return static_cast<unsigned short>(uiFilter >> 16); }
+    void SetGroup(unsigned short g) { uiFilter = (static_cast<unsigned>(g) << 16) | (uiFilter & 0xffff); }
+    unsigned uiFilter;
 };
 
 extern float fBS2HkScaleSC_FlameProjectile;
@@ -310,7 +310,7 @@ public:
         start(3) = 0;
         npCastQuery.m_ray.setEndPoints(start, end, hkSimdFloat32::getConstant<HK_QUADREAL_1>());
     }
-    void SetFilter(CFilter aFilter) { npCastQuery.m_filterData.m_collisionFilterInfo = aFilter.value; }
+    void SetFilter(CFilter aFilter) { npCastQuery.m_filterData.m_collisionFilterInfo = aFilter.uiFilter; }
     void SetCollector(hknpAllHitsCollector* apCollector) {
         pnpCollector = apCollector;
         eCollectorType = bhkPickData_COLLECTOR_TYPE::ALL_HIT;
@@ -429,8 +429,8 @@ public:
     IAnimationGraphManagerHolder animHolder;
     char pad50[0x68];
     TESObjectCELL* pParentCell;
-    NiPoint3A angle;
-    NiPoint3A location;
+    NiPoint3A data_Angle;
+    NiPoint3A data_Location;
     char padE0[0xc8];
     ObjectRefHandle hShooter;
     char pad1ac[0x74];
@@ -473,12 +473,12 @@ bool FlameProjectile::RunTargetPick()
     NiPoint3 pickPoints[4];
     bool bResult = false;
     bhkPickData pd;
-    NiPoint3 origin = location;
+    NiPoint3 origin = data_Location;
     NiPoint3 direction;
     NiPointer<TESObjectREFR> spshooter;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ObjectRefHandle(hShooter), spshooter);
     Actor* pActor = spshooter ? spshooter->AsActor() : 0;
-    MovementUtils_ComputeDirectionFromEulerAngles(angle, direction);
+    MovementUtils_ComputeDirectionFromEulerAngles(data_Angle, direction);
     if (pActor)
         origin -= direction * 64.0f;
 
@@ -486,7 +486,7 @@ bool FlameProjectile::RunTargetPick()
     if (pActor)
         filter.SetGroup(pActor->GetCollisionFilter().GetGroup());
 
-    Projectile_GetConeEndpoints(pickPoints, 3, origin, angle.z, angle.x, fConeAngle, Projectile_GetProjectileBase(this)->fRange, BSRandom_FloatTwoPi());
+    Projectile_GetConeEndpoints(pickPoints, 3, origin, data_Angle.z, data_Angle.x, fConeAngle, Projectile_GetProjectileBase(this)->fRange, BSRandom_FloatTwoPi());
     float fMaxRange = fRange;
     pickPoints[3] = origin + direction * (fMaxRange - fDistanceMoved);
     pd.SetFilter(filter);

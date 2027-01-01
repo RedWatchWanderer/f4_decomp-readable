@@ -153,24 +153,24 @@ private:
 };
 
 struct MovementHandlerOutputDataSmallDelta {
-    NiPoint3A movementAngles;
-    NiPoint3A angularVelocity;
-    __declspec(align(16)) float speed;
-    __declspec(align(16)) float deltaTime;
+    NiPoint3A MovementRotation;
+    NiPoint3A RotationSpeed;
+    __declspec(align(16)) float fMovementSpeed;
+    __declspec(align(16)) float fTimeDelta;
 
     MovementHandlerOutputDataSmallDelta& operator=(const MovementHandlerOutputDataSmallDelta& other)
     {
-        movementAngles = other.movementAngles;
-        angularVelocity = other.angularVelocity;
-        speed = other.speed;
-        deltaTime = other.deltaTime;
+        MovementRotation = other.MovementRotation;
+        RotationSpeed = other.RotationSpeed;
+        fMovementSpeed = other.fMovementSpeed;
+        fTimeDelta = other.fTimeDelta;
         return *this;
     }
 };
 
 struct MovementTweenerOutputData {
-    NiPoint3 additiveVelocity;
-    NiPoint3 additiveRotation;
+    NiPoint3 Velocity;
+    NiPoint3 RotationSpeed;
 };
 
 namespace VelocityObstacle {
@@ -192,11 +192,11 @@ struct MovementUpdateDataSmallDelta {
     explicit MovementUpdateDataSmallDelta(float deltaTime);
 
     char updateHeader[0x10];
-    BSTObjectArena<VelocityObstacle::ObstacleMovingSphere, BSTObjectArenaScrapAlloc, 32> movingObstacles;
-    BSTObjectArena<VelocityObstacle::ObstaclePolygon, BSTObjectArenaScrapAlloc, 32> polygonObstacles;
+    BSTObjectArena<VelocityObstacle::ObstacleMovingSphere, BSTObjectArenaScrapAlloc, 32> HandlerUpdateData_MovingSphereObstacles;
+    BSTObjectArena<VelocityObstacle::ObstaclePolygon, BSTObjectArenaScrapAlloc, 32> HandlerUpdateData_PolygonObstacles;
     char handlerData[0x60];
-    MovementHandlerOutputDataSmallDelta handlerOutput;
-    MovementTweenerOutputData tweenerOutput;
+    MovementHandlerOutputDataSmallDelta HandlerOutputData;
+    MovementTweenerOutputData TweenerOutputData;
 };
 
 
@@ -265,8 +265,8 @@ private:
         uintptr_t pointerAndActive;
     };
 
-    uint32_t refCount;
-    BSTSmallArray<ActiveArbiterSmartPtr, 2> arbiters;
+    uint32_t uiRefCount;
+    BSTSmallArray<ActiveArbiterSmartPtr, 2> spArbitersA;
     char controllerData[0xe8];
     MovementPostUpdateArbiter* postUpdateArbiter;
 };
@@ -277,16 +277,16 @@ void MovementControllerAI::UpdateSmallDelta(float afDeltaTime, MovementHandlerOu
 {
     BeginUpdate();
     MovementUpdateDataSmallDelta updateData(afDeltaTime);
-    for (uint32_t index = 0; index < arbiters.GetSize(); ++index) {
-        MovementArbiter* arbiter = arbiters[index].Get();
-        if (arbiters[index].IsActive())
+    for (uint32_t index = 0; index < spArbitersA.GetSize(); ++index) {
+        MovementArbiter* arbiter = spArbitersA[index].Get();
+        if (spArbitersA[index].IsActive())
             arbiter->UpdateSmallDelta(updateData);
     }
     if (postUpdateArbiter)
         postUpdateArbiter->UpdateSmallDelta(updateData);
 
-    arRetData = updateData.handlerOutput;
-    arOutTweenerData = updateData.tweenerOutput;
+    arRetData = updateData.HandlerOutputData;
+    arOutTweenerData = updateData.TweenerOutputData;
     EndUpdate();
 }
 }   // namespace ns_MovementControllerAI_UpdateSmallDelta
@@ -314,14 +314,14 @@ struct LockGuard {
 
 struct MovementControllerAI {
     char unk000[0x48];
-    char table[0xc0];
+    char Interfaces[0xc0];
     char unk108[0x08];
 };
 
 bool MovementControllerAI_RegisterInterface(MovementControllerAI* self, void* arInterfaceType, void* arInterface)
 {
     LockGuard guard(&self->unk108);
-    BSTArray_Add_IMovementInterface(&self->table, arInterfaceType, arInterface);
+    BSTArray_Add_IMovementInterface(&self->Interfaces, arInterfaceType, arInterface);
     return true;
 }
 }   // namespace ns_MovementControllerAI_RegisterInterface
@@ -346,7 +346,7 @@ struct InterfaceArray {
         InterfaceEntry* heap;
         InterfaceEntry local[11];
     };
-    uint32_t size;
+    uint32_t iSize;
 };
 
 void BSTArray_Remove_IMovementInterface(InterfaceArray* array, uint32_t index, uint32_t count);
@@ -374,7 +374,7 @@ void MovementControllerAI::MovementControllerAI_UnregisterInterface(const BSFixe
     WriteLockGuard guard(InterfacesLock);
     InterfaceArray& interfaces = Interfaces;
     uint32_t index = 0xFFFFFFFF;
-    for (uint32_t i = 0; i < interfaces.size && index == 0xFFFFFFFF; ++i) {
+    for (uint32_t i = 0; i < interfaces.iSize && index == 0xFFFFFFFF; ++i) {
         InterfaceEntry* items = (interfaces.capacity & 0x80000000) ? interfaces.local : interfaces.heap;
         if (arInterfaceType.pData == items[i].type.pData) {
             index = i;
@@ -671,14 +671,14 @@ struct MovementControllerLoadedSetDescription
 
 
 // The creator table of the agent factory manager (a scatter table with 64 entries in place).  src: reasoned
-struct AgentFactoryEntry
+struct BSTScatterTableEntry
 {
-    BSFixedString key;
-    IBSTCreator<MovementAgent>* pCreator;
-    AgentFactoryEntry* pNext;
+    BSFixedString Key;
+    IBSTCreator<MovementAgent>* Value;
+    BSTScatterTableEntry* pNext;
 };
 
-struct AgentFactoryManager
+struct BSTFactoryManager
 {
     IBSTCreator<MovementAgent>* GetFactory(const BSFixedString& arName);
     static MovementAgent* Create(const BSFixedString& arName);
@@ -686,11 +686,11 @@ struct AgentFactoryManager
     unsigned int unknown000;
     unsigned int uiSize;
     unsigned int uiFree;
-    unsigned int uiCapacity;
+    unsigned int Factories_uiSize;
     unsigned __int64 unknown010;
-    AgentFactoryEntry* pSentinel;
-    AgentFactoryEntry localEntries[64];
-    AgentFactoryEntry* pEntries;
+    BSTScatterTableEntry* Factories_pTerminator;
+    BSTScatterTableEntry Factories_Buffer[64];
+    BSTScatterTableEntry* Factories_pTable;
 };
 
 struct ArbiterFactoryManager;
@@ -715,23 +715,23 @@ inline MovementArbiter* ArbiterFactoryManager::Create(const BSFixedString& arNam
 }
 
 void BSCRC32_GenerateCRC_uint64(unsigned int& arCRC, unsigned __int64 auiKey, unsigned int auiSeed); // BSCRC32::GenerateCRC
-AgentFactoryManager* BSTSingletonImplicit_QInstance_MovementAgent(); // the agent factory manager's QInstance
+BSTFactoryManager* BSTSingletonImplicit_QInstance_MovementAgent(); // the agent factory manager's QInstance
 
 // Q14: the scatter-table lookup the game inlines, a stand-in reading what the real one reads
-inline IBSTCreator<MovementAgent>* AgentFactoryManager::GetFactory(const BSFixedString& arName)
+inline IBSTCreator<MovementAgent>* BSTFactoryManager::GetFactory(const BSFixedString& arName)
 {
     unsigned int crc;
     BSCRC32_GenerateCRC_uint64(crc, reinterpret_cast<unsigned __int64>(arName.pData), 0);
-    AgentFactoryEntry* pFound = 0;
-    if (pEntries)
+    BSTScatterTableEntry* pFound = 0;
+    if (Factories_pTable)
     {
-        AgentFactoryEntry* pEntry = &pEntries[crc & (uiCapacity - 1)];
+        BSTScatterTableEntry* pEntry = &Factories_pTable[crc & (Factories_uiSize - 1)];
         if (pEntry && pEntry->pNext)
         {
             bool bDone = false;
             do
             {
-                if (pEntry->key.pData == arName.pData)
+                if (pEntry->Key.pData == arName.pData)
                 {
                     pFound = pEntry;
                     bDone = true;
@@ -739,17 +739,17 @@ inline IBSTCreator<MovementAgent>* AgentFactoryManager::GetFactory(const BSFixed
                 else
                 {
                     pEntry = pEntry->pNext;
-                    if (!pEntry || pEntry == pSentinel)
+                    if (!pEntry || pEntry == Factories_pTerminator)
                         bDone = true;
                 }
             } while (!bDone);
         }
     }
-    return pFound ? pFound->pCreator : 0;
+    return pFound ? pFound->Value : 0;
 }
 
 // Q14: the factory manager's create, a stand-in over the inlined lookup above
-inline MovementAgent* AgentFactoryManager::Create(const BSFixedString& arName)
+inline MovementAgent* BSTFactoryManager::Create(const BSFixedString& arName)
 {
     MovementAgent* pAgent = 0;
     IBSTCreator<MovementAgent>* pCreator = BSTSingletonImplicit_QInstance_MovementAgent()->GetFactory(arName);
@@ -883,7 +883,7 @@ bool MovementControllerAI::LoadSet(const MovementControllerLoadedSetDescription&
             }
             else
             {
-                BSTSmartPointer<MovementAgent, BSTSmartPointerIntrusiveRefCount> spAgent(AgentFactoryManager::Create(arSetDescription.Agents[i]));
+                BSTSmartPointer<MovementAgent, BSTSmartPointerIntrusiveRefCount> spAgent(BSTFactoryManager::Create(arSetDescription.Agents[i]));
                 result = spAgent != 0;
                 if (result)
                     newAgentArray.Add(spAgent, false);
@@ -1067,11 +1067,11 @@ class BSPathingStreamSimpleBufferRead : public BSPathingStreamRead
 {
 public:
     virtual ~BSPathingStreamSimpleBufferRead() {}
-    BSPathingStreamSimpleBufferRead(const void* buffer, unsigned int size) : pBuffer(buffer), pCurrent(buffer), uiSize(size) {}
+    BSPathingStreamSimpleBufferRead(const void* buffer, unsigned int size) : pBuffer(buffer), pPointer(buffer), uiBufferSize(size) {}
 
     const void* pBuffer;
-    const void* pCurrent;
-    unsigned int uiSize;
+    const void* pPointer;
+    unsigned int uiBufferSize;
     unsigned int unknown01c;
 };
 
@@ -1172,7 +1172,7 @@ public:
     virtual void LoadGame();
     virtual void AddAgent(MovementControllerAI::ActiveAgentSmartPtr& agent);
 
-    long refCount;
+    long uiRefCount;
     unsigned int unknown00c;
     const IMovementState* pMovementState;
 };
@@ -1189,7 +1189,7 @@ public:
     virtual void Activate();
     virtual void Init(BSPathingStreamRead& initStream);
 
-    long refCount;
+    long uiRefCount;
     unsigned int unknown00c;
     const IMovementState* pMovementState;
 };
@@ -1198,7 +1198,7 @@ MovementControllerAI::ActiveArbiterSmartPtr::ActiveArbiterSmartPtr(const ActiveA
 {
     pPtr = (MovementArbiter*)((unsigned __int64)other.pPtr & ~(unsigned __int64)1);
     if (pPtr)
-        _InterlockedIncrement(&pPtr->refCount);
+        _InterlockedIncrement(&pPtr->uiRefCount);
 }
 
 MovementControllerAI::ActiveArbiterSmartPtr::~ActiveArbiterSmartPtr()
@@ -1206,7 +1206,7 @@ MovementControllerAI::ActiveArbiterSmartPtr::~ActiveArbiterSmartPtr()
     MovementArbiter* pObject = pPtr; // Q14: the pointer read once, so the release tests it once
     if (pObject)
     {
-        if (_InterlockedDecrement(&pObject->refCount) == 0)
+        if (_InterlockedDecrement(&pObject->uiRefCount) == 0)
             delete pObject;
     }
 }
@@ -1220,7 +1220,7 @@ MovementControllerAI::ActiveAgentSmartPtr::ActiveAgentSmartPtr(const ActiveAgent
 {
     pPtr = (MovementAgent*)((unsigned __int64)other.pPtr & ~(unsigned __int64)1);
     if (pPtr)
-        _InterlockedIncrement(&pPtr->refCount);
+        _InterlockedIncrement(&pPtr->uiRefCount);
 }
 
 MovementControllerAI::ActiveAgentSmartPtr::~ActiveAgentSmartPtr()
@@ -1228,7 +1228,7 @@ MovementControllerAI::ActiveAgentSmartPtr::~ActiveAgentSmartPtr()
     MovementAgent* pObject = pPtr; // Q14: the pointer read once, so the release tests it once
     if (pObject)
     {
-        if (_InterlockedDecrement(&pObject->refCount) == 0)
+        if (_InterlockedDecrement(&pObject->uiRefCount) == 0)
             delete pObject;
     }
 }
@@ -1531,8 +1531,8 @@ struct MovementControllerActiveSetDescription {
     char parameters[16];
   };
 
-  BSTSmallArray<Description, 8> arbiters;
-  BSTSmallArray<Description, 32> agents;
+  BSTSmallArray<Description, 8> Arbiters;
+  BSTSmallArray<Description, 32> Agents;
 };
 
 struct MovementArbiter {
@@ -1594,8 +1594,8 @@ bool MovementControllerAI::BuildDescriptionDeltas(
     arbitersCopy.Add(NamedIndex(name.QString(), i));
   }
 
-  for (unsigned i = 0; success && i < arSetDescription.arbiters.size; ++i) {
-    const char *name = arSetDescription.arbiters[i].name.QString();
+  for (unsigned i = 0; success && i < arSetDescription.Arbiters.size; ++i) {
+    const char *name = arSetDescription.Arbiters[i].name.QString();
     unsigned found = arbitersCopy.FindName(name);
     success = found != ~0u;
     if (success) {
@@ -1624,8 +1624,8 @@ bool MovementControllerAI::BuildDescriptionDeltas(
     agentsCopy.Add(NamedIndex(name.QString(), i));
   }
 
-  for (unsigned i = 0; success && i < arSetDescription.agents.size; ++i) {
-    const char *name = arSetDescription.agents[i].name.QString();
+  for (unsigned i = 0; success && i < arSetDescription.Agents.size; ++i) {
+    const char *name = arSetDescription.Agents[i].name.QString();
     unsigned found = agentsCopy.FindName(name);
     success = found != ~0u;
     if (success) {
@@ -1651,9 +1651,9 @@ bool MovementControllerAI::BuildDescriptionDeltas(
   if (success)
     success =
         arOutAgentsActiveInDescription.QSize() + arOutAgentsNotActiveInDescription.QSize() ==
-            arSetDescription.agents.size &&
+            arSetDescription.Agents.size &&
         arOutArbitersActiveInDescription.QSize() + arOutArbitersNotActiveInDescription.QSize() ==
-            arSetDescription.arbiters.size;
+            arSetDescription.Arbiters.size;
   return success;
 }
 }   // namespace ns_MovementControllerAI_BuildDescriptionDeltas
@@ -1670,27 +1670,27 @@ class Unknown_Object {
 public:
     virtual ~Unknown_Object();
 
-    uint32_t refCount;
+    uint32_t uiRefCount;
 };
 
 // Holds a reference to an Unknown_Object.
 class Unknown_Ref {
 public:
-    Unknown_Ref(const Unknown_Ref& other) : object(other.object)
+    Unknown_Ref(const Unknown_Ref& other) : pPtr(other.pPtr)
     {
-        if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+        if (pPtr) {
+            _InterlockedIncrement(reinterpret_cast<long*>(&pPtr->uiRefCount));
         }
     }
     ~Unknown_Ref()
     {
-        Unknown_Object* held = object;
-        if (held && !_InterlockedDecrement(reinterpret_cast<long*>(&held->refCount))) {
+        Unknown_Object* held = pPtr;
+        if (held && !_InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount))) {
             delete held;
         }
     }
 
-    Unknown_Object* object;
+    Unknown_Object* pPtr;
 };
 
 // An item of the array: a held object whose pointer carries a flag in its lowest bit.
@@ -1701,7 +1701,7 @@ struct Unknown_Item {
         Bits() |= static_cast<uintptr_t>(flag);
     }
 
-    uintptr_t& Bits() { return *reinterpret_cast<uintptr_t*>(&ref.object); }
+    uintptr_t& Bits() { return *reinterpret_cast<uintptr_t*>(&ref.pPtr); }
 
     Unknown_Ref ref;
 };
@@ -1733,10 +1733,10 @@ public:
     Unknown_Item* Data()
     {
         void* items;
-        if (allocator.capacity & 0x80000000) {
-            items = &allocator.heapData;
+        if (ExtendedBuffer.capacity & 0x80000000) {
+            items = &ExtendedBuffer.heapData;
         } else {
-            items = allocator.heapData;
+            items = ExtendedBuffer.heapData;
         }
         return static_cast<Unknown_Item*>(items);
     }
@@ -1744,7 +1744,7 @@ public:
 
     uint32_t BSTArray_Add_MovementAgent(Unknown_Ref ref, bool flag);
 
-    Unknown_Allocator allocator;
+    Unknown_Allocator ExtendedBuffer;
     BSTArrayBase base;
 };
 
@@ -1753,8 +1753,8 @@ uint32_t Unknown::BSTArray_Add_MovementAgent(Unknown_Ref ref, bool flag)
 {
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable;
-    functor.allocator = &allocator;
-    uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity & 0x7fffffff, 8);
+    functor.allocator = &ExtendedBuffer;
+    uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), ExtendedBuffer.capacity & 0x7fffffff, 8);
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xffffffff) {
         Unknown_Construct(&(*this)[index], ref, flag);
@@ -1916,8 +1916,8 @@ enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
 template <class A, class B> struct BSTTuple {
-  A first;
-  B second;
+  A First;
+  B Second;
 };
 
 template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -1944,7 +1944,7 @@ public:
   virtual void unresolved_vfunc_13();
   virtual void unresolved_vfunc_14();
   virtual void unresolved_vfunc_15();
-  virtual void DetachAgent(class BSTSmartPointerMovementAgent &arAgent);
+  virtual void DetachAgent(class MovementControllerAI_KillAgentFunctor_DetachAgentFromArbiter &arAgent);
   long refCount;
 };
 
@@ -1961,19 +1961,19 @@ public:
   virtual void Kill0();
   virtual void Kill1();
   virtual void Kill2();
-  long refCount;
+  long uiRefCount;
 };
 
-class BSTSmartPointerMovementAgent {
+class MovementControllerAI_KillAgentFunctor_DetachAgentFromArbiter {
 public:
   MovementAgent *pObject;
-  explicit BSTSmartPointerMovementAgent(MovementAgent *apObject) : pObject(apObject) {
+  explicit MovementControllerAI_KillAgentFunctor_DetachAgentFromArbiter(MovementAgent *apObject) : pObject(apObject) {
     if (apObject)
-      _InterlockedIncrement(&apObject->refCount);
+      _InterlockedIncrement(&apObject->uiRefCount);
   }
-  ~BSTSmartPointerMovementAgent() {
+  ~MovementControllerAI_KillAgentFunctor_DetachAgentFromArbiter() {
     MovementAgent *pagent = pObject;
-    if (pagent && _InterlockedDecrement(&pagent->refCount) == 0)
+    if (pagent && _InterlockedDecrement(&pagent->uiRefCount) == 0)
       delete pagent;
   }
   operator MovementAgent *() const { return pObject; }
@@ -1982,17 +1982,17 @@ public:
 
 // @f4-second-body 0x1424f3200
 unsigned int TupleFirstIndexMapping(const BSTTuple<unsigned int, unsigned int> &arTuple) {
-  return arTuple.first;
+  return arTuple.First;
 }
 
 class MovementControllerAI {
 public:
   class ActiveAgentSmartPtr {
   public:
-    uintptr_t taggedPointer;
-    MovementAgent *Get() const { return reinterpret_cast<MovementAgent *>(taggedPointer & ~uintptr_t(1)); }
+    uintptr_t uiPtrAndFlagsStorage;
+    MovementAgent *Get() const { return reinterpret_cast<MovementAgent *>(uiPtrAndFlagsStorage & ~uintptr_t(1)); }
     MovementAgent *operator->() const { return Get(); }
-    void ClearFlag() { taggedPointer &= ~uintptr_t(1); }
+    void ClearFlag() { uiPtrAndFlagsStorage &= ~uintptr_t(1); }
   };
   class ActiveArbiterSmartPtr {
   public:
@@ -2016,7 +2016,7 @@ public:
 
   struct KillAgentFunctor {
     struct DetachAgentFromArbiter {
-      BSTSmartPointerMovementAgent spAgent;
+      MovementControllerAI_KillAgentFunctor_DetachAgentFromArbiter spAgent;
       explicit DetachAgentFromArbiter(MovementAgent *apAgent) : spAgent(apAgent) {}
       BSContainer::ForEachResult operator()(MovementArbiter *apArbiter) {
         if (spAgent->CanDetach(apArbiter->GetArbiterType()))

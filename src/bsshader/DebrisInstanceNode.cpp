@@ -65,24 +65,24 @@ namespace ns_NVFlex_DebrisInstanceNode_CopyMembers {
 // src: Fallout 3 / New Vegas twin (Gamebryo NiRefObject)
 struct NiRefObject {
     void** vtbl;    // 0x00
-    long refCount;  // 0x08
+    long m_uiRefCount;  // 0x08
 };
 
 // A smart pointer to a reference-counted object.  Copying one takes a
 // reference on the new object and releases the old one.  src: Fallout 3 /
 // New Vegas twin (Gamebryo NiPointer)
 struct NiPointer {
-    NiRefObject* object;  // 0x00
+    NiRefObject* m_pObject;  // 0x00
 
     NiPointer& operator=(const NiPointer& other)
     {
-        NiRefObject* old = object;
-        NiRefObject* src = other.object;
+        NiRefObject* old = m_pObject;
+        NiRefObject* src = other.m_pObject;
         if (old != src) {
             if (src != 0) {
-                _InterlockedIncrement(&src->refCount);
+                _InterlockedIncrement(&src->m_uiRefCount);
             }
-            object = src;
+            m_pObject = src;
             if (old != 0) {
                 reinterpret_cast< ::NiRefObject*>(old)->DecRefCount();
             }
@@ -104,9 +104,9 @@ struct __declspec(align(16)) DebrisInstanceState {
 // A Flex debris instance node.  src: RTTI (??_7DebrisInstanceNode@NVFlex@@6B@)
 struct DebrisInstanceNode {
     uint8_t base000[0x140];      // 0x000  the node part the base copy routine owns
-    uint64_t unknown140;         // 0x140
-    NiPointer pointer148;        // 0x148
-    DebrisInstanceState state;   // 0x150
+    uint64_t m_key;         // 0x140
+    NiPointer m_geom;        // 0x148
+    DebrisInstanceState m_data;   // 0x150
     uint8_t unknown1E0[0x10];    // 0x1E0
 
     void CopyTo(DebrisInstanceNode* dest) const;
@@ -119,9 +119,9 @@ extern "C" void BSNiNode_CopyMembers(const DebrisInstanceNode* src, DebrisInstan
 void DebrisInstanceNode::CopyTo(DebrisInstanceNode* dest) const
 {
     BSNiNode_CopyMembers(this, dest);
-    dest->unknown140 = unknown140;
-    dest->pointer148 = pointer148;
-    dest->state = state;
+    dest->m_key = m_key;
+    dest->m_geom = m_geom;
+    dest->m_data = m_data;
 }
 }   // namespace ns_NVFlex_DebrisInstanceNode_CopyMembers
 
@@ -138,7 +138,7 @@ struct DebrisInstanceNode
 {
 	void** pVtable;
 	char pad08[0x140];
-	NiRefObject* p148;
+	NiRefObject* m_geom;
 };
 extern void* NVFlex_DebrisInstanceNode_vftable[];
 void BSNiNode_dtor(DebrisInstanceNode* apThis);
@@ -146,7 +146,7 @@ void BSNiNode_dtor(DebrisInstanceNode* apThis);
 void NVFlex_DebrisInstanceNode_dtor(DebrisInstanceNode* apThis)
 {
 	apThis->pVtable = NVFlex_DebrisInstanceNode_vftable;
-	if (NiRefObject* p148 = apThis->p148)
+	if (NiRefObject* p148 = apThis->m_geom)
 	{
 		if (_InterlockedDecrement(&p148->m_uiRefCount) == 0)
 			p148->DeleteThis();
@@ -177,7 +177,7 @@ struct BSGeometry
 struct DebrisInstanceNode
 {
     unsigned char objectState[0x148];
-    BSGeometry* state;
+    BSGeometry* m_geom;
 
     void NVFlex_DebrisInstanceNode_UpdateDownwardPass(NiUpdateData& update, uint32_t phase);
 };
@@ -188,7 +188,7 @@ void NVFlex_DebrisInstanceNode_CacheProperties(DebrisInstanceNode* object);
 void DebrisInstanceNode::NVFlex_DebrisInstanceNode_UpdateDownwardPass(NiUpdateData& data, uint32_t phase)
 {
     NiNode_UpdateDownwardPass(this, &data, phase);
-    if ((data.flags & 1) && state->NeedsRefresh())
+    if ((data.flags & 1) && m_geom->NeedsRefresh())
         NVFlex_DebrisInstanceNode_CacheProperties(this);
 }
 }   // namespace ns_NVFlex_DebrisInstanceNode_UpdateDownwardPass
@@ -248,7 +248,7 @@ class DebrisInstanceNode : public BSNiNode
 {
 public:
     uint8_t pad008[0x100];
-    unsigned __int64 m_flags;
+    unsigned __int64 m_uFlags;
     uint8_t pad110[0x38];
     void* m_geom;
 };
@@ -257,7 +257,7 @@ public:
 void UpdateRigidDownwardPass(DebrisInstanceNode* node, NiUpdateData& data, unsigned int flags)
 {
     NiNode_UpdateRigidDownwardPass(node, data, flags);
-    if (((uint8_t)(node->m_flags >> 3) & 1) != 0) {
+    if (((uint8_t)(node->m_uFlags >> 3) & 1) != 0) {
         unsigned __int64* geomFlags = (unsigned __int64*)node->m_geom;
         if (((uint8_t)(geomFlags[0x108 / 8] >> 0x2e) & 1) != 0) {
             NVFlex_DebrisInstanceNode_CacheProperties(node);
@@ -558,7 +558,7 @@ struct NiRefObject
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    volatile long references;
+    volatile long m_uiRefCount;
 };
 
 struct SceneNode
@@ -571,7 +571,7 @@ namespace NVFlex
 {
     struct DebrisInstanceNode : SceneNode
     {
-        NiRefObject* instanceData;
+        NiRefObject* m_geom;
     };
 }
 
@@ -586,8 +586,8 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned
 NVFlex::DebrisInstanceNode* NVFlex_DebrisInstanceNode_scalar_deleting_dtor(NVFlex::DebrisInstanceNode* node, uint32_t flags)
 {
     node->dispatch = NVFlex_DebrisInstanceNode_vftable;
-    NiRefObject* instance = node->instanceData;
-    if (instance && !_InterlockedDecrement(&instance->references))
+    NiRefObject* instance = node->m_geom;
+    if (instance && !_InterlockedDecrement(&instance->m_uiRefCount))
         instance->DeleteThis();
 
     BSNiNode_dtor(node);
@@ -619,11 +619,11 @@ const void* BGSProcedureRangeExecState::NVFlex_DebrisInstanceNode_GetRTTI() cons
 
 // @f4 0x1428350e0  gamebryo/corelibs/nimain/nismartpointer.h:191
 struct UnkObject {
-    void* unk00;
+    void* m_pObject;
 };
 
 void* NiPointer_BSTextureSet_getPtr(UnkObject* self) {
-    return self->unk00;
+    return self->m_pObject;
 }
 
 // @f4 0x142b4bd70  bsshader/DebrisInstanceNode.cpp:31

@@ -17,7 +17,7 @@
 namespace ns_MovementAgentSaveLoadCompatibility_InitSDM {
 struct FactoryDispatch;
 struct Creator { const FactoryDispatch* dispatch; };
-struct Entry { FixedString key; Creator* value; Entry* next; };
+struct Entry { FixedString Key; Creator* Value; Entry* pNext; };
 struct Registry {
     unsigned flags, capacity, freeCount, lastFree;
     Entry* sentinel;

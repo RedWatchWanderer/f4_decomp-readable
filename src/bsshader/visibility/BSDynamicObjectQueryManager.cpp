@@ -148,13 +148,13 @@ void BSDynamicObjectQueryManager::KillSDM()
 
 // @f4 0x14286e8c0  bsshader/visibility/BSDynamicObjectQueryManager.cpp:546
 namespace ns_BSDynamicObjectQueryManager_ExecuteQuery_OcclusionBuffer {
-struct BSTSet_NiAVObject { char pad00[0xc]; unsigned int uiSize; unsigned int uiFree; };   // the members used here
+struct BSTSet_NiAVObject_ptr { char pad00[0xc]; unsigned int uiSize; unsigned int uiFree; };   // the members used here
 
-uint64_t BSDynamicObjectQueryManager_ExecuteQuery_Umbra_OcclusionBuffer(BSTSet_NiAVObject*, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
+uint64_t BSDynamicObjectQueryManager_ExecuteQuery_Umbra_OcclusionBuffer(BSTSet_NiAVObject_ptr*, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 extern uint64_t BSDynamicObjectQueryManager_pUmbraOcclusionBuffer;
 
-uint64_t BSDynamicObjectQueryManager_ExecuteQuery_OcclusionBuffer(BSTSet_NiAVObject* aDynamicObjectsA, uint64_t apCamera, uint64_t apUmbraObject, uint64_t aUpdateFadeNodes, uint64_t apOUTVisibleObjects, uint64_t apOUTDynamicObjectBoundsA)
+uint64_t BSDynamicObjectQueryManager_ExecuteQuery_OcclusionBuffer(BSTSet_NiAVObject_ptr* aDynamicObjectsA, uint64_t apCamera, uint64_t apUmbraObject, uint64_t aUpdateFadeNodes, uint64_t apOUTVisibleObjects, uint64_t apOUTDynamicObjectBoundsA)
 {
     const uint32_t value1 = aDynamicObjectsA->uiSize;
     const uint32_t value2 = aDynamicObjectsA->uiFree;
@@ -170,13 +170,13 @@ uint64_t BSDynamicObjectQueryManager_ExecuteQuery_OcclusionBuffer(BSTSet_NiAVObj
 
 // @f4 0x14286e910  bsshader/visibility/BSDynamicObjectQueryManager.cpp:566
 namespace ns_BSDynamicObjectQueryManager_ExecuteQuery_ShadowCullerExt {
-struct BSTSet_NiAVObject { char pad00[0xc]; unsigned int uiSize; unsigned int uiFree; };   // the members used here
+struct BSTSet_NiAVObject_ptr { char pad00[0xc]; unsigned int uiSize; unsigned int uiFree; };   // the members used here
 
-uint64_t BSDynamicObjectQueryManager_ExecuteQuery_Umbra_ShadowCullerExt(BSTSet_NiAVObject*, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
+uint64_t BSDynamicObjectQueryManager_ExecuteQuery_Umbra_ShadowCullerExt(BSTSet_NiAVObject_ptr*, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 extern uint64_t BSDynamicObjectQueryManager_pUmbraShadowCullerExt;
 
-uint64_t BSDynamicObjectQueryManager_ExecuteQuery_ShadowCullerExt(BSTSet_NiAVObject* aDynamicObjectsA, uint64_t apCamera, uint64_t apUmbraObject, uint64_t aUpdateFadeNodes, uint64_t apOUTVisibleObjects, uint64_t apOUTDynamicObjectBoundsA)
+uint64_t BSDynamicObjectQueryManager_ExecuteQuery_ShadowCullerExt(BSTSet_NiAVObject_ptr* aDynamicObjectsA, uint64_t apCamera, uint64_t apUmbraObject, uint64_t aUpdateFadeNodes, uint64_t apOUTVisibleObjects, uint64_t apOUTDynamicObjectBoundsA)
 {
     const uint32_t value1 = aDynamicObjectsA->uiSize;
     const uint32_t value2 = aDynamicObjectsA->uiFree;
@@ -262,8 +262,8 @@ extern BSTArrayBase BSDynamicObjectQueryManager_QueriesA_iSize;
 struct Range
 {
     char pad00[4];
-    uint32_t end;               // 0x04
-    uint32_t begin;             // 0x08
+    uint32_t uiSize;               // 0x04
+    uint32_t uiFree;             // 0x08
 };
 
 struct Result
@@ -273,7 +273,7 @@ struct Result
 
 struct Visitor
 {
-    Result* result;
+    Result* rFunctor;
 };
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t newCapacity, uint32_t itemSize);
 void BSTScatterTableBase_ForEachImpl_lambda_d6a3a9f1(Range* range, Visitor* visitor);
@@ -291,10 +291,10 @@ void Owner::BSDynamicObjectQueryManager_QueueQueries()
     Range* r = &range;
     BSDynamicObjectQueryManager_QueryIndex = 0;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&BSDynamicObjectQueryManager_QueriesA);
-    BSTArrayBase_SetAllocSize(&BSDynamicObjectQueryManager_QueriesA_iSize, functor, BSDynamicObjectQueryManager_QueriesA_uiAllocSize, r->end - r->begin, 0x28);
+    BSTArrayBase_SetAllocSize(&BSDynamicObjectQueryManager_QueriesA_iSize, functor, BSDynamicObjectQueryManager_QueriesA_uiAllocSize, r->uiSize - r->uiFree, 0x28);
     Result result = {};
     Visitor visitor;
-    visitor.result = &result;
+    visitor.rFunctor = &result;
     BSTScatterTableBase_ForEachImpl_lambda_d6a3a9f1(r, &visitor);
 }
 }   // namespace ns_BSDynamicObjectQueryManager_QueueQueries
@@ -491,10 +491,10 @@ struct DeferredTask
     BSFadeNode* node;
 };
 
-struct TaskBlock
+struct BSTObjectArena_Page
 {
-    DeferredTask tasks[512];
-    TaskBlock* next;
+    DeferredTask cBuffer[512];
+    BSTObjectArena_Page* pNext;
 };
 
 class DeferredTasks
@@ -503,22 +503,22 @@ public:
     void ProcessDeferredAddFadeNodeToLightTasks();
 
 private:
-    TaskBlock* m_blocks;
-    void* m_objectList;
-    void* m_actorList;
-    void* m_lightList;
-    void* m_nodeList;
-    DeferredTask* m_current;
-    unsigned int m_count;
+    BSTObjectArena_Page* AddFadeNodeToLightTaskArena_pHead;
+    void* AddFadeNodeToLightTaskArena_ppTail;
+    void* AddFadeNodeToLightTaskArena_pCurr;
+    void* AddFadeNodeToLightTaskArena_pAvail;
+    void* AddFadeNodeToLightTaskArena_pCurrAddPos;
+    DeferredTask* AddFadeNodeToLightTaskArena_pCurrHeadPos;
+    unsigned int AddFadeNodeToLightTaskArena_Size;
 };
 
 // src: PDB 1.10.155
 void DeferredTasks::ProcessDeferredAddFadeNodeToLightTasks()
 {
-    TaskBlock* block = m_blocks;
-    unsigned int count = m_count;
-    DeferredTask* task = m_current;
-    DeferredTask* end = block->tasks + 512;
+    BSTObjectArena_Page* block = AddFadeNodeToLightTaskArena_pHead;
+    unsigned int count = AddFadeNodeToLightTaskArena_Size;
+    DeferredTask* task = AddFadeNodeToLightTaskArena_pCurrHeadPos;
+    DeferredTask* end = block->cBuffer + 512;
 
     while (count != 0)
     {
@@ -530,11 +530,11 @@ void DeferredTasks::ProcessDeferredAddFadeNodeToLightTasks()
 
         if (task >= end)
         {
-            block = block->next;
+            block = block->pNext;
             if (block != 0)
             {
-                task = block->tasks;
-                end = block->tasks + 512;
+                task = block->cBuffer;
+                end = block->cBuffer + 512;
             }
         }
     }
@@ -543,16 +543,16 @@ void DeferredTasks::ProcessDeferredAddFadeNodeToLightTasks()
 
 // @f4 0x14286ed50  bsshader/visibility/BSDynamicObjectQueryManager.cpp:411
 namespace ns_BSDynamicObjectQueryManager_lambda_2672f6ee_operator_call {
-struct Pair {
-    void* first;   // 00
-    void* second;  // 08
+struct BSDynamicObjectQueryManager_AddFadeNodeToLightTask {
+    void* pLight;   // 00
+    void* pFadeNode;  // 08
 };
 void BSLight_AddFadeNode(void* first, void* second);
 
 // Calls BSLight_AddFadeNode with the pair and answers 1.
-uint32_t BSDynamicObjectQueryManager_lambda_2672f6ee_operator_call(void* unused, Pair* arAddFadeNodeToLightTask)
+uint32_t BSDynamicObjectQueryManager_lambda_2672f6ee_operator_call(void* unused, BSDynamicObjectQueryManager_AddFadeNodeToLightTask* arAddFadeNodeToLightTask)
 {
-    BSLight_AddFadeNode(arAddFadeNodeToLightTask->first, arAddFadeNodeToLightTask->second);
+    BSLight_AddFadeNode(arAddFadeNodeToLightTask->pLight, arAddFadeNodeToLightTask->pFadeNode);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSDynamicObjectQueryManager_lambda_2672f6ee_operator_call
@@ -561,15 +561,15 @@ uint32_t BSDynamicObjectQueryManager_lambda_2672f6ee_operator_call(void* unused,
 namespace ns_BSDynamicObjectQueryManager_lambda_2672f6ee_helper_func_cdecl {
 // BSDynamicObjectQueryManager_lambda_2672f6ee_helper_func_cdecl
 struct AddFadeNodeToLightTask {
-    void* first;
-    void* second;
+    void* pLight;
+    void* pFadeNode;
 };
 
 void BSLight_AddFadeNode(void* a, void* b);
 
 int BSDynamicObjectQueryManager_lambda_2672f6ee_helper_func_cdecl(AddFadeNodeToLightTask* arAddFadeNodeToLightTask)
 {
-    BSLight_AddFadeNode(arAddFadeNodeToLightTask->first, arAddFadeNodeToLightTask->second);
+    BSLight_AddFadeNode(arAddFadeNodeToLightTask->pLight, arAddFadeNodeToLightTask->pFadeNode);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSDynamicObjectQueryManager_lambda_2672f6ee_helper_func_cdecl
@@ -590,8 +590,8 @@ struct Element
 
 struct ElementBlock
 {
-	Element*      items[0x200];  // 0000
-	ElementBlock* next;          // 1000
+	Element*      cBuffer[0x200];  // 0000
+	ElementBlock* pNext;          // 1000
 };
 
 class ElementList
@@ -600,28 +600,28 @@ public:
 	void BSDynamicObjectQueryManager_ProcessRemoveFencedLightsTasks();
 
 	uint8_t       unk00[0x38];
-	ElementBlock* firstBlock;  // 38
+	ElementBlock* RemoveFencedLightsTaskArena_pHead;  // 38
 	uint8_t       unk40[0x20];
-	Element**     first;       // 60
-	uint32_t      count;       // 68
+	Element**     RemoveFencedLightsTaskArena_pCurrHeadPos;       // 60
+	uint32_t      RemoveFencedLightsTaskArena_Size;       // 68
 };
 
 void ElementList::BSDynamicObjectQueryManager_ProcessRemoveFencedLightsTasks()
 {
-	ElementBlock* block = firstBlock;
-	uint32_t remaining = count;
-	Element** it = first;
-	Element** end = block->items + 0x200;
+	ElementBlock* block = RemoveFencedLightsTaskArena_pHead;
+	uint32_t remaining = RemoveFencedLightsTaskArena_Size;
+	Element** it = RemoveFencedLightsTaskArena_pCurrHeadPos;
+	Element** end = block->cBuffer + 0x200;
 	while (remaining) {
 		Element* element = *it;
 		--remaining;
 		element->part.BSShaderPropertyLightData_RemoveFencedLights(element);
 		++it;
 		if (it >= end) {
-			block = block->next;
+			block = block->pNext;
 			if (block) {
-				it = block->items;
-				end = block->items + 0x200;
+				it = block->cBuffer;
+				end = block->cBuffer + 0x200;
 			}
 		}
 	}
@@ -650,7 +650,7 @@ struct RemoveFencedLightsTask;
 
 struct RemoveFencedLightsTask
 {
-	BSFadeNode* p0;
+	BSFadeNode* pFadeNode;
 };
 
 
@@ -659,7 +659,7 @@ void BSShaderPropertyLightData_RemoveFencedLights(void*, BSFadeNode*);
 
 unsigned int BSDynamicObjectQueryManager_lambda_3f31a65d_helper_func_cdecl(RemoveFencedLightsTask* arRemoveFencedLightsTask)
 {
-	BSShaderPropertyLightData_RemoveFencedLights(&arRemoveFencedLightsTask->p0->kLightData, arRemoveFencedLightsTask->p0);
+	BSShaderPropertyLightData_RemoveFencedLights(&arRemoveFencedLightsTask->pFadeNode->kLightData, arRemoveFencedLightsTask->pFadeNode);
 	return BSContainer::Continue;
 }
 }   // namespace ns_BSDynamicObjectQueryManager_lambda_3f31a65d_helper_func_cdecl
@@ -823,32 +823,32 @@ struct Unknown_Block {
 };
 
 // A list of entries kept in fixed-size blocks.
-struct Unknown_List {
+struct BSTObjectArena {
     Unknown_Block* BSTObjectArenaScrapAlloc_Allocate(uint64_t size);
 
     Unknown_Pair* Allocate()
     {
-        if (!current || cursor == current->items + kUnknown_BlockCount) {
-            Unknown_Block* block = freeBlocks;
+        if (!pCurr || pCurrAddPos == pCurr->items + kUnknown_BlockCount) {
+            Unknown_Block* block = pAvail;
             if (block) {
-                freeBlocks = block->next;
+                pAvail = block->next;
             } else {
                 block = BSTObjectArenaScrapAlloc_Allocate(sizeof(Unknown_Block));
             }
             if (block) {
                 block->next = nullptr;
-                *tail = block;
-                tail = &block->next;
+                *ppTail = block;
+                ppTail = &block->next;
             }
-            current = block;
-            cursor = block->items;
-            if (!first) {
-                first = block;
+            pCurr = block;
+            pCurrAddPos = block->items;
+            if (!pCurrHeadPos) {
+                pCurrHeadPos = block;
             }
         }
-        Unknown_Pair* slot = cursor;
-        ++count;
-        cursor = slot + 1;
+        Unknown_Pair* slot = pCurrAddPos;
+        ++Size;
+        pCurrAddPos = slot + 1;
         return slot;
     }
 
@@ -860,14 +860,14 @@ struct Unknown_List {
         }
     }
 
-    uint64_t unk00;
-    uint64_t unk08;
-    Unknown_Block** tail;
-    Unknown_Block* current;
-    Unknown_Block* freeBlocks;
-    Unknown_Pair* cursor;
-    Unknown_Block* first;
-    uint32_t count;
+    uint64_t pScrapHeap;
+    uint64_t pHead;
+    Unknown_Block** ppTail;
+    Unknown_Block* pCurr;
+    Unknown_Block* pAvail;
+    Unknown_Pair* pCurrAddPos;
+    Unknown_Block* pCurrHeadPos;
+    uint32_t Size;
 };
 
 // The allocator of a BSScrapArray.  src: RTTI (BSScrapArrayAllocator)
@@ -940,7 +940,7 @@ extern Unknown_Record* BSDynamicObjectQueryManager_QueriesA_pBuffer;
 extern uint32_t BSDynamicObjectQueryManager_QueriesA_iSize;
 
 // Gathers the pairs of every record into the list and, when an array is given, their triples into the array.
-void BSDynamicObjectQueryManager_ApplyQueryOutput(Unknown_List* arDynamicObjectSet, Unknown_Array* apDynamicBoundsA)
+void BSDynamicObjectQueryManager_ApplyQueryOutput(BSTObjectArena* arDynamicObjectSet, Unknown_Array* apDynamicBoundsA)
 {
     for (uint32_t i = 0; i < BSDynamicObjectQueryManager_QueriesA_iSize; ++i) {
         Unknown_Record* record = &BSDynamicObjectQueryManager_QueriesA_pBuffer[i];
@@ -1044,20 +1044,20 @@ void BSDynamicObjectQueryManager::Reset()
 
 // @f4 0x14286f370  bscore/BSTObjectArena.h:195
 namespace ns_BSTObjectArena_Add_RemoveFencedLightsTask {
-struct Object {
+struct BSTObjectArena {
     char pad00[0x30];
-    int32_t count;  // 30
+    int32_t Size;  // 30
 };
-void** BSTObjectArena_Reserve_RemoveFencedLightsTask(Object* object);
+void** BSTObjectArena_Reserve_RemoveFencedLightsTask(BSTObjectArena* object);
 
 // Adds a slot (BSTObjectArena_Reserve_RemoveFencedLightsTask), stores the value in it and returns its index.
-int32_t BSTObjectArena_Add_RemoveFencedLightsTask(Object* object, void* aP0)
+int32_t BSTObjectArena_Add_RemoveFencedLightsTask(BSTObjectArena* object, void* aP0)
 {
     void** slot = BSTObjectArena_Reserve_RemoveFencedLightsTask(object);
     if (slot) {
         *slot = aP0;
     }
-    return object->count - 1;
+    return object->Size - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_RemoveFencedLightsTask
 
@@ -1065,19 +1065,19 @@ int32_t BSTObjectArena_Add_RemoveFencedLightsTask(Object* object, void* aP0)
 namespace ns_BSTObjectArena_Add_AddFadeNodeToLightTask {
 extern "C" void* BSTObjectArena_Reserve_AddFadeNodeToLightTask(void* self);
 
-struct Cls {
+struct BSTObjectArena {
     uint8_t unk00[0x30];
-    uint32_t count;
+    uint32_t Size;
 };
 
-extern "C" uint32_t BSTObjectArena_Add_AddFadeNodeToLightTask(Cls* self, void* aP0, void* aP1)
+extern "C" uint32_t BSTObjectArena_Add_AddFadeNodeToLightTask(BSTObjectArena* self, void* aP0, void* aP1)
 {
     void* p = BSTObjectArena_Reserve_AddFadeNodeToLightTask(self);
     if (p != nullptr) {
         *reinterpret_cast<void**>(p) = aP0;
         *reinterpret_cast<void**>(static_cast<uint8_t*>(p) + 8) = aP1;
     }
-    return self->count - 1;
+    return self->Size - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_AddFadeNodeToLightTask
 
@@ -1483,10 +1483,10 @@ template void ExecuteQuery<Umbra::ShadowCullerExt>(const BSTSet<NiAVObject*, BST
 
 // @f4 0x14286f900  bscore/BSTObjectArena.h:401
 namespace ns_BSTObjectArena_ForEach_AddFadeNodeToLightTask {
-struct ChunkedQueueEntry
+struct BSDynamicObjectQueryManager_AddFadeNodeToLightTask
 {
-    void* item;
-    uint64_t arg;
+    void* pLight;
+    uint64_t pFadeNode;
 };
 
 struct ChunkedQueue
@@ -1496,7 +1496,7 @@ struct ChunkedQueue
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    ChunkedQueueEntry* cursor;
+    BSDynamicObjectQueryManager_AddFadeNodeToLightTask* cursor;
     uint32_t remaining;
 };
 
@@ -1505,21 +1505,21 @@ void BSLight_AddFadeNode(void* item, uint64_t arg);
 int BSTObjectArena_ForEach_AddFadeNodeToLightTask(ChunkedQueue* queue)
 {
     uint8_t* chunk = queue->chunk;
-    ChunkedQueueEntry* pobj = queue->cursor;
+    BSDynamicObjectQueryManager_AddFadeNodeToLightTask* pobj = queue->cursor;
     uint32_t uinumObj = queue->remaining;
     uint8_t* chunkEnd = chunk + 0x2000;
 
     while (uinumObj != 0)
     {
         --uinumObj;
-        BSLight_AddFadeNode(pobj->item, pobj->arg);
+        BSLight_AddFadeNode(pobj->pLight, pobj->pFadeNode);
         ++pobj;
         if ((uint8_t*)pobj >= chunkEnd)
         {
             chunk = *(uint8_t**)(chunk + 0x2000);
             if (chunk != 0)
             {
-                pobj = (ChunkedQueueEntry*)chunk;
+                pobj = (BSDynamicObjectQueryManager_AddFadeNodeToLightTask*)chunk;
                 chunkEnd = chunk + 0x2000;
             }
         }
@@ -1673,24 +1673,24 @@ struct Member {
     char unknown000[1];
 };
 
-struct Holder {
-    void* first;
-    void* second;
-    uint32_t count;
+struct BSScrapArray_BSDynamicObjectQueryManager_QueryData {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     Member member;
 
-    Holder* BSScrapArray_BSDynamicObjectQueryManager_QueryData_ctor();
+    BSScrapArray_BSDynamicObjectQueryManager_QueryData* BSScrapArray_BSDynamicObjectQueryManager_QueryData_ctor();
 };
 
 void BSTArrayBase_ctor(Member* member);
 
 // Starts empty and constructs the member.
-Holder* Holder::BSScrapArray_BSDynamicObjectQueryManager_QueryData_ctor()
+BSScrapArray_BSDynamicObjectQueryManager_QueryData* BSScrapArray_BSDynamicObjectQueryManager_QueryData::BSScrapArray_BSDynamicObjectQueryManager_QueryData_ctor()
 {
-    first = 0;
-    second = 0;
-    count = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&member);
     return this;
 }
@@ -1715,17 +1715,17 @@ namespace ns_BSTArray_ctor_BSDynamicObjectQueryManager {
 // Zeroes the three plain fields and constructs the embedded array.
 // src: reasoned name (list constructor)
 
-struct PointerListB {
-    void* unk00;                      // 0x00
+struct BSTArray {
+    void* pScrapHeap;                      // 0x00
     BSTArrayHeapAllocator allocator;  // 0x08 data, 0x10 capacity
     BSTArrayBase base;                // 0x18 size
 };
 
 void* BSTArrayBase_ctor(BSTArrayBase* base);
 
-PointerListB* BSTArray_ctor_BSDynamicObjectQueryManager(PointerListB* self)
+BSTArray* BSTArray_ctor_BSDynamicObjectQueryManager(BSTArray* self)
 {
-    self->unk00 = 0;
+    self->pScrapHeap = 0;
     self->allocator.data = 0;
     self->allocator.capacity = 0;
     BSTArrayBase_ctor(&self->base);
@@ -1780,12 +1780,12 @@ struct DeferredTasks
 {
     DeferredTasks()
     {
-        addFadeNodeArena.Init();
-        removeFencedLightsArena.Init();
+        AddFadeNodeToLightTaskArena.Init();
+        RemoveFencedLightsTaskArena.Init();
     }
 
-    ObjectArena addFadeNodeArena;
-    ObjectArena removeFencedLightsArena;
+    ObjectArena AddFadeNodeToLightTaskArena;
+    ObjectArena RemoveFencedLightsTaskArena;
 };
 
 // A BSTArray with the heap allocator. src: PDB 1.10.155
@@ -1824,23 +1824,23 @@ JobData* JobData::BSDynamicObjectQueryManager_JobData_ctor()
 
 // @f4 0x14286fdb0
 namespace ns_BSScrapArray_BSDynamicObjectQueryManager_QueryData_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSScrapArray_BSDynamicObjectQueryManager_QueryData {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSScrapArray_BSDynamicObjectQueryManager_QueryData_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSScrapArray_BSDynamicObjectQueryManager_QueryData* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSScrapArray_BSDynamicObjectQueryManager_QueryData_dtor()
+void BSScrapArray_BSDynamicObjectQueryManager_QueryData::BSScrapArray_BSDynamicObjectQueryManager_QueryData_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -1875,23 +1875,23 @@ void BSPreCulledObjects_ObjectRecordArray::BSTArray_BSPreCulledObjects_ObjectRec
 
 // @f4 0x14286fe20  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSDynamicObjectQueryManager {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_dtor_BSDynamicObjectQueryManager();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_dtor_BSDynamicObjectQueryManager()
+void BSTArray::BSTArray_dtor_BSDynamicObjectQueryManager()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -1930,65 +1930,65 @@ struct Slot {
     uint64_t f0, f1;
 };
 
-struct Block {
-    Slot slots[512];
-    Block* next;
+struct BSTObjectArena_Page {
+    Slot cBuffer[512];
+    BSTObjectArena_Page* pNext;
 };
 
-struct LocalBlockQueue {
-    Block* head;
-    Block** tailPtr;
-    Block* tail;
-    Block* freeList;
-    Slot* writeCur;
-    Slot* readCur;
-    uint32_t count;
+struct BSTObjectArena {
+    BSTObjectArena_Page* pHead;
+    BSTObjectArena_Page** ppTail;
+    BSTObjectArena_Page* pCurr;
+    BSTObjectArena_Page* pAvail;
+    Slot* pCurrAddPos;
+    Slot* pCurrHeadPos;
+    uint32_t Size;
 
-    void BSTObjectArenaHeapAlloc_Deallocate(Block* blk);
+    void BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena_Page* blk);
     void BSTObjectArena_dtor_AddFadeNodeToLightTask();
 };
 
 // src: reasoned name (BlockQueue destructor)
-void LocalBlockQueue::BSTObjectArena_dtor_AddFadeNodeToLightTask() {
-    while (count != 0) {
-        ++readCur;
-        Slot* end = reinterpret_cast<Slot*>(&head->next);
-        if (readCur >= end) {
-            Block* next = *reinterpret_cast<Block**>(end);
-            if (head == tail) {
-                writeCur = 0;
-                readCur = 0;
-                tailPtr = &head;
-                tail = 0;
+void BSTObjectArena::BSTObjectArena_dtor_AddFadeNodeToLightTask() {
+    while (Size != 0) {
+        ++pCurrHeadPos;
+        Slot* end = reinterpret_cast<Slot*>(&pHead->pNext);
+        if (pCurrHeadPos >= end) {
+            BSTObjectArena_Page* next = *reinterpret_cast<BSTObjectArena_Page**>(end);
+            if (pHead == pCurr) {
+                pCurrAddPos = 0;
+                pCurrHeadPos = 0;
+                ppTail = &pHead;
+                pCurr = 0;
             } else {
-                readCur = next->slots;
+                pCurrHeadPos = next->cBuffer;
             }
-            BSTObjectArenaHeapAlloc_Deallocate(head);
-            head = next;
+            BSTObjectArenaHeapAlloc_Deallocate(pHead);
+            pHead = next;
         }
-        --count;
+        --Size;
     }
-    while (head) {
-        Block* next = head->next;
-        if (head == tail) {
-            writeCur = 0;
-            readCur = 0;
-            tailPtr = &head;
-            tail = 0;
+    while (pHead) {
+        BSTObjectArena_Page* next = pHead->pNext;
+        if (pHead == pCurr) {
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
         } else {
-            readCur = next->slots;
+            pCurrHeadPos = next->cBuffer;
         }
-        BSTObjectArenaHeapAlloc_Deallocate(head);
-        head = next;
+        BSTObjectArenaHeapAlloc_Deallocate(pHead);
+        pHead = next;
     }
-    tail = 0;
-    writeCur = 0;
-    readCur = 0;
-    tailPtr = &head;
-    while (freeList) {
-        Block* next = freeList->next;
-        BSTObjectArenaHeapAlloc_Deallocate(freeList);
-        freeList = next;
+    pCurr = 0;
+    pCurrAddPos = 0;
+    pCurrHeadPos = 0;
+    ppTail = &pHead;
+    while (pAvail) {
+        BSTObjectArena_Page* next = pAvail->pNext;
+        BSTObjectArenaHeapAlloc_Deallocate(pAvail);
+        pAvail = next;
     }
 }
 }   // namespace ns_BSTObjectArena_dtor_AddFadeNodeToLightTask
@@ -1999,65 +1999,65 @@ struct Slot {
     uint64_t f0;
 };
 
-struct Block {
-    Slot slots[512];
-    Block* next;
+struct BSTObjectArena_Page {
+    Slot cBuffer[512];
+    BSTObjectArena_Page* pNext;
 };
 
-struct LocalBlockQueue {
-    Block* head;
-    Block** tailPtr;
-    Block* tail;
-    Block* freeList;
-    Slot* writeCur;
-    Slot* readCur;
-    uint32_t count;
+struct BSTObjectArena {
+    BSTObjectArena_Page* pHead;
+    BSTObjectArena_Page** ppTail;
+    BSTObjectArena_Page* pCurr;
+    BSTObjectArena_Page* pAvail;
+    Slot* pCurrAddPos;
+    Slot* pCurrHeadPos;
+    uint32_t Size;
 
-    void BSTObjectArenaHeapAlloc_Deallocate(Block* blk);
+    void BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena_Page* blk);
     void BSTObjectArena_dtor_RemoveFencedLightsTask();
 };
 
 // src: reasoned name (BlockQueue destructor)
-void LocalBlockQueue::BSTObjectArena_dtor_RemoveFencedLightsTask() {
-    while (count != 0) {
-        ++readCur;
-        Slot* end = reinterpret_cast<Slot*>(&head->next);
-        if (readCur >= end) {
-            Block* next = *reinterpret_cast<Block**>(end);
-            if (head == tail) {
-                writeCur = 0;
-                readCur = 0;
-                tailPtr = &head;
-                tail = 0;
+void BSTObjectArena::BSTObjectArena_dtor_RemoveFencedLightsTask() {
+    while (Size != 0) {
+        ++pCurrHeadPos;
+        Slot* end = reinterpret_cast<Slot*>(&pHead->pNext);
+        if (pCurrHeadPos >= end) {
+            BSTObjectArena_Page* next = *reinterpret_cast<BSTObjectArena_Page**>(end);
+            if (pHead == pCurr) {
+                pCurrAddPos = 0;
+                pCurrHeadPos = 0;
+                ppTail = &pHead;
+                pCurr = 0;
             } else {
-                readCur = next->slots;
+                pCurrHeadPos = next->cBuffer;
             }
-            BSTObjectArenaHeapAlloc_Deallocate(head);
-            head = next;
+            BSTObjectArenaHeapAlloc_Deallocate(pHead);
+            pHead = next;
         }
-        --count;
+        --Size;
     }
-    while (head) {
-        Block* next = head->next;
-        if (head == tail) {
-            writeCur = 0;
-            readCur = 0;
-            tailPtr = &head;
-            tail = 0;
+    while (pHead) {
+        BSTObjectArena_Page* next = pHead->pNext;
+        if (pHead == pCurr) {
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
         } else {
-            readCur = next->slots;
+            pCurrHeadPos = next->cBuffer;
         }
-        BSTObjectArenaHeapAlloc_Deallocate(head);
-        head = next;
+        BSTObjectArenaHeapAlloc_Deallocate(pHead);
+        pHead = next;
     }
-    tail = 0;
-    writeCur = 0;
-    readCur = 0;
-    tailPtr = &head;
-    while (freeList) {
-        Block* next = freeList->next;
-        BSTObjectArenaHeapAlloc_Deallocate(freeList);
-        freeList = next;
+    pCurr = 0;
+    pCurrAddPos = 0;
+    pCurrHeadPos = 0;
+    ppTail = &pHead;
+    while (pAvail) {
+        BSTObjectArena_Page* next = pAvail->pNext;
+        BSTObjectArenaHeapAlloc_Deallocate(pAvail);
+        pAvail = next;
     }
 }
 }   // namespace ns_BSTObjectArena_dtor_RemoveFencedLightsTask
@@ -2073,14 +2073,14 @@ struct Inner {
 };
 
 struct DeferredTasks {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t AddFadeNodeToLightTaskArena_pHead;  // 00
+    uint64_t AddFadeNodeToLightTaskArena_ppTail;  // 08
+    uint64_t AddFadeNodeToLightTaskArena_pCurr;  // 10
+    uint64_t AddFadeNodeToLightTaskArena_pAvail;  // 18
+    uint64_t AddFadeNodeToLightTaskArena_pCurrAddPos;  // 20
+    uint64_t AddFadeNodeToLightTaskArena_pCurrHeadPos;  // 28
     uint64_t unk30;  // 30
-    Inner part;  // 38
+    Inner RemoveFencedLightsTaskArena_pHead;  // 38
 
     void BSTObjectArena_dtor_AddFadeNodeToLightTask();
     void BSDynamicObjectQueryManager_DeferredTasks_dtor();
@@ -2088,7 +2088,7 @@ struct DeferredTasks {
 
 void DeferredTasks::BSDynamicObjectQueryManager_DeferredTasks_dtor()
 {
-    part.BSTObjectArena_dtor_RemoveFencedLightsTask();
+    RemoveFencedLightsTaskArena_pHead.BSTObjectArena_dtor_RemoveFencedLightsTask();
     BSTObjectArena_dtor_AddFadeNodeToLightTask();
 }
 }   // namespace ns_BSDynamicObjectQueryManager_DeferredTasks_dtor
@@ -2242,78 +2242,78 @@ struct Item {
 };
 
 struct Page {
-    Item items[512];
-    Page* next;
+    Item cBuffer[512];
+    Page* pNext;
 };
 
 
-struct ChunkQueue {
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    Item* headPtr;
-    Item* tailEnd;
-    uint32_t count;
+struct BSTObjectArena {
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    Item* pCurrAddPos;
+    Item* pCurrHeadPos;
+    uint32_t Size;
 
     // src: reasoned name
     void Clear(bool freeChunks);
 };
 
 
-extern "C" void __fastcall BSTObjectArenaHeapAlloc_Deallocate(ChunkQueue* q, Page* page);
+extern "C" void __fastcall BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena* q, Page* page);
 
 // Drains remaining items and releases or recycles queued pages.
-void ChunkQueue::Clear(bool abFreeMemory) {
-    while (count != 0) {
-        ++tailEnd;
-        if (tailEnd >= head->items + 512) {
-            Page* nxt = head->next;
-            if (head == tail) {
-                headPtr = NULL;
-                tailEnd = NULL;
-                tailNext = &head;
-                tail = NULL;
+void BSTObjectArena::Clear(bool abFreeMemory) {
+    while (Size != 0) {
+        ++pCurrHeadPos;
+        if (pCurrHeadPos >= pHead->cBuffer + 512) {
+            Page* nxt = pHead->pNext;
+            if (pHead == pCurr) {
+                pCurrAddPos = NULL;
+                pCurrHeadPos = NULL;
+                ppTail = &pHead;
+                pCurr = NULL;
             } else {
-                tailEnd = (Item*)nxt;
+                pCurrHeadPos = (Item*)nxt;
             }
             if (abFreeMemory) {
-                BSTObjectArenaHeapAlloc_Deallocate(this, head);
+                BSTObjectArenaHeapAlloc_Deallocate(this, pHead);
             } else {
-                head->next = freeList;
-                freeList = head;
+                pHead->pNext = pAvail;
+                pAvail = pHead;
             }
-            head = nxt;
+            pHead = nxt;
         }
-        --count;
+        --Size;
     }
-    while (head) {
-        Page* nxt = head->next;
-        if (head == tail) {
-            headPtr = NULL;
-            tailEnd = NULL;
-            tailNext = &head;
-            tail = NULL;
+    while (pHead) {
+        Page* nxt = pHead->pNext;
+        if (pHead == pCurr) {
+            pCurrAddPos = NULL;
+            pCurrHeadPos = NULL;
+            ppTail = &pHead;
+            pCurr = NULL;
         } else {
-            tailEnd = (Item*)nxt;
+            pCurrHeadPos = (Item*)nxt;
         }
         if (abFreeMemory) {
-            BSTObjectArenaHeapAlloc_Deallocate(this, head);
+            BSTObjectArenaHeapAlloc_Deallocate(this, pHead);
         } else {
-            head->next = freeList;
-            freeList = head;
+            pHead->pNext = pAvail;
+            pAvail = pHead;
         }
-        head = nxt;
+        pHead = nxt;
     }
-    tail = NULL;
-    headPtr = NULL;
-    tailEnd = NULL;
-    tailNext = &head;
+    pCurr = NULL;
+    pCurrAddPos = NULL;
+    pCurrHeadPos = NULL;
+    ppTail = &pHead;
     if (abFreeMemory) {
-        while (freeList) {
-            Page* nxt = freeList->next;
-            BSTObjectArenaHeapAlloc_Deallocate(this, freeList);
-            freeList = nxt;
+        while (pAvail) {
+            Page* nxt = pAvail->pNext;
+            BSTObjectArenaHeapAlloc_Deallocate(this, pAvail);
+            pAvail = nxt;
         }
     }
 }
@@ -2326,78 +2326,78 @@ struct Item {
 };
 
 struct Page {
-    Item items[512];
-    Page* next;
+    Item cBuffer[512];
+    Page* pNext;
 };
 
 
-struct ChunkQueue {
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    Item* headPtr;
-    Item* tailEnd;
-    uint32_t count;
+struct BSTObjectArena {
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    Item* pCurrAddPos;
+    Item* pCurrHeadPos;
+    uint32_t Size;
 
     // src: reasoned name
     void Clear(bool freeChunks);
 };
 
 
-extern "C" void __fastcall BSTObjectArenaHeapAlloc_Deallocate(ChunkQueue* q, Page* page);
+extern "C" void __fastcall BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena* q, Page* page);
 
 // Drains remaining items and releases or recycles queued pages.
-void ChunkQueue::Clear(bool abFreeMemory) {
-    while (count != 0) {
-        ++tailEnd;
-        if (tailEnd >= head->items + 512) {
-            Page* nxt = head->next;
-            if (head == tail) {
-                headPtr = NULL;
-                tailEnd = NULL;
-                tailNext = &head;
-                tail = NULL;
+void BSTObjectArena::Clear(bool abFreeMemory) {
+    while (Size != 0) {
+        ++pCurrHeadPos;
+        if (pCurrHeadPos >= pHead->cBuffer + 512) {
+            Page* nxt = pHead->pNext;
+            if (pHead == pCurr) {
+                pCurrAddPos = NULL;
+                pCurrHeadPos = NULL;
+                ppTail = &pHead;
+                pCurr = NULL;
             } else {
-                tailEnd = (Item*)nxt;
+                pCurrHeadPos = (Item*)nxt;
             }
             if (abFreeMemory) {
-                BSTObjectArenaHeapAlloc_Deallocate(this, head);
+                BSTObjectArenaHeapAlloc_Deallocate(this, pHead);
             } else {
-                head->next = freeList;
-                freeList = head;
+                pHead->pNext = pAvail;
+                pAvail = pHead;
             }
-            head = nxt;
+            pHead = nxt;
         }
-        --count;
+        --Size;
     }
-    while (head) {
-        Page* nxt = head->next;
-        if (head == tail) {
-            headPtr = NULL;
-            tailEnd = NULL;
-            tailNext = &head;
-            tail = NULL;
+    while (pHead) {
+        Page* nxt = pHead->pNext;
+        if (pHead == pCurr) {
+            pCurrAddPos = NULL;
+            pCurrHeadPos = NULL;
+            ppTail = &pHead;
+            pCurr = NULL;
         } else {
-            tailEnd = (Item*)nxt;
+            pCurrHeadPos = (Item*)nxt;
         }
         if (abFreeMemory) {
-            BSTObjectArenaHeapAlloc_Deallocate(this, head);
+            BSTObjectArenaHeapAlloc_Deallocate(this, pHead);
         } else {
-            head->next = freeList;
-            freeList = head;
+            pHead->pNext = pAvail;
+            pAvail = pHead;
         }
-        head = nxt;
+        pHead = nxt;
     }
-    tail = NULL;
-    headPtr = NULL;
-    tailEnd = NULL;
-    tailNext = &head;
+    pCurr = NULL;
+    pCurrAddPos = NULL;
+    pCurrHeadPos = NULL;
+    ppTail = &pHead;
     if (abFreeMemory) {
-        while (freeList) {
-            Page* nxt = freeList->next;
-            BSTObjectArenaHeapAlloc_Deallocate(this, freeList);
-            freeList = nxt;
+        while (pAvail) {
+            Page* nxt = pAvail->pNext;
+            BSTObjectArenaHeapAlloc_Deallocate(this, pAvail);
+            pAvail = nxt;
         }
     }
 }
@@ -2412,50 +2412,50 @@ struct Item {
 };
 
 struct Page {
-    Item items[512];
-    Page* next;
+    Item cBuffer[512];
+    Page* pNext;
 };
 
-struct ChunkQueue {
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    Item* headPtr;
-    Item* curItem;
-    uint32_t count;
+struct BSTObjectArena {
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    Item* pCurrAddPos;
+    Item* pCurrHeadPos;
+    uint32_t Size;
 };
 
 // src: reasoned name
-void PopFrontPage(ChunkQueue* q, bool abFreeMemory)
+void PopFrontPage(BSTObjectArena* q, bool abFreeMemory)
 {
     unsigned char take = abFreeMemory;
-    q->curItem += 1;
-    Page* cur = q->head;
-    Item* pageEnd = cur->items + 512;
-    if (q->curItem < pageEnd) {
-        q->count -= 1;
+    q->pCurrHeadPos += 1;
+    Page* cur = q->pHead;
+    Item* pageEnd = cur->cBuffer + 512;
+    if (q->pCurrHeadPos < pageEnd) {
+        q->Size -= 1;
         return;
     }
-    Page* next = cur->next;
-    if (cur == q->tail) {
-        q->tailNext = &q->head;
-        q->headPtr = 0;
-        q->curItem = 0;
-        q->tail = 0;
+    Page* next = cur->pNext;
+    if (cur == q->pCurr) {
+        q->ppTail = &q->pHead;
+        q->pCurrAddPos = 0;
+        q->pCurrHeadPos = 0;
+        q->pCurr = 0;
     } else {
-        q->curItem = next->items;
+        q->pCurrHeadPos = next->cBuffer;
     }
     if (take) {
         BSTObjectArenaHeapAlloc_Deallocate(q, cur);
-        q->head = next;
+        q->pHead = next;
     } else {
-        cur->next = q->freeList;
-        Page* oldHead = q->head;
-        q->head = next;
-        q->freeList = oldHead;
+        cur->pNext = q->pAvail;
+        Page* oldHead = q->pHead;
+        q->pHead = next;
+        q->pAvail = oldHead;
     }
-    q->count -= 1;
+    q->Size -= 1;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_AddFadeNodeToLightTask
 
@@ -2464,50 +2464,50 @@ namespace ns_BSTObjectArena_ClearFront_RemoveFencedLightsTask {
 extern "C" void BSTObjectArenaHeapAlloc_Deallocate(void* q, void* page);
 
 struct Page {
-    uint64_t items[512];
-    Page* next;
+    uint64_t cBuffer[512];
+    Page* pNext;
 };
 
-struct ChunkQueue {
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    uint64_t* headPtr;
-    uint64_t* curItem;
-    uint32_t count;
+struct BSTObjectArena {
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    uint64_t* pCurrAddPos;
+    uint64_t* pCurrHeadPos;
+    uint32_t Size;
 };
 
 // src: reasoned name
-void PopFrontPage(ChunkQueue* q, bool abFreeMemory)
+void PopFrontPage(BSTObjectArena* q, bool abFreeMemory)
 {
     unsigned char take = abFreeMemory;
-    q->curItem += 1;
-    Page* cur = q->head;
-    uint64_t* pageEnd = cur->items + 512;
-    if (q->curItem < pageEnd) {
-        q->count -= 1;
+    q->pCurrHeadPos += 1;
+    Page* cur = q->pHead;
+    uint64_t* pageEnd = cur->cBuffer + 512;
+    if (q->pCurrHeadPos < pageEnd) {
+        q->Size -= 1;
         return;
     }
-    Page* next = cur->next;
-    if (cur == q->tail) {
-        q->tailNext = &q->head;
-        q->headPtr = 0;
-        q->curItem = 0;
-        q->tail = 0;
+    Page* next = cur->pNext;
+    if (cur == q->pCurr) {
+        q->ppTail = &q->pHead;
+        q->pCurrAddPos = 0;
+        q->pCurrHeadPos = 0;
+        q->pCurr = 0;
     } else {
-        q->curItem = next->items;
+        q->pCurrHeadPos = next->cBuffer;
     }
     if (take) {
         BSTObjectArenaHeapAlloc_Deallocate(q, cur);
-        q->head = next;
+        q->pHead = next;
     } else {
-        cur->next = q->freeList;
-        Page* oldHead = q->head;
-        q->head = next;
-        q->freeList = oldHead;
+        cur->pNext = q->pAvail;
+        Page* oldHead = q->pHead;
+        q->pHead = next;
+        q->pAvail = oldHead;
     }
-    q->count -= 1;
+    q->Size -= 1;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_RemoveFencedLightsTask
 
@@ -2538,8 +2538,8 @@ void BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_DestructItems()
 // @f4 0x142870690  bsshader/visibility/BSDynamicObjectQueryManager.cpp:46
 namespace ns_BSDynamicObjectQueryManager_AddFadeNodeToLightTask_Execute {
 struct AddFadeNodeToLightTask {
-    void* first;   // 00
-    void* second;  // 08
+    void* pLight;   // 00
+    void* pFadeNode;  // 08
     void Execute();
 };
 void BSLight_AddFadeNode(void* first, void* second);
@@ -2547,7 +2547,7 @@ void BSLight_AddFadeNode(void* first, void* second);
 // Calls BSLight_AddFadeNode with the object's two pointers.
 void AddFadeNodeToLightTask::Execute()
 {
-    BSLight_AddFadeNode(first, second);
+    BSLight_AddFadeNode(pLight, pFadeNode);
 }
 }   // namespace ns_BSDynamicObjectQueryManager_AddFadeNodeToLightTask_Execute
 
@@ -2829,9 +2829,9 @@ void PageList::BSTObjectArena_RemoveHeadPage_RemoveFencedLightsTask(bool abFreeM
 
 // @f4 0x142870ad0  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_AddFadeNodeToLightTask {
-struct Pool;
+struct BSTObjectArena;
 
-extern "C" void* BSTObjectArenaHeapAlloc_Allocate(Pool* pool, unsigned int size);
+extern "C" void* BSTObjectArenaHeapAlloc_Allocate(BSTObjectArena* pool, unsigned int size);
 
 struct Block
 {
@@ -2839,27 +2839,27 @@ struct Block
     Block* next;
 };
 
-struct Pool
+struct BSTObjectArena
 {
     unsigned char pad_0[0x8];
-    Block** tail;
-    Block* current;
-    Block* recycled;
-    unsigned char* cursor;
-    Block* first;
-    unsigned int allocCount;
+    Block** ppTail;
+    Block* pCurr;
+    Block* pAvail;
+    unsigned char* pCurrAddPos;
+    Block* pCurrHeadPos;
+    unsigned int Size;
 };
 
 // src: reasoned name
-void* PoolAlloc(Pool* pool)
+void* PoolAlloc(BSTObjectArena* pool)
 {
-    Block* block = pool->current;
-    if (block == 0 || pool->cursor == block->data + 0x2000)
+    Block* block = pool->pCurr;
+    if (block == 0 || pool->pCurrAddPos == block->data + 0x2000)
     {
-        Block* fresh = pool->recycled;
+        Block* fresh = pool->pAvail;
         if (fresh != 0)
         {
-            pool->recycled = fresh->next;
+            pool->pAvail = fresh->next;
         }
         else
         {
@@ -2869,29 +2869,29 @@ void* PoolAlloc(Pool* pool)
         {
             Block** link = &fresh->next;
             *link = 0;
-            Block** oldTail = pool->tail;
+            Block** oldTail = pool->ppTail;
             *oldTail = fresh;
-            pool->tail = link;
+            pool->ppTail = link;
         }
-        pool->current = fresh;
-        pool->cursor = fresh->data;
-        if (pool->first == 0)
+        pool->pCurr = fresh;
+        pool->pCurrAddPos = fresh->data;
+        if (pool->pCurrHeadPos == 0)
         {
-            pool->first = fresh;
+            pool->pCurrHeadPos = fresh;
         }
     }
-    unsigned char* result = pool->cursor;
-    ++pool->allocCount;
-    pool->cursor = result + 0x10;
+    unsigned char* result = pool->pCurrAddPos;
+    ++pool->Size;
+    pool->pCurrAddPos = result + 0x10;
     return result;
 }
 }   // namespace ns_BSTObjectArena_Reserve_AddFadeNodeToLightTask
 
 // @f4 0x142870b60  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_RemoveFencedLightsTask {
-struct Pool;
+struct BSTObjectArena;
 
-extern "C" void* BSTObjectArenaHeapAlloc_Allocate(Pool* pool, unsigned int size);
+extern "C" void* BSTObjectArenaHeapAlloc_Allocate(BSTObjectArena* pool, unsigned int size);
 
 struct Block
 {
@@ -2899,27 +2899,27 @@ struct Block
     Block* next;
 };
 
-struct Pool
+struct BSTObjectArena
 {
     unsigned char pad_0[0x8];
-    Block** tail;
-    Block* current;
-    Block* recycled;
-    unsigned char* cursor;
-    Block* first;
-    unsigned int allocCount;
+    Block** ppTail;
+    Block* pCurr;
+    Block* pAvail;
+    unsigned char* pCurrAddPos;
+    Block* pCurrHeadPos;
+    unsigned int Size;
 };
 
 // src: reasoned name
-void* PoolAlloc(Pool* pool)
+void* PoolAlloc(BSTObjectArena* pool)
 {
-    Block* block = pool->current;
-    if (block == 0 || pool->cursor == block->data + 0x1000)
+    Block* block = pool->pCurr;
+    if (block == 0 || pool->pCurrAddPos == block->data + 0x1000)
     {
-        Block* fresh = pool->recycled;
+        Block* fresh = pool->pAvail;
         if (fresh != 0)
         {
-            pool->recycled = fresh->next;
+            pool->pAvail = fresh->next;
         }
         else
         {
@@ -2929,20 +2929,20 @@ void* PoolAlloc(Pool* pool)
         {
             Block** link = &fresh->next;
             *link = 0;
-            Block** oldTail = pool->tail;
+            Block** oldTail = pool->ppTail;
             *oldTail = fresh;
-            pool->tail = link;
+            pool->ppTail = link;
         }
-        pool->current = fresh;
-        pool->cursor = fresh->data;
-        if (pool->first == 0)
+        pool->pCurr = fresh;
+        pool->pCurrAddPos = fresh->data;
+        if (pool->pCurrHeadPos == 0)
         {
-            pool->first = fresh;
+            pool->pCurrHeadPos = fresh;
         }
     }
-    unsigned char* result = pool->cursor;
-    ++pool->allocCount;
-    pool->cursor = result + 0x8;
+    unsigned char* result = pool->pCurrAddPos;
+    ++pool->Size;
+    pool->pCurrAddPos = result + 0x8;
     return result;
 }
 }   // namespace ns_BSTObjectArena_Reserve_RemoveFencedLightsTask
@@ -3290,34 +3290,34 @@ struct QueuePagePool;
 
 struct PagedQueue
 {
-    QueuePage* firstPage;
-    QueuePage** nextLink;
-    QueuePage* lastPage;
-    QueuePagePool* pagePool;
-    void* writeCursor;
-    void* readCursor;
-    uint32_t count;
+    QueuePage* pHead;
+    QueuePage** ppTail;
+    QueuePage* pCurr;
+    QueuePagePool* pAvail;
+    void* pCurrAddPos;
+    void* pCurrHeadPos;
+    uint32_t Size;
 };
 
-struct ArrayStorage
+struct BSTArrayHeapAllocator
 {
-    void* entries;
+    void* pBuffer;
     size_t capacity;
 };
 
-void BSTArrayHeapAllocator_Deallocate(ArrayStorage* storage);
+void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* storage);
 void BSTArrayBase_dtor(uint32_t* count);
-void BSTArrayHeapAllocator_dtor(ArrayStorage* storage);
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* storage);
 
 struct Array
 {
-    ArrayStorage storage;
+    BSTArrayHeapAllocator storage;
     uint32_t count;
 
     template<void (*Erase)(Array*, uint32_t, uint32_t)>
     void Dispose()
     {
-        if (storage.entries)
+        if (storage.pBuffer)
         {
             Erase(this, 0, count);
             BSTArrayHeapAllocator_Deallocate(&storage);

@@ -129,7 +129,7 @@ public:
 class hkcdBspBooleanImpl
 {
 public:
-    hkcdBspBooleanImpl() : m_inPlaceTree3D(0), m_inPlaceTree2D(0) {}
+    hkcdBspBooleanImpl() : m_regions(0), m_regions2d(0) {}
     ~hkcdBspBooleanImpl();
 
     void setOperands(const hkcdPlanarCsgOperand* operandA, const hkcdPlanarCsgOperand* operandB, int resultMask,
@@ -139,11 +139,11 @@ public:
     void merge(hkcdPlanarGeometryBooleanUtil::Operation operation, bool wantResult, bool wantDualResult,
                bool simplifyFromBoundaries);
 
-    hkRefPtr<const hkcdPlanarCsgOperand> m_operand;
-    hkcdConvexCellsTree3D* m_inPlaceTree3D;
-    hkcdConvexCellsTree2D* m_inPlaceTree2D;
-    bool m_swappedOperands;
-    hkRefPtr<hkcdPlanarCsgOperand> m_results[2];
+    hkRefPtr<const hkcdPlanarCsgOperand> m_operandToMerge;
+    hkcdConvexCellsTree3D* m_regions;
+    hkcdConvexCellsTree2D* m_regions2d;
+    bool m_swapInputTrees;
+    hkRefPtr<hkcdPlanarCsgOperand> m_result[2];
 };
 
 // src: shared symbol map
@@ -176,11 +176,11 @@ void hkcdPlanarGeometryBooleanUtil::compute(const hkcdPlanarCsgOperand* operandA
         impl.merge(op, wantResult, wantDualResult, !dynamicSplit);
         if (resultOut)
         {
-            *resultOut = impl.m_results[resultIndex].val();
+            *resultOut = impl.m_result[resultIndex].val();
         }
         if (dualResultOut)
         {
-            *dualResultOut = (impl.m_results + 1 - resultIndex)->val();
+            *dualResultOut = (impl.m_result + 1 - resultIndex)->val();
         }
     }
     else if (resultOut)

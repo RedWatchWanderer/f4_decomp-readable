@@ -35,7 +35,7 @@ public:
     bool GetInterior() const;
 
     uint8_t referenceState[0xb8 - 0x30];
-    TESObjectCELL* parentCell;
+    TESObjectCELL* pParentCell;
     NiPoint3 rotation;
     uint32_t referencePadding;
     NiPoint3 position;
@@ -43,18 +43,18 @@ public:
 
 class Actor : public TESObjectREFR {};
 
-struct SmartPtr {
-    SmartPtr() : object(nullptr) {}
-    ~SmartPtr()
+struct NiPointer_TESObjectREFR {
+    NiPointer_TESObjectREFR() : m_pObject(nullptr) {}
+    ~NiPointer_TESObjectREFR()
     {
-        if (object)
-            object->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
 
-    TESObjectREFR* object;
+    TESObjectREFR* m_pObject;
 };
 
-bool ResolveHandle(const uint32_t* handle, SmartPtr& result);
+bool ResolveHandle(const uint32_t* handle, NiPointer_TESObjectREFR& result);
 
 template <class T>
 class NiPointer {
@@ -88,8 +88,8 @@ public:
 class Crime {
 public:
     uint8_t crimeState[8];
-    BSPointerHandle<TESObjectREFR> item;
-    BSPointerHandle<Actor> criminal;
+    BSPointerHandle<TESObjectREFR> hCrimetarget;
+    BSPointerHandle<Actor> hCriminal;
 };
 
 class BSScrapArrayAllocator {
@@ -139,18 +139,18 @@ typedef BSTArray<TESObjectREFR*, BSScrapArrayAllocator> AlarmDoors;
 
 struct CallForHelpVisitor {
     CallForHelpVisitor(Actor* actor, Crime* offense, AlarmDoors* alarmDoors)
-        : caller(actor), crime(offense), doors(alarmDoors)
+        : rActor(actor), rCrime(offense), rDoorsA(alarmDoors)
     {
-        const BSPointerHandle<Actor> criminalHandle = offense->criminal;
-        BSPointerHandleManagerInterface<Actor>::GetSmartPointer(criminalHandle, criminal);
-        alerted = false;
+        const BSPointerHandle<Actor> criminalHandle = offense->hCriminal;
+        BSPointerHandleManagerInterface<Actor>::GetSmartPointer(criminalHandle, spCriminal);
+        bReported = false;
     }
 
-    Actor* caller;
-    Crime* crime;
-    AlarmDoors* doors;
-    NiPointer<Actor> criminal;
-    bool alerted;
+    Actor* rActor;
+    Crime* rCrime;
+    AlarmDoors* rDoorsA;
+    NiPointer<Actor> spCriminal;
+    bool bReported;
 };
 
 extern "C" BGSLoadedReferenceCollection* pLoadedReferenceCollection;
@@ -173,14 +173,14 @@ void AIProcess::CallforHelpQueued(Actor* apActor, Crime* apCrime)
     if (!high || !apCrime)
         return;
 
-    const uint32_t itemHandle = apCrime->item.value;
-    SmartPtr spcrimeRef;
+    const uint32_t itemHandle = apCrime->hCrimetarget.value;
+    NiPointer_TESObjectREFR spcrimeRef;
     ResolveHandle(&itemHandle, spcrimeRef);
     AlarmDoors resultsA;
     const bool interior = apActor->GetInterior();
     const float radius = static_cast<float>(iCrimeAlarmRecDistance_uValue_str);
     if (interior) {
-        TESObjectCELL::EnumReferencesCloseToPointFromInterior(apActor->parentCell, apActor->position, radius,
+        TESObjectCELL::EnumReferencesCloseToPointFromInterior(apActor->pParentCell, apActor->position, radius,
                                                               apActor->position, radius, AIProcessPriv::FindDoorsToSendYellAlarm,
                                                               reinterpret_cast<int64_t>(&resultsA));
     } else {
@@ -279,13 +279,13 @@ private:
 template <class T>
 class NiPointer {
 public:
-    NiPointer() : object(nullptr) {}
-    T* get() const { return object; }
+    NiPointer() : m_pObject(nullptr) {}
+    T* get() const { return m_pObject; }
 
 private:
     NiPointer(const NiPointer&);
     NiPointer& operator=(const NiPointer&);
-    T* object;
+    T* m_pObject;
 };
 
 template <unsigned int IndexBits, unsigned int AgeBits>
@@ -320,7 +320,7 @@ public:
     char beforeAmbushFlags[0x2a];
     unsigned char ambushFlags;
     char beforeTarget[0x40 - 0x2b];
-    PackageTarget* target;
+    PackageTarget* pPackTarg;
 };
 
 void* Lookup_AndAssign(void*, void*, void*, KeySource*);
@@ -333,13 +333,13 @@ public:
     ~BSPathingLocation();
     BSPathingLocation& operator=(const BSPathingLocation&);
 
-    NiPoint3 position;
-    const BSNavmeshInfo* navMesh;
+    NiPoint3 Location;
+    const BSNavmeshInfo* pNavMesh;
     const BSTArrayBase* navMeshes;
-    BSPathingCell* cell;
-    unsigned short triangle;
-    unsigned char locationType;
-    unsigned char clientData;
+    BSPathingCell* spCell;
+    unsigned short usTriangle;
+    unsigned char uiFlags;
+    unsigned char uiClientData;
 };
 
 class BSPathingRequest {
@@ -356,9 +356,9 @@ public:
     void IncRef() { _InterlockedIncrement(&refCount); }
     long DecRef() { return _InterlockedDecrement(&refCount); }
     void SetStart(const BSPathingLocation& location) {
-        const unsigned char oldClientData = start.clientData;
+        const unsigned char oldClientData = start.uiClientData;
         start = location;
-        start.clientData = oldClientData;
+        start.uiClientData = oldClientData;
     }
 
     long refCount;
@@ -479,9 +479,9 @@ public:
 
 struct HighProcessData {
     char beforeAcquireRetryDelay[0x3a4];
-    float acquireRetryDelay;
+    float fEvaluateAcquireTimer;
     char beforeHasCoverGoal[0x585 - 0x3a8];
-    bool hasCoverGoal;
+    bool bHiding;
 };
 
 class AIProcess {
@@ -494,11 +494,11 @@ private:
     void ProcessWander_High(Actor*, const NiPoint3*, float);
 
     char beforeHigh[0x10];
-    HighProcessData* high;
+    HighProcessData* pHigh;
     char beforeAcquireObject[0x88 - 0x18];
-    ObjectstoAcquire* currentAcquireObject;
+    ObjectstoAcquire* pAcquireObject;
     char beforeTarget[0xbc - 0x90];
-    BSPointerHandle<TESObjectREFR> target;
+    BSPointerHandle<TESObjectREFR> hTarget;
 };
 
 extern "C" TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess*);
@@ -522,7 +522,7 @@ void AIProcess::ProcessAmbushWait_High(Actor* apActor)
     NiPoint3 pAmbushLoc = package->GetSecondLocationCoord(apActor);
     const float coverRadius = package->GetPackageRadiusActorToLocation(apActor, false);
     NiPointer<TESObjectREFR> sptarget;
-    ObjectRefHandleManager::GetSmartPointer(target, sptarget);
+    ObjectRefHandleManager::GetSmartPointer(hTarget, sptarget);
 
     if (apActor->GetShouldAttackActor(pPlayer_2, -1) &&
         apActor->RequestDetectionLevel(pPlayer_2, kAmbushDetectionPriority) > 0) {
@@ -530,33 +530,33 @@ void AIProcess::ProcessAmbushWait_High(Actor* apActor)
         if (!(pPlayer_2->GetDistanceSqFromReference(apActor, false, false, true) > alertRadius * alertRadius)) {
             apActor->StartCombat(pPlayer_2, nullptr);
             apActor->SetAmbushing(false);
-            high->hasCoverGoal = false;
+            pHigh->bHiding = false;
         }
     }
 
     TESObjectREFR* reference = sptarget.get();
-    if (package->target) {
+    if (package->pPackTarg) {
         if (reference && !reference->IsDisabled()) {
             if (reference->IsDeleted()) {
                 package->SetNeverRun(reference, true);
                 apActor->SetAmbushing(false);
-                high->hasCoverGoal = false;
+                pHigh->bHiding = false;
                 AddToProcedureIndexRunning(apActor, 2);
                 goto releaseTarget;
             }
-            if (reference->IsDead(true) && !currentAcquireObject) {
+            if (reference->IsDead(true) && !pAcquireObject) {
                 package->SetNeverRun(reference, true);
                 apActor->SetAmbushing(false);
-                high->hasCoverGoal = false;
+                pHigh->bHiding = false;
                 goto releaseTarget;
             }
         } else {
-            if (!(high->acquireRetryDelay > 0.0f)) {
+            if (!(pHigh->fEvaluateAcquireTimer > 0.0f)) {
                 SetTargetForPackage(apActor);
                 if (!reference)
-                    high->acquireRetryDelay = 10.0f;
+                    pHigh->fEvaluateAcquireTimer = 10.0f;
             } else {
-                high->acquireRetryDelay -= appTimer_fDelta;
+                pHigh->fEvaluateAcquireTimer -= appTimer_fDelta;
             }
         }
     }
@@ -566,10 +566,10 @@ void AIProcess::ProcessAmbushWait_High(Actor* apActor)
         const float outerRadius = package->GetPackageRadiusActorToLocation(apActor, false) + 50.0f;
         if (distance > outerRadius * outerRadius) {
             apActor->SetAmbushing(false);
-            high->hasCoverGoal = false;
+            pHigh->bHiding = false;
             AddToProcedureIndexRunning(apActor, -1);
         } else if (package->UsesCover()) {
-            if (!high->hasCoverGoal) {
+            if (!pHigh->bHiding) {
                 {
                     BSPathfindingTemporary<PathingRequestCover> coverRequest;
                     Pathing* pathing = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -588,7 +588,7 @@ void AIProcess::ProcessAmbushWait_High(Actor* apActor)
                         PathingCoverLocation* bestCover = coverLocationsArray.GetData();
                         BSPathingLocation* goal = bestCover ? &bestCover->location : nullptr;
                         apActor->SetPathfindingGoal(*goal, -1.0f, nullptr);
-                        high->hasCoverGoal = true;
+                        pHigh->bHiding = true;
                     }
                 }
                 reference = sptarget.get();
@@ -611,7 +611,7 @@ void AIProcess::ProcessAmbushWait_High(Actor* apActor)
                 Actor_IsPathingComplete(apActor);
                 if (!apActor->GetShouldAttackActor(targetActor, -1)) {
                     apActor->StartCombat(targetActor, nullptr);
-                    high->hasCoverGoal = false;
+                    pHigh->bHiding = false;
                     apActor->SetAmbushing(false);
                 }
             }
@@ -831,8 +831,8 @@ struct MaxSpeeds {
     }
 };
 struct TypeData {
-    BSFixedString typeName;
-    MaxSpeeds defaultData;
+    BSFixedString TypeName;
+    MaxSpeeds DefaultData;
     float fFloatHeight;
     float fFlightAngleGain;
     TypeData() : fFloatHeight(0.0f), fFlightAngleGain(0.1f) {}
@@ -847,9 +847,9 @@ template <class T> struct BSTSmartPointer {
     BSTSmartPointer() : _ptr(0) {}
 };
 struct AITimeStamp {
-    float fTime;
+    float fTimeStamp;
     AITimeStamp() {}
-    AITimeStamp(float afTime) : fTime(afTime) {}
+    AITimeStamp(float afTime) : fTimeStamp(afTime) {}
 };
 struct AITimer {
     float fStartTime;
@@ -861,10 +861,10 @@ struct AITimer {
     }
 };
 struct BSSoundHandle {
-    unsigned uiSoundID;
+    unsigned iSoundID;
     bool bAssumeSuccess;
-    unsigned char ucState;
-    BSSoundHandle() : uiSoundID(0xffffffff), bAssumeSuccess(false), ucState(0) {}
+    unsigned char eState;
+    BSSoundHandle() : iSoundID(0xffffffff), bAssumeSuccess(false), eState(0) {}
 };
 
 extern SettingT<GameSettingCollection> fAIHeadTrackStayInOffsetMax;

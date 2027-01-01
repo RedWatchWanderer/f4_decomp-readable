@@ -29,16 +29,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int BGSImpactData_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -62,8 +62,8 @@ public:
 };
 
 struct Callback {
-    bool*              result;   // 00
-    Checker* checker;  // 08
+    bool*              bres;   // 00
+    Checker* __this;  // 08
 
     uint32_t BGSImpactData_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
@@ -71,7 +71,7 @@ struct Callback {
 uint32_t Callback::BGSImpactData_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
-        *result &= checker->Unk04(a_item);
+        *bres &= __this->Unk04(a_item);
     }
     return 1;
 }
@@ -159,13 +159,13 @@ class BGSHazard;
 // Private stand-ins until include/ has the types; fields after CommonLibF4 TESForms.h.
 struct IMPACT_DATA_DATA
 {
-    float effectDuration;
-    int32_t orient;       // BGSImpactData::ORIENTATION
-    float angleThreshold;
-    float placementRadius;
-    int32_t soundLevel;   // SOUND_LEVEL
-    int8_t flags;
-    int8_t resultOverride;
+    float fEffectDuration;
+    int32_t eOrient;       // BGSImpactData::ORIENTATION
+    float fAngleThreshold;
+    float fPlacementRadius;
+    int32_t eSoundLevel;   // SOUND_LEVEL
+    int8_t cFlags;
+    int8_t cResultOverride;
 };
 
 // src: RTTI (BGSImpactData)
@@ -176,32 +176,32 @@ public:
     void InitializeData();   // InitializeData (src: CommonLibF4 TESForms.h, slot 0x07)
 
     unsigned char unknown008[0x48];
-    IMPACT_DATA_DATA data;
-    BGSTextureSet* decalTextureSet;
-    BGSTextureSet* decalTextureSet2;
-    BGSSoundDescriptorForm* sound1;
-    BGSSoundDescriptorForm* sound2;
-    BGSExplosion* explosion;
-    BGSHazard* hazard;
+    IMPACT_DATA_DATA Data;
+    BGSTextureSet* pDecalTextureSet;
+    BGSTextureSet* pDecalTextureSet2;
+    BGSSoundDescriptorForm* pSound1;
+    BGSSoundDescriptorForm* pSound2;
+    BGSExplosion* pExplosion;
+    BGSHazard* pHazard;
     unsigned char unknown098[0x24];
-    float maxFootstepParticleDist;
+    float MaxFootstepParticleDist;
 };
 
 void BGSImpactData::InitializeData()
 {
-    memset(&data, 0, sizeof(data));
-    data.effectDuration = 0.25f;
-    data.orient = 2;
-    data.angleThreshold = 15.0f;
-    data.placementRadius = 16.0f;
-    decalTextureSet = 0;
-    decalTextureSet2 = 0;
-    sound1 = 0;
-    sound2 = 0;
-    explosion = 0;
-    hazard = 0;
-    data.soundLevel = 1;
-    maxFootstepParticleDist = 0.0f;
+    memset(&Data, 0, sizeof(Data));
+    Data.fEffectDuration = 0.25f;
+    Data.eOrient = 2;
+    Data.fAngleThreshold = 15.0f;
+    Data.fPlacementRadius = 16.0f;
+    pDecalTextureSet = 0;
+    pDecalTextureSet2 = 0;
+    pSound1 = 0;
+    pSound2 = 0;
+    pExplosion = 0;
+    pHazard = 0;
+    Data.eSoundLevel = 1;
+    MaxFootstepParticleDist = 0.0f;
 }
 }   // namespace ns_BGSImpactData_InitializeData
 
@@ -212,37 +212,37 @@ class TESObjectCELL;
 class TESFile
 {
 public:
-    int32_t lastError;
-    TESFile* parent;
-    unsigned char threadFileMap[0x30];
-    void* pageCache;
-    BSFile* lockedFile;
-    BSFile* file;
-    void* formUserDataBits;
-    void* formVersionBits;
-    void* formIDBits;
-    char filename[260];
-    char directory[260];
-    char* buffer;
-    uint32_t bufferCapacity;
-    uint32_t firstCellOffset;
-    uint32_t currentCellOffset;
-    TESObjectCELL* currentCell;
-    uint32_t currentReferenceOffset;
-    uint32_t formType;
-    uint32_t formSize;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint32_t versionControl;
-    uint16_t formVersion;
-    uint16_t versionControlRevision;
-    uint32_t chunkType;
-    uint32_t chunkSize;
+    int32_t m_lastError;
+    TESFile* pThreadSafeParent;
+    unsigned char ThreadSafeFileMap[0x30];
+    void* spPageCache;
+    BSFile* m_pLockedFile;
+    BSFile* m_pFile;
+    void* pFormUserDataBitArray;
+    void* pFormVersionBitArray;
+    void* pFormIDBitArray;
+    char m_Filename[260];
+    char m_Path[260];
+    char* m_pBuffer;
+    uint32_t m_uiBufferAllocSize;
+    uint32_t m_firstCellOffset;
+    uint32_t m_currCellOffset;
+    TESObjectCELL* m_pCurrCell;
+    uint32_t m_currRefOffset;
+    uint32_t m_currentform_form;
+    uint32_t m_currentform_length;
+    uint32_t m_currentform_flags;
+    uint32_t m_currentform_iFormID;
+    uint32_t m_currentform_iVersionControl;
+    uint16_t m_currentform_sFormVersion;
+    uint16_t m_currentform_sVCVersion;
+    uint32_t m_currentchunkID;
+    uint32_t m_actualChunkSize;
 };
 
-struct ScratchChunk
+struct MemoryManager_AutoScrapBuffer
 {
-    void* data;
+    void* pPtr;
 };
 
 struct ObjectForm
@@ -266,28 +266,28 @@ struct ImpactModel
 class DecalData
 {
 public:
-    float minWidth, maxWidth, minHeight, maxHeight, depth, shininess, parallaxScale;
-    unsigned char passes, flags;
-    unsigned color;
+    float Data_fDecalMinWidth, Data_fDecalMaxWidth, Data_fDecalMinHeight, Data_fDecalMaxHeight, Data_fDepth, Data_fShininess, Data_fParallaxScale;
+    unsigned char Data_cParallaxPasses, Data_cFlags;
+    unsigned Data_iColor;
 };
 struct IMPACT_DATA_DATA
 {
-    float duration;
-    unsigned orientation;
-    float threshold, placementRadius;
-    unsigned soundLevel, result;
+    float fEffectDuration;
+    unsigned eOrient;
+    float fAngleThreshold, fPlacementRadius;
+    unsigned eSoundLevel, result;
 };
-struct OldImpact {
-    float minWidth, duration, parallaxScale;
-    unsigned orientation;
-    unsigned char flags, passes;
-    float maxWidth, depth, minHeight, maxHeight, shininess, threshold, placementRadius;
-    unsigned color, soundLevel;
+struct BGSImpactData_OLD_IMPACT_DATA_DATA {
+    float fDecalMinWidth, fEffectDuration, fParallaxScale;
+    unsigned eOrient;
+    unsigned char cFlags, cParallaxPasses;
+    float fDecalMaxWidth, fDepth, fDecalMinHeight, fDecalMaxHeight, fShininess, fAngleThreshold, fPlacementRadius;
+    unsigned iColor, eSoundLevel;
 };
 struct BGSImpactData : ObjectForm, ImpactModel {
-    IMPACT_DATA_DATA impact;
-    uint64_t primaryTexture, secondaryTexture, sound, firstSound, weaponSound, secondSound;
-    DecalData decal;
+    IMPACT_DATA_DATA Data;
+    uint64_t pDecalTextureSet, pDecalTextureSet2, pSound1, pSound2, pExplosion, pHazard;
+    DecalData DData;
     unsigned MaxFootstepParticleDist;
     bool BGSImpactData_Load(TESFile*);
 };
@@ -301,8 +301,8 @@ bool TESFile_NextChunk(TESFile*);
 bool TESFile_GetChunkData_uint(TESFile*, void*, uint32_t);
 void TESForm_LoadVMData(BGSImpactData*, TESFile*);
 void TESModel_LoadModelChunk(ImpactModel*, TESFile*);
-void MemoryManager_AutoScrapBuffer_ctor_uint64(ScratchChunk*, uint64_t, uint64_t);
-void MemoryManager_AutoScrapBuffer_dtor(ScratchChunk*);
+void MemoryManager_AutoScrapBuffer_ctor_uint64(MemoryManager_AutoScrapBuffer*, uint64_t, uint64_t);
+void MemoryManager_AutoScrapBuffer_dtor(MemoryManager_AutoScrapBuffer*);
 void BGSMod_Template_Items_Load(void*, TESFile*);
 void TESForm_LoadSoundTagComponent(BGSImpactData*, TESFile*);
 enum SubrecordType {
@@ -361,10 +361,10 @@ bool BGSImpactData::BGSImpactData_Load(TESFile* apFile) {
         case kEDID: {
             AllocationContext context;
             context.Enter(98);
-            ScratchChunk buffer;
-            MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->chunkSize, 8);
-            char* name = static_cast<char*>(buffer.data);
-            TESFile_GetChunkData_uint(apFile, name, apFile->chunkSize);
+            MemoryManager_AutoScrapBuffer buffer;
+            MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->m_actualChunkSize, 8);
+            char* name = static_cast<char*>(buffer.pPtr);
+            TESFile_GetChunkData_uint(apFile, name, apFile->m_actualChunkSize);
             reinterpret_cast<SetEditorID>(ObjectForm::dispatch[59])(this, name);
             MemoryManager_AutoScrapBuffer_dtor(&buffer);
             context.Leave();
@@ -386,30 +386,30 @@ bool BGSImpactData::BGSImpactData_Load(TESFile* apFile) {
             break;
 
         case kDATA:
-            if (apFile->formVersion < 10) {
-                OldImpact olddata;
-                memset(&olddata, 0, offsetof(OldImpact, maxWidth));
-                memset(&olddata.maxWidth, 0, sizeof(olddata) - offsetof(OldImpact, maxWidth));
+            if (apFile->m_currentform_sFormVersion < 10) {
+                BGSImpactData_OLD_IMPACT_DATA_DATA olddata;
+                memset(&olddata, 0, offsetof(BGSImpactData_OLD_IMPACT_DATA_DATA, fDecalMaxWidth));
+                memset(&olddata.fDecalMaxWidth, 0, sizeof(olddata) - offsetof(BGSImpactData_OLD_IMPACT_DATA_DATA, fDecalMaxWidth));
                 TESForm_LoadData(this, apFile, &olddata, sizeof(olddata));
-                memset(&impact, 0, sizeof(impact));
-                impact.duration = olddata.duration;
-                impact.placementRadius = olddata.placementRadius;
-                impact.threshold = olddata.threshold;
-                impact.orientation = olddata.orientation;
-                impact.soundLevel = olddata.soundLevel;
-                decal.minWidth = olddata.minWidth;
-                decal.maxWidth = olddata.maxWidth;
-                decal.minHeight = olddata.minHeight;
-                decal.maxHeight = olddata.maxHeight;
-                decal.depth = olddata.depth;
-                decal.shininess = olddata.shininess;
-                decal.parallaxScale = olddata.parallaxScale;
-                decal.passes = olddata.passes;
-                decal.flags = olddata.flags;
-                decal.color = olddata.color;
+                memset(&Data, 0, sizeof(Data));
+                Data.fEffectDuration = olddata.fEffectDuration;
+                Data.fPlacementRadius = olddata.fPlacementRadius;
+                Data.fAngleThreshold = olddata.fAngleThreshold;
+                Data.eOrient = olddata.eOrient;
+                Data.eSoundLevel = olddata.eSoundLevel;
+                DData.Data_fDecalMinWidth = olddata.fDecalMinWidth;
+                DData.Data_fDecalMaxWidth = olddata.fDecalMaxWidth;
+                DData.Data_fDecalMinHeight = olddata.fDecalMinHeight;
+                DData.Data_fDecalMaxHeight = olddata.fDecalMaxHeight;
+                DData.Data_fDepth = olddata.fDepth;
+                DData.Data_fShininess = olddata.fShininess;
+                DData.Data_fParallaxScale = olddata.fParallaxScale;
+                DData.Data_cParallaxPasses = olddata.cParallaxPasses;
+                DData.Data_cFlags = olddata.cFlags;
+                DData.Data_iColor = olddata.iColor;
             } else {
-                memset(&impact, 0, sizeof(impact));
-                TESForm_LoadData(this, apFile, &impact, sizeof(impact));
+                memset(&Data, 0, sizeof(Data));
+                TESForm_LoadData(this, apFile, &Data, sizeof(Data));
             }
             break;
         case kMODL:
@@ -417,34 +417,34 @@ bool BGSImpactData::BGSImpactData_Load(TESFile* apFile) {
             TESModel_LoadModelChunk(this, apFile);
             break;
         case kDODT:
-            LoadDecalData(decal, apFile);
+            LoadDecalData(DData, apFile);
             break;
         case kFNAM:
             TESFile_GetChunkData_uint(apFile, &MaxFootstepParticleDist, 4);
             break;
         case kDNAM:
             if (TESFile_GetChunkData_uint(apFile, &uitempID, 4))
-                primaryTexture = uitempID;
+                pDecalTextureSet = uitempID;
             break;
         case kENAM:
             if (TESFile_GetChunkData_uint(apFile, &uitempID, 4))
-                secondaryTexture = uitempID;
+                pDecalTextureSet2 = uitempID;
             break;
         case kSNAM:
             if (TESFile_GetChunkData_uint(apFile, &uitempID, 4))
-                sound = uitempID;
+                pSound1 = uitempID;
             break;
         case kNAM1:
             if (TESFile_GetChunkData_uint(apFile, &uitempID, 4))
-                firstSound = uitempID;
+                pSound2 = uitempID;
             break;
         case kNAM3:
             if (TESFile_GetChunkData_uint(apFile, &uitempID, 4))
-                weaponSound = uitempID;
+                pExplosion = uitempID;
             break;
         case kNAM2:
             if (TESFile_GetChunkData_uint(apFile, &uitempID, 4))
-                secondSound = uitempID;
+                pHazard = uitempID;
             break;
         }
         if (!TESFile_NextChunk(apFile))
@@ -526,10 +526,10 @@ public:
     void* unkE8;            // 0xE8
     void* unkF0;            // 0xF0
     void* unkF8;            // 0xF8
-    DecalData* decalData;   // 0x100
+    DecalData* pDecalData;   // 0x100
 
     // The texture set's own decal data, or the shared defaults when it has none.
-    const DecalData* GetDecalData() const { return decalData ? decalData : &DecalData_DefaultDecalData; }
+    const DecalData* GetDecalData() const { return pDecalData ? pDecalData : &DecalData_DefaultDecalData; }
 };
 
 class BGSImpactData : public TESForm
@@ -546,14 +546,14 @@ public:
     void* unk50;                        // 0x50
     void* unk58;                        // 0x58
     uint32_t Data_eSoundLevel;                     // 0x60
-    uint8_t flags;                      // 0x64
-    BGSTextureSet* textureSet;          // 0x68
-    BGSTextureSet* secondaryTextureSet; // 0x70
-    BGSSoundDescriptorForm* sound1;     // 0x78
-    BGSSoundDescriptorForm* sound2;     // 0x80
-    BGSExplosion* explosion;            // 0x88
-    BGSHazard* hazard;                  // 0x90
-    DecalData decal;                    // 0x98
+    uint8_t Data_cFlags;                      // 0x64
+    BGSTextureSet* pDecalTextureSet;          // 0x68
+    BGSTextureSet* pDecalTextureSet2; // 0x70
+    BGSSoundDescriptorForm* pSound1;     // 0x78
+    BGSSoundDescriptorForm* pSound2;     // 0x80
+    BGSExplosion* pExplosion;            // 0x88
+    BGSHazard* pHazard;                  // 0x90
+    DecalData DData;                    // 0x98
 };
 
 // Resolves the form IDs loaded from the plugin into form pointers and copies the decal data of the
@@ -563,47 +563,47 @@ void BGSImpactData::InitItemImpl()
     if (IsInitialized())
         return;
 
-    uint32_t uitemp = (uint32_t)(uintptr_t)textureSet;
+    uint32_t uitemp = (uint32_t)(uintptr_t)pDecalTextureSet;
     if (uitemp) {
         TESForm_AddCompileIndex(&uitemp, TESForm_GetFile(-1));
-        textureSet = dynamic_cast<BGSTextureSet*>(TESForm_GetFormByNumericID(uitemp));
+        pDecalTextureSet = dynamic_cast<BGSTextureSet*>(TESForm_GetFormByNumericID(uitemp));
     }
 
-    uitemp = (uint32_t)(uintptr_t)secondaryTextureSet;
+    uitemp = (uint32_t)(uintptr_t)pDecalTextureSet2;
     if (uitemp) {
         TESForm_AddCompileIndex(&uitemp, TESForm_GetFile(-1));
-        secondaryTextureSet = dynamic_cast<BGSTextureSet*>(TESForm_GetFormByNumericID(uitemp));
+        pDecalTextureSet2 = dynamic_cast<BGSTextureSet*>(TESForm_GetFormByNumericID(uitemp));
     }
 
-    uitemp = (uint32_t)(uintptr_t)sound1;
+    uitemp = (uint32_t)(uintptr_t)pSound1;
     if (uitemp) {
         TESForm_AddCompileIndex(&uitemp, TESForm_GetFile(-1));
-        sound1 = BGSAudio_GetSoundDescriptor_uint(uitemp);
+        pSound1 = BGSAudio_GetSoundDescriptor_uint(uitemp);
     }
 
-    uitemp = (uint32_t)(uintptr_t)sound2;
+    uitemp = (uint32_t)(uintptr_t)pSound2;
     if (uitemp) {
         TESForm_AddCompileIndex(&uitemp, TESForm_GetFile(-1));
-        sound2 = BGSAudio_GetSoundDescriptor_uint(uitemp);
+        pSound2 = BGSAudio_GetSoundDescriptor_uint(uitemp);
     }
 
-    uitemp = (uint32_t)(uintptr_t)explosion;
+    uitemp = (uint32_t)(uintptr_t)pExplosion;
     if (uitemp) {
         TESForm_AddCompileIndex(&uitemp, TESForm_GetFile(-1));
-        explosion = dynamic_cast<BGSExplosion*>(TESForm_GetFormByNumericID(uitemp));
+        pExplosion = dynamic_cast<BGSExplosion*>(TESForm_GetFormByNumericID(uitemp));
     }
 
-    uitemp = (uint32_t)(uintptr_t)hazard;
+    uitemp = (uint32_t)(uintptr_t)pHazard;
     if (uitemp) {
         TESForm_AddCompileIndex(&uitemp, TESForm_GetFile(-1));
-        hazard = dynamic_cast<BGSHazard*>(TESForm_GetFormByNumericID(uitemp));
+        pHazard = dynamic_cast<BGSHazard*>(TESForm_GetFormByNumericID(uitemp));
     }
 
-    if (flags & 1) {
-        if (textureSet)
-            DecalData_Copy(&decal, textureSet->GetDecalData());
+    if (Data_cFlags & 1) {
+        if (pDecalTextureSet)
+            DecalData_Copy(&DData, pDecalTextureSet->GetDecalData());
         else
-            DecalData_Copy(&decal, &DecalData_DefaultDecalData);
+            DecalData_Copy(&DData, &DecalData_DefaultDecalData);
     }
 
     SetInitialized(true);
@@ -626,12 +626,12 @@ extern "C" float fDefaultFootstepParticleMaxDist_uValue_str;
 
 struct Target {
     uint8_t unk00[0xbc];
-    float val;
+    float MaxFootstepParticleDist;
 };
 
 extern "C" float BGSImpactData_GetMaxFootstepParticleDist(Target* self)
 {
-    float a = self->val;
+    float a = self->MaxFootstepParticleDist;
     float b = 0.0f;
     if (!(a > b))
     {
@@ -1082,13 +1082,13 @@ ENUM_FORM_ID GetBGSImpactDataFactoryFormID(const IFormFactory*)
 
 // @f4 0x1404ac650  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSImpactData_103_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSImpactData_103 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSImpactData_103_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSImpactData_103_GetFormName(ConcreteFormFactory_BGSImpactData_103* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSImpactData_103_GetFormName
 
@@ -1106,13 +1106,13 @@ OBJECT_CATEGORY_TYPE GetBGSImpactDataFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x1404ac670  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSImpactData_103_44_6_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSImpactData_103_44_6 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSImpactData_103_44_6_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSImpactData_103_44_6_GetObjectName(ConcreteObjectFormFactory_BGSImpactData_103_44_6* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSImpactData_103_44_6_GetObjectName
 
@@ -1158,7 +1158,7 @@ struct Record
     unsigned char unk17;
     unsigned char unk18;
     unsigned char unk19;
-    unsigned char unk1a;
+    unsigned char cFormType;
     unsigned char unk1b;
     unsigned char unk1c;
     unsigned char unk1d;
@@ -1204,11 +1204,11 @@ struct Record
     unsigned char unk45;
     unsigned char unk46;
     unsigned char unk47;
-    unsigned char unk48;
-    unsigned char unk49;
-    unsigned char unk4a;
-    unsigned char unk4b;
-    unsigned char unk4c;
+    unsigned char uiNumTextures;
+    unsigned char uiNumTexturesSRGB;
+    unsigned char uiNumAddons;
+    unsigned char NumMaterials;
+    unsigned char cFlags;
     unsigned char unk4d;
     unsigned char unk4e;
     unsigned char unk4f;

@@ -451,12 +451,12 @@ struct BGSBodyPart {
     uint64_t RuntimeHitReactionData_VariableZ;
     uint64_t PartName;
     uint64_t GoreObjectName;
-    uint8_t unk50;
+    unsigned char ExplosionSpecialDebris[0x30];
     void* GetExplosionSpecialDebris();
 };
 
 void* BGSBodyPart::GetExplosionSpecialDebris() {
-    return &unk50;
+    return ExplosionSpecialDebris;
 }
 }   // namespace ns_BGSBodyPart_GetExplosionSpecialDebris
 
@@ -600,8 +600,8 @@ bool ActorPackage::GetFOEnableHellosToPlayer() const
 // @f4 0x140deb190  game/ai/ActorPackage.h:124
 namespace ns_ActorPackage_GetFOEnableIdleChatterBehavior {
 struct ActorPackage {
-    int PackageLock_OwningThread; int unk04; int unk08; int unk0c; int unk10;
-    int unk14; int unk18; int unk1c; int unk20; int unk24;
+    int PackageLock_OwningThread; int PackageLock_uiLockCount; int unk08; int unk0c; int unk10;
+    int unk14; int hTarget; int iCurrentProcedureIndex; int fPackageStartTime; int iModifiedPackageFlag;
     unsigned short unk28 : 7;
     unsigned short unk28_high : 1;
     bool ActorPackage_GetFOEnableIdleChatterBehavior();
@@ -720,28 +720,28 @@ void IMovementState::GetFaceTargetSource()
 namespace ns_BSTFactoryManager_GetFactory_BSPathingRequest {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
-struct ScatterEntry { uint32_t key; void* value; ScatterEntry* next; };
+struct BSTScatterTableEntry { uint32_t Key; void* Value; BSTScatterTableEntry* pNext; };
 
-struct ScatterTable {
+struct BSTStaticHashMapBase_ScatterTableType {
     uint32_t pad0;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad8[8];
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* pTerminator;
     uint8_t pad18[0x600];
-    ScatterEntry* entries;
+    BSTScatterTableEntry* pTable;
 
-    __forceinline ScatterEntry* find(const uint32_t& key)
+    __forceinline BSTScatterTableEntry* find(const uint32_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
-        ScatterEntry* result = 0;
-        if (entries) {
-            ScatterEntry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry* result = 0;
+        if (pTable) {
+            BSTScatterTableEntry* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    if (e->Key == key) { result = e; break; }
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -750,16 +750,16 @@ struct ScatterTable {
 
 struct Owner {
     uint8_t pad0[0x8];
-    ScatterTable table;
+    BSTStaticHashMapBase_ScatterTableType table;
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
 void* ScatterTableFindValue(Owner* self, const uint32_t& arName)
 {
     void* value = 0;
-    ScatterEntry* e = self->table.find(arName);
+    BSTScatterTableEntry* e = self->table.find(arName);
     if (e)
-        value = e->value;
+        value = e->Value;
     return value;
 }
 }   // namespace ns_BSTFactoryManager_GetFactory_BSPathingRequest
@@ -767,36 +767,36 @@ void* ScatterTableFindValue(Owner* self, const uint32_t& arName)
 // @f4 0x140deb4c0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSTFreeListElem {
 // BSTScatterTableEntry<uint, BSTFreeListElem<ActorMovementMessageMap<16>::RawMessageHandlerWrapperType>*>: one slot of the hash table.
-struct UintBSTFreeListElemActorMovementMessageMap16_RawMessageHandlerWrapperTypeEntry {
-    uint32_t key;
-    void* value;
-    UintBSTFreeListElemActorMovementMessageMap16_RawMessageHandlerWrapperTypeEntry* next;
+struct BSTScatterTableEntry {
+    uint32_t Key;
+    void* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 // BSTScatterTableKernel for keys uint and values BSTFreeListElem<ActorMovementMessageMap<16>::RawMessageHandlerWrapperType>*: the counts of a hash table.
-struct UintBSTFreeListElemActorMovementMessageMap16_RawMessageHandlerWrapperTypeEntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    UintBSTFreeListElemActorMovementMessageMap16_RawMessageHandlerWrapperTypeEntry* GetNewEntry(UintBSTFreeListElemActorMovementMessageMap16_RawMessageHandlerWrapperTypeEntry* entries);
+    BSTScatterTableEntry* GetNewEntry(BSTScatterTableEntry* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintBSTFreeListElemActorMovementMessageMap16_RawMessageHandlerWrapperTypeEntry* UintBSTFreeListElemActorMovementMessageMap16_RawMessageHandlerWrapperTypeEntryKernel::GetNewEntry(UintBSTFreeListElemActorMovementMessageMap16_RawMessageHandlerWrapperTypeEntry* apTable)
+BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* apTable)
 {
-    UintBSTFreeListElemActorMovementMessageMap16_RawMessageHandlerWrapperTypeEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    BSTScatterTableEntry* presult = nullptr;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -805,36 +805,36 @@ UintBSTFreeListElemActorMovementMessageMap16_RawMessageHandlerWrapperTypeEntry* 
 // @f4 0x140deb520  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSResponse {
 // BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResponse<BSFixedString,Actor,BSFixedString,DoNothingUnhandledPolicy>,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
-struct BSFixedStringBSTSmartPointerBSResponseBSFixedStringActorBSFixedStringDoNothingUnhandledPolicyBSTSmartPointerIntrusiveRefCountEntry {
-    void* key;
-    void* value;
-    BSFixedStringBSTSmartPointerBSResponseBSFixedStringActorBSFixedStringDoNothingUnhandledPolicyBSTSmartPointerIntrusiveRefCountEntry* next;
+struct BSTScatterTableEntry {
+    void* Key;
+    void* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 // BSTScatterTableKernel for keys BSFixedString and values BSTSmartPointer<BSResponse<BSFixedString,Actor,BSFixedString,DoNothingUnhandledPolicy>,BSTSmartPointerIntrusiveRefCount>: the counts of a hash table.
-struct BSFixedStringBSTSmartPointerBSResponseBSFixedStringActorBSFixedStringDoNothingUnhandledPolicyBSTSmartPointerIntrusiveRefCountEntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringBSTSmartPointerBSResponseBSFixedStringActorBSFixedStringDoNothingUnhandledPolicyBSTSmartPointerIntrusiveRefCountEntry* GetNewEntry(BSFixedStringBSTSmartPointerBSResponseBSFixedStringActorBSFixedStringDoNothingUnhandledPolicyBSTSmartPointerIntrusiveRefCountEntry* entries);
+    BSTScatterTableEntry* GetNewEntry(BSTScatterTableEntry* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringBSTSmartPointerBSResponseBSFixedStringActorBSFixedStringDoNothingUnhandledPolicyBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTSmartPointerBSResponseBSFixedStringActorBSFixedStringDoNothingUnhandledPolicyBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSFixedStringBSTSmartPointerBSResponseBSFixedStringActorBSFixedStringDoNothingUnhandledPolicyBSTSmartPointerIntrusiveRefCountEntry* apTable)
+BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* apTable)
 {
-    BSFixedStringBSTSmartPointerBSResponseBSFixedStringActorBSFixedStringDoNothingUnhandledPolicyBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    BSTScatterTableEntry* presult = nullptr;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -1073,7 +1073,7 @@ int32_t ActorState_GetStanceModifier_Object::ActorState_GetStanceModifier() cons
 namespace ns_PlayerCharacter_GetStealWarning {
 struct PlayerCharacter {
     long long unk00;
-    long long unk08;
+    long long SourceFiles;
     long long unk10;
     long long unk18;
     long long unk20;
@@ -1095,19 +1095,19 @@ struct PlayerCharacter {
     long long unka0;
     long long unka8;
     long long unkb0;
-    long long unkb8;
+    long long pParentCell;
     long long unkc0;
     long long unkc8;
     long long unkd0;
     long long unkd8;
-    long long unke0;
+    long long data_pObjectReference;
     long long unke8;
-    long long unkf0;
-    long long unkf8;
-    long long unk100;
+    long long pLoadedData;
+    long long pInventoryList;
+    long long spExtraList;
     long long unk108;
     long long unk110;
-    long long unk118;
+    long long pPostUpdateDispelList;
     long long unk120;
     long long unk128;
     long long unk130;
@@ -1166,23 +1166,23 @@ struct PlayerCharacter {
     long long unk2d8;
     long long unk2e0;
     long long unk2e8;
-    long long unk2f0;
-    long long unk2f8;
-    long long unk300;
-    long long unk308;
-    long long unk310;
-    long long unk318;
-    long long unk320;
-    long long unk328;
-    long long unk330;
-    long long unk338;
+    long long pEditorLocForm;
+    long long pEditorLocation;
+    long long pCurrentProcess;
+    long long pActorMover;
+    long long pSpeakingAnimArchType;
+    long long spMovementController;
+    long long pInitialPackage;
+    long long pCombatController;
+    long long pVendorFaction;
+    long long AVStorage_BaseValuesA_pBuffer;
     long long unk340;
     long long unk348;
-    long long unk350;
+    long long AVStorage_ModifiersA_pBuffer;
     long long unk358;
     long long unk360;
-    long long unk368;
-    long long unk370;
+    long long AVStorage_AVLock;
+    long long pExclusiveBranch;
     long long unk378;
     long long unk380;
     long long unk388;
@@ -1201,11 +1201,11 @@ struct PlayerCharacter {
     long long unk3f0;
     long long unk3f8;
     long long unk400;
-    long long unk408;
-    long long unk410;
-    long long unk418;
-    long long unk420;
-    long long unk428;
+    long long pCastPowerItems;
+    long long pSelectedPower;
+    long long pRace;
+    long long pPerks;
+    long long spBiped;
     long long unk430;
     long long unk438;
     long long unk440;
@@ -1269,20 +1269,20 @@ struct PlayerCharacter {
     long long unk610;
     long long unk618;
     long long unk620;
-    long long unk628;
-    long long unk630;
+    long long ActorToDisplayOnHUDLock;
+    long long QuestTargetLock;
     long long unk638;
     long long unk640;
     long long unk648;
-    long long unk650;
+    long long CrimeGoldMap_pTerminator;
     long long unk658;
-    long long unk660;
+    long long CrimeGoldMap_pTable;
     long long unk668;
     long long unk670;
     long long unk678;
-    long long unk680;
+    long long StolenItemValueMap_pTerminator;
     long long unk688;
-    long long unk690;
+    long long StolenItemValueMap_pTable;
     long long unk698;
     long long unk6a0;
     long long unk6a8;
@@ -1292,9 +1292,9 @@ struct PlayerCharacter {
     long long unk6c8;
     long long unk6d0;
     long long unk6d8;
-    long long unk6e0;
+    long long FactionOwnerFriendsMap_pTerminator;
     long long unk6e8;
-    long long unk6f0;
+    long long FactionOwnerFriendsMap_pTable;
     long long unk6f8;
     long long unk700;
     long long unk708;
@@ -1303,96 +1303,96 @@ struct PlayerCharacter {
     long long unk720;
     long long unk728;
     long long unk730;
-    long long unk738;
+    long long CurrentMapMarkers_pBuffer;
     long long unk740;
     long long unk748;
-    long long unk750;
+    long long VelocityArray_pBuffer;
     long long unk758;
     long long unk760;
-    long long unk768;
+    long long RunesCast_pBuffer;
     long long unk770;
     long long unk778;
-    long long unk780;
+    long long pAnimationImageSpaceModifierA_pBuffer;
     long long unk788;
     long long unk790;
-    long long unk798;
+    long long pAnimationImageSpaceInstanceA_pBuffer;
     long long unk7a0;
     long long unk7a8;
-    long long unk7b0;
+    long long PlayerLights_pBuffer;
     long long unk7b8;
     long long unk7c0;
-    long long unk7c8;
-    long long unk7d0;
-    long long unk7d8;
+    long long listQuestLog_m_item;
+    long long listQuestLog_m_pkNext;
+    long long listObjectives_pBuffer;
     long long unk7e0;
     long long unk7e8;
     long long unk7f0;
     long long unk7f8;
     long long unk800;
-    long long unk808;
+    long long QuestTargets_pTerminator;
     long long unk810;
-    long long unk818;
+    long long QuestTargets_pTable;
     long long unk820;
     long long unk828;
     long long unk830;
-    long long unk838;
+    long long CurrentSayOnceInfosMap_pTerminator;
     long long unk840;
-    long long unk848;
+    long long CurrentSayOnceInfosMap_pTable;
     long long unk850;
     long long unk858;
     long long unk860;
-    long long unk868;
+    long long CurrentSpeechRepeatMap_pTerminator;
     long long unk870;
-    long long unk878;
+    long long CurrentSpeechRepeatMap_pTable;
     long long unk880;
-    long long unk888;
+    long long DroppedRefList_m_pkNext;
     long long unk890;
     long long unk898;
-    long long unk8a0;
+    long long RandomDoorSpaceMap_m_ppkHashTable;
     long long unk8a8;
-    long long unk8b0;
+    long long pCachedWorldspace;
     long long unk8b8;
     long long unk8c0;
     long long unk8c8;
     long long unk8d0;
     long long unk8d8;
     long long unk8e0;
-    long long unk8e8;
-    long long unk8f0;
-    long long unk8f8;
+    long long kQueuedTargetLoc_pWorld;
+    long long kQueuedTargetLoc_pInterior;
+    long long kQueuedTargetLoc_pTransitionTel;
     long long unk900;
     long long unk908;
     long long unk910;
-    long long unk918;
-    long long unk920;
-    long long unk928;
+    long long kQueuedTargetLoc_pWalkThroughDoor;
+    long long kQueuedTargetLoc_pfnArrivalFunc;
+    long long kQueuedTargetLoc_iArrivalFuncData;
     long long unk930;
     long long unk938;
     long long unk940;
-    long long unk948;
-    long long unk950;
-    long long unk958;
+    long long QueuedFlightLoc_pWorld;
+    long long QueuedFlightLoc_pInterior;
+    long long QueuedFlightLoc_pTransitionTel;
     long long unk960;
     long long unk968;
     long long unk970;
-    long long unk978;
-    long long unk980;
-    long long unk988;
+    long long QueuedFlightLoc_pWalkThroughDoor;
+    long long QueuedFlightLoc_pfnArrivalFunc;
+    long long QueuedFlightLoc_iArrivalFuncData;
     long long unk990;
     long long unk998;
     long long unk9a0;
     long long unk9a8;
     long long unk9b0;
     long long unk9b8;
-    long long unk9c0;
-    long long unk9c8;
-    long long unk9d0;
-    long long unk9d8;
+    long long pFlightMountPathingSolution;
+    long long pFlightMountPreloadCell;
+    long long MagicFailureSound;
+    long long RumorTopicInfoList_pBuffer;
     long long unk9e0;
     long long unk9e8;
     long long unk9f0;
-    long long unk9f8;
-    long long unka00;
+    long long pClosestConversation;
+    long long pAIConversationRunning;
     unsigned int iNumberofStealWarnings;
     unsigned int GetStealWarning();
 };
@@ -1898,7 +1898,7 @@ void VATS_IncrementKillCount(void* self, void* a2)
 // @f4 0x140deba40  bscore/bstfreelist.h:233
 namespace ns_BSTFreeList_ActorMovementMessageMap_16_RawMessageHandlerWrapperType_Init {
 struct BSTFreeListElem {
-    char rawElem[24];
+    char RawElem[24];
     BSTFreeListElem* pNext;
 };
 
@@ -2656,59 +2656,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_BGSFootstepEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BGSFootstepEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_BGSFootstepEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BGSFootstepEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BGSFootstepEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BGSFootstepEvent::BSTEventSource_BGSFootstepEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BGSFootstepEvent_Notify
 
@@ -2798,59 +2798,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_ActorItemEquipped_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ActorItemEquipped_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_ActorItemEquipped_Event {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_ActorItemEquipped_Event_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_ActorItemEquipped_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ActorItemEquipped_Event::BSTEventSource_ActorItemEquipped_Event_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_ActorItemEquipped_Event_Notify
 
@@ -2940,59 +2940,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_ActorKill_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ActorKill_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_ActorKill_Event {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_ActorKill_Event_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_ActorKill_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ActorKill_Event::BSTEventSource_ActorKill_Event_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_ActorKill_Event_Notify
 
@@ -3082,59 +3082,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_AssaultCrime_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_AssaultCrime_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_AssaultCrime_Event {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_AssaultCrime_Event_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_AssaultCrime_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_AssaultCrime_Event::BSTEventSource_AssaultCrime_Event_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_AssaultCrime_Event_Notify
 
@@ -3224,59 +3224,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_AttachReference_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_AttachReference_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_AttachReference_Event {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_AttachReference_Event_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_AttachReference_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_AttachReference_Event::BSTEventSource_AttachReference_Event_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_AttachReference_Event_Notify
 
@@ -3366,59 +3366,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_DisarmedEvent_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_DisarmedEvent_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_DisarmedEvent_Event {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_DisarmedEvent_Event_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_DisarmedEvent_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_DisarmedEvent_Event::BSTEventSource_DisarmedEvent_Event_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_DisarmedEvent_Event_Notify
 
@@ -3508,59 +3508,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_FactionRankChange_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_FactionRankChange_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_FactionRankChange_Event {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_FactionRankChange_Event_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_FactionRankChange_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_FactionRankChange_Event::BSTEventSource_FactionRankChange_Event_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_FactionRankChange_Event_Notify
 
@@ -3650,59 +3650,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_GrandTheftHorse_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_GrandTheftHorse_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_GrandTheftHorse_Event {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_GrandTheftHorse_Event_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_GrandTheftHorse_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_GrandTheftHorse_Event::BSTEventSource_GrandTheftHorse_Event_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_GrandTheftHorse_Event_Notify
 
@@ -3792,59 +3792,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_MurderCrime_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_MurderCrime_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_MurderCrime_Event {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_MurderCrime_Event_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_MurderCrime_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_MurderCrime_Event::BSTEventSource_MurderCrime_Event_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_MurderCrime_Event_Notify
 
@@ -3934,59 +3934,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_PerkValueEvents_PerkValueChangedEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_PerkValueEvents_PerkValueChangedEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_PerkValueEvents_PerkValueChangedEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_PerkValueEvents_PerkValueChangedEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_PerkValueEvents_PerkValueChangedEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_PerkValueEvents_PerkValueChangedEvent::BSTEventSource_PerkValueEvents_PerkValueChangedEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_PerkValueEvents_PerkValueChangedEvent_Notify
 
@@ -4076,59 +4076,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_MovementMessageUpdateRequestImmediate;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_MovementMessageUpdateRequestImmediate* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_MovementMessageUpdateRequestImmediate {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_MovementMessageUpdateRequestImmediate_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_MovementMessageUpdateRequestImmediate_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_MovementMessageUpdateRequestImmediate::BSTEventSource_MovementMessageUpdateRequestImmediate_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_MovementMessageUpdateRequestImmediate_Notify
 
@@ -4218,59 +4218,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_PlayerCommandTypeEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_PlayerCommandTypeEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_PlayerCommandTypeEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_PlayerCommandTypeEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_PlayerCommandTypeEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_PlayerCommandTypeEvent::BSTEventSource_PlayerCommandTypeEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_PlayerCommandTypeEvent_Notify
 
@@ -4360,59 +4360,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_bhkCharacterStateChangeEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_bhkCharacterStateChangeEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_bhkCharacterStateChangeEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_bhkCharacterStateChangeEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_bhkCharacterStateChangeEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_bhkCharacterStateChangeEvent::BSTEventSource_bhkCharacterStateChangeEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_bhkCharacterStateChangeEvent_Notify
 
@@ -4435,85 +4435,85 @@ void ActorWantBlockChannel_Actor_int_operator_call(void* a1, void* a2, bool a3, 
 struct Channel {
     void* unk00;
     void* unk08;
-    void* unk10;
-    int   result;
-    void* actor;
+    void* ChannelName;
+    int   iValue;
+    void* rotObject;
 };
 
 int BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorWantBlockChannel(Channel* self, bool abAllowEventQueuesC)
 {
     int value;
-    ActorWantBlockChannel_Actor_int_operator_call(&self->actor, &self->unk10, abAllowEventQueuesC, self->actor, &value);
-    return self->result = value;
+    ActorWantBlockChannel_Actor_int_operator_call(&self->rotObject, &self->ChannelName, abAllowEventQueuesC, self->rotObject, &value);
+    return self->iValue = value;
 }
 
 // @f4 0x140deed30  bsanimation/BSAnimationGraphChannel.h:119
 namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel {
 extern "C" void ActorCCNormDotUpChannel_Actor_float_operator_call(void* self, void* out, uint8_t flag, void* arg, void* stackPtr);
 
-struct BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel_Struct
+struct BSTAnimationGraphDataChannel_Actor_float_ActorCCNormDotUpChannel
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
+    uint64_t ChannelName;
+    uint32_t iValue;
     uint32_t unk1c;
-    uint64_t unk20;
+    uint64_t rotObject;
 };
 
-extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel(BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel_Struct* self, uint8_t abAllowEventQueuesC)
+extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel(BSTAnimationGraphDataChannel_Actor_float_ActorCCNormDotUpChannel* self, uint8_t abAllowEventQueuesC)
 {
-    uint64_t unk20 = self->unk20;
+    uint64_t unk20 = self->rotObject;
     float val;
-    ActorCCNormDotUpChannel_Actor_float_operator_call(&self->unk20, &self->unk10, abAllowEventQueuesC, (void*)unk20, &val);
+    ActorCCNormDotUpChannel_Actor_float_operator_call(&self->rotObject, &self->ChannelName, abAllowEventQueuesC, (void*)unk20, &val);
     float copy = val;
-    self->unk18 = *reinterpret_cast<uint32_t*>(&copy);
+    self->iValue = *reinterpret_cast<uint32_t*>(&copy);
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel
 
 // @f4 0x140deed80  bsanimation/BSAnimationGraphChannel.h:119
 namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorDirectionChannel {
-struct Object
+struct BSTAnimationGraphDataChannel_Actor_float_ActorDirectionChannel
 {
     uint8_t unknown000[0x10];
     uint8_t unknown010;
     uint8_t unknown011[0x7];
-    uint32_t unknown018;
+    uint32_t iValue;
     uint64_t unknown020;
-    uint64_t unknown028;
+    uint64_t rotObject;
 };
 
 void ActorDirectionChannel_Actor_float_operator_call(uint64_t* field, uint8_t* data, uint8_t flag, uint64_t value, float* result);
 
-void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorDirectionChannel(Object* object, uint8_t abAllowEventQueuesC)
+void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorDirectionChannel(BSTAnimationGraphDataChannel_Actor_float_ActorDirectionChannel* object, uint8_t abAllowEventQueuesC)
 {
     float val;
-    ActorDirectionChannel_Actor_float_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->unknown028, &val);
+    ActorDirectionChannel_Actor_float_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->rotObject, &val);
     float copy = val;
-    object->unknown018 = *(uint32_t*)&copy;
+    object->iValue = *(uint32_t*)&copy;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorDirectionChannel
 
 // @f4 0x140deedd0  bsanimation/BSAnimationGraphChannel.h:119
 namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorDirectionDegreesChannel {
-struct Object
+struct BSTAnimationGraphDataChannel
 {
     uint8_t unknown000[0x10];
     uint8_t unknown010;
     uint8_t unknown011[0x7];
-    uint32_t unknown018;
+    uint32_t iValue;
     uint64_t unknown020;
-    uint64_t unknown028;
+    uint64_t rotObject;
 };
 
 void ActorDirectionDegreesChannel_Actor_float_operator_call(uint64_t* field, uint8_t* data, uint8_t flag, uint64_t value, float* result);
 
-void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorDirectionDegreesChannel(Object* object, uint8_t abAllowEventQueuesC)
+void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorDirectionDegreesChannel(BSTAnimationGraphDataChannel* object, uint8_t abAllowEventQueuesC)
 {
     float val;
-    ActorDirectionDegreesChannel_Actor_float_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->unknown028, &val);
+    ActorDirectionDegreesChannel_Actor_float_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->rotObject, &val);
     float copy = val;
-    object->unknown018 = *(uint32_t*)&copy;
+    object->iValue = *(uint32_t*)&copy;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorDirectionDegreesChannel
 
@@ -4521,23 +4521,23 @@ void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorDirectionDegreesCha
 namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorLeftWeaponSpeedChannel {
 extern "C" void ActorLeftWeaponSpeedChannel_Actor_float_operator_call(void* self, void* out, uint8_t flag, void* arg, void* stackPtr);
 
-struct BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel_Struct
+struct BSTAnimationGraphDataChannel
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
+    uint64_t ChannelName;
+    uint32_t iValue;
     uint32_t unk1c;
-    uint64_t unk20;
+    uint64_t rotObject;
 };
 
-extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorLeftWeaponSpeedChannel(BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel_Struct* self, uint8_t abAllowEventQueuesC)
+extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorLeftWeaponSpeedChannel(BSTAnimationGraphDataChannel* self, uint8_t abAllowEventQueuesC)
 {
-    uint64_t unk20 = self->unk20;
+    uint64_t unk20 = self->rotObject;
     float val;
-    ActorLeftWeaponSpeedChannel_Actor_float_operator_call(&self->unk20, &self->unk10, abAllowEventQueuesC, (void*)unk20, &val);
+    ActorLeftWeaponSpeedChannel_Actor_float_operator_call(&self->rotObject, &self->ChannelName, abAllowEventQueuesC, (void*)unk20, &val);
     float copy = val;
-    self->unk18 = *reinterpret_cast<uint32_t*>(&copy);
+    self->iValue = *reinterpret_cast<uint32_t*>(&copy);
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorLeftWeaponSpeedChannel
 
@@ -4545,23 +4545,23 @@ extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorLeftWeap
 namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorPitchChannel {
 extern "C" void ActorPitchChannel_Actor_float_operator_call(void* self, void* out, uint8_t flag, void* arg, void* stackPtr);
 
-struct BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel_Struct
+struct BSTAnimationGraphDataChannel_Actor_float_ActorPitchChannel
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
+    uint64_t ChannelName;
+    uint32_t iValue;
     uint32_t unk1c;
-    uint64_t unk20;
+    uint64_t rotObject;
 };
 
-extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorPitchChannel(BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel_Struct* self, uint8_t abAllowEventQueuesC)
+extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorPitchChannel(BSTAnimationGraphDataChannel_Actor_float_ActorPitchChannel* self, uint8_t abAllowEventQueuesC)
 {
-    uint64_t unk20 = self->unk20;
+    uint64_t unk20 = self->rotObject;
     float val;
-    ActorPitchChannel_Actor_float_operator_call(&self->unk20, &self->unk10, abAllowEventQueuesC, (void*)unk20, &val);
+    ActorPitchChannel_Actor_float_operator_call(&self->rotObject, &self->ChannelName, abAllowEventQueuesC, (void*)unk20, &val);
     float copy = val;
-    self->unk18 = *reinterpret_cast<uint32_t*>(&copy);
+    self->iValue = *reinterpret_cast<uint32_t*>(&copy);
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorPitchChannel
 
@@ -4569,23 +4569,23 @@ extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorPitchCha
 namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorPitchDeltaChannel {
 extern "C" void ActorPitchDeltaChannel_Actor_float_operator_call(void* self, void* out, uint8_t flag, void* arg, void* stackPtr);
 
-struct BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel_Struct
+struct BSTAnimationGraphDataChannel_Actor_float_ActorPitchDeltaChannel
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
+    uint64_t ChannelName;
+    uint32_t iValue;
     uint32_t unk1c;
-    uint64_t unk20;
+    uint64_t rotObject;
 };
 
-extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorPitchDeltaChannel(BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel_Struct* self, uint8_t abAllowEventQueuesC)
+extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorPitchDeltaChannel(BSTAnimationGraphDataChannel_Actor_float_ActorPitchDeltaChannel* self, uint8_t abAllowEventQueuesC)
 {
-    uint64_t unk20 = self->unk20;
+    uint64_t unk20 = self->rotObject;
     float val;
-    ActorPitchDeltaChannel_Actor_float_operator_call(&self->unk20, &self->unk10, abAllowEventQueuesC, (void*)unk20, &val);
+    ActorPitchDeltaChannel_Actor_float_operator_call(&self->rotObject, &self->ChannelName, abAllowEventQueuesC, (void*)unk20, &val);
     float copy = val;
-    self->unk18 = *reinterpret_cast<uint32_t*>(&copy);
+    self->iValue = *reinterpret_cast<uint32_t*>(&copy);
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorPitchDeltaChannel
 
@@ -4593,70 +4593,70 @@ extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorPitchDel
 namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorRollChannel {
 extern "C" void ActorRollChannel_Actor_float_operator_call(void* self, void* out, uint8_t flag, void* arg, void* stackPtr);
 
-struct BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel_Struct
+struct BSTAnimationGraphDataChannel_Actor_float_ActorRollChannel
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
+    uint64_t ChannelName;
+    uint32_t iValue;
     uint32_t unk1c;
-    uint64_t unk20;
+    uint64_t rotObject;
 };
 
-extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorRollChannel(BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel_Struct* self, uint8_t abAllowEventQueuesC)
+extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorRollChannel(BSTAnimationGraphDataChannel_Actor_float_ActorRollChannel* self, uint8_t abAllowEventQueuesC)
 {
-    uint64_t unk20 = self->unk20;
+    uint64_t unk20 = self->rotObject;
     float val;
-    ActorRollChannel_Actor_float_operator_call(&self->unk20, &self->unk10, abAllowEventQueuesC, (void*)unk20, &val);
+    ActorRollChannel_Actor_float_operator_call(&self->rotObject, &self->ChannelName, abAllowEventQueuesC, (void*)unk20, &val);
     float copy = val;
-    self->unk18 = *reinterpret_cast<uint32_t*>(&copy);
+    self->iValue = *reinterpret_cast<uint32_t*>(&copy);
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorRollChannel
 
 // @f4 0x140deef60  bsanimation/BSAnimationGraphChannel.h:119
 namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorSpeedChannel {
-struct Object
+struct BSTAnimationGraphDataChannel_Actor_float_ActorSpeedChannel
 {
     uint8_t unknown000[0x10];
     uint8_t unknown010;
     uint8_t unknown011[0x7];
-    uint32_t unknown018;
+    uint32_t iValue;
     uint64_t unknown020;
-    uint64_t unknown028;
+    uint64_t rotObject;
 };
 
 void ActorSpeedChannel_Actor_float_operator_call(uint64_t* field, uint8_t* data, uint8_t flag, uint64_t value, float* result);
 
-void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorSpeedChannel(Object* object, uint8_t abAllowEventQueuesC)
+void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorSpeedChannel(BSTAnimationGraphDataChannel_Actor_float_ActorSpeedChannel* object, uint8_t abAllowEventQueuesC)
 {
     float val;
-    ActorSpeedChannel_Actor_float_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->unknown028, &val);
+    ActorSpeedChannel_Actor_float_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->rotObject, &val);
     float copy = val;
-    object->unknown018 = *(uint32_t*)&copy;
+    object->iValue = *(uint32_t*)&copy;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorSpeedChannel
 
 // @f4 0x140deefb0  bsanimation/BSAnimationGraphChannel.h:119
 namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorSpeedSmoothedChannel {
 struct Val { float v; };
-struct Smoother
+struct BSTAnimationGraphDataChannel
 {
     char pad00[0x10];
-    float state[2];         // 0x10
-    Val val;          // 0x18
+    float ChannelName[2];         // 0x10
+    Val iValue;          // 0x18
     char pad1c[4];
     char sub[0x28];         // 0x20
-    void* source;           // 0x48
+    void* rotObject;           // 0x48
 };
 
 void ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(void* sub, void* state, uint8_t flag, void* source, float* result);
 
-void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorSpeedSmoothedChannel(Smoother* self, uint8_t abAllowEventQueuesC)
+void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorSpeedSmoothedChannel(BSTAnimationGraphDataChannel* self, uint8_t abAllowEventQueuesC)
 {
     Val val;
-    ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(self->sub, self->state, abAllowEventQueuesC, self->source, &val.v);
+    ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(self->sub, self->ChannelName, abAllowEventQueuesC, self->rotObject, &val.v);
     Val t; t.v = val.v;
-    self->val = t;
+    self->iValue = t;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorSpeedSmoothedChannel
 
@@ -4664,70 +4664,70 @@ void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorSpeedSmoothedChanne
 namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorTimeDeltaChannel {
 extern "C" void ActorTimeDeltaChannel_Actor_float_operator_call(void* self, void* out, uint8_t flag, void* arg, void* stackPtr);
 
-struct BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel_Struct
+struct BSTAnimationGraphDataChannel_Actor_float_ActorTimeDeltaChannel
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
+    uint64_t ChannelName;
+    uint32_t iValue;
     uint32_t unk1c;
-    uint64_t unk20;
+    uint64_t rotObject;
 };
 
-extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorTimeDeltaChannel(BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel_Struct* self, uint8_t abAllowEventQueuesC)
+extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorTimeDeltaChannel(BSTAnimationGraphDataChannel_Actor_float_ActorTimeDeltaChannel* self, uint8_t abAllowEventQueuesC)
 {
-    uint64_t unk20 = self->unk20;
+    uint64_t unk20 = self->rotObject;
     float val;
-    ActorTimeDeltaChannel_Actor_float_operator_call(&self->unk20, &self->unk10, abAllowEventQueuesC, (void*)unk20, &val);
+    ActorTimeDeltaChannel_Actor_float_operator_call(&self->rotObject, &self->ChannelName, abAllowEventQueuesC, (void*)unk20, &val);
     float copy = val;
-    self->unk18 = *reinterpret_cast<uint32_t*>(&copy);
+    self->iValue = *reinterpret_cast<uint32_t*>(&copy);
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorTimeDeltaChannel
 
 // @f4 0x140def050  bsanimation/BSAnimationGraphChannel.h:119
 namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorTurnDeltaChannel {
-struct Object
+struct BSTAnimationGraphDataChannel_Actor_float_ActorTurnDeltaChannel
 {
     uint8_t unknown000[0x10];
     uint8_t unknown010;
     uint8_t unknown011[0x7];
-    uint32_t unknown018;
+    uint32_t iValue;
     uint64_t unknown020;
-    uint64_t unknown028;
+    uint64_t rotObject;
 };
 
 void ActorTurnDeltaChannel_Actor_float_operator_call(uint64_t* field, uint8_t* data, uint8_t flag, uint64_t value, float* result);
 
-void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorTurnDeltaChannel(Object* object, uint8_t abAllowEventQueuesC)
+void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorTurnDeltaChannel(BSTAnimationGraphDataChannel_Actor_float_ActorTurnDeltaChannel* object, uint8_t abAllowEventQueuesC)
 {
     float val;
-    ActorTurnDeltaChannel_Actor_float_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->unknown028, &val);
+    ActorTurnDeltaChannel_Actor_float_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->rotObject, &val);
     float copy = val;
-    object->unknown018 = *(uint32_t*)&copy;
+    object->iValue = *(uint32_t*)&copy;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorTurnDeltaChannel
 
 // @f4 0x140def0a0  bsanimation/BSAnimationGraphChannel.h:119
 namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorTurnDeltaSmoothedChannel {
 struct Val { float v; };
-struct Smoother
+struct BSTAnimationGraphDataChannel
 {
     char pad00[0x10];
-    float state[2];         // 0x10
-    Val val;          // 0x18
+    float ChannelName[2];         // 0x10
+    Val iValue;          // 0x18
     char pad1c[4];
     char sub[0x20];         // 0x20
-    void* source;           // 0x40
+    void* rotObject;           // 0x40
 };
 
 void ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(void* sub, void* state, uint8_t flag, void* source, float* result);
 
-void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorTurnDeltaSmoothedChannel(Smoother* self, uint8_t abAllowEventQueuesC)
+void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorTurnDeltaSmoothedChannel(BSTAnimationGraphDataChannel* self, uint8_t abAllowEventQueuesC)
 {
     Val val;
-    ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(self->sub, self->state, abAllowEventQueuesC, self->source, &val.v);
+    ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(self->sub, self->ChannelName, abAllowEventQueuesC, self->rotObject, &val.v);
     Val t; t.v = val.v;
-    self->val = t;
+    self->iValue = t;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorTurnDeltaSmoothedChannel
 
@@ -4735,65 +4735,65 @@ void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorTurnDeltaSmoothedCh
 namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorWeaponSpeedChannel {
 extern "C" void ActorWeaponSpeedChannel_Actor_float_operator_call(void* self, void* out, uint8_t flag, void* arg, void* stackPtr);
 
-struct BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel_Struct
+struct BSTAnimationGraphDataChannel_Actor_float_ActorWeaponSpeedChannel
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
+    uint64_t ChannelName;
+    uint32_t iValue;
     uint32_t unk1c;
-    uint64_t unk20;
+    uint64_t rotObject;
 };
 
-extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorWeaponSpeedChannel(BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel_Struct* self, uint8_t abAllowEventQueuesC)
+extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorWeaponSpeedChannel(BSTAnimationGraphDataChannel_Actor_float_ActorWeaponSpeedChannel* self, uint8_t abAllowEventQueuesC)
 {
-    uint64_t unk20 = self->unk20;
+    uint64_t unk20 = self->rotObject;
     float val;
-    ActorWeaponSpeedChannel_Actor_float_operator_call(&self->unk20, &self->unk10, abAllowEventQueuesC, (void*)unk20, &val);
+    ActorWeaponSpeedChannel_Actor_float_operator_call(&self->rotObject, &self->ChannelName, abAllowEventQueuesC, (void*)unk20, &val);
     float copy = val;
-    self->unk18 = *reinterpret_cast<uint32_t*>(&copy);
+    self->iValue = *reinterpret_cast<uint32_t*>(&copy);
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorWeaponSpeedChannel
 
 // @f4 0x140def140  bsanimation/BSAnimationGraphChannel.h:119
 namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCOnStairsChannel {
-struct Object
+struct BSTAnimationGraphDataChannel_Actor_bool_ActorCCOnStairsChannel
 {
     uint8_t unknown000[0x10];
     uint8_t unknown010;
     uint8_t unknown011[0x7];
-    uint32_t unknown018;
-    uint64_t unknown020;
+    uint32_t iValue;
+    uint64_t rotObject;
 };
 
 void ActorCCOnStairsChannel_Actor_bool_operator_call(uint64_t* field, uint8_t* data, uint8_t flag, uint64_t value, void* result);
 
-void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCOnStairsChannel(Object* object, uint8_t abAllowEventQueuesC)
+void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCOnStairsChannel(BSTAnimationGraphDataChannel_Actor_bool_ActorCCOnStairsChannel* object, uint8_t abAllowEventQueuesC)
 {
     uint8_t val;
-    ActorCCOnStairsChannel_Actor_bool_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->unknown020, &val);
-    object->unknown018 = val;
+    ActorCCOnStairsChannel_Actor_bool_operator_call(&object->rotObject, &object->unknown010, abAllowEventQueuesC, object->rotObject, &val);
+    object->iValue = val;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCOnStairsChannel
 
 // @f4 0x140def180  bsanimation/BSAnimationGraphChannel.h:119
 namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCSuportChannel {
-struct Object
+struct BSTAnimationGraphDataChannel_Actor_bool_ActorCCSuportChannel
 {
     uint8_t unknown000[0x10];
     uint8_t unknown010;
     uint8_t unknown011[0x7];
-    uint32_t unknown018;
-    uint64_t unknown020;
+    uint32_t iValue;
+    uint64_t rotObject;
 };
 
 void ActorCCSuportChannel_Actor_bool_operator_call(uint64_t* field, uint8_t* data, uint8_t flag, uint64_t value, void* result);
 
-void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCSuportChannel(Object* object, uint8_t abAllowEventQueuesC)
+void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCSuportChannel(BSTAnimationGraphDataChannel_Actor_bool_ActorCCSuportChannel* object, uint8_t abAllowEventQueuesC)
 {
     uint8_t val;
-    ActorCCSuportChannel_Actor_bool_operator_call(&object->unknown020, &object->unknown010, abAllowEventQueuesC, object->unknown020, &val);
-    object->unknown018 = val;
+    ActorCCSuportChannel_Actor_bool_operator_call(&object->rotObject, &object->unknown010, abAllowEventQueuesC, object->rotObject, &val);
+    object->iValue = val;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCSuportChannel
 
@@ -4809,10 +4809,10 @@ namespace ActorUtils {
 // Visitor over an actor's worn armor.  src: RTTI (class name)
 struct ArmorRatingVisitor {
     const void* const* vtable;
-    uint64_t unk08;
+    uint64_t rActor;
     uint64_t unk10;
     uint64_t unk18;
-    ArmorList armors;
+    ArmorList FoundArmorA;
 
     void PostProcess(TESObjectARMO* armor);
 };
@@ -4820,7 +4820,7 @@ struct ArmorRatingVisitor {
 // Appends the visited armor to the collected list.
 void ArmorRatingVisitor::PostProcess(TESObjectARMO* apContainerObj)
 {
-    ArmorList& list = armors;
+    ArmorList& list = FoundArmorA;
     uint32_t currentCapacity = list.capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&list);
     uint32_t index = list.AddUninitialized(functor, currentCapacity, sizeof(TESObjectARMO*));
@@ -4928,12 +4928,12 @@ struct DetectionState {
     uint64_t unk08;
     uint64_t unk10;
     uint32_t Last360LOSLocation_z;
-    uint8_t unk1C;
+    unsigned char LastVisibleLocation[0xc];
     void* QLastVisibleLocation();
 };
 
 void* DetectionState::QLastVisibleLocation() {
-    return &unk1C;
+    return LastVisibleLocation;
 }
 }   // namespace ns_DetectionState_QLastVisibleLocation
 
@@ -4975,12 +4975,12 @@ namespace ns_MovementMessageWarpToLocation_QLocation {
 struct MovementMessageWarpToLocation {
     uint64_t unk00;
     uint64_t unk08;
-    uint8_t unk10;
+    unsigned char Location[0x30];
     void* QLocation();
 };
 
 void* MovementMessageWarpToLocation::QLocation() {
-    return &unk10;
+    return Location;
 }
 }   // namespace ns_MovementMessageWarpToLocation_QLocation
 
@@ -5075,12 +5075,12 @@ public:
     bool QSpeakingDone() const;   // src: CommonLibF4 Actor.h (Actor slot 111; vtable from the f4decomp symbol map)
 
     unsigned char unknown008[0x2C8];
-    NiTFlags<uint32_t, Actor> niFlags;   // 2D0
+    NiTFlags<uint32_t, Actor> m_uFlags;   // 2D0
 };
 
 bool Actor::QSpeakingDone() const
 {
-    return !static_cast<bool>((niFlags.flags >> 5) & 1);
+    return !static_cast<bool>((m_uFlags.flags >> 5) & 1);
 }
 }   // namespace ns_Actor_QSpeakingDone
 
@@ -5359,52 +5359,52 @@ struct PathingRequestFlyAction {
     long long unk08;
     long long unk10;
     long long unk18;
-    long long unk20;
-    long long unk28;
-    long long unk30;
+    long long Start_Location_pNavMesh;
+    long long Start_Location_pNavMeshes;
+    long long Start_Location_spCell;
     long long unk38;
     long long unk40;
     long long unk48;
     long long unk50;
     long long unk58;
     long long unk60;
-    long long unk68;
-    long long unk70;
-    long long unk78;
+    long long Goal_Location_pNavMesh;
+    long long Goal_Location_pNavMeshes;
+    long long Goal_Location_spCell;
     long long unk80;
     long long unk88;
     long long unk90;
-    long long unk98;
+    long long Restrictions_spAvoidNodeArray;
     long long unka0;
     long long unka8;
     long long unkb0;
     long long unkb8;
     long long unkc0;
     long long unkc8;
-    long long unkd0;
+    long long ActorAttributes_spLockData;
     long long unkd8;
     long long unke0;
     long long unke8;
     long long unkf0;
     long long unkf8;
-    long long unk100;
+    long long spDefaultParameters;
     long long unk108;
     long long unk110;
     long long unk118;
-    long long unk120;
+    long long OptionalStartArray_pBuffer;
     long long unk128;
     long long unk130;
     long long unk138;
     long long unk140;
-    long long unk148;
+    long long pIdle;
     long long unk150;
     long long unk158;
     long long unk160;
     long long unk168;
     long long unk170;
-    long long unk178;
-    long long unk180;
-    long long unk188;
+    long long pFormEntry;
+    long long pFormAction;
+    long long pFormActionFailed;
     unsigned char bDisableCollisionChecks;
     unsigned char pad191;
     unsigned char pad192;
@@ -5508,10 +5508,10 @@ class MiddleLowProcessData;
 class ActorPackageData;
 class TESObjectREFR;
 struct AIProcess {
-    MiddleLowProcessData* pMiddleLow; void* f08; void* f10; void* f18; void* f20;
+    MiddleLowProcessData* pMiddleLow; void* pMiddleHigh; void* pHigh; void* f18; void* CurrentPackage_pPackage;
     ActorPackageData* CurrentPackage_pData; void* f30; void* f38; void* f40; void* f48;
-    void* f50; void* f58; void* f60; void* f68; void* f70;
-    TESObjectREFR* GenericLocationsList_m_item; void* f80; void* f88; void* f90; void* f98;
+    void* f50; void* pCachedValues; void* f60; void* ObjectList_m_item; void* ObjectList_m_pkNext;
+    TESObjectREFR* GenericLocationsList_m_item; void* GenericLocationsList_m_pkNext; void* pAcquireObject; void* pSavedAcquireObject; void* f98;
     float fTrackedDamage;
     float QTrackedDamage();
 };
@@ -5633,8 +5633,8 @@ uint32_t MaskDwordAt1D8By1(const layout::TESRace* fields) {
 struct FlagMaskObject
 {
 	void* unk00;
-	void* unk08;
-	unsigned int m_flags;  // 10
+	void* SourceFiles;
+	unsigned int iFormFlags;  // 10
 
 	bool TESForm_QUsedAsMovingPlatform() const;
 };
@@ -5642,7 +5642,7 @@ struct FlagMaskObject
 // Tests flag bit 11.
 bool FlagMaskObject::TESForm_QUsedAsMovingPlatform() const
 {
-	return (m_flags & 0x800) > 0;
+	return (iFormFlags & 0x800) > 0;
 }
 
 // @f4 0x140df04a0  shared/tesforms/character/TESRace.h:525
@@ -5658,47 +5658,47 @@ unsigned TESRace::QUsesLargeActorPathing() { return (Data_uiFlags2 >> 11) & 1; }
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSTFreeListElem {
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_BSTFreeListElem(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSTFreeListElem
 
 // @f4 0x140df04c0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_bhkNPCollisionObject {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_bhkNPCollisionObject(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_bhkNPCollisionObject
 
 // @f4 0x140df04d0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSResponse {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_BSResponse(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSResponse
 
 // @f4 0x140df04e0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_IHandlerFunctor {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_IHandlerFunctor(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_IHandlerFunctor
 
@@ -5706,47 +5706,47 @@ void* BSTScatterTableDefaultKVStorage_QValue_IHandlerFunctor(UnkObject* self) {
 namespace ns_BSTScatterTableEntry_QValue_BSTFreeListElem {
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_BSTFreeListElem(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BSTFreeListElem
 
 // @f4 0x140df0500  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_bhkNPCollisionObject {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_bhkNPCollisionObject(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_bhkNPCollisionObject
 
 // @f4 0x140df0510  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BSResponse {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_BSResponse(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BSResponse
 
 // @f4 0x140df0520  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_IHandlerFunctor {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_IHandlerFunctor(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_IHandlerFunctor
 
@@ -5769,7 +5769,7 @@ void* TargetEntry::QVelocityAtHit() {
 // @f4 0x140df0540  bshavok/bhkCharacterController.inl:98
 namespace ns_bhkCharacterController_QVelocityTime {
 struct bhkCharacterController {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160; void* f168; void* f170; void* f178; void* f180; void* f188; void* f190; void* f198; void* f1a0; void* f1a8; void* f1b0; void* f1b8; void* f1c0; void* f1c8; void* f1d0; void* f1d8; void* f1e0; void* f1e8; void* f1f0; void* f1f8; void* f200; void* f208; void* f210; void* f218; void* f220; void* f228; void* f230; void* f238; void* f240; void* f248; void* f250; void* f258; void* f260; void* f268; void* f270; void* f278; void* f280; void* f288; void* f290; void* f298; void* f2a0; void* f2a8; void* f2b0; void* f2b8; void* f2c0; void* f2c8; void* f2d0; void* f2d8; void* f2e0; void* f2e8; void* f2f0; void* f2f8; void* f300;
+    void* f000; void* f008; void* m_pkSceneObject; void* f018; void* spSystem; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160; void* f168; void* f170; void* f178; void* f180; void* f188; void* f190; void* f198; void* f1a0; void* f1a8; void* f1b0; void* f1b8; void* f1c0; void* f1c8; void* f1d0; void* f1d8; void* f1e0; void* f1e8; void* f1f0; void* f1f8; void* CollisionBound_m_kName; void* f208; void* f210; void* f218; void* f220; void* f228; void* BumperCollisionBound_m_kName; void* f238; void* f240; void* f248; void* f250; void* f258; void* f260; void* pOrientationCtrl; void* f270; void* f278; void* f280; void* f288; void* f290; void* f298; void* f2a0; void* f2a8; void* f2b0; void* Context_m_stateManager; void* f2c0; void* f2c8; void* f2d0; void* f2d8; void* f2e0; void* f2e8; void* f2f0; void* f2f8; void* f300;
     float fVelocityTime;
     float QVelocityTime();
 };
@@ -5856,25 +5856,25 @@ struct EntryList
 
 // Keeps pointers in three lists behind a spin lock: the active list, the
 // alternate list used while the flag is set, and the list of pending entries.
-struct EntryQueue
+struct BSTEventSource_BSMovementDataChangedEvent
 {
-    BSSpinLock lock;         // 00
+    BSSpinLock mLock;         // 00
     EntryList current;       // 08
     EntryList alternate;     // 20
-    EntryList pending;       // 38
-    uint8_t useAlternate;    // 50
+    EntryList pPendingUnregistersA;       // 38
+    uint8_t cNotifying;    // 50
 };
 
 // Waits for the lock and takes it.
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 
-void BSTEventSource_BSMovementDataChangedEvent_RegisterSink(EntryQueue* queue, void* pSink)
+void BSTEventSource_BSMovementDataChangedEvent_RegisterSink(BSTEventSource_BSMovementDataChangedEvent* queue, void* pSink)
 {
     if (!pSink)
         return;
 
-    BSSpinLock_Lock(&queue->lock, 0);
-    if (queue->useAlternate > 0)
+    BSSpinLock_Lock(&queue->mLock, 0);
+    if (queue->cNotifying > 0)
     {
         EntryList* list = &queue->alternate;
         uint32_t index = (uint32_t)-1;
@@ -5917,7 +5917,7 @@ void BSTEventSource_BSMovementDataChangedEvent_RegisterSink(EntryQueue* queue, v
         }
     }
 
-    EntryList& pending = queue->pending;
+    EntryList& pending = queue->pPendingUnregistersA;
     uint32_t pendingCount = pending.base.size;
     uint32_t pendingIndex = (uint32_t)-1;
     for (uint32_t i = 0; i < pendingCount && pendingIndex == (uint32_t)-1; ++i)
@@ -5934,16 +5934,16 @@ void BSTEventSource_BSMovementDataChangedEvent_RegisterSink(EntryQueue* queue, v
         --pending.base.size;
     }
 
-    uint32_t lockCount = queue->lock.lockCount;
+    uint32_t lockCount = queue->mLock.lockCount;
     if (lockCount - 1 == 0)
     {
-        queue->lock.owningThread = 0;
+        queue->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&queue->lock.lockCount, 0, lockCount);
+        _InterlockedCompareExchange((long*)&queue->mLock.lockCount, 0, lockCount);
     }
     else
     {
-        _InterlockedDecrement((long*)&queue->lock.lockCount);
+        _InterlockedDecrement((long*)&queue->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_BSMovementDataChangedEvent_RegisterSink
@@ -5976,22 +5976,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_BSSubGraphActivationUpdate
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_BSSubGraphActivationUpdate_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_BSSubGraphActivationUpdate_RegisterSink(BSTEventSource_BSSubGraphActivationUpdate* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -6021,10 +6021,10 @@ void BSTEventSource_BSSubGraphActivationUpdate_RegisterSink(EventSinkLists* sour
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingUnregistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSSubGraphActivationUpdate_RegisterSink
 
@@ -6056,22 +6056,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_ActorItemEquipped_Event
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_ActorItemEquipped_Event_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_ActorItemEquipped_Event_RegisterSink(BSTEventSource_ActorItemEquipped_Event* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -6101,10 +6101,10 @@ void BSTEventSource_ActorItemEquipped_Event_RegisterSink(EventSinkLists* source,
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingUnregistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_ActorItemEquipped_Event_RegisterSink
 
@@ -6136,22 +6136,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_ActorKill_Event
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_ActorKill_Event_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_ActorKill_Event_RegisterSink(BSTEventSource_ActorKill_Event* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -6181,10 +6181,10 @@ void BSTEventSource_ActorKill_Event_RegisterSink(EventSinkLists* source, void* p
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingUnregistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_ActorKill_Event_RegisterSink
 
@@ -6216,22 +6216,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_AssaultCrime_Event
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_AssaultCrime_Event_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_AssaultCrime_Event_RegisterSink(BSTEventSource_AssaultCrime_Event* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -6261,10 +6261,10 @@ void BSTEventSource_AssaultCrime_Event_RegisterSink(EventSinkLists* source, void
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingUnregistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_AssaultCrime_Event_RegisterSink
 
@@ -6296,22 +6296,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_AttachReference_Event
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_AttachReference_Event_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_AttachReference_Event_RegisterSink(BSTEventSource_AttachReference_Event* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -6341,10 +6341,10 @@ void BSTEventSource_AttachReference_Event_RegisterSink(EventSinkLists* source, v
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingUnregistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_AttachReference_Event_RegisterSink
 
@@ -6376,22 +6376,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_DisarmedEvent_Event
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_DisarmedEvent_Event_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_DisarmedEvent_Event_RegisterSink(BSTEventSource_DisarmedEvent_Event* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -6421,10 +6421,10 @@ void BSTEventSource_DisarmedEvent_Event_RegisterSink(EventSinkLists* source, voi
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingUnregistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_DisarmedEvent_Event_RegisterSink
 
@@ -6456,22 +6456,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_FactionRankChange_Event
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_FactionRankChange_Event_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_FactionRankChange_Event_RegisterSink(BSTEventSource_FactionRankChange_Event* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -6501,10 +6501,10 @@ void BSTEventSource_FactionRankChange_Event_RegisterSink(EventSinkLists* source,
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingUnregistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_FactionRankChange_Event_RegisterSink
 
@@ -6536,22 +6536,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_GrandTheftHorse_Event
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_GrandTheftHorse_Event_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_GrandTheftHorse_Event_RegisterSink(BSTEventSource_GrandTheftHorse_Event* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -6581,10 +6581,10 @@ void BSTEventSource_GrandTheftHorse_Event_RegisterSink(EventSinkLists* source, v
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingUnregistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_GrandTheftHorse_Event_RegisterSink
 
@@ -6616,22 +6616,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_MurderCrime_Event
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_MurderCrime_Event_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_MurderCrime_Event_RegisterSink(BSTEventSource_MurderCrime_Event* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -6661,10 +6661,10 @@ void BSTEventSource_MurderCrime_Event_RegisterSink(EventSinkLists* source, void*
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingUnregistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_MurderCrime_Event_RegisterSink
 
@@ -6696,22 +6696,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_bhkCharacterMoveFinishEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_bhkCharacterMoveFinishEvent_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_bhkCharacterMoveFinishEvent_RegisterSink(BSTEventSource_bhkCharacterMoveFinishEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -6741,10 +6741,10 @@ void BSTEventSource_bhkCharacterMoveFinishEvent_RegisterSink(EventSinkLists* sou
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingUnregistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_bhkCharacterMoveFinishEvent_RegisterSink
 
@@ -6776,22 +6776,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_bhkCharacterStateChangeEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_bhkCharacterStateChangeEvent_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_bhkCharacterStateChangeEvent_RegisterSink(BSTEventSource_bhkCharacterStateChangeEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -6821,10 +6821,10 @@ void BSTEventSource_bhkCharacterStateChangeEvent_RegisterSink(EventSinkLists* so
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingUnregistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_bhkCharacterStateChangeEvent_RegisterSink
 
@@ -6974,11 +6974,11 @@ void BSTSmartPointerIntrusiveRefCount_IMovementPlayIdleResult_Release(char* apPt
 
 // @f4 0x140df1ce0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Actor_BSScrapArrayAllocator_Remove {
-struct BSTArray_Actor { char pad00[0x8]; void* pBuffer; };   // the members used here
+struct BSTArray_Actor_ptr_BSScrapArrayAllocator { char pad00[0x8]; void* pBuffer; };   // the members used here
 
-void BSTArray_Actor_BSScrapArrayAllocator_Remove(BSTArray_Actor* self, uint32_t aiIndex, uint32_t aiHowMany)
+void BSTArray_Actor_BSScrapArrayAllocator_Remove(BSTArray_Actor_ptr_BSScrapArrayAllocator* self, uint32_t aiIndex, uint32_t aiHowMany)
 {
-    BSTArray_Actor* raw = self;
+    BSTArray_Actor_ptr_BSScrapArrayAllocator* raw = self;
     BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(reinterpret_cast<uint8_t*>(raw) + 0x18);
     if (aiHowMany == base->size) {
         if (raw->pBuffer != nullptr) {
@@ -7038,9 +7038,9 @@ struct IDLE_REPLAY_DELAY
 
 struct BSTArrayIterator
 {
-    explicit BSTArrayIterator(IDLE_REPLAY_DELAY* p) : ptr(p) {}
-    BSTArrayIterator(const BSTArrayIterator& other) : ptr(other.ptr) {}
-    IDLE_REPLAY_DELAY* ptr;
+    explicit BSTArrayIterator(IDLE_REPLAY_DELAY* p) : pCurrent(p) {}
+    BSTArrayIterator(const BSTArrayIterator& other) : pCurrent(other.pCurrent) {}
+    IDLE_REPLAY_DELAY* pCurrent;
 };
 
 struct SmallArray
@@ -7065,7 +7065,7 @@ void BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Remove(SmallArray*
 BSTArrayIterator SmallArray::BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_RemoveAt(BSTArrayIterator aWhere)
 {
     BSTArrayIterator where(aWhere);
-    uint32_t index = (uint32_t)(where.ptr - Data());
+    uint32_t index = (uint32_t)(where.pCurrent - Data());
     BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Remove(this, index, 1);
     if (base.size == 0)
         return BSTArrayIterator(0);
@@ -7081,7 +7081,7 @@ extern "C" void BSTScatterTableKernel_ConditionalRemoveAt_BSTFreeListElem(void* 
 struct Cls {
     uint8_t unk00[0x8];
     uint8_t unk08[0x198];
-    void* ptr1a0;
+    void* pTable;
 };
 
 extern "C" void BSTHashMapBase_RemoveAt_BSTFreeListElem(Cls* self, uint32_t* aKey, void* b)
@@ -7099,17 +7099,17 @@ namespace ns_BSTScatterTableKernel_RemoveAt_BSTFreeListElem {
 struct Arg;
 
 // An 8-byte value passed by copy.  src: reasoned name
-struct Value {
-    void* data;
+struct BSTScatterTableKernel_AlwaysMatchExtractValueFunctor {
+    void* pValueStore;
 };
 
-void BSTScatterTableKernel_ConditionalRemoveAt_BSTFreeListElem(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
+void BSTScatterTableKernel_ConditionalRemoveAt_BSTFreeListElem(Arg* a, Arg* b, Arg* c, Arg* d, BSTScatterTableKernel_AlwaysMatchExtractValueFunctor* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_BSTFreeListElem(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
-    Value functor;
-    functor.data = aValue;
+    BSTScatterTableKernel_AlwaysMatchExtractValueFunctor functor;
+    functor.pValueStore = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_BSTFreeListElem(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BSTFreeListElem
@@ -7349,21 +7349,21 @@ protected:
 
 template<class T> class BSTArrayIterator {
 public:
-    T* current;
+    T* pCurrent;
     template<class A> BSTArrayIterator(A& a, unsigned i) {
         if (a.size == 0)
-            current = 0;
+            pCurrent = 0;
         else
-            current = a.GetData() + i;
+            pCurrent = a.GetData() + i;
     }
-    BSTArrayIterator(const BSTArrayIterator& other) : current(other.current) {}
+    BSTArrayIterator(const BSTArrayIterator& other) : pCurrent(other.pCurrent) {}
 };
 
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
     T* GetData() { return static_cast<T*>(Allocator::GetData()); }
     unsigned IndexOf(BSTArrayIterator<T> it) {
-        return static_cast<unsigned>(it.current - GetData());
+        return static_cast<unsigned>(it.pCurrent - GetData());
     }
     BSTArrayIterator<T> RemoveFast(BSTArrayIterator<T> aWhere);
 };
@@ -7441,45 +7441,45 @@ struct Node
     Node* unknown200;
 };
 
-struct Object
+struct BSTObjectArena
 {
     uint8_t unknown000[0x08];
-    Node* unknown008;
-    Node** unknown010;
-    Node* unknown018;
-    Node* unknown020;
-    void* unknown028;
-    Node* unknown030;
+    Node* pHead;
+    Node** ppTail;
+    Node* pCurr;
+    Node* pAvail;
+    void* pCurrAddPos;
+    Node* pCurrHeadPos;
 };
 
-void BSTObjectArenaScrapAlloc_Deallocate(Object* object, Node* node);
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* object, Node* node);
 
-void BSTObjectArena_RemoveHeadPage_BSFixedString_float(Object* object, bool abFreeMemory)
+void BSTObjectArena_RemoveHeadPage_BSFixedString_float(BSTObjectArena* object, bool abFreeMemory)
 {
-    Node* node = object->unknown008;
+    Node* node = object->pHead;
     Node* next = node->unknown200;
-    if (node == object->unknown018)
+    if (node == object->pCurr)
     {
-        object->unknown010 = &object->unknown008;
-        object->unknown028 = NULL;
-        object->unknown030 = NULL;
-        object->unknown018 = NULL;
+        object->ppTail = &object->pHead;
+        object->pCurrAddPos = NULL;
+        object->pCurrHeadPos = NULL;
+        object->pCurr = NULL;
     }
     else
     {
-        object->unknown030 = next;
+        object->pCurrHeadPos = next;
     }
     if (abFreeMemory)
     {
         BSTObjectArenaScrapAlloc_Deallocate(object, node);
-        object->unknown008 = next;
+        object->pHead = next;
     }
     else
     {
-        node->unknown200 = object->unknown020;
-        Node* previousHead = object->unknown008;
-        object->unknown008 = next;
-        object->unknown020 = previousHead;
+        node->unknown200 = object->pAvail;
+        Node* previousHead = object->pHead;
+        object->pHead = next;
+        object->pAvail = previousHead;
     }
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BSFixedString_float
@@ -7543,43 +7543,43 @@ class BSTObjectArena : public Allocator {
 public:
     // One page: N items, then the link to the next page.  src: reasoned (the link follows the items)
     struct Page {
-        T items[N];
-        Page* next;
+        T cBuffer[N];
+        Page* pNext;
     };
 
     void RemoveHeadPage(bool freePage);
 
     // src: reasoned (the field offsets are read from the code)
-    Page* head;
-    Page** tail;
-    Page* last;
-    Page* freePages;
-    T* back;
-    T* front;
-    uint32_t size;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 };
 
 // Removes the first page; frees it, or keeps it for reuse.  src: modding community (Buffout 4 PDB)
 template <>
 void BSTObjectArena<BGSBodyPartDefs_LIMB_ENUMItem, BSTObjectArenaScrapAlignAlloc<16>, 32>::RemoveHeadPage(bool abFreeMemory)
 {
-    Page* page = head;
-    Page* next = page->next;
-    if (page == last) {
-        tail = &head;
-        back = 0;
-        front = 0;
-        last = 0;
+    Page* page = pHead;
+    Page* next = page->pNext;
+    if (page == pCurr) {
+        ppTail = &pHead;
+        pCurrAddPos = 0;
+        pCurrHeadPos = 0;
+        pCurr = 0;
     } else {
-        front = next->items;
+        pCurrHeadPos = next->cBuffer;
     }
     if (abFreeMemory) {
         Deallocate(page);
-        head = next;
+        pHead = next;
     } else {
-        page->next = freePages;
-        freePages = head;
-        head = next;
+        page->pNext = pAvail;
+        pAvail = pHead;
+        pHead = next;
     }
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BGSBodyPartDefs
@@ -7684,11 +7684,11 @@ struct Member {
 };
 
 // An object with a member at +0x20 and an item pointer at +0x28.  src: reasoned name
-struct Owner {
+struct BSTAnimationGraphDataChannel_Actor_float_ActorDirectionChannel {
     char unknown000[0x20];
     Member member;
     char unknown021[0x7];
-    Item* item;
+    Item* rotObject;
 
     void BSTAnimationGraphDataChannel_Actor_float_ActorDirectionChannel_ResetImpl();
 };
@@ -7696,9 +7696,9 @@ struct Owner {
 void ActorDirectionChannel_Actor_float_Reset(Member* member, Item* item);
 
 // Hands the item to the member.
-void Owner::BSTAnimationGraphDataChannel_Actor_float_ActorDirectionChannel_ResetImpl()
+void BSTAnimationGraphDataChannel_Actor_float_ActorDirectionChannel::BSTAnimationGraphDataChannel_Actor_float_ActorDirectionChannel_ResetImpl()
 {
-    ActorDirectionChannel_Actor_float_Reset(&member, item);
+    ActorDirectionChannel_Actor_float_Reset(&member, rotObject);
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorDirectionChannel_ResetImpl
 
@@ -7712,11 +7712,11 @@ struct Member {
 };
 
 // An object with a member at +0x20 and an item pointer at +0x28.  src: reasoned name
-struct Owner {
+struct BSTAnimationGraphDataChannel {
     char unknown000[0x20];
     Member member;
     char unknown021[0x7];
-    Item* item;
+    Item* rotObject;
 
     void BSTAnimationGraphDataChannel_ResetImpl_ActorDirectionDegreesChannel();
 };
@@ -7724,9 +7724,9 @@ struct Owner {
 void ActorDirectionDegreesChannel_Actor_float_Reset(Member* member, Item* item);
 
 // Hands the item to the member.
-void Owner::BSTAnimationGraphDataChannel_ResetImpl_ActorDirectionDegreesChannel()
+void BSTAnimationGraphDataChannel::BSTAnimationGraphDataChannel_ResetImpl_ActorDirectionDegreesChannel()
 {
-    ActorDirectionDegreesChannel_Actor_float_Reset(&member, item);
+    ActorDirectionDegreesChannel_Actor_float_Reset(&member, rotObject);
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_ResetImpl_ActorDirectionDegreesChannel
 
@@ -7794,11 +7794,11 @@ struct Member {
 };
 
 // An object with a member at +0x20 and an item pointer at +0x28.  src: reasoned name
-struct Owner {
+struct BSTAnimationGraphDataChannel_Actor_float_ActorSpeedChannel {
     char unknown000[0x20];
     Member member;
     char unknown021[0x7];
-    Item* item;
+    Item* rotObject;
 
     void BSTAnimationGraphDataChannel_Actor_float_ActorSpeedChannel_ResetImpl();
 };
@@ -7806,9 +7806,9 @@ struct Owner {
 void ActorSpeedChannel_Actor_float_Reset(Member* member, Item* item);
 
 // Hands the item to the member.
-void Owner::BSTAnimationGraphDataChannel_Actor_float_ActorSpeedChannel_ResetImpl()
+void BSTAnimationGraphDataChannel_Actor_float_ActorSpeedChannel::BSTAnimationGraphDataChannel_Actor_float_ActorSpeedChannel_ResetImpl()
 {
-    ActorSpeedChannel_Actor_float_Reset(&member, item);
+    ActorSpeedChannel_Actor_float_Reset(&member, rotObject);
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorSpeedChannel_ResetImpl
 
@@ -7822,11 +7822,11 @@ struct Member {
 };
 
 // An object with a member at +0x20 and an item pointer at +0x48.  src: reasoned name
-struct Owner {
+struct BSTAnimationGraphDataChannel {
     char unknown000[0x20];
     Member member;
     char unknown021[0x27];
-    Item* item;
+    Item* rotObject;
 
     void BSTAnimationGraphDataChannel_ResetImpl_ActorSpeedSmoothedChannel();
 };
@@ -7834,9 +7834,9 @@ struct Owner {
 void ActorSpeedSmoothedChannel_Actor_float_Reset(Member* member, Item* item);
 
 // Hands the item to the member.
-void Owner::BSTAnimationGraphDataChannel_ResetImpl_ActorSpeedSmoothedChannel()
+void BSTAnimationGraphDataChannel::BSTAnimationGraphDataChannel_ResetImpl_ActorSpeedSmoothedChannel()
 {
-    ActorSpeedSmoothedChannel_Actor_float_Reset(&member, item);
+    ActorSpeedSmoothedChannel_Actor_float_Reset(&member, rotObject);
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_ResetImpl_ActorSpeedSmoothedChannel
 
@@ -7864,11 +7864,11 @@ struct Member {
 };
 
 // An object with a member at +0x20 and an item pointer at +0x28.  src: reasoned name
-struct Owner {
+struct BSTAnimationGraphDataChannel_Actor_float_ActorTurnDeltaChannel {
     char unknown000[0x20];
     Member member;
     char unknown021[0x7];
-    Item* item;
+    Item* rotObject;
 
     void BSTAnimationGraphDataChannel_Actor_float_ActorTurnDeltaChannel_ResetImpl();
 };
@@ -7876,9 +7876,9 @@ struct Owner {
 void ActorTurnDeltaChannel_Actor_float_Reset(Member* member, Item* item);
 
 // Hands the item to the member.
-void Owner::BSTAnimationGraphDataChannel_Actor_float_ActorTurnDeltaChannel_ResetImpl()
+void BSTAnimationGraphDataChannel_Actor_float_ActorTurnDeltaChannel::BSTAnimationGraphDataChannel_Actor_float_ActorTurnDeltaChannel_ResetImpl()
 {
-    ActorTurnDeltaChannel_Actor_float_Reset(&member, item);
+    ActorTurnDeltaChannel_Actor_float_Reset(&member, rotObject);
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorTurnDeltaChannel_ResetImpl
 
@@ -7892,11 +7892,11 @@ struct Member {
 };
 
 // An object with a member at +0x20 and an item pointer at +0x40.  src: reasoned name
-struct Owner {
+struct BSTAnimationGraphDataChannel {
     char unknown000[0x20];
     Member member;
     char unknown021[0x1f];
-    Item* item;
+    Item* rotObject;
 
     void BSTAnimationGraphDataChannel_ResetImpl_ActorTurnDeltaSmoothedChannel();
 };
@@ -7904,9 +7904,9 @@ struct Owner {
 void ActorMovementDeltaSmoothedChannel_Actor_float_Reset(Member* member, Item* item);
 
 // Hands the item to the member.
-void Owner::BSTAnimationGraphDataChannel_ResetImpl_ActorTurnDeltaSmoothedChannel()
+void BSTAnimationGraphDataChannel::BSTAnimationGraphDataChannel_ResetImpl_ActorTurnDeltaSmoothedChannel()
 {
-    ActorMovementDeltaSmoothedChannel_Actor_float_Reset(&member, item);
+    ActorMovementDeltaSmoothedChannel_Actor_float_Reset(&member, rotObject);
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_ResetImpl_ActorTurnDeltaSmoothedChannel
 
@@ -7976,7 +7976,7 @@ void Actor_ServePrisonTime(Actor* object)
 // @f4 0x140df2a80  bshavok/bhkCharacterController.h:201
 namespace ns_bhkCharacterControllerCinfo_SetAcrobatics {
 struct bhkCharacterControllerCinfo {
-    void* f000; void* f008; void* f010; void* f018;
+    void* f000; void* pObject; void* f010; void* pWorld;
     float fAcrobatics;
     void SetAcrobatics(float value);
 };
@@ -7991,7 +7991,7 @@ void bhkCharacterControllerCinfo::SetAcrobatics(float afValue)
 // @f4 0x140df2a90  bspathfinding/BSPathingRequest.h:150
 namespace ns_BSPathingRequest_SetActorFloatHeight {
 struct BSPathingRequest {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0;
+    void* f000; void* f008; void* f010; void* f018; void* Start_Location_pNavMesh; void* Start_Location_pNavMeshes; void* Start_Location_spCell; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* Goal_Location_pNavMesh; void* Goal_Location_pNavMeshes; void* Goal_Location_spCell; void* f080; void* f088; void* f090; void* Restrictions_spAvoidNodeArray; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0;
     float ActorAttributes_fFloatHeight;
     void SetActorFloatHeight(float value);
 };
@@ -8018,7 +8018,7 @@ void SetDwordBitAt2D0Mask40000000(uint32_t* fields, bool abGuard) {
 // @f4 0x140df2ac0  bspathfinding/BSPathingRequest.h:147
 namespace ns_BSPathingRequest_SetActorHeight {
 struct BSPathingRequest {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; int f0c0;
+    void* f000; void* f008; void* f010; void* f018; void* Start_Location_pNavMesh; void* Start_Location_pNavMeshes; void* Start_Location_spCell; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* Goal_Location_pNavMesh; void* Goal_Location_pNavMeshes; void* Goal_Location_spCell; void* f080; void* f088; void* f090; void* Restrictions_spAvoidNodeArray; void* f0a0; void* f0a8; void* f0b0; void* f0b8; int ActorAttributes_fRadius;
     float ActorAttributes_fHeight;
     void SetActorHeight(float value);
 };
@@ -8137,34 +8137,34 @@ void TESIdleForm_SetAnimFileName(char* self)
 // @f4 0x140df2c30  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_Actor_3 {
 
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSTFreeListElem(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSTFreeListElem(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_Actor_3(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_Actor_3(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSTFreeListElem(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -8176,7 +8176,7 @@ bool BSTScatterTableKernel_SetAt_Actor_3(ScatterTable* table, ScatterEntry* entr
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -8187,34 +8187,34 @@ bool BSTScatterTableKernel_SetAt_Actor_3(ScatterTable* table, ScatterEntry* entr
 
 // @f4 0x140df2d80  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_Actor_4 {
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSResponse(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSResponse(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_Actor_4(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_Actor_4(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSResponse(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -8226,7 +8226,7 @@ bool BSTScatterTableKernel_SetAt_Actor_4(ScatterTable* table, ScatterEntry* entr
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -8244,7 +8244,7 @@ namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTFreeLis
 struct RawMessageHandlerElem;
 struct BSTScatterTableEntry;
 
-class LocalBSTScatterTableBase;
+class BSTScatterTableBase;
 
 // BSCRC32::GenerateCRC
 extern void BSCRC32_GenerateCRC_2(uint32_t& result, uint32_t value, uint32_t seed);
@@ -8257,22 +8257,22 @@ inline uint32_t CalculateHash(const uint32_t& aKey)
 }
 
 // BSTScatterTableKernel::SetAt, BSTScatterTableBase::Rehash
-extern bool BSTScatterTableKernel_SetAt_Actor(LocalBSTScatterTableBase* self, BSTScatterTableEntry* entries, uint32_t hash, const uint32_t& key, RawMessageHandlerElem* const& value, NoOpPreviousValueFunctor& functor);
-extern void BSTScatterTableBase_Rehash_BSTFreeListElem(LocalBSTScatterTableBase* self);
+extern bool BSTScatterTableKernel_SetAt_Actor(BSTScatterTableBase* self, BSTScatterTableEntry* entries, uint32_t hash, const uint32_t& key, RawMessageHandlerElem* const& value, NoOpPreviousValueFunctor& functor);
+extern void BSTScatterTableBase_Rehash_BSTFreeListElem(BSTScatterTableBase* self);
 
-class LocalBSTScatterTableBase {
+class BSTScatterTableBase {
 public:
     void BSTScatterTableBase_SetAtImpl_BSTFreeListElem(const uint32_t& aKey, RawMessageHandlerElem* const& aValue);
 
     char pad000[0x198];
-    BSTScatterTableEntry* entries;
+    BSTScatterTableEntry* pTable;
 };
 
-void LocalBSTScatterTableBase::BSTScatterTableBase_SetAtImpl_BSTFreeListElem(const uint32_t& aKey, RawMessageHandlerElem* const& aValue)
+void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_BSTFreeListElem(const uint32_t& aKey, RawMessageHandlerElem* const& aValue)
 {
     const uint32_t hash = CalculateHash(aKey);
     NoOpPreviousValueFunctor functor;
-    while (!BSTScatterTableKernel_SetAt_Actor(this, entries, hash, aKey, aValue, functor)) {
+    while (!BSTScatterTableKernel_SetAt_Actor(this, pTable, hash, aKey, aValue, functor)) {
         BSTScatterTableBase_Rehash_BSTFreeListElem(this);
     }
 }
@@ -8456,7 +8456,7 @@ void DetectionLevels::SetDetectionLevels(short aiVisualLevel, short aiSoundLevel
 // A float kept as a one-member struct.
 struct DetectionState_SetDetectionTime_Value
 {
-    float value;
+    float fTimeStamp;
 };
 
 // Reasoned: stores the value at 0x48.
@@ -8465,13 +8465,13 @@ struct DetectionState_SetDetectionTime_Object
     void DetectionState_SetDetectionTime(float value);
 
     uint8_t             unk00[0x48];
-    DetectionState_SetDetectionTime_Value stored; // 0x48
+    DetectionState_SetDetectionTime_Value fDetectionRunTimeStamp; // 0x48
 };
 
 void DetectionState_SetDetectionTime_Object::DetectionState_SetDetectionTime(float value)
 {
     DetectionState_SetDetectionTime_Value v = { value };
-    stored = v;
+    fDetectionRunTimeStamp = v;
 }
 
 // @f4 0x140df3270  shared/ai/Package.h:165
@@ -8572,7 +8572,7 @@ void BSSimpleScaleController_SetEndTime(BSSimpleScaleController* fields, float a
 // @f4 0x140df3320  game/ai/Actor.h:766
 namespace ns_Actor_SetEquippedWeight {
 struct Actor {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160; void* f168; void* f170; void* f178; void* f180; void* f188; void* f190; void* f198; void* f1a0; void* f1a8; void* f1b0; void* f1b8; void* f1c0; void* f1c8; void* f1d0; void* f1d8; void* f1e0; void* f1e8; void* f1f0; void* f1f8; void* f200; void* f208; void* f210; void* f218; void* f220; void* f228; void* f230; void* f238; void* f240; void* f248; void* f250; void* f258; void* f260; void* f268; void* f270; void* f278; void* f280; void* f288; void* f290; void* f298; void* f2a0; void* f2a8; void* f2b0; void* f2b8; void* f2c0; void* f2c8; void* f2d0; void* f2d8; void* f2e0; void* f2e8; void* f2f0; void* f2f8; void* f300; void* f308; void* f310; void* f318; void* f320; void* f328; void* f330; void* f338; void* f340; void* f348; void* f350; void* f358; void* f360; void* f368; void* f370; void* f378; void* f380; void* f388; void* f390; void* f398; void* f3a0; int f3a8;
+    void* f000; void* SourceFiles; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* pParentCell; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* data_pObjectReference; void* f0e8; void* pLoadedData; void* pInventoryList; void* spExtraList; void* f108; void* f110; void* pPostUpdateDispelList; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160; void* f168; void* f170; void* f178; void* f180; void* f188; void* f190; void* f198; void* f1a0; void* f1a8; void* f1b0; void* f1b8; void* f1c0; void* f1c8; void* f1d0; void* f1d8; void* f1e0; void* f1e8; void* f1f0; void* f1f8; void* f200; void* f208; void* f210; void* f218; void* f220; void* f228; void* f230; void* f238; void* f240; void* f248; void* f250; void* f258; void* f260; void* f268; void* f270; void* f278; void* f280; void* f288; void* f290; void* f298; void* f2a0; void* f2a8; void* f2b0; void* f2b8; void* f2c0; void* f2c8; void* f2d0; void* f2d8; void* f2e0; void* f2e8; void* pEditorLocForm; void* pEditorLocation; void* pCurrentProcess; void* pActorMover; void* pSpeakingAnimArchType; void* spMovementController; void* pInitialPackage; void* pCombatController; void* pVendorFaction; void* AVStorage_BaseValuesA_pBuffer; void* f340; void* f348; void* AVStorage_ModifiersA_pBuffer; void* f358; void* f360; void* f368; void* pExclusiveBranch; void* f378; void* f380; void* f388; void* f390; void* f398; void* f3a0; int iIntimidateBribeDayStamp;
     float fEquippedWeight;
     void SetEquippedWeight(float value);
 };
@@ -9547,11 +9547,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock              lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t                 notifying;
+    BSSpinLock              mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t                 cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -9562,25 +9562,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSMovementDataChangedEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSMovementDataChangedEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_BSMovementDataChangedEvent_UnregisterSink
 
@@ -9649,11 +9649,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock              lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t                 notifying;
+    BSSpinLock              mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t                 cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -9664,25 +9664,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSSubGraphActivationUpdate(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSSubGraphActivationUpdate(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_BSSubGraphActivationUpdate_UnregisterSink
 
@@ -9751,11 +9751,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock              lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t                 notifying;
+    BSSpinLock              mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t                 cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -9766,25 +9766,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_ActorItemEquipped(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_ActorItemEquipped(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_ActorItemEquipped_Event_UnregisterSink
 
@@ -9853,11 +9853,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock              lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t                 notifying;
+    BSSpinLock              mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t                 cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -9868,25 +9868,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_BSTEventSink_ActorKill_Event_BSTArrayHeapAllocator_RemoveFast(&sinks, sinkIdx, 1);
+            BSTArray_BSTEventSink_ActorKill_Event_BSTArrayHeapAllocator_RemoveFast(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_ActorKill_Event_UnregisterSink
 
@@ -9955,11 +9955,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock              lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t                 notifying;
+    BSSpinLock              mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t                 cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -9970,25 +9970,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_AssaultCrime(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_AssaultCrime(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_AssaultCrime_Event_UnregisterSink
 
@@ -10057,11 +10057,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock              lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t                 notifying;
+    BSSpinLock              mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t                 cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -10072,25 +10072,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_AttachReference(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_AttachReference(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_AttachReference_Event_UnregisterSink
 
@@ -10159,11 +10159,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock              lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t                 notifying;
+    BSSpinLock              mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t                 cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -10174,25 +10174,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_DisarmedEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_DisarmedEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_DisarmedEvent_Event_UnregisterSink
 
@@ -10261,11 +10261,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock              lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t                 notifying;
+    BSSpinLock              mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t                 cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -10276,25 +10276,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_FactionRankChange(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_FactionRankChange(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_FactionRankChange_Event_UnregisterSink
 
@@ -10363,11 +10363,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock              lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t                 notifying;
+    BSSpinLock              mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t                 cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -10378,25 +10378,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_GrandTheftHorse(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_GrandTheftHorse(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_GrandTheftHorse_Event_UnregisterSink
 
@@ -10465,11 +10465,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock              lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t                 notifying;
+    BSSpinLock              mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t                 cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -10480,25 +10480,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_BSTEventSink_MurderCrime_Event_BSTArrayHeapAllocator_RemoveFast(&sinks, sinkIdx, 1);
+            BSTArray_BSTEventSink_MurderCrime_Event_BSTArrayHeapAllocator_RemoveFast(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_MurderCrime_Event_UnregisterSink
 
@@ -10567,11 +10567,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock              lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t                 notifying;
+    BSSpinLock              mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t                 cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -10582,25 +10582,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_bhkCharacterMoveFinishEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_bhkCharacterMoveFinishEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_bhkCharacterMoveFinishEvent_UnregisterSink
 
@@ -10669,11 +10669,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock              lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t                 notifying;
+    BSSpinLock              mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t                 cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -10684,25 +10684,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_bhkCharacterStateChangeEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_bhkCharacterStateChangeEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_bhkCharacterStateChangeEvent_UnregisterSink
 
@@ -10710,7 +10710,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 struct Container
 {
     uint8_t unknown000[8];
-    void* unknown008;
+    void* rListA;
 };
 
 void AddUnique_TESPackage_BSScrapArrayAllocator(void* object, void** value);
@@ -10719,7 +10719,7 @@ int AddPackagesToListFunc_VisitPackage(Container* object, void* value)
 {
     if (value != nullptr)
     {
-        AddUnique_TESPackage_BSScrapArrayAllocator(object->unknown008, &value);
+        AddUnique_TESPackage_BSScrapArrayAllocator(object->rListA, &value);
     }
     return BSContainer::Continue;
 }
@@ -10804,7 +10804,7 @@ struct BSAutoLock
 
 void BSCRC32_GenerateCRC_uint64(uint32_t& crc, uint64_t data, uint32_t seed) throw();    // CRC32 of a 64-bit value
 
-class Registry
+class BSTObjectDictionary
 {
 public:
     bool BSTObjectDictionary_getObjectDefinition_BSResponse(const uint64_t* key, void* value);
@@ -10819,14 +10819,14 @@ public:
         char pad00[0x20];
         void* entries;      // 0x20
     } map;                  // 0x20
-    BSSpinLock lock;        // 0x48
+    BSSpinLock slDefinitionLock;        // 0x48
 };
 
 // Adds the key's value under the lock: an existing entry is updated in place; otherwise ResponseDefinitionMissPolicy_OnMiss decides whether to insert.
-bool Registry::BSTObjectDictionary_getObjectDefinition_BSResponse(const uint64_t* arObjectID, void* arReturnedObject)
+bool BSTObjectDictionary::BSTObjectDictionary_getObjectDefinition_BSResponse(const uint64_t* arObjectID, void* arReturnedObject)
 {
     bool result = true;
-    BSAutoLock guard(&lock);
+    BSAutoLock guard(&slDefinitionLock);
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(hash, *arObjectID, 0);
     Map& table = map;

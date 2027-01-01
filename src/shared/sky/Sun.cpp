@@ -18,16 +18,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int Sun_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -48,15 +48,15 @@ struct Checker {
 
 // A callback's captured state: where the combined answer goes, and the checker.  src: reasoned name
 struct CheckAll {
-    bool* result;
-    Checker* checker;
+    bool* bres;
+    Checker* __this;
 };
 
 // Folds the checker's answer for the item into the result; always continues.
 int Sun_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* item)
 {
     if (item)
-        *state->result &= state->checker->Check(item);
+        *state->bres &= state->__this->Check(item);
     return 1;
 }
 
@@ -103,9 +103,9 @@ struct Color32 {
 };
 
 struct Float3 {
-    float x;
-    float y;
-    float z;
+    float r;
+    float g;
+    float b;
 };
 
 void Sun_CalcDirectionalAmbient(Float3* arOutColor, const Float3* arBaseColor, const Color32* arScaleSetting)
@@ -113,9 +113,9 @@ void Sun_CalcDirectionalAmbient(Float3* arOutColor, const Float3* arBaseColor, c
     uint32_t packed = arScaleSetting->value;
     const float inv255 = 0.0078125f;
 
-    arOutColor->x = (float)(packed >> 24) * arBaseColor->x * inv255;
-    arOutColor->y = (float)((packed >> 16) & 0xFF) * arBaseColor->y * inv255;
-    arOutColor->z = (float)((packed >> 8) & 0xFF) * arBaseColor->z * inv255;
+    arOutColor->r = (float)(packed >> 24) * arBaseColor->r * inv255;
+    arOutColor->g = (float)((packed >> 16) & 0xFF) * arBaseColor->g * inv255;
+    arOutColor->b = (float)((packed >> 8) & 0xFF) * arBaseColor->b * inv255;
 }
 
 // @f4 0x140659ad0  shared/sky/Sun.cpp:87
@@ -513,7 +513,7 @@ namespace ns_Sun_SetAccumulator {
 struct BSShaderAccumulator {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 // An object holding a counted pointer at +0x50.  src: reasoned name
@@ -530,9 +530,9 @@ void Sun::Sun_SetAccumulator(BSShaderAccumulator* apAccum)
     BSShaderAccumulator* old = spSunAccumulator;
     if (old != apAccum) {
         if (apAccum)
-            _InterlockedIncrement(&apAccum->refCount);
+            _InterlockedIncrement(&apAccum->m_uiRefCount);
         spSunAccumulator = apAccum;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
+        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
             old->DeleteThis();
     }
 }
@@ -582,10 +582,10 @@ namespace ns_Sun_lambda_43c268cf_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -595,10 +595,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool Sun_lambda_43c268cf_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -655,26 +655,26 @@ bool Sun_lambda_109c0dd0_helper_func_cdecl(void* const& aHandle)
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiDirectionalLight_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }

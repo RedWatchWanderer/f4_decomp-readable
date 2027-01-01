@@ -33,13 +33,13 @@ private:
     char reserved0[0x50];
     float m_alarmTimeSeconds;
     char reserved1[8];
-    hkbEventPayload* m_alarmData;
+    hkbEventPayload* m_alarmEvent_m_payload;
     char reserved2[0x10];
 };
 
 BSTimerModifier::~BSTimerModifier()
 {
-    hkbEventPayload* alarm = m_alarmData;
+    hkbEventPayload* alarm = m_alarmEvent_m_payload;
     if (alarm && alarm->parts.flags != 0) {
         long previous, newCount;
         do {
@@ -51,7 +51,7 @@ BSTimerModifier::~BSTimerModifier()
             alarm->deleteThisReferencedObject();
         }
     }
-    m_alarmData = 0;
+    m_alarmEvent_m_payload = 0;
 }
 }   // namespace ns_BSTimerModifier_dtor
 
@@ -133,7 +133,7 @@ public:
 
     void* BSTimerModifier_scalar_deleting_dtor(uint32_t flags);
 
-    SharedRef shared;         // 0x68
+    SharedRef m_alarmEvent_m_payload;         // 0x68
     char pad70[0x78 - 0x70];
 };
 

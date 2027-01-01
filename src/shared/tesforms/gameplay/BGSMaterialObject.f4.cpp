@@ -284,8 +284,8 @@ public:
     void LoadSoundTagComponent(TESFile* apFile);
 
     uint64_t SourceFiles_pArray;
-    uint32_t formFlags;
-    uint32_t formID;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     uint16_t sInGameFormFlags;
     uint8_t cFormType;
 };
@@ -485,11 +485,11 @@ struct DBTraits
     // src: reasoned layout (the load arguments of a model request)
     struct ArgsType
     {
-        ArgsType() : uiLODFadeMult(0), uiTexLoadLevel(0), bPostProcess(true), bBlockIfNotReady(false), bCreateFadeNode(true),
+        ArgsType() : eLODFadeMult(0), uiLoadLevel(0), bPostProcess(true), bBlockIfNotReady(false), bCreateFadeNode(true),
                      bLoadTextures(true), bFaceGenModel(false), bAllowFadeOut(true) {}
 
-        unsigned int uiLODFadeMult;
-        unsigned int uiTexLoadLevel;
+        unsigned int eLODFadeMult;
+        unsigned int uiLoadLevel;
         bool bPostProcess : 1;
         bool bBlockIfNotReady : 1;
         bool bCreateFadeNode : 1;

@@ -167,7 +167,7 @@ public:
         const Page* pPage;
     };
 
-    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), uiSize(0) {}
+    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
     ~BSTObjectArena();
 
     const T* EndPos() const
@@ -193,7 +193,7 @@ public:
         const char* pPos = pCurrHeadPos;
         const Page* pPage = pHead;
         const char* pPageEnd = pPage->data + sizeof(pPage->data);
-        uint32_t uiCount = uiSize;
+        uint32_t uiCount = Size;
         while (uiCount-- && eResult == BSContainer::kContinue) {
             eResult = arFunctor(*reinterpret_cast<const T*>(pPos));
             pPos += sizeof(T);
@@ -214,7 +214,7 @@ public:
     Page* pAvail;
     char* pCurrAddPos;
     char* pCurrHeadPos;
-    unsigned int uiSize;
+    unsigned int Size;
 };
 
 typedef BSTObjectArena<BGSQuestObjective*, BSTObjectArenaScrapAlloc, 32> ObjectiveArena;
@@ -253,9 +253,9 @@ public:
 
 namespace PlayerCharacterQuestEvent {
 struct Event {
-    int eType;
-    BGSInstancedQuestObjective* pObjective;
-    Event& operator=(const Event& rhs_) { eType = rhs_.eType; pObjective = rhs_.pObjective; return *this; }
+    int ChangeType;
+    BGSInstancedQuestObjective* pQuestObjective;
+    Event& operator=(const Event& rhs_) { ChangeType = rhs_.ChangeType; pQuestObjective = rhs_.pQuestObjective; return *this; }
 };
 }
 
@@ -577,7 +577,7 @@ void PlayerCharacter::UpdateInstancedQuestObjective(BGSQuestObjective* apObj, un
           {
             unsigned int uicurIndex = 0;
             while (bcontinue && uicurIndex < listObjectives.size) {
-                if (newGuyORBlock.uiSize == 0) {
+                if (newGuyORBlock.Size == 0) {
                     ObjectiveArena existingGuyORBlock;
                     BGSQuestObjective* pexisting = listObjectives[uicurIndex].pObjective;
                     pexisting->pOwnerQuest->GetObjectiveORBlock(existingGuyORBlock, pexisting);

@@ -13,7 +13,7 @@ struct Object
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned __int64 uiValue;
+	unsigned __int64 ServerSocket;
 };
 extern void* BSSocketServer_vftable[];
 void BSSocket_ctor(Object* apThis);
@@ -22,7 +22,7 @@ Object* BSSocketServer_ctor(Object* apThis)
 {
 	BSSocket_ctor(apThis);
 	apThis->pVtable = BSSocketServer_vftable;
-	apThis->uiValue = 0xffffffffffffffff;
+	apThis->ServerSocket = 0xffffffffffffffff;
 	return apThis;
 }
 
@@ -72,13 +72,13 @@ void BSSocketServer_Connect(uint8_t* self, uint32_t auiPort)
 // @f4 0x1429719d0  bssystem/BSSocketServer.cpp:30
 struct Connection {
     char pad00[0x10];
-    SOCKET socket;  // 10
+    SOCKET ServerSocket;  // 10
 };
 
 // Shuts down both directions of the connection's socket.
 void BSSocketServer_DoDisconnect(Connection* connection)
 {
-    shutdown(connection->socket, SD_BOTH);
+    shutdown(connection->ServerSocket, SD_BOTH);
 }
 
 // @f4 0x1429719f0  bssystem/BSSocketServer.cpp:45
@@ -104,13 +104,13 @@ public:
 
 protected:
     void*            Socket;        // not reached here; places the handle below
-    unsigned __int64 socket;           // closed and then marked unused
+    unsigned __int64 ServerSocket;           // closed and then marked unused
 };
 
 void BSSocketServer::CloseSocket()
 {
-    closesocket(this->socket);
-    this->socket = ~static_cast<unsigned __int64>(0);
+    closesocket(this->ServerSocket);
+    this->ServerSocket = ~static_cast<unsigned __int64>(0);
 }
 }   // namespace ns_BSSocketServer_DoClose
 
@@ -163,7 +163,7 @@ struct BSSocketServer {
 
     uint64_t unk00;
     uint64_t Socket;
-    uintptr_t socket;
+    uintptr_t ServerSocket;
 };
 
 // Binds the socket to a port on every local address: looks up the passive TCP address for the port over IPv6
@@ -182,7 +182,7 @@ void BSSocketServer::BSSocketServer_Bind(unsigned int auiPort)
 
     addrinfoW* paddr;
     GetAddrInfoW(0, portA, &hints, &paddr);
-    bind(socket, paddr->ai_addr, static_cast<int>(paddr->ai_addrlen));
+    bind(ServerSocket, paddr->ai_addr, static_cast<int>(paddr->ai_addrlen));
     FreeAddrInfoW(paddr);
 }
 }   // namespace ns_BSSocketServer_Bind
@@ -197,12 +197,12 @@ struct BSSocketServer
     void BSSocketServer_Accept();
 
     uint64_t unk00;
-    uint64_t client; // 0x08
-    uint64_t listen; // 0x10
+    uint64_t Socket; // 0x08
+    uint64_t ServerSocket; // 0x10
 };
 
 void BSSocketServer::BSSocketServer_Accept()
 {
-    client = accept(listen, NULL, NULL);
+    Socket = accept(ServerSocket, NULL, NULL);
 }
 }   // namespace ns_BSSocketServer_Accept

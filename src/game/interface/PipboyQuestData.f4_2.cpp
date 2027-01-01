@@ -10,13 +10,13 @@ class BSFixedString {
 public:
   BSFixedString(const BSFixedString &);
   ~BSFixedString();
-  const char *data;
+  const char *pData;
 };
 class BSFixedStringCS {
 public:
   explicit BSFixedStringCS(const char *);
   ~BSFixedStringCS();
-  const char *data;
+  const char *pData;
 };
 
 class PipboyValue {
@@ -60,21 +60,21 @@ static inline void FreeBlock(void *mem) {
 }
 
 struct BSString {
-  char *data;
-  unsigned short length;
-  unsigned short capacity;
-  BSString() : data(0), length(0), capacity(0) {}
+  char *pString;
+  unsigned short sLen;
+  unsigned short sMaxLen;
+  BSString() : pString(0), sLen(0), sMaxLen(0) {}
   BSString(const char *text);
   ~BSString() {
-    if (data) {
-      FreeBlock(data);
-      data = 0;
+    if (pString) {
+      FreeBlock(pString);
+      pString = 0;
     }
   }
 };
 extern bool BSStringT_char_1_DynamicMemoryManagementPol_Set(void *self, char const *apString,
                           unsigned __int64 auiMaxLen);
-inline BSString::BSString(const char *text) : data(0), length(0), capacity(0) {
+inline BSString::BSString(const char *text) : pString(0), sLen(0), sMaxLen(0) {
   BSStringT_char_1_DynamicMemoryManagementPol_Set(this, text, 0);
 }
 
@@ -93,13 +93,13 @@ struct TESFullName {
 class TESQuest {
 public:
     char formState[0x14];
-    unsigned formID;
+    unsigned iFormID;
     char formData[0x28-0x18];
     TESFullName fullName;
     char questState[0x50-0x30];
     unsigned uiCurrentInstanceID;
     char questRecords[0xe8-0x54];
-    BSFixedString editorID;
+    BSFixedString cSWFFile;
     float fQuestDelayTime;
     unsigned short usFlags;
     unsigned char ucPriority, ucQuestType;
@@ -108,8 +108,8 @@ public:
 };
 class BGSQuestObjective {
 public:
-    void *displayText;
-    TESQuest *pOwningQuest;
+    void *strDisplayText;
+    TESQuest *pOwnerQuest;
 };
 class BGSInstancedQuestObjective {
 public:
@@ -122,14 +122,14 @@ struct Objectives : BSTArrayHeapAllocator, BSTArrayBase {
     Objectives() { BSTArrayHeapAllocator_ctor(this); BSTArrayBase_ctor(this); }
 };
 struct QuestKey {
-    TESQuest *quest;
-    unsigned __int64 instance;
-    QuestKey(TESQuest *q, unsigned __int64 id) : quest(q), instance(id) {}
-    QuestKey(const QuestKey &other) : quest(other.quest), instance(other.instance) {}
+    TESQuest *First;
+    unsigned __int64 Second;
+    QuestKey(TESQuest *q, unsigned __int64 id) : First(q), Second(id) {}
+    QuestKey(const QuestKey &other) : First(other.First), Second(other.Second) {}
 };
 extern QuestKey PipboyQuestData_MiscQuestKeySC;
 static inline QuestKey GetKey(const BGSInstancedQuestObjective &objective) {
-    TESQuest *quest = objective.pObjective->pOwningQuest;
+    TESQuest *quest = objective.pObjective->pOwnerQuest;
     return quest && quest->ucQuestType == QTYPE_MISCELLANEOUS ? PipboyQuestData_MiscQuestKeySC : QuestKey(quest, objective.uiInstanceID);
 }
 struct PreviousValueHandler {};
@@ -174,16 +174,16 @@ class PipboyQuestData {
 
 // src: PC_PDB_2019 0x140c35e90
 PipboyObject *PipboyQuestData::GenerateStandardQuest(const BGSInstancedQuestObjective *apQuestObjective) {
-    TESQuest *quest = apQuestObjective->pObjective->pOwningQuest;
+    TESQuest *quest = apQuestObjective->pObjective->pOwnerQuest;
     void *storage = AllocateValue(sizeof(Objectives));
     Objectives *list = storage ? new (storage) Objectives : 0;
     ObjectivesByQuest.kernel.Set(GetKey(*apQuestObjective), list);
     PipboyObject &object = PipboyArray_CreateElement_PipboyObject(&rQuestArray);
     BSString strquestTitle(quest->fullName.GetFullName());
     BGSQuestInstanceText_ParseString(strquestTitle, quest, apQuestObjective->uiInstanceID);
-    PipboyObject_CreateMember_BSFixedStringCS(&object, PipboyQuestData_TextKeySC, BSFixedStringCS(strquestTitle.data ? strquestTitle.data : ""));
-    PipboyObject_CreateMember_BSFixedString(&object, PipboyQuestData_SWFFileKeySC, BSFixedString(quest->editorID));
-    AddPrimitive(object, PipboyQuestData_FormIDKeySC, quest->formID);
+    PipboyObject_CreateMember_BSFixedStringCS(&object, PipboyQuestData_TextKeySC, BSFixedStringCS(strquestTitle.pString ? strquestTitle.pString : ""));
+    PipboyObject_CreateMember_BSFixedString(&object, PipboyQuestData_SWFFileKeySC, BSFixedString(quest->cSWFFile));
+    AddPrimitive(object, PipboyQuestData_FormIDKeySC, quest->iFormID);
     AddPrimitive(object, PipboyQuestData_InstanceKeySC, apQuestObjective->uiInstanceID);
     AddPrimitive(object, PipboyQuestData_ActiveKeySC, quest->GetActive() && quest->uiCurrentInstanceID == apQuestObjective->uiInstanceID);
     AddPrimitive(object, PipboyQuestData_EnableKeySC, !quest->IsCompleted() && quest->uiCurrentInstanceID == apQuestObjective->uiInstanceID);
@@ -192,10 +192,10 @@ PipboyObject *PipboyQuestData::GenerateStandardQuest(const BGSInstancedQuestObje
     --uiSortIndex;
     BSString strquestDesc;
     TESQuest_GetJournalTextForInstance(quest, strquestDesc, apQuestObjective->uiInstanceID);
-    PipboyObject_CreateMember_BSFixedStringCS(&object, PipboyQuestData_DescriptionKeySC, BSFixedStringCS(strquestDesc.data ? strquestDesc.data : ""));
+    PipboyObject_CreateMember_BSFixedStringCS(&object, PipboyQuestData_DescriptionKeySC, BSFixedStringCS(strquestDesc.pString ? strquestDesc.pString : ""));
     void *mem = AllocateValue(sizeof(PipboyArray));
     PipboyArray *objectives = mem ? new (mem) PipboyArray(&object) : 0;
     PipboyObject_AddMember(&object, PipboyQuestData_ObjectiveArrayKeySC, objectives);
-    PopulateObjectivesData(quest->formID, apQuestObjective->uiInstanceID, objectives);
+    PopulateObjectivesData(quest->iFormID, apQuestObjective->uiInstanceID, objectives);
     return &object;
 }

@@ -72,7 +72,7 @@ struct LocalFlameProjectile
 {
     void* vtblTESForm;
     char pad08[0x12];
-    unsigned char formType;
+    unsigned char cFormType;
     char pad1b[5];
     void* vtblHandleRefObject;
     char pad28[8];
@@ -98,7 +98,7 @@ LocalFlameProjectile* FlameProjectile_ctor(LocalFlameProjectile* self)
     self->vtblAnimationGraphManagerHolder = &FlameProjectile_vftable_IAnimationGraphManagerHolder;
     self->vtblKeywordFormBase = &FlameProjectile_vftable_IKeywordFormBase;
     self->vtblActorValueOwner = &FlameProjectile_vftable_ActorValueOwner;
-    self->formType = 0x46;
+    self->cFormType = 0x46;
     self->fExpirationTimer = 0.0f;
     self->fConeAngle = 0.0f;
     return self;
@@ -155,17 +155,17 @@ class FlameProjectile {
 public:
     void ResetExpirationTimer();
     char pad00[0x260];
-    unsigned __int64 flags260;
+    unsigned __int64 uiFlags;
     char pad268[0x8];
     unsigned int fExpirationTimer;
 };
 void FlameProjectile::ResetExpirationTimer()
 {
     unsigned __int64 mask = 0x8000000000ull;
-    unsigned __int64 v = flags260;
+    unsigned __int64 v = uiFlags;
     fExpirationTimer = 0;
     v ^= (v ^ 0) & (1ull << 22);
-    flags260 = v | mask;
+    uiFlags = v | mask;
 }
 }   // namespace ns_FlameProjectile_ResetExpirationTimer
 
@@ -202,7 +202,7 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    volatile long handleRefCount;  // 08
+    volatile long m_uiRefCount;  // 08
 };
 
 // src: modding community (TESObjectREFR: its BSHandleRefObject base at +0x20)
@@ -212,15 +212,15 @@ struct FlameShooterReference {
 };
 
 // src: modding community (an NiPointer to a reference: releasing it drops the handle reference count)
-struct FlameShooterPointer {
-    FlameShooterReference* object;
+struct BSPointerHandleSmartPointer {
+    FlameShooterReference* m_pObject;
 
-    FlameShooterPointer() : object(0) {}
-    ~FlameShooterPointer()
+    BSPointerHandleSmartPointer() : m_pObject(0) {}
+    ~BSPointerHandleSmartPointer()
     {
-        if (object) {
-            NiRefObject* ref = &object->handleRef;
-            if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
+        if (m_pObject) {
+            NiRefObject* ref = &m_pObject->handleRef;
+            if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3FF) == 0) {
                 ref->DeleteThis();
             }
         }
@@ -228,15 +228,15 @@ struct FlameShooterPointer {
 };
 
 // src: modding community (ObjectRefHandle: a 32-bit handle to a reference)
-struct FlameRefHandle {
-    uint32_t value;
+struct BSPointerHandle_TESObjectREFR {
+    uint32_t iBits;
 
-    FlameRefHandle(const FlameRefHandle& other) : value(other.value) {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& other) : iBits(other.iBits) {}
 };
 
 extern FlameShooterReference* TESObjectREFR_pPlayerRefr;  // the player's reference
 
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const FlameRefHandle& handle, FlameShooterPointer& reference) throw();  // LookupREFRByHandle
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle_TESObjectREFR& handle, BSPointerHandleSmartPointer& reference) throw();  // LookupREFRByHandle
 
 // src: reasoned layout from this function: a global holding two projectiles while its mode (+0x40) is 1
 struct FlameProjectileTracker {
@@ -252,7 +252,7 @@ extern FlameProjectileTracker* BSTSingletonSDMBase_pinstanceS_VATS;
 // src: RTTI (.?AVFlameProjectile@@, a Projectile); fields from this function
 struct FlameProjectile {
     uint8_t unk000[0x1a8];
-    FlameRefHandle shooter;  // 1A8
+    BSPointerHandle_TESObjectREFR hShooter;  // 1A8
 };
 
 // src: RTTI (slot 233 of FlameProjectile's vtable); the function's name is not known. True when the tracker holds
@@ -262,9 +262,9 @@ bool FlameProjectile_ShouldUseDesiredTarget(FlameProjectile* projectile)
     bool result = false;
     FlameProjectileTracker* tracker = BSTSingletonSDMBase_pinstanceS_VATS;
     if (tracker->mode == 1 && (projectile == tracker->projectileA || projectile == tracker->projectileB)) {
-        FlameShooterPointer spshooter;
-        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(FlameRefHandle(projectile->shooter), spshooter);
-        result = spshooter.object && spshooter.object == TESObjectREFR_pPlayerRefr;
+        BSPointerHandleSmartPointer spshooter;
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(BSPointerHandle_TESObjectREFR(projectile->hShooter), spshooter);
+        result = spshooter.m_pObject && spshooter.m_pObject == TESObjectREFR_pPlayerRefr;
     }
     return result;
 }
@@ -274,9 +274,9 @@ bool FlameProjectile_ShouldUseDesiredTarget(FlameProjectile* projectile)
 // src: reasoned layout from these functions: the save buffer (data at +8, capacity at +0x10, size at +0x14)
 struct FlameProjectileSaveBuffer {
     void* vtable;
-    char* data;         // 08
-    uint32_t capacity;  // 10
-    uint32_t size;      // 14
+    char* Buffer;         // 08
+    uint32_t iBufferSize;  // 10
+    uint32_t iBufferPosition;      // 14
 };
 
 void BGSSaveGameBuffer_ExpandBuffer(FlameProjectileSaveBuffer* buffer, uint32_t size);  // grows the buffer to at least the size
@@ -285,19 +285,19 @@ void BGSSaveGameBuffer_ExpandBuffer(FlameProjectileSaveBuffer* buffer, uint32_t 
 template <class T>
 inline void FlameProjectileWrite(FlameProjectileSaveBuffer* buffer, T value)
 {
-    uint32_t size = buffer->size + sizeof(T);
-    if (size > buffer->capacity) {
+    uint32_t size = buffer->iBufferPosition + sizeof(T);
+    if (size > buffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(buffer, size);
     }
-    *reinterpret_cast<T*>(buffer->data + buffer->size) = value;
-    buffer->size = size;
+    *reinterpret_cast<T*>(buffer->Buffer + buffer->iBufferPosition) = value;
+    buffer->iBufferPosition = size;
 }
 
 // src: RTTI (.?AVFlameProjectile@@, a Projectile); fields from this function
 struct FlameProjectileSaveView {
     uint8_t unk000[0x270];
-    float unk270;  // 270
-    float unk274;  // 274
+    float fExpirationTimer;  // 270
+    float fConeAngle;  // 274
 };
 
 void Projectile_SaveGame(FlameProjectileSaveView* projectile, FlameProjectileSaveBuffer* buffer);  // the base projectile's save
@@ -307,8 +307,8 @@ void Projectile_SaveGame(FlameProjectileSaveView* projectile, FlameProjectileSav
 void FlameProjectile_SaveGame(FlameProjectileSaveView* projectile, FlameProjectileSaveBuffer* buffer)
 {
     Projectile_SaveGame(projectile, buffer);
-    FlameProjectileWrite(buffer, projectile->unk270);
-    FlameProjectileWrite(buffer, projectile->unk274);
+    FlameProjectileWrite(buffer, projectile->fExpirationTimer);
+    FlameProjectileWrite(buffer, projectile->fConeAngle);
 }
 
 // @f4 0x140fb8210  game/ai/combat/FlameProjectile.cpp:382
@@ -339,15 +339,15 @@ class FlameProjectile : public Projectile
 public:
     void LoadGame(BGSLoadFormBuffer* buffer);
 
-    float expirationTimer;
-    float coneAngle;
+    float fExpirationTimer;
+    float fConeAngle;
 };
 
 void FlameProjectile::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     Projectile::LoadGame(apLoadGameBuffer);
-    apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&expirationTimer, sizeof(expirationTimer), sizeof(expirationTimer));
-    apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&coneAngle, sizeof(coneAngle), sizeof(coneAngle));
+    apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fExpirationTimer, sizeof(fExpirationTimer), sizeof(fExpirationTimer));
+    apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fConeAngle, sizeof(fConeAngle), sizeof(fConeAngle));
 }
 }   // namespace ns_FlameProjectile_LoadGame
 
@@ -393,15 +393,15 @@ class FlameProjectile : public Projectile
 public:
     void Revert(BGSLoadFormBuffer* buffer);
 
-    float expirationTimer;
-    float coneAngle;
+    float fExpirationTimer;
+    float fConeAngle;
 };
 
 void FlameProjectile::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     Projectile::Revert(apLoadGameBuffer);
-    expirationTimer = 0.0f;
-    coneAngle = 0.0f;
+    fExpirationTimer = 0.0f;
+    fConeAngle = 0.0f;
 }
 }   // namespace ns_FlameProjectile_Revert
 

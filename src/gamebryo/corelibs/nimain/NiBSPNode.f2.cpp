@@ -88,10 +88,10 @@ public:
     uint32_t unk134;
     uint32_t DirtyState_Value;
     uint32_t fMeshLODFadeAmount;
-    float value140;  // 140
-    float value144;  // 144
-    float value148;  // 148
-    float value14C;  // 14C
+    float m_kModelPlane_m_kNormal_x;  // 140
+    float m_kModelPlane_m_kNormal_y;  // 144
+    float m_kModelPlane_m_kNormal_z;  // 148
+    float m_kModelPlane_m_fConstant;  // 14C
 };
 
 bool NiNode_IsEqual(NiBSPNode* object, NiBSPNode* other);  // the base class's IsEqual
@@ -103,18 +103,18 @@ bool IsEqual(NiBSPNode* object, NiBSPNode* pObject)
     if (!NiNode_IsEqual(object, pObject)) {
         return false;
     }
-    if (object->value140 != pObject->value140 ||
-        object->value144 != pObject->value144 ||
-        object->value148 != pObject->value148 ||
-        object->value14C != pObject->value14C) {
+    if (object->m_kModelPlane_m_kNormal_x != pObject->m_kModelPlane_m_kNormal_x ||
+        object->m_kModelPlane_m_kNormal_y != pObject->m_kModelPlane_m_kNormal_y ||
+        object->m_kModelPlane_m_kNormal_z != pObject->m_kModelPlane_m_kNormal_z ||
+        object->m_kModelPlane_m_fConstant != pObject->m_kModelPlane_m_fConstant) {
         return false;
     }
     return true;
 }
 
 // @f4 0x141bd0960  gamebryo/corelibs/nimain/NiBSPNode.cpp:52
-struct Vector{float x,y,z;};struct Plane{Vector normal;float distance;int Classify(const Vector& v)const{float d=normal.x*v.x+normal.y*v.y+normal.z*v.z-distance;int side;if(d<0)side=2;else side=d>0;return side;}};
-struct Data{void* p0;void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;Vector second;unsigned field7c;void* p80;void* p88;void* p90;void* p98;Vector first;};struct NiCullingProcess{void* p0;void* p8;void* p10;Data* data;};struct Child{void NiAVObject_Cull(NiCullingProcess&);};struct Pair{Child* first;Child* second;};struct Object{void* p0;void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;Pair* children;void* p130;void* p138;void* p140;void* p148;Plane plane;void NiBSPNode_OnVisible(NiCullingProcess&);};void Object::NiBSPNode_OnVisible(NiCullingProcess& kCuller){Data* data=kCuller.data;int r=plane.Classify(data->first);if(r==0){Vector v;v.x=data->second.x;v.y=data->second.y;v.z=data->second.z;r=plane.Classify(v);}Pair* p=children;Child* a=p->first;Child* b=p->second;if(r==2){if(b)b->NiAVObject_Cull(kCuller);if(a)a->NiAVObject_Cull(kCuller);}else{if(a)a->NiAVObject_Cull(kCuller);if(b)b->NiAVObject_Cull(kCuller);}}
+struct Vector{float x,y,z;};struct Plane{Vector m_kNormal;float m_fConstant;int Classify(const Vector& v)const{float d=m_kNormal.x*v.x+m_kNormal.y*v.y+m_kNormal.z*v.z-m_fConstant;int side;if(d<0)side=2;else side=d>0;return side;}};
+struct Data{void* p0;void* p8;void* m_kName;void* m_spControllers;void* pExtra;void* m_pkParent;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;Vector second;unsigned field7c;void* p80;void* p88;void* p90;void* p98;Vector m_kWorld_m_Translate;};struct NiCullingProcess{void* p0;void* p8;void* m_pkVisibleSet;Data* m_pkCamera;};struct Child{void NiAVObject_Cull(NiCullingProcess&);};struct Pair{Child* first;Child* second;};struct Object{void* p0;void* p8;void* m_kName;void* m_spControllers;void* pExtra;void* m_pkParent;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* m_spCollisionObject;void* m_uFlags;void* uiUserData;void* p118;void* p120;Pair* m_kChildren_m_pBase;void* p130;void* p138;void* p140;void* p148;Plane m_kWorldPlane;void NiBSPNode_OnVisible(NiCullingProcess&);};void Object::NiBSPNode_OnVisible(NiCullingProcess& kCuller){Data* data=kCuller.m_pkCamera;int r=m_kWorldPlane.Classify(data->m_kWorld_m_Translate);if(r==0){Vector v;v.x=data->second.x;v.y=data->second.y;v.z=data->second.z;r=m_kWorldPlane.Classify(v);}Pair* p=m_kChildren_m_pBase;Child* a=p->first;Child* b=p->second;if(r==2){if(b)b->NiAVObject_Cull(kCuller);if(a)a->NiAVObject_Cull(kCuller);}else{if(a)a->NiAVObject_Cull(kCuller);if(b)b->NiAVObject_Cull(kCuller);}}
 
 // @f4 0x141bd0d30  gamebryo/corelibs/nimain/NiPlane.inl:76
 struct NiPlane

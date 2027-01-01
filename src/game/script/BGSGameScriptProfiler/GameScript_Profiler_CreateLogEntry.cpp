@@ -92,7 +92,7 @@ class BSTimer {
 protected:
     int64_t GetHighPrecisionTime() const;
 
-    int64_t iLastTime;
+    int64_t iHighPrecisionInitTime;
     int64_t timerData[7];
 };
 
@@ -230,7 +230,7 @@ void GameScript::Profiler::CreateLogEntry(
     const char* pState = asStateName.QString();
     const char* pScript = asScriptName.QString();
     const char* pObj = sObjName.QString();
-    uint64_t uiTime = static_cast<uint64_t>(ktimer.GetHighPrecisionTime() - ktimer.iLastTime) * 1000000ULL / BSTimer_uiFrequency;
+    uint64_t uiTime = static_cast<uint64_t>(ktimer.GetHighPrecisionTime() - ktimer.iHighPrecisionInitTime) * 1000000ULL / BSTimer_uiFrequency;
 
     BSsprintf(
         arpLogEntry,

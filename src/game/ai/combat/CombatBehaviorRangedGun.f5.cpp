@@ -308,15 +308,15 @@ struct ActorSource {
     handle.iBits = (ptr ? BSUntypedPointerHandle_21_5_hNull : h).iBits;
   }
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.iBits) {
-      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, held);
-      actor = held.ptr;
+      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, spObject);
+      pObject = spObject.ptr;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -330,7 +330,7 @@ public:
   CombatGroup *pCombatGroup;
   char groupState[0x10];
   CombatBlackboard *pCombatBlackboard;
-  char blackboardState[8];
+  char pBehaviorController[8];
   ActorHandle hAttacker, hTarget;
   char behaviorState[0x108];
   NiPointer<Actor> spCachedAttacker;
@@ -366,8 +366,8 @@ public:
   virtual void Update();
   virtual void Queue();
   virtual void Start();
-  unsigned state, status;
-  bool Active() const { return status >= 1 && status <= 4; }
+  unsigned hActor, eState;
+  bool Active() const { return eState >= 1 && eState <= 4; }
 };
 class CombatBehaviorGunReload {
 protected:
@@ -468,15 +468,15 @@ struct CombatAnimatedPath {
 // src: PC_PDB_2019 0x140892070
 void CombatBehaviorGunReloadBehindCover::Update() {
   CombatController *controller = CombatBehaviorController_pCurrentThread->pController->pCombatController;
-  ActorRef spattacker(ActorSource(controller->spCachedAttacker.ptr, ActorHandle(controller->hAttacker)));
-  Actor *attacker = spattacker.actor;
+  CombatHandlePtr_Actor spattacker(ActorSource(controller->spCachedAttacker.ptr, ActorHandle(controller->hAttacker)));
+  Actor *attacker = spattacker.pObject;
   if (spPath.ptr) {
     spPath.ptr->Update();
     if (spPath.ptr->Active())
       return;
     if (NiPoint3_INFINITY_POINT3 == StartLocation)
       CombatBehaviorController_pCurrentThread->Ascend();
-    else if (spPath.ptr->status == 6 ||
+    else if (spPath.ptr->eState == 6 ||
              (spPath.ptr->GetClassType() == CombatAnimatedPath::GetClassType() &&
               !CombatAnimation::Execute(attacker, CombatAnimation::RELOAD, 0.0f)))
       CombatBehaviorAccessors::Fail();
@@ -484,7 +484,7 @@ void CombatBehaviorGunReloadBehindCover::Update() {
   } else if (attacker->nGunState != 4) {
     controller = CombatBehaviorController_pCurrentThread->pController->pCombatController;
     Actor *target =
-        ActorRef(ActorSource(controller->spCachedTarget.ptr, ActorHandle(controller->hTarget))).actor;
+        CombatHandlePtr_Actor(ActorSource(controller->spCachedTarget.ptr, ActorHandle(controller->hTarget))).pObject;
     __m128 diff = _mm_sub_ps(attacker->data.Location, target->data.Location);
     NiPoint3 delta(diff.m128_f32[0], diff.m128_f32[1], diff.m128_f32[2]);
     NiPoint3 movement = StartLocation - attacker->data.Location;

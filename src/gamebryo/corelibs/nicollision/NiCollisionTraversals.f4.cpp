@@ -12,8 +12,8 @@
 // src: saved recursive attachment reference; target virtual dispatch, allocation and child count/layout decoded independently.
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 struct Node;struct Ctor_NiCollisionData_ctor_NiAVObject{void* f0;void* f8;void* f10;void* f18;void* f20;void* f28;void* f30;void* f38;void* f40;void* f48;void* f50;void* f58;void* f60;void* f68;void* f70;Ctor_NiCollisionData_ctor_NiAVObject(Node*);void NiCollisionData_CreateWorldNormals();};
-struct Node{virtual void v0();virtual void DeleteThis();virtual void GetRTTI();virtual void v3();virtual Node* IsNode();virtual void IsSwitchNode();virtual void IsFadeNode();virtual void IsMultiBoundNode();virtual void* IsGeometry();void* f8;void* f10;void* f18;void* f20;void* f28;void* f30;void* f38;void* f40;void* f48;void* f50;void* f58;void* f60;void* f68;void* f70;void* f78;void* f80;void* f88;void* f90;void* f98;void* fa0;void* fa8;void* fb0;void* fb8;void* fc0;void* fc8;void* fd0;void* fd8;void* fe0;void* fe8;void* ff0;void* ff8;Ctor_NiCollisionData_ctor_NiAVObject* attachment;void* f108;void* f110;void* f118;void* f120;Node** children;unsigned short capacity,count;};
-void NiCollisionTraversals_CreateWorldNormals(Node* pkObj){if(!pkObj)return;if(!pkObj->attachment){if(pkObj->IsGeometry()){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(Ctor_NiCollisionData_ctor_NiAVObject),0,false);Ctor_NiCollisionData_ctor_NiAVObject* value=memory?new(memory)Ctor_NiCollisionData_ctor_NiAVObject(pkObj):0;value->NiCollisionData_CreateWorldNormals();}}else pkObj->attachment->NiCollisionData_CreateWorldNormals();if(pkObj->IsNode()){for(unsigned i=0;i<pkObj->count;++i)if(pkObj->children[i])NiCollisionTraversals_CreateWorldNormals(pkObj->children[i]);}}
+struct Node{virtual void v0();virtual void DeleteThis();virtual void GetRTTI();virtual void v3();virtual Node* IsNode();virtual void IsSwitchNode();virtual void IsFadeNode();virtual void IsMultiBoundNode();virtual void* IsGeometry();void* f8;void* m_kName;void* m_spControllers;void* pExtra;void* m_pkParent;void* f30;void* f38;void* f40;void* f48;void* f50;void* f58;void* f60;void* f68;void* f70;void* f78;void* f80;void* f88;void* f90;void* f98;void* fa0;void* fa8;void* fb0;void* fb8;void* fc0;void* fc8;void* fd0;void* fd8;void* fe0;void* fe8;void* ff0;void* ff8;Ctor_NiCollisionData_ctor_NiAVObject* m_spCollisionObject;void* m_uFlags;void* uiUserData;void* f118;void* f120;Node** children;unsigned short capacity,count;};
+void NiCollisionTraversals_CreateWorldNormals(Node* pkObj){if(!pkObj)return;if(!pkObj->m_spCollisionObject){if(pkObj->IsGeometry()){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(Ctor_NiCollisionData_ctor_NiAVObject),0,false);Ctor_NiCollisionData_ctor_NiAVObject* value=memory?new(memory)Ctor_NiCollisionData_ctor_NiAVObject(pkObj):0;value->NiCollisionData_CreateWorldNormals();}}else pkObj->m_spCollisionObject->NiCollisionData_CreateWorldNormals();if(pkObj->IsNode()){for(unsigned i=0;i<pkObj->count;++i)if(pkObj->children[i])NiCollisionTraversals_CreateWorldNormals(pkObj->children[i]);}}
 
 // @f4 0x141bddb20  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1378
 class NiNode;
@@ -45,8 +45,8 @@ class NiNode : public NiAVObject
 {
 public:
     NiTArray<NiPointerAVObject> m_kChildren;   // 0x120
-    unsigned int m_uDirtyState;                // 0x138
-    float m_fMeshLODFadeAmount;                // 0x13c
+    unsigned int DirtyState;                // 0x138
+    float fMeshLODFadeAmount;                // 0x13c
 };
 
 namespace NiCollisionTraversals

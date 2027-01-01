@@ -62,29 +62,29 @@ public:
   struct QueueEntry {
     hkbEvent m_event;
     const hkbCharacter *m_character;
-    int m_order;
+    int m_characterId;
     int m_pad;
   };
   void transferEvents(const hkbEventQueueMap &queues);
 
-  hkArray<QueueEntry> m_entries;
-  CriticalSection *m_cs[1];
+  hkArray<QueueEntry> m_queue;
+  CriticalSection *m_criticalSection_m_section_DebugInfo[1];
 };
 
 // src: PC_PDB_2019 0x1419b6fc0
 void hkbSharedEventQueue::transferEvents(const hkbEventQueueMap &characterToEventQueue) {
-  EnterCriticalSection((CriticalSection *)&m_cs);
-  const int n = m_entries.getSize();
+  EnterCriticalSection((CriticalSection *)&m_criticalSection_m_section_DebugInfo);
+  const int n = m_queue.getSize();
   for (int i = 0; i < n; i++) {
     hkQueue<hkbEvent> *q = (hkQueue<hkbEvent> *)hkMapBase_getWithDefault_uint64(
-        &characterToEventQueue, (unsigned __int64)m_entries[i].m_character, 0);
+        &characterToEventQueue, (unsigned __int64)m_queue[i].m_character, 0);
     if (q) {
-      hkbEvent e = m_entries[i].m_event;
+      hkbEvent e = m_queue[i].m_event;
       q->enqueue(e);
     }
   }
-  m_entries.setSize(0);
-  LeaveCriticalSection((CriticalSection *)&m_cs);
+  m_queue.setSize(0);
+  LeaveCriticalSection((CriticalSection *)&m_criticalSection_m_section_DebugInfo);
 }
 }   // namespace ns_hkbSharedEventQueue_transferEvents
 
@@ -100,15 +100,15 @@ struct hkbEventQueueMap { char pad[0x10]; };
 class hkbSharedEventQueue {
 public:
     struct QueueEntry {
-        char event[0x18];
+        char m_event[0x18];
         const hkbCharacter* m_character;
-        int m_order;
+        int m_characterId;
         int m_pad;
     };
     QueueEntry* m_data;
     int m_size;
     int m_capacityAndFlags;
-    CriticalSection* m_cs[1];
+    CriticalSection* m_criticalSection_m_section_DebugInfo[1];
     void sortDeterministically(const hkbEventQueueMap& m);
 };
 
@@ -119,25 +119,25 @@ extern char hkbSharedEventQueue_compareQueueEntries_address;
 // src: PC_PDB_2019 0x1419b7150
 void hkbSharedEventQueue::sortDeterministically(const hkbEventQueueMap& characterToId)
 {
-    EnterCriticalSection((CriticalSection*)&m_cs);
+    EnterCriticalSection((CriticalSection*)&m_criticalSection_m_section_DebugInfo);
     const int n = m_size;
     for (int i = 0; i < n; i++) {
         const hkbCharacter* c = m_data[i].m_character;
         int o = (int)hkMapBase_getWithDefault_uint64(&characterToId, (unsigned __int64)c, (unsigned __int64)-1);
-        m_data[i].m_order = o;
+        m_data[i].m_characterId = o;
     }
     if (n > 1)
         hkAlgorithm_quickSortRecursive_hkbSharedEventQueue(m_data, 0, n - 1, &hkbSharedEventQueue_compareQueueEntries_address);
-    LeaveCriticalSection((CriticalSection*)&m_cs);
+    LeaveCriticalSection((CriticalSection*)&m_criticalSection_m_section_DebugInfo);
 }
 }   // namespace ns_hkbSharedEventQueue_sortDeterministically
 
 // @f4 0x1419b7200  Havok/behavior/behavior/event/hkbSharedEventQueue.cpp:56
-struct Entry { int index; unsigned char unknown[28]; int key; };
+struct Entry { int m_event_m_id; unsigned char unknown[28]; int m_characterId; };
 
 bool* hkbSharedEventQueue_compareQueueEntries(bool* result, const Entry* left, const Entry* right)
 {
-    bool less; if (left->key != right->key) less = left->key < right->key; else less = left->index < right->index; *result = less;
+    bool less; if (left->m_characterId != right->m_characterId) less = left->m_characterId < right->m_characterId; else less = left->m_event_m_id < right->m_event_m_id; *result = less;
     return result;
 }
 
@@ -152,7 +152,7 @@ public:
     {
         char m_event[0x18];
         hkbCharacter* m_character;
-        int m_order;
+        int m_characterId;
         int m_pad;
     };
 };
@@ -216,21 +216,21 @@ struct HashTable;
 
 struct LocalHashSlot
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
 struct LocalHashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*, void*, HashTable*, int, int);
 
 LocalHashSlot* hkArrayBase_hkbSharedEventQueue_QueueEntry_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         const int doubled = count * 2;
@@ -240,7 +240,7 @@ LocalHashSlot* hkArrayBase_hkbSharedEventQueue_QueueEntry_reserve(LocalHashTable
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -393,7 +393,7 @@ public:
     struct QueueEntry
     {
         hkbEvent m_event;
-        uint64_t unk18;
+        uint64_t m_character;
         uint64_t unk20;
     };
 };

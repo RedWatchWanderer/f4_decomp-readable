@@ -172,20 +172,20 @@ struct hknpGridSpaceSplitter
     uint8_t unknown000[0x40];
     hkVector4f offset;
     hkVector4f unknown050;
-    hkVector4f scale;
-    hkVector4f invScale;
-    uint32_t stride;
-    uint32_t mask;
+    hkVector4f m_axis0;
+    hkVector4f m_axis1;
+    uint32_t m_numSplits;
+    uint32_t m_splitMask;
     void getCellIdxImpl(const hkVector4f& point, int* result) const;
 };
 
 void hknpGridSpaceSplitter::getCellIdxImpl(const hkVector4f& pos, int* cellOut) const
 {
-    __m128 scaledZ = invScale.value;
-    __m128 scaledY = scale.value;
+    __m128 scaledZ = m_axis1.value;
+    __m128 scaledY = m_axis0.value;
     scaledZ = _mm_mul_ps(scaledZ, pos.value);
     scaledY = _mm_mul_ps(scaledY, pos.value);
-    uint32_t mask = this->mask;
+    uint32_t mask = this->m_splitMask;
 
     __m128 z0 = scaledZ;
     __m128 z1 = scaledZ;
@@ -204,7 +204,7 @@ void hknpGridSpaceSplitter::getCellIdxImpl(const hkVector4f& pos, int* cellOut) 
     y1 = _mm_shuffle_ps(y1, scaledY, 0);
     scaledY = _mm_shuffle_ps(scaledY, scaledY, _MM_SHUFFLE(2, 2, 2, 2));
     zi &= mask;
-    zi *= stride;
+    zi *= m_numSplits;
     y0 = _mm_add_ps(y0, y1);
     y0 = _mm_add_ps(y0, scaledY);
     y0 = _mm_add_ps(y0, offset.value);
@@ -436,10 +436,10 @@ public:
 
 protected:
     struct Link { hkUint8 m_cellA; hkUint8 m_cellB; };
-    hkArray<Link> m_sortedLinks;
+    hkArray<Link> m_linksSortedForMultithreadedSolving;
     enum SpaceSplitterType { SINGLE, DYNAMIC, GRID };
     SpaceSplitterType m_type;
-    int m_numCells;
+    int m_numGridCells;
 };
 
 class hknpDynamicSpaceSplitter : public hknpSpaceSplitter {
@@ -448,9 +448,9 @@ public:
 
 private:
     unsigned char m_otherCellState[8];
-    int m_numBodies;
-    int m_cellPopulation[16];
-    hkVector4f m_cellCenters[16];
+    int m_totalPopulation;
+    int m_populationCount[16];
+    hkVector4f m_clusterCenters[16];
 };
 
 // src: PC_PDB_2019 0x141777b90
@@ -460,9 +460,9 @@ void hknpDynamicSpaceSplitter::islandActivatedImpl(int bodyCount, const hkAabb& 
         return;
 
     const int maxCount = bodyCount >> 3;
-    const int totalBodies = m_numBodies + bodyCount;
-    m_numBodies = totalBodies;
-    const int proportionalCount = m_numCells * bodyCount / totalBodies;
+    const int totalBodies = m_totalPopulation + bodyCount;
+    m_totalPopulation = totalBodies;
+    const int proportionalCount = m_numGridCells * bodyCount / totalBodies;
     const int numCells = proportionalCount < maxCount ? proportionalCount : maxCount;
     if (numCells > 0) {
         hkVector4f diagonal;
@@ -470,9 +470,9 @@ void hknpDynamicSpaceSplitter::islandActivatedImpl(int bodyCount, const hkAabb& 
         const int population = bodyCount / numCells;
         for (int i = 0; i < numCells; ++i) {
             int bestCell = -1;
-            int minPopulation = m_numBodies;
-            for (int cell = 0; cell < m_numCells; ++cell) {
-                const int cellPopulation = m_cellPopulation[cell];
+            int minPopulation = m_totalPopulation;
+            for (int cell = 0; cell < m_numGridCells; ++cell) {
+                const int cellPopulation = m_populationCount[cell];
                 if (cellPopulation < minPopulation) {
                     minPopulation = cellPopulation;
                     bestCell = cell;
@@ -480,8 +480,8 @@ void hknpDynamicSpaceSplitter::islandActivatedImpl(int bodyCount, const hkAabb& 
             }
             const float step = 1.0f / (numCells + 1);
             const hkSimdFloat32 fraction = hkSimdFloat32::fromFloat((i + 1.0f) * step);
-            m_cellCenters[bestCell].setAddMul(aabb.m_min, diagonal, fraction);
-            m_cellPopulation[bestCell] = population;
+            m_clusterCenters[bestCell].setAddMul(aabb.m_min, diagonal, fraction);
+            m_populationCount[bestCell] = population;
         }
     }
 }
@@ -605,26 +605,26 @@ namespace ns_hknpDynamicSpaceSplitter_onShiftWorld {
 class hkVector4f
 {
 public:
-    __m128 quad;
+    __m128 m_quad;
 };
 
 class hknpDynamicSpaceSplitter
 {
 public:
     uint8_t unknown000[0x1c];
-    int32_t count;
+    int32_t m_numGridCells;
     uint8_t unknown020[0xc];
-    int32_t flags[16];
-    hkVector4f vectors[16];
+    int32_t m_populationCount[16];
+    hkVector4f m_clusterCenters[16];
 };
 
 void hknpDynamicSpaceSplitter_onShiftWorld(hknpDynamicSpaceSplitter* object, const hkVector4f& offset)
 {
-    for (int32_t i = 0; i < object->count; ++i)
+    for (int32_t i = 0; i < object->m_numGridCells; ++i)
     {
-        if (object->flags[i] != 0)
+        if (object->m_populationCount[i] != 0)
         {
-            object->vectors[i].quad = _mm_add_ps(object->vectors[i].quad, offset.quad);
+            object->m_clusterCenters[i].m_quad = _mm_add_ps(object->m_clusterCenters[i].m_quad, offset.m_quad);
         }
     }
 }
@@ -646,7 +646,7 @@ struct hknpDynamicSpaceSplitter
     uint32_t unk24;
     uint32_t m_totalPopulation;
     int32_t counts[17];
-    __m128 points[16];
+    __m128 m_clusterCenters[16];
 };
 
 extern "C" __m128 g_vectorfConstants_35_m128_f32_0;
@@ -707,8 +707,8 @@ void hknpDynamicSpaceSplitter_updateCenters(hknpDynamicSpaceSplitter* self, int3
         if (maxCount > 14)
         {
             __m128 color = _mm_mul_ps(g_vectorfConstants_35_m128_f32_0, g_vectorfConstants_14_m128_f32_0);
-            color = _mm_add_ps(color, self->points[maxIndex]);
-            self->points[emptyIndex] = color;
+            color = _mm_add_ps(color, self->m_clusterCenters[maxIndex]);
+            self->m_clusterCenters[emptyIndex] = color;
             int32_t halfCount = maxCount >> 1;
             self->counts[maxIndex] = halfCount;
             self->counts[emptyIndex] = halfCount;
@@ -718,7 +718,7 @@ void hknpDynamicSpaceSplitter_updateCenters(hknpDynamicSpaceSplitter* self, int3
     for (int32_t index = 0; index < numCells; ++index)
     {
         if (self->counts[index] == 0)
-            self->points[index] = g_vectorfConstants_15_m128_f32_0;
+            self->m_clusterCenters[index] = g_vectorfConstants_15_m128_f32_0;
     }
 }
 }   // namespace ns_hknpDynamicSpaceSplitter_updateCenters
@@ -1419,15 +1419,15 @@ struct HashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
 HashSlot* hkArrayBase_hknpSpaceSplitter_Link_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         const int doubled = count * 2;

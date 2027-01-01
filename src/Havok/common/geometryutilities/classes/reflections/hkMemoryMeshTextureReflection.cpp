@@ -87,7 +87,7 @@ struct hkMemoryMeshTexture {
     const void* const* vtable;
     uint64_t unk08;
     hkStringPtr m_filename;
-    void* data;
+    void* m_data_m_data;
     uint32_t m_data_m_size;
     int32_t m_data_m_capacityAndFlags;
 };
@@ -100,9 +100,9 @@ void hkMemoryMeshTexture_dtor(hkMemoryMeshTexture* object)
     {
         uint32_t size = static_cast<uint32_t>(count) & 0x3fffffffu;
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->bufFree(object->data, size);
+        allocator->bufFree(object->m_data_m_data, size);
     }
-    object->data = 0;
+    object->m_data_m_data = 0;
     object->m_data_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     hkStringPtr_dtor(&object->m_filename);
     object->vtable = hkBaseObject_vftable;

@@ -33,21 +33,21 @@ public:
     virtual ~BSHandleRefObject();
     virtual void DeleteThis();
 
-    unsigned int GetRefCount() const { return refCount & 0x3ff; }
+    unsigned int GetRefCount() const { return m_uiRefCount & 0x3ff; }
 
     void DecRefCount() {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 
-    long refCount;
+    long m_uiRefCount;
 };
 class TESObjectREFR {
 public:
     Actor* AsActor();
 
-    bool IsDisabled() const { return static_cast<bool>((formFlags >> 11) & 1); }
-    bool IsDeleted() const { return static_cast<bool>((formFlags >> 5) & 1); }
+    bool IsDisabled() const { return static_cast<bool>((iFormFlags >> 11) & 1); }
+    bool IsDeleted() const { return static_cast<bool>((iFormFlags >> 5) & 1); }
 
     bool IsDead(bool notEssential) const { return vtable->IsDead(this, notEssential); }
     bool SetDialoguewithPlayer(bool start, bool force, TESTopicInfo* info) {
@@ -64,26 +64,26 @@ public:
     };
 
     const VirtualFunctions* vtable;
-    char formPrefix[8];
-    unsigned int formFlags;
+    char SourceFiles[8];
+    unsigned int iFormFlags;
     char formIDAndFile[6];
-    uint8_t formType;
+    uint8_t cFormType;
     char formSuffix[5];
     BSHandleRefObject handleRef;
     char referenceData[0xd0];
-    ExtraDataList* extraList;
+    ExtraDataList* spExtraList;
 };
 
 struct SmartPtr {
-    SmartPtr() : ptr(nullptr) {}
-    TESObjectREFR* ptr;
+    SmartPtr() : m_pObject(nullptr) {}
+    TESObjectREFR* m_pObject;
 };
 
 class ResolvedReference {
 public:
     explicit ResolvedReference(TESObjectREFR& reference) : reference(&reference) {}
     ~ResolvedReference() { reference->handleRef.DecRefCount(); }
-    void Restore(const SmartPtr& owner) { reference = owner.ptr; }
+    void Restore(const SmartPtr& owner) { reference = owner.m_pObject; }
 
 private:
     TESObjectREFR* reference;
@@ -108,7 +108,7 @@ public:
     TESObjectREFR* AcquireReference() const {
         SmartPtr ref;
         ResolveHandle(&handle.value, ref);
-        return ref.ptr;
+        return ref.m_pObject;
     }
 
     SmartPtr ResolveReference() const {
@@ -140,13 +140,13 @@ public:
     }
 
     char actorData[0x1f8];
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
     char dialogueData[0x74];
-    BSPointerHandle<Actor> dialogueHeadTrackTarget;
+    BSPointerHandle<Actor> hDialogueItemTarget;
 };
 
 inline Actor* TESObjectREFR::AsActor() {
-    return formType == 0x41 ? static_cast<Actor*>(this) : nullptr;
+    return cFormType == 0x41 ? static_cast<Actor*>(this) : nullptr;
 }
 
 class AIProcess {
@@ -166,17 +166,17 @@ bool BGSScene_QPlayerDialogueScene(const BGSScene* scene);
 
 class BGSScene {
 public:
-    bool SuppressesPlayerDialogue() const { return static_cast<bool>((sceneState >> 9) & 1); }
-    bool HasPlayerDialogueFlag() const { return static_cast<bool>((sceneFlags >> 5) & 1); }
+    bool SuppressesPlayerDialogue() const { return static_cast<bool>((m_uFlags >> 9) & 1); }
+    bool HasPlayerDialogueFlag() const { return static_cast<bool>((uiFlags >> 5) & 1); }
 
     char scenePrefix[0x28];
-    unsigned int sceneState;
+    unsigned int m_uFlags;
     char sceneData[0x7c];
-    TESQuest* owningQuest;
-    BGSScene* parentScene;
-    unsigned int sceneFlags;
+    TESQuest* pParentQuest;
+    BGSScene* pTemplateScene;
+    unsigned int uiFlags;
     char dialogueState[0x24];
-    bool dialogueReady;
+    bool bShouldNotRotateToTrack;
 };
 
 class MenuTopicManager {
@@ -186,7 +186,7 @@ public:
     bool Initialize(TESObjectREFR* speaker, bool startDialogue, TESTopicInfo* info, bool force);
 
     char dialogueData[0x4c];
-    bool inDialogue;
+    bool bMenuOpen;
 };
 
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
@@ -263,7 +263,7 @@ public:
     virtual void EndAction(BGSScene* scene);
     TESTopic* GetCurrentTopic(BGSScene* scene) const;
 
-    TESTopic* currentTopic;
+    TESTopic* pCurrentTopic;
 };
 
 // src: exact symbol and dialogue action vtable
@@ -275,27 +275,27 @@ void BGSSceneActionNPCResponseDialogue::StartAction(BGSScene* apParentScene) {
 
     MenuTopicManager_StopCamera(BSTSingletonSDMBase_pinstanceS_MenuTopicManager);
     MenuTopicManager_StartCamera(BSTSingletonSDMBase_pinstanceS_MenuTopicManager);
-    TESQuest* quest = apParentScene->owningQuest;
+    TESQuest* quest = apParentScene->pParentQuest;
     const SmartPtr spref = quest->GetAliasedRef(actorID).ResolveReference();
-    if (TESObjectREFR* speakerRef = spref.ptr) {
+    if (TESObjectREFR* speakerRef = spref.m_pObject) {
         ResolvedReference speakerLease(*speakerRef);
         Actor* actor = speakerRef->AsActor();
         if (!speakerRef->IsDead(true) && !speakerRef->IsDisabled() && !speakerRef->IsDeleted()) {
             if (actor) {
                 if (actor->GetCommandingActor().GetValue() == BSUntypedPointerHandle_21_5_hNull) {
-                    AIProcess* process = actor->currentProcess;
+                    AIProcess* process = actor->pCurrentProcess;
                     if (!actor->IsDead(true) && !actor->IsDisabled() && !actor->IsDeleted() &&
-                        actor->currentProcess && actor != TESObjectREFR_pPlayerRefr) {
+                        actor->pCurrentProcess && actor != TESObjectREFR_pPlayerRefr) {
                         Actor* pact = nullptr;
                         BSTSingletonSDMBase_pinstanceS_MenuTopicManager->GetSpeakerAsActor(pact);
                         const bool dialogueScene =
-                            apParentScene->parentScene ? BGSScene_QPlayerDialogueScene(apParentScene->parentScene) : apParentScene->HasPlayerDialogueFlag();
-                        if (dialogueScene && !apParentScene->SuppressesPlayerDialogue() && !BSTSingletonSDMBase_pinstanceS_MenuTopicManager->inDialogue) {
+                            apParentScene->pTemplateScene ? BGSScene_QPlayerDialogueScene(apParentScene->pTemplateScene) : apParentScene->HasPlayerDialogueFlag();
+                        if (dialogueScene && !apParentScene->SuppressesPlayerDialogue() && !BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen) {
                             actor->SetDialoguewithPlayer(true, false, nullptr);
                         }
                         if (UpdatesSpeaker() && pact != actor) {
-                            if (actor->currentProcess)
-                                actor->currentProcess->SetTalkingtoPC(true);
+                            if (actor->pCurrentProcess)
+                                actor->pCurrentProcess->SetTalkingtoPC(true);
                             BSTSingletonSDMBase_pinstanceS_MenuTopicManager->SetSpeaker(speakerRef);
                         }
                     } else {
@@ -306,12 +306,12 @@ void BGSSceneActionNPCResponseDialogue::StartAction(BGSScene* apParentScene) {
                         process->SetSoundOutPutModel(soundOutput);
                     if (TracksPlayer()) {
                         process->SetScriptHeadTrackTarget(actor, pPlayer_2);
-                        actor->dialogueHeadTrackTarget = hPlayer_2;
-                        if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->inDialogue &&
-                            (apParentScene->parentScene ? BGSScene_QPlayerDialogueScene(apParentScene->parentScene) : apParentScene->HasPlayerDialogueFlag()))
+                        actor->hDialogueItemTarget = hPlayer_2;
+                        if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen &&
+                            (apParentScene->pTemplateScene ? BGSScene_QPlayerDialogueScene(apParentScene->pTemplateScene) : apParentScene->HasPlayerDialogueFlag()))
                             actor->SetDialoguewithPlayer(true, false, nullptr);
                         if (!ShouldFaceTarget(apParentScene))
-                            apParentScene->dialogueReady = true;
+                            apParentScene->bShouldNotRotateToTrack = true;
                     } else {
                         if (headTrackAliases.base.size) {
                             headTrackIndex = BSRandom::Int(0, headTrackAliases.base.size);
@@ -322,21 +322,21 @@ void BGSSceneActionNPCResponseDialogue::StartAction(BGSScene* apParentScene) {
                                     process->SetScriptHeadTrackTarget(actor, targetRef);
                                     Actor* targetActor = targetRef->AsActor();
                                     if (targetActor)
-                                        actor->dialogueHeadTrackTarget = targetActor->GetHandle();
+                                        actor->hDialogueItemTarget = targetActor->GetHandle();
                                     headTrackTime = CombatFormulas::GetRandomBetween(2.0f, 10.0f);
                                     if (!ShouldFaceTarget(apParentScene))
-                                        apParentScene->dialogueReady = true;
+                                        apParentScene->bShouldNotRotateToTrack = true;
                                 }
                                 speakerLease.Restore(spref);
                             } else {
                                 process->ClearScriptHeadTrackTarget(actor);
                                 if (!ShouldFaceTarget(apParentScene))
-                                    apParentScene->dialogueReady = false;
+                                    apParentScene->bShouldNotRotateToTrack = false;
                             }
                         } else {
                             process->ClearScriptHeadTrackTarget(actor);
                             if (!ShouldFaceTarget(apParentScene))
-                                apParentScene->dialogueReady = false;
+                                apParentScene->bShouldNotRotateToTrack = false;
                         }
                     }
                 } else {
@@ -344,13 +344,13 @@ void BGSSceneActionNPCResponseDialogue::StartAction(BGSScene* apParentScene) {
                 }
             } else {
                 MenuTopicManager* manager = BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
-                if (!manager->inDialogue &&
-                    (apParentScene->parentScene ? BGSScene_QPlayerDialogueScene(apParentScene->parentScene) : apParentScene->HasPlayerDialogueFlag()))
+                if (!manager->bMenuOpen &&
+                    (apParentScene->pTemplateScene ? BGSScene_QPlayerDialogueScene(apParentScene->pTemplateScene) : apParentScene->HasPlayerDialogueFlag()))
                     manager->Initialize(speakerRef, true, nullptr, false);
-                currentTopic = GetCurrentTopic(apParentScene);
-                if (currentTopic)
-                    speakerRef->Speak(currentTopic, soundOutput);
-                if (!GetSayToTopicInfoExtraData(speakerRef->extraList))
+                pCurrentTopic = GetCurrentTopic(apParentScene);
+                if (pCurrentTopic)
+                    speakerRef->Speak(pCurrentTopic, soundOutput);
+                if (!GetSayToTopicInfoExtraData(speakerRef->spExtraList))
                     EndAction(apParentScene);
                 if (UpdatesSpeaker())
                     BSTSingletonSDMBase_pinstanceS_MenuTopicManager->SetSpeaker(speakerRef);
@@ -462,7 +462,7 @@ public:
   char secondaryFlags[0x300 - 0x2d4];
   AIProcess *pCurrentProcess;
   char processData[0x37c - 0x308];
-  ObjectHandle hScriptHeadTrackTarget;
+  ObjectHandle hDialogueItemTarget;
   char visibilityData[0x484 - 0x380];
   unsigned nVisFlags;
 };
@@ -476,21 +476,21 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
+  T *m_pObject;
   explicit NiPointer(const ObjectHandle &h);
   void Set(T *value) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (value != old) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->release();
     }
   }
   ~NiPointer() {
-    if (ptr)
-      ptr->release();
+    if (m_pObject)
+      m_pObject->release();
   }
 };
 struct HandleEntry {
@@ -509,14 +509,14 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index)
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index)
         out.Set(0);
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
-template <class T> NiPointer<T>::NiPointer(const ObjectHandle &h) : ptr(0) {
+template <class T> NiPointer<T>::NiPointer(const ObjectHandle &h) : m_pObject(0) {
   BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(h, *this);
 }
 class TESTopic {
@@ -534,7 +534,7 @@ public:
   BGSScene *pTemplateScene;
   unsigned uiFlags;
   char state[0xe0 - 0xbc];
-  bool bFaceTarget;
+  bool bShouldNotRotateToTrack;
   bool AllowsTemplateCamera() const {
     if (pTemplateScene)
       return BGSScene_QPlayerDialogueScene(pTemplateScene);
@@ -597,17 +597,17 @@ public:
 class TESTopicInfo {
 public:
   char infoData[0x20];
-  TESTopic *pTopic;
+  TESTopic *pParentTopic;
 };
 class DialogueResponse {
 public:
   char responseData[0x3a];
-  bool bUseEmotionAnim;
+  bool bEndonSceneEnd;
 };
 class DialogueItem {
 public:
-  char itemData[0x18];
-  TESTopicInfo *pTopicInfo;
+  char lResponses[0x18];
+  TESTopicInfo *pInfo;
   TESTopic *pTopic;
   DialogueResponse *GetCurrentResponse() const;
   bool QOnLastResponse() const;
@@ -643,34 +643,34 @@ extern void BGSSceneActionConversationBase_ComputeCurrentHeadtrackTarget(BGSScen
 // src: PC_PDB_2019 0x1402c2fd0
 void BGSSceneActionNPCResponseDialogue::EndAction(BGSScene *apParentScene) {
   if (!QFaceHeadTrackTarget(apParentScene))
-    apParentScene->bFaceTarget = false;
+    apParentScene->bShouldNotRotateToTrack = false;
   NiPointer<TESObjectREFR> spref(
       apParentScene->pParentQuest->GetAliasedRef(iActorID));
-  if (spref.ptr) {
-    Actor *actor = spref.ptr->AsActor();
+  if (spref.m_pObject) {
+    Actor *actor = spref.m_pObject->AsActor();
     if (!actor) {
       if (bActionComplete) {
-        ExtraSayToTopicInfo *psayextra = ExtraDataList_GetSayToExtra(spref.ptr->spExtraList);
+        ExtraSayToTopicInfo *psayextra = ExtraDataList_GetSayToExtra(spref.m_pObject->spExtraList);
         if (psayextra) {
           psayextra->bVoicePaused = true;
-          spref.ptr->methods()->UpdateSayTo(spref.ptr, false);
+          spref.m_pObject->methods()->UpdateSayTo(spref.m_pObject, false);
         }
       }
     } else if (actor->pCurrentProcess) {
       DialogueItem *pitem = AIProcess_GetGreetingInfo(actor->pCurrentProcess);
       if (pitem) {
         DialogueResponse *presponse = pitem->GetCurrentResponse();
-        if (presponse && presponse->bUseEmotionAnim)
+        if (presponse && presponse->bEndonSceneEnd)
           actor->methods()->StopCurrentDialogue(actor, false);
         else if (pitem->QOnLastResponse()) {
-          TESTopicInfo *info = pitem->pTopicInfo;
+          TESTopicInfo *info = pitem->pInfo;
           if (info == GetCurrentTopicInfo(apParentScene))
             pitem->NextResponse();
         }
       }
       if (TestFlag(12)) {
         actor->pCurrentProcess->ClearScriptHeadTrackTarget(actor);
-        actor->hScriptHeadTrackTarget = ObjectHandle();
+        actor->hDialogueItemTarget = ObjectHandle();
       }
       actor->pCurrentProcess->SetSpeakingTopic(0);
     }
@@ -793,21 +793,21 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
+  T *m_pObject;
   explicit NiPointer(const ObjectHandle &h);
   void Set(T *value) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (value != old) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->release();
     }
   }
   ~NiPointer() {
-    if (ptr)
-      ptr->release();
+    if (m_pObject)
+      m_pObject->release();
   }
 };
 struct HandleEntry {
@@ -826,20 +826,20 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index)
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index)
         out.Set(0);
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
-template <class T> NiPointer<T>::NiPointer(const ObjectHandle &h) : ptr(0) {
+template <class T> NiPointer<T>::NiPointer(const ObjectHandle &h) : m_pObject(0) {
   BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(h, *this);
 }
 class TESTopic {
 public:
   char header[0x32];
-  unsigned short subtype;
+  unsigned short m_Data_iSubtype;
 };
 extern bool BGSScene_QPlayerDialogueScene(BGSScene const *);
 class BGSScene {
@@ -851,7 +851,7 @@ public:
   BGSScene *pTemplateScene;
   unsigned uiFlags;
   char state[0xe0 - 0xbc];
-  bool bFaceTarget;
+  bool bShouldNotRotateToTrack;
   bool AllowsTemplateCamera() const {
     if (pTemplateScene)
       return BGSScene_QPlayerDialogueScene(pTemplateScene);
@@ -913,7 +913,7 @@ public:
 class TESTopicInfo {
 public:
   char infoData[0x20];
-  TESTopic *pTopic;
+  TESTopic *pParentTopic;
 };
 class DialogueItem {
 public:
@@ -959,11 +959,11 @@ extern void BGSSceneActionConversationBase_ComputeCurrentHeadtrackTarget(BGSScen
 void BGSSceneActionNPCResponseDialogue::UpdateAction(BGSScene *apParentScene) {
   NiPointer<TESObjectREFR> spref(
       apParentScene->pParentQuest->GetAliasedRef(iActorID));
-  if (spref.ptr) {
-    Actor *actor = spref.ptr->AsActor();
+  if (spref.m_pObject) {
+    Actor *actor = spref.m_pObject->AsActor();
     if (!actor) {
-      if (ExtraDataList_GetSayToExtra(spref.ptr->spExtraList))
-        spref.ptr->methods()->UpdateSayTo(spref.ptr, true);
+      if (ExtraDataList_GetSayToExtra(spref.m_pObject->spExtraList))
+        spref.m_pObject->methods()->UpdateSayTo(spref.m_pObject, true);
       else
         EndAction(apParentScene);
     } else {
@@ -972,7 +972,7 @@ void BGSSceneActionNPCResponseDialogue::UpdateAction(BGSScene *apParentScene) {
         if (actor->IsTalking() && actor->pCurrentProcess) {
           DialogueItem *pitem = AIProcess_GetGreetingInfo(actor->pCurrentProcess);
           if (pitem) {
-            unsigned short subtype = pitem->pTopic->subtype;
+            unsigned short subtype = pitem->pTopic->m_Data_iSubtype;
             if (subtype == 0x58 || subtype == 0x11 || subtype == 0x76)
               return;
           }
@@ -987,8 +987,8 @@ void BGSSceneActionNPCResponseDialogue::UpdateAction(BGSScene *apParentScene) {
           NiPointer<TESObjectREFR> sptarget(targetHandle);
           NiPointer<TESObjectREFR> spfurniture(
               actor->pCurrentProcess->GetCurrentFurniture());
-          if (spfurniture.ptr &&
-              TESFurniture_QMustExitToTalk(spfurniture.ptr->pObjectReference) &&
+          if (spfurniture.m_pObject &&
+              TESFurniture_QMustExitToTalk(spfurniture.m_pObject->pObjectReference) &&
               (Actor_IsInSittingSleepingState(actor, false) || Actor_IsTryingToEnterFurniture(actor))) {
             if (!Actor_IsTryingToEnterFurniture(actor))
               actor->methods()->ExitFurniture(actor);
@@ -1000,17 +1000,17 @@ void BGSSceneActionNPCResponseDialogue::UpdateAction(BGSScene *apParentScene) {
               AIProcess_ModAwarePlayerTimer(pPlayer_2->pCurrentProcess,
                             appTimer_fDelta * -1.0f);
             }
-          } else if (sptarget.ptr &&
+          } else if (sptarget.m_pObject &&
                      ((actor->nVisFlags & 7) == 7 ||
                       PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12)) &&
-                     Actor_CanHeadTrack(actor, *sptarget.ptr, false) &&
+                     Actor_CanHeadTrack(actor, *sptarget.m_pObject, false) &&
                      QFaceHeadTrackTarget(apParentScene)) {
             if (Actor_ShouldRotateToTrack(actor))
               actor->m_uFlags |= 1u << 22;
             else
               actor->m_uFlags &= ~(1u << 22);
             if (TestFlag(22))
-              canStart = Actor_CalculateIsFacingActor(actor, sptarget.ptr);
+              canStart = Actor_CalculateIsFacingActor(actor, sptarget.m_pObject);
             else
               canStart = true;
           }
@@ -1026,9 +1026,9 @@ void BGSSceneActionNPCResponseDialogue::UpdateAction(BGSScene *apParentScene) {
             SendHUDMessage_ShowHUDMessage(sSpeechChallengeFailed_uValue_str, 0, true, true);
           TESTopicInfo *pinfo = BGSSceneActionNPCResponseDialogue_GetCurrentTopicInfo(this, apParentScene);
           if (pinfo) {
-            pCurrentTopic = pinfo->pTopic;
+            pCurrentTopic = pinfo->pParentTopic;
             iFlags |= 1u << 14;
-            if (pprocess && AIProcess_ProcessGreet_TESTopic(pprocess, actor, pinfo->pTopic, pinfo,
+            if (pprocess && AIProcess_ProcessGreet_TESTopic(pprocess, actor, pinfo->pParentTopic, pinfo,
                                          false, false, false, false)) {
               MenuTopicManager_SetCanSkip(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, false);
               MenuTopicManager_StartCamera(BSTSingletonSDMBase_pinstanceS_MenuTopicManager);

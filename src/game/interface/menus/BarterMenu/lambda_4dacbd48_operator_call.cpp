@@ -37,17 +37,17 @@ class TESContainer;
 class BGSInventoryList {
 public:
     uint8_t eventSource[0x58];
-    BGSInventoryItem *items;
-    unsigned capacity;
+    BGSInventoryItem *DataA_pBuffer;
+    unsigned DataA_iAllocSize;
     unsigned allocatorPadding;
-    unsigned count;
+    unsigned DataA_iSize;
     unsigned arrayPadding;
     float fCachedWeight;
     ObjectRefHandle hOwner;
     BSReadWriteLock RWLock;
-    bool empty() const { return count == 0; }
-    BGSInventoryItem *begin() { return empty() ? 0 : items; }
-    BGSInventoryItem *end() { return empty() ? 0 : items + count; }
+    bool empty() const { return DataA_iSize == 0; }
+    BGSInventoryItem *begin() { return empty() ? 0 : DataA_pBuffer; }
+    BGSInventoryItem *end() { return empty() ? 0 : DataA_pBuffer + DataA_iSize; }
 };
 
 struct RemoveItemData;
@@ -371,14 +371,14 @@ struct ReadGuard {
     }
 };
 struct StackVisitor {
-    BGSInventoryItem &scratch;
-    StackLookup *ctx;
+    BGSInventoryItem &ritem;
+    StackLookup *arFunctor;
 };
 extern void TESContainer_ForEachContainerObject_lambda_3f65c370(TESContainer *self, StackVisitor *apFunctor);
 
 // The unnamed closure takes the stack index and quantity and returns a 32-bit continuation code.
 struct lambda_4dacbd488d03addc31733c2f876cb7be {
-    const BGSInventoryItem *&item;
+    const BGSInventoryItem *&pitem;
     TESObjectREFR *&sourceRef;
     TESBoundObject *&pobj;
     TESObjectREFR *&destinationRef;
@@ -390,7 +390,7 @@ struct lambda_4dacbd488d03addc31733c2f876cb7be {
 
 // src: PC_PDB_2019 0x140afdcf0
 int lambda_4dacbd488d03addc31733c2f876cb7be::operator()(unsigned aStackID, unsigned aQuantity) const {
-    const BGSInventoryItem::Stack *pstack = item ? item->GetStackAt(aStackID) : 0;
+    const BGSInventoryItem::Stack *pstack = pitem ? pitem->GetStackAt(aStackID) : 0;
     if (pstack) {
         TESObjectREFR *orig = 0;
         if (sourceRef == TESDataHandler_spBarterContainer) {
@@ -445,7 +445,7 @@ int lambda_4dacbd488d03addc31733c2f876cb7be::operator()(unsigned aStackID, unsig
         if (orig != destinationRef) {
             unsigned idx = 0;
             stackToStackMap.Get(aStackID, idx);
-            if (aQuantity == item->GetStackAt(idx)->uiCount) {
+            if (aQuantity == pitem->GetStackAt(idx)->uiCount) {
                 for (unsigned i = 0; i < maxSourceStack; ++i) {
                     unsigned v;
                     if (stackToStackMap.Get(i, v) && v > idx) {
@@ -460,7 +460,7 @@ int lambda_4dacbd488d03addc31733c2f876cb7be::operator()(unsigned aStackID, unsig
             unsigned int uiDropped;
             destinationRef->RemoveItem(&uiDropped, &data2);
         }
-    } else if (item)
+    } else if (pitem)
         amountRemainingToTrade = 0;
     return 1;
 }

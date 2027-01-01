@@ -230,35 +230,35 @@ struct hkResourceHandle {
     virtual void tryToResolveLinks(void* arg);
 };
 
-struct Object {
-    hkResourceHandle** data;
-    uint32_t size;
-    uint32_t capacity;
+struct hkArray_hkResourceHandle_ptr {
+    hkResourceHandle** m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 
-void hkResourceContainer_findAllResourceRecursively(void* source, Object* array);
+void hkResourceContainer_findAllResourceRecursively(void* source, hkArray_hkResourceHandle_ptr* array);
 
 void hkResourceContainer_tryToResolveLinks(hkResourceContainer* source, void* map)
 {
-    Object handles;
-    handles.data = 0;
-    handles.size = 0;
-    handles.capacity = 0x80000000;
+    hkArray_hkResourceHandle_ptr handles;
+    handles.m_data = 0;
+    handles.m_size = 0;
+    handles.m_capacityAndFlags = 0x80000000;
 
     hkResourceContainer_findAllResourceRecursively(source, &handles);
 
-    for (int index = 0; index < (int)handles.size; ++index) {
-        hkResourceHandle* element = handles.data[index];
+    for (int index = 0; index < (int)handles.m_size; ++index) {
+        hkResourceHandle* element = handles.m_data[index];
         element->tryToResolveLinks(map);
     }
 
-    uint32_t capacity = handles.capacity;
-    handles.size = 0;
+    uint32_t capacity = handles.m_capacityAndFlags;
+    handles.m_size = 0;
     if ((int)capacity >= 0) {
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
-        allocator->bufFree(handles.data, (capacity & 0x3fffffff) * 8);
+        allocator->bufFree(handles.m_data, (capacity & 0x3fffffff) * 8);
     }
 }
 }   // namespace ns_hkResourceContainer_tryToResolveLinks
@@ -372,11 +372,11 @@ struct ExternalLink
     uint64_t m_externalId;
 };
 
-struct PairArray
+struct hkArray_hkMemoryResourceHandle_ExternalLink
 {
-    ExternalLink* data;
-    int32_t size;
-    uint32_t capacityBits;
+    ExternalLink* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 struct hkMemoryResourceHandle
@@ -385,7 +385,7 @@ struct hkMemoryResourceHandle
     uint64_t unk08;
     uint64_t m_variant;
     uint64_t m_name;
-    PairArray m_references;
+    hkArray_hkMemoryResourceHandle_ExternalLink m_references;
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
@@ -395,20 +395,20 @@ void hkStringPtr_operator_assign_char(void*,const char*);
 
 void hkMemoryResourceHandle_addExternalLink(hkMemoryResourceHandle* owner, const void* memberName, const void* externalId)
 {
-    PairArray* array = &owner->m_references;
+    hkArray_hkMemoryResourceHandle_ExternalLink* array = &owner->m_references;
 
-    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (PairEntryArray*)array, 0x10);
 
-    ExternalLink* slot = array->data + array->size;
+    ExternalLink* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
         hkStringPtr_ctor(&slot->m_memberName);
         hkStringPtr_ctor(&slot->m_externalId);
     }
 
-    ExternalLink* entry = array->data + array->size;
-    array->size++;
+    ExternalLink* entry = array->m_data + array->m_size;
+    array->m_size++;
     hkStringPtr_operator_assign_char(&entry->m_memberName, (const char*)memberName);
     hkStringPtr_operator_assign_char(&entry->m_externalId, (const char*)externalId);
 }
@@ -535,19 +535,19 @@ public:
     virtual hkResourceContainer* findContainerByName(const char* containerName, const hkResourceContainer* prevContainer) const;
     hkStringPtr m_name;                          // +0x10
     char pad18[0x18];
-    hkRefPtr<hkMemoryResourceContainer>* m_childrenData;  // +0x30
-    int m_childrenSize;                          // +0x38
+    hkRefPtr<hkMemoryResourceContainer>* m_children_m_data;  // +0x30
+    int m_children_m_size;                          // +0x38
 };
 
 hkResourceContainer* hkMemoryResourceContainer::findContainerByName(const char* containerName, const hkResourceContainer* prevContainer) const
 {
     int i = 0;
-    while (prevContainer && i < m_childrenSize && m_childrenData[i++] != prevContainer)
+    while (prevContainer && i < m_children_m_size && m_children_m_data[i++] != prevContainer)
     {
     }
-    for (; i < m_childrenSize; i++)
+    for (; i < m_children_m_size; i++)
     {
-        hkMemoryResourceContainer* container = m_childrenData[i].val();
+        hkMemoryResourceContainer* container = m_children_m_data[i].val();
         if (!containerName || hkString::strCmp(containerName, container->m_name.cString()) == 0)
             return container;
     }
@@ -693,7 +693,7 @@ struct ExternalLink;
 struct ExternalLink
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    void* m_externalId; // +0x8
 };
 
 void hkStringPtr_ctor(void*);
@@ -701,7 +701,7 @@ void hkStringPtr_ctor(void*);
 void* hkMemoryResourceHandle_ExternalLink_ctor(ExternalLink* apArg1)
 {
     hkStringPtr_ctor(apArg1);
-    hkStringPtr_ctor(&apArg1->m8);
+    hkStringPtr_ctor(&apArg1->m_externalId);
     return apArg1;
 }
 }   // namespace ns_hkMemoryResourceHandle_ExternalLink_ctor_hkResourceHandle
@@ -1666,29 +1666,29 @@ struct ExternalLink
     uint64_t m_externalId;
 };
 
-struct PairEntryArray
+struct hkArrayBase_hkMemoryResourceHandle_ExternalLink
 {
-    ExternalLink* data;
-    int32_t size;
-    uint32_t flags;
+    ExternalLink* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserveMore(void* lock, PairEntryArray* array, uint32_t count);
+void hkArrayUtil_reserveMore(void* lock, hkArrayBase_hkMemoryResourceHandle_ExternalLink* array, uint32_t count);
 void hkStringPtr_ctor(void* item);
 
-ExternalLink* hkArrayBase_hkMemoryResourceHandle_ExternalLink_expandOne(PairEntryArray* array, void* alloc)
+ExternalLink* hkArrayBase_hkMemoryResourceHandle_ExternalLink_expandOne(hkArrayBase_hkMemoryResourceHandle_ExternalLink* array, void* alloc)
 {
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, array, 0x10);
 
-    ExternalLink* entry = array->data + array->size;
+    ExternalLink* entry = array->m_data + array->m_size;
     if (entry != 0)
     {
         hkStringPtr_ctor(&entry->m_memberName);
         hkStringPtr_ctor(&entry->m_externalId);
     }
 
-    return array->data + array->size++;
+    return array->m_data + array->m_size++;
 }
 }   // namespace ns_hkArrayBase_hkMemoryResourceHandle_ExternalLink_expandOne
 
@@ -1910,21 +1910,21 @@ struct HashTable;
 
 struct LocalHashSlot
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
 struct LocalHashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
 LocalHashSlot* hkArrayBase_hkResourceHandle_Link_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         const int doubled = count * 2;
@@ -1934,7 +1934,7 @@ LocalHashSlot* hkArrayBase_hkResourceHandle_Link_reserve(LocalHashTable* table, 
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -2379,30 +2379,30 @@ struct ExternalLink
     uint64_t m_externalId;
 };
 
-struct LocalPairEntryArray
+struct hkArray_hkMemoryResourceHandle_ExternalLink
 {
-    ExternalLink* data;
-    int32_t size;
-    uint32_t flags;
+    ExternalLink* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,PairEntryArray*,uint32_t);
 void hkStringPtr_ctor(void* item);
 
-ExternalLink* hkArray_expandOne_hkMemoryResourceHandle(LocalPairEntryArray* array)
+ExternalLink* hkArray_expandOne_hkMemoryResourceHandle(hkArray_hkMemoryResourceHandle_ExternalLink* array)
 {
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (PairEntryArray*)array, 0x10);
 
-    ExternalLink* entry = array->data + array->size;
+    ExternalLink* entry = array->m_data + array->m_size;
     if (entry != 0)
     {
         hkStringPtr_ctor(&entry->m_memberName);
         hkStringPtr_ctor(&entry->m_externalId);
     }
 
-    return array->data + array->size++;
+    return array->m_data + array->m_size++;
 }
 }   // namespace ns_hkArray_expandOne_hkMemoryResourceHandle
 
@@ -2427,87 +2427,87 @@ class Unk {
 public:
     void* unk00;
     void* unk08;
-    void* unk10;
-    void* unk18;
+    void* m_name;
+    void* m_parent;
     void* hkMemoryResourceContainer_getParent();
 };
 
 void* Unk::hkMemoryResourceContainer_getParent() {
-    return unk18;
+    return m_parent;
 }
 
 // @f4 0x141efafa0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkResourceHandle_getSize {
-struct Obj
+struct hkArrayBase_hkResourceHandle_ptr
 {
     char pad[8];
-    int f;
+    int m_size;
     int hkArrayBase_hkResourceHandle_getSize();
 };
 
-int Obj::hkArrayBase_hkResourceHandle_getSize()
+int hkArrayBase_hkResourceHandle_ptr::hkArrayBase_hkResourceHandle_getSize()
 {
-    return f;
+    return m_size;
 }
 }   // namespace ns_hkArrayBase_hkResourceHandle_getSize
 
 // @f4 0x141efafb0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkMemoryResourceHandle_ExternalLink_getSize {
-struct Obj
+struct hkArrayBase_hkMemoryResourceHandle_ExternalLink
 {
     char pad[8];
-    int f;
+    int m_size;
     int hkArrayBase_hkMemoryResourceHandle_ExternalLink_getSize();
 };
 
-int Obj::hkArrayBase_hkMemoryResourceHandle_ExternalLink_getSize()
+int hkArrayBase_hkMemoryResourceHandle_ExternalLink::hkArrayBase_hkMemoryResourceHandle_ExternalLink_getSize()
 {
-    return f;
+    return m_size;
 }
 }   // namespace ns_hkArrayBase_hkMemoryResourceHandle_ExternalLink_getSize
 
 // @f4 0x141efafc0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkResourceHandle_Link_getSize {
-struct Obj
+struct hkArrayBase_hkResourceHandle_Link
 {
     char pad[8];
-    int f;
+    int m_size;
     int hkArrayBase_hkResourceHandle_Link_getSize();
 };
 
-int Obj::hkArrayBase_hkResourceHandle_Link_getSize()
+int hkArrayBase_hkResourceHandle_Link::hkArrayBase_hkResourceHandle_Link_getSize()
 {
-    return f;
+    return m_size;
 }
 }   // namespace ns_hkArrayBase_hkResourceHandle_Link_getSize
 
 // @f4 0x141efafd0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceContainer_getSize {
-struct Obj
+struct hkArrayBase_hkRefPtr_hkMemoryResourceContainer
 {
     char pad[8];
-    int f;
+    int m_size;
     int hkArrayBase_hkRefPtr_hkMemoryResourceContainer_getSize();
 };
 
-int Obj::hkArrayBase_hkRefPtr_hkMemoryResourceContainer_getSize()
+int hkArrayBase_hkRefPtr_hkMemoryResourceContainer::hkArrayBase_hkRefPtr_hkMemoryResourceContainer_getSize()
 {
-    return f;
+    return m_size;
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceContainer_getSize
 
 // @f4 0x141efafe0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceHandle_getSize {
-struct Obj
+struct hkArrayBase_hkRefPtr_hkMemoryResourceHandle
 {
     char pad[8];
-    int f;
+    int m_size;
     int hkArrayBase_hkRefPtr_hkMemoryResourceHandle_getSize();
 };
 
-int Obj::hkArrayBase_hkRefPtr_hkMemoryResourceHandle_getSize()
+int hkArrayBase_hkRefPtr_hkMemoryResourceHandle::hkArrayBase_hkRefPtr_hkMemoryResourceHandle_getSize()
 {
-    return f;
+    return m_size;
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceHandle_getSize
 
@@ -2621,16 +2621,16 @@ void hkStringMap_hkResourceHandle_hkContainerHeapAllocator_insert(void)
 
 // @f4 0x141efb0b0  Havok/common/base/container/array/hkarray.inl:266
 namespace ns_hkArrayBase_hkResourceHandle_Link_popBack {
-struct Obj
+struct hkArrayBase_hkResourceHandle_Link
 {
     char pad[8];
-    int f;
+    int m_size;
     void hkArrayBase_hkResourceHandle_Link_popBack(int v);
 };
 
-void Obj::hkArrayBase_hkResourceHandle_Link_popBack(int numToRemove)
+void hkArrayBase_hkResourceHandle_Link::hkArrayBase_hkResourceHandle_Link_popBack(int numToRemove)
 {
-    f -= numToRemove;
+    m_size -= numToRemove;
 }
 }   // namespace ns_hkArrayBase_hkResourceHandle_Link_popBack
 

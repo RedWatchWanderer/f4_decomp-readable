@@ -13,11 +13,11 @@ struct hclShadowBufferDefinition
 {
 	void** pVtable;
 	char pad08[0x10];
-	volatile unsigned int u18;
+	volatile unsigned int m_type;
 	char pad1c[0x2c];
-	volatile unsigned __int64 u48;
-	volatile unsigned int u50;
-	volatile unsigned int u54;
+	volatile unsigned __int64 m_triangleIndices_m_data;
+	volatile unsigned int m_triangleIndices_m_size;
+	volatile unsigned int m_triangleIndices_m_capacityAndFlags;
 	volatile unsigned int u58;
 };
 extern void* hclShadowBufferDefinition_vftable[];
@@ -27,10 +27,10 @@ hclShadowBufferDefinition* hclShadowBufferDefinition_ctor(hclShadowBufferDefinit
 {
 	hclBufferDefinition_ctor(apThis);
 	apThis->pVtable = hclShadowBufferDefinition_vftable;
-	apThis->u54 = 0x80000000;
-	apThis->u48 = 0;
-	apThis->u50 = 0;
-	apThis->u18 = 7;
+	apThis->m_triangleIndices_m_capacityAndFlags = 0x80000000;
+	apThis->m_triangleIndices_m_data = 0;
+	apThis->m_triangleIndices_m_size = 0;
+	apThis->m_type = 7;
 	apThis->u58 = 0;
 	return apThis;
 }

@@ -50,8 +50,8 @@ void* hkObjectCopier_dtor(hkObjectCopier* apArg1)
 
 // @f4 0x1419c91d0  Havok/common/serialize/copier/hkObjectCopier.cpp:290
 namespace ns_hkObjectCopier_areMembersCompatible {
-struct hkEnum_Type { unsigned char m_storage; };   // the members used here
-struct hkClassMember { char pad00[0x18]; hkEnum_Type m_type; hkEnum_Type m_subtype; };   // the members used here
+struct hkEnum_hkClassMember_Type_unsigned_char { unsigned char m_storage; };   // the members used here
+struct hkClassMember { char pad00[0x18]; hkEnum_hkClassMember_Type_unsigned_char m_type; hkEnum_hkClassMember_Type_unsigned_char m_subtype; };   // the members used here
 
 uint64_t hkObjectCopier_areMembersCompatible(uint64_t self,hkClassMember* src,hkClassMember* dst)
 {
@@ -191,17 +191,17 @@ struct Object;
 
 struct Object
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    unsigned int m_capacityAndFlags; // +0xc
 };
 
 
 Object* hkArray_RelArrayFixup_hkContainerTempAllocator_ctor(Object* apArg1)
 {
-    apArg1->mc = 0x80000000;
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
+    apArg1->m_capacityAndFlags = 0x80000000;
+    apArg1->m_data = 0;
+    apArg1->m_size = 0;
     return apArg1;
 }
 }   // namespace ns_hkArray_RelArrayFixup_hkContainerTempAllocator_ctor
@@ -212,17 +212,17 @@ struct Object;
 
 struct Object
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    unsigned int m_capacityAndFlags; // +0xc
 };
 
 
 Object* hkArrayBase_RelArrayFixup_ctor(Object* apArg1)
 {
-    apArg1->mc = 0x80000000;
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
+    apArg1->m_capacityAndFlags = 0x80000000;
+    apArg1->m_data = 0;
+    apArg1->m_size = 0;
     return apArg1;
 }
 }   // namespace ns_hkArrayBase_RelArrayFixup_ctor
@@ -323,22 +323,22 @@ void* hkObjectCopier_scalar_deleting_dtor(hkReferencedObject* self, unsigned int
 // @f4 0x1419cb8e0  Havok/common/base/container/array/hkarray.inl:169
 
 struct Buffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
+    void* m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 void hkArrayBase_RelArrayFixup_clearAndDeallocate(Buffer* buffer, hkMemoryAllocator* allocator)
 {
-    buffer->field08 = 0;
-    int32_t count = buffer->count;
+    buffer->m_size = 0;
+    int32_t count = buffer->m_capacityAndFlags;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 40;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    int32_t* countSlot = &buffer->count;
-    void** dataSlot = &buffer->data;
+    int32_t* countSlot = &buffer->m_capacityAndFlags;
+    void** dataSlot = &buffer->m_data;
     *countSlot = static_cast<int32_t>(0x80000000u);
     *dataSlot = 0;
 }
@@ -422,7 +422,7 @@ public:
     {
     public:
         void* unk00;
-        void* unk08;
+        void* m_className;
     };
 };
 
@@ -516,8 +516,8 @@ public:
     {
     public:
         void* m_local_m_data;
-        void* unk08;
-        void* m_global_m_data;
+        void* m_toAddress;
+        void* m_toClass;
         void* unk18;
     };
 };
@@ -541,17 +541,17 @@ struct Object3;
 
 struct Object
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    int m_capacityAndFlags; // +0xc
 };
 
 struct RelArrayFixup
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* memberIn; // +0x0
+    void* memberOut; // +0x8
     void* m10; // +0x10
-    void* m18; // +0x18
+    void* pointer; // +0x18
     void* m20; // +0x20
 };
 
@@ -568,20 +568,20 @@ void hkArrayUtil_reserveMore(void*, Object*, int);
 
 void hkArrayBase_RelArrayFixup_pushBack(Object* apArg1, void* alloc, RelArrayFixup* t)
 {
-    if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
+    if (apArg1->m_size == (apArg1->m_capacityAndFlags & 0x3fffffff))
     {
         hkArrayUtil_reserveMore(alloc, apArg1, 0x28);
     }
-    if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40) != 0)
+    if (((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 40) != 0)
     {
-        Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40);
-        sub->m0 = t->m0;
-        sub->m8 = t->m8;
+        Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 40);
+        sub->m0 = t->memberIn;
+        sub->m8 = t->memberOut;
         sub->m10 = t->m10;
-        sub->m18 = t->m18;
+        sub->m18 = t->pointer;
         sub->m20 = t->m20;
     }
-    ++apArg1->m8;
+    ++apArg1->m_size;
 }
 }   // namespace ns_hkArrayBase_RelArrayFixup_pushBack
 
@@ -969,7 +969,7 @@ public:
     {
     public:
         void* unk00;
-        void* unk08;
+        void* m_className;
     };
 };
 
@@ -1169,8 +1169,8 @@ public:
     {
     public:
         void* unk00;
-        void* unk08;
-        void* unk10;
+        void* m_toAddress;
+        void* m_toClass;
         void* unk18;
     };
 };
@@ -1193,9 +1193,9 @@ struct Object3;
 
 struct Object
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    int m_capacityAndFlags; // +0xc
 };
 
 struct RelArrayFixup
@@ -1223,19 +1223,19 @@ void* hkArrayUtil_reserveMore(void*, Object*, int);
 // anonymous namespace, which does not bind, so the placeholder stays
 void hkArray_RelArrayFixup_hkContainerTempAllocator_pushBack(Object* apArg1, RelArrayFixup* e)
 {
-    if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
+    if (apArg1->m_size == (apArg1->m_capacityAndFlags & 0x3fffffff))
     {
         hkArrayUtil_reserveMore(hkContainerTempAllocator_s_alloc, apArg1, 0x28);
     }
-    if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40) != 0)
+    if (((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 40) != 0)
     {
-        Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40);
+        Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 40);
         sub->m0 = e->memberIn;
         sub->m8 = e->memberOut;
         sub->m10 = e->m10;
         sub->m18 = e->pointer;
         sub->m20 = e->m20;
     }
-    ++apArg1->m8;
+    ++apArg1->m_size;
 }
 }   // namespace ns_hkArray_RelArrayFixup_hkContainerTempAllocator_pushBack

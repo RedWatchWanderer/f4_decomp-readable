@@ -25,8 +25,8 @@ struct BGSProcessParams {
 };
 class BGSProcessContext {
 public:
-  BGSProcessParams *package;
-  TESQuest *GetQuest() const { return package->pQuest; }
+  BGSProcessParams *rParams;
+  TESQuest *GetQuest() const { return rParams->pQuest; }
 };
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -174,7 +174,7 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 
 class BSActorPathingMessageQueue {
 public:
-  long refs;
+  long uiRefCount;
 
   static void *operator new(size_t size) {
     return MemoryManager::Instance().Allocate(size, 0, false);
@@ -186,18 +186,18 @@ public:
     Messages() : capacity(0x80000000) { BSTArrayBase_ctor(&count); }
   } MessagesA;
   BSSpinLock MessagesALock;
-  BSActorPathingMessageQueue() : refs(0), MessagesALock() {}
+  BSActorPathingMessageQueue() : uiRefCount(0), MessagesALock() {}
 };
 static_assert(sizeof(BSActorPathingMessageQueue) == 56, "Queue size");
 struct QueuePtr {
-  BSActorPathingMessageQueue *ptr;
+  BSActorPathingMessageQueue *pPtr;
   void operator=(BSActorPathingMessageQueue *p) {
-    BSActorPathingMessageQueue *old = ptr;
+    BSActorPathingMessageQueue *old = pPtr;
     if (p != old) {
       if (p)
-        _InterlockedIncrement(&p->refs);
-      ptr = p;
-      if (old && !_InterlockedDecrement(&old->refs))
+        _InterlockedIncrement(&p->uiRefCount);
+      pPtr = p;
+      if (old && !_InterlockedDecrement(&old->uiRefCount))
         BSActorPathingMessageQueue_scalar_deleting_dtor(old, 1);
     }
   }
@@ -213,11 +213,11 @@ struct SandBoxTarget {
   int iCachedScore;
 };
 struct EntryPoint {
-  NiPoint3 position;
+  NiPoint3 Position;
   const TESIdleForm *pIdle;
-  SubgraphIdentifier subgraph;
-  float angle, left, right;
-  EntryPoint() { SubgraphIdentifier_ctor_BSSubGraphDataTypes(&subgraph); }
+  SubgraphIdentifier SubGraphID;
+  float fRotation, fLeftFootAnimTime, fRightFootAnimTime;
+  EntryPoint() { SubgraphIdentifier_ctor_BSSubGraphDataTypes(&SubGraphID); }
 };
 struct SandboxFurnitureInfo {
   unsigned status;
@@ -337,7 +337,7 @@ unsigned BGSProcedureSandboxExecState::PickProcedure(
            (spnewTarget.ptr != spoldTarget.ptr && spoldTarget.ptr)) &&
           (proc != 2 || eProcedure != BGSSandbox::PROCEDURE_EAT_SITTING ||
            (spnewTarget.ptr != spoldTarget.ptr && spnewTarget.ptr))) {
-        Actor *actor = arContext.package->rProcessingActor;
+        Actor *actor = arContext.rParams->rProcessingActor;
         AIProcess *pproc = actor->pCurrentProcess;
         Actor_ClearLookAtTarget(actor);
         AIProcess_SetupNewPackage(pproc);
@@ -367,13 +367,13 @@ unsigned BGSProcedureSandboxExecState::PickProcedure(
             AIProcess_SetFurniture(pproc, *actor, ObjectRefHandle(hCurrentTargetObject));
             AIProcess_SetFurnitureMarkerID(pproc, uitargetMarker);
             AIProcess_SetFurnitureIdle(pproc, entryData.pIdle);
-            AIProcess_SetFurnitureEntryPosition(pproc, entryData.position);
-            AIProcess_SetFurnitureEntryAngle(pproc, entryData.angle);
-            AIProcess_SetFurnitureSubgraphID(pproc, entryData.subgraph);
-            if (entryData.left == FLT_MAX && entryData.right == FLT_MAX)
+            AIProcess_SetFurnitureEntryPosition(pproc, entryData.Position);
+            AIProcess_SetFurnitureEntryAngle(pproc, entryData.fRotation);
+            AIProcess_SetFurnitureSubgraphID(pproc, entryData.SubGraphID);
+            if (entryData.fLeftFootAnimTime == FLT_MAX && entryData.fRightFootAnimTime == FLT_MAX)
               AIProcess_SetFurnitureEntryFootstepDeltaTarget(pproc, -1.f);
             else
-              AIProcess_CalculateAndStoreWalkingFurnitureEntryInfo(pproc, entryData.left, entryData.right);
+              AIProcess_CalculateAndStoreWalkingFurnitureEntryInfo(pproc, entryData.fLeftFootAnimTime, entryData.fRightFootAnimTime);
             if (currentTarget)
               AIProcess_LoadFurnitureSubGraph(pproc, *actor, *currentTarget, true);
           }

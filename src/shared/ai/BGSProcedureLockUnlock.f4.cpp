@@ -103,11 +103,11 @@ namespace LockUtils
 {
     struct FindActorToWarn
     {
-        FindActorToWarn(Actor* apActor) : pActor(apActor), pActorToWarn(0), bWait(false) {}
+        FindActorToWarn(Actor* apActor) : pActor(apActor), pActorToWarn(0), bNeedToRepeat(false) {}
 
         Actor* pActor;
         Actor* pActorToWarn;
-        bool bWait;
+        bool bNeedToRepeat;
     };
 }
 
@@ -150,7 +150,7 @@ public:
     void InitiateWarnToLeavePackage(Actor* apActor, const IPackageDataAIWorldLocationHandle* apLocation);
 
     char pad00[0x300];
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 struct BGSProcessParams
@@ -200,7 +200,7 @@ void BGSProcedureLockUnlockExecState::Process(BGSProcessContext& arContext)
             bDone = true;
             Actor* ractor = arContext.rParams.pActor;
             int iCount = arContext.rParams.iCount;
-            AIProcess* pProcess = ractor->currentProcess;
+            AIProcess* pProcess = ractor->pCurrentProcess;
             const NiPoint3& rLocation = pLocation->GetLocation();
             Actor* pActorToWarn = 0;
             if (bLock)
@@ -217,7 +217,7 @@ void BGSProcedureLockUnlockExecState::Process(BGSProcessContext& arContext)
                         pActorToWarn = functor.pActorToWarn;
                         bDone = false;
                     }
-                    else if (functor.bWait)
+                    else if (functor.bNeedToRepeat)
                     {
                         bDone = false;
                         goto done;
@@ -432,7 +432,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray unk08;
+    ParameterArray Parameters;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };
@@ -492,7 +492,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray unk08;
+    ParameterArray Parameters;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

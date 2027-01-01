@@ -29,18 +29,18 @@ class hkMatrix3d {
 public:
     bool isApproximatelyEqual(const hkMatrix3d& arOther, double adEpsilon) const;
 
-    hkVector4d col0;
-    hkVector4d col1;
-    hkVector4d col2;
+    hkVector4d m_col0;
+    hkVector4d m_col1;
+    hkVector4d m_col2;
 };
 
 // src: PC_PDB_2019 0x141ab0a60
 bool hkMatrix3d::isApproximatelyEqual(const hkMatrix3d& m, double zero) const
 {
     __m128d eps = _mm_load1_pd(&zero);
-    if (col0.allEqual3(m.col0, eps) &&
-        col1.allEqual3(m.col1, eps) &&
-        col2.allEqual3(m.col2, eps)) {
+    if (m_col0.allEqual3(m.m_col0, eps) &&
+        m_col1.allEqual3(m.m_col1, eps) &&
+        m_col2.allEqual3(m.m_col2, eps)) {
         return true;
     }
     return false;

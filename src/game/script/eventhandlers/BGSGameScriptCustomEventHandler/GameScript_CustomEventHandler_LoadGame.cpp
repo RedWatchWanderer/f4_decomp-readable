@@ -143,7 +143,7 @@ typedef BSTSmartPointer<Relay> RelayPtr;
 template <class Key, class Value> struct RelayEntry {
     Key key;
     Value value;
-    RelayEntry *next;
+    RelayEntry *pNext;
 };
 
 struct RelayTable;

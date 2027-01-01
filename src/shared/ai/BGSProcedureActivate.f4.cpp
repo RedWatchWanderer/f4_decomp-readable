@@ -167,9 +167,9 @@ extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 template <class T, class H>
 class BSPointerHandle {
 public:
-    BSPointerHandle() : uiHandle(BSUntypedPointerHandle_21_5_hNull) {}
-    BSPointerHandle(const BSPointerHandle& arOther) : uiHandle(arOther.uiHandle) {}
-    unsigned int uiHandle;
+    BSPointerHandle() : iBits(BSUntypedPointerHandle_21_5_hNull) {}
+    BSPointerHandle(const BSPointerHandle& arOther) : iBits(arOther.iBits) {}
+    unsigned int iBits;
 };
 
 template <unsigned int A, unsigned int B>
@@ -388,10 +388,10 @@ struct BGSProcessParams {
 };
 
 struct TargetContext {
-    TargetContext(Actor* apActor, void* apPackage) : pActor(apActor), pPackage(apPackage) {}
+    TargetContext(Actor* apActor, void* apPackage) : rUser(apActor), pQuest(apPackage) {}
 
-    Actor* pActor;       // 00
-    void* pPackage;      // 08
+    Actor* rUser;       // 00
+    void* pQuest;      // 08
 };
 
 
@@ -654,7 +654,7 @@ struct BGSProcessParams {
 };
 class BGSProcessContext {
 public:
-  BGSProcessParams *pData;
+  BGSProcessParams *rParams;
 };
 
 class IAITarget {
@@ -704,7 +704,7 @@ typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
 void BGSProcedureActivateExecState::SetLocationFromTarget(
     BGSProcessContext &arContext) {
   MemoryContext memContext(0x70);
-  BGSProcessParams context(arContext.pData->p0, arContext.pData->p1);
+  BGSProcessParams context(arContext.rParams->p0, arContext.rParams->p1);
   BSPointerHandle<TESObjectREFR> htarget =
       pActivateItem->GetTargetRef(context);
   NiPointer<TESObjectREFR> sptarget;
@@ -809,7 +809,7 @@ public:
 class AITargetContext
 {
 public:
-    Actor& rActor;
+    Actor& rUser;
     TESQuest* pQuest;
 };
 
@@ -841,31 +841,31 @@ protected:
 
 private:
     char procedureState[0x30 - sizeof(IProcedureTreeExecState)];
-    IAITarget* pTarget;
-    TESBoundObject* pTargetObject;
+    IAITarget* pActivateItem;
+    TESBoundObject* pActivateObject;
     const IAIWorldLocation* pLocation;
     char activationState[0x10];
-    int remainingCount;
-    int activationCount;
-    bool bActivationPending;
+    int iNumToActivate;
+    int fActivateAnimTimer;
+    bool bActivateAnim;
 };
 
 // src: PC_PDB_2019 0x1406c6880
 void BGSProcedureActivateExecState::AdvanceToNextTargetOrSetProcedureComplete(BGSProcessContext& arContext)
 {
     ScopedMemoryContext memoryContext(0x70);
-    const bool bneedFurtherTargets = remainingCount > 0;
+    const bool bneedFurtherTargets = iNumToActivate > 0;
     Actor& actor = arContext.rParams.rActor;
     AIProcess* process = actor.GetCurrentProcess();
-    if (bneedFurtherTargets && pTarget->GetHasFurtherTargets()) {
+    if (bneedFurtherTargets && pActivateItem->GetHasFurtherTargets()) {
         TESQuest* quest = arContext.rParams.pQuest;
         AITargetContext targContext = { actor, quest };
-        pTarget->AdvanceToNextTarget();
-        pTargetObject = pTarget->GetObjectA(targContext);
-        process->SetTarget(&actor, pTarget->GetRef(targContext));
+        pActivateItem->AdvanceToNextTarget();
+        pActivateObject = pActivateItem->GetObjectA(targContext);
+        process->SetTarget(&actor, pActivateItem->GetRef(targContext));
         SetLocationFromTarget(arContext);
     } else {
-        bActivationPending = false;
+        bActivateAnim = false;
         process->ClearActionHeadTrackTarget(&actor, true);
         process->SetTarget(&actor, BSUntypedPointerHandle_21_5_hNull);
         if (bneedFurtherTargets)
@@ -900,24 +900,24 @@ public:
 
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() throw() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() throw() : m_pObject(0) {}
   void Set(T *value) throw() {
-    T *old = ptr;
+    T *old = m_pObject;
     if (value != old) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->DecRef();
     }
   }
   ~NiPointer() throw() {
-    if (ptr)
-      ptr->DecRef();
+    if (m_pObject)
+      m_pObject->DecRef();
   }
-  operator T *() const throw() { return ptr; }
-  T *operator->() const throw() { return ptr; }
+  operator T *() const throw() { return m_pObject; }
+  T *operator->() const throw() { return m_pObject; }
 };
 
 
@@ -973,13 +973,13 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         handle.value = 0;
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -1003,7 +1003,7 @@ public:
 struct TESFurnitureEvent;
 namespace AttachReference {
 struct Event {
-  TESObjectREFR *pRef;
+  TESObjectREFR *rActor;
 };
 }
 extern void AttachReference_UnregisterSink(BSTEventSink<AttachReference::Event> *apSink) throw();
@@ -1047,11 +1047,11 @@ BSEventNotifyControl BGSProcedureActivateExecState::ProcessEvent(const AttachRef
   if (pCompletionInfo) {
     NiPointer<TESObjectREFR> spactor;
     RefHandleManager::GetSmartPointer(pCompletionInfo->hActor, spactor);
-    if (spactor == arEvent.pRef) {
+    if (spactor == arEvent.rActor) {
       NiPointer<TESObjectREFR> spref;
       RefHandleManager::GetSmartPointer(pCompletionInfo->hTarget, spref);
       if (spref) {
-        Actor *pActor = static_cast<Actor *>(spactor.ptr);
+        Actor *pActor = static_cast<Actor *>(spactor.m_pObject);
         AIProcess *pProcess = pActor->currentProcess;
         NiAVObject *p3D = spref->GetCurrent3D();
         int iCount = spref->baseObject == pActivateObject ? 1 : spref->GetInventoryObjectCount(pActivateObject);
@@ -1214,7 +1214,7 @@ public:
     struct ActivationCompletionInfo
     {
         BSPointerHandle<TESObjectREFR> hActor;      // 00
-        BSPointerHandle<TESObjectREFR> hFurniture;  // 04
+        BSPointerHandle<TESObjectREFR> hTarget;  // 04
     };
 
 protected:
@@ -1243,7 +1243,7 @@ BSEventNotifyControl BGSProcedureActivateExecState::ProcessEvent(const TESFurnit
         BSScopedHandleRef<TESObjectREFR> spactor(LookupRefByHandle(pCompletionInfo->hActor));
         if (spactor == arEvt.hActor && arEvt.eType == TESFurnitureEvent::ENTER) {
             // The same for the furniture.
-            BSScopedHandleRef<TESObjectREFR> sptarget(LookupRefByHandle(pCompletionInfo->hFurniture));
+            BSScopedHandleRef<TESObjectREFR> sptarget(LookupRefByHandle(pCompletionInfo->hTarget));
             if (sptarget == arEvt.hTargetFurniture) {
                 --iNumToActivate;
                 ScopedMemoryContext context(0x70);
@@ -1451,7 +1451,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray unk08;
+    ParameterArray Parameters;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

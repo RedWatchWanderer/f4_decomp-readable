@@ -62,28 +62,28 @@ void* Scaleform_HeapPT_AllocLite_ctor(void* child);
 
 struct SysAllocStatic {
     void* vftable;
-    void* unk08;
-    void* unk10;
-    void* unk18;
+    void* MinSize;
+    void* NumSegments;
+    void* pAllocator;
     void* unk20;
     void* unk28;
     uint8_t unk30[0x130];
-    void* unk160;
+    void* TotalSpace;
 };
 
 SysAllocStatic* Scaleform_SysAllocStatic_ctor_HeapPT_SysAllocStatic_2(SysAllocStatic* self, void* minSize)
 {
-    self->unk08 = minSize;
+    self->MinSize = minSize;
     self->vftable = &Scaleform_SysAllocStatic_vftable;
     void* result = 0;
     uintptr_t child = (uintptr_t)self;
     child += 0x20;
-    self->unk10 = 0;
-    self->unk18 = 0;
-    self->unk160 = 0;
+    self->NumSegments = 0;
+    self->pAllocator = 0;
+    self->TotalSpace = 0;
     if (child)
         result = Scaleform_HeapPT_AllocLite_ctor((void*)child);
-    self->unk18 = result;
+    self->pAllocator = result;
     return self;
 }
 }   // namespace ns_Scaleform_SysAllocStatic_ctor_HeapPT_SysAllocStatic_2
@@ -324,9 +324,9 @@ struct Slot
 struct Container
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t count;
-    uint64_t unk18;
+    uint64_t MinSize;
+    uint64_t NumSegments;
+    uint64_t pAllocator;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
@@ -345,7 +345,7 @@ struct Container
 uint64_t Scaleform_SysAllocStatic_GetBase(Container* container)
 {
     uint64_t result = ~0ULL;
-    uint64_t count = container->count;
+    uint64_t count = container->NumSegments;
     if (count != 0)
     {
         Slot* slot = container->slots;
@@ -379,13 +379,13 @@ struct SysAllocStatic;
 struct SysAllocStatic
 {
     uint8_t pad0[0x160];
-    void* m160; // +0x160
+    void* TotalSpace; // +0x160
 };
 
 
 void* Scaleform_SysAllocStatic_GetFootprint(SysAllocStatic* apArg1)
 {
-    return apArg1->m160;
+    return apArg1->TotalSpace;
 }
 }   // namespace ns_Scaleform_SysAllocStatic_GetFootprint
 
@@ -426,7 +426,7 @@ struct Info;
 struct SysAllocStatic
 {
     uint8_t pad0[0x18];
-    AllocLite* m18; // +0x18
+    AllocLite* pAllocator; // +0x18
 };
 
 struct AllocLite
@@ -447,7 +447,7 @@ struct Info
 
 int Scaleform_SysAllocStatic_GetInfo(SysAllocStatic* apArg1, Info* i)
 {
-    void* value = apArg1->m18->m8;
+    void* value = apArg1->pAllocator->m8;
     i->HasRealloc = 1;
     i->MaxAlign = 0;
     i->Granularity = 0;
@@ -469,12 +469,12 @@ public:
     virtual ~ConcreteFormFactory();
     virtual void *Scaleform_HeapPT_AllocLite_GetMinSize();
 
-    void *form;
+    void *MinSize;
 };
 
 void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HeapPT_AllocLite_GetMinSize()
 {
-    return form;
+    return MinSize;
 }
 
 // @f4 0x14203adc0  Scaleform/kernel/sf_sysalloc.h:190
@@ -559,20 +559,20 @@ int BGSActionData::Scaleform_SysAllocPaged_GetUsedSpace() {
 namespace ns_Scaleform_SysAllocStatic_GetUsedSpace {
 struct AllocLite
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t MinShift;
+    uint64_t MinSize;
+    uint64_t MinMask;
+    uint64_t SizeTree;
+    uint64_t AddrTree;
+    uint64_t FreeBlocks;
 };
 
 struct SysAllocStatic
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    AllocLite* unk18;
+    uint64_t MinSize;
+    uint64_t NumSegments;
+    AllocLite* pAllocator;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
@@ -613,15 +613,15 @@ struct SysAllocStatic
     uint64_t unk148;
     uint64_t unk150;
     uint64_t unk158;
-    uint64_t unk160;
+    uint64_t TotalSpace;
 };
 
 uint64_t Scaleform_SysAllocStatic_GetUsedSpace(SysAllocStatic* obj)
 {
-    AllocLite* inner = obj->unk18;
-    uint64_t shift = inner->unk00;
-    uint64_t amount = inner->unk28;
-    return obj->unk160 - (amount << shift);
+    AllocLite* inner = obj->pAllocator;
+    uint64_t shift = inner->MinShift;
+    uint64_t amount = inner->FreeBlocks;
+    return obj->TotalSpace - (amount << shift);
 }
 }   // namespace ns_Scaleform_SysAllocStatic_GetUsedSpace
 

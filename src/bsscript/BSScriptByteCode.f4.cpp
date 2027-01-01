@@ -12,15 +12,15 @@ namespace ns_BSScript_ByteCode_Argument_ReadBitStream {
 typedef unsigned __int64 BitWord;
 class BSBitReader {
 public:
-  const BitWord *words;
-  size_t bitOffset;
+  const BitWord *pPtr;
+  size_t uiBitOffset;
   BitWord Read(unsigned width) {
-    const size_t end = bitOffset + width;
-    BitWord value = words[0] >> bitOffset;
+    const size_t end = uiBitOffset + width;
+    BitWord value = pPtr[0] >> uiBitOffset;
     if (end > 64)
-      value += words[1] << (64 - bitOffset);
-    bitOffset = end & 63;
-    words += end >> 6;
+      value += pPtr[1] << (64 - uiBitOffset);
+    uiBitOffset = end & 63;
+    pPtr += end >> 6;
     return value & ((BitWord(1) << width) - 1);
   }
   BitWord BSBitReader_Read(size_t width);

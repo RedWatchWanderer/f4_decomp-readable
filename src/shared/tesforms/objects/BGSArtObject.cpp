@@ -139,11 +139,11 @@ struct BGSArtObjectCloneTask {
     virtual void dispose(int) = 0;
 
     unsigned char reserved[0x28];
-    volatile long refCount;  // +0x30
+    volatile long iRefCount;  // +0x30
 };
 
-struct CloneTaskSlot {
-    BGSArtObjectCloneTask* task;
+struct NiPointer_BGSArtObjectCloneTask {
+    BGSArtObjectCloneTask* m_pObject;
 };
 
 extern "C" {
@@ -157,7 +157,7 @@ void* QueuedFile_QueueMe(void* object);
 
 // Creates a fresh clone task for source and installs it in the slot, releasing the
 // previous task when its last reference is dropped.  // src: RTTI (BGSArtObjectCloneTask)
-void* BGSArtObjectCloneTask_Create(CloneTaskSlot* slot, BGSArtObject* apArtObject)
+void* BGSArtObjectCloneTask_Create(NiPointer_BGSArtObjectCloneTask* slot, BGSArtObject* apArtObject)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -166,18 +166,18 @@ void* BGSArtObjectCloneTask_Create(CloneTaskSlot* slot, BGSArtObject* apArtObjec
     if (created)
         created = BGSArtObjectCloneTask_ctor(created, apArtObject);
 
-    BGSArtObjectCloneTask* previous = slot->task;
+    BGSArtObjectCloneTask* previous = slot->m_pObject;
     if (previous != created) {
         if (created)
-            _InterlockedIncrement(&reinterpret_cast<BGSArtObjectCloneTask*>(created)->refCount);
-        slot->task = static_cast<BGSArtObjectCloneTask*>(created);
+            _InterlockedIncrement(&reinterpret_cast<BGSArtObjectCloneTask*>(created)->iRefCount);
+        slot->m_pObject = static_cast<BGSArtObjectCloneTask*>(created);
         if (previous) {
-            long remaining = _InterlockedDecrement(&previous->refCount);
+            long remaining = _InterlockedDecrement(&previous->iRefCount);
             if (remaining == 0)
                 previous->dispose(1);
         }
     }
-    return QueuedFile_QueueMe(slot->task);
+    return QueuedFile_QueueMe(slot->m_pObject);
 }
 }   // namespace ns_BGSArtObjectCloneTask_Create
 
@@ -203,8 +203,8 @@ struct ArgsType {
     uint8_t flags;
 };
 
-struct ModelHandle {
-    EntryBase* entry;
+struct BSResource_RHandleType {
+    EntryBase* pEntry;
 };
 
 struct BGSArtObject {
@@ -217,8 +217,8 @@ struct BGSArtObjectCloneTask;
 extern "C" BSFixedString* BSFixedString_ctor(BSFixedString* s);
 extern "C" void BSFixedString_dtor(BSFixedString* s);
 extern ModelDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-extern "C" int TESModelDB_Request(void* model, ModelHandle* handle, BGSArtObjectCloneTask* file, const ArgsType* args);
-extern "C" void BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_Add(BGSArtObjectCloneTask* task, ModelHandle* handle, bool pending, BSFixedString* name);
+extern "C" int TESModelDB_Request(void* model, BSResource_RHandleType* handle, BGSArtObjectCloneTask* file, const ArgsType* args);
+extern "C" void BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_Add(BGSArtObjectCloneTask* task, BSResource_RHandleType* handle, bool pending, BSFixedString* name);
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryBase* entry);
 
 struct BGSArtObjectCloneTask {
@@ -229,9 +229,9 @@ struct BGSArtObjectCloneTask {
 
 void BGSArtObjectCloneTask::BGSArtObjectCloneTask_DoRequestHandles()
 {
-    ModelHandle modelHandle;
+    BSResource_RHandleType modelHandle;
     ArgsType args;
-    modelHandle.entry = 0;
+    modelHandle.pEntry = 0;
     BGSArtObject* art = pArtObject;
     void* model = art ? art->model : 0;
     args.unknown000 = 0;
@@ -242,7 +242,7 @@ void BGSArtObjectCloneTask::BGSArtObjectCloneTask_DoRequestHandles()
         BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_Add(this, &modelHandle, result == 6, BSFixedString_ctor(&name));
         BSFixedString_dtor(&name);
     }
-    EntryBase* entry = modelHandle.entry;
+    EntryBase* entry = modelHandle.pEntry;
     if (entry) {
         ModelDB* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry)) {
@@ -261,18 +261,18 @@ extern "C" void BackgroundProcessThread_AddTask(void* self, void* arg);
 
 struct BGSArtObjectCloneTask_DoOnCollectionFinished_Struct {
     uint8_t unk00[0x34];
-    uint32_t unk34;
+    uint32_t eState;
     uint8_t unk38[0x50];
     uint32_t unk88;
     uint8_t unk8c[0x4];
     void* unk90;
     uint8_t unk98[0x10];
-    uint32_t unka8;
+    uint32_t HandlesA_iSize;
 };
 
 extern "C" void BGSArtObjectCloneTask_DoOnCollectionFinished(BGSArtObjectCloneTask_DoOnCollectionFinished_Struct* self)
 {
-    if (self->unka8 == 0)
+    if (self->HandlesA_iSize == 0)
         return;
     void** slot;
     if ((self->unk88 & 0x80000000U) != 0)
@@ -281,7 +281,7 @@ extern "C" void BGSArtObjectCloneTask_DoOnCollectionFinished(BGSArtObjectCloneTa
         slot = reinterpret_cast<void**>(self->unk90);
     if (*slot == nullptr)
         return;
-    if (self->unk34 == 6)
+    if (self->eState == 6)
         return;
     void* global = BSTSingletonSDMBase_pinstanceS_ModelLoader;
     void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(global) + 0x1300);
@@ -532,13 +532,13 @@ bool BGSArtObject_lambda_1be21d53_helper_func_cdecl(ManagedObject* const& object
 
 // @f4 0x1402e5e20  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_52f0f12f {
-struct ResourceEntry {
+struct BSResource_Entry {
     uint32_t pad00[3];
-    volatile uint32_t uiFlags;
+    volatile uint32_t Ctrl;
 };
 
 struct HandleEntry {
-    ResourceEntry* pEntry;
+    BSResource_Entry* pEntry;
     uint64_t unk08;
     uint32_t uiNext;
     uint32_t pad14;
@@ -560,12 +560,12 @@ struct SmallArray {
 };
 
 struct RescheduleFunctor {
-    uint32_t uiPriority;
+    uint32_t aeNewPriority;
 };
 
 extern "C" {
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* apStreamer, ResourceEntry* apEntry, uint32_t auiPriority);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apStreamer, BSResource_Entry* apEntry, uint32_t auiPriority);
 }
 
 class BSQueuedResourceCollection {
@@ -585,13 +585,13 @@ uint32_t BSQueuedResourceCollection::ProcessBusyHandles(const RescheduleFunctor&
     uint32_t* pCur = &BusyList;
     uint32_t idx = *pCur;
     while (idx != 0xFFFFFFFFu) {
-        ResourceEntry* pEntry = HandlesA.Data()[idx].pEntry;
+        BSResource_Entry* pEntry = HandlesA.Data()[idx].pEntry;
         if (pEntry) {
-            uint32_t state = pEntry->uiFlags & 0x70000000u;
+            uint32_t state = pEntry->Ctrl & 0x70000000u;
             if (state == 0x10000000u || state == 0x20000000u) {
-                ResourceEntry* pResched = HandlesA.Data()[idx].pEntry;
+                BSResource_Entry* pResched = HandlesA.Data()[idx].pEntry;
                 if (pResched) {
-                    BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, pResched, aFunctor.uiPriority);
+                    BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, pResched, aFunctor.aeNewPriority);
                 }
                 pCur = &HandlesA.Data()[idx].uiNext;
                 idx = *pCur;
@@ -609,14 +609,14 @@ uint32_t BSQueuedResourceCollection::ProcessBusyHandles(const RescheduleFunctor&
 // @f4 0x1402e5f40  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_9fb19220 {
 // src: reasoned from the reference count and queued load state.
-struct ModelResource {
+struct BSResource_Entry {
     const void* vtable;
-    uint32_t referenceCount;
-    volatile uint32_t state;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 
     bool IsQueued() const
     {
-        return IsQueued(state);
+        return IsQueued(Ctrl);
     }
 
     static bool IsQueued(uint32_t state)
@@ -637,7 +637,7 @@ struct BSQueuedResourceCollectionBase {
 // src: PC_PDB_2019 0x1402e5f40
 struct BSQueuedResourceCollection : BSQueuedResourceCollectionBase {
     struct HandleEntry {
-        ModelResource* resource;
+        BSResource_Entry* resource;
         uint64_t key;
         uint32_t next;
         uint32_t generation;
@@ -715,28 +715,28 @@ private:
 struct LoadArguments : CArgs {
     LoadArguments() : CArgs(NULL, true, false, true, false, true) {}
 
-    BSFixedString name;
+    BSFixedString NameText;
 };
 
-struct ModelLoadQueue;
+struct BSResource_EntryDBBase;
 
-extern "C" ModelResource* BSResource_Streamer_PopMatchingEntry_NiNode(void* streamer, const ModelResource* resource, LoadArguments& args);
-extern "C" bool BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(ModelLoadQueue* database, ModelResource* resource, const LoadArguments& args,
+extern "C" BSResource_Entry* BSResource_Streamer_PopMatchingEntry_NiNode(void* streamer, const BSResource_Entry* resource, LoadArguments& args);
+extern "C" bool BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(BSResource_EntryDBBase* database, BSResource_Entry* resource, const LoadArguments& args,
                             bool background);
 
 // src: reasoned from the database and streamer calls.
-struct ModelLoadQueue {
-    __forceinline uint32_t LoadIfQueued(ModelResource* resource)
+struct BSResource_EntryDBBase {
+    __forceinline uint32_t LoadIfQueued(BSResource_Entry* resource)
     {
-        const uint32_t state = resource->state;
-        if (ModelResource::IsQueued(state)) {
+        const uint32_t state = resource->Ctrl;
+        if (BSResource_Entry::IsQueued(state)) {
             {
                 LoadArguments args;
                 if (BSResource_Streamer_PopMatchingEntry_NiNode(&streamer, resource, args)) {
                     BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(this, resource, args, false);
                 }
             }
-            return resource->state;
+            return resource->Ctrl;
         }
         return state;
     }
@@ -748,7 +748,7 @@ struct ModelLoadQueue {
 // src: reasoned from the database and streamer calls.
 struct ModelDatabase {
     std::aligned_storage<0x100, 8>::type registry;
-    ModelLoadQueue entryDatabase;
+    BSResource_EntryDBBase entryDatabase;
 };
 
 extern "C" ModelDatabase* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -759,7 +759,7 @@ uint32_t BSQueuedResourceCollection::ProcessBusyHandles()
     uint32_t index = BusyList;
     if (index != UINT32_MAX) {
         do {
-            ModelResource* resource = HandlesA.Entries()[index].resource;
+            BSResource_Entry* resource = HandlesA.Entries()[index].resource;
             if (resource && resource->IsQueued()) {
                 resource = HandlesA.Entries()[index].resource;
                 ModelDatabase* database = BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -878,22 +878,22 @@ ConcreteFormFactory<BGSArtObject, 129>::ConcreteFormFactory(const char* name)
 
 // @f4 0x1402e61e0  bsmain/BSQueuedResourceCollection.h:109
 namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_1 {
-struct Object
+struct BSQueuedResourceCollection_HandleEntry
 {
-    uint64_t unknown000;
+    uint64_t Handle;
     uint8_t unknown008[0x8];
-    uint32_t unknown010;
+    uint32_t NextBusy;
 };
 
 void BSFixedString_ctor_3(uint8_t* destination, uint8_t* source);
 
-Object* BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_1(Object* destination, Object* aRhs)
+BSQueuedResourceCollection_HandleEntry* BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_1(BSQueuedResourceCollection_HandleEntry* destination, BSQueuedResourceCollection_HandleEntry* aRhs)
 {
-    destination->unknown000 = aRhs->unknown000;
-    aRhs->unknown000 = 0;
+    destination->Handle = aRhs->Handle;
+    aRhs->Handle = 0;
     BSFixedString_ctor_3(destination->unknown008, aRhs->unknown008);
-    destination->unknown010 = aRhs->unknown010;
-    aRhs->unknown010 = 0xffffffff;
+    destination->NextBusy = aRhs->NextBusy;
+    aRhs->NextBusy = 0xffffffff;
     return destination;
 }
 }   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_1
@@ -935,7 +935,7 @@ struct Member60 {
 
 // The count of an array; its destructor is the shared one.  src: BSTArray.h note
 struct ArrayCount {
-    uint32_t size;
+    uint32_t iSize;
     ~ArrayCount() { BSTArrayBase_dtor(this); }
 };
 
@@ -1041,9 +1041,9 @@ void BSResource_EntryQueue_Push_NiNode(EntryQueue* queue, EntryBase* entry);
 
 // Handle entry: resource handle, name, next busy index.
 struct HandleEntry {
-    EntryBase* handle;
-    BSFixedString name;
-    uint32_t nextBusy;
+    EntryBase* Handle;
+    BSFixedString Name;
+    uint32_t NextBusy;
 
     void BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_1();
 };
@@ -1051,8 +1051,8 @@ struct HandleEntry {
 // Releases the name, then pushes the entry onto the previous release queue when requested.
 void HandleEntry::BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_1()
 {
-    BSFixedString_dtor(&name);
-    EntryBase* entry = handle;
+    BSFixedString_dtor(&Name);
+    EntryBase* entry = Handle;
     if (entry) {
         ModelDB* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry)) {
@@ -1130,8 +1130,8 @@ struct PostFlushNotify {
 };
 
 // src: PC_PDB_2019 HandlesA, a one-slot small array of handle entries
-struct HandleArray {
-    ~HandleArray() throw() {
+struct BSTArray {
+    ~BSTArray() throw() {
         BSTArray_Clear_BSModelDB_1(this, true);
         BSTArrayBase_dtor(&count);
     }
@@ -1145,8 +1145,8 @@ struct HandleArray {
 // src: PC_PDB_2019 BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>
 struct ModelQueuedCollection : QueuedFile, PostFlushNotify {
     __forceinline ~ModelQueuedCollection() throw() {}
-    HandleArray handles;
-    uint32_t busyList;
+    BSTArray HandlesA;
+    uint32_t BusyList;
 };
 
 static inline void HeapFree(void* block) {
@@ -1426,7 +1426,7 @@ struct LocalBSQueuedResourceCollection {
     char pad08[0x70];
     uint32_t uiBusyCount;
     char pad7C[0xC];
-    QueuedElementArray kElements;
+    QueuedElementArray HandlesA_ExtendedBuffer;
     char padA8[0x8];
     uint32_t BusyList;
 };
@@ -1436,7 +1436,7 @@ unsigned int BSQueuedResourceCollection_DoGetBusyHandleCount_BSModelDB_1(LocalBS
     uint32_t* pLink = &self->BusyList;
     uint32_t index;
     while ((index = *pLink) != 0xFFFFFFFFu) {
-        QueuedElement* pData = (self->kElements.uiCapacity & 0x80000000u) ? (QueuedElement*)self->kElements.kLocal : self->kElements.pHeap;
+        QueuedElement* pData = (self->HandlesA_ExtendedBuffer.uiCapacity & 0x80000000u) ? (QueuedElement*)self->HandlesA_ExtendedBuffer.kLocal : self->HandlesA_ExtendedBuffer.pHeap;
         QueuedEntry* pEntry = pData[index].pEntry;
         bool bBusy = false;
         if (pEntry) {
@@ -1444,10 +1444,10 @@ unsigned int BSQueuedResourceCollection_DoGetBusyHandleCount_BSModelDB_1(LocalBS
             bBusy = state == 0x10000000u || state == 0x20000000u;
         }
         if (bBusy) {
-            pData = (self->kElements.uiCapacity & 0x80000000u) ? (QueuedElement*)self->kElements.kLocal : self->kElements.pHeap;
+            pData = (self->HandlesA_ExtendedBuffer.uiCapacity & 0x80000000u) ? (QueuedElement*)self->HandlesA_ExtendedBuffer.kLocal : self->HandlesA_ExtendedBuffer.pHeap;
             pLink = &pData[index].uiNext;
         } else {
-            pData = (self->kElements.uiCapacity & 0x80000000u) ? (QueuedElement*)self->kElements.kLocal : self->kElements.pHeap;
+            pData = (self->HandlesA_ExtendedBuffer.uiCapacity & 0x80000000u) ? (QueuedElement*)self->HandlesA_ExtendedBuffer.kLocal : self->HandlesA_ExtendedBuffer.pHeap;
             *pLink = pData[index].uiNext;
             --self->uiBusyCount;
         }
@@ -1515,16 +1515,16 @@ template<class Database, unsigned Capacity>
 class BSQueuedResourceCollection {
 public:
     virtual void GenerateKey();
-    QueueKey key;
+    QueueKey iKey;
 };
 
 // src: PC_PDB_2019 0x1402e6c20
 template<>
 void BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::GenerateKey() {
     const unsigned int sequence = _InterlockedIncrement(&IOTask_iStaticCounter);
-    const unsigned char priority = key.parts.priority;
+    const unsigned char priority = iKey.parts.priority;
     const unsigned int serial = _InterlockedIncrement(&IOTask_iStaticOffset);
-    key.value = static_cast<unsigned short>(sequence) + ((uint64_t(2) << 48) + ((int64_t(serial) << 16) + (uint64_t(priority) << 56)));
+    iKey.value = static_cast<unsigned short>(sequence) + ((uint64_t(2) << 48) + ((int64_t(serial) << 16) + (uint64_t(priority) << 56)));
 }
 }   // namespace ns_BSQueuedResourceCollection_GenerateKey_BSModelDB_1
 
@@ -1540,13 +1540,13 @@ ENUM_FORM_ID GetBGSArtObjectFactoryFormID(const IFormFactory*)
 
 // @f4 0x1402e6c80  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSArtObject_129_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSArtObject_129 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSArtObject_129_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSArtObject_129_GetFormName(ConcreteFormFactory_BGSArtObject_129* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSArtObject_129_GetFormName
 
@@ -1564,13 +1564,13 @@ OBJECT_CATEGORY_TYPE GetBGSArtObjectFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x1402e6ca0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSArtObject_129_84_4_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSArtObject_129_84_4 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSArtObject_129_84_4_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSArtObject_129_84_4_GetObjectName(ConcreteObjectFormFactory_BGSArtObject_129_84_4* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSArtObject_129_84_4_GetObjectName
 

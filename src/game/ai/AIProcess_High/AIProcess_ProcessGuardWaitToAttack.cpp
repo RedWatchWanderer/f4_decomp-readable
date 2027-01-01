@@ -152,7 +152,7 @@ struct HighProcessData {
 class GuardPackageData {
 public:
   char data[12];
-  int maxWarnings;
+  int iWarningMaxCount;
 };
 struct IAIWorldLocation {
   struct Methods {
@@ -179,7 +179,7 @@ public:
   struct Methods {
     void (*destroy)(PathingRequest *, int);
   } *methods;
-  long refCount;
+  long uiRefCount;
   char parameters[116];
   struct Options {
     char data[3];
@@ -189,14 +189,14 @@ public:
 // The constructor returns the initialized request in the result register.
 extern PathingRequest *PathingRequest_ctor(void *);
 struct RequestPtr {
-  PathingRequest *ptr;
-  RequestPtr(PathingRequest *p) : ptr(p) {
-    if (ptr)
-      _InterlockedIncrement(&ptr->refCount);
+  PathingRequest *pPtr;
+  RequestPtr(PathingRequest *p) : pPtr(p) {
+    if (pPtr)
+      _InterlockedIncrement(&pPtr->uiRefCount);
   }
   __forceinline ~RequestPtr() {
-    PathingRequest *request = ptr;
-    if (request && !_InterlockedDecrement(&request->refCount))
+    PathingRequest *request = pPtr;
+    if (request && !_InterlockedDecrement(&request->uiRefCount))
       request->methods->destroy(request, 1);
   }
 };
@@ -259,7 +259,7 @@ void ProcessGuardWaitToAttack(AIProcess *process, Actor *apActor, GuardActorPack
         if ((!greeting && !waiting) || inImmediate) {
           TESPackage *package = AIProcess_GetPackageThatIsRunning_2(process);
           const GuardPackageData *settings = package ? TESPackage_GetGuardPackageData(package) : 0;
-          int limit = settings ? settings->maxWarnings : 3;
+          int limit = settings ? settings->iWarningMaxCount : 3;
           bool shouldWarn = apData->fGuardTimer >= fWarningTimer.Float() && !inImmediate &&
                             Actor_RequestDetectionLevel(apActor, warned, DETECTION_PRIORITY_NORMAL) > 0;
           bool shouldAttack = apData->iWarningCount > limit || inImmediate;
@@ -307,15 +307,15 @@ void ProcessGuardWaitToAttack(AIProcess *process, Actor *apActor, GuardActorPack
             void *block = operator_new(0x140);
             RequestPtr request(block ? PathingRequest_ctor(block) : 0);
             {
-              RequestPtr base(request.ptr);
+              RequestPtr base(request.pPtr);
               TESObjectCELL *cell = warned->pParentCell;
               Actor_BuildRequest_TESObjectCELL(apActor, &base, warned->data.Location, cell, TESObjectREFR_GetWorldSpace(warned),
                             fGuardWarnApproachDistance.Float(), 0, false);
             }
-            PathingRequest::Options &options = request.ptr->options;
+            PathingRequest::Options &options = request.pPtr->options;
             options.approach = false;
             options.follow = true;
-            RequestPtr base(request.ptr);
+            RequestPtr base(request.pPtr);
             Actor_SetPathfindingGoal_BSTSmartPointer(apActor, &base);
           }
         }

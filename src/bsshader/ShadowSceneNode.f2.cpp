@@ -283,11 +283,11 @@ bool BoundLightRadiusTest(const Float4* aBoundCenter, float aBoundRadius, const 
 
 // @f4 0x1428160a0  bsshader/ShadowSceneNode.cpp:2272
 namespace ns_ShadowSceneNode_UpdateQueuedObjectLightingT_1 {
-struct __declspec(align(16)) SceneVector {
+struct __declspec(align(16)) NiPoint3A {
   float x, y, z;
-  SceneVector(float a, float b, float c) : x(a), y(b), z(c) {}
-  SceneVector(const Point3 &point) : x(point.x), y(point.y), z(point.z) {}
-  SceneVector(__m128 value) { _mm_store_ps(&x, value); }
+  NiPoint3A(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3A(const Point3 &point) : x(point.x), y(point.y), z(point.z) {}
+  NiPoint3A(__m128 value) { _mm_store_ps(&x, value); }
   operator __m128() const { return _mm_load_ps(&x); }
 };
 struct SceneType;
@@ -341,7 +341,7 @@ typedef SceneList<BSLight *> LightList;
 // src: Public fade-node layout identifies the world bound and light list.
 struct BSFadeNode {
   char nodeState[0xb0];
-  Point3 center;
+  Point3 m_kWorldBound_m_kCenter;
   float m_kWorldBound_m_fRadius;
   char renderState[0x108 - 0xc0];
   unsigned __int64 m_uFlags;
@@ -350,17 +350,17 @@ struct BSFadeNode {
 };
 struct ShadowSceneNode {
   char nodeState[0x158];
-  LightList lights;
+  LightList lLightList;
   char viewState[0x300 - 0x158 - sizeof(LightList)];
-  Point3 origin;
+  Point3 kLightingOffset;
 };
 struct BSMultiBoundRoom {
   char nodeState[0x198];
-  LightList lights;
+  LightList kLights;
 };
 struct BSPortalSharedNode {
   char nodeState[0x140];
-  LightList lights;
+  LightList kLights;
 };
 extern void BSShaderPropertyLightData_FenceAllLights(BSShaderPropertyLightData *);
 extern void BSShaderPropertyLightData_RemoveFencedLights(BSShaderPropertyLightData *, BSFadeNode *);
@@ -381,11 +381,11 @@ static inline float lightDistance(__m128 delta) {
 }
 
 static inline bool inLightRange(const NiLight *light,
-                                const SceneVector &center,
-                                const SceneVector &origin, float radius) {
+                                const NiPoint3A &center,
+                                const NiPoint3A &origin, float radius) {
   bool inRange = light->type() == &NiDirectionalLight_ms_RTTI;
   if (!inRange) {
-    SceneVector delta(_mm_sub_ps(_mm_sub_ps(light->position, center), origin));
+    NiPoint3A delta(_mm_sub_ps(_mm_sub_ps(light->position, center), origin));
     inRange = lightDistance(delta) - radius < light->m_kSpec_r;
   }
   return inRange;
@@ -395,11 +395,11 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_1(BSFadeNode *apFadeNode, Shado
                    BSPortalSharedNode *apPortal) {
   if (apFadeNode) {
     BSShaderPropertyLightData_FenceAllLights(&apFadeNode->kLightData);
-    SceneVector boundCenter(apFadeNode->center);
+    NiPoint3A boundCenter(apFadeNode->m_kWorldBound_m_kCenter);
     float m_kWorldBound_m_fRadius = apFadeNode->m_kWorldBound_m_fRadius;
-    SceneVector lightingOffset(apSceneNode->origin.x, apSceneNode->origin.y, apSceneNode->origin.z);
+    NiPoint3A lightingOffset(apSceneNode->kLightingOffset.x, apSceneNode->kLightingOffset.y, apSceneNode->kLightingOffset.z);
     if (apRoom) {
-      for (BSLight *entry : apRoom->lights) {
+      for (BSLight *entry : apRoom->kLights) {
         if (entry && !entry->disabled()) {
           NiLight *light = entry->spLight;
           if (inLightRange(light, boundCenter, lightingOffset, m_kWorldBound_m_fRadius))
@@ -407,7 +407,7 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_1(BSFadeNode *apFadeNode, Shado
         }
       }
     } else if (apPortal) {
-      for (BSLight *entry : apPortal->lights) {
+      for (BSLight *entry : apPortal->kLights) {
         if (entry && !entry->disabled()) {
           NiLight *light = entry->spLight;
           if (inLightRange(light, boundCenter, lightingOffset, m_kWorldBound_m_fRadius))
@@ -415,7 +415,7 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_1(BSFadeNode *apFadeNode, Shado
         }
       }
     } else {
-      for (BSLight *entry : apSceneNode->lights) {
+      for (BSLight *entry : apSceneNode->lLightList) {
         if (entry) {
           entry->retain();
           if (!entry->disabled()) {
@@ -439,11 +439,11 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_1(BSFadeNode *apFadeNode, Shado
 
 // @f4 0x142816460  bsshader/ShadowSceneNode.cpp:2272
 namespace ns_ShadowSceneNode_UpdateQueuedObjectLightingT_0 {
-struct __declspec(align(16)) SceneVector {
+struct __declspec(align(16)) NiPoint3A {
   float x, y, z;
-  SceneVector(float a, float b, float c) : x(a), y(b), z(c) {}
-  SceneVector(const Point3 &point) : x(point.x), y(point.y), z(point.z) {}
-  SceneVector(__m128 value) { _mm_store_ps(&x, value); }
+  NiPoint3A(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3A(const Point3 &point) : x(point.x), y(point.y), z(point.z) {}
+  NiPoint3A(__m128 value) { _mm_store_ps(&x, value); }
   operator __m128() const { return _mm_load_ps(&x); }
 };
 struct SceneType;
@@ -497,7 +497,7 @@ typedef SceneList<BSLight *> LightList;
 // src: Public fade-node layout identifies the world bound and light list.
 struct BSFadeNode {
   char nodeState[0xb0];
-  Point3 center;
+  Point3 m_kWorldBound_m_kCenter;
   float m_kWorldBound_m_fRadius;
   char renderState[0x108 - 0xc0];
   unsigned __int64 m_uFlags;
@@ -506,17 +506,17 @@ struct BSFadeNode {
 };
 struct ShadowSceneNode {
   char nodeState[0x158];
-  LightList lights;
+  LightList lLightList;
   char viewState[0x300 - 0x158 - sizeof(LightList)];
-  Point3 origin;
+  Point3 kLightingOffset;
 };
 struct BSMultiBoundRoom {
   char nodeState[0x198];
-  LightList lights;
+  LightList kLights;
 };
 struct BSPortalSharedNode {
   char nodeState[0x140];
-  LightList lights;
+  LightList kLights;
 };
 extern void BSShaderPropertyLightData_FenceAllLights(BSShaderPropertyLightData *);
 extern void BSShaderPropertyLightData_RemoveFencedLights(BSShaderPropertyLightData *, BSFadeNode *);
@@ -537,11 +537,11 @@ static inline float lightDistance(__m128 delta) {
 }
 
 static inline bool inLightRange(const NiLight *light,
-                                const SceneVector &center,
-                                const SceneVector &origin, float radius) {
+                                const NiPoint3A &center,
+                                const NiPoint3A &origin, float radius) {
   bool inRange = light->type() == &NiDirectionalLight_ms_RTTI;
   if (!inRange) {
-    SceneVector delta(_mm_sub_ps(_mm_sub_ps(light->position, center), origin));
+    NiPoint3A delta(_mm_sub_ps(_mm_sub_ps(light->position, center), origin));
     inRange = lightDistance(delta) - radius < light->m_kSpec_r;
   }
   return inRange;
@@ -551,11 +551,11 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_0(BSFadeNode *apFadeNode, Shado
                    BSPortalSharedNode *apPortal) {
   if (apFadeNode) {
     BSShaderPropertyLightData_FenceAllLights(&apFadeNode->kLightData);
-    SceneVector boundCenter(apFadeNode->center);
+    NiPoint3A boundCenter(apFadeNode->m_kWorldBound_m_kCenter);
     float m_kWorldBound_m_fRadius = apFadeNode->m_kWorldBound_m_fRadius;
-    SceneVector lightingOffset(apSceneNode->origin.x, apSceneNode->origin.y, apSceneNode->origin.z);
+    NiPoint3A lightingOffset(apSceneNode->kLightingOffset.x, apSceneNode->kLightingOffset.y, apSceneNode->kLightingOffset.z);
     if (apRoom) {
-      for (BSLight *entry : apRoom->lights) {
+      for (BSLight *entry : apRoom->kLights) {
         if (entry && !entry->disabled()) {
           NiLight *light = entry->spLight;
           if (inLightRange(light, boundCenter, lightingOffset, m_kWorldBound_m_fRadius))
@@ -563,7 +563,7 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_0(BSFadeNode *apFadeNode, Shado
         }
       }
     } else if (apPortal) {
-      for (BSLight *entry : apPortal->lights) {
+      for (BSLight *entry : apPortal->kLights) {
         if (entry && !entry->disabled()) {
           NiLight *light = entry->spLight;
           if (inLightRange(light, boundCenter, lightingOffset, m_kWorldBound_m_fRadius))
@@ -571,7 +571,7 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_0(BSFadeNode *apFadeNode, Shado
         }
       }
     } else {
-      for (BSLight *entry : apSceneNode->lights) {
+      for (BSLight *entry : apSceneNode->lLightList) {
         if (entry) {
           entry->retain();
           if (!entry->disabled()) {

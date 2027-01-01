@@ -248,9 +248,9 @@ void hkStringPtr_dtor(void* obj);
 struct ScriptEntry {
     uint32_t field00;
     uint32_t unk04;
-    void* data;
-    uint32_t field10;
-    int32_t count;
+    void* m_content_m_data;
+    uint32_t m_content_m_size;
+    int32_t m_content_m_capacityAndFlags;
     uint32_t unk18;
     uint32_t unk1c;
 };
@@ -259,15 +259,15 @@ void hkbScriptAssetLoader_ScriptEntry_dtor(ScriptEntry* buffer)
 {
     hkStringPtr_dtor(&buffer->unk18);
 
-    int32_t count = buffer->count;
-    buffer->field10 = 0;
+    int32_t count = buffer->m_content_m_capacityAndFlags;
+    buffer->m_content_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
-        reinterpret_cast<hkMemoryAllocator&>(hkContainerHeapAllocator_s_alloc).bufFree(buffer->data, bytes);
+        reinterpret_cast<hkMemoryAllocator&>(hkContainerHeapAllocator_s_alloc).bufFree(buffer->m_content_m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_content_m_data = 0;
+    buffer->m_content_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkbScriptAssetLoader_ScriptEntry_dtor
 

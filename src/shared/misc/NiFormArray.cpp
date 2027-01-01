@@ -143,17 +143,17 @@ public:
     int32_t GetIndexForForm(TESForm* form);
 
     void* vtable;  // src: reasoned
-    TESForm** forms;  // src: reasoned
-    uint32_t capacity;  // src: reasoned
-    uint32_t count;  // src: reasoned
+    TESForm** m_pBase;  // src: reasoned
+    uint32_t m_uiMaxSize;  // src: reasoned
+    uint32_t m_uiSize;  // src: reasoned
 };
 
 // The form's index, or -1.  src: modding community (Buffout 4 PDB, name); body src: reasoned
 int32_t NiFormArray::GetIndexForForm(TESForm* apForm)
 {
-    if (apForm && count) {
-        for (uint32_t i = 0; i < count; ++i) {
-            if (forms[i] == apForm) {
+    if (apForm && m_uiSize) {
+        for (uint32_t i = 0; i < m_uiSize; ++i) {
+            if (m_pBase[i] == apForm) {
                 return i;
             }
         }
@@ -166,15 +166,15 @@ int32_t NiFormArray::GetIndexForForm(TESForm* apForm)
 struct Array
 {
     uint8_t unknown000[8];
-    uint64_t* items;
-    uint32_t unknown010;
-    uint32_t count;
+    uint64_t* m_pBase;
+    uint32_t m_uiMaxSize;
+    uint32_t m_uiSize;
 };
 
 uint64_t NiFormArray_GetFormAt(Array* array, uint32_t aiIndex)
 {
-    if (aiIndex < array->count)
-        return array->items[aiIndex];
+    if (aiIndex < array->m_uiSize)
+        return array->m_pBase[aiIndex];
     return 0;
 }
 
@@ -195,43 +195,43 @@ namespace ns_NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact {
 void* NiMalloc_uint64(size_t a_size);
 void NiFree_NiMemoryDefines(void* a_memory);
 
-struct LargePtrArray
+struct NiTLargeArray_TESForm_ptr_NiTMallocInterface_TESForm
 {
 	virtual void Unk00();
 
 	void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact();
 
-	void** base;        // 08
-	uint32_t maxSize;   // 10
-	uint32_t size;      // 14
-	uint32_t usedSize;  // 18
-	uint32_t growBy;    // 1C
+	void** m_pBase;        // 08
+	uint32_t m_uiMaxSize;   // 10
+	uint32_t m_uiSize;      // 14
+	uint32_t m_uiESize;  // 18
+	uint32_t m_uiGrowBy;    // 1C
 };
 
-void LargePtrArray::NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact()
+void NiTLargeArray_TESForm_ptr_NiTMallocInterface_TESForm::NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact()
 {
-	if (usedSize == size)
+	if (m_uiESize == m_uiSize)
 		return;
 
-	if (usedSize) {
-		for (uint32_t i = 0, j = 0; i < size; i++) {
-			if (base[i] != 0) {
-				if (base[j] != base[i])
-					base[j] = base[i];
+	if (m_uiESize) {
+		for (uint32_t i = 0, j = 0; i < m_uiSize; i++) {
+			if (m_pBase[i] != 0) {
+				if (m_pBase[j] != m_pBase[i])
+					m_pBase[j] = m_pBase[i];
 				j++;
 			}
 		}
 	}
 
-	void** pSaveBase = base;
-	size = usedSize;
-	maxSize = size;
-	if (maxSize > 0) {
-		base = static_cast<void**>(NiMalloc_uint64(sizeof(void*) * maxSize));
-		for (uint32_t i = 0; i < size; i++)
-			base[i] = pSaveBase[i];
+	void** pSaveBase = m_pBase;
+	m_uiSize = m_uiESize;
+	m_uiMaxSize = m_uiSize;
+	if (m_uiMaxSize > 0) {
+		m_pBase = static_cast<void**>(NiMalloc_uint64(sizeof(void*) * m_uiMaxSize));
+		for (uint32_t i = 0; i < m_uiSize; i++)
+			m_pBase[i] = pSaveBase[i];
 	} else {
-		base = 0;
+		m_pBase = 0;
 	}
 
 	NiFree_NiMemoryDefines(pSaveBase);
@@ -253,36 +253,36 @@ public:
 
     void SetAt(unsigned int a_index, void* const& a_element)
     {
-        if (a_index >= size) {
-            size = a_index + 1;
+        if (a_index >= m_uiSize) {
+            m_uiSize = a_index + 1;
             if (a_element) {
-                ++used;
+                ++m_uiESize;
             }
         } else {
             if (a_element) {
-                if (!base[a_index]) {
-                    ++used;
+                if (!m_pBase[a_index]) {
+                    ++m_uiESize;
                 }
             } else {
-                if (base[a_index]) {
-                    --used;
+                if (m_pBase[a_index]) {
+                    --m_uiESize;
                 }
             }
         }
-        base[a_index] = a_element;
+        m_pBase[a_index] = a_element;
     }
 
-    void** base;
-    unsigned int maxSize;
-    unsigned int size;
-    unsigned int used;
-    unsigned int growBy;
+    void** m_pBase;
+    unsigned int m_uiMaxSize;
+    unsigned int m_uiSize;
+    unsigned int m_uiESize;
+    unsigned int m_uiGrowBy;
 };
 
 unsigned int PointerNiTArray::NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetAtGrow(unsigned int uiIndex, void* const& element)
 {
-    if (uiIndex >= maxSize) {
-        NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(uiIndex + growBy);
+    if (uiIndex >= m_uiMaxSize) {
+        NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(uiIndex + m_uiGrowBy);
     }
     SetAt(uiIndex, element);
     return uiIndex;

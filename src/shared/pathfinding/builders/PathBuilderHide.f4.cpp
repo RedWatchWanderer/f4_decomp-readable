@@ -38,24 +38,24 @@ class BSNavmesh {
 public:
   virtual ~BSNavmesh();
   volatile long refCount;
-  NiPoint3 *vertices;
+  NiPoint3 *Vertices_pBuffer;
   char pad[0x10];
   struct Triangle {
-    uint16_t vertex[3];
+    uint16_t Vertices[3];
     char rest[18];
-  } *triangles;
+  } *Triangles_pBuffer;
 };
 
 struct BSFastNavmeshTriLocation {
-  BSNavmesh *navmesh;
-  uint16_t triangle;
+  BSNavmesh *pNavMesh;
+  uint16_t usTriangle;
   char alignment[6];
   NiPoint3 Location;
   BSFastNavmeshTriLocation() {}
   BSFastNavmeshTriLocation(BSNavmesh *m, uint16_t t)
-      : navmesh(m), triangle(t) {}
+      : pNavMesh(m), usTriangle(t) {}
   const BSNavmesh::Triangle &GetTriangle() const {
-    return navmesh->triangles[triangle];
+    return pNavMesh->Triangles_pBuffer[usTriangle];
   }
 };
 
@@ -64,10 +64,10 @@ struct LinkEntry {
 };
 
 template <class T> struct SmartPtr {
-  T *ptr;
-  SmartPtr() : ptr(0) {}
+  T *pPtr;
+  SmartPtr() : pPtr(0) {}
   ~SmartPtr() {
-    T *p = ptr;
+    T *p = pPtr;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
       delete p;
   }
@@ -76,9 +76,9 @@ template <class T> struct SmartPtr {
 class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-  ScrapHeap* allocator;
-  void *data;
-  uint32_t capacity;
+  ScrapHeap* pScrapHeap;
+  void *pBuffer;
+  uint32_t uiAllocSize;
 };
 
 extern void BSTArrayBase_ctor(BSTArrayBase *);
@@ -92,9 +92,9 @@ template <class T> struct BSScrapArray {
   BSScrapArrayAllocator allocator;
   BSTArrayBase base;
   BSScrapArray(unsigned reserve = 0) {
-    allocator.allocator = 0;
-    allocator.data = 0;
-    allocator.capacity = 0;
+    allocator.pScrapHeap = 0;
+    allocator.pBuffer = 0;
+    allocator.uiAllocSize = 0;
     BSTArrayBase_ctor(&base);
     if (reserve) {
       base.size = 0;
@@ -104,13 +104,13 @@ template <class T> struct BSScrapArray {
     }
   }
   ~BSScrapArray() {
-    if (allocator.data) {
+    if (allocator.pBuffer) {
       BSScrapArrayAllocator_Deallocate(&allocator);
       base.size = 0;
     }
     BSTArrayBase_dtor(&base);
   }
-  T &Last() { return static_cast<T *>(allocator.data)[base.size - 1]; }
+  T &Last() { return static_cast<T *>(allocator.pBuffer)[base.size - 1]; }
 };
 
 struct BSPathingLocation {
@@ -118,8 +118,8 @@ struct BSPathingLocation {
 };
 struct FindTriangleForLocationFilter {
   void *vtable;
-  float distance, height;
-  unsigned char flags;
+  float fMaxDistAbove, fMaxDistBelow;
+  unsigned char ucTraversalFlags;
 };
 class PathingRequestHide {
 public:
@@ -141,12 +141,12 @@ struct BSPathingLockData {
 };
 
 struct BSPathSmootherRayCastParams {
-  float weight;
-  BSPathingLockData *filter;
-  unsigned char mode, policy;
-  BSPathSmootherRayCastParams() : filter(0) {}
+  float fPreferredCostMultiplier;
+  BSPathingLockData *spActorLockData;
+  unsigned char ucTraversalFlags, IgnoreLocks;
+  BSPathSmootherRayCastParams() : spActorLockData(0) {}
   ~BSPathSmootherRayCastParams() {
-    BSPathingLockData *p = filter;
+    BSPathingLockData *p = spActorLockData;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
       delete p;
   }
@@ -239,7 +239,7 @@ bool BuildHidePath(const BSTSmartPointer<PathingRequestHide> &aspRequest,
     uint16_t stri = 0xffff;
     SmartPtr<BSNavmesh> spNavMesh;
     if (BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(&aspRequest->start, spNavMesh, stri)) {
-      BSFastNavmeshTriLocation startNode(spNavMesh.ptr, stri);
+      BSFastNavmeshTriLocation startNode(spNavMesh.pPtr, stri);
       NiPoint3 startLocation = aspRequest->start.point;
       ExpiredNavmeshesAutoReadLock lockNavmeshes;
       BSScrapArray<const BSNavmeshInfo *> loadedMeshes;
@@ -251,15 +251,15 @@ bool BuildHidePath(const BSTSmartPointer<PathingRequestHide> &aspRequest,
       BSScrapArray<LinkEntry> links(32);
       if (NavMeshSearchHide_BuildNodePath(&hideSearch, startNode, nodes, links)) {
         const BSFastNavmeshTriLocation &last = nodes.Last();
-        BSFastNavmeshTriLocation endNode(last.navmesh, last.triangle);
-        BSNavmesh *mesh = endNode.navmesh;
+        BSFastNavmeshTriLocation endNode(last.pNavMesh, last.usTriangle);
+        BSNavmesh *mesh = endNode.pNavMesh;
         const BSNavmesh::Triangle &tri = endNode.GetTriangle();
-        NiPoint3 endLocation = mesh->vertices[tri.vertex[0]];
-        endLocation += mesh->vertices[tri.vertex[1]];
-        endLocation += mesh->vertices[tri.vertex[2]];
+        NiPoint3 endLocation = mesh->Vertices_pBuffer[tri.Vertices[0]];
+        endLocation += mesh->Vertices_pBuffer[tri.Vertices[1]];
+        endLocation += mesh->Vertices_pBuffer[tri.Vertices[2]];
         endLocation *= 0.333333f;
         BSPathingSolution *solution = aspSolution.ptr;
-        const BSNavmeshInfo *startInfo = BSNavmesh_QNavmeshInfo(startNode.navmesh);
+        const BSNavmeshInfo *startInfo = BSNavmesh_QNavmeshInfo(startNode.pNavMesh);
         solution->virtualNodes.BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(startLocation, startInfo);
         solution = aspSolution.ptr;
         const BSNavmeshInfo *endInfo = BSNavmesh_QNavmeshInfo(mesh);
@@ -293,23 +293,23 @@ void MemoryManager_Deallocate(HeapManager* heap, void* memory, bool flag);
 void BSPathingSolution_dtor(void* block);
 
 struct SharedBlock {
-    int32_t refCount;
+    int32_t uiRefCount;
 };
 
 struct SharedBlockRef {
-    SharedBlock* block;
+    SharedBlock* pPtr;
 
     SharedBlockRef(const SharedBlockRef& other)
     {
-        block = other.block;
-        if (block != 0)
-            _InterlockedIncrement(reinterpret_cast<long*>(&block->refCount));
+        pPtr = other.pPtr;
+        if (pPtr != 0)
+            _InterlockedIncrement(reinterpret_cast<long*>(&pPtr->uiRefCount));
     }
 
     ~SharedBlockRef()
     {
-        SharedBlock* held = block;
-        if (held != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&held->refCount)) == 0) {
+        SharedBlock* held = pPtr;
+        if (held != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             BSPathingSolution_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -320,7 +320,7 @@ struct SharedBlockRef {
 struct CountedObject {
     virtual ~CountedObject();
     virtual uint32_t GetType();
-    int32_t refCount;
+    int32_t uiRefCount;
 };
 
 struct CountedRef {
@@ -339,9 +339,9 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestHide(Handler* handle
         CountedObject* object = request.object;
         CountedRef copy = { object };
         if (object != 0)
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         handled = PathBuilderHide_BuildHidePath(&copy, &source);
-        if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0)
+        if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
             delete object;
     } else {
         handled = false;

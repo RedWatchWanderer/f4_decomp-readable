@@ -232,20 +232,20 @@ bool ForwardObjectToGlobalManager(void* form);
 
 struct TESForm {
     uint8_t pad00[0x14];
-    uint32_t formID;  // +0x14
+    uint32_t iFormID;  // +0x14
     uint16_t pad18;
-    uint8_t formType; // +0x1A
+    uint8_t cFormType; // +0x1A
 };
 
 struct ChangeFlags {
-    volatile uint32_t bits;
+    volatile uint32_t iFlags;
     bool HasBit(uint32_t shift) const {
-        return (bits >> shift) & 1;
+        return (iFlags >> shift) & 1;
     }
 };
 
 bool BGSChangeFlags_ReduceToForcedChanges(ChangeFlags* flagsPtr, TESForm* form) {
-    int32_t ft = form->formType;
+    int32_t ft = form->cFormType;
     uint32_t newFlags = 0;
     bool bcreated = false;
     switch (ft) {
@@ -259,7 +259,7 @@ bool BGSChangeFlags_ReduceToForcedChanges(ChangeFlags* flagsPtr, TESForm* form) 
     case 0x47:
     case 0x48:
     case 0x49:
-        if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(form->formID)) {
+        if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(form->iFormID)) {
             bcreated = true;
         }
         if (ForwardObjectToGlobalManager(form)) {
@@ -284,7 +284,7 @@ bool BGSChangeFlags_ReduceToForcedChanges(ChangeFlags* flagsPtr, TESForm* form) 
     default:
         break;
     }
-    flagsPtr->bits = newFlags;
+    flagsPtr->iFlags = newFlags;
     return (newFlags != 0 || bcreated);
 }
 
@@ -377,7 +377,7 @@ namespace ns_BGSChangeFlags_lambda_4af20bfe_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -389,11 +389,11 @@ bool BGSChangeFlags_lambda_4af20bfe_operator_call(void* context, Entry** aHandle
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

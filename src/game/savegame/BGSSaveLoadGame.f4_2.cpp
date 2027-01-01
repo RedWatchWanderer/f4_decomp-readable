@@ -187,9 +187,9 @@ class BSScrapArrayAllocator {
 public:
     void Deallocate();
 
-    ScrapHeap* pHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
-    uint32_t uiBufferSize;
+    uint32_t uiAllocSize;
 };
 
 void BSTArrayBase_ctor(BSTArrayBase* apArray);
@@ -201,9 +201,9 @@ class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
 public:
     BSScrapArray(uint32_t auiCount)
     {
-        pHeap = 0;
+        pScrapHeap = 0;
         pBuffer = 0;
-        uiBufferSize = 0;
+        uiAllocSize = 0;
         BSTArrayBase_ctor(this);
         BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
         BSTArrayBase_InitialReserve(this, functor, auiCount, sizeof(T));
@@ -224,7 +224,7 @@ class BGSSaveFormBuffer;
 
 class BGSChangeFlags {
 public:
-    uint32_t uiFlags;
+    uint32_t iFlags;
 };
 
 class BGSUnloadedFormBuffer {
@@ -236,10 +236,10 @@ public:
 
 class BGSFormChanges {
 public:
-    BGSFormChanges() { ChangeFlags.uiFlags = 0; UnloadedBuffer.pBuffer = 0; }
+    BGSFormChanges() { iChangeFlags.iFlags = 0; UnloadedFormBuffer.pBuffer = 0; }
 
-    BGSChangeFlags ChangeFlags;
-    BGSUnloadedFormBuffer UnloadedBuffer;
+    BGSChangeFlags iChangeFlags;
+    BGSUnloadedFormBuffer UnloadedFormBuffer;
 };
 
 class TESForm {
@@ -282,8 +282,8 @@ public:
 #pragma pack(push, 1)
 class BGSSaveLoadFormHeader {
 public:
-    uint8_t cRefID[3];
-    BGSChangeFlags ChangeFlags;
+    uint8_t FormIDIndex[3];
+    BGSChangeFlags iChangeFlags;
     uint8_t FormInfo;
     uint8_t cVersion;
 };
@@ -359,27 +359,27 @@ public:
     bool RemoveChanges(uint32_t auiFormID);
     bool RemoveChangeFlags(uint32_t auiFormID, BGSChangeFlags aFlags);
 
-    uint32_t GetCount() const { return uiCapacity - uiFree; }
+    uint32_t GetCount() const { return uiSize - uiFree; }
 
     void* pVtable;
     uint32_t uiPad08;
-    uint32_t uiCapacity;
+    uint32_t uiSize;
     uint32_t uiFree;
 };
 
 void BSTScatterTableBase_ForEachImpl_GatherSaveFormsFunctor(void* apTable, GatherSaveFormsFunctor& aFunctor);
 
-struct SaveFileInfo {
-    uint32_t uiFormIDArrayCountOffset;
-    uint32_t uiUnknownTable3Offset;
-    uint32_t uiGlobalDataTable1Offset;
-    uint32_t uiGlobalDataTable2Offset;
-    uint32_t uiChangedFormsOffset;
-    uint32_t uiGlobalDataTable3Offset;
-    uint32_t uiGlobalDataTable1Count;
-    uint32_t uiGlobalDataTable2Count;
-    uint32_t uiGlobalDataTable3Count;
-    uint32_t uiChangedFormCount;
+struct SaveGameFormInfo {
+    uint32_t uiFormIDMapOffset;
+    uint32_t uiHistoryOffset;
+    uint32_t uiInitialGlobalDataOffset;
+    uint32_t uiStandardGlobalDataOffset;
+    uint32_t uiFormDataOffset;
+    uint32_t uiFinalGlobalDataOffset;
+    uint32_t uiInitialGlobalFormCount;
+    uint32_t uiStandardGlobalFormCount;
+    uint32_t uiFinalGlobalFormCount;
+    uint32_t uiFormCount;
     uint32_t uiUnused[15];
 };
 
@@ -417,15 +417,15 @@ void BGSSaveLoadGame::SaveGame(BGSSaveLoadFile* apFile, bool aCompress)
     SavePluginList(apFile);
 
     uint32_t uiInfoPosition = apFile->GetFilePosition();
-    SaveFileInfo formInfo;
+    SaveGameFormInfo formInfo;
     memset(&formInfo, 0, sizeof(formInfo));
     apFile->Write(&formInfo, sizeof(formInfo));
 
-    formInfo.uiGlobalDataTable1Offset = apFile->GetFilePosition();
-    formInfo.uiGlobalDataTable1Count = BGSSaveLoadGlobalData::SaveGlobalDataRange(apFile, 0, 12);
-    formInfo.uiGlobalDataTable2Offset = apFile->GetFilePosition();
-    formInfo.uiGlobalDataTable2Count = BGSSaveLoadGlobalData::SaveGlobalDataRange(apFile, 100, 118);
-    formInfo.uiChangedFormsOffset = apFile->GetFilePosition();
+    formInfo.uiInitialGlobalDataOffset = apFile->GetFilePosition();
+    formInfo.uiInitialGlobalFormCount = BGSSaveLoadGlobalData::SaveGlobalDataRange(apFile, 0, 12);
+    formInfo.uiStandardGlobalDataOffset = apFile->GetFilePosition();
+    formInfo.uiStandardGlobalFormCount = BGSSaveLoadGlobalData::SaveGlobalDataRange(apFile, 100, 118);
+    formInfo.uiFormDataOffset = apFile->GetFilePosition();
 
     BGSSaveFormBuffer saveFormBuffer;
     GatherSaveFormsFunctor saveFormsFunctor(pChangesMap->GetCount());
@@ -448,45 +448,45 @@ void BGSSaveLoadGame::SaveGame(BGSSaveLoadFile* apFile, bool aCompress)
         uint32_t uiFormID = forms[i].uiFormID;
         BGSFormChanges changes;
         pChangesMap->GetChanges(uiFormID, changes);
-        if (changes.UnloadedBuffer.pBuffer) {
-            changes.UnloadedBuffer.Save(apFile, uiFormID, changes.ChangeFlags);
-            ++formInfo.uiChangedFormCount;
+        if (changes.UnloadedFormBuffer.pBuffer) {
+            changes.UnloadedFormBuffer.Save(apFile, uiFormID, changes.iChangeFlags);
+            ++formInfo.uiFormCount;
         } else {
             TESForm* pform = TESForm::GetFormByNumericID(uiFormID);
             if (pform) {
                 saveFormBuffer.uiBufferPosition = 0;
                 ENUM_FORM_ID eFormType = (ENUM_FORM_ID)pform->cFormType;
-                saveFormBuffer.SetHeader(uiFormID, changes.ChangeFlags, eFormType, pSaveLoadManager->GetMinorVersion());
+                saveFormBuffer.SetHeader(uiFormID, changes.iChangeFlags, eFormType, pSaveLoadManager->GetMinorVersion());
                 saveFormBuffer.pForm = pform;
                 if (!pform->CheckSaveGame(&saveFormBuffer)) {
                     pChangesMap->RemoveChanges(uiFormID);
                 } else {
-                    uint32_t uiAdded = saveFormBuffer.Header.ChangeFlags.uiFlags & ~changes.ChangeFlags.uiFlags;
+                    uint32_t uiAdded = saveFormBuffer.Header.iChangeFlags.iFlags & ~changes.iChangeFlags.iFlags;
                     if (uiAdded) {
-                        changes.ChangeFlags.uiFlags |= uiAdded;
-                        pChangesMap->SetChangeFlags(uiFormID, changes.ChangeFlags);
+                        changes.iChangeFlags.iFlags |= uiAdded;
+                        pChangesMap->SetChangeFlags(uiFormID, changes.iChangeFlags);
                     }
                     BGSChangeFlags iremovedFlags;
-                    iremovedFlags.uiFlags = changes.ChangeFlags.uiFlags & ~saveFormBuffer.Header.ChangeFlags.uiFlags;
-                    if (iremovedFlags.uiFlags && pChangesMap->RemoveChangeFlags(uiFormID, iremovedFlags))
+                    iremovedFlags.iFlags = changes.iChangeFlags.iFlags & ~saveFormBuffer.Header.iChangeFlags.iFlags;
+                    if (iremovedFlags.iFlags && pChangesMap->RemoveChangeFlags(uiFormID, iremovedFlags))
                         continue;
-                    BGSSaveLoadInitialData::SaveInitialData(&saveFormBuffer, pform, changes.ChangeFlags);
+                    BGSSaveLoadInitialData::SaveInitialData(&saveFormBuffer, pform, changes.iChangeFlags);
                     pform->SaveGame(&saveFormBuffer);
                     saveFormBuffer.Save(apFile, aCompress);
-                    ++formInfo.uiChangedFormCount;
+                    ++formInfo.uiFormCount;
                 }
             } else {
-                SaveGameWarning("Could not find form %08X with change flags %08X during BGSSaveLoadGame::SaveGame()", uiFormID, changes.ChangeFlags.uiFlags);
+                SaveGameWarning("Could not find form %08X with change flags %08X during BGSSaveLoadGame::SaveGame()", uiFormID, changes.iChangeFlags.iFlags);
             }
         }
     }
 
-    formInfo.uiGlobalDataTable3Offset = apFile->GetFilePosition();
-    formInfo.uiGlobalDataTable3Count = BGSSaveLoadGlobalData::SaveGlobalDataRange(apFile, 1000, 1008);
-    formInfo.uiFormIDArrayCountOffset = apFile->GetFilePosition();
+    formInfo.uiFinalGlobalDataOffset = apFile->GetFilePosition();
+    formInfo.uiFinalGlobalFormCount = BGSSaveLoadGlobalData::SaveGlobalDataRange(apFile, 1000, 1008);
+    formInfo.uiFormIDMapOffset = apFile->GetFilePosition();
     FormIDMap.Save(apFile);
     WorldspaceFormIDMap.Save(apFile);
-    formInfo.uiUnknownTable3Offset = apFile->GetFilePosition();
+    formInfo.uiHistoryOffset = apFile->GetFilePosition();
     History.AddNote("---Finished saving game: %s", psaveFileName);
     History.Save(apFile);
     BGSSaveLoadFile_SeekSet(apFile, uiInfoPosition);

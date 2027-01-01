@@ -93,8 +93,8 @@ struct SnapTransitionTable
 // One snapshot waiting to become the active one, with the length of its transition.  src: PDB 1.10.155
 struct SnapQueueItem
 {
-	const BGSSoundCategorySnapshot* pSnapshot;  // +0x00
-	float fTransitionTime;                      // +0x08
+	const BGSSoundCategorySnapshot* pSnapForm;  // +0x00
+	float fTransitionSecs;                      // +0x08
 	char pad0C[4];
 };
 
@@ -155,8 +155,8 @@ void UpdateActiveSnapshot()
 		bHasHighestPriority = true;
 	}
 	const bool bIsEmpty = !bHasHighestPriority;
-	const BGSSoundCategorySnapshot* highestPrioritySnapshot = bIsEmpty ? 0 : highestPrioritySnap.pSnapshot;
-	float fTransitionTime = bIsEmpty ? TESAudio_UpdateActiveSnapshot_data : highestPrioritySnap.fTransitionTime;
+	const BGSSoundCategorySnapshot* highestPrioritySnapshot = bIsEmpty ? 0 : highestPrioritySnap.pSnapForm;
+	float fTransitionTime = bIsEmpty ? TESAudio_UpdateActiveSnapshot_data : highestPrioritySnap.fTransitionSecs;
 
 	if (TESAudio_pCurrentSnapshot != highestPrioritySnapshot)
 		TESAudio_TransitionActiveSnapshot(highestPrioritySnapshot, fTransitionTime);

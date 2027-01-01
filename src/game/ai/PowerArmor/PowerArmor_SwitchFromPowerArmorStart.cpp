@@ -39,7 +39,7 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Reference
 
 class ExtraDataList {
 public:
-    long refCount;
+    long uiRefCount;
     ~ExtraDataList();
 
     __forceinline void Destroy()
@@ -348,7 +348,7 @@ void SwitchFromPowerArmorStart(Actor& arWearer)
             }
             ExtraDataList* extra = refData.spExtra;
             if (extra) {
-                if (_InterlockedDecrement(&extra->refCount) == 0)
+                if (_InterlockedDecrement(&extra->uiRefCount) == 0)
                     extra->Destroy();
             }
         }

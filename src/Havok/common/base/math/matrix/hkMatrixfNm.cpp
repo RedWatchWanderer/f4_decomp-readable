@@ -225,16 +225,16 @@ extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
 class hkVector4f;
 class hkMatrixfNm {
 public:
-    hkVector4f* vectors;
-    int vecCount;
-    int capFlags;
-    int numRows;
-    int numCols;
+    hkVector4f* m_elements_m_data;
+    int m_elements_m_size;
+    int m_elements_m_capacityAndFlags;
+    int m_numRows;
+    int m_numCols;
     void set(int numRows, int numCols, const float* v);
 };
 void hkMatrixfNm::set(int rows, int cols, const float* v) {
-    if (cols != numCols || rows != numRows) {
-        int cap = capFlags & 0x3fffffff;
+    if (cols != m_numCols || rows != m_numRows) {
+        int cap = m_elements_m_capacityAndFlags & 0x3fffffff;
         int need = ((rows + 3) >> 2) * cols;
         if (cap < need) {
             int doubled = cap + cap;
@@ -242,18 +242,18 @@ void hkMatrixfNm::set(int rows, int cols, const float* v) {
             int result;
             hkArrayUtil_reserve(&result, hkContainerHeapAllocator_s_alloc, this, want, 0x10);
         }
-        vecCount = need;
-        numRows = rows;
-        numCols = cols;
+        m_elements_m_size = need;
+        m_numRows = rows;
+        m_numCols = cols;
     }
-    hkMatrixfNm_setValues(rows, cols, v, vectors);
+    hkMatrixfNm_setValues(rows, cols, v, m_elements_m_data);
 }
 }   // namespace ns_hkMatrixfNm_set
 
 // @f4 0x1418c93b0  Havok/common/base/math/matrix/hkMatrixfNm.cpp:248
 namespace ns_hkMatrixfNm_setTranspose {
 
-struct hkArrayVec4
+struct hkArray_hkVector4f
 {
     hkVector4f* m_data;
     int m_size;
@@ -266,7 +266,7 @@ public:
     void setSize(int numRows, int numCols);
     void setTranspose(const hkMatrixfNm& rhs);
 
-    hkArrayVec4 m_elements;
+    hkArray_hkVector4f m_elements;
     int m_numRows;
     int m_numCols;
 };
@@ -1170,19 +1170,19 @@ void hkArrayBase_float_clearAndDeallocate_hkMatrixfNm(ValueBuffer* buffer, hkMem
 
 // @f4 0x1418cadc0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_float_reserve_hkMatrixfNm {
-struct HashTable
+struct hkArrayBase_float_ptr
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
+void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArrayBase_float_ptr* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_float_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
+HashSlot* hkArrayBase_float_reserve(hkArrayBase_float_ptr* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;

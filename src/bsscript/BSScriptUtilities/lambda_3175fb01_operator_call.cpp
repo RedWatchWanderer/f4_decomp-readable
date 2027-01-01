@@ -128,13 +128,13 @@ private:
 };
 
 struct SaveTypeInfoPtr {
-    explicit SaveTypeInfoPtr(SaveTypeInfo* const& object) : object(object)
+    explicit SaveTypeInfoPtr(SaveTypeInfo* const& object) : pPtr(object)
     {
-        if (this->object)
-            _InterlockedIncrement(&this->object->refCount);
+        if (this->pPtr)
+            _InterlockedIncrement(&this->pPtr->refCount);
     }
 
-    SaveTypeInfo* object;
+    SaveTypeInfo* pPtr;
 };
 
 struct TypeEntry;

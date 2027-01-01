@@ -155,23 +155,23 @@ template <class T>
 struct OptionalStorage {
     bool QEqual(const T& arOther) const {
         ArrayEqualFunctor<HUDDirectionalHitIndicatorData, HUDDirectionalHitIndicatorData> kEq;
-        return bHasValue && CompareArrays(arOther, kData, kEq);
+        return hasValue && CompareArrays(arOther, AlignedBuffer, kEq);
     }
     bool Set(const T& arOther) {
-        const bool bHad = bHasValue;
+        const bool bHad = hasValue;
         const bool bChanged = !QEqual(arOther);
         if (bChanged) {
             if (bHad)
-                arOther.CopyTo(kData);
+                arOther.CopyTo(AlignedBuffer);
             else {
-                new (&kData) T(arOther);
-                bHasValue = true;
+                new (&AlignedBuffer) T(arOther);
+                hasValue = true;
             }
         }
         return bChanged;
     }
-    T kData;
-    bool bHasValue;
+    T AlignedBuffer;
+    bool hasValue;
 };
 
 template <class Event>
@@ -181,19 +181,19 @@ public:
 
     bool QHasValue() const;
     bool QHasValueLocked() {
-        BSAutoLock<BSSpinLock> kAutoLock(kLock);
-        return kValue.bHasValue;
+        BSAutoLock<BSSpinLock> kAutoLock(DataLock);
+        return OptionalValue.hasValue;
     }
     void SetValue(const BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>& arValue) {
-        BSAutoLock<BSSpinLock> kAutoLock(kLock);
-        if (kValue.Set(arValue))
+        BSAutoLock<BSSpinLock> kAutoLock(DataLock);
+        if (OptionalValue.Set(arValue))
             BroadcastEvent();
     }
     void ClearValue();
     void BroadcastEvent();
 
-    OptionalStorage<BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator> > kValue;  // +0x08 (+0x18 on owner; bool at +0x30)
-    BSSpinLock kLock;                                                                           // +0x28 (+0x38 on owner)
+    OptionalStorage<BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator> > OptionalValue;  // +0x08 (+0x18 on owner; bool at +0x30)
+    BSSpinLock DataLock;                                                                           // +0x28 (+0x38 on owner)
 };
 
 // src: PC_PDB_2019 0x140a26f60
@@ -202,29 +202,29 @@ public:
     void UpdateHUDModel();
 
     uint8_t pad00[0x10];                                                      // +0x00
-    BSTValueEventSource<DirectionalHitIndicatorResultEvent> kEventSource;     // +0x10
-    BSTArray<PendingHit, BSTArrayHeapAllocator> kPendingHits;                 // +0x40
+    BSTValueEventSource<DirectionalHitIndicatorResultEvent> CurrentDirectionalHitIndicators;     // +0x10
+    BSTArray<PendingHit, BSTArrayHeapAllocator> QueuedHitSourcesA;                 // +0x40
     uint8_t pad58[0x1c];                                                      // +0x58
-    bool bEnabled;                                                            // +0x74
+    bool ValidHUDModes_bCanBeVisible;                                                            // +0x74
 };
 
 void HUDDirectionalHitIndicatorDataModel::UpdateHUDModel() {
     MemoryContextScope kMemScope(0x42);
 
-    if (bEnabled && (kEventSource.QHasValueLocked() || !kPendingHits.empty())) {
+    if (ValidHUDModes_bCanBeVisible && (CurrentDirectionalHitIndicators.QHasValueLocked() || !QueuedHitSourcesA.empty())) {
         const float playerTheta = pPlayer->fHeading;
         const float& fPlayerHeading = playerTheta;
         const NiPoint3& rPlayerPos = pPlayer->GetLocationOnActor();
         BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator> newData;
 
-        if (kEventSource.QHasValue() && kEventSource.kValue.kData.size) {
-            BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::iterator it(static_cast<HUDDirectionalHitIndicatorData*>(kEventSource.kValue.kData.data));
-            BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::iterator oend(static_cast<HUDDirectionalHitIndicatorData*>(kEventSource.kValue.kData.data) + kEventSource.kValue.kData.size);
+        if (CurrentDirectionalHitIndicators.QHasValue() && CurrentDirectionalHitIndicators.OptionalValue.AlignedBuffer.size) {
+            BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::iterator it(static_cast<HUDDirectionalHitIndicatorData*>(CurrentDirectionalHitIndicators.OptionalValue.AlignedBuffer.data));
+            BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::iterator oend(static_cast<HUDDirectionalHitIndicatorData*>(CurrentDirectionalHitIndicators.OptionalValue.AlignedBuffer.data) + CurrentDirectionalHitIndicators.OptionalValue.AlignedBuffer.size);
             const BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::iterator& rOend = oend;
             for (; it != rOend; ++it) {
                 bool bFound = false;
-                BSTArray<PendingHit, BSTArrayHeapAllocator>::iterator pit = kPendingHits.begin();
-                BSTArray<PendingHit, BSTArrayHeapAllocator>::iterator pend = kPendingHits.end();
+                BSTArray<PendingHit, BSTArrayHeapAllocator>::iterator pit = QueuedHitSourcesA.begin();
+                BSTArray<PendingHit, BSTArrayHeapAllocator>::iterator pend = QueuedHitSourcesA.end();
                 for (; pit != pend; ++pit) {
                     const BSTArray<PendingHit, BSTArrayHeapAllocator>::iterator& rPit1 = pit;
                     if (rPit1->hActor == it->hActor) {
@@ -270,8 +270,8 @@ void HUDDirectionalHitIndicatorDataModel::UpdateHUDModel() {
             }
         }
 
-        BSTArray<PendingHit, BSTArrayHeapAllocator>::iterator pit = kPendingHits.begin();
-        BSTArray<PendingHit, BSTArrayHeapAllocator>::iterator pend2 = kPendingHits.end();
+        BSTArray<PendingHit, BSTArrayHeapAllocator>::iterator pit = QueuedHitSourcesA.begin();
+        BSTArray<PendingHit, BSTArrayHeapAllocator>::iterator pend2 = QueuedHitSourcesA.end();
         for (; pit != pend2; ++pit) {
             const BSTArray<PendingHit, BSTArrayHeapAllocator>::iterator& rPit = pit;
             NiPointer<Actor> spactor;
@@ -305,10 +305,10 @@ void HUDDirectionalHitIndicatorDataModel::UpdateHUDModel() {
             }
         }
 
-        kEventSource.SetValue(newData);
+        CurrentDirectionalHitIndicators.SetValue(newData);
     } else {
-        kEventSource.ClearValue();
+        CurrentDirectionalHitIndicators.ClearValue();
     }
 
-    kPendingHits.clear();
+    QueuedHitSourcesA.clear();
 }

@@ -33,7 +33,7 @@ uint64_t hclOutputConvertOperator_ctor(uint8_t* self)
 namespace ns_hclOutputConvertOperator_dtor {
 struct hkStringPtr
 {
-	char data[0x8];
+	char m_stringAndFlag[0x8];
 };
 
 struct hclOutputConvertOperator
@@ -122,8 +122,8 @@ namespace ns_hclOutputConvertOperator_executeCpu {
 // src: PC_PDB_2019, hclBuffer layout and the vertex accessors.
 struct hclVectorBuffer
 {
-    unsigned char* m_data;
-    unsigned int m_numVectors;
+    unsigned char* m_bufferStart;
+    unsigned int m_numElements;
     unsigned char m_stride;
     unsigned char* m_localData;
 };
@@ -174,15 +174,15 @@ struct hclRuntimeConversionInfo
 
     struct OutputConversion
     {
-        unsigned char m_element;
-        unsigned char m_slot;
-        hkEnum<OutputFormat, unsigned char> m_format;
+        unsigned char m_index;
+        unsigned char m_offset;
+        hkEnum<OutputFormat, unsigned char> m_conversion;
     };
 
-    InputConversion m_inputConversions[4];
-    OutputConversion m_outputConversions[4];
-    unsigned char m_numInputConversions;
-    unsigned char m_numOutputConversions;
+    InputConversion m_slotConversions[4];
+    OutputConversion m_elementConversions[4];
+    unsigned char m_numSlotsConverted;
+    unsigned char m_numElementsConverted;
 };
 
 class hclOutputConvertOperator : public hclOperator
@@ -235,17 +235,17 @@ void hclOutputConvertOperator::executeCpu(const hclBuffer& shadowBuffer, const h
         }
     }
 
-    for (int i = 0; i < m_conversionInfo.m_numOutputConversions; ++i) {
-        const hclRuntimeConversionInfo::OutputConversion& conversion = m_conversionInfo.m_outputConversions[i];
-        const hclVectorBuffer& userVectors = *userVBuffers[conversion.m_element];
-        unsigned char* destination = userVectors.m_data;
+    for (int i = 0; i < m_conversionInfo.m_numElementsConverted; ++i) {
+        const hclRuntimeConversionInfo::OutputConversion& conversion = m_conversionInfo.m_elementConversions[i];
+        const hclVectorBuffer& userVectors = *userVBuffers[conversion.m_index];
+        unsigned char* destination = userVectors.m_bufferStart;
         unsigned char destinationStride = userVectors.m_stride;
-        const hclVectorBuffer& shadowVectors = *shadowVBuffers[conversion.m_element];
-        unsigned int numVertices = userVectors.m_numVectors;
-        const unsigned char* source = shadowVectors.m_data;
+        const hclVectorBuffer& shadowVectors = *shadowVBuffers[conversion.m_index];
+        unsigned int numVertices = userVectors.m_numElements;
+        const unsigned char* source = shadowVectors.m_bufferStart;
         unsigned char sourceStride = shadowVectors.m_stride;
 
-        switch (conversion.m_format) {
+        switch (conversion.m_conversion) {
         case hclRuntimeConversionInfo::FLOAT4:
             for (unsigned int vertex = 0; vertex < numVertices; ++vertex) {
                 const hkVector4f& value = *reinterpret_cast<const hkVector4f*>(source);

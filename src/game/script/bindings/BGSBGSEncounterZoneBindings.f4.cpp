@@ -83,10 +83,10 @@ namespace BSScript
     class TypeInfo
     {
     public:
-        TypeInfo() : pData(0) {}
-        TypeInfo(const TypeInfo& arOther) : pData(arOther.pData) {}
+        TypeInfo() : uData(0) {}
+        TypeInfo(const TypeInfo& arOther) : uData(arOther.uData) {}
 
-        void* pData;
+        void* uData;
     };
 
     class Variable
@@ -104,8 +104,8 @@ namespace BSScript
     public:
         ArrayWrapper()
         {
-            kVar.kType.pData = 0;
-            *reinterpret_cast<unsigned int*>(&kVar.kType.pData) = 0;
+            kVar.kType.uData = 0;
+            *reinterpret_cast<unsigned int*>(&kVar.kType.uData) = 0;
             kVar.pValue = 0;
         }
 
@@ -130,10 +130,10 @@ namespace BSScript
 
 struct CollectActorsFunctor
 {
-    BGSEncounterZone* pZone;
-    void** ppArg5;
-    void** ppArg6;
-    BSScrapArray<Actor*>** ppActors;
+    BGSEncounterZone* arZone;
+    void** apRequired;
+    void** apExcluded;
+    BSScrapArray<Actor*>** functor;
 };
 
 extern "C" BSContainer::ForEachResult BGSBGSEncounterZoneBindings_lambda_ceb76a2c_operator_call(CollectActorsFunctor* apFunctor, unsigned int* apHandle);
@@ -186,10 +186,10 @@ extern "C" ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 static inline void CollectActors(BGSEncounterZone* apSelf, void* apArg5, void* apArg6, BSScrapArray<Actor*>* apActors)
 {
     CollectActorsFunctor kFunctor;
-    kFunctor.pZone = apSelf;
-    kFunctor.ppArg5 = &apArg5;
-    kFunctor.ppArg6 = &apArg6;
-    kFunctor.ppActors = &apActors;
+    kFunctor.arZone = apSelf;
+    kFunctor.apRequired = &apArg5;
+    kFunctor.apExcluded = &apArg6;
+    kFunctor.functor = &apActors;
     BSTSingletonSDMBase_pinstanceS_ProcessLists->ForEachActor(kFunctor);
 }
 
@@ -269,13 +269,13 @@ struct IVirtualMachine {
     virtual void SetFunctionFlag(const char* clsName, const char* fnName, bool flag) = 0;
 };
 
-struct VMHolder {
-    IVirtualMachine* vm;
+struct BSTSmartPointer_BSScript_IVirtualMachine {
+    IVirtualMachine* pPtr;
 };
 
 // Registers BGSEncounterZone native functions with the Papyrus virtual machine.
 // src: PC_PDB_2019 0x1413a6a30
-void BindBGSEncounterZoneToScript(VMHolder* holder) {
+void BindBGSEncounterZoneToScript(BSTSmartPointer_BSScript_IVirtualMachine* holder) {
     AutoTag guard(0x17);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -286,7 +286,7 @@ void BindBGSEncounterZoneToScript(VMHolder* holder) {
     } else {
         obj0 = 0;
     }
-    holder->vm->BindNativeMethod(obj0);
+    holder->pPtr->BindNativeMethod(obj0);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -296,7 +296,7 @@ void BindBGSEncounterZoneToScript(VMHolder* holder) {
     } else {
         obj1 = 0;
     }
-    holder->vm->BindNativeMethod(obj1);
+    holder->pPtr->BindNativeMethod(obj1);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -314,7 +314,7 @@ void BindBGSEncounterZoneToScript(VMHolder* holder) {
     } else {
         obj2 = 0;
     }
-    holder->vm->BindNativeMethod(obj2);
+    holder->pPtr->BindNativeMethod(obj2);
 }
 }   // namespace ns_GameScript_BindBGSEncounterZoneToScript
 
@@ -696,10 +696,10 @@ struct ZoneActorVisitor
 {
     BSContainer::ForEachResult BGSBGSEncounterZoneBindings_lambda_ceb76a2c_operator_call(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& aHandle) const;
 
-    BGSEncounterZone* pZone;
-    BGSKeyword** ppIncludeKeyword;
-    BGSKeyword** ppExcludeKeyword;
-    const void* pFunctor;
+    BGSEncounterZone* arZone;
+    BGSKeyword** apRequired;
+    BGSKeyword** apExcluded;
+    const void* functor;
 };
 
 BSContainer::ForEachResult BGSBGSEncounterZoneBindings_lambda_ae89de01_operator_call(const void* apFunctor, Actor* apActor);
@@ -716,10 +716,10 @@ BSContainer::ForEachResult ZoneActorVisitor::BGSBGSEncounterZoneBindings_lambda_
         if (!pRef->IsDisabled() && !pRef->IsDeleted())
         {
             Actor* pActor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
-            if (pActor && pActor->GetEncounterZone() == pZone && !pActor->IsDead(false) && (!*ppIncludeKeyword || pRef->GetLinkedRef(*ppIncludeKeyword))
-                && (!*ppExcludeKeyword || !pRef->GetLinkedRef(*ppExcludeKeyword)))
+            if (pActor && pActor->GetEncounterZone() == arZone && !pActor->IsDead(false) && (!*apRequired || pRef->GetLinkedRef(*apRequired))
+                && (!*apExcluded || !pRef->GetLinkedRef(*apExcluded)))
             {
-                eResult = BGSBGSEncounterZoneBindings_lambda_ae89de01_operator_call(pFunctor, pActor);
+                eResult = BGSBGSEncounterZoneBindings_lambda_ae89de01_operator_call(functor, pActor);
             }
         }
     }
@@ -1105,10 +1105,10 @@ struct CountZoneActorsFunctor
 {
     BSContainer::ForEachResult BGSBGSEncounterZoneBindings_lambda_8a746608_operator_call(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& aHandle) const;
 
-    BGSEncounterZone* pZone;
-    BGSKeyword** ppIncludeKeyword;
-    BGSKeyword** ppExcludeKeyword;
-    unsigned int** ppuiCount;
+    BGSEncounterZone* arZone;
+    BGSKeyword** apRequired;
+    BGSKeyword** apExcluded;
+    unsigned int** functor;
 };
 
 // src: PC_PDB_2019 0x1413a6f90
@@ -1122,10 +1122,10 @@ BSContainer::ForEachResult CountZoneActorsFunctor::BGSBGSEncounterZoneBindings_l
         if (!pRef->IsDisabled() && !pRef->IsDeleted())
         {
             Actor* pActor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
-            if (pActor && pActor->GetEncounterZone() == pZone && !pActor->IsDead(false) && (!*ppIncludeKeyword || pRef->GetLinkedRef(*ppIncludeKeyword))
-                && (!*ppExcludeKeyword || !pRef->GetLinkedRef(*ppExcludeKeyword)))
+            if (pActor && pActor->GetEncounterZone() == arZone && !pActor->IsDead(false) && (!*apRequired || pRef->GetLinkedRef(*apRequired))
+                && (!*apExcluded || !pRef->GetLinkedRef(*apExcluded)))
             {
-                ++**ppuiCount;
+                ++**functor;
             }
         }
     }
@@ -1137,15 +1137,15 @@ BSContainer::ForEachResult CountZoneActorsFunctor::BGSBGSEncounterZoneBindings_l
 namespace ns_BSScript_Internal_CreateVarFromValue_Actor_BGSBGSEncounterZoneBindings {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
-struct TypePtr {
-    ObjectTypeInfo* ptr;
-    TypePtr() : ptr(0) {}
-    ~TypePtr() {
-        ObjectTypeInfo* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+struct BSTSmartPointer_BSScript_ObjectTypeInfo {
+    ObjectTypeInfo* pPtr;
+    BSTSmartPointer_BSScript_ObjectTypeInfo() : pPtr(0) {}
+    ~BSTSmartPointer_BSScript_ObjectTypeInfo() {
+        ObjectTypeInfo* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
     }
@@ -1153,7 +1153,7 @@ struct TypePtr {
 
 struct Variable {
     VarType type;
-    uint64_t value;
+    uint64_t uiValue;
 };
 
 struct IObjectHandlePolicy {
@@ -1186,7 +1186,7 @@ struct IVirtualMachine {
 extern "C" {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
+VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, BSTSmartPointer_BSScript_ObjectTypeInfo* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
 void BSScript_Internal_BindCObject_Actor_BGSBGSEncounterZoneBindings(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
@@ -1227,8 +1227,8 @@ static inline void ResetVar(Variable* v, const VarType& t) {
     Variable old;
     old.type = v->type;
     v->type = t;
-    old.value = v->value;
-    v->value = 0;
+    old.uiValue = v->uiValue;
+    v->uiValue = 0;
     BSScript_Variable_Cleanup(&old);
 }
 
@@ -1236,15 +1236,15 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 // src: reasoned name
 Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
-    out->value = 0;
+    out->uiValue = 0;
     if (obj) {
         VarType vt;
         {
-            TypePtr tp;
+            BSTSmartPointer_BSScript_ObjectTypeInfo tp;
             VarType tmp;
             VarType def;
             VarType* p;
-            if (arVM->ResolveType(0x41, &tp.ptr)) {
+            if (arVM->ResolveType(0x41, &tp.pPtr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -1305,17 +1305,17 @@ static ScriptTypeInfo ObjectParameterType(ScriptVirtualMachine* a_vm, unsigned i
 }
 
 // A native function of two parameters on an encounter zone returning int (BGSKeyword*, BGSKeyword*).
-struct ScriptNativeFunction2 : ScriptNativeFunctionBase
+struct BSScript_NativeFunction2 : ScriptNativeFunctionBase
 {
-	void* m_callback;
+	void* pStub;
 
-	ScriptNativeFunction2* BSScript_NativeFunction2_BGSEncounterZone_int_BGSKeyword_BGSKeyword_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
+	BSScript_NativeFunction2* BSScript_NativeFunction2_BGSEncounterZone_int_BGSKeyword_BGSKeyword_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
 };
 
-ScriptNativeFunction2* ScriptNativeFunction2::BSScript_NativeFunction2_BGSEncounterZone_int_BGSKeyword_BGSKeyword_ctor(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine** apVM)
+BSScript_NativeFunction2* BSScript_NativeFunction2::BSScript_NativeFunction2_BGSEncounterZone_int_BGSKeyword_BGSKeyword_ctor(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine** apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(asName, asObjName, false, 2);
-	m_callback = apStub;
+	pStub = apStub;
 	m_vtable = &BSScript_NativeFunction2_vftable_BGSEncounterZone;
 	ScriptStateScope stateScope;
 	m_returnType = RawParameterType(3, false);
@@ -1363,8 +1363,8 @@ public:
 
 template <class T1, class T2>
 struct BSTTuple {
-    T1 first;
-    T2 second;
+    T1 First;
+    T2 Second;
 };
 
 struct BSAutoMemContext {
@@ -1579,8 +1579,8 @@ public:
     {
         BSAutoMemContext kMemCtx(0x12);
         kRetType = GetRawType<RetT>::Get(apVM);
-        kDescTable.pEntries[0].second = GetRawType<Arg0>::Get(apVM);
-        kDescTable.pEntries[1].second = GetRawType<Arg1>::Get(apVM);
+        kDescTable.pEntries[0].Second = GetRawType<Arg0>::Get(apVM);
+        kDescTable.pEntries[1].Second = GetRawType<Arg1>::Get(apVM);
     }
 
     virtual ~NativeFunction2();
@@ -1681,7 +1681,7 @@ public:
 
 class Variable {
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     union ValueUnion {
         int32_t i;
         uint32_t u;
@@ -1689,25 +1689,25 @@ public:
         bool b;
         uint64_t raw;
         void* p;
-    } value;
+    } uiValue;
 
     Variable()
     {
-        varType.uData.pComplexType = 0;
-        varType.uData.eRawType = TypeInfo::kNone;
-        value.raw = 0;
+        VarType.uData.pComplexType = 0;
+        VarType.uData.eRawType = TypeInfo::kNone;
+        uiValue.raw = 0;
     }
 
-    explicit Variable(TypeInfo aType) : varType(aType)
+    explicit Variable(TypeInfo aType) : VarType(aType)
     {
-        value.raw = 0;
+        uiValue.raw = 0;
     }
 
     Variable(const Variable& arRhs)
     {
-        varType.uData.pComplexType = 0;
-        varType.uData.eRawType = TypeInfo::kNone;
-        value.raw = 0;
+        VarType.uData.pComplexType = 0;
+        VarType.uData.eRawType = TypeInfo::kNone;
+        uiValue.raw = 0;
         Assign(arRhs);
     }
 
@@ -1718,27 +1718,27 @@ public:
 
     Variable& operator=(Variable&& arRhs)
     {
-        TypeInfo rhsType = arRhs.varType;
-        arRhs.varType = varType;
-        varType = rhsType;
-        uint64_t oldVal = value.raw;
-        uint64_t rhsVal = arRhs.value.raw;
-        arRhs.value.raw = oldVal;
-        value.raw = rhsVal;
+        TypeInfo rhsType = arRhs.VarType;
+        arRhs.VarType = VarType;
+        VarType = rhsType;
+        uint64_t oldVal = uiValue.raw;
+        uint64_t rhsVal = arRhs.uiValue.raw;
+        arRhs.uiValue.raw = oldVal;
+        uiValue.raw = rhsVal;
         return *this;
     }
 
     void SetSInt(int32_t aiVal)
     {
-        if (varType.GetRawType() == TypeInfo::kInt) {
-            value.raw = static_cast<uint32_t>(aiVal);
+        if (VarType.GetRawType() == TypeInfo::kInt) {
+            uiValue.raw = static_cast<uint32_t>(aiVal);
         }
     }
 
     void SetUInt(uint32_t auiVal)
     {
-        if (varType.GetRawType() == TypeInfo::kInt) {
-            value.raw = auiVal;
+        if (VarType.GetRawType() == TypeInfo::kInt) {
+            uiValue.raw = auiVal;
         }
     }
 
@@ -1746,15 +1746,15 @@ public:
     {
         union { float f; uint32_t u; } conv;
         conv.f = afVal;
-        if (varType.GetRawType() == TypeInfo::kFloat) {
-            value.raw = conv.u;
+        if (VarType.GetRawType() == TypeInfo::kFloat) {
+            uiValue.raw = conv.u;
         }
     }
 
     void SetBool(bool abVal)
     {
-        if (varType.GetRawType() == TypeInfo::kBool) {
-            value.raw = abVal ? 1ULL : 0ULL;
+        if (VarType.GetRawType() == TypeInfo::kBool) {
+            uiValue.raw = abVal ? 1ULL : 0ULL;
         }
     }
 
@@ -1990,7 +1990,7 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     typedef GameScript::RefrOrInventoryObj StorageType;
     static __forceinline bool Unpack(const Variable& arSelf, IVirtualMachine&, StorageType& arOut)
     {
-        if (arSelf.varType.GetRawType() == TypeInfo::kObject) {
+        if (arSelf.VarType.GetRawType() == TypeInfo::kObject) {
             Object* pObj = arSelf.AsObjectReference().get();
             if (pObj && BSScript_Object_pHandlePolicy->IsType(0x40, pObj->GetHandle())) {
                 Object* pObj2 = arSelf.AsObjectReference().get();
@@ -2128,7 +2128,7 @@ public:
 
 class Variable {
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     union ValueUnion {
         int32_t i;
         uint32_t u;
@@ -2136,25 +2136,25 @@ public:
         bool b;
         uint64_t raw;
         void* p;
-    } value;
+    } uiValue;
 
     Variable()
     {
-        varType.uData.pComplexType = 0;
-        varType.uData.eRawType = TypeInfo::kNone;
-        value.raw = 0;
+        VarType.uData.pComplexType = 0;
+        VarType.uData.eRawType = TypeInfo::kNone;
+        uiValue.raw = 0;
     }
 
-    explicit Variable(TypeInfo aType) : varType(aType)
+    explicit Variable(TypeInfo aType) : VarType(aType)
     {
-        value.raw = 0;
+        uiValue.raw = 0;
     }
 
     Variable(const Variable& arRhs)
     {
-        varType.uData.pComplexType = 0;
-        varType.uData.eRawType = TypeInfo::kNone;
-        value.raw = 0;
+        VarType.uData.pComplexType = 0;
+        VarType.uData.eRawType = TypeInfo::kNone;
+        uiValue.raw = 0;
         Assign(arRhs);
     }
 
@@ -2165,27 +2165,27 @@ public:
 
     Variable& operator=(Variable&& arRhs)
     {
-        TypeInfo rhsType = arRhs.varType;
-        arRhs.varType = varType;
-        varType = rhsType;
-        uint64_t oldVal = value.raw;
-        uint64_t rhsVal = arRhs.value.raw;
-        arRhs.value.raw = oldVal;
-        value.raw = rhsVal;
+        TypeInfo rhsType = arRhs.VarType;
+        arRhs.VarType = VarType;
+        VarType = rhsType;
+        uint64_t oldVal = uiValue.raw;
+        uint64_t rhsVal = arRhs.uiValue.raw;
+        arRhs.uiValue.raw = oldVal;
+        uiValue.raw = rhsVal;
         return *this;
     }
 
     void SetSInt(int32_t aiVal)
     {
-        if (varType.GetRawType() == TypeInfo::kInt) {
-            value.raw = static_cast<uint32_t>(aiVal);
+        if (VarType.GetRawType() == TypeInfo::kInt) {
+            uiValue.raw = static_cast<uint32_t>(aiVal);
         }
     }
 
     void SetUInt(uint32_t auiVal)
     {
-        if (varType.GetRawType() == TypeInfo::kInt) {
-            value.raw = auiVal;
+        if (VarType.GetRawType() == TypeInfo::kInt) {
+            uiValue.raw = auiVal;
         }
     }
 
@@ -2193,15 +2193,15 @@ public:
     {
         union { float f; uint32_t u; } conv;
         conv.f = afVal;
-        if (varType.GetRawType() == TypeInfo::kFloat) {
-            value.raw = conv.u;
+        if (VarType.GetRawType() == TypeInfo::kFloat) {
+            uiValue.raw = conv.u;
         }
     }
 
     void SetBool(bool abVal)
     {
-        if (varType.GetRawType() == TypeInfo::kBool) {
-            value.raw = abVal ? 1ULL : 0ULL;
+        if (VarType.GetRawType() == TypeInfo::kBool) {
+            uiValue.raw = abVal ? 1ULL : 0ULL;
         }
     }
 
@@ -2437,7 +2437,7 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     typedef GameScript::RefrOrInventoryObj StorageType;
     static __forceinline bool Unpack(const Variable& arSelf, IVirtualMachine&, StorageType& arOut)
     {
-        if (arSelf.varType.GetRawType() == TypeInfo::kObject) {
+        if (arSelf.VarType.GetRawType() == TypeInfo::kObject) {
             Object* pObj = arSelf.AsObjectReference().get();
             if (pObj && BSScript_Object_pHandlePolicy->IsType(0x40, pObj->GetHandle())) {
                 Object* pObj2 = arSelf.AsObjectReference().get();

@@ -13,14 +13,14 @@
 #include "hknpCollisionTypes.h"
 
 // @f4 0x1401e33b0  shared/misc/RagDollData.cpp:166
-struct Rag { unsigned char kind; char pad[7]; void* data; float a, b, c; };
+struct Rag { unsigned char iBoneCount; char pad[7]; void* pBoneArray; float Bip01Rot_x, Bip01Rot_y, Bip01Rot_z; };
 unsigned char RagDollData_Compare(const Rag* self, const Rag* apCompare) {
 
     if (!apCompare) return 1;
-    unsigned char k = self->kind;
-    if (k != apCompare->kind) return 1;
-    if (self->a != apCompare->a || self->b != apCompare->b || self->c != apCompare->c) return 1;
-    if (k && memcmp(self->data, apCompare->data, (size_t)k * 0x1c) != 0) return 1;
+    unsigned char k = self->iBoneCount;
+    if (k != apCompare->iBoneCount) return 1;
+    if (self->Bip01Rot_x != apCompare->Bip01Rot_x || self->Bip01Rot_y != apCompare->Bip01Rot_y || self->Bip01Rot_z != apCompare->Bip01Rot_z) return 1;
+    if (k && memcmp(self->pBoneArray, apCompare->pBoneArray, (size_t)k * 0x1c) != 0) return 1;
     return 0;
 }
 
@@ -59,14 +59,14 @@ struct __declspec(align(16)) NiPoint4 {
   }
 };
 struct __declspec(align(16)) NiMatrix3 {
-  NiPoint4 row[3];
+  NiPoint4 m_pEntry[3];
   __forceinline bool operator==(const NiMatrix3 &other) const {
-    return row[0].equals(other.row[0]) && row[1].equals(other.row[1]) &&
-           row[2].equals(other.row[2]);
+    return m_pEntry[0].equals(other.m_pEntry[0]) && m_pEntry[1].equals(other.m_pEntry[1]) &&
+           m_pEntry[2].equals(other.m_pEntry[2]);
   }
   NiMatrix3 &operator=(const NiMatrix3 &m) {
     for (unsigned i = 0; i < 3; ++i) {
-      row[i] = m.row[i];
+      m_pEntry[i] = m.m_pEntry[i];
     }
     return *this;
   }
@@ -78,23 +78,23 @@ public:
     NiNode *(*AsNode)(NiAVObject *);
   } *methods;
   char objectState[0x28];
-  NiMatrix3 m_kLocalRotate;
-  NiPoint3 m_kLocalTranslate;
+  NiMatrix3 m_kLocal_m_Rotate;
+  NiPoint3 m_kLocal_m_Translate;
 };
 static inline NiNode *AsNode(NiAVObject *o) throw();
 class NiUpdateData {
 public:
-  float time;
-  NiCamera* camera;
-  unsigned flags, renderObjects, fadeNodeDepth;
+  float fTime;
+  NiCamera* pCamera;
+  unsigned Flags, RenderObjects, FadeNodeDepth;
   NiUpdateData() throw()
-      : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
+      : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 };
 class hknpBSWorld;
 class BSAnimationGraphManager {
 public:
   virtual ~BSAnimationGraphManager();
-  long refCount;
+  long uiRefCount;
 };
 struct ManagerPtr;
 class IAnimationGraphManagerHolder;
@@ -106,7 +106,7 @@ struct ManagerPtr {
   static void Destroy(BSAnimationGraphManager *p) throw() { delete p; }
   ~ManagerPtr() throw() {
     BSAnimationGraphManager *p = ptr;
-    if (p && _InterlockedDecrement(&p->refCount) == 0)
+    if (p && _InterlockedDecrement(&p->uiRefCount) == 0)
       Destroy(p);
   }
 };
@@ -205,10 +205,10 @@ bool RagDollData::UpdateReferenceFromData(TESObjectREFR *apRef) {
     NiMatrix3 rot;
     TESObjectREFR_GetOrientation(apRef, rot);
     if (pav) {
-      if (!(pav->m_kLocalTranslate == apRef->location &&
-            pav->m_kLocalRotate == rot)) {
-        pav->m_kLocalTranslate = apRef->location;
-        pav->m_kLocalRotate = rot;
+      if (!(pav->m_kLocal_m_Translate == apRef->location &&
+            pav->m_kLocal_m_Rotate == rot)) {
+        pav->m_kLocal_m_Translate = apRef->location;
+        pav->m_kLocal_m_Rotate = rot;
         bhkNPCollisionObject_ResetSim(pav, true);
         NiUpdateData UpdateData;
         NiAVObject_Update(pav, UpdateData);

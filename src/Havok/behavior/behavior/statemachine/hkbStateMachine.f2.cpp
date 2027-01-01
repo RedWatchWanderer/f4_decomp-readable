@@ -8,14 +8,14 @@
 // @f4 0x14189f7a0  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:2226
 namespace ns_hkbStateMachine_updateTransitionIntervalsForTime_TransitionInfoArray {
 struct TransitionInfo {
-    int32_t iFromEventId;
-    int32_t iFromEventId2;
-    float fFromTimeMin;
-    float fFromTimeMax;
-    int32_t iToEventId;
-    int32_t iToEventId2;
-    float fToTimeMin;
-    float fToTimeMax;
+    int32_t m_triggerInterval_m_enterEventId;
+    int32_t m_triggerInterval_m_exitEventId;
+    float m_triggerInterval_m_enterTime;
+    float m_triggerInterval_m_exitTime;
+    int32_t m_initiateInterval_m_enterEventId;
+    int32_t m_initiateInterval_m_exitEventId;
+    float m_initiateInterval_m_enterTime;
+    float m_initiateInterval_m_exitTime;
     uint8_t ucPad20[0x22];
     uint8_t ucFlags;
     uint8_t ucPad43[5];
@@ -23,47 +23,47 @@ struct TransitionInfo {
 
 struct TransitionInfoArray {
     uint8_t ucPad00[0x10];
-    TransitionInfo* pData;
-    int32_t iSize;
+    TransitionInfo* m_transitions_m_data;
+    int32_t m_transitions_m_size;
     uint8_t ucPad1c[5];
-    bool bHasTimeBounded;
+    bool m_hasTimeBoundedTransitions;
 };
 
-struct ByteArray {
-    uint8_t* pData;
-    int32_t iSize;
-    int32_t iCapacityAndFlags;
+struct hkArray_unsigned_char {
+    uint8_t* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 struct hkbStateMachine {
     uint8_t ucPad00[0x130];
-    float fTimeInState;
+    float m_timeInState;
 
-    void updateTransitionIntervalsForTime(float afTimestep, const TransitionInfoArray* apTransitions, ByteArray& arFlags);
+    void updateTransitionIntervalsForTime(float afTimestep, const TransitionInfoArray* apTransitions, hkArray_unsigned_char& arFlags);
 };
 
 void hkbStateMachine::updateTransitionIntervalsForTime(
     float timestep,
     const TransitionInfoArray* transitions,
-    ByteArray& flags) {
-    if (transitions && transitions->bHasTimeBounded) {
-        int32_t iCount = transitions->iSize;
+    hkArray_unsigned_char& flags) {
+    if (transitions && transitions->m_hasTimeBoundedTransitions) {
+        int32_t iCount = transitions->m_transitions_m_size;
         for (int32_t i = 0; i < iCount; ++i) {
-            const TransitionInfo& rkInfo = transitions->pData[i];
-            uint8_t& rucFlag = flags.pData[i];
+            const TransitionInfo& rkInfo = transitions->m_transitions_m_data[i];
+            uint8_t& rucFlag = flags.m_data[i];
 
-            if ((rkInfo.ucFlags & 2) && rkInfo.iToEventId == -1 && rkInfo.iToEventId2 == -1) {
-                if (fTimeInState + timestep >= rkInfo.fToTimeMin &&
-                    (rkInfo.fToTimeMax <= 0.0f || fTimeInState <= rkInfo.fToTimeMax)) {
+            if ((rkInfo.ucFlags & 2) && rkInfo.m_initiateInterval_m_enterEventId == -1 && rkInfo.m_initiateInterval_m_exitEventId == -1) {
+                if (m_timeInState + timestep >= rkInfo.m_initiateInterval_m_enterTime &&
+                    (rkInfo.m_initiateInterval_m_exitTime <= 0.0f || m_timeInState <= rkInfo.m_initiateInterval_m_exitTime)) {
                     rucFlag |= 2;
                 } else {
                     rucFlag &= ~2;
                 }
             }
 
-            if ((rkInfo.ucFlags & 1) && rkInfo.iFromEventId == -1 && rkInfo.iFromEventId2 == -1) {
-                if (fTimeInState + timestep >= rkInfo.fFromTimeMin &&
-                    (rkInfo.fFromTimeMax <= 0.0f || fTimeInState <= rkInfo.fFromTimeMax)) {
+            if ((rkInfo.ucFlags & 1) && rkInfo.m_triggerInterval_m_enterEventId == -1 && rkInfo.m_triggerInterval_m_exitEventId == -1) {
+                if (m_timeInState + timestep >= rkInfo.m_triggerInterval_m_enterTime &&
+                    (rkInfo.m_triggerInterval_m_exitTime <= 0.0f || m_timeInState <= rkInfo.m_triggerInterval_m_exitTime)) {
                     rucFlag |= 1;
                 } else {
                     rucFlag &= ~1;

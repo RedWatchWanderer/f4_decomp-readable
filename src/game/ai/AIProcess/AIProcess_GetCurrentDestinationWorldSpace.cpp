@@ -34,7 +34,7 @@ public:
     PACKAGE_DATA PackData;
     TESPackageData* pPackData;
     PackageLocation* pPackLoc;
-    PackageTarget* pPackTarget;
+    PackageTarget* pPackTarg;
     BGSIdleCollection* pIdleCollection;
     PackageSchedule schedule;
     ConditionItem* conditions;

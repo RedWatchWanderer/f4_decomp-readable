@@ -51,32 +51,32 @@
 
 // @f4 0x1414dc4b0  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSystem.cpp:168
 struct Item {
-    uint64_t unk00;
+    uint64_t m_shape;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t key;
-    uint64_t unk28;
+    uint64_t m_name;
+    uint64_t m_userData;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t m_localFrame;
 };
 
 struct Container {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_materials_m_data;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_motionProperties_m_data;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_motionCinfos_m_data;
     uint64_t unk38;
-    Item* items;
-    int32_t count;
-    int32_t unk4c;
+    Item* m_bodyCinfos_m_data;
+    int32_t m_bodyCinfos_m_size;
+    int32_t m_bodyCinfos_m_capacityAndFlags;
 };
 
 int hkString_strCmp(uint64_t key, void* context);
@@ -84,11 +84,11 @@ int hkString_strCmp(uint64_t key, void* context);
 int32_t* hknpPhysicsSystemData_findBodyByName(Container* container, int32_t* result, void* context)
 {
     int index = 0;
-    if (container->count > 0)
+    if (container->m_bodyCinfos_m_size > 0)
     {
         do
         {
-            uint64_t key = container->items[index].key & ~1ull;
+            uint64_t key = container->m_bodyCinfos_m_data[index].m_name & ~1ull;
             int compare;
             if (key != 0)
             {
@@ -105,7 +105,7 @@ int32_t* hknpPhysicsSystemData_findBodyByName(Container* container, int32_t* res
                 return result;
             }
             ++index;
-        } while (index < container->count);
+        } while (index < container->m_bodyCinfos_m_size);
     }
     *result = 0x7fffffff;
     return result;
@@ -2557,14 +2557,14 @@ struct hknpMotionProperties;
 
 struct hknpMotionProperties
 {
-    int m0; // +0x0
+    int m_isExclusive; // +0x0
 };
 
 void hknpMotionProperties_setPreset(hknpMotionProperties*, void*, float, float);
 
 void* hknpMotionProperties_ctor_hknpMotionPropertiesId(hknpMotionProperties* apArg1, void* preset)
 {
-    apArg1->m0 = 0;
+    apArg1->m_isExclusive = 0;
     hknpMotionProperties_setPreset(apArg1, preset, 9.81f, 1.0f);
     return apArg1;
 }
@@ -3161,7 +3161,7 @@ class hkpConstraintData;
 template<class T>
 class hkRefPtr {
 public:
-    T* m_pRef;
+    T* m_pntr;
 };
 
 template<class TEnum, class TStorage>
@@ -3196,7 +3196,7 @@ extern "C" hknpConstraintCinfo& hkArrayBase_hknpConstraintCinfo_expandOne(hkArra
 
     hknpConstraintCinfo* pItem = &pArray->m_data[pArray->m_size];
     if (pItem) {
-        pItem->m_constraintData.m_pRef = NULL;
+        pItem->m_constraintData.m_pntr = NULL;
         pItem->m_flags.m_flags = 0;
     }
 
@@ -3349,31 +3349,31 @@ struct hknpMotionCinfo
 {
     __m128 unk00;
     __m128 unk10;
-    __m128 unk20;
-    __m128 unk30;
-    __m128 unk40;
-    __m128 unk50;
-    __m128 unk60;
+    __m128 m_inverseInertiaLocal;
+    __m128 m_centerOfMassWorld;
+    __m128 m_orientation;
+    __m128 m_linearVelocity;
+    __m128 m_angularVelocity;
 };
 
-struct EntryArray
+struct hkArrayBase_hknpMotionCinfo
 {
-    hknpMotionCinfo* data;
-    int32_t size;
-    uint32_t capacityBits;
+    hknpMotionCinfo* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-void hkArrayBase_hknpMotionCinfo_pushBack(EntryArray* array, void* alloc, const hknpMotionCinfo* t)
+void hkArrayBase_hknpMotionCinfo_pushBack(hkArrayBase_hknpMotionCinfo* array, void* alloc, const hknpMotionCinfo* t)
 {
-    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, (QwordArray*)array, 0x70);
 
-    hknpMotionCinfo* slot = array->data + array->size;
+    hknpMotionCinfo* slot = array->m_data + array->m_size;
     if (slot != 0)
         *slot = *t;
 
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArrayBase_hknpMotionCinfo_pushBack
 
@@ -3555,18 +3555,18 @@ namespace ns_hkArrayBase_reserve_hknpConstraintIdDiscriminant {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashTable
+struct hkArrayBase
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArrayBase_reserve_hknpConstraintIdDiscriminant(HashTable* table, HashSlot* slot, void* alloc, int n)
+HashSlot* hkArrayBase_reserve_hknpConstraintIdDiscriminant(hkArrayBase* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -3634,18 +3634,18 @@ namespace ns_hkArrayBase_hknpMotionCinfo_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashTable
+struct hkArrayBase_hknpMotionCinfo
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArrayBase_hknpMotionCinfo_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
+HashSlot* hkArrayBase_hknpMotionCinfo_reserve(hkArrayBase_hknpMotionCinfo* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -3666,18 +3666,18 @@ namespace ns_hkArrayBase_hknpMotionId_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashTable
+struct hkArrayBase_hknpMotionId
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArrayBase_hknpMotionId_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
+HashSlot* hkArrayBase_hknpMotionId_reserve(hkArrayBase_hknpMotionId* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -3695,24 +3695,24 @@ HashSlot* hkArrayBase_hknpMotionId_reserve(HashTable* table, HashSlot* slot, voi
 
 // @f4 0x1414e1450  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpMaterial_reserve {
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hknpMaterial
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserve(LocalHashSlot* slot, void* key, LocalHashTable* table, int capacity, int mode);
+void hkArrayUtil_reserve(hkResult* slot, void* key, hkArrayBase_hknpMaterial* table, int capacity, int mode);
 
-LocalHashSlot* hkArrayBase_hknpMaterial_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hknpMaterial_reserve(hkArrayBase_hknpMaterial* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -3722,7 +3722,7 @@ LocalHashSlot* hkArrayBase_hknpMaterial_reserve(LocalHashTable* table, LocalHash
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -4373,8 +4373,8 @@ public:
     hknpConstraintCinfo() : m_flags(0) {}
 
     hkRefPtr<hkpConstraintData> m_constraintData;
-    hknpBodyId                  m_bodyIdA;
-    hknpBodyId                  m_bodyIdB;
+    hknpBodyId                  m_bodyA;
+    hknpBodyId                  m_bodyB;
     unsigned char               m_flags;
 };
 
@@ -4415,8 +4415,8 @@ struct QwordArray;
 
 struct hknpMotionProperties
 {
-    uint32_t unk00;
-    uint32_t unk04;
+    uint32_t m_isExclusive;
+    uint32_t m_flags;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -4426,32 +4426,32 @@ struct hknpMotionProperties
     uint64_t unk38;
 };
 
-struct EntryArray
+struct hkArray_hknpMotionProperties
 {
-    hknpMotionProperties* data;
-    int32_t size;
-    uint32_t flags;
+    hknpMotionProperties* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 void hknpMotionProperties_setPreset(hknpMotionProperties* entry, int flag, float gravity, float scale);
 
-hknpMotionProperties* hkArray_hknpMotionProperties_hkContainerHeapAllocator_expandOne(EntryArray* array)
+hknpMotionProperties* hkArray_hknpMotionProperties_hkContainerHeapAllocator_expandOne(hkArray_hknpMotionProperties* array)
 {
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (QwordArray*)array, 0x40);
 
-    hknpMotionProperties* entry = array->data + array->size;
+    hknpMotionProperties* entry = array->m_data + array->m_size;
     if (entry != 0)
     {
         float scale = 1.0f;
         float gravity = 9.81f;
-        entry->unk00 = 0;
+        entry->m_isExclusive = 0;
         hknpMotionProperties_setPreset(entry, hknpMotionPropertiesId::PRESET_DYNAMIC, gravity, scale);
     }
 
-    return array->data + array->size++;
+    return array->m_data + array->m_size++;
 }
 }   // namespace ns_hkArray_hknpMotionProperties_hkContainerHeapAllocator_expandOne
 
@@ -4493,33 +4493,33 @@ struct hknpMotionCinfo
 {
     __m128 unk00;
     __m128 unk10;
-    __m128 unk20;
-    __m128 unk30;
-    __m128 unk40;
-    __m128 unk50;
-    __m128 unk60;
+    __m128 m_inverseInertiaLocal;
+    __m128 m_centerOfMassWorld;
+    __m128 m_orientation;
+    __m128 m_linearVelocity;
+    __m128 m_angularVelocity;
 };
 
-struct EntryArray
+struct hkArray_hknpMotionCinfo
 {
-    hknpMotionCinfo* data;
-    int32_t size;
-    uint32_t capacityBits;
+    hknpMotionCinfo* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-void hkArray_hknpMotionCinfo_hkContainerHeapAllocator_pushBack(EntryArray* array, const hknpMotionCinfo* e)
+void hkArray_hknpMotionCinfo_hkContainerHeapAllocator_pushBack(hkArray_hknpMotionCinfo* array, const hknpMotionCinfo* e)
 {
-    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (QwordArray*)array, 0x70);
 
-    hknpMotionCinfo* slot = array->data + array->size;
+    hknpMotionCinfo* slot = array->m_data + array->m_size;
     if (slot != 0)
         *slot = *e;
 
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArray_hknpMotionCinfo_hkContainerHeapAllocator_pushBack
 
@@ -4853,8 +4853,8 @@ class hknpConstraintCinfo
 {
 public:
     hkRefPtr<hkpConstraintData> m_constraintData;
-    hknpBodyId                  m_bodyIdA;
-    hknpBodyId                  m_bodyIdB;
+    hknpBodyId                  m_bodyA;
+    hknpBodyId                  m_bodyB;
     unsigned char               m_flags;
 };
 
@@ -5014,25 +5014,25 @@ namespace ns_hkArray_reserve_hknpConstraintIdDiscriminant {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArray
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArray_reserve_hknpConstraintIdDiscriminant(LocalHashTable* table, LocalHashSlot* slot, int size)
+hkResult* hkArray_reserve_hknpConstraintIdDiscriminant(hkArray* table, hkResult* slot, int size)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < size)
     {
         const int doubled = count * 2;
@@ -5042,7 +5042,7 @@ LocalHashSlot* hkArray_reserve_hknpConstraintIdDiscriminant(LocalHashTable* tabl
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }

@@ -71,11 +71,11 @@ struct Record
     unsigned __int64 unk28;
     unsigned __int64 unk30;
     unsigned __int64 unk38;
-    float value;
+    float m_duration;
 };
 float hkaDefaultAnimatedReferenceFrame_getDuration(const Record* record)
 {
-    return record->value;
+    return record->m_duration;
 }
 
 // @f4 0x141f9f2c0  Havok/animation/animation/motion/default/hkaDefaultAnimatedReferenceFrame.cpp:174

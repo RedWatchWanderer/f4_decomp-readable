@@ -690,8 +690,8 @@ struct BSReadWriteLock
     void BSReadWriteLock_LockForRead() throw();     // LockForWrite
     void BSReadWriteLock_UnlockRead() throw();     // UnlockWrite
 
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
+    uint32_t uiWriterThread;
+    volatile uint32_t uiLock;
 };
 
 struct BSAutoWriteLock
@@ -767,8 +767,8 @@ struct BSReadWriteLock
     void BSReadWriteLock_LockForWrite() throw();     // LockForWrite
     void UnlockWrite() throw();
 
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
+    uint32_t uiWriterThread;
+    volatile uint32_t uiLock;
 };
 
 struct BSAutoWriteLock
@@ -783,13 +783,13 @@ struct BSAutoWriteLock
     BSReadWriteLock* lock;
 };
 
-struct UseRolloverSource
+struct BSTValueEventSource_MultiActivateUseRolloverEvent
 {
     void BSTValueEventSource_MultiActivateUseRolloverEvent_BroadcastEvent() throw();       // BroadcastEvent
     char pad00[0xc];
-    uint8_t pending;                    // 0x0c
+    uint8_t OptionalValue_hasValue;                    // 0x0c
     char pad0d[3];
-    BSSpinLock lock;                    // 0x10
+    BSSpinLock DataLock;                    // 0x10
 };
 
 void BSTArray_DestructItems_MultiActivateManager(void* array, uint32_t start, uint32_t count) throw();   // ButtonInfo DestructItems
@@ -804,7 +804,7 @@ struct ButtonsArray
         LocalButtonInfo* heap;
         LocalButtonInfo local[4];
     };
-    uint32_t size;
+    uint32_t iSize;
     char pad[4];
 
     LocalButtonInfo* Data() { return (capacity & 0x80000000) ? local : heap; }
@@ -812,8 +812,8 @@ struct ButtonsArray
     {
         if (Data())
         {
-            BSTArray_DestructItems_MultiActivateManager(this, 0, size);
-            size = 0;
+            BSTArray_DestructItems_MultiActivateManager(this, 0, iSize);
+            iSize = 0;
         }
     }
 };
@@ -827,7 +827,7 @@ public:
     BSReadWriteLock RWLock;             // 0x14
     char pad1c[0x38 - 0x1c];
     ButtonsArray ButtonsDataA;    // 0x38
-    UseRolloverSource UseRollover; // 0xc8
+    BSTValueEventSource_MultiActivateUseRolloverEvent UseRollover; // 0xc8
     bool ButtonsActive;                 // 0xe0
     bool ButtonsDirty;                  // 0xe1
 };
@@ -837,9 +837,9 @@ void MultiActivateManager::ClearButtons()
 {
     BSAutoWriteLock writeLock(&RWLock);
     {
-        BSAutoLock<BSSpinLock> spinLock(UseRollover.lock);
-        if (UseRollover.pending)
-            UseRollover.pending = 0;
+        BSAutoLock<BSSpinLock> spinLock(UseRollover.DataLock);
+        if (UseRollover.OptionalValue_hasValue)
+            UseRollover.OptionalValue_hasValue = 0;
         UseRollover.BSTValueEventSource_MultiActivateUseRolloverEvent_BroadcastEvent();
     }
     ButtonsActive = false;
@@ -873,14 +873,14 @@ struct MultiActivateManager {
     bool MultiActivateManager_SetButtonArrayIfDifferent(Item* item);
 
     uint8_t unk00[0x14];
-    BSReadWriteLock lock;
+    BSReadWriteLock RWLock;
     uint8_t unk1c[0x1c];
     uint8_t set[8];
 };
 
 // Adds the item under the write lock; false when it was already present.
 bool MultiActivateManager::MultiActivateManager_SetButtonArrayIfDifferent(Item* arButtonsA) {
-    WriteGuard guard(&lock);
+    WriteGuard guard(&RWLock);
     ItemSet* items = reinterpret_cast<ItemSet*>(set);
     bool added;
     if (!UIUtils_ArraysEqual_MultiActivateManager(items, arButtonsA)) {
@@ -1159,15 +1159,15 @@ struct BSTOptional {
     BSTOptional& operator=(const T& a_value)
     {
         if (hasValue) {
-            value = a_value;
+            AlignedBuffer = a_value;
         } else {
-            value = a_value;
+            AlignedBuffer = a_value;
             hasValue = true;
         }
         return *this;
     }
 
-    T value;
+    T AlignedBuffer;
     bool hasValue;
 };
 
@@ -1434,11 +1434,11 @@ private:
 
 struct Event
 {
-    Event() : active(false) {}
-    Event(uint32_t value, bool active) : value(value), active(active) {}
+    Event() : OptionalValue_hasValue(false) {}
+    Event(uint32_t value, bool active) : OptionalValue_AlignedBuffer(value), OptionalValue_hasValue(active) {}
 
-    uint32_t value;
-    bool active;
+    uint32_t OptionalValue_AlignedBuffer;
+    bool OptionalValue_hasValue;
 };
 
 struct EventDispatcher
@@ -1472,22 +1472,22 @@ static inline EventSource* GetEventSource()
     return BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent;
 }
 
-struct Notifier
+struct BSTValueEventSource_MultiActivateUseRolloverEvent
 {
     void BSTValueEventSource_MultiActivateUseRolloverEvent_BroadcastEvent();
 
     uint8_t unknown000[0x8];
-    uint32_t value;
-    bool enabled;
-    BSSpinLock lock;
+    uint32_t OptionalValue_AlignedBuffer;
+    bool OptionalValue_hasValue;
+    BSSpinLock DataLock;
 };
 
-void Notifier::BSTValueEventSource_MultiActivateUseRolloverEvent_BroadcastEvent()
+void BSTValueEventSource_MultiActivateUseRolloverEvent::BSTValueEventSource_MultiActivateUseRolloverEvent_BroadcastEvent()
 {
-    AutoLock guard(lock);
-    if (enabled)
+    AutoLock guard(DataLock);
+    if (OptionalValue_hasValue)
     {
-        Event event(value, true);
+        Event event(OptionalValue_AlignedBuffer, true);
         GetEventSource()->dispatcher.BSTEventSource_MultiActivateUseRolloverEvent_Notify(&event);
     }
     else
@@ -1504,15 +1504,15 @@ namespace ns_BSTValueEventSource_CompanionMenuEnabled_ClearValue {
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct Owner {
+struct BSTValueEventSource_CompanionMenuEnabled {
     uint64_t unk00;
-    uint8_t unk08;
-    bool pending;
+    uint8_t OptionalValue_AlignedBuffer;
+    bool OptionalValue_hasValue;
     uint16_t unk0A;
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
-void BSTValueEventSource_CompanionMenuEnabled_BroadcastEvent(Owner* self);
+void BSTValueEventSource_CompanionMenuEnabled_BroadcastEvent(BSTValueEventSource_CompanionMenuEnabled* self);
 
 struct Locker {
     Locker(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
@@ -1533,11 +1533,11 @@ struct Locker {
     BSSpinLock* lock;
 };
 
-void BSTValueEventSource_CompanionMenuEnabled_ClearValue(Owner* self)
+void BSTValueEventSource_CompanionMenuEnabled_ClearValue(BSTValueEventSource_CompanionMenuEnabled* self)
 {
-    Locker locker(&self->lock);
-    if (self->pending) {
-        self->pending = false;
+    Locker locker(&self->DataLock);
+    if (self->OptionalValue_hasValue) {
+        self->OptionalValue_hasValue = false;
     }
     BSTValueEventSource_CompanionMenuEnabled_BroadcastEvent(self);
 }
@@ -1696,21 +1696,21 @@ struct BSAutoLock {
 // A value that may be absent.  src: modding community (Buffout 4 PDB)
 template <class T>
 struct BSTOptional {
-    bool operator==(const T& other) const { return HasValue() && value == other; }
+    bool operator==(const T& other) const { return HasValue() && AlignedBuffer == other; }
     bool HasValue() const { return hasValue; }
 
     BSTOptional& operator=(const T& other)
     {
         if (HasValue()) {
-            value = other;
+            AlignedBuffer = other;
         } else {
-            new (&value) T(other);
+            new (&AlignedBuffer) T(other);
             hasValue = true;
         }
         return *this;
     }
 
-    T value;
+    T AlignedBuffer;
     bool hasValue;
 };
 
@@ -1735,7 +1735,7 @@ struct BSTValueEvent {
     BSTValueEvent() { optionalValue.hasValue = false; }
     explicit BSTValueEvent(const ValueType& value)
     {
-        optionalValue.value = value;
+        optionalValue.AlignedBuffer = value;
         optionalValue.hasValue = true;
     }
 
@@ -1760,7 +1760,7 @@ public:
 // Asks a value source for its value: the sink to send it to.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueRequestEvent {
-    BSTEventSink<BSTValueEvent<Event> >* requester;
+    BSTEventSink<BSTValueEvent<Event> >* rValueEventSink;
 };
 
 // Keeps the latest value of an event and sends it to whoever asks.  src: RTTI
@@ -1771,18 +1771,18 @@ public:
 
     BSEventNotifyControl ProcessEvent(const BSTValueRequestEvent<Event>& event, BSTEventSource<BSTValueRequestEvent<Event> >* source);
 
-    BSTOptional<ValueType> optionalValue;
-    BSSpinLock dataLock;
+    BSTOptional<ValueType> OptionalValue;
+    BSSpinLock DataLock;
 };
 
 // Sends the held value (or none) to the sink that asked.  src: modding community (Buffout 4 PDB)
 template <>
 BSEventNotifyControl BSTValueEventSource<MultiActivateUseRolloverEvent>::ProcessEvent(const BSTValueRequestEvent<MultiActivateUseRolloverEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<MultiActivateUseRolloverEvent> >* source)
 {
-    BSAutoLock locker(dataLock);
-    BSTEventSink<BSTValueEvent<MultiActivateUseRolloverEvent> >* requester = arEvent.requester;
-    if (optionalValue.HasValue()) {
-        requester->ProcessEvent(BSTValueEvent<MultiActivateUseRolloverEvent>(optionalValue.value), 0);
+    BSAutoLock locker(DataLock);
+    BSTEventSink<BSTValueEvent<MultiActivateUseRolloverEvent> >* requester = arEvent.rValueEventSink;
+    if (OptionalValue.HasValue()) {
+        requester->ProcessEvent(BSTValueEvent<MultiActivateUseRolloverEvent>(OptionalValue.AlignedBuffer), 0);
     } else {
         requester->ProcessEvent(BSTValueEvent<MultiActivateUseRolloverEvent>(), 0);
     }

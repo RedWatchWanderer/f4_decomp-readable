@@ -144,10 +144,10 @@ extern "C" bool BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilt
 extern "C" bool BSPathingLocation_GetFastNavMeshTriLocation(const void* location, void* result);
 
 struct BSFastNavmeshTriLocation {
-    uint64_t tri;
-    uint16_t flags;
+    uint64_t pNavMesh;
+    uint16_t usTriangle;
     uint8_t pad0A[6];
-    float position[3];
+    float Location[3];
 };
 
 struct FindTriangleForLocationTraversableFilter {
@@ -156,7 +156,7 @@ struct FindTriangleForLocationTraversableFilter {
 
 struct CombatPathingRequest {
     uint8_t data[0xdc];
-    uint8_t flagsByte;
+    uint8_t ActorAttributes_ucTraversalFlags;
     uint8_t padDD[0x23];
 };
 
@@ -171,18 +171,18 @@ public:
 void CombatPathingGoalPolicyLocation::SetupGoal(CombatPathingRequest* apRequest)
 {
     FindTriangleForLocationTraversableFilter filter;
-    FindTriangleForLocationTraversableFilter_ctor(&filter, apRequest->flagsByte, 0.0f, 64.0f);
+    FindTriangleForLocationTraversableFilter_ctor(&filter, apRequest->ActorAttributes_ucTraversalFlags, 0.0f, 64.0f);
 
     void* location = reinterpret_cast<uint8_t*>(apRequest) + 0x58;
     if (!BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(location, &filter) || !BSPathingLocation_GetFastNavMeshTriLocation(location, &Goal)) {
         float x = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(location) + 0);
         float y = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(location) + 4);
         float z = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(location) + 8);
-        Goal.tri = 0;
-        Goal.flags = 0xffff;
-        Goal.position[0] = x;
-        Goal.position[1] = y;
-        Goal.position[2] = z;
+        Goal.pNavMesh = 0;
+        Goal.usTriangle = 0xffff;
+        Goal.Location[0] = x;
+        Goal.Location[1] = y;
+        Goal.Location[2] = z;
     }
 }
 
@@ -213,13 +213,13 @@ struct CombatPathingGoalPolicyStandard
     void CombatPathingGoalPolicyStandard_Setup(CombatNavmeshSearch* owner);
 
     CombatNavmeshSearch* pSearch; // 0x00
-    uint8_t              data[8]; // 0x08
+    uint8_t              Goal_pNavMesh[8]; // 0x08
 };
 
 void CombatPathingGoalPolicyStandard::CombatPathingGoalPolicyStandard_Setup(CombatNavmeshSearch* apSearch)
 {
     pSearch = apSearch;
-    BSPathingLocation_GetFastNavMeshTriLocation(&apSearch->pBuilder->part, data);
+    BSPathingLocation_GetFastNavMeshTriLocation(&apSearch->pBuilder->part, Goal_pNavMesh);
 }
 }   // namespace ns_CombatPathingGoalPolicyStandard_Setup
 
@@ -280,7 +280,7 @@ public:
     void* Vertices_pBuffer;                   // 0x10
     void* unk18;                   // 0x18
     void* unk20;                   // 0x20
-    BSNavmeshTriangle* pTriangles; // 0x28
+    BSNavmeshTriangle* Triangles_pBuffer; // 0x28
 };
 
 namespace BSPathingLockDataUtils
@@ -347,7 +347,7 @@ public:
 // block after the walk check and lets the edge check jump forward to it.
 static inline bool CanCrossTriangle(const CombatPathingSearchPolicyStandard& arPolicy, const BSFastNavmeshEdgeHandle& arEndEdge, float& arfIgnore)
 {
-    const BSNavmeshTriangle& rTriangle = arEndEdge.pNavMesh->pTriangles[arEndEdge.usTriangle];
+    const BSNavmeshTriangle& rTriangle = arEndEdge.pNavMesh->Triangles_pBuffer[arEndEdge.usTriangle];
     if ((arPolicy.bLargeActor && (rTriangle.usTriangleFlags & NAVMESH_TRIANGLE_NO_LARGE_ACTOR)) ||
         (!arPolicy.bCanSwim && !arPolicy.bCanFloat && (rTriangle.usTriangleFlags & NAVMESH_TRIANGLE_SWIM_WATER)) ||
         (!arPolicy.bCanFloat && (rTriangle.usTriangleFlags & NAVMESH_TRIANGLE_FLOAT_WATER)) ||
@@ -392,7 +392,7 @@ struct CombatPathingRequest
 struct CombatNavmeshSearch
 {
     uint8_t         unk000[0x170];
-    CombatPathingRequest* data; // 0x170
+    CombatPathingRequest* spRequest; // 0x170
 };
 
 bool BSPathingRequest_GetLargeCreature(CombatPathingRequest* data);
@@ -403,23 +403,23 @@ struct CombatPathingSearchPolicyStandard
     void CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(CombatNavmeshSearch* source);
 
     CombatNavmeshSearch* pSearch; // 0x00
-    CombatPathingRequest*   data;   // 0x08
+    CombatPathingRequest*   pRequest;   // 0x08
     uint8_t           bBackwardSearch;
-    bool              valid;  // 0x11
-    bool              flag0;  // 0x12
-    bool              flag1;  // 0x13
-    bool              flag3;  // 0x14
+    bool              bLargeActor;  // 0x11
+    bool              bCanWalk;  // 0x12
+    bool              bCanSwim;  // 0x13
+    bool              bCanFloat;  // 0x14
 };
 
 // Captures the source, its data and the data's flags.
 void CombatPathingSearchPolicyStandard::CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(CombatNavmeshSearch* apSearch)
 {
     pSearch = apSearch;
-    data = apSearch->data;
-    valid = BSPathingRequest_GetLargeCreature(data);
-    flag0 = data->flag0;
-    flag1 = data->flag1;
-    flag3 = data->flag3;
+    pRequest = apSearch->spRequest;
+    bLargeActor = BSPathingRequest_GetLargeCreature(pRequest);
+    bCanWalk = pRequest->flag0;
+    bCanSwim = pRequest->flag1;
+    bCanFloat = pRequest->flag3;
 }
 }   // namespace ns_CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch
 
@@ -548,10 +548,10 @@ bool Actor_FightsInWater(Actor* actor);
 struct ActorStateSnapshot
 {
     uint8_t pad00[0x11];
-    bool flag11;  // 0x11
-    bool flag12;  // 0x12
-    bool flag13;  // 0x13
-    bool flag14;  // 0x14
+    bool bLargeActor;  // 0x11
+    bool bCanWalk;  // 0x12
+    bool bCanSwim;  // 0x13
+    bool bCanFloat;  // 0x14
 
     void CombatPathingSearchPolicyStandard_Setup_Actor(Actor* actor);
 };
@@ -561,10 +561,10 @@ void ActorStateSnapshot::CombatPathingSearchPolicyStandard_Setup_Actor(Actor* ac
 {
     if (actor)
     {
-        flag11 = Actor_UsesLargeActorPathing(actor);
-        flag12 = Actor_DoesWalk(actor);
-        flag13 = Actor_FightsInWater(actor);
-        flag14 = actor->DoesFloat();
+        bLargeActor = Actor_UsesLargeActorPathing(actor);
+        bCanWalk = Actor_DoesWalk(actor);
+        bCanSwim = Actor_FightsInWater(actor);
+        bCanFloat = actor->DoesFloat();
     }
 }
 
@@ -611,7 +611,7 @@ struct ResolverObj {
 // owner object passed in rcx
 struct OwnerObj {
     void* unused0;
-    ResultObj* result;
+    ResultObj* pRequest;
     char identifier[5];
 };
 
@@ -629,7 +629,7 @@ void CombatPathingSearchPolicyStandard_LoadGame(OwnerObj* owner, SinkObj* sink)
 
     ResultObj* result = nullptr;
     resolver.vtbl->get(&resolver, &result);
-    owner->result = result;
+    owner->pRequest = result;
 
     BGSLoadGameBuffer_LoadDataEndian(sink, &owner->identifier[0], 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(sink, &owner->identifier[1], 1, 1);
@@ -704,8 +704,8 @@ extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void *table, vo
 struct FormStub
 {
     void *vtable;
-    unsigned int unk08;
-    volatile unsigned int flags;   // +0x0c: a volatile member of the type, not a volatile local
+    unsigned int NameID_uiDir;
+    volatile unsigned int Ctrl;   // +0x0c: a volatile member of the type, not a volatile local
 };
 
 // src: reasoned name - tests a form's flag bits and, for two of them, records the form in the shared table
@@ -713,11 +713,11 @@ bool RecordFormInFlagRange(void *self, FormStub **aHandle)
 {
     FormStub *form = *aHandle;
     char *table = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    unsigned int bits = form->flags & 0x70000000;
+    unsigned int bits = form->Ctrl & 0x70000000;
 
     if (bits == 0x10000000 || bits == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(table + 0x100, form);
-        (void)form->flags;
+        (void)form->Ctrl;
     }
 
     return true;

@@ -506,10 +506,10 @@ public:
     ENUM_FORM_ID GetFormType() const { return (ENUM_FORM_ID)cFormType; }
 
     void* __vftable;
-    uint64_t pSourceFiles;
+    uint64_t SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
-    uint16_t iFormFlags2;
+    uint16_t sInGameFormFlags;
     uint8_t cFormType;
 };
 
@@ -619,14 +619,14 @@ template <class T, class RefManager>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer(const BSTSmartPointer& aRhs) : pObject(aRhs.pObject)
+    BSTSmartPointer(const BSTSmartPointer& aRhs) : pPtr(aRhs.pPtr)
     {
-        if (pObject)
-            _InterlockedIncrement(&pObject->uiRefCount);
+        if (pPtr)
+            _InterlockedIncrement(&pPtr->uiRefCount);
     }
     ~BSTSmartPointer();
 
-    T* pObject;
+    T* pPtr;
 };
 
 class TESObjectREFR
@@ -831,11 +831,11 @@ public:
 
 struct BaseLoadedInventoryModel
 {
-    TESForm* pItem;
+    TESForm* spItemBase;
     uint64_t pModelObj;
     NiPointer<NiAVObject> spModel;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t PanMinima;
+    uint64_t PanMaxima;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
@@ -880,9 +880,9 @@ public:
     uint32_t unk24;
     uint64_t unk28;
     void* LoadedModelsA_pBuffer;
-    uint32_t LoadedModelsA_uiCapacity;
+    uint32_t LoadedModelsA_iAllocSize;
     uint32_t unk3c;
-    uint32_t LoadedModelsA_uiSize;
+    uint32_t LoadedModelsA_iSize;
     NiPoint3 InitialPosition;
     NiPoint3 StoredPostion;
     NiMatrix3 InitialRotation;
@@ -901,9 +901,9 @@ static_assert(sizeof(LoadedInventoryModel) == 0xa0, "layout");
 // src: PC_PDB_2019 0x14128d350
 void Inventory3DManager::UnloadModel(LoadedInventoryModel& aLoadedModel)
 {
-    TESBoundObject* pboundObj = GetBoundObj(aLoadedModel.pItem);
+    TESBoundObject* pboundObj = GetBoundObj(aLoadedModel.spItemBase);
     if (pboundObj) {
-        ENUM_FORM_ID etype = aLoadedModel.pItem->GetFormType();
+        ENUM_FORM_ID etype = aLoadedModel.spItemBase->GetFormType();
         if (etype == ENUM_FORM_ID(0x19) || etype == ENUM_FORM_ID(0x7b) || etype == ENUM_FORM_ID(0x15)) {
             pboundObj->UnClone3D(0);
         } else if (etype != ENUM_FORM_ID(0x1e)) {
@@ -971,33 +971,33 @@ inline MemoryManager &GetMemoryManager() {
   return *reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
 }
 
-struct Entry {
-  NiAVObject *key;
-  NiNode *value;
-  Entry *next;
+struct BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr {
+  NiAVObject *Key;
+  NiNode *Value;
+  BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *pNext;
 };
-extern Entry BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
+extern BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
 extern void BSTScatterTableBase_dtor_NiAVObject_NiNode(void *table);
 
 struct ScatterBase {
-  unsigned pad08, capacity, freeList, freeCount;
-  Entry *sentinel;
-  ScrapHeap *allocator;
-  Entry *entries;
+  unsigned pad08, uiSize, uiFree, uiLastFree;
+  BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *pTerminator;
+  ScrapHeap *pThreadScrapHeap;
+  BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *pTable;
   ~ScatterBase() { BSTScatterTableBase_dtor_NiAVObject_NiNode(this); }
 };
 struct ScatterTable {
   void *pad00;
   ScatterBase table;
 };
-static inline bool IsEmpty(Entry *p, Entry *end) { return p < end && !p->next; }
-static inline Entry *Seek(Entry *p, Entry *end) {
+static inline bool IsEmpty(BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *p, BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *end) { return p < end && !p->pNext; }
+static inline BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *Seek(BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *p, BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *end) {
   while (IsEmpty(p, end))
     ++p;
   return p;
 }
 struct Cursor {
-  Entry *p, *limit;
+  BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *p, *limit;
   Cursor() : p(0), limit(0) {}
 };
 struct Closure {
@@ -1038,28 +1038,28 @@ void Inventory3DManager::SetupItemForDisplay(TESForm *apItemBase) {
   NiAVObject *pitemModel = LoadedModelsA.back().spModel;
   if (pitemModel && apItemBase) {
     ScatterTable objsToIgnore;
-    objsToIgnore.table.capacity = 0;
-    objsToIgnore.table.freeList = 0;
-    objsToIgnore.table.freeCount = 0;
-    objsToIgnore.table.sentinel = &BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
-    objsToIgnore.table.allocator = GetMemoryManager().GetThreadScrapHeap();
-    objsToIgnore.table.entries = 0;
+    objsToIgnore.table.uiSize = 0;
+    objsToIgnore.table.uiFree = 0;
+    objsToIgnore.table.uiLastFree = 0;
+    objsToIgnore.table.pTerminator = &BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
+    objsToIgnore.table.pThreadScrapHeap = GetMemoryManager().GetThreadScrapHeap();
+    objsToIgnore.table.pTable = 0;
     ScatterBase &t = objsToIgnore.table;
     if (pitemModel->methods->IsNode(pitemModel)) {
       Closure fn = {objsToIgnore};
       BSVisit_TraverseScenegraphAVObjects_lambda_c6c95ac0(pitemModel, fn);
-      Entry *first = 0, *bound = 0;
-      if (t.entries) {
-        bound = t.entries + t.capacity;
-        first = Seek(t.entries, bound);
+      BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *first = 0, *bound = 0;
+      if (t.pTable) {
+        bound = t.pTable + t.uiSize;
+        first = Seek(t.pTable, bound);
       }
       Cursor iter;
       iter.p = first;
       iter.limit = bound;
-      Entry *limit = iter.limit;
-      Entry *end = t.entries ? t.entries + t.capacity : 0;
+      BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *limit = iter.limit;
+      BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *end = t.pTable ? t.pTable + t.uiSize : 0;
       for (; iter.p != end;) {
-        iter.p->value->methods->DetachChild(iter.p->value, iter.p->key);
+        iter.p->Value->methods->DetachChild(iter.p->Value, iter.p->Key);
         do {
           ++iter.p;
         } while (IsEmpty(iter.p, limit));
@@ -1070,18 +1070,18 @@ void Inventory3DManager::SetupItemForDisplay(TESForm *apItemBase) {
     float horizontalBoundSqr = 0, minZ = FLT_MAX, maxZ = -FLT_MAX;
     BoundsVisitor visitor = {horizontalBoundSqr, minZ, maxZ};
     BSVisit_TraverseScenegraphGeometries_lambda_cf545824(pitemModel, visitor);
-    Entry *first2 = 0, *bound2 = 0;
-    if (t.entries) {
-      bound2 = t.entries + t.capacity;
-      first2 = Seek(t.entries, bound2);
+    BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *first2 = 0, *bound2 = 0;
+    if (t.pTable) {
+      bound2 = t.pTable + t.uiSize;
+      first2 = Seek(t.pTable, bound2);
     }
     Cursor iter2;
     iter2.p = first2;
     iter2.limit = bound2;
-    Entry *limit2 = iter2.limit;
-    Entry *end2 = t.entries ? t.entries + t.capacity : 0;
+    BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *limit2 = iter2.limit;
+    BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *end2 = t.pTable ? t.pTable + t.uiSize : 0;
     for (; iter2.p != end2;) {
-      iter2.p->value->methods->AttachChild(iter2.p->value, iter2.p->key, true);
+      iter2.p->Value->methods->AttachChild(iter2.p->Value, iter2.p->Key, true);
       do {
         ++iter2.p;
       } while (IsEmpty(iter2.p, limit2));
@@ -1134,10 +1134,10 @@ public:
 class BGSModelMaterialSwap : public TESModel
 {
 public:
-    BGSMaterialSwap* GetMaterialSwap() const { return pMaterialSwap; }
-    static BGSMaterialSwap* GetSwapOf(const BGSModelMaterialSwap* apModel) { if (apModel) return apModel->pMaterialSwap; return 0; }
+    BGSMaterialSwap* GetMaterialSwap() const { return pSwapForm; }
+    static BGSMaterialSwap* GetSwapOf(const BGSModelMaterialSwap* apModel) { if (apModel) return apModel->pSwapForm; return 0; }
 
-    BGSMaterialSwap* pMaterialSwap;
+    BGSMaterialSwap* pSwapForm;
     float fColorRemappingIndex;
 };
 
@@ -1185,7 +1185,7 @@ public:
     void SetTemporary();
     unsigned int GetFormID() const { return iFormID; }
 
-    TESFileArray* pSourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -1202,7 +1202,7 @@ public:
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    BGSTransform* pPreviewTransformData;
+    BGSTransform* PreviewTransform_pTransform;
     uint64_t SoundTagComponent;
 };
 
@@ -1276,7 +1276,7 @@ public:
     virtual void SetObjectReference(TESBoundObject* apObject);
 
     uint64_t unk20[0x1c];
-    ExtraDataList* pExtraList;
+    ExtraDataList* spExtraList;
 };
 
 namespace BSResource
@@ -1292,8 +1292,8 @@ struct DBTraits
 {
     struct ArgsType
     {
-        unsigned int uiLODLevel;
-        unsigned int uiTextureCount;
+        unsigned int eLODFadeMult;
+        unsigned int uiLoadLevel;
         unsigned char ucFlags;
     };
 };
@@ -1413,8 +1413,8 @@ class BoundObjectInfo
 public:
     BoundObjectInfo(TESBoundObject* apBound, TESObjectREFR* apRef, bool abHighDetail);
 
-    TESModel* pModel;
-    unsigned int uiLODMult;
+    TESModel* pTESModel;
+    unsigned int eLODFadeMult;
 };
 }
 
@@ -1482,9 +1482,9 @@ void BSTScatterTableBase_ForEachImpl_lambda_08ce4627(const BSTScatterTableBase_M
 struct CollectMaterial
 {
     CollectMaterial() {}
-    CollectMaterial(nsInventory3DManager::NewInventoryMenuItemMaterialSwapMaterialLoadTask* apTask) : pTask(apTask) {}
+    CollectMaterial(nsInventory3DManager::NewInventoryMenuItemMaterialSwapMaterialLoadTask* apTask) : __this(apTask) {}
 
-    nsInventory3DManager::NewInventoryMenuItemMaterialSwapMaterialLoadTask* pTask;
+    nsInventory3DManager::NewInventoryMenuItemMaterialSwapMaterialLoadTask* __this;
 };
 
 struct ModIndexCaptures
@@ -1519,7 +1519,7 @@ void nsInventory3DManager::NewInventoryMenuItemLoadTask::DoRequestHandles()
     if (pBound)
     {
         ModelLoader::BoundObjectInfo info(pBound, pTempRef, true);
-        TESModel* pModel = info.pModel; // Q14: the requested model, read once
+        TESModel* pModel = info.pTESModel; // Q14: the requested model, read once
         CollectMaterial collector1; // Q14: one collector per branch
         CollectMaterial collector2;
         CollectMaterial collector3;
@@ -1537,22 +1537,22 @@ void nsInventory3DManager::NewInventoryMenuItemLoadTask::DoRequestHandles()
             TESObjectSTAT* pStat = pMemory ? new (pMemory) TESObjectSTAT : 0;
             pStat->SetTemporary();
             pStat->SetFormID(0x5c, true);
-            pStat->pPreviewTransformData = pOrigBound->GetPreviewTransform()->pTransformData;
+            pStat->PreviewTransform_pTransform = pOrigBound->GetPreviewTransform()->pTransformData;
             pBound = pStat;
             pTempRef->SetObjectReference(pStat);
             TESObjectARMO* pArmor = static_cast<TESObjectARMO*>(pOrigBound);
             if (pArmor->pWorldModel && pArmor->pWorldModel->cModel.QLength())
             {
                 pStat->model.SetModel(pArmor->pWorldModel->GetModel());
-                BGSMaterialSwap* pSwap = pArmor->pWorldModel->pMaterialSwap;
+                BGSMaterialSwap* pSwap = pArmor->pWorldModel->pSwapForm;
                 if (pSwap)
                 {
-                    pStat->model.pMaterialSwap = pSwap;
+                    pStat->model.pSwapForm = pSwap;
                     void* pTexMem = operator_new(0xd8);
                     NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapTextureLoadTask(&spMaterialSwapTextureTask, pTexMem ? new (pTexMem) NewInventoryMenuItemMaterialSwapTextureLoadTask(this) : 0);
                     void* pMatMem = operator_new(0xd0);
                     NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapMaterialLoadTask(&spMaterialSwapMaterialTask, pMatMem ? new (pMatMem) NewInventoryMenuItemMaterialSwapMaterialLoadTask(spMaterialSwapTextureTask.m_pObject) : 0);
-                    collector1.pTask = spMaterialSwapMaterialTask.m_pObject;
+                    collector1.__this = spMaterialSwapMaterialTask.m_pObject;
                     BSTScatterTableBase_ForEachImpl_lambda_08ce4627(&pSwap->materialSwapTable, collector1);
                 }
             }
@@ -1573,15 +1573,15 @@ void nsInventory3DManager::NewInventoryMenuItemLoadTask::DoRequestHandles()
                     pStat->model.SetModel(cmodelName);
                 else
                     pStat->model.SetModel(pModelBound->model.GetModel());
-                BGSMaterialSwap* pSwap = pModelBound->model.GetAsModelMaterialSwap()->pMaterialSwap;
+                BGSMaterialSwap* pSwap = pModelBound->model.GetAsModelMaterialSwap()->pSwapForm;
                 if (pSwap)
                 {
-                    pStat->model.pMaterialSwap = pSwap;
+                    pStat->model.pSwapForm = pSwap;
                     void* pTexMem = operator_new(0xd8);
                     NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapTextureLoadTask(&spMaterialSwapTextureTask, pTexMem ? new (pTexMem) NewInventoryMenuItemMaterialSwapTextureLoadTask(this) : 0);
                     void* pMatMem = operator_new(0xd0);
                     NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapMaterialLoadTask(&spMaterialSwapMaterialTask, pMatMem ? new (pMatMem) NewInventoryMenuItemMaterialSwapMaterialLoadTask(spMaterialSwapTextureTask.m_pObject) : 0);
-                    collector2.pTask = spMaterialSwapMaterialTask.m_pObject;
+                    collector2.__this = spMaterialSwapMaterialTask.m_pObject;
                     BSTScatterTableBase_ForEachImpl_lambda_08ce4627(&pSwap->materialSwapTable, collector2);
                 }
             }
@@ -1596,7 +1596,7 @@ void nsInventory3DManager::NewInventoryMenuItemLoadTask::DoRequestHandles()
                 NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapTextureLoadTask(&spMaterialSwapTextureTask, pTexMem ? new (pTexMem) NewInventoryMenuItemMaterialSwapTextureLoadTask(this) : 0);
                 void* pMatMem = operator_new(0xd0);
                 NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapMaterialLoadTask(&spMaterialSwapMaterialTask, pMatMem ? new (pMatMem) NewInventoryMenuItemMaterialSwapMaterialLoadTask(spMaterialSwapTextureTask.m_pObject) : 0);
-                collector3.pTask = spMaterialSwapMaterialTask.m_pObject;
+                collector3.__this = spMaterialSwapMaterialTask.m_pObject;
                     BSTScatterTableBase_ForEachImpl_lambda_08ce4627(&pSwap->materialSwapTable, collector3);
             }
         }
@@ -1605,8 +1605,8 @@ void nsInventory3DManager::NewInventoryMenuItemLoadTask::DoRequestHandles()
         {
             if (pBound && pBound->cFormType == 0x24)
                 pModel = &static_cast<TESObjectSTAT*>(pBound)->model;
-            args.uiLODLevel = info.uiLODMult;
-            args.uiTextureCount = 7;
+            args.eLODFadeMult = info.eLODFadeMult;
+            args.uiLoadLevel = 7;
             args.ucFlags = (args.ucFlags & ~2) | 0x3d;
             BSResource::RHandleType hmodelHandle;
             BSResource::ErrorCode eResult = TESModelDB_Request(pModel, hmodelHandle, this, args);
@@ -1618,7 +1618,7 @@ void nsInventory3DManager::NewInventoryMenuItemLoadTask::DoRequestHandles()
                 ItemHash += 0xad2aca77eab29d13ULL;
             if (pTempRef)
             {
-                BSExtraData* pExtra = pTempRef->pExtraList->GetByType(EXTRA_OBJECTINSTANCE);
+                BSExtraData* pExtra = pTempRef->spExtraList->GetByType(EXTRA_OBJECTINSTANCE);
                 if (pExtra)
                 {
                     captures.pThis = this;
@@ -3035,11 +3035,11 @@ namespace nsInventory3DManager
 namespace ns_nsInventory3DManager_CalcWorldBound {
 class NiNode;
 struct NiBound {
-  NiPoint3 center;
+  NiPoint3 m_kCenter;
   float radius;
   NiBound &operator=(const NiBound &o) {
     float r = o.radius;
-    center = o.center;
+    m_kCenter = o.m_kCenter;
     radius = r;
     return *this;
   }
@@ -3100,7 +3100,7 @@ public:
   virtual void UpdateWorldBound();
 
   char pad08[0xa8];
-  NiBound bound;
+  NiBound m_kWorldBound;
 };
 class NiNode : public NiAVObject {
 public:
@@ -3117,11 +3117,11 @@ public:
 };
 
 struct NiUpdateData {
-  float time;
-  NiCamera* a;
+  float fTime;
+  NiCamera* pCamera;
   void *b;
-  unsigned flags;
-  NiUpdateData() : time(0), a(0), b(0), flags(0) {}
+  unsigned FadeNodeDepth;
+  NiUpdateData() : fTime(0), pCamera(0), b(0), FadeNodeDepth(0) {}
 };
 
 class ScrapHeap;
@@ -3138,34 +3138,34 @@ inline MemoryManager &GetMemoryManager() {
   return *reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
 }
 
-struct Entry {
-  NiAVObject *key;
-  NiNode *value;
-  Entry *next;
+struct BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr {
+  NiAVObject *Key;
+  NiNode *Value;
+  BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *pNext;
 };
-extern Entry BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
+extern BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
 extern void BSTScatterTableBase_dtor_NiAVObject_NiNode(void *table);
 void ProcessForwardableRequest(void *, void *);
 
 struct ScatterBase {
-  unsigned pad08, capacity, freeList, freeCount;
-  Entry *sentinel;
-  ScrapHeap *allocator;
-  Entry *entries;
+  unsigned pad08, uiSize, uiFree, uiLastFree;
+  BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *pTerminator;
+  ScrapHeap *pThreadScrapHeap;
+  BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *pTable;
   ~ScatterBase() { BSTScatterTableBase_dtor_NiAVObject_NiNode(this); }
 };
 struct ScatterTable {
   void *pad00;
   ScatterBase table;
 };
-static inline bool IsEmpty(Entry *p, Entry *end) { return p < end && !p->next; }
-static inline Entry *Seek(Entry *p, Entry *end) {
+static inline bool IsEmpty(BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *p, BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *end) { return p < end && !p->pNext; }
+static inline BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *Seek(BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *p, BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *end) {
   while (IsEmpty(p, end))
     ++p;
   return p;
 }
 struct Cursor {
-  Entry *p, *limit;
+  BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *p, *limit;
   Cursor() : p(0), limit(0) {}
 };
 struct Closure {
@@ -3180,28 +3180,28 @@ void CalcWorldBound(NiAVObject *apObject, NiBound &arBound) {
     return;
   if (apObject->IsNode()) {
     ScatterTable objsToIgnore;
-    objsToIgnore.table.sentinel = &BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
-    objsToIgnore.table.capacity = 0;
-    objsToIgnore.table.freeList = 0;
-    objsToIgnore.table.freeCount = 0;
-    objsToIgnore.table.allocator = GetMemoryManager().GetThreadScrapHeap();
-    objsToIgnore.table.entries = 0;
+    objsToIgnore.table.pTerminator = &BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
+    objsToIgnore.table.uiSize = 0;
+    objsToIgnore.table.uiFree = 0;
+    objsToIgnore.table.uiLastFree = 0;
+    objsToIgnore.table.pThreadScrapHeap = GetMemoryManager().GetThreadScrapHeap();
+    objsToIgnore.table.pTable = 0;
     Closure fn = {objsToIgnore};
     BSVisit_TraverseScenegraphAVObjects_lambda_e8e2c18f(apObject, fn);
     ScatterBase &t = objsToIgnore.table;
-    if (t.capacity != t.freeList) {
-      Entry *first = 0, *bound = 0;
-      if (t.entries) {
-        bound = t.entries + t.capacity;
-        first = Seek(t.entries, bound);
+    if (t.uiSize != t.uiFree) {
+      BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *first = 0, *bound = 0;
+      if (t.pTable) {
+        bound = t.pTable + t.uiSize;
+        first = Seek(t.pTable, bound);
       }
       Cursor iter;
       iter.p = first;
       iter.limit = bound;
-      Entry *limit = iter.limit;
-      Entry *end = t.entries ? t.entries + t.capacity : 0;
+      BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *limit = iter.limit;
+      BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *end = t.pTable ? t.pTable + t.uiSize : 0;
       for (; iter.p != end;) {
-        iter.p->value->DetachChild(iter.p->key);
+        iter.p->Value->DetachChild(iter.p->Key);
         do {
           ++iter.p;
         } while (IsEmpty(iter.p, limit));
@@ -3209,29 +3209,29 @@ void CalcWorldBound(NiAVObject *apObject, NiBound &arBound) {
       NiUpdateData data;
       ProcessForwardableRequest(apObject, &data);
       apObject->UpdateWorldBound();
-      arBound = apObject->bound;
-      Entry *first2 = 0, *bound2 = 0;
-      if (t.entries) {
-        bound2 = t.entries + t.capacity;
-        first2 = Seek(t.entries, bound2);
+      arBound = apObject->m_kWorldBound;
+      BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *first2 = 0, *bound2 = 0;
+      if (t.pTable) {
+        bound2 = t.pTable + t.uiSize;
+        first2 = Seek(t.pTable, bound2);
       }
       Cursor iter2;
       iter2.p = first2;
       iter2.limit = bound2;
-      Entry *limit2 = iter2.limit;
-      Entry *end2 = t.entries ? t.entries + t.capacity : 0;
+      BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *limit2 = iter2.limit;
+      BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *end2 = t.pTable ? t.pTable + t.uiSize : 0;
       for (; iter2.p != end2;) {
-        iter2.p->value->AttachChild(iter2.p->key, true);
+        iter2.p->Value->AttachChild(iter2.p->Key, true);
         do {
           ++iter2.p;
         } while (IsEmpty(iter2.p, limit2));
       }
       ProcessForwardableRequest(apObject, &data);
     } else {
-      arBound = apObject->bound;
+      arBound = apObject->m_kWorldBound;
     }
   } else {
-    arBound = apObject->bound;
+    arBound = apObject->m_kWorldBound;
   }
 }
 }
@@ -3753,7 +3753,7 @@ public:
 template <class T, class AllocT>
 class BSTArray : public AllocT {
 public:
-    uint32_t uiSize;
+    uint32_t iSize;
     uint32_t Add(T&& arVal);
 };
 
@@ -3776,8 +3776,8 @@ public:
     uint8_t unk00[0x78];
     uint32_t uiBusyCount;
     uint8_t unk7C[0x0c];
-    BSTArray<HandleEntry, BSTSmallArrayHeapAllocator<24> > aEntries;
-    int32_t iFirstBusy;
+    BSTArray<HandleEntry, BSTSmallArrayHeapAllocator<24> > HandlesA;
+    int32_t BusyList;
 
     void Add(BSResource::TargetHandle&& amHandle, bool abBusy, BSFixedString&& amName);
 };
@@ -3790,11 +3790,11 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 1>:
     if (!amHandle.pEntry) {
         return;
     }
-    uint32_t uiIdx = aEntries.Add(HandleEntry(static_cast<BSResource::TargetHandle&&>(amHandle), static_cast<BSFixedString&&>(amName)));
+    uint32_t uiIdx = HandlesA.Add(HandleEntry(static_cast<BSResource::TargetHandle&&>(amHandle), static_cast<BSFixedString&&>(amName)));
     if (abBusy) {
         ++uiBusyCount;
-        static_cast<HandleEntry*>(aEntries.GetData())[uiIdx].iNextBusy = iFirstBusy;
-        iFirstBusy = static_cast<int32_t>(uiIdx);
+        static_cast<HandleEntry*>(HandlesA.GetData())[uiIdx].iNextBusy = BusyList;
+        BusyList = static_cast<int32_t>(uiIdx);
     }
 }
 }   // namespace ns_BSQueuedResourceCollection_Add_BSMaterialDB_1
@@ -3895,7 +3895,7 @@ public:
 template <class T, class AllocT>
 class BSTArray : public AllocT {
 public:
-    uint32_t uiSize;
+    uint32_t iSize;
     uint32_t Add(T&& arVal);
 };
 
@@ -3918,8 +3918,8 @@ public:
     uint8_t unk00[0x78];
     uint32_t uiBusyCount;
     uint8_t unk7C[0x0c];
-    BSTArray<HandleEntry, BSTSmallArrayHeapAllocator<24> > aEntries;
-    int32_t iFirstBusy;
+    BSTArray<HandleEntry, BSTSmallArrayHeapAllocator<24> > HandlesA;
+    int32_t BusyList;
 
     void Add(BSResource::TargetHandle&& amHandle, bool abBusy, BSFixedString&& amName);
 };
@@ -3932,11 +3932,11 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1>::
     if (!amHandle.pEntry) {
         return;
     }
-    uint32_t uiIdx = aEntries.Add(HandleEntry(static_cast<BSResource::TargetHandle&&>(amHandle), static_cast<BSFixedString&&>(amName)));
+    uint32_t uiIdx = HandlesA.Add(HandleEntry(static_cast<BSResource::TargetHandle&&>(amHandle), static_cast<BSFixedString&&>(amName)));
     if (abBusy) {
         ++uiBusyCount;
-        static_cast<HandleEntry*>(aEntries.GetData())[uiIdx].iNextBusy = iFirstBusy;
-        iFirstBusy = static_cast<int32_t>(uiIdx);
+        static_cast<HandleEntry*>(HandlesA.GetData())[uiIdx].iNextBusy = BusyList;
+        BusyList = static_cast<int32_t>(uiIdx);
     }
 }
 }   // namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BSTextureDB_DBTraits_1_Add
@@ -3955,7 +3955,7 @@ struct MoveHandle {
 };
 
 struct BSFixedStringMove {
-    const char* s;
+    const char* pData;
     __forceinline BSFixedStringMove(BSFixedStringMove&& o) { BSFixedString_ctor_3(this, &o); }
 };
 
@@ -4077,11 +4077,11 @@ public:
 
     // BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>,1> (QueuedFile at 0x00)
     void* unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
     uint64_t unk30;
     uint64_t unk38;
     uint32_t eContext;
@@ -4194,7 +4194,7 @@ public:
 template <class T, class AllocT>
 class BSTArray : public AllocT {
 public:
-    uint32_t uiSize;
+    uint32_t iSize;
     void Clear(bool abDeallocate);
 };
 typedef BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 1>::HandleEntry TargetHE;
@@ -4203,7 +4203,7 @@ typedef BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 
 template <>
 void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<24> >::Clear(bool abFreeMemory) {
     if (GetData()) {
-        uint32_t uiCount = uiSize;
+        uint32_t uiCount = iSize;
         TargetHE* pData = static_cast<TargetHE*>(GetData());
         for (uint32_t i = 0; i < uiCount; ++i) {
             pData[i].~TargetHE();
@@ -4211,7 +4211,7 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<24> >::Clear(bool abFreeMemor
         if (abFreeMemory) {
             Deallocate();
         }
-        uiSize = 0;
+        iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_Clear_BSMaterialDB_1
@@ -4300,7 +4300,7 @@ public:
 template <class T, class AllocT>
 class BSTArray : public AllocT {
 public:
-    uint32_t uiSize;
+    uint32_t iSize;
     void Clear(bool abDeallocate);
 };
 typedef BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1>::HandleEntry TargetHE;
@@ -4309,7 +4309,7 @@ typedef BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1
 template <>
 void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<24> >::Clear(bool abFreeMemory) {
     if (GetData()) {
-        uint32_t uiCount = uiSize;
+        uint32_t uiCount = iSize;
         TargetHE* pData = static_cast<TargetHE*>(GetData());
         for (uint32_t i = 0; i < uiCount; ++i) {
             pData[i].~TargetHE();
@@ -4317,7 +4317,7 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<24> >::Clear(bool abFreeMemor
         if (abFreeMemory) {
             Deallocate();
         }
-        uiSize = 0;
+        iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_Clear_BSTextureDB_1
@@ -4332,8 +4332,8 @@ namespace BSResource {
 }
 struct ReleaseQueue {
     unsigned __int64 lock;
-    BSResource::EntryBase* head;
-    BSResource::EntryBase** tail;
+    BSResource::EntryBase* pHead;
+    BSResource::EntryBase** ppTail;
 };
 void BSResource_EntryQueue_Push_BSShaderData(ReleaseQueue* queue, BSResource::EntryBase* entry);
 struct ReleaseState {
@@ -4414,8 +4414,8 @@ namespace BSResource {
 }
 struct TextureReleaseQueue {
     unsigned __int64 lock;
-    BSResource::EntryBase* head;
-    BSResource::EntryBase** tail;
+    BSResource::EntryBase* pHead;
+    BSResource::EntryBase** ppTail;
 };
 void BSResource_EntryQueue_Push_NiTexture(TextureReleaseQueue* queue, BSResource::EntryBase* entry);
 struct TextureReleaseState {

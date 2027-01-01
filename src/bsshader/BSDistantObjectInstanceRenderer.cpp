@@ -329,19 +329,19 @@ public:
 
     void RemoveBlock(uint32_t auiHandle);
 
-    BSTArray<InstancedGeom, BSTArrayHeapAllocator> geoms;
+    BSTArray<InstancedGeom, BSTArrayHeapAllocator> ObjectTypes;
     uint32_t uiNextHandle;
     uint32_t unk1C;
     uint64_t pPass;
     uint64_t pMaterial;
-    uint32_t blockCount;  // src: reasoned name
+    uint32_t uiGeomCount;  // src: reasoned name
 };
 
 // Releases the block with the given handle and removes it from its mesh.
 // src: PC_PDB_2019 0x142830180
 void BSDistantObjectInstanceRenderer::RemoveBlock(uint32_t auiHandle)
 {
-    for (auto& geom : geoms) {
+    for (auto& geom : ObjectTypes) {
         int32_t index = -1;
         for (uint32_t i = 0; i < geom.blocks.size; ++i) {
             if (geom.blocks[i].handle == auiHandle) {
@@ -354,7 +354,7 @@ void BSDistantObjectInstanceRenderer::RemoveBlock(uint32_t auiHandle)
             void* visibilityData = geom.blocks[index].visibilityData;
             MemoryManager::GetSingleton().Deallocate(visibilityData, false);
             geom.blocks.Remove(index, 1);
-            --blockCount;
+            --uiGeomCount;
             return;
         }
     }
@@ -406,10 +406,10 @@ public:
   struct InstanceBlock {
     unsigned uiHandle;
     unsigned uiInstanceCount;
-    unsigned uiVisibleCount;
-    BSGraphics::StructuredBuffer *pTransforms, *pVisibleIndices;
-    unsigned *pInstanceIDs;
-    unsigned eState;
+    unsigned uiActiveInstanceCount;
+    BSGraphics::StructuredBuffer *pTransforms, *pVisibility;
+    unsigned *pIDs;
+    unsigned State;
   };
   struct InstancedGeom {
     unsigned uiID;
@@ -440,22 +440,22 @@ public:
 void BSDistantObjectInstanceRenderer::UpdateBlockVisibility(
     unsigned auiHandle, bool (*aCheckFunc)(unsigned)) {
   InstanceBlock *pBlock = GetBlock(auiHandle);
-  if (pBlock && pBlock->eState != 2) {
+  if (pBlock && pBlock->State != 2) {
     unsigned uicount = pBlock->uiInstanceCount;
-    pBlock->eState = 0;
-    pBlock->uiVisibleCount = 0;
+    pBlock->State = 0;
+    pBlock->uiActiveInstanceCount = 0;
     unsigned *pvis = static_cast<unsigned *>(ScrapHeap_Allocate(
         MemoryManager_GetThreadScrapHeap(GetMemoryManager()), uicount * sizeof(unsigned), 8));
     for (unsigned i = 0; i < uicount; ++i) {
-      unsigned uiID = pBlock->pInstanceIDs[i];
+      unsigned uiID = pBlock->pIDs[i];
       if (aCheckFunc(uiID)) {
-        pvis[pBlock->uiVisibleCount] = i;
-        ++pBlock->uiVisibleCount;
+        pvis[pBlock->uiActiveInstanceCount] = i;
+        ++pBlock->uiActiveInstanceCount;
       }
     }
-    if (pBlock->uiVisibleCount)
-      BSGraphics_Renderer_WriteToStructuredBuffer(&BSGraphics_gRenderer, pBlock->pVisibleIndices, pvis,
-                    sizeof(unsigned), pBlock->uiVisibleCount);
+    if (pBlock->uiActiveInstanceCount)
+      BSGraphics_Renderer_WriteToStructuredBuffer(&BSGraphics_gRenderer, pBlock->pVisibility, pvis,
+                    sizeof(unsigned), pBlock->uiActiveInstanceCount);
     ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(GetMemoryManager()), pvis);
   }
 }
@@ -497,10 +497,10 @@ public:
   struct InstanceBlock {
     unsigned uiHandle;
     unsigned uiInstanceCount;
-    unsigned uiVisibleCount;
-    BSGraphics::StructuredBuffer *pTransforms, *pVisibleIndices;
-    unsigned *pInstanceIDs;
-    unsigned eState;
+    unsigned uiActiveInstanceCount;
+    BSGraphics::StructuredBuffer *pTransforms, *pVisibility;
+    unsigned *pIDs;
+    unsigned State;
   };
   struct InstancedGeom {
     unsigned uiID;
@@ -536,62 +536,62 @@ void BSDistantObjectInstanceRenderer::ShowAllForBlock(unsigned auiHandle) {
         MemoryManager::Instance().GetThreadScrapHeap(), uiCount * sizeof(unsigned), 8));
     for (unsigned i = 0; i < uiCount; ++i)
       pVisible[i] = i;
-    BSGraphics_Renderer_WriteToStructuredBuffer(&BSGraphics_gRenderer, pblock->pVisibleIndices, pVisible,
+    BSGraphics_Renderer_WriteToStructuredBuffer(&BSGraphics_gRenderer, pblock->pVisibility, pVisible,
                   sizeof(unsigned), uiCount);
     ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), pVisible);
-    pblock->uiVisibleCount = pblock->uiInstanceCount;
-    pblock->eState = 1;
+    pblock->uiActiveInstanceCount = pblock->uiInstanceCount;
+    pblock->State = 1;
   }
 }
 }   // namespace ns_BSDistantObjectInstanceRenderer_ShowAllForBlock
 
 // @f4 0x1428305c0  bsshader/BSDistantObjectInstanceRenderer.cpp:143
 namespace ns_BSDistantObjectInstanceRenderer_UnCullBlock {
-struct BlockInstance {
+struct BSDistantObjectInstanceRenderer_InstanceBlock {
     unsigned int uiHandle;
     unsigned int pad04;
-    unsigned int uiCount;
+    unsigned int uiActiveInstanceCount;
     unsigned int pad0c[7];
-    unsigned int uiVisible;
+    unsigned int State;
     unsigned int pad2c;
 };
 
 struct InstancedGeom {
     void* pGeom;
     void* pad08;
-    BlockInstance* pBlocks;
-    unsigned int uiCapacity;
+    BSDistantObjectInstanceRenderer_InstanceBlock* Blocks_pBuffer;
+    unsigned int Blocks_iAllocSize;
     unsigned int pad1c;
-    unsigned int uiBlocks;
+    unsigned int Blocks_iSize;
     unsigned int pad24;
 };
 
-struct GeomArray {
-    InstancedGeom* data;
-    unsigned int capacity;
+struct BSTArray_BSDistantObjectInstanceRenderer_InstancedGeom {
+    InstancedGeom* pBuffer;
+    unsigned int iAllocSize;
     unsigned int pad;
-    unsigned int size;
+    unsigned int iSize;
     struct iterator { InstancedGeom* p; iterator(InstancedGeom* a) : p(a) {} bool operator!=(const iterator& o) const { return p != o.p; } void operator++() { ++p; } InstancedGeom& operator*() const { return *p; } };
-    iterator begin() { return !size ? 0 : data; }
-    iterator end() { return !size ? 0 : data + size; }
+    iterator begin() { return !iSize ? 0 : pBuffer; }
+    iterator end() { return !iSize ? 0 : pBuffer + iSize; }
 };
 
 class BSDistantObjectInstanceRenderer {
 public:
     void UnCullBlock(unsigned int auiHandle);
-    GeomArray ObjectTypes;
+    BSTArray_BSDistantObjectInstanceRenderer_InstancedGeom ObjectTypes;
 };
 
 // src: PC_PDB_2019 0x1428305c0
 void BSDistantObjectInstanceRenderer::UnCullBlock(unsigned int auiHandle)
 {
     for (InstancedGeom& g : ObjectTypes) { InstancedGeom* it = &g;
-        for (unsigned int i = 0; i < it->uiBlocks; ++i) {
-            if (it->pBlocks[i].uiHandle == auiHandle) {
-                BlockInstance* p = &it->pBlocks[i];
+        for (unsigned int i = 0; i < it->Blocks_iSize; ++i) {
+            if (it->Blocks_pBuffer[i].uiHandle == auiHandle) {
+                BSDistantObjectInstanceRenderer_InstanceBlock* p = &it->Blocks_pBuffer[i];
                 if (p) {
-                    p->uiVisible = 0;
-                    p->uiCount = 0;
+                    p->State = 0;
+                    p->uiActiveInstanceCount = 0;
                 }
                 return;
             }
@@ -719,9 +719,9 @@ struct __declspec(align(16)) NiMatrix3 {
   NiPoint4 m_pEntry[3];
 };
 struct NiTransform {
-  NiMatrix3 rotate;
-  NiPoint3 translate;
-  float scale;
+  NiMatrix3 m_Rotate;
+  NiPoint3 m_Translate;
+  float m_fScale;
 };
 class BSShaderProperty;
 namespace BSGraphics {
@@ -803,8 +803,8 @@ void BSDistantObjectInstanceRenderer::Render() {
   pshader->SetupMaterial(pMaterial);
   for (InstancedGeom &object : ObjectTypes) {
     BSTriShape *geom = object.spGeom;
-    geom->m_kWorld.translate = WorldOffset;
-    geom->m_kWorld.rotate = WorldRotate;
+    geom->m_kWorld.m_Translate = WorldOffset;
+    geom->m_kWorld.m_Rotate = WorldRotate;
     pPass->pGeometry = geom;
     pPass->pShaderProperty = object.spGeom->spProperties[1];
     pshader->SetupGeometry(pPass);
@@ -874,7 +874,7 @@ extern BSGraphics::Renderer BSGraphics_gRenderer;
 class BSDistantObjectInstanceDataBlock {
 public:
     unsigned char objectData[0x20];
-    unsigned instanceCount;
+    unsigned uiInstanceCount;
 };
 
 class BSDistantObjectInstanceRenderer {
@@ -884,15 +884,15 @@ class BSDistantObjectInstanceRenderer {
 // src: PC_PDB_2019 0x142830980
 BSGraphics::StructuredBuffer* BSDistantObjectInstanceRenderer::CreateVisibilityBuffer(
     BSDistantObjectInstanceDataBlock* apInstanceData) {
-    const unsigned count = apInstanceData->instanceCount;
+    const unsigned count = apInstanceData->uiInstanceCount;
     MemoryManager* memory = MemoryManager::GetSingleton();
     const size_t bytes = static_cast<size_t>(count) * sizeof(unsigned);
     unsigned* pbuf = static_cast<unsigned*>(memory->GetThreadScrapHeap()->Allocate(bytes, 8));
-    for (unsigned i = 0; i < apInstanceData->instanceCount; ++i)
+    for (unsigned i = 0; i < apInstanceData->uiInstanceCount; ++i)
         pbuf[i] = i;
 
     BSGraphics::StructuredBuffer* presult = BSGraphics_gRenderer.CreateStructuredBuffer(
-        sizeof(unsigned), apInstanceData->instanceCount, true, true, pbuf, false, false);
+        sizeof(unsigned), apInstanceData->uiInstanceCount, true, true, pbuf, false, false);
     MemoryManager::GetSingleton()->GetThreadScrapHeap()->Deallocate(pbuf);
     return presult;
 }
@@ -1167,27 +1167,27 @@ void* BSTArray_ctor_InstancedGeom(void* array)
 namespace ns_BSDistantObjectInstanceRenderer_InstancedGeom_ctor {
 struct BSTriShape {
     char pad00[8];
-    volatile long refCount;  // 08
+    volatile long m_uiRefCount;  // 08
 };
 struct InstancedGeom {
-    uint32_t id;          // 00
+    uint32_t uiID;          // 00
     char pad04[4];
-    BSTriShape* ref;   // 08
-    char member[8];       // 10
+    BSTriShape* spGeom;   // 08
+    char Blocks_pBuffer[8];       // 10
 };
 void BSTArray_ctor_BSDistantObjectInstanceRenderer_InstanceBlock_BSDistantObjectInstanceRenderer(void* member, const void* source);
 
 // Copies the object: its id, a new reference to its object, then the member at +0x10 (BSTArray_ctor_BSDistantObjectInstanceRenderer_InstanceBlock_BSDistantObjectInstanceRenderer).
 InstancedGeom* BSDistantObjectInstanceRenderer_InstancedGeom_ctor(InstancedGeom* object, const InstancedGeom* source)
 {
-    object->id = source->id;
-    object->ref = source->ref;
-    BSTriShape* ref = source->ref;
+    object->uiID = source->uiID;
+    object->spGeom = source->spGeom;
+    BSTriShape* ref = source->spGeom;
     if (ref) {
-        _InterlockedIncrement(&ref->refCount);
+        _InterlockedIncrement(&ref->m_uiRefCount);
     }
-    object->ref = ref;
-    BSTArray_ctor_BSDistantObjectInstanceRenderer_InstanceBlock_BSDistantObjectInstanceRenderer(object->member, source->member);
+    object->spGeom = ref;
+    BSTArray_ctor_BSDistantObjectInstanceRenderer_InstanceBlock_BSDistantObjectInstanceRenderer(object->Blocks_pBuffer, source->Blocks_pBuffer);
     return object;
 }
 }   // namespace ns_BSDistantObjectInstanceRenderer_InstancedGeom_ctor
@@ -1214,12 +1214,12 @@ public:
     InstancedGeom();
 
     uint64_t unknown00;
-    void* geometry;
-    BSTArray instances;
+    void* spGeom;
+    BSTArray Blocks;
 };
 
 // src: modding community (Buffout 4 PDB)
-InstancedGeom::InstancedGeom() : geometry(0)
+InstancedGeom::InstancedGeom() : spGeom(0)
 {
 }
 }
@@ -1252,7 +1252,7 @@ void BSDistantObjectInstanceRenderer_InstanceBlockArray::BSTArray_dtor_InstanceB
 
 // @f4 0x142830f50  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_InstancedGeom {
-struct BSTArray_InstancedGeom { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+struct BSTArray_BSDistantObjectInstanceRenderer_InstancedGeom { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
 
 // src: PC_PDB_2019 0x142830f50 (declaration types; members are read and written at byte offsets)
 
@@ -1260,7 +1260,7 @@ void BSTArrayBase_dtor(uint8_t*);
 void BSTArrayHeapAllocator_Deallocate(uint8_t*);
 void BSTArrayHeapAllocator_dtor(uint8_t*);
 
-void BSTArray_dtor_InstancedGeom(BSTArray_InstancedGeom* self)
+void BSTArray_dtor_InstancedGeom(BSTArray_BSDistantObjectInstanceRenderer_InstancedGeom* self)
 {
     uint64_t v0;
     uint64_t v1;
@@ -1314,17 +1314,17 @@ struct BSTriShape;
 struct InstancedGeom
 {
     uint8_t pad0[0x8];
-    BSTriShape* m8; // +0x8
-    void* m10; // +0x10
+    BSTriShape* spGeom; // +0x8
+    void* Blocks_pBuffer; // +0x10
     uint8_t pad18[0x8];
-    int m20; // +0x20
+    int Blocks_iSize; // +0x20
 };
 
 struct BSTriShape
 {
     virtual void vf0();
     virtual void DeleteThis();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -1338,17 +1338,17 @@ void* BSTArrayHeapAllocator_dtor(void*);
 
 InstancedGeom* BSDistantObjectInstanceRenderer_InstancedGeom_scalar_deleting_dtor(InstancedGeom* apArg1, int apArg2)
 {
-    if (apArg1->m10 != 0)
+    if (apArg1->Blocks_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apArg1->m10, apArg2);
-        apArg1->m20 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apArg1->Blocks_pBuffer, apArg2);
+        apArg1->Blocks_iSize = 0;
     }
-    BSTArrayBase_dtor(&apArg1->m20);
-    BSTArrayHeapAllocator_dtor(&apArg1->m10);
-    if (apArg1->m8 != 0)
+    BSTArrayBase_dtor(&apArg1->Blocks_iSize);
+    BSTArrayHeapAllocator_dtor(&apArg1->Blocks_pBuffer);
+    if (apArg1->spGeom != 0)
     {
-        BSTriShape* value4 = apArg1->m8;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m8->m8);
+        BSTriShape* value4 = apArg1->spGeom;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spGeom->m_uiRefCount);
         if (count0 == 0)
         {
             value4->DeleteThis();

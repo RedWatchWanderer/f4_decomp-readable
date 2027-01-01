@@ -58,9 +58,9 @@ public:
 
 struct RelationMap {
   struct Entry {
-    unsigned __int64 key;
-    BGSRelationship *value;
-    Entry *next;
+    unsigned __int64 Key;
+    BGSRelationship *Value;
+    Entry *pNext;
   };
   struct NoOp {};
   unsigned storagePolicy, capacity, freeCount, freeIndex;
@@ -78,13 +78,13 @@ struct RelationMap {
     Entry *found = 0;
     if (entries) {
       Entry *e = entries + (hash & (capacity - 1));
-      if (e && e->next) {
+      if (e && e->pNext) {
         do {
-          if (e->key == key) {
+          if (e->Key == key) {
             found = e;
             break;
           }
-          e = e->next;
+          e = e->pNext;
         } while (e && e != sentinel);
       }
     }
@@ -94,25 +94,25 @@ struct RelationMap {
     unsigned hash = Hash(key);
     if (entries) {
       Entry *cursor = entries + (hash & (capacity - 1));
-      if (cursor->next) {
+      if (cursor->pNext) {
         Entry *previous = 0;
         do {
-          if (cursor->key == key) {
-            Entry *next = cursor->next;
+          if (cursor->Key == key) {
+            Entry *next = cursor->pNext;
             if (next == sentinel) {
               if (previous)
-                previous->next = sentinel;
-              cursor->next = 0;
+                previous->pNext = sentinel;
+              cursor->pNext = 0;
             } else {
-              cursor->next = 0;
+              cursor->pNext = 0;
               memcpy_s(cursor, sizeof(*cursor), next, sizeof(*next));
-              next->next = 0;
+              next->pNext = 0;
             }
             ++freeCount;
             break;
           }
           previous = cursor;
-          cursor = cursor->next;
+          cursor = cursor->pNext;
         } while (cursor != sentinel);
       }
     }
@@ -159,7 +159,7 @@ BGSRelationship::SetRelationshipLevel(TESNPC *apNPC1, TESNPC *apNPC2,
     unsigned __int64 uikey = key;
     RelationMap::Entry *entry = BGSRelationship_RelationshipMap_at_8.Find(key);
     if (entry)
-      result = entry->value;
+      result = entry->Value;
     if (!result) {
       if (aeLevel != 4) {
         BGSRelationship *prelation = new BGSRelationship();

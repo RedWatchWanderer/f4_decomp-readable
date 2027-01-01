@@ -20,8 +20,8 @@ public:
     uint64_t unk18;
     uint64_t unk20;
     uint64_t strFullName_StringData_pData;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t GrassCreateLock;
+    uint64_t GrassTaskLock;
     bool IsInterior() const { return (sCellFlags & 1) != 0; }
     bool IsPublicArea() const { return ((sCellFlags >> 5) & 1) != 0; }
     uint16_t sCellFlags;   // 40
@@ -41,7 +41,7 @@ public:
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
@@ -147,7 +147,7 @@ public:
     uint64_t AVStorage_ModifiersA_pBuffer;
     uint64_t unk358;
     uint64_t unk360;
-    uint64_t unk368;
+    uint64_t AVStorage_AVLock;
     uint64_t pExclusiveBranch;
     uint64_t unk378;
     uint64_t unk380;

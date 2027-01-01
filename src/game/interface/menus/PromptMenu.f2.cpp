@@ -39,7 +39,7 @@ struct PromptMenu {
     uint8_t unk3[0x27];
     uint8_t SaveLoadMessage_EventDataStruct_EventReceived;
     uint8_t unk4[7];
-    BSSpinLock m_140;
+    BSSpinLock SaveLoadMessage_DataLock;
 
     void AdvanceMovie(float dt, uint64_t flags);
 };
@@ -48,7 +48,7 @@ struct PromptMenu {
 void PromptMenu::AdvanceMovie(float dt, uint64_t flags) {
     uint8_t changed;
     {
-        LockGuard guard(&m_140);
+        LockGuard guard(&SaveLoadMessage_DataLock);
         changed = SaveLoadMessage_EventDataStruct_EventReceived;
         SaveLoadMessage_EventDataStruct_EventReceived = 0;
     }

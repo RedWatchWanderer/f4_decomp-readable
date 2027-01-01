@@ -196,9 +196,9 @@ public:
 private:
     bool AddPerkImpl(Actor& owner, BGSPerk* perk, unsigned char rank);
 
-    BSTArray<PerkRankData*>* perkRanks;
-    BSTArray<BGSPerk*>* permanentPerks;
-    BSTArray<ReferenceCountedPerk>* temporaryPerks;
+    BSTArray<PerkRankData*>* pPerkRankA;
+    BSTArray<BGSPerk*>* pPermanentPerksA;
+    BSTArray<ReferenceCountedPerk>* pTemporaryPerksA;
 };
 
 // src: PC_PDB_2019 0x1409c8a00
@@ -206,7 +206,7 @@ void Perks::AddPerk(Actor& arOwner, BGSPerk* apPerk, unsigned char acRank)
 {
     AddPerkImpl(arOwner, apPerk, acRank);
     typedef BSTArray<BGSPerk*> PerkArray;
-    PerkArray* perks = permanentPerks;
+    PerkArray* perks = pPermanentPerksA;
     if (!perks) {
         void* storage = MemoryManager::GetSingleton().Allocate(sizeof(PerkArray), 0, false);
         if (storage) {
@@ -219,7 +219,7 @@ void Perks::AddPerk(Actor& arOwner, BGSPerk* apPerk, unsigned char acRank)
             perks = nullptr;
         }
     }
-    permanentPerks = perks;
+    pPermanentPerksA = perks;
     if (perks->Find(apPerk) == static_cast<unsigned int>(-1))
         perks->Add(apPerk);
 }
@@ -232,9 +232,9 @@ extern "C" void* TaskQueueInterface_pInstance;
 extern "C" void TaskQueueInterface_QueueRemovePerk(void* self, void* a2, void* a3, int a4);
 
 struct Node {
-    uint64_t unk00;
+    uint64_t pBuffer;
     uint64_t unk08;
-    uint32_t unk10;
+    uint32_t iSize;
 };
 
 struct Perks {
@@ -249,17 +249,17 @@ extern "C" void Perks_RemovePerk(Perks* self, void* arOwner, BGSPerk* apPerk)
         return;
     }
     Node* n = self->pPerkRankA;
-    if (n != nullptr && n->unk10 != 0) {
+    if (n != nullptr && n->iSize != 0) {
         TaskQueueInterface_QueueRemovePerk(TaskQueueInterface_pInstance, arOwner, apPerk, 0);
         return;
     }
     n = self->pPermanentPerksA;
-    if (n != nullptr && n->unk10 != 0) {
+    if (n != nullptr && n->iSize != 0) {
         TaskQueueInterface_QueueRemovePerk(TaskQueueInterface_pInstance, arOwner, apPerk, 0);
         return;
     }
     n = self->pTemporaryPerksA;
-    if (n == nullptr || n->unk10 == 0) {
+    if (n == nullptr || n->iSize == 0) {
         return;
     }
     TaskQueueInterface_QueueRemovePerk(TaskQueueInterface_pInstance, arOwner, apPerk, 0);
@@ -271,7 +271,7 @@ namespace ns_Perks_AddTemporaryPerk {
 
 struct ReferenceCountedPerk {
     BGSPerk* pPerk;
-    unsigned int uiRefCount;
+    unsigned int uiCount;
 };
 
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -343,7 +343,7 @@ void Perks::AddTemporaryPerk(Actor& arOwner, BGSPerk* apPerk) {
     pTemporaryPerksA = pArray;
     for (ReferenceCountedPerk& perk : *pArray) {
         if (perk.pPerk == apPerk) {
-            ++perk.uiRefCount;
+            ++perk.uiCount;
             return;
         }
     }
@@ -466,7 +466,7 @@ namespace ns_Perks_DoRemovePerk {
 
 struct ReferenceCountedPerk {
     BGSPerk* pPerk;
-    unsigned int uiRefCount;
+    unsigned int uiCount;
 };
 
 extern bool FindReferenceCountedPerk(const ReferenceCountedPerk* self, BGSPerk* apPerk);
@@ -525,7 +525,7 @@ void Perks::DoRemovePerk(Actor& arOwner, BGSPerk* apPerk, bool abTemporary) {
         unsigned int index = 0;
         for (ReferenceCountedPerk& perk : *pTemporaryPerksA) {
             if (perk.pPerk == apPerk) {
-                if (--perk.uiRefCount == 0 && index < (unsigned int)-1) {
+                if (--perk.uiCount == 0 && index < (unsigned int)-1) {
                     pTemporaryPerksA->RemoveFast(index, 1);
                     if (!pPermanentPerksA || FindIndex(*pPermanentPerksA, apPerk) == (unsigned int)-1)
                         RemovePerkImpl(arOwner, apPerk);
@@ -608,7 +608,7 @@ struct PerkRankData
     // src: reasoned name
     BGSPerk* pPerk;         // 00
     // src: reasoned name
-    int8_t cRank;           // 08
+    int8_t cCurrentRank;           // 08
 };
 
 // src: PC_PDB_2019 (ReferenceCountedPerk)
@@ -617,7 +617,7 @@ struct ReferenceCountedPerk
     // src: reasoned name
     BGSPerk* pPerk;         // 00
     // src: reasoned name
-    uint32_t uiRefCount;    // 08
+    uint32_t uiCount;    // 08
 };
 
 // src: PC_PDB_2019 (Perks)
@@ -640,7 +640,7 @@ void Perks::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
         for (uint32_t i = 0; i < count; ++i) {
             PerkRankData* const& rank = (*pPerkRankA)[i];
             apSaveGameBuffer->SaveFormID(rank->pPerk, 0);
-            apSaveGameBuffer->Write(rank->cRank);
+            apSaveGameBuffer->Write(rank->cCurrentRank);
         }
     }
     {
@@ -655,7 +655,7 @@ void Perks::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
         for (uint32_t i = 0; i < count; ++i) {
             const ReferenceCountedPerk& perk = (*pTemporaryPerksA)[i];
             apSaveGameBuffer->SaveFormID(perk.pPerk, 0);
-            apSaveGameBuffer->Write(perk.uiRefCount);
+            apSaveGameBuffer->Write(perk.uiCount);
         }
     }
 }
@@ -887,13 +887,13 @@ class BGSPerk {
 public:
     class AddPerkVisitor : public PerkRankVisitor {
     public:
-        AddPerkVisitor(Actor* apActor, BGSPerk* apPerk, uint8_t acRank) : pActor(apActor), pPerk(apPerk), cRank(acRank), bFound(false) {}
+        AddPerkVisitor(Actor* apActor, BGSPerk* apPerk, uint8_t acRank) : pOwner(apActor), pPerk(apPerk), cRank(acRank), bApplied(false) {}
         BSContainer::ForEachResult operator()(PerkRankData* apEntry);
 
-        Actor* pActor;
+        Actor* pOwner;
         BGSPerk* pPerk;
         uint8_t cRank;
-        bool bFound;
+        bool bApplied;
     };
 
     char pad00[0x5a];
@@ -921,15 +921,15 @@ public:
 
     void ForEachPerkRank(PerkRankVisitor& arVisitor)
     {
-        if (pPerkRanks) {
-            for (PerkRankData* pEntry : *pPerkRanks) {
+        if (pPerkRankA) {
+            for (PerkRankData* pEntry : *pPerkRankA) {
                 if (arVisitor(pEntry) != BSContainer::kContinue)
                     break;
             }
         }
     }
 
-    PerkRankArray* pPerkRanks;
+    PerkRankArray* pPerkRankA;
     void* pad08;
     void* pad10;
 };
@@ -942,15 +942,15 @@ bool Perks::AddPerkImpl(Actor& arOwner, BGSPerk* apPerk, unsigned char acRank)
         if (apPerk->cNumRanks >= acRank) {
             BGSPerk::AddPerkVisitor visitor(&arOwner, apPerk, acRank);
     ForEachPerkRank(visitor);
-    if (visitor.bFound)
+    if (visitor.bApplied)
         return false;
     PerkRankData* pData = new (HeapAllocate(sizeof(PerkRankData))) PerkRankData();
     pData->pPerk = apPerk;
     uint8_t cMax = apPerk->cNumRanks;
         pData->cCurrentRank = acRank < cMax ? acRank : cMax;
-    if (!pPerkRanks || pPerkRanks->Find(pData) == (uint32_t)-1) {
-        pPerkRanks = CheckAllocArray_PerkRankData(pPerkRanks, 4);
-        pPerkRanks->push_back(pData);
+    if (!pPerkRankA || pPerkRankA->Find(pData) == (uint32_t)-1) {
+        pPerkRankA = CheckAllocArray_PerkRankData(pPerkRankA, 4);
+        pPerkRankA->push_back(pData);
     }
     TaskQueueInterface_pInstance->QueueApplyPerk(&arOwner, apPerk, 0, acRank);
     return true;
@@ -1014,12 +1014,12 @@ public:
     class FindPerkInRanksVisitor : public PerkRankVisitor
     {
     public:
-        explicit FindPerkInRanksVisitor(BGSPerk* apPerk) : pPerk(apPerk), pFound(0) {}
+        explicit FindPerkInRanksVisitor(BGSPerk* apPerk) : pPerk(apPerk), pResult(0) {}
 
         virtual BSContainer::ForEachResult operator()(PerkRankData* apRankData);
 
         BGSPerk* pPerk;
-        PerkRankData* pFound;
+        PerkRankData* pResult;
     };
 
     void RemovePerk(Actor* apActor);
@@ -1045,7 +1045,7 @@ void Perks::RemovePerkImpl(Actor& arOwner, BGSPerk* apPerk)
     {
         BGSPerk::FindPerkInRanksVisitor visitor(apPerk);
         VisitPerkRanks(*pPerkRankA, visitor);
-        PerkRankData* pperkRank = visitor.pFound;
+        PerkRankData* pperkRank = visitor.pResult;
         if (pperkRank)
         {
             apPerk->RemovePerk(&arOwner);
@@ -1143,7 +1143,7 @@ namespace ns_Perks_lambda_57839150_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1155,11 +1155,11 @@ bool Perks_lambda_57839150_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1357,7 +1357,7 @@ int32_t Find_BGSPerk_BSTArrayHeapAllocator_BGSPerk(const PointerArray* arArray, 
 namespace ns_Find_ReferenceCountedPerk {
 struct KeyedEntry
 {
-    const void* key;
+    const void* pPerk;
     void* value;
 };
 
@@ -1700,20 +1700,20 @@ void MemoryManager_UpdateInitState(void* context, void* kind);
 void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
-struct ArrayObject {
+struct BSTArray_PerkRankData_ptr {
     BSTArrayHeapAllocator allocator;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 // Releases the array contents, then frees the object itself when the
 // destructor flags ask for deallocation.
-void* BSTArray_PerkRankData_BSTArrayHeapAllocator_scalar_deleting_dtor(ArrayObject* object, uint32_t flags)
+void* BSTArray_PerkRankData_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_PerkRankData_ptr* object, uint32_t flags)
 {
     if (object->allocator.data != 0) {
         object->allocator.Deallocate();
-        object->size = 0;
+        object->iSize = 0;
     }
-    BSTArrayBase_dtor(&object->size);
+    BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1777,20 +1777,20 @@ void MemoryManager_UpdateInitState(void* context, void* kind);
 void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
-struct ArrayObject {
+struct BSTArray_ReferenceCountedPerk {
     BSTArrayHeapAllocator allocator;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 // Releases the array contents, then frees the object itself when the
 // destructor flags ask for deallocation.
-void* BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_scalar_deleting_dtor(ArrayObject* object, uint32_t flags)
+void* BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_ReferenceCountedPerk* object, uint32_t flags)
 {
     if (object->allocator.data != 0) {
         object->allocator.Deallocate();
-        object->size = 0;
+        object->iSize = 0;
     }
-    BSTArrayBase_dtor(&object->size);
+    BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -2183,10 +2183,10 @@ namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_SetSize {
 // PDB fact: 16 bytes, a perk pointer then a 32-bit reference count, both zeroed by the default
 // constructor; the field names and the count's type are guesses.
 struct ReferenceCountedPerk {
-	ReferenceCountedPerk() : pPerk(NULL), uiRefCount(0) {}
+	ReferenceCountedPerk() : pPerk(NULL), uiCount(0) {}
 
 	BGSPerk* pPerk;
-	uint32_t uiRefCount;
+	uint32_t uiCount;
 };
 
 // The heap allocator's grow functions (BSTArrayHeapAllocator::Allocate and ::Reallocate); the shared

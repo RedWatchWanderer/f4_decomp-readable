@@ -29,7 +29,7 @@ class CombatAimController : public NiRefObject {
 public:
     char aimState[0x24];
     unsigned Flags;
-    char aimParameters[8];
+    char UpdateTimer[8];
 };
 // The constructor takes allocated storage and returns the initialized controller.
 extern CombatAimController* CombatAimController_ctor_NiPoint3(CombatAimController*, CombatController*, unsigned, const NiPoint3&);
@@ -63,11 +63,11 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 
 class ResolvedActor {
 public:
-    NiPointer<Actor> owner;
-    Actor* actor;
+    NiPointer<Actor> spObject;
+    Actor* pObject;
     explicit ResolvedActor(ActorHandle handle) {
-        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, owner);
-        actor = owner;
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, spObject);
+        pObject = spObject;
     }
 };
 
@@ -135,7 +135,7 @@ protected:
 extern CombatPtr* CombatPtr_ctor(CombatPtr*, CombatCoveredPath*);
 class CombatDelegateBase {
 public:
-    CombatPtr Ptr;
+    CombatPtr pObjectPtr;
     void (*pFunction)(const CombatPtr&, CombatSuppressiveFireRequest&);
 };
 namespace CombatDelegateUtilities {
@@ -181,7 +181,7 @@ void CombatCoveredPath::UpdateCoveredPath() {
         }
     } else if (spCoveredPath->GetState() == Arrived) {
         ResolvedActor spactor(hActor);
-        Actor* actor = spactor.actor;
+        Actor* actor = spactor.pObject;
         float delay;
         if (ShouldPeek(actor)) {
             NiPoint3 aim = spSuppressiveFireBehavior
@@ -191,7 +191,7 @@ void CombatCoveredPath::UpdateCoveredPath() {
             void* storage = operator_new(sizeof(CombatAimController));
             if (storage) {
                 controller = CombatAimController_ctor_NiPoint3(static_cast<CombatAimController*>(storage),
-                    GetCombatController(spactor.owner), 2,
+                    GetCombatController(spactor.spObject), 2,
                     NiPoint3(aim.x, aim.y, aim.z + reinterpret_cast<const ActorMovementView*>(actor)->GetEyeHeight()));
             } else {
                 controller = 0;
@@ -208,18 +208,18 @@ void CombatCoveredPath::UpdateCoveredPath() {
         spSuppressiveFireBehavior = 0;
         SetState(eState);
         eInternalState = 0;
-        if (GetCombatController(spactor.owner)) {
+        if (GetCombatController(spactor.spObject)) {
             CombatDelegateBase delegate;
-            CombatPtr_ctor(&delegate.Ptr, this);
+            CombatPtr_ctor(&delegate.pObjectPtr, this);
             typedef CombatDelegateUtilities::CombatDelegateFactory1<CombatCoveredPath, void,
                 CombatSuppressiveFireRequest&> Factory;
             delegate.pFunction = &Factory::EvaluateFunction<&CombatCoveredPath::ProcessEvent>;
-            CombatEventSource_Register(GetCombatController(spactor.owner), CombatEventT_CombatSuppressiveFireRequest_uiEventID, delegate);
+            CombatEventSource_Register(GetCombatController(spactor.spObject), CombatEventT_CombatSuppressiveFireRequest_uiEventID, delegate);
         }
     } else if (spCoveredPath->IsActive() && AITimer_fTimer - CoverTimer.fStartTime >= CoverTimer.fTargetTime) {
         StartTimer(CoverTimer, fCombatCoveredPathCheckCoverLocationTime_uValue_str);
         ResolvedActor spactor(hActor);
-        Actor* actor = spactor.actor;
+        Actor* actor = spactor.pObject;
         if (actor && spCoverLocation) {
             CombatRange range = { fCombatCoveredPathCheckCoverLocationMinRange_uValue_str, FLT_MAX };
             if (!CombatCoverActorUtilities_CheckCoverLocation(actor, spCoverLocation, range)) {

@@ -46,8 +46,8 @@ struct BSThread {
 // src: RTTI (BSTaskThread vtable, base BSThread)
 struct BSTaskThread : BSThread {
     void* PauseResumeRequest_Value;                // 0x80
-    void* event;                // 0x88
-    bool stopRequested;         // 0x90
+    void* TaskEvent;                // 0x88
+    bool bExit;         // 0x90
 
     BSTaskThread();
 };
@@ -57,8 +57,8 @@ BSTaskThread::BSTaskThread()
     vtable = BSTaskThread_vftable;
     void** pending = &PauseResumeRequest_Value;
     *pending = 0;
-    event = CreateEventA(0, 0, 0, 0);
-    bool* stop = &stopRequested;
+    TaskEvent = CreateEventA(0, 0, 0, 0);
+    bool* stop = &bExit;
     *stop = false;
 }
 }   // namespace ns_BSTaskThread_ctor
@@ -115,16 +115,16 @@ namespace ns_BSTaskThread_Pause {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
 // Back-off for a contended interlocked update: yield first, then sleep.
-struct SpinWait
+struct BSSafeSleep
 {
-    uint32_t count;
+    uint32_t uiCounter;
 
-    SpinWait() : count(0) {}
+    BSSafeSleep() : uiCounter(0) {}
 
     void Wait()
     {
-        if (count < 10000) {
-            ++count;
+        if (uiCounter < 10000) {
+            ++uiCounter;
             Sleep(0);
         } else {
             Sleep(1);
@@ -164,7 +164,7 @@ inline uint64_t Outstanding(uint32_t pauses, uint32_t resumes)
 // src: PC_PDB_2019 0x141ca2280
 bool BSTaskThread::Pause()
 {
-    SpinWait sleeper; // Q14: declared before the first read
+    BSSafeSleep sleeper; // Q14: declared before the first read
     long long val = PauseResumeRequest.value;
     uint32_t paused = (uint32_t)val + 1;
     uint32_t resumes = (uint32_t)((uint64_t)val >> 32);
@@ -283,13 +283,13 @@ extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct ProcessQueue {
     uint8_t unk00[0x1238];
-    void* ptr1238;
+    void* pMemoryRoot;
 };
 
 extern "C" void IOManager_ProcessQueue_dtor(ProcessQueue* self)
 {
     IOManager_ProcessQueue_RemoveAll(self);
-    void* p = self->ptr1238;
+    void* p = self->pMemoryRoot;
     if (p != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -306,18 +306,18 @@ extern "C" void IOManager_ProcessQueue_ConsumeAdds(void* self);
 
 struct IOTask {
     uint8_t unk00[0x30];
-    volatile long refCount;
+    volatile long iRefCount;
 };
 
 struct ProcessQueue {
     uint8_t unk00[0x125C];
-    volatile long counter;
+    volatile long uiCount;
 };
 
 extern "C" void IOManager_ProcessQueue_Push(ProcessQueue* self, IOTask* apTask)
 {
-    _InterlockedIncrement(&apTask->refCount);
-    _InterlockedIncrement(&self->counter);
+    _InterlockedIncrement(&apTask->iRefCount);
+    _InterlockedIncrement(&self->uiCount);
     if (!BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_TryAdd(self, apTask)) {
         do {
             IOManager_ProcessQueue_ConsumeAdds(self);
@@ -795,9 +795,9 @@ private:
 class IOManagerThread {
 public:
     unsigned char threadState[0x40];
-    unsigned long iThreadID;
+    unsigned long m_ThreadID;
     unsigned char threadHandles[0x44];
-    void* hWakeEvent;
+    void* TaskEvent;
 };
 
 class IOManager {
@@ -841,8 +841,8 @@ bool IOManager::AddTask(IOTask* apTask)
                 apTask->eState = kTaskQueued;
 
                 IOManagerThread* thread = pThread;
-                if (GetCurrentThreadId() != thread->iThreadID) {
-                    SetEvent(thread->hWakeEvent);
+                if (GetCurrentThreadId() != thread->m_ThreadID) {
+                    SetEvent(thread->TaskEvent);
                 }
                 break;
             }
@@ -1022,7 +1022,7 @@ struct IOTask
 	IOTask* pRight;
 	void* ppRoot;
 	void* uiParentAndBlack;
-	volatile long refCount; // 30
+	volatile long iRefCount; // 30
 };
 
 // A bounded queue of 512 job slots; its counters each sit on their own cache line.
@@ -1068,7 +1068,7 @@ struct IOManager
 void IOManager::IOManager_AddPostProcessTask(IOTask* apTask)
 {
 	ProcessQueue& jobs = PostProcessQueue;
-	_InterlockedIncrement(&apTask->refCount);
+	_InterlockedIncrement(&apTask->iRefCount);
 	_InterlockedIncrement(&jobs.pending);
 	while (!jobs.BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_TryAdd(apTask))
 		jobs.IOManager_ProcessQueue_ConsumeAdds();
@@ -1101,9 +1101,9 @@ public:
 extern BSSystemUtility &BSSystemUtility_QInstance();
 struct IOManagerThread {
     char threadState[64];
-    unsigned threadID;
+    unsigned m_ThreadID;
     char eventState[0x44];
-    void *workEvent;
+    void *TaskEvent;
 };
 enum IO_TASK_PRIORITY { IO_PRIORITY_HIGH, IO_PRIORITY_NONE = 6, IO_PRIORITY_DISABLED };
 enum BSTaskManagerWaitAction { WAIT_BEGIN, WAIT_UPDATE };
@@ -1113,7 +1113,7 @@ extern void IOManager_RequeuePrioritiesToNewPriority(IOManager *self, IO_TASK_PR
 extern bool IOManager_UpdateQueue(IOManager *self);
 struct ProcessQueue {
     char queueState[0x125c];
-    volatile unsigned count;
+    volatile unsigned uiCount;
     char tail[0x20];
 };
 class IOManager {
@@ -1149,7 +1149,7 @@ void IOManager::LoadQueuedPriority(IO_TASK_PRIORITY aePriority) {
     MemoryManager_CleanCompactingStore(MemoryManager::GetSingleton(), false);
     MemoryManager_CleanPools(MemoryManager::GetSingleton());
     BSTaskThread_sDoUpdateSleep = false;
-    if (!uiQueuedCount && !PostProcessQueue.count && (!pGetExternalCountCallback || !pGetExternalCountCallback())) {
+    if (!uiQueuedCount && !PostProcessQueue.uiCount && (!pGetExternalCountCallback || !pGetExternalCountCallback())) {
         eLoadingQueuedPriority = IO_PRIORITY_NONE;
         BSTaskThread_sDoUpdateSleep = true;
         return;
@@ -1160,7 +1160,7 @@ void IOManager::LoadQueuedPriority(IO_TASK_PRIORITY aePriority) {
     unsigned iloadCount;
     {
         unsigned buckets = GetBucketCount(aePriority);
-        unsigned post = PostProcessQueue.count;
+        unsigned post = PostProcessQueue.uiCount;
         iloadCount = buckets + (pGetExternalCountCallback ? pGetExternalCountCallback() : 0) + post;
     }
     unsigned icurrentCount = iloadCount;
@@ -1170,17 +1170,17 @@ void IOManager::LoadQueuedPriority(IO_TASK_PRIORITY aePriority) {
         BSTEventSource_BSTaskManagerWaitAction_Notify(waitEventSource, WAIT_UPDATE);
         if (pLoadQueuedPriorityCallback)
             pLoadQueuedPriorityCallback(static_cast<float>(iloadCount - icurrentCount) / static_cast<float>(iloadCount) * 100.0f);
-        size_t sleepDelay = uiQueuedCount > PostProcessQueue.count ? 50 : 1;
+        size_t sleepDelay = uiQueuedCount > PostProcessQueue.uiCount ? 50 : 1;
         loopSleepCount += sleepDelay;
         Sleep(static_cast<unsigned long>(sleepDelay));
         if (loopSleepCount > 500) {
             IOManagerThread *thread = pThread;
-            if (GetCurrentThreadId() != thread->threadID) SetEvent(thread->workEvent);
+            if (GetCurrentThreadId() != thread->m_ThreadID) SetEvent(thread->TaskEvent);
         }
         bqueueResult = IOManager_UpdateQueue(this);
         {
             unsigned buckets = GetBucketCount(aePriority);
-            unsigned post = PostProcessQueue.count;
+            unsigned post = PostProcessQueue.uiCount;
             icurrentCount = buckets + (pGetExternalCountCallback ? pGetExternalCountCallback() : 0) + post;
         }
     }
@@ -1204,7 +1204,7 @@ struct IOManager {
     uint8_t unk08[0x13b8];
     IOManagerThread* pThread;
     uint8_t unk13c8[0x48];
-    void (*fn1410)();
+    void (*pPauseCallback)();
     uint8_t unk1418[0x20];
     uint8_t bTasksPaused;
 };
@@ -1215,7 +1215,7 @@ extern "C" void IOManager_Pause(IOManager* self)
     BSTEventSource_BSTaskManagerWaitAction_Notify(&self->unk08, &local);
     BSTaskThread_sDoPauseSleep = 0;
     if (!BSTaskThread_Pause(self->pThread)) {
-        void (*fn)() = self->fn1410;
+        void (*fn)() = self->pPauseCallback;
         if (fn != nullptr) {
             fn();
         }
@@ -1235,7 +1235,7 @@ struct IOManager {
     uint8_t unk08[0x13b8];
     IOManagerThread* pThread;
     uint8_t unk13c8[0x50];
-    void (*fn1418)();
+    void (*pResumeCallback)();
     uint8_t unk1420[0x18];
     uint8_t bTasksPaused;
 };
@@ -1243,8 +1243,8 @@ struct IOManager {
 extern "C" void IOManager_Resume(IOManager* self)
 {
     if (BSTaskThread_Resume(self->pThread)) {
-        if (self->fn1418 != nullptr) {
-            self->fn1418();
+        if (self->pResumeCallback != nullptr) {
+            self->pResumeCallback();
         }
         self->bTasksPaused = 0;
     }
@@ -1902,7 +1902,7 @@ struct LockScope
 struct IOSystemTask
 {
     const void* dispatch;
-    volatile long references;
+    volatile long uiRefCount;
     IOSystemTask* pLeft;
     IOSystemTask* pRight;
 };
@@ -1910,7 +1910,7 @@ struct IOSystemTask
 struct IOManager
 {
     std::aligned_storage<0x1398, 8>::type registryState;
-    CriticalSection lock;
+    CriticalSection SystemTaskProt;
     std::aligned_storage<0x20, 8>::type queueState;
     IOSystemTask* pSystemTasks;
     void InstallSystemTask(IOSystemTask* entry);
@@ -1919,8 +1919,8 @@ struct IOManager
 void IOManager::InstallSystemTask(IOSystemTask* apTask)
 {
     LockScope scope;
-    scope.Enter(&lock);
-    _InterlockedIncrement(&apTask->references);
+    scope.Enter(&SystemTaskProt);
+    _InterlockedIncrement(&apTask->uiRefCount);
     if (pSystemTasks)
     {
         apTask->pRight = pSystemTasks;
@@ -2787,15 +2787,15 @@ union QueueKey {
 class IOTask {
 public:
     virtual void GenerateKey();
-    QueueKey key;
+    QueueKey iKey;
 };
 
 // src: PC_PDB_2019 0x141ca4ce0
 void IOTask::GenerateKey() {
     const unsigned int sequence = _InterlockedIncrement(&IOTask_iStaticCounter);
-    const unsigned char priority = key.parts.priority;
+    const unsigned char priority = iKey.parts.priority;
     const unsigned int serial = _InterlockedIncrement(&IOTask_iStaticOffset);
-    key.value = static_cast<unsigned short>(sequence) + ((uint64_t(4) << 48) + ((int64_t(serial) << 16) + (uint64_t(priority) << 56)));
+    iKey.value = static_cast<unsigned short>(sequence) + ((uint64_t(4) << 48) + ((int64_t(serial) << 16) + (uint64_t(priority) << 56)));
 }
 }   // namespace ns_IOTask_GenerateKey
 
@@ -2819,9 +2819,9 @@ namespace ns_IOSystemTask_ctor {
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 struct B { unsigned int m8; B() : m8(0) {} };
 // src: RTTI
-struct IOSystemTask : B { virtual ~IOSystemTask(); char p10[4]; unsigned __int64 m10; unsigned __int64 m18; IOSystemTask(); };
+struct IOSystemTask : B { virtual ~IOSystemTask(); char p10[4]; unsigned __int64 pLeft; unsigned __int64 pRight; IOSystemTask(); };
 // src: RTTI
-IOSystemTask::IOSystemTask() : m10(0), m18(0) {}
+IOSystemTask::IOSystemTask() : pLeft(0), pRight(0) {}
 }   // namespace ns_IOSystemTask_ctor
 
 // @f4 0x141ca4d80  bsmain/IOManager.cpp:1794
@@ -2848,12 +2848,12 @@ struct Ctx;
 struct Inner
 {
 	char pad[0xc0];
-	Ctx* ctx;
+	Ctx* pOwner;
 };
 
 struct Outer
 {
-	Inner* inner;
+	Inner* __this;
 };
 
 void IOManager_OnProcessSystemTasks(Ctx* ctx);
@@ -2864,36 +2864,36 @@ void* IOManager_lambda_05ba3c6c_operator_call(Outer* self, int64_t* key, void* a
 {
 	void* result;
 	do {
-		IOManager_OnProcessSystemTasks(self->inner->ctx);
-		result = IOManager_GetBestTask(self->inner->ctx, key, arg);
+		IOManager_OnProcessSystemTasks(self->__this->pOwner);
+		result = IOManager_GetBestTask(self->__this->pOwner, key, arg);
 		if (*key != 0)
 			break;
-	} while (IOManager_OnProcessResources(self->inner->ctx, result));
+	} while (IOManager_OnProcessResources(self->__this->pOwner, result));
 	return result;
 }
 
 // @f4 0x141ca4e50  bsmain/IOManager.cpp:936
 struct JobWorker {
     uint8_t unk00[0x40];
-    DWORD threadId;
+    DWORD m_ThreadID;
     uint8_t unk44[0x44];
-    HANDLE wakeEvent;
+    HANDLE TaskEvent;
 };
 
 struct JobManager {
     uint8_t unk0000[0x13c0];
-    JobWorker* worker;
-    volatile long* queueCounts;
+    JobWorker* pThread;
+    volatile long* pBucketCounts;
     uint8_t unk13d0[0x5c];
-    volatile long pending;
-    volatile long total;
+    volatile long uiBucketCountTotal;
+    volatile long uiQueuedCount;
 };
 
 struct Job {
     uint64_t unk00;
-    uint64_t key;
+    uint64_t iKey;
     uint8_t unk10[0x24];
-    volatile long state;
+    volatile long eState;
 };
 
 bool IOManager_ScheduleTask(JobManager* manager);
@@ -2901,26 +2901,26 @@ bool IOManager_ScheduleTask(JobManager* manager);
 struct JobQueue {
     bool IOManager_lambda_ebe25101_operator_call(Job* job);
 
-    JobManager* manager;
+    JobManager* __this;
 };
 
 // Moves the job from its current state to queued.
 bool JobQueue::IOManager_lambda_ebe25101_operator_call(Job* job) {
-    long state = job->state;
-    if (state != 6 && _InterlockedCompareExchange(&job->state, 2, state) == state) {
-        if (IOManager_ScheduleTask(manager)) {
-    uint64_t key = job->key;
-    _InterlockedIncrement(&manager->queueCounts[static_cast<uint8_t>(key >> 48) + static_cast<uint32_t>(key >> 56) * 5]);
-    _InterlockedIncrement(&manager->pending);
-    _InterlockedIncrement(&manager->total);
-    job->state = 1;
-    JobWorker* worker = manager->worker;
-    if (GetCurrentThreadId() != worker->threadId) {
-        SetEvent(worker->wakeEvent);
+    long state = job->eState;
+    if (state != 6 && _InterlockedCompareExchange(&job->eState, 2, state) == state) {
+        if (IOManager_ScheduleTask(__this)) {
+    uint64_t key = job->iKey;
+    _InterlockedIncrement(&__this->pBucketCounts[static_cast<uint8_t>(key >> 48) + static_cast<uint32_t>(key >> 56) * 5]);
+    _InterlockedIncrement(&__this->uiBucketCountTotal);
+    _InterlockedIncrement(&__this->uiQueuedCount);
+    job->eState = 1;
+    JobWorker* worker = __this->pThread;
+    if (GetCurrentThreadId() != worker->m_ThreadID) {
+        SetEvent(worker->TaskEvent);
     }
     return true;
         }
-        job->state = state;
+        job->eState = state;
     }
     return false;
 }
@@ -3849,11 +3849,11 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_IOTask_uint64_IOManagerScheduleAcce
 namespace ns_BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_LeftRight {
 struct IOTask {
     uintptr_t unknown00;
-    uintptr_t unknown08;
+    uintptr_t iKey;
     IOTask* pLeft;
     IOTask* pRight;
-    uintptr_t unknown20;
-    uintptr_t parentAndColor;
+    uintptr_t ppRoot;
+    uintptr_t uiParentAndBlack;
 };
 
 // src: reasoned name from rotating the right child up while preserving the parent color bit.
@@ -3861,16 +3861,16 @@ void RotateTaggedTreeLeft(IOTask*& arpTreeRoot, IOTask* apNode)
 {
     const uintptr_t colorMask = 1;
     IOTask* pivot = apNode->pRight;
-    IOTask* parent = reinterpret_cast<IOTask*>(apNode->parentAndColor & ~colorMask);
+    IOTask* parent = reinterpret_cast<IOTask*>(apNode->uiParentAndBlack & ~colorMask);
     IOTask* middle = pivot->pLeft;
 
     pivot->pLeft = apNode;
-    apNode->parentAndColor &= colorMask;
-    apNode->parentAndColor |= reinterpret_cast<uintptr_t>(pivot);
+    apNode->uiParentAndBlack &= colorMask;
+    apNode->uiParentAndBlack |= reinterpret_cast<uintptr_t>(pivot);
     apNode->pRight = middle;
     if (middle) {
-        middle->parentAndColor &= colorMask;
-        middle->parentAndColor |= reinterpret_cast<uintptr_t>(apNode);
+        middle->uiParentAndBlack &= colorMask;
+        middle->uiParentAndBlack |= reinterpret_cast<uintptr_t>(apNode);
     }
 
     if (!parent) {
@@ -3881,8 +3881,8 @@ void RotateTaggedTreeLeft(IOTask*& arpTreeRoot, IOTask* apNode)
         parent->pRight = pivot;
     }
 
-    pivot->parentAndColor &= colorMask;
-    pivot->parentAndColor |= reinterpret_cast<uintptr_t>(parent);
+    pivot->uiParentAndBlack &= colorMask;
+    pivot->uiParentAndBlack |= reinterpret_cast<uintptr_t>(parent);
 }
 }   // namespace ns_BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_LeftRight
 
@@ -4007,18 +4007,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists141CA5CB0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSTaskManagerTaskCycleComleteEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists141CA5CB0();
+    BSTEventSource_BSTaskManagerTaskCycleComleteEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists141CA5CB0::LockedLists141CA5CB0() : flag(false)
+BSTEventSource_BSTaskManagerTaskCycleComleteEvent::BSTEventSource_BSTaskManagerTaskCycleComleteEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTaskManagerTaskCycleComleteEvent_ctor
@@ -4050,18 +4050,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists141CA5D20 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSTaskManagerWaitAction {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists141CA5D20();
+    BSTEventSource_BSTaskManagerWaitAction();
 };
 
 // Starts unlocked with empty lists.
-LockedLists141CA5D20::LockedLists141CA5D20() : flag(false)
+BSTEventSource_BSTaskManagerWaitAction::BSTEventSource_BSTaskManagerWaitAction() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTaskManagerWaitAction_ctor
@@ -4070,13 +4070,13 @@ LockedLists141CA5D20::LockedLists141CA5D20() : flag(false)
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
     char data[0x1000];
-    uint32_t count1000;
+    uint32_t uiQueueStart;
     char unknown1004[0x7c];
-    uint32_t count1080;
+    uint32_t uiQueueFetched;
     char unknown1084[0x7c];
-    uint32_t count1100;
+    uint32_t uiQueueEnd;
     char unknown1104[0x7c];
-    uint32_t count1180;
+    uint32_t uiQueueAlloced;
 
     Buffers* BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_ctor();
 };
@@ -4085,10 +4085,10 @@ struct Buffers {
 Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_ctor()
 {
     memset(data, 0, sizeof(data));
-    count1000 = 0;
-    count1100 = 0;
-    count1080 = 0;
-    count1180 = 0;
+    uiQueueStart = 0;
+    uiQueueEnd = 0;
+    uiQueueFetched = 0;
+    uiQueueAlloced = 0;
     return this;
 }
 
@@ -4223,20 +4223,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_BSTaskManagerTaskCycleComleteEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_BSTaskManagerTaskCycleComleteEvent_dtor(Object* object) {
+void BSTEventSource_BSTaskManagerTaskCycleComleteEvent_dtor(BSTEventSource_BSTaskManagerTaskCycleComleteEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -4246,7 +4246,7 @@ void BSTEventSource_BSTaskManagerTaskCycleComleteEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -4256,7 +4256,7 @@ void BSTEventSource_BSTaskManagerTaskCycleComleteEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -4274,20 +4274,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_BSTaskManagerWaitAction {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_BSTaskManagerWaitAction_dtor(Object* object) {
+void BSTEventSource_BSTaskManagerWaitAction_dtor(BSTEventSource_BSTaskManagerWaitAction* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -4297,7 +4297,7 @@ void BSTEventSource_BSTaskManagerWaitAction_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -4307,7 +4307,7 @@ void BSTEventSource_BSTaskManagerWaitAction_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -4462,14 +4462,14 @@ struct IOManagerThread
 {
     const void* vftable;  // 0x00
     char pad08[0x80];     // 0x08
-    void* taskEvent;      // 0x88, TaskEvent.hEvent
+    void* TaskEvent;      // 0x88, TaskEvent.hEvent
 };
 
 // IOManagerThread::`scalar deleting destructor'  // src: PDB 1.10.155
 IOManagerThread* IOManagerThread_scalar_deleting_dtor(IOManagerThread* self, int flags)
 {
     self->vftable = BSTaskThread_vftable;
-    CloseHandle(self->taskEvent);
+    CloseHandle(self->TaskEvent);
     BSThread_dtor(self);
     if (flags & 1)
     {
@@ -4700,16 +4700,16 @@ namespace ns_BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_Clear {
 // BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_Clear: clears the object's 0x1000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
 
-struct Object {
+struct BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1 {
     void BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_Clear();
 
-    uint64_t       table[0x200];  // 0
+    uint64_t       QueueA[0x200];  // 0
     Bucket buckets[4];    // 1000
 };
 
-void Object::BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_Clear()
+void BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1::BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_Clear()
 {
-    memset(table, 0, sizeof(table));
+    memset(QueueA, 0, sizeof(QueueA));
     buckets[0].count = 0;
     buckets[2].count = 0;
     buckets[1].count = 0;
@@ -4847,38 +4847,38 @@ int PointerArray::BSTArray_MoveItems_BSTaskManagerWaitAction(uint32_t aiDestInde
 // @f4 0x141ca6970  bscore/bstlocklessqueue.h:289
 struct Queue
 {
-    void* slots[512];      // 0x0000
-    volatile long readIndex;    // 0x1000
+    void* QueueA[512];      // 0x0000
+    volatile long uiQueueStart;    // 0x1000
     uint8_t pad1004[0x7c];
-    volatile long cleanIndex;   // 0x1080
+    volatile long uiQueueFetched;   // 0x1080
     uint8_t pad1084[0x7c];
-    volatile long writeIndex;   // 0x1100
+    volatile long uiQueueEnd;   // 0x1100
 
     void* BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_Next();
 };
 
 void* Queue::BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_Next()
 {
-    long i = readIndex;
-    while (i != writeIndex)
+    long i = uiQueueStart;
+    while (i != uiQueueEnd)
     {
-        if (_InterlockedCompareExchange(&readIndex, i + 1, i) == i)
+        if (_InterlockedCompareExchange(&uiQueueStart, i + 1, i) == i)
         {
-            void* pelement = slots[i & 0x1ff];
-            slots[i & 0x1ff] = 0;
+            void* pelement = QueueA[i & 0x1ff];
+            QueueA[i & 0x1ff] = 0;
             _mm_mfence();
-            long j = cleanIndex;
-            while (slots[cleanIndex & 0x1ff] == 0)
+            long j = uiQueueFetched;
+            while (QueueA[uiQueueFetched & 0x1ff] == 0)
             {
-                if (cleanIndex == readIndex)
+                if (uiQueueFetched == uiQueueStart)
                     break;
-                if (_InterlockedCompareExchange(&cleanIndex, j + 1, j) != j)
+                if (_InterlockedCompareExchange(&uiQueueFetched, j + 1, j) != j)
                     break;
-                j = cleanIndex;
+                j = uiQueueFetched;
             }
             return pelement;
         }
-        i = readIndex;
+        i = uiQueueStart;
     }
     return 0;
 }
@@ -4969,59 +4969,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_BSTaskManagerTaskCycleComleteEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSTaskManagerTaskCycleComleteEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_BSTaskManagerTaskCycleComleteEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BSTaskManagerTaskCycleComleteEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTaskManagerTaskCycleComleteEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSTaskManagerTaskCycleComleteEvent::BSTEventSource_BSTaskManagerTaskCycleComleteEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSTaskManagerTaskCycleComleteEvent_Notify
 
@@ -5111,132 +5111,132 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_BSTaskManagerWaitAction;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSTaskManagerWaitAction* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_BSTaskManagerWaitAction {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BSTaskManagerWaitAction_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTaskManagerWaitAction_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSTaskManagerWaitAction::BSTEventSource_BSTaskManagerWaitAction_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSTaskManagerWaitAction_Notify
 
 // @f4 0x141ca70e0  bscore/bstintrusiverbtree.h:204
 namespace ns_BSTIntrusiveRBTree_IOTask_unsigned_int64_IOManagerScheduleAccess_Remove {
-struct TaggedRBNode {
+struct IOTask {
     uint64_t entryField0;
-    uint64_t entryField1;
-    TaggedRBNode* left;
-    TaggedRBNode* right;
-    TaggedRBNode** rootPtr;
-    uintptr_t parentAndColor;
+    uint64_t iKey;
+    IOTask* pLeft;
+    IOTask* pRight;
+    IOTask** ppRoot;
+    uintptr_t uiParentAndBlack;
 
-    TaggedRBNode* GetParent() const {
-        return reinterpret_cast<TaggedRBNode*>(parentAndColor & ~static_cast<uintptr_t>(1));
+    IOTask* GetParent() const {
+        return reinterpret_cast<IOTask*>(uiParentAndBlack & ~static_cast<uintptr_t>(1));
     }
-    void SetParent(TaggedRBNode* p) {
-        parentAndColor &= static_cast<uintptr_t>(1);
-        parentAndColor |= reinterpret_cast<uintptr_t>(p);
+    void SetParent(IOTask* p) {
+        uiParentAndBlack &= static_cast<uintptr_t>(1);
+        uiParentAndBlack |= reinterpret_cast<uintptr_t>(p);
     }
     bool IsBlack() const {
-        return (parentAndColor & 1) != 0;
+        return (uiParentAndBlack & 1) != 0;
     }
     bool IsRed() const {
-        return (~parentAndColor & 1) != 0;
+        return (~uiParentAndBlack & 1) != 0;
     }
     void SetBlack(bool b) {
         if (b) {
-            parentAndColor |= 1;
+            uiParentAndBlack |= 1;
         } else {
-            parentAndColor &= ~static_cast<uintptr_t>(1);
+            uiParentAndBlack &= ~static_cast<uintptr_t>(1);
         }
     }
     void SetBlackMasked(bool b) {
-        uintptr_t v = parentAndColor;
+        uintptr_t v = uiParentAndBlack;
         if (b) {
             v |= 1;
         } else {
             v &= ~static_cast<uintptr_t>(1);
         }
-        parentAndColor = v;
+        uiParentAndBlack = v;
     }
 };
 
-extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAccess_LeftRight(TaggedRBNode** rootPtr, TaggedRBNode*& x, TaggedRBNode*& xParent);
-extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAccess_RightLeft(TaggedRBNode** rootPtr, TaggedRBNode*& x, TaggedRBNode*& xParent);
+extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAccess_LeftRight(IOTask** rootPtr, IOTask*& x, IOTask*& xParent);
+extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAccess_RightLeft(IOTask** rootPtr, IOTask*& x, IOTask*& xParent);
 
 // src: reasoned name (intrusive red-black tree node unlink with bit-0 color tag)
-void UnlinkTaggedRBNode(TaggedRBNode* node) {
+void UnlinkTaggedRBNode(IOTask* node) {
     bool isBlack = node->IsBlack();
-    TaggedRBNode** rootPtr = node->rootPtr;
-    TaggedRBNode* x;
-    TaggedRBNode* pparent;
-    TaggedRBNode* y = node;
-    TaggedRBNode* cx;
-    TaggedRBNode* cp;
+    IOTask** rootPtr = node->ppRoot;
+    IOTask* x;
+    IOTask* pparent;
+    IOTask* y = node;
+    IOTask* cx;
+    IOTask* cp;
 
-    TaggedRBNode* left = node->left;
-    TaggedRBNode* right = 0;
+    IOTask* left = node->pLeft;
+    IOTask* right = 0;
     if (left == 0) {
-        cx = node->right;
+        cx = node->pRight;
         x = cx;
     } else {
-        right = node->right;
+        right = node->pRight;
         if (right == 0) {
             cx = left;
             x = cx;
         } else {
             y = right;
-            while (y->left != 0) {
-                y = y->left;
+            while (y->pLeft != 0) {
+                y = y->pLeft;
             }
-            cx = y->right;
+            cx = y->pRight;
             x = cx;
         }
     }
@@ -5248,17 +5248,17 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
             cx->SetParent(cp);
         }
         if (cp != 0) {
-            if (node == cp->left) {
-                cp->left = cx;
+            if (node == cp->pLeft) {
+                cp->pLeft = cx;
             } else {
-                cp->right = cx;
+                cp->pRight = cx;
             }
         } else {
             *rootPtr = cx;
         }
     } else {
         left->SetParent(y);
-        y->left = left;
+        y->pLeft = left;
         if (right == y) {
             cp = y;
             pparent = cp;
@@ -5268,16 +5268,16 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
             if (cx != 0) {
                 cx->SetParent(cp);
             }
-            cp->left = cx;
-            y->right = right;
+            cp->pLeft = cx;
+            y->pRight = right;
             right->SetParent(y);
         }
-        TaggedRBNode* nodeParent = node->GetParent();
+        IOTask* nodeParent = node->GetParent();
         if (nodeParent != 0) {
-            if (node == nodeParent->left) {
-                nodeParent->left = y;
+            if (node == nodeParent->pLeft) {
+                nodeParent->pLeft = y;
             } else {
-                nodeParent->right = y;
+                nodeParent->pRight = y;
             }
         } else {
             *rootPtr = y;
@@ -5291,7 +5291,7 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
     if (isBlack) {
         bool done = false;
         while (!done && cx != *rootPtr && (cx == 0 || cx->IsBlack())) {
-            if (cx == cp->left) {
+            if (cx == cp->pLeft) {
                 done = BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAccess_LeftRight(rootPtr, x, pparent);
             } else {
                 done = BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAccess_RightLeft(rootPtr, x, pparent);
@@ -5364,48 +5364,48 @@ class IOTask;
 
 typedef volatile long LongAtomic;
 
-struct IOTaskQueue
+struct BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1
 {
-    IOTask* m_data[512];                // 0x0000
+    IOTask* QueueA[512];                // 0x0000
     unsigned char m_pad1000[0x80];      // 0x1000
-    volatile unsigned int m_start;      // 0x1080
+    volatile unsigned int uiQueueFetched;      // 0x1080
     unsigned char m_pad1084[0x7c];      // 0x1084
-    volatile unsigned int m_fetched;    // 0x1100
+    volatile unsigned int uiQueueEnd;    // 0x1100
     unsigned char m_pad1104[0x7c];      // 0x1104
-    volatile unsigned int m_end;        // 0x1180
+    volatile unsigned int uiQueueAlloced;        // 0x1180
 };
 
-bool BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_TryAdd(IOTaskQueue* self, IOTask* apElement)
+bool BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_TryAdd(BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1* self, IOTask* apElement)
 {
-    unsigned int end = self->m_end;
+    unsigned int end = self->uiQueueAlloced;
     unsigned int newEnd = end + 1;
 
     for (;;)
     {
-        if (((self->m_start ^ newEnd) & 0x1ff) == 0)
+        if (((self->uiQueueFetched ^ newEnd) & 0x1ff) == 0)
             return false;
 
-        if ((unsigned int)_InterlockedCompareExchange((LongAtomic*)&self->m_end, (long)newEnd, (long)end) == end)
+        if ((unsigned int)_InterlockedCompareExchange((LongAtomic*)&self->uiQueueAlloced, (long)newEnd, (long)end) == end)
             break;
 
-        end = self->m_end;
+        end = self->uiQueueAlloced;
         newEnd = end + 1;
     }
 
-    self->m_data[end & 0x1ff] = apElement;
+    self->QueueA[end & 0x1ff] = apElement;
     _mm_mfence();
 
-    unsigned int fetched = self->m_fetched;
-    if (self->m_data[fetched & 0x1ff] != 0)
+    unsigned int fetched = self->uiQueueEnd;
+    if (self->QueueA[fetched & 0x1ff] != 0)
     {
         do
         {
-            if (self->m_fetched == self->m_end)
+            if (self->uiQueueEnd == self->uiQueueAlloced)
                 break;
-            if ((unsigned int)_InterlockedCompareExchange((LongAtomic*)&self->m_fetched, (long)(fetched + 1), (long)fetched) != fetched)
+            if ((unsigned int)_InterlockedCompareExchange((LongAtomic*)&self->uiQueueEnd, (long)(fetched + 1), (long)fetched) != fetched)
                 break;
-            fetched = self->m_fetched;
-        } while (self->m_data[fetched & 0x1ff] != 0);
+            fetched = self->uiQueueEnd;
+        } while (self->QueueA[fetched & 0x1ff] != 0);
     }
 
     return true;

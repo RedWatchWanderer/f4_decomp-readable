@@ -39,7 +39,7 @@ public:
 
 class Context {
 public:
-    Allocator* allocator;
+    Allocator* pHeap;
 
 private:
     Entry* createEntryHelper(EntryData* data);
@@ -70,7 +70,7 @@ Scaleform::Render::ContextImpl::Entry* Scaleform_Render_TreeText_NodeData_CloneC
 {
     Scaleform::Render::ContextImpl::NonlocalCloneArg<
         Scaleform::Render::TreeText::NodeData> arg(source);
-    Scaleform::Render::ContextImpl::Allocator* allocator = context->allocator;
+    Scaleform::Render::ContextImpl::Allocator* allocator = context->pHeap;
     void* memory = allocator->Alloc(0xb0, 0);
     Scaleform::Render::TreeText::NodeData* clone =
         static_cast<Scaleform::Render::TreeText::NodeData*>(memory);
@@ -385,7 +385,7 @@ public:
 
 class TextFormat {
     char FormatState[0x40];
-    unsigned ColorValue;
+    unsigned ColorV;
     char TextFormatState[6];
     unsigned short PresentMask;
 
@@ -395,7 +395,7 @@ public:
     TextFormat Merge(const TextFormat& format) const;
     void SetColor(const Color& color)
     {
-        ColorValue = color.Raw;
+        ColorV = color.Raw;
         PresentMask |= 1;
     }
 };
@@ -544,7 +544,7 @@ public:
 
 class TextFormat {
     char FormatState[0x40];
-    unsigned ColorValue;
+    unsigned ColorV;
     char TextFormatState[6];
     unsigned short PresentMask;
 
@@ -864,7 +864,7 @@ public:
 
 class TextFormat {
     char FormatState[0x40];
-    unsigned ColorValue;
+    unsigned ColorV;
     char TextFormatState[6];
     unsigned short PresentMask;
 
@@ -1152,9 +1152,9 @@ struct TreeText
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pNative;
+    uint64_t pRenderer;
+    uint64_t pParent;
     void* unk28;
     uint64_t unk30;
 

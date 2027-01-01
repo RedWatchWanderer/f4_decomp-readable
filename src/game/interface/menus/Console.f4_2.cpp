@@ -22,7 +22,7 @@ class BSFixedString {
 public:
   BSFixedString(const char *);
   ~BSFixedString();
-  const char *data;
+  const char *pData;
   const char *DisplayName() const {
     const char *p = BSFixedString_QString(this);
     return p && *p ? BSFixedString_QString(this) : "UNNAMED";
@@ -32,22 +32,22 @@ class NiAVObject {
 public:
   virtual ~NiAVObject();
   virtual void DeleteThis();
-  long refCount;
-  BSFixedString name;
+  long m_uiRefCount;
+  BSFixedString m_kName;
   void DecRefCount() {
-    unsigned newRefCount = _InterlockedDecrement(&refCount);
+    unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
     if (newRefCount == 0)
       DeleteThis();
   }
 };
-struct ScenePointer {
-  NiAVObject *ptr;
+struct NiPointer_NiAVObject {
+  NiAVObject *m_pObject;
   void operator=(NiAVObject *p) {
-    NiAVObject *old = ptr;
+    NiAVObject *old = m_pObject;
     if (old != p) {
       if (p)
-        _InterlockedIncrement(&p->refCount);
-      ptr = p;
+        _InterlockedIncrement(&p->m_uiRefCount);
+      m_pObject = p;
       if (old)
         old->DecRefCount();
     }
@@ -60,13 +60,13 @@ public:
   int m_ePickType, m_eSortType, m_eIntersectType, m_eCoordinateType;
   bool m_bFrontOnly;
   bool m_bObserveAppCullFlag;
-  ScenePointer m_spRoot;
+  NiPointer_NiAVObject m_spRoot;
   struct Record {
-    NiAVObject *object;
+    NiAVObject *m_spObject;
   };
   struct Results {
     void *allocator;
-    Record **data;
+    Record **m_pBase;
     unsigned storageState[2];
     unsigned m_uiValidResults;
   } m_pickResults;
@@ -76,7 +76,7 @@ public:
 class BSSceneGraph {
 public:
   char state[0x140];
-  NiCamera *camera;
+  NiCamera *spCamera;
 };
 class SceneRoot {
 public:
@@ -146,7 +146,7 @@ extern CameraSettings *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern BSSceneGraph *Main_spWorldRoot;
 extern unsigned BSGraphics_gState_uiBackBufferWidth, BSGraphics_gState_uiBackBufferHeight, Console_iCurrentPickIndex;
 extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern ScenePointer Console_spNonRefPick3D;
+extern NiPointer_NiAVObject Console_spNonRefPick3D;
 extern const BSFixedString &InterfaceStrings_QConsole();
 extern bool UI_GetMenuOpen_BSFixedString(UI *, const BSFixedString &);
 extern void BSShaderUtil_SetCameraFOV_BSSceneGraph(BSSceneGraph *, float, bool, NiCamera *, bool);
@@ -271,7 +271,7 @@ void Console::CalculateConsolePickRefs() {
     x = width / 2;
     y = height / 2;
   }
-  NiCamera_WindowPointToRay(Main_spWorldRoot->camera, x, y, origin, dir, (float)width,
+  NiCamera_WindowPointToRay(Main_spWorldRoot->spCamera, x, y, origin, dir, (float)width,
                 (float)height);
   Console_ConsolePickRefs.Clear();
   Console_iCurrentPickIndex = 0;
@@ -279,7 +279,7 @@ void Console::CalculateConsolePickRefs() {
   HandleArray addedPicks;
   NiPick_PickObjects(&activatePick, origin, dir, false);
   if (BSShaderManager_St->graph) {
-    NiAVObject *old = activatePick.m_spRoot.ptr;
+    NiAVObject *old = activatePick.m_spRoot.m_pObject;
     unsigned count = BSPortalGraph_GetAlwaysRenderArrayCount(BSShaderManager_St->graph);
     World *world = BSShaderManager_St;
     for (unsigned i = 0; i < count; ++i) {
@@ -289,8 +289,8 @@ void Console::CalculateConsolePickRefs() {
     for (unsigned i = 0; i < world->limit; ++i) {
       NiAVObject *object = world->children[i];
       if (object &&
-          (object->name.data == BSFixedString("MultiBoundNode Node").data ||
-           object->name.data == BSFixedString("Portal-shared Node").data)) {
+          (object->m_kName.pData == BSFixedString("MultiBoundNode Node").pData ||
+           object->m_kName.pData == BSFixedString("Portal-shared Node").pData)) {
         activatePick.m_spRoot = object;
         NiPick_PickObjects(&activatePick, origin, dir, true);
       }
@@ -299,7 +299,7 @@ void Console::CalculateConsolePickRefs() {
   }
   if (activatePick.m_pickResults.m_uiValidResults) {
     for (unsigned i = 0; i < activatePick.m_pickResults.m_uiValidResults; ++i) {
-      NiAVObject *object = activatePick.m_pickResults.data[i]->object;
+      NiAVObject *object = activatePick.m_pickResults.m_pBase[i]->m_spObject;
       if (!object)
         continue;
       if (TESObjectREFR *found = TESObjectREFR_FindReferenceFor3D(object)) {
@@ -316,12 +316,12 @@ void Console::CalculateConsolePickRefs() {
         if (fade) {
           ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,
                         "Picked Non Ref AV Object: '%s' under fade node '%s'",
-                        object->name.DisplayName(), fade->name.DisplayName());
+                        object->m_kName.DisplayName(), fade->m_kName.DisplayName());
         } else {
-          const char *name = BSFixedString_QString(&object->name);
+          const char *name = BSFixedString_QString(&object->m_kName);
           ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Picked Non Ref AV Object: '%s'",
                         name && *name ? "UNNAMED"
-                                      : BSFixedString_QString(&object->name));
+                                      : BSFixedString_QString(&object->m_kName));
         }
         Console_spNonRefPick3D = fade ? fade : object;
       }

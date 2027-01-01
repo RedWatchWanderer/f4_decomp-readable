@@ -55,8 +55,8 @@ struct ModelHandle
 
 struct HandleList
 {
-    explicit HandleList(ModelHandle& arHandle) : hItem(arHandle), pNext(nullptr) {}
-    ModelHandle hItem;
+    explicit HandleList(ModelHandle& arHandle) : hHandle(arHandle), pNext(nullptr) {}
+    ModelHandle hHandle;
     HandleList* pNext;
 };
 
@@ -111,9 +111,9 @@ struct NiCloningProcess
     CloneScatterTable CloneMap;
     void* pAllocator;
     CloneScatterTable ProcessMap;
-    unsigned int eCopyType;
-    char cAppendChar;
-    NiPoint3 kScale;
+    unsigned int m_eCopyType;
+    char m_cAppendChar;
+    NiPoint3 Scale;
 };
 
 namespace BGSMod
@@ -124,18 +124,18 @@ namespace Attachment
 class LoadData
 {
 public:
-    void* pArgs;
-    NiPointer<NiNode> NodeStack[100];
+    void* Args;
+    NiPointer<NiNode> spStackA[100];
     struct ModelSource
     {
         HandleListHead* pHandleList;
-        TESObjectREFR* pReference;
-        TESObjectREFR* GetReference() const { return pReference; }
+        TESObjectREFR* pOwner;
+        TESObjectREFR* GetReference() const { return pOwner; }
         HandleListHead* GetList() const { return pHandleList; }
     } source;
-    void* pExtra;
-    unsigned int uiNodeCount;
-    unsigned int uiFlags;
+    void* spParent;
+    unsigned int uiStackCount;
+    unsigned int uiIterator;
 };
 
 class Mod : public TESForm, public TESFullName, public TESDescription, public BGSModelMaterialSwap
@@ -186,18 +186,18 @@ NiNode* BGSMod::Attachment::Mod::Demand3D(class LoadData& arData, bool abHighRes
 
         ModelHandle hres;
 
-        if (BSModelDB_Demand_BSResource(pModel, &hres, arData.pArgs) == BSResource::EC_NONE)
+        if (BSModelDB_Demand_BSResource(pModel, &hres, arData.Args) == BSResource::EC_NONE)
         {
             spResult = hres.pEntry->spData;
 
             float fscale = 1.0f;
-            if (arData.source.pReference != nullptr)
+            if (arData.source.pOwner != nullptr)
             {
-                fscale = TESObjectREFR_GetScale(arData.source.pReference);
+                fscale = TESObjectREFR_GetScale(arData.source.pOwner);
 
                 HandleListHead* pHandleList = arData.source.pHandleList;
-                if (pHandleList == nullptr && source->pReference != nullptr)
-                    pHandleList = &source->pReference->pLoadedData->HandleList;
+                if (pHandleList == nullptr && source->pOwner != nullptr)
+                    pHandleList = &source->pOwner->pLoadedData->HandleList;
 
                 if (pHandleList != nullptr)
                 {
@@ -223,19 +223,19 @@ NiNode* BGSMod::Attachment::Mod::Demand3D(class LoadData& arData, bool abHighRes
 
             NiCloningProcess cloneData;
             cloneData.CloneMap.pSentinel = &BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
-            cloneData.kScale.z = fscale;
-            cloneData.kScale.y = fscale;
-            cloneData.kScale.x = fscale;
+            cloneData.Scale.z = fscale;
+            cloneData.Scale.y = fscale;
+            cloneData.Scale.x = fscale;
             cloneData.ProcessMap.pSentinel = &BSTScatterTableKernel_deadbeef_NiObject_bool_256;
             cloneData.CloneMap.uiSize = 0;
             cloneData.CloneMap.uiFree = 0;
-            cloneData.eCopyType = NiObjectNET_ms_eCopyType;
+            cloneData.m_eCopyType = NiObjectNET_ms_eCopyType;
             cloneData.CloneMap.uiLastFree = 0;
             cloneData.CloneMap.pTable = nullptr;
             cloneData.ProcessMap.uiSize = 0;
             cloneData.ProcessMap.uiFree = 0;
             cloneData.ProcessMap.uiLastFree = 0;
-            cloneData.cAppendChar = NiObjectNET_ms_cAppendCharacter;
+            cloneData.m_cAppendChar = NiObjectNET_ms_cAppendCharacter;
             cloneData.ProcessMap.pTable = nullptr;
 
             spResult = static_cast<NiNode*>(NiObject_Clone_NiCloningProcess(spResult, &cloneData));
@@ -244,7 +244,7 @@ NiNode* BGSMod::Attachment::Mod::Demand3D(class LoadData& arData, bool abHighRes
             BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(&cloneData.CloneMap);
         }
 
-        arData.NodeStack[arData.uiNodeCount++] = spResult;
+        arData.spStackA[arData.uiStackCount++] = spResult;
 
         if (hres.pEntry != nullptr)
         {

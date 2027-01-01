@@ -88,8 +88,8 @@ class bhkCharacterController {
 class DetectionState {
   public:
     char state[0x4c];
-    short sLevel;     // 0x4c
-    short sPrevLevel; // 0x4e
+    short DetectionLevel_sVisualLevel;     // 0x4c
+    short DetectionLevel_sSoundLevel; // 0x4e
 };
 class PlayerCharacter : public Actor {
   public:
@@ -99,7 +99,7 @@ class PlayerCharacter : public Actor {
 class NiAVObjectView {
   public:
     char object[0xa0];
-    NiPoint3 m_kWorldTranslate; // 0xa0 (m_kWorld.m_Translate)
+    NiPoint3 m_kWorld_m_Translate; // 0xa0 (m_kWorld.m_Translate)
 };
 struct BGSHelloEvent {
     char data[0x10];
@@ -414,9 +414,9 @@ void ProcessTracking(Actor* self, float afDelta, NiAVObject* ap3d) {
         if (pKnowledge) {
             DetectionState* pDetection = ActorKnowledge_RequestDetectionState(pKnowledge, DETECTION_PRIORITY_NORMAL);
             if (pDetection) {
-                short sLevel = pDetection->sPrevLevel;
-                if (pDetection->sLevel > sLevel)
-                    sLevel = pDetection->sLevel;
+                short sLevel = pDetection->DetectionLevel_sSoundLevel;
+                if (pDetection->DetectionLevel_sVisualLevel > sLevel)
+                    sLevel = pDetection->DetectionLevel_sVisualLevel;
                 if (sLevel <= 0 && !AIProcess_QTalkingtoPC(self->pCurrentProcess) && !bInDialogue &&
                     !AIProcess_GetGreetingFlag(self->pCurrentProcess)) {
                     AIProcess_ClearDefaultHeadTrackTarget(self->pCurrentProcess, self);
@@ -499,7 +499,7 @@ void ProcessTracking(Actor* self, float afDelta, NiAVObject* ap3d) {
                     } else {
                         NiAVObjectView* plookAtNode = TESObjectREFR_GetLookAtNode(sphtTarget);
                         if (plookAtNode)
-                            htTargetLoc = plookAtNode->m_kWorldTranslate;
+                            htTargetLoc = plookAtNode->m_kWorld_m_Translate;
                     }
                     bHasTarget = GetRace(self)->AllowsHeadTracking();
                 }

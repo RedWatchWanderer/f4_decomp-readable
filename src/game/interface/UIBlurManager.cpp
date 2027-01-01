@@ -121,12 +121,12 @@ struct Self {
     long long f0;
     long long f1;
     long long f2;
-    void* ptr;
+    void* pBlurEffect;
 };
 
 void UIBlurManager_StartSaveGame(Self* self)
 {
-    ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(self->ptr);
+    ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(self->pBlurEffect);
 }
 
 // @f4 0x1412b8400  game/interface/UIBlurManager.cpp:89
@@ -193,17 +193,17 @@ int32_t Find_BlurEvent(BSTPointerArray* array, void* const* key, uint32_t startI
 
 // @f4 0x1412b8520  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_BSTEventSink_BlurEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_BlurEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_BSTEventSink_BlurEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_BSTEventSink_BlurEvent(BSTArray_BSTEventSink_BlurEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -329,18 +329,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists1412B8740 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BlurEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists1412B8740();
+    BSTEventSource_BlurEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists1412B8740::LockedLists1412B8740() : flag(false)
+BSTEventSource_BlurEvent::BSTEventSource_BlurEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BlurEvent_ctor
@@ -394,21 +394,21 @@ struct SimpleArray
     BSTArrayBase base;
 };
 
-struct ArrayRecord
+struct BSTEventSource_BlurEvent
 {
     void BSTEventSource_BlurEvent_dtor();
 
     void* unk00;
-    SimpleArray first;
-    SimpleArray second;
-    SimpleArray third;
+    SimpleArray pSinksA;
+    SimpleArray pPendingRegistersA;
+    SimpleArray pPendingUnregistersA;
 };
 
-void ArrayRecord::BSTEventSource_BlurEvent_dtor()
+void BSTEventSource_BlurEvent::BSTEventSource_BlurEvent_dtor()
 {
-    third.~SimpleArray();
-    second.~SimpleArray();
-    first.~SimpleArray();
+    pPendingUnregistersA.~SimpleArray();
+    pPendingRegistersA.~SimpleArray();
+    pSinksA.~SimpleArray();
 }
 }   // namespace ns_BSTEventSource_BlurEvent_dtor
 
@@ -792,29 +792,29 @@ struct PointerArray
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct RegistrationLists
+struct BSTEventSource_BlurEvent
 {
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
+	BSSpinLock mLock;
+	PointerArray pSinksA;
+	PointerArray pPendingRegistersA;
+	PointerArray pPendingUnregistersA;
+	uint8_t cNotifying;
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BlurEvent_RegisterSink(RegistrationLists* lists, void* pSink)
+void BSTEventSource_BlurEvent_RegisterSink(BSTEventSource_BlurEvent* lists, void* pSink)
 {
 	if (!pSink)
 		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(pSink);
+	BSSpinLock_Lock(&lists->mLock, 0);
+	if (lists->cNotifying > 0)
+		lists->pPendingRegistersA.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(pSink);
-	uint32_t index = lists->pending.Find(pSink);
+		lists->pSinksA.AddUnique(pSink);
+	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
 	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	lists->lock.Unlock();
+		lists->pPendingUnregistersA.RemoveAt(index);
+	lists->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BlurEvent_RegisterSink
 
@@ -863,27 +863,27 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_BlurEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_RemoveFast(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_BlurEvent_UnregisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_BlurEvent_UnregisterSink(BSTEventSource_BlurEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
-        SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
+        SinkArray* list = &source->pPendingUnregistersA;
+        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -902,9 +902,9 @@ void BSTEventSource_BlurEvent_UnregisterSink(EventSinkLists* source, void* pSink
         if (found != 0xFFFFFFFF)
             BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_RemoveFast(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(pSink);
+    uint32_t index = source->pPendingRegistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingRegisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingRegistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BlurEvent_UnregisterSink

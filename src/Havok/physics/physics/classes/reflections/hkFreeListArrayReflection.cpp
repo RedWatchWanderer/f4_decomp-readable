@@ -236,37 +236,37 @@ struct hknpShape {
     }
 };
 
-struct ArrayElem {
+struct hkFreeListArrayElement_hknpShapeInstance {
     uint8_t pad0[0x50];
-    hknpShape* obj;
+    hknpShape* m_pod_m_shape;
     uint8_t pad58[8];
     uint8_t flag60;
     uint8_t pad61[0x1f];
 };
 
-struct ArrayOwner {
-    ArrayElem* data;
-    int32_t size;
-    int32_t capAndFlags;
+struct hkFreeListArray {
+    hkFreeListArrayElement_hknpShapeInstance* m_elements_m_data;
+    int32_t m_elements_m_size;
+    int32_t m_elements_m_capacityAndFlags;
 };
 
-extern "C" ArrayOwner* hkFreeListArray_scalar_deleting_dtor_hknpShapeInstance(ArrayOwner* self, uint32_t flags) {
-    for (int32_t i = 0; i < self->size; ++i) {
-        ArrayElem* e = &self->data[i];
+extern "C" hkFreeListArray* hkFreeListArray_scalar_deleting_dtor_hknpShapeInstance(hkFreeListArray* self, uint32_t flags) {
+    for (int32_t i = 0; i < self->m_elements_m_size; ++i) {
+        hkFreeListArrayElement_hknpShapeInstance* e = &self->m_elements_m_data[i];
         if (!e->flag60) {
-            if (e->obj) {
-                e->obj->RemoveReference();
+            if (e->m_pod_m_shape) {
+                e->m_pod_m_shape->RemoveReference();
             }
-            e->obj = 0;
+            e->m_pod_m_shape = 0;
         }
     }
-    int32_t& sizeRef = self->size;
+    int32_t& sizeRef = self->m_elements_m_size;
     sizeRef = 0;
-    if ((self->capAndFlags & 0x80000000) == 0) {
-        hkContainerHeapAllocator_s_alloc.BufFree(self->data, (self->capAndFlags & 0x3fffffff) * sizeof(ArrayElem));
+    if ((self->m_elements_m_capacityAndFlags & 0x80000000) == 0) {
+        hkContainerHeapAllocator_s_alloc.BufFree(self->m_elements_m_data, (self->m_elements_m_capacityAndFlags & 0x3fffffff) * sizeof(hkFreeListArrayElement_hknpShapeInstance));
     }
-    self->data = 0;
-    self->capAndFlags = 0x80000000;
+    self->m_elements_m_data = 0;
+    self->m_elements_m_capacityAndFlags = 0x80000000;
     if (flags & 1) {
         HkThreadMem* tm = (HkThreadMem*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         tm->heapAlloc->BlockFree(self, 0x18);
@@ -286,12 +286,12 @@ struct Deleter;
 
 struct hkArray_hkFreeListArrayElement_hknpMotionProperties
 {
-    hkFreeListArrayElement_hknpMotionProperties* m0;
-    int m8;
-    int mc;
+    hkFreeListArrayElement_hknpMotionProperties* m_data;
+    int m_size;
+    int m_capacityAndFlags;
 };
 
-struct hkFreeListArray_hknpMotionProperties_hknpMotionPropertiesId_8
+struct hkFreeListArray
 {
     hkArray_hkFreeListArrayElement_hknpMotionProperties m_elements;
     int m_firstFree;
@@ -317,7 +317,7 @@ struct Deleter
 {
     virtual void vf0();
     virtual void blockAlloc();
-    virtual void* blockFree(hkFreeListArray_hknpMotionProperties_hknpMotionPropertiesId_8*, int);
+    virtual void* blockFree(hkFreeListArray*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -325,17 +325,17 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 extern "C" ThreadContext* (__stdcall *imp_TlsGetValue)(int);
 
 // src: PC_PDB_2019 0x141994c10
-void* hkFreeListArray_hknpMotionProperties_hknpMotionPropertiesId_8_ScalarDeletingDestructor(hkFreeListArray_hknpMotionProperties_hknpMotionPropertiesId_8* self, unsigned int flags)
+void* hkFreeListArray_hknpMotionProperties_hknpMotionPropertiesId_8_ScalarDeletingDestructor(hkFreeListArray* self, unsigned int flags)
 {
-    int& count = self->m_elements.m8;
+    int& count = self->m_elements.m_size;
     count = 0;
-    int capacity = self->m_elements.mc;
+    int capacity = self->m_elements.m_capacityAndFlags;
     if (capacity >= 0)
     {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->m_elements.m0, (capacity & 0x3fffffff) * 0x40);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->m_elements.m_data, (capacity & 0x3fffffff) * 0x40);
     }
-    self->m_elements.m0 = nullptr;
-    self->m_elements.mc = 0x80000000;
+    self->m_elements.m_data = nullptr;
+    self->m_elements.m_capacityAndFlags = 0x80000000;
     if ((flags & 1) != 0)
     {
         ThreadContext* context = imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);

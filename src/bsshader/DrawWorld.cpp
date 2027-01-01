@@ -297,7 +297,7 @@ struct NiPoint3 {
 class NiCamera {
 public:
   char transforms[160];
-  NiPoint3 worldTranslate;
+  NiPoint3 m_kWorld_m_Translate;
   char worldAndProjection[180];
   NiFrustum m_kViewFrustum;
   float m_fMinNearPlaneDist, m_fMaxFarNearRatio;
@@ -325,16 +325,16 @@ public:
 class NiAVObject {
 public:
   char localRotation[96];
-  NiPoint3 localTranslate;
+  NiPoint3 m_kLocal_m_Translate;
 };
 class NiUpdateData {
 public:
-  float time;
-  NiCamera *camera;
+  float fTime;
+  NiCamera *pCamera;
   unsigned long long flags;
-  unsigned updateFlags;
+  unsigned FadeNodeDepth;
   NiUpdateData(float t, NiCamera *c, unsigned long long f)
-      : time(t), camera(c), flags(f), updateFlags(0) {}
+      : fTime(t), pCamera(c), flags(f), FadeNodeDepth(0) {}
 };
 
 extern char BSGraphics_gRenderTargetManager, BSGraphics_gRenderer, BSGraphics_gState;
@@ -383,8 +383,8 @@ void Begin() {
   float green = powf_2(BSShaderManager_kBackgroundColor_g, 2.2f);
   float blue = powf_2(BSShaderManager_kBackgroundColor_b, 2.2f);
   BSGraphics_Renderer_SetClearColor(&BSGraphics_gRenderer, red, green, blue, 1.0f);
-  BSShaderManager_St->kEyePosition = DrawWorld_pVisCamera->worldTranslate;
-  DrawWorld_spDrawWorldAccum->kEyePosition = DrawWorld_pVisCamera->worldTranslate;
+  BSShaderManager_St->kEyePosition = DrawWorld_pVisCamera->m_kWorld_m_Translate;
+  DrawWorld_spDrawWorldAccum->kEyePosition = DrawWorld_pVisCamera->m_kWorld_m_Translate;
   DrawWorld_pDrawWorldGeomListCullProc0->m_pkCamera = DrawWorld_pVisCamera;
   NiCullingProcess_SetFrustum(DrawWorld_pDrawWorldGeomListCullProc0, DrawWorld_pVisCamera->m_kViewFrustum);
   DrawWorld_pDrawWorldGeomListCullProc1->m_pkCamera = DrawWorld_pVisCamera;
@@ -400,10 +400,10 @@ void Begin() {
     Viewport port = {0, 1, 1, 0};
     DrawWorld_pCamera->m_kPort = port;
   }
-  DrawWorld_pSkyRoot->localTranslate = DrawWorld_pVisCamera->worldTranslate;
+  DrawWorld_pSkyRoot->m_kLocal_m_Translate = DrawWorld_pVisCamera->m_kWorld_m_Translate;
   NiUpdateData SkyUpdateData(0.0f, DrawWorld_pVisCamera, 0);
   NiAVObject_Update(DrawWorld_pSkyRoot, SkyUpdateData);
-  DrawWorld_pWeatherRoot->localTranslate = DrawWorld_pVisCamera->worldTranslate;
+  DrawWorld_pWeatherRoot->m_kLocal_m_Translate = DrawWorld_pVisCamera->m_kWorld_m_Translate;
   NiUpdateData WeatherUpdateData(DrawWorld_fCellAppTime, 0, 1);
   NiAVObject_Update(DrawWorld_pWeatherRoot, WeatherUpdateData);
   ImageSpaceEffectRadialBlur_pWorldCamera = DrawWorld_pVisCamera;
@@ -449,9 +449,9 @@ public:
 
     NiAVObjectVTable* methods;
     char pad08[0x20];
-    NiNode* parent;
-    NiTransform local;
-    NiTransform world;
+    NiNode* m_pkParent;
+    NiTransform m_kLocal;
+    NiTransform m_kWorld;
 };
 
 class NiNode : public NiAVObject {};
@@ -464,7 +464,7 @@ public:
     void ComputeAverageLightPos(const NiPoint3&, const NiPoint3&);
 
     char pad000[0x300];
-    NiPoint3 lightingOrigin;
+    NiPoint3 kLightingOffset;
 };
 
 extern "C" NiAVObject* DrawWorld_p1stPerson;
@@ -493,14 +493,14 @@ void LightUpdate()
     firstPerson->SetAppCulled(false);
     ShadowSceneNode::ProcessAllQueuedLights(DrawWorld_pDrawWorldGeomListCullProc0);
 
-    CopyPoint(scene->lightingOrigin, camera->parent->local.translate);
+    CopyPoint(scene->kLightingOffset, camera->m_pkParent->m_kLocal.translate);
     ShadowSceneNode::UpdateQueuedObjectLightingStart(firstPerson, scene, true, true);
-    CopyPoint(scene->lightingOrigin, NiPoint3_ZERO);
+    CopyPoint(scene->kLightingOffset, NiPoint3_ZERO);
 
     {
         NiPoint3 direction;
-        CopyPoint(direction, camera->world.rotate[0].direction);
-        scene->ComputeAverageLightPos(camera->world.translate, direction);
+        CopyPoint(direction, camera->m_kWorld.rotate[0].direction);
+        scene->ComputeAverageLightPos(camera->m_kWorld.translate, direction);
     }
     firstPerson->SetAppCulled(!DrawWorld_b1stPersonEnable);
 }
@@ -719,7 +719,7 @@ class NiCamera
 {
 public:
     unsigned char cameraState[0x174];
-    float farPlane;
+    float m_kViewFrustum_m_fFar;
 };
 
 class NiDirectionalLight
@@ -792,7 +792,7 @@ namespace DrawWorld
         if (!BSPreCulledObjects::QEnabled())
             return;
 
-        float cameraDistance = DrawWorld_pVisCamera->farPlane;
+        float cameraDistance = DrawWorld_pVisCamera->m_kViewFrustum_m_fFar;
         const float visibilityDistance = BSShadowLight_fDirShadowDistance;
         if (cameraDistance >= visibilityDistance)
             cameraDistance = visibilityDistance;
@@ -812,39 +812,39 @@ namespace DrawWorld
 
 // @f4 0x14284fc50  bsshader/DrawWorld.cpp:1256
 namespace ns_DrawWorld_lambda_3fba9338_operator_call {
-struct ListNode
+struct NiAVObject
 {
     uint8_t pad00[0xb0];
     uint8_t links;
     uint8_t padB1[0x108 - 0xb1];
-    uint64_t flags;
+    uint64_t m_uFlags;
 
-    bool IsRemoved() const { return (flags & 1) != 0; }
-    bool IsPrimary() const { return !((flags >> 40) & 1); }
+    bool IsRemoved() const { return (m_uFlags & 1) != 0; }
+    bool IsPrimary() const { return !((m_uFlags >> 40) & 1); }
 };
 
 struct NodeList;
 extern NodeList DrawWorld_kCullingGroup;
 extern NodeList DrawWorld_kNonShadowCullingGroup;
 
-void BSCullingGroup_Add(NodeList* list, ListNode* node, void* links, int position);
+void BSCullingGroup_Add(NodeList* list, NiAVObject* node, void* links, int position);
 
 struct NodeVisitor
 {
-    const bool* skipSecondary;
+    const bool* bforlocalshadowsonly;
 
-    int DrawWorld_lambda_3fba9338_operator_call(ListNode* node);
+    int DrawWorld_lambda_3fba9338_operator_call(NiAVObject* node);
 };
 
 // Queue a live node on the primary list when flag bit 40 is clear, otherwise on the secondary list
 // unless the visitor skips those.
-int NodeVisitor::DrawWorld_lambda_3fba9338_operator_call(ListNode* apChild)
+int NodeVisitor::DrawWorld_lambda_3fba9338_operator_call(NiAVObject* apChild)
 {
     if (apChild && !apChild->IsRemoved())
     {
         if (apChild->IsPrimary())
             BSCullingGroup_Add(&DrawWorld_kCullingGroup, apChild, &apChild->links, 0);
-        else if (!*skipSecondary)
+        else if (!*bforlocalshadowsonly)
             BSCullingGroup_Add(&DrawWorld_kNonShadowCullingGroup, apChild, &apChild->links, 0);
     }
     return BSContainer::Continue;
@@ -854,33 +854,33 @@ int NodeVisitor::DrawWorld_lambda_3fba9338_operator_call(ListNode* apChild)
 // @f4 0x14284fcb0  bsshader/DrawWorld.cpp:1425
 namespace ns_DrawWorld_Move1stPersonToOrigin {
 struct Transform {
-  __m128 rotation[3];
-  Point3 position;
-  float scale;
+  __m128 m_Rotate[3];
+  Point3 m_Translate;
+  float m_fScale;
 };
-struct ViewFrustum {
-  float left, right, top, bottom, nearPlane, farPlane;
-  bool orthographic;
+struct NiFrustum {
+  float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
+  bool m_bOrtho;
 };
 struct Camera {
   void *vtable;
-  unsigned refCount;
-  const char *name;
-  void *controllers;
-  void *extraData;
-  void *parent;
-  Transform local, world;
-  Point3 boundCenter;
+  unsigned m_uiRefCount;
+  const char *m_kName;
+  void *m_spControllers;
+  void *pExtra;
+  void *m_pkParent;
+  Transform m_kLocal, m_kWorld;
+  Point3 m_kWorldBound_m_kCenter;
   float boundRadius;
-  Transform previous;
-  void *collision;
-  unsigned long long flags, userData;
-  float fade;
+  Transform m_kPreviousWorld;
+  void *m_spCollisionObject;
+  unsigned long long m_uFlags, uiUserData;
+  float fFadeAmount;
   unsigned char lodState[4];
-  float worldToCamera[4][4];
-  ViewFrustum frustum;
-  float minNear, maxRatio;
-  Viewport port;
+  float m_aafWorldToCam[4][4];
+  NiFrustum m_kViewFrustum;
+  float m_fMinNearPlaneDist, m_fMaxFarNearRatio;
+  Viewport m_kPort;
 };
 struct SceneObject;
 struct VisitState {};
@@ -936,7 +936,7 @@ extern void BSShaderUtil_SetCameraFOV(Camera *, float, float, float);
 extern void BSShaderManager_SetFOV(float);
 extern int BSVisit_TraverseScenegraphGeometries_lambda_f68f0bc2(SceneObject *, const VisitState &);
 extern int BSVisit_TraverseScenegraphGeometries_lambda_e46435fb(SceneObject *, const VisitState &);
-extern void NiCamera_SetViewFrustum(Camera *, const ViewFrustum &);
+extern void NiCamera_SetViewFrustum(Camera *, const NiFrustum &);
 
 void DrawWorld_Move1stPersonToOrigin() {
   Camera *pcamera = DrawWorld_pCamera;
@@ -946,20 +946,20 @@ void DrawWorld_Move1stPersonToOrigin() {
     BSShaderManager_SetFOV(fov);
   }
   BSVisit_TraverseScenegraphGeometries_lambda_f68f0bc2(DrawWorld_p1stPerson, VisitState());
-  ViewFrustum kfrust = pcamera->frustum;
-  kfrust.nearPlane = BSSceneGraph_fNear1stPersonDistance_uValue_str;
-  DrawWorld_sp1stPersonCamera->maxRatio = kfrust.farPlane / kfrust.nearPlane;
+  NiFrustum kfrust = pcamera->m_kViewFrustum;
+  kfrust.m_fNear = BSSceneGraph_fNear1stPersonDistance_uValue_str;
+  DrawWorld_sp1stPersonCamera->m_fMaxFarNearRatio = kfrust.m_fFar / kfrust.m_fNear;
   NiCamera_SetViewFrustum(DrawWorld_sp1stPersonCamera, kfrust);
-  DrawWorld_sp1stPersonCamera->port = pcamera->port;
-  Transform ktransform = pcamera->world;
-  Point3 &position = DrawWorld_sp1stPersonCamera->world.position;
+  DrawWorld_sp1stPersonCamera->m_kPort = pcamera->m_kPort;
+  Transform ktransform = pcamera->m_kWorld;
+  Point3 &position = DrawWorld_sp1stPersonCamera->m_kWorld.m_Translate;
   position.x = DrawWorld_k1stPersonCameraLocation.x;
   position.y = DrawWorld_k1stPersonCameraLocation.y;
   position.z = DrawWorld_k1stPersonCameraLocation.z;
   Camera *target = DrawWorld_sp1stPersonCamera;
   for (unsigned row = 0; row < 3; ++row) {
-    const __m128 &source = ktransform.rotation[row];
-    __m128 &dest = target->world.rotation[row];
+    const __m128 &source = ktransform.m_Rotate[row];
+    __m128 &dest = target->m_kWorld.m_Rotate[row];
     dest.m128_f32[0] = source.m128_f32[0];
     dest.m128_f32[1] = source.m128_f32[1];
     dest.m128_f32[2] = source.m128_f32[2];
@@ -971,12 +971,12 @@ void DrawWorld_Move1stPersonToOrigin() {
     BSShaderManager_SetFOV(fov);
   }
   {
-    const Point3 &eye = DrawWorld_sp1stPersonCamera->world.position;
+    const Point3 &eye = DrawWorld_sp1stPersonCamera->m_kWorld.m_Translate;
     Point3 &output = BSShaderManager_St->viewPosition();
     memcpy(&output, &eye, sizeof(output));
   }
   {
-    const Point3 &eye = DrawWorld_sp1stPersonCamera->world.position;
+    const Point3 &eye = DrawWorld_sp1stPersonCamera->m_kWorld.m_Translate;
     Point3 &output = DrawWorld_spDraw1stPersonAccum->viewPosition();
     memcpy(&output, &eye, sizeof(output));
   }
@@ -1114,12 +1114,12 @@ struct NiPoint3 {
 
 // src: PC_PDB_2019 (class name)
 struct NiRect {
-    NiRect(float l, float r, float t, float b) : left(l), right(r), top(t), bottom(b) {}
+    NiRect(float l, float r, float t, float b) : m_left(l), m_right(r), m_top(t), m_bottom(b) {}
 
-    float left;
-    float right;
-    float top;
-    float bottom;
+    float m_left;
+    float m_right;
+    float m_top;
+    float m_bottom;
 };
 
 // src: PC_PDB_2019 (class name)
@@ -1130,10 +1130,10 @@ public:
     uint8_t unk000[0x70];
     NiPoint3 kWorldRow0;          // m_kWorld.m_Rotate, first row
     uint8_t unk07C[0xa0 - 0x7c];
-    NiPoint3 kWorldTranslate;     // m_kWorld.m_Translate
+    NiPoint3 m_kWorld_m_Translate;     // m_kWorld.m_Translate
     uint8_t unk0AC[0x160 - 0xac];
     uint8_t kViewFrustum[0x184 - 0x160];
-    NiRect kPort;
+    NiRect m_kPort;
 };
 
 namespace BSGraphics {
@@ -1243,7 +1243,7 @@ void DrawWorld::MainRenderSetup()
         BSThreadStagesManager::SetThreadStage(DrawWorld_ui1stPersonThreadStage);
     }
     if (BSGraphics_gState_bLetterbox) {
-        DrawWorld_sp1stPersonCamera->kPort = NiRect(0.0f, 1.0f, 1.0f, 0.0f);
+        DrawWorld_sp1stPersonCamera->m_kPort = NiRect(0.0f, 1.0f, 1.0f, 0.0f);
     }
     if (DrawWorld_pShadowSceneNode->bFlag227) {
         DrawWorld_spDrawWorldAccum->iRenderMode = 13;
@@ -1272,9 +1272,9 @@ void DrawWorld::MainRenderSetup()
     DrawWorld_kCurrentWorldDir = row.x;
     DrawWorld_kCurrentWorldDir_y = row.y;
     DrawWorld_kCurrentWorldDir_z = row.z;
-    DrawWorld_kCurrentWorldLoc = camera->kWorldTranslate.x;
-    DrawWorld_kCurrentWorldLoc_y = camera->kWorldTranslate.y;
-    DrawWorld_kCurrentWorldLoc_z = camera->kWorldTranslate.z;
+    DrawWorld_kCurrentWorldLoc = camera->m_kWorld_m_Translate.x;
+    DrawWorld_kCurrentWorldLoc_y = camera->m_kWorld_m_Translate.y;
+    DrawWorld_kCurrentWorldLoc_z = camera->m_kWorld_m_Translate.z;
     state->SetCameraData(camera, true, DrawWorld_fFullNear, DrawWorld_fFullFar);
     BSShaderManager_spCamera = DrawWorld_pCamera;
     reinterpret_cast<BSGraphics::Renderer*>(BSGraphics_gRenderer)->Flush();
@@ -1764,13 +1764,13 @@ class ID3D11ShaderResourceView;
 struct GFSDK_SSAO_InputDepthData_D3D11 {
     GFSDK_SSAO_InputDepthData_D3D11()
         : DepthTextureType(0)
-        , ProjectionMatrixLayout(0)
+        , ProjectionMatrix_Layout(0)
         , MetersToViewSpaceUnits(1.0f)
         , pFullResDepthTextureSRV(0)
     {}
     uint32_t DepthTextureType;            // 0x00
     GFSDK_SSAO_Matrix ProjectionMatrix;   // 0x04
-    uint32_t ProjectionMatrixLayout;      // 0x44
+    uint32_t ProjectionMatrix_Layout;      // 0x44
     float MetersToViewSpaceUnits;         // 0x48
     GFSDK_SSAO_InputViewport Viewport;    // 0x4C
     void* pFullResDepthTextureSRV;        // 0x68
@@ -1779,14 +1779,14 @@ struct GFSDK_SSAO_InputDepthData_D3D11 {
 struct GFSDK_SSAO_InputNormalData_D3D11 {
     GFSDK_SSAO_InputNormalData_D3D11()
         : Enable(0)
-        , WorldToViewMatrixLayout(0)
+        , WorldToViewMatrix_Layout(0)
         , DecodeScale(1.0f)
         , DecodeBias(0.0f)
         , pFullResNormalTextureSRV(0)
     {}
     uint32_t Enable;                      // 0x00
     GFSDK_SSAO_Matrix WorldToViewMatrix;  // 0x04
-    uint32_t WorldToViewMatrixLayout;     // 0x44
+    uint32_t WorldToViewMatrix_Layout;     // 0x44
     float DecodeScale;                    // 0x48
     float DecodeBias;                     // 0x4C
     void* pFullResNormalTextureSRV;       // 0x50
@@ -1830,13 +1830,13 @@ void DrawWorld::NvidiaHBAO() {
     Matrix4 kProj = pSub->kProj;
 
     GFSDK_SSAO_InputData_D3D11 Input;
-    Input.NormalData.WorldToViewMatrixLayout = 0;
+    Input.NormalData.WorldToViewMatrix_Layout = 0;
     Input.DepthData.DepthTextureType = GFSDK_SSAO_HARDWARE_DEPTHS;
     _mm_storeu_ps(&Input.DepthData.ProjectionMatrix.Data[0], kProj.r0);
     _mm_storeu_ps(&Input.DepthData.ProjectionMatrix.Data[4], kProj.r1);
     _mm_storeu_ps(&Input.DepthData.ProjectionMatrix.Data[8], kProj.r2);
     _mm_storeu_ps(&Input.DepthData.ProjectionMatrix.Data[12], kProj.r3);
-    Input.DepthData.ProjectionMatrixLayout = 0;
+    Input.DepthData.ProjectionMatrix_Layout = 0;
     Input.DepthData.MetersToViewSpaceUnits = 69.99124908447266f;
     Input.DepthData.pFullResDepthTextureSRV = BSGraphics_gRenderer.kDepthTargets[uiDepthRT].pSRV;
 
@@ -1864,14 +1864,14 @@ void DrawWorld::NvidiaHBAO() {
 namespace ns_DrawWorld_ImagespaceAO {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
-struct Object;
+struct ImageSpaceManager;
 struct Object2;
 struct ImageSpaceEffect;
 
-struct Object
+struct ImageSpaceManager
 {
     uint8_t pad0[0x18];
-    Object2* m18; // +0x18
+    Object2* pEffectList_m_pBase; // +0x18
 };
 
 struct Object2
@@ -1893,7 +1893,7 @@ struct ImageSpaceEffect
     virtual unsigned char IsActive();
 };
 
-extern Object* ImageSpaceManager_pInstance;
+extern ImageSpaceManager* ImageSpaceManager_pInstance;
 extern unsigned char BSGraphics_gRenderTargetManager[];
 void BSGraphics_RenderTargetManager_SetCurrentRenderTarget(void*, int, int, int);
 void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void*, int, int, int, unsigned char);
@@ -1905,7 +1905,7 @@ namespace DrawWorld
 // src: PC_PDB_2019 0x142851430
 void ImagespaceAO()
 {
-    if (ImageSpaceManager_pInstance->m18->m228->IsActive() != 0)
+    if (ImageSpaceManager_pInstance->pEffectList_m_pBase->m228->IsActive() != 0)
     {
         BSGraphics_RenderTargetManager_SetCurrentRenderTarget(BSGraphics_gRenderTargetManager, 0, -1, BSGraphics::SRTM_NO_CLEAR);
         BSGraphics_RenderTargetManager_SetCurrentRenderTarget(BSGraphics_gRenderTargetManager, 3 - 2, -1, BSGraphics::SRTM_NO_CLEAR);
@@ -1946,7 +1946,7 @@ struct RenderContext
 struct RenderManager
 {
 	char unk00[0x18];
-	RenderContext* context;
+	RenderContext* pEffectList_m_pBase;
 };
 
 extern RenderManager* ImageSpaceManager_pInstance;
@@ -1959,7 +1959,7 @@ void ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(RenderManager* manager,
 
 void DrawWorld_ImagespaceSAO()
 {
-	RenderPass* pass = ImageSpaceManager_pInstance->context->pass230;
+	RenderPass* pass = ImageSpaceManager_pInstance->pEffectList_m_pBase->pass230;
 	if (pass->vtbl->IsEnabled(pass))
 	{
 		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, -1, BSGraphics::SRTM_NO_CLEAR);
@@ -1972,7 +1972,7 @@ void DrawWorld_ImagespaceSAO()
 		BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
 		ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, ImageSpaceManager::EFFECT_SAO, 0, 0x25, 0);
 	}
-	pass = ImageSpaceManager_pInstance->context->pass238;
+	pass = ImageSpaceManager_pInstance->pEffectList_m_pBase->pass238;
 	if (pass->vtbl->IsEnabled(pass))
 	{
 		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, -1, BSGraphics::SRTM_NO_CLEAR);
@@ -1990,7 +1990,7 @@ void DrawWorld_ImagespaceSAO()
 
 // @f4 0x142851760  bsshader/DrawWorld.cpp:1984
 namespace ns_DrawWorld_DrawPointLight {
-struct BSRenderPass { uint8_t unknown0[0x48]; uint32_t f48; };
+struct BSRenderPass { uint8_t unknown0[0x48]; uint32_t uiPassEnum; };
 void BSDFLightShader_SetupPointLightGeometryStencil(void* a, void* b);
 void BSBatchRenderer_Draw(BSRenderPass* c);
 void BSDFLightShader_SetupPointLightGeometry(void* a, void* b, uint32_t v, bool flag);
@@ -1999,7 +1999,7 @@ void DrawWorld_DrawPointLight(BSLight* apLight, BSDFLightShader* apShader, BSRen
 {
     BSDFLightShader_SetupPointLightGeometryStencil(apShader, apLight);
     BSBatchRenderer_Draw(&arPass);
-    BSDFLightShader_SetupPointLightGeometry(apShader, apLight, arPass.f48, true);
+    BSDFLightShader_SetupPointLightGeometry(apShader, apLight, arPass.uiPassEnum, true);
     BSBatchRenderer_Draw(&arPass);
 }
 }   // namespace ns_DrawWorld_DrawPointLight
@@ -2259,7 +2259,7 @@ __forceinline uint32_t InsertSorted(BSTArray<T, Allocator>& kArray, const T& kKe
 
 struct VisibleGeometryTraverser
 {
-    bool* pVisible;
+    bool* bvisible;
 };
 
 void BSVisit_TraverseScenegraphGeometries_lambda_51361544(NiAVObject* apRoot, VisibleGeometryTraverser& kTraverser);   // BSVisit::TraverseScenegraphGeometries<lambda>
@@ -2267,8 +2267,8 @@ void BSVisit_TraverseScenegraphGeometries_lambda_51361544(NiAVObject* apRoot, Vi
 struct DecalVisibilityClosure
 {
     NiCamera* pCamera;
-    BSTArray<BSDeferredDecal::BSDFDecal*, BSScrapArrayAllocator>* pDecals;
-    uint32_t* pVisibleCount;
+    BSTArray<BSDeferredDecal::BSDFDecal*, BSScrapArrayAllocator>* rVisibleDecals;
+    uint32_t* uiInstanceGroupCount;
 };
 
 // <lambda_013b46da927b473b7e31c8b1de839da0>::operator() in DrawWorld.cpp
@@ -2294,13 +2294,13 @@ BSContainer::ForEachResult DrawWorld_lambda_013b46da_operator_call(DecalVisibili
             if (pDecal->pMultibound)
                 pDecal->bIntersectFrustrum = pDecal->pMultibound->spShape->IntersectsCamera(apClosure->pCamera);
 
-            uint32_t uiIndex = InsertSorted(*apClosure->pDecals, apDecal, pDecal, DrawWorld::DecalSortCompare);
+            uint32_t uiIndex = InsertSorted(*apClosure->rVisibleDecals, apDecal, pDecal, DrawWorld::DecalSortCompare);
 
             BSDeferredDecal::BSDFDecal* pPrev;
-            if (uiIndex == 0 || (pPrev = static_cast<BSDeferredDecal::BSDFDecal**>(apClosure->pDecals->QBuffer())[uiIndex - 1], DrawWorld::DecalSortCompare(pPrev, pDecal)))
+            if (uiIndex == 0 || (pPrev = static_cast<BSDeferredDecal::BSDFDecal**>(apClosure->rVisibleDecals->QBuffer())[uiIndex - 1], DrawWorld::DecalSortCompare(pPrev, pDecal)))
             {
                 pDecal->bIsFirstInstance = true;
-                ++*apClosure->pVisibleCount;
+                ++*apClosure->uiInstanceGroupCount;
             }
         }
     }
@@ -2322,19 +2322,19 @@ struct Point3 {
     }
 };
 
-struct CameraParent {
+struct NiNode {
     uint8_t unknown00[0x60];
-    Point3 position;
+    Point3 m_kLocal_m_Translate;
 };
 
 struct Camera {
     uint8_t unknown00[0x28];
-    CameraParent* parent;
+    NiNode* m_pkParent;
 };
 
-struct RenderPass {
+struct BSShaderAccumulator {
     uint8_t unknown00[0x10];
-    Camera* camera;
+    Camera* m_pkCamera;
 };
 
 struct RenderTargets;
@@ -2344,8 +2344,8 @@ extern Renderer BSGraphics_gState;
 extern Camera* BSShaderManager_spCamera;
 extern Camera* DrawWorld_pCamera;
 extern Camera* DrawWorld_sp1stPersonCamera;
-extern RenderPass* DrawWorld_spDrawWorldAccum;
-extern RenderPass* DrawWorld_spDraw1stPersonAccum;
+extern BSShaderAccumulator* DrawWorld_spDrawWorldAccum;
+extern BSShaderAccumulator* DrawWorld_spDraw1stPersonAccum;
 extern uint32_t BSShaderManager_St_uiCameraInWaterState;
 extern Point3 BSShaderManager_St_ForwardLightOffset_x;
 extern const Point3 NiPoint3_ZERO;
@@ -2354,11 +2354,11 @@ extern float DrawWorld_f1stPersonNear, DrawWorld_fFullNear;
 
 void BSGraphics_RenderTargetManager_SetCurrentRenderTarget(RenderTargets*, uint32_t slot, int target, uint32_t mode);
 void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(RenderTargets*, uint32_t buffer, uint32_t mode, uint32_t slice, bool readOnly);
-void BSShaderAccumulator_SortAlphaPasses(RenderPass*);
-void BSShaderAccumulator_RenderAlphaGeometry(RenderPass*);
+void BSShaderAccumulator_SortAlphaPasses(BSShaderAccumulator*);
+void BSShaderAccumulator_RenderAlphaGeometry(BSShaderAccumulator*);
 void BSGraphics_State_SetCameraData(Renderer*, Camera*, bool useCamera, float horizontalScale, float verticalScale);
-void BSShaderAccumulator_RenderGeometryGroup(RenderPass*, uint32_t group, bool enabled);
-void BSShaderAccumulator_FinishAccumulating_Standard_PostResolveDepth(RenderPass*);
+void BSShaderAccumulator_RenderGeometryGroup(BSShaderAccumulator*, uint32_t group, bool enabled);
+void BSShaderAccumulator_FinishAccumulating_Standard_PostResolveDepth(BSShaderAccumulator*);
 
 // src: the renderer binds six color slots, selects a depth buffer, and switches between two pass cameras.
 void ConfigureRenderPassCameras()
@@ -2373,12 +2373,12 @@ void ConfigureRenderPassCameras()
     BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 5, -1, BSGraphics::SRTM_NO_CLEAR);
     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, BSGraphics::SRTM_NO_CLEAR, 0, false);
     BSShaderAccumulator_SortAlphaPasses(DrawWorld_spDrawWorldAccum);
-    DrawWorld_spDraw1stPersonAccum->camera = DrawWorld_sp1stPersonCamera;
+    DrawWorld_spDraw1stPersonAccum->m_pkCamera = DrawWorld_sp1stPersonCamera;
 
     if (BSShaderManager_St_uiCameraInWaterState == 3) {
         BSShaderAccumulator_RenderAlphaGeometry(DrawWorld_spDrawWorldAccum);
         BSGraphics_State_SetCameraData(&BSGraphics_gState, DrawWorld_sp1stPersonCamera, true, DrawWorld_f1stPersonNear, DrawWorld_f1stPersonFar);
-        BSShaderManager_St_ForwardLightOffset_x = DrawWorld_pCamera->parent->position;
+        BSShaderManager_St_ForwardLightOffset_x = DrawWorld_pCamera->m_pkParent->m_kLocal_m_Translate;
         BSShaderAccumulator_RenderAlphaGeometry(DrawWorld_spDraw1stPersonAccum);
         BSShaderManager_St_ForwardLightOffset_x = NiPoint3_ZERO;
         BSGraphics_State_SetCameraData(&BSGraphics_gState, DrawWorld_pCamera, true, DrawWorld_fFullNear, DrawWorld_fFullFar);
@@ -2387,7 +2387,7 @@ void ConfigureRenderPassCameras()
     BSShaderAccumulator_FinishAccumulating_Standard_PostResolveDepth(DrawWorld_spDrawWorldAccum);
     if (BSShaderManager_St_uiCameraInWaterState != 3) {
         BSGraphics_State_SetCameraData(&BSGraphics_gState, DrawWorld_sp1stPersonCamera, true, DrawWorld_f1stPersonNear, DrawWorld_f1stPersonFar);
-        BSShaderManager_St_ForwardLightOffset_x = DrawWorld_pCamera->parent->position;
+        BSShaderManager_St_ForwardLightOffset_x = DrawWorld_pCamera->m_pkParent->m_kLocal_m_Translate;
         BSShaderAccumulator_RenderAlphaGeometry(DrawWorld_spDraw1stPersonAccum);
         BSShaderManager_St_ForwardLightOffset_x = NiPoint3_ZERO;
         BSGraphics_State_SetCameraData(&BSGraphics_gState, DrawWorld_pCamera, true, DrawWorld_fFullNear, DrawWorld_fFullFar);
@@ -2428,7 +2428,7 @@ struct RenderTargetSurface
 };
 
 // The camera a pass renders from; its position sits in the node at 0x28.
-struct RenderCameraNode
+struct NiNode
 {
     uint8_t unk00[0x60];
     float x;                             // 0x60
@@ -2436,10 +2436,10 @@ struct RenderCameraNode
     float z;                             // 0x68
 };
 
-struct RenderCamera
+struct NiCamera
 {
     uint8_t unk00[0x28];
-    RenderCameraNode* node;              // 0x28
+    NiNode* m_pkParent;              // 0x28
 };
 
 // A render target the pass draws into.
@@ -2448,7 +2448,7 @@ struct Target
     uint8_t unk000[0x498];
     RenderTargetSurface* surface;        // 0x498
     uint8_t unk4a0[0x560 - 0x4a0];
-    uint32_t unk560;                     // 0x560
+    uint32_t eRenderMode;                     // 0x560
 };
 
 // Renderer settings: whether the pass runs.
@@ -2469,7 +2469,7 @@ extern const float DrawWorld_fFullFar;
 extern Target* DrawWorld_spDrawWorldAccum;
 extern Target* DrawWorld_spDraw1stPersonAccum;
 extern void* DrawWorld_sp1stPersonCamera;
-extern RenderCamera* DrawWorld_pCamera;
+extern NiCamera* DrawWorld_pCamera;
 extern void* BSShaderManager_spCamera;
 extern uint8_t BSGraphics_gState;
 extern uint8_t BSGraphics_gRenderTargetManager;
@@ -2481,7 +2481,7 @@ extern const float NiPoint3_ZERO;
 extern const float NiPoint3_ZERO_y;
 extern const float NiPoint3_ZERO_z;
 extern void* ImageSpaceManager_pInstance;
-extern void (*DrawWorld_LensFlareRenderFn)(RenderCamera* camera);
+extern void (*DrawWorld_LensFlareRenderFn)(NiCamera* camera);
 
 void BSShaderAccumulator_RenderOpaqueDecals(Target* target);
 void BSShaderAccumulator_RenderBlendedDecals(Target* target);
@@ -2549,7 +2549,7 @@ void DrawWorld_Forward()
     {
         BSShaderAccumulator_RenderBatches(DrawWorld_spDrawWorldAccum, 0, false, -1);
         BSGraphics_State_SetCameraData(&BSGraphics_gState, DrawWorld_sp1stPersonCamera, true, DrawWorld_f1stPersonNear, DrawWorld_f1stPersonFar);
-        RenderCameraNode* node = DrawWorld_pCamera->node;
+        NiNode* node = DrawWorld_pCamera->m_pkParent;
         BSShaderManager_St_ForwardLightOffset_x = node->x;
         BSShaderManager_St_ForwardLightOffset_y = node->y;
         BSShaderManager_St_ForwardLightOffset_z = node->z;
@@ -2732,7 +2732,7 @@ struct NiPoint3
 // src: modding community (NiMatrix3: three rows padded to 16 bytes)
 struct NiMatrix3
 {
-    float entry[3][4];
+    float m_pEntry[3][4];
 };
 
 // src: modding community (NiTransform)
@@ -2783,7 +2783,7 @@ void DrawWorld::InvalidatePreviousFrameCameraData()
         DrawWorld_kPreviousWorldDir = DrawWorld_kCurrentWorldDir;
         DrawWorld_kPreviousWorldLoc = DrawWorld_kCurrentWorldLoc;
         const NiTransform& rWorld = DrawWorld_pCamera->m_kWorld;
-        DrawWorld_kCurrentWorldDir = NiPoint3(rWorld.m_Rotate.entry[0][0], rWorld.m_Rotate.entry[0][1], rWorld.m_Rotate.entry[0][2]);
+        DrawWorld_kCurrentWorldDir = NiPoint3(rWorld.m_Rotate.m_pEntry[0][0], rWorld.m_Rotate.m_pEntry[0][1], rWorld.m_Rotate.m_pEntry[0][2]);
         DrawWorld_kCurrentWorldLoc = rWorld.m_Translate;
     }
 }
@@ -2896,7 +2896,7 @@ public:
     void* pVTable;
     uint64_t uiRenderTargetCount;
     uint64_t uiEffectFlags;
-    ImageSpaceEffect** ppEffects;
+    ImageSpaceEffect** pEffectList_m_pBase;
 };
 
 namespace BSPreCulledObjects {
@@ -3061,7 +3061,7 @@ void DrawWorld::Render_PreUI() {
     if (NVHBAO_bEnable_uValue_str) {
         ImageSpaceEffectScalableAmbientObscuranceCS_IsDownscaled = false;
         static_cast<ImageSpaceEffectScalableAmbientObscuranceCS*>(
-            ImageSpaceManager_pInstance->ppEffects[ImageSpaceManager::kEffect_SAOCS])->ActivateFullResolution();
+            ImageSpaceManager_pInstance->pEffectList_m_pBase[ImageSpaceManager::kEffect_SAOCS])->ActivateFullResolution();
         NvidiaHBAO();
     }
     DeferredLightsImpl();
@@ -3614,7 +3614,7 @@ extern "C" int DrawWorld_SetGodraySettings(void* apMedium, void* apPost)
 
 // @f4 0x142857ae0  bsshader/DrawWorld.cpp:4995
 namespace ns_DrawWorld_SetSunShadowFocusTarget {
-struct BSFadeNode { char pad[0x108]; unsigned long long flags; };
+struct BSFadeNode { char pad[0x108]; unsigned long long m_uFlags; };
 struct Slot { char pad[0x208]; BSFadeNode* bound; };
 extern Slot** DrawWorld_spFocusLight;
 extern unsigned int DrawWorld_uiMaxFocusLightCount;
@@ -3631,9 +3631,9 @@ bool DrawWorld_SetSunShadowFocusTarget(BSFadeNode* apTarget, bool abDialogue) {
             unsigned int idx = DrawWorld_uiCurrentFocusLightCount++;
             Slot* s = slots[idx];
             BSFadeNode* old = s->bound;
-            if (old && old != apTarget) old->flags &= 0xfffffeffffffffffULL;
+            if (old && old != apTarget) old->m_uFlags &= 0xfffffeffffffffffULL;
             s->bound = apTarget;
-            if (apTarget) apTarget->flags |= 0x10000000000ULL;
+            if (apTarget) apTarget->m_uFlags |= 0x10000000000ULL;
         }
     }
 done:
@@ -3771,7 +3771,7 @@ namespace ns_DrawWorld_lambda_7404c88b_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -3783,11 +3783,11 @@ bool DrawWorld_lambda_7404c88b_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -3903,10 +3903,10 @@ namespace BSContainer
 class NiAVObject
 {
 public:
-    const NiBound& GetWorldBound() const { return kWorldBound; }
+    const NiBound& GetWorldBound() const { return m_kWorldBound; }
 
     char cUnknown000[0xb0];
-    NiBound kWorldBound;    // b0
+    NiBound m_kWorldBound;    // b0
 };
 
 // src: PC_PDB_2019 (BSCullingGroup, reduced)
@@ -3986,7 +3986,7 @@ class NiAVObject
 {
 public:
     uint64_t BaseObjectData[22];
-    NiBound WorldBound;
+    NiBound m_kWorldBound;
     uint64_t TransformAndParentData[9];
     union
     {
@@ -4004,15 +4004,15 @@ public:
 extern BSCullingGroup DrawWorld_kCullingGroup;
 extern BSCullingGroup DrawWorld_kNonShadowCullingGroup;
 
-class NiNodeChildArray
+class NiTObjectArray_NiPointer_NiAVObject
 {
 public:
     void* pVtable;
-    NiAVObject** pBase;
-    unsigned short usAllocSize;
-    unsigned short usSize;
-    unsigned short usFilledSize;
-    unsigned short usGrowBy;
+    NiAVObject** m_pBase;
+    unsigned short m_usMaxSize;
+    unsigned short m_usSize;
+    unsigned short m_usESize;
+    unsigned short m_usGrowBy;
 };
 
 struct DrawWorldFilterFunctor
@@ -4025,9 +4025,9 @@ struct DrawWorldFilterFunctor
         {
             unsigned char ucFlag = static_cast<unsigned char>(~(apChild->uiFlags >> 40));
             if (ucFlag & 1)
-                DrawWorld_kCullingGroup.Add(apChild, apChild->WorldBound, 0);
+                DrawWorld_kCullingGroup.Add(apChild, apChild->m_kWorldBound, 0);
             else if (!*pSkipSecondGroup)
-                DrawWorld_kNonShadowCullingGroup.Add(apChild, apChild->WorldBound, 0);
+                DrawWorld_kNonShadowCullingGroup.Add(apChild, apChild->m_kWorldBound, 0);
         }
         return BSContainer::kContinue;
     }
@@ -4037,7 +4037,7 @@ class NiNode
 {
 public:
     uint64_t BaseAVObjectData[36];
-    NiNodeChildArray m_kChildren;
+    NiTObjectArray_NiPointer_NiAVObject m_kChildren;
     unsigned int DirtyState;
     float fMeshLODFadeAmount;
 
@@ -4048,9 +4048,9 @@ public:
 BSContainer::ForEachResult NiNode::ForEachChild(const DrawWorldFilterFunctor& aFunctor) const
 {
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (unsigned int uicurChild = 0; eResult == BSContainer::kContinue && uicurChild < m_kChildren.usSize; ++uicurChild)
+    for (unsigned int uicurChild = 0; eResult == BSContainer::kContinue && uicurChild < m_kChildren.m_usSize; ++uicurChild)
     {
-        NiAVObject* pchild = m_kChildren.pBase[uicurChild];
+        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild];
         if (pchild)
             eResult = aFunctor(pchild);
     }
@@ -4116,9 +4116,9 @@ public:
 class NiAVObject {
 public:
     uint8_t pad00[0xb0];
-    NiBound worldBound;                           // src: reasoned (+0xb0)
+    NiBound m_kWorldBound;                           // src: reasoned (+0xb0)
     uint8_t padC0[0x40];
-    NiPointer<NiCollisionObject> collisionObject;  // src: modding community (CommonLibF4, +0x100)
+    NiPointer<NiCollisionObject> m_spCollisionObject;  // src: modding community (CommonLibF4, +0x100)
 };
 
 // An array of scene-graph pointers.  src: modding community (Buffout 4 PDB, name); layout src: modding community
@@ -4128,11 +4128,11 @@ class NiTObjectArray {
 public:
     virtual ~NiTObjectArray();
 
-    T* data;
-    uint16_t capacity;
-    uint16_t freeIndex;
-    uint16_t size;
-    uint16_t growBy;
+    T* m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
+    uint16_t m_usESize;
+    uint16_t m_usGrowBy;
 };
 
 // A scene-graph node with children.  src: RTTI; layout src: reasoned (children at +0x120)
@@ -4143,7 +4143,7 @@ public:
     BSContainer::ForEachResult NiNode_ForEachChild_lambda_e531183c(F& functor);
 
     uint8_t pad108[0x18];
-    NiTObjectArray<NiPointer<NiAVObject> > children;
+    NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
 };
 
 // src: RTTI
@@ -4157,7 +4157,7 @@ public:
 struct AddToGroupE531183c {
     BSContainer::ForEachResult operator()(NiAVObject* child)
     {
-        group->Add(child, child->worldBound, 0);
+        group->Add(child, child->m_kWorldBound, 0);
         return BSContainer::kContinue;
     }
 
@@ -4169,8 +4169,8 @@ template <>
 BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_e531183c<AddToGroupE531183c>(AddToGroupE531183c& functor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (uint32_t i = 0; result == BSContainer::kContinue && i < children.freeIndex; ++i) {
-        NiAVObject* child = children.data[i].get();
+    for (uint32_t i = 0; result == BSContainer::kContinue && i < m_kChildren.m_usSize; ++i) {
+        NiAVObject* child = m_kChildren.m_pBase[i].get();
         if (child) {
             result = functor(child);
         }
@@ -4465,7 +4465,7 @@ struct Point3 {
 extern Point3 NiTransform_PlayerAdjust;
 
 struct Node;
-struct Leaf;
+struct BSGeometry;
 
 class NiAVObject {
 public:
@@ -4477,33 +4477,33 @@ public:
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* IsGeometry();
+    virtual BSGeometry* IsGeometry();
 };
 
 struct Node {
-    uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8, unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118, unk120;
-    NiAVObject** children;
-    uint16_t capacity;
-    uint16_t count;
+    uint64_t unk000, unk008, m_kName, m_spControllers, pExtra, m_pkParent, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8, unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, m_spCollisionObject, m_uFlags, uiUserData, unk118, unk120;
+    NiAVObject** m_kChildren_m_pBase;
+    uint16_t m_kChildren_m_usMaxSize;
+    uint16_t m_kChildren_m_usSize;
 };
 
-struct Leaf {
-    uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078, unk080, unk088, unk090, unk098;
-    Point3 translate;
+struct BSGeometry {
+    uint64_t unk000, unk008, m_kName, m_spControllers, pExtra, m_pkParent, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078, unk080, unk088, unk090, unk098;
+    Point3 m_kWorld_m_Translate;
 };
 
 int BSVisit_TraverseScenegraphGeometries_lambda_e46435fb(NiAVObject* apAVObject, void* visitor)
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->IsGeometry()) {
-            pgeom->translate = pgeom->translate - NiTransform_PlayerAdjust;
+        if (BSGeometry* pgeom = apAVObject->IsGeometry()) {
+            pgeom->m_kWorld_m_Translate = pgeom->m_kWorld_m_Translate - NiTransform_PlayerAdjust;
         } else if (Node* pnode = apAVObject->IsNode()) {
-            uint32_t icount = pnode->count;
+            uint32_t icount = pnode->m_kChildren_m_usSize;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
-                NiAVObject* child = pnode->children[i];
+                NiAVObject* child = pnode->m_kChildren_m_pBase[i];
                 result = BSVisit_TraverseScenegraphGeometries_lambda_e46435fb(child, visitor);
             }
         }
@@ -4764,23 +4764,23 @@ BSGeometryListCullingProcess::BSGeometryListCullingProcess(NiVisibleArray* apVis
 
 // @f4 0x142858bc0
 namespace ns_BSScrapArray_BSDeferredDecal_BSDFDecal_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSScrapArray_BSDeferredDecal_BSDFDecal_ptr {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSScrapArray_BSDeferredDecal_BSDFDecal_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSScrapArray_BSDeferredDecal_BSDFDecal_ptr* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSScrapArray_BSDeferredDecal_BSDFDecal_dtor()
+void BSScrapArray_BSDeferredDecal_BSDFDecal_ptr::BSScrapArray_BSDeferredDecal_BSDFDecal_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -4790,23 +4790,23 @@ void AllocatorArray::BSScrapArray_BSDeferredDecal_BSDFDecal_dtor()
 
 // @f4 0x142858bf0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_BSDeferredDecal_BSDFDecal_ptr_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_BSDeferredDecal_BSDFDecal_ptr_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_dtor()
+void BSTArray_BSDeferredDecal_BSDFDecal_ptr_BSScrapArrayAllocator::BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -4878,26 +4878,26 @@ void BSCullingGroup_operator_delete(void* ptr)
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSShadowFrustumLight_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -4920,57 +4920,57 @@ const uint8_t* GetArrayEntryAt0Stride170(const uint8_t* const* fields, uint32_t 
 
 // @f4 0x142858dd0  gamebryo/corelibs/nimain/nismartpointer.h:125
 namespace ns_NiPointer_BSShadowFrustumLight_operator_cast_BSShadowFrustumLight {
-struct UnkObject {
-    void* unk00;
+struct NiPointer_BSShadowFrustumLight {
+    void* m_pObject;
 };
 
-void* NiPointer_BSShadowFrustumLight_operator_cast_BSShadowFrustumLight(UnkObject* self) {
-    return self->unk00;
+void* NiPointer_BSShadowFrustumLight_operator_cast_BSShadowFrustumLight(NiPointer_BSShadowFrustumLight* self) {
+    return self->m_pObject;
 }
 }   // namespace ns_NiPointer_BSShadowFrustumLight_operator_cast_BSShadowFrustumLight
 
 // @f4 0x142858de0  gamebryo/corelibs/nimain/nismartpointer.h:137
 namespace ns_NiPointer_BSShadowFrustumLight_operator_arrow {
-struct UnkObject {
-    void* unk00;
+struct NiPointer_BSShadowFrustumLight {
+    void* m_pObject;
 };
 
-void* NiPointer_BSShadowFrustumLight_operator_arrow(UnkObject* self) {
-    return self->unk00;
+void* NiPointer_BSShadowFrustumLight_operator_arrow(NiPointer_BSShadowFrustumLight* self) {
+    return self->m_pObject;
 }
 }   // namespace ns_NiPointer_BSShadowFrustumLight_operator_arrow
 
 // @f4 0x142858df0  bscore/BSTArray.inl:1602
 namespace ns_BSTArrayConstIterator_NiPointer_NiAVObject_operator_mul {
-struct UnkObject {
-    void* unk00;
+struct BSTArrayConstIterator_NiPointer_NiAVObject {
+    void* pCurrent;
 };
 
-void* BSTArrayConstIterator_NiPointer_NiAVObject_operator_mul(UnkObject* self) {
-    return self->unk00;
+void* BSTArrayConstIterator_NiPointer_NiAVObject_operator_mul(BSTArrayConstIterator_NiPointer_NiAVObject* self) {
+    return self->pCurrent;
 }
 }   // namespace ns_BSTArrayConstIterator_NiPointer_NiAVObject_operator_mul
 
 // @f4 0x142858e00  bscore/BSTArray.inl:1707
 namespace ns_BSTArrayIterator_BSCullingGroup_operator_mul {
-struct UnkObject {
-    void* unk00;
+struct BSTArrayIterator_BSCullingGroup {
+    void* pCurrent;
 };
 
-void* BSTArrayIterator_BSCullingGroup_operator_mul(UnkObject* self) {
-    return self->unk00;
+void* BSTArrayIterator_BSCullingGroup_operator_mul(BSTArrayIterator_BSCullingGroup* self) {
+    return self->pCurrent;
 }
 }   // namespace ns_BSTArrayIterator_BSCullingGroup_operator_mul
 
 // @f4 0x142858e10  bscore/BSTArray.inl:1627
 namespace ns_BSTArrayConstIterator_NiPointer_NiAVObject_operator_inc {
 struct Object {
-    uintptr_t value;
+    uintptr_t pCurrent;
 };
 
 uintptr_t BSTArrayConstIterator_NiPointer_NiAVObject_operator_inc(Object* obj)
 {
-    obj->value += 8;
+    obj->pCurrent += 8;
     return reinterpret_cast<uintptr_t>(obj);
 }
 }   // namespace ns_BSTArrayConstIterator_NiPointer_NiAVObject_operator_inc
@@ -5279,33 +5279,33 @@ struct Sub {
     Sub() : f00(0), f08(&f00), f10(0), f18(0), f20(0), f28(0), f30(0) {}
 };
 
-struct Elem {
-    uint64_t unk00[12];
-    Sub s0;
-    Sub s1;
-    uint64_t fd0;
-    Sub s2;
-    uint64_t f110;
-    Sub s3;
-    uint64_t f150;
-    uint64_t f158;
-    uint64_t f160;
+struct BSCullingGroup {
+    uint64_t pCullingPlanes[12];
+    Sub kP1SubGroupA;
+    Sub kNodeCuller;
+    uint64_t pCurN;
+    Sub kP1GeomCuller;
+    uint64_t pCurP1;
+    Sub kP2GeomCuller;
+    uint64_t pCurP2;
+    uint64_t pCompoundFrustum;
+    uint64_t pCamera;
     uint16_t f168;
-    uint8_t f16a;
+    uint8_t bIgnorePrecull;
     uint8_t unk16b[5];
 
-    Elem() : fd0(0), f110(0), f150(0), f158(0), f160(0), f168(0), f16a(0) {}
+    BSCullingGroup() : pCurN(0), pCurP1(0), pCurP2(0), pCompoundFrustum(0), pCamera(0), f168(0), bIgnorePrecull(0) {}
 };
 
-struct Arr {
-    Elem* data;
+struct BSTArray {
+    BSCullingGroup* pBuffer;
 };
 
-void BSTArray_ConstructDefaultItems_BSCullingGroup(Arr* arr, uint32_t aiStartIndex, uint32_t aiCount) {
-    Elem* ploc = arr->data + aiStartIndex;
+void BSTArray_ConstructDefaultItems_BSCullingGroup(BSTArray* arr, uint32_t aiStartIndex, uint32_t aiCount) {
+    BSCullingGroup* ploc = arr->pBuffer + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i, ++ploc) {
         if (ploc) {
-            new (ploc) Elem();
+            new (ploc) BSCullingGroup();
         }
     }
 }
@@ -5567,21 +5567,21 @@ struct NiAVObject : NiObjectNET {
 	NiTransform m_kWorld;
 };
 
-struct ResourceEntry {
-	unsigned int NameID0;
-	unsigned int NameID1;
-	unsigned int NameID2;
+struct BSResource_Entry {
+	unsigned int NameID_uiFile;
+	unsigned int NameID_uiExt;
+	unsigned int NameID_uiDir;
 	unsigned int Ctrl;
 };
 
-struct TextureHandle {
-	ResourceEntry* pEntry;
+struct BSResource_RHandleType {
+	BSResource_Entry* pEntry;
 };
 
 namespace BSDeferredDecal {
 
 struct BSDFDecal : NiRefObject {
-	TextureHandle hTextureHandles[10];
+	BSResource_RHandleType hTextureHandles[10];
 	NiAVObject* spDynamicObject;
 	void* pMultibound;
 	NiMatrix3 kProjection;
@@ -5640,7 +5640,7 @@ void ComputeShaderDecalsInput::Set(const BSDeferredDecal::BSDFDecal* __restrict 
 	uiStencilRef = stencil;
 	uiSubTex = apDecalToCopy->ucSubTex;
 
-	const ResourceEntry* entry = apDecalToCopy->hTextureHandles[3].pEntry;
+	const BSResource_Entry* entry = apDecalToCopy->hTextureHandles[3].pEntry;
 	if (entry) {
 		unsigned int state = entry->Ctrl & 0x70000000;
 		if ((state == 0x30000000 || state == 0x40000000) && apDecalToCopy->bParallaxOcclusionShadows && aFindLightDir) {
@@ -5778,24 +5778,24 @@ struct WorkList {
     unsigned __int64 total;
 };
 struct CullingQueues {
-    unsigned char state[0x60];
-    BlockQueue<WorkList, 16> batches;
+    unsigned char pCullingPlanes[0x60];
+    BlockQueue<WorkList, 16> kP1SubGroupA;
     WorkList lists[3];
-    CullingContext* context;
+    CullingContext* pCompoundFrustum;
 
     void BSCullingGroup_SetCompoundFrustum(CullingContext* newContext);
 };
 void CullingQueues::BSCullingGroup_SetCompoundFrustum(CullingContext* newContext) {
-    context = newContext;
+    pCompoundFrustum = newContext;
     for (CullingWork& item : lists[0].work)
-        item.context = context;
+        item.context = pCompoundFrustum;
     for (CullingWork& item : lists[1].work)
-        item.context = context;
-    for (WorkList& batch : batches)
+        item.context = pCompoundFrustum;
+    for (WorkList& batch : kP1SubGroupA)
         for (CullingWork& item : batch.work)
-            item.context = context;
+            item.context = pCompoundFrustum;
     for (CullingWork& item : lists[2].work)
-        item.context = context;
+        item.context = pCompoundFrustum;
 }
 
 // @f4 0x142b4bfd0  bsresource/bsresourcestreamer.h:162
@@ -6825,24 +6825,24 @@ struct RecordList
     uint64_t listFlags;
 };
 
-struct Record
+struct BSCullingGroup
 {
-    uint8_t recordState[0x60];
-    BaseRecordList baseList;
+    uint8_t pCullingPlanes[0x60];
+    BaseRecordList kP1SubGroupA;
     RecordList additionalLists[3];
     uint64_t recordTail[3];
 };
 
 struct RecordArray
 {
-    Record* entries;
+    BSCullingGroup* entries;
     size_t capacity;
     uint32_t count;
 };
 
 extern RecordArray DrawWorld_kRoomAndPortalGroups;
 
-void BSCullingGroup_Cleanup(Record* record, bool releaseChildren, bool resetFields);
+void BSCullingGroup_Cleanup(BSCullingGroup* record, bool releaseChildren, bool resetFields);
 void BSTObjectArena_dtor_CullingJob(BaseRecordList* list);
 void BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_dtor(RecordList* list);
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(RecordArray* array);
@@ -6851,7 +6851,7 @@ void BSTAlignedHeapArrayAllocatorBase_dtor(RecordArray* array);
 
 void atexit_DrawWorld_kRoomAndPortalGroups()
 {
-    Record* record = DrawWorld_kRoomAndPortalGroups.entries;
+    BSCullingGroup* record = DrawWorld_kRoomAndPortalGroups.entries;
     if (record)
     {
         const uint32_t count = DrawWorld_kRoomAndPortalGroups.count;
@@ -6864,7 +6864,7 @@ void atexit_DrawWorld_kRoomAndPortalGroups()
                 BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_dtor(&record->additionalLists[2]);
                 BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_dtor(&record->additionalLists[1]);
                 BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_dtor(&record->additionalLists[0]);
-                BSTObjectArena_dtor_CullingJob(&record->baseList);
+                BSTObjectArena_dtor_CullingJob(&record->kP1SubGroupA);
                 ++record;
             }
             while (--remaining);

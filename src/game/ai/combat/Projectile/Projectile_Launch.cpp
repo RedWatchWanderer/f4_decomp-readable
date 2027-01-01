@@ -64,13 +64,13 @@ class EffectSetting {
 };
 struct BGSProjectile {
     char form[0xc0];
-    unsigned flags;
+    unsigned Data_iFlags;
     char data[0x24];
-    BGSExplosion *pExplosion;
+    BGSExplosion *Data_pExplosionType;
     char data2[0x58];
-    unsigned char tracerFrequency;
-    int GetType() const { return flags & 0x7f0000; }
-    bool TestFlag(unsigned bit) const { return ((flags >> bit) & 1) != 0; }
+    unsigned char Data_ucTracerFrequency;
+    int GetType() const { return Data_iFlags & 0x7f0000; }
+    bool TestFlag(unsigned bit) const { return ((Data_iFlags >> bit) & 1) != 0; }
 };
 class TBO_InstanceData {
   public:
@@ -111,12 +111,12 @@ extern BGSObjectInstance *BGSObjectInstance_ctor(BGSObjectInstance *self, const 
 extern BGSObjectInstance *BGSObjectInstance_ctor_TESForm(BGSObjectInstance *self, void *apForm, void *apData);
 struct BGSObjectInstance {
     TESObjectWEAP *pObject;
-    WeaponInstanceData *instanceData;
+    WeaponInstanceData *spInstanceData;
     BGSObjectInstance(const BGSObjectInstance &other) { BGSObjectInstance_ctor(this, other); }
     BGSObjectInstance(void *apForm, void *apData) { BGSObjectInstance_ctor_TESForm(this, apForm, apData); }
     ~BGSObjectInstance() {
-        if (instanceData)
-            instanceData->DecRef();
+        if (spInstanceData)
+            spInstanceData->DecRef();
     }
 };
 struct EquippedItemData {
@@ -130,18 +130,18 @@ struct EquippedItemData {
 };
 class BGSEquipIndex {
   public:
-    unsigned index;
+    unsigned uiIndex;
 };
 struct BGSEquipIndexDefault : BGSEquipIndex {
-    BGSEquipIndexDefault() { index = ~0u; }
+    BGSEquipIndexDefault() { uiIndex = ~0u; }
 };
 class EquippedWeapon {
   public:
-    BGSObjectInstance item;
-    BGSEquipSlot* equipSlot;
-    BGSEquipIndexDefault equipIndex;
+    BGSObjectInstance Item;
+    BGSEquipSlot* pEquipSlot;
+    BGSEquipIndexDefault EquipIndex;
     EquippedItemData *spData;
-    EquippedWeapon() : item(0, 0), equipSlot(0), spData(0) {}
+    EquippedWeapon() : Item(0, 0), pEquipSlot(0), spData(0) {}
     ~EquippedWeapon() {
         if (spData)
             spData->DecRef();
@@ -161,7 +161,7 @@ class ProjectileLaunchData {
     TESAmmo* pFromAmmo;
     BGSEquipIndex EquipIndex;
     char angles[0xc];
-    TESObjectREFR *pDesiredTarget;
+    TESObjectREFR *pHomingTarget;
     TESObjectCELL *pParentCell;
     MagicItem *pSpell;
     char casting[0x10];
@@ -172,9 +172,9 @@ class ProjectileLaunchData {
     bool bAlwaysHit;
     bool bNoDamageOutsideCombat;
     bool bAutoAim;
-    bool bChainShatter;
+    bool bUseOrigin;
     bool bDeferInitialization;
-    bool bForceTracer;
+    bool bTracer;
     bool bForceConeOfFire;
     bool bIntentionalMiss;
     bool bAllow3D;
@@ -353,10 +353,10 @@ ProjectileHandle Projectile::Launch(const ProjectileLaunchData &arData) {
             spProjectile->SetFlag(0x200000, arData.bAutoAim);
         Actor *shooterActor = arData.pShooter ? AsActor(arData.pShooter) : 0;
         AIProcess *pshooterProcess = shooterActor ? shooterActor->pCurrentProcess : 0;
-        if (arData.bForceTracer) {
+        if (arData.bTracer) {
             spProjectile->uiFlags |= 0x10;
         } else if (pshooterProcess) {
-            unsigned char frequency = arData.pProjectileBase->tracerFrequency;
+            unsigned char frequency = arData.pProjectileBase->Data_ucTracerFrequency;
             unsigned char counter = AIProcess_GetTracerCounter(pshooterProcess) + 1;
             spProjectile->SetFlag(0x10, frequency && counter >= frequency);
             if (frequency)
@@ -364,12 +364,12 @@ ProjectileHandle Projectile::Launch(const ProjectileLaunchData &arData) {
             else
                 AIProcess_SetTracerCounter(pshooterProcess, 0);
         } else if (arData.pProjectileBase) {
-            unsigned char frequency = arData.pProjectileBase->tracerFrequency;
+            unsigned char frequency = arData.pProjectileBase->Data_ucTracerFrequency;
             if (frequency)
                 spProjectile->SetFlag(0x10, BSRandom_Float0To1() <= 1.0f / frequency);
         }
-        if (arData.pDesiredTarget)
-            spProjectile->hDesiredTarget = GetHandle(arData.pDesiredTarget);
+        if (arData.pHomingTarget)
+            spProjectile->hDesiredTarget = GetHandle(arData.pHomingTarget);
         if (binitialize) {
             Actor *actor = 0;
             if (arData.pShooter) {
@@ -391,12 +391,12 @@ ProjectileHandle Projectile::Launch(const ProjectileLaunchData &arData) {
             if (pshooterProcess) {
                 BGSObjectInstance weapon(arData.FromWeapon);
                 if (weapon.pObject && weapon.pObject->type >= 7 && weapon.pObject->type <= 9 &&
-                    TESObjectWEAP_IsVariablePowerWeapon(weapon.pObject, weapon.instanceData)) {
+                    TESObjectWEAP_IsVariablePowerWeapon(weapon.pObject, weapon.spInstanceData)) {
                     EquippedWeapon equippedWeap;
                     float power = AIProcess_GetEquippedWeapon(pshooterProcess, arData.EquipIndex, equippedWeap)
                                       ? CombatFormulas_CalcWeaponPower(equippedWeap, *actor, true)
                                       : 1.0f;
-                    float minPower = weapon.instanceData ? weapon.instanceData->minPowerPerShot
+                    float minPower = weapon.spInstanceData ? weapon.spInstanceData->minPowerPerShot
                                                          : weapon.pObject->minPowerPerShot;
                     if (power > 1.0f)
                         power = 1.0f;
@@ -421,11 +421,11 @@ ProjectileHandle Projectile::Launch(const ProjectileLaunchData &arData) {
             if (spProjectile->pAVEffect && arData.iArea > 0)
                 spProjectile->pExplosion = spProjectile->pAVEffect->pExplosion;
             else
-                spProjectile->pExplosion = arData.pProjectileBase->pExplosion;
+                spProjectile->pExplosion = arData.pProjectileBase->Data_pExplosionType;
             if (actor) {
                 const TESObjectWEAP *weapon = arData.FromWeapon.pObject;
                 if (weapon && (weapon->type == 7 || weapon->type == 9) &&
-                    weapon->TestFlag(arData.FromWeapon.instanceData, 3) && actor->pCurrentProcess)
+                    weapon->TestFlag(arData.FromWeapon.spInstanceData, 3) && actor->pCurrentProcess)
                     spProjectile->fPower *= static_cast<float>(
                         AIProcess_GetCurrentAmmoCount(actor->pCurrentProcess, arData.EquipIndex));
             }

@@ -71,8 +71,8 @@ namespace Umbra
     struct Vector4 { float x, y, z, w; };
     struct Frustum
     {
-        float left, right, top, bottom, nearPlane, farPlane; // order from setFrustum
-        int uiUnknown18; // meaning unknown
+        float left, right, top, bottom, zNear, zFar; // order from setFrustum
+        int type; // meaning unknown
     };
 
     // Member names inferred from the camera constructors and setters.

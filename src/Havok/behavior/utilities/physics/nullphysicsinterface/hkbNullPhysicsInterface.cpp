@@ -75,10 +75,10 @@ unsigned char* hkbNullPhysicsInterface_isCollisionEnabled(const void* context, u
 
 // @f4 0x141f51950  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:43
 namespace ns_hkbNullPhysicsInterface_getGravity {
-class hkVector4f { public: __m128 quad; };
+class hkVector4f { public: __m128 m_quad; };
 class hkbNullPhysicsInterface { public: virtual void getGravity(hkVector4f& gravityOut) const; };
 // src: PC_PDB_2019 0x141f51950
-void hkbNullPhysicsInterface::getGravity(hkVector4f& gravityOut) const { gravityOut.quad = _mm_setzero_ps(); }
+void hkbNullPhysicsInterface::getGravity(hkVector4f& gravityOut) const { gravityOut.m_quad = _mm_setzero_ps(); }
 }   // namespace ns_hkbNullPhysicsInterface_getGravity
 
 // @f4 0x141f51960  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:44

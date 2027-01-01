@@ -109,27 +109,27 @@ struct RefObject
 {
     virtual ~RefObject();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct Request
 {
     char pad00[0x78];
-    char name[8];
+    char StreamName[8];
 };
 
 struct ObjectPtr
 {
-    RefObject* ptr;
+    RefObject* m_pObject;
     ObjectPtr& operator=(RefObject* p) throw()
     {
-        RefObject* old = ptr;
+        RefObject* old = m_pObject;
         if (old != p)
         {
             if (p)
-                _InterlockedIncrement(&p->refCount);
-            ptr = p;
-            if (old && AtomicDecrement(&old->refCount) == 0)
+                _InterlockedIncrement(&p->m_uiRefCount);
+            m_pObject = p;
+            if (old && AtomicDecrement(&old->m_uiRefCount) == 0)
                 old->DeleteThis();
         }
         return *this;
@@ -139,39 +139,39 @@ struct ObjectPtr
 struct Item
 {
     char pad00[0xb0];
-    uint64_t result;
+    uint64_t pNext;
     char pad0b8[0x10];
-    ObjectPtr object;
-    char name[8];
-    uint64_t userData;
+    ObjectPtr spTexture;
+    char Name[8];
+    uint64_t puiUserTag;
     char pad0e0[8];
-    uint32_t type;
-    uint32_t priority;
+    uint32_t uiMinLODOrSlice;
+    uint32_t uiPriority;
     char pad0f0[4];
-    uint32_t state;
+    uint32_t uiTotalLoadSize;
     char pad0f8[0xc];
-    uint32_t count;
+    uint32_t eType;
     char pad108[2];
-    bool cancelled;
+    bool bEscalated;
     char pad10b;
-    bool active;
-    bool finished;
+    bool bNeedTagSignal;
+    bool bDegradeInProgress;
 };
 
 struct Manager
 {
     char pad00[0x88080];
-    char queue[0x8200];
+    char RequestQueue_Queued[0x8200];
     char pool[0x8b20];
-    void* event;
+    void* HasWork;
 };
 
 Item* BSTLocklessQueue_PtrMultiProdCons_Next_TextureRequest(void* pool);
 struct Spin
 {
-    uint32_t n;
-    Spin() throw() : n(0) {}
-    void Yield() throw() { if (n < 10000) { ++n; Sleep(0); } else Sleep(1); }
+    uint32_t uiCounter;
+    Spin() throw() : uiCounter(0) {}
+    void Yield() throw() { if (uiCounter < 10000) { ++uiCounter; Sleep(0); } else Sleep(1); }
 };
 
 inline Item* AcquireItem(void* pool)
@@ -211,19 +211,19 @@ bool BSTextureStreamer_Manager_RequestLoadForArraySlice(Manager* self, RefObject
         sleeper.Yield();
         prequest = BSTLocklessQueue_PtrMultiProdCons_Next_TextureRequest(self->pool);
     }
-    BSFixedString_operator_assign(prequest->name, arDesc->name);
+    BSFixedString_operator_assign(prequest->Name, arDesc->StreamName);
     BSTextureStreamer_NativeDesc_BSGraphics_TextureHeader_operator_assign(prequest, arDesc);
-    prequest->result = 0;
-    prequest->object = apTexture;
-    prequest->type = auiSlice;
-    prequest->priority = auiPriority;
-    prequest->state = 0;
-    prequest->count = 1;
-    prequest->cancelled = false;
-    prequest->userData = apTag;
-    prequest->active = true;
-    prequest->finished = false;
-    BSTLocklessQueue_PtrMultiProdCons_Add_TextureRequest(self->queue, prequest);
-    SetEvent(self->event);
+    prequest->pNext = 0;
+    prequest->spTexture = apTexture;
+    prequest->uiMinLODOrSlice = auiSlice;
+    prequest->uiPriority = auiPriority;
+    prequest->uiTotalLoadSize = 0;
+    prequest->eType = 1;
+    prequest->bEscalated = false;
+    prequest->puiUserTag = apTag;
+    prequest->bNeedTagSignal = true;
+    prequest->bDegradeInProgress = false;
+    BSTLocklessQueue_PtrMultiProdCons_Add_TextureRequest(self->RequestQueue_Queued, prequest);
+    SetEvent(self->HasWork);
     return true;
 }

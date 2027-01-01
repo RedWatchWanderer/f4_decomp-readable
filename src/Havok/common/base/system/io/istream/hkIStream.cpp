@@ -210,7 +210,7 @@ struct hkIstream
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* m_streamReader; // +0x10
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -238,11 +238,11 @@ static inline void HkRemoveReference(void* p)
 void* hkIstream_dtor(hkIstream* apArg1)
 {
     apArg1->m0 = hkIstream_vftable;
-    if (apArg1->m10 != 0)
+    if (apArg1->m_streamReader != 0)
     {
-        HkRemoveReference(apArg1->m10);
+        HkRemoveReference(apArg1->m_streamReader);
     }
-    apArg1->m10 = 0;
+    apArg1->m_streamReader = 0;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -250,8 +250,8 @@ void* hkIstream_dtor(hkIstream* apArg1)
 
 // @f4 0x1417c9720  Havok/common/base/system/io/istream/hkIstream.cpp:52
 namespace ns_hkIstream_isOk {
-struct Result {
-    uint8_t value;
+struct hkBool {
+    uint8_t m_bool;
 };
 
 struct hkStreamReader {
@@ -259,21 +259,21 @@ struct hkStreamReader {
     virtual void unk08();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
-    virtual Result* isOk(Result* out);
+    virtual hkBool* isOk(hkBool* out);
 };
 
-struct Holder {
+struct hkIstream {
     uint64_t unk00;
     uint64_t unk08;
-    hkStreamReader* provider;
+    hkStreamReader* m_streamReader;
 };
 
-Result* hkIstream_isOk(Holder* holder, Result* out) {
-    hkStreamReader* provider = holder->provider;
+hkBool* hkIstream_isOk(hkIstream* holder, hkBool* out) {
+    hkStreamReader* provider = holder->m_streamReader;
     if (provider != 0) {
         provider->isOk(out);
     } else {
-        out->value = 0;
+        out->m_bool = 0;
     }
     return out;
 }
@@ -344,13 +344,13 @@ hkIstream& hkIstream::operator>>(hkBool& b)  // src: PC_PDB_2019 0x1417c9760
 
 // @f4 0x1417c9870  Havok/common/base/system/io/istream/hkIstream.cpp:259
 namespace ns_hkIstream_operator_shr_char {
-struct Object;
+struct hkIstream;
 struct hkStreamReader;
 
-struct Object
+struct hkIstream
 {
     uint8_t pad0[0x10];
-    hkStreamReader* m10; // +0x10
+    hkStreamReader* m_streamReader; // +0x10
 };
 
 struct hkStreamReader
@@ -364,9 +364,9 @@ struct hkStreamReader
 };
 
 
-void* hkIstream_operator_shr_char(Object* apArg1, void* c)
+void* hkIstream_operator_shr_char(hkIstream* apArg1, void* c)
 {
-    apArg1->m10->read(c, 1);
+    apArg1->m_streamReader->read(c, 1);
     return apArg1;
 }
 }   // namespace ns_hkIstream_operator_shr_char
@@ -405,23 +405,23 @@ layout::hkIstream* hkIstream_operator_shr_ushort(layout::hkIstream* argument1,sh
 
 // @f4 0x1417c9920  Havok/common/base/system/io/istream/hkIstream.cpp:294
 namespace ns_hkIstream_operator_shr_int {
-struct Context {
+struct hkIstream {
     uint64_t unk00;
     uint64_t unk08;
-    void* inner;
+    void* m_streamReader;
 };
 
-struct ResultSlot {
-    uint8_t flag;
+struct hkBool {
+    uint8_t m_bool;
 };
 
-int readInteger64_hkIStream(void* inner, ResultSlot* out);
+int readInteger64_hkIStream(void* inner, hkBool* out);
 
-Context* hkIstream_operator_shr_int(Context* context, int* i)
+hkIstream* hkIstream_operator_shr_int(hkIstream* context, int* i)
 {
-    ResultSlot slot;
-    int value = readInteger64_hkIStream(context->inner, &slot);
-    if (slot.flag != 0)
+    hkBool slot;
+    int value = readInteger64_hkIStream(context->m_streamReader, &slot);
+    if (slot.m_bool != 0)
         value = -value;
     *i = value;
     return context;
@@ -432,10 +432,10 @@ Context* hkIstream_operator_shr_int(Context* context, int* i)
 namespace ns_hkIstream_operator_shr_uint {
 struct ResultSlot;
 
-struct Context {
+struct hkIstream {
     uint64_t unk00;
     uint64_t unk08;
-    void* inner;
+    void* m_streamReader;
 };
 
 struct LocalResultSlot {
@@ -443,10 +443,10 @@ struct LocalResultSlot {
 };
 int readInteger64_hkIStream(void*,ResultSlot*);
 
-Context* hkIstream_operator_shr_uint(Context* context, int* i)
+hkIstream* hkIstream_operator_shr_uint(hkIstream* context, int* i)
 {
     LocalResultSlot slot;
-    int value = readInteger64_hkIStream(context->inner, (ResultSlot*)&slot);
+    int value = readInteger64_hkIStream(context->m_streamReader, (ResultSlot*)&slot);
     if (slot.flag != 0)
         value = -value;
     *i = value;
@@ -456,34 +456,34 @@ Context* hkIstream_operator_shr_uint(Context* context, int* i)
 
 // @f4 0x1417c99a0  Havok/common/base/system/io/istream/hkIstream.cpp:306
 namespace ns_hkIstream_operator_shr_float {
-struct Holder {
+struct hkIstream {
     uint64_t unk00;
     uint64_t unk08;
-    void* inner;
+    void* m_streamReader;
 };
 
 float readFloat(void* inner);
 
-Holder* hkIstream_operator_shr_float(Holder* self, float* f)
+hkIstream* hkIstream_operator_shr_float(hkIstream* self, float* f)
 {
-    *f = readFloat(self->inner);
+    *f = readFloat(self->m_streamReader);
     return self;
 }
 }   // namespace ns_hkIstream_operator_shr_float
 
 // @f4 0x1417c99e0  Havok/common/base/system/io/istream/hkIstream.cpp:312
 namespace ns_hkIstream_operator_shr_double {
-struct DataHolder {
+struct hkIstream {
     void* unk00;
     void* unk08;
-    void* source;
+    void* m_streamReader;
 };
 
 float readFloat(void* source);
 
-DataHolder* hkIstream_operator_shr_double(DataHolder* holder, double* d)
+hkIstream* hkIstream_operator_shr_double(hkIstream* holder, double* d)
 {
-    float value = readFloat(holder->source);
+    float value = readFloat(holder->m_streamReader);
     *d = (double)value;
     return holder;
 }
@@ -491,25 +491,25 @@ DataHolder* hkIstream_operator_shr_double(DataHolder* holder, double* d)
 
 // @f4 0x1417c9a20  Havok/common/base/system/io/istream/hkIstream.cpp:320
 namespace ns_hkIstream_operator_shr_int64 {
-struct ResultHolder
+struct hkBool
 {
-    uint8_t flag;
+    uint8_t m_bool;
 };
 
-struct SourceObject
+struct hkIstream
 {
     uint64_t unk00;
     uint64_t unk08;
-    void* provider;
+    void* m_streamReader;
 };
 
-int64_t readInteger64_hkIStream(void* provider, ResultHolder* result);
+int64_t readInteger64_hkIStream(void* provider, hkBool* result);
 
-SourceObject* hkIstream_operator_shr_int64(SourceObject* source, int64_t* i)
+hkIstream* hkIstream_operator_shr_int64(hkIstream* source, int64_t* i)
 {
-    ResultHolder result;
-    int64_t value = readInteger64_hkIStream(source->provider, &result);
-    if (result.flag != 0)
+    hkBool result;
+    int64_t value = readInteger64_hkIStream(source->m_streamReader, &result);
+    if (result.m_bool != 0)
         value = -value;
     *i = value;
     return source;

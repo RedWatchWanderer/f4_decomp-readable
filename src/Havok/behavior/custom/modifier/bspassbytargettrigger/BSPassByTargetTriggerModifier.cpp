@@ -29,10 +29,10 @@ struct BSPassByTargetTriggerModifier
     uint8_t pad38[0x18];
     unsigned char m_enable; // +0x50
     uint8_t pad51[0xf];
-    __m128 m60; // +0x60
+    __m128 m_targetPosition; // +0x60
     int m_radius; // +0x70
     uint8_t pad74[0xc];
-    __m128 m80; // +0x80
+    __m128 m_movementDirection; // +0x80
     unsigned int m_triggerEvent_m_id; // +0x90
     uint8_t pad94[0x4];
     hkbEventPayload* m_triggerEvent_m_payload; // +0x98
@@ -48,9 +48,9 @@ void* BSPassByTargetTriggerModifier_ctor(BSPassByTargetTriggerModifier* apArg1)
     hkbNode_ctor_hkbNodeType(apArg1, 0x76);
     apArg1->m_enable = 1;
     apArg1->m0 = BSPassByTargetTriggerModifier_vftable;
-    apArg1->m60 = _mm_setzero_ps();
+    apArg1->m_targetPosition = _mm_setzero_ps();
     apArg1->m_radius = 0;
-    (&apArg1->m80)[0] = _mm_setzero_ps();
+    (&apArg1->m_movementDirection)[0] = _mm_setzero_ps();
     apArg1->m_triggerEvent_m_payload = 0;
     (&apArg1->m_triggerEvent_m_id)[0] = 0xffffffff;
     apArg1->m_userData |= 1;
@@ -78,7 +78,7 @@ struct BSPassByTargetTriggerModifier
 {
     void* m_pVtbl;           // 0x00
     char pad008[0x28];
-    unsigned long long m_u30; // 0x30
+    unsigned long long m_userData; // 0x30
     char pad038[0x0b];
     unsigned char m_type;      // 0x43
 };
@@ -88,7 +88,7 @@ struct BSPassByTargetTriggerModifier
 BSPassByTargetTriggerModifier* BSPassByTargetTriggerModifier_ctor_hkFinishLoadedObjectFlag(BSPassByTargetTriggerModifier* self, hkFinishLoadedObjectFlag flag)
 {
     hkbNode_ctor_hkFinishLoadedObjectFlag(self, flag.m_finishing);
-    self->m_u30 |= 1;
+    self->m_userData |= 1;
     self->m_pVtbl = BSPassByTargetTriggerModifier_vftable;
     if (flag.m_finishing != 0)
         self->m_type = 0x76;
@@ -174,26 +174,26 @@ protected:
     BSPassByTargetTriggerModifier(const BSPassByTargetTriggerModifier& other);
 private:
     unsigned char _pad58[8];
-    __m128 m_vec60;
-    uint32_t m_dword70;
+    __m128 m_targetPosition;
+    uint32_t m_radius;
     unsigned char _pad74[12];
-    __m128 m_vec80;
-    uint32_t m_dword90;
+    __m128 m_movementDirection;
+    uint32_t m_triggerEvent_m_id;
     unsigned char _pad94[4];
-    SmartPtr m_ptr98;
-    unsigned char m_byteA0;
+    SmartPtr m_triggerEvent_m_payload;
+    unsigned char m_targetPassed;
 };
 
 BSPassByTargetTriggerModifier::BSPassByTargetTriggerModifier(const BSPassByTargetTriggerModifier& mod)
     : hkbModifier(mod)
 {
-    m_vec60 = mod.m_vec60;
-    m_dword70 = mod.m_dword70;
-    m_vec80 = mod.m_vec80;
-    m_dword90 = mod.m_dword90;
-    m_ptr98.m_ptr = 0;
+    m_targetPosition = mod.m_targetPosition;
+    m_radius = mod.m_radius;
+    m_movementDirection = mod.m_movementDirection;
+    m_triggerEvent_m_id = mod.m_triggerEvent_m_id;
+    m_triggerEvent_m_payload.m_ptr = 0;
 
-    hkReferencedObject* src = mod.m_ptr98.m_ptr;
+    hkReferencedObject* src = mod.m_triggerEvent_m_payload.m_ptr;
     if (src && src->m_flags != 0) {
         for (;;) {
             uint32_t oldVal = *(vlong*)&src->m_count;
@@ -202,7 +202,7 @@ BSPassByTargetTriggerModifier::BSPassByTargetTriggerModifier(const BSPassByTarge
                 break;
         }
     }
-    hkReferencedObject* dst = m_ptr98.m_ptr;
+    hkReferencedObject* dst = m_triggerEvent_m_payload.m_ptr;
     if (dst && dst->m_flags) {
         for (;;) {
             uint32_t oldVal = *(vlong*)&dst->m_count;
@@ -214,9 +214,9 @@ BSPassByTargetTriggerModifier::BSPassByTargetTriggerModifier(const BSPassByTarge
             }
         }
     }
-    m_ptr98.m_ptr = src;
+    m_triggerEvent_m_payload.m_ptr = src;
 
-    m_byteA0 = mod.m_byteA0;
+    m_targetPassed = mod.m_targetPassed;
     m_nodeFlags |= 1;
 }
 }   // namespace ns_BSPassByTargetTriggerModifier_ctor_2
@@ -259,17 +259,17 @@ public:
 struct Holder
 {
 	char pad00[0x98];
-	Shared* shared;   // 0x98
+	Shared* m_triggerEvent_m_payload;   // 0x98
 };
 
 void hkbNode_dtor(Holder* self) throw();
 
 void BSPassByTargetTriggerModifier_dtor(Holder* self)
 {
-	Shared* s = self->shared;
+	Shared* s = self->m_triggerEvent_m_payload;
 	if (s)
 		s->Release();
-	self->shared = 0;
+	self->m_triggerEvent_m_payload = 0;
 	hkbNode_dtor(self);
 }
 

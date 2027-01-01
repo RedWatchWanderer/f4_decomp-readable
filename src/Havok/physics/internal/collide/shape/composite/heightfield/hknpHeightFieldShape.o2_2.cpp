@@ -140,50 +140,50 @@ struct hknpShape::SdfContactPoint {
   hkUint16 m_shapeTag;
 };
 extern const __m128 hknpHeightFieldShapeUtils_HeightCacheT_3_clear_clearBits;
-struct HeightFieldQuadCache {
-  const hknpHeightFieldShape *m_shape;
+struct hknpHeightFieldShapeUtils_TriangleEvaluator {
+  const hknpHeightFieldShape *m_obj;
   struct Data {
     struct Cell {
-      int x, z;
+      int m_x, m_z;
     };
-    __declspec(align(16)) Cell m_cells[8][8];
+    __declspec(align(16)) Cell m_elements[8][8];
     hkVector4f m_heights[8][8];
-    hkUint16 m_tags[8][8];
-    hkBool m_flips[8][8];
-  } m_data;
+    hkUint16 m_shapeTags[8][8];
+    hkBool m_triangleFlips[8][8];
+  } m_cache;
   struct QuadInfo {
-    hkVector4f heights;
-    hkUint16 tag;
-    hkBool32 flip;
+    hkVector4f m_heights;
+    hkUint16 m_shapeTag;
+    hkBool32 m_triangleFlip;
   } m_quad;
-  explicit HeightFieldQuadCache(const hknpHeightFieldShape *shape) : m_shape(shape) {
-    __m128 *cells = reinterpret_cast<__m128 *>(m_data.m_cells);
+  explicit hknpHeightFieldShapeUtils_TriangleEvaluator(const hknpHeightFieldShape *shape) : m_obj(shape) {
+    __m128 *cells = reinterpret_cast<__m128 *>(m_cache.m_elements);
     for (int i = 0; i < 32; ++i)
       cells[i] = hknpHeightFieldShapeUtils_HeightCacheT_3_clear_clearBits;
   }
 
   __forceinline void get(int x, int z) {
     int ix = x & 7, iz = z & 7;
-    Data &cache = m_data;
-    if (cache.m_cells[ix][iz].x == x && cache.m_cells[ix][iz].z == z) {
-      m_quad.heights = cache.m_heights[ix][iz];
-      m_quad.tag = cache.m_tags[ix][iz];
-      m_quad.flip = cache.m_flips[ix][iz];
+    Data &cache = m_cache;
+    if (cache.m_elements[ix][iz].m_x == x && cache.m_elements[ix][iz].m_z == z) {
+      m_quad.m_heights = cache.m_heights[ix][iz];
+      m_quad.m_shapeTag = cache.m_shapeTags[ix][iz];
+      m_quad.m_triangleFlip = cache.m_triangleFlips[ix][iz];
     } else {
-      m_shape->getQuadInfoAt(x, z, &m_quad.heights, &m_quad.tag, &m_quad.flip);
+      m_obj->getQuadInfoAt(x, z, &m_quad.m_heights, &m_quad.m_shapeTag, &m_quad.m_triangleFlip);
       store(cache, x, z);
     }
   }
 
   __forceinline void store(Data &cache, int x, int z) {
-    const hkBool32 flip = m_quad.flip;
-    const hkUint16 tag = m_quad.tag;
+    const hkBool32 flip = m_quad.m_triangleFlip;
+    const hkUint16 tag = m_quad.m_shapeTag;
     int ix = x & 7, iz = z & 7;
-    cache.m_cells[ix][iz].x = x;
-    cache.m_cells[ix][iz].z = z;
-    cache.m_heights[ix][iz] = m_quad.heights;
-    cache.m_tags[ix][iz] = tag;
-    cache.m_flips[ix][iz] = flip != 0;
+    cache.m_elements[ix][iz].m_x = x;
+    cache.m_elements[ix][iz].m_z = z;
+    cache.m_heights[ix][iz] = m_quad.m_heights;
+    cache.m_shapeTags[ix][iz] = tag;
+    cache.m_triangleFlips[ix][iz] = flip != 0;
   }
 };
 static inline hkVector4f samplePlane(hkVector4f fraction, hkVector4f heights, hkBool32 flipped) {
@@ -223,7 +223,7 @@ void hknpHeightFieldShape::getSignedDistances(const SdfQuery &query,
                                               SdfContactPoint *__restrict contactsOut) const {
   hkMonitorStream &_timerStreamPtr494 = hkMonitorStream::getInstance();
   _timerStreamPtr494.timer("TtGetHfDistances");
-  HeightFieldQuadCache evaluator(this);
+  hknpHeightFieldShapeUtils_TriangleEvaluator evaluator(this);
   bool includeShapeKeys = m_includeShapeKeyInSdfContacts;
   for (int i = 0; i < query.m_numSpheres; ++i) {
     SdfContactPoint &cp = contactsOut[i];
@@ -252,8 +252,8 @@ void hknpHeightFieldShape::getSignedDistances(const SdfQuery &query,
     shortestDirectionAndDistance.setXYZ_W(hkVector4f::getConstant<HK_QUADREAL_0100>(), fracPos.getComponent<1>());
     fracPos.sub(base);
     evaluator.get(x, z);
-    const hkUint16 tag = evaluator.m_quad.tag;
-    shortestDirectionAndDistance.add(samplePlane(fracPos, evaluator.m_quad.heights, evaluator.m_quad.flip));
+    const hkUint16 tag = evaluator.m_quad.m_shapeTag;
+    shortestDirectionAndDistance.add(samplePlane(fracPos, evaluator.m_quad.m_heights, evaluator.m_quad.m_triangleFlip));
     const hkSimdFloat32 gridDistance = shortestDirectionAndDistance.getComponent<3>();
     hkSimdFloat32 distance = gridDistance;
     distance.mul(m_intToFloatScale.getComponent<1>());

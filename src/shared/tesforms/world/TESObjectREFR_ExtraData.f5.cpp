@@ -80,12 +80,12 @@ public:
     static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
     static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
-    explicit BSExtraData(unsigned char aucType) : pNext(0), usFlags(0), ucType(aucType) {}
+    explicit BSExtraData(unsigned char aucType) : pNext(0), usFlags(0), cEtype(aucType) {}
     virtual ~BSExtraData();
 
     BSExtraData* pNext;
     unsigned short usFlags;
-    unsigned char ucType;
+    unsigned char cEtype;
 };
 
 template <int I, int J> class BSUntypedPointerHandle
@@ -104,27 +104,27 @@ namespace TESObjectACTIDefs
 // src: PC_PDB_2019 (TESObjectACTIDefs::RadioReceiverData)
 struct RadioReceiverData
 {
-    RadioReceiverData() : pSoundOutput(0), fFrequency(0.0f), fVolume(1.0f), bStartsActive(true), bNoSignalStatic(false) {}
+    RadioReceiverData() : pOutputOverride(0), fFrequency(0.0f), fVolume(1.0f), bActive(true), NoStatic(false) {}
     RadioReceiverData(BGSSoundOutput* apSoundOutput, float afFrequency, float afVolume, bool abStartsActive, bool abNoSignalStatic)
-        : pSoundOutput(apSoundOutput), fFrequency(afFrequency)
+        : pOutputOverride(apSoundOutput), fFrequency(afFrequency)
     {
         float fClamped = afVolume > 1.0f ? 1.0f : (afVolume < 0.0f ? 0.0f : afVolume);
         fVolume = fClamped;
-        bStartsActive = abStartsActive;
-        bNoSignalStatic = abNoSignalStatic;
+        bActive = abStartsActive;
+        NoStatic = abNoSignalStatic;
     }
 
     bool operator==(const RadioReceiverData& arOther) const
     {
-        return pSoundOutput == arOther.pSoundOutput && fFrequency == arOther.fFrequency && fVolume == arOther.fVolume && bStartsActive == arOther.bStartsActive &&
-               bNoSignalStatic == arOther.bNoSignalStatic;
+        return pOutputOverride == arOther.pOutputOverride && fFrequency == arOther.fFrequency && fVolume == arOther.fVolume && bActive == arOther.bActive &&
+               NoStatic == arOther.NoStatic;
     }
 
-    BGSSoundOutput* pSoundOutput;
+    BGSSoundOutput* pOutputOverride;
     float fFrequency;
     float fVolume;
-    bool bStartsActive;
-    bool bNoSignalStatic;
+    bool bActive;
+    bool NoStatic;
 };
 } // namespace TESObjectACTIDefs
 
@@ -132,10 +132,10 @@ struct RadioReceiverData
 class ExtraRadioReceiver : public BSExtraData
 {
 public:
-    explicit ExtraRadioReceiver(const TESObjectACTIDefs::RadioReceiverData& arData) : BSExtraData(0xc0), kData(arData) {}
+    explicit ExtraRadioReceiver(const TESObjectACTIDefs::RadioReceiverData& arData) : BSExtraData(0xc0), Data(arData) {}
     virtual ~ExtraRadioReceiver();
 
-    TESObjectACTIDefs::RadioReceiverData kData;
+    TESObjectACTIDefs::RadioReceiverData Data;
 };
 
 // src: PC_PDB_2019 (BaseExtraList)
@@ -146,8 +146,8 @@ public:
     BSExtraData* AddExtra(BSExtraData* apExtra);
 
     BSExtraData* pHead;
-    void* pPresence;
-    void* pTail;
+    void* ppTail;
+    void* pFlags;
 };
 
 // src: PC_PDB_2019 (ExtraDataList)
@@ -237,7 +237,7 @@ void TESObjectREFR::MakeReceiver(float aFreq, float aVolume, BGSSoundOutput* apO
         if (bHasBaseData && newReceiverData == baseReceiverData)
             spExtraList->RemoveExtra(EXTRA_RADIO_RECEIVER);
         else
-            pextra->kData = newReceiverData;
+            pextra->Data = newReceiverData;
     }
     else if (!bHasBaseData || !(newReceiverData == baseReceiverData))
     {
@@ -478,7 +478,7 @@ public:
     BSExtraData* GetExtraData(unsigned char type) const;
     BSExtraData* pHead;
     BSExtraData** ppTail;
-    unsigned char* pPresenceBits;
+    unsigned char* pFlags;
 };
 
 
@@ -492,12 +492,12 @@ class ExtraDataList : public BSIntrusiveRefCounted {
 public:
     BSExtraData* AddExtra(BSExtraData* apExtra);
     bool RemoveExtra(unsigned char aeType);
-    BaseExtraList list;
-    mutable BSReadWriteLock lock;
+    BaseExtraList ExtraData;
+    mutable BSReadWriteLock ExtraRWLock;
 
     BSExtraData* GetExtraData(unsigned char type) const {
-        ReadGuard guard(lock);
-        return list.GetExtraData(type);
+        ReadGuard guard(ExtraRWLock);
+        return ExtraData.GetExtraData(type);
     }
 };
 
@@ -516,7 +516,7 @@ bool TESObjectREFR::SetReceiverActive(bool abActive)
         }
     }
 
-    WriteGuard guard(spExtraList.pPtr->lock);
+    WriteGuard guard(spExtraList.pPtr->ExtraRWLock);
     ExtraRadioReceiver* receiver = static_cast<ExtraRadioReceiver*>(spExtraList.pPtr->GetExtraData(EXTRA_RADIO_RECEIVER));
     bool result;
     if (!hasBaseData && !receiver) {
@@ -581,12 +581,12 @@ public:
     static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
     static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
-    explicit BSExtraData(unsigned char aucType) : pNext(0), usFlags(0), ucType(aucType) {}
+    explicit BSExtraData(unsigned char aucType) : pNext(0), usFlags(0), cEtype(aucType) {}
     virtual ~BSExtraData();
 
     BSExtraData* pNext;
     unsigned short usFlags;
-    unsigned char ucType;
+    unsigned char cEtype;
 };
 
 template <int I, int J> class BSUntypedPointerHandle
@@ -607,19 +607,19 @@ namespace TESObjectACTIDefs
 // src: PC_PDB_2019 (TESObjectACTIDefs::RadioReceiverData)
 struct RadioReceiverData
 {
-    RadioReceiverData() : pSoundOutput(0), fFrequency(0.0f), fVolume(1.0f), bStartsActive(true), bNoSignalStatic(false) {}
+    RadioReceiverData() : pOutputOverride(0), fFrequency(0.0f), fVolume(1.0f), bActive(true), NoStatic(false) {}
 
     bool operator==(const RadioReceiverData& arOther) const
     {
-        return pSoundOutput == arOther.pSoundOutput && fFrequency == arOther.fFrequency && fVolume == arOther.fVolume && bStartsActive == arOther.bStartsActive &&
-               bNoSignalStatic == arOther.bNoSignalStatic;
+        return pOutputOverride == arOther.pOutputOverride && fFrequency == arOther.fFrequency && fVolume == arOther.fVolume && bActive == arOther.bActive &&
+               NoStatic == arOther.NoStatic;
     }
 
-    BGSSoundOutput* pSoundOutput;
+    BGSSoundOutput* pOutputOverride;
     float fFrequency;
     float fVolume;
-    bool bStartsActive;
-    bool bNoSignalStatic;
+    bool bActive;
+    bool NoStatic;
 };
 } // namespace TESObjectACTIDefs
 
@@ -640,8 +640,8 @@ public:
     BSExtraData* GetExtraData(unsigned char aucType) const;
 
     BSExtraData* pHead;
-    void* pPresence;
-    void* pTail;
+    void* ppTail;
+    void* pFlags;
 };
 
 // src: PC_PDB_2019 (ExtraDataList)
@@ -790,12 +790,12 @@ public:
     static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
     static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
-    explicit BSExtraData(unsigned char aucType) : pNext(0), usFlags(0), ucType(aucType) {}
+    explicit BSExtraData(unsigned char aucType) : pNext(0), usFlags(0), cEtype(aucType) {}
     virtual ~BSExtraData();
 
     BSExtraData* pNext;
     unsigned short usFlags;
-    unsigned char ucType;
+    unsigned char cEtype;
 };
 
 template <int I, int J> class BSUntypedPointerHandle
@@ -816,19 +816,19 @@ namespace TESObjectACTIDefs
 // src: PC_PDB_2019 (TESObjectACTIDefs::RadioReceiverData)
 struct RadioReceiverData
 {
-    RadioReceiverData() : pSoundOutput(0), fFrequency(0.0f), fVolume(1.0f), bStartsActive(true), bNoSignalStatic(false) {}
+    RadioReceiverData() : pOutputOverride(0), fFrequency(0.0f), fVolume(1.0f), bActive(true), NoStatic(false) {}
 
     bool operator==(const RadioReceiverData& arOther) const
     {
-        return pSoundOutput == arOther.pSoundOutput && fFrequency == arOther.fFrequency && fVolume == arOther.fVolume && bStartsActive == arOther.bStartsActive &&
-               bNoSignalStatic == arOther.bNoSignalStatic;
+        return pOutputOverride == arOther.pOutputOverride && fFrequency == arOther.fFrequency && fVolume == arOther.fVolume && bActive == arOther.bActive &&
+               NoStatic == arOther.NoStatic;
     }
 
-    BGSSoundOutput* pSoundOutput;
+    BGSSoundOutput* pOutputOverride;
     float fFrequency;
     float fVolume;
-    bool bStartsActive;
-    bool bNoSignalStatic;
+    bool bActive;
+    bool NoStatic;
 };
 } // namespace TESObjectACTIDefs
 
@@ -849,8 +849,8 @@ public:
     BSExtraData* GetExtraData(unsigned char aucType) const;
 
     BSExtraData* pHead;
-    void* pPresence;
-    void* pTail;
+    void* ppTail;
+    void* pFlags;
 };
 
 // src: PC_PDB_2019 (ExtraDataList)
@@ -1087,7 +1087,7 @@ public:
 struct LOADED_REF_DATA
 {
     unsigned char pad00[0x20];
-    unsigned short usFlags;  // 20
+    unsigned short iFlags;  // 20
 };
 
 class TESForm
@@ -1254,7 +1254,7 @@ public:
     unsigned char paddc[0x14];
     LOADED_REF_DATA* pLoadedData;    // f0
     BGSInventoryList* pInventoryList;            // f8
-    ExtraDataList* pExtraList;       // 100
+    ExtraDataList* spExtraList;       // 100
 };
 
 void RemoveAttachedRefController(TESObjectREFR& rRef);  // (anonymous)::RemoveAttachedRefController
@@ -1265,7 +1265,7 @@ void TESObjectREFR::DetachFromParentRef3D()
         RemoveAttachedRefController(*this);
     } else {
         NiPointer<TESObjectREFR> spattach;
-        pExtraList->GetAttachRef(spattach);
+        spExtraList->GetAttachRef(spattach);
         NiPointer<NiAVObject> sp3D = Get3D();
         if (spattach && spattach->Get3D() && sp3D) {
             NiPointer<BSFadeNode> spFadeNode = BSFadeNode::FindParentFadeNode(spattach->Get3D());
@@ -1286,7 +1286,7 @@ void TESObjectREFR::DetachFromParentRef3D()
                 pParentCell->AttachReference3D(this, false, false);
             }
             if (pLoadedData) {
-                pLoadedData->usFlags &= ~0x2000;
+                pLoadedData->iFlags &= ~0x2000;
             }
             RegisterWithPrecomputedVisibility();
         }

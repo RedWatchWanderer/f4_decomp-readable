@@ -20,15 +20,15 @@ struct hknpBSMouseSpringAction;
 
 struct Cinfo
 {
-    __m128 m0; // +0x0
-    __m128 m10; // +0x10
-    __m128 m20; // +0x20
-    __m128 m30; // +0x30
-    __m128 m40; // +0x40
-    __m128 m50; // +0x50
-    __m128 m60; // +0x60
-    __m128 m70; // +0x70
-    __m128 m80; // +0x80
+    __m128 m_grabOffsetTransf_m_rotation_m_col0; // +0x0
+    __m128 m_grabOffsetTransf_m_rotation_m_col1; // +0x10
+    __m128 m_grabOffsetTransf_m_rotation_m_col2; // +0x20
+    __m128 m_grabOffsetTransf_m_translation; // +0x30
+    __m128 m_goalRotation_m_col0; // +0x40
+    __m128 m_goalRotation_m_col1; // +0x50
+    __m128 m_goalRotation_m_col2; // +0x60
+    __m128 m_worldPosition; // +0x70
+    __m128 m_localPosition; // +0x80
     int m_bodyId; // +0x90
     int m_maxRelativeForce; // +0x94
     int m_springElasticity; // +0x98
@@ -45,16 +45,16 @@ struct hknpBSMouseSpringAction
     void* m_userData; // +0x10
     int m_bodyId; // +0x18
     uint8_t pad1c[0x4];
-    __m128 m20; // +0x20
-    __m128 m30; // +0x30
-    __m128 m40; // +0x40
-    __m128 m50; // +0x50
-    __m128 m60; // +0x60
-    __m128 m70; // +0x70
-    __m128 m80; // +0x80
-    __m128 m90; // +0x90
-    __m128 ma0; // +0xa0
-    __m128 mb0; // +0xb0
+    __m128 m_grabOffsetTransf_m_rotation_m_col0; // +0x20
+    __m128 m_grabOffsetTransf_m_rotation_m_col1; // +0x30
+    __m128 m_grabOffsetTransf_m_rotation_m_col2; // +0x40
+    __m128 m_grabOffsetTransf_m_translation; // +0x50
+    __m128 m_goalRotation_m_col0; // +0x60
+    __m128 m_goalRotation_m_col1; // +0x70
+    __m128 m_goalRotation_m_col2; // +0x80
+    __m128 m_worldPosition; // +0x90
+    __m128 m_localPosition; // +0xa0
+    __m128 m_previousDiff; // +0xb0
     int m_maxRelativeForce; // +0xc0
     int m_springElasticity; // +0xc4
     int m_springDamping; // +0xc8
@@ -73,24 +73,24 @@ hknpBSMouseSpringAction* hknpBSMouseSpringAction_ctor(hknpBSMouseSpringAction* a
     apArg1->m_userData = 0;
     apArg1->m_bodyId = value;
     apArg1->m0 = hknpBSMouseSpringAction_vftable;
-    __m128 value2 = cInfo->m10;
-    __m128 value3 = cInfo->m20;
-    __m128 value4 = cInfo->m30;
-    apArg1->m20 = cInfo->m0;
-    apArg1->m30 = value2;
-    apArg1->m40 = value3;
-    apArg1->m50 = value4;
-    apArg1->m60 = cInfo->m40;
-    apArg1->m70 = cInfo->m50;
-    apArg1->m80 = cInfo->m60;
-    apArg1->m90 = cInfo->m70;
-    apArg1->ma0 = cInfo->m80;
+    __m128 value2 = cInfo->m_grabOffsetTransf_m_rotation_m_col1;
+    __m128 value3 = cInfo->m_grabOffsetTransf_m_rotation_m_col2;
+    __m128 value4 = cInfo->m_grabOffsetTransf_m_translation;
+    apArg1->m_grabOffsetTransf_m_rotation_m_col0 = cInfo->m_grabOffsetTransf_m_rotation_m_col0;
+    apArg1->m_grabOffsetTransf_m_rotation_m_col1 = value2;
+    apArg1->m_grabOffsetTransf_m_rotation_m_col2 = value3;
+    apArg1->m_grabOffsetTransf_m_translation = value4;
+    apArg1->m_goalRotation_m_col0 = cInfo->m_goalRotation_m_col0;
+    apArg1->m_goalRotation_m_col1 = cInfo->m_goalRotation_m_col1;
+    apArg1->m_goalRotation_m_col2 = cInfo->m_goalRotation_m_col2;
+    apArg1->m_worldPosition = cInfo->m_worldPosition;
+    apArg1->m_localPosition = cInfo->m_localPosition;
     apArg1->m_maxRelativeForce = cInfo->m_maxRelativeForce;
     apArg1->m_springElasticity = cInfo->m_springElasticity;
     apArg1->m_springDamping = cInfo->m_springDamping;
     apArg1->m_objectDamping = cInfo->m_objectDamping;
     apArg1->m_collisionFlags = cInfo->m_collisionFlags;
-    apArg1->mb0 = g_vectorfConstants_34_m128_f32_0;
+    apArg1->m_previousDiff = g_vectorfConstants_34_m128_f32_0;
     return apArg1;
 }
 }   // namespace ns_hknpBSMouseSpringAction_ctor
@@ -118,13 +118,13 @@ namespace ns_hknpBSMouseSpringAction_setWorldPosition {
 struct hknpBSMouseSpringAction
 {
     uint8_t unk00[0x90];
-    __m128 value;
+    __m128 m_worldPosition;
     void setWorldPosition(const __m128* value);
 };
 
 void hknpBSMouseSpringAction::setWorldPosition(const __m128* worldPosition)
 {
-    this->value = *worldPosition;
+    this->m_worldPosition = *worldPosition;
 }
 }   // namespace ns_hknpBSMouseSpringAction_setWorldPosition
 
@@ -136,9 +136,9 @@ struct Float4
 
 struct Float3x4
 {
-    Float4 r0;
-    Float4 r1;
-    Float4 r2;
+    Float4 m_col0;
+    Float4 m_col1;
+    Float4 m_col2;
 };
 
 struct Float4x4
@@ -151,10 +151,10 @@ struct OutputObject
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_userData;
     uint64_t unk18;
-    Float4x4 source;
-    Float3x4 result;
+    Float4x4 m_grabOffsetTransf;
+    Float3x4 m_goalRotation;
 };
 
 void hkTransformf_setMul(Float4x4* out, void* third, Float4x4* source);
@@ -163,9 +163,9 @@ void hkMatrix3f_mul(Float4x4* out, void* second);
 void hknpBSMouseSpringAction_setGoalRotation(OutputObject* output, void* arUserRotation, void* arUserWorldTransf)
 {
     Float4x4 local;
-    hkTransformf_setMul(&local, arUserWorldTransf, &output->source);
+    hkTransformf_setMul(&local, arUserWorldTransf, &output->m_grabOffsetTransf);
     hkMatrix3f_mul(&local, arUserRotation);
-    output->result = local.rows;
+    output->m_goalRotation = local.rows;
 }
 
 // @f4 0x141dc20e0  bshavok/hknpBSMouseSpringAction.cpp:178

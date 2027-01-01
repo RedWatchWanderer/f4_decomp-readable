@@ -27,17 +27,17 @@ struct NiPoint2 {
     }
 };
 struct DampedSpring2D {
-    NiPoint2 position, velocity;
-    float stiffness;
+    NiPoint2 Position, Velocity;
+    float fSpringConstant;
     void Update(float elapsed, const NiPoint2& target);
 };
 
 // src: reasoned from the critically damped spring solution
 void DampedSpring2D::Update(float afTimeDeltaSec, const NiPoint2& arTarget) {
-    const float omega = sqrtf(stiffness);
-    const NiPoint2 initialPos = position - arTarget;
+    const float omega = sqrtf(fSpringConstant);
+    const NiPoint2 initialPos = Position - arTarget;
     const float decay = expf(-(omega * afTimeDeltaSec));
-    NiPoint2 newPos = (initialPos + (velocity + initialPos * omega) * afTimeDeltaSec) * decay;
-    velocity = (velocity - (velocity * omega + initialPos * stiffness) * afTimeDeltaSec) * decay;
-    position = arTarget + newPos;
+    NiPoint2 newPos = (initialPos + (Velocity + initialPos * omega) * afTimeDeltaSec) * decay;
+    Velocity = (Velocity - (Velocity * omega + initialPos * fSpringConstant) * afTimeDeltaSec) * decay;
+    Position = arTarget + newPos;
 }

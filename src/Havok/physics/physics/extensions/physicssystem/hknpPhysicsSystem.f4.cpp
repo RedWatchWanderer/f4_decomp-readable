@@ -1380,7 +1380,7 @@ struct SystemConstraintData {
 
 struct hknpPhysicsSystemData {
     hkUint8 m_pad0[0x50];
-    hkArray<SystemConstraintData> m_constraints;
+    hkArray<SystemConstraintData> m_constraintCinfos;
 };
 
 struct hknpPhysicsSystem {
@@ -1394,9 +1394,9 @@ struct hknpPhysicsSystem {
 };
 
 void hknpPhysicsSystem::createConstraints(hknpWorld* world, hkUint32 flags) {
-    m_constraintIds.reserve(m_data->m_constraints.getSize());
-    for (int i = 0; i < m_data->m_constraints.getSize(); ++i) {
-        const SystemConstraintData& c = m_data->m_constraints[i];
+    m_constraintIds.reserve(m_data->m_constraintCinfos.getSize());
+    for (int i = 0; i < m_data->m_constraintCinfos.getSize(); ++i) {
+        const SystemConstraintData& c = m_data->m_constraintCinfos[i];
         hknpBodyId bodyA = m_bodyIds[c.m_bodyA];
         hknpBodyId bodyB = (c.m_bodyB != 0x7fffffff) ? m_bodyIds[c.m_bodyB] : hknpBodyId(0);
         if (bodyA.m_value != 0x7fffffff && bodyB.m_value != 0x7fffffff) {
@@ -2260,22 +2260,22 @@ public:
 		int iSize = (numBytes + 0x7F) & ~0x7F;
 		hkLifoAllocator* pAlloc = (hkLifoAllocator*)__imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
 		int iSize16 = (iSize + 0xF) & ~0xF;
-		if (iSize <= pAlloc->m_iBlockSize
-			&& (char*)p + iSize16 == pAlloc->m_pCur
-			&& pAlloc->m_pBlockStart != p)
+		if (iSize <= pAlloc->m_slabSize
+			&& (char*)p + iSize16 == pAlloc->m_cur
+			&& pAlloc->m_firstNonLifoEnd != p)
 		{
-			pAlloc->m_pCur = (char*)p;
+			pAlloc->m_cur = (char*)p;
 			return;
 		}
 		pAlloc->slowBlockFree(p, iSize16);
 	}
 
 	char m_pad0[0x10];
-	int m_iBlockSize;
+	int m_slabSize;
 	char m_pad1[4];
-	char* m_pCur;
+	char* m_cur;
 	char m_pad2[8];
-	void* m_pBlockStart;
+	void* m_firstNonLifoEnd;
 
 protected:
 	void slowBlockFree(void* p, int numBytes);
@@ -2291,15 +2291,15 @@ template <typename T>
 class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>
 {
 public:
-	T* m_pLocal;
-	int m_iLocalSize;
+	T* m_localMemory;
+	int m_initialCapacity;
 
 	~hkLocalArray()
 	{
-		if (m_pLocal == this->m_data)
+		if (m_localMemory == this->m_data)
 			this->m_size = 0;
 
-		hkLifoAllocator::free(m_pLocal, m_iLocalSize * (int)sizeof(T));
+		hkLifoAllocator::free(m_localMemory, m_initialCapacity * (int)sizeof(T));
 	}
 };
 
@@ -2460,12 +2460,12 @@ class hknpConstraintManager
 {
 public:
     unsigned char m_pad0[0x08];
-    const hknpConstraint* m_constraints;
+    const hknpConstraint* m_constraintBuffer;
     unsigned char m_pad1[0x30 - 0x10];
 
     const hknpConstraint& getConstraint(hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> id) const
     {
-        return m_constraints[id.m_value];
+        return m_constraintBuffer[id.m_value];
     }
 };
 

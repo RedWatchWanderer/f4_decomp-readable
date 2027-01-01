@@ -22,10 +22,10 @@ public:
 };
 
 struct HUDInventoryChangeMessageEvent {
-    TESBoundObject* pObject;
-    BSFixedStringCS DisplayName;
+    TESBoundObject* pBoundObject;
+    BSFixedStringCS FullDisplayName;
     unsigned int uiCount;
-    unsigned int uiType;
+    unsigned int eChangeType;
 
 private:
     static bool MatchesDisplayName(const HUDInventoryChangeMessageEvent& arA, const HUDInventoryChangeMessageEvent& arB);

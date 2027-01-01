@@ -13,9 +13,9 @@
 // A three-component vector.  src: reasoned name
 struct Vector3
 {
-    float m_fX;  // +0x00
-    float m_fY;  // +0x04
-    float m_fZ;  // +0x08
+    float x;  // +0x00
+    float y;  // +0x04
+    float z;  // +0x08
 };
 
 // The object the reference position comes from.  src: reasoned name
@@ -32,9 +32,9 @@ float BSAudioManager_GetListenerDistance(void* self, const Vector3* arEmitterPos
 {
     Vector3* klistenerPos = BSAudio_GetListenerPosition(tPlatformInstanceS);
 
-    float dx = arEmitterPosition->m_fX - klistenerPos->m_fX;
-    float dy = arEmitterPosition->m_fY - klistenerPos->m_fY;
-    float dz = arEmitterPosition->m_fZ - klistenerPos->m_fZ;
+    float dx = arEmitterPosition->x - klistenerPos->x;
+    float dy = arEmitterPosition->y - klistenerPos->y;
+    float dz = arEmitterPosition->z - klistenerPos->z;
 
     float distanceSquared = dx * dx;
     distanceSquared += dy * dy;
@@ -172,36 +172,36 @@ public:
 class BSAudioManager {
 public:
     uint64_t unk00[5];
-    BSTHashMap<unsigned int, BSGameSound*, BSTDefaultScatterTable> soundMap;
+    BSTHashMap<unsigned int, BSGameSound*, BSTDefaultScatterTable> SoundMap;
 };
 
 struct CrossfadeDesc {
     uint64_t unk00[3];
-    float elapsed;
-    float limit;
+    float fElapsedMS;
+    float fFadeEndMS;
 };
 
 template <class T>
 class BSTSmartPointer {
 public:
-    T* ptr;
+    T* pPtr;
 };
 
 struct Lambda {
-    const uint64_t* pDeltaTicks;
-    BSAudioManager* pManager;
-    BSTBTreePolicy<BSGameSound*, BSGameSound*, BSTScrapSet<BSGameSound*>::Entry, BSTObjectArenaScrapAlloc, 128, 0>* pRemoveSet;
+    const uint64_t* uideltaMS;
+    BSAudioManager* __this;
+    BSTBTreePolicy<BSGameSound*, BSGameSound*, BSTScrapSet<BSGameSound*>::Entry, BSTObjectArenaScrapAlloc, 128, 0>* soundsToTouch;
 };
 
 // src: PC_PDB_2019 0x141ad43e0
 int BSAudioManager_lambda_003f823b_operator_call(const Lambda* self, unsigned int auiSoundID, BSTSmartPointer<CrossfadeDesc>& arspCrossfade, bool& arbRemove)
 {
-    CrossfadeDesc* cf = arspCrossfade.ptr;
-    cf->elapsed += static_cast<float>(*self->pDeltaTicks);
+    CrossfadeDesc* cf = arspCrossfade.pPtr;
+    cf->fElapsedMS += static_cast<float>(*self->uideltaMS);
     BSGameSound* psound = 0;
-    if (self->pManager->soundMap.GetAt(auiSoundID, psound))
-        self->pRemoveSet->SetAtImpl(psound, psound);
-    arbRemove = !psound || arspCrossfade.ptr->elapsed >= arspCrossfade.ptr->limit;
+    if (self->__this->SoundMap.GetAt(auiSoundID, psound))
+        self->soundsToTouch->SetAtImpl(psound, psound);
+    arbRemove = !psound || arspCrossfade.pPtr->fElapsedMS >= arspCrossfade.pPtr->fFadeEndMS;
     return BSContainer::Continue;
 }
 
@@ -239,10 +239,10 @@ struct Voice {
   VoiceMethods *methods;
 };
 struct FadeVisit {
-  Voice **voice;
-  bool *immediate, *starting;
-  void *output;
-  bool *ending;
+  Voice **apCategory;
+  bool *bexclusive, *bdoUnpause;
+  void *soundsToTouch;
+  bool *bdoPause;
 };
 struct AudioManager {
   char audioState[0x30];
@@ -250,10 +250,10 @@ struct AudioManager {
 };
 extern void BSTScatterTableBase_ForEachImpl_lambda_71e87d4c(void *, FadeVisit *);
 struct AudioUpdate {
-  size_t *delta;
-  Voice **voice;
-  AudioManager **manager;
-  void *output;
+  size_t *uideltaMS;
+  Voice **apCategory;
+  AudioManager **__this;
+  void *soundsToTouch;
 };
 int BSAudioManager_lambda_0d8edc28_operator_call(AudioUpdate *update, unsigned index, AudioFade *&fade,
                   bool &arbDescRemove) {
@@ -263,30 +263,30 @@ int BSAudioManager_lambda_0d8edc28_operator_call(AudioUpdate *update, unsigned i
       active->elapsed == 0 && active->target == 0 && active->volume();
   bool startFrequency =
       active->elapsed == 0 && active->target == 0 && active->frequency();
-  fade->elapsed += static_cast<float>(*update->delta);
+  fade->elapsed += static_cast<float>(*update->uideltaMS);
   bool endVolume = active->elapsed >= active->duration && active->target != 0 &&
                    active->volume();
   bool endFrequency = active->elapsed >= active->duration &&
                       active->target != 0 && active->frequency();
   if (startVolume)
-    (*update->voice)->methods->setVolumeState(*update->voice, false, immediate);
+    (*update->apCategory)->methods->setVolumeState(*update->apCategory, false, immediate);
   else if (startFrequency)
-    (*update->voice)
-        ->methods->setFrequencyState(*update->voice, false, immediate);
+    (*update->apCategory)
+        ->methods->setFrequencyState(*update->apCategory, false, immediate);
   else if (endVolume)
-    (*update->voice)->methods->setVolumeState(*update->voice, true, immediate);
+    (*update->apCategory)->methods->setVolumeState(*update->apCategory, true, immediate);
   else if (endFrequency)
-    (*update->voice)
-        ->methods->setFrequencyState(*update->voice, true, immediate);
+    (*update->apCategory)
+        ->methods->setFrequencyState(*update->apCategory, true, immediate);
   unsigned value = fade->elapsed < fade->duration
                        ? static_cast<unsigned>(
                              fade->start + (fade->target - fade->start) *
                                                (fade->elapsed / fade->duration))
                        : static_cast<unsigned>(fade->target);
-  (*update->voice)->methods->setValue(*update->voice, fade->type, value);
-  FadeVisit visit = {update->voice, &immediate, &startVolume, update->output,
+  (*update->apCategory)->methods->setValue(*update->apCategory, fade->type, value);
+  FadeVisit visit = {update->apCategory, &immediate, &startVolume, update->soundsToTouch,
                      &endVolume};
-  BSTScatterTableBase_ForEachImpl_lambda_71e87d4c(&(*update->manager)->voices, &visit);
+  BSTScatterTableBase_ForEachImpl_lambda_71e87d4c(&(*update->__this)->voices, &visit);
   arbDescRemove = fade->elapsed >= fade->duration;
   if (fade)
     fade->release();
@@ -347,19 +347,19 @@ void BSGameSound_CalcInitialFrequency(void* self);
 
 struct Obj {
     char pad[0x98];
-    uint32_t flags;
+    uint32_t uiStateFlags;
     char pad2[0x20];
-    uint8_t value;
-    bool IsBit7() const { return (flags >> 7) & 1; }
+    uint8_t ucFreqBase;
+    bool IsBit7() const { return (uiStateFlags >> 7) & 1; }
     void BSGameSound_SetFrequency(float x);
 };
 void Obj::BSGameSound_SetFrequency(float afNewFrequency)
 {
     float scale = 100.0f;
     float flimitedFreq = afNewFrequency > 2.0f ? 2.0f : (afNewFrequency < 0.1f ? 0.1f : afNewFrequency);
-    value = (uint8_t)(int64_t)(flimitedFreq * scale);
+    ucFreqBase = (uint8_t)(int64_t)(flimitedFreq * scale);
     if (IsBit7()) {
         BSGameSound_CalcInitialFrequency(this);
-        flags |= 0x8000;
+        uiStateFlags |= 0x8000;
     }
 }

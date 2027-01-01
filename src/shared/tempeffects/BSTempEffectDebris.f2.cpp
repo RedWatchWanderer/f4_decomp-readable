@@ -123,14 +123,14 @@ public:
   struct Flags {
     unsigned __int64 bits;
     void Set(unsigned bit) { bits |= 1ULL << bit; }
-  } uiFlags;
+  } m_uFlags;
 };
 class NiNode : public NiAVObject {
 public:
   char nodeState[0x128 - 0x110];
-  NiNode **pChildren;
-  unsigned short usCapacity, usChildSize;
-  NiNode *GetAt(unsigned i) const { return i < usChildSize ? pChildren[i] : 0; }
+  NiNode **m_kChildren_m_pBase;
+  unsigned short m_kChildren_m_usMaxSize, m_kChildren_m_usSize;
+  NiNode *GetAt(unsigned i) const { return i < m_kChildren_m_usSize ? m_kChildren_m_pBase[i] : 0; }
 };
 class BSFadeNode : public NiNode {
 public:
@@ -162,16 +162,16 @@ public:
   static void AddtoDebrisCounter(BSTempEffectDebris *);
   static void LimitDebrisObjects();
 };
-struct ModelArgs {
+struct BSModelDB_DBTraits_ArgsType {
   unsigned eLODFadeMult, uiLoadLevel;
   bool bPrepareAfterLoad : 1, bFaceGenModel : 1, bUseErrorMarker : 1,
       bPerformProcess : 1, bCreateFadeNode : 1, bLoadTextures : 1;
-  ModelArgs()
+  BSModelDB_DBTraits_ArgsType()
       : eLODFadeMult(0), uiLoadLevel(0), bPrepareAfterLoad(true),
         bFaceGenModel(false), bUseErrorMarker(true), bPerformProcess(true),
         bCreateFadeNode(true), bLoadTextures(true) {}
 };
-extern int BSModelDB_Demand(const char *, NiPointer<NiNode> &, const ModelArgs &);
+extern int BSModelDB_Demand(const char *, NiPointer<NiNode> &, const BSModelDB_DBTraits_ArgsType &);
 class TES;
 extern TES *tes_2;
 extern unsigned TES_GetUnusedCachedParticleObject(TES *, NiAVObject *, NiPointer<NiAVObject> &);
@@ -180,11 +180,11 @@ extern TaskQueueInterface *TaskQueueInterface_pInstance;
 extern void TaskQueueInterface_QueueNodeAttach(TaskQueueInterface *, NiAVObject *, NiNode *, bool,
                           bool);
 struct NiUpdateData {
-  float time;
-  NiCamera* camera;
-  unsigned flags, renderObjects, fadeNodeDepth;
+  float fTime;
+  NiCamera* pCamera;
+  unsigned flags, RenderObjects, FadeNodeDepth;
   NiUpdateData(float t)
-      : time(t), camera(0), flags(1), renderObjects(0), fadeNodeDepth(0) {}
+      : fTime(t), pCamera(0), flags(1), RenderObjects(0), FadeNodeDepth(0) {}
 };
 extern void NiAVObject_Update(NiAVObject *, NiUpdateData &);
 extern float fCellAppTime;
@@ -192,7 +192,7 @@ class hknpBSWorld;
 class bhkWorld {
 public:
   char worldState[0x60];
-  hknpBSWorld *world;
+  hknpBSWorld *spWorldNP;
 };
 
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
@@ -206,7 +206,7 @@ struct WorldLock {
   Mode mode;
   WorldLock(bhkWorld *owner) throw() : mode(Write) {
     if (!bhkAutoWorldMark_UseEmptyMarks) {
-      world = owner ? owner->world : 0;
+      world = owner ? owner->spWorldNP : 0;
       if (world)
         hknpBSWorld_markForWrite(world);
     } else {
@@ -250,7 +250,7 @@ BSTempEffectDebris::BSTempEffectDebris(
       bUseDebrisCounter(abAddDebrisCount), bForceDelete(false),
       b1stPerson(ab1stPerson) {
   NiPointer<NiNode> spmodel;
-  ModelArgs argstype;
+  BSModelDB_DBTraits_ArgsType argstype;
   BSModelDB_Demand(apFilename, spmodel, argstype);
   if (bUseCache) {
     if (tes_2)
@@ -269,8 +269,8 @@ BSTempEffectDebris::BSTempEffectDebris(
       fade->fCurrentFade = 1;
       fade->fPreviousMaxA = 1;
       fade->fCurrentDecalFade = 1;
-      fade->uiFlags.Set(15);
-      fade->uiFlags.Set(37);
+      fade->m_uFlags.Set(15);
+      fade->m_uFlags.Set(37);
       fade->fCurrentFade = 1;
     }
   } else {
@@ -313,7 +313,7 @@ struct NiAVObject
     virtual void pad_3();
     virtual NiNode* IsNode();
     char _pad0[0x100];          // 0x08
-    unsigned __int64 uiFlags;   // 0x108: NiTFlags<unsigned __int64, NiAVObject>
+    unsigned __int64 m_uFlags;   // 0x108: NiTFlags<unsigned __int64, NiAVObject>
 };
 
 // BSTempEffectDebris : BSTempEffect // src: PDB 1.10.155
@@ -419,7 +419,7 @@ bool __fastcall BSTempEffectDebris_Update(BSTempEffectDebris* a_this, float afTi
                 if (0.5f < a_this->fAge)
                 {
                     a_this->b1stPerson = false;
-                    pObject->uiFlags &= ~0x8000ull;
+                    pObject->m_uFlags &= ~0x8000ull;
 
                     void* pTaskQueue = TaskQueueInterface_pInstance;
                     NiAVObject* pDebris = a_this->sp3D;

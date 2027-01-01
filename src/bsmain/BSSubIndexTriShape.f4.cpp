@@ -301,13 +301,13 @@ public:
 
     BSSegmentDataStorage(BSGeometrySegmentData* apSegmentData)
         : NiExtraData(BSSegmentDataStorage_TagS)
-        , m_spSegmentData(apSegmentData)
+        , spSegmentData(apSegmentData)
     {
     }
 
     virtual ~BSSegmentDataStorage();
 
-    NiPointer<BSGeometrySegmentData> m_spSegmentData;
+    NiPointer<BSGeometrySegmentData> spSegmentData;
 };
 
 class BSSubIndexTriShape
@@ -330,7 +330,7 @@ public:
 
 struct SegmentStorageCreator
 {
-    BSSubIndexTriShape* m_pShape;
+    BSSubIndexTriShape* __this;
 
     BSSegmentDataStorage* BSSubIndexTriShape_lambda_015c1785_operator_call() const;
 };
@@ -338,7 +338,7 @@ struct SegmentStorageCreator
 // src: PC_PDB_2019 0x141cd53a0
 BSSegmentDataStorage* SegmentStorageCreator::BSSubIndexTriShape_lambda_015c1785_operator_call() const
 {
-    return new BSSegmentDataStorage(m_pShape->m_pSegmentData);
+    return new BSSegmentDataStorage(__this->m_pSegmentData);
 }
 }   // namespace ns_BSSubIndexTriShape_lambda_015c1785_operator_call
 
@@ -367,7 +367,7 @@ struct NiExtraDataContainer
     uint32_t unk0C;
     uint32_t ExtraA_iSize;
     uint32_t unk14;
-    BSReadWriteLock lock;
+    BSReadWriteLock Lock;
     void* GetOrCreate(void* key, void* data);
 };
 
@@ -378,7 +378,7 @@ void* BSSubIndexTriShape_lambda_015c1785_operator_call(void* data);
 
 void* NiExtraDataContainer::GetOrCreate(void* arKey, void* arFunc)
 {
-    BSAutoWriteLock guard(&lock);
+    BSAutoWriteLock guard(&Lock);
     void* entry;
     int index = NiExtraDataContainer_FindIndex(this, arKey);
     if (index >= 0)

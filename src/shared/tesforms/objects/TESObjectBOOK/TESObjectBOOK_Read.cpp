@@ -10,7 +10,7 @@ class BGSPerk;
 class BSString
 {
 public:
-    BSString() : pString(0), uiLen(0), uiMaxLen(0) {}
+    BSString() : pString(0), sLen(0), sMaxLen(0) {}
     ~BSString()
     {
         if (pString)
@@ -20,8 +20,8 @@ public:
     }
 
     char* pString;
-    uint16_t uiLen;
-    uint16_t uiMaxLen;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 };
 
 __declspec(noalias) int FormatBSString(BSString* apString, const char* apFormat, ...);
@@ -104,10 +104,10 @@ namespace BooksRead
 struct Event
 {
     Event(const TESObjectBOOK* apBook, bool abAdvancedSkill, bool abAddedPerk)
-        : pBook(apBook), bAdvancedSkill(abAdvancedSkill), bAddedPerk(abAddedPerk) {}
+        : pBook(apBook), bAdvancedActorValue(abAdvancedSkill), bAddedPerk(abAddedPerk) {}
 
     const TESObjectBOOK* pBook;
-    bool bAdvancedSkill;
+    bool bAdvancedActorValue;
     bool bAddedPerk;
 };
 }
@@ -139,7 +139,7 @@ struct OBJ_BOOK
         ActorValueInfo* pSkill;
         SpellItem* pSpell;
         BGSPerk* pPerk;
-    } Teaches;
+    } uTeaches;
 };
 
 class TESObjectBOOK : public TESBoundObject
@@ -151,7 +151,7 @@ public:
     bool TeachesSkill() const { return (Data.cFlags & OBJ_BOOK::kTeachesSkill) != 0; }
     bool TeachesSpell() const { return (Data.cFlags & OBJ_BOOK::kTeachesSpell) != 0; }
     bool TeachesPerk() const { return (Data.cFlags & OBJ_BOOK::kTeachesPerk) != 0; }
-    ActorValueInfo* GetSkill() const { return TeachesSkill() ? Data.Teaches.pSkill : 0; }
+    ActorValueInfo* GetSkill() const { return TeachesSkill() ? Data.uTeaches.pSkill : 0; }
 
     uint8_t unk068[0x170 - 0x68];
     OBJ_BOOK Data; // 0x170
@@ -183,7 +183,7 @@ bool TESObjectBOOK::Read(TESObjectREFR* apActionRef)
             }
             else if (TeachesSpell())
             {
-                SpellItem* pSpell = Data.Teaches.pSpell;
+                SpellItem* pSpell = Data.uTeaches.pSpell;
                 if (pSpell)
                 {
                     btaught = pPlayer_2->AddSpell(pSpell);
@@ -201,7 +201,7 @@ bool TESObjectBOOK::Read(TESObjectREFR* apActionRef)
             }
             else if (TeachesPerk())
             {
-                BGSPerk* pPerk = Data.Teaches.pPerk;
+                BGSPerk* pPerk = Data.uTeaches.pPerk;
                 if (pPerk)
                 {
                     unsigned char ucRank = pPlayer_2->GetPerkRank(pPerk);
@@ -214,7 +214,7 @@ bool TESObjectBOOK::Read(TESObjectREFR* apActionRef)
             OBJ_BOOK& rData = Data;
             rData.cFlags |= OBJ_BOOK::kRead;
             AddChange(0x40);
-            if (strmsg.uiLen)
+            if (strmsg.sLen)
             {
                 if (btaught && TeachesSpell())
                 {

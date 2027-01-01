@@ -56,8 +56,8 @@ public:
     virtual void SaveLinkID(const NiObject* object);
 
     unsigned char unknown008[0x390];
-    NiBinaryStream* istr;        // src: CommonLibF4 NiStream.h
-    NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkIstr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkOstr;        // src: CommonLibF4 NiStream.h
 };
 
 // src: RTTI (NiBlendInterpolator)
@@ -75,13 +75,13 @@ class NiBlendFloatInterpolator : public NiBlendInterpolator
 public:
     void LoadBinary(NiStream& stream);
 
-    float value;
+    float m_fFloatValue;
 };
 
 void NiBlendFloatInterpolator::LoadBinary(NiStream& kStream)
 {
     NiBlendInterpolator::LoadBinary(kStream);
-    kStream.istr->Read(&value, sizeof(value));
+    kStream.m_pkIstr->Read(&m_fFloatValue, sizeof(m_fFloatValue));
 }
 }   // namespace ns_NiBlendFloatInterpolator_LoadBinary
 
@@ -131,8 +131,8 @@ public:
     virtual void SaveLinkID(const NiObject* object);
 
     unsigned char unknown008[0x390];
-    NiBinaryStream* istr;        // src: CommonLibF4 NiStream.h
-    NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkIstr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkOstr;        // src: CommonLibF4 NiStream.h
 };
 
 // src: RTTI (NiBlendInterpolator)
@@ -150,13 +150,13 @@ class NiBlendFloatInterpolator : public NiBlendInterpolator
 public:
     void SaveBinary(NiStream& stream);
 
-    float value;
+    float m_fFloatValue;
 };
 
 void NiBlendFloatInterpolator::SaveBinary(NiStream& kStream)
 {
     NiBlendInterpolator::SaveBinary(kStream);
-    kStream.ostr->Write(&value, sizeof(value));
+    kStream.m_pkOstr->Write(&m_fFloatValue, sizeof(m_fFloatValue));
 }
 }   // namespace ns_NiBlendFloatInterpolator_SaveBinary
 
@@ -182,11 +182,11 @@ class NiObjectNET;
 struct NiBlendFloatInterpolatorUpdateView {
     void* vtable;
     void* unk08;
-    float lastTime;          // 10
+    float m_fLastTime;          // 10
     uint16_t unk14;
     uint16_t unk16;
     uint16_t unk18;
-    uint8_t interpCount;     // 1A
+    uint8_t m_ucInterpCount;     // 1A
 };
 
 bool NiBlendFloatInterpolator_StoreSingleValue(NiBlendFloatInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, float& value);  // StoreSingleValue
@@ -198,13 +198,13 @@ bool NiBlendFloatInterpolator_BlendValues(NiBlendFloatInterpolatorUpdateView* in
 bool Update(NiBlendFloatInterpolatorUpdateView* interpolator, float fTime, NiObjectNET* pkInterpTarget, float& fValue)
 {
     bool bReturnValue = false;
-    if (interpolator->interpCount == 1) {
+    if (interpolator->m_ucInterpCount == 1) {
         bReturnValue = NiBlendFloatInterpolator_StoreSingleValue(interpolator, fTime, pkInterpTarget, fValue);
-    } else if (interpolator->interpCount > 0) {
+    } else if (interpolator->m_ucInterpCount > 0) {
         NiBlendInterpolator_ComputeNormalizedWeights(interpolator);
         bReturnValue = NiBlendFloatInterpolator_BlendValues(interpolator, fTime, pkInterpTarget, fValue);
     }
-    interpolator->lastTime = fTime;
+    interpolator->m_fLastTime = fTime;
     return bReturnValue;
 }
 

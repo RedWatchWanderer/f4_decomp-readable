@@ -85,15 +85,15 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_variableBindingSet;
     uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t m_userData;
-    uint64_t m_name_m_stringAndFlag;
+    uint64_t m_name;
     uint8_t unk40;
     uint8_t unk41;
-    uint8_t m_cloneState_m_storage;
+    uint8_t m_cloneState;
     uint8_t m_type;  // src: Havok (the node type; 8 is a state machine)
 };
 
@@ -103,9 +103,9 @@ class BSIStateManagerModifier {
 public:
     // One managed state.  src: reasoned name
     struct StateData {
-        hkbStateMachine* pStateMachine;  // src: reasoned name
-        int stateID;                     // src: reasoned name
-        int unk0C;
+        hkbStateMachine* m_pStateMachine;  // src: reasoned name
+        int m_StateID;                     // src: reasoned name
+        int m_iStateToSetAs;
     };
 
     // src: PC_PDB_2019 0x141f67e80
@@ -122,22 +122,22 @@ public:
     uint64_t m_nodeInfo;
     uint64_t unk50;
     uint64_t unk58;
-    StateData* stateData;  // src: reasoned name
-    int numStates;         // src: reasoned name
+    StateData* m_stateData_m_data;  // src: reasoned name
+    int m_stateData_m_size;         // src: reasoned name
 };
 
 // src: PC_PDB_2019 0x141f67e80
 bool BSIStateManagerModifier::isValid(const hkbCharacter* character, hkStringPtr& arErrorString) const
 {
-    if (numStates < 2) {
+    if (m_stateData_m_size < 2) {
         arErrorString = "Not enough states set up in manager (should have at least 2 to make this worthwhile).";
         return false;
     }
 
     bool valid = true;
-    for (int i = 0; valid && i < numStates; i++) {
+    for (int i = 0; valid && i < m_stateData_m_size; i++) {
         valid = false;
-        const hkbStateMachine* stateMachine = stateData[i].pStateMachine;
+        const hkbStateMachine* stateMachine = m_stateData_m_data[i].m_pStateMachine;
         if (!stateMachine) {
             hkStringBuf errorString;
             errorString.printf("State machine at array index %d is not set", i);
@@ -146,7 +146,7 @@ bool BSIStateManagerModifier::isValid(const hkbCharacter* character, hkStringPtr
             hkStringBuf errorString;
             errorString.printf("Generator set at array index %d is not actually a state machine", i);
             arErrorString = errorString.cString();
-        } else if (stateMachine->getStateIndex(stateData[i].stateID) == -1) {
+        } else if (stateMachine->getStateIndex(m_stateData_m_data[i].m_StateID) == -1) {
             hkStringBuf errorString;
             errorString.printf("The State machine ID inside array index %d is not valid.", i);
             arErrorString = errorString.cString();

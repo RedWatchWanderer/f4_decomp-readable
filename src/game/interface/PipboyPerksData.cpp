@@ -176,36 +176,36 @@ void PipboyArray_Clear(void* value);  // releases the data's value tree
 struct PipboyPerksDataView {
     void* vtable;
     void* unk008;
-    void* unk010;
+    void* pSinksA_pBuffer;
     void* unk018;
     void* unk020;
-    void* unk028;
+    void* pPendingRegistersA_pBuffer;
     void* unk030;
     void* unk038;
-    void* unk040;
+    void* pPendingUnregistersA_pBuffer;
     void* unk048;
     void* unk050;
     void* unk058;
-    void* unk060;
+    void* PipboyDataMutex_CriticalSection_DebugInfo;
     void* unk068;
-    void* unk070;
-    void* unk078;
-    void* unk080;
-    void* unk088;
-    void* unk090;
+    void* PipboyDataMutex_CriticalSection_OwningThread;
+    void* PipboyDataMutex_CriticalSection_LockSemaphore;
+    void* PipboyDataMutex_CriticalSection_SpinCount;
+    void* rThrottleManager;
+    void* rRootValue;
     void* unk098;
-    void* rootValue;           // A0
-    PerksDataArray arrayA8;    // A8
-    PerksDataArray arrayC0;    // C0
+    void* rPerkChains;           // A0
+    PerksDataArray PerkChainRoots;    // A8
+    PerksDataArray PerksArray;    // C0
 };
 
 // src: RTTI (slot 2 of PipboyPerksData's vtable); the function's name is not known. Releases the data's value tree
 // and frees its two arrays.
 void PipboyPerksData_DoClearData(PipboyPerksDataView* data)
 {
-    PipboyArray_Clear(data->rootValue);
-    data->arrayA8.FreeAll();
-    data->arrayC0.FreeAll();
+    PipboyArray_Clear(data->rPerkChains);
+    data->PerkChainRoots.FreeAll();
+    data->PerksArray.FreeAll();
 }
 
 // @f4 0x140c33690  game/interface/PipboyPerksData.cpp:68
@@ -363,8 +363,8 @@ namespace ns_PipboyPerksData_UpdatePerkChainRank {
 class BSFixedString
 {
 public:
-    const char* data;
-    bool operator==(const BSFixedString& rhs) const { return data == rhs.data; }
+    const char* pData;
+    bool operator==(const BSFixedString& rhs) const { return pData == rhs.pData; }
 };
 
 extern BSFixedString PipboyPerksData_PerkChainRankKeySC;
@@ -390,41 +390,41 @@ public:
     uint32_t unk1c;
 };
 
-struct PipboyMemberEntry
+struct BSTScatterTableEntry_BSFixedString_PipboyValue_ptr
 {
-    BSFixedString key;
-    PipboyValue* value;
-    PipboyMemberEntry* next;
+    BSFixedString Key;
+    PipboyValue* Value;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pNext;
 };
 
-struct PipboyMemberMap
+struct BSTDefaultScatterTable_BSFixedString_PipboyValue_ptr
 {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t unk08[8];
-    PipboyMemberEntry* sentinel;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTerminator;
     uint8_t unk18[8];
-    PipboyMemberEntry* entries;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTable;
 
-    __forceinline PipboyMemberEntry* FindEntry(const BSFixedString& arKey) const
+    __forceinline BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* FindEntry(const BSFixedString& arKey) const
     {
         unsigned int hash;
-        BSCRC32::GenerateCRC(hash, reinterpret_cast<unsigned __int64>(arKey.data), 0);
-        if (entries)
+        BSCRC32::GenerateCRC(hash, reinterpret_cast<unsigned __int64>(arKey.pData), 0);
+        if (pTable)
         {
-            PipboyMemberEntry* entry = &entries[hash & (capacity - 1)];
-            if (entry && entry->next)
+            BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* entry = &pTable[hash & (uiSize - 1)];
+            if (entry && entry->pNext)
             {
-                PipboyMemberEntry* result = 0;
+                BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* result = 0;
                 do
                 {
-                    if (entry->key == arKey)
+                    if (entry->Key == arKey)
                     {
                         result = entry;
                         break;
                     }
-                    entry = entry->next;
-                } while (entry && entry != sentinel);
+                    entry = entry->pNext;
+                } while (entry && entry != pTerminator);
                 return result;
             }
         }
@@ -435,7 +435,7 @@ struct PipboyMemberMap
 class PipboyObject : public PipboyValue
 {
 public:
-    PipboyMemberMap MemberMap;
+    BSTDefaultScatterTable_BSFixedString_PipboyValue_ptr MemberMap;
 };
 
 class PipboyPerksData
@@ -448,10 +448,10 @@ private:
 void PipboyPerksData::UpdatePerkChainRank(PipboyObject& arPerkChain, unsigned int auiNewRank)
 {
     PipboyValue* found = 0;
-    PipboyMemberEntry* entry = arPerkChain.MemberMap.FindEntry(PipboyPerksData_PerkChainRankKeySC);
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* entry = arPerkChain.MemberMap.FindEntry(PipboyPerksData_PerkChainRankKeySC);
     if (entry)
     {
-        found = entry->value;
+        found = entry->Value;
     }
 
     if (found->uiValue != auiNewRank)
@@ -677,31 +677,31 @@ void BSTBTreePolicy_ClearEachImpl_BGSPerk(void* self, void* arFunctor, bool abFr
 
 // @f4 0x140c34020  bscore/bstbtree.h:1145
 namespace ns_BSTBTreePolicy_ClearNode_BGSPerk {
-struct TreeNode;
+struct BSTBTreePolicy_Node;
 
-struct TreeOwner {
+struct BSTBTreePolicy {
     char field_00[0xc];
-    int total;
+    int uiAllocatedSize;
     char field_10[8];
-    TreeNode* free_list;
+    BSTBTreePolicy_Node* pAvailNodes;
 };
 
-struct TreeNode {
+struct BSTBTreePolicy_Node {
     char field_00[0x30];
-    TreeNode* children[7];
-    unsigned int count;
+    BSTBTreePolicy_Node* pNodes[7];
+    unsigned int uiUsedEntries;
 };
 
-extern void BSTObjectArenaScrapAlloc_Deallocate(TreeOwner* owner, TreeNode* node);
+extern void BSTObjectArenaScrapAlloc_Deallocate(BSTBTreePolicy* owner, BSTBTreePolicy_Node* node);
 
 // Recursively releases a node and its children, either freeing or recycling it.
-void BSTBTreePolicy_ClearNode_BGSPerk(TreeOwner* owner, TreeNode** appNode, void* arFunctor, bool abFreeMemory)
+void BSTBTreePolicy_ClearNode_BGSPerk(BSTBTreePolicy* owner, BSTBTreePolicy_Node** appNode, void* arFunctor, bool abFreeMemory)
 {
-    TreeNode* pnode = *appNode;
+    BSTBTreePolicy_Node* pnode = *appNode;
     if (pnode != 0) {
-        unsigned int uientry = pnode->count;
+        unsigned int uientry = pnode->uiUsedEntries;
         if (uientry != 0) {
-            TreeNode** ppcurr = pnode->children;
+            BSTBTreePolicy_Node** ppcurr = pnode->pNodes;
             do {
                 BSTBTreePolicy_ClearNode_BGSPerk(owner, ppcurr, arFunctor, abFreeMemory);
                 ++ppcurr;
@@ -711,11 +711,11 @@ void BSTBTreePolicy_ClearNode_BGSPerk(TreeOwner* owner, TreeNode** appNode, void
         }
         if (abFreeMemory) {
             BSTObjectArenaScrapAlloc_Deallocate(owner, pnode);
-            owner->total -= 6;
+            owner->uiAllocatedSize -= 6;
         } else {
-            pnode->children[0] = owner->free_list;
-            pnode->count = 0;
-            owner->free_list = pnode;
+            pnode->pNodes[0] = owner->pAvailNodes;
+            pnode->uiUsedEntries = 0;
+            owner->pAvailNodes = pnode;
         }
     }
     *appNode = 0;
@@ -890,55 +890,55 @@ struct Node {
     Node* f30;    // +0x30
     void* f38;            // +0x38
     char pad40[0x28];     // +0x40 .. +0x67 (Q4 debt)
-    int f68;              // +0x68
+    int uiUsedEntries;              // +0x68
 };
 
-struct Cls {
+struct BSTBTreePolicy {
     char pad00[0x08];     // Q4 debt
-    int f8;               // +0x08
-    int fc;               // +0x0c
+    int uiActiveEntry;               // +0x08
+    int uiAllocatedSize;               // +0x0c
     char pad10[0x08];     // Q4 debt
-    Node* f18;   // +0x18
+    Node* pAvailNodes;   // +0x18
 };
 
-struct LocalA {
-    void* f0;
-    void* f8;
+struct BSTBTreePolicy_EntryAccum {
+    void* Entry;
+    void* pNode;
 };
 
-struct LocalS {
-    uint64_t f0;
-    int f8;
+struct BSTBTreePolicy_PreviousValueInvokedDetect {
+    uint64_t rHandler;
+    int uiUniqueKey;
 };
 
-extern bool BSTBTreePolicy_InsertEntry_BGSPerk_PreviousValueInvokedDetect(Cls*, Node*, int*, LocalA*, void*, void*, LocalS*, bool);
-extern void* BSTObjectArenaScrapAlloc_Allocate(Cls*, int);
+extern bool BSTBTreePolicy_InsertEntry_BGSPerk_PreviousValueInvokedDetect(BSTBTreePolicy*, Node*, int*, BSTBTreePolicy_EntryAccum*, void*, void*, BSTBTreePolicy_PreviousValueInvokedDetect*, bool);
+extern void* BSTObjectArenaScrapAlloc_Allocate(BSTBTreePolicy*, int);
 
-bool BSTBTreePolicy_InsertEntry_BGSPerk_BSTScrapSet(Cls* self, Node** arpNode, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
+bool BSTBTreePolicy_InsertEntry_BGSPerk_BSTScrapSet(BSTBTreePolicy* self, Node** arpNode, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
 {
     Node* cur = *arpNode;
-    LocalA accum;
-    accum.f8 = 0;
+    BSTBTreePolicy_EntryAccum accum;
+    accum.pNode = 0;
     int status = 0;
-    LocalS pvhid;
-    pvhid.f0 = arPreviousValue;
-    pvhid.f8 = 1;
+    BSTBTreePolicy_PreviousValueInvokedDetect pvhid;
+    pvhid.rHandler = arPreviousValue;
+    pvhid.uiUniqueKey = 1;
     bool ok = BSTBTreePolicy_InsertEntry_BGSPerk_PreviousValueInvokedDetect(self, cur, &status, &accum, arKey, arValue, &pvhid, abRequireUnique);
     if (status != 0) {
-        Node* n = self->f18;
+        Node* n = self->pAvailNodes;
         if (n != 0) {
-            self->f18 = n->f30;
+            self->pAvailNodes = n->f30;
         } else {
             n = (Node*)BSTObjectArenaScrapAlloc_Allocate(self, 0x80);
-            self->fc += 6;
+            self->uiAllocatedSize += 6;
         }
-        n->f68 = 1;
+        n->uiUsedEntries = 1;
         n->f30 = cur;
-        n->f00 = accum.f0;
-        n->f38 = accum.f8;
+        n->f00 = accum.Entry;
+        n->f38 = accum.pNode;
         *arpNode = n;
     }
-    self->f8 += pvhid.f8;
+    self->uiActiveEntry += pvhid.uiUniqueKey;
     return ok;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_BGSPerk_BSTScrapSet
@@ -949,35 +949,35 @@ struct Node {
     char field_00[0x30];
     Node* next;
     char field_38[0x30];
-    uint32_t field_68;
+    uint32_t uiUsedEntries;
 };
 
-struct Pool {
+struct BSTBTreePolicy {
     char field_00[0xc];
-    uint32_t count;
-    Node* root;
-    Node* freeList;
+    uint32_t uiAllocatedSize;
+    Node* pRoot;
+    Node* pAvailNodes;
 };
 
-Node* BSTObjectArenaScrapAlloc_Allocate(Pool* pool, uint32_t size);
-bool BSTBTreePolicy_InsertEntry_BGSPerk_BSTScrapSet(Pool* pool, Node** slot, void* first, void* second, void* third, bool flag);
+Node* BSTObjectArenaScrapAlloc_Allocate(BSTBTreePolicy* pool, uint32_t size);
+bool BSTBTreePolicy_InsertEntry_BGSPerk_BSTScrapSet(BSTBTreePolicy* pool, Node** slot, void* first, void* second, void* third, bool flag);
 
 // Creates the root node from the free list (or a fresh allocation) when absent, then forwards the arguments.
-bool BSTBTreePolicy_InsertEntryAtRoot_BGSPerk(Pool* pool, void* arKey, void* arValue, void* arPreviousValue, bool abRequireUnique)
+bool BSTBTreePolicy_InsertEntryAtRoot_BGSPerk(BSTBTreePolicy* pool, void* arKey, void* arValue, void* arPreviousValue, bool abRequireUnique)
 {
-    if (!pool->root) {
-        Node* node = pool->freeList;
+    if (!pool->pRoot) {
+        Node* node = pool->pAvailNodes;
         if (node) {
-            pool->freeList = node->next;
+            pool->pAvailNodes = node->next;
         } else {
             node = BSTObjectArenaScrapAlloc_Allocate(pool, 0x80);
-            pool->count += 6;
+            pool->uiAllocatedSize += 6;
         }
-        node->field_68 = 0;
-        pool->root = node;
+        node->uiUsedEntries = 0;
+        pool->pRoot = node;
         node->next = 0;
     }
-    return BSTBTreePolicy_InsertEntry_BGSPerk_BSTScrapSet(pool, &pool->root, arKey, arValue, arPreviousValue, abRequireUnique);
+    return BSTBTreePolicy_InsertEntry_BGSPerk_BSTScrapSet(pool, &pool->pRoot, arKey, arValue, arPreviousValue, abRequireUnique);
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_BGSPerk
 
@@ -993,9 +993,9 @@ struct NoOpSearchFunctor
 // Node of the b-tree: up to 6 keys and 7 child pointers, the key count at the end.
 struct BTreeSearchNode
 {
-    TESObjectREFR * m_keys[6];
-    BTreeSearchNode * m_children[7];
-    unsigned int m_uiCount;
+    TESObjectREFR * Entries[6];
+    BTreeSearchNode * pNodes[7];
+    unsigned int uiUsedEntries;
 };
 
 // Descends the tree from apNode following the key arKey refers to, binary
@@ -1006,7 +1006,7 @@ bool BSTBTreePolicy_Search_BGSPerk(BTreeSearchNode const * apNode, TESObjectREFR
     bool bResult = false;
     for (;;)
     {
-        unsigned int uiCount = pNode->m_uiCount;
+        unsigned int uiCount = pNode->uiUsedEntries;
         unsigned int uiLow = 0;
         unsigned int uiHigh = uiCount;
         if (uiCount)
@@ -1015,18 +1015,18 @@ bool BSTBTreePolicy_Search_BGSPerk(BTreeSearchNode const * apNode, TESObjectREFR
             while (uiLow < uiHigh)
             {
                 unsigned int uiMid = (uiLow + uiHigh) >> 1;
-                if (pKey <= pNode->m_keys[uiMid])
+                if (pKey <= pNode->Entries[uiMid])
                     uiHigh = uiMid;
                 else
                     uiLow = uiMid + 1;
             }
-            if (uiHigh < uiCount && pNode->m_keys[uiHigh] == pKey)
+            if (uiHigh < uiCount && pNode->Entries[uiHigh] == pKey)
             {
                 bResult = true;
                 break;
             }
         }
-        pNode = pNode->m_children[uiHigh];
+        pNode = pNode->pNodes[uiHigh];
         if (!pNode)
             break;
     }
@@ -1135,28 +1135,28 @@ struct Node {
         void* children[7];
         Node* next;
     };
-    uint32_t count;
+    uint32_t uiUsedEntries;
 };
 
-struct Tree;
-extern "C" void BSTBTreePolicy_ClearNode_BGSPerk(Tree* self, void** child, void* scratch, bool flag);
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(Tree* self, void* node);
-extern "C" void BSTObjectArenaScrapAllocBase_dtor(Tree* self);
+struct BSTBTreePolicy;
+extern "C" void BSTBTreePolicy_ClearNode_BGSPerk(BSTBTreePolicy* self, void** child, void* scratch, bool flag);
+extern "C" void BSTObjectArenaScrapAlloc_Deallocate(BSTBTreePolicy* self, void* node);
+extern "C" void BSTObjectArenaScrapAllocBase_dtor(BSTBTreePolicy* self);
 
-struct Tree {
-    uint64_t unk00;
-    uint32_t size;
-    int32_t cap;
-    Node* root;
-    Node* freeList;
+struct BSTBTreePolicy {
+    uint64_t pScrapHeap;
+    uint32_t uiActiveEntry;
+    int32_t uiAllocatedSize;
+    Node* pRoot;
+    Node* pAvailNodes;
 
     void BSTBTreePolicy_dtor_BGSPerk();
 };
 
-void Tree::BSTBTreePolicy_dtor_BGSPerk() {
-    Node* r = root;
+void BSTBTreePolicy::BSTBTreePolicy_dtor_BGSPerk() {
+    Node* r = pRoot;
     if (r != nullptr) {
-        uint32_t n = r->count;
+        uint32_t n = r->uiUsedEntries;
         if (n != 0) {
             void** p = r->children;
             uint32_t scratch;
@@ -1167,16 +1167,16 @@ void Tree::BSTBTreePolicy_dtor_BGSPerk() {
             BSTBTreePolicy_ClearNode_BGSPerk(this, p, &scratch, true);
         }
         BSTObjectArenaScrapAlloc_Deallocate(this, r);
-        cap -= 6;
+        uiAllocatedSize -= 6;
     }
-    root = nullptr;
+    pRoot = nullptr;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    for (Node* cur = freeList; cur != nullptr; ) {
+    for (Node* cur = pAvailNodes; cur != nullptr; ) {
         Node* p = cur;
         cur = cur->next;
         BSTObjectArenaScrapAlloc_Deallocate(this, p);
     }
-    size = 0;
+    uiActiveEntry = 0;
     BSTObjectArenaScrapAllocBase_dtor(this);
 }
 }   // namespace ns_BSTBTreePolicy_dtor_BGSPerk
@@ -1301,20 +1301,20 @@ extern "C" __declspec(dllimport) int __stdcall memcpy_s(void* destination, uint6
 
 struct Output
 {
-    uint64_t unknown000;
-    uint64_t unknown008;
+    uint64_t Entry;
+    uint64_t pNode;
 };
 
-struct SourceTable
+struct BSTBTreePolicy_Node
 {
-    uint64_t unknown000[6];
+    uint64_t Entries[6];
     uint64_t unknown030[2];
 };
 
-void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BGSPerk(Output* output, SourceTable* apNode, uint32_t auiIndex)
+void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BGSPerk(Output* output, BSTBTreePolicy_Node* apNode, uint32_t auiIndex)
 {
-    memcpy_s(output, 8, &apNode->unknown000[auiIndex], 8);
-    output->unknown008 = apNode->unknown030[auiIndex + 1];
+    memcpy_s(output, 8, &apNode->Entries[auiIndex], 8);
+    output->pNode = apNode->unknown030[auiIndex + 1];
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BGSPerk
 
@@ -1335,30 +1335,30 @@ struct IgnoreNodes {
     IgnoreNodes() {}
 };
 
-struct Tree {
+struct BSTBTreePolicy {
     void BSTBTreePolicy_ClearNode_BGSPerk(TreeNode** root, const IgnoreNodes& visitor, bool releaseNodes);
     void BSTObjectArenaScrapAlloc_Deallocate(TreeNode* node);
     void BSTBTreePolicy_ClearImpl_BGSPerk(bool abFreeMemory);
 
-    uint64_t unk00;
-    uint32_t count;
-    TreeNode* root;
-    TreeNode* spareNodes;
+    uint64_t pScrapHeap;
+    uint32_t uiActiveEntry;
+    TreeNode* pRoot;
+    TreeNode* pAvailNodes;
 };
 
 // Empties the tree. When asked to release the nodes, the chain of spare nodes is released as well.
-void Tree::BSTBTreePolicy_ClearImpl_BGSPerk(bool abFreeMemory)
+void BSTBTreePolicy::BSTBTreePolicy_ClearImpl_BGSPerk(bool abFreeMemory)
 {
-    BSTBTreePolicy_ClearNode_BGSPerk(&root, IgnoreNodes(), abFreeMemory);
+    BSTBTreePolicy_ClearNode_BGSPerk(&pRoot, IgnoreNodes(), abFreeMemory);
     if (abFreeMemory) {
-        TreeNode* node = spareNodes;
+        TreeNode* node = pAvailNodes;
         while (node) {
             TreeNode* current = node;
             node = node->next;
             BSTObjectArenaScrapAlloc_Deallocate(current);
         }
     }
-    count = 0;
+    uiActiveEntry = 0;
 }
 }   // namespace ns_BSTBTreePolicy_ClearImpl_BGSPerk
 
@@ -1424,44 +1424,44 @@ void* BSTBTreePolicy_NewNode_BGSPerk(layout::BSTBTreePolicy_BGSPerk* pool)
 
 // @f4 0x140c34cc0  bscore/bstbtree.h:347
 namespace ns_BSTBTreePolicy_QContainsKeyImpl_BGSPerk {
-struct BTreeNode
+struct BSTBTreePolicy_Node
 {
-    uint64_t keys[6];
-    BTreeNode* children[7];
-    uint32_t count;
+    uint64_t Entries[6];
+    BSTBTreePolicy_Node* pNodes[7];
+    uint32_t uiUsedEntries;
 };
 
-struct BTreeSet
+struct BSTBTreePolicy
 {
-    uint64_t unk00;
+    uint64_t pScrapHeap;
     uint64_t unk08;
-    BTreeNode* root;
+    BSTBTreePolicy_Node* pRoot;
 };
-bool BSTBTreePolicy_QContainsKeyImpl_BGSPerk(BTreeSet* set, const uint64_t& arKey)
+bool BSTBTreePolicy_QContainsKeyImpl_BGSPerk(BSTBTreePolicy* set, const uint64_t& arKey)
 {
-    if (set->root)
+    if (set->pRoot)
     {
         bool found = false;
-        BTreeNode* node = set->root;
+        BSTBTreePolicy_Node* node = set->pRoot;
         do
         {
-            uint32_t count = node->count;
+            uint32_t count = node->uiUsedEntries;
             uint32_t lo = 0;
             uint32_t hi = count;
             while (lo < hi)
             {
                 uint32_t mid = (lo + hi) >> 1;
-                if (arKey <= node->keys[mid])
+                if (arKey <= node->Entries[mid])
                     hi = mid;
                 else
                     lo = mid + 1;
             }
-            if (hi < count && node->keys[hi] == arKey)
+            if (hi < count && node->Entries[hi] == arKey)
             {
                 found = true;
                 break;
             }
-            node = node->children[hi];
+            node = node->pNodes[hi];
         } while (node);
         return found;
     }
@@ -1471,70 +1471,70 @@ bool BSTBTreePolicy_QContainsKeyImpl_BGSPerk(BTreeSet* set, const uint64_t& arKe
 
 // @f4 0x140c34db0  bscore/bstbtree.h:259
 namespace ns_BSTBTreePolicy_SetAtImpl_BGSPerk_BSTScrapSet {
-struct BTreeNode {
-    uint64_t keys[6];
-    BTreeNode* children[7];
-    uint32_t count;
+struct BSTBTreePolicy_Node {
+    uint64_t Entries[6];
+    BSTBTreePolicy_Node* pNodes[7];
+    uint32_t uiUsedEntries;
 };
 
-struct BTree {
-    void* field_0;
-    uint32_t size;
-    uint32_t nodeCount;
-    BTreeNode* root;
-    BTreeNode* freeList;
+struct BSTBTreePolicy {
+    void* pScrapHeap;
+    uint32_t uiActiveEntry;
+    uint32_t uiAllocatedSize;
+    BSTBTreePolicy_Node* pRoot;
+    BSTBTreePolicy_Node* pAvailNodes;
 };
 
-struct BTreeSplit {
-    uint64_t key;
-    BTreeNode* right;
+struct BSTBTreePolicy_EntryAccum {
+    uint64_t Entry;
+    BSTBTreePolicy_Node* pNode;
 };
 
-struct BTreeInsertState {
-    bool* owner;
-    uint32_t added;
+struct BSTBTreePolicy_PreviousValueInvokedDetect {
+    bool* rHandler;
+    uint32_t uiUniqueKey;
 };
 
-BTreeNode* BSTObjectArenaScrapAlloc_Allocate(BTree* tree, uint32_t size);
-bool BSTBTreePolicy_InsertEntry_BGSPerk_PreviousValueInvokedDetect(BTree* tree, BTreeNode* node, int* split, BTreeSplit* result, const uint64_t* key, void* value,
-                   BTreeInsertState* state, bool replace);
+BSTBTreePolicy_Node* BSTObjectArenaScrapAlloc_Allocate(BSTBTreePolicy* tree, uint32_t size);
+bool BSTBTreePolicy_InsertEntry_BGSPerk_PreviousValueInvokedDetect(BSTBTreePolicy* tree, BSTBTreePolicy_Node* node, int* split, BSTBTreePolicy_EntryAccum* result, const uint64_t* key, void* value,
+                   BSTBTreePolicy_PreviousValueInvokedDetect* state, bool replace);
 
-bool BSTBTreePolicy_SetAtImpl_BGSPerk_BSTScrapSet(BTree* tree, const uint64_t* arKey, void* arValue)
+bool BSTBTreePolicy_SetAtImpl_BGSPerk_BSTScrapSet(BSTBTreePolicy* tree, const uint64_t* arKey, void* arValue)
 {
-    if (!tree->root) {
-        BTreeNode* node = tree->freeList;
+    if (!tree->pRoot) {
+        BSTBTreePolicy_Node* node = tree->pAvailNodes;
         if (node) {
-            tree->freeList = node->children[0];
+            tree->pAvailNodes = node->pNodes[0];
         } else {
             node = BSTObjectArenaScrapAlloc_Allocate(tree, 0x80);
-            tree->nodeCount += 6;
+            tree->uiAllocatedSize += 6;
         }
-        node->count = 0;
-        tree->root = node;
-        node->children[0] = 0;
+        node->uiUsedEntries = 0;
+        tree->pRoot = node;
+        node->pNodes[0] = 0;
     }
-    BTreeNode* root = tree->root;
+    BSTBTreePolicy_Node* root = tree->pRoot;
     bool seen;
-    BTreeSplit result;
-    result.right = 0;
+    BSTBTreePolicy_EntryAccum result;
+    result.pNode = 0;
     int split = 0;
-    BTreeInsertState state = { &seen, 1 };
+    BSTBTreePolicy_PreviousValueInvokedDetect state = { &seen, 1 };
     bool added = BSTBTreePolicy_InsertEntry_BGSPerk_PreviousValueInvokedDetect(tree, root, &split, &result, arKey, arValue, &state, false);
     if (split) {
-        BTreeNode* node = tree->freeList;
+        BSTBTreePolicy_Node* node = tree->pAvailNodes;
         if (node) {
-            tree->freeList = node->children[0];
+            tree->pAvailNodes = node->pNodes[0];
         } else {
             node = BSTObjectArenaScrapAlloc_Allocate(tree, 0x80);
-            tree->nodeCount += 6;
+            tree->uiAllocatedSize += 6;
         }
-        node->count = 1;
-        node->children[0] = root;
-        node->keys[0] = result.key;
-        node->children[1] = result.right;
-        tree->root = node;
+        node->uiUsedEntries = 1;
+        node->pNodes[0] = root;
+        node->Entries[0] = result.Entry;
+        node->pNodes[1] = result.pNode;
+        tree->pRoot = node;
     }
-    tree->size += state.added;
+    tree->uiActiveEntry += state.uiUniqueKey;
     return added;
 }
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_BGSPerk_BSTScrapSet

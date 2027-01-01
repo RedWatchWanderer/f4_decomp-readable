@@ -113,7 +113,7 @@ public:
 
 	hkbGeneratorPartitionInfo m_partitionInfo;                               // 0x50
 	hkbGeneratorSyncInfo* m_syncInfo;                                        // 0x78
-	hkUint32 m_generatorFlags;                                              // 0x80
+	hkUint32 m_pad;                                              // 0x80
 };
 
 class hkbTransitionEffect : public hkbGenerator

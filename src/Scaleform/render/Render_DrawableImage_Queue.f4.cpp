@@ -229,7 +229,7 @@ public:
     void NotifyAll();
 
 private:
-    void* _pImpl;
+    void* pImpl;
 };
 
 class Event
@@ -1405,7 +1405,7 @@ public:
 };
 
 struct WaitCondition {
-    void* object;
+    void* pImpl;
 
     void Scaleform_WaitCondition_NotifyAll();
 };
@@ -1417,10 +1417,10 @@ struct DICommandQueue {
     void* unk18;
     Mutex lock;
     void* unk28;
-    void* unk30;
+    void* CommandSetMutex_pHandlers;
     void* unk38;
-    void* unk40;
-    WaitCondition handle;
+    void* CommandSetMutex_pImpl;
+    WaitCondition CommandSetWC;
 
     void Scaleform_Render_DICommandQueue_notifyCommandSetFinished(void** result);
 };
@@ -1430,7 +1430,7 @@ void DICommandQueue::Scaleform_Render_DICommandQueue_notifyCommandSetFinished(vo
 {
     Mutex::Locker locker(&lock);
     *pcommands = 0;
-    handle.Scaleform_WaitCondition_NotifyAll();
+    CommandSetWC.Scaleform_WaitCondition_NotifyAll();
 }
 }   // namespace ns_Scaleform_Render_DICommandQueue_notifyCommandSetFinished
 
@@ -1510,7 +1510,7 @@ class DICommandQueue {
     unsigned char queueState[0x58];
     Ptr<DrawableImage> pCPUModifiedImageList;
     Ptr<DrawableImage> pGPUModifiedImageList;
-    void* pRenderThreadQueue;
+    void* pRTCommandQueue;
     Lock QueueLock;
 
 protected:

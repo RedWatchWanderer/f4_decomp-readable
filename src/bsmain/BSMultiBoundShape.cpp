@@ -83,7 +83,7 @@ struct BSMultiBoundShape
 struct Arg1
 {
 	char pad00[0x10];
-	unsigned int u10;
+	unsigned int kCullResult;
 };
 
 void NiObject_CopyMembers();
@@ -92,7 +92,7 @@ void BSMultiBoundShape::CopyMembers(Arg1* pDest)
 {
 	NiObject_CopyMembers();
 	unsigned int u102 = kCullResult;
-	pDest->u10 = u102;
+	pDest->kCullResult = u102;
 }
 }   // namespace ns_BSMultiBoundShape_CopyMembers
 
@@ -119,10 +119,10 @@ public:
     BSMultiBoundShape();
     virtual ~BSMultiBoundShape();
 
-    uint32_t value;  // 10
+    uint32_t kCullResult;  // 10
 };
 
-BSMultiBoundShape::BSMultiBoundShape() : value(0)
+BSMultiBoundShape::BSMultiBoundShape() : kCullResult(0)
 {
 }
 }   // namespace ns_BSMultiBoundShape_ctor
@@ -162,8 +162,8 @@ public:
 class NiFrustumPlanes
 {
 public:
-    NiPlane cullingPlanes[6];  // 00
-    uint32_t activePlanes;     // 60
+    NiPlane m_akCullingPlanes[6];  // 00
+    uint32_t m_uiActivePlanes;     // 60
 };
 
 class NiCamera : public NiObject
@@ -187,7 +187,7 @@ public:
     uint64_t unk88;            // 88
     uint64_t unk90;            // 90
     uint64_t unk98;            // 98
-    NiPoint3 worldTranslate;   // A0
+    NiPoint3 m_kWorld_m_Translate;   // A0
 };
 
 class NiCullingProcess
@@ -197,7 +197,7 @@ public:
 
     uint64_t unk08;               // 08
     uint64_t m_pkVisibleSet;               // 10
-    NiCamera* camera;             // 18
+    NiCamera* m_pkCamera;             // 18
     uint64_t unk20;               // 20
     uint64_t unk28;               // 28
     uint64_t unk30;               // 30
@@ -243,7 +243,7 @@ public:
     uint64_t unk38;          // 38
     uint64_t unk40;          // 40
     uint64_t unk48;          // 48
-    uint32_t frustumState;   // 50
+    uint32_t kCullResult;   // 50
 };
 
 class BSOcclusionPlane : public BSOcclusionShape
@@ -280,7 +280,7 @@ public:
 
     bool VisibleAgainstActiveOccluders(const NiPoint3& akViewPoint, NiCullingProcess& akCuller, BSOcclusionShape* apOccluder);
 
-    uint32_t cullResult;  // 10
+    uint32_t kCullResult;  // 10
 };
 
 // src: PC_PDB_2019 0x141cc2cb0
@@ -291,32 +291,32 @@ bool BSMultiBoundShape::VisibleAgainstActiveOccluders(const NiPoint3& akViewPoin
 
     if (apOccluder->GetIsPlane()) {
         BSOcclusionPlane* plane = static_cast<BSOcclusionPlane*>(apOccluder);
-        if (plane->frustumState == 0) {
-            bool withinFrustum = plane->WithinAdjustedFrustum(akCuller.camera->worldTranslate);
-            plane->frustumState = withinFrustum ? 1 : 3;
+        if (plane->kCullResult == 0) {
+            bool withinFrustum = plane->WithinAdjustedFrustum(akCuller.m_pkCamera->m_kWorld_m_Translate);
+            plane->kCullResult = withinFrustum ? 1 : 3;
             if (!withinFrustum)
                 return true;
-        } else if (plane->frustumState != 1) {
+        } else if (plane->kCullResult != 1) {
             return true;
         }
         const NiFrustumPlanes& occluderPlanes = plane->GetFrustumPlanes(akViewPoint);
         if (CompletelyWithinFrustum(occluderPlanes)) {
-            cullResult = 2;
+            kCullResult = 2;
             return false;
         }
     } else {
         BSOcclusionBox* box = static_cast<BSOcclusionBox*>(apOccluder);
-        if (box->frustumState == 0) {
-            bool withinFrustum = box->WithinFrustum(*akCuller.camera, akCuller.frustumPlanes);
-            box->frustumState = withinFrustum ? 1 : 3;
+        if (box->kCullResult == 0) {
+            bool withinFrustum = box->WithinFrustum(*akCuller.m_pkCamera, akCuller.frustumPlanes);
+            box->kCullResult = withinFrustum ? 1 : 3;
             if (!withinFrustum)
                 return true;
-        } else if (box->frustumState != 1) {
+        } else if (box->kCullResult != 1) {
             return true;
         }
-        box->UpdateFrustumPlanes(*akCuller.camera);
+        box->UpdateFrustumPlanes(*akCuller.m_pkCamera);
         if (CompletelyWithinFrustum(box->frustumPlanes) && CompletelyWithinFrustum(box->viewPlanes)) {
-            cullResult = 2;
+            kCullResult = 2;
             return false;
         }
     }
@@ -370,11 +370,11 @@ struct UnknownRecord
 {
     int unk00;
     int unk04;
-    int unk08;
+    int m_uiRefCount;
     int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
+    int kCenter_x;
+    int kCenter_y;
+    int kCenter_z;
     int unk1c;
     int unk20;
     int unk24;
@@ -388,11 +388,11 @@ struct UnknownRecord
     int unk44;
     int unk48;
     int unk4c;
-    int unk50;
+    int kCullResult;
 };
 int BSOcclusionShape_QCullResult(const UnknownRecord* record)
 {
-    return record->unk50;
+    return record->kCullResult;
 }
 
 // @f4 0x142af4960  bsmain/BSMultiBoundShape.cpp:29

@@ -14,7 +14,7 @@ class TESIdleForm;
 class TESFile {
 public:
   char fileState[0x2b8];
-  unsigned iChunkSize;
+  unsigned m_actualChunkSize;
 };
 extern int TESFile_GetTESChunk(TESFile *self);
 extern bool TESFile_GetChunkData_uint(TESFile *self, void *apData, unsigned auiMaxSize);
@@ -61,7 +61,7 @@ void BGSIdleCollection::Load(TESFile *apFile) {
       break;
     case IDLC: {
       MemoryContext context(0x62);
-      if (apFile->iChunkSize == 1) {
+      if (apFile->m_actualChunkSize == 1) {
         TESFile_GetChunkData_uint(apFile, &cIdleCount, sizeof(cIdleCount));
       } else {
         unsigned icount = 0;

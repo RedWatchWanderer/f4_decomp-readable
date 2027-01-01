@@ -4,21 +4,21 @@
 // @f4 0x140ae5790  game/interface/hud/XPChangeData.cpp:32
 struct TargetStruct
 {
-    uint32_t unk00;
-    float unk04;
-    float unk08;
-    uint8_t unk0c;
+    uint32_t PlayerLevel;
+    float InitialExperiencePoints;
+    float ExperiencePointsAdded;
+    uint8_t SyncedXP;
 };
 
 extern "C" bool XPChangeData_operator_eq(TargetStruct* self, TargetStruct* arRHS)
 {
-    if (self->unk00 == arRHS->unk00)
+    if (self->PlayerLevel == arRHS->PlayerLevel)
     {
-        if (self->unk04 == arRHS->unk04)
+        if (self->InitialExperiencePoints == arRHS->InitialExperiencePoints)
         {
-            if (self->unk08 == arRHS->unk08)
+            if (self->ExperiencePointsAdded == arRHS->ExperiencePointsAdded)
             {
-                if (self->unk0c == arRHS->unk0c)
+                if (self->SyncedXP == arRHS->SyncedXP)
                 {
                     return true;
                 }

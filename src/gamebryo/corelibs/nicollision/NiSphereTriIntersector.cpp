@@ -102,34 +102,34 @@ struct Vector3
 };
 struct FloatMatrix3
 {
-    float m00, m01, m02, m10, m11, m12, m20, m21, m22;
+    float m_kOrigin_x, m_kOrigin_y, m_kOrigin_z, m_kEdge0_x, m_kEdge0_y, m_kEdge0_z, m_kEdge1_x, m_kEdge1_y, m_kEdge1_z;
 };
 struct StoredPosition
 {
     void* unk00;
-    Vector3 position;
+    Vector3 m_kSphere_m_kCenter;
 };
 float NiSqrDistance_Compute_NiPoint3_NiTrigon(const Vector3*, const FloatMatrix3*, void*, void*);
 struct CollisionGeometry
 {
     unsigned char prefix[0x40];
-    StoredPosition* base;
-    FloatMatrix3 basis;
-    float scaling;
-    int param64, param68;
+    StoredPosition* m_kSphere;
+    FloatMatrix3 m_kTri;
+    float m_fInvRadiusSqr;
+    int m_fParameter0, m_fParameter1;
     float __thiscall NiSphereTriIntersector_Pseudodistance(const Vector3*, const Vector3*, float);
 };
 float __thiscall CollisionGeometry::NiSphereTriIntersector_Pseudodistance(const Vector3* kV0, const Vector3* kV1, float fTime)
 {
     Vector3 scaledMotion(kV0->x * fTime, kV0->y * fTime, kV0->z * fTime);
-    const Vector3& storedPos = base->position;
+    const Vector3& storedPos = m_kSphere->m_kSphere_m_kCenter;
     Vector3 offsetPoint(storedPos.x + scaledMotion.x, storedPos.y + scaledMotion.y, storedPos.z + scaledMotion.z);
-    FloatMatrix3 adjustedBasis = basis;
+    FloatMatrix3 adjustedBasis = m_kTri;
     Vector3 scaledTranslation(kV1->x * fTime, kV1->y * fTime, kV1->z * fTime);
-    adjustedBasis.m00 = adjustedBasis.m00 + scaledTranslation.x;
-    adjustedBasis.m01 = scaledTranslation.y + adjustedBasis.m01;
-    adjustedBasis.m02 = scaledTranslation.z + adjustedBasis.m02;
-    return (float)(NiSqrDistance_Compute_NiPoint3_NiTrigon(&offsetPoint, &adjustedBasis, &param64, &param68) * scaling -
+    adjustedBasis.m_kOrigin_x = adjustedBasis.m_kOrigin_x + scaledTranslation.x;
+    adjustedBasis.m_kOrigin_y = scaledTranslation.y + adjustedBasis.m_kOrigin_y;
+    adjustedBasis.m_kOrigin_z = scaledTranslation.z + adjustedBasis.m_kOrigin_z;
+    return (float)(NiSqrDistance_Compute_NiPoint3_NiTrigon(&offsetPoint, &adjustedBasis, &m_fParameter0, &m_fParameter1) * m_fInvRadiusSqr -
                    1.0f);
 }
 

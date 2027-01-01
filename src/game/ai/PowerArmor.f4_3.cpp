@@ -177,30 +177,30 @@ public:
 template <class T>
 class NiPointer {
 public:
-    NiPointer() : pObject(0) {}
-    NiPointer(T* apObj, int) : pObject(apObj) {}
+    NiPointer() : m_pObject(0) {}
+    NiPointer(T* apObj, int) : m_pObject(apObj) {}
     ~NiPointer() {
-        if (pObject) {
-            pObject->DecRefCount();
+        if (m_pObject) {
+            m_pObject->DecRefCount();
         }
     }
     NiPointer& operator=(T* apObject)
     {
-        if (pObject != apObject)
+        if (m_pObject != apObject)
         {
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = pObject;
-            pObject = apObject;
+            T* pOld = m_pObject;
+            m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
         }
         return *this;
     }
-    T* operator->() const { return pObject; }
-    operator bool() const { return pObject != 0; }
+    T* operator->() const { return m_pObject; }
+    operator bool() const { return m_pObject != 0; }
 
-    T* pObject;
+    T* m_pObject;
 };
 
 
@@ -231,14 +231,14 @@ public:
             const unsigned int uiAge = uiBits & 0x3e00000;
             const HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             arOut = static_cast<T*>(rEntry.pObject);
-            if (!rEntry.IsInUse() || rEntry.QAge() != uiAge || (arOut.pObject->m_uiRefCount >> 11) != uiIndex)
+            if (!rEntry.IsInUse() || rEntry.QAge() != uiAge || (arOut.m_pObject->m_uiRefCount >> 11) != uiIndex)
                 arOut = 0;
         }
         else
         {
             arOut = 0;
         }
-        return arOut.pObject != 0;
+        return arOut.m_pObject != 0;
     }
 };
 
@@ -255,8 +255,8 @@ public:
 static inline NiPointer<TESObjectREFR> GetRefFromHandle(const ObjectRefHandle& arHandle) {
     NiPointer<TESObjectREFR> tmp;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arHandle, tmp);
-    TESObjectREFR* p = tmp.pObject;
-    tmp.pObject = 0;
+    TESObjectREFR* p = tmp.m_pObject;
+    tmp.m_pObject = 0;
     return NiPointer<TESObjectREFR>(p, 0);
 }
 
@@ -266,7 +266,7 @@ public:
     bool IsFinishedLoading();
 
     uint8_t pad00[0x156];
-    bool bFlag156;
+    bool bUse;
 };
 
 
@@ -303,18 +303,18 @@ public:
     bool RemoveExtra(uint8_t aeType);
     void SetMultiBoundRef(TESObjectREFR* apRef);
     BSExtraData* GetByType(uint8_t aeType) {
-        BSAutoReadLock lock(extraRWLock);
-        return baseExtraList.GetExtraData(aeType);
+        BSAutoReadLock lock(ExtraRWLock);
+        return ExtraData.GetExtraData(aeType);
     }
     void RemoveByType(uint8_t aeType) {
-        BSAutoWriteLock lock(extraRWLock);
-        baseExtraList.RemoveExtra(aeType);
+        BSAutoWriteLock lock(ExtraRWLock);
+        ExtraData.RemoveExtra(aeType);
     }
 
     volatile long uiRefCount;
     uint32_t pad04;
-    BaseExtraList baseExtraList;
-    BSReadWriteLock extraRWLock;
+    BaseExtraList ExtraData;
+    BSReadWriteLock ExtraRWLock;
 };
 
 template <>
@@ -368,10 +368,10 @@ public:
     };
     class SetFlagFunctor : public StackDataWriteFunctor {
     public:
-        SetFlagFunctor(uint32_t auiFlag, bool abValue) : uiFlag(auiFlag), bValue(abValue) {}
+        SetFlagFunctor(uint32_t auiFlag, bool abValue) : eFlag(auiFlag), bSetting(abValue) {}
         virtual bool Write(void* apStack);
-        uint32_t uiFlag;
-        bool bValue;
+        uint32_t eFlag;
+        bool bSetting;
     };
 
     ~BGSInventoryItem();
@@ -687,16 +687,16 @@ struct NiPoint3 {
 };
 
 struct NiTransform {
-    NiTransform() : fScale(1.0f) {}
-    NiMatrix3 rotate;
-    NiPoint3 translate;
-    float fScale;
+    NiTransform() : m_fScale(1.0f) {}
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
 };
 
 class NiAVObject {
 public:
     uint8_t pad00[0x30];
-    NiTransform m_local; // 0x30 .. 0x70
+    NiTransform m_kLocal; // 0x30 .. 0x70
 };
 
 class PlayerCamera {
@@ -746,13 +746,13 @@ namespace PowerArmor {
 
 
 struct FindPowerArmorUnwearablesConditionFunctor {
-    void* pPartObj;
-    Actor* pWearer;
+    void* pCondition;
+    Actor* pActor;
     BSScrapArray<void*> aItems;
-    bool bFlag;
+    bool bNot;
 
     FindPowerArmorUnwearablesConditionFunctor(void* apPart, Actor* apWearer)
-        : pPartObj(apPart), pWearer(apWearer), bFlag(true) {}
+        : pCondition(apPart), pActor(apWearer), bNot(true) {}
 };
 
 // External functions not bound to plain C++ names or in anonymous namespaces
@@ -966,11 +966,11 @@ void PowerArmor::SwitchToPowerArmor(Actor& arWearer, TESObjectREFR* apArmorFurni
         if (&arWearer == TESObjectREFR_pPlayerRefr) {
             NiAVObject* pCamNode = BSTSingletonSDMBase_pinstanceS_PlayerCamera->GetCameraNode();
             if (pCamNode) {
-                cameraTransform = pCamNode->m_local;
+                cameraTransform = pCamNode->m_kLocal;
                 static BSFixedString camTarget("CamTarget");
                 NiAVObject* pTarget = BSUtilities::GetObjectByName(pPlayer_2->Get3D_460(), camTarget, true, true);
                 if (pTarget) {
-                    cameraTargetTransform = pTarget->m_local;
+                    cameraTargetTransform = pTarget->m_kLocal;
                 }
             }
         }
@@ -979,7 +979,7 @@ void PowerArmor::SwitchToPowerArmor(Actor& arWearer, TESObjectREFR* apArmorFurni
             ExtraAnimGraphPreload* panimPreload = reinterpret_cast<ExtraAnimGraphPreload*>(arWearer.spExtraList->GetByType(0xce));
             if (panimPreload) {
                 if (panimPreload->IsFinishedLoading()) {
-                    panimPreload->bFlag156 = true;
+                    panimPreload->bUse = true;
                 } else {
                     arWearer.spExtraList->RemoveExtra(EXTRA_ANIM_GRAPH_PRELOAD);
                 }
@@ -1007,11 +1007,11 @@ void PowerArmor::SwitchToPowerArmor(Actor& arWearer, TESObjectREFR* apArmorFurni
             if (&arWearer == TESObjectREFR_pPlayerRefr) {
                 NiAVObject* pCamNode = BSTSingletonSDMBase_pinstanceS_PlayerCamera->GetCameraNode();
                 if (pCamNode) {
-                    pCamNode->m_local = cameraTransform;
+                    pCamNode->m_kLocal = cameraTransform;
                     static BSFixedString camTarget("CamTarget");
                     NiAVObject* pTarget = BSUtilities::GetObjectByName(pPlayer_2->Get3D_460(), camTarget, true, true);
                     if (pTarget) {
-                        pTarget->m_local = cameraTargetTransform;
+                        pTarget->m_kLocal = cameraTargetTransform;
                     }
                 }
                 TaskQueueInterface::GetSingleton()->QueueStopInteractingQuick(arWearer.GetActorHandle(), true, false);

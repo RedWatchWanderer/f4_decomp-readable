@@ -496,53 +496,53 @@ class hclSimClothInstance : public hkReferencedObject {
 public:
     virtual ~hclSimClothInstance();
 
-    hkReferencedObject* clothData;                // +0x10
-    HkArray<Vector16> array18;                    // +0x18
-    HkArray<Vector16> array28;                    // +0x28
-    HkArray<Vector16> array38;                    // +0x38
+    hkReferencedObject* m_simClothData;                // +0x10
+    HkArray<Vector16> m_particlePositions;                    // +0x18
+    HkArray<Vector16> m_particlePositionsPrevious;                    // +0x28
+    HkArray<Vector16> m_particleNormals;                    // +0x38
     uint8_t unk48[0x68];
-    HkArray<ObjectSlot> slotsB0;                  // +0xb0
-    HkArray<ObjectSlot> slotsC0;                  // +0xc0
-    HkArray<hkReferencedObject*> objectsD0;       // +0xd0
-    HkArray<hkReferencedObject*> objectsE0;       // +0xe0
-    hkReferencedObject* objectF0;                 // +0xf0
+    HkArray<ObjectSlot> m_constraintInstanceDatas;                  // +0xb0
+    HkArray<ObjectSlot> m_antiPinchConstraintInstanceDatas;                  // +0xc0
+    HkArray<hkReferencedObject*> m_instanceCollidables;       // +0xd0
+    HkArray<hkReferencedObject*> m_worldCollidables;       // +0xe0
+    hkReferencedObject* m_landscapePlanes;                 // +0xf0
     uint8_t unkF8[0x18];
-    HkArray<hkReferencedObject*> objects110;      // +0x110
+    HkArray<hkReferencedObject*> m_actions;      // +0x110
     uint8_t unk120[0x48];
-    HkArray<uint64_t> array168;                   // +0x168
-    HkArray<uint32_t> array178;                   // +0x178
+    HkArray<uint64_t> m_allActions;                   // +0x168
+    HkArray<uint32_t> m_allActionIds;                   // +0x178
     uint8_t unk188[0x34];
-    int32_t blockCount;                           // +0x1bc
-    hclCollidable* block;                                  // +0x1c0
+    int32_t m_runtimeCollidablesCapacity;                           // +0x1bc
+    hclCollidable* m_runtimeCollidables;                                  // +0x1c0
     uint8_t unk1c8[0x10];
-    void* smallBlock;                             // +0x1d8
+    void* m_overriddenSimulationInfo;                             // +0x1d8
 };
 
 hclSimClothInstance::~hclSimClothInstance()
 {
-    if (blockCount) {
-        void* p = block;
+    if (m_runtimeCollidablesCapacity) {
+        void* p = m_runtimeCollidables;
         ThreadMemory* tm = (ThreadMemory*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryRouter_easyFree(tm->allocator, p);
     }
-    void* small = smallBlock;
+    void* small = m_overriddenSimulationInfo;
     if (small) {
         ThreadMemory* tm = (ThreadMemory*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         tm->allocator->BlockFree(small, 0x20);
-        smallBlock = 0;
+        m_overriddenSimulationInfo = 0;
     }
-    RemoveReference(clothData);
-    for (int i = 0; i < objectsD0.size; ++i)
-        RemoveReference(objectsD0.data[i]);
-    for (int i = 0; i < objectsE0.size; ++i)
-        RemoveReference(objectsE0.data[i]);
-    for (int i = 0; i < objects110.size; ++i)
-        RemoveReference(objects110.data[i]);
-    ReleaseSlots(slotsB0);
-    for (int i = 0; i < slotsC0.size; ++i)
-        RemoveReference(slotsC0.data[i].object);
-    if (objectF0)
-        RemoveReference(objectF0);
+    RemoveReference(m_simClothData);
+    for (int i = 0; i < m_instanceCollidables.size; ++i)
+        RemoveReference(m_instanceCollidables.data[i]);
+    for (int i = 0; i < m_worldCollidables.size; ++i)
+        RemoveReference(m_worldCollidables.data[i]);
+    for (int i = 0; i < m_actions.size; ++i)
+        RemoveReference(m_actions.data[i]);
+    ReleaseSlots(m_constraintInstanceDatas);
+    for (int i = 0; i < m_antiPinchConstraintInstanceDatas.size; ++i)
+        RemoveReference(m_antiPinchConstraintInstanceDatas.data[i].object);
+    if (m_landscapePlanes)
+        RemoveReference(m_landscapePlanes);
 }
 }   // namespace ns_hclSimClothInstance_dtor
 

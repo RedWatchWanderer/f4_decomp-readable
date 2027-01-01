@@ -1749,7 +1749,7 @@ struct hknpRefWorldCinfo
     void* m0; // +0x0
     unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    unsigned char m10; // +0x10
+    unsigned char m_info[0x100]; // +0x10
 };
 
 extern unsigned char hknpRefWorldCinfo_vftable[];
@@ -1759,7 +1759,7 @@ void* hknpRefWorldCinfo_ctor(hknpRefWorldCinfo* apArg1)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hknpRefWorldCinfo_vftable;
-    hknpWorldCinfo_ctor(&apArg1->m10);
+    hknpWorldCinfo_ctor(apArg1->m_info);
     return apArg1;
 }
 }   // namespace ns_hknpRefWorldCinfo_ctor_hknpPhysicsSceneData
@@ -2003,23 +2003,23 @@ struct Entry
     uint64_t value;
 };
 
-struct Array
+struct hkArrayBase_hkRefPtr_hknpPhysicsSystemData
 {
-    Entry* entries;
-    int32_t count;
-    int32_t capacityAndFlags;
+    Entry* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 void hkArrayUtil_reserveMore(void* allocator, void* array, int entrySize);
 
-Entry* hkArrayBase_hkRefPtr_hknpPhysicsSystemData_expandOne(Array* array, void* alloc)
+Entry* hkArrayBase_hkRefPtr_hknpPhysicsSystemData_expandOne(hkArrayBase_hkRefPtr_hknpPhysicsSystemData* array, void* alloc)
 {
-    if (array->count == (array->capacityAndFlags & 0x3fffffff))
+    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, array, sizeof(Entry));
-    Entry* entry = array->entries + array->count;
+    Entry* entry = array->m_data + array->m_size;
     if (entry != nullptr)
         entry->value = 0;
-    return array->entries + array->count++;
+    return array->m_data + array->m_size++;
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hknpPhysicsSystemData_expandOne
 

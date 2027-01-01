@@ -37,10 +37,10 @@ struct hkgpIndexedMesh {
   Triangle *m_triangles;
   int m_numTriangles;
   struct TriangleIterator {
-    Triangle *m_current;
-    TriangleIterator(Triangle *t) : m_current(t) {}
-    operator const TriangleIterator *() const { return m_current ? this : 0; }
-    void operator++() { m_current = m_current->m_next; }
+    Triangle *m_triangle;
+    TriangleIterator(Triangle *t) : m_triangle(t) {}
+    operator const TriangleIterator *() const { return m_triangle ? this : 0; }
+    void operator++() { m_triangle = m_triangle->m_next; }
   };
 };
 class hkgpCgoInternal {
@@ -73,7 +73,7 @@ void hkgpCgoInternal::bake() {
     hkGeometry::Triangle &t = m_geometry->m_triangles.expandOne();
     int vi[3] = {0, 0, 0};
     for (int j = 0; j < 3; ++j) {
-      int old = (int)ti.m_current->m_vertices[j]->m_index;
+      int old = (int)ti.m_triangle->m_vertices[j]->m_index;
       int index = (int)vertices.getWithDefault(old, -1);
       if (index < 0) {
         index = m_geometry->m_vertices.getSize();
@@ -82,7 +82,7 @@ void hkgpCgoInternal::bake() {
       }
       vi[j] = index;
     }
-    t.set(vi[0], vi[1], vi[2], ti.m_current->m_material);
+    t.set(vi[0], vi[1], vi[2], ti.m_triangle->m_material);
   }
   load(m_geometry);
 }

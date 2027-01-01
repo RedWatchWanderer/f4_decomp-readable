@@ -115,13 +115,13 @@ static inline uint32_t HashKey(const void* key)
     BSCRC32_GenerateCRC_uint64(&hash, key, 0);
     return hash;
 }
-struct CountEntry {
-    BGSStoryManagerTreeForm* key;
-    uint32_t value;
-    CountEntry* next;
+struct BSTScatterTableEntry_BGSStoryManagerQuestNode_ptr_unsigned_int {
+    BGSStoryManagerTreeForm* Key;
+    uint32_t Value;
+    BSTScatterTableEntry_BGSStoryManagerQuestNode_ptr_unsigned_int* pNext;
 };
 struct CountMap;
-bool BSTScatterTableKernel_SetAt_BGSStoryManagerQuestNode_NoOpPreviousValueFunctor(CountMap* map, CountEntry* entries, unsigned int hash, BGSStoryManagerQuestNode* const& key, const uint32_t* value, uint8_t* inserted);
+bool BSTScatterTableKernel_SetAt_BGSStoryManagerQuestNode_NoOpPreviousValueFunctor(CountMap* map, BSTScatterTableEntry_BGSStoryManagerQuestNode_ptr_unsigned_int* entries, unsigned int hash, BGSStoryManagerQuestNode* const& key, const uint32_t* value, uint8_t* inserted);
 extern "C" void BSTScatterTableBase_Rehash_BGSStoryManagerQuestNode(CountMap* map);
 // Run count per tree item.
 struct CountMap {
@@ -129,25 +129,25 @@ struct CountMap {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t freeCursor;
-    CountEntry* sentinel;
+    BSTScatterTableEntry_BGSStoryManagerQuestNode_ptr_unsigned_int* sentinel;
     uint64_t unk18;
-    CountEntry* entries;
+    BSTScatterTableEntry_BGSStoryManagerQuestNode_ptr_unsigned_int* entries;
     uint64_t unk28;
     // Q14: the map's lookup written as two small inline members (entry search, then the value copy)
-    CountEntry* FindEntry(BGSStoryManagerTreeForm* const& key) const
+    BSTScatterTableEntry_BGSStoryManagerQuestNode_ptr_unsigned_int* FindEntry(BGSStoryManagerTreeForm* const& key) const
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-        CountEntry* found = 0;
+        BSTScatterTableEntry_BGSStoryManagerQuestNode_ptr_unsigned_int* found = 0;
         if (entries) {
-            CountEntry* e = &entries[size_t(hash) & (capacity - 1)];
-            if (e && e->next) {
+            BSTScatterTableEntry_BGSStoryManagerQuestNode_ptr_unsigned_int* e = &entries[size_t(hash) & (capacity - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) {
+                    if (e->Key == key) {
                         found = e;
                         break;
                     }
-                    e = e->next;
+                    e = e->pNext;
                 } while (e && e != sentinel);
             }
         }
@@ -155,16 +155,16 @@ struct CountMap {
     }
     bool Find(BGSStoryManagerTreeForm* const& key, uint32_t& value) const
     {
-        CountEntry* found = FindEntry(key);
+        BSTScatterTableEntry_BGSStoryManagerQuestNode_ptr_unsigned_int* found = FindEntry(key);
         bool ok = found != 0;
         if (ok)
-            value = found->value;
+            value = found->Value;
         return ok;
     }
 };
-struct SetEntry {
-    BGSStoryManagerTreeForm* key;
-    SetEntry* next;
+struct BSTScatterTableEntry {
+    BGSStoryManagerTreeForm* Item;
+    BSTScatterTableEntry* pNext;
 };
 struct VisitedSet;
 extern "C" void BSTScatterTableBase_Rehash_TESQuest_BSTSetKeyValuePolicy(VisitedSet* set);
@@ -174,9 +174,9 @@ struct VisitedSet {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t freeCursor;
-    SetEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
     uint64_t unk18;
-    SetEntry* entries;
+    BSTScatterTableEntry* entries;
     uint64_t unk28;
     // Q14: the set's lookup written as a small inline member
     bool Contains(BGSStoryManagerTreeForm* key)
@@ -184,12 +184,12 @@ struct VisitedSet {
         unsigned int hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
         if (entries) {
-            SetEntry* e = &entries[size_t(hash) & (capacity - 1)];
-            if (e && e->next) {
+            BSTScatterTableEntry* e = &entries[size_t(hash) & (capacity - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key)
+                    if (e->Item == key)
                         return true;
-                    e = e->next;
+                    e = e->pNext;
                 } while (e && e != sentinel);
             }
         }
@@ -202,15 +202,15 @@ public:
     virtual VisitControl VisitBranchNode(BGSStoryManagerBranchNode& aNode);
     virtual VisitControl VisitQuestNode(BGSStoryManagerQuestNode& aNode, bool abCanReset);
     uint64_t pTimer;
-    int32_t depth;                       // 10
+    int32_t iCurrentCursorDepth;                       // 10
     uint32_t unk14;
-    BGSStoryManagerTreeForm* current;    // 18
-    BGSStoryManagerTreeForm** stack;     // 20
-    uint32_t stackCapacity;              // 28
+    BGSStoryManagerTreeForm* pLastQuestParent;    // 18
+    BGSStoryManagerTreeForm** CursorAncestry_pBuffer;     // 20
+    uint32_t CursorAncestry_iAllocSize;              // 28
     uint32_t unk2c;
-    uint32_t stackSize;                  // 30
+    uint32_t CursorAncestry_iSize;                  // 30
     uint32_t unk34;
-    uint32_t visitorID;                  // 38
+    uint32_t iQueryID;                  // 38
     uint32_t unk3c;
     uint32_t uiEventID;                  // 40
     uint32_t unk44;
@@ -238,12 +238,12 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
     uint32_t mapValue;
     NumQuestsStarted.Find(node, uinumQuestsStarted);
     VisitControl result = kContinue;
-    current = node;
-    if (depth >= 0) {
-        result = stack[(uint32_t)depth]->AcceptVisitor(*this);
+    pLastQuestParent = node;
+    if (iCurrentCursorDepth >= 0) {
+        result = CursorAncestry_pBuffer[(uint32_t)iCurrentCursorDepth]->AcceptVisitor(*this);
         if (result == 0) {
             uint32_t n = node->childCount;
-            BGSStoryManagerTreeForm* const& item = stack[(uint32_t)depth];
+            BGSStoryManagerTreeForm* const& item = CursorAncestry_pBuffer[(uint32_t)iCurrentCursorDepth];
             uint32_t found = (uint32_t)-1;
             for (uint32_t i = 0; i < n && found == (unsigned int)-1; ++i) {
                 if (node->children[i] == item)
@@ -269,7 +269,7 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
             }
         }
         if (result != 1)
-            --depth;
+            --iCurrentCursorDepth;
     }
     if (result == 2) {
         ConditionCheckParams_ctor_TESForm(&paramdata, pPlayer_2, pPlayer_2, 0);
@@ -287,7 +287,7 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
                   uint32_t remaining = n;
                   for (uint32_t i = 0; i < n; ++i) {
                       BGSStoryManagerTreeForm* child = node->GetChild(i);
-                      if (KnownFailures.Contains(child) || !BGSStoryManagerQuestNode_ShouldRunQuest(node, visitorID, i, false) || (bool)((child->formFlags >> 5) & 1))
+                      if (KnownFailures.Contains(child) || !BGSStoryManagerQuestNode_ShouldRunQuest(node, iQueryID, i, false) || (bool)((child->formFlags >> 5) & 1))
                           --remaining;
                   }
                   while (remaining && !done) {
@@ -296,7 +296,7 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
                           BGSStoryManagerTreeForm* child = node->GetChild(i);
                           if (KnownFailures.Contains(child))
                               continue;
-                          if (!BGSStoryManagerQuestNode_ShouldRunQuest(node, visitorID, i, bDebugMessages) || (bool)((child->formFlags >> 5) & 1))
+                          if (!BGSStoryManagerQuestNode_ShouldRunQuest(node, iQueryID, i, bDebugMessages) || (bool)((child->formFlags >> 5) & 1))
                               continue;
                           if (pick == 0) {
                               result = node->children[i]->AcceptVisitor(*this);
@@ -330,52 +330,52 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
                                       BGSStoryManagerTreeForm* key = node->GetChild(i);
                                       uint32_t hash = HashKey(key);
                                       for (;;) {
-                                          SetEntry* table = set->entries;
+                                          BSTScatterTableEntry* table = set->entries;
                                           if (table) {
                                               uint32_t mask = set->capacity - 1;
-                                              SetEntry* bucket = &table[size_t(hash) & mask];
-                                              if (!bucket->next) {
-                                                  bucket->next = set->sentinel;
-                                                  bucket->key = key;
+                                              BSTScatterTableEntry* bucket = &table[size_t(hash) & mask];
+                                              if (!bucket->pNext) {
+                                                  bucket->pNext = set->sentinel;
+                                                  bucket->Item = key;
                                                   --set->freeCount;
                                                   break;
                                               }
-                                              SetEntry* e = bucket;
+                                              BSTScatterTableEntry* e = bucket;
                                               bool present = false;
                                               do {
-                                                  if (e->key == key) {
+                                                  if (e->Item == key) {
                                                       present = true;
                                                       break;
                                                   }
-                                                  e = e->next;
+                                                  e = e->pNext;
                                               } while (e != set->sentinel);
                                               if (present)
                                                   break;
                                               uint32_t freeLeft = set->freeCount;
-                                              SetEntry* slot = 0;
+                                              BSTScatterTableEntry* slot = 0;
                                               if (freeLeft) {
                                                   do {
                                                       // Q14: inline cursor update keeps the mask live and preserves slot/home ordering
-                                      SetEntry* c = &table[set->freeCursor = (set->freeCursor - 1) & mask];
-                                                      if (!c->next)
+                                      BSTScatterTableEntry* c = &table[set->freeCursor = (set->freeCursor - 1) & mask];
+                                                      if (!c->pNext)
                                                           slot = c;
                                                   } while (!slot);
                                                   set->freeCount = freeLeft - 1;
                                                   uint32_t residentHash;
-                                                  BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
-                                                  SetEntry* home = &table[size_t(residentHash) & (set->capacity - 1)];
+                                                  BSCRC32_GenerateCRC_uint64(&residentHash, bucket->Item, 0);
+                                                  BSTScatterTableEntry* home = &table[size_t(residentHash) & (set->capacity - 1)];
                                                   if (bucket == home) {
-                                                      SetEntry* next = bucket->next;
-                                                      slot->key = key;
-                                                      slot->next = next;
-                                                      bucket->next = slot;
+                                                      BSTScatterTableEntry* next = bucket->pNext;
+                                                      slot->Item = key;
+                                                      slot->pNext = next;
+                                                      bucket->pNext = slot;
                                                   } else {
-                                                      while (home->next != bucket)
-                                                          home = home->next;
+                                                      while (home->pNext != bucket)
+                                                          home = home->pNext;
                                                       memcpy_s(slot, sizeof(*slot), bucket, sizeof(*bucket));
-                                                      home->next = slot;
-                                                      bucket->next = set->sentinel;
-                                                      bucket->key = key;
+                                                      home->pNext = slot;
+                                                      bucket->pNext = set->sentinel;
+                                                      bucket->Item = key;
                                                   }
                                                   break;
                                               }
@@ -396,7 +396,7 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
                   for (uint32_t i = 0; !done && i < n; ++i) {
                       BGSStoryManagerTreeForm* child = node->children[i];
                       // Q14: Keep each eligible child in a single block across the ordered checks.
-                      if (child->lastVisitor != visitorID && !(bool)((child->formFlags >> 5) & 1)) {
+                      if (child->lastVisitor != iQueryID && !(bool)((child->formFlags >> 5) & 1)) {
                           bool ok = true;
                           ok &= !BGSStoryTeller_GetIsQuestStarted(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, child);
                           if (!ok) {
@@ -465,13 +465,13 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
             if (!done && (bool)((node->nodeFlags >> 16) & 1) && abCanReset) {
                 void* owner = node->owner;
                 BGSStoryManager_AddLogEntry(BSTSingletonSDMBase_pinstanceS_BGSStoryManager, BGSStoryManager::LOG_ENTRY_RESETTING_DOALLNODE, pEvent, node, owner, false, 0.0f, 0.0f);
-                if (BGSStoryManagerQuestNode_ResetRunStateForAllChildren(node, visitorID))
+                if (BGSStoryManagerQuestNode_ResetRunStateForAllChildren(node, iQueryID))
                     result = VisitQuestNode(*node, false);
             }
         }
     }
     if (result != 1)
-        node->lastVisitor = visitorID;
+        node->lastVisitor = iQueryID;
     if ((bool)((node->nodeFlags >> 17) & 1)) {
         bSharedEvent = 1;
         if (result == 0)

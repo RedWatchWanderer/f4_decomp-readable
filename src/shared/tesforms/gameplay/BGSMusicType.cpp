@@ -423,15 +423,15 @@ public:
     uint8_t         ucPadding;
     uint16_t        usDucksOtherMusicBy;    // 0x2E
     uint64_t        unk30;    // 0x30
-    Array first;    // 0x38
-    Array second;   // 0x50
+    Array TrackHistoryA;    // 0x38
+    Array TracksA;   // 0x50
 };
 
 // Resets the music type to its defaults.
 void BGSMusicType::ClearData()
 {
-    second.Clear();
-    first.Clear();
+    TracksA.Clear();
+    TrackHistoryA.Clear();
     unk30 = 0;
     uiFlags = 0;
     usDucksOtherMusicBy = 0;
@@ -470,9 +470,9 @@ public:
     bool GetChunkData(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -648,9 +648,9 @@ bool BGSMusicType::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -681,7 +681,7 @@ bool BGSMusicType::Load(TESFile* apFile)
             apFile->GetChunkData(&m_fadeDuration, 4);
             break;
         case CHUNK_TNAM: {
-            const uint32_t size = apFile->m_chunkSize;
+            const uint32_t size = apFile->m_actualChunkSize;
             const uint32_t count = size >> 2;
             m_tracks.BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_SetSize(count);
             ScrapBuffer buffer;
@@ -721,17 +721,17 @@ public:
     static void AddCompileIndex(uint32_t& id, TESFile* file);
     static TESForm* GetFormByNumericID(uint32_t id);
 
-    uint8_t GetFormType() const { return formType; }
+    uint8_t GetFormType() const { return cFormType; }
 
 protected:
-    bool IsInitialized() const { return (formFlags >> 3) & 1; }
+    bool IsInitialized() const { return (iFormFlags >> 3) & 1; }
 
 private:
-    TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
 void SetDwordBitAt10Mask8(uint32_t* form, bool initialized);
@@ -878,12 +878,12 @@ bool TESForm_InitItemTT_BGSMusicTrackFormWrapper(BGSMusicTrackFormWrapper** apDa
 
 // @f4 0x1404bbeb0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_uint_BSScrapArrayAllocator {
-struct SearchArray
+struct BSTArray_unsigned_int_BSScrapArrayAllocator
 {
     uint8_t unknown000[0x8];
-    uint32_t* entries;
+    uint32_t* pBuffer;
     uint8_t unknown010[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 struct SearchValue
@@ -891,13 +891,13 @@ struct SearchValue
     uint32_t value;
 };
 
-bool IsInArray_uint_BSScrapArrayAllocator(SearchArray* arArray, SearchValue* arValue)
+bool IsInArray_uint_BSScrapArrayAllocator(BSTArray_unsigned_int_BSScrapArrayAllocator* arArray, SearchValue* arValue)
 {
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     int found = -1;
     for (uint32_t i = 0; i < count && found == -1; ++i)
     {
-        if (arArray->entries[i] == arValue->value)
+        if (arArray->pBuffer[i] == arValue->value)
             found = (int)i;
     }
     return found != -1;
@@ -906,12 +906,12 @@ bool IsInArray_uint_BSScrapArrayAllocator(SearchArray* arArray, SearchValue* arV
 
 // @f4 0x1404bbf10  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_unsigned_int_BSScrapArrayAllocator_unsigned_int {
-struct SearchArray
+struct BSTArray_unsigned_int_BSScrapArrayAllocator
 {
     uint8_t unknown000[0x8];
-    uint32_t* entries;
+    uint32_t* pBuffer;
     uint8_t unknown010[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 struct SearchValue
@@ -919,13 +919,13 @@ struct SearchValue
     uint32_t value;
 };
 
-bool IsInArray_unsigned_int_BSScrapArrayAllocator_unsigned_int(SearchArray* arArray, SearchValue* arValue)
+bool IsInArray_unsigned_int_BSScrapArrayAllocator_unsigned_int(BSTArray_unsigned_int_BSScrapArrayAllocator* arArray, SearchValue* arValue)
 {
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     int found = -1;
     for (uint32_t i = 0; i < count && found == -1; ++i)
     {
-        if (arArray->entries[i] == arValue->value)
+        if (arArray->pBuffer[i] == arValue->value)
             found = (int)i;
     }
     return found != -1;
@@ -1060,13 +1060,13 @@ public:
     virtual ~BSIMusicType();
 
     uint8_t unk08[0x10];
-    Array<void*> tracks;
-    Array<void*> conditions;
+    Array<void*> TrackHistoryA;
+    Array<void*> TracksA;
 };
 
 BSIMusicType::~BSIMusicType() {
-    conditions.Destroy();
-    tracks.Destroy();
+    TracksA.Destroy();
+    TrackHistoryA.Destroy();
 }
 }   // namespace ns_BSIMusicType_dtor
 
@@ -1248,14 +1248,14 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x70];
-    unsigned char m70; // +0x70
+    void* cFormEditorID; // +0x70
 };
 
 int BSFixedString_QLength(void*);
 
 void BGSMusicType_GetFormEditorIDLength(Object* apArg1)
 {
-    BSFixedString_QLength(&apArg1->m70);
+    BSFixedString_QLength(&apArg1->cFormEditorID);
 }
 
 // @f4 0x1404bc490  shared/formcomponents/TESForm.h:219
@@ -1272,13 +1272,13 @@ ENUM_FORM_ID GetBGSMusicTypeFactoryFormID(const IFormFactory*)
 
 // @f4 0x1404bc4a0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSMusicType_113_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSMusicType_113 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSMusicType_113_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSMusicType_113_GetFormName(ConcreteFormFactory_BGSMusicType_113* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSMusicType_113_GetFormName
 
@@ -1304,13 +1304,13 @@ OBJECT_CATEGORY_TYPE GetBGSMusicTypeFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x1404bc4d0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSMusicType_113_68_8_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSMusicType_113_68_8 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSMusicType_113_68_8_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSMusicType_113_68_8_GetObjectName(ConcreteObjectFormFactory_BGSMusicType_113_68_8* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMusicType_113_68_8_GetObjectName
 

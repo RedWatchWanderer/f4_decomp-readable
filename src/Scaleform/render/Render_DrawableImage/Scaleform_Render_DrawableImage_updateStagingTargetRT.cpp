@@ -200,7 +200,7 @@ public:
     char pad1[0x44 - 0x18];
     volatile unsigned DrawableImageState;
     char pad2[0x50 - 0x48];
-    DICommandQueue* pQueueRaw;
+    DICommandQueue* pQueue;
     char pad3[0xb0 - 0x58];
     DrawableImageContext* pContext;
     RenderTarget* pRT;
@@ -214,7 +214,7 @@ public:
 
 inline void DrawableImage::unmapTextureRT()
 {
-    Lock::Locker lock((Lock*)&pQueueRaw->QueueLock);
+    Lock::Locker lock((Lock*)&pQueue->QueueLock);
     if (isMapped() && pTexture)
     {
         pTexture->Unmap();

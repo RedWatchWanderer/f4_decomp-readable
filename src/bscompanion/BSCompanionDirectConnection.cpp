@@ -214,7 +214,7 @@ public:
     virtual ~BSCompanionDirectConnection() throw() {}
     void* BSCompanionDirectConnection_scalar_deleting_dtor(uint32_t flags);
 
-    BSCompanionSocket member;    // 0x98
+    BSCompanionSocket Socket;    // 0x98
 };
 
 void* BSCompanionDirectConnection::BSCompanionDirectConnection_scalar_deleting_dtor(uint32_t flags)
@@ -237,23 +237,23 @@ unsigned char BSCompanionDirectConnection_IsConnected(void* self, void* a2)
 // @f4 0x141b0cf60  bscompanion/BSCompanionSocket.h:47
 struct UnkObject {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t Socket;
+    uint64_t onDisconnectedEventSource_mLock;
+    uint64_t onDisconnectedEventSource_pSinksA_pBuffer;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t onDisconnectedEventSource_pPendingRegistersA_pBuffer;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t onDisconnectedEventSource_pPendingUnregistersA_pBuffer;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint8_t unk68;
+    uint8_t bisConnected;
 };
 
 unsigned int BSCompanionSocket_QConnected(UnkObject* self) {
-    return self->unk68;
+    return self->bisConnected;
 }
 
 // @f4 0x141b0cf70  bscompanion/BSCompanionDirectConnection.h:42

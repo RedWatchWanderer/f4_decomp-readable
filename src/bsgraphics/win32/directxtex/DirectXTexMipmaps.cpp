@@ -1644,18 +1644,18 @@ bool _StoreScanline(void* pDestination, size_t size, DXGI_FORMAT format, const X
 class ScopedAlignedArrayXMVECTOR
 {
 public:
-    explicit ScopedAlignedArrayXMVECTOR(XMVECTOR* p) : _pointer(p) {}
+    explicit ScopedAlignedArrayXMVECTOR(XMVECTOR* p) : _Myptr(p) {}
     ~ScopedAlignedArrayXMVECTOR()
     {
-        if (_pointer)
-            MemoryManager::GetSingleton().Deallocate(_pointer, true);
+        if (_Myptr)
+            MemoryManager::GetSingleton().Deallocate(_Myptr, true);
     }
 
-    bool operator!() const { return (_pointer == 0); }
-    XMVECTOR* get() const { return _pointer; }
+    bool operator!() const { return (_Myptr == 0); }
+    XMVECTOR* get() const { return _Myptr; }
 
 private:
-    XMVECTOR* _pointer;
+    XMVECTOR* _Myptr;
 };
 
 long _Generate3DMipsBoxFilter(size_t depth, size_t levels, const ScratchImage& mipChain)
@@ -1918,40 +1918,40 @@ extern "C" void* imp_Orphan_all_Container_base0_std_QEAAXXZ;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Container {
-    void* data;
-    void* unk08;
-    void* unk10;
+struct std_vector_DirectX_Image {
+    void* _Myfirst;
+    void* _Mylast;
+    void* _Myend;
 };
 
-extern "C" void std_vector_DirectX_Image_std_allocator_DirectX_Image_dtor(Container* self)
+extern "C" void std_vector_DirectX_Image_std_allocator_DirectX_Image_dtor(std_vector_DirectX_Image* self)
 {
-    if (self->data == nullptr) {
+    if (self->_Myfirst == nullptr) {
         return;
     }
     ((void(*)(void*))imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
-    void* ptr = self->data;
+    void* ptr = self->_Myfirst;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
-    self->data = nullptr;
-    self->unk08 = nullptr;
-    self->unk10 = nullptr;
+    self->_Myfirst = nullptr;
+    self->_Mylast = nullptr;
+    self->_Myend = nullptr;
 }
 }   // namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_dtor
 
 // @f4 0x141d53e20  VC/vector:1484
 namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_Grow_to {
-struct Image { uint64_t a, b, c, d, e, f; };
-struct Vec {
-    Image* first;
-    Image* last;
-    Image* endCap;
+struct Image { uint64_t width, height, c, rowPitch, slicePitch, pixels; };
+struct std_vector_DirectX_Image {
+    Image* _Myfirst;
+    Image* _Mylast;
+    Image* _Myend;
     size_t std_vector_DirectX_Image_std_allocator_DirectX_Image_Grow_to(size_t count) const;
 };
-size_t Vec::std_vector_DirectX_Image_std_allocator_DirectX_Image_Grow_to(size_t _Count) const {
-    size_t cap = (size_t)(endCap - first);
+size_t std_vector_DirectX_Image::std_vector_DirectX_Image_std_allocator_DirectX_Image_Grow_to(size_t _Count) const {
+    size_t cap = (size_t)(_Myend - _Myfirst);
     size_t maxSz = 0x555555555555555ULL;
     cap = (maxSz - (cap >> 1) < cap) ? 0 : (cap + (cap >> 1));
     if (cap < _Count) {
@@ -1964,13 +1964,13 @@ size_t Vec::std_vector_DirectX_Image_std_allocator_DirectX_Image_Grow_to(size_t 
 // @f4 0x141d53e80  VC/vector:1495
 struct Range
 {
-    uint64_t lower;
-    uint64_t upper;
+    uint64_t _Myfirst;
+    uint64_t _Mylast;
 };
 
 bool std_vector_DirectX_Image_std_allocator_DirectX_Image_Inside(const Range* range, uint64_t value)
 {
-    if (value < range->upper && range->lower <= value)
+    if (value < range->_Mylast && range->_Myfirst <= value)
         return true;
     return false;
 }
@@ -2006,13 +2006,13 @@ struct Image {
     uint64_t pixels;
 };
 
-struct Vector : std::_Container_base0 {
-    Image* begin;
-    Image* end;
-    Image* capacity;
+struct std_vector_DirectX_Image : std::_Container_base0 {
+    Image* _Myfirst;
+    Image* _Mylast;
+    Image* _Myend;
 };
 
-void std_vector_DirectX_Image_std_allocator_DirectX_Image_Reallocate(Vector* vector, size_t _Count)
+void std_vector_DirectX_Image_std_allocator_DirectX_Image_Reallocate(std_vector_DirectX_Image* vector, size_t _Count)
 {
     Image* buffer = 0;
     if (_Count != 0) {
@@ -2027,8 +2027,8 @@ void std_vector_DirectX_Image_std_allocator_DirectX_Image_Reallocate(Vector* vec
             std::_Xbad_alloc();
     }
 
-    Image* last = vector->end;
-    Image* current = vector->begin;
+    Image* last = vector->_Mylast;
+    Image* current = vector->_Myfirst;
     Image* destination = buffer;
     while (current != last) {
         if (destination)
@@ -2037,8 +2037,8 @@ void std_vector_DirectX_Image_std_allocator_DirectX_Image_Reallocate(Vector* vec
         ++destination;
     }
 
-    Image* oldBegin = vector->begin;
-    ptrdiff_t oldCount = vector->end - oldBegin;
+    Image* oldBegin = vector->_Myfirst;
+    ptrdiff_t oldCount = vector->_Mylast - oldBegin;
 
     if (oldBegin) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -2047,9 +2047,9 @@ void std_vector_DirectX_Image_std_allocator_DirectX_Image_Reallocate(Vector* vec
     }
 
     vector->_Orphan_all();
-    vector->begin = buffer;
-    vector->capacity = buffer + _Count;
-    vector->end = buffer + oldCount;
+    vector->_Myfirst = buffer;
+    vector->_Myend = buffer + _Count;
+    vector->_Mylast = buffer + oldCount;
 }
 }   // namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_Reallocate
 
@@ -2060,27 +2060,27 @@ namespace std {
 }
 
 // A three-pointer view of the vector's storage. Each element occupies 48 bytes.
-struct ElementVector {
-    char* first;       // +0x00
-    char* last;        // +0x08
-    char* storageEnd;  // +0x10
+struct std_vector_DirectX_Image {
+    char* _Myfirst;       // +0x00
+    char* _Mylast;        // +0x08
+    char* _Myend;  // +0x10
 };
 
-void* std_vector_DirectX_Image_std_allocator_DirectX_Image_Grow_to(ElementVector* self, size_t count);
-void std_vector_DirectX_Image_std_allocator_DirectX_Image_Reallocate(ElementVector* self, void* fresh);
+void* std_vector_DirectX_Image_std_allocator_DirectX_Image_Grow_to(std_vector_DirectX_Image* self, size_t count);
+void std_vector_DirectX_Image_std_allocator_DirectX_Image_Reallocate(std_vector_DirectX_Image* self, void* fresh);
 
 // std_vector_DirectX_Image_std_allocator_DirectX_Image_Reserve: reserve room for `count` additional elements when the current
 // capacity is too small, then grow through the two helper routines.
 // src: reasoned name from the MSVC std::vector<T>::reserve shape (max_size magic
 // and the "vector<T> too long" length check).
-void std_vector_DirectX_Image_std_allocator_DirectX_Image_Reserve(ElementVector* self, size_t _Count)
+void std_vector_DirectX_Image_std_allocator_DirectX_Image_Reserve(std_vector_DirectX_Image* self, size_t _Count)
 {
-    ptrdiff_t availableBytes = self->storageEnd - self->last;
+    ptrdiff_t availableBytes = self->_Myend - self->_Mylast;
     size_t available = (size_t)(availableBytes / (ptrdiff_t)48);
     if (available >= _Count)
         return;
 
-    ptrdiff_t usedBytes = self->last - self->first;
+    ptrdiff_t usedBytes = self->_Mylast - self->_Myfirst;
     size_t used = (size_t)(usedBytes / (ptrdiff_t)48);
     if (0x555555555555555ULL - used < _Count)
         std::_Xlength_error("vector<T> too long");
@@ -2099,26 +2099,26 @@ extern "C" void* imp_Orphan_all_Container_base0_std_QEAAXXZ;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Container {
-    void* data;
-    void* unk08;
-    void* unk10;
+struct std_vector_DirectX_Image {
+    void* _Myfirst;
+    void* _Mylast;
+    void* _Myend;
 };
 
-extern "C" void std_vector_DirectX_Image_std_allocator_DirectX_Image_Tidy(Container* self)
+extern "C" void std_vector_DirectX_Image_std_allocator_DirectX_Image_Tidy(std_vector_DirectX_Image* self)
 {
-    if (self->data == nullptr) {
+    if (self->_Myfirst == nullptr) {
         return;
     }
     ((void(*)(void*))imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
-    void* ptr = self->data;
+    void* ptr = self->_Myfirst;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
-    self->data = nullptr;
-    self->unk08 = nullptr;
-    self->unk10 = nullptr;
+    self->_Myfirst = nullptr;
+    self->_Mylast = nullptr;
+    self->_Myend = nullptr;
 }
 }   // namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_Tidy
 
@@ -2268,23 +2268,23 @@ struct Image {
     uint64_t pixels;
 };
 
-struct Cls {
-    Image* begin;
-    Image* end;
-    Image* capacityEnd;
+struct std_vector_DirectX_Image {
+    Image* _Myfirst;
+    Image* _Mylast;
+    Image* _Myend;
 };
 
-extern "C" void std_vector_DirectX_Image_std_allocator_DirectX_Image_push_back(Cls* self, Image* _Val)
+extern "C" void std_vector_DirectX_Image_std_allocator_DirectX_Image_push_back(std_vector_DirectX_Image* self, Image* _Val)
 {
-    Image* end = self->end;
-    if (_Val < end && self->begin <= _Val) {
-        int64_t diff = reinterpret_cast<int64_t>(_Val) - reinterpret_cast<int64_t>(self->begin);
+    Image* end = self->_Mylast;
+    if (_Val < end && self->_Myfirst <= _Val) {
+        int64_t diff = reinterpret_cast<int64_t>(_Val) - reinterpret_cast<int64_t>(self->_Myfirst);
         int64_t idx = diff / 0x30;
-        if (end == self->capacityEnd) {
+        if (end == self->_Myend) {
             std_vector_DirectX_Image_std_allocator_DirectX_Image_Reserve(self, 1);
         }
-        Image* dst = self->end;
-        Image* src = self->begin + idx;
+        Image* dst = self->_Mylast;
+        Image* src = self->_Myfirst + idx;
         if (dst != nullptr) {
             dst->width = src->width;
             dst->height = src->height;
@@ -2293,13 +2293,13 @@ extern "C" void std_vector_DirectX_Image_std_allocator_DirectX_Image_push_back(C
             dst->slicePitch = src->slicePitch;
             dst->pixels = src->pixels;
         }
-        self->end = reinterpret_cast<Image*>(reinterpret_cast<uint8_t*>(self->end) + 0x30);
+        self->_Mylast = reinterpret_cast<Image*>(reinterpret_cast<uint8_t*>(self->_Mylast) + 0x30);
         return;
     }
-    if (end == self->capacityEnd) {
+    if (end == self->_Myend) {
         std_vector_DirectX_Image_std_allocator_DirectX_Image_Reserve(self, 1);
     }
-    Image* dst = self->end;
+    Image* dst = self->_Mylast;
     if (dst != nullptr) {
         dst->width = _Val->width;
         dst->height = _Val->height;
@@ -2308,7 +2308,7 @@ extern "C" void std_vector_DirectX_Image_std_allocator_DirectX_Image_push_back(C
         dst->slicePitch = _Val->slicePitch;
         dst->pixels = _Val->pixels;
     }
-    self->end = reinterpret_cast<Image*>(reinterpret_cast<uint8_t*>(self->end) + 0x30);
+    self->_Mylast = reinterpret_cast<Image*>(reinterpret_cast<uint8_t*>(self->_Mylast) + 0x30);
 }
 }   // namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_push_back
 
@@ -2321,20 +2321,20 @@ struct Image
 };
 
 // src: reasoned (VS2012 std::vector layout)
-struct Vector
+struct std_vector_DirectX_Image
 {
     void std_vector_DirectX_Image_std_allocator_DirectX_Image_reserve(size_t count);
     void std_vector_DirectX_Image_std_allocator_DirectX_Image_Reallocate(size_t count); // _Reallocate
 
-    Image* first; // 0x00
-    Image* last;  // 0x08
-    Image* end;   // 0x10
+    Image* _Myfirst; // 0x00
+    Image* _Mylast;  // 0x08
+    Image* _Myend;   // 0x10
 };
 
 // reserve(count).
-void Vector::std_vector_DirectX_Image_std_allocator_DirectX_Image_reserve(size_t _Count)
+void std_vector_DirectX_Image::std_vector_DirectX_Image_std_allocator_DirectX_Image_reserve(size_t _Count)
 {
-    if ((size_t)(end - first) < _Count)
+    if ((size_t)(_Myend - _Myfirst) < _Count)
     {
         if (_Count > (size_t)-1 / sizeof(Image))
             std::_Xlength_error("vector<T> too long");

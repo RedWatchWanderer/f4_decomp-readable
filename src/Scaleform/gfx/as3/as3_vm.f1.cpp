@@ -57,7 +57,7 @@ namespace ns_Scaleform_Format_long {
 struct MsgFormat
 {
     char m_pad[0x10];
-    unsigned __int64 m_result;
+    unsigned __int64 StrSize;
     char m_rest[0x3df];
 };
 
@@ -75,7 +75,7 @@ unsigned __int64 Scaleform_Format_long(const void* sink, const char* fmt, const 
     Scaleform_MsgFormat_Parse(&parsed_format, fmt);
     Scaleform_MsgFormat_FormatD1_long(&parsed_format, &v1);
     Scaleform_MsgFormat_FinishFormatD(&parsed_format);
-    unsigned __int64 result = parsed_format.m_result;
+    unsigned __int64 result = parsed_format.StrSize;
     Scaleform_MsgFormat_dtor(&parsed_format);
     return result;
 }
@@ -131,7 +131,7 @@ class MsgFormat {
 public:
     class Sink {
     public:
-        int Kind;
+        int Type;
         char* pBuffer;
         uint64_t BufferSize;
     };
@@ -142,11 +142,11 @@ public:
     template <class T> void FormatD1(const T& v) throw();
     void FinishFormatD() throw();
 
-    uint64_t GetResultLength() const { return ResultLength; }
+    uint64_t GetResultLength() const { return StrSize; }
 
 private:
     char data0[8];
-    uint64_t ResultLength;      // 0x10
+    uint64_t StrSize;      // 0x10
     char data[0x3e8];
 };
 
@@ -179,8 +179,8 @@ struct LongFormatter {
 };
 
 struct FormatResult {
-    const char* text;
-    uint64_t length;
+    const char* pStr;
+    uint64_t Size;
 };
 
 extern const char Scaleform_String_InitStruct_vftable[];
@@ -204,7 +204,7 @@ Scaleform::StringBuffer& Scaleform::operator<<(Scaleform::StringBuffer& sb, uint
     Scaleform_LongFormatter_ctor_uint(&fmt, v);
     Scaleform_LongFormatter_Convert(&fmt);
     Scaleform_LongFormatter_GetResult(&fmt, &r);
-    Scaleform_StringBuffer_AppendString_char(&sb, r.text, r.length);
+    Scaleform_StringBuffer_AppendString_char(&sb, r.pStr, r.Size);
     *reinterpret_cast<const char**>(reinterpret_cast<uint8_t*>(&fmt) + 0x18) = Scaleform_String_InitStruct_vftable;
     Scaleform_Formatter_dtor(&fmt);
 
@@ -221,10 +221,10 @@ struct Fmt
     char buf2[0x40];
 };
 
-struct R
+struct Scaleform_StringDataPtr
 {
-    void* p;
-    void* e;
+    void* pStr;
+    void* Size;
 };
 
 extern unsigned char Scaleform_String_InitStruct_vftable[];
@@ -237,11 +237,11 @@ void Scaleform_LongFormatter_GetResult(void*, void*);
 void* Scaleform_operator_shl_long(void* sb)
 {
     Fmt fmt;
-    R r;
+    Scaleform_StringDataPtr r;
     Scaleform_LongFormatter_ctor_long(&fmt);
     Scaleform_LongFormatter_Convert(&fmt);
     Scaleform_LongFormatter_GetResult(&fmt, &r);
-    Scaleform_StringBuffer_AppendString_char(sb, r.p, r.e);
+    Scaleform_StringBuffer_AppendString_char(sb, r.pStr, r.Size);
     fmt.vt = Scaleform_String_InitStruct_vftable;
     Scaleform_Formatter_dtor(&fmt);
     return sb;
@@ -267,8 +267,8 @@ class StringBuffer
 
 struct StringResult
 {
-    const char* text;
-    long long length;
+    const char* pStr;
+    long long Size;
 };
 
 struct LongFormatter
@@ -284,7 +284,7 @@ StringBuffer& operator<<(StringBuffer& sb, unsigned long v)
     Scaleform_LongFormatter_ctor_ulong(&fmt, v);
     Scaleform_LongFormatter_Convert(&fmt);
     Scaleform_LongFormatter_GetResult(&fmt, &r);
-    Scaleform_StringBuffer_AppendString_char(&sb, r.text, r.length);
+    Scaleform_StringBuffer_AppendString_char(&sb, r.pStr, r.Size);
     *reinterpret_cast<const void**>(reinterpret_cast<uint8_t*>(&fmt) + 0x18) = Scaleform_String_InitStruct_vftable;
     Scaleform_Formatter_dtor(&fmt);
     return sb;
@@ -530,7 +530,7 @@ public:
     const Render::Rect<double>* GetScrollRect() const { return pScrollRect; }
     void SetScrollRect(const Render::Rect<double>* prect);
 
-    void* pUnknown70;                          // 0x70
+    void* pNameHandle;                          // 0x70
     void* pUnknown78;                          // 0x78
     Render::Rect<double>* pScrollRect;         // 0x80
 };
@@ -556,12 +556,12 @@ inline InteractiveObject* DisplayObjectBase::CharToInteractiveObject_Unsafe()
 class DisplayList
 {
 public:
-    unsigned long long GetCount() const { return Count; }
+    unsigned long long GetCount() const { return DisplayObjectArray_Data_Size; }
     void SetFlags(unsigned char flags) { Flags |= flags; }
     void AddEntryAtIndex(DisplayObjectBase* powner, unsigned long long index, DisplayObjectBase* ch);
 
-    void* pEntries;                            // 0x00
-    unsigned long long Count;                  // 0x08
+    void* DisplayObjectArray_Data_Data;                            // 0x00
+    unsigned long long DisplayObjectArray_Data_Size;                  // 0x08
     char Unknown10[0x2a - 0x10];
     unsigned char Flags;                       // 0x2a
 };
@@ -2498,7 +2498,7 @@ struct ShapeBaseCharacterDef;
 struct Object
 {
     uint8_t pad0[0xc8];
-    ShapeBaseCharacterDef* mc8; // +0xc8
+    ShapeBaseCharacterDef* pDef; // +0xc8
 };
 
 struct ShapeBaseCharacterDef
@@ -2520,7 +2520,7 @@ void* Scaleform_GFx_AS3_ShapeObject_GetRectBounds(Object* apArg1, void* apArg2, 
 {
     // /GS: the game's function checks a stack cookie at [rsp + 0x30]: a local array sits below it
     unsigned char tmp[16];
-    void* result = apArg1->mc8->GetRectBoundsLocal(tmp, 0.0f);
+    void* result = apArg1->pDef->GetRectBoundsLocal(tmp, 0.0f);
     Scaleform_Render_Matrix2x4_float_EncloseTransform(transform, apArg2, result);
     return apArg2;
 }
@@ -3234,8 +3234,8 @@ void MovieRoot::ProcessLoadBinaryMT(LoadQueueEntry* pentry, LoadStates*, const A
 // @f4 0x1420c0f80  Scaleform/gfx/as3/as3_movieroot.cpp:4010
 namespace ns_Scaleform_GFx_AS3_MovieRoot_ProcessLoadVarsMT {
 struct Object;
-struct Object2;
-struct Object3;
+struct Scaleform_GFx_ASString;
+struct Scaleform_GFx_ASStringNode;
 struct String;
 struct Object6;
 struct MemoryHeap;
@@ -3247,14 +3247,14 @@ struct Object
     void* m38;
 };
 
-struct Object2
+struct Scaleform_GFx_ASString
 {
-    Object3* m0;
+    Scaleform_GFx_ASStringNode* pNode;
 };
 
-struct Object3
+struct Scaleform_GFx_ASStringNode
 {
-    void* m0;
+    void* pData;
 };
 
 struct String
@@ -3300,7 +3300,7 @@ void Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteCompleteEvent(void*);
 void Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteErrorEvent(void*, void*);
 void Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteOpenEvent(void*);
 void Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteProgressEvent(void*, unsigned int, unsigned int);
-Object2* Scaleform_GFx_AS3_Instances_fl_net_URLRequest_GetUrl(void*);
+Scaleform_GFx_ASString* Scaleform_GFx_AS3_Instances_fl_net_URLRequest_GetUrl(void*);
 void Scaleform_GFx_AS3_Instances_fl_net_URLLoader_IsLoadingBinary(void*);
 unsigned char Scaleform_GFx_AS3_Instances_fl_net_URLLoader_IsLoadingText(void*);
 unsigned char Scaleform_GFx_AS3_Instances_fl_net_URLLoader_IsLoadingVariables(void*);
@@ -3314,8 +3314,8 @@ void Scaleform_GFx_AS3_MovieRoot_ProcessLoadVarsMT(void* apArg1, Object* pentry,
     unsigned char buf[1024];
     if (succeeded == 0)
     {
-        Object2* url = Scaleform_GFx_AS3_Instances_fl_net_URLRequest_GetUrl(pentry->m38);
-        Scaleform_SFsprintf(buf, 0x400, "Can't open %s", url->m0->m0);
+        Scaleform_GFx_ASString* url = Scaleform_GFx_AS3_Instances_fl_net_URLRequest_GetUrl(pentry->m38);
+        Scaleform_SFsprintf(buf, 0x400, "Can't open %s", url->pNode->pData);
         Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteErrorEvent(pentry->m30, buf);
         goto end;
     }
@@ -5082,10 +5082,10 @@ public:
 class VMAbcFile
 {
 public:
-    VM& GetVM() const { return *pVM; }
+    VM& GetVM() const { return *VMRef; }
 
     char Pad[0x28];
-    VM* pVM;                // 28
+    VM* VMRef;                // 28
 };
 
 class CallFrame

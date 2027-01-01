@@ -142,9 +142,9 @@ template <class T> class BSTScrapSet {
     BSTBTreePolicy<T, T, Entry, BSTObjectArenaScrapAlloc, 128, 0> Map;
 };
 struct QueueModels {
-    NiPointer<QueuedFile> *task;
-    BSTScrapSet<TESBoundObject *> *queued;
-    unsigned mode;
+    NiPointer<QueuedFile> *arspTask;
+    BSTScrapSet<TESBoundObject *> *queuedset;
+    unsigned loadLevel;
 };
 // The traversal takes the table subobject and the captured task, set and mode.
 extern void BSTScatterTableBase_ForEachImpl_lambda_c1dcb444(const void *table, QueueModels &callback);

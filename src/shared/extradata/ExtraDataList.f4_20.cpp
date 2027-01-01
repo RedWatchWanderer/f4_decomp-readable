@@ -562,9 +562,9 @@ class BGSSaveLoadGame
 public:
     void ClearFormID(unsigned aiID);
     void AddChangedFormID(unsigned aiOldID, unsigned aiNewID);
-    bool QFlag1() const { return ((uiFlags >> 1) & 1) != 0; }
+    bool QFlag1() const { return ((iGlobalFlags >> 1) & 1) != 0; }
     unsigned char unknown000[0x360];
-    unsigned uiFlags;                     // 0x360
+    unsigned iGlobalFlags;                     // 0x360
 };
 extern "C" BGSSaveLoadGame* pSaveLoadGame;
 class BGSDestructibleObjectForm
@@ -738,10 +738,10 @@ public:
 class BGSObjectInstanceExtra : public BSExtraData
 {
 public:
-    BGSObjectInstanceExtra() : BSExtraData(EXTRA_OBJECTINSTANCE), pData(nullptr) {}
+    BGSObjectInstanceExtra() : BSExtraData(EXTRA_OBJECTINSTANCE), pValues(nullptr) {}
     static BGSObjectInstanceExtra* MakeCopy(const BSExtraData& aExtra);
     void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
-    void* pData;
+    void* pValues;
     unsigned short usItemIndex;
 };
 class ExtraHealth : public BSExtraData
@@ -1415,8 +1415,8 @@ public:
 };
 struct BGSAwakeSoundData
 {
-    BGSAwakeSoundData() : uiSoundID(0xffffffff), usUnknown04(0), uiSoundFormID(0), fVolume(1.0f), eState(0) {}
-    unsigned uiSoundID;
+    BGSAwakeSoundData() : hSound_iSoundID(0xffffffff), usUnknown04(0), uiSoundFormID(0), fVolume(1.0f), eState(0) {}
+    unsigned hSound_iSoundID;
     unsigned short usUnknown04;
     unsigned uiSoundFormID;
     float fVolume;
@@ -1556,7 +1556,7 @@ private:
 };
 // Links the references of the old linked-reference record again.
 struct RelinkTarget { ExtraDataList* pList; const ReferenceHandle* phThis; };
-struct RelinkFunctor { RelinkTarget* pTarget; BSExtraData* pOldLinks; const bool* pbChildren; };
+struct RelinkFunctor { RelinkTarget* arFunc; BSExtraData* __this; const bool* abWarn; };
 extern "C" void BSTArray_ForEach_lambda_1b8f1074(void*, RelinkFunctor&);
 
 // The extra data of a reference from its form buffer: a count, then for every record its type and its own data. Records

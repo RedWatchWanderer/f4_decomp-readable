@@ -17,16 +17,16 @@ struct TargetStruct
 {
     uint32_t unk00;
     uint32_t unk04;
-    int32_t unk08;
-    uint32_t unk0c;
+    int32_t m_entries_m_size;
+    uint32_t m_entries_m_capacityAndFlags;
 };
 
 extern "C" TargetStruct* hkRefCountedProperties_ctor(TargetStruct* self)
 {
     self->unk00 = 0;
     self->unk04 = 0;
-    self->unk08 = 0;
-    self->unk0c = static_cast<int32_t>(0x80000000);
+    self->m_entries_m_size = 0;
+    self->m_entries_m_capacityAndFlags = static_cast<int32_t>(0x80000000);
 
     return self;
 }
@@ -45,8 +45,8 @@ struct hkRefCountedProperties
 
 struct Arg1
 {
-	unsigned __int64 u0;
-	unsigned int u8;
+	unsigned __int64 m_entries_m_data;
+	unsigned int m_entries_m_size;
 };
 
 extern char hkContainerHeapAllocator_s_alloc[];
@@ -57,7 +57,7 @@ hkRefCountedProperties* hkRefCountedProperties_ctor_2(hkRefCountedProperties* ap
 	apThis->m_entries_m_capacityAndFlags = 0x80000000;
 	apThis->m_entries_m_data = 0;
 	apThis->m_entries_m_size = 0;
-	hkArrayBase_hkRefCountedProperties_Entry_append(apThis, hkContainerHeapAllocator_s_alloc, other->u0, other->u8);
+	hkArrayBase_hkRefCountedProperties_Entry_append(apThis, hkContainerHeapAllocator_s_alloc, other->m_entries_m_data, other->m_entries_m_size);
 	return apThis;
 }
 }   // namespace ns_hkRefCountedProperties_ctor_2
@@ -527,28 +527,28 @@ inline hkMemoryAllocator& getAllocator()
 
 struct Entry
 {
-    hkReferencedObject* object;
+    hkReferencedObject* m_object;
     unsigned long long value;
 };
 
-struct EntryArray
+struct hkArray_hkRefCountedProperties_Entry
 {
     Entry* m_data;
     int m_size;
     int m_capacityAndFlags;
 };
 
-void hkArray_hkRefCountedProperties_Entry_hkContainerHeapAllocator_dtor(EntryArray* array)
+void hkArray_hkRefCountedProperties_Entry_hkContainerHeapAllocator_dtor(hkArray_hkRefCountedProperties_Entry* array)
 {
     Entry* data = array->m_data;
     for (long long i = array->m_size - 1; i >= 0; --i)
     {
-        hkReferencedObject* object = data[i].object;
+        hkReferencedObject* object = data[i].m_object;
         if (object)
         {
             object->removeReference();
         }
-        data[i].object = 0;
+        data[i].m_object = 0;
     }
     array->m_size = 0;
     if (array->m_capacityAndFlags >= 0)
@@ -1257,12 +1257,12 @@ struct CountedObjectPtr
 {
 	void hkRefPtr_hkReferencedObject_setAndDontIncrementRefCount(CountedObject* a_object);
 
-	CountedObject* object;  // 00
+	CountedObject* m_pntr;  // 00
 };
 
 void CountedObjectPtr::hkRefPtr_hkReferencedObject_setAndDontIncrementRefCount(CountedObject* a_object)
 {
-	CountedObject* old = object;
+	CountedObject* old = m_pntr;
 	if (old && old != a_object && old->unk0A != 0) {
 		long* countWord = (long*)&old->refCount;
 		uint32_t expected;
@@ -1274,5 +1274,5 @@ void CountedObjectPtr::hkRefPtr_hkReferencedObject_setAndDontIncrementRefCount(C
 		if ((uint16_t)desired == 0)
 			old->deleteThisReferencedObject();
 	}
-	object = a_object;
+	m_pntr = a_object;
 }

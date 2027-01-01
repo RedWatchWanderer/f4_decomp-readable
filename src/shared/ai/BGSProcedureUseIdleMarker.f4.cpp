@@ -21,10 +21,10 @@
 namespace ns_BGSProcedureUseIdleMarkerExecState_ctor {
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 void TESObjectREFR_Events_RegisterForPickNewIdleEvent(BSTEventSink<TESPickNewIdleEvent>*);
-struct RefHandle {
-    unsigned int value;
-    RefHandle() : value(BSUntypedPointerHandle_21_5_hNull) {}
-    RefHandle(unsigned int handle) : value(handle) {}
+struct BSPointerHandle_TESObjectREFR {
+    unsigned int iBits;
+    BSPointerHandle_TESObjectREFR() : iBits(BSUntypedPointerHandle_21_5_hNull) {}
+    BSPointerHandle_TESObjectREFR(unsigned int handle) : iBits(handle) {}
 };
 struct PathRequestPointer {
     void* pointer;
@@ -38,7 +38,7 @@ class TESIdleForm;
 class BGSProcedureUseIdleMarkerExecState : public BGSTypedItem<BGSProcedureUseIdleMarkerExecState, IProcedureTreeExecState>, public BSTEventSink<TESPickNewIdleEvent> {
 public:
     bool bNewPackage;
-    RefHandle hActorRef, hTarget;
+    BSPointerHandle_TESObjectREFR hActorRef, hTarget;
     TESIdleForm* pCurrentIdle;
     int iPackageIdleNumber;
     PathRequestPointer spPathRequest;
@@ -372,23 +372,23 @@ public:
 
 template <class T> class NiPointer {
 public:
-  NiPointer() : ptr(0) {}
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    if (ptr)
-      ptr->DecRefCount();
+    if (m_pObject)
+      m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) {
-    T *pOld = ptr;
+    T *pOld = m_pObject;
     if (pOld != apObject) {
       if (apObject)
         apObject->IncRefCount();
-      ptr = apObject;
+      m_pObject = apObject;
       if (pOld)
         pOld->DecRefCount();
     }
     return *this;
   }
-  T *ptr;
+  T *m_pObject;
 };
 
 extern const ObjectHandle BSUntypedPointerHandle_21_5_hNull;
@@ -417,14 +417,14 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.ptr->refCount >> 11) != iIndex) {
+        ((unsigned)spSmartPointerOut.m_pObject->refCount >> 11) != iIndex) {
       spSmartPointerOut = 0;
       aHandle.value = BSUntypedPointerHandle_21_5_hNull.value;
     }
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.ptr != 0;
+  return spSmartPointerOut.m_pObject != 0;
 }
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -474,14 +474,14 @@ extern bool Actor_IsPathingComplete(const Actor *self) throw();
 class BGSProcessContext {
 public:
   struct Data {
-    Actor *pActor;
-  } *pData;
+    Actor *rProcessingActor;
+  } *rParams;
   void SetNodeSucceeded() throw();
 };
 
 class AITimeStamp {
 public:
-  float fTime;
+  float fTimeStamp;
 };
 class TESIdleForm;
 
@@ -561,15 +561,15 @@ void BGSProcedureUseIdleMarkerExecState::UpdateAtTarget(
   BSPointerHandleManagerInterface<TESObjectREFR,
                                   HandleManager>::GetSmartPointer(hTarget,
                                                                   sptarget);
-  Actor *actor = arContext.pData->pActor;
+  Actor *actor = arContext.rParams->rProcessingActor;
   AIProcess *process = actor->pCurrentProcess;
-  TESObjectREFR *target = sptarget.ptr;
+  TESObjectREFR *target = sptarget.m_pObject;
   if (!target)
     return;
   float radius = fAIMarkerDestinationRadius.uValue.f;
   if (!(TESObjectREFR_GetDistanceSqFromReference(actor, target, false, false, false) > radius * radius)) {
     if ((pCurrentIdle && !AIProcess_GetPickNewIdle(process)) || actor->GetFlag(31) ||
-        AllowIdleTimer.fTime - AITimer_fTimer > 0.0f)
+        AllowIdleTimer.fTimeStamp - AITimer_fTimer > 0.0f)
       return;
     BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>
         currentRequest;
@@ -584,8 +584,8 @@ void BGSProcedureUseIdleMarkerExecState::UpdateAtTarget(
                         static_cast<PathingRequest *>(currentRequest.ptr));
         }
       } else {
-        if (AllowIdleTimer.fTime <= -FLT_MAX)
-          AllowIdleTimer.fTime = AITimer_fTimer;
+        if (AllowIdleTimer.fTimeStamp <= -FLT_MAX)
+          AllowIdleTimer.fTimeStamp = AITimer_fTimer;
         BGSIdleMarker *pidleMark =
             static_cast<BGSIdleMarker *>(target->pObjectReference);
         bool bstartNewIdle = true;

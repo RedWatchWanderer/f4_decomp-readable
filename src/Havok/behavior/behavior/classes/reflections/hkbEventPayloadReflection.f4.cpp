@@ -134,7 +134,7 @@ public:
 
     void* hkbNamedEventPayload_scalar_deleting_dtor(unsigned int auiFlags);
 
-    hkStringPtr m_member10;
+    hkStringPtr m_name;
 };
 
 // The compiler-generated scalar deleting destructor, written out under the placeholder name.
@@ -199,8 +199,8 @@ public:
 
     void* hkbNamedStringEventPayload_scalar_deleting_dtor(unsigned int auiFlags);
 
-    hkStringPtr m_member10;
-    hkStringPtr m_member18;
+    hkStringPtr m_name;
+    hkStringPtr m_data;
 };
 
 // The compiler-generated vector deleting destructor, written out under the placeholder name.

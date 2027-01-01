@@ -10,7 +10,7 @@ class Sprite;
 class Value {
     char pad00[8];
 public:
-    unsigned int m_flags;   // +8
+    unsigned int Type;   // +8
     char pad0c[0x18];
 };
 
@@ -27,9 +27,9 @@ public:
 
 class Value {
 public:
-    int m_type;                 // +0x00
+    int Flags;                 // +0x00
     char pad04[4];
-    unsigned long long m_zero;  // +0x08
+    unsigned long long Bonus;  // +0x08
     void* m_obj;                // +0x10
     char pad18[8];
 private:
@@ -43,16 +43,16 @@ namespace AS3 {
 
 struct RootHolder {
     char pad00[0x18];
-    MovieRoot* m_movieRoot;             // +0x18
+    MovieRoot* pASMovieRoot;             // +0x18
 };
 
 struct IMEManager {
     char pad00[0x20];
-    RootHolder* m_rootHolder;           // +0x20
+    RootHolder* pMovie;           // +0x20
     char pad28[0x78];                   // to 0xa0
-    unsigned int m_unsupported;         // +0xa0
+    unsigned int UnsupportedIMEWindowsFlag;         // +0xa0
     char pad_a4[4];
-    void* m_pLog;                       // +0xa8
+    void* pLog;                       // +0xa8
     long long m_candidateListState;     // +0xb0 (8 bytes)
     ::Scaleform::GFx::Value m_candListVal;  // +0xb8
     char pad_d8[8];
@@ -92,18 +92,18 @@ Scaleform::GFx::Sprite* Scaleform::GFx::AS3::IMEManager::GetCandidateListSprite(
     typedef Scaleform::GFx::AS3::ObjHolder ObjHolder;
     typedef Scaleform::GFx::AS3::DispObj DispObj;
 
-    if ((m_candListVal.m_flags & 0x8f) == 1)
+    if ((m_candListVal.Type & 0x8f) == 1)
         return 0;
 
-    Scaleform::GFx::AS3::MovieRoot* root = m_rootHolder->m_movieRoot;
+    Scaleform::GFx::AS3::MovieRoot* root = pMovie->pASMovieRoot;
 
     ASValue pdestVal;
-    pdestVal.m_type = 0;
-    pdestVal.m_zero = 0;
+    pdestVal.Flags = 0;
+    pdestVal.Bonus = 0;
     root->GFxValue2ASValue(m_candListVal, &pdestVal);
 
     Sprite* result = 0;
-    int type = pdestVal.m_type;
+    int type = pdestVal.Flags;
     unsigned int low = (unsigned int)type & 0x1f;
     switch (low) {
     case 12: case 13: case 14: case 15:

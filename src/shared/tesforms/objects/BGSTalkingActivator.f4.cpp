@@ -20,7 +20,7 @@ class TESBoundObject;
 class BGSVoiceType;
 struct TESQuest {
     char questData[0xf6];
-    unsigned char priority;
+    unsigned char data_ucPriority;
 };
 class TESTopic {
 public:
@@ -32,10 +32,10 @@ public:
     char formData[0x20];
     TESTopic* pParentTopic;
 };
-struct RefHandle {
-    unsigned handle;
-    RefHandle() {}
-    RefHandle(const RefHandle& other) : handle(other.handle) {}
+struct BSPointerHandle_TESObjectREFR {
+    unsigned iBits;
+    BSPointerHandle_TESObjectREFR() {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& other) : iBits(other.iBits) {}
 };
 struct ReferenceOps {
     void (*formOperations[0x52])();
@@ -48,7 +48,7 @@ public:
     ReferenceOps* ops;
     char formData[0x18];
     BSHandleRefObject handleRef;
-    RefHandle GetHandle();
+    BSPointerHandle_TESObjectREFR GetHandle();
 };
 class Actor : public TESObjectREFR {
 public:
@@ -56,7 +56,7 @@ public:
     char actorData[0x2d0];
     AIProcess* pCurrentProcess;
     char combatData[0x74];
-    RefHandle hDialogueItemTarget;
+    BSPointerHandle_TESObjectREFR hDialogueItemTarget;
 };
 class PlayerCharacter : public Actor {
 public:
@@ -66,9 +66,9 @@ public:
 template<class T>
 class NiPointer {
 public:
-    T* ptr;
-    NiPointer() : ptr(0) {}
-    ~NiPointer() { if (ptr) ptr->handleRef.DecRefCount(); }
+    T* m_pObject;
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer() { if (m_pObject) m_pObject->handleRef.DecRefCount(); }
 };
 
 extern float AIProcess_GetGreetingTimer(AIProcess const *self);
@@ -77,7 +77,7 @@ extern class TESTopicInfo * BGSStoryTeller_GetRunningQuestTopicInfo(BGSStoryTell
 extern void AIProcess_SetGreetingTimer(AIProcess* self, float greetingTimer);
 extern bool AIProcess_ProcessGreet_DIALOGUE_TYPE(AIProcess *self, class Actor * apActor, int aeType, int aeSubtype, class TESObjectREFR * apTarget, class BGSDialogueBranch * apBranch, bool abForceSub, bool abStop, bool abQue, bool abSayCallBack);
 
-extern void AIProcess_SetTarget(AIProcess* self, Actor* apActor, RefHandle ahRef);
+extern void AIProcess_SetTarget(AIProcess* self, Actor* apActor, BSPointerHandle_TESObjectREFR ahRef);
 extern PlayerCharacter* pPlayer_2;
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
@@ -106,7 +106,7 @@ bool BGSTalkingActivator::Activate(TESObjectREFR* apItemActivated, TESObjectREFR
         if (playerInfo) {
             subtype = 0x76;
             TESTopicInfo* pnpcgreetinfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_GREETING, apItemActivated, pPlayer_2, 0, 0, 0);
-            if (pnpcgreetinfo && pnpcgreetinfo->pParentTopic->pOwnerQuest->priority > playerInfo->pParentTopic->pOwnerQuest->priority)
+            if (pnpcgreetinfo && pnpcgreetinfo->pParentTopic->pOwnerQuest->data_ucPriority > playerInfo->pParentTopic->pOwnerQuest->data_ucPriority)
                 subtype = 0x58;
         }
         AIProcess* process = pPlayer_2->GetCurrentProcess();

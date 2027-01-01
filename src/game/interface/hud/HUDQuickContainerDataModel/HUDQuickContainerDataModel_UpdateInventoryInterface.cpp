@@ -184,12 +184,12 @@ namespace InventoryUserUIUtils
             TESBoundObject* pObject;
         };
 
-        BSTArray<EquippedItem> EquippedItems;
-        int iEquippedItemValues[32];
+        BSTArray<EquippedItem> itemChangeComparator_ArmorRatingsA;
+        int itemChangeComparator_ArmorValuesA[32];
 
     public:
         ItemChangeComparator();
-        bool bSortByItemStats;
+        bool SortByCategory;
     };
 }
 
@@ -231,13 +231,13 @@ public:
                 }
             }
         }
-        bListUpdateQueued = false;
+        bEntriesInvalid = false;
     }
 
     uint8_t pad00[0x58];
     ObjectRefHandle hInventoryRef;
     uint8_t pad5c[0x1c];
-    bool bListUpdateQueued;
+    bool bEntriesInvalid;
 };
 
 class HUDQuickContainerDataModel
@@ -258,7 +258,7 @@ void HUDQuickContainerDataModel::UpdateInventoryInterface(ObjectRefHandle ahCont
         InvInterface.QueueListUpdate();
     }
 
-    if (InvInterface.bListUpdateQueued && !aShouldHideList) {
+    if (InvInterface.bEntriesInvalid && !aShouldHideList) {
         NiPointer<TESObjectREFR> spcontainerRef;
         ObjectRefHandleManager::GetSmartPointer(ahContainerRef, spcontainerRef);
         // Q14: the threshold is read into a local after the null test and before the count call (the game keeps it in edi
@@ -268,7 +268,7 @@ void HUDQuickContainerDataModel::UpdateInventoryInterface(ObjectRefHandle ahCont
         const bool sortByItemStats = spcontainerRef && (itemLimit = uQCInventorySortThreshold.uValue.u, spcontainerRef->GetInventoryItemCount() < itemLimit);
 
         InventoryUserUIUtils::ItemChangeComparator sorter;
-        sorter.bSortByItemStats = sortByItemStats;
+        sorter.SortByCategory = sortByItemStats;
         QuickContainerStackFilter validationFunctor;
         InvInterface.UpdateEntries(validationFunctor, sorter);
     }

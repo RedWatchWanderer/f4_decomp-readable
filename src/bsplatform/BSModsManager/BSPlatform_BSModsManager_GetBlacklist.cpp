@@ -45,17 +45,17 @@ public:
 template <class T, class Alloc>
 class BSTArray : public Alloc {
 public:
-    uint32_t size;
+    uint32_t iSize;
     uint32_t padSize;
     __forceinline void Clear() {
         T* p = static_cast<T*>(this->data);
         if (p) {
-            uint32_t n = size;
+            uint32_t n = iSize;
             for (uint32_t i = 0; i < n; ++i) {
                 p[i].~T();
             }
             this->Deallocate();
-            size = 0;
+            iSize = 0;
         }
     }
 };
@@ -81,9 +81,9 @@ public:
 
 class BSModsManager {
     void GetBlacklistSyncCallback(BNetResult aeRes, uint64_t auiReqId, const BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>& arIn, BNetResult* apOutRes, BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>* apOut);
-    bool IsReady() const { return pPlatform && pPlatform->bInitialized; }
+    bool IsReady() const { return pParent && pParent->bInitialized; }
 public:
-    BSBethesdaPlatform* pPlatform;
+    BSBethesdaPlatform* pParent;
 
     uint64_t GetBlacklistAsync(Fn_t aCb);
     BNetResult GetBlacklist(BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>& arOut);
@@ -96,7 +96,7 @@ BNetResult BSModsManager::GetBlacklist(BSTArray<BSStringT<char, -1, DynamicMemor
     arBlacklist.Clear();
     if (IsReady()) {
         uint64_t uirequestId = GetBlacklistAsync(std::bind(&BSModsManager::GetBlacklistSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult, &arBlacklist));
-        pPlatform->FlushRequest(uirequestId);
+        pParent->FlushRequest(uirequestId);
         return eresult;
     }
     return static_cast<BNetResult>(6);

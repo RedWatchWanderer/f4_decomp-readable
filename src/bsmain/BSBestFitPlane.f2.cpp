@@ -4,9 +4,9 @@
 
 // @f4 0x141cd4150  bsmain/BSBestFitPlane.cpp:120
 struct Eigen {
-    float vectors[3][3];
-    float diagonal[3];
-    float subdiagonal[3];
+    float mElement[3][3];
+    float m_afDiag[3];
+    float m_afSubd[3];
     bool QLAlgorithm();
 };
 
@@ -17,54 +17,54 @@ bool Eigen::QLAlgorithm()
         for (i1 = 0; i1 < 32; ++i1) {
             int split;
             for (split = i0; split <= 1; ++split) {
-                float fTmp = fabsf(diagonal[split]) + fabsf(diagonal[split + 1]);
-                if (fabsf(subdiagonal[split]) + fTmp == fTmp)
+                float fTmp = fabsf(m_afDiag[split]) + fabsf(m_afDiag[split + 1]);
+                if (fabsf(m_afSubd[split]) + fTmp == fTmp)
                     break;
             }
             if (split == i0)
                 break;
 
-            float fG = (diagonal[i0 + 1] - diagonal[i0]) /
-                          (2.0f * subdiagonal[i0]);
+            float fG = (m_afDiag[i0 + 1] - m_afDiag[i0]) /
+                          (2.0f * m_afSubd[i0]);
             float radius = sqrtf(fG * fG + 1.0f);
             if (fG < 0.0f)
-                fG = diagonal[split] - diagonal[i0] +
-                        subdiagonal[i0] / (fG - radius);
+                fG = m_afDiag[split] - m_afDiag[i0] +
+                        m_afSubd[i0] / (fG - radius);
             else
-                fG = diagonal[split] - diagonal[i0] +
-                        subdiagonal[i0] / (fG + radius);
+                fG = m_afDiag[split] - m_afDiag[i0] +
+                        m_afSubd[i0] / (fG + radius);
 
             float sine = 1.0f, cosine = 1.0f, correction = 0.0f;
             for (int col = split - 1; col >= i0; --col) {
-                float rotated = sine * subdiagonal[col];
-                float fB = cosine * subdiagonal[col];
+                float rotated = sine * m_afSubd[col];
+                float fB = cosine * m_afSubd[col];
                 if (fabsf(rotated) >= fabsf(fG)) {
                     cosine = fG / rotated;
                     radius = sqrtf(cosine * cosine + 1.0f);
-                    subdiagonal[col + 1] = rotated * radius;
+                    m_afSubd[col + 1] = rotated * radius;
                     sine = 1.0f / radius;
                     cosine *= sine;
                 } else {
                     sine = rotated / fG;
                     radius = sqrtf(sine * sine + 1.0f);
-                    subdiagonal[col + 1] = fG * radius;
+                    m_afSubd[col + 1] = fG * radius;
                     cosine = 1.0f / radius;
                     sine *= cosine;
                 }
-                fG = diagonal[col + 1] - correction;
-                radius = (diagonal[col] - fG) * sine + 2.0f * fB * cosine;
+                fG = m_afDiag[col + 1] - correction;
+                radius = (m_afDiag[col] - fG) * sine + 2.0f * fB * cosine;
                 correction = sine * radius;
-                diagonal[col + 1] = fG + correction;
+                m_afDiag[col + 1] = fG + correction;
                 fG = cosine * radius - fB;
                 for (int row = 0; row < 3; ++row) {
-                    float next = vectors[row][col + 1];
-                    vectors[row][col + 1] = sine * vectors[row][col] + cosine * next;
-                    vectors[row][col] = cosine * vectors[row][col] - sine * next;
+                    float next = mElement[row][col + 1];
+                    mElement[row][col + 1] = sine * mElement[row][col] + cosine * next;
+                    mElement[row][col] = cosine * mElement[row][col] - sine * next;
                 }
             }
-            diagonal[i0] -= correction;
-            subdiagonal[i0] = fG;
-            subdiagonal[split] = 0.0f;
+            m_afDiag[i0] -= correction;
+            m_afSubd[i0] = fG;
+            m_afSubd[split] = 0.0f;
         }
         if (i1 == 32)
             return false;

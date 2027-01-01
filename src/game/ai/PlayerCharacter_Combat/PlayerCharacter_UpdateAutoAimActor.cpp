@@ -58,7 +58,7 @@ public:
     bool GetAppCulled() const { return ((m_uFlags >> 39) & 1) != 0; }   // Q14: the culled flag, bit 39 of the flags
 
     NiAVObject* m_pParent;          // 0x10
-    uint64_t m_spControllers_m_pObject;
+    uint64_t m_spControllers;
     uint64_t pExtra;
     uint64_t m_pkParent;
     NiTransform m_kLocal;           // 0x30
@@ -66,7 +66,7 @@ public:
     NiTransform m_kPreviousWorld;   // 0xb0
     uint64_t unk0f0;
     uint64_t unk0f8;
-    uint64_t m_spCollisionObject_m_pObject;
+    uint64_t m_spCollisionObject;
     uint64_t m_uFlags;              // 0x108
 };
 
@@ -132,7 +132,7 @@ public:
     uint64_t m_kChildren_m_pBase;
     uint64_t unk130;
     uint64_t unk138;
-    NiCamera* pCamera;   // 0x140
+    NiCamera* spCamera;   // 0x140
 };
 
 // the scene graph that holds the main camera
@@ -174,9 +174,9 @@ public:
     uint64_t unk020;
     uint64_t unk028;
     uint64_t spBehaviorInterface_m_pntr;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
+    uint64_t CharProxyManagerLock;
+    uint64_t CharRigidBodyManagerLock;
+    uint64_t StepListenerALock;
     uint64_t unk050;
     uint64_t unk058;
     hkRefPtr<hknpBSWorld> spWorldNP;   // 0x60
@@ -354,8 +354,8 @@ class hknpCollisionQueryCollector : public hkBaseObject
 public:
     virtual ~hknpCollisionQueryCollector() {}
 
-    hkUint32 uiHints;
-    hkSimdReal earlyOutHitFraction;
+    hkUint32 m_hints;
+    hkSimdReal m_earlyOutThreshold;
 };
 
 class hknpClosestHitCollector : public hknpCollisionQueryCollector
@@ -373,8 +373,8 @@ public:
     SpecificItemCollector(Actor* apActor);
     virtual ~SpecificItemCollector() {}
 
-    CFilter filter;
-    hkUint32 uiUnknown94;
+    CFilter iFilter;
+    hkUint32 fMinHitFraction;
 };
 
 class bhkPickData
@@ -559,7 +559,7 @@ public:
     uint8_t unk2cc;
     uint8_t unk2cd;
     uint8_t WeaponData_cAccuracyBonus;
-    signed char cWeaponType;   // 0x2cf
+    signed char WeaponData_eType;   // 0x2cf
 };
 
 template<class T> class BGSObjectInstanceT
@@ -746,7 +746,7 @@ public:
     uint64_t unk048;
     uint64_t unk050;
     uint64_t unk058;
-    uint64_t unk060;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk070;
     uint64_t unk078;
@@ -870,7 +870,7 @@ public:
     uint64_t AVStorage_ModifiersA_pBuffer;
     uint64_t unk358;
     uint64_t unk360;
-    uint64_t unk368;
+    uint64_t AVStorage_AVLock;
     uint64_t pExclusiveBranch;
     uint64_t unk378;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hCurrentCombatTarget;   // 0x380
@@ -1012,8 +1012,8 @@ class PlayerAutoAimActorEvent;
 template<class T> class BSTOptional
 {
 public:
-    bool HasValue() const { return bHasValue; }
-    bool operator==(const T& arValue) const { return HasValue() && Value == arValue; }
+    bool HasValue() const { return hasValue; }
+    bool operator==(const T& arValue) const { return HasValue() && AlignedBuffer == arValue; }
     bool SetValueIfDifferent(const T& arValue)
     {
         const bool bDifferent = !(*this == arValue);
@@ -1025,17 +1025,17 @@ public:
     {
         if (HasValue())
         {
-            Value = arValue;
+            AlignedBuffer = arValue;
         }
         else
         {
-            new (&Value) T(arValue);
-            bHasValue = true;
+            new (&AlignedBuffer) T(arValue);
+            hasValue = true;
         }
     }
 
-    T Value;          // 0x0
-    bool bHasValue;   // 0x4
+    T AlignedBuffer;          // 0x0
+    bool hasValue;   // 0x4
 };
 
 template<class T> class BSTValueEventSource
@@ -1047,13 +1047,13 @@ public:
     bool SetValueIfDifferent(const unsigned int& arValue)
     {
         BSAutoLock<BSSpinLock> lock(DataLock);
-        const bool bDifferent = Value.SetValueIfDifferent(arValue);
+        const bool bDifferent = OptionalValue.SetValueIfDifferent(arValue);
         if (bDifferent)
             BroadcastEvent();
         return bDifferent;
     }
 
-    BSTOptional<unsigned int> Value;   // 0x8
+    BSTOptional<unsigned int> OptionalValue;   // 0x8
     BSSpinLock DataLock;               // 0x10
 };
 
@@ -1116,8 +1116,8 @@ public:
     uint64_t unk610;
     uint64_t unk618;
     uint64_t unk620;
-    uint64_t unk628;
-    uint64_t unk630;
+    uint64_t ActorToDisplayOnHUDLock;
+    uint64_t QuestTargetLock;
     uint64_t unk638;
     uint64_t unk640;
     uint64_t unk648;
@@ -1233,7 +1233,7 @@ public:
     uint64_t unk9b8;
     uint64_t pFlightMountPathingSolution;
     uint64_t pFlightMountPreloadCell;
-    uint64_t unk9d0;
+    uint64_t MagicFailureSound;
     uint64_t RumorTopicInfoList_pBuffer;
     uint64_t unk9e0;
     uint64_t unk9e8;
@@ -1248,7 +1248,7 @@ public:
     uint64_t unka30;
     uint64_t spAutoAimDebugSphere_m_pObject;
     uint64_t pCurrHolotape;
-    uint64_t unka48;
+    uint64_t soundHand;
     uint64_t unka50;
     uint64_t unka58;
     uint64_t unka60;
@@ -1276,8 +1276,8 @@ public:
     uint64_t unkb10;
     uint64_t unkb18;
     uint64_t unkb20;
-    uint64_t unkb28;
-    uint64_t unkb30;
+    uint64_t PlayerCurrentCommandType_OptionalValue;
+    uint64_t PlayerCurrentCommandType_DataLock;
     uint64_t GrabSpringA_pBuffer;
     uint64_t unkb40;
     uint64_t unkb48;
@@ -1356,7 +1356,7 @@ public:
     uint64_t unkd90;
     uint64_t pLastUsedPowerArmorMarkerPath;
     uint64_t pLastUsedThrownWeapon;
-    uint64_t unkda8;
+    uint64_t hPowerArmorInteriorSoundHandle;
     uint64_t LockedTerminalsA_pBuffer;
     uint64_t unkdb8;
     uint64_t unkdc0;
@@ -1548,7 +1548,7 @@ void PlayerCharacter::UpdateAutoAimActor(float afMaxDistanceOverride, bool abScr
     }
     float fpickDistance = afMaxDistanceOverride > 0.0f ? afMaxDistanceOverride : fAutoAimMaxDistance.uValue.f;
     float fBestDistanceSq = fpickDistance * fpickDistance;
-    NiCamera* pCamera = Main_spWorldRoot->pCamera;
+    NiCamera* pCamera = Main_spWorldRoot->spCamera;
     float fScreenPercentage = abScreenPercentageOverride ? fAutoAimScreenPercentageOverride.uValue.f : fAutoAimScreenPercentage.uValue.f;
     float fBestX = 1.0f;
     float fBestY = 1.0f;
@@ -1703,7 +1703,7 @@ void PlayerCharacter::UpdateAutoAimActor(float afMaxDistanceOverride, bool abScr
         }
     }
     bool bWeaponReady = spPickedRef && spPickedRef == pBestActor && QWeapon().pObject
-        && static_cast<unsigned int>(QWeapon().pObject->cWeaponType + 1) > 7;
+        && static_cast<unsigned int>(QWeapon().pObject->WeaponData_eType + 1) > 7;
     if (bWeaponReady)
         bAutoAimWeaponReady = true;
     else

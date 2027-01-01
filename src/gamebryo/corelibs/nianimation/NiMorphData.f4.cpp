@@ -31,7 +31,7 @@ class NiStream
 public:
     void Read(void* buffer, unsigned int size)
     {
-        NiBinaryStream* input = binaryInput;
+        NiBinaryStream* input = m_pkIstr;
         input->m_uiAbsoluteCurrentPos += input->Read(buffer, size);
     }
 
@@ -39,7 +39,7 @@ private:
     // src: reasoned names for the stream state preceding its binary input
     void* vtable;
     void* streamState[114];
-    NiBinaryStream* binaryInput;
+    NiBinaryStream* m_pkIstr;
 };
 
 // src: reasoned name, a member initialized separately within each morph target
@@ -58,12 +58,12 @@ private:
 // src: reasoned name, one set of vertex data and animation keys for a morph
 struct MorphTarget
 {
-    void* vertices;
-    BSFixedString name;
-    unsigned int keyCount;
-    void* keys;
+    void* m_aTargetVerts;
+    BSFixedString m_kName;
+    unsigned int m_fLegacyWeight;
+    void* m_spLegacyInterpolator;
 
-    MorphTarget() throw() : vertices(NULL), keyCount(0), keys(NULL) {}
+    MorphTarget() throw() : m_aTargetVerts(NULL), m_fLegacyWeight(0), m_spLegacyInterpolator(NULL) {}
     ~MorphTarget();
 
     static void* operator new[](size_t size) throw()

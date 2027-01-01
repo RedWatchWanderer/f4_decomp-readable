@@ -49,10 +49,10 @@ namespace ns_BSFaceGenAnimationData_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -62,10 +62,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BSFaceGenAnimationData_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -80,16 +80,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int BSFaceGenAnimationData_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -113,8 +113,8 @@ public:
 };
 
 struct Callback {
-    bool*              result;   // 00
-    Checker* checker;  // 08
+    bool*              bres;   // 00
+    Checker* __this;  // 08
 
     uint32_t BSFaceGenAnimationData_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
@@ -122,7 +122,7 @@ struct Callback {
 uint32_t Callback::BSFaceGenAnimationData_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
-        *result &= checker->Unk04(a_item);
+        *bres &= __this->Unk04(a_item);
     }
     return 1;
 }
@@ -134,10 +134,10 @@ extern const float fDefaultEmotionTransitionTime_uValue_str;
 class LipSynchAnim
 {
 public:
-    float GetDuration() const { return frameCount * 0.033333335f; }
+    float GetDuration() const { return iNumFrames * 0.033333335f; }
 
 private:
-    unsigned int frameCount;
+    unsigned int iNumFrames;
 };
 
 namespace LipSynchAnimDB
@@ -231,8 +231,8 @@ template <class EntryT, class DB>
 class RHandleType
 {
 public:
-    bool IsReady() const { return entry && entry->IsReady(); }
-    EntryT* entry;
+    bool IsReady() const { return pEntry && pEntry->IsReady(); }
+    EntryT* pEntry;
 };
 }
 
@@ -243,16 +243,16 @@ public:
 
     void Reset()
     {
-        soundID = -1;
-        hasCachedState = false;
-        playbackState = 0;
+        iSoundID = -1;
+        bAssumeSuccess = false;
+        eState = 0;
     }
     bool IsPlaying() const;
 
 private:
-    unsigned int soundID;
-    bool hasCachedState;
-    unsigned char playbackState;
+    unsigned int iSoundID;
+    bool bAssumeSuccess;
+    unsigned char eState;
 };
 
 extern "C" bool BSSoundHandle_IsValid(const BSSoundHandle*);
@@ -285,31 +285,31 @@ private:
 
     typedef BSResource::RHandleType<BSResource::LipEntry, BSResource::LipEntryDB> LipHandle;
     unsigned char animationData[0x2A0];
-    float lipTime;
+    float fCurrentSpeechTime;
     FaceEmotionalIdles::InstanceData emotionalIdle;
-    LipHandle lipAnim;
-    BSSoundHandle lipSound;
-    BSFixedString emotionalExpression;
+    LipHandle hLipSynchAnim;
+    BSSoundHandle hCurrentSound;
+    BSFixedString sExpression;
     unsigned char eyeTrackingState[8];
-    LipState lipState;
+    LipState ucLipSynchState;
 };
 
 // src: PC_PDB_2019 0x140668040
 void BSFaceGenAnimationData::ReleaseLipHandleIfFinished()
 {
-    if (lipAnim.IsReady() && !lipSound.IsPlaying() && !BSSoundHandle_IsValid(&lipSound)) {
-        if (!(lipAnim.entry->data->GetDuration() >= lipTime)) {
-            BSResource::LipEntry* entry = lipAnim.entry;
+    if (hLipSynchAnim.IsReady() && !hCurrentSound.IsPlaying() && !BSSoundHandle_IsValid(&hCurrentSound)) {
+        if (!(hLipSynchAnim.pEntry->data->GetDuration() >= fCurrentSpeechTime)) {
+            BSResource::LipEntry* entry = hLipSynchAnim.pEntry;
             if (entry) {
-                lipAnim.entry = 0;
+                hLipSynchAnim.pEntry = 0;
                 BSResource::LipEntryDB* db = BSResource::LipEntryDB::GetSingleton();
                 if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(entry)) {
                     db->releaseQueue.Push(entry, 1);
                 }
             }
-            lipSound.Reset();
-            lipState = kFadingOut;
-            FaceEmotionalIdles::TransitionToState(emotionalExpression, emotionalIdle, fDefaultEmotionTransitionTime_uValue_str);
+            hCurrentSound.Reset();
+            ucLipSynchState = kFadingOut;
+            FaceEmotionalIdles::TransitionToState(sExpression, emotionalIdle, fDefaultEmotionTransitionTime_uValue_str);
         }
     }
 }
@@ -341,19 +341,19 @@ extern float fBlinkDownTimeRecip,
 extern unsigned uFGBlinkLeftEyeMorphIndex_uValue_str,
     uFGBlinkRightEyeMorphIndex_uValue_str; // left and right eye morph indices
 extern float BSRandom_Float(float minimum, float maximum);
-struct FaceDialogue {
-  unsigned state[3];
-  unsigned flags;
+struct BSResource_Entry {
+  unsigned NameID[3];
+  unsigned Ctrl;
 };
 struct BSFaceGenAnimationData {
   char controller[0x18];
   float morphs[164];
-  enum BlinkState { Waiting, Closing, Opening, Reset, Forced } blinkState;
-  float blinkTimer, openValue;
+  enum BlinkState { Waiting, Closing, Opening, Reset, Forced } eBlinkState;
+  float fBlinkTime, fLidsFollowingEyes;
   char state[12];
-  FaceDialogue *dialogue;
+  BSResource_Entry *hLipSynchAnim;
   char modes[19];
-  bool forceClosed;
+  bool bDead;
   void setMorph(unsigned index, float weight) {
     morphs[index] = !(0.0f <= weight) ? 0.0f : weight;
   }
@@ -363,23 +363,23 @@ struct BSFaceGenAnimationData {
 // src: settings fBlinkDownTime, fBlinkUpTime, bAllowBlinksDuringSpeech
 void BSFaceGenAnimationData::UpdateBlinking(float afDeltaTime) {
   if (afDeltaTime > 0.0f && BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->enabled && bConstantsAllowForBlinking) {
-    float timer = blinkTimer;
-    switch (blinkState) {
+    float timer = fBlinkTime;
+    switch (eBlinkState) {
     case BSFaceGenAnimationData::Waiting:
-      if (dialogue) {
-        unsigned state = dialogue->flags & 0x70000000;
+      if (hLipSynchAnim) {
+        unsigned state = hLipSynchAnim->Ctrl & 0x70000000;
         if ((state == 0x30000000 || state == 0x40000000) && !bAllowBlinksDuringSpeech_uValue_str)
           break;
       }
       if (timer > afDeltaTime)
         timer -= afDeltaTime;
       else {
-        blinkState = BSFaceGenAnimationData::Closing;
+        eBlinkState = BSFaceGenAnimationData::Closing;
         timer = fBlinkDownTime_uValue_str;
       }
       {
         float maxValue = fFGBlinkClosedValue_uValue_str;
-        float value = interpolate(openValue, maxValue, 0.0f);
+        float value = interpolate(fLidsFollowingEyes, maxValue, 0.0f);
         float weight = clampedBlinkWeight(value, maxValue);
         setMorph(uFGBlinkLeftEyeMorphIndex_uValue_str, weight);
         setMorph(uFGBlinkRightEyeMorphIndex_uValue_str, weight);
@@ -392,11 +392,11 @@ void BSFaceGenAnimationData::UpdateBlinking(float afDeltaTime) {
         amount -= fBlinkDownTimeRecip * timer;
       } else {
         timer = fBlinkUpTime_uValue_str;
-        blinkState = BSFaceGenAnimationData::Opening;
+        eBlinkState = BSFaceGenAnimationData::Opening;
       }
       {
         float maxValue = fFGBlinkClosedValue_uValue_str;
-        float value = interpolate(openValue, maxValue, amount);
+        float value = interpolate(fLidsFollowingEyes, maxValue, amount);
         float weight = clampedBlinkWeight(value, maxValue);
         setMorph(uFGBlinkLeftEyeMorphIndex_uValue_str, weight);
         setMorph(uFGBlinkRightEyeMorphIndex_uValue_str, weight);
@@ -410,17 +410,17 @@ void BSFaceGenAnimationData::UpdateBlinking(float afDeltaTime) {
         amount = fBlinkUpTimeRecip * timer;
       } else {
         timer = BSRandom_Float(fBlinkDelayMin_uValue_str, fBlinkDelayMax_uValue_str);
-        blinkState = BSFaceGenAnimationData::Waiting;
+        eBlinkState = BSFaceGenAnimationData::Waiting;
       }
       BlinkEyes(amount);
       break;
     }
     case BSFaceGenAnimationData::Reset:
       timer = BSRandom_Float(fBlinkDelayMin_uValue_str, fBlinkDelayMax_uValue_str);
-      blinkState = BSFaceGenAnimationData::Waiting;
+      eBlinkState = BSFaceGenAnimationData::Waiting;
       break;
     case BSFaceGenAnimationData::Forced:
-      if (forceClosed) {
+      if (bDead) {
         float amount = 1.0f;
         if (timer > afDeltaTime) {
           timer -= afDeltaTime;
@@ -429,11 +429,11 @@ void BSFaceGenAnimationData::UpdateBlinking(float afDeltaTime) {
         BlinkEyes(amount);
       } else {
         timer = fBlinkUpTime_uValue_str;
-        blinkState = BSFaceGenAnimationData::Opening;
+        eBlinkState = BSFaceGenAnimationData::Opening;
       }
       break;
     }
-    blinkTimer = timer;
+    fBlinkTime = timer;
   }
 }
 }   // namespace ns_BSFaceGenAnimationData_UpdateBlinking
@@ -449,8 +449,8 @@ struct FaceGenResource;
 struct ResourceReleaseQueue
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pHead;
+    uint64_t ppTail;
 };
 
 // The two release queues the resource manager alternates between.
@@ -585,7 +585,7 @@ struct BSFaceGenAnimationData
     uint8_t unk000[0x2a4];
     uint8_t field2a4;
     uint8_t unk2a5[0x2d0 - 0x2a5];
-    uint8_t target2d0;
+    void* sExpression;
     bool TransitionToExpression(void* arg);
 };
 
@@ -600,7 +600,7 @@ bool BSFaceGenAnimationData::TransitionToExpression(void* arExpression)
     if (result == -1)
         return true;
     if (result == 0)
-        BSFixedString_operator_assign(&target2d0, arExpression);
+        BSFixedString_operator_assign(&sExpression, arExpression);
     else
         return false;
     return true;
@@ -613,7 +613,7 @@ struct BSFaceGenAnimationData;
 struct BSFaceGenAnimationData
 {
     uint8_t pad0[0x2a4];
-    unsigned char m8; // +0x8
+    unsigned char EmotionalIdleHandle[0x4]; // +0x8
     void GetEmotionalExpression();
 };
 
@@ -621,7 +621,7 @@ void FaceEmotionalIdles_GetCurrentExpression(void*);
 
 void BSFaceGenAnimationData::GetEmotionalExpression()
 {
-    FaceEmotionalIdles_GetCurrentExpression(&m8);
+    FaceEmotionalIdles_GetCurrentExpression(EmotionalIdleHandle);
 }
 
 // @f4 0x140668e70  shared/facegen/BSFaceGenAnimationData.cpp:588
@@ -667,7 +667,7 @@ extern "C" void BSFaceGenAnimationData_SetLipSynchAnimResource(BSFaceGenAnimatio
 struct BlinkStateOwner
 {
     uint8_t unk000[0x2a8];
-    int32_t blinkState;
+    int32_t eBlinkState;
 };
 
 
@@ -680,7 +680,7 @@ const char* BSFaceGenAnimationData_GetBlinkStateString(BlinkStateOwner* owner)
     pBlinkStateString[3] = "NoBlink_LookingDown";
     pBlinkStateString[4] = "BlinkDead";
     pBlinkStateString[5] = "PreDead";
-    return pBlinkStateString[owner->blinkState];
+    return pBlinkStateString[owner->eBlinkState];
 }
 
 // @f4 0x140668fa0  shared/facegen/BSFaceGenAnimationData.cpp:472
@@ -690,28 +690,28 @@ extern float fBlendOutTimeAtEndOfLine_uValue_str;
 
 struct UpdateChannelsFromLipFile
 {
-    uint64_t unknown000;
-    uint64_t unknown008;
-    uint64_t unknown010;
-    uint64_t unknown018;
-    uint32_t unknown020;
-    float unknown024;
-    float unknown028;
-    float unknown02c;
-    uint32_t unknown030;
+    uint64_t hLip;
+    uint64_t hSound;
+    uint64_t pSpeechChannelData;
+    uint64_t pEmotionalData;
+    uint32_t uiNumChannels;
+    float fCurrentTime;
+    float fBlendInTime;
+    float fBlendOutTime;
+    uint32_t eSex;
 };
 
 UpdateChannelsFromLipFile* BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_BSFaceGenAnimationData(UpdateChannelsFromLipFile* object, uint64_t arhLip, uint64_t ahSound, uint64_t apSpeechChannelData, uint32_t auiNumChannels, float afCurrentSpeechTime)
 {
-    object->unknown000 = arhLip;
-    object->unknown008 = ahSound;
-    object->unknown010 = apSpeechChannelData;
-    object->unknown018 = 0;
-    object->unknown020 = auiNumChannels;
-    object->unknown024 = afCurrentSpeechTime;
-    object->unknown028 = fBlendInTimeAtStartOfLine_uValue_str;
-    object->unknown02c = fBlendOutTimeAtEndOfLine_uValue_str;
-    object->unknown030 = 0;
+    object->hLip = arhLip;
+    object->hSound = ahSound;
+    object->pSpeechChannelData = apSpeechChannelData;
+    object->pEmotionalData = 0;
+    object->uiNumChannels = auiNumChannels;
+    object->fCurrentTime = afCurrentSpeechTime;
+    object->fBlendInTime = fBlendInTimeAtStartOfLine_uValue_str;
+    object->fBlendOutTime = fBlendOutTimeAtEndOfLine_uValue_str;
+    object->eSex = 0;
     return object;
 }
 }   // namespace ns_BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_BSFaceGenAnimationData
@@ -723,28 +723,28 @@ extern float fBlendOutTimeAtEndOfLine_uValue_str;
 
 struct UpdateChannelsFromLipFile
 {
-    uint64_t field000;
-    uint64_t field008;
-    uint64_t field010;
-    uint64_t field018;
-    uint32_t field020;
-    float field024;
-    float field028;
-    float field02c;
-    uint32_t field030;
+    uint64_t hLip;
+    uint64_t hSound;
+    uint64_t pSpeechChannelData;
+    uint64_t pEmotionalData;
+    uint32_t uiNumChannels;
+    float fCurrentTime;
+    float fBlendInTime;
+    float fBlendOutTime;
+    uint32_t eSex;
 };
 
 UpdateChannelsFromLipFile* BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_SEX(UpdateChannelsFromLipFile* object, uint64_t arhLip, uint64_t ahSound, uint64_t apSpeechChannelData, uint32_t auiNumChannels, float afCurrentSpeechTime, uint64_t apEmotionalData, uint32_t aeSex)
 {
-    object->field000 = arhLip;
-    object->field008 = ahSound;
-    object->field010 = apSpeechChannelData;
-    object->field018 = apEmotionalData;
-    object->field020 = auiNumChannels;
-    object->field024 = afCurrentSpeechTime;
-    object->field028 = fBlendInTimeAtStartOfLine_uValue_str;
-    object->field02c = fBlendOutTimeAtEndOfLine_uValue_str;
-    object->field030 = aeSex;
+    object->hLip = arhLip;
+    object->hSound = ahSound;
+    object->pSpeechChannelData = apSpeechChannelData;
+    object->pEmotionalData = apEmotionalData;
+    object->uiNumChannels = auiNumChannels;
+    object->fCurrentTime = afCurrentSpeechTime;
+    object->fBlendInTime = fBlendInTimeAtStartOfLine_uValue_str;
+    object->fBlendOutTime = fBlendOutTimeAtEndOfLine_uValue_str;
+    object->eSex = aeSex;
     return object;
 }
 }   // namespace ns_BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_SEX
@@ -992,10 +992,10 @@ namespace ns_BSFaceGenAnimationData_lambda_10572e4a_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1005,10 +1005,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BSFaceGenAnimationData_lambda_10572e4a_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }

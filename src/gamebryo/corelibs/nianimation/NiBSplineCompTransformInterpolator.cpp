@@ -39,17 +39,17 @@ struct SplineInterp;
 
 struct TransformInterpArg {
     char pad00[0x398];
-    SplineInterp* spline;
+    SplineInterp* m_pkIstr;
 };
 
 struct TransformInterp {
     char pad00[0x60];
-    char buffer[0x18];
+    char m_afCompScalars[0x18];
 };
 
 struct SplineInterp {
     void** vtable;
-    int64_t total;
+    int64_t m_uiAbsoluteCurrentPos;
 };
 
 typedef int64_t (*SplineFn)(SplineInterp*, void*, unsigned int);
@@ -59,8 +59,8 @@ void NiBSplineTransformInterpolator_LoadBinary(TransformInterp*, TransformInterp
 void NiBSplineCompTransformInterpolator_LoadBinary(TransformInterp* self, TransformInterpArg* kStream)
 {
     NiBSplineTransformInterpolator_LoadBinary(self, kStream);
-    SplineInterp* spline = kStream->spline;
-    spline->total += ((SplineFn)spline->vtable[5])(spline, self->buffer, 0x18u);
+    SplineInterp* spline = kStream->m_pkIstr;
+    spline->m_uiAbsoluteCurrentPos += ((SplineFn)spline->vtable[5])(spline, self->m_afCompScalars, 0x18u);
 }
 
 // @f4 0x141c37e70  gamebryo/corelibs/nianimation/NiBSplineCompTransformInterpolator.cpp:213
@@ -108,7 +108,7 @@ public:
 struct NiStream
 {
     unsigned char pad000[0x3a0];
-    NiBinaryStream* file;
+    NiBinaryStream* m_pkOstr;
 };
 
 class NiBSplineTransformInterpolator
@@ -125,14 +125,14 @@ public:
     void SaveBinary(NiStream* a_stream);
 
     unsigned char pad008[0x58];
-    unsigned char compressionData[0x18];
+    unsigned char m_afCompScalars[0x18];
 };
 
 void NiBSplineCompTransformInterpolator::SaveBinary(NiStream* kStream)
 {
     NiBSplineTransformInterpolator::SaveBinary(kStream);
-    NiBinaryStream* file = kStream->file;
-    file->m_uiAbsoluteCurrentPos += file->Write(compressionData, sizeof(compressionData));
+    NiBinaryStream* file = kStream->m_pkOstr;
+    file->m_uiAbsoluteCurrentPos += file->Write(m_afCompScalars, sizeof(m_afCompScalars));
 }
 }   // namespace ns_NiBSplineCompTransformInterpolator_SaveBinary
 

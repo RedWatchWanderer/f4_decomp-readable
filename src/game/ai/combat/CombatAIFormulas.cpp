@@ -65,16 +65,16 @@ namespace ns_CombatAIFormulas_CalcOffensiveMult {
 class Actor;
 // The object passed in is forwarded unchanged to the helper; its result carries a
 // float at offset 0x20 which is returned to the caller.
-struct ResultWithFloatAt20 {
+struct TESCombatStyle {
     char pad[0x20];
-    float value;
+    float GeneralData_fOffensiveMult;
 };
 
-extern "C" ResultWithFloatAt20* Actor_GetCombatStyle(void* object);
+extern "C" TESCombatStyle* Actor_GetCombatStyle(void* object);
 
 // CombatAIFormulas_CalcOffensiveMult: name unknown (flagged Q9).
 float CombatAIFormulas_CalcOffensiveMult(Actor* apActor) {
-    return Actor_GetCombatStyle(apActor)->value;
+    return Actor_GetCombatStyle(apActor)->GeneralData_fOffensiveMult;
 }
 }   // namespace ns_CombatAIFormulas_CalcOffensiveMult
 
@@ -144,31 +144,31 @@ namespace ns_CombatAIFormulas_CalcModifiedOffensiveMultOffset {
 struct Actor;
 struct MovementType;
 
-struct MovementTuning
+struct TESCombatStyle
 {
     const void* vtable;
     uint32_t referenceCount;
     const char* name;
     MovementType* type;
-    float scale;
-    float offset;
+    float GeneralData_fOffensiveMult;
+    float GeneralData_fDefensiveMult;
 };
 
 extern float fCombatGroupOffensiveMultMin_uValue_str;
-const MovementTuning* Actor_GetCombatStyle(const Actor* actor);
+const TESCombatStyle* Actor_GetCombatStyle(const Actor* actor);
 float CombatAIFormulas_CalcGroupOffensiveMult(const Actor* actor);
 
 float CombatAIFormulas_CalcModifiedOffensiveMultOffset(Actor* apActor)
 {
-    const float scale = Actor_GetCombatStyle(apActor)->scale;
+    const float scale = Actor_GetCombatStyle(apActor)->GeneralData_fOffensiveMult;
     float movement = CombatAIFormulas_CalcGroupOffensiveMult(apActor);
     const float minimum = fCombatGroupOffensiveMultMin_uValue_str;
     if (!(movement > minimum))
     {
         movement = minimum;
     }
-    const MovementTuning* tuning = Actor_GetCombatStyle(apActor);
-    return movement * scale - tuning->offset;
+    const TESCombatStyle* tuning = Actor_GetCombatStyle(apActor);
+    return movement * scale - tuning->GeneralData_fDefensiveMult;
 }
 }   // namespace ns_CombatAIFormulas_CalcModifiedOffensiveMultOffset
 
@@ -208,11 +208,11 @@ bool CombatTargetLocation_CheckAngle(const CombatTargetLocation* pLoc, const NiP
 class Actor {
 public:
     uint8_t unk000[0x14];
-    uint32_t uiHandle;
+    uint32_t iFormID;
     uint8_t unk018[0xd0 - 0x18];
     NiPoint3 kLocation;
     uint8_t unkdc[0x380 - 0xdc];
-    uint32_t uiProcessStamp;
+    uint32_t hCurrentCombatTarget;
     uint8_t unk384[0x490 - 0x384];
 };
 class PlayerCharacter : public Actor {
@@ -238,13 +238,13 @@ public:
 float CombatAIFormulas::CalcGroupOffensiveMult(const Actor* apActor)
 {
     float fMult = real_3f800000;
-    if (apActor->uiProcessStamp == hPlayer_2 && pPlayer_2->uiGroupCount > 1) {
+    if (apActor->hCurrentCombatTarget == hPlayer_2 && pPlayer_2->uiGroupCount > 1) {
         TESCombatStyle* pStyle = Actor_GetCombatStyle(apActor);
         if (pStyle->fOffensiveMult < fMult) {
             float fCone = DEG_1_CombatAIFormulas * fCombatGroupOffensiveMultMinimumAngle_uValue_str * 2.0f;
             if (Actor_IsPointInAimCone(pPlayer_2, apActor->kLocation, fCone)) {
                 ActorHandle kHandle;
-                uint32_t uiPlayerID = pPlayer_2->uiHandle;
+                uint32_t uiPlayerID = pPlayer_2->iFormID;
                 CombatTargetLocation* ptargetLocation = CombatTargetMap_GetReservedTargetLocation(BSTSingletonSDMBase_pinstanceS_CombatTargetMap, uiPlayerID, *BSPointerHandleManagerInterface_Actor_HandleManager_GetCurrentHandle(&kHandle, apActor));
                 if (ptargetLocation) {
                     if (!CombatTargetLocation_CheckAngle(ptargetLocation, pPlayer_2->kLocation, apActor->kLocation, fMult))

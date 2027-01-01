@@ -84,33 +84,33 @@ public:
     };
 
     BSTObjectArena()
-        : head(nullptr), tailLink(&head), tail(nullptr), spare(nullptr),
-          writeCursor(nullptr), readCursor(nullptr), size(0)
+        : pHead(nullptr), ppTail(&pHead), tail(nullptr), pAvail(nullptr),
+          pCurrAddPos(nullptr), pCurrHeadPos(nullptr), Size(0)
     {}
 
     ~BSTObjectArena();
 
     Iterator begin() const
     {
-        return readCursor == writeCursor ? end() : Iterator(head, readCursor);
+        return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead, pCurrHeadPos);
     }
 
     Iterator end() const
     {
-        T* item = writeCursor;
+        T* item = pCurrAddPos;
         if (tail && item >= tail->items + PageSize && tail->next)
             item = tail->next->items;
         return Iterator(item);
     }
 
 private:
-    Page* head;
-    Page** tailLink;
+    Page* pHead;
+    Page** ppTail;
     Page* tail;
-    Page* spare;
-    T* writeCursor;
-    T* readCursor;
-    unsigned size;
+    Page* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    unsigned Size;
 };
 
 typedef BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32> AnimationArena;
@@ -131,18 +131,18 @@ struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class RefCountPolicy>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : ptr(nullptr) {}
+    BSTSmartPointer() : pPtr(nullptr) {}
     ~BSTSmartPointer()
     {
-        T* object = ptr;
+        T* object = pPtr;
         if (object && _InterlockedDecrement(&object->refCount) == 0)
             delete object;
     }
 
-    T* operator->() const { return ptr; }
+    T* operator->() const { return pPtr; }
 
 private:
-    T* ptr;
+    T* pPtr;
 };
 
 typedef BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> AnimationGraphManagerPtr;
@@ -186,12 +186,12 @@ class AnimationClipDataSingleton {
 public:
     class AnimationClipData {
     public:
-        AnimationClipData() : generatorData(nullptr), boundData(nullptr) {}
+        AnimationClipData() : pClipData(nullptr), pAnimData(nullptr) {}
         bool GetEventTime(const BSFixedString& event, float& eventTime) const;
 
     private:
-        const ClipGeneratorData* generatorData;
-        const BoundAnimationData* boundData;
+        const ClipGeneratorData* pClipData;
+        const BoundAnimationData* pAnimData;
     };
 
     bool GetClipInformation(const SubgraphIdentifier& subgraph, const BSFixedString& clipName,

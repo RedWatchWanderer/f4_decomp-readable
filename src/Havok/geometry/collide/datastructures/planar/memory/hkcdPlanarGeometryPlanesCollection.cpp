@@ -128,7 +128,7 @@ void hkcdPlanarGeometryPlanesCollection::append(const hkcdPlanarGeometryPlanesCo
 // @f4 0x141f24170  Havok/geometry/collide/datastructures/planar/memory/hkcdPlanarGeometryPlanesCollection.cpp:418
 namespace ns_hkcdPlanarGeometryPlanesCollection_weldPlanes {
 struct hkcdPlanarGeometryPlanesCollection;
-struct Object2;
+struct hkcdPlanarGeometryPredicates_OrientationCacheBase_12;
 struct hkMemoryAllocator;
 struct Object4;
 struct Object5;
@@ -138,15 +138,15 @@ struct hkcdPlanarGeometryPlanesCollection
     uint8_t pad0[0x20];
     unsigned char m20;
     uint8_t pad21[0xf];
-    Object2* m_cache;
+    hkcdPlanarGeometryPredicates_OrientationCacheBase_12* m_cache;
     void weldPlanes(void* apArg2);
 };
 
-struct Object2
+struct hkcdPlanarGeometryPredicates_OrientationCacheBase_12
 {
-    void* m0;
-    int m8;
-    int mc;
+    void* m_data_m_data;
+    int m_data_m_size;
+    int m_data_m_capacityAndFlags;
 };
 
 struct hkMemoryAllocator
@@ -171,18 +171,18 @@ struct Object5
     virtual void* blockFree(void*, int);
 };
 
-struct StackObj30
+struct hkArray_hkcdPlanarGeometryPrimitives_Plane
 {
-    void* m0;
-    int m8;
-    unsigned int mc;
+    void* m_data;
+    int m_size;
+    unsigned int m_capacityAndFlags;
 };
 
-struct StackObj20
+struct hkArray_int
 {
-    void* m0;
-    int m8;
-    unsigned int mc;
+    void* m_data;
+    int m_size;
+    unsigned int m_capacityAndFlags;
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -193,51 +193,51 @@ extern "C" __declspec(dllimport) Object4* __stdcall TlsGetValue(int);
 
 void hkcdPlanarGeometryPlanesCollection::weldPlanes(void* planesRemapTableOut)
 {
-    StackObj20 remapTable;
-    StackObj30 weldedPlanes;
-    weldedPlanes.m0 = 0;
-    weldedPlanes.m8 = 0;
-    weldedPlanes.mc = 0x80000000;
-    remapTable.m0 = 0;
-    remapTable.m8 = 0;
-    remapTable.mc = 0x80000000;
+    hkArray_int remapTable;
+    hkArray_hkcdPlanarGeometryPrimitives_Plane weldedPlanes;
+    weldedPlanes.m_data = 0;
+    weldedPlanes.m_size = 0;
+    weldedPlanes.m_capacityAndFlags = 0x80000000;
+    remapTable.m_data = 0;
+    remapTable.m_size = 0;
+    remapTable.m_capacityAndFlags = 0x80000000;
     hkcdPlanarGeometryWeldUtil_weldPlanes(&m20, &weldedPlanes, (planesRemapTableOut != 0 ? (void*)(planesRemapTableOut) : (void*)(&remapTable)));
     hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_swap(&m20, &weldedPlanes);
-    Object2* value8 = m_cache;
+    hkcdPlanarGeometryPredicates_OrientationCacheBase_12* value8 = m_cache;
     if (value8 != 0)
     {
-        int value4 = value8->mc;
-        (&value8->m8)[0] = 0;
+        int value4 = value8->m_data_m_capacityAndFlags;
+        (&value8->m_data_m_size)[0] = 0;
         if (value4 >= 0)
         {
             hkMemoryAllocator* allocator = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-            void* data = value8->m0;
+            void* data = value8->m_data_m_data;
             int bytes = (value4 & 0x3fffffff) * 0x10;
             allocator->bufFree(data, bytes);
         }
-        (&value8->m0)[0] = 0;
-        (&value8->mc)[0] = 0x80000000;
+        (&value8->m_data_m_data)[0] = 0;
+        (&value8->m_data_m_capacityAndFlags)[0] = 0x80000000;
         Object4* result4 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result4->m58->blockFree(value8, 0x30);
         (&m_cache)[0] = 0;
     }
-    int remapCount = remapTable.mc;
-    (&remapTable.m8)[0] = 0;
+    int remapCount = remapTable.m_capacityAndFlags;
+    (&remapTable.m_size)[0] = 0;
     if (remapCount >= 0)
     {
         hkMemoryAllocator* allocator = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        void* data = remapTable.m0;
+        void* data = remapTable.m_data;
         int bytes = (remapCount & 0x3fffffff) * 4;
         allocator->bufFree(data, bytes);
     }
-    (&remapTable.m0)[0] = 0;
-    (&remapTable.mc)[0] = 0x80000000;
-    int weldedCount = weldedPlanes.mc;
-    (&weldedPlanes.m8)[0] = 0;
+    (&remapTable.m_data)[0] = 0;
+    (&remapTable.m_capacityAndFlags)[0] = 0x80000000;
+    int weldedCount = weldedPlanes.m_capacityAndFlags;
+    (&weldedPlanes.m_size)[0] = 0;
     if (weldedCount >= 0)
     {
         hkMemoryAllocator* allocator = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        void* data = weldedPlanes.m0;
+        void* data = weldedPlanes.m_data;
         int bytes = (weldedCount & 0x3fffffff) * 0x40;
         allocator->bufFree(data, bytes);
     }
@@ -602,7 +602,7 @@ int hkIntVector::horizontalMinS32<3>() const {
 // @f4 0x141f28130  Havok/common/base/math/largeint/sse/hksseint64vector4.inl:124
 struct Mask32
 {
-    int32_t v[8];
+    int32_t m_mask[8];
 };
 
 Mask32* hkInt64Vector4_lessZero_hkVector4dComparison(const int32_t* source, Mask32* dest)
@@ -612,9 +612,9 @@ Mask32* hkInt64Vector4_lessZero_hkVector4dComparison(const int32_t* source, Mask
     a = _mm_srai_epi32(a, 31);
     b = _mm_srai_epi32(b, 31);
     a = _mm_shuffle_epi32(a, 0xf5);
-    _mm_store_pd((double*)dest->v, _mm_castsi128_pd(a));
+    _mm_store_pd((double*)dest->m_mask, _mm_castsi128_pd(a));
     b = _mm_shuffle_epi32(b, 0xf5);
-    _mm_store_pd((double*)(dest->v + 4), _mm_castsi128_pd(b));
+    _mm_store_pd((double*)(dest->m_mask + 4), _mm_castsi128_pd(b));
     return dest;
 }
 
@@ -801,21 +801,21 @@ void* Obj::hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_c
 
 // @f4 0x141f28330  Havok/common/base/container/array/hkarray.h:308
 namespace ns_hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_ctor_hkcdPlanarGeometryPlanesCollection {
-struct Object;
+struct hkArray_hkcdPlanarGeometryPrimitives_Plane;
 
-struct Object
+struct hkArray_hkcdPlanarGeometryPrimitives_Plane
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    unsigned int m_capacityAndFlags; // +0xc
 };
 
 
-Object* hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_ctor_hkcdPlanarGeometryPlanesCollection(Object* apArg1)
+hkArray_hkcdPlanarGeometryPrimitives_Plane* hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_ctor_hkcdPlanarGeometryPlanesCollection(hkArray_hkcdPlanarGeometryPrimitives_Plane* apArg1)
 {
-    apArg1->mc = 0x80000000;
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
+    apArg1->m_capacityAndFlags = 0x80000000;
+    apArg1->m_data = 0;
+    apArg1->m_size = 0;
     return apArg1;
 }
 }   // namespace ns_hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_ctor_hkcdPlanarGeometryPlanesCollection
@@ -835,21 +835,21 @@ void* Obj::hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_ctor_hkFinishLoadedObj
 
 // @f4 0x141f28360  Havok/common/base/container/array/hkarray.inl:114
 namespace ns_hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_ctor_hkcdPlanarGeometryPlanesCollection {
-struct Object;
+struct hkArrayBase_hkcdPlanarGeometryPrimitives_Plane;
 
-struct Object
+struct hkArrayBase_hkcdPlanarGeometryPrimitives_Plane
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    unsigned int m_capacityAndFlags; // +0xc
 };
 
 
-Object* hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_ctor_hkcdPlanarGeometryPlanesCollection(Object* apArg1)
+hkArrayBase_hkcdPlanarGeometryPrimitives_Plane* hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_ctor_hkcdPlanarGeometryPlanesCollection(hkArrayBase_hkcdPlanarGeometryPrimitives_Plane* apArg1)
 {
-    apArg1->mc = 0x80000000;
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
+    apArg1->m_capacityAndFlags = 0x80000000;
+    apArg1->m_data = 0;
+    apArg1->m_size = 0;
     return apArg1;
 }
 }   // namespace ns_hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_ctor_hkcdPlanarGeometryPlanesCollection
@@ -1030,7 +1030,7 @@ struct Plane
     __m128 m_dEqn1;
 };
 
-struct hkArrayBasePlane
+struct hkArrayBase_hkcdPlanarGeometryPrimitives_Plane
 {
     Plane* m_data;
     int m_size;
@@ -1041,7 +1041,7 @@ struct hkArrayBasePlane
 
 extern "C" void hkArrayUtil_reserve(int* result, void* alloc, void** data, int capacity, int alignment);
 
-void hkArrayBasePlane::hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_append(void* alloc, const Plane* a, int count)
+void hkArrayBase_hkcdPlanarGeometryPrimitives_Plane::hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_append(void* alloc, const Plane* a, int count)
 {
     int newSize = m_size + count;
     int capacity = m_capacityAndFlags & 0x3fffffff;
@@ -1346,7 +1346,7 @@ template struct hkArray<Elem>;
 // @f4 0x141f289c0  Havok/geometry/collide/datastructures/planar/memory/hkcdPlanarGeometryPlanesCollection.inl:138
 namespace ns_hkcdPlanarGeometryPlanesCollection_clearCaches {
 struct hkcdPlanarGeometryPlanesCollection;
-struct Object2;
+struct hkcdPlanarGeometryPredicates_OrientationCacheBase_12;
 struct hkMemoryAllocator;
 struct Object4;
 struct Object5;
@@ -1354,15 +1354,15 @@ struct Object5;
 struct hkcdPlanarGeometryPlanesCollection
 {
     uint8_t pad0[0x30];
-    Object2* m_cache; // +0x30
+    hkcdPlanarGeometryPredicates_OrientationCacheBase_12* m_cache; // +0x30
     void clearCaches();
 };
 
-struct Object2
+struct hkcdPlanarGeometryPredicates_OrientationCacheBase_12
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_data_m_data; // +0x0
+    int m_data_m_size; // +0x8
+    int m_data_m_capacityAndFlags; // +0xc
 };
 
 struct hkMemoryAllocator
@@ -1396,15 +1396,15 @@ void hkcdPlanarGeometryPlanesCollection::clearCaches()
     void* value3 = m_cache;
     if (m_cache != 0)
     {
-        Object2* value = m_cache;
-        int value2 = m_cache->mc;
-        m_cache->m8 = 0;
+        hkcdPlanarGeometryPredicates_OrientationCacheBase_12* value = m_cache;
+        int value2 = m_cache->m_data_m_capacityAndFlags;
+        m_cache->m_data_m_size = 0;
         if (value2 >= 0)
         {
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(value->m0, (value2 & 0x3fffffff) * 0x10);
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(value->m_data_m_data, (value2 & 0x3fffffff) * 0x10);
         }
-        value->m0 = 0;
-        value->mc = 0x80000000;
+        value->m_data_m_data = 0;
+        value->m_data_m_capacityAndFlags = 0x80000000;
         TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->blockFree(value, 0x30);
         m_cache = 0;
         value3 = value;
@@ -1551,23 +1551,23 @@ extern void* hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reduce(void* lock, void* owner, uint32_t itemSize, uint32_t unused, uint32_t newCapacity);
 
-struct HashTable
+struct hkArray_hkcdPlanarGeometryPrimitives_Plane
 {
-    void* entries;
-    uint32_t count;
-    uint32_t capacityBits;
+    void* m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArray_optimizeCapacity_hkcdPlanarGeometryPrimitives(HashTable* table, uint32_t numFreeElemsLeft, uint32_t shrinkExact)
+void hkArray_optimizeCapacity_hkcdPlanarGeometryPrimitives(hkArray_hkcdPlanarGeometryPrimitives_Plane* table, uint32_t numFreeElemsLeft, uint32_t shrinkExact)
 {
     uint32_t newCapacity;
     if (shrinkExact != 0)
     {
-        newCapacity = numFreeElemsLeft + table->count;
+        newCapacity = numFreeElemsLeft + table->m_size;
     }
     else
     {
-        uint32_t v = numFreeElemsLeft - 1 + table->count;
+        uint32_t v = numFreeElemsLeft - 1 + table->m_size;
         v |= v >> 16;
         v |= v >> 8;
         v |= v >> 4;
@@ -1576,7 +1576,7 @@ void hkArray_optimizeCapacity_hkcdPlanarGeometryPrimitives(HashTable* table, uin
         newCapacity = v + 1;
     }
 
-    if ((int32_t)newCapacity < (int32_t)(table->capacityBits & 0x3fffffff))
+    if ((int32_t)newCapacity < (int32_t)(table->m_capacityAndFlags & 0x3fffffff))
     {
         hkArrayUtil_reduce(&hkContainerHeapAllocator_s_alloc, table, 0x40, 0, newCapacity);
     }
@@ -1705,9 +1705,9 @@ void hkInt64Vector4::setUnsignedDiv(const hkInt64Vector4& a, const hkInt64Vector
 // @f4 0x141f2a7b0  Havok/common/base/container/array/hkarray.inl:590
 namespace ns_hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_swap {
 struct Plane;
-struct hkArray_Plane { Plane* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
+struct hkArray_hkcdPlanarGeometryPrimitives_Plane { Plane* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
 
-void hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_swap(hkArray_Plane* self,hkArray_Plane* a)
+void hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_swap(hkArray_hkcdPlanarGeometryPrimitives_Plane* self,hkArray_hkcdPlanarGeometryPrimitives_Plane* a)
 {
   uint32_t value1;
   Plane* value2;

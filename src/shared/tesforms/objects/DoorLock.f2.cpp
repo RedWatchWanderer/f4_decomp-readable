@@ -45,9 +45,9 @@ public:
 // src: reasoned name for the global's numeric value and editor identifier.
 class TESGlobal : public TESForm {
 public:
-    char* pEditorID;
-    unsigned short sEditorIDLength;
-    unsigned short sEditorIDCapacity;
+    char* cFormEditorID_pString;
+    unsigned short cFormEditorID_sLen;
+    unsigned short cFormEditorID_sMaxLen;
     char cValueType;
     float fValue;
 };

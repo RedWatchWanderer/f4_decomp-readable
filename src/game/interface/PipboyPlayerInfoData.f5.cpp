@@ -641,7 +641,7 @@ public:
     void UpdateCarryWeightData();
 
     char cPad008[0x100 - 0x08];
-    PipboyObject* pPlayerInfoObject;    // 100
+    PipboyObject* rPlayerInfoObject;    // 100
 };
 
 // src: PC_PDB_2019 0x140c3c870
@@ -655,8 +655,8 @@ void PipboyPlayerInfoData::UpdateCarryWeightData()
     float fmaxenc;
     pPlayer_2->GetInventoryEncumbrance(fcurrenc, fmaxenc);
     LockDataGroup();
-    *pPlayerInfoObject->GetMember<float>(PipboyPlayerInfoData_InventoryEncumbranceKeySC) = fcurrenc;
-    *pPlayerInfoObject->GetMember<float>(PipboyPlayerInfoData_MaxInventoryEncumbranceKeySC) = fmaxenc;
+    *rPlayerInfoObject->GetMember<float>(PipboyPlayerInfoData_InventoryEncumbranceKeySC) = fcurrenc;
+    *rPlayerInfoObject->GetMember<float>(PipboyPlayerInfoData_MaxInventoryEncumbranceKeySC) = fmaxenc;
     UnlockDataGroup();
 }
 }   // namespace ns_PipboyPlayerInfoData_UpdateCarryWeightData

@@ -17,8 +17,8 @@ public:
 
     void* unk08;
     void* unk10;
-    NiPoint3 center;  // 18
-    float radius;     // 24
+    NiPoint3 Center;  // 18
+    float Radius;     // 24
 };
 
 // src: reasoned. Component-wise equality of two points (the engine's NiPoint3 comparison, inlined).
@@ -35,8 +35,8 @@ bool IsEqual(BSMultiBoundSphere* sphere, BSMultiBoundSphere* apObject)
 {
     bool bres = BSMultiBoundShape_IsEqual(sphere, apObject);
     if (bres) {
-        bres = SamePoint(sphere->center, apObject->center);
-        bres &= sphere->radius == apObject->radius;
+        bres = SamePoint(sphere->Center, apObject->Center);
+        bres &= sphere->Radius == apObject->Radius;
     }
     return bres;
 }
@@ -78,7 +78,7 @@ uint32_t BSMultiBoundSphere::BSMultiBoundSphere_CheckBound_NiBound(const Sphere&
 // @f4 0x141cc7600  bsmain/BSMultiBoundSphere.cpp:209
 namespace ns_BSMultiBoundSphere_CheckBound_BSMultiBound {
 // Reference: saved FO3 multi-bound sphere containment source (read-only).
-struct BoundPoint {float x,y,z;BoundPoint(){}BoundPoint(float a,float b,float c):x(a),y(b),z(c){}BoundPoint Subtract(const BoundPoint& b)const{return BoundPoint(x-b.x,y-b.y,z-b.z);}float SquaredLength()const{return x*x+y*y+z*z;}float Length()const{return(float)sqrt(SquaredLength());}};
+struct NiPoint3 {float x,y,z;NiPoint3(){}NiPoint3(float a,float b,float c):x(a),y(b),z(c){}NiPoint3 Subtract(const NiPoint3& b)const{return NiPoint3(x-b.x,y-b.y,z-b.z);}float SquaredLength()const{return x*x+y*y+z*z;}float Length()const{return(float)sqrt(SquaredLength());}};
 struct Shape {
 virtual void slot0();
 virtual void DeleteThis();
@@ -120,16 +120,16 @@ virtual void GetBlockAllocationSize();
 virtual void GetGroup();
 virtual void SetGroup();
 virtual void IsNiControllerManager();
-virtual int QType();unsigned int field8,fieldc,field10,field14;};
-struct OBB:Shape {void BSMultiBoundOBB_GetVertices(BoundPoint*);};
-struct AABB:Shape {void BSMultiBoundAABB_GetVertices(BoundPoint*);};
-struct BSMultiBound {virtual void slot0();unsigned int field8,fieldc,field10,field14;Shape* shape;Shape* GetShape()const{return shape;}};
-struct Sphere:Shape {BoundPoint center;float radius;int BSMultiBoundSphere_CheckBound_BSMultiBound(BSMultiBound*);};
+virtual int QType();unsigned int m_uiRefCount,fieldc,kCullResult,field14;};
+struct OBB:Shape {void BSMultiBoundOBB_GetVertices(NiPoint3*);};
+struct AABB:Shape {void BSMultiBoundAABB_GetVertices(NiPoint3*);};
+struct BSMultiBound {virtual void slot0();unsigned int m_uiRefCount,fieldc,uiBoundFrameCount,field14;Shape* spShape;Shape* GetShape()const{return spShape;}};
+struct Sphere:Shape {NiPoint3 Center;float Radius;int BSMultiBoundSphere_CheckBound_BSMultiBound(BSMultiBound*);};
 int Sphere::BSMultiBoundSphere_CheckBound_BSMultiBound(BSMultiBound* aTargetBound){
  int type=aTargetBound->GetShape()->QType();
- if(type==2){OBB* box=static_cast<OBB*>(aTargetBound->GetShape());BoundPoint kboxpoints[8];box->BSMultiBoundOBB_GetVertices(kboxpoints);float fsqrradius=radius*radius;for(int i=0;i<8;++i){BoundPoint diff=center.Subtract(kboxpoints[i]);if(diff.SquaredLength()>fsqrradius)return BSMultiBoundShape::BS_INTERSECT_NONE;}return BSMultiBoundShape::BS_INTERSECT_CONTAINSTARGET;}
- else if(type==1){AABB* box=static_cast<AABB*>(aTargetBound->GetShape());BoundPoint kboxpoints[8];box->BSMultiBoundAABB_GetVertices(kboxpoints);float fsqrradius=radius*radius;for(int i=0;i<8;++i){BoundPoint diff=center.Subtract(kboxpoints[i]);if(diff.SquaredLength()>fsqrradius)return BSMultiBoundShape::BS_INTERSECT_NONE;}return BSMultiBoundShape::BS_INTERSECT_CONTAINSTARGET;}
- else if(type==3){Sphere* sphere=static_cast<Sphere*>(aTargetBound->GetShape());BoundPoint diff=center.Subtract(sphere->center);float distance=diff.Length();if(distance+sphere->radius-radius<=0.0f)return BSMultiBoundShape::BS_INTERSECT_CONTAINSTARGET;}
+ if(type==2){OBB* box=static_cast<OBB*>(aTargetBound->GetShape());NiPoint3 kboxpoints[8];box->BSMultiBoundOBB_GetVertices(kboxpoints);float fsqrradius=Radius*Radius;for(int i=0;i<8;++i){NiPoint3 diff=Center.Subtract(kboxpoints[i]);if(diff.SquaredLength()>fsqrradius)return BSMultiBoundShape::BS_INTERSECT_NONE;}return BSMultiBoundShape::BS_INTERSECT_CONTAINSTARGET;}
+ else if(type==1){AABB* box=static_cast<AABB*>(aTargetBound->GetShape());NiPoint3 kboxpoints[8];box->BSMultiBoundAABB_GetVertices(kboxpoints);float fsqrradius=Radius*Radius;for(int i=0;i<8;++i){NiPoint3 diff=Center.Subtract(kboxpoints[i]);if(diff.SquaredLength()>fsqrradius)return BSMultiBoundShape::BS_INTERSECT_NONE;}return BSMultiBoundShape::BS_INTERSECT_CONTAINSTARGET;}
+ else if(type==3){Sphere* sphere=static_cast<Sphere*>(aTargetBound->GetShape());NiPoint3 diff=Center.Subtract(sphere->Center);float distance=diff.Length();if(distance+sphere->Radius-Radius<=0.0f)return BSMultiBoundShape::BS_INTERSECT_CONTAINSTARGET;}
  return BSMultiBoundShape::BS_INTERSECT_NONE;
 }
 }   // namespace ns_BSMultiBoundSphere_CheckBound_BSMultiBound
@@ -138,14 +138,14 @@ int Sphere::BSMultiBoundSphere_CheckBound_BSMultiBound(BSMultiBound* aTargetBoun
 namespace ns_BSMultiBoundSphere_WithinFrustum {
 // src: modding community (NiPlane: normal and constant)
 struct NiPlane {
-    NiPoint3 normal;
-    float constant;
+    NiPoint3 m_kNormal;
+    float m_fConstant;
 };
 
 // src: modding community (Gamebryo NiFrustumPlanes: six culling planes and a bit mask of the active ones)
 struct NiFrustumPlanes {
-    NiPlane planes[6];      // 00
-    uint32_t activePlanes;  // 60
+    NiPlane m_akCullingPlanes[6];      // 00
+    uint32_t m_uiActivePlanes;  // 60
 };
 
 // src: RTTI (.?AVBSMultiBoundSphere@@); fields from these functions
@@ -155,21 +155,21 @@ public:
 
     void* unk08;
     void* unk10;
-    NiPoint3 center;  // 18
-    float radius;     // 24
+    NiPoint3 Center;  // 18
+    float Radius;     // 24
 };
 
 // src: RTTI (slot 44 of BSMultiBoundSphere's vtable) and a reasoned name. True unless the sphere lies entirely behind
 // one of the active frustum planes.
 bool WithinFrustum(const BSMultiBoundSphere* sphere, const NiFrustumPlanes& aPlanes)
 {
-    NiPoint3 center = sphere->center;
-    float radius = sphere->radius;
+    NiPoint3 center = sphere->Center;
+    float radius = sphere->Radius;
     for (uint32_t i = 0; i < 6; ++i) {
-        if (aPlanes.activePlanes & (1 << i)) {
-            const NiPlane& plane = aPlanes.planes[i];
-            float distance = center.x * plane.normal.x + center.y * plane.normal.y +
-                             center.z * plane.normal.z - plane.constant;
+        if (aPlanes.m_uiActivePlanes & (1 << i)) {
+            const NiPlane& plane = aPlanes.m_akCullingPlanes[i];
+            float distance = center.x * plane.m_kNormal.x + center.y * plane.m_kNormal.y +
+                             center.z * plane.m_kNormal.z - plane.m_fConstant;
             if (distance <= -radius) {
                 return false;
             }
@@ -183,14 +183,14 @@ bool WithinFrustum(const BSMultiBoundSphere* sphere, const NiFrustumPlanes& aPla
 namespace ns_BSMultiBoundSphere_CompletelyWithinFrustum {
 // src: modding community (NiPlane: normal and constant)
 struct NiPlane {
-    NiPoint3 normal;
-    float constant;
+    NiPoint3 m_kNormal;
+    float m_fConstant;
 };
 
 // src: modding community (Gamebryo NiFrustumPlanes: six culling planes and a bit mask of the active ones)
 struct NiFrustumPlanes {
-    NiPlane planes[6];      // 00
-    uint32_t activePlanes;  // 60
+    NiPlane m_akCullingPlanes[6];      // 00
+    uint32_t m_uiActivePlanes;  // 60
 };
 
 // src: RTTI (.?AVBSMultiBoundSphere@@); fields from these functions
@@ -200,21 +200,21 @@ public:
 
     void* unk08;
     void* unk10;
-    NiPoint3 center;  // 18
-    float radius;     // 24
+    NiPoint3 Center;  // 18
+    float Radius;     // 24
 };
 
 // src: RTTI (slot 45 of BSMultiBoundSphere's vtable) and a reasoned name. True when the whole sphere lies in front of
 // every active frustum plane.
 bool CompletelyWithinFrustum(const BSMultiBoundSphere* sphere, const NiFrustumPlanes& aPlanes)
 {
-    NiPoint3 center = sphere->center;
-    float radius = sphere->radius;
+    NiPoint3 center = sphere->Center;
+    float radius = sphere->Radius;
     for (uint32_t i = 0; i < 6; ++i) {
-        if (aPlanes.activePlanes & (1 << i)) {
-            const NiPlane& plane = aPlanes.planes[i];
-            float distance = center.x * plane.normal.x + center.y * plane.normal.y +
-                             center.z * plane.normal.z - plane.constant;
+        if (aPlanes.m_uiActivePlanes & (1 << i)) {
+            const NiPlane& plane = aPlanes.m_akCullingPlanes[i];
+            float distance = center.x * plane.m_kNormal.x + center.y * plane.m_kNormal.y +
+                             center.z * plane.m_kNormal.z - plane.m_fConstant;
             if (distance <= -radius || distance < radius) {
                 return false;
             }
@@ -229,21 +229,21 @@ namespace ns_BSMultiBoundSphere_GetPointWithin {
 
 struct Sphere {
     uint8_t pad0[0x18];
-    float center_x;
-    float center_y;
-    float center_z;
-    float radius;
+    float Center_x;
+    float Center_y;
+    float Center_z;
+    float Radius;
 };
 
 bool BSMultiBoundSphere_GetPointWithin(Sphere* sphere, const NiPoint3& aPoint)
 {
-    float dx = aPoint.x - sphere->center_x;
-    float dy = aPoint.y - sphere->center_y;
-    float dz = aPoint.z - sphere->center_z;
+    float dx = aPoint.x - sphere->Center_x;
+    float dy = aPoint.y - sphere->Center_y;
+    float dz = aPoint.z - sphere->Center_z;
 
     float distance_squared = dx * dx + dy * dy + dz * dz;
     float distance = sqrtf(distance_squared);
 
-    return distance < sphere->radius;
+    return distance < sphere->Radius;
 }
 }   // namespace ns_BSMultiBoundSphere_GetPointWithin

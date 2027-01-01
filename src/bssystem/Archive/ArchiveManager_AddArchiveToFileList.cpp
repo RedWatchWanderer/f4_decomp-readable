@@ -59,8 +59,8 @@ public:
     uint8_t pad00[0x1e8];
     BSDirectoryEntry* pDirectories;
     uint8_t pad1f0[0x20];
-    BSCriticalSection csLock;
-    uint8_t ucFlags;
+    BSCriticalSection ArchiveCriticalSection;
+    uint8_t cArchiveFlags;
 
     __declspec(noalias) bool FindDirectory(BSHash& arDirHash, uint64_t& aruiDirIndex, const char* apDebugName); // Q14: same TU (BSArchive.cpp); MSVC C2 intramodule escape analysis sees &uiDirIndex does not escape
     char* GetFileString(uint64_t auiDirIndex, uint64_t auiFileIndex);
@@ -93,7 +93,7 @@ BSHash** ArchiveManager::AddArchiveToFileList(
     const char* apBaseFilename)
 {
     AutoMemContext kMemCtx(9);
-    EnterCriticalSection(&apArchive->csLock);
+    EnterCriticalSection(&apArchive->ArchiveCriticalSection);
 
     uint64_t idirectoryIndex;
     if (apArchive->FindDirectory(arDirectoryHash, idirectoryIndex, 0)) {
@@ -111,7 +111,7 @@ BSHash** ArchiveManager::AddArchiveToFileList(
         BSDirectoryEntry* pDir = &apArchive->pDirectories[idirectoryIndex];
         for (uint64_t i = 0; i < pDir->uiFiles; ++i) {
             BSFileEntry* pFile = &pDir->pFiles[i];
-            bool bA = ((apArchive->ucFlags >> 3) & 1) != 0;
+            bool bA = ((apArchive->cArchiveFlags >> 3) & 1) != 0;
             bool bF = (pFile->iOffset >> 31) != 0;
             if (bA != bF) {
                 continue;
@@ -179,6 +179,6 @@ BSHash** ArchiveManager::AddArchiveToFileList(
         }
     }
 
-    LeaveCriticalSection(&apArchive->csLock);
+    LeaveCriticalSection(&apArchive->ArchiveCriticalSection);
     return apHashArray;
 }

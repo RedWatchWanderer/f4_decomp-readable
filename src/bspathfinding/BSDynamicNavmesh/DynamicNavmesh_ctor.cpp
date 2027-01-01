@@ -78,7 +78,7 @@ class NavSet
 {
 public:
     NavSet(const void* emptyTable)
-        : unk0c(0), unk14(0), empty(emptyTable), unk28(0)
+        : unk0c(0), uiLastFree(0), pTerminator(emptyTable), pTable(0)
     {
     }
 
@@ -86,11 +86,11 @@ public:
     uint32_t unk04;
     uint32_t unk08;
     uint64_t unk0c;
-    uint32_t unk14;
-    const void* empty;
+    uint32_t uiLastFree;
+    const void* pTerminator;
     uint32_t unk20;
     uint32_t unk24;
-    uint64_t unk28;
+    uint64_t pTable;
 };
 #pragma pack(pop)
 
@@ -99,12 +99,12 @@ struct W6Lock
 {
     W6Lock()
     {
-        owningThread = 0;
-        lockCount = 0;
+        OwningThread = 0;
+        uiLockCount = 0;
     }
 
-    uint32_t owningThread;
-    volatile uint32_t lockCount;
+    uint32_t OwningThread;
+    volatile uint32_t uiLockCount;
 };
 
 class DynamicNavmesh : public BSTSingletonSDM<DynamicNavmesh, BSTSingletonSDMOpStaticBuffer>

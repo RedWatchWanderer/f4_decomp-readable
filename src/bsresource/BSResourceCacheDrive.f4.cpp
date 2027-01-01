@@ -17,9 +17,9 @@ namespace ns_BSResource_CacheDrive_RegisterTask {
 // src: checked FO4 owned-reference replacement reference. Target worker wait/start flow, count50, constructor and virtual slots recovered independently.
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 struct CacheDrive;struct Request;struct Task{virtual void v0();virtual void OnBeginInitial(unsigned,void*);};
-struct Impl{virtual ~Impl();void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;long count;unsigned field54;void* field58;HANDLE handle;Task* task;unsigned field70,token;void* field78;void* field80;void* field88;void* field90;Impl(CacheDrive*,Request*,unsigned);void BSThread_Initialize(unsigned,const char*);};
-struct CacheDrive{void* field0;void* field8;Impl* worker;void* field18;void* field20;unsigned field28;unsigned char field2c;bool enabled;bool BSResource_CacheDrive_RegisterTask(Request*,unsigned);};
-bool CacheDrive::BSResource_CacheDrive_RegisterTask(Request* arspTask,unsigned auiPriority){if(worker)WaitForSingleObject(worker->handle,INFINITE);if(enabled){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(Impl),0,false);Impl* result=memory?new(memory)Impl(this,arspTask,auiPriority):0;Impl* old=worker;if(result!=old){if(result)_InterlockedIncrement(&result->count);worker=result;if(old&&_InterlockedExchangeAdd(&old->count,-1)-1==0)delete old;}Impl* p=worker;p->BSThread_Initialize(0x4000,"BSResource::CacheDrive thread");if(p->token!=0xffffffffu)p->task->OnBeginInitial(p->token,&p->field78);}return enabled;}
+struct Impl{virtual ~Impl();void* CriticalSection_CriticalSection_DebugInfo;void* field10;void* CriticalSection_CriticalSection_OwningThread;void* CriticalSection_CriticalSection_LockSemaphore;void* CriticalSection_CriticalSection_SpinCount;void* m_ThreadHandle;void* m_ParentHandle;void* field40;void* field48;long uiRefCount;unsigned field54;void* rOwner;HANDLE ExitSema;Task* spTask;unsigned uiState,uiInitialTargetPriority;void* field78;void* PauseEvent;void* BlockingMutex;void* field90;Impl(CacheDrive*,Request*,unsigned);void BSThread_Initialize(unsigned,const char*);};
+struct CacheDrive{void* field0;void* field8;Impl* spImpl;void* field18;void* pPartitions;unsigned uiNumPartitions;unsigned char bAsyncSupported;bool bAvailable;bool BSResource_CacheDrive_RegisterTask(Request*,unsigned);};
+bool CacheDrive::BSResource_CacheDrive_RegisterTask(Request* arspTask,unsigned auiPriority){if(spImpl)WaitForSingleObject(spImpl->ExitSema,INFINITE);if(bAvailable){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(Impl),0,false);Impl* result=memory?new(memory)Impl(this,arspTask,auiPriority):0;Impl* old=spImpl;if(result!=old){if(result)_InterlockedIncrement(&result->uiRefCount);spImpl=result;if(old&&_InterlockedExchangeAdd(&old->uiRefCount,-1)-1==0)delete old;}Impl* p=spImpl;p->BSThread_Initialize(0x4000,"BSResource::CacheDrive thread");if(p->uiInitialTargetPriority!=0xffffffffu)p->spTask->OnBeginInitial(p->uiInitialTargetPriority,&p->field78);}return bAvailable;}
 }   // namespace ns_BSResource_CacheDrive_RegisterTask
 
 // @f4 0x141b88d20  bsresource/BSResourceCacheDrive.cpp:1493
@@ -326,9 +326,9 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(voi
 namespace BSResource {
 enum ErrorCode { Success, EC_FILE_ERROR = 3 };
 struct Info {
-  _FILETIME modifyTime, createTime;
-  ByteCount size;
-  Info() : modifyTime(), createTime(), size(0) {}
+  _FILETIME ModifyTime, CreateTime;
+  ByteCount uiFileSize;
+  Info() : ModifyTime(), CreateTime(), uiFileSize(0) {}
 };
 class StreamBase {
 public:
@@ -421,29 +421,29 @@ template <class T> struct StreamRef {
   }
 };
 struct AsyncFunctor {
-  StreamRef<AsyncStream> spStream;
-  ByteCount uiFileSize;
+  StreamRef<AsyncStream> spSource;
+  ByteCount uiStreamSize;
   mutable ByteCount uiStreamPos;
   AsyncFunctor(const BSTSmartPointer<AsyncStream> &src, ByteCount size)
-      : spStream(src), uiFileSize(size), uiStreamPos(0) {}
+      : spSource(src), uiStreamSize(size), uiStreamPos(0) {}
 };
 struct StandardFunctor {
-  StreamRef<Stream> spStream;
-  ByteCount uiFileSize;
+  StreamRef<Stream> spSource;
+  ByteCount uiStreamSize;
   // Successive synchronous functors occupy 24 bytes. Only the first 16 are written.
   ByteCount reserved;
   StandardFunctor(const BSTSmartPointer<Stream> &src, ByteCount size)
-      : spStream(src), uiFileSize(size) {}
+      : spSource(src), uiStreamSize(size) {}
 };
 class CacheEvent {
 public:
   enum Type { Finished = 4 };
-  Type type;
-  const BSFixedString &path;
-  float progress;
-  const BSFixedString &prefix;
+  Type eType;
+  const BSFixedString &rFileName;
+  float fValue;
+  const BSFixedString &rStringValue;
   CacheEvent(Type eventType, const BSFixedString &name, float amount, const BSFixedString &base)
-      : type(eventType), path(name), progress(amount), prefix(base) {}
+      : eType(eventType), rFileName(name), fValue(amount), rStringValue(base) {}
 };
 extern BSTEventSource<CacheEvent> BSResource_CacheEventSource;
 extern void BSTEventSource_BSResource_CacheEvent_Notify(BSTEventSource<CacheEvent> *, const CacheEvent &);
@@ -495,7 +495,7 @@ public:
     virtual void OnComplete(CacheDrive &) = 0;
     virtual void OnError(CacheDrive &) = 0;
 
-    long refCount;
+    long uiRefCount;
     ByteCount uiFileSize;
     BSFixedString Path;
     BSTSmartPointer<AsyncStream> spAsyncSource;
@@ -503,8 +503,8 @@ public:
     Location *pSourceLocation;
     LooseFileLocation *pDestLocation;
     unsigned uiPriority;
-    void IncRef() { _InterlockedIncrement(&refCount); }
-    long DecRef() { return _InterlockedDecrement(&refCount); }
+    void IncRef() { _InterlockedIncrement(&uiRefCount); }
+    long DecRef() { return _InterlockedDecrement(&uiRefCount); }
   };
   typedef BSTSmartPointer<Op> OpPtr;
   struct BSTArrayIteratorBase {
@@ -546,7 +546,7 @@ public:
     virtual void ReportProgress(ByteCount) = 0;
     virtual void BeginInitialCaching() = 0;
     virtual void EndInitialCaching() = 0;
-    unsigned refCount;
+    unsigned uiRefCount;
     OpArray Ops;
     const char *pCleanFilesList;
     unsigned uiMaximumPacketAlign, uiMaximumBufferSize;
@@ -572,15 +572,15 @@ extern ErrorCode BSResource_CacheDrive_Task_SetDestStreamSize(const BSTSmartPoin
 ErrorCode BSResource_CacheDrive_Task_CopyStream_BSResource_StandardFunctor(CacheDrive::Task *self, CacheDrive::CacheContext &arCtx,
                         const BSTSmartPointer<Stream> &arspDest, const StandardFunctor &arFunctor,
                         const OpPtr &arspOp) {
-  ErrorCode result = arFunctor.spStream->Open();
+  ErrorCode result = arFunctor.spSource->Open();
   if (result == Success) {
-    ByteCount remaining = arFunctor.uiFileSize;
+    ByteCount remaining = arFunctor.uiStreamSize;
     ByteCount bufferSize = arCtx.uiBufferSize;
     ByteCount uiread = 0, uiwrite = 0;
     arspOp->OnStart(arCtx.rCacheDrive);
     while (remaining && result == Success && !self->bCancel) {
-      if (!(arFunctor.spStream->flags & 1) &&
-          arFunctor.spStream->DoRead(arCtx.pBuffer, bufferSize, uiread) == Success &&
+      if (!(arFunctor.spSource->flags & 1) &&
+          arFunctor.spSource->DoRead(arCtx.pBuffer, bufferSize, uiread) == Success &&
           (arspDest->flags & 1) && arspDest->DoWrite(arCtx.pBuffer, uiread, uiwrite) == Success &&
           uiwrite == uiread) {
         arspOp->OnProgress(arCtx.rCacheDrive, uiread);
@@ -602,7 +602,7 @@ ErrorCode BSResource_CacheDrive_Task_CopyStream_BSResource_StandardFunctor(Cache
       arspOp->OnComplete(arCtx.rCacheDrive);
     }
     arspDest->Close();
-    arFunctor.spStream->Close();
+    arFunctor.spSource->Close();
   }
   return result;
 }
@@ -668,7 +668,7 @@ void CacheDrive::Task::Cache(CacheContext &arCtx) {
         char path[260];
         strcpy_s(path, sizeof path, op->pDestLocation->prefix.QString());
         strcat_s(path, sizeof path, op->Path.QString());
-        BSSystemFile_SetTime(path, &sourceInfo.createTime, &sourceInfo.modifyTime, &sourceInfo.modifyTime);
+        BSSystemFile_SetTime(path, &sourceInfo.CreateTime, &sourceInfo.ModifyTime, &sourceInfo.ModifyTime);
       }
       BSResource_CacheDrive_Task_OnValid(op, arCtx.rCacheDrive);
     } else {

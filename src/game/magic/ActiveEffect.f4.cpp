@@ -167,24 +167,24 @@ public:
 struct EffectSetting
 {
     uint64_t uiField00;
-    uint64_t uiField08;
+    uint64_t SourceFiles;
     uint64_t uiField10;
     uint64_t uiField18;
     uint64_t uiField20;
-    uint64_t uiField28;
+    uint64_t strFullName;
     uint64_t uiField30;
-    uint64_t uiField38;
+    uint64_t pMenuDispObject;
     uint64_t uiField40;
     uint64_t uiField48;
-    uint64_t uiField50;
+    uint64_t pKeywordsA;
     uint64_t uiField58;
-    uint64_t uiField60;
-    uint64_t uiField68;
-    uint32_t uiFlags;
+    uint64_t pFilterValidationFunction;
+    uint64_t pFilterValidationItem;
+    uint32_t data_iFlags;
 
     bool IsRecover() const
     {
-        return (static_cast<uint8_t>(uiFlags >> 1) & 1) != 0;
+        return (static_cast<uint8_t>(data_iFlags >> 1) & 1) != 0;
     }
 };
 
@@ -192,7 +192,7 @@ struct EffectItem
 {
     uint64_t uiField00;
     uint64_t uiField08;
-    EffectSetting* pBaseEffect;
+    EffectSetting* pEffectSetting;
 };
 
 class MagicItem
@@ -210,12 +210,12 @@ public:
 
     BSIntrusiveRefCounted kRefCount;
     uint64_t uiHitController0;
-    uint64_t uiHitController1;
+    uint64_t HitEffectController_pEffect;
     uint64_t uiHitController2;
     uint64_t uiHitController3;
-    uint64_t uiPersistentSound;
+    uint64_t PersistentSound;
     BSPointerHandle<Actor> hCaster;
-    uint64_t uiSourceNode;
+    uint64_t spSourceNode;
     MagicItem* pSpell;
     EffectItem* pEffect;
     MagicTarget* pTarget;
@@ -236,7 +236,7 @@ void ActiveEffect::Restart()
 {
     bool bWasDualCast = ((uiFlags >> 12) & 1) != 0;
     fElapsedSeconds = 0.0f;
-    EffectSetting* pSetting = pEffect->pBaseEffect;
+    EffectSetting* pSetting = pEffect->pEffectSetting;
     if (!pSetting || pSetting->IsRecover())
         return;
 
@@ -502,17 +502,17 @@ struct EffectItem
 struct EffectSetting
 {
     uint8_t pad0[0x198];
-    unsigned char m198;
+    void* strMagicItemDescription;
 };
 
 struct ReplaceTagsFunc
 {
-    void* m0;
+    void* cBuffer_pString;
     int m8;
     uint8_t padc[0x4];
-    void* m10;
-    void* m18;
-    void* m20;
+    void* pEffect;
+    void* pBeginTagFormat;
+    void* pEndTagFormat;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -537,19 +537,19 @@ void ActiveEffect::GetDescription(void* arBuffer, char* apBeginTagFormat, uint8_
     ContextGuard guard(0x5c);
 
 
-    func.m0 = 0;
+    func.cBuffer_pString = 0;
     func.m8 = 0;
-    func.m10 = this;
-    func.m18 = apBeginTagFormat;
-    func.m20 = apEndTagFormat;
+    func.pEffect = this;
+    func.pBeginTagFormat = apBeginTagFormat;
+    func.pEndTagFormat = apEndTagFormat;
     {
 
-    char* text = BGSLocalizedString_QString(&pEffect->pEffectSetting->m198);
+    char* text = BGSLocalizedString_QString(&pEffect->pEffectSetting->strMagicItemDescription);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(arBuffer, text, 0);
     }
     ReplaceTagsWithText_ActiveEffectReplaceTagsFunc(arBuffer, &func);
 
-    void* allocated = func.m0;
+    void* allocated = func.cBuffer_pString;
     if (allocated != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -611,7 +611,7 @@ public:
     void* keywordFormBase;                  // 50  IKeywordFormBase
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
+    uint64_t mLock;                         // 60
     uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
@@ -624,7 +624,7 @@ public:
     uint64_t unkb0;                         // b0
     // src: modding-community layout (the parent cell, then a 30-byte block: a 16-byte rotation, a 16-byte position
     // and the base object)
-    TESObjectCELL* parentCell;              // b8
+    TESObjectCELL* pParentCell;              // b8
     NiPoint3 angle;                         // c0
     float unkcc;                            // cc
     NiPoint3 location;                      // d0
@@ -1324,8 +1324,8 @@ public:
     EffectSetting* GetBaseObject() const { return pEffectSetting; }
 
     float fMagnitude;               // 00
-    uint32_t uiArea;                // 04
-    uint32_t uiDuration;            // 08
+    uint32_t data_iArea;                // 04
+    uint32_t data_iDuration;            // 08
     uint32_t unk0C;                 // 0c
     EffectSetting* pEffectSetting;  // 10
 };

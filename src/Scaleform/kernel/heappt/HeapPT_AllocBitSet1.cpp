@@ -7,16 +7,16 @@ void Scaleform_HeapPT_FreeBin_ctor(void* state);
 
 struct Object
 {
-    uint64_t count;
-    uint64_t mask;
-    uint8_t unknown010;
+    uint64_t MinAlignShift;
+    uint64_t MinAlignMask;
+    unsigned char Bin[0x620];
 };
 
 Object* Scaleform_HeapPT_AllocBitSet1_ctor(Object* object, uint64_t count)
 {
-    object->count = count;
-    object->mask = (uint64_t(1) << count) - 1;
-    Scaleform_HeapPT_FreeBin_ctor(&object->unknown010);
+    object->MinAlignShift = count;
+    object->MinAlignMask = (uint64_t(1) << count) - 1;
+    Scaleform_HeapPT_FreeBin_ctor(object->Bin);
     return object;
 }
 
@@ -84,8 +84,8 @@ inline void SetBit(uint32_t* bits, size_t index)
 }
 
 struct AllocBitSet1 {
-    size_t minAlignShift;
-    void* unk08;
+    size_t MinAlignShift;
+    void* MinAlignMask;
     FreeBin bin;
 
     void* Scaleform_HeapPT_AllocBitSet1_Alloc(size_t size, HeapSegment** allocSegment);
@@ -95,7 +95,7 @@ struct AllocBitSet1 {
 // and last block of the allocation in the segment's bit set.
 void* AllocBitSet1::Scaleform_HeapPT_AllocBitSet1_Alloc(size_t bytes, HeapSegment** allocSeg)
 {
-    size_t shift = minAlignShift;
+    size_t shift = MinAlignShift;
     size_t blocks = bytes >> shift;
     FreeNode* best = bin.PullBest(blocks);
     if (best) {
@@ -390,7 +390,7 @@ void AllocBitSet1::InitSegment(HeapSegment* seg)
 struct Block
 {
     uint8_t m_auGap00[0x38];
-    void* m_pMemory;   // 0x38
+    void* pData;   // 0x38
 };
 
 // The allocator embedded in the owner at +0x10.  src: reasoned name
@@ -412,7 +412,7 @@ extern "C" void Scaleform_HeapPT_FreeBin_Pull(Allocator* allocator, void* memory
 // src: reasoned name — frees the block through the owner's allocator.
 void Scaleform_HeapPT_AllocBitSet1_ReleaseSegment(Owner* self, Block* block)
 {
-    Scaleform_HeapPT_FreeBin_Pull(&self->m_kAllocator, block->m_pMemory);
+    Scaleform_HeapPT_FreeBin_Pull(&self->m_kAllocator, block->pData);
 }
 
 // @f4 0x142458930  Scaleform/kernel/heappt/HeapPT_AllocBitSet1.h:76

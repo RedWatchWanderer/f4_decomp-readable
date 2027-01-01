@@ -121,47 +121,47 @@ namespace ns_BSLookAtModifier_activate {
 // src: PC_PDB_2019 0x141f6ccb0
 union PackedReferenceCount{long bits;struct{unsigned short references,size;}words;struct{unsigned references:16;unsigned size:16;}fields;};
 class hkReferencedObject{public:virtual void slot0();virtual void slot1();virtual void getClassType();virtual void DeleteThis();PackedReferenceCount count;void Add(){if(count.words.size){long before,after;do{before=count.bits;PackedReferenceCount next;next.bits=before;++next.fields.references;after=next.bits;}while(_InterlockedCompareExchange(&count.bits,after,before)!=before);}}void Drop(){if(count.words.size){long before,after;do{before=count.bits;PackedReferenceCount next;next.bits=before;--next.fields.references;after=next.bits;}while(_InterlockedCompareExchange(&count.bits,after,before)!=before);PackedReferenceCount result;result.bits=after;if(result.fields.references==0)DeleteThis();}}};
-class hkaSkeleton:public hkReferencedObject{public:void*f10;void*f18;void*f20;void*f28;int boneCount;int boneCapacity;void*referencePose;};
-template<class T>class hkRefPtr{public:T*p;hkRefPtr(T*value=0):p(value){if(p)p->Add();}hkRefPtr(const hkRefPtr&other){if(other.p)other.p->Add();p=other.p;}~hkRefPtr(){if(p)p->Drop();}};
-class hkbCharacterSetup{public:void*f0;void*f8;void*f10;void*f18;hkRefPtr<hkaSkeleton>m_skeleton;};class hkbCharacter{public:void*f0;void*f8;void*f10;void*f18;void*f20;void*f28;int boneCount;int boneCapacity;void*f38;void*f40;void*f48;void*f50;void*f58;void*f60;void*f68;void*f70; hkbCharacterSetup*m_setup;};
+class hkaSkeleton:public hkReferencedObject{public:void*m_name;void*m_parentIndices_m_data;void*f20;void*m_bones_m_data;int m_bones_m_size;int m_bones_m_capacityAndFlags;void*m_referencePose_m_data;};
+template<class T>class hkRefPtr{public:T*m_pntr;hkRefPtr(T*value=0):m_pntr(value){if(m_pntr)m_pntr->Add();}hkRefPtr(const hkRefPtr&other){if(other.m_pntr)other.m_pntr->Add();m_pntr=other.m_pntr;}~hkRefPtr(){if(m_pntr)m_pntr->Drop();}};
+class hkbCharacterSetup{public:void*f0;void*f8;void*m_retargetingSkeletonMappers_m_data;void*f18;hkRefPtr<hkaSkeleton>m_animationSkeleton;};class hkbCharacter{public:void*f0;void*f8;void*m_nearbyCharacters_m_data;void*f18;void*m_userData;void*f28;int boneCount;int boneCapacity;void*m_name;void*m_ragdollDriver;void*m_ragdollInterface;void*m_characterControllerDriver;void*m_footIkDriver;void*m_handIkDriver;void*m_dockingDriver;void*m_aiControlDriver; hkbCharacterSetup*m_setup;};
 
 class hkbContext{public:hkbCharacter*m_character;};
 struct BSLookAtModifierBoneData {
- short bone; unsigned char unknown02[0xc0-2]; float transform[24];
- float forwardAngle,verticalAngle; unsigned char unknown128[0x200-0x128];
- float currentForward,currentVertical; unsigned char unknown208[8];
+ short m_index; unsigned char unknown02[0xc0-2]; float transform[24];
+ float m_defaultOffsetFwd,m_defaultOffsetVert; unsigned char unknown128[0x200-0x128];
+ float m_currentOffsetFwd,m_currentOffsetVert; unsigned char unknown208[8];
  void Init(hkaSkeleton*);
 };
 void BSLookAtModifierUtils_GetBoneAngleOffsetFwd(BSLookAtModifierBoneData*,float*,BSLookAtModifierBoneData*,float*,float*);
 void BSLookAtModifierUtils_GetBoneAngleOffsetVert(BSLookAtModifierBoneData*,float*,BSLookAtModifierBoneData*,float*,float*);
-struct BoneArray{BSLookAtModifierBoneData*data;int size,capacity;};
+struct hkArray_BSLookAtModifierBoneData{BSLookAtModifierBoneData*m_data;int m_size,m_capacityAndFlags;};
 class BSLookAtModifier {public:
  virtual void activate(const hkbContext&);
  unsigned char unknown08[0x60-8]; BSLookAtModifierBoneData m_rootBone;
- BoneArray m_bones,m_eyeBones; unsigned char unknown290[0x2d0-0x290];
+ hkArray_BSLookAtModifierBoneData m_bones,m_eyeBones; unsigned char unknown290[0x2d0-0x290];
  bool m_targetOutsideLimits; unsigned char unknown2d1[0x2fe-0x2d1];
  bool m_targetOutsideLimitsPrev; unsigned char unknown2ff[0x308-0x2ff];
  float m_timeStep; unsigned char unknown30c[0x320-0x30c]; hkBool m_ballBonesValid;
 };
 void BSLookAtModifier::activate(const hkbContext&arContext){
  m_timeStep=0; m_targetOutsideLimits=false;m_targetOutsideLimitsPrev=false;
- hkaSkeleton*skeleton=(arContext.m_character->m_setup?arContext.m_character->m_setup->m_skeleton:hkRefPtr<hkaSkeleton>()).p;
- int count=skeleton?skeleton->boneCount:0;
+ hkaSkeleton*skeleton=(arContext.m_character->m_setup?arContext.m_character->m_setup->m_animationSkeleton:hkRefPtr<hkaSkeleton>()).m_pntr;
+ int count=skeleton?skeleton->m_bones_m_size:0;
  m_ballBonesValid=true;
- for(int i=0;i<m_bones.size;++i){if(!m_ballBonesValid)break;m_ballBonesValid=m_bones.data[i].bone<count;}
- for(int i=0;i<m_eyeBones.size;++i){if(!m_ballBonesValid)break;m_ballBonesValid=m_eyeBones.data[i].bone<count;}
+ for(int i=0;i<m_bones.m_size;++i){if(!m_ballBonesValid)break;m_ballBonesValid=m_bones.m_data[i].m_index<count;}
+ for(int i=0;i<m_eyeBones.m_size;++i){if(!m_ballBonesValid)break;m_ballBonesValid=m_eyeBones.m_data[i].m_index<count;}
  if(skeleton){
- if(m_rootBone.bone>=0&&m_rootBone.bone<count)m_rootBone.Init(skeleton);
- for(int i=0;i<m_bones.size;++i){
- BSLookAtModifierBoneData&bone=m_bones.data[i];bone.Init(skeleton);
- BSLookAtModifierBoneData&previous=i==0?m_rootBone:m_bones.data[i-1];
- if(previous.bone>=0&&previous.bone<count){
- BSLookAtModifierUtils_GetBoneAngleOffsetFwd(&bone,bone.transform,&previous,previous.transform,&bone.forwardAngle);
- BSLookAtModifierUtils_GetBoneAngleOffsetVert(&bone,bone.transform,&previous,previous.transform,&bone.verticalAngle);
- bone.currentForward=bone.forwardAngle;bone.currentVertical=bone.verticalAngle;
+ if(m_rootBone.m_index>=0&&m_rootBone.m_index<count)m_rootBone.Init(skeleton);
+ for(int i=0;i<m_bones.m_size;++i){
+ BSLookAtModifierBoneData&bone=m_bones.m_data[i];bone.Init(skeleton);
+ BSLookAtModifierBoneData&previous=i==0?m_rootBone:m_bones.m_data[i-1];
+ if(previous.m_index>=0&&previous.m_index<count){
+ BSLookAtModifierUtils_GetBoneAngleOffsetFwd(&bone,bone.transform,&previous,previous.transform,&bone.m_defaultOffsetFwd);
+ BSLookAtModifierUtils_GetBoneAngleOffsetVert(&bone,bone.transform,&previous,previous.transform,&bone.m_defaultOffsetVert);
+ bone.m_currentOffsetFwd=bone.m_defaultOffsetFwd;bone.m_currentOffsetVert=bone.m_defaultOffsetVert;
  }
  }
- for(int i=0;i<m_eyeBones.size;++i)m_eyeBones.data[i].Init(skeleton);
+ for(int i=0;i<m_eyeBones.m_size;++i)m_eyeBones.m_data[i].Init(skeleton);
  }
 }
 }   // namespace ns_BSLookAtModifier_activate
@@ -226,7 +226,7 @@ public:
   struct Tracks {
     int m_numBytes;
     int m_numTracks;
-    char m_masterAlignment[8];
+    char m_masterHeader_m_unused[8];
     TrackHeader m_trackHeaders[1];
   };
 

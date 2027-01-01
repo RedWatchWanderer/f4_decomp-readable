@@ -38,7 +38,7 @@ public:
 
     unsigned int uiCommandId;   // 08
     bool bSucceeded;            // 0c
-    bool bHasData;              // 0d
+    bool bShouldReply;              // 0d
 };
 
 // src: PC_PDB_2019 (FastTravelCommandResult)

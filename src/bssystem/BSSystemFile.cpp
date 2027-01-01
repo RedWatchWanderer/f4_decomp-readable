@@ -16,7 +16,7 @@
 // @f4 0x141b46f50  bssystem/BSSystemFile.cpp:63
 struct Packed
 {
-    uint32_t flags;         // 0x00
+    uint32_t uiFlags;         // 0x00
 
     Packed* BSSystemFile_ctor_char(void* a, uint32_t b, uint32_t c, uint8_t hi, void* d, uint8_t lo);
 };
@@ -25,9 +25,9 @@ uint32_t BSSystemFile_DoOpen(Packed* self, void* a, uint32_t b, uint32_t c, void
 
 Packed* Packed::BSSystemFile_ctor_char(void* a, uint32_t b, uint32_t c, uint8_t hi, void* d, uint8_t lo)
 {
-    flags = ((hi << 1) | lo) << 30;
+    uiFlags = ((hi << 1) | lo) << 30;
     uint32_t value = BSSystemFile_DoOpen(this, a, b, c, d);
-    flags = (flags & 0x80000000) | value;
+    uiFlags = (uiFlags & 0x80000000) | value;
     return this;
 }
 
@@ -176,9 +176,9 @@ void* ScalarDeletingDestructor(BSSystemFileAsyncFunctor* object, unsigned int fl
 // the remaining bits carry the result of the most recent read.  src: reasoned name
 // from the ReadFileEx call in the callee at 0x141b47b80.
 struct AsyncFileRead {
-    uint32_t status;      // +0x00
+    uint32_t uiFlags;      // +0x00
     uint32_t reserved;    // +0x04
-    void* handle;         // +0x08
+    void* hFile;         // +0x08
 };
 
 // Overlapped I/O block used with ReadFileEx; the extra tail fields are request
@@ -198,7 +198,7 @@ uint32_t BSSystemFile_DoReadAsync(AsyncFileRead* request, void* buffer, uint32_t
 
 uint32_t BSSystemFile_ReadAsync(AsyncFileRead* request, void* apvBuffer, uint32_t auiBytes, uint64_t auiPos, ReadOverlapped* arFunctor) {
     uint32_t result = BSSystemFile_DoReadAsync(request, apvBuffer, auiBytes, auiPos, arFunctor);
-    request->status = (request->status & 0x80000000u) | result;
+    request->uiFlags = (request->uiFlags & 0x80000000u) | result;
     return result;
 }
 

@@ -28,7 +28,7 @@ void BGSModelMaterialSwap::SwapMaterials(NiAVObject* p)
 namespace ns_BGSModelMaterialSwap_Apply {
 class BGSMaterialSwap;
 class NiAVObject;
-struct Caps { float* d; void** b; void** e; void** a; float* c; };
+struct Caps { float* afColorRemappingIndexOverride; void** apSwap; void** apRequestOnlyTask; void** ap3D; float* afBaseColorRemappingIndex; };
 void BSVisit_TraverseScenegraphGeometries_lambda_c3b424f4(void*, const Caps&);
 void BGSModelMaterialSwap_Apply(void* ap3D, void* apSwap, float afBaseColorRemappingIndex, float afColorRemappingIndexOverride, void* apRequestOnlyTask) {
     if (ap3D) {

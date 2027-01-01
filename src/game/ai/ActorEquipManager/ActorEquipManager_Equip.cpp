@@ -96,7 +96,7 @@ class BGSEquipSlot : public TESForm
 public:
     bool UseAllParents() const { return (uiFlags >> 2) & 1; }
 
-    BSTArray<BGSEquipSlot*, BSTArrayHeapAllocator> ParentSlotsA;   // 0x20
+    BSTArray<BGSEquipSlot*, BSTArrayHeapAllocator> ParentSlotA;   // 0x20
     unsigned int uiFlags;   // 0x38
 };
 
@@ -107,7 +107,7 @@ class EquippedItem
 public:
     BGSObjectInstance item;   // 0x0
     const BGSEquipSlot* pEquipSlot;   // 0x10
-    BGSEquipIndex equipIndex;   // 0x18
+    BGSEquipIndex EquipIndex;   // 0x18
     NiPointer<EquippedItemData> spData;   // 0x20
 };
 
@@ -206,8 +206,8 @@ struct BaseSlotFilter
 
 struct CrippledSlotCheck
 {
-    bool* pbcrippled;
-    Actor** ppEquipper;
+    bool* bcrippled;
+    Actor** apEquipper;
 };
 
 void BGSEquipSlot_ForEachBaseSlot_lambda_4e09f749_lambda_0dd7b510(const BGSEquipSlot* apSlot, const BaseSlotFilter& arFilter, const CrippledSlotCheck& arCheck);   // BGSEquipSlot::ForEachBaseSlot
@@ -335,7 +335,7 @@ bool ActorEquipManager::Equip<BGSObjectInstanceT<TESBoundObject>, ObjectEquipPar
         if (pequipSlot && pproc)
         {
             BSScrapArray<EquippedItem> prevItemArray;
-            if (apEquipper == TESObjectREFR_pPlayerRefr && pequipSlot->UseAllParents() && pequipSlot->ParentSlotsA.size > 1)
+            if (apEquipper == TESObjectREFR_pPlayerRefr && pequipSlot->UseAllParents() && pequipSlot->ParentSlotA.size > 1)
             {
                 AIProcess_GetItemsInSlot(apEquipper->pCurrentProcess, pequipSlot, prevItemArray);
             }
@@ -347,7 +347,7 @@ bool ActorEquipManager::Equip<BGSObjectInstanceT<TESBoundObject>, ObjectEquipPar
                 AIProcess_SetEquippedItem(pproc, apEquipper, apEquipItem, pequipSlot);
                 if (apEquipper == TESObjectREFR_pPlayerRefr && pequipSlot->UseAllParents())
                 {
-                    if (pequipSlot->ParentSlotsA.size > 1)
+                    if (pequipSlot->ParentSlotA.size > 1)
                     {
                         pPlayer->ClearLastOneHandItems();
                         for (EquippedItem& rItem : prevItemArray)

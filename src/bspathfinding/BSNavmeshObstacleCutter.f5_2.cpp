@@ -101,7 +101,7 @@ protected:
 public:
     unsigned short usVertex0;   // 0x0
     unsigned short usVertex1;   // 0x2
-    unsigned int uiFlags;       // 0x4
+    unsigned int uiData;       // 0x4
 };
 
 
@@ -110,11 +110,11 @@ struct BSNavmeshTriangle
     unsigned short Vertices[3];   // 0x00
     unsigned short Triangles[3];  // 0x06
     unsigned int uiExtraInfo;     // 0x0c
-    unsigned int uiFlags;         // 0x10
+    unsigned int TriangleFlags;         // 0x10
     unsigned int uiCover;         // 0x14
 
-    bool QFlag(unsigned int auiBit) const { return ((uiFlags >> auiBit) & 1) != 0; }
-    bool QEdgeFlag(unsigned short ausEdge) const { return (uiFlags & (1 << ausEdge)) != 0; }
+    bool QFlag(unsigned int auiBit) const { return ((TriangleFlags >> auiBit) & 1) != 0; }
+    bool QEdgeFlag(unsigned short ausEdge) const { return (TriangleFlags & (1 << ausEdge)) != 0; }
 };
 
 class BSNavmesh : public BSIntrusiveRefCounted
@@ -169,8 +169,8 @@ public:
         float GetPosition(const NiPoint3& arPoint, float afHeight) const;
         void GetClosestPoint(const NiPoint3& arPoint, NiPoint3& arClosest) const;
 
-        NiPoint3 kStart;   // 0x0
-        NiPoint3 kEnd;     // 0xc
+        NiPoint3 Pos0;   // 0x0
+        NiPoint3 Pos1;     // 0xc
     };
 
     struct CoverEdgeSegment
@@ -197,27 +197,27 @@ private:
 // src: PC_PDB_2019 0x14255cbd0
 void BSNavmeshObstacleCutter::Segment::GetClosestPoint(const NiPoint3& arPoint, NiPoint3& arClosest) const
 {
-    NiPoint3 kOffset = arPoint - kStart;
-    NiPoint2 kDir(kEnd.x - kStart.x, kEnd.y - kStart.y);
+    NiPoint3 kOffset = arPoint - Pos0;
+    NiPoint2 kDir(Pos1.x - Pos0.x, Pos1.y - Pos0.y);
     float fDot = kOffset.x * kDir.x + kOffset.y * kDir.y;
     if (fDot > 0.0f)
     {
         float fLengthSqr = kDir.SqrLength();
         if (fDot < fLengthSqr)
         {
-            arClosest = kStart + (kEnd - kStart) * fDot / fLengthSqr;
+            arClosest = Pos0 + (Pos1 - Pos0) * fDot / fLengthSqr;
             return;
         }
     }
-    arClosest = fDot <= 0.0f ? kStart : kEnd;
+    arClosest = fDot <= 0.0f ? Pos0 : Pos1;
 }
 
 // @f4-second-body 0x14255ccd0
 // src: PC_PDB_2019 0x14255ccd0
 float BSNavmeshObstacleCutter::Segment::GetPosition(const NiPoint3& arPoint, float afHeight) const
 {
-    NiPoint3 kOffset = arPoint - kStart;
-    NiPoint3 kDir = kEnd - kStart;
+    NiPoint3 kOffset = arPoint - Pos0;
+    NiPoint3 kDir = Pos1 - Pos0;
     float fLengthSqr = kDir * kDir;
     float fDot = kOffset * kDir;
     float fT;
@@ -227,7 +227,7 @@ float BSNavmeshObstacleCutter::Segment::GetPosition(const NiPoint3& arPoint, flo
         fT = 0.0f;
     else
         fT = 1.0f;
-    NiPoint3 kDelta = arPoint - (kStart + kDir * fT);
+    NiPoint3 kDelta = arPoint - (Pos0 + kDir * fT);
     if (kDelta.z > afHeight)
         kDelta.z -= afHeight;
     else if (kDelta.z > 0.0f)
@@ -282,9 +282,9 @@ inline AlignedPoint3A MovePoint(const NiMatrix3& arRotation, const NiPoint3A& ar
 // Q14: the squared 3D length of a box-side segment.
 inline float GetSegmentLengthSqr(const BSNavmeshObstacleCutter::Segment& arSegment)
 {
-    float fDX = arSegment.kEnd.x - arSegment.kStart.x;
-    float fDY = arSegment.kEnd.y - arSegment.kStart.y;
-    float fDZ = arSegment.kEnd.z - arSegment.kStart.z;
+    float fDX = arSegment.Pos1.x - arSegment.Pos0.x;
+    float fDY = arSegment.Pos1.y - arSegment.Pos0.y;
+    float fDZ = arSegment.Pos1.z - arSegment.Pos0.z;
     return fDY * fDY + fDX * fDX + fDZ * fDZ;
 }
 
@@ -411,13 +411,13 @@ void BSNavmeshObstacleCutter::CreateCoverEdges(BSNavmesh& arNavmesh)
     bool bboxSegmentValid[4];
     for (int i = 0; i < 4; ++i)
     {
-        boxSegments[i].kStart = boxVerts[i];
-        boxSegments[i].kEnd = boxVerts[(i + 1) % 4];
+        boxSegments[i].Pos0 = boxVerts[i];
+        boxSegments[i].Pos1 = boxVerts[(i + 1) % 4];
     }
     for (int i = 0; i < 4; ++i)
     {
-        orientedBoxSegments[i].kStart = orientedBoxVerts[i];
-        orientedBoxSegments[i].kEnd = orientedBoxVerts[(i + 1) % 4];
+        orientedBoxSegments[i].Pos0 = orientedBoxVerts[i];
+        orientedBoxSegments[i].Pos1 = orientedBoxVerts[(i + 1) % 4];
     }
     for (int i = 0; i < 4; ++i)
         bboxSegmentValid[i] = GetSegmentLengthSqr(boxSegments[i]) >= fMinSegmentLengthSqr;
@@ -551,11 +551,11 @@ void BSNavmeshObstacleCutter::CreateCoverEdges(BSNavmesh& arNavmesh)
                             float fEndZ = kEndClosest.z;
                             float fEndHeight = fEndZ - kEdgeEnd.z;
                             float fStartHeight = fStartZ - kEdgeStart.z;
-                            float fHeight = (static_cast<unsigned char>(coverEdge.uiFlags) & BSNavmeshCoverEdgeBase_HEIGHT_MASK) * spObstacle->SourceScale +
+                            float fHeight = (static_cast<unsigned char>(coverEdge.uiData) & BSNavmeshCoverEdgeBase_HEIGHT_MASK) * spObstacle->SourceScale +
                                             (fStartHeight < fEndHeight ? fStartHeight : fEndHeight);
                             coverEdge.SetHeight(GetClampedCoverHeight(fHeight));
-                            coverEdge.SetConnectionData((coverEdge.uiFlags & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK) > 0 && !bFirst,
-                                                        (coverEdge.uiFlags & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask) > 0 && !bDone, 0, 0, true);
+                            coverEdge.SetConnectionData((coverEdge.uiData & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK) > 0 && !bFirst,
+                                                        (coverEdge.uiData & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask) > 0 && !bDone, 0, 0, true);
                             arNavmesh.AddCoverEdge(coverEdge);
                         }
                     }

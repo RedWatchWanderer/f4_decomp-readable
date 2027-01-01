@@ -46,7 +46,7 @@ struct PendingArena {
 namespace BSFaceGenUtils {
 class FaceGenData {
 public:
-    long refCount;
+    long uiRefCount;
     char faceState[564];
     FaceGenData();
 };
@@ -125,7 +125,7 @@ BSFaceGenManager::BSFaceGenManager()
       ePendingState(0), bEmotions(true), pWorldCamera(0), bUseProceduralEyeBlinking(true),
       iCycleCtrlID(0), bCyclePositive(false), bPlayerIsGeneratingTextures(false)
 {
-    _InterlockedIncrement(&OwnCustomizationData.refCount);
+    _InterlockedIncrement(&OwnCustomizationData.uiRefCount);
     MemoryContext context(77);
     size_t size = BSFaceGenUtils_QCustomizationBufferSize();
     if (MemoryManager_Instance_uiinitFence != 2)

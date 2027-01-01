@@ -176,20 +176,20 @@ struct __declspec(align(16)) NiMatrix3 {
             return values[index];
         }
     };
-    Row entry[3];
+    Row m_pEntry[3];
 };
 
 inline NiPoint3 operator*(const NiPoint3& point, const NiMatrix3& rotation) {
     return NiPoint3(
-        point.x * rotation.entry[0][0] + point.y * rotation.entry[1][0] + point.z * rotation.entry[2][0],
-        point.x * rotation.entry[0][1] + point.y * rotation.entry[1][1] + point.z * rotation.entry[2][1],
-        point.x * rotation.entry[0][2] + point.y * rotation.entry[1][2] + point.z * rotation.entry[2][2]);
+        point.x * rotation.m_pEntry[0][0] + point.y * rotation.m_pEntry[1][0] + point.z * rotation.m_pEntry[2][0],
+        point.x * rotation.m_pEntry[0][1] + point.y * rotation.m_pEntry[1][1] + point.z * rotation.m_pEntry[2][1],
+        point.x * rotation.m_pEntry[0][2] + point.y * rotation.m_pEntry[1][2] + point.z * rotation.m_pEntry[2][2]);
 }
 
 struct NiTransform {
-    NiMatrix3 rotation;
-    NiPoint3 translate;
-    float scale;
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
 };
 
 struct NiBox {
@@ -205,13 +205,13 @@ struct NiBoxBV : NiBoundingVolume {
 
 void NiBoxBV_UpdateWorldData(NiBoxBV& world, const NiBoxBV& kModelABV, const NiTransform& kWorld) {
     NiBox& dest = world.box;
-    dest.center = (kModelABV.box.center * kWorld.rotation) * kWorld.scale + kWorld.translate;
-    dest.axis[0] = kModelABV.box.axis[0] * kWorld.rotation;
-    dest.extent[0] = kModelABV.box.extent[0] * kWorld.scale;
-    dest.axis[1] = kModelABV.box.axis[1] * kWorld.rotation;
-    dest.extent[1] = kModelABV.box.extent[1] * kWorld.scale;
-    dest.axis[2] = kModelABV.box.axis[2] * kWorld.rotation;
-    dest.extent[2] = kModelABV.box.extent[2] * kWorld.scale;
+    dest.center = (kModelABV.box.center * kWorld.m_Rotate) * kWorld.m_fScale + kWorld.m_Translate;
+    dest.axis[0] = kModelABV.box.axis[0] * kWorld.m_Rotate;
+    dest.extent[0] = kModelABV.box.extent[0] * kWorld.m_fScale;
+    dest.axis[1] = kModelABV.box.axis[1] * kWorld.m_Rotate;
+    dest.extent[1] = kModelABV.box.extent[1] * kWorld.m_fScale;
+    dest.axis[2] = kModelABV.box.axis[2] * kWorld.m_Rotate;
+    dest.extent[2] = kModelABV.box.extent[2] * kWorld.m_fScale;
 }
 }   // namespace ns_NiBoxBV_UpdateWorldData
 
@@ -394,19 +394,19 @@ extern const NiPoint3 NiPoint3_ZERO;
 class NiBox
 {
 public:
-    NiPoint3 center;
-    NiPoint3 axes[3];
-    float extents[3];
+    NiPoint3 m_kCenter;
+    NiPoint3 m_akAxis[3];
+    float m_afExtent[3];
 };
 
 class NiSphere
 {
 public:
-    NiPoint3 center;
-    float radius;
+    NiPoint3 m_kCenter;
+    float m_fRadius;
 
-    void SetCenter(const NiPoint3& point) { center = point; }
-    void SetRadius(float size) { radius = size; }
+    void SetCenter(const NiPoint3& point) { m_kCenter = point; }
+    void SetRadius(float size) { m_fRadius = size; }
 };
 
 class NiBoundingVolume
@@ -419,7 +419,7 @@ class NiSphereBV : public NiBoundingVolume
 public:
     NiSphereBV(float radius, const NiPoint3& center);
 
-    NiSphere sphere;
+    NiSphere m_kSphere;
 };
 
 class NiBoxBV : public NiBoundingVolume
@@ -435,7 +435,7 @@ protected:
                             float& contactTime, NiPoint3& contactPoint);
 
 private:
-    NiBox box;
+    NiBox m_kBox;
 };
 
 inline float SnapToFace(float coordinate, float extent)
@@ -454,61 +454,61 @@ void NiBoxBV::RefinePoint(float fTime, const NiBoxBV* pkBBV0, const NiPoint3* pk
                           float& fIntrTime, NiPoint3& kIntrPt0)
 {
     NiSphereBV kSBV(1.0f, NiPoint3_ZERO);
-    kSBV.sphere.SetCenter(kIntrPt0);
-    kSBV.sphere.SetRadius(0.01f);
+    kSBV.m_kSphere.SetCenter(kIntrPt0);
+    kSBV.m_kSphere.SetRadius(0.01f);
 
     // Both tests use the initial contact point, even if the first box moves it.
     if (!BoxSphereTestIntersect(fTime, *pkBBV0, *pkV0, kSBV, NiPoint3_ZERO))
     {
-        const NiBox& box = pkBBV0->box;
+        const NiBox& box = pkBBV0->m_kBox;
         const float time = fIntrTime;
         const NiPoint3 point = kIntrPt0;
         const NiPoint3 velocity = *pkV0;
-        const NiPoint3 center = velocity * time + box.center;
+        const NiPoint3 center = velocity * time + box.m_kCenter;
         const NiPoint3 offset = point - center;
         NiPoint3 local = {
-            box.axes[0].Dot(offset), box.axes[1].Dot(offset), box.axes[2].Dot(offset)
+            box.m_akAxis[0].Dot(offset), box.m_akAxis[1].Dot(offset), box.m_akAxis[2].Dot(offset)
         };
 
-        local.x = SnapToFace(local.x, box.extents[0]);
-        local.y = SnapToFace(local.y, box.extents[1]);
-        local.z = SnapToFace(local.z, box.extents[2]);
+        local.x = SnapToFace(local.x, box.m_afExtent[0]);
+        local.y = SnapToFace(local.y, box.m_afExtent[1]);
+        local.z = SnapToFace(local.z, box.m_afExtent[2]);
 
         kIntrPt0 = center;
-        NiPoint3 axis = box.axes[0];
+        NiPoint3 axis = box.m_akAxis[0];
         axis *= local.x;
         kIntrPt0 += axis;
-        axis = box.axes[1];
+        axis = box.m_akAxis[1];
         axis *= local.y;
         kIntrPt0 += axis;
-        axis = box.axes[2];
+        axis = box.m_akAxis[2];
         axis *= local.z;
         kIntrPt0 += axis;
     }
     if (!BoxSphereTestIntersect(fTime, *pkBBV1, *pkV1, kSBV, NiPoint3_ZERO))
     {
-        const NiBox& box = pkBBV1->box;
+        const NiBox& box = pkBBV1->m_kBox;
         const float time = fIntrTime;
         const NiPoint3 point = kIntrPt0;
         const NiPoint3 velocity = *pkV1;
-        const NiPoint3 center = velocity * time + box.center;
+        const NiPoint3 center = velocity * time + box.m_kCenter;
         const NiPoint3 offset = point - center;
         NiPoint3 local = {
-            box.axes[0].Dot(offset), box.axes[1].Dot(offset), box.axes[2].Dot(offset)
+            box.m_akAxis[0].Dot(offset), box.m_akAxis[1].Dot(offset), box.m_akAxis[2].Dot(offset)
         };
 
-        local.x = SnapToFace(local.x, box.extents[0]);
-        local.y = SnapToFace(local.y, box.extents[1]);
-        local.z = SnapToFace(local.z, box.extents[2]);
+        local.x = SnapToFace(local.x, box.m_afExtent[0]);
+        local.y = SnapToFace(local.y, box.m_afExtent[1]);
+        local.z = SnapToFace(local.z, box.m_afExtent[2]);
 
         kIntrPt0 = center;
-        NiPoint3 axis = box.axes[0];
+        NiPoint3 axis = box.m_akAxis[0];
         axis *= local.x;
         kIntrPt0 += axis;
-        axis = box.axes[1];
+        axis = box.m_akAxis[1];
         axis *= local.y;
         kIntrPt0 += axis;
-        axis = box.axes[2];
+        axis = box.m_akAxis[2];
         axis *= local.z;
         kIntrPt0 += axis;
     }
@@ -540,21 +540,21 @@ public:
     virtual void Unused();
 
 private:
-    NiBox m_kData;
+    NiBox m_kBox;
 };
 
 NiBoxBV::NiBoxBV(const NiBoxBV& kABV)
 {
-    m_kData.m_kCenter.x = NiPoint3_ZERO;
-    m_kData.m_kCenter.y = NiPoint3_ZERO_y;
-    m_kData.m_kCenter.z = NiPoint3_ZERO_z;
+    m_kBox.m_kCenter.x = NiPoint3_ZERO;
+    m_kBox.m_kCenter.y = NiPoint3_ZERO_y;
+    m_kBox.m_kCenter.z = NiPoint3_ZERO_z;
     for (int i = 0; i < 8; ++i)
-        m_kData.m_afAxes[i] = 0.0f;
-    m_kData.m_uiUnk2c = 0;
-    *(unsigned __int64*)&m_kData.m_abUnk30[0] = 0;
-    m_kData.m_uiUnk38 = 0;
+        m_kBox.m_afAxes[i] = 0.0f;
+    m_kBox.m_uiUnk2c = 0;
+    *(unsigned __int64*)&m_kBox.m_abUnk30[0] = 0;
+    m_kBox.m_uiUnk38 = 0;
 
-    m_kData = kABV.m_kData;
+    m_kBox = kABV.m_kBox;
 }
 }   // namespace ns_NiBoxBV_ctor
 
@@ -648,9 +648,9 @@ struct Object;
 
 struct Arg1
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
+	unsigned int m_kCenter_x;
+	unsigned int m_kCenter_y;
+	unsigned int m_kCenter_z;
 	unsigned int uc;
 	unsigned int u10;
 	unsigned int u14;
@@ -667,9 +667,9 @@ struct Arg1
 
 struct Object
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
+	unsigned int m_kCenter_x;
+	unsigned int m_kCenter_y;
+	unsigned int m_kCenter_z;
 	unsigned int uc;
 	unsigned int u10;
 	unsigned int u14;
@@ -686,9 +686,9 @@ struct Object
 
 Object* NiBox_operator_assign(Object* apThis, Arg1* apArg1)
 {
-	apThis->u0 = apArg1->u0;
-	apThis->u4 = apArg1->u4;
-	apThis->u8 = apArg1->u8;
+	apThis->m_kCenter_x = apArg1->m_kCenter_x;
+	apThis->m_kCenter_y = apArg1->m_kCenter_y;
+	apThis->m_kCenter_z = apArg1->m_kCenter_z;
 	apThis->uc = apArg1->uc;
 	apThis->u10 = apArg1->u10;
 	apThis->u14 = apArg1->u14;

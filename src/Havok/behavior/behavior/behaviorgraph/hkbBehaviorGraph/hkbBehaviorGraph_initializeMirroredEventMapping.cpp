@@ -71,7 +71,7 @@ public:
 
 private:
     unsigned char m_unrecoveredBehaviorState[0xa8 - sizeof(hkReferencedObject)];
-    hkArray<int> m_mirroredEventMap;
+    hkArray<int> m_mirroredExternalIdMap;
 };
 
 // src: PC_PDB_2019 0x14173f000
@@ -80,9 +80,9 @@ void hkbBehaviorGraph::initializeMirroredEventMapping(const hkStringMap<int>& ev
                                                       const hkArray<hkStringPtr>& mirrorStringB)
 {
     const int numEvents = eventIds.getSize();
-    m_mirroredEventMap.setSize(numEvents);
+    m_mirroredExternalIdMap.setSize(numEvents);
     for (int eventId = 0; eventId < numEvents; ++eventId) {
-        m_mirroredEventMap[eventId] = eventId;
+        m_mirroredExternalIdMap[eventId] = eventId;
     }
 
     hkStringMap<int>::Iterator it = eventIds.getIterator();
@@ -99,8 +99,8 @@ void hkbBehaviorGraph::initializeMirroredEventMapping(const hkStringMap<int>& ev
 
         int mirrorId;
         if (eventIds.get(mirroredName.cString(), &mirrorId)) {
-            m_mirroredEventMap[eventId] = mirrorId;
-            m_mirroredEventMap[mirrorId] = eventId;
+            m_mirroredExternalIdMap[eventId] = mirrorId;
+            m_mirroredExternalIdMap[mirrorId] = eventId;
         }
         it = eventIds.getNext(it);
     }

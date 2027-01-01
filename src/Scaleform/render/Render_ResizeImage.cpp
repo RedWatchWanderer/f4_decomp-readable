@@ -328,10 +328,10 @@ void Scaleform::Render::PixelFilterRGBA32::Filter(
 struct PolyphaseFilter {
     void NormalizeCoefficients();
 
-    uint32_t unk00;
-    uint32_t numTaps;
+    uint32_t Radius;
+    uint32_t Diameter;
     uint64_t unk08;
-    int16_t* coefficients;
+    int16_t* WeightArray_Data;
 };
 
 // src: reasoned name
@@ -351,30 +351,30 @@ void PolyphaseFilter::NormalizeCoefficients()
     uint32_t half;
     for (phase = 0; phase < 256; phase++) {
         for (;;) {
-            taps = numTaps;
+            taps = Diameter;
             sum = 0;
             for (tap = 0; tap < taps; tap++)
-                sum += coefficients[tap * 256 + phase];
+                sum += WeightArray_Data[tap * 256 + phase];
             if (sum == 0x4000)
                 break;
             scale = 16384.0f / (float)sum;
             error = 0;
-            for (tap = 0; tap < numTaps; tap++) {
-                float value = coefficients[tap * 256 + phase] * scale;
+            for (tap = 0; tap < Diameter; tap++) {
+                float value = WeightArray_Data[tap * 256 + phase] * scale;
                 int16_t rounded = (int16_t)(value > 0.0f ? value + 0.5 : value - 0.5);
-                coefficients[tap * 256 + phase] = rounded;
+                WeightArray_Data[tap * 256 + phase] = rounded;
                 error += rounded;
             }
             error -= 0x4000;
             step = error > 0 ? -1 : 1;
-            for (i = 0; i < numTaps && error != 0; i++) {
-                tap = numTaps / 2;
+            for (i = 0; i < Diameter && error != 0; i++) {
+                tap = Diameter / 2;
                 side ^= 1;
                 if (side)
                     tap += i / 2;
                 else
                     tap -= i / 2;
-                int16_t& coefficient = coefficients[tap * 256 + phase];
+                int16_t& coefficient = WeightArray_Data[tap * 256 + phase];
                 if (coefficient < 0x4000) {
                     coefficient += step;
                     error += step;
@@ -382,10 +382,10 @@ void PolyphaseFilter::NormalizeCoefficients()
             }
         }
     }
-    half = numTaps * 128;
+    half = Diameter * 128;
     for (i = 0; i < half; i++)
-        coefficients[half + i] = coefficients[half - i];
-    coefficients[0] = coefficients[numTaps * 256 - 1];
+        WeightArray_Data[half + i] = WeightArray_Data[half - i];
+    WeightArray_Data[0] = WeightArray_Data[Diameter * 256 - 1];
 }
 
 // @f4 0x14242ed60  Scaleform/render/Render_ResizeImage.cpp:349
@@ -616,23 +616,23 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-struct Buffer
+struct Scaleform_ArrayUnsafeBase
 {
-    void* data;
-    unsigned long long used;
-    unsigned long long capacity;
+    void* Data;
+    unsigned long long Size;
+    unsigned long long Capacity;
 };
 
-void Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH(Buffer* buffer, unsigned long long cap, unsigned long long extraTail)
+void Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH(Scaleform_ArrayUnsafeBase* buffer, unsigned long long cap, unsigned long long extraTail)
 {
-    if (cap > buffer->capacity)
+    if (cap > buffer->Capacity)
     {
-        if (buffer->data)
-            Scaleform_Memory_pGlobalHeap->Free(buffer->data);
-        buffer->capacity = cap + extraTail;
-        buffer->data = buffer->capacity ? Scaleform_Memory_pGlobalHeap->Alloc(buffer->capacity, 2) : 0;
+        if (buffer->Data)
+            Scaleform_Memory_pGlobalHeap->Free(buffer->Data);
+        buffer->Capacity = cap + extraTail;
+        buffer->Data = buffer->Capacity ? Scaleform_Memory_pGlobalHeap->Alloc(buffer->Capacity, 2) : 0;
     }
-    buffer->used = 0;
+    buffer->Size = 0;
 }
 }   // namespace ns_Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH
 
@@ -987,7 +987,7 @@ public:
     unsigned Diameter;
     int Start;
     uint32_t pad0c;
-    ArrayUnsafeBase<short, AllocatorGH<short, 2> > Weights;
+    ArrayUnsafeBase<short, AllocatorGH<short, 2> > WeightArray;
 };
 
 // src: PC_PDB_2019 0x14242f8d0
@@ -998,10 +998,10 @@ void ImageFilterLut::reallocLut(float radius)
     Diameter = diameter;
     Start = 1 - (int)(diameter >> 1);
     unsigned size = diameter << 8;
-    if (size > Weights.Size)
+    if (size > WeightArray.Size)
     {
-        Weights.Reserve(size, 0);
-        Weights.Size = size;
+        WeightArray.Reserve(size, 0);
+        WeightArray.Size = size;
     }
 }
 }}

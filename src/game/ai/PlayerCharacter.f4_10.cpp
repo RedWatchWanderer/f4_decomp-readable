@@ -139,7 +139,7 @@ public:
   char objectState[0x70];
   NiPoint3 direction;
   char otherAxes[0x30 - 12];
-  NiPoint3 position;
+  NiPoint3 m_kWorld_m_Translate;
 };
 class BSSceneGraph {
 public:
@@ -217,9 +217,9 @@ void PlayerCharacter::UpdatePickRef() {
   } else if (pworld) {
     NiCamera *camera = Main_spWorldRoot->spCamera;
     NiPoint3 origin;
-    origin.x = camera->position.x;
-    origin.y = camera->position.y;
-    origin.z = camera->position.z;
+    origin.x = camera->m_kWorld_m_Translate.x;
+    origin.y = camera->m_kWorld_m_Translate.y;
+    origin.z = camera->m_kWorld_m_Translate.z;
     NiPoint3 dir;
     dir.x = camera->direction.x;
     dir.y = camera->direction.y;

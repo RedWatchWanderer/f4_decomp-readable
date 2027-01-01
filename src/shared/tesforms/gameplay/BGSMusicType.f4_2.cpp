@@ -22,11 +22,11 @@ class __declspec(novtable) TESForm {
 public:
     TESForm() { TESForm_ctor(this); }
     virtual ~TESForm();
-    TESFileArray* sourceFiles;
-    unsigned formFlags;
-    unsigned formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
+    TESFileArray* SourceFiles;
+    unsigned iFormFlags;
+    unsigned iFormID;
+    unsigned short sInGameFormFlags;
+    unsigned char cFormType;
 };
 
 struct TrackArray : BSTArrayHeapAllocator, BSTArrayBase {};
@@ -35,25 +35,25 @@ class __declspec(novtable) BSIMusicType {
 public:
     BSIMusicType() { BSIMusicType_ctor(this); }
     virtual void DoUpdate() = 0;
-    unsigned flags;
-    signed char priority;
-    unsigned short ducksOtherMusicBy;
-    float fadeTime;
-    unsigned currentTrackIndex;
-    TrackArray trackHistory;
-    TrackArray tracks;
-    int typeStatus;
+    unsigned uiFlags;
+    signed char ucPriority;
+    unsigned short usDucksOtherMusicBy;
+    float fFadeTime;
+    unsigned uiCurrentTrackIndex;
+    TrackArray TrackHistoryA;
+    TrackArray TracksA;
+    int eTypeStatus;
 };
 
 class BSFixedString {
 public:
     BSFixedString() { BSFixedString_ctor(this); }
-    const char* data;
+    const char* pData;
 };
 
 class BGSMusicType : public TESForm, public BSIMusicType {
 public:
-    BGSMusicType() { formType = 113; }
+    BGSMusicType() { cFormType = 113; }
     virtual ~BGSMusicType();
     virtual void DoUpdate();
     static void* operator new(size_t size) throw() {

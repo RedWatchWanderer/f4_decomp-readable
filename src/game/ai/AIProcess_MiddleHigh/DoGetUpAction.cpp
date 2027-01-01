@@ -43,11 +43,11 @@ public:
 protected:
     ActionInput(ACTIONPRIORITY aePriority, TESObjectREFR* apSource, BGSAction* apAction, TESObjectREFR* apTarget, Data aData);
 
-    TESObjectREFR* pSource;         // 08
-    TESObjectREFR* pTarget;         // 10
+    TESObjectREFR* spRef;         // 08
+    TESObjectREFR* spTargetRef;         // 10
     BGSAction* pAction;             // 18
     ACTIONPRIORITY ePriority;       // 20
-    Data kData;                     // 24
+    Data ActionData;                     // 24
 };
 
 // Reasoned: the animation events and sequence an action resolved to, as a second base without a vtable.
@@ -55,13 +55,13 @@ class TESIdleForm;
 class ActionOutput
 {
 public:
-    ActionOutput() : uiResult(0), pSequence(0), pAnimData(0), uiSequenceIndex(0) {}
+    ActionOutput() : iResult(0), pSequence(0), pAnimObjIdle(0), uiSequenceIndex(0) {}
 
-    BSFixedString strAnimEvent;         // 00
-    BSFixedString strTargetAnimEvent;   // 08
-    unsigned int uiResult;              // 10
+    BSFixedString AnimEvent;         // 00
+    BSFixedString TargetAnimEvent;   // 08
+    unsigned int iResult;              // 10
     TESIdleForm* pSequence;                    // 18
-    TESIdleForm* pAnimData;                    // 20
+    TESIdleForm* pAnimObjIdle;                    // 20
     unsigned int uiSequenceIndex;       // 28
 };
 

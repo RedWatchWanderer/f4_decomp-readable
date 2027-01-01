@@ -55,7 +55,7 @@ struct ImagePlane
 {
     uint64_t unk00;
     uint64_t Pitch;
-    uint64_t unk10;
+    uint64_t DataSize;
     uint8_t* pData;
 };
 
@@ -73,9 +73,9 @@ class ImageScanlineBufferImpl
 public:
     void* unk00;
     void* unk08;
-    uint32_t* pReadBuffer;
-    uint64_t unk18;
-    uint64_t ReadBufferSize;
+    uint32_t* pReadScanline;
+    uint64_t pConvertScanline;
+    uint64_t ReadScanlineSize;
     uint8_t unk28[0x18];
 
     ImageScanlineBufferImpl() {}
@@ -102,10 +102,10 @@ namespace GFx
 struct ZlibDecodeParams
 {
     Render::ImageFormat Format;
-    uint32_t unk04;
+    uint32_t SrcFormat;
     uint32_t Width;
     uint32_t Height;
-    File* pFile;
+    File* ZlibFile;
     uint32_t ColorTableSize;
 };
 
@@ -116,17 +116,17 @@ namespace
 {
 struct Params
 {
-    Render::ImageScanlineBuffer<2048> buf0;
-    Render::ImageScanlineBuffer<1024> buf1;
-    Render::ImageScanlineBuffer<2048> buf2;
-    Render::ImageScanlineBuffer<2048> buf3;
-    Render::ImageScanlineBuffer<2048> buf4;
-    Render::ImageScanlineBufferImpl* rows[3];
-    Render::ImageScanlineBuffer<4096> outBuf;
-    Ptr<Render::Palette> pPalette;
-    void** ppArg;
-    uint32_t width;
-    bool someFlag;
+    Render::ImageScanlineBuffer<2048> SourceScanline;
+    Render::ImageScanlineBuffer<1024> AlphaScanline;
+    Render::ImageScanlineBuffer<2048> ScanlineWithAlpha0;
+    Render::ImageScanlineBuffer<2048> ScanlineWithAlpha1;
+    Render::ImageScanlineBuffer<2048> ScanlineWithAlpha2;
+    Render::ImageScanlineBufferImpl* ScanlineWithAlphas[3];
+    Render::ImageScanlineBuffer<4096> FinalScanline;
+    Ptr<Render::Palette> ZlibFile;
+    void** Jin;
+    uint32_t Width;
+    bool Success;
 
     Params(void** pparg, unsigned width, Render::ImageFormat format)
     {
@@ -145,21 +145,21 @@ bool ZlibDecodeColorMappedAlpha(ZlibDecodeParams* params, Render::ImageData* pde
     uint32_t linesRead = 0;
     int colorTableBytes = static_cast<int>(params->ColorTableSize * 4);
     uint32_t pitch = (params->Width + 3) & ~3u;
-    uint8_t* pColorTable = reinterpret_cast<uint8_t*>(colorMap.pReadBuffer);
-    if (params->pFile->Read(pColorTable, colorTableBytes) != colorTableBytes)
+    uint8_t* pColorTable = reinterpret_cast<uint8_t*>(colorMap.pReadScanline);
+    if (params->ZlibFile->Read(pColorTable, colorTableBytes) != colorTableBytes)
         return false;
 
     uint32_t curRow = 1;
     for (uint32_t y = 0; y < params->Height + 1; ++y)
     {
-        Render::ImageScanlineBufferImpl** ppRow = &data.rows[curRow];
-        uint32_t* pRow = (*ppRow)->pReadBuffer;
+        Render::ImageScanlineBufferImpl** ppRow = &data.ScanlineWithAlphas[curRow];
+        uint32_t* pRow = (*ppRow)->pReadScanline;
         pRow[0] = 0;
         pRow[params->Width + 1] = 0;
         if (y < params->Height)
         {
-            uint8_t* pRead = reinterpret_cast<uint8_t*>(data.buf1.pReadBuffer);
-            if (params->pFile->Read(pRead, static_cast<int>(pitch)) != static_cast<int>(pitch))
+            uint8_t* pRead = reinterpret_cast<uint8_t*>(data.AlphaScanline.pReadScanline);
+            if (params->ZlibFile->Read(pRead, static_cast<int>(pitch)) != static_cast<int>(pitch))
                 return false;
             uint8_t* pDst = reinterpret_cast<uint8_t*>(pRow + 1);
             for (uint32_t x = 0; x < params->Width; ++x)
@@ -173,22 +173,22 @@ bool ZlibDecodeColorMappedAlpha(ZlibDecodeParams* params, Render::ImageData* pde
         }
         else
         {
-            memset(pRow, 0, (*ppRow)->ReadBufferSize);
+            memset(pRow, 0, (*ppRow)->ReadScanlineSize);
         }
         if (++linesRead >= 2)
         {
             UndoPremultiplyAlphaScanline(&data);
             uint8_t* dstLine = pdest->pPlanes[0].pData + (y - 1) * pdest->pPlanes[0].Pitch;
-            data.outBuf.ConvertReadBuffer(dstLine, 0, copyScanline, arg);
+            data.FinalScanline.ConvertReadBuffer(dstLine, 0, copyScanline, arg);
         }
         if (curRow == 2)
         {
-            Render::ImageScanlineBufferImpl* tmp0 = data.rows[0];
-            Render::ImageScanlineBufferImpl* tmp2 = data.rows[2];
-            data.rows[2] = tmp0;
-            Render::ImageScanlineBufferImpl* tmp1 = data.rows[1];
-            data.rows[1] = tmp2;
-            data.rows[0] = tmp1;
+            Render::ImageScanlineBufferImpl* tmp0 = data.ScanlineWithAlphas[0];
+            Render::ImageScanlineBufferImpl* tmp2 = data.ScanlineWithAlphas[2];
+            data.ScanlineWithAlphas[2] = tmp0;
+            Render::ImageScanlineBufferImpl* tmp1 = data.ScanlineWithAlphas[1];
+            data.ScanlineWithAlphas[1] = tmp2;
+            data.ScanlineWithAlphas[0] = tmp1;
         }
         else
         {

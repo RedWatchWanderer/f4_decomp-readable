@@ -8,9 +8,9 @@
 // @f4 0x142512240  bspathfinding/BSNavmeshBounds.cpp:556
 class BSScrapArrayAllocator {
 public:
-    ScrapHeap* allocator;
-    void* data;
-    uint32_t capacity;
+    ScrapHeap* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 extern bool BSTArray_CopyTo_EditorNavMeshBoundsTriangle(void* self, void* arDestArray);
@@ -31,23 +31,23 @@ struct ScrapTriangles {
     BSTArrayBase base;
 
     ScrapTriangles() {
-        allocator.allocator = 0;
-        allocator.data = 0;
-        allocator.capacity = 0;
+        allocator.pScrapHeap = 0;
+        allocator.pBuffer = 0;
+        allocator.uiAllocSize = 0;
         BSTArrayBase_ctor(&base);
     }
     ~ScrapTriangles() {
-        if (allocator.data) {
+        if (allocator.pBuffer) {
             BSScrapArrayAllocator_Deallocate(&allocator);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
-    EditorNavMeshBoundsTriangle** Data() const { return static_cast<EditorNavMeshBoundsTriangle**>(allocator.data); }
+    EditorNavMeshBoundsTriangle** Data() const { return static_cast<EditorNavMeshBoundsTriangle**>(allocator.pBuffer); }
 };
 
 struct EditorNavMeshBoundsVertex {
-    NiPoint3 Position;
+    NiPoint3 Location;
     float pad;
     ScrapTriangles Triangles;
 };
@@ -69,7 +69,7 @@ float EditorNavMeshBounds::ComputeVertCollapseBoundsAreaDelta(const EditorNavMes
     float fArea = 0.0f;
     for (unsigned i = 0; i < modifiedTris.base.size; ++i) {
         EditorNavMeshBoundsTriangle* tri = modifiedTris.Data()[i];
-        fArea += BSNavmeshMath_ComputeTriangleXYArea(tri->Vertices[0]->Position, tri->Vertices[1]->Position, tri->Vertices[2]->Position);
+        fArea += BSNavmeshMath_ComputeTriangleXYArea(tri->Vertices[0]->Location, tri->Vertices[1]->Location, tri->Vertices[2]->Location);
     }
 
     for (unsigned j = 0; j < apVertToCollapseTo->Triangles.base.size; ++j) {
@@ -100,11 +100,11 @@ float EditorNavMeshBounds::ComputeVertCollapseBoundsAreaDelta(const EditorNavMes
         if (v2 == apVertToCollapse) v2 = apVertToCollapseTo;
         NiPoint3 normal;
         float farea;
-        BSNavmeshMath_ComputeTriangleNormalAndXYArea(v0->Position, v1->Position, v2->Position, &normal, &farea);
+        BSNavmeshMath_ComputeTriangleNormalAndXYArea(v0->Location, v1->Location, v2->Location, &normal, &farea);
         float fzdist = 0.0f;
         if (normal.z < 0.0f) {
             fArea = -FLT_MAX;
-        } else if (BSNavmeshMath_IsPointInsideTriangle(v0->Position, v1->Position, v2->Position, apVertToCollapse->Position, fzdist, FLT_MAX, FLT_MAX)) {
+        } else if (BSNavmeshMath_IsPointInsideTriangle(v0->Location, v1->Location, v2->Location, apVertToCollapse->Location, fzdist, FLT_MAX, FLT_MAX)) {
             if (fzdist > 180.0f || fzdist < -64.0f)
                 fArea = -FLT_MAX;
             else

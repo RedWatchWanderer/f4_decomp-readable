@@ -131,8 +131,8 @@ void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier* apIdentifie
 // BSTHashMap<SubgraphHandle,NiPointer<BSSubBehaviorGraphSingletonData>,BSTDefaultScatterTable>
 struct SubgraphMapEntry
 {
-    SubgraphHandle key;                                  // 0x00
-    NiPointer<BSSubBehaviorGraphSingletonData> value;    // 0x08
+    SubgraphHandle Key;                                  // 0x00
+    NiPointer<BSSubBehaviorGraphSingletonData> Value;    // 0x08
     SubgraphMapEntry* pNext;                             // 0x10
 };
 
@@ -187,7 +187,7 @@ struct SubgraphScatterTable : public SubgraphMapKernel, public SubgraphMapAlloca
             {
                 do
                 {
-                    if (pEntry->key.ulHandle == arKey.ulHandle)
+                    if (pEntry->Key.ulHandle == arKey.ulHandle)
                     {
                         pFound = pEntry;
                         break;
@@ -204,7 +204,7 @@ struct SubgraphScatterTable : public SubgraphMapKernel, public SubgraphMapAlloca
         SubgraphMapEntry* pEntry = Find(arKey);
         bool bFound = pEntry != 0;
         if (bFound)
-            arValue = pEntry->value;
+            arValue = pEntry->Value;
         return bFound;
     }
 
@@ -239,8 +239,8 @@ bool SubgraphMapKernel::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_Subgra
     SubgraphMapEntry* pEntry = &apTable[auiHash & (uiSize - 1)];
     if (!pEntry->pNext)
     {
-        pEntry->key = arKey;
-        new (&pEntry->value) NiPointer<BSSubBehaviorGraphSingletonData>(arValue);
+        pEntry->Key = arKey;
+        new (&pEntry->Value) NiPointer<BSSubBehaviorGraphSingletonData>(arValue);
         pEntry->pNext = pTerminator;
         --uiFree;
         return true;
@@ -248,9 +248,9 @@ bool SubgraphMapKernel::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_Subgra
 
     for (SubgraphMapEntry* pCurr = pEntry; pCurr != pTerminator; pCurr = pCurr->pNext)
     {
-        if (pCurr->key.ulHandle == arKey.ulHandle)
+        if (pCurr->Key.ulHandle == arKey.ulHandle)
         {
-            pCurr->value = arValue;
+            pCurr->Value = arValue;
             return true;
         }
     }
@@ -259,12 +259,12 @@ bool SubgraphMapKernel::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_Subgra
     if (!pFree)
         return false;
 
-    unsigned int uiHomeHash = SubgraphScatterTable::Hash(pEntry->key);
+    unsigned int uiHomeHash = SubgraphScatterTable::Hash(pEntry->Key);
     SubgraphMapEntry* pHome = &apTable[uiHomeHash & (uiSize - 1)];
     if (pHome == pEntry)
     {
-        pFree->key = arKey;
-        new (&pFree->value) NiPointer<BSSubBehaviorGraphSingletonData>(arValue);
+        pFree->Key = arKey;
+        new (&pFree->Value) NiPointer<BSSubBehaviorGraphSingletonData>(arValue);
         pFree->pNext = pEntry->pNext;
         pEntry->pNext = pFree;
     }
@@ -275,8 +275,8 @@ bool SubgraphMapKernel::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_Subgra
             pPrev = pPrev->pNext;
         memcpy_s(pFree, sizeof(SubgraphMapEntry), pEntry, sizeof(SubgraphMapEntry));
         pPrev->pNext = pFree;
-        pEntry->key = arKey;
-        new (&pEntry->value) NiPointer<BSSubBehaviorGraphSingletonData>(arValue);
+        pEntry->Key = arKey;
+        new (&pEntry->Value) NiPointer<BSSubBehaviorGraphSingletonData>(arValue);
         pEntry->pNext = pTerminator;
     }
     return true;

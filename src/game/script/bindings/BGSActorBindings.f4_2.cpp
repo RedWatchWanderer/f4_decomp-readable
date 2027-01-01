@@ -21,27 +21,27 @@ class TESActorBaseData
 public:
     bool GetUsesLeveledTemplate(unsigned int depth) const;
 
-    bool IsFlag5() const { return (flags >> 5) & 1; }
+    bool IsFlag5() const { return (actorData_iActorBaseFlags >> 5) & 1; }
 
     void* vtable;
-    uint32_t flags;
+    uint32_t actorData_iActorBaseFlags;
 };
 
 struct TESNPC_GameScript_mem_Actor_RemoveFromAllFactions
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
     TESActorBaseData actorData;
 };
 
@@ -102,27 +102,27 @@ public:
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint64_t unkB8;
+    uint64_t pParentCell;
     uint64_t unkC0;
     uint64_t unkC8;
     uint64_t unkD0;
     uint64_t unkD8;
-    uint64_t unkE0;
+    uint64_t data_pObjectReference;
     uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    ExtraDataList* extraList;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    ExtraDataList* spExtraList;
 };
 
 BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
@@ -149,15 +149,15 @@ struct FactionSmallArray
     FactionSmallArray()
     {
         // Capacity 0, items in the local buffer.
-        allocator.capacity &= 0x80000000;
-        allocator.capacity |= 0x80000000;
+        ExtendedBuffer.capacity &= 0x80000000;
+        ExtendedBuffer.capacity |= 0x80000000;
         BSTArrayBase_ctor(&base);
     }
     ~FactionSmallArray()
     {
-        TESFaction** items = allocator.IsLocal() ? allocator.local : allocator.data;
+        TESFaction** items = ExtendedBuffer.IsLocal() ? ExtendedBuffer.local : ExtendedBuffer.data;
         if (items) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
@@ -165,14 +165,14 @@ struct FactionSmallArray
 
     TESFaction** begin()
     {
-        return base.size <= 0 ? 0 : allocator.Items();
+        return base.size <= 0 ? 0 : ExtendedBuffer.Items();
     }
     TESFaction** end()
     {
-        return base.size <= 0 ? 0 : allocator.Items() + base.size;
+        return base.size <= 0 ? 0 : ExtendedBuffer.Items() + base.size;
     }
 
-    FactionSmallAllocator allocator;
+    FactionSmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 };
 
@@ -197,10 +197,10 @@ void GameScript_mem_Actor_RemoveFromAllFactions(void* apVM, void* auiStackID, Ga
         for (; it != end; ++it)
             TESActorBaseData_SetFactionRank(&pnpc->actorData, *it, -1);
     } else {
-        BSExtraData* extra = GetFactionChangesExtraData(apSelf->extraList);
+        BSExtraData* extra = GetFactionChangesExtraData(apSelf->spExtraList);
         if (!extra) {
-            ExtraDataList_AddFactionChangesExtra(apSelf->extraList);
-            extra = GetFactionChangesExtraData(apSelf->extraList);
+            ExtraDataList_AddFactionChangesExtra(apSelf->spExtraList);
+            extra = GetFactionChangesExtraData(apSelf->spExtraList);
         }
         ExtraFactionChanges_ExpelFromAllFactions(extra, Actor_GetActorBase(apSelf));
     }

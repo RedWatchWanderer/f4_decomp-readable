@@ -127,9 +127,9 @@ public:
 struct MovementVector
 {
     MovementVector() {}
-    MovementVector(const NiPoint3A& arDirection, float afSpeed) : kDirection(arDirection), fSpeed(afSpeed) {}
+    MovementVector(const NiPoint3A& arDirection, float afSpeed) : EulerAngles(arDirection), fSpeed(afSpeed) {}
 
-    NiPoint3A kDirection;   // 0x00
+    NiPoint3A EulerAngles;   // 0x00
     float     fSpeed;       // 0x10
 };
 
@@ -216,7 +216,7 @@ void MovementPlannerAgentDirectControl::UpdateSmallDelta(const MovementPlannerUp
 // @f4 0x142aaf700  game/ai/movement/MovementPlannerAgentDirectControl.cpp:29
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     BSFixedString(const char* str);
 };
 
@@ -242,7 +242,7 @@ void BSTScatterTableBase_Rehash_MovementAgent(BSTScatterTable* table);
 
 static inline uint32_t HashFixedString(const BSFixedString& str) {
     uint32_t crc;
-    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.data), 0);
+    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.pData), 0);
     return crc;
 }
 

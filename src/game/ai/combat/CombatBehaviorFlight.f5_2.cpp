@@ -72,8 +72,8 @@ class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceState[0xb8 - 0x30];
-  TESObjectCELL *parentCell;
-  char transformState[0x10];
+  TESObjectCELL *pParentCell;
+  char data_Angle[0x10];
   union {
     __m128 position;
     NiPoint3 location;
@@ -82,18 +82,18 @@ public:
 class Actor : public TESObjectREFR {};
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -125,12 +125,12 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
@@ -142,14 +142,14 @@ struct ActorSource {
       : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
 struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
+  NiPointer<Actor> spObject;
+  Actor *pObject;
   explicit ActorRef(const ActorSource &source) {
     if (source.handle.value) {
-      ActorManager::GetSmartPointer(source.handle, held);
-      actor = held.ptr;
+      ActorManager::GetSmartPointer(source.handle, spObject);
+      pObject = spObject.m_pObject;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -162,7 +162,7 @@ public:
     char combatParameters[0x1b4];
     float minHoverRange, maxHoverRange;
   };
-  Style *pCombatStyle;
+  Style *pCombatInventory;
   char steering[0x10];
   unsigned hAttacker, hTarget;
   char actorState[0x108];
@@ -239,14 +239,14 @@ void CombatBehaviorLand::Enter() {
     CombatController *c = CombatBehaviorController_pCurrentThread->pController->pCombatController;
     ActorRef spattacker(
         ActorSource(c->spCachedAttacker, ActorHandle(c->hAttacker)));
-    bool binjured = Actor_GetInjured(spattacker.actor);
+    bool binjured = Actor_GetInjured(spattacker.pObject);
     const NiPoint3 &position =
-        binjured ? pPlayer_2->location : spattacker.actor->location;
+        binjured ? pPlayer_2->location : spattacker.pObject->location;
     TESObjectREFR *marker = 0;
     if (fDistance != FLT_MAX && binjured) {
       TESObjectREFR *pclosestLandMarker = 0;
       TESObjectREFR *pclosestCrashMarker = 0;
-      Actor_FindClosestLandingZones(spattacker.actor, position, pclosestLandMarker,
+      Actor_FindClosestLandingZones(spattacker.pObject, position, pclosestLandMarker,
                     pclosestCrashMarker);
       if (pclosestCrashMarker &&
           distanceSquared2D(pclosestCrashMarker, position) <
@@ -258,7 +258,7 @@ void CombatBehaviorLand::Enter() {
         marker = pclosestLandMarker;
     } else {
       TESObjectREFR *closest =
-          Actor_FindClosestLandingZone(spattacker.actor, position, true, binjured);
+          Actor_FindClosestLandingZone(spattacker.pObject, position, true, binjured);
       if (closest &&
           distanceSquared2D(closest, position) < fDistance * fDistance)
         marker = closest;
@@ -266,10 +266,10 @@ void CombatBehaviorLand::Enter() {
     if (marker) {
 
       int type = TESObjectREFR_IsDragonCrashMarker(marker) ? 2 : 0;
-      spPath = CombatPathUtilities_CreateLandingPath(spattacker.actor, marker, type, CombatPathFlag(5));
+      spPath = CombatPathUtilities_CreateLandingPath(spattacker.pObject, marker, type, CombatPathFlag(5));
       spPath.ptr->Start();
       spDisableActionController =
-          new CombatDisableActionController(spattacker.actor);
+          new CombatDisableActionController(spattacker.pObject);
     }
   }
   if (!spPath.ptr) {

@@ -243,8 +243,8 @@ class __declspec(align(16)) NiBound
 };
 struct RotationPositionInfo
 {
-    NiPoint3 position;
-    NiQuaternion rotation;
+    NiPoint3 Position;
+    NiQuaternion Rotation;
 };
 extern NiPoint3 NiPoint3_ZERO;
 extern NiQuaternion NiQuaternion_IDENTITY;
@@ -282,11 +282,11 @@ extern NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>& NiPointer_
 
 struct LoadedInventoryModel
 {
-    TESForm* pItemBase;
+    TESForm* spItemBase;
     TESBoundObject* pModelObj;
     NiPointer<NiAVObject> spModel;
     unsigned char pad018[0x78];
-    unsigned __int64 uiHash;
+    unsigned __int64 ItemHash;
     unsigned char pad098[8];
 };
 
@@ -416,7 +416,7 @@ void Inventory3DManager::LoadInventoryItem(TESForm* apItemBase, const ExtraDataL
                 itemHash -= 0x52d53588154d62edui64;
             BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator>& models = LoadedModelsA;
             const int iFound = Find(models, [=](const LoadedInventoryModel& rEntry) {
-                return UsesItemHash(bound) ? rEntry.uiHash == itemHash : rEntry.pModelObj == bound;
+                return UsesItemHash(bound) ? rEntry.ItemHash == itemHash : rEntry.pModelObj == bound;
             });
             if (iFound != -1 &&
                 ModelAt(models, models.size - 1).spModel.m_pObject ==
@@ -448,10 +448,10 @@ void Inventory3DManager::LoadInventoryItem(TESForm* apItemBase, const ExtraDataL
                     delta.z = -fInventory3DItemPosZOffset_uValue_str;
                     delta.y = fInventory3DItemPosYOffset_uValue_str;
                     delta.x = 0;
-                    start.position = ModelPosition + delta - offset;
-                    start.rotation = NiQuaternion_IDENTITY;
-                    finish.position = ModelPosition - offset;
-                    finish.rotation = NiQuaternion_IDENTITY;
+                    start.Position = ModelPosition + delta - offset;
+                    start.Rotation = NiQuaternion_IDENTITY;
+                    finish.Position = ModelPosition - offset;
+                    finish.Rotation = NiQuaternion_IDENTITY;
                     StartItemInterpolation(*pModel, start, finish);
                     pModel->spModel->SetAppCulled(false);
                     AddLoadedModel(apItemBase, bound, pModel->spModel, itemHash);

@@ -85,7 +85,7 @@ namespace ns_BSResource_ArchiveRegisteredEvent_ctor {
 struct Stream
 {
     uint8_t unknown000[0xc];
-    long refCount;
+    long uiFlags;
 };
 
 struct ArchiveRegisteredEvent
@@ -100,7 +100,7 @@ ArchiveRegisteredEvent* BSResource_ArchiveRegisteredEvent_ctor(ArchiveRegistered
     Stream* node = *aspSource;
     if (node != NULL)
     {
-        long count = node->refCount;
+        long count = node->uiFlags;
         long expected;
         long newRef;
         long previous;
@@ -108,7 +108,7 @@ ArchiveRegisteredEvent* BSResource_ArchiveRegisteredEvent_ctor(ArchiveRegistered
         {
             expected = count;
             newRef = expected + 0x1000;
-            previous = _InterlockedCompareExchange(&node->refCount, newRef, expected);
+            previous = _InterlockedCompareExchange(&node->uiFlags, newRef, expected);
             count = previous;
         } while (previous != expected);
         result->pNameText = apNameText;
@@ -124,7 +124,7 @@ namespace ns_BSResource_ArchiveRegisteredEvent_dtor {
 struct Cls {
     void** vtable;
     uint8_t unk08[4];
-    volatile long refCount;
+    volatile long uiFlags;
 };
 
 extern "C" void BSResource_ArchiveRegisteredEvent_dtor(Cls** self)
@@ -133,13 +133,13 @@ extern "C" void BSResource_ArchiveRegisteredEvent_dtor(Cls** self)
     if (obj == nullptr) {
         return;
     }
-    long eax = obj->refCount;
+    long eax = obj->uiFlags;
     long r8d;
     long edx;
     do {
         edx = eax;
         r8d = eax - 0x1000;
-        eax = _InterlockedCompareExchange(&obj->refCount, r8d, edx);
+        eax = _InterlockedCompareExchange(&obj->uiFlags, r8d, edx);
     } while (eax != edx);
     if ((r8d & 0xFFFFF000) != 0) {
         return;
@@ -325,7 +325,7 @@ class BSFixedString
 public:
     ~BSFixedString();
 
-    const char* data;
+    const char* pData;
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -457,8 +457,8 @@ public:
 
 struct Info
 {
-    unsigned __int64 uiCreateTime;
-    unsigned __int64 uiModifyTime;
+    unsigned __int64 ModifyTime;
+    unsigned __int64 CreateTime;
     unsigned __int64 uiFileSize;
 };
 
@@ -540,24 +540,24 @@ namespace ns_BSResource_RegisterStreamAt {
 struct RegistryContext;
 struct ResourceProvider;
 
-struct RegistryLock
+struct BSTSmartPointer
 {
-    RegistryContext* context;
+    RegistryContext* pPtr;
 };
 
 ResourceId* BSResource_ID_ctor_char_BSResourceID(ResourceId* id, const char* path);
-RegistryLock* BSResource_SDirectory2_GetWriter(RegistryLock* lock);
-void BSResource_SDirectory2_Register(RegistryLock* lock, const ResourceId* id, const char* path, ResourceProvider* provider);
+BSTSmartPointer* BSResource_SDirectory2_GetWriter(BSTSmartPointer* lock);
+void BSResource_SDirectory2_Register(BSTSmartPointer* lock, const ResourceId* id, const char* path, ResourceProvider* provider);
 void BSResource_SDirectory2_HandlePolicy_ReleaseWriter(RegistryContext* context);
 
 void BSResource_RegisterStreamAt(const char* apNameText, ResourceProvider* apLocation)
 {
     ResourceId id;
     ResourceId* key = BSResource_ID_ctor_char_BSResourceID(&id, apNameText);
-    RegistryLock lock;
-    RegistryLock* acquired = BSResource_SDirectory2_GetWriter(&lock);
+    BSTSmartPointer lock;
+    BSTSmartPointer* acquired = BSResource_SDirectory2_GetWriter(&lock);
     BSResource_SDirectory2_Register(acquired, key, apNameText, apLocation);
-    BSResource_SDirectory2_HandlePolicy_ReleaseWriter(lock.context);
+    BSResource_SDirectory2_HandlePolicy_ReleaseWriter(lock.pPtr);
 }
 }   // namespace ns_BSResource_RegisterStreamAt
 
@@ -575,22 +575,22 @@ extern "C" {
 
 struct LocationNode {
     char* vtable;      // 0x00
-    bool flag;         // 0x08
-    void* arg2;        // 0x10
-    void* global;      // 0x18
+    bool bMounted;         // 0x08
+    void* pLhs;        // 0x10
+    void* pRhs;      // 0x18
 };
 
 void BSResource_RegisterArchive(char* apNameText, void* apOptionalStart)
 {
     if (apNameText && *apNameText) {
         LocationNode locs;
-        locs.arg2 = apOptionalStart;
+        locs.pLhs = apOptionalStart;
         locs.vtable = BSResource_LocationTree_vftable;
-        locs.flag = false;
-        locs.global = BSTSingletonSDMBase_pinstanceS_GlobalPaths;
+        locs.bMounted = false;
+        locs.pRhs = BSTSingletonSDMBase_pinstanceS_GlobalPaths;
         BSResource_Archive2_Register(apNameText, &locs);
         locs.vtable = BSResource_Location_vftable;
-        if (locs.flag)
+        if (locs.bMounted)
             lambda_b53adc36_operator_call_data(&locs);
     }
 }
@@ -712,9 +712,9 @@ void BSResource_SDirectory2_HandlePolicy_ReleaseWriter(void* child);
 
 struct Context {
     void* vptr;
-    bool flag;
-    void* unk10;
-    void* unk18;
+    bool bMounted;
+    void* pLhs;
+    void* pRhs;
     void* unk20;
     void* child;
     void* unk30;
@@ -733,10 +733,10 @@ struct Location {
 void BSResource_RegisterPrefix(void* apPrefixText, void* apPrefixSkip, void* apOptionalStart)
 {
     Context locs;
-    locs.flag = false;
+    locs.bMounted = false;
     locs.vptr = &BSResource_LocationTree_vftable;
-    locs.unk10 = apOptionalStart;
-    locs.unk18 = BSTSingletonSDMBase_pinstanceS_GlobalPaths;
+    locs.pLhs = apOptionalStart;
+    locs.pRhs = BSTSingletonSDMBase_pinstanceS_GlobalPaths;
     locs.unk20 = &BSResource_RegisterPrefix_Traverser_vftable;
     BSResource_SDirectory2_GetWriter(&locs.child);
     locs.unk30 = apPrefixSkip;
@@ -746,7 +746,7 @@ void BSResource_RegisterPrefix(void* apPrefixText, void* apPrefixSkip, void* apO
     BSResource_SDirectory2_HandlePolicy_ReleaseWriter(locs.child);
     locs.unk20 = &BSResource_LocationTraverser_vftable;
     locs.vptr = &BSResource_Location_vftable;
-    if (locs.flag)
+    if (locs.bMounted)
         lambda_b53adc36_operator_call_data(&locs);
 }
 }   // namespace ns_BSResource_RegisterPrefix
@@ -886,7 +886,7 @@ struct ReplicateFoundFunctor
 	char pad00[0x8];
 	unsigned __int64 rID;
 	unsigned __int64 rTargetID;
-	Member18_Object k18;
+	Member18_Object hW;
     void ProcessName(unsigned __int64 auiArg1, unsigned __int64 auiArg2);
 };
 
@@ -895,8 +895,8 @@ void BSResource_SDirectory2_ReplicateTo(void*, unsigned __int64);
 
 void ReplicateFoundFunctor::ProcessName(unsigned __int64 apNameText, unsigned __int64 arSource)
 {
-	BSResource_SDirectory2_Register(&k18, rID, apNameText, arSource);
-	BSResource_SDirectory2_ReplicateTo(&k18, rTargetID);
+	BSResource_SDirectory2_Register(&hW, rID, apNameText, arSource);
+	BSResource_SDirectory2_ReplicateTo(&hW, rTargetID);
 }
 }   // namespace ns_BSResource_ReplicateAt_ReplicateFoundFunctor_ProcessName
 
@@ -958,7 +958,7 @@ extern Archive2::Manager* BSTSingletonSDMBase_pinstanceS_GlobalPaths; // src: PC
 class Location
 {
 public:
-    Location() : mounted(false) {}
+    Location() : bMounted(false) {}
 
     virtual ~Location()
     {
@@ -967,7 +967,7 @@ public:
 
     void Unmount()
     {
-        if (mounted)
+        if (bMounted)
             DoUnmount();
     }
 
@@ -975,7 +975,7 @@ public:
     virtual void DoUnmount(); // src: reasoned from the location lifecycle
 
 private:
-    bool mounted; // src: reasoned from conditional cleanup
+    bool bMounted; // src: reasoned from conditional cleanup
 };
 
 namespace
@@ -997,8 +997,8 @@ struct LocationTree : Location
 // src: reasoned from the closure's captures and archive registration
 struct RegisterArchivePath
 {
-    BSResource::Location* root;
-    BSResource::ArchiveFoundStreamCB* callback;
+    BSResource::Location* apOptionalStart;
+    BSResource::ArchiveFoundStreamCB* apCB;
 
     void operator()(const char* apPath) const;
 };
@@ -1009,8 +1009,8 @@ void RegisterArchivePath::operator()(const char* apPath) const
     const RegisterArchivePath registration = *this;
     if (apPath && *apPath)
     {
-        BSResource::LocationTree tree(registration.root, BSResource::BSTSingletonSDMBase_pinstanceS_GlobalPaths);
-        BSResource::Archive2::Register(apPath, &tree, registration.callback);
+        BSResource::LocationTree tree(registration.apOptionalStart, BSResource::BSTSingletonSDMBase_pinstanceS_GlobalPaths);
+        BSResource::Archive2::Register(apPath, &tree, registration.apCB);
     }
 }
 }   // namespace ns_BSResource_lambda_b84b2d7c_operator_call
@@ -1051,7 +1051,7 @@ extern void* BSResource_RegisterPrefix_Traverser_vftable[]; // the vtable
 struct BSResource_RegisterPrefix_Traverser_ctor_Member
 {
     void BSResource_SDirectory2_GetWriter(); // constructor
-    uint64_t data;
+    uint64_t pPtr;
 };
 
 void* BSTSingletonImplicit_BSResource_RemapTable_QInstance();
@@ -1062,7 +1062,7 @@ struct Traverser
     Traverser* BSResource_RegisterPrefix_Traverser_ctor(void* owner);
 
     void**               vtable; // 0x00
-    BSResource_RegisterPrefix_Traverser_ctor_Member member; // 0x08
+    BSResource_RegisterPrefix_Traverser_ctor_Member SD2Writer; // 0x08
     void*                pPrefixSkip;  // 0x10
     void*                rTable;  // 0x18
 };
@@ -1071,7 +1071,7 @@ struct Traverser
 Traverser* Traverser::BSResource_RegisterPrefix_Traverser_ctor(void* apPrefixSkip)
 {
     vtable = BSResource_RegisterPrefix_Traverser_vftable;
-    member.BSResource_SDirectory2_GetWriter();
+    SD2Writer.BSResource_SDirectory2_GetWriter();
     pPrefixSkip = apPrefixSkip;
     rTable = BSTSingletonImplicit_BSResource_RemapTable_QInstance();
     return this;
@@ -1154,50 +1154,50 @@ extern "C" void BSResource_RegisterPrefix_Traverser_ProcessName(Traverser* self,
 
 // @f4 0x141b7e0d0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_IEntryDB {
-struct ScatterTableEntry
+struct BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr
 {
-    uint32_t key;
-    uint64_t value;
-    ScatterTableEntry* next;
+    uint32_t Key;
+    uint64_t Value;
+    BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* pNext;
 };
 
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    ScatterTableEntry* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* pTerminator;
 };
 
 // src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, hands the value out, unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey, uint64_t** arFunctor)
+bool ScatterTable_Remove(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* apTable, uint32_t auiHashValue, const uint32_t* arKey, uint64_t** arFunctor)
 {
     bool removed = false;
     if (apTable) {
-        ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry* previous = 0;
+        BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* entry = &apTable[auiHashValue & (table->uiSize - 1)];
+        if (entry->pNext) {
+            BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* previous = 0;
             do {
-                if (entry->key == *arKey) {
+                if (entry->Key == *arKey) {
                     removed = true;
-                    **arFunctor = entry->value;
-                    ScatterTableEntry* next = entry->next;
-                    if (next == table->sentinel) {
+                    **arFunctor = entry->Value;
+                    BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* next = entry->pNext;
+                    if (next == table->pTerminator) {
                         if (previous)
-                            previous->next = table->sentinel;
-                        entry->next = 0;
+                            previous->pNext = table->pTerminator;
+                        entry->pNext = 0;
                     } else {
-                        entry->next = 0;
+                        entry->pNext = 0;
                         memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
+                        next->pNext = 0;
                     }
-                    ++table->free;
+                    ++table->uiFree;
                 } else {
                     previous = entry;
-                    entry = entry->next;
+                    entry = entry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && entry != table->pTerminator);
         }
     }
     return removed;
@@ -1226,21 +1226,21 @@ int32_t Find_BSResource_NameFoundEvent_ArrayEqualFunctor(BSTPointerArray* arArra
 namespace ns_Find_BSTEventSink_BSResource_NameFoundEvent {
 struct Entry;
 
-struct EntryArray
+struct BSTArray_BSTEventSink_BSResource_NameFoundEvent__ptr
 {
-    Entry** entries;
+    Entry** pBuffer;
     size_t capacity;
-    uint32_t count;
+    uint32_t iSize;
 };
 
-uint32_t Find_BSTEventSink_BSResource_NameFoundEvent(const EntryArray& arArray, Entry* const& arValue)
+uint32_t Find_BSTEventSink_BSResource_NameFoundEvent(const BSTArray_BSTEventSink_BSResource_NameFoundEvent__ptr& arArray, Entry* const& arValue)
 {
-    const uint32_t count = arArray.count;
+    const uint32_t count = arArray.iSize;
     const uint32_t missing = uint32_t(-1);
     uint32_t found = missing;
     for (uint32_t index = 0; index < count && found == missing; ++index)
     {
-        if (arArray.entries[index] == arValue)
+        if (arArray.pBuffer[index] == arValue)
             found = index;
     }
     return found;
@@ -1313,7 +1313,7 @@ public:
     const char* QString() const;
     bool operator>(const BSFixedString& other) const { const char* lhs = QString(); const char* rhs = other.QString(); return lhs > rhs; }
 private:
-    const char* data;
+    const char* pData;
 };
 typedef BSFixedString SearchKey;
 typedef ArrayQuickSortFunctor<SearchKey> CompareKeys;
@@ -1326,44 +1326,44 @@ template<> unsigned int FindFirstGreaterEqualSorted<SearchKey, CompareKeys, BSTA
 
 // @f4 0x141b7e380  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource {
-struct TableEntry
+struct BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr
 {
-	uint32_t key;
-	void* value;
-	TableEntry* next;
+	uint32_t Key;
+	void* Value;
+	BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* pNext;
 };
 
-struct TableHeader
+struct BSTScatterTableKernel
 {
 	uint32_t unk00;
-	uint32_t capacity;
+	uint32_t uiSize;
 	uint64_t unk08;
-	TableEntry* sentinel;
+	BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* pTerminator;
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
 {
-	TableEntry* found = NULL;
+	BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* found = NULL;
 	if (apTable)
 	{
-		TableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-		if (entry && entry->next)
+		BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* entry = &apTable[auiHashValue & (table->uiSize - 1)];
+		if (entry && entry->pNext)
 		{
 			do
 			{
-				if (entry->key == *aKey)
+				if (entry->Key == *aKey)
 				{
 					found = entry;
 					break;
 				}
-				entry = entry->next;
-			} while (entry && entry != table->sentinel);
+				entry = entry->pNext;
+			} while (entry && entry != table->pTerminator);
 		}
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*aValue = found->value;
+		*aValue = found->Value;
 	return ok;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource
@@ -1533,64 +1533,64 @@ void BSTScatterTableBase_KillTable_IEntryDB(void* self, VisitFn fn, bool resetCo
 
 // @f4 0x141b7e670  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource {
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr {
+    uint32_t Key;
+    uint64_t Value;
+    BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* pNext;
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_IEntryDB(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* BSTScatterTableKernel_GetNewEntry_IEntryDB(ScatterTable* table, BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* entries);
 
 struct ScatterTable {
     uint32_t headerFlags;
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* sentinel;
 
-    static void SetEntry(ScatterEntry* entry, const uint32_t* key, const uint64_t* value, ScatterEntry* next) {
-        entry->key = *key;
-        entry->value = *value;
-        entry->next = next;
+    static void SetEntry(BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* entry, const uint32_t* key, const uint64_t* value, BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* next) {
+        entry->Key = *key;
+        entry->Value = *value;
+        entry->pNext = next;
     }
 
-    bool InsertEntry(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const uint64_t* value);
+    bool InsertEntry(BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* entries, uint32_t hash, const uint32_t* key, const uint64_t* value);
 };
 
 // src: reasoned name (BSTScatterTable::InsertEntry identity-hash 24B entry)
-bool ScatterTable::InsertEntry(ScatterEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uint64_t* aValue) {
+bool ScatterTable::InsertEntry(BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uint64_t* aValue) {
     bool result = false;
     if (apTable) {
-        ScatterEntry* entry = &apTable[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
+        BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* entry = &apTable[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
             SetEntry(entry, aKey, aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* cur = entry;
             do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
+                if (cur->Key == *aKey) {
+                    cur->Value = *aValue;
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IEntryDB(this, apTable);
+                BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_IEntryDB(this, apTable);
                 if (freeEntry) {
-                    ScatterEntry* home = &apTable[entry->key & (capacity - 1)];
+                    BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* home = &apTable[entry->Key & (capacity - 1)];
                     if (entry == home) {
-                        SetEntry(freeEntry, aKey, aValue, entry->next);
-                        entry->next = freeEntry;
+                        SetEntry(freeEntry, aKey, aValue, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        ScatterEntry* prev = home;
-                        while (prev->next != entry) {
-                            prev = prev->next;
+                        BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* prev = home;
+                        while (prev->pNext != entry) {
+                            prev = prev->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        prev->next = freeEntry;
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr), entry, sizeof(BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr));
+                        prev->pNext = freeEntry;
                         SetEntry(entry, aKey, aValue, sentinel);
                     }
                     result = true;
@@ -1606,39 +1606,39 @@ bool ScatterTable::InsertEntry(ScatterEntry* apTable, uint32_t auiHashValue, con
 namespace ns_BSTScatterTableBase_SetAtImpl_IEntryDB {
 
 // Scatter table whose entries live in a fixed inline buffer.
-struct FixedScatterTable
+struct BSTScatterTableBase
 {
     uint32_t unk00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-    ScatterEntry* sentinel;
-    ScatterEntry storage[128];
-    ScatterEntry* entries;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
+    ScatterEntry Buffer[128];
+    ScatterEntry* pTable;
 
     bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource(ScatterEntry* table, uint32_t hash, const uint32_t& key, const uint64_t& value, void* hint);
     void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource_2(ScatterEntry* table, uint32_t hash, ScatterEntry* entry);
 
-    ScatterEntry* Allocate() { return storage; }
+    ScatterEntry* Allocate() { return Buffer; }
 
     void BSTScatterTableBase_SetAtImpl_IEntryDB(const uint32_t& key, const uint64_t& value, void* hint);
 };
 
 // Inserts key/value, growing the table and retrying until the insert succeeds.
-void FixedScatterTable::BSTScatterTableBase_SetAtImpl_IEntryDB(const uint32_t& aKey, const uint64_t& aValue, void* arPreviousValue)
+void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_IEntryDB(const uint32_t& aKey, const uint64_t& aValue, void* arPreviousValue)
 {
     uint32_t hash = aKey;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource(entries, hash, aKey, aValue, arPreviousValue))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource(pTable, hash, aKey, aValue, arPreviousValue))
     {
         // Doubles the capacity (128 when empty), clears the new slots and re-inserts the old entries.
-        uint32_t oldCapacity = capacity;
-        ScatterEntry* oldEntries = entries;
+        uint32_t oldCapacity = uiSize;
+        ScatterEntry* oldEntries = pTable;
         uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 0x80;
         ScatterEntry* newEntries = Allocate();
-        entries = newEntries;
-        capacity = newCapacity;
-        freeCount = newCapacity;
-        freeOffset = newCapacity;
+        pTable = newEntries;
+        uiSize = newCapacity;
+        uiFree = newCapacity;
+        uiLastFree = newCapacity;
         if (newEntries && newCapacity)
         {
             ScatterEntry* entry = newEntries;
@@ -1656,7 +1656,7 @@ void FixedScatterTable::BSTScatterTableBase_SetAtImpl_IEntryDB(const uint32_t& a
             {
                 --remaining;
                 if (entry->next)
-                    BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource_2(entries, entry->key, entry);
+                    BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource_2(pTable, entry->key, entry);
                 ++entry;
             }
         }
@@ -1758,7 +1758,7 @@ extern char const* BSFixedString_QString(BSFixedString const* self);
 extern bool BSTArray_BSFixedString_BSTArrayHeapAllocator_Insert(void* self, unsigned int aiIndex, BSFixedString const& aValue);
 
 class BSFixedString {
-    const char* data;
+    const char* pData;
 public:
     bool operator>(const BSFixedString& other) const {
         const char* left = BSFixedString_QString(this);
@@ -2189,10 +2189,10 @@ namespace ns_BSResource_LocationTree_Traverse_AsyncStream {
 // The arguments passed on to each handler.
 struct BSResource_LocationTree_Traverse_AsyncStream_Args
 {
-    void* a;     // 0x00
-    void* b;     // 0x08
-    void* c;     // 0x10
-    bool  flag;  // 0x18
+    void* rspResult;     // 0x00
+    void* rpLocation;     // 0x08
+    void* pTraverser;     // 0x10
+    bool  bWriteable;  // 0x18
 };
 
 // A handler (DoCreateAsyncStream is virtual 0x20; 0 means handled).
@@ -2212,36 +2212,36 @@ struct LocationTree
     int32_t BSResource_LocationTree_Traverse_AsyncStream(void* target, const BSResource_LocationTree_Traverse_AsyncStream_Args& args);
 
     uint8_t                unk00[0x10];
-    Location* primary;  // 0x10
-    Location* fallback; // 0x18
+    Location* pLhs;  // 0x10
+    Location* pRhs; // 0x18
 };
 
 int32_t LocationTree::BSResource_LocationTree_Traverse_AsyncStream(void* apPath, const BSResource_LocationTree_Traverse_AsyncStream_Args& arFunctor)
 {
     int32_t result = 0;
-    if (primary)
+    if (pLhs)
     {
-        void* c = arFunctor.c;
-        bool  flag = arFunctor.flag;
-        void* b = arFunctor.b;
-        void* a = arFunctor.a;
+        void* c = arFunctor.pTraverser;
+        bool  flag = arFunctor.bWriteable;
+        void* b = arFunctor.rpLocation;
+        void* a = arFunctor.rspResult;
         if (apPath)
         {
-            result = primary->DoCreateAsyncStream(apPath, a, b, flag, c);
+            result = pLhs->DoCreateAsyncStream(apPath, a, b, flag, c);
             if (result == 0)
                 return BSResource::EC_NONE;
         }
         else
             result = 2;
     }
-    if (fallback)
+    if (pRhs)
     {
-        void* c = arFunctor.c;
-        bool  flag = arFunctor.flag;
-        void* b = arFunctor.b;
-        void* a = arFunctor.a;
+        void* c = arFunctor.pTraverser;
+        bool  flag = arFunctor.bWriteable;
+        void* b = arFunctor.rpLocation;
+        void* a = arFunctor.rspResult;
         if (apPath)
-            return fallback->DoCreateAsyncStream(apPath, a, b, flag, c);
+            return pRhs->DoCreateAsyncStream(apPath, a, b, flag, c);
         return BSResource::EC_INVALID_PATH;
     }
     return result;
@@ -2281,18 +2281,18 @@ struct Location
 
 struct Functor
 {
-    void* m0;
-    void* m8;
-    uint64_t m10;
-    uint8_t m18;
+    void* rspResult;
+    void* rpLocation;
+    uint64_t pTraverser;
+    uint8_t bWriteable;
 };
 
 struct GlobalPaths : public Location
 {
     uint64_t m8;
     uint64_t m10;
-    BSTArray<BSFixedString> m18;
-    Location* m30;
+    BSTArray<BSFixedString> NamesA;
+    Location* pRootLocation;
 
     uint32_t Traverse(const char* apPath, Functor& arFunctor);
 };
@@ -2301,17 +2301,17 @@ uint32_t GlobalPaths::Traverse(const char* apPath, Functor& arFunctor)
 {
     char cbuffer[260];
     uint32_t result = 1;
-    for (uint32_t i = 0; i < m18.size && result != 0; ++i)
+    for (uint32_t i = 0; i < NamesA.size && result != 0; ++i)
     {
-        BSFixedString* arr = (BSFixedString*)m18.data;
+        BSFixedString* arr = (BSFixedString*)NamesA.data;
         strcpy_s(cbuffer, 0x104, BSFixedString_QString(&arr[i]));
         strcat_s(cbuffer, 0x104, apPath);
-        result = m30->CreateStream(cbuffer, arFunctor.m0, arFunctor.m8, arFunctor.m18, arFunctor.m10);
+        result = pRootLocation->CreateStream(cbuffer, arFunctor.rspResult, arFunctor.rpLocation, arFunctor.bWriteable, arFunctor.pTraverser);
     }
     if (result != 0)
     {
-        Location* loc = (&m30)[0];
-        result = loc->CreateStream(apPath, arFunctor.m0, arFunctor.m8, arFunctor.m18, arFunctor.m10);
+        Location* loc = (&pRootLocation)[0];
+        result = loc->CreateStream(apPath, arFunctor.rspResult, arFunctor.rpLocation, arFunctor.bWriteable, arFunctor.pTraverser);
     }
     return result;
 }
@@ -2329,10 +2329,10 @@ struct Location
 
 struct Request
 {
-    uint64_t first;     // 0x00
-    uint64_t second;    // 0x08
-    uint64_t third;     // 0x10
-    uint8_t flag;       // 0x18
+    uint64_t rspResult;     // 0x00
+    uint64_t rpLocation;    // 0x08
+    uint64_t pTraverser;     // 0x10
+    uint8_t bWriteable;       // 0x18
 };
 
 class LocationTree
@@ -2341,36 +2341,36 @@ public:
     int BSResource_LocationTree_Traverse_Stream(void* item, Request* request);
 
     char pad00[0x10];
-    Location* primary;      // 0x10
-    Location* secondary;    // 0x18
+    Location* pLhs;      // 0x10
+    Location* pRhs;    // 0x18
 };
 
 int LocationTree::BSResource_LocationTree_Traverse_Stream(void* apPath, Request* arFunctor)
 {
     int result = 0;
-    if (primary)
+    if (pLhs)
     {
-        uint64_t c = arFunctor->third;
-        uint8_t flag = arFunctor->flag;
-        uint64_t b = arFunctor->second;
-        uint64_t a = arFunctor->first;
+        uint64_t c = arFunctor->pTraverser;
+        uint8_t flag = arFunctor->bWriteable;
+        uint64_t b = arFunctor->rpLocation;
+        uint64_t a = arFunctor->rspResult;
         if (apPath)
         {
-            result = primary->DoCreateStream(apPath, a, b, flag, c);
+            result = pLhs->DoCreateStream(apPath, a, b, flag, c);
             if (!result)
                 return result;
         }
         else
             result = 2;
     }
-    if (secondary)
+    if (pRhs)
     {
-        uint64_t c = arFunctor->third;
-        uint8_t flag = arFunctor->flag;
-        uint64_t b = arFunctor->second;
-        uint64_t a = arFunctor->first;
+        uint64_t c = arFunctor->pTraverser;
+        uint8_t flag = arFunctor->bWriteable;
+        uint64_t b = arFunctor->rpLocation;
+        uint64_t a = arFunctor->rspResult;
         if (apPath)
-            return secondary->DoCreateStream(apPath, a, b, flag, c);
+            return pRhs->DoCreateStream(apPath, a, b, flag, c);
         result = 2;
     }
     return result;
@@ -2492,14 +2492,14 @@ namespace BSResource
         void* vtable;
         int64_t unk08;
         int64_t unk10;
-        void* namesData;
-        uint32_t namesCapacity;
+        void* NamesA_pBuffer;
+        uint32_t NamesA_iAllocSize;
         uint32_t namesPad24;
-        uint32_t namesSize;
+        uint32_t NamesA_iSize;
         uint32_t namesPad2C;
         Location* pRootLocation;
 
-        BSFixedString* getNamesData() const { return static_cast<BSFixedString*>(namesData); }
+        BSFixedString* getNamesData() const { return static_cast<BSFixedString*>(NamesA_pBuffer); }
 
         ErrorCode Traverse(const char* apPath, DeleteFunctor& arFunctor);
     };
@@ -2508,7 +2508,7 @@ namespace BSResource
     {
         ErrorCode eresult = kNotExist;
         char cbuffer[260];
-        for (uint32_t i = 0; i < namesSize && eresult != kNone; ++i)
+        for (uint32_t i = 0; i < NamesA_iSize && eresult != kNone; ++i)
         {
             strcpy_s(cbuffer, (getNamesData() + i)->QString());
             strcat_s(cbuffer, apPath);
@@ -2583,11 +2583,11 @@ struct GlobalPaths {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    BSFixedString* elements;
+    BSFixedString* NamesA_pBuffer;
     uint64_t unk20;
     uint32_t NamesA_iSize;
     uint32_t unk2c;
-    Location* callback;
+    Location* pRootLocation;
 };
 
 struct GetInfoFunctor {
@@ -2604,13 +2604,13 @@ void BSResource_GlobalPaths_Traverse_BSResource_GetInfoFunctor(GlobalPaths* sour
         if (!result)
             return;
         char cbuffer[0x104];
-        BSFixedString* arr = source->elements;
+        BSFixedString* arr = source->NamesA_pBuffer;
         strcpy_s(cbuffer, 0x104, BSFixedString_QString(&arr[index]));
         strcat_s(cbuffer, 0x104, apPath);
-        result = source->callback->DoGetInfo(cbuffer, arFunctor->rResult, arFunctor->pTraverser);
+        result = source->pRootLocation->DoGetInfo(cbuffer, arFunctor->rResult, arFunctor->pTraverser);
     }
     if (result)
-        source->callback->DoGetInfo(apPath, arFunctor->rResult, arFunctor->pTraverser);
+        source->pRootLocation->DoGetInfo(apPath, arFunctor->rResult, arFunctor->pTraverser);
 }
 }   // namespace ns_BSResource_GlobalPaths_Traverse_BSResource_GetInfoFunctor
 
@@ -2763,7 +2763,7 @@ extern "C" __declspec(dllimport) int strcat_s(char* dst, size_t size, const char
 
 struct Str
 {
-	const char* value;
+	const char* pData;
 };
 
 struct Location
@@ -2786,11 +2786,11 @@ struct GetInfoLocationFunctor
 struct GlobalPaths
 {
 	char pad00[0x18];
-	Str* roots;		// 0x18
+	Str* NamesA_pBuffer;		// 0x18
 	char pad20[8];
 	uint32_t NamesA_iSize;				// 0x28
 	char pad2c[4];
-	Location* handler;	// 0x30
+	Location* pRootLocation;	// 0x30
 };
 
 const char* BSFixedString_QString(Str* s);
@@ -2801,14 +2801,14 @@ int BSResource_GlobalPaths_Traverse_BSResource_GetInfoLocationFunctor(GlobalPath
 	uint32_t i = 0;
 	while (i < self->NamesA_iSize && result) {
 		char cbuffer[0x104];
-		Str* root = self->roots;
+		Str* root = self->NamesA_pBuffer;
 		strcpy_s(cbuffer, sizeof(cbuffer), BSFixedString_QString(&root[i]));
 		strcat_s(cbuffer, sizeof(cbuffer), apPath);
-		result = self->handler->DoGetInfo(cbuffer, arFunctor->rResult, arFunctor->rpLocation);
+		result = self->pRootLocation->DoGetInfo(cbuffer, arFunctor->rResult, arFunctor->rpLocation);
 		++i;
 	}
 	if (result)
-		result = self->handler->DoGetInfo(apPath, arFunctor->rResult, arFunctor->rpLocation);
+		result = self->pRootLocation->DoGetInfo(apPath, arFunctor->rResult, arFunctor->rpLocation);
 	return result;
 }
 }   // namespace ns_BSResource_GlobalPaths_Traverse_BSResource_GetInfoLocationFunctor
@@ -2876,12 +2876,12 @@ public:
 struct GlobalPaths
 {
     char pad0[0x18];
-    void* prefixes;            // 0x18
-    uint32_t capacity;          // 0x20
+    void* NamesA_pBuffer;            // 0x18
+    uint32_t NamesA_iAllocSize;          // 0x20
     uint32_t pad24;
-    uint32_t count;             // 0x28
+    uint32_t NamesA_iSize;             // 0x28
     uint32_t pad2c;
-    Location* sink;       // 0x30
+    Location* pRootLocation;       // 0x30
 
     void BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor(const char* path, TraversePrefixFunctor* arg);
 };
@@ -2890,14 +2890,14 @@ void GlobalPaths::BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunct
 {
     char cbuffer[0x104];
     int result = 1;
-    for (uint32_t i = 0; i < count && result; ++i) {
-        uint64_t* base = (uint64_t*)prefixes;
+    for (uint32_t i = 0; i < NamesA_iSize && result; ++i) {
+        uint64_t* base = (uint64_t*)NamesA_pBuffer;
         strcpy_s(cbuffer, 0x104, BSFixedString_QString(&base[i]));
         strcat_s(cbuffer, 0x104, apPath);
-        result = sink->DoTraversePrefix(cbuffer, arFunctor->rTraverser);
+        result = pRootLocation->DoTraversePrefix(cbuffer, arFunctor->rTraverser);
     }
     if (result)
-        sink->DoTraversePrefix(apPath, arFunctor->rTraverser);
+        pRootLocation->DoTraversePrefix(apPath, arFunctor->rTraverser);
 }
 }   // namespace ns_BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor
 
@@ -2987,18 +2987,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists141B7FE60 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSResource_NameFoundEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists141B7FE60();
+    BSTEventSource_BSResource_NameFoundEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists141B7FE60::LockedLists141B7FE60() : flag(false)
+BSTEventSource_BSResource_NameFoundEvent::BSTEventSource_BSResource_NameFoundEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSResource_NameFoundEvent_ctor
@@ -3249,25 +3249,25 @@ struct SpinLock_BSReadWriteLock_ctor : BSSpinLock {
 
 struct RegisteredTable : RegisteredInstance<RegisteredTable> {
     uint32_t unk00;
-    SpinLock_BSReadWriteLock_ctor lock;     // 0x04
+    SpinLock_BSReadWriteLock_ctor Lock;     // 0x04
     uint32_t unk0C;
     uint32_t unk10;
     uint32_t unk14;
     uint32_t unk18;
-    uint32_t unk1C;
-    uint32_t unk20;
-    uint32_t unk24;
-    const void* const* table;   // 0x28
+    uint32_t Map_uiSize;
+    uint32_t Map_uiFree;
+    uint32_t Map_uiLastFree;
+    const void* const* Map_pTerminator;   // 0x28
 
     RegisteredTable();
 };
 
 RegisteredTable::RegisteredTable()
 {
-    unk1C = 0;
-    unk20 = 0;
-    table = BSTScatterTableKernel_deadbeef_IEntryDB;
-    unk24 = 0;
+    Map_uiSize = 0;
+    Map_uiFree = 0;
+    Map_pTerminator = BSTScatterTableKernel_deadbeef_IEntryDB;
+    Map_uiLastFree = 0;
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(this) + 0xC30) = 0;
 }
 }   // namespace ns_BSResource_ExtensionToDB_ctor
@@ -3282,13 +3282,13 @@ void BSTArrayHeapAllocator_ctor(void*);
 
 struct BSResource_GlobalPaths_ctor {
     void* vt;
-    uint8_t flag;
+    uint8_t bMounted;
     BSResource_GlobalPaths_ctor();
 };
 
 BSResource_GlobalPaths_ctor::BSResource_GlobalPaths_ctor()
 {
-    (&this->flag)[0] = 0;
+    (&this->bMounted)[0] = 0;
     ((void**)this)[0] = BSResource_Location_vftable;
     void* node = (uint8_t*)this + 0x10;
     if (node != nullptr)
@@ -3335,20 +3335,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_BSResource_NameFoundEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_BSResource_NameFoundEvent_dtor(Object* object) {
+void BSTEventSource_BSResource_NameFoundEvent_dtor(BSTEventSource_BSResource_NameFoundEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -3358,7 +3358,7 @@ void BSTEventSource_BSResource_NameFoundEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -3368,7 +3368,7 @@ void BSTEventSource_BSResource_NameFoundEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -3771,7 +3771,7 @@ struct EventSources
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    unsigned char NameFoundEventSource[0x58]; // +0x10
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -3785,7 +3785,7 @@ void* BSTEventSource_BSResource_NameFoundEvent_dtor(void*, int);
 void* BSResource_EventSources_scalar_deleting_dtor(EventSources* apArg1, int apArg2)
 {
     apArg1->m0 = BSResource_EventSources_vftable;
-    BSTEventSource_BSResource_NameFoundEvent_dtor(&apArg1->m10, apArg2);
+    BSTEventSource_BSResource_NameFoundEvent_dtor(apArg1->NameFoundEventSource, apArg2);
     BSTSingletonSDMBase_pinstanceS_EventSources = 0;
     if ((apArg2 & 1) != 0)
     {
@@ -4038,7 +4038,7 @@ void* BSResource_RegisterFoundStreamTraverser_scalar_deleting_dtor(void** self, 
 
 // @f4 0x141b812f0
 namespace ns_BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor {
-extern void* BSResource_LocationTraverser_vftable[];extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;void BSResource_SDirectory2_HandlePolicy_ReleaseWriter(void*);struct ReplicateFoundFunctor{void* vtable;void* field08;void* field10;void* data;ReplicateFoundFunctor* BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor(unsigned);};ReplicateFoundFunctor* ReplicateFoundFunctor::BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor(unsigned flags){BSResource_SDirectory2_HandlePolicy_ReleaseWriter(data);vtable=BSResource_LocationTraverser_vftable;if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
+extern void* BSResource_LocationTraverser_vftable[];extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;void BSResource_SDirectory2_HandlePolicy_ReleaseWriter(void*);struct ReplicateFoundFunctor{void* vtable;void* rID;void* rTargetID;void* hW;ReplicateFoundFunctor* BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor(unsigned);};ReplicateFoundFunctor* ReplicateFoundFunctor::BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor(unsigned flags){BSResource_SDirectory2_HandlePolicy_ReleaseWriter(hW);vtable=BSResource_LocationTraverser_vftable;if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
 }   // namespace ns_BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor
 
 // @f4 0x141b81360
@@ -4239,21 +4239,21 @@ void BSTSingletonSDMOpStaticBuffer_BSResource_ExtensionToDB_Destroy(void* apPtr)
 
 // @f4 0x141b81760  bsresource/BSResource.cpp:963
 namespace ns_BSResource_DevNull_NullStream_DoClone {
-struct Result1;
+struct BSResource_Stream;
 struct NullStream;
 
-struct Result1
+struct BSResource_Stream
 {
 	void** pVtable;
-	unsigned int u8;
-	unsigned int uc;
+	unsigned int uiTotalSize;
+	unsigned int uiFlags;
 };
 
 struct NullStream
 {
 	char pad00[0x8];
-	unsigned int u8;
-	unsigned int uc;
+	unsigned int uiTotalSize;
+	unsigned int uiFlags;
     void DoClone(unsigned __int64 auiArg1);
 };
 
@@ -4262,7 +4262,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSResource_StreamBase_vftable[];
 extern void* BSResource_DevNull_NullStream_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void BSTSmartPointer_operator_assign_BGSLocalizedString(unsigned __int64, Result1*);
+void BSTSmartPointer_operator_assign_BGSLocalizedString(unsigned __int64, BSResource_Stream*);
 
 void NullStream::DoClone(unsigned __int64 arspResult)
 {
@@ -4270,12 +4270,12 @@ void NullStream::DoClone(unsigned __int64 arspResult)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false));
+	BSResource_Stream* r1 = static_cast<BSResource_Stream*>(MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false));
 	if (r1)
 	{
 	r1->pVtable = BSResource_StreamBase_vftable;
-	r1->u8 = u8;
-	r1->uc = uc & 1;
+	r1->uiTotalSize = uiTotalSize;
+	r1->uiFlags = uiFlags & 1;
 	r1->pVtable = BSResource_DevNull_NullStream_vftable;
 	}
 	BSTSmartPointer_operator_assign_BGSLocalizedString(arspResult, r1);
@@ -4292,10 +4292,10 @@ void BSResource_DevNull_NullStream_DoClose()
 namespace ns_BSResource_GlobalLocations_DoCreateAsyncStream {
 struct ArgumentBlock
 {
-    uint64_t unknown000;
-    uint64_t unknown008;
-    uint64_t unknown010;
-    uint8_t unknown018;
+    uint64_t rspResult;
+    uint64_t rpLocation;
+    uint64_t pTraverser;
+    uint8_t bWriteable;
 };
 
 void BSResource_GlobalLocations_Traverse_AsyncStream(uint64_t object, uint64_t source, ArgumentBlock* block);
@@ -4303,10 +4303,10 @@ void BSResource_GlobalLocations_Traverse_AsyncStream(uint64_t object, uint64_t s
 void BSResource_GlobalLocations_DoCreateAsyncStream(uint64_t object, uint64_t apPath, uint64_t arpResult, uint64_t arpLocation, bool abWriteable, uint64_t apTraverser)
 {
     ArgumentBlock functor;
-    functor.unknown000 = arpResult;
-    functor.unknown008 = arpLocation;
-    functor.unknown010 = apTraverser;
-    functor.unknown018 = abWriteable;
+    functor.rspResult = arpResult;
+    functor.rpLocation = arpLocation;
+    functor.pTraverser = apTraverser;
+    functor.bWriteable = abWriteable;
     BSResource_GlobalLocations_Traverse_AsyncStream(object, apPath, &functor);
 }
 }   // namespace ns_BSResource_GlobalLocations_DoCreateAsyncStream
@@ -4316,10 +4316,10 @@ namespace ns_BSResource_GlobalPaths_DoCreateAsyncStream {
 // Arguments forwarded to every search path's location.
 struct LocationStreamArgs
 {
-    void* stream;
-    void* location;
-    void* unk10;
-    bool readOnly;
+    void* rspResult;
+    void* rpLocation;
+    void* pTraverser;
+    bool bWriteable;
 };
 
 class GlobalPaths
@@ -4340,10 +4340,10 @@ int GlobalPaths::DoCreateAsyncStream(const char* apPath, void* arpResult, void* 
 namespace ns_BSResource_LocationTree_DoCreateAsyncStream {
 struct ArgumentBlock
 {
-    uint64_t unknown000;
-    uint64_t unknown008;
-    uint64_t unknown010;
-    uint8_t unknown018;
+    uint64_t rspResult;
+    uint64_t rpLocation;
+    uint64_t pTraverser;
+    uint8_t bWriteable;
 };
 
 void BSResource_LocationTree_Traverse_AsyncStream(uint64_t object, uint64_t source, ArgumentBlock* block);
@@ -4351,10 +4351,10 @@ void BSResource_LocationTree_Traverse_AsyncStream(uint64_t object, uint64_t sour
 void BSResource_LocationTree_DoCreateAsyncStream(uint64_t object, uint64_t apPath, uint64_t arpResult, uint64_t arpLocation, bool abWriteable, uint64_t apTraverser)
 {
     ArgumentBlock functor;
-    functor.unknown000 = arpResult;
-    functor.unknown008 = arpLocation;
-    functor.unknown010 = apTraverser;
-    functor.unknown018 = abWriteable;
+    functor.rspResult = arpResult;
+    functor.rpLocation = arpLocation;
+    functor.pTraverser = apTraverser;
+    functor.bWriteable = abWriteable;
     BSResource_LocationTree_Traverse_AsyncStream(object, apPath, &functor);
 }
 }   // namespace ns_BSResource_LocationTree_DoCreateAsyncStream
@@ -4386,10 +4386,10 @@ int DevNull::DoCreateStream(void* unused, SmartPtr* arpResult, DevNull** arpLoca
 namespace ns_BSResource_GlobalLocations_DoCreateStream {
 struct ArgumentBlock
 {
-    uint64_t unknown000;
-    uint64_t unknown008;
-    uint64_t unknown010;
-    uint8_t unknown018;
+    uint64_t rspResult;
+    uint64_t rpLocation;
+    uint64_t pTraverser;
+    uint8_t bWriteable;
 };
 
 void BSResource_GlobalLocations_Traverse_Stream(uint64_t object, uint64_t source, ArgumentBlock* block);
@@ -4397,10 +4397,10 @@ void BSResource_GlobalLocations_Traverse_Stream(uint64_t object, uint64_t source
 void BSResource_GlobalLocations_DoCreateStream(uint64_t object, uint64_t apPath, uint64_t arpResult, uint64_t arpLocation, bool abWriteable, uint64_t apTraverser)
 {
     ArgumentBlock functor;
-    functor.unknown000 = arpResult;
-    functor.unknown008 = arpLocation;
-    functor.unknown010 = apTraverser;
-    functor.unknown018 = abWriteable;
+    functor.rspResult = arpResult;
+    functor.rpLocation = arpLocation;
+    functor.pTraverser = apTraverser;
+    functor.bWriteable = abWriteable;
     BSResource_GlobalLocations_Traverse_Stream(object, apPath, &functor);
 }
 }   // namespace ns_BSResource_GlobalLocations_DoCreateStream
@@ -4409,10 +4409,10 @@ void BSResource_GlobalLocations_DoCreateStream(uint64_t object, uint64_t apPath,
 namespace ns_BSResource_GlobalPaths_DoCreateStream {
 struct ArgumentBlock
 {
-    uint64_t unknown000;
-    uint64_t unknown008;
-    uint64_t unknown010;
-    uint8_t unknown018;
+    uint64_t rspResult;
+    uint64_t rpLocation;
+    uint64_t pTraverser;
+    uint8_t bWriteable;
 };
 
 void BSResource_GlobalPaths_Traverse_Stream(uint64_t object, uint64_t source, ArgumentBlock* block);
@@ -4420,10 +4420,10 @@ void BSResource_GlobalPaths_Traverse_Stream(uint64_t object, uint64_t source, Ar
 void BSResource_GlobalPaths_DoCreateStream(uint64_t object, uint64_t apPath, uint64_t arpResult, uint64_t arpLocation, bool abWriteable, uint64_t apTraverser)
 {
     ArgumentBlock functor;
-    functor.unknown000 = arpResult;
-    functor.unknown008 = arpLocation;
-    functor.unknown010 = apTraverser;
-    functor.unknown018 = abWriteable;
+    functor.rspResult = arpResult;
+    functor.rpLocation = arpLocation;
+    functor.pTraverser = apTraverser;
+    functor.bWriteable = abWriteable;
     BSResource_GlobalPaths_Traverse_Stream(object, apPath, &functor);
 }
 }   // namespace ns_BSResource_GlobalPaths_DoCreateStream
@@ -4432,10 +4432,10 @@ void BSResource_GlobalPaths_DoCreateStream(uint64_t object, uint64_t apPath, uin
 namespace ns_BSResource_LocationTree_DoCreateStream {
 struct ArgumentBlock
 {
-    uint64_t unknown000;
-    uint64_t unknown008;
-    uint64_t unknown010;
-    uint8_t unknown018;
+    uint64_t rspResult;
+    uint64_t rpLocation;
+    uint64_t pTraverser;
+    uint8_t bWriteable;
 };
 
 void BSResource_LocationTree_Traverse_Stream(uint64_t object, uint64_t source, ArgumentBlock* block);
@@ -4443,10 +4443,10 @@ void BSResource_LocationTree_Traverse_Stream(uint64_t object, uint64_t source, A
 void BSResource_LocationTree_DoCreateStream(uint64_t object, uint64_t apPath, uint64_t arpResult, uint64_t arpLocation, bool abWriteable, uint64_t apTraverser)
 {
     ArgumentBlock functor;
-    functor.unknown000 = arpResult;
-    functor.unknown008 = arpLocation;
-    functor.unknown010 = apTraverser;
-    functor.unknown018 = abWriteable;
+    functor.rspResult = arpResult;
+    functor.rpLocation = arpLocation;
+    functor.pTraverser = apTraverser;
+    functor.bWriteable = abWriteable;
     BSResource_LocationTree_Traverse_Stream(object, apPath, &functor);
 }
 }   // namespace ns_BSResource_LocationTree_DoCreateStream
@@ -4504,18 +4504,18 @@ public:
 struct LocationTree
 {
     uint8_t unknown000[0x10];
-    Location* first;
-    Location* second;
+    Location* pLhs;
+    Location* pRhs;
     int DoDelete(void* target);
 };
 
 int LocationTree::DoDelete(void* apPath)
 {
-    Location* first = this->first;
+    Location* first = this->pLhs;
     int result = 0;
     if (!first || (result = first->DoDelete(apPath)) != 0)
     {
-        Location* second = this->second;
+        Location* second = this->pRhs;
         if (second)
             result = second->DoDelete(apPath);
     }
@@ -4527,9 +4527,9 @@ int LocationTree::DoDelete(void* apPath)
 namespace ns_BSResource_GlobalPaths_DoGetInfo_Location {
 // src: reasoned; a two-word value passed by value
 struct Pair {
-    void* first;
-    void* second;
-    Pair(void* first, void* second) : first(first), second(second) {}
+    void* rResult;
+    void* rpLocation;
+    Pair(void* first, void* second) : rResult(first), rpLocation(second) {}
 };
 
 void* BSResource_GlobalPaths_Traverse_BSResource_GetInfoLocationFunctor(void* object, void* key, const Pair& pair);
@@ -4545,9 +4545,9 @@ void* BSResource_GlobalPaths_DoGetInfo_Location(void* object, void* apPath, void
 namespace ns_BSResource_GlobalPaths_DoGetInfo_LocationTraverser {
 // src: reasoned; a two-word value passed by value
 struct Pair {
-    void* first;
-    void* second;
-    Pair(void* first, void* second) : first(first), second(second) {}
+    void* rResult;
+    void* pTraverser;
+    Pair(void* first, void* second) : rResult(first), pTraverser(second) {}
 };
 
 void* BSResource_GlobalPaths_Traverse_BSResource_GetInfoFunctor(void* object, void* key, const Pair& pair);
@@ -4777,35 +4777,35 @@ int BSResource_DevNull_NullStream_DoWrite(void* a_unused1, void* a_unused2, void
 
 // @f4 0x141b82150  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource_2 {
-struct TableEntry {
-    uint32_t key;
+struct BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr {
+    uint32_t Key;
     uint32_t pad04;
-    uint64_t value;
-    TableEntry* next;
+    uint64_t Value;
+    BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* pNext;
 };
 
-struct HashTable {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    TableEntry* sentinel;
+    BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* pTerminator;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
+    BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource_2(BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource_2(TableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    TableEntry* res = 0;
+BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource_2(BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
+    BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* res = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
-        if (entry && entry->next) {
+        BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* entry = &apTable[aHashValue & (uiSize - 1)];
+        if (entry && entry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->key == k) {
+                if (entry->Key == k) {
                     res = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -4819,11 +4819,11 @@ extern "C" void BSReadWriteLock_LockForRead(BSSpinLock* lock);
 extern "C" void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 
 // One hash bucket: a key, the stored value and the chain link.  src: reasoned name
-struct HashNode {
-    int32_t key;      // +0x00
+struct BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr {
+    int32_t Key;      // +0x00
     uint32_t pad04;   // +0x04
-    void* value;      // +0x08
-    HashNode* next;   // +0x10
+    void* Value;      // +0x08
+    BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* pNext;   // +0x10
 };
 
 // The hashed table and the lock that guards it.  src: reasoned name
@@ -4831,11 +4831,11 @@ struct ExtensionToDB {
     uint32_t field00;      // +0x00
     BSSpinLock lock;       // +0x04
     char pad00c[0x10];
-    uint32_t bucketCount;  // +0x1c
+    uint32_t Map_uiSize;  // +0x1c
     char pad020[8];
-    HashNode* chainEnd;    // +0x28
+    BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* Map_pTerminator;    // +0x28
     char pad030[0xc00];
-    HashNode* buckets;     // +0xc30
+    BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* Map_pTable;     // +0xc30
     bool GetDB(unsigned int key, void** out);
 };
 
@@ -4859,26 +4859,26 @@ bool ExtensionToDB::GetDB(unsigned int auiExt, void** arpDB)
 {
     LockGuard guard(lock);
 
-    HashNode* found = NULL;
-    HashNode* buckets = this->buckets;
+    BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* found = NULL;
+    BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* buckets = this->Map_pTable;
     if (buckets != NULL) {
-        HashNode* node = &buckets[auiExt & (bucketCount - 1)];
+        BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* node = &buckets[auiExt & (Map_uiSize - 1)];
         if (node != NULL) {
-            if (node->next != NULL) {
+            if (node->pNext != NULL) {
                 do {
-                    if (node->key == auiExt) {
+                    if (node->Key == auiExt) {
                         found = node;
                         break;
                     }
-                    node = node->next;
-                } while (node != NULL && node != chainEnd);
+                    node = node->pNext;
+                } while (node != NULL && node != Map_pTerminator);
             }
         }
     }
 
     bool ok = found != NULL;
     if (ok)
-        *arpDB = found->value;
+        *arpDB = found->Value;
     return ok;
 }
 }   // namespace ns_BSResource_ExtensionToDB_GetDB
@@ -4886,17 +4886,17 @@ bool ExtensionToDB::GetDB(unsigned int auiExt, void** arpDB)
 // @f4 0x141b822d0  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<uint, BSResource::IEntryDB*>: one slot of the hash table.
 struct UintBSResource_IEntryDBEntry {
-    uint32_t key;
-    void* value;
-    UintBSResource_IEntryDBEntry* next;
+    uint32_t Key;
+    void* Value;
+    UintBSResource_IEntryDBEntry* pNext;
 };
 
 // BSTScatterTableKernel for keys uint and values BSResource::IEntryDB*: the counts of a hash table.
 struct UintBSResource_IEntryDBEntryKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
     UintBSResource_IEntryDBEntry* GetNewEntry(UintBSResource_IEntryDBEntry* apTable);
@@ -4906,15 +4906,15 @@ struct UintBSResource_IEntryDBEntryKernel {
 UintBSResource_IEntryDBEntry* UintBSResource_IEntryDBEntryKernel::GetNewEntry(UintBSResource_IEntryDBEntry* apTable)
 {
     UintBSResource_IEntryDBEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -5047,7 +5047,7 @@ class BSFixedString {
 public:
     BSFixedString(const BSFixedString& rhs) throw();
 
-    void* handle;                    // 0x00
+    void* pData;                    // 0x00
 };
 
 // A BSTArray of fixed strings with the heap allocator: data@0, capacity@8
@@ -5391,16 +5391,16 @@ class Job {
 public:
     virtual void Slot00();
     virtual int DoMount();
-    bool done;  // 08
+    bool bMounted;  // 08
 };
 
 // src: reasoned; runs the job once (slot 1) and marks it done on success; returns the job result. Name unknown.
 int BSResource_Location_Mount(Job* job)
 {
-    if (!job->done) {
+    if (!job->bMounted) {
         int errorcode = job->DoMount();
         if (errorcode == BSResource::EC_NONE) {
-            job->done = true;
+            job->bMounted = true;
         }
         return errorcode;
     }
@@ -5533,59 +5533,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_BSResource_NameFoundEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSResource_NameFoundEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_BSResource_NameFoundEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BSResource_NameFoundEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSResource_NameFoundEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSResource_NameFoundEvent::BSTEventSource_BSResource_NameFoundEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSResource_NameFoundEvent_Notify
 
@@ -5897,11 +5897,11 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_IE
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BSResource_IEntryDB_QValue {
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_unsigned_int_BSResource_IEntryDB_QValue(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BSResource_IEntryDB_QValue
 
@@ -5909,11 +5909,11 @@ void* BSTScatterTableDefaultKVStorage_unsigned_int_BSResource_IEntryDB_QValue(Un
 namespace ns_BSTScatterTableEntry_QValue_IEntryDB {
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_IEntryDB(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_IEntryDB
 
@@ -5942,7 +5942,7 @@ bool BSTScatterTableBase_SetAtImpl_IEntryDB(Table* table, int* key, void** value
 struct ExtensionToDB
 {
     char pad00[4];
-    BSReadWriteLock lock;           // 4
+    BSReadWriteLock Lock;           // 4
     char pad0c[0x18 - 0xc];
     Table table;          // 0x18
 
@@ -5951,7 +5951,7 @@ struct ExtensionToDB
 
 bool ExtensionToDB::BSResource_ExtensionToDB_Register(int auiExt, void* apDB)
 {
-    BSAutoWriteLock guard(&lock);
+    BSAutoWriteLock guard(&Lock);
     void* extra;
     bool result = BSTScatterTableBase_SetAtImpl_IEntryDB(&table, &auiExt, &apDB, &extra);
     return result;
@@ -6014,77 +6014,77 @@ struct PointerArray
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct RegistrationLists
+struct BSTEventSource_BSResource_NameFoundEvent
 {
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
+	BSSpinLock mLock;
+	PointerArray pSinksA;
+	PointerArray pPendingRegistersA;
+	PointerArray pPendingUnregistersA;
+	uint8_t cNotifying;
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BSResource_NameFoundEvent_RegisterSink(RegistrationLists* lists, void* pSink)
+void BSTEventSource_BSResource_NameFoundEvent_RegisterSink(BSTEventSource_BSResource_NameFoundEvent* lists, void* pSink)
 {
 	if (!pSink)
 		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(pSink);
+	BSSpinLock_Lock(&lists->mLock, 0);
+	if (lists->cNotifying > 0)
+		lists->pPendingRegistersA.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(pSink);
-	uint32_t index = lists->pending.Find(pSink);
+		lists->pSinksA.AddUnique(pSink);
+	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
 	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	lists->lock.Unlock();
+		lists->pPendingUnregistersA.RemoveAt(index);
+	lists->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSResource_NameFoundEvent_RegisterSink
 
 // @f4 0x141b832e0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_IEntryDB {
-struct TableEntry {
-    uint32_t hash;
+struct BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr {
+    uint32_t Key;
     uint32_t unk04;
-    void* value;
-    void* key;
+    void* Value;
+    void* pNext;
 };
 
-class EntryTable {
+class BSTScatterTableBase {
 public:
     void BSTScatterTableBase_Rehash_IEntryDB();
-    void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource_2(TableEntry* entries, uint32_t hash, TableEntry* entry);
+    void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource_2(BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* entries, uint32_t hash, BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* entry);
 
     uint32_t unk00;
-    uint32_t capacity;
-    uint32_t growSize;
-    uint32_t threshold;
-    void* EntryPages_Root_pVoidPrev;
-    TableEntry inlineEntries[128];
-    TableEntry* entries;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
+    BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr Buffer[128];
+    BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* pTable;
 };
 
-void EntryTable::BSTScatterTableBase_Rehash_IEntryDB()
+void BSTScatterTableBase::BSTScatterTableBase_Rehash_IEntryDB()
 {
-    uint32_t oldCount = capacity;
-    TableEntry* old = entries;
+    uint32_t oldCount = uiSize;
+    BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* old = pTable;
     uint32_t newCount = oldCount ? oldCount * 2 : 0x80;
-    TableEntry* fresh = inlineEntries;
-    capacity = newCount;
-    growSize = newCount;
-    entries = fresh;
-    threshold = newCount;
+    BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* fresh = Buffer;
+    uiSize = newCount;
+    uiFree = newCount;
+    pTable = fresh;
+    uiLastFree = newCount;
     if (fresh && newCount) {
-        TableEntry* e = fresh;
+        BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* e = fresh;
         for (uint32_t n = newCount; n; --n) {
-            e->key = 0;
+            e->pNext = 0;
             ++e;
         }
     }
     if (old && oldCount) {
         do {
             --oldCount;
-            if (old->key)
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource_2(entries, old->hash, old);
+            if (old->pNext)
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource_2(pTable, old->Key, old);
             ++old;
         } while (oldCount);
     }
@@ -6179,17 +6179,17 @@ namespace ns_BSTScatterTableKernel_RemoveAt_IEntryDB {
 struct Arg;
 
 // An 8-byte value passed by copy.  src: reasoned name
-struct Value {
-    void* data;
+struct BSTScatterTableKernel_AlwaysMatchExtractValueFunctor {
+    void* pValueStore;
 };
 
-void BSTScatterTableKernel_ConditionalRemoveAt_IEntryDB(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
+void BSTScatterTableKernel_ConditionalRemoveAt_IEntryDB(Arg* a, Arg* b, Arg* c, Arg* d, BSTScatterTableKernel_AlwaysMatchExtractValueFunctor* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_IEntryDB(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
-    Value functor;
-    functor.data = aValue;
+    BSTScatterTableKernel_AlwaysMatchExtractValueFunctor functor;
+    functor.pValueStore = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_IEntryDB(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_IEntryDB
@@ -6262,49 +6262,49 @@ void GlobalPaths::BSResource_GlobalPaths_RemovePath(RegistryEntry* apPath)
 
 // @f4 0x141b835b0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource_2 {
-struct HashEntry
+struct BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr
 {
-    uint32_t key;
-    uintptr_t value;
-    HashEntry* next;
+    uint32_t Key;
+    uintptr_t Value;
+    BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* pTerminator;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_IEntryDB(HashTable* table);
+extern BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* BSTScatterTableKernel_GetNewEntry_IEntryDB(BSTScatterTableKernel* table);
 
 // Inserts an entry into a chained scatter table using the supplied hash.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource_2(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const HashEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource_2(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* apTable, uint32_t auiHashValue, const BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* apEntry)
 {
     bool inserted = false;
     if (apTable) {
-        HashEntry* phead = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
+        BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
+        if (!phead->pNext) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->pNext = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_IEntryDB(table);
-            HashEntry* pcoll = &apTable[size_t(phead->key) & (table->capacity - 1)];
+            BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* pentry = BSTScatterTableKernel_GetNewEntry_IEntryDB(table);
+            BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* pcoll = &apTable[size_t(phead->Key) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
+                pentry->pNext = phead->pNext;
+                phead->pNext = pentry;
             } else {
-                while (pcoll->next != phead)
-                    pcoll = pcoll->next;
+                while (pcoll->pNext != phead)
+                    pcoll = pcoll->pNext;
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
+                pcoll->pNext = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->pNext = table->pTerminator;
             }
             inserted = true;
         }
@@ -6330,9 +6330,9 @@ namespace BSResource
 
     struct ExtensionEntry
     {
-        uint32_t extension;
-        IEntryDB* database;
-        ExtensionEntry* next;
+        uint32_t Key;
+        IEntryDB* Value;
+        ExtensionEntry* pNext;
     };
 
     struct ExtensionToDB
@@ -6360,33 +6360,33 @@ namespace BSResource
         if (entries)
         {
             ExtensionEntry* entry = &entries[auiExt & (capacity - 1)];
-            if (entry->next)
+            if (entry->pNext)
             {
                 ExtensionEntry* previous = 0;
                 do
                 {
-                    if (entry->extension == auiExt)
+                    if (entry->Key == auiExt)
                     {
-                        arpDB = entry->database;
+                        arpDB = entry->Value;
                         removed = true;
-                        ExtensionEntry* next = entry->next;
+                        ExtensionEntry* next = entry->pNext;
                         if (next == sentinel)
                         {
                             if (previous)
-                                previous->next = sentinel;
-                            entry->next = 0;
+                                previous->pNext = sentinel;
+                            entry->pNext = 0;
                         }
                         else
                         {
-                            entry->next = 0;
+                            entry->pNext = 0;
                             memcpy_s(entry, sizeof(ExtensionEntry), next, sizeof(ExtensionEntry));
-                            next->next = 0;
+                            next->pNext = 0;
                         }
                         ++freeCount;
                         break;
                     }
                     previous = entry;
-                    entry = entry->next;
+                    entry = entry->pNext;
                 }
                 while (entry != sentinel);
             }
@@ -6425,27 +6425,27 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_BSResource_NameFoundEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSTArray_RemoveFast_NameFoundEvent(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_BSResource_NameFoundEvent_UnregisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_BSResource_NameFoundEvent_UnregisterSink(BSTEventSource_BSResource_NameFoundEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
-        SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
+        SinkArray* list = &source->pPendingUnregistersA;
+        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -6464,10 +6464,10 @@ void BSTEventSource_BSResource_NameFoundEvent_UnregisterSink(EventSinkLists* sou
         if (found != 0xFFFFFFFF)
             BSTArray_RemoveFast_NameFoundEvent(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(pSink);
+    uint32_t index = source->pPendingRegistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingRegisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingRegistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSResource_NameFoundEvent_UnregisterSink
 

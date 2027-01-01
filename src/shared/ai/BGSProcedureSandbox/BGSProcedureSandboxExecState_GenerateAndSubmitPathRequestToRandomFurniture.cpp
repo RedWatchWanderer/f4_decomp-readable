@@ -89,7 +89,7 @@ public:
     uint64_t unknown048;
     uint64_t unknown050;
     uint64_t unknown058;
-    uint64_t unknown060;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unknown070;
     uint64_t unknown078;
@@ -731,8 +731,8 @@ private:
     IProcedureTreeExecState* pProcedureExecState;
     uint64_t TargetWrapper078;
     uint64_t TargetWrapper080;
-    uint64_t TargetWrapper088;
-    uint64_t TargetWrapper090;
+    uint64_t TargetWrapper_NameAndFlags;
+    uint64_t TargetWrapper_Pointer;
     float fProcedureDuration;
     float fLastTimeChanged;
     float NextTimeToChangeLocations;

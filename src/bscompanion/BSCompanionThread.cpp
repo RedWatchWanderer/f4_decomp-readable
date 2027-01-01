@@ -39,16 +39,16 @@ void* BSCompanionThread_Start(void* thread, void* apThreadFuncCb, void* apThread
 }
 
 // @f4 0x141b09ca0  bscompanion/BSCompanionThread.cpp:38
-struct P8 { int a; int b; };
+struct P8 { int m_ThreadID; int m_ParentID; };
 struct S {
     void* u0;
-    void* u8;
+    void* CriticalSection_CriticalSection_DebugInfo;
     void* u10;
-    void* u18;
-    void* u20;
-    void* u28;
-    void* u30;
-    void* u38;
+    void* CriticalSection_CriticalSection_OwningThread;
+    void* CriticalSection_CriticalSection_LockSemaphore;
+    void* CriticalSection_CriticalSection_SpinCount;
+    void* m_ThreadHandle;
+    void* m_ParentHandle;
     P8 f40;
 };
 void BSThread_Close(void* p);
@@ -87,12 +87,12 @@ struct BSCompanionThread
     void BSCompanionThread_ThreadProc();
 
     uint8_t unk00[0x50];
-    void (*callback)(void* context); // 0x50
+    void (*pThreadFuncCb)(void* context); // 0x50
     void* pThreadFuncArg; // 0x58
 };
 
 // Calls the callback with the context.
 void BSCompanionThread::BSCompanionThread_ThreadProc()
 {
-    callback(pThreadFuncArg);
+    pThreadFuncCb(pThreadFuncArg);
 }

@@ -326,10 +326,10 @@ public:
     BSLightingShaderPropertyUShortController();
     virtual ~BSLightingShaderPropertyUShortController();
 
-    uint32_t value;  // 50
+    uint32_t uiType;  // 50
 };
 
-BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortController() : value(0)
+BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortController() : uiType(0)
 {
 }
 }   // namespace ns_BSLightingShaderPropertyUShortController_ctor
@@ -372,13 +372,13 @@ bool BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortCon
 // @f4 0x1428c5280  bsshader/BSLightingShaderPropertyUShortController.cpp:132
 namespace ns_BSLightingShaderPropertyUShortController_GetTargetFloatValue {
 struct Inner { uint8_t unknown0[0x58]; uint16_t* f58; };
-struct BSLightingShaderPropertyUShortController { uint8_t unknown0[0x38]; Inner* f38; uint8_t unknown40[0x10]; uint32_t f50; };
+struct BSLightingShaderPropertyUShortController { uint8_t unknown0[0x38]; Inner* m_pkTarget; uint8_t unknown40[0x10]; uint32_t uiType; };
 extern uint32_t BSLightingShaderPropertyUShortController_uiUShortOffsetTableA[];
 // Looks up the indexed word and writes it to out as a float.
 void BSLightingShaderPropertyUShortController_GetTargetFloatValue(BSLightingShaderPropertyUShortController* a, float* fValue)
 {
-    uint32_t idx = BSLightingShaderPropertyUShortController_uiUShortOffsetTableA[a->f50];
-    uint16_t v = a->f38->f58[idx];
+    uint32_t idx = BSLightingShaderPropertyUShortController_uiUShortOffsetTableA[a->uiType];
+    uint16_t v = a->m_pkTarget->f58[idx];
     *fValue = (float)v;
 }
 }   // namespace ns_BSLightingShaderPropertyUShortController_GetTargetFloatValue

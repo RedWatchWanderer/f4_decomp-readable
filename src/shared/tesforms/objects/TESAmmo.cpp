@@ -70,15 +70,15 @@ bool HolderStub::TESAmmo_lambda_3763db3e_operator_call(layout::HandleListHead_Ha
 namespace ns_TESAmmo_lambda_b4f61d57_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
-    void* first;
-    void* second;
+    void* bres;
+    void* __this;
 };
 
 // Initializes the record from the two arguments and returns it.
 PairB220* TESAmmo_lambda_b4f61d57_ctor(PairB220* self, void* _Bres, void* _This)
 {
-    self->first = _Bres;
-    self->second = _This;
+    self->bres = _Bres;
+    self->__this = _This;
     return self;
 }
 }   // namespace ns_TESAmmo_lambda_b4f61d57_ctor
@@ -92,16 +92,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int TESAmmo_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -125,8 +125,8 @@ public:
 };
 
 struct Callback {
-    bool*              result;   // 00
-    Checker* checker;  // 08
+    bool*              bres;   // 00
+    Checker* __this;  // 08
 
     uint32_t TESAmmo_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
@@ -134,7 +134,7 @@ struct Callback {
 uint32_t Callback::TESAmmo_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
-        *result &= checker->Unk04(a_item);
+        *bres &= __this->Unk04(a_item);
     }
     return 1;
 }
@@ -202,8 +202,8 @@ void TESAmmo_dtor(uint64_t *self)
 extern "C" void BGSLocalizedString_SetString(void* p, int zero);
 
 struct Blk {
-    void* f00; void* f08; void* f10; void* f18;
-    void* f20; void* f28; void* f30; void* f38;
+    void* pKeywordsA; void* f08; void* f10; void* f18;
+    void* data_pProjectile; void* f28; void* f30; void* ShortDesc;
 };
 
 struct LocalCb {
@@ -218,10 +218,10 @@ struct Self {
 
 void TESAmmo_InitializeData(Self* self)
 {
-    self->b5.f20 = nullptr;
+    self->b5.data_pProjectile = nullptr;
     self->b5.f28 = nullptr;
     self->b5.f30 = nullptr;
-    BGSLocalizedString_SetString(&self->b5.f38, 0);
+    BGSLocalizedString_SetString(&self->b5.ShortDesc, 0);
     ((LocalCb*)((char*)self + 0x180))->InitializeDataComponent();
 }
 
@@ -233,15 +233,15 @@ struct TESFile
 {
     int32_t m_lastError;
     TESFile* pThreadSafeParent;
-    unsigned char threadFileMap[0x30];
+    unsigned char ThreadSafeFileMap[0x30];
     void* spPageCache;
     BSFile* m_pLockedFile;
     BSFile* m_pFile;
     void* pFormUserDataBitArray;
     void* pFormVersionBitArray;
     void* pFormIDBitArray;
-    char filename[260];
-    char directory[260];
+    char m_Filename[260];
+    char m_Path[260];
     char* m_pBuffer;
     uint32_t m_uiBufferAllocSize;
     uint32_t m_firstCellOffset;
@@ -256,12 +256,12 @@ struct TESFile
     uint16_t m_currentform_sFormVersion;
     uint16_t m_currentform_sVCVersion;
     uint32_t m_currentchunkID;
-    uint32_t chunkSize;
+    uint32_t m_actualChunkSize;
 };
 
-struct ScratchChunk
+struct MemoryManager_AutoScrapBuffer
 {
-    void* data;
+    void* pPtr;
 };
 
 struct FullNameComponent
@@ -304,8 +304,8 @@ struct Icon { void** dispatch; const char* path; };
 struct MessageIcon { void** dispatch; const char* path; char iconData[0x18]; };
 struct Destructible { void** dispatch; void* data; void* flags; };
 struct EquipSounds { uint64_t pickup, drop; };
-struct AMMO_DATA { uint64_t projectile; unsigned health; unsigned char flags; float damage; };
-struct AmmoRecord { unsigned projectile; unsigned char flags; float damage; unsigned health; };
+struct AMMO_DATA { uint64_t pProjectile; unsigned uiHealth; unsigned char cFlags; float fDamage; };
+struct AMMO_SAVE_DATA { unsigned uiProjectile; unsigned char cFlags; float fDamage; unsigned uiHealth; };
 struct TESAmmo : BoundAmmo, FullNameComponent, ModelComponent, Icon, MessageIcon, Destructible, EquipSounds, DescriptionComponent {
     char keywordData[0x30];
     AMMO_DATA ammo;
@@ -331,8 +331,8 @@ bool TESFile_GetChunkData_uint(TESFile*, void*, uint32_t);
 void TESForm_LoadVMData(TESAmmo*, TESFile*);
 void TESDescription_LoadDescriptionData(DescriptionComponent*, TESFile*);
 void TESModel_LoadModelChunk(ModelComponent*, TESFile*);
-void MemoryManager_AutoScrapBuffer_ctor_uint64(ScratchChunk*, uint64_t, uint64_t);
-void MemoryManager_AutoScrapBuffer_dtor(ScratchChunk*);
+void MemoryManager_AutoScrapBuffer_ctor_uint64(MemoryManager_AutoScrapBuffer*, uint64_t, uint64_t);
+void MemoryManager_AutoScrapBuffer_dtor(MemoryManager_AutoScrapBuffer*);
 void TESFullName_LoadFullNameChunk(FullNameComponent*, TESFile*);
 void BGSMod_Template_Items_Load(void*, TESFile*);
 void TESForm_LoadSoundTagComponent(TESAmmo*, TESFile*);
@@ -417,10 +417,10 @@ bool TESAmmo::TESAmmo_Load(TESFile* apFile)
         case kEDID: {
             AllocationContext context;
             context.Enter(98);
-            ScratchChunk text;
-            MemoryManager_AutoScrapBuffer_ctor_uint64(&text, apFile->chunkSize, 8);
-            char* name = static_cast<char*>(text.data);
-            TESFile_GetChunkData_uint(apFile, name, apFile->chunkSize);
+            MemoryManager_AutoScrapBuffer text;
+            MemoryManager_AutoScrapBuffer_ctor_uint64(&text, apFile->m_actualChunkSize, 8);
+            char* name = static_cast<char*>(text.pPtr);
+            TESFile_GetChunkData_uint(apFile, name, apFile->m_actualChunkSize);
             reinterpret_cast<SetEditorID>(ObjectForm::dispatch[59])(this, name);
             MemoryManager_AutoScrapBuffer_dtor(&text);
             context.Leave();
@@ -455,13 +455,13 @@ bool TESAmmo::TESAmmo_Load(TESFile* apFile)
             else TESForm_LoadData(this,apFile,0,0);
             break;
         case kNAM2:
-            if(apFile->chunkSize) TESModel_LoadModelChildDataChunk(&casing,apFile);
+            if(apFile->m_actualChunkSize) TESModel_LoadModelChildDataChunk(&casing,apFile);
             break;
         case kNAM1:
-            if(apFile->chunkSize) {
-                ScratchChunk buffer;
-                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer,apFile->chunkSize,8);
-                void* text=buffer.data;
+            if(apFile->m_actualChunkSize) {
+                MemoryManager_AutoScrapBuffer buffer;
+                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer,apFile->m_actualChunkSize,8);
+                void* text=buffer.pPtr;
                 TESFile_GetChunkData_char(apFile,text);
                 typedef void (*SetPath)(ModelComponent*,void*);
                 reinterpret_cast<SetPath>(casing.dispatch[8])(&casing,text);
@@ -477,12 +477,12 @@ bool TESAmmo::TESAmmo_Load(TESFile* apFile)
         case kZNAM: { unsigned id=0; TESFile_GetChunkData_uint(apFile,&id,4); drop=id; break; }
         case kONAM: BGSLocalizedString_LoadChunk(&ShortDesc,apFile); break;
         case kDNAM: {
-            AmmoRecord saveData; saveData.projectile=0; saveData.flags=0; saveData.damage=0.f; saveData.health=0;
+            AMMO_SAVE_DATA saveData; saveData.uiProjectile=0; saveData.cFlags=0; saveData.fDamage=0.f; saveData.uiHealth=0;
             TESFile_GetChunkData_uint(apFile,&saveData,sizeof(saveData));
-            ammo.flags=saveData.flags;
-            ammo.damage=saveData.damage;
-            ammo.health=saveData.health;
-            ammo.projectile=saveData.projectile;
+            ammo.cFlags=saveData.cFlags;
+            ammo.fDamage=saveData.fDamage;
+            ammo.uiHealth=saveData.uiHealth;
+            ammo.pProjectile=saveData.uiProjectile;
             break;
         }
         }
@@ -646,7 +646,7 @@ public:
     virtual NiAVObject* GetObjectByName(const BSFixedString& name);
 
     uint8_t unk08[0x20];
-    NiNodeController* controller;
+    NiNodeController* m_pkParent;
 };
 
 struct ActorBase {
@@ -674,7 +674,7 @@ void ModelLoader::TESAmmo_Clone3D(ActorBase* base, NiAVObject** root) {
     if ((flags & 4) && *root) {
         NiAVObject* pchild = (*root)->GetObjectByName(base && ExtraDataList_GetCount(base->race) != 1 ? FixedStrings_strAmmoSingle : FixedStrings_strAmmoMultiple);
         if (pchild && pchild != *root) {
-            pchild->controller->DetachChild(pchild);
+            pchild->m_pkParent->DetachChild(pchild);
             NiAVObject* object = *root;
             bhkUtilFunctions_RecalcPhysicsSystem_NiAVObject_1(&object);
         }
@@ -687,7 +687,7 @@ void ModelLoader::TESAmmo_Clone3D(ActorBase* base, NiAVObject** root) {
 // src: reasoned (name unknown)
 struct Inner {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
@@ -943,8 +943,8 @@ class TESAmmo : public TESBoundObject {
 public:
     char components[0x160 - sizeof(TESBoundObject)];
     struct AMMO_DATA {
-        void* projectile;
-        unsigned int health;
+        void* pProjectile;
+        unsigned int uiHealth;
     } data;
     static unsigned int GetInventoryAmmoTotal(TESObjectREFR& arRef, TESAmmo* apAmmo);
 };
@@ -963,16 +963,16 @@ class Actor : public TESObjectREFR {};
 class TBO_InstanceData {
 public:
     virtual ~TBO_InstanceData();
-    long refCount;
+    long uiRefCount;
 };
 class BGSObjectInstance {
 public:
-    TESForm* object;
-    TBO_InstanceData* instanceData;
+    TESForm* pObject;
+    TBO_InstanceData* spInstanceData;
     BGSObjectInstance(TESForm*, TBO_InstanceData*);
     void ReleaseInstanceData() {
-        TBO_InstanceData* data = instanceData;
-        if (data && !_InterlockedDecrement(&data->refCount))
+        TBO_InstanceData* data = spInstanceData;
+        if (data && !_InterlockedDecrement(&data->uiRefCount))
             delete data;
     }
 };
@@ -987,7 +987,7 @@ unsigned int TESAmmo::GetInventoryAmmoTotal(TESObjectREFR& arRef, TESAmmo* apAmm
 {
     unsigned int uitotalAmmo = 0;
     if (apAmmo) {
-        if (apAmmo->data.health > 0) {
+        if (apAmmo->data.uiHealth > 0) {
             const BGSInventoryItem* pinvItem = arRef.GetInventoryItem(apAmmo);
             if (pinvItem) {
                 Actor* actor = arRef.formType == 0x41 ? static_cast<Actor*>(&arRef) : nullptr;
@@ -1222,9 +1222,9 @@ public:
 };
 
 // src: PC_PDB_2019 (class name).  Reasoned layout: one stack of an inventory item.
-struct InventoryStack {
+struct BGSInventoryItem_Stack {
     char pad00[0x18];
-    ExtraDataList* pExtra;  // 18
+    ExtraDataList* spExtra;  // 18
     unsigned int uiCount;   // 20
 };
 
@@ -1238,13 +1238,13 @@ struct lambda_6d0ff64618133919ea31a0498591426b {
     TESBoundObject*& pObject;
     float& fMult;
 
-    BSContainer::ForEachResult operator()(const InventoryStack& arStack) const;
+    BSContainer::ForEachResult operator()(const BGSInventoryItem_Stack& arStack) const;
 };
 
 // src: PC_PDB_2019 0x14030d390
-BSContainer::ForEachResult lambda_6d0ff64618133919ea31a0498591426b::operator()(const InventoryStack& arStack) const
+BSContainer::ForEachResult lambda_6d0ff64618133919ea31a0498591426b::operator()(const BGSInventoryItem_Stack& arStack) const
 {
-    ExtraDataList* pExtra = arStack.pExtra;
+    ExtraDataList* pExtra = arStack.spExtra;
     float fstackHealth = pExtra->GetHealthPerc();
     if (!(fstackHealth >= 0.0f))
         fstackHealth = 1.0f;
@@ -1468,31 +1468,31 @@ class Unknown_EntryArray : public Unknown_Array<Unknown_Entry> {
 };
 
 // The event: a key and a value.
-struct Unknown_Event {
+struct bhkNPCollisionObject {
     void* unk00;
     void* unk08;
-    void* unk10;
+    void* m_pkSceneObject;
     void* unk18;
-    void* key;
-    uint32_t value;
+    void* spSystem;
+    uint32_t uiSystemBodyIdx;
 };
 
 // Gathers the values of the events by key.
 class Unknown {
 public:
-    uint32_t TESAmmo_lambda_2f1ad5b4_operator_call(const Unknown_Event* event);
+    uint32_t TESAmmo_lambda_2f1ad5b4_operator_call(const bhkNPCollisionObject* event);
 
-    Unknown_EntryArray* entries;
+    Unknown_EntryArray* systemindexA;
 };
 
 // Adds the event's value to the values of its key, adding an entry for a new key.
-uint32_t Unknown::TESAmmo_lambda_2f1ad5b4_operator_call(const Unknown_Event* apColObj)
+uint32_t Unknown::TESAmmo_lambda_2f1ad5b4_operator_call(const bhkNPCollisionObject* apColObj)
 {
-    void* key = apColObj->key;
+    void* key = apColObj->spSystem;
     if (key) {
         uint32_t index = 0xffffffff;
         uint32_t i = 0;
-        for (Unknown_Entry data : *entries) {
+        for (Unknown_Entry data : *systemindexA) {
             if (data.key == key) {
                 index = i;
                 break;
@@ -1500,15 +1500,15 @@ uint32_t Unknown::TESAmmo_lambda_2f1ad5b4_operator_call(const Unknown_Event* apC
             ++i;
         }
         if (index == 0xffffffff) {
-            Unknown_EntryArray* array = entries;
+            Unknown_EntryArray* array = systemindexA;
             index = array->AddUninitialized();
             if (index != 0xffffffff) {
                 BSTArray_ConstructDefaultItems_bhkUtilFunctions(array, index, 1);
             }
-            entries->Data()[index].key = key;
+            systemindexA->Data()[index].key = key;
         }
-        Unknown_Entry& data = entries->Data()[index];
-        data.values.Push(apColObj->value);
+        Unknown_Entry& data = systemindexA->Data()[index];
+        data.values.Push(apColObj->uiSystemBodyIdx);
     }
     return BSVisit::Continue;
 }
@@ -1701,32 +1701,32 @@ int TESAmmo_lambda_ac199c06_operator_call(__int64 self, __int64 arData)
 // @f4 0x14030da10  bshavok/bhkUtilFunctions.h:289
 namespace ns_TESAmmo_lambda_ad6e5855_operator_call {
 struct Object;
-struct Object2;
-struct Object3;
+struct bhkUtilFunctions_SystemIndexData;
+struct bhkNPCollisionObject;
 struct Object4;
 struct Object5;
-struct Object6;
+struct NiAVObject;
 struct Object7;
 struct NiCollisionObject;
 
 struct Object
 {
-    Object2* m0;
-    Object4* m8;
-    Object5* m10;
+    bhkUtilFunctions_SystemIndexData* arData;
+    Object4* uicurrentBodyIdx;
+    Object5* pnewSystem;
 };
 
-struct Object2
+struct bhkUtilFunctions_SystemIndexData
 {
-    void* m0;
+    void* pOldSystem;
 };
 
-struct Object3
+struct bhkNPCollisionObject
 {
     uint8_t pad0[0x10];
-    Object6* m10;
+    NiAVObject* m_pkSceneObject;
     uint8_t pad18[0x8];
-    void* m20;
+    void* spSystem;
 };
 
 struct Object4
@@ -1739,10 +1739,10 @@ struct Object5
     void* m0;
 };
 
-struct Object6
+struct NiAVObject
 {
     uint8_t pad0[0x100];
-    NiCollisionObject* m100;
+    NiCollisionObject* m_spCollisionObject;
 };
 
 struct Object7
@@ -1805,9 +1805,9 @@ void* MemoryManager_Allocate(void*, int, int, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void* bhkNPCollisionObject_ctor(void*, int, void*);
 
-int TESAmmo_lambda_ad6e5855_operator_call(Object* apArg1, Object3* apColObj)
+int TESAmmo_lambda_ad6e5855_operator_call(Object* apArg1, bhkNPCollisionObject* apColObj)
 {
-    if (apColObj->m20 == apArg1->m0->m0)
+    if (apColObj->spSystem == apArg1->arData->pOldSystem)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
@@ -1816,22 +1816,22 @@ int TESAmmo_lambda_ad6e5855_operator_call(Object* apArg1, Object3* apColObj)
         void* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x30, 0, 0);
         if (result2 != 0)
         {
-            result2 = bhkNPCollisionObject_ctor(result2, apArg1->m8->m0, apArg1->m10->m0);
+            result2 = bhkNPCollisionObject_ctor(result2, apArg1->uicurrentBodyIdx->m0, apArg1->pnewSystem->m0);
         }
-        Object6* value10 = apColObj->m10;
-        if (apColObj->m10->m100 != result2)
+        NiAVObject* value10 = apColObj->m_pkSceneObject;
+        if (apColObj->m_pkSceneObject->m_spCollisionObject != result2)
         {
-            Object6* value7 = apColObj->m10;
-            NiCollisionObject* value8 = apColObj->m10->m100;
+            NiAVObject* value7 = apColObj->m_pkSceneObject;
+            NiCollisionObject* value8 = apColObj->m_pkSceneObject->m_spCollisionObject;
             if (result2 != 0)
             {
-                void* value5 = apColObj->m10;
-                void* value6 = apColObj->m10->m100;
+                void* value5 = apColObj->m_pkSceneObject;
+                void* value6 = apColObj->m_pkSceneObject->m_spCollisionObject;
                 _InterlockedIncrement((long*)((uint8_t*)result2 + 8));
-                value7 = (Object6*)value5;
+                value7 = (NiAVObject*)value5;
                 value8 = (NiCollisionObject*)value6;
             }
-            value7->m100 = (NiCollisionObject*)result2;
+            value7->m_spCollisionObject = (NiCollisionObject*)result2;
             if (value8 != 0)
             {
                 long count0 = _InterlockedDecrement((long*)((uint8_t*)value8 + 8));
@@ -1842,11 +1842,11 @@ int TESAmmo_lambda_ad6e5855_operator_call(Object* apArg1, Object3* apColObj)
             }
             value10 = value7;
         }
-        if (value10->m100 != 0 && value10->m100->m_pkSceneObject != value10)
+        if (value10->m_spCollisionObject != 0 && value10->m_spCollisionObject->m_pkSceneObject != value10)
         {
-            value10->m100->SetSceneGraphObject(value10);
+            value10->m_spCollisionObject->SetSceneGraphObject(value10);
         }
-        ++apArg1->m8->m0;
+        ++apArg1->uicurrentBodyIdx->m0;
     }
     return BSVisit::Continue;
 }
@@ -1865,22 +1865,22 @@ public:
     uint32_t TESAmmo_lambda_ac199c06_operator_call(Element* element);
 };
 
-class ElementArray
+class BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator
 {
 public:
     uint32_t BSTArray_ForEach_lambda_ac199c06(Visitor* visitor);
 
     uint8_t unknown000[0x8];
-    Element* data;
+    Element* pBuffer;
     uint8_t unknown010[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
-uint32_t ElementArray::BSTArray_ForEach_lambda_ac199c06(Visitor* functor)
+uint32_t BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator::BSTArray_ForEach_lambda_ac199c06(Visitor* functor)
 {
     uint32_t result = 1;
-    Element* begin = count == 0 ? 0 : data;
-    Element* end = count == 0 ? 0 : data + count;
+    Element* begin = iSize == 0 ? 0 : pBuffer;
+    Element* end = iSize == 0 ? 0 : pBuffer + iSize;
     for (Element* element = begin; element != end; ++element)
     {
         result = functor->TESAmmo_lambda_ac199c06_operator_call(element);
@@ -1925,8 +1925,8 @@ public:
     {
     public:
         char pad[0x10];
-        Stack* pNextStack;       // +0x10
-        ExtraDataList* pExtra;   // +0x18
+        Stack* spNextStack;       // +0x10
+        ExtraDataList* spExtra;   // +0x18
         unsigned int uiCount;    // +0x20
     };
 
@@ -1938,7 +1938,7 @@ public:
         float& fMult;
         BSContainer::ForEachResult operator()(const Stack& arStack) const
         {
-            float fHealth = arStack.pExtra->GetHealthPerc();
+            float fHealth = arStack.spExtra->GetHealthPerc();
             if (!(fHealth >= 0.0f))
                 fHealth = 1.0f;
             uiTotal += (unsigned int)((float)arStack.uiCount * fHealth * (float)pObject->uiValue * fMult);
@@ -1962,7 +1962,7 @@ BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambd
             break;
         BSContainer::ForEachResult res = arFunctor(*pstack);
         result = res;
-        pstack = pstack->pNextStack;
+        pstack = pstack->spNextStack;
     } while (result == BSContainer::kContinue);
     return result;
 }
@@ -2202,7 +2202,7 @@ extern "C" void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 struct BSScrapArrayAllocator;
 
 struct SystemIndexData {
-    void* unk00;
+    void* pOldSystem;
     uint8_t unk08[0x18];
     uint8_t unk20[0x18];
 };
@@ -2210,7 +2210,7 @@ struct SystemIndexData {
 extern "C" SystemIndexData* bhkUtilFunctions_SystemIndexData_ctor_TESAmmo_2(SystemIndexData* self)
 {
     uint8_t* rbx = reinterpret_cast<uint8_t*>(self) + 8;
-    self->unk00 = nullptr;
+    self->pOldSystem = nullptr;
     *reinterpret_cast<void**>(rbx) = nullptr;
     *reinterpret_cast<void**>(rbx + 8) = nullptr;
     *reinterpret_cast<uint32_t*>(rbx + 0x10) = 0;
@@ -2409,7 +2409,7 @@ public:
 
     ScrapHeap* pScrapHeap;         // 00
     void* pBuffer;            // 08
-    unsigned int uiCapacity;  // 10
+    unsigned int uiAllocSize;  // 10
 };
 
 // BSTArrayBase::~BSTArrayBase (protected; called by placeholder until BSTArray.h declares it)
@@ -2591,49 +2591,49 @@ TESAmmo* ConcreteFormFactory<TESAmmo, static_cast<ENUM_FORM_ID>(44)>::Create()
 
 // @f4 0x14030e740  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_bhkUtilFunctions {
-struct ScrapAllocator {
-    void* heap;
-    void* data;
-    uint32_t capacity;
+struct BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown14;
 };
 
 struct ElementArray {
-    ScrapAllocator allocator;
+    BSScrapArrayAllocator allocator;
     BSTArrayBase base;
 
     void Destroy();
 };
 
-struct Element {
-    void* unknown00;
-    ElementArray array;
+struct bhkUtilFunctions_SystemIndexData {
+    void* pOldSystem;
+    ElementArray BodyIdxA;
 };
 
-struct ElementContainer {
-    void* heap;
-    Element* data;
-    uint32_t capacity;
+struct BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    bhkUtilFunctions_SystemIndexData* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown14;
 };
 
-void BSScrapArrayAllocator_Deallocate(ScrapAllocator* allocator);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* allocator);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 
 void ElementArray::Destroy()
 {
-    if (allocator.data != 0) {
+    if (allocator.pBuffer != 0) {
         BSScrapArrayAllocator_Deallocate(&allocator);
         base.size = 0;
     }
     BSTArrayBase_dtor(&base);
 }
 
-void BSTArray_DestructItems_bhkUtilFunctions(ElementContainer* self, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_DestructItems_bhkUtilFunctions(BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator* self, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element* element = self->data + aiStartIndex;
+    bhkUtilFunctions_SystemIndexData* element = self->pBuffer + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i, ++element) {
-        element->array.Destroy();
+        element->BodyIdxA.Destroy();
     }
 }
 }   // namespace ns_BSTArray_DestructItems_bhkUtilFunctions
@@ -2650,13 +2650,13 @@ ENUM_FORM_ID GetTESAmmoFactoryFormID(const IFormFactory*)
 
 // @f4 0x14030e7c0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESAmmo_44_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_TESAmmo_44 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_TESAmmo_44_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_TESAmmo_44_GetFormName(ConcreteFormFactory_TESAmmo_44* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_TESAmmo_44_GetFormName
 
@@ -2692,13 +2692,13 @@ OBJECT_CATEGORY_TYPE GetTESAmmoFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x14030e7f0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESAmmo_44_20_1_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_TESAmmo_44_20_1 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_TESAmmo_44_20_1_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_TESAmmo_44_20_1_GetObjectName(ConcreteObjectFormFactory_TESAmmo_44_20_1* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESAmmo_44_20_1_GetObjectName
 
@@ -2726,7 +2726,7 @@ namespace ns_TESAmmo_GetPlayable {
 struct AMMO_DATA
 {
     unsigned char unknown00[0xC];
-    uint8_t flags;
+    uint8_t cFlags;
 };
 
 // src: RTTI (TESAmmo)
@@ -2742,7 +2742,7 @@ public:
 
 bool TESAmmo::GetPlayable(const TBO_InstanceData* instance) const
 {
-    if (data.flags & 0x2)
+    if (data.cFlags & 0x2)
         return false;
     return true;
 }
@@ -2819,23 +2819,23 @@ void TESAmmo::SetProjectile(BGSProjectile* apProjectile) { data_pProjectile = ap
 
 // @f4 0x14030e8d0  bscore/BSTArray.inl:286
 namespace ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_begin {
-struct Object
+struct BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator
 {
     uint8_t unknown000[0x8];
-    uint64_t unknown008;
+    uint64_t pBuffer;
     uint8_t unknown010[0x8];
-    uint32_t unknown018;
+    uint32_t iSize;
 };
 
-uint64_t* BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_begin(Object* object, uint64_t* result)
+uint64_t* BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_begin(BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator* object, uint64_t* result)
 {
-    if (object->unknown018 == 0)
+    if (object->iSize == 0)
     {
         *result = 0;
     }
     else
     {
-        *result = object->unknown008;
+        *result = object->pBuffer;
     }
     return result;
 }
@@ -2843,25 +2843,25 @@ uint64_t* BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_begin(
 
 // @f4 0x14030e8f0  bscore/BSTArray.inl:308
 namespace ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_end {
-struct Object
+struct BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator
 {
     uint8_t unknown000[0x8];
-    uint64_t* entries;
+    uint64_t* pBuffer;
     uint8_t unknown010[0x8];
-    uint32_t count;
+    uint32_t iSize;
 
     uint64_t** BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_end(uint64_t** result);
 };
 
-uint64_t** Object::BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_end(uint64_t** result)
+uint64_t** BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator::BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_end(uint64_t** result)
 {
-    if (count == 0)
+    if (iSize == 0)
     {
         *result = 0;
         return result;
     }
-    uint64_t index = (uint64_t)count * 5;
-    *result = entries + index;
+    uint64_t index = (uint64_t)iSize * 5;
+    *result = pBuffer + index;
     return result;
 }
 }   // namespace ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_end

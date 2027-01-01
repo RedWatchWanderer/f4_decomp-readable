@@ -8,13 +8,13 @@
 
 // @f4 0x1413a8280  game/script/bindings/BGSBGSImpactDataSetBindings.cpp:18
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 104 as "ImpactDataSet".  src: STRING "ImpactDataSet"
 void GameScript_BindBGSImpactDataSetTypeToScript(Holder* holder)
 {
-    holder->sink->Report(104, "ImpactDataSet");
+    holder->pPtr->Report(104, "ImpactDataSet");
 }
 
 // @f4 0x142ad6bf0  bsscript/bsscriptconstants.h:46

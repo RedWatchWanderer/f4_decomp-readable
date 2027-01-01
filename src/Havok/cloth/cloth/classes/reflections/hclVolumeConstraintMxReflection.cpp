@@ -94,49 +94,49 @@ hclVolumeConstraintMx::hclVolumeConstraintMx()
 namespace ns_hkArray_dtor_ApplyBatchData {
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
-struct Array {
-    void* data;
-    int32_t size;
-    int32_t capAndFlags;
+struct hkArray_hclVolumeConstraintMx_ApplyBatchData {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 
     // Resets element count to zero and deallocates owned array storage.
     // src: reasoned name
     void ClearAndDeallocate();
 };
 
-void Array::ClearAndDeallocate() {
-    int32_t cap = capAndFlags;
-    size = 0;
+void hkArray_hclVolumeConstraintMx_ApplyBatchData::ClearAndDeallocate() {
+    int32_t cap = m_capacityAndFlags;
+    m_size = 0;
     if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(data, (cap & 0x3fffffff) * 0x160);
-        data = 0;
-        capAndFlags = (int32_t)0x80000000u;
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (cap & 0x3fffffff) * 0x160);
+        m_data = 0;
+        m_capacityAndFlags = (int32_t)0x80000000u;
     } else {
-        data = 0;
-        capAndFlags = (int32_t)0x80000000u;
+        m_data = 0;
+        m_capacityAndFlags = (int32_t)0x80000000u;
     }
 }
 }   // namespace ns_hkArray_dtor_ApplyBatchData
 
 // @f4 0x141e05300  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_ApplySingleData {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hclVolumeConstraintMx_ApplySingleData {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_dtor_ApplySingleData(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkArray_dtor_ApplySingleData(hkArray_hclVolumeConstraintMx_ApplySingleData* array) {
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 32);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 32);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_dtor_ApplySingleData
 
@@ -144,49 +144,49 @@ void hkArray_dtor_ApplySingleData(PhysicsArrayStorage* array) {
 namespace ns_hkArray_dtor_FrameBatchData {
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
-struct Array {
-    void* data;
-    int32_t size;
-    int32_t capAndFlags;
+struct hkArray_hclVolumeConstraintMx_FrameBatchData {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 
     // Resets element count to zero and deallocates owned array storage.
     // src: reasoned name
     void ClearAndDeallocate();
 };
 
-void Array::ClearAndDeallocate() {
-    int32_t cap = capAndFlags;
-    size = 0;
+void hkArray_hclVolumeConstraintMx_FrameBatchData::ClearAndDeallocate() {
+    int32_t cap = m_capacityAndFlags;
+    m_size = 0;
     if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(data, (cap & 0x3fffffff) * 0x160);
-        data = 0;
-        capAndFlags = (int32_t)0x80000000u;
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (cap & 0x3fffffff) * 0x160);
+        m_data = 0;
+        m_capacityAndFlags = (int32_t)0x80000000u;
     } else {
-        data = 0;
-        capAndFlags = (int32_t)0x80000000u;
+        m_data = 0;
+        m_capacityAndFlags = (int32_t)0x80000000u;
     }
 }
 }   // namespace ns_hkArray_dtor_FrameBatchData
 
 // @f4 0x141e053d0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_FrameSingleData {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hclVolumeConstraintMx_FrameSingleData {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_dtor_FrameSingleData(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkArray_dtor_FrameSingleData(hkArray_hclVolumeConstraintMx_FrameSingleData* array) {
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 32);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 32);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_dtor_FrameSingleData
 
@@ -196,9 +196,9 @@ struct ArrayAllocator;
 struct AllocatorVtable {void* slots[4];void (*FreeArray)(ArrayAllocator*,void*,unsigned);};
 struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigned size){vtable->FreeArray(this,data,size);}};
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
-struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
-struct hclVolumeConstraintMx{unsigned char base[0x20];ArrayStorage d,c,b,a;void hclConstraintSet_dtor();void hclVolumeConstraintMx_dtor();};
-void hclVolumeConstraintMx::hclVolumeConstraintMx_dtor(){a.release(32);b.release(352);c.release(32);d.release(352);hclConstraintSet_dtor();}
+struct ArrayStorage {void* m_data;int m_size;unsigned m_capacityAndFlags;void release(unsigned elementSize){unsigned cap=m_capacityAndFlags;m_size=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(m_data,(cap&0x3fffffffu)*elementSize);m_data=0;m_capacityAndFlags=0x80000000u;}};
+struct hclVolumeConstraintMx{unsigned char base[0x20];ArrayStorage m_frameBatchDatas,m_frameSingleDatas,m_applyBatchDatas,m_applySingleDatas;void hclConstraintSet_dtor();void hclVolumeConstraintMx_dtor();};
+void hclVolumeConstraintMx::hclVolumeConstraintMx_dtor(){m_applySingleDatas.release(32);m_applyBatchDatas.release(352);m_frameSingleDatas.release(32);m_frameBatchDatas.release(352);hclConstraintSet_dtor();}
 }   // namespace ns_hclVolumeConstraintMx_dtor
 
 // @f4 0x141e05590  Havok/cloth/cloth/constraint/volume/hclVolumeConstraintMx.h:42
@@ -290,22 +290,22 @@ public:
     virtual void bufFree(void *memory, int size);
 };
 
-struct ArrayStorage
+struct hkArrayBase_hclVolumeConstraintMx_ApplyBatchData
 {
-    void *data;
-    int size;
-    int capacity;
+    void *m_data;
+    int m_size;
+    int m_capacityAndFlags;
 };
 
-void hkArrayBase_hclVolumeConstraintMx_ApplyBatchData_clearAndDeallocate(ArrayStorage *array, hkMemoryAllocator *alloc)
+void hkArrayBase_hclVolumeConstraintMx_ApplyBatchData_clearAndDeallocate(hkArrayBase_hclVolumeConstraintMx_ApplyBatchData *array, hkMemoryAllocator *alloc)
 {
-    int capacity = array->capacity;
-    array->size = 0;
+    int capacity = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacity >= 0) {
-        alloc->bufFree(array->data, (capacity & 0x3fffffff) * 0x160);
+        alloc->bufFree(array->m_data, (capacity & 0x3fffffff) * 0x160);
     }
-    array->data = 0;
-    array->capacity = (int)0x80000000;
+    array->m_data = 0;
+    array->m_capacityAndFlags = (int)0x80000000;
 }
 }   // namespace ns_hkArrayBase_hclVolumeConstraintMx_ApplyBatchData_clearAndDeallocate
 
@@ -319,19 +319,19 @@ struct hkMemoryAllocator {
     virtual void bufAlloc();
     virtual void bufFree(void*, int);
 };
-struct Array {
-    ApplySingleData* data;
-    int count;
-    int capacity;
+struct hkArrayBase_hclVolumeConstraintMx_ApplySingleData {
+    ApplySingleData* m_data;
+    int m_size;
+    int m_capacityAndFlags;
     void hkArrayBase_hclVolumeConstraintMx_ApplySingleData_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hclVolumeConstraintMx_ApplySingleData_clearAndDeallocate(hkMemoryAllocator& alloc) {
-    count = 0;
-    if ((capacity & 0x80000000) == 0)
-        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(ApplySingleData));
-    data = 0;
-    capacity = 0x80000000;
+void hkArrayBase_hclVolumeConstraintMx_ApplySingleData::hkArrayBase_hclVolumeConstraintMx_ApplySingleData_clearAndDeallocate(hkMemoryAllocator& alloc) {
+    m_size = 0;
+    if ((m_capacityAndFlags & 0x80000000) == 0)
+        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(ApplySingleData));
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArrayBase_hclVolumeConstraintMx_ApplySingleData_clearAndDeallocate
 
@@ -352,7 +352,7 @@ struct FrameBatchData
     unsigned char unknown000[0x160];
 };
 
-class hkArray
+class hkArrayBase_hclVolumeConstraintMx_FrameBatchData
 {
 public:
     enum
@@ -363,24 +363,24 @@ public:
 
     void hkArrayBase_hclVolumeConstraintMx_FrameBatchData_clearAndDeallocate(hkMemoryAllocator& allocator);
 
-    FrameBatchData* _data;
-    int32_t _size;
-    int32_t _capacityAndFlags;
+    FrameBatchData* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
-void hkArray::hkArrayBase_hclVolumeConstraintMx_FrameBatchData_clearAndDeallocate(hkMemoryAllocator& alloc)
+void hkArrayBase_hclVolumeConstraintMx_FrameBatchData::hkArrayBase_hclVolumeConstraintMx_FrameBatchData_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
-    _size = 0;
-    if ((_capacityAndFlags & kDontDeallocate) == 0)
+    m_size = 0;
+    if ((m_capacityAndFlags & kDontDeallocate) == 0)
     {
-        alloc.bufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(FrameBatchData));
-        _data = 0;
-        _capacityAndFlags = kDontDeallocate;
+        alloc.bufFree(m_data, (m_capacityAndFlags & kCapacityMask) * sizeof(FrameBatchData));
+        m_data = 0;
+        m_capacityAndFlags = kDontDeallocate;
     }
     else
     {
-        _data = 0;
-        _capacityAndFlags = kDontDeallocate;
+        m_data = 0;
+        m_capacityAndFlags = kDontDeallocate;
     }
 }
 }   // namespace ns_hkArrayBase_hclVolumeConstraintMx_FrameBatchData_clearAndDeallocate
@@ -397,21 +397,21 @@ struct hkMemoryAllocator
     virtual void bufAlloc();
     virtual void bufFree(void*, int);
 };
-struct Array
+struct hkArrayBase_hclVolumeConstraintMx_FrameSingleData
 {
-    FrameSingleData* data;
-    int count;
-    int capacity;
+    FrameSingleData* m_data;
+    int m_size;
+    int m_capacityAndFlags;
     void hkArrayBase_hclVolumeConstraintMx_FrameSingleData_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hclVolumeConstraintMx_FrameSingleData_clearAndDeallocate(hkMemoryAllocator& alloc)
+void hkArrayBase_hclVolumeConstraintMx_FrameSingleData::hkArrayBase_hclVolumeConstraintMx_FrameSingleData_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
-    count = 0;
-    if ((capacity & 0x80000000) == 0)
-        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(FrameSingleData));
-    data = 0;
-    capacity = 0x80000000;
+    m_size = 0;
+    if ((m_capacityAndFlags & 0x80000000) == 0)
+        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(FrameSingleData));
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArrayBase_hclVolumeConstraintMx_FrameSingleData_clearAndDeallocate
 
@@ -419,49 +419,49 @@ void Array::hkArrayBase_hclVolumeConstraintMx_FrameSingleData_clearAndDeallocate
 namespace ns_hkArray_clearAndDeallocate_ApplyBatchData {
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
-struct Array {
-    void* data;
-    int32_t size;
-    int32_t capAndFlags;
+struct hkArray_hclVolumeConstraintMx_ApplyBatchData {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 
     // Resets element count to zero and deallocates owned array storage.
     // src: reasoned name
     void ClearAndDeallocate();
 };
 
-void Array::ClearAndDeallocate() {
-    int32_t cap = capAndFlags;
-    size = 0;
+void hkArray_hclVolumeConstraintMx_ApplyBatchData::ClearAndDeallocate() {
+    int32_t cap = m_capacityAndFlags;
+    m_size = 0;
     if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(data, (cap & 0x3fffffff) * 0x160);
-        data = 0;
-        capAndFlags = (int32_t)0x80000000u;
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (cap & 0x3fffffff) * 0x160);
+        m_data = 0;
+        m_capacityAndFlags = (int32_t)0x80000000u;
     } else {
-        data = 0;
-        capAndFlags = (int32_t)0x80000000u;
+        m_data = 0;
+        m_capacityAndFlags = (int32_t)0x80000000u;
     }
 }
 }   // namespace ns_hkArray_clearAndDeallocate_ApplyBatchData
 
 // @f4 0x141e05870  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_ApplySingleData {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hclVolumeConstraintMx_ApplySingleData {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_ApplySingleData(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkArray_clearAndDeallocate_ApplySingleData(hkArray_hclVolumeConstraintMx_ApplySingleData* array) {
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 32);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 32);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_clearAndDeallocate_ApplySingleData
 
@@ -469,26 +469,26 @@ void hkArray_clearAndDeallocate_ApplySingleData(PhysicsArrayStorage* array) {
 namespace ns_hkArray_clearAndDeallocate_FrameBatchData {
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
-struct Array {
-    void* data;
-    int32_t size;
-    int32_t capAndFlags;
+struct hkArray_hclVolumeConstraintMx_FrameBatchData {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 
     // Resets element count to zero and deallocates owned array storage.
     // src: reasoned name
     void ClearAndDeallocate();
 };
 
-void Array::ClearAndDeallocate() {
-    int32_t cap = capAndFlags;
-    size = 0;
+void hkArray_hclVolumeConstraintMx_FrameBatchData::ClearAndDeallocate() {
+    int32_t cap = m_capacityAndFlags;
+    m_size = 0;
     if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(data, (cap & 0x3fffffff) * 0x160);
-        data = 0;
-        capAndFlags = (int32_t)0x80000000u;
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (cap & 0x3fffffff) * 0x160);
+        m_data = 0;
+        m_capacityAndFlags = (int32_t)0x80000000u;
     } else {
-        data = 0;
-        capAndFlags = (int32_t)0x80000000u;
+        m_data = 0;
+        m_capacityAndFlags = (int32_t)0x80000000u;
     }
 }
 }   // namespace ns_hkArray_clearAndDeallocate_FrameBatchData
@@ -506,11 +506,11 @@ struct hkMemoryAllocator
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct EntryBuffer
+struct hkArray_hclVolumeConstraintMx_FrameSingleData
 {
-    void* entries;
-    uint32_t count;
-    int32_t capacityFlags;
+    void* m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 
     void hkArray_clearAndDeallocate_FrameSingleData();
 };
@@ -521,17 +521,17 @@ inline void FreeEntries(void* entries, uint32_t bytes)
     allocator->bufFree(entries, bytes);
 }
 
-void EntryBuffer::hkArray_clearAndDeallocate_FrameSingleData()
+void hkArray_hclVolumeConstraintMx_FrameSingleData::hkArray_clearAndDeallocate_FrameSingleData()
 {
-    const int32_t flags = capacityFlags;
-    count = 0;
+    const int32_t flags = m_capacityAndFlags;
+    m_size = 0;
     if (flags >= 0)
     {
         const uint32_t capacity = flags & 0x3fffffffu;
-        FreeEntries(entries, capacity * 32);
+        FreeEntries(m_data, capacity * 32);
     }
-    entries = 0;
-    capacityFlags = INT32_MIN;
+    m_data = 0;
+    m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_clearAndDeallocate_FrameSingleData
 

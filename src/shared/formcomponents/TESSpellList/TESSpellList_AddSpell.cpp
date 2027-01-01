@@ -16,11 +16,11 @@ static SpellMemory& spellMemory() {
     return MemoryManager_Instance_cbuffer;
 }
 struct SpellData {
-    SpellItem** spells;
-    TESLevSpell** leveled;
-    TESShout** shouts;
-    unsigned count, leveledCount, shoutCount;
-    SpellData() : spells(0), leveled(0), shouts(0), count(0), leveledCount(0), shoutCount(0) {}
+    SpellItem** pSpellsA;
+    TESLevSpell** pLevSpellsA;
+    TESShout** pShoutsA;
+    unsigned uiNumSpells, uiNumLevSpells, uiNumShouts;
+    SpellData() : pSpellsA(0), pLevSpellsA(0), pShoutsA(0), uiNumSpells(0), uiNumLevSpells(0), uiNumShouts(0) {}
     static void* operator new(size_t size) {
         return spellMemory().MemoryManager_Allocate(size, 0, false);
     }
@@ -31,45 +31,45 @@ inline void* operator new[](size_t size, SpellAllocation) {
 }
 struct TESSpellList {
     void* vtable;
-    SpellData* data;
+    SpellData* pSpellData;
     bool AddSpell(SpellItem* spell);
 };
 bool TESSpellList::AddSpell(SpellItem* apSpellIn) {
     if (apSpellIn) {
         bool found = false;
-        if (data) {
-            for (unsigned i = 0; i < data->count; ++i) {
-                if (data->spells[i] == apSpellIn) {
+        if (pSpellData) {
+            for (unsigned i = 0; i < pSpellData->uiNumSpells; ++i) {
+                if (pSpellData->pSpellsA[i] == apSpellIn) {
                     found = true;
-                    i = data->count;
+                    i = pSpellData->uiNumSpells;
                 }
             }
         }
         if (found)
             return false;
         bool bexpandarray = true;
-        if (!data)
-            data = new SpellData();
-        else if (data->spells) {
-            for (unsigned i = 0; i < data->count; ++i) {
-                if (!data->spells[i]) {
-                    data->spells[i] = apSpellIn;
-                    i = data->count;
+        if (!pSpellData)
+            pSpellData = new SpellData();
+        else if (pSpellData->pSpellsA) {
+            for (unsigned i = 0; i < pSpellData->uiNumSpells; ++i) {
+                if (!pSpellData->pSpellsA[i]) {
+                    pSpellData->pSpellsA[i] = apSpellIn;
+                    i = pSpellData->uiNumSpells;
                     bexpandarray = false;
                 }
             }
         }
         if (bexpandarray) {
-            SpellItem** ppnewspells = new (spellArray) SpellItem*[data->count + 1];
-            if (data->spells) {
-                for (unsigned i = 0; i < data->count; ++i)
-                    ppnewspells[i] = data->spells[i];
+            SpellItem** ppnewspells = new (spellArray) SpellItem*[pSpellData->uiNumSpells + 1];
+            if (pSpellData->pSpellsA) {
+                for (unsigned i = 0; i < pSpellData->uiNumSpells; ++i)
+                    ppnewspells[i] = pSpellData->pSpellsA[i];
             }
-            ppnewspells[data->count] = apSpellIn;
-            SpellItem** old = data->spells;
+            ppnewspells[pSpellData->uiNumSpells] = apSpellIn;
+            SpellItem** old = pSpellData->pSpellsA;
             spellMemory().MemoryManager_Deallocate(old, false);
-            data->spells = ppnewspells;
-            ++data->count;
+            pSpellData->pSpellsA = ppnewspells;
+            ++pSpellData->uiNumSpells;
         }
         return true;
     }

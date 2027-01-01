@@ -6,10 +6,10 @@ extern "C" bool NiPSysModifier_IsEqual(void* self, void* other);
 
 struct Cls {
     uint8_t unk00[0x30];
-    float field30;
-    float field34;
-    float field38;
-    float field3c;
+    float fBeginLODDist;
+    float fEndLODDist;
+    float fEndEmitScale;
+    float fEndSizeScale;
 };
 
 extern "C" bool BSPSysLODModifier_IsEqual(Cls* self, Cls* pkObject)
@@ -17,16 +17,16 @@ extern "C" bool BSPSysLODModifier_IsEqual(Cls* self, Cls* pkObject)
     if (!NiPSysModifier_IsEqual(self, pkObject)) {
         return false;
     }
-    if (pkObject->field30 != self->field30) {
+    if (pkObject->fBeginLODDist != self->fBeginLODDist) {
         return false;
     }
-    if (pkObject->field34 != self->field34) {
+    if (pkObject->fEndLODDist != self->fEndLODDist) {
         return false;
     }
-    if (pkObject->field38 != self->field38) {
+    if (pkObject->fEndEmitScale != self->fEndEmitScale) {
         return false;
     }
-    if (pkObject->field3c != self->field3c) {
+    if (pkObject->fEndSizeScale != self->fEndSizeScale) {
         return false;
     }
     return true;

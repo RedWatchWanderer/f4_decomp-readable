@@ -208,7 +208,7 @@ struct BGSProcessParams {
 
 class BGSProcessContext {
 public:
-    BGSProcessParams *pPackageContext;
+    BGSProcessParams *rParams;
 };
 
 extern void BGSVisitProceduresInitActorLocation_SetInitialTarget(BGSVisitProceduresInitActorLocation *self, const IAITarget *apTarg);
@@ -233,15 +233,15 @@ public:
 
 // src: PC_PDB_2019 0x1406ff250
 void BGSProcedureSit::InitActorLocation(BGSProcessContext &arContext, BGSVisitProceduresInitActorLocation &arVisitor) const {
-    BGSPackageDataList &rData = *arContext.pPackageContext->PackageData;
-    Actor *pActor = arContext.pPackageContext->pActor;
+    BGSPackageDataList &rData = *arContext.rParams->PackageData;
+    Actor *pActor = arContext.rParams->pActor;
     IPackageData *pData = Parameters.GetParam(0, rData);
     if (!pData)
         return;
     IAITarget *pTarget = static_cast<BGSPackageDataTarget *>(pData);
     if (!pTarget)
         return;
-    AITargetContext targContext(pActor, arContext.pPackageContext->pPackage);
+    AITargetContext targContext(pActor, arContext.rParams->pPackage);
     BSPointerHandleSmartPointer<RefManager> spoccupiedFurniture(pActor->pCurrentProcess->GetOccupiedFurniture());
     bool bAtFurniture = spoccupiedFurniture && pTarget->IsAtTarget(targContext, spoccupiedFurniture);
     if (pActor->GetCurrent3D() && bAtFurniture)
@@ -392,7 +392,7 @@ public:
   AIProcess *pCurrentProcess;
 };
 struct AITargetContext {
-  Actor *actor;
+  Actor *rUser;
   TESPackage *package;
 };
 class IAITarget {
@@ -411,14 +411,14 @@ class BGSProcedureActivateExecState : public IProcedureTreeExecState {};
 class BSPathingRequest {
 public:
   virtual ~BSPathingRequest();
-  long refCount;
+  long uiRefCount;
 };
-struct PathRequest {
-  BSPathingRequest *ptr;
-  PathRequest() : ptr(0) {}
-  ~PathRequest() {
-    BSPathingRequest *request = ptr;
-    if (request && !_InterlockedDecrement(&request->refCount))
+struct BSTSmartPointer_BSPathingRequest {
+  BSPathingRequest *pPtr;
+  BSTSmartPointer_BSPathingRequest() : pPtr(0) {}
+  ~BSTSmartPointer_BSPathingRequest() {
+    BSPathingRequest *request = pPtr;
+    if (request && !_InterlockedDecrement(&request->uiRefCount))
       delete request;
   }
 };
@@ -427,7 +427,7 @@ public:
   struct State {
     Actor *actor;
     TESPackage *package;
-  } *state;
+  } *rParams;
 };
 class BGSProcedureSitSleepExecState {
 public:
@@ -462,7 +462,7 @@ extern void Actor_InitiateMovementBlockedPackage(Actor *self);
 extern void BGSProcedureTreeExecStateFactory_DestroySafe(class IProcedureTreeExecState *apExecState);
 // src: PC_PDB_2019 0x1407003d0
 void BGSProcedureSitSleepExecState::ProcessHigh(BGSProcessContext &arContext) {
-  Actor *actor = arContext.state->actor;
+  Actor *actor = arContext.rParams->actor;
   AIProcess *pproc = actor->pCurrentProcess;
   if (!pproc) {
     BGSProcessContext_SetNodeFailed(&arContext);
@@ -474,7 +474,7 @@ void BGSProcedureSitSleepExecState::ProcessHigh(BGSProcessContext &arContext) {
   }
   NiPointer<TESObjectREFR> spcurrentFurniture(pproc->GetCurrentFurniture());
   NiPointer<TESObjectREFR> spoccupiedFurniture(pproc->GetOccupiedFurniture());
-  TESPackage *package = arContext.state->package;
+  TESPackage *package = arContext.rParams->package;
   AITargetContext targContext = {actor, package};
   unsigned desired = bSleep ? 7 : 3;
   unsigned other = bSleep ? 3 : 7;
@@ -530,11 +530,11 @@ void BGSProcedureSitSleepExecState::ProcessHigh(BGSProcessContext &arContext) {
         spcurrentFurniture);
     if (spcurrentFurniture) {
       if (Actor_DidPathingFail(actor)) {
-        PathRequest spactorRequest, spactivateRequest;
+        BSTSmartPointer_BSPathingRequest spactorRequest, spactivateRequest;
         Actor_GetCurrentPathingRequest(actor, &spactorRequest);
         if (pActivateExecState) {
           BGSProcedureActivateExecState_GetPathingRequest(pActivateExecState, &spactivateRequest);
-          if (spactorRequest.ptr == spactivateRequest.ptr) {
+          if (spactorRequest.pPtr == spactivateRequest.pPtr) {
             Actor_ClearPath(actor);
             Actor_InitiateMovementBlockedPackage(actor);
           }
@@ -566,7 +566,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceState[0xb8 - 0x30];
   TESObjectCELL *pParentCell;
-  char rotation[0x10];
+  char data_Angle[0x10];
   NiPoint3 Location;
 };
 class AIProcess;
@@ -862,7 +862,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray unk08;
+    ParameterArray Parameters;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };
@@ -922,7 +922,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray unk08;
+    ParameterArray Parameters;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

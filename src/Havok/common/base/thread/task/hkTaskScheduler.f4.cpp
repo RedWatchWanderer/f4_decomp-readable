@@ -231,7 +231,7 @@ public:
         int m_firstChildIndex;
         hkUint16 m_numUnfinishedParents;
         hkUint16 m_numChildren;
-        hkUint8 m_multiplicity;
+        hkUint8 m_reaminingMultiplicity;
     };
 
     hkUint32 finishTask(hkTaskGraph::TaskId taskId);
@@ -251,9 +251,9 @@ hkUint32 hkTaskScheduler::finishTask(hkTaskGraph::TaskId taskId)
 {
     TaskInfo& taskInfo = m_taskInfos[taskId.value()];
     const int firstChild = taskInfo.m_firstChildIndex;
-    if (taskInfo.m_multiplicity > 1)
+    if (taskInfo.m_reaminingMultiplicity > 1)
     {
-        taskInfo.m_multiplicity--;
+        taskInfo.m_reaminingMultiplicity--;
         return 0;
     }
     if (--m_numUnfinishedTasks == 0)

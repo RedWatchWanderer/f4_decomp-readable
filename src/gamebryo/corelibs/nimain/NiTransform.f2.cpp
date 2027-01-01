@@ -11,19 +11,19 @@ extern "C" bool NiMatrix3_operator_eq(void* a, void* b);
 
 struct Cls {
     uint8_t unk00[0x30];
-    float f30;
-    float f34;
-    float f38;
-    float f3c;
+    float m_Translate_x;
+    float m_Translate_y;
+    float m_Translate_z;
+    float m_fScale;
 };
 
 extern "C" bool NiTransform_operator_ne(Cls* self, Cls* xform)
 {
     if (NiMatrix3_operator_eq(self, xform) &&
-        self->f30 == xform->f30 &&
-        self->f34 == xform->f34 &&
-        self->f38 == xform->f38 &&
-        self->f3c == xform->f3c)
+        self->m_Translate_x == xform->m_Translate_x &&
+        self->m_Translate_y == xform->m_Translate_y &&
+        self->m_Translate_z == xform->m_Translate_z &&
+        self->m_fScale == xform->m_fScale)
     {
         return false;
     }

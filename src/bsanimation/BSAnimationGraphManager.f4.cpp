@@ -75,7 +75,7 @@ class BSTSmallArray
         T inlineElements[InlineCount];
         T* heapElements;
     } storage;
-    uint32_t size;
+    uint32_t iSize;
 
     const T* Data() const
     {
@@ -86,7 +86,7 @@ class BSTSmallArray
 
 public:
     const T& operator[](uint32_t index) const { return Data()[index]; }
-    uint32_t GetSize() const { return size; }
+    uint32_t GetSize() const { return iSize; }
 };
 
 
@@ -326,7 +326,7 @@ private:
     };
 
 public:
-    unsigned int size;
+    unsigned int iSize;
 };
 
 
@@ -373,7 +373,7 @@ unsigned int BSAnimationGraphManager::ProcessGraphEvent(const BSFixedString& arE
     BSTSmartPointer<BShkbAnimationGraph> spactiveGraph;
     {
         BSAutoLock<BSSpinLock> lock(slUpdateLock);
-        if (uiActiveGraph < spGraphA.size)
+        if (uiActiveGraph < spGraphA.iSize)
         {
             const BSTSmartPointer<BShkbAnimationGraph>& activeGraph = spGraphA[uiActiveGraph];
             if (activeGraph)
@@ -589,14 +589,14 @@ struct IAnimationStreamWrite {
     virtual void v70(uint64_t* pVal);
 };
 
-struct Obj_1608e00 {
+struct BSAnimationGraphManager {
     uint8_t unk00[0x40];
     uint32_t capacity;
     uint32_t unk44;
     void* items[1];
-    uint32_t size;
+    uint32_t spGraphA_iSize;
     uint8_t unk54[0xc8 - 0x54];
-    BSSpinLock lock;
+    BSSpinLock slUpdateLock;
 
     void* at(uint32_t i) {
         void** buf = (capacity >> 31) ? items : static_cast<void**>(items[0]);
@@ -608,12 +608,12 @@ extern "C" void* __fastcall BShkbAnimationGraph_GetGraphTypeImpl(void* item);
 extern "C" uint64_t __fastcall BSFixedString_QString(void* p);
 extern "C" uint8_t __fastcall BShkbAnimationGraph_SaveImpl(void* item, IAnimationStreamWrite* s, uint8_t flag);
 
-uint8_t __fastcall LocalTarget(Obj_1608e00* self, IAnimationStreamWrite* s, uint8_t abSaveClipInfo) {
+uint8_t __fastcall LocalTarget(BSAnimationGraphManager* self, IAnimationStreamWrite* s, uint8_t abSaveClipInfo) {
     uint8_t breturnVal = 1;
-    LockGuard guard(&self->lock);
-    uint32_t sz = self->size;
+    LockGuard guard(&self->slUpdateLock);
+    uint32_t sz = self->spGraphA_iSize;
     s->v60(&sz);
-    for (uint32_t i = 0; i < self->size; ++i) {
+    for (uint32_t i = 0; i < self->spGraphA_iSize; ++i) {
         uint64_t val = BSFixedString_QString(BShkbAnimationGraph_GetGraphTypeImpl(self->at(i)));
         s->v70(&val);
         if (BShkbAnimationGraph_SaveImpl(self->at(i), s, abSaveClipInfo) && breturnVal) {
@@ -832,11 +832,11 @@ struct BSTTuple {
     V second;
 };
 
-struct Obj;
-bool __fastcall TargetFunc(Obj* self);
+struct BSAnimationGraphManager;
+bool __fastcall TargetFunc(BSAnimationGraphManager* self);
 
 class BShkbAnimationGraph {
-    friend bool __fastcall TargetFunc(Obj* self);
+    friend bool __fastcall TargetFunc(BSAnimationGraphManager* self);
     bool DeactivateImpl(BSScrapArray<BSTTuple<BSFixedString, BSFixedString> >* out);
 };
 
@@ -862,7 +862,7 @@ struct BSTSmallArray {
         T* ptr;
         uint64_t inlineBuf[N];
     };                         // 0x08
-    uint32_t size;             // 0x10
+    uint32_t iSize;             // 0x10
     uint32_t pad14;
 
     T& operator[](uint32_t i) {
@@ -871,15 +871,15 @@ struct BSTSmallArray {
     }
 };
 
-struct Obj {
+struct BSAnimationGraphManager {
     uint64_t unk00[8];
-    BSTSmallArray<BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>, 1> arr_40; // 0x40
+    BSTSmallArray<BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>, 1> spGraphA; // 0x40
     uint64_t unk58[6];
     BSAnimationGraphVariableCache cache_88; // 0x88
     uint64_t unk90[7];
-    BSSpinLock lock_c8; // 0xc8
-    uint64_t unkD0;
-    uint32_t idx_d8;    // 0xd8
+    BSSpinLock slUpdateLock; // 0xc8
+    uint64_t slDependentManagerLock;
+    uint32_t uiActiveGraph;    // 0xd8
 };
 
 struct LockGuard {
@@ -888,14 +888,14 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-bool __fastcall TargetFunc(Obj* self) {
+bool __fastcall TargetFunc(BSAnimationGraphManager* self) {
     bool ok = true;
-    LockGuard guard(&self->lock_c8);
-    for (uint32_t i = 0; i < self->arr_40.size; ++i) {
-        ok = self->arr_40[i].ptr && self->arr_40[i].ptr->DeactivateImpl(0) && ok;
+    LockGuard guard(&self->slUpdateLock);
+    for (uint32_t i = 0; i < self->spGraphA.iSize; ++i) {
+        ok = self->spGraphA[i].ptr && self->spGraphA[i].ptr->DeactivateImpl(0) && ok;
     }
-    if (self->idx_d8 < self->arr_40.size) {
-        self->cache_88.SetAnimationGraph(self->arr_40[self->idx_d8]);
+    if (self->uiActiveGraph < self->spGraphA.iSize) {
+        self->cache_88.SetAnimationGraph(self->spGraphA[self->uiActiveGraph]);
     }
     return ok;
 }
@@ -1094,11 +1094,11 @@ class BSAnimationGraphManager {
     bool RegisterChannelsHelper(const BSTArray<ChannelPtr, Allocator>& arChannelsToLink,
                                 BSTArray<ChannelPtr>* bumpedChannels);
 
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
+    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
     friend class BSTSmartPointer<BSAnimationGraphManager>;
 
     void* eventSinkVtable;
-    volatile long refCount;
+    volatile long uiRefCount;
     BSTArray<ChannelPtr> spBoundChannelA;
     BSTArray<ChannelPtr> spBumpedChannelA;
     unsigned char spGraphA[24];
@@ -1633,14 +1633,14 @@ public:
     void VisitActiveGraph(const Functor& arFunctorC) const;
 
     uint64_t vtable;                    // 00 BSTEventSink<BSAnimationGraphEvent>
-    uint32_t refCount;                  // 08 BSIntrusiveRefCounted
+    uint32_t uiRefCount;                  // 08 BSIntrusiveRefCounted
     uint32_t pad0C;
     uint8_t spBoundChannelA[0x18];      // 10
     uint8_t spBumpedChannelA[0x18];     // 28
     uint32_t spGraphCapacity;           // 40 BSTSmallArray: high bit set = local storage
     uint32_t pad44;
     BShkbAnimationGraph* spGraphData;   // 48 heap pointer, or the local element
-    uint32_t spGraphSize;               // 50
+    uint32_t spGraphA_iSize;               // 50
     uint32_t pad54;
     uint8_t spSubManagersA[0x18];       // 58
     uint8_t EventQueueA[0x18];          // 70
@@ -1665,7 +1665,7 @@ void BSAnimationGraphManager::VisitActiveGraph(const Functor& arFunctorC) const
 {
     MemoryContextScope context(0x73);
     BSAutoLock<BSSpinLock> locker(slUpdateLock);
-    if (uiActiveGraph < spGraphSize) {
+    if (uiActiveGraph < spGraphA_iSize) {
         BShkbAnimationGraph* const* graphs = (spGraphCapacity & 0x80000000) ? &spGraphData : (BShkbAnimationGraph* const*)spGraphData;
         arFunctorC(graphs[uiActiveGraph]);
     }

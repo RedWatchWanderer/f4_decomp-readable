@@ -247,8 +247,8 @@ public:
     Perks* pPerks;                           // 420
     BipedAnim* spBiped;                          // 428
     uint32_t AddingToOrRemovingFromScene;   // 430  BSNonReentrantSpinLock
-    uint32_t PerkArrayLockWriter;           // 434  BSReadWriteLock
-    uint32_t PerkArrayLockCount;            // 438
+    uint32_t PerkArrayLock_uiWriterThread;           // 434  BSReadWriteLock
+    uint32_t PerkArrayLock_uiLock;            // 438
     uint32_t uiFlags;                       // 43c
 };
 
@@ -359,7 +359,7 @@ public:
     // src: reasoned name (the actor this controller fights for)
     CombatHandlePtrProxy<Actor> GetAttacker() const
     {
-        return CombatHandlePtrProxy<Actor>(pAttacker, hAttacker);
+        return CombatHandlePtrProxy<Actor>(spCachedAttacker, hAttacker);
     }
 
     uint64_t unk0;                      // 0
@@ -368,9 +368,9 @@ public:
     uint64_t Map_pTerminator;                     // 18
     uint64_t unk20;                     // 20
     uint64_t Map_pTable;                     // 28
-    uint64_t unk30;                     // 30
+    uint64_t Lock;                     // 30
     uint64_t unk38;                     // 38
-    CombatGroup* pTreeData;  // 40
+    CombatGroup* pCombatGroup;  // 40
     uint64_t pCombatState;                     // 48
     uint64_t pCombatInventory;                     // 50
     uint64_t pCombatBlackboard;                     // 58
@@ -378,10 +378,10 @@ public:
     BSPointerHandle<Actor> hAttacker;   // 68
     uint32_t hTarget_iBits;                     // 6c
     uint64_t unk70;                     // 70
-    uint32_t eState;                    // 78
+    uint32_t eDesiredStance;                    // 78
     uint32_t unk7c;                     // 7c
     uint64_t pCurrentCombatStyle;                     // 80
-    uint64_t unk88;                     // 88
+    uint64_t UpdateTimer;                     // 88
     uint64_t unk90;                     // 90
     uint64_t AimControllerArray_pBuffer;                     // 98
     uint64_t unka0;                     // a0
@@ -411,7 +411,7 @@ public:
     uint64_t unk160;                    // 160
     uint64_t BehaviorTreeMap_pTable;                    // 168
     uint64_t unk170;                    // 170
-    Actor* pAttacker;                   // 178
+    Actor* spCachedAttacker;                   // 178
 };
 
 // src: PC_PDB_2019 (BSFixedString)
@@ -461,7 +461,7 @@ bool CheckShouldSearch(Actor* apActor)
 {
     bool bResult = false;
     CombatController* pcombatController = apActor->pCombatController;
-    if (pcombatController && pcombatController->pTreeData->uiSearchCount > 0) {
+    if (pcombatController && pcombatController->pCombatGroup->uiSearchCount > 0) {
         const CombatBehaviorTreeNode* pnode = CombatBehaviorDynamicSelector<ConditionalChildSelector>::GetSelectedNode();
         if (!(S2_CombatBehaviorMovementTree & 1)) {
             S2_CombatBehaviorMovementTree |= 1;
@@ -470,7 +470,7 @@ bool CheckShouldSearch(Actor* apActor)
         }
         if (pnode && !(pnode->GetName() == searchLinkName)) {
             CombatHandlePtr<Actor> spattacker(pcombatController->GetAttacker());
-            if (pcombatController->eState != 3) {
+            if (pcombatController->eDesiredStance != 3) {
                 Actor* pAttacker = spattacker.GetPointer();
                 if (!pAttacker->IsPathing() && !pAttacker->IsAttacking(BGSEquipIndex_INVALID))
                     bResult = true;
@@ -498,7 +498,7 @@ public:
     BSFixedString(const BSFixedString& other) throw();
     ~BSFixedString() throw();
     BSFixedString& BSFixedString_operator_assign_2(const BSFixedString& other) throw();
-    const char* data;
+    const char* pData;
 };
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...) throw();
 
@@ -881,7 +881,7 @@ void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* a_node);
 struct CombatBehaviorTreeNode
 {
 	const void* const* m_vtable;  // 00
-	BSFixedString m_name;         // 08
+	BSFixedString Name;         // 08
 	CombatBehaviorTreeNode* pParent;                  // 10
 	void* pChildArray;                  // 18
 	void* unk20;                  // 20
@@ -906,7 +906,7 @@ struct ActorFlagOrFlyStateValueNode : CombatBehaviorTreeNode
 // The value returned: what CombatBehaviorTree_AddNode makes of a node name and a node.
 struct TreeNodeResult
 {
-	void* m_first;   // 00
+	void* NodeArray_pBuffer;   // 00
 	void* m_second;  // 08
 
 	TreeNodeResult(const TreeNodeResult& a_other);
@@ -923,7 +923,7 @@ TreeNodeResult CombatBehaviorTree_AddValueNodeT_OpNotEquals(const char* apName, 
 	ActorFlagOrFlyStateValueNode* node = new (MemoryManager_Instance_cbuffer.Allocate(sizeof(ActorFlagOrFlyStateValueNode), 0, false))
 		ActorFlagOrFlyStateValueNode(apNode, *arValue);
 
-	apNode->m_name.BSFixedString_operator_assign_2(BSFixedString(apName));
+	apNode->Name.BSFixedString_operator_assign_2(BSFixedString(apName));
 	char pname[260];
 	FormatTextBuffer(pname, 260, "ValueNode - %s", apName);
 	return CombatBehaviorTree_AddNode(pname, node);
@@ -950,7 +950,7 @@ struct NodeBase
 struct Owner
 {
     uint8_t field_00[8];
-    uint8_t registry[8];
+    uint8_t Name[8];
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -982,7 +982,7 @@ void* CombatBehaviorTree_AddValueNodeT_CombatInventory(void* result, const char*
     {
         node = 0;
     }
-    BSFixedString_operator_assign_2(apNode->registry, BSFixedString(apName));
+    BSFixedString_operator_assign_2(apNode->Name, BSFixedString(apName));
     char pname[0x104];
     FormatTextBuffer(pname, sizeof(pname), "ValueNode - %s", apName);
     CombatBehaviorTree_AddNode(result, pname, node);
@@ -1057,7 +1057,7 @@ void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* a_node);
 struct CombatBehaviorTreeNode
 {
 	const void* const* m_vtable;  // 00
-	BSFixedString m_name;         // 08
+	BSFixedString Name;         // 08
 	CombatBehaviorTreeNode* pParent;                  // 10
 	void* pChildArray;                  // 18
 	void* unk20;                  // 20
@@ -1082,7 +1082,7 @@ struct StateFlagOrActorFlagValueNode : CombatBehaviorTreeNode
 // The value returned: what CombatBehaviorTree_AddNode makes of a node name and a node.
 struct TreeNodeResult
 {
-	void* m_first;   // 00
+	void* NodeArray_pBuffer;   // 00
 	void* m_second;  // 08
 
 	TreeNodeResult(const TreeNodeResult& a_other);
@@ -1098,7 +1098,7 @@ TreeNodeResult CombatBehaviorTree_AddValueNodeT_CombatState_OpOr(const char* apN
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	StateFlagOrActorFlagValueNode* node = new (MemoryManager_Instance_cbuffer.Allocate(sizeof(StateFlagOrActorFlagValueNode), 0, false)) StateFlagOrActorFlagValueNode(apNode, *arValue);
 
-	apNode->m_name.BSFixedString_operator_assign_2(BSFixedString(apName));
+	apNode->Name.BSFixedString_operator_assign_2(BSFixedString(apName));
 	char pname[260];
 	FormatTextBuffer(pname, 260, "ValueNode - %s", apName);
 	return CombatBehaviorTree_AddNode(pname, node);
@@ -1125,7 +1125,7 @@ struct NodeBase
 struct Owner
 {
     uint8_t field_00[8];
-    uint8_t registry[8];
+    uint8_t Name[8];
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1157,7 +1157,7 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorFunc1_Actor_CombatBehaviorA
     {
         node = 0;
     }
-    BSFixedString_operator_assign_2(apNode->registry, BSFixedString(apName));
+    BSFixedString_operator_assign_2(apNode->Name, BSFixedString(apName));
     char pname[0x104];
     FormatTextBuffer(pname, sizeof(pname), "ValueNode - %s", apName);
     CombatBehaviorTree_AddNode(result, pname, node);
@@ -1185,7 +1185,7 @@ struct NodeBase
 struct Owner
 {
     uint8_t field_00[8];
-    uint8_t registry[8];
+    uint8_t Name[8];
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1217,7 +1217,7 @@ void* CombatBehaviorTree_AddValueNodeT_uint_CombatBehaviorUnaryExpression(void* 
     {
         node = 0;
     }
-    BSFixedString_operator_assign_2(apNode->registry, BSFixedString(apName));
+    BSFixedString_operator_assign_2(apNode->Name, BSFixedString(apName));
     char pname[0x104];
     FormatTextBuffer(pname, sizeof(pname), "ValueNode - %s", apName);
     CombatBehaviorTree_AddNode(result, pname, node);
@@ -1245,7 +1245,7 @@ struct NodeBase
 struct Owner
 {
     uint8_t field_00[8];
-    uint8_t registry[8];
+    uint8_t Name[8];
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1277,7 +1277,7 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorUnaryExpression_OpNot(void*
     {
         node = 0;
     }
-    BSFixedString_operator_assign_2(apNode->registry, BSFixedString(apName));
+    BSFixedString_operator_assign_2(apNode->Name, BSFixedString(apName));
     char pname[0x104];
     FormatTextBuffer(pname, sizeof(pname), "ValueNode - %s", apName);
     CombatBehaviorTree_AddNode(result, pname, node);

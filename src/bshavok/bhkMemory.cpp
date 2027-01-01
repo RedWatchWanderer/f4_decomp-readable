@@ -687,7 +687,7 @@ extern char tempAlloc;
 void hkThreadMemory_setMemory(void* a, void* b, uint32_t n);
 void hkLifoAllocator_init(void* obj, void* a, void* b, void* c);
 
-struct Opts { uint32_t v; };
+struct hkFlags_hkMemorySystem_FlagBits_int { uint32_t m_storage; };
 struct hkMemoryRouter {
     char pad0[0x50];
     void* m_temp;
@@ -701,13 +701,13 @@ struct bhkMemorySystem {
     virtual void s0();
     virtual void s1();
     virtual void s2();
-    virtual void threadInit(hkMemoryRouter& obj, void* unused, Opts o);
+    virtual void threadInit(hkMemoryRouter& obj, void* unused, hkFlags_hkMemorySystem_FlagBits_int o);
     char pad[0x08];
     char f10[0xe0];
     char ff0[1];
 };
 
-void bhkMemorySystem::threadInit(hkMemoryRouter& arRouter, void* unused, Opts aFlags)
+void bhkMemorySystem::threadInit(hkMemoryRouter& arRouter, void* unused, hkFlags_hkMemorySystem_FlagBits_int aFlags)
 {
     uint32_t flags;
     void* puser = arRouter.m_userData;
@@ -716,7 +716,7 @@ void bhkMemorySystem::threadInit(hkMemoryRouter& arRouter, void* unused, Opts aF
         hkThreadMemory_setMemory(puser, pthreadAlloc, 8);
         pthreadAlloc = puser;
     }
-    flags = aFlags.v;
+    flags = aFlags.m_storage;
     if (flags & 1) {
         arRouter.m_heap = pthreadAlloc;
         arRouter.m_debug = pthreadAlloc;
@@ -932,14 +932,14 @@ struct bhkMemorySystem;
 struct bhkMemorySystem
 {
     uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
+    unsigned char ThreadMemorySource[0xd8]; // +0x10
 };
 
 void bhkThreadMemorySource_AttemptMergeAndDecommit(void*);
 
 void bhkMemorySystem_garbageCollectShared(bhkMemorySystem* apArg1)
 {
-    bhkThreadMemorySource_AttemptMergeAndDecommit(&apArg1->m10);
+    bhkThreadMemorySource_AttemptMergeAndDecommit(apArg1->ThreadMemorySource);
 }
 }   // namespace ns_bhkMemorySystem_garbageCollectShared
 
@@ -1140,40 +1140,40 @@ void hkMemoryRouter_setSolver(void* self, void* a, void* a3, void* a4)
 // @f4 0x141dd6e50  Havok/common/base/memory/router/hkMemoryRouter.h:93
 struct C {
     long long unk00;
-    long long unk08;
+    long long m_stack_m_impl;
     long long unk10;
-    long long unk18;
-    long long unk20;
-    long long unk28;
-    long long unk30;
-    long long unk38;
-    long long unk40;
-    long long unk48;
-    void* unk50;
+    long long m_stack_m_cur;
+    long long m_stack_m_end;
+    long long m_stack_m_firstNonLifoEnd;
+    long long m_stack_m_cachedEmptySlab;
+    long long m_stack_m_slabAllocator;
+    long long m_stack_m_largeAllocator;
+    long long m_stack_m_internalAllocator;
+    void* m_temp;
 };
 
 void hkMemoryRouter_setTemp(C* self, void* value)
 {
-    self->unk50 = value;
+    self->m_temp = value;
 }
 
 // @f4 0x141dd6e60  Havok/common/base/memory/router/hkMemoryRouter.h:117
 namespace ns_hkMemoryRouter_setUserData {
 struct hkMemoryRouter {
     long long unk00;
-    long long unk08;
+    long long m_stack_m_impl;
     long long unk10;
-    long long unk18;
-    long long unk20;
-    long long unk28;
-    long long unk30;
-    long long unk38;
-    long long unk40;
-    long long unk48;
-    long long unk50;
-    long long unk58;
-    long long unk60;
-    long long unk68;
+    long long m_stack_m_cur;
+    long long m_stack_m_end;
+    long long m_stack_m_firstNonLifoEnd;
+    long long m_stack_m_cachedEmptySlab;
+    long long m_stack_m_slabAllocator;
+    long long m_stack_m_largeAllocator;
+    long long m_stack_m_internalAllocator;
+    long long m_temp;
+    long long m_heap;
+    long long m_debug;
+    long long m_solver;
     void* m_userData;
     void setUserData(void* value);
 };

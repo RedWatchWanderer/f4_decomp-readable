@@ -178,10 +178,10 @@ namespace GameScript
 // the map's SuspendedScript::Save 0x141358d40 is its counterpart)
 struct SuspendedScript
 {
-    SuspendedScript() : uiStackID(0) { spVM = GameVM::GetSingleton()->GetVM(); }
+    SuspendedScript() : uiStackID(0) { pVM = GameVM::GetSingleton()->GetVM(); }
 
     unsigned int uiStackID;                             // 0x00
-    BSTSmartPointer<BSScript::IVirtualMachine> spVM;    // 0x08
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;    // 0x08
 };
 
 bool LoadSuspendedScriptArray(const BSStorage& akStorage, BSTArray<SuspendedScript, BSTArrayHeapAllocator>& arkSuspendedScripts);
@@ -269,8 +269,8 @@ typedef BSTThreadScrapSTLAllocator<void> ScrapAllocator;
 class BGSStoryEvent
 {
 public:
-    uint32_t id;
-    uint32_t index;
+    uint32_t uiID;
+    uint32_t uiIndex;
 };
 
 BGSStoryEventManager& BSTSingletonImplicit_BGSStoryEventManager_QInstance();
@@ -492,7 +492,7 @@ public:
     StoryEventMemberIndex() {}
     StoryEventMemberIndex(const BGSStoryEvent& akEvent, const uint32_t* memberID)
     {
-        const uint32_t eventIndex = akEvent.index;
+        const uint32_t eventIndex = akEvent.uiIndex;
         memberIndex = BSTSingletonImplicit_BGSStoryEventManager_QInstance().GetEventMemberIndex(eventIndex, *memberID);
     }
     StoryEventMemberIndex(const StoryEventMemberIndex& rhs) : memberIndex(rhs.memberIndex) {}
@@ -774,224 +774,224 @@ inline void SendStoryEvent(BSScript::IVirtualMachine& arVM, uint64_t ahTargetObj
 // src: PC_PDB_2019 0x141359590
 void TranslateAndDispatchStoryEvent(uint64_t ahTargetObj, const BGSStoryEvent& akEvent, BSScript::IVirtualMachine& arVM)
 {
-    if (akEvent.index == BGSKillActorEvent_uiIndex)
+    if (akEvent.uiIndex == BGSKillActorEvent_uiIndex)
     {
         // kill actor
         SendStoryEvent(arVM, ahTargetObj, sOnStoryKillActorEventNameC, InlineArgumentFunction(RefRefLocationUIntUIntArguments(akEvent, arVM, &kR1, &kR2, &kL1, &kV1, &kV2, 0)), InlineFilterFunction());
     }
-    else if (akEvent.index == BGSAssualtActorEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSAssualtActorEvent_uiIndex)
     {
         // assault actor
         SendStoryEvent(arVM, ahTargetObj, sOnStoryAssaultActorEventNameC, InlineArgumentFunction(RefRefLocationUIntArguments(akEvent, arVM, &kR1, &kR2, &kL1, &kV1, 0, 0)), InlineFilterFunction());
     }
-    else if (akEvent.index == BGSChangeLocationEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSChangeLocationEvent_uiIndex)
     {
         // change location
         SendStoryEvent(arVM, ahTargetObj, sOnStoryChangeLocationEventNameC, InlineArgumentFunction(RefLocationLocationArguments(akEvent, arVM, &kR1, &kL1, &kL2, 0, 0, 0)), InlineFilterFunction());
     }
-    else if (akEvent.index == BGSClearLocationEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSClearLocationEvent_uiIndex)
     {
         // clear location
         SendStoryEvent(arVM, ahTargetObj, sOnStoryClearLocationEventNameC, InlineArgumentFunction(LocationArguments(akEvent, arVM, &kL1, 0, 0, 0, 0, 0)), InlineFilterFunction());
     }
-    else if (akEvent.index == BGSScriptEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSScriptEvent_uiIndex)
     {
         // script
         SendStoryEvent(arVM, ahTargetObj, sOnStoryScriptEventNameC, InlineArgumentFunction(KeywordLocationRefRefUIntUIntArguments(akEvent, arVM, &kK1, &kL1, &kR1, &kR2, &kV1, &kV2)), InlineFilterFunction());
     }
-    else if (akEvent.index == BGSDialogueEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSDialogueEvent_uiIndex)
     {
         // dialogue
         SendStoryEvent(arVM, ahTargetObj, sOnStoryDialogueEventNameC, InlineArgumentFunction(LocationRefRefArguments(akEvent, arVM, &kL1, &kR1, &kR2, 0, 0, 0)), InlineFilterFunction());
     }
-    else if (akEvent.index == BGSHelloEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSHelloEvent_uiIndex)
     {
         // hello
         SendStoryEvent(arVM, ahTargetObj, sOnStoryHelloEventNameC, InlineArgumentFunction(LocationRefRefArguments(akEvent, arVM, &kL1, &kR1, &kR2, 0, 0, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSFavorEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSFavorEvent_uiIndex)
     {
         // activate actor
         SendStoryEvent(arVM, ahTargetObj, sOnStoryActivateActorEventNameC, CalledArgumentFunction(BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_4, LocationRefArguments(akEvent, arVM, &kL1, &kR1, 0, 0, 0, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSAddToPlayerInventoryEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSAddToPlayerInventoryEvent_uiIndex)
     {
         // add to player
         RefRefLocationFormUIntArguments arguments;
         SendStoryEvent(arVM, ahTargetObj, sOnStoryAddToPlayerEventNameC,
             CalledArgumentFunction(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_13, *GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_5(&arguments, akEvent, arVM, &str_R1, &str_R2, &str_L1, &str_F1, &str_V1, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSRemoveFromPlayerEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSRemoveFromPlayerEvent_uiIndex)
     {
         // remove from player
         RefRefLocationFormUIntArguments arguments;
         SendStoryEvent(arVM, ahTargetObj, sOnStoryRemoveFromPlayerEventNameC,
             CalledArgumentFunction(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_13, *GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_5(&arguments, akEvent, arVM, &str_R1, &str_R2, &str_L1, &str_F1, &str_V1, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSCraftItemEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSCraftItemEvent_uiIndex)
     {
         // craft item
         RefLocationFormArguments arguments;
         SendStoryEvent(arVM, ahTargetObj, sOnStoryCraftItemEventNameC,
             CalledArgumentFunction(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_23, *GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_11(&arguments, akEvent, arVM, &str_R1, &str_L1, &str_F1, 0, 0, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSPickLockEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSPickLockEvent_uiIndex)
     {
         // pick lock
         RefRefArguments arguments;
         SendStoryEvent(arVM, ahTargetObj, sOnStoryPickLockEventNameC,
             CalledArgumentFunction(BSCore_CreateThreadScrapFunction_RefStoryEventArgConverter_EmptyStoryEventArgConverter, *GameScript_StoryEventArguments_ctor_RefStoryEventArgConverter_BGSGameScriptUtils(&arguments, akEvent, arVM, &str_R1, &str_R2, 0, 0, 0, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSInfectionEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSInfectionEvent_uiIndex)
     {
         // infection
         RefFormArguments arguments;
         SendStoryEvent(arVM, ahTargetObj, sStoryInfectionEventNameC,
             CalledArgumentFunction(BSCore_CreateThreadScrapFunction_RefStoryEventArgConverter_FormStoryEventArgConverter, *GameScript_StoryEventArguments_ctor_RefStoryEventArgConverter_FormStoryEventArgConverter(&arguments, akEvent, arVM, &str_R1, &str_F1, 0, 0, 0, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSCureEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSCureEvent_uiIndex)
     {
         // cure
         SendStoryEvent(arVM, ahTargetObj, sOnStoryCureEventNameC, CalledArgumentFunction(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils, FormArguments(akEvent, arVM, &kF1, 0, 0, 0, 0, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSNewVoicePowerEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSNewVoicePowerEvent_uiIndex)
     {
         // new voice power
         RefFormArguments arguments;
         SendStoryEvent(arVM, ahTargetObj, sOnStoryNewVoicePowerEventNameC,
             CalledArgumentFunction(BSCore_CreateThreadScrapFunction_RefStoryEventArgConverter_FormStoryEventArgConverter, *GameScript_StoryEventArguments_ctor_RefStoryEventArgConverter_FormStoryEventArgConverter(&arguments, akEvent, arVM, &str_R1, &str_F1, 0, 0, 0, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSDiscoverDeadBodyEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSDiscoverDeadBodyEvent_uiIndex)
     {
         // discover dead body
         RefRefLocationArguments arguments;
         SendStoryEvent(arVM, ahTargetObj, sOnStoryDiscoverDeadBodyEventNameC,
             CalledArgumentFunction(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11, *GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_3(&arguments, akEvent, arVM, &str_R1, &str_R2, &str_L1, 0, 0, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSIncreaseLevelEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSIncreaseLevelEvent_uiIndex)
     {
         // increase level
         SendStoryEvent(arVM, ahTargetObj, sOnStoryIncreaseLevelEventNameC, CalledArgumentFunction(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_25, UIntArguments(akEvent, arVM, &kV1, 0, 0, 0, 0, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSRelationshipChangeRankEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSRelationshipChangeRankEvent_uiIndex)
     {
         // relationship change
         RefRefUIntUIntArguments arguments;
         SendStoryEvent(arVM, ahTargetObj, sOnStoryRelationshipChangeEventNameC,
             CalledArgumentFunction(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_16, *GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_8(&arguments, akEvent, arVM, &str_R1, &str_R2, &str_V1, &str_V2, 0, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSIntimidateNPCEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSIntimidateNPCEvent_uiIndex)
     {
         // intimidate
         SendStoryEvent(arVM, ahTargetObj, sOnStoryIntimidateNPCEventNameC, CalledArgumentFunction(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_18, RefArguments(akEvent, arVM, &kR1, 0, 0, 0, 0, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSBribeNPCEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSBribeNPCEvent_uiIndex)
     {
         // bribe
         RefUIntArguments arguments;
         SendStoryEvent(arVM, ahTargetObj, sOnStoryBribeNPCEventNameC,
             CalledArgumentFunction(BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_17, *GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_12(&arguments, akEvent, arVM, &str_R1, &str_V1, 0, 0, 0, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSFlatterNPCEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSFlatterNPCEvent_uiIndex)
     {
         // flatter
         SendStoryEvent(arVM, ahTargetObj, sOnStoryFlatterNPCEventNameC, CalledArgumentFunction(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_18, RefArguments(akEvent, arVM, &kR1, 0, 0, 0, 0, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSPlayerGetsFavorEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSPlayerGetsFavorEvent_uiIndex)
     {
         // player gets favor
         SendStoryEvent(arVM, ahTargetObj, sOnStoryPlayerGetsFavorEventNameC, CalledArgumentFunction(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_18, RefArguments(akEvent, arVM, &kR1, 0, 0, 0, 0, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSPayFine_uiIndex)
+    else if (akEvent.uiIndex == BGSPayFine_uiIndex)
     {
         // pay fine
         RefRefFormUIntArguments arguments;
         SendStoryEvent(arVM, ahTargetObj, sOnStoryPayFineEventNameC,
             CalledArgumentFunction(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_9, *GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_2(&arguments, akEvent, arVM, &str_R1, &str_R2, &str_F1, &str_V1, 0, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSJailEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSJailEvent_uiIndex)
     {
         // jail
         RefFormLocationUIntArguments arguments;
         SendStoryEvent(arVM, ahTargetObj, sOnStoryJailEventNameC,
             CalledArgumentFunction(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_20, *GameScript_StoryEventArguments_ctor_RefStoryEventArgConverter_FormStoryEventArgConverter_LocationStoryEventArgConverter(&arguments, akEvent, arVM, &str_R1, &str_F1, &str_L1, &str_V1, 0, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSServedTime_uiIndex)
+    else if (akEvent.uiIndex == BGSServedTime_uiIndex)
     {
         // served time
         LocationFormUIntUIntArguments arguments;
         SendStoryEvent(arVM, ahTargetObj, sOnStoryServedTimeEventNameC,
             CalledArgumentFunction(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_4, *GameScript_StoryEventArguments_ctor_LocationStoryEventArgConverter_FormStoryEventArgConverter_UIntStoryEventArgConverter(&arguments, akEvent, arVM, &str_L1, &str_F1, &str_V1, &str_V2, 0, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSEscapeJailEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSEscapeJailEvent_uiIndex)
     {
         // escape jail
         LocationFormArguments arguments;
         SendStoryEvent(arVM, ahTargetObj, sOnStoryEscapeJailEventNameC,
             CalledArgumentFunction(BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils, *GameScript_StoryEventArguments_ctor_LocationStoryEventArgConverter_FormStoryEventArgConverter_BGSGameScriptUtils(&arguments, akEvent, arVM, &str_L1, &str_F1, 0, 0, 0, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSTrespassEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSTrespassEvent_uiIndex)
     {
         // trespass
         RefRefLocationUIntArguments arguments;
         SendStoryEvent(arVM, ahTargetObj, sOnStoryTrespassEventNameC,
             CalledArgumentFunction(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_15, *GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_7(&arguments, akEvent, arVM, &str_R1, &str_R2, &str_L1, &str_V1, 0, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSCrimeGoldEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSCrimeGoldEvent_uiIndex)
     {
         // crime gold
         RefRefFormUIntUIntArguments arguments;
         SendStoryEvent(arVM, ahTargetObj, sOnStoryCrimeGoldEventNameC,
             CalledArgumentFunction(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_8, *GameScript_StoryEventArguments_ctor_BGSGameScriptUtils(&arguments, akEvent, arVM, &str_R1, &str_R2, &str_F1, &str_V1, &str_V2, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSArrestEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSArrestEvent_uiIndex)
     {
         // arrest
         RefRefLocationUIntArguments arguments;
         SendStoryEvent(arVM, ahTargetObj, sOnStoryArrestEventNameC,
             CalledArgumentFunction(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_15, *GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_7(&arguments, akEvent, arVM, &str_R1, &str_R2, &str_L1, &str_V1, 0, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSCastMagicEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSCastMagicEvent_uiIndex)
     {
         // cast magic
         RefRefLocationFormArguments arguments;
         SendStoryEvent(arVM, ahTargetObj, sOnStoryCastMagicEventNameC,
             CalledArgumentFunction(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_12, *GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_4(&arguments, akEvent, arVM, &str_R1, &str_R2, &str_L1, &str_F1, 0, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSOnActorAttachEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSOnActorAttachEvent_uiIndex)
     {
         // actor attach
         RefLocationArguments arguments;
         SendStoryEvent(arVM, ahTargetObj, sOnStoryActorAttachEventNameC,
             CalledArgumentFunction(BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_15, *GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_10(&arguments, akEvent, arVM, &str_R1, &str_L1, 0, 0, 0, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSLocationLoadedStoryEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSLocationLoadedStoryEvent_uiIndex)
     {
         // location loaded
         SendStoryEvent(arVM, ahTargetObj, sOnStoryLocationLoadedEventNameC, CalledArgumentFunction(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_2, LocationArguments(akEvent, arVM, &kL1, 0, 0, 0, 0, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSAttractionObject_uiIndex)
+    else if (akEvent.uiIndex == BGSAttractionObject_uiIndex)
     {
         // attraction object
         RefRefLocationBoolArguments arguments;
         SendStoryEvent(arVM, ahTargetObj, sOnStoryAttractionObjectEventNameC,
             CalledArgumentFunction(BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_10, *GameScript_StoryEventArguments_ctor_LocationStoryEventArgConverter_BoolStoryEventArgConverter(&arguments, akEvent, arVM, &str_R1, &str_R2, &str_L1, &str_V1, 0, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSIronSights_uiIndex)
+    else if (akEvent.uiIndex == BGSIronSights_uiIndex)
     {
         // iron sights
         RefFormArguments arguments;
         SendStoryEvent(arVM, ahTargetObj, sOnStoryIronSightsEventNameC,
             CalledArgumentFunction(BSCore_CreateThreadScrapFunction_RefStoryEventArgConverter_FormStoryEventArgConverter, *GameScript_StoryEventArguments_ctor_RefStoryEventArgConverter_FormStoryEventArgConverter(&arguments, akEvent, arVM, &str_R1, &str_F1, 0, 0, 0, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSHackTerminal_uiIndex)
+    else if (akEvent.uiIndex == BGSHackTerminal_uiIndex)
     {
         // hack terminal
         RefBoolArguments arguments;
         SendStoryEvent(arVM, ahTargetObj, sOnStoryHackTerminalEventNameC,
             CalledArgumentFunction(BSCore_CreateThreadScrapFunction_RefStoryEventArgConverter_BoolStoryEventArgConverter, *GameScript_StoryEventArguments_ctor_RefStoryEventArgConverter_BoolStoryEventArgConverter(&arguments, akEvent, arVM, &str_R1, &str_V1, 0, 0, 0, 0)), CalledFilterFunction());
     }
-    else if (akEvent.index == BGSTriggerMineExplosionEvent_uiIndex)
+    else if (akEvent.uiIndex == BGSTriggerMineExplosionEvent_uiIndex)
     {
         // mine explosion
         RefRefArguments arguments;
@@ -1037,7 +1037,7 @@ public:
     bhkPickData(CFilter aFilter, const NiPoint3& arStart, const NiPoint3& arEnd);   // src: PC_PDB_2019 0x140105f20
 
     unsigned char pad_0000[0xc0];
-    hkRefPtr<hkReferencedObject> spResult;   // 0xc0
+    hkRefPtr<hkReferencedObject> spCastWorld;   // 0xc0
     unsigned char pad_00c8[0x18];
 };
 
@@ -1547,12 +1547,12 @@ struct ObjectTypeInfo {
 };
 
 struct TypeInfo {
-    unsigned __int64 type;
+    unsigned __int64 uData;
 };
 
 struct Variable {
-    TypeInfo varType;
-    unsigned __int64 value;
+    TypeInfo VarType;
+    unsigned __int64 uiValue;
 };
 
 class IObjectHandlePolicy {
@@ -1665,10 +1665,10 @@ bool CreateVarFromValue(unsigned __int64 ahObjToConvert,
         BSScript::TypeInfo kInfo;
         BSScript::TypeInfo newType = *BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&kInfo, apTargetType, false);
         BSScript::Variable kOld;
-        kOld.varType = arVarOut.varType;
-        arVarOut.varType = newType;
-        kOld.value = arVarOut.value;
-        arVarOut.value = 0;
+        kOld.VarType = arVarOut.VarType;
+        arVarOut.VarType = newType;
+        kOld.uiValue = arVarOut.uiValue;
+        arVarOut.uiValue = 0;
         BSScript_Variable_Cleanup(&kOld);
         BSScript_Variable_FromObject_BSScriptVariable(&arVarOut, pnewObj);
     }
@@ -1908,8 +1908,8 @@ struct FormObjectNameCallback
 {
     void operator()(BSFixedString& arName) const;
 
-    const TESForm* pForm;                   // 0x0
-    const BSScript::IVirtualMachine* pVM;   // 0x8
+    const TESForm* apObj;                   // 0x0
+    const BSScript::IVirtualMachine* apVM;   // 0x8
 };
 
 // A lambda's operator() in the game (BGSGameScriptUtils.cpp); the closure's name and its two captures are reasoned.
@@ -1918,10 +1918,10 @@ struct FormObjectNameCallback
 void FormObjectNameCallback::operator()(BSFixedString& arName) const
 {
     AutoMemContext memContext(MEM_CONTEXT_SCRIPT_UTILS);
-    const BSScript::IObjectHandlePolicy& rPolicy = pVM->GetObjectHandlePolicy();
-    if (pForm)
+    const BSScript::IObjectHandlePolicy& rPolicy = apVM->GetObjectHandlePolicy();
+    if (apObj)
     {
-        const unsigned __int64 uiHandle = rPolicy.GetHandleForObject(pForm->cFormType, pForm);
+        const unsigned __int64 uiHandle = rPolicy.GetHandleForObject(apObj->cFormType, apObj);
         rPolicy.ConvertHandleToString(uiHandle, arName);
     }
     else
@@ -2071,8 +2071,8 @@ namespace BSScript
 // The lambda's closure: the object it names (+0) and the script virtual machine (+8).
 struct NameClosure
 {
-    const void* pObject;
-    BSScript::IVirtualMachine* pVM;
+    const void* apAlias;
+    BSScript::IVirtualMachine* apVM;
 };
 
 // <lambda_c64b4243e6ee272369864dd28396c1d2>::operator()(BSFixedString& arName), written as a free
@@ -2081,10 +2081,10 @@ struct NameClosure
 void BGSGameScriptUtils_lambda_c64b4243_operator_call(const NameClosure* apClosure, BSFixedString& arName)
 {
     AutoMemContext kMemContext(LocalMC, true, 0, 0);
-    BSScript::IObjectHandlePolicy& rPolicy = apClosure->pVM->GetObjectHandlePolicy();
-    if (apClosure->pObject)
+    BSScript::IObjectHandlePolicy& rPolicy = apClosure->apVM->GetObjectHandlePolicy();
+    if (apClosure->apAlias)
     {
-        unsigned __int64 uiHandle = rPolicy.GetHandleForObject(0xA0, apClosure->pObject);
+        unsigned __int64 uiHandle = rPolicy.GetHandleForObject(0xA0, apClosure->apAlias);
         rPolicy.ConvertHandleToString(uiHandle, arName);
     }
     else
@@ -2101,11 +2101,11 @@ struct ObjectTypeInfo {
     long uiRefCount;
 };
 
-struct TypePtr {
-    ObjectTypeInfo* ptr;
-    TypePtr() : ptr(0) {}
-    ~TypePtr() {
-        ObjectTypeInfo* p = ptr;
+struct BSTSmartPointer_BSScript_ObjectTypeInfo {
+    ObjectTypeInfo* pPtr;
+    BSTSmartPointer_BSScript_ObjectTypeInfo() : pPtr(0) {}
+    ~BSTSmartPointer_BSScript_ObjectTypeInfo() {
+        ObjectTypeInfo* p = pPtr;
         if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
@@ -2114,7 +2114,7 @@ struct TypePtr {
 
 struct Variable {
     VarType type;
-    uint64_t value;
+    uint64_t uiValue;
 };
 
 struct IObjectHandlePolicy {
@@ -2147,7 +2147,7 @@ struct IVirtualMachine {
 extern "C" {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
+VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, BSTSmartPointer_BSScript_ObjectTypeInfo* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
 void BSScript_Internal_BindCObject_TESForm_BGSGameScriptUtils(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
@@ -2188,8 +2188,8 @@ static inline void ResetVar(Variable* v, const VarType& t) {
     Variable old;
     old.type = v->type;
     v->type = t;
-    old.value = v->value;
-    v->value = 0;
+    old.uiValue = v->uiValue;
+    v->uiValue = 0;
     BSScript_Variable_Cleanup(&old);
 }
 
@@ -2197,15 +2197,15 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 // src: reasoned name
 Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
-    out->value = 0;
+    out->uiValue = 0;
     if (obj) {
         VarType vt;
         {
-            TypePtr tp;
+            BSTSmartPointer_BSScript_ObjectTypeInfo tp;
             VarType tmp;
             VarType def;
             VarType* p;
-            if (arVM->ResolveType(0x0, &tp.ptr)) {
+            if (arVM->ResolveType(0x0, &tp.pPtr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -2240,11 +2240,11 @@ struct ObjectTypeInfo {
     long uiRefCount;
 };
 
-struct TypePtr {
-    ObjectTypeInfo* ptr;
-    TypePtr() : ptr(0) {}
-    ~TypePtr() {
-        ObjectTypeInfo* p = ptr;
+struct BSTSmartPointer_BSScript_ObjectTypeInfo {
+    ObjectTypeInfo* pPtr;
+    BSTSmartPointer_BSScript_ObjectTypeInfo() : pPtr(0) {}
+    ~BSTSmartPointer_BSScript_ObjectTypeInfo() {
+        ObjectTypeInfo* p = pPtr;
         if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
@@ -2253,7 +2253,7 @@ struct TypePtr {
 
 struct Variable {
     VarType type;
-    uint64_t value;
+    uint64_t uiValue;
 };
 
 struct IObjectHandlePolicy {
@@ -2286,7 +2286,7 @@ struct IVirtualMachine {
 extern "C" {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
+VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, BSTSmartPointer_BSScript_ObjectTypeInfo* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
 void BSScript_Internal_BindCObject_BGSKeyword_BGSGameScriptUtils(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
@@ -2327,8 +2327,8 @@ static inline void ResetVar(Variable* v, const VarType& t) {
     Variable old;
     old.type = v->type;
     v->type = t;
-    old.value = v->value;
-    v->value = 0;
+    old.uiValue = v->uiValue;
+    v->uiValue = 0;
     BSScript_Variable_Cleanup(&old);
 }
 
@@ -2336,15 +2336,15 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 // src: reasoned name
 Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
-    out->value = 0;
+    out->uiValue = 0;
     if (obj) {
         VarType vt;
         {
-            TypePtr tp;
+            BSTSmartPointer_BSScript_ObjectTypeInfo tp;
             VarType tmp;
             VarType def;
             VarType* p;
-            if (arVM->ResolveType(0x4, &tp.ptr)) {
+            if (arVM->ResolveType(0x4, &tp.pPtr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -2483,14 +2483,14 @@ public:
 
 struct ScriptMessageContext
 {
-    TESForm* object;
-    BSScript::IVirtualMachine* vm;
+    TESForm* apObj;
+    BSScript::IVirtualMachine* apVM;
 };
 
 struct lambda_6a687ddff64d23766f697065ce3dd808
 {
-    const ScriptMessageContext* context;
-    const char* message;
+    const ScriptMessageContext* aNameFunctor;
+    const char* apError;
     void operator()(BSFixedString& arMessage) const;
 };
 
@@ -2517,11 +2517,11 @@ extern const BSFixedString sNoneObjNameC;
 void lambda_6a687ddff64d23766f697065ce3dd808::operator()(BSFixedString& arMessage) const
 {
     BSFixedString objectName;
-    const ScriptMessageContext* script = context;
+    const ScriptMessageContext* script = aNameFunctor;
     {
         MemoryContextScope scope(0x12);
-        const BSScript::IObjectHandlePolicy* policy = script->vm->GetObjectHandlePolicy();
-        const TESForm* object = script->object;
+        const BSScript::IObjectHandlePolicy* policy = script->apVM->GetObjectHandlePolicy();
+        const TESForm* object = script->apObj;
 
         if (object)
         {
@@ -2535,7 +2535,7 @@ void lambda_6a687ddff64d23766f697065ce3dd808::operator()(BSFixedString& arMessag
     }
 
     char messageBuffer[260];
-    strncpy_s(messageBuffer, sizeof(messageBuffer), message, sizeof(messageBuffer) - 1);
+    strncpy_s(messageBuffer, sizeof(messageBuffer), apError, sizeof(messageBuffer) - 1);
     messageBuffer[sizeof(messageBuffer) - 1] = '\0';
 
     BSStringT<char, 520, FixedLengthMemoryManagementPol> errorBuffer;
@@ -2554,7 +2554,7 @@ namespace ns_BGSGameScriptUtils_lambda_d889a3e5_operator_call {
 
 class BSFixedString {
 public:
-    const char* m_data;
+    const char* pData;
 
     BSFixedString();
     ~BSFixedString();
@@ -2567,18 +2567,18 @@ public:
 template <typename CharT, uint32_t Size, typename MemPol>
 class BSStringT {
 public:
-    CharT m_buffer[Size];
-    CharT* m_data;
-    uint16_t m_size;
-    uint16_t m_capacity;
+    CharT pMemberString[Size];
+    CharT* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 
-    BSStringT() : m_data(nullptr), m_size(0), m_capacity(0) {}
-    ~BSStringT() { m_data = nullptr; }
+    BSStringT() : pString(nullptr), sLen(0), sMaxLen(0) {}
+    ~BSStringT() { pString = nullptr; }
 
     int SPrintF(const char* fmt, ...);
 
     const char* Get() const {
-        return m_data ? m_data : "";
+        return pString ? pString : "";
     }
 };
 
@@ -2657,13 +2657,13 @@ struct IVirtualMachine {
 };
 
 struct ScriptObjectContext {
-    void* obj;
-    IVirtualMachine* vm;
+    void* apAlias;
+    IVirtualMachine* apVM;
 };
 
 struct FormatScriptMessageLambda {
-    ScriptObjectContext* context;
-    const char* message;
+    ScriptObjectContext* aNameFunctor;
+    const char* apError;
 };
 
 extern BSFixedString sNoneObjNameC;
@@ -2685,11 +2685,11 @@ struct ScopedAllocContext {
 void BGSGameScriptUtils_lambda_d889a3e5_operator_call(FormatScriptMessageLambda* self, BSFixedString& arMessage) {
     BSFixedString objectName;
     {
-        ScriptObjectContext* ctx = self->context;
+        ScriptObjectContext* ctx = self->aNameFunctor;
         ScopedAllocContext allocScope(18);
-        IObjectHandlePolicy* policy = ctx->vm->GetHandlePolicy();
-        if (ctx->obj) {
-            uint64_t handle = policy->GetHandleForObject(160, ctx->obj);
+        IObjectHandlePolicy* policy = ctx->apVM->GetHandlePolicy();
+        if (ctx->apAlias) {
+            uint64_t handle = policy->GetHandleForObject(160, ctx->apAlias);
             policy->ConvertHandleToString(handle, objectName);
         } else {
             objectName = sNoneObjNameC;
@@ -2697,7 +2697,7 @@ void BGSGameScriptUtils_lambda_d889a3e5_operator_call(FormatScriptMessageLambda*
     }
 
     char errorBuffer[260];
-    strncpy_s(errorBuffer, sizeof(errorBuffer), self->message, 259);
+    strncpy_s(errorBuffer, sizeof(errorBuffer), self->apError, 259);
     errorBuffer[259] = '\0';
 
     BSStringT<char, 520, FixedLengthMemoryManagementPol> messageBuffer;
@@ -2710,7 +2710,7 @@ void BGSGameScriptUtils_lambda_d889a3e5_operator_call(FormatScriptMessageLambda*
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_49_uint {
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     ~BSFixedString();
 };
 
@@ -2820,7 +2820,7 @@ namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_50_uint {
 
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     ~BSFixedString();
 };
 
@@ -2930,7 +2930,7 @@ namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_68 {
 
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     ~BSFixedString();
 };
 
@@ -3040,7 +3040,7 @@ namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_4ae70dc3 {
 
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     ~BSFixedString();
 };
 
@@ -3150,7 +3150,7 @@ namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_7294799d {
 
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     ~BSFixedString();
 };
 
@@ -3260,7 +3260,7 @@ namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_d889a3e5 {
 
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     ~BSFixedString();
 };
 
@@ -3396,7 +3396,7 @@ namespace BSScript
     class Variable
     {
     public:
-        Variable() { kValue.p = 0; }
+        Variable() { uiValue.p = 0; }
         ~Variable() { Cleanup(); }
 
         Variable& operator=(const Variable& arOther)
@@ -3406,12 +3406,12 @@ namespace BSScript
         }
         Variable& operator=(Variable&& arOther)
         {
-            TypeInfo kTmpType = arOther.kType;
-            arOther.kType = kType;
-            kType = kTmpType;
-            void* pTmp = arOther.kValue.p;
-            arOther.kValue.p = kValue.p;
-            kValue.p = pTmp;
+            TypeInfo kTmpType = arOther.VarType;
+            arOther.VarType = VarType;
+            VarType = kTmpType;
+            void* pTmp = arOther.uiValue.p;
+            arOther.uiValue.p = uiValue.p;
+            uiValue.p = pTmp;
             return *this;
         }
 
@@ -3419,7 +3419,7 @@ namespace BSScript
         void Cleanup();
         void Assign(const Variable& arOther);
 
-        TypeInfo kType;   // 00
+        TypeInfo VarType;   // 00
         union
         {
             int i;
@@ -3427,7 +3427,7 @@ namespace BSScript
             float f;
             bool b;
             void* p;
-        } kValue;         // 08
+        } uiValue;         // 08
     };
 }
 
@@ -3562,7 +3562,7 @@ namespace BSScript
     class Variable
     {
     public:
-        Variable() { kValue.p = 0; }
+        Variable() { uiValue.p = 0; }
         ~Variable() { Cleanup(); }
 
         Variable& operator=(const Variable& arOther)
@@ -3572,12 +3572,12 @@ namespace BSScript
         }
         Variable& operator=(Variable&& arOther)
         {
-            TypeInfo kTmpType = arOther.kType;
-            arOther.kType = kType;
-            kType = kTmpType;
-            void* pTmp = arOther.kValue.p;
-            arOther.kValue.p = kValue.p;
-            kValue.p = pTmp;
+            TypeInfo kTmpType = arOther.VarType;
+            arOther.VarType = VarType;
+            VarType = kTmpType;
+            void* pTmp = arOther.uiValue.p;
+            arOther.uiValue.p = uiValue.p;
+            uiValue.p = pTmp;
             return *this;
         }
 
@@ -3585,7 +3585,7 @@ namespace BSScript
         void Cleanup();
         void Assign(const Variable& arOther);
 
-        TypeInfo kType;   // 00
+        TypeInfo VarType;   // 00
         union
         {
             int i;
@@ -3593,7 +3593,7 @@ namespace BSScript
             float f;
             bool b;
             void* p;
-        } kValue;         // 08
+        } uiValue;         // 08
     };
 }
 
@@ -3746,7 +3746,7 @@ namespace BSScript
     class Variable
     {
     public:
-        Variable() { kValue.p = 0; }
+        Variable() { uiValue.p = 0; }
         ~Variable() { Cleanup(); }
 
         Variable& operator=(const Variable& arOther)
@@ -3756,12 +3756,12 @@ namespace BSScript
         }
         Variable& operator=(Variable&& arOther)
         {
-            TypeInfo kTmpType = arOther.kType;
-            arOther.kType = kType;
-            kType = kTmpType;
-            void* pTmp = arOther.kValue.p;
-            arOther.kValue.p = kValue.p;
-            kValue.p = pTmp;
+            TypeInfo kTmpType = arOther.VarType;
+            arOther.VarType = VarType;
+            VarType = kTmpType;
+            void* pTmp = arOther.uiValue.p;
+            arOther.uiValue.p = uiValue.p;
+            uiValue.p = pTmp;
             return *this;
         }
 
@@ -3769,7 +3769,7 @@ namespace BSScript
         void Cleanup();
         void Assign(const Variable& arOther);
 
-        TypeInfo kType;   // 00
+        TypeInfo VarType;   // 00
         union
         {
             int i;
@@ -3777,7 +3777,7 @@ namespace BSScript
             float f;
             bool b;
             void* p;
-        } kValue;         // 08
+        } uiValue;         // 08
     };
 }
 
@@ -3907,7 +3907,7 @@ namespace BSScript
     class Variable
     {
     public:
-        Variable() { kValue.p = 0; }
+        Variable() { uiValue.p = 0; }
         ~Variable() { Cleanup(); }
 
         Variable& operator=(const Variable& arOther)
@@ -3917,12 +3917,12 @@ namespace BSScript
         }
         Variable& operator=(Variable&& arOther)
         {
-            TypeInfo kTmpType = arOther.kType;
-            arOther.kType = kType;
-            kType = kTmpType;
-            void* pTmp = arOther.kValue.p;
-            arOther.kValue.p = kValue.p;
-            kValue.p = pTmp;
+            TypeInfo kTmpType = arOther.VarType;
+            arOther.VarType = VarType;
+            VarType = kTmpType;
+            void* pTmp = arOther.uiValue.p;
+            arOther.uiValue.p = uiValue.p;
+            uiValue.p = pTmp;
             return *this;
         }
 
@@ -3930,7 +3930,7 @@ namespace BSScript
         void Cleanup();
         void Assign(const Variable& arOther);
 
-        TypeInfo kType;   // 00
+        TypeInfo VarType;   // 00
         union
         {
             int i;
@@ -3938,7 +3938,7 @@ namespace BSScript
             float f;
             bool b;
             void* p;
-        } kValue;         // 08
+        } uiValue;         // 08
     };
 }
 
@@ -4096,7 +4096,7 @@ namespace BSScript
     class Variable
     {
     public:
-        Variable() { kValue.p = 0; }
+        Variable() { uiValue.p = 0; }
         ~Variable() { Cleanup(); }
 
         Variable& operator=(const Variable& arOther)
@@ -4106,12 +4106,12 @@ namespace BSScript
         }
         Variable& operator=(Variable&& arOther)
         {
-            TypeInfo kTmpType = arOther.kType;
-            arOther.kType = kType;
-            kType = kTmpType;
-            void* pTmp = arOther.kValue.p;
-            arOther.kValue.p = kValue.p;
-            kValue.p = pTmp;
+            TypeInfo kTmpType = arOther.VarType;
+            arOther.VarType = VarType;
+            VarType = kTmpType;
+            void* pTmp = arOther.uiValue.p;
+            arOther.uiValue.p = uiValue.p;
+            uiValue.p = pTmp;
             return *this;
         }
 
@@ -4119,7 +4119,7 @@ namespace BSScript
         void Cleanup();
         void Assign(const Variable& arOther);
 
-        TypeInfo kType;   // 00
+        TypeInfo VarType;   // 00
         union
         {
             int i;
@@ -4127,7 +4127,7 @@ namespace BSScript
             float f;
             bool b;
             void* p;
-        } kValue;         // 08
+        } uiValue;         // 08
     };
 }
 
@@ -4293,7 +4293,7 @@ namespace BSScript
     class Variable
     {
     public:
-        Variable() { kValue.p = 0; }
+        Variable() { uiValue.p = 0; }
         ~Variable() { Cleanup(); }
 
         Variable& operator=(const Variable& arOther)
@@ -4303,12 +4303,12 @@ namespace BSScript
         }
         Variable& operator=(Variable&& arOther)
         {
-            TypeInfo kTmpType = arOther.kType;
-            arOther.kType = kType;
-            kType = kTmpType;
-            void* pTmp = arOther.kValue.p;
-            arOther.kValue.p = kValue.p;
-            kValue.p = pTmp;
+            TypeInfo kTmpType = arOther.VarType;
+            arOther.VarType = VarType;
+            VarType = kTmpType;
+            void* pTmp = arOther.uiValue.p;
+            arOther.uiValue.p = uiValue.p;
+            uiValue.p = pTmp;
             return *this;
         }
 
@@ -4316,7 +4316,7 @@ namespace BSScript
         void Cleanup();
         void Assign(const Variable& arOther);
 
-        TypeInfo kType;   // 00
+        TypeInfo VarType;   // 00
         union
         {
             int i;
@@ -4324,7 +4324,7 @@ namespace BSScript
             float f;
             bool b;
             void* p;
-        } kValue;         // 08
+        } uiValue;         // 08
     };
 }
 
@@ -4462,7 +4462,7 @@ namespace BSScript
     class Variable
     {
     public:
-        Variable() { kValue.p = 0; }
+        Variable() { uiValue.p = 0; }
         ~Variable() { Cleanup(); }
 
         Variable& operator=(const Variable& arOther)
@@ -4472,12 +4472,12 @@ namespace BSScript
         }
         Variable& operator=(Variable&& arOther)
         {
-            TypeInfo kTmpType = arOther.kType;
-            arOther.kType = kType;
-            kType = kTmpType;
-            void* pTmp = arOther.kValue.p;
-            arOther.kValue.p = kValue.p;
-            kValue.p = pTmp;
+            TypeInfo kTmpType = arOther.VarType;
+            arOther.VarType = VarType;
+            VarType = kTmpType;
+            void* pTmp = arOther.uiValue.p;
+            arOther.uiValue.p = uiValue.p;
+            uiValue.p = pTmp;
             return *this;
         }
 
@@ -4485,7 +4485,7 @@ namespace BSScript
         void Cleanup();
         void Assign(const Variable& arOther);
 
-        TypeInfo kType;   // 00
+        TypeInfo VarType;   // 00
         union
         {
             int i;
@@ -4493,7 +4493,7 @@ namespace BSScript
             float f;
             bool b;
             void* p;
-        } kValue;         // 08
+        } uiValue;         // 08
     };
 }
 
@@ -4631,7 +4631,7 @@ namespace BSScript
     class Variable
     {
     public:
-        Variable() { kValue.p = 0; }
+        Variable() { uiValue.p = 0; }
         ~Variable() { Cleanup(); }
 
         Variable& operator=(const Variable& arOther)
@@ -4641,12 +4641,12 @@ namespace BSScript
         }
         Variable& operator=(Variable&& arOther)
         {
-            TypeInfo kTmpType = arOther.kType;
-            arOther.kType = kType;
-            kType = kTmpType;
-            void* pTmp = arOther.kValue.p;
-            arOther.kValue.p = kValue.p;
-            kValue.p = pTmp;
+            TypeInfo kTmpType = arOther.VarType;
+            arOther.VarType = VarType;
+            VarType = kTmpType;
+            void* pTmp = arOther.uiValue.p;
+            arOther.uiValue.p = uiValue.p;
+            uiValue.p = pTmp;
             return *this;
         }
 
@@ -4654,7 +4654,7 @@ namespace BSScript
         void Cleanup();
         void Assign(const Variable& arOther);
 
-        TypeInfo kType;   // 00
+        TypeInfo VarType;   // 00
         union
         {
             int i;
@@ -4662,7 +4662,7 @@ namespace BSScript
             float f;
             bool b;
             void* p;
-        } kValue;         // 08
+        } uiValue;         // 08
     };
 }
 
@@ -4810,7 +4810,7 @@ namespace BSScript
     class Variable
     {
     public:
-        Variable() : kType(TypeInfo::kNone) { kValue.i = 0; }
+        Variable() : VarType(TypeInfo::kNone) { uiValue.i = 0; }
         ~Variable() { Cleanup(); }
 
         Variable& operator=(const Variable& arRhs)
@@ -4819,12 +4819,12 @@ namespace BSScript
             return *this;
         }
 
-        TypeInfo kType;
+        TypeInfo VarType;
         union
         {
             int64_t i;
             bool b;
-        } kValue;
+        } uiValue;
 
     private:
         void Assign(const Variable& arRhs);
@@ -4984,8 +4984,8 @@ private:
   void Cleanup();
 public:
   ~Variable() { Cleanup(); }
-  struct TypeInfo { union { uint64_t bits; uint32_t rawType; }; } varType;
-  uint64_t value;
+  struct TypeInfo { union { uint64_t bits; uint32_t rawType; }; } VarType;
+  uint64_t uiValue;
 };
 }
 using BSScript::Variable;
@@ -5001,12 +5001,12 @@ struct VarArray : ScrapStorage, BSTArrayBase {};
 bool BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(VarArray* self, uint32_t n); // BSTArray::SetSize
 
 struct StoryEventArgs { // src: reasoned
-  uint32_t referenceIndex;
-  uint32_t keywordIndex;
+  uint32_t Arg1Converter;
+  uint32_t Arg2Converter;
   uint8_t emptyConverters[4];
-  BGSStoryEvent* event;
-  void* vm;
-  uint32_t argCount;
+  BGSStoryEvent* TheEvent;
+  void* rVM;
+  uint32_t uiArgCount;
 };
 void GameScript_RefStoryEventArgConverter_ConvertVariable(const StoryEventArgs* self, BGSStoryEvent* event, void* vm, Variable* out); // RefStoryEventArgConverter::ConvertVariable
 
@@ -5020,9 +5020,9 @@ static inline void EmptyConvert(Variable* data)
 {
   uint32_t guard = BSScript_Variable_QNoneValue_local_static_guard;
   if (!(guard & 1)) {
-    BSScript_Variable_QNoneValue_noneVar.varType.bits = 0;
-    BSScript_Variable_QNoneValue_noneVar.varType.rawType = 0;
-    BSScript_Variable_QNoneValue_noneVar.value = 0;
+    BSScript_Variable_QNoneValue_noneVar.VarType.bits = 0;
+    BSScript_Variable_QNoneValue_noneVar.VarType.rawType = 0;
+    BSScript_Variable_QNoneValue_noneVar.uiValue = 0;
     BSScript_Variable_QNoneValue_local_static_guard = guard | 1;
     atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
   }
@@ -5037,24 +5037,24 @@ struct ContextScope {
 bool GameScript_StoryEventArguments_operator_call_RefStoryEventArgConverter_FormStoryEventArgConverter(const StoryEventArgs* self, VarArray* arArgs)
 {
   ContextScope scope(0x12);
-  BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(arArgs, self->argCount);
-  GameScript_RefStoryEventArgConverter_ConvertVariable(self, self->event, self->vm, arArgs->data);
-  if (self->argCount > 1) {
+  BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(arArgs, self->uiArgCount);
+  GameScript_RefStoryEventArgConverter_ConvertVariable(self, self->TheEvent, self->rVM, arArgs->data);
+  if (self->uiArgCount > 1) {
     Variable* dst = arArgs->data;
-    void* vm = self->vm;
-    Variable tmp = BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptUtils(BGSStoryEvent_QForm(self->event, self->keywordIndex), vm);
-    Variable::TypeInfo newType = tmp.varType;
-    tmp.varType = dst[1].varType;
-    uint64_t newValue = tmp.value;
-    dst[1].varType = newType;
-    uint64_t oldValue = dst[1].value;
-    dst[1].value = newValue;
-    tmp.value = oldValue;
+    void* vm = self->rVM;
+    Variable tmp = BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptUtils(BGSStoryEvent_QForm(self->TheEvent, self->Arg2Converter), vm);
+    Variable::TypeInfo newType = tmp.VarType;
+    tmp.VarType = dst[1].VarType;
+    uint64_t newValue = tmp.uiValue;
+    dst[1].VarType = newType;
+    uint64_t oldValue = dst[1].uiValue;
+    dst[1].uiValue = newValue;
+    tmp.uiValue = oldValue;
   }
-  if (self->argCount > 2) EmptyConvert<2>(arArgs->data);
-  if (self->argCount > 3) EmptyConvert<3>(arArgs->data);
-  if (self->argCount > 4) EmptyConvert<4>(arArgs->data);
-  if (self->argCount > 5) EmptyConvert<5>(arArgs->data);
+  if (self->uiArgCount > 2) EmptyConvert<2>(arArgs->data);
+  if (self->uiArgCount > 3) EmptyConvert<3>(arArgs->data);
+  if (self->uiArgCount > 4) EmptyConvert<4>(arArgs->data);
+  if (self->uiArgCount > 5) EmptyConvert<5>(arArgs->data);
   return true;
 }
 }   // namespace ns_GameScript_StoryEventArguments_operator_call_RefStoryEventArgConverter_FormStoryEventArgConverter
@@ -5090,7 +5090,7 @@ namespace BSScript
     class Variable
     {
     public:
-        Variable() { kValue.p = 0; }
+        Variable() { uiValue.p = 0; }
         ~Variable() { Cleanup(); }
 
         Variable& operator=(const Variable& arOther)
@@ -5100,12 +5100,12 @@ namespace BSScript
         }
         Variable& operator=(Variable&& arOther)
         {
-            TypeInfo kTmpType = arOther.kType;
-            arOther.kType = kType;
-            kType = kTmpType;
-            void* pTmp = arOther.kValue.p;
-            arOther.kValue.p = kValue.p;
-            kValue.p = pTmp;
+            TypeInfo kTmpType = arOther.VarType;
+            arOther.VarType = VarType;
+            VarType = kTmpType;
+            void* pTmp = arOther.uiValue.p;
+            arOther.uiValue.p = uiValue.p;
+            uiValue.p = pTmp;
             return *this;
         }
 
@@ -5113,7 +5113,7 @@ namespace BSScript
         void Cleanup();
         void Assign(const Variable& arOther);
 
-        TypeInfo kType;   // 00
+        TypeInfo VarType;   // 00
         union
         {
             int i;
@@ -5121,7 +5121,7 @@ namespace BSScript
             float f;
             bool b;
             void* p;
-        } kValue;         // 08
+        } uiValue;         // 08
     };
 }
 
@@ -5248,8 +5248,8 @@ private:
   void Cleanup();
 public:
   ~Variable() { Cleanup(); }
-  struct TypeInfo { union { uint64_t bits; uint32_t rawType; }; } varType;
-  uint64_t value;
+  struct TypeInfo { union { uint64_t bits; uint32_t rawType; }; } VarType;
+  uint64_t uiValue;
 };
 }
 using BSScript::Variable;
@@ -5265,12 +5265,12 @@ struct VarArray : ScrapStorage, BSTArrayBase {};
 bool BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(VarArray* self, uint32_t n); // BSTArray::SetSize
 
 struct StoryEventArgs { // src: reasoned
-  uint32_t referenceIndex;
-  uint32_t keywordIndex;
+  uint32_t Arg1Converter;
+  uint32_t Arg2Converter;
   uint8_t emptyConverters[4];
-  BGSStoryEvent* event;
-  void* vm;
-  uint32_t argCount;
+  BGSStoryEvent* TheEvent;
+  void* rVM;
+  uint32_t uiArgCount;
 };
 void GameScript_RefStoryEventArgConverter_ConvertVariable(const StoryEventArgs* self, BGSStoryEvent* event, void* vm, Variable* out); // RefStoryEventArgConverter::ConvertVariable
 
@@ -5284,9 +5284,9 @@ static inline void EmptyConvert(Variable* data)
 {
   uint32_t guard = BSScript_Variable_QNoneValue_local_static_guard;
   if (!(guard & 1)) {
-    BSScript_Variable_QNoneValue_noneVar.varType.bits = 0;
-    BSScript_Variable_QNoneValue_noneVar.varType.rawType = 0;
-    BSScript_Variable_QNoneValue_noneVar.value = 0;
+    BSScript_Variable_QNoneValue_noneVar.VarType.bits = 0;
+    BSScript_Variable_QNoneValue_noneVar.VarType.rawType = 0;
+    BSScript_Variable_QNoneValue_noneVar.uiValue = 0;
     BSScript_Variable_QNoneValue_local_static_guard = guard | 1;
     atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
   }
@@ -5301,24 +5301,24 @@ struct ContextScope {
 bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_18(const StoryEventArgs* self, VarArray* arArgs)
 {
   ContextScope scope(0x12);
-  BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(arArgs, self->argCount);
-  GameScript_RefStoryEventArgConverter_ConvertVariable(self, self->event, self->vm, arArgs->data);
-  if (self->argCount > 1) {
+  BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(arArgs, self->uiArgCount);
+  GameScript_RefStoryEventArgConverter_ConvertVariable(self, self->TheEvent, self->rVM, arArgs->data);
+  if (self->uiArgCount > 1) {
     Variable* dst = arArgs->data;
-    void* vm = self->vm;
-    Variable tmp = BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptUtils(BGSStoryEvent_QLocation(self->event, self->keywordIndex), vm);
-    Variable::TypeInfo newType = tmp.varType;
-    tmp.varType = dst[1].varType;
-    uint64_t newValue = tmp.value;
-    dst[1].varType = newType;
-    uint64_t oldValue = dst[1].value;
-    dst[1].value = newValue;
-    tmp.value = oldValue;
+    void* vm = self->rVM;
+    Variable tmp = BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptUtils(BGSStoryEvent_QLocation(self->TheEvent, self->Arg2Converter), vm);
+    Variable::TypeInfo newType = tmp.VarType;
+    tmp.VarType = dst[1].VarType;
+    uint64_t newValue = tmp.uiValue;
+    dst[1].VarType = newType;
+    uint64_t oldValue = dst[1].uiValue;
+    dst[1].uiValue = newValue;
+    tmp.uiValue = oldValue;
   }
-  if (self->argCount > 2) EmptyConvert<2>(arArgs->data);
-  if (self->argCount > 3) EmptyConvert<3>(arArgs->data);
-  if (self->argCount > 4) EmptyConvert<4>(arArgs->data);
-  if (self->argCount > 5) EmptyConvert<5>(arArgs->data);
+  if (self->uiArgCount > 2) EmptyConvert<2>(arArgs->data);
+  if (self->uiArgCount > 3) EmptyConvert<3>(arArgs->data);
+  if (self->uiArgCount > 4) EmptyConvert<4>(arArgs->data);
+  if (self->uiArgCount > 5) EmptyConvert<5>(arArgs->data);
   return true;
 }
 }   // namespace ns_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_18
@@ -5354,7 +5354,7 @@ namespace BSScript
     class Variable
     {
     public:
-        Variable() { kValue.p = 0; }
+        Variable() { uiValue.p = 0; }
         ~Variable() { Cleanup(); }
 
         Variable& operator=(const Variable& arOther)
@@ -5364,12 +5364,12 @@ namespace BSScript
         }
         Variable& operator=(Variable&& arOther)
         {
-            TypeInfo kTmpType = arOther.kType;
-            arOther.kType = kType;
-            kType = kTmpType;
-            void* pTmp = arOther.kValue.p;
-            arOther.kValue.p = kValue.p;
-            kValue.p = pTmp;
+            TypeInfo kTmpType = arOther.VarType;
+            arOther.VarType = VarType;
+            VarType = kTmpType;
+            void* pTmp = arOther.uiValue.p;
+            arOther.uiValue.p = uiValue.p;
+            uiValue.p = pTmp;
             return *this;
         }
 
@@ -5377,7 +5377,7 @@ namespace BSScript
         void Cleanup();
         void Assign(const Variable& arOther);
 
-        TypeInfo kType;   // 00
+        TypeInfo VarType;   // 00
         union
         {
             int i;
@@ -5385,7 +5385,7 @@ namespace BSScript
             float f;
             bool b;
             void* p;
-        } kValue;         // 08
+        } uiValue;         // 08
     };
 }
 

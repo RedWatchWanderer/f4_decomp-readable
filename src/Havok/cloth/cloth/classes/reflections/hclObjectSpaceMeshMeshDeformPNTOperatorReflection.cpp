@@ -62,13 +62,13 @@ hclObjectSpaceMeshMeshDeformPNTOperator::hclObjectSpaceMeshMeshDeformPNTOperator
 namespace ns_hkArray_dtor_LocalBlockPNT {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclObjectSpaceDeformer_LocalBlockPNT {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_dtor_LocalBlockPNT(hkArray48* self) {
+void hkArray_dtor_LocalBlockPNT(hkArray_hclObjectSpaceDeformer_LocalBlockPNT* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -83,13 +83,13 @@ void hkArray_dtor_LocalBlockPNT(hkArray48* self) {
 namespace ns_hkArray_dtor_hclObjectSpaceDeformer_LocalBlockUnpackedPNT {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclObjectSpaceDeformer_LocalBlockUnpackedPNT {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_dtor_hclObjectSpaceDeformer_LocalBlockUnpackedPNT(hkArray48* self) {
+void hkArray_dtor_hclObjectSpaceDeformer_LocalBlockUnpackedPNT(hkArray_hclObjectSpaceDeformer_LocalBlockUnpackedPNT* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -169,20 +169,20 @@ public:
 };
 
 struct hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNT_clearAndDeallocate_Buffer {
-    void* data;
-    uint32_t used;
-    int32_t capacity;
+    void* m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 // Releases the buffer's storage when it is heap-owned and resets it to the empty state.
 void hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNT_clearAndDeallocate(hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNT_clearAndDeallocate_Buffer* buffer, hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNT_clearAndDeallocate_Allocator* allocator)
 {
-    buffer->used = 0;
-    if (buffer->capacity >= 0) {
-        allocator->bufFree(buffer->data, (buffer->capacity & 0x3fffffff) * 0x180);
+    buffer->m_size = 0;
+    if (buffer->m_capacityAndFlags >= 0) {
+        allocator->bufFree(buffer->m_data, (buffer->m_capacityAndFlags & 0x3fffffff) * 0x180);
     }
-    buffer->data = 0;
-    buffer->capacity = 0x80000000;
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = 0x80000000;
 }
 
 // @f4 0x141dfe350  Havok/common/base/container/array/hkarray.inl:169
@@ -225,13 +225,13 @@ void hkArrayBase<hclObjectSpaceDeformer::LocalBlockUnpackedPNT>::_clearAndDeallo
 namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockPNT {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclObjectSpaceDeformer_LocalBlockPNT {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockPNT(hkArray48* self) {
+void hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockPNT(hkArray_hclObjectSpaceDeformer_LocalBlockPNT* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -246,13 +246,13 @@ void hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockPNT(hkArray48* 
 namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUnpackedPNT {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclObjectSpaceDeformer_LocalBlockUnpackedPNT {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUnpackedPNT(hkArray48* self) {
+void hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUnpackedPNT(hkArray_hclObjectSpaceDeformer_LocalBlockUnpackedPNT* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;

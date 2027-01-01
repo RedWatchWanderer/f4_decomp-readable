@@ -7,22 +7,22 @@
 struct hkpRagdollConstraintData
 {
     char pad00[0x30];
-    hkRotationf rotationA;
+    hkRotationf m_atoms_m_transforms_m_transformA_m_rotation;
     char pad60[0x10];
-    hkRotationf rotationB;
+    hkRotationf m_atoms_m_transforms_m_transformB_m_rotation;
     char padA0[0x12];
-    unsigned char solvingMethod;
+    unsigned char m_atoms_m_setupStabilization_m_enabled;
     char padB3[0x85];
-    float twistMinAngle;
-    float twistMaxAngle;
+    float m_atoms_m_twistLimit_m_minAngle;
+    float m_atoms_m_twistLimit_m_maxAngle;
     char pad140[0x18];
-    float coneMinAngle;
-    float coneMaxAngle;
+    float m_atoms_m_coneLimit_m_minAngle;
+    float m_atoms_m_coneLimit_m_maxAngle;
     char pad160[0x18];
-    float planesMinAngle;
-    float planesMaxAngle;
+    float m_atoms_m_planesLimit_m_minAngle;
+    float m_atoms_m_planesLimit_m_maxAngle;
     char pad180[0x12];
-    unsigned char setupEnabled;
+    unsigned char m_atoms_m_ballSocket_m_solvingMethod;
     char pad193[0x0d];
 
     hkBool isValid() const;
@@ -31,15 +31,15 @@ struct hkpRagdollConstraintData
 // src: PC_PDB_2019 0x1419303e0
 hkBool hkpRagdollConstraintData::isValid() const
 {
-    if (setupEnabled == 0 && solvingMethod == 0)
+    if (m_atoms_m_ballSocket_m_solvingMethod == 0 && m_atoms_m_setupStabilization_m_enabled == 0)
         return false;
 
-    bool valid = rotationA.isOrthonormal(0.00001f) &&
-                 rotationB.isOrthonormal(0.00001f) &&
-                 coneMinAngle == -100.0f &&
-                 coneMaxAngle >= 0.0f &&
-                 coneMaxAngle <= 3.1415927f &&
-                 planesMinAngle <= planesMaxAngle &&
-                 twistMinAngle <= twistMaxAngle;
+    bool valid = m_atoms_m_transforms_m_transformA_m_rotation.isOrthonormal(0.00001f) &&
+                 m_atoms_m_transforms_m_transformB_m_rotation.isOrthonormal(0.00001f) &&
+                 m_atoms_m_coneLimit_m_minAngle == -100.0f &&
+                 m_atoms_m_coneLimit_m_maxAngle >= 0.0f &&
+                 m_atoms_m_coneLimit_m_maxAngle <= 3.1415927f &&
+                 m_atoms_m_planesLimit_m_minAngle <= m_atoms_m_planesLimit_m_maxAngle &&
+                 m_atoms_m_twistLimit_m_minAngle <= m_atoms_m_twistLimit_m_maxAngle;
     return hkBool(valid);
 }

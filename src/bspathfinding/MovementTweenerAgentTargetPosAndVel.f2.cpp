@@ -67,10 +67,10 @@ class IMovementControllerRegisterInterface {
 };
 struct MovementHandlerOutputDataSmallDelta {
     NiPoint3 translation, rotation, velocity, angularVelocity;
-    float fDeltaTime;
+    float fTimeDelta;
 };
 struct MovementTweenerAgentOutputData {
-    NiPoint3 translation, rotation;
+    NiPoint3 DeltaVector, DeltaRotation;
 };
 struct IMovementTweenerAgent {
     virtual void Update(const MovementHandlerOutputDataSmallDelta &,
@@ -82,9 +82,9 @@ class MovementTweenerAgentTargetPosAndVel : public MovementTweenerAgent,
                                             public IMovementQueryTweenerState {
   public:
     struct StateData {
-        NiPoint3 Location;
-        NiPoint3 EulerAngles;
-        float fTime;
+        NiPoint3 PreviousLocation;
+        NiPoint3 PreviousEuler;
+        float fCurrentTime;
     };
     StateData State;
     NiPoint3 GoalLocation;
@@ -134,17 +134,17 @@ void MovementTweenerAgentTargetPosAndVel::Update(
         }
     }
 
-    const float &fDeltaTime = arUpdateData.fDeltaTime;
+    const float &fDeltaTime = arUpdateData.fTimeDelta;
     AlignedPoint deltaToGoal(NiPoint3::ZERO);
     AlignedPoint deltaRotToGoal(NiPoint3::ZERO);
     GetCorrectionLocations(deltaToGoal, deltaRotToGoal);
 
-    bool clipTranslation = fClipTime > 0.0f && fClipTime >= State.fTime;
+    bool clipTranslation = fClipTime > 0.0f && fClipTime >= State.fCurrentTime;
     bool translationFinished = true;
     float translationDuration = fEndTime - fStartTime;
     if (translationDuration > 0.0f) {
         translationFinished = false;
-        const __m128 currentTime = _mm_set_ss(State.fTime);
+        const __m128 currentTime = _mm_set_ss(State.fCurrentTime);
         if (_mm_cvtss_f32(currentTime) >= fStartTime) {
             float inverseDuration = 1.0f / translationDuration;
             // Translation also measures elapsed time from the rotation start.
@@ -164,18 +164,18 @@ void MovementTweenerAgentTargetPosAndVel::Update(
         }
     }
     if (translationFinished && clipTranslation && bContinueTweeningAfterTweenerEndS_uValue_str) {
-        const float remaining = fClipTime - State.fTime;
+        const float remaining = fClipTime - State.fCurrentTime;
         const __m128 delta = deltaToGoal - AlignedPoint(EndVelocity * remaining);
         worldOutVel = ToPoint(Divide(delta, fDeltaTime));
     }
 
-    bool clipRotation = fClipTime > 0.0f && fClipTime >= State.fTime;
+    bool clipRotation = fClipTime > 0.0f && fClipTime >= State.fCurrentTime;
     bool rotationFinished = true;
     const __m128 rotationStart = _mm_set_ss(fStartTimeRotate);
     float rotationDuration = fEndTimeRotate - _mm_cvtss_f32(rotationStart);
     if (rotationDuration > 0.0f) {
         rotationFinished = false;
-        const __m128 currentTime = _mm_load_ss(&State.fTime);
+        const __m128 currentTime = _mm_load_ss(&State.fCurrentTime);
         if (_mm_comige_ss(currentTime, rotationStart)) {
             float inverseDuration = 1.0f / rotationDuration;
             const float elapsed = _mm_cvtss_f32(_mm_sub_ss(currentTime, rotationStart));
@@ -185,26 +185,26 @@ void MovementTweenerAgentTargetPosAndVel::Update(
                 deltaRotToGoal =
                     deltaRotToGoal - AlignedPoint(EndRotSpeed * (fClipTime - fEndTimeRotate));
                 MovementUtils::WrapEulerAngleVector(deltaRotToGoal);
-                float progress = (State.fTime - fStartTimeRotate - fDeltaTime) * inverseDuration;
+                float progress = (State.fCurrentTime - fStartTimeRotate - fDeltaTime) * inverseDuration;
                 if (progress >= 1.0f)
                     worldOutRotVel = ToPoint(Divide(deltaRotToGoal, fDeltaTime));
                 else
                     // The remaining rotation step uses the translation end time.
                     worldOutRotVel =
-                        ToPoint(Divide(deltaRotToGoal, Max(fEndTime - State.fTime, fDeltaTime)));
+                        ToPoint(Divide(deltaRotToGoal, Max(fEndTime - State.fCurrentTime, fDeltaTime)));
             }
         }
     }
     if (rotationFinished && clipRotation && bContinueTweeningAfterTweenerEndS_uValue_str) {
-        float deltaToEnd = fClipTime - State.fTime;
+        float deltaToEnd = fClipTime - State.fCurrentTime;
         deltaRotToGoal = deltaRotToGoal - AlignedPoint(EndRotSpeed * deltaToEnd);
         MovementUtils::WrapEulerAngleVector(deltaRotToGoal);
         worldOutRotVel = ToPoint(Divide(deltaRotToGoal, Max(deltaToEnd, fDeltaTime)));
     }
 
-    State.fTime += fDeltaTime;
-    State.Location = currentLocation;
-    State.EulerAngles = currentEuler;
+    State.fCurrentTime += fDeltaTime;
+    State.PreviousLocation = currentLocation;
+    State.PreviousEuler = currentEuler;
 
     float speed = worldOutVel.UnitizeGetLength();
     speed = Clamp(speed, 0.0f, real_43fa0000);
@@ -212,8 +212,8 @@ void MovementTweenerAgentTargetPosAndVel::Update(
     worldOutRotVel.x = Clamp(worldOutRotVel.x, -fMaxTweeningRotSpeedSC, fMaxTweeningRotSpeedSC);
     worldOutRotVel.y = Clamp(worldOutRotVel.y, -fMaxTweeningRotSpeedSC, fMaxTweeningRotSpeedSC);
     worldOutRotVel.z = Clamp(worldOutRotVel.z, -fMaxTweeningRotSpeedSC, fMaxTweeningRotSpeedSC);
-    arRetData.translation = worldOutVel * fDeltaTime;
-    arRetData.rotation = worldOutRotVel * fDeltaTime;
+    arRetData.DeltaVector = worldOutVel * fDeltaTime;
+    arRetData.DeltaRotation = worldOutRotVel * fDeltaTime;
 }
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

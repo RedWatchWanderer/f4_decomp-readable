@@ -31,11 +31,11 @@ class BGSSoundCategory;
 class BGSSoundDescriptor
 {
 public:
-    BGSSoundDescriptor() : pCategory(0), uiAlternates(0) {}
+    BGSSoundDescriptor() : pCategory(0), uiAlternateID(0) {}
     virtual ~BGSSoundDescriptor();
 
     BGSSoundCategory* pCategory;
-    unsigned int uiAlternates;
+    unsigned int uiAlternateID;
 };
 
 class BGSStandardSoundDef : public BGSSoundDescriptor

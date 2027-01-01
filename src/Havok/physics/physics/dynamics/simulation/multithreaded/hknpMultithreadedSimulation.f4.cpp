@@ -100,8 +100,8 @@ public:
 
     __forceinline NodeId addNode(hkTask* task, int multiplicity = 1)
     {
-        const NodeId id = NodeId(m_nodes.getSize());
-        Node& node = m_nodes.expandOne();
+        const NodeId id = NodeId(m_tasks.getSize());
+        Node& node = m_tasks.expandOne();
         node.m_task = task;
         node.m_multiplicity = multiplicity;
         return id;
@@ -114,7 +114,7 @@ public:
         dependency.m_child = child;
     }
 
-    hkArray<Node> m_nodes;
+    hkArray<Node> m_tasks;
     hkArray<Dependency> m_dependencies;
 };
 
@@ -178,11 +178,11 @@ public:
     __forceinline int getNumConstraints()
     {
         hknpThreadSafetyReadScope scope(m_threadSafetyCheck);
-        return m_numConstraints;
+        return m_constraintManager_m_numAllocatedConstraints;
     }
 
     hkUint8 m_data0[0x140];
-    int m_numConstraints;
+    int m_constraintManager_m_numAllocatedConstraints;
     hkUint8 m_data1[0x178 - 0x144];
     hknpBroadPhase* m_broadPhase;
     hkUint8 m_data2[0x690 - 0x180];
@@ -678,7 +678,7 @@ public:
     struct ExistingPairsSubTask
     {
         hkBlockStreamBase::Range m_range;
-        int m_cost;
+        int m_relativeCost;
         hkUint8 m_linkIndex;
         hkUint8 m_cellIndex;
         hkUint8 m_padding[10];
@@ -963,7 +963,7 @@ public:
         hkBool m_zeroNewBlocks;
         hkBool m_isLocked;
         hkBool m_spuWronglySentConsumedBlockStreamBack;
-        void* m_consumedBlocks;
+        void* m_blockStreamPpu;
         void* m_lastBlock;
         hkInplaceArrayAligned16<Block*, 24> m_blocks;
     };
@@ -1140,10 +1140,10 @@ class hknpSimulationThreadContext
 public:
     __forceinline void addCacheRange(const hkBlockStreamBase::LinkedRange& range) const
     {
-        hkBlockStreamBase::Writer& writer = m_cacheRangeWriter->m_writer;
+        hkBlockStreamBase::Writer& writer = m_commandWriter->m_writer;
         if (!range.isEmpty())
         {
-            hkBlockStreamBase::LinkedRange& head = m_cacheRangeGrid->m_entries[0];
+            hkBlockStreamBase::LinkedRange& head = m_commandGrid->m_entries[0];
             if (head.isEmpty())
             {
                 head = range;
@@ -1174,8 +1174,8 @@ public:
     hkThreadLocalBlockStreamAllocator* m_heapAllocator;
     hkThreadLocalBlockStreamAllocator* m_jacobianAllocator;
     hkUint8 m_threadData2[0x3a0 - 0x288];
-    hkBlockStreamCommandWriter* m_cacheRangeWriter;
-    hknpGrid<hkBlockStreamBase::LinkedRange>* m_cacheRangeGrid;
+    hkBlockStreamCommandWriter* m_commandWriter;
+    hknpGrid<hkBlockStreamBase::LinkedRange>* m_commandGrid;
 };
 
 class hknpSimulationContext
@@ -1219,8 +1219,8 @@ public:
 
     struct ExistingPairsSubTask
     {
-        hkBlockStreamBase::Range m_range;
-        int m_cost;
+        hkBlockStreamBase::Range m_crossGridJacobianRange;
+        int m_relativeCost;
         hkUint8 m_linkIndex;
         hkUint8 m_cellIndex;
         hkUint8 m_padding[10];
@@ -1491,7 +1491,7 @@ public:
         hkBool m_zeroNewBlocks;
         hkBool m_isLocked;
         hkBool m_spuWronglySentConsumedBlockStreamBack;
-        void* m_consumedBlocks;
+        void* m_blockStreamPpu;
         void* m_lastBlock;
         hkInplaceArrayAligned16<Block*, 24> m_blocks;
     };
@@ -1669,7 +1669,7 @@ public:
         hknpCdPairStream m_activePairStream;
         hkBlockStream<hkUint8> m_jacMovingStream;
         hkBlockStream<hkUint8> m_jacFixedStream;
-        hkBlockStream<hkUint32> m_constraintSchemaStream;
+        hkBlockStream<hkUint32> m_jacConstraintsStream;
         hkBlockStream<hkUint8> m_solverTempsStream;
     };
 
@@ -1743,7 +1743,7 @@ public:
 class hknpBodyManager
 {
 public:
-    __forceinline int getNumActiveBodies() const { return m_numActiveBodies; }
+    __forceinline int getNumActiveBodies() const { return m_activeBodyIds_m_size; }
 
     const hkArray<hknpBodyId>& getActiveBodies();
     void resetPreviousAabbsAndFlagsOfStaticBodies();
@@ -1751,7 +1751,7 @@ public:
     hkUint8 m_bodyManagerData0[0x10];
     hknpBody* m_bodies;
     hkUint8 m_bodyManagerData1[0x70 - 0x18];
-    int m_numActiveBodies;
+    int m_activeBodyIds_m_size;
     hkUint8 m_bodyManagerData2[0xc8 - 0x74];
 };
 
@@ -1814,7 +1814,7 @@ public:
     __forceinline int getNumConstraints()
     {
         hknpReadAccess access(m_threadSafetyCheck);
-        return m_numConstraints;
+        return m_constraintManager_m_numAllocatedConstraints;
     }
 
     __forceinline const hknpBodyQualityLibrary* getBodyQualityLibrary()
@@ -1831,15 +1831,15 @@ public:
 
     hkUint8 m_worldData0[0x10];
     hknpBodyManager m_bodyManager;
-    hkUint8 m_worldData1[0xe0 - 0xd8];
+    hkUint8 m_motionManager_m_bodyManager[0xe0 - 0xd8];
     hknpMotion* m_motions;
     hkUint8 m_worldData2[0x108 - 0xe8];
-    hkArray<hknpMotionId>* m_activeMotions;
+    hkArray<hknpMotionId>* m_motionManager_m_activeMotionGrid_m_data;
     hkUint8 m_worldData3[0x140 - 0x110];
-    int m_numConstraints;
+    int m_constraintManager_m_numAllocatedConstraints;
     hkUint8 m_worldData4[0x170 - 0x144];
     class hknpSpaceSplitter* m_spaceSplitter;
-    hkUint8 m_worldData4b[0x180 - 0x178];
+    hkUint8 m_broadPhase[0x180 - 0x178];
     hkUint8 m_intSpaceUtil[0x1f0 - 0x180];
     hknpCollisionCacheManager* m_collisionCacheManager;
     hkUint8 m_worldData5[0x320 - 0x1f8];
@@ -1869,10 +1869,10 @@ class hknpSimulationThreadContext
 public:
     __forceinline void addCacheRange(const hkBlockStreamBase::LinkedRange& range) const
     {
-        hkBlockStreamBase::Writer& writer = m_cacheRangeWriter->m_writer;
+        hkBlockStreamBase::Writer& writer = m_commandWriter->m_writer;
         if (!range.isEmpty())
         {
-            hkBlockStreamBase::LinkedRange& head = m_cacheRangeGrid->m_entries[0];
+            hkBlockStreamBase::LinkedRange& head = m_commandGrid->m_entries[0];
             if (head.isEmpty())
             {
                 head = range;
@@ -1897,13 +1897,13 @@ public:
 
     __forceinline void beginCacheRange()
     {
-        m_cacheRange.setStartPoint(&m_cacheRangeWriter->m_writer);
+        m_currentGridEntryRange.setStartPoint(&m_commandWriter->m_writer);
     }
 
     __forceinline void endCacheRange()
     {
-        m_cacheRange.setEndPoint(&m_cacheRangeWriter->m_writer);
-        addCacheRange(m_cacheRange);
+        m_currentGridEntryRange.setEndPoint(&m_commandWriter->m_writer);
+        addCacheRange(m_currentGridEntryRange);
     }
 
     hknpWorld* m_world;
@@ -1914,9 +1914,9 @@ public:
     hkThreadLocalBlockStreamAllocator* m_heapAllocator;
     hkThreadLocalBlockStreamAllocator* m_jacobianAllocator;
     hkUint8 m_threadData2[0x3a0 - 0x288];
-    hkBlockStreamCommandWriter* m_cacheRangeWriter;
-    hknpGrid<hkBlockStreamBase::LinkedRange>* m_cacheRangeGrid;
-    hkBlockStreamBase::LinkedRange m_cacheRange;
+    hkBlockStreamCommandWriter* m_commandWriter;
+    hknpGrid<hkBlockStreamBase::LinkedRange>* m_commandGrid;
+    hkBlockStreamBase::LinkedRange m_currentGridEntryRange;
 };
 
 class hkTaskGraph;
@@ -1984,7 +1984,7 @@ void hknpMultithreadedSimulation::solveStage2(hknpSimulationThreadContext* threa
         for (int i = 0; i < solverDataIn->m_threadData.getSize(); i++)
         {
             const hknpSolverData::ThreadData& data = solverDataIn->m_threadData[i];
-            numConstraints += data.m_constraintSchemaStream.getTotalNumElems();
+            numConstraints += data.m_jacConstraintsStream.getTotalNumElems();
             numMovingContacts += data.m_jacMovingStream.getTotalNumElems();
             numFixedContacts += data.m_jacFixedStream.getTotalNumElems();
         }
@@ -2078,7 +2078,7 @@ class hkBlockStreamBase {
 public:
   class Range {
   public:
-    void *m_block;
+    void *m_startBlock;
     int m_start;
     int m_numElements;
   };
@@ -2242,7 +2242,7 @@ public:
     }
 
     void* vtable;
-    void* m_jobQueue;
+    void* m_impl;
     int m_slabSize;
     void* m_cur;
     void* m_end;
@@ -2333,7 +2333,7 @@ public:
     }
 
     void* vtable;
-    void* m_jobQueue;
+    void* m_impl;
     int m_slabSize;
     void* m_cur;
     void* m_end;

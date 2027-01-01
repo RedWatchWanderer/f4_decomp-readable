@@ -100,9 +100,9 @@ public:
     template <class T> bool GetChunkDataStructStream(T& data);
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -246,9 +246,9 @@ bool TESGlobal::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->TESFile_GetChunkData_uint(editorID, apFile->m_chunkSize);
+            apFile->TESFile_GetChunkData_uint(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -517,11 +517,11 @@ class __declspec(novtable) TESForm {
 public:
     TESForm() { TESForm_ctor(this); }
     virtual ~TESForm();
-    TESFileArray* sourceFiles;
-    unsigned formFlags;
-    unsigned formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
+    TESFileArray* SourceFiles;
+    unsigned iFormFlags;
+    unsigned iFormID;
+    unsigned short sInGameFormFlags;
+    unsigned char cFormType;
 };
 
 template<class Char, int N> class DynamicMemoryManagementPol {};
@@ -538,7 +538,7 @@ class TESGlobal : public TESForm {
     BSStringT<char, -1, DynamicMemoryManagementPol> cFormEditorID;
     float fValue;
 public:
-    TESGlobal() : fValue(0.0f) { formType = 11; }
+    TESGlobal() : fValue(0.0f) { cFormType = 11; }
     virtual ~TESGlobal();
 };
 
@@ -592,11 +592,11 @@ ENUM_FORM_ID GetTESGlobalFactoryFormID(const IFormFactory*)
 // @f4 0x1404df670  shared/formcomponents/TESForm.h:215
 struct UnkObject {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
 void* ConcreteFormFactory_TESGlobal_11_GetFormName(UnkObject* self) {
-    return self->unk08;
+    return self->pName;
 }
 
 // @f4 0x1404df680  shared/formcomponents/TESForm.h:235
@@ -614,10 +614,10 @@ OBJECT_CATEGORY_TYPE GetTESGlobalFactoryObjectCategory(const IFormFactory*)
 // @f4 0x1404df690  shared/formcomponents/TESForm.h:233
 struct ObjectWithPointer8 {
   void *unk00;
-  void *pointer8;
+  void *pName;
 };
 
-void *ConcreteObjectFormFactory_TESGlobal_11_58_4_GetObjectName(ObjectWithPointer8 *object) { return object->pointer8; }
+void *ConcreteObjectFormFactory_TESGlobal_11_58_4_GetObjectName(ObjectWithPointer8 *object) { return object->pName; }
 
 // @f4 0x1404df6a0  shared/formcomponents/TESForm.h:234
 class IFormFactory;
@@ -642,9 +642,9 @@ class BSStringT
 public:
     void Set(const CharT* string, uint32_t length);   // copies the text; a length of 0 measures it
 
-    CharT* _data;
-    uint16_t _size;
-    uint16_t _capacity;
+    CharT* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 };
 
 // src: RTTI (TESGlobal)
@@ -655,12 +655,12 @@ public:
     bool SetFormEditorID(const char* editorID);   // SetFormEditorID (src: CommonLibF4 TESForms.h, slot 0x3B)
 
     unsigned char unknown008[0x18];
-    BSStringT<char> formEditorID;
+    BSStringT<char> cFormEditorID;
 };
 
 bool TESGlobal::SetFormEditorID(const char* apEditorID)
 {
-    formEditorID.Set(apEditorID, 0);
+    cFormEditorID.Set(apEditorID, 0);
     return true;
 }
 }   // namespace ns_TESGlobal_SetFormEditorID

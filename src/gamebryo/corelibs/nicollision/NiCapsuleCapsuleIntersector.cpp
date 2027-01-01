@@ -10,7 +10,7 @@ struct NiCapsuleCapsuleIntersector;
 struct Arg2
 {
 	char pad00[0x3c];
-	float f3c;
+	float m_kCapsule_m_fRadius;
 };
 
 struct NiCapsuleBV
@@ -39,7 +39,7 @@ NiCapsuleCapsuleIntersector* NiCapsuleCapsuleIntersector_ctor(NiCapsuleCapsuleIn
 	apThis->m_kCapsule0 = kCapsule0;
 	apThis->m_kCapsule1 = kCapsule1;
 	apThis->pVtable = NiCapsuleCapsuleIntersector_vftable;
-	float fRadiusSum = kCapsule0->m_kCapsule_m_fRadius + kCapsule1->f3c;
+	float fRadiusSum = kCapsule0->m_kCapsule_m_fRadius + kCapsule1->m_kCapsule_m_fRadius;
 	apThis->m_fParameter0 = 0x7f7fffff;
 	apThis->m_fParameter1 = 0x7f7fffff;
 	apThis->m_fInvRadiusSumSqr = 1.0f / (fRadiusSum * fRadiusSum);
@@ -78,13 +78,13 @@ struct S_00eaee50_Shape
 {
     int unk00;
     int unk04;
-    int unk08;
-    int unk0C;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1C;
-    int field20;
+    int m_kCenter_x;
+    int m_kCenter_y;
+    int m_kCenter_z;
+    int m_kAxis_x;
+    int m_kAxis_y;
+    int m_kAxis_z;
+    int m_fExtent;
     NiCapsule m_kLine;
 };
 
@@ -94,24 +94,24 @@ struct S_00eaee50
 {
     int unk00;
     int unk04;
-    int unk08;
-    int unk0C;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1C;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2C;
-    int unk30;
-    int unk34;
+    int m_fMaxTime;
+    int m_fDerivativeTimeStep;
+    int m_fInvDerivativeTimeStep;
+    int m_fPseudodistanceThreshold;
+    int m_iMaxIterations;
+    int m_eIntersectionType;
+    int m_fContactTime;
+    int m_kContactPoint_x;
+    int m_kContactPoint_y;
+    int m_kContactPoint_z;
+    int m_kContactNormal_x;
+    int m_kContactNormal_y;
     void* field38;
-    S_00eaee50_Shape* m_pkShapeA;
-    S_00eaee50_Shape* m_pkShapeB;
-    float m_fScale;
-    float m_fParamA;
-    float m_fParamB;
+    S_00eaee50_Shape* m_kCapsule0;
+    S_00eaee50_Shape* m_kCapsule1;
+    float m_fInvRadiusSumSqr;
+    float m_fParameter0;
+    float m_fParameter1;
 
     float NiCapsuleCapsuleIntersector_Pseudodistance(const NiPoint3& kOffsetA, const NiPoint3& kOffsetB, float fTime);
 };
@@ -120,15 +120,15 @@ float S_00eaee50::NiCapsuleCapsuleIntersector_Pseudodistance(const NiPoint3& kV0
 
 {
 
-    NiCapsule kSegment0 = m_pkShapeA->m_kLine;
+    NiCapsule kSegment0 = m_kCapsule0->m_kLine;
 
-    NiCapsule kSegment1 = m_pkShapeB->m_kLine;
+    NiCapsule kSegment1 = m_kCapsule1->m_kLine;
 
     kSegment0.m_kSegment += kV0 * fTime;
 
     kSegment1.m_kSegment += kV1 * fTime;
 
-    return NiSqrDistance_Compute_NiSegment(kSegment0, kSegment1, &m_fParamA, &m_fParamB) * m_fScale - 1.0f;
+    return NiSqrDistance_Compute_NiSegment(kSegment0, kSegment1, &m_fParameter0, &m_fParameter1) * m_fInvRadiusSumSqr - 1.0f;
 
 }
 

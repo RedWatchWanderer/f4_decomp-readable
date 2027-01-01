@@ -55,32 +55,32 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallArrayStorage* allocator);
 struct BSISoundDescriptor::Resolution
 {
     ID resource;
-    uint32_t playbackFlags;
-    uint32_t volume;
-    uint32_t frequency;
-    uint64_t distanceRange;
+    uint32_t uiSourceID;
+    uint32_t uiAlternateID;
+    uint32_t uiFlags;
+    uint64_t pPlayback;
     __m128i outputCharacteristics;
-    SmallArrayStorage storage;
+    SmallArrayStorage MonitorsA_ExtendedBuffer;
     BSTArrayBase array;
 
     void Init(const char* path)
     {
         BSResource_ID_ctor_char_BSResourceID(&resource, path);
-        storage.capacity = 0;
-        playbackFlags = 0;
-        volume = 0;
-        frequency = 0;
-        distanceRange = 0;
+        MonitorsA_ExtendedBuffer.capacity = 0;
+        uiSourceID = 0;
+        uiAlternateID = 0;
+        uiFlags = 0;
+        pPlayback = 0;
         outputCharacteristics = _mm_setzero_si128();
-        storage.localStorage = 1;
+        MonitorsA_ExtendedBuffer.localStorage = 1;
         BSTArrayBase_ctor(&array);
     }
 
     void Clear()
     {
-        if (storage.localStorage || storage.allocation)
+        if (MonitorsA_ExtendedBuffer.localStorage || MonitorsA_ExtendedBuffer.allocation)
         {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&storage);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&MonitorsA_ExtendedBuffer);
             array.size = 0;
         }
         BSTArrayBase_dtor(&array);
@@ -458,11 +458,11 @@ struct SoundEntry
 struct SoundRequest
 {
     char pad00[0x48];
-    uint32_t keyLow;  // 48
+    uint32_t File_uiFile;  // 48
     uint32_t pad4C;
-    uint32_t keyHigh;  // 50
+    uint32_t File_uiDir;  // 50
     char pad54[0x9C - 0x54];
-    uint32_t id;  // 9C
+    uint32_t uiSourceID;  // 9C
 };
 
 extern BSAudio* tPlatformInstanceS;
@@ -474,9 +474,9 @@ void OverrideCacheValues(BSGameSound* sound, SoundParams* params);
 void PendingIOComplete(SoundRequest* apSound, bool abSucceeded)
 {
     BSTArray<SoundEntry>& entries = PendingIOA;
-    uint32_t id = apSound->id;
-    uint32_t keyHigh = apSound->keyHigh;
-    uint32_t keyLow = apSound->keyLow;
+    uint32_t id = apSound->uiSourceID;
+    uint32_t keyHigh = apSound->File_uiDir;
+    uint32_t keyLow = apSound->File_uiFile;
     bool found = false;
     BSTArray<SoundEntry>::iterator it = entries.begin();
     while (!found && it != entries.end()) {

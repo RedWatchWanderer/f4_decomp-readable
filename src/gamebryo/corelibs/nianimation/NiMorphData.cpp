@@ -26,11 +26,11 @@ void NiMorphData_LinkObject(void)
 namespace ns_NiMorphData_RegisterStreamables {
 
 // src: modding community (Gamebryo NiMorphData::MorphTarget: 32 bytes, its frame name at +0x08)
-struct NiMorphTarget {
-    void* unk00;
-    BSFixedString frameName;  // 08
+struct NiMorphData_MorphTarget {
+    void* m_aTargetVerts;
+    BSFixedString m_kName;  // 08
     void* unk10;
-    void* unk18;
+    void* m_spLegacyInterpolator;
 };
 
 // src: RTTI (.?AVNiMorphData@@); fields from this function, names from the modding community (Gamebryo)
@@ -38,12 +38,12 @@ class NiMorphData {
 public:
     virtual ~NiMorphData();
 
-    NiMorphTarget* GetMorph(uint32_t index) { return index < morphCount ? &morphs[index] : 0; }
+    NiMorphData_MorphTarget* GetMorph(uint32_t index) { return index < m_uiNumTargets ? &m_aMorphTargets[index] : 0; }
 
     void* unk08;
-    uint32_t morphCount;    // 10
+    uint32_t m_uiNumTargets;    // 10
     uint32_t m_uiNumVertsPerTarget;
-    NiMorphTarget* morphs;  // 18
+    NiMorphData_MorphTarget* m_aMorphTargets;  // 18
 };
 
 bool NiObject_RegisterStreamables(NiMorphData* data, NiStream& stream);  // NiObject::RegisterStreamables
@@ -55,8 +55,8 @@ bool RegisterStreamables(NiMorphData* data, NiStream& stream)
     if (!NiObject_RegisterStreamables(data, stream)) {
         return false;
     }
-    for (uint32_t ui = 0; ui < data->morphCount; ++ui) {
-        stream.RegisterFixedString(data->GetMorph(ui)->frameName);
+    for (uint32_t ui = 0; ui < data->m_uiNumTargets; ++ui) {
+        stream.RegisterFixedString(data->GetMorph(ui)->m_kName);
     }
     return true;
 }
@@ -96,16 +96,16 @@ static inline void WriteByte(NiStream* stream, uint8_t value)
 }
 
 struct MorphTarget {
-    void* values;
+    void* m_aTargetVerts;
     uint8_t m_uiAbsoluteCurrentPos[0x18];
 };
 
 struct NiMorphData {
     uint8_t field00[0x10];
-    uint32_t count;             // 0x10
-    uint32_t valueCount;        // 0x14
-    MorphTarget* targets;  // 0x18
-    uint8_t flag;               // 0x20
+    uint32_t m_uiNumTargets;             // 0x10
+    uint32_t m_uiNumVertsPerTarget;        // 0x14
+    MorphTarget* m_aMorphTargets;  // 0x18
+    uint8_t m_bRelativeTargets;               // 0x20
 };
 
 void NiObject_SaveBinary(NiMorphData* self, NiStream* stream);
@@ -114,15 +114,15 @@ void NiStream_SaveFixedString(NiStream* stream, void* data);
 void NiMorphData_SaveBinary(NiMorphData* self, NiStream& stream)
 {
     NiObject_SaveBinary(self, &stream);
-    WriteBytes(&stream, &self->count, 4);
-    WriteBytes(&stream, &self->valueCount, 4);
-    WriteByte(&stream, self->flag);
-    for (uint32_t uiI = 0; uiI < self->count; ++uiI) {
-        MorphTarget* target = &self->targets[uiI];
-        uint32_t n = self->valueCount;
+    WriteBytes(&stream, &self->m_uiNumTargets, 4);
+    WriteBytes(&stream, &self->m_uiNumVertsPerTarget, 4);
+    WriteByte(&stream, self->m_bRelativeTargets);
+    for (uint32_t uiI = 0; uiI < self->m_uiNumTargets; ++uiI) {
+        MorphTarget* target = &self->m_aMorphTargets[uiI];
+        uint32_t n = self->m_uiNumVertsPerTarget;
         NiStream_SaveFixedString(&stream, target->m_uiAbsoluteCurrentPos);
         if (n != 0)
-            WriteBytes(&stream, target->values, n * 12);
+            WriteBytes(&stream, target->m_aTargetVerts, n * 12);
     }
 }
 }   // namespace ns_NiMorphData_SaveBinary
@@ -145,10 +145,10 @@ public:
     public:
         bool IsEqual(MorphTarget* pkTarget, unsigned int uiNumVerts);
 
-        float* m_pfVertices;    // 0x00
-        float* m_pfNormals;     // 0x08
+        float* m_aTargetVerts;    // 0x00
+        float* m_kName;     // 0x08
         float* m_pfBinormals;   // 0x10
-        float* m_pfTangents;    // 0x18
+        float* m_spLegacyInterpolator;    // 0x18
     };
 
     virtual bool IsEqual(NiObject* pkObject);
@@ -455,14 +455,14 @@ struct NiStream
 struct MorphTarget
 {
     NiPoint3* m_aTargetVerts; // 0x00
-    uint8_t              header[8]; // 0x08
+    uint8_t              m_kName[8]; // 0x08
 
     void NiMorphData_MorphTarget_LoadBinary(NiStream& stream, uint32_t count);
 };
 
 void MorphTarget::NiMorphData_MorphTarget_LoadBinary(NiStream& kStream, uint32_t uiNumVerts)
 {
-    kStream.NiStream_LoadFixedString(header);
+    kStream.NiStream_LoadFixedString(m_kName);
     m_aTargetVerts = new NiPoint3[uiNumVerts];
     kStream.ReadBytes(m_aTargetVerts, (uiNumVerts * 3) * sizeof(float));
 }
@@ -504,13 +504,13 @@ struct MorphTarget
     void NiMorphData_MorphTarget_SaveBinary(NiStream& stream, uint32_t count);
 
     NiPoint3* m_aTargetVerts;       // 0x00
-    char value08[0x8];      // 0x08
+    char m_kName[0x8];      // 0x08
 };
 
 // Saves the 0x08 value, then the points of the buffer.
 void MorphTarget::NiMorphData_MorphTarget_SaveBinary(NiStream& kStream, uint32_t uiNumVerts)
 {
-    NiStream_SaveFixedString(&kStream, value08);
+    NiStream_SaveFixedString(&kStream, m_kName);
     if (uiNumVerts)
         kStream.ReadArray(m_aTargetVerts, uiNumVerts * sizeof(NiPoint3));
 }
@@ -733,38 +733,38 @@ struct RecordArray
 {
     const void* dispatch;
     void* allocator;
-    uint32_t count;
-    uint32_t capacity;
-    Record* records;
+    uint32_t m_uiNumTargets;
+    uint32_t m_uiNumVertsPerTarget;
+    Record* m_aMorphTargets;
 
     Record* NiMorphData_GetTarget(uint32_t uiIndex) const;
 };
 
 Record* RecordArray::NiMorphData_GetTarget(uint32_t uiIndex) const
 {
-    if (uiIndex < count)
-        return records + uiIndex;
+    if (uiIndex < m_uiNumTargets)
+        return m_aMorphTargets + uiIndex;
     return 0;
 }
 
 // @f4 0x141c40250  gamebryo/corelibs/nianimation/NiMorphData.inl:23
 struct Triple_141c40250
 {
-    uint32_t a, b, c;
+    uint32_t x, y, z;
 };
 
 struct TripleArray_141c40250
 {
-    uint32_t* data;
+    uint32_t* m_aTargetVerts;
 };
 
 Triple_141c40250* NiMorphData_MorphTarget_GetTargetVert(TripleArray_141c40250* array, Triple_141c40250* out, uint32_t uiIndex)
 {
     uint64_t i = (uint64_t)uiIndex * 3;
-    uint32_t* d = array->data;
-    out->a = d[i];
-    out->b = d[i + 1];
-    out->c = d[i + 2];
+    uint32_t* d = array->m_aTargetVerts;
+    out->x = d[i];
+    out->y = d[i + 1];
+    out->z = d[i + 2];
     return out;
 }
 
@@ -779,17 +779,17 @@ struct UnknownRecord
 {
     int unk00;
     int unk04;
-    int unk08;
+    int m_uiRefCount;
     int unk0c;
-    int unk10;
-    int unk14;
+    int m_uiNumTargets;
+    int m_uiNumVertsPerTarget;
     int unk18;
     int unk1c;
-    unsigned char unk20;
+    unsigned char m_bRelativeTargets;
 };
 void NiMorphData_SetRelativeTargets(UnknownRecord* record, unsigned char bRelativeTargets)
 {
-    record->unk20 = bRelativeTargets;
+    record->m_bRelativeTargets = bRelativeTargets;
 }
 
 // @f4 0x142af1ab0  gamebryo/corelibs/nianimation/NiMorphData.cpp:23

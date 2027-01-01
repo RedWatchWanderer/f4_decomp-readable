@@ -97,13 +97,13 @@ public:
     virtual ~NiFloatData();
 
     uint32_t m_uiNumKeys;
-    NiFloatKey* m_pKeys;
+    NiFloatKey* m_pkKeys;
     int32_t m_eType;
 };
 
 // src: RTTI (NiFloatData vtable, then NiRefObject's)
 NiFloatData::~NiFloatData()
 {
-    if (m_pKeys)
-        NiAnimationKey_ms_deletes[m_eType](m_pKeys);
+    if (m_pkKeys)
+        NiAnimationKey_ms_deletes[m_eType](m_pkKeys);
 }

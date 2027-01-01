@@ -78,7 +78,7 @@ class hkbCharacter
 {
 public:
     char pad00[0x30];
-    hkbGeneratorOutput* m_poseLocal;
+    hkbGeneratorOutput* m_generatorOutput;
     char pad38[0x80];
     hkbEventQueue* m_eventQueue;
 };
@@ -172,7 +172,7 @@ void BSDistTriggerModifier::modify(const hkbContext& context, hkbGeneratorOutput
         }
     }
 
-    hkbGeneratorOutput::Tracks* tracks = context.m_character->m_poseLocal->m_tracks;
+    hkbGeneratorOutput::Tracks* tracks = context.m_character->m_generatorOutput->m_tracks;
     const hkVector4f& pos = *reinterpret_cast<const hkVector4f*>(reinterpret_cast<const char*>(tracks) + tracks->m_worldFromModelOffset);
     hkVector4f delta;
     delta.setSub(m_targetPosition, pos);

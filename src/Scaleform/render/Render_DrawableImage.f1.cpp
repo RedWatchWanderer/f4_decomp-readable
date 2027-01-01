@@ -378,7 +378,7 @@ class Image : public ImageBase
 {
     Texture* pTexture;
     ImageUpdateSync* pUpdateSync;
-    Matrix2x4<float>* pMatrix;
+    Matrix2x4<float>* pInverseMatrix;
 };
 
 struct DICommand;
@@ -507,12 +507,12 @@ struct PixelDissolveOutput
 struct DICommand_PixelDissolve : DICommand
 {
     DrawableImage* pSource;
-    long SourceBounds[4];
+    long SourceRect[4];
     Point<long> DestPoint;
     unsigned int RandomSeed;
     unsigned int NumPixels;
     Color Fill;
-    unsigned int* pResult;
+    unsigned int* Result;
 
     void Init(
         DrawableImage* image, DrawableImage* source, const Rect<long>& sourceRect,
@@ -528,24 +528,24 @@ struct DICommand_PixelDissolve : DICommand
         if (source)
             source->AddRef();
         pSource = source;
-        SourceBounds[0] = sourceRect.x1;
-        SourceBounds[1] = sourceRect.y1;
-        SourceBounds[2] = sourceRect.x2;
-        SourceBounds[3] = sourceRect.y2;
+        SourceRect[0] = sourceRect.x1;
+        SourceRect[1] = sourceRect.y1;
+        SourceRect[2] = sourceRect.x2;
+        SourceRect[3] = sourceRect.y2;
         DestPoint.x = destPoint.x;
         DestPoint.y = destPoint.y;
         RandomSeed = randomSeed;
         NumPixels = numPixels;
         Fill.Raw = fill.Raw;
-        pResult = &output.Seed;
+        Result = &output.Seed;
     }
 
     void SetSourceBounds(long left, long top, long right, long bottom)
     {
-        SourceBounds[0] = left;
-        SourceBounds[1] = top;
-        SourceBounds[2] = right;
-        SourceBounds[3] = bottom;
+        SourceRect[0] = left;
+        SourceRect[1] = top;
+        SourceRect[2] = right;
+        SourceRect[3] = bottom;
     }
 
     void ReleaseImages()
@@ -586,7 +586,7 @@ unsigned int DrawableImage::PixelDissolve(
             queued->pSource = cmd.pSource;
 
             queued->SetSourceBounds(
-                cmd.SourceBounds[0], cmd.SourceBounds[1], cmd.SourceBounds[2], cmd.SourceBounds[3]);
+                cmd.SourceRect[0], cmd.SourceRect[1], cmd.SourceRect[2], cmd.SourceRect[3]);
 
             const long x = cmd.DestPoint.x;
             const long y = cmd.DestPoint.y;
@@ -595,7 +595,7 @@ unsigned int DrawableImage::PixelDissolve(
             queued->RandomSeed = cmd.RandomSeed;
             queued->NumPixels = cmd.NumPixels;
             queued->Fill.Raw = cmd.Fill.Raw;
-            queued->pResult = cmd.pResult;
+            queued->Result = cmd.Result;
         }
 
         // src: reasoned name for the synchronous command capability.

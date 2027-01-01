@@ -203,19 +203,19 @@ template class hkArrayBase<hkObjectSerialize::GlobalFixup>;
 
 // @f4 0x141a9cc10  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkObjectSerialize_GlobalFixup_reserve {
-struct HashTable
+struct hkArrayBase_hkObjectSerialize_GlobalFixup
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
+void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArrayBase_hkObjectSerialize_GlobalFixup* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkObjectSerialize_GlobalFixup_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
+HashSlot* hkArrayBase_hkObjectSerialize_GlobalFixup_reserve(hkArrayBase_hkObjectSerialize_GlobalFixup* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -236,23 +236,23 @@ namespace ns_hkArrayBase_hkObjectSerialize_LocalFixup_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkObjectSerialize_LocalFixup
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkObjectSerialize_LocalFixup_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkObjectSerialize_LocalFixup_reserve(hkArrayBase_hkObjectSerialize_LocalFixup* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -262,7 +262,7 @@ LocalHashSlot* hkArrayBase_hkObjectSerialize_LocalFixup_reserve(LocalHashTable* 
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -415,25 +415,25 @@ hkObjectSerialize::GlobalFixup& hkArray<hkObjectSerialize::GlobalFixup, hkContai
 
 // @f4 0x141a9ce50  Havok/common/base/container/pointermap/hkpointermap.h:179
 namespace ns_hkPointerMap_void_hkClass_hkContainerHeapAllocator_hasKey {
-struct Object;
-struct Object2;
+struct hkPointerMap_void_ptr_hkClass_ptr;
+struct hkBool;
 
-struct Object
+struct hkPointerMap_void_ptr_hkClass_ptr
 {
     uint8_t pad0[0xc];
-    int mc; // +0xc
+    int m_map_m_hashMod; // +0xc
 };
 
-struct Object2
+struct hkBool
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 int hkMapBase_findKey_uint64(void*, void*, void*);
 
-void* hkPointerMap_void_hkClass_hkContainerHeapAllocator_hasKey(Object* apArg1, Object2* apArg2, void* key)
+void* hkPointerMap_void_hkClass_hkContainerHeapAllocator_hasKey(hkPointerMap_void_ptr_hkClass_ptr* apArg1, hkBool* apArg2, void* key)
 {
-    apArg2->m0 = (hkMapBase_findKey_uint64(apArg1, key, key) <= apArg1->mc);
+    apArg2->m_bool = (hkMapBase_findKey_uint64(apArg1, key, key) <= apArg1->m_map_m_hashMod);
     return apArg2;
 }
 }   // namespace ns_hkPointerMap_void_hkClass_hkContainerHeapAllocator_hasKey

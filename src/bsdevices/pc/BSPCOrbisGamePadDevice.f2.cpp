@@ -14,15 +14,15 @@ extern void BSGamepadDevice_ProcessThumbstickValue(BSGamepadDevice *self, int ai
 extern void BSInputDevice_CreateButtonEvent(BSInputDevice *self, int aiButtonID, float afDelta, float afPrevValue, float afCurrValue);
 extern void ThumbstickDirectionHandler_HandleThumbstickEvent(ThumbstickDirectionHandler *self, float afPollDelta, float afX, float afY, void * arPrevDir, void * arCurrDir);
 extern void BSInputEventQueue_AddThumbstickEvent(BSInputEventQueue *self, int aDeviceID, int aeID, float afXValue, float afYValue, int aePrevDir, int aeCurrDir);
-struct PadState {
+struct BSGamepadDevice_GamepadState_ScePadData {
     unsigned buttons;
-    unsigned char lx, ly, rx, ry, l2, r2;
+    unsigned char HWState_leftStick_x, HWState_leftStick_y, HWState_rightStick_x, HWState_rightStick_y, HWState_analogButtons_l2, HWState_analogButtons_r2;
     char sensorData[66];
     bool connected;
     char deviceData[43];
-    float leftTrigger, rightTrigger, leftX, leftY, rightX, rightY;
+    float fLTriggerNormVal, fRTriggerNormVal, fLXAxisNormVal, fLYAxisNormVal, fRXAxisNormVal, fRYAxisNormVal;
 };
-extern int scePadReadState(int, PadState*);
+extern int scePadReadState(int, BSGamepadDevice_GamepadState_ScePadData*);
 extern void scePadClose(int);
 extern bool bGamepadEnable_G_uValue_str;
 extern int buttonMapA[14];
@@ -36,56 +36,56 @@ struct DelegateMethods {
 struct Delegate { DelegateMethods *methods; };
 class BSPCOrbisGamepadDevice : public BSGamepadDevice {
 public:
-    char deviceHeader[4];
-    int id;
+    char eDeviceType[4];
+    int _DeviceID;
     char inputState[96];
-    ThumbstickDirectionHandler leftHandler, rightHandler;
-    unsigned gamepadIndex;
+    ThumbstickDirectionHandler LTDirectionHandler, RTDirectionHandler;
+    unsigned iForceGamepadID;
     bool connected;
-    Delegate *delegate;
-    PadState PrevState, CurrState;
+    Delegate *pGamepadDeviceHandler;
+    BSGamepadDevice_GamepadState_ScePadData PrevState, CurrState;
     virtual void Poll(float);
 };
 
 // src: PC_PDB_2019 0x141b33890
 void BSPCOrbisGamepadDevice::Poll(float afPollDelta) {
     memcpy_s(&PrevState, sizeof(PrevState), &CurrState, sizeof(CurrState));
-    if (id <= 0 || !bGamepadEnable_G_uValue_str || scePadReadState(id, &CurrState)) return;
+    if (_DeviceID <= 0 || !bGamepadEnable_G_uValue_str || scePadReadState(_DeviceID, &CurrState)) return;
     connected = CurrState.connected;
     if (connected) {
         for (unsigned i = 0; i < 14; ++i)
             BSInputDevice_CreateButtonEvent_bool(this, buttonMapA[i], afPollDelta, (PrevState.buttons & buttonMapA[i]) != 0, (CurrState.buttons & buttonMapA[i]) != 0);
-        int leftTrigger = CurrState.l2, rightTrigger = CurrState.r2;
-        CurrState.leftTrigger = BSGamepadDevice_NormalizeTriggerValue(this, leftTrigger, fTriggerDeadzone_G_uValue_str);
-        CurrState.rightTrigger = BSGamepadDevice_NormalizeTriggerValue(this, rightTrigger, fTriggerDeadzone_G_uValue_str);
+        int leftTrigger = CurrState.HWState_analogButtons_l2, rightTrigger = CurrState.HWState_analogButtons_r2;
+        CurrState.fLTriggerNormVal = BSGamepadDevice_NormalizeTriggerValue(this, leftTrigger, fTriggerDeadzone_G_uValue_str);
+        CurrState.fRTriggerNormVal = BSGamepadDevice_NormalizeTriggerValue(this, rightTrigger, fTriggerDeadzone_G_uValue_str);
         {
-            int x = CurrState.lx, y = CurrState.ly;
+            int x = CurrState.HWState_leftStick_x, y = CurrState.HWState_leftStick_y;
             if (y >= 111 && y <= 145) y = 128;
             if (x > 110 && x < 146) x = 128;
-            BSGamepadDevice_ProcessThumbstickValue(this, x, y, fLThumbDeadzone_G_uValue_str, fLThumbDeadzoneMax_G_uValue_str, CurrState.leftX, CurrState.leftY);
+            BSGamepadDevice_ProcessThumbstickValue(this, x, y, fLThumbDeadzone_G_uValue_str, fLThumbDeadzoneMax_G_uValue_str, CurrState.fLXAxisNormVal, CurrState.fLYAxisNormVal);
         }
         {
-            int x = CurrState.rx, y = CurrState.ry;
+            int x = CurrState.HWState_rightStick_x, y = CurrState.HWState_rightStick_y;
             if (y >= 111 && y <= 145) y = 128;
             if (x > 110 && x < 146) x = 128;
-            BSGamepadDevice_ProcessThumbstickValue(this, x, y, fRThumbDeadzone_G_uValue_str, fRThumbDeadzoneMax_G_uValue_str, CurrState.rightX, CurrState.rightY);
+            BSGamepadDevice_ProcessThumbstickValue(this, x, y, fRThumbDeadzone_G_uValue_str, fRThumbDeadzoneMax_G_uValue_str, CurrState.fRXAxisNormVal, CurrState.fRYAxisNormVal);
         }
-        BSInputDevice_CreateButtonEvent(this, 9, afPollDelta, PrevState.leftTrigger, CurrState.leftTrigger);
-        BSInputDevice_CreateButtonEvent(this, 10, afPollDelta, PrevState.rightTrigger, CurrState.rightTrigger);
-        if (PrevState.leftX != 0 || PrevState.leftY != 0 || CurrState.leftX != 0 || CurrState.leftY != 0) {
+        BSInputDevice_CreateButtonEvent(this, 9, afPollDelta, PrevState.fLTriggerNormVal, CurrState.fLTriggerNormVal);
+        BSInputDevice_CreateButtonEvent(this, 10, afPollDelta, PrevState.fRTriggerNormVal, CurrState.fRTriggerNormVal);
+        if (PrevState.fLXAxisNormVal != 0 || PrevState.fLYAxisNormVal != 0 || CurrState.fLXAxisNormVal != 0 || CurrState.fLYAxisNormVal != 0) {
             int eprevDir = DV_NONE, ecurrDir = DV_NONE;
-            ThumbstickDirectionHandler_HandleThumbstickEvent(&leftHandler, afPollDelta, CurrState.leftX, CurrState.leftY, &eprevDir, &ecurrDir);
-            BSInputEventQueue_AddThumbstickEvent(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue, id, ThumbstickEvent::TI_LEFT, CurrState.leftX, CurrState.leftY, eprevDir, ecurrDir);
+            ThumbstickDirectionHandler_HandleThumbstickEvent(&LTDirectionHandler, afPollDelta, CurrState.fLXAxisNormVal, CurrState.fLYAxisNormVal, &eprevDir, &ecurrDir);
+            BSInputEventQueue_AddThumbstickEvent(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue, _DeviceID, ThumbstickEvent::TI_LEFT, CurrState.fLXAxisNormVal, CurrState.fLYAxisNormVal, eprevDir, ecurrDir);
         }
-        if (PrevState.rightX != 0 || PrevState.rightY != 0 || CurrState.rightX != 0 || CurrState.rightY != 0) {
+        if (PrevState.fRXAxisNormVal != 0 || PrevState.fRYAxisNormVal != 0 || CurrState.fRXAxisNormVal != 0 || CurrState.fRYAxisNormVal != 0) {
             int eprevDir = DV_NONE, ecurrDir = DV_NONE;
-            ThumbstickDirectionHandler_HandleThumbstickEvent(&rightHandler, afPollDelta, CurrState.rightX, CurrState.rightY, &eprevDir, &ecurrDir);
-            BSInputEventQueue_AddThumbstickEvent(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue, id, ThumbstickEvent::TI_RIGHT, CurrState.rightX, CurrState.rightY, eprevDir, ecurrDir);
+            ThumbstickDirectionHandler_HandleThumbstickEvent(&RTDirectionHandler, afPollDelta, CurrState.fRXAxisNormVal, CurrState.fRYAxisNormVal, &eprevDir, &ecurrDir);
+            BSInputEventQueue_AddThumbstickEvent(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue, _DeviceID, ThumbstickEvent::TI_RIGHT, CurrState.fRXAxisNormVal, CurrState.fRYAxisNormVal, eprevDir, ecurrDir);
         }
     } else {
         memset(&CurrState, 0, sizeof(CurrState));
-        if (id > 0) scePadClose(id);
-        delegate->methods->Disconnect(delegate);
+        if (_DeviceID > 0) scePadClose(_DeviceID);
+        pGamepadDeviceHandler->methods->Disconnect(pGamepadDeviceHandler);
     }
 }
 }   // namespace ns_BSPCOrbisGamepadDevice_Poll
@@ -95,8 +95,8 @@ void BSPCOrbisGamepadDevice::Poll(float afPollDelta) {
 // src: reasoned (the rumble strengths, one byte each)
 struct Rumble
 {
-    uint8_t low;
-    uint8_t high;
+    uint8_t largeMotor;
+    uint8_t smallMotor;
 };
 
 void scePadSetVibration(uint32_t handle, Rumble* rumble);
@@ -108,7 +108,7 @@ public:
     void SetVibration(float afBigMotor, float afSmallMotor);
 
     uint8_t  unk00[0xC];
-    uint32_t handle; // 0x0C
+    uint32_t _DeviceID; // 0x0C
 };
 
 // Virtual slot 6: sets the rumble (each strength 0..1, scaled to a byte and clamped).
@@ -125,7 +125,7 @@ void BSPCOrbisGamepadDevice::SetVibration(float afBigMotor, float afSmallMotor)
     else if (afSmallMotor < 0.0f)
         afSmallMotor = 0.0f;
     Rumble param;
-    param.low = (uint8_t)afBigMotor;
-    param.high = (uint8_t)afSmallMotor;
-    scePadSetVibration(handle, &param);
+    param.largeMotor = (uint8_t)afBigMotor;
+    param.smallMotor = (uint8_t)afSmallMotor;
+    scePadSetVibration(_DeviceID, &param);
 }

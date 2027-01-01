@@ -150,12 +150,12 @@ struct Object4
 struct Object5
 {
     uint8_t pad0[0x50];
-    int m50;
+    int uiCurrentInstanceID;
 };
 
-struct StackObj20
+struct BSStringT_char_1
 {
-    Object4* m0;
+    Object4* pString;
     int m8;
 };
 
@@ -171,7 +171,7 @@ void** BSFixedStringCS_operator_shl(void*, void*);
 
 void* HUDNotificationEvent_ctor_BSFixedString_TESQuest(HUDNotificationEvent* apThis, void* arMessageType, TESQuest& arQuest)
 {
-    StackObj20 tempTitleString;
+    BSStringT_char_1 tempTitleString;
     BSFixedString_ctor_2(apThis, arMessageType);
     BSFixedStringCS_ctor(&apThis->m8);
     int bSuppress = 0;
@@ -182,20 +182,20 @@ void* HUDNotificationEvent_ctor_BSFixedString_TESQuest(HUDNotificationEvent* apT
     apThis->SuppressNotification = 0;
     TESFullName* sub = (TESFullName*)&arQuest.m28;
     void* result3 = sub->GetFullName();
-    tempTitleString.m0 = 0;
+    tempTitleString.pString = 0;
     tempTitleString.m8 = 0;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&tempTitleString, result3, 0);
-    if (tempTitleString.m0 == 0 || tempTitleString.m0->m0 == 0)
+    if (tempTitleString.pString == 0 || tempTitleString.pString->m0 == 0)
     {
         bSuppress = 1;
     }
     *(char*)&apThis->SuppressNotification = (char)bSuppress;
     if ((char)bSuppress == 0)
     {
-        BGSQuestInstanceText_ParseString(&tempTitleString, apThis->pQuest, apThis->pQuest->m50);
-        BSFixedStringCS_operator_shl(&apThis->m8, (tempTitleString.m0 != 0 ? (void*)(tempTitleString.m0) : (void*)("")));
+        BGSQuestInstanceText_ParseString(&tempTitleString, apThis->pQuest, apThis->pQuest->uiCurrentInstanceID);
+        BSFixedStringCS_operator_shl(&apThis->m8, (tempTitleString.pString != 0 ? (void*)(tempTitleString.pString) : (void*)("")));
     }
-    Object4* pTemp = tempTitleString.m0;
+    Object4* pTemp = tempTitleString.pString;
     if (pTemp != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -260,7 +260,7 @@ public:
 
 template <class T>
 struct BSTOptional {
-    T value;                 // 0x00
+    T AlignedBuffer;                 // 0x00
     bool hasValue;           // 0x10
     unsigned char pad[3];
     BSTOptional() : hasValue(false) {}
@@ -368,7 +368,7 @@ class BSFixedString
 public:
     BSFixedString(const BSFixedString& other) throw();
 
-    const char* data;
+    const char* pData;
 };
 
 class BSFixedStringCS
@@ -377,7 +377,7 @@ public:
     BSFixedStringCS(const char* text) throw();
     uint32_t QLength() const throw();
 
-    const char* data;
+    const char* pData;
 };
 
 extern BSFixedString HUDCRC32_HDT_LOCATION_DISCOVERED;
@@ -389,11 +389,11 @@ struct BSTOptional
 {
     BSTOptional(const T& value) throw() : hasValue(false)
     {
-        new (&storage) T(value);
+        new (&AlignedBuffer) T(value);
         hasValue = true;
     }
 
-    T storage;
+    T AlignedBuffer;
     bool hasValue;
 };
 
@@ -518,7 +518,7 @@ namespace ns_HUDNotificationEvents_lambda_0d555866_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -530,11 +530,11 @@ bool HUDNotificationEvents_lambda_0d555866_operator_call(void* context, Entry** 
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

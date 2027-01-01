@@ -286,9 +286,9 @@ private:
 
 public:
     uint32_t unk00;
-    BSSpinLock lock;          // +0x04
+    BSSpinLock ManagerLock;          // +0x04
     uint8_t unk0c[0x14];
-    uint32_t count;           // +0x20
+    uint32_t listData_iSize;           // +0x20
 };
 }
 
@@ -297,8 +297,8 @@ public:
 void Explosion::Manager::RemoveAll()
 {
     MemoryContextScope context(0x5d);
-    BSAutoLock<BSSpinLock> guard(lock);
-    while (count) {
+    BSAutoLock<BSSpinLock> guard(ManagerLock);
+    while (listData_iSize) {
         RemoveAtChecked(0);
     }
 }
@@ -571,7 +571,7 @@ public:
 		struct TransientRefData
 		{
 			BSPointerHandle<TESObjectREFR> hRef;
-			float fTimer;
+			float fDelay;
 		};
 
 		void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);
@@ -602,7 +602,7 @@ void Explosion::Manager::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 			}
 			apSaveGameBuffer->SaveFormID(spRef, 0);
 		}
-		apSaveGameBuffer->SaveData(rData.fTimer);
+		apSaveGameBuffer->SaveData(rData.fDelay);
 	}
 }
 }   // namespace ns_Explosion_Manager_SaveGame
@@ -620,7 +620,7 @@ static inline void MoveNoThrow(BSTArrayBase* a, void* items, uint32_t d, uint32_
 }
 
 struct HandleSlot {
-    uint32_t bits;
+    uint32_t iBits;
 };
 void BSPointerHandleManagerInterface_Explosion_HandleManager_Destroy(HandleSlot* self) throw();
 
@@ -634,10 +634,10 @@ struct Manager {
     void Explosion_Manager_RemoveAtChecked(uint32_t auiIndex);
 
     char pad00[4];
-    BSSpinLock lock;
+    BSSpinLock ManagerLock;
     char pad0c[4];
-    HandleSlot* data;
-    uint32_t capacity;
+    HandleSlot* listData_pBuffer;
+    uint32_t listData_iAllocSize;
     uint32_t pad1c;
     BSTArrayBase arr;
 };
@@ -645,14 +645,14 @@ struct Manager {
 void Manager::Explosion_Manager_RemoveAtChecked(uint32_t auiIndex)
 {
     MemContext ctx(0x5d);
-    BSAutoLock<BSSpinLock> guard(lock);
-    BSPointerHandleManagerInterface_Explosion_HandleManager_Destroy(&data[auiIndex]);
+    BSAutoLock<BSSpinLock> guard(ManagerLock);
+    BSPointerHandleManagerInterface_Explosion_HandleManager_Destroy(&listData_pBuffer[auiIndex]);
     uint32_t size = arr.size;
     uint32_t n = 1;
     uint32_t remaining = size - auiIndex - 1;
     if (remaining < n)
         n = remaining;
-    MoveNoThrow(&arr, data, auiIndex, size - n, n, 4);
+    MoveNoThrow(&arr, listData_pBuffer, auiIndex, size - n, n, 4);
     --arr.size;
 }
 }   // namespace ns_Explosion_Manager_RemoveAtChecked
@@ -918,9 +918,9 @@ class ExtraDataList;
 extern void ExtraDataList_dtor(ExtraDataList *);
 class ExtraDataList {
   public:
-    long refCount;
+    long uiRefCount;
     void release() {
-        if (!_InterlockedDecrement(&refCount)) {
+        if (!_InterlockedDecrement(&uiRefCount)) {
             ExtraDataList_dtor(this);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
@@ -993,11 +993,11 @@ template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BST
 };
 
 struct INSTANCE_FILTER {
-    unsigned a;
+    unsigned uiLevelOverride;
     unsigned short b;
-    unsigned char c;
-    BSScrapArray<char> array;
-    INSTANCE_FILTER() : a(0), b(0), c(0) {}
+    unsigned char bEpic;
+    BSScrapArray<char> KeywordChanceA;
+    INSTANCE_FILTER() : uiLevelOverride(0), b(0), bEpic(0) {}
 };
 extern const INSTANCE_FILTER &INSTANCE_FILTER_operator_assign(INSTANCE_FILTER *self, const INSTANCE_FILTER &arSource);
 
@@ -1014,24 +1014,24 @@ struct CALCED_OBJECT {
 
 struct NEW_REFR_DATA {
     virtual void HandlePre3D(TESObjectREFR *) {}
-    NiPoint3 location, direction;
+    NiPoint3 kLocation, kDirection;
     TESBoundObject *object;
-    TESObjectCELL *interior;
-    TESWorldSpace *world;
-    TESObjectREFR *reference;
-    BGSPrimitive* addPrimitive;
-    void *additionalData;
+    TESObjectCELL *pInterior;
+    TESWorldSpace *pWorld;
+    TESObjectREFR *pReference;
+    BGSPrimitive* pAddPrimitive;
+    void *pAdditionalData;
     struct ExtraOwner {
-        ExtraDataList *ptr;
+        ExtraDataList *pPtr;
         ~ExtraOwner() {
-            if (ptr)
-                ptr->release();
+            if (pPtr)
+                pPtr->release();
         }
-    } extra;
-    INSTANCE_FILTER *instanceFilter;
-    BGSObjectInstanceExtra* modExtra;
-    unsigned short maxLevel;
-    bool forcePersist, clearStillLoadingFlag, initializeScripts, initiallyDisabled;
+    } spExtra;
+    INSTANCE_FILTER *pInstanceFilter;
+    BGSObjectInstanceExtra* pModExtra;
+    unsigned short uiMaxLevel;
+    bool bForcePersist, bClearStillLoadingFlag, bInitializeScripts, bInitiallyDisabled;
 };
 
 class TESDataHandler {
@@ -1055,13 +1055,13 @@ extern void *tes_2;
 extern void *BSTSingletonSDMBase_pinstanceS_Explosion;
 
 struct ArgsType {
-    int lod;
-    unsigned loadLevel;
+    int eLODFadeMult;
+    unsigned uiLoadLevel;
     unsigned char prepareAfterLoad : 1, faceGenModel : 1, useErrorMarker : 1, performProcess : 1, createFadeNode : 1,
         loadTextures : 1;
     ArgsType(int aLod = 0, unsigned aLoadLevel = 0, bool aPrepare = true, bool aFaceGen = false,
              bool aErrorMarker = true, bool aProcess = true, bool aFade = false, bool aTextures = true)
-        : lod(aLod), loadLevel(aLoadLevel), prepareAfterLoad(aPrepare), faceGenModel(aFaceGen),
+        : eLODFadeMult(aLod), uiLoadLevel(aLoadLevel), prepareAfterLoad(aPrepare), faceGenModel(aFaceGen),
           useErrorMarker(aErrorMarker), performProcess(aProcess), createFadeNode(aFade), loadTextures(aTextures) {}
 };
 
@@ -1146,22 +1146,22 @@ void Explosion::Initialize() {
         TESObjectCELL *cell = pParentCell;
         TESWorldSpace *world = TESObjectREFR_GetWorldSpace(this);
         NEW_REFR_DATA data;
-        data.location = location;
-        data.direction = angle;
+        data.kLocation = location;
+        data.kDirection = angle;
         data.object = reinterpret_cast<TESBoundObject *>(pObject);
-        data.interior = cell;
-        data.world = world;
-        data.reference = 0;
-        data.addPrimitive = 0;
-        data.additionalData = 0;
-        data.extra.ptr = 0;
-        data.instanceFilter = &filter;
-        data.modExtra = 0;
-        data.maxLevel = 0;
-        data.forcePersist = false;
-        data.clearStillLoadingFlag = true;
-        data.initializeScripts = true;
-        data.initiallyDisabled = false;
+        data.pInterior = cell;
+        data.pWorld = world;
+        data.pReference = 0;
+        data.pAddPrimitive = 0;
+        data.pAdditionalData = 0;
+        data.spExtra.pPtr = 0;
+        data.pInstanceFilter = &filter;
+        data.pModExtra = 0;
+        data.uiMaxLevel = 0;
+        data.bForcePersist = false;
+        data.bClearStillLoadingFlag = true;
+        data.bInitializeScripts = true;
+        data.bInitiallyDisabled = false;
         hCreatedRef = BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(data);
         TESObjectREFR *spref = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&hCreatedRef, &spref);
@@ -1213,18 +1213,18 @@ struct ActorCause
 ActorCause* ActorCause_GetActorCauseByID(uint32_t id);
 void ActorCause_DecRefCount(ActorCause* object);
 
-struct SharedPtr
+struct BSTSmartPointer_ActorCause_BSTSmartPointerGamebryoRefCount
 {
-    ActorCause* ptr;
+    ActorCause* pPtr;
 
-    SharedPtr& operator=(ActorCause* object)
+    BSTSmartPointer_ActorCause_BSTSmartPointerGamebryoRefCount& operator=(ActorCause* object)
     {
-        ActorCause* old = ptr;
+        ActorCause* old = pPtr;
         if (object != old) {
             if (object) {
                 _InterlockedIncrement(&object->iRefCount);
             }
-            ptr = object;
+            pPtr = object;
             if (old) {
                 ActorCause_DecRefCount(old);
             }
@@ -1292,20 +1292,20 @@ struct ObjectRefHandle
 class NonActorMagicCaster : public ExtraMagicCaster
 {
 public:
-    NonActorMagicCaster(TESObjectREFR* ref) : refr(ref) {}
+    NonActorMagicCaster(TESObjectREFR* ref) : pCasterObject(ref) {}
 
     void* operator new(size_t size) { return GetMemoryManager().Allocate(size, 0, false); }
     void operator delete(void* object) { GetMemoryManager().Deallocate(object, false); }
     virtual ~NonActorMagicCaster();
 
-    TESObjectREFR* refr;  // 60
-    ObjectRefHandle blameActor;  // 68
+    TESObjectREFR* pCasterObject;  // 60
+    ObjectRefHandle hBlameActor;  // 68
 };
 
 struct Data
 {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pObject;
+    uint64_t spInstanceData;
 
     void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(BGSLoadGameBuffer* buffer);
 };
@@ -1506,7 +1506,7 @@ struct Explosion
     uint32_t hExplodedRef;
     uint32_t hCreatedRef;
     uint32_t unk59C;
-    SharedPtr spActorCause;
+    BSTSmartPointer_ActorCause_BSTSmartPointerGamebryoRefCount spActorCause;
     NonActorMagicCaster* pCaster;
     Data WeaponSource;
     int32_t iFrameCount;
@@ -1568,7 +1568,7 @@ namespace ns_Explosion_GetDamage {
 class ActorValueInfo {
 public:
     uint8_t pad000[0x170];
-    int32_t eType;   // +0x170
+    int32_t eAVType;   // +0x170
 };
 
 class ActorValueOwner {
@@ -1616,12 +1616,12 @@ public:
     BGSObjectInstance(const BGSObjectInstance& other);
     ~BGSObjectInstance()
     {
-        TBO_InstanceData* pOld = pInstanceData;
+        TBO_InstanceData* pOld = spInstanceData;
         if (pOld && _InterlockedDecrement(&pOld->uiRefCount) == 0)
             delete pOld;
     }
     TESForm* pObject;                  // +0x00
-    TBO_InstanceData* pInstanceData;   // +0x08
+    TBO_InstanceData* spInstanceData;   // +0x08
 };
 
 template <class T>
@@ -1630,7 +1630,7 @@ public:
     BGSObjectInstanceT(const BGSObjectInstance& other) : BGSObjectInstance(other) {}
     const ActorValueInfo* GetSkill() const
     {
-        return pInstanceData ? ((const Data*)pInstanceData)->pSkill : ((T*)pObject)->WeaponData.pSkill;
+        return spInstanceData ? ((const Data*)spInstanceData)->pSkill : ((T*)pObject)->WeaponData.pSkill;
     }
 };
 
@@ -1646,24 +1646,24 @@ public:
     Actor* GetOwnerActor() const;
 
     uint8_t pad000[0xE0];
-    BGSExplosion* pExplosion;         // +0x0E0
+    BGSExplosion* data_pObjectReference;         // +0x0E0
     uint8_t pad0E8[0x45C];
     float fDamageMult;                // +0x544
     uint8_t pad548[0x68];
     BGSObjectInstance WeaponSource;   // +0x5B0
     uint8_t pad5C0[0x30];
-    float fDamage;                    // +0x5F0
+    float fCalculatedDamage;                    // +0x5F0
 };
 
 float Explosion::GetDamage()
 {
-    if (fDamage >= 0.0f)
-        return fDamage;
+    if (fCalculatedDamage >= 0.0f)
+        return fCalculatedDamage;
     {
         float damage = 0.0f;
-        if (pExplosion)
-            damage = pExplosion->fDamage;
-        fDamage = damage * fDamageMult;
+        if (data_pObjectReference)
+            damage = data_pObjectReference->fDamage;
+        fCalculatedDamage = damage * fDamageMult;
         TESForm* pWeapon;
         {
             BGSObjectInstance source(WeaponSource);
@@ -1674,13 +1674,13 @@ float Explosion::GetDamage()
             if (pOwner) {
                 BGSObjectInstanceT<TESObjectWEAP> weapon(WeaponSource);
                 const ActorValueInfo* pinfo = weapon.GetSkill();
-                if (pinfo && pinfo->eType == 2) {
-                    fDamage *= CombatFormulas::GetDamageSkillMultiplier(pOwner, pOwner->GetActorValue(*pinfo));
+                if (pinfo && pinfo->eAVType == 2) {
+                    fCalculatedDamage *= CombatFormulas::GetDamageSkillMultiplier(pOwner, pOwner->GetActorValue(*pinfo));
                 }
             }
         }
     }
-    return fDamage;
+    return fCalculatedDamage;
 }
 }   // namespace ns_Explosion_GetDamage
 
@@ -1755,8 +1755,8 @@ public:
     float fOuterRadius;
     float fImageSpaceRadius;
     float fDamageMult;
-    void* targetListItem;
-    void* targetListNext;
+    void* TargetList_m_item;
+    void* TargetList_m_pkNext;
     SoundHandleArrayData SoundHandleA;
     NiLight* spLight;
     uint32_t hOwner;
@@ -1879,10 +1879,10 @@ public:
 
 class TESObjectREFR {
 public:
-    uint32_t QRefCount() const { return uiRefCount & 0x3ff; }
+    uint32_t QRefCount() const { return m_uiRefCount & 0x3ff; }
 
     uint8_t aUnknown[0x28];
-    uint32_t uiRefCount;
+    uint32_t m_uiRefCount;
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -1892,7 +1892,7 @@ public:
     // One reference the explosion hits.
     class ExplosionTarget {
     public:
-        ExplosionTarget() : uiFlags(0), fDistance(FLT_MAX) {}
+        ExplosionTarget() : uiFlags(0), fHitFromExplosionSqrLen(FLT_MAX) {}
 
         void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
         void operator delete(void* apMemory);
@@ -1916,14 +1916,14 @@ public:
 
         BSPointerHandle<TESObjectREFR> hRef;
         uint32_t uiFlags;
-        float fDistance;
-        BSTArray<void*> kLimbs;
+        float fHitFromExplosionSqrLen;
+        BSTArray<void*> LimbArray;
     };
 
     ExplosionTarget* AddTarget(TESObjectREFR* apRef, bool abFlag1, bool abFlag2, float afDistance);
 
     uint8_t aUnknown[0x548];
-    BSSimpleList<ExplosionTarget*> kTargets;
+    BSSimpleList<ExplosionTarget*> TargetList;
 };
 
 // A list node holding one target, with no successor yet.
@@ -1948,7 +1948,7 @@ inline BSSimpleList<Explosion::ExplosionTarget*>* InitNode(void* apMemory, Explo
 // src: PC_PDB_2019 0x140fad790
 Explosion::ExplosionTarget* Explosion::AddTarget(TESObjectREFR* apTargetRef, bool abWeakPoint, bool abMobile, float afHitFromExplosionSqrLen) {
     ScopedMemoryContext kContext(0x5d);
-    BSSimpleList<ExplosionTarget*>* pList = &kTargets;
+    BSSimpleList<ExplosionTarget*>* pList = &TargetList;
     BSSimpleList<ExplosionTarget*>* pNode = pList;
     BSPointerHandle<TESObjectREFR> hRef;
     if (apTargetRef && apTargetRef->QRefCount() == 0) {
@@ -1969,8 +1969,8 @@ Explosion::ExplosionTarget* Explosion::AddTarget(TESObjectREFR* apTargetRef, boo
             if (abMobile && !pTarget->GetFlag2()) {
                 pTarget->SetFlag2(true);
             }
-            if (!(afHitFromExplosionSqrLen >= pTarget->fDistance)) {
-                pTarget->fDistance = afHitFromExplosionSqrLen;
+            if (!(afHitFromExplosionSqrLen >= pTarget->fHitFromExplosionSqrLen)) {
+                pTarget->fHitFromExplosionSqrLen = afHitFromExplosionSqrLen;
             }
             return pTarget;
         }
@@ -1979,7 +1979,7 @@ Explosion::ExplosionTarget* Explosion::AddTarget(TESObjectREFR* apTargetRef, boo
     pTarget->hRef = hRef;
     pTarget->SetFlag1(abWeakPoint);
     pTarget->SetFlag2(abMobile);
-    pTarget->fDistance = afHitFromExplosionSqrLen;
+    pTarget->fHitFromExplosionSqrLen = afHitFromExplosionSqrLen;
     if (pList->m_item) {
         BSSimpleList<ExplosionTarget*>* pNewNode = new ExplosionTargetNode(pList->m_item);
         pNewNode->m_pkNext = pList->m_pkNext;
@@ -2037,7 +2037,7 @@ class bhkWorld
 {
 public:
     uint8_t pad00[0x60];
-    hknpBSWorld* pWorld;   // 60
+    hknpBSWorld* spWorldNP;   // 60
 };
 
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
@@ -2096,10 +2096,10 @@ public:
     static bhkNPCollisionObject* Getbhk(const hknpBSWorld* apWorld, const hknpBodyId& arBodyId);
     bool IsBodyStaticOrKeyframed() const;
 
-    NiAVObject* GetSceneObject() const { return m_pSceneObject; }
+    NiAVObject* GetSceneObject() const { return m_pkSceneObject; }
 
     uint8_t pad00[0x10];
-    NiAVObject* m_pSceneObject;   // 10
+    NiAVObject* m_pkSceneObject;   // 10
 };
 
 class TESObjectCELL
@@ -2203,7 +2203,7 @@ public:
 void Explosion::ApplyForces()
 {
     bool bPushSourceRefOnly = (static_cast<BGSExplosion*>(pObjectReference)->uiFlags >> 5) & 1;
-    hknpBSWorld* pWorld = pParentCell->GetHavokWorld()->pWorld;
+    hknpBSWorld* pWorld = pParentCell->GetHavokWorld()->spWorldNP;
     if (Collector.hasHit())
     {
         bhkWorldLock lock(pWorld, bhkWorldLock::kWrite);
@@ -2260,12 +2260,12 @@ namespace BSResource
     {
         bool IsLoaded() const
         {
-            uint32_t state = uiCtrl & 0x70000000;
+            uint32_t state = Ctrl & 0x70000000;
             return state == 0x30000000 || state == 0x40000000;
         }
 
         char unk00[0xc];
-        uint32_t uiCtrl;   // 0c
+        uint32_t Ctrl;   // 0c
     };
 }
 
@@ -2811,7 +2811,7 @@ class BSFadeNode : public NiAVObject {
     float fCurrentFade;
     float fCurrentDecalFade;
     float fBoundRadius;
-    float fFadeDistance;
+    float fTimeSinceUpdate;
     int iFrameCounter;
     float fPreviousMaxA;
 };
@@ -3248,7 +3248,7 @@ struct hknpCollisionQueryContext
     hknpCollisionQueryContext();
     __forceinline ~hknpCollisionQueryContext()
     {
-        if (m_flag == 0)
+        if (m_externallyAllocatedTriangles == 0)
         {
             m_queryTriangle->removeReference();
             m_targetTriangle->removeReference();
@@ -3258,7 +3258,7 @@ struct hknpCollisionQueryContext
     hknpShapeTagCodec* m_pad8;
     hkReferencedObject *m_queryTriangle;
     hkReferencedObject *m_targetTriangle;
-    int m_flag;
+    int m_externallyAllocatedTriangles;
 };
 
 class hknpBSWorld
@@ -3284,20 +3284,20 @@ class bhkNPCollisionObject
 {
   public:
     char pad[0x10];
-    NiAVObject *m_sceneObject;
+    NiAVObject *m_pkSceneObject;
 };
 struct ExplodedLimb
 {
-    int m_limb;
-    void *m_data;
-    float m_dist;
+    int eLimb;
+    void *pLimbCondition;
+    float fDistance;
 };
 struct ExplosionTarget;
 class ActorValueInfo;
 struct BGSBodyPart
 {
     char pad[0x100];
-    ActorValueInfo* m_data;
+    ActorValueInfo* Data_pActorValue;
 };
 
 extern const hknpBody *bhkNPCollisionObject_GetBody(const bhkNPCollisionObject *self);
@@ -3315,18 +3315,18 @@ class Explosion
 {
   public:
     char pad[0x53c];
-    float m_radius;
+    float fOuterRadius;
 };
 
 struct lambda_306420c5eee27fd4f6ba5b54c687ec85
 {
-    Actor *&pActor;
-    const hknpShape *&pShape;
+    Actor *&pactor;
+    const hknpShape *&pquerySphere;
     FilterSource &filter;
-    hknpBSWorld *&pWorld;
-    const hkTransformf &xform;
-    Explosion *pExplosion;
-    ExplosionTarget *&pTarget;
+    hknpBSWorld *&pphysicsWorld;
+    const hkTransformf &queryTransf;
+    Explosion *__this;
+    ExplosionTarget *&ptargetEntry;
     int operator()(bhkNPCollisionObject *apCollisionObject) const;
 };
 
@@ -3380,25 +3380,25 @@ int lambda_306420c5eee27fd4f6ba5b54c687ec85::operator()(bhkNPCollisionObject *ap
         {
             if (!flags.GetNoCollide())
             {
-                NiNode *node = apCollisionObject->m_sceneObject ? apCollisionObject->m_sceneObject->IsNode() : 0;
-                int limb = Actor_GetDamageLocation(pActor, node);
-                BGSBodyPart *part = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(Actor_GetBodyPartData(pActor), limb);
-                if (part && part->m_data)
+                NiNode *node = apCollisionObject->m_pkSceneObject ? apCollisionObject->m_pkSceneObject->IsNode() : 0;
+                int limb = Actor_GetDamageLocation(pactor, node);
+                BGSBodyPart *part = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(Actor_GetBodyPartData(pactor), limb);
+                if (part && part->Data_pActorValue)
                 {
                     hknpClosestHitCollector collector;
                     hknpCollisionQueryContext context;
-                    hknpClosestPointsQuery localQuery(pShape, 0.0f);
+                    hknpClosestPointsQuery localQuery(pquerySphere, 0.0f);
                     localQuery.m_filterData.m_collisionFilterInfo = filter.m_info;
-                    context.m_dispatcher = pWorld->m_collisionQueryDispatcher;
-                    getClosestPoints(&context, localQuery, xform, *body, &collector);
+                    context.m_dispatcher = pphysicsWorld->m_collisionQueryDispatcher;
+                    getClosestPoints(&context, localQuery, queryTransf, *body, &collector);
                     if (collector.m_hasHit)
                     {
                         ExplodedLimb exploded;
-                        Explosion *explosion = pExplosion;
-                        exploded.m_limb = limb;
-                        exploded.m_data = part->m_data;
-                        exploded.m_dist = collector.m_hit.getFraction() * fHk2BSScaleSC_Explosion + explosion->m_radius;
-                        Explosion_AddLimbTarget(explosion, pTarget, &exploded);
+                        Explosion *explosion = __this;
+                        exploded.eLimb = limb;
+                        exploded.pLimbCondition = part->Data_pActorValue;
+                        exploded.fDistance = collector.m_hit.getFraction() * fHk2BSScaleSC_Explosion + explosion->fOuterRadius;
+                        Explosion_AddLimbTarget(explosion, ptargetEntry, &exploded);
                     }
                 }
             }

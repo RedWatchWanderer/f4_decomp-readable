@@ -24,7 +24,7 @@ public:
         unsigned m_child : 2;
     };
     hkInplaceArray<int, 64> m_freeLeaves, m_freeNodes;
-    hkArray<Location> m_nodesParents, m_leafLocations;
+    hkArray<Location> m_nodesParents, m_leavesLocations;
     __forceinline unsigned getLeafData(const Location* target) const {
         const Location& loc = *target;
         unsigned parent = loc.m_node;
@@ -47,8 +47,8 @@ static __forceinline void reportTreeError(int id, const char* message, int line)
 // src: PC_PDB_2019 0x141838df0
 void hkcdDynamicSimdTree::checkIntegrity() const {
     hkcdSimdTree::checkIntegrity();
-    for (int i = 0; i < m_leafLocations.getSize(); ++i) {
-        const Location& loc = m_leafLocations[i];
+    for (int i = 0; i < m_leavesLocations.getSize(); ++i) {
+        const Location& loc = m_leavesLocations[i];
         if (loc.m_node && loc.m_node != 0xfffffff) {
             unsigned value = getLeafData(&loc);
             unsigned encoded = (unsigned(i) << 1) | 1;
@@ -70,10 +70,10 @@ void hkcdDynamicSimdTree::checkIntegrity() const {
             if (!data) continue;
             if (data & 1) {
                 unsigned index = data >> 1;
-                const Location& loc = m_leafLocations[index];
+                const Location& loc = m_leavesLocations[index];
                 if (loc.m_node != unsigned(nodeIndex) || loc.m_child != unsigned(child))
                     reportTreeError(0x236bb5de, "Invalid handle location.", 1240);
-                if (index >= unsigned(m_leafLocations.getSize()))
+                if (index >= unsigned(m_leavesLocations.getSize()))
                     reportTreeError(0x236bb5df, "Leaf data out-of-range.", 1244);
             } else {
                 unsigned index = data >> 1;
@@ -134,19 +134,19 @@ struct hkcdSimdTree
     {
         void clear()
         {
-            lx.m_quad = g_vectorfConstants_33_m128_f32_0;
-            ly.m_quad = g_vectorfConstants_33_m128_f32_0;
-            lz.m_quad = g_vectorfConstants_33_m128_f32_0;
-            hx.m_quad = g_vectorfConstants_38_m128_f32_0;
-            hy.m_quad = g_vectorfConstants_38_m128_f32_0;
-            hz.m_quad = g_vectorfConstants_38_m128_f32_0;
+            m_lx.m_quad = g_vectorfConstants_33_m128_f32_0;
+            m_ly.m_quad = g_vectorfConstants_33_m128_f32_0;
+            m_lz.m_quad = g_vectorfConstants_33_m128_f32_0;
+            m_hx.m_quad = g_vectorfConstants_38_m128_f32_0;
+            m_hy.m_quad = g_vectorfConstants_38_m128_f32_0;
+            m_hz.m_quad = g_vectorfConstants_38_m128_f32_0;
             m_data[2] = 0;
             m_data[3] = 0;
             m_data[0] = 0;
             m_data[1] = 0;
         }
 
-        hkVector4f lx, hx, ly, hy, lz, hz;  // 00
+        hkVector4f m_lx, m_hx, m_ly, m_hy, m_lz, m_hz;  // 00
         hkUint32 m_data[4];                 // 60
     };
 

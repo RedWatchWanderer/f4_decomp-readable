@@ -314,16 +314,16 @@ namespace Scaleform
                     SC_MaxNum
                 };
 
-                IMEStyle() : PresentStylesMask(0) {}
+                IMEStyle() : PresenceMask(0) {}
 
                 void SetElement(Category c, const HighlightInfo& hinfo)
                 {
                     HighlightStyles[c] = hinfo;
-                    PresentStylesMask |= (UInt8)(1 << c);
+                    PresenceMask |= (UInt8)(1 << c);
                 }
 
                 HighlightInfo HighlightStyles[SC_MaxNum];
-                UInt8 PresentStylesMask;
+                UInt8 PresenceMask;
             };
 
             class __declspec(novtable) CompositionString : public RefCountBaseVT<CompositionString, 2, Scaleform_GFx_Text_CompositionString_vftable>
@@ -341,7 +341,7 @@ namespace Scaleform
                 bool HasHighlightingFlag;
                 IMEStyle Styles;
                 UInt32 HighlightIds[10];
-                bool NeedsUpdate;
+                bool HighlightIdsUsed;
             };
 
             // src: PC_PDB_2019 0x1423ec290
@@ -351,7 +351,7 @@ namespace Scaleform
                   String(peditorKit->GetDocument()->GetStyledText()->GetAllocator()),
                   CursorPos(0),
                   HasHighlightingFlag(false),
-                  NeedsUpdate(false)
+                  HighlightIdsUsed(false)
             {
                 TextFormat fmt(pAllocator->GetHeap());
                 const TextFormat* pdefFmt = peditorKit->GetDocument()->GetStyledText()->pDefaultTextFormat;

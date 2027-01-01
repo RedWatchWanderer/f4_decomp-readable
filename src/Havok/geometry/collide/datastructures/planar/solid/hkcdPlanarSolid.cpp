@@ -585,7 +585,7 @@ class NodeStorage
 {
 public:
     char pad00[0x10];
-    hkArray<hkcdPlanarSolidNode> m_nodes; // +0x10
+    hkArray<hkcdPlanarSolidNode> m_storage; // +0x10
 };
 
 class hkcdPlanarSolid
@@ -598,9 +598,9 @@ public:
 
 void hkcdPlanarSolid::collectUsedPlaneIds(hkBitField& usedPlaneIdsOut) const
 {
-    for (int i = m_nodes->m_nodes.getSize() - 1; i >= 0; i--)
+    for (int i = m_nodes->m_storage.getSize() - 1; i >= 0; i--)
     {
-        const hkcdPlanarSolidNode& node = m_nodes->m_nodes[i];
+        const hkcdPlanarSolidNode& node = m_nodes->m_storage[i];
         const unsigned int planeId = node.m_planeId;
         if (node.m_typeAndFlags != 0xf && planeId != 0xfffffff)
             usedPlaneIdsOut.set(planeId & ~0x10000000);
@@ -705,17 +705,17 @@ struct hkcdPlanarSolid
 struct NodeStorage
 {
     uint8_t pad0[0x18];
-    int m18; // +0x18
+    int m_storage_m_size; // +0x18
     uint8_t pad1c[0x4];
-    unsigned int m20; // +0x20
+    unsigned int m_firstFreeNodeId; // +0x20
 };
 
 
 void* hkcdPlanarSolid::clear()
 {
     NodeStorage* value = m_nodes_m_pntr;
-    m_nodes_m_pntr->m18 = 0;
-    value->m20 = 0xffffffff;
+    m_nodes_m_pntr->m_storage_m_size = 0;
+    value->m_firstFreeNodeId = 0xffffffff;
     m_rootNodeId = 0xffffffff;
     return value;
 }
@@ -723,8 +723,8 @@ void* hkcdPlanarSolid::clear()
 
 // @f4 0x141f2f660  Havok/geometry/collide/datastructures/planar/solid/hkcdPlanarSolid.cpp:1439
 namespace ns_hkcdPlanarSolid_computeNumNodesWithLabel {
-struct hkcdPlanarSolidNode { char unk00[0x18]; unsigned int m_label; };
-struct NodeStorage { char unk00[0x10]; hkcdPlanarSolidNode* m_data; int m_size; };
+struct hkcdPlanarSolid_Node { char unk00[0x18]; unsigned int m_typeAndFlags; };
+struct NodeStorage { char unk00[0x10]; hkcdPlanarSolid_Node* m_data; int m_size; };
 class hkcdPlanarGeometryPlanesCollection;
 class hkcdPlanarSolid
 {
@@ -742,7 +742,7 @@ int hkcdPlanarSolid::computeNumNodesWithLabel(unsigned int label) const
     int n = 0;
     for (int i = m_nodes->m_size - 1; i >= 0; --i)
     {
-        unsigned int l = m_nodes->m_data[i].m_label;
+        unsigned int l = m_nodes->m_data[i].m_typeAndFlags;
         if (l != 15 && l == label)
             ++n;
     }
@@ -1235,48 +1235,48 @@ begin:
 namespace ns_hkcdPlanarSolid_NodeStorage_ctor {
 struct NodeStorage;
 struct Object2;
-struct Object3;
+struct hkcdPlanarSolid_NodeStorage;
 
 struct NodeStorage
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
     uint8_t pad11[0xf];
-    int m20; // +0x20
+    int m_firstFreeNodeId; // +0x20
 };
 
 struct Object2
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    unsigned int m_capacityAndFlags; // +0xc
 };
 
-struct Object3
+struct hkcdPlanarSolid_NodeStorage
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
-    int m18; // +0x18
+    void* m_storage_m_data; // +0x10
+    int m_storage_m_size; // +0x18
     uint8_t pad1c[0x4];
-    int m20; // +0x20
+    int m_firstFreeNodeId; // +0x20
 };
 
 extern unsigned char hkcdPlanarSolid_NodeStorage_vftable[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkArrayBase_hkcdPlanarSolid_Node_append(Object2*, void*, void*, int);
 
-NodeStorage* hkcdPlanarSolid_NodeStorage_ctor(NodeStorage* apArg1, Object3* other)
+NodeStorage* hkcdPlanarSolid_NodeStorage_ctor(NodeStorage* apArg1, hkcdPlanarSolid_NodeStorage* other)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkcdPlanarSolid_NodeStorage_vftable;
     Object2* sub = (Object2*)&apArg1->m10;
-    sub->mc = 0x80000000;
-    sub->m0 = 0;
-    sub->m8 = 0;
-    apArg1->m20 = other->m20;
-    hkArrayBase_hkcdPlanarSolid_Node_append(sub, hkContainerHeapAllocator_s_alloc, other->m10, other->m18);
+    sub->m_capacityAndFlags = 0x80000000;
+    sub->m_data = 0;
+    sub->m_size = 0;
+    apArg1->m_firstFreeNodeId = other->m_firstFreeNodeId;
+    hkArrayBase_hkcdPlanarSolid_Node_append(sub, hkContainerHeapAllocator_s_alloc, other->m_storage_m_data, other->m_storage_m_size);
     return apArg1;
 }
 }   // namespace ns_hkcdPlanarSolid_NodeStorage_ctor
@@ -1899,12 +1899,12 @@ namespace ns_hkArrayBase_clearAndDeallocate_hkArray_268435455_hkcdPlanarGeometry
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
 
-struct Elem {
+struct hkArray {
     void* m_data;
     int m_size;
     int m_capacityAndFlags;
 
-    ~Elem() {
+    ~hkArray() {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
             reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
@@ -1916,18 +1916,18 @@ struct Elem {
 };
 
 struct hkArrayBase {
-    Elem* m_data;
+    hkArray* m_data;
     int m_size;
     int m_capacityAndFlags;
 
     void hkArrayBase_clearAndDeallocate_hkcdPlanarGeometryPrimitives(hkMemoryAllocator& alloc) {
-        Elem* p = m_data;
+        hkArray* p = m_data;
         for (int i = m_size - 1; i >= 0; --i) {
-            p[i].~Elem();
+            p[i].~hkArray();
         }
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(Elem)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(hkArray)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -2030,28 +2030,28 @@ struct QwordArray;
 
 struct Job
 {
-    uint32_t unk00;
+    uint32_t m_nodeId;
     uint32_t unk04;
     uint32_t unk08;
     uint32_t unk0c;
     uint32_t unk10;
 };
 
-struct EntryArray
+struct hkArrayBase_hkcdBspImpl_Job
 {
-    Job* data;
-    int32_t size;
-    uint32_t flags;
+    Job* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-Job* hkArrayBase_hkcdBspImpl_Job_expandOne(EntryArray* array, void* alloc)
+Job* hkArrayBase_hkcdBspImpl_Job_expandOne(hkArrayBase_hkcdBspImpl_Job* array, void* alloc)
 {
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, (QwordArray*)array, 0x14);
 
-    Job* entry = &array->data[array->size];
-    ++array->size;
+    Job* entry = &array->m_data[array->m_size];
+    ++array->m_size;
     return entry;
 }
 }   // namespace ns_hkArrayBase_hkcdBspImpl_Job_expandOne
@@ -2062,36 +2062,36 @@ struct QwordArray;
 
 struct Node
 {
-    int32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
+    int32_t m_parent;
+    uint32_t m_left;
+    uint32_t m_right;
+    uint32_t m_nextFreeNodeId;
+    uint32_t m_planeId;
+    uint32_t m_data;
+    uint32_t m_typeAndFlags;
 };
 
-struct EntryArray
+struct hkArrayBase_hkcdPlanarSolid_Node
 {
-    Node* data;
-    int32_t size;
-    uint32_t flags;
+    Node* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-Node* hkArrayBase_hkcdPlanarSolid_Node_expandOne(EntryArray* array, void* alloc)
+Node* hkArrayBase_hkcdPlanarSolid_Node_expandOne(hkArrayBase_hkcdPlanarSolid_Node* array, void* alloc)
 {
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, (QwordArray*)array, 0x1c);
 
-    Node* entry = array->data + array->size;
+    Node* entry = array->m_data + array->m_size;
     if (entry != 0)
     {
-        entry->unk00 = -1;
-        entry->unk18 = 0xf;
+        entry->m_parent = -1;
+        entry->m_typeAndFlags = 0xf;
     }
 
-    return array->data + array->size++;
+    return array->m_data + array->m_size++;
 }
 }   // namespace ns_hkArrayBase_hkcdPlanarSolid_Node_expandOne
 
@@ -2444,26 +2444,26 @@ void hkArrayBase<hkHandle<unsigned int, 0xFFFFFFFu, hkcdPlanarGeometryPrimitives
 
 // @f4 0x141f32e40  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkcdPlanarSolid_Node_pushBack {
-struct Object;
+struct hkArrayBase_hkcdPlanarSolid_Node;
 struct Node;
 struct Object3;
 
-struct Object
+struct hkArrayBase_hkcdPlanarSolid_Node
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    int m_capacityAndFlags; // +0xc
 };
 
 struct Node
 {
-    int m0; // +0x0
-    int m4; // +0x4
-    int m8; // +0x8
-    int mc; // +0xc
-    int m10; // +0x10
-    int m14; // +0x14
-    int m18; // +0x18
+    int m_parent; // +0x0
+    int m_left; // +0x4
+    int m_right; // +0x8
+    int m_nextFreeNodeId; // +0xc
+    int m_planeId; // +0x10
+    int m_data; // +0x14
+    int m_typeAndFlags; // +0x18
 };
 
 struct Object3
@@ -2477,26 +2477,26 @@ struct Object3
     int m18; // +0x18
 };
 
-void hkArrayUtil_reserveMore(void*, Object*, int);
+void hkArrayUtil_reserveMore(void*, hkArrayBase_hkcdPlanarSolid_Node*, int);
 
-void hkArrayBase_hkcdPlanarSolid_Node_pushBack(Object* apArg1, void* alloc, Node* t)
+void hkArrayBase_hkcdPlanarSolid_Node_pushBack(hkArrayBase_hkcdPlanarSolid_Node* apArg1, void* alloc, Node* t)
 {
-    if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
+    if (apArg1->m_size == (apArg1->m_capacityAndFlags & 0x3fffffff))
     {
         hkArrayUtil_reserveMore(alloc, apArg1, 0x1c);
     }
-    if (((uint8_t*)apArg1->m0 + ((__int64)apArg1->m8 * 0x1c)) != 0)
+    if (((uint8_t*)apArg1->m_data + ((__int64)apArg1->m_size * 0x1c)) != 0)
     {
-        Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + ((__int64)apArg1->m8 * 0x1c));
-        sub->m0 = t->m0;
-        sub->m4 = t->m4;
-        sub->m8 = t->m8;
-        sub->mc = t->mc;
-        sub->m10 = t->m10;
-        sub->m14 = t->m14;
-        sub->m18 = t->m18;
+        Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + ((__int64)apArg1->m_size * 0x1c));
+        sub->m0 = t->m_parent;
+        sub->m4 = t->m_left;
+        sub->m8 = t->m_right;
+        sub->mc = t->m_nextFreeNodeId;
+        sub->m10 = t->m_planeId;
+        sub->m14 = t->m_data;
+        sub->m18 = t->m_typeAndFlags;
     }
-    ++apArg1->m8;
+    ++apArg1->m_size;
 }
 }   // namespace ns_hkArrayBase_hkcdPlanarSolid_Node_pushBack
 
@@ -2555,19 +2555,19 @@ template<> void hkArrayBase<PlaneArray>::_pushBack(hkMemoryAllocator& alloc,cons
 
 // @f4 0x141f32fa0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_hkcdPlanarSolid {
-struct HashTable
+struct hkArrayBase
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
+void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArrayBase* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_reserve_hkcdPlanarSolid(HashTable* table, HashSlot* slot, void* alloc, int n)
+HashSlot* hkArrayBase_reserve_hkcdPlanarSolid(hkArrayBase* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -2588,23 +2588,23 @@ namespace ns_hkArrayBase_hkcdBspImpl_Job_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkcdBspImpl_Job
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*, void*, HashTable*, int, int);
 
-LocalHashSlot* hkArrayBase_hkcdBspImpl_Job_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkcdBspImpl_Job_reserve(hkArrayBase_hkcdBspImpl_Job* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -2614,7 +2614,7 @@ LocalHashSlot* hkArrayBase_hkcdBspImpl_Job_reserve(LocalHashTable* table, LocalH
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -2625,23 +2625,23 @@ namespace ns_hkArrayBase_hkcdBspImpl_MatPoly_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkcdBspImpl_MatPoly
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkcdBspImpl_MatPoly_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkcdBspImpl_MatPoly_reserve(hkArrayBase_hkcdBspImpl_MatPoly* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -2651,7 +2651,7 @@ LocalHashSlot* hkArrayBase_hkcdBspImpl_MatPoly_reserve(LocalHashTable* table, Lo
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -2662,23 +2662,23 @@ namespace ns_hkArrayBase_hkcdPlanarSolid_Node_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkcdPlanarSolid_Node
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkcdPlanarSolid_Node_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkcdPlanarSolid_Node_reserve(hkArrayBase_hkcdPlanarSolid_Node* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -2688,7 +2688,7 @@ LocalHashSlot* hkArrayBase_hkcdPlanarSolid_Node_reserve(LocalHashTable* table, L
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -2697,15 +2697,15 @@ LocalHashSlot* hkArrayBase_hkcdPlanarSolid_Node_reserve(LocalHashTable* table, L
 // @f4 0x141f330e0  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_reserveExactly {
 // src: placeholder name hkArrayBase_reserveExactly (the real member is an hkArray method; shape and callee from local disassembly)
-struct hkResult { int res; hkResult(int r) : res(r) {} };
+struct hkResult { int m_enum; hkResult(int r) : m_enum(r) {} };
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
-struct hkArrayStub {
-    void *data; int size; int capacityAndFlags;
+struct hkArrayBase_hkFreeListArrayElement_hkcdPlanarSolid_ArraySlot {
+    void *m_data; int m_size; int m_capacityAndFlags;
     hkResult hkArrayBase_reserveExactly(hkMemoryAllocator &allocator, int numElem);
 };
-hkResult hkArrayStub::hkArrayBase_reserveExactly(hkMemoryAllocator &alloc, int n)
+hkResult hkArrayBase_hkFreeListArrayElement_hkcdPlanarSolid_ArraySlot::hkArrayBase_reserveExactly(hkMemoryAllocator &alloc, int n)
 {
-    if ((capacityAndFlags & 0x3fffffff) < n)
+    if ((m_capacityAndFlags & 0x3fffffff) < n)
         return hkArrayUtil::_reserve(alloc, this, n, 8);
     return hkResult(0);
 }
@@ -2845,8 +2845,8 @@ struct hkFreeListArray
         return id;
     }
     T* m_elements;          // 0x00
-    int m_numElements;      // 0x08
-    int m_lastFree;         // 0x0c
+    int m_elements_m_size;      // 0x08
+    int m_elements_m_capacityAndFlags;         // 0x0c
     int m_firstFree;        // 0x10 (relative offsets inside the array)
 };
 
@@ -2930,7 +2930,7 @@ namespace hkcdPlanarSolid
         void allocArrayStorage(ArrayId arrayId, const hkArray<hkcdPlanarGeometryPolygonCollection::PolygonId, hkContainerHeapAllocator>& polygonIds);
 
         hkArray<ArraySlot, hkContainerHeapAllocator> m_arrays;  // src: reasoned name
-        int m_firstFreeArray;                                  // src: reasoned name
+        int m_arrays_m_firstFree;                                  // src: reasoned name
     };
 
     // src: PC_PDB_2019 0x141f33290
@@ -3015,7 +3015,7 @@ namespace hkcdPlanarSolid
         void allocArrayStorage(ArrayId arrayId, const hkcdPlanarGeometryPolygonCollection::PolygonId* __restrict polygonIds, int numPolygons);
 
         hkArray<ArraySlot, hkContainerHeapAllocator> m_arrays;  // src: reasoned name
-        int m_firstFreeArray;                                  // src: reasoned name
+        int m_arrays_m_firstFree;                                  // src: reasoned name
     };
 
     // src: PC_PDB_2019 0x141f33340
@@ -3330,7 +3330,7 @@ struct hkcdPlanarSolid {
   struct NodeStorage {
     virtual void v0();
     int refInfo[2];
-    struct Arr { Node* m_data; int m_size; int m_capAndFlags; } m_storage;
+    struct Arr { Node* m_data; int m_size; int m_capacityAndFlags; } m_storage;
     unsigned int m_firstFreeNodeId;
     void compact();
   };
@@ -3338,7 +3338,7 @@ struct hkcdPlanarSolid {
 void hkcdPlanarSolid::NodeStorage::compact()
 {
   NodeStorage::Arr* a = &m_storage;
-  if (a->m_size < (a->m_capAndFlags & 0x3fffffff))
+  if (a->m_size < (a->m_capacityAndFlags & 0x3fffffff))
     hkArrayUtil::_reduce(hkContainerHeapAllocator_s_alloc, a, 0x1c, 0, a->m_size);
   m_firstFreeNodeId = 0xffffffff;
 }
@@ -3661,34 +3661,34 @@ struct QwordArray;
 
 struct Node
 {
-    int32_t unk00;
+    int32_t m_parent;
     uint8_t unk04[0x14];
-    int32_t unk18;
+    int32_t m_typeAndFlags;
 };
 
-struct EntryArray
+struct hkArray_hkcdPlanarSolid_Node
 {
-    Node* data;
-    int32_t size;
-    uint32_t flags;
+    Node* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-Node* hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_expandOne(EntryArray* array)
+Node* hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_expandOne(hkArray_hkcdPlanarSolid_Node* array)
 {
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (QwordArray*)array, 0x1c);
 
-    Node* entry = array->data + array->size;
+    Node* entry = array->m_data + array->m_size;
     if (entry != 0)
     {
-        entry->unk00 = -1;
-        entry->unk18 = 0xf;
+        entry->m_parent = -1;
+        entry->m_typeAndFlags = 0xf;
     }
 
-    return array->data + array->size++;
+    return array->m_data + array->m_size++;
 }
 }   // namespace ns_hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_expandOne
 
@@ -3956,23 +3956,23 @@ extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reduce(void* lock, void* array, uint32_t itemSize, uint32_t frontCount, uint32_t minCount);
 
-struct DynamicArray
+struct hkArray_hkcdPlanarSolid_Node
 {
-    void* data;
-    uint32_t size;
-    uint32_t capacityBits;
+    void* m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_optimizeCapacity(DynamicArray* array, uint32_t numFreeElemsLeft, uint32_t shrinkExact)
+void hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_optimizeCapacity(hkArray_hkcdPlanarSolid_Node* array, uint32_t numFreeElemsLeft, uint32_t shrinkExact)
 {
     uint32_t required;
     if (shrinkExact != 0)
     {
-        required = numFreeElemsLeft + array->size;
+        required = numFreeElemsLeft + array->m_size;
     }
     else
     {
-        uint32_t value = numFreeElemsLeft - 1 + array->size;
+        uint32_t value = numFreeElemsLeft - 1 + array->m_size;
         value |= value >> 16;
         value |= value >> 8;
         value |= value >> 4;
@@ -3981,7 +3981,7 @@ void hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_optimizeCapacity(Dyna
         required = value + 1;
     }
 
-    if ((int32_t)required < (int32_t)(array->capacityBits & 0x3fffffff))
+    if ((int32_t)required < (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
     {
         hkArrayUtil_reduce(&hkContainerHeapAllocator_s_alloc, array, 0x1c, 0, required);
     }
@@ -3990,23 +3990,23 @@ void hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_optimizeCapacity(Dyna
 
 // @f4 0x141f33f20  Havok/geometry/collide/datastructures/planar/solid/hkcdPlanarSolid.cpp:314
 struct Out {
-    hkUint32* m_0;
-    hkUint32* m_8;
-    int m_10;
-    int m_14;
-    hkUint32 m_18;
-    hkUint32 m_1c;
+    hkUint32* m_planeIds;
+    hkUint32* m_polygonIds;
+    int m_numPlaneIds;
+    int m_numPolygonIds;
+    hkUint32 m_isLeftChild;
+    hkUint32 m_parentNodeId;
 };
 
 void hkcdBspImpl_Stack_pop(hkArray<hkUint32>* arr, Out* out) {
     int sz = arr->getSize();
-    out->m_18 = (*arr)[sz - 2] & 0x80000000u;
-    out->m_1c = (*arr)[sz - 1];
-    out->m_14 = (*arr)[sz - 2] & 0x7fffffffu;
-    out->m_10 = (*arr)[sz - 3];
-    out->m_8 = &(*arr)[sz - out->m_14 - 3];
-    out->m_0 = &(*arr)[sz - out->m_14 - out->m_10 - 3];
-    arr->setSize(sz - out->m_14 - out->m_10 - 3);
+    out->m_isLeftChild = (*arr)[sz - 2] & 0x80000000u;
+    out->m_parentNodeId = (*arr)[sz - 1];
+    out->m_numPolygonIds = (*arr)[sz - 2] & 0x7fffffffu;
+    out->m_numPlaneIds = (*arr)[sz - 3];
+    out->m_polygonIds = &(*arr)[sz - out->m_numPolygonIds - 3];
+    out->m_planeIds = &(*arr)[sz - out->m_numPolygonIds - out->m_numPlaneIds - 3];
+    arr->setSize(sz - out->m_numPolygonIds - out->m_numPlaneIds - 3);
 }
 
 // @f4 0x141f33fe0  Havok/geometry/collide/datastructures/planar/solid/hkcdPlanarSolid.cpp:326
@@ -4042,12 +4042,12 @@ public:
 namespace hkcdBspImpl {
 
 struct StackEntry {
-    const int* m_p00;   // +0x00
-    const int* m_p08;   // +0x08
-    int m_num0;         // +0x10
-    int m_num1;         // +0x14
-    int m_flag;         // +0x18
-    int m_nodeId;       // +0x1c
+    const int* m_planeIds;   // +0x00
+    const int* m_polygonIds;   // +0x08
+    int m_numPlaneIds;         // +0x10
+    int m_numPolygonIds;         // +0x14
+    int m_isLeftChild;         // +0x18
+    int m_parentNodeId;       // +0x1c
 };
 
 class Stack {
@@ -4060,26 +4060,26 @@ public:
 // src: PC_PDB_2019 0x141f33fe0
 void Stack::push(const StackEntry& entryIn)
 {
-    int total = m_storage.m_size + entryIn.m_num0 + entryIn.m_num1 + 3;
+    int total = m_storage.m_size + entryIn.m_numPlaneIds + entryIn.m_numPolygonIds + 3;
     m_storage.setSize(total);
 
-    int n0 = entryIn.m_num0;
-    const int* src0 = entryIn.m_p00;
-    int* dst0 = &m_storage.m_data[total - n0 - entryIn.m_num1 - 3];
+    int n0 = entryIn.m_numPlaneIds;
+    const int* src0 = entryIn.m_planeIds;
+    int* dst0 = &m_storage.m_data[total - n0 - entryIn.m_numPolygonIds - 3];
     for (int i = 0; i < n0; ++i) {
         *dst0++ = *src0++;
     }
 
-    int n1 = entryIn.m_num1;
-    const int* src1 = entryIn.m_p08;
+    int n1 = entryIn.m_numPolygonIds;
+    const int* src1 = entryIn.m_polygonIds;
     int* dst1 = &m_storage.m_data[total - n1 - 3];
     for (int i = 0; i < n1; ++i) {
         *dst1++ = *src1++;
     }
 
-    m_storage.m_data[total - 3] = entryIn.m_num0;
-    m_storage.m_data[total - 2] = (entryIn.m_flag ? 0x80000000 : 0) | entryIn.m_num1;
-    m_storage.m_data[total - 1] = entryIn.m_nodeId;
+    m_storage.m_data[total - 3] = entryIn.m_numPlaneIds;
+    m_storage.m_data[total - 2] = (entryIn.m_isLeftChild ? 0x80000000 : 0) | entryIn.m_numPolygonIds;
+    m_storage.m_data[total - 1] = entryIn.m_parentNodeId;
 }
 
 } // namespace hkcdBspImpl
@@ -4168,19 +4168,19 @@ namespace ns_hkArray_reserve_hkcdPlanarGeometryPolygonCollection {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashTable
+struct hkArray
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArray_reserve_hkcdPlanarGeometryPolygonCollection(HashTable* table, HashSlot* slot, int size)
+HashSlot* hkArray_reserve_hkcdPlanarGeometryPolygonCollection(hkArray* table, HashSlot* slot, int size)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < size)
     {
         const int doubled = count * 2;
@@ -4203,25 +4203,25 @@ struct LocalHashTable;
 struct HashSlot;
 struct HashTable;
 
-struct HashSlotCopy
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct HashTableCopy
+struct hkArray
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(LocalHashSlot*, void*, LocalHashTable*, int, int);
 
-HashSlotCopy* hkArray_reserve_hkcdPlanarGeometryPrimitives(HashTableCopy* table, HashSlotCopy* slot, int size)
+hkResult* hkArray_reserve_hkcdPlanarGeometryPrimitives(hkArray* table, hkResult* slot, int size)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < size)
     {
         const int doubled = count * 2;
@@ -4231,7 +4231,7 @@ HashSlotCopy* hkArray_reserve_hkcdPlanarGeometryPrimitives(HashTableCopy* table,
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -4512,9 +4512,9 @@ void hkArray_swap_uint(hkArray* self,hkArray* a)
 // @f4 0x141f34720  Havok/common/base/container/array/hkarray.inl:590
 namespace ns_hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_swap {
 struct Node;
-struct hkArray_Node { Node* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
+struct hkArray_hkcdPlanarSolid_Node { Node* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
 
-void hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_swap(hkArray_Node* self,hkArray_Node* a)
+void hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_swap(hkArray_hkcdPlanarSolid_Node* self,hkArray_hkcdPlanarSolid_Node* a)
 {
   uint32_t value1;
   Node* value2;

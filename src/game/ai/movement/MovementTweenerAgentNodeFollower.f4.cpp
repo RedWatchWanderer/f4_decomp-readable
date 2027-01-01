@@ -57,8 +57,8 @@ public:
     BSReadWriteLock();
 
 private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
+    uint32_t uiWriterThread;
+    volatile uint32_t uiLock;
 };
 
 class NiNode;
@@ -77,11 +77,11 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5>> class BSPointer
 
 template <class T> class NiPointer {
 public:
-    NiPointer() : pointer(nullptr) {}
+    NiPointer() : m_pObject(nullptr) {}
     ~NiPointer();
 
 private:
-    T* pointer;
+    T* m_pObject;
 };
 
 
@@ -92,15 +92,15 @@ public:
     virtual void Update(const MovementHandlerOutputDataSmallDelta&, MovementTweenerAgentOutputData&);
 
 private:
-    uint32_t followerFlags;
-    BSPointerHandle<TESObjectREFR> targetHandle;
-    NiPointer<NiNode> targetNode;
-    BSReadWriteLock lock;
+    uint32_t MyID;
+    BSPointerHandle<TESObjectREFR> hActor;
+    NiPointer<NiNode> spNodeToFollow;
+    BSReadWriteLock Lock;
 };
 
 // src: PC_PDB_2019 0x140f3eee0
 MovementTweenerAgentNodeFollower::MovementTweenerAgentNodeFollower()
-    : followerFlags(0), targetHandle(), targetNode(), lock(BSReadWriteLock()) {}
+    : MyID(0), hActor(), spNodeToFollow(), Lock(BSReadWriteLock()) {}
 }   // namespace ns_MovementTweenerAgentNodeFollower_ctor
 
 // @f4 0x140f3f1a0  game/ai/movement/MovementTweenerAgentNodeFollower.cpp:144
@@ -372,7 +372,7 @@ struct NiRefObject
 {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 extern "C" long _InterlockedDecrement(volatile long*);
@@ -397,9 +397,9 @@ void MovementTweenerAgentNodeFollower::SetFollowNode(NiRefObject** aspNodeToFoll
     if (old != neu)
     {
         if (neu)
-            _InterlockedIncrement(&neu->refCount);
+            _InterlockedIncrement(&neu->m_uiRefCount);
         target = neu;
-        if (old && AtomicDecrement(&old->refCount) == 0)
+        if (old && AtomicDecrement(&old->m_uiRefCount) == 0)
             old->DeleteThis();
     }
 }
@@ -408,7 +408,7 @@ void MovementTweenerAgentNodeFollower::SetFollowNode(NiRefObject** aspNodeToFoll
 // @f4 0x142aafee0  game/ai/movement/MovementTweenerAgentNodeFollower.cpp:32
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     BSFixedString(const char* str);
 };
 
@@ -434,7 +434,7 @@ void BSTScatterTableBase_Rehash_MovementAgent(BSTScatterTable* table);
 
 static inline uint32_t HashFixedString(const BSFixedString& str) {
     uint32_t crc;
-    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.data), 0);
+    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.pData), 0);
     return crc;
 }
 

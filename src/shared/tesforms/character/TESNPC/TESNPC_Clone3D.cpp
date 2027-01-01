@@ -5,21 +5,21 @@
 class NiAVObject : public NiRefObject {};
 template<class T> class NiPointer {
 public:
-    T* pObject;
+    T* m_pObject;
     void clear() {
-        T* old = pObject;
+        T* old = m_pObject;
         if (old) {
-            pObject = 0;
+            m_pObject = 0;
             old->DecRefCount();
         }
     }
 };
 class NiCamera;
 struct NiUpdateData {
-    float time;
-    NiCamera* camera;
-    unsigned flags, renderObjects, fadeNodeDepth;
-    NiUpdateData() : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
+    float fTime;
+    NiCamera* pCamera;
+    unsigned Flags, RenderObjects, FadeNodeDepth;
+    NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 };
 class BipedAnim {
 public:
@@ -104,10 +104,10 @@ void TESNPC::Clone3D(TESObjectREFR* apRef, NiPointer<NiAVObject>& arsp3d) {
         ReferenceMethods::Get(ref).SetBiped(ref, spBipedAnim);
     }
     TESBoundObject_Clone3D_bool(this, ref, arsp3d, false);
-    if (arsp3d.pObject) {
-        spBipedAnim.pPtr->InitRoot(*ref, *arsp3d.pObject);
+    if (arsp3d.m_pObject) {
+        spBipedAnim.pPtr->InitRoot(*ref, *arsp3d.m_pObject);
         NiUpdateData UpdateData;
-        NiAVObject_Update(arsp3d.pObject, UpdateData);
+        NiAVObject_Update(arsp3d.m_pObject, UpdateData);
     }
     spBipedAnim.release();
 }

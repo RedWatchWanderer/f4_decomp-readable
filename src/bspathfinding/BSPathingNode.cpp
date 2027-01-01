@@ -107,14 +107,14 @@ struct RefCountedPtr {
     BSPathingDoor* object;
 };
 
-struct Message {
+struct BSPathingNode {
     uint8_t field00[0x2b];
-    uint8_t unk2b;
+    uint8_t Location_uiClientData;
     uint8_t unk2c[4];
-    RefCountedPtr door;
-    uint32_t unk38;
-    uint32_t unk3c;
-    uint32_t unk40;
+    RefCountedPtr spActionAtNode;
+    uint32_t Tangent_x;
+    uint32_t Tangent_y;
+    uint32_t Tangent_z;
 };
 
 struct NiPoint3 {
@@ -131,7 +131,7 @@ BSPathingDoor* MovementMessageActivateDoor_ctor(BSPathingDoor* self, const RefCo
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-Message* BSPathingNode_ctor_BSPathingDoor(Message* self, const BSPathingLocation& arLocation, const RefCountedPtr* aspDoor, const NiPoint3& arTangent)
+BSPathingNode* BSPathingNode_ctor_BSPathingDoor(BSPathingNode* self, const BSPathingLocation& arLocation, const RefCountedPtr* aspDoor, const NiPoint3& arTangent)
 {
     BSPathingLocation_ctor_2(reinterpret_cast<BSPathingLocation*>(self), &arLocation);
 
@@ -141,15 +141,15 @@ Message* BSPathingNode_ctor_BSPathingDoor(Message* self, const BSPathingLocation
     void* owner = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
     BSPathingDoor* created = owner ? MovementMessageActivateDoor_ctor(reinterpret_cast<BSPathingDoor*>(owner), aspDoor) : 0;
 
-    self->door.object = created;
+    self->spActionAtNode.object = created;
     if (created)
         _InterlockedIncrement(reinterpret_cast<long*>(&created->uiRefCount));
 
-    self->unk38 = arTangent.x;
-    self->unk3c = arTangent.y;
-    self->unk40 = arTangent.z;
+    self->Tangent_x = arTangent.x;
+    self->Tangent_y = arTangent.y;
+    self->Tangent_z = arTangent.z;
 
-    uint8_t* flagSlot = &self->unk2b;
+    uint8_t* flagSlot = &self->Location_uiClientData;
     *flagSlot = 0;
 
     return self;
@@ -189,8 +189,8 @@ BSPathingLocation* BSPathingLocation_ctor_2(BSPathingLocation* self, const BSPat
 
 struct BSPathingNode : BSPathingLocation
 {
-    ObjectPointer object;  // 30
-    NiPoint3 position;     // 38
+    ObjectPointer spActionAtNode;  // 30
+    NiPoint3 Tangent;     // 38
 
     BSPathingNode* BSPathingNode_ctor_MovementMessage(const BSPathingLocation& base, const ObjectPointer& source, const NiPoint3& point);
 };
@@ -199,12 +199,12 @@ struct BSPathingNode : BSPathingLocation
 BSPathingNode* BSPathingNode::BSPathingNode_ctor_MovementMessage(const BSPathingLocation& arLocation, const ObjectPointer& aspActionAtNode, const NiPoint3& arTangent)
 {
     BSPathingLocation_ctor_2(this, arLocation);
-    object.object = aspActionAtNode.object;
+    spActionAtNode.object = aspActionAtNode.object;
     if (aspActionAtNode.object)
         _InterlockedIncrement(&aspActionAtNode.object->refCount);
-    position.x = arTangent.x;
-    position.y = arTangent.y;
-    position.z = arTangent.z;
+    Tangent.x = arTangent.x;
+    Tangent.y = arTangent.y;
+    Tangent.z = arTangent.z;
     uiClientData = 0;
     return this;
 }
@@ -381,7 +381,7 @@ BSPathingNode* BSPathingNode::Copy() const
 // @f4 0x1424cb020  bspathfinding/BSPathingNode.cpp:211
 struct Counted {
     virtual ~Counted();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 // Assigns a reference-counted pointer to the member at +0x30: takes a reference on the new object and releases the
@@ -392,10 +392,10 @@ void BSPathingNode_SetActionAtNode(char* object, Counted* const* source)
     Counted* old = *reinterpret_cast<Counted**>(object + 0x30);
     if (incoming != old) {
         if (incoming) {
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->uiRefCount);
         }
         *reinterpret_cast<Counted**>(object + 0x30) = incoming;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
+        if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
             delete old;
         }
     }
@@ -425,15 +425,15 @@ bool BSPathingNode_IsTeleportDoorNode(char* object)
 
 // @f4 0x1424cb0a0  bspathfinding/BSPathingNode.cpp:131
 namespace ns_BSPathingNode_SetTeleportDoor {
-struct Object;
+struct BSTSmartPointer_BSPathingDoor;
 struct BSPathingDoor;
 struct BSPathingNode;
 struct Object4;
 struct MovementMessage;
 
-struct Object
+struct BSTSmartPointer_BSPathingDoor
 {
-    BSPathingDoor* m0; // +0x0
+    BSPathingDoor* pPtr; // +0x0
 };
 
 struct BSPathingDoor
@@ -455,7 +455,7 @@ struct BSPathingNode
 {
     uint8_t pad0[0x30];
     MovementMessage* spActionAtNode; // +0x30
-    void SetTeleportDoor(Object* apArg2);
+    void SetTeleportDoor(BSTSmartPointer_BSPathingDoor* apArg2);
 };
 
 struct Object4
@@ -480,13 +480,13 @@ void* BSPathingLocation_dtor(void*);
 void* BSPathingLocation_SetLocation(void*, void*);
 Object4* MovementMessageActivateDoor_ctor(void*, void*);
 
-void BSPathingNode::SetTeleportDoor(Object* aspDoor)
+void BSPathingNode::SetTeleportDoor(BSTSmartPointer_BSPathingDoor* aspDoor)
 {
     unsigned char markerLoc[48];
     BSPathingLocation_ctor(markerLoc, aspDoor);
-    if (aspDoor->m0 != 0)
+    if (aspDoor->pPtr != 0)
     {
-        unsigned char result2 = aspDoor->m0->GetThisSideDoorLoc(markerLoc);
+        unsigned char result2 = aspDoor->pPtr->GetThisSideDoorLoc(markerLoc);
         if (result2 != 0)
         {
             BSPathingLocation_SetLocation(this, markerLoc);
@@ -530,7 +530,7 @@ namespace ns_BSPathingNode_GetActionAtNode {
 struct MovementMessage
 {
     virtual ~MovementMessage();
-    volatile long refCount;         // 0x08
+    volatile long uiRefCount;         // 0x08
 };
 
 struct BSPathingNode
@@ -549,9 +549,9 @@ bool BSPathingNode::BSPathingNode_GetActionAtNode(MovementMessage** aspRetAction
         MovementMessage* old = *aspRetAction;
         if (newObj != old)
         {
-            _InterlockedIncrement(&newObj->refCount);
+            _InterlockedIncrement(&newObj->uiRefCount);
             *aspRetAction = newObj;
-            if (old && _InterlockedDecrement(&old->refCount) == 0)
+            if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
                 delete old;
         }
         return true;

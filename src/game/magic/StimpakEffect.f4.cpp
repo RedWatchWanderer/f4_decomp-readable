@@ -77,16 +77,16 @@ public:
 template <class T>
 class NiPointer {
 public:
-    NiPointer() : object(nullptr) {}
+    NiPointer() : m_pObject(nullptr) {}
 
     ~NiPointer()
     {
-        if (object)
-            object->DecRefHandle();
+        if (m_pObject)
+            m_pObject->DecRefHandle();
     }
 
 private:
-    T* object;
+    T* m_pObject;
 };
 
 template <class T, class Manager>

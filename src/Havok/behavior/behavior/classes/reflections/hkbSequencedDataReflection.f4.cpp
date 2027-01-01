@@ -98,7 +98,7 @@ public:
     }
 
     void* hkbBoolVariableSequencedData_scalar_deleting_dtor(unsigned int auiFlags);
-    hkArray<Element, hkContainerHeapAllocator> m_array;
+    hkArray<Element, hkContainerHeapAllocator> m_samples;
     uint8_t unk20[0x28 - 0x20];
 };
 
@@ -208,7 +208,7 @@ public:
     }
 
     void* hkbEventSequencedData_scalar_deleting_dtor(unsigned int auiFlags);
-    hkArray<Element, hkContainerHeapAllocator> m_array;
+    hkArray<Element, hkContainerHeapAllocator> m_events;
 };
 
 // The compiler-generated scalar deleting destructor, written out under the placeholder name.

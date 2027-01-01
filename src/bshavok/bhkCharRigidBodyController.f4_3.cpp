@@ -92,7 +92,7 @@ class bhkCharacterRigidBody
 public:
     void* m_vtable;                                       // 00
     void* m_owner;                                        // 08
-    hknpCharacterRigidBody* m_characterRigidBody;         // 10  src: reasoned
+    hknpCharacterRigidBody* spCharRigidObject;         // 10  src: reasoned
 };
 
 // src: reasoned (the event carries the controller's position in game units)
@@ -222,7 +222,7 @@ void bhkCharRigidBodyController::AfterWholePhysicsUpdate(BSTArray<NiPointer<bhkN
     if (bhkWorld_uiNumPhysicsStepsS == 0 && !bhkNPCollisionObject_IsPendingAddToWorld(this))
     {
         hkLocalArray<hknpCharacterRigidBody::ContactPointInfo> tempContactA(10);
-        PostCollide(CharRigidBody.m_characterRigidBody, 0, tempContactA, apDeferredReleaseColObjs);
+        PostCollide(CharRigidBody.spCharRigidObject, 0, tempContactA, apDeferredReleaseColObjs);
     }
 
     hkVector4f posHK;
@@ -241,8 +241,8 @@ void bhkCharRigidBodyController::AfterWholePhysicsUpdate(BSTArray<NiPointer<bhkN
 
     CheckStickyCollisions();
     kVelocityMod.setZero();
-    if (CharRigidBody.m_characterRigidBody)
-        CharRigidBody.m_characterRigidBody->m_numContacts = 0;
+    if (CharRigidBody.spCharRigidObject)
+        CharRigidBody.spCharRigidObject->m_numContacts = 0;
     const bool bSkipPitchAndRoll = (uiFlags >> 22) & 1;
     if (!bSkipPitchAndRoll)
         CalculatePitchAndRoll();

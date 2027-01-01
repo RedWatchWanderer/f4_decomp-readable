@@ -421,27 +421,27 @@ struct NameArray {
         BSTArrayBase_dtor(&base);
     }
 };
-struct BufferWriter;
+struct BSPathingStreamSimpleBufferWrite;
 struct WriterMethods {
-    void (*string)(BufferWriter*, const BSFixedString*);
+    void (*string)(BSPathingStreamSimpleBufferWrite*, const BSFixedString*);
     void (*otherMethods[3])();
-    void (*count)(BufferWriter*, unsigned count);
+    void (*count)(BSPathingStreamSimpleBufferWrite*, unsigned count);
     void (*moreMethods[5])();
-    void (*boolean)(BufferWriter*, bool value);
+    void (*boolean)(BSPathingStreamSimpleBufferWrite*, bool value);
 };
 extern const WriterMethods BSPathingStreamSimpleBufferWrite_vftable, BSPathingStreamWrite_vftable;
-struct BufferWriter {
+struct BSPathingStreamSimpleBufferWrite {
     const WriterMethods* methods;
-    char* start;
-    char* cursor;
-    unsigned capacity;
-    BufferWriter(void* data, unsigned size) : methods(&BSPathingStreamSimpleBufferWrite_vftable),
-        start(static_cast<char*>(data)), cursor(start), capacity(size) {}
+    char* pBuffer;
+    char* pPointer;
+    unsigned uiBufferSize;
+    BSPathingStreamSimpleBufferWrite(void* data, unsigned size) : methods(&BSPathingStreamSimpleBufferWrite_vftable),
+        pBuffer(static_cast<char*>(data)), pPointer(pBuffer), uiBufferSize(size) {}
     void WriteCount(unsigned value) { methods->count(this, value); }
     void WriteBool(bool value) { methods->boolean(this, value); }
 };
 static inline void* StoreFlag(void* data, bool value) {
-    BufferWriter writer(data, 8);
+    BSPathingStreamSimpleBufferWrite writer(data, 8);
     writer.WriteBool(value);
     return data;
 }
@@ -500,18 +500,18 @@ ActiveSetForMotionDrivenActorDescription* ActiveSetForMotionDrivenActorDescripti
     handlerAgentOrder.Append(MovementHandlerAgentSprintActionTrigger_QClassAgentType());
     handlerAgentOrder.Append(MovementHandlerAgentStandard_QClassAgentType());
     {
-        BufferWriter writer(defaults->names, sizeof(defaults->names));
+        BSPathingStreamSimpleBufferWrite writer(defaults->names, sizeof(defaults->names));
         unsigned count = handlerAgentOrder.base.size;
         writer.WriteCount(count);
         for (unsigned i = 0; i < count; ++i)
             writer.methods->string(&writer, static_cast<BSFixedString*>(handlerAgentOrder.storage.Data()) + i);
     }
-    BufferWriter(registry->firstValue, 8).WriteCount(0);
-    BufferWriter actorStateInitWriter(registry->secondValue, 8);
+    BSPathingStreamSimpleBufferWrite(registry->firstValue, 8).WriteCount(0);
+    BSPathingStreamSimpleBufferWrite actorStateInitWriter(registry->secondValue, 8);
     actorStateInitWriter.WriteCount(0);
     actorStateInitWriter.WriteBool(true);
-    BufferWriter(registry->thirdValue, 8).WriteCount(0);
-    BufferWriter(registry->fourthValue, 8).WriteCount(0);
+    BSPathingStreamSimpleBufferWrite(registry->thirdValue, 8).WriteCount(0);
+    BSPathingStreamSimpleBufferWrite(registry->fourthValue, 8).WriteCount(0);
     void* flagData = StoreFlag(registry->flagValue, true);
     MovementControllerActiveSetDescription_AddArbiter_4(registry, MovementPathManagerArbiter_QClassArbiterType(), &MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
     MovementControllerActiveSetDescription_AddArbiter_4(registry, MovementPlannerArbiter_QClassArbiterType(), &MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
@@ -592,32 +592,32 @@ struct NameArray {
         BSTArrayBase_dtor(&base);
     }
 };
-struct BufferWriter;
+struct BSPathingStreamSimpleBufferWrite;
 struct WriterMethods {
-    void (*string)(BufferWriter*, const BSFixedString*);
+    void (*string)(BSPathingStreamSimpleBufferWrite*, const BSFixedString*);
     void (*otherMethods[3])();
-    void (*count)(BufferWriter*, unsigned count);
+    void (*count)(BSPathingStreamSimpleBufferWrite*, unsigned count);
     void (*moreMethods[5])();
-    void (*boolean)(BufferWriter*, bool value);
+    void (*boolean)(BSPathingStreamSimpleBufferWrite*, bool value);
 };
 extern const WriterMethods BSPathingStreamSimpleBufferWrite_vftable, BSPathingStreamWrite_vftable;
-struct BufferWriter {
+struct BSPathingStreamSimpleBufferWrite {
     const WriterMethods* methods;
-    char* start;
-    char* cursor;
-    unsigned capacity;
-    BufferWriter(void* data, unsigned size) : methods(&BSPathingStreamSimpleBufferWrite_vftable),
-        start(static_cast<char*>(data)), cursor(start), capacity(size) {}
+    char* pBuffer;
+    char* pPointer;
+    unsigned uiBufferSize;
+    BSPathingStreamSimpleBufferWrite(void* data, unsigned size) : methods(&BSPathingStreamSimpleBufferWrite_vftable),
+        pBuffer(static_cast<char*>(data)), pPointer(pBuffer), uiBufferSize(size) {}
     void WriteCount(unsigned value) { methods->count(this, value); }
     void WriteBool(bool value) { methods->boolean(this, value); }
 };
 static inline void* StoreFlag(void* data, bool value) {
-    BufferWriter writer(data, 8);
+    BSPathingStreamSimpleBufferWrite writer(data, 8);
     writer.WriteBool(value);
     return data;
 }
 static inline void* StoreCount(void* data, unsigned value) {
-    BufferWriter writer(data, 8);
+    BSPathingStreamSimpleBufferWrite writer(data, 8);
     writer.WriteCount(value);
     return data;
 }
@@ -671,14 +671,14 @@ Registry* ActiveSetForGraphDrivenAnimationDrivenTargetPosAndVelTweenerActorDescr
     handlerAgentOrder.Append(MovementHandlerAgentSprintActionTrigger_QClassAgentType());
     handlerAgentOrder.Append(MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentType());
     {
-        BufferWriter writer(defaults->names, sizeof(defaults->names));
+        BSPathingStreamSimpleBufferWrite writer(defaults->names, sizeof(defaults->names));
         unsigned count = handlerAgentOrder.base.size;
         writer.WriteCount(count);
         for (unsigned i = 0; i < count; ++i)
             writer.methods->string(&writer, static_cast<BSFixedString*>(handlerAgentOrder.storage.Data()) + i);
     }
-    BufferWriter(registry->firstValue, 8).WriteCount(1);
-    BufferWriter actorStateInitWriter(registry->secondValue, 8);
+    BSPathingStreamSimpleBufferWrite(registry->firstValue, 8).WriteCount(1);
+    BSPathingStreamSimpleBufferWrite actorStateInitWriter(registry->secondValue, 8);
     void* flagData = StoreFlag(registry->fourthValue, false);
     actorStateInitWriter.WriteCount(1);
     actorStateInitWriter.WriteBool(false);
@@ -759,32 +759,32 @@ struct NameArray {
         BSTArrayBase_dtor(&base);
     }
 };
-struct BufferWriter;
+struct BSPathingStreamSimpleBufferWrite;
 struct WriterMethods {
-    void (*string)(BufferWriter*, const BSFixedString*);
+    void (*string)(BSPathingStreamSimpleBufferWrite*, const BSFixedString*);
     void (*otherMethods[3])();
-    void (*count)(BufferWriter*, unsigned count);
+    void (*count)(BSPathingStreamSimpleBufferWrite*, unsigned count);
     void (*moreMethods[5])();
-    void (*boolean)(BufferWriter*, bool value);
+    void (*boolean)(BSPathingStreamSimpleBufferWrite*, bool value);
 };
 extern const WriterMethods BSPathingStreamSimpleBufferWrite_vftable, BSPathingStreamWrite_vftable;
-struct BufferWriter {
+struct BSPathingStreamSimpleBufferWrite {
     const WriterMethods* methods;
-    char* start;
-    char* cursor;
-    unsigned capacity;
-    BufferWriter(void* data, unsigned size) : methods(&BSPathingStreamSimpleBufferWrite_vftable),
-        start(static_cast<char*>(data)), cursor(start), capacity(size) {}
+    char* pBuffer;
+    char* pPointer;
+    unsigned uiBufferSize;
+    BSPathingStreamSimpleBufferWrite(void* data, unsigned size) : methods(&BSPathingStreamSimpleBufferWrite_vftable),
+        pBuffer(static_cast<char*>(data)), pPointer(pBuffer), uiBufferSize(size) {}
     void WriteCount(unsigned value) { methods->count(this, value); }
     void WriteBool(bool value) { methods->boolean(this, value); }
 };
 static inline void* StoreFlag(void* data, bool value) {
-    BufferWriter writer(data, 8);
+    BSPathingStreamSimpleBufferWrite writer(data, 8);
     writer.WriteBool(value);
     return data;
 }
 static inline void* StoreCount(void* data, unsigned value) {
-    BufferWriter writer(data, 8);
+    BSPathingStreamSimpleBufferWrite writer(data, 8);
     writer.WriteCount(value);
     return data;
 }
@@ -838,14 +838,14 @@ Registry* ActiveSetForGraphDrivenAnimationDrivenUpdateToFaceTargetDescription_ct
     handlerAgentOrder.Append(MovementHandlerAgentSprintActionTrigger_QClassAgentType());
     handlerAgentOrder.Append(MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentType());
     {
-        BufferWriter writer(defaults->names, sizeof(defaults->names));
+        BSPathingStreamSimpleBufferWrite writer(defaults->names, sizeof(defaults->names));
         unsigned count = handlerAgentOrder.base.size;
         writer.WriteCount(count);
         for (unsigned i = 0; i < count; ++i)
             writer.methods->string(&writer, static_cast<BSFixedString*>(handlerAgentOrder.storage.Data()) + i);
     }
-    BufferWriter(registry->firstValue, 8).WriteCount(1);
-    BufferWriter actorStateInitWriter(registry->secondValue, 8);
+    BSPathingStreamSimpleBufferWrite(registry->firstValue, 8).WriteCount(1);
+    BSPathingStreamSimpleBufferWrite actorStateInitWriter(registry->secondValue, 8);
     void* flagData = StoreFlag(registry->fourthValue, true);
     actorStateInitWriter.WriteCount(1);
     actorStateInitWriter.WriteBool(false);
@@ -926,32 +926,32 @@ struct NameArray {
         BSTArrayBase_dtor(&base);
     }
 };
-struct BufferWriter;
+struct BSPathingStreamSimpleBufferWrite;
 struct WriterMethods {
-    void (*string)(BufferWriter*, const BSFixedString*);
+    void (*string)(BSPathingStreamSimpleBufferWrite*, const BSFixedString*);
     void (*otherMethods[3])();
-    void (*count)(BufferWriter*, unsigned count);
+    void (*count)(BSPathingStreamSimpleBufferWrite*, unsigned count);
     void (*moreMethods[5])();
-    void (*boolean)(BufferWriter*, bool value);
+    void (*boolean)(BSPathingStreamSimpleBufferWrite*, bool value);
 };
 extern const WriterMethods BSPathingStreamSimpleBufferWrite_vftable, BSPathingStreamWrite_vftable;
-struct BufferWriter {
+struct BSPathingStreamSimpleBufferWrite {
     const WriterMethods* methods;
-    char* start;
-    char* cursor;
-    unsigned capacity;
-    BufferWriter(void* data, unsigned size) : methods(&BSPathingStreamSimpleBufferWrite_vftable),
-        start(static_cast<char*>(data)), cursor(start), capacity(size) {}
+    char* pBuffer;
+    char* pPointer;
+    unsigned uiBufferSize;
+    BSPathingStreamSimpleBufferWrite(void* data, unsigned size) : methods(&BSPathingStreamSimpleBufferWrite_vftable),
+        pBuffer(static_cast<char*>(data)), pPointer(pBuffer), uiBufferSize(size) {}
     void WriteCount(unsigned value) { methods->count(this, value); }
     void WriteBool(bool value) { methods->boolean(this, value); }
 };
 static inline void* StoreFlag(void* data, bool value) {
-    BufferWriter writer(data, 8);
+    BSPathingStreamSimpleBufferWrite writer(data, 8);
     writer.WriteBool(value);
     return data;
 }
 static inline void* StoreCount(void* data, unsigned value) {
-    BufferWriter writer(data, 8);
+    BSPathingStreamSimpleBufferWrite writer(data, 8);
     writer.WriteCount(value);
     return data;
 }
@@ -1005,14 +1005,14 @@ Registry* ActiveSetForGraphDrivenAnimationDrivenFixedDeltaTweenerActorDescriptio
     handlerAgentOrder.Append(MovementHandlerAgentSprintActionTrigger_QClassAgentType());
     handlerAgentOrder.Append(MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentType());
     {
-        BufferWriter writer(defaults->names, sizeof(defaults->names));
+        BSPathingStreamSimpleBufferWrite writer(defaults->names, sizeof(defaults->names));
         unsigned count = handlerAgentOrder.base.size;
         writer.WriteCount(count);
         for (unsigned i = 0; i < count; ++i)
             writer.methods->string(&writer, static_cast<BSFixedString*>(handlerAgentOrder.storage.Data()) + i);
     }
-    BufferWriter(registry->firstValue, 8).WriteCount(1);
-    BufferWriter actorStateInitWriter(registry->secondValue, 8);
+    BSPathingStreamSimpleBufferWrite(registry->firstValue, 8).WriteCount(1);
+    BSPathingStreamSimpleBufferWrite actorStateInitWriter(registry->secondValue, 8);
     actorStateInitWriter.WriteCount(1);
     actorStateInitWriter.WriteBool(false);
     void* countData = StoreCount(registry->thirdValue, 1);
@@ -1247,27 +1247,27 @@ struct NameArray {
         BSTArrayBase_dtor(&base);
     }
 };
-struct BufferWriter;
+struct BSPathingStreamSimpleBufferWrite;
 struct WriterMethods {
-    void (*string)(BufferWriter*, const BSFixedString*);
+    void (*string)(BSPathingStreamSimpleBufferWrite*, const BSFixedString*);
     void (*otherMethods[3])();
-    void (*count)(BufferWriter*, unsigned count);
+    void (*count)(BSPathingStreamSimpleBufferWrite*, unsigned count);
     void (*moreMethods[5])();
-    void (*boolean)(BufferWriter*, bool value);
+    void (*boolean)(BSPathingStreamSimpleBufferWrite*, bool value);
 };
 extern const WriterMethods BSPathingStreamSimpleBufferWrite_vftable, BSPathingStreamWrite_vftable;
-struct BufferWriter {
+struct BSPathingStreamSimpleBufferWrite {
     const WriterMethods* methods;
-    char* start;
-    char* cursor;
-    unsigned capacity;
-    BufferWriter(void* data, unsigned size) : methods(&BSPathingStreamSimpleBufferWrite_vftable),
-        start(static_cast<char*>(data)), cursor(start), capacity(size) {}
+    char* pBuffer;
+    char* pPointer;
+    unsigned uiBufferSize;
+    BSPathingStreamSimpleBufferWrite(void* data, unsigned size) : methods(&BSPathingStreamSimpleBufferWrite_vftable),
+        pBuffer(static_cast<char*>(data)), pPointer(pBuffer), uiBufferSize(size) {}
     void WriteCount(unsigned value) { methods->count(this, value); }
     void WriteBool(bool value) { methods->boolean(this, value); }
 };
 static inline void* StoreFlag(void* data, bool value) {
-    BufferWriter writer(data, 8);
+    BSPathingStreamSimpleBufferWrite writer(data, 8);
     writer.WriteBool(value);
     return data;
 }
@@ -1326,18 +1326,18 @@ ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription* ActiveSetForAni
     handlerAgentOrder.Append(MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentType());
     handlerAgentOrder.Append(MovementHandlerAgentStandard_QClassAgentType());
     {
-        BufferWriter writer(defaults->names, sizeof(defaults->names));
+        BSPathingStreamSimpleBufferWrite writer(defaults->names, sizeof(defaults->names));
         unsigned count = handlerAgentOrder.base.size;
         writer.WriteCount(count);
         for (unsigned i = 0; i < count; ++i)
             writer.methods->string(&writer, static_cast<BSFixedString*>(handlerAgentOrder.storage.Data()) + i);
     }
-    BufferWriter(registry->firstValue, 8).WriteCount(1);
-    BufferWriter actorStateInitWriter(registry->secondValue, 8);
+    BSPathingStreamSimpleBufferWrite(registry->firstValue, 8).WriteCount(1);
+    BSPathingStreamSimpleBufferWrite actorStateInitWriter(registry->secondValue, 8);
     actorStateInitWriter.WriteCount(1);
     actorStateInitWriter.WriteBool(true);
-    BufferWriter(registry->thirdValue, 8).WriteCount(1);
-    BufferWriter(registry->fourthValue, 8).WriteCount(1);
+    BSPathingStreamSimpleBufferWrite(registry->thirdValue, 8).WriteCount(1);
+    BSPathingStreamSimpleBufferWrite(registry->fourthValue, 8).WriteCount(1);
     void* flagData = StoreFlag(registry->flagValue, false);
     MovementControllerActiveSetDescription_AddArbiter_4(registry, MovementPathManagerArbiter_QClassArbiterType(), &MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
     MovementControllerActiveSetDescription_AddArbiter_4(registry, MovementPlannerArbiter_QClassArbiterType(), MovementStateFollowPath_QClassAgentType(), EmptyInitBuffer);
@@ -1418,27 +1418,27 @@ struct NameArray {
         BSTArrayBase_dtor(&base);
     }
 };
-struct BufferWriter;
+struct BSPathingStreamSimpleBufferWrite;
 struct WriterMethods {
-    void (*string)(BufferWriter*, const BSFixedString*);
+    void (*string)(BSPathingStreamSimpleBufferWrite*, const BSFixedString*);
     void (*otherMethods[3])();
-    void (*count)(BufferWriter*, unsigned count);
+    void (*count)(BSPathingStreamSimpleBufferWrite*, unsigned count);
     void (*moreMethods[5])();
-    void (*boolean)(BufferWriter*, bool value);
+    void (*boolean)(BSPathingStreamSimpleBufferWrite*, bool value);
 };
 extern const WriterMethods BSPathingStreamSimpleBufferWrite_vftable, BSPathingStreamWrite_vftable;
-struct BufferWriter {
+struct BSPathingStreamSimpleBufferWrite {
     const WriterMethods* methods;
-    char* start;
-    char* cursor;
-    unsigned capacity;
-    BufferWriter(void* data, unsigned size) : methods(&BSPathingStreamSimpleBufferWrite_vftable),
-        start(static_cast<char*>(data)), cursor(start), capacity(size) {}
+    char* pBuffer;
+    char* pPointer;
+    unsigned uiBufferSize;
+    BSPathingStreamSimpleBufferWrite(void* data, unsigned size) : methods(&BSPathingStreamSimpleBufferWrite_vftable),
+        pBuffer(static_cast<char*>(data)), pPointer(pBuffer), uiBufferSize(size) {}
     void WriteCount(unsigned value) { methods->count(this, value); }
     void WriteBool(bool value) { methods->boolean(this, value); }
 };
 static inline void* StoreFlag(void* data, bool value) {
-    BufferWriter writer(data, 8);
+    BSPathingStreamSimpleBufferWrite writer(data, 8);
     writer.WriteBool(value);
     return data;
 }
@@ -1497,18 +1497,18 @@ ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription* Acti
     handlerAgentOrder.Append(MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentType());
     handlerAgentOrder.Append(MovementHandlerAgentStandard_QClassAgentType());
     {
-        BufferWriter writer(defaults->names, sizeof(defaults->names));
+        BSPathingStreamSimpleBufferWrite writer(defaults->names, sizeof(defaults->names));
         unsigned count = handlerAgentOrder.base.size;
         writer.WriteCount(count);
         for (unsigned i = 0; i < count; ++i)
             writer.methods->string(&writer, static_cast<BSFixedString*>(handlerAgentOrder.storage.Data()) + i);
     }
-    BufferWriter(registry->firstValue, 8).WriteCount(1);
-    BufferWriter actorStateInitWriter(registry->secondValue, 8);
+    BSPathingStreamSimpleBufferWrite(registry->firstValue, 8).WriteCount(1);
+    BSPathingStreamSimpleBufferWrite actorStateInitWriter(registry->secondValue, 8);
     actorStateInitWriter.WriteCount(1);
     actorStateInitWriter.WriteBool(true);
-    BufferWriter(registry->thirdValue, 8).WriteCount(1);
-    BufferWriter(registry->fourthValue, 8).WriteCount(1);
+    BSPathingStreamSimpleBufferWrite(registry->thirdValue, 8).WriteCount(1);
+    BSPathingStreamSimpleBufferWrite(registry->fourthValue, 8).WriteCount(1);
     void* flagData = StoreFlag(registry->flagValue, false);
     MovementControllerActiveSetDescription_AddArbiter_4(registry, MovementPathManagerArbiter_QClassArbiterType(), &MovementManager_CurrentMovementStateInterfaceName, EmptyInitBuffer);
     MovementControllerActiveSetDescription_AddArbiter_4(registry, MovementPlannerArbiter_QClassArbiterType(), MovementStateFollowPath_QClassAgentType(), EmptyInitBuffer);
@@ -1621,16 +1621,16 @@ extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 
 struct Description {
-    BSFixedString str0;
-    BSFixedString str1;
+    BSFixedString Identifier;
+    BSFixedString MovementState;
     void* pInitBuffer;
     uint32_t uiInitBufferSize;
 };
 
 extern "C" Description* MovementControllerActiveSetDescription_Description_ctor_4_BSFixedString(Description* self, const BSFixedString* arIdentifier, const BSFixedString* arMovementState, void* apInitBuffer)
 {
-    BSFixedString_ctor_2(&self->str0, arIdentifier);
-    BSFixedString_ctor_2(&self->str1, arMovementState);
+    BSFixedString_ctor_2(&self->Identifier, arIdentifier);
+    BSFixedString_ctor_2(&self->MovementState, arMovementState);
     self->pInitBuffer = apInitBuffer;
     self->uiInitBufferSize = 4;
     return self;
@@ -1770,7 +1770,7 @@ struct BSTSmallArrayHeapAllocator24
 };
 
 // BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<24>>  src: PDB 1.10.155
-struct BSTArray24
+struct BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24
 {
     BSTSmallArrayHeapAllocator24 ExtendedBuffer;
 
@@ -1779,7 +1779,7 @@ struct BSTArray24
     void BSTArray_ConstructItems_BSFixedString_24(unsigned int aiStartIndex, unsigned int aiCount, const BSFixedString* aP0);
 };
 
-void BSTArray24::BSTArray_ConstructItems_BSFixedString_24(unsigned int aiStartIndex, unsigned int aiCount, const BSFixedString* aP0)
+void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24::BSTArray_ConstructItems_BSFixedString_24(unsigned int aiStartIndex, unsigned int aiCount, const BSFixedString* aP0)
 {
     BSFixedString* pItems;
     if (this->ExtendedBuffer.Core.uiUsingInternalBuffer != 0)
@@ -2148,10 +2148,10 @@ void BSTArrayBase_dtor(void* member);
 }
 
 struct Elem {
-    uint8_t bytes[8];
+    uint8_t pData[8];
 };
 
-struct SmallArr {
+struct BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_16 {
     uint32_t cap : 31;
     uint32_t local : 1;
     uint32_t pad04;
@@ -2159,7 +2159,7 @@ struct SmallArr {
         void* buf;
         uint8_t inlineBuf[16];
     };
-    uint32_t size;
+    uint32_t iSize;
 
     void* Data() { return local ? inlineBuf : buf; }
     void Clear();
@@ -2167,17 +2167,17 @@ struct SmallArr {
 
 // Destroys inline or heap elements in a small-buffer array, frees backing storage, and tears down the trailing member.
 // src: reasoned name
-void SmallArr::Clear() {
+void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_16::Clear() {
     if (Data()) {
-        uint32_t n = size;
+        uint32_t n = iSize;
         Elem* p = (Elem*)Data();
         for (uint32_t i = 0; i < n; ++i) {
             BSFixedString_dtor(&p[i]);
         }
         BSTSmallArrayHeapAllocatorCore_Deallocate(this);
-        size = 0;
+        iSize = 0;
     }
-    BSTArrayBase_dtor(&size);
+    BSTArrayBase_dtor(&iSize);
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_16_dtor
 
@@ -2186,7 +2186,7 @@ namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24_dtor {
 // Interned engine string.
 struct BSFixedString
 {
-    const char* data;
+    const char* pData;
 
     ~BSFixedString() { BSFixedString_dtor(this); }
     static void BSFixedString_dtor(BSFixedString* string);
@@ -2234,9 +2234,9 @@ void SmallStringArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24_dtor
 // @f4 0x140f36d30  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40_dtor {
 // The trailing array header (size field) with its own destructor BSTArrayBase_dtor.
-struct ArrayHeader
+struct BSTArrayBase
 {
-    uint32_t size;
+    uint32_t iSize;
     void BSTArrayBase_dtor() throw();
 };
 
@@ -2246,7 +2246,7 @@ struct SmallArray
     uint32_t pad04;
     BSFixedString_dtor_* storage;   // 0x08: pointer, or the inline elements
     char pad10[0x30 - 0x10];
-    ArrayHeader header;   // 0x30
+    BSTArrayBase header;   // 0x30
 
     void BSTSmallArrayHeapAllocatorCore_Deallocate() throw();
     void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40_dtor() throw();
@@ -2258,12 +2258,12 @@ void SmallArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40_dtor() thr
     BSFixedString_dtor_* first = local ? (BSFixedString_dtor_*)&storage : storage;
     if (first)
     {
-        uint32_t count = header.size;
+        uint32_t count = header.iSize;
         BSFixedString_dtor_* it = local ? (BSFixedString_dtor_*)&storage : storage;
         for (uint32_t i = 0; i < count; ++i)
             it[i].~BSFixedString_dtor_();
         BSTSmallArrayHeapAllocatorCore_Deallocate();
-        header.size = 0;
+        header.iSize = 0;
     }
     header.BSTArrayBase_dtor();
 }
@@ -2642,13 +2642,13 @@ uint32_t Array::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_AddUninitia
 
 // @f4 0x140f37570  bscore/BSTArray.h:838
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256_Allocate {
-struct Obj {
+struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256 {
     char m_pad_0x0[0x8];
-    void* m_value;
+    void* pAllocator;
 };
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 256); }
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256_Allocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 256); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256_Allocate
 
 // @f4 0x140f37580  bscore/BSTSmallArray.inl:36
@@ -2667,11 +2667,11 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate(void* arr);
 }
 
 struct Elem {
-    uint8_t raw[0x8];
+    uint8_t pData[0x8];
     ~Elem() { BSFixedString_dtor(this); }
 };
 
-struct SmallArr {
+struct BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_16 {
     uint32_t cap : 31;
     uint32_t local : 1;
     uint32_t pad04;
@@ -2679,7 +2679,7 @@ struct SmallArr {
         void* heapPtr;
         uint8_t inlineBuf[0x10];
     };
-    uint32_t size;
+    uint32_t iSize;
 
     Elem* Data() {
         return local ? (Elem*)inlineBuf : (Elem*)heapPtr;
@@ -2697,9 +2697,9 @@ struct SmallArr {
 
 // Destroys elements in inline-or-heap small array storage and optionally frees buffer.
 // src: reasoned name
-void SmallArr::ClearElements(bool abFreeMemory) {
+void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_16::ClearElements(bool abFreeMemory) {
     if (Data()) {
-        uint32_t n = size;
+        uint32_t n = iSize;
         Elem* p = Data();
         if (n) {
             DestroyItems(p, n);
@@ -2707,7 +2707,7 @@ void SmallArr::ClearElements(bool abFreeMemory) {
         if (abFreeMemory) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(this);
         }
-        size = 0;
+        iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_16_Clear
@@ -2717,7 +2717,7 @@ namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24_Clear {
 void BSFixedString_dtor(FixedString* string);
 
 // Small array of strings: up to three inline (top bit of the first word set), otherwise on the heap.
-struct FixedStringSmallArray
+struct BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24
 {
     uint32_t capacityAndFlags;
     uint32_t pad04;
@@ -2726,7 +2726,7 @@ struct FixedStringSmallArray
         FixedString* heapItems;
         FixedString localItems[3];
     };              // 0x08
-    uint32_t size;  // 0x20
+    uint32_t iSize;  // 0x20
 
     uint32_t IsLocal() const { return capacityAndFlags >> 31; }
     FixedString* data() { return IsLocal() ? localItems : heapItems; }
@@ -2734,20 +2734,20 @@ struct FixedStringSmallArray
     void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24_Clear(bool freeMemory);
 };
 
-void BSTSmallArrayHeapAllocatorCore_Deallocate(FixedStringSmallArray* array);
+void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24* array);
 
 // Releases every string, optionally frees the heap block, and empties the array.
-void FixedStringSmallArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24_Clear(bool abFreeMemory)
+void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24_Clear(bool abFreeMemory)
 {
     if (data())
     {
-        uint32_t count = size;
+        uint32_t count = iSize;
         FixedString* items = data();
         for (uint32_t i = 0; i < count; ++i)
             BSFixedString_dtor(&items[i]);
         if (abFreeMemory)
             BSTSmallArrayHeapAllocatorCore_Deallocate(this);
-        size = 0;
+        iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24_Clear
@@ -2757,7 +2757,7 @@ namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40_Clear {
 void BSFixedString_dtor(FixedString* string);
 
 // Small array of strings: up to five inline (flag bit 31 set), otherwise on the heap.
-struct StringSmallArray
+struct BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40
 {
     uint32_t capacityAndFlags;  // 0x00
     uint32_t pad04;
@@ -2766,7 +2766,7 @@ struct StringSmallArray
         FixedString* heapItems;
         FixedString localItems[5];
     };                          // 0x08
-    uint32_t size;              // 0x30
+    uint32_t iSize;              // 0x30
 
     uint32_t IsLocal() const { return capacityAndFlags >> 31; }
     FixedString* data() { return IsLocal() ? localItems : heapItems; }
@@ -2774,20 +2774,20 @@ struct StringSmallArray
     void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40_Clear(bool freeMemory);
 };
 
-void BSTSmallArrayHeapAllocatorCore_Deallocate(StringSmallArray* array);
+void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40* array);
 
 // Releases every string; frees the heap block too when asked, and empties the array.
-void StringSmallArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40_Clear(bool abFreeMemory)
+void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40_Clear(bool abFreeMemory)
 {
     if (data())
     {
-        uint32_t count = size;
+        uint32_t count = iSize;
         FixedString* items = data();
         for (uint32_t i = 0; i < count; ++i)
             BSFixedString_dtor(&items[i]);
         if (abFreeMemory)
             BSTSmallArrayHeapAllocatorCore_Deallocate(this);
-        size = 0;
+        iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40_Clear
@@ -2797,19 +2797,19 @@ namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256_Deallocate 
 class PinnedArrayAllocator;
 void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
 
-class PinnedArrayAllocatorFunctor
+class BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256
 {
 public:
     void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256_Deallocate();
 
 private:
     const void* vtable;
-    PinnedArrayAllocator* allocator;
+    PinnedArrayAllocator* pAllocator;
 };
 
-void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256_Deallocate()
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256_Deallocate()
 {
-    BSTSmallArrayHeapAllocatorCore_Deallocate(allocator);
+    BSTSmallArrayHeapAllocatorCore_Deallocate(pAllocator);
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256_Deallocate
 
@@ -2921,12 +2921,12 @@ struct Object {
     };
 };
 
-struct Source {
+struct BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8 {
     uint32_t count;
     uint32_t unk04;
     uint32_t unk08;
     uint32_t unk0c;
-    uint32_t unk10;
+    uint32_t iSize;
 };
 
 struct BSPathingStreamWrite {
@@ -2937,9 +2937,9 @@ struct BSPathingStreamWrite {
     virtual void unk20(uint32_t count) = 0;
 };
 
-bool BSPathingStream_Trait_Write_BSFixedString_8(BSPathingStreamWrite* arStream, Source* arVal)
+bool BSPathingStream_Trait_Write_BSFixedString_8(BSPathingStreamWrite* arStream, BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8* arVal)
 {
-    uint32_t count = arVal->unk10;
+    uint32_t count = arVal->iSize;
     arStream->unk20(count);
     for (uint32_t i = 0; i < count; i++)
     {
@@ -2961,7 +2961,7 @@ struct ItemArray
         uint64_t* heap;
         uint64_t local[2];
     };                          // 0x08
-    uint32_t size;              // 0x18
+    uint32_t iSize;              // 0x18
 };
 
 // Serialization stream.
@@ -2978,7 +2978,7 @@ public:
 // Writes the item count, then every item.
 bool BSPathingStream_Trait_Write_BSFixedString_16(SaveStream* stream, ItemArray* items)
 {
-    uint32_t count = items->size;
+    uint32_t count = items->iSize;
     stream->WriteCount(count);
     for (uint32_t i = 0; i < count; ++i)
     {
@@ -3057,7 +3057,7 @@ public:
     virtual bool WriteCount(unsigned int auiCount);
 };
 
-class SmallArray
+class BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32
 {
 public:
     unsigned int uiCapacity;
@@ -3066,12 +3066,12 @@ public:
         BSFixedString* pHeap;
         char local[32];
     };
-    unsigned int uiSize;
+    unsigned int iSize;
 };
 
-bool BSPathingStream_Trait_Write_BSFixedString_32(BSPathingStreamWrite& arStream, const SmallArray& arVal)
+bool BSPathingStream_Trait_Write_BSFixedString_32(BSPathingStreamWrite& arStream, const BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32& arVal)
 {
-    unsigned int uiCount = arVal.uiSize;
+    unsigned int uiCount = arVal.iSize;
     arStream.WriteCount(uiCount);
     for (unsigned int i = 0; i < uiCount; ++i)
     {
@@ -3098,20 +3098,20 @@ public:
 };
 
 // A small array of 8-byte elements: stored inline while the high bit of the first word is set.
-struct SmallArray
+struct BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40
 {
     uint32_t flags;
     uint32_t unk04;
     uint64_t* heapData;
     uint8_t unk10[0x30 - 0x10];
-    uint32_t size;
+    uint32_t iSize;
 
     uint64_t* Data() { return (flags & 0x80000000) ? (uint64_t*)&heapData : heapData; }
 };
 
-bool BSPathingStream_Trait_Write_BSFixedString_40(BSPathingStreamWrite* arStream, SmallArray* arVal)
+bool BSPathingStream_Trait_Write_BSFixedString_40(BSPathingStreamWrite* arStream, BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40* arVal)
 {
-    uint32_t count = arVal->size;
+    uint32_t count = arVal->iSize;
     arStream->Begin(count);
     for (uint32_t i = 0; i < count; ++i)
     {

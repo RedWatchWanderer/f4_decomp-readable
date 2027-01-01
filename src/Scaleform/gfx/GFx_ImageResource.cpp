@@ -11,13 +11,13 @@ namespace ns_Scaleform_GFx_ImageFileInfoKeyData_ctor {
 struct ImageFileInfo
 {
     uint8_t reserved0[0x8];
-    int refCount;
+    int RefCount;
 };
 
 struct ImageFileInfoKeyData
 {
     void* volatile vtable;
-    volatile int refCount;
+    volatile int RefCount;
     void* pFileOpener;
     void* pImageCreator;
     void* pImageHeap;
@@ -33,14 +33,14 @@ void Scaleform_RefCountImpl_Release(void*);
 ImageFileInfoKeyData* Scaleform_GFx_ImageFileInfoKeyData_ctor(ImageFileInfoKeyData* thisObj, ImageFileInfo* pfileInfo, void* pfileOpener, void* pimageCreator, void* pimageHeap)
 {
     thisObj->vtable = Scaleform_RefCountImplCore_vftable;
-    (&thisObj->refCount)[0] = 1;
+    (&thisObj->RefCount)[0] = 1;
     thisObj->vtable = Scaleform_GFx_ImageFileInfoKeyData_vftable;
     thisObj->pFileOpener = 0;
     thisObj->pImageCreator = 0;
     (&thisObj->pFileInfo)[0] = 0;
     if (pfileInfo != 0)
     {
-        ++pfileInfo->refCount;
+        ++pfileInfo->RefCount;
     }
     ImageFileInfo* oldFileInfo = thisObj->pFileInfo;
     if (oldFileInfo != 0)
@@ -114,23 +114,23 @@ void Scaleform_GFx_ImageFileInfoKeyData_dtor(ImageFileInfoKeyData* apThis)
 // @f4 0x1423a1b90  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageFileInfo_operator_assign {
 
-struct Holder
+struct Scaleform_Ptr_Scaleform_GFx_ImageFileInfo
 {
-    RefCounted* object;
+    RefCounted* pObject;
 };
 
 void Scaleform_RefCountNTSImpl_Release(RefCounted* object);
 
-Holder* Scaleform_Ptr_Scaleform_GFx_ImageFileInfo_operator_assign(Holder* holder, RefCounted* psrc)
+Scaleform_Ptr_Scaleform_GFx_ImageFileInfo* Scaleform_Ptr_Scaleform_GFx_ImageFileInfo_operator_assign(Scaleform_Ptr_Scaleform_GFx_ImageFileInfo* holder, RefCounted* psrc)
 {
     if (psrc != NULL)
         ++psrc->refCount;
 
-    RefCounted* previous = holder->object;
+    RefCounted* previous = holder->pObject;
     if (previous != NULL)
         Scaleform_RefCountNTSImpl_Release(previous);
 
-    holder->object = psrc;
+    holder->pObject = psrc;
     return holder;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageFileInfo_operator_assign
@@ -175,10 +175,10 @@ class MemoryHeap;
 struct ImageFileInfoKeyData
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
-	unsigned __int64 u18;
+	unsigned __int64 pFileOpener;
+	unsigned __int64 pImageCreator;
 	char pad20[0x8];
-	unsigned __int64 u28;
+	unsigned __int64 pFileInfo;
 };
 
 class MemoryHeap
@@ -207,17 +207,17 @@ void Scaleform_RefCountImplCore_dtor(ImageFileInfoKeyData*);
 
 ImageFileInfoKeyData* Scaleform_GFx_ImageFileInfoKeyData_scalar_deleting_dtor(ImageFileInfoKeyData* apThis, unsigned int auiArg1)
 {
-	unsigned __int64 u282 = apThis->u28;
+	unsigned __int64 u282 = apThis->pFileInfo;
 	if (u282)
 	{
 	Scaleform_RefCountNTSImpl_Release(u282);
 	}
-	unsigned __int64 u182 = apThis->u18;
+	unsigned __int64 u182 = apThis->pImageCreator;
 	if (u182)
 	{
 	Scaleform_RefCountImpl_Release(u182);
 	}
-	unsigned __int64 u102 = apThis->u10;
+	unsigned __int64 u102 = apThis->pFileOpener;
 	if (u102)
 	{
 	Scaleform_RefCountImpl_Release(u102);
@@ -294,7 +294,7 @@ struct MoviePtr {
 
     __forceinline MoviePtr() {}
 
-    void* object;
+    void* pKeyInterface;
 };
 
 // Creates a movie instance on the given heap (or the global one).
@@ -345,19 +345,19 @@ struct ImageFileInfoKeyData
     uint64_t Scaleform_GFx_ImageFileInfoKeyData_GetHashCode() const;
 
     uint8_t  unk00[0x10];
-    uint64_t a;     // 0x10
-    uint64_t b;     // 0x18
-    uint64_t c;     // 0x20
-    void*    value; // 0x28
+    uint64_t pFileOpener;     // 0x10
+    uint64_t pImageCreator;     // 0x18
+    uint64_t pImageHeap;     // 0x20
+    void*    pFileInfo; // 0x28
 };
 
 // The key's hash: the value's hash mixed with the three words.
 uint64_t ImageFileInfoKeyData::Scaleform_GFx_ImageFileInfoKeyData_GetHashCode() const
 {
-    uint64_t x = a;
-    uint64_t y = b;
-    uint64_t z = c;
-    uint64_t h = Scaleform_GFx_ResourceFileInfo_GetHashCode(value);
+    uint64_t x = pFileOpener;
+    uint64_t y = pImageCreator;
+    uint64_t z = pImageHeap;
+    uint64_t h = Scaleform_GFx_ResourceFileInfo_GetHashCode(pFileInfo);
     return h ^ ((z ^ y ^ x) >> 7) ^ z ^ y ^ x;
 }
 }   // namespace ns_Scaleform_GFx_ImageFileInfoKeyData_GetHashCode
@@ -397,13 +397,13 @@ int Scaleform_GFx_ImageFileKeyInterface_GetKeyType()
 // @f4 0x1423a1eb0  Scaleform/kernel/SF_RefCount.h:530
 struct Object
 {
-    uint64_t value; // 0x00
+    uint64_t pObject; // 0x00
 };
 
 // Returns the 64-bit field at offset 0x0.
 uint64_t Scaleform_Ptr_Scaleform_GFx_ImageFileInfoKeyData_GetPtr(const Object* object)
 {
-    return object->value;
+    return object->pObject;
 }
 
 // @f4 0x1423a1ec0  Scaleform/gfx/GFx_ImageResource.cpp:123
@@ -473,7 +473,7 @@ public:
     uint32_t pad0c;
     Ptr<FileOpener> pFileOpener;       // 0x10
     Ptr<ImageCreator> pImageCreator;   // 0x18
-    MemoryHeap* pHeap;                 // 0x20
+    MemoryHeap* pImageHeap;                 // 0x20
     Ptr<ImageFileInfo> pFileInfo;      // 0x28
 };
 
@@ -502,7 +502,7 @@ bool ImageFileKeyInterface::KeyEquals(void* hdata, const ResourceKey& other) {
 
     return pthis->pFileOpener == pother->pFileOpener &&
            pthis->pImageCreator == pother->pImageCreator &&
-           pthis->pHeap == pother->pHeap &&
+           pthis->pImageHeap == pother->pImageHeap &&
            pthis->pFileInfo->FileName == pother->pFileInfo->FileName;
 }
 

@@ -128,7 +128,7 @@ public:
 
 struct PACKAGE_DATA
 {
-    unsigned int uiUnknown0;   // meaning unknown
+    unsigned int iPackFlags;   // meaning unknown
     char cPackType;            // name is a guess: the package type (5 and 6 are tested here)
 };
 

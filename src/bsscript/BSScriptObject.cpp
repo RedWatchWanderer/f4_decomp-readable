@@ -34,7 +34,7 @@ class ScriptStructType
 public:
     virtual ~ScriptStructType() throw();
 
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 uint32_t BSScript_ObjectTypeInfo_GetVariableCount(ScriptStructType* a_type) throw();
@@ -44,7 +44,7 @@ struct NameString
 {
     ~NameString() throw();
 
-    void* data;
+    void* pData;
 };
 
 void BSFixedString_dtor(NameString* a_name) throw();
@@ -58,13 +58,13 @@ struct TypeRef
 {
     ~TypeRef() throw()
     {
-        ScriptStructType* counted = type;
-        if (counted && _InterlockedDecrement(&counted->refCount) == 0) {
+        ScriptStructType* counted = pPtr;
+        if (counted && _InterlockedDecrement(&counted->uiRefCount) == 0) {
             delete counted;
         }
     }
 
-    ScriptStructType* type;
+    ScriptStructType* pPtr;
 };
 
 struct LockCount
@@ -101,7 +101,7 @@ struct ScriptStructInstance
 void ScriptStructInstance::BSScript_Object_dtor()
 {
     if (flags & 1) {
-        uint32_t count = BSScript_ObjectTypeInfo_GetVariableCount(type.type);
+        uint32_t count = BSScript_ObjectTypeInfo_GetVariableCount(type.pPtr);
         for (uint32_t i = 0; i < count; ++i) {
             BSScript_Variable_Cleanup(&variables[i]);
         }
@@ -119,7 +119,7 @@ class BSFixedString
 public:
     BSFixedString();
     const char* QString() const;
-    void* data;
+    void* pData;
 };
 
 void BSFixedString_dtor(BSFixedString* str);
@@ -252,8 +252,8 @@ void* Object::BSScript_Object_GetHandle()
 // @f4 0x1426ec190  bsscript/BSScriptObject.cpp:60
 namespace ns_BSScript_Object_PreSave {
 class ObjectTypeInfo;
-struct BSTSmartPointer_ObjectTypeInfo { ObjectTypeInfo* pPtr; };   // the members used here
-struct Object { char pad00[0x8]; BSTSmartPointer_ObjectTypeInfo pType; BSFixedString sCurrentState; };   // the members used here
+struct BSTSmartPointer_BSScript_ObjectTypeInfo { ObjectTypeInfo* pPtr; };   // the members used here
+struct Object { char pad00[0x8]; BSTSmartPointer_BSScript_ObjectTypeInfo pType; BSFixedString sCurrentState; };   // the members used here
 
 class IVMSaveLoadInterface {
 public:
@@ -362,49 +362,49 @@ extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 struct Object
 {
     char pad00[0x20];
-    void* arg;                      // 0x20
-    volatile long state;            // 0x28
+    void* hHandle;                      // 0x20
+    volatile long uiRefCountAndHandleLock;            // 0x28
 
     void BSScript_Object_IncRef();
 };
 
-struct SpinWait
+struct BSSafeSleep
 {
-    SpinWait() : count(0) {}
+    BSSafeSleep() : uiCounter(0) {}
     void Wait()
     {
-        if (count < 10000)
+        if (uiCounter < 10000)
         {
-            ++count;
+            ++uiCounter;
             Sleep(0);
         }
         else
             Sleep(1);
     }
-    uint32_t count;
+    uint32_t uiCounter;
 };
 
 void Object::BSScript_Object_IncRef()
 {
-    SpinWait sleeper;
+    BSSafeSleep sleeper;
     _mm_mfence();
     for (;;)
     {
-        long uioldValue = state;
+        long uioldValue = uiRefCountAndHandleLock;
         if (uioldValue < 0)
             sleeper.Wait();
         else if (uioldValue == 1)
         {
-            if (_InterlockedCompareExchange(&state, 0x80000001, 1) == 1)
+            if (_InterlockedCompareExchange(&uiRefCountAndHandleLock, 0x80000001, 1) == 1)
             {
                 _mm_mfence();
-                BSScript_Object_pHandlePolicy->PersistHandle(arg);
+                BSScript_Object_pHandlePolicy->PersistHandle(hHandle);
                 _mm_mfence();
-                state = 2;
+                uiRefCountAndHandleLock = 2;
                 return;
             }
         }
-        else if (_InterlockedCompareExchange(&state, uioldValue + 1, uioldValue) == uioldValue)
+        else if (_InterlockedCompareExchange(&uiRefCountAndHandleLock, uioldValue + 1, uioldValue) == uioldValue)
             return;
     }
 }
@@ -452,17 +452,17 @@ namespace BSScript
 
 extern BSScript::IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
-struct BSSpinWait
+struct BSSafeSleep
 {
-    uint32_t uiSpinCount;
+    uint32_t uiCounter;
 
-    BSSpinWait() : uiSpinCount(0) {}
+    BSSafeSleep() : uiCounter(0) {}
 
     void Wait()
     {
-        if (uiSpinCount < 10000)
+        if (uiCounter < 10000)
         {
-            ++uiSpinCount;
+            ++uiCounter;
             Sleep(0);
         }
         else
@@ -475,7 +475,7 @@ struct BSSpinWait
 // src: PC_PDB_2019 0x1426ed210
 unsigned int BSScript::Object::DecRef()
 {
-    BSSpinWait sleeper;
+    BSSafeSleep sleeper;
     for (;;)
     {
         long uioldValue = uiRefCountAndHandleLock;
@@ -530,11 +530,11 @@ public:
 
 private:
     uint32_t flagsAndInitializationCount;
-    BSTSmartPointer<ObjectTypeInfo> type;
-    BSFixedString currentState;
-    uintptr_t taggedRunningStack;
-    uint64_t handle;
-    volatile uint32_t refCountAndHandleLock;
+    BSTSmartPointer<ObjectTypeInfo> pType;
+    BSFixedString sCurrentState;
+    uintptr_t pLockStructure;
+    uint64_t hHandle;
+    volatile uint32_t uiRefCountAndHandleLock;
 };
 
 // src: PC_PDB_2019 0x1426ed2c0
@@ -544,7 +544,7 @@ bool Object::GetInUse(unsigned aExtraRefs) const
     bool haveCount = false;
     bool binUse = false;
     while (!haveCount) {
-        const unsigned uioldValue = refCountAndHandleLock;
+        const unsigned uioldValue = uiRefCountAndHandleLock;
         if (uioldValue & 0x80000000u) {
             if (sleeper < 10000) {
                 ++sleeper;
@@ -570,27 +570,27 @@ extern "C" void* BSScript_Object_pHandlePolicy;
 struct Object {
     uint32_t flags;
     uint32_t unk04;
-    void* unk08;
+    void* pType;
     uint8_t unk10[8];
-    void* unk18;
-    void* unk20;
-    uint32_t unk28;
+    void* pLockStructure;
+    void* hHandle;
+    uint32_t uiRefCountAndHandleLock;
 };
 
 extern "C" Object* BSScript_Object_ctor(Object* self, layout::BSTSmartPointer_ObjectTypeInfo* apType, void* arHandlePolicy, uint32_t auiRemainingPropsToInit)
 {
     self->flags = (auiRemainingPropsToInit * 8) | 4;
     void* p = apType->pPtr;
-    self->unk08 = p;
+    self->pType = p;
     void* q = apType->pPtr;
     if (q != nullptr) {
         _InterlockedIncrement(&reinterpret_cast<RefCounted*>(q)->refCount);
     }
     BSFixedString_ctor(&self->unk10);
-    self->unk18 = nullptr;
+    self->pLockStructure = nullptr;
     void* result = reinterpret_cast<void*>(reinterpret_cast<BSScript::IObjectHandlePolicy*>(arHandlePolicy)->EmptyHandle());
-    self->unk28 = 0;
-    self->unk20 = result;
+    self->uiRefCountAndHandleLock = 0;
+    self->hHandle = result;
     BSScript_Object_pHandlePolicy = arHandlePolicy;
     return self;
 }
@@ -604,9 +604,9 @@ struct Stack {
 
 struct Object {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* value;
+    uint64_t pType;
+    uint64_t sCurrentState;
+    void* pLockStructure;
     bool TryLockForRunning(Stack* value);
 };
 
@@ -614,7 +614,7 @@ struct Object {
 // (plain or with the low tag bit).  src: reasoned name (placeholder kept)
 bool Object::TryLockForRunning(Stack* apStack)
 {
-    Stack* previous = (Stack*)_InterlockedCompareExchangePointer(&this->value, apStack, 0);
+    Stack* previous = (Stack*)_InterlockedCompareExchangePointer(&this->pLockStructure, apStack, 0);
     if (previous == 0) {
         if (apStack)
             _InterlockedIncrement(&apStack->uiRefCount);
@@ -644,17 +644,17 @@ namespace BSScript {
 
     class Stack {
     public:
-        volatile long refCount;  // 00: BSIntrusiveRefCounted
+        volatile long uiRefCount;  // 00: BSIntrusiveRefCounted
 
-        void DecRef() { _InterlockedDecrement(&refCount); }
+        void DecRef() { _InterlockedDecrement(&uiRefCount); }
     };
 
     class Object {
     public:
         uint32_t flags;            // 00
-        void* type;                // 08: BSTSmartPointer<ObjectTypeInfo>
-        void* currentState;        // 10: BSFixedString
-        volatile int64_t lockStructure;  // 18: owning stack, low bit kept
+        void* pType;                // 08: BSTSmartPointer<ObjectTypeInfo>
+        void* sCurrentState;        // 10: BSFixedString
+        volatile int64_t pLockStructure;  // 18: owning stack, low bit kept
 
     private:
         void UnlockForRunning(Stack* stack);
@@ -663,12 +663,12 @@ namespace BSScript {
     void Object::UnlockForRunning(Stack* apStack)
     {
         if (apStack) {
-            int64_t uioldValue = lockStructure;
+            int64_t uioldValue = pLockStructure;
             do {
                 if ((Stack*)(uioldValue & ~1ll) != apStack) {
                     return;
                 }
-            } while (!CompareExchange(&lockStructure, uioldValue & 1, uioldValue));
+            } while (!CompareExchange(&pLockStructure, uioldValue & 1, uioldValue));
             apStack->DecRef();
         }
     }
@@ -722,10 +722,10 @@ public:
 
     static const BSFixedString& QEmptyString();
 
-    bool operator!=(const BSFixedString& other) const { return entry != other.entry; }
+    bool operator!=(const BSFixedString& other) const { return pData != other.pData; }
 
 private:
-    const void* entry; // src: reasoned name for the interned string entry
+    const void* pData; // src: reasoned name for the interned string entry
 };
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
@@ -757,11 +757,11 @@ template <class T, class RefCountPolicy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
-    T* const& get() const { return ptr; }
-    T* operator->() const { return ptr; }
+    T* const& get() const { return pPtr; }
+    T* operator->() const { return pPtr; }
 
 private:
-    T* ptr; // src: reasoned name for the owned pointer
+    T* pPtr; // src: reasoned name for the owned pointer
 };
 
 namespace BSScript
@@ -892,8 +892,8 @@ namespace ns_BSScript_Object_DestructVariables {
 // src: modding community (BSScript::Variable, 16 bytes)
 struct LocalVariable
 {
-    uint64_t type;
-    uint64_t value;
+    uint64_t VarType;
+    uint64_t uiValue;
 };
 
 uint32_t BSScript_ObjectTypeInfo_GetVariableCount(void* info);               // the variable count
@@ -935,8 +935,8 @@ void ScriptObject::BSScript_Object_DestructVariables()
 // @f4 0x1426ed680  bsscript/BSScriptObject.cpp:707
 // One entry of the per-object work list; the loop walks these in place.
 struct WorkItem {
-    uint64_t key;
-    uint64_t value;
+    uint64_t VarType;
+    uint64_t uiValue;
 };
 
 // The global registry object exposes its version tag through a virtual slot.
@@ -1275,15 +1275,15 @@ bool BSScriptObject_lambda_aa508c04_operator_call(void* self, void* aObjToTest) 
 // @f4 0x1426edb30  bsscript/BSScriptObject.cpp:766
 namespace ns_BSScriptObject_lambda_c4dfd8b8_operator_call {
 struct Arg1 {
-    void* p0;
-    uint32_t value;
+    void* __this;
+    uint32_t curVar;
     uint8_t padc[0x4];
-    void* p10;
+    void* apLinePrefix;
 };
 
-struct StackObj30 {
+struct BSStaticStringT_1024 {
     char m0[0x400];
-    void* m400;
+    void* pString;
     int m408;
 };
 
@@ -1299,7 +1299,7 @@ extern void BSScript_ObjectTypeInfo_GetNameForVariable(void* obj, void* str, uin
 
 void BSScriptObject_lambda_c4dfd8b8_operator_call(Arg1* apArg1, BSFixedString* arName)
 {
-    StackObj30 buffer;
+    BSStaticStringT_1024 buffer;
     char pselfName[0x400];
     BSFixedString name;
     BSFixedString varName;
@@ -1315,13 +1315,13 @@ void BSScriptObject_lambda_c4dfd8b8_operator_call(Arg1* apArg1, BSFixedString* a
     BSsprintf_char_uint64(pselfName, 0x400, "[%s <%s>]", result4, result3);
     BSFixedString_dtor(&name);
     BSFixedString_ctor(&varName);
-    BSScript_ObjectTypeInfo_GetNameForVariable((void*)*(void**)((uint8_t*)*(void**)apArg1 + 8), &varName, apArg1->value);
+    BSScript_ObjectTypeInfo_GetNameForVariable((void*)*(void**)((uint8_t*)*(void**)apArg1 + 8), &varName, apArg1->curVar);
     void* zero = 0;
     *(void**)((uint8_t*)&buffer + 0x400) = zero;
     *(int*)((uint8_t*)&buffer + 0x408) = 0;
     const char* result6 = BSFixedString_QString(&varName);
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(buffer.m0, "%s%s.%s", apArg1->p10, pselfName, result6);
-    void* selected = buffer.m400 != 0 ? buffer.m400 : "";
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(buffer.m0, "%s%s.%s", apArg1->apLinePrefix, pselfName, result6);
+    void* selected = buffer.pString != 0 ? buffer.pString : "";
     BSFixedString_operator_shl(arName, (const char*)selected);
     *(void**)((uint8_t*)&buffer + 0x400) = zero;
     BSFixedString_dtor(&varName);
@@ -1483,18 +1483,18 @@ struct F4Child {
 
 struct F4Owner {
     uint8_t pad00[0x18];
-    F4Child* child;         // +0x18
+    F4Child* Functor__Impl;         // +0x18
 };
 
 void BSTThreadScrapFunction_bool_cdecl_BSScript_Object_dtor(F4Owner* self)
 {
-    if (self->child != nullptr) {
-        self->child->Detach(self->child != reinterpret_cast<F4Child*>(self));
-        self->child = nullptr;
+    if (self->Functor__Impl != nullptr) {
+        self->Functor__Impl->Detach(self->Functor__Impl != reinterpret_cast<F4Child*>(self));
+        self->Functor__Impl = nullptr;
     }
-    if (self->child != nullptr) {
-        self->child->Detach(self->child != reinterpret_cast<F4Child*>(self));
-        self->child = nullptr;
+    if (self->Functor__Impl != nullptr) {
+        self->Functor__Impl->Detach(self->Functor__Impl != reinterpret_cast<F4Child*>(self));
+        self->Functor__Impl = nullptr;
     }
 }
 
@@ -1513,20 +1513,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_bool_Object(OwnerBlock239D* self)
+void std_Func_class_dtor_bool_Object(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_dtor_bool_Object
@@ -1537,7 +1537,7 @@ struct ObjectStub
     void *unk00;
     void *unk08;
     void *unk10;
-    RefStub *ref;
+    RefStub *_Impl;
 
     // src: reasoned name - releases the stored reference twice, clearing it after each release.
     void std_function_bool_cdecl_BSScript_Object_dtor();
@@ -1545,16 +1545,16 @@ struct ObjectStub
 
 void ObjectStub::std_function_bool_cdecl_BSScript_Object_dtor()
 {
-    RefStub *held = this->ref;
+    RefStub *held = this->_Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Impl = 0;
     }
 
-    held = this->ref;
+    held = this->_Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Impl = 0;
     }
 }
 
@@ -1727,7 +1727,7 @@ namespace ns_BSTSmartPointerIntrusiveRefCount_BSScript_Stack_Release {
 class MemoryManager;
 
 struct Stack {
-    volatile long referenceCount;
+    volatile long uiRefCount;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1740,7 +1740,7 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligne
 // src: reasoned name from destroying and freeing the resource after its last reference.
 void ReleaseReferencedResourceStorage(Stack* apPtr)
 {
-    if (apPtr && _InterlockedDecrement(&apPtr->referenceCount) == 0) {
+    if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSScript_Stack_dtor(apPtr);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1828,9 +1828,9 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's three captures.
 struct ScriptArrayCallbackImpl3 {
     const void* vtable;
-    void* capture0;
+    void* _Callee__Object___this;
     void* capture1;
-    void* capture2;
+    void* _Callee__Object_apLinePrefix;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -1846,9 +1846,9 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_c4dfd8b8_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_c4dfd8b8;
-        copy->capture0 = impl->capture0;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
         copy->capture1 = impl->capture1;
-        copy->capture2 = impl->capture2;
+        copy->_Callee__Object_apLinePrefix = impl->_Callee__Object_apLinePrefix;
     }
     return copy;
 }
@@ -1891,7 +1891,7 @@ struct Lambdaaa508c04FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambdaaa508c04FuncImpl() {}
 
-    void* callee;
+    void* _Callee;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -1941,13 +1941,13 @@ struct Lambdac4dfd8b8FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambdac4dfd8b8FuncImpl() {}
 
-    void* callee;
-    BSTThreadScrapSTLAllocator allocator;
+    void* _Callee__Object___this;
+    BSTThreadScrapSTLAllocator _Callee__Object_curVar;
 };
 
 void Lambdac4dfd8b8FuncImpl::_Delete_this(bool _Deallocate)
 {
-    BSTThreadScrapSTLAllocator al = allocator;
+    BSTThreadScrapSTLAllocator al = _Callee__Object_curVar;
     al.destroy(this);
     if (_Deallocate)
         al.deallocate(this, 1);
@@ -1961,12 +1961,12 @@ extern "C" {
 
 struct TargetObject {
     uint64_t unk_field_1;
-    uint64_t unk_field_2;
+    uint64_t _Callee;
 };
 
 bool std_Func_impl_Do_call_lambda_aa508c04(TargetObject* self, void* param) {
     uint64_t result = BSScript_Object_GetHandle(param);
-    return result == self->unk_field_2;
+    return result == self->_Callee;
 }
 
 // @f4 0x1426eeaf0  VC/functional:239
@@ -2055,12 +2055,12 @@ public:
 
     void* vtable;
     uint8_t pad8[0x10];
-    void* pointer;
+    void* _Impl;
 };
 
 bool NiPointer::std_Func_class_Local_bool_Object()
 {
-    return pointer == this;
+    return _Impl == this;
 }
 
 // @f4 0x1426eeb70  VC/functional:239
@@ -2141,9 +2141,9 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's three captures.
 struct ScriptArrayCallbackImpl3 {
     const void* vtable;
-    void* capture0;
+    void* _Callee__Object___this;
     void* capture1;
-    void* capture2;
+    void* _Callee__Object_apLinePrefix;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -2159,9 +2159,9 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_c4dfd8b8_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_c4dfd8b8;
-        copy->capture0 = impl->capture0;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
         copy->capture1 = impl->capture1;
-        copy->capture2 = impl->capture2;
+        copy->_Callee__Object_apLinePrefix = impl->_Callee__Object_apLinePrefix;
     }
     return copy;
 }
@@ -2202,20 +2202,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_bool_Object(OwnerBlock239D* self)
+void std_Func_class_Tidy_bool_Object(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_Tidy_bool_Object

@@ -113,19 +113,19 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectHandle;
 
 struct ExtraDataList {
-  long refCount;
+  long uiRefCount;
 };
 struct BSTSmartPointerIntrusiveRefCount {};
 extern void ExtraDataList_dtor(ExtraDataList *) throw();
 template <class T, class Policy> struct BSTSmartPointer {
-  T *ptr;
-  BSTSmartPointer(const BSTSmartPointer &rhs) : ptr(rhs.ptr) {
-    if (ptr)
-      _InterlockedIncrement(&const_cast<ExtraDataList *>(ptr)->refCount);
+  T *pPtr;
+  BSTSmartPointer(const BSTSmartPointer &rhs) : pPtr(rhs.pPtr) {
+    if (pPtr)
+      _InterlockedIncrement(&const_cast<ExtraDataList *>(pPtr)->uiRefCount);
   }
   __forceinline ~BSTSmartPointer() {
-    ExtraDataList *extra = const_cast<ExtraDataList *>(ptr);
-    if (extra && !_InterlockedDecrement(&extra->refCount)) {
+    ExtraDataList *extra = const_cast<ExtraDataList *>(pPtr);
+    if (extra && !_InterlockedDecrement(&extra->uiRefCount)) {
       ExtraDataList_dtor(extra);
       MemoryManager::Instance().Deallocate(extra, false);
     }
@@ -140,7 +140,7 @@ struct Actor {
   char baseComponents[0x50];
   ActorValueOwner valueOwner;
   char referenceState[0x100 - 0x60];
-  ExtraDataList *extra;
+  ExtraDataList *spExtraList;
 };
 struct BSTSmallArrayHeapAllocatorCore {
   unsigned capacity : 31;
@@ -204,7 +204,7 @@ void HandleAddInventoryItem(Actor &arWearer, TESBoundObject *apObj,
     const ActorValueInfo &battery = *BSTSingletonImplicit_ActorValue_QInstance().pPOWER_ARMOR_BATTERY;
     if (arWearer.valueOwner.GetActorValue(battery) <= 0.0f && PowerArmor_IsPowerArmorBattery(apObj)) {
       ObjectHandle harmorFurn(0);
-      ExtraDataList_GetPowerArmorHandle(arWearer.extra, harmorFurn);
+      ExtraDataList_GetPowerArmorHandle(arWearer.spExtraList, harmorFurn);
       NiPointer<TESObjectREFR> sparmorFurn;
       BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(harmorFurn, sparmorFurn);
       TESObjectREFR *furniture = sparmorFurn.m_pObject;
@@ -215,7 +215,7 @@ void HandleAddInventoryItem(Actor &arWearer, TESBoundObject *apObj,
         ObjectHandle removed;
         arWearer.methods->RemoveItem(&arWearer, &removed, data);
       }
-      float health = aspExtra.ptr ? ExtraDataList_GetHealthPerc(aspExtra.ptr) : -1.0f;
+      float health = aspExtra.pPtr ? ExtraDataList_GetHealthPerc(aspExtra.pPtr) : -1.0f;
       float fullCharge = PowerArmor_fNewBatteryCapacity_uValue_str;
       const ActorValueInfo &newBattery = *BSTSingletonImplicit_ActorValue_QInstance().pPOWER_ARMOR_BATTERY;
       arWearer.valueOwner.SetActorValue(newBattery, fullCharge);
@@ -388,8 +388,8 @@ namespace BSContainer
 // both captured by reference)
 struct lambda_8b84efe274851cdef829927212ac9d4d
 {
-    const NiPoint3& kPoint;
-    bool& bFound;
+    const NiPoint3& exitPosition;
+    bool& bblocked;
 
     BSContainer::ForEachResult operator()(const uint32_t& __formal, BSPointerHandle<TESObjectREFR>& ahRef) const;
 };
@@ -413,11 +413,11 @@ BSContainer::ForEachResult lambda_8b84efe274851cdef829927212ac9d4d::operator()(c
         // The radius grows with the reference's scale; compare squared distances.
         float fFactor = fAutoDoorActivateDistance_uValue_str;
         float fRadiusSq = spref->GetScale() * fFactor * fFactor;
-        float fDistanceSq = spref->GetDistanceSqFromPoint(kPoint);
+        float fDistanceSq = spref->GetDistanceSqFromPoint(exitPosition);
         if (fDistanceSq < spref->GetScale() * fRadiusSq)
-            bFound = true;
+            bblocked = true;
     }
     // Go on searching until one is found.
-    return bFound ? BSContainer::kStop : BSContainer::kContinue;
+    return bblocked ? BSContainer::kStop : BSContainer::kContinue;
 }
 }   // namespace ns_PowerArmor_lambda_8b84efe2_operator_call

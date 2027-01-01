@@ -28,9 +28,9 @@ public:
     virtual ~BSPathingRequest();
     long uiRefCount;
     char requestData[0xd8 - 12];
-    unsigned int actorFlags;
+    unsigned int ActorAttributes_uiData;
     bool IsValid() const;
-    bool IsStaticPath() const { return ((actorFlags >> 11) & 1) != 0; }
+    bool IsStaticPath() const { return ((ActorAttributes_uiData >> 11) & 1) != 0; }
     void Release() { if (!_InterlockedDecrement(&uiRefCount)) delete this; }
 };
 class BSPathingSolution;
@@ -300,8 +300,8 @@ class BSActorPathingMessageQueue : public BSIntrusiveRefCounted
 {
 public:
     uint32_t pad04;
-    BSActorPathingMessageSmallArray messages;
-    BSActorPathingMessageQueueLock lock;
+    BSActorPathingMessageSmallArray MessagesA;
+    BSActorPathingMessageQueueLock MessagesALock;
 
     BSActorPathingMessageQueue() {}
 
@@ -436,16 +436,16 @@ struct BSActorPathingMessageQueue
     long uiRefCount;
 };
 
-struct UnknownHandle
+struct BSTSmartPointer_BSPathingRequest
 {
-    void* object;
+    void* pPtr;
 };
 
 void BSPathingSolution_dtor(BSPathingSolution* data);
 BSActorPathingMessageQueue* BSActorPathingMessageQueue_ctor(void* memory);
 void BSActorPathingMessageQueue_scalar_deleting_dtor(BSActorPathingMessageQueue* shared, uint32_t flags);
 void* BSPathManager_QInstance();
-bool BSPathManager_BuildPath(void* manager, UnknownHandle* handle, BSActorPathingMessageQueue** shared, bool flag);
+bool BSPathManager_BuildPath(void* manager, BSTSmartPointer_BSPathingRequest* handle, BSActorPathingMessageQueue** shared, bool flag);
 
 class IMovementState
 {
@@ -475,7 +475,7 @@ public:
     virtual void DoGetUseVelocityObstacles();
     virtual void DoGetCollisionFilter();
     virtual void DoCanRotate();
-    virtual bool DoUpdatePathingRequest(UnknownHandle* handle);
+    virtual bool DoUpdatePathingRequest(BSTSmartPointer_BSPathingRequest* handle);
 };
 
 class IMovementPathManagerDataTracker
@@ -483,7 +483,7 @@ class IMovementPathManagerDataTracker
 public:
     virtual void Unk00();
     virtual void TrackAgentData();
-    virtual void TrackPathingRequest(UnknownHandle* handle);
+    virtual void TrackPathingRequest(BSTSmartPointer_BSPathingRequest* handle);
 };
 
 class UnknownBaseA
@@ -500,7 +500,7 @@ class UnknownBaseB
 public:
     virtual void Unk00();
     virtual void GetPipelineStage();
-    virtual void GetArbiterType(UnknownHandle* handle);
+    virtual void GetArbiterType(BSTSmartPointer_BSPathingRequest* handle);
     virtual void MovementPathManagerArbiter_ForceRepath();
 };
 
@@ -518,39 +518,39 @@ public:
     uint64_t unk30;
     uint64_t unk38;
     uint64_t pRegisterInterface;
-    int state;
-    UnknownHandle handle;
+    int eState;
+    BSTSmartPointer_BSPathingRequest spRequest;
     BSPathingSolution* spPath;
-    BSActorPathingMessageQueue* shared;
-    BSReadWriteLock lock;
+    BSActorPathingMessageQueue* spMessageQueue;
+    BSReadWriteLock Lock;
     uint64_t unk70;
-    IMovementPathManagerDataTracker* listener;
+    IMovementPathManagerDataTracker* pDataTracker;
 };
 
 void MovementPathManagerArbiter::MovementPathManagerArbiter_ForceRepath()
 {
-    BSAutoWriteLock guard(&lock);
-    if (!handle.object)
+    BSAutoWriteLock guard(&Lock);
+    if (!spRequest.pPtr)
         return;
-    listener->TrackPathingRequest(&handle);
+    pDataTracker->TrackPathingRequest(&spRequest);
     // State 1 first replaces the shared object, then continues as state 2.
-    if (state != 0) {
-        switch (state) {
+    if (eState != 0) {
+        switch (eState) {
         case 1: {
             void* memory = AllocateDefaultAlignedBytes(0x38);
             BSActorPathingMessageQueue* created = memory ? BSActorPathingMessageQueue_ctor(memory) : nullptr;
-            BSActorPathingMessageQueue* old = shared;
+            BSActorPathingMessageQueue* old = spMessageQueue;
             if (created != old) {
                 if (created)
                     _InterlockedIncrement(&created->uiRefCount);
-                shared = created;
+                spMessageQueue = created;
                 if (old && !_InterlockedDecrement(&old->uiRefCount))
                     BSActorPathingMessageQueue_scalar_deleting_dtor(old, 1);
             }
         }
         case 2: {
-            bool accepted = owner->DoUpdatePathingRequest(&handle);
-            GetArbiterType(&handle);
+            bool accepted = owner->DoUpdatePathingRequest(&spRequest);
+            GetArbiterType(&spRequest);
             BSPathingSolution* held = spPath;
             if (held) {
                 spPath = nullptr;
@@ -561,8 +561,8 @@ void MovementPathManagerArbiter::MovementPathManagerArbiter_ForceRepath()
                     MemoryManager_Instance_cbuffer.Deallocate(held, false);
                 }
             }
-            if (accepted && BSPathManager_BuildPath(BSPathManager_QInstance(), &handle, &shared, true))
-                state = 1;
+            if (accepted && BSPathManager_BuildPath(BSPathManager_QInstance(), &spRequest, &spMessageQueue, true))
+                eState = 1;
             else
                 MovementPathManagerArbiter_ClearPath(this, true);
             break;
@@ -652,8 +652,8 @@ public:
     void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
 
     volatile long uiRefCount;                       // 0x00
-    MessageArray Messages;                // 0x08 (BSTSmallArray of an unknown element type)
-    BSSpinLock_Zeroed QueueLock;                    // 0x30
+    MessageArray MessagesA;                // 0x08 (BSTSmallArray of an unknown element type)
+    BSSpinLock_Zeroed MessagesALock;                    // 0x30
 };
 
 
@@ -995,9 +995,9 @@ public:
 template<class T>
 struct BSTArray {
     T* pBuffer;
-    unsigned int uiCapacity;
+    unsigned int iAllocSize;
     unsigned int pad;
-    unsigned int uiSize;
+    unsigned int iSize;
 };
 
 class BSActorPathingMessageQueue;
@@ -1023,7 +1023,7 @@ void MovementPathManagerArbiter::SetCurrentPath(const BSTSmartPointer<BSPathingS
     spPath = aspNewPath;
     pDataTracker->SetCurrentPath(spRequest, aspNewPath);
     eState = ::MovementPathManagerArbiter::PATH_MANAGER_STATE_PROCESSING_PATH;
-    const unsigned int uiCount = pAgentsA.uiSize;
+    const unsigned int uiCount = pAgentsA.iSize;
     for (unsigned int i = 0; i < uiCount; ++i)
         pAgentsA.pBuffer[i]->SetCurrentPath(spRequest, spPath);
     if (pRegisterInterface) {
@@ -1163,29 +1163,29 @@ class MovementPathManagerArbiter {
 
     enum PathState { kPathComplete = 3 };
     char interfaces[0x28];
-    BSTArray<IMovementPathManagerAgent*> agents;
-    MovementControllerAI* controller;
-    PathState pathState;
-    BSTSmartPointer<BSPathingRequest> currentRequest;
-    BSTSmartPointer<BSPathingSolution> currentSolution;
+    BSTArray<IMovementPathManagerAgent*> pAgentsA;
+    MovementControllerAI* pRegisterInterface;
+    PathState eState;
+    BSTSmartPointer<BSPathingRequest> spRequest;
+    BSTSmartPointer<BSPathingSolution> spPath;
 };
 
 // src: PC_PDB_2019 0x142500bb0
 void MovementPathManagerArbiter::CompletePath()
 {
-    pathState = kPathComplete;
-    for (unsigned int i = 0; i < agents.size; ++i)
-        agents[i]->PathComplete(currentRequest);
+    eState = kPathComplete;
+    for (unsigned int i = 0; i < pAgentsA.size; ++i)
+        pAgentsA[i]->PathComplete(spRequest);
 
-    if (controller) {
-        IMovementMessageInterface* messages = static_cast<IMovementMessageInterface*>(controller->GetInterface(IMovementMessageInterface_TypeString));
+    if (pRegisterInterface) {
+        IMovementMessageInterface* messages = static_cast<IMovementMessageInterface*>(pRegisterInterface->GetInterface(IMovementMessageInterface_TypeString));
         if (messages) {
-            BSTSmartPointer<MovementMessage> message = new MovementMessagePathComplete(currentRequest, currentSolution);
+            BSTSmartPointer<MovementMessage> message = new MovementMessagePathComplete(spRequest, spPath);
             messages->QueueMessage(message);
         }
     }
 
-    if (currentRequest->IgnoresAgentResults())
+    if (spRequest->IgnoresAgentResults())
         SetStaticPathState(false);
 }
 }   // namespace ns_MovementPathManagerArbiter_CompletePath
@@ -1234,9 +1234,9 @@ public:
   static void *operator new(size_t size) {
     return MemoryManager::Instance().Allocate(size, 0, false);
   }
-  void IncRef() { _InterlockedIncrement(&refs); }
+  void IncRef() { _InterlockedIncrement(&uiRefCount); }
   void DecRef() {
-    if (_InterlockedDecrement(&refs) == 0)
+    if (_InterlockedDecrement(&uiRefCount) == 0)
       BSActorPathingMessageQueue_scalar_deleting_dtor(this, 1);
   }
   struct Messages {
@@ -1251,9 +1251,9 @@ public:
       lockCount = 0;
     }
   };
-  BSActorPathingMessageQueue() : refs(0), MessagesALock() {}
+  BSActorPathingMessageQueue() : uiRefCount(0), MessagesALock() {}
 
-  long refs;
+  long uiRefCount;
   Messages MessagesA;
   QueueLock MessagesALock;
 };
@@ -1401,9 +1401,9 @@ struct ElementBody
 {
 	unsigned long long m_unk00;
 	unsigned long long m_unk08;
-	unsigned long long m_unk10;
-	unsigned long long m_unk18;
-	unsigned long long m_unk20;
+	unsigned long long pNavMesh;
+	unsigned long long pNavMeshes;
+	unsigned long long spCell;
 
 	void BSPathingLocation_ctor();
 };
@@ -1435,7 +1435,7 @@ struct ElementState
 // A 64-byte record: an id, a body built by BSPathingLocation_ctor and a state block.
 struct Element
 {
-	unsigned int m_id;
+	unsigned int eResult;
 	unsigned int m_pad04;
 	ElementBody m_body;
 	ElementState m_state;
@@ -1443,7 +1443,7 @@ struct Element
 
 	Element()
 	{
-		m_id = 0;
+		eResult = 0;
 		m_body.BSPathingLocation_ctor();
 		m_state.Reset();
 	}
@@ -1470,7 +1470,7 @@ void ElementArray::BSTArray_ConstructDefaultItems_MovementPathManagerAgentReturn
 namespace ns_init_autoRegisterPathManagerArbiter {
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     BSFixedString(const char* str);
 };
 
@@ -1484,14 +1484,14 @@ public:
 };
 
 
-struct BSTScatterTable {
+struct BSTScatterTableBase {
     uint8_t pad[0x318];
-    void* entries;
+    void* pTable;
 };
 
 struct BSTFactoryManager {
     uint64_t pad;
-    BSTScatterTable table;
+    BSTScatterTableBase table;
 };
 
 extern "C" {
@@ -1504,20 +1504,20 @@ void atexit_MovementPathManagerArbiter_QClassArbiterType_typeString();
 void atexit_autoRegisterPathManagerArbiter();
 int atexit(void (*func)(void));
 BSTFactoryManager& BSTSingletonImplicit_QInstance_MovementArbiter();
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(BSTScatterTable* table, void* entries, uint32_t hash, const BSFixedString& key, void* const& value, NoOpPreviousValueFunctor& functor);
-void BSTScatterTableBase_Rehash_MovementArbiter(BSTScatterTable* table);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(BSTScatterTableBase* table, void* entries, uint32_t hash, const BSFixedString& key, void* const& value, NoOpPreviousValueFunctor& functor);
+void BSTScatterTableBase_Rehash_MovementArbiter(BSTScatterTableBase* table);
 }
 
 static inline uint32_t HashFixedString(const BSFixedString& str) {
     uint32_t crc;
-    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.data), 0);
+    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.pData), 0);
     return crc;
 }
 
-static inline void InsertEntry(BSTScatterTable* table, const BSFixedString& key, void* const& value) {
+static inline void InsertEntry(BSTScatterTableBase* table, const BSFixedString& key, void* const& value) {
     uint32_t hash = HashFixedString(key);
     NoOpPreviousValueFunctor functor;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(table, table->entries, hash, key, value, functor)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(table, table->pTable, hash, key, value, functor)) {
         BSTScatterTableBase_Rehash_MovementArbiter(table);
     }
 }

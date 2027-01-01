@@ -23,23 +23,23 @@ template <class T, class RefCountPolicy>
 class BSTSmartPointer
 {
 public:
-	BSTSmartPointer() : m_pObject(0)
+	BSTSmartPointer() : pPtr(0)
 	{
 	}
 
 	~BSTSmartPointer()
 	{
-		T* pObject = m_pObject;
+		T* pObject = pPtr;
 		if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0)
 			delete pObject;
 	}
 
 	T* Get() const
 	{
-		return m_pObject;
+		return pPtr;
 	}
 
-	T* m_pObject;
+	T* pPtr;
 };
 
 class BSAnimationGraphManager
@@ -70,7 +70,7 @@ class TESObjectREFR
 {
 public:
 	char pad_0000[0x1a];
-	unsigned char ucFormType;
+	unsigned char cFormType;
 	char pad_001b[0x48 - 0x1b];
 	IAnimationGraphManagerHolder AnimGraphHolder;
 	char pad_0050[0x43c - 0x50];
@@ -98,7 +98,7 @@ void AIProcess::SetupAnimationForSitSleep(Actor& arActor, TESObjectREFR* apFurni
 	BSAnimationGraphManagerPtr spfurnGraph;
 	BSAnimationGraphManagerPtr spactorGraph;
 
-	TESObjectREFR* pFurniture = apFurniture->ucFormType == 0x41 ? apFurniture : 0;
+	TESObjectREFR* pFurniture = apFurniture->cFormType == 0x41 ? apFurniture : 0;
 	if (pFurniture)
 	{
 		bool bAnimationDisabled = ((pFurniture->uiFlags >> 1) & 1) != 0;

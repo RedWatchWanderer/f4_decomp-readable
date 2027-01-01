@@ -99,9 +99,9 @@ class hclContactPointSet
 public:
     struct ContactPoint
     {
-        hkVector4f m_position;  // 00
-        hkVector4f m_normal;    // 10
-        hkVector4f m_velocity;  // 20
+        hkVector4f m_contactPoint;  // 00
+        hkVector4f m_contactNormal;    // 10
+        hkVector4f m_contactVelocity;  // 20
     };
 
     void apply(hclSimClothInstance* simClothInstance, float timeStep) const;
@@ -129,24 +129,24 @@ void hclContactPointSet::apply(hclSimClothInstance* simClothInstance, float time
         const int particle = *particleIndex;
 
         hkVector4f contactPosition;
-        contactPosition.setAddMul(contactPoint->m_position, contactPoint->m_velocity, hkSimdFloat32(0.0f));
+        contactPosition.setAddMul(contactPoint->m_contactPoint, contactPoint->m_contactVelocity, hkSimdFloat32(0.0f));
 
         hkVector4f diff;
         diff.setSub(simClothInstance->m_particlePositions[particle], contactPosition);
-        const hkSimdFloat32 distance = diff.dot<3>(contactPoint->m_normal) - hkSimdFloat32(simClothData->m_particleDatas[particle].m_radius);
+        const hkSimdFloat32 distance = diff.dot<3>(contactPoint->m_contactNormal) - hkSimdFloat32(simClothData->m_particleDatas[particle].m_radius);
 
         if (distance.isSignBitSet())
         {
-            simClothInstance->m_particlePositions[particle].addMul(contactPoint->m_normal, -distance);
+            simClothInstance->m_particlePositions[particle].addMul(contactPoint->m_contactNormal, -distance);
 
             const hkSimdFloat32 dt(timeStep);
             hkVector4f velocity;
             velocity.setSub(simClothInstance->m_particlePositions[particle], simClothInstance->m_particlePositionsPrevious[particle]);
-            velocity.subMul(contactPoint->m_velocity, dt);
+            velocity.subMul(contactPoint->m_contactVelocity, dt);
 
-            const hkSimdFloat32 normalVelocity = contactPoint->m_normal.dot<3>(velocity);
+            const hkSimdFloat32 normalVelocity = contactPoint->m_contactNormal.dot<3>(velocity);
             hkVector4f tangentVelocity;
-            tangentVelocity.setAddMul(velocity, contactPoint->m_normal, -normalVelocity);
+            tangentVelocity.setAddMul(velocity, contactPoint->m_contactNormal, -normalVelocity);
             tangentVelocity.mul(hkSimdFloat32(simClothInstance->m_simClothData->m_particleDatas[particle].m_friction));
             simClothInstance->m_particlePositionsPrevious[particle].add(tangentVelocity);
         }

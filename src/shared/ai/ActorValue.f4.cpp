@@ -64,18 +64,18 @@ struct Array
     }
 };
 
-struct Obj
+struct ActorValue
 {
     char m_pad[0x420];
-    Array m_first;
-    Array m_second;
+    Array kHardcodedActorValuesA;
+    Array ConditionActorValuesA;
 
-    ~Obj();
+    ~ActorValue();
 };
 
-Obj::~Obj()
+ActorValue::~ActorValue()
 {
-    m_first.Release();
+    kHardcodedActorValuesA.Release();
 
     ActorValue_iFullCacheIndexCounter = 0;
     ActorValue_iPermanentCacheIndexCounter = 0;
@@ -445,12 +445,12 @@ struct Obj
     char pad00[0x48];
     Sub sub;          // 0x48
     char pad50[0x170 - 0x50];
-    int type;                   // 0x170
+    int eAVType;                   // 0x170
 };
 
 int ActorValue_lambda_c07e0742_operator_call(void* unused, Obj* apInfo)
 {
-    if (apInfo && apInfo->type == 5)
+    if (apInfo && apInfo->eAVType == 5)
         std_function_operator_assign_Actor(&apInfo->sub, Callback(Actor_ConditionModifiedCallback));
     return BSContainer::Continue;
 }

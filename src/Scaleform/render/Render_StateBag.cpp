@@ -193,9 +193,9 @@ struct Entry
     uint64_t value;
 };
 
-struct StateData
+struct Scaleform_Render_StateData_ArrayData
 {
-    long refCount;
+    long RefCount;
 };
 
 struct MemoryHeap
@@ -212,16 +212,16 @@ struct MemoryHeap
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
     virtual void Realloc() = 0;
-    virtual void Free(StateData* data) = 0;
+    virtual void Free(Scaleform_Render_StateData_ArrayData* data) = 0;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_Render_StateData_ArrayData_Release(StateData* object, uint64_t count)
+void Scaleform_Render_StateData_ArrayData_Release(Scaleform_Render_StateData_ArrayData* object, uint64_t count)
 {
-    if (_InterlockedDecrement(&object->refCount) == 0)
+    if (_InterlockedDecrement(&object->RefCount) == 0)
     {
-        Entry* entry = (Entry*)(&object->refCount + 1);
+        Entry* entry = (Entry*)(&object->RefCount + 1);
         if (count != 0)
         {
             uint64_t remaining = count;

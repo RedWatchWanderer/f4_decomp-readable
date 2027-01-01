@@ -60,19 +60,19 @@ public:
     struct MemoryPool
     {
         MemoryHeap* pHeap;
-        uint8_t Buffer[0x200];
-        uint8_t* pCur;
-        size_t Avail;
+        uint8_t Buff[0x200];
+        uint8_t* BuffPtr;
+        size_t BuffSize;
 
         void* Alloc(size_t size, size_t align)
         {
-            if (Avail >= size)
+            if (BuffSize >= size)
             {
-                void* p = pCur;
-                pCur = reinterpret_cast<uint8_t*>(
-                    ((reinterpret_cast<uintptr_t>(pCur) + size - 1) & ~(align - 1)) + align);
-                size_t used = static_cast<size_t>(pCur - Buffer);
-                Avail = (used < sizeof(Buffer)) ? (sizeof(Buffer) - used) : 0;
+                void* p = BuffPtr;
+                BuffPtr = reinterpret_cast<uint8_t*>(
+                    ((reinterpret_cast<uintptr_t>(BuffPtr) + size - 1) & ~(align - 1)) + align);
+                size_t used = static_cast<size_t>(BuffPtr - Buff);
+                BuffSize = (used < sizeof(Buff)) ? (sizeof(Buff) - used) : 0;
                 return p;
             }
             if (pHeap)

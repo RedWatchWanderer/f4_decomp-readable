@@ -125,7 +125,7 @@ static inline AIProcess* GetProcess(Actor* apActor)
 
 struct lambda_461d7bad8322c7c51e9bcb07ab552659
 {
-    BSActorPathingMessage* pMessage;
+    BSActorPathingMessage* msg;
 
     int operator()(const PackageLocationsAwaitingPaths& i, bool& abRemove) const;
 };
@@ -139,7 +139,7 @@ int lambda_461d7bad8322c7c51e9bcb07ab552659::operator()(const PackageLocationsAw
     Actor* pActor = spActor;
     if (pActor)
     {
-        if (i.spMessageQueue.pPtr->TryPop(*pMessage))
+        if (i.spMessageQueue.pPtr->TryPop(*msg))
         {
             BSPathingRequest* pRequest = i.spRequest.pPtr;
             const BSPathingLocation& rLoc = pRequest->Goal.Location;

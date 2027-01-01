@@ -216,8 +216,8 @@ void FixModDependencies()
 
 // @f4 0x140b74250  game/interface/menus/MainMenu_ModManager.cpp:3675
 namespace ns_MainMenu_ModManager_lambda_62b8d407_operator_call {
-struct BSTArray_TESFile { void* pBuffer; unsigned int iAllocSize; };   // the members used here
-struct lambda_62b8d407 { BSTArray_TESFile* modfileA; };   // the members used here
+struct BSTArray_TESFile_ptr { void* pBuffer; unsigned int iAllocSize; };   // the members used here
+struct lambda_62b8d407 { BSTArray_TESFile_ptr* modfileA; };   // the members used here
 
 // src: PC_PDB_2019 0x140b74250 (declaration types; members are read and written at byte offsets)
 
@@ -238,7 +238,7 @@ uint32_t MainMenu_ModManager_lambda_62b8d407_operator_call(lambda_62b8d407* self
     uint8_t* listFile;
     bool checkMastersPresent;
     bool checked;
-    BSTArray_TESFile* t5;
+    BSTArray_TESFile_ptr* t5;
     uint32_t t6;
     uint32_t addUninitialized;
     t0 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -480,8 +480,8 @@ namespace ModManager {
     public:
         static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
         static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
-        CloseModManager_ConfirmCallback() : answer(0) {}
-        int answer;
+        CloseModManager_ConfirmCallback() : uiRefCount(0) {}
+        int uiRefCount;
     };
 
     // The menu's movie root.  src: reasoned
@@ -510,17 +510,17 @@ void ModManager::ConfirmCloseManager()
 // src: PC_PDB_2019 0x140b749c0
 
 struct FileEntry {
-    const char* name;
+    const char* pString;
     uint64_t unk08;
 };
 
 struct FileList {
-    FileEntry* entries;
+    FileEntry* pBuffer;
     uint64_t unk08;
-    uint32_t count;
-    bool empty() const { return count == 0; }
-    FileEntry* begin() const { return empty() ? 0 : entries; }
-    FileEntry* end() const { return empty() ? 0 : entries + count; }
+    uint32_t iSize;
+    bool empty() const { return iSize == 0; }
+    FileEntry* begin() const { return empty() ? 0 : pBuffer; }
+    FileEntry* end() const { return empty() ? 0 : pBuffer + iSize; }
 };
 
 struct LoadContext {
@@ -532,10 +532,10 @@ struct LoadContext {
 struct Parser {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t upStreamBuffer;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t TheFile_hFile;
     uint64_t unk30;
     uint64_t unk38;
 };
@@ -562,7 +562,7 @@ uint32_t MainMenu_ModManager_lambda_e7ce949c_operator_call(LoadContext* context,
         FileEntry* entry = files->begin();
         FileEntry* end = files->end();
         for (; entry != end; ++entry) {
-            const char* name = entry->name;
+            const char* name = entry->pString;
             if (_stricmp(name != 0 ? name : "", context->nameBuffer) == 0) {
                 Parser parser;
                 BSSystemFileStorage_ctor(&parser, path, BSSystemFile::AM_RDONLY, BSSystemFile::OM_NONE);
@@ -699,22 +699,22 @@ struct Elem {
     uint32_t m_oc;
 };
 
-struct Obj {
-    uint64_t m_o0;
-    Elem* m_o8;
-    uint32_t m_o10;
+struct BSTArray {
+    uint64_t pScrapHeap;
+    Elem* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t m_o14;
     uint8_t m_o18[1];
 };
 
-uint32_t BSTArray_Add_MainMenu_ModManager(Obj* self, void* aP0) {
+uint32_t BSTArray_Add_MainMenu_ModManager(BSTArray* self, void* aP0) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.allocator = self;
-    uint32_t iindex = BSTArrayBase_AddUninitialized(self->m_o18, &functor, self->m_o10, 0x10);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(self->m_o18, &functor, self->uiAllocSize, 0x10);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (iindex != 0xFFFFFFFF) {
-        Elem* elem = self->m_o8 + iindex;
+        Elem* elem = self->pBuffer + iindex;
         if (elem) {
             elem->m_o0 = 0;
             elem->m_o8 = 0;

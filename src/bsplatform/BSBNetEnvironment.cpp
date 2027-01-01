@@ -108,11 +108,11 @@ struct BSBNetEnvironment
 
     uint32_t             eEnvironment;  // 0x00
     uint32_t             unk04;
-    BSPlatform_BSBNetEnvironment_SetToDevelopment_String name;     // 0x08
-    BSPlatform_BSBNetEnvironment_SetToDevelopment_String path;     // 0x18
+    BSPlatform_BSBNetEnvironment_SetToDevelopment_String sBeamKey;     // 0x08
+    BSPlatform_BSBNetEnvironment_SetToDevelopment_String sOAuthId;     // 0x18
     uint32_t             iEntitlementsProductId;    // 0x28
     uint32_t             iMotdProductId;    // 0x2c
-    BSPlatform_BSBNetEnvironment_SetToDevelopment_String format;   // 0x30
+    BSPlatform_BSBNetEnvironment_SetToDevelopment_String sLoggingKey;   // 0x30
     uint32_t             iLoggingProductId;    // 0x40
     bool                 bEnableLogging;    // 0x44
     uint8_t              unk45[3];
@@ -120,25 +120,25 @@ struct BSBNetEnvironment
     bool                 bEnableEventLogging;    // 0x4c
     bool                 bIsLiveEventLogging;    // 0x4d
     uint8_t              unk4E[2];
-    BSPlatform_BSBNetEnvironment_SetToDevelopment_String extra1;   // 0x50
-    BSPlatform_BSBNetEnvironment_SetToDevelopment_String extra2;   // 0x60
+    BSPlatform_BSBNetEnvironment_SetToDevelopment_String sAccountsURL;   // 0x50
+    BSPlatform_BSBNetEnvironment_SetToDevelopment_String sModsURL;   // 0x60
 };
 
 void BSBNetEnvironment::BSPlatform_BSBNetEnvironment_SetToDevelopment(bool abEditor)
 {
     eEnvironment = 1;
-    name.BSStringT_char_1_DynamicMemoryManagementPol_Set(abEditor ? szDevelopmentEditorKey : szDevelopmentClientKey, 0);
-    path.BSStringT_char_1_DynamicMemoryManagementPol_Set(szDevelopmentOAuthId, 0);
+    sBeamKey.BSStringT_char_1_DynamicMemoryManagementPol_Set(abEditor ? szDevelopmentEditorKey : szDevelopmentClientKey, 0);
+    sOAuthId.BSStringT_char_1_DynamicMemoryManagementPol_Set(szDevelopmentOAuthId, 0);
     iEntitlementsProductId = 5;
     iMotdProductId = 6;
-    format.BSStringT_char_1_DynamicMemoryManagementPol_Set(szDevelopmentLoggingKey, 0);
+    sLoggingKey.BSStringT_char_1_DynamicMemoryManagementPol_Set(szDevelopmentLoggingKey, 0);
     iLoggingProductId = 1;
     bEnableLogging = bDevelopmentEnableLogging;
     iMinHttpResonseStatusToLog = iDevelopmentMinHttpResonseStatusToLog;
     bEnableEventLogging = bDevelopmentEnableEventLogging;
     bIsLiveEventLogging = bDevelopmentIsLiveEventLogging;
-    extra1.BSStringT_char_1_DynamicMemoryManagementPol_Set(szDevelopmentAccountsURL, 0);
-    extra2.BSStringT_char_1_DynamicMemoryManagementPol_Set(szDevelopmentModsURL, 0);
+    sAccountsURL.BSStringT_char_1_DynamicMemoryManagementPol_Set(szDevelopmentAccountsURL, 0);
+    sModsURL.BSStringT_char_1_DynamicMemoryManagementPol_Set(szDevelopmentModsURL, 0);
 }
 }   // namespace ns_BSPlatform_BSBNetEnvironment_SetToDevelopment
 

@@ -224,12 +224,12 @@ class MovementMessage;
 class BSPathingNode
 {
 public:
-    const BSPathingLocation& QLocation() const { return kLocation; }
-    const NiPoint3& QTangent() const { return kTangent; }
+    const BSPathingLocation& QLocation() const { return Location; }
+    const NiPoint3& QTangent() const { return Tangent; }
 
-    BSPathingLocation kLocation;
-    MovementMessage* pAction;
-    NiPoint3 kTangent;
+    BSPathingLocation Location;
+    MovementMessage* spActionAtNode;
+    NiPoint3 Tangent;
 };
 
 typedef BSTArray<BSPathingNode, BSTArrayHeapAllocator> PathNodes;
@@ -283,11 +283,11 @@ public:
     void SetActorAvoidanceParametersIgnoreOneActor(unsigned int auiActorID);
     BSPathingLocation& QStart() { return Start.Location; }
     const BSPathingLocation& QStart() const { return Start.Location; }
-    BSPathingLocation& QGoal() { return GoalLocation; }
-    const BSPathingLocation& QGoal() const { return GoalLocation; }
+    BSPathingLocation& QGoal() { return Goal_Location; }
+    const BSPathingLocation& QGoal() const { return Goal_Location; }
     void SetSpeedAtGoal(float afSpeed) { fNormalizedSpeedAtGoal = afSpeed; }
     void SetStartNavmeshUse(unsigned char aucUse) { Start.Location.SetNavmeshUse(aucUse); }
-    void SetGoalOnNavmesh(bool abOnNavmesh) { GoalLocation.SetNavmeshUse(abOnNavmesh ? BSPathingLocation::CD_ON_NAVMESH : BSPathingLocation::CD_OFF_NAVMESH); }
+    void SetGoalOnNavmesh(bool abOnNavmesh) { Goal_Location.SetNavmeshUse(abOnNavmesh ? BSPathingLocation::CD_ON_NAVMESH : BSPathingLocation::CD_OFF_NAVMESH); }
     void SetUseStartHeading(bool abUse) { Start.Location.SetUseHeading(abUse); }
     void SetStartHeading(float afHeading)
     {
@@ -307,7 +307,7 @@ public:
     // Q14: Declare Goal's members directly so the speed store can follow the parameter load.
     NiPoint3 TargetPoint;                               // 0x48
     float fTargetAngleTolerance;                        // 0x54
-    BSPathingLocation GoalLocation;                     // 0x58
+    BSPathingLocation Goal_Location;                     // 0x58
     float fZDelta;                                      // 0x88
     float fGoalRadius;                                  // 0x8c
     float fNormalizedSpeedAtGoal;                       // 0x90
@@ -365,7 +365,7 @@ public:
 
     BSActorPathingMessage();
 
-    RESULT eResult;
+    RESULT msgType;
     BSPathingRequestPtr spRequest;
     BSPathingSolutionPtr spSolution;
 };
@@ -716,16 +716,16 @@ class BGSProcessParams
 {
 public:
     float QSeconds() const { return fSeconds; }
-    BGSPackageDataList& QPackageData() const { return rPackageData; }
-    Actor& QActor() const { return rActor; }
+    BGSPackageDataList& QPackageData() const { return PackageData; }
+    Actor& QActor() const { return rProcessingActor; }
 
-    Actor& rActor;
+    Actor& rProcessingActor;
     TESQuest* pQuest;
-    BGSPackageDataList& rPackageData;                   // 0x10
-    void* pPackage;
-    void* pVisitor;
+    BGSPackageDataList& PackageData;                   // 0x10
+    void* rActorPackage;
+    void* rVisitor;
     float fSeconds;                                     // 0x28
-    int iProcessLevel;
+    int eProcessLevel;
 };
 
 
@@ -1055,7 +1055,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                 if (pathMessage.spRequest == rState.spRequest)
                 {
                     bool bFailed = true;
-                    if (pathMessage.eResult == BSActorPathingMessage::RESULT_SUCCESS)
+                    if (pathMessage.msgType == BSActorPathingMessage::RESULT_SUCCESS)
                     {
                         bFailed = false;
                         if (rState.bDoSplice && rState.spSolution && rState.spSolution->IsValid() && rState.spSolution->GetNodeCount() >= 2)
@@ -1328,7 +1328,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                 if (pathFromLeaderMessage.spRequest == rState.spRequestFromLeaderToLocation)
                 {
                     bool bFailed = true;
-                    if (pathFromLeaderMessage.eResult == BSActorPathingMessage::RESULT_SUCCESS)
+                    if (pathFromLeaderMessage.msgType == BSActorPathingMessage::RESULT_SUCCESS)
                     {
                         const float fDirectDistance = GetOffset(rState.CurrentTargetLocation.Location, spLeader->data.Location).Length();
                         if (pathFromLeaderMessage.spSolution->ComputeDetailedPathLength() > fDirectDistance * fMaxPathDistanceRatio)

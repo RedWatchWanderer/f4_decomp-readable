@@ -24,7 +24,7 @@ public:
 class IDEvent : public InputEvent {
 public:
     BSFixedString strUserEvent; // 0x28
-    int idCode;                 // 0x30
+    int iIDCode;                 // 0x30
 };
 
 class ButtonEvent : public IDEvent {
@@ -86,7 +86,7 @@ void ConsoleHotkeyManager::PerformInputProcessing(const InputEvent *apQueueHead)
         if (button && button->value != 0.0f && button->heldDownSecs >= 0.0f &&
             button->device == INPUT_DEVICE_KEYBOARD) {
             // Q14: Binding the converted key by reference keeps the scan on the incoming queue pointer.
-            const unsigned &key = button->idCode;
+            const unsigned &key = button->iIDCode;
             switch (key) {
                 case LeftShift:
                     uiflags |= 1;
@@ -104,7 +104,7 @@ void ConsoleHotkeyManager::PerformInputProcessing(const InputEvent *apQueueHead)
         const ButtonEvent *button =
             event->eventType == INPUT_EVENT_TYPE_BUTTON ? static_cast<const ButtonEvent *>(event) : 0;
         if (button) {
-            int idCode = button->idCode;
+            int idCode = button->iIDCode;
             unsigned index = (unsigned)-1;
             for (unsigned i = 0; i < ConsoleHotkeyArray_2.size && index == (unsigned)-1; ++i) {
                 const ConsoleHotkey &hotkey = static_cast<const ConsoleHotkey *>(ConsoleHotkeyArray_2.data)[i];

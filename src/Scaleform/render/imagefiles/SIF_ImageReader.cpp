@@ -27,9 +27,9 @@ struct SIFFileImageSource : GFxBase {
     uint64_t occupied;     // 0x38
     uint32_t capacity;     // 0x40
     uint32_t alignment;    // 0x44
-    void* data;            // 0x48
-    uint64_t allocator;    // 0x50
-    void* inlineItems[4];  // 0x58
+    void* Data_pPlanes;            // 0x48
+    uint64_t Data_pPalette;    // 0x50
+    void* Data_Plane0[4];  // 0x58
 };
 
 extern "C" void Scaleform_Render_FileImageSource_ctor(GFxBase* self, void* source, uint32_t handleId, void* userData);
@@ -42,10 +42,10 @@ SIFFileImageSource* Scaleform_Render_SIF_SIFFileImageSource_ctor(SIFFileImageSou
     uint32_t* capacity = &self->capacity;
     self->vtable = &Scaleform_Render_SIF_SIFFileImageSource_vftable;
     self->occupied = 0;
-    self->data = self->inlineItems;
+    self->Data_pPlanes = self->Data_Plane0;
     *capacity = 0x10000;
-    self->allocator = 0;
-    memset(self->inlineItems, 0, sizeof(self->inlineItems));
+    self->Data_pPalette = 0;
+    memset(self->Data_Plane0, 0, sizeof(self->Data_Plane0));
     return self;
 }
 }   // namespace ns_Scaleform_Render_SIF_SIFFileImageSource_ctor
@@ -60,7 +60,7 @@ void Scaleform_Render_FileImageSource_dtor(void* source);
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-struct RefCounted
+struct Scaleform_Render_Palette
 {
     long RefCount;
 };
@@ -70,7 +70,7 @@ struct ImageData
     void* pPlane0;
     void* pPlane1;
     void* pPlane2;
-    RefCounted* pImage;
+    Scaleform_Render_Palette* pImage;
     int PlaneCount;
     int Format;
     int Width;
@@ -114,7 +114,7 @@ void Scaleform_Render_SIF_SIFFileImageSource_dtor(SIFFileImageSource* source)
     ImageData* pData = &source->Data;
     *reinterpret_cast<void* const**>(source) = Scaleform_Render_SIF_SIFFileImageSource_vftable;
     Scaleform_Render_ImageData_freePlanes(pData);
-    RefCounted* pImage = pData->pImage;
+    Scaleform_Render_Palette* pImage = pData->pImage;
     if (pImage && _InterlockedDecrement(&pImage->RefCount) == 0)
         Scaleform_Memory_pGlobalHeap->Free(pImage);
     Scaleform_Render_FileImageSource_dtor(source);
@@ -375,27 +375,27 @@ struct TargetState {
     uint64_t field08;
     uint64_t field10;
     uint64_t field18;
-    uint64_t field20;
-    uint64_t field28;
-    uint64_t field30;
+    uint64_t pFile;
+    uint64_t FilePos;
+    uint64_t FileLen;
     uint64_t field38;
     uint64_t field40;
-    uint64_t field48;
-    uint64_t field50;
+    uint64_t Data_pPlanes;
+    uint64_t Data_pPalette;
     uint64_t field58;
-    uint64_t field60;
-    uint64_t field68;
-    uint64_t field70;
+    uint64_t Data_Plane0_Pitch;
+    uint64_t Data_Plane0_DataSize;
+    uint64_t Data_Plane0_pData;
     uint64_t field78;
     uint64_t field80;
-    uint16_t field88;
-    uint8_t  count;
+    uint16_t HeaderInfo_RawPlaneCount;
+    uint8_t  HeaderInfo_LevelCount;
 };
 
 // Returns the stored count, with a floor of one.
 int Scaleform_Render_SIF_SIFFileImageSource_GetMipmapCount(TargetState *self)
 {
-    unsigned int value = self->count;
+    unsigned int value = self->HeaderInfo_LevelCount;
     return value < 1U ? 1U : value;
 }
 

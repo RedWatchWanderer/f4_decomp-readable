@@ -240,13 +240,13 @@ void hknpThreadSafetyCheck::releaseWriteAccess()
 struct hknpThreadSafetyCheck
 {
     uint8_t pad0[0x30];      // 0x00
-    uint8_t enabled;          // 0x30
+    uint8_t m_enabled;          // 0x30
     void setEnabled(bool enabled);
 };
 
 void hknpThreadSafetyCheck::setEnabled(bool enabled)
 {
-    this->enabled = enabled;
+    this->m_enabled = enabled;
 }
 
 // @f4 0x1414b2a20  Havok/common/base/thread/criticalsection/win32/hkWin32CriticalSection.inl:17

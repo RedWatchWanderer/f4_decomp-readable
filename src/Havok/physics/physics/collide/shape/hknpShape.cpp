@@ -71,17 +71,17 @@ public:
     uint32_t unk0c;
     uint64_t unk10;
     uint64_t m_userData;
-    hkRefCountedProperties* ptr;
+    hkRefCountedProperties* m_properties;
 };
 
 hknpShape::~hknpShape() {
-    void* p = ptr;
+    void* p = m_properties;
     if (p && flag) {
         hkRefCountedProperties_dtor(p);
         hkThreadMemory* tm = static_cast<hkThreadMemory*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
         tm->allocator->blockFree(p, 0x10);
     }
-    ptr = nullptr;
+    m_properties = nullptr;
 }
 }   // namespace ns_hknpShape_dtor
 
@@ -174,7 +174,7 @@ struct StringBuffer;
 struct MessageBuilder {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_writer;
     uint64_t unk18;
 };
 void hkErrStream_ctor(StringBuffer*,void*,uint32_t);
@@ -285,7 +285,7 @@ struct Object
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_writer;
     uint64_t unk18;
 };
 
@@ -403,7 +403,7 @@ struct Frame
 {
     uint64_t pTagPtrList;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_writer;
     uint64_t unk18;
     char buffer[0x200];
 };
@@ -732,21 +732,21 @@ void hkDeallocateStack_hknpShape_SdfContactPoint(SdfContactPoint* ptr, int n)
 
 // @f4 0x1414d97c0  Havok/physics/physics/collide/shape/hknpshapekeyiterator.inl:13
 namespace ns_hknpShapeKeyIterator_256_ctor {
-struct Object;
+struct hknpShapeKeyIterator_256;
 struct GetShapeKeysConfig;
 struct Object3;
 struct Object4;
 struct hknpShape;
 
-struct Object
+struct hknpShapeKeyIterator_256
 {
-    hknpShape* m0; // +0x0
+    hknpShape* m_shape; // +0x0
     unsigned char m8; // +0x8
     uint8_t pad9[0x17];
     unsigned char m20; // +0x20
     uint8_t pad21[1023];
-    int m420; // +0x420
-    int m424; // +0x424
+    int m_numKeys; // +0x420
+    int m_index; // +0x424
 };
 
 struct GetShapeKeysConfig
@@ -794,9 +794,9 @@ struct hknpShape
 };
 
 
-Object* hknpShapeKeyIterator_256_ctor(Object* apArg1, void* shape, GetShapeKeysConfig* config)
+hknpShapeKeyIterator_256* hknpShapeKeyIterator_256_ctor(hknpShapeKeyIterator_256* apArg1, void* shape, GetShapeKeysConfig* config)
 {
-    apArg1->m0 = (hknpShape*)shape;
+    apArg1->m_shape = (hknpShape*)shape;
     Object3* sub;
     sub = (Object3*)&apArg1->m8;
     sub->m0 = config->m0;
@@ -804,9 +804,9 @@ Object* hknpShapeKeyIterator_256_ctor(Object* apArg1, void* shape, GetShapeKeysC
     Object4* sub2 = (Object4*)&apArg1->m20;
     sub->m10 = (&config->m10)[0];
     (&sub2->m0)[0] = 0xffffffff;
-    int result = apArg1->m0->getShapeKeys(sub2, 0x100, -1, sub);
-    apArg1->m424 = 0;
-    apArg1->m420 = result;
+    int result = apArg1->m_shape->getShapeKeys(sub2, 0x100, -1, sub);
+    apArg1->m_index = 0;
+    apArg1->m_numKeys = result;
     return apArg1;
 }
 }   // namespace ns_hknpShapeKeyIterator_256_ctor

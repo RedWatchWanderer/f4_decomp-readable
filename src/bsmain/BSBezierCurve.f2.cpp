@@ -148,13 +148,13 @@ struct NiPoint3 {
     }
 };
 
-struct BezierSample {
-    NiPoint3 point;
-    float length;
+struct BSBezierCurve_Sample {
+    NiPoint3 Position;
+    float fApproximateDistance;
 };
 
 struct SampleArray {
-    BezierSample* data;
+    BSBezierCurve_Sample* data;
     uint32_t capacity;
     uint32_t size;
 
@@ -163,7 +163,7 @@ struct SampleArray {
 
 class BSBezierCurve {
 public:
-    uint8_t pointsArray[0x18];
+    uint8_t PointsA[0x18];
     SampleArray samples;
 
     void AddSamplePoint(const NiPoint3& arPoint);
@@ -173,8 +173,8 @@ public:
 void BSBezierCurve::AddSamplePoint(const NiPoint3& arPoint)
 {
     uint32_t index = samples.BSTArray_BSBezierCurve_Sample_BSTArrayHeapAllocator_Add();
-    samples.data[index].point = arPoint;
-    samples.data[index].length = (index > 0) ? ((arPoint - samples.data[index - 1].point).Length() + samples.data[index - 1].length) : 0.0f;
+    samples.data[index].Position = arPoint;
+    samples.data[index].fApproximateDistance = (index > 0) ? ((arPoint - samples.data[index - 1].Position).Length() + samples.data[index - 1].fApproximateDistance) : 0.0f;
 }
 }   // namespace ns_BSBezierCurve_AddSamplePoint
 

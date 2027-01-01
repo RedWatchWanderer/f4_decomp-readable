@@ -138,7 +138,7 @@ struct ActorValueInfo;
 // Minimal view of the actor-value singleton: only the field this function reads.
 struct ActorValueSingleton {
     char reserved[0xd8];
-    const ActorValueInfo* currentValue;
+    const ActorValueInfo* pHEALTH;
 };
 
 extern "C" {
@@ -153,7 +153,7 @@ float CombatAIFormulas::CalcRestorePercentage(Actor* apActor, const ActorValueIn
 {
     float fbaseMult = CombatAIFormulas_CalcDefensiveMult(apActor, apActorValue);
     ActorValueSingleton* values = BSTSingletonImplicit_ActorValue_QInstance();
-    if (values->currentValue == apActorValue) {
+    if (values->pHEALTH == apActorValue) {
         return CombatAIFormulas_Interpolate(fbaseMult, fCombatRestoreHealthPercentMin_uValue_str, fCombatRestoreHealthPercentMax_uValue_str);
     }
     return 0.0f;
@@ -243,7 +243,7 @@ bool CombatAIFormulas_Magic_lambda_d44312be_helper_func_cdecl(void* aHandle)
 // @f4 0x14123dd50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatAIFormulas_Magic_lambda_6e4da15c_operator_call {
 // State word of an animation database entry. // src: PDB 1.10.155
-struct AnimDBEntry
+struct BSResource_Entry
 {
     char Reserved[0xC];
     volatile uint32_t Ctrl;
@@ -251,14 +251,14 @@ struct AnimDBEntry
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* aDatabase, AnimDBEntry* aEntry);
+extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* aDatabase, BSResource_Entry* aEntry);
 
 // Force-loads the animation entry when its control word is in the pending state.
 // src: PDB 1.10.155 (lambda_6e4da15c6c8bdc9c5aba3c7e03f4c376::operator())
-char CombatAIFormulas_Magic_lambda_6e4da15c_operator_call(void* aHandle, AnimDBEntry** aEntryPtr)
+char CombatAIFormulas_Magic_lambda_6e4da15c_operator_call(void* aHandle, BSResource_Entry** aEntryPtr)
 {
     (void)aHandle;
-    AnimDBEntry* entry = *aEntryPtr;
+    BSResource_Entry* entry = *aEntryPtr;
     unsigned __int64 databasePtr = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t state = entry->Ctrl & 0x70000000u;
     state += 0xF0000000u;
@@ -296,7 +296,7 @@ namespace ns_CombatAIFormulas_Magic_lambda_7d922c54_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -308,11 +308,11 @@ bool CombatAIFormulas_Magic_lambda_7d922c54_operator_call(void* context, Entry**
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

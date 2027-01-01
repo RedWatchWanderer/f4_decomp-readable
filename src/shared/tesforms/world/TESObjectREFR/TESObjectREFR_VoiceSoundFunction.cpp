@@ -100,14 +100,14 @@ class ExtraDataList {
 public:
   DialogueItem *GetExtraSayToTopicDialogueItem();
   ExtraSayToTopicInfo *GetSayToExtra() const;
-  long refCount;
+  long uiRefCount;
   unsigned alignment;
-  BaseExtraList extraList;
-  mutable BSReadWriteLock lock;
+  BaseExtraList ExtraData;
+  mutable BSReadWriteLock ExtraRWLock;
   bool HasExtra(unsigned char type) const {
 
-    BSReadLockGuard read(&lock);
-    bool found = BaseExtraList_HasExtra(&extraList, type);
+    BSReadLockGuard read(&ExtraRWLock);
+    bool found = BaseExtraList_HasExtra(&ExtraData, type);
 
     return found;
   }
@@ -231,7 +231,7 @@ public:
   virtual NiAVObject *Get3D(bool firstPerson) const;
 
   void *handleVtable;
-  unsigned handleRefCount;
+  unsigned m_uiRefCount;
   char referenceState[0xd0 - 0x2c];
   NiPoint3 Location;
   char modelAndParent[0x100 - 0xdc];
@@ -241,16 +241,16 @@ public:
 };
 class Actor : public TESObjectREFR {};
 struct RefHandle {
-  unsigned value;
+  unsigned iBits;
   RefHandle() {}
-  RefHandle(const RefHandle &h) : value(h.value) {}
+  RefHandle(const RefHandle &h) : iBits(h.iBits) {}
 };
 extern RefHandle &BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(RefHandle &, TESObjectREFR *) throw();
 extern BGSScene *TESTopicInfo_RunResult(TESTopicInfo *, int, RefHandle, bool);
 extern const RefHandle BSUntypedPointerHandle_21_5_hNull;
 inline RefHandle HandleFor(TESObjectREFR *ref) {
   RefHandle h;
-  if (!(ref->handleRefCount & 0x3ff))
+  if (!(ref->m_uiRefCount & 0x3ff))
     h = BSUntypedPointerHandle_21_5_hNull;
   else
     BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(h, ref);
@@ -279,11 +279,11 @@ struct LipDatabase {
 extern LipDatabase *BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
 class LipHandle {
 public:
-  LipEntry *entry;
-  LipHandle() : entry(0) {}
+  LipEntry *pEntry;
+  LipHandle() : pEntry(0) {}
   ~LipHandle() {
-    if (entry) {
-      LipEntry *released = entry;
+    if (pEntry) {
+      LipEntry *released = pEntry;
       LipDatabase *db = BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
       if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(released))
         db->releaseQueue.Push(released, 1);
@@ -302,7 +302,7 @@ public:
 };
 namespace BSResource {
 struct ID {
-  unsigned name, extension, directory;
+  unsigned uiFile, uiExt, uiDir;
   ID(const char *);
 };
 } // namespace BSResource

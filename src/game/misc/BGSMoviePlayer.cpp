@@ -207,15 +207,15 @@ struct Object
 {
     Object* MovieResource_ctor(void* apTextureSet, uint32_t auiQueueFrame);
 
-    void* pointer; // 0x00
-    uint32_t value; // 0x08
+    void* pTextureSet; // 0x00
+    uint32_t uiQueueFrame; // 0x08
 };
 
 // Constructor.
 Object* Object::MovieResource_ctor(void* apTextureSet, uint32_t auiQueueFrame)
 {
-    this->pointer = apTextureSet;
-    this->value = auiQueueFrame;
+    this->pTextureSet = apTextureSet;
+    this->uiQueueFrame = auiQueueFrame;
     return this;
 }
 

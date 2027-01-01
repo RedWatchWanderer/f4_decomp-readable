@@ -184,15 +184,15 @@ namespace Scaleform
                         void* unk08[4];
                         Traits* pTraits;
                         void* unk30[5];
-                        void* ListData;
-                        UPInt ListSize;
+                        void* List_Data_Data;
+                        UPInt List_Data_Size;
                     };
 
                     // src: PC_PDB_2019 0x142193440
                     void XMLList::GetNextPropertyName(Value& name, GlobalSlotIndex ind) const
                     {
                         StringManager& sm = GetVM().GetStringManager();
-                        if (ind.Get() <= (unsigned)ListSize)
+                        if (ind.Get() <= (unsigned)List_Data_Size)
                         {
                             LongFormatter f(ind.Get() - 1);
                             f.Convert();

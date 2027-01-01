@@ -215,8 +215,8 @@ namespace
         const char* cString() const { return m_indent.begin(); }
 
         hkArray<char> m_indent;
-        int m_step;
-        char m_char;
+        int m_indentStep;
+        char m_value;
     };
 
     class Context
@@ -229,7 +229,7 @@ namespace
         template <typename Value> void writeValue(const Value& value, hkOstream& os);
 
         Indenter m_indenter;
-        hkMapBase<hkDataObject_Handle, int, HandleOps> m_indexFromHandle;
+        hkMapBase<hkDataObject_Handle, int, HandleOps> m_seenObjects_m_objectIndexFromHandle;
     };
 }
 
@@ -254,7 +254,7 @@ void Context::writeValue(const Value& value, hkOstream& os)
         {
             hkDataObject obj = value.asObject();
             hkDataObject_Handle h = { 0, 0 };
-            os.printf("#%04i", m_indexFromHandle.getWithDefault(obj.m_impl ? obj.m_impl->getHandle() : h, -1));
+            os.printf("#%04i", m_seenObjects_m_objectIndexFromHandle.getWithDefault(obj.m_impl ? obj.m_impl->getHandle() : h, -1));
             break;
         }
         case hkTypeManager::SUB_TYPE_CLASS:

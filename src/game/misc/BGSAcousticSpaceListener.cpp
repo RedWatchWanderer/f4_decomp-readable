@@ -70,23 +70,23 @@ public:
     BSHandleRefObject handleRef;
 };
 
-struct ObjectRefHandle
+struct BSPointerHandle_TESObjectREFR
 {
-    uint32_t handle;
+    uint32_t iBits;
 
-    ObjectRefHandle() {}
-    ObjectRefHandle(uint32_t value) : handle(value) {}
-    ObjectRefHandle(const ObjectRefHandle& other) : handle(other.handle) {}
+    BSPointerHandle_TESObjectREFR() {}
+    BSPointerHandle_TESObjectREFR(uint32_t value) : iBits(value) {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& other) : iBits(other.iBits) {}
 
-    bool operator!=(const ObjectRefHandle& other) const
+    bool operator!=(const BSPointerHandle_TESObjectREFR& other) const
     {
-        return handle != other.handle;
+        return iBits != other.iBits;
     }
 };
 
 struct ASpaceRefData
 {
-    ObjectRefHandle handle;
+    BSPointerHandle_TESObjectREFR handle;
     uint32_t extra;
 };
 
@@ -99,7 +99,7 @@ struct SpaceRefStack
         ASpaceRefData* heapData;
         char inlineStorage[64];
     };
-    uint32_t size;
+    uint32_t iSize;
 
     ASpaceRefData* Data()
     {
@@ -109,9 +109,9 @@ struct SpaceRefStack
     }
 };
 
-struct SmartPtr
+struct BSPointerHandleSmartPointer
 {
-    TESObjectREFR* ptr;
+    TESObjectREFR* m_pObject;
 };
 
 struct RemoveLambda
@@ -119,10 +119,10 @@ struct RemoveLambda
 };
 
 extern SpaceRefStack SpaceStack;
-extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
+extern BSPointerHandle_TESObjectREFR BSUntypedPointerHandle_21_5_hNull;
 extern BSSpinLock SpaceDataLock;
 
-bool ResolveHandle(const unsigned int* handle, SmartPtr& out);
+bool ResolveHandle(const unsigned int* handle, BSPointerHandleSmartPointer& out);
 void BSTArray_ConditionalRemove_ASpaceRefData(SpaceRefStack* stack, RemoveLambda& pred, unsigned int flag);
 
 namespace TESAudio
@@ -137,12 +137,12 @@ namespace BGSAcousticSpaceListener
     {
         SpaceDataLock.Lock();
 
-        const ObjectRefHandle* oldTop;
-        ObjectRefHandle topCopy;
-        ObjectRefHandle emptyCopy;
-        if (SpaceStack.size)
+        const BSPointerHandle_TESObjectREFR* oldTop;
+        BSPointerHandle_TESObjectREFR topCopy;
+        BSPointerHandle_TESObjectREFR emptyCopy;
+        if (SpaceStack.iSize)
         {
-            topCopy = SpaceStack.Data()[SpaceStack.size - 1].handle;
+            topCopy = SpaceStack.Data()[SpaceStack.iSize - 1].handle;
             oldTop = &topCopy;
         }
         else
@@ -154,15 +154,15 @@ namespace BGSAcousticSpaceListener
         RemoveLambda pred;
         BSTArray_ConditionalRemove_ASpaceRefData(&SpaceStack, pred, 0);
 
-        ObjectRefHandle hnewTopRef(SpaceStack.size
-            ? ObjectRefHandle(SpaceStack.Data()[SpaceStack.size - 1].handle)
-            : ObjectRefHandle(BSUntypedPointerHandle_21_5_hNull));
+        BSPointerHandle_TESObjectREFR hnewTopRef(SpaceStack.iSize
+            ? BSPointerHandle_TESObjectREFR(SpaceStack.Data()[SpaceStack.iSize - 1].handle)
+            : BSPointerHandle_TESObjectREFR(BSUntypedPointerHandle_21_5_hNull));
 
         if (*oldTop != hnewTopRef && hnewTopRef != BSUntypedPointerHandle_21_5_hNull)
         {
-            SmartPtr spref = { 0 };
-            ResolveHandle(&hnewTopRef.handle, spref);
-            TESObjectREFR* ref = spref.ptr;
+            BSPointerHandleSmartPointer spref = { 0 };
+            ResolveHandle(&hnewTopRef.iBits, spref);
+            TESObjectREFR* ref = spref.m_pObject;
             if (ref)
             {
                 TESAudio::EnterAcousticSpaceBound(*ref);
@@ -208,7 +208,7 @@ namespace ns_BGSAcousticSpaceListener_ContactEvent {
 
 class hknpBSWorld {};
 struct hknpBodyId {
-    uint32_t m_id;
+    uint32_t m_value;
 };
 
 namespace TESHavokUtilities {
@@ -233,20 +233,20 @@ struct Event {
     uint8_t m_state;
 };
 
-class Host {
+class hknpEventHandlerInput {
 public:
     void Handle(const Event* a_event);
 
     hknpBSWorld* m_world;
     uint8_t m_unk08[0x20 - 0x08];
-    uint32_t m_idx;
+    uint32_t m_bodiesAreReversed;
 };
 
-void Host::Handle(const Event* arEvent) {
+void hknpEventHandlerInput::Handle(const Event* arEvent) {
     uint8_t state = arEvent->m_state;
     if (state == 0) {
-        uint32_t idx = m_idx;
-        if (arEvent->m_bodies[1 - idx].m_id == BSTSingletonSDMBase_pinstanceS_PlayerCamera->m_val148) {
+        uint32_t idx = m_bodiesAreReversed;
+        if (arEvent->m_bodies[1 - idx].m_value == BSTSingletonSDMBase_pinstanceS_PlayerCamera->m_val148) {
             TESObjectREFR* ref = TESHavokUtilities::FindBodyIdRef(*m_world, arEvent->m_bodies[idx]);
             if (ref) {
                 SpaceDataLock.Lock();
@@ -255,8 +255,8 @@ void Host::Handle(const Event* arEvent) {
             }
         }
     } else if (state == 1) {
-        uint32_t idx = m_idx;
-        if (arEvent->m_bodies[1 - idx].m_id == BSTSingletonSDMBase_pinstanceS_PlayerCamera->m_val148) {
+        uint32_t idx = m_bodiesAreReversed;
+        if (arEvent->m_bodies[1 - idx].m_value == BSTSingletonSDMBase_pinstanceS_PlayerCamera->m_val148) {
             TESObjectREFR* ref = TESHavokUtilities::FindBodyIdRef(*m_world, arEvent->m_bodies[idx]);
             if (ref) {
                 SpaceDataLock.Lock();
@@ -520,9 +520,9 @@ namespace ns_HandleBoundExit {
 // src: public symbol (anonymous namespace)::HandleBoundExit, PC_PDB_2019 0x140d12a20
 
 struct TESObjectREFR;
-struct ObjectRefHandle { uint32_t value; };
+struct BSPointerHandle_TESObjectREFR { uint32_t iBits; };
 
-extern void TESObjectREFR_GetHandle(TESObjectREFR* arRef, ObjectRefHandle* out);
+extern void TESObjectREFR_GetHandle(TESObjectREFR* arRef, BSPointerHandle_TESObjectREFR* out);
 extern void TESAudio_ExitAcousticSpaceBound(TESObjectREFR& arRef);
 
 struct LocalBoundEntry {
@@ -546,13 +546,13 @@ extern bool bDelayRemovalOperations;
 
 void HandleBoundExit(TESObjectREFR& arRef)
 {
-    ObjectRefHandle href;
+    BSPointerHandle_TESObjectREFR href;
     TESObjectREFR_GetHandle(&arRef, &href);
 
     uint32_t iIndex = (uint32_t)-1;
     uint32_t uiSize = SpaceStack.base.size;
     for (int32_t i = 0; (uint32_t)i < uiSize && iIndex == (uint32_t)-1; ++i) {
-        if (((SpaceStack.capacity & 0x80000000u) ? &SpaceStack.local[0] : SpaceStack.heap)[i].handle == href.value)
+        if (((SpaceStack.capacity & 0x80000000u) ? &SpaceStack.local[0] : SpaceStack.heap)[i].handle == href.iBits)
             iIndex = i;
     }
     uint32_t uiIndex = iIndex;
@@ -582,7 +582,7 @@ struct NiRefObject
 {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long count;              // 0x08
+    volatile long m_uiRefCount;              // 0x08
 };
 
 struct LocalTESObjectREFR
@@ -591,26 +591,26 @@ struct LocalTESObjectREFR
     NiRefObject handleRefObject;   // 0x20
 };
 
-struct SmartPtr
+struct BSPointerHandleSmartPointer
 {
-    LocalTESObjectREFR* ptr;
+    LocalTESObjectREFR* m_pObject;
 };
 
-bool ResolveHandle(const uint32_t* handle, SmartPtr& out);
+bool ResolveHandle(const uint32_t* handle, BSPointerHandleSmartPointer& out);
 void TESAudio_ExitAcousticSpaceBound(LocalTESObjectREFR* refr);
 
 struct Entry
 {
-    uint32_t handle;                  // 0x00
-    uint8_t remaining;                // 0x04
+    uint32_t hRef;                  // 0x00
+    uint8_t CountdownFrames;                // 0x04
 
     bool Countdown()
     {
         bool result = false;
-        if (remaining != 0xff)
+        if (CountdownFrames != 0xff)
         {
-            --remaining;
-            result = remaining == 0;
+            --CountdownFrames;
+            result = CountdownFrames == 0;
         }
         return result;
     }
@@ -622,16 +622,16 @@ int BGSAcousticSpaceListener_lambda_0d4d38ae_operator_call(void* self, Entry* en
     if (entry->Countdown())
     {
         *arRemove = true;
-        uint32_t handle = entry->handle;
-        SmartPtr spref;
-        spref.ptr = 0;
+        uint32_t handle = entry->hRef;
+        BSPointerHandleSmartPointer spref;
+        spref.m_pObject = 0;
         ResolveHandle(&handle, spref);
-        LocalTESObjectREFR* refr = spref.ptr;
+        LocalTESObjectREFR* refr = spref.m_pObject;
         if (refr)
         {
             TESAudio_ExitAcousticSpaceBound(refr);
             NiRefObject* o = &refr->handleRefObject;
-            if (((_InterlockedExchangeAdd(&o->count, -1) - 1) & 0x3ff) == 0)
+            if (((_InterlockedExchangeAdd(&o->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
                 o->DeleteThis();
         }
     }
@@ -670,7 +670,7 @@ namespace ns_BGSAcousticSpaceListener_lambda_b8c850b6_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -682,11 +682,11 @@ bool BGSAcousticSpaceListener_lambda_b8c850b6_operator_call(void* context, Entry
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -743,7 +743,7 @@ namespace ns_BSTArray_Add_ASpaceRefData {
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator;
 
-struct Handle { uint32_t v; };
+struct Handle { uint32_t iBits; };
 
 struct ASpaceRefData {
     Handle handle;
@@ -784,9 +784,9 @@ namespace ns_BSTArray_ConditionalRemove_ASpaceRefData {
 struct BSHandleRefObject {
   virtual ~BSHandleRefObject();
   virtual void DeleteThis();
-  long references;
+  long m_uiRefCount;
   void release() {
-    if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
+    if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
       DeleteThis();
   }
 };
@@ -958,13 +958,13 @@ struct IdArrayOwner {
     uint32_t unk04;
     void* unk08;
     uint8_t unk10[0x38];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 uint32_t Find_ASpaceRefData(IdArrayOwner* owner, const layout::BSPointerHandle_TESObjectREFR* id)
 {
     uint32_t found = UINT32_MAX;
-    uint32_t count = owner->count;
+    uint32_t count = owner->iSize;
     for (uint32_t index = 0; index < count && found == UINT32_MAX; ++index)
     {
         uint64_t* items = (owner->flags & 0x80000000u)
@@ -1030,14 +1030,14 @@ void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
 struct SmallArray {
     void BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_dtor();
 
-    SmallArrayAllocator allocator;  // 00
+    SmallArrayAllocator ExtendedBuffer;  // 00
     BSTArrayBase              base;       // 48
 };
 
 void SmallArray::BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_dtor()
 {
-    if (allocator.Data()) {
-        allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+    if (ExtendedBuffer.Data()) {
+        ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
         base.size = 0;
     }
     BSTArrayBase_dtor(&base);
@@ -1074,14 +1074,14 @@ void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
 struct SmallArray {
     void BSTSmallArray_ASpaceRefData_8_dtor();
 
-    SmallArrayAllocator allocator;  // 00
+    SmallArrayAllocator ExtendedBuffer;  // 00
     BSTArrayBase              base;       // 48
 };
 
 void SmallArray::BSTSmallArray_ASpaceRefData_8_dtor()
 {
-    if (allocator.Data()) {
-        allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+    if (ExtendedBuffer.Data()) {
+        ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
         base.size = 0;
     }
     BSTArrayBase_dtor(&base);
@@ -1143,15 +1143,15 @@ struct SmallArrayAllocator {
 struct SmallArray {
     void BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_Clear(bool a_freeMemory);
 
-    SmallArrayAllocator allocator;  // 00
+    SmallArrayAllocator ExtendedBuffer;  // 00
     BSTArrayBase              base;       // 48
 };
 
 void SmallArray::BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_Clear(bool abFreeMemory)
 {
-    if (allocator.Data()) {
+    if (ExtendedBuffer.Data()) {
         if (abFreeMemory) {
-            allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
         }
         base.size = 0;
     }
@@ -1199,7 +1199,7 @@ struct List {
         Entry** heap;
         Entry* local[8];
     };
-    uint32_t count;
+    uint32_t iSize;
 
     Entry** BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_GetLast();
 };
@@ -1208,7 +1208,7 @@ struct List {
 Entry** List::BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_GetLast()
 {
     Entry** data = (flags & 0x80000000) ? local : heap;
-    return &data[count - 1];
+    return &data[iSize - 1];
 }
 }   // namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_GetLast
 
@@ -1249,10 +1249,10 @@ struct ASpaceRefData
 
 struct Iter
 {
-    ASpaceRefData* ptr;
+    ASpaceRefData* pCurrent;
     ~Iter() {
-}Iter& operator=(const Iter& rhs_) { ptr = (&rhs_.ptr)[0]; return *this; }
-    Iter(const Iter& rhs_) : ptr((&rhs_.ptr)[0]) {  }
+}Iter& operator=(const Iter& rhs_) { pCurrent = (&rhs_.pCurrent)[0]; return *this; }
+    Iter(const Iter& rhs_) : pCurrent((&rhs_.pCurrent)[0]) {  }
     Iter() {}
 };
 
@@ -1263,7 +1263,7 @@ struct Array
     uint32_t flags; // +0x0
     void* data; // +0x8
     uint8_t pad10[0x38]; // +0x10
-    uint32_t count; // +0x48
+    uint32_t iSize; // +0x48
 
     Iter RemoveAt(Iter aWhere);
     static __forceinline ASpaceRefData* GetEnd(Iter aWhere);
@@ -1271,7 +1271,7 @@ struct Array
 
 ASpaceRefData* Array::GetEnd(Iter aWhere)
 {
-    return (&aWhere.ptr)[0];
+    return (&aWhere.pCurrent)[0];
 }
 
 template<class T> inline T QLoad(const T& v) { return v; }
@@ -1291,8 +1291,8 @@ Iter Array::RemoveAt(Iter aWhere)
     BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_Remove(this, n, 1);
 
     Iter result;
-    if (count == 0)
-        (&result.ptr)[0] = 0;
+    if (iSize == 0)
+        (&result.pCurrent)[0] = 0;
     else
     {
         ASpaceRefData* tail;
@@ -1300,7 +1300,7 @@ Iter Array::RemoveAt(Iter aWhere)
             tail = inlineData;
         else
             tail = (ASpaceRefData*)this->data;
-        result.ptr = tail + n;
+        result.pCurrent = tail + n;
     }
     return result;
 }
@@ -1337,21 +1337,21 @@ protected:
 
 template<class T> class BSTArrayIterator {
 public:
-    T* current;
+    T* pCurrent;
     template<class A> BSTArrayIterator(A& a, unsigned i) {
         if (a.size == 0)
-            current = 0;
+            pCurrent = 0;
         else
-            current = a.GetData() + i;
+            pCurrent = a.GetData() + i;
     }
-    BSTArrayIterator(const BSTArrayIterator& other) : current(other.current) {}
+    BSTArrayIterator(const BSTArrayIterator& other) : pCurrent(other.pCurrent) {}
 };
 
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
     T* GetData() { return static_cast<T*>(Allocator::GetData()); }
     unsigned IndexOf(BSTArrayIterator<T> it) {
-        return static_cast<unsigned>(it.current - GetData());
+        return static_cast<unsigned>(it.pCurrent - GetData());
     }
     BSTArrayIterator<T> RemoveFast(BSTArrayIterator<T> aWhere);
 };

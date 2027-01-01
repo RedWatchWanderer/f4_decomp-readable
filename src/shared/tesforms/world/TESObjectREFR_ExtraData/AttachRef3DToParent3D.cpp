@@ -71,7 +71,7 @@ public:
     NiNode* m_pkParent;
     NiTransform m_kLocal;
     NiTransform m_kWorld;
-    NiPoint3 m_kWorldBoundCenter;
+    NiPoint3 m_kWorldBound_m_kCenter;
     float m_fWorldBoundRadius;
     NiTransform m_kPreviousWorld;
     NiPointer<bhkNiCollisionObject> m_spCollisionObject;

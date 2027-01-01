@@ -78,7 +78,7 @@ public:
 
 struct PaddedActorPtr
 {
-    NiPointer<Actor> sp;
+    NiPointer<Actor> spObject;
     unsigned long long pad;
 };
 template <class T>
@@ -176,10 +176,10 @@ public:
 class CombatPathingSolution
 {
 public:
-    __forceinline CombatPathingSolution() : spSolution(0), fUnk08(0.0f) {}
+    __forceinline CombatPathingSolution() : spPath(0), fPosition(0.0f) {}
     __forceinline ~CombatPathingSolution()
     {
-        BSPathingSolution* p = spSolution;
+        BSPathingSolution* p = spPath;
         if (p && _InterlockedDecrement(reinterpret_cast<long*>(&p->uiRefCount)) == 0)
         {
             p->~BSPathingSolution();
@@ -187,8 +187,8 @@ public:
         }
     }
 
-    BSPathingSolution* spSolution;
-    float fUnk08;
+    BSPathingSolution* spPath;
+    float fPosition;
 };
 
 class Pathing
@@ -275,17 +275,17 @@ void CombatFollowTargetPathController::Update(CombatPath* apPath)
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActorCopy;
     hActorCopy = apPath->hActor;
     PaddedActorPtr spactor;
-    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActorCopy, spactor.sp);
+    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActorCopy, spactor.spObject);
 
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTargetCopy;
     hTargetCopy = hTarget;
     PaddedActorPtr sptarget;
-    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hTargetCopy, sptarget.sp);
+    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hTargetCopy, sptarget.spObject);
 
 
-    if (Actor* pactor = spactor.sp)
+    if (Actor* pactor = spactor.spObject)
     {
-        if (Actor* ptarget = sptarget.sp)
+        if (Actor* ptarget = sptarget.spObject)
         {
         if (!Flags.TestBit(0))
         {

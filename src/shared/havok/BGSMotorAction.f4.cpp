@@ -41,27 +41,27 @@ struct Sub20 {
     __m128 vec20;
 };
 
-struct Inner100 {
+struct ExtraDataList {
     uint8_t unk00[8];
-    uint8_t sub8[0x18];
-    BSReadWriteLock lock20;
+    uint8_t ExtraData[0x18];
+    BSReadWriteLock ExtraRWLock;
 };
 
-struct Obj0059c20 {
+struct TESObjectREFR {
     uint8_t unk00[0x100];
-    Inner100* inner100;
+    ExtraDataList* spExtraList;
 };
 
 extern void* BaseExtraList_GetExtraData(void* sub, uint8_t key);
 extern Sub20* ExtraInitActions_Find(void* entry, uint32_t idx);
 
 // src: PC_PDB_2019 0x140059c20
-bool LocalFn(Obj0059c20* arReference, __m128* arVelForce) {
-    Inner100* inner = arReference->inner100;
+bool LocalFn(TESObjectREFR* arReference, __m128* arVelForce) {
+    ExtraDataList* inner = arReference->spExtraList;
     void* pextra;
     {
-        ScopedReadLock guard(&inner->lock20);
-        pextra = BaseExtraList_GetExtraData(inner->sub8, EXTRA_INITACTIONS);
+        ScopedReadLock guard(&inner->ExtraRWLock);
+        pextra = BaseExtraList_GetExtraData(inner->ExtraData, EXTRA_INITACTIONS);
     }
     if (pextra) {
         Sub20* pfan = ExtraInitActions_Find(pextra, 1);
@@ -81,8 +81,8 @@ struct BSReadWriteLock
     void BSReadWriteLock_LockForRead() throw();     // LockForWrite
     void BSReadWriteLock_UnlockRead() throw();     // UnlockWrite
 
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
+    uint32_t uiWriterThread;
+    volatile uint32_t uiLock;
 };
 
 struct BSAutoWriteLock
@@ -106,7 +106,7 @@ struct Result
 struct ExtraDataList
 {
     char pad00[8];
-    char entries[0x18];         // 0x08
+    char ExtraData[0x18];         // 0x08
     BSReadWriteLock ExtraRWLock;     // 0x20
 };
 
@@ -128,7 +128,7 @@ bool TESObjectREFR::BGSMotorAction_IsOn()
     Found* pextra;
     {
         BSAutoWriteLock guard(&t->ExtraRWLock);
-        pextra = BaseExtraList_GetExtraData(t->entries, EXTRA_INITACTIONS);
+        pextra = BaseExtraList_GetExtraData(t->ExtraData, EXTRA_INITACTIONS);
     }
     if (pextra)
     {
@@ -167,7 +167,7 @@ public:
     BSFixedString(BSFixedString const&);
     ~BSFixedString();
 
-    uint8_t data[0x8];
+    uint8_t pData[0x8];
 };
 
 
@@ -234,7 +234,7 @@ void BSFixedString_ctor(void* string);
 struct BSFixedString {
     BSFixedString() { BSFixedString_ctor(this); }
 
-    const char* data;
+    const char* pData;
 };
 
 // An action run when an object is set up.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
@@ -287,9 +287,9 @@ inline long AtomicDecrement(volatile long* v)
 
 class BSFlattenedBoneRef {
 public:
-    BSFlattenedBoneRef() : iIndex(-1) {}
-    NiPointer<NiAVObject> spBone;
-    int iIndex;
+    BSFlattenedBoneRef() : iBone(-1) {}
+    NiPointer<NiAVObject> spBaseObj;
+    int iBone;
 };
 
 class BSFlattenedBoneTree {
@@ -372,7 +372,7 @@ unsigned int FanMotor::OnDetach(TESObjectREFR& arReference)
             BSFlattenedBoneRef refData;
             if (BSFlattenedBoneTree::GetBoneByName(p3D, Target, refData)) {
                 bhkNPCollisionObject* pcol =
-                    refData.spBone ? bhkNPCollisionObject::GetbhkNPCollisionObject(refData.spBone) : 0;
+                    refData.spBaseObj ? bhkNPCollisionObject::GetbhkNPCollisionObject(refData.spBaseObj) : 0;
                 if (pcol) {
                     hknpBSWorld* pworld = bhkNPCollisionObject_AccessWorld(pcol);
                     if (pworld) {
@@ -401,9 +401,9 @@ namespace ns_BGSMotorAction_FanMotor_OnInit {
 class hknpBSWorld;
 class BSFlattenedBoneRef {
 public:
-    NiPointer<NiAVObject> spBone;
-    int index;
-    BSFlattenedBoneRef() : index(-1) {}
+    NiPointer<NiAVObject> spBaseObj;
+    int iBone;
+    BSFlattenedBoneRef() : iBone(-1) {}
 };
 class BSFlattenedBoneTree {
 public:
@@ -456,8 +456,8 @@ unsigned int FanMotor::OnInit(TESObjectREFR& arReference)
     NiAVObject* pobject = reinterpret_cast<TESObjectREFR*>(&arReference)->Get3D();
     if (pobject) {
         BSFlattenedBoneRef refData;
-        if (BSFlattenedBoneTree::GetBoneByName(pobject, Target, refData) && refData.spBone) {
-            bhkNPCollisionObject* pcol = bhkNPCollisionObject::GetbhkNPCollisionObject(refData.spBone);
+        if (BSFlattenedBoneTree::GetBoneByName(pobject, Target, refData) && refData.spBaseObj) {
+            bhkNPCollisionObject* pcol = bhkNPCollisionObject::GetbhkNPCollisionObject(refData.spBaseObj);
             if (pcol) {
                 hknpBSWorld* pworld = bhkNPCollisionObject_AccessWorld(pcol);
                 if (pworld) {
@@ -505,10 +505,10 @@ struct NiPointer
 
 struct BSFlattenedBoneRef
 {
-    NiPointer<NiAVObject> spBone;
-    int iIndex;
+    NiPointer<NiAVObject> spBaseObj;
+    int iBone;
 
-    BSFlattenedBoneRef() : iIndex(-1) {}
+    BSFlattenedBoneRef() : iBone(-1) {}
 };
 
 struct TESObjectREFR_VTable
@@ -564,9 +564,9 @@ BGSMotorAction::Errors BGSMotorAction::FanMotor::Remove(TESObjectREFR& arReferen
             BSFlattenedBoneRef refData;
             if (BSFlattenedBoneTree_GetBoneByName(pobject, Target, refData))
             {
-                if (refData.spBone.m_pObject)
+                if (refData.spBaseObj.m_pObject)
                 {
-                    bhkNPCollisionObject* pCol = bhkNPCollisionObject_GetbhkNPCollisionObject(refData.spBone.m_pObject);
+                    bhkNPCollisionObject* pCol = bhkNPCollisionObject_GetbhkNPCollisionObject(refData.spBaseObj.m_pObject);
                     if (pCol)
                     {
                         hknpBSWorld* pWorld = bhkNPCollisionObject_AccessWorld(pCol);

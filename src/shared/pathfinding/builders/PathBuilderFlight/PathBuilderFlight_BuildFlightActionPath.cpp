@@ -247,7 +247,7 @@ public:
     uint64_t unk88;
     uint64_t unk90;
     uint64_t unk98;
-    NiPoint3 WorldTranslate;   // 0xa0
+    NiPoint3 m_kWorld_m_Translate;   // 0xa0
 };
 
 template<class Handle> class BSPointerHandleManager;
@@ -439,7 +439,7 @@ public:
         Location.uiClientData = uiClientData;
     }
 
-    float fTargetAngle;
+    float TargetPoint_x;
     float TargetPoint_y;
     float TargetPoint_z;
     float fTargetAngleTolerance;
@@ -474,17 +474,17 @@ public:
     {
         Goal.Location.uiClientData &= ~8;
         Goal.Location.uiClientData |= 4;
-        Goal.fTargetAngle = afAngle;
+        Goal.TargetPoint_x = afAngle;
         Goal.fTargetAngleTolerance = 0.0f;
     }
 
     BSPathingStart Start;
     BSPathingGoal Goal;
     uint64_t Restrictions_spAvoidNodeArray_m_pObject;
-    NiPoint3 OrbitCenter;   // 0xa0
-    float fOrbitRadius;   // 0xac
-    float fMaxDistance;
-    float fMaxCost;
+    NiPoint3 Restrictions_AreaRestrictions_Center;   // 0xa0
+    float Restrictions_AreaRestrictions_fRadius;   // 0xac
+    float SearchParameters_fPreferredCostFactor;
+    float SearchParameters_fTangentSmoothingFactor;
     void* unkb8;
     BSPathingActorAttributes ActorAttributes;
 };
@@ -590,46 +590,46 @@ extern unsigned char bFlightFavorXYCorrectionOnPathFailure_uValue_str;
 template<class T> class ScrapList
 {
 public:
-    struct Node { Node* pNext; Node* pPrev; T Item; };
+    struct Node { Node* pNext; Node* pPrev; T Data; };
     class const_iterator {
     public:
         explicit const_iterator(Node* apNode) : pNode(apNode) {}
         // Q14: the iterators have a destructor of their own
         ~const_iterator() {}
         bool operator!=(const const_iterator& arOther) const { return pNode != arOther.pNode; }
-        const T& operator*() const { return pNode->Item; }
+        const T& operator*() const { return pNode->Data; }
         const_iterator& operator++() { pNode = pNode->pNext; return *this; }
         Node* pNode;
     };
     class iterator : public const_iterator {
     public:
         explicit iterator(Node* apNode) : const_iterator(apNode) {}
-        T& operator*() const { return this->pNode->Item; }
+        T& operator*() const { return this->pNode->Data; }
         iterator& operator++() { this->pNode = this->pNode->pNext; return *this; }
     };
-    ScrapList() : pHead(0) {}
+    ScrapList() : pList(0) {}
     ~ScrapList() {
-        if (pHead) {
-            Node* pNode = pHead->pNext;
-            while (pNode != pHead) { Node* pNext = pNode->pNext; FreeNode(pNode); pNode = pNext; }
-            pHead->pPrev = pHead; pHead->pNext = pHead; FreeNode(pHead);
+        if (pList) {
+            Node* pNode = pList->pNext;
+            while (pNode != pList) { Node* pNext = pNode->pNext; FreeNode(pNode); pNode = pNext; }
+            pList->pPrev = pList; pList->pNext = pList; FreeNode(pList);
         }
     }
-    iterator begin() const { return iterator(pHead ? pHead->pNext : 0); }
-    iterator end() const { return iterator(pHead); }
-    bool empty() const { return !pHead || pHead->pNext == pHead; }
+    iterator begin() const { return iterator(pList ? pList->pNext : 0); }
+    iterator end() const { return iterator(pList); }
+    bool empty() const { return !pList || pList->pNext == pList; }
     bool CreateList() {
-        pHead = AllocateNode();
-        if (pHead) { pHead->pNext = pHead; pHead->pPrev = pHead; }
-        return pHead != 0;
+        pList = AllocateNode();
+        if (pList) { pList->pNext = pList; pList->pPrev = pList; }
+        return pList != 0;
     }
     Node* CreateNode(const T& arItem) {
         Node* pNode = AllocateNode();
-        if (pNode) new (&pNode->Item) T(arItem);
+        if (pNode) new (&pNode->Data) T(arItem);
         return pNode;
     }
     void insert(iterator aWhere, const T& arItem) {
-        if (!pHead) { if (!CreateList()) return; aWhere.pNode = pHead; }
+        if (!pList) { if (!CreateList()) return; aWhere.pNode = pList; }
         Node* pNode = CreateNode(arItem);
         if (!pNode) return;
         pNode->pNext = aWhere.pNode;
@@ -640,7 +640,7 @@ public:
 private:
     static Node* AllocateNode() { return static_cast<Node*>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(sizeof(Node), 8)); }
     static void FreeNode(Node* apNode) { MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(apNode); }
-    Node* pHead;
+    Node* pList;
 };
 
 namespace PathBuilderFlight
@@ -653,7 +653,7 @@ namespace PathBuilderFlight
         const TESIdleForm* pIdle;
         NiPoint3 Translation;
         const void* pForm;
-        float fRotation;
+        float Rotation_m_fZ;
         float fDuration;
         float fAverageSpeed;
     };
@@ -1026,7 +1026,7 @@ bool PathBuilderFlight::BuildFlightActionPath(const BSTSmartPointer<PathingReque
             {
                 NiNode* pNode = pTargetActor->GetNodeFromBodyPart(BGSBodyPartDefs::LIMB_HEAD);
                 if (pNode)
-                    destPos = pNode->WorldTranslate;
+                    destPos = pNode->m_kWorld_m_Translate;
             }
         }
 

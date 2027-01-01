@@ -11,13 +11,13 @@
 
 // @f4 0x1413f21e0  game/script/bindings/BGSTESKeyBindings.cpp:18
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 47 as "Key".  src: STRING "Key"
 void GameScript_BindTESKeyTypeToScript(Holder* holder)
 {
-    holder->sink->Report(47, "Key");
+    holder->pPtr->Report(47, "Key");
 }
 
 // @f4 0x142adacf0  bsscript/bsscriptconstants.h:46

@@ -327,26 +327,26 @@ struct FreeBin {
 
 void Scaleform_HeapPT_FreeBin_VisitMem(FreeBin* block, MemVisitor* visitor, void* arg, int kind);
 
-struct Collection {
+struct Scaleform_HeapPT_Bookkeeper {
     uint8_t unk00[0x10];
-    Link sentinel;       // +0x10
-    void* extra;         // +0x20
+    Link SegmentList;       // +0x10
+    void* Allocator_MinAlignShift;         // +0x20
     uint8_t unk28[8];
     FreeBin block;         // +0x30
     void Accept(MemVisitor* visitor, uint32_t flags);
 };
 
-void Collection::Accept(MemVisitor* visitor, uint32_t flags)
+void Scaleform_HeapPT_Bookkeeper::Accept(MemVisitor* visitor, uint32_t flags)
 {
     if (flags & 4) {
-        ListNode* it = (ListNode*)sentinel.next;
-        ListNode* end = (ListNode*)&sentinel;
+        ListNode* it = (ListNode*)SegmentList.next;
+        ListNode* end = (ListNode*)&SegmentList;
         while (it != end) {
             visitor->Visit(it, it->second, it->first, 4);
             it = (ListNode*)it->link.next;
         }
         if (flags & 8)
-            Scaleform_HeapPT_FreeBin_VisitMem(&block, visitor, extra, Scaleform::Heap::MemVisitor_Category::Cat_BookkeeperFree);
+            Scaleform_HeapPT_FreeBin_VisitMem(&block, visitor, Allocator_MinAlignShift, Scaleform::Heap::MemVisitor_Category::Cat_BookkeeperFree);
     }
 }
 }   // namespace ns_Scaleform_HeapPT_Bookkeeper_VisitMem

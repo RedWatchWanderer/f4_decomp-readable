@@ -310,10 +310,10 @@ public:
     BSEffectShaderPropertyFloatController();
     virtual ~BSEffectShaderPropertyFloatController();
 
-    uint32_t value;  // 50
+    uint32_t uiType;  // 50
 };
 
-BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatController() : value(0)
+BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatController() : uiType(0)
 {
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_ctor
@@ -360,21 +360,21 @@ struct BSEffectShaderProperty
 
 struct NiUpdateData
 {
-    float time;
+    float fTime;
 };
 
 struct BSEffectShaderPropertyFloatController
 {
     void* vtbl;
     uint8_t pad8[8];
-    uint16_t flags;             // +0x10
+    uint16_t m_uFlags;             // +0x10
     uint8_t pad12[0x1e];
-    float scaledTime;           // +0x30
+    float m_fScaledTime;           // +0x30
     uint8_t pad34[4];
-    BSEffectShaderProperty* target; // +0x38
+    BSEffectShaderProperty* m_pkTarget; // +0x38
     uint8_t pad40[8];
-    NiInterpolator* interp;     // +0x48
-    uint32_t variable;          // +0x50
+    NiInterpolator* m_spInterpolator;     // +0x48
+    uint32_t uiType;          // +0x50
 
     void Update(NiUpdateData& data);
 };
@@ -387,22 +387,22 @@ bool NiTimeController_DontDoUpdate(BSEffectShaderPropertyFloatController* self, 
 
 void BSEffectShaderPropertyFloatController::Update(NiUpdateData& UpdateData)
 {
-    if ((bool)((flags >> 5) & 1))
+    if ((bool)((m_uFlags >> 5) & 1))
     {
-        scaledTime = NiInterpController_INVALID_TIME;
+        m_fScaledTime = NiInterpController_INVALID_TIME;
     }
-    else if (NiTimeController_DontDoUpdate(this, UpdateData.time))
+    else if (NiTimeController_DontDoUpdate(this, UpdateData.fTime))
     {
-        if (!interp || !interp->vtbl->AlwaysUpdate(interp))
+        if (!m_spInterpolator || !m_spInterpolator->vtbl->AlwaysUpdate(m_spInterpolator))
             return;
     }
     float fValue;
-    if (interp && interp->vtbl->Update(interp, scaledTime, target, &fValue))
+    if (m_spInterpolator && m_spInterpolator->vtbl->Update(m_spInterpolator, m_fScaledTime, m_pkTarget, &fValue))
     {
-        uint32_t var = variable;
+        uint32_t var = uiType;
         if (var == 5)
         {
-            target->vtbl->SetAlpha(target, fValue);
+            m_pkTarget->vtbl->SetAlpha(m_pkTarget, fValue);
         }
         else
         {
@@ -418,7 +418,7 @@ void BSEffectShaderPropertyFloatController::Update(NiUpdateData& UpdateData)
                     v = cosf(v * 0.017453292f);
                 slot = BSEffectShaderPropertyFloatController_uiFloatOffsetTableA[var];
             }
-            target->material->values[slot] = v;
+            m_pkTarget->material->values[slot] = v;
         }
     }
 }

@@ -171,8 +171,8 @@ typedef void (*ShapeCastFunc)(hknpCollisionQueryContext* queryContext, const hkn
 struct hknpCollisionQueryDispatcherBase
 {
     int m_baseTypeMap[20];
-    ClosestPointsFunc m_closestPointsFuncs[11][11];
-    ShapeCastFunc m_shapeCastFuncs[11][11];
+    ClosestPointsFunc m_closestPointsDispatchTable[11][11];
+    ShapeCastFunc m_shapeCastDispatchTable[11][11];
 };
 
 // The original name of this function is `anonymous namespace'::unwrapLodShapeShapeCastFunc<1>.
@@ -219,7 +219,7 @@ void unwrapLodShapeShapeCastFunc_1_CameraCaster(hknpCollisionQueryContext* query
     int queryType = queryContext->m_dispatcher->m_baseTypeMap[updatedQuery.m_shape->getType()];
     int targetShapeType = childShape->getType();
     int targetType = queryContext->m_dispatcher->m_baseTypeMap[targetShapeType];
-    dispatcher->m_shapeCastFuncs[queryType][targetType](queryContext, updatedQuery, updatedQueryShapeInfo,
+    dispatcher->m_shapeCastDispatchTable[queryType][targetType](queryContext, updatedQuery, updatedQueryShapeInfo,
         childShape, targetShapeFilterData, updatedTargetShapeInfo, queryToTarget, queryAndTargetSwapped, collector,
         startCollector);
 }
@@ -637,7 +637,7 @@ public:
 class hknpMaskedShape : public hknpShape
 {
 public:
-    __declspec(align(16)) const hknpShape* m_shape;
+    __declspec(align(16)) const hknpShape* m_coreShape;
     const void* m_maskOwner; // not read by these functions
     const hknpShapeKeyMask* m_mask;
 };
@@ -705,7 +705,7 @@ void unwrapMaskedShapeShapeCastFunc<1>(hknpCollisionQueryContext* queryContext, 
     updatedTargetShapeInfo.m_shapeKeyMask = maskedTargetShape->m_mask;
 
     _dispatchShapeCastQuery(queryContext->m_dispatcher->m_shapeCastDispatchTable, queryContext, updatedQuery,
-                            updatedQueryShapeInfo, maskedTargetShape->m_shape, targetShapeFilterData, updatedTargetShapeInfo,
+                            updatedQueryShapeInfo, maskedTargetShape->m_coreShape, targetShapeFilterData, updatedTargetShapeInfo,
                             queryToTarget, queryAndTargetSwapped, collector, startCollector);
 }
 }
@@ -855,7 +855,7 @@ public:
 class hknpMaskedShape : public hknpShape
 {
 public:
-    __declspec(align(16)) const hknpShape* m_shape;
+    __declspec(align(16)) const hknpShape* m_coreShape;
     const void* m_maskOwner; // not read by these functions
     const hknpShapeKeyMask* m_mask;
 };
@@ -922,10 +922,10 @@ void unwrapMaskedShapeShapeCastFunc<2>(hknpCollisionQueryContext* queryContext, 
     hknpShapeQueryInfo updatedTargetShapeInfo(targetShapeInfo);
     const hknpMaskedShape* maskedQueryShape = static_cast<const hknpMaskedShape*>(updatedQuery.m_shape.val());
     updatedQueryShapeInfo.m_shapeKeyMask = maskedQueryShape->m_mask;
-    updatedQuery.m_shape = maskedQueryShape->m_shape;
+    updatedQuery.m_shape = maskedQueryShape->m_coreShape;
     updatedTargetShapeInfo.m_shapeKeyMask = maskedTargetShape->m_mask;
     _dispatchShapeCastQuery(queryContext->m_dispatcher->m_shapeCastDispatchTable, queryContext, updatedQuery,
-                            updatedQueryShapeInfo, maskedTargetShape->m_shape, targetShapeFilterData, updatedTargetShapeInfo,
+                            updatedQueryShapeInfo, maskedTargetShape->m_coreShape, targetShapeFilterData, updatedTargetShapeInfo,
                             queryToTarget, queryAndTargetSwapped, collector, startCollector);
 }
 }
@@ -1075,8 +1075,8 @@ public:
 class hknpScaledConvexShapeBase : public hknpShape
 {
 public:
-    __declspec(align(16)) const hknpShape* m_childShape;
-    int m_childShapeSize;
+    __declspec(align(16)) const hknpShape* m_coreShape;
+    int m_coreShapeSize;
     hkVector4f m_scale;
     hkVector4f m_translation;
 };
@@ -1156,7 +1156,7 @@ void unwrapScaledConvexShapeShapeCastFunc<1>(hknpCollisionQueryContext* queryCon
         targetShapeInfoWithScale.m_shapeScaleOffset = scaledShape->m_translation;
     }
     _dispatchShapeCastQuery(queryContext->m_dispatcher->m_shapeCastDispatchTable, queryContext, updatedQuery, queryShapeInfoWithScale,
-        scaledShape->m_childShape, targetShapeFilterData, targetShapeInfoWithScale, queryToTarget,
+        scaledShape->m_coreShape, targetShapeFilterData, targetShapeInfoWithScale, queryToTarget,
         queryAndTargetSwapped, collector, startCollector);
 }
 }
@@ -1306,8 +1306,8 @@ public:
 class hknpScaledConvexShapeBase : public hknpShape
 {
 public:
-    __declspec(align(16)) const hknpShape* m_childShape;
-    int m_childShapeSize;
+    __declspec(align(16)) const hknpShape* m_coreShape;
+    int m_coreShapeSize;
     hkVector4f m_scale;
     hkVector4f m_translation;
 };
@@ -1387,7 +1387,7 @@ void unwrapScaledConvexShapeShapeCastFunc<2>(hknpCollisionQueryContext* queryCon
         queryShapeInfoWithScale.m_shapeScale = scaledQueryShape->m_scale;
         queryShapeInfoWithScale.m_shapeScaleOffset = scaledQueryShape->m_translation;
     }
-    updatedQuery.m_shape = scaledQueryShape->m_childShape;
+    updatedQuery.m_shape = scaledQueryShape->m_coreShape;
     targetShapeInfoWithScale.m_shapeConvexRadius = scaledTargetShape->m_convexRadius;
     if (!scaledTargetShape->m_scale.allEqual<3>(hkVector4f::getConstant<HK_QUADREAL_1>(), hkSimdReal::getConstant<HK_QUADREAL_EPS>()))
     {
@@ -1396,7 +1396,7 @@ void unwrapScaledConvexShapeShapeCastFunc<2>(hknpCollisionQueryContext* queryCon
         targetShapeInfoWithScale.m_shapeScaleOffset = scaledTargetShape->m_translation;
     }
     _dispatchShapeCastQuery(queryContext->m_dispatcher->m_shapeCastDispatchTable, queryContext, updatedQuery, queryShapeInfoWithScale,
-        scaledTargetShape->m_childShape, targetShapeFilterData, targetShapeInfoWithScale, queryToTarget,
+        scaledTargetShape->m_coreShape, targetShapeFilterData, targetShapeInfoWithScale, queryToTarget,
         queryAndTargetSwapped, collector, startCollector);
 }
 }

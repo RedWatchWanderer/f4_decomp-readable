@@ -15,13 +15,13 @@ struct Object
     void TESHealthForm_InitializeDataComponent();
 
     uint8_t unk00[0x8];
-    uint32_t value; // 0x08
+    uint32_t uiHealth; // 0x08
 };
 
 // Sets the field at 0x8 to 0x64.
 void Object::TESHealthForm_InitializeDataComponent()
 {
-    value = 0x64;
+    uiHealth = 0x64;
 }
 
 // @f4 0x14015ac50  shared/formcomponents/TESHealthForm.cpp:49
@@ -47,14 +47,14 @@ public:
     void ClearDataComponent();
     void CopyComponent(BaseFormComponent* apCopyFC);   // src: CommonLibF4 FormComponents.h (BaseFormComponent slot 06; vtable from the f4decomp symbol map)
 
-    uint32_t health;   // 08
+    uint32_t uiHealth;   // 08
 };
 
 void TESHealthForm::CopyComponent(BaseFormComponent* apCopyFC)
 {
     TESHealthForm* pCopy = dynamic_cast<TESHealthForm*>(apCopyFC);
     if (pCopy)
-        health = pCopy->health;
+        uiHealth = pCopy->uiHealth;
 }
 
 // @f4 0x14015acb0  shared/formcomponents/TESHealthForm.cpp:92
@@ -65,9 +65,9 @@ public:
     virtual ~TESForm();
 
     uint8_t unk08[0x12];
-    uint8_t formType;  // +0x1a
+    uint8_t cFormType;  // +0x1a
 
-    uint32_t GetFormType() const { return formType; }
+    uint32_t GetFormType() const { return cFormType; }
 };
 
 // src: RTTI
@@ -75,7 +75,7 @@ class TESHealthForm {
 public:
     virtual ~TESHealthForm();
 
-    uint32_t health;  // +0x08
+    uint32_t uiHealth;  // +0x08
 };
 
 // src: RTTI
@@ -106,7 +106,7 @@ uint32_t TESHealthForm_GetFormHealth(TESForm* apForm, TBO_InstanceData* apData) 
         default: {
             TESHealthForm* pcomponent = dynamic_cast<TESHealthForm*>(apForm);
             if (pcomponent)
-                uiretval = pcomponent->health;
+                uiretval = pcomponent->uiHealth;
         }
         }
     }

@@ -108,7 +108,7 @@ public:
     template<class T> void FormatD1(const T&);
     void FinishFormatD();
     void* output;
-    size_t resultSize;
+    size_t StrSize;
     char formatStorage[0x3e8];
 };
 // src: PC_PDB_2019 0x1422756a0
@@ -117,7 +117,7 @@ template<class T> size_t Format(const MsgFormat::Sink& result, const char* fmt, 
     parsed_format.Parse(fmt);
     parsed_format.FormatD1(v1);
     parsed_format.FinishFormatD();
-    return parsed_format.resultSize;
+    return parsed_format.StrSize;
 }
 template size_t Format<StringLH>(const MsgFormat::Sink&, const char*, const StringLH&);
 }

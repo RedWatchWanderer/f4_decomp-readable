@@ -34,18 +34,18 @@ struct Object;
 void Scaleform_RefCountImpl_Release(Object* object);
 
 // An owning pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Ptr_Scaleform_Render_ShapeDataFloat {
+    Object* pObject;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_ShapeDataFloat_operator_assign(Object* other);
+    Scaleform_Ptr_Scaleform_Render_ShapeDataFloat* Scaleform_Ptr_Scaleform_Render_ShapeDataFloat_operator_assign(Object* other);
 };
 
 // Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_ShapeDataFloat_operator_assign(Object* src)
+Scaleform_Ptr_Scaleform_Render_ShapeDataFloat* Scaleform_Ptr_Scaleform_Render_ShapeDataFloat::Scaleform_Ptr_Scaleform_Render_ShapeDataFloat_operator_assign(Object* src)
 {
-    if (object)
-        Scaleform_RefCountImpl_Release(object);
-    object = src;
+    if (pObject)
+        Scaleform_RefCountImpl_Release(pObject);
+    pObject = src;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_ShapeDataFloat_operator_assign
@@ -64,7 +64,7 @@ extern GlobalObject* Scaleform_Memory_pGlobalHeap;
 // The object whose lifetime this routine manages.
 struct Target {
     char reserved[0x88];
-    void* child;
+    void* pData;
 };
 
 // First word of the singleton is a dispatch table; slot 12 releases a target.
@@ -78,7 +78,7 @@ struct GlobalObject {
 };
 
 Target* Scaleform_Render_ShapeDataFloatMP_scalar_deleting_dtor(Target* self, int flags) {
-    void* child = self->child;
+    void* child = self->pData;
     if (child)
         Scaleform_RefCountImpl_Release(child);
     Scaleform_Render_ShapeMeshProvider_dtor(self);

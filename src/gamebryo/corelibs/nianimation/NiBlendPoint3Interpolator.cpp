@@ -12,9 +12,9 @@ struct Arg1;
 struct NiBlendPoint3Interpolator
 {
 	char pad00[0x48];
-	unsigned int u48;
-	unsigned int u4c;
-	unsigned int u50;
+	unsigned int m_kPoint3Value_x;
+	unsigned int m_kPoint3Value_y;
+	unsigned int m_kPoint3Value_z;
 	unsigned char m_bValidValue;
     void CopyMembers(Arg1* apArg1);
 };
@@ -22,10 +22,10 @@ struct NiBlendPoint3Interpolator
 struct Arg1
 {
 	char pad00[0x48];
-	unsigned int u48;
-	unsigned int u4c;
-	unsigned int u50;
-	unsigned char u54;
+	unsigned int m_kPoint3Value_x;
+	unsigned int m_kPoint3Value_y;
+	unsigned int m_kPoint3Value_z;
+	unsigned char m_bValidValue;
 };
 
 void NiBlendInterpolator_CopyMembers();
@@ -33,11 +33,11 @@ void NiBlendInterpolator_CopyMembers();
 void NiBlendPoint3Interpolator::CopyMembers(Arg1* pkDest)
 {
 	NiBlendInterpolator_CopyMembers();
-	pkDest->u48 = u48;
-	pkDest->u4c = u4c;
-	pkDest->u50 = u50;
+	pkDest->m_kPoint3Value_x = m_kPoint3Value_x;
+	pkDest->m_kPoint3Value_y = m_kPoint3Value_y;
+	pkDest->m_kPoint3Value_z = m_kPoint3Value_z;
 	unsigned char u542 = m_bValidValue;
-	pkDest->u54 = (unsigned char)u542;
+	pkDest->m_bValidValue = (unsigned char)u542;
 }
 }   // namespace ns_NiBlendPoint3Interpolator_CopyMembers
 

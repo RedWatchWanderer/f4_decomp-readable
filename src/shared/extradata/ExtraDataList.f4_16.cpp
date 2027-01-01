@@ -70,9 +70,9 @@ public:
 // A handle to a reference (BSPointerHandle<TESObjectREFR>).  src: PC_PDB_2019 (class name)
 class ObjectRefHandle {
 public:
-    ObjectRefHandle(const ObjectRefHandle& arHandle) : uiHandle(arHandle.uiHandle) {}
+    ObjectRefHandle(const ObjectRefHandle& arHandle) : iBits(arHandle.iBits) {}
 
-    uint32_t uiHandle;
+    uint32_t iBits;
 };
 
 // BSPointerHandleManagerInterface<TESObjectREFR>::GetSmartPointer (bound; returns the reference with a count taken)
@@ -89,16 +89,16 @@ public:
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 // src: PC_PDB_2019 (class name).  Reasoned layout.
 class ExtraHeadingTarget : public BSExtraData {
 public:
-    explicit ExtraHeadingTarget(ObjectRefHandle ahTarget) : uiTarget(ahTarget.uiHandle) { usFlags = 0; ucType = kExtraData_HeadingTarget; }
+    explicit ExtraHeadingTarget(ObjectRefHandle ahTarget) : uiTarget(ahTarget.iBits) { usFlags = 0; cEtype = kExtraData_HeadingTarget; }
     virtual ~ExtraHeadingTarget();
 
-    void SetTarget(ObjectRefHandle ahTarget) { uiTarget = ahTarget.uiHandle; }
+    void SetTarget(ObjectRefHandle ahTarget) { uiTarget = ahTarget.iBits; }
 
     uint32_t uiTarget;
 };

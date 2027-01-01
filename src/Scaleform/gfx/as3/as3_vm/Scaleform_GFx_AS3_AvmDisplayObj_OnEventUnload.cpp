@@ -1168,7 +1168,7 @@ protected:
     InteractiveObject* pParent;
     unsigned char unknown040[0x2a];
     unsigned short Flags;
-    unsigned char unknown06c;
+    unsigned char BlendMode;
     unsigned char AvmObjOffset;
     unsigned char unknown06e[2];
 

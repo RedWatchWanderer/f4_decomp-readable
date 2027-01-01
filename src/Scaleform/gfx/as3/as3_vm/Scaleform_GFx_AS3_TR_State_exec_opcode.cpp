@@ -8,21 +8,21 @@
 struct VM;
 struct State;
 struct StrNode { char pad[0x18]; int RefCount; };
-struct ClassInfo { char pad[0x28]; VM* vm; };
-struct CallFrame { char pad[0x28]; ClassInfo* cls; };
+struct ClassInfo { char pad[0x28]; VM* VMRef; };
+struct CallFrame { char pad[0x28]; ClassInfo* pFile; };
 struct CodeOwner {
     char pad0[0x20];
-    CallFrame* file;
+    CallFrame* CF;
     char pad1[0x20];
-    const unsigned char* code;
+    const unsigned char* pCode;
 };
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(StrNode*);
 struct Error {
-    int id;
-    StrNode* msg;
+    int ID;
+    StrNode* Message;
     ~Error() {
-        StrNode* n = msg;
+        StrNode* n = Message;
         if (--n->RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(n);
     }
@@ -196,7 +196,7 @@ struct State {
     void* BCP;
     size_t OpcodeCP;
     char pad18[0x20];
-    ValueArray opStack;
+    ValueArray OpStack;
 
     void Scaleform_GFx_AS3_TR_State_exec_opcode(int op, unsigned __int64& cp);
 };
@@ -205,7 +205,7 @@ void State::Scaleform_GFx_AS3_TR_State_exec_opcode(int opcode, unsigned __int64&
 {
     ScopeTimer sb(Scaleform_Memory_pGlobalHeap);
     CodeOwner* tr = pTracer;
-    const unsigned char* code = tr->code;
+    const unsigned char* code = tr->pCode;
     OpcodeCP = bcp - 1;
 
     switch (opcode) {
@@ -275,15 +275,15 @@ void State::Scaleform_GFx_AS3_TR_State_exec_opcode(int opcode, unsigned __int64&
         break;
     case 0x26:
         Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_pushtrue);
-        opStack.PushBack(Value(true));
+        OpStack.PushBack(Value(true));
         break;
     case 0x27:
         Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_pushfalse);
-        opStack.PushBack(Value(false));
+        OpStack.PushBack(Value(false));
         break;
     case 0x28:
         Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_pushnan);
-        opStack.PushBack(Value(Scaleform_GFx_NumberUtil_NaN()));
+        OpStack.PushBack(Value(Scaleform_GFx_NumberUtil_NaN()));
         break;
     case 0x29:
         Scaleform_GFx_AS3_TR_State_exec_pop(this);
@@ -362,7 +362,7 @@ void State::Scaleform_GFx_AS3_TR_State_exec_opcode(int opcode, unsigned __int64&
     case 0x43:
     case 0x44:
         {
-            VM* vm = tr->file->cls->vm;
+            VM* vm = tr->CF->pFile->VMRef;
             Scaleform_GFx_AS3_VM_ThrowErrorInternal(vm, Scaleform_GFx_AS3_VM_Error_ctor(1001, vm), &Scaleform_GFx_AS3_fl_VerifyErrorTI);
         }
         break;
@@ -471,7 +471,7 @@ void State::Scaleform_GFx_AS3_TR_State_exec_opcode(int opcode, unsigned __int64&
         break;
     case 0x85:
         Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_coerce_s);
-        if (opStack.Back().GetKind() != 10)
+        if (OpStack.Back().GetKind() != 10)
             Scaleform_GFx_AS3_TR_State_exec_1OpString(this);
         break;
     case 0x86:
@@ -687,7 +687,7 @@ void State::Scaleform_GFx_AS3_TR_State_exec_opcode(int opcode, unsigned __int64&
             break;
         }
         default: {
-            VM* vm = tr->file->cls->vm;
+            VM* vm = tr->CF->pFile->VMRef;
             Scaleform_GFx_AS3_VM_ThrowErrorInternal(vm, Scaleform_GFx_AS3_VM_Error_ctor(1001, vm), &Scaleform_GFx_AS3_fl_VerifyErrorTI);
             break;
         }

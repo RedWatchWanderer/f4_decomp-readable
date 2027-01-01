@@ -21,27 +21,27 @@ void BSFixedString_operator_assign(BSFixedString* string, const BSFixedString* s
 
 #pragma pack(push, 4)
 // A value that is either a string (types 1, 2 and 8) or a plain 32-bit value (types 0 and 3 to 7).
-struct TaggedValue {
+struct BSScript_ByteCode_Argument {
     static bool IsString(int32_t type) throw() { return type == 1 || type == 2 || type == 8; }
 
-    BSFixedString& Text() throw() { return *reinterpret_cast<BSFixedString*>(storage); }
-    const BSFixedString& Text() const throw() { return *reinterpret_cast<const BSFixedString*>(storage); }
-    uint32_t& Raw() throw() { return *reinterpret_cast<uint32_t*>(storage); }
-    const uint32_t& Raw() const throw() { return *reinterpret_cast<const uint32_t*>(storage); }
+    BSFixedString& Text() throw() { return *reinterpret_cast<BSFixedString*>(cValBuffer); }
+    const BSFixedString& Text() const throw() { return *reinterpret_cast<const BSFixedString*>(cValBuffer); }
+    uint32_t& Raw() throw() { return *reinterpret_cast<uint32_t*>(cValBuffer); }
+    const uint32_t& Raw() const throw() { return *reinterpret_cast<const uint32_t*>(cValBuffer); }
 
-    TaggedValue& BSScript_ByteCode_Argument_operator_assign_BSScriptByteCode(const TaggedValue& other) throw();
+    BSScript_ByteCode_Argument& BSScript_ByteCode_Argument_operator_assign_BSScriptByteCode(const BSScript_ByteCode_Argument& other) throw();
 
-    int32_t type;
-    uint8_t storage[8];
+    int32_t kType;
+    uint8_t cValBuffer[8];
 };
 #pragma pack(pop)
 
 // Takes over the other value, ending or starting the string as the old and new types require.
-TaggedValue& TaggedValue::BSScript_ByteCode_Argument_operator_assign_BSScriptByteCode(const TaggedValue& arOther) throw()
+BSScript_ByteCode_Argument& BSScript_ByteCode_Argument::BSScript_ByteCode_Argument_operator_assign_BSScriptByteCode(const BSScript_ByteCode_Argument& arOther) throw()
 {
-    int32_t oldType = type;
-    type = arOther.type;
-    switch (type) {
+    int32_t oldType = kType;
+    kType = arOther.kType;
+    switch (kType) {
     case 1:
     case 2:
     case 8:
@@ -95,8 +95,8 @@ struct Argument;
 
 struct Argument
 {
-    int m0; // +0x0
-    unsigned char m4; // +0x4
+    int kType; // +0x0
+    unsigned char cValBuffer[0x8]; // +0x4
     void GetVarName(void* apArg2);
 };
 
@@ -109,7 +109,7 @@ void atexit_BSFixedString_QEmptyString_empty();
 
 void Argument::GetVarName(void* arsVar)
 {
-    if (m0 != 1)
+    if (kType != 1)
     {
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
@@ -120,7 +120,7 @@ void Argument::GetVarName(void* arsVar)
         BSFixedString_operator_assign(arsVar, BSFixedString_QEmptyString_empty);
         return;
     }
-    BSFixedString_operator_assign(arsVar, &m4);
+    BSFixedString_operator_assign(arsVar, cValBuffer);
 }
 }   // namespace ns_BSScript_ByteCode_Argument_GetVarName
 
@@ -155,8 +155,8 @@ struct Argument;
 
 struct Argument
 {
-    int m0; // +0x0
-    unsigned char m4; // +0x4
+    int kType; // +0x0
+    unsigned char cValBuffer[0x8]; // +0x4
     void GetTypeName(void* apArg2);
 };
 
@@ -169,7 +169,7 @@ void atexit_BSFixedString_QEmptyString_empty();
 
 void Argument::GetTypeName(void* arsTypeName)
 {
-    if (m0 != 8)
+    if (kType != 8)
     {
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
@@ -180,14 +180,14 @@ void Argument::GetTypeName(void* arsTypeName)
         BSFixedString_operator_assign(arsTypeName, BSFixedString_QEmptyString_empty);
         return;
     }
-    BSFixedString_operator_assign(arsTypeName, &m4);
+    BSFixedString_operator_assign(arsTypeName, cValBuffer);
 }
 }   // namespace ns_BSScript_ByteCode_Argument_GetTypeName
 
 // @f4 0x142788f50  bsscript/BSScriptByteCode.cpp:176
 namespace ns_BSScript_ByteCode_Argument_GetIntLiteral {
 struct Argument {
-    uint32_t type;   // 00
+    uint32_t kType;   // 00
     uint32_t value;  // 04
     void GetIntLiteral(uint32_t* result) const;
 };
@@ -195,7 +195,7 @@ struct Argument {
 // The value when the variant holds type 3, otherwise 0.
 void Argument::GetIntLiteral(uint32_t* aiVal) const
 {
-    if (type != 3) {
+    if (kType != 3) {
         *aiVal = 0;
     } else {
         *aiVal = value;
@@ -206,7 +206,7 @@ void Argument::GetIntLiteral(uint32_t* aiVal) const
 // @f4 0x142788f70  bsscript/BSScriptByteCode.cpp:186
 namespace ns_BSScript_ByteCode_Argument_GetFloatLiteral {
 struct Argument {
-    uint32_t type;   // 00
+    uint32_t kType;   // 00
     uint32_t value;  // 04
     void GetFloatLiteral(uint32_t* result) const;
 };
@@ -214,7 +214,7 @@ struct Argument {
 // The value when the variant holds type 4, otherwise 0.
 void Argument::GetFloatLiteral(uint32_t* afVal) const
 {
-    if (type != 4) {
+    if (kType != 4) {
         *afVal = 0;
     } else {
         *afVal = value;
@@ -244,7 +244,7 @@ void Argument::GetBoolLiteral(bool* abVal) const
 // @f4 0x142788fb0  bsscript/BSScriptByteCode.cpp:203
 namespace ns_BSScript_ByteCode_Argument_GetLocalVarIndex {
 struct Argument {
-    uint32_t type;   // 00
+    uint32_t kType;   // 00
     uint32_t value;  // 04
     void GetLocalVarIndex(uint32_t* result) const;
 };
@@ -252,7 +252,7 @@ struct Argument {
 // The value when the variant holds type 6, otherwise -1.
 void Argument::GetLocalVarIndex(uint32_t* auiIndex) const
 {
-    if (type == 6) {
+    if (kType == 6) {
         *auiIndex = value;
         return;
     }
@@ -263,7 +263,7 @@ void Argument::GetLocalVarIndex(uint32_t* auiIndex) const
 // @f4 0x142788fd0  bsscript/BSScriptByteCode.cpp:210
 namespace ns_BSScript_ByteCode_Argument_GetMemberVarIndex {
 struct Argument {
-    uint32_t type;   // 00
+    uint32_t kType;   // 00
     uint32_t value;  // 04
     void GetMemberVarIndex(uint32_t* result) const;
 };
@@ -271,7 +271,7 @@ struct Argument {
 // The value when the variant holds type 7, otherwise -1.
 void Argument::GetMemberVarIndex(uint32_t* auiIndex) const
 {
-    if (type == 7) {
+    if (kType == 7) {
         *auiIndex = value;
         return;
     }
@@ -328,17 +328,17 @@ uint64_t BSScript_ByteCode_Argument_CreateTypeName(uint64_t asTypeName)
 
 // @f4 0x142789080  bsscript/BSScriptByteCode.cpp:251
 namespace ns_BSScript_ByteCode_Argument_CreateIntLiteral {
-struct Object
+struct BSScript_ByteCode_Argument
 {
-    uint32_t unknown000;
+    uint32_t kType;
     uint32_t unknown004;
     uint32_t unknown008;
 };
 
-Object* BSScript_ByteCode_Argument_CreateIntLiteral(Object* object, uint32_t aiValue)
+BSScript_ByteCode_Argument* BSScript_ByteCode_Argument_CreateIntLiteral(BSScript_ByteCode_Argument* object, uint32_t aiValue)
 {
     memset(&object->unknown004, 0, 8);
-    object->unknown000 = 3;
+    object->kType = 3;
     object->unknown004 = aiValue;
     return object;
 }
@@ -366,11 +366,11 @@ Argument BSScript_ByteCode_Argument_CreateFloatLiteral(float afValue)
 namespace ns_BSScript_ByteCode_Argument_CreateBoolLiteral {
 #pragma pack(push, 4)
 // Reasoned: a typed value (type word, then an 8-byte payload); built as type 5 from a bool.
-struct BSScript_ByteCode_Argument_CreateBoolLiteral_Value
+struct BSScript_ByteCode_Argument
 {
-    BSScript_ByteCode_Argument_CreateBoolLiteral_Value* BSScript_ByteCode_Argument_CreateBoolLiteral(bool value);
+    BSScript_ByteCode_Argument* BSScript_ByteCode_Argument_CreateBoolLiteral(bool value);
 
-    uint32_t type; // 0x00
+    uint32_t kType; // 0x00
     union
     {
         uint64_t raw; // 0x04 (the struct is 4-byte packed)
@@ -379,10 +379,10 @@ struct BSScript_ByteCode_Argument_CreateBoolLiteral_Value
 };
 #pragma pack(pop)
 
-BSScript_ByteCode_Argument_CreateBoolLiteral_Value* BSScript_ByteCode_Argument_CreateBoolLiteral_Value::BSScript_ByteCode_Argument_CreateBoolLiteral(bool abValue)
+BSScript_ByteCode_Argument* BSScript_ByteCode_Argument::BSScript_ByteCode_Argument_CreateBoolLiteral(bool abValue)
 {
     raw = 0;
-    new (&type) uint32_t(5);
+    new (&kType) uint32_t(5);
     u32 = abValue ? 1 : 0;
     return this;
 }
@@ -390,17 +390,17 @@ BSScript_ByteCode_Argument_CreateBoolLiteral_Value* BSScript_ByteCode_Argument_C
 
 // @f4 0x1427890e0  bsscript/BSScriptByteCode.cpp:284
 namespace ns_BSScript_ByteCode_Argument_CreateLocalVariable {
-struct Object
+struct BSScript_ByteCode_Argument
 {
-    uint32_t unknown000;
+    uint32_t kType;
     uint32_t unknown004;
     uint32_t unknown008;
 };
 
-Object* BSScript_ByteCode_Argument_CreateLocalVariable(Object* object, uint32_t auiIndex)
+BSScript_ByteCode_Argument* BSScript_ByteCode_Argument_CreateLocalVariable(BSScript_ByteCode_Argument* object, uint32_t auiIndex)
 {
     memset(&object->unknown004, 0, 8);
-    object->unknown000 = 6;
+    object->kType = 6;
     object->unknown004 = auiIndex;
     return object;
 }
@@ -408,17 +408,17 @@ Object* BSScript_ByteCode_Argument_CreateLocalVariable(Object* object, uint32_t 
 
 // @f4 0x142789100  bsscript/BSScriptByteCode.cpp:295
 namespace ns_BSScript_ByteCode_Argument_CreateMemberVariable {
-struct Object
+struct BSScript_ByteCode_Argument
 {
-    uint32_t unknown000;
+    uint32_t kType;
     uint32_t unknown004;
     uint32_t unknown008;
 };
 
-Object* BSScript_ByteCode_Argument_CreateMemberVariable(Object* object, uint32_t auiIndex)
+BSScript_ByteCode_Argument* BSScript_ByteCode_Argument_CreateMemberVariable(BSScript_ByteCode_Argument* object, uint32_t auiIndex)
 {
     memset(&object->unknown004, 0, 8);
-    object->unknown000 = 7;
+    object->kType = 7;
     object->unknown004 = auiIndex;
     return object;
 }
@@ -740,7 +740,7 @@ namespace ByteCode
 class Argument
 {
 public:
-    int32_t type;
+    int32_t kType;
     int32_t value;
 
     uint32_t GetBitStreamSize(uint32_t auiLocalVarBits, uint32_t auiMemberVarBits) const;
@@ -749,7 +749,7 @@ public:
 uint32_t Argument::GetBitStreamSize(uint32_t auiLocalVarBits, uint32_t auiMemberVarBits) const
 {
     uint32_t uinumBits = 4;
-    switch (type)
+    switch (kType)
     {
     case 1:
     case 2:
@@ -820,26 +820,26 @@ namespace ns_BSScript_ByteCode_PackedInstructionStream_Adopt {
 extern "C" void BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(void* self);
 
 struct PackedInstructionStream {
-    uint32_t f00;
-    uint16_t f04;
-    uint8_t f06;
-    uint8_t f07;
-    void* f08;
+    uint32_t uiNumInstructionBits;
+    uint16_t usJumpTargetBitCount;
+    uint8_t ubLocalVariableBitCount;
+    uint8_t ubMemberVariableBitCount;
+    void* pkInstructions;
 };
 
 extern "C" uint32_t BSScript_ByteCode_PackedInstructionStream_Adopt(PackedInstructionStream* self, PackedInstructionStream* arSource)
 {
     BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(self);
-    self->f00 = arSource->f00;
-    self->f04 = arSource->f04;
-    self->f06 = arSource->f06;
-    self->f07 = arSource->f07;
-    self->f08 = arSource->f08;
-    arSource->f00 = 0;
-    arSource->f04 = 0;
-    arSource->f06 = 0;
-    arSource->f07 = 0;
-    arSource->f08 = nullptr;
+    self->uiNumInstructionBits = arSource->uiNumInstructionBits;
+    self->usJumpTargetBitCount = arSource->usJumpTargetBitCount;
+    self->ubLocalVariableBitCount = arSource->ubLocalVariableBitCount;
+    self->ubMemberVariableBitCount = arSource->ubMemberVariableBitCount;
+    self->pkInstructions = arSource->pkInstructions;
+    arSource->uiNumInstructionBits = 0;
+    arSource->usJumpTargetBitCount = 0;
+    arSource->ubLocalVariableBitCount = 0;
+    arSource->ubMemberVariableBitCount = 0;
+    arSource->pkInstructions = nullptr;
     return 0;
 }
 }   // namespace ns_BSScript_ByteCode_PackedInstructionStream_Adopt
@@ -866,17 +866,17 @@ class BSBitReader
 {
 public:
     BSBitReader(const void* apData, unsigned int auiBitOffset)
-        : pCurrent((const uint64_t*)apData + (auiBitOffset >> 6)), uiBit(auiBitOffset & 63)
+        : pPtr((const uint64_t*)apData + (auiBitOffset >> 6)), uiBitOffset(auiBitOffset & 63)
     {
     }
 
     unsigned int GetBitOffset(const void* apStart) const
     {
-        return (unsigned int)(((const char*)pCurrent - (const char*)apStart) * 8 + uiBit);
+        return (unsigned int)(((const char*)pPtr - (const char*)apStart) * 8 + uiBitOffset);
     }
 
-    const uint64_t* pCurrent;   // 00
-    uint64_t uiBit;             // 08
+    const uint64_t* pPtr;   // 00
+    uint64_t uiBitOffset;             // 08
 };
 
 namespace BSScript
@@ -934,8 +934,8 @@ namespace ns_BSScript_ByteCode_PackedInstructionStream_GetInstructionNumberForOf
 class BSBitReader
 {
 public:
-    const uint8_t* m_pData;
-    uint64_t m_uiBit;
+    const uint8_t* pPtr;
+    uint64_t uiBitOffset;
 };
 
 namespace BSScript
@@ -957,23 +957,23 @@ private:
     bool ScanInstruction(BSBitReader& reader, void (*skipBitStream)(BSBitReader&, uint32_t, uint32_t)) const;
 
     uint8_t m_reserved[8];
-    const uint8_t* m_pData;
+    const uint8_t* pkInstructions;
 };
 
 int32_t PackedInstructionStream::GetInstructionNumberForOffset(uint32_t auiInstructionOffset) const
 {
-    const uint8_t* pstreamStart = m_pData;
+    const uint8_t* pstreamStart = pkInstructions;
     uint32_t uiinstructionNumber = 0;
     bool ok = true;
     BSBitReader stream = { pstreamStart, 0 };
 
-    while (ok && static_cast<uint32_t>(static_cast<uint32_t>(stream.m_pData - pstreamStart) * 8 + stream.m_uiBit) < auiInstructionOffset)
+    while (ok && static_cast<uint32_t>(static_cast<uint32_t>(stream.pPtr - pstreamStart) * 8 + stream.uiBitOffset) < auiInstructionOffset)
     {
         ++uiinstructionNumber;
         ok = ScanInstruction(stream, &Argument::SkipBitStream);
     }
 
-    if (ok && static_cast<uint32_t>(static_cast<uint32_t>(stream.m_pData - pstreamStart) * 8 + stream.m_uiBit) == auiInstructionOffset)
+    if (ok && static_cast<uint32_t>(static_cast<uint32_t>(stream.pPtr - pstreamStart) * 8 + stream.uiBitOffset) == auiInstructionOffset)
         return uiinstructionNumber;
 
     return -1;
@@ -997,8 +997,8 @@ void BSScript_ByteCode_PackedInstructionStream_InstructionFunctor_dtor(void* sel
 // @f4 0x14278a5f0  bsscript/BSScriptByteCode.cpp:1251
 struct BitArrayView
 {
-    uint32_t bitCount;
-    const uint32_t* words;
+    uint32_t uiNumInstructionBits;
+    const uint32_t* pkInstructions;
 
     uint32_t BSScript_ByteCode_PackedInstructionStream_GetChecksum() const;
 };
@@ -1007,11 +1007,11 @@ void BSCRC32_GenerateCRC(uint32_t* checksum, const void* data, uint32_t bytes, u
 
 uint32_t BitArrayView::BSScript_ByteCode_PackedInstructionStream_GetChecksum() const
 {
-    const uint32_t* data = words;
+    const uint32_t* data = pkInstructions;
     uint32_t checksum = 0;
-    if (data && bitCount)
+    if (data && uiNumInstructionBits)
     {
-        const uint32_t uinumInstructionBytes = ((bitCount + 31) >> 3) & ~3u;
+        const uint32_t uinumInstructionBytes = ((uiNumInstructionBits + 31) >> 3) & ~3u;
         BSCRC32_GenerateCRC(&checksum, data, uinumInstructionBytes, 0);
         return checksum;
     }
@@ -1021,21 +1021,21 @@ uint32_t BitArrayView::BSScript_ByteCode_PackedInstructionStream_GetChecksum() c
 // @f4 0x14278a640  bsscript/BSScriptByteCode.cpp:861
 namespace ns_BSScript_ByteCode_PackedInstructionStream_ctor_uint {
 struct PackedInstructionStream {
-    uint32_t id;     // 00
-    uint16_t index;  // 04
-    uint8_t a;       // 06
-    uint8_t b;       // 07
-    void* object;    // 08
+    uint32_t uiNumInstructionBits;     // 00
+    uint16_t usJumpTargetBitCount;  // 04
+    uint8_t ubLocalVariableBitCount;       // 06
+    uint8_t ubMemberVariableBitCount;       // 07
+    void* pkInstructions;    // 08
 };
 
 // Fills in all the fields.
 PackedInstructionStream* BSScript_ByteCode_PackedInstructionStream_ctor_uint(PackedInstructionStream* key, void* apInstructionData, uint32_t auiNumInstructionBits, uint16_t auiJumpTargetBitCount, uint8_t auiLocalVariableBitCount, uint8_t auiMemberVariableBitCount)
 {
-    key->id = auiNumInstructionBits;
-    key->index = auiJumpTargetBitCount;
-    key->a = auiLocalVariableBitCount;
-    key->object = apInstructionData;
-    key->b = auiMemberVariableBitCount;
+    key->uiNumInstructionBits = auiNumInstructionBits;
+    key->usJumpTargetBitCount = auiJumpTargetBitCount;
+    key->ubLocalVariableBitCount = auiLocalVariableBitCount;
+    key->pkInstructions = apInstructionData;
+    key->ubMemberVariableBitCount = auiMemberVariableBitCount;
     return key;
 }
 }   // namespace ns_BSScript_ByteCode_PackedInstructionStream_ctor_uint

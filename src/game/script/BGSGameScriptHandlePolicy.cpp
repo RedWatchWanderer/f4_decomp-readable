@@ -83,7 +83,7 @@ namespace ns_BGSGameScriptHandlePolicy_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -95,11 +95,11 @@ bool BGSGameScriptHandlePolicy_lambda_4b841932_operator_call(void* context, Entr
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -277,7 +277,7 @@ public:
 
     uint64_t f00[3];
     uint16_t sInGameFormFlags;
-    uint8_t formType; // +0x1a
+    uint8_t cFormType; // +0x1a
 };
 
 class TESQuest : public TESForm {
@@ -311,7 +311,7 @@ bool HandlePolicy::GetHandleType(uint64_t auiHandle, uint32_t& aruiType) const
             uint32_t uiFormID = static_cast<uint32_t>(auiHandle);
             if (usAlias != 0xffff) {
                 TESForm* pForm = TESForm::GetFormByNumericID(uiFormID);
-                if (pForm && pForm->formType == 0x50) {
+                if (pForm && pForm->cFormType == 0x50) {
                     BGSBaseAlias* pAlias = static_cast<TESQuest*>(pForm)->GetAlias(usAlias);
                     if (pAlias) {
                         if (BGSLocAlias_IsLocAlias_TESQuest(pAlias)) {
@@ -674,18 +674,18 @@ template <class T> struct HandleMap {
 namespace GameScript {
 struct HandlePolicy {
   void *dispatch;
-  BSSpinLock lock;
-  HandleMap<Counts> persistRefCount;
-  HandleMap<Flags> queuedPromotes;
+  BSSpinLock kPersistLock;
+  HandleMap<Counts> kPersistRefCount;
+  HandleMap<Flags> kQueuedPromotes;
   void ReleaseHandle(Handle key);
 };
 } // namespace GameScript
 // src: RTTI and modding community, HandlePolicy virtual slot 14
 void GameScript::HandlePolicy::ReleaseHandle(Handle auiHandle) {
   const Handle lookupKey = auiHandle;
-  ScopedLock locker(this->lock);
+  ScopedLock locker(this->kPersistLock);
   unsigned uirefCount;
-  Counts &counts = persistRefCount.table;
+  Counts &counts = kPersistRefCount.table;
   if (counts.lookup(lookupKey, uirefCount) && uirefCount) {
     MemoryContext context(18);
     if (uirefCount != 1 && uirefCount != ~0u) {
@@ -696,7 +696,7 @@ void GameScript::HandlePolicy::ReleaseHandle(Handle auiHandle) {
           !BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy(&counts, counts.entries, hash, auiHandle, uirefCount, overwrite))
         BSTScatterTableBase_Rehash_uint64_uint(&counts);
     } else {
-      Flags &flags = queuedPromotes.table;
+      Flags &flags = kQueuedPromotes.table;
       bool marked;
       if (flags.lookup(lookupKey, marked) && marked) {
         unsigned code = flags.hash(lookupKey);
@@ -800,10 +800,10 @@ public:
     static TESForm* GetFormByNumericID(uint32_t auiFormID);
 
     uint64_t SourceFiles_pArray;
-    uint32_t uiFlags;
-    uint32_t uiFormID;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     uint16_t sInGameFormFlags;
-    uint8_t ucFormType;
+    uint8_t cFormType;
 };
 
 class TESQuest : public TESForm {
@@ -813,7 +813,7 @@ struct TopicParent : public TESForm {
     char unk20[0x20];
     TESQuest* pQuest;
 
-    bool TestBoolFlag(uint32_t auiBit) const { return ((uiFlags >> auiBit) & 1) != 0; }
+    bool TestBoolFlag(uint32_t auiBit) const { return ((iFormFlags >> auiBit) & 1) != 0; }
     bool IsInitialized() const { return TestBoolFlag(3); }
     TESQuest* GetOwnerQuest() const { return pQuest; }
 };
@@ -841,18 +841,18 @@ class BSTSmartPointer;
 template <class T, class R>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer() {
-        T* pHeld = pObject;
+        T* pHeld = pPtr;
         if (pHeld && pHeld->DecRef() == 0) {
             MemoryManager::Instance().Deallocate(pHeld, false);
         }
     }
 
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
+    operator T*() const { return pPtr; }
+    T* operator->() const { return pPtr; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 namespace GameScript {
@@ -924,17 +924,17 @@ void GameScript::HandlePolicy::ConvertHandleToString(uint64_t auiHandle, BSFixed
             if (HandleIsType(0, auiHandle)) {
                 TESForm* pForm = (TESForm*)GetObjectForHandle(0, auiHandle);
                 if (pForm) {
-                    if (pForm->ucFormType == 0x4f) {
+                    if (pForm->cFormType == 0x4f) {
                         pQuest = ((TopicInfo*)pForm)->GetQuest();
                         if (pQuest) {
                             CopyName(snameBuffer, pQuest->GetEditorName());
-                            FormatTextBuffer(sbuffer, 0x104, "topic info %08X on quest %s (%08X)", pForm->uiFormID, snameBuffer, pQuest->uiFormID);
+                            FormatTextBuffer(sbuffer, 0x104, "topic info %08X on quest %s (%08X)", pForm->iFormID, snameBuffer, pQuest->iFormID);
                         } else {
-                            FormatTextBuffer(sbuffer, 0x104, "topic info %08X on <nullptr quest>", pForm->uiFormID);
+                            FormatTextBuffer(sbuffer, 0x104, "topic info %08X on <nullptr quest>", pForm->iFormID);
                         }
                     } else {
                         CopyName(snameBuffer, pForm->GetEditorName());
-                        FormatTextBuffer(sbuffer, 0x104, "%s (%08X)", snameBuffer, pForm->uiFormID);
+                        FormatTextBuffer(sbuffer, 0x104, "%s (%08X)", snameBuffer, pForm->iFormID);
                     }
                     goto done;
                 }
@@ -945,7 +945,7 @@ void GameScript::HandlePolicy::ConvertHandleToString(uint64_t auiHandle, BSFixed
                     if (pAlias->pQuest) {
                         char squestNameBuffer[0x50];
                         CopyName(squestNameBuffer, pAlias->pQuest->GetEditorName());
-                        FormatTextBuffer(sbuffer, 0x104, "alias %s on quest %s (%08X)", snameBuffer, squestNameBuffer, pAlias->pQuest->uiFormID);
+                        FormatTextBuffer(sbuffer, 0x104, "alias %s on quest %s (%08X)", snameBuffer, squestNameBuffer, pAlias->pQuest->iFormID);
                     } else {
                         FormatTextBuffer(sbuffer, 0x104, "alias %s on <nullptr quest> (%08X)", snameBuffer, (uint32_t)auiHandle);
                     }
@@ -957,7 +957,7 @@ void GameScript::HandlePolicy::ConvertHandleToString(uint64_t auiHandle, BSFixed
                 pQuest = TESForm::GetFormByNumericID((uint32_t)auiHandle);
                 if (pQuest) {
                     const char* pName = pQuest->GetEditorName();
-                    FormatTextBuffer(sbuffer, 0x104, "<nullptr alias> (%hu) on %squest %s (%08X)", usAlias, pQuest->ucFormType == 0x50 ? "" : "NON-", pName, (uint32_t)auiHandle);
+                    FormatTextBuffer(sbuffer, 0x104, "<nullptr alias> (%hu) on %squest %s (%08X)", usAlias, pQuest->cFormType == 0x50 ? "" : "NON-", pName, (uint32_t)auiHandle);
                 } else {
                     FormatTextBuffer(sbuffer, 0x104, "<nullptr alias> (%hu) on <nullptr quest> (%08X)", usAlias, (uint32_t)auiHandle);
                 }
@@ -969,7 +969,7 @@ void GameScript::HandlePolicy::ConvertHandleToString(uint64_t auiHandle, BSFixed
             pQuest = TESForm::GetFormByNumericID((uint32_t)auiHandle);
             if (pQuest) {
                 CopyName(snameBuffer, pQuest->GetEditorName());
-                FormatTextBuffer(sbuffer, 0x104, "Item %hu in container %s (%08X)", usItem, snameBuffer, pQuest->uiFormID);
+                FormatTextBuffer(sbuffer, 0x104, "Item %hu in container %s (%08X)", usItem, snameBuffer, pQuest->iFormID);
             } else {
                 FormatTextBuffer(sbuffer, 0x104, "Item %hu in <nullptr container> (%08X)", usItem, (uint32_t)auiHandle);
             }
@@ -978,7 +978,7 @@ void GameScript::HandlePolicy::ConvertHandleToString(uint64_t auiHandle, BSFixed
             pQuest = TESForm::GetFormByNumericID((uint32_t)auiHandle);
             if (pQuest) {
                 CopyName(snameBuffer, pQuest->GetEditorName());
-                FormatTextBuffer(sbuffer, 0x104, "Active effect %hu on %s (%08X)", usEffect, snameBuffer, pQuest->uiFormID);
+                FormatTextBuffer(sbuffer, 0x104, "Active effect %hu on %s (%08X)", usEffect, snameBuffer, pQuest->iFormID);
             } else {
                 FormatTextBuffer(sbuffer, 0x104, "Active effect %hu on <nullptr actor> (%08X)", usEffect, (uint32_t)auiHandle);
             }
@@ -1172,7 +1172,7 @@ struct HashEntry {
 
 struct HandlePolicy {
     uint8_t pad00[0x70];
-    BSSpinLock lock;
+    BSSpinLock RemapLock;
     uint8_t pad78[0x0C];
     uint32_t ChangedFormIDs_uiSize;
     uint32_t ChangedFormIDs_uiFree;
@@ -1204,7 +1204,7 @@ struct SpinLockGuard {
 void HandlePolicy::GameScript_HandlePolicy_DropSaveLoadRemapData()
 {
     MemoryContextScope context(0x12);
-    SpinLockGuard guard(&lock);
+    SpinLockGuard guard(&RemapLock);
     HashEntry* entry = ChangedFormIDs_pTable;
     if (entry) {
         for (uint32_t left = ChangedFormIDs_uiSize; left; ) {
@@ -1233,9 +1233,9 @@ int GameScript_BaseHandleReaderWriter_GetHandleVersion()
 // @f4 0x1412e44a0  game/script/BGSGameScriptHandlePolicy.cpp:1613
 struct WriteBuffer
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint16_t* current;
+    uint64_t Capacity;
+    uint64_t Buffer;
+    uint16_t* pHead;
 };
 
 struct RecordStream
@@ -1248,8 +1248,8 @@ struct RecordStream
     virtual int unk28(uint32_t size, uint16_t* data);
 
     uint64_t unk08_;
-    WriteBuffer* buffer;
-    uint8_t direct;
+    WriteBuffer* upStreamBuffer;
+    uint8_t UseStreamBuffer;
 };
 
 struct RecordHandler
@@ -1267,14 +1267,14 @@ int BSStorage_Write_unsigned_int(RecordStream* stream, uint32_t code);
 
 static __forceinline bool writeWord(RecordStream* stream, uint16_t word)
 {
-    if (stream->direct != 0 && stream->buffer != 0)
+    if (stream->UseStreamBuffer != 0 && stream->upStreamBuffer != 0)
     {
         if (BSStorage_PrepareStreamBuffer(stream, 2) != BSStorageDefs::NONE)
             return false;
-        WriteBuffer* buffer = stream->buffer;
+        WriteBuffer* buffer = stream->upStreamBuffer;
         uint16_t value = word;
-        *buffer->current = value;
-        ++buffer->current;
+        *buffer->pHead = value;
+        ++buffer->pHead;
         return true;
     }
     if (stream->unk28(2, &word) != 0)
@@ -1327,16 +1327,16 @@ bool GameScript_BaseHandleReaderWriter_WriteHandle(RecordHandler* handler, Recor
 namespace ns_GameScript_BaseHandleReaderWriter_ReadHandle {
 struct BaseHandleReaderWriter {
     void* vtable;
-    void* unk08;
+    void* TheHandlePolicy;
 };
 
 extern "C" bool GameScript_BaseHandleReaderWriter_ReadHandle(BaseHandleReaderWriter* self, void* aStorage, void** arObjHandle)
 {
-    void* rcx = self->unk08;
+    void* rcx = self->TheHandlePolicy;
     void* emptyHandle = reinterpret_cast<void*>(reinterpret_cast<BSScript::IObjectHandlePolicy*>(rcx)->EmptyHandle());
     void* saveHandle = emptyHandle;
     bool retVal = reinterpret_cast<GameScript::BaseHandleReaderWriter*>(self)->ReadHandleNoRemap(*reinterpret_cast<const BSStorage*>(aStorage), *reinterpret_cast<unsigned __int64*>(&saveHandle));
-    void* rcx2 = self->unk08;
+    void* rcx2 = self->TheHandlePolicy;
     void* rax = reinterpret_cast<void*>(reinterpret_cast<BSScript::IObjectHandlePolicy*>(rcx2)->GetSaveRemappedHandle(reinterpret_cast<unsigned __int64>(saveHandle)));
     *arObjHandle = rax;
     if (rax == emptyHandle) {
@@ -1487,10 +1487,10 @@ public:
     BSStorageDefs::ErrorCode Write(T value)
     {
         BSStorageDefs::ErrorCode result;
-        if (useStreamBuffer && streamBuffer) {
+        if (UseStreamBuffer && upStreamBuffer) {
             result = PrepareStreamBuffer(sizeof(T));
             if (result == BSStorageDefs::kSuccess)
-                streamBuffer->Write(value);
+                upStreamBuffer->Write(value);
         } else {
             result = Write(sizeof(T), reinterpret_cast<const unsigned char*>(&value));
         }
@@ -1499,8 +1499,8 @@ public:
 
 protected:
     BSStorageDefs::ErrorCode PrepareStreamBuffer(size_t size);
-    std::unique_ptr<BSStorageDefs::StreamBuffer> streamBuffer;
-    bool useStreamBuffer;
+    std::unique_ptr<BSStorageDefs::StreamBuffer> upStreamBuffer;
+    bool UseStreamBuffer;
 };
 
 namespace BSScript
@@ -1750,7 +1750,7 @@ struct Result0;
 struct Result0
 {
 	char pad00[0x1a];
-	unsigned char u1a;
+	unsigned char cFormType;
 };
 
 Result0* TESForm_GetFormByNumericID(unsigned int);
@@ -1772,7 +1772,7 @@ unsigned int GameScript_GetAlias(unsigned short ausAliasID, unsigned int auiForm
 	Result0* v0 = pform;
 	if (v0)
 	{
-	if (v0->u1a == 0x50)
+	if (v0->cFormType == 0x50)
 	{
 	if ((unsigned short)((unsigned short)ausAliasID) != 0xffff)
 	{
@@ -1789,24 +1789,24 @@ unsigned int GameScript_GetAlias(unsigned short ausAliasID, unsigned int auiForm
 namespace ns_GameScript_FindBaseObjVisitor_operator_call_BGSInventoryItem {
 // The object holding the two pointers.  src: reasoned name
 struct Object {
-    void* field0;   // +0x00
-    void* field8;   // +0x08
+    void* pFoundObj;   // +0x00
+    void* pCurrentObj;   // +0x08
 };
 
 // The source argument whose first pointer is stored.  src: reasoned name
-struct Arg {
-    void* field0;   // +0x00
+struct BGSInventoryItem {
+    void* pObject;   // +0x00
 };
 
-extern "C" void BGSInventoryItem_ForEachExtraList_GameScript_FindBaseObjVisitor(Arg* arg, Object* self);
+extern "C" void BGSInventoryItem_ForEachExtraList_GameScript_FindBaseObjVisitor(BGSInventoryItem* arg, Object* self);
 
 // Stores the argument's pointer and reports whether the object's own is clear.
 // src: reasoned name
-bool GameScript_FindBaseObjVisitor_operator_call_BGSInventoryItem(Object* self, Arg* arItem)
+bool GameScript_FindBaseObjVisitor_operator_call_BGSInventoryItem(Object* self, BGSInventoryItem* arItem)
 {
-    self->field8 = arItem->field0;
+    self->pCurrentObj = arItem->pObject;
     BGSInventoryItem_ForEachExtraList_GameScript_FindBaseObjVisitor(arItem, self);
-    return self->field0 == NULL;
+    return self->pFoundObj == NULL;
 }
 }   // namespace ns_GameScript_FindBaseObjVisitor_operator_call_BGSInventoryItem
 
@@ -1815,9 +1815,9 @@ namespace ns_GameScript_FindBaseObjVisitor_operator_call_ExtraDataList {
 extern "C" void ExtraDataList_GetUniqueID(void* self, uint16_t* out16, uint32_t* out32);
 
 struct Cls {
-    void* ptr00;
-    void* ptr08;
-    uint16_t u16_10;
+    void* pFoundObj;
+    void* pCurrentObj;
+    uint16_t usTargetInventoryID;
     uint8_t unk12[6];
 };
 
@@ -1827,10 +1827,10 @@ extern "C" uint32_t GameScript_FindBaseObjVisitor_operator_call_ExtraDataList(Cl
     uint32_t uicontainerID = 0;
     uint32_t edi = 0;
     ExtraDataList_GetUniqueID(arExtra, &local30, &uicontainerID);
-    if (local30 == self->u16_10) {
-        self->ptr00 = self->ptr08;
+    if (local30 == self->usTargetInventoryID) {
+        self->pFoundObj = self->pCurrentObj;
     }
-    uint8_t dil = (self->ptr00 == nullptr) ? 1 : 0;
+    uint8_t dil = (self->pFoundObj == nullptr) ? 1 : 0;
     return dil;
 }
 }   // namespace ns_GameScript_FindBaseObjVisitor_operator_call_ExtraDataList
@@ -1838,14 +1838,14 @@ extern "C" uint32_t GameScript_FindBaseObjVisitor_operator_call_ExtraDataList(Cl
 // @f4 0x1412e4c10  game/script/BGSGameScriptHandlePolicy.cpp:279
 namespace ns_GameScript_GetInventoryObjectBase {
 struct ResultPair {
-    void* object;
-    void* field8;
-    uint16_t field10;
+    void* pFoundObj;
+    void* pCurrentObj;
+    uint16_t usTargetInventoryID;
 };
 
 struct ResultArg {
-    void* value;
-    ResultPair* result;
+    void* ritem;
+    ResultPair* arFunctor;
 };
 
 void* TESForm_GetFormByNumericID(uint32_t formId);
@@ -1864,9 +1864,9 @@ void* GameScript_GetInventoryObjectBase(uint16_t ausInventoryID, uint32_t auiCon
         TESObjectREFR* prefr = reinterpret_cast<TESObjectREFR*>(((TESForm *)object)->IsReference());
         if (prefr != 0) {
             ResultPair kvisitor;
-            kvisitor.object = ret;
-            kvisitor.field8 = ret;
-            kvisitor.field10 = ausInventoryID;
+            kvisitor.pFoundObj = ret;
+            kvisitor.pCurrentObj = ret;
+            kvisitor.usTargetInventoryID = ausInventoryID;
 
             void* fieldF8 = prefr->pInventoryList;
             if (fieldF8 != 0) {
@@ -1880,13 +1880,13 @@ void* GameScript_GetInventoryObjectBase(uint16_t ausInventoryID, uint32_t auiCon
                 void* allocator = TESObjectREFR_HasContainer(prefr);
                 if (allocator != 0) {
                     ResultArg arg;
-                    arg.value = BGSInventoryItem_GetScratchItem();
-                    arg.result = &kvisitor;
+                    arg.ritem = BGSInventoryItem_GetScratchItem();
+                    arg.arFunctor = &kvisitor;
                     TESContainer_ForEachContainerObject_lambda_2cbcd039(allocator, &arg);
                 }
             }
 
-            ret = kvisitor.object;
+            ret = kvisitor.pFoundObj;
         }
     }
 
@@ -2101,49 +2101,49 @@ unsigned int BGSGameScriptHandlePolicy_lambda_2cbcd039_operator_call(lambda_2cbc
 
 // @f4 0x1412e5700  shared/tesforms/world/TESObjectREFR.h:1015
 namespace ns_BGSGameScriptHandlePolicy_lambda_3c69f32d_operator_call {
-struct CursorTarget {
+struct BGSInventoryItem_Stack {
     uint8_t header[0x20];
-    uint32_t count;
+    uint32_t uiCount;
 };
 
-struct VisitCursor {
-    void* node;
-    CursorTarget* target;
+struct BGSInventoryItem {
+    void* pObject;
+    BGSInventoryItem_Stack* spStackData;
 
     void Set(void* newNode, uint32_t count) {
-        node = newNode;
-        if (target)
-            target->count = count < 1 ? 1 : count;
+        pObject = newNode;
+        if (spStackData)
+            spStackData->uiCount = count < 1 ? 1 : count;
     }
 };
 
 struct VisitState {
-    void* visitor;
-    int result;
+    void* pFoundRef;
+    int eResult;
 };
 
-struct VisitEntry {
-    uint32_t count;
-    void* node;
+struct ContainerObject {
+    uint32_t i_count;
+    void* pObj;
 };
 
-void BGSInventoryItem_ForEachExtraList_GameScript_FindRefrObjVisitor(VisitCursor* cursor, VisitState* state);
+void BGSInventoryItem_ForEachExtraList_GameScript_FindRefrObjVisitor(BGSInventoryItem* cursor, VisitState* state);
 
 // Visits one entry: points the cursor at it and runs the visitor.
 struct VisitEntryClosure {
-    VisitCursor* cursor;
-    VisitState* state;
+    BGSInventoryItem* ritem;
+    VisitState* arFunctor;
 
-    int BGSGameScriptHandlePolicy_lambda_3c69f32d_operator_call(VisitEntry* entry) const;
+    int BGSGameScriptHandlePolicy_lambda_3c69f32d_operator_call(ContainerObject* entry) const;
 };
 
-int VisitEntryClosure::BGSGameScriptHandlePolicy_lambda_3c69f32d_operator_call(VisitEntry* apContObj) const {
+int VisitEntryClosure::BGSGameScriptHandlePolicy_lambda_3c69f32d_operator_call(ContainerObject* apContObj) const {
     int result = 1;
     if (apContObj) {
-        cursor->Set(apContObj->node, apContObj->count);
-        VisitState* visit = state;
-        BGSInventoryItem_ForEachExtraList_GameScript_FindRefrObjVisitor(cursor, visit);
-        result = visit->result;
+        ritem->Set(apContObj->pObj, apContObj->i_count);
+        VisitState* visit = arFunctor;
+        BGSInventoryItem_ForEachExtraList_GameScript_FindRefrObjVisitor(ritem, visit);
+        result = visit->eResult;
     }
     return result;
 }
@@ -2152,10 +2152,10 @@ int VisitEntryClosure::BGSGameScriptHandlePolicy_lambda_3c69f32d_operator_call(V
 // @f4 0x1412e57a0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_uint64_AlwaysMatchFunctor {
 // Bucket of a scatter table keyed by an 8-byte value.
-struct ScatterTableEntry64 {
-    uint64_t key;
+struct BSTScatterTableEntry_unsigned___int64_unsigned_int {
+    uint64_t Key;
     uint64_t value;
-    ScatterTableEntry64* next;
+    BSTScatterTableEntry_unsigned___int64_unsigned_int* pNext;
 };
 
 // Scatter table header; the entry storage is passed separately.
@@ -2164,35 +2164,35 @@ struct ScatterTable64 {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t pad0C;
-    ScatterTableEntry64* sentinel;
+    BSTScatterTableEntry_unsigned___int64_unsigned_int* sentinel;
 };
 
 // src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* arKey)
+bool ScatterTable64_Remove(ScatterTable64* table, BSTScatterTableEntry_unsigned___int64_unsigned_int* apTable, uint32_t auiHashValue, const uint64_t* arKey)
 {
     bool removed = false;
     if (apTable) {
-        ScatterTableEntry64* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry64* prev = 0;
+        BSTScatterTableEntry_unsigned___int64_unsigned_int* entry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (entry->pNext) {
+            BSTScatterTableEntry_unsigned___int64_unsigned_int* prev = 0;
             do {
-                if (entry->key == *arKey) {
-                    ScatterTableEntry64* next = entry->next;
+                if (entry->Key == *arKey) {
+                    BSTScatterTableEntry_unsigned___int64_unsigned_int* next = entry->pNext;
                     removed = true;
                     if (next == table->sentinel) {
                         if (prev) {
-                            prev->next = table->sentinel;
+                            prev->pNext = table->sentinel;
                         }
-                        entry->next = 0;
+                        entry->pNext = 0;
                     } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(ScatterTableEntry64), next, sizeof(ScatterTableEntry64));
-                        next->next = 0;
+                        entry->pNext = 0;
+                        memcpy_s(entry, sizeof(BSTScatterTableEntry_unsigned___int64_unsigned_int), next, sizeof(BSTScatterTableEntry_unsigned___int64_unsigned_int));
+                        next->pNext = 0;
                     }
                     ++table->freeCount;
                 } else {
                     prev = entry;
-                    entry = entry->next;
+                    entry = entry->pNext;
                 }
             } while (!removed && entry != table->sentinel);
         }
@@ -2204,10 +2204,10 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* apTable, 
 // @f4 0x1412e5870  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_uint64_bool {
 // Bucket of a scatter table keyed by an 8-byte value.
-struct ScatterTableEntry64 {
-    uint64_t key;
+struct BSTScatterTableEntry_unsigned___int64_bool {
+    uint64_t Key;
     uint64_t value;
-    ScatterTableEntry64* next;
+    BSTScatterTableEntry_unsigned___int64_bool* pNext;
 };
 
 // Scatter table header; the entry storage is passed separately.
@@ -2216,35 +2216,35 @@ struct ScatterTable64 {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t pad0C;
-    ScatterTableEntry64* sentinel;
+    BSTScatterTableEntry_unsigned___int64_bool* sentinel;
 };
 
 // src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* arKey)
+bool ScatterTable64_Remove(ScatterTable64* table, BSTScatterTableEntry_unsigned___int64_bool* apTable, uint32_t auiHashValue, const uint64_t* arKey)
 {
     bool removed = false;
     if (apTable) {
-        ScatterTableEntry64* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry64* prev = 0;
+        BSTScatterTableEntry_unsigned___int64_bool* entry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (entry->pNext) {
+            BSTScatterTableEntry_unsigned___int64_bool* prev = 0;
             do {
-                if (entry->key == *arKey) {
-                    ScatterTableEntry64* next = entry->next;
+                if (entry->Key == *arKey) {
+                    BSTScatterTableEntry_unsigned___int64_bool* next = entry->pNext;
                     removed = true;
                     if (next == table->sentinel) {
                         if (prev) {
-                            prev->next = table->sentinel;
+                            prev->pNext = table->sentinel;
                         }
-                        entry->next = 0;
+                        entry->pNext = 0;
                     } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(ScatterTableEntry64), next, sizeof(ScatterTableEntry64));
-                        next->next = 0;
+                        entry->pNext = 0;
+                        memcpy_s(entry, sizeof(BSTScatterTableEntry_unsigned___int64_bool), next, sizeof(BSTScatterTableEntry_unsigned___int64_bool));
+                        next->pNext = 0;
                     }
                     ++table->freeCount;
                 } else {
                     prev = entry;
-                    entry = entry->next;
+                    entry = entry->pNext;
                 }
             } while (!removed && entry != table->sentinel);
         }
@@ -2345,16 +2345,16 @@ void IterScatterTable::PurgeMatchingEntries() {
 
 // @f4 0x1412e5ad0  bscore/bstarrayalg.h:197
 namespace ns_Find_BSInputEnableLayer {
-struct Cls {
-    void* data;
-    uint32_t unk08;
+struct BSTArray {
+    void* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk0c;
-    uint32_t size;
+    uint32_t iSize;
 };
 
-extern "C" uint32_t Find_BSInputEnableLayer(Cls* arArray, uint32_t* arValue, uint32_t aiStartIndex, bool (*arFunctor)(void*, uint32_t))
+extern "C" uint32_t Find_BSInputEnableLayer(BSTArray* arArray, uint32_t* arValue, uint32_t aiStartIndex, bool (*arFunctor)(void*, uint32_t))
 {
-    uint32_t isize = arArray->size;
+    uint32_t isize = arArray->iSize;
     uint32_t idx = 0xFFFFFFFF;
     uint32_t i = aiStartIndex;
     if (i < isize) {
@@ -2362,7 +2362,7 @@ extern "C" uint32_t Find_BSInputEnableLayer(Cls* arArray, uint32_t* arValue, uin
             if (idx != 0xFFFFFFFF) {
                 break;
             }
-            void* base = arArray->data;
+            void* base = arArray->pBuffer;
             std::atomic_signal_fence(std::memory_order_seq_cst);
             uint32_t off = i;
             void* elem = static_cast<uint8_t*>(base) + static_cast<uint64_t>(off) * 8;
@@ -2518,7 +2518,7 @@ struct ReadLockGuard {
 struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
-    ReadWriteLock lock;  // 78
+    ReadWriteLock RWLock;  // 78
 
     void BGSInventoryList_ForEach_GameScript_FindBaseObjVisitor(void* argument);
 };
@@ -2528,7 +2528,7 @@ void BSTArray_ForEach_FindBaseObjVisitor(void* items, void* argument) throw();
 // Run BSTArray_ForEach_FindBaseObjVisitor on the items under the read lock.
 void BGSInventoryList::BGSInventoryList_ForEach_GameScript_FindBaseObjVisitor(void* arFunctor)
 {
-    ReadLockGuard guard(&lock);
+    ReadLockGuard guard(&RWLock);
     BSTArray_ForEach_FindBaseObjVisitor(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_GameScript_FindBaseObjVisitor
@@ -2603,8 +2603,8 @@ struct BGSInventoryItem {
     // community (Buffout 4 PDB)
     void BGSInventoryItem_ForEachExtraList_GameScript_FindRefrObjVisitor(GameScript::FindRefrObjVisitor& functor);
 
-    TESBoundObject* object;
-    void* stacks;
+    TESBoundObject* pObject;
+    void* spStackData;
 };
 
 namespace GameScript {
@@ -2615,11 +2615,11 @@ struct FindRefrObjVisitor {
     BSContainer::ForEachResult operator()(BGSInventoryItem& item)
     {
         item.BGSInventoryItem_ForEachExtraList_GameScript_FindRefrObjVisitor(*this);
-        return result;
+        return eResult;
     }
 
     uint8_t pad00[0x8];
-    BSContainer::ForEachResult result;  // src: reasoned (+0x8)
+    BSContainer::ForEachResult eResult;  // src: reasoned (+0x8)
 };
 }
 }
@@ -2655,7 +2655,7 @@ struct ReadLockGuard {
 struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
-    ReadWriteLock lock;  // 78
+    ReadWriteLock RWLock;  // 78
 
     void BGSInventoryList_ForEach_GameScript_FindRefrObjVisitor(void* argument);
 };
@@ -2665,7 +2665,7 @@ void BSTArray_ForEach_FindRefrObjVisitor(void* items, void* argument) throw();
 // Run BSTArray_ForEach_FindRefrObjVisitor on the items under the read lock.
 void BGSInventoryList::BGSInventoryList_ForEach_GameScript_FindRefrObjVisitor(void* arFunctor)
 {
-    ReadLockGuard guard(&lock);
+    ReadLockGuard guard(&RWLock);
     BSTArray_ForEach_FindRefrObjVisitor(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_GameScript_FindRefrObjVisitor
@@ -2679,7 +2679,7 @@ struct NestedHandler
     void BSTArray_ForEach_FindActiveEffectFunctor(void* a_argument);
 
     unsigned char pad00[0x18];
-    unsigned char depth;
+    unsigned char ucIterating;
 };
 
 class HandlerOwner
@@ -2701,9 +2701,9 @@ void HandlerOwner::MagicTarget_ForEachActiveEffect_GameScript_FindActiveEffectFu
 {
     NestedHandler* plist = GetHandler();
     if (plist) {
-        ++plist->depth;
+        ++plist->ucIterating;
         plist->BSTArray_ForEach_FindActiveEffectFunctor(arFunc);
-        --plist->depth;
+        --plist->ucIterating;
     }
 }
 
@@ -2827,9 +2827,9 @@ namespace ns_TESContainer_ForEachContainerObject_lambda_3c69f32d {
 struct Stack {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t minimum;
+    uint64_t spNextStack;
+    uint64_t spExtra;
+    uint32_t uiCount;
 };
 
 class TESBoundObject;
@@ -2849,8 +2849,8 @@ struct ContainerObject {
 };
 
 struct Context {
-    BGSInventoryItem* sink;
-    FindRefrObjVisitor* status;
+    BGSInventoryItem* ritem;
+    FindRefrObjVisitor* arFunctor;
 };
 
 struct TESContainer {
@@ -2867,17 +2867,17 @@ static int ApplyItem(Context* ctx, ContainerObject* item)
 {
     int result = 1;
     if (item) {
-        BGSInventoryItem* sink = ctx->sink;
+        BGSInventoryItem* sink = ctx->ritem;
         void* payload = item->pObj;
         uint32_t count = item->i_count;
         sink->pObject = payload;
         if (sink->spStackData) {
             if (count < 1)
                 count = 1;
-            sink->spStackData->minimum = count;
+            sink->spStackData->uiCount = count;
         }
-        FindRefrObjVisitor* status = ctx->status;
-        BGSInventoryItem_ForEachExtraList_GameScript_FindRefrObjVisitor(ctx->sink, status);
+        FindRefrObjVisitor* status = ctx->arFunctor;
+        BGSInventoryItem_ForEachExtraList_GameScript_FindRefrObjVisitor(ctx->ritem, status);
         result = status->eResult;
     }
     return result;
@@ -2956,10 +2956,10 @@ struct BGSInventoryItem {
     // One stack of the item.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
     struct Stack {
         uint8_t pad00[0x10];
-        Stack* nextStack;      // src: reasoned (+0x10)
-        ExtraDataList* extra;  // src: reasoned (+0x18)
-        int32_t count;         // src: reasoned (+0x20)
-        uint16_t flags;        // src: reasoned (+0x24)
+        Stack* spNextStack;      // src: reasoned (+0x10)
+        ExtraDataList* spExtra;  // src: reasoned (+0x18)
+        int32_t uiCount;         // src: reasoned (+0x20)
+        uint16_t usFlags;        // src: reasoned (+0x24)
     };
 
     template <class F>
@@ -2967,8 +2967,8 @@ struct BGSInventoryItem {
     template <class F>
     BSContainer::ForEachResult ForEachExtraList(F& functor);
 
-    TESBoundObject* object;
-    Stack* stacks;
+    TESBoundObject* pObject;
+    Stack* spStackData;
 };
 
 namespace GameScript {
@@ -2999,10 +2999,10 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<GameScript::FindBaseObjVisitor>(GameScript::FindBaseObjVisitor& functor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    Stack* stack = stacks;
+    Stack* stack = spStackData;
     while (result == BSContainer::kContinue && stack) {
-        result = functor(stack->extra);
-        stack = stack->nextStack;
+        result = functor(stack->spExtra);
+        stack = stack->spNextStack;
     }
     return result;
 }
@@ -3024,11 +3024,11 @@ public:
     BSPointerHandle<TESObjectREFR> GetOriginalReferenceHandle(void) const;
 };
 
-struct SmartPtr { void* m_p; };
-bool ResolveHandle(unsigned int const* aHandle, SmartPtr& aOut);
+struct NiPointer_TESObjectREFR { void* m_pObject; };
+bool ResolveHandle(unsigned int const* aHandle, NiPointer_TESObjectREFR& aOut);
 
-class RefCounted { public: void** m_vtable; volatile long m_refCount; };
-class TESObjectREFR_impl { public: char m_pad[0x20]; RefCounted m_refCounted; };
+class BSHandleRefObject { public: void** m_vtable; volatile long m_uiRefCount; };
+class TESObjectREFR_impl { public: char m_pad[0x20]; BSHandleRefObject m_refCounted; };
 
 class Stack {
 public:
@@ -3045,9 +3045,9 @@ public:
 
 class FindRefrObjVisitor {
 public:
-    void* m_refr;
-    int m_count;
-    unsigned short m_key;
+    void* pFoundRef;
+    int eResult;
+    unsigned short usTargetInventoryID;
 };
 
 // src: PC_PDB_2019 0x1412e6080
@@ -3063,24 +3063,24 @@ BSContainer::ForEachResult BGSInventoryItem_ForEachExtraList_GameScript_FindRefr
         unsigned short id = (unsigned short)zero;
         unsigned int unique = (unsigned int)zero;
         extra->GetUniqueID(id, unique);
-        if (id == arFunctor.m_key)
+        if (id == arFunctor.usTargetInventoryID)
         {
-            SmartPtr sp;
+            NiPointer_TESObjectREFR sp;
             unsigned int const* ph = (unsigned int const*)&extra->GetOriginalReferenceHandle();
-            sp.m_p = 0;
+            sp.m_pObject = 0;
             ResolveHandle(ph, sp);
-            void* found = sp.m_p;
-            arFunctor.m_count = zero;
-            arFunctor.m_refr = found;
+            void* found = sp.m_pObject;
+            arFunctor.eResult = zero;
+            arFunctor.pFoundRef = found;
             if (found)
             {
-                RefCounted* rc = &((TESObjectREFR_impl*)found)->m_refCounted;
-                long prev = _InterlockedExchangeAdd(&rc->m_refCount, -1);
+                BSHandleRefObject* rc = &((TESObjectREFR_impl*)found)->m_refCounted;
+                long prev = _InterlockedExchangeAdd(&rc->m_uiRefCount, -1);
                 if (((prev - 1) & 0x3ff) == 0)
-                    ((void (*)(RefCounted*))rc->m_vtable[1])(rc);
+                    ((void (*)(BSHandleRefObject*))rc->m_vtable[1])(rc);
             }
         }
-        result = (BSContainer::ForEachResult)arFunctor.m_count;
+        result = (BSContainer::ForEachResult)arFunctor.eResult;
         stack = stack->spNextStack;
         if (result == BSContainer::kContinue)
             continue;
@@ -3092,36 +3092,36 @@ BSContainer::ForEachResult BGSInventoryItem_ForEachExtraList_GameScript_FindRefr
 
 // @f4 0x1412e6320  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy {
-struct Entry {
-    uint64_t key;
-    uint32_t value;
+struct BSTScatterTableEntry_unsigned___int64_unsigned_int {
+    uint64_t Key;
+    uint32_t Value;
     uint32_t pad;
-    Entry* next;
+    BSTScatterTableEntry_unsigned___int64_unsigned_int* pNext;
 };
-struct Table {
+struct BSTScatterTableKernel {
     uint32_t pad0;
-    uint32_t cap;
+    uint32_t uiSize;
     void* pad8;
-    Entry* sentinel;
+    BSTScatterTableEntry_unsigned___int64_unsigned_int* pTerminator;
 };
-bool BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy(Table* t, Entry* apTable, uint32_t auiHashValue, uint64_t* aKey, uint32_t* aValue) {
-    Entry* found = 0;
+bool BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy(BSTScatterTableKernel* t, BSTScatterTableEntry_unsigned___int64_unsigned_int* apTable, uint32_t auiHashValue, uint64_t* aKey, uint32_t* aValue) {
+    BSTScatterTableEntry_unsigned___int64_unsigned_int* found = 0;
     if (apTable) {
-        Entry* e = &apTable[auiHashValue & (t->cap - 1)];
-        if (e && e->next) {
+        BSTScatterTableEntry_unsigned___int64_unsigned_int* e = &apTable[auiHashValue & (t->uiSize - 1)];
+        if (e && e->pNext) {
             uint64_t k = *aKey;
             do {
-                if (e->key == k) {
+                if (e->Key == k) {
                     found = e;
                     break;
                 }
-                e = e->next;
-            } while (e && e != t->sentinel);
+                e = e->pNext;
+            } while (e && e != t->pTerminator);
         }
     }
     bool ok = (found != 0);
     if (ok) {
-        *aValue = found->value;
+        *aValue = found->Value;
     }
     return ok;
 }
@@ -3286,11 +3286,11 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void GameScript_MergeHandlePromoteFunctor_operator_call(EntryOwner* owner, EntryKey* key, uint8_t value);
 
-struct TableEntry
+struct BSTScatterTableEntry_unsigned___int64_bool
 {
-    EntryKey* key;
-    uint8_t value;
-    TableEntry* next;
+    EntryKey* Key;
+    uint8_t Value;
+    BSTScatterTableEntry_unsigned___int64_bool* pNext;
 };
 
 struct EntryTable
@@ -3299,12 +3299,12 @@ struct EntryTable
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t freeHint;
-    TableEntry* chainEnd;
+    BSTScatterTableEntry_unsigned___int64_bool* chainEnd;
     void* allocator;
-    TableEntry* entries;
+    BSTScatterTableEntry_unsigned___int64_bool* entries;
 };
 
-inline void FreeEntries(TableEntry* entries)
+inline void FreeEntries(BSTScatterTableEntry_unsigned___int64_bool* entries)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3313,17 +3313,17 @@ inline void FreeEntries(TableEntry* entries)
 
 void BSTScatterTableBase_KillTable_MergeHandlePromoteFunctor(EntryTable* table, EntryOwner* aFunctor, bool abFreeMemory)
 {
-    TableEntry* pentry = table->entries;
+    BSTScatterTableEntry_unsigned___int64_bool* pentry = table->entries;
     if (pentry)
     {
         uint32_t uisize = table->capacity;
         while (uisize)
         {
             --uisize;
-            if (pentry->next)
+            if (pentry->pNext)
             {
-                GameScript_MergeHandlePromoteFunctor_operator_call(aFunctor, pentry->key, pentry->value);
-                pentry->next = 0;
+                GameScript_MergeHandlePromoteFunctor_operator_call(aFunctor, pentry->Key, pentry->Value);
+                pentry->pNext = 0;
             }
             ++pentry;
         }
@@ -3346,75 +3346,75 @@ void BSTScatterTableBase_KillTable_MergeHandlePromoteFunctor(EntryTable* table, 
 
 // @f4 0x1412e6640  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy {
-struct HashEntry
+struct BSTScatterTableEntry_unsigned___int64_unsigned_int
 {
-    uint64_t key;
-    uint32_t value;
-    HashEntry* next;
+    uint64_t Key;
+    uint32_t Value;
+    BSTScatterTableEntry_unsigned___int64_unsigned_int* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_unsigned___int64_unsigned_int* pTerminator;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_uint64_uint(HashTable* table, HashEntry* entries);
+extern BSTScatterTableEntry_unsigned___int64_unsigned_int* BSTScatterTableKernel_GetNewEntry_uint64_uint(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned___int64_unsigned_int* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-inline void Construct(HashEntry* entry, const uint64_t* key, const uint32_t* value, HashEntry* next)
+inline void Construct(BSTScatterTableEntry_unsigned___int64_unsigned_int* entry, const uint64_t* key, const uint32_t* value, BSTScatterTableEntry_unsigned___int64_unsigned_int* next)
 {
-    entry->key = *key;
-    entry->value = *value;
-    entry->next = next;
+    entry->Key = *key;
+    entry->Value = *value;
+    entry->pNext = next;
 }
 
-inline HashEntry* Find(HashTable* table, HashEntry* start, const uint64_t* key)
+inline BSTScatterTableEntry_unsigned___int64_unsigned_int* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned___int64_unsigned_int* start, const uint64_t* key)
 {
-    HashEntry* entry = start;
+    BSTScatterTableEntry_unsigned___int64_unsigned_int* entry = start;
     do {
-        if (entry->key == *key) {
+        if (entry->Key == *key) {
             return entry;
         }
-        entry = entry->next;
-    } while (entry != table->chainEnd);
+        entry = entry->pNext;
+    } while (entry != table->pTerminator);
     return 0;
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
+bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned___int64_unsigned_int* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            Construct(phead, aKey, aValue, table->chainEnd);
-            --table->freeCount;
+        BSTScatterTableEntry_unsigned___int64_unsigned_int* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+        if (!phead->pNext) {
+            Construct(phead, aKey, aValue, table->pTerminator);
+            --table->uiFree;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, phead, aKey);
+            BSTScatterTableEntry_unsigned___int64_unsigned_int* found = Find(table, phead, aKey);
             if (found) {
-                found->value = *aValue;
+                found->Value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_uint64_uint(table, entries);
+                BSTScatterTableEntry_unsigned___int64_unsigned_int* pentry = BSTScatterTableKernel_GetNewEntry_uint64_uint(table, entries);
                 if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-                    HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
+                    BSTScatterTableEntry_unsigned___int64_unsigned_int* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == home) {
-                        Construct(pentry, aKey, aValue, phead->next);
-                        phead->next = pentry;
+                        Construct(pentry, aKey, aValue, phead->pNext);
+                        phead->pNext = pentry;
                     } else {
-                        while (home->next != phead) {
-                            home = home->next;
+                        while (home->pNext != phead) {
+                            home = home->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->next = pentry;
-                        Construct(phead, aKey, aValue, table->chainEnd);
+                        home->pNext = pentry;
+                        Construct(phead, aKey, aValue, table->pTerminator);
                     }
                     inserted = true;
                 }
@@ -3427,75 +3427,75 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy(HashTable* table, Has
 
 // @f4 0x1412e67b0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_uint64_bool_NoOpPreviousValueFunctor {
-struct HashEntry
+struct BSTScatterTableEntry_unsigned___int64_bool
 {
-    uint64_t key;
-    uint8_t value;
-    HashEntry* next;
+    uint64_t Key;
+    uint8_t Value;
+    BSTScatterTableEntry_unsigned___int64_bool* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_unsigned___int64_bool* pTerminator;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_uint64_bool(HashTable* table, HashEntry* entries);
+extern BSTScatterTableEntry_unsigned___int64_bool* BSTScatterTableKernel_GetNewEntry_uint64_bool(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned___int64_bool* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-inline void Fill(HashEntry* entry, HashEntry* next, const uint64_t* key, const uint8_t* value)
+inline void Fill(BSTScatterTableEntry_unsigned___int64_bool* entry, BSTScatterTableEntry_unsigned___int64_bool* next, const uint64_t* key, const uint8_t* value)
 {
-    entry->key = *key;
-    entry->value = *value;
-    entry->next = next;
+    entry->Key = *key;
+    entry->Value = *value;
+    entry->pNext = next;
 }
 
-inline HashEntry* Find(HashTable* table, HashEntry* start, const uint64_t* key)
+inline BSTScatterTableEntry_unsigned___int64_bool* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned___int64_bool* start, const uint64_t* key)
 {
-    HashEntry* entry = start;
+    BSTScatterTableEntry_unsigned___int64_bool* entry = start;
     do {
-        if (entry->key == *key) {
+        if (entry->Key == *key) {
             return entry;
         }
-        entry = entry->next;
-    } while (entry != table->chainEnd);
+        entry = entry->pNext;
+    } while (entry != table->pTerminator);
     return 0;
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_uint64_bool_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint8_t* aValue)
+bool BSTScatterTableKernel_SetAt_uint64_bool_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned___int64_bool* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint8_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            Fill(phead, table->chainEnd, aKey, aValue);
-            --table->freeCount;
+        BSTScatterTableEntry_unsigned___int64_bool* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+        if (!phead->pNext) {
+            Fill(phead, table->pTerminator, aKey, aValue);
+            --table->uiFree;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, phead, aKey);
+            BSTScatterTableEntry_unsigned___int64_bool* found = Find(table, phead, aKey);
             if (found) {
-                found->value = *aValue;
+                found->Value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_uint64_bool(table, entries);
+                BSTScatterTableEntry_unsigned___int64_bool* pentry = BSTScatterTableKernel_GetNewEntry_uint64_bool(table, entries);
                 if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-                    HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
+                    BSTScatterTableEntry_unsigned___int64_bool* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == home) {
-                        Fill(pentry, phead->next, aKey, aValue);
-                        phead->next = pentry;
+                        Fill(pentry, phead->pNext, aKey, aValue);
+                        phead->pNext = pentry;
                     } else {
-                        while (home->next != phead) {
-                            home = home->next;
+                        while (home->pNext != phead) {
+                            home = home->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->next = pentry;
-                        Fill(phead, table->chainEnd, aKey, aValue);
+                        home->pNext = pentry;
+                        Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -3512,7 +3512,7 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy(void* table, void* pT
 void BSTScatterTableBase_Rehash_uint64_uint(void* table); // src: PDB 1.10.155 (Rehash)
 void BSCRC32_GenerateCRC_uint64(unsigned int* crc, unsigned __int64 key, int seed); // src: PDB 1.10.155 (BSCRC32::GenerateCRC)
 
-struct ScatterTable
+struct BSTScatterTableBase
 {
     char reserved[0x20];
     void* pTable;
@@ -3521,7 +3521,7 @@ struct ScatterTable
     bool BSTScatterTableBase_SetAtImpl_uint64_uint_BSTScatterTableKernel(unsigned __int64* aKey, unsigned int* aValue, void* previousValue);
 };
 
-bool ScatterTable::BSTScatterTableBase_SetAtImpl_uint64_uint_BSTScatterTableKernel(unsigned __int64* aKey, unsigned int* aValue, void* arPreviousValue)
+bool BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_uint64_uint_BSTScatterTableKernel(unsigned __int64* aKey, unsigned int* aValue, void* arPreviousValue)
 {
     unsigned int crc;
     BSCRC32_GenerateCRC_uint64(&crc, *aKey, 0);
@@ -3690,22 +3690,22 @@ uint32_t GameScript_FindRefrObjVisitor_operator_call(FindRefrObjVisitor* p0, voi
 // @f4 0x1412e7050  game/script/BGSGameScriptHandlePolicy.cpp:371
 namespace ns_GameScript_FindUniqueIDVisitor_operator_call {
 struct Object;
-struct Object2;
+struct TESObjectREFR;
 struct Object3;
 struct Object4;
 struct NiRefObject;
 
 struct Object
 {
-    Object2* m0; // +0x0
-    int m8; // +0x8
-    unsigned char mc; // +0xc
+    TESObjectREFR* pRefr; // +0x0
+    int eResult; // +0x8
+    uint16_t usUniqueID; // +0xc
 };
 
-struct Object2
+struct TESObjectREFR
 {
     uint8_t pad0[0x14];
-    int m14; // +0x14
+    int iFormID; // +0x14
 };
 
 struct Object3
@@ -3741,19 +3741,19 @@ int GameScript_FindUniqueIDVisitor_operator_call(Object* apArg1, void* arExtra)
     poriginalRef = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(result, &poriginalRef);
     Object4* value6 = (Object4*)poriginalRef;
-    if (poriginalRef != 0 && poriginalRef->m14 == apArg1->m0->m14)
+    if (poriginalRef != 0 && poriginalRef->m14 == apArg1->pRefr->iFormID)
     {
         tmp3 = 0;
         void* value4 = poriginalRef;
-        ExtraDataList_GetUniqueID(arExtra, &apArg1->mc, &tmp3);
-        apArg1->m8 = 0;
+        ExtraDataList_GetUniqueID(arExtra, &apArg1->usUniqueID, &tmp3);
+        apArg1->eResult = 0;
         value6 = (Object4*)value4;
     }
-    int value11 = apArg1->m8;
+    int value11 = apArg1->eResult;
     if (value6 != 0)
     {
         NiRefObject* sub = (NiRefObject*)&value6->m20;
-        int value8 = apArg1->m8;
+        int value8 = apArg1->eResult;
         long result4 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result4 - 1) & 0x3ff) == 0)
         {
@@ -4190,18 +4190,18 @@ namespace ns_BSTArray_Add_BSInputEnableLayer {
 // An object with an intrusive reference count at +4.
 struct BSInputEnableLayer {
     uint32_t uiLayerID;
-    volatile long m_refCount;
+    volatile long uiRefCount;
 };
 
 // A smart pointer to such an object: copying it takes a reference.
-struct CountedPointer {
-    BSInputEnableLayer* m_object;
+struct BSTSmartPointer_BSInputEnableLayer {
+    BSInputEnableLayer* pPtr;
 
-    CountedPointer(const CountedPointer& a_rhs) :
-        m_object(a_rhs.m_object)
+    BSTSmartPointer_BSInputEnableLayer(const BSTSmartPointer_BSInputEnableLayer& a_rhs) :
+        pPtr(a_rhs.pPtr)
     {
-        if (a_rhs.m_object)
-            _InterlockedIncrement(&a_rhs.m_object->m_refCount);
+        if (a_rhs.pPtr)
+            _InterlockedIncrement(&a_rhs.pPtr->uiRefCount);
     }
 };
 
@@ -4210,16 +4210,16 @@ struct CountedPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    uint32_t BSTArray_Add_BSInputEnableLayer(const CountedPointer& a_item);
+    uint32_t BSTArray_Add_BSInputEnableLayer(const BSTSmartPointer_BSInputEnableLayer& a_item);
 };
 
 // Appends a copy of a_item (taking a reference); returns its index, or -1 when the array could not grow.
-uint32_t CountedPointerArray::BSTArray_Add_BSInputEnableLayer(const CountedPointer& aValue)
+uint32_t CountedPointerArray::BSTArray_Add_BSInputEnableLayer(const BSTSmartPointer_BSInputEnableLayer& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(CountedPointer));
+    uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(BSTSmartPointer_BSInputEnableLayer));
     if (index != 0xFFFFFFFF)
-        new (static_cast<CountedPointer*>(allocator.data) + index) CountedPointer(aValue);
+        new (static_cast<BSTSmartPointer_BSInputEnableLayer*>(allocator.data) + index) BSTSmartPointer_BSInputEnableLayer(aValue);
     return index;
 }
 }   // namespace ns_BSTArray_Add_BSInputEnableLayer
@@ -4320,19 +4320,19 @@ void BSTScatterTableHeapAllocator_Deallocate_uint64_bool(void*, void* apBlock)
 
 // @f4 0x1412e7900  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_2 {
-struct HashTable {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    TableEntry* sentinel;
+    TableEntry* pTerminator;
 
     TableEntry* BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
+TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
+        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
         if (entry && entry->next) {
             uint64_t k = aKey;
             do {
@@ -4341,7 +4341,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_2(T
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != sentinel);
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -4350,19 +4350,19 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_2(T
 
 // @f4 0x1412e7960  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_bool_BGSGameScriptHandlePolicy_2 {
-struct HashTable {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    TableEntry* sentinel;
+    TableEntry* pTerminator;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_bool_BGSGameScriptHandlePolicy_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_bool_BGSGameScriptHandlePolicy_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
+TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_bool_BGSGameScriptHandlePolicy_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
+        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
         if (entry && entry->next) {
             uint64_t k = aKey;
             do {
@@ -4371,7 +4371,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != sentinel);
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -4411,19 +4411,19 @@ bool BSTScatterTableBase_GetAtImpl_uint64_uint(uint8_t* self, const uint64_t* ke
 
 // @f4 0x1412e7a60  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_uint64_bool {
-struct Node {
-    uint64_t key;
-    uint8_t val;
-    Node* next;
+struct BSTScatterTableEntry_unsigned___int64_bool {
+    uint64_t Key;
+    uint8_t Value;
+    BSTScatterTableEntry_unsigned___int64_bool* pNext;
 };
 
-struct Map {
+struct BSTScatterTableBase {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t unk08;
-    Node* end;
+    BSTScatterTableEntry_unsigned___int64_bool* pTerminator;
     uint64_t unk18;
-    Node* buckets;
+    BSTScatterTableEntry_unsigned___int64_bool* pTable;
 
     bool BSTScatterTableBase_GetAtImpl_uint64_bool(const uint64_t* key, uint8_t* outVal);
 };
@@ -4432,25 +4432,25 @@ extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-bool Map::BSTScatterTableBase_GetAtImpl_uint64_bool(const uint64_t* aKey, uint8_t* aValue) {
+bool BSTScatterTableBase::BSTScatterTableBase_GetAtImpl_uint64_bool(const uint64_t* aKey, uint8_t* aValue) {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    Node* found = 0;
-    if (buckets) {
-        Node* nd = &buckets[(capacity - 1) & hash];
-        if (nd && nd->next) {
+    BSTScatterTableEntry_unsigned___int64_bool* found = 0;
+    if (pTable) {
+        BSTScatterTableEntry_unsigned___int64_bool* nd = &pTable[(uiSize - 1) & hash];
+        if (nd && nd->pNext) {
             do {
-                if (nd->key == *aKey) {
+                if (nd->Key == *aKey) {
                     found = nd;
                     break;
                 }
-                nd = nd->next;
-            } while (nd && nd != end);
+                nd = nd->pNext;
+            } while (nd && nd != pTerminator);
         }
     }
     bool ok = (found != 0);
     if (ok) {
-        *aValue = found->val;
+        *aValue = found->Value;
     }
     return ok;
 }
@@ -4459,36 +4459,36 @@ bool Map::BSTScatterTableBase_GetAtImpl_uint64_bool(const uint64_t* aKey, uint8_
 // @f4 0x1412e7b20  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_uint64_uint {
 // BSTScatterTableEntry<unsigned___int64, uint>: one slot of the hash table.
-struct UInt64UintEntry {
-    uint64_t key;
-    uint32_t value;
-    UInt64UintEntry* next;
+struct BSTScatterTableEntry_unsigned___int64_unsigned_int {
+    uint64_t Key;
+    uint32_t Value;
+    BSTScatterTableEntry_unsigned___int64_unsigned_int* pNext;
 };
 
 // BSTScatterTableKernel for keys unsigned___int64 and values uint: the counts of a hash table.
-struct UInt64UintEntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    UInt64UintEntry* GetNewEntry(UInt64UintEntry* entries);
+    BSTScatterTableEntry_unsigned___int64_unsigned_int* GetNewEntry(BSTScatterTableEntry_unsigned___int64_unsigned_int* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UInt64UintEntry* UInt64UintEntryKernel::GetNewEntry(UInt64UintEntry* apTable)
+BSTScatterTableEntry_unsigned___int64_unsigned_int* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry_unsigned___int64_unsigned_int* apTable)
 {
-    UInt64UintEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    BSTScatterTableEntry_unsigned___int64_unsigned_int* presult = nullptr;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -4497,36 +4497,36 @@ UInt64UintEntry* UInt64UintEntryKernel::GetNewEntry(UInt64UintEntry* apTable)
 // @f4 0x1412e7b80  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_uint64_bool {
 // BSTScatterTableEntry<unsigned___int64, bool>: one slot of the hash table.
-struct UInt64BoolEntry {
-    uint64_t key;
-    bool value;
-    UInt64BoolEntry* next;
+struct BSTScatterTableEntry_unsigned___int64_bool {
+    uint64_t Key;
+    bool Value;
+    BSTScatterTableEntry_unsigned___int64_bool* pNext;
 };
 
 // BSTScatterTableKernel for keys unsigned___int64 and values bool: the counts of a hash table.
-struct UInt64BoolEntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    UInt64BoolEntry* GetNewEntry(UInt64BoolEntry* entries);
+    BSTScatterTableEntry_unsigned___int64_bool* GetNewEntry(BSTScatterTableEntry_unsigned___int64_bool* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UInt64BoolEntry* UInt64BoolEntryKernel::GetNewEntry(UInt64BoolEntry* apTable)
+BSTScatterTableEntry_unsigned___int64_bool* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry_unsigned___int64_bool* apTable)
 {
-    UInt64BoolEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    BSTScatterTableEntry_unsigned___int64_bool* presult = nullptr;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -4633,25 +4633,25 @@ void* BSTScatterTableEntry_QKey_uint64_bool(void* value)
 
 // @f4 0x1412e7dc0  bscore/bsthashmap.h:309
 namespace ns_BSTHashMapBase_QSize_uint64_bool {
-struct Obj {
+struct BSTHashMapBase {
     char m_pad_0x0[0xc];
-    int m_a;
-    int m_b;
+    int uiSize;
+    int uiFree;
 };
-int BSTHashMapBase_QSize_uint64_bool(Obj* self) { return self->m_a - self->m_b; }
+int BSTHashMapBase_QSize_uint64_bool(BSTHashMapBase* self) { return self->uiSize - self->uiFree; }
 }   // namespace ns_BSTHashMapBase_QSize_uint64_bool
 
 // @f4 0x1412e7dd0  bscore/BSTScatterTable.h:1243
 namespace ns_BSTScatterTableBase_QSizeImpl_uint64_bool {
-struct Record
+struct BSTScatterTableBase
 {
     unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
+    unsigned int uiSize;
+    unsigned int uiFree;
 };
-unsigned int BSTScatterTableBase_QSizeImpl_uint64_bool(const Record* record)
+unsigned int BSTScatterTableBase_QSizeImpl_uint64_bool(const BSTScatterTableBase* record)
 {
-    return record->unk04 - record->unk08;
+    return record->uiSize - record->uiFree;
 }
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_uint64_bool
 
@@ -4690,69 +4690,69 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_ui
 // @f4 0x1412e7e00  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_unsigned_int_QValue {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    uint32_t Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_unsigned_int64_unsigned_int_QValue(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_unsigned_int_QValue
 
 // @f4 0x1412e7e10  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_bool_QValue {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+struct BSTScatterTableDefaultKVStorage_unsigned___int64_bool {
+    uint64_t Key;
+    uint8_t Value;
 };
 
-void* BSTScatterTableDefaultKVStorage_unsigned_int64_bool_QValue(UnkObject* self) {
-    return &self->unk08;
+void* BSTScatterTableDefaultKVStorage_unsigned_int64_bool_QValue(BSTScatterTableDefaultKVStorage_unsigned___int64_bool* self) {
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_bool_QValue
 
 // @f4 0x1412e7e20  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_uint64_uint {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    uint32_t Value;
 };
 
 void* BSTScatterTableEntry_QValue_uint64_uint(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_uint64_uint
 
 // @f4 0x1412e7e30  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_uint64_bool {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+struct BSTScatterTableEntry_unsigned___int64_bool {
+    uint64_t Key;
+    uint8_t Value;
 };
 
-void* BSTScatterTableEntry_QValue_uint64_bool(UnkObject* self) {
-    return &self->unk08;
+void* BSTScatterTableEntry_QValue_uint64_bool(BSTScatterTableEntry_unsigned___int64_bool* self) {
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_uint64_bool
 
 // @f4 0x1412e7e40  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_uint64_uint {
-struct ScatterEntry
+struct BSTScatterTableEntry_unsigned___int64_unsigned_int
 {
-	void* key;
+	void* Key;
 	void* value;
-	ScatterEntry* next;
+	BSTScatterTableEntry_unsigned___int64_unsigned_int* pNext;
 };
 
-struct ScatterTable
+struct BSTScatterTableBase
 {
 	uint32_t unk00;
-	uint32_t capacity;
-	uint32_t freeCount;
-	uint32_t freeOffset;
-	ScatterEntry* sentinel;
+	uint32_t uiSize;
+	uint32_t uiFree;
+	uint32_t uiLastFree;
+	BSTScatterTableEntry_unsigned___int64_unsigned_int* pTerminator;
 	void* unk18;
-	ScatterEntry* entries;
+	BSTScatterTableEntry_unsigned___int64_unsigned_int* pTable;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4762,43 +4762,43 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_2(BSTScatterTableBase* table, BSTScatterTableEntry_unsigned___int64_unsigned_int* entries, uint32_t hash, BSTScatterTableEntry_unsigned___int64_unsigned_int* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_uint64_uint(ScatterTable* table)
+void BSTScatterTableBase_Rehash_uint64_uint(BSTScatterTableBase* table)
 {
-	uint32_t oldCapacity = table->capacity;
-	ScatterEntry* poldTable = table->entries;
+	uint32_t oldCapacity = table->uiSize;
+	BSTScatterTableEntry_unsigned___int64_unsigned_int* poldTable = table->pTable;
 	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	ScatterEntry* entries = static_cast<ScatterEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(ScatterEntry), 0, false));
-	table->capacity = newCapacity;
-	table->freeCount = newCapacity;
-	table->entries = entries;
-	table->freeOffset = newCapacity;
+	BSTScatterTableEntry_unsigned___int64_unsigned_int* entries = static_cast<BSTScatterTableEntry_unsigned___int64_unsigned_int*>(
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry_unsigned___int64_unsigned_int), 0, false));
+	table->uiSize = newCapacity;
+	table->uiFree = newCapacity;
+	table->pTable = entries;
+	table->uiLastFree = newCapacity;
 	if (entries)
 	{
-		ScatterEntry* slot = entries;
+		BSTScatterTableEntry_unsigned___int64_unsigned_int* slot = entries;
 		for (uint32_t n = newCapacity; n != 0; --n)
 		{
-			slot->next = NULL;
+			slot->pNext = NULL;
 			++slot;
 		}
 	}
 	if (!poldTable)
 		return;
-	ScatterEntry* pentry = poldTable;
+	BSTScatterTableEntry_unsigned___int64_unsigned_int* pentry = poldTable;
 	uint32_t uioldsize = oldCapacity;
 	while (uioldsize)
 	{
 		--uioldsize;
-		if (pentry->next)
+		if (pentry->pNext)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-			BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_2(table, table->entries, hash, pentry);
+			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
+			BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_2(table, table->pTable, hash, pentry);
 		}
 		++pentry;
 	}
@@ -4810,22 +4810,22 @@ void BSTScatterTableBase_Rehash_uint64_uint(ScatterTable* table)
 
 // @f4 0x1412e7f50  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_uint64_bool {
-struct ScatterEntry
+struct BSTScatterTableEntry_unsigned___int64_bool
 {
-	void* key;
+	void* Key;
 	void* value;
-	ScatterEntry* next;
+	BSTScatterTableEntry_unsigned___int64_bool* pNext;
 };
 
-struct ScatterTable
+struct BSTScatterTableBase
 {
 	uint32_t unk00;
-	uint32_t capacity;
-	uint32_t freeCount;
-	uint32_t freeOffset;
-	ScatterEntry* sentinel;
+	uint32_t uiSize;
+	uint32_t uiFree;
+	uint32_t uiLastFree;
+	BSTScatterTableEntry_unsigned___int64_bool* pTerminator;
 	void* unk18;
-	ScatterEntry* entries;
+	BSTScatterTableEntry_unsigned___int64_bool* pTable;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4835,43 +4835,43 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_uint64_bool_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSTScatterTableKernel_SetAt_uint64_bool_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, BSTScatterTableEntry_unsigned___int64_bool* entries, uint32_t hash, BSTScatterTableEntry_unsigned___int64_bool* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_uint64_bool(ScatterTable* table)
+void BSTScatterTableBase_Rehash_uint64_bool(BSTScatterTableBase* table)
 {
-	uint32_t oldCapacity = table->capacity;
-	ScatterEntry* poldTable = table->entries;
+	uint32_t oldCapacity = table->uiSize;
+	BSTScatterTableEntry_unsigned___int64_bool* poldTable = table->pTable;
 	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	ScatterEntry* entries = static_cast<ScatterEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(ScatterEntry), 0, false));
-	table->capacity = newCapacity;
-	table->freeCount = newCapacity;
-	table->entries = entries;
-	table->freeOffset = newCapacity;
+	BSTScatterTableEntry_unsigned___int64_bool* entries = static_cast<BSTScatterTableEntry_unsigned___int64_bool*>(
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry_unsigned___int64_bool), 0, false));
+	table->uiSize = newCapacity;
+	table->uiFree = newCapacity;
+	table->pTable = entries;
+	table->uiLastFree = newCapacity;
 	if (entries)
 	{
-		ScatterEntry* slot = entries;
+		BSTScatterTableEntry_unsigned___int64_bool* slot = entries;
 		for (uint32_t n = newCapacity; n != 0; --n)
 		{
-			slot->next = NULL;
+			slot->pNext = NULL;
 			++slot;
 		}
 	}
 	if (!poldTable)
 		return;
-	ScatterEntry* pentry = poldTable;
+	BSTScatterTableEntry_unsigned___int64_bool* pentry = poldTable;
 	uint32_t uioldsize = oldCapacity;
 	while (uioldsize)
 	{
 		--uioldsize;
-		if (pentry->next)
+		if (pentry->pNext)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-			BSTScatterTableKernel_SetAt_uint64_bool_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
+			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
+			BSTScatterTableKernel_SetAt_uint64_bool_BSTScatterTableHeapAllocator(table, table->pTable, hash, pentry);
 		}
 		++pentry;
 	}
@@ -5034,54 +5034,54 @@ bool BSTScatterTableKernel_Remove_uint64_bool(ScatterTable64* table, ScatterTabl
 namespace ns_BSTScatterTableBase_RemoveAtImpl_bool {
 // Real name (PC PDB 2019): BSTScatterTableBase<...>::RemoveAtImpl  // src: PC_PDB_2019 0x1412e8220
 
-struct ScatterEntry
+struct BSTScatterTableEntry_unsigned___int64_bool
 {
     unsigned __int64 Key;
     bool Value;
-    ScatterEntry* pNext;
+    BSTScatterTableEntry_unsigned___int64_bool* pNext;
 };
 
-struct ScatterIterator
+struct BSTScatterTableBase_Iterator
 {
-    ScatterEntry* pCurr;
-    const ScatterEntry* pEnd;
+    BSTScatterTableEntry_unsigned___int64_bool* pCurr;
+    const BSTScatterTableEntry_unsigned___int64_bool* pEnd;
 };
 
-struct ScatterTable
+struct BSTScatterTableBase
 {
     char gap0;
     unsigned int uiSize;
     unsigned int uiFree;
     unsigned int uiLastFree;
-    ScatterEntry* pTerminator;
+    BSTScatterTableEntry_unsigned___int64_bool* pTerminator;
     char gap18[8];
-    ScatterEntry* pTable;
+    BSTScatterTableEntry_unsigned___int64_bool* pTable;
 };
 
 extern "C" void BSCRC32_GenerateCRC_uint64(unsigned int* crc, unsigned __int64 key, unsigned int len);
 
-static bool IsEmpty(const ScatterEntry* cur, const ScatterEntry* end)
+static bool IsEmpty(const BSTScatterTableEntry_unsigned___int64_bool* cur, const BSTScatterTableEntry_unsigned___int64_bool* end)
 {
     return cur < end && cur->pNext == nullptr;
 }
 
-ScatterIterator* BSTScatterTableBase_RemoveAtImpl_bool(ScatterTable* table, ScatterIterator* result, const ScatterIterator* aWhere)
+BSTScatterTableBase_Iterator* BSTScatterTableBase_RemoveAtImpl_bool(BSTScatterTableBase* table, BSTScatterTableBase_Iterator* result, const BSTScatterTableBase_Iterator* aWhere)
 {
-    ScatterEntry* pCurr = aWhere->pCurr;
+    BSTScatterTableEntry_unsigned___int64_bool* pCurr = aWhere->pCurr;
     if (pCurr == nullptr)
         goto label15;
 
-    ScatterEntry* pNext = pCurr->pNext;
+    BSTScatterTableEntry_unsigned___int64_bool* pNext = pCurr->pNext;
     if (pNext != nullptr)
     {
         if (pNext == table->pTerminator)
         {
             unsigned int aiCRC;
             BSCRC32_GenerateCRC_uint64(&aiCRC, pCurr->Key, 0);
-            ScatterEntry* pprev = &table->pTable[aiCRC & (unsigned __int64)(table->uiSize - 1)];
+            BSTScatterTableEntry_unsigned___int64_bool* pprev = &table->pTable[aiCRC & (unsigned __int64)(table->uiSize - 1)];
             if (pprev != pCurr)
             {
-                ScatterEntry** link = &pprev->pNext;
+                BSTScatterTableEntry_unsigned___int64_bool** link = &pprev->pNext;
                 if (pprev->pNext != pCurr)
                 {
                     bool found;
@@ -5114,7 +5114,7 @@ ScatterIterator* BSTScatterTableBase_RemoveAtImpl_bool(ScatterTable* table, Scat
     while (IsEmpty(pCurr, aWhere->pEnd))
         ++pCurr;
 label15:
-    const ScatterEntry* pEnd = aWhere->pEnd;
+    const BSTScatterTableEntry_unsigned___int64_bool* pEnd = aWhere->pEnd;
     result->pCurr = pCurr;
     result->pEnd = pEnd;
     return result;
@@ -5151,34 +5151,34 @@ bool BSTScatterTableBase_RemoveImpl_uint64_bool(HashMap* a_map, void** aKey)
 
 // @f4 0x1412e8400  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_2 {
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_uint64_uint(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_uint64_uint(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_uint64_uint(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -5190,7 +5190,7 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_2(ScatterTable* table
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -5201,34 +5201,34 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_2(ScatterTable* table
 
 // @f4 0x1412e8550  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_uint64_bool_BSTScatterTableHeapAllocator {
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_uint64_bool(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_uint64_bool(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_uint64_bool_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_uint64_bool_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_uint64_bool(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -5240,7 +5240,7 @@ bool BSTScatterTableKernel_SetAt_uint64_bool_BSTScatterTableHeapAllocator(Scatte
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }

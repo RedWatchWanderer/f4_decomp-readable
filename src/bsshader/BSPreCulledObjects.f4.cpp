@@ -18,8 +18,8 @@ class NiAVObject;
 template <class T1, class T2>
 struct BSTTuple
 {
-    T1 first;
-    T2 second;
+    T1 First;
+    T2 Second;
 };
 
 typedef BSTTuple<void (*)(void*, bool), void*> VisibilityCallback;
@@ -74,7 +74,7 @@ void BSPreCulledObjects::AddVisibilityCallBackForObj(NiAVObject* apObj, const Vi
     if (BSPreCulledObjects_bUsePreCulledObjects_uValue_str)
     {
         BSAutoLock<BSSpinLock> lock(BSPreCulledObjects_CallbackMapsLock);
-        if (arCallback.first)
+        if (arCallback.First)
         {
             unsigned int uiHash = BSTScatterTableDefaultHashPolicy<NiAVObject*>()(pObj);
             LocalNoOpPreviousValueFunctor functor;
@@ -352,16 +352,16 @@ void BSPreCulledObjects::TriggerAllVisibilityCallbacks()
 namespace ns_BSTScatterTableKernel_SetAt_BSTTuple_bool_NoOpPreviousValueFunctor {
 struct ValT { uint64_t a; uint64_t b; ValT(const ValT& o) : a(o.a), b(o.b) {} ValT& operator=(const ValT& o) { if (&o != this) { a = o.a; b = o.b; } return *this; } };
 
-struct ScatterEntry {
-    uint32_t key;
-    ValT value;
-    ScatterEntry* next;
-    ScatterEntry(const uint32_t& newKey, const ValT& newValue, ScatterEntry* nextEntry)
-        : key(newKey), value(newValue), next(nextEntry) {}
+struct BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void {
+    uint32_t Key;
+    ValT Value;
+    BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void* pNext;
+    BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void(const uint32_t& newKey, const ValT& newValue, BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void* nextEntry)
+        : Key(newKey), Value(newValue), pNext(nextEntry) {}
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSTTuple_bool(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void* BSTScatterTableKernel_GetNewEntry_BSTTuple_bool(ScatterTable* table, BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 struct ScatterTable {
@@ -369,45 +369,45 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const ValT* value);
+    BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void* sentinel;
+    bool SetAt(BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void* entries, uint32_t hash, const uint32_t* key, const ValT* value);
 };
 
 // src: PC_PDB_2019 0x14280b6d0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const ValT* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void* entries, uint32_t auiHashValue, const uint32_t* aKey, const ValT* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void* entry = &entries[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
+            new (entry) BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void* cur = entry;
             do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
+                if (cur->Key == *aKey) {
+                    cur->Value = *aValue;
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTTuple_bool(this, entries);
+                BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTTuple_bool(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
+                    BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                        new (freeEntry) BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void(*aKey, *aValue, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
-                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void), entry, sizeof(BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void));
+                        home->pNext = freeEntry;
+                        new (entry) BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -422,16 +422,16 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
 namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_BSTTuple_bool_NoOpPreviousValueFunctor {
 struct ValT { uint64_t a; uint64_t b; ValT(const ValT& o) : a(o.a), b(o.b) {} ValT& operator=(const ValT& o) { if (&o != this) { a = o.a; b = o.b; } return *this; } };
 
-struct ScatterEntry {
-    uint64_t key;
-    ValT value;
-    ScatterEntry* next;
-    ScatterEntry(const uint64_t& newKey, const ValT& newValue, ScatterEntry* nextEntry)
-        : key(newKey), value(newValue), next(nextEntry) {}
+struct BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void {
+    uint64_t Key;
+    ValT Value;
+    BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void* pNext;
+    BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void(const uint64_t& newKey, const ValT& newValue, BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void* nextEntry)
+        : Key(newKey), Value(newValue), pNext(nextEntry) {}
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTTuple(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void* BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTTuple(ScatterTable* table, BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct ScatterTable {
@@ -439,45 +439,45 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const ValT* value);
+    BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void* sentinel;
+    bool SetAt(BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void* entries, uint32_t hash, const uint64_t* key, const ValT* value);
 };
 
 // src: PC_PDB_2019 0x14280b870
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const ValT* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void* entries, uint32_t auiHashValue, const uint64_t* aKey, const ValT* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void* entry = &entries[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
+            new (entry) BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void* cur = entry;
             do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
+                if (cur->Key == *aKey) {
+                    cur->Value = *aValue;
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTTuple(this, entries);
+                BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void* freeEntry = BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTTuple(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
+                    BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                        new (freeEntry) BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void(*aKey, *aValue, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
-                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void), entry, sizeof(BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void));
+                        home->pNext = freeEntry;
+                        new (entry) BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }

@@ -112,9 +112,9 @@ public:
   virtual void SerializeChanges(void *, bool);
   virtual unsigned char GetType();
   virtual void ValueChanged();
-  unsigned id;
-  bool dirtyGame, dirtyCompanion;
-  PipboyValue *parent;
+  unsigned uiId;
+  bool IsDirtyToGame, IsDirtyToCompanion;
+  PipboyValue *pParentValue;
 };
 template <class T> class PipboyPrimitiveValue : public PipboyValue {
 public:

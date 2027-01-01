@@ -23,12 +23,12 @@ private:
 class hkbGeneratorOutput {
 public:
   struct OutputSetup {
-    int m_numPoseLocal;
-    int m_a, m_b, m_c, m_d;
+    int m_numBones;
+    int m_numRagdollBones, m_numAttributes, m_numHands, m_numFloatSlots;
     int m_numTracks;
-    hkArray<int> m_extra;
-    int m_e;
-    OutputSetup() throw() : m_numPoseLocal(1), m_a(0), m_b(0), m_c(0), m_d(0), m_numTracks(0x15), m_e(0) {}
+    hkArray<int> m_enabledTracks_m_storage_m_words;
+    int m_enabledTracks_m_storage_m_numBits;
+    OutputSetup() throw() : m_numBones(1), m_numRagdollBones(0), m_numAttributes(0), m_numHands(0), m_numFloatSlots(0), m_numTracks(0x15), m_enabledTracks_m_storage_m_numBits(0) {}
     ~OutputSetup() throw() {}
   };
   hkbGeneratorOutput(const OutputSetup &setup) throw();
@@ -91,7 +91,7 @@ struct hkbEventQueue {
 class hkaSkeleton;
 struct hkbCharacterSetup {
   char m_pad[0x20];
-  hkaSkeleton* m_skeleton;
+  hkaSkeleton* m_animationSkeleton;
 };
 
 class hkbCharacter {
@@ -136,7 +136,7 @@ private:
 void hkbWorld::singleStepCharacter(hkbCharacter *character, hkReal deltaTime) {
   hkbBehaviorGraph *behavior = character->m_behaviorGraph;
   hkbRagdollDriver *ragdollDriver = character->m_ragdollDriver;
-  if (!character->m_setup->m_skeleton || !behavior) return;
+  if (!character->m_setup->m_animationSkeleton || !behavior) return;
   hkbContext context(character, m_physicsInterface, m_attachmentManager);
   bool wasActive = true;
   if (!behavior->m_isActive) {

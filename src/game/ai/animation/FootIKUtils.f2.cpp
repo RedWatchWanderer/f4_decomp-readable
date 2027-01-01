@@ -23,9 +23,9 @@ struct hkbCharacterSetup {
 class BShkbAnimationGraph {
 public:
   char characterState[0x220];
-  hkbFootIkDriver *footIKDriver;
+  hkbFootIkDriver *CharacterInstance_m_footIkDriver;
   char graphState[0x18];
-  hkbCharacterSetup *character;
+  hkbCharacterSetup *CharacterInstance_m_setup;
   char controls[0x181];
   bool bFootIKEnabled;
 };
@@ -63,8 +63,8 @@ struct FootIKUtilFunctor {
 BSContainer::ForEachResult
 FootIKUtilFunctor::operator()(BShkbAnimationGraph &arhkbGraph) {
   if (arhkbGraph.bFootIKEnabled) {
-    if (arhkbGraph.character && arhkbGraph.character->m_data &&
-        arhkbGraph.character->m_data->footIKInfo && arhkbGraph.footIKDriver) {
+    if (arhkbGraph.CharacterInstance_m_setup && arhkbGraph.CharacterInstance_m_setup->m_data &&
+        arhkbGraph.CharacterInstance_m_setup->m_data->footIKInfo && arhkbGraph.CharacterInstance_m_footIkDriver) {
       bool bdisableFootIK = false;
       float fspeed = 0;
       if (BShkbAnimationGraph_GetVariableImpl_bool(&arhkbGraph, humanoidFootIKDisableNameSC, bdisableFootIK)) {
@@ -80,13 +80,13 @@ FootIKUtilFunctor::operator()(BShkbAnimationGraph &arhkbGraph) {
           if (fspeed >= 200.f)
             BShkbAnimationGraph_SetVariableImpl_float(&arhkbGraph, footIKPlantedGainSC, 0.7f);
         }
-        hkbFootIkDriver_setDisabled(arhkbGraph.footIKDriver, bdisableFootIK);
+        hkbFootIkDriver_setDisabled(arhkbGraph.CharacterInstance_m_footIkDriver, bdisableFootIK);
       }
       if (!bdisableFootIK) {
         hkVector4f hkFootIKError;
         hkFootIKError.m_quad = g_vectorfConstants_2_m128_f32_0;
-        hkbFootIkDriver_getErrorOutTranslation(arhkbGraph.footIKDriver, hkFootIKError);
-        hkbFootIkDriver_getAlignWithGroundRotation(arhkbGraph.footIKDriver, FootIKAlignment);
+        hkbFootIkDriver_getErrorOutTranslation(arhkbGraph.CharacterInstance_m_footIkDriver, hkFootIKError);
+        hkbFootIkDriver_getAlignWithGroundRotation(arhkbGraph.CharacterInstance_m_footIkDriver, FootIKAlignment);
         if (fspeed < 200.f) {
           float curGain = 0;
           BShkbAnimationGraph_GetVariableImpl_float(&arhkbGraph, footIKPlantedGainSC, curGain);
@@ -103,7 +103,7 @@ FootIKUtilFunctor::operator()(BShkbAnimationGraph &arhkbGraph) {
           BShkbAnimationGraph_SetVariableImpl_float(&arhkbGraph, footIKPlantedGainSC, curGain);
         }
         _mm_store_ps(&FootIKError.x, hkFootIKError.m_quad);
-        bHitSomething = arhkbGraph.footIKDriver->getHitSomething();
+        bHitSomething = arhkbGraph.CharacterInstance_m_footIkDriver->getHitSomething();
         bTranslError = true;
         bRotError = true;
       }

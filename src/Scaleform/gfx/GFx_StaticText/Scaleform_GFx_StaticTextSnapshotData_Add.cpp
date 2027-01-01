@@ -249,7 +249,7 @@ class LineBuffer
 public:
     inline LineBufferIterator Begin();
     Line** Lines;
-    UPInt  LinesSize;
+    UPInt  Lines_Data_Size;
 };
 
 inline LineBufferIterator::LineBufferIterator(LineBuffer& lb) :
@@ -257,13 +257,13 @@ inline LineBufferIterator::LineBufferIterator(LineBuffer& lb) :
 inline LineBufferIterator LineBuffer::Begin() { return LineBufferIterator(*this); }
 inline LineBufferIterator& LineBufferIterator::operator++()
 {
-    if (CurrentPos < pLineBuffer->LinesSize)
+    if (CurrentPos < pLineBuffer->Lines_Data_Size)
         ++CurrentPos;
     return *this;
 }
 inline bool LineBufferIterator::IsFinished() const
 {
-    return !pLineBuffer || CurrentPos >= pLineBuffer->LinesSize || (int)CurrentPos < 0;
+    return !pLineBuffer || CurrentPos >= pLineBuffer->Lines_Data_Size || (int)CurrentPos < 0;
 }
 inline Line& LineBufferIterator::operator*() const
 {

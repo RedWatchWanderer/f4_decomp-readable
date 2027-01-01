@@ -149,8 +149,8 @@ extern void BSResource_EntryQueue_Push_NiTexture(void *self, EntryBase *apEntry)
 
 struct EntryQueue {
     size_t lock;
-    EntryBase *head;
-    EntryBase **tail;
+    EntryBase *pHead;
+    EntryBase **ppTail;
 };
 struct ReleaseQueueSet {
     EntryQueue Buckets[64];
@@ -217,8 +217,8 @@ namespace BSTextureDB {
 struct DBTraits {
     class ArgsType {
       public:
-        unsigned uiLevel;
-        bool bEnvironment, bReplicate, bIsDDX, bIsSRGB, bAllowDegrade;
+        unsigned uiLoadLevel;
+        bool bIsCubeMap, bReplicateCubeMap, bIsDDX, bIsSRGB, AllowDegrade;
     };
 };
 // @f4-second-body 0x141c95ac0
@@ -226,7 +226,7 @@ void BSTextureDB_DBTraits_Create(StreamPtr &arpStream, const char *apNameText, c
                    TexturePtr &arpTexture) {
     MemoryContextScope context(64);
     unsigned level = NiTexture::QLoadLevel();
-    NiTexture::SetLoadLevel(aArgs.uiLevel);
+    NiTexture::SetLoadLevel(aArgs.uiLoadLevel);
     if (!apNameText || !*apNameText) {
         BSFixedString name;
         if (arpStream.pPtr->DoGetName(name))
@@ -234,7 +234,7 @@ void BSTextureDB_DBTraits_Create(StreamPtr &arpStream, const char *apNameText, c
     }
     bool ddx = aArgs.bIsDDX;
     bool srgb = aArgs.bIsSRGB;
-    bool degrade = aArgs.bAllowDegrade;
+    bool degrade = aArgs.AllowDegrade;
     NiTexture *texture = NiTexture::Create(arpStream, apNameText, ddx, srgb, degrade);
     NiTexture *old = arpTexture.m_pObject;
     if (old != texture) {

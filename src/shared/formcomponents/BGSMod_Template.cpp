@@ -201,18 +201,18 @@ struct Data;
 struct Item
 {
 	char pad00[0x28];
-	unsigned __int64 u28;
+	unsigned __int64 pNameKeywordA;
 	char pad30[0x4];
-	unsigned char u34;
+	unsigned char cKeywords;
     void SetName(Data* apArg1);
 };
 
 struct Data
 {
 	char pad00[0x18];
-	unsigned __int64 u18;
+	unsigned __int64 pNameKeywordA;
 	char pad20[0x8];
-	unsigned char u28;
+	unsigned char cKeywords;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -221,22 +221,22 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void Item::SetName(Data* arData)
 {
-	unsigned __int64 u282 = u28;
-	u34 = 0;
+	unsigned __int64 u282 = pNameKeywordA;
+	cKeywords = 0;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u282, false);
-	u28 = 0;
-	unsigned char u283 = arData->u28;
+	pNameKeywordA = 0;
+	unsigned char u283 = arData->cKeywords;
 	if ((unsigned char)u283)
 	{
-	u34 = (unsigned char)u283;
-	unsigned __int64 u182 = arData->u18;
-	u28 = u182;
-	arData->u18 = 0;
-	arData->u28 = 0;
+	cKeywords = (unsigned char)u283;
+	unsigned __int64 u182 = arData->pNameKeywordA;
+	pNameKeywordA = u182;
+	arData->pNameKeywordA = 0;
+	arData->cKeywords = 0;
 	}
 }
 }   // namespace ns_BGSMod_Template_Item_SetName
@@ -279,7 +279,7 @@ class Item;
 class Items {
 public:
     uint8_t pad0[0x8];
-    Item** pItems; // +0x8
+    Item** ItemA_pBuffer; // +0x8
 };
 
 class Item {
@@ -289,7 +289,7 @@ public:
     const Item* GetParent() const
     {
         if (pParentTemplate && usParent != 0xffff) {
-            return pParentTemplate->pItems[usParent];
+            return pParentTemplate->ItemA_pBuffer[usParent];
         }
         return 0;
     }
@@ -340,7 +340,7 @@ class Item;
 class Items {
 public:
     char unk00[0x8];
-    Item** pItems;
+    Item** ItemA_pBuffer;
 };
 
 // src: PC_PDB_2019 BGSMod::Template::Item
@@ -351,7 +351,7 @@ public:
     const Item* GetParent() const
     {
         if (pParentTemplate && usParent != 0xffff) {
-            return pParentTemplate->pItems[usParent];
+            return pParentTemplate->ItemA_pBuffer[usParent];
         }
         return 0;
     }
@@ -415,7 +415,7 @@ class Item;
 class Items {
 public:
     TESForm* owner;
-    Item** pItemA;
+    Item** ItemA_pBuffer;
 };
 
 // src: PC_PDB_2019 0x140050ae0
@@ -447,7 +447,7 @@ bool Item::CheckLevel(unsigned char aucTestLevel) const
         unsigned char minLevel = cLevelMin;
         if (minLevel == 0) {
             const Item* parent = pParentTemplate && usParent != noParent
-                ? pParentTemplate->pItemA[usParent]
+                ? pParentTemplate->ItemA_pBuffer[usParent]
                 : nullptr;
             minLevel = parent ? parent->GetCalcLevelMin() : 0;
         }
@@ -455,7 +455,7 @@ bool Item::CheckLevel(unsigned char aucTestLevel) const
         unsigned char maxLevel = cLevelMax;
         if (maxLevel == 0) {
             const Item* parent = pParentTemplate && usParent != noParent
-                ? pParentTemplate->pItemA[usParent]
+                ? pParentTemplate->ItemA_pBuffer[usParent]
                 : nullptr;
             maxLevel = parent ? parent->GetCalcLevelMax() : 0;
         }
@@ -499,25 +499,25 @@ struct Node;
 struct NodeTable
 {
     uint64_t capacity;
-    Node** entries;
+    Node** ItemA_pBuffer;
 };
 
 struct Node
 {
     void* dispatch;
     uint32_t references;
-    const char* name;
+    const char* pBuffer;
     void* parentObject;
-    NodeTable* ancestors;
-    uint64_t flags;
-    uint16_t parentIndex;
+    NodeTable* pParentTemplate;
+    uint64_t pNameKeywordA;
+    uint16_t usParent;
 
     Node* Parent() const
     {
-        NodeTable* table = ancestors;
+        NodeTable* table = pParentTemplate;
         Node* parent;
-        if (table && parentIndex != 0xffff)
-            parent = table->entries[parentIndex];
+        if (table && usParent != 0xffff)
+            parent = table->ItemA_pBuffer[usParent];
         else
             parent = 0;
         return parent;
@@ -552,12 +552,12 @@ struct Data
     uint8_t pad21;
     uint8_t b22;
     uint8_t pad23;
-    uint16_t w24;
-    uint8_t b26;
-    uint8_t b27;
+    uint16_t usParent;
+    uint8_t cTierStartLevel;
+    uint8_t cAltLevelsPerTier;
     uint8_t pad28;
-    uint8_t b29;
-    uint8_t b2a;
+    uint8_t bDefault;
+    uint8_t bFullNameEditorOnly;
 };
 
 struct Item
@@ -565,12 +565,12 @@ struct Item
     char pad0[0x10];
     Sub sub;
     char pad20[0x30 - 0x20];
-    uint16_t w30;
-    uint8_t b32;
-    uint8_t b33;
+    uint16_t usParent;
+    uint8_t cLevelMin;
+    uint8_t cLevelMax;
     uint8_t pad34;
-    uint8_t b35;
-    uint8_t b36;
+    uint8_t cTierStartLevel;
+    uint8_t cAltLevelsPerTier;
     uint8_t flag0 : 1;
     uint8_t flag1 : 1;
 
@@ -584,13 +584,13 @@ void Item::BGSMod_Template_Item_Set(Data* arData)
 {
     BGSMod_Container_Set(&sub);
     BGSMod_Template_Item_SetName(this, arData);
-    b32 = arData->b20;
-    b33 = arData->b22;
-    w30 = arData->w24;
-    b35 = arData->b26;
-    b36 = arData->b27;
-    flag1 = arData->b2a;
-    flag0 = arData->b29;
+    cLevelMin = arData->b20;
+    cLevelMax = arData->b22;
+    usParent = arData->usParent;
+    cTierStartLevel = arData->cTierStartLevel;
+    cAltLevelsPerTier = arData->cAltLevelsPerTier;
+    flag1 = arData->bFullNameEditorOnly;
+    flag0 = arData->bDefault;
 }
 }   // namespace ns_BGSMod_Template_Item_Set
 
@@ -651,13 +651,13 @@ public:
 
 struct FORM
 {
-    unsigned int uiType;            // 0x00
-    unsigned int uiSize;            // 0x04
-    unsigned int uiFlags;           // 0x08
-    unsigned int uiFormID;          // 0x0c
-    unsigned int uiVersionControl;  // 0x10
-    unsigned short usVersion;       // 0x14
-    unsigned short usUnknown;       // 0x16
+    unsigned int form;            // 0x00
+    unsigned int length;            // 0x04
+    unsigned int flags;           // 0x08
+    unsigned int iFormID;          // 0x0c
+    unsigned int iVersionControl;  // 0x10
+    unsigned short sFormVersion;       // 0x14
+    unsigned short sVCVersion;       // 0x16
 };
 
 struct TESFileMap
@@ -816,7 +816,7 @@ void BGSMod::Template::Item::Load(TESFile* apFile)
     stream.uiSize = apFile->m_actualChunkSize;
     BSStreamer_ScrapAllocator_Allocate(&stream);
     stream.pCursor = (unsigned char*)stream.pBuffer;
-    stream.usVersion = apFile->m_currentform.usVersion;
+    stream.usVersion = apFile->m_currentform.sFormVersion;
     TESFile_GetChunkData_uint(apFile, stream.pCursor, stream.uiSize);
 
     BGSMod_Template_Item_Data_Load(&data, &stream);
@@ -847,7 +847,7 @@ void BGSMod::Template::Item::Load(TESFile* apFile)
 
     BGSMod::Container::LoadMods(stream);
 
-    if (apFile->m_currentform.usVersion < 0x3e)
+    if (apFile->m_currentform.sFormVersion < 0x3e)
         bDefault = false;
 
     TESFile_NextChunk(apFile);
@@ -898,7 +898,7 @@ namespace BGSMod
         class Items : public BaseFormComponent
         {
         public:
-            Item** ppItemA;  // array data; meaning guessed
+            Item** ItemA_pBuffer;  // array data; meaning guessed
         };
 
         class Item : public TESFullName, public Container
@@ -907,7 +907,7 @@ namespace BGSMod
             Item* GetParentItem() const
             {
                 if (pParentTemplate && usParent != 0xffff)
-                    return pParentTemplate->ppItemA[usParent];
+                    return pParentTemplate->ItemA_pBuffer[usParent];
                 return 0;
             }
 
@@ -1007,7 +1007,7 @@ namespace ns_BGSMod_Template_Items_InitComponent {
 struct BGSMod_Template_Item
 {
     uint8_t pad00[0x30];
-    uint16_t index;
+    uint16_t usParent;
 };
 
 void BGSMod_Template_Item_Init(BGSMod_Template_Item* item, TESForm* owner);
@@ -1021,7 +1021,7 @@ class Items
 public:
     BGSMod_Template_Item** ItemA;
     uint8_t pad10[8];
-    uint32_t ItemACount;
+    uint32_t ItemA_iSize;
 
     // src: PC_PDB_2019 0x140051370
     virtual void InitComponent(TESForm* apOwner);
@@ -1031,18 +1031,18 @@ public:
 
 void BGSMod::Template::Items::InitComponent(TESForm* apOwner)
 {
-    uint32_t count = ItemACount;
+    uint32_t count = ItemA_iSize;
     uint32_t index = 0;
     if (count != 0)
     {
         uint16_t sentinel = 0xffff;
         do
         {
-            uint16_t oldIndex = ItemA[index]->index;
+            uint16_t oldIndex = ItemA[index]->usParent;
             if (oldIndex != sentinel && (uint32_t)oldIndex >= count)
-                ItemA[index]->index = sentinel;
+                ItemA[index]->usParent = sentinel;
             BGSMod_Template_Item_Init(ItemA[index], apOwner);
-            count = ItemACount;
+            count = ItemA_iSize;
             ++index;
         } while (index < count);
     }
@@ -1145,7 +1145,7 @@ struct ItemArray
 struct Items
 {
     void* unknown00;
-    ItemArray items;          // 0x08
+    ItemArray ItemA;          // 0x08
 
     BGSMod::Template::Item* BGSMod_Template_Items_Add(void* arg);
 };
@@ -1154,7 +1154,7 @@ BGSMod::Template::Item* Items::BGSMod_Template_Items_Add(void* arData)
 {
     BGSMod::Template::Item* item = new BGSMod::Template::Item(arData);
     item->field20 = this;
-    items.Add(item);
+    ItemA.Add(item);
     return item;
 }
 }   // namespace ns_BGSMod_Template_Items_Add
@@ -1224,17 +1224,17 @@ int DeleteOwnedObjectAndContinue(Item* apItem)
 
 // @f4 0x140051d40  shared/formcomponents/BGSMod_Template.cpp:202
 namespace ns_BGSMod_Template_lambda_00bed3d4_operator_call {
-struct StatusQueryContext { uint8_t* result; void* subject; };
+struct StatusQueryContext { uint8_t* bpasses; void* arFilter; };
 class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
-    TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-    bool HasQueryFlag() const { return ((formFlags >> 15) & 1) != 0; }
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
+    bool HasQueryFlag() const { return ((iFormFlags >> 15) & 1) != 0; }
 };
 extern int INSTANCE_FILTER_GetKeywordChance(void* subject);
 
@@ -1242,22 +1242,22 @@ extern int INSTANCE_FILTER_GetKeywordChance(void* subject);
 uint32_t EvaluateFlaggedFormQuery(StatusQueryContext* context, const TESForm* apKey)
 {
     if (apKey && apKey->HasQueryFlag())
-        *context->result = INSTANCE_FILTER_GetKeywordChance(context->subject) != 0;
-    return *context->result != 0;
+        *context->bpasses = INSTANCE_FILTER_GetKeywordChance(context->arFilter) != 0;
+    return *context->bpasses != 0;
 }
 }   // namespace ns_BGSMod_Template_lambda_00bed3d4_operator_call
 
 // @f4 0x140051db0  shared/formcomponents/BGSMod_Template.cpp:217
 namespace ns_BGSMod_Template_lambda_28742b73_operator_call {
-struct StatusQueryContext { uint8_t* result; void* subject; };
+struct StatusQueryContext { uint8_t* bpasses; void* __this; };
 extern uint8_t BGSMod_Template_Item_HasNameKeyword(void* subject);
 
 // src: reasoned name; updates the query when the object is present and the threshold is reached.
 uint32_t EvaluateThresholdStatusQuery(StatusQueryContext* context, const void* apKey, uint32_t auiChance)
 {
     if (apKey && auiChance >= 100)
-        *context->result = BGSMod_Template_Item_HasNameKeyword(context->subject);
-    return *context->result != 0;
+        *context->bpasses = BGSMod_Template_Item_HasNameKeyword(context->__this);
+    return *context->bpasses != 0;
 }
 }   // namespace ns_BGSMod_Template_lambda_28742b73_operator_call
 
@@ -1270,8 +1270,8 @@ namespace BSRandom {
 }
 
 struct ChoiceData {
-    void* holder;
-    unsigned int* values;
+    void* pScrapHeap;
+    unsigned int* pBuffer;
     void* reserved;
     union {
         unsigned int count;
@@ -1280,19 +1280,19 @@ struct ChoiceData {
 };
 
 struct ChoiceClosure {
-    ChoiceData* data;
+    ChoiceData* defaultItemsA;
     void* reserved;
-    unsigned int* result;
+    unsigned int* uipickindex;
 };
 
 void BGSMod_Template_lambda_65b5a54b_operator_call(ChoiceClosure* self) {
-    ChoiceData* data = self->data;
-    if (self->data->count == 0) {
-        *self->result = 0;
+    ChoiceData* data = self->defaultItemsA;
+    if (self->defaultItemsA->count == 0) {
+        *self->uipickindex = 0;
         return;
     }
     unsigned int index = BSRandom::UnsignedInt(data->countReload);
-    *self->result = data->values[index];
+    *self->uipickindex = data->pBuffer[index];
 }
 
 // @f4 0x140051e80  bsmain/BSQueuedResourceCollection.h:216
@@ -1439,24 +1439,24 @@ public:
 }
 }
 
-struct KeywordEntry
+struct BSTTuple_BGSKeyword_ptr_unsigned_int
 {
-    BGSKeyword const* keyword;
-    uint32_t unknown008;
+    BGSKeyword const* First;
+    uint32_t Second;
 };
 
 struct INSTANCE_FILTER
 {
     uint8_t unknown000[0x10];
-    KeywordEntry* KeywordChanceA_pBuffer;
+    BSTTuple_BGSKeyword_ptr_unsigned_int* KeywordChanceA_pBuffer;
     uint8_t unknown018[0x8];
     uint32_t KeywordChanceA_iSize;
 };
 
 struct MatchResult
 {
-    bool* found;
-    BGSMod::Template::Item* item;
+    bool* bpasses;
+    BGSMod::Template::Item* __this;
 };
 
 void INSTANCE_FILTER_ForEachKeywordChance_lambda_28742b73(INSTANCE_FILTER* list, MatchResult* arFunc)
@@ -1464,10 +1464,10 @@ void INSTANCE_FILTER_ForEachKeywordChance_lambda_28742b73(INSTANCE_FILTER* list,
     uint32_t index = 0;
     while (index < list->KeywordChanceA_iSize)
     {
-        BGSKeyword const* keyword = list->KeywordChanceA_pBuffer[index].keyword;
-        if (keyword && list->KeywordChanceA_pBuffer[index].unknown008 >= 100)
-            *arFunc->found = arFunc->item->HasNameKeyword(keyword);
-        if (!*arFunc->found)
+        BGSKeyword const* keyword = list->KeywordChanceA_pBuffer[index].First;
+        if (keyword && list->KeywordChanceA_pBuffer[index].Second >= 100)
+            *arFunc->bpasses = arFunc->__this->HasNameKeyword(keyword);
+        if (!*arFunc->bpasses)
             index = list->KeywordChanceA_iSize;
         ++index;
     }
@@ -1635,7 +1635,7 @@ void BGSMod::Template::Item::ForNameKeyword(lambda_00bed3d4bc4d503c5df92f8c14dfc
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
 // @f4 0x1400522d0  bscore/bstarrayalg.inl:487
-struct ScrapArrayStorage { void* heap; void* data; uint32_t capacity; };
+struct ScrapArrayStorage { void* pScrapHeap; void* pBuffer; uint32_t uiAllocSize; };
 struct ScrapValueArray { ScrapArrayStorage allocator; BSTArrayBase elements; };
 extern uint32_t BSRandom_UnsignedInt_uint(uint32_t count);
 
@@ -1643,7 +1643,7 @@ extern uint32_t BSRandom_UnsignedInt_uint(uint32_t count);
 uint32_t* ChooseScrapValueSlot(ScrapValueArray* array)
 {
     uint32_t index = BSRandom_UnsignedInt_uint(array->elements.size);
-    return static_cast<uint32_t*>(array->allocator.data) + index;
+    return static_cast<uint32_t*>(array->allocator.pBuffer) + index;
 }
 
 // @f4 0x140052320  bssystem/BSBasicStreamer.h:124
@@ -1795,11 +1795,11 @@ namespace BGSMod
 
 // @f4 0x140052450  bssystem/BSBasicStreamer.h:81
 namespace ns_BSStreamer_ScrapAllocator_ctor {
-struct ManagedByteBuffer { BSTArrayHeapAllocator storage; };
+struct BSStreamer_ScrapAllocator { BSTArrayHeapAllocator storage; };
 extern void BSStreamer_ScrapAllocator_Allocate(BSTArrayHeapAllocator* storage);
 
 // src: reasoned name; allocates the requested number of buffer bytes.
-ManagedByteBuffer* InitializeSizedManagedBuffer(ManagedByteBuffer* buffer, uint32_t auiSize)
+BSStreamer_ScrapAllocator* InitializeSizedManagedBuffer(BSStreamer_ScrapAllocator* buffer, uint32_t auiSize)
 {
     buffer->storage.capacity = auiSize;
     BSStreamer_ScrapAllocator_Allocate(&buffer->storage);
@@ -1833,13 +1833,13 @@ class TESFullName {
 public:
     TESFullName();
     virtual ~TESFullName();
-    BSFixedStringCS fullName;
+    BSFixedStringCS strFullName;
 };
 
 // src: RTTI for TESFullName; initializes its full-name string.
 TESFullName::TESFullName()
 {
-    BGSLocalizedString_ctor(&fullName);
+    BGSLocalizedString_ctor(&strFullName);
 }
 
 // @f4 0x1400524d0  bscore/BSTArray.inl:155
@@ -1878,8 +1878,8 @@ extern const void* BaseFormComponent_vftable[];   // BaseFormComponent vtable
 
 // Heap array member: data pointer and count.
 struct ItemArray {
-    void* data;       // 0x00
-    uint32_t size;    // 0x08
+    void* pBuffer;       // 0x00
+    uint32_t uiSize;    // 0x08
 };
 
 void BSTDataBuffer_2_BSDataBufferHeapAllocator_FreeBuffer(ItemArray* array);   // ItemArray destructor
@@ -1888,12 +1888,12 @@ void BSFixedStringCS_dtor(void* text);         // string member destructor
 // Object template item.  src: RTTI (BGSMod::Template::Item)
 struct Item {
     const void* const* vtable;   // 0x00
-    void* name;                  // 0x08
+    void* strFullName;                  // 0x08
     ItemArray entries;           // 0x10
-    void* unk20;                 // 0x20
-    void* buffer;                // 0x28
+    void* pParentTemplate;                 // 0x20
+    void* pNameKeywordA;                // 0x28
     uint32_t unk30;              // 0x30
-    bool bufferUsed;             // 0x34
+    bool cKeywords;             // 0x34
 
     void BGSMod_Template_Item_dtor();
 };
@@ -1902,14 +1902,14 @@ struct Item {
 void Item::BGSMod_Template_Item_dtor()
 {
     vtable = BGSMod_Template_Item_vftable;
-    void* memory = buffer;
-    bufferUsed = false;
+    void* memory = pNameKeywordA;
+    cKeywords = false;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(memory, false);
-    buffer = 0;
+    pNameKeywordA = 0;
     BSTDataBuffer_2_BSDataBufferHeapAllocator_FreeBuffer(&entries);
-    BSFixedStringCS_dtor(&name);
+    BSFixedStringCS_dtor(&strFullName);
     vtable = BaseFormComponent_vftable;
 }
 }   // namespace ns_BGSMod_Template_Item_dtor
@@ -1929,13 +1929,13 @@ public:
 class TESFullName : public BaseFormComponent {
 public:
     virtual ~TESFullName();
-    BSFixedStringCS fullName;
+    BSFixedStringCS strFullName;
 };
 
 // src: reasoned name; destroys the full-name storage and its base component.
 void DestroyFullNameStorage(TESFullName* object)
 {
-    object->fullName.BSFixedStringCS::~BSFixedStringCS();
+    object->strFullName.BSFixedStringCS::~BSFixedStringCS();
     object->BaseFormComponent::~BaseFormComponent();
 }
 }   // namespace ns_TESFullName_dtor
@@ -1987,9 +1987,9 @@ extern void MemoryManager_UpdateInitState(unsigned char* buffer, unsigned* fence
 extern void MemoryManager_Deallocate(unsigned char* buffer, void* block, bool release);
 
 // Heap block and element count of BGSMod::Template::Items::ItemA.  // src: PDB 1.10.155
-struct ItemAData {
+struct BSTArray_BGSMod_Template_Item_ptr {
     void* pBuffer;      // 0x00 (abs 0x08)
-    uint32_t capacity;  // 0x08 (abs 0x10)
+    uint32_t iAllocSize;  // 0x08 (abs 0x10)
     uint32_t padding;   // 0x0c (abs 0x14)
     uint32_t iSize;     // 0x10 (abs 0x18)
 };
@@ -1997,7 +1997,7 @@ struct ItemAData {
 // BGSMod::Template::Items  // src: PDB 1.10.155
 struct Items {
     const unsigned char* vftable; // 0x00
-    ItemAData ItemA;              // 0x08
+    BSTArray_BGSMod_Template_Item_ptr ItemA;              // 0x08
 };
 
 Items* BGSMod_Template_Items_scalar_deleting_dtor(Items* self, int flags)
@@ -2120,32 +2120,32 @@ void BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_DestructItems()
 // @f4 0x1400528f0  shared/formcomponents/BGSMod_Template.h:155
 extern void BGSMod_Container_GetData(void*);
 
-struct S { char pad[0x34]; uint8_t f34; char rest[0x20]; };
+struct S { char pad[0x34]; uint8_t cKeywords; char rest[0x20]; };
 struct D {
     char pad[0x18];
-    uint64_t f18;
-    uint16_t f20;
-    uint16_t f22;
-    uint16_t f24;
-    uint8_t f26;
-    uint8_t f27;
-    uint8_t f28;
-    uint8_t f29;
-    uint8_t f2a;
+    uint64_t pNameKeywordA;
+    uint16_t usLevelMin;
+    uint16_t usLevelMax;
+    uint16_t usParent;
+    uint8_t cTierStartLevel;
+    uint8_t cAltLevelsPerTier;
+    uint8_t cKeywords;
+    uint8_t bDefault;
+    uint8_t bFullNameEditorOnly;
 };
 
 D* BGSMod_Template_Item_GetData(S* self, D* arDest)
 {
     char* src = (char*)self + 0x10;
-    arDest->f28 = self->f34;
-    arDest->f18 = *(uint64_t*)(src + 0x18);
-    arDest->f20 = *(uint8_t*)(src + 0x22);
-    arDest->f22 = *(uint8_t*)(src + 0x23);
-    arDest->f24 = *(uint16_t*)(src + 0x20);
-    arDest->f26 = *(uint8_t*)(src + 0x25);
-    arDest->f27 = *(uint8_t*)(src + 0x26);
-    arDest->f2a = (*(uint8_t*)(src + 0x27) >> 1) & 1;
-    arDest->f29 = *(uint8_t*)(src + 0x27) & 1;
+    arDest->cKeywords = self->cKeywords;
+    arDest->pNameKeywordA = *(uint64_t*)(src + 0x18);
+    arDest->usLevelMin = *(uint8_t*)(src + 0x22);
+    arDest->usLevelMax = *(uint8_t*)(src + 0x23);
+    arDest->usParent = *(uint16_t*)(src + 0x20);
+    arDest->cTierStartLevel = *(uint8_t*)(src + 0x25);
+    arDest->cAltLevelsPerTier = *(uint8_t*)(src + 0x26);
+    arDest->bFullNameEditorOnly = (*(uint8_t*)(src + 0x27) >> 1) & 1;
+    arDest->bDefault = *(uint8_t*)(src + 0x27) & 1;
     BGSMod_Container_GetData(src);
     return arDest;
 }
@@ -2179,14 +2179,14 @@ struct TESFullName;
 struct TESFullName
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    void* strFullName; // +0x8
 };
 
 void BGSLocalizedString_QString(void*);
 
 void TESFullName_GetFullName_BGSMod_Template(TESFullName* apArg1)
 {
-    BGSLocalizedString_QString(&apArg1->m8);
+    BGSLocalizedString_QString(&apArg1->strFullName);
 }
 }   // namespace ns_TESFullName_GetFullName_BGSMod_Template
 
@@ -2197,14 +2197,14 @@ struct TESFullName;
 struct TESFullName
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    void* strFullName; // +0x8
 };
 
 extern "C" uint32_t BGSLocalizedString_QLength(void*);
 
 void TESFullName_GetFullNameLength_BGSMod_Template(TESFullName* apArg1)
 {
-    BGSLocalizedString_QLength(&apArg1->m8);
+    BGSLocalizedString_QLength(&apArg1->strFullName);
 }
 }   // namespace ns_TESFullName_GetFullNameLength_BGSMod_Template
 
@@ -2222,10 +2222,10 @@ class Item;
 class Items
 {
 public:
-    Item* At(unsigned int index) const { return pItemA[index]; }
+    Item* At(unsigned int index) const { return ItemA_pBuffer[index]; }
 
     char pad00[8];
-    Item** pItemA;
+    Item** ItemA_pBuffer;
 };
 
 class Item
@@ -2301,7 +2301,7 @@ void* BSStreamer_ScrapAllocator_QBuffer(void* const* self)
 
 // @f4 0x140052a50  shared/formcomponents/BGSMod_Template.h:253
 struct Self {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; int f030; short f034; char f036;
+    void* f000; void* strFullName; void* pBuffer; void* f018; void* pParentTemplate; void* pNameKeywordA; int f030; short f034; char cAltLevelsPerTier;
     unsigned char value;
 };
 
@@ -2323,37 +2323,37 @@ uint32_t BSStreamer_ScrapAllocator_QMaxSize(uint32_t const* self)
 // @f4 0x140052a70  shared/formcomponents/BGSMod_Template.h:241
 struct UnkObject {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t strFullName;
+    uint64_t pBuffer;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint16_t unk30;
+    uint64_t pParentTemplate;
+    uint64_t pNameKeywordA;
+    uint16_t usParent;
 };
 
 unsigned int BGSMod_Template_Item_QParent(UnkObject* self) {
-    return self->unk30;
+    return self->usParent;
 }
 
 // @f4 0x140052a80  shared/tesforms/character/BGSKeyword.h:124
 struct Record
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned int flags;
+    unsigned __int64 SourceFiles;
+    unsigned int iFormFlags;
 };
 unsigned char BGSKeyword_QRestrictedKeyword(const Record* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 15);
+    unsigned char bits = static_cast<unsigned char>(record->iFormFlags >> 15);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 
 // @f4 0x140052a90  bssystem/BSBasicStreamer.h:129
 // A cursor that remembers where it started.
 struct Cursor {
-    void* current;
+    void* BufferA;
     void* unk08;
-    void* saved;
+    void* pLoc;
 
     void BSStreamer_BaseT_BSStreamer_ScrapAllocator_Reset();
 };
@@ -2361,7 +2361,7 @@ struct Cursor {
 // Saves the current position into the saved slot.
 void Cursor::BSStreamer_BaseT_BSStreamer_ScrapAllocator_Reset()
 {
-    saved = current;
+    pLoc = BufferA;
 }
 
 // @f4 0x140052aa0  bscore/BSTArray.inl:451

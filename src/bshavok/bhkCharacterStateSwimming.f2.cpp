@@ -73,14 +73,14 @@ public:
   unsigned char stateData[0x60];
 };
 struct hknpCharacterSurfaceInfo {
-  bool isSurfaceDynamic;
-  unsigned char supportedState;
-  float surfaceDistanceExcess;
-  hkVector4f surfaceNormal;
-  hkVector4f surfaceVelocity;
+  bool m_isSurfaceDynamic;
+  unsigned char m_supportedState;
+  float m_surfaceDistanceExcess;
+  hkVector4f m_surfaceNormal;
+  hkVector4f m_surfaceVelocity;
 };
 struct hkStepInfo {
-  float startTime, endTime, deltaTime, invDeltaTime;
+  float m_startTime, m_endTime, m_deltaTime, m_invDeltaTime;
 };
 
 class bhkCharacterController {
@@ -137,7 +137,7 @@ void bhkCharacterStateSwimming::Update(bhkCharacterController &arInput) {
                                 arInput.Direction.getComponent(2).getReal(),
                                 0.0f);
   muInput.m_maxVelocityDelta = 100.0f;
-  muInput.m_surfaceVelocity = arInput.SurfaceInfo.surfaceVelocity;
+  muInput.m_surfaceVelocity = arInput.SurfaceInfo.m_surfaceVelocity;
   if (arInput.TestFlag(8))
     muInput.m_surfaceNormal = arInput.hkSupportNorm;
   else
@@ -159,7 +159,7 @@ void bhkCharacterStateSwimming::Update(bhkCharacterController &arInput) {
     } else if (fswimFloatPos < arInput.fWaterHeight - fBS2HkScaleSC_bhkCharacterStateSwimming * 10.0f) {
       gravity.mul(hkSimdFloat32::fromFloat(arInput.fGravity));
       hkVector4f step;
-      step.setAll(-arInput.StepInfo.deltaTime);
+      step.setAll(-arInput.StepInfo.m_deltaTime);
       gravity.mul(step);
       arInput.OutVelocity.add(gravity);
     }
@@ -174,7 +174,7 @@ void bhkCharacterStateSwimming::Update(bhkCharacterController &arInput) {
       factor.setAll(arInput.fGravity);
       gravity.mul(factor);
       hkVector4f step;
-      step.setAll(arInput.StepInfo.deltaTime);
+      step.setAll(arInput.StepInfo.m_deltaTime);
       gravity.mul(step);
       arInput.OutVelocity.add(gravity);
     }
@@ -186,7 +186,7 @@ void bhkCharacterStateSwimming::Update(bhkCharacterController &arInput) {
     factor.setAll(arInput.fGravity);
     gravity.mul(factor);
     hkVector4f step;
-    step.setAll(arInput.StepInfo.deltaTime);
+    step.setAll(arInput.StepInfo.m_deltaTime);
     gravity.mul(step);
     arInput.OutVelocity.add(gravity);
   } else if (arInput.eWantState == hknpCharacterState::HK_CHARACTER_JUMPING &&

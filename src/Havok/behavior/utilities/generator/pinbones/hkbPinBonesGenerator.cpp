@@ -184,8 +184,8 @@ struct ChildrenInfo {
 
 struct Node {
     uint8_t pad00[0x88];
-    void* m_childB;
-    void* m_childA;
+    void* m_referenceFrameGenerator;
+    void* m_pinnedGenerator;
 
     void getChildren(int flags, ChildrenInfo& childrenInfo);
 };
@@ -193,10 +193,10 @@ struct Node {
 // Populates the child info list with the pin-bones generator's two child nodes.
 // src: PC_PDB_2019 0x141f51f50
 void Node::getChildren(int flags, ChildrenInfo& childrenInfo) {
-    if (m_childA != 0 && m_childB != 0) {
+    if (m_pinnedGenerator != 0 && m_referenceFrameGenerator != 0) {
         childrenInfo.m_childInfos->setSize(2);
-        childrenInfo.m_childInfos->m_data[0].m_node = m_childA;
-        childrenInfo.m_childInfos->m_data[1].m_node = m_childB;
+        childrenInfo.m_childInfos->m_data[0].m_node = m_pinnedGenerator;
+        childrenInfo.m_childInfos->m_data[1].m_node = m_referenceFrameGenerator;
         if (flags & 1) {
             childrenInfo.m_childInfos->m_data[0].m_syncToParent = 1;
         }

@@ -51,11 +51,11 @@ struct TESBoundObject : FormHeader {
 };
 
 struct BGSAcousticSpace : TESBoundObject {
-    BGSSoundDescriptorForm* loopingSound;
-    TESRegion* soundRegion;
-    BGSReverbParameters* reverbType;
-    uint16_t weatherAttenMillibels;
-    bool isInterior;
+    BGSSoundDescriptorForm* pLoopingSound;
+    TESRegion* pSoundRegion;
+    BGSReverbParameters* pReverbType;
+    uint16_t WeatherAttenMillibels;
+    bool bIsInterior;
 };
 
 extern const void* const BGSAcousticSpace_vftable[];
@@ -68,11 +68,11 @@ extern "C" BGSAcousticSpace* BGSAcousticSpace_ctor(BGSAcousticSpace* space)
     TESBoundObject_ctor(space);
     space->dispatch = BGSAcousticSpace_vftable;
     space->formType = acousticSpaceFormType;
-    space->loopingSound = nullptr;
-    space->soundRegion = nullptr;
-    space->reverbType = nullptr;
-    space->weatherAttenMillibels = 0;
-    space->isInterior = false;
+    space->pLoopingSound = nullptr;
+    space->pSoundRegion = nullptr;
+    space->pReverbType = nullptr;
+    space->WeatherAttenMillibels = 0;
+    space->bIsInterior = false;
     return space;
 }
 }   // namespace ns_BGSAcousticSpace_ctor
@@ -96,20 +96,20 @@ public:
     void InitializeData();
 
     unsigned char unknown000[0x68];
-    BGSSoundDescriptorForm* loopingSound;
-    TESRegion* soundRegion;
-    BGSReverbParameters* reverbType;
-    uint16_t weatherAttenMillibels;
-    bool isInterior;
+    BGSSoundDescriptorForm* pLoopingSound;
+    TESRegion* pSoundRegion;
+    BGSReverbParameters* pReverbType;
+    uint16_t WeatherAttenMillibels;
+    bool bIsInterior;
 };
 
 void BGSAcousticSpace::InitializeData()
 {
-    loopingSound = 0;
-    soundRegion = 0;
-    reverbType = 0;
-    weatherAttenMillibels = 0;
-    isInterior = false;
+    pLoopingSound = 0;
+    pSoundRegion = 0;
+    pReverbType = 0;
+    WeatherAttenMillibels = 0;
+    bIsInterior = false;
 }
 }   // namespace ns_BGSAcousticSpace_InitializeData
 
@@ -145,9 +145,9 @@ public:
     bool GetChunkData(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -292,11 +292,11 @@ class BGSAcousticSpace : public TESBoundObject
 public:
     bool Load(TESFile* file);
 
-    BGSSoundDescriptorForm* m_loopingSound;     // 68
-    TESRegion* m_soundRegion;                   // 70
-    BGSReverbParameters* m_reverbParameters;    // 78
-    uint16_t m_weatherAttenuation;              // 80
-    bool m_isInterior;                          // 82
+    BGSSoundDescriptorForm* pLoopingSound;     // 68
+    TESRegion* pSoundRegion;                   // 70
+    BGSReverbParameters* pReverbType;    // 78
+    uint16_t WeatherAttenMillibels;              // 80
+    bool bIsInterior;                          // 82
 };
 
 // src: RTTI (BGSAcousticSpace vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
@@ -314,9 +314,9 @@ bool BGSAcousticSpace::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -336,25 +336,25 @@ bool BGSAcousticSpace::Load(TESFile* apFile)
         case CHUNK_SNAM:
             itempint = 0;
             apFile->GetChunkData(&itempint, 4);
-            m_loopingSound = (BGSSoundDescriptorForm*)(uintptr_t)itempint;
+            pLoopingSound = (BGSSoundDescriptorForm*)(uintptr_t)itempint;
             break;
         case CHUNK_RDAT:
             itempint = 0;
             apFile->GetChunkData(&itempint, 4);
-            m_soundRegion = (TESRegion*)(uintptr_t)itempint;
+            pSoundRegion = (TESRegion*)(uintptr_t)itempint;
             break;
         case CHUNK_BNAM:
             itempint = 0;
             apFile->GetChunkData(&itempint, 4);
-            m_reverbParameters = (BGSReverbParameters*)(uintptr_t)itempint;
+            pReverbType = (BGSReverbParameters*)(uintptr_t)itempint;
             break;
         case CHUNK_WNAM:
-            apFile->GetChunkData(&m_weatherAttenuation, 2);
+            apFile->GetChunkData(&WeatherAttenMillibels, 2);
             break;
         case CHUNK_XTRI: {
             uint8_t ucisInterior = 0;
             apFile->GetChunkData(&ucisInterior, 1);
-            m_isInterior = ucisInterior != 0;
+            bIsInterior = ucisInterior != 0;
             break;
         }
         case CHUNK_STCP:
@@ -417,7 +417,7 @@ public:
     void InitItemImpl();
 
     uint64_t SourceFiles_pArray;
-    uint32_t flags10;
+    uint32_t iFormFlags;
     uint32_t iFormID;
     uint64_t unk18;
     uint64_t unk20;
@@ -429,35 +429,35 @@ public:
     uint64_t unk50;
     uint64_t PreviewTransform_pTransform;
     uint64_t SoundTagComponent;
-    FormSlot unk68;
-    FormSlot region;
-    FormSlot reverb;
+    FormSlot pLoopingSound;
+    FormSlot pSoundRegion;
+    FormSlot pReverbType;
 };
 
 void BGSAcousticSpace::InitItemImpl()
 {
-    if ((uint8_t)(flags10 >> 3) & 1)
+    if ((uint8_t)(iFormFlags >> 3) & 1)
         return;
 
-    uint32_t uitempID = unk68.formID;
+    uint32_t uitempID = pLoopingSound.formID;
     if (uitempID)
     {
         TESForm::AddCompileIndex(uitempID, GetFile(-1));
-        unk68.form = (TESForm*)BGSAudio_GetSoundDescriptor_uint(uitempID);
+        pLoopingSound.form = (TESForm*)BGSAudio_GetSoundDescriptor_uint(uitempID);
     }
 
-    uitempID = region.formID;
+    uitempID = pSoundRegion.formID;
     if (uitempID)
     {
         TESForm::AddCompileIndex(uitempID, GetFile(-1));
-        region.form = dynamic_cast<TESRegion*>(TESForm_GetFormByNumericID(uitempID));
+        pSoundRegion.form = dynamic_cast<TESRegion*>(TESForm_GetFormByNumericID(uitempID));
     }
 
-    uitempID = reverb.formID;
+    uitempID = pReverbType.formID;
     if (uitempID)
     {
         TESForm::AddCompileIndex(uitempID, GetFile(-1));
-        reverb.form = dynamic_cast<BGSReverbParameters*>(TESForm_GetFormByNumericID(uitempID));
+        pReverbType.form = dynamic_cast<BGSReverbParameters*>(TESForm_GetFormByNumericID(uitempID));
     }
 
     TESForm_SetInitialized(this, true);
@@ -470,7 +470,7 @@ class BGSAcousticSpace_Clone3D_Object
 public:
     virtual void Unk000();
     virtual void DeleteThis(); // 0x08
-    volatile long refCount;    // 0x08
+    volatile long m_uiRefCount;    // 0x08
 };
 
 // Reasoned: clears the held pointer and drops its reference.
@@ -480,7 +480,7 @@ void BGSAcousticSpace_Clone3D(void* unused1, void* apRequester, BGSAcousticSpace
     if (object)
     {
         *arsp3d = NULL;
-        if (_InterlockedDecrement(&object->refCount) == 0)
+        if (_InterlockedDecrement(&object->m_uiRefCount) == 0)
             object->DeleteThis();
     }
 }
@@ -820,11 +820,11 @@ class BGSAcousticSpace
 {
 public:
     const void* const* vtable;
-    TESFileArray* sourceFiles;
-    uint32_t flags;
-    uint32_t formID;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     uint16_t sInGameFormFlags;
-    uint8_t formType;
+    uint8_t cFormType;
     uint8_t unk1b;
     uint32_t unk1c;
     uint64_t unk20;
@@ -836,9 +836,9 @@ public:
     uint64_t unk50;
     uint64_t PreviewTransform_pTransform;
     uint64_t SoundTagComponent;
-    BGSSoundDescriptorForm* loopingSound;
-    TESRegion* soundRegion;
-    BGSReverbParameters* reverbType;
+    BGSSoundDescriptorForm* pLoopingSound;
+    TESRegion* pSoundRegion;
+    BGSReverbParameters* pReverbType;
     uint16_t WeatherAttenMillibels;
     uint8_t bIsInterior;
 
@@ -862,11 +862,11 @@ BGSAcousticSpace* ConcreteFormFactory<BGSAcousticSpace, 0x13>::DoCreate()
     if (form)
     {
         form->TESBoundObject_ctor();
-        form->formType = 0x13;
+        form->cFormType = 0x13;
         form->vtable = BGSAcousticSpace_vftable;
-        form->loopingSound = 0;
-        form->soundRegion = 0;
-        form->reverbType = 0;
+        form->pLoopingSound = 0;
+        form->pSoundRegion = 0;
+        form->pReverbType = 0;
         form->WeatherAttenMillibels = 0;
         form->bIsInterior = 0;
         return form;
@@ -889,13 +889,13 @@ ENUM_FORM_ID GetBGSAcousticSpaceFactoryFormID(const IFormFactory*)
 
 // @f4 0x14049f2a0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSAcousticSpace_19_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSAcousticSpace_19 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSAcousticSpace_19_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSAcousticSpace_19_GetFormName(ConcreteFormFactory_BGSAcousticSpace_19* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSAcousticSpace_19_GetFormName
 
@@ -911,13 +911,13 @@ OBJECT_CATEGORY_TYPE GetBGSAcousticSpaceFactoryObjectCategory(const IFormFactory
 
 // @f4 0x14049f2c0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSAcousticSpace_19_64_8_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSAcousticSpace_19_64_8 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSAcousticSpace_19_64_8_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSAcousticSpace_19_64_8_GetObjectName(ConcreteObjectFormFactory_BGSAcousticSpace_19_64_8* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSAcousticSpace_19_64_8_GetObjectName
 
@@ -937,10 +937,10 @@ unsigned int AcousticSpaceFormFactory::ConcreteObjectFormFactory_BGSAcousticSpac
 // @f4 0x14049f2e0  shared/tesforms/gameplay/BGSAcousticSpace.h:45
 struct Obj {
     char m_pad[0x82];
-    unsigned char m_value;
+    unsigned char bIsInterior;
 };
 
-void BGSAcousticSpace_SetIsInterior(Obj* self, unsigned char v) { self->m_value = v; }
+void BGSAcousticSpace_SetIsInterior(Obj* self, unsigned char v) { self->bIsInterior = v; }
 
 // @f4 0x14049f2f0  shared/tesforms/gameplay/BGSAcousticSpace.h:42
 namespace ns_BGSAcousticSpace_SetLoopingSound {

@@ -406,17 +406,17 @@ struct DynStrC
     ~DynStrC();
 };
 
-struct FixedStrE
+struct bnet__impl__detail_FixedString
 {
     unsigned __int64 unk00;
-    unsigned __int64 length;
+    unsigned __int64 m_length;
     char m_buffer[256];
 
-    FixedStrE(FixedStrE& other) : length(0)
+    bnet__impl__detail_FixedString(bnet__impl__detail_FixedString& other) : m_length(0)
     {
         m_buffer[0] = 0;
 
-        bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(this, other.m_buffer, other.length);
+        bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(this, other.m_buffer, other.m_length);
     }
 };
 
@@ -443,7 +443,7 @@ struct Record
     int field580;
     DynStrC str588;
     DynStrC str5d0;
-    FixedStrE str618;
+    bnet__impl__detail_FixedString str618;
 
     Record(Record& other);
 };

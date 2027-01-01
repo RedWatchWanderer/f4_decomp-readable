@@ -17,7 +17,7 @@ public:
 
 private:
     hkParserBuffer m_buffer;
-    int m_token;
+    int m_state;
 };
 
 

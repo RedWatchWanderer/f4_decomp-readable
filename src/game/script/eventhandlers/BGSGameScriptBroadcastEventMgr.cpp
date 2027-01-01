@@ -71,56 +71,56 @@ extern "C" void BSTArray_ForEach_lambda_54439b4d(void* target, void* params);
 // The stream's write pointer.  src: reasoned name
 struct StreamBuffer {
     char pad00[0x10];
-    uint8_t* writePtr;  // 0x10
+    uint8_t* pHead;  // 0x10
 };
 
 // The stream: vtable, buffer at 0x10 and the memory-buffer flag at 0x18.  src: reasoned name
-struct Stream {
+struct BSStorage {
     void** vtable;        // 0x00
     char pad08[8];
-    StreamBuffer* buffer; // 0x10
-    uint8_t flag18;       // 0x18
+    StreamBuffer* upStreamBuffer; // 0x10
+    uint8_t UseStreamBuffer;       // 0x18
 };
 
 // The stream's write method at slot 5.  src: reasoned name
 struct StreamVtable {
     void (*unknown00[5])();
-    int (*Write)(Stream* self, uint32_t size, void* data);  // 0x28
+    int (*Write)(BSStorage* self, uint32_t size, void* data);  // 0x28
 };
 
 // The listener notification parameters.  src: reasoned name
 struct NotifyParams {
-    bool* flag;    // 0x00
-    void* stream;  // 0x08
-    void* arg;     // 0x10
+    bool* bretVal;    // 0x00
+    void* arStorage;  // 0x08
+    void* aSaveLoadInterface;     // 0x10
 };
 
 // A thread-affine reference-counted object with the value at 0x18.  src: reasoned name
-struct ThreadRefObject {
-    uint32_t threadId;         // 0x00
-    volatile long refCount;    // 0x04
+struct GameScript_Internal_BroadcastEventManager {
+    uint32_t EventLock_OwningThread;         // 0x00
+    volatile long EventLock_uiLockCount;    // 0x04
     char target;               // 0x08
     char pad09[0x0f];
-    uint32_t value;            // 0x18
+    uint32_t WantsEvents_iSize;            // 0x18
 };
 
 // Writes the object's value to the stream, notifies the listeners and releases the reference.  src: reasoned name
-bool WriteAndRelease(ThreadRefObject* self, void* aSaveLoadInterface, Stream* stream)
+bool WriteAndRelease(GameScript_Internal_BroadcastEventManager* self, void* aSaveLoadInterface, BSStorage* stream)
 {
     BSSpinLock_Lock(self, 0);
 
-    uint32_t value = self->value;
+    uint32_t value = self->WantsEvents_iSize;
     bool ok;
 
     int result;
-    if (stream->flag18 != 0 && stream->buffer != NULL)
+    if (stream->UseStreamBuffer != 0 && stream->upStreamBuffer != NULL)
     {
         result = BSStorage_PrepareStreamBuffer(stream, 4);
         if (result == 0)
         {
-            StreamBuffer* buffer = stream->buffer;
-            *(uint32_t*)buffer->writePtr = value;
-            buffer->writePtr += 4;
+            StreamBuffer* buffer = stream->upStreamBuffer;
+            *(uint32_t*)buffer->pHead = value;
+            buffer->pHead += 4;
         }
     }
     else
@@ -137,17 +137,17 @@ bool WriteAndRelease(ThreadRefObject* self, void* aSaveLoadInterface, Stream* st
 
     bool success = ok;
 
-    long old = self->refCount;
+    long old = self->EventLock_uiLockCount;
     long next = old - 1;
     if (next == 0)
     {
-        self->threadId = next;
+        self->EventLock_OwningThread = next;
         _mm_mfence();
-        _InterlockedCompareExchange(&self->refCount, next, old);
+        _InterlockedCompareExchange(&self->EventLock_uiLockCount, next, old);
     }
     else
     {
-        _InterlockedDecrement(&self->refCount);
+        _InterlockedDecrement(&self->EventLock_uiLockCount);
     }
 
     return success;
@@ -318,9 +318,9 @@ struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    bool operator==(const BSTSmartPointer& aRhs) const { return pObject == aRhs.pObject; }
+    bool operator==(const BSTSmartPointer& aRhs) const { return pPtr == aRhs.pPtr; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 namespace BSScript {
@@ -334,15 +334,15 @@ class BroadcastEventManager {
 private:
     void RegisterImpl(const BSTSmartPointer<BSScript::Object>& aspObject);
 
-    uint64_t uiLock;
-    BSTArray<BSTSmartPointer<BSScript::Object> > RegisteredObjects;
+    uint64_t EventLock;
+    BSTArray<BSTSmartPointer<BSScript::Object> > WantsEvents;
 };
 
 // Adds the object to the registered list unless it is already there.
 // src: PC_PDB_2019 0x1412e91b0
 void BroadcastEventManager::RegisterImpl(const BSTSmartPointer<BSScript::Object>& apObject) {
-    if (RegisteredObjects.GetItemIndex(apObject) == (uint32_t)-1) {
-        RegisteredObjects.Add(apObject);
+    if (WantsEvents.GetItemIndex(apObject) == (uint32_t)-1) {
+        WantsEvents.Add(apObject);
     }
 }
 
@@ -354,48 +354,48 @@ void BroadcastEventManager::RegisterImpl(const BSTSmartPointer<BSScript::Object>
 namespace ns_GameScript_Internal_BroadcastEventManager_UnregisterImpl {
 namespace BSScript { class Object; }
 
-struct ObjectSmartPtr
+struct BSTSmartPointer_BSScript_Object
 {
-    BSScript::Object* pObject;
+    BSScript::Object* pPtr;
 };
 
-struct ObjectArray
+struct BSTArray
 {
-    ObjectSmartPtr* pData;
-    uint32_t uiCapacity;
+    BSTSmartPointer_BSScript_Object* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad0c;
-    uint32_t uiSize;
+    uint32_t iSize;
 
-    uint32_t Find(const ObjectSmartPtr& arItem) const
+    uint32_t Find(const BSTSmartPointer_BSScript_Object& arItem) const
     {
         uint32_t uiIndex = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < uiSize && uiIndex == 0xFFFFFFFF; ++i)
+        for (uint32_t i = 0; i < iSize && uiIndex == 0xFFFFFFFF; ++i)
         {
-            if (pData[i].pObject == arItem.pObject)
+            if (pBuffer[i].pPtr == arItem.pPtr)
                 uiIndex = i;
         }
         return uiIndex;
     }
 };
 
-void BSTArray_RemoveFast_BSScript_Object(ObjectArray* apArray, uint32_t auiIndex, uint32_t auiCount);
+void BSTArray_RemoveFast_BSScript_Object(BSTArray* apArray, uint32_t auiIndex, uint32_t auiCount);
 
 namespace GameScript { namespace Internal {
 class BroadcastEventManager
 {
 public:
-    void UnregisterImpl(const ObjectSmartPtr& apObject);
+    void UnregisterImpl(const BSTSmartPointer_BSScript_Object& apObject);
 
     char pad0[8];
-    ObjectArray kObjects;
+    BSTArray WantsEvents;
 };
 
 // src: PC_PDB_2019 0x1412e9210
-void BroadcastEventManager::UnregisterImpl(const ObjectSmartPtr& apObject)
+void BroadcastEventManager::UnregisterImpl(const BSTSmartPointer_BSScript_Object& apObject)
 {
-    uint32_t uiIndex = kObjects.Find(apObject);
+    uint32_t uiIndex = WantsEvents.Find(apObject);
     if (uiIndex != 0xFFFFFFFF)
-        BSTArray_RemoveFast_BSScript_Object(&kObjects, uiIndex, 1);
+        BSTArray_RemoveFast_BSScript_Object(&WantsEvents, uiIndex, 1);
 }
 }}
 }   // namespace ns_GameScript_Internal_BroadcastEventManager_UnregisterImpl
@@ -405,28 +405,28 @@ namespace ns_BGSGameScriptBroadcastEventMgr_lambda_54439b4d_operator_call {
 extern "C" int BSStorage_PrepareStreamBuffer(void* self, int a);
 
 struct Cls {
-    uint8_t* unk00;
-    uint8_t* unk08;
-    uint8_t* unk10;
+    uint8_t* bretVal;
+    uint8_t* arStorage;
+    uint8_t* aSaveLoadInterface;
 };
 
-struct Sub {
+struct BSStorage {
     uint8_t unk00[0x10];
-    uint8_t* unk10;
-    uint8_t unk18;
+    uint8_t* upStreamBuffer;
+    uint8_t UseStreamBuffer;
 };
 
 extern "C" bool BGSGameScriptBroadcastEventMgr_lambda_54439b4d_operator_call(Cls* self, void** apObj)
 {
     void* rdx = *apObj;
-    void* rax = reinterpret_cast<void*>(reinterpret_cast<BSScript::IVMSaveLoadInterface*>(self->unk10)->GetSaveHandleForObject(reinterpret_cast<const BSScript::Object*>(rdx)));
-    Sub* rbx = reinterpret_cast<Sub*>(self->unk08);
+    void* rax = reinterpret_cast<void*>(reinterpret_cast<BSScript::IVMSaveLoadInterface*>(self->aSaveLoadInterface)->GetSaveHandleForObject(reinterpret_cast<const BSScript::Object*>(rdx)));
+    BSStorage* rbx = reinterpret_cast<BSStorage*>(self->arStorage);
     void* local = rax;
     int eax;
-    if (rbx->unk18 != 0 && rbx->unk10 != nullptr) {
+    if (rbx->UseStreamBuffer != 0 && rbx->upStreamBuffer != nullptr) {
         eax = BSStorage_PrepareStreamBuffer(rbx, 8);
         if (eax == 0) {
-            uint8_t* r8 = rbx->unk10;
+            uint8_t* r8 = rbx->upStreamBuffer;
             void* rcx = local;
             void** rdx2 = *reinterpret_cast<void***>(r8 + 0x10);
             *rdx2 = rcx;
@@ -436,10 +436,10 @@ extern "C" bool BGSGameScriptBroadcastEventMgr_lambda_54439b4d_operator_call(Cls
         void** vtbl2 = *reinterpret_cast<void***>(rbx);
         eax = reinterpret_cast<int(*)(void*, int, void**)>(vtbl2[5])(rbx, 8, &local);
     }
-    uint8_t* rax2 = self->unk00;
+    uint8_t* rax2 = self->bretVal;
     uint8_t cl = (eax == 0) ? 1 : 0;
     *rax2 = cl;
-    uint8_t* rcx2 = self->unk00;
+    uint8_t* rcx2 = self->bretVal;
     return *rcx2 != 0;
 }
 }   // namespace ns_BGSGameScriptBroadcastEventMgr_lambda_54439b4d_operator_call
@@ -500,25 +500,25 @@ extern "C" void BSScript_ICachedErrorMessage_dtor(void* builder);
 extern "C" uint8_t BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_vftable[];
 
 // The argument passed to the check.  src: reasoned name
-struct ErrorArgument
+struct BSTSmartPointer_BSScript_Object
 {
-    void* m_pField00;  // 0x00
+    void* pPtr;  // 0x00
 };
 
 // The object performing the check.  src: reasoned name
 struct ErrorObject
 {
-    void* m_pField00;  // 0x00
-    void* m_pField08;  // 0x08
-    void* m_pField10;  // 0x10
-    void* m_pField18;  // 0x18
-    void* m_pField20;  // 0x20
+    void* apLinePrefix;  // 0x00
+    void* apEventName;  // 0x08
+    void* aObject;  // 0x10
+    void* aScriptName;  // 0x18
+    void* arLogger;  // 0x20
 };
 
 // The captured values.  src: reasoned name
 struct ErrorCapture
 {
-    ErrorArgument* m_pArgument;  // 0x00
+    BSTSmartPointer_BSScript_Object* m_pArgument;  // 0x00
     void* m_pField08;            // 0x08
     void* m_pField10;            // 0x10
 };
@@ -533,26 +533,26 @@ struct ErrorBuilder
 };
 
 // src: reasoned name — reports the error if the object check fails.
-int32_t BGSGameScriptBroadcastEventMgr_lambda_e39e3f7f_operator_call(ErrorObject* self, ErrorArgument* aspEventTarget)
+int32_t BGSGameScriptBroadcastEventMgr_lambda_e39e3f7f_operator_call(ErrorObject* self, BSTSmartPointer_BSScript_Object* aspEventTarget)
 {
-    if (!aspEventTarget->m_pField00)
+    if (!aspEventTarget->pPtr)
         return BSContainer::Continue;
 
-    if (BSScript_Object_GetHandle(aspEventTarget->m_pField00) != self->m_pField10)
+    if (BSScript_Object_GetHandle(aspEventTarget->pPtr) != self->aObject)
         return BSContainer::Continue;
 
-    if (BSFixedString_QLength(self->m_pField18))
+    if (BSFixedString_QLength(self->aScriptName))
     {
-        if (!BSScript_IsTypeOrParentType(self->m_pField18, aspEventTarget->m_pField00))
+        if (!BSScript_IsTypeOrParentType(self->aScriptName, aspEventTarget->pPtr))
             return BSContainer::Continue;
     }
 
     ErrorBuilder builder;
     builder.m_kCapture.m_pArgument = aspEventTarget;
-    builder.m_kCapture.m_pField08 = self->m_pField00;
-    builder.m_kCapture.m_pField10 = self->m_pField08;
+    builder.m_kCapture.m_pField08 = self->apLinePrefix;
+    builder.m_kCapture.m_pField10 = self->apEventName;
 
-    void* target = self->m_pField20;
+    void* target = self->arLogger;
     BSScript_ICachedErrorMessage_ctor(&builder);
     builder.m_pVtable = BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_vftable;
     builder.m_pCapture = &builder.m_kCapture;
@@ -574,41 +574,41 @@ class BSFixedString
 public:
     BSFixedString& operator=(const char* string);
 
-    const char* data;
+    const char* pData;
 };
 
 struct Source
 {
-    void* inner;
+    void* pPtr;
 };
 
 struct Event
 {
-    Source* source;    // 0x00
-    const char* name;            // 0x08
-    const char* type;            // 0x10
+    Source* aspEventTarget;    // 0x00
+    const char* apLinePrefix;            // 0x08
+    const char* apEventName;            // 0x10
 };
 
-struct Text
+struct BSStaticStringT_1024
 {
-    char buffer[0x400];
-    const char* result;
+    char pMemberString[0x400];
+    const char* pString;
     int length;
 };
 
 
 void BSScript_Object_CastToString(void* a, char* buf, uint32_t size, uint32_t flags);
-void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(Text* out, const char* fmt, const char* a, const char* b, const char* c);
+void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_1024* out, const char* fmt, const char* a, const char* b, const char* c);
 
 void BGSGameScriptBroadcastEventMgr_lambda_c45d90f3_operator_call(Event* ev, BSFixedString* arMessage)
 {
     char pobjName[0x400];
-    BSScript_Object_CastToString(*(void**)ev->source, pobjName, 0x400, 0);
-    Text buffer;
-    buffer.result = 0;
+    BSScript_Object_CastToString(*(void**)ev->aspEventTarget, pobjName, 0x400, 0);
+    BSStaticStringT_1024 buffer;
+    buffer.pString = 0;
     buffer.length = 0;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%s%s is registered for %s events", ev->name, pobjName, ev->type);
-    *arMessage = buffer.result ? buffer.result : "";
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%s%s is registered for %s events", ev->apLinePrefix, pobjName, ev->apEventName);
+    *arMessage = buffer.pString ? buffer.pString : "";
 }
 }   // namespace ns_BGSGameScriptBroadcastEventMgr_lambda_c45d90f3_operator_call
 
@@ -669,16 +669,16 @@ int32_t Find_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_Ar
 
 // @f4 0x1412e96c0  bscore/bstarrayalg.h:220
 struct PointerArray {
-    void** elements;
+    void** pBuffer;
     uint32_t capacity;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
 int32_t Find_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_BSTArray(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < array->iSize && index == -1; ++i) {
+        if (array->pBuffer[i] == item) {
             index = i;
         }
     }
@@ -716,12 +716,12 @@ namespace BSStorageDefs
     class StreamBuffer
     {
     public:
-        unsigned __int64 GetRemainingSize() const { return uiSize - (pCurrent - pBuffer); }
-        unsigned __int64 GetUsedSize() const { return pCurrent - pBuffer; }
+        unsigned __int64 GetRemainingSize() const { return Capacity - (pHead - Buffer); }
+        unsigned __int64 GetUsedSize() const { return pHead - Buffer; }
 
-        unsigned __int64 uiSize;      // +0x00
-        unsigned char* pBuffer;       // +0x08
-        unsigned char* pCurrent;      // +0x10
+        unsigned __int64 Capacity;      // +0x00
+        unsigned char* Buffer;       // +0x08
+        unsigned char* pHead;      // +0x10
     };
 }
 
@@ -751,8 +751,8 @@ public:
             if (eResult == BSStorageDefs::kSuccess)
             {
                 BSStorageDefs::StreamBuffer* pBuffer = upStreamBuffer;
-                *reinterpret_cast<T*>(pBuffer->pCurrent) = aValue;
-                pBuffer->pCurrent += sizeof(T);
+                *reinterpret_cast<T*>(pBuffer->pHead) = aValue;
+                pBuffer->pHead += sizeof(T);
             }
         }
         else
@@ -770,9 +770,9 @@ protected:
         if (upStreamBuffer->GetUsedSize() != 0)
         {
             UseStreamBuffer = false;
-            eResult = Write(upStreamBuffer->GetUsedSize(), upStreamBuffer->pBuffer);
+            eResult = Write(upStreamBuffer->GetUsedSize(), upStreamBuffer->Buffer);
             UseStreamBuffer = true;
-            upStreamBuffer->pCurrent = upStreamBuffer->pBuffer;
+            upStreamBuffer->pHead = upStreamBuffer->Buffer;
         }
         return eResult;
     }
@@ -1066,16 +1066,16 @@ void BSFixedString_ctor(void* object);
 
 struct CachedErrorMessageImpl {
     void* vtable;
-    void* lambda;
-    void* cachedMessage;
+    void* Functor;
+    void* sCachedValue;
 };
 
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_b9860220_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = aFunctor;
+    object->Functor = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_b9860220_vftable;
-    BSFixedString_ctor(&object->cachedMessage);
+    BSFixedString_ctor(&object->sCachedValue);
     return object;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b9860220_ctor
@@ -1089,16 +1089,16 @@ void BSFixedString_ctor(void* object);
 
 struct CachedErrorMessageImpl {
     void* vtable;
-    void* lambda;
-    void* cachedMessage;
+    void* Functor;
+    void* sCachedValue;
 };
 
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = aFunctor;
+    object->Functor = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_vftable;
-    BSFixedString_ctor(&object->cachedMessage);
+    BSFixedString_ctor(&object->sCachedValue);
     return object;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_ctor
@@ -1139,7 +1139,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b9860220_dtor {
 
 struct Holder {
     char unknown000[0x10];
-    BSFixedString member;
+    BSFixedString sCachedValue;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_b9860220_dtor();
 };
@@ -1150,7 +1150,7 @@ void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 // Tears down the member, then the object itself.
 void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_b9860220_dtor()
 {
-    BSFixedString_dtor(&member);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b9860220_dtor
@@ -1207,13 +1207,13 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-struct Cls {
-    void* ptr;
+struct BSTSmartPointer_BSScript_Object {
+    void* pPtr;
 };
 
-extern "C" Cls* BSTSmartPointer_scalar_deleting_dtor_Object(Cls* self, uint32_t flags)
+extern "C" BSTSmartPointer_BSScript_Object* BSTSmartPointer_scalar_deleting_dtor_Object(BSTSmartPointer_BSScript_Object* self, uint32_t flags)
 {
-    void* p = self->ptr;
+    void* p = self->pPtr;
     if (p != nullptr) {
         if (BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
@@ -1244,8 +1244,8 @@ void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct LocalCachedErrorMessageImpl {
     const void* const* vtable;
-    void* capture;
-    void* message;
+    void* Functor;
+    void* sCachedValue;
 
     LocalCachedErrorMessageImpl* ScalarDeletingDestructor(uint32_t flags);
 };
@@ -1256,7 +1256,7 @@ void BSScript_ICachedErrorMessage_dtor(LocalCachedErrorMessageImpl* error); // E
 // src: RTTI BSScript::Internal::CachedErrorMessageImpl<lambda>, virtual slot 0 (scalar deleting destructor)
 LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestructor(uint32_t flags)
 {
-    BSFixedString_dtor(&message);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1279,8 +1279,8 @@ void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct LocalCachedErrorMessageImpl {
     const void* const* vtable;
-    void* capture;
-    void* message;
+    void* Functor;
+    void* sCachedValue;
 
     LocalCachedErrorMessageImpl* ScalarDeletingDestructor(uint32_t flags);
 };
@@ -1291,7 +1291,7 @@ void BSScript_ICachedErrorMessage_dtor(LocalCachedErrorMessageImpl* error); // E
 // src: RTTI BSScript::Internal::CachedErrorMessageImpl<lambda>, virtual slot 0 (scalar deleting destructor)
 LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestructor(uint32_t flags)
 {
-    BSFixedString_dtor(&message);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1308,15 +1308,15 @@ namespace ns_BSTArray_Add_BGSGameScriptBroadcastEventMgr {
 extern "C" void BSScript_Object_IncRef(void* object);
 
 // A refcounted pointer element.  src: reasoned name
-struct RefPtr
+struct BSTSmartPointer_BSScript_Object
 {
-    void* m_pObject;
+    void* pPtr;
 
-    RefPtr& operator=(const RefPtr& rhs)
+    BSTSmartPointer_BSScript_Object& operator=(const BSTSmartPointer_BSScript_Object& rhs)
     {
-        m_pObject = rhs.m_pObject;
-        if (rhs.m_pObject)
-            BSScript_Object_IncRef(rhs.m_pObject);
+        pPtr = rhs.pPtr;
+        if (rhs.pPtr)
+            BSScript_Object_IncRef(rhs.pPtr);
         return *this;
     }
 };
@@ -1327,13 +1327,13 @@ class PtrArray : public BSTArrayHeapAllocator, public BSTArrayBase
 };
 
 // src: reasoned name — appends a pointer and returns its index, or -1.
-uint32_t BSTArray_Add_BGSGameScriptBroadcastEventMgr(PtrArray* self, const RefPtr* aValue)
+uint32_t BSTArray_Add_BGSGameScriptBroadcastEventMgr(PtrArray* self, const BSTSmartPointer_BSScript_Object* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(self);
     uint32_t index = self->AddUninitialized(functor, self->capacity, 8);
     if (index != (uint32_t)-1)
     {
-        RefPtr* slot = (RefPtr*)((char*)self->data + (size_t)index * 8);
+        BSTSmartPointer_BSScript_Object* slot = (BSTSmartPointer_BSScript_Object*)((char*)self->data + (size_t)index * 8);
         if (slot)
             *slot = *aValue;
     }
@@ -1433,11 +1433,11 @@ public:
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class RefCountPolicy>
 class BSTSmartPointer {
-    T* ptr;
+    T* pPtr;
 public:
     ~BSTSmartPointer()
     {
-        T* object = ptr;
+        T* object = pPtr;
         if (object && object->DecRef() == 0)
             delete object;
     }
@@ -1464,8 +1464,8 @@ void BSTArray<ObjectPtr, BSTArrayHeapAllocator>::DestructItems(
 // @f4 0x1412ea0a0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b9860220_GetErrorMsg {
 struct BSFixedString {
-    const char* data;
-    bool operator==(const BSFixedString& rhs) const { return data == rhs.data; }
+    const char* pData;
+    bool operator==(const BSFixedString& rhs) const { return pData == rhs.pData; }
 };
 
 extern "C" {
@@ -1488,14 +1488,14 @@ struct BSStringT {
 };
 
 struct Pair {
-    const char** a;
-    const char** b;
+    const char** objectID;
+    const char** aEventType;
 };
 
 struct CachedErrorMessageImpl {
     void* vtbl;
-    Pair* pPair;
-    BSFixedString cachedMsg;
+    Pair* Functor;
+    BSFixedString sCachedValue;
     void GetErrorMsg(BSFixedString* arMessage) const;
 };
 
@@ -1507,16 +1507,16 @@ void CachedErrorMessageImpl::GetErrorMsg(BSFixedString* arMessage) const {
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    if (cachedMsg == BSFixedString_QEmptyString_empty) {
-        Pair* s = pPair;
+    if (sCachedValue == BSFixedString_QEmptyString_empty) {
+        Pair* s = Functor;
         {
             BSStringT b;
-            BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&b, "Object with save ID 0x%016I64X is missing, discarding %s event registration", *s->a, *s->b);
+            BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&b, "Object with save ID 0x%016I64X is missing, discarding %s event registration", *s->objectID, *s->aEventType);
             const char* c = b.CStr();
-            BSFixedString_operator_shl(const_cast<BSFixedString*>(&cachedMsg), c);
+            BSFixedString_operator_shl(const_cast<BSFixedString*>(&sCachedValue), c);
         }
     }
-    BSFixedString_operator_assign(arMessage, cachedMsg);
+    BSFixedString_operator_assign(arMessage, sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b9860220_GetErrorMsg
 

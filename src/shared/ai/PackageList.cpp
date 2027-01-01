@@ -153,14 +153,14 @@ struct MemoryManager {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-struct PackageNode {
-  TESPackage *value;
-  PackageNode *next;
-  PackageNode(TESPackage *package) : value(package), next(0) {}
+struct BSSimpleList_TESPackage_ptr {
+  TESPackage *m_item;
+  BSSimpleList_TESPackage_ptr *m_pkNext;
+  BSSimpleList_TESPackage_ptr(TESPackage *package) : m_item(package), m_pkNext(0) {}
   void BSSimpleList_TESPackage_AddTail(TESPackage *const &, void *, void *);
   void BSSimpleList_TESPackage_Remove(TESPackage *const &, void *, void *);
 };
-struct PackageList : PackageNode {
+struct PackageList : BSSimpleList_TESPackage_ptr {
   void InsertPackageAt(TESPackage *, TESPackage *, bool);
 };
 // src: PDB, package-list insertion relative to an existing package.
@@ -174,53 +174,53 @@ void PackageList::InsertPackageAt(TESPackage *apPack, TESPackage *apInsertAt,
       if (abAfter)
         BSSimpleList_TESPackage_AddTail(apPack, 0, 0);
       else {
-        PackageNode *head = this;
-        if (head->value) {
+        BSSimpleList_TESPackage_ptr *head = this;
+        if (head->m_item) {
           if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
           void *storage =
-              MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(PackageNode), 0, false);
-          PackageNode *old = new (storage) PackageNode(head->value);
-          old->next = head->next;
-          head->next = old;
+              MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(BSSimpleList_TESPackage_ptr), 0, false);
+          BSSimpleList_TESPackage_ptr *old = new (storage) BSSimpleList_TESPackage_ptr(head->m_item);
+          old->m_pkNext = head->m_pkNext;
+          head->m_pkNext = old;
         }
-        head->value = inserted;
+        head->m_item = inserted;
       }
     } else {
-      PackageNode *found = 0;
-      for (PackageNode *node = this; node && node->value && !found;
-           node = node->next)
-        if (node->value == apInsertAt)
+      BSSimpleList_TESPackage_ptr *found = 0;
+      for (BSSimpleList_TESPackage_ptr *node = this; node && node->m_item && !found;
+           node = node->m_pkNext)
+        if (node->m_item == apInsertAt)
           found = node;
       if (found) {
         if (abAfter) {
-          if (found->next) {
-            PackageNode *head = found->next;
-            if (head->value) {
+          if (found->m_pkNext) {
+            BSSimpleList_TESPackage_ptr *head = found->m_pkNext;
+            if (head->m_item) {
               if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
               void *storage =
-                  MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(PackageNode), 0, false);
-              PackageNode *old = new (storage) PackageNode(head->value);
-              old->next = head->next;
-              head->next = old;
+                  MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(BSSimpleList_TESPackage_ptr), 0, false);
+              BSSimpleList_TESPackage_ptr *old = new (storage) BSSimpleList_TESPackage_ptr(head->m_item);
+              old->m_pkNext = head->m_pkNext;
+              head->m_pkNext = old;
             }
-            head->value = inserted;
+            head->m_item = inserted;
           } else
             found->BSSimpleList_TESPackage_AddTail(apPack, 0, 0);
         } else {
           {
-            PackageNode *head = found;
-            if (head->value) {
+            BSSimpleList_TESPackage_ptr *head = found;
+            if (head->m_item) {
               if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
               void *storage =
-                  MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(PackageNode), 0, false);
-              PackageNode *old = new (storage) PackageNode(head->value);
-              old->next = head->next;
-              head->next = old;
+                  MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(BSSimpleList_TESPackage_ptr), 0, false);
+              BSSimpleList_TESPackage_ptr *old = new (storage) BSSimpleList_TESPackage_ptr(head->m_item);
+              old->m_pkNext = head->m_pkNext;
+              head->m_pkNext = old;
             }
-            head->value = inserted;
+            head->m_item = inserted;
           }
         }
       }
@@ -660,7 +660,7 @@ extern void BSSimpleList_TESPackage_RemoveAll(void*, int, int);
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
 public:
-    void* vtbl;             // +0x00 (unused here; shape-compatible)
+    void* m_item;             // +0x00 (unused here; shape-compatible)
 
     Cls* BSSimpleList_TESPackage_scalar_deleting_dtor(int flags);
 };
@@ -721,48 +721,48 @@ void MemoryManager_UpdateInitState(void* heap, int* state);
 void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 
 // BSSimpleList<T*> node: the item and the next node.
-struct ListNode {
-    explicit ListNode(void* const& value)
+struct BSSimpleList_TESPackage_ptr {
+    explicit BSSimpleList_TESPackage_ptr(void* const& value)
     {
         void* copy = value;
-        next = NULL;
-        item = copy;
+        m_pkNext = NULL;
+        m_item = copy;
     }
 
-    void* item;               // 00
-    ListNode* next;  // 08
+    void* m_item;               // 00
+    BSSimpleList_TESPackage_ptr* m_pkNext;  // 08
 
-    void BSSimpleList_TESPackage_AddTail(void* const& value, ListNode* (*createNode)(void* value, void* context), void* context);
+    void BSSimpleList_TESPackage_AddTail(void* const& value, BSSimpleList_TESPackage_ptr* (*createNode)(void* value, void* context), void* context);
 };
 
 // BSSimpleList::push_back: store `item` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_TESPackage_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
+void BSSimpleList_TESPackage_ptr::BSSimpleList_TESPackage_AddTail(void* const& item, BSSimpleList_TESPackage_ptr* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
     if (item == NULL)
     {
         return;
     }
-    ListNode* pkCur = this;
-    while (pkCur->next != NULL)
+    BSSimpleList_TESPackage_ptr* pkCur = this;
+    while (pkCur->m_pkNext != NULL)
     {
-        pkCur = pkCur->next;
+        pkCur = pkCur->m_pkNext;
     }
-    if (pkCur->item != NULL)
+    if (pkCur->m_item != NULL)
     {
         if (apAllocateFn != NULL)
         {
-            pkCur->next = apAllocateFn(item, apArg);
+            pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        pkCur->next = memory ? new (memory) ListNode(item) : NULL;
+        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(BSSimpleList_TESPackage_ptr), 0, false);
+        pkCur->m_pkNext = memory ? new (memory) BSSimpleList_TESPackage_ptr(item) : NULL;
         return;
     }
-    pkCur->item = item;
+    pkCur->m_item = item;
 }
 }   // namespace ns_BSSimpleList_TESPackage_AddTail
 
@@ -775,40 +775,40 @@ void MemoryManager_UpdateInitState(void* heap, void* initState);
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 
 // Singly linked list whose first node is stored inline in the list.
-struct ListNode
+struct BSSimpleList_TESPackage_ptr
 {
-    void* item;
-    ListNode* next;
+    void* m_item;
+    BSSimpleList_TESPackage_ptr* m_pkNext;
 };
 
-typedef void (*NodeDeleter)(ListNode* node, void* context);
+typedef void (*NodeDeleter)(BSSimpleList_TESPackage_ptr* node, void* context);
 
-void BSSimpleList_TESPackage_RemoveAll(ListNode* node, int flags);
+void BSSimpleList_TESPackage_RemoveAll(BSSimpleList_TESPackage_ptr* node, int flags);
 
 // Removes the first node holding *item; the removed node goes to deleter, or is freed when there is none.
-void BSSimpleList_TESPackage_Remove(ListNode* list, void* const* item, NodeDeleter apDeallocateFn, void* apArg)
+void BSSimpleList_TESPackage_Remove(BSSimpleList_TESPackage_ptr* list, void* const* item, NodeDeleter apDeallocateFn, void* apArg)
 {
     void* value = *item;
     if (!value)
         return;
-    ListNode* second = list->next;
-    if (!second && !list->item)
+    BSSimpleList_TESPackage_ptr* second = list->m_pkNext;
+    if (!second && !list->m_item)
         return;
-    ListNode* prev = list;
-    ListNode* pkFirst = list;
+    BSSimpleList_TESPackage_ptr* prev = list;
+    BSSimpleList_TESPackage_ptr* pkFirst = list;
     do {
-        if (pkFirst->item == value)
+        if (pkFirst->m_item == value)
             break;
         prev = pkFirst;
-        pkFirst = pkFirst->next;
+        pkFirst = pkFirst->m_pkNext;
     } while (pkFirst);
     if (!pkFirst)
         return;
     if (pkFirst == list) {
         if (second) {
-            list->next = second->next;
-            list->item = second->item;
-            second->next = 0;
+            list->m_pkNext = second->m_pkNext;
+            list->m_item = second->m_item;
+            second->m_pkNext = 0;
             if (apDeallocateFn)
                 apDeallocateFn(second, apArg);
             else
@@ -819,11 +819,11 @@ void BSSimpleList_TESPackage_Remove(ListNode* list, void* const* item, NodeDelet
                 MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, second, false);
             }
         } else {
-            list->item = 0;
+            list->m_item = 0;
         }
     } else {
-        prev->next = pkFirst->next;
-        pkFirst->next = 0;
+        prev->m_pkNext = pkFirst->m_pkNext;
+        pkFirst->m_pkNext = 0;
         if (apDeallocateFn)
             apDeallocateFn(pkFirst, apArg);
         else
@@ -850,53 +850,53 @@ extern "C" {
     extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-struct ClearListNode {
-    void* first;
-    ClearListNode* next;
+struct BSSimpleList_TESPackage_ptr {
+    void* m_item;
+    BSSimpleList_TESPackage_ptr* m_pkNext;
 };
 
-void BSSimpleList_TESPackage_RemoveAll(ClearListNode* owner, void (*apDeallocateFn)(ClearListNode*, void*), void* apArg)
+void BSSimpleList_TESPackage_RemoveAll(BSSimpleList_TESPackage_ptr* owner, void (*apDeallocateFn)(BSSimpleList_TESPackage_ptr*, void*), void* apArg)
 {
-    if (owner->next != nullptr) {
-        ClearListNode* pkSave;
+    if (owner->m_pkNext != nullptr) {
+        BSSimpleList_TESPackage_ptr* pkSave;
         do {
-            pkSave = owner->next->next;
-            owner->next->next = nullptr;
+            pkSave = owner->m_pkNext->m_pkNext;
+            owner->m_pkNext->m_pkNext = nullptr;
             if (apDeallocateFn) {
-                apDeallocateFn(owner->next, apArg);
-            } else if (ClearListNode* node = owner->next) {
+                apDeallocateFn(owner->m_pkNext, apArg);
+            } else if (BSSimpleList_TESPackage_ptr* node = owner->m_pkNext) {
                 BSSimpleList_TESPackage_RemoveAll(node, nullptr, nullptr);
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, nullptr);
             }
-            owner->next = pkSave;
+            owner->m_pkNext = pkSave;
         } while (pkSave);
     }
-    owner->first = nullptr;
+    owner->m_item = nullptr;
 }
 }   // namespace ns_BSSimpleList_TESPackage_RemoveAll
 
 // @f4 0x140726340  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_TESPackage_RemoveHead {
-struct ListNode
+struct BSSimpleList_TESPackage_ptr
 {
-    void* item;
-    ListNode* next;
+    void* m_item;
+    BSSimpleList_TESPackage_ptr* m_pkNext;
 };
 
 // Hands out the first node's item and unlinks the node.
 struct ItemList
 {
-    void* current;
-    ListNode* head;
+    void* m_item;
+    BSSimpleList_TESPackage_ptr* m_pkNext;
 };
 
 struct NodePool;
 
-typedef void (*NodeCallback)(ListNode* node, void* context);
+typedef void (*NodeCallback)(BSSimpleList_TESPackage_ptr* node, void* context);
 
-void BSSimpleList_TESPackage_RemoveAll(ListNode* node, int arg1, int arg2);
+void BSSimpleList_TESPackage_RemoveAll(BSSimpleList_TESPackage_ptr* node, int arg1, int arg2);
 void MemoryManager_UpdateInitState(NodePool* pool, int* initState);
 void MemoryManager_Deallocate(NodePool* pool, void* memory, int flags);
 
@@ -905,12 +905,12 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void BSSimpleList_TESPackage_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
-    ListNode* pkNext = list->head;
+    BSSimpleList_TESPackage_ptr* pkNext = list->m_pkNext;
     if (pkNext != NULL)
     {
-        list->head = pkNext->next;
-        list->current = pkNext->item;
-        pkNext->next = NULL;
+        list->m_pkNext = pkNext->m_pkNext;
+        list->m_item = pkNext->m_item;
+        pkNext->m_pkNext = NULL;
 
         if (apDeallocateFn != NULL)
         {
@@ -926,7 +926,7 @@ void BSSimpleList_TESPackage_RemoveHead(ItemList* list, NodeCallback apDeallocat
     }
     else
     {
-        list->current = NULL;
+        list->m_item = NULL;
     }
 }
 }   // namespace ns_BSSimpleList_TESPackage_RemoveHead

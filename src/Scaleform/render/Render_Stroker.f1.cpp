@@ -9,13 +9,13 @@ namespace Scaleform {
 namespace Alg {
 struct SortedPathType {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t thisPath;
 };
 struct ArrayUnsafe_SortedPath {
-    uint64_t unk00;
-    uint64_t unk08;
-    SortedPathType* Data;
-    SortedPathType& operator[](size_t i) { return Data[i]; }
+    uint64_t pHeap;
+    uint64_t Size;
+    SortedPathType* Array;
+    SortedPathType& operator[](size_t i) { return Array[i]; }
 };
 
 template <class T>

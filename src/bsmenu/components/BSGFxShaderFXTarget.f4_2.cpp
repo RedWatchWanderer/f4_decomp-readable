@@ -70,10 +70,10 @@ namespace ns_BSGFxShaderFXTarget_GetColorQuads {
 struct UIShaderColors
 {
     NiColorA kColor;            // 0x00
-    NiColorA kBackgroundColor;  // 0x10
-    NiColorA kColorAdd;         // 0x20
-    float fBrightness;          // 0x30
-    unsigned int uiFlags;       // 0x34 (bit 0: the target draws a background, bit 1: it uses its colour bound rects)
+    NiColorA BackgroundColor;  // 0x10
+    NiColorA ColorMultipliers;         // 0x20
+    float ColorBrightness;          // 0x30
+    unsigned int EnabledStates;       // 0x34 (bit 0: the target draws a background, bit 1: it uses its colour bound rects)
 };
 
 // src: PC_PDB_2019 (struct UIShaderFXInfo, 0x50 bytes, 16-byte aligned like its array's allocator)
@@ -220,14 +220,14 @@ void BSGFxShaderFXTarget::GetColorQuads(BSTArray<UIShaderFXInfo, BSTAlignedHeapA
 {
     if (!ShouldProvideQuads())
         return;
-    if (static_cast<bool>((ShaderFX.uiFlags >> 1) & 1))
+    if (static_cast<bool>((ShaderFX.EnabledStates >> 1) & 1))
     {
         BSTObjectArena<ShaderFXBounds, BSTObjectArenaScrapAlloc, 32> boundsA;
         GetColorBoundRects(boundsA);
         UIShaderColors copyShaderFX = ShaderFX;
         for (BSTObjectArena<ShaderFXBounds, BSTObjectArenaScrapAlloc, 32>::Iterator kIter = boundsA.Begin(), kEnd = boundsA.End(); kIter != kEnd; ++kIter)
         {
-            copyShaderFX.kColorAdd.a = kIter->fAlpha;
+            copyShaderFX.ColorMultipliers.a = kIter->fAlpha;
             arColorFXInfosA.Add(kIter->kBounds, copyShaderFX);
         }
     }

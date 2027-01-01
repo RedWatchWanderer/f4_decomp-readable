@@ -94,7 +94,7 @@ class TESEatPackageData : public TESPackageData
     virtual ~TESEatPackageData();
     bool Compare(TESPackageData* pkOtherData);
 
-    AF50Location* m_pkLocation;
+    AF50Location* pSearchLocation;
 };
 
 bool TESEatPackageData::Compare(TESPackageData* apCompare)
@@ -103,12 +103,12 @@ bool TESEatPackageData::Compare(TESPackageData* apCompare)
     if (!pcomp)
         return true;
 
-    if (m_pkLocation)
+    if (pSearchLocation)
     {
-        if (m_pkLocation->PackageLocation_Compare(pcomp->m_pkLocation))
+        if (pSearchLocation->PackageLocation_Compare(pcomp->pSearchLocation))
             return true;
     }
-    else if (pcomp->m_pkLocation)
+    else if (pcomp->pSearchLocation)
     {
         return true;
     }

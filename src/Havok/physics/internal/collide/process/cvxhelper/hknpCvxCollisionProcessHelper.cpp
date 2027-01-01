@@ -12,10 +12,10 @@ class hkcdVertex;
 // src: PDB 1.10.155
 // Unpack a packed collision cache for two shape interfaces.
 
-struct hknpCacheHeader
+struct hkcdGsk_Cache
 {
-    unsigned int  unk00;
-    unsigned char flags;
+    unsigned int  m_vertexIds;
+    unsigned char m_dimAb;
 };
 
 struct hknpShape
@@ -35,7 +35,7 @@ struct hknpShape
 };
 
 void hknpConvexConvexShapeBaseInterface_unpackCacheImpl(void*,
-                   const hknpCacheHeader* cache,
+                   const hkcdGsk_Cache* cache,
                    hknpShape* shapeA,
                    hknpShape* shapeB,
                    layout::hkPadSpu_int* dimA,
@@ -43,10 +43,10 @@ void hknpConvexConvexShapeBaseInterface_unpackCacheImpl(void*,
                    layout::hkPadSpu_int* dimB,
                    hkcdVertex* verticesOfBinB)
 {
-    dimA->m_storage = cache->flags >> 6;
-    dimB->m_storage = cache->flags & 3;
+    dimA->m_storage = cache->m_dimAb >> 6;
+    dimB->m_storage = cache->m_dimAb & 3;
     shapeA->unpack(cache, dimA->m_storage, verticesOfAinA);
-    shapeB->unpack((const unsigned char*)cache + (cache->flags >> 6), dimB->m_storage, verticesOfBinB);
+    shapeB->unpack((const unsigned char*)cache + (cache->m_dimAb >> 6), dimB->m_storage, verticesOfBinB);
 }
 }   // namespace ns_hknpConvexConvexShapeBaseInterface_unpackCacheImpl
 

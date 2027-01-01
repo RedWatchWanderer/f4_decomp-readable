@@ -17,13 +17,13 @@ enum class ErrorCode : int;
 class StreamBuffer
 {
 public:
-    size_t GetSize() const { return position - begin; }
-    unsigned char* GetBuffer() const { return begin; }
-    void Reset() { position = begin; }
+    size_t GetSize() const { return pHead - Buffer; }
+    unsigned char* GetBuffer() const { return Buffer; }
+    void Reset() { pHead = Buffer; }
 
-    size_t capacity;
-    unsigned char* begin;
-    unsigned char* position;
+    size_t Capacity;
+    unsigned char* Buffer;
+    unsigned char* pHead;
 };
 }
 
@@ -42,29 +42,29 @@ public:
 protected:
     BSStorageDefs::ErrorCode FlushStreamBuffer()
     {
-        if (!streamBuffer->GetSize()) {
+        if (!upStreamBuffer->GetSize()) {
             return BSStorageDefs::ErrorCode();
         }
-        buffering = false;
-        const BSStorageDefs::ErrorCode result = Write(streamBuffer->GetSize(), streamBuffer->GetBuffer());
-        buffering = true;
-        streamBuffer->Reset();
+        UseStreamBuffer = false;
+        const BSStorageDefs::ErrorCode result = Write(upStreamBuffer->GetSize(), upStreamBuffer->GetBuffer());
+        UseStreamBuffer = true;
+        upStreamBuffer->Reset();
         return result;
     }
 
-    unsigned int storageFlags;
-    BSStorageDefs::StreamBuffer* streamBuffer;
-    bool buffering;
+    unsigned int uiRefCount;
+    BSStorageDefs::StreamBuffer* upStreamBuffer;
+    bool UseStreamBuffer;
 
 private:
-    BGSSaveLoadFile& file;
-    unsigned int startPosition;
+    BGSSaveLoadFile& rFile;
+    unsigned int uiStartingFilePosition;
 };
 
 // src: PC_PDB_2019 0x140d0a4a0
 SaveStorageWrapper::~SaveStorageWrapper()
 {
-    if (streamBuffer) {
+    if (upStreamBuffer) {
         FlushStreamBuffer();
     }
     BSStorage_dtor(this);
@@ -153,7 +153,7 @@ enum ErrorCode // src: PDB 1.10.155
 struct StreamBuffer // src: PDB 1.10.155
 {
     unsigned __int64 Capacity;
-    void* pBuffer; // MemoryManager::AutoScrapBuffer::pPtr
+    void* Buffer; // MemoryManager::AutoScrapBuffer::pPtr
     unsigned char* pHead;
 };
 }
@@ -181,7 +181,7 @@ BSStorageDefs::ErrorCode SaveStorageWrapper::Write(unsigned __int64 auiNumBytes,
         if (result == 0)
         {
             BSStorageDefs::StreamBuffer* buffer = upStreamBuffer;
-            memcpy_s(buffer->pHead, buffer->Capacity + (size_t)((unsigned char*)buffer->pBuffer - buffer->pHead),
+            memcpy_s(buffer->pHead, buffer->Capacity + (size_t)((unsigned char*)buffer->Buffer - buffer->pHead),
                      aucBytes, auiNumBytes);
             buffer->pHead += auiNumBytes;
         }
@@ -201,10 +201,10 @@ uint32_t BGSSaveLoadFile_GetFilePosition(BGSSaveLoadFile& file);
 struct BSStorage
 {
     uint8_t* vftable;
-    uint32_t uiState;
+    uint32_t uiRefCount;
     uint8_t padc[0x4];
     uint64_t uPosition;
-    uint8_t bOpen;
+    uint8_t UseStreamBuffer;
 };
 
 struct LoadStorageWrapper
@@ -216,9 +216,9 @@ struct LoadStorageWrapper
 
 LoadStorageWrapper* LoadStorageWrapper_ctor(LoadStorageWrapper* thisObj, BGSSaveLoadFile& arFile)
 {
-    thisObj->base.uiState = 0;
+    thisObj->base.uiRefCount = 0;
     (&thisObj->base.uPosition)[0] = 0;
-    thisObj->base.bOpen = (uint8_t)0;
+    thisObj->base.UseStreamBuffer = (uint8_t)0;
     uint8_t* vftable = LoadStorageWrapper_vftable;
     thisObj->rFile = &arFile;
     thisObj->base.vftable = vftable;
@@ -372,11 +372,11 @@ void* LoadStorageWrapper_scalar_deleting_dtor(void* apArg1, int apArg2)
 namespace ns_SaveStorageWrapper_scalar_deleting_dtor {
 struct AutoScrapBuffer { void* pPtr; };   // the members used here
 struct StreamBuffer { char pad00[0x8]; AutoScrapBuffer Buffer; unsigned char* pHead; };   // the members used here
-struct unique_ptr_StreamBuffer { StreamBuffer* _Myptr; };   // the members used here
+struct std_unique_ptr_BSStorageDefs_StreamBuffer { StreamBuffer* _Myptr; };   // the members used here
 struct SaveStorageWrapper   // the members used here
 {
     char pad00[0x10];
-    unique_ptr_StreamBuffer upStreamBuffer;   // 0x10
+    std_unique_ptr_BSStorageDefs_StreamBuffer upStreamBuffer;   // 0x10
     bool UseStreamBuffer;   // 0x18
 };
 

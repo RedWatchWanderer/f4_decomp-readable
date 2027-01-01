@@ -185,9 +185,9 @@ private:
 class ExtraFollowerSwimBreadcrumbs;
 struct ExtraFollowerSwimBreadcrumb {
     NiPoint3 Location;
-    unsigned int uiNavMeshID;
+    unsigned int StartNavMeshID;
     char pad10[0x10];
-    bool bSwimming;
+    bool bEnteringWater;
 };
 
 class ExtraDataList {
@@ -412,8 +412,8 @@ class MovementParameters : public IMovementParameters {
 public:
     MovementParameters(const NiPoint3& aAngular, float afSpeed, float afAcceleration, float afDeceleration, float afAngleAcceleration)
     {
-        Angular = aAngular;
-        fSpeed = afSpeed;
+        MaxRotationSpeedMult = aAngular;
+        fMaxSpeed = afSpeed;
         fAcceleration = afAcceleration;
         fDeceleration = afDeceleration;
         fAngleAcceleration = afAngleAcceleration;
@@ -423,15 +423,15 @@ public:
 
     void Set(float afSpeed, float afAcceleration, float afDeceleration, const NiPoint3& aAngular, float afAngleAcceleration)
     {
-        fSpeed = afSpeed;
+        fMaxSpeed = afSpeed;
         fDeceleration = afDeceleration;
         fAcceleration = afAcceleration;
-        Angular = aAngular;
+        MaxRotationSpeedMult = aAngular;
         fAngleAcceleration = afAngleAcceleration;
     }
 
-    NiPoint3 Angular;
-    float fSpeed;
+    NiPoint3 MaxRotationSpeedMult;
+    float fMaxSpeed;
     float fAcceleration;
     float fDeceleration;
     float fAngleAcceleration;
@@ -782,7 +782,7 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
                     bcrumb = true;
                     if (Actor_IsPathingComplete(apActor)) {
                         BSTSmartPointer<NavMesh> spnavMesh;
-                        BSNavmeshInfo* pcrumbInfo = TES_GetNavMeshInfoMap(tes_2)->infoMap.GetNavmeshInfo(pcrumb->uiNavMeshID);
+                        BSNavmeshInfo* pcrumbInfo = TES_GetNavMeshInfoMap(tes_2)->infoMap.GetNavmeshInfo(pcrumb->StartNavMeshID);
                         if (pcrumbInfo) {
                             BSNavmesh* pnav = pcrumbInfo->pNavMesh;
                             if (pnav) {
@@ -796,7 +796,7 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
                             if (!Actor_DoesFly(apActor)) {
                                 bhkCharacterController* pcontroller = AIProcess_GetCharController(self);
                                 if (pcontroller) {
-                                    bhkCharacterController_SetTrueState(pcontroller, pcrumb->bSwimming ? hknpCharacterState::HK_CHARACTER_IN_AIR : hknpCharacterState::HK_CHARACTER_ON_GROUND);
+                                    bhkCharacterController_SetTrueState(pcontroller, pcrumb->bEnteringWater ? hknpCharacterState::HK_CHARACTER_IN_AIR : hknpCharacterState::HK_CHARACTER_ON_GROUND);
                                 }
                             }
                             ExtraFollowerSwimBreadcrumbs_RemoveFirstCrumb(pcrumbs);

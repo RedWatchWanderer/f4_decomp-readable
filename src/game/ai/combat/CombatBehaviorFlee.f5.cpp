@@ -92,15 +92,15 @@ struct ActorSource {
     handle.iBits = (ptr ? BSUntypedPointerHandle_21_5_hNull : h).iBits;
   }
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.iBits) {
-      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, held);
-      actor = held.ptr;
+      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, spObject);
+      pObject = spObject.ptr;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -163,10 +163,10 @@ public:
   virtual PathState *GetState();
 };
 struct CombatPathingSearchPolicyStandard {
-  void *pState, *pRequest;
+  void *pSearch, *pRequest;
   bool bBackwardSearch, bLargeActor, bCanWalk, bCanSwim, bCanFloat;
   CombatPathingSearchPolicyStandard()
-      : pState(0), pRequest(0), bBackwardSearch(false), bLargeActor(false), bCanWalk(true),
+      : pSearch(0), pRequest(0), bBackwardSearch(false), bLargeActor(false), bCanWalk(true),
         bCanSwim(false), bCanFloat(false) {}
 };
 class CombatPathingRequest {
@@ -204,10 +204,10 @@ struct CombatPathingGoalPolicy {
   CombatPathingGoalPolicy() : pSearch(0) {}
 };
 struct CombatPathingGoalPolicyFlee : CombatPathingGoalPolicy {
-  NiPoint3 TargetLocation;
-  float fFleeDistance;
+  NiPoint3 Location;
+  float fMinDistance;
   CombatPathingGoalPolicyFlee(const NiPoint3 &target, float distance)
-      : TargetLocation(target), fFleeDistance(distance) {}
+      : Location(target), fMinDistance(distance) {}
 };
 typedef CombatPathRequestGeneric<CombatPathingGoalPolicyFlee> FleeRequest;
 extern CombatPath *CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlee(Actor *, const FleeRequest &,
@@ -250,7 +250,7 @@ public:
 class CombatBehaviorFleeBase {
 public:
   NiPointer<CombatPath> spPath;
-  NiPointer<CombatDisableAimController> spAim;
+  NiPointer<CombatDisableAimController> spAimController;
 };
 class CombatBehaviorFlee : public CombatBehaviorFleeBase {
 public:
@@ -261,38 +261,38 @@ public:
 // src: PC_PDB_2019 0x14113c060
 void CombatBehaviorFlee::Enter() {
   CombatController *state = CurrentController();
-  ActorRef spattacker(
+  CombatHandlePtr_Actor spattacker(
       ActorSource(state->spCachedAttacker, ActorHandle(state->hAttacker)));
   state = CurrentController();
-  ActorRef sptarget(
+  CombatHandlePtr_Actor sptarget(
       ActorSource(state->spCachedTarget, ActorHandle(state->hTarget)));
-  float range = TESObjectREFR_GetInterior(spattacker.actor) ? fCombatFleeDistanceInterior_uValue_str : fCombatFleeDistanceExterior_uValue_str;
-  float dist2 = CombatUtilities_CalculateDistanceSquared_TESObjectREFR(spattacker.actor, sptarget.actor);
+  float range = TESObjectREFR_GetInterior(spattacker.pObject) ? fCombatFleeDistanceInterior_uValue_str : fCombatFleeDistanceExterior_uValue_str;
+  float dist2 = CombatUtilities_CalculateDistanceSquared_TESObjectREFR(spattacker.pObject, sptarget.pObject);
   if (dist2 > range * range * 4.0f) {
     CombatBehaviorController_pCurrentThread->Ascend();
   } else {
-    CombatPathingGoalPolicyFlee fleePolicy(sptarget.actor->data.Location,
+    CombatPathingGoalPolicyFlee fleePolicy(sptarget.pObject->data.Location,
                                            sqrtf(dist2) + range);
     CombatPathDestinationNone destination;
     CombatFlagsT<__int64> parameters = {7};
     CombatPath *path = CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlee(
-        spattacker.actor, FleeRequest(fleePolicy, CombatPathingSearchPolicyStandard()),
+        spattacker.pObject, FleeRequest(fleePolicy, CombatPathingSearchPolicyStandard()),
         destination, parameters);
     spPath = path;
     CombatBehaviorContextFlee_AddFleeAvoidNodes(spPath.ptr, fAvoidNodeCost);
     spPath.ptr->GetState()->pathFlags |= 1;
     CombatPath *fleePath = spPath.ptr;
-    bool walk = Actor_DoesSwim(spattacker.actor);
+    bool walk = Actor_DoesSwim(spattacker.pObject);
     PathState *movement = fleePath->GetState();
     if (walk)
       movement->movementFlags |= 2;
     else
       movement->movementFlags &= ~2;
     spPath.ptr->Start();
-    spAim = new CombatDisableAimController(
+    spAimController = new CombatDisableAimController(
         CurrentController(), CombatAimController::VERY_HIGH,
         CommandFlag(0));
-    CombatDisableAimController *aim = spAim.ptr;
+    CombatDisableAimController *aim = spAimController.ptr;
     if (AITimer_fTimer - aim->UpdateTimer.fStartTime >=
             aim->UpdateTimer.fTargetTime &&
         aim->IsClear(1))
@@ -487,8 +487,8 @@ public:
     ActorHandle hAttacker;                                   // +0x068
     ActorHandle hTarget;                                     // +0x06c
     std::aligned_storage<0x108, 8>::type ControllerData070;  // +0x070
-    Actor* pCachedAttacker;                                  // +0x178
-    Actor* pCachedTarget;                                    // +0x180
+    Actor* spCachedAttacker;                                  // +0x178
+    Actor* spCachedTarget;                                    // +0x180
 };
 
 class CombatBehaviorController
@@ -573,24 +573,24 @@ public:
     {
         if (arProxy.hHandle.iBits)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer.m_pObject;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject.m_pObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
     ~CombatHandlePtr()
     {
-        T* const p = spPointer.m_pObject;
+        T* const p = spObject.m_pObject;
         if (p)
             p->DecRefCount();
     }
 
-    NiPointer<T> spPointer;
-    T* pPointer;
+    NiPointer<T> spObject;
+    T* pObject;
 };
 
 class CombatBehaviorAccessors
@@ -600,12 +600,12 @@ public:
     static CombatHandlePtrProxy<Actor> GetAttacker()
     {
         CombatController* const pController = CombatBehaviorController_pCurrentThread->pController->pCombatController;
-        return CombatHandlePtrProxy<Actor>(pController->pCachedAttacker, pController->hAttacker);
+        return CombatHandlePtrProxy<Actor>(pController->spCachedAttacker, pController->hAttacker);
     }
     static CombatHandlePtrProxy<Actor> GetTarget()
     {
         CombatController* const pController = CombatBehaviorController_pCurrentThread->pController->pCombatController;
-        return CombatHandlePtrProxy<Actor>(pController->pCachedTarget, pController->hTarget);
+        return CombatHandlePtrProxy<Actor>(pController->spCachedTarget, pController->hTarget);
     }
 };
 
@@ -641,33 +641,33 @@ void CombatBehaviorHide::Update()
         CombatState* const pState = CombatBehaviorAccessors::GetCombatController()->pCombatState;
 
         bool bFailed = false;
-        if (sptarget.pPointer)
+        if (sptarget.pObject)
         {
             if (pState->bTargetLOS)
             {
                 const float fDistance = CombatUtilities::CalculateAnticipatedDistanceSquared(
-                    spattacker.pPointer, sptarget.pPointer, fCombatAnticipateTime.uValue.f);
+                    spattacker.pObject, sptarget.pObject, fCombatAnticipateTime.uValue.f);
                 const float fBuffer = fCombatHideFailedTargetLOSDistance.uValue.f;
-                const float fMin = CombatUtilities::GetAttackerTargetExtents(spattacker.pPointer, sptarget.pPointer) + fBuffer;
+                const float fMin = CombatUtilities::GetAttackerTargetExtents(spattacker.pObject, sptarget.pObject) + fBuffer;
                 if (!(fDistance >= fMin * fMin))
                     bFailed = true;
             }
             else
             {
                 const float fBuffer = fCombatHideFailedTargetDistance.uValue.f;
-                if (CheckDist(spattacker.pPointer, sptarget.pPointer) < fBuffer)
+                if (CheckDist(spattacker.pObject, sptarget.pObject) < fBuffer)
                     bFailed = true;
             }
         }
 
         if (!bFailed)
         {
-            CombatCoverLocation* const pCover = CombatCoverActorUtilities::GetCoverLocation(*spattacker.pPointer);
-            if (spattacker.pPointer->IsPlayerTeammate())
+            CombatCoverLocation* const pCover = CombatCoverActorUtilities::GetCoverLocation(*spattacker.pObject);
+            if (spattacker.pObject->IsPlayerTeammate())
             {
                 const float fMax = pCover ? fCombatHidePlayerTeammateDistanceMax.uValue.f
                                           : fCombatHidePlayerTeammateDistanceMid.uValue.f;
-                if (CombatUtilities::CalculateDistanceSquared(spattacker.pPointer, pPlayer_2) > fMax * fMax)
+                if (CombatUtilities::CalculateDistanceSquared(spattacker.pObject, pPlayer_2) > fMax * fMax)
                     bFailed = true;
             }
             if (!bFailed)
@@ -681,7 +681,7 @@ void CombatBehaviorHide::Update()
                     if (pState->GetLastAttacked().GetTime() > HideTimer.fStartTime)
                     {
                         if (!pCover
-                            || !CombatCoverActorUtilities::CheckCoverSafe(spattacker.pPointer, pCover,
+                            || !CombatCoverActorUtilities::CheckCoverSafe(spattacker.pObject, pCover,
                                                                           pState->GetTargetLocation()))
                             bFailed = true;
                     }

@@ -37,9 +37,9 @@ public:
 // (the enclosing member function's this) by value.
 struct lambda_4b4d6ab8f48daf73c60a8fa799f8cb94
 {
-    char*& rpText;
-    const char*& rpName;
-    BGSGameScriptProfiler* pProfiler;
+    char*& slogLine;
+    const char*& ptagString;
+    BGSGameScriptProfiler* __this;
 
     void operator()(BSLog& arLog) const;
 };
@@ -47,11 +47,11 @@ struct lambda_4b4d6ab8f48daf73c60a8fa799f8cb94
 // src: PC_PDB_2019 0x141344b90
 void lambda_4b4d6ab8f48daf73c60a8fa799f8cb94::operator()(BSLog& arLog) const
 {
-    if (!rpText)
+    if (!slogLine)
     {
-        const unsigned int uiSize = static_cast<unsigned int>(strlen(rpName)) + 22;
-        rpText = static_cast<char*>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uiSize, 8));
-        FormatTextBuffer(rpText, uiSize, "%I64u^%s", pProfiler->kTimer.GetElapsedMicroSeconds(), rpName);
+        const unsigned int uiSize = static_cast<unsigned int>(strlen(ptagString)) + 22;
+        slogLine = static_cast<char*>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uiSize, 8));
+        FormatTextBuffer(slogLine, uiSize, "%I64u^%s", __this->kTimer.GetElapsedMicroSeconds(), ptagString);
     }
-    arLog.WriteEntry(rpText, false);
+    arLog.WriteEntry(slogLine, false);
 }

@@ -296,12 +296,12 @@ class BGSKeyword;
 
 struct INSTANCE_FILTER
 {
-    bool IsEmpty() const { return level == 0 && !modsOnly && !noTemplate && keywords.size() == 0; }
+    bool IsEmpty() const { return uiLevelOverride == 0 && !cTierStartLevel && !cAltLevelsPerTier && KeywordChanceA.size() == 0; }
 
-    uint32_t level;
-    bool modsOnly;
-    bool noTemplate;
-    BSScrapArray<BGSKeyword*> keywords;
+    uint32_t uiLevelOverride;
+    bool cTierStartLevel;
+    bool cAltLevelsPerTier;
+    BSScrapArray<BGSKeyword*> KeywordChanceA;
 };
 
 namespace BGSMod {
@@ -346,15 +346,15 @@ public:
     void CalcLooseModRank();
 
     void* referenceFields[24];
-    TESBoundObject* objectReference;
+    TESBoundObject* data_pObjectReference;
     void* moreReferenceFields[3];
-    ExtraDataList* extraList;
+    ExtraDataList* spExtraList;
 };
 
 // src: PC_PDB_2019 0x140480260
 void TESObjectREFR::InitFromLeveledItemBase()
 {
-    TESLevItem* leveledItem = extraList->GetLeveledItemBase();
+    TESLevItem* leveledItem = spExtraList->GetLeveledItemBase();
     if (leveledItem)
     {
         BSScrapArray<CALCED_OBJECT> calcobjA;
@@ -366,26 +366,26 @@ void TESObjectREFR::InitFromLeveledItemBase()
             AddChange(0x80);
             if (!calcobjA[0].itemExtra.IsDefault())
             {
-                TESBoundObject* object = objectReference;
-                calcobjA[0].itemExtra.AddToExtraDataList(extraList, object);
+                TESBoundObject* object = data_pObjectReference;
+                calcobjA[0].itemExtra.AddToExtraDataList(spExtraList, object);
             }
             const char* name = calcobjA[0].overrideName;
             if (name && *name)
-                extraList->SetOverrideName(name);
+                spExtraList->SetOverrideName(name);
             if (calcobjA[0].form->formType == 0x2c)
             {
-                extraList->SetCount(calcobjA[0].count);
+                spExtraList->SetCount(calcobjA[0].count);
                 AddChange(0x400);
             }
             else
             {
-                extraList->SetCount(1);
+                spExtraList->SetCount(1);
             }
-            extraList->RemoveExtra(EXTRA_OBJECTINSTANCE);
-            extraList->RemoveExtra(EXTRA_INSTANCE_DATA);
+            spExtraList->RemoveExtra(EXTRA_OBJECTINSTANCE);
+            spExtraList->RemoveExtra(EXTRA_INSTANCE_DATA);
             const INSTANCE_FILTER& filter = calcobjA[0].instanceFilter;
             BGSMod::Template::Items::CreateInstanceDataForReference(this, &filter, filter.IsEmpty());
-            extraList->CreateInstanceData(objectReference, true);
+            spExtraList->CreateInstanceData(data_pObjectReference, true);
             InitScripts();
         }
     }

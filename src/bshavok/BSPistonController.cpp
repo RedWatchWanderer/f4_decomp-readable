@@ -117,48 +117,48 @@ namespace BSConnectPoint
     struct Parent;
 }
 
-struct CloneMapEntry
+struct BSTScatterTableEntry_NiObject_ptr_NiObject_ptr
 {
-    NiObject* key;
-    NiObject* value;
-    CloneMapEntry* next;
+    NiObject* Key;
+    NiObject* Value;
+    BSTScatterTableEntry_NiObject_ptr_NiObject_ptr* pNext;
 };
 
-struct CloneMap
+struct BSTHashMap_NiObject_ptr_NiObject_ptr_NiCloningProcess_TableType
 {
     uint64_t unk00;
     uint32_t unk08;
-    uint32_t capacity;       // 0x0c
+    uint32_t uiSize;       // 0x0c
     uint64_t unk10;
-    CloneMapEntry* sentinel; // 0x18
+    BSTScatterTableEntry_NiObject_ptr_NiObject_ptr* pTerminator; // 0x18
     uint64_t unk20;
-    CloneMapEntry* entries;  // 0x28
+    BSTScatterTableEntry_NiObject_ptr_NiObject_ptr* pTable;  // 0x28
 
     bool Find(NiObject* key, NiObject*& outValue) const
     {
         uint32_t crc;
         BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(key), 0);
-        CloneMapEntry* found = 0;
-        if (entries)
+        BSTScatterTableEntry_NiObject_ptr_NiObject_ptr* found = 0;
+        if (pTable)
         {
-            CloneMapEntry* entry = &entries[crc & (capacity - 1)];
-            if (entry && entry->next != 0)
+            BSTScatterTableEntry_NiObject_ptr_NiObject_ptr* entry = &pTable[crc & (uiSize - 1)];
+            if (entry && entry->pNext != 0)
             {
                 do
                 {
-                    if (entry->key == key)
+                    if (entry->Key == key)
                     {
                         found = entry;
                         break;
                     }
-                    entry = entry->next;
-                } while (entry && entry != sentinel);
+                    entry = entry->pNext;
+                } while (entry && entry != pTerminator);
             }
         }
         bool ok = (found != 0);
         if (ok)
         {
-            outValue = found->value;
+            outValue = found->Value;
         }
         return ok;
     }
@@ -167,7 +167,7 @@ struct CloneMap
 class NiCloningProcess
 {
 public:
-    CloneMap m_kCloneMap;
+    BSTHashMap_NiObject_ptr_NiObject_ptr_NiCloningProcess_TableType m_kCloneMap;
 };
 
 class NiCollisionObject
@@ -223,10 +223,10 @@ struct Object
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned __int64 u18;
-	unsigned __int64 u20;
+	unsigned __int64 pUpperMountTarget;
+	unsigned __int64 pUpperMountPoint;
 	unsigned __int64 u28;
-	unsigned char u30;
+	unsigned char bEnabled;
 };
 
 extern void* BSPistonController_vftable[];
@@ -235,10 +235,10 @@ void NiCollisionObject_ctor_NiAVObject(Object*, unsigned int);
 Object* BSPistonController_ctor(Object* apThis)
 {
 	NiCollisionObject_ctor_NiAVObject(apThis, 0);
-	apThis->u30 = 1;
+	apThis->bEnabled = 1;
 	apThis->pVtable = BSPistonController_vftable;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
+	apThis->pUpperMountTarget = 0;
+	apThis->pUpperMountPoint = 0;
 	apThis->u28 = 0;
 	return apThis;
 }
@@ -309,7 +309,7 @@ struct UnknownRecord
 {
     int unk00;
     int unk04;
-    int unk08;
+    int m_uiRefCount;
     int unk0c;
     int unk10;
     int unk14;
@@ -317,13 +317,13 @@ struct UnknownRecord
     int unk1c;
     int unk20;
     int unk24;
-    int unk28;
-    int unk2c;
-    unsigned char unk30;
+    int fShaftLength;
+    int fPistonLength;
+    unsigned char bEnabled;
 };
 void BSPistonController_SetEnabled(UnknownRecord* record, unsigned char abTF)
 {
-    record->unk30 = abTF;
+    record->bEnabled = abTF;
 }
 
 // @f4 0x142af9270  bshavok/BSPistonController.cpp:27

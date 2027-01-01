@@ -13,7 +13,7 @@ public:
     // src: PC_PDB_2019 0x141b41e60
     ~BSFixedString();
 
-    const char* data;
+    const char* pData;
 };
 
 // src: PC_PDB_2019 (class name)
@@ -89,16 +89,16 @@ struct BSTSmartPointerIntrusiveRefCount {
 template <class T, class RefCountPolicy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : object(0) {}
+    BSTSmartPointer() : pPtr(0) {}
 
     ~BSTSmartPointer()
     {
-        if (object) {
-            RefCountPolicy::Release(object);
+        if (pPtr) {
+            RefCountPolicy::Release(pPtr);
         }
     }
 
-    T* object;
+    T* pPtr;
 };
 
 namespace BSScript {
@@ -128,14 +128,14 @@ public:
 // src: PC_PDB_2019 (class name)
 class Variable {
 public:
-    Variable() : type(TypeInfo::kNone), value(0) {}
+    Variable() : VarType(TypeInfo::kNone), uiValue(0) {}
     ~Variable() { Cleanup(); }
 
     // src: PC_PDB_2019 0x1426ef530
     void PreSave(IVMSaveLoadInterface& saveLoad) const;
 
-    TypeInfo type;
-    uint64_t value;
+    TypeInfo VarType;
+    uint64_t uiValue;
 
 private:
     // src: PC_PDB_2019 0x1426f0960
@@ -147,11 +147,11 @@ class ObjectTypeInfo {
 public:
     virtual void DeleteThis(uint32_t flags);
 
-    void IncRef() { _InterlockedIncrement(&refCount); }
-    uint32_t DecRef() { return _InterlockedDecrement(&refCount); }
+    void IncRef() { _InterlockedIncrement(&uiRefCount); }
+    uint32_t DecRef() { return _InterlockedDecrement(&uiRefCount); }
 
-    long refCount;
-    BSFixedString name;
+    long uiRefCount;
+    BSFixedString sName;
 };
 
 namespace Internal {
@@ -219,8 +219,8 @@ void IFuncCallQuery::PreSave(IVMSaveLoadInterface& saveLoad) const
     BSScrapArray<Variable> kargs;
     WritableStringTable* rkstringTable = saveLoad.GetWritableStringTable();
     bool ok = GetFunctionCallInfo(ecallType, pobjType, name, kself, kargs);
-    if (pobjType.object) {
-        rkstringTable->AddToStringTable(pobjType.object->name);
+    if (pobjType.pPtr) {
+        rkstringTable->AddToStringTable(pobjType.pPtr->sName);
     }
     rkstringTable->AddToStringTable(name);
     kself.PreSave(saveLoad);

@@ -19,10 +19,10 @@ struct Allocator
 };
 struct Lambda
 {
-	void* f0;
-	void* f8;
-	void* f10;
-	void* f18;
+	void* functionName;
+	void* arspFunction;
+	void* foundMultiple;
+	void* arspObject;
 };
 struct FuncImpl
 {

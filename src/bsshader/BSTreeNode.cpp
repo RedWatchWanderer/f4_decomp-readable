@@ -26,7 +26,7 @@
 namespace ns_BSTreeNode_CreateClone {
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
 struct Clone;
-struct ArrayState {void* field0;void* field8;void* field10;void BSTArray_CopyTo_NiAVObject(ArrayState*);};
+struct ArrayState {void* pBuffer;void* field8;void* field10;void BSTArray_CopyTo_NiAVObject(ArrayState*);};
 class NiTimeController;
 class NiExtraDataContainer;
 class NiNode;
@@ -92,8 +92,8 @@ void* field1c0;
 void* field1c8;
 void* field1d0;
 void* field1d8;
-int field1e0,field1e4,field1e8,field1ec;ArrayState first,second;BSTreeNode* BSTreeNode_ctor();void BSLeafAnimNode_CopyMembers(BSTreeNode*,Clone*);BSTreeNode* BSTreeNode_CreateClone(Clone*);};
-BSTreeNode* BSTreeNode::BSTreeNode_CreateClone(Clone* arCloneData){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);BSTreeNode* result=(BSTreeNode*)MemoryManager_Instance_cbuffer.Allocate(sizeof(BSTreeNode),16,true);if(result)result=result->BSTreeNode_ctor();else result=0;BSLeafAnimNode_CopyMembers(result,arCloneData);first.BSTArray_CopyTo_NiAVObject(&result->first);second.BSTArray_CopyTo_NiAVObject(&result->second);result->field1e0=field1e0;result->field1e4=field1e4;result->field1e8=field1e8;return result;}
+int fDistanceBetweenLODTrees,uiBranchAnimationRangeStart,uiNumBranchesToAnimate,field1ec;ArrayState kTrunkBones,kBranchBones;BSTreeNode* BSTreeNode_ctor();void BSLeafAnimNode_CopyMembers(BSTreeNode*,Clone*);BSTreeNode* BSTreeNode_CreateClone(Clone*);};
+BSTreeNode* BSTreeNode::BSTreeNode_CreateClone(Clone* arCloneData){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);BSTreeNode* result=(BSTreeNode*)MemoryManager_Instance_cbuffer.Allocate(sizeof(BSTreeNode),16,true);if(result)result=result->BSTreeNode_ctor();else result=0;BSLeafAnimNode_CopyMembers(result,arCloneData);kTrunkBones.BSTArray_CopyTo_NiAVObject(&result->kTrunkBones);kBranchBones.BSTArray_CopyTo_NiAVObject(&result->kBranchBones);result->fDistanceBetweenLODTrees=fDistanceBetweenLODTrees;result->uiBranchAnimationRangeStart=uiBranchAnimationRangeStart;result->uiNumBranchesToAnimate=uiNumBranchesToAnimate;return result;}
 }   // namespace ns_BSTreeNode_CreateClone
 
 // @f4 0x1427d3d90  bsshader/BSTreeNode.cpp:299
@@ -140,7 +140,7 @@ public:
     void ReadLinkID();
 
     char pad00[0x398];
-    NiBinaryStream* buffer; // +0x398
+    NiBinaryStream* m_pkIstr; // +0x398
 };
 
 extern "C" bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* self, uint32_t count, uint32_t itemSize);
@@ -186,8 +186,8 @@ public:
     virtual void LoadBinary(NiStream& stream);
 
     uint32_t uiNumBranchesToAnimate;
-    BSTreeNodeArray<uint64_t, BSTArrayHeapAllocator> childArray;  // +0x1f0
-    BSTreeNodeArray<uint64_t, BSTArrayHeapAllocator> extraArray;  // +0x208
+    BSTreeNodeArray<uint64_t, BSTArrayHeapAllocator> kTrunkBones;  // +0x1f0
+    BSTreeNodeArray<uint64_t, BSTArrayHeapAllocator> kBranchBones;  // +0x208
 };
 
 // src: PC_PDB_2019 0x1427d3e00
@@ -196,17 +196,17 @@ void BSTreeNode::LoadBinary(NiStream& arStream)
     BSLeafAnimNode::LoadBinary(arStream);
 
     int iSize;
-    NiBinaryStream* buf = arStream.buffer;
+    NiBinaryStream* buf = arStream.m_pkIstr;
     buf->m_uiAbsoluteCurrentPos += buf->Read(&iSize, sizeof(iSize));
     for (int i = 0; i < iSize; ++i)
         arStream.ReadLinkID();
-    childArray.SetSize(iSize);
+    kTrunkBones.SetSize(iSize);
 
-    buf = arStream.buffer;
+    buf = arStream.m_pkIstr;
     buf->m_uiAbsoluteCurrentPos += buf->Read(&iSize, sizeof(iSize));
     for (int i = 0; i < iSize; ++i)
         arStream.ReadLinkID();
-    extraArray.SetSize(iSize);
+    kBranchBones.SetSize(iSize);
     uiNumBranchesToAnimate = iSize;
 }
 }   // namespace ns_BSTreeNode_LoadBinary
@@ -299,8 +299,8 @@ public:
     bool RegisterStreamables(TreeUpdateContext* context);
 
     uint8_t pad008[0x1e8];
-    TreeNodeArray branches;  // 0x1f0
-    TreeNodeArray leaves;    // 0x208
+    TreeNodeArray kTrunkBones;  // 0x1f0
+    TreeNodeArray kBranchBones;    // 0x208
 };
 
 bool BSLeafAnimNode_RegisterStreamables(BSTreeNode* node, TreeUpdateContext* context);
@@ -310,10 +310,10 @@ bool BSTreeNode::RegisterStreamables(TreeUpdateContext* arStream)
 {
     if (!BSLeafAnimNode_RegisterStreamables(this, arStream))
         return false;
-    for (uint32_t i = 0; i < branches.size; ++i)
-        branches[i]->Update(arStream);
-    for (uint32_t i = 0; i < leaves.size; ++i)
-        leaves[i]->Update(arStream);
+    for (uint32_t i = 0; i < kTrunkBones.size; ++i)
+        kTrunkBones[i]->Update(arStream);
+    for (uint32_t i = 0; i < kBranchBones.size; ++i)
+        kBranchBones[i]->Update(arStream);
     return true;
 }
 }   // namespace ns_BSTreeNode_RegisterStreamables
@@ -353,7 +353,7 @@ struct NiStream
     virtual void SaveLinkID(NiAVObject* object);  // slot 11
 
     uint8_t pad08[0x3a0 - 0x08];
-    NiBinaryStream* writer;  // 0x3a0
+    NiBinaryStream* m_pkOstr;  // 0x3a0
 };
 
 // BSTArray<NiAVObject*>.
@@ -368,8 +368,8 @@ struct BSTreeNode
     void SaveBinary(NiStream& stream);
 
     uint8_t pad000[0x1f0];
-    NodeObjectArray branches;  // 0x1f0
-    NodeObjectArray leaves;    // 0x208
+    NodeObjectArray kTrunkBones;  // 0x1f0
+    NodeObjectArray kBranchBones;    // 0x208
 };
 
 void BSLeafAnimNode_SaveBinary(BSTreeNode* node, NiStream* stream);
@@ -379,17 +379,17 @@ void BSTreeNode::SaveBinary(NiStream& arStream)
 {
     BSLeafAnimNode_SaveBinary(this, &arStream);
 
-    uint32_t count = branches.size;
-    NiBinaryStream* writer = arStream.writer;
+    uint32_t count = kTrunkBones.size;
+    NiBinaryStream* writer = arStream.m_pkOstr;
     writer->m_uiAbsoluteCurrentPos += writer->Write(&count, 4);
-    for (uint32_t i = 0; i < branches.size; ++i)
-        arStream.SaveLinkID(branches[i]);
+    for (uint32_t i = 0; i < kTrunkBones.size; ++i)
+        arStream.SaveLinkID(kTrunkBones[i]);
 
-    count = leaves.size;
-    writer = arStream.writer;
+    count = kBranchBones.size;
+    writer = arStream.m_pkOstr;
     writer->m_uiAbsoluteCurrentPos += writer->Write(&count, 4);
-    for (uint32_t i = 0; i < leaves.size; ++i)
-        arStream.SaveLinkID(leaves[i]);
+    for (uint32_t i = 0; i < kBranchBones.size; ++i)
+        arStream.SaveLinkID(kBranchBones[i]);
 }
 }   // namespace ns_BSTreeNode_SaveBinary
 
@@ -490,9 +490,9 @@ struct PtrArray
 
 struct ArrayPair
 {
-    void* first;
-    void* second;
-    ArrayPair(void* a, void* b) throw() : first(a), second(b) {}
+    void* rTrunkBones;
+    void* rBranchBones;
+    ArrayPair(void* a, void* b) throw() : rTrunkBones(a), rBranchBones(b) {}
 };
 
 struct Field1e4
@@ -593,12 +593,12 @@ struct BSTreeNode_GetMultiBoundNode_Owner
     void* BSTreeNode_GetMultiBoundNode();
 
     uint8_t                 unk000[0x128];
-    BSTreeNode_GetMultiBoundNode_Object** handle; // 0x128
+    BSTreeNode_GetMultiBoundNode_Object** m_kChildren_m_pBase; // 0x128
 };
 
 void* BSTreeNode_GetMultiBoundNode_Owner::BSTreeNode_GetMultiBoundNode()
 {
-    if (BSTreeNode_GetMultiBoundNode_Object* ptreeChild = *handle)
+    if (BSTreeNode_GetMultiBoundNode_Object* ptreeChild = *m_kChildren_m_pBase)
         return ptreeChild->IsMultiBoundNode();
     return NULL;
 }
@@ -680,10 +680,10 @@ public:
 template <class T>
 class BSTArrayOfPointers {
 public:
-    T* data;
-    unsigned int capacity;
+    T* pBuffer;
+    unsigned int iAllocSize;
     uint32_t pad0C;
-    unsigned int size;
+    unsigned int iSize;
     uint32_t pad14;
 };
 
@@ -708,14 +708,14 @@ void BSTreeNode::ProcessClone(NiCloningProcess& arCloneData)
     NiObject* pkClone = nullptr;
     if (arCloneData.m_kCloneMap.GetAt(this, pkClone)) {
         BSTreeNode* pkDest = static_cast<BSTreeNode*>(pkClone);
-        for (unsigned int i = 0; i < kTrunkBones.size; ++i) {
-            if (arCloneData.m_kCloneMap.GetAt(kTrunkBones.data[i], pkClone)) {
-                pkDest->kTrunkBones.data[i] = static_cast<NiAVObject*>(pkClone);
+        for (unsigned int i = 0; i < kTrunkBones.iSize; ++i) {
+            if (arCloneData.m_kCloneMap.GetAt(kTrunkBones.pBuffer[i], pkClone)) {
+                pkDest->kTrunkBones.pBuffer[i] = static_cast<NiAVObject*>(pkClone);
             }
         }
-        for (unsigned int i = 0; i < kBranchBones.size; ++i) {
-            if (arCloneData.m_kCloneMap.GetAt(kBranchBones.data[i], pkClone)) {
-                pkDest->kBranchBones.data[i] = static_cast<NiAVObject*>(pkClone);
+        for (unsigned int i = 0; i < kBranchBones.iSize; ++i) {
+            if (arCloneData.m_kCloneMap.GetAt(kBranchBones.pBuffer[i], pkClone)) {
+                pkDest->kBranchBones.pBuffer[i] = static_cast<NiAVObject*>(pkClone);
             }
         }
     }
@@ -726,13 +726,13 @@ void BSTreeNode::ProcessClone(NiCloningProcess& arCloneData)
 namespace ns_BSTreeNode_FindBones {
 struct BSTreeNode {
     char pad00[0x1f0];
-    char first[0x18];   // 1F0
+    char kTrunkBones[0x18];   // 1F0
     char second[1];     // 208
     void* FindBones(NiAVObject* target);
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* rTrunkBones;
+    void* rBranchBones;
 };
 void* BSVisit_TraverseScenegraphAVObjects_DoFindBones(void* target, Pair* pair);
 
@@ -740,8 +740,8 @@ void* BSVisit_TraverseScenegraphAVObjects_DoFindBones(void* target, Pair* pair);
 void* BSTreeNode::FindBones(NiAVObject* apAVObj)
 {
     Pair findBonesFunctor;
-    findBonesFunctor.first = first;
-    findBonesFunctor.second = second;
+    findBonesFunctor.rTrunkBones = kTrunkBones;
+    findBonesFunctor.rBranchBones = second;
     return BSVisit_TraverseScenegraphAVObjects_DoFindBones(apAVObj, &findBonesFunctor);
 }
 }   // namespace ns_BSTreeNode_FindBones
@@ -1042,8 +1042,8 @@ class Owner
 public:
     int DoFindBones_operator_call(NiAVObject* node);
 
-    void* first;                    // 0x00
-    void* second;                   // 0x08
+    void* rTrunkBones;                    // 0x00
+    void* rBranchBones;                   // 0x08
 };
 
 int Owner::DoFindBones_operator_call(NiAVObject* apAVObject)
@@ -1056,9 +1056,9 @@ int Owner::DoFindBones_operator_call(NiAVObject* apAVObject)
         bool bbranch = BSstristr_BGSModelMaterialSwap(pname, "branch") != 0;
         bool bbone = BSstristr_BGSModelMaterialSwap(pname, "bone") != 0;
         if (btrunk && bbone)
-            BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_ExtraDataList(first, &apAVObject);
+            BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_ExtraDataList(rTrunkBones, &apAVObject);
         else if (bbranch && bbone)
-            BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_ExtraDataList(second, &apAVObject);
+            BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_ExtraDataList(rBranchBones, &apAVObject);
     }
     return BSVisit::Continue;
 }
@@ -1127,13 +1127,13 @@ BSTreeNode* BSTreeNode_IsTreeNode(BSTreeNode* self)
 
 // @f4 0x1427d4d40  bscore/BSTArray.inl:492
 struct Object {
-    void** entries;
+    void** pBuffer;
 };
 
 // Stores *value into entry index.
 void BSTArray_NiAVObject_BSTArrayHeapAllocator_SetAt(Object* object, uint32_t index, void* const* value)
 {
-    object->entries[index] = *value;
+    object->pBuffer[index] = *value;
 }
 
 // @f4 0x1427d4d50  bsshader/BSFadeNode.h:279
@@ -1152,18 +1152,18 @@ void BSFadeNode::SetMeshLODUseBoundScale(bool abTF)
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
 struct Source {
-    void* value;
+    void* pBuffer;
     int unused08;
     int unused0c;
-    int flag;
+    int iSize;
 };
 
 void* BSTArray_NiAVObject_BSTArrayHeapAllocator_begin_BSTreeNode(Source* self, void* out)
 {
-    if (self->flag == 0)
+    if (self->iSize == 0)
         *(void**)out = 0;
     else
-        *(void**)out = self->value;
+        *(void**)out = self->pBuffer;
     return out;
 }
 

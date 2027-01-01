@@ -71,44 +71,44 @@ extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
 struct Src {
     uint8_t unk00[8];
-    float unk08;
-    uint32_t unk0c;
-    uint8_t unk10;
+    float fTimeBetweenWarnings;
+    uint32_t iWarningMaxCount;
+    uint8_t bGuardLinkedRef;
 };
 
 struct Dst {
     uint8_t unk00[8];
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
 extern "C" void GuardPackageData_SaveGame(Src* src, Dst* apSaveGameBuffer)
 {
-    uint32_t idx = apSaveGameBuffer->size;
-    float f = src->unk08;
+    uint32_t idx = apSaveGameBuffer->iBufferPosition;
+    float f = src->fTimeBetweenWarnings;
     idx += 4;
-    if (idx > apSaveGameBuffer->capacity) {
+    if (idx > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *reinterpret_cast<float*>(apSaveGameBuffer->data + apSaveGameBuffer->size) = f;
-    apSaveGameBuffer->size = idx;
+    *reinterpret_cast<float*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = f;
+    apSaveGameBuffer->iBufferPosition = idx;
 
-    uint32_t v = src->unk0c;
+    uint32_t v = src->iWarningMaxCount;
     idx += 4;
-    if (idx > apSaveGameBuffer->capacity) {
+    if (idx > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *reinterpret_cast<uint32_t*>(apSaveGameBuffer->data + apSaveGameBuffer->size) = v;
-    apSaveGameBuffer->size = idx;
+    *reinterpret_cast<uint32_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = v;
+    apSaveGameBuffer->iBufferPosition = idx;
 
-    uint8_t b = src->unk10;
+    uint8_t b = src->bGuardLinkedRef;
     ++idx;
-    if (idx > apSaveGameBuffer->capacity) {
+    if (idx > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    apSaveGameBuffer->data[apSaveGameBuffer->size] = b;
-    apSaveGameBuffer->size = idx;
+    apSaveGameBuffer->Buffer[apSaveGameBuffer->iBufferPosition] = b;
+    apSaveGameBuffer->iBufferPosition = idx;
 }
 
 // @f4 0x140f568a0  game/ai/custompackages/GuardPackage.cpp:60
@@ -128,8 +128,8 @@ struct Memberc_Object
 struct GuardPackageData
 {
 	char pad00[0x8];
-	Member8_Object k8;
-	Memberc_Object kc;
+	Member8_Object fTimeBetweenWarnings;
+	Memberc_Object iWarningMaxCount;
 	Member10_Object k10;
 };
 
@@ -137,8 +137,8 @@ void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, uns
 
 void GuardPackageData_LoadGame(GuardPackageData* apThis, unsigned __int64 apLoadGameBuffer)
 {
-	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k8, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->kc, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->fTimeBetweenWarnings, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->iWarningMaxCount, 4, 4);
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k10, 1, 1);
 }
 }   // namespace ns_GuardPackageData_LoadGame
@@ -460,35 +460,35 @@ public:
 
 // src: reasoned layout from this function: the argument holds the buffer first
 struct GuardPackageContext {
-    GuardPackageBuffer* buffer;
+    GuardPackageBuffer* pBuffer;
 };
 
 // src: RTTI (.?AVGuardActorPackageData@@); fields from this function
 struct GuardActorPackageDataView {
     uint8_t unk00[0x18];
-    GuardPackageMember* unk18;   // 18
-    GuardPackageMember* unk20;   // 20
-    GuardPackageMember* unk28;   // 28
-    void* unk30;
-    GuardPackageMember* unk38;   // 38
+    GuardPackageMember* pWarnOnlyArea;   // 18
+    GuardPackageMember* pWarnAndAttackArea;   // 20
+    GuardPackageMember* pAttackImmediatelyArea;   // 28
+    void* pSuspiciousOf;
+    GuardPackageMember* pWarnFromLoc;   // 38
 };
 
 // src: RTTI (slot 7 of GuardActorPackageData's vtable); the function's name is not known. Calls slot 26 with the
 // context's buffer on each member that is set: +0x20, +0x18, +0x28, then +0x38.
 void GuardActorPackageData_InitLoadGame(GuardActorPackageDataView* data, GuardPackageContext* apLoadGameBuffer)
 {
-    GuardPackageBuffer* pbuffer = apLoadGameBuffer->buffer;
-    if (data->unk20) {
-        data->unk20->InitLoadGame(pbuffer);
+    GuardPackageBuffer* pbuffer = apLoadGameBuffer->pBuffer;
+    if (data->pWarnAndAttackArea) {
+        data->pWarnAndAttackArea->InitLoadGame(pbuffer);
     }
-    if (data->unk18) {
-        data->unk18->InitLoadGame(pbuffer);
+    if (data->pWarnOnlyArea) {
+        data->pWarnOnlyArea->InitLoadGame(pbuffer);
     }
-    if (data->unk28) {
-        data->unk28->InitLoadGame(pbuffer);
+    if (data->pAttackImmediatelyArea) {
+        data->pAttackImmediatelyArea->InitLoadGame(pbuffer);
     }
-    if (data->unk38) {
-        data->unk38->InitLoadGame(pbuffer);
+    if (data->pWarnFromLoc) {
+        data->pWarnFromLoc->InitLoadGame(pbuffer);
     }
 }
 
@@ -511,20 +511,20 @@ public:
 struct Owner
 {
     char pad00[0x38];
-    Cloneable* object;    // 0x38
+    Cloneable* pWarnFromLoc;    // 0x38
 
     void GuardActorPackageData_SetWarnFromLoc(Cloneable* apWarnFromLoc);
 };
 
 void Owner::GuardActorPackageData_SetWarnFromLoc(Cloneable* apWarnFromLoc)
 {
-    if (object)
+    if (pWarnFromLoc)
     {
-        delete object;
-        object = 0;
+        delete pWarnFromLoc;
+        pWarnFromLoc = 0;
     }
     if (apWarnFromLoc)
-        object = apWarnFromLoc->Clone();
+        pWarnFromLoc = apWarnFromLoc->Clone();
 }
 
 // @f4 0x140f56f40  game/ai/AIProcess.h:1380
@@ -609,7 +609,7 @@ namespace ns_GuardPackage_lambda_5e4fd111_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -621,11 +621,11 @@ bool GuardPackage_lambda_5e4fd111_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

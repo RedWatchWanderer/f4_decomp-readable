@@ -65,17 +65,17 @@ bool SubtitleManager_lambda_4b841932_operator_call(void* context, ManagedObject*
 // @f4 0x1412b33e0  game/interface/SubtitleManager.cpp:229
 namespace ns_SubtitleManager_UpdateSubtitles {
 // The growable array of entries kept by the registry.  src: reasoned name
-struct EntryArray {
-    void* data;         // +0x00
+struct BSTArray_SubtitleInfo {
+    void* pBuffer;         // +0x00
     char pad08[8];
-    uint32_t count;     // +0x10
+    uint32_t iSize;     // +0x10
     char pad14[4];
 };
 
 // The registry guarded by the global lock.  src: reasoned name
 struct SubtitleManager {
     char pad00[8];
-    EntryArray SubtitlePriorityArray;   // +0x08
+    BSTArray_SubtitleInfo SubtitlePriorityArray;   // +0x08
     uint32_t hCurrentSpeaker;        // +0x20
     char pad24[4];
     void* field28;      // +0x28
@@ -93,7 +93,7 @@ extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);
 extern "C" void BSReadWriteLock_UnlockWrite(void* lock);
 extern "C" void SubtitleManager_ApplyDistanceCheck(SubtitleManager* self);
-extern "C" void QuickSort_SubtitleInfo_SubtitleManager_BSTArrayHeapAllocator(EntryArray* array, SubtitleManager* self);
+extern "C" void QuickSort_SubtitleInfo_SubtitleManager_BSTArrayHeapAllocator(BSTArray_SubtitleInfo* array, SubtitleManager* self);
 extern "C" bool SubtitleManager_DisplayNextSubtitle(SubtitleManager* self);
 extern "C" void BSTValueEventSource_HUDSubtitleDisplayEvent_ClearValueIfHasValue(void* field);
 
@@ -103,7 +103,7 @@ void SubtitleManager::UpdateSubtitles()
 {
     BSReadWriteLock_LockForWrite(nsSubtitleMgr_SubtitleLock);
 
-    if (SubtitlePriorityArray.count != 0) {
+    if (SubtitlePriorityArray.iSize != 0) {
         IdSnapshot saved;
         saved.value = hCurrentSpeaker;
 
@@ -240,7 +240,7 @@ void* TESQuest_GetAliasedRef(void* object, void* result, unsigned int arg);
 
 // The leading value of the record produced by the lookup.
 struct LookupResult {
-    int code;
+    int iBits;
 };
 
 // Holds the object the lookup runs against.
@@ -250,18 +250,18 @@ struct LookupHolder {
 
 // Caches the last comparison alongside the inputs that produced it.
 struct LookupContext {
-    bool* matched;
-    LookupHolder* holder;
-    int* expected;
+    bool* shouldShow;
+    LookupHolder* pquest;
+    int* hspeaker;
 };
 
 bool SubtitleManager_lambda_28f16390_operator_call(LookupContext* self, unsigned int auiAliasID)
 {
     LookupResult result;
-    int* expected = self->expected;
-    int* found = (int*)TESQuest_GetAliasedRef(self->holder->object, &result, auiAliasID);
-    *self->matched = (*found == *expected);
-    return *self->matched == false;
+    int* expected = self->hspeaker;
+    int* found = (int*)TESQuest_GetAliasedRef(self->pquest->object, &result, auiAliasID);
+    *self->shouldShow = (*found == *expected);
+    return *self->shouldShow == false;
 }
 
 // @f4 0x1412b3a80  game/interface/SubtitleManager.cpp:190
@@ -273,14 +273,14 @@ void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 // or when it no longer resolves to a live reference.  src: reasoned name
 struct StaleOrMatchingHandleFunctor
 {
-    const uint32_t* wanted;
+    const uint32_t* hhideCaller;
 
     uint32_t operator()(const uint32_t& handle, bool& found) const;
 };
 
 uint32_t StaleOrMatchingHandleFunctor::operator()(const uint32_t& handle, bool& found) const
 {
-    found = handle == *wanted;
+    found = handle == *hhideCaller;
     if (!found)
     {
         NiPointer<TESObjectREFR> ref;
@@ -639,21 +639,21 @@ struct Element
     Member member;
 };
 
-class ElementArray
+class BSTArray_SubtitleInfo
 {
 public:
-    Element* data;
+    Element* pBuffer;
     uint64_t capacity;
     BSTArrayBase base;
 
     void BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Remove(uint32_t index, uint32_t count);
 };
 
-void ElementArray::BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Remove(uint32_t aiIndex, uint32_t aiHowMany)
+void BSTArray_SubtitleInfo::BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Remove(uint32_t aiIndex, uint32_t aiHowMany)
 {
     if (aiHowMany == base.size)
     {
-        Element* e = data;
+        Element* e = pBuffer;
         if (e)
         {
             uint32_t size = base.size;
@@ -663,10 +663,10 @@ void ElementArray::BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Remove(uint32_t a
         }
         return;
     }
-    Element* e = data + aiIndex;
+    Element* e = pBuffer + aiIndex;
     for (uint32_t i = 0; i < aiHowMany; ++i)
         BSFixedStringCS_dtor(&e[i].member);
-    base.MoveItems(data, aiIndex, aiIndex + aiHowMany, base.size - aiIndex - aiHowMany, sizeof(Element));
+    base.MoveItems(pBuffer, aiIndex, aiIndex + aiHowMany, base.size - aiIndex - aiHowMany, sizeof(Element));
     base.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Remove
@@ -679,11 +679,11 @@ template <class T>
 class BSTArrayIterator
 {
 public:
-    BSTArrayIterator(T* item) : ptr(item) {}
-    BSTArrayIterator(const BSTArrayIterator& other) : ptr(other.ptr) {}
+    BSTArrayIterator(T* item) : pCurrent(item) {}
+    BSTArrayIterator(const BSTArrayIterator& other) : pCurrent(other.pCurrent) {}
     ~BSTArrayIterator() {}
 
-    T* ptr;
+    T* pCurrent;
 };
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
@@ -694,7 +694,7 @@ public:
     // src: PC_PDB_2019
     void Remove(uint32_t index, uint32_t count);
 
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.pCurrent - static_cast<T*>(this->data)); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
 };
@@ -759,7 +759,7 @@ class BSFixedStringCS;
 extern void BSFixedStringCS_dtor(BSFixedStringCS*);
 
 class BSFixedStringCS {
-    const char* data;
+    const char* pData;
 public:
     ~BSFixedStringCS() { BSFixedStringCS_dtor(this); }
 };
@@ -795,11 +795,11 @@ struct Handle {
 };
 
 struct HUDSubtitleDisplayData {
-    Handle first;       // 00
-    Handle second;      // 08
+    Handle SpeakerName;       // 00
+    Handle SubtitleText;      // 08
 };
 
-struct Optional {
+struct BSTOptional_HUDSubtitleDisplayData {
     Handle first;       // 00
     Handle second;      // 08
     bool hasValue;      // 10
@@ -808,21 +808,21 @@ struct Optional {
 void BSFixedStringCS_operator_assign(Handle* dest, const Handle* src) throw();
 void BSFixedStringCS_ctor_2(Handle* dest, const Handle* src) throw();
 
-static inline bool Equal(Optional* self, const HUDSubtitleDisplayData* other)
+static inline bool Equal(BSTOptional_HUDSubtitleDisplayData* self, const HUDSubtitleDisplayData* other)
 {
-    return self->hasValue && self->first.value == other->first.value && self->second.value == other->second.value;
+    return self->hasValue && self->first.value == other->SpeakerName.value && self->second.value == other->SubtitleText.value;
 }
 
-bool BSTOptional_HUDSubtitleDisplayData_SetValueIfDifferent(Optional* self, const HUDSubtitleDisplayData* arValue)
+bool BSTOptional_HUDSubtitleDisplayData_SetValueIfDifferent(BSTOptional_HUDSubtitleDisplayData* self, const HUDSubtitleDisplayData* arValue)
 {
     bool bisDifferent = !Equal(self, arValue);
     if (bisDifferent) {
         if (self->hasValue) {
-            BSFixedStringCS_operator_assign(&self->first, &arValue->first);
-            BSFixedStringCS_operator_assign(&self->second, &arValue->second);
+            BSFixedStringCS_operator_assign(&self->first, &arValue->SpeakerName);
+            BSFixedStringCS_operator_assign(&self->second, &arValue->SubtitleText);
         } else {
-            BSFixedStringCS_ctor_2(&self->first, &arValue->first);
-            BSFixedStringCS_ctor_2(&self->second, &arValue->second);
+            BSFixedStringCS_ctor_2(&self->first, &arValue->SpeakerName);
+            BSFixedStringCS_ctor_2(&self->second, &arValue->SubtitleText);
             self->hasValue = true;
         }
     }
@@ -842,17 +842,17 @@ struct Element {
 };
 
 // The object holding the element array.  src: reasoned name
-struct Self {
-    void* m_pField00;   // +0x00
+struct BSTArray_SubtitleInfo {
+    void* pBuffer;   // +0x00
 };
 
 // Runs the element operation for the two indices.  src: reasoned name
 //
 // The unsigned indices make cl zero-extend and use the game's 64-bit
 // `shl r10,5` / `shl rcx,5` instead of `shl r8d,5` plus `movsxd`.
-void BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Swap(Self* self, uint32_t aiIndex1, uint32_t aiIndex2)
+void BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Swap(BSTArray_SubtitleInfo* self, uint32_t aiIndex1, uint32_t aiIndex2)
 {
-    Element* pArray = (Element*)self->m_pField00;
+    Element* pArray = (Element*)self->pBuffer;
     Element kBuffer;
 
     BSTArrayInternal_SwapElements(&pArray[aiIndex1], &pArray[aiIndex2], &kBuffer, 0x20);

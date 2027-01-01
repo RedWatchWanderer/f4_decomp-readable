@@ -14,34 +14,34 @@ extern unsigned char Scaleform_GFx_LoadBinaryTask_vftable[];
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_String_ctor_SF_String(void*, void*);
 
-struct Scaleform_GFx_LoadBinaryTask_ctor
+struct Scaleform_GFx_LoadBinaryTask
 {
     void* volatile vptr;
     volatile int RefCount;
     int Reserved;
-    int Flags;
-    int Time;
+    int ThisTaskId;
+    int CurrentState;
     void* pLoadStates;
     uint64_t Level0Path;
     uint64_t Url;
-    uint64_t Data0;
-    uint64_t Data1;
-    uint64_t Data2;
+    uint64_t Data_Data_Data;
+    uint64_t Data_Data_Size;
+    uint64_t Data_Data_Policy;
     int FileLen;
     volatile unsigned int Done;
     bool Succeeded;
 
-    Scaleform_GFx_LoadBinaryTask_ctor(void* pls, void* level0Path, void* url);
+    Scaleform_GFx_LoadBinaryTask(void* pls, void* level0Path, void* url);
 };
 
-Scaleform_GFx_LoadBinaryTask_ctor::Scaleform_GFx_LoadBinaryTask_ctor(void* pls, void* level0Path, void* url)
+Scaleform_GFx_LoadBinaryTask::Scaleform_GFx_LoadBinaryTask(void* pls, void* level0Path, void* url)
 {
     vptr = Scaleform_RefCountImplCore_vftable;
     RefCount = 1;
     vptr = Scaleform_GFx_Task_vftable;
-    Flags = 0x20001;
+    ThisTaskId = 0x20001;
     vptr = Scaleform_GFx_LoadBinaryTask_vftable;
-    Time = 0;
+    CurrentState = 0;
     if (pls != 0)
     {
         Scaleform_RefCountImpl_AddRef(pls, pls);
@@ -49,9 +49,9 @@ Scaleform_GFx_LoadBinaryTask_ctor::Scaleform_GFx_LoadBinaryTask_ctor(void* pls, 
     pLoadStates = pls;
     Scaleform_String_ctor_SF_String(&Level0Path, level0Path);
     Scaleform_String_ctor_SF_String(&Url, url);
-    Data0 = 0;
-    Data1 = 0;
-    Data2 = 0;
+    Data_Data_Data = 0;
+    Data_Data_Size = 0;
+    Data_Data_Policy = 0;
     FileLen = 0;
     (&Done)[0] = 0;
     (&Succeeded)[0] = false;
@@ -65,9 +65,9 @@ struct LoadQueueEntryMT;
 struct LoadQueueEntryMT
 {
     void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
-    void* m18; // +0x18
+    void* pNext; // +0x8
+    void* pPrev; // +0x10
+    void* pMovieImpl; // +0x18
     void* pQueueEntry; // +0x20
 };
 
@@ -75,11 +75,11 @@ extern unsigned char Scaleform_GFx_LoadQueueEntryMT_vftable[];
 
 LoadQueueEntryMT* Scaleform_GFx_LoadQueueEntryMT_ctor(LoadQueueEntryMT* apArg1, void* pqueueEntry, void* pmovieRoot)
 {
-    apArg1->m18 = pmovieRoot;
+    apArg1->pMovieImpl = pmovieRoot;
     apArg1->pQueueEntry = pqueueEntry;
     apArg1->m0 = Scaleform_GFx_LoadQueueEntryMT_vftable;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->pNext = 0;
+    apArg1->pPrev = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_LoadQueueEntryMT_ctor
@@ -689,7 +689,7 @@ struct LoadQueueEntry;
 struct LoadQueueEntryMT
 {
     uint8_t pad0[0x20];
-    LoadQueueEntry* m20; // +0x20
+    LoadQueueEntry* pQueueEntry; // +0x20
     void* Cancel();
 };
 
@@ -702,8 +702,8 @@ struct LoadQueueEntry
 
 void* LoadQueueEntryMT::Cancel()
 {
-    void* value = m20;
-    m20->Canceled = 1;
+    void* value = pQueueEntry;
+    pQueueEntry->Canceled = 1;
     return value;
 }
 }   // namespace ns_Scaleform_GFx_LoadQueueEntryMT_Cancel
@@ -842,16 +842,16 @@ struct Record
     unsigned __int64 unk00;
     unsigned __int64 unk08;
     unsigned __int64 unk10;
-    unsigned __int64 unk18;
+    unsigned __int64 pLoadStates;
     unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 value;
+    unsigned __int64 Level0Path;
+    unsigned __int64 Url;
+    unsigned __int64 UrlStrGfx;
+    unsigned __int64 pDefImpl;
 };
 unsigned __int64 Scaleform_GFx_MoviePreloadTask_GetMoiveDefImpl(const Record* record)
 {
-    return record->value;
+    return record->pDefImpl;
 }
 
 // @f4 0x142273190  Scaleform/gfx/GFx_PlayerTasks.cpp:25
@@ -907,9 +907,9 @@ public:
     unsigned char m_task[24];      // 0x00 base class Scaleform::GFx::Task
     void* pLoadStates;             // 0x18
     unsigned int LoadFlags;        // 0x20
-    void* m_level0Path;            // 0x28
-    void* m_url;                   // 0x30
-    void* m_urlStrGfx;             // 0x38
+    void* Level0Path;            // 0x28
+    void* Url;                   // 0x30
+    void* UrlStrGfx;             // 0x38
     void* pDefImpl;                // 0x40
     volatile unsigned int Done;    // 0x48
     bool IsDone() const;

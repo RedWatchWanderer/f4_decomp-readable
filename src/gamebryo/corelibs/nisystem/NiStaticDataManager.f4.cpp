@@ -37,8 +37,8 @@ public:
 };
 
 class NiInitOptions {
-    NiAllocator* allocator;
-    bool ownsAllocator;
+    NiAllocator* m_pkAllocator;
+    bool m_bAllocatedInternally;
 
 public:
     NiInitOptions();

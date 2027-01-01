@@ -139,14 +139,14 @@ public:
   typedef typename IMPL::LeafNode LeafNode;
   typedef typename IMPL::Key Key;
   struct PagePtr {
-    PagePtr() : pPage(0), uiIndex(0) {}
+    PagePtr() : pPage(0), uiPageIndex(0) {}
     void *pPage;
-    unsigned __int64 uiIndex;
+    unsigned __int64 uiPageIndex;
   };
   struct Cursor {
-    Cursor() : uiDepth(0) { memset(Positions, 0, sizeof(Positions)); }
-    PagePtr Pages[MAX_DEPTH];
-    unsigned int Positions[MAX_DEPTH];
+    Cursor() : uiDepth(0) { memset(uiPosA, 0, sizeof(uiPosA)); }
+    PagePtr PageA[MAX_DEPTH];
+    unsigned int uiPosA[MAX_DEPTH];
     unsigned int uiDepth;
   };
 
@@ -158,13 +158,13 @@ public:
   bool CursorValid(const Cursor &arCursor) const {
     bool bValid = false;
     if (arCursor.uiDepth == uiDepth)
-      bValid = arCursor.Positions[uiDepth - 1] <
-               static_cast<LeafNode *>(arCursor.Pages[uiDepth - 1].pPage)->Count();
+      bValid = arCursor.uiPosA[uiDepth - 1] <
+               static_cast<LeafNode *>(arCursor.PageA[uiDepth - 1].pPage)->Count();
     return bValid;
   }
   const Key &CursorEntry(const Cursor &arCursor) const {
-    return static_cast<LeafNode *>(arCursor.Pages[uiDepth - 1].pPage)
-        ->Entries[arCursor.Positions[uiDepth - 1]];
+    return static_cast<LeafNode *>(arCursor.PageA[uiDepth - 1].pPage)
+        ->Entries[arCursor.uiPosA[uiDepth - 1]];
   }
   void CursorClear(Cursor &arCursor) const {
     if (arCursor.uiDepth) {
@@ -176,8 +176,8 @@ public:
     if (depth) {
       unsigned int i = depth - 1;
       do {
-        arCursor.Pages[i].uiIndex = 0;
-        arCursor.Positions[i] = 0;
+        arCursor.PageA[i].uiPageIndex = 0;
+        arCursor.uiPosA[i] = 0;
       } while (i--);
     }
   }
@@ -338,14 +338,14 @@ bool BSBTreeFile_PGFSEDL_Search_BGSCombinedCellGeometryDB(const LeafNode *leaf, 
 bool BSBTreeFile_BPTree_CursorGoto_BGSCombinedCellGeometryDB(const Tree *tree, Tree::Cursor &arCursor, const CDXInfoKey &arKey) {
   unsigned depth = 0;
   bool found = false;
-  if (arCursor.Pages[0].pPage != tree->pRoot) {
-    arCursor.Pages[0].pPage = tree->pRoot;
-    arCursor.Pages[0].uiIndex = tree->uiRootPageIndex;
+  if (arCursor.PageA[0].pPage != tree->pRoot) {
+    arCursor.PageA[0].pPage = tree->pRoot;
+    arCursor.PageA[0].uiPageIndex = tree->uiRootPageIndex;
   }
 
   do {
     unsigned level = depth;
-    void *page = arCursor.Pages[level].pPage;
+    void *page = arCursor.PageA[level].pPage;
     InteriorNode *node = Tree::AsInterior(page);
     if (node) {
       unsigned begin = 0, end = node->uiCount;
@@ -361,14 +361,14 @@ bool BSBTreeFile_BPTree_CursorGoto_BGSCombinedCellGeometryDB(const Tree *tree, T
         else
           begin = mid + 1;
       }
-      arCursor.Positions[level] = end;
+      arCursor.uiPosA[level] = end;
       ++depth;
-      if (arCursor.Pages[depth].uiIndex != node->Children[end]) {
-        arCursor.Pages[depth].pPage = reinterpret_cast<void *>(node->Children[end]);
-        arCursor.Pages[depth].uiIndex = node->Children[end];
+      if (arCursor.PageA[depth].uiPageIndex != node->Children[end]) {
+        arCursor.PageA[depth].pPage = reinterpret_cast<void *>(node->Children[end]);
+        arCursor.PageA[depth].uiPageIndex = node->Children[end];
       }
     } else {
-      found = BSBTreeFile_PGFSEDL_Search_BGSCombinedCellGeometryDB(static_cast<LeafNode *>(page), arKey, arCursor.Positions[level]);
+      found = BSBTreeFile_PGFSEDL_Search_BGSCombinedCellGeometryDB(static_cast<LeafNode *>(page), arKey, arCursor.uiPosA[level]);
       ++depth;
     }
   } while (depth < tree->uiDepth);
@@ -592,28 +592,28 @@ namespace BSBTreeFile {
             };
 
             Cursor() {
-                Stack[0].uiPage = 0;
-                Stack[0].pNode = 0;
-                Stack[1].uiPage = 0;
-                Stack[1].pNode = 0;
-                Stack[2].uiPage = 0;
-                Stack[2].pNode = 0;
+                PageA[0].uiPage = 0;
+                PageA[0].pNode = 0;
+                PageA[1].uiPage = 0;
+                PageA[1].pNode = 0;
+                PageA[2].uiPage = 0;
+                PageA[2].pNode = 0;
                 uiDepth = 0;
-                memset(Index, 0, sizeof(Index));
+                memset(uiPosA, 0, sizeof(uiPosA));
             }
             void Clear() {
                 if (uiDepth) {
                     uint32_t i = uiDepth - 1;
                     do {
-                        Stack[i].pNode = 0;
-                        Index[i] = 0;
+                        PageA[i].pNode = 0;
+                        uiPosA[i] = 0;
                     } while (i--);
                     uiDepth = 0;
                 }
             }
 
-            Level Stack[Levels];
-            uint32_t Index[Levels];
+            Level PageA[Levels];
+            uint32_t uiPosA[Levels];
             uint32_t uiDepth;
         };
 
@@ -873,14 +873,14 @@ public:
   typedef typename IMPL::LeafNode LeafNode;
   typedef typename IMPL::Key Key;
   struct PagePtr {
-    PagePtr() : pPage(0), uiIndex(0) {}
+    PagePtr() : pPage(0), uiPageIndex(0) {}
     void *pPage;
-    unsigned __int64 uiIndex;
+    unsigned __int64 uiPageIndex;
   };
   struct Cursor {
-    Cursor() : uiDepth(0) { memset(Positions, 0, sizeof(Positions)); }
-    PagePtr Pages[MAX_DEPTH];
-    unsigned int Positions[MAX_DEPTH];
+    Cursor() : uiDepth(0) { memset(uiPosA, 0, sizeof(uiPosA)); }
+    PagePtr PageA[MAX_DEPTH];
+    unsigned int uiPosA[MAX_DEPTH];
     unsigned int uiDepth;
   };
 
@@ -892,13 +892,13 @@ public:
   bool CursorValid(const Cursor &arCursor) const {
     bool bValid = false;
     if (arCursor.uiDepth == uiDepth)
-      bValid = arCursor.Positions[uiDepth - 1] <
-               static_cast<LeafNode *>(arCursor.Pages[uiDepth - 1].pPage)->Count();
+      bValid = arCursor.uiPosA[uiDepth - 1] <
+               static_cast<LeafNode *>(arCursor.PageA[uiDepth - 1].pPage)->Count();
     return bValid;
   }
   const Key &CursorEntry(const Cursor &arCursor) const {
-    return static_cast<LeafNode *>(arCursor.Pages[uiDepth - 1].pPage)
-        ->Entries[arCursor.Positions[uiDepth - 1]];
+    return static_cast<LeafNode *>(arCursor.PageA[uiDepth - 1].pPage)
+        ->Entries[arCursor.uiPosA[uiDepth - 1]];
   }
   void CursorClear(Cursor &arCursor) const {
     if (arCursor.uiDepth) {
@@ -910,8 +910,8 @@ public:
     if (depth) {
       unsigned int i = depth - 1;
       do {
-        arCursor.Pages[i].uiIndex = 0;
-        arCursor.Positions[i] = 0;
+        arCursor.PageA[i].uiPageIndex = 0;
+        arCursor.uiPosA[i] = 0;
       } while (i--);
     }
   }
@@ -998,7 +998,7 @@ struct CellTask {
 } // namespace BGSCombinedCellGeometryDB
 
 // The arena of cell tasks. The map names its out-of-line destructor only through this class name.
-class ChunkQueue : public BSTObjectArenaScrapAlloc {
+class BSTObjectArena : public BSTObjectArenaScrapAlloc {
 public:
   typedef BGSCombinedCellGeometryDB::CellTask T;
   struct Page {
@@ -1023,9 +1023,9 @@ public:
     Page *pPage;
   };
 
-  ChunkQueue()
+  BSTObjectArena()
       : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
-  ~ChunkQueue();
+  ~BSTObjectArena();
 
   __forceinline void *AddUninitialized() {
     if (!pCurr || pCurrAddPos == pCurr->cBuffer + sizeof(T) * 32) {
@@ -1076,7 +1076,7 @@ template <class T> class EntryQueue {
 public:
   void *pHead;
   void *pTail;
-  void *pLock;
+  void *ppTail;
 };
 extern void BSResource_EntryQueue_Push_Data(EntryQueue<BGSCombinedCellGeometryDB::CellEntry> *self,
                           BGSCombinedCellGeometryDB::CellEntry *apEntry);
@@ -1161,14 +1161,14 @@ bool BSBTreeFile_PGFSEDL_Search_BGSCombinedCellGeometryDB(const LeafNode *leaf, 
 bool BSBTreeFile_BPTree_CursorGoto_BGSCombinedCellGeometryDB(const Tree *tree, Tree::Cursor &arCursor, const CDXInfoKey &arKey) {
   unsigned depth = 0;
   bool found = false;
-  if (arCursor.Pages[0].pPage != tree->pRoot) {
-    arCursor.Pages[0].pPage = tree->pRoot;
-    arCursor.Pages[0].uiIndex = tree->uiRootPageIndex;
+  if (arCursor.PageA[0].pPage != tree->pRoot) {
+    arCursor.PageA[0].pPage = tree->pRoot;
+    arCursor.PageA[0].uiPageIndex = tree->uiRootPageIndex;
   }
 
   do {
     unsigned level = depth;
-    void *page = arCursor.Pages[level].pPage;
+    void *page = arCursor.PageA[level].pPage;
     InteriorNode *node = Tree::AsInterior(page);
     if (node) {
       unsigned begin = 0, end = node->uiCount;
@@ -1184,14 +1184,14 @@ bool BSBTreeFile_BPTree_CursorGoto_BGSCombinedCellGeometryDB(const Tree *tree, T
         else
           begin = mid + 1;
       }
-      arCursor.Positions[level] = end;
+      arCursor.uiPosA[level] = end;
       ++depth;
-      if (arCursor.Pages[depth].uiIndex != node->Children[end]) {
-        arCursor.Pages[depth].pPage = reinterpret_cast<void *>(node->Children[end]);
-        arCursor.Pages[depth].uiIndex = node->Children[end];
+      if (arCursor.PageA[depth].uiPageIndex != node->Children[end]) {
+        arCursor.PageA[depth].pPage = reinterpret_cast<void *>(node->Children[end]);
+        arCursor.PageA[depth].uiPageIndex = node->Children[end];
       }
     } else {
-      found = BSBTreeFile_PGFSEDL_Search_BGSCombinedCellGeometryDB(static_cast<LeafNode *>(page), arKey, arCursor.Positions[level]);
+      found = BSBTreeFile_PGFSEDL_Search_BGSCombinedCellGeometryDB(static_cast<LeafNode *>(page), arKey, arCursor.uiPosA[level]);
       ++depth;
     }
   } while (depth < tree->uiDepth);
@@ -1214,18 +1214,18 @@ __forceinline bool CDX::HasCell(const CDXInfoKey &arCellKey) {
 class CDX::PsgBatchIter : public BSStaticTriShapeDB::IBatchRequestIter {
 public:
   PsgBatchIter(Tree &arTree, Tree::Cursor &arCursor, const CDXInfoKey &arCellKey)
-      : StartKey(arCellKey, BSStaticTriShapeDB_ExtC), CurrentKey(StartKey), pTree(&arTree), pCursor(&arCursor),
-        bSignalOnPrefetch(BSResource::EnableSignalOnPrefetch(true)) {
-    BSBTreeFile_BPTree_CursorGoto_BGSCombinedCellGeometryDB(pTree, *pCursor, StartKey);
+      : StartKey(arCellKey, BSStaticTriShapeDB_ExtC), WorkingKey(StartKey), pTr(&arTree), pCursor(&arCursor),
+        bRestore(BSResource::EnableSignalOnPrefetch(true)) {
+    BSBTreeFile_BPTree_CursorGoto_BGSCombinedCellGeometryDB(pTr, *pCursor, StartKey);
   }
-  ~PsgBatchIter() { BSResource::EnableSignalOnPrefetch(bSignalOnPrefetch); }
+  ~PsgBatchIter() { BSResource::EnableSignalOnPrefetch(bRestore); }
   virtual bool GetNext(BSResource::ID &arID);
 
   CDXInfoKey StartKey;
-  CDXInfoKey CurrentKey;
-  Tree *pTree;
+  CDXInfoKey WorkingKey;
+  Tree *pTr;
   Tree::Cursor *pCursor;
-  bool bSignalOnPrefetch;
+  bool bRestore;
 };
 
 static __forceinline BSStaticTriShapeDB::QueuedHandles *
@@ -1237,7 +1237,7 @@ CreateQueuedHandles(IO_TASK_PRIORITY aePriority, const BSTSmartPointer<LoadTask>
 // src: PC_PDB_2019 0x14035e370
 void CDX::PreloadGrid(unsigned int aFormID, int aStartCellX, int aStartCellY, TESWorldSpace *apWorldSpace,
                       IO_TASK_PRIORITY aePriority) {
-  ChunkQueue taskA;
+  BSTObjectArena taskA;
   const int iEndCellX = aStartCellX + uGridsToLoad_uValue_str;
   for (int iCellX = aStartCellX; iCellX < iEndCellX; ++iCellX) {
     const int iEndCellY = aStartCellY + uGridsToLoad_uValue_str;
@@ -1267,20 +1267,20 @@ void CDX::PreloadGrid(unsigned int aFormID, int aStartCellX, int aStartCellY, TE
   if (taskA.Size) {
     BSAutoReadLock lock(RWLock);
     Tree::Cursor cursor;
-    for (ChunkQueue::iterator it = taskA.begin(), itEnd = taskA.end(); it != itEnd; ++it) {
+    for (BSTObjectArena::iterator it = taskA.begin(), itEnd = taskA.end(); it != itEnd; ++it) {
       PsgBatchIter iter(Tr, cursor, it->Key);
       BSTSmartPointer<BSStaticTriShapeDB::QueuedHandles> spHandles(
           CreateQueuedHandles(aePriority, it->spTask));
       spHandles->BatchRequest(iter, true);
       spHandles->QueueMe();
     }
-    for (ChunkQueue::iterator it = taskA.begin(), itEnd = taskA.end(); it != itEnd; ++it)
+    for (BSTObjectArena::iterator it = taskA.begin(), itEnd = taskA.end(); it != itEnd; ++it)
       QueueMaterials(cursor, it->Key, aePriority, it->spTask);
-    for (ChunkQueue::iterator it = taskA.begin(), itEnd = taskA.end(); it != itEnd; ++it)
+    for (BSTObjectArena::iterator it = taskA.begin(), itEnd = taskA.end(); it != itEnd; ++it)
       QueueTextures(cursor, it->Key, 2, aePriority, it->spTask);
-    for (ChunkQueue::iterator it = taskA.begin(), itEnd = taskA.end(); it != itEnd; ++it)
+    for (BSTObjectArena::iterator it = taskA.begin(), itEnd = taskA.end(); it != itEnd; ++it)
       QueueVisibility(cursor, it->Key, it->spTask);
-    for (ChunkQueue::iterator it = taskA.begin(), itEnd = taskA.end(); it != itEnd; ++it) {
+    for (BSTObjectArena::iterator it = taskA.begin(), itEnd = taskA.end(); it != itEnd; ++it) {
       GetRefrKeys(cursor, it->Key, it->spTask);
       it->spTask->QueueMe();
     }
@@ -1459,7 +1459,7 @@ class BSFixedString
 {
 public:
     ~BSFixedString() throw() { BSFixedString_dtor(this); }
-    const char* data;
+    const char* pData;
 };
 
 struct LoadTask
@@ -1501,7 +1501,7 @@ struct CArgs
 struct Streamer
 {
     uint8_t pad[0x70400];
-    CArgs entries[0x1000];
+    CArgs CArgsA[0x1000];
 };
 
 void BSResource_Streamer_dtor_ModelDB(Streamer* s)
@@ -1842,7 +1842,7 @@ public:
 template <class T, class AllocT>
 class BSTArray : public AllocT {
 public:
-    uint32_t uiSize;
+    uint32_t iSize;
     uint32_t Add(T&& arVal);
 };
 
@@ -1865,8 +1865,8 @@ public:
     uint8_t unk00[0x78];
     uint32_t uiBusyCount;
     uint8_t unk7C[0x0c];
-    BSTArray<HandleEntry, BSTSmallArrayHeapAllocator<48> > aEntries;
-    int32_t iFirstBusy;
+    BSTArray<HandleEntry, BSTSmallArrayHeapAllocator<48> > HandlesA;
+    int32_t BusyList;
 
     void Add(BSResource::TargetHandle&& amHandle, bool abBusy, BSFixedString&& amName);
 };
@@ -1879,11 +1879,11 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BGSCombinedCellGeometryDB::M
     if (!amHandle.pEntry) {
         return;
     }
-    uint32_t uiIdx = aEntries.Add(HandleEntry(static_cast<BSResource::TargetHandle&&>(amHandle), static_cast<BSFixedString&&>(amName)));
+    uint32_t uiIdx = HandlesA.Add(HandleEntry(static_cast<BSResource::TargetHandle&&>(amHandle), static_cast<BSFixedString&&>(amName)));
     if (abBusy) {
         ++uiBusyCount;
-        static_cast<HandleEntry*>(aEntries.GetData())[uiIdx].iNextBusy = iFirstBusy;
-        iFirstBusy = static_cast<int32_t>(uiIdx);
+        static_cast<HandleEntry*>(HandlesA.GetData())[uiIdx].iNextBusy = BusyList;
+        BusyList = static_cast<int32_t>(uiIdx);
     }
 }
 }   // namespace ns_BSQueuedResourceCollection_Add_BGSCombinedCellGeometryDB
@@ -1898,14 +1898,14 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
     uint8_t pad00[0x18];
-    StreamRequest* pNextDead;
+    StreamRequest* pRight; // here a list link: next dead
     uint8_t pad20[0x10];
-    StreamRequest** ppSlot;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 };
 
@@ -1949,13 +1949,13 @@ extern void BSResource_Streamer_ScheduleRequest_Data(void* streamer, BSResource:
 namespace BSResource {
 
 struct Streamer {
-    StreamRequest* aTable[0x4];
+    StreamRequest* pTableA[0x4];
     uint8_t padTable[0xe0];
     uint8_t kQueue[0x580];
-    LightLock kLock;
+    LightLock SchedProtect;
     uint8_t padLock[0x94];
-    StreamRequest* pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pTombstone;
+    uint32_t TableActive;
 
     bool ConsumeToSchedule(StreamRequest** appDeadHead);
 };
@@ -1963,14 +1963,14 @@ struct Streamer {
 // Drains pending stream requests from the lockless queue and schedules active entries.
 // src: PC_PDB_2019 0x140368eb0
 bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
-    AutoLightLock guard(kLock);
+    AutoLightLock guard(SchedProtect);
     bool bScheduled = false;
 
     for (StreamRequest* preq = BSTLocklessQueue_PtrMultiProdCons_Next_Data(kQueue); preq != 0; preq = BSTLocklessQueue_PtrMultiProdCons_Next_Data(kQueue)) {
         _mm_mfence();
         Entry* pEntry = preq->pEntry;
         if (pEntry) {
-            uint32_t state = pEntry->uiState & 0x70000000;
+            uint32_t state = pEntry->Ctrl & 0x70000000;
             if (state != 0x30000000 && state != 0x40000000 && state != 0x50000000) {
                 BSResource_Streamer_ScheduleRequest_Data(this, preq);
                 uint32_t idx = (uint32_t)(((uintptr_t)preq->pEntry >> 4) & 0x3);
@@ -1980,22 +1980,22 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
                     if (probes == 0) {
                         break;
                     }
-                    StreamRequest* cur = aTable[idx];
-                    if (!cur || cur == pSentinel) {
+                    StreamRequest* cur = pTableA[idx];
+                    if (!cur || cur == pTombstone) {
                         slot = idx;
                     }
                     idx = (idx * 5 + 1) & 0x3;
                     --probes;
                 } while (slot == 0x4);
                 bScheduled = true;
-                StreamRequest** ppSlot = &aTable[slot];
-                preq->ppSlot = ppSlot;
+                StreamRequest** ppSlot = &pTableA[slot];
+                preq->ppTableSlot = ppSlot;
                 *ppSlot = preq;
-                ++uiActiveCount;
+                ++TableActive;
                 continue;
             }
         }
-        preq->pNextDead = *appDeadHead;
+        preq->pRight = *appDeadHead;
         *appDeadHead = preq;
     }
 
@@ -2012,18 +2012,18 @@ template <class T>
 class NiPointer
 {
 public:
-    NiPointer() : pointer(nullptr) {}
+    NiPointer() : m_pObject(nullptr) {}
 
-    T* Get() const { return pointer; }
+    T* Get() const { return m_pObject; }
 
     NiPointer& operator=(T* incoming)
     {
-        T* old = pointer;
+        T* old = m_pObject;
         if (old != incoming)
         {
             if (incoming)
                 incoming->IncRefCount();
-            pointer = incoming;
+            m_pObject = incoming;
             if (old)
                 old->DecRefCount();
         }
@@ -2031,7 +2031,7 @@ public:
     }
 
 private:
-    T* pointer;
+    T* m_pObject;
 };
 
 struct ModelEntry
@@ -2340,9 +2340,9 @@ namespace BSResource {
   template <class D, class DB> struct EntryDBTraits {
     struct CArgs {
       struct Flags { uint8_t uiBits; };
-      CArgs() : kFlags() {}
-      Flags kFlags;
-      BSFixedString strName;
+      CArgs() : UserArgs() {}
+      Flags UserArgs;
+      BSFixedString NameText;
     };
   };
 
@@ -2858,7 +2858,7 @@ public:
     BSFixedString();
     ~BSFixedString();
     const char* QString() const;
-    void* data;
+    void* pData;
 };
 
 
@@ -2874,14 +2874,14 @@ struct BSTSmartPointerIntrusiveRefCount {
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : _p(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer() {
-        if (_p) {
-            RefManager::Release(_p);
+        if (pPtr) {
+            RefManager::Release(pPtr);
         }
     }
-    T* operator->() const { return _p; }
-    T* _p;
+    T* operator->() const { return pPtr; }
+    T* pPtr;
 };
 
 namespace BSResource {
@@ -3022,7 +3022,7 @@ struct EntryDBBase : public EntryDBBaseUtil, public Traits::UDBTraits {
 
     __declspec(align(128)) uint64_t ECache[16];
     uint64_t EStreamer[240];
-    EntryBucketQueue<EntryType, 128> LoadQueue;
+    EntryBucketQueue<EntryType, 128> ReleaseQueue;
 
 private:
     bool LoadEntryFromQueue(EntryType* apEntry, const typename Traits::CArgs& arArgs, bool abSkipIfBusy);
@@ -3041,7 +3041,7 @@ bool BSResource::EntryDBBase<
     bool bLoaded = false;
     LoadFromQueueAction eaction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
     if (eaction == ::BSResource::EntryDBBaseUtil_LoadFromQueueAction::LFQA_RELEASE) {
-        LoadQueue.Push(apEntry);
+        ReleaseQueue.Push(apEntry);
     } else if (eaction == kLoad) {
         BSFixedString streamName;
         if (!pName && pcurr->DoGetName(streamName)) {
@@ -3049,7 +3049,7 @@ bool BSResource::EntryDBBase<
         }
         BGSCombinedCellGeometryDB::DBTraits::Create(pcurr, pName, arArgs.UserArgs, apEntry->Data);
         if (PostLoadEntryFromQueueAction(apEntry) == ::BSResource::EntryDBBaseUtil_LoadFromQueueAction::LFQA_RELEASE) {
-            LoadQueue.Push(apEntry);
+            ReleaseQueue.Push(apEntry);
         }
         bLoaded = true;
     }
@@ -3067,17 +3067,17 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
-    uint64_t uiKey;
+    uint64_t KeyHigh;
     uint64_t pad08;
     StreamRequest* pLeft;
     StreamRequest* pRight;
     uint64_t pad20;
-    uintptr_t uParent;
-    StreamRequest** ppSlot;
+    uintptr_t ParentAndBlack;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 };
 
@@ -3120,7 +3120,7 @@ struct BSFixedString {
 
 struct CArgs {
     uint64_t pad0;
-    BSFixedString str;
+    BSFixedString NameText;
 };
 
 } // namespace BSResource
@@ -3143,11 +3143,11 @@ struct Streamer {
     StreamRequest aRequests[1];
     uint8_t padMid[0x540];
     CArgs aArgs[8];
-    LightLock kLock;
+    LightLock SchedProtect;
     uint8_t padLock[0x8c];
-    StreamRequest* pBestNode;
-    StreamRequest* volatile pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pLowest;
+    StreamRequest* volatile pTombstone;
+    uint32_t TableActive;
 
     Entry* PopBestRequest(CArgs* apArgs);
 };
@@ -3161,13 +3161,13 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
     BSResource_Streamer_ConsumeToSchedule_Data(this, &pdead);
     do {
         {
-            AutoLightLock guard(kLock);
+            AutoLightLock guard(SchedProtect);
             StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_Data(this, &pdead);
             if (pReq) {
                 pResult = pReq->pEntry;
-                arArgsResult->str = aArgs[(uint32_t)(pReq - aRequests)].str;
+                arArgsResult->NameText = aArgs[(uint32_t)(pReq - aRequests)].NameText;
                 pReq->pEntry = 0;
-                if (pReq == pBestNode) {
+                if (pReq == pLowest) {
                     StreamRequest* right = pReq->pRight;
                     StreamRequest* cur = pReq;
                     StreamRequest* next = 0;
@@ -3177,24 +3177,24 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
                             next = next->pLeft;
                         }
                     } else {
-                        StreamRequest* parent = (StreamRequest*)(cur->uParent & ~uintptr_t(1));
+                        StreamRequest* parent = (StreamRequest*)(cur->ParentAndBlack & ~uintptr_t(1));
                         while (parent && !next) {
                             if (parent->pLeft == cur) {
                                 next = parent;
                             } else {
                                 cur = parent;
-                                parent = (StreamRequest*)(parent->uParent & ~uintptr_t(1));
+                                parent = (StreamRequest*)(parent->ParentAndBlack & ~uintptr_t(1));
                             }
                         }
                     }
-                    pBestNode = next;
+                    pLowest = next;
                 }
                 BSTIntrusiveRBTree_Remove_Data(pReq);
-                StreamRequest** ppSlot = pReq->ppSlot;
-                *ppSlot = pSentinel;
+                StreamRequest** ppSlot = pReq->ppTableSlot;
+                *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppSlot = 0;
-                --uiActiveCount;
+                pReq->ppTableSlot = 0;
+                --TableActive;
                 pdead = pReq;
                 pReq->pRight = oldHead;
             }
@@ -3218,17 +3218,17 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
-    uint64_t uiKey;
+    uint64_t KeyHigh;
     uint64_t pad08;
     StreamRequest* pLeft;
     StreamRequest* pRight;
     uint64_t pad20;
-    uintptr_t uParent;
-    StreamRequest** ppSlot;
+    uintptr_t ParentAndBlack;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 };
 
@@ -3275,8 +3275,8 @@ struct Sub24 {
 };
 
 struct CArgs {
-    Sub24 sub;
-    BSFixedString str;
+    Sub24 UserArgs;
+    BSFixedString NameText;
 };
 
 } // namespace BSResource
@@ -3303,12 +3303,12 @@ struct Streamer {
     uint8_t pad00[0x10000];
     StreamRequest aRequests[1];
     uint8_t padMid[0x603c0];
-    CArgs aArgs[4096];
-    LightLock kLock;
+    CArgs CArgsA[4096];
+    LightLock SchedProtect;
     uint8_t padLock[0x8c];
-    StreamRequest* pBestNode;
-    StreamRequest* volatile pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pLowest;
+    StreamRequest* volatile pTombstone;
+    uint32_t TableActive;
 
     Entry* PopBestRequest(CArgs* apArgs);
 };
@@ -3322,13 +3322,13 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
     BSResource_Streamer_ConsumeToSchedule_ModelDB(this, &pdead);
     do {
         {
-            AutoLightLock guard(kLock);
+            AutoLightLock guard(SchedProtect);
             StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_ModelDB(this, &pdead);
             if (pReq) {
                 pResult = pReq->pEntry;
-                *arArgsResult = aArgs[(uint32_t)(pReq - aRequests)];
+                *arArgsResult = CArgsA[(uint32_t)(pReq - aRequests)];
                 pReq->pEntry = 0;
-                if (pReq == pBestNode) {
+                if (pReq == pLowest) {
                     StreamRequest* right = pReq->pRight;
                     StreamRequest* cur = pReq;
                     StreamRequest* next = 0;
@@ -3338,24 +3338,24 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
                             next = next->pLeft;
                         }
                     } else {
-                        StreamRequest* parent = (StreamRequest*)(cur->uParent & ~uintptr_t(1));
+                        StreamRequest* parent = (StreamRequest*)(cur->ParentAndBlack & ~uintptr_t(1));
                         while (parent && !next) {
                             if (parent->pLeft == cur) {
                                 next = parent;
                             } else {
                                 cur = parent;
-                                parent = (StreamRequest*)(parent->uParent & ~uintptr_t(1));
+                                parent = (StreamRequest*)(parent->ParentAndBlack & ~uintptr_t(1));
                             }
                         }
                     }
-                    pBestNode = next;
+                    pLowest = next;
                 }
                 BSTIntrusiveRBTree_Remove_ModelDB(pReq);
-                StreamRequest** ppSlot = pReq->ppSlot;
-                *ppSlot = pSentinel;
+                StreamRequest** ppSlot = pReq->ppTableSlot;
+                *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppSlot = 0;
-                --uiActiveCount;
+                pReq->ppTableSlot = 0;
+                --TableActive;
                 pdead = pReq;
                 pReq->pRight = oldHead;
             }
@@ -3490,7 +3490,7 @@ namespace BSResource
         uint64_t unk070;
         uint64_t unk078;
         uint64_t unk080;
-        uint64_t unk088;
+        uint64_t ECache_ppTable;
         uint64_t unk090;
         uint64_t unk098;
         uint64_t unk0A0;
@@ -3694,17 +3694,17 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
-    uint64_t uiKey;
+    uint64_t KeyHigh;
     uint64_t pad08;
     StreamRequest* pLeft;
     StreamRequest* pRight;
     uint64_t pad20;
-    uintptr_t uParent;
-    StreamRequest** ppSlot;
+    uintptr_t ParentAndBlack;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 };
 
@@ -3747,7 +3747,7 @@ struct BSFixedString {
 
 struct CArgs {
     uint64_t pad0;
-    BSFixedString str;
+    BSFixedString NameText;
 };
 
 } // namespace BSResource
@@ -3770,11 +3770,11 @@ struct Streamer {
     StreamRequest aRequests[1];
     uint8_t padMid[0x540];
     CArgs aArgs[8];
-    LightLock kLock;
+    LightLock SchedProtect;
     uint8_t padLock[0x8c];
-    StreamRequest* pBestNode;
-    StreamRequest* volatile pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pLowest;
+    StreamRequest* volatile pTombstone;
+    uint32_t TableActive;
 
     Entry* PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs);
 };
@@ -3788,13 +3788,13 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
     BSResource_Streamer_ConsumeToSchedule_Data(this, &pdead);
     do {
         {
-            AutoLightLock guard(kLock);
+            AutoLightLock guard(SchedProtect);
             StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_Data(this, &pdead);
-            if (pReq && (uint32_t)(pReq->uiKey >> 32) <= aPriority) {
+            if (pReq && (uint32_t)(pReq->KeyHigh >> 32) <= aPriority) {
                 pResult = pReq->pEntry;
-                arArgsResult->str = aArgs[(uint32_t)(pReq - aRequests)].str;
+                arArgsResult->NameText = aArgs[(uint32_t)(pReq - aRequests)].NameText;
                 pReq->pEntry = 0;
-                if (pReq == pBestNode) {
+                if (pReq == pLowest) {
                     StreamRequest* right = pReq->pRight;
                     StreamRequest* cur = pReq;
                     StreamRequest* next = 0;
@@ -3804,24 +3804,24 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
                             next = next->pLeft;
                         }
                     } else {
-                        StreamRequest* parent = (StreamRequest*)(cur->uParent & ~uintptr_t(1));
+                        StreamRequest* parent = (StreamRequest*)(cur->ParentAndBlack & ~uintptr_t(1));
                         while (parent && !next) {
                             if (parent->pLeft == cur) {
                                 next = parent;
                             } else {
                                 cur = parent;
-                                parent = (StreamRequest*)(parent->uParent & ~uintptr_t(1));
+                                parent = (StreamRequest*)(parent->ParentAndBlack & ~uintptr_t(1));
                             }
                         }
                     }
-                    pBestNode = next;
+                    pLowest = next;
                 }
                 BSTIntrusiveRBTree_Remove_Data(pReq);
-                StreamRequest** ppSlot = pReq->ppSlot;
-                *ppSlot = pSentinel;
+                StreamRequest** ppSlot = pReq->ppTableSlot;
+                *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppSlot = 0;
-                --uiActiveCount;
+                pReq->ppTableSlot = 0;
+                --TableActive;
                 pdead = pReq;
                 pReq->pRight = oldHead;
             }
@@ -3845,17 +3845,17 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
-    uint64_t uiKey;
+    uint64_t KeyHigh;
     uint64_t pad08;
     StreamRequest* pLeft;
     StreamRequest* pRight;
     uint64_t pad20;
-    uintptr_t uParent;
-    StreamRequest** ppSlot;
+    uintptr_t ParentAndBlack;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 };
 
@@ -3902,8 +3902,8 @@ struct Sub24 {
 };
 
 struct CArgs {
-    Sub24 sub;
-    BSFixedString str;
+    Sub24 UserArgs;
+    BSFixedString NameText;
 };
 
 } // namespace BSResource
@@ -3930,12 +3930,12 @@ struct Streamer {
     uint8_t pad00[0x10000];
     StreamRequest aRequests[1];
     uint8_t padMid[0x603c0];
-    CArgs aArgs[4096];
-    LightLock kLock;
+    CArgs CArgsA[4096];
+    LightLock SchedProtect;
     uint8_t padLock[0x8c];
-    StreamRequest* pBestNode;
-    StreamRequest* volatile pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pLowest;
+    StreamRequest* volatile pTombstone;
+    uint32_t TableActive;
 
     Entry* PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs);
 };
@@ -3949,13 +3949,13 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
     BSResource_Streamer_ConsumeToSchedule_ModelDB(this, &pdead);
     do {
         {
-            AutoLightLock guard(kLock);
+            AutoLightLock guard(SchedProtect);
             StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_ModelDB(this, &pdead);
-            if (pReq && (uint32_t)(pReq->uiKey >> 32) <= aPriority) {
+            if (pReq && (uint32_t)(pReq->KeyHigh >> 32) <= aPriority) {
                 pResult = pReq->pEntry;
-                *arArgsResult = aArgs[(uint32_t)(pReq - aRequests)];
+                *arArgsResult = CArgsA[(uint32_t)(pReq - aRequests)];
                 pReq->pEntry = 0;
-                if (pReq == pBestNode) {
+                if (pReq == pLowest) {
                     StreamRequest* right = pReq->pRight;
                     StreamRequest* cur = pReq;
                     StreamRequest* next = 0;
@@ -3965,24 +3965,24 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
                             next = next->pLeft;
                         }
                     } else {
-                        StreamRequest* parent = (StreamRequest*)(cur->uParent & ~uintptr_t(1));
+                        StreamRequest* parent = (StreamRequest*)(cur->ParentAndBlack & ~uintptr_t(1));
                         while (parent && !next) {
                             if (parent->pLeft == cur) {
                                 next = parent;
                             } else {
                                 cur = parent;
-                                parent = (StreamRequest*)(parent->uParent & ~uintptr_t(1));
+                                parent = (StreamRequest*)(parent->ParentAndBlack & ~uintptr_t(1));
                             }
                         }
                     }
-                    pBestNode = next;
+                    pLowest = next;
                 }
                 BSTIntrusiveRBTree_Remove_ModelDB(pReq);
-                StreamRequest** ppSlot = pReq->ppSlot;
-                *ppSlot = pSentinel;
+                StreamRequest** ppSlot = pReq->ppTableSlot;
+                *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppSlot = 0;
-                --uiActiveCount;
+                pReq->ppTableSlot = 0;
+                --TableActive;
                 pdead = pReq;
                 pReq->pRight = oldHead;
             }
@@ -4163,11 +4163,11 @@ template <class PAGER, class IMPL, unsigned MAX_DEPTH> class BPTree : public IMP
     typedef typename IMPL::LeafNode LeafNode;
     struct PagePtr {
         void *pPage;
-        uint64_t uiIndex;
+        uint64_t uiPageIndex;
     };
     struct Cursor {
-        PagePtr Pages[MAX_DEPTH];
-        unsigned Positions[MAX_DEPTH];
+        PagePtr PageA[MAX_DEPTH];
+        unsigned uiPosA[MAX_DEPTH];
         unsigned uiDepth;
     };
 
@@ -4222,14 +4222,14 @@ bool BSBTreeFile_PGFSEDL_Search_BGSCombinedCellGeometryDB(const LeafNode *leaf, 
 bool BSBTreeFile_BPTree_CursorGoto_BGSCombinedCellGeometryDB(const Tree *tree, Tree::Cursor &arCursor, const CDXInfoKey &arKey) {
     unsigned depth = 0;
     bool found = false;
-    if (arCursor.Pages[0].pPage != tree->pRoot) {
-        arCursor.Pages[0].pPage = tree->pRoot;
-        arCursor.Pages[0].uiIndex = tree->uiRootPageIndex;
+    if (arCursor.PageA[0].pPage != tree->pRoot) {
+        arCursor.PageA[0].pPage = tree->pRoot;
+        arCursor.PageA[0].uiPageIndex = tree->uiRootPageIndex;
     }
 
     do {
         unsigned level = depth;
-        void *page = arCursor.Pages[level].pPage;
+        void *page = arCursor.PageA[level].pPage;
         InteriorNode *node = Tree::AsInterior(page);
         if (node) {
             unsigned begin = 0, end = node->uiCount;
@@ -4245,14 +4245,14 @@ bool BSBTreeFile_BPTree_CursorGoto_BGSCombinedCellGeometryDB(const Tree *tree, T
                 else
                     begin = mid + 1;
             }
-            arCursor.Positions[level] = end;
+            arCursor.uiPosA[level] = end;
             ++depth;
-            if (arCursor.Pages[depth].uiIndex != node->Children[end]) {
-                arCursor.Pages[depth].pPage = reinterpret_cast<void *>(node->Children[end]);
-                arCursor.Pages[depth].uiIndex = node->Children[end];
+            if (arCursor.PageA[depth].uiPageIndex != node->Children[end]) {
+                arCursor.PageA[depth].pPage = reinterpret_cast<void *>(node->Children[end]);
+                arCursor.PageA[depth].uiPageIndex = node->Children[end];
             }
         } else {
-            found = BSBTreeFile_PGFSEDL_Search_BGSCombinedCellGeometryDB(static_cast<LeafNode *>(page), arKey, arCursor.Positions[level]);
+            found = BSBTreeFile_PGFSEDL_Search_BGSCombinedCellGeometryDB(static_cast<LeafNode *>(page), arKey, arCursor.uiPosA[level]);
             ++depth;
         }
     } while (depth < tree->uiDepth);
@@ -4342,18 +4342,18 @@ public:
         return DoRead(apBuffer, auiBytes, auiOffset, auiRead);
     }
 
-    unsigned int uiSize;      // 08
+    unsigned int uiTotalSize;      // 08
     unsigned int uiFlags;     // 0c
 };
 
 template <class T>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : pObject(0) {}
-    ~BSTSmartPointer() { if (pObject) pObject->DecRef(); }
-    T* operator->() const { return pObject; }
+    BSTSmartPointer() : pPtr(0) {}
+    ~BSTSmartPointer() { if (pPtr) pPtr->DecRef(); }
+    T* operator->() const { return pPtr; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 class Location {
@@ -4381,7 +4381,7 @@ public:
             unsigned char ucFile;     // 07
         };
     };
-    unsigned __int64 uiData;      // 08
+    unsigned __int64 LowBits;      // 08
 };
 
 }
@@ -4402,20 +4402,20 @@ public:
     };
 
     struct Cursor {
-        Cursor() : uiDepth(0) { memset(uiIndex, 0, sizeof(uiIndex)); }
+        Cursor() : uiDepth(0) { memset(uiPosA, 0, sizeof(uiPosA)); }
         void Clear()
         {
             if (uiDepth) {
                 unsigned int i = uiDepth - 1;
                 do {
-                    kPath[i].pData = 0;
-                    uiIndex[i] = 0;
+                    PageA[i].pData = 0;
+                    uiPosA[i] = 0;
                 } while (i-- != 0);
             }
         }
 
-        PageRef kPath[DEPTH];          // 00
-        unsigned int uiIndex[DEPTH];   // 30
+        PageRef PageA[DEPTH];          // 00
+        unsigned int uiPosA[DEPTH];   // 30
         unsigned int uiDepth;          // 3c
     };
 
@@ -4435,8 +4435,8 @@ public:
     };
 
     struct Header {
-        unsigned int uiMagic;   // 00
-        unsigned int uiCount;   // 04
+        unsigned int Magic;   // 00
+        unsigned int Count;   // 04
     };
 
     void Register(const char* apNameText, unsigned __int64 aTESFileIndex);
@@ -4458,18 +4458,18 @@ void CDX::Register(const char* apNameText, unsigned __int64 aTESFileIndex)
     if (apNameText && plocation->DoCreateStream(apNameText, spstream, plocation, false, 0) == BSResource::RC_NONE
         && spstream->Open() == BSResource::RC_NONE) {
         Header hdr;
-        hdr.uiMagic = 0;
-        hdr.uiCount = 0;
+        hdr.Magic = 0;
+        hdr.Count = 0;
         Tree::Cursor cursor = Tree::Cursor();
         unsigned __int64 read = 0;
-        if (spstream->Read(&hdr, sizeof(hdr), 0, read) == BSResource::RC_NONE && hdr.uiMagic == 'xdcb') {
-            unsigned int uiMax = hdr.uiCount > 0x10000 ? 0x10000 : hdr.uiCount;
+        if (spstream->Read(&hdr, sizeof(hdr), 0, read) == BSResource::RC_NONE && hdr.Magic == 'xdcb') {
+            unsigned int uiMax = hdr.Count > 0x10000 ? 0x10000 : hdr.Count;
             MemoryManager::AutoScrapBuffer scratch(uiMax * sizeof(CDXInfoKey), 8);
             CDXInfoKey* buff = static_cast<CDXInfoKey*>(scratch.pPtr);
             BSAutoWriteLock kLock(&RWLock);
             unsigned __int64 uiOffset = read;
             unsigned __int64 uiFileBits = aTESFileIndex << 56;
-            unsigned int uiLeft = hdr.uiCount;
+            unsigned int uiLeft = hdr.Count;
             unsigned int uiCount = uiLeft < uiMax ? uiLeft : uiMax;
             while (uiLeft) {
                 if (spstream->Read(buff, uiCount * sizeof(CDXInfoKey), uiOffset, read) == BSResource::RC_NONE) {
@@ -4535,9 +4535,9 @@ template <class HandleT, uint32_t M>
 struct StreamerTraits {
     struct StreamRequest {
         uint8_t unk00[0x18];
-        StreamRequest* pNext;
+        StreamRequest* pRight;
         uint8_t unk20[0x18];
-        HandleT hEntry;
+        HandleT pEntry;
     };
 };
 typedef Entry<BGSCombinedCellGeometryDB::Data*, EntryDBTraits<BGSCombinedCellGeometryDB::DBTraits, EntryDB<BGSCombinedCellGeometryDB::DBTraits> >::CArgs> TargetEntry;
@@ -4589,8 +4589,8 @@ public:
 
     __forceinline void ReleaseRequestImpl(ReqT* apReq) {
         BSResource::TargetHandle hTmp;
-        hTmp.pEntry = apReq->hEntry.pEntry;
-        apReq->hEntry.pEntry = 0;
+        hTmp.pEntry = apReq->pEntry.pEntry;
+        apReq->pEntry.pEntry = 0;
         uint32_t uiIdx = static_cast<uint32_t>(apReq - aRequests);
         aArgs[uiIdx].~RequestArgs();
         kFreeQueue.Add(apReq);
@@ -4645,9 +4645,9 @@ template <class HandleT, uint32_t M>
 struct StreamerTraits {
     struct StreamRequest {
         uint8_t unk00[0x18];
-        StreamRequest* pNext;
+        StreamRequest* pRight; // here a list link: next
         uint8_t unk20[0x18];
-        HandleT hEntry;
+        HandleT pEntry;
     };
 };
 typedef Entry<BGSCombinedCellGeometryDB::Data*, EntryDBTraits<BGSCombinedCellGeometryDB::DBTraits, EntryDB<BGSCombinedCellGeometryDB::DBTraits> >::CArgs> TargetEntry;
@@ -4699,8 +4699,8 @@ public:
 
     __forceinline void ReleaseRequestImpl(ReqT* apReq) {
         BSResource::TargetHandle hTmp;
-        hTmp.pEntry = apReq->hEntry.pEntry;
-        apReq->hEntry.pEntry = 0;
+        hTmp.pEntry = apReq->pEntry.pEntry;
+        apReq->pEntry.pEntry = 0;
         uint32_t uiIdx = static_cast<uint32_t>(apReq - aRequests);
         aArgs[uiIdx].~RequestArgs();
         kFreeQueue.Add(apReq);
@@ -4718,7 +4718,7 @@ void BSResource::Streamer<BSResource::TargetHandle, 2>::ReleaseRequestList(
     typedef BSResource::StreamerTraits<BSResource::TargetHandle, 2>::StreamRequest ReqT;
     ReqT* pCur = apHead;
     while (pCur) {
-        ReqT* pNext = pCur->pNext;
+        ReqT* pNext = pCur->pRight;
         ReleaseRequestImpl(pCur);
         pCur = pNext;
     }
@@ -4803,15 +4803,15 @@ namespace BGSCombinedCellGeometryDB
     {
     public:
         virtual ~LoadTask();
-        unsigned int DecRefCount() { unsigned int uiCount = _InterlockedDecrement(&m_refCount); if (!uiCount) delete this; return uiCount; }
+        unsigned int DecRefCount() { unsigned int uiCount = _InterlockedDecrement(&iRefCount); if (!uiCount) delete this; return uiCount; }
         void ProcessTriShape(BSTriShape* pTriShape);
 
         unsigned char pad_0008[0x28];
-        long m_refCount;              // 0x30
-        unsigned int m_eState;        // 0x34
+        long iRefCount;              // 0x30
+        unsigned int eState;        // 0x34
         unsigned char pad_0038[0xf4];
-        long m_iPendingUnpacks;       // 0x12c
-        long m_iFinishedUnpacks;      // 0x130
+        long QueuedTasks;       // 0x12c
+        long CompletedTasks;      // 0x130
     };
 
     namespace Unpacker
@@ -4836,16 +4836,16 @@ namespace BGSCombinedCellGeometryDB
         {
         public:
             unsigned char pad_0008[0x604f8];
-            void* hWorkSemaphore;     // 0x60500
-            void* hQueueSemaphore;    // 0x60508
-            void* hPausedEvent;       // 0x60510
-            void* hResumeEvent;       // 0x60518
+            void* TaskSema;     // 0x60500
+            void* AvailSema;    // 0x60508
+            void* InternalWorkersPaused;       // 0x60510
+            void* InternalWorkersResumed;       // 0x60518
             unsigned char pad_60520[0x28];
-            long iThreadCount;        // 0x60548
-            long iRunningCount;       // 0x6054c
+            long ActiveCount;        // 0x60548
+            long WorkingCount;       // 0x6054c
             unsigned char pad_60550[0x4];
-            volatile bool bPause;              // 0x60554
-            volatile bool bQuit;               // 0x60555
+            volatile bool bPauseSignal;              // 0x60554
+            volatile bool bExit;               // 0x60555
         };
 
         class BSThread
@@ -4869,14 +4869,14 @@ namespace BGSCombinedCellGeometryDB
 // The visitor ThreadProc hands each unpacked geometry to.
 struct Lambda
 {
-    BGSCombinedCellGeometryDB::LoadTask* pTask;
+    BGSCombinedCellGeometryDB::LoadTask* __this;
     BSVisit::BSVisitControl operator()(BSGeometry* pGeometry) const;
 };
 
 inline BSVisit::BSVisitControl Lambda::operator()(BSGeometry* pGeometry) const
 {
-    BGSCombinedCellGeometryDB::LoadTask* pLoadTask = pTask;
-    if (pLoadTask->m_eState != 6)
+    BGSCombinedCellGeometryDB::LoadTask* pLoadTask = __this;
+    if (pLoadTask->eState != 6)
     {
         BSTriShape* pTriShape = pGeometry->IsTriShape();
         if (pTriShape)
@@ -4914,31 +4914,31 @@ BSVisit::BSVisitControl BSVisit_TraverseScenegraphGeometries_lambda_1fdfd578(NiA
 unsigned int BGSCombinedCellGeometryDB::Unpacker::Thread::ThreadProc()
 {
     BSGraphics_gRenderer.SetContext(0);
-    _InterlockedIncrement(&pData->iThreadCount);
-    _InterlockedIncrement(&pData->iRunningCount);
-    while (!pData->bQuit)
+    _InterlockedIncrement(&pData->ActiveCount);
+    _InterlockedIncrement(&pData->WorkingCount);
+    while (!pData->bExit)
     {
-        WaitForSingleObject(pData->hWorkSemaphore, 0xffffffff);
+        WaitForSingleObject(pData->TaskSema, 0xffffffff);
         Data data;
-        while (!pData->bQuit && !pData->bPause && pData->TryPop(data))
+        while (!pData->bExit && !pData->bPauseSignal && pData->TryPop(data))
         {
-            ReleaseSemaphore(pData->hQueueSemaphore, 1, 0);
+            ReleaseSemaphore(pData->AvailSema, 1, 0);
             LoadTask* pTask = data.spTask;
             Lambda kVisitor = { pTask };
             BSVisit_TraverseScenegraphGeometries_lambda_1fdfd578(data.spRoot, kVisitor);
             _mm_mfence();
-            _InterlockedIncrement(&pTask->m_iFinishedUnpacks);
-            _InterlockedDecrement(&pTask->m_iPendingUnpacks);
+            _InterlockedIncrement(&pTask->CompletedTasks);
+            _InterlockedDecrement(&pTask->QueuedTasks);
         }
-        if (pData->bPause)
+        if (pData->bPauseSignal)
         {
-            if (!_InterlockedDecrement(&pData->iRunningCount))
-                SetEvent(pData->hPausedEvent);
-            WaitForSingleObjectEx(pData->hResumeEvent, 0xffffffff, 0);
-            _InterlockedIncrement(&pData->iRunningCount);
+            if (!_InterlockedDecrement(&pData->WorkingCount))
+                SetEvent(pData->InternalWorkersPaused);
+            WaitForSingleObjectEx(pData->InternalWorkersResumed, 0xffffffff, 0);
+            _InterlockedIncrement(&pData->WorkingCount);
         }
     }
-    _InterlockedDecrement(&pData->iThreadCount);
+    _InterlockedDecrement(&pData->ActiveCount);
     return 0;
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_Unpacker_Thread_ThreadProc

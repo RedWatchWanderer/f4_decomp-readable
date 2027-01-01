@@ -102,9 +102,9 @@ public:
 class TESFile {
 public:
   char fileState[0x2b0];
-  unsigned short formVersion;
+  unsigned short m_currentform_sFormVersion;
   char chunkHeader[6];
-  unsigned uiChunkSize, fileSize, fileOffset;
+  unsigned m_actualChunkSize, m_filesize, m_fileoffset;
 };
 extern int TESFile_GetTESForm(TESFile *self);
 extern void TESForm_LoadForm(TESForm *self, class TESFile *apFile);
@@ -298,9 +298,9 @@ public:
   TESGlobal *pQuestCompleteXPGlobal;
   BSFixedString cSWFFile;
   struct QuestData {
-    float delay;
-    unsigned short flags;
-    unsigned char priority, type;
+    float fQuestDelayTime;
+    unsigned short usFlags;
+    unsigned char ucPriority, ucQuestType;
   } data;
   unsigned uiEventID;
   BSTArray<TESQuestStage *> m_listStages;
@@ -335,9 +335,9 @@ bool TESQuest::Load(TESFile *apFile) {
   TESForm_LoadForm(this, apFile);
   TESForm_SetInitialized(this, false);
   MemoryContext questContext(0x62);
-  bool persistent = (data.flags & 0x8000) != 0;
+  bool persistent = (data.usFlags & 0x8000) != 0;
   unsigned char itemIndex = 0;
-  TESQuest_SetOffsetForFile(this, apFile, apFile->fileOffset);
+  TESQuest_SetOffsetForFile(this, apFile, apFile->m_fileoffset);
   if (PartialQuestDataFileMap_pTable) {
     unsigned index =
         static_cast<unsigned>(reinterpret_cast<size_t>(this) >> 3) &
@@ -369,9 +369,9 @@ bool TESQuest::Load(TESFile *apFile) {
     switch (chunk) {
     case 'DIDE': {
       MemoryContext editorContext(0x62);
-      MemoryManager::AutoScrapBuffer scrap(apFile->uiChunkSize, 8);
+      MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
       char *buffer = scrap.pPtr;
-      TESFile_GetChunkData_uint(apFile, buffer, apFile->uiChunkSize);
+      TESFile_GetChunkData_uint(apFile, buffer, apFile->m_actualChunkSize);
       SetFormEditorID(buffer);
       break;
     }
@@ -408,10 +408,10 @@ bool TESQuest::Load(TESFile *apFile) {
       olddata.delay = 0;
       olddata.type = 0;
       TESFile_GetChunkData_uint(apFile, &olddata, sizeof(olddata));
-      data.delay = olddata.delay;
-      data.flags = olddata.flags;
-      data.priority = olddata.priority;
-      data.type = olddata.type;
+      data.fQuestDelayTime = olddata.delay;
+      data.usFlags = olddata.flags;
+      data.ucPriority = olddata.priority;
+      data.ucQuestType = olddata.type;
       break;
     }
     case 'MAND': {
@@ -423,10 +423,10 @@ bool TESQuest::Load(TESFile *apFile) {
         unsigned char padding[3];
       } persistData;
       TESFile_GetChunkData_uint(apFile, &persistData, sizeof(persistData));
-      data.flags = persistData.flags;
-      data.delay = persistData.delay;
-      data.priority = persistData.priority;
-      data.type = persistData.type;
+      data.usFlags = persistData.flags;
+      data.fQuestDelayTime = persistData.delay;
+      data.ucPriority = persistData.priority;
+      data.ucQuestType = persistData.type;
       break;
     }
     case 'MANE':
@@ -589,9 +589,9 @@ bool TESQuest::Load(TESFile *apFile) {
       break;
   }
   if (persistent)
-    data.flags |= 0x8000;
+    data.usFlags |= 0x8000;
   else
-    data.flags &= 0x7fff;
+    data.usFlags &= 0x7fff;
   return true;
 }
 }   // namespace ns_TESQuest_Load
@@ -650,9 +650,9 @@ extern PlayerCharacter* pPlayer_2;
 
 struct QUEST_DATA {
     float fQuestDelayTime;
-    unsigned short sFlags;
-    char cPriority;
-    char cType;
+    unsigned short usFlags;
+    char ucPriority;
+    char ucQuestType;
 };
 
 class TESQuest {
@@ -672,10 +672,10 @@ public:
     virtual void CreateDuplicateForm();
     virtual void AddChange(unsigned int auiChangeFlags);
 
-    bool GetKeepInstance() const { return (data.sFlags >> 13) & 1; }
+    bool GetKeepInstance() const { return (data.usFlags >> 13) & 1; }
     void SetKeepInstance() {
         if (!GetKeepInstance()) {
-            data.sFlags |= 0x2000;
+            data.usFlags |= 0x2000;
             AddChange(2);
         }
     }
@@ -744,7 +744,7 @@ struct ItemEntryArray : BSTArrayHeapAllocator, BSTArrayBase
 struct TESQuest
 {
     uint8_t unk00[0x100];
-    ItemEntryArray entries;  // 100
+    ItemEntryArray m_listStages;  // 100
 
     uint16_t TESQuest_GetStageIndexForStageItem(TESQuestStageItem* form);
 };
@@ -754,7 +754,7 @@ uint16_t TESQuest::TESQuest_GetStageIndexForStageItem(TESQuestStageItem* apStage
 {
     bool found = false;
     uint16_t result = 0;
-    for (ItemEntryArray::iterator it = entries.begin(); it != entries.end() && !found; ++it)
+    for (ItemEntryArray::iterator it = m_listStages.begin(); it != m_listStages.end() && !found; ++it)
     {
         if (*it && apStageItem == (*it)->TESQuestStage_GetStageItem(apStageItem->ucIndex))
         {
@@ -838,7 +838,7 @@ struct BGSQuestObjective {
 
 namespace TESQuestEvent {
 struct Event {
-    unsigned int eType;     // 00
+    unsigned int ChangeType;     // 00
     TESQuest* pQuest;       // 08
 };
 }
@@ -851,15 +851,15 @@ struct BSSpinLockInit : BSSpinLock {
 template <class Event>
 class BSTEventSource {
 public:
-    BSTEventSource() : bNotifying(false) {}
+    BSTEventSource() : cNotifying(false) {}
     ~BSTEventSource();
     void Notify(const Event& arEvent);
 
-    BSSpinLockInit kLock;                                     // 00
-    BSTArray<BSTEventSink<Event>*> SinksA;                  // 08
-    BSTArray<BSTEventSink<Event>*> PendingRegisterA;        // 20
-    BSTArray<BSTEventSink<Event>*> PendingUnregisterA;      // 38
-    bool bNotifying;                                        // 50
+    BSSpinLockInit mLock;                                     // 00
+    BSTArray<BSTEventSink<Event>*> pSinksA;                  // 08
+    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;        // 20
+    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;      // 38
+    bool cNotifying;                                        // 50
 };
 
 
@@ -913,7 +913,7 @@ void TESQuest::ResetQuest()
         AddChange(2);
     }
     TESQuestEvent::Event evt;
-    evt.eType = 1;
+    evt.ChangeType = 1;
     evt.pQuest = this;
     if (!(S4_TESQuest & 1)) {
         S4_TESQuest |= 1;
@@ -944,8 +944,8 @@ static __forceinline void FreeBlock(void *p) {
 class BGSLoadFormBuffer {
 public:
   char pad[0x44];
-  unsigned flags;
-  bool Test(unsigned bit) const { return (flags >> bit) & 1; }
+  unsigned iOldChangeFlags;
+  bool Test(unsigned bit) const { return (iOldChangeFlags >> bit) & 1; }
 };
 
 struct WriteLock {
@@ -1101,7 +1101,7 @@ public:
 void TESQuest::Revert(BGSLoadFormBuffer *apLoadGameBuffer) {
   WriteLock lock(&AliasAccessLock);
   TESForm_Revert(reinterpret_cast<TESForm *>(this), apLoadGameBuffer);
-  if (apLoadGameBuffer->flags & 0x80000000) {
+  if (apLoadGameBuffer->iOldChangeFlags & 0x80000000) {
     BSTArray<TESQuestStage *>::iterator it = m_listStages.begin();
     TESQuestStage **end = m_listStages.end();
     for (; it != end; ++it)
@@ -1493,10 +1493,10 @@ public:
 
 	BSTBTreePolicy()
 	{
-		unknown008 = 0;
-		unknown00c = 8;
+		Map_uiActiveEntry = 0;
+		Map_uiAllocatedSize = 8;
 		pRoot = 0;
-		unknown018 = 0;
+		Map_pAvailNodes = 0;
 		Node* pNode = static_cast<Node*>(allocator.Allocate(0x80));
 		pNode->uiCount = 0;
 		pNode->apChildren[0] = 0;
@@ -1531,10 +1531,10 @@ public:
 	}
 
 	Allocator allocator;
-	unsigned int unknown008;
-	unsigned int unknown00c;
+	unsigned int Map_uiActiveEntry;
+	unsigned int Map_uiAllocatedSize;
 	Node* pRoot;
-	void* unknown018;
+	void* Map_pAvailNodes;
 };
 
 template <class T>
@@ -1969,7 +1969,7 @@ class IOTask {
 public:
     virtual ~IOTask();
     char taskState[0x28];
-    volatile long refCount;
+    volatile long iRefCount;
 };
 class IOManager { public: void CancelTask(IOTask*, void*); };
 struct HandleArray {
@@ -1985,37 +1985,37 @@ struct HandleArray {
         --items.size;
     }
 };
-struct LocationEntry {
-    unsigned key;
-    BGSLocation* value;
-    LocationEntry* next;
+struct BSTScatterTableEntry_unsigned_int_BGSLocation_ptr {
+    unsigned Key;
+    BGSLocation* Value;
+    BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* pNext;
 };
 extern void BSTScatterTableKernel_NoOpFunctor_uint_BGSLocation(unsigned const&, BGSLocation* const&);
-struct LocationMap {
+struct BSTHashMap_unsigned_int_BGSLocation_ptr_BSTDefaultScatterTable {
     char metadata[12];
-    unsigned capacity;
-    unsigned freeCount, freeOffset;
+    unsigned uiSize;
+    unsigned uiFree, uiLastFree;
     char allocator[16];
-    LocationEntry* entries;
+    BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* pTable;
     __forceinline void clear() {
-        if (entries) {
-            LocationEntry* entry = entries;
-            for (unsigned left = capacity; left--; ++entry) {
-                if (entry->next) {
-                    BSTScatterTableKernel_NoOpFunctor_uint_BGSLocation(entry->key, entry->value);
-                    entry->next = 0;
+        if (pTable) {
+            BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* entry = pTable;
+            for (unsigned left = uiSize; left--; ++entry) {
+                if (entry->pNext) {
+                    BSTScatterTableKernel_NoOpFunctor_uint_BGSLocation(entry->Key, entry->Value);
+                    entry->pNext = 0;
                 }
             }
-            LocationEntry* storage = entries;
+            BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* storage = pTable;
             MemoryManager::Instance().Deallocate(storage, false);
-            entries = 0;
-            capacity = 0;
+            pTable = 0;
+            uiSize = 0;
         } else {
-            capacity = 0;
+            uiSize = 0;
         }
 
-        freeCount = 0;
-        freeOffset = 0;
+        uiFree = 0;
+        uiLastFree = 0;
     }
 };
 struct RefPromoteAutoLock { RefPromoteAutoLock(); ~RefPromoteAutoLock(); };
@@ -2046,7 +2046,7 @@ class TESQuest : public TESForm {
 public:
     char instanceAndFileData[0x50];
     BSTArray<BGSBaseAlias*> pAliasesA;
-    LocationMap pAliasedLocMap;
+    BSTHashMap_unsigned_int_BGSLocation_ptr_BSTDefaultScatterTable pAliasedLocMap;
     BSTArray<HandleArray> hAliasedHandlesA;
     BSReadWriteLock AliasAccessLock;
     char questData[0x1d8];
@@ -2070,7 +2070,7 @@ void TESQuest::ClearAliases() {
             IOTask* task = spPromoteTask;
             if (task) {
                 spPromoteTask = 0;
-                if (!_InterlockedDecrement(&task->refCount))
+                if (!_InterlockedDecrement(&task->iRefCount))
                     delete task;
             }
         }
@@ -2402,7 +2402,7 @@ struct TESQuest {
     void TESQuest_ClearAliasAtIndex(uint32_t index);
 
     uint8_t unk000[0xd0];
-    BSReadWriteLock lock;
+    BSReadWriteLock AliasAccessLock;
 };
 
 // Unregisters the object unless it belongs to the global owner.
@@ -2415,7 +2415,7 @@ void TESQuest::TESQuest_ClearRefAlias(BGSRefAlias* object) {
     }
     GlobalLock globalLock;
     {
-        BSAutoWriteLock guard(&lock);
+        BSAutoWriteLock guard(&AliasAccessLock);
         uint32_t index = TESQuest_GetAliasIndex_BGSBaseAlias(object);
         if (index != 0xffffffff) {
             TESQuest_ClearAliasAtIndex(index);
@@ -2667,14 +2667,14 @@ struct TESQuest {
     void TESQuest_AddAliasToRef(Actor* actor, Package* package);
 
     uint8_t unk00[0xd0];
-    BSReadWriteLock lock;
+    BSReadWriteLock AliasAccessLock;
 };
 
 // Re-registers the actor's package when its slot accepts the package ID.
 void TESQuest::TESQuest_AddRefToCollectionAlias(Actor* arAlias, Package* arRef) {
     GlobalLock promotelocker;
     {
-        BSAutoWriteLock locker(&lock);
+        BSAutoWriteLock locker(&AliasAccessLock);
         int32_t index = TESQuest_GetAliasIndex_BGSBaseAlias(arAlias);
         if (index != -1) {
             uint32_t href;
@@ -2694,7 +2694,7 @@ void TESQuest::TESQuest_AddRefToCollectionAlias(Actor* arAlias, Package* arRef) 
 namespace ns_TESQuest_GetRefCollectionCount {
 
 // One aliased ref collection: a small array of object handles (24 bytes).  // src: PDB 1.10.155
-struct RefCollectionEntry {
+struct BSTSmallArray {
     uint32_t flags;
     uint32_t pad04;
     void* data;
@@ -2703,9 +2703,9 @@ struct RefCollectionEntry {
 };
 
 // Array of ref collections indexed by alias index.  // src: PDB 1.10.155
-struct RefCollectionArray {
-    RefCollectionEntry* pBuffer;
-    uint32_t capacity;
+struct BSTArray {
+    BSTSmallArray* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad0c;
     uint32_t iSize;
     uint32_t pad14;
@@ -2741,7 +2741,7 @@ public:
 
 private:
     char pad0[0xb8];
-    RefCollectionArray hAliasedHandlesA;  // src: PDB 1.10.155
+    BSTArray hAliasedHandlesA;  // src: PDB 1.10.155
     BSReadWriteLock AliasAccessLock;      // src: PDB 1.10.155
 };
 
@@ -3111,7 +3111,7 @@ public:
 class BGSLocation {
 public:
     uint8_t unk00[0x14];
-    uint32_t uiFormID;
+    uint32_t iFormID;
 };
 
 class TESQuest;
@@ -3187,9 +3187,9 @@ void TESQuest::ForceLocIntoAlias(unsigned int auiAliasID, BGSLocation* apLoc)
         OnLocAliasRemoved(pOldLoc, *static_cast<BGSLocAlias*>(pAlias));
         pAliasedLocMap.SetAt(auiAliasID, apLoc);
         if (pAlias->TestBoolFlag(0)) {
-            TESQuest_ReservedFormMap.GetAt(apLoc->uiFormID, uicount);
+            TESQuest_ReservedFormMap.GetAt(apLoc->iFormID, uicount);
             ++uicount;
-            TESQuest_ReservedFormMap.SetAtVal(apLoc->uiFormID, uicount);
+            TESQuest_ReservedFormMap.SetAtVal(apLoc->iFormID, uicount);
         }
         if (pAlias->TestBoolFlag(8)) {
             BGSQuestInstanceText* ptextdata = GetInstanceData(uiCurrentInstanceID);
@@ -3552,14 +3552,14 @@ public:
     T* GetData() { return bLocal ? reinterpret_cast<T*>(cLocal) : static_cast<T*>(pHeap); }
     const T& GetFirst()
     {
-        if (0 < uiSize)
+        if (0 < iSize)
             return GetData()[0];
         return BSUntypedPointerHandle_21_5_hNull;
     }
 
     void BSTArray_ForEach_lambda_efb4f767(const ReserveHandleFunctor& functor);
 
-    uint32_t uiSize;
+    uint32_t iSize;
 };
 
 
@@ -3607,13 +3607,13 @@ extern const void* BGSLocAlias_Type;
 template <class T>
 class BSTArray {
 public:
-    T& operator[](uint32_t i) { return data[i]; }
-    const T& operator[](uint32_t i) const { return data[i]; }
+    T& operator[](uint32_t i) { return pBuffer[i]; }
+    const T& operator[](uint32_t i) const { return pBuffer[i]; }
 
-    T* data;
-    uint32_t capacity;
+    T* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad0C;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 
@@ -3641,14 +3641,14 @@ void TESQuest::ReserveAliasedForms(bool abReserve) const
     BSAutoReadLock kLock(AliasAccessLock);
     ReserveFunctor reserver = { abReserve };
     const BSTArray<BGSBaseAlias*>& aliases = pAliasesA;
-    uint32_t uiCount = aliases.size;
+    uint32_t uiCount = aliases.iSize;
     for (uint32_t i = 0; i < uiCount; ++i) {
         if (aliases[i]->TestBoolFlag(0)) {
             if (aliases[i] && aliases[i]->GetType()->pType == BGSRefAlias_CollType) {
                 ReserveHandleFunctor functor = { reserver };
                 hAliasedHandlesA[i].BSTArray_ForEach_lambda_efb4f767(functor);
             } else if (IsRefAlias(aliases[i])) {
-                BSPointerHandle<TESObjectREFR> href = 0 < hAliasedHandlesA[i].uiSize ? hAliasedHandlesA[i].GetData()[0] : BSUntypedPointerHandle_21_5_hNull;
+                BSPointerHandle<TESObjectREFR> href = 0 < hAliasedHandlesA[i].iSize ? hAliasedHandlesA[i].GetData()[0] : BSUntypedPointerHandle_21_5_hNull;
                 NiPointer<TESObjectREFR> spref;
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(href, spref);
                 if (spref) {
@@ -4071,16 +4071,16 @@ struct FormIterator
 
 struct GetAllGoodLocationsFunctor
 {
-    BGSLocAlias* palias;                        // 00
-    NiPointer<TESObjectREFR> sptestref;         // 08
-    BSScrapArray<BGSLocation*>* pclearedlocs;   // 10
-    BSScrapArray<BGSLocation*>* punclearedlocs; // 18
-    const TESQuest* pquest;                     // 20
-    TESForm* ptarget;                           // 28
-    bool bfound;                                // 30
+    BGSLocAlias* pAlias;                        // 00
+    NiPointer<TESObjectREFR> spRef;         // 08
+    BSScrapArray<BGSLocation*>* rClearedLocs;   // 10
+    BSScrapArray<BGSLocation*>* rUnclearedLocs; // 18
+    const TESQuest* pQuest;                     // 20
+    TESForm* pForcedKeyword;                           // 28
+    bool bSetTempData;                                // 30
 
     GetAllGoodLocationsFunctor(BGSLocAlias* apAlias, BSScrapArray<BGSLocation*>& arCleared, BSScrapArray<BGSLocation*>& arUncleared, const TESQuest* apQuest, TESForm* apTarget)
-        : palias(apAlias), pclearedlocs(&arCleared), punclearedlocs(&arUncleared), pquest(apQuest), ptarget(apTarget), bfound(false)
+        : pAlias(apAlias), rClearedLocs(&arCleared), rUnclearedLocs(&arUncleared), pQuest(apQuest), pForcedKeyword(apTarget), bSetTempData(false)
     {
     }
 };
@@ -4100,16 +4100,16 @@ void QuickSort_BGSLocation_lambda_650bd8fc_BSScrapArrayAllocator(BSScrapArray<BG
 
 inline bool IsDeleted(const TESForm* apForm) { return (apForm->iFormFlags >> 5) & 1; }
 
-struct LocMapEntry
+struct BSTScatterTableEntry_unsigned_int_BGSLocation_ptr
 {
-    unsigned int uiKey;
-    BGSLocation* pValue;
-    LocMapEntry* pNext;
+    unsigned int Key;
+    BGSLocation* Value;
+    BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* pNext;
 };
 
 struct LocMapIterator
 {
-    LocMapIterator(LocMapEntry* apEntry, LocMapEntry* apEnd) : pEntry(apEntry), pEnd(apEnd)
+    LocMapIterator(BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* apEntry, BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* apEnd) : pEntry(apEntry), pEnd(apEnd)
     {
         while (pEntry < pEnd && !pEntry->pNext)
             ++pEntry;
@@ -4122,8 +4122,8 @@ struct LocMapIterator
         return *this;
     }
 
-    LocMapEntry* pEntry;
-    LocMapEntry* pEnd;
+    BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* pEntry;
+    BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* pEnd;
 };
 
 class TESQuest : public TESForm
@@ -4158,23 +4158,23 @@ public:
 
     LocMapIterator LocMapBegin() const
     {
-        if (!pLocMapTable)
+        if (!pAliasedLocMap_pTable)
             return LocMapIterator(0, 0);
-        return LocMapIterator(pLocMapTable, pLocMapTable + uiLocMapSize);
+        return LocMapIterator(pAliasedLocMap_pTable, pAliasedLocMap_pTable + pAliasedLocMap_uiSize);
     }
     LocMapIterator LocMapEnd() const
     {
-        if (!pLocMapTable)
+        if (!pAliasedLocMap_pTable)
             return LocMapIterator(0, 0);
-        return LocMapIterator(pLocMapTable + uiLocMapSize, pLocMapTable + uiLocMapSize);
+        return LocMapIterator(pAliasedLocMap_pTable + pAliasedLocMap_uiSize, pAliasedLocMap_pTable + pAliasedLocMap_uiSize);
     }
 
     uint8_t unknown020[0x50];
     BSTArray<BGSBaseAlias*> pAliasesA;               // 70
     uint8_t unknown088[0xc];
-    unsigned int uiLocMapSize;                        // 94
+    unsigned int pAliasedLocMap_uiSize;                        // 94
     uint8_t unknown098[0x18];
-    LocMapEntry* pLocMapTable;                        // b0
+    BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* pAliasedLocMap_pTable;                        // b0
     BSTArray<HandleSmallArray> hAliasedHandlesA;      // b8
     BSReadWriteLock AliasAccessLock;                  // d0
 };
@@ -4251,7 +4251,7 @@ BGSLocation* TESQuest::FindLocForAlias(BGSLocAlias* apAlias, const BGSStoryEvent
             BSScrapArray<BGSLocation*> clearedlocs(16);
             BSScrapArray<BGSLocation*> unclearedlocs(16);
             GetAllGoodLocationsFunctor func(apAlias, clearedlocs, unclearedlocs, this, ptarget);
-            func.sptestref = GetGoodLocationsTestCharacter();
+            func.spRef = GetGoodLocationsTestCharacter();
 
             BSTArray<TESForm*>& rArray = BSTSingletonSDMBase_pinstanceS_TESDataHandler->LocationArray;
             FormIterator it(FormBegin(rArray));
@@ -4353,7 +4353,7 @@ bool TESQuest::CheckIsLocAlreadyAliased(BGSLocation* apLoc) const
     LocMapIterator itEnd = LocMapEnd();
     while (it.pEntry != itEnd.pEntry && !bAliased)
     {
-        BGSLocation* pLoc = it.pEntry ? it.pEntry->pValue : 0;
+        BGSLocation* pLoc = it.pEntry ? it.pEntry->Value : 0;
         ++it;
         if (pLoc && pLoc == apLoc)
             bAliased = true;
@@ -4549,7 +4549,7 @@ public:
                 break;
             }
             pEntry = pEntry->pNext;
-        } while (pEntry && pEntry != pSentinel);
+        } while (pEntry && pEntry != pTerminator);
         return pResult;
     }
 
@@ -4570,7 +4570,7 @@ public:
     unsigned int uiSize;      // 0c
     unsigned int uiFree;      // 10
     unsigned int uiLastFree;  // 14
-    Entry* pSentinel;         // 18
+    Entry* pTerminator;         // 18
     uint8_t unknown20[0x8];
     Entry* pTable;            // 28
 };
@@ -4707,13 +4707,13 @@ private:
     BSPointerHandle<TESObjectREFR> DoGetAliasedRef(uint32_t aiAliasID) const;
 public:
     char pad0[0xd0];
-    mutable BSReadWriteLock kAliasLock;
+    mutable BSReadWriteLock AliasAccessLock;
 };
 
 // src: PC_PDB_2019 0x1405dcf60
 BSPointerHandle<TESObjectREFR> TESQuest::GetAliasedRef(uint32_t aiAliasID) const
 {
-    BSAutoReadLock kLock(&kAliasLock);
+    BSAutoReadLock kLock(&AliasAccessLock);
     return DoGetAliasedRef(aiAliasID);
 }
 }   // namespace ns_TESQuest_GetAliasedRef
@@ -5688,10 +5688,10 @@ public:
     uint64_t unk050; uint64_t unk058; uint64_t unk060; uint64_t unk068;
     uint64_t unk070; uint64_t unk078; uint64_t unk080; uint64_t unk088;
     uint64_t unk090; uint64_t unk098; uint64_t pAliasedLocMap_pTerminator; uint64_t unk0a8;
-    uint64_t unk0b0; uint64_t unk0b8; uint64_t unk0c0; uint64_t unk0c8;
-    uint64_t unk0d0; uint64_t unk0d8; uint64_t pQuestCompleteXPGlobal; uint64_t unk0e8;
-    uint64_t pLoadedData; uint64_t unk0f8; uint64_t m_listStages_pBuffer; uint64_t unk108;
-    uint64_t unk110; uint64_t unk118; uint64_t unk120; uint64_t unk128;
+    uint64_t unk0b0; uint64_t pParentCell; uint64_t unk0c0; uint64_t unk0c8;
+    uint64_t unk0d0; uint64_t unk0d8; uint64_t data_pObjectReference; uint64_t unk0e8;
+    uint64_t pLoadedData; uint64_t pInventoryList; uint64_t spExtraList; uint64_t unk108;
+    uint64_t unk110; uint64_t pPostUpdateDispelList; uint64_t unk120; uint64_t unk128;
     uint64_t unk130; uint64_t unk138; uint64_t unk140; uint64_t unk148;
     uint64_t unk150; uint64_t unk158; uint64_t unk160; uint64_t unk168;
     uint64_t unk170; uint64_t unk178; uint64_t unk180; uint64_t unk188;
@@ -5706,7 +5706,7 @@ public:
     uint64_t unk290; uint64_t unk298; uint64_t unk2a0; uint64_t unk2a8;
     uint64_t pPendingUnregistersA_pBuffer; uint64_t unk2b8; uint64_t unk2c0; uint64_t unk2c8;
     uint64_t unk2d0; uint64_t unk2d8; uint64_t unk2e0; uint64_t unk2e8;
-    uint64_t pEditorLocForm; uint64_t unk2f8;
+    uint64_t pEditorLocForm; uint64_t pEditorLocation;
     AIProcess* pCurrentProcess; // 0x300
 };
 
@@ -5764,18 +5764,18 @@ class TESQuest : public TESForm
 public:
     bool IsSafeToFreeInfos();
 
-    uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038;
-    uint64_t unk040; uint64_t unk048; uint64_t unk050; uint64_t unk058;
-    uint64_t unk060; uint64_t unk068; uint64_t unk070; uint64_t unk078;
+    uint64_t unk020; uint64_t unk028; uint64_t strFullName; uint64_t InstanceDataA_pBuffer;
+    uint64_t unk040; uint64_t unk048; uint64_t unk050; uint64_t FileOffsetA_pBuffer;
+    uint64_t unk060; uint64_t unk068; uint64_t pAliasesA_pBuffer; uint64_t unk078;
     uint64_t unk080; uint64_t unk088; uint64_t unk090; uint64_t unk098;
-    uint64_t pAliasedLocMap_pTerminator; uint64_t unk0a8; uint64_t unk0b0; uint64_t unk0b8;
-    uint64_t unk0c0; uint64_t unk0c8; uint64_t unk0d0; uint64_t unk0d8;
-    uint64_t pQuestCompleteXPGlobal; uint64_t unk0e8; uint64_t pLoadedData; uint64_t unk0f8;
-    uint64_t m_listStages_pBuffer; uint64_t unk108; uint64_t unk110; uint64_t unk118;
-    uint64_t unk120; uint64_t unk128; uint64_t unk130; uint64_t unk138;
-    uint64_t unk140; uint64_t unk148; uint64_t unk150; uint64_t unk158;
-    uint64_t unk160; uint64_t unk168; uint64_t unk170; uint64_t unk178;
-    uint64_t unk180; uint64_t unk188; uint64_t pPendingRegistersA_pBuffer; uint64_t unk198;
+    uint64_t pAliasedLocMap_pTerminator; uint64_t unk0a8; uint64_t pAliasedLocMap_pTable; uint64_t hAliasedHandlesA_pBuffer;
+    uint64_t unk0c0; uint64_t unk0c8; uint64_t AliasAccessLock; uint64_t pNonDormantLocation;
+    uint64_t pQuestCompleteXPGlobal; uint64_t cSWFFile; uint64_t pLoadedData; uint64_t unk0f8;
+    uint64_t m_listStages_pBuffer; uint64_t unk108; uint64_t unk110; uint64_t m_listObjectives_pBuffer;
+    uint64_t unk120; uint64_t unk128; uint64_t unk130; uint64_t StageTable_pTableA;
+    uint64_t unk140; uint64_t unk148; uint64_t unk150; uint64_t ObjectiveTable_pTableA;
+    uint64_t unk160; uint64_t unk168; uint64_t unk170; uint64_t AliasesTable_pTableA;
+    uint64_t unk180; uint64_t unk188; uint64_t objConditions; uint64_t StoryManagerConditions;
     uint64_t unk1a0; uint64_t unk1a8; uint64_t unk1b0; uint64_t unk1b8;
     uint64_t unk1c0; uint64_t unk1c8; uint64_t pSinksA_pBuffer; uint64_t unk1d8;
     uint64_t unk1e0; uint64_t unk1e8; uint64_t unk1f0; uint64_t unk1f8;
@@ -5791,10 +5791,10 @@ namespace
 {
     struct ActorDialogueChecker
     {
-        TESQuest* pQuest;
+        TESQuest* pTestQuest;
         bool bSafe;
 
-        ActorDialogueChecker(TESQuest* apQuest) : pQuest(apQuest), bSafe(true) {}
+        ActorDialogueChecker(TESQuest* apQuest) : pTestQuest(apQuest), bSafe(true) {}
 
         // Q14: the game inlines operator() inside HighActorHandleArray.ForEach while calling 0x1405f01c0 out of line for the player handle; noalias reflects that pQuest is not modified across loop calls
         __declspec(noalias) BSContainer::ForEachResult operator()(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor);
@@ -5807,7 +5807,7 @@ namespace
             {
                 AIProcess* pProcess = spActor->pCurrentProcess;
                 DialogueItem* pGreeting = pProcess ? pProcess->GetGreetingInfo() : nullptr;
-                bSafe = !pGreeting || !pGreeting->pInfo || pGreeting->pQuest != pQuest;
+                bSafe = !pGreeting || !pGreeting->pInfo || pGreeting->pQuest != pTestQuest;
             }
             return bSafe ? BSContainer::Continue : BSContainer::Stop;
         }
@@ -5967,8 +5967,8 @@ struct Unknown_Lambda {
     // Sets the flag when the handle's reference has the form ID; stops once it is set.
     BSContainer::ForEachResult TESQuest_lambda_2c176e51_operator_call(uint32_t, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) const;
 
-    bool& rbFound;
-    uint32_t uiFormID;
+    bool& bretval;
+    uint32_t auiFormID;
 };
 
 // src: PC_PDB_2019 0x1405e3650 (a lambda's operator())
@@ -5976,10 +5976,10 @@ BSContainer::ForEachResult Unknown_Lambda::TESQuest_lambda_2c176e51_operator_cal
 {
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, spref);
-    if (spref && spref->iFormID == uiFormID) {
-        rbFound = true;
+    if (spref && spref->iFormID == auiFormID) {
+        bretval = true;
     }
-    return rbFound ? BSContainer::FOR_EACH_STOP : BSContainer::FOR_EACH_CONTINUE;
+    return bretval ? BSContainer::FOR_EACH_STOP : BSContainer::FOR_EACH_CONTINUE;
 }
 }   // namespace ns_TESQuest_lambda_2c176e51_operator_call
 
@@ -6076,7 +6076,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 
 // A handle to a reference.
 struct ObjectRefHandle {
-    uint32_t value;
+    uint32_t iBits;
 };
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const ObjectRefHandle* handle, TESObjectREFR** reference) throw();
@@ -6109,13 +6109,13 @@ const char* BSFixedString_QString(const BSFixedString* string) throw();
 struct BSFixedString {
     const char* c_str() const throw() { return BSFixedString_QString(this); }
 
-    void* data;
+    void* pData;
 };
 
 // A named collection of references.
-struct ReferenceCollection {
+struct BGSRefAlias {
     uint64_t unk00;
-    BSFixedString name;
+    BSFixedString AliasName;
 };
 
 void ConsoleLog_PrintLine(ConsoleLog* log, const char* format, ...);
@@ -6125,8 +6125,8 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 struct PrintCollectionFunctor {
     uint32_t TESQuest_lambda_7f5663dd_operator_call(const ObjectRefHandle& handle);
 
-    ReferenceCollection** collection;
-    uint32_t* index;
+    BGSRefAlias** prefalias;
+    uint32_t* uiindex;
 };
 
 // Prints one member: its name and form id, or NONE when the handle no longer refers to anything.
@@ -6136,13 +6136,13 @@ uint32_t PrintCollectionFunctor::TESQuest_lambda_7f5663dd_operator_call(const Ob
     TESObjectREFR* reference = resolved.reference;
     if (reference) {
         uint32_t formID = reference->formID;
-        const char* collectionName = (*collection)->name.c_str();
+        const char* collectionName = (*prefalias)->AliasName.c_str();
         ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-        ConsoleLog_PrintLine(log, "REF COLL '%s' %u -> '%s' (%08X)", collectionName, *index, reference->GetFormEditorID(), formID);
+        ConsoleLog_PrintLine(log, "REF COLL '%s' %u -> '%s' (%08X)", collectionName, *uiindex, reference->GetFormEditorID(), formID);
     } else {
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "REF COLL '%s' %u -> NONE", (*collection)->name.c_str(), *index);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "REF COLL '%s' %u -> NONE", (*prefalias)->AliasName.c_str(), *uiindex);
     }
-    ++*index;
+    ++*uiindex;
     return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_7f5663dd_operator_call
@@ -6193,7 +6193,7 @@ public:
     void* keywordFormBase;                  // 50  IKeywordFormBase
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
+    uint64_t mLock;                         // 60
     uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
@@ -6206,7 +6206,7 @@ public:
     uint64_t unkb0;                         // b0
     // src: PC_PDB_2019 (TESObjectREFR tail: parent cell, rotation, position, base object, loaded data,
     // inventory, extra data; 0x110 bytes)
-    TESObjectCELL* parentCell;                       // b8
+    TESObjectCELL* pParentCell;                       // b8
     uint64_t unkc0;                         // c0
     uint64_t unkc8;                         // c8
     uint64_t unkd0;                         // d0
@@ -6325,8 +6325,8 @@ struct lambda_aef0cb9124e0518d5e0daec59236e7f7
 {
     BSContainer::ForEachResult operator()(uint32_t auiID, BSPointerHandle<TESObjectREFR>& ahRef) const;
 
-    BGSSaveGameBuffer& rSaveGameBuffer;   // 00
-    uint32_t& ruiCount;                   // 08
+    BGSSaveGameBuffer& apSaveGameBuffer;   // 00
+    uint32_t& uicount;                   // 08
 };
 
 // src: PC_PDB_2019 0x1405e3f70
@@ -6341,17 +6341,17 @@ BSContainer::ForEachResult lambda_aef0cb9124e0518d5e0daec59236e7f7::operator()(u
     BSScopedHandleRef<TESObjectREFR> spref(LookupRefByHandle(ahRef));
     // The location data is saved for a reference with form flag 0x4000.
     bool btemp = spref ? ((spref->iFormFlags >> 14) & 1) != 0 : false;
-    rSaveGameBuffer.SaveData(&auiID, 1, 0);
-    rSaveGameBuffer.SaveData(&btemp, 1, 0);
-    rSaveGameBuffer.SaveFormID(spref, 0);
+    apSaveGameBuffer.SaveData(&auiID, 1, 0);
+    apSaveGameBuffer.SaveData(&btemp, 1, 0);
+    apSaveGameBuffer.SaveFormID(spref, 0);
     if (spref && btemp)
     {
-        rSaveGameBuffer.SaveFormID(spref->data_objectReference, 0);
-        rSaveGameBuffer.SaveFormID(spref->spExtraList->GetLocation(), 0);
-        rSaveGameBuffer.SaveFormID(spref->spExtraList->GetEditorLocation(), 0);
-        rSaveGameBuffer.SaveFormID(spref->GetFirstLocationRefType(), 0);
+        apSaveGameBuffer.SaveFormID(spref->data_objectReference, 0);
+        apSaveGameBuffer.SaveFormID(spref->spExtraList->GetLocation(), 0);
+        apSaveGameBuffer.SaveFormID(spref->spExtraList->GetEditorLocation(), 0);
+        apSaveGameBuffer.SaveFormID(spref->GetFirstLocationRefType(), 0);
     }
-    ++ruiCount;
+    ++uicount;
     return BSContainer::kContinue;
 }
 }   // namespace ns_TESQuest_lambda_aef0cb91_operator_call
@@ -7181,9 +7181,9 @@ public:
     void ForEachAliasedRef(const F& arFunc) const;
 
     // src: modding-community layout (BGSStoryManagerTreeForm's last visitor, then TESFullName's members)
-    uint32_t uiLastVisitorID;                                                       // 20
+    uint32_t iLastVisitorID;                                                       // 20
     void* fullNameVtable;                                                           // 28
-    const char* pFullName;                                                          // 30
+    const char* strFullName;                                                          // 30
     BSTArray<BGSQuestInstanceText*, BSTArrayHeapAllocator> InstanceDataA;           // 38
     uint32_t uiCurrentInstanceID;                                                   // 50
     BSTArray<BSTTuple<TESFile*, uint32_t>, BSTArrayHeapAllocator> FileOffsetA;      // 58
@@ -7748,7 +7748,7 @@ struct TESObjectCELL {
     char field_00[0x70];
     ItemArray ReferencesA;
     char field_88[0x38];
-    BSSpinLock lock;
+    BSSpinLock kSpinLock;
     int ForEachReference(void* context);
 };
 
@@ -7770,7 +7770,7 @@ struct SpinLockGuard {
 // Calls a function on each element, last to first, while it keeps returning one.
 int TESObjectCELL::ForEachReference(void* aFunc)
 {
-    SpinLockGuard guard(&lock);
+    SpinLockGuard guard(&kSpinLock);
     int result = 1;
     for (int64_t index = static_cast<int>(ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
         void* item = static_cast<void**>(ReferencesA.allocator.data)[index];

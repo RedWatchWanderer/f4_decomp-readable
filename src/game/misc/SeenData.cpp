@@ -139,11 +139,11 @@ bool SeenData::SeenData_SetSeenBit(uint32_t aiPos, bool abVal)
 // @f4 0x140d56cc0  game/misc/SeenData.cpp:114
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    unsigned char pSeenBits[0x20];
 };
 
 void* SeenData_GetBits(UnkObject* self) {
-    return &self->unk08;
+    return self->pSeenBits;
 }
 
 // @f4 0x140d56f90  game/misc/SeenData.cpp:199
@@ -194,12 +194,12 @@ void BGSSaveGameBuffer_SaveDataEndian(void* array, const void* src, uint32_t byt
 // src: reasoned name (virtual function slot 1)
 struct SeenData {
     void* owner;        // +0x00
-    uint32_t values[8]; // +0x08
+    uint32_t pSeenBits[8]; // +0x08
 };
 
 void SeenData_SaveGame(SeenData* self, BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, self->values, 0x20, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, self->pSeenBits, 0x20, 4, 0);
 }
 }   // namespace ns_SeenData_SaveGame
 
@@ -213,14 +213,14 @@ class BGSLoadFormBuffer;
 struct SeenData
 {
     unsigned char reserved[8];
-    unsigned char data[0x20];
+    unsigned char pSeenBits[0x20];
 };
 
 extern void* BGSLoadGameBuffer_LoadDataEndian(void* source, void* dest, unsigned int size, unsigned int count);
 
 void* SeenData_LoadGame(SeenData* self, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self->data, 32, 4);
+    return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self->pSeenBits, 32, 4);
 }
 }   // namespace ns_SeenData_LoadGame
 
@@ -271,12 +271,12 @@ class IntSeenData : public SeenData
 public:
     virtual ~IntSeenData() throw()
     {
-        delete value;
+        delete pNextSection;
     }
 
     void IntSeenData_dtor();
 
-    SeenValue* value;           // 0x30
+    SeenValue* pNextSection;           // 0x30
 };
 
 void IntSeenData::IntSeenData_dtor()
@@ -308,25 +308,25 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer* writer);
 
     char pad08[0x28 - 0x8];
-    uint8_t flag28;             // 0x28
-    uint8_t flag29;             // 0x29
+    uint8_t cSectionX;             // 0x28
+    uint8_t cSectionY;             // 0x29
     char pad2A[0x30 - 0x2A];
-    IntSeenData* next;          // 0x30
+    IntSeenData* pNextSection;          // 0x30
 };
 
 void IntSeenData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     uint32_t icount = 0;
     int icountPosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
-    for (IntSeenData* pseenData = this; pseenData; pseenData = pseenData->next)
+    for (IntSeenData* pseenData = this; pseenData; pseenData = pseenData->pNextSection)
     {
-        uint8_t value = pseenData->flag28;
+        uint8_t value = pseenData->cSectionX;
         uint32_t newSize = apSaveGameBuffer->iBufferPosition + 1;
         if (newSize > apSaveGameBuffer->iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
         apSaveGameBuffer->Buffer[apSaveGameBuffer->iBufferPosition] = value;
         apSaveGameBuffer->iBufferPosition = newSize;
-        value = pseenData->flag29;
+        value = pseenData->cSectionY;
         newSize = apSaveGameBuffer->iBufferPosition + 1;
         if (newSize > apSaveGameBuffer->iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);

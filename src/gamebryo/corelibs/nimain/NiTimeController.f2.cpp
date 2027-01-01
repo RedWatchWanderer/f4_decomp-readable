@@ -64,33 +64,33 @@ extern __declspec(thread) float sfLastHi, sfLastLo, sfLastTime,
 
 struct NiTimeController : NiRefObject {
   enum Cycle { Loop, Reverse, Clamp };
-  unsigned short flags;
-  float frequency, phase, loKeyTime, hiKeyTime;
-  float startTime, lastTime, weightedLastTime;
+  unsigned short m_uFlags;
+  float m_fFrequency, m_fPhase, m_fLoKeyTime, m_fHiKeyTime;
+  float m_fStartTime, m_fLastTime, m_fWeightedLastTime;
   float ComputeScaledTime(float time);
 };
 
 // src: NiTimeController virtual table slot 46 and public class layout.
 float NiTimeController::ComputeScaledTime(float time) {
-  if (startTime == -FLT_MAX)
-    startTime = time;
+  if (m_fStartTime == -FLT_MAX)
+    m_fStartTime = time;
   float delta;
-  if (lastTime == -FLT_MAX) {
-    weightedLastTime = 0.0f;
-    delta = flags & 1 ? 0.0f : time;
+  if (m_fLastTime == -FLT_MAX) {
+    m_fWeightedLastTime = 0.0f;
+    delta = m_uFlags & 1 ? 0.0f : time;
   } else {
-    delta = time - lastTime;
+    delta = time - m_fLastTime;
   }
-  lastTime = time;
-  weightedLastTime += delta * frequency;
-  float fScaledTime = weightedLastTime + phase;
-  unsigned cycle = (flags >> 1) & 3;
-  const unsigned short timeFlags = flags;
-  if (hiKeyTime == sfLastHi && sfLastLo == loKeyTime &&
+  m_fLastTime = time;
+  m_fWeightedLastTime += delta * m_fFrequency;
+  float fScaledTime = m_fWeightedLastTime + m_fPhase;
+  unsigned cycle = (m_uFlags >> 1) & 3;
+  const unsigned short timeFlags = m_uFlags;
+  if (m_fHiKeyTime == sfLastHi && sfLastLo == m_fLoKeyTime &&
       fScaledTime == sfLastTime && seLastCycle == cycle)
     return sfLastScaled;
-  float high = hiKeyTime;
-  float low = loKeyTime;
+  float high = m_fHiKeyTime;
+  float low = m_fLoKeyTime;
   sfLastHi = high;
   sfLastLo = low;
   sfLastTime = fScaledTime;

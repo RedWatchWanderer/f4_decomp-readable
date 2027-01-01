@@ -81,17 +81,17 @@ struct BSPathingLockData {
     volatile long uiRefCount;
 };
 
-struct BSTSmartPointerFilter {
-    BSPathingLockData* pObject;
+struct BSTSmartPointer_BSPathingLockData {
+    BSPathingLockData* pPtr;
 
-    BSTSmartPointerFilter(const BSTSmartPointerFilter& arOther) : pObject(arOther.pObject) {
-        if (pObject) {
-            _InterlockedIncrement(&pObject->uiRefCount);
+    BSTSmartPointer_BSPathingLockData(const BSTSmartPointer_BSPathingLockData& arOther) : pPtr(arOther.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~BSTSmartPointerFilter() {
-        BSPathingLockData* p = pObject;
+    ~BSTSmartPointer_BSPathingLockData() {
+        BSPathingLockData* p = pPtr;
         if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
@@ -100,7 +100,7 @@ struct BSTSmartPointerFilter {
 
 struct BSPathSmootherRayCastParams {
     void* pUnk00;
-    BSTSmartPointerFilter spFilter;
+    BSTSmartPointer_BSPathingLockData spFilter;
     bool bUnk10;
     bool bUnk11;
     unsigned short usPad12;
@@ -110,21 +110,21 @@ struct BSPathSmootherRayCastParams {
 
 
 struct EdgeFilterFunctor {
-    BSTSmartPointerFilter spFilter;
-    bool bUnk08;
-    bool bUnk09;
+    BSTSmartPointer_BSPathingLockData spActorLockData;
+    bool ucTraversalFlags;
+    bool IgnoreLocks;
 
-    EdgeFilterFunctor(const BSTSmartPointerFilter& arFilter, bool abUnk08, bool abUnk09)
-        : spFilter(arFilter), bUnk08(abUnk08), bUnk09(abUnk09) {}
+    EdgeFilterFunctor(const BSTSmartPointer_BSPathingLockData& arFilter, bool abUnk08, bool abUnk09)
+        : spActorLockData(arFilter), ucTraversalFlags(abUnk08), IgnoreLocks(abUnk09) {}
 };
 
 class BSNavmeshRaycast {
 public:
-    const BSFastNavmeshEdgeLocation* pStart;
-    const NiPoint3* pEnd;
+    const BSFastNavmeshEdgeLocation* rStartLocation;
+    const NiPoint3* rGoalLocation;
 
     BSNavmeshRaycast(const BSFastNavmeshEdgeLocation& arStart, const NiPoint3& arEnd)
-        : pStart(&arStart), pEnd(&arEnd) {}
+        : rStartLocation(&arStart), rGoalLocation(&arEnd) {}
 
     template <typename TMatch, typename TFilter>
     bool Cast(TMatch& arMatch, TFilter& arFilter, BSFastNavmeshEdgeLocation& arResult);
@@ -255,12 +255,12 @@ struct BSPathSmootherRayCastParams {
 class EdgeFilterFunctor {
 public:
     EdgeFilterFunctor(const LockDataPtr& data, uint8_t flags, bool allowDoors) :
-        lockData(data), traversalFlags(flags), allowClosedDoors(allowDoors) {}
+        spActorLockData(data), ucTraversalFlags(flags), IgnoreLocks(allowDoors) {}
 
 private:
-    LockDataPtr lockData;
-    uint8_t traversalFlags;
-    bool allowClosedDoors;
+    LockDataPtr spActorLockData;
+    uint8_t ucTraversalFlags;
+    bool IgnoreLocks;
 };
 
 class BSNavmeshRaycast {

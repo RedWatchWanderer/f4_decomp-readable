@@ -48,18 +48,18 @@ struct Object2;
 
 struct Object
 {
-    void* m0; // +0x0
+    void* m_address; // +0x0
 };
 
 struct Object2
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 
 Object2* hkClassMemberAccessor_isOk(Object* apArg1, Object2* apArg2)
 {
-    apArg2->m0 = (apArg1->m0 != 0);
+    apArg2->m_bool = (apArg1->m_address != 0);
     return apArg2;
 }
 
@@ -76,41 +76,41 @@ public:
     virtual ~ConcreteFormFactory();
     virtual void *hkClassMemberAccessor_getClassMember();
 
-    void *form;
+    void *m_member;
 };
 
 void *ConcreteFormFactory<EnchantmentItem, 24>::hkClassMemberAccessor_getClassMember()
 {
-    return form;
+    return m_member;
 }
 
 // @f4 0x1419389c0  Havok/common/base/reflection/hkClassMemberAccessor.cpp:60
 namespace ns_hkClassMemberAccessor_asRaw {
 // src: PC_PDB_2019 0x1419389c0  void* hkClassMemberAccessor::getAddress() const
-struct hkClassMemberAccessor_asRaw
+struct hkClassMemberAccessor
 {
-    void* ptr;                // 0x00
+    void* m_address;                // 0x00
     void* getPtr() const;
 };
 
-void* hkClassMemberAccessor_asRaw::getPtr() const
+void* hkClassMemberAccessor::getPtr() const
 {
-    return ptr;
+    return m_address;
 }
 }   // namespace ns_hkClassMemberAccessor_asRaw
 
 // @f4 0x1419389d0  Havok/common/base/reflection/hkClassMemberAccessor.cpp:66
 namespace ns_hkClassMemberAccessor_getAddress {
 // src: PC_PDB_2019 0x1419389d0  void* hkClassMemberAccessor::getAddress() const
-struct hkClassMemberAccessor_getAddress
+struct hkClassMemberAccessor
 {
-    void* ptr;                // 0x00
+    void* m_address;                // 0x00
     void* getPtr() const;
 };
 
-void* hkClassMemberAccessor_getAddress::getPtr() const
+void* hkClassMemberAccessor::getPtr() const
 {
-    return ptr;
+    return m_address;
 }
 }   // namespace ns_hkClassMemberAccessor_getAddress
 
@@ -163,13 +163,13 @@ hkBool& hkClassMemberAccessor::asBool(int index) const { return address[index]; 
 // @f4 0x141938a50  Havok/common/base/reflection/hkClassMemberAccessor.cpp:96
 // An array of 32-bit elements: the block pointer comes first.
 struct IntArray {
-    int* m_data;   // +0x00
+    int* m_address;   // +0x00
 };
 
 // src: no development-build name is bound to this address
 int* hkClassMemberAccessor_asReal(const IntArray* self, int index)
 {
-    return self->m_data + index;
+    return self->m_address + index;
 }
 
 // @f4 0x141938a70  Havok/common/base/reflection/hkClassMemberAccessor.cpp:102
@@ -276,11 +276,11 @@ short& hkClassMemberAccessor::asInt16(int index) const
 
 // @f4 0x141938b50  Havok/common/base/reflection/hkClassMemberAccessor.cpp:144
 struct StrView16 {
-    uint16_t* data;
+    uint16_t* m_address;
 };
 
 uint16_t* hkClassMemberAccessor_asUint16(StrView16* self, int32_t index) {
-    return self->data + index;
+    return self->m_address + index;
 }
 
 // @f4 0x141938b70  Havok/common/base/reflection/hkClassMemberAccessor.cpp:150
@@ -317,12 +317,12 @@ void* hkClassMemberAccessor::asSimpleArray(int32_t index)
 
 // @f4 0x141938bb0  Havok/common/base/reflection/hkClassMemberAccessor.cpp:192
 struct Container {
-    void* data;
+    void* m_address;
 };
 
 void* hkClassMemberAccessor_asHomogeneousArray(const Container* container, int index)
 {
-    return (char*)container->data + (int64_t)index * 3 * 8;
+    return (char*)container->m_address + (int64_t)index * 3 * 8;
 }
 
 // @f4 0x141938bd0  Havok/common/base/reflection/hkClassMemberAccessor.cpp:198
@@ -467,19 +467,19 @@ hkClassMemberAccessor* hkClassMemberAccessor::member(
 
 // @f4 0x141938cc0  Havok/common/base/reflection/hkClassMemberAccessor.cpp:219
 namespace ns_hkClassMemberAccessor_object {
-struct SourceObject {
-    void* unk00;
-    void* source;
+struct hkClassMemberAccessor {
+    void* m_address;
+    void* m_member;
 };
 
 void* hkClassMember_getStructClass(void* arg);
 
 void hkClassAccessor_ctor_hkClass(void* dest, void* first, void* second);
 
-void* hkClassMemberAccessor_object(SourceObject* holder, void* dest)
+void* hkClassMemberAccessor_object(hkClassMemberAccessor* holder, void* dest)
 {
-    void* computed = hkClassMember_getStructClass(holder->source);
-    hkClassAccessor_ctor_hkClass(dest, holder->unk00, computed);
+    void* computed = hkClassMember_getStructClass(holder->m_member);
+    hkClassAccessor_ctor_hkClass(dest, holder->m_address, computed);
     return dest;
 }
 }   // namespace ns_hkClassMemberAccessor_object

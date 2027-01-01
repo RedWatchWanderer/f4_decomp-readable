@@ -73,22 +73,22 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() throw() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() throw() : m_pObject(0) {}
   explicit NiPointer(ObjectHandle &h) throw();
   void Set(T *value) throw() {
-    T *old = ptr;
+    T *old = m_pObject;
     if (value != old) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->release();
     }
   }
   ~NiPointer() throw() {
-    if (ptr)
-      ptr->release();
+    if (m_pObject)
+      m_pObject->release();
   }
 };
 
@@ -107,15 +107,15 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index)
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index)
         out.Set(0);
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 
-template <class T> NiPointer<T>::NiPointer(ObjectHandle &h) throw() : ptr(0) {
+template <class T> NiPointer<T>::NiPointer(ObjectHandle &h) throw() : m_pObject(0) {
   BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(h, *this);
 }
 extern unsigned hPlayer_2;
@@ -192,7 +192,7 @@ public:
 void BGSSceneActionRadio::UpdateAction(BGSScene *apParentScene) throw() {
   ObjectHandle hquestRef = apParentScene->pParentQuest->GetAliasedRef(iActorID);
   NiPointer<TESObjectREFR> spref(hquestRef);
-  TESObjectREFR *ref = spref.ptr;
+  TESObjectREFR *ref = spref.m_pObject;
   if (hquestRef.value == hPlayer_2 || (ref && RadioManager_GetIsAnyoneListening(*ref))) {
     if (!apParentScene->flag(7)) {
       BGSSoundDescriptorForm *sound = pSound ? pSound : pTopicSound;

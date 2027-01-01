@@ -360,20 +360,20 @@ struct QuadTreeWalker {
                                                                       const hkVector4f &, const hkTransformf &);
     QuadTreeWalkerStackElement m_stack[48];
     int m_stackSize;
-    const hknpHeightFieldShape *m_shape;
+    const hknpHeightFieldShape *m_hfShape;
     struct QuadInfo {
         hkVector4f m_heights;
         hkUint16 m_shapeTag;
         hkBool32 m_flip;
     } m_quad;
     struct QuadCollector {
-        const hknpHeightFieldShape *shape;
+        const hknpHeightFieldShape *m_obj;
         QuadInfo quad;
         inline const QuadInfo &get(int x, int z) {
-            shape->getQuadInfoAt(x, z, &quad.m_heights, &quad.m_shapeTag, &quad.m_flip);
+            m_obj->getQuadInfoAt(x, z, &quad.m_heights, &quad.m_shapeTag, &quad.m_flip);
             return quad;
         }
-    } m_collector;
+    } m_eval;
 };
 
 template <>
@@ -385,9 +385,9 @@ __forceinline QuadTreeWalkerStackElement *QuadTreeWalker<1, 0>::getNextLeafClose
         // Q14: Save the level here and read the parent again after getMinMax.
         const int currentLevel = node.m_level;
         if (!currentLevel) {
-            if (node.m_x < m_shape->m_intSizeX && node.m_z < m_shape->m_intSizeZ) {
+            if (node.m_x < m_hfShape->m_intSizeX && node.m_z < m_hfShape->m_intSizeZ) {
                 const QuadTreeWalkerStackElement &leaf = (m_stack + m_stackSize)[-1];
-                const QuadInfo &quad = m_collector.get(leaf.m_x, leaf.m_z);
+                const QuadInfo &quad = m_eval.get(leaf.m_x, leaf.m_z);
                 const hkUint16 shapeTag = quad.m_shapeTag;
                 --m_stackSize;
                 m_quad.m_heights = quad.m_heights;
@@ -410,8 +410,8 @@ __forceinline QuadTreeWalkerStackElement *QuadTreeWalker<1, 0>::getNextLeafClose
             minY.setBroadcast<1>(m_stack[m_stackSize - 1].m_aabb.m_min);
             maxY.setBroadcast<1>(m_stack[m_stackSize - 1].m_aabb.m_max);
             const int level = currentLevel - 1;
-            if (level >= m_shape->m_minMaxTreeCoarseness)
-                m_shape->getMinMax(level, node.m_x, node.m_z, &minY, &maxY);
+            if (level >= m_hfShape->m_minMaxTreeCoarseness)
+                m_hfShape->getMinMax(level, node.m_x, node.m_z, &minY, &maxY);
             const QuadTreeWalkerStackElement &parent = (m_stack + m_stackSize)[-1];
             const int nextLevel = parent.m_level - 1;
             hknpHeightFieldShapeUtils::descendQuadTreeWithClosestPoint<1>(
@@ -428,13 +428,13 @@ __forceinline QuadTreeWalkerStackElement *QuadTreeWalker<1, 0>::getNextLeafClose
 // @f4-second-body 0x1414f8660
 QuadTreeWalker<1, 0> *QuadTreeWalker_1_0_ctor(QuadTreeWalker<1, 0> *walker, const hknpHeightFieldShape *__restrict shape,
                                    const hkVector4f &posA, const hkVector4f &posB) {
-    walker->m_collector.shape = shape;
+    walker->m_eval.m_obj = shape;
     hkVector4f lo, hi;
-    walker->m_shape = shape;
-    lo.setMul(walker->m_shape->m_aabb.m_min, shape->m_floatToIntScale);
-    hi.setMul(walker->m_shape->m_aabb.m_max, shape->m_floatToIntScale);
+    walker->m_hfShape = shape;
+    lo.setMul(walker->m_hfShape->m_aabb.m_min, shape->m_floatToIntScale);
+    hi.setMul(walker->m_hfShape->m_aabb.m_max, shape->m_floatToIntScale);
     hknpHeightFieldShapeUtils::rayCastFindStartCell(
-        walker->m_stack[0], posA, posB, walker->m_shape->m_intSizeX, walker->m_shape->m_intSizeZ,
+        walker->m_stack[0], posA, posB, walker->m_hfShape->m_intSizeX, walker->m_hfShape->m_intSizeZ,
         lo.getComponent<1>().getReal(), hi.getComponent<1>().getReal());
     walker->m_stack[0].m_minSquaredDist = 0.0f;
     walker->m_stackSize = 1;

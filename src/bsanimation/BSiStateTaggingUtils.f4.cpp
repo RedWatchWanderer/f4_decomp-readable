@@ -34,7 +34,7 @@ public:
     hkStringPtr m_name;
     hkUint16 m_id;
     hkUint8 m_cloneState;
-    NodeType m_nodeType;
+    NodeType m_type;
     hkBool m_isTemplate;
     hkbNodeInfo* m_nodeInfo;
 };
@@ -122,7 +122,7 @@ hkbGenerator* iStateTaggingFunctor::CheckStateInfo(hkbStateMachine& arStateMachi
     if (aStateIndex >= 0 && aStateIndex < arStateMachine.m_states.getSize()) {
         hkbStateMachine::StateInfo* rstateInfo = arStateMachine.m_states[aStateIndex];
         pstateGenerator = rstateInfo->m_generator;
-        if (pstateGenerator && pstateGenerator->m_nodeType == hkbNode::NODE_TYPE_STATE_TAGGING_GENERATOR) {
+        if (pstateGenerator && pstateGenerator->m_type == hkbNode::NODE_TYPE_STATE_TAGGING_GENERATOR) {
             BSiStateTaggingGenerator* taggingGenerator = static_cast<BSiStateTaggingGenerator*>(pstateGenerator);
             bool needsListener = true;
             for (int ilistener = 0;

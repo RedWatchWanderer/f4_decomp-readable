@@ -38,7 +38,7 @@ namespace GFx {
 namespace AS3 {
 
 struct WeakProxy {
-    unsigned int UseCount;
+    unsigned int RefCount;
 };
 
 struct ASStringNode {
@@ -84,7 +84,7 @@ public:
     void AddRef() const {
         if (IsRefCounted()) {
             if (IsWeakRef()) {
-                ++pWeakProxy->UseCount;
+                ++pWeakProxy->RefCount;
             } else {
                 AddRefInternal();
             }

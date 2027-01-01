@@ -10,7 +10,7 @@ class hknpShapeScalingUtil {
 public:
     struct ShapePair {
         hkRefPtr<const hknpShape> m_originalShape;
-        hkRefPtr<const hknpShape> m_scaledShape;
+        hkRefPtr<const hknpShape> m_newShape;
         ~ShapePair();
     };
 };

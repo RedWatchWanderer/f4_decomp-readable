@@ -139,21 +139,21 @@ struct NiPoint3
 
 struct NiMatrix3
 {
-    float m_fEntry[0x30 / 4];    // +0x00
+    float m_pEntry[0x30 / 4];    // +0x00
 
     void NiMatrix3_LoadBinary(NiStream& kStream);
 };
 
 struct NiTransform
 {
-    NiMatrix3 kRot;              // +0x00
-    NiPoint3 kTranslate;         // +0x30
-    float fScale;                // +0x3C
+    NiMatrix3 m_Rotate;              // +0x00
+    NiPoint3 m_Translate;         // +0x30
+    float m_fScale;                // +0x3C
 };
 
-struct NiTFlags64
+struct NiTFlags_unsigned___int64_NiAVObject
 {
-    unsigned __int64 uiFlags;    // +0x00
+    unsigned __int64 Flags;    // +0x00
 };
 
 struct BSStreamHeader
@@ -171,7 +171,7 @@ public:
     virtual void GetBufferInfo();
     virtual unsigned __int64 Read(void* pvBuffer, unsigned int uiBytes);
 
-    unsigned __int64 m_uiBytesRead;   // +0x08
+    unsigned __int64 m_uiAbsoluteCurrentPos;   // +0x08
 };
 
 class NiStream
@@ -203,7 +203,7 @@ public:
     unsigned char m_kWorldBound[0x10];     // +0xB0
     NiTransform m_kPreviousWorld;          // +0xC0
     NiCollisionObject* m_spCollisionObject;             // +0x100
-    NiTFlags64 m_uFlags;                   // +0x108
+    NiTFlags_unsigned___int64_NiAVObject m_uFlags;                   // +0x108
 
     virtual void LoadBinary(NiStream& kStream);
 };
@@ -214,7 +214,7 @@ void NiAVObject::LoadBinary(NiStream& kStream)
 
     NiBinaryStream* pIstr = kStream.m_pkIstr;
     unsigned int uflags = 0;
-    pIstr->m_uiBytesRead += pIstr->Read(&uflags, 4);
+    pIstr->m_uiAbsoluteCurrentPos += pIstr->Read(&uflags, 4);
 
     unsigned int uiObjectFlags = uflags;
     if (kStream.m_BSStreamHeader.uiVersion < 0x75)
@@ -227,20 +227,20 @@ void NiAVObject::LoadBinary(NiStream& kStream)
         }
     }
 
-    m_uFlags.uiFlags = (m_uFlags.uiFlags & ~0xFFFFFFull) | (uiObjectFlags & 0xFFFFFF);
+    m_uFlags.Flags = (m_uFlags.Flags & ~0xFFFFFFull) | (uiObjectFlags & 0xFFFFFF);
 
-    m_kLocal.kTranslate.NiPoint3_LoadBinary(kStream);
-    m_kLocal.kRot.NiMatrix3_LoadBinary(kStream);
+    m_kLocal.m_Translate.NiPoint3_LoadBinary(kStream);
+    m_kLocal.m_Rotate.NiMatrix3_LoadBinary(kStream);
 
     pIstr = kStream.m_pkIstr;
-    pIstr->m_uiBytesRead += pIstr->Read(&m_kLocal.fScale, 4);
+    pIstr->m_uiAbsoluteCurrentPos += pIstr->Read(&m_kLocal.m_fScale, 4);
 
     if (kStream.m_BSStreamHeader.uiVersion < 0x44)
         kStream.NiStream_ReadMultipleLinkIDs();
 
     kStream.NiStream_ReadLinkID();
 
-    m_uFlags.uiFlags = (m_uFlags.uiFlags & ~0x10ull) | 0xE;
+    m_uFlags.Flags = (m_uFlags.Flags & ~0x10ull) | 0xE;
 }
 }   // namespace ns_NiAVObject_LoadBinary
 
@@ -277,7 +277,7 @@ struct Target_141ba3950 : NiRefObject_141ba3950
 struct Node_141ba3950
 {
     uint8_t pad00[0x200];
-    uint32_t value;             // 0x200
+    uint32_t m_uiNifFileVersion;             // 0x200
 };
 
 
@@ -288,7 +288,7 @@ Target_141ba3950* NiStream_GetObjectFromLinkID(void* src) throw();
 struct Obj_141ba3950
 {
     uint8_t pad00[0x100];
-    Target_141ba3950* held;    // 0x100
+    Target_141ba3950* m_spCollisionObject;    // 0x100
 
     void NiAVObject_LinkObject(Node_141ba3950* src);
 };
@@ -297,17 +297,17 @@ void Obj_141ba3950::NiAVObject_LinkObject(Node_141ba3950* src)
 {
     NiObjectNET_LinkObject(this, src);
     Target_141ba3950* newObj = NiStream_GetObjectFromLinkID(src);
-    Target_141ba3950* old = held;
+    Target_141ba3950* old = m_spCollisionObject;
     if (old != newObj)
     {
         if (newObj)
             _InterlockedIncrement(&newObj->refCount);
-        held = newObj;
+        m_spCollisionObject = newObj;
         if (old && AtomicDecrement(&old->refCount) == 0)
             old->DeleteThis();
     }
-    if (held)
-        held->Apply(src->value, 0);
+    if (m_spCollisionObject)
+        m_spCollisionObject->Apply(src->m_uiNifFileVersion, 0);
 }
 
 // @f4 0x141ba39d0  gamebryo/corelibs/nimain/NiAVObject.cpp:549
@@ -342,15 +342,15 @@ public:
     bool NiAVObject_RegisterStreamables(NiStream& stream);
 
     unsigned char unknown010[0xF0];
-    NiCollisionObject* collisionObject;
+    NiCollisionObject* m_spCollisionObject;
 };
 
 bool NiAVObject::NiAVObject_RegisterStreamables(NiStream& kStream)
 {
     if (!NiObjectNET::NiObjectNET_RegisterStreamables(kStream))
         return false;
-    if (collisionObject)
-        collisionObject->RegisterStreamables(kStream);
+    if (m_spCollisionObject)
+        m_spCollisionObject->RegisterStreamables(kStream);
     return true;
 }
 }   // namespace ns_NiAVObject_RegisterStreamables
@@ -631,12 +631,12 @@ struct NiAVObject_GetObjectByName_Node
     NiAVObject_GetObjectByName_Node* NiAVObject_GetObjectByName(const BSFixedString* key);
 
     uint8_t unk00[0x10];
-    void*   key; // 0x10
+    void*   m_kName; // 0x10
 };
 
 NiAVObject_GetObjectByName_Node* NiAVObject_GetObjectByName_Node::NiAVObject_GetObjectByName(const BSFixedString* kName)
 {
-    return key == kName->pData ? this : NULL;
+    return m_kName == kName->pData ? this : NULL;
 }
 
 // @f4 0x141ba3dc0  gamebryo/corelibs/nimain/NiAVObject.cpp:361
@@ -691,30 +691,30 @@ public:
     virtual bool IsTransformController() const;  // slot 44
 
     uint8_t unk08[0x38];
-    NiTimeController* next;  // 40
+    NiTimeController* m_spNext;  // 40
 };
 
-struct NiFlags
+struct NiTFlags_unsigned___int64_NiAVObject
 {
-    uint64_t value;
+    uint64_t Flags;
 
     void SetBit(bool set, uint64_t mask)
     {
         if (set)
-            value |= mask;
+            Flags |= mask;
         else
-            value &= ~mask;
+            Flags &= ~mask;
     }
 };
 
 struct NiAVObject
 {
     uint8_t unk00[0x18];
-    NiTimeController* controllers;  // 18
+    NiTimeController* m_spControllers;  // 18
     uint8_t unk20[0x108 - 0x20];
-    NiFlags flags;  // 108
+    NiTFlags_unsigned___int64_NiAVObject m_uFlags;  // 108
 
-    bool IsFlag80Set() const { return (flags.value >> 7) & 1; }
+    bool IsFlag80Set() const { return (m_uFlags.Flags >> 7) & 1; }
     void NiAVObject_SetSelectiveUpdateFlags(bool& selectiveUpdate, bool selectiveUpdateTransforms, bool& rigid);
 };
 
@@ -722,7 +722,7 @@ struct NiAVObject
 void NiAVObject::NiAVObject_SetSelectiveUpdateFlags(bool& bSelectiveUpdate, bool bSelectiveUpdateTransforms, bool& bRigid)
 {
     bool hasTransform = false;
-    for (NiTimeController* controller = controllers; controller; controller = controller->next)
+    for (NiTimeController* controller = m_spControllers; controller; controller = controller->m_spNext)
     {
         if (controller->IsTransformController())
         {
@@ -733,13 +733,13 @@ void NiAVObject::NiAVObject_SetSelectiveUpdateFlags(bool& bSelectiveUpdate, bool
     bRigid = !hasTransform && !IsFlag80Set();
     if (!bSelectiveUpdateTransforms)
         bSelectiveUpdateTransforms = !bRigid;
-    if (bSelectiveUpdateTransforms || controllers)
+    if (bSelectiveUpdateTransforms || m_spControllers)
         bSelectiveUpdate = true;
     else
         bSelectiveUpdate = false;
-    flags.SetBit(bSelectiveUpdate, 2);
-    flags.SetBit(bSelectiveUpdateTransforms, 4);
-    flags.SetBit(true, 0x10);
+    m_uFlags.SetBit(bSelectiveUpdate, 2);
+    m_uFlags.SetBit(bSelectiveUpdateTransforms, 4);
+    m_uFlags.SetBit(true, 0x10);
 }
 }   // namespace ns_NiAVObject_SetSelectiveUpdateFlags
 
@@ -1021,10 +1021,10 @@ class NiControllerManager;
 class NiUpdateData
 {
 public:
-    bool TestFlag(uint32_t bit) const { return ((flags >> bit) & 1) != 0; }
+    bool TestFlag(uint32_t bit) const { return ((Flags >> bit) & 1) != 0; }
 
     unsigned char unknown000[0x10];
-    uint32_t flags;
+    uint32_t Flags;
 };
 
 
@@ -1042,7 +1042,7 @@ public:
     virtual void Update(NiUpdateData& data);   // updates the controller
 
     unsigned char unknown010[0x30];
-    NiTimeController* next;
+    NiTimeController* m_spNext;
 };
 
 // NiAVObject's slots 28-34 after CommonLibF4 NiAVObject.h.
@@ -1064,36 +1064,36 @@ public:
     virtual void UpdateWorldData(NiUpdateData* data);
 
     void NiAVObject_UpdateRigidDownwardPass(NiUpdateData& data, uint32_t updateFlags);   // UpdateRigidDownwardPass (slot 0x32)
-    bool TestFlag(uint32_t bit) const { return ((flags >> bit) & 1) != 0; }
+    bool TestFlag(uint32_t bit) const { return ((m_uFlags >> bit) & 1) != 0; }
 
     unsigned char unknown010[0x8];
-    NiTimeController* controllers;       // NiObjectNET's controller list (src: CommonLibF4 NiObjectNET.h)
+    NiTimeController* m_spControllers;       // NiObjectNET's controller list (src: CommonLibF4 NiObjectNET.h)
     unsigned char unknown020[0xE8];
-    uint64_t flags;                      // src: CommonLibF4 NiAVObject.h
+    uint64_t m_uFlags;                      // src: CommonLibF4 NiAVObject.h
 };
 
 void NiAVObject::NiAVObject_UpdateRigidDownwardPass(NiUpdateData& arData, uint32_t uFlags)
 {
-    bool boldUpdateValue = (arData.flags & 1) != 0;
+    bool boldUpdateValue = (arData.Flags & 1) != 0;
     if (TestFlag(3))
-        arData.flags |= 1;
+        arData.Flags |= 1;
     else
-        arData.flags &= ~1;
-    if (arData.flags & 1)
+        arData.Flags &= ~1;
+    if (arData.Flags & 1)
     {
-        for (NiTimeController* controller = controllers; controller; controller = controller->next)
+        for (NiTimeController* controller = m_spControllers; controller; controller = controller->m_spNext)
             controller->Update(arData);
     }
     if (boldUpdateValue)
-        arData.flags |= 1;
+        arData.Flags |= 1;
     else
-        arData.flags &= ~1;
+        arData.Flags &= ~1;
     if (!arData.TestFlag(1) && TestFlag(2))
     {
         UpdateWorldData(&arData);
         UpdateWorldBound();
         if (!TestFlag(30))
-            arData.flags |= 0x80000;
+            arData.Flags |= 0x80000;
     }
 }
 }   // namespace ns_NiAVObject_UpdateRigidDownwardPass
@@ -1115,17 +1115,17 @@ struct NiPoint4 {
 };
 struct NiMatrix3 { NiPoint4 entry[3]; };
 struct NiTransform {
-    NiMatrix3 rotate;
-    NiPoint3 translate;
-    float scale;
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
     NiTransform NiTransform_operator_mul_BGSInteractionUtils(const NiTransform& rhs) const;
 };
 
 struct NiUpdateData {
-    float time;
-    NiCamera* camera;
-    unsigned flags;
-    bool skipsCollisionUpdate() const { return (flags & (1u << 11)) != 0; }
+    float fTime;
+    NiCamera* pCamera;
+    unsigned Flags;
+    bool skipsCollisionUpdate() const { return (Flags & (1u << 11)) != 0; }
 };
 struct NiCollisionObject;
 struct CollisionOperations {
@@ -1135,31 +1135,31 @@ struct CollisionOperations {
 struct NiCollisionObject { CollisionOperations* operations; };
 struct NiAVObject {
     unsigned char objectNet[0x28];
-    NiAVObject* parent;
-    NiTransform local, world;
-    float worldBound[4];
-    NiTransform previousWorld;
-    NiCollisionObject* collisionObject;
-    unsigned __int64 flags;
-    bool inheritsParentTransform() const { return (flags & (1ull << 45)) != 0; }
+    NiAVObject* m_pkParent;
+    NiTransform m_kLocal, m_kWorld;
+    float m_kWorldBound[4];
+    NiTransform m_kPreviousWorld;
+    NiCollisionObject* m_spCollisionObject;
+    unsigned __int64 m_uFlags;
+    bool inheritsParentTransform() const { return (m_uFlags & (1ull << 45)) != 0; }
     void UpdateWorldData(NiUpdateData* data);
 };
 
 // src: public NiAVObject and NiCollisionObject virtual interfaces
 void NiAVObject::UpdateWorldData(NiUpdateData* apData) {
-    if (apData && collisionObject) {
+    if (apData && m_spCollisionObject) {
         if (!apData->skipsCollisionUpdate())
-            collisionObject->operations->updateWorldData(collisionObject, *apData);
+            m_spCollisionObject->operations->updateWorldData(m_spCollisionObject, *apData);
         return;
     }
-    previousWorld = world;
-    if (parent) {
+    m_kPreviousWorld = m_kWorld;
+    if (m_pkParent) {
         if (inheritsParentTransform())
-            world = parent->world;
+            m_kWorld = m_pkParent->m_kWorld;
         else
-            world = parent->world.NiTransform_operator_mul_BGSInteractionUtils(local);
+            m_kWorld = m_pkParent->m_kWorld.NiTransform_operator_mul_BGSInteractionUtils(m_kLocal);
     } else {
-        world = local;
+        m_kWorld = m_kLocal;
     }
 }
 }   // namespace ns_NiAVObject_UpdateWorldData
@@ -1228,7 +1228,7 @@ void NiAVObject::CopyTransforms(const NiAVObject* pkSrc)
 namespace ns_NiAVObject_UpdateTransformAndBounds {
 struct NiUpdateData {
     char reserved[0x10];
-    unsigned int flags;
+    unsigned int Flags;
 };
 class NiAVObject {
 public:
@@ -1298,7 +1298,7 @@ void NiAVObject::NiAVObject_UpdateTransformAndBounds(NiUpdateData& arData)
         UpdateChildren(arData);
         FinishUpdate();
         if (!GetBit30())
-            arData.flags |= 0x80000;
+            arData.Flags |= 0x80000;
     }
 }
 }   // namespace ns_NiAVObject_UpdateTransformAndBounds
@@ -1429,14 +1429,14 @@ public:
 
     void NiAVObject_PreAttachUpdate(NiNode* eventualParent, NiUpdateData& data);   // NiAVObject's PreAttachUpdate (src: CommonLibF4 NiAVObject.h, slot 37)
 
-    NiNode* parent;   // 028
+    NiNode* m_pkParent;   // 028
 };
 
 void NiAVObject::NiAVObject_PreAttachUpdate(NiNode* pEventualParent, NiUpdateData& arData)
 {
-    parent = pEventualParent;
+    m_pkParent = pEventualParent;
     UpdateDownwardPass(arData, 0);
-    parent = NULL;
+    m_pkParent = NULL;
 }
 }   // namespace ns_NiAVObject_PreAttachUpdate
 
@@ -1515,7 +1515,7 @@ struct BGSDecalNode {
     unsigned __int64 m_kName_pData;                // 0x10
     unsigned __int64 m_spControllers_m_pObject;                // 0x18
     unsigned __int64 pExtra;                // 0x20
-    NiNode*    manager;              // 0x28: object driven by the second call
+    NiNode*    m_pkParent;              // 0x28: object driven by the second call
 };
 
 // Stand-in for the manager object: only the virtual slot reached here is known.
@@ -1595,7 +1595,7 @@ void NiAVObject_PostAttachUpdate(BGSDecalNode* node)
 {
     DecalParam data = { 0.0f, 0, 0, 0 };
     node->UpdateTransformAndBounds(&data);
-    node->manager->UpdateUpwardPass(&data);
+    node->m_pkParent->UpdateUpwardPass(&data);
 }
 }   // namespace ns_NiAVObject_PostAttachUpdate
 
@@ -1668,19 +1668,19 @@ struct NiAVObject_AttachParent_Sub {
 struct NiAVObject_AttachParent_Obj {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    NiAVObject_AttachParent_Sub* unk28;
+    uint64_t m_kName;
+    uint64_t m_spControllers;
+    uint64_t pExtra;
+    NiAVObject_AttachParent_Sub* m_pkParent;
 };
 
 extern "C" void NiAVObject_AttachParent(NiAVObject_AttachParent_Obj* self, void* value)
 {
-    NiAVObject_AttachParent_Sub* pkOldParent = self->unk28;
+    NiAVObject_AttachParent_Sub* pkOldParent = self->m_pkParent;
     if (pkOldParent != nullptr) {
         pkOldParent->DetachChild(self);
     }
-    self->unk28 = static_cast<NiAVObject_AttachParent_Sub*>(value);
+    self->m_pkParent = static_cast<NiAVObject_AttachParent_Sub*>(value);
 }
 
 // @f4 0x141ba4720  gamebryo/corelibs/nimain/NiAVObject.cpp:777
@@ -1757,13 +1757,13 @@ public:
 
 struct Object_141ba4720 {
     char unk00[0x28];
-    Listener_141ba4720* listener;  // 28
+    Listener_141ba4720* m_pkParent;  // 28
 };
 
 // src: reasoned; tells the listener (slot 61) about this object, when there is one. Name unknown.
 void NiAVObject_DetachFromScenegraph(Object_141ba4720* object)
 {
-    Listener_141ba4720* listener = object->listener;
+    Listener_141ba4720* listener = object->m_pkParent;
     if (listener) {
         listener->DetachChild(object);
     }
@@ -1910,21 +1910,21 @@ class NiTimeController
 {
 public:
     void* vtable;                    // 00
-    uint32_t refCount;               // 08
+    uint32_t m_uiRefCount;               // 08
     uint32_t pad0C;                  // 0C
-    uint16_t flags;                  // 10
+    uint16_t m_uFlags;                  // 10
     uint16_t pad12;                  // 12
-    float frequency;                 // 14
-    float phase;                     // 18
-    float loKeyTime;                 // 1C
-    float hiKeyTime;                 // 20
-    float startTime;                 // 24
-    float lastTime;                  // 28
-    float weightedLastTime;          // 2C
-    float scaledTime;                // 30
+    float m_fFrequency;                 // 14
+    float m_fPhase;                     // 18
+    float m_fLoKeyTime;                 // 1C
+    float m_fHiKeyTime;                 // 20
+    float m_fStartTime;                 // 24
+    float m_fLastTime;                  // 28
+    float m_fWeightedLastTime;          // 2C
+    float m_fScaledTime;                // 30
     uint32_t pad34;                  // 34
-    NiObjectNET* target;                    // 38
-    NiTimeController* next;          // 40
+    NiObjectNET* m_pkTarget;                    // 38
+    NiTimeController* m_spNext;          // 40
 };
 
 class NiObjectNET
@@ -1933,10 +1933,10 @@ public:
     bool HasControllerWithFlag100() const;
 
     void* vtable;                    // 00
-    uint32_t refCount;               // 08
+    uint32_t m_uiRefCount;               // 08
     uint32_t pad0C;                  // 0C
-    const char* name;                // 10
-    NiTimeController* controllers;   // 18
+    const char* m_kName;                // 10
+    NiTimeController* m_spControllers;   // 18
 };
 
 // src: reasoned name (NiObjectNET walks its NiTimeController chain at +0x18 via next +0x40 and reports
@@ -1944,8 +1944,8 @@ public:
 bool NiObjectNET::HasControllerWithFlag100() const
 {
     bool found = false;
-    for (NiTimeController* pcontroller = controllers; pcontroller && !found; pcontroller = pcontroller->next) {
-        found = (pcontroller->flags & 0x100) != 0;
+    for (NiTimeController* pcontroller = m_spControllers; pcontroller && !found; pcontroller = pcontroller->m_spNext) {
+        found = (pcontroller->m_uFlags & 0x100) != 0;
     }
     return found;
 }
@@ -2015,10 +2015,10 @@ void NiAVObject_AttachProperty(NiAVObject*)
 // @f4 0x141ba4a80  gamebryo/corelibs/nimain/NiStream.inl:88
 struct Obj {
     char m_pad[0x200];
-    int m_value;
+    int m_uiNifFileVersion;
 };
 
-int NiStream_GetFileVersion(Obj* self) { return self->m_value; }
+int NiStream_GetFileVersion(Obj* self) { return self->m_uiNifFileVersion; }
 
 // @f4 0x141ba4a90  gamebryo/corelibs/nimain/NiAVObject.h:58
 namespace ns_NiAVObject_GetRTTI {

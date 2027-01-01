@@ -11,12 +11,12 @@
 // @f4 0x1402f0290  shared/tesforms/objects/BGSLensFlareSprite.cpp:55
 namespace record_detail {
 struct Reader {
-    uintptr_t unknown00;
+    uintptr_t BufferA;
     uintptr_t unknown08;
-    const uint8_t* cursor;
+    const uint8_t* pLoc;
     void ReadByte(uint8_t& destination) {
-        destination = *cursor;
-        ++cursor;
+        destination = *pLoc;
+        ++pLoc;
     }
 };
 struct Quartet {
@@ -76,7 +76,7 @@ struct BSFixedString
 
 struct Member58_Object
 {
-	char data[0x8];
+	char pData[0x8];
 };
 
 struct BGSLensFlareSprite
@@ -152,13 +152,13 @@ struct TESFile
     int m_actualChunkSize; // +0x2b8
 };
 
-struct StackObj20
+struct BSStreamer_ScrapStreamer
 {
-    void* m0; // +0x0
-    int m8; // +0x8
+    void* BufferA; // +0x0
+    int uiSize; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    unsigned short m18; // +0x18
+    void* pLoc; // +0x10
+    unsigned short usVersion; // +0x18
 };
 
 unsigned char TESFile_GetChunkData_uint(TESFile*, void*, int);
@@ -168,13 +168,13 @@ void* BSStreamer_ScrapAllocator_Free(void*);
 
 int TESFile_GetChunkDataStructStream_BGSLensFlareSpriteData(TESFile* apArg1, void* aStruct)
 {
-    StackObj20 buffer;
-    buffer.m8 = apArg1->m_actualChunkSize;
+    BSStreamer_ScrapStreamer buffer;
+    buffer.uiSize = apArg1->m_actualChunkSize;
     BSStreamer_ScrapAllocator_Allocate(&buffer, aStruct);
     int value2 = apArg1->m_currentform_sFormVersion;
-    buffer.m10 = buffer.m0;
-    buffer.m18 = value2;
-    unsigned char bres = TESFile_GetChunkData_uint(apArg1, buffer.m0, buffer.m8);
+    buffer.pLoc = buffer.BufferA;
+    buffer.usVersion = value2;
+    unsigned char bres = TESFile_GetChunkData_uint(apArg1, buffer.BufferA, buffer.uiSize);
     if (bres != 0)
     {
         BGSLensFlareSpriteData_LoadFrom(aStruct, &buffer);

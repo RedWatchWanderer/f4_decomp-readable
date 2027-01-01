@@ -203,7 +203,7 @@ public:
     uint32_t iFormFlags;   // 0x10
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
-    uint8_t formType;   // 0x1a
+    uint8_t cFormType;   // 0x1a
     uint8_t unk1b;
     uint32_t unk1c;
 };
@@ -341,8 +341,8 @@ public:
     uint64_t pMiddleLow;
     uint64_t pMiddleHigh;
     uint64_t pHigh;
-    uint64_t unk18;
-    TESPackage* pRunningPackage;   // 0x20
+    uint64_t CurrentPackage_PackageLock;
+    TESPackage* CurrentPackage_pPackage;   // 0x20
     void ClearDefaultHeadTrackTarget(Actor* apActor);
     void ClearActionHeadTrackTarget(Actor* apActor, bool abFlag);
     void SetCurrentActionComplete(bool abComplete);
@@ -418,8 +418,8 @@ struct BGSProcessParams
 
 struct EscortUpdate
 {
-    Actor* pActor;
-    void* pPackage;
+    Actor* rActor;
+    void* rActorPackage;
 };
 
 class BGSProcedureEscortExecState
@@ -468,7 +468,7 @@ class BGSProcedureBase
 public:
     struct ParameterArray
     {
-        uint64_t pData;
+        uint64_t ParametersA_pBuffer;
         ProcedureParam* GetParam(int aiIndex, void* apKey) const { return BGSProcedureBase_ParameterArray_GetParam_2(this, aiIndex, apKey); }
     };
     virtual void B000(); virtual void B001(); virtual void B002(); virtual void B003(); virtual void B004(); virtual void B005(); virtual void B006(); virtual void B007(); virtual void B008();
@@ -753,7 +753,7 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
                     if (spescortedActor != TESObjectREFR::pPlayerRefr)
                     {
                         AIProcess* pEscortedProcess = spescortedActor->pCurrentProcess;
-                        if (!pEscortedProcess || !pEscortedProcess->pRunningPackage || !pEscortedProcess->pRunningPackage->GetIsCreated() || !spescortedActor->IsFollowing(pActor))
+                        if (!pEscortedProcess || !pEscortedProcess->CurrentPackage_pPackage || !pEscortedProcess->CurrentPackage_pPackage->GetIsCreated() || !spescortedActor->IsFollowing(pActor))
                         {
                             ProcedureParam* pLoc = params->GetParam(2, arContext.rParams.key);
                             IPackageDataAIWorldLocationHandle* pLocation = pLoc ? static_cast<IPackageDataAIWorldLocationHandle*>(pLoc) : 0;
@@ -860,7 +860,7 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
                                 pParam = params->GetParam(16, arContext.rParams.key);
                                 float fmax = pParam ? pParam->value : 0.0f;
                                 state.WaitEventTime = BSRandom::Float(fmin, fmax) + AITimer_fTimer;
-                                BGSAction* pescortWaitAction = (ActionEscortWaitDO_SC_pForm && ActionEscortWaitDO_SC_pForm->formType == 6) ? reinterpret_cast<BGSAction*>(ActionEscortWaitDO_SC_pForm) : 0;
+                                BGSAction* pescortWaitAction = (ActionEscortWaitDO_SC_pForm && ActionEscortWaitDO_SC_pForm->cFormType == 6) ? reinterpret_cast<BGSAction*>(ActionEscortWaitDO_SC_pForm) : 0;
                                 if (pescortWaitAction)
                                 {
                                     ActionInput::Data data;

@@ -44,20 +44,20 @@ extern "C" {
 }
 
 struct BSCurrent_Point_ctor_Struct {
-    __m128 unk00;
-    __m128 unk10;
-    __m128 unk20;
+    __m128 Position;
+    __m128 FinalLinear;
+    __m128 FinalAngular;
 };
 
 extern "C" BSCurrent_Point_ctor_Struct* BSCurrent_Point_ctor(BSCurrent_Point_ctor_Struct* self, void* arPoint, const __m128* arInitialLinear, const __m128* arInitialAngular)
 {
     __m128 v0 = *arInitialLinear;
-    _mm_store_ps(reinterpret_cast<float*>(&self->unk10), v0);
+    _mm_store_ps(reinterpret_cast<float*>(&self->FinalLinear), v0);
     __m128 v1 = *arInitialAngular;
-    _mm_store_ps(reinterpret_cast<float*>(&self->unk20), v1);
+    _mm_store_ps(reinterpret_cast<float*>(&self->FinalAngular), v1);
     __m128 v2 = _mm_load_ps(reinterpret_cast<const float*>(arPoint));
     v2 = _mm_and_ps(v2, x1y1z1w0C);
-    _mm_store_ps(reinterpret_cast<float*>(&self->unk00), v2);
+    _mm_store_ps(reinterpret_cast<float*>(&self->Position), v2);
     return self;
 }
 
@@ -102,8 +102,8 @@ extern __m128 ZeroC;
 
 namespace BSCurrent {
 struct Velocities {
-    __m128 linear; // +0x0
-    __m128 angular; // +0x10
+    __m128 Linear; // +0x0
+    __m128 Angular; // +0x10
 };
 struct Params {
     uint32_t x; // +0x0
@@ -121,9 +121,9 @@ struct Action {
 Action* Action::BSCurrent_Action_ctor(const Velocities& arVelocities)
 {
     uint32_t zeroBits = 0;
-    __m128 first = (&arVelocities.linear)[0];
+    __m128 first = (&arVelocities.Linear)[0];
     _mm_storeu_ps(this->base, first);
-    __m128 second = (&arVelocities.angular)[0];
+    __m128 second = (&arVelocities.Angular)[0];
     _mm_storeu_ps(this->base + 4, second);
     (&this->ParamA)[0] = ZeroC;
     __m128 z = _mm_load_ss((const float*)&zeroBits);
@@ -143,8 +143,8 @@ Action* Action::BSCurrent_Action_ctor(const Velocities& arVelocities)
 namespace ns_BSCurrent_Action_ctor_m128 {
 namespace BSCurrent {
 struct Velocities {
-    __m128 linear;
-    __m128 angular;
+    __m128 Linear;
+    __m128 Angular;
 };
 struct Params {
     uint32_t x;
@@ -162,9 +162,9 @@ struct Action {
 void* Action::BSCurrent_Action_ctor_m128(const Velocities& arVelocities, const __m128& arSphere)
 {
     uint32_t oneBits = 1;
-    __m128 first = (&arVelocities.linear)[0];
+    __m128 first = (&arVelocities.Linear)[0];
     _mm_storeu_ps(this->base, first);
-    __m128 second = (&arVelocities.angular)[0];
+    __m128 second = (&arVelocities.Angular)[0];
     _mm_storeu_ps(this->base + 4, second);
     (&this->ParamA)[0] = (&arSphere)[0];
     __m128 z = _mm_load_ss((const float*)&oneBits);
@@ -614,22 +614,22 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct ActionArray {
-    void* data;
-    uint32_t unk08;
-    uint32_t unk0c;
+    void* pBuffer;
+    uint32_t uiBufferSize;
+    uint32_t uiEffectiveSize;
 };
 
 extern "C" ActionArray* BSCurrent_ActionArray_ctor(ActionArray* self, uint32_t auiSize)
 {
-    self->data = nullptr;
+    self->pBuffer = nullptr;
     uint32_t total = BSCurrent_Action_Size + auiSize;
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 0xc) = 0;
-    self->unk08 = total;
+    self->uiBufferSize = total;
     uint32_t size = total << 4;
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    self->data = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0x10, true);
+    self->pBuffer = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0x10, true);
     return self;
 }
 }   // namespace ns_BSCurrent_ActionArray_ctor
@@ -678,14 +678,14 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool ali
 
 struct ActionArray
 {
-    void* allocation;
+    void* pBuffer;
 
     void BSCurrent_ActionArray_dtor();
 };
 
 void ActionArray::BSCurrent_ActionArray_dtor()
 {
-    void* buffer = allocation;
+    void* buffer = pBuffer;
     if (buffer)
     {
         if (MemoryManager_Instance_uiinitFence != 2)

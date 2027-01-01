@@ -9,9 +9,9 @@
 class __declspec(align(16)) NiPoint3A : public NiPoint3 { public: void Set(const NiPoint3& p) { x=p.x; y=p.y; z=p.z; } };
 extern NiPoint3 NiPoint3_ZERO;
 class BSPathingSpline {
-    NiPoint3 start,end,tangentA,tangentB,offset; float scale;
+    NiPoint3 start,end,tangentA,tangentB,SplineDelta; float fOneOverDeltaSqrXYLength;
 public:
-    BSPathingSpline():start(NiPoint3_ZERO),end(NiPoint3_ZERO),tangentA(NiPoint3_ZERO),tangentB(NiPoint3_ZERO),offset(NiPoint3_ZERO),scale(FLT_MAX) {}
+    BSPathingSpline():start(NiPoint3_ZERO),end(NiPoint3_ZERO),tangentA(NiPoint3_ZERO),tangentB(NiPoint3_ZERO),SplineDelta(NiPoint3_ZERO),fOneOverDeltaSqrXYLength(FLT_MAX) {}
     void SetKeys(const NiPoint3&,const NiPoint3&,const NiPoint3&,const NiPoint3&,bool);
     void Interpolate(float,NiPoint3&);
 };

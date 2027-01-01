@@ -7,8 +7,8 @@
 // @f4 0x14289a480  bsshader/BSClearZNode.cpp:48
 namespace ns_BSClearZNode_CreateClone {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;
-extern void* BSClearZNode_vftable[];struct Clone;struct BSClearZNode{void* vtable;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;bool flag140,flag141;unsigned short field142;float value144,value148;void NiNode_ctor(unsigned);void NiNode_CopyMembers(BSClearZNode*,Clone*);BSClearZNode* BSClearZNode_CreateClone(Clone&);};
-BSClearZNode* BSClearZNode::BSClearZNode_CreateClone(Clone& arCloneData){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);BSClearZNode* pNode=(BSClearZNode*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0x150,16,true);if(pNode){pNode->NiNode_ctor(0);pNode->vtable=BSClearZNode_vftable;pNode->flag140=false;pNode->flag141=false;pNode->value148=100.0f;pNode->value144=283840.0f;}else pNode=0;NiNode_CopyMembers(pNode,&arCloneData);return pNode;}
+extern void* BSClearZNode_vftable[];struct Clone;struct BSClearZNode{void* vtable;void* field8;void* m_kName;void* m_spControllers;void* pExtra;void* m_pkParent;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* m_spCollisionObject;void* m_uFlags;void* uiUserData;void* field118;void* field120;void* m_kChildren_m_pBase;void* field130;void* field138;bool bChangeFarClip,bChangeNearClip;unsigned short field142;float fFarClip,fNearClip;void NiNode_ctor(unsigned);void NiNode_CopyMembers(BSClearZNode*,Clone*);BSClearZNode* BSClearZNode_CreateClone(Clone&);};
+BSClearZNode* BSClearZNode::BSClearZNode_CreateClone(Clone& arCloneData){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);BSClearZNode* pNode=(BSClearZNode*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0x150,16,true);if(pNode){pNode->NiNode_ctor(0);pNode->vtable=BSClearZNode_vftable;pNode->bChangeFarClip=false;pNode->bChangeNearClip=false;pNode->fNearClip=100.0f;pNode->fFarClip=283840.0f;}else pNode=0;NiNode_CopyMembers(pNode,&arCloneData);return pNode;}
 }   // namespace ns_BSClearZNode_CreateClone
 
 // @f4 0x14289a540  bsshader/BSClearZNode.cpp:25
@@ -64,17 +64,17 @@ class BSClearZNode : public NiNode {
 public:
     BSClearZNode();
 
-    uint8_t clearFlag1;
-    uint8_t clearFlag2;
-    float clearZFar;
-    float clearZNear;
+    uint8_t bChangeFarClip;
+    uint8_t bChangeNearClip;
+    float fFarClip;
+    float fNearClip;
 };
 
 BSClearZNode::BSClearZNode() : NiNode(0) {
-    clearFlag1 = 0;
-    clearFlag2 = 0;
-    clearZNear = 100.0f;
-    clearZFar = 283840.0f;
+    bChangeFarClip = 0;
+    bChangeNearClip = 0;
+    fNearClip = 100.0f;
+    fFarClip = 283840.0f;
 }
 
 // @f4 0x14289a5c0

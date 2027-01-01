@@ -1237,7 +1237,7 @@ public:
 
     struct NoCaseKey
     {
-        const String* pString;
+        const String* pStr;
     };
 
     static size_t BernsteinHashFunctionCIS(const void* data, size_t size, size_t seed);
@@ -1308,8 +1308,8 @@ struct FontMapTable
 
 struct FontMapNodeRef
 {
-    const String* Key;
-    const FontMap::MapEntry* Value;
+    const String* pFirst;
+    const FontMap::MapEntry* pSecond;
 };
 
 intptr_t Scaleform_HashSetBase_findIndexCore_FontMap(const FontMapImpl* map, const String::NoCaseKey& key, size_t bucket);
@@ -1324,7 +1324,7 @@ class FontMapImpl
         if (pTable)
         {
             const size_t hash =
-                String::BernsteinHashFunctionCIS(key.pString->ToCStr(), key.pString->GetSize(), 5381);
+                String::BernsteinHashFunctionCIS(key.pStr->ToCStr(), key.pStr->GetSize(), 5381);
             const intptr_t index = Scaleform_HashSetBase_findIndexCore_FontMap(this, key, hash & pTable->SizeMask);
             if (index >= 0)
                 return &pTable->Entries[index].Node;

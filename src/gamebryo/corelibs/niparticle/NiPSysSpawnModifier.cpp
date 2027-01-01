@@ -27,15 +27,15 @@ struct Object
 struct Arg1
 {
 	char pad00[0x30];
-	unsigned short u30;
+	unsigned short m_usNumSpawnGenerations;
 	char pad32[0x2];
-	unsigned int u34;
-	unsigned short u38;
-	unsigned short u3a;
-	unsigned int u3c;
-	unsigned int u40;
-	unsigned int u44;
-	unsigned int u48;
+	unsigned int m_fPercentageSpawned;
+	unsigned short m_usMinNumToSpawn;
+	unsigned short m_usMaxNumToSpawn;
+	unsigned int m_fSpawnSpeedChaos;
+	unsigned int m_fSpawnDirChaos;
+	unsigned int m_fLifeSpan;
+	unsigned int m_fLifeSpanVar;
 };
 
 void NiPSysModifier_CopyMembers();
@@ -43,15 +43,15 @@ void NiPSysModifier_CopyMembers();
 void NiPSysSpawnModifier_CopyMembers(Object* apThis, Arg1* pkDest)
 {
 	NiPSysModifier_CopyMembers();
-	pkDest->u30 = (unsigned short)apThis->u30;
-	pkDest->u34 = apThis->u34;
-	pkDest->u38 = (unsigned short)apThis->u38;
-	pkDest->u3a = (unsigned short)apThis->u3a;
-	pkDest->u3c = apThis->u3c;
-	pkDest->u40 = apThis->u40;
-	pkDest->u44 = apThis->u44;
+	pkDest->m_usNumSpawnGenerations = (unsigned short)apThis->u30;
+	pkDest->m_fPercentageSpawned = apThis->u34;
+	pkDest->m_usMinNumToSpawn = (unsigned short)apThis->u38;
+	pkDest->m_usMaxNumToSpawn = (unsigned short)apThis->u3a;
+	pkDest->m_fSpawnSpeedChaos = apThis->u3c;
+	pkDest->m_fSpawnDirChaos = apThis->u40;
+	pkDest->m_fLifeSpan = apThis->u44;
 	unsigned int u482 = apThis->u48;
-	pkDest->u48 = u482;
+	pkDest->m_fLifeSpanVar = u482;
 }
 
 // @f4 0x141c78e50  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:273
@@ -67,21 +67,21 @@ struct NiBinaryStream
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t absolutePos;
+	size_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiStream
 {
 	char pad000[0x200];
-	uint32_t fileVersion;  // +0x200
+	uint32_t m_uiNifFileVersion;  // +0x200
 	char pad204[0x398 - 0x204];
-	NiBinaryStream* istr;  // +0x398
+	NiBinaryStream* m_pkIstr;  // +0x398
 };
 
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
-	NiBinaryStream* s = stream->istr;
-	s->absolutePos += s->DoRead(value, bytes);
+	NiBinaryStream* s = stream->m_pkIstr;
+	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -89,15 +89,15 @@ void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysSpawnModifier
 {
 	char pad00[0x30];
-	uint16_t numSpawnGenerations;  // +0x30
+	uint16_t m_usNumSpawnGenerations;  // +0x30
 	char pad32[2];
-	float percentageSpawned;       // +0x34
-	uint16_t minNumToSpawn;        // +0x38
-	uint16_t maxNumToSpawn;        // +0x3A
-	float spawnSpeedChaos;         // +0x3C
-	float spawnDirChaos;           // +0x40
-	float lifeSpan;                // +0x44
-	float lifeSpanVar;             // +0x48
+	float m_fPercentageSpawned;       // +0x34
+	uint16_t m_usMinNumToSpawn;        // +0x38
+	uint16_t m_usMaxNumToSpawn;        // +0x3A
+	float m_fSpawnSpeedChaos;         // +0x3C
+	float m_fSpawnDirChaos;           // +0x40
+	float m_fLifeSpan;                // +0x44
+	float m_fLifeSpanVar;             // +0x48
 };
 
 void NiPSysModifier_LoadBinary(NiPSysSpawnModifier* self, NiStream* stream);
@@ -105,14 +105,14 @@ void NiPSysModifier_LoadBinary(NiPSysSpawnModifier* self, NiStream* stream);
 void NiPSysSpawnModifier_LoadBinary(NiPSysSpawnModifier* self, NiStream& kStream)
 {
 	NiPSysModifier_LoadBinary(self, &kStream);
-	StreamRead(&kStream, &self->numSpawnGenerations, 2);
-	StreamRead(&kStream, &self->percentageSpawned, 4);
-	StreamRead(&kStream, &self->minNumToSpawn, 2);
-	StreamRead(&kStream, &self->maxNumToSpawn, 2);
-	StreamRead(&kStream, &self->spawnSpeedChaos, 4);
-	StreamRead(&kStream, &self->spawnDirChaos, 4);
-	StreamRead(&kStream, &self->lifeSpan, 4);
-	StreamRead(&kStream, &self->lifeSpanVar, 4);
+	StreamRead(&kStream, &self->m_usNumSpawnGenerations, 2);
+	StreamRead(&kStream, &self->m_fPercentageSpawned, 4);
+	StreamRead(&kStream, &self->m_usMinNumToSpawn, 2);
+	StreamRead(&kStream, &self->m_usMaxNumToSpawn, 2);
+	StreamRead(&kStream, &self->m_fSpawnSpeedChaos, 4);
+	StreamRead(&kStream, &self->m_fSpawnDirChaos, 4);
+	StreamRead(&kStream, &self->m_fLifeSpan, 4);
+	StreamRead(&kStream, &self->m_fLifeSpanVar, 4);
 }
 }   // namespace ns_NiPSysSpawnModifier_LoadBinary
 

@@ -51,7 +51,7 @@ struct BGSSoundDescriptor
 {
     void* dispatch;
     uint64_t pCategory;
-    uint32_t state;
+    uint32_t uiAlternateID;
 
     void BGSSoundDescriptor_Load(RecordReader* apFile);
 };
@@ -70,7 +70,7 @@ void BGSSoundDescriptor::BGSSoundDescriptor_Load(RecordReader* apFile)
         }
         else if (cid == 'MANS')
         {
-            TESFile_GetChunkData_uint(apFile, &state, sizeof(state));
+            TESFile_GetChunkData_uint(apFile, &uiAlternateID, sizeof(uiAlternateID));
         }
     }
 }

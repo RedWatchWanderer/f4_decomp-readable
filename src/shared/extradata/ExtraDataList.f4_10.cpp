@@ -52,7 +52,7 @@ public:
 
     BSExtraData* pNext;  // 08
     uint16_t usFlags;    // 10
-    uint8_t ucType;      // 12
+    uint8_t cEtype;      // 12
 };
 
 class TESObjectREFR;
@@ -83,13 +83,13 @@ public:
 
 // src: PC_PDB_2019 (struct name).  Reasoned fields.
 struct REF_ACTIVATE_DATA {
-    REF_ACTIVATE_DATA() : fDelay(0.0f) {}
+    REF_ACTIVATE_DATA() : fActivateDelay(0.0f) {}
 
     static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
-    ObjectRefHandle hRef;  // 00
-    float fDelay;          // 04
+    ObjectRefHandle hActivateRef;  // 00
+    float fActivateDelay;          // 04
 };
 
 // Puts an item at the front of an engine list (the old head moves into a new second node).
@@ -141,14 +141,14 @@ void ExtraDataList::AddActivateParent(TESObjectREFR* apRef)
         if (pExtra) {
             if (!pExtra->GetData(apRef)) {
                 REF_ACTIVATE_DATA* pData = new REF_ACTIVATE_DATA();
-                pData->hRef = apRef->GetHandle();
+                pData->hActivateRef = apRef->GetHandle();
                 PushFront(pExtra->kParents, pData);
             }
         } else {
             pExtra = new ExtraActivateRef();
             AddExtra(pExtra);
             REF_ACTIVATE_DATA* pData = new REF_ACTIVATE_DATA();
-            pData->hRef = apRef->GetHandle();
+            pData->hActivateRef = apRef->GetHandle();
             PushFront(pExtra->kParents, pData);
         }
     }
@@ -202,7 +202,7 @@ public:
 
     BSExtraData* pNext;  // 08
     uint16_t usFlags;    // 10
-    uint8_t ucType;      // 12
+    uint8_t cEtype;      // 12
 };
 
 class TESObjectREFR;
@@ -233,13 +233,13 @@ public:
 
 // src: PC_PDB_2019 (struct name).  Reasoned fields.
 struct REF_ACTIVATE_DATA {
-    REF_ACTIVATE_DATA() : fDelay(0.0f) {}
+    REF_ACTIVATE_DATA() : fActivateDelay(0.0f) {}
 
     static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
-    ObjectRefHandle hRef;  // 00
-    float fDelay;          // 04
+    ObjectRefHandle hActivateRef;  // 00
+    float fActivateDelay;          // 04
 };
 
 // Puts an item at the front of an engine list (the old head moves into a new second node).
@@ -301,9 +301,9 @@ void ExtraDataList::SetActivateDelay(TESObjectREFR* apRef, float afVal)
             if (pData) {
                 PushFront(pExtra->kParents, pData);
             }
-            pData->hRef = apRef->GetHandle();
+            pData->hActivateRef = apRef->GetHandle();
         }
-        pData->fDelay = afVal;
+        pData->fActivateDelay = afVal;
     }
 }
 }   // namespace ns_ExtraDataList_SetActivateDelay

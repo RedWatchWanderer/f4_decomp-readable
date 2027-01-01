@@ -66,36 +66,36 @@ unsigned int hclMeshMeshDeformOperator_spuElfsSupported(const hclMeshMeshDeformO
 struct Entry
 {
     uint8_t unk00[0x18];
-    uint32_t unk18;
+    uint32_t m_positions_m_numElements;
     uint8_t unk1C[0x30 - 0x1C];
-    uint32_t unk30;
+    uint32_t m_triangles_m_numElements;
 };
 
 struct Table
 {
     uint8_t unk00[0x30];
-    Entry** entries;
+    Entry** m_buffers_m_data;
 };
 
 struct Source
 {
     uint8_t unk00[0x28];
-    int32_t count28;
+    int32_t m_inputTrianglesSubset_m_size;
     uint8_t unk2C[0x50 - 0x2C];
-    int32_t index50;
+    int32_t m_inputBufferIdx;
 };
 
 bool* hclMeshMeshDeformOperator_spuSupported(Source* source, bool* result, Table* table)
 {
-    int32_t count = source->count28;
+    int32_t count = source->m_inputTrianglesSubset_m_size;
     if (count > 0x400)
     {
         *result = false;
         return result;
     }
 
-    Entry* entry = table->entries[source->index50];
-    if (entry->unk18 > 0x400)
+    Entry* entry = table->m_buffers_m_data[source->m_inputBufferIdx];
+    if (entry->m_positions_m_numElements > 0x400)
     {
         *result = false;
         return result;
@@ -103,7 +103,7 @@ bool* hclMeshMeshDeformOperator_spuSupported(Source* source, bool* result, Table
 
     if (count == 0)
     {
-        *result = entry->unk30 <= 0x400;
+        *result = entry->m_triangles_m_numElements <= 0x400;
         return result;
     }
 
@@ -122,31 +122,31 @@ void hclBufferUsageTracker_flagVertexWritten(Context* context, int index, uint32
 // src: RTTI
 class hclMeshMeshDeformOperator {
 public:
-    uint64_t unk00, unk08, unk10, unk18;
-    uint64_t unk20, unk28, unk30, unk38;
-    uint16_t* ranges;
+    uint64_t unk00, unk08, m_name, unk18;
+    uint64_t m_inputTrianglesSubset_m_data, unk28, m_triangleVertexPairs_m_data, unk38;
+    uint16_t* m_triangleVertexStartForVertex_m_data;
     uint64_t unk48;
-    int firstIndex;
-    int secondIndex;
-    uint16_t rangeStart;
-    uint16_t rangeEnd;
+    int m_inputBufferIdx;
+    int m_outputBufferIdx;
+    uint16_t m_startVertex;
+    uint16_t m_endVertex;
     uint32_t m_scaleNormalBehaviour_m_storage;
-    uint8_t secondPass;
+    uint8_t m_deformNormals;
 
     void getBufferUsage(Context* context);
 };
 
 void hclMeshMeshDeformOperator::getBufferUsage(Context* tracker)
 {
-    hclBufferUsageTracker_flagTrianglesRead(tracker, firstIndex);
-    hclBufferUsageTracker_flagAllVerticesRead(tracker, firstIndex, 0);
-    uint32_t count = rangeEnd - rangeStart + 1;
+    hclBufferUsageTracker_flagTrianglesRead(tracker, m_inputBufferIdx);
+    hclBufferUsageTracker_flagAllVerticesRead(tracker, m_inputBufferIdx, 0);
+    uint32_t count = m_endVertex - m_startVertex + 1;
     for (uint32_t i = 0; i < count; i++) {
         int index = (int)i;
-        if (ranges[index + 1] - ranges[index] > 0) {
-            hclBufferUsageTracker_flagVertexWritten(tracker, secondIndex, index, 0);
-            if (secondPass)
-                hclBufferUsageTracker_flagVertexWritten(tracker, secondIndex, index, 1);
+        if (m_triangleVertexStartForVertex_m_data[index + 1] - m_triangleVertexStartForVertex_m_data[index] > 0) {
+            hclBufferUsageTracker_flagVertexWritten(tracker, m_outputBufferIdx, index, 0);
+            if (m_deformNormals)
+                hclBufferUsageTracker_flagVertexWritten(tracker, m_outputBufferIdx, index, 1);
         }
     }
 }

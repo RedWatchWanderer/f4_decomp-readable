@@ -148,9 +148,9 @@ public:
     __forceinline hkStringBuf()
     {
         m_string_m_capacityAndFlags = 0x80000080;
-        m_string_m_data = m_inplace;
+        m_string_m_data = m_string_m_storage;
         m_string_m_size = 1;
-        m_inplace[0] = 0;
+        m_string_m_storage[0] = 0;
     }
     __forceinline ~hkStringBuf()
     {
@@ -163,7 +163,7 @@ public:
     char* m_string_m_data;
     int m_string_m_size;
     int m_string_m_capacityAndFlags;
-    char m_inplace[128];
+    char m_string_m_storage[128];
 };
 
 template <class Ops, class A>

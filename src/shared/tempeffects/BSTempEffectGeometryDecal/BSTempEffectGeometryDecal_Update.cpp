@@ -76,7 +76,7 @@ public:
 
 struct NiNode {
     uint8_t unk00[0x28];
-    struct FadeList* list;
+    struct FadeList* m_pkParent;
 };
 struct FadeList;
 void BGSDecalNode_RemoveFromDecalList(FadeList* list, class BSTempEffectGeometryDecal* controller);
@@ -169,7 +169,7 @@ bool BSTempEffectGeometryDecal::BSTempEffectGeometryDecal_Update() {
         ret = true;
     }
     if (bFading && !ret) {
-        if (FadeList* list = spDecalParent->list) {
+        if (FadeList* list = spDecalParent->m_pkParent) {
             BGSDecalNode_RemoveFromDecalList(list, this);
         }
         BSTempEffectGeometryDecal_DetachFromWorld();

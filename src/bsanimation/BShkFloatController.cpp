@@ -16,7 +16,7 @@ struct FloatValueTable {
 };
 
 struct FloatValueContext {
-    const FloatValueTable* table;
+    const FloatValueTable* m_tracks;
 };
 
 struct BShkFloatController {
@@ -26,7 +26,7 @@ struct BShkFloatController {
 };
 
 float BShkFloatController::GetRawValue(const FloatValueContext* arOutput) const {
-    const FloatValueTable* table = arOutput->table;
+    const FloatValueTable* table = arOutput->m_tracks;
     if (uiSource < static_cast<uint32_t>(table->count)) {
         const float* values = reinterpret_cast<const float*>(
             reinterpret_cast<const char*>(table) + table->valuesOffset);
@@ -56,8 +56,8 @@ TrackHeader* hkbGeneratorOutput::accessTrackHeader(int trackId) const
 // src: reasoned; a 16-byte directory entry whose +4 field is a byte offset from the block start
 struct Entry {
     int unk00;       // 00
-    short offset;    // 04
-    short unk06;     // 06
+    short m_dataOffset;    // 04
+    short m_elementSizeBytes;     // 06
     void* unk08;     // 08
 };
 
@@ -65,16 +65,16 @@ struct Entry {
 struct Tracks {
     void* unk00;                   // 00
     void* m_masterHeader_m_unused;                   // 08
-    Entry entries[1];    // 10
+    Entry m_trackHeaders[1];    // 10
 };
 
 struct Handle {
-    Tracks* block;  // 00
+    Tracks* m_tracks;  // 00
 };
 
 // src: reasoned; the address entry i points at inside the block. Name unknown.
 char* hkbGeneratorOutput_getTrackDataReal(const Handle* handle, int trackId)
 {
-    Tracks* block = handle->block;
-    return (char*)block + block->entries[trackId].offset;
+    Tracks* block = handle->m_tracks;
+    return (char*)block + block->m_trackHeaders[trackId].m_dataOffset;
 }

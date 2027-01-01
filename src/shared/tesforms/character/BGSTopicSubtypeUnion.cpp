@@ -19,14 +19,14 @@
 // @f4 0x1405a0e50  shared/tesforms/character/BGSTopicSubtypeUnion.cpp:40
 struct Record
 {
-    unsigned int first;
+    unsigned int eMode;
     unsigned int second;
 };
 
 // src: reasoned - clears both record fields and returns the record.
 Record* ClearRecordFields(Record* record)
 {
-    record->first = 0;
+    record->eMode = 0;
     record->second = 0;
     return record;
 }
@@ -35,13 +35,13 @@ Record* ClearRecordFields(Record* record)
 // The object whose leading two 32-bit fields this function clears.
 struct UnkPairHolder
 {
-    int32_t unk00;     // 00
+    int32_t eMode;     // 00
     int32_t unk04;     // 04
 };
 
 void BGSTopicSubtypeUnion_dtor(UnkPairHolder* self)
 {
-    self->unk00 = 0;
+    self->eMode = 0;
     self->unk04 = 0;
 }
 
@@ -306,28 +306,28 @@ namespace ns_BGSTopicSubtypeUnion_Copy {
 
 struct OutputData
 {
-    uint32_t status;
+    uint32_t eMode;
     uint32_t value;
 };
 
-struct LookupResult
+struct TESForm
 {
     uint8_t unknown000[0x14];
-    uint32_t unknown014;
+    uint32_t iFormID;
 };
 
-extern LookupResult* TESForm_GetFormByNumericID(uint32_t value);
+extern TESForm* TESForm_GetFormByNumericID(uint32_t value);
 
 void BGSTopicSubtypeUnion_Copy(OutputData* output, const BGSTopicSubtypeUnion* apOther)
 {
     uint32_t kind = apOther->eMode;
     if (kind == 0)
     {
-        LookupResult* found = TESForm_GetFormByNumericID(apOther->eGeneralTopicSubtype);
-        output->status = 0;
+        TESForm* found = TESForm_GetFormByNumericID(apOther->eGeneralTopicSubtype);
+        output->eMode = 0;
         uint32_t resultValue = 0;
         if (found)
-            resultValue = found->unknown014;
+            resultValue = found->iFormID;
         output->value = resultValue;
         return;
     }
@@ -336,7 +336,7 @@ void BGSTopicSubtypeUnion_Copy(OutputData* output, const BGSTopicSubtypeUnion* a
         resultValue = apOther->eGeneralTopicSubtype;
     else
         resultValue = 0x7d;
-    output->status = 1;
+    output->eMode = 1;
     output->value = resultValue;
 }
 }   // namespace ns_BGSTopicSubtypeUnion_Copy

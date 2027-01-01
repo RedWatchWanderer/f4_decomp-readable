@@ -486,14 +486,14 @@ struct hkQsTransformf {
 
 struct hkbDockingDriver;
 
-struct DriverRef {
+struct hkRefPtr_hkbDockingDriver {
     hkbDockingDriver* m_pntr;
     operator bool() const { return m_pntr != nullptr; }
 };
 
 struct __declspec(align(16)) hkbCharacter {
     char reserved[0x68];
-    DriverRef m_dockingDriver;
+    hkRefPtr_hkbDockingDriver m_dockingDriver;
 };
 
 
@@ -627,15 +627,15 @@ namespace ns_hkbLuaBase_loadFile {
 
 struct LuaOptions
 {
-    void* m0;
-    const char* path;
+    void* m_script;
+    const char* m_rootPath;
 };
 
 struct Ostream
 {
     void* a;
     void* b;
-    void* c;
+    void* m_writer;
     void* d;
 };
 
@@ -659,8 +659,8 @@ int hkbLuaBase_loadFile(void* vL, const LuaOptions* options, const char* filenam
 {
     void* luaState = hkbLuaBase_convertToLuaState(vL);
     hkStringBuf finalPath;
-    hkbProjectAssetManager_getFullNormalizedPath(options->path, filename, &finalPath);
-    hkbLuaBase_changeLuaPath(luaState, options->path);
+    hkbProjectAssetManager_getFullNormalizedPath(options->m_rootPath, filename, &finalPath);
+    hkbLuaBase_changeLuaPath(luaState, options->m_rootPath);
     hkbInternal_lua_pushlightuserdata(luaState, options);
     hkbLuaBase_hklua_setglobal(luaState, "hkbSelf");
     if (hkbInternal_luaL_loadfile(luaState, finalPath.cString()) != 0)

@@ -119,11 +119,11 @@ public:
 class NiFrustumPlanes
 {
 public:
-    NiFrustumPlanes() : m_uiActivePlanes(0x3f), uiUnknown64(0x3f) {}
-    NiPlane m_akPlanes[6]; // One plane per frustum face.
+    NiFrustumPlanes() : m_uiActivePlanes(0x3f), m_uiBasePlaneStates(0x3f) {}
+    NiPlane m_akCullingPlanes[6]; // One plane per frustum face.
     unsigned int m_uiActivePlanes; // Name inferred from DisablePlane.
-    unsigned int uiUnknown64; // meaning unknown
-    unsigned __int64 uiUnknown68; // meaning unknown
+    unsigned int m_uiBasePlaneStates; // meaning unknown
+    unsigned __int64 m_Pad; // meaning unknown
 };
 
 
@@ -134,8 +134,8 @@ public:
     BSOcclusionShape(const NiPoint3& arCenter, const NiMatrix3& arRotation);
     NiPoint3 kCenter; // Name inferred from the constructor parameter.
     NiMatrix3 kRotation; // Name inferred from the constructor parameter.
-    unsigned int uiUnknown50; // meaning unknown
-    bool bUnknown54; // meaning unknown
+    unsigned int kCullResult; // meaning unknown
+    bool bDirtyVertices; // meaning unknown
 };
 
 class BSOcclusionPlane : public BSOcclusionShape
@@ -154,7 +154,7 @@ public:
 BSOcclusionPlane::BSOcclusionPlane(const NiPoint3& arCenter, const NiPoint2& arHalfExtents, const NiMatrix3& arRotation)
     : BSOcclusionShape(arCenter, arRotation), kHalfExtents(arHalfExtents), bTwoSided(true)
 {
-    uiUnknown50 = 0;
+    kCullResult = 0;
     for (int i = 0; i < 4; ++i)
         pLinkedPlanes[i] = 0;
 }

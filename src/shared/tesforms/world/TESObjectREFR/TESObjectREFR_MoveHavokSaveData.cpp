@@ -97,7 +97,7 @@ class BaseExtraList {
 public:
   BSExtraData *GetExtraData(unsigned char acType) const;
   BSExtraData* pHead;
-  void *pTail;
+  void *ppTail;
   void *pFlags;
 };
 class ExtraDataList {
@@ -129,8 +129,8 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData {};
 
 class BGSChangeFlags {
 public:
-  BGSChangeFlags(unsigned f) : uiFlags(f) {}
-  unsigned uiFlags;
+  BGSChangeFlags(unsigned f) : iFlags(f) {}
+  unsigned iFlags;
 };
 
 class BGSSaveGameBuffer {

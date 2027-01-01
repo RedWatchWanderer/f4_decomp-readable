@@ -22,11 +22,11 @@ public:
 
     void* unk08;
     void* unk10;
-    float valueX;       // 18
-    float valueY;       // 1C
-    float valueZ;       // 20
+    float m_kPoint3Value_x;       // 18
+    float m_kPoint3Value_y;       // 1C
+    float m_kPoint3Value_z;       // 20
     uint32_t unk24;
-    NiPosData* posData; // 28
+    NiPosData* m_spPoint3Data; // 28
 };
 
 bool NiKeyBasedInterpolator_IsEqual(NiPoint3Interpolator* interpolator, NiPoint3Interpolator* other);  // NiKeyBasedInterpolator::IsEqual
@@ -35,14 +35,14 @@ bool NiKeyBasedInterpolator_IsEqual(NiPoint3Interpolator* interpolator, NiPoint3
 // base is equal, the constant point matches and both hold equal position data or neither holds any.
 bool IsEqual(NiPoint3Interpolator* interpolator, NiPoint3Interpolator* pkObject)
 {
-    if (!NiKeyBasedInterpolator_IsEqual(interpolator, pkObject) || interpolator->valueX != pkObject->valueX ||
-        interpolator->valueY != pkObject->valueY || interpolator->valueZ != pkObject->valueZ) {
+    if (!NiKeyBasedInterpolator_IsEqual(interpolator, pkObject) || interpolator->m_kPoint3Value_x != pkObject->m_kPoint3Value_x ||
+        interpolator->m_kPoint3Value_y != pkObject->m_kPoint3Value_y || interpolator->m_kPoint3Value_z != pkObject->m_kPoint3Value_z) {
         return false;
     }
-    if ((interpolator->posData && !pkObject->posData) || (!interpolator->posData && pkObject->posData)) {
+    if ((interpolator->m_spPoint3Data && !pkObject->m_spPoint3Data) || (!interpolator->m_spPoint3Data && pkObject->m_spPoint3Data)) {
         return false;
     }
-    if (interpolator->posData && !interpolator->posData->IsEqual(pkObject->posData)) {
+    if (interpolator->m_spPoint3Data && !interpolator->m_spPoint3Data->IsEqual(pkObject->m_spPoint3Data)) {
         return false;
     }
     return true;
@@ -166,16 +166,16 @@ public:
     bool GetChannelPosed(uint16_t usChannel) const;
 
     unsigned char unknown010[0x8];
-    NiPoint3 value;
+    NiPoint3 m_kPoint3Value;
     unsigned char unknown024[0x4];
-    NiPosData* data;
+    NiPosData* m_spPoint3Data;
 };
 
 bool NiPoint3Interpolator::GetChannelPosed(uint16_t usChannel) const
 {
-    if (data != NULL)
+    if (m_spPoint3Data != NULL)
         return false;
-    if (NiInterpolator_INVALID_POINT3.x != value.x || NiInterpolator_INVALID_POINT3.y != value.y || NiInterpolator_INVALID_POINT3.z != value.z)
+    if (NiInterpolator_INVALID_POINT3.x != m_kPoint3Value.x || NiInterpolator_INVALID_POINT3.y != m_kPoint3Value.y || NiInterpolator_INVALID_POINT3.z != m_kPoint3Value.z)
         return true;
     return false;
 }

@@ -49,7 +49,7 @@ public:
     virtual void Send();
     virtual void Receive();
     virtual void DoDisconnect();
-    unsigned long long socket;  // 08
+    unsigned long long Socket;  // 08
 public:
     void Disconnect();
 };
@@ -57,7 +57,7 @@ public:
 // src: Windows import (shutdown with SD_BOTH, WSAGetLastError); shuts the socket down, then vtable slot 2. Name unknown.
 void BSSocket::Disconnect()
 {
-    shutdown(socket, 2);
+    shutdown(Socket, 2);
     WSAGetLastError();
     DoDisconnect();
 }
@@ -72,7 +72,7 @@ public:
     virtual void Receive();
     virtual void DoDisconnect();
     virtual void DoClose();
-    unsigned long long socket;  // 08
+    unsigned long long Socket;  // 08
 public:
     void Close();
 };
@@ -80,8 +80,8 @@ public:
 // src: Windows import (closesocket); closes the socket, marks it invalid and runs vtable slot 3. Name unknown.
 void BSSocket::Close()
 {
-    closesocket(socket);
-    socket = (unsigned long long)-1;
+    closesocket(Socket);
+    Socket = (unsigned long long)-1;
     DoClose();
 }
 
@@ -111,15 +111,15 @@ extern "C" __declspec(dllimport) int __stdcall recv(uint64_t socket, char* buffe
 void BSSocketError_FromPlatformCode(int* result, int value);
 
 // Connection object handled here.  src: reasoned name
-struct Connection {
+struct BSSocket {
     char pad000[8];
-    uint64_t socket;    // +8
+    uint64_t Socket;    // +8
 };
 
 // Receives a packet and reports the received length.  src: reasoned name
-int* BSSocket_Receive(Connection* self, int* result, char* apBuffer, size_t auiBufferSize, int64_t* aruiBytesReceived)
+int* BSSocket_Receive(BSSocket* self, int* result, char* apBuffer, size_t auiBufferSize, int64_t* aruiBytesReceived)
 {
-    int ires = recv(self->socket, apBuffer, (int)auiBufferSize, 0);
+    int ires = recv(self->Socket, apBuffer, (int)auiBufferSize, 0);
     BSSocketError_FromPlatformCode(result, ires);
 
     *aruiBytesReceived = ((int32_t)BSSocketError_NONE == *result) ? ires : 0;

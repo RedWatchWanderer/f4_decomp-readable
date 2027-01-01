@@ -12,10 +12,10 @@ extern float fMagicTelekinesisMoveMax_uValue_str;
 struct TelekinesisEffect
 {
     char pad00[0x98];
-    float value;        // 0x98
+    float fMoveVelocity;        // 0x98
     float fThrowVelocity;        // 0x9c
     char padA0[4];
-    uint32_t state;     // 0xa4
+    uint32_t eState;     // 0xa4
     bool bThrow;        // 0xa8
 
     void TelekinesisEffect_AdjustMoveVelocity(float dt);
@@ -23,16 +23,16 @@ struct TelekinesisEffect
 
 void TelekinesisEffect::TelekinesisEffect_AdjustMoveVelocity(float afSecondsElapsed)
 {
-    switch (state) {
+    switch (eState) {
     case 0:
-        if (value < fMagicTelekinesisMoveBase_uValue_str)
-            value = fMagicTelekinesisMoveBase_uValue_str;
-        value = fMagicTelekinesisMoveAccelerate_uValue_str * afSecondsElapsed + value;
-        if (value > fMagicTelekinesisMoveMax_uValue_str)
-            value = fMagicTelekinesisMoveMax_uValue_str;
+        if (fMoveVelocity < fMagicTelekinesisMoveBase_uValue_str)
+            fMoveVelocity = fMagicTelekinesisMoveBase_uValue_str;
+        fMoveVelocity = fMagicTelekinesisMoveAccelerate_uValue_str * afSecondsElapsed + fMoveVelocity;
+        if (fMoveVelocity > fMagicTelekinesisMoveMax_uValue_str)
+            fMoveVelocity = fMagicTelekinesisMoveMax_uValue_str;
         break;
     case 1: {
-        value = 0.0f;
+        fMoveVelocity = 0.0f;
         if (fThrowVelocity < fMagicTelekinesisThrowMax_uValue_str) {
             fThrowVelocity = fMagicTelekinesisThrowAccelerate_uValue_str * afSecondsElapsed + fThrowVelocity;
             if (!bThrow)
@@ -52,7 +52,7 @@ extern "C" int MagicSystem_RegisterNoCastReason(void* fn);
 
 struct Cls {
     uint8_t unk00[0x40];
-    float unk40;
+    float fNextTargetUpdate;
 };
 
 extern "C" bool TelekinesisEffect_CheckCastFunction(Cls* apCaster, uint32_t a2, uint32_t a3, int* auiReason)
@@ -60,7 +60,7 @@ extern "C" bool TelekinesisEffect_CheckCastFunction(Cls* apCaster, uint32_t a2, 
     if (apCaster == nullptr) {
         return false;
     }
-    if (apCaster->unk40 != 0.0f) {
+    if (apCaster->fNextTargetUpdate != 0.0f) {
         return true;
     }
     void** vtbl = *reinterpret_cast<void***>(apCaster);
@@ -89,11 +89,11 @@ struct MagicCaster
     bool MagicCaster_GetIsReRelease() const;
 
     uint8_t unk00[0x40];
-    float   value; // 0x40
+    float   fNextTargetUpdate; // 0x40
 };
 
 // Whether the value is non-zero.
 bool MagicCaster::MagicCaster_GetIsReRelease() const
 {
-    return value != 0.0f;
+    return fNextTargetUpdate != 0.0f;
 }

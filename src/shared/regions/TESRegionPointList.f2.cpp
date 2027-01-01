@@ -695,7 +695,7 @@ namespace ns_TESRegionPointList_CalcDistanceToPoint {
 float TESRegionPoint_GetDistanceSquared(void* first, void* second);
 float TESRegionPoint_GetDistance(void* first, void* second);
 
-    struct TESRegionPointList { void* unk00; TESRegionPointList* unk08;
+    struct TESRegionPointList { void* m_item; TESRegionPointList* m_pkNext;
     float CalcDistanceToPoint(void* observer);
 };
 
@@ -707,12 +707,12 @@ float TESRegionPointList::CalcDistanceToPoint(void* apTest)
     TESRegionPointList* pcurrent = this;
     do
     {
-        TESRegionPointList* pnext = pcurrent->unk08;
+        TESRegionPointList* pnext = pcurrent->m_pkNext;
         if (pnext == 0) { pnext = this; bQuit = true; }
-        float fdistsqPV1 = TESRegionPoint_GetDistanceSquared(apTest, pcurrent->unk00);
-        float db = TESRegionPoint_GetDistanceSquared(apTest, pnext->unk00);
-        float fdistV1V2 = TESRegionPoint_GetDistance(pcurrent->unk00, pnext->unk00);
-        float fdistsqV1V2 = TESRegionPoint_GetDistanceSquared(pcurrent->unk00, pnext->unk00);
+        float fdistsqPV1 = TESRegionPoint_GetDistanceSquared(apTest, pcurrent->m_item);
+        float db = TESRegionPoint_GetDistanceSquared(apTest, pnext->m_item);
+        float fdistV1V2 = TESRegionPoint_GetDistance(pcurrent->m_item, pnext->m_item);
+        float fdistsqV1V2 = TESRegionPoint_GetDistanceSquared(pcurrent->m_item, pnext->m_item);
         float proj = (fdistsqV1V2 - db + fdistsqPV1) / (fdistV1V2 * two);
         float mn = fdistsqPV1;
         if (!(proj < fdistV1V2)) mn = db;

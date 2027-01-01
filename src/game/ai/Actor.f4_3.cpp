@@ -309,33 +309,33 @@ protected:
     char referenceData[0x58 - 0x30];
     ActorValueOwner actorValueOwner;
     char extraListData[0x100 - 0x60];
-    ExtraDataList* extraList;
+    ExtraDataList* spExtraList;
     char remainingReferenceData[0x110 - 0x108];
 };
 
-struct SmartPtr {
-    TESObjectREFR* pointer;
+struct NiPointer_TESObjectREFR {
+    TESObjectREFR* m_pObject;
 };
 
-bool ResolveHandle(const unsigned int* handle, SmartPtr& result);
+bool ResolveHandle(const unsigned int* handle, NiPointer_TESObjectREFR& result);
 
 template <class T>
 class NiPointer {
 public:
     explicit NiPointer(const BSPointerHandle<T>& handle)
     {
-        reference.pointer = nullptr;
+        reference.m_pObject = nullptr;
         ResolveHandle(&handle.EncodedValue(), reference);
     }
 
     ~NiPointer()
     {
-        if (reference.pointer)
-            reference.pointer->DecRefCount();
+        if (reference.m_pObject)
+            reference.m_pObject->DecRefCount();
     }
 
 private:
-    SmartPtr reference;
+    NiPointer_TESObjectREFR reference;
 };
 
 namespace TESObjectREFR_Events {
@@ -406,11 +406,11 @@ class TESPackage {
 public:
     enum { kSceneInterruptPackage = 0x18 };
 
-    uint8_t GetType() const { return type; }
+    uint8_t GetType() const { return PackData_cPackType; }
 
 private:
     char formData[0x24];
-    uint8_t type;
+    uint8_t PackData_cPackType;
 };
 
 class AIProcess {
@@ -425,12 +425,12 @@ public:
     void SetProcedureEvalTimer(float seconds);
     void SetTalkingtoPC(bool talking);
 
-    TESPackage* GetCurrentPackage() const { return currentPackage; }
+    TESPackage* GetCurrentPackage() const { return CurrentPackage_pPackage; }
     int GetProcessLevel() const { return ucProcessLevel; }
 
 private:
     char processData[0x20];
-    TESPackage* currentPackage;
+    TESPackage* CurrentPackage_pPackage;
     char processTimers[0xdf - 0x28];
     uint8_t ucProcessLevel;
 };
@@ -498,7 +498,7 @@ protected:
     NiTFlags<uint32_t, Actor> m_uFlags;
     char actorState[0x300 - 0x2d4];
     AIProcess* pCurrentProcess;
-    char processData[0x310 - 0x308];
+    char pActorMover[0x310 - 0x308];
     BGSKeyword* pSpeakingAnimArchType;
     char actorRuntimeData[0x43c - 0x318];
     uint32_t uiFlags;
@@ -606,7 +606,7 @@ void Actor::SetCurrentScene(BGSScene* apScene)
     }
 
     m_uFlags.SetBit(apScene != nullptr, kInScene);
-    extraList->SetSceneExtra(apScene);
+    spExtraList->SetSceneExtra(apScene);
     const int kSceneChange = INT32_MIN;
     AddChange(kSceneChange);
 }
@@ -930,22 +930,22 @@ template <class T> struct NiPointer {
 
 class Actor : public TESObjectREFR {
 public:
-  char rotationAndData[0xd0 - 0xc0];
+  char data_Angle[0xd0 - 0xc0];
   NiPoint3 location;
   char extraState[0xf0 - 0xdc];
   struct LoadedData {
     char prefix[0x20];
-    unsigned short flags;
-  } *loadedData;
+    unsigned short iFlags;
+  } *pLoadedData;
   char actorState[0x300 - 0xf8];
   AIProcess *pCurrentProcess;
 
   float GetVATSAreaFree(TESObjectREFR *apTarget, float afAngle);
 
   bool HasLoadedFlag(unsigned flag) const {
-    if (!loadedData)
+    if (!pLoadedData)
       return false;
-    return (loadedData->flags & flag) != 0;
+    return (pLoadedData->iFlags & flag) != 0;
   }
   __forceinline unsigned int GetCollisionGroup() const {
     if (HasLoadedFlag(1)) {
@@ -1042,7 +1042,7 @@ struct NiRefObject {
   }
 };
 struct Handle {
-  unsigned value;
+  unsigned iBits;
   ~Handle() {}
 };
 struct KeywordInterface {
@@ -1326,17 +1326,17 @@ struct ActorBase {
 class CombatController;
 class Actor : public TESObjectREFR {
   char referenceData[0xe0 - sizeof(TESObjectREFR)];
-  ActorBase *actorBase;
+  ActorBase *data_pObjectReference;
   char actorState[0x2d0 - 0xe8];
   struct ActorFlags {
-    unsigned bits;
+    unsigned Flags;
     void Set(unsigned mask, bool on) {
       if (on)
-        bits |= mask;
+        Flags |= mask;
       else
-        bits &= ~mask;
+        Flags &= ~mask;
     }
-    bool Test(unsigned mask) const { return (bits & mask) != 0; }
+    bool Test(unsigned mask) const { return (Flags & mask) != 0; }
   } m_uFlags;
   char position[0x300 - 0x2d4];
   AIProcess *pCurrentProcess;
@@ -1384,8 +1384,8 @@ void Actor::DoDeathStuff() {
     if (spkiller.ptr)
       Actor_MurderAlarm(this, spkiller.ptr);
   }
-  if (hMyKiller == hPlayer_2 && GetFlag(2) && actorBase)
-    TESActorBaseData_SetPCFactionFlags(reinterpret_cast<TESActorBaseData *>(&actorBase->actorData),
+  if (hMyKiller == hPlayer_2 && GetFlag(2) && data_pObjectReference)
+    TESActorBaseData_SetPCFactionFlags(reinterpret_cast<TESActorBaseData *>(&data_pObjectReference->actorData),
                   PC_FACTIONFLAG_MURDER);
   {
     Handle killer = {hMyKiller};
@@ -1416,8 +1416,8 @@ class bhkCharacterController : public bhkNPCollisionObject {};
 class TESRace {
 public:
   char raceData[0x1a0];
-  unsigned flags;
-  bool HasFlag(unsigned bit) const { return (flags >> bit) & 1; }
+  unsigned Data_iFlags;
+  bool HasFlag(unsigned bit) const { return (Data_iFlags >> bit) & 1; }
 };
 class TESObjectREFR {};
 class Actor : public TESObjectREFR {
@@ -1511,9 +1511,9 @@ class TESObjectREFR;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-struct SmartPtr
+struct NiPointer_TESObjectREFR
 {
-    TESObjectREFR* pointer;
+    TESObjectREFR* m_pObject;
 };
 
 // Owns the single reference acquired by the handle resolver.
@@ -1531,7 +1531,7 @@ private:
     ResolvedReference& operator=(const ResolvedReference&);
 };
 
-bool ResolveHandle(const unsigned int* handle, SmartPtr& result);
+bool ResolveHandle(const unsigned int* handle, NiPointer_TESObjectREFR& result);
 
 // The handle manager supplies the invalid value and owns the packed handle format.
 template <unsigned int IndexBits = 21, unsigned int AgeBits = 5>
@@ -1551,9 +1551,9 @@ public:
 
     ResolvedReference get() const
     {
-        SmartPtr result = {nullptr};
+        NiPointer_TESObjectREFR result = {nullptr};
         ResolveHandle(&handle.value, result);
-        return ResolvedReference(result.pointer);
+        return ResolvedReference(result.m_pObject);
     }
 
     uint32_t Value() const { return handle.value; }
@@ -1619,9 +1619,9 @@ public:
     BGSScene* RunResult(TOPIC_INFO_RESULT_SCRIPT type, ObjectRefHandle speaker, bool immediate);
 
     unsigned char unmodeledTopicInfo[0x44];
-    uint16_t endFlags;
+    uint16_t m_Data_usFlags;
 
-    bool EndsScene() const { return ((endFlags >> 6) & 1) != 0; }
+    bool EndsScene() const { return ((m_Data_usFlags >> 6) & 1) != 0; }
 };
 
 class DialogueItem
@@ -1633,9 +1633,9 @@ public:
     void RunResult(TOPIC_INFO_RESULT_SCRIPT type, bool immediate);
     void RunStartSceneOnEndResult();
 
-    unsigned char unmodeledResponses[0x18];
-    TESTopicInfo* info;
-    TESTopic* topic;
+    unsigned char lResponses[0x18];
+    TESTopicInfo* pInfo;
+    TESTopic* pTopic;
 };
 
 extern "C" BGSScene* TESTopic_GetSceneforTopic(TESTopic* topic); // Scene associated with the dialogue topic.
@@ -1645,7 +1645,7 @@ class BGSScene
 public:
     enum { kDialogueFinished = 0x100000 };
     unsigned char unmodeledSceneData[0x28];
-    uint32_t flags;
+    uint32_t m_uFlags;
 };
 
 struct DialogueRuntimeState
@@ -1671,7 +1671,7 @@ public:
     void SetLastSpeaker(Actor* speaker);
 
     unsigned char unmodeledMenuData[0x18];
-    ActorHandle lastSpeaker;
+    ActorHandle hLastSpeaker;
 };
 
 extern SubtitleManager* BSTSingletonSDMBase_pinstanceS_SubtitleManager;
@@ -1755,7 +1755,7 @@ public:
     void SetSceneDialogueActionsComplete();
 
     unsigned char unmodeledReferenceData[0xd0];
-    ExtraDataList* extraList;
+    ExtraDataList* spExtraList;
     unsigned char unmodeledReferenceTail[0x148];
 };
 
@@ -1797,12 +1797,12 @@ public:
 
     struct ActorFlagSet
     {
-        uint32_t value;
+        uint32_t Flags;
 
-        void Set(ActorFlags flag) { value |= flag; }
+        void Set(ActorFlags flag) { Flags |= flag; }
     };
 
-    AIProcess* GetCurrentProcess() const { return currentProcess; }
+    AIProcess* GetCurrentProcess() const { return pCurrentProcess; }
 
     enum DialogueFlags
     {
@@ -1811,19 +1811,19 @@ public:
     };
 
     unsigned char unmodeledActorData[0x80];
-    ActorFlagSet actorFlags;
+    ActorFlagSet m_uFlags;
     unsigned char unmodeledActorProcessData[0x2c];
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
     unsigned char unmodeledActorDialogueData[0x74];
-    ObjectRefHandle dialogueTarget;
+    ObjectRefHandle hDialogueItemTarget;
     unsigned char unmodeledActorDialogueTimers[0xc];
-    float dialogueTime;
-    float dialogueDelay;
+    float fVoiceTimer;
+    float fVoiceLengthTotal;
     unsigned char unmodeledActorDialogueState[0xac];
-    uint32_t dialogueFlags;
+    uint32_t uiMoreFlags;
 
-    bool IsMenuDialogue() const { return ((dialogueFlags >> 3) & 1) != 0; }
-    bool SkipsEndResult() const { return ((dialogueFlags >> 1) & 1) != 0; }
+    bool IsMenuDialogue() const { return ((uiMoreFlags >> 3) & 1) != 0; }
+    bool SkipsEndResult() const { return ((uiMoreFlags >> 1) & 1) != 0; }
 };
 
 #undef RESERVED_VIRTUALS_8
@@ -1851,65 +1851,65 @@ inline ResolvedReference::~ResolvedReference()
 // src: Actor primary vtable and shared symbol map
 void Actor::StopCurrentDialogue(bool abForce)
 {
-    if (currentProcess)
+    if (pCurrentProcess)
     {
-        const BSSoundHandle handle = currentProcess->GetSoundHandle(kDialogueSound);
-        if (BSSoundHandle_IsValid(&handle) || !(dialogueTime <= 0.0f) || abForce)
+        const BSSoundHandle handle = pCurrentProcess->GetSoundHandle(kDialogueSound);
+        if (BSSoundHandle_IsValid(&handle) || !(fVoiceTimer <= 0.0f) || abForce)
         {
             TESTopicInfo* sayToInfo = nullptr;
-            DialogueItem* sayTo = extraList->GetExtraSayToTopicDialogueItem();
+            DialogueItem* sayTo = spExtraList->GetExtraSayToTopicDialogueItem();
             if (sayTo)
-                sayToInfo = sayTo->info;
+                sayToInfo = sayTo->pInfo;
             TESObjectREFR_SetSayToTopic(this, nullptr);
-            RemoveSayToTopicInfoExtraData(extraList);
+            RemoveSayToTopicInfoExtraData(spExtraList);
 
             if (sayToInfo)
             {
                 if (!pSaveLoadGame->SuppressesDialogueResults())
                     sayToInfo->RunResult(kEndResult, GetHandle(), false);
-                actorFlags.Set(kSayToEnded);
+                m_uFlags.Set(kSayToEnded);
                 GetCurrentProcess()->SetDoingSayTo(false);
 
-                if (GetScene() && !sayTo->HasNextResponse() && sayTo->info->EndsScene())
+                if (GetScene() && !sayTo->HasNextResponse() && sayTo->pInfo->EndsScene())
                 {
-                    TESTopic* topic = sayTo->topic;
+                    TESTopic* topic = sayTo->pTopic;
                     if (GetScene() == TESTopic_GetSceneforTopic(topic))
-                        GetScene()->flags |= BGSScene::kDialogueFinished;
+                        GetScene()->m_uFlags |= BGSScene::kDialogueFinished;
                 }
             }
 
-            currentProcess->StopSoundHandle(kDialogueSound);
-            currentProcess->SetGreetingFlag(false);
-            currentProcess->ClearLipAnim(this);
+            pCurrentProcess->StopSoundHandle(kDialogueSound);
+            pCurrentProcess->SetGreetingFlag(false);
+            pCurrentProcess->ClearLipAnim(this);
 
             if (IsMenuDialogue())
             {
                 BSTSingletonSDMBase_pinstanceS_SubtitleManager->HideSubtitle(this);
-                DialogueItem* greeting = currentProcess->GetGreetingInfo();
+                DialogueItem* greeting = pCurrentProcess->GetGreetingInfo();
                 if (greeting && !pSaveLoadGame->SuppressesDialogueResults())
                 {
                     if (!SkipsEndResult())
                         greeting->RunResult(kEndResult, false);
                     greeting->RunStartSceneOnEndResult();
 
-                    TESTopicInfo* greetingInfo = greeting->info;
-                    if (GetScene() && greetingInfo && !greeting->HasNextResponse() && greeting->info->EndsScene())
+                    TESTopicInfo* greetingInfo = greeting->pInfo;
+                    if (GetScene() && greetingInfo && !greeting->HasNextResponse() && greeting->pInfo->EndsScene())
                     {
-                        TESTopic* topic = greeting->topic;
+                        TESTopic* topic = greeting->pTopic;
                         if (GetScene() == TESTopic_GetSceneforTopic(topic))
-                            GetScene()->flags |= BGSScene::kDialogueFinished;
+                            GetScene()->m_uFlags |= BGSScene::kDialogueFinished;
                     }
                     greeting->NextResponse();
                     SetSceneDialogueActionsComplete();
-                    currentProcess->ClearGreetingInfoData();
+                    pCurrentProcess->ClearGreetingInfoData();
                 }
                 const uint32_t thisHandle = GetActorHandle().Value();
-                if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->lastSpeaker.Value() == thisHandle)
+                if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hLastSpeaker.Value() == thisHandle)
                     BSTSingletonSDMBase_pinstanceS_MenuTopicManager->SetLastSpeaker(nullptr);
             }
             else
             {
-                DialogueItem* greeting = currentProcess->GetGreetingInfo();
+                DialogueItem* greeting = pCurrentProcess->GetGreetingInfo();
                 if (greeting && !pSaveLoadGame->SuppressesDialogueResults())
                 {
                     if (!SkipsEndResult())
@@ -1924,22 +1924,22 @@ void Actor::StopCurrentDialogue(bool abForce)
                     if (TESObjectREFR* headingReference = headingTarget.pointer)
                     {
                         Actor* other = headingReference->AsActor();
-                        if (other && other->currentProcess && other != pPlayer_2)
+                        if (other && other->pCurrentProcess && other != pPlayer_2)
                         {
-                            other->currentProcess->SetLastGreeted(ObjectRefHandle());
-                            other->currentProcess->ClearActionHeadTrackTarget(other, true);
+                            other->pCurrentProcess->SetLastGreeted(ObjectRefHandle());
+                            other->pCurrentProcess->ClearActionHeadTrackTarget(other, true);
                         }
                     }
-                    currentProcess->ClearActionHeadTrackTarget(this, true);
+                    pCurrentProcess->ClearActionHeadTrackTarget(this, true);
 
                     // Resolve from a copy of the actor's stored handle.
-                    const ObjectRefHandle target = dialogueTarget;
+                    const ObjectRefHandle target = hDialogueItemTarget;
                     const ResolvedReference& lastGreeted = target.get();
                     TESObjectREFR* lastGreetedReference = lastGreeted.pointer;
                     if (lastGreetedReference == pPlayer_2)
                         pPlayer_2->ResetPlayerGreetFlag();
-                    currentProcess->CleanUpGreetingInfo();
-                    if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->lastSpeaker == GetActorHandle())
+                    pCurrentProcess->CleanUpGreetingInfo();
+                    if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hLastSpeaker == GetActorHandle())
                         BSTSingletonSDMBase_pinstanceS_MenuTopicManager->SetLastSpeaker(nullptr);
                 }
 
@@ -1950,17 +1950,17 @@ void Actor::StopCurrentDialogue(bool abForce)
             }
 
             if (Get3D())
-                currentProcess->ResetFaceData(*this, 0.75f);
+                pCurrentProcess->ResetFaceData(*this, 0.75f);
         }
-        currentProcess->ClearLipAnim(this);
-        AIProcess_SetPCapLineFailed(currentProcess, false);
+        pCurrentProcess->ClearLipAnim(this);
+        AIProcess_SetPCapLineFailed(pCurrentProcess, false);
     }
 
     SetDialogueReady(true);
-    actorFlags.Set(kDialogueEnded);
-    dialogueFlags &= ~(kActiveDialogue | kPendingDialogue);
-    dialogueTime = -1.0f;
-    dialogueDelay = 0.0f;
+    m_uFlags.Set(kDialogueEnded);
+    uiMoreFlags &= ~(kActiveDialogue | kPendingDialogue);
+    fVoiceTimer = -1.0f;
+    fVoiceLengthTotal = 0.0f;
 }
 }   // namespace ns_Actor_StopCurrentDialogue
 #pragma pop_macro("RESERVED_VIRTUALS_4")
@@ -2012,9 +2012,9 @@ namespace RagdollSystemUtils
 {
 struct SetPhysicsWorldFunctor
 {
-    SetPhysicsWorldFunctor(bhkWorld* apWorld) : pWorld(apWorld), bUnknown08(false) {}
+    SetPhysicsWorldFunctor(bhkWorld* apWorld) : pWorld(apWorld), bSuccess(false) {}
     bhkWorld* pWorld;   // name is a guess
-    bool bUnknown08;    // meaning unknown
+    bool bSuccess;    // meaning unknown
 };
 }
 
@@ -2107,17 +2107,17 @@ struct PagedQueue
 class ExtraAnimGraphPreload : public BSExtraData, public SimpleAnimationGraphManagerHolder
 {
 public:
-    BSTArray<BSTSmallArray<SubgraphHandle, 2> > SubgraphsA;  // +30 guess: name
-    PagedQueue QueueA;                              // +48 guess: name
-    PagedQueue QueueB;                              // +80 guess: name
-    PagedQueue QueueC;                              // +B8 guess: name
-    BSTSmallArray<SubgraphHandle, 2> SmallArrayA;             // +F0 guess: element type and name
-    BSTSmallArray<SubgraphHandle, 2> SmallArrayB;             // +110 guess: element type and name
-    BSTSmallArray<SubgraphHandle, 2> SmallArrayC;             // +130 guess: element type and name
-    unsigned int uiUnknown150;                                // meaning unknown
-    bool bUnknown154;                                         // meaning unknown (the destructor tests it)
-    bool bUnknown155;                                         // meaning unknown (the destructor tests it)
-    bool bUnknown156;                                         // set once the preload has finished; meaning guessed
+    BSTArray<BSTSmallArray<SubgraphHandle, 2> > SubGraphHandleA;  // +30 guess: name
+    PagedQueue DefaultIdleManagerRootsA;                              // +48 guess: name
+    PagedQueue WeaponIdleManagerRootsA;                              // +80 guess: name
+    PagedQueue FurnitureIdleManagerRootsA;                              // +B8 guess: name
+    BSTSmallArray<SubgraphHandle, 2> DefaultSubGraphID;             // +F0 guess: element type and name
+    BSTSmallArray<SubgraphHandle, 2> WeaponSubGraphID;             // +110 guess: element type and name
+    BSTSmallArray<SubgraphHandle, 2> FurnitureSubGraphID;             // +130 guess: element type and name
+    unsigned int hFurniture;                                // meaning unknown
+    bool bInitialGraphsSet;                                         // meaning unknown (the destructor tests it)
+    bool bFurnitureGraphSet;                                         // meaning unknown (the destructor tests it)
+    bool bUse;                                         // set once the preload has finished; meaning guessed
 };
 
 
@@ -2127,7 +2127,7 @@ public:
     BSExtraData* GetExtraData(unsigned char type) const;
     BSExtraData* pHead;          // name is a guess
     BSExtraData** ppTail;        // name is a guess
-    unsigned char* pPresenceBits;   // name is a guess
+    unsigned char* pFlags;   // name is a guess
 };
 
 
@@ -2151,73 +2151,73 @@ class BGSSaveLoadGame
 {
 public:
     // +0x0: TESFileCollection SavedFiles (not used here)
-    uint64_t uiUnknown0;   // meaning unknown
+    uint64_t SavedFiles_FileA_pBuffer;   // meaning unknown
     uint64_t uiUnknown8;   // meaning unknown
     uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
+    uint64_t SavedFiles_SmallFileA_pBuffer;   // meaning unknown
     uint64_t uiUnknown20;   // meaning unknown
     uint64_t uiUnknown28;   // meaning unknown
     // +0x30: BGSSaveLoadFormIDMap WorldspaceFormIDMap (not used here)
     uint64_t uiUnknown30;   // meaning unknown
     uint64_t uiUnknown38;   // meaning unknown
     uint64_t uiUnknown40;   // meaning unknown
-    uint64_t uiUnknown48;   // meaning unknown
+    uint64_t WorldspaceFormIDMap_FormIDToIndexMap_pTerminator;   // meaning unknown
     uint64_t uiUnknown50;   // meaning unknown
-    uint64_t uiUnknown58;   // meaning unknown
+    uint64_t WorldspaceFormIDMap_FormIDToIndexMap_pTable;   // meaning unknown
     uint64_t uiUnknown60;   // meaning unknown
     uint64_t uiUnknown68;   // meaning unknown
     uint64_t uiUnknown70;   // meaning unknown
-    uint64_t uiUnknown78;   // meaning unknown
+    uint64_t WorldspaceFormIDMap_IndexToFormIDMap_pTerminator;   // meaning unknown
     uint64_t uiUnknown80;   // meaning unknown
-    uint64_t uiUnknown88;   // meaning unknown
+    uint64_t WorldspaceFormIDMap_IndexToFormIDMap_pTable;   // meaning unknown
     // +0x90
     uint64_t uiUnknown90;   // meaning unknown
     // +0x98: BSTHashMap QueuedInitPackageLocationsActorMap (not used here)
     uint64_t uiUnknown98;   // meaning unknown
     uint64_t uiUnknownA0;   // meaning unknown
     uint64_t uiUnknownA8;   // meaning unknown
-    uint64_t uiUnknownB0;   // meaning unknown
+    uint64_t QueuedInitPackageLocationsActorMap_pTerminator;   // meaning unknown
     uint64_t uiUnknownB8;   // meaning unknown
-    uint64_t uiUnknownC0;   // meaning unknown
+    uint64_t QueuedInitPackageLocationsActorMap_pTable;   // meaning unknown
     // +0xC8: BSTArray QueuedMoveToEditorLocationArray (not used here)
-    uint64_t uiUnknownC8;   // meaning unknown
+    uint64_t QueuedMoveToEditorLocationArray_pBuffer;   // meaning unknown
     uint64_t uiUnknownD0;   // meaning unknown
     uint64_t uiUnknownD8;   // meaning unknown
     // +0xE0: BGSSaveLoadReferencesMap ReferencesMap (not used here)
     uint64_t uiUnknownE0;   // meaning unknown
     uint64_t uiUnknownE8;   // meaning unknown
     uint64_t uiUnknownF0;   // meaning unknown
-    uint64_t uiUnknownF8;   // meaning unknown
+    uint64_t ReferencesMap_MovedReferencesMap_pTerminator;   // meaning unknown
     uint64_t uiUnknown100;   // meaning unknown
-    uint64_t uiUnknown108;   // meaning unknown
+    uint64_t ReferencesMap_MovedReferencesMap_pTable;   // meaning unknown
     uint64_t uiUnknown110;   // meaning unknown
     uint64_t uiUnknown118;   // meaning unknown
     uint64_t uiUnknown120;   // meaning unknown
-    uint64_t uiUnknown128;   // meaning unknown
+    uint64_t ReferencesMap_InteriorReferencesMap_pTerminator;   // meaning unknown
     uint64_t uiUnknown130;   // meaning unknown
-    uint64_t uiUnknown138;   // meaning unknown
+    uint64_t ReferencesMap_InteriorReferencesMap_pTable;   // meaning unknown
     // +0x140
     uint64_t uiUnknown140;   // meaning unknown
     uint64_t uiUnknown148;   // meaning unknown
     uint64_t uiUnknown150;   // meaning unknown
-    uint64_t uiUnknown158;   // meaning unknown
+    uint64_t ReferencesMap_WorldspaceReferencesMap_pTerminator;   // meaning unknown
     uint64_t uiUnknown160;   // meaning unknown
-    uint64_t uiUnknown168;   // meaning unknown
-    uint64_t uiUnknown170;   // meaning unknown
+    uint64_t ReferencesMap_WorldspaceReferencesMap_pTable;   // meaning unknown
+    uint64_t ReferencesMap_Lock;   // meaning unknown
     // +0x178: BSTHashMap ChangedFormIDMap (not used here)
     uint64_t uiUnknown178;   // meaning unknown
     uint64_t uiUnknown180;   // meaning unknown
     uint64_t uiUnknown188;   // meaning unknown
-    uint64_t uiUnknown190;   // meaning unknown
+    uint64_t ChangedFormIDMap_pTerminator;   // meaning unknown
     uint64_t uiUnknown198;   // meaning unknown
-    uint64_t uiUnknown1A0;   // meaning unknown
+    uint64_t ChangedFormIDMap_pTable;   // meaning unknown
     // +0x1A8: BGSReconstructFormsInAllFilesMap ReconstructForms (not used here)
     uint64_t uiUnknown1A8;   // meaning unknown
     uint64_t uiUnknown1B0;   // meaning unknown
     uint64_t uiUnknown1B8;   // meaning unknown
-    uint64_t uiUnknown1C0;   // meaning unknown
+    uint64_t ReconstructForms_pTerminator;   // meaning unknown
     uint64_t uiUnknown1C8;   // meaning unknown
-    uint64_t uiUnknown1D0;   // meaning unknown
+    uint64_t ReconstructForms_pTable;   // meaning unknown
     uint64_t uiUnknown1D8;   // meaning unknown
     uint64_t uiUnknown1E0;   // meaning unknown
     uint64_t uiUnknown1E8;   // meaning unknown
@@ -2253,19 +2253,19 @@ public:
     uint64_t uiUnknown2B8;   // meaning unknown
     uint64_t uiUnknown2C0;   // meaning unknown
     uint64_t uiUnknown2C8;   // meaning unknown
-    uint64_t uiUnknown2D0;   // meaning unknown
+    uint64_t FormIDMap_FormIDToIndexMap_pTerminator;   // meaning unknown
     uint64_t uiUnknown2D8;   // meaning unknown
-    uint64_t uiUnknown2E0;   // meaning unknown
+    uint64_t FormIDMap_FormIDToIndexMap_pTable;   // meaning unknown
     uint64_t uiUnknown2E8;   // meaning unknown
     uint64_t uiUnknown2F0;   // meaning unknown
     uint64_t uiUnknown2F8;   // meaning unknown
-    uint64_t uiUnknown300;   // meaning unknown
+    uint64_t FormIDMap_IndexToFormIDMap_pTerminator;   // meaning unknown
     uint64_t uiUnknown308;   // meaning unknown
-    uint64_t uiUnknown310;   // meaning unknown
+    uint64_t FormIDMap_IndexToFormIDMap_pTable;   // meaning unknown
     // +0x318
     uint64_t uiUnknown318;   // meaning unknown
     // +0x320: BGSSaveLoadHistory History (not used here)
-    uint64_t uiUnknown320;   // meaning unknown
+    uint64_t History_Notes_pBuffer;   // meaning unknown
     uint64_t uiUnknown328;   // meaning unknown
     uint64_t uiUnknown330;   // meaning unknown
     BSTArray<BGSLoadFormData*> FormDataArray;
@@ -2402,7 +2402,7 @@ public:
 static_assert(sizeof(TESObjectREFR) == 0x110, "TESObjectREFR size");
 static_assert(offsetof(Actor, pCurrentProcess) == 0x300, "Actor layout");
 static_assert(offsetof(BGSSaveLoadGame, iGlobalFlags) == 0x360, "BGSSaveLoadGame layout");
-static_assert(offsetof(ExtraAnimGraphPreload, SubgraphsA) == 0x30 && offsetof(ExtraAnimGraphPreload, SmallArrayA) == 0xf0 && offsetof(ExtraAnimGraphPreload, bUnknown156) == 0x156, "ExtraAnimGraphPreload layout");
+static_assert(offsetof(ExtraAnimGraphPreload, SubGraphHandleA) == 0x30 && offsetof(ExtraAnimGraphPreload, DefaultSubGraphID) == 0xf0 && offsetof(ExtraAnimGraphPreload, bUse) == 0x156, "ExtraAnimGraphPreload layout");
 
 // src: PC_PDB_2019 0x140dc40a0
 bool Actor::SetAnimationGraphManagerImpl(const BSTSmartPointer<BSAnimationGraphManager>& arspAnimGraphMgr)
@@ -2419,7 +2419,7 @@ bool Actor::SetAnimationGraphManagerImpl(const BSTSmartPointer<BSAnimationGraphM
         if (arspAnimGraphMgr.pPtr)
         {
             ExtraAnimGraphPreload* pPreload = static_cast<ExtraAnimGraphPreload*>(spExtraList->GetByType(0xce));
-            if (pPreload && pPreload->bUnknown156)
+            if (pPreload && pPreload->bUse)
                 pCurrentProcess->SetPreloadedInitialSubgraphs(*this, *pPreload);
             else
             {
@@ -2505,10 +2505,10 @@ protected:
                 Data aData);
 
 public:
-    TESObjectREFR* pRef;       // 0x08
-    TESObjectREFR* pTargetRef; // 0x10
+    TESObjectREFR* spRef;       // 0x08
+    TESObjectREFR* spTargetRef; // 0x10
     BGSAction* pAction;        // 0x18
-    Data data;                 // 0x20
+    Data ePriority;                 // 0x20
 };
 
 // Holds the members that are constructed before BGSActionData stores its vtable pointer; the game's code stores no
@@ -2898,16 +2898,16 @@ namespace ns_Actor_SetupGraphTweener {
 
 class NiQuaternion {
 public:
-  float w, x, y, z;
+  float m_fW, m_fX, m_fY, m_fZ;
   void FromRotation(const NiMatrix3 &rot);
 };
 
 class NiTransform {
 public:
-  NiMatrix3 rotate;
-  NiPoint3 translate;
-  float scale;
-  NiTransform() : scale(1.0f) {}
+  NiMatrix3 m_Rotate;
+  NiPoint3 m_Translate;
+  float m_fScale;
+  NiTransform() : m_fScale(1.0f) {}
 };
 
 namespace MovementUtils {
@@ -2954,7 +2954,7 @@ public:
 
 namespace AnimationSystemUtils {
 struct GetAnimCharacterFunctor {
-  hkbCharacter *pCharacter;
+  hkbCharacter *pCharacterC;
 };
 template <class F> struct VisithkbGraphFunctor {
   F &functor;
@@ -2965,16 +2965,16 @@ class BSAnimationGraphManager {
 public:
   virtual ~BSAnimationGraphManager();
   template <class F> void ForEachAnimationGraph(F &arFunctor);
-  long refCount;
+  long uiRefCount;
 };
 
-struct ManagerPtr {
-  BSAnimationGraphManager *ptr;
-  BSAnimationGraphManager *operator->() const { return ptr; }
-  ~ManagerPtr() {
-    BSAnimationGraphManager *object = ptr;
+struct BSTSmartPointer_BSAnimationGraphManager {
+  BSAnimationGraphManager *pPtr;
+  BSAnimationGraphManager *operator->() const { return pPtr; }
+  ~BSTSmartPointer_BSAnimationGraphManager() {
+    BSAnimationGraphManager *object = pPtr;
     if (object) {
-      if (_InterlockedDecrement(&object->refCount) == 0)
+      if (_InterlockedDecrement(&object->uiRefCount) == 0)
         delete object;
     }
   }
@@ -2986,7 +2986,7 @@ public:
   virtual void NotifyAnimationGraphImpl();
   virtual void EventSuccessfullyProcessed();
   virtual void ModifyInitialAnimationStateImpl();
-  virtual bool GetAnimationGraphManagerImpl(ManagerPtr &arManager) const;
+  virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer_BSAnimationGraphManager &arManager) const;
   bool SetGraphVariable(const BSFixedString &arVariable,
                         const NiQuaternion &arValue);
 };
@@ -3013,10 +3013,10 @@ public:
 // src: PC_PDB_2019 0x140dc4f30
 void Actor::SetupGraphTweener(const NiPoint3 &arTargetLocation,
                               const NiPoint3 &arTargetOrient) {
-  ManagerPtr spanimGraph;
-  spanimGraph.ptr = 0;
+  BSTSmartPointer_BSAnimationGraphManager spanimGraph;
+  spanimGraph.pPtr = 0;
   animHolder.GetAnimationGraphManagerImpl(spanimGraph);
-  if (spanimGraph.ptr) {
+  if (spanimGraph.pPtr) {
     NiMatrix3 currentRot;
     MovementUtils::ComputeRotationFromEulerAngles(arTargetOrient.z, 0.0f, 0.0f,
                                                   currentRot);
@@ -3025,26 +3025,26 @@ void Actor::SetupGraphTweener(const NiPoint3 &arTargetLocation,
     IAnimationGraphManagerHolder_SetGraphVariable_NiPoint3(&animHolder, FixedStrings_strTweenPosition, arTargetLocation);
     animHolder.SetGraphVariable(FixedStrings_strTweenRotation, rotation);
     AnimationSystemUtils::GetAnimCharacterFunctor characterFunctor;
-    characterFunctor.pCharacter = 0;
+    characterFunctor.pCharacterC = 0;
     AnimationSystemUtils::VisithkbGraphFunctor<
         AnimationSystemUtils::GetAnimCharacterFunctor>
         visitFunctor = {characterFunctor};
     spanimGraph->ForEachAnimationGraph(visitFunctor);
-    hkbCharacter *pCharacter = characterFunctor.pCharacter;
+    hkbCharacter *pCharacter = characterFunctor.pCharacterC;
     NiTransform refTransform;
     MovementUtils::ComputeRotationFromEulerAngles(angle.z, angle.x, angle.y,
-                                                  refTransform.rotate);
-    refTransform.translate = location;
-    refTransform.scale = 1.0f;
+                                                  refTransform.m_Rotate);
+    refTransform.m_Translate = location;
+    refTransform.m_fScale = 1.0f;
     hkQsTransformf refTransformHK;
     NiQuaternion quat;
-    quat.FromRotation(refTransform.rotate);
-    refTransformHK.m_rotation.m_vec(0) = quat.x;
-    refTransformHK.m_rotation.m_vec(1) = quat.y;
-    refTransformHK.m_rotation.m_vec(2) = quat.z;
-    refTransformHK.m_rotation.m_vec(3) = quat.w;
+    quat.FromRotation(refTransform.m_Rotate);
+    refTransformHK.m_rotation.m_vec(0) = quat.m_fX;
+    refTransformHK.m_rotation.m_vec(1) = quat.m_fY;
+    refTransformHK.m_rotation.m_vec(2) = quat.m_fZ;
+    refTransformHK.m_rotation.m_vec(3) = quat.m_fW;
     refTransformHK.m_rotation.normalize();
-    __m128 translateAndScale = _mm_load_ps(&refTransform.translate.x);
+    __m128 translateAndScale = _mm_load_ps(&refTransform.m_Translate.x);
     refTransformHK.m_translation.m_quad =
         _mm_and_ps(translateAndScale, DirectX_g_XMMask3);
     refTransformHK.m_scale.m_quad =

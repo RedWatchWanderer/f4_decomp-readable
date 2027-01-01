@@ -1032,11 +1032,11 @@ namespace bnet
         class PlatformFixedVector
         {
         public:
-            Platform* m_first;
-            Platform* m_last;
-            Platform* m_end;
+            Platform* _Myfirst;
+            Platform* _Mylast;
+            Platform* _Myend;
             unsigned __int64 m_size;
-            Platform m_static[10];
+            Platform m_buffer[10];
 
             void bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10(unsigned __int64 required);
             void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserve(unsigned __int64 count);
@@ -1045,109 +1045,109 @@ namespace bnet
             {
                 if (inside(&value))
                 {
-                    __int64 idx = &value - m_first;
-                    if (m_last == m_end)
+                    __int64 idx = &value - _Myfirst;
+                    if (_Mylast == _Myend)
                     {
-                        unsigned __int64 count = static_cast<unsigned __int64>(m_last - m_first);
-                        unsigned __int64 cap = static_cast<unsigned __int64>(m_end - m_first);
+                        unsigned __int64 count = static_cast<unsigned __int64>(_Mylast - _Myfirst);
+                        unsigned __int64 cap = static_cast<unsigned __int64>(_Myend - _Myfirst);
                         if (cap > static_cast<unsigned __int64>(-1) / sizeof(Platform) - 1)
                             std::_Xlength_error("vector<T> too long");
                         unsigned __int64 newCap = cap + (cap >> 1) + 1;
                         Platform* buf = static_cast<Platform*>(::operator new(newCap * sizeof(Platform)));
                         for (unsigned __int64 i = 0; i < count; ++i)
-                            buf[i] = m_first[i];
-                        if (m_first != nullptr)
-                            bnet_impl_detail_ToValue_ctor_helper(m_first);
-                        m_first = buf;
-                        m_last = buf + count;
-                        m_end = buf + newCap;
+                            buf[i] = _Myfirst[i];
+                        if (_Myfirst != nullptr)
+                            bnet_impl_detail_ToValue_ctor_helper(_Myfirst);
+                        _Myfirst = buf;
+                        _Mylast = buf + count;
+                        _Myend = buf + newCap;
                     }
-                    construct_at(m_last, m_first[idx]);
+                    construct_at(_Mylast, _Myfirst[idx]);
                 }
                 else
                 {
                     Platform copied = value;
-                    if (m_last == m_end)
+                    if (_Mylast == _Myend)
                     {
-                        unsigned __int64 count = static_cast<unsigned __int64>(m_last - m_first);
-                        unsigned __int64 cap = static_cast<unsigned __int64>(m_end - m_first);
+                        unsigned __int64 count = static_cast<unsigned __int64>(_Mylast - _Myfirst);
+                        unsigned __int64 cap = static_cast<unsigned __int64>(_Myend - _Myfirst);
                         if (cap > static_cast<unsigned __int64>(-1) / sizeof(Platform) - 1)
                             std::_Xlength_error("vector<T> too long");
                         unsigned __int64 newCap = cap + (cap >> 1) + 1;
                         Platform* buf = static_cast<Platform*>(::operator new(newCap * sizeof(Platform)));
                         for (unsigned __int64 i = 0; i < count; ++i)
-                            buf[i] = m_first[i];
-                        if (m_first != nullptr)
-                            bnet_impl_detail_ToValue_ctor_helper(m_first);
-                        m_first = buf;
-                        m_last = buf + count;
-                        m_end = buf + newCap;
+                            buf[i] = _Myfirst[i];
+                        if (_Myfirst != nullptr)
+                            bnet_impl_detail_ToValue_ctor_helper(_Myfirst);
+                        _Myfirst = buf;
+                        _Mylast = buf + count;
+                        _Myend = buf + newCap;
                     }
-                    construct_at(m_last, copied);
+                    construct_at(_Mylast, copied);
                 }
-                ++m_last;
+                ++_Mylast;
             }
 
             void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager_2(const Platform& value)
             {
                 if (inside(&value))
                 {
-                    __int64 idx = &value - m_first;
-                    if (m_last == m_end)
+                    __int64 idx = &value - _Myfirst;
+                    if (_Mylast == _Myend)
                     {
-                        unsigned __int64 count = static_cast<unsigned __int64>(m_last - m_first);
-                        unsigned __int64 cap = static_cast<unsigned __int64>(m_end - m_first);
+                        unsigned __int64 count = static_cast<unsigned __int64>(_Mylast - _Myfirst);
+                        unsigned __int64 cap = static_cast<unsigned __int64>(_Myend - _Myfirst);
                         if (cap > static_cast<unsigned __int64>(-1) / sizeof(Platform) - 1)
                             std::_Xlength_error("vector<T> too long");
                         unsigned __int64 newCap = cap + (cap >> 1) + 1;
                         Platform* buf = static_cast<Platform*>(::operator new(newCap * sizeof(Platform)));
                         for (unsigned __int64 i = 0; i < count; ++i)
-                            buf[i] = m_first[i];
-                        if (m_first != nullptr)
-                            bnet_impl_detail_ToValue_ctor_helper(m_first);
-                        m_first = buf;
-                        m_last = buf + count;
-                        m_end = buf + newCap;
+                            buf[i] = _Myfirst[i];
+                        if (_Myfirst != nullptr)
+                            bnet_impl_detail_ToValue_ctor_helper(_Myfirst);
+                        _Myfirst = buf;
+                        _Mylast = buf + count;
+                        _Myend = buf + newCap;
                     }
-                    construct_at(m_last, m_first[idx]);
+                    construct_at(_Mylast, _Myfirst[idx]);
                 }
                 else
                 {
                     Platform copied = value;
-                    if (m_last == m_end)
+                    if (_Mylast == _Myend)
                     {
-                        unsigned __int64 count = static_cast<unsigned __int64>(m_last - m_first);
-                        unsigned __int64 cap = static_cast<unsigned __int64>(m_end - m_first);
+                        unsigned __int64 count = static_cast<unsigned __int64>(_Mylast - _Myfirst);
+                        unsigned __int64 cap = static_cast<unsigned __int64>(_Myend - _Myfirst);
                         if (cap > static_cast<unsigned __int64>(-1) / sizeof(Platform) - 1)
                             std::_Xlength_error("vector<T> too long");
                         unsigned __int64 newCap = cap + (cap >> 1) + 1;
                         Platform* buf = static_cast<Platform*>(::operator new(newCap * sizeof(Platform)));
                         for (unsigned __int64 i = 0; i < count; ++i)
-                            buf[i] = m_first[i];
-                        if (m_first != nullptr)
-                            bnet_impl_detail_ToValue_ctor_helper(m_first);
-                        m_first = buf;
-                        m_last = buf + count;
-                        m_end = buf + newCap;
+                            buf[i] = _Myfirst[i];
+                        if (_Myfirst != nullptr)
+                            bnet_impl_detail_ToValue_ctor_helper(_Myfirst);
+                        _Myfirst = buf;
+                        _Mylast = buf + count;
+                        _Myend = buf + newCap;
                     }
-                    construct_at(m_last, copied);
+                    construct_at(_Mylast, copied);
                 }
-                ++m_last;
+                ++_Mylast;
             }
 
             bool empty_dynamic() const
             {
-                return m_first == m_last;
+                return _Myfirst == _Mylast;
             }
 
             unsigned __int64 dynamic_size() const
             {
-                return static_cast<unsigned __int64>(m_last - m_first);
+                return static_cast<unsigned __int64>(_Mylast - _Myfirst);
             }
 
             bool inside(const Platform* ptr) const
             {
-                return ptr < m_last && m_first <= ptr;
+                return ptr < _Mylast && _Myfirst <= ptr;
             }
 
             static void construct_at(Platform* ptr, const Platform& value)
@@ -1159,18 +1159,18 @@ namespace bnet
             {
                 if (inside(&value))
                 {
-                    __int64 index = &value - m_first;
-                    if (m_last == m_end)
+                    __int64 index = &value - _Myfirst;
+                    if (_Mylast == _Myend)
                         std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserve(1);
-                    construct_at(m_last, m_first[index]);
+                    construct_at(_Mylast, _Myfirst[index]);
                 }
                 else
                 {
-                    if (m_last == m_end)
+                    if (_Mylast == _Myend)
                         std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserve(1);
-                    construct_at(m_last, value);
+                    construct_at(_Mylast, value);
                 }
-                ++m_last;
+                ++_Mylast;
                 m_size = dynamic_size();
             }
 
@@ -1191,7 +1191,7 @@ namespace bnet
                     }
                     else
                     {
-                        construct_at(&m_static[required - 1], value);
+                        construct_at(&m_buffer[required - 1], value);
                         ++m_size;
                     }
                 }
@@ -1213,7 +1213,7 @@ namespace bnet
                     }
                     else
                     {
-                        construct_at(&m_static[required - 1], value);
+                        construct_at(&m_buffer[required - 1], value);
                         ++m_size;
                     }
                 }
@@ -1236,7 +1236,7 @@ namespace bnet
                     }
                     else
                     {
-                        construct_at(&m_static[required - 1], value);
+                        construct_at(&m_buffer[required - 1], value);
                         ++m_size;
                     }
                 }

@@ -363,7 +363,7 @@ namespace ns_hkbPoseMatchingGenerator_getActiveEvents {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
 struct EventMap {
-    unsigned long long opaque;
+    unsigned long long m_map_m_elem;
 };
 
 struct hkbPoseMatchingGenerator {
@@ -411,7 +411,7 @@ public:
   float m_duration, m_localTime, m_playbackSpeed;
   hkInt8 m_numSyncPoints;
   hkBool m_isCyclic, m_isMirrored, m_isAdditive;
-  char m_syncPointsOfInterval[0x10];
+  char m_activeInterval_m_syncPoints[0x10];
   float m_fraction;
   float m_nativePlaybackSpeed;
 };
@@ -454,7 +454,7 @@ class hkbBlenderGenerator : public hkbGenerator {
 public:
   char m_pad[0x20];
   hkArray<hkbBlenderGeneratorChild *> m_children;
-  hkArray<ChildInternalState> m_childInternalStates;
+  hkArray<ChildInternalState> m_childrenInternalStates;
   virtual void updateSync(const hkbContext &context);
 };
 class hkbPoseMatchingGenerator : public hkbBlenderGenerator {
@@ -479,7 +479,7 @@ void hkbPoseMatchingGenerator::updateSync(const hkbContext &context) {
   m_syncInfo->setUnsyncable();
   hkbBehaviorGraph *rootBehavior = context.getRootBehavior();
   for (int i = 0; i < m_children.getSize(); i++) {
-    if (m_childInternalStates[i].m_isActive) {
+    if (m_childrenInternalStates[i].m_isActive) {
       hkbGenerator *const generator = m_children[i]->m_generator;
       hkbGenerator *clone = static_cast<hkbGenerator *>(hkbBehaviorGraph_getNodeClone(rootBehavior, generator));
       if (!clone->m_syncInfo)

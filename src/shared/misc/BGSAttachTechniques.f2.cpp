@@ -48,7 +48,7 @@ public:
 
 struct Lambda
 {
-    ShadowSceneNode*& rpNode;
+    ShadowSceneNode*& pssn;
     BSVisit::BSVisitControl operator()(NiAVObject* apObject) const;
 };
 
@@ -57,7 +57,7 @@ BSVisit::BSVisitControl Lambda::operator()(NiAVObject* apObj) const
     if (apObj)
     {
         NiLight* plight = apObj->IsLight();
-        if (plight && !rpNode->GetLight(plight))
+        if (plight && !pssn->GetLight(plight))
         {
             for (const NiRTTI* rtti = plight->GetRTTI(); rtti; rtti = rtti->pBaseRTTI)
             {
@@ -68,7 +68,7 @@ BSVisit::BSVisitControl Lambda::operator()(NiAVObject* apObj) const
                     break;
                 }
             }
-            rpNode->AddLight(plight, true);
+            pssn->AddLight(plight, true);
         }
     }
     return BSVisit::kContinue;

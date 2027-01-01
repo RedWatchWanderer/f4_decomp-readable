@@ -156,15 +156,15 @@ public:
 };
 // Our field names for the collision search results.
 struct FindCharacterWorldObjFunctor {
-    BSTArray<NiPointer<bhkNPCollisionObject>, BSScrapArrayAllocator> collisionObjs;
-    NiPointer<bhkNPCollisionObject> pBumperObj;     // 0x20
-    bool bFoundFirst;                               // 0x28
-    bool bFoundSecond;                              // 0x29
+    BSTArray<NiPointer<bhkNPCollisionObject>, BSScrapArrayAllocator> CollisionObjectA;
+    NiPointer<bhkNPCollisionObject> spBumper;     // 0x20
+    bool bMultipleBumpers;                               // 0x28
+    bool bNonCapsuleBumperFound;                              // 0x29
 
     FindCharacterWorldObjFunctor()
-        : pBumperObj(0), bFoundFirst(false), bFoundSecond(false)
+        : spBumper(0), bMultipleBumpers(false), bNonCapsuleBumperFound(false)
     {
-        collisionObjs.reserve(15);
+        CollisionObjectA.reserve(15);
     }
 };
 
@@ -253,10 +253,10 @@ void bhkCharacterControllerCinfo::Init()
     if (pObject)
         BSVisit_TraverseScenegraphNPCollision_FindCharacterWorldObjFunctor(pObject, findCharacterCollisionIn3DFunc);
 
-    if (findCharacterCollisionIn3DFunc.collisionObjs.size != 0 && bAllowCustomControllerShapes)
+    if (findCharacterCollisionIn3DFunc.CollisionObjectA.size != 0 && bAllowCustomControllerShapes)
     {
         hkRefPtr<hknpShape> spShape(
-            const_cast<hknpShape*>(findCharacterCollisionIn3DFunc.collisionObjs[0]->GetShape()));
+            const_cast<hknpShape*>(findCharacterCollisionIn3DFunc.CollisionObjectA[0]->GetShape()));
         if (ScaleCustomShape && fScale != 1.0f)
         {
             hkVector4f scale;
@@ -304,10 +304,10 @@ void bhkCharacterControllerCinfo::Init()
             fRadius = fMin < extZ ? fMin : extZ;
         }
 
-        if (findCharacterCollisionIn3DFunc.pBumperObj)
+        if (findCharacterCollisionIn3DFunc.spBumper)
         {
             spShape.setAndDontIncrementRefCount(
-                AddBumperShape(findCharacterCollisionIn3DFunc.pBumperObj, spShape.val(), RotCenter, fScale));
+                AddBumperShape(findCharacterCollisionIn3DFunc.spBumper, spShape.val(), RotCenter, fScale));
             uiFlags |= 0x40000000;
             bHasBumper = true;
         }
@@ -323,7 +323,7 @@ void bhkCharacterControllerCinfo::Init()
         AlignedPoint3A ext;
         AlignedPoint3A top;
         AlignedPoint3A center;
-        bhkNPCollisionObject* pBumper = findCharacterCollisionIn3DFunc.pBumperObj;
+        bhkNPCollisionObject* pBumper = findCharacterCollisionIn3DFunc.spBumper;
 
         ext.x = fScale * 25.0f;
         ext.y = ext.x;

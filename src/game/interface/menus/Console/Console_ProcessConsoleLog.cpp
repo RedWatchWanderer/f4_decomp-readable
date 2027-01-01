@@ -111,7 +111,7 @@ public:
     unsigned __int64 CachedBackgroundFXInfosA_pBuffer;
     unsigned __int64 unkB8;
     unsigned __int64 unkC0;
-    unsigned __int64 unkC8;
+    unsigned __int64 CachedQuadsLock;
     unsigned __int64 MenuHUDMode_AlignedBuffer;
     unsigned __int64 unkD8;
 };

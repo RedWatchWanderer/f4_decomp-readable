@@ -20,17 +20,17 @@ template <class T, class Policy>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer() throw()
     {
-        T* p = pObject;
+        T* p = pPtr;
         if (p)
         {
             if ((_InterlockedDecrement(&p->refCount)) == 0)
                 delete p;
         }
     }
-    T* pObject;
+    T* pPtr;
 };
 
 namespace BSScript {

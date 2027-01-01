@@ -24,37 +24,37 @@ namespace BSCRC32 {
 
 // The per-thread value kept in the table; its fields are not identified yet.
 struct PerThreadErrorCounts {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
+    uint32_t uiFatalCount;
+    uint32_t uiErrorCount;
+    uint32_t uiWarningCount;
 };
 
-struct Unknown_Entry {
-    uint32_t key;
-    PerThreadErrorCounts value;
-    Unknown_Entry* next;
+struct BSTScatterTableEntry {
+    uint32_t Key;
+    PerThreadErrorCounts Value;
+    BSTScatterTableEntry* pNext;
 };
 
 // A hash table keyed by thread id.
-class Unknown_Table {
+class BSTHashMap {
 public:
-    Unknown_Entry* Find(uint32_t key, uint32_t hash) const
+    BSTScatterTableEntry* Find(uint32_t key, uint32_t hash) const
     {
-        if (!entries) {
+        if (!pTable) {
             return 0;
         }
-        Unknown_Entry* entry = &entries[hash & (capacity - 1)];
-        if (!entry || !entry->next) {
+        BSTScatterTableEntry* entry = &pTable[hash & (uiSize - 1)];
+        if (!entry || !entry->pNext) {
             return 0;
         }
-        Unknown_Entry* found = 0;
+        BSTScatterTableEntry* found = 0;
         do {
-            if (entry->key == key) {
+            if (entry->Key == key) {
                 found = entry;
             } else {
-                entry = entry->next;
+                entry = entry->pNext;
             }
-        } while (!found && entry && entry != sentinel);
+        } while (!found && entry && entry != pTerminator);
         return found;
     }
 
@@ -62,22 +62,22 @@ public:
     {
         uint32_t hash;
         BSCRC32::GenerateCRC(hash, key, 0);
-        Unknown_Entry* entry = Find(key, hash);
+        BSTScatterTableEntry* entry = Find(key, hash);
         if (!entry) {
             return false;
         }
-        value = entry->value;
+        value = entry->Value;
         return true;
     }
 
     uint64_t unk00;
     uint32_t unk08;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t lastFree;
-    Unknown_Entry* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry* pTerminator;
     uint64_t unk20;
-    Unknown_Entry* entries;
+    BSTScatterTableEntry* pTable;
 };
 
 // Holds a spin lock for the scope.
@@ -100,30 +100,30 @@ public:
     uint32_t BSScript_ErrorLogger_GetThreadWarningCount();
 
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
-    BSSpinLock lock;                // 68
-    Unknown_Table table;    // 70
+    uint64_t sLogName;
+    BSSpinLock DataLock;                // 68
+    BSTHashMap ThreadErrors;    // 70
 };
 
 // Returns the third field of the calling thread's entry, or 0 if it has none.
 uint32_t ErrorLogger::BSScript_ErrorLogger_GetThreadWarningCount()
 {
-    ScopedLock guard(&lock);
+    ScopedLock guard(&DataLock);
     PerThreadErrorCounts errorCounts;
-    errorCounts.unk08 = 0;
-    table.GetAt(GetCurrentThreadId(), errorCounts);
-    return errorCounts.unk08;
+    errorCounts.uiWarningCount = 0;
+    ThreadErrors.GetAt(GetCurrentThreadId(), errorCounts);
+    return errorCounts.uiWarningCount;
 }
 }   // namespace ns_BSScript_ErrorLogger_GetThreadWarningCount
 
@@ -516,8 +516,8 @@ public:
 
 struct LogEvent {
     LogEvent(const ICachedErrorMessage& a, ErrorLogger::Severity e, const BSFixedString& s)
-        : pError(&a), eSeverity(e), sLogName(s) {}
-    const ICachedErrorMessage* pError;
+        : ErrorMsg(&a), eSeverity(e), sLogName(s) {}
+    const ICachedErrorMessage* ErrorMsg;
     ErrorLogger::Severity eSeverity;
     BSFixedString sLogName;
 };
@@ -553,7 +553,7 @@ void ErrorLogger::PostCachedError(const ICachedErrorMessage& aErrorFunctor, Seve
 // @f4 0x14270ac20  bsscript/BSScriptErrorLogger.cpp:327
 namespace ns_BSScript_FormatError_Stack {
 class BSFixedString {
-  const char *data;
+  const char *pData;
 
 public:
   BSFixedString();
@@ -568,8 +568,8 @@ template <class T, class Alloc, unsigned N>
 class BSTObjectArena : public Alloc {
 public:
   struct Page {
-    T entries[N];
-    Page *next;
+    T cBuffer[N];
+    Page *pNext;
   };
   struct iterator {
     T *cur;
@@ -580,53 +580,53 @@ public:
     T &operator*() const { return *cur; }
     void operator++() {
       ++cur;
-      if (cur >= page->entries + N) {
-        page = page->next;
+      if (cur >= page->cBuffer + N) {
+        page = page->pNext;
         if (page)
-          cur = page->entries;
+          cur = page->cBuffer;
       }
     }
   };
-  Page *head, **tailLink, *tail, *freePages;
-  T *write, *read;
-  unsigned count;
+  Page *pHead, **ppTail, *pCurr, *pAvail;
+  T *pCurrAddPos, *pCurrHeadPos;
+  unsigned Size;
   BSTObjectArena()
-      : head(0), tailLink(&head), tail(0), freePages(0), write(0), read(0),
-        count(0) {}
+      : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0),
+        Size(0) {}
   ~BSTObjectArena();
   T *EndCursor() {
-    T *e = write;
-    if (tail && e >= tail->entries + N) {
-      Page *n = tail->next;
+    T *e = pCurrAddPos;
+    if (pCurr && e >= pCurr->cBuffer + N) {
+      Page *n = pCurr->pNext;
       if (n)
-        e = n->entries;
+        e = n->cBuffer;
     }
     return e;
   }
   iterator end() { return iterator(EndCursor(), 0); }
   iterator begin() {
-    return read == write ? iterator(EndCursor(), 0)
-                         : iterator(head ? read : 0, head);
+    return pCurrHeadPos == pCurrAddPos ? iterator(EndCursor(), 0)
+                         : iterator(pHead ? pCurrHeadPos : 0, pHead);
   }
   __forceinline void append(const T &line) {
-    if (!tail || write == tail->entries + N) {
-      Page *page = freePages;
+    if (!pCurr || pCurrAddPos == pCurr->cBuffer + N) {
+      Page *page = pAvail;
       if (page)
-        freePages = page->next;
+        pAvail = page->pNext;
       else
         page = static_cast<Page *>(this->Allocate(sizeof(Page)));
       if (page) {
-        page->next = 0;
-        *tailLink = page;
-        tailLink = &page->next;
-        tail = page;
+        page->pNext = 0;
+        *ppTail = page;
+        ppTail = &page->pNext;
+        pCurr = page;
       } else
-        tail = 0;
-      write = reinterpret_cast<T *>(tail);
-      read = read ? read : write;
+        pCurr = 0;
+      pCurrAddPos = reinterpret_cast<T *>(pCurr);
+      pCurrHeadPos = pCurrHeadPos ? pCurrHeadPos : pCurrAddPos;
     }
-    ++count;
-    T *slot = write++;
+    ++Size;
+    T *slot = pCurrAddPos++;
     if (slot)
       new (slot) T(line);
   }
@@ -729,7 +729,7 @@ void FormatError(Stack *apStack, const char *asText,
 // @f4 0x14270b000  bsscript/BSScriptErrorLogger.cpp:397
 namespace ns_BSScript_FormatError_BSScriptErrorLogger {
 class BSFixedString {
-  const char *data;
+  const char *pData;
 
 public:
   BSFixedString();
@@ -821,7 +821,7 @@ void FormatError(const char *asSelfName, const char *asObjName,
 // @f4 0x14270b250  bsscript/BSScriptErrorLogger.cpp:443
 namespace ns_BSScript_FormatError_BSScriptErrorLogger_2 {
 class BSFixedString {
-  const char *data;
+  const char *pData;
 
 public:
   BSFixedString();
@@ -924,7 +924,7 @@ public:
     const char* QString() const;
 
 private:
-    const char* m_data;
+    const char* pData;
 };
 
 class ICachedErrorMessage {
@@ -952,9 +952,9 @@ enum Severity {
 };
 
 struct lambda_96ccd3487d363b9ff44245908443dff5 {
-    const char* sourceName;
-    ICachedErrorMessage* source;
-    Severity severity;
+    const char* aFilename;
+    ICachedErrorMessage* aErrorFunctor;
+    Severity aSeverity;
 
     void operator()(BSFixedString& arsMessage) const;
 };
@@ -963,7 +963,7 @@ struct lambda_96ccd3487d363b9ff44245908443dff5 {
 void lambda_96ccd3487d363b9ff44245908443dff5::operator()(BSFixedString& arsMessage) const
 {
     BSFixedString severityString;
-    switch (severity) {
+    switch (aSeverity) {
     case kInfo:    severityString = sInfoSeverityC;    break;
     case kWarning: severityString = sWarningSeverityC; break;
     case kError:   severityString = sErrorSeverityC;   break;
@@ -972,10 +972,10 @@ void lambda_96ccd3487d363b9ff44245908443dff5::operator()(BSFixedString& arsMessa
     }
 
     BSFixedString errMessage;
-    source->GetErrorMsg(errMessage);
+    aErrorFunctor->GetErrorMsg(errMessage);
 
     char messageBuffer[0x400];
-    BSsprintf(messageBuffer, sizeof(messageBuffer), "%s : %s: %s", sourceName, severityString.QString(), errMessage.QString());
+    BSsprintf(messageBuffer, sizeof(messageBuffer), "%s : %s: %s", aFilename, severityString.QString(), errMessage.QString());
     arsMessage = messageBuffer;
 }
 }   // namespace ns_BSScriptErrorLogger_lambda_96ccd348_operator_call

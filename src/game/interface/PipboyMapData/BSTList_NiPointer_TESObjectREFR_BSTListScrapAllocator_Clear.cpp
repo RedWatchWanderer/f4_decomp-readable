@@ -33,27 +33,27 @@ public:
     {
         Node* pNext;
         Node* pPrev;
-        T Item;
+        T Data;
     };
 
     void Clear();
 
-    Node* pSentinel;
+    Node* pList;
 };
 
 template <class T, class A>
 void BSTList<T, A>::Clear()
 {
-    if (pSentinel) {
-        Node* pNode = pSentinel->pNext;
-        while (pNode != pSentinel) {
+    if (pList) {
+        Node* pNode = pList->pNext;
+        while (pNode != pList) {
             Node* pNext = pNode->pNext;
-            pNode->Item.~T();
+            pNode->Data.~T();
             A::Deallocate(pNode);
             pNode = pNext;
         }
-        pSentinel->pPrev = pSentinel;
-        pSentinel->pNext = pSentinel;
+        pList->pPrev = pList;
+        pList->pNext = pList;
     }
 }
 

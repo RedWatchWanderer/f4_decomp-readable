@@ -349,7 +349,7 @@ public:
     {
     public:
         uint8_t unknown000[0x18];
-        BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraData;   // 0x18
+        BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtra;   // 0x18
     };
 
     class StackDataCompareFunctor
@@ -384,24 +384,24 @@ public:
     class SetHealthFunctor : public StackDataWriteFunctor
     {
     public:
-        SetHealthFunctor(float newHealth) : unknown010(newHealth)
+        SetHealthFunctor(float newHealth) : fHealth(newHealth)
         {
         }
 
-        float unknown010;   // 0x10
+        float fHealth;   // 0x10
     };
 
     class GetEquippedStackFunctor
     {
     public:
-        GetEquippedStackFunctor(TESBoundObject* object) : pFoundStack(0), uiStackCount(0), pObject(object), unknown018(0)
+        GetEquippedStackFunctor(TESBoundObject* object) : pFoundStack(0), usFoundStackID(0), pObject(object), pEquipSlot(0)
         {
         }
 
         Stack* pFoundStack;   // 0x0
-        unsigned short uiStackCount;   // 0x8
+        unsigned short usFoundStackID;   // 0x8
         TESBoundObject* pObject;   // 0x10
-        void* unknown018;   // 0x18
+        void* pEquipSlot;   // 0x18
     };
 
     template<class TFunctor> BSContainer::ForEachResult ForEachStack(TFunctor& functor) const;
@@ -420,18 +420,18 @@ public:
         RemoveItemData(TESBoundObject* object, int count, ITEM_REMOVE_REASON reason, unsigned int instance, TESObjectREFR* remover, const NiPoint3* location, const NiPoint3* direction)
         {
             pObject = object;
-            unknown030 = remover;
-            unknown038 = location;
-            unknown028 = count;
-            unknown02c = reason;
-            unknown040 = direction;
+            pOtherContainer = remover;
+            pDropLoc = location;
+            iNumber = count;
+            eReason = reason;
+            pRotate = direction;
             if (instance != 0xffffffffu)
             {
-                BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16> > functor(&items);
-                uint32_t index = items.AddUninitialized(functor, items.uiAllocSize, sizeof(unsigned int));
+                BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16> > functor(&StackDataA);
+                uint32_t index = StackDataA.AddUninitialized(functor, StackDataA.uiAllocSize, sizeof(unsigned int));
                 if (index != 0xffffffffu)
                 {
-                    unsigned int* buffer = items.uiUsingInternalBuffer ? items.InternalA : reinterpret_cast<unsigned int*>(items.pExternal);
+                    unsigned int* buffer = StackDataA.uiUsingInternalBuffer ? StackDataA.InternalA : reinterpret_cast<unsigned int*>(StackDataA.pExternal);
                     unsigned int* pItem = &buffer[index];
                     if (pItem)
                         *pItem = instance;
@@ -439,13 +439,13 @@ public:
             }
         }
 
-        BSTSmallArray<unsigned int, 16> items;   // 0x0
+        BSTSmallArray<unsigned int, 16> StackDataA;   // 0x0
         TESBoundObject* pObject;   // 0x20
-        int unknown028;   // 0x28
-        ITEM_REMOVE_REASON unknown02c;   // 0x2c
-        TESObjectREFR* unknown030;   // 0x30
-        const NiPoint3* unknown038;   // 0x38
-        const NiPoint3* unknown040;   // 0x40
+        int iNumber;   // 0x28
+        ITEM_REMOVE_REASON eReason;   // 0x2c
+        TESObjectREFR* pOtherContainer;   // 0x30
+        const NiPoint3* pDropLoc;   // 0x38
+        const NiPoint3* pRotate;   // 0x40
     };
 
     virtual void unknown250();
@@ -731,11 +731,11 @@ extern BSFixedString FixedStrings_strWeaponCharge;
 // Q14: the lambda passed to ForEachAttackState, written out as its closure (it captures the actor).
 struct lambda_193bef10fb170070f3c9e94fa8f835ae
 {
-    lambda_193bef10fb170070f3c9e94fa8f835ae(Actor* actor) : capturedActor(actor)
+    lambda_193bef10fb170070f3c9e94fa8f835ae(Actor* actor) : __this(actor)
     {
     }
 
-    Actor* capturedActor;   // 0x0
+    Actor* __this;   // 0x0
 };
 
 int Actor_ForEachAttackState_lambda_193bef10(Actor* actor, lambda_193bef10fb170070f3c9e94fa8f835ae* functor);   // Actor::ForEachAttackState with a lambda capture
@@ -831,7 +831,7 @@ unsigned int Actor::UseAmmo(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, B
                     float fammoHealthMult = 1.0f;
                     BGSObjectInstance ammoInstance(pammo, 0);
                     BGSEntryPoint::HandleEntryPoint(static_cast<BGSEntryPoint::ENTRY_POINT>(0x7d), this, &ammoInstance, &fammoHealthMult);
-                    float fprevAmmoHealth = pEquippedStack->spExtraData->GetHealthPerc();
+                    float fprevAmmoHealth = pEquippedStack->spExtra->GetHealthPerc();
                     if (fprevAmmoHealth < 0.0f)
                         fprevAmmoHealth = 1.0f;
                     float fHealthPerAmmo = 1.0f / (fammoHealthMult * fAmmoHealth);
@@ -844,7 +844,7 @@ unsigned int Actor::UseAmmo(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, B
                     }
                     else
                     {
-                        TESObjectREFR::RemoveItemData data(pammo, 1, static_cast<ITEM_REMOVE_REASON>(0), equippedStackFunc.uiStackCount, 0, 0, 0);
+                        TESObjectREFR::RemoveItemData data(pammo, 1, static_cast<ITEM_REMOVE_REASON>(0), equippedStackFunc.usFoundStackID, 0, 0, 0);
                         RemoveItem(data);
                         if (this == pPlayerRefr && PowerArmor::IsPowerArmorBattery(pammo))
                             FusionCoreConsumed::NotifyOfFusionCoreConsumed();
@@ -895,14 +895,14 @@ public:
 
 template <class T> class AnimationStanceFireLocationData {
 public:
-    T kDefault;
-    char cCountX;
-    char cCountY;
-    float fMinX;
-    float fMinY;
-    float fStepX;
-    float fStepY;
-    T* pGrid;
+    T FireLocation;
+    char GridExtents_x;
+    char GridExtents_y;
+    float GridStart_x;
+    float GridStart_y;
+    float GridSize_x;
+    float GridSize_y;
+    T* pFireLocationGridArray;
 };
 
 class EquippedWeaponData : public EquippedItemData {
@@ -913,19 +913,19 @@ public:
 class BGSEquipSlot;
 class EquippedWeapon {
 public:
-    EquippedWeapon() : kInstance(0, 0), pEquipSlot(0), spData(0) { kEquipIndex.uiIndex = 0xffffffff; }
+    EquippedWeapon() : Item(0, 0), pEquipSlot(0), spData(0) { EquipIndex.uiIndex = 0xffffffff; }
     ~EquippedWeapon() {
         EquippedItemData* pData = spData;
         if (pData) {
             long lOld = _InterlockedExchangeAdd(&pData->uiRefCount, -1) - 1;
             if (lOld == 0) pData->DeleteThis();
         }
-        TBO_InstanceData* pInstance = kInstance.spInstanceData;
+        TBO_InstanceData* pInstance = Item.spInstanceData;
         if (pInstance && _InterlockedDecrement(&pInstance->uiRefCount) == 0) delete pInstance;
     }
-    BGSObjectInstance kInstance;
+    BGSObjectInstance Item;
     BGSEquipSlot* pEquipSlot;
-    BGSEquipIndex kEquipIndex;
+    BGSEquipIndex EquipIndex;
     EquippedWeaponData* spData;
 };
 
@@ -1161,14 +1161,14 @@ public:
     bool GetFireLocationOffset(BGSEquipIndex aEquipIndex, ActorStance const& arStance, NiPoint2 const& arAimAngles, NiPoint3& arFireLocationOffset) const;
     ActorStance GetFullStance() const;
     float GetStanceLocationHeight(ACTOR_STANCE_LOCATION aeLocation, const ActorStance& arStance) const;
-    uint64_t unk008, unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060;
-    uint64_t unk068, unk070, unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8, unk0c0;
-    uint64_t unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118, unk120;
+    uint64_t SourceFiles, unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060;
+    uint64_t unk068, unk070, unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, pParentCell, unk0c0;
+    uint64_t unk0c8, unk0d0, unk0d8, data_pObjectReference, unk0e8, pLoadedData, pInventoryList, spExtraList, unk108, unk110, pPostUpdateDispelList, unk120;
     uint64_t unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178, unk180;
     uint64_t unk188, unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8, unk1e0;
     uint64_t unk1e8, unk1f0, unk1f8, unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238, unk240;
     uint64_t unk248, unk250, unk258, unk260, unk268, unk270, unk278, unk280, unk288, unk290, unk298, unk2a0;
-    uint64_t unk2a8, unk2b0, unk2b8, unk2c0, unk2c8, unk2d0, unk2d8, unk2e0, unk2e8, unk2f0, unk2f8;
+    uint64_t unk2a8, unk2b0, unk2b8, unk2c0, unk2c8, unk2d0, unk2d8, unk2e0, unk2e8, pEditorLocForm, pEditorLocation;
     AIProcess* pCurrentProcess;
 };
 
@@ -1359,13 +1359,13 @@ bool Actor::GetFireLocationOffset(BGSEquipIndex aEquipIndex, ActorStance const& 
         const AnimationStanceFireLocationData<NiPoint3>* pData = equippedWeapon.spData->GetFireLocationData(uiStanceKey);
         if (pData) {
             float fMirror = arStance.bMirrored ? -1.0f : 1.0f;
-            if (pData->cCountX > 0 && pData->cCountY > 0) {
-                float fX = (fMirror * arAimAngles.x * RAD_TO_DEG_Actor_Combat - pData->fMinX) / pData->fStepX;
-                float fY = (-(RAD_TO_DEG_Actor_Combat * arAimAngles.y) - pData->fMinY) / pData->fStepY;
-                int iMaxY = pData->cCountY - 1;
+            if (pData->GridExtents_x > 0 && pData->GridExtents_y > 0) {
+                float fX = (fMirror * arAimAngles.x * RAD_TO_DEG_Actor_Combat - pData->GridStart_x) / pData->GridSize_x;
+                float fY = (-(RAD_TO_DEG_Actor_Combat * arAimAngles.y) - pData->GridStart_y) / pData->GridSize_y;
+                int iMaxY = pData->GridExtents_y - 1;
                 int iY = (int)fY;
                 if (iY > iMaxY) iY = iMaxY; else if (iY < 0) iY = 0;
-                int iMaxX = pData->cCountX - 1;
+                int iMaxX = pData->GridExtents_x - 1;
                 int iX = (int)fX;
                 if (iX > iMaxX) iX = iMaxX; else if (iX < 0) iX = 0;
                 char cY = (char)iY;
@@ -1376,10 +1376,10 @@ bool Actor::GetFireLocationOffset(BGSEquipIndex aEquipIndex, ActorStance const& 
                 char cY1 = (char)Min(iNextY, iMaxY);
                 float fFracY = Clamp(fY - cY, 0.0f, 1.0f);
                 float fFracX = Clamp(fX - cX, 0.0f, 1.0f);
-                const NiPoint3* pGrid = pData->pGrid;
-                const NiPoint3& kP00 = pGrid[(unsigned int)(cX * pData->cCountY + cY)];
-                const NiPoint3& kP01 = pGrid[(unsigned int)(cX * pData->cCountY + cY1)];
-                int iRow1 = cX1 * pData->cCountY;
+                const NiPoint3* pGrid = pData->pFireLocationGridArray;
+                const NiPoint3& kP00 = pGrid[(unsigned int)(cX * pData->GridExtents_y + cY)];
+                const NiPoint3& kP01 = pGrid[(unsigned int)(cX * pData->GridExtents_y + cY1)];
+                int iRow1 = cX1 * pData->GridExtents_y;
                 const NiPoint3& kP10 = pGrid[(unsigned int)(iRow1 + cY)];
                 const NiPoint3& kP11 = pGrid[(unsigned int)(iRow1 + cY1)];
                 NiPoint3 kLow = Lerp(kP00, kP10, fFracX);
@@ -1387,11 +1387,11 @@ bool Actor::GetFireLocationOffset(BGSEquipIndex aEquipIndex, ActorStance const& 
                 arFireLocationOffset = Lerp(kLow, kHigh, fFracY);
             } else if (this == TESObjectREFR_pPlayerRefr && !pPlayer_2->IsInThirdPersonView()) {
                 float fHeight = GetStanceLocationHeight(ACTOR_STANCE_LOCATION_DEFAULT, GetFullStance());
-                arFireLocationOffset = NiPoint3(pData->kDefault.x, pData->kDefault.y, pData->kDefault.z - fHeight);
+                arFireLocationOffset = NiPoint3(pData->FireLocation.x, pData->FireLocation.y, pData->FireLocation.z - fHeight);
                 ActorUtils::ApplyActorRotation(NiPoint3(arAimAngles.y, 0.0f, arAimAngles.x), arFireLocationOffset);
                 arFireLocationOffset.z += GetFireHeightOffset();
             } else {
-                arFireLocationOffset = pData->kDefault;
+                arFireLocationOffset = pData->FireLocation;
             }
             arFireLocationOffset.x *= fMirror;
             bResult = true;
@@ -1490,24 +1490,24 @@ public:
 
 template <class T> class NiPointer {
 public:
-    NiPointer() : pObject(0) {}
+    NiPointer() : m_pObject(0) {}
     void Set(T *apObject)
     {
-        T *pOld = pObject;
+        T *pOld = m_pObject;
         if (pOld != apObject) {
             if (apObject)
                 apObject->IncRefCount();
-            pObject = apObject;
+            m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
         }
     }
     ~NiPointer()
     {
-        if (pObject)
-            pObject->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
-    T *pObject;
+    T *m_pObject;
 };
 
 template <class T, class H> class BSPointerHandle : public H {
@@ -1537,13 +1537,13 @@ public:
             HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiindex];
             arSmartPointerOut.Set(static_cast<T *>(entry.pObject));
             if (!(entry.uiState & 0x4000000) || (entry.uiState & 0x3e00000) != uiage ||
-                (arSmartPointerOut.pObject->m_uiRefCount >> 11) != uiindex) {
+                (arSmartPointerOut.m_pObject->m_uiRefCount >> 11) != uiindex) {
                 arSmartPointerOut.Set(0);
                 arHandle.iBits = 0;
             }
         } else
             arSmartPointerOut.Set(0);
-        return arSmartPointerOut.pObject != 0;
+        return arSmartPointerOut.m_pObject != 0;
     }
 };
 
@@ -1729,10 +1729,10 @@ public:
 };
 
 struct CastEnchantmentClosure {
-    Actor *pThis;
-    BGSEquipIndex &rEquipIndex;
-    Actor *&rpTarget;
-    BGSObjectInstanceT<TESObjectWEAP> &rCurrentWeapon;
+    Actor *__this;
+    BGSEquipIndex &aEquipIndex;
+    Actor *&apTarget;
+    BGSObjectInstanceT<TESObjectWEAP> &currentWeapon;
 };
 extern int Actor_Combat_lambda_bfc5a609_operator_call(CastEnchantmentClosure *apClosure, EnchantmentItem *apEnch);
 
@@ -1770,8 +1770,8 @@ void Actor::CombatHit(Actor *apTarget, BGSEquipIndex aEquipIndex, Projectile *ap
             NiPointer<Actor> spvatsTarget;
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(spcommand->hTarget,
                                                                                   spvatsTarget);
-            if (spvatsAggressor.pObject && spvatsTarget.pObject && spvatsAggressor.pObject == this &&
-                spvatsTarget.pObject == apTarget)
+            if (spvatsAggressor.m_pObject && spvatsTarget.m_pObject && spvatsAggressor.m_pObject == this &&
+                spvatsTarget.m_pObject == apTarget)
                 hitData.SetVATSCommand(spcommand);
         }
     }
@@ -1952,11 +1952,11 @@ public:
     bool HasExtraLocked(uint8_t aeType) const
     {
         BSAutoReadLock lock(&ExtraRWLock);
-        return BaseList.HasExtra(aeType);
+        return ExtraData.HasExtra(aeType);
     }
 
     uint8_t pad00[8];
-    BaseExtraList BaseList;                  // +0x08
+    BaseExtraList ExtraData;                  // +0x08
     mutable BSReadWriteLock ExtraRWLock;     // +0x20
 };
 
@@ -1967,8 +1967,8 @@ public:
     {
     public:
         uint8_t pad00[0x10];
-        Stack* pNextStack;            // +0x10
-        ExtraDataList* pExtra;        // +0x18
+        Stack* spNextStack;            // +0x10
+        ExtraDataList* spExtra;        // +0x18
         uint32_t uiCount;             // +0x20
         uint16_t usFlags;             // +0x24
     };
@@ -1999,10 +1999,10 @@ BSContainer::ForEachResult GetCurrentWeaponHealthPctFunctor::operator()(const BG
     {
         // Q14: the slot index is kept as a 64-bit value and narrowed at the bit test; a 32-bit local changes the
         // register the temporary's release uses for the virtual table
-        const size_t uiSlot = BGSEquipType::GetEquipSlotIndex(BGSObjectInstance((TESForm*)pCurrentObject, arStack.pExtra->GetInstanceData()), pEquipSlot);
+        const size_t uiSlot = BGSEquipType::GetEquipSlotIndex(BGSObjectInstance((TESForm*)pCurrentObject, arStack.spExtra->GetInstanceData()), pEquipSlot);
         if (arStack.usFlags & (1 << static_cast<unsigned int>(uiSlot)))
         {
-            fHealth = arStack.pExtra->HasExtraLocked(0x25) ? ClampHealth(arStack.pExtra->GetHealthPerc(), 0.0f, 1.0f) : 1.0f;
+            fHealth = arStack.spExtra->HasExtraLocked(0x25) ? ClampHealth(arStack.spExtra->GetHealthPerc(), 0.0f, 1.0f) : 1.0f;
             eResult = BSContainer::FER_STOP;
         }
     }

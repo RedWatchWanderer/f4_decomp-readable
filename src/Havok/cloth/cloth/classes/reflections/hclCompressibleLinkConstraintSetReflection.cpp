@@ -68,23 +68,23 @@ hclCompressibleLinkConstraintSet::hclCompressibleLinkConstraintSet()
 
 // @f4 0x141dfa4a0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hclCompressibleLinkConstraintSet {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hclCompressibleLinkConstraintSet_Link {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_dtor_hclCompressibleLinkConstraintSet(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkArray_dtor_hclCompressibleLinkConstraintSet(hkArray_hclCompressibleLinkConstraintSet_Link* array) {
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 16);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 16);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_dtor_hclCompressibleLinkConstraintSet
 
@@ -108,25 +108,25 @@ extern "C" void hclConstraintSet_dtor(void* container);
 
 // The small container: element block, size and the packed capacity word.
 // src: reasoned name
-struct SmallContainer {
+struct hclCompressibleLinkConstraintSet {
     uint8_t m_pad00[0x20];
-    void* m_pData;        // +0x20
-    uint32_t m_size28;    // +0x28
-    uint32_t m_capacity2c;  // +0x2c (sign bit: inline storage)
+    void* m_links_m_data;        // +0x20
+    uint32_t m_links_m_size;    // +0x28
+    uint32_t m_links_m_capacityAndFlags;  // +0x2c (sign bit: inline storage)
 };
 
 // Frees the heap block and resets the container to its inline state.
 // src: reasoned name
-void ClearSmallContainer(SmallContainer* self)
+void ClearSmallContainer(hclCompressibleLinkConstraintSet* self)
 {
-    self->m_size28 = 0;
+    self->m_links_m_size = 0;
 
-    if ((int32_t)self->m_capacity2c >= 0)
-        hkContainerHeapAllocator_s_alloc.m_vtbl->Free(&hkContainerHeapAllocator_s_alloc, self->m_pData,
-                                   (uint32_t)(self->m_capacity2c & 0x3FFFFFFF) * 16);
+    if ((int32_t)self->m_links_m_capacityAndFlags >= 0)
+        hkContainerHeapAllocator_s_alloc.m_vtbl->Free(&hkContainerHeapAllocator_s_alloc, self->m_links_m_data,
+                                   (uint32_t)(self->m_links_m_capacityAndFlags & 0x3FFFFFFF) * 16);
 
-    self->m_pData = NULL;
-    self->m_capacity2c = 0x80000000;
+    self->m_links_m_data = NULL;
+    self->m_links_m_capacityAndFlags = 0x80000000;
 
     hclConstraintSet_dtor(self);
 }
@@ -166,9 +166,9 @@ struct ArrayAllocator;
 struct AllocatorVtable {void* slots[4];void (*FreeArray)(ArrayAllocator*,void*,unsigned);};
 struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigned size){vtable->FreeArray(this,data,size);}};
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
-struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
+struct hkArray_hclCompressibleLinkConstraintSet_Link {void* m_data;int m_size;unsigned m_capacityAndFlags;void release(unsigned elementSize){unsigned cap=m_capacityAndFlags;m_size=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(m_data,(cap&0x3fffffffu)*elementSize);m_data=0;m_capacityAndFlags=0x80000000u;}};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void blockFree(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};struct hclCompressibleLinkConstraintSet{void* vtable;unsigned short field08,size;unsigned field0c;void* field10;void* field18;ArrayStorage array;void hclConstraintSet_dtor();hclCompressibleLinkConstraintSet* hclCompressibleLinkConstraintSet_scalar_deleting_dtor(unsigned);};hclCompressibleLinkConstraintSet* hclCompressibleLinkConstraintSet::hclCompressibleLinkConstraintSet_scalar_deleting_dtor(unsigned flags){array.release(16);hclConstraintSet_dtor();if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->blockFree(this,bytes);}return this;}
+struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void blockFree(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};struct hclCompressibleLinkConstraintSet{void* vtable;unsigned short field08,size;unsigned field0c;void* m_name;void* field18;hkArray_hclCompressibleLinkConstraintSet_Link m_links;void hclConstraintSet_dtor();hclCompressibleLinkConstraintSet* hclCompressibleLinkConstraintSet_scalar_deleting_dtor(unsigned);};hclCompressibleLinkConstraintSet* hclCompressibleLinkConstraintSet::hclCompressibleLinkConstraintSet_scalar_deleting_dtor(unsigned flags){m_links.release(16);hclConstraintSet_dtor();if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->blockFree(this,bytes);}return this;}
 }   // namespace ns_hclCompressibleLinkConstraintSet_scalar_deleting_dtor
 
 // @f4 0x141dfa670  Havok/common/base/container/array/hkarray.inl:169
@@ -182,23 +182,23 @@ struct hkMemoryAllocator
     virtual void bufFree(void* buffer, uint32_t bytes);
 };
 
-struct BlockArray
+struct hkArrayBase_hclCompressibleLinkConstraintSet_Link
 {
-    void* entries;
-    uint32_t count;
-    int32_t capacityAndFlags;
+    void* m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 
     void hkArrayBase_hclCompressibleLinkConstraintSet_Link_clearAndDeallocate(hkMemoryAllocator* allocator);
 };
 
-void BlockArray::hkArrayBase_hclCompressibleLinkConstraintSet_Link_clearAndDeallocate(hkMemoryAllocator* alloc)
+void hkArrayBase_hclCompressibleLinkConstraintSet_Link::hkArrayBase_hclCompressibleLinkConstraintSet_Link_clearAndDeallocate(hkMemoryAllocator* alloc)
 {
-    int32_t capacity = capacityAndFlags;
-    count = 0;
+    int32_t capacity = m_capacityAndFlags;
+    m_size = 0;
     if (capacity >= 0)
-        alloc->bufFree(entries, (capacity & 0x3fffffffu) * 16u);
-    entries = 0;
-    capacityAndFlags = static_cast<int32_t>(0x80000000);
+        alloc->bufFree(m_data, (capacity & 0x3fffffffu) * 16u);
+    m_data = 0;
+    m_capacityAndFlags = static_cast<int32_t>(0x80000000);
 }
 }   // namespace ns_hkArrayBase_hclCompressibleLinkConstraintSet_Link_clearAndDeallocate
 
@@ -215,24 +215,24 @@ struct hkMemoryAllocator
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct InlineArrayStorage
+struct hkArray_hclCompressibleLinkConstraintSet_Link
 {
-    void* entries;
-    uint32_t count;
-    int32_t capacityAndFlags;
+    void* m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSet(InlineArrayStorage* array)
+void hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSet(hkArray_hclCompressibleLinkConstraintSet_Link* array)
 {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->count = 0;
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0)
     {
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(array->entries, (static_cast<uint32_t>(capacityAndFlags) & 0x3fffffffu) * 16u);
+        allocator->bufFree(array->m_data, (static_cast<uint32_t>(capacityAndFlags) & 0x3fffffffu) * 16u);
     }
-    array->entries = 0;
-    array->capacityAndFlags = INT_MIN;
+    array->m_data = 0;
+    array->m_capacityAndFlags = INT_MIN;
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSet
 

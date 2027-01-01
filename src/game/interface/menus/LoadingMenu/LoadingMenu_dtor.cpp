@@ -27,7 +27,7 @@ class NiAVObject {
 public:
     virtual ~NiAVObject();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 };
 class BSInputEventUser { public: virtual ~BSInputEventUser(); };
 class GameMenuBase : public SWFToCodeFunctionHandler, public BSInputEventUser {
@@ -74,11 +74,11 @@ struct ModelDB {
 extern ModelDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 extern void BSResource_EntryBucketQueue_Process_lambda_73303f84(ReleaseQueue*, ModelCache**);
 struct ModelHandle {
-    void* entry;
+    void* pEntry;
     ~ModelHandle() {
-        if (entry) {
+        if (pEntry) {
             ModelDB* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-            void* releasing = entry;
+            void* releasing = pEntry;
             if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(releasing)) {
                 db->cache.releases.Push(releasing, 511);
             }
@@ -123,7 +123,7 @@ LoadingMenu::~LoadingMenu()
         NiAVObject* previous = LoadingMenu_spModel;
         if (previous) {
             LoadingMenu_spModel = 0;
-            if (_InterlockedDecrement(&previous->refCount) == 0)
+            if (_InterlockedDecrement(&previous->m_uiRefCount) == 0)
                 previous->DeleteThis();
         }
     }

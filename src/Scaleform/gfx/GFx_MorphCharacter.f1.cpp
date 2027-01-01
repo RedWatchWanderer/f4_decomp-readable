@@ -49,12 +49,12 @@ class MorphCharacterDef
 public:
     virtual Render::Rect<float> GetBoundsLocal(float morphRatio) const;
     char pad[0x18];
-    ShapeData_x* pShape; // 0x20
+    ShapeData_x* pShapeMeshProvider; // 0x20
 };
 
 Render::Rect<float> MorphCharacterDef::GetBoundsLocal(float morphRatio) const
 {
-    return pShape->Provider.GetBounds(Render::Matrix2x4<float>(), morphRatio, 0, 0);
+    return pShapeMeshProvider->Provider.GetBounds(Render::Matrix2x4<float>(), morphRatio, 0, 0);
 }
 
 } }

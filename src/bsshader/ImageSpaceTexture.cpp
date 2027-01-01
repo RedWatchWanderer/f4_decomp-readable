@@ -1363,20 +1363,20 @@ public:
     uint64_t m_pkPrev;
     uint64_t m_pkNext;
     uint64_t spStream_pPtr;
-    BSGraphics::Texture* rendererTexture;  // 38
+    BSGraphics::Texture* pRendererTexture;  // 38
 };
 
 // A texture bound for an image-space shader: a render target, a depth or stencil buffer, or a plain texture.
 class ImageSpaceTexture
 {
 public:
-    bool isRenderTarget;                        // 00
-    NiTexture* texture;                         // 08
-    int renderTarget;                           // 10
-    int depthBuffer;                            // 14
-    int stencilBuffer;                          // 18
-    BSGraphics::TextureFilterMode filterMode;   // 1C
-    BSGraphics::TextureAddressMode addressMode; // 20
+    bool bForceAniso;                        // 00
+    NiTexture* pTexture;                         // 08
+    int iRenderTarget;                           // 10
+    int iDepthBuffer;                            // 14
+    int iStencilBuffer;                          // 18
+    BSGraphics::TextureFilterMode iFilterMode;   // 1C
+    BSGraphics::TextureAddressMode iClampMode; // 20
 
     void SetToDevice(uint32_t slot);
 };
@@ -1384,15 +1384,15 @@ public:
 // src: PC_PDB_2019 0x1428cdad0
 void ImageSpaceTexture::SetToDevice(uint32_t auiStage)
 {
-    BSGraphics_gRenderer.SetTextureMode(auiStage, addressMode, filterMode);
-    if (renderTarget >= 0) {
-        BSGraphics_gRenderTargetManager.SetTextureRenderTarget(auiStage, renderTarget, false);
-    } else if (depthBuffer >= 0) {
-        BSGraphics_gRenderTargetManager.SetTextureDepth(auiStage, depthBuffer);
-    } else if (stencilBuffer >= 0) {
-        BSGraphics_gRenderTargetManager.SetTextureStencil(auiStage, stencilBuffer);
+    BSGraphics_gRenderer.SetTextureMode(auiStage, iClampMode, iFilterMode);
+    if (iRenderTarget >= 0) {
+        BSGraphics_gRenderTargetManager.SetTextureRenderTarget(auiStage, iRenderTarget, false);
+    } else if (iDepthBuffer >= 0) {
+        BSGraphics_gRenderTargetManager.SetTextureDepth(auiStage, iDepthBuffer);
+    } else if (iStencilBuffer >= 0) {
+        BSGraphics_gRenderTargetManager.SetTextureStencil(auiStage, iStencilBuffer);
     } else {
-        BSGraphics_gRenderer.SetTexture(auiStage, texture->rendererTexture);
+        BSGraphics_gRenderer.SetTexture(auiStage, pTexture->pRendererTexture);
     }
 }
 }   // namespace ns_ImageSpaceTexture_SetToDevice
@@ -1514,7 +1514,7 @@ extern unsigned char BSGraphics_gRenderer[];
 
 struct NiTexture {
     uint8_t pad0[0x38];
-    void* ptr38;
+    void* pRendererTexture;
 };
 
 struct ImageSpaceTexture {
@@ -1557,7 +1557,7 @@ void ImageSpaceTexture::SetVSTextureToDevice(uint32_t auiStage)
         BSGraphics_RenderTargetManager_SetVSTextureDepthStencil(BSGraphics_gRenderTargetManager, auiStage, iDepthBuffer);
         return;
     }
-    BSGraphics_Renderer_SetVSTexture(BSGraphics_gRenderer, auiStage, pTexture->ptr38);
+    BSGraphics_Renderer_SetVSTexture(BSGraphics_gRenderer, auiStage, pTexture->pRendererTexture);
 }
 }   // namespace ns_ImageSpaceTexture_SetVSTextureToDevice
 
@@ -1641,37 +1641,37 @@ struct Object;
 
 struct Arg1
 {
-	unsigned char u0;
+	unsigned char bForceAniso;
 	char pad01[0x7];
-	unsigned __int64 u8;
-	unsigned int u10;
-	unsigned int u14;
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
+	unsigned __int64 pTexture;
+	unsigned int iRenderTarget;
+	unsigned int iDepthBuffer;
+	unsigned int iStencilBuffer;
+	unsigned int iFilterMode;
+	unsigned int iClampMode;
 };
 
 struct Object
 {
-	unsigned char u0;
+	unsigned char bForceAniso;
 	char pad01[0x7];
-	unsigned __int64 u8;
-	unsigned int u10;
-	unsigned int u14;
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
+	unsigned __int64 pTexture;
+	unsigned int iRenderTarget;
+	unsigned int iDepthBuffer;
+	unsigned int iStencilBuffer;
+	unsigned int iFilterMode;
+	unsigned int iClampMode;
 };
 
 Object* ImageSpaceTexture_operator_assign(Object* apThis, Arg1* aTex)
 {
-	apThis->u0 = (unsigned char)aTex->u0;
-	apThis->u10 = aTex->u10;
-	apThis->u14 = aTex->u14;
-	apThis->u18 = aTex->u18;
-	apThis->u8 = aTex->u8;
-	apThis->u1c = aTex->u1c;
-	apThis->u20 = aTex->u20;
+	apThis->bForceAniso = (unsigned char)aTex->bForceAniso;
+	apThis->iRenderTarget = aTex->iRenderTarget;
+	apThis->iDepthBuffer = aTex->iDepthBuffer;
+	apThis->iStencilBuffer = aTex->iStencilBuffer;
+	apThis->pTexture = aTex->pTexture;
+	apThis->iFilterMode = aTex->iFilterMode;
+	apThis->iClampMode = aTex->iClampMode;
 	return apThis;
 }
 

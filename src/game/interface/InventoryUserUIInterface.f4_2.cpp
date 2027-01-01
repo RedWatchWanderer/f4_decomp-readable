@@ -37,14 +37,14 @@ public:
 struct BGSObjectInstance {
     ~BGSObjectInstance()
     {
-        TBO_InstanceData* held = unk08;
+        TBO_InstanceData* held = spInstanceData;
         if (held && !_InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount))) {
             held->DeleteThis(1);
         }
     }
 
     uint64_t pObject;
-    TBO_InstanceData* unk08;
+    TBO_InstanceData* spInstanceData;
 };
 
 void BGSObjectInstance_ctor_TESForm(BGSObjectInstance* value, uint64_t source, int32_t flags);
@@ -62,37 +62,37 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(Unknown_Allocator* allocator);
 
 // A small array kept on the stack.
-struct Unknown_Array {
-    Unknown_Array()
+struct BSTSmallArray_unsigned_int_4 {
+    BSTSmallArray_unsigned_int_4()
     {
-        allocator.capacity = 0;
-        allocator.local = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.local = 1;
         BSTArrayBase_ctor(&base);
     }
-    ~Unknown_Array()
+    ~BSTSmallArray_unsigned_int_4()
     {
-        if (allocator.local || allocator.data) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+        if (ExtendedBuffer.local || ExtendedBuffer.data) {
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    Unknown_Allocator allocator;
+    Unknown_Allocator ExtendedBuffer;
     BSTArrayBase base;
 };
 
 // Points at the array being collected into.
 struct Unknown_Collector {
-    Unknown_Array* array;
+    BSTSmallArray_unsigned_int_4* stackDataA;
 };
 
 // The arguments of the visit at 0x140af6c80.
 struct Unknown_Visit {
-    InventoryUserUIInterfaceEntry* key;
-    int32_t* unk08;
-    int32_t* unk10;
-    Unknown_Collector* collector;
+    InventoryUserUIInterfaceEntry* __this;
+    int32_t* uiourStackID;
+    int32_t* uiitemStackID;
+    Unknown_Collector* arFunctor;
 };
 
 void BGSInventoryItem_ForEachStack_lambda_fcae2324(BGSInventoryItem* entry, Unknown_Visit* visit);
@@ -335,7 +335,7 @@ public:
     virtual void SetRefraction();
     virtual void GetAcrobatics();
     virtual void Get3DUpdateFlag();
-    virtual void DropObject(uint32_t* result, BGSObjectInstance* value, Unknown_Array* array, int32_t unk20, void* unk28, void* unk30);
+    virtual void DropObject(uint32_t* result, BGSObjectInstance* value, BSTSmallArray_unsigned_int_4* array, int32_t unk20, void* unk28, void* unk30);
 };
 
 extern PlayerCharacter* pPlayer_2;
@@ -348,18 +348,18 @@ void InventoryUserUIInterfaceEntry::InventoryUserUIInterfaceEntry_DropItem(unsig
     int32_t second;
     BGSInventoryItem* entry = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, key);
     if (entry) {
-        Unknown_Array stackDataA;
+        BSTSmallArray_unsigned_int_4 stackDataA;
         Unknown_Collector collector;
-        collector.array = &stackDataA;
+        collector.stackDataA = &stackDataA;
         BGSInventoryItem* found = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, key);
         if (found) {
             first = 0;
             second = 0;
             Unknown_Visit visit;
-            visit.key = key;
-            visit.unk08 = &first;
-            visit.unk10 = &second;
-            visit.collector = &collector;
+            visit.__this = key;
+            visit.uiourStackID = &first;
+            visit.uiitemStackID = &second;
+            visit.arFunctor = &collector;
             BGSInventoryItem_ForEachStack_lambda_fcae2324(found, &visit);
         }
         BGSObjectInstance built;
@@ -380,12 +380,12 @@ extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 
 // A BSTSmartPointer<ExtraDataList>.
-class Unknown_ExtraPtr {
+class BSTSmartPointer_ExtraDataList {
 public:
-    ExtraDataList& operator*() const { return *pObject; }
-    ExtraDataList* operator->() const { return pObject; }
+    ExtraDataList& operator*() const { return *pPtr; }
+    ExtraDataList* operator->() const { return pPtr; }
 
-    ExtraDataList* pObject;
+    ExtraDataList* pPtr;
 };
 
 class TESBoundObject;
@@ -398,9 +398,9 @@ public:
     public:
         virtual ~Stack();
 
-        uint32_t refCount;
+        uint32_t uiRefCount;
         Stack* spNextStack;
-        Unknown_ExtraPtr spExtra;
+        BSTSmartPointer_ExtraDataList spExtra;
         uint32_t uiCount;
         uint16_t usFlags;
     };
@@ -461,15 +461,15 @@ class Unknown_Indices {
 public:
     Unknown_Indices()
     {
-        allocator.capacity = 0;
-        allocator.local = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.local = 1;
         BSTArrayBase_ctor(&base);
     }
     Unknown_Indices(const Unknown_Indices& other) { BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_ctor_HUDQuickContainerDataModel(this, &other); }
     ~Unknown_Indices()
     {
-        if (allocator.local || allocator.heap) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+        if (ExtendedBuffer.local || ExtendedBuffer.heap) {
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
@@ -478,10 +478,10 @@ public:
     uint16_t* GetData()
     {
         uint16_t* pData;
-        if (allocator.local) {
-            pData = reinterpret_cast<uint16_t*>(allocator.localData);
+        if (ExtendedBuffer.local) {
+            pData = reinterpret_cast<uint16_t*>(ExtendedBuffer.localData);
         } else {
-            pData = allocator.heap;
+            pData = ExtendedBuffer.heap;
         }
         return pData;
     }
@@ -490,23 +490,23 @@ public:
     {
         Unknown_SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable;
-        functor.allocator = &allocator;
-        uint32_t at = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, sizeof(uint16_t));
+        functor.allocator = &ExtendedBuffer;
+        uint32_t at = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), ExtendedBuffer.capacity, sizeof(uint16_t));
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         if (at != 0xffffffff) {
             new (GetData() + at) uint16_t(value);
         }
     }
 
-    Unknown_SmallAllocator allocator;
+    Unknown_SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 };
 
 // A stack and the indices of the stacks that show as one entry.
 // src: PC_PDB_2019 BSTTuple<BGSInventoryItem::Stack const *,BSTSmallArray<unsigned short,4> >
-struct Unknown_Entry {
-    Unknown_Entry() {}
-    Unknown_Entry(const Unknown_Entry& other) : first(other.first), second(other.second) {}
+struct BSTTuple {
+    BSTTuple() {}
+    BSTTuple(const BSTTuple& other) : first(other.first), second(other.second) {}
 
     const BGSInventoryItem::Stack* first;
     Unknown_Indices second;
@@ -515,8 +515,8 @@ struct Unknown_Entry {
 // A position in the entry array.
 class Unknown_Iterator {
 public:
-    explicit Unknown_Iterator(Unknown_Entry* item) : item(item) {}
-    Unknown_Entry& operator*() const { return *item; }
+    explicit Unknown_Iterator(BSTTuple* item) : item(item) {}
+    BSTTuple& operator*() const { return *item; }
     Unknown_Iterator& operator++()
     {
         ++item;
@@ -524,42 +524,42 @@ public:
     }
     bool operator!=(const Unknown_Iterator& other) const { return item != other.item; }
 
-    Unknown_Entry* item;
+    BSTTuple* item;
 };
 
 // A BSScrapArray of entries.
 class Unknown_Array : public BSScrapArrayAllocator, public BSTArrayBase {
 public:
-    Unknown_Entry* begin()
+    BSTTuple* begin()
     {
-        Unknown_Entry* first;
+        BSTTuple* first;
         if (size == 0) {
             first = nullptr;
         } else {
-            first = static_cast<Unknown_Entry*>(pBuffer);
+            first = static_cast<BSTTuple*>(pBuffer);
         }
         return first;
     }
-    Unknown_Entry* end()
+    BSTTuple* end()
     {
-        Unknown_Entry* last;
+        BSTTuple* last;
         if (size == 0) {
             last = nullptr;
         } else {
-            last = static_cast<Unknown_Entry*>(pBuffer) + size;
+            last = static_cast<BSTTuple*>(pBuffer) + size;
         }
         return last;
     }
 
-    void Add(const Unknown_Entry& item)
+    void Add(const BSTTuple& item)
     {
         Unknown_ScrapFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         functor.allocator = this;
-        uint32_t at = AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), uiBufferSize, sizeof(Unknown_Entry));
+        uint32_t at = AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), uiBufferSize, sizeof(BSTTuple));
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         if (at != 0xffffffff) {
-            new (static_cast<Unknown_Entry*>(pBuffer) + at) Unknown_Entry(item);
+            new (static_cast<BSTTuple*>(pBuffer) + at) BSTTuple(item);
         }
     }
 };
@@ -580,29 +580,29 @@ struct Unknown {
     // src: PC_PDB_2019 0x140af4380 (a lambda's operator())
     ForEachResult InventoryUserUIInterface_lambda_35531029_operator_call(const BGSInventoryItem::Stack& arStack) const;
 
-    Unknown_Array& entries;
-    uint16_t& index;
-    void* unk10;
+    Unknown_Array& processedStacksA;
+    uint16_t& uistackID;
+    void* arValidationFunc;
     const BGSInventoryItem& item;
 };
 
 ForEachResult Unknown::InventoryUserUIInterface_lambda_35531029_operator_call(const BGSInventoryItem::Stack& arStack) const
 {
     bool found = false;
-    for (auto& entry : entries) {        if (!arStack.spExtra->CompareListForUI(*entry.first->spExtra)) {
-            entry.second.Add(index);
+    for (auto& entry : processedStacksA) {        if (!arStack.spExtra->CompareListForUI(*entry.first->spExtra)) {
+            entry.second.Add(uistackID);
             found = true;
         }
     }
     if (!found) {
         const BGSInventoryItem& rItem = item;
-        if (IsValidStack(rItem, index)) {
-            Unknown_Entry newEntryInfo;
+        if (IsValidStack(rItem, uistackID)) {
+            BSTTuple newEntryInfo;
             newEntryInfo.first = &arStack;
-            newEntryInfo.second.Add(index);
-            entries.Add(newEntryInfo);
+            newEntryInfo.second.Add(uistackID);
+            processedStacksA.Add(newEntryInfo);
         }
-    }    ++index;
+    }    ++uistackID;
     return FOR_EACH_CONTINUE;
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_35531029_operator_call

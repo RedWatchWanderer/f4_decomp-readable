@@ -538,7 +538,7 @@ public:
 
     uint64_t m_refCountAndPad08;
     uint64_t m_unk10;
-    uint32_t m_unk18;
+    uint32_t Leading;
     uint32_t Flags;
 
     bool IsItalic() const { return (Flags & 1) != 0; }
@@ -556,11 +556,11 @@ private:
 
     uint64_t m_vtable;
     uint64_t m_refCountAndLib;
-    uint64_t m_unk10;
+    uint64_t pLib;
     Render::Font* pFont;
     void* pBinding;
-    uint64_t m_fontKey0;
-    uint64_t m_fontKey1;
+    uint64_t FontKey_pKeyInterface;
+    uint64_t FontKey_hKeyData;
     int16_t LowerCaseTop;
     int16_t UpperCaseTop;
 };

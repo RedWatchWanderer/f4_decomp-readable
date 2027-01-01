@@ -166,7 +166,7 @@ struct Object;
 struct Object
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* pFeaturedItemMessage; // +0x8
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -177,7 +177,7 @@ void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSFeaturedItemMessage_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
 {
-    apArg1->m8 = 0;
+    apArg1->pFeaturedItemMessage = 0;
     apArg1->m0 = BaseFormComponent_vftable;
     if ((apArg2 & 1) != 0)
     {

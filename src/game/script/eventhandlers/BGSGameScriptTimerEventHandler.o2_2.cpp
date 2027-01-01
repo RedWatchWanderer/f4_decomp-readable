@@ -188,13 +188,13 @@ namespace GameScript
         struct WaitingTimer
         {
             WaitingTimer(unsigned int auiTargetTime, unsigned int auiStackID, BSScript::IVirtualMachine* apVM)
-                : uiTargetTime(auiTargetTime), uiStackID(auiStackID), spVM(apVM)
+                : uiTargetTime(auiTargetTime), uiStackID(auiStackID), pVM(apVM)
             {
             }
 
             unsigned int uiTargetTime;                              // 00 (field names are guesses)
             unsigned int uiStackID;                                 // 04
-            BSTSmartPointer<BSScript::IVirtualMachine> spVM;        // 08
+            BSTSmartPointer<BSScript::IVirtualMachine> pVM;        // 08
         };
 
         virtual ~TimerEventHandler();
@@ -414,13 +414,13 @@ namespace GameScript
         struct WaitingTimer
         {
             WaitingTimer(unsigned int auiTargetTime, unsigned int auiStackID, BSScript::IVirtualMachine* apVM)
-                : uiTargetTime(auiTargetTime), uiStackID(auiStackID), spVM(apVM)
+                : uiTargetTime(auiTargetTime), uiStackID(auiStackID), pVM(apVM)
             {
             }
 
             unsigned int uiTargetTime;                              // 00 (field names are guesses)
             unsigned int uiStackID;                                 // 04
-            BSTSmartPointer<BSScript::IVirtualMachine> spVM;        // 08
+            BSTSmartPointer<BSScript::IVirtualMachine> pVM;        // 08
         };
 
         virtual ~TimerEventHandler();
@@ -644,13 +644,13 @@ namespace GameScript
         struct WaitingTimer
         {
             WaitingTimer(unsigned int auiTargetTime, unsigned int auiStackID, BSScript::IVirtualMachine* apVM)
-                : uiTargetTime(auiTargetTime), uiStackID(auiStackID), spVM(apVM)
+                : uiTargetTime(auiTargetTime), uiStackID(auiStackID), pVM(apVM)
             {
             }
 
             unsigned int uiTargetTime;                              // 00 (field names are guesses)
             unsigned int uiStackID;                                 // 04
-            BSTSmartPointer<BSScript::IVirtualMachine> spVM;        // 08
+            BSTSmartPointer<BSScript::IVirtualMachine> pVM;        // 08
         };
 
         virtual ~TimerEventHandler();
@@ -934,7 +934,7 @@ namespace GameScript
         {
             unsigned int uiTargetTime;
             unsigned int uiStackID;
-            BSTSmartPointer<BSScript::IVirtualMachine> spVM;
+            BSTSmartPointer<BSScript::IVirtualMachine> pVM;
         };
 
         struct ScriptTimerCompare
@@ -1237,7 +1237,7 @@ namespace GameScript
         {
             unsigned int uiTargetTime;
             unsigned int uiStackID;
-            BSTSmartPointer<BSScript::IVirtualMachine> spVM;
+            BSTSmartPointer<BSScript::IVirtualMachine> pVM;
         };
 
         struct ScriptTimerCompare

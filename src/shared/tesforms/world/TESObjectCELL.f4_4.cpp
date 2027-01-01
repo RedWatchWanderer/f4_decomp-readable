@@ -43,7 +43,7 @@ public:
   V4(80) V4(81) V4(82)
   virtual NiAVObject *Get3D() const;   // 0x8c
 
-  TESFileArray* pSourceFiles;
+  TESFileArray* SourceFiles;
   uint32_t iFormFlags;
   uint32_t iFormID;
   char pad18[8];

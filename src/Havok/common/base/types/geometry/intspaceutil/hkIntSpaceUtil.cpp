@@ -19,10 +19,10 @@ public:
     void set(const hkAabb& aabb);
 
 private:
-    hkVector4f m_offsetLow;
-    hkVector4f m_offsetHigh;
-    hkVector4f m_scale;
-    hkVector4f m_inverseScale;
+    hkVector4f m_bitOffsetLow;
+    hkVector4f m_bitOffsetHigh;
+    hkVector4f m_bitScale;
+    hkVector4f m_bitScaleInv;
     hkAabb m_aabb;
 };
 
@@ -39,14 +39,14 @@ void hkIntSpaceUtil::set(const hkAabb& aabb)
     hkVector4f cellSize;
     cellSize.setMul(hkSimdFloat32::fromFloat(cells), range);
     cells = 32767.0f;
-    m_scale.setMul(hkSimdFloat32::fromFloat(cells), inverseRange);
-    m_offsetLow.setNeg<4>(aabb.m_min);
-    m_offsetHigh.setAdd(cellSize, m_offsetLow);
-    m_scale.zeroComponent<3>();
-    m_offsetLow.zeroComponent<3>();
-    m_offsetHigh.zeroComponent<3>();
-    m_inverseScale.setReciprocal4(m_scale);
-    m_inverseScale.zeroComponent<3>();
+    m_bitScale.setMul(hkSimdFloat32::fromFloat(cells), inverseRange);
+    m_bitOffsetLow.setNeg<4>(aabb.m_min);
+    m_bitOffsetHigh.setAdd(cellSize, m_bitOffsetLow);
+    m_bitScale.zeroComponent<3>();
+    m_bitOffsetLow.zeroComponent<3>();
+    m_bitOffsetHigh.zeroComponent<3>();
+    m_bitScaleInv.setReciprocal4(m_bitScale);
+    m_bitScaleInv.zeroComponent<3>();
 }
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")

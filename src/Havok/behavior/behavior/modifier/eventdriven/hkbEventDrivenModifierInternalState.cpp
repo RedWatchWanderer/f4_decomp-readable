@@ -43,14 +43,14 @@ struct hkbEventDrivenModifierRecord
 struct hkbEventDrivenModifier
 {
     char pad00[0x69];
-    unsigned char value;
+    unsigned char m_isActive;
 
     void getInternalState(hkbEventDrivenModifierRecord* out) const;
 };
 
 void hkbEventDrivenModifier::getInternalState(hkbEventDrivenModifierRecord* internalStateOut) const
 {
-    internalStateOut->value = value;
+    internalStateOut->value = m_isActive;
 }
 }   // namespace ns_hkbEventDrivenModifier_getInternalState
 
@@ -66,14 +66,14 @@ struct hkbEventDrivenModifierRecord
 struct hkbEventDrivenModifier
 {
     char pad00[0x69];
-    unsigned char value;
+    unsigned char m_isActive;
 
     void setInternalState(const hkbEventDrivenModifierRecord* in);
 };
 
 void hkbEventDrivenModifier::setInternalState(const hkbEventDrivenModifierRecord* internalStateIn)
 {
-    value = internalStateIn->value;
+    m_isActive = internalStateIn->value;
 }
 }   // namespace ns_hkbEventDrivenModifier_setInternalState
 
@@ -83,14 +83,14 @@ struct Object;
 struct Object
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
 };
 
 extern unsigned char hkbEventDrivenModifierInternalState_vftable[];
 
 Object* hkbEventDrivenModifierInternalState_ctor(Object* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkbEventDrivenModifierInternalState_vftable;
     return apArg1;
 }

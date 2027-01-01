@@ -75,16 +75,16 @@ void* hkTrackerTypeTreeParser_parseType_char(const char* text, Context* context)
 
 struct StringRange
 {
-    const char* begin;   // 00
-    const char* end;     // 08
+    const char* m_start;   // 00
+    const char* m_end;     // 08
 };
 
 void* hkTrackerTypeTreeParser_parseType_hkSubString(const StringRange& range, Context* context)
 {
-    int size = (int)(range.end - range.begin) + 1;
+    int size = (int)(range.m_end - range.m_start) + 1;
     char* text = LocalHkAllocateStack<char>(size);
-    hkString_strNcpy(text, range.begin, (int)(range.end - range.begin));
-    text[(int)(range.end - range.begin)] = 0;
+    hkString_strNcpy(text, range.m_start, (int)(range.m_end - range.m_start));
+    text[(int)(range.m_end - range.m_start)] = 0;
     void* result = hkTrackerTypeTreeParser_parseType_char(text, context);
     LocalHkDeallocateStack(text, size);
     return result;
@@ -101,16 +101,16 @@ struct Pair
 struct Entry
 {
     uint64_t key;               // 0x00
-    Pair pair;        // 0x08
+    Pair m_string;        // 0x08
 };
 
 struct List
 {
-    List() throw() : count(0) {}
+    List() throw() : m_numTokens(0) {}
 
-    int count;                  // 0x00
+    int m_numTokens;                  // 0x00
     int pad04;
-    Entry entries[64];    // 0x08
+    Entry m_tokens[64];    // 0x08
 };
 
 struct QueryResult
@@ -121,8 +121,8 @@ struct QueryResult
 
 struct Range
 {
-    Entry* current;
-    Entry* last;
+    Entry* m_start;
+    Entry* m_end;
 };
 
 struct Owner;
@@ -138,11 +138,11 @@ void* hkTrackerTypeTreeParser_parseNewType(Owner* owner, void* key)
     if (!query.ok)
         return 0;
     Range range;
-    range.current = &list.entries[0];
-    range.last = list.entries + list.count - 1;
+    range.m_start = &list.m_tokens[0];
+    range.m_end = list.m_tokens + list.m_numTokens - 1;
     void* found = hkTrackerTypeTreeParser_parseType_TokenRange(&range, key);
     void* result = 0;
-    if (range.current == range.last)
+    if (range.m_start == range.m_end)
         result = found;
     return result;
 }
@@ -419,15 +419,15 @@ hkBool __cdecl hkTrackerTypeTreeParser::_parseTokens(const hkSubString& str, Tok
 
 // @f4 0x141ac69a0  Havok/common/base/reflection/typetree/hkTrackerTypeTreeParser.cpp:463
 struct MatchResult {
-    bool equal;
-    MatchResult(bool value) : equal(value) {}
-    operator bool() const { return equal; }
+    bool m_bool;
+    MatchResult(bool value) : m_bool(value) {}
+    operator bool() const { return m_bool; }
 };
 
 
 struct TypeName {
-    const char* begin;
-    const char* end;
+    const char* m_start;
+    const char* m_end;
     MatchResult hkSubString_operator_eq_char(const char*) const;
 };
 
@@ -438,9 +438,9 @@ enum BuiltinType {
 
 BuiltinType hkTrackerTypeTreeParser_calcBuiltInType(const TypeName* name)
 {
-    int length = static_cast<int>(name->end - name->begin);
+    int length = static_cast<int>(name->m_end - name->m_start);
     if (length > 0) {
-        switch (*name->begin) {
+        switch (*name->m_start) {
         case 'f': {
             if (name->hkSubString_operator_eq_char("float")) return Float32;
             break;
@@ -462,7 +462,7 @@ BuiltinType hkTrackerTypeTreeParser_calcBuiltInType(const TypeName* name)
             break;
         }
         case 'h': {
-            if (length < 2 || name->begin[1] != 'k') break;
+            if (length < 2 || name->m_start[1] != 'k') break;
             if (name->hkSubString_operator_eq_char("hkUint8")) return Unsigned8;
             if (name->hkSubString_operator_eq_char("hkInt8")) return Signed8;
             if (name->hkSubString_operator_eq_char("hkUint16")) return Unsigned16;
@@ -602,23 +602,23 @@ extern "C" void hkTrackerTypeTreeParser_parseTerminalType_UndoPlaceHolders_addPl
 
 // @f4 0x141ac7620  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkTrackerTypeTreeNode_hkContainerTempAllocator_dtor {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hkTrackerTypeTreeNode__ptr_hkContainerTempAllocator {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerTempAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hkTrackerTypeTreeNode_hkContainerTempAllocator_dtor(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkArray_hkTrackerTypeTreeNode_hkContainerTempAllocator_dtor(hkArray_hkTrackerTypeTreeNode__ptr_hkContainerTempAllocator* array) {
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerTempAllocator_s_alloc[4](&hkContainerTempAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 8);
+        hkContainerTempAllocator_s_alloc[4](&hkContainerTempAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 8);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_hkTrackerTypeTreeNode_hkContainerTempAllocator_dtor
 
@@ -632,19 +632,19 @@ struct hkMemoryAllocator {
     virtual void bufAlloc();
     virtual void bufFree(void*, int);
 };
-struct Array {
-    Element* data;
-    int count;
-    int capacity;
+struct hkArrayBase_hkTrackerTypeTreeNode__ptr {
+    Element* m_data;
+    int m_size;
+    int m_capacityAndFlags;
     void hkArrayBase_hkTrackerTypeTreeNode_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hkTrackerTypeTreeNode_clearAndDeallocate(hkMemoryAllocator& alloc) {
-    count = 0;
-    if ((capacity & 0x80000000) == 0)
-        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
-    data = 0;
-    capacity = 0x80000000;
+void hkArrayBase_hkTrackerTypeTreeNode__ptr::hkArrayBase_hkTrackerTypeTreeNode_clearAndDeallocate(hkMemoryAllocator& alloc) {
+    m_size = 0;
+    if ((m_capacityAndFlags & 0x80000000) == 0)
+        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArrayBase_hkTrackerTypeTreeNode_clearAndDeallocate
 
@@ -657,14 +657,14 @@ template<class T> inline void ConstructWithCopy(T* destination, int count, const
 }
 struct Allocator;
 extern void hkArrayUtil_reserveMore(Allocator&, void*, int);
-struct Array {
- Element* data; int count; int capacity;
+struct hkArrayBase_hkTrackerTypeTreeNode__ptr {
+ Element* m_data; int m_size; int m_capacityAndFlags;
  void hkArrayBase_hkTrackerTypeTreeNode_pushBack(Allocator& allocator, const Element& value);
 };
-void Array::hkArrayBase_hkTrackerTypeTreeNode_pushBack(Allocator& alloc, const Element& t) {
- if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
- ConstructWithCopy(data+count,1,t);
- ++count;
+void hkArrayBase_hkTrackerTypeTreeNode__ptr::hkArrayBase_hkTrackerTypeTreeNode_pushBack(Allocator& alloc, const Element& t) {
+ if(m_size==(m_capacityAndFlags&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
+ ConstructWithCopy(m_data+m_size,1,t);
+ ++m_size;
 }
 }   // namespace ns_hkArrayBase_hkTrackerTypeTreeNode_pushBack
 
@@ -680,26 +680,26 @@ struct hkMemoryAllocator
 };
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
-struct HandleArray
+struct hkArray_hkTrackerTypeTreeNode__ptr_hkContainerTempAllocator
 {
-    uint64_t* entries;
-    int32_t count;
-    int32_t capacityAndFlags;
+    uint64_t* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 
     void hkArray_clearAndDeallocate_hkTrackerTypeTreeNode();
 };
 
-void HandleArray::hkArray_clearAndDeallocate_hkTrackerTypeTreeNode()
+void hkArray_hkTrackerTypeTreeNode__ptr_hkContainerTempAllocator::hkArray_clearAndDeallocate_hkTrackerTypeTreeNode()
 {
-    const int32_t capacity = capacityAndFlags;
-    count = 0;
+    const int32_t capacity = m_capacityAndFlags;
+    m_size = 0;
     if (capacity >= 0)
     {
         hkMemoryAllocator* allocator = &hkContainerTempAllocator_s_alloc;
-        allocator->bufFree(entries, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(*entries)));
+        allocator->bufFree(m_data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(*m_data)));
     }
-    entries = 0;
-    capacityAndFlags = INT_MIN;
+    m_data = 0;
+    m_capacityAndFlags = INT_MIN;
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkTrackerTypeTreeNode
 

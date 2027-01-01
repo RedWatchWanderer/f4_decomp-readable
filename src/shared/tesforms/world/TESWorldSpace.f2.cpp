@@ -34,10 +34,10 @@ struct ShortPoint
 struct TESWorldSpace
 {
     uint8_t pad[0x1d8];
-    float minX;
-    float minY;
-    float maxX;
-    float maxY;
+    float MinimumCoords_x;
+    float MinimumCoords_y;
+    float MaximumCoords_x;
+    float MaximumCoords_y;
     uint8_t rest[0x250];
 
     bool LoadPartial(TESFile* apFile);
@@ -76,8 +76,8 @@ bool TESWorldSpace::LoadPartial(TESFile* apFile)
         case 0x394d414e:
             ShortPoint highPoint;
             TESFile_GetChunkData_uint(apFile, &highPoint, 8);
-            maxX = (maxX > highPoint.x) ? maxX : highPoint.x;
-            maxY = (maxY > highPoint.y) ? maxY : highPoint.y;
+            MaximumCoords_x = (MaximumCoords_x > highPoint.x) ? MaximumCoords_x : highPoint.x;
+            MaximumCoords_y = (MaximumCoords_y > highPoint.y) ? MaximumCoords_y : highPoint.y;
             if (TESFile_GetMaster((const unsigned int*)apFile))
             {
                 OFFSET_DATA* data = TESWorldSpace_CreateOffsetData(this, apFile);
@@ -87,8 +87,8 @@ bool TESWorldSpace::LoadPartial(TESFile* apFile)
         case 0x304d414e:
             ShortPoint lowPoint;
             TESFile_GetChunkData_uint(apFile, &lowPoint, 8);
-            minX = (minX < lowPoint.x) ? minX : lowPoint.x;
-            minY = (minY < lowPoint.y) ? minY : lowPoint.y;
+            MinimumCoords_x = (MinimumCoords_x < lowPoint.x) ? MinimumCoords_x : lowPoint.x;
+            MinimumCoords_y = (MinimumCoords_y < lowPoint.y) ? MinimumCoords_y : lowPoint.y;
             if (TESFile_GetMaster((const unsigned int*)apFile))
             {
                 OFFSET_DATA* data = TESWorldSpace_CreateOffsetData(this, apFile);
@@ -177,21 +177,21 @@ void TESWorldSpace::GetMaximumCellCoord(int32_t* arOutCellX, int32_t* arOutCellY
 
 struct TESWorldSpace_GetHideMapMarkers_Struct {
     uint8_t unk000[0x1bc];
-    float unk1bc;
-    float unk1c0;
-    float unk1c4;
-    float unk1c8;
+    float WorldMapOffsetData_fMapScale;
+    float WorldMapOffsetData_fMapOffsetX;
+    float WorldMapOffsetData_fMapOffsetY;
+    float WorldMapOffsetData_fMapOffsetZ;
 };
 
 extern "C" bool TESWorldSpace_GetHideMapMarkers(TESWorldSpace_GetHideMapMarkers_Struct* self)
 {
-    if (self->unk1c0 != 0.0f)
+    if (self->WorldMapOffsetData_fMapOffsetX != 0.0f)
         goto fail;
-    if (self->unk1c4 != 0.0f)
+    if (self->WorldMapOffsetData_fMapOffsetY != 0.0f)
         goto fail;
-    if (self->unk1c8 != 0.0f)
+    if (self->WorldMapOffsetData_fMapOffsetZ != 0.0f)
         goto fail;
-    if (self->unk1bc != -1.0f)
+    if (self->WorldMapOffsetData_fMapScale != -1.0f)
         goto fail;
     return true;
 fail:
@@ -206,9 +206,9 @@ namespace ns_TESWorldSpace_AdjustMapMarkerCoord {
 
 struct WORLD_MAP_OFFSET_DATA {
 	float fMapScale;
-	float fOffsetX;
-	float fOffsetY;
-	float fOffsetZ;
+	float fMapOffsetX;
+	float fMapOffsetY;
+	float fMapOffsetZ;
 };
 
 
@@ -227,9 +227,9 @@ private:
 void TESWorldSpace::AdjustMapMarkerCoord(NiPoint3& aMapCoord, bool abInverse)
 {
 	if (abInverse) {
-		aMapCoord.x -= WorldMapOffsetData.fOffsetX;
-		aMapCoord.y -= WorldMapOffsetData.fOffsetY;
-		aMapCoord.z -= WorldMapOffsetData.fOffsetZ;
+		aMapCoord.x -= WorldMapOffsetData.fMapOffsetX;
+		aMapCoord.y -= WorldMapOffsetData.fMapOffsetY;
+		aMapCoord.z -= WorldMapOffsetData.fMapOffsetZ;
 	}
 
 	float fScale = WorldMapOffsetData.fMapScale;
@@ -257,9 +257,9 @@ void TESWorldSpace::AdjustMapMarkerCoord(NiPoint3& aMapCoord, bool abInverse)
 	}
 
 	if (!abInverse) {
-		aMapCoord.x += WorldMapOffsetData.fOffsetX;
-		aMapCoord.y += WorldMapOffsetData.fOffsetY;
-		aMapCoord.z += WorldMapOffsetData.fOffsetZ;
+		aMapCoord.x += WorldMapOffsetData.fMapOffsetX;
+		aMapCoord.y += WorldMapOffsetData.fMapOffsetY;
+		aMapCoord.z += WorldMapOffsetData.fMapOffsetZ;
 	}
 }
 }   // namespace ns_TESWorldSpace_AdjustMapMarkerCoord
@@ -401,8 +401,8 @@ struct Object
     float x;
     float y;
     float z;
-    float radius;
-    void* target;
+    float fClosestPerchDistanceSquared;
+    void* pClosestPerch;
 };
 
 struct Other
@@ -421,10 +421,10 @@ bool FindClosestPerchFunctor_operator_call(Object* object, Other* other)
     float fdistanceSquared = difference.m128_f32[0] * difference.m128_f32[0] +
                             difference.m128_f32[1] * difference.m128_f32[1] +
                             difference.m128_f32[2] * difference.m128_f32[2];
-    if (fdistanceSquared < object->radius)
+    if (fdistanceSquared < object->fClosestPerchDistanceSquared)
     {
-        object->radius = fdistanceSquared;
-        object->target = other;
+        object->fClosestPerchDistanceSquared = fdistanceSquared;
+        object->pClosestPerch = other;
     }
     return true;
 }

@@ -108,21 +108,21 @@ namespace ns_MovementControllerNPC_ProcessMessages {
 class MovementMessage {
 public:
   virtual ~MovementMessage();
-  long refCount;
+  long uiRefCount;
 };
 struct MessagePtr {
   MovementMessage *ptr;
   MessagePtr(const MessagePtr &m) {
     if (m.ptr) {
       MovementMessage *p = m.ptr;
-      _InterlockedIncrement(&p->refCount);
+      _InterlockedIncrement(&p->uiRefCount);
       ptr = p;
     } else
       ptr = 0;
   }
   ~MessagePtr() {
     MovementMessage *p = ptr;
-    if (p && !_InterlockedDecrement(&p->refCount))
+    if (p && !_InterlockedDecrement(&p->uiRefCount))
       delete p;
   }
 };

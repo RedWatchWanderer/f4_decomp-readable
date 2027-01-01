@@ -62,7 +62,7 @@ struct BSFixedString;
 void BSFixedString_ctor(BSFixedString *);
 
 struct BSFixedString {
-  const char *entry;
+  const char *pData;
   BSFixedString() { BSFixedString_ctor(this); }
   ~BSFixedString();
 };
@@ -199,7 +199,7 @@ public:
     const char* QString() const;
     static const BSFixedString& QEmptyString();
 
-    const char* pString;
+    const char* pData;
 };
 
 int FormatTextBuffer(char* apBuffer, size_t auiSize, const char* apFormat, ...);
@@ -214,17 +214,17 @@ class BSTSmartPointer
 public:
     void reset()
     {
-        T* p = pObject;
+        T* p = pPtr;
         if (p)
         {
-            pObject = 0;
+            pPtr = 0;
             p->DecRef();
         }
     }
 
-    T* operator->() const { return pObject; }
+    T* operator->() const { return pPtr; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 namespace BSResource
@@ -247,8 +247,8 @@ namespace BSResource
             long iOld;
             do
             {
-                iOld = iFlags;
-            } while (_InterlockedCompareExchange(&iFlags, iOld | (long)auiFlags, iOld) != iOld);
+                iOld = uiFlags;
+            } while (_InterlockedCompareExchange(&uiFlags, iOld | (long)auiFlags, iOld) != iOld);
         }
 
         // Marks the stream open for reading before opening it.
@@ -260,21 +260,21 @@ namespace BSResource
 
         void DecRef()
         {
-            uint32_t uiOld = iFlags;
+            uint32_t uiOld = uiFlags;
             uint32_t uiNew;
             uint32_t uiSeen;
             do
             {
                 uiSeen = uiOld;
                 uiNew = uiSeen - 0x1000;
-                uiOld = (uint32_t)_InterlockedCompareExchange(&iFlags, (long)uiNew, (long)uiSeen);
+                uiOld = (uint32_t)_InterlockedCompareExchange(&uiFlags, (long)uiNew, (long)uiSeen);
             } while (uiOld != uiSeen);
             if ((uiNew & 0xfffff000) == 0)
                 delete this;
         }
 
         uint32_t uiTotalSize;  // +0x08
-        volatile long iFlags;  // +0x0c, reference count in the upper 20 bits
+        volatile long uiFlags;  // +0x0c, reference count in the upper 20 bits
     };
 
     class Stream : public StreamBase

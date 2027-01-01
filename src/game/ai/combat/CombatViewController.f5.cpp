@@ -315,17 +315,17 @@ public:
     {
         if (arProxy.hHandle.iHandle)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
-    NiPointer<T> spPointer;  // +00
-    T* pPointer;             // +08
+    NiPointer<T> spObject;  // +00
+    T* pObject;             // +08
 };
 
 class CombatState
@@ -334,9 +334,9 @@ public:
     bool GetTargetLastVisibleLocation(NiPoint3& arLocation) const;
 
     uint8_t uiUnknown00[0x26];        // not modelled
-    bool bTargetVisible;              // +0x26 (name is a guess)
+    bool bTargetLOS;              // +0x26 (name is a guess)
     uint8_t uiUnknown27[0x21];        // not modelled
-    AITimeStamp TargetLastSeenTime;   // +0x48 (name is a guess)
+    AITimeStamp fTargetLastSeenTimeStamp;   // +0x48 (name is a guess)
 };
 
 template <class T>
@@ -417,7 +417,7 @@ public:
     uint64_t uiUnknown08;
     NiPoint3 ViewLocation;                 // +0x10 (name is a guess)
     CombatController* pCombatController;   // +0x20
-    unsigned int uiUnknown28;
+    unsigned int ePriority;
     CombatFlagsT<int> Flags;               // +0x2C
 };
 
@@ -434,10 +434,10 @@ void CombatViewControllerStandard::Update()
     Flags.ClearFlag(1);
     CombatHandlePtr<Actor> spattacker(pCombatController->GetAttacker());
     CombatHandlePtr<Actor> sptarget(pCombatController->GetTarget());
-    if (pCombatController->pCombatState->bTargetVisible
-        && IsWithinRange(CombatUtilities::CalculateDistanceSquared(spattacker.pPointer, sptarget.pPointer), fCombatViewDistanceThreshold.uValue.f))
+    if (pCombatController->pCombatState->bTargetLOS
+        && IsWithinRange(CombatUtilities::CalculateDistanceSquared(spattacker.pObject, sptarget.pObject), fCombatViewDistanceThreshold.uValue.f))
     {
-        ViewLocation = sptarget.pPointer->GetLookingAtLocation();
+        ViewLocation = sptarget.pObject->GetLookingAtLocation();
         Flags.SetFlag(1);
     }
     else
@@ -455,11 +455,11 @@ void CombatViewControllerStandard::Update()
         else
         {
             NiPoint3 targetLocation = NiPoint3_ZERO;
-            AITimeStamp lastSeenTime = pCombatController->pCombatState->TargetLastSeenTime;
+            AITimeStamp lastSeenTime = pCombatController->pCombatState->fTargetLastSeenTimeStamp;
             if (AITimer_fTimer - lastSeenTime.fTimeStamp < fCombatViewTargetLastSeenTimeLimit.uValue.f
                 && pCombatController->pCombatState->GetTargetLastVisibleLocation(targetLocation)
-                && !IsWithinRange(CombatUtilities::CalculateDistanceSquared(spattacker.pPointer, targetLocation), fCombatViewDistanceThreshold.uValue.f)
-                && spattacker.pPointer->IsPointInHeadingCone(targetLocation, (bHadLocation ? fCombatViewAngleThresholdMax.uValue.f : fCombatViewAngleThresholdMin.uValue.f) * DEG_1_CombatViewController))
+                && !IsWithinRange(CombatUtilities::CalculateDistanceSquared(spattacker.pObject, targetLocation), fCombatViewDistanceThreshold.uValue.f)
+                && spattacker.pObject->IsPointInHeadingCone(targetLocation, (bHadLocation ? fCombatViewAngleThresholdMax.uValue.f : fCombatViewAngleThresholdMin.uValue.f) * DEG_1_CombatViewController))
             {
                 ViewLocation = targetLocation;
                 Flags.SetFlag(1);

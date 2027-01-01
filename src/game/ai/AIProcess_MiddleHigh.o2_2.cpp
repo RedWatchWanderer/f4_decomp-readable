@@ -115,32 +115,32 @@ public:
 
     const VirtualFunctions* virtualFunctions;
     unsigned char controlData[0x158];
-    hkVector4f desiredVelocity;
-    unsigned char movementData[0x10];
-    hkVector4f velocityModifier;
+    hkVector4f OutVelocity;
+    unsigned char InitialVelocity[0x10];
+    hkVector4f VelocityMod;
     unsigned char collisionData[0xc0];
-    NiPoint3 movementVelocity;
+    NiPoint3 CachedLinearVelocity;
     unsigned char supportData[0x44];
-    hknpCharacterContext context;
-    unsigned flags;
-    hknpCharacterState::hknpCharacterStateType pendingState;
+    hknpCharacterContext Context;
+    unsigned iFlags;
+    hknpCharacterState::hknpCharacterStateType eWantState;
     unsigned char stateModifiers[0x1c];
-    float fallStartTime;
-    float fallStartHeight;
-    float fallTime;
-    float gravity;
-    float pitch;
-    float roll;
-    float pitchRollBlend;
+    float fJumpHeight;
+    float fFallStartHeight;
+    float fFallTime;
+    float fGravity;
+    float fPitchAngle;
+    float fRollAngle;
+    float fPitchMult;
     unsigned char physicsData[0x100];
-    unsigned char movementState;
+    unsigned char bUseBumper;
 };
 
 class MiddleHighProcessData
 {
 public:
     unsigned char processData[0x3e0];
-    bhkCharacterController* charController;
+    bhkCharacterController* spCharController;
 };
 
 class AIProcess
@@ -149,27 +149,27 @@ public:
     void SaveCharController(BGSSaveFormBuffer* saveBuffer);
 
 private:
-    unsigned char processData[8];
-    MiddleHighProcessData* middleHigh;
+    unsigned char pMiddleLow[8];
+    MiddleHighProcessData* pMiddleHigh;
 };
 
 // src: PC_PDB_2019 0x140e79f30
 void AIProcess::SaveCharController(BGSSaveFormBuffer* saveBuffer)
 {
     const Actor* pactor = saveBuffer->GetActor();
-    if (!middleHigh) {
+    if (!pMiddleHigh) {
         return;
     }
-    const bhkCharacterController* controller = middleHigh->charController;
+    const bhkCharacterController* controller = pMiddleHigh->spCharController;
     if (!controller) {
         return;
     }
 
-    const unsigned char cstate = static_cast<unsigned char>(controller->context.getState());
+    const unsigned char cstate = static_cast<unsigned char>(controller->Context.getState());
     saveBuffer->SaveData(&cstate);
-    const unsigned char pendingState = static_cast<unsigned char>(controller->pendingState);
+    const unsigned char pendingState = static_cast<unsigned char>(controller->eWantState);
     saveBuffer->SaveData(&pendingState);
-    const unsigned iflags = controller->flags;
+    const unsigned iflags = controller->iFlags;
     saveBuffer->SaveData(&iflags);
 
     if (iflags & bhkCharacterController::kSavePosition) {
@@ -177,9 +177,9 @@ void AIProcess::SaveCharController(BGSSaveFormBuffer* saveBuffer)
         controller->GetPosition(pos);
         saveBuffer->SaveData(&pos);
     }
-    saveBuffer->SaveDataEndian(&controller->desiredVelocity, sizeof(hkVector4f), sizeof(float), 0);
-    saveBuffer->SaveDataEndian(&controller->velocityModifier, sizeof(hkVector4f), sizeof(float), 0);
-    saveBuffer->SaveData(&controller->movementVelocity);
+    saveBuffer->SaveDataEndian(&controller->OutVelocity, sizeof(hkVector4f), sizeof(float), 0);
+    saveBuffer->SaveDataEndian(&controller->VelocityMod, sizeof(hkVector4f), sizeof(float), 0);
+    saveBuffer->SaveData(&controller->CachedLinearVelocity);
 
     NiPoint3 linearVelocity;
     controller->GetLinearVelocity(linearVelocity);
@@ -187,24 +187,24 @@ void AIProcess::SaveCharController(BGSSaveFormBuffer* saveBuffer)
 
     float ftemp;
     if (pactor) {
-        ftemp = controller->fallStartTime;
+        ftemp = controller->fJumpHeight;
         saveBuffer->SaveData(&ftemp);
-        ftemp = controller->fallStartHeight;
+        ftemp = controller->fFallStartHeight;
         saveBuffer->SaveData(&ftemp);
     } else {
-        ftemp = controller->gravity;
+        ftemp = controller->fGravity;
         saveBuffer->SaveData(&ftemp);
     }
 
-    ftemp = controller->fallTime;
+    ftemp = controller->fFallTime;
     saveBuffer->SaveData(&ftemp);
-    ftemp = controller->pitch;
+    ftemp = controller->fPitchAngle;
     saveBuffer->SaveData(&ftemp);
-    ftemp = controller->pitchRollBlend;
+    ftemp = controller->fPitchMult;
     saveBuffer->SaveData(&ftemp);
-    ftemp = controller->roll;
+    ftemp = controller->fRollAngle;
     saveBuffer->SaveData(&ftemp);
-    const unsigned char btemp = controller->movementState;
+    const unsigned char btemp = controller->bUseBumper;
     saveBuffer->SaveData(&btemp);
 }
 #pragma pop_macro("HK_MASKTOCMP_F")

@@ -270,9 +270,9 @@ struct TESFlora
     uint64_t pWaterForm;
     uint64_t unknown140;
     uint64_t unknown148;
-    uintptr_t harvestSound;
-    uintptr_t ingredient;
-    uint32_t harvestChances;
+    uintptr_t pHarvestSound;
+    uintptr_t pProduceItem;
+    uint32_t iProduceChance;
 
     bool Load(PluginFile* file);
 };
@@ -311,15 +311,15 @@ bool TESFlora::Load(PluginFile* apFile)
             TESObjectACTI_LoadActivatorData(this, apFile);
             break;
         case HarvestSound:
-            harvestSound = ReadFormId(apFile);
+            pHarvestSound = ReadFormId(apFile);
             break;
         case Ingredient:
-            ingredient = ReadFormId(apFile);
+            pProduceItem = ReadFormId(apFile);
             break;
         case HarvestChances:
             uint32_t tempChances;
             TESFile_GetChunkData_uint(apFile, &tempChances, sizeof(tempChances));
-            harvestChances = tempChances;
+            iProduceChance = tempChances;
             break;
         }
         if (!TESFile_NextChunk(apFile))
@@ -372,17 +372,17 @@ void TESFlora_Activate(TESFlora* apArg1)
 // @f4 0x140313900  shared/tesforms/objects/TESFlora.cpp:195
 namespace ns_TESFlora_GetActivateText {
 // Engine string with a 16-bit length.
-class BSString
+class BSStringT_char_1
 {
 public:
-    char* data;
-    uint16_t length;    // 0x08
-    uint16_t capacity;  // 0x0a
+    char* pString;
+    uint16_t sLen;    // 0x08
+    uint16_t sMaxLen;  // 0x0a
 };
 
 struct Ingredient;
 
-int FormatBSString(BSString* text, const char* format, ...);
+int FormatBSString(BSStringT_char_1* text, const char* format, ...);
 
 // Reference to a placed object; only the form flags are read here.
 struct TESObjectREFR
@@ -397,9 +397,9 @@ struct TESObjectREFR
 struct TESFlora
 {
     uint8_t headerData[0x158];
-    Ingredient* produce;  // 0x158
+    Ingredient* pProduceItem;  // 0x158
 
-    bool GetActivateText(TESObjectREFR* reference, BSString& text);
+    bool GetActivateText(TESObjectREFR* reference, BSStringT_char_1& text);
 };
 
 extern const char* sHarvest_uValue_str;
@@ -407,19 +407,19 @@ extern const char* sSteal_uValue_str;
 
 bool TESObjectREFR_IsCrimeToActivate(TESObjectREFR* reference);
 const char* TESObjectREFR_GetDisplayFullName(TESObjectREFR* reference);
-bool TESObjectACTI_GetActivateText(TESFlora* flora, TESObjectREFR* reference, BSString& text);
+bool TESObjectACTI_GetActivateText(TESFlora* flora, TESObjectREFR* reference, BSStringT_char_1& text);
 
 // Builds the activation prompt for flora that still has something to harvest.
-bool TESFlora::GetActivateText(TESObjectREFR* apItemActivated, BSString& arstrResultString)
+bool TESFlora::GetActivateText(TESObjectREFR* apItemActivated, BSStringT_char_1& arstrResultString)
 {
-    if (produce && !apItemActivated->IsHarvested())
+    if (pProduceItem && !apItemActivated->IsHarvested())
     {
         if (TESObjectREFR_IsCrimeToActivate(apItemActivated))
         {
             FormatBSString(&arstrResultString, "%s\n%s", TESObjectREFR_GetDisplayFullName(apItemActivated), sSteal_uValue_str);
             return true;
         }
-        if (TESObjectACTI_GetActivateText(this, apItemActivated, arstrResultString) && arstrResultString.length != 0)
+        if (TESObjectACTI_GetActivateText(this, apItemActivated, arstrResultString) && arstrResultString.sLen != 0)
             return true;
         const char* verb = TESObjectREFR_IsCrimeToActivate(apItemActivated) ? sSteal_uValue_str : sHarvest_uValue_str;
         FormatBSString(&arstrResultString, "%s\n%s", TESObjectREFR_GetDisplayFullName(apItemActivated), verb);
@@ -433,7 +433,7 @@ bool TESFlora::GetActivateText(TESObjectREFR* apItemActivated, BSString& arstrRe
 struct Source
 {
     uint8_t unknown000[0x300];
-    void* unknown300;
+    void* pCurrentProcess;
 };
 
 extern void* pPlayer_2;
@@ -446,7 +446,7 @@ uint32_t TESFlora_CalculateDoFavor(void* object, Source* source, uint8_t enabled
     {
         if (value > 2.0f)
         {
-            AIProcess_ProcessGreet_DIALOGUE_TYPE(source->unknown300, source, DT_FAVORS, DST_FAVOR_MORALITY_REFUSE, pPlayer_2, nullptr, 0, 0, 1, 0);
+            AIProcess_ProcessGreet_DIALOGUE_TYPE(source->pCurrentProcess, source, DT_FAVORS, DST_FAVOR_MORALITY_REFUSE, pPlayer_2, nullptr, 0, 0, 1, 0);
             return COMMAND_REFUSAL_MORAL;
         }
     }
@@ -853,13 +853,13 @@ ENUM_FORM_ID GetTESFloraFactoryFormID(const IFormFactory*)
 
 // @f4 0x1403140f0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESFlora_41_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_TESFlora_41 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_TESFlora_41_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_TESFlora_41_GetFormName(ConcreteFormFactory_TESFlora_41* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_TESFlora_41_GetFormName
 
@@ -877,13 +877,13 @@ OBJECT_CATEGORY_TYPE GetTESFloraFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x140314110  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESFlora_41_21_3_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_TESFlora_41_21_3 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_TESFlora_41_21_3_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_TESFlora_41_21_3_GetObjectName(ConcreteObjectFormFactory_TESFlora_41_21_3* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESFlora_41_21_3_GetObjectName
 

@@ -220,13 +220,13 @@ void Scaleform_RefCountImpl_Release(Counted* object);
 struct FillStyleType {
     ~FillStyleType()
     {
-        if (object) {
-            Scaleform_RefCountImpl_Release(object);
+        if (pFill) {
+            Scaleform_RefCountImpl_Release(pFill);
         }
     }
 
     uint64_t value;
-    Counted* object;
+    Counted* pFill;
 };
 
 
@@ -242,19 +242,19 @@ inline void DestructArray(FillStyleType* elements, size_t count)
 }
 
 // The storage of an array: its elements and how many there are.
-struct ElementArray {
+struct Scaleform_ArrayDataBase {
     void Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH();
 
-    FillStyleType* data;
-    size_t size;
+    FillStyleType* Data;
+    size_t Size;
 };
 
 // Ends all elements and gives the storage back.
-void ElementArray::Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH()
+void Scaleform_ArrayDataBase::Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH()
 {
-    DestructArray(data, size);
-    if (data) {
-        Scaleform_Memory_pGlobalHeap->Free(data);
+    DestructArray(Data, Size);
+    if (Data) {
+        Scaleform_Memory_pGlobalHeap->Free(Data);
     }
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH
@@ -266,14 +266,14 @@ struct Allocator;
 struct StrokeStyleType
 {
     uint8_t unk00[0x18];
-    void* unk18;
-    void* unk20;
+    void* pFill;
+    void* pDashes;
 };
 
-struct Owner
+struct Scaleform_ArrayDataBase
 {
-    StrokeStyleType* data;
-    uint64_t count;
+    StrokeStyleType* Data;
+    uint64_t Size;
 };
 
 void Scaleform_RefCountImpl_Release(void* ptr);
@@ -297,21 +297,21 @@ struct MemoryHeap
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayDataBase_dtor_StrokeStyleType_AllocatorGH(Owner* owner)
+void Scaleform_ArrayDataBase_dtor_StrokeStyleType_AllocatorGH(Scaleform_ArrayDataBase* owner)
 {
-    uint64_t count = owner->count;
-    StrokeStyleType* entry = owner->data + count - 1;
+    uint64_t count = owner->Size;
+    StrokeStyleType* entry = owner->Data + count - 1;
     while (count != 0)
     {
-        if (entry->unk20)
-            Scaleform_RefCountImpl_Release(entry->unk20);
-        if (entry->unk18)
-            Scaleform_RefCountImpl_Release(entry->unk18);
+        if (entry->pDashes)
+            Scaleform_RefCountImpl_Release(entry->pDashes);
+        if (entry->pFill)
+            Scaleform_RefCountImpl_Release(entry->pFill);
         --entry;
         --count;
     }
-    if (owner->data)
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(owner->data);
+    if (owner->Data)
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(owner->Data);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_StrokeStyleType_AllocatorGH
 
@@ -465,10 +465,10 @@ class Unknown {
 public:
     void* unk00;
     void* unk08;
-    void* unk10;
+    void* pLib;
     void* unk18;
-    void* unk20;
-    void* unk28;
+    void* pShapeMeshProvider;
+    void* pShape1;
 
     void* Scaleform_GFx_MorphCharacterDef_GetShape();
 };
@@ -476,7 +476,7 @@ public:
 // Returns the pointer stored at 0x28.
 void* Unknown::Scaleform_GFx_MorphCharacterDef_GetShape()
 {
-    return unk28;
+    return pShape1;
 }
 
 // @f4 0x142320150  Scaleform/gfx/GFx_MorphCharacter.cpp:423
@@ -491,7 +491,7 @@ namespace ns_Scaleform_GFx_MorphCharacterDef_NeedsResolving {
 struct ConstShapeWithStyles
 {
     uint8_t unk00[0x18];
-    uint8_t flags; // 0x18
+    uint8_t Flags; // 0x18
 };
 
 // Reasoned: whether either part (0x28, 0x30) has flag 4.
@@ -506,7 +506,7 @@ struct MorphCharacterDef
 
 bool MorphCharacterDef::Scaleform_GFx_MorphCharacterDef_NeedsResolving() const
 {
-    if ((pShape1->flags & 4) || (pShape2->flags & 4))
+    if ((pShape1->Flags & 4) || (pShape2->Flags & 4))
         return true;
     return false;
 }
@@ -517,31 +517,31 @@ namespace ns_Scaleform_ArrayBase_PushBack_Render_FillStyleType_AllocatorGH {
 extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_AllocatorGH(void* self, void* a, uint64_t count);
 extern "C" void Scaleform_RefCountImpl_AddRef(void* ptr);
 
-struct Cls {
-    void* data;
-    uint64_t size;
+struct Scaleform_ArrayBase {
+    void* Data_Data;
+    uint64_t Data_Size;
 };
 
 struct FillStyleType {
-    uint32_t unk00;
+    uint32_t Color;
     uint32_t pad04;
-    void* ptr08;
+    void* pFill;
 };
 
-extern "C" void Scaleform_ArrayBase_PushBack_Render_FillStyleType_AllocatorGH(Cls* self, FillStyleType* val)
+extern "C" void Scaleform_ArrayBase_PushBack_Render_FillStyleType_AllocatorGH(Scaleform_ArrayBase* self, FillStyleType* val)
 {
-    uint64_t count = self->size + 1;
+    uint64_t count = self->Data_Size + 1;
     Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_AllocatorGH(self, self, count);
-    uint64_t n = self->size;
-    uint8_t* base = static_cast<uint8_t*>(self->data) - 0x10;
+    uint64_t n = self->Data_Size;
+    uint8_t* base = static_cast<uint8_t*>(self->Data_Data) - 0x10;
     FillStyleType* slot = reinterpret_cast<FillStyleType*>(base + (n << 4));
     if (slot != nullptr) {
-        slot->unk00 = val->unk00;
-        void* p = val->ptr08;
+        slot->Color = val->Color;
+        void* p = val->pFill;
         if (p != nullptr) {
             Scaleform_RefCountImpl_AddRef(p);
         }
-        slot->ptr08 = val->ptr08;
+        slot->pFill = val->pFill;
     }
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_Render_FillStyleType_AllocatorGH
@@ -554,40 +554,40 @@ struct ComplexFill {
 };
 
 // A counted pointer.
-struct CountedPointer {
-    CountedPointer(const CountedPointer& other) throw()
+struct Scaleform_Ptr_Scaleform_Render_ComplexFill {
+    Scaleform_Ptr_Scaleform_Render_ComplexFill(const Scaleform_Ptr_Scaleform_Render_ComplexFill& other) throw()
     {
-        if (other.object) {
-            other.object->Scaleform_RefCountImpl_AddRef();
+        if (other.pObject) {
+            other.pObject->Scaleform_RefCountImpl_AddRef();
         }
-        object = other.object;
+        pObject = other.pObject;
     }
 
-    ComplexFill* object;
+    ComplexFill* pObject;
 };
 
 // A number together with a counted object.
 struct FillStyleType {
-    FillStyleType(const FillStyleType& other) throw() : number(other.number), object(other.object) {}
+    FillStyleType(const FillStyleType& other) throw() : Color(other.Color), pFill(other.pFill) {}
 
-    uint32_t number;
-    CountedPointer object;
+    uint32_t Color;
+    Scaleform_Ptr_Scaleform_Render_ComplexFill pFill;
 };
 
 // The storage of a growing array of the pairs.
-struct NumberedObjectArray {
+struct Scaleform_ArrayData {
     void Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_AllocatorGH(const void* heapAddress, size_t newSize);
     void Scaleform_ArrayData_PushBack_FillStyleType(const FillStyleType& value);
 
-    FillStyleType* data;
-    size_t size;
+    FillStyleType* Data;
+    size_t Size;
 };
 
 // Appends a copy of the value.
-void NumberedObjectArray::Scaleform_ArrayData_PushBack_FillStyleType(const FillStyleType& val)
+void Scaleform_ArrayData::Scaleform_ArrayData_PushBack_FillStyleType(const FillStyleType& val)
 {
-    Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_AllocatorGH(this, size + 1);
-    new (&data[size - 1]) FillStyleType(val);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_AllocatorGH(this, Size + 1);
+    new (&Data[Size - 1]) FillStyleType(val);
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_Render_FillStyleType_AllocatorGH
 
@@ -906,21 +906,21 @@ struct StrokeStyleType
     uint64_t pDashes;
 };
 
-struct ElementArray
+struct Scaleform_ArrayBase
 {
-    StrokeStyleType* elements;
-    uint64_t count;
+    StrokeStyleType* Data_Data;
+    uint64_t Data_Size;
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_AllocatorGH(ElementArray* array, ElementArray* other, uint64_t count);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_AllocatorGH(Scaleform_ArrayBase* array, Scaleform_ArrayBase* other, uint64_t count);
 
-void Scaleform_ArrayBase_Resize_StrokeStyleType_AllocatorGH(ElementArray* array, uint64_t newSize)
+void Scaleform_ArrayBase_Resize_StrokeStyleType_AllocatorGH(Scaleform_ArrayBase* array, uint64_t newSize)
 {
-    uint64_t oldCount = array->count;
+    uint64_t oldCount = array->Data_Size;
     Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_AllocatorGH(array, array, newSize);
     if (newSize <= oldCount)
         return;
-    StrokeStyleType* element = array->elements + oldCount;
+    StrokeStyleType* element = array->Data_Data + oldCount;
     uint64_t remaining = newSize - oldCount;
     while (remaining != 0)
     {
@@ -944,21 +944,21 @@ struct StrokeStyleType
     uint64_t pDashes;
 };
 
-struct ElementArray
+struct Scaleform_ArrayData
 {
-    StrokeStyleType* elements;
-    uint64_t count;
+    StrokeStyleType* Data;
+    uint64_t Size;
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_AllocatorGH(ElementArray* array, ElementArray* other, uint64_t count);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_AllocatorGH(Scaleform_ArrayData* array, Scaleform_ArrayData* other, uint64_t count);
 
-void Scaleform_ArrayData_Resize_StrokeStyleType_AllocatorGH(ElementArray* array, uint64_t newSize)
+void Scaleform_ArrayData_Resize_StrokeStyleType_AllocatorGH(Scaleform_ArrayData* array, uint64_t newSize)
 {
-    uint64_t oldCount = array->count;
+    uint64_t oldCount = array->Size;
     Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_AllocatorGH(array, array, newSize);
     if (newSize <= oldCount)
         return;
-    StrokeStyleType* element = array->elements + oldCount;
+    StrokeStyleType* element = array->Data + oldCount;
     uint64_t remaining = newSize - oldCount;
     while (remaining != 0)
     {
@@ -986,21 +986,21 @@ struct FillStyleType
 };
 
 // src: reasoned name — a growable array of elements.
-struct Container
+struct Scaleform_ArrayDataBase
 {
-    FillStyleType* m_pData;    // 0x00
-    size_t m_uSize;      // 0x08
-    size_t m_uCapacity;  // 0x10
+    FillStyleType* Data;    // 0x00
+    size_t Size;      // 0x08
+    size_t Policy;  // 0x10
 };
 
 // src: reasoned name — resizes the array, releasing the removed elements.
-void Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_AllocatorGH(Container* self, void* pheapAddr, size_t newSize)
+void Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_AllocatorGH(Scaleform_ArrayDataBase* self, void* pheapAddr, size_t newSize)
 {
-    size_t size = self->m_uSize;
+    size_t size = self->Size;
     if (newSize < size)
     {
         size_t count = size - newSize;
-        FillStyleType* element = &self->m_pData[count + newSize - 1];
+        FillStyleType* element = &self->Data[count + newSize - 1];
         while (count != 0)
         {
             if (element->pFill)
@@ -1009,19 +1009,19 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_AllocatorGH(Contain
             --count;
         }
 
-        if (newSize < self->m_uCapacity / 2)
+        if (newSize < self->Policy / 2)
             Scaleform_ArrayDataBase_Reserve_FillStyleType(self, pheapAddr, newSize);
 
-        self->m_uSize = newSize;
+        self->Size = newSize;
     }
-    else if (newSize > self->m_uCapacity)
+    else if (newSize > self->Policy)
     {
         Scaleform_ArrayDataBase_Reserve_FillStyleType(self, pheapAddr, newSize + newSize / 4);
-        self->m_uSize = newSize;
+        self->Size = newSize;
     }
     else
     {
-        self->m_uSize = newSize;
+        self->Size = newSize;
     }
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_AllocatorGH

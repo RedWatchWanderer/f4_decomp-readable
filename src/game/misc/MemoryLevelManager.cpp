@@ -71,26 +71,26 @@ extern "C" unsigned int uiMemoryLevelBufferSize_uValue_str;
 // The record being initialised.  src: reasoned name
 struct Self
 {
-    unsigned int m_u0;    // 0x00
-    unsigned int m_u4;    // 0x04
-    unsigned int m_u8;    // 0x08
-    unsigned int m_uc;    // 0x0c
-    unsigned char m_b10;  // 0x10
-    unsigned char m_b11;  // 0x11
-    unsigned char m_b12;  // 0x12
+    unsigned int uiLowMemoryLevelLoading;    // 0x00
+    unsigned int uiLowMemoryLevelIdle;    // 0x04
+    unsigned int uiLowMemoryLevelIdleCritical;    // 0x08
+    unsigned int uiLowMemoryBufferSize;    // 0x0c
+    unsigned char SubOptimal;  // 0x10
+    unsigned char CloseToLow;  // 0x11
+    unsigned char bBackgroundThreadOOM;  // 0x12
 };
 
 // Initialises the record with the defaults.
 // src: reasoned name
 Self* MemoryLevelManager_ctor(Self* self)
 {
-    self->m_u0 = uiMemoryLevelLoading_uValue_str;
-    self->m_u4 = uiMemoryLevelIdle_uValue_str;
-    self->m_u8 = uiMemoryLevelIdleCritical_uValue_str;
-    self->m_uc = uiMemoryLevelBufferSize_uValue_str;
-    self->m_b10 = 0;
-    self->m_b11 = 0;
-    self->m_b12 = 0;
+    self->uiLowMemoryLevelLoading = uiMemoryLevelLoading_uValue_str;
+    self->uiLowMemoryLevelIdle = uiMemoryLevelIdle_uValue_str;
+    self->uiLowMemoryLevelIdleCritical = uiMemoryLevelIdleCritical_uValue_str;
+    self->uiLowMemoryBufferSize = uiMemoryLevelBufferSize_uValue_str;
+    self->SubOptimal = 0;
+    self->CloseToLow = 0;
+    self->bBackgroundThreadOOM = 0;
     return self;
 }
 
@@ -352,9 +352,9 @@ finish:
 // @f4 0x140d54510  game/misc/MemoryLevelManager.cpp:291
 namespace ns_MemoryLevelManager_EndMemoryFree {
 // Two flag bytes that select which globals get refreshed.  src: reasoned name
-struct RefreshFlags {
-    uint8_t refreshFirst;   // +0x00
-    uint8_t refreshSecond;  // +0x01
+struct MemoryLevelManager_MEM_FREE_DATA {
+    uint8_t bLockedRenderer;   // +0x00
+    uint8_t bPausedIOManager;  // +0x01
 };
 
 // The first registration table.  src: reasoned name
@@ -367,12 +367,12 @@ extern "C" void BSGraphics_Renderer_Unlock(void* table);
 extern "C" void IOManager_Resume(void* table);
 
 // Applies the requested registration refreshes.  src: reasoned name
-void RefreshRegistrations(void* unused, RefreshFlags* aFreeData)
+void RefreshRegistrations(void* unused, MemoryLevelManager_MEM_FREE_DATA* aFreeData)
 {
-    if (aFreeData->refreshFirst != 0)
+    if (aFreeData->bLockedRenderer != 0)
         BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
 
-    if (aFreeData->refreshSecond != 0)
+    if (aFreeData->bPausedIOManager != 0)
         IOManager_Resume(pIOManager_2);
 }
 }   // namespace ns_MemoryLevelManager_EndMemoryFree
@@ -532,7 +532,7 @@ namespace ns_MemoryLevelManager_lambda_f92b361d_helper_func_cdecl {
 struct StatefulObject
 {
     unsigned char pad00[0xc];
-    volatile unsigned int stateFlags;
+    volatile unsigned int Ctrl;
 };
 
 struct ObjectQueue
@@ -550,10 +550,10 @@ extern ObjectManager* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 inline void QueueIfPending(StatefulObject* a_object, ObjectManager* a_manager)
 {
-    unsigned int state = a_object->stateFlags & 0x70000000;
+    unsigned int state = a_object->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         a_manager->queue.BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(a_object);
-        state = a_object->stateFlags;
+        state = a_object->Ctrl;
     }
 }
 
@@ -605,54 +605,54 @@ void TESDataHandler::ForEachFormOfType(int32_t aeType)
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_0ad29ab3 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-struct QueueNode {
+struct BSResource_Entry {
     uint8_t fields[0x18];
-    QueueNode* next;
+    BSResource_Entry* pNext;
 };
 
 struct Owner {
     void* context;
 };
 
-struct QueueSlot {
-    uint32_t lock;
+struct BSResource_EntryQueue {
+    uint32_t Lock;
     uint32_t reserved;
-    QueueNode* head;
-    QueueNode** tail;
+    BSResource_Entry* pHead;
+    BSResource_Entry** ppTail;
 };
 
-struct SlotRing {
-    QueueSlot slots[128];
-    uint32_t cursor;
+struct BSResource_EntryBucketQueue {
+    BSResource_EntryQueue Buckets[128];
+    uint32_t uiStep;
 };
 
-void BSResource_EntryDBBase_ReleaseEntry_BGSBtoDB(void* context, QueueNode* node, uint32_t index);
+void BSResource_EntryDBBase_ReleaseEntry_BGSBtoDB(void* context, BSResource_Entry* node, uint32_t index);
 
-inline bool TakeHead(QueueSlot* slot, QueueNode*& taken)
+inline bool TakeHead(BSResource_EntryQueue* slot, BSResource_Entry*& taken)
 {
-    QueueNode* head = slot->head;
+    BSResource_Entry* head = slot->pHead;
     if (head == 0) {
         return false;
     }
     taken = head;
-    slot->head = head->next;
-    head->next = 0;
+    slot->pHead = head->pNext;
+    head->pNext = 0;
     return true;
 }
 
 // Takes the next slot of a ring and hands each queued node of that slot to a callback.
-void BSResource_EntryBucketQueue_Process_lambda_0ad29ab3(SlotRing* ring, Owner* aFunctor)
+void BSResource_EntryBucketQueue_Process_lambda_0ad29ab3(BSResource_EntryBucketQueue* ring, Owner* aFunctor)
 {
     uint32_t index;
     do {
-        index = ring->cursor;
-    } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&ring->cursor), (index + 1) & 0x7f, index) != static_cast<long>(index));
+        index = ring->uiStep;
+    } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&ring->uiStep), (index + 1) & 0x7f, index) != static_cast<long>(index));
 
-    QueueSlot* slot = &ring->slots[index];
-    QueueNode* node = 0;
+    BSResource_EntryQueue* slot = &ring->Buckets[index];
+    BSResource_Entry* node = 0;
     for (;;) {
         uint32_t spins = 0;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&slot->lock), 1, 0) != 0) {
+        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&slot->Lock), 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -662,11 +662,11 @@ void BSResource_EntryBucketQueue_Process_lambda_0ad29ab3(SlotRing* ring, Owner* 
         }
         _mm_mfence();
         bool found = TakeHead(slot, node);
-        if (found && slot->head == 0) {
-            slot->tail = &slot->head;
+        if (found && slot->pHead == 0) {
+            slot->ppTail = &slot->pHead;
         }
         _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&slot->lock), 0);
+        _InterlockedExchange(reinterpret_cast<long*>(&slot->Lock), 0);
         if (!found) {
             return;
         }
@@ -690,7 +690,7 @@ public:
     void Lock()
     {
         unsigned int uiSpinCount = 0;
-        while (_InterlockedCompareExchange(&iLock, 1, 0) != 0)
+        while (_InterlockedCompareExchange(&uiLock, 1, 0) != 0)
         {
             if (uiSpinCount < 10000)
             {
@@ -708,17 +708,17 @@ public:
     void Unlock()
     {
         _mm_mfence();
-        _InterlockedExchange(&iLock, 0);
+        _InterlockedExchange(&uiLock, 0);
     }
 
-    volatile long iLock;
+    volatile long uiLock;
 };
 
 // BSResource::Entry
-struct LocalEntry
+struct BSResource_Entry
 {
     uint8_t pad00[0x18];
-    LocalEntry* pNext;
+    BSResource_Entry* pNext;
 };
 
 // BSResource::EntryDBBase
@@ -726,7 +726,7 @@ class LocalEntryDBBase
 {
 public:
     // ReleaseEntry
-    void BSResource_EntryDBBase_ReleaseEntry_LipSynchAnimDB(LocalEntry* apEntry, uint32_t auiBucket);
+    void BSResource_EntryDBBase_ReleaseEntry_LipSynchAnimDB(BSResource_Entry* apEntry, uint32_t auiBucket);
 };
 
 // lambda capturing the database
@@ -734,24 +734,24 @@ struct Functor
 {
     LocalEntryDBBase* pDB;
 
-    void operator()(LocalEntry* apEntry, uint32_t auiBucket) const
+    void operator()(BSResource_Entry* apEntry, uint32_t auiBucket) const
     {
         pDB->BSResource_EntryDBBase_ReleaseEntry_LipSynchAnimDB(apEntry, auiBucket);
     }
 };
 
 // BSResource::EntryQueue
-struct LocalEntryQueue
+struct BSResource_EntryQueue
 {
     BSNonReentrantSpinLock kLock;
-    LocalEntry* pHead;
-    LocalEntry** ppTail;
+    BSResource_Entry* pHead;
+    BSResource_Entry** ppTail;
 
-    bool Pop(LocalEntry*& arpEntry)
+    bool Pop(BSResource_Entry*& arpEntry)
     {
         kLock.Lock();
         bool bResult;
-        LocalEntry* pEntry = pHead;
+        BSResource_Entry* pEntry = pHead;
         if (pEntry)
         {
             arpEntry = pEntry;
@@ -769,25 +769,25 @@ struct LocalEntryQueue
 };
 
 // BSResource::EntryBucketQueue
-class LocalEntryBucketQueue
+class BSResource_EntryBucketQueue
 {
 public:
     void BSResource_EntryBucketQueue_Process_lambda_14b3056f(const Functor& aFunctor);
 
-    LocalEntryQueue kQueues[2];
-    volatile long uiCurrent;
+    BSResource_EntryQueue Buckets[2];
+    volatile long uiStep;
 };
 
-void LocalEntryBucketQueue::BSResource_EntryBucketQueue_Process_lambda_14b3056f(const Functor& aFunctor)
+void BSResource_EntryBucketQueue::BSResource_EntryBucketQueue_Process_lambda_14b3056f(const Functor& aFunctor)
 {
     uint32_t uiBucket;
     do
     {
-        uiBucket = uiCurrent;
-    } while ((uint32_t)_InterlockedCompareExchange(&uiCurrent, (uiBucket - 1) & 1, uiBucket) != uiBucket);
+        uiBucket = uiStep;
+    } while ((uint32_t)_InterlockedCompareExchange(&uiStep, (uiBucket - 1) & 1, uiBucket) != uiBucket);
 
-    LocalEntryQueue& kQueue = kQueues[uiBucket];
-    LocalEntry* pEntry = 0;
+    BSResource_EntryQueue& kQueue = Buckets[uiBucket];
+    BSResource_Entry* pEntry = 0;
     while (kQueue.Pop(pEntry))
         aFunctor(pEntry, uiBucket);
 }
@@ -797,54 +797,54 @@ void LocalEntryBucketQueue::BSResource_EntryBucketQueue_Process_lambda_14b3056f(
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_8ae753ca {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-struct QueueNode {
+struct BSResource_Entry {
     uint8_t fields[0x18];
-    QueueNode* next;
+    BSResource_Entry* pNext;
 };
 
 struct Owner {
     void* context;
 };
 
-struct QueueSlot {
-    uint32_t lock;
+struct BSResource_EntryQueue {
+    uint32_t Lock;
     uint32_t reserved;
-    QueueNode* head;
-    QueueNode** tail;
+    BSResource_Entry* pHead;
+    BSResource_Entry** ppTail;
 };
 
-struct SlotRing {
-    QueueSlot slots[128];
-    uint32_t cursor;
+struct BSResource_EntryBucketQueue {
+    BSResource_EntryQueue Buckets[128];
+    uint32_t uiStep;
 };
 
-void BSResource_EntryDBBase_ReleaseEntry_BGSBttDB(void* context, QueueNode* node, uint32_t index);
+void BSResource_EntryDBBase_ReleaseEntry_BGSBttDB(void* context, BSResource_Entry* node, uint32_t index);
 
-inline bool TakeHead(QueueSlot* slot, QueueNode*& taken)
+inline bool TakeHead(BSResource_EntryQueue* slot, BSResource_Entry*& taken)
 {
-    QueueNode* head = slot->head;
+    BSResource_Entry* head = slot->pHead;
     if (head == 0) {
         return false;
     }
     taken = head;
-    slot->head = head->next;
-    head->next = 0;
+    slot->pHead = head->pNext;
+    head->pNext = 0;
     return true;
 }
 
 // Takes the next slot of a ring and hands each queued node of that slot to a callback.
-void BSResource_EntryBucketQueue_Process_lambda_8ae753ca(SlotRing* ring, Owner* aFunctor)
+void BSResource_EntryBucketQueue_Process_lambda_8ae753ca(BSResource_EntryBucketQueue* ring, Owner* aFunctor)
 {
     uint32_t index;
     do {
-        index = ring->cursor;
-    } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&ring->cursor), (index + 1) & 0x7f, index) != static_cast<long>(index));
+        index = ring->uiStep;
+    } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&ring->uiStep), (index + 1) & 0x7f, index) != static_cast<long>(index));
 
-    QueueSlot* slot = &ring->slots[index];
-    QueueNode* node = 0;
+    BSResource_EntryQueue* slot = &ring->Buckets[index];
+    BSResource_Entry* node = 0;
     for (;;) {
         uint32_t spins = 0;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&slot->lock), 1, 0) != 0) {
+        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&slot->Lock), 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -854,11 +854,11 @@ void BSResource_EntryBucketQueue_Process_lambda_8ae753ca(SlotRing* ring, Owner* 
         }
         _mm_mfence();
         bool found = TakeHead(slot, node);
-        if (found && slot->head == 0) {
-            slot->tail = &slot->head;
+        if (found && slot->pHead == 0) {
+            slot->ppTail = &slot->pHead;
         }
         _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&slot->lock), 0);
+        _InterlockedExchange(reinterpret_cast<long*>(&slot->Lock), 0);
         if (!found) {
             return;
         }
@@ -871,54 +871,54 @@ void BSResource_EntryBucketQueue_Process_lambda_8ae753ca(SlotRing* ring, Owner* 
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_bd5620dd {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-struct QueueNode {
+struct BSResource_Entry {
     uint8_t fields[0x18];
-    QueueNode* next;
+    BSResource_Entry* pNext;
 };
 
 struct Owner {
     void* context;
 };
 
-struct QueueSlot {
-    uint32_t lock;
+struct BSResource_EntryQueue {
+    uint32_t Lock;
     uint32_t reserved;
-    QueueNode* head;
-    QueueNode** tail;
+    BSResource_Entry* pHead;
+    BSResource_Entry** ppTail;
 };
 
-struct SlotRing {
-    QueueSlot slots[128];
-    uint32_t cursor;
+struct BSResource_EntryBucketQueue {
+    BSResource_EntryQueue Buckets[128];
+    uint32_t uiStep;
 };
 
-void BSResource_EntryDBBase_ReleaseEntry_BGSTerrainVisibilityDataDB(void* context, QueueNode* node, uint32_t index);
+void BSResource_EntryDBBase_ReleaseEntry_BGSTerrainVisibilityDataDB(void* context, BSResource_Entry* node, uint32_t index);
 
-inline bool TakeHead(QueueSlot* slot, QueueNode*& taken)
+inline bool TakeHead(BSResource_EntryQueue* slot, BSResource_Entry*& taken)
 {
-    QueueNode* head = slot->head;
+    BSResource_Entry* head = slot->pHead;
     if (head == 0) {
         return false;
     }
     taken = head;
-    slot->head = head->next;
-    head->next = 0;
+    slot->pHead = head->pNext;
+    head->pNext = 0;
     return true;
 }
 
 // Takes the next slot of a ring and hands each queued node of that slot to a callback.
-void BSResource_EntryBucketQueue_Process_lambda_bd5620dd(SlotRing* ring, Owner* aFunctor)
+void BSResource_EntryBucketQueue_Process_lambda_bd5620dd(BSResource_EntryBucketQueue* ring, Owner* aFunctor)
 {
     uint32_t index;
     do {
-        index = ring->cursor;
-    } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&ring->cursor), (index + 1) & 0x7f, index) != static_cast<long>(index));
+        index = ring->uiStep;
+    } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&ring->uiStep), (index + 1) & 0x7f, index) != static_cast<long>(index));
 
-    QueueSlot* slot = &ring->slots[index];
-    QueueNode* node = 0;
+    BSResource_EntryQueue* slot = &ring->Buckets[index];
+    BSResource_Entry* node = 0;
     for (;;) {
         uint32_t spins = 0;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&slot->lock), 1, 0) != 0) {
+        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&slot->Lock), 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -928,11 +928,11 @@ void BSResource_EntryBucketQueue_Process_lambda_bd5620dd(SlotRing* ring, Owner* 
         }
         _mm_mfence();
         bool found = TakeHead(slot, node);
-        if (found && slot->head == 0) {
-            slot->tail = &slot->head;
+        if (found && slot->pHead == 0) {
+            slot->ppTail = &slot->pHead;
         }
         _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&slot->lock), 0);
+        _InterlockedExchange(reinterpret_cast<long*>(&slot->Lock), 0);
         if (!found) {
             return;
         }
@@ -945,42 +945,42 @@ void BSResource_EntryBucketQueue_Process_lambda_bd5620dd(SlotRing* ring, Owner* 
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_c1846ae7 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-struct QueueNode {
+struct BSResource_Entry {
     uint8_t field_00[0x18];
-    QueueNode* next;
+    BSResource_Entry* pNext;
 };
 
-struct QueueSlot {
-    long lock;
-    QueueNode* head;
-    QueueNode** tail;
+struct BSResource_EntryQueue {
+    long Lock;
+    BSResource_Entry* pHead;
+    BSResource_Entry** ppTail;
 };
 
-struct SlotRing {
-    QueueSlot slots[32];
-    long cursor;
+struct BSResource_EntryBucketQueue {
+    BSResource_EntryQueue Buckets[32];
+    long uiStep;
 };
 
 struct NodeSink {
-    void* target;
+    void* __this;
 };
 
-void BSResource_EntryDBBase_ReleaseEntry_BSPrecomputedVisibility(void* target, QueueNode* node, uint32_t index);
+void BSResource_EntryDBBase_ReleaseEntry_BSPrecomputedVisibility(void* target, BSResource_Entry* node, uint32_t index);
 
 // Takes the next slot of a ring, pops one node under that slot's lock and hands it on; repeats while nodes remain.
-void BSResource_EntryBucketQueue_Process_lambda_c1846ae7(SlotRing* ring, NodeSink* aFunctor)
+void BSResource_EntryBucketQueue_Process_lambda_c1846ae7(BSResource_EntryBucketQueue* ring, NodeSink* aFunctor)
 {
     long oldValue;
     do {
-        oldValue = ring->cursor;
-    } while (_InterlockedCompareExchange(&ring->cursor, (oldValue + 1) & 0x1f, oldValue) != oldValue);
+        oldValue = ring->uiStep;
+    } while (_InterlockedCompareExchange(&ring->uiStep, (oldValue + 1) & 0x1f, oldValue) != oldValue);
 
     uint32_t index = oldValue;
-    QueueSlot* slot = &ring->slots[index];
-    QueueNode* node = 0;
+    BSResource_EntryQueue* slot = &ring->Buckets[index];
+    BSResource_Entry* node = 0;
     for (;;) {
         unsigned int spins = 0;
-        while (_InterlockedCompareExchange(&slot->lock, 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&slot->Lock, 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -989,23 +989,23 @@ void BSResource_EntryBucketQueue_Process_lambda_c1846ae7(SlotRing* ring, NodeSin
             }
         }
         _mm_mfence();
-        QueueNode* first = slot->head;
+        BSResource_Entry* first = slot->pHead;
         bool found;
         if (first) {
             node = first;
-            slot->head = first->next;
-            first->next = 0;
+            slot->pHead = first->pNext;
+            first->pNext = 0;
             found = true;
-            if (!slot->head)
-                slot->tail = &slot->head;
+            if (!slot->pHead)
+                slot->ppTail = &slot->pHead;
         } else {
             found = false;
         }
         _mm_mfence();
-        _InterlockedExchange(&slot->lock, 0);
+        _InterlockedExchange(&slot->Lock, 0);
         if (!found)
             break;
-        BSResource_EntryDBBase_ReleaseEntry_BSPrecomputedVisibility(aFunctor->target, node, index);
+        BSResource_EntryDBBase_ReleaseEntry_BSPrecomputedVisibility(aFunctor->__this, node, index);
     }
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_c1846ae7
@@ -1027,29 +1027,29 @@ struct EntryBase {
 };
 
 // An entry waiting to be released.  src: PDB 1.10.155
-struct ReleaseEntry {
+struct BSResource_Entry {
     EntryBase base;
-    ReleaseEntry* pNext;
+    BSResource_Entry* pNext;
 };
 
 // One bucket: a non-reentrant spin lock and a singly linked queue.  src: PDB 1.10.155
 struct EntryQueue {
-    volatile long lock;
+    volatile long Lock;
     unsigned int reserved;
-    ReleaseEntry* pHead;
-    ReleaseEntry** ppTail;
+    BSResource_Entry* pHead;
+    BSResource_Entry** ppTail;
 };
 
 // 128 buckets followed by the rotating step counter.  src: PDB 1.10.155
 struct EntryBucketQueue {
-    EntryQueue buckets[128];
+    EntryQueue Buckets[128];
     volatile long uiStep;
 };
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
     // src: PDB 1.10.155 EntryDBBase<...>::ReleaseEntry
-    void __fastcall BSResource_EntryDBBase_ReleaseEntry_BGSBtrDB(void* database, ReleaseEntry* entry, unsigned int step);
+    void __fastcall BSResource_EntryDBBase_ReleaseEntry_BGSBtrDB(void* database, BSResource_Entry* entry, unsigned int step);
 }
 
 // Drains one bucket of the release queue, releasing every entry it finds.  src: PDB 1.10.155
@@ -1064,15 +1064,15 @@ extern "C" void __fastcall BSResource_EntryBucketQueue_Process_lambda_f9a5821f(E
             break;
     }
 
-    EntryQueue* bucket = &queue->buckets[step];
-    ReleaseEntry* entry = nullptr;
-    ReleaseEntry** head = &bucket->pHead;
+    EntryQueue* bucket = &queue->Buckets[step];
+    BSResource_Entry* entry = nullptr;
+    BSResource_Entry** head = &bucket->pHead;
 
     unsigned int spin;
     for (;;)
     {
         spin = 0;
-        while (_InterlockedCompareExchange(&bucket->lock, 1L, 0L) != 0L)
+        while (_InterlockedCompareExchange(&bucket->Lock, 1L, 0L) != 0L)
         {
             if (spin < 10000)
             {
@@ -1086,7 +1086,7 @@ extern "C" void __fastcall BSResource_EntryBucketQueue_Process_lambda_f9a5821f(E
         }
         _mm_mfence();
 
-        ReleaseEntry* current = *head;
+        BSResource_Entry* current = *head;
         unsigned char tookEntry = (unsigned char)(uintptr_t)current;
         if (current != nullptr)
         {
@@ -1098,7 +1098,7 @@ extern "C" void __fastcall BSResource_EntryBucketQueue_Process_lambda_f9a5821f(E
                 bucket->ppTail = head;
         }
         _mm_mfence();
-        _InterlockedExchange(&bucket->lock, 0L);
+        _InterlockedExchange(&bucket->Lock, 0L);
 
         if (tookEntry == 0)
             break;
@@ -1123,29 +1123,29 @@ void BSResource_EntryDBBase_FlushReleaseQueue_BSPrecomputedVisibility(void* owne
 namespace ns_BSResource_EntryDB_FlushReleases_BSPrecomputedVisibility_BSVisDB_bool {
 extern "C" void BSResource_EntryBucketQueue_Process_lambda_c1846ae7(void* target, void** pptr);
 
-struct Inner {
+struct BSResource_EntryDBBase {
     uint8_t arr[0x2600];
-    uint64_t target;
+    unsigned char ReleaseQueue[0x308];
 };
 
 struct Obj {
     uint8_t pad00[0x100];
-    Inner inner;
+    BSResource_EntryDBBase inner;
 };
 
 // Flushes either all staged chunks or a single chunk from the inner buffer to the target sink.
 // src: reasoned name
 void FlushRange(Obj* self, bool abFullQueue) {
     if (abFullQueue) {
-        Inner* p = &self->inner;
+        BSResource_EntryDBBase* p = &self->inner;
         void* ptr = p->arr;
         for (int i = 0; i < 0x20; ++i) {
-            BSResource_EntryBucketQueue_Process_lambda_c1846ae7(&p->target, &ptr);
+            BSResource_EntryBucketQueue_Process_lambda_c1846ae7(p->ReleaseQueue, &ptr);
         }
     } else {
-        Inner* p = &self->inner;
+        BSResource_EntryDBBase* p = &self->inner;
         void* ptr = p->arr;
-        BSResource_EntryBucketQueue_Process_lambda_c1846ae7(&p->target, &ptr);
+        BSResource_EntryBucketQueue_Process_lambda_c1846ae7(p->ReleaseQueue, &ptr);
     }
 }
 }   // namespace ns_BSResource_EntryDB_FlushReleases_BSPrecomputedVisibility_BSVisDB_bool
@@ -1154,26 +1154,26 @@ void FlushRange(Obj* self, bool abFullQueue) {
 namespace ns_BSResource_EntryQueue_Pop_BSPrecomputedVisibility {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-struct Node
+struct BSResource_Entry
 {
     char pad00[0x18];
-    Node* next;       // 0x18
+    BSResource_Entry* pNext;       // 0x18
 };
 
-struct Queue
+struct BSResource_EntryQueue
 {
-    bool BSResource_EntryQueue_Pop_BSPrecomputedVisibility(Node** out);
+    bool BSResource_EntryQueue_Pop_BSPrecomputedVisibility(BSResource_Entry** out);
 
-    volatile long lock;         // 0x00
+    volatile long Lock;         // 0x00
     char pad04[4];
-    Node* head;       // 0x08
-    Node** tail;      // 0x10
+    BSResource_Entry* pHead;       // 0x08
+    BSResource_Entry** ppTail;      // 0x10
 };
 
-bool Queue::BSResource_EntryQueue_Pop_BSPrecomputedVisibility(Node** arpEntry)
+bool BSResource_EntryQueue::BSResource_EntryQueue_Pop_BSPrecomputedVisibility(BSResource_Entry** arpEntry)
 {
     uint32_t spins = 0;
-    while (_InterlockedCompareExchange(&lock, 1, 0) != 0)
+    while (_InterlockedCompareExchange(&Lock, 1, 0) != 0)
     {
         if (spins < 10000)
         {
@@ -1187,22 +1187,22 @@ bool Queue::BSResource_EntryQueue_Pop_BSPrecomputedVisibility(Node** arpEntry)
     }
     _mm_mfence();
     bool result;
-    Node* pentry = head;
+    BSResource_Entry* pentry = pHead;
     if (pentry)
     {
         *arpEntry = pentry;
-        head = pentry->next;
-        pentry->next = 0;
+        pHead = pentry->pNext;
+        pentry->pNext = 0;
         result = true;
-        if (!head)
-            tail = &head;
+        if (!pHead)
+            ppTail = &pHead;
     }
     else
     {
         result = false;
     }
     _mm_mfence();
-    _InterlockedExchange(&lock, 0);
+    _InterlockedExchange(&Lock, 0);
     return result;
 }
 }   // namespace ns_BSResource_EntryQueue_Pop_BSPrecomputedVisibility

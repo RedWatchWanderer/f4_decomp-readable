@@ -33,13 +33,13 @@ struct ScreenshotMessage : BSSystemMonitorMessage {
     height = h;
   }
 };
-struct ScreenshotDataMessage : BSSystemMonitorMessage {
-  unsigned __int64 offset, bytes;
-  char data[0x1000];
-  ScreenshotDataMessage(unsigned __int64 off, unsigned __int64 n)
+struct BSSystemMonitorMessageScreenshotData : BSSystemMonitorMessage {
+  unsigned __int64 Offset, Size;
+  char DataA[0x1000];
+  BSSystemMonitorMessageScreenshotData(unsigned __int64 off, unsigned __int64 n)
       : BSSystemMonitorMessage(sizeof(*this), 0x2a) {
-    offset = off;
-    bytes = n;
+    Offset = off;
+    Size = n;
   }
 };
 struct BSSocketServer {
@@ -93,8 +93,8 @@ void BSSystemMonitor::SendScreenshot(unsigned aWidth, unsigned aHeight,
   unsigned __int64 offset = 0;
   while (msgSize) {
     unsigned __int64 chunk = msgSize > 0x1000 ? 0x1000 : msgSize;
-    ScreenshotDataMessage msg(offset, chunk);
-    memcpy_s(msg.data, 0x1000, (char *)apData + offset, chunk);
+    BSSystemMonitorMessageScreenshotData msg(offset, chunk);
+    memcpy_s(msg.DataA, 0x1000, (char *)apData + offset, chunk);
     lockSend(SocketSendLock);
     unsigned written;
     Socket.Send(written, &msg, msg.size);
@@ -137,7 +137,7 @@ struct BSAutoLock
 struct BSSystemMonitorMessage
 {
     uint32_t uiEndianFlag;
-    uint32_t value;     // 0x04
+    uint32_t uiMsgSize;     // 0x04
 };
 
 struct Result
@@ -158,14 +158,14 @@ struct BSSystemMonitor
     char pad00[0x70];
     BSSocketServer Socket;      // 0x70
     char pad78[0x88 - 0x78];
-    BSSpinLock lock;                // 0x88
+    BSSpinLock SocketSendLock;                // 0x88
 };
 
 void BSSystemMonitor::BSSystemMonitor_SendClientMessage(const BSSystemMonitorMessage& arMsgC)
 {
-    BSAutoLock guard(&lock);
+    BSAutoLock guard(&SocketSendLock);
     Result result;
-    Socket.Handle(&result, &arMsgC, arMsgC.value);
+    Socket.Handle(&result, &arMsgC, arMsgC.uiMsgSize);
 }
 }   // namespace ns_BSSystemMonitor_SendClientMessage
 
@@ -173,8 +173,8 @@ void BSSystemMonitor::BSSystemMonitor_SendClientMessage(const BSSystemMonitorMes
 namespace ns_BSSystemMonitor_SendMemoryCapture {
 class BSSystemMonitorMessage {
 public:
-    uint32_t uiVersion;  // +0x0
-    uint32_t uiSize;     // +0x4
+    uint32_t uiEndianFlag;  // +0x0
+    uint32_t uiMsgSize;     // +0x4
     uint32_t eType;      // +0x8
 };
 
@@ -204,11 +204,11 @@ public:
 void BSSystemMonitor::SendMemoryCapture()
 {
     BSSystemMonitorMessage endMsg;
-    endMsg.uiSize = sizeof(endMsg);
+    endMsg.uiMsgSize = sizeof(endMsg);
     endMsg.eType = ::BSSystemMonitorMessage::TYPE_REPLY_MEMORY_CAPTURE_END;
-    endMsg.uiVersion = 1;
+    endMsg.uiEndianFlag = 1;
     BSAutoLock<BSSpinLock> kLock(SocketSendLock);
-    Socket.Send(&endMsg, endMsg.uiSize);
+    Socket.Send(&endMsg, endMsg.uiMsgSize);
 }
 }   // namespace ns_BSSystemMonitor_SendMemoryCapture
 
@@ -255,13 +255,13 @@ struct NiTexture {
     void GetDimensions(uint32_t& a, uint32_t& b, uint32_t& c, uint32_t& d) const;
     uint16_t GetMinLOD() const;
     char pad0[8];
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
     char pad1[4];
-    BSFixedString name;
+    BSFixedString m_kName;
     char pad2[0x10];
-    NiTexture* next;
+    NiTexture* m_pkNext;
     char pad3[8];
-    void* renderer;
+    void* pRendererTexture;
 };
 uint32_t NiTexture_GetMemorySize(const NiTexture*);
 uint32_t NiTexture_GetTotalSize(const NiTexture*);
@@ -285,22 +285,22 @@ public:
 class BSSystemMonitorMessageTextureInfoSendPacket : public BSSystemMonitorMessage {
 public:
     struct TextureInfo {
-        char name[256];
-        char format[8];
-        BSResource::ID id;
+        char Name[256];
+        char Format[8];
+        BSResource::ID ResourceId;
         uint32_t pad;
-        uint64_t memSize;
-        uint64_t totalSize;
-        uint32_t dimA, dimB, dimC, dimD;
-        uint16_t minLOD;
-        uint64_t refCount;
+        uint64_t MemorySize;
+        uint64_t TotalSize;
+        uint32_t Height, Width, ArrayCount, MipCount;
+        uint16_t MinLOD;
+        uint64_t RefCount;
         TextureInfo() {
-            id.uiFile = 0; id.uiExt = 0; id.uiDir = 0;
-            memSize = 0; totalSize = 0;
-            dimA = 0; dimB = 0; dimC = 0; dimD = 0;
-            minLOD = 0; refCount = 0;
-            memset(format, 0, sizeof(format));
-            memset(name, 0, sizeof(name));
+            ResourceId.uiFile = 0; ResourceId.uiExt = 0; ResourceId.uiDir = 0;
+            MemorySize = 0; TotalSize = 0;
+            Height = 0; Width = 0; ArrayCount = 0; MipCount = 0;
+            MinLOD = 0; RefCount = 0;
+            memset(Format, 0, sizeof(Format));
+            memset(Name, 0, sizeof(Name));
         }
         const TextureInfo& operator=(const TextureInfo&);
     };
@@ -310,8 +310,8 @@ public:
 };
 
 struct SendModelInfoFunctor {
-    void* monitor;
-    BSSystemMonitorMessageModelInfoSendPacket* packet;
+    void* Monitor;
+    BSSystemMonitorMessageModelInfoSendPacket* PacketMessage;
 };
 void BSResource_EntryDBBase_CachedForEach_BSModelDB(void* db, SendModelInfoFunctor* f);
 extern char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -379,20 +379,20 @@ void BSSystemMonitor::ProcessClientMessage(const BSSystemMonitorMessage& arMsgC)
         BSSystemMonitorMessageTextureInfoSendPacket packetMsg;
         BSSystemMonitorMessageTextureInfoSendPacket::TextureInfo info;
         EnterCriticalSection(NiTexture_ms_kTextureListCriticalSection);
-        for (NiTexture* ptexture = NiTexture_ms_pkHead; ptexture; ptexture = ptexture->next) {
-            if (!ptexture->renderer) continue;
-            StrNCpy(info.name, ptexture->name.QString(), 255);
-            info.name[255] = 0;
-            info.memSize = NiTexture_GetMemorySize(ptexture);
-            info.totalSize = NiTexture_GetTotalSize(ptexture);
-            StrNCpy(info.format, ptexture->GetFormatString(), 7);
-            info.format[7] = 0;
-            ptexture->GetDimensions(info.dimB, info.dimA, info.dimD, info.dimC);
-            info.minLOD = ptexture->GetMinLOD();
-            info.refCount = ptexture->refCount;
-            BSTextureDB::NameContext nameCtx(ptexture->name.QString());
-            info.id = BSResource::ID(nameCtx.pName);
-            if (!BSTextureDB::ExistsIn(info.id)) { info.id.uiExt = 0; info.id.uiDir = 0; info.id.uiFile = 0; }
+        for (NiTexture* ptexture = NiTexture_ms_pkHead; ptexture; ptexture = ptexture->m_pkNext) {
+            if (!ptexture->pRendererTexture) continue;
+            StrNCpy(info.Name, ptexture->m_kName.QString(), 255);
+            info.Name[255] = 0;
+            info.MemorySize = NiTexture_GetMemorySize(ptexture);
+            info.TotalSize = NiTexture_GetTotalSize(ptexture);
+            StrNCpy(info.Format, ptexture->GetFormatString(), 7);
+            info.Format[7] = 0;
+            ptexture->GetDimensions(info.Width, info.Height, info.MipCount, info.ArrayCount);
+            info.MinLOD = ptexture->GetMinLOD();
+            info.RefCount = ptexture->m_uiRefCount;
+            BSTextureDB::NameContext nameCtx(ptexture->m_kName.QString());
+            info.ResourceId = BSResource::ID(nameCtx.pName);
+            if (!BSTextureDB::ExistsIn(info.ResourceId)) { info.ResourceId.uiExt = 0; info.ResourceId.uiDir = 0; info.ResourceId.uiFile = 0; }
             packetMsg.InfoA[packetMsg.NumInfo] = info;
             packetMsg.NumInfo++;
             if (packetMsg.NumInfo == 64) {
@@ -416,8 +416,8 @@ void BSSystemMonitor::ProcessClientMessage(const BSSystemMonitorMessage& arMsgC)
         SendClientMessage(beginMsg);
         BSSystemMonitorMessageModelInfoSendPacket packetMsg;
         SendModelInfoFunctor functor;
-        functor.monitor = this;
-        functor.packet = &packetMsg;
+        functor.Monitor = this;
+        functor.PacketMessage = &packetMsg;
         BSResource_EntryDBBase_CachedForEach_BSModelDB(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x100, &functor);
         if (packetMsg.NumInfo > 0) SendClientMessage(packetMsg);
         BSSystemMonitorMessageModelInfoSendEnd endMsg;
@@ -453,10 +453,10 @@ class BSSocketError {
 public:
     BSSocketError() {}
     bool operator==(const BSSocketError& other) const {
-        return errorCode == other.errorCode;
+        return PlatformCode == other.PlatformCode;
     }
 
-    uint32_t errorCode;
+    uint32_t PlatformCode;
 };
 
 extern BSSocketError BSSocketError_NONE;
@@ -476,14 +476,14 @@ class BSSocketServer : public BSSocket {
 public:
     void Connect(unsigned int port);
 
-    uint64_t listenSocketHandle;
+    uint64_t ServerSocket;
 };
 
 class BSSystemMonitorMessage {
 public:
-    uint32_t uiVersion;
-    uint32_t uiSize;
-    uint32_t uiType;
+    uint32_t uiEndianFlag;
+    uint32_t uiMsgSize;
+    uint32_t eType;
 };
 
 class BSSystemMonitorMessageNewSession : public BSSystemMonitorMessage {
@@ -558,7 +558,7 @@ void BSSystemMonitor::DoSocketThreadProc() {
         if (!OnConnectedAppFlag) {
             BSSystemMonitorMessageNewSession msg;
             AcquireSpinLock(SocketSendLock);
-            Socket.Send(reinterpret_cast<const unsigned char*>(&msg), msg.uiSize);
+            Socket.Send(reinterpret_cast<const unsigned char*>(&msg), msg.uiMsgSize);
             SocketSendLock.Unlock();
             OnConnectedAppFlag = true;
         }
@@ -579,11 +579,11 @@ void BSSystemMonitor::DoSocketThreadProc() {
                     bool hasMore;
                     do {
                         const BSSystemMonitorMessage* clientMsg = reinterpret_cast<const BSSystemMonitorMessage*>(ptr);
-                        hasMore = remaining >= clientMsg->uiSize;
+                        hasMore = remaining >= clientMsg->uiMsgSize;
                         if (hasMore) {
                             ProcessClientMessage(*clientMsg);
-                            ptr += clientMsg->uiSize;
-                            remaining -= clientMsg->uiSize;
+                            ptr += clientMsg->uiMsgSize;
+                            remaining -= clientMsg->uiMsgSize;
                             hasMore = remaining >= sizeof(BSSystemMonitorMessage);
                         }
                     } while (hasMore);

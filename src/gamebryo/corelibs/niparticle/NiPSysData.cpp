@@ -29,8 +29,8 @@ struct NiPSysData
 {
 	void* vtbl;
 	char pad08[0x88];
-	NiParticleInfo* particleInfo;     // +0x90
-	void* rotationSpeeds;   // +0x98
+	NiParticleInfo* m_pkParticleInfo;     // +0x90
+	void* m_pfRotationSpeeds;   // +0x98
 	uint32_t addedCount;    // +0xA0
 	char padA4[0xC];
 };
@@ -63,8 +63,8 @@ NiObject* NiPSysData_CreateClone(NiPSysData* self, NiCloningProcess& kCloning)
 		NiParticlesData_ctor(memory);
 		clone = (NiPSysData*)memory;
 		clone->vtbl = &NiPSysData_vftable;
-		clone->particleInfo = 0;
-		clone->rotationSpeeds = 0;
+		clone->m_pkParticleInfo = 0;
+		clone->m_pfRotationSpeeds = 0;
 		clone->addedCount = 0;
 	} else
 		clone = 0;
@@ -262,27 +262,27 @@ namespace ns_NiPSysData_RemoveParticle {
 struct NiParticleInfo {
     NiParticleInfo& operator=(const NiParticleInfo& other)
     {
-        velocity[0] = other.velocity[0];
-        velocity[1] = other.velocity[1];
-        velocity[2] = other.velocity[2];
-        age = other.age;
-        lifeSpan = other.lifeSpan;
-        lastUpdate = other.lastUpdate;
-        generation = other.generation;
-        code = other.code;
-        unk1C = other.unk1C;
-        unk1E = other.unk1E;
+        m_kVelocity[0] = other.m_kVelocity[0];
+        m_kVelocity[1] = other.m_kVelocity[1];
+        m_kVelocity[2] = other.m_kVelocity[2];
+        m_fAge = other.m_fAge;
+        m_fLifeSpan = other.m_fLifeSpan;
+        m_fLastUpdate = other.m_fLastUpdate;
+        m_usGeneration = other.m_usGeneration;
+        m_usCode = other.m_usCode;
+        sSubTexFrame = other.sSubTexFrame;
+        sSubTexFrameCount = other.sSubTexFrameCount;
         return *this;
     }
 
-    float velocity[3];    // 00
-    float age;            // 0C
-    float lifeSpan;       // 10
-    float lastUpdate;     // 14
-    uint16_t generation;  // 18
-    uint16_t code;        // 1A
-    uint16_t unk1C;
-    uint16_t unk1E;
+    float m_kVelocity[3];    // 00
+    float m_fAge;            // 0C
+    float m_fLifeSpan;       // 10
+    float m_fLastUpdate;     // 14
+    uint16_t m_usGeneration;  // 18
+    uint16_t m_usCode;        // 1A
+    uint16_t sSubTexFrame;
+    uint16_t sSubTexFrameCount;
 };
 
 // src: RTTI (.?AVNiPSysData@@); fields from this function, names from the modding community (Gamebryo)
@@ -292,7 +292,7 @@ public:
 
     void* unk08;
     uint32_t unk10;
-    uint16_t activeCount;              // 14
+    uint16_t m_usActive;              // 14
     uint16_t unk16;
     void* unk18;
     void* unk20;
@@ -309,8 +309,8 @@ public:
     void* unk78;
     void* unk80;
     void* unk88;
-    NiParticleInfo* particleInfo;      // 90
-    float* rotationSpeeds;             // 98
+    NiParticleInfo* m_pkParticleInfo;      // 90
+    float* m_pfRotationSpeeds;             // 98
 };
 
 void NiParticlesData_RemoveParticle(NiPSysData* data, uint16_t index);  // NiParticlesData::RemoveParticle
@@ -319,12 +319,12 @@ void NiParticlesData_RemoveParticle(NiPSysData* data, uint16_t index);  // NiPar
 // particle at index by moving the last particle's data into its place.
 void RemoveParticle(NiPSysData* data, uint16_t usParticle)
 {
-    uint16_t usLastParticle = data->activeCount - 1;
+    uint16_t usLastParticle = data->m_usActive - 1;
     NiParticlesData_RemoveParticle(data, usParticle);
     if (usParticle != usLastParticle) {
-        data->particleInfo[usParticle] = data->particleInfo[usLastParticle];
-        if (data->rotationSpeeds) {
-            data->rotationSpeeds[usParticle] = data->rotationSpeeds[usLastParticle];
+        data->m_pkParticleInfo[usParticle] = data->m_pkParticleInfo[usLastParticle];
+        if (data->m_pfRotationSpeeds) {
+            data->m_pfRotationSpeeds[usParticle] = data->m_pfRotationSpeeds[usLastParticle];
         }
     }
 }
@@ -402,7 +402,7 @@ private:
     char m_geometryState[0x22];
 
 protected:
-    NiPoint3* m_pkVertex;
+    NiPoint3* pPositions;
 
 private:
     char m_vertexAndParticleArrays[0x50];
@@ -433,7 +433,7 @@ void NiPSysData::ResolveAddedParticles() {
             m_usActive = usIndex;
 
         for (unsigned int i = m_usAddedParticlesBase; i < m_usActive; ++i)
-            m_pkVertex[i] = NiPoint3_ZERO;
+            pPositions[i] = NiPoint3_ZERO;
     } else {
         m_usActive += m_usNumAddedParticles;
     }
@@ -509,7 +509,7 @@ public:
 
     uint8_t pad08[0x0A];
     unsigned short m_usVertices;
-    unsigned short m_usActiveVertices;
+    unsigned short m_usActive;
     uint8_t pad16[0x7A];
 };
 
@@ -527,7 +527,7 @@ public:
 // src: PC_PDB_2019 0x141c646a0
 unsigned short NiPSysData::AddParticle() {
     if (m_usNumAddedParticles == 0) {
-        m_usAddedParticlesBase = m_usActiveVertices;
+        m_usAddedParticlesBase = m_usActive;
         if (m_usAddedParticlesBase < m_usVertices) {
             m_usNumAddedParticles = 1;
             return m_usAddedParticlesBase;
@@ -613,14 +613,14 @@ unsigned int NiParticlesData::QVelocityOrientation()
 
 // @f4 0x141c64740  gamebryo/corelibs/nimain/NiParticlesData.h:95
 struct Self141c64740 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; int f078;
-    float value;
+    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* m_pkRotations; void* pPositions; void* pColors; void* m_pfRadii; void* m_pfSizes; void* m_pfRotationAngles; void* m_pkRotationAxes; void* m_pkSubTextureOffsets; void* m_pucTextureIndices; int m_uiSubTextureOffsetCount;
+    float fAspectRatio;
 };
 
 // src: reasoned - float accessor at offset 0x7c
 void NiParticlesData_SetAspectRatio(Self141c64740* self, float afRatio)
 {
-    self->value = afRatio;
+    self->fAspectRatio = afRatio;
 }
 
 // @f4 0x141c64750  gamebryo/corelibs/nimain/NiParticlesData.h:114
@@ -633,19 +633,19 @@ struct Object_141c64750 {
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t m_pkRotations;  // 30
+    uint64_t pPositions;  // 38
+    uint64_t pColors;  // 40
+    uint64_t m_pfRadii;  // 48
+    uint64_t m_pfSizes;  // 50
+    uint64_t m_pfRotationAngles;  // 58
+    uint64_t m_pkRotationAxes;  // 60
+    uint64_t m_pkSubTextureOffsets;  // 68
+    uint64_t m_pucTextureIndices;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
-    uint32_t unk88;  // 88
-    uint16_t flags;  // 8C
+    uint32_t fSpeedToAspectSpeed2;  // 88
+    uint16_t usFlags;  // 8C
 
     void NiParticlesData_SetInitialRotationFromVelocity(bool abInitialRotationFromVelocity);
 };
@@ -653,9 +653,9 @@ struct Object_141c64750 {
 void Object_141c64750::NiParticlesData_SetInitialRotationFromVelocity(bool abInitialRotationFromVelocity)
 {
     if (abInitialRotationFromVelocity) {
-        flags |= 0x2;
+        usFlags |= 0x2;
     } else {
-        flags &= ~0x2;
+        usFlags &= ~0x2;
     }
 }
 
@@ -669,24 +669,24 @@ struct Object_141c64770 {
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t m_pkRotations;  // 30
+    uint64_t pPositions;  // 38
+    uint64_t pColors;  // 40
+    uint64_t m_pfRadii;  // 48
+    uint64_t m_pfSizes;  // 50
+    uint64_t m_pfRotationAngles;  // 58
+    uint64_t m_pkRotationAxes;  // 60
+    uint64_t m_pkSubTextureOffsets;  // 68
+    uint64_t m_pucTextureIndices;  // 70
     uint64_t unk78;  // 78
-    float    value;  // 80
+    float    fSpeedToAspectAspect2;  // 80
 
     void NiParticlesData_SetSpeedToAspectAspect2(float afAspect2);
 };
 
 void Object_141c64770::NiParticlesData_SetSpeedToAspectAspect2(float afAspect2)
 {
-    value = afAspect2;
+    fSpeedToAspectAspect2 = afAspect2;
 }
 
 // @f4 0x141c64780  gamebryo/corelibs/nimain/NiParticlesData.h:125
@@ -699,19 +699,19 @@ struct Object_141c64780 {
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t m_pkRotations;  // 30
+    uint64_t pPositions;  // 38
+    uint64_t pColors;  // 40
+    uint64_t m_pfRadii;  // 48
+    uint64_t m_pfSizes;  // 50
+    uint64_t m_pfRotationAngles;  // 58
+    uint64_t m_pkRotationAxes;  // 60
+    uint64_t m_pkSubTextureOffsets;  // 68
+    uint64_t m_pucTextureIndices;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
-    uint32_t unk88;  // 88
-    uint16_t flags;  // 8C
+    uint32_t fSpeedToAspectSpeed2;  // 88
+    uint16_t usFlags;  // 8C
 
     void NiParticlesData_SetSpeedToAspectEnabled(bool abEnabled);
 };
@@ -719,9 +719,9 @@ struct Object_141c64780 {
 void Object_141c64780::NiParticlesData_SetSpeedToAspectEnabled(bool abEnabled)
 {
     if (abEnabled) {
-        flags |= 0x100;
+        usFlags |= 0x100;
     } else {
-        flags &= ~0x100;
+        usFlags &= ~0x100;
     }
 }
 
@@ -735,25 +735,25 @@ struct Object_141c647a0 {
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t m_pkRotations;  // 30
+    uint64_t pPositions;  // 38
+    uint64_t pColors;  // 40
+    uint64_t m_pfRadii;  // 48
+    uint64_t m_pfSizes;  // 50
+    uint64_t m_pfRotationAngles;  // 58
+    uint64_t m_pkRotationAxes;  // 60
+    uint64_t m_pkSubTextureOffsets;  // 68
+    uint64_t m_pucTextureIndices;  // 70
     uint64_t unk78;  // 78
-    uint32_t unk80;  // 80
-    float    value;  // 84
+    uint32_t fSpeedToAspectAspect2;  // 80
+    float    fSpeedToAspectSpeed1;  // 84
 
     void NiParticlesData_SetSpeedToAspectSpeed1(float afSpeed1);
 };
 
 void Object_141c647a0::NiParticlesData_SetSpeedToAspectSpeed1(float afSpeed1)
 {
-    value = afSpeed1;
+    fSpeedToAspectSpeed1 = afSpeed1;
 }
 
 // @f4 0x141c647b0  gamebryo/corelibs/nimain/NiParticlesData.h:152
@@ -766,25 +766,25 @@ struct Object_141c647b0 {
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t m_pkRotations;  // 30
+    uint64_t pPositions;  // 38
+    uint64_t pColors;  // 40
+    uint64_t m_pfRadii;  // 48
+    uint64_t m_pfSizes;  // 50
+    uint64_t m_pfRotationAngles;  // 58
+    uint64_t m_pkRotationAxes;  // 60
+    uint64_t m_pkSubTextureOffsets;  // 68
+    uint64_t m_pucTextureIndices;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
-    float    value;  // 88
+    float    fSpeedToAspectSpeed2;  // 88
 
     void NiParticlesData_SetSpeedToAspectSpeed2(float afSpeed2);
 };
 
 void Object_141c647b0::NiParticlesData_SetSpeedToAspectSpeed2(float afSpeed2)
 {
-    value = afSpeed2;
+    fSpeedToAspectSpeed2 = afSpeed2;
 }
 
 // @f4 0x141c647c0  gamebryo/corelibs/nimain/NiParticlesData.h:103
@@ -795,15 +795,15 @@ struct FlaggedNode
     void NiParticlesData_SetVelocityOrientation(bool abVelocityOrientation);
 
     unsigned char pad00[0x8c];
-    uint16_t flags;
+    uint16_t usFlags;
 };
 
 void FlaggedNode::NiParticlesData_SetVelocityOrientation(bool abVelocityOrientation)
 {
     if (abVelocityOrientation) {
-        flags |= 1;
+        usFlags |= 1;
     } else {
-        flags &= 0xfffe;
+        usFlags &= 0xfffe;
     }
 }
 

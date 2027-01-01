@@ -119,7 +119,7 @@ public:
   char *m_data;
   int m_size;
   int m_capacityAndFlags;
-  char m_inplace[128];
+  char m_string_m_storage[128];
 };
 
 class hkbCompiledExpressionSet {

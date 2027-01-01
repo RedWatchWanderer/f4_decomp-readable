@@ -22,7 +22,7 @@ public:
     virtual ~hkbNode();
 
     char unk08[0x30 - 0x08];
-    uint64_t flags;   // 30
+    uint64_t m_userData;   // 30
     char unk38[0x50 - 0x38];
 };
 
@@ -77,20 +77,20 @@ public:
         BSIStateManagerStateListener() {}
         virtual ~BSIStateManagerStateListener();
 
-        BSIStateManagerModifier* modifier;   // 10
+        BSIStateManagerModifier* m_pStateManager;   // 10
     };
 
     BSIStateManagerModifier();
     virtual ~BSIStateManagerModifier();
 
-    LocalHkArray<void*> states;              // 60
-    BSIStateManagerStateListener listener;       // 70
+    LocalHkArray<void*> m_stateData;              // 60
+    BSIStateManagerStateListener m_myStateListener;       // 70
 };
 
 BSIStateManagerModifier::BSIStateManagerModifier() : hkbModifier(0x72)
 {
-    flags |= 3;
-    listener.modifier = this;
+    m_userData |= 3;
+    m_myStateListener.m_pStateManager = this;
 }
 }   // namespace ns_BSIStateManagerModifier_ctor
 
@@ -113,7 +113,7 @@ public:
     virtual ~hkbNode();
 
     char unk08[0x30 - 0x08];
-    uint64_t flags;   // 30
+    uint64_t m_userData;   // 30
     char unk38[0x43 - 0x38];
     uint8_t m_type;   // 43
     char unk44[0x50 - 0x44];
@@ -167,24 +167,24 @@ public:
     class BSIStateManagerStateListener : public LocalHkReferencedObject
     {
     public:
-        BSIStateManagerStateListener() : modifier(0) {}
+        BSIStateManagerStateListener() : m_pStateManager(0) {}
         virtual ~BSIStateManagerStateListener();
 
-        BSIStateManagerModifier* modifier;   // 10
+        BSIStateManagerModifier* m_pStateManager;   // 10
     };
 
     BSIStateManagerModifier(hkFinishLoadedObjectFlag flag);
     virtual ~BSIStateManagerModifier();
 
-    LocalHkArray<void*> states;              // 60
-    BSIStateManagerStateListener listener;       // 70
+    LocalHkArray<void*> m_stateData;              // 60
+    BSIStateManagerStateListener m_myStateListener;       // 70
 };
 
 BSIStateManagerModifier::BSIStateManagerModifier(hkFinishLoadedObjectFlag flag)
-    : hkbModifier(flag), BSIStateManagerData(flag), states(flag)
+    : hkbModifier(flag), BSIStateManagerData(flag), m_stateData(flag)
 {
-    flags |= 3;
-    listener.modifier = this;
+    m_userData |= 3;
+    m_myStateListener.m_pStateManager = this;
     if (flag.m_finishing)
         m_type = 0x72;
 }
@@ -222,21 +222,21 @@ extern "C" void BSIStateManagerModifier_OnStateEntry(void* self, void* a, void* 
 
 struct Cls {
     uint8_t unk00[0x10];
-    void* ptr10;
+    void* m_pStateManager;
 };
 
 struct Cls_b {
-    void* ptr00;
-    void* ptr08;
+    void* m_character;
+    void* m_rootBehavior;
 };
 
 extern "C" void BSIStateManagerModifier_BSIStateManagerStateListener_onEnterImplementation(Cls* self, Cls_b* b, void* d)
 {
-    void* rcx = b->ptr08;
+    void* rcx = b->m_rootBehavior;
     if (rcx == nullptr) {
-        rcx = *reinterpret_cast<void**>(static_cast<uint8_t*>(b->ptr00) + 0x80);
+        rcx = *reinterpret_cast<void**>(static_cast<uint8_t*>(b->m_character) + 0x80);
     }
-    void* rdx = self->ptr10;
+    void* rdx = self->m_pStateManager;
     if (rdx != nullptr && rcx != nullptr) {
         void* rax = hkbBehaviorGraph_getNodeClone(rcx, rdx);
         if (rax != nullptr && *(static_cast<uint8_t*>(rax) + 0x42) == 2) {
@@ -293,7 +293,7 @@ public:
         int m_iStateManagerIndex;           // 0c
     };
     char pad00[0x30];
-    unsigned __int64 m_flags;               // 30
+    unsigned __int64 m_userData;               // 30
     char pad38[0x58 - 0x38];
     int m_iStateVar;                        // 58
     hkArray<BSiStateData, hkContainerHeapAllocator> m_stateData;  // 60
@@ -314,7 +314,7 @@ void BSIStateManagerModifier::OnStateEntry(const hkbContext& arContext, hkbState
     else
         iStateID = arStateMachine.m_currentStateId;
 
-    m_flags &= ~1ull;
+    m_userData &= ~1ull;
 
     hkBool bFound = false;
     for (int i = 0; !bFound && pGraph && i < m_stateData.getSize(); ++i)
@@ -348,24 +348,24 @@ struct BSiStateData {
 };
 
 // hkArray<Item>: data, size, capacity (top bit = buffer not owned).
-struct HavokArray {
-    BSiStateData* data;  // 00
-    int32_t size;         // 08
-    int32_t capacity;     // 0C
+struct hkArray_BSIStateManagerModifier_BSiStateData {
+    BSiStateData* m_data;  // 00
+    int32_t m_size;         // 08
+    int32_t m_capacityAndFlags;     // 0C
 
     void hkArray_dtor_BSIStateManagerModifier();
 };
 
 // hkArray::clearAndDeallocate.
-void HavokArray::hkArray_dtor_BSIStateManagerModifier()
+void hkArray_BSIStateManagerModifier_BSiStateData::hkArray_dtor_BSIStateManagerModifier()
 {
-    size = 0;
-    if (capacity >= 0)
+    m_size = 0;
+    if (m_capacityAndFlags >= 0)
     {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(BSiStateData)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(BSiStateData)));
     }
-    data = NULL;
-    capacity = static_cast<int32_t>(0x80000000);
+    m_data = NULL;
+    m_capacityAndFlags = static_cast<int32_t>(0x80000000);
 }
 }   // namespace ns_hkArray_dtor_BSIStateManagerModifier
 
@@ -460,7 +460,7 @@ void* DeleteBSIStateManagerModifier(void* object, uint32_t flags) {
 
 // @f4 0x141f685a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_BSIStateManagerModifier_BSiStateData_clearAndDeallocate {
-struct BSiStateData { void* agent; void* collidable; };
+struct BSiStateData { void* m_pStateMachine; void* collidable; };
 
 struct hkMemoryAllocator
 {
@@ -470,21 +470,21 @@ struct hkMemoryAllocator
     virtual void bufAlloc();
     virtual void bufFree(void*, int);
 };
-struct Array
+struct hkArrayBase_BSIStateManagerModifier_BSiStateData
 {
-    BSiStateData* data;
-    int count;
-    int capacity;
+    BSiStateData* m_data;
+    int m_size;
+    int m_capacityAndFlags;
     void hkArrayBase_BSIStateManagerModifier_BSiStateData_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_BSIStateManagerModifier_BSiStateData_clearAndDeallocate(hkMemoryAllocator& alloc)
+void hkArrayBase_BSIStateManagerModifier_BSiStateData::hkArrayBase_BSIStateManagerModifier_BSiStateData_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
-    count = 0;
-    if ((capacity & 0x80000000) == 0)
-        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(BSiStateData));
-    data = 0;
-    capacity = 0x80000000;
+    m_size = 0;
+    if ((m_capacityAndFlags & 0x80000000) == 0)
+        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(BSiStateData));
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArrayBase_BSIStateManagerModifier_BSiStateData_clearAndDeallocate
 
@@ -492,13 +492,13 @@ void Array::hkArrayBase_BSIStateManagerModifier_BSiStateData_clearAndDeallocate(
 namespace ns_hkArrayBase_BSIStateManagerModifier_BSiStateData_reserve {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 
-struct hkArray16 {
+struct hkArrayBase_BSIStateManagerModifier_BSiStateData {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-int32_t* hkArrayBase_BSIStateManagerModifier_BSiStateData_reserve(hkArray16* self, int32_t* res, void* alloc, int n) {
+int32_t* hkArrayBase_BSIStateManagerModifier_BSiStateData_reserve(hkArrayBase_BSIStateManagerModifier_BSiStateData* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = cap + cap;
@@ -512,23 +512,23 @@ int32_t* hkArrayBase_BSIStateManagerModifier_BSiStateData_reserve(hkArray16* sel
 
 // @f4 0x141f68660  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_BSIStateManagerModifier {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_BSIStateManagerModifier_BSiStateData {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_BSIStateManagerModifier(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkArray_clearAndDeallocate_BSIStateManagerModifier(hkArray_BSIStateManagerModifier_BSiStateData* array) {
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 16);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 16);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_clearAndDeallocate_BSIStateManagerModifier
 

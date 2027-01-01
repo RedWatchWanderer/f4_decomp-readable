@@ -219,7 +219,7 @@ public:
     int m_numLeaves;                      // 0x24
     int m_numObjects;                     // 0x28
     unsigned char pad2c[4];               // 0x2c
-    LeafData* m_leafDatasData;            // 0x30
+    LeafData* m_leafDatas_m_data;            // 0x30
     unsigned char pad38[0x28];            // 0x38
 
     static void collectLeaves(unsigned int rootNodeIdx, const hknpHybridAabbTree* tree, hkArray<unsigned int>& leaves);
@@ -238,7 +238,7 @@ void hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::checkDuplicationO
     for (int i = 0; i < leafIdx.getSize(); ++i)
     {
         const Node& node = m_nodeManager.m_nodes[static_cast<int>(leafIdx[i])];
-        LeafData* leafData = &m_leafDatasData[node.m_childIdx0];
+        LeafData* leafData = &m_leafDatas_m_data[node.m_childIdx0];
 
         for (int j = 0; j < leafData->m_numAabbs; ++j)
         {
@@ -340,7 +340,7 @@ template <class KeyType, class DataType, class AabbType>
 class hknpHybridAabbTree {
 public:
     struct Node {
-        AabbType m_aabb;
+        AabbType m_volume;
         unsigned int m_children[2];
         uint64_t m_data;
 
@@ -352,7 +352,7 @@ public:
     struct NodeManager {
         Node* m_nodes;
         uint64_t unk08;
-        uint64_t unk10;
+        uint64_t m_freeList_m_data;
         uint64_t unk18;
     };
 

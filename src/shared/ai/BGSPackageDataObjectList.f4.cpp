@@ -463,14 +463,14 @@ namespace ns_BGSPackageDataObjectList_GetObjectA {
 template <class T>
 class NiPointer {
 public:
-    NiPointer() : pObject(0) {}
+    NiPointer() : m_pObject(0) {}
     ~NiPointer()
     {
-        if (pObject)
-            pObject->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
 
-    T* pObject;
+    T* m_pObject;
 };
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t& handle, NiPointer<TESObjectREFR>& out);
@@ -505,8 +505,8 @@ TESBoundObject* BGSPackageDataObjectList::GetObjectA(AITargetContext&) const
         if (!object) {
             NiPointer<TESObjectREFR> spRef;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(item.hRef, spRef);
-            if (spRef.pObject)
-                object = spRef.pObject->data.pObjectReference;
+            if (spRef.m_pObject)
+                object = spRef.m_pObject->data.pObjectReference;
         }
     }
     return object;

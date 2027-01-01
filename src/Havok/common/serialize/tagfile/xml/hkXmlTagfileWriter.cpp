@@ -305,37 +305,37 @@ struct hkDataObject
     uint64_t m_impl;
 };
 
-struct Array
+struct hkArrayBase_hkDataObject
 {
-    hkDataObject* entries;
-    int32_t count;
-    int32_t capacityAndFlags;
+    hkDataObject* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 void hkArrayUtil_reserveMore(void* allocator, void* array, int entrySize);
 
-hkDataObject* hkArrayBase_hkDataObject_expandOne(Array* array, void* alloc)
+hkDataObject* hkArrayBase_hkDataObject_expandOne(hkArrayBase_hkDataObject* array, void* alloc)
 {
-    if (array->count == (array->capacityAndFlags & 0x3fffffff))
+    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, array, sizeof(hkDataObject));
-    hkDataObject* entry = array->entries + array->count;
+    hkDataObject* entry = array->m_data + array->m_size;
     if (entry != nullptr)
         entry->m_impl = 0;
-    return array->entries + array->count++;
+    return array->m_data + array->m_size++;
 }
 }   // namespace ns_hkArrayBase_hkDataObject_expandOne_hkXmlTagfileWriter
 
 // @f4 0x1417f2430  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkDataClass_pushBack {
-struct Object;
+struct hkArrayBase_hkDataClass;
 struct hkDataClass;
 struct Object3;
 
-struct Object
+struct hkArrayBase_hkDataClass
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    int m_capacityAndFlags; // +0xc
 };
 
 struct hkDataClass
@@ -348,20 +348,20 @@ struct Object3
     void* m0; // +0x0
 };
 
-void hkArrayUtil_reserveMore(void*, Object*, int);
+void hkArrayUtil_reserveMore(void*, hkArrayBase_hkDataClass*, int);
 
-void hkArrayBase_hkDataClass_pushBack(Object* apArg1, void* alloc, hkDataClass* t)
+void hkArrayBase_hkDataClass_pushBack(hkArrayBase_hkDataClass* apArg1, void* alloc, hkDataClass* t)
 {
-    if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
+    if (apArg1->m_size == (apArg1->m_capacityAndFlags & 0x3fffffff))
     {
         hkArrayUtil_reserveMore(alloc, apArg1, 8);
     }
-    if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 8) != 0)
+    if (((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 8) != 0)
     {
-        Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 8);
+        Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 8);
         sub->m0 = t->m_impl;
     }
-    ++apArg1->m8;
+    ++apArg1->m_size;
 }
 }   // namespace ns_hkArrayBase_hkDataClass_pushBack
 
@@ -371,14 +371,14 @@ struct HashTable
     int unk00;
     int unk04;
     int unk08;
-    uint32_t count;
+    uint32_t m_capacityAndFlags;
 };
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
 HashSlot* hkArrayBase_hkDataClass_MemberInfo_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         const int doubled = count * 2;
@@ -617,9 +617,9 @@ struct Entry;
 
 struct Object
 {
-    uint64_t unknown000;
-    uint32_t unknown008;
-    int unknown00c;
+    uint64_t m_elem;
+    uint32_t m_numElems;
+    int m_hashMod;
 };
 
 struct Entry
@@ -634,13 +634,13 @@ void hkMapBase_hkDataObject_Handle_int_HandleOps_clear();
 void hkMapBase_hkDataObject_Handle_int_HandleOps_clearAndDeallocate(Object* object, Entry* alloc)
 {
     hkMapBase_hkDataObject_Handle_int_HandleOps_clear();
-    if ((object->unknown008 & 0x80000000) == 0)
+    if ((object->m_numElems & 0x80000000) == 0)
     {
-        alloc->blockFree(object->unknown000, (object->unknown00c + 1) * 0x18);
+        alloc->blockFree(object->m_elem, (object->m_hashMod + 1) * 0x18);
     }
-    object->unknown00c = 0xffffffff;
-    object->unknown000 = 0;
-    object->unknown008 = 0;
+    object->m_hashMod = 0xffffffff;
+    object->m_elem = 0;
+    object->m_numElems = 0;
 }
 }   // namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_clearAndDeallocate
 
@@ -978,7 +978,7 @@ public:
     struct Pair
     {
         K key;
-        V value;
+        V val;
     };
 
     V getWithDefault(K key, V def) const;
@@ -998,7 +998,7 @@ int hkMapBase<hkDataObject_Handle, int, HandleOps>::getWithDefault(hkDataObject_
         while (!HandleOps::isEmpty(m_elem[i].key))
         {
             if (HandleOps::equal(m_elem[i].key, key))
-                return m_elem[i].value;
+                return m_elem[i].val;
             i = (i + 1) & m_hashMod;
         }
     }

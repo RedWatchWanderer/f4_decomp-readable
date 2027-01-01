@@ -15,15 +15,15 @@
 namespace ns_BSParabolicCullingProcess_TestBaseVisibility_NiBound {
 
 struct NiBound {
-    NiPoint3 center;
+    NiPoint3 m_kCenter;
     float radius;
 };
 
 struct NiPlane {
-    NiPoint3 normal;
-    float constant;
+    NiPoint3 m_kNormal;
+    float m_fConstant;
 
-    float Distance(const NiPoint3& point) const { return normal.Dot(point) - constant; }
+    float Distance(const NiPoint3& point) const { return m_kNormal.Dot(point) - m_fConstant; }
 };
 
 class BSParabolicCullingProcess {
@@ -32,15 +32,15 @@ public:
 
     uint8_t unk000[0x1a8];
     NiAccumulator* spBackAccumulator_m_pObject;
-    NiPlane plane;
-    NiBound sphere;
+    NiPlane kCameraPlane;
+    NiBound kCameraBound;
 };
 
 // src: RTTI
 bool BSParabolicCullingProcess::TestBaseVisibility(const NiBound& aBound) {
-    float sphereDistance = (aBound.center - sphere.center).Length();
-    float fplanedist = plane.Distance(aBound.center);
-    if (sphereDistance - aBound.radius - sphere.radius < 0.0f) {
+    float sphereDistance = (aBound.m_kCenter - kCameraBound.m_kCenter).Length();
+    float fplanedist = kCameraPlane.Distance(aBound.m_kCenter);
+    if (sphereDistance - aBound.radius - kCameraBound.radius < 0.0f) {
         if (fplanedist - aBound.radius < 0.0f)
             return true;
         int iboundside = fplanedist < 0.0f ? 2 : (fplanedist > 0.0f ? 1 : 0);

@@ -17,19 +17,19 @@
 namespace ns_QueuedFile_GetChildCount {
 struct QueuedFile {
     char m_pad_0x0[0x50];
-    char* m_value;
+    char* pChildren;
     int GetChildCount();
 };
 
-int QueuedFile::GetChildCount() { return m_value ? *(int*)(m_value + 0x38) : 0; }
+int QueuedFile::GetChildCount() { return pChildren ? *(int*)(pChildren + 0x38) : 0; }
 }   // namespace ns_QueuedFile_GetChildCount
 
 // @f4 0x141ca7d20  bsmain/QueuedFiles.cpp:168
 struct QueuedChildren
 {
-    volatile unsigned int completed;
+    volatile unsigned int iNumChildrenFinished;
     unsigned int reserved[13];
-    volatile unsigned int total;
+    volatile unsigned int pChildrenA_iSize;
 };
 class QueuedFile
 {
@@ -45,8 +45,8 @@ bool QueuedFile::GetAllChildrenFinished() const
     QueuedChildren* children = pChildren;
     if (children)
     {
-        unsigned int total = children->total;
-        unsigned int completed = children->completed;
+        unsigned int total = children->pChildrenA_iSize;
+        unsigned int completed = children->iNumChildrenFinished;
         return static_cast<unsigned char>(total == completed);
     }
     return true;
@@ -59,7 +59,7 @@ namespace ns_QueuedFile_QQueueing {
 // is looked at here.
 struct QueuedFile {
     uint8_t unknown00[0x58];   // +0x00  the rest of the object, untouched here
-    volatile uint32_t state;   // +0x58  the state itself, changed while readers are looking
+    volatile uint32_t uiState;   // +0x58  the state itself, changed while readers are looking
     bool QQueueing();
 };
 
@@ -68,7 +68,7 @@ struct QueuedFile {
 // counts as no.
 bool QueuedFile::QQueueing()
 {
-    return state == 1;
+    return uiState == 1;
 }
 }   // namespace ns_QueuedFile_QQueueing
 
@@ -156,37 +156,37 @@ public:
 
 
 struct QueuedChildren {
-    volatile long lFinishedCount;
+    volatile long iNumChildrenFinished;
     char pad04[0x34];
-    uint32_t uiCount;
+    uint32_t pChildrenA_iSize;
 };
 
 class QueuedFile : public IOTask {
 public:
     uint32_t GetChildCount() const throw() {
-        return pChildren ? pChildren->uiCount : 0;
+        return pChildren ? pChildren->pChildrenA_iSize : 0;
     }
     bool GetAllChildrenFinished() const throw() {
-        return !pChildren || GetChildCount() == (uint32_t)pChildren->lFinishedCount;
+        return !pChildren || GetChildCount() == (uint32_t)pChildren->iNumChildrenFinished;
     }
     void CheckFinished() throw();
 
     MEM_CONTEXT eContext;
     NiPointer<QueuedFile> spParent;
     QueuedChildren* pChildren;
-    volatile long lState;
+    volatile long uiState;
 };
 
 // src: PC_PDB_2019 0x141ca7db0
 void QueuedFile::CheckFinished() throw()
 {
-    uint32_t uistateWitness = (uint32_t)lState;
+    uint32_t uistateWitness = (uint32_t)uiState;
     while (GetAllChildrenFinished()) {
         switch (uistateWitness) {
         case 0:
-            if (_InterlockedCompareExchange(&lState, 5, 0) != 0)
+            if (_InterlockedCompareExchange(&uiState, 5, 0) != 0)
                 return;
-            uistateWitness = (uint32_t)lState;
+            uistateWitness = (uint32_t)uiState;
             break;
         case 1:
         case 2:
@@ -194,22 +194,22 @@ void QueuedFile::CheckFinished() throw()
         case 6:
             return;
         case 3:
-            if (_InterlockedCompareExchange(&lState, 4, 3) != 3)
+            if (_InterlockedCompareExchange(&uiState, 4, 3) != 3)
                 return;
             DoOnChildrenFinished();
             uistateWitness = 5;
-            lState = 5;
+            uiState = 5;
             break;
         case 5:
             if (m_iState < 4)
                 return;
-            if (_InterlockedCompareExchange(&lState, 6, 5) != 5)
+            if (_InterlockedCompareExchange(&uiState, 6, 5) != 5)
                 return;
             DoOnTaskFinished();
             if (spParent) {
                 NiPointer<QueuedFile> spThis(this);
                 QueuedFile* pParent = spParent;
-                _InterlockedIncrement(&pParent->pChildren->lFinishedCount);
+                _InterlockedIncrement(&pParent->pChildren->iNumChildrenFinished);
                 pParent->CheckFinished();
                 spParent = 0;
             }
@@ -293,15 +293,15 @@ public:
     virtual void Finish();
     virtual void Cancel(BS_TASK_STATE aePreviousState, void* apTaskOwner);
 
-    void IncRef() { _InterlockedIncrement(&refCount); }
+    void IncRef() { _InterlockedIncrement(&iRefCount); }
     void DecRef()
     {
-        if (AtomicDecrement(&refCount) == 0)
+        if (AtomicDecrement(&iRefCount) == 0)
             delete this;
     }
 
     char pad[0x28];
-    volatile long refCount;     // 0x30
+    volatile long iRefCount;     // 0x30
     volatile long eState;       // 0x34
     char pad2[8];
 };
@@ -318,7 +318,7 @@ struct QueuedChildren
         QueuedFile** heap;          // 0x10
         QueuedFile* local[5];
     };
-    uint32_t size;                  // 0x38
+    uint32_t pChildrenA_iSize;                  // 0x38
 
     QueuedFile* const* Data() const
     {
@@ -370,7 +370,7 @@ void QueuedFile::Cancel(BS_TASK_STATE aePreviousState, void* apTaskOwner)
     }
     else if (pChildren)
     {
-        uint32_t count = pChildren->size;
+        uint32_t count = pChildren->pChildrenA_iSize;
         for (uint32_t i = 0; i < count; ++i)
         {
             QueuedFile* child = pChildren->Data()[i];
@@ -467,17 +467,17 @@ void QueuedFile::AddChild(Object3* apChild)
 struct LockWord
 {
 	void* unk00;
-	void* unk08;
-	void* unk10;
-	void* unk18;
-	void* unk20;
-	void* unk28;
+	void* iKey;
+	void* pLeft;
+	void* pRight;
+	void* ppRoot;
+	void* uiParentAndBlack;
 	void* unk30;
 	void* unk38;
 	void* unk40;
-	void* unk48;
-	void* unk50;
-	volatile long m_lock;  // 58
+	void* spParent;
+	void* pChildren;
+	volatile long uiState;  // 58
 
 	long QueuedFile_BeginQueuing();
 };
@@ -485,13 +485,13 @@ struct LockWord
 // Sets the lock word from 0 to 1 atomically; returns the value it held.
 long LockWord::QueuedFile_BeginQueuing()
 {
-	return _InterlockedCompareExchange(&m_lock, 1, 0);
+	return _InterlockedCompareExchange(&uiState, 1, 0);
 }
 
 // @f4 0x141ca8160  bsmain/QueuedFiles.cpp:327
 namespace ns_QueuedFile_NotifyChildFinished {
 struct QueuedChildren {
-    volatile long count;  // 00
+    volatile long iNumChildrenFinished;  // 00
 };
 
 struct QueuedFile {
@@ -505,7 +505,7 @@ void QueuedFile_CheckFinished(QueuedFile* object);
 // src: reasoned; counts one more job, then QueuedFile_CheckFinished. Name unknown.
 void QueuedFile::NotifyChildFinished()
 {
-    _InterlockedIncrement(&pChildren->count);
+    _InterlockedIncrement(&pChildren->iNumChildrenFinished);
     QueuedFile_CheckFinished(this);
 }
 }   // namespace ns_QueuedFile_NotifyChildFinished
@@ -660,10 +660,10 @@ struct InlineArray
 
 struct ArrayOwner
 {
-    uint32_t state;
-    InlineArray array;
+    uint32_t iNumChildrenFinished;
+    InlineArray pChildrenA;
 
-    ArrayOwner() : state(0) {}
+    ArrayOwner() : iNumChildrenFinished(0) {}
     ArrayOwner* QueuedChildren_ctor();
 };
 
@@ -871,7 +871,7 @@ extern "C" void BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add(
 struct IOTask {
     virtual ~IOTask();
     uint8_t unk08[0x28];
-    volatile long refCount;
+    volatile long iRefCount;
 };
 
 extern "C" void QueuedChildren_Add(QueuedChildren* self, IOTask** pthing)
@@ -881,7 +881,7 @@ extern "C" void QueuedChildren_Add(QueuedChildren* self, IOTask** pthing)
     }
     IOTask* obj = *pthing;
     if (obj != nullptr) {
-        if (_InterlockedDecrement(&obj->refCount) == 0) {
+        if (_InterlockedDecrement(&obj->iRefCount) == 0) {
             delete obj;
         }
     }
@@ -1033,12 +1033,12 @@ struct QueuedFile {
     virtual ~QueuedFile();
 
     uint8_t unk08[0x28];
-    volatile long refCount;
+    volatile long iRefCount;
 };
 
 struct Owner {
     uint8_t unk00[0x48];
-    QueuedFile* object;
+    QueuedFile* spParent;
 };
 
 void QueuedFile_AddChild(QueuedFile* object, Owner* owner);
@@ -1046,15 +1046,15 @@ void QueuedFile_AddChild(QueuedFile* object, Owner* owner);
 // Replaces the owner's counted object and attaches the new one to the owner.
 void QueuedFile_SetParent(Owner* owner, QueuedFile* apParent)
 {
-    QueuedFile* old = owner->object;
+    QueuedFile* old = owner->spParent;
     if (old != apParent) {
         if (apParent)
-            _InterlockedIncrement(&apParent->refCount);
-        owner->object = apParent;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
+            _InterlockedIncrement(&apParent->iRefCount);
+        owner->spParent = apParent;
+        if (old && _InterlockedDecrement(&old->iRefCount) == 0)
             delete old;
     }
-    if (owner->object)
-        QueuedFile_AddChild(owner->object, owner);
+    if (owner->spParent)
+        QueuedFile_AddChild(owner->spParent, owner);
 }
 }   // namespace ns_QueuedFile_SetParent

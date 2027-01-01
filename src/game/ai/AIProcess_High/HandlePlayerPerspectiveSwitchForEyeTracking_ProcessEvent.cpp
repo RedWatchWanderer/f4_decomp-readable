@@ -71,7 +71,7 @@ struct HighProcessData {
 class BGSHeadPart {
 public:
   char headPartData[0x170];
-  BSFixedString partName;
+  BSFixedString cFormEditorID;
 };
 class PlayerCameraData {
 public:
@@ -135,7 +135,7 @@ BSEventNotifyControl HandlePlayerPerspectiveSwitchForEyeTracking::ProcessEvent(
     if (eyes)
       sp3rdPersonEye =
           BSUtilities_GetObjectByName(ReferenceMethods::Get3D(pPlayer_2, false),
-                        eyes->partName, true, true);
+                        eyes->cFormEditorID, true, true);
     if (!arEvent.perspective) {
       EyeTrackingService_ChangePlayersEye(spCamera, sp3rdPersonEye);
       ObjectRefHandle handle = pPlayer_2->hDialogueItemTarget;

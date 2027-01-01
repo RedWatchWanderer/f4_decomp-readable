@@ -120,7 +120,7 @@ public:
     // src: reasoned name (flag bit 22: the alias may be removed from references it does not hold)
     bool AllowsRemoveFromNonAliasedRefs() const { return (uiFlags >> 22) & 1; }
 
-    BSFixedString kAliasName;   // 08
+    BSFixedString AliasName;   // 08
     TESQuest* pOwningQuest;     // 10
     unsigned int uiAliasID;     // 18
     unsigned int uiFlags;       // 1c
@@ -291,17 +291,17 @@ static ScriptTypeInfo ObjectParameterType(ScriptVirtualMachine* a_vm, unsigned i
 }
 
 // Native function of one object parameter of form type 0x40, returning no value.
-struct ScriptNativeFunction1 : ScriptNativeFunctionBase
+struct BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_ptr : ScriptNativeFunctionBase
 {
-	void* m_callback;
+	void* pStub;
 
-	ScriptNativeFunction1* BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
+	BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_ptr* BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
 };
 
-ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_ctor(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine** apVM)
+BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_ptr* BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_ptr::BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_ctor(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine** apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(asName, asObjName, false, 1);
-	m_callback = apStub;
+	pStub = apStub;
 	m_vtable = &BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_vftable;
 	ScriptStateScope stateScope;
 	m_returnType = RawParameterType(0, false);
@@ -334,19 +334,19 @@ struct TypeInfo
 };
 
 // A script variable: a type word and a value word. Releases its contents when it goes out of scope.
-struct LocalVariable
+struct BSScript_Variable
 {
-	~LocalVariable() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+	~BSScript_Variable() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
 
 	// Takes over the other variable's contents by exchanging them with its own.
-	LocalVariable& operator=(LocalVariable&& arOther)
+	BSScript_Variable& operator=(BSScript_Variable&& arOther)
 	{
-		std::swap(arOther.kType, kType);
+		std::swap(arOther.VarType, VarType);
 		std::swap(arOther.uiValue, uiValue);
 		return *this;
 	}
 
-	TypeInfo kType;  // 00
+	TypeInfo VarType;  // 00
 	uint64_t uiValue;          // 08
 };
 
@@ -358,15 +358,15 @@ void* BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSBGSRefAliasBindings(
 
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSRefAlias_TESObjectREFR(LocalVariable& arSelf,
+bool BSScript_NativeFunction0_StubHandler_CallStub_BGSRefAlias_TESObjectREFR(BSScript_Variable& arSelf,
 	Return* (*apStub)(IVirtualMachine*, unsigned int, Self*), VirtualMachine* apVM,
-	unsigned int auiStackID, LocalVariable& arRetValue)
+	unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self* self = static_cast<Self*>(BSScript_TypeTraits_BGSRefAlias_ExtractFromVariable(&arSelf, apVM));
 	bool bSuccess = false;
 	if (self) {
 		bSuccess = true;
-		LocalVariable kResult;
+		BSScript_Variable kResult;
 		BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSBGSRefAliasBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}

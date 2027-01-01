@@ -248,14 +248,14 @@ struct BGSKeyword;
 struct BGSKeyword
 {
     uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
+    void* cFormEditorID; // +0x20
 };
 
 void* BSFixedString_QString(void*);
 
 void BGSKeyword_GetFormEditorID(BGSKeyword* apArg1)
 {
-    BSFixedString_QString(&apArg1->m20);
+    BSFixedString_QString(&apArg1->cFormEditorID);
 }
 
 // @f4 0x14038d630  shared/formcomponents/TESForm.h:219
@@ -272,13 +272,13 @@ ENUM_FORM_ID GetBGSLocationRefTypeFactoryFormID(const IFormFactory*)
 
 // @f4 0x14038d640  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSLocationRefType_5_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSLocationRefType_5 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSLocationRefType_5_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSLocationRefType_5_GetFormName(ConcreteFormFactory_BGSLocationRefType_5* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSLocationRefType_5_GetFormName
 
@@ -294,13 +294,13 @@ OBJECT_CATEGORY_TYPE GetBGSLocationRefTypeFactoryObjectCategory(const IFormFacto
 
 // @f4 0x14038d660  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSLocationRefType_5_72_7_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSLocationRefType_5_72_7 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSLocationRefType_5_72_7_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSLocationRefType_5_72_7_GetObjectName(ConcreteObjectFormFactory_BGSLocationRefType_5_72_7* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSLocationRefType_5_72_7_GetObjectName
 

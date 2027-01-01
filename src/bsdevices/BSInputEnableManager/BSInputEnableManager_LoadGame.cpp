@@ -42,8 +42,8 @@ extern __declspec(thread) unsigned etMemContextS;
 
 struct BSInputEnableLayer {
     unsigned id;
-    unsigned refCount;
-    explicit BSInputEnableLayer(unsigned n) : id(n), refCount(0) {}
+    unsigned uiRefCount;
+    explicit BSInputEnableLayer(unsigned n) : id(n), uiRefCount(0) {}
 };
 extern void BSTSmartPointerIntrusiveRefCount_BSInputEnableLayer_Release(BSInputEnableLayer *);
 struct LayerHandle {
@@ -52,7 +52,7 @@ struct LayerHandle {
         BSInputEnableLayer *old = layer;
         if (p != old) {
             if (p)
-                _InterlockedIncrement(reinterpret_cast<long *>(&p->refCount));
+                _InterlockedIncrement(reinterpret_cast<long *>(&p->uiRefCount));
             layer = p;
             BSTSmartPointerIntrusiveRefCount_BSInputEnableLayer_Release(old);
         }
@@ -214,7 +214,7 @@ bool BSInputEnableManager::LoadGame(const BSStorage &akLoadBuffer) {
             unsigned &userCache = uiCachedInputUserEventsFlags;
             unsigned &otherCache = uiCachedOtherInputEventsFlags;
             for (unsigned i = 0; i < kLayers.size; ++i) {
-                if (static_cast<LayerHandle *>(kLayerWrappers.data)[i].layer->refCount > 1) {
+                if (static_cast<LayerHandle *>(kLayerWrappers.data)[i].layer->uiRefCount > 1) {
                     const EnableLayer &layer = static_cast<EnableLayer *>(kLayers.data)[i];
                     userCache &= layer.userFlags;
                     otherCache &= layer.otherFlags;

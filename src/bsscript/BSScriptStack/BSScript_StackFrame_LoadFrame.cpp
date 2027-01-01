@@ -274,19 +274,19 @@ class BSTScrapHashMap
 {
 public:
     BSTScrapHashMap()
-        : unknown00C(0), unknown010(0), unknown014(0), pVtable018(reinterpret_cast<const void*>(BSTScatterTableKernel_deadbeef_BSFixedString_uint_BSTScatterTableScrapAllocator)), pScrapHeap020(MemoryManager::Instance().GetThreadScrapHeap()), unknown028(0)
+        : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(reinterpret_cast<const void*>(BSTScatterTableKernel_deadbeef_BSFixedString_uint_BSTScatterTableScrapAllocator)), pThreadScrapHeap(MemoryManager::Instance().GetThreadScrapHeap()), pTable(0)
     {
     }
     ~BSTScrapHashMap() { BSTScatterTableBase_dtor_BSFixedString_uint_BSTScatterTableScrapAllocator(&PatchStackFrame); }
 
     uint8_t unknown000[8];
     uint8_t PatchStackFrame[4];
-    unsigned int unknown00C;
-    unsigned int unknown010;
-    unsigned int unknown014;
-    const void* pVtable018;
-    ScrapHeap* pScrapHeap020;
-    void* unknown028;
+    unsigned int uiSize;
+    unsigned int uiFree;
+    unsigned int uiLastFree;
+    const void* pTerminator;
+    ScrapHeap* pThreadScrapHeap;
+    void* pTable;
 };
 
 namespace BSStorageDefs

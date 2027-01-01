@@ -187,13 +187,13 @@ struct Object;
 
 struct Object
 {
-    int m0; // +0x0
+    int Id; // +0x0
 };
 
 
 int Scaleform_LogMessageId_GetMessageType(Object* apArg1)
 {
-    return apArg1->m0 & 0xf0000;
+    return apArg1->Id & 0xf0000;
 }
 
 // @f4 0x1421afad0  Scaleform/kernel/SF_Log.cpp:56
@@ -203,7 +203,7 @@ namespace ns_Scaleform_Log_LogMessageById {
 
 struct LogMessageId
 {
-    unsigned int value;
+    unsigned int Id;
 };
 
 struct Log

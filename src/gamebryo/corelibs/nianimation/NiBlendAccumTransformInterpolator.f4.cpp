@@ -155,7 +155,7 @@ protected:
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    AccumArrayItem* accumArray;   // 68  src: Gamebryo (m_pkAccumArray)
+    AccumArrayItem* m_pkAccumArray;   // 68  src: Gamebryo (m_pkAccumArray)
 };
 
 // src: PC_PDB_2019 0x141c289d0
@@ -166,10 +166,10 @@ bool NiBlendAccumTransformInterpolator::ReallocateArrays()
     if (bReturn) {
         AccumArrayItem* pkNewAccumArray = new AccumArrayItem[arraySize];
         for (uint8_t uc = 0; uc < ucOldArraySize; uc++) {
-            pkNewAccumArray[uc] = accumArray[uc];
+            pkNewAccumArray[uc] = m_pkAccumArray[uc];
         }
-        delete[] accumArray;
-        accumArray = pkNewAccumArray;
+        delete[] m_pkAccumArray;
+        m_pkAccumArray = pkNewAccumArray;
     }
     return bReturn;
 }

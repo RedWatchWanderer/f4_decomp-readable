@@ -114,9 +114,9 @@ public:
     {
     public:
         NiPointer<BSFaceGenModel> spModel;          // 10
-        volatile __int64 iLastAccessTime;           // 18
+        volatile __int64 uiTime;           // 18
 
-        void Touch() { _InterlockedCompareExchange64(&iLastAccessTime, GetTickCount64(), iLastAccessTime); }
+        void Touch() { _InterlockedCompareExchange64(&uiTime, GetTickCount64(), uiTime); }
     };
 
     virtual ~BSFaceGenModelMap();

@@ -155,9 +155,9 @@ public:
     uint64_t uiUserData;
     uint64_t unk118;
     uint64_t unk120;
-    NiAVObject** ppChildren;
-    uint16_t usCapacity;
-    uint16_t usSize;
+    NiAVObject** m_kChildren_m_pBase;
+    uint16_t m_kChildren_m_usMaxSize;
+    uint16_t m_kChildren_m_usSize;
 };
 
 typedef BSTArray<BGSMod::Attachment::Mod*, BSScrapArrayAllocator> ModArray;
@@ -200,9 +200,9 @@ BSContainer::ForEachResult NiNode::ForEachChild(const T& aFunctor) const
 {
     BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
     uint32_t uicurChild = 0;
-    while (eResult == BSContainer::FER_CONTINUE && uicurChild < usSize)
+    while (eResult == BSContainer::FER_CONTINUE && uicurChild < m_kChildren_m_usSize)
     {
-        NiAVObject* pChild = ppChildren[uicurChild];
+        NiAVObject* pChild = m_kChildren_m_pBase[uicurChild];
         if (pChild)
             eResult = aFunctor(pChild);
         ++uicurChild;

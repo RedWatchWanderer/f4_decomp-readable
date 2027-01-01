@@ -4,18 +4,18 @@
 // declared so the compiler emits a call bound to the real constructor by name.
 class BSFixedString {
 public:
-    const char* str;
+    const char* pData;
     BSFixedString(const BSFixedString& other);
 };
 
 // One 24-byte element: a raw pointer, a string handle and a byte flag.
 struct PushedSpeedContourInfo {
     void* Identifier_ulIdentifier;
-    BSFixedString field8;
+    BSFixedString BehaviorPrependedStateMachineName;
     bool bInUse;
 
     PushedSpeedContourInfo(const PushedSpeedContourInfo& other)
-        : Identifier_ulIdentifier(other.Identifier_ulIdentifier), field8(other.field8), bInUse(other.bInUse) {}
+        : Identifier_ulIdentifier(other.Identifier_ulIdentifier), BehaviorPrependedStateMachineName(other.BehaviorPrependedStateMachineName), bInUse(other.bInUse) {}
 };
 
 // Small-array stand-in: bit 31 of flags says the elements live inline at

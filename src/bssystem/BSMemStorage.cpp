@@ -10589,7 +10589,7 @@ struct BSMemStorage
 struct StreamBuffer
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    void* Buffer; // +0x8
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -10607,7 +10607,7 @@ void* BSMemStorage_dtor(BSMemStorage* apArg1)
     if (apArg1->upStreamBuffer != 0)
     {
         void* value = apArg1->upStreamBuffer;
-        MemoryManager_AutoScrapBuffer_dtor(&apArg1->upStreamBuffer->m8);
+        MemoryManager_AutoScrapBuffer_dtor(&apArg1->upStreamBuffer->Buffer);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -10758,7 +10758,7 @@ struct BSMemStorage
     uint8_t pad0[0x20];
     void* uiBufferSize;
     void* uiCurrentPos;
-    void* volatile m30;
+    void* volatile pBuffer;
 };
 
 extern "C" __declspec(dllimport) int __stdcall memcpy_s(void*, rsize_t, const void*, rsize_t);
@@ -10770,7 +10770,7 @@ int BSMemStorage_Write(BSMemStorage* apArg1, unsigned __int64 auiNumBytes, const
     {
         return BSStorageDefs::FAILED;
     }
-    memcpy_s((uint8_t*)apArg1->m30 + pos, auiNumBytes, aucBytes, auiNumBytes);
+    memcpy_s((uint8_t*)apArg1->pBuffer + pos, auiNumBytes, aucBytes, auiNumBytes);
     (*(uintptr_t*)&apArg1->uiCurrentPos) += auiNumBytes;
     return BSStorageDefs::NONE;
 }

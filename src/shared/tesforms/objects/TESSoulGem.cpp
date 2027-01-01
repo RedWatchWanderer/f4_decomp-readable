@@ -20,16 +20,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int TESSoulGem_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -50,15 +50,15 @@ struct Checker {
 
 // A callback's captured state: where the combined answer goes, and the checker.  src: reasoned name
 struct CheckAll {
-    bool* result;
-    Checker* checker;
+    bool* bres;
+    Checker* __this;
 };
 
 // Folds the checker's answer for the item into the result; always continues.
 int TESSoulGem_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* item)
 {
     if (item)
-        *state->result &= state->checker->Check(item);
+        *state->bres &= state->__this->Check(item);
     return 1;
 }
 
@@ -174,7 +174,7 @@ extern void* TESSoulGem_vftable_BGSPickupPutdownSounds[];
 extern void* TESSoulGem_vftable_BaseFormComponent[];
 extern void* TESSoulGem_vftable_IKeywordFormBase[];
 extern void* TESSoulGem_vftable_BGSFeaturedItemMessage[];
-struct TESSoulGem{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void TESObjectMISC_ClearData();void TESObjectMISC_dtor();void TESSoulGem_dtor();};
+struct TESSoulGem{void* field0;void* SourceFiles;void* field10;void* field18;void* field20;void* field28;void* field30;void* ObjectTemplate_ItemA_pBuffer;void* field40;void* field48;void* field50;void* PreviewTransform_pTransform;void* field60;void* field68;void* strFullName;void* field78;void* cModel;void* pTexturesA;void* pMaterialsA;void* pAddonsA;void* fielda0;void* pSwapForm;void* fieldb0;void* fieldb8;void* TextureName;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* pData;void* fieldf8;void* field100;void* Icon_TextureName;void* field110;void* pPickupSound;void* pPutdownSound;void* field128;void* field130;void* pKeywordsA;void* field140;void* field148;void TESObjectMISC_ClearData();void TESObjectMISC_dtor();void TESSoulGem_dtor();};
 void TESSoulGem::TESSoulGem_dtor(){field0=TESSoulGem_vftable_TESBoundObject;field68=TESSoulGem_vftable_TESFullName;field78=TESSoulGem_vftable_BGSModelMaterialSwap;fieldb8=TESSoulGem_vftable_TESIcon;fieldc8=TESSoulGem_vftable_TESValueForm;fieldd8=TESSoulGem_vftable_TESWeightForm;fielde8=TESSoulGem_vftable_BGSDestructibleObjectForm;fieldf8=TESSoulGem_vftable_BGSMessageIcon;field110=TESSoulGem_vftable_BGSPickupPutdownSounds;field128=TESSoulGem_vftable_BaseFormComponent;field130=TESSoulGem_vftable_IKeywordFormBase;field148=TESSoulGem_vftable_BGSFeaturedItemMessage;TESObjectMISC_ClearData();TESObjectMISC_dtor();}
 }   // namespace ns_TESSoulGem_dtor
 
@@ -199,16 +199,16 @@ public:
     void InitializeData();
 
     unsigned char unknown000[0x168];
-    TESSoulGem* linkedSoulGem;
-    int8_t currentSoul;
-    int8_t soulCapacity;
+    TESSoulGem* pLinkedSoulGem;
+    int8_t cCurrentSoul;
+    int8_t cSoulCapacity;
 };
 
 void TESSoulGem::InitializeData()
 {
-    linkedSoulGem = 0;
-    currentSoul = 0;
-    soulCapacity = 0;
+    pLinkedSoulGem = 0;
+    cCurrentSoul = 0;
+    cSoulCapacity = 0;
     TESForm::TESForm_InitializeData();
 }
 }   // namespace ns_TESSoulGem_InitializeData
@@ -218,7 +218,7 @@ void TESSoulGem::InitializeData()
 // src: reasoned (name unknown)
 struct Inner {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
@@ -502,15 +502,15 @@ uint32_t GetConfiguredCategoryValue(uint32_t aeVal) {
 // The parsed record the chunk handler reads from.  src: reasoned name
 struct Record {
     uint8_t m_pad00[0x2b8];
-    uint32_t m_field2b8;  // +0x2b8
+    uint32_t m_actualChunkSize;  // +0x2b8
 };
 
 // The object the chunk data is stored on.  src: reasoned name
 struct ChunkTarget {
     uint8_t m_pad00[0x168];
-    uint64_t m_field168;  // +0x168
-    uint8_t m_field170;   // +0x170
-    uint8_t m_field171;   // +0x171
+    uint64_t pLinkedSoulGem;  // +0x168
+    uint8_t cCurrentSoul;   // +0x170
+    uint8_t cSoulCapacity;   // +0x171
 };
 
 // Reads the record's chunk type.  src: traced callee
@@ -530,19 +530,19 @@ void HandleSoundChunk(ChunkTarget* self, Record* record, uint32_t chunkType)
 
     switch (chunkType) {
     case 0x304d414e:  // 'NAM0'
-        if (record->m_field2b8 == 8) {
+        if (record->m_actualChunkSize == 8) {
             uint32_t value;
             TESFile_GetChunkData_uint(record, &value, 4);
-            self->m_field168 = value;
+            self->pLinkedSoulGem = value;
         }
         break;
     case 0x4c554f53:  // 'SOUL'
-        if (record->m_field2b8 == 1)
-            TESFile_GetChunkData_uint(record, &self->m_field170, 1);
+        if (record->m_actualChunkSize == 1)
+            TESFile_GetChunkData_uint(record, &self->cCurrentSoul, 1);
         break;
     case 0x50434c53:  // 'SLCP'
-        if (record->m_field2b8 == 1)
-            TESFile_GetChunkData_uint(record, &self->m_field171, kind - 0x35);
+        if (record->m_actualChunkSize == 1)
+            TESFile_GetChunkData_uint(record, &self->cSoulCapacity, kind - 0x35);
         break;
     }
 }
@@ -818,13 +818,13 @@ ENUM_FORM_ID GetTESSoulGemFactoryFormID(const IFormFactory*)
 
 // @f4 0x14035bec0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESSoulGem_54_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_TESSoulGem_54 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_TESSoulGem_54_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_TESSoulGem_54_GetFormName(ConcreteFormFactory_TESSoulGem_54* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_TESSoulGem_54_GetFormName
 
@@ -842,13 +842,13 @@ OBJECT_CATEGORY_TYPE GetTESSoulGemFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x14035bee0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESSoulGem_54_97_9_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_TESSoulGem_54_97_9 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_TESSoulGem_54_97_9_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_TESSoulGem_54_97_9_GetObjectName(ConcreteObjectFormFactory_TESSoulGem_54_97_9* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESSoulGem_54_97_9_GetObjectName
 

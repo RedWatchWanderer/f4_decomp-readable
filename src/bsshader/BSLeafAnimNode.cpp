@@ -205,24 +205,24 @@ struct LeafAnimPoint3 {
 };
 
 struct LeafAnimBound {
-    LeafAnimPoint3 center;
-    float radius;
+    LeafAnimPoint3 Pos;
+    float fFadeAdjust;
 };
 
 // src: reasoned layout from this function: the camera (world position at +0xA0, a radius at +0x194)
 struct LeafAnimCamera {
     uint8_t unk000[0xa0];
-    LeafAnimPoint3 worldPosition;  // A0
+    LeafAnimPoint3 m_kWorld_m_Translate;  // A0
     uint8_t unk0AC[0x194 - 0xac];
-    float radius;  // 194
+    float m_fLODAdjust;  // 194
 };
 
 // src: modding community (NiUpdateData-style argument: its camera at +0x18, a flag at +0x11C)
 struct LeafAnimUpdateData {
     uint8_t unk000[0x18];
-    LeafAnimCamera* camera;  // 18
+    LeafAnimCamera* m_pkCamera;  // 18
     uint8_t unk020[0x11c - 0x20];
-    bool animate;            // 11C
+    bool m_bCameraRelatedUpdates;            // 11C
 };
 
 extern bool BSFadeNode_bFadeEnabled;  // leaf animation enabled
@@ -231,7 +231,7 @@ extern int BSFadeNode_iFadeCounter;   // the value the node takes after an updat
 // src: RTTI (.?AVBSLeafAnimNode@@, a NiNode); fields from this function
 struct LeafAnimNodeView {
     uint8_t unk000[0x1b0];
-    int unk1B0;  // 1B0
+    int iFrameCounter;  // 1B0
 };
 
 void BSFadeNode_ComputeFadeAmount(LeafAnimNodeView* node, const LeafAnimBound* bound, float* amount);  // how strongly the camera affects the node
@@ -242,15 +242,15 @@ void BSFadeNode_OnVisible_NiCullingProcess(LeafAnimNodeView* node, LeafAnimUpdat
 // the update asks for it, feeds the camera's position and radius to the node's animation, then runs the base slot.
 void BSLeafAnimNode_OnVisible(LeafAnimNodeView* node, LeafAnimUpdateData* arCuller)
 {
-    if (BSFadeNode_bFadeEnabled && arCuller->animate) {
-        LeafAnimCamera* camera = arCuller->camera;
+    if (BSFadeNode_bFadeEnabled && arCuller->m_bCameraRelatedUpdates) {
+        LeafAnimCamera* camera = arCuller->m_pkCamera;
         float fadjusteddist = 0.0f;
         LeafAnimBound bound;
-        bound.center = camera->worldPosition;
-        bound.radius = camera->radius;
+        bound.Pos = camera->m_kWorld_m_Translate;
+        bound.fFadeAdjust = camera->m_fLODAdjust;
         BSFadeNode_ComputeFadeAmount(node, &bound, &fadjusteddist);
         BSFadeNode_DetermineMeshLODLevel(node, fadjusteddist);
-        node->unk1B0 = BSFadeNode_iFadeCounter;
+        node->iFrameCounter = BSFadeNode_iFadeCounter;
     }
     BSFadeNode_OnVisible_NiCullingProcess(node, arCuller);
 }
@@ -259,13 +259,13 @@ void BSLeafAnimNode_OnVisible(LeafAnimNodeView* node, LeafAnimUpdateData* arCull
 extern float BSLeafAnimNode_fWindNoise;
 struct Object {
     char pad00[0x1c4];
-    float value;  // 1C4
+    float fLeafAmplitudeRefr;  // 1C4
 };
 
 // The value at +0x1c4 scaled by the global at 0x1438c4fd0.
 float BSLeafAnimNode_GetAdjustedAmplitude(Object* object)
 {
-    return BSLeafAnimNode_fWindNoise * object->value;
+    return BSLeafAnimNode_fWindNoise * object->fLeafAmplitudeRefr;
 }
 
 // @f4 0x1427d3be0  bsshader/BSLeafAnimNode.cpp:65

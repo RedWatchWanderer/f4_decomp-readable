@@ -156,8 +156,8 @@ public:
   ~BSNavmeshBounds();
   void Write(BSPathingStreamWrite& arStream);
 
-  float fMin[3];
-  float fMax[3];
+  float BoundingBoxMin[3];
+  float BoundingBoxMax[3];
   float fA[3];
   float fB[3];
 };
@@ -300,17 +300,17 @@ public:
     void SetBounds(BSNavmeshBounds* bounds);
 
 private:
-    uint64_t field00, field08, field10, field18, field20, field28, field30, field38, field40;
-    BSCompressedNavmeshBounds* compressedBounds; // +0x48
+    uint64_t field00, field08, pConnectedDoorsA, pAdjacentMeshesA, AdjacentDynamicMeshesA_pBuffer, field28, field30, field38, pNavMesh;
+    BSCompressedNavmeshBounds* pBounds; // +0x48
     uint64_t spCell_pPtr;
     uint16_t usPreferredStartIndex;
-    uint8_t flags; // +0x5a
+    uint8_t uiFlags; // +0x5a
 };
 
 // src: PC_PDB_2019 0x14250ee60
 void BSNavmeshInfo::SetBounds(BSNavmeshBounds* apBounds)
 {
-    BSCompressedNavmeshBounds* oldBounds = compressedBounds;
+    BSCompressedNavmeshBounds* oldBounds = pBounds;
     BSNavmeshBounds* newBounds = apBounds;
     if (oldBounds)
     {
@@ -321,14 +321,14 @@ void BSNavmeshInfo::SetBounds(BSNavmeshBounds* apBounds)
     {
         void* mem = MemoryManager::GetSingleton().Allocate(0x30, 0, false);
         BSCompressedNavmeshBounds* p = new (mem) BSCompressedNavmeshBounds;
-        compressedBounds = p;
+        pBounds = p;
         p->FromBSNavmeshBounds(*newBounds);
-        flags |= 0x20;
+        uiFlags |= 0x20;
     }
     else
     {
-        compressedBounds = 0;
-        flags &= ~0x20;
+        pBounds = 0;
+        uiFlags &= ~0x20;
     }
 }
 }   // namespace ns_BSNavmeshInfo_SetBounds

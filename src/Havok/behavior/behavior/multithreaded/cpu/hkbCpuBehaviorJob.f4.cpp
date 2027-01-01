@@ -93,8 +93,8 @@ public:
 struct hkbNodePartitionInfo
 {
     int m_cpuOutputIndex;
-    int m_numNodes;
-    int m_firstOutsideChildIndex;
+    int m_numNodesInPartition;
+    int m_numGeneratorsInPartition;
     int m_unknown;
 };
 
@@ -196,8 +196,8 @@ void hkbCpuBehaviorJob::computeChildren(hkbGenerateNodesJob& job, hkbBehaviorGra
     hkbBehaviorGraph& graph = data.m_behaviorGraph;
     hkbNodePartitionInfo* partitionInfo = graph.m_nodePartitionInfo;
     const hkArray<hkbNodeInfo*>& activeNodes = *graph.m_activeNodes;
-    int outsideIndex = partitionInfo[firstNodeInPartitionIndex].m_firstOutsideChildIndex;
-    int numNodes = partitionInfo[firstNodeInPartitionIndex].m_numNodes;
+    int outsideIndex = partitionInfo[firstNodeInPartitionIndex].m_numGeneratorsInPartition;
+    int numNodes = partitionInfo[firstNodeInPartitionIndex].m_numNodesInPartition;
 
     short childrenIndicesSize = static_cast<short>((numTotalChildren + 3) & ~3);
     job.m_childrenIndices = static_cast<int*>(hkMemoryRouter::easyAlloc(

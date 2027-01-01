@@ -47,7 +47,7 @@ struct PAFinder_ctor_
     BSScrapArrayAllocator entries;      // 0x08
     BSTArrayBase count;                 // 0x20
     char pad24[0x3c - 0x24];
-    bool found;                         // 0x3c
+    bool bFound;                         // 0x3c
     char pad3d[3];
 };
 
@@ -56,5 +56,5 @@ bool FindPlayerAddressData(const BSFixedString& arPlayerName, BSFixedStringCS& a
 {
     PAFinder_ctor_ finder(arPlayerName, arOutDisplayName, arOutFileName);
     finder.PADataVisitor_VisitEachPlayerAddress();
-    return finder.found;
+    return finder.bFound;
 }

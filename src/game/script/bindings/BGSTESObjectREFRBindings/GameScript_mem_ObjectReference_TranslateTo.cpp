@@ -60,20 +60,20 @@ template<class T>
 class NiPointer
 {
 public:
-    NiPointer(T* object = nullptr) : object_(object)
+    NiPointer(T* object = nullptr) : m_pObject(object)
     {
-        if (object_)
-            object_->IncRefCount();
+        if (m_pObject)
+            m_pObject->IncRefCount();
     }
 
     void Release()
     {
-        if (object_)
-            object_->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
 
 private:
-    T* object_;
+    T* m_pObject;
 };
 
 

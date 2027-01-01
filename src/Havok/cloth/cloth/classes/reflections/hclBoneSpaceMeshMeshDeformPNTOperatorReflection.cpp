@@ -64,13 +64,13 @@ hclBoneSpaceMeshMeshDeformPNTOperator::hclBoneSpaceMeshMeshDeformPNTOperator()
 namespace ns_hkArray_hclBoneSpaceDeformer_LocalBlockPNT_hkContainerHeapAllocator_dtor {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclBoneSpaceDeformer_LocalBlockPNT {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_hclBoneSpaceDeformer_LocalBlockPNT_hkContainerHeapAllocator_dtor(hkArray48* self) {
+void hkArray_hclBoneSpaceDeformer_LocalBlockPNT_hkContainerHeapAllocator_dtor(hkArray_hclBoneSpaceDeformer_LocalBlockPNT* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -85,13 +85,13 @@ void hkArray_hclBoneSpaceDeformer_LocalBlockPNT_hkContainerHeapAllocator_dtor(hk
 namespace ns_hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedPNT {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclBoneSpaceDeformer_LocalBlockUnpackedPNT {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedPNT(hkArray48* self) {
+void hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedPNT(hkArray_hclBoneSpaceDeformer_LocalBlockUnpackedPNT* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -162,13 +162,13 @@ void* DeletehclBoneSpaceMeshMeshDeformPNTOperator(void* object, uint32_t flags) 
 
 // @f4 0x141df7210  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclBoneSpaceDeformer_LocalBlockPNT_clearAndDeallocate {
-struct hkArray48 {
+struct hkArrayBase_hclBoneSpaceDeformer_LocalBlockPNT {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArrayBase_hclBoneSpaceDeformer_LocalBlockPNT_clearAndDeallocate(hkArray48* self, hkMemoryAllocator* alloc) {
+void hkArrayBase_hclBoneSpaceDeformer_LocalBlockPNT_clearAndDeallocate(hkArrayBase_hclBoneSpaceDeformer_LocalBlockPNT* self, hkMemoryAllocator* alloc) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 512);
@@ -230,13 +230,13 @@ void hkArrayBase<hclBoneSpaceDeformer::LocalBlockUnpackedPNT>::_clearAndDealloca
 namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockPNT {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclBoneSpaceDeformer_LocalBlockPNT {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockPNT(hkArray48* self) {
+void hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockPNT(hkArray_hclBoneSpaceDeformer_LocalBlockPNT* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -266,24 +266,24 @@ inline hkMemoryAllocator* ArrayAllocator()
     return &hkContainerHeapAllocator_s_alloc;
 }
 
-struct RecordArray
+struct hkArray_hclBoneSpaceDeformer_LocalBlockUnpackedPNT
 {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedPNT(RecordArray* records)
+void hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedPNT(hkArray_hclBoneSpaceDeformer_LocalBlockUnpackedPNT* records)
 {
-    int32_t capacityAndFlags = records->capacityAndFlags;
-    records->size = 0;
+    int32_t capacityAndFlags = records->m_capacityAndFlags;
+    records->m_size = 0;
     if (capacityAndFlags >= 0)
     {
         uint32_t capacity = static_cast<uint32_t>(capacityAndFlags) & 0x3fffffffu;
-        ArrayAllocator()->bufFree(records->data, static_cast<int32_t>(capacity * 0x300u));
+        ArrayAllocator()->bufFree(records->m_data, static_cast<int32_t>(capacity * 0x300u));
     }
-    records->data = 0;
-    records->capacityAndFlags = INT32_MIN;
+    records->m_data = 0;
+    records->m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedPNT
 

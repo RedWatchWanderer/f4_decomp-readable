@@ -309,28 +309,28 @@ template <class T>
 class CombatHandlePtr
 {
 public:
-    CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy) : spPointer(0)
+    CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy) : spObject(0)
     {
         if (arProxy.hHandle.iBits)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, reinterpret_cast<NiPointer<T>&>(spPointer));
-            pPointer = spPointer;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, reinterpret_cast<NiPointer<T>&>(spObject));
+            pObject = spObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
     void Release()
     {
-        T* p = spPointer;
+        T* p = spObject;
         if (p)
             p->DecRefCount();
     }
 
-    T* spPointer;            // +00 (a NiPointer released by hand)
-    T* pPointer;             // +08
+    T* spObject;            // +00 (a NiPointer released by hand)
+    T* pObject;             // +08
 };
 
 // The local buffer of the thread's stack frame array (16 frames of 16 bytes).
@@ -449,8 +449,8 @@ class CombatBehaviorStack
 {
 public:
     char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
+    unsigned uiBufferSize;  // name inferred from buffer growth
+    unsigned uiSize;  // name inferred from stack allocation
 };
 
 template <class T, class U>
@@ -475,7 +475,7 @@ public:
     struct ObjectPtr
     {
         CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackPosition;   // name inferred
+        unsigned int uiStackIndex;   // name inferred
     };
     enum STATUS : int;
     enum STATE : int;
@@ -527,10 +527,10 @@ public:
 class BSPathingGoal
 {
 public:
-    float fHeading;              // +00 goal heading
-    float fUnknown04;            // meaning unknown
-    float fUnknown08;            // meaning unknown
-    float fHeadingTolerance;     // +0C
+    float TargetPoint_x;              // +00 goal heading
+    float TargetPoint_y;            // meaning unknown
+    float TargetPoint_z;            // meaning unknown
+    float fTargetAngleTolerance;     // +0C
     BSPathingLocation Location;  // +10
 };
 
@@ -543,9 +543,9 @@ public:
     unsigned int uiRefCount;  // +08
     uint64_t uiUnknown10;     // meaning unknown
     uint64_t uiUnknown18;     // meaning unknown
-    uint64_t uiUnknown20;     // meaning unknown
-    uint64_t uiUnknown28;     // meaning unknown
-    uint64_t uiUnknown30;     // meaning unknown
+    uint64_t Start_Location_pNavMesh;     // meaning unknown
+    uint64_t Start_Location_pNavMeshes;     // meaning unknown
+    uint64_t Start_Location_spCell;     // meaning unknown
     uint64_t uiUnknown38;     // meaning unknown
     uint64_t uiUnknown40;     // meaning unknown
     BSPathingGoal Goal;       // +48
@@ -554,9 +554,9 @@ public:
     {
         Goal.Location.uiClientData &= ~8;
         Goal.Location.uiClientData |= 4;
-        Goal.fHeading = afHeading;
+        Goal.TargetPoint_x = afHeading;
         if (afTolerance != FLT_MIN)
-            Goal.fHeadingTolerance = afTolerance;
+            Goal.fTargetAngleTolerance = afTolerance;
     }
 };
 
@@ -594,9 +594,9 @@ public:
 class BGSWorldLocation
 {
 public:
-    BGSWorldLocation(const NiPoint3& arPosition, TESForm* apSpace) : Position(arPosition), pSpace(apSpace) {}
+    BGSWorldLocation(const NiPoint3& arPosition, TESForm* apSpace) : Point(arPosition), pSpace(apSpace) {}
 
-    NiPoint3 Position;   // +00
+    NiPoint3 Point;   // +00
     TESForm* pSpace;     // +10
 };
 
@@ -653,7 +653,7 @@ void CombatBehaviorSearchInvestigateDoor::Enter()
     CombatBehaviorController* __restrict pBehaviorController = pThread->pController;
     CombatController* __restrict pCombatController = pBehaviorController->pCombatController;
     CombatHandlePtr<Actor> spattacker(pCombatController->GetAttacker());
-    Actor* __restrict pAttacker = spattacker.pPointer;
+    Actor* __restrict pAttacker = spattacker.pObject;
     TESRace* __restrict pRace = pAttacker->pRace;
     if (!pRace->kData.QFlag(20))
     {

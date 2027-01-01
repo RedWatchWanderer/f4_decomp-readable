@@ -16,21 +16,21 @@
 // src: reasoned; a 0x68-byte entry with a 32-bit value at +0x58
 struct Entry {
     char unk00[0x58];
-    unsigned int value;  // 58
+    unsigned int Hndl_iSoundID;  // 58
     char unk5c[0xc];
 };
 
 struct Table {
-    Entry* entries;  // 00
+    Entry* ComponentA_pBuffer;  // 00
     void* unk08;               // 08
     void* unk10;               // 10
-    unsigned int current;      // 18
+    unsigned int uiMasterIndex;      // 18
 };
 
 // src: reasoned; the +0x58 value of the current entry. Name unknown.
 unsigned int BSMultisound_QMasterID(const Table* table)
 {
-    return table->entries[table->current].value;
+    return table->ComponentA_pBuffer[table->uiMasterIndex].Hndl_iSoundID;
 }
 
 // @f4 0x141af0290  bsaudio/BSMultisound.cpp:106
@@ -325,10 +325,10 @@ struct ScorePredicate;
 
 struct ScoreArray
 {
-    void* allocator;
-    SortEntry* entries;
+    void* pScrapHeap;
+    SortEntry* pBuffer;
     size_t capacity;
-    uint32_t count;
+    uint32_t iSize;
 
     uint32_t ArrayPartitionRecursive_AttenIndexPair(const ScorePredicate& predicate, uint32_t first, uint32_t last);
     void ArrayQuickSortRecursive_AttenIndexPair(const ScorePredicate& predicate, uint32_t first, uint32_t last);
@@ -342,7 +342,7 @@ void ScoreArray::ArrayQuickSortRecursive_AttenIndexPair(const ScorePredicate& ar
         if (pivot != 0)
             ArrayQuickSortRecursive_AttenIndexPair(arFunctor, aiLowIndex, pivot - 1);
 
-        if (pivot >= count - 1)
+        if (pivot >= iSize - 1)
             break;
         aiLowIndex = pivot + 1;
     }
@@ -439,20 +439,20 @@ struct Sub { uint64_t unk; };
 extern "C" void BSTArrayBase_ctor(Sub* s);
 extern "C" void BSTArray_AttenIndexPair_BSScrapArrayAllocator_InitialSetup(void* self, uint32_t a, uint32_t b);
 struct Obj {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
+    uint64_t pScrapHeap;
+    uint64_t pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unk14;
     Sub sub18;
-    Obj(uint32_t a, uint32_t b) : unk00(0), unk08(0), unk10(0) {
+    Obj(uint32_t a, uint32_t b) : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {
         BSTArrayBase_ctor(&sub18);
         BSTArray_AttenIndexPair_BSScrapArrayAllocator_InitialSetup(this, a, b);
     }
 };
 Obj* BSScrapArray_AttenIndexPair_ctor(Obj* self, uint32_t auiReserveSize, uint32_t auiInitialSize) {
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
+    self->pScrapHeap = 0;
+    self->pBuffer = 0;
+    self->uiAllocSize = 0;
     BSTArrayBase_ctor(&self->sub18);
     BSTArray_AttenIndexPair_BSScrapArrayAllocator_InitialSetup(self, auiReserveSize, auiInitialSize);
     return self;
@@ -465,20 +465,20 @@ struct Sub { uint64_t unk; };
 extern "C" void BSTArrayBase_ctor(Sub* s);
 extern "C" void BSTArray_AttenIndexPair_BSScrapArrayAllocator_InitialSetup(void* self, uint32_t a, uint32_t b);
 struct Obj {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
+    uint64_t pScrapHeap;
+    uint64_t pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unk14;
     Sub sub18;
-    Obj(uint32_t a, uint32_t b) : unk00(0), unk08(0), unk10(0) {
+    Obj(uint32_t a, uint32_t b) : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {
         BSTArrayBase_ctor(&sub18);
         BSTArray_AttenIndexPair_BSScrapArrayAllocator_InitialSetup(this, a, b);
     }
 };
 Obj* BSTArray_AttenIndexPair_BSScrapArrayAllocator_ctor(Obj* self, uint32_t aiReserveSize, uint32_t aiInitialSize) {
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
+    self->pScrapHeap = 0;
+    self->pBuffer = 0;
+    self->uiAllocSize = 0;
     BSTArrayBase_ctor(&self->sub18);
     BSTArray_AttenIndexPair_BSScrapArrayAllocator_InitialSetup(self, aiReserveSize, aiInitialSize);
     return self;
@@ -501,11 +501,11 @@ void* BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_ctor(void* apArg1, in
 // @f4 0x141af0b30  bsaudio/BSMultisound.h:30
 namespace ns_BSMultisoundComponent_ctor {
 // union byte-array spelling; return value materialised before the tail byte.
-struct BSMultisoundComponent { unsigned char pad[0x58]; int f58; union { unsigned short f5c; unsigned char b5c[2]; }; unsigned short f5e; union { unsigned char f60; unsigned char b60[1]; }; };
+struct BSMultisoundComponent { unsigned char pad[0x58]; int Hndl_iSoundID; union { unsigned short f5c; unsigned char b5c[2]; }; unsigned short f5e; union { unsigned char f60; unsigned char b60[1]; }; };
 void BSISoundDescriptor_Resolution_ctor(BSMultisoundComponent* object);
 BSMultisoundComponent* BSMultisoundComponent_ctor(BSMultisoundComponent* object) {
     BSISoundDescriptor_Resolution_ctor(object);
-    object->f58 = -1;
+    object->Hndl_iSoundID = -1;
     object->b5c[0] = 0;
     object->b5c[1] = 0;
     BSMultisoundComponent* result = object;
@@ -517,9 +517,9 @@ BSMultisoundComponent* BSMultisoundComponent_ctor(BSMultisoundComponent* object)
 // @f4 0x141af0b60
 namespace ns_BSScrapArray_AttenIndexPair_dtor {
 struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
@@ -532,7 +532,7 @@ void BSTArrayBase_dtor(ArrayCount* count);
 // Frees the array's block, empties it and destroys the count.
 void AllocatorArray::BSScrapArray_AttenIndexPair_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -543,9 +543,9 @@ void AllocatorArray::BSScrapArray_AttenIndexPair_dtor()
 // @f4 0x141af0b90  bscore/BSTArray.inl:155
 namespace ns_BSTArray_AttenIndexPair_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
@@ -558,7 +558,7 @@ void BSTArrayBase_dtor(ArrayCount* count);
 // Frees the array's block, empties it and destroys the count.
 void AllocatorArray::BSTArray_AttenIndexPair_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -570,20 +570,20 @@ void AllocatorArray::BSTArray_AttenIndexPair_BSScrapArrayAllocator_dtor()
 namespace ns_BSTArray_AttenIndexPair_BSScrapArrayAllocator_Clear {
 struct Container
 {
-    void *owner;
-    void *data;
+    void *pScrapHeap;
+    void *pBuffer;
     uint64_t capacity;
-    uint32_t count;
+    uint32_t iSize;
 };
 
 void BSScrapArrayAllocator_Deallocate(Container *container);
 
 void BSTArray_AttenIndexPair_BSScrapArrayAllocator_Clear(Container *container, bool abFreeMemory)
 {
-    if (container->data) {
+    if (container->pBuffer) {
         if (abFreeMemory)
             BSScrapArrayAllocator_Deallocate(container);
-        container->count = 0;
+        container->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_AttenIndexPair_BSScrapArrayAllocator_Clear

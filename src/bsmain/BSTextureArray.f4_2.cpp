@@ -139,27 +139,27 @@ namespace BSTextureArray {
         uint64_t unk090;
         uint64_t unk098;
         uint64_t unk0A0;
-        uint64_t unk0A8;
+        uint64_t LocalEntry_pValue;
         uint64_t unk0B0;
-        uint64_t unk0B8;
-        uint64_t unk0C0;
-        uint64_t unk0C8;
+        uint64_t Tr_pFPol;
+        uint64_t Tr_pRoot;
+        uint64_t Tr_uiRootPageIndex;
         uint64_t unk0D0;
-        uint64_t unk0D8;
+        uint64_t PermanentMasterA_pBuffer;
         uint64_t unk0E0;
         uint64_t unk0E8;
 
-        BSTArray<MasterTexture*, BSTArrayHeapAllocator> pendingMappings;  // src: reasoned name
-        BSSpinLock pendingMappingsLock;                                     // src: reasoned name
+        BSTArray<MasterTexture*, BSTArrayHeapAllocator> PendingMappingsA;  // src: reasoned name
+        BSSpinLock Lock;                                     // src: reasoned name
     };
 
     // src: PC_PDB_2019 0x141cf0400
     void MasterTextureDB::UpdateMappings()
     {
-        pendingMappingsLock.Lock();
-        BSTArray<MasterTexture*, BSScrapArrayAllocator> processMappingsA(pendingMappings);
-        pendingMappings.clear();
-        pendingMappingsLock.Unlock();
+        Lock.Lock();
+        BSTArray<MasterTexture*, BSScrapArrayAllocator> processMappingsA(PendingMappingsA);
+        PendingMappingsA.clear();
+        Lock.Unlock();
 
         MasterTexture** it = processMappingsA.begin();
         MasterTexture** last = processMappingsA.end();

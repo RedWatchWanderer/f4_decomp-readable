@@ -12,12 +12,12 @@
 
 struct InternalEdgeSortingStruct
 {
-	unsigned int m_edge;
-	float m_value;
+	unsigned int m_key;
+	float m_cost;
 
 	bool operator<(const InternalEdgeSortingStruct& other) const
 	{
-		return m_value < other.m_value;
+		return m_cost < other.m_cost;
 	}
 };
 
@@ -96,11 +96,11 @@ begin:
 struct Quad {
     float a;
     float b;
-    float score;
+    float m_value;
 };
 struct LessQuad {
     __forceinline bool operator()(const Quad& a, const Quad& b) const {
-        return a.score < b.score;
+        return a.m_value < b.m_value;
     }
 };
 

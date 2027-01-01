@@ -182,8 +182,8 @@ template <class Key, class T, class Storage>
 struct BSTScatterTableEntry
 {
     Key key;       // 0x00
-    T value;       // 0x08
-    void* state;   // 0x10
+    T Value;       // 0x08
+    void* pNext;   // 0x10
 };
 
 template <class Key, class T, class Storage, class HashPolicy, class Allocator, int N>
@@ -210,14 +210,14 @@ typedef BSTScatterTableKernel<ImpactDataTraits> ImpactDataKernel;
 struct BSTScatterTable
 {
     uint32_t field30;         // 0x00
-    uint32_t capacity;        // 0x04
-    uint32_t freeCount;       // 0x08
-    uint32_t size;            // 0x0C
+    uint32_t uiSize;        // 0x04
+    uint32_t uiFree;       // 0x08
+    uint32_t uiLastFree;            // 0x0C
     uint32_t field40;         // 0x10
     uint32_t field44;         // 0x14
     uint32_t field48;         // 0x18
     uint32_t field4c;         // 0x1C
-    ImpactDataEntry* entries; // 0x20
+    ImpactDataEntry* pTable; // 0x20
 };
 
 class BGSImpactDataSet
@@ -234,28 +234,28 @@ void BGSImpactDataSet::ClearData()
 {
     AllocationTagScope tag(0x62);
 
-    ImpactDataEntry* entry = impactData.entries;
+    ImpactDataEntry* entry = impactData.pTable;
     if (entry)
     {
-        uint32_t remaining = impactData.capacity;
+        uint32_t remaining = impactData.uiSize;
         while (remaining != 0)
         {
             --remaining;
-            if (entry->state)
+            if (entry->pNext)
             {
-                ImpactDataKernel::NoOpFunctor(entry->key, entry->value);
-                entry->state = 0;
+                ImpactDataKernel::NoOpFunctor(entry->key, entry->Value);
+                entry->pNext = 0;
             }
             ++entry;
         }
     }
     else
     {
-        impactData.capacity = 0;
+        impactData.uiSize = 0;
     }
 
-    impactData.freeCount = impactData.capacity;
-    impactData.size = impactData.capacity;
+    impactData.uiFree = impactData.uiSize;
+    impactData.uiLastFree = impactData.uiSize;
 }
 
 // @f4 0x1404acf70  shared/tesforms/gameplay/BGSImpactDataSet.cpp:295
@@ -352,31 +352,31 @@ public:
     {
         Key key;      // 00
         Value value;  // 08
-        Entry* next;  // 10
+        Entry* pNext;  // 10
     };
 
     class iterator
     {
     public:
-        iterator() : pEntry(0), pEnd(0) {}
-        iterator(Entry* apEntry, Entry* apEnd) : pEntry(apEntry), pEnd(apEnd)
+        iterator() : pCurr(0), pEnd(0) {}
+        iterator(Entry* apEntry, Entry* apEnd) : pCurr(apEntry), pEnd(apEnd)
         {
-            while (pEntry < pEnd && !pEntry->next) {
-                ++pEntry;
+            while (pCurr < pEnd && !pCurr->pNext) {
+                ++pCurr;
             }
         }
 
         iterator& operator++()
         {
             do {
-                ++pEntry;
-            } while (pEntry < pEnd && !pEntry->next);
+                ++pCurr;
+            } while (pCurr < pEnd && !pCurr->pNext);
             return *this;
         }
 
-        bool operator!=(const iterator& rhs) const { return pEntry != rhs.pEntry; }
+        bool operator!=(const iterator& rhs) const { return pCurr != rhs.pCurr; }
 
-        Entry* pEntry;
+        Entry* pCurr;
         Entry* pEnd;
     };
 
@@ -384,10 +384,10 @@ public:
     {
         iterator it;
         if (pEntries) {
-            it.pEntry = pEntries;
+            it.pCurr = pEntries;
             it.pEnd = pEntries + uiCapacity;
-            while (it.pEntry < it.pEnd ? !it.pEntry->next : false) {
-                ++it.pEntry;
+            while (it.pCurr < it.pEnd ? !it.pCurr->pNext : false) {
+                ++it.pCurr;
             }
         }
         return it;
@@ -397,8 +397,8 @@ public:
     {
         iterator it;
         if (pEntries) {
-            it.pEntry = pEntries + uiCapacity;
-            it.pEnd = it.pEntry;
+            it.pCurr = pEntries + uiCapacity;
+            it.pEnd = it.pCurr;
         }
         return it;
     }
@@ -420,12 +420,12 @@ namespace BSModelDB
         struct ArgsType
         {
             ArgsType()
-                : uiLODFadeMult(1), uiLoadLevel(0), bBlockLoad(true), bPostProcess(false), bLowPriority(true), bLoadTextures(true),
+                : eLODFadeMult(1), uiLoadLevel(0), bBlockLoad(true), bPostProcess(false), bLowPriority(true), bLoadTextures(true),
                   bFacegen(true), bOutsideMainThread(true)
             {
             }
 
-            uint32_t uiLODFadeMult;      // 00
+            uint32_t eLODFadeMult;      // 00
             uint32_t uiLoadLevel;        // 04
             bool bBlockLoad : 1;         // 08
             bool bPostProcess : 1;
@@ -495,8 +495,8 @@ void BGSImpactDataSet::QueueModelsImpl(BSAutoQueuedResourceCollection<AnimationS
     BSTHashMap<BGSMaterialType*, BGSImpactData*>::iterator end = impactMap.end();
     while (iter != end) {
         BGSImpactData* pdata = 0;
-        if (iter.pEntry) {
-            pdata = iter.pEntry->value;
+        if (iter.pCurr) {
+            pdata = iter.pCurr->value;
         }
         ++iter;
         if (pdata) {

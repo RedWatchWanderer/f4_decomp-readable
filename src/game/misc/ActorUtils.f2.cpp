@@ -23,7 +23,7 @@ namespace ns_ActorUtils_ApplyActorRotation {
 
 class NiMatrix3 {
 public:
-    float m[3][4];
+    float m_pEntry[3][4];
 };
 
 class Actor {
@@ -46,9 +46,9 @@ void ApplyActorRotation(NiPoint3 const& arActorRotation, NiPoint3& arVector)
         NiMatrix3& mat = Actor::GetActorOrientation(arActorRotation, actorOrientation);
         // Declaration order y,x,z reproduces the original's xmm register assignment.
         float y = arVector.y, x = arVector.x, z = arVector.z;
-        float xr = x * mat.m[0][0] + y * mat.m[1][0] + z * mat.m[2][0];
-        float yr = x * mat.m[0][1] + y * mat.m[1][1] + z * mat.m[2][1];
-        float zr = x * mat.m[0][2] + y * mat.m[1][2] + z * mat.m[2][2];
+        float xr = x * mat.m_pEntry[0][0] + y * mat.m_pEntry[1][0] + z * mat.m_pEntry[2][0];
+        float yr = x * mat.m_pEntry[0][1] + y * mat.m_pEntry[1][1] + z * mat.m_pEntry[2][1];
+        float zr = x * mat.m_pEntry[0][2] + y * mat.m_pEntry[1][2] + z * mat.m_pEntry[2][2];
         arVector.z = zr; arVector.x = xr; arVector.y = yr;
     }
 }
@@ -95,16 +95,16 @@ struct Vec2 {
     float y;
 };
 
-struct AngleScratch {
-    float a;
-    float b;
-    float c;
+struct NiPoint3 {
+    float x;
+    float y;
+    float z;
 };
 
 extern float NiPoint2_ZERO;
 extern float NiPoint2_ZERO_y;
 extern float NI_HALF_PI_ActorUtils;
-extern void CombatUtilities_CalculateHeadingVector_3(float x, float y, Vec2* v, AngleScratch* out);
+extern void CombatUtilities_CalculateHeadingVector_3(float x, float y, Vec2* v, NiPoint3* out);
 
 float ActorUtils_GetActorAimLooking(Vec2* arActorRotation, Vec2* arAimAngles)
 {
@@ -114,9 +114,9 @@ float ActorUtils_GetActorAimLooking(Vec2* arActorRotation, Vec2* arAimAngles)
     if (arAimAngles->x == NiPoint2_ZERO && NiPoint2_ZERO_y == arAimAngles->y)
         return arActorRotation->x;
 
-    AngleScratch aimVector;
+    NiPoint3 aimVector;
     CombatUtilities_CalculateHeadingVector_3(arAimAngles->x, arAimAngles->y, arActorRotation, &aimVector);
-    float t = aimVector.c;
+    float t = aimVector.z;
 
     float result;
     if (t > -1.0f) {
@@ -142,7 +142,7 @@ struct Aggressor
 struct Target
 {
     uint8_t pad0[0x2d0];
-    uint32_t flags;
+    uint32_t m_uFlags;
 };
 
 struct Holder
@@ -161,7 +161,7 @@ bool ActorUtils_ShouldFrenziedAttack(Aggressor& arAggressor, Target const& arTar
     arAttack = frenzied;
     if (frenzied)
     {
-        if (&arTarget == TESObjectREFR_pPlayerRefr || ((uint8_t)(arTarget.flags >> 0x1a) & 1))
+        if (&arTarget == TESObjectREFR_pPlayerRefr || ((uint8_t)(arTarget.m_uFlags >> 0x1a) & 1))
         {
             void* holder = BSTSingletonImplicit_ActorValue_QInstance();
             void* self = (char*)&arAggressor + 0x58;
@@ -214,24 +214,24 @@ class ArmorRatingVisitorBase : public Base
 public:
     ArmorRatingVisitorBase(Actor* a, bool c);
     virtual ~ArmorRatingVisitorBase();
-    Actor* actor;
-    int count;
-    float rating;
-    bool check;
+    Actor* rActor;
+    int fRating;
+    float fArmorPerks;
+    bool bCheckEquipped;
 };
 }
 
 ActorUtils::ArmorRatingVisitorBase::ArmorRatingVisitorBase(Actor* arActor, bool abCheckEquipped)
 {
-    actor = arActor;
-    count = 0;
-    rating = 0.0f;
-    check = abCheckEquipped;
+    rActor = arActor;
+    fRating = 0;
+    fArmorPerks = 0.0f;
+    bCheckEquipped = abCheckEquipped;
     ActorValue& av = BSTSingletonImplicit<ActorValue>::QInstance();
     float r = ((FloatFn)arActor->b58.vtable[1])(&arActor->b58, av.pARMOR_PERKS);
-    rating = r;
+    fArmorPerks = r;
     if (r == 0.0f)
-        rating = 1.0f;
+        fArmorPerks = 1.0f;
 }
 }   // namespace ns_ActorUtils_ArmorRatingVisitorBase_ctor
 

@@ -35,7 +35,7 @@ namespace ns_BGSMessageIcon_dtor {
 
 struct BGSMessageIcon {
     const void* dispatch;
-    TESIcon icon;
+    TESIcon Icon;
 };
 
 extern const void* const BGSMessageIcon_vftable[];
@@ -46,8 +46,8 @@ void TESTexture_dtor(TESIcon* icon);
 extern "C" void BGSMessageIcon_dtor(BGSMessageIcon* component)
 {
     component->dispatch = BGSMessageIcon_vftable;
-    component->icon.ClearDataComponent();
-    TESTexture_dtor(&component->icon);
+    component->Icon.ClearDataComponent();
+    TESTexture_dtor(&component->Icon);
     component->dispatch = BaseFormComponent_vftable;
 }
 }   // namespace ns_BGSMessageIcon_dtor
@@ -68,12 +68,12 @@ class BGSMessageIcon : public BaseFormComponent
 public:
     void BGSMessageIcon_InitializeDataComponent();
 
-    TESIcon icon;
+    TESIcon Icon;
 };
 
 void BGSMessageIcon::BGSMessageIcon_InitializeDataComponent()
 {
-    icon.InitializeDataComponent();
+    Icon.InitializeDataComponent();
 }
 }   // namespace ns_BGSMessageIcon_InitializeDataComponent
 
@@ -93,12 +93,12 @@ class BGSMessageIcon : public BaseFormComponent
 public:
     void BGSMessageIcon_ClearDataComponent();
 
-    TESIcon icon;
+    TESIcon Icon;
 };
 
 void BGSMessageIcon::BGSMessageIcon_ClearDataComponent()
 {
-    icon.ClearDataComponent();
+    Icon.ClearDataComponent();
 }
 }   // namespace ns_BGSMessageIcon_ClearDataComponent
 
@@ -134,7 +134,7 @@ struct Object
 struct BGSMessageIcon
 {
     uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
+    void* Icon_TextureName; // +0x10
 };
 
 extern __declspec(thread) int etMemContextS;
@@ -152,7 +152,7 @@ void BGSMessageIcon_CopyComponent(BGSMessageIcon* apArg1, BaseFormComponent* apC
         void* result2 = BSFixedString_QString(&result->m10);
         int value3 = etMemContextS;
         etMemContextS = 0x62;
-        BSFixedString_operator_shl(&apArg1->m10, result2);
+        BSFixedString_operator_shl(&apArg1->Icon_TextureName, result2);
         etMemContextS = value3;
     }
 }

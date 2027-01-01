@@ -173,11 +173,11 @@ static inline void CopyPoint(NiPoint3 &dest, const NiPoint3 &src) {
   dest.z = src.z;
 }
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
-  NiPoint3 position;
+  NiPoint3 Location;
   BSFastNavmeshTriLocation(BSNavmesh *m, unsigned short t, const NiPoint3 &p) {
     mesh = m;
     triangle = t;
-    CopyPoint(position, p);
+    CopyPoint(Location, p);
   }
 };
 template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {

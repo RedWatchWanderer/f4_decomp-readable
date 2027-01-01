@@ -51,15 +51,15 @@ public:
     void ButtonHintBar_SetIsTopButtonBar(bool abIsTopButtonBar);
 
     char unk00[0xd0];
-    bool active;     // d0
-    bool requested;  // d1
+    bool bRedirectToButtonBarMenu;     // d0
+    bool bIsTopButtonBar;  // d1
 };
 
 // Records the requested state and, while active, switches on or off accordingly.
 void SwitchedObject::ButtonHintBar_SetIsTopButtonBar(bool abIsTopButtonBar)
 {
-    requested = abIsTopButtonBar;
-    if (active) {
+    bIsTopButtonBar = abIsTopButtonBar;
+    if (bRedirectToButtonBarMenu) {
         if (abIsTopButtonBar) {
             nsButtonBarMenu_SetButtonHintData();
         } else {
@@ -145,7 +145,7 @@ namespace ns_ButtonHintBar_lambda_288d2e18_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -157,11 +157,11 @@ bool ButtonHintBar_lambda_288d2e18_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -259,11 +259,11 @@ void* BSGFxFunctionBase_ctor(void* self, UsesBSGFXFunctionHandler* handler, cons
 struct ButtonHintBarFunction
 {
     const void* const* vtable;
-    void* handler;
-    void* name;
-    void* owner;
+    void* pHandler;
+    void* FuncName;
+    void* rOwner;
     ButtonHintBarCallback callback;
-    ButtonHintBar* object;
+    ButtonHintBar* rTypedOwner;
 };
 
 // Constructor of BSTFunction<ButtonHintBar>: builds the BSGFxFunctionBase part, then stores the bound
@@ -273,27 +273,27 @@ ButtonHintBarFunction* BSTFunction_ButtonHintBar(ButtonHintBarFunction* self, Bu
     BSGFxFunctionBase_ctor(self, arParentObject, arFuncName, arFlashTarget);
     self->vtable = BSTFunction_ButtonHintBar_vftable;
     self->callback = apMemberFunc;
-    self->object = arParentObject;
+    self->rTypedOwner = arParentObject;
     return self;
 }
 }   // namespace ns_BSTFunction_ButtonHintBar_ctor
 
 // @f4 0x140a01a10
 namespace ns_ButtonHintBar_dtor {
-struct GFxValue;
-struct ObjectInterface { void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(GFxValue*, void*); };
-struct GFxValue {
-    ObjectInterface* objectInterface; unsigned int type; char pad[4]; void* data;
+struct Scaleform_GFx_Value;
+struct ObjectInterface { void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Scaleform_GFx_Value*, void*); };
+struct Scaleform_GFx_Value {
+    ObjectInterface* pObjectInterface; unsigned int Type; char pad[4]; void* mValue;
     void Release() {
-        if (static_cast<unsigned char>(type >> 6) & 1) {
-            objectInterface->Scaleform_GFx_Value_ObjectInterface_ObjectRelease(this, data);
-            objectInterface = 0;
+        if (static_cast<unsigned char>(Type >> 6) & 1) {
+            pObjectInterface->Scaleform_GFx_Value_ObjectInterface_ObjectRelease(this, mValue);
+            pObjectInterface = 0;
         }
-        type = 0;
+        Type = 0;
     }
 };
 struct ButtonHintBar {
-    char pad[0xb0]; GFxValue value;
+    char pad[0xb0]; Scaleform_GFx_Value value;
     void BSGFxShaderFXTarget_dtor();
     void ButtonHintBar_dtor();
 };
@@ -310,22 +310,22 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* manager, void* valu
 // src: reasoned name (a Scaleform GFx::Value-like holder: its manager, a type word and its data). The type's bit 6
 // marks a managed value.
 struct Value {
-    void* manager;  // 00
-    uint32_t type;  // 08
+    void* pObjectInterface;  // 00
+    uint32_t Type;  // 08
     char unk0C[4];
-    void* data;     // 10
+    void* mValue;     // 10
 
-    bool IsManaged() const { return (type >> 6) & 1; }
+    bool IsManaged() const { return (Type >> 6) & 1; }
 };
 
 // src: reasoned name. Releases the value if it is managed, then makes it undefined.
 void Scaleform_GFx_Value_dtor(Value* value)
 {
     if (value->IsManaged()) {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value->manager, value, value->data);
-        value->manager = 0;
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value->pObjectInterface, value, value->mValue);
+        value->pObjectInterface = 0;
     }
-    value->type = 0;
+    value->Type = 0;
 }
 }   // namespace ns_Scaleform_GFx_Value_dtor
 
@@ -591,13 +591,13 @@ uint32_t Value::Scaleform_GFx_Value_IsManagedValue() const
 // src: reasoned name. An object with a uint8_t field at +0xd1.
 struct FieldHolder_u8_d1 {
     char unk00[0xd1];
-    uint8_t field;  // d1
+    uint8_t bIsTopButtonBar;  // d1
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
 uint8_t ButtonHintBar_QIsTopButtonBar(const FieldHolder_u8_d1* holder)
 {
-    return holder->field;
+    return holder->bIsTopButtonBar;
 }
 
 // @f4 0x140a01cd0  Scaleform/src/gfx/gfx_player.h:1396

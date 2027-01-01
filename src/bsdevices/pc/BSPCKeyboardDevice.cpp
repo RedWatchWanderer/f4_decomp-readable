@@ -73,15 +73,15 @@ extern "C" void* __cdecl memset(void* destination, int value, unsigned long long
 
 struct State {
     char unk000[0x70];
-    char current[0x100];   // 70
-    char previous[0x100];  // 170
+    char pPrevKeyboardStateA[0x100];   // 70
+    char pCurrKeyboardStateA[0x100];  // 170
 };
 
 // src: reasoned; clears both 256-byte state tables. Name unknown.
 void BSPCKeyboardDevice_ClearInputState(State* state)
 {
-    memset(state->current, 0, 0x100);
-    memset(state->previous, 0, 0x100);
+    memset(state->pPrevKeyboardStateA, 0, 0x100);
+    memset(state->pCurrKeyboardStateA, 0, 0x100);
 }
 
 // @f4 0x141b2f180  bsdevices/pc/BSPCKeyboardDevice.cpp:43
@@ -98,7 +98,7 @@ struct tagRAWINPUT
 struct BSPCKeyboardDevice
 {
     uint8_t unk00[0x170];
-    uint8_t keys[0x100];
+    uint8_t pCurrKeyboardStateA[0x100];
     void ProcessWinPCRawInput(const tagRAWINPUT* input);
 };
 
@@ -182,7 +182,7 @@ void BSPCKeyboardDevice::ProcessWinPCRawInput(const tagRAWINPUT* apInputData)
     if (key >= 0x100)
         goto done;
 store:
-    keys[key] = static_cast<uint8_t>(~flags & 1);
+    pCurrKeyboardStateA[key] = static_cast<uint8_t>(~flags & 1);
 done:
     ;
 }

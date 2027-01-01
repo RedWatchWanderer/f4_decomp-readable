@@ -34,7 +34,7 @@ namespace ns_DarknessEffect_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -46,11 +46,11 @@ bool DarknessEffect_lambda_4b841932_operator_call(void* context, Entry** aHandle
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -147,9 +147,9 @@ struct Movie {
 
 struct Menu {
     std::aligned_storage<0x58, 8>::type menuState;
-    MenuSource* source;
+    MenuSource* pTarget;
     std::aligned_storage<0x38, 8>::type propertyState;
-    const MovieProperty* property;
+    const MovieProperty* pWhichActorValue;
 };
 
 void ValueModifierEffect_Finish(Menu*);
@@ -159,10 +159,10 @@ void BSShaderManager_RecursiveSetForcedDarkness(MovieTarget*, float);
 void DarknessEffect_Finish(Menu* menu)
 {
     ValueModifierEffect_Finish(menu);
-    if (menu->source) {
-        Movie* movie = MagicTarget_GetTargetAsActor(menu->source);
+    if (menu->pTarget) {
+        Movie* movie = MagicTarget_GetTargetAsActor(menu->pTarget);
         if (movie && movie->dispatch->getTarget(movie)) {
-            const float percent = movie->properties.dispatch->readNumber(&movie->properties, menu->property);
+            const float percent = movie->properties.dispatch->readNumber(&movie->properties, menu->pWhichActorValue);
             float fnewDarkness = 1.0f - percent * 0.01f;
             if (!(fnewDarkness >= 0.0f))
                 fnewDarkness = 0.0f;

@@ -19,7 +19,7 @@ public:
 
     float x, y, z;
     char pad[31];
-    unsigned char flags;
+    unsigned char uiClientData;
     char pad2[4];
 };
 
@@ -70,7 +70,7 @@ bool WaterNodeAndTangentModifyFunctor::operator()(BSPathingNode& arNodeToModify)
         }
     }
 
-    arNodeToModify.Location.flags |= 0x10;
+    arNodeToModify.Location.uiClientData |= 0x10;
     return true;
 }
 

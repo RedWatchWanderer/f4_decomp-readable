@@ -15,9 +15,9 @@ public:
 template <class T>
 struct ExtractValueFunctor
 {
-    ExtractValueFunctor(T*& arValue) : pValue(&arValue) {}
+    ExtractValueFunctor(T*& arValue) : rValueStore(&arValue) {}
 
-    T** pValue;
+    T** rValueStore;
 };
 
 // BSTBTreePolicy<BSFixedString,Setting*,SettingCollectionMap<Setting>::Entry,BSTObjectArenaHeapAlloc,128,0>

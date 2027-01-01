@@ -143,24 +143,24 @@ struct Float4Value
 {
     void NiQuaternion_ctor(float a_x, float a_y, float a_z, float a_w);
 
-    float x;
-    float y;
-    float z;
-    float w;
+    float m_fW;
+    float m_fX;
+    float m_fY;
+    float m_fZ;
 };
 
 struct TimedFloat4
 {
     TimedFloat4* NiStepRotKey_ctor();
 
-    float time;
-    Float4Value value;
+    float m_fTime;
+    Float4Value m_quat;
 };
 
 TimedFloat4* TimedFloat4::NiStepRotKey_ctor()
 {
-    time = -1.0f;
-    value.NiQuaternion_ctor(0.0f, 0.0f, 0.0f, 0.0f);
+    m_fTime = -1.0f;
+    m_quat.NiQuaternion_ctor(0.0f, 0.0f, 0.0f, 0.0f);
     return this;
 }
 

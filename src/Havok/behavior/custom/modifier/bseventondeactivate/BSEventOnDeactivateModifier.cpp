@@ -137,24 +137,24 @@ struct HavokHolder
 
 	uint64_t            unk00;   // 00
 	uint64_t            unk08;   // 08
-	uint64_t            unk10;   // 10
-	uint64_t            unk18;   // 18
+	uint64_t            m_variableBindingSet;   // 10
+	uint64_t            m_cachedBindables_m_data;   // 18
 	uint64_t            unk20;   // 20
 	uint64_t            unk28;   // 28
-	uint64_t            unk30;   // 30
-	uint64_t            unk38;   // 38
+	uint64_t            m_userData;   // 30
+	uint64_t            m_name;   // 38
 	uint64_t            unk40;   // 40
-	uint64_t            unk48;   // 48
+	uint64_t            m_nodeInfo;   // 48
 	uint64_t            unk50;   // 50
 	uint64_t            unk58;   // 58
-	hkReferencedObject* object;  // 60
+	hkReferencedObject* m_event_m_payload;  // 60
 };
 
 void HavokHolder::BSEventOnDeactivateModifier_dtor()
 {
-	if (object)
-		object->removeReference();
-	object = 0;
+	if (m_event_m_payload)
+		m_event_m_payload->removeReference();
+	m_event_m_payload = 0;
 	hkbNode_dtor();
 }
 
@@ -267,7 +267,7 @@ public:
     void* DeleteSelf(unsigned int flags);
 
     unsigned char m_unknown0008[0x58];      // 0x08
-    hkReferencedObject* m_ref;              // 0x60
+    hkReferencedObject* m_event_m_payload;              // 0x60
 };
 
 
@@ -283,10 +283,10 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 void* BSEventOnDeactivateModifier::DeleteSelf(unsigned int flags)
 {
-    if (m_ref != 0)
-        m_ref->removeReference();
+    if (m_event_m_payload != 0)
+        m_event_m_payload->removeReference();
 
-    m_ref = 0;
+    m_event_m_payload = 0;
 
     hkbNode::~hkbNode();
 

@@ -18,8 +18,8 @@ struct DrawableImage;
 struct DICommand_Draw
 {
 	char pad00[0x8];
-	DrawableImage* p8;
-	unsigned __int64 u10;
+	DrawableImage* pImage;
+	unsigned __int64 pRoot;
 };
 
 struct DrawableImage
@@ -32,7 +32,7 @@ void Scaleform_Render_DrawableImageContext_AddTreeRootToKillList(unsigned __int6
 
 void Scaleform_Render_DICommand_Draw_ExecuteDiscard(DICommand_Draw* apThis)
 {
-	Scaleform_Render_DrawableImageContext_AddTreeRootToKillList(apThis->p8->ub0, apThis->u10);
+	Scaleform_Render_DrawableImageContext_AddTreeRootToKillList(apThis->pImage->ub0, apThis->pRoot);
 }
 }   // namespace ns_Scaleform_Render_DICommand_Draw_ExecuteDiscard
 
@@ -55,21 +55,21 @@ struct RenderImage
 struct TextureImageRef
 {
     const void* dispatch;
-    TextureImage* image;
+    TextureImage* pImage;
 };
 
 struct RenderImageRef
 {
-    const void* dispatch;
-    RenderImage* image;
+    const void* pR2D;
+    RenderImage* pHAL;
 };
 
 bool Scaleform_Render_DrawableImage_createTextureFromManager(TextureImage* destination, RenderImage* source, TextureManager* manager);
 
 bool Scaleform_Render_DICommand_CreateTexture_ExecuteHW(TextureImageRef* destination, RenderImageRef* source)
 {
-    TextureManager* manager = source->image->dispatch->GetTextureManager(source->image);
-    return Scaleform_Render_DrawableImage_createTextureFromManager(destination->image, source->image, manager);
+    TextureManager* manager = source->pHAL->dispatch->GetTextureManager(source->pHAL);
+    return Scaleform_Render_DrawableImage_createTextureFromManager(destination->pImage, source->pHAL, manager);
 }
 
 // @f4 0x1423fa350  Scaleform/render/Render_DrawableImage_HW.cpp:109
@@ -245,29 +245,29 @@ namespace Render
 // @f4 0x1423faa60  Scaleform/render/Render_DrawableImage_HW.cpp:306
 struct Cls {
     uint8_t unk00[0x10];
-    void* unk10;
+    void* pSource;
     uint8_t unk18[0x18];
-    void* unk30;
+    void* pImageCompare1;
 };
 
 struct Cls_arg2 {
     uint8_t unk00[8];
-    void* unk08;
+    void* pHAL;
 };
 
 extern "C" void* Scaleform_Render_DICommand_Compare_ExecuteHWCopyAction(Cls* self, Cls_arg2* context, void** out, void* r9)
 {
-    void* v1 = self->unk10;
+    void* v1 = self->pSource;
     void* r = reinterpret_cast<Scaleform::Render::DrawableImage*>(v1)->GetRenderTarget();
     void* res1 = reinterpret_cast<Scaleform::Render::RenderTarget*>(r)->GetTexture();
     *out = res1;
 
-    void* v2 = self->unk30;
+    void* v2 = self->pImageCompare1;
     void* r2 = reinterpret_cast<Scaleform::Render::DrawableImage*>(v2)->GetRenderTarget();
     void* res2 = reinterpret_cast<Scaleform::Render::RenderTarget*>(r2)->GetTexture();
     out[1] = res2;
 
-    void* v3 = context->unk08;
+    void* v3 = context->pHAL;
     void** vtbl5 = *reinterpret_cast<void***>(v3);
     return reinterpret_cast<void*(*)(void*, void**, void*)>(vtbl5[0x35])(v3, out, r9);
 }
@@ -282,29 +282,29 @@ void Scaleform_Render_DICommand_Threshold_ExecuteHWCopyAction()
 struct Src
 {
     uint64_t a;      // 0x00
-    uint64_t tag0;   // 0x08
-    uint64_t tag1;   // 0x10
-    int x0;          // 0x18
-    int y0;          // 0x1c
+    uint64_t pImage;   // 0x08
+    uint64_t pSource;   // 0x10
+    int SourceRect_x1;          // 0x18
+    int SourceRect_y1;          // 0x1c
     uint64_t c;      // 0x20
-    int x1;          // 0x28
-    int y1;          // 0x2c
+    int DestPoint_x;          // 0x28
+    int DestPoint_y;          // 0x2c
 };
 
 struct F2 { float x, y; };
 
 void Scaleform_Render_DICommand_ApplyFilter_ExecuteHWGetImages(Src* src, uint64_t* tags, float* out)
 {
-    tags[0] = src->tag0;
+    tags[0] = src->pImage;
     F2 f1;
-    f1.x = (float)src->x1;
-    f1.y = (float)src->y1;
+    f1.x = (float)src->DestPoint_x;
+    f1.y = (float)src->DestPoint_y;
     out[0] = f1.x;
     out[1] = f1.y;
-    tags[1] = src->tag1;
+    tags[1] = src->pSource;
     F2 f0;
-    f0.x = (float)src->x0;
-    f0.y = (float)src->y0;
+    f0.x = (float)src->SourceRect_x1;
+    f0.y = (float)src->SourceRect_y1;
     out[2] = f0.x;
     out[3] = f0.y;
 }
@@ -511,11 +511,11 @@ void DICommand_CopyPixels::ExecuteHWGetImages( DrawableImage** images, Size<floa
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
-    void* unk10;
+    void* pImpl;
 };
 
 void* Scaleform_Render_Renderer2D_GetImpl(UnkObject* self) {
-    return self->unk10;
+    return self->pImpl;
 }
 
 // @f4 0x1423fb3e0  Scaleform/render/render_types2d.h:452
@@ -532,14 +532,14 @@ struct Object
 
 struct Arg1
 {
-	unsigned int u0;
-	unsigned int u4;
+	unsigned int Width;
+	unsigned int Height;
 };
 
 Arg1* Scaleform_Render_Rect_long_GetSize(Object* apThis, Arg1* apArg1)
 {
-	apArg1->u0 = apThis->u8 - apThis->u0;
-	apArg1->u4 = apThis->uc - apThis->u4;
+	apArg1->Width = apThis->u8 - apThis->u0;
+	apArg1->Height = apThis->uc - apThis->u4;
 	return apArg1;
 }
 
@@ -554,12 +554,12 @@ void Scaleform_Render_Size_float_SetHeight(void* self, float h)
 // @f4 0x1423fb410  Scaleform/render/render_types2d.h:64
 // Stores the second of two incoming floats in the object's first field.
 struct FloatHolder {
-    float value;  // 0x00
+    float Width;  // 0x00
 };
 
 void Scaleform_Render_Size_float_SetWidth(FloatHolder* object, float value)
 {
-    object->value = value;
+    object->Width = value;
 }
 
 // @f4 0x142b36570  Scaleform/kernel/sf_array.h:61

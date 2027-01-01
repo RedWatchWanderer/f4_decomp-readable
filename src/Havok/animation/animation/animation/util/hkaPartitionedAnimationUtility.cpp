@@ -12,7 +12,7 @@ namespace ns_hkaPartitionedAnimationUtility_createPartitionedAnimation {
 class hkStringPtr;
 
 
-struct hkaPartition {
+struct hkaSkeleton_Partition {
     const char* m_name;
     short m_startBoneIndex;
     short m_numBones;
@@ -21,8 +21,8 @@ struct hkaPartition {
 class hkaSkeleton {
 public:
     uint8_t unk00[0x78];
-    hkaPartition* m_partitions;   // +0x78
-    int m_numPartitions;          // +0x80
+    hkaSkeleton_Partition* m_partitions;   // +0x78
+    int m_partitions_m_size;          // +0x80
 };
 
 class hkaSkeletonUtils {
@@ -67,10 +67,10 @@ void hkaPartitionedAnimationUtility::createPartitionedAnimation(const Input& inp
         for (short track = 0; track < input.m_numberOfTransformTracks; track++) {
             for (short p = 0; p < input.m_numberOfPartitions; p++) {
                 short partIdx = output.m_partitionIndicesOut[p];
-                if (partIdx < 0 || partIdx >= input.m_skeleton->m_numPartitions) {
+                if (partIdx < 0 || partIdx >= input.m_skeleton->m_partitions_m_size) {
                     return;
                 }
-                const hkaPartition& part = input.m_skeleton->m_partitions[partIdx];
+                const hkaSkeleton_Partition& part = input.m_skeleton->m_partitions[partIdx];
                 const int t = track;
                 const int first = part.m_startBoneIndex;
                 const int last = part.m_startBoneIndex + part.m_numBones;
@@ -159,30 +159,30 @@ namespace ns_hkaPartitionedAnimationUtility_getNumberOfBonesInPartitions {
 // src: PDB 1.10.155
 
 // One 16-byte entry of a bone partition table.
-struct hkaPartition
+struct hkaSkeleton_Partition
 {
     uint8_t unk00[0x0a];
-    int16_t numBones;
+    int16_t m_numBones;
     uint8_t unk0c[0x04];
 };
 
-class hkaPartitionedAnimationUtility
+class hkArray_hkaSkeleton_Partition
 {
 public:
-    hkaPartition* partitions;
-    int32_t numPartitions;
+    hkaSkeleton_Partition* m_data;
+    int32_t m_size;
 
     int16_t getNumberOfBonesInPartitions() const;
 };
 
 // src: PDB 1.10.155
-int16_t hkaPartitionedAnimationUtility::getNumberOfBonesInPartitions() const
+int16_t hkArray_hkaSkeleton_Partition::getNumberOfBonesInPartitions() const
 {
     int16_t numBones = 0;
 
-    for (int32_t i = 0; i < numPartitions; ++i)
+    for (int32_t i = 0; i < m_size; ++i)
     {
-        numBones = static_cast<int16_t>(numBones + partitions[i].numBones);
+        numBones = static_cast<int16_t>(numBones + m_data[i].m_numBones);
     }
 
     return numBones;
@@ -245,8 +245,8 @@ void hkaPartitionedAnimationUtility_getMappedPartitionIndices(short const* aToBP
 
 // @f4 0x141989700  Havok/animation/animation/animation/util/hkaPartitionedAnimationUtility.cpp:194
 struct Source {
-    void* data;
-    uint32_t count;
+    void* m_data;
+    uint32_t m_size;
 };
 
 void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose(void* target, void* data, uint32_t count, void* arg4, uint32_t arg5, void* arg6);
@@ -254,7 +254,7 @@ void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose(void* target, voi
 void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkArray(layout::hkArray_Partition* targetPtr, Source* source, void* transformsIn, uint32_t numTransformsIn, void* transformsOut)
 {
     void* target = targetPtr->m_data;
-    hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose(target, source->data, source->count, transformsIn, numTransformsIn, transformsOut);
+    hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose(target, source->m_data, source->m_size, transformsIn, numTransformsIn, transformsOut);
 }
 
 // @f4 0x141989730  Havok/animation/animation/animation/util/hkaPartitionedAnimationUtility.cpp:200
@@ -399,8 +399,8 @@ void hkaPartitionedAnimationUtility::mapPartitionPoseToFullPose(const hkArray<hk
 
 // @f4 0x141989880  Havok/animation/animation/animation/util/hkaPartitionedAnimationUtility.cpp:232
 struct Object {
-    void* first;
-    uint32_t second;
+    void* m_data;
+    uint32_t m_size;
 };
 
 void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights(void* a, void* b, uint32_t c, void* d, void* e, uint32_t f, void* g, void* h);
@@ -408,7 +408,7 @@ void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights(void* 
 void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_hkArray(layout::hkArray_Partition* handle, Object* pair, void* r8, void* r9,
                    uint32_t stack70, void* stack78, void* stack80)
 {
-    hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights(handle->m_data, pair->first, pair->second, r8, r9, stack70, stack78, stack80);
+    hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights(handle->m_data, pair->m_data, pair->m_size, r8, r9, stack70, stack78, stack80);
 }
 
 // @f4 0x1419898d0  Havok/animation/animation/animation/util/hkaPartitionedAnimationUtility.cpp:238
@@ -580,26 +580,26 @@ void hkaPartitionedAnimationUtility::mapPartitionPoseToFullPoseWithWeights(const
 struct ShortArrayOwner
 {
     char unk00[0x40];
-    int16_t* items;
-    int32_t count;
+    int16_t* m_partitionIndices_m_data;
+    int32_t m_partitionIndices_m_size;
 };
 
 struct LimitOwner
 {
     char unk00[0x80];
-    int limit;
+    int m_partitions_m_size;
 };
 
 bool hkaPartitionedAnimationUtility_hasValidPartitions(ShortArrayOwner* owner, LimitOwner* limitOwner)
 {
-    int64_t count = owner->count;
-    int limit = limitOwner->limit;
+    int64_t count = owner->m_partitionIndices_m_size;
+    int limit = limitOwner->m_partitions_m_size;
     int64_t index = 0;
 
     if (count <= 0)
         return true;
 
-    int16_t* item = owner->items;
+    int16_t* item = owner->m_partitionIndices_m_data;
     do {
         int16_t value = *item;
         if (value < 0)

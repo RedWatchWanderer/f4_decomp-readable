@@ -32,14 +32,14 @@ struct NiPoint4 {
 struct NiMatrix3 { NiPoint4 m_pEntry[3]; };
 class TESObjectCELL { public:
     uint8_t pad_00[0x48];
-    ExtraDataList* extra;
+    ExtraDataList* spExtraList;
     bool GetMaxHeightAtPoint(const NiPoint3& pt, float& outHeight) const;
 };
 class TESWorldSpace { public:
     uint8_t pad_00[0x88];
-    uint8_t flags;
+    uint8_t cFlags;
     uint8_t pad_89[0x1c0 - 0x89];
-    float offX, offY, offZ;
+    float WorldMapOffsetData_fMapOffsetX, WorldMapOffsetData_fMapOffsetY, WorldMapOffsetData_fMapOffsetZ;
 };
 
 class BGSTerrainNode { public:
@@ -61,7 +61,7 @@ struct NodeArray {
 
 struct TES {
     uint8_t pad_00[0x58];
-    TESObjectCELL* interiorCell;
+    TESObjectCELL* pInteriorCell;
     void GetLoadedAreaRect(struct tagRECT& rect, float f);
     TESWorldSpace* GetWorldSpace() const;
     void InitDistantTextureBlending();
@@ -152,8 +152,8 @@ class BGSTerrainManager { public:
     NiPoint3 GetActiveOffset() {
         NiPoint3 result;
         TES* const& tes = tes_2;
-        if (tes->interiorCell) ExtraDataList_GetInteriorLODWorldSpaceOffset(tes->interiorCell->extra, &result);
-        else { TESWorldSpace* ws = tes->GetWorldSpace(); result = -NiPoint3(ws->offX,ws->offY,ws->offZ); }
+        if (tes->pInteriorCell) ExtraDataList_GetInteriorLODWorldSpaceOffset(tes->pInteriorCell->spExtraList, &result);
+        else { TESWorldSpace* ws = tes->GetWorldSpace(); result = -NiPoint3(ws->WorldMapOffsetData_fMapOffsetX,ws->WorldMapOffsetData_fMapOffsetY,ws->WorldMapOffsetData_fMapOffsetZ); }
         return result;
     }
     void UpdateNodeFade();
@@ -181,7 +181,7 @@ void BGSTerrainManager::Update(const NiPoint3& aViewPos, const UPDATE_TYPE& aeUp
         }
         return;
     }
-    if (!bHasLOD || (pWorld->flags & 0x40)) {
+    if (!bHasLOD || (pWorld->cFlags & 0x40)) {
         if (BGSTerrainManager_pActiveManager == this) {
             BGSTerrainManager_Hide();
             return;
@@ -193,7 +193,7 @@ void BGSTerrainManager::Update(const NiPoint3& aViewPos, const UPDATE_TYPE& aeUp
     float fmaxHeight;
     BGSTerrainNode_RefreshSettings();
     BGSTerrainManager_bCameraAboveMaxHeight = 0;
-    if (!tes_2->interiorCell) {
+    if (!tes_2->pInteriorCell) {
         if (!BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(3)) {
             TESObjectCELL* pcell = pPlayer_2->parentCell;
             if (pcell) {
@@ -207,13 +207,13 @@ void BGSTerrainManager::Update(const NiPoint3& aViewPos, const UPDATE_TYPE& aeUp
 
     cameraTerrainLock.Lock();
     NiPoint3 viewPos(aViewPos.x, aViewPos.y, aViewPos.z);
-    const NiPoint3& offset = tes_2->interiorCell && !abExteriorPreload ? static_cast<const NiPoint3&>(NiPoint3(InteriorAdjustedOffset.x, InteriorAdjustedOffset.y, InteriorAdjustedOffset.z)) : static_cast<const NiPoint3&>(GetActiveOffset());
+    const NiPoint3& offset = tes_2->pInteriorCell && !abExteriorPreload ? static_cast<const NiPoint3&>(NiPoint3(InteriorAdjustedOffset.x, InteriorAdjustedOffset.y, InteriorAdjustedOffset.z)) : static_cast<const NiPoint3&>(GetActiveOffset());
     const NiPoint3* off = &offset;
     float ox = off->x, oy = off->y, oz = off->z;
     viewPos.x -= ox;
     viewPos.y -= oy;
     viewPos.z -= oz;
-    if (!tes_2->interiorCell) {
+    if (!tes_2->pInteriorCell) {
         NiAVObject* cam = BGSTerrainManager_spLODRoot->data;
         NiPoint3 current(cam->pos.x, cam->pos.y, cam->pos.z);
         if (current.x != ox || current.y != oy || current.z != oz) {

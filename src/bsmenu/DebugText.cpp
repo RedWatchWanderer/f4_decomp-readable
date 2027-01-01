@@ -142,10 +142,10 @@ namespace ns_DebugText_GetDebugTextFontHeight {
 struct Object;
 
 // A pair of floats produced by the lookup.
-struct Float2
+struct Scaleform_Render_Size_float
 {
-    float x;                  // 0x00
-    float y;                  // 0x04
+    float Width;                  // 0x00
+    float Height;                  // 0x04
 };
 
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
@@ -154,7 +154,7 @@ extern "C" float DebugText_fFontHeight;
 
 extern "C" void BSScaleformManager_GetTextManager(void* manager, Object** out);
 extern "C" void Scaleform_RefCountNTSImpl_Release(Object* object);
-extern "C" Float2* Scaleform_GFx_DrawTextManager_GetTextExtent(Object* object, Float2* out, const char* name, float value, void* extra);
+extern "C" Scaleform_Render_Size_float* Scaleform_GFx_DrawTextManager_GetTextExtent(Object* object, Scaleform_Render_Size_float* out, const char* name, float value, void* extra);
 
 // Looks the setting up once and caches it.
 extern "C" float DebugText_GetDebugTextFontHeight()
@@ -163,10 +163,10 @@ extern "C" float DebugText_GetDebugTextFontHeight()
     {
         Object* sptextManager = 0;
         BSScaleformManager_GetTextManager(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, &sptextManager);
-        Float2 textExtent;
+        Scaleform_Render_Size_float textExtent;
         Scaleform_GFx_DrawTextManager_GetTextExtent(sptextManager, &textExtent, "Test", 0.0f, 0);
         binitialized = 1;
-        DebugText_fFontHeight = textExtent.y;
+        DebugText_fFontHeight = textExtent.Height;
         if (sptextManager != 0)
             Scaleform_RefCountNTSImpl_Release(sptextManager);
     }
@@ -190,8 +190,8 @@ public:
     float DebugText_GetDebugTextFontHeight();
 
     char pad08[0x38];
-    int cellSize;           // 0x40
-    int columns[3];         // 0x44
+    int iFontHeight;           // 0x40
+    int iHeight[3];         // 0x44
     int field50;
     int field54;
     int field58;
@@ -199,9 +199,9 @@ public:
 
 void DebugText::Reset()
 {
-    cellSize = (int)DebugText_GetDebugTextFontHeight();
+    iFontHeight = (int)DebugText_GetDebugTextFontHeight();
     for (int i = 0; i < 3; ++i)
-        columns[i] = (DebugText_bFullHelp ? 4 : 1) * cellSize + iDebugTextTopBottomOffset_uValue_str;
+        iHeight[i] = (DebugText_bFullHelp ? 4 : 1) * iFontHeight + iDebugTextTopBottomOffset_uValue_str;
     int height = BSGraphics_gState_uiBackBufferWidth - iDebugTextLeftRightOffset_uValue_str;
     field54 = height;
     field50 = iDebugTextLeftRightOffset_uValue_str;
@@ -216,13 +216,13 @@ struct DebugText_SkipLine_Object
     void DebugText_SkipLine(int32_t aeLocation, int32_t aiSkip);
 
     uint8_t unk00[0x40];
-    int32_t unit;      // 0x40
+    int32_t iFontHeight;      // 0x40
     int32_t totals[1]; // 0x44
 };
 
 void DebugText_SkipLine_Object::DebugText_SkipLine(int32_t aeLocation, int32_t aiSkip)
 {
-    totals[aeLocation] += unit * aiSkip;
+    totals[aeLocation] += iFontHeight * aiSkip;
 }
 
 // @f4 0x14211ac90  bsmenu/DebugText.cpp:386
@@ -325,8 +325,8 @@ extern "C" __declspec(dllimport) int __cdecl _vsnprintf(char* buffer, size_t cou
 struct DebugText {
     uint8_t unk00[0x40];
     int iFontHeight;   // 40
-    int lineY[3];     // 44 the next line's position for each corner
-    int lineX[3];     // 50
+    int iHeight[3];     // 44 the next line's position for each corner
+    int iXLocation[3];     // 50
 };
 
 uint32_t DebugText_Print(DebugText* text, const char* line, float x, float y, uint32_t color, int unk1, float duration,
@@ -338,8 +338,8 @@ uint32_t DebugText_VAPrintLine(DebugText* text, int aeLocation, uint32_t aeJusti
 {
     char string[256];
     _vsnprintf(string, sizeof(string), apFormatString, aArgs);
-    uint32_t iret = DebugText_Print(text, string, (float)text->lineX[aeLocation], (float)text->lineY[aeLocation], aeJustify, -1, -1.0f, 0, apColor);
-    text->lineY[aeLocation] += text->iFontHeight;
+    uint32_t iret = DebugText_Print(text, string, (float)text->iXLocation[aeLocation], (float)text->iHeight[aeLocation], aeJustify, -1, -1.0f, 0, apColor);
+    text->iHeight[aeLocation] += text->iFontHeight;
     return iret;
 }
 }   // namespace ns_DebugText_VAPrintLine
@@ -445,8 +445,8 @@ namespace ns_DebugText_GetText {
 struct DebugText
 {
     uint8_t unk00[0x40];
-    int base;         // 0x40
-    uint32_t starts[0x3];    // 0x44
+    int iFontHeight;         // 0x40
+    uint32_t iHeight[0x3];    // 0x44
     int widths[0x4];    // 0x50
     const char* GetText(int32_t index, int line, int32_t offset);
 };
@@ -457,7 +457,7 @@ const char* DebugText::GetText(int32_t aeLocation, int aeJustify, int32_t aiLine
 {
     float width = (float)this->widths[aeLocation];
     if (0 > aiLine)
-        aiLine = this->starts[aeLocation] - (&this->base)[0];
+        aiLine = this->iHeight[aeLocation] - (&this->iFontHeight)[0];
     return DebugText_GetDebugText(this, width, (float)aiLine, (uint32_t)aeJustify);
 }
 }   // namespace ns_DebugText_GetText
@@ -524,8 +524,8 @@ public:
 
 struct DebugTextData {
     char textState[0x2c];
-    NiColorA color;
-    Scaleform::GFx::DrawText* drawText;
+    NiColorA Color;
+    Scaleform::GFx::DrawText* pDrawText;
 };
 
 class DebugText {
@@ -537,20 +537,20 @@ public:
 void DebugText::SetColor(DebugTextData& arText, const NiColorA* apColor)
 {
     if (apColor) {
-        arText.color = *apColor;
+        arText.Color = *apColor;
     } else {
         const float normalize = 1.0f / 255.0f;
-        arText.color = NiColorA(static_cast<int>(xDebugTextColor_uValue_str.channels.red) * normalize,
+        arText.Color = NiColorA(static_cast<int>(xDebugTextColor_uValue_str.channels.red) * normalize,
                              static_cast<unsigned short>(xDebugTextColor_uValue_str.halves[1] & 0xFF) * normalize,
                              static_cast<int>(xDebugTextColor_uValue_str.channels.blue) * normalize,
                              static_cast<float>(xDebugTextColor_uValue_str.value & 0xFF) * normalize);
     }
     const float scale = 255.0f;
-    const Scaleform::Render::Color color(static_cast<unsigned int>(arText.color.r * scale),
-                                          static_cast<unsigned int>(arText.color.g * scale),
-                                          static_cast<unsigned int>(arText.color.b * scale),
-                                          static_cast<unsigned int>(arText.color.a * scale));
-    arText.drawText->SetColor(color, 0, size_t(-1));
+    const Scaleform::Render::Color color(static_cast<unsigned int>(arText.Color.r * scale),
+                                          static_cast<unsigned int>(arText.Color.g * scale),
+                                          static_cast<unsigned int>(arText.Color.b * scale),
+                                          static_cast<unsigned int>(arText.Color.a * scale));
+    arText.pDrawText->SetColor(color, 0, size_t(-1));
 }
 }   // namespace ns_DebugText_SetColor
 
@@ -560,7 +560,7 @@ extern "C" void DebugText_ClearFloatingText_NiNode(void* self, uint32_t value);
 struct Cls {
     void** vtable;
     uint8_t unk08[0x20];
-    void* ptr28;
+    void* m_pkParent;
 };
 
 extern "C" void DebugText_ClearFloatingText_NiAVObject(Cls* apTarget, uint32_t aiHeight)
@@ -570,7 +570,7 @@ extern "C" void DebugText_ClearFloatingText_NiAVObject(Cls* apTarget, uint32_t a
     }
     void* pnode = reinterpret_cast<void*(*)(Cls*)>(apTarget->vtable[4])(apTarget);
     if (pnode == nullptr) {
-        pnode = apTarget->ptr28;
+        pnode = apTarget->m_pkParent;
         if (pnode == nullptr) {
             return;
         }
@@ -606,7 +606,7 @@ class NiNode {
 public:
     TargetVTable* vtable;
     uint64_t reserved[3];
-    NiExtraDataContainer* printData;
+    NiExtraDataContainer* pExtra;
 };
 
 struct PrintDataArray {
@@ -644,7 +644,7 @@ void DebugText::ClearFloatingText(NiNode* apTarget, int aiHeight)
     uint16_t index = 0;
 
     for (;;) {
-        PrintDataArray* array = (PrintDataArray*)apTarget->printData;
+        PrintDataArray* array = (PrintDataArray*)apTarget->pExtra;
         if (!array)
             return;
 
@@ -657,7 +657,7 @@ void DebugText::ClearFloatingText(NiNode* apTarget, int aiHeight)
             return;
 
         PrintData* data;
-        PrintDataArray* current = (PrintDataArray*)apTarget->printData;
+        PrintDataArray* current = (PrintDataArray*)apTarget->pExtra;
         if (current) {
             BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> guard(current->lock);
             data = (PrintData*)current->items[index];
@@ -1111,14 +1111,14 @@ extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_pkNext;
+    uint64_t m_pkPrev;
+    uint64_t m_element;
 };
 
 extern "C" void NiTPointerListBase_DeleteItem_DFALL(void* self, NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct* pkItem)
 {
-    pkItem->unk10 = 0;
+    pkItem->m_element = 0;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -1188,33 +1188,33 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 
-struct Node {
-    Node* next;
+struct NiTListItem_DebugTextData_ptr {
+    NiTListItem_DebugTextData_ptr* m_pkNext;
     uint8_t unk08[8];
-    void* unk10;
+    void* m_element;
 };
 
-struct List {
-    Node* head;
-    void* unk08;
-    uint32_t count;
+struct NiTPointerListBase {
+    NiTListItem_DebugTextData_ptr* m_pkHead;
+    void* m_pkTail;
+    uint32_t m_kAllocator;
 };
 
-void NiTPointerListBase_RemoveAll_DebugTextData(List* list)
+void NiTPointerListBase_RemoveAll_DebugTextData(NiTPointerListBase* list)
 {
-    Node* pkCurr = list->head;
+    NiTListItem_DebugTextData_ptr* pkCurr = list->m_pkHead;
     while (pkCurr)
     {
-        Node* pkDel = pkCurr;
-        pkCurr = pkCurr->next;
-        pkDel->unk10 = 0;
+        NiTListItem_DebugTextData_ptr* pkDel = pkCurr;
+        pkCurr = pkCurr->m_pkNext;
+        pkDel->m_element = 0;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(pkDel, false);
     }
-    list->count = 0;
-    list->head = 0;
-    list->unk08 = 0;
+    list->m_kAllocator = 0;
+    list->m_pkHead = 0;
+    list->m_pkTail = 0;
 }
 }   // namespace ns_NiTPointerListBase_RemoveAll_DebugTextData
 
@@ -1225,35 +1225,35 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Node {
-    Node* next;
-    Node* prev;
-    uint64_t unk10;
+struct NiTListItem_DebugTextData_ptr {
+    NiTListItem_DebugTextData_ptr* m_pkNext;
+    NiTListItem_DebugTextData_ptr* m_pkPrev;
+    uint64_t m_element;
 };
 
-struct List {
-    Node* head;
-    Node* tail;
-    uint32_t count;
+struct NiTPointerListBase {
+    NiTListItem_DebugTextData_ptr* m_pkHead;
+    NiTListItem_DebugTextData_ptr* m_pkTail;
+    uint32_t m_kAllocator;
 };
 
-extern "C" void* NiTPointerListBase_RemoveHead_DFALL(List* self)
+extern "C" void* NiTPointerListBase_RemoveHead_DFALL(NiTPointerListBase* self)
 {
-    Node* pkNode = self->head;
-    Node* next = pkNode->next;
-    self->head = next;
+    NiTListItem_DebugTextData_ptr* pkNode = self->m_pkHead;
+    NiTListItem_DebugTextData_ptr* next = pkNode->m_pkNext;
+    self->m_pkHead = next;
     if (next != nullptr) {
-        next->prev = nullptr;
+        next->m_pkPrev = nullptr;
     } else {
-        self->tail = nullptr;
+        self->m_pkTail = nullptr;
     }
-    void* element = reinterpret_cast<void*>(pkNode->unk10);
-    pkNode->unk10 = 0;
+    void* element = reinterpret_cast<void*>(pkNode->m_element);
+    pkNode->m_element = 0;
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNode, false);
-    --self->count;
+    --self->m_kAllocator;
     return element;
 }
 }   // namespace ns_NiTPointerListBase_RemoveHead_DFALL
@@ -1265,24 +1265,24 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* manager, int* state);
 
-struct Node
+struct NiTListItem_DebugTextData_ptr
 {
-    Node* next;       // 0x00
-    Node* prev;       // 0x08
-    void* value;                // 0x10
+    NiTListItem_DebugTextData_ptr* m_pkNext;       // 0x00
+    NiTListItem_DebugTextData_ptr* m_pkPrev;       // 0x08
+    void* m_element;                // 0x10
 };
 
-struct List
+struct NiTPointerListBase
 {
-    Node* head;       // 0x00
-    Node* tail;       // 0x08
-    int count;                  // 0x10
+    NiTListItem_DebugTextData_ptr* m_pkHead;       // 0x00
+    NiTListItem_DebugTextData_ptr* m_pkTail;       // 0x08
+    int m_kAllocator;                  // 0x10
 
-    void* NiTPointerListBase_RemovePos_DFALL(Node** it);
+    void* NiTPointerListBase_RemovePos_DFALL(NiTListItem_DebugTextData_ptr** it);
 };
 
-void* NiTPointerListBase_RemoveHead_DFALL(List* list, Node** it);
-void* NiTPointerListBase_RemoveTail_DFALL(List* list, Node** it);
+void* NiTPointerListBase_RemoveHead_DFALL(NiTPointerListBase* list, NiTListItem_DebugTextData_ptr** it);
+void* NiTPointerListBase_RemoveTail_DFALL(NiTPointerListBase* list, NiTListItem_DebugTextData_ptr** it);
 
 static void FreeNode(void* memory)
 {
@@ -1291,30 +1291,30 @@ static void FreeNode(void* memory)
     ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
 }
 
-void* List::NiTPointerListBase_RemovePos_DFALL(Node** kPos)
+void* NiTPointerListBase::NiTPointerListBase_RemovePos_DFALL(NiTListItem_DebugTextData_ptr** kPos)
 {
-    Node* pkNode = *kPos;
-    if (pkNode == head)
+    NiTListItem_DebugTextData_ptr* pkNode = *kPos;
+    if (pkNode == m_pkHead)
     {
-        *kPos = pkNode->next;
+        *kPos = pkNode->m_pkNext;
         return NiTPointerListBase_RemoveHead_DFALL(this, kPos);
     }
-    if (pkNode == tail)
+    if (pkNode == m_pkTail)
     {
         *kPos = 0;
         return NiTPointerListBase_RemoveTail_DFALL(this, kPos);
     }
-    Node* pkPrev = pkNode->prev;
-    Node* pkNext = pkNode->next;
+    NiTListItem_DebugTextData_ptr* pkPrev = pkNode->m_pkPrev;
+    NiTListItem_DebugTextData_ptr* pkNext = pkNode->m_pkNext;
     *kPos = pkNext;
     if (pkPrev)
-        pkPrev->next = pkNext;
+        pkPrev->m_pkNext = pkNext;
     if (pkNext)
-        pkNext->prev = pkPrev;
-    void* element = pkNode->value;
-    pkNode->value = 0;
+        pkNext->m_pkPrev = pkPrev;
+    void* element = pkNode->m_element;
+    pkNode->m_element = 0;
     FreeNode(pkNode);
-    --count;
+    --m_kAllocator;
     return element;
 }
 }   // namespace ns_NiTPointerListBase_RemovePos_DFALL
@@ -1326,35 +1326,35 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Node {
-    Node* prev;
-    Node* next;
-    void* unk10;
+struct NiTListItem_DebugTextData_ptr {
+    NiTListItem_DebugTextData_ptr* m_pkNext;
+    NiTListItem_DebugTextData_ptr* m_pkPrev;
+    void* m_element;
 };
 
-struct List {
-    Node* head;
-    Node* tail;
-    uint32_t count;
+struct NiTPointerListBase {
+    NiTListItem_DebugTextData_ptr* m_pkHead;
+    NiTListItem_DebugTextData_ptr* m_pkTail;
+    uint32_t m_kAllocator;
 };
 
-extern "C" void* NiTPointerListBase_RemoveTail_DFALL(List* self)
+extern "C" void* NiTPointerListBase_RemoveTail_DFALL(NiTPointerListBase* self)
 {
-    Node* pkNode = self->tail;
-    Node* next = pkNode->next;
-    self->tail = next;
+    NiTListItem_DebugTextData_ptr* pkNode = self->m_pkTail;
+    NiTListItem_DebugTextData_ptr* next = pkNode->m_pkPrev;
+    self->m_pkTail = next;
     if (next != nullptr) {
-        next->prev = nullptr;
+        next->m_pkNext = nullptr;
     } else {
-        self->head = nullptr;
+        self->m_pkHead = nullptr;
     }
-    void* element = pkNode->unk10;
-    pkNode->unk10 = nullptr;
+    void* element = pkNode->m_element;
+    pkNode->m_element = nullptr;
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNode, false);
-    --self->count;
+    --self->m_kAllocator;
     return element;
 }
 }   // namespace ns_NiTPointerListBase_RemoveTail_DFALL
@@ -1419,18 +1419,18 @@ void CopyDword0To0And4To4(uint32_t* dest, const uint32_t* pt) {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
 struct Source {
-    void* value;
+    void* pBuffer;
     int unused08;
     int unused0c;
-    int flag;
+    int iSize;
 };
 
 void* BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_begin(Source* self, void* out)
 {
-    if (self->flag == 0)
+    if (self->iSize == 0)
         *(void**)out = 0;
     else
-        *(void**)out = self->value;
+        *(void**)out = self->pBuffer;
     return out;
 }
 

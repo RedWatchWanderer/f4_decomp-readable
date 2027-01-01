@@ -34,7 +34,7 @@ extern "C" hknpGlobals* hkSingleton_hknpGlobals_s_instance;
 class hknpTriangleShape {
 public:
     char pad[0x14];
-    float m_radius;
+    float m_convexRadius;
 
     static hknpTriangleShape* createEmptyTriangleShape(float radius);
 };
@@ -50,7 +50,7 @@ hknpTriangleShape* hknpTriangleShape::createEmptyTriangleShape(float radius) {
         *dst++ = *src++;
     }
 
-    shape->m_radius = radius;
+    shape->m_convexRadius = radius;
     return shape;
 }
 }   // namespace ns_hknpTriangleShape_createEmptyTriangleShape
@@ -199,12 +199,12 @@ namespace ns_hknpTriangleShape_buildMassProperties {
 class hknpShape:public hkReferencedObject {
 public:
  struct MassConfig { unsigned int m_quality; float m_inertiaFactor,m_massOrNegativeDensity; };
- unsigned int m_flags; float m_convexRadius; unsigned __int64 field18,field20,field28;
+ unsigned int m_flags; float m_convexRadius; unsigned __int64 m_userData,m_properties,field28;
  virtual void buildMassProperties(const MassConfig&,hkDiagonalizedMassProperties&) const;
 };
 struct TriangleVertexBlock { hkVector4f vertex0,vertex1,vertex2; float vertex3x,vertex3y,vertex3z; unsigned short kind,flags; };
-struct RelativeVertices { unsigned short size,offset; const TriangleVertexBlock* get() const {return reinterpret_cast<const TriangleVertexBlock*>(reinterpret_cast<const char*>(this)+offset);} };
-class hknpConvexPolytopeShape:public hknpShape { public: RelativeVertices vertices; };
+struct hkRelArray_hkcdVertex { unsigned short m_size,m_offset; const TriangleVertexBlock* get() const {return reinterpret_cast<const TriangleVertexBlock*>(reinterpret_cast<const char*>(this)+m_offset);} };
+class hknpConvexPolytopeShape:public hknpShape { public: hkRelArray_hkcdVertex vertices; };
 class hknpTriangleShape:public hknpConvexPolytopeShape { public: virtual void buildMassProperties(const MassConfig&,hkDiagonalizedMassProperties&) const; };
 class hknpShapeUtil { public:
  static hkResult buildQuadMassProperties(const hknpShape::MassConfig&,const hkVector4f*,float,hkDiagonalizedMassProperties&);
@@ -212,7 +212,7 @@ class hknpShapeUtil { public:
 };
 // src: PC_PDB_2019 0x14151e9c0
 void hknpTriangleShape::buildMassProperties(const MassConfig& massConfig,hkDiagonalizedMassProperties& massPropertiesOut) const {
- unsigned int offset=vertices.offset; const TriangleVertexBlock* data=reinterpret_cast<const TriangleVertexBlock*>(reinterpret_cast<const char*>(&vertices)+offset);
+ unsigned int offset=vertices.m_offset; const TriangleVertexBlock* data=reinterpret_cast<const TriangleVertexBlock*>(reinterpret_cast<const char*>(&vertices)+offset);
  hkResult result;
  if(data->kind==3) result=hknpShapeUtil::buildQuadMassProperties(massConfig,reinterpret_cast<const hkVector4f*>(data),m_convexRadius,massPropertiesOut);
  else result=hknpShapeUtil::buildTriangleMassProperties(massConfig,reinterpret_cast<const hkVector4f*>(data),m_convexRadius,massPropertiesOut);
@@ -237,7 +237,7 @@ struct Source
 
 struct hknpInplaceTriangleShape
 {
-    Element elements[15];
+    Element m_buffer[15];
 };
 
 extern Source* hkSingleton_hknpGlobals_s_instance;
@@ -246,11 +246,11 @@ hknpInplaceTriangleShape* hknpInplaceTriangleShape_ctor(hknpInplaceTriangleShape
 {
     __m128* source = (__m128*)hkSingleton_hknpGlobals_s_instance->items;
     int count = 15;
-    __m128* destination = (__m128*)object->elements;
+    __m128* destination = (__m128*)object->m_buffer;
     for (; count > 0; --count)
         *destination++ = *source++;
 
-    object->elements[1].m_values[1] = radius;
+    object->m_buffer[1].m_values[1] = radius;
     return object;
 }
 }   // namespace ns_hknpInplaceTriangleShape_ctor_float

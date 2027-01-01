@@ -235,15 +235,15 @@ public:
 // The search result: its state at +0x10.
 struct D8A0Result {
     char unk00[0x10];   // 00
-    uint32_t state;     // 10
+    uint32_t eMovementState;     // 10
 };
 
 // What the visitor captures: the searching actor, the actor to skip, the squared range and the result.
 struct D8A0Capture {
-    Actor* self;          // 00
-    Actor** skip;         // 08
-    float* rangeSquared;    // 10
-    D8A0Result* result;     // 18
+    Actor* ractor;          // 00
+    Actor** sptarget;         // 08
+    float* fdistSquaredToTarget;    // 10
+    D8A0Result* rexecState;     // 18
 };
 
 extern float TWOPI_BGSProcedureUseMagic;  // two pi
@@ -288,16 +288,16 @@ uint32_t BGSProcedureUseMagic_lambda_3dd6173c_operator_call(D8A0Capture* capture
 {
     uint32_t keepGoing = 1;
     Actor* actor = D8A0AsActor(arRef);
-    if (actor && actor != capture->self && actor != *capture->skip && !D8A0Bit(actor->iFormFlags, 11) &&
+    if (actor && actor != capture->ractor && actor != *capture->sptarget && !D8A0Bit(actor->iFormFlags, 11) &&
         !actor->IsDead(false)) {
         NiPoint3A toDetectedActor = actor->data_Location;
-        toDetectedActor -= capture->self->data_Location;
-        if (!(toDetectedActor.x * toDetectedActor.x + toDetectedActor.y * toDetectedActor.y + toDetectedActor.z * toDetectedActor.z >= *capture->rangeSquared)) {
+        toDetectedActor -= capture->ractor->data_Location;
+        if (!(toDetectedActor.x * toDetectedActor.x + toDetectedActor.y * toDetectedActor.y + toDetectedActor.z * toDetectedActor.z >= *capture->fdistSquaredToTarget)) {
             if (toDetectedActor.x != 0.0f || toDetectedActor.y != 0.0f) {
                 const float heading = NiPoint3_GetZAngleFromVector(&toDetectedActor);
-                const float angle = fabsf(D8A0WrapAngle(heading - capture->self->GetHeading()));
+                const float angle = fabsf(D8A0WrapAngle(heading - capture->ractor->GetHeading()));
                 if (angle < DEG_TO_RAD_BGSProcedureUseMagic * fAIAimBlockedToleranceDegrees_uValue_str) {
-                    capture->result->state = 2;
+                    capture->rexecState->eMovementState = 2;
                     keepGoing = 0;
                 }
             }

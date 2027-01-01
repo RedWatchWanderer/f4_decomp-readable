@@ -222,31 +222,31 @@ BGSHelloEvent::BGSHelloEvent(BGSLocation* apLocation, TESObjectREFR* apRef1, TES
 // @f4 0x1407e7420  shared/events/BGSMiscEvents.cpp:102
 namespace ns_BGSFavorEvent_ctor {
 // A reference whose low ten count bits say how many holders it has.
-struct CountedReference {
-    uint32_t GetRefCount() const throw() { return countAndFlags & 0x3FF; }
+struct TESObjectREFR {
+    uint32_t GetRefCount() const throw() { return m_uiRefCount & 0x3FF; }
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint32_t countAndFlags;
+    uint32_t m_uiRefCount;
 };
 
 // A handle to a reference; zero-initialised until one is assigned.
-struct ReferenceHandle {
-    ReferenceHandle() throw() : value(0) {}
+struct BSPointerHandle_TESObjectREFR {
+    BSPointerHandle_TESObjectREFR() throw() : iBits(0) {}
 
-    uint32_t value;
+    uint32_t iBits;
 };
 
-ReferenceHandle BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(CountedReference* reference) throw();
+BSPointerHandle_TESObjectREFR BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(TESObjectREFR* reference) throw();
 
 // The handle that refers to nothing.
-extern ReferenceHandle BSUntypedPointerHandle_21_5_hNull;
+extern BSPointerHandle_TESObjectREFR BSUntypedPointerHandle_21_5_hNull;
 
 // The handle for a reference: nothing for one that no longer has holders, otherwise the one the engine makes.
-inline ReferenceHandle GetHandle(CountedReference* reference) throw()
+inline BSPointerHandle_TESObjectREFR GetHandle(TESObjectREFR* reference) throw()
 {
     if (reference && reference->GetRefCount() == 0) {
         return BSUntypedPointerHandle_21_5_hNull;
@@ -255,17 +255,17 @@ inline ReferenceHandle GetHandle(CountedReference* reference) throw()
 }
 
 // An object together with a handle to a reference.
-struct ObjectAndReference {
-    ObjectAndReference(void* object, CountedReference* reference) throw();
+struct BGSFavorEvent {
+    BGSFavorEvent(void* object, TESObjectREFR* reference) throw();
 
-    void* object;
-    ReferenceHandle handle;
+    void* pLocation;
+    BSPointerHandle_TESObjectREFR hActorRequestingFavor;
 };
 
-ObjectAndReference::ObjectAndReference(void* apLocation, CountedReference* apRef1) throw()
+BGSFavorEvent::BGSFavorEvent(void* apLocation, TESObjectREFR* apRef1) throw()
 {
-    this->object = apLocation;
-    handle = GetHandle(apRef1);
+    this->pLocation = apLocation;
+    hActorRequestingFavor = GetHandle(apRef1);
 }
 }   // namespace ns_BGSFavorEvent_ctor
 
@@ -288,12 +288,12 @@ enum AQUIRE_TYPE
     AQUIRE_TYPE_NONE = 0
 };
 
-class ObjectHandle
+class BSPointerHandle_TESObjectREFR
 {
 public:
-    ObjectHandle() : iBits(0) {}
-    ObjectHandle(const ObjectHandle& aRhs) : iBits(aRhs.iBits) {}
-    ObjectHandle& operator=(const ObjectHandle& aRhs)
+    BSPointerHandle_TESObjectREFR() : iBits(0) {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& aRhs) : iBits(aRhs.iBits) {}
+    BSPointerHandle_TESObjectREFR& operator=(const BSPointerHandle_TESObjectREFR& aRhs)
     {
         iBits = aRhs.iBits;
         return *this;
@@ -302,12 +302,12 @@ public:
     uint32_t iBits;
 };
 
-extern ObjectHandle BSUntypedPointerHandle_21_5_hNull;  // the invalid (null) handle
+extern BSPointerHandle_TESObjectREFR BSUntypedPointerHandle_21_5_hNull;  // the invalid (null) handle
 
-ObjectHandle BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(TESObjectREFR* apObject);  // CreateHandle
+BSPointerHandle_TESObjectREFR BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(TESObjectREFR* apObject);  // CreateHandle
 
 // Objects with no reference handle bits get the null handle without asking the manager.
-inline ObjectHandle GetObjectHandle(TESObjectREFR* apObject)
+inline BSPointerHandle_TESObjectREFR GetObjectHandle(TESObjectREFR* apObject)
 {
     if (apObject && !(apObject->iFormFlags & 0x3ff))
         return BSUntypedPointerHandle_21_5_hNull;
@@ -320,8 +320,8 @@ public:
     BGSAddToPlayerInventoryEvent(TESObjectREFR* apOwner, BGSLocation* apLocation, TESObjectREFR* apContainer,
                                  TESForm* apBaseObject, AQUIRE_TYPE aeAquireType, unsigned int auiVal);
 
-    ObjectHandle hOwnerRef;      // 0x00
-    ObjectHandle hContainerRef;  // 0x04
+    BSPointerHandle_TESObjectREFR hOwnerRef;      // 0x00
+    BSPointerHandle_TESObjectREFR hContainerRef;  // 0x04
     BGSLocation* pLocation;      // 0x08
     TESForm* pItemBase;          // 0x10
     AQUIRE_TYPE eAquiretype;     // 0x18
@@ -523,19 +523,19 @@ inline uint32_t GetHandle(TESObjectREFR* ref)
 }
 
 // A reference handle paired with a data pointer.
-class RefHandlePair_BGSNewVoicePowerEvent_ctor
+class BGSNewVoicePowerEvent
 {
 public:
-    RefHandlePair_BGSNewVoicePowerEvent_ctor(TESObjectREFR* ref, void* data);
+    BGSNewVoicePowerEvent(TESObjectREFR* ref, void* data);
 
-    uint32_t handle;    // 0x00
-    void* data;         // 0x08
+    uint32_t hActor;    // 0x00
+    void* pVoicePower;         // 0x08
 };
 
-RefHandlePair_BGSNewVoicePowerEvent_ctor::RefHandlePair_BGSNewVoicePowerEvent_ctor(TESObjectREFR* apActor, void* apVoicePower) : handle(0)
+BGSNewVoicePowerEvent::BGSNewVoicePowerEvent(TESObjectREFR* apActor, void* apVoicePower) : hActor(0)
 {
-    handle = GetHandle(apActor);
-    this->data = apVoicePower;
+    hActor = GetHandle(apActor);
+    this->pVoicePower = apVoicePower;
 }
 }   // namespace ns_BGSNewVoicePowerEvent_ctor
 
@@ -551,13 +551,13 @@ struct BGSDiscoverDeadBodyEvent
 };
 
 // The lookup output.
-struct Temp
+struct BSPointerHandle_TESObjectREFR
 {
-    int32_t value;            // 0x00
+    int32_t iBits;            // 0x00
 };
 
 extern "C" int32_t BSUntypedPointerHandle_21_5_hNull;
-extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(Temp* temp, TESObjectREFR* input);
+extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(BSPointerHandle_TESObjectREFR* temp, TESObjectREFR* input);
 
 // Resolves the two inputs into the result.
 extern "C" BGSDiscoverDeadBodyEvent* BGSDiscoverDeadBodyEvent_ctor(BGSDiscoverDeadBodyEvent* out, TESObjectREFR* apActor, TESObjectREFR* apDeadActor, BGSLocation* apLocation)
@@ -572,9 +572,9 @@ extern "C" BGSDiscoverDeadBodyEvent* BGSDiscoverDeadBodyEvent_ctor(BGSDiscoverDe
     }
     else
     {
-        Temp temp;
+        BSPointerHandle_TESObjectREFR temp;
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&temp, apActor);
-        value0 = temp.value;
+        value0 = temp.iBits;
     }
     out->hActor = value0;
 
@@ -585,9 +585,9 @@ extern "C" BGSDiscoverDeadBodyEvent* BGSDiscoverDeadBodyEvent_ctor(BGSDiscoverDe
     }
     else
     {
-        Temp temp;
+        BSPointerHandle_TESObjectREFR temp;
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&temp, apDeadActor);
-        value1 = temp.value;
+        value1 = temp.iBits;
     }
     out->hDeadActor = value1;
     out->pLocation = apLocation;
@@ -597,13 +597,13 @@ extern "C" BGSDiscoverDeadBodyEvent* BGSDiscoverDeadBodyEvent_ctor(BGSDiscoverDe
 
 // @f4 0x1407e7830  shared/events/BGSMiscEvents.cpp:233
 struct Self {
-    int value;
+    int iLevel;
 };
 
 // src: reasoned — stores a dword and returns the object
 Self* BGSIncreaseLevelEvent_ctor(Self* self, int aiLevel)
 {
-    self->value = aiLevel;
+    self->iLevel = aiLevel;
     return self;
 }
 
@@ -612,38 +612,38 @@ namespace ns_BGSRelationshipChangeRankEvent_ctor {
 class TESObjectREFR
 {
 public:
-    uint32_t GetRefCount() const { return refCountAndFlags & 0x3ff; }
+    uint32_t GetRefCount() const { return m_uiRefCount & 0x3ff; }
 
     void* vtable;
     uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     void* handleVtable;
-    uint32_t refCountAndFlags;
+    uint32_t m_uiRefCount;
 };
 
-struct ObjectRefHandle
+struct BSPointerHandle_TESObjectREFR
 {
-    uint32_t handle;
+    uint32_t iBits;
 };
 
-extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
+extern BSPointerHandle_TESObjectREFR BSUntypedPointerHandle_21_5_hNull;
 
-ObjectRefHandle* BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(ObjectRefHandle* handle, TESObjectREFR* ref);
+BSPointerHandle_TESObjectREFR* BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(BSPointerHandle_TESObjectREFR* handle, TESObjectREFR* ref);
 
-inline ObjectRefHandle GetHandle(TESObjectREFR* ref)
+inline BSPointerHandle_TESObjectREFR GetHandle(TESObjectREFR* ref)
 {
     if (ref && ref->GetRefCount() == 0)
         return BSUntypedPointerHandle_21_5_hNull;
-    ObjectRefHandle handle;
+    BSPointerHandle_TESObjectREFR handle;
     BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&handle, ref);
     return handle;
 }
 
 struct BGSRelationshipChangeRankEvent
 {
-    ObjectRefHandle first;
-    ObjectRefHandle second;
+    BSPointerHandle_TESObjectREFR hActor1;
+    BSPointerHandle_TESObjectREFR hActor2;
     uint32_t iOld;
     uint32_t iNew;
 
@@ -652,10 +652,10 @@ struct BGSRelationshipChangeRankEvent
 
 BGSRelationshipChangeRankEvent* BGSRelationshipChangeRankEvent::BGSRelationshipChangeRankEvent_ctor(TESObjectREFR* apActor1, TESObjectREFR* apActor2, uint32_t aiOld, uint32_t aiNew)
 {
-    first.handle = 0;
-    second.handle = 0;
-    first = GetHandle(apActor1);
-    second = GetHandle(apActor2);
+    hActor1.iBits = 0;
+    hActor2.iBits = 0;
+    hActor1 = GetHandle(apActor1);
+    hActor2 = GetHandle(apActor2);
     iOld = aiOld;
     iNew = aiNew;
     return this;
@@ -695,7 +695,7 @@ namespace ns_BGSBribeNPCEvent_ctor {
 // A reference handle and the mask that goes with it.  src: reasoned name
 struct BGSBribeNPCEvent {
     uint32_t hActor;                 // 0x00
-    volatile uint32_t mask;          // 0x04
+    volatile uint32_t iGoldAmount;          // 0x04
 };
 
 
@@ -719,7 +719,7 @@ BGSBribeNPCEvent* BGSBribeNPCEvent_ctor(BGSBribeNPCEvent* result, TESObjectREFR*
         result->hActor = handle;
     }
 
-    result->mask = mask;
+    result->iGoldAmount = mask;
     return result;
 }
 }   // namespace ns_BGSBribeNPCEvent_ctor
@@ -782,42 +782,42 @@ BGSPlayerGetsFavorEvent* BGSPlayerGetsFavorEvent::BGSPlayerGetsFavorEvent_ctor(T
 
 // @f4 0x1407e7a30  shared/events/BGSMiscEvents.cpp:306
 namespace ns_BGSPayFine_ctor {
-struct HandleRef {
+struct TESObjectREFR {
     uint8_t unk00[0x28];
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
-struct ObjectHandle {
-    __forceinline ObjectHandle() : value(0) {}
+struct BSPointerHandle_TESObjectREFR {
+    __forceinline BSPointerHandle_TESObjectREFR() : iBits(0) {}
 
-    uint32_t value;
+    uint32_t iBits;
 };
 
-extern const ObjectHandle BSUntypedPointerHandle_21_5_hNull;
-ObjectHandle BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(HandleRef* ref);
+extern const BSPointerHandle_TESObjectREFR BSUntypedPointerHandle_21_5_hNull;
+BSPointerHandle_TESObjectREFR BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(TESObjectREFR* ref);
 
-__forceinline ObjectHandle GetHandle(HandleRef* ref) {
-    if (ref && (ref->refCount & 0x3ff) == 0) {
+__forceinline BSPointerHandle_TESObjectREFR GetHandle(TESObjectREFR* ref) {
+    if (ref && (ref->m_uiRefCount & 0x3ff) == 0) {
         return BSUntypedPointerHandle_21_5_hNull;
     }
     return BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(ref);
 }
 
 struct HandlePairData {
-    __forceinline HandlePairData(HandleRef* first, HandleRef* second, void* data, uint32_t flags) {
+    __forceinline HandlePairData(TESObjectREFR* first, TESObjectREFR* second, void* data, uint32_t flags) {
         this->first = GetHandle(first);
         this->second = GetHandle(second);
         this->data = data;
         this->flags = flags;
     }
 
-    ObjectHandle first;
-    ObjectHandle second;
+    BSPointerHandle_TESObjectREFR first;
+    BSPointerHandle_TESObjectREFR second;
     void* data;
     uint32_t flags;
 };
 
-HandlePairData BGSPayFine_ctor(HandleRef* apCriminal, HandleRef* apGuard, void* apCrimeGroup, uint32_t aiCrimegold) {
+HandlePairData BGSPayFine_ctor(TESObjectREFR* apCriminal, TESObjectREFR* apGuard, void* apCrimeGroup, uint32_t aiCrimegold) {
     return HandlePairData(apCriminal, apGuard, apCrimeGroup, aiCrimegold);
 }
 }   // namespace ns_BGSPayFine_ctor
@@ -827,32 +827,32 @@ namespace ns_BGSJailEvent_ctor {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull; // the invalid handle
 
 // src: reasoned (a reference: handle reference count in the low 10 bits of 0x28)
-struct Reference
+struct TESObjectREFR
 {
     uint8_t  unk00[0x28];
-    uint32_t handleRefCount; // 0x28
+    uint32_t m_uiRefCount; // 0x28
 };
 
-void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* handle, Reference* reference); // creates the reference's handle
+void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* handle, TESObjectREFR* reference); // creates the reference's handle
 
 // src: reasoned
-struct Entry
+struct BGSJailEvent
 {
-    Entry(Reference* reference, uint32_t kind, void* data, void* extra);
+    BGSJailEvent(TESObjectREFR* reference, uint32_t kind, void* data, void* extra);
 
-    uint32_t handle; // 0x00
+    uint32_t hGuard; // 0x00
     uint32_t unk04;
-    void*    data;   // 0x08
-    void*    extra;  // 0x10
-    uint32_t kind;   // 0x18
+    void*    pCrimeGroup;   // 0x08
+    void*    pLocation;  // 0x10
+    uint32_t iCrimeGold;   // 0x18
 };
 
 // Constructor: holds a handle to the reference (invalid for a reference without handles).
-Entry::Entry(Reference* apGuard, uint32_t k, void* apCrimeGroup, void* apLocation)
+BGSJailEvent::BGSJailEvent(TESObjectREFR* apGuard, uint32_t k, void* apCrimeGroup, void* apLocation)
 {
-    handle = 0;
+    hGuard = 0;
     uint32_t value;
-    if (apGuard && !(apGuard->handleRefCount & 0x3FF))
+    if (apGuard && !(apGuard->m_uiRefCount & 0x3FF))
     {
         value = BSUntypedPointerHandle_21_5_hNull;
     }
@@ -862,10 +862,10 @@ Entry::Entry(Reference* apGuard, uint32_t k, void* apCrimeGroup, void* apLocatio
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&created, apGuard);
         value = created;
     }
-    handle = value;
-    kind = k;
-    extra = apLocation;
-    data = apCrimeGroup;
+    hGuard = value;
+    iCrimeGold = k;
+    pLocation = apLocation;
+    pCrimeGroup = apCrimeGroup;
 }
 }   // namespace ns_BGSJailEvent_ctor
 
@@ -892,15 +892,15 @@ BGSServedTime* BGSServedTime_ctor(BGSServedTime* apThis, unsigned int aiCrimegol
 // @f4 0x1407e7b60  shared/events/BGSMiscEvents.cpp:350
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
-    void* first;
-    void* second;
+    void* pLocation;
+    void* pCrimeGroup;
 };
 
 // Initializes the record from the two arguments and returns it.
 PairB220* BGSEscapeJailEvent_ctor(PairB220* self, void* apLocation, void* apCrimeGroup)
 {
-    self->first = apLocation;
-    self->second = apCrimeGroup;
+    self->pLocation = apLocation;
+    self->pCrimeGroup = apCrimeGroup;
     return self;
 }
 
@@ -1119,7 +1119,7 @@ extern "C" BGSOnActorAttachEvent* BGSOnActorAttachEvent_ctor(BGSOnActorAttachEve
 namespace ns_BGSAttractionObject_ctor {
 // Four-byte typed reference handle: an opaque bit pattern until resolved.
 // src: PDB 1.10.155 BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
-struct RefHandle {
+struct BSPointerHandle_TESObjectREFR {
     unsigned int iBits;
 };
 
@@ -1132,12 +1132,12 @@ extern unsigned BSUntypedPointerHandle_21_5_hNull;
 
 // Turns a live reference into a typed handle, written through the first argument.
 // src: PDB 1.10.155 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle
-void __fastcall BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(RefHandle* apHandleOut, TESObjectREFR* apRef);
+void __fastcall BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(BSPointerHandle_TESObjectREFR* apHandleOut, TESObjectREFR* apRef);
 
 // src: PDB 1.10.155 BGSAttractionObject
 struct BGSAttractionObject {
-    RefHandle hActor;
-    RefHandle hObject;
+    BSPointerHandle_TESObjectREFR hActor;
+    BSPointerHandle_TESObjectREFR hObject;
     BGSLocation* pLocation;
     unsigned int iCommanded;
 };
@@ -1152,7 +1152,7 @@ BGSAttractionObject* __fastcall BGSAttractionObject_ctor(BGSAttractionObject* ap
     apThis->hActor.iBits = 0;
     apThis->hObject.iBits = 0;
 
-    RefHandle handle;
+    BSPointerHandle_TESObjectREFR handle;
 
     unsigned int actorBits;
     if (apActor == nullptr || (apActor->m_uiRefCount & 0x3ff) != 0)
@@ -1214,74 +1214,74 @@ BGSIronSights* BGSIronSights_ctor(BGSIronSights* object, TESObjectREFR* apActor,
 
 // @f4 0x1407e7f80  shared/events/BGSMiscEvents.cpp:497
 namespace ns_BGSHackTerminal_ctor {
-struct ObjectRefHandle;
-ObjectRefHandle BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(TESObjectREFR* ref);
+struct BSPointerHandle_TESObjectREFR;
+BSPointerHandle_TESObjectREFR BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(TESObjectREFR* ref);
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-struct ObjectRefHandle
+struct BSPointerHandle_TESObjectREFR
 {
-    uint32_t handle;
-    ObjectRefHandle() : handle(0) {}
-    ObjectRefHandle(TESObjectREFR* ref) : handle(0)
+    uint32_t iBits;
+    BSPointerHandle_TESObjectREFR() : iBits(0) {}
+    BSPointerHandle_TESObjectREFR(TESObjectREFR* ref) : iBits(0)
     {
         if (ref && (ref->m_uiRefCount & 0x3FF) == 0)
-            handle = BSUntypedPointerHandle_21_5_hNull;
+            iBits = BSUntypedPointerHandle_21_5_hNull;
         else
         {
-            ObjectRefHandle created = BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(ref);
-            handle = created.handle;
+            BSPointerHandle_TESObjectREFR created = BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(ref);
+            iBits = created.iBits;
         }
     }
 };
 
-struct HandleAndValue
+struct BGSHackTerminal
 {
-    HandleAndValue(TESObjectREFR* ref, uint32_t value);
-    ObjectRefHandle handle;
-    uint32_t value;
+    BGSHackTerminal(TESObjectREFR* ref, uint32_t value);
+    BSPointerHandle_TESObjectREFR hComputer;
+    uint32_t iSuccess;
 };
 
 // src: reasoned name (constructor of a reference-handle plus value pair)
-HandleAndValue::HandleAndValue(TESObjectREFR* apComputer, uint32_t aiSuccess) :
-    handle(apComputer),
-    value(aiSuccess)
+BGSHackTerminal::BGSHackTerminal(TESObjectREFR* apComputer, uint32_t aiSuccess) :
+    hComputer(apComputer),
+    iSuccess(aiSuccess)
 {
 }
 }   // namespace ns_BGSHackTerminal_ctor
 
 // @f4 0x1407e7ff0  shared/events/BGSMiscEvents.cpp:509
 namespace ns_BGSPickPocket_ctor {
-struct ObjectRefHandle;
-ObjectRefHandle BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(TESObjectREFR* ref);
+struct BSPointerHandle_TESObjectREFR;
+BSPointerHandle_TESObjectREFR BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(TESObjectREFR* ref);
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-struct ObjectRefHandle
+struct BSPointerHandle_TESObjectREFR
 {
-    uint32_t handle;
-    ObjectRefHandle() : handle(0) {}
-    ObjectRefHandle(TESObjectREFR* ref) : handle(0)
+    uint32_t iBits;
+    BSPointerHandle_TESObjectREFR() : iBits(0) {}
+    BSPointerHandle_TESObjectREFR(TESObjectREFR* ref) : iBits(0)
     {
         if (ref && (ref->m_uiRefCount & 0x3FF) == 0)
-            handle = BSUntypedPointerHandle_21_5_hNull;
+            iBits = BSUntypedPointerHandle_21_5_hNull;
         else
         {
-            ObjectRefHandle created = BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(ref);
-            handle = created.handle;
+            BSPointerHandle_TESObjectREFR created = BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(ref);
+            iBits = created.iBits;
         }
     }
 };
 
-struct HandleAndValue
+struct BGSPickPocket
 {
-    HandleAndValue(TESObjectREFR* ref, uint32_t value);
-    ObjectRefHandle handle;
-    uint32_t value;
+    BGSPickPocket(TESObjectREFR* ref, uint32_t value);
+    BSPointerHandle_TESObjectREFR hTarget;
+    uint32_t iSuccess;
 };
 
 // src: reasoned name (constructor of a reference-handle plus value pair)
-HandleAndValue::HandleAndValue(TESObjectREFR* apTarget, uint32_t aiSuccess) :
-    handle(apTarget),
-    value(aiSuccess)
+BGSPickPocket::BGSPickPocket(TESObjectREFR* apTarget, uint32_t aiSuccess) :
+    hTarget(apTarget),
+    iSuccess(aiSuccess)
 {
 }
 }   // namespace ns_BGSPickPocket_ctor
@@ -2280,7 +2280,7 @@ struct Unknown_Functor {
 // One 24-byte entry of the list.
 struct Unknown_Entry {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t Name_pString;
     uint64_t unk10;
 };
 
@@ -2443,7 +2443,7 @@ struct Unknown_Functor {
 // One 24-byte entry of the list.
 struct Unknown_Entry {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t Name_pString;
     uint64_t unk10;
 };
 
@@ -2550,7 +2550,7 @@ struct Unknown_Functor {
 // One 24-byte entry of the list.
 struct Unknown_Entry {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t Name_pString;
     uint64_t unk10;
 };
 
@@ -2603,7 +2603,7 @@ struct Unknown_Functor {
 // A named entry of the table.
 struct Unknown_Item {
     void* unk00;
-    void* unk08;
+    void* Name_pString;
     void* unk10;
 };
 
@@ -2658,9 +2658,9 @@ struct Unknown_Functor {
 
 // A named entry: a kind, a two-character code and a name.
 struct Unknown_Entry {
-    uint32_t kind;
-    uint32_t code;
-    void* name;
+    uint32_t eType;
+    uint32_t uiUniqueID;
+    void* Name_pString;
     uint32_t unk10;
 };
 
@@ -2746,7 +2746,7 @@ struct Unknown_Functor {
 // One 24-byte entry of the list.
 struct Unknown_Entry {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t Name_pString;
     uint64_t unk10;
 };
 
@@ -2800,7 +2800,7 @@ struct Unknown_Functor {
 // A named entry of the table.
 struct Unknown_Item {
     void* unk00;
-    void* unk08;
+    void* Name_pString;
     void* unk10;
 };
 
@@ -2856,7 +2856,7 @@ struct Unknown_Functor {
 // One 24-byte entry of the list.
 struct Unknown_Entry {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t Name_pString;
     uint64_t unk10;
 };
 
@@ -2909,7 +2909,7 @@ struct Unknown_Functor {
 // One 24-byte entry of the list.
 struct Unknown_Entry {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t Name_pString;
     uint64_t unk10;
 };
 
@@ -2994,7 +2994,7 @@ struct Unknown_Functor {
 // One 24-byte entry of the list.
 struct Unknown_Entry {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t Name_pString;
     uint64_t unk10;
 };
 
@@ -3048,7 +3048,7 @@ struct Unknown_Functor {
 // One 24-byte entry of the list.
 struct Unknown_Entry {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t Name_pString;
     uint64_t unk10;
 };
 
@@ -3101,7 +3101,7 @@ struct Unknown_Functor {
 // One 24-byte entry of the list.
 struct Unknown_Entry {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t Name_pString;
     uint64_t unk10;
 };
 
@@ -3209,9 +3209,9 @@ struct Unknown_Functor {
 
 // A named entry: a kind, a two-character code and a name.
 struct Unknown_Entry {
-    uint32_t kind;
-    uint32_t code;
-    void* name;
+    uint32_t eType;
+    uint32_t uiUniqueID;
+    void* Name_pString;
     uint32_t unk10;
 };
 
@@ -3266,7 +3266,7 @@ struct Unknown_Functor {
 // One 24-byte entry of the list.
 struct Unknown_Entry {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t Name_pString;
     uint64_t unk10;
 };
 
@@ -3406,7 +3406,7 @@ struct Unknown_Functor {
 // One 24-byte entry of the list.
 struct Unknown_Entry {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t Name_pString;
     uint64_t unk10;
 };
 
@@ -5795,21 +5795,21 @@ struct CacheEntry
     size_t length;
 };
 
-struct CacheStorage
+struct BSTArrayHeapAllocator
 {
-    CacheEntry* entries;
-    uint32_t capacity;
+    CacheEntry* pBuffer;
+    uint32_t iAllocSize;
 };
 
-extern CacheStorage BGSDialogueEvent_MemberArray;
+extern BSTArrayHeapAllocator BGSDialogueEvent_MemberArray;
 extern uint32_t BGSDialogueEvent_MemberArray_iSize;
-void BSTArrayHeapAllocator_Deallocate(CacheStorage* storage);
+void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* storage);
 void BSTArrayBase_dtor(uint32_t* count);
-void BSTArrayHeapAllocator_dtor(CacheStorage* storage);
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* storage);
 
 void atexit_BGSDialogueEvent_MemberArray()
 {
-    CacheEntry* entry = BGSDialogueEvent_MemberArray.entries;
+    CacheEntry* entry = BGSDialogueEvent_MemberArray.pBuffer;
     if (entry)
     {
         const uint32_t count = BGSDialogueEvent_MemberArray_iSize;

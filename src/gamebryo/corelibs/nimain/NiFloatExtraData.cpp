@@ -68,8 +68,8 @@ public:
     virtual void SaveLinkID(const NiObject* object);
 
     unsigned char unknown008[0x390];
-    NiBinaryStream* istr;        // src: CommonLibF4 NiStream.h
-    NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkIstr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkOstr;        // src: CommonLibF4 NiStream.h
 };
 
 // src: RTTI (NiExtraData); LoadBinary is its name in the shared symbol map.
@@ -87,13 +87,13 @@ class NiFloatExtraData : public NiExtraData
 public:
     void LoadBinary(NiStream& stream);
 
-    float floatData;
+    float m_fValue;
 };
 
 void NiFloatExtraData::LoadBinary(NiStream& kStream)
 {
     NiExtraData::LoadBinary(kStream);
-    kStream.istr->Read(&floatData, sizeof(floatData));
+    kStream.m_pkIstr->Read(&m_fValue, sizeof(m_fValue));
 }
 }   // namespace ns_NiFloatExtraData_LoadBinary
 
@@ -143,8 +143,8 @@ public:
     virtual void SaveLinkID(const NiObject* object);
 
     unsigned char unknown008[0x390];
-    NiBinaryStream* istr;        // src: CommonLibF4 NiStream.h
-    NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkIstr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkOstr;        // src: CommonLibF4 NiStream.h
 };
 
 // src: RTTI (NiExtraData); SaveBinary is its name in the shared symbol map.
@@ -162,13 +162,13 @@ class NiFloatExtraData : public NiExtraData
 public:
     void SaveBinary(NiStream& kStream);
 
-    float floatData;
+    float m_fValue;
 };
 
 void NiFloatExtraData::SaveBinary(NiStream& kStream)
 {
     NiExtraData::SaveBinary(kStream);
-    kStream.ostr->Write(&floatData, sizeof(floatData));
+    kStream.m_pkOstr->Write(&m_fValue, sizeof(m_fValue));
 }
 
 // @f4 0x141bd1520  gamebryo/corelibs/nimain/NiFloatExtraData.inl:18
@@ -195,10 +195,10 @@ public:
     NiFloatExtraData();
     virtual ~NiFloatExtraData();
 
-    uint32_t value;  // 18
+    uint32_t m_fValue;  // 18
 };
 
-NiFloatExtraData::NiFloatExtraData() : value(0)
+NiFloatExtraData::NiFloatExtraData() : m_fValue(0)
 {
 }
 }   // namespace ns_NiFloatExtraData_ctor

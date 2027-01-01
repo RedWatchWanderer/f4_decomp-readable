@@ -47,7 +47,7 @@ namespace ns_CombatDefs_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -59,11 +59,11 @@ bool CombatDefs_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -254,25 +254,25 @@ void CombatFlagsT_int_LoadGame(uint32_t* value, DataStream* apLoadGameBuffer)
 // @f4 0x1408ab040  game/ai/combat/CombatDefs.h:43
 // src: reasoned name. An object with a uint16_t field at +0x0.
 struct FieldHolder_u16_0 {
-    uint16_t field;  // 0
+    uint16_t Flags;  // 0
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
 uint16_t CombatFlagsT_short_QFlags(const FieldHolder_u16_0* holder)
 {
-    return holder->field;
+    return holder->Flags;
 }
 
 // @f4 0x1408ab050  game/ai/combat/CombatDefs.h:43
 // src: reasoned name. An object with a uint32_t field at +0x0.
 struct FieldHolder_u32_0 {
-    uint32_t field;  // 0
+    uint32_t Flags;  // 0
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
 uint32_t CombatFlagsT_int_QFlags(const FieldHolder_u32_0* holder)
 {
-    return holder->field;
+    return holder->Flags;
 }
 
 // @f4 0x1408ab060  game/ai/combat/CombatDefs.cpp:27

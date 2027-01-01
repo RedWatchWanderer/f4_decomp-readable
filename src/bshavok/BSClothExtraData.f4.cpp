@@ -503,18 +503,18 @@ class BSTBTreePolicy
 public:
     struct Node
     {
-        Entry* pEntries[6];   // 0x00
-        Node* pChildren[7];   // 0x30
-        unsigned int uiCount; // 0x68
+        Entry* Entries[6];   // 0x00
+        Node* pNodes[7];   // 0x30
+        unsigned int uiUsedEntries; // 0x68
     };
 
     template <class Functor>
     static BSContainer::ForEachResult IterateNode(const Node* apNode, const Functor& arFunctor)
     {
-        unsigned int uiCount = apNode->uiCount;
+        unsigned int uiCount = apNode->uiUsedEntries;
         if (uiCount) {
-            Entry* const* ppEntry = apNode->pEntries;
-            Node* const* ppChild = apNode->pChildren;
+            Entry* const* ppEntry = apNode->Entries;
+            Node* const* ppChild = apNode->pNodes;
             for (; uiCount; --uiCount, ++ppEntry, ++ppChild) {
                 if (*ppChild && BSTBTreePolicy_IterateNode_hkRefPtr(*ppChild, arFunctor) != BSContainer::kContinue)
                     return BSContainer::kStop;
@@ -631,9 +631,9 @@ extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(uns
 struct Array{BSTArrayHeapAllocator allocator;BSTArrayBase base;void BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_Clear(bool);void BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Clear(bool);};void BSTArrayBase_dtor(BSTArrayBase*);void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 struct World:hkReferencedObject{void hclBSWorld_RemoveClothInstances(Array*);};
 struct Table{void* unk00;unsigned long long kernel00,kernel08,kernel10,kernel18,kernel20;};void BSTScatterTableBase_KillTable_hkRefPtr(void*,void(*)(),bool);void BSTScatterTableKernel_NoOpFunctor_hkRefPtr();extern void* BSClothExtraData_vftable[];
-struct BSClothExtraData{void** vtable;unsigned long long unk08,unk10;Array clothData;Table skeletons;Array instances;World* world;void NiExtraData_dtor();void BSClothExtraData_dtor();};
+struct BSClothExtraData{void** vtable;unsigned long long unk08,m_kName;Array ClothDataA;Table SkeletonSet;Array ClothInstanceA;World* spClothWorld;void NiExtraData_dtor();void BSClothExtraData_dtor();};
 // src: PC_PDB_2019 0x141da6720
-void BSClothExtraData::BSClothExtraData_dtor(){vtable=BSClothExtraData_vftable;{Tag tag(0x32);if(world&&instances.base.size){world->hclBSWorld_RemoveClothInstances(&instances);if(world)world->Drop();world=0;}}if(world)world->Drop();world=0;instances.BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_Clear(true);BSTArrayBase_dtor(&instances.base);BSTArrayHeapAllocator_dtor(&instances.allocator);BSTScatterTableBase_KillTable_hkRefPtr(&skeletons.kernel00,BSTScatterTableKernel_NoOpFunctor_hkRefPtr,true);clothData.BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Clear(true);BSTArrayBase_dtor(&clothData.base);BSTArrayHeapAllocator_dtor(&clothData.allocator);NiExtraData_dtor();}
+void BSClothExtraData::BSClothExtraData_dtor(){vtable=BSClothExtraData_vftable;{Tag tag(0x32);if(spClothWorld&&ClothInstanceA.base.size){spClothWorld->hclBSWorld_RemoveClothInstances(&ClothInstanceA);if(spClothWorld)spClothWorld->Drop();spClothWorld=0;}}if(spClothWorld)spClothWorld->Drop();spClothWorld=0;ClothInstanceA.BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_Clear(true);BSTArrayBase_dtor(&ClothInstanceA.base);BSTArrayHeapAllocator_dtor(&ClothInstanceA.allocator);BSTScatterTableBase_KillTable_hkRefPtr(&SkeletonSet.kernel00,BSTScatterTableKernel_NoOpFunctor_hkRefPtr,true);ClothDataA.BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Clear(true);BSTArrayBase_dtor(&ClothDataA.base);BSTArrayHeapAllocator_dtor(&ClothDataA.allocator);NiExtraData_dtor();}
 }   // namespace ns_BSClothExtraData_dtor
 
 // @f4 0x141da6890  bshavok/BSClothExtraData.cpp:169
@@ -644,7 +644,7 @@ namespace ns_BSClothExtraData_CreateInstance {
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 class NiTransform {
 public:
-  NiMatrix3 rotate;
+  NiMatrix3 m_Rotate;
   __m128 translateAndScale;
 };
 extern void NiQuaternion_FromRotation(NiQuaternion *, const NiMatrix3 &);
@@ -673,9 +673,9 @@ public:
   int count;
 };
 struct InstantiationInput {
-  void *methods;
+  void *m_clothInstance;
   NiAVObject *pRoot3d;
-  const void *skeletonSet;
+  const void *rSkeletonSet;
   NiTransform InitialTransform;
 };
 struct InstantiationOutput {
@@ -772,7 +772,7 @@ bool BSClothExtraData::CreateInstance(NiAVObject &arCloth3d,
   if (!ClothInstanceA.count.size) {
     for (auto cloth : ClothDataA) {
       NiQuaternion rotation;
-      NiQuaternion_FromRotation(&rotation, arRootTransf.rotate);
+      NiQuaternion_FromRotation(&rotation, arRootTransf.m_Rotate);
       hkQsTransformf clothTransf;
       clothTransf.m_rotation.m_vec(0) = rotation.x;
       clothTransf.m_rotation.m_vec(1) = rotation.y;
@@ -1002,25 +1002,25 @@ struct hkReferencedObject {
     virtual void getClassType();
     virtual void DeleteThis(); // +0x18
 
-    volatile long m_refAndFlags; // +0x08 (low 16 = refcount, high 16 = memSizeAndFlags)
+    volatile long m_memSizeAndRefCount; // +0x08 (low 16 = refcount, high 16 = memSizeAndFlags)
 
     __forceinline void addReference() {
-        if (*((uint16_t*)&m_refAndFlags + 1) != 0) {
+        if (*((uint16_t*)&m_memSizeAndRefCount + 1) != 0) {
             long cur, next;
             do {
-                cur = m_refAndFlags;
+                cur = m_memSizeAndRefCount;
                 next = cur ^ (((cur + 1) ^ cur) & 0xFFFF);
-            } while (_InterlockedCompareExchange(&m_refAndFlags, next, cur) != cur);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, next, cur) != cur);
         }
     }
 
     __forceinline void removeReference() {
-        if (*((uint16_t*)&m_refAndFlags + 1) != 0) {
+        if (*((uint16_t*)&m_memSizeAndRefCount + 1) != 0) {
             long cur, next;
             do {
-                cur = m_refAndFlags;
+                cur = m_memSizeAndRefCount;
                 next = cur ^ (((cur - 1) ^ cur) & 0xFFFF);
-            } while (_InterlockedCompareExchange(&m_refAndFlags, next, cur) != cur);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, next, cur) != cur);
             if ((uint16_t)next == 0) {
                 DeleteThis();
             }
@@ -1029,58 +1029,58 @@ struct hkReferencedObject {
 };
 
 struct Str {
-    void* ptr;
+    void* m_stringAndFlag;
     __forceinline Str() {}
     __forceinline Str(const Str& o) { hkStringPtr_ctor_2(this, &o); }
     __forceinline ~Str() { hkStringPtr_dtor(this); }
 };
 
-struct RefPtr {
-    hkReferencedObject* ptr;
-    __forceinline RefPtr() {}
-    __forceinline RefPtr(const RefPtr& o) {
-        if (o.ptr) o.ptr->addReference();
-        ptr = o.ptr;
+struct hkRefVariant {
+    hkReferencedObject* m_pntr;
+    __forceinline hkRefVariant() {}
+    __forceinline hkRefVariant(const hkRefVariant& o) {
+        if (o.m_pntr) o.m_pntr->addReference();
+        m_pntr = o.m_pntr;
     }
-    __forceinline ~RefPtr() {
-        if (ptr) ptr->removeReference();
-        ptr = 0;
+    __forceinline ~hkRefVariant() {
+        if (m_pntr) m_pntr->removeReference();
+        m_pntr = 0;
     }
 };
 
-struct Entry {
-    Str a;
-    Str b;
-    RefPtr ref;
-    __forceinline Entry() {}
-    __forceinline Entry(const Entry& o) : a(o.a), b(o.b), ref(o.ref) {}
-    __forceinline ~Entry() {}
+struct hkRootLevelContainer_NamedVariant {
+    Str m_name;
+    Str m_className;
+    hkRefVariant m_variant;
+    __forceinline hkRootLevelContainer_NamedVariant() {}
+    __forceinline hkRootLevelContainer_NamedVariant(const hkRootLevelContainer_NamedVariant& o) : m_name(o.m_name), m_className(o.m_className), m_variant(o.m_variant) {}
+    __forceinline ~hkRootLevelContainer_NamedVariant() {}
 };
 
-Entry* hkRootLevelContainer_NamedVariant_ctor_char(Entry* dst, void* p1, void* p2, void* p3);
+hkRootLevelContainer_NamedVariant* hkRootLevelContainer_NamedVariant_ctor_char(hkRootLevelContainer_NamedVariant* dst, void* p1, void* p2, void* p3);
 
-struct Arr {
-    Entry* m_data;
+struct hkRootLevelContainer {
+    hkRootLevelContainer_NamedVariant* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
 struct Ctx {
-    Arr* arr;
+    hkRootLevelContainer* rootContainer;
 };
 
 int32_t BSClothExtraData_lambda_044ceb00_operator_call(Ctx* ctx, void* pclothData)
 {
     void* name = hclClothData_staticClass(ctx);
-    Entry tmp;
-    Entry* src = hkRootLevelContainer_NamedVariant_ctor_char(&tmp, 0, pclothData, name);
-    Arr* arr = ctx->arr;
+    hkRootLevelContainer_NamedVariant tmp;
+    hkRootLevelContainer_NamedVariant* src = hkRootLevelContainer_NamedVariant_ctor_char(&tmp, 0, pclothData, name);
+    hkRootLevelContainer* arr = ctx->rootContainer;
     if (arr->m_size == (arr->m_capacityAndFlags & 0x3FFFFFFF)) {
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, sizeof(Entry));
+        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, sizeof(hkRootLevelContainer_NamedVariant));
     }
-    Entry* dst = &arr->m_data[arr->m_size];
+    hkRootLevelContainer_NamedVariant* dst = &arr->m_data[arr->m_size];
     if (dst) {
-        new (dst) Entry(*src);
+        new (dst) hkRootLevelContainer_NamedVariant(*src);
     }
     arr->m_size++;
     return BSContainer::Continue;
@@ -1102,25 +1102,25 @@ struct hkReferencedObject {
     virtual void getClassType();
     virtual void DeleteThis(); // +0x18
 
-    volatile long m_refAndFlags; // +0x08 (low 16 = refcount, high 16 = memSizeAndFlags)
+    volatile long m_memSizeAndRefCount; // +0x08 (low 16 = refcount, high 16 = memSizeAndFlags)
 
     __forceinline void addReference() {
-        if (*((uint16_t*)&m_refAndFlags + 1) != 0) {
+        if (*((uint16_t*)&m_memSizeAndRefCount + 1) != 0) {
             long cur, next;
             do {
-                cur = m_refAndFlags;
+                cur = m_memSizeAndRefCount;
                 next = cur ^ (((cur + 1) ^ cur) & 0xFFFF);
-            } while (_InterlockedCompareExchange(&m_refAndFlags, next, cur) != cur);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, next, cur) != cur);
         }
     }
 
     __forceinline void removeReference() {
-        if (*((uint16_t*)&m_refAndFlags + 1) != 0) {
+        if (*((uint16_t*)&m_memSizeAndRefCount + 1) != 0) {
             long cur, next;
             do {
-                cur = m_refAndFlags;
+                cur = m_memSizeAndRefCount;
                 next = cur ^ (((cur - 1) ^ cur) & 0xFFFF);
-            } while (_InterlockedCompareExchange(&m_refAndFlags, next, cur) != cur);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, next, cur) != cur);
             if ((uint16_t)next == 0) {
                 DeleteThis();
             }
@@ -1129,58 +1129,58 @@ struct hkReferencedObject {
 };
 
 struct Str {
-    void* ptr;
+    void* m_stringAndFlag;
     __forceinline Str() {}
     __forceinline Str(const Str& o) { hkStringPtr_ctor_2(this, &o); }
     __forceinline ~Str() { hkStringPtr_dtor(this); }
 };
 
-struct RefPtr {
-    hkReferencedObject* ptr;
-    __forceinline RefPtr() {}
-    __forceinline RefPtr(const RefPtr& o) {
-        if (o.ptr) o.ptr->addReference();
-        ptr = o.ptr;
+struct hkRefVariant {
+    hkReferencedObject* m_pntr;
+    __forceinline hkRefVariant() {}
+    __forceinline hkRefVariant(const hkRefVariant& o) {
+        if (o.m_pntr) o.m_pntr->addReference();
+        m_pntr = o.m_pntr;
     }
-    __forceinline ~RefPtr() {
-        if (ptr) ptr->removeReference();
-        ptr = 0;
+    __forceinline ~hkRefVariant() {
+        if (m_pntr) m_pntr->removeReference();
+        m_pntr = 0;
     }
 };
 
-struct Entry {
-    Str a;
-    Str b;
-    RefPtr ref;
-    __forceinline Entry() {}
-    __forceinline Entry(const Entry& o) : a(o.a), b(o.b), ref(o.ref) {}
-    __forceinline ~Entry() {}
+struct hkRootLevelContainer_NamedVariant {
+    Str m_name;
+    Str m_className;
+    hkRefVariant m_variant;
+    __forceinline hkRootLevelContainer_NamedVariant() {}
+    __forceinline hkRootLevelContainer_NamedVariant(const hkRootLevelContainer_NamedVariant& o) : m_name(o.m_name), m_className(o.m_className), m_variant(o.m_variant) {}
+    __forceinline ~hkRootLevelContainer_NamedVariant() {}
 };
 
-Entry* hkRootLevelContainer_NamedVariant_ctor_char(Entry* dst, void* p1, void* p2, void* p3);
+hkRootLevelContainer_NamedVariant* hkRootLevelContainer_NamedVariant_ctor_char(hkRootLevelContainer_NamedVariant* dst, void* p1, void* p2, void* p3);
 
-struct Arr {
-    Entry* m_data;
+struct hkRootLevelContainer {
+    hkRootLevelContainer_NamedVariant* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
 struct Ctx {
-    Arr* arr;
+    hkRootLevelContainer* rootContainer;
 };
 
 int32_t BSClothExtraData_lambda_aad48b3b_operator_call(Ctx* ctx, void* pskeleton)
 {
     void* name = hkaSkeleton_staticClass(ctx);
-    Entry tmp;
-    Entry* src = hkRootLevelContainer_NamedVariant_ctor_char(&tmp, 0, pskeleton, name);
-    Arr* arr = ctx->arr;
+    hkRootLevelContainer_NamedVariant tmp;
+    hkRootLevelContainer_NamedVariant* src = hkRootLevelContainer_NamedVariant_ctor_char(&tmp, 0, pskeleton, name);
+    hkRootLevelContainer* arr = ctx->rootContainer;
     if (arr->m_size == (arr->m_capacityAndFlags & 0x3FFFFFFF)) {
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, sizeof(Entry));
+        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, sizeof(hkRootLevelContainer_NamedVariant));
     }
-    Entry* dst = &arr->m_data[arr->m_size];
+    hkRootLevelContainer_NamedVariant* dst = &arr->m_data[arr->m_size];
     if (dst) {
-        new (dst) Entry(*src);
+        new (dst) hkRootLevelContainer_NamedVariant(*src);
     }
     arr->m_size++;
     return BSContainer::Continue;

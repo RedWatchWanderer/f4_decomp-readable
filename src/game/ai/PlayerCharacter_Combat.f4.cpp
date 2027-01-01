@@ -292,7 +292,7 @@ private:
     ContextBlock256 actorBlock3;
     ContextBlock256 actorBlock4;
     ContextBlock256 actorBlock5;
-    uint64_t actorTail0, actorTail1, actorTail2, actorTail3, actorTail4;
+    uint64_t actorTail0, pPendingUnregistersA_pBuffer, actorTail2, actorTail3, actorTail4;
     BSSpinLock ActorToDisplayOnHUDLock;
     ContextBlock256 midBlock0;
     ContextBlock256 midBlock1;
@@ -301,7 +301,7 @@ private:
     ContextBlock256 midBlock4;
     ContextBlock256 midBlock5;
     ContextBlock64 midTail0;
-    uint64_t midTail1, midTail2;
+    uint64_t spTargeted3D, pCombatGroup;
     ActorHandleArray ActorsToDisplayOnTheHUDArray;
 };
 
@@ -359,11 +359,11 @@ public:
   RefHandle GetHandle();
 };
 class TESAmmo;
-class WeaponInstance;
+class BGSObjectInstanceT_TESObjectWEAP;
 class Actor : public TESObjectREFR {
 public:
   TESAmmo *GetCurrentAmmo(BGSEquipIndex) const;
-  WeaponInstance GetCurrentWeapon(BGSEquipIndex) const;
+  BGSObjectInstanceT_TESObjectWEAP GetCurrentWeapon(BGSEquipIndex) const;
 };
 
 template <class T> class NiPointer {
@@ -443,12 +443,12 @@ struct TBO_InstanceData {
 };
 class BGSProjectile;
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
-class WeaponInstance {
+class BGSObjectInstanceT_TESObjectWEAP {
 public:
-  TESObjectWEAP *object;
-  TBO_InstanceData *data;
-  ~WeaponInstance() {
-    TBO_InstanceData *old = data;
+  TESObjectWEAP *pObject;
+  TBO_InstanceData *spInstanceData;
+  ~BGSObjectInstanceT_TESObjectWEAP() {
+    TBO_InstanceData *old = spInstanceData;
     if (old && !_InterlockedDecrement(&old->uiRefCount))
       delete old;
   }
@@ -459,8 +459,8 @@ class TESAmmo;
 class BGSProjectile {
 public:
   char form[0xc0];
-  unsigned flags;
-  bool isHoming() const { return ((flags >> 13) & 1) != 0; }
+  unsigned Data_iFlags;
+  bool isHoming() const { return ((Data_iFlags >> 13) & 1) != 0; }
 };
 extern BGSProjectile *TESObjectWEAP_GetProjectile(const TESObjectWEAP *, const TESAmmo *,
                                     const TBO_InstanceData *);
@@ -488,12 +488,12 @@ public:
 };
 // src: PC_PDB_2019 0x140efd1b0
 void PlayerCharacter::UpdateHomingTargetActor() {
-  WeaponInstance weapon = GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+  BGSObjectInstanceT_TESObjectWEAP weapon = GetCurrentWeapon(BGSEquipIndex_DEFAULT);
   bool homing;
-  if (weapon.object) {
-    TBO_InstanceData *data = weapon.data;
+  if (weapon.pObject) {
+    TBO_InstanceData *data = weapon.spInstanceData;
     TESAmmo *ammo = GetCurrentAmmo(BGSEquipIndex_DEFAULT);
-    BGSProjectile *pweapProjectile = TESObjectWEAP_GetProjectile(weapon.object, ammo, data);
+    BGSProjectile *pweapProjectile = TESObjectWEAP_GetProjectile(weapon.pObject, ammo, data);
     homing = pweapProjectile && pweapProjectile->isHoming();
   } else
     homing = false;

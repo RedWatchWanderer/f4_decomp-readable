@@ -506,7 +506,7 @@ class BSTObjectArena : public TAllocator
 public:
     struct Page
     {
-        T kValues[N];
+        T cBuffer[N];
         Page* pNext;
     };
 
@@ -523,7 +523,7 @@ public:
             {
                 pPage = pPage->pNext;
                 if (pPage)
-                    pValue = pPage->kValues;
+                    pValue = pPage->cBuffer;
             }
             return *this;
         }
@@ -536,7 +536,7 @@ public:
         Page* pPage;
     };
 
-    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), uiSize(0) {}
+    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
     ~BSTObjectArena();
 
     iterator begin() { return pCurrHeadPos == pCurrAddPos ? end() : iterator(pHead ? pCurrHeadPos : 0, pHead); }
@@ -545,7 +545,7 @@ public:
     {
         T* pEnd = pCurrAddPos;
         if (pCurr && pEnd >= reinterpret_cast<T*>(&pCurr->pNext) && pCurr->pNext)
-            pEnd = pCurr->pNext->kValues;
+            pEnd = pCurr->pNext->cBuffer;
         return iterator(pEnd, 0);
     }
 
@@ -581,12 +581,12 @@ public:
             {
                 pCurr = 0;
             }
-            pCurrAddPos = pCurr->kValues;
+            pCurrAddPos = pCurr->cBuffer;
             if (!pCurrHeadPos)
                 pCurrHeadPos = pCurrAddPos;
         }
         T* pSlot = pCurrAddPos;
-        ++uiSize;
+        ++Size;
         ++pCurrAddPos;
         if (pSlot)
             new (pSlot) T(aValue);
@@ -598,7 +598,7 @@ public:
     Page* pAvail;
     T* pCurrAddPos;
     T* pCurrHeadPos;
-    unsigned int uiSize;
+    unsigned int Size;
 };
 namespace BSScript
 {
@@ -642,18 +642,18 @@ namespace BSScript
 
     public:
 
-        uint64_t varType;
-        uint64_t value;
+        uint64_t VarType;
+        uint64_t uiValue;
     };
 
     // class StackFrame: the previous frame and the self variable
     class StackFrame
     {
     public:
-        uint64_t unk00;
-        StackFrame* pPrevious;
-        uint64_t unk10;
-        uint64_t unk18;
+        uint64_t rkParent;
+        StackFrame* pPreviousFrame;
+        uint64_t pOwningFunction;
+        uint64_t pOwningObjectType;
         uint64_t unk20;
         Variable kSelf;
     };
@@ -668,8 +668,8 @@ namespace BSScript
         void IncRef() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
 
         uint32_t unk04;
-        uint64_t unk08;
-        uint64_t unk10;
+        uint64_t rkPolicy;
+        uint64_t pProfilePolicy;
         uint64_t unk18;
         uint64_t unk20;
         uint64_t unk28;
@@ -682,14 +682,14 @@ namespace BSScript
         uint32_t unk5c;
         StackFrame* pTop;
         uint64_t unk68;
-        uint64_t unk70;
-        uint64_t unk78;
+        uint64_t kReturnValue_VarType;
+        uint64_t kReturnValue_uiValue;
         unsigned int uiStackID;
-        uint32_t unk84;
+        uint32_t eStackType;
         BSTSmartPointer<Internal::CodeTasklet, BSTSmartPointerIntrusiveRefCount> spOwningTasklet;
-        uint64_t unk90;
-        uint64_t unk98;
-        BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> spNextStack;
+        uint64_t kCallback;
+        uint64_t kObjToUnbind;
+        BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> kNextStack;
     };
 
     // class Struct, the base, ClearRefVariables and the destructor
@@ -743,8 +743,8 @@ namespace BSScript
             FunctionMessage() : eType(0) {}
 
             uint32_t eType;
-            BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> spStack;
-            BSTSmartPointer<IFuncCallQuery, BSTSmartPointerIntrusiveRefCount> spFuncQuery;
+            BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> pStack;
+            BSTSmartPointer<IFuncCallQuery, BSTSmartPointerIntrusiveRefCount> pFuncQuery;
         };
 
         // struct SuspendedStack, members; the size, 0x10
@@ -1104,7 +1104,7 @@ bool BSScript::Internal::VirtualMachine::LoadStacks(const BSStorage& akStorage, 
                     const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>& spObject = pFrame->kSelf.AsObjectReference();
                     if (spObject)
                         spObject->UnlockForRunning(spStack.get());
-                    pFrame = pFrame->pPrevious;
+                    pFrame = pFrame->pPreviousFrame;
                     spStack->PopFrame();
                 }
                 kcurStack = kAllRunningStacks.erase(kcurStack);

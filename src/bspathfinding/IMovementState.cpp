@@ -74,16 +74,16 @@ struct NiPoint4 {
   float x, y, z, w;
 };
 struct __declspec(align(16)) NiMatrix3 {
-  NiPoint4 rows[3];
+  NiPoint4 m_pEntry[3];
   bool ToEulerAnglesZXY(float &, float &, float &) const;
   void FromEulerAnglesZXY(float z, float x, float y);
   PackedBasis multiply(const NiMatrix3 &base) const {
     PackedBasis result;
-    PackedRow baseX = _mm_load_ps(&base.rows[0].x);
-    PackedRow baseY = _mm_load_ps(&base.rows[1].x);
-    PackedRow baseZ = _mm_load_ps(&base.rows[2].x);
-    PackedRow rowX = _mm_load_ps(&rows[0].x);
-    PackedRow rowY = _mm_load_ps(&rows[1].x);
+    PackedRow baseX = _mm_load_ps(&base.m_pEntry[0].x);
+    PackedRow baseY = _mm_load_ps(&base.m_pEntry[1].x);
+    PackedRow baseZ = _mm_load_ps(&base.m_pEntry[2].x);
+    PackedRow rowX = _mm_load_ps(&m_pEntry[0].x);
+    PackedRow rowY = _mm_load_ps(&m_pEntry[1].x);
     PackedRow splatxx = rowX.splat<0>();
     PackedRow splatxy = rowX.splat<1>();
     PackedRow splatxz = rowX.splat<2>();
@@ -95,7 +95,7 @@ struct __declspec(align(16)) NiMatrix3 {
     PackedRow yy = baseY * rowY.splat<1>();
     PackedRow yz = baseZ * rowY.splat<2>();
     result.y = _mm_add_ps(_mm_add_ps(yx.lanes, yy.lanes), yz.lanes);
-    PackedRow rowZ = _mm_load_ps(&rows[2].x);
+    PackedRow rowZ = _mm_load_ps(&m_pEntry[2].x);
     PackedRow zx = baseX * rowZ.splat<0>();
     PackedRow zy = baseY * rowZ.splat<1>();
     PackedRow zz = baseZ * rowZ.splat<2>();
@@ -103,18 +103,18 @@ struct __declspec(align(16)) NiMatrix3 {
     return result;
   }
   void set(const PackedBasis &basis) {
-    rows[0].x = basis.x.lanes.m128_f32[0];
-    rows[0].y = basis.x.lanes.m128_f32[1];
-    rows[0].z = basis.x.lanes.m128_f32[2];
-    rows[0].w = basis.x.lanes.m128_f32[3];
-    rows[1].x = basis.y.lanes.m128_f32[0];
-    rows[1].y = basis.y.lanes.m128_f32[1];
-    rows[1].z = basis.y.lanes.m128_f32[2];
-    rows[1].w = basis.y.lanes.m128_f32[3];
-    rows[2].x = basis.z.lanes.m128_f32[0];
-    rows[2].y = basis.z.lanes.m128_f32[1];
-    rows[2].z = basis.z.lanes.m128_f32[2];
-    rows[2].w = basis.z.lanes.m128_f32[3];
+    m_pEntry[0].x = basis.x.lanes.m128_f32[0];
+    m_pEntry[0].y = basis.x.lanes.m128_f32[1];
+    m_pEntry[0].z = basis.x.lanes.m128_f32[2];
+    m_pEntry[0].w = basis.x.lanes.m128_f32[3];
+    m_pEntry[1].x = basis.y.lanes.m128_f32[0];
+    m_pEntry[1].y = basis.y.lanes.m128_f32[1];
+    m_pEntry[1].z = basis.y.lanes.m128_f32[2];
+    m_pEntry[1].w = basis.y.lanes.m128_f32[3];
+    m_pEntry[2].x = basis.z.lanes.m128_f32[0];
+    m_pEntry[2].y = basis.z.lanes.m128_f32[1];
+    m_pEntry[2].z = basis.z.lanes.m128_f32[2];
+    m_pEntry[2].w = basis.z.lanes.m128_f32[3];
   }
 };
 
@@ -168,7 +168,7 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -179,24 +179,24 @@ struct IMovementState {
     virtual void DoGetNumericID();
     virtual void DoGetPathingLocation();
     virtual void DoGetLocation();
-    virtual void DoGetEulerAngles(Vec3*);
+    virtual void DoGetEulerAngles(NiPoint3*);
     virtual float DoGetMovementSpeed();
     virtual void DoGetAnimationSpeed();
     virtual void DoGetCurrentSpeed();
     virtual void DoGetRotationSpeed();
-    virtual void DoGetMovementRotation(Vec3*);
+    virtual void DoGetMovementRotation(NiPoint3*);
     float GetMovementHeading();
 };
 
 float IMovementState::GetMovementHeading() {
-    Vec3 movementAngle;
+    NiPoint3 movementAngle;
     movementAngle.x = NiPoint3_ZERO;
     movementAngle.y = NiPoint3_ZERO_y;
     movementAngle.z = NiPoint3_ZERO_z;
     if (DoGetMovementSpeed() >= 5.0f) {
         DoGetMovementRotation(&movementAngle);
     }
-    Vec3 eulerAngle;
+    NiPoint3 eulerAngle;
     DoGetEulerAngles(&eulerAngle);
     return eulerAngle.z + movementAngle.z;
 }
@@ -204,7 +204,7 @@ float IMovementState::GetMovementHeading() {
 
 // @f4 0x1424cb5b0  bspathfinding/IMovementState.cpp:30
 namespace ns_IMovementState_GetRotation {
-struct Point {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -215,7 +215,7 @@ struct IMovementState {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void GetPoint(Point* point);
+    virtual void GetPoint(NiPoint3* point);
     void GetRotation(void* target);
 };
 
@@ -224,7 +224,7 @@ void MovementUtils_ComputeRotationFromEulerAngles(float z, float x, float y, voi
 // Reads the object's point (its fifth virtual function) and hands z, x and y with the target to MovementUtils_ComputeRotationFromEulerAngles.
 void IMovementState::GetRotation(void* arRetRotation)
 {
-    Point euler;
+    NiPoint3 euler;
     GetPoint(&euler);
     MovementUtils_ComputeRotationFromEulerAngles(euler.z, euler.x, euler.y, arRetRotation);
 }
@@ -243,8 +243,8 @@ public:
 };
 
 struct NiTransform {
-    unsigned char prefix[0x30];
-    float position[3];
+    unsigned char m_Rotate[0x30];
+    float m_Translate[3];
     float m_fScale;
 };
 
@@ -254,7 +254,7 @@ void MovementUtils_ComputeRotationFromEulerAngles(float first, float second, flo
 void IMovementState_GetTransform(IMovementState* source, NiTransform* arRetTransform)
 {
     float direction[3];
-    source->DoGetLocation(arRetTransform->position);
+    source->DoGetLocation(arRetTransform->m_Translate);
     source->DoGetEulerAngles(direction);
     MovementUtils_ComputeRotationFromEulerAngles(direction[2], direction[0], direction[1], arRetTransform);
     arRetTransform->m_fScale = 1.0f;
@@ -344,12 +344,12 @@ void IMovementState::GetCCTransform(NiTransform* arRetTransform)
 
 // @f4 0x1424cb710  bspathfinding/IMovementState.cpp:125
 namespace ns_IMovementState_GetMinSpeed {
-struct MovementSpeedData {
-    float speeds[28];
+struct Movement_MaxSpeeds {
+    float Speeds[28];
 
-    MovementSpeedData() {
+    Movement_MaxSpeeds() {
         for (int i = 0; i < 28; ++i) {
-            speeds[i] = 0.0f;
+            Speeds[i] = 0.0f;
         }
     }
 };
@@ -365,7 +365,7 @@ struct IMovementState {
     virtual void DoGetCurrentSpeed();
     virtual void DoGetRotationSpeed();
     virtual void DoGetMovementRotation();
-    virtual bool DoGetMovementSpeeds(MovementSpeedData& outData) const;
+    virtual bool DoGetMovementSpeeds(Movement_MaxSpeeds& outData) const;
 
     float GetMinSpeed() const;
 };
@@ -373,9 +373,9 @@ struct IMovementState {
 // src: PC_PDB_2019 0x1424cb710
 float IMovementState::GetMinSpeed() const
 {
-    MovementSpeedData maxSpeeds;
+    Movement_MaxSpeeds maxSpeeds;
     if (DoGetMovementSpeeds(maxSpeeds)) {
-        return maxSpeeds.speeds[9];
+        return maxSpeeds.Speeds[9];
     }
     return 0.0f;
 }
@@ -383,10 +383,10 @@ float IMovementState::GetMinSpeed() const
 
 // @f4 0x1424cb760  bspathfinding/IMovementState.cpp:139
 namespace ns_IMovementState_GetMaxSpeed {
-struct MovementSpeeds
+struct Movement_MaxSpeeds
 {
-    float values[28];
-    MovementSpeeds() { for (int i = 0; i < 28; i++) values[i] = 0.0f; }
+    float Speeds[28];
+    Movement_MaxSpeeds() { for (int i = 0; i < 28; i++) Speeds[i] = 0.0f; }
 };
 
 class IMovementInterface
@@ -402,7 +402,7 @@ public:
     virtual void DoGetCurrentSpeed();
     virtual void DoGetRotationSpeed();
     virtual void DoGetMovementRotation();
-    virtual bool GetMaxSpeeds(MovementSpeeds& speeds) const;   // 0x50
+    virtual bool GetMaxSpeeds(Movement_MaxSpeeds& speeds) const;   // 0x50
 };
 
 struct IMovementState : IMovementInterface
@@ -413,9 +413,9 @@ struct IMovementState : IMovementInterface
 // src: PC_PDB_2019 0x1424cb760
 float IMovementState::GetMaxSpeed() const
 {
-    MovementSpeeds maxSpeeds;
+    Movement_MaxSpeeds maxSpeeds;
     if (GetMaxSpeeds(maxSpeeds))
-        return maxSpeeds.values[10];
+        return maxSpeeds.Speeds[10];
     return 0.0f;
 }
 }   // namespace ns_IMovementState_GetMaxSpeed
@@ -564,9 +564,9 @@ namespace Movement {
         MaxSpeeds() {
             for (unsigned direction = 0; direction < 7; ++direction)
                 for (unsigned gait = 0; gait < 4; ++gait)
-                    speed[direction][gait] = 0.0f;
+                    Speeds[direction][gait] = 0.0f;
         }
-        float speed[7][4];
+        float Speeds[7][4];
     };
 }
 
@@ -593,8 +593,8 @@ bool IMovementState::CanMoveBackwards() const
 {
     Movement::MaxSpeeds maxSpeeds;
     return DoGetCurrentMaxSpeeds(maxSpeeds) &&
-        (maxSpeeds.speed[Movement::MaxSpeeds::backwards][Movement::MaxSpeeds::walk] >= 5.0f ||
-         maxSpeeds.speed[Movement::MaxSpeeds::backwards][Movement::MaxSpeeds::run] >= 5.0f);
+        (maxSpeeds.Speeds[Movement::MaxSpeeds::backwards][Movement::MaxSpeeds::walk] >= 5.0f ||
+         maxSpeeds.Speeds[Movement::MaxSpeeds::backwards][Movement::MaxSpeeds::run] >= 5.0f);
 }
 }   // namespace ns_IMovementState_CanMoveBackwards
 
@@ -672,7 +672,7 @@ bool IMovementState::CanMoveVertical()
 // @f4 0x1424cbbc0  bspathfinding/IMovementState.cpp:305
 namespace ns_IMovementState_NormalizeSpeed {
 struct MaxSpeeds {
-    uint32_t unk00[0x1c];
+    uint32_t Speeds[0x1c];
 };
 
 struct IMovementState {
@@ -696,7 +696,7 @@ float IMovementState::NormalizeSpeed(float afSpeed)
 {
     MaxSpeeds maxSpeeds;
     for (uint32_t i = 0; i < 0x1c; ++i)
-        maxSpeeds.unk00[i] = 0;
+        maxSpeeds.Speeds[i] = 0;
 
     if (DoGetCurrentMaxSpeeds(&maxSpeeds))
         return MovementUtils_NormalizeSpeed(afSpeed, &maxSpeeds);
@@ -711,7 +711,7 @@ float IMovementState::NormalizeSpeed(float afSpeed)
 
 struct CurveInfo
 {
-    unsigned int data[0x1c];
+    unsigned int Speeds[0x1c];
 };
 
 float MovementUtils_DenormalizeSpeed(float a_time, CurveInfo* a_info, bool a_mode);
@@ -758,7 +758,7 @@ public:
 float CurveSource::IMovementState_DenormalizeSpeed(float afSpeed)
 {
     CurveInfo info;
-    __stosd(reinterpret_cast<unsigned long*>(info.data), 0, 0x1c);
+    __stosd(reinterpret_cast<unsigned long*>(info.Speeds), 0, 0x1c);
     float fretSpeed;
     if (GetCurveInfo(&info)) {
         fretSpeed = MovementUtils_DenormalizeSpeed(afSpeed, &info, GetMode());
@@ -780,7 +780,7 @@ struct IMovementState {
 
 
 struct MaxSpeeds {
-    uint32_t data[28];
+    uint32_t Speeds[28];
 };
 
 void MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed(float value, MaxSpeeds* scratch, NiPoint3* out);
@@ -789,7 +789,7 @@ void IMovementState_DenormalizeMaxRotationSpeed(IMovementState* self, float afSp
 {
     MaxSpeeds maxSpeeds;
     for (int i = 0; i < 28; i++) {
-        maxSpeeds.data[i] = 0;
+        maxSpeeds.Speeds[i] = 0;
     }
     arOutMaxRotationSpeed.x = NiPoint3_ZERO;
     arOutMaxRotationSpeed.y = NiPoint3_ZERO_y;
@@ -804,7 +804,7 @@ void IMovementState_DenormalizeMaxRotationSpeed(IMovementState* self, float afSp
 // @f4 0x1424cbd50  bspathfinding/IMovementState.cpp:343
 namespace ns_IMovementState_DenormalizeAcceleration {
 struct MaxSpeeds {
-    uint32_t unk00[0x1c];
+    uint32_t Speeds[0x1c];
 };
 
 struct IMovementState {
@@ -828,7 +828,7 @@ float IMovementState::DenormalizeAcceleration(float afAcceleration)
 {
     MaxSpeeds maxSpeeds;
     for (uint32_t i = 0; i < 0x1c; ++i)
-        maxSpeeds.unk00[i] = 0;
+        maxSpeeds.Speeds[i] = 0;
 
     if (DoGetCurrentMaxSpeeds(&maxSpeeds))
         return MovementUtils_DenormalizeAcceleration(afAcceleration, &maxSpeeds);
@@ -840,7 +840,7 @@ float IMovementState::DenormalizeAcceleration(float afAcceleration)
 namespace ns_IMovementState_NormalizeAngleAcceleration {
 struct MaxSpeeds
 {
-    uint32_t words[28];
+    uint32_t Speeds[28];
 };
 
 struct Target;
@@ -868,7 +868,7 @@ public:
 float IMovementState::IMovementState_NormalizeAngleAcceleration(float afAcceleration)
 {
     MaxSpeeds maxSpeeds;
-    for (int i = 0; i < 28; ++i) maxSpeeds.words[i] = 0;
+    for (int i = 0; i < 28; ++i) maxSpeeds.Speeds[i] = 0;
     if (Fill(&maxSpeeds))
         return MovementUtils_NormalizeAngleAcceleration(GetTarget(), afAcceleration, &maxSpeeds);
     return 0.0f;
@@ -881,8 +881,8 @@ namespace Movement
 {
 struct MaxSpeeds
 {
-    float values[28];
-    MaxSpeeds() { for (int i = 0; i < 28; i++) values[i] = 0.0f; }
+    float Speeds[28];
+    MaxSpeeds() { for (int i = 0; i < 28; i++) Speeds[i] = 0.0f; }
 };
 }
 

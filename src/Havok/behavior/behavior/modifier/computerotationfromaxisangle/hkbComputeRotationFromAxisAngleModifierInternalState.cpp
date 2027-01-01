@@ -55,7 +55,7 @@ void* hkbComputeRotationFromAxisAngleModifier::createInternalState()
 struct Source
 {
     uint8_t unk00[0x60];
-    __m128 value;
+    __m128 m_rotationOut;
 };
 
 struct Dest
@@ -66,19 +66,19 @@ struct Dest
 
 void hkbComputeRotationFromAxisAngleModifier_getInternalState(Source* src, Dest* dst)
 {
-    dst->value = src->value;
+    dst->value = src->m_rotationOut;
 }
 
 // @f4 0x141fcaaf0  Havok/behavior/behavior/modifier/computerotationfromaxisangle/hkbComputeRotationFromAxisAngleModifierInternalState.cpp:28
 struct Target
 {
     uint8_t unk00[0x60];
-    __m128 value;
+    __m128 m_rotationOut;
 };
 
 void hkbComputeRotationFromAxisAngleModifier_setInternalState(Target* target, const uint8_t* source)
 {
-    target->value = *reinterpret_cast<const __m128*>(source + 0x10);
+    target->m_rotationOut = *reinterpret_cast<const __m128*>(source + 0x10);
 }
 
 // @f4 0x141fcab00  Havok/behavior/behavior/modifier/computerotationfromaxisangle/hkbComputeRotationFromAxisAngleModifierInternalState.h:26

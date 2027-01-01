@@ -35,7 +35,7 @@ public:
 };
 
 // NiTArray<ImageSpaceEffectItem*> (Gamebryo array: base, max size, size, used size, grow-by).  src: reasoned (layout)
-struct ImageSpaceEffectItemArray {
+struct NiTPrimitiveArray_ImageSpaceEffectParam_ptr {
     void SetAt(uint16_t index, ImageSpaceEffectParam* element)
     {
         if (index >= m_usSize) {
@@ -58,10 +58,10 @@ struct ImageSpaceEffectItemArray {
 };
 
 // ImageSpaceEffectMap over its ImageSpaceEffect base.  src: RTTI
-struct ImageSpaceEffectMap_Object {
+struct ImageSpaceEffectMap {
     const void* const* vtable;
     uint8_t base[0x20];
-    ImageSpaceEffectItemArray items;
+    NiTPrimitiveArray_ImageSpaceEffectParam_ptr pEffectParamList;
 };
 
 // vtable of ImageSpaceEffectMap (src: RTTI)
@@ -70,12 +70,12 @@ extern const void* const ImageSpaceEffectMap_vftable[];
 void ImageSpaceEffect_dtor(void* effect);
 
 // src: RTTI (ImageSpaceEffectMap vtable): its destructor
-void DestroyImageSpaceEffectMap(ImageSpaceEffectMap_Object* effect)
+void DestroyImageSpaceEffectMap(ImageSpaceEffectMap* effect)
 {
     effect->vtable = ImageSpaceEffectMap_vftable;
-    if (ImageSpaceEffectParam* item = effect->items.m_pBase[0]) {
+    if (ImageSpaceEffectParam* item = effect->pEffectParamList.m_pBase[0]) {
         delete item;
-        effect->items.SetAt(0, nullptr);
+        effect->pEffectParamList.SetAt(0, nullptr);
     }
     ImageSpaceEffect_dtor(effect);
 }
@@ -93,13 +93,13 @@ struct ImageSpaceEffectMapView {
     void* vtable;
     void* unk08;
     void* unk10;
-    void* unk18;
+    void* pEffectList_m_pBase;
     void* unk20;
     void* unk28;
-    void** shaders;           // 30 the effect's shader list (first entry used)
+    void** pEffectParamList_m_pBase;           // 30 the effect's shader list (first entry used)
     void* unk38;
     void* unk40;
-    MapEffectInput* input;    // 48
+    MapEffectInput* pTextures_m_pBase;    // 48
 };
 
 void ImageSpaceTexture_GetDimensions(void* texture, int* width, int* height);  // the texture's size in pixels
@@ -110,10 +110,10 @@ void ImageSpaceShaderParam_SetPixelConstant_2(void* shader, int index, float x, 
 // (the effect parameters the slot is given) is not used here.
 bool ImageSpaceEffectMap_UpdateParams(ImageSpaceEffectMapView* effect, void* parameters)
 {
-    void* pparam = effect->shaders[0];
+    void* pparam = effect->pEffectParamList_m_pBase[0];
     int width;
     int iheight;
-    ImageSpaceTexture_GetDimensions(effect->input->texture, &width, &iheight);
+    ImageSpaceTexture_GetDimensions(effect->pTextures_m_pBase->texture, &width, &iheight);
     ImageSpaceShaderParam_SetPixelConstant_2(pparam, 0, 1.0f / (float)width, 1.0f / (float)iheight, 0.0f, 0.0f);
     return true;
 }
@@ -154,11 +154,11 @@ public:
 };
 struct Object {
     char pad00[0x18];
-    Target** target;  // 18
+    Target** pEffectList_m_pBase;  // 18
 };
 
 // Calls slot 8 of the object behind the pointer at +0x18.
 void ImageSpaceEffectMap_IsActive(Object* object)
 {
-    (*object->target)->IsActive();
+    (*object->pEffectList_m_pBase)->IsActive();
 }

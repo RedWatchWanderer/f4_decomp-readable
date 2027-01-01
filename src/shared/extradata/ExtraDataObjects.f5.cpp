@@ -26,8 +26,8 @@ extern const float DEG_90_ExtraDataObjects, DEG_180_ExtraDataObjects;
 extern __declspec(align(16)) const float MatHermite_ExtraDataObjects[16];
 // A control point couples a position with its outgoing tangent.
 struct Knot {
-    NiPoint3 position, tangent;
-    Knot(const NiPoint3 &p, const NiPoint3 &t) : position(p), tangent(t) {}
+    NiPoint3 Location, Tangent;
+    Knot(const NiPoint3 &p, const NiPoint3 &t) : Location(p), Tangent(t) {}
 };
 class BSPathingSpline {
 public:
@@ -101,7 +101,7 @@ bool ExtraRefrPath::ComputeNextPosition(const NiPoint3 &arCurEuler, float afTime
     {
         Knot key1(StartPos, StartTangent);
         Knot key2(GoalPos, GoalTangent);
-        spline.SetKeys(key1.position, key1.tangent, key2.position, key2.tangent, true);
+        spline.SetKeys(key1.Location, key1.Tangent, key2.Location, key2.Tangent, true);
     }
     float distance = fSpeed * afTime;
     if (distance < 0.05f)

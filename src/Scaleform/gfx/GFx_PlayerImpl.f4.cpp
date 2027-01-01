@@ -1713,7 +1713,7 @@ struct FocusGroupDescr
     ArrayDH<Ptr<InteractiveObject>, StatMV_Other_Mem> TabableArray;
     // ArrayDataDH stores the allocation heap after its array storage.
     // The weak reference begins at +0x28, after that heap pointer.
-    void* TabableArrayHeap;
+    void* TabableArray_Data_pHeap;
     mutable WeakPtr<InteractiveObject>  LastFocused;
     Ptr<CharacterHandle>                ModalClip;
     UInt32                              LastFocusKeyCode;
@@ -2053,7 +2053,7 @@ template<class T, class Allocator, class Policy>
 struct ArrayDataBase {
     T* Data;
     size_t Size;
-    Policy PolicyData;
+    Policy Data_Policy;
     void ResizeNoConstruct(const void* heapAddress, size_t count);
 
     void PushBack(const T& value)
@@ -2101,11 +2101,11 @@ public:
 
 private:
     struct MDKillListEntry {
-        uint64_t CaptureFrameId;
+        uint64_t KillFrameId;
         ResourcePtr<MovieDefImpl> pMovieDef;
 
         MDKillListEntry(uint64_t frameId, MovieDefImpl* movieDef)
-            : CaptureFrameId(frameId), pMovieDef(movieDef) {}
+            : KillFrameId(frameId), pMovieDef(movieDef) {}
     };
     typedef ArrayDataBase<MDKillListEntry, AllocatorGH<MDKillListEntry, 0x147>, ArrayDefaultPolicy> KillListData;
 
@@ -2123,7 +2123,7 @@ void MovieImpl::AddMovieDefToKillList(MovieDefImpl* md)
 
     for (size_t index = 0; index < MovieDefKillList.Size; ++index) {
         if (MovieDefKillList.Data[index].pMovieDef.GetPtr() == md) {
-            MovieDefKillList.Data[index].CaptureFrameId = CaptureFrameId;
+            MovieDefKillList.Data[index].KillFrameId = CaptureFrameId;
             return;
         }
     }
@@ -3805,18 +3805,18 @@ class HashSet {
         size_t mask;
         Entry entries[1]; // Variable-length bucket storage follows the table header.
     };
-    Table* table;
+    Table* pTable;
 
 public:
     template<class Key>
     const T* GetAlt(const Key& key) const
     {
-        if (!table)
+        if (!pTable)
             return 0;
 
-        const size_t bucket = table->mask & static_cast<size_t>(key);
+        const size_t bucket = pTable->mask & static_cast<size_t>(key);
         intptr_t index = bucket;
-        const Entry* entry = &table->entries[index];
+        const Entry* entry = &pTable->entries[index];
         if (entry->next == -2 || entry->bucket != bucket)
             return 0;
 
@@ -3826,9 +3826,9 @@ public:
             index = entry->next;
             if (index == -1)
                 return 0;
-            entry = &table->entries[index];
+            entry = &pTable->entries[index];
         }
-        return index >= 0 ? &table->entries[index].value : 0;
+        return index >= 0 ? &pTable->entries[index].value : 0;
     }
 };
 
@@ -5471,13 +5471,13 @@ namespace Scaleform
         public:
             void OnMovieFocus(bool set);
 
-            FocusOwner* pFocusOwner;
+            FocusOwner* pASMovieRoot;
             uint8_t aPad20[0x21B0];
-            MouseState kMouseState;
+            MouseState mMouseState;
             uint8_t aPad2220[0x10];
             KeyboardState kKeyboardState;
             uint8_t aPad2240[0xD40];
-            MovieFlags kFlags;
+            MovieFlags Flags;
         };
 
         // src: PC_PDB_2019 0x142104720
@@ -5486,16 +5486,16 @@ namespace Scaleform
             if (!set)
             {
                 kKeyboardState.ResetState();
-                kMouseState.ResetState();
+                mMouseState.ResetState();
             }
 
-            kFlags.SetFlag(0x40000, set);
+            Flags.SetFlag(0x40000, set);
 
             Ptr<FocusHandlerState> pHandler = GetStateAddRef(0x1B);
             if (pHandler)
                 pHandler->SetFocusMovie(set ? this : 0);
 
-            pFocusOwner->OnMovieFocus(set);
+            pASMovieRoot->OnMovieFocus(set);
 
         }
     }
@@ -6625,8 +6625,8 @@ private:
     void CheckMouseCursorType(unsigned mouseIndex, InteractiveObject* ptopMouseCharacter);
 public:
     char             pad0[0x58 - 0x20];
-    LevelInfo*       MovieLevelsData;
-    unsigned long long MovieLevelsSize;
+    LevelInfo*       MovieLevels_Data_Data;
+    unsigned long long MovieLevels_Data_Size;
     char             pad1[0x21d0 - 0x68];
     MouseState       mMouseState[1];
     char             pad2[0x28c8 - 0x2220];
@@ -6675,9 +6675,9 @@ void MovieImpl::ProcessMouse(const InputEventsQueueEntry* qe, unsigned long* mic
             EventId::Event_MouseDown : EventId::Event_MouseUp;
     }
 
-    for (unsigned movieIndex = (unsigned)MovieLevelsSize; movieIndex > 0; movieIndex--)
+    for (unsigned movieIndex = (unsigned)MovieLevels_Data_Size; movieIndex > 0; movieIndex--)
     {
-        InteractiveObject* pmovie = MovieLevelsData[movieIndex-1].pSprite;
+        InteractiveObject* pmovie = MovieLevels_Data_Data[movieIndex-1].pSprite;
         ButtonEventId evt(buttonEvent, mi);
         evt.MouseWheelDelta = qe->GetMouseEntry().WheelScrollDelta;
 

@@ -100,7 +100,7 @@ public:
 
 class BGSInventoryList {
 public:
-    uint64_t m00;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t m10;
     uint64_t m18;
@@ -113,7 +113,7 @@ public:
     uint64_t m50;
     BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> data;
     uint64_t m70;
-    BSReadWriteLock rwLock;
+    BSReadWriteLock RWLock;
 };
 
 struct ConditionCheckParams {
@@ -149,14 +149,14 @@ public:
     class FindLeveledItemObjectFunctor {
     public:
         FindLeveledItemObjectFunctor(uint32_t auiFormID)
-            : uiFormID(auiFormID), pFound(0), pFoundStack(0), uiLevel(0xffffffff), uiUnk1C(0)
+            : iLevItemFormID(auiFormID), pFoundObj(0), pCurrentItem(0), uiStackID(0xffffffff), uiCount(0)
         {}
         BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem);
-        uint32_t uiFormID;
-        TESBoundObject* pFound;
-        void* pFoundStack;
-        uint32_t uiLevel;
-        uint32_t uiUnk1C;
+        uint32_t iLevItemFormID;
+        TESBoundObject* pFoundObj;
+        void* pCurrentItem;
+        uint32_t uiStackID;
+        uint32_t uiCount;
     };
 
     struct RemoveItemData {
@@ -255,13 +255,13 @@ public:
 
     uint64_t r20; uint64_t r28; uint64_t r30; uint64_t r38;
     uint64_t r40; uint64_t r48; uint64_t r50; uint64_t r58;
-    uint64_t r60; uint64_t r68; uint64_t r70; uint64_t r78;
-    uint64_t r80; uint64_t r88; uint64_t r90; uint64_t r98;
-    uint64_t ra0; uint64_t ra8; uint64_t rb0; uint64_t rb8;
+    uint64_t mLock; uint64_t pSinksA_pBuffer; uint64_t r70; uint64_t r78;
+    uint64_t pPendingRegistersA_pBuffer; uint64_t r88; uint64_t r90; uint64_t pPendingUnregistersA_pBuffer;
+    uint64_t ra0; uint64_t ra8; uint64_t rb0; uint64_t pParentCell;
     uint64_t rc0; uint64_t rc8; uint64_t rd0; uint64_t rd8;
-    uint64_t re0; uint64_t re8; uint64_t rf0;
+    uint64_t data_pObjectReference; uint64_t re8; uint64_t pLoadedData;
     BGSInventoryList* pInventoryList;
-    uint64_t r100;
+    uint64_t spExtraList;
     uint64_t r108;
 };
 
@@ -287,7 +287,7 @@ public:
 
 namespace {
 struct AddToRemoveAFunctor {
-    BSTArray<TESBoundObject*, BSTArrayHeapAllocator>* pArray;
+    BSTArray<TESBoundObject*, BSTArrayHeapAllocator>* rRemoveA;
 };
 }
 
@@ -340,7 +340,7 @@ bool Script::RemoveItemFunction(const SCRIPT_PARAMETER* apParameters, const char
         TESObjectREFR::FindLeveledItemObjectFunctor findIt(pform->GetFormID());
         BGSInventoryList* pList = apRefObject->pInventoryList;
         if (pList) {
-            BSAutoReadLock lock(pList->rwLock);
+            BSAutoReadLock lock(pList->RWLock);
             for (const BGSInventoryItem& item : pList->data) {
                 if (findIt(item) != BSContainer::ForEachResult_Continue)
                     break;
@@ -352,7 +352,7 @@ bool Script::RemoveItemFunction(const SCRIPT_PARAMETER* apParameters, const char
                 TESContainer_ForEachContainerObject_lambda_d01d8ca1(pContainer, &func);
             }
         }
-        pObj = findIt.pFound;
+        pObj = findIt.pFoundObj;
     }
     if (pObj) {
         removeA.Add(pObj);

@@ -53,7 +53,7 @@ public:
     BSFixedString(const BSFixedString& other) throw();
     ~BSFixedString() throw();
 
-    void* handle;
+    void* pData;
 };
 
 struct BSIntrusiveRefCounted {
@@ -567,7 +567,7 @@ public:
     BSFixedString(const char* string) throw();
     ~BSFixedString() throw();
 
-    const char* data;
+    const char* pData;
 };
 
 void BSFixedString_operator_assign(BSFixedString* destination, const BSFixedString& source) throw();
@@ -684,13 +684,13 @@ struct TextureSetDispatch {
 // The texture set a material owns.
 struct BSShaderTextureSet {
   const TextureSetDispatch *dispatch;
-  long refCount;
-  BSFixedString paths[10];
+  long m_uiRefCount;
+  BSFixedString pTextureNames[10];
 
-  uint32_t IncRef() { return (uint32_t)_InterlockedIncrement(&refCount); }
+  uint32_t IncRef() { return (uint32_t)_InterlockedIncrement(&m_uiRefCount); }
 
   uint32_t DecRef() {
-    uint32_t remaining = (uint32_t)_InterlockedDecrement(&refCount);
+    uint32_t remaining = (uint32_t)_InterlockedDecrement(&m_uiRefCount);
     if (remaining == 0)
       dispatch->unk08(this);
     return remaining;
@@ -700,7 +700,7 @@ struct BSShaderTextureSet {
 // The serialized state of one shader material.
 // src: PC_PDB_2019 0x1427bf030
 struct BSShaderData {
-  uint32_t refCount;
+  uint32_t uiRefCount;
   // src: PC_PDB_2019 0x1427bf030
   uint32_t eLightingShader;
   // src: PC_PDB_2019 0x1427bf030
@@ -1199,14 +1199,14 @@ struct BSShaderData {
     bool bExternalEmittance;
     bool bHideSecret;
     bool bNoFade;
-    std::aligned_storage<1, 1>::type materialState95;
+    std::aligned_storage<1, 1>::type bDismemberment;
     bool bFacegen;
     bool SkinTint;
     bool bHair;
     bool bTwoSided;
     bool bTree;
     bool bBloodEnabled;
-    std::aligned_storage<1, 1>::type materialState9c;
+    std::aligned_storage<1, 1>::type bUniqueAlphaProperty;
     bool bEffectLightingEnabled;
     bool bCastShadows;
     bool bReceiveShadows;
@@ -1579,12 +1579,12 @@ static_assert(offsetof(TextureSetDispatch, getPath) == 0x148, "texture path gett
 
 struct BSTextureSet {
     const TextureSetDispatch* dispatch;
-    long referenceCount;
+    long m_uiRefCount;
 
     const char* GetPath(int32_t index) const { return dispatch->getPath(this, index); }
-    void Retain() { uint32_t newRefCount = _InterlockedIncrement(&referenceCount); (void)newRefCount; }
+    void Retain() { uint32_t newRefCount = _InterlockedIncrement(&m_uiRefCount); (void)newRefCount; }
     void Release() {
-        uint32_t newRefCount = _InterlockedDecrement(&referenceCount);
+        uint32_t newRefCount = _InterlockedDecrement(&m_uiRefCount);
         if (newRefCount == 0)
             dispatch->deleteThis(this);
     }
@@ -1639,14 +1639,14 @@ struct BSShaderData {
     bool bExternalEmittance;
     bool bHideSecret;
     bool bNoFade;
-    std::aligned_storage<0x1, 1>::type materialState95;
+    std::aligned_storage<0x1, 1>::type bDismemberment;
     bool bFacegen;
     bool SkinTint;
     bool bHair;
     bool bTwoSided;
     bool bTree;
     bool bBloodEnabled;
-    std::aligned_storage<0x1, 1>::type materialState9c;
+    std::aligned_storage<0x1, 1>::type bUniqueAlphaProperty;
     bool bEffectLightingEnabled;
     bool bCastShadows;
     bool bReceiveShadows;
@@ -2095,7 +2095,7 @@ struct BSShaderData
     uint16_t m_auUnk082;  // 0x82
     uint8_t bAlphaTest;     // 0x84
     uint8_t m_auUnk085[0x07];
-    uint8_t m_uiByte2A;   // 0x8c
+    uint8_t ucAlphaTestRef;   // 0x8c
     uint8_t bEnableEditorAlphaRef;    // 0x8d
 };
 
@@ -2103,7 +2103,7 @@ struct NiAlphaProperty
 {
     uint8_t m_auUnk000[0x28];
     uint16_t m_uFlags;   // 0x28
-    uint8_t m_uiByte2A;   // 0x2a
+    uint8_t m_ucAlphaTestRef;   // 0x2a
 };
 
 void BSShaderData_SetupAlphaProperty(const BSShaderData* pSource, NiAlphaProperty* apProperty)
@@ -2120,7 +2120,7 @@ void BSShaderData_SetupAlphaProperty(const BSShaderData* pSource, NiAlphaPropert
         apProperty->m_uFlags |= 0x200;
     else
         apProperty->m_uFlags &= 0xFDFF;
-    apProperty->m_uiByte2A = pSource->m_uiByte2A;
+    apProperty->m_ucAlphaTestRef = pSource->ucAlphaTestRef;
     if (pSource->bEnableEditorAlphaRef)
         apProperty->m_uFlags |= 0x8000;
     else
@@ -2944,11 +2944,11 @@ void BSShader_Util_BSEffectShader_MetaData(Value* arRoot)
 // @f4 0x1427c62b0  bsshader/BSShaderData.cpp:1209
 namespace ns_BSShader_Util_BSLightingShader_MetaData {
 struct Value {
-    uint64_t payload;
+    uint64_t value_;
     uint32_t typeAndFlags;
     void* comments_;
-    int64_t startOffset;
-    int64_t endOffset;
+    int64_t start_;
+    int64_t limit_;
 };
 
 extern const char* TEXTURES_GROUP_JSON_VALUE;
@@ -3497,8 +3497,8 @@ struct Value {
     uint64_t value_;
     uint32_t kind;
     void* comments_;
-    intptr_t start;
-    intptr_t limit;
+    intptr_t start_;
+    intptr_t limit_;
 };
 
 struct BSShaderData {
@@ -3639,8 +3639,8 @@ struct Value
     uint64_t value_;
     uint32_t kind;
     void* comments_;
-    intptr_t start;
-    intptr_t limit;
+    intptr_t start_;
+    intptr_t limit_;
 };
 
 struct MaterialTextureSet;
@@ -3655,7 +3655,7 @@ struct BSShaderData {
     uint8_t ucEnvmapMinLOD;
     uint8_t materialStateBeforeBBloodEnabled[0x6a];
     bool bBloodEnabled;
-    uint8_t materialStateBeforeBEffectLightingEnabled[0x1];
+    uint8_t bUniqueAlphaProperty[0x1];
     bool bEffectLightingEnabled;
     uint8_t materialStateBeforeBFalloffEnabled[0xf1];
     bool bFalloffEnabled;
@@ -3768,11 +3768,11 @@ void BSShader_Util_BSEffectShader_CollectValues(Value* arRoot, const BSShaderDat
 namespace ns_BSShader_Util_BSLightingShader_CollectValues {
 struct Value
 {
-    uint64_t data;
+    uint64_t value_;
     uint32_t kind;
-    void* comments;
-    intptr_t start;
-    intptr_t limit;
+    void* comments_;
+    intptr_t start_;
+    intptr_t limit_;
 };
 
 struct BSShaderTextureSet;
@@ -3807,7 +3807,7 @@ struct BSShaderData
     float fWetnessControl_Metalness_ShaderDataEntry;
     uint8_t unmapped54[0x4];
     BSFixedString rootMaterialPath;
-    uint8_t unmapped60[0x4];
+    uint8_t fAlpha[0x4];
     float fEmittanceMult;
     float fLookupScale;
     bool bEmitEnabled;
@@ -3815,20 +3815,20 @@ struct BSShaderData
     bool bEnableEditorAlphaRef;
     uint8_t unmapped8e[0x2];
     bool bModelSpaceNormals;
-    uint8_t unmapped91[0x1];
+    uint8_t bDecal[0x1];
     bool bExternalEmittance;
     bool bHideSecret;
     uint8_t unmapped94[0x2];
     bool bFacegen;
     bool SkinTint;
     bool bHair;
-    uint8_t unmapped99[0x1];
+    uint8_t bTwoSided[0x1];
     bool bTree;
     uint8_t unmapped9b[0x3];
     bool bCastShadows;
     bool bReceiveShadows;
     bool bDissolveFade;
-    uint8_t unmappeda1[0x1];
+    uint8_t bGlowmap[0x1];
     bool bAssumeShadowmask;
     uint8_t unmappeda3[0x3];
     bool Tessellate;
@@ -4296,7 +4296,7 @@ struct MaterialReader {
 };
 
 struct MaterialColor {
-  float red, green, blue;
+  float r, g, b;
 };
 
 // src: the lighting material reader uses this routine to deserialize its
@@ -4314,22 +4314,22 @@ MaterialReader &ReadMaterialColor(MaterialReader &reader,
 
 // @f4 0x1427c9a70  bssystem/BSBasicStreamer.h:157
 namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiAlphaProperty {
-struct BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiAlphaProperty_Struct {
-    uint64_t unk00;
+struct BSStreamer_BaseT_BSStreamer_ScrapAllocator {
+    uint64_t BufferA;
     uint64_t unk08;
-    uint8_t* cursor;
+    uint8_t* pLoc;
 };
 
-extern "C" void* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiAlphaProperty(BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiAlphaProperty_Struct* self, uint8_t* arValue)
+extern "C" void* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiAlphaProperty(BSStreamer_BaseT_BSStreamer_ScrapAllocator* self, uint8_t* arValue)
 {
-    arValue[0] = *self->cursor;
-    ++self->cursor;
-    arValue[1] = *self->cursor;
-    ++self->cursor;
-    arValue[2] = *self->cursor;
-    ++self->cursor;
-    arValue[3] = *self->cursor;
-    ++self->cursor;
+    arValue[0] = *self->pLoc;
+    ++self->pLoc;
+    arValue[1] = *self->pLoc;
+    ++self->pLoc;
+    arValue[2] = *self->pLoc;
+    ++self->pLoc;
+    arValue[3] = *self->pLoc;
+    ++self->pLoc;
     return self;
 }
 }   // namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiAlphaProperty
@@ -4337,24 +4337,24 @@ extern "C" void* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiAlpha
 // @f4 0x1427c9ac0  bssystem/BSBasicStreamer.h:157
 namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_BSGraphics {
 // Stand-in for the byte-stream reader object. The read cursor lives at offset 0x10.
-struct ByteStreamReader {
+struct BSStreamer_BaseT_BSStreamer_ScrapAllocator {
     uint64_t reserved00;
     uint64_t reserved08;
-    uint8_t* cursor;
+    uint8_t* pLoc;
 };
 
 // Read four consecutive bytes from the stream into dst, advancing the cursor.
 // src: reasoned name - byte-wise 4-byte read from a stream cursor
-ByteStreamReader* ReadStreamBytes4(ByteStreamReader* self, uint8_t* arValue)
+BSStreamer_BaseT_BSStreamer_ScrapAllocator* ReadStreamBytes4(BSStreamer_BaseT_BSStreamer_ScrapAllocator* self, uint8_t* arValue)
 {
-    arValue[0] = *self->cursor;
-    ++self->cursor;
-    arValue[1] = *self->cursor;
-    ++self->cursor;
-    arValue[2] = *self->cursor;
-    ++self->cursor;
-    arValue[3] = *self->cursor;
-    ++self->cursor;
+    arValue[0] = *self->pLoc;
+    ++self->pLoc;
+    arValue[1] = *self->pLoc;
+    ++self->pLoc;
+    arValue[2] = *self->pLoc;
+    ++self->pLoc;
+    arValue[3] = *self->pLoc;
+    ++self->pLoc;
     return self;
 }
 }   // namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_BSGraphics
@@ -4380,31 +4380,31 @@ BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_char_Writer& BSStreamer
 
 // @f4 0x1427c9b20  bssystem/BSBasicStreamer.h:141
 namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiColor {
-struct BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiPoint3_Struct
+struct BSStreamer_BaseT_BSStreamer_ScrapAllocator
 {
-    uint64_t unk00;
+    uint64_t BufferA;
     uint64_t unk08;
-    uint8_t* unk10;
+    uint8_t* pLoc;
 };
 
-extern "C" BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiPoint3_Struct* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiColor(BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiPoint3_Struct* self, const uint8_t* aValue)
+extern "C" BSStreamer_BaseT_BSStreamer_ScrapAllocator* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiColor(BSStreamer_BaseT_BSStreamer_ScrapAllocator* self, const uint8_t* aValue)
 {
     const uint8_t* p = aValue + 2;
     uint64_t count = 2;
     do
     {
-        self->unk10[0] = p[-2];
-        ++self->unk10;
-        self->unk10[0] = p[-1];
-        ++self->unk10;
-        self->unk10[0] = p[0];
-        ++self->unk10;
-        self->unk10[0] = p[1];
-        ++self->unk10;
-        self->unk10[0] = p[2];
-        ++self->unk10;
-        self->unk10[0] = p[3];
-        ++self->unk10;
+        self->pLoc[0] = p[-2];
+        ++self->pLoc;
+        self->pLoc[0] = p[-1];
+        ++self->pLoc;
+        self->pLoc[0] = p[0];
+        ++self->pLoc;
+        self->pLoc[0] = p[1];
+        ++self->pLoc;
+        self->pLoc[0] = p[2];
+        ++self->pLoc;
+        self->pLoc[0] = p[3];
+        ++self->pLoc;
         p += 6;
         --count;
     } while (count != 0);
@@ -4414,40 +4414,40 @@ extern "C" BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiPoint3_Str
 
 // @f4 0x1427c9ba0  bssystem/BSBasicStreamer.h:141
 namespace ns_BSStreamer_BaseT_operator_cast_enum_NiAlphaProperty_AlphaFunction {
-struct ByteWriter
+struct BSStreamer_BaseT_BSStreamer_ScrapAllocator
 {
-    uint64_t unk00;
+    uint64_t BufferA;
     uint64_t unk08;
-    uint8_t* cursor;
+    uint8_t* pLoc;
 };
 
-ByteWriter* BSStreamer_BaseT_operator_cast_enum_NiAlphaProperty_AlphaFunction(ByteWriter* writer, uint32_t aValue)
+BSStreamer_BaseT_BSStreamer_ScrapAllocator* BSStreamer_BaseT_operator_cast_enum_NiAlphaProperty_AlphaFunction(BSStreamer_BaseT_BSStreamer_ScrapAllocator* writer, uint32_t aValue)
 {
     uint8_t* bytes = (uint8_t*)&aValue;
-    *writer->cursor++ = bytes[0];
-    *writer->cursor++ = bytes[1];
-    *writer->cursor++ = bytes[2];
-    *writer->cursor++ = bytes[3];
+    *writer->pLoc++ = bytes[0];
+    *writer->pLoc++ = bytes[1];
+    *writer->pLoc++ = bytes[2];
+    *writer->pLoc++ = bytes[3];
     return writer;
 }
 }   // namespace ns_BSStreamer_BaseT_operator_cast_enum_NiAlphaProperty_AlphaFunction
 
 // @f4 0x1427c9be0  bssystem/BSBasicStreamer.h:141
 namespace ns_BSStreamer_BaseT_operator_cast_enum_BSGraphics_TextureAddressMode {
-struct ByteWriter
+struct BSStreamer_BaseT_BSStreamer_ScrapAllocator
 {
-    uint64_t unk00;
+    uint64_t BufferA;
     uint64_t unk08;
-    uint8_t* cursor;
+    uint8_t* pLoc;
 };
 
-ByteWriter* BSStreamer_BaseT_operator_cast_enum_BSGraphics_TextureAddressMode(ByteWriter* writer, uint32_t aValue)
+BSStreamer_BaseT_BSStreamer_ScrapAllocator* BSStreamer_BaseT_operator_cast_enum_BSGraphics_TextureAddressMode(BSStreamer_BaseT_BSStreamer_ScrapAllocator* writer, uint32_t aValue)
 {
     uint8_t* bytes = (uint8_t*)&aValue;
-    *writer->cursor++ = bytes[0];
-    *writer->cursor++ = bytes[1];
-    *writer->cursor++ = bytes[2];
-    *writer->cursor++ = bytes[3];
+    *writer->pLoc++ = bytes[0];
+    *writer->pLoc++ = bytes[1];
+    *writer->pLoc++ = bytes[2];
+    *writer->pLoc++ = bytes[3];
     return writer;
 }
 }   // namespace ns_BSStreamer_BaseT_operator_cast_enum_BSGraphics_TextureAddressMode
@@ -4474,9 +4474,9 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    NiAVObject** children;
-    uint16_t capacity;
-    uint16_t count;
+    NiAVObject** m_kChildren_m_pBase;
+    uint16_t m_kChildren_m_usMaxSize;
+    uint16_t m_kChildren_m_usSize;
 };
 
 int BSShaderData_LoadAndApplyMaterialData(Leaf* leaf);
@@ -4488,11 +4488,11 @@ int TraverseScenegraphGeometries(NiAVObject* apAVObject, void* visitor)
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
             BSShaderData_LoadAndApplyMaterialData(pgeom);
         } else if (Node* pnode = apAVObject->IsNode()) {
-            uint32_t icount = pnode->count;
+            uint32_t icount = pnode->m_kChildren_m_usSize;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
-                NiAVObject* child = pnode->children[i];
+                NiAVObject* child = pnode->m_kChildren_m_pBase[i];
                 result = TraverseScenegraphGeometries(child, visitor);
             }
         }
@@ -4605,7 +4605,7 @@ ConstructedObject* BSLightingShaderMaterial_ctor(ConstructedObject* object)
 namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_BSFixedString {
 struct StringPoolEntry;
 struct MaterialPath {
-  StringPoolEntry *entry;
+  StringPoolEntry *pData;
 };
 MaterialPath *BSFixedString_ctor_char(MaterialPath *, const char *);
 void BSFixedString_dtor(MaterialPath *);
@@ -4760,14 +4760,14 @@ struct BSLightingShaderProperty {
     uint64_t kDebugRenderPassList;  // 40
     uint64_t pFadeNode;  // 48
     uint64_t pEffectData;  // 50
-    BSShaderMaterial* inner;  // 58
+    BSShaderMaterial* pMaterial;  // 58
 
     void BSLightingShaderProperty_SetBackLightPower(float a_value);
 };
 
 void BSLightingShaderProperty::BSLightingShaderProperty_SetBackLightPower(float afPower)
 {
-    inner->value = afPower;
+    pMaterial->value = afPower;
 }
 }   // namespace ns_BSLightingShaderProperty_SetBackLightPower
 
@@ -4825,14 +4825,14 @@ struct BSEffectShaderProperty {
     uint64_t kDebugRenderPassList;  // 40
     uint64_t pFadeNode;  // 48
     uint64_t pEffectData;  // 50
-    BSShaderMaterial* inner;  // 58
+    BSShaderMaterial* pMaterial;  // 58
 
     void BSEffectShaderProperty_SetBaseColorScale(float a_value);
 };
 
 void BSEffectShaderProperty::BSEffectShaderProperty_SetBaseColorScale(float afScale)
 {
-    inner->value = afScale;
+    pMaterial->value = afScale;
 }
 }   // namespace ns_BSEffectShaderProperty_SetBaseColorScale
 
@@ -4926,14 +4926,14 @@ struct BSEffectShaderProperty {
     uint64_t kDebugRenderPassList;  // 40
     uint64_t pFadeNode;  // 48
     uint64_t pEffectData;  // 50
-    BSShaderMaterial* inner;  // 58
+    BSShaderMaterial* pMaterial;  // 58
 
     void BSEffectShaderProperty_SetEnvMapScale(float a_value);
 };
 
 void BSEffectShaderProperty::BSEffectShaderProperty_SetEnvMapScale(float afScale)
 {
-    inner->value = afScale;
+    pMaterial->value = afScale;
 }
 }   // namespace ns_BSEffectShaderProperty_SetEnvMapScale
 
@@ -5028,14 +5028,14 @@ struct BSLightingShaderProperty {
     uint64_t kDebugRenderPassList;  // 40
     uint64_t pFadeNode;  // 48
     uint64_t pEffectData;  // 50
-    BSShaderMaterial* inner;  // 58
+    BSShaderMaterial* pMaterial;  // 58
 
     void BSLightingShaderProperty_SetFresnelPower(float a_value);
 };
 
 void BSLightingShaderProperty::BSLightingShaderProperty_SetFresnelPower(float afFresnelPower)
 {
-    inner->value = afFresnelPower;
+    pMaterial->value = afFresnelPower;
 }
 }   // namespace ns_BSLightingShaderProperty_SetFresnelPower
 
@@ -5144,14 +5144,14 @@ struct BSLightingShaderProperty {
     uint64_t kDebugRenderPassList;  // 40
     uint64_t pFadeNode;  // 48
     uint64_t pEffectData;  // 50
-    BSShaderMaterial* inner;  // 58
+    BSShaderMaterial* pMaterial;  // 58
 
     void BSLightingShaderProperty_SetRimLightPower(float a_value);
 };
 
 void BSLightingShaderProperty::BSLightingShaderProperty_SetRimLightPower(float afPower)
 {
-    inner->value = afPower;
+    pMaterial->value = afPower;
 }
 }   // namespace ns_BSLightingShaderProperty_SetRimLightPower
 
@@ -5211,14 +5211,14 @@ struct BSLightingShaderProperty {
     uint64_t kDebugRenderPassList;  // 40
     uint64_t pFadeNode;  // 48
     uint64_t pEffectData;  // 50
-    BSShaderMaterial* inner;  // 58
+    BSShaderMaterial* pMaterial;  // 58
 
     void BSLightingShaderProperty_SetSmoothness(float a_value);
 };
 
 void BSLightingShaderProperty::BSLightingShaderProperty_SetSmoothness(float afSmoothness)
 {
-    inner->value = afSmoothness;
+    pMaterial->value = afSmoothness;
 }
 }   // namespace ns_BSLightingShaderProperty_SetSmoothness
 
@@ -5258,14 +5258,14 @@ struct BSEffectShaderProperty {
     uint64_t kDebugRenderPassList;  // 40
     uint64_t pFadeNode;  // 48
     uint64_t pEffectData;  // 50
-    BSShaderMaterial* inner;  // 58
+    BSShaderMaterial* pMaterial;  // 58
 
     void BSEffectShaderProperty_SetSoftFalloffDepth(float a_value);
 };
 
 void BSEffectShaderProperty::BSEffectShaderProperty_SetSoftFalloffDepth(float afDepth)
 {
-    inner->value = afDepth;
+    pMaterial->value = afDepth;
 }
 }   // namespace ns_BSEffectShaderProperty_SetSoftFalloffDepth
 
@@ -5335,13 +5335,13 @@ struct BSLightingShaderProperty {
     uint64_t kDebugRenderPassList;
     uint64_t pFadeNode;
     uint64_t pEffectData;
-    Settings* settings;
+    Settings* pMaterial;
 };
 
 // Stores the value in the owner's settings at 0x8C.
 void BSLightingShaderProperty::BSLightingShaderProperty_SetSpecularColorScale(float afScale)
 {
-    settings->value = afScale;
+    pMaterial->value = afScale;
 }
 }   // namespace ns_BSLightingShaderProperty_SetSpecularColorScale
 
@@ -5387,14 +5387,14 @@ struct BSLightingShaderProperty {
     uint64_t kDebugRenderPassList;  // 40
     uint64_t pFadeNode;  // 48
     uint64_t pEffectData;  // 50
-    BSShaderMaterial* inner;  // 58
+    BSShaderMaterial* pMaterial;  // 58
 
     void BSLightingShaderProperty_SetSubSurfaceLightRolloff(float a_value);
 };
 
 void BSLightingShaderProperty::BSLightingShaderProperty_SetSubSurfaceLightRolloff(float afRolloff)
 {
-    inner->value = afRolloff;
+    pMaterial->value = afRolloff;
 }
 }   // namespace ns_BSLightingShaderProperty_SetSubSurfaceLightRolloff
 
@@ -5421,7 +5421,7 @@ class BSTextureSet {
 public:
     virtual void Unk00();
     virtual void DeleteThis();  // slot 1
-    volatile long refCount;     // 08
+    volatile long m_uiRefCount;     // 08
 };
 struct Data {
     char pad00[0x78];
@@ -5440,10 +5440,10 @@ void BSLightingShaderProperty::SetTextureSet(BSTextureSet* apTextureSet)
     BSTextureSet* old = data->object;
     if (old != apTextureSet) {
         if (apTextureSet) {
-            _InterlockedIncrement(&apTextureSet->refCount);
+            _InterlockedIncrement(&apTextureSet->m_uiRefCount);
         }
         data->object = apTextureSet;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
+        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0) {
             old->DeleteThis();
         }
     }
@@ -5485,7 +5485,7 @@ struct Target
 struct BSLightingShaderProperty
 {
     char pad[0x58];
-    Target* target;   // 0x58
+    Target* pMaterial;   // 0x58
 
     void BSLightingShaderProperty_SetWetnessControl_ScreenSpaceReflection(bool value);
 };
@@ -5493,7 +5493,7 @@ struct BSLightingShaderProperty
 void BSLightingShaderProperty::BSLightingShaderProperty_SetWetnessControl_ScreenSpaceReflection(bool abWetnessControl_ScreenSpaceReflection)
 {
     if (abWetnessControl_ScreenSpaceReflection == 1)
-        target->flag = abWetnessControl_ScreenSpaceReflection;
+        pMaterial->flag = abWetnessControl_ScreenSpaceReflection;
 }
 }   // namespace ns_BSLightingShaderProperty_SetWetnessControl_ScreenSpaceReflection
 

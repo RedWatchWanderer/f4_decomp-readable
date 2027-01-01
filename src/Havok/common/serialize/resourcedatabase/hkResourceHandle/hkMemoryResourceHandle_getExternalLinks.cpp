@@ -31,18 +31,18 @@ public:
     hkUint8 m_pad0[0x10];
     hkRefVariant m_variant;                 // +0x10
     void* m_padVariant;                     // +0x18
-    hkArray<DefaultValue> m_defaultValues;  // +0x20
+    hkArray<DefaultValue> m_references;  // +0x20
 
     void getDefaultValues(hkArray<DefaultValueAccessor>& out) const;
 };
 
 void hkResourceHandle::getDefaultValues(hkArray<DefaultValueAccessor>& linksOut) const {
     linksOut.clear();
-    linksOut.reserve(m_defaultValues.getSize());
+    linksOut.reserve(m_references.getSize());
 
-    for (int i = 0; i < m_defaultValues.getSize(); ++i) {
+    for (int i = 0; i < m_references.getSize(); ++i) {
         DefaultValueAccessor& acc = *linksOut.expandByUnchecked(1);
-        const char* memberName = m_defaultValues[i].m_memberName.cString();
+        const char* memberName = m_references[i].m_memberName.cString();
         void* obj = m_variant.val();
         const hkClass* klass = m_variant.getClass();
 
@@ -74,7 +74,7 @@ void hkResourceHandle::getDefaultValues(hkArray<DefaultValueAccessor>& linksOut)
         if (m) {
             acc.m_name = memberName;
             acc.m_accessor = hkClassMemberAccessor(obj, m);
-            acc.m_value = m_defaultValues[i].m_defaultValue.cString();
+            acc.m_value = m_references[i].m_defaultValue.cString();
             continue;
         }
 not_found:

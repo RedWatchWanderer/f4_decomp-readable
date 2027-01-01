@@ -110,19 +110,19 @@ struct Stream {
     virtual void Unknown04();
     virtual void Unknown05();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x3a0.  src: reasoned name
 struct File {
     char unknown000[0x3a0];
-    Stream* stream;
+    Stream* m_pkOstr;
 };
 
 // A record with a 4-byte field at +0x30.  src: reasoned name
 struct Record {
     char unknown000[0x30];
-    uint32_t value;
+    uint32_t fUpdateDeltaTime;
 
     void BSPSysStripUpdateModifier_SaveBinary(File* kStream);
 };
@@ -133,8 +133,8 @@ void NiPSysModifier_SaveBinary(Record* record, File* file);
 void Record::BSPSysStripUpdateModifier_SaveBinary(File* kStream)
 {
     NiPSysModifier_SaveBinary(this, kStream);
-    Stream* s = kStream->stream;
-    s->position += s->Read(&value, 4);
+    Stream* s = kStream->m_pkOstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&fUpdateDeltaTime, 4);
 }
 
 // @f4 0x141cfd780  bsmain/BSPSysStripUpdateModifier.cpp:104
@@ -207,7 +207,7 @@ public:
     void* unk18;
     NiParticleSystem* m_pkTarget;
     void* unk28;
-    float updateDelta;  // 30
+    float fUpdateDeltaTime;  // 30
 };
 
 // src: RTTI (slot 40 of BSPSysStripUpdateModifier's vtable) and a reasoned name. Adds a new strip point to every
@@ -217,7 +217,7 @@ bool Update(BSPSysStripUpdateModifier* modifier, float afTime, NiPSysData* apDat
 {
     int count = apData->m_usActive;
     for (uint16_t usi = 0; usi < count; ++usi) {
-        if (afTime - BSStripPSysData_GetPointLastUpdateTime(apData, usi) > modifier->updateDelta) {
+        if (afTime - BSStripPSysData_GetPointLastUpdateTime(apData, usi) > modifier->fUpdateDeltaTime) {
             BSStripPSysData_UpdatePoints(apData, usi, afTime, apVerts, apColors);
         }
     }

@@ -151,7 +151,7 @@ struct Arg2 {
 
 struct Host {
     uint64_t unk00[10];
-    uint64_t unk50;
+    uint64_t m_kModifierName;
 };
 
 extern "C" bool NiPSysModifierCtlr_InterpTargetIsCorrectType(Host* self, Arg2* arg2);
@@ -164,7 +164,7 @@ bool NiPSysInitialRotAngleVarCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pk
         Item** pItem = &n->item;
         n = n->next;
         Item* item = *pItem;
-        if (item && item->unk10 == self->unk50) {
+        if (item && item->unk10 == self->m_kModifierName) {
             for (RTTI* r = item->GetRTTI(); r; r = r->base) {
                 if (r == (RTTI*)NiPSysRotationModifier_ms_RTTI) {
                     return true;
@@ -189,13 +189,13 @@ struct NiPSysInitialRotAngleVarCtlr
     void NiPSysInitialRotAngleVarCtlr_GetTargetFloatValue(uint32_t* value) const;
 
     uint8_t unk00[0x58];
-    Inner* inner; // 0x58
+    Inner* m_pkModifier; // 0x58
 };
 
 // Copies the inner object's value out.
 void NiPSysInitialRotAngleVarCtlr::NiPSysInitialRotAngleVarCtlr_GetTargetFloatValue(uint32_t* fValue) const
 {
-    *fValue = inner->value;
+    *fValue = m_pkModifier->value;
 }
 }   // namespace ns_NiPSysInitialRotAngleVarCtlr_GetTargetFloatValue
 
@@ -206,9 +206,9 @@ namespace ns_NiPSysInitialRotAngleVarCtlr_SetTargetFloatValue {
 struct Inner {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+    uint64_t m_kName;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t m_pkTarget;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
     uint32_t unk38;  // 38
@@ -227,14 +227,14 @@ struct NiPSysInitialRotAngleVarCtlr {
     uint64_t m_spNext;  // 40
     uint64_t m_spInterpolator;  // 48
     uint64_t m_kModifierName;  // 50
-    Inner* inner;  // 58
+    Inner* m_pkModifier;  // 58
 
     void NiPSysInitialRotAngleVarCtlr_SetTargetFloatValue(float a_value);
 };
 
 void NiPSysInitialRotAngleVarCtlr::NiPSysInitialRotAngleVarCtlr_SetTargetFloatValue(float fValue)
 {
-    inner->value = fValue;
+    m_pkModifier->value = fValue;
 }
 }   // namespace ns_NiPSysInitialRotAngleVarCtlr_SetTargetFloatValue
 

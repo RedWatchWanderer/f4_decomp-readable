@@ -221,7 +221,7 @@ public:
 // src: PDB 1.10.155 (members to the fields this function touches)
 struct ObjectstoAcquire
 {
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > unknown000;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;
     uint8_t unknown004[0x1C];
     int eType;
 };
@@ -239,11 +239,11 @@ struct EvaluateForAcquire_Results
 {
     Actor* pActor;
     AIProcess* pProcess;
-    int iType;
-    TESForm* pForm;
-    TESForm* pSecondForm;
-    BSTArray<ObjectstoAcquire, BSScrapArrayAllocator> acquireList;
-    EvaluateForAcquire_Results() : pActor(0), pProcess(0), iType(0), pForm(0), pSecondForm(0) {}
+    int eFormType;
+    TESForm* pObjecttoAcquire;
+    TESForm* pFactionToAcquire;
+    BSTArray<ObjectstoAcquire, BSScrapArrayAllocator> resultsA;
+    EvaluateForAcquire_Results() : pActor(0), pProcess(0), eFormType(0), pObjecttoAcquire(0), pFactionToAcquire(0) {}
 };
 
 // src: PDB 1.10.155 (the reference form and its accessors; unproven slots named by their offset)
@@ -561,24 +561,24 @@ void AIProcess::GetTargetForPackage(Actor* apActor, TESPackage* apPackage, NiPoi
                                 ++sFormListNumb;
                             }
                             TESForm* pItem = pTargetFormList->GetItemAtFormListIndex(sFormListNumb);
-                            results.iType = 0;
-                            results.pForm = pItem ? pItem : results.pForm;
+                            results.eFormType = 0;
+                            results.pObjecttoAcquire = pItem ? pItem : results.pObjecttoAcquire;
                         }
                         else if (pTargetForm->cFormType == FACT_ID)
                         {
-                            results.pSecondForm = pTargetForm;
-                            results.iType = 0x19;
+                            results.pFactionToAcquire = pTargetForm;
+                            results.eFormType = 0x19;
                         }
                         else
                         {
-                            results.pForm = PackageTarget_GetTargObject(pTarget);
-                            results.iType = 0;
+                            results.pObjecttoAcquire = PackageTarget_GetTargObject(pTarget);
+                            results.eFormType = 0;
                         }
                     }
                     else if (eTargType == 2)
                     {
-                        results.pForm = 0;
-                        results.iType = static_cast<int>(pTarget->GetTargObjectType());
+                        results.pObjecttoAcquire = 0;
+                        results.eFormType = static_cast<int>(pTarget->GetTargObjectType());
                     }
 
                     if (apPackage->GetPackageSearchLocation())
@@ -613,7 +613,7 @@ void AIProcess::GetTargetForPackage(Actor* apActor, TESPackage* apPackage, NiPoi
             {
                 pAcquireObject = rObjList.m_item;
                 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref;
-                BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pAcquireObject->unknown000, spref);
+                BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pAcquireObject->hRef, spref);
 
                 if (pAcquireObject->eType == ACQUIRE_TYPE_BUY_NPC)
                 {

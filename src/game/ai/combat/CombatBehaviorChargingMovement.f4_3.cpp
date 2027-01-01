@@ -84,12 +84,12 @@ public:
 // src: PC_PDB_2019 (BSFastNavmeshTriHandle)
 struct BSFastNavmeshTriHandle
 {
-    BSFastNavmeshTriHandle() : pNavmesh(0), usTriangle(0xFFFF) {}
-    BSFastNavmeshTriHandle(BSNavmesh* apNavmesh) : pNavmesh(apNavmesh) {}
+    BSFastNavmeshTriHandle() : pNavMesh(0), usTriangle(0xFFFF) {}
+    BSFastNavmeshTriHandle(BSNavmesh* apNavmesh) : pNavMesh(apNavmesh) {}
     BSFastNavmeshTriHandle(bool) {}
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& aRhs) : pNavmesh(aRhs.pNavmesh), usTriangle(aRhs.usTriangle) {}
+    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& aRhs) : pNavMesh(aRhs.pNavMesh), usTriangle(aRhs.usTriangle) {}
 
-    BSNavmesh* pNavmesh;        // 0x00
+    BSNavmesh* pNavMesh;        // 0x00
     unsigned short usTriangle;  // 0x08
 };
 
@@ -122,21 +122,21 @@ class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation
 public:
     CombatNavmeshSearchNode(BSNavmesh* apNavmesh, unsigned short ausTriangle, const NiPoint3& arLocation, char acFlags) : fDistance(0), usUserData(0), ucGoalIndex(0)
     {
-        pNavmesh = apNavmesh;
+        pNavMesh = apNavmesh;
         usTriangle = ausTriangle;
         Location = arLocation;
         Flags.Flags = acFlags;
     }
     CombatNavmeshSearchNode(BSNavmesh* apNavmesh, unsigned short ausTriangle, const NiPoint3& arLocation, bool abPreferred) : fDistance(0), usUserData(0), ucGoalIndex(0)
     {
-        pNavmesh = apNavmesh;
+        pNavMesh = apNavmesh;
         usTriangle = ausTriangle;
         Location = arLocation;
         Flags.Flags = abPreferred ? 4 : 0;
     }
     CombatNavmeshSearchNode(BSNavmesh* apNavmesh, unsigned short ausTriangle, const NiPoint3& arLocation) : fDistance(0), usUserData(0), ucGoalIndex(0)
     {
-        pNavmesh = apNavmesh;
+        pNavMesh = apNavmesh;
         usTriangle = ausTriangle;
         Location = arLocation;
         Flags.Flags = 0;
@@ -416,7 +416,7 @@ public:
 template <class P>
 bool CombatPathingSearchPolicyTunnel<P>::GetNodeConnections(const AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* apNode, BSScrapArray<BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> >& arConnectionArray)
 {
-    if (!bTunneled && fTunnelCost < FLT_MAX && apNode->NodeData.pNavmesh->Triangles[apNode->NodeData.usTriangle].IsTunnelable())
+    if (!bTunneled && fTunnelCost < FLT_MAX && apNode->NodeData.pNavMesh->Triangles[apNode->NodeData.usTriangle].IsTunnelable())
     {
         CombatPathingRequest* pRequest = this->pSearch->spRequest;
         if (!(pRequest->IsGoalRadiusLimited() && (pRequest->ucGoalLocationFlags & 2) > 0))
@@ -432,7 +432,7 @@ bool CombatPathingSearchPolicyTunnel<P>::GetNodeConnections(const AStarNode<Comb
                     const BSNavmeshTriangle& rTriangle = sp->Triangles[i];
                     if (!rTriangle.IsTunnelable())
                         continue;
-                    if (pNavmesh == apNode->NodeData.pNavmesh && i == apNode->NodeData.usTriangle)
+                    if (pNavmesh == apNode->NodeData.pNavMesh && i == apNode->NodeData.usTriangle)
                         continue;
                     if (!CheckTraversal(*pRequest, rTriangle.ucTraversalFlags))
                         continue;
@@ -545,12 +545,12 @@ public:
 // src: PC_PDB_2019 (BSFastNavmeshTriHandle)
 struct BSFastNavmeshTriHandle
 {
-    BSFastNavmeshTriHandle() : pNavmesh(0), usTriangle(0xFFFF) {}
-    BSFastNavmeshTriHandle(BSNavmesh* apNavmesh) : pNavmesh(apNavmesh) {}
+    BSFastNavmeshTriHandle() : pNavMesh(0), usTriangle(0xFFFF) {}
+    BSFastNavmeshTriHandle(BSNavmesh* apNavmesh) : pNavMesh(apNavmesh) {}
     BSFastNavmeshTriHandle(bool) {}
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& aRhs) : pNavmesh(aRhs.pNavmesh), usTriangle(aRhs.usTriangle) {}
+    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& aRhs) : pNavMesh(aRhs.pNavMesh), usTriangle(aRhs.usTriangle) {}
 
-    BSNavmesh* pNavmesh;        // 0x00
+    BSNavmesh* pNavMesh;        // 0x00
     unsigned short usTriangle;  // 0x08
 };
 
@@ -583,21 +583,21 @@ class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation
 public:
     CombatNavmeshSearchNode(BSNavmesh* apNavmesh, unsigned short ausTriangle, const NiPoint3& arLocation, char acFlags) : fDistance(0), usUserData(0), ucGoalIndex(0)
     {
-        pNavmesh = apNavmesh;
+        pNavMesh = apNavmesh;
         usTriangle = ausTriangle;
         Location = arLocation;
         Flags.Flags = acFlags;
     }
     CombatNavmeshSearchNode(BSNavmesh* apNavmesh, unsigned short ausTriangle, const NiPoint3& arLocation, bool abPreferred) : fDistance(0), usUserData(0), ucGoalIndex(0)
     {
-        pNavmesh = apNavmesh;
+        pNavMesh = apNavmesh;
         usTriangle = ausTriangle;
         Location = arLocation;
         Flags.Flags = abPreferred ? 4 : 0;
     }
     CombatNavmeshSearchNode(BSNavmesh* apNavmesh, unsigned short ausTriangle, const NiPoint3& arLocation) : fDistance(0), usUserData(0), ucGoalIndex(0)
     {
-        pNavmesh = apNavmesh;
+        pNavMesh = apNavmesh;
         usTriangle = ausTriangle;
         Location = arLocation;
         Flags.Flags = 0;
@@ -870,7 +870,7 @@ public:
 template <class P>
 bool CombatPathingSearchPolicyTunnel<P>::GetNodeConnections(const AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* apNode, BSScrapArray<BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> >& arConnectionArray)
 {
-    if (!bTunneled && fTunnelCost < FLT_MAX && apNode->NodeData.pNavmesh->Triangles[apNode->NodeData.usTriangle].IsTunnelable())
+    if (!bTunneled && fTunnelCost < FLT_MAX && apNode->NodeData.pNavMesh->Triangles[apNode->NodeData.usTriangle].IsTunnelable())
     {
         CombatPathingRequest* pRequest = this->pSearch->spRequest;
         if (!(pRequest->IsGoalRadiusLimited() && (pRequest->ucGoalLocationFlags & 2) > 0))
@@ -888,7 +888,7 @@ bool CombatPathingSearchPolicyTunnel<P>::GetNodeConnections(const AStarNode<Comb
                     BSNavmesh* pNavmesh = sp;
                     if (!rTriangle.IsTunnelable())
                         continue;
-                    if (pNavmesh == apNode->NodeData.pNavmesh && idx.v == apNode->NodeData.usTriangle)
+                    if (pNavmesh == apNode->NodeData.pNavMesh && idx.v == apNode->NodeData.usTriangle)
                         continue;
                     if (!CheckTraversal(*pRequest, rTriangle.ucTraversalFlags))
                         continue;

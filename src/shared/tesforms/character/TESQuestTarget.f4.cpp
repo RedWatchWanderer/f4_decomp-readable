@@ -369,7 +369,7 @@ public:
 
 class BSActorPathingMessage {
 public:
-    unsigned int eType;
+    unsigned int msgType;
     BSTSmartPointer<BSPathingRequest> spRequest;
     BSTSmartPointer<BSPathingSolution> spSolution;
     BSActorPathingMessage();
@@ -403,7 +403,7 @@ public:
         TeleportPath _TeleportPath;   // 0x0
         unsigned int hReference;   // 0x50
         BSTSmartPointer<BSActorPathingMessageQueue> spPathMessageQueue;   // 0x58
-        bool bForceRebuildQueued;   // 0x60
+        bool ForceRebuildQueued;   // 0x60
     };
 };
 
@@ -418,7 +418,7 @@ bool CheckForDeferredBuildResults(TESQuestTarget::REF_DATA *apRefData)
         if (apRefData->spPathMessageQueue->TryPop(resultMsg)) {
             // The listing holds its own reference to the request (lock inc into rbx) while it copies the path.
             BSTSmartPointer<BSPathingRequest> spRequest(resultMsg.spRequest);
-            if (resultMsg.eType == 0)
+            if (resultMsg.msgType == 0)
                 apRefData->_TeleportPath = static_cast<QuestPathingRequest *>(spRequest.get())->Path;
             resultMsg.spRequest = 0;
             resultMsg.spSolution = 0;
@@ -623,7 +623,7 @@ void* BSActorPathingMessageQueue_scalar_deleting_dtor(BSActorPathingMessageQueue
 // src: PC_PDB_2019 (class name).  Reasoned layout: the reference count comes first.
 class BSActorPathingMessageQueue {
 public:
-    volatile long iRefCount;
+    volatile long uiRefCount;
 };
 
 // src: PC_PDB_2019 (class name and destructor)
@@ -642,7 +642,7 @@ public:
         {
             BSActorPathingMessageQueue* pQueue = pMessageQueue;
             if (pQueue) {
-                if (_InterlockedDecrement(&pQueue->iRefCount) == 0) {
+                if (_InterlockedDecrement(&pQueue->uiRefCount) == 0) {
                     BSActorPathingMessageQueue_scalar_deleting_dtor(pQueue, 1);
                 }
             }

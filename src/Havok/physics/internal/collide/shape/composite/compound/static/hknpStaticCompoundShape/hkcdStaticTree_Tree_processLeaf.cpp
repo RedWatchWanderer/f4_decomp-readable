@@ -76,12 +76,12 @@ struct hknpShapeQueryInfo {
     hknpShapeKeyPath m_shapeKeyPath;          // 0x18
     const hkTransformf* m_shapeToWorld;       // 0x20
     const hknpShapeKeyMask* m_shapeKeyMask;   // 0x28
-    hkReal m_convexRadius;                    // 0x30
-    hkUint32 m_isScaled;                      // 0x34
-    hkUint32 m_scaleMode;                     // 0x38
+    hkReal m_shapeConvexRadius;                    // 0x30
+    hkUint32 m_shapeIsScaled;                      // 0x34
+    hkUint32 m_shapeScaleMode;                     // 0x38
     hkUint32 m_pad3c;                         // 0x3c
-    hkVector4f m_scale;                       // 0x40
-    hkVector4f m_offset;                      // 0x50
+    hkVector4f m_shapeScale;                       // 0x40
+    hkVector4f m_shapeScaleOffset;                      // 0x50
 
     __forceinline hknpShapeQueryInfo()
         : m_shapeKeyPath()
@@ -94,11 +94,11 @@ struct hknpShapeQueryInfo {
         m_shapeKeyPath = o.m_shapeKeyPath;
         m_shapeToWorld = o.m_shapeToWorld;
         m_shapeKeyMask = nullptr;
-        m_isScaled = o.m_isScaled;
-        m_scaleMode = o.m_scaleMode;
-        m_scale = o.m_scale;
-        m_offset = o.m_offset;
-        *reinterpret_cast<hkUint32*>(&m_convexRadius) = *reinterpret_cast<const hkUint32*>(&o.m_convexRadius);
+        m_shapeIsScaled = o.m_shapeIsScaled;
+        m_shapeScaleMode = o.m_shapeScaleMode;
+        m_shapeScale = o.m_shapeScale;
+        m_shapeScaleOffset = o.m_shapeScaleOffset;
+        *reinterpret_cast<hkUint32*>(&m_shapeConvexRadius) = *reinterpret_cast<const hkUint32*>(&o.m_shapeConvexRadius);
         return *this;
     }
 };
@@ -533,15 +533,15 @@ __forceinline void castShapeBody(ShapeCastT* sc, const hknpShapeInstance& instan
         childMask = sc->m_shapeKeyMask->m_childMasks[instanceId];
     }
     childInfo.m_shapeKeyMask = childMask;
-    childInfo.m_convexRadius = childShape->m_convexRadius;
+    childInfo.m_shapeConvexRadius = childShape->m_convexRadius;
 
     const hkVector4f scale = instance.m_scale;
     if (!scale.allEqual<3>(hkVector4f::getConstant<HK_QUADREAL_1>(), hkSimdFloat32::getConstant<HK_QUADREAL_EPS>())) {
         int scaleMode = ~(instance.getFlags() >> 5) & 1;
-        childInfo.m_isScaled = 1;
-        childInfo.m_scale = scale;
-        childInfo.m_offset.setZero();
-        childInfo.m_scaleMode = scaleMode;
+        childInfo.m_shapeIsScaled = 1;
+        childInfo.m_shapeScale = scale;
+        childInfo.m_shapeScaleOffset.setZero();
+        childInfo.m_shapeScaleMode = scaleMode;
         if (childShape->m_flags & 1) {
             const hkcdVertex* verts = childShape->getVertices();
             int numVerts = childShape->m_numVertices;
@@ -550,9 +550,9 @@ __forceinline void castShapeBody(ShapeCastT* sc, const hknpShapeInstance& instan
                 verts,
                 numVerts,
                 static_cast<hknpShape::ScaleMode>(scaleMode),
-                &childInfo.m_scale,
-                &childInfo.m_convexRadius,
-                &childInfo.m_offset);
+                &childInfo.m_shapeScale,
+                &childInfo.m_shapeConvexRadius,
+                &childInfo.m_shapeScaleOffset);
         }
     }
 

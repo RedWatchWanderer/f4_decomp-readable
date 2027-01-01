@@ -114,9 +114,9 @@ public:
     void GetChunkData(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -219,11 +219,11 @@ public:
     uint8_t pad18[0x20 - 0x18];
 };
 
-struct OldAttractionRuleData
+struct BGSAttractionRule_ATTRACTION_RULE_DATA_OLD
 {
-    float m_radius;
-    float m_minDelay;
-    float m_maxDelay;
+    float fRadius;
+    float fMinDelay;
+    float fMaxDelay;
 };
 
 struct ATTRACTION_RULE_DATA
@@ -256,9 +256,9 @@ bool BGSAttractionRule::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope editorScope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             editorScope.Restore();
@@ -276,15 +276,15 @@ bool BGSAttractionRule::Load(TESFile* apFile)
             break;
         }
         case CHUNK_AORD: {
-            OldAttractionRuleData oldData;
-            oldData.m_radius = 0.0f;
-            oldData.m_minDelay = 0.0f;
-            oldData.m_maxDelay = 0.0f;
+            BGSAttractionRule_ATTRACTION_RULE_DATA_OLD oldData;
+            oldData.fRadius = 0.0f;
+            oldData.fMinDelay = 0.0f;
+            oldData.fMaxDelay = 0.0f;
             apFile->GetChunkData(&oldData, sizeof(oldData));
-            m_data.fRadius = oldData.m_radius;
-            m_data.fMaxDelay = oldData.m_maxDelay;
+            m_data.fRadius = oldData.fRadius;
+            m_data.fMaxDelay = oldData.fMaxDelay;
             m_data.bRequiresLOS = false;
-            m_data.fMinDelay = oldData.m_minDelay;
+            m_data.fMinDelay = oldData.fMinDelay;
             break;
         }
         case CHUNK_AOR2:
@@ -484,14 +484,14 @@ struct Result1;
 
 struct Member30_Result1
 {
-	char data[0x8];
+	char pData[0x8];
 };
 
 struct Result1
 {
 	void** pVtable;
 	char pad08[0x12];
-	unsigned char u1a;
+	unsigned char cFormType;
 	char pad1b[0x5];
 	unsigned __int64 u20;
 	unsigned int u28;
@@ -524,7 +524,7 @@ Result1* ConcreteFormFactory_BGSAttractionRule_151_Create()
 	r1->u28 = 0;
 	r1->u2c = 0;
 	BSFixedString_ctor(&r1->k30);
-	r1->u1a = 0x97;
+	r1->cFormType = 0x97;
 	TESForm_InitializeData(r1);
 	TESForm_SetInitialized(r1, 1);
 	return r1;
@@ -540,14 +540,14 @@ struct BGSAttractionRule;
 struct BGSAttractionRule
 {
     uint8_t pad0[0x30];
-    unsigned char m30; // +0x30
+    void* cFormEditorID; // +0x30
 };
 
 void* BSFixedString_QString(void*);
 
 void BGSAttractionRule_GetFormEditorID(BGSAttractionRule* apArg1)
 {
-    BSFixedString_QString(&apArg1->m30);
+    BSFixedString_QString(&apArg1->cFormEditorID);
 }
 }   // namespace ns_BGSAttractionRule_GetFormEditorID
 
@@ -566,11 +566,11 @@ ENUM_FORM_ID GetBGSAttractionRuleFactoryFormID(const IFormFactory*)
 // @f4 0x1402a2bb0  shared/formcomponents/TESForm.h:215
 struct UnkObject {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
 void* ConcreteFormFactory_BGSAttractionRule_151_GetFormName(UnkObject* self) {
-    return self->unk08;
+    return self->pName;
 }
 
 // @f4 0x1402a2bc0  shared/formcomponents/TESForm.h:235
@@ -589,13 +589,13 @@ OBJECT_CATEGORY_TYPE GetBGSAttractionRuleFactoryObjectCategory(const IFormFactor
 struct Object
 {
     uint8_t unk00[0x8];
-    uint64_t value; // 0x08
+    uint64_t pName; // 0x08
 };
 
 // Returns the 64-bit field at offset 0x8.
 uint64_t ConcreteObjectFormFactory_BGSAttractionRule_151_120_4_GetObjectName(const Object* object)
 {
-    return object->value;
+    return object->pName;
 }
 
 // @f4 0x1402a2be0  shared/formcomponents/TESForm.h:234

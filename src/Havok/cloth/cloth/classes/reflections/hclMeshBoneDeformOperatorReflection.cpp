@@ -116,11 +116,11 @@ struct ArrayAllocator;
 struct AllocatorVtable {void* slots[4];void (*FreeArray)(ArrayAllocator*,void*,unsigned);};
 struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigned size){vtable->FreeArray(this,data,size);}};
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
-struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
+struct ArrayStorage {void* m_data;int m_size;unsigned m_capacityAndFlags;void release(unsigned elementSize){unsigned cap=m_capacityAndFlags;m_size=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(m_data,(cap&0x3fffffffu)*elementSize);m_data=0;m_capacityAndFlags=0x80000000u;}};
 extern void* hclMeshBoneDeformOperator_vftable[];extern void* hclOperator_vftable[];extern void* hkBaseObject_vftable[];
-struct Subobject {unsigned long long unk00,unk08,unk10;void hkStringPtr_dtor();};
-struct hclMeshBoneDeformOperator{void* vtable;unsigned long long unk08;Subobject sub;ArrayStorage first,second;void hclMeshBoneDeformOperator_dtor();};
-void hclMeshBoneDeformOperator::hclMeshBoneDeformOperator_dtor(){vtable=hclMeshBoneDeformOperator_vftable;second.release(2);first.release(80);vtable=hclOperator_vftable;sub.hkStringPtr_dtor();vtable=hkBaseObject_vftable;}
+struct Subobject {unsigned long long m_name,unk08,unk10;void hkStringPtr_dtor();};
+struct hclMeshBoneDeformOperator{void* vtable;unsigned long long unk08;Subobject sub;ArrayStorage m_triangleBonePairs,m_triangleBoneStartForBone;void hclMeshBoneDeformOperator_dtor();};
+void hclMeshBoneDeformOperator::hclMeshBoneDeformOperator_dtor(){vtable=hclMeshBoneDeformOperator_vftable;m_triangleBoneStartForBone.release(2);m_triangleBonePairs.release(80);vtable=hclOperator_vftable;sub.hkStringPtr_dtor();vtable=hkBaseObject_vftable;}
 }   // namespace ns_hclMeshBoneDeformOperator_dtor
 
 // @f4 0x141dfc540  Havok/cloth/cloth/operator/meshbonedeform/hclMeshBoneDeformOperator.h:27

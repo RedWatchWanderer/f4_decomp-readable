@@ -178,7 +178,7 @@ class hkbBehaviorGraph
 public:
     unsigned char unknownGraphData[0x100];
     hkRefPtr<hkbSymbolIdMap> m_variableIdMap;
-    unsigned char unknownPropertyIdMap[8];
+    unsigned char m_characterPropertyIdMap[8];
     hkRefPtr<hkbVariableValueSet> m_variableValueSet;
 };
 
@@ -194,11 +194,11 @@ class hkbContext
 public:
     hkbBehaviorGraph* getBehaviorGraph() const
     {
-        return m_behaviorGraph ? m_behaviorGraph : m_character->m_behaviorGraph.val();
+        return m_rootBehavior ? m_rootBehavior : m_character->m_behaviorGraph.val();
     }
 
     hkbCharacter* m_character;
-    hkbBehaviorGraph* m_behaviorGraph;
+    hkbBehaviorGraph* m_rootBehavior;
 };
 
 class hkbRealVariableSequencedData : public hkReferencedObject
@@ -672,23 +672,23 @@ namespace ns_hkArrayBase_hkbBoolVariableSequencedData_Sample_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkbBoolVariableSequencedData_Sample
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkbBoolVariableSequencedData_Sample_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkbBoolVariableSequencedData_Sample_reserve(hkArrayBase_hkbBoolVariableSequencedData_Sample* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -698,7 +698,7 @@ LocalHashSlot* hkArrayBase_hkbBoolVariableSequencedData_Sample_reserve(LocalHash
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -709,23 +709,23 @@ namespace ns_hkArrayBase_hkbIntVariableSequencedData_Sample_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkbIntVariableSequencedData_Sample
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkbIntVariableSequencedData_Sample_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkbIntVariableSequencedData_Sample_reserve(hkArrayBase_hkbIntVariableSequencedData_Sample* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -735,7 +735,7 @@ LocalHashSlot* hkArrayBase_hkbIntVariableSequencedData_Sample_reserve(LocalHashT
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -746,23 +746,23 @@ namespace ns_hkArrayBase_hkbRealVariableSequencedData_Sample_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkbRealVariableSequencedData_Sample
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkbRealVariableSequencedData_Sample_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkbRealVariableSequencedData_Sample_reserve(hkArrayBase_hkbRealVariableSequencedData_Sample* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -772,7 +772,7 @@ LocalHashSlot* hkArrayBase_hkbRealVariableSequencedData_Sample_reserve(LocalHash
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }

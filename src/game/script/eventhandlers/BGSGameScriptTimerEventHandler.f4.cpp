@@ -207,7 +207,7 @@ public:
 
 struct RemoveTimerItemWithObjectFunctor
 {
-    BSScript::Object* object;
+    BSScript::Object* TargetObj;
 };
 
 void BSTBinaryHeap_ConditionalRemoveImpl(void* queue, RemoveTimerItemWithObjectFunctor* functor);
@@ -254,7 +254,7 @@ struct Set {
 
 namespace BSScript { class Object; }
 struct BSTSmartPointerIntrusiveRefCount;
-template <class T, class RefManager> class BSTSmartPointer { public: T* ptr; };
+template <class T, class RefManager> class BSTSmartPointer { public: T* pPtr; };
 
 namespace GameScript {
 class TimerEventHandler {
@@ -262,7 +262,7 @@ public:
     void CancelAllGameTimeTimers(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>& apObject);
 
     uint8_t unk00[0x70];
-    BSSpinLock lock;           // +0x70
+    BSSpinLock TimerLock;           // +0x70
     uint8_t unk78[0x18];
     Set gameTimeTimers;   // +0x90
 };
@@ -272,10 +272,10 @@ public:
 // Removes every game-time timer of the object, under the lock, with the memory context set to 0x12.
 void GameScript::TimerEventHandler::CancelAllGameTimeTimers(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>& apObject)
 {
-    if (apObject.ptr) {
+    if (apObject.pPtr) {
         MemoryContextScope context(0x12);
-        BSAutoLock<BSSpinLock> guard(lock);
-        void* kfunctor = apObject.ptr;
+        BSAutoLock<BSSpinLock> guard(TimerLock);
+        void* kfunctor = apObject.pPtr;
         gameTimeTimers.BSTBinaryHeap_ConditionalRemoveImpl(kfunctor);
     }
 }
@@ -300,11 +300,11 @@ struct VObj_146e420 {
 
 struct Obj_146e420 {
     uint8_t unk00[0x18];
-    VObj_146e420* vobj;
+    VObj_146e420* pVM;
     uint8_t unk20[0x70 - 0x20];
-    BSSpinLock lock;
-    uint8_t sub78[0x90 - 0x78];
-    uint8_t sub90[8];
+    BSSpinLock TimerLock;
+    uint8_t TimerQueue[0x90 - 0x78];
+    uint8_t TimerGameTimeQueue_HeapArray_pBuffer[8];
 };
 
 extern uint8_t BSScript_Internal_CachedErrorMessageImpl_char_vftable;
@@ -318,9 +318,9 @@ extern "C" void __fastcall BSTArray_ForEach_lambda_be1fd3be(void* sub, Obj_146e4
 typedef void (__fastcall *V1e8_146e420)(VObj_146e420*, StrRef_146e420*, uint32_t);
 
 void __fastcall LocalTarget(Obj_146e420* self) {
-    LockGuard guard(&self->lock);
+    LockGuard guard(&self->TimerLock);
     {
-        VObj_146e420* v = self->vobj;
+        VObj_146e420* v = self->pVM;
         StrRef_146e420 s;
         BSScript_ICachedErrorMessage_ctor(&s);
         s.vtbl = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
@@ -332,9 +332,9 @@ void __fastcall LocalTarget(Obj_146e420* self) {
         BSScript_ICachedErrorMessage_dtor(&s);
     }
     Obj_146e420* tmp1 = self;
-    BSTArray_ForEach_lambda_0319b62d(self->sub78, &tmp1);
+    BSTArray_ForEach_lambda_0319b62d(self->TimerQueue, &tmp1);
     {
-        VObj_146e420* v = self->vobj;
+        VObj_146e420* v = self->pVM;
         StrRef_146e420 s;
         BSScript_ICachedErrorMessage_ctor(&s);
         s.vtbl = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
@@ -346,7 +346,7 @@ void __fastcall LocalTarget(Obj_146e420* self) {
         BSScript_ICachedErrorMessage_dtor(&s);
     }
     Obj_146e420* tmp2 = self;
-    BSTArray_ForEach_lambda_be1fd3be(self->sub90, &tmp2);
+    BSTArray_ForEach_lambda_be1fd3be(self->TimerGameTimeQueue_HeapArray_pBuffer, &tmp2);
 }
 
 // @f4 0x14146e560  game/script/eventhandlers/BGSGameScriptTimerEventHandler.cpp:748
@@ -393,7 +393,7 @@ struct BSTSmartPointer {
 namespace GameScript {
     namespace Internal {
         struct ScriptTimer {
-            uint32_t unk00;
+            uint32_t uiRefCount;
             uint32_t uiExpireTime;
             uint32_t uiTimerID;
             uint32_t pad0C;
@@ -438,16 +438,16 @@ namespace GameScript {
             const BSTThreadScrapFunction<BSContainer::ForEachResult(unsigned int, float)>& aFunctor) const;
 
         uint64_t unk08;
-        uint64_t unk10;
-        uint64_t unk18;
-        uint64_t unk20;
-        uint64_t unk28;
+        uint64_t rGameVM;
+        uint64_t pVM;
+        uint64_t WaitTimerLock;
+        uint64_t WaitingTimers_HeapArray_pBuffer;
         uint64_t unk30;
         uint64_t unk38;
-        uint64_t unk40;
+        uint64_t MenuModeWaitingTimers_HeapArray_pBuffer;
         uint64_t unk48;
         uint64_t unk50;
-        uint64_t unk58;
+        uint64_t GameTimeWaitingTimers_HeapArray_pBuffer;
         uint64_t unk60;
         uint64_t unk68;
         mutable BSSpinLock TimerLock;
@@ -518,7 +518,7 @@ struct BSTSmartPointer {
 namespace GameScript {
     namespace Internal {
         struct ScriptTimer {
-            uint32_t unk00;
+            uint32_t uiRefCount;
             uint32_t uiExpireTime;
             uint32_t uiTimerID;
             uint32_t pad0C;
@@ -566,21 +566,21 @@ namespace GameScript {
             const BSTThreadScrapFunction<BSContainer::ForEachResult(unsigned int, float)>& aFunctor) const;
 
         uint64_t unk08;
-        uint64_t unk10;
-        uint64_t unk18;
-        uint64_t unk20;
-        uint64_t unk28;
+        uint64_t rGameVM;
+        uint64_t pVM;
+        uint64_t WaitTimerLock;
+        uint64_t WaitingTimers_HeapArray_pBuffer;
         uint64_t unk30;
         uint64_t unk38;
-        uint64_t unk40;
+        uint64_t MenuModeWaitingTimers_HeapArray_pBuffer;
         uint64_t unk48;
         uint64_t unk50;
-        uint64_t unk58;
+        uint64_t GameTimeWaitingTimers_HeapArray_pBuffer;
         uint64_t unk60;
         uint64_t unk68;
         mutable BSSpinLock TimerLock;
         TimerQueue Timers;
-        TimerQueue GameTimeTimers;
+        TimerQueue TimerGameTimeQueue;
     };
 }
 
@@ -591,7 +591,7 @@ void GameScript::TimerEventHandler::ForEachGameTimeTimer(
 {
     BSAutoLock<BSSpinLock> lock(TimerLock);
 
-    GameTimeTimers.ForEach([&](const BSTSmartPointer<Internal::ScriptTimer>& spTimer) -> BSContainer::ForEachResult {
+    TimerGameTimeQueue.ForEach([&](const BSTSmartPointer<Internal::ScriptTimer>& spTimer) -> BSContainer::ForEachResult {
         if (spTimer && spTimer->pObject == &aObject)
         {
             float hours = static_cast<float>(spTimer->uiExpireTime - BSTSingletonSDMBase_pinstanceS_GameVM->GetCurrentVMGameTime()) * 0.001f * 24.0f;

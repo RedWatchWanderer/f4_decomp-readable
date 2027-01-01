@@ -66,7 +66,7 @@ namespace ns_AnimationSystemUtils_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -78,11 +78,11 @@ bool AnimationSystemUtils_lambda_4b841932_operator_call(void* context, Entry** a
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -105,18 +105,18 @@ struct UtilsClipData;
 #pragma pack(push, 1)
 struct UtilsClipData
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned int u10;
+	unsigned __int64 pClipData;
+	unsigned __int64 pAnimData;
+	unsigned int fPlaybackSpeed;
 	unsigned __int64 u14;
 };
 #pragma pack(pop)
 
 UtilsClipData* AnimationSystemUtils_UtilsClipData_ctor_ClipGeneratorData_BoundAnimationData(UtilsClipData* apThis, unsigned __int64 apClipData, unsigned __int64 apAnimData)
 {
-	apThis->u0 = apClipData;
-	apThis->u8 = apAnimData;
-	apThis->u10 = 0x3f800000;
+	apThis->pClipData = apClipData;
+	apThis->pAnimData = apAnimData;
+	apThis->fPlaybackSpeed = 0x3f800000;
 	apThis->u14 = 0x3f800000;
 	return apThis;
 }
@@ -125,21 +125,21 @@ UtilsClipData* AnimationSystemUtils_UtilsClipData_ctor_ClipGeneratorData_BoundAn
 // @f4 0x1407ff820  shared/animation/AnimationSystemUtils.cpp:157
 // Two pointers followed by three floats.
 struct Record {
-    void* first;
-    void* second;
-    float x;
-    float y;
-    float z;
+    void* pClipData;
+    void* pAnimData;
+    float fPlaybackSpeed;
+    float fMotionWeight;
+    float fCurrentTime;
 };
 
 // AnimationSystemUtils_UtilsClipData_ctor_float: fills a record and returns it.  src: reasoned name (placeholder kept)
 Record* AnimationSystemUtils_UtilsClipData_ctor_float(Record* self, void* apClipData, void* apAnimData, float afPlaybackSpeed, float afMotionWeight, float afCurrentTime)
 {
-    self->first = apClipData;
-    self->second = apAnimData;
-    self->x = afPlaybackSpeed;
-    self->y = afMotionWeight;
-    self->z = afCurrentTime;
+    self->pClipData = apClipData;
+    self->pAnimData = apAnimData;
+    self->fPlaybackSpeed = afPlaybackSpeed;
+    self->fMotionWeight = afMotionWeight;
+    self->fCurrentTime = afCurrentTime;
     return self;
 }
 
@@ -147,20 +147,20 @@ Record* AnimationSystemUtils_UtilsClipData_ctor_float(Record* self, void* apClip
 namespace ns_AnimationSystemUtils_UtilsClipData_ctor_2 {
 struct UtilsClipData
 {
-    uint64_t field00;
-    uint64_t field08;
-    uint32_t field10;
-    uint32_t field14;
-    uint32_t field18;
+    uint64_t pClipData;
+    uint64_t pAnimData;
+    uint32_t fPlaybackSpeed;
+    uint32_t fMotionWeight;
+    uint32_t fCurrentTime;
 };
 
 extern "C" UtilsClipData* AnimationSystemUtils_UtilsClipData_ctor(UtilsClipData* dest, const UtilsClipData* arCopy)
 {
-    dest->field00 = arCopy->field00;
-    dest->field08 = arCopy->field08;
-    dest->field10 = arCopy->field10;
-    dest->field14 = arCopy->field14;
-    dest->field18 = arCopy->field18;
+    dest->pClipData = arCopy->pClipData;
+    dest->pAnimData = arCopy->pAnimData;
+    dest->fPlaybackSpeed = arCopy->fPlaybackSpeed;
+    dest->fMotionWeight = arCopy->fMotionWeight;
+    dest->fCurrentTime = arCopy->fCurrentTime;
 
     return dest;
 }
@@ -169,20 +169,20 @@ extern "C" UtilsClipData* AnimationSystemUtils_UtilsClipData_ctor(UtilsClipData*
 // @f4 0x1407ff880  shared/animation/AnimationSystemUtils.cpp:183
 struct DataBlock
 {
-    uint64_t field00;
-    uint64_t field08;
-    uint32_t field10;
-    uint32_t field14;
-    uint32_t field18;
+    uint64_t pClipData;
+    uint64_t pAnimData;
+    uint32_t fPlaybackSpeed;
+    uint32_t fMotionWeight;
+    uint32_t fCurrentTime;
 };
 
 extern "C" DataBlock* AnimationSystemUtils_UtilsClipData_operator_assign(DataBlock* dest, const DataBlock* arCopy)
 {
-    dest->field00 = arCopy->field00;
-    dest->field08 = arCopy->field08;
-    dest->field10 = arCopy->field10;
-    dest->field14 = arCopy->field14;
-    dest->field18 = arCopy->field18;
+    dest->pClipData = arCopy->pClipData;
+    dest->pAnimData = arCopy->pAnimData;
+    dest->fPlaybackSpeed = arCopy->fPlaybackSpeed;
+    dest->fMotionWeight = arCopy->fMotionWeight;
+    dest->fCurrentTime = arCopy->fCurrentTime;
 
     return dest;
 }
@@ -193,8 +193,8 @@ struct UtilsClipData;
 
 struct UtilsClipData
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
+	unsigned __int64 pClipData;
+	unsigned __int64 pAnimData;
 };
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -202,18 +202,18 @@ extern __declspec(thread) unsigned int etMemContextS;
 void AnimationSystemUtils_UtilsClipData_dtor(UtilsClipData* apThis)
 {
 	unsigned int v0 = etMemContextS;
-	apThis->u0 = 0;
-	apThis->u8 = 0;
+	apThis->pClipData = 0;
+	apThis->pAnimData = 0;
 	etMemContextS = v0;
 }
 }   // namespace ns_AnimationSystemUtils_UtilsClipData_dtor
 
 // @f4 0x1407ffd20  shared/animation/AnimationSystemUtils.cpp:320
 namespace ns_AnimationSystemUtils_GetStoredClipInfoFromEvent {
-struct StackObj38
+struct AnimationClipDataSingleton_AnimationClipData
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* pClipData; // +0x0
+    void* pAnimData; // +0x8
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -231,7 +231,7 @@ void atexit_BSFixedString_QEmptyString_empty();
 int AnimationSystemUtils_GetStoredClipInfoFromEvent(void* arSubGraphIdentifier, void* arEventName, void* arGraphName, void* arClipData)
 {
     unsigned char clipGeneratorName[8];
-    StackObj38 tmp2;
+    AnimationClipDataSingleton_AnimationClipData tmp2;
     unsigned char value7;
     void* result;
     unsigned char result2;
@@ -251,15 +251,15 @@ int AnimationSystemUtils_GetStoredClipInfoFromEvent(void* arSubGraphIdentifier, 
             result3 = BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
             result4 = atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
-        tmp2.m0 = 0;
-        tmp2.m8 = 0;
+        tmp2.pClipData = 0;
+        tmp2.pAnimData = 0;
         result5 = AnimationClipDataSingleton_GetClipInformation_2(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton, arSubGraphIdentifier, clipGeneratorName, BSFixedString_QEmptyString_empty, &tmp2);
         if (result5 == 0)
         {
             value7 = result5;
             goto L_bb;
         }
-        result6 = BSTArray_Add_AnimationSystemUtils(arClipData, tmp2.m0, tmp2.m8);
+        result6 = BSTArray_Add_AnimationSystemUtils(arClipData, tmp2.pClipData, tmp2.pAnimData);
         value9 = 1;
     }
     else
@@ -351,54 +351,54 @@ struct NiPoint3 {
     void operator+=(const NiPoint3& p) { x += p.x; y += p.y; z += p.z; }
 };
 extern const NiPoint3 NiPoint3_ZERO;
-struct MotionSamples {
-    unsigned __int64 taggedData;
-    unsigned count;
-    bool hasTaggedStorage() const { return (static_cast<unsigned char>(taggedData) & 1) != 0; }
+struct BSTInterpolatorData_NiPoint3 {
+    unsigned __int64 InterpolatorDataA;
+    unsigned uiSize;
+    bool hasTaggedStorage() const { return (static_cast<unsigned char>(InterpolatorDataA) & 1) != 0; }
     const NiPoint3& last() const;
 };
-extern const NiPoint3* BSTInterpolatorData_NiPoint3_GetZeroItem(const MotionSamples*);
-inline const NiPoint3& MotionSamples::last() const {
-    if (count > static_cast<unsigned>(!hasTaggedStorage()))
-        return reinterpret_cast<const NiPoint3*>(taggedData & ~1ULL)[count - 1];
+extern const NiPoint3* BSTInterpolatorData_NiPoint3_GetZeroItem(const BSTInterpolatorData_NiPoint3*);
+inline const NiPoint3& BSTInterpolatorData_NiPoint3::last() const {
+    if (uiSize > static_cast<unsigned>(!hasTaggedStorage()))
+        return reinterpret_cast<const NiPoint3*>(InterpolatorDataA & ~1ULL)[uiSize - 1];
     return *BSTInterpolatorData_NiPoint3_GetZeroItem(this);
 }
-struct MotionTrack {
+struct BoundAnimationData {
     void* type;
-    MotionSamples samples;
+    BSTInterpolatorData_NiPoint3 Translation;
     char trackState[0x18];
-    float duration;
+    float Duration;
 };
-struct MotionClip {
+struct ClipGeneratorData {
     char playback[12];
-    float offset;
-    bool loop, mirror;
+    float CropStartTime;
+    bool EventCount, Mirrored;
 };
-struct MotionContribution {
-    MotionClip* clip;
-    MotionTrack* track;
-    float rate, weight;
+struct AnimationSystemUtils_UtilsClipData {
+    ClipGeneratorData* pClipData;
+    BoundAnimationData* pAnimData;
+    float fPlaybackSpeed, fMotionWeight;
     unsigned __int64 state;
 };
 struct MotionBlend {
     void* type;
-    MotionContribution* entries;
+    AnimationSystemUtils_UtilsClipData* entries;
     unsigned capacity, allocatorState, count;
 };
-extern void BoundAnimationData_GetTranslationAtTime(MotionTrack*, float, NiPoint3&);
+extern void BoundAnimationData_GetTranslationAtTime(BoundAnimationData*, float, NiPoint3&);
 bool AnimationSystemUtils_GetAnimationTranslation(const MotionBlend* arClipData, NiPoint3& arTranslate) {
     arTranslate = NiPoint3_ZERO;
     bool contributed = false;
     for (unsigned i = 0; i < arClipData->count; ++i) {
-        if (!(arClipData->entries[i].weight <= 0.0f) && arClipData->entries[i].track && arClipData->entries[i].clip) {
-            NiPoint3 endpoint = !(arClipData->entries[i].rate < 0) ? arClipData->entries[i].track->samples.last() : NiPoint3_ZERO;
+        if (!(arClipData->entries[i].fMotionWeight <= 0.0f) && arClipData->entries[i].pAnimData && arClipData->entries[i].pClipData) {
+            NiPoint3 endpoint = !(arClipData->entries[i].fPlaybackSpeed < 0) ? arClipData->entries[i].pAnimData->Translation.last() : NiPoint3_ZERO;
             NiPoint3 nipstart = NiPoint3_ZERO;
-            float rate = arClipData->entries[i].rate;
-            float time = rate > 0 ? rate * 0.0f + arClipData->entries[i].clip->offset
-                                  : rate * 0.0f + arClipData->entries[i].track->duration - arClipData->entries[i].clip->offset;
-            BoundAnimationData_GetTranslationAtTime(arClipData->entries[i].track, time, nipstart);
-            NiPoint3 delta = (endpoint - nipstart) * arClipData->entries[i].weight;
-            if (arClipData->entries[i].clip->mirror)
+            float rate = arClipData->entries[i].fPlaybackSpeed;
+            float time = rate > 0 ? rate * 0.0f + arClipData->entries[i].pClipData->CropStartTime
+                                  : rate * 0.0f + arClipData->entries[i].pAnimData->Duration - arClipData->entries[i].pClipData->CropStartTime;
+            BoundAnimationData_GetTranslationAtTime(arClipData->entries[i].pAnimData, time, nipstart);
+            NiPoint3 delta = (endpoint - nipstart) * arClipData->entries[i].fMotionWeight;
+            if (arClipData->entries[i].pClipData->Mirrored)
                 delta.x = -delta.x;
             arTranslate += delta;
             contributed = true;
@@ -443,54 +443,54 @@ public:
 };
 extern const NiPoint3 NiPoint3_ZERO;
 
-struct InterpolatorSamples {
-  unsigned __int64 taggedData;
-  unsigned count;
+struct BSTInterpolatorData_NiPoint3 {
+  unsigned __int64 InterpolatorDataA;
+  unsigned uiSize;
   bool hasTaggedStorage() const {
-    return (static_cast<unsigned char>(taggedData) & 1) != 0;
+    return (static_cast<unsigned char>(InterpolatorDataA) & 1) != 0;
   }
   const NiPoint3 &last() const;
 };
-extern const NiPoint3 *BSTInterpolatorData_NiPoint3_GetZeroItem(const InterpolatorSamples *);
-inline const NiPoint3 &InterpolatorSamples::last() const {
-  if (count > static_cast<unsigned>(!hasTaggedStorage()))
-    return reinterpret_cast<const NiPoint3 *>(taggedData & ~1ULL)[count - 1];
+extern const NiPoint3 *BSTInterpolatorData_NiPoint3_GetZeroItem(const BSTInterpolatorData_NiPoint3 *);
+inline const NiPoint3 &BSTInterpolatorData_NiPoint3::last() const {
+  if (uiSize > static_cast<unsigned>(!hasTaggedStorage()))
+    return reinterpret_cast<const NiPoint3 *>(InterpolatorDataA & ~1ULL)[uiSize - 1];
   return *BSTInterpolatorData_NiPoint3_GetZeroItem(this);
 }
 
 class BoundAnimationData {
 public:
   void *type;
-  InterpolatorSamples Translations;
+  BSTInterpolatorData_NiPoint3 Translation;
   char animation[0x18];
-  float duration;
+  float Duration;
   void GetTranslationAtTime(float afDelta, NiPoint3 &arOut) const;
 };
 
-struct ClipTiming {
+struct ClipGeneratorData {
   char playback[12];
-  float offset;
-  bool loop, mirror;
+  float CropStartTime;
+  bool EventCount, Mirrored;
 };
 
 template <class T> class BSScrapArray {
 public:
-  void *heap;
-  T *data;
+  void *pScrapHeap;
+  T *pBuffer;
   unsigned __int64 capacity;
-  unsigned size;
+  unsigned iSize;
 };
 
 namespace AnimationSystemUtils {
 struct UtilsClipData {
-  ClipTiming *clip;
-  BoundAnimationData *bound;
-  float speed;
-  float weight;
+  ClipGeneratorData *pClipData;
+  BoundAnimationData *pAnimData;
+  float fPlaybackSpeed;
+  float fMotionWeight;
   unsigned __int64 state;
   float TimeAt(float afTime) const {
-    return speed > 0 ? speed * afTime + clip->offset
-                     : speed * afTime + bound->duration - clip->offset;
+    return fPlaybackSpeed > 0 ? fPlaybackSpeed * afTime + pClipData->CropStartTime
+                     : fPlaybackSpeed * afTime + pAnimData->Duration - pClipData->CropStartTime;
   }
 };
 
@@ -498,16 +498,16 @@ struct UtilsClipData {
 void GetTranslationFromClipData(const BSScrapArray<UtilsClipData> &arClipData,
                                 float afTime, NiPoint3 &arOut) {
   arOut = NiPoint3_ZERO;
-  for (unsigned ui = 0; ui < arClipData.size; ++ui) {
-    if (arClipData.data[ui].bound && arClipData.data[ui].clip) {
+  for (unsigned ui = 0; ui < arClipData.iSize; ++ui) {
+    if (arClipData.pBuffer[ui].pAnimData && arClipData.pBuffer[ui].pClipData) {
       NiPoint3 niptempTranslation = NiPoint3_ZERO;
-      arClipData.data[ui].bound->GetTranslationAtTime(
-          arClipData.data[ui].TimeAt(afTime), niptempTranslation);
-      if (arClipData.data[ui].speed < 0)
-        niptempTranslation -= arClipData.data[ui].bound->Translations.last();
-      niptempTranslation *= arClipData.data[ui].weight;
+      arClipData.pBuffer[ui].pAnimData->GetTranslationAtTime(
+          arClipData.pBuffer[ui].TimeAt(afTime), niptempTranslation);
+      if (arClipData.pBuffer[ui].fPlaybackSpeed < 0)
+        niptempTranslation -= arClipData.pBuffer[ui].pAnimData->Translation.last();
+      niptempTranslation *= arClipData.pBuffer[ui].fMotionWeight;
       float fX = niptempTranslation.x;
-      if (arClipData.data[ui].clip->mirror)
+      if (arClipData.pBuffer[ui].pClipData->Mirrored)
         fX = -fX;
       arOut.x += fX;
       arOut.y += niptempTranslation.y;
@@ -540,33 +540,33 @@ struct MotionSamples {
     unsigned __int64 taggedData;
     unsigned count;
 };
-struct MotionTrack {
+struct BoundAnimationData {
     void* type;
-    MotionSamples samples;
+    MotionSamples Translation;
     char trackState[0x18];
-    float duration;
+    float Duration;
 };
-struct MotionClip {
+struct ClipGeneratorData {
     char playback[12];
-    float offset;
-    bool loop, mirror;
+    float CropStartTime;
+    bool EventCount, Mirrored;
 };
-struct MotionContribution {
-    MotionClip* clip;
-    MotionTrack* track;
-    float rate, weight;
+struct AnimationSystemUtils_UtilsClipData {
+    ClipGeneratorData* pClipData;
+    BoundAnimationData* pAnimData;
+    float fPlaybackSpeed, fMotionWeight;
     unsigned __int64 state;
 };
 struct MotionBlend {
     void* type;
-    MotionContribution* entries;
+    AnimationSystemUtils_UtilsClipData* entries;
     unsigned capacity, allocatorState, count;
 };
-extern void BoundAnimationData_GetTranslationAtTime(MotionTrack*, float, NiPoint3&);
+extern void BoundAnimationData_GetTranslationAtTime(BoundAnimationData*, float, NiPoint3&);
 extern float AnimationSystemUtils_GetAnimationEndTime(const MotionBlend*);
-inline float sampleTime(const MotionContribution& entry, float time) {
-    return entry.rate > 0 ? entry.rate * time + entry.clip->offset
-                          : entry.rate * time + entry.track->duration - entry.clip->offset;
+inline float sampleTime(const AnimationSystemUtils_UtilsClipData& entry, float time) {
+    return entry.fPlaybackSpeed > 0 ? entry.fPlaybackSpeed * time + entry.pClipData->CropStartTime
+                          : entry.fPlaybackSpeed * time + entry.pAnimData->Duration - entry.pClipData->CropStartTime;
 }
 void AnimationSystemUtils_GetVelocityFromClipData(const MotionBlend* arClipDataC, float afTime, NiPoint3& arOut) {
     arOut = NiPoint3_ZERO;
@@ -579,11 +579,11 @@ void AnimationSystemUtils_GetVelocityFromClipData(const MotionBlend* arClipDataC
             afTime = sampleInterval;
         float previousTime = afTime - sampleInterval;
         for (unsigned i = 0; i < arClipDataC->count; ++i) {
-            if (arClipDataC->entries[i].track && arClipDataC->entries[i].clip) {
+            if (arClipDataC->entries[i].pAnimData && arClipDataC->entries[i].pClipData) {
                 NiPoint3 transBefore = NiPoint3_ZERO;
                 NiPoint3 transAfter = NiPoint3_ZERO;
-                BoundAnimationData_GetTranslationAtTime(arClipDataC->entries[i].track, sampleTime(arClipDataC->entries[i], previousTime), transBefore);
-                BoundAnimationData_GetTranslationAtTime(arClipDataC->entries[i].track, sampleTime(arClipDataC->entries[i], afTime), transAfter);
+                BoundAnimationData_GetTranslationAtTime(arClipDataC->entries[i].pAnimData, sampleTime(arClipDataC->entries[i], previousTime), transBefore);
+                BoundAnimationData_GetTranslationAtTime(arClipDataC->entries[i].pAnimData, sampleTime(arClipDataC->entries[i], afTime), transAfter);
                 arOut = (transAfter - transBefore) * (1.0f / sampleInterval);
             }
         }
@@ -618,25 +618,25 @@ struct AnimationData {  // src: PDB 1.10.155
 
 struct BoundAnimationData {  // src: PDB 1.10.155
     char pad0[0x30];
-    float duration;
+    float Duration;
 };
 
 struct UtilsClipData {  // src: PDB 1.10.155
-    AnimationData* spAnimation;
-    BoundAnimationData* pBound;
-    float speed;
+    AnimationData* pClipData;
+    BoundAnimationData* pAnimData;
+    float fPlaybackSpeed;
     char pad1[0x0C];
 };
 
-struct ClipDataArray {  // src: PDB 1.10.155
+struct BSScrapArray_AnimationSystemUtils_UtilsClipData {  // src: PDB 1.10.155
     char pad0[8];
     UtilsClipData* pBuffer;
     char pad1[8];
-    uint32_t size;
+    uint32_t iSize;
 };
 
 extern "C" {
-extern float AnimationSystemUtils_GetAnimationEndTime(const ClipDataArray* clip);
+extern float AnimationSystemUtils_GetAnimationEndTime(const BSScrapArray_AnimationSystemUtils_UtilsClipData* clip);
 extern void BoundAnimationData_GetRotationAtTime(BoundAnimationData* bound, float time, NiQuaternion* out);
 extern NiQuaternion* NiQuaternion_UnitInverse(NiQuaternion* result, const NiQuaternion* quat);
 extern NiQuaternion* NiQuaternion_operator_mul_assign(NiQuaternion* self, const NiQuaternion* other);
@@ -647,7 +647,7 @@ extern void NiMatrix3_ToEulerAnglesZXY(const NiMatrix3* matrix, float* fz, float
 namespace AnimationSystemUtils {  // src: PDB 1.10.155
 
 // Returns the rotational speed derived from the clip data at the given time.
-void GetRotSpeedFromClipData(const ClipDataArray* arClipDataC, float afTime, NiPoint3* arOut)
+void GetRotSpeedFromClipData(const BSScrapArray_AnimationSystemUtils_UtilsClipData* arClipDataC, float afTime, NiPoint3* arOut)
 {
     arOut->x = NiPoint3_ZERO;
     arOut->y = NiPoint3_ZERO_y;
@@ -662,7 +662,7 @@ void GetRotSpeedFromClipData(const ClipDataArray* arClipDataC, float afTime, NiP
 
         const float elapsed = afTime - 0.03333f;
 
-        for (uint32_t i = 0; i < arClipDataC->size; ++i) {
+        for (uint32_t i = 0; i < arClipDataC->iSize; ++i) {
             uint64_t slot = 32ULL * i;
             BoundAnimationData* pBound = *(BoundAnimationData**)((uint8_t*)arClipDataC->pBuffer + slot + 8);
             if (pBound == nullptr || *(uint64_t*)((uint8_t*)arClipDataC->pBuffer + slot) == 0)
@@ -682,7 +682,7 @@ void GetRotSpeedFromClipData(const ClipDataArray* arClipDataC, float afTime, NiP
             if (speed > 0.0f)
                 beforeTime = beforeTime * elapsed + spAnimation->startTime;
             else
-                beforeTime = (beforeTime * elapsed + pBound->duration) - spAnimation->startTime;
+                beforeTime = (beforeTime * elapsed + pBound->Duration) - spAnimation->startTime;
             BoundAnimationData_GetRotationAtTime(pBound, beforeTime, &quatBefore);
 
             uint8_t* pBufferAfter = (uint8_t*)arClipDataC->pBuffer;
@@ -691,7 +691,7 @@ void GetRotSpeedFromClipData(const ClipDataArray* arClipDataC, float afTime, NiP
             if (speedAfter > 0.0f)
                 afterTime = afterTime * afTime + (*(AnimationData**)&pBufferAfter[slot])->startTime;
             else
-                afterTime = (afterTime * afTime + (*(BoundAnimationData**)&pBufferAfter[slot + 8])->duration) - (*(AnimationData**)&pBufferAfter[slot])->startTime;
+                afterTime = (afterTime * afTime + (*(BoundAnimationData**)&pBufferAfter[slot + 8])->Duration) - (*(AnimationData**)&pBufferAfter[slot])->startTime;
             BoundAnimationData_GetRotationAtTime(*(BoundAnimationData**)&pBufferAfter[slot + 8], afterTime, &quatAfter);
 
             NiQuaternion result;
@@ -759,7 +759,7 @@ uint8_t AnimationSystemUtils_CreateAnimationClipInfoFromStoredData(uint64_t arId
 // @f4 0x1408019b0  shared/animation/AnimationSystemUtils.cpp:1593
 namespace ns_AnimationSystemUtils_GetAnimationEndpoint_NiQuaternion {
 // A three component vector scaled in place.  src: reasoned name
-struct Vec3 {
+struct NiPoint3 {
     float x;  // 0x00
     float y;  // 0x04
     float z;  // 0x08
@@ -771,12 +771,12 @@ struct MeasuredObject {
 };
 
 extern "C" float AnimationSystemUtils_GetAnimationEndTime(MeasuredObject* obj);
-extern "C" bool AnimationSystemUtils_SumAnimationDataToTime(MeasuredObject* obj, float measured, Vec3* vector,
+extern "C" bool AnimationSystemUtils_SumAnimationDataToTime(MeasuredObject* obj, float measured, NiPoint3* vector,
                               void* context);
 
 // Measures the object, stores the result and scales the vector when the measurement
 // succeeds.  src: reasoned name
-bool ScaleByMeasurement(float afScale, MeasuredObject* arClipData, Vec3* arEndPoint, void* arEndRotation,
+bool ScaleByMeasurement(float afScale, MeasuredObject* arClipData, NiPoint3* arEndPoint, void* arEndRotation,
                         float* arfEndTime)
 {
     float measured = AnimationSystemUtils_GetAnimationEndTime(arClipData);
@@ -821,11 +821,11 @@ struct NiPoint4 {
   }
 };
 struct __declspec(align(16)) NiMatrix3 {
-  NiPoint4 row[3];
+  NiPoint4 m_pEntry[3];
   NiMatrix3 &operator=(const NiMatrix3 &other) {
     for (int i = 0; i < 3; ++i) {
-      const NiPoint4 &source = other.row[i];
-      row[i] = source;
+      const NiPoint4 &source = other.m_pEntry[i];
+      m_pEntry[i] = source;
     }
     return *this;
   }
@@ -836,7 +836,7 @@ struct __declspec(align(16)) NiMatrix3 {
   }
 };
 struct NiQuaternion {
-  float w, x, y, z;
+  float m_fW, m_fX, m_fY, m_fZ;
   void NiQuaternion_ToRotation(NiMatrix3 &) const;
 };
 struct Movement;
@@ -892,9 +892,9 @@ public:
 
 struct ContourQueryParams
 {
-    bool* result;
-    SubgraphIdentifier* identifier;
-    BSFixedString* contourName;
+    bool* bvalidContour;
+    SubgraphIdentifier* arIdentifier;
+    BSFixedString* arContourName;
 };
 
 struct VisithkbGraphFunctor
@@ -940,9 +940,9 @@ bool AnimationSystemUtils::GetContourInformation(IAnimationGraphManagerHolder co
 
         SubgraphIdentifier_ctor_BSSubGraphDataTypes(&myhkbVisitor.identifier);
         BSFixedString_ctor(&myhkbVisitor.contourName);
-        graphContourQuery.result = &bvalidContour;
-        graphContourQuery.identifier = &arIdentifier;
-        graphContourQuery.contourName = &arContourName;
+        graphContourQuery.bvalidContour = &bvalidContour;
+        graphContourQuery.arIdentifier = &arIdentifier;
+        graphContourQuery.arContourName = &arContourName;
         myhkbVisitor.params = &graphContourQuery;
         BSAnimationGraphManager_VisitActiveGraph_lambda_a3494641(spmanager, &myhkbVisitor);
         BSFixedString_dtor(&myhkbVisitor.contourName);
@@ -1013,31 +1013,31 @@ bool AnimationSystemUtils_ActivateGamebryoSequence(void*, void* arSequenceNameC)
 // @f4 0x140802650  shared/animation/AnimationSystemUtils.cpp:1000
 namespace ns_AnimationSystemUtils_DoesControllerManagerHaveActiveSequences {
 // An entry of the searched array.  src: reasoned name
-struct Entry {
+struct NiControllerSequence {
     unsigned char pad00[0x68];  // 0x00
-    uint32_t field68;           // 0x68
+    uint32_t m_eState;           // 0x68
 };
 
 // The object holding the array of entries.  src: reasoned name
-struct EntryHolder {
+struct NiControllerManager {
     unsigned char pad00[0x50];  // 0x50
-    Entry** entries;            // 0x50
+    NiControllerSequence** m_kSequenceArray_m_pBase;            // 0x50
     unsigned char pad58[2];     // 0x58
-    uint16_t count;             // 0x5a
+    uint16_t m_kSequenceArray_m_usSize;             // 0x5a
 };
 
-extern "C" EntryHolder* NiControllerManager_GetNiControllerManager(void* arg);
+extern "C" NiControllerManager* NiControllerManager_GetNiControllerManager(void* arg);
 
 // Checks whether any entry carries the wanted value.  src: reasoned name
 bool AnimationSystemUtils_DoesControllerManagerHaveActiveSequences(void* ar3D)
 {
     bool found = false;
-    EntryHolder* pmanagerC = NiControllerManager_GetNiControllerManager(ar3D);
+    NiControllerManager* pmanagerC = NiControllerManager_GetNiControllerManager(ar3D);
     if (pmanagerC != 0) {
-        uint32_t uisequenceCountC = pmanagerC->count;
+        uint32_t uisequenceCountC = pmanagerC->m_kSequenceArray_m_usSize;
         for (uint32_t ui = 0; ui < uisequenceCountC && !found; ++ui) {
-            Entry* psequence = pmanagerC->entries[ui];
-            found = psequence != 0 && psequence->field68 == 1;
+            NiControllerSequence* psequence = pmanagerC->m_kSequenceArray_m_pBase[ui];
+            found = psequence != 0 && psequence->m_eState == 1;
         }
     }
     return found;
@@ -1050,7 +1050,7 @@ void BShkbAnimationGraph_SyncFromTargetImpl(VisitedItem6B0* item);  // visits th
 
 // src: reasoned name. A functor that remembers whether it visited anything.
 struct VisitedAny6B0 {
-    bool visited;  // 00
+    bool bSuccess;  // 00
 };
 
 // src: reasoned name (one instance of a functor template). Visits the item when there is one and notes it;
@@ -1059,7 +1059,7 @@ uint32_t AnimationSystemUtils_SyncFromTargetFunctor_operator_call(VisitedAny6B0*
 {
     if (*aspGraph) {
         BShkbAnimationGraph_SyncFromTargetImpl(*aspGraph);
-        functor->visited = true;
+        functor->bSuccess = true;
     }
     return BSContainer::Continue;
 }
@@ -1086,8 +1086,8 @@ bool BShkbAnimationGraph_GetStateImpl(TestedItem700* item, void* argument);  // 
 
 // src: reasoned name. A functor holding the argument and the last answer.
 struct TestFunctor700 {
-    void* argument;  // 00
-    bool result;     // 08
+    void* rMotionState;  // 00
+    bool bSuccessful;     // 08
 };
 
 // src: reasoned name (one instance of a functor template). Tests the item with the stored argument when there is
@@ -1095,7 +1095,7 @@ struct TestFunctor700 {
 void AnimationSystemUtils_GetMotionStateFunctor_operator_call(TestFunctor700* functor, TestedItem700* const* aspGraph)
 {
     if (*aspGraph) {
-        functor->result = BShkbAnimationGraph_GetStateImpl(*aspGraph, functor->argument);
+        functor->bSuccessful = BShkbAnimationGraph_GetStateImpl(*aspGraph, functor->rMotionState);
     }
 }
 
@@ -1265,7 +1265,7 @@ namespace ns_AnimationSystemUtils_GetDefaultObjectForActionInitializeToBaseState
 class TESForm {
 public:
     char unk00[0x1a];
-    uint8_t formType;  // 1a
+    uint8_t cFormType;  // 1a
 };
 
 
@@ -1276,7 +1276,7 @@ extern TESForm* ActionInitializeToBaseStateDO_SC_pForm;  // a cached form
 TESForm* AnimationSystemUtils_GetDefaultObjectForActionInitializeToBaseState()
 {
     TESForm* form = ActionInitializeToBaseStateDO_SC_pForm;
-    return form && form->formType == 6 ? form : 0;
+    return form && form->cFormType == 6 ? form : 0;
 }
 }   // namespace ns_AnimationSystemUtils_GetDefaultObjectForActionInitializeToBaseState
 
@@ -1286,7 +1286,7 @@ namespace ns_AnimationSystemUtils_GetDefaultObjectForActionInstantInitializeToBa
 class TESForm {
 public:
     char unk00[0x1a];
-    uint8_t formType;  // 1a
+    uint8_t cFormType;  // 1a
 };
 
 
@@ -1297,7 +1297,7 @@ extern TESForm* ActionInstantInitializeToBaseStateDO_SC_pForm;  // a cached form
 TESForm* AnimationSystemUtils_GetDefaultObjectForActionInstantInitializeToBaseState()
 {
     TESForm* form = ActionInstantInitializeToBaseStateDO_SC_pForm;
-    return form && form->formType == 6 ? form : 0;
+    return form && form->cFormType == 6 ? form : 0;
 }
 }   // namespace ns_AnimationSystemUtils_GetDefaultObjectForActionInstantInitializeToBaseState
 
@@ -1307,7 +1307,7 @@ namespace ns_AnimationSystemUtils_GetDefaultObjectForActionInstantAttackReset {
 class TESForm {
 public:
     char unk00[0x1a];
-    uint8_t formType;  // 1a
+    uint8_t cFormType;  // 1a
 };
 
 
@@ -1318,7 +1318,7 @@ extern TESForm* ActionInstantAttackReset_DO_pForm;  // a cached form
 TESForm* AnimationSystemUtils_GetDefaultObjectForActionInstantAttackReset()
 {
     TESForm* form = ActionInstantAttackReset_DO_pForm;
-    return form && form->formType == 6 ? form : 0;
+    return form && form->cFormType == 6 ? form : 0;
 }
 }   // namespace ns_AnimationSystemUtils_GetDefaultObjectForActionInstantAttackReset
 
@@ -1328,7 +1328,7 @@ namespace ns_AnimationSystemUtils_GetDefaultObjectForActionIdleFlavor {
 class TESForm {
 public:
     char unk00[0x1a];
-    uint8_t formType;  // 1a
+    uint8_t cFormType;  // 1a
 };
 
 
@@ -1339,7 +1339,7 @@ extern TESForm* ActionIdleFlavorDO_SC_pForm;  // a cached form
 TESForm* AnimationSystemUtils_GetDefaultObjectForActionIdleFlavor()
 {
     TESForm* form = ActionIdleFlavorDO_SC_pForm;
-    return form && form->formType == 6 ? form : 0;
+    return form && form->cFormType == 6 ? form : 0;
 }
 }   // namespace ns_AnimationSystemUtils_GetDefaultObjectForActionIdleFlavor
 
@@ -1349,7 +1349,7 @@ namespace ns_AnimationSystemUtils_GetDefaultObjectForActionChangeAnimArchetype {
 class TESForm {
 public:
     char unk00[0x1a];
-    uint8_t formType;  // 1a
+    uint8_t cFormType;  // 1a
 };
 
 
@@ -1360,7 +1360,7 @@ extern TESForm* ActionChangeAnimArchetypeDO_SC_pForm;  // a cached form
 TESForm* AnimationSystemUtils_GetDefaultObjectForActionChangeAnimArchetype()
 {
     TESForm* form = ActionChangeAnimArchetypeDO_SC_pForm;
-    return form && form->formType == 6 ? form : 0;
+    return form && form->cFormType == 6 ? form : 0;
 }
 }   // namespace ns_AnimationSystemUtils_GetDefaultObjectForActionChangeAnimArchetype
 
@@ -1370,7 +1370,7 @@ namespace ns_AnimationSystemUtils_GetDefaultObjectForActionChangeAnimFlavor {
 class TESForm {
 public:
     char unk00[0x1a];
-    uint8_t formType;  // 1a
+    uint8_t cFormType;  // 1a
 };
 
 
@@ -1381,7 +1381,7 @@ extern TESForm* ActionChangeAnimFlavorDO_SC_pForm;  // a cached form
 TESForm* AnimationSystemUtils_GetDefaultObjectForActionChangeAnimFlavor()
 {
     TESForm* form = ActionChangeAnimFlavorDO_SC_pForm;
-    return form && form->formType == 6 ? form : 0;
+    return form && form->cFormType == 6 ? form : 0;
 }
 }   // namespace ns_AnimationSystemUtils_GetDefaultObjectForActionChangeAnimFlavor
 
@@ -1391,7 +1391,7 @@ namespace ns_AnimationSystemUtils_GetDefaultObjectForActionEnterDialogueCameraSt
 class TESForm {
 public:
     char unk00[0x1a];
-    uint8_t formType;  // 1a
+    uint8_t cFormType;  // 1a
 };
 
 
@@ -1402,7 +1402,7 @@ extern TESForm* ActionEnterDialogueCameraStateDO_SC_pForm;  // a cached form
 TESForm* AnimationSystemUtils_GetDefaultObjectForActionEnterDialogueCameraState()
 {
     TESForm* form = ActionEnterDialogueCameraStateDO_SC_pForm;
-    return form && form->formType == 6 ? form : 0;
+    return form && form->cFormType == 6 ? form : 0;
 }
 }   // namespace ns_AnimationSystemUtils_GetDefaultObjectForActionEnterDialogueCameraState
 
@@ -1412,7 +1412,7 @@ namespace ns_AnimationSystemUtils_GetDefaultObjectForActionDeferredKill {
 class TESForm {
 public:
     char unk00[0x1a];
-    uint8_t formType;  // 1a
+    uint8_t cFormType;  // 1a
 };
 
 
@@ -1423,7 +1423,7 @@ extern TESForm* ActionDeferredKillDO_SC_pForm;  // a cached form
 TESForm* AnimationSystemUtils_GetDefaultObjectForActionDeferredKill()
 {
     TESForm* form = ActionDeferredKillDO_SC_pForm;
-    return form && form->formType == 6 ? form : 0;
+    return form && form->cFormType == 6 ? form : 0;
 }
 }   // namespace ns_AnimationSystemUtils_GetDefaultObjectForActionDeferredKill
 
@@ -1433,7 +1433,7 @@ namespace ns_AnimationSystemUtils_GetDefaultObjectForUnconsciousStateStart {
 class TESForm {
 public:
     char unk00[0x1a];
-    uint8_t formType;  // 1a
+    uint8_t cFormType;  // 1a
 };
 
 
@@ -1444,7 +1444,7 @@ extern TESForm* ActionUnconsciousStateStartDO_SC_pForm;  // a cached form
 TESForm* AnimationSystemUtils_GetDefaultObjectForUnconsciousStateStart()
 {
     TESForm* form = ActionUnconsciousStateStartDO_SC_pForm;
-    return form && form->formType == 6 ? form : 0;
+    return form && form->cFormType == 6 ? form : 0;
 }
 }   // namespace ns_AnimationSystemUtils_GetDefaultObjectForUnconsciousStateStart
 
@@ -1454,7 +1454,7 @@ namespace ns_AnimationSystemUtils_GetDefaultObjectForUnconsciousStateEnd {
 class TESForm {
 public:
     char unk00[0x1a];
-    uint8_t formType;  // 1a
+    uint8_t cFormType;  // 1a
 };
 
 
@@ -1465,7 +1465,7 @@ extern TESForm* ActionUnconsciousStateEndDO_SC_pForm;  // a cached form
 TESForm* AnimationSystemUtils_GetDefaultObjectForUnconsciousStateEnd()
 {
     TESForm* form = ActionUnconsciousStateEndDO_SC_pForm;
-    return form && form->formType == 6 ? form : 0;
+    return form && form->cFormType == 6 ? form : 0;
 }
 }   // namespace ns_AnimationSystemUtils_GetDefaultObjectForUnconsciousStateEnd
 
@@ -1475,7 +1475,7 @@ namespace ns_AnimationSystemUtils_GetDefaultObjectForActionPerkCannibal {
 class TESForm {
 public:
     char unk00[0x1a];
-    uint8_t formType;  // 1a
+    uint8_t cFormType;  // 1a
 };
 
 
@@ -1486,7 +1486,7 @@ extern TESForm* ActionPerkCannibalDO_SC_pForm;  // a cached form
 TESForm* AnimationSystemUtils_GetDefaultObjectForActionPerkCannibal()
 {
     TESForm* form = ActionPerkCannibalDO_SC_pForm;
-    return form && form->formType == 6 ? form : 0;
+    return form && form->cFormType == 6 ? form : 0;
 }
 }   // namespace ns_AnimationSystemUtils_GetDefaultObjectForActionPerkCannibal
 
@@ -1496,7 +1496,7 @@ namespace ns_AnimationSystemUtils_GetDefaultObjectForActionPerkSandman {
 class TESForm {
 public:
     char unk00[0x1a];
-    uint8_t formType;  // 1a
+    uint8_t cFormType;  // 1a
 };
 
 
@@ -1507,7 +1507,7 @@ extern TESForm* ActionPerkSandmanDO_SC_pForm;  // a cached form
 TESForm* AnimationSystemUtils_GetDefaultObjectForActionPerkSandman()
 {
     TESForm* form = ActionPerkSandmanDO_SC_pForm;
-    return form && form->formType == 6 ? form : 0;
+    return form && form->cFormType == 6 ? form : 0;
 }
 }   // namespace ns_AnimationSystemUtils_GetDefaultObjectForActionPerkSandman
 
@@ -1517,7 +1517,7 @@ namespace ns_AnimationSystemUtils_GetDefaultObjectForActionFlinchStart {
 class TESForm {
 public:
     char unk00[0x1a];
-    uint8_t formType;  // 1a
+    uint8_t cFormType;  // 1a
 };
 
 
@@ -1528,7 +1528,7 @@ extern TESForm* ActionFlinchStartDO_SC_pForm;  // a cached form
 TESForm* AnimationSystemUtils_GetDefaultObjectForActionFlinchStart()
 {
     TESForm* form = ActionFlinchStartDO_SC_pForm;
-    return form && form->formType == 6 ? form : 0;
+    return form && form->cFormType == 6 ? form : 0;
 }
 }   // namespace ns_AnimationSystemUtils_GetDefaultObjectForActionFlinchStart
 
@@ -1538,7 +1538,7 @@ namespace ns_AnimationSystemUtils_GetDefaultObjectForRobotModCameraSwitch {
 class TESForm {
 public:
     char unk00[0x1a];
-    uint8_t formType;  // 1a
+    uint8_t cFormType;  // 1a
 };
 
 
@@ -1549,7 +1549,7 @@ extern TESForm* RobotModCameraSwitchDO_SC_pForm;  // a cached form
 TESForm* AnimationSystemUtils_GetDefaultObjectForRobotModCameraSwitch()
 {
     TESForm* form = RobotModCameraSwitchDO_SC_pForm;
-    return form && form->formType == 6 ? form : 0;
+    return form && form->cFormType == 6 ? form : 0;
 }
 }   // namespace ns_AnimationSystemUtils_GetDefaultObjectForRobotModCameraSwitch
 
@@ -1559,7 +1559,7 @@ namespace ns_AnimationSystemUtils_GetFemaleToMirrorFrontIdle {
 class TESForm {
 public:
     char unk00[0x1a];
-    uint8_t formType;  // 1a
+    uint8_t cFormType;  // 1a
 };
 
 extern TESForm* IdleMaleToFemaleSwitchDO_SC_pForm;  // a cached form
@@ -1569,7 +1569,7 @@ extern TESForm* IdleMaleToFemaleSwitchDO_SC_pForm;  // a cached form
 TESForm* AnimationSystemUtils_GetFemaleToMirrorFrontIdle()
 {
     TESForm* form = IdleMaleToFemaleSwitchDO_SC_pForm;
-    return form && form->formType == 0x51 ? form : 0;
+    return form && form->cFormType == 0x51 ? form : 0;
 }
 }   // namespace ns_AnimationSystemUtils_GetFemaleToMirrorFrontIdle
 
@@ -1579,7 +1579,7 @@ namespace ns_AnimationSystemUtils_GetMaleToMirrorFrontIdle {
 class TESForm {
 public:
     char unk00[0x1a];
-    uint8_t formType;  // 1a
+    uint8_t cFormType;  // 1a
 };
 
 extern TESForm* IdleFemaleToMaleSwitchDO_SC_pForm;  // a cached form
@@ -1589,7 +1589,7 @@ extern TESForm* IdleFemaleToMaleSwitchDO_SC_pForm;  // a cached form
 TESForm* AnimationSystemUtils_GetMaleToMirrorFrontIdle()
 {
     TESForm* form = IdleFemaleToMaleSwitchDO_SC_pForm;
-    return form && form->formType == 0x51 ? form : 0;
+    return form && form->cFormType == 0x51 ? form : 0;
 }
 }   // namespace ns_AnimationSystemUtils_GetMaleToMirrorFrontIdle
 
@@ -1599,7 +1599,7 @@ namespace ns_AnimationSystemUtils_GetFemaleFrontBodyMenuIdle {
 class TESForm {
 public:
     char unk00[0x1a];
-    uint8_t formType;  // 1a
+    uint8_t cFormType;  // 1a
 };
 
 extern TESForm* IdleFemaleFrontBodyMenuDO_SC_pForm;  // a cached form
@@ -1609,7 +1609,7 @@ extern TESForm* IdleFemaleFrontBodyMenuDO_SC_pForm;  // a cached form
 TESForm* AnimationSystemUtils_GetFemaleFrontBodyMenuIdle()
 {
     TESForm* form = IdleFemaleFrontBodyMenuDO_SC_pForm;
-    return form && form->formType == 0x51 ? form : 0;
+    return form && form->cFormType == 0x51 ? form : 0;
 }
 }   // namespace ns_AnimationSystemUtils_GetFemaleFrontBodyMenuIdle
 
@@ -1619,7 +1619,7 @@ namespace ns_AnimationSystemUtils_GetMaleFrontBodyMenuIdle {
 class TESForm {
 public:
     char unk00[0x1a];
-    uint8_t formType;  // 1a
+    uint8_t cFormType;  // 1a
 };
 
 extern TESForm* IdleMaleFrontBodyMenuDO_SC_pForm;  // a cached form
@@ -1629,7 +1629,7 @@ extern TESForm* IdleMaleFrontBodyMenuDO_SC_pForm;  // a cached form
 TESForm* AnimationSystemUtils_GetMaleFrontBodyMenuIdle()
 {
     TESForm* form = IdleMaleFrontBodyMenuDO_SC_pForm;
-    return form && form->formType == 0x51 ? form : 0;
+    return form && form->cFormType == 0x51 ? form : 0;
 }
 }   // namespace ns_AnimationSystemUtils_GetMaleFrontBodyMenuIdle
 
@@ -1639,7 +1639,7 @@ namespace ns_AnimationSystemUtils_GetSurgeryMenuBodyCamStartIdle {
 class TESForm {
 public:
     char unk00[0x1a];
-    uint8_t formType;  // 1a
+    uint8_t cFormType;  // 1a
 };
 
 extern TESForm* IdleSurgeryMenuBodyCamStartDO_SC_pForm;  // a cached form
@@ -1649,7 +1649,7 @@ extern TESForm* IdleSurgeryMenuBodyCamStartDO_SC_pForm;  // a cached form
 TESForm* AnimationSystemUtils_GetSurgeryMenuBodyCamStartIdle()
 {
     TESForm* form = IdleSurgeryMenuBodyCamStartDO_SC_pForm;
-    return form && form->formType == 0x51 ? form : 0;
+    return form && form->cFormType == 0x51 ? form : 0;
 }
 }   // namespace ns_AnimationSystemUtils_GetSurgeryMenuBodyCamStartIdle
 
@@ -1659,7 +1659,7 @@ namespace ns_AnimationSystemUtils_GetSurgeryMenuBodyCamEndIdle {
 class TESForm {
 public:
     char unk00[0x1a];
-    uint8_t formType;  // 1a
+    uint8_t cFormType;  // 1a
 };
 
 extern TESForm* IdleSurgeryMenuBodyCamEndDO_SC_pForm;  // a cached form
@@ -1669,7 +1669,7 @@ extern TESForm* IdleSurgeryMenuBodyCamEndDO_SC_pForm;  // a cached form
 TESForm* AnimationSystemUtils_GetSurgeryMenuBodyCamEndIdle()
 {
     TESForm* form = IdleSurgeryMenuBodyCamEndDO_SC_pForm;
-    return form && form->formType == 0x51 ? form : 0;
+    return form && form->cFormType == 0x51 ? form : 0;
 }
 }   // namespace ns_AnimationSystemUtils_GetSurgeryMenuBodyCamEndIdle
 
@@ -2054,7 +2054,7 @@ namespace BShkbHkxDB
     {
         NameContext(const char* apName);
 
-        char acBuffer[260];  // 000
+        char cBuff[260];  // 000
         const char* pName;   // 108
     };
 }
@@ -2102,25 +2102,25 @@ namespace ns_AnimationSystemUtils_ReleaseSubGraph {
 class ElementWalker;
 
 // src: reasoned name. An element with a count at +0x18.
-struct CountedElement {
+struct BSTSmallArray_SubgraphHandle_2 {
     char unk00[0x18];
-    uint32_t count;  // 18
+    uint32_t iSize;  // 18
 };
 
 // src: reasoned name. A functor holding the walker.
-struct ElementWalkFunctor {
-    ElementWalker* walker;  // 00
+struct BSTSmartPointer_BSAnimationGraphManager {
+    ElementWalker* pPtr;  // 00
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils(ElementWalker* walker, CountedElement*** element);  // walks the element
+void BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils(ElementWalker* walker, BSTSmallArray_SubgraphHandle_2*** element);  // walks the element
 
 // src: reasoned name (one instance of a functor template). Hands non-empty elements to the walker.
-void AnimationSystemUtils_ReleaseSubGraph(ElementWalkFunctor* arspGraphManager, CountedElement* element)
+void AnimationSystemUtils_ReleaseSubGraph(BSTSmartPointer_BSAnimationGraphManager* arspGraphManager, BSTSmallArray_SubgraphHandle_2* element)
 {
-    if (element->count) {
-        CountedElement* held = element;
-        CountedElement** myhkbVisitor = &held;
-        BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils(arspGraphManager->walker, &myhkbVisitor);
+    if (element->iSize) {
+        BSTSmallArray_SubgraphHandle_2* held = element;
+        BSTSmallArray_SubgraphHandle_2** myhkbVisitor = &held;
+        BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils(arspGraphManager->pPtr, &myhkbVisitor);
     }
 }
 }   // namespace ns_AnimationSystemUtils_ReleaseSubGraph
@@ -2133,16 +2133,16 @@ bool BShkbAnimationGraph_GetCurrentSpeedContourData(TrackedElement* element, voi
 
 // src: reasoned name. The test's arguments and where its answer goes.
 struct KindTestArguments {
-    bool* answer;   // 00
-    void* first;    // 08
-    void* second;   // 10
+    bool* bvalidContour;   // 00
+    void* arIdentifier;    // 08
+    void* arContourName;   // 10
 };
 
 // src: reasoned name (one instance of a visitor template). Runs the test on the element with the stored
 // arguments, stores the answer and stops (returns 0).
 uint32_t AnimationSystemUtils_lambda_a3494641_operator_call(KindTestArguments* arguments, TrackedElement* arhkbAnimationGraph)
 {
-    *arguments->answer = BShkbAnimationGraph_GetCurrentSpeedContourData(arhkbAnimationGraph, arguments->first, arguments->second);
+    *arguments->bvalidContour = BShkbAnimationGraph_GetCurrentSpeedContourData(arhkbAnimationGraph, arguments->arIdentifier, arguments->arContourName);
     return BSContainer::Stop;
 }
 }   // namespace ns_AnimationSystemUtils_lambda_a3494641_operator_call
@@ -2242,7 +2242,7 @@ struct Object2;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    Object2* bqueuedSomething; // +0x0
 };
 
 struct Object2
@@ -2260,7 +2260,7 @@ int AnimationSystemUtils_lambda_d21a29df_operator_call(Object* apArg1, void* arI
     if ((AnimationClipDataSingleton_ContainsSubgraphAndOffsetData(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton, arIdentifier)) == 0)
     {
         int value;
-        if ((AnimationClipDataSingleton_QueueSubgraphAndOffsetData(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton, arIdentifier, spQueuedAnimationTextData)) == 0 && apArg1->m0->m0 == 0)
+        if ((AnimationClipDataSingleton_QueueSubgraphAndOffsetData(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton, arIdentifier, spQueuedAnimationTextData)) == 0 && apArg1->bqueuedSomething->m0 == 0)
         {
             value = 0;
         }
@@ -2268,7 +2268,7 @@ int AnimationSystemUtils_lambda_d21a29df_operator_call(Object* apArg1, void* arI
         {
             value = 1;
         }
-        apArg1->m0->m0 = value;
+        apArg1->bqueuedSomething->m0 = value;
     }
     return BSContainer::Continue;
 }
@@ -2386,13 +2386,13 @@ class BoundAnimationData;
 struct UtilsClipData
 {
     UtilsClipData(const ClipGeneratorData* clip, const BoundAnimationData* anim)
-        : clipData(clip), animData(anim), weight(1.0f), speed(1.0f), offset(0.0f) {}
+        : pClipData(clip), pAnimData(anim), fPlaybackSpeed(1.0f), fMotionWeight(1.0f), fCurrentTime(0.0f) {}
 
-    const ClipGeneratorData* clipData;      // 0x00
-    const BoundAnimationData* animData;     // 0x08
-    float weight;                           // 0x10
-    float speed;                            // 0x14
-    float offset;                           // 0x18
+    const ClipGeneratorData* pClipData;      // 0x00
+    const BoundAnimationData* pAnimData;     // 0x08
+    float fPlaybackSpeed;                           // 0x10
+    float fMotionWeight;                            // 0x14
+    float fCurrentTime;                           // 0x18
     uint32_t pad1c;
 };
 
@@ -2471,60 +2471,60 @@ struct Node {
     Node* next;
 };
 
-struct Pool {
-    void* allocator;
-    uint32_t count;
+struct BSTBTreePolicy {
+    void* pScrapHeap;
+    uint32_t uiActiveEntry;
     uint8_t unk0C[0x4];
-    uint8_t table[0x8];
-    Node* head;
+    uint8_t pRoot[0x8];
+    Node* pAvailNodes;
 };
 
-void BSTBTreePolicy_ClearNode_SubgraphIdentifier(Pool* pool, void* table, void* key, bool freeNodes);
-void BSTObjectArenaScrapAlloc_Deallocate(Pool* pool, Node* node);
+void BSTBTreePolicy_ClearNode_SubgraphIdentifier(BSTBTreePolicy* pool, void* table, void* key, bool freeNodes);
+void BSTObjectArenaScrapAlloc_Deallocate(BSTBTreePolicy* pool, Node* node);
 
 // Clears the pool; with freeNodes set, every node in its list is released too.
-void BSTBTreePolicy_ClearEachImpl_SubgraphIdentifier(Pool* pool, void* arFunctor, bool abFreeMemory)
+void BSTBTreePolicy_ClearEachImpl_SubgraphIdentifier(BSTBTreePolicy* pool, void* arFunctor, bool abFreeMemory)
 {
-    BSTBTreePolicy_ClearNode_SubgraphIdentifier(pool, pool->table, arFunctor, abFreeMemory);
+    BSTBTreePolicy_ClearNode_SubgraphIdentifier(pool, pool->pRoot, arFunctor, abFreeMemory);
     if (abFreeMemory) {
-        Node* pavail = pool->head;
+        Node* pavail = pool->pAvailNodes;
         while (pavail) {
             Node* pcurr = pavail;
             pavail = pavail->next;
             BSTObjectArenaScrapAlloc_Deallocate(pool, pcurr);
         }
     }
-    pool->count = 0;
+    pool->uiActiveEntry = 0;
 }
 }   // namespace ns_BSTBTreePolicy_ClearEachImpl_SubgraphIdentifier
 
 // @f4 0x140804670  bscore/bstbtree.h:1145
 namespace ns_BSTBTreePolicy_ClearNode_SubgraphIdentifier {
-struct TreeNode;
+struct BSTBTreePolicy_Node;
 
-struct TreeOwner {
+struct BSTBTreePolicy {
     char field_00[0xc];
-    int total;
+    int uiAllocatedSize;
     char field_10[8];
-    TreeNode* free_list;
+    BSTBTreePolicy_Node* pAvailNodes;
 };
 
-struct TreeNode {
+struct BSTBTreePolicy_Node {
     char field_00[0x30];
-    TreeNode* children[7];
-    unsigned int count;
+    BSTBTreePolicy_Node* pNodes[7];
+    unsigned int uiUsedEntries;
 };
 
-extern void BSTObjectArenaScrapAlloc_Deallocate(TreeOwner* owner, TreeNode* node);
+extern void BSTObjectArenaScrapAlloc_Deallocate(BSTBTreePolicy* owner, BSTBTreePolicy_Node* node);
 
 // Recursively releases a node and its children, either freeing or recycling it.
-void BSTBTreePolicy_ClearNode_SubgraphIdentifier(TreeOwner* owner, TreeNode** appNode, void* arFunctor, bool abFreeMemory)
+void BSTBTreePolicy_ClearNode_SubgraphIdentifier(BSTBTreePolicy* owner, BSTBTreePolicy_Node** appNode, void* arFunctor, bool abFreeMemory)
 {
-    TreeNode* pnode = *appNode;
+    BSTBTreePolicy_Node* pnode = *appNode;
     if (pnode != 0) {
-        unsigned int uientry = pnode->count;
+        unsigned int uientry = pnode->uiUsedEntries;
         if (uientry != 0) {
-            TreeNode** ppcurr = pnode->children;
+            BSTBTreePolicy_Node** ppcurr = pnode->pNodes;
             do {
                 BSTBTreePolicy_ClearNode_SubgraphIdentifier(owner, ppcurr, arFunctor, abFreeMemory);
                 ++ppcurr;
@@ -2534,11 +2534,11 @@ void BSTBTreePolicy_ClearNode_SubgraphIdentifier(TreeOwner* owner, TreeNode** ap
         }
         if (abFreeMemory) {
             BSTObjectArenaScrapAlloc_Deallocate(owner, pnode);
-            owner->total -= 6;
+            owner->uiAllocatedSize -= 6;
         } else {
-            pnode->children[0] = owner->free_list;
-            pnode->count = 0;
-            owner->free_list = pnode;
+            pnode->pNodes[0] = owner->pAvailNodes;
+            pnode->uiUsedEntries = 0;
+            owner->pAvailNodes = pnode;
         }
     }
     *appNode = 0;
@@ -2587,11 +2587,11 @@ public:
 
 // src: reasoned name. A scrap-allocator array of 0x20-byte entries (block at +8, count at +0x18).
 struct WalkedEntryArray20 {
-    void* heap;              // 00
-    WalkedEntry20* entries;  // 08
-    uint32_t capacity;       // 10
+    void* pScrapHeap;              // 00
+    WalkedEntry20* pBuffer;  // 08
+    uint32_t uiAllocSize;       // 10
     uint32_t pad14;          // 14
-    uint32_t count;          // 18
+    uint32_t iSize;          // 18
 };
 
 // src: reasoned name (one instance of a BSTArray walk template). Hands each entry to the walker until it asks to
@@ -2600,9 +2600,9 @@ uint32_t BSTArray_ForEach_lambda_9f7e6d3f(WalkedEntryArray20* array, EntryWalker
 {
     WalkedEntry20* end = 0;
     WalkedEntry20* it = 0;
-    if (array->count) {
-        it = array->entries;
-        end = it + array->count;
+    if (array->iSize) {
+        it = array->pBuffer;
+        end = it + array->iSize;
     }
     uint32_t result = 1;
     for (; it != end; ++it) {
@@ -2670,13 +2670,13 @@ struct BSAnimationGraphManager
     void* spGraphA_ExtendedBuffer_Core_Buffer;       // 48: inline storage or heap pointer
     uint32_t spGraphA_iSize;    // 50
     char pad54[0xc8 - 0x54];
-    BSSpinLock lock;       // c8
+    BSSpinLock slUpdateLock;       // c8
 };
 
 void BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadedQueryFunctor(BSAnimationGraphManager* owner, void** arFunctor)
 {
     ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadedQueryFunctor save(0x73);
-    LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadedQueryFunctor guard(&owner->lock);
+    LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadedQueryFunctor guard(&owner->slUpdateLock);
     int result = 1;
     for (uint32_t i = 0; i < owner->spGraphA_iSize; ++i)
     {
@@ -2733,13 +2733,13 @@ struct BSAnimationGraphManager
     void* spGraphA_ExtendedBuffer_Core_Buffer;       // 48: inline storage or heap pointer
     uint32_t spGraphA_iSize;    // 50
     char pad54[0xc8 - 0x54];
-    BSSpinLock lock;       // c8
+    BSSpinLock slUpdateLock;       // c8
 };
 
 void BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils(BSAnimationGraphManager* owner, void** arFunctor)
 {
     ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils save(0x73);
-    LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils guard(&owner->lock);
+    LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils guard(&owner->slUpdateLock);
     int result = 1;
     for (uint32_t i = 0; i < owner->spGraphA_iSize; ++i)
     {
@@ -2797,29 +2797,29 @@ void TESDataHandler::ForEachFormOfType(int32_t aeType)
 namespace ns_BSTBTreePolicy_IterateNode_SubgraphIdentifier {
 struct FormKey
 {
-    uint64_t value;
+    uint64_t ulIdentifier;
 };
 
 struct Database;
 
 // Node of an order-7 search tree: up to six keys and seven children.
-struct TreeNode
+struct BSTBTreePolicy_Node
 {
-    FormKey keys[6];
-    TreeNode* children[7];  // 0x30
-    uint32_t count;         // 0x68
+    FormKey Entries[6];
+    BSTBTreePolicy_Node* pNodes[7];  // 0x30
+    uint32_t uiUsedEntries;         // 0x68
 };
 
 // Shared state of a visit: the flag that is raised when any key matches.
 struct MatchState
 {
-    bool* matched;
+    bool* bqueuedSomething;
 };
 
 // What the tree walk applies to every key.
 struct KeyVisitor
 {
-    MatchState* state;
+    MatchState* rFunctor;
 };
 
 extern Database* BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
@@ -2830,13 +2830,13 @@ bool AnimationClipDataSingleton_QueueSubgraphAndOffsetData(Database* database, F
 
 // Walks the subtree in key order; each key that the database does not skip raises the flag when it passes the filter.
 // Returns 1 to continue, or the first other value a subtree returned.
-int BSTBTreePolicy_IterateNode_SubgraphIdentifier(TreeNode* apNode, KeyVisitor* arFunctor)
+int BSTBTreePolicy_IterateNode_SubgraphIdentifier(BSTBTreePolicy_Node* apNode, KeyVisitor* arFunctor)
 {
-    uint32_t count = apNode->count;
+    uint32_t count = apNode->uiUsedEntries;
     if (count)
     {
-        TreeNode** child = apNode->children;
-        FormKey* key = apNode->keys;
+        BSTBTreePolicy_Node** child = apNode->pNodes;
+        FormKey* key = apNode->Entries;
         do
         {
             if (*child)
@@ -2845,9 +2845,9 @@ int BSTBTreePolicy_IterateNode_SubgraphIdentifier(TreeNode* apNode, KeyVisitor* 
                 if (result != 1)
                     return result;
             }
-            MatchState* state = arFunctor->state;
+            MatchState* state = arFunctor->rFunctor;
             if (!AnimationClipDataSingleton_ContainsSubgraphAndOffsetData(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton, key))
-                *state->matched = AnimationClipDataSingleton_QueueSubgraphAndOffsetData(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton, key, spQueuedAnimationTextData) || *state->matched;
+                *state->bqueuedSomething = AnimationClipDataSingleton_QueueSubgraphAndOffsetData(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton, key, spQueuedAnimationTextData) || *state->bqueuedSomething;
             ++child;
             ++key;
         } while (--count);
@@ -2864,42 +2864,42 @@ int BSTBTreePolicy_IterateNode_SubgraphIdentifier(TreeNode* apNode, KeyVisitor* 
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_16c84ab0 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-struct QueueNode {
+struct BSResource_Entry {
     uint8_t field_00[0x18];
-    QueueNode* next;
+    BSResource_Entry* pNext;
 };
 
-struct QueueSlot {
-    long lock;
-    QueueNode* head;
-    QueueNode** tail;
+struct BSResource_EntryQueue {
+    long Lock;
+    BSResource_Entry* pHead;
+    BSResource_Entry** ppTail;
 };
 
-struct SlotRing {
-    QueueSlot slots[32];
-    long cursor;
+struct BSResource_EntryBucketQueue {
+    BSResource_EntryQueue Buckets[32];
+    long uiStep;
 };
 
 struct NodeSink {
     void* target;
 };
 
-void BSResource_EntryDBBase_ReleaseEntry_BShkbHkxDB(void* target, QueueNode* node, uint32_t index);
+void BSResource_EntryDBBase_ReleaseEntry_BShkbHkxDB(void* target, BSResource_Entry* node, uint32_t index);
 
 // Takes the next slot of a ring, pops one node under that slot's lock and hands it on; repeats while nodes remain.
-void BSResource_EntryBucketQueue_Process_lambda_16c84ab0(SlotRing* ring, NodeSink* aFunctor)
+void BSResource_EntryBucketQueue_Process_lambda_16c84ab0(BSResource_EntryBucketQueue* ring, NodeSink* aFunctor)
 {
     long oldValue;
     do {
-        oldValue = ring->cursor;
-    } while (_InterlockedCompareExchange(&ring->cursor, (oldValue + 1) & 0x1f, oldValue) != oldValue);
+        oldValue = ring->uiStep;
+    } while (_InterlockedCompareExchange(&ring->uiStep, (oldValue + 1) & 0x1f, oldValue) != oldValue);
 
     uint32_t index = oldValue;
-    QueueSlot* slot = &ring->slots[index];
-    QueueNode* node = 0;
+    BSResource_EntryQueue* slot = &ring->Buckets[index];
+    BSResource_Entry* node = 0;
     for (;;) {
         unsigned int spins = 0;
-        while (_InterlockedCompareExchange(&slot->lock, 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&slot->Lock, 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -2908,20 +2908,20 @@ void BSResource_EntryBucketQueue_Process_lambda_16c84ab0(SlotRing* ring, NodeSin
             }
         }
         _mm_mfence();
-        QueueNode* first = slot->head;
+        BSResource_Entry* first = slot->pHead;
         bool found;
         if (first) {
             node = first;
-            slot->head = first->next;
-            first->next = 0;
+            slot->pHead = first->pNext;
+            first->pNext = 0;
             found = true;
-            if (!slot->head)
-                slot->tail = &slot->head;
+            if (!slot->pHead)
+                slot->ppTail = &slot->pHead;
         } else {
             found = false;
         }
         _mm_mfence();
-        _InterlockedExchange(&slot->lock, 0);
+        _InterlockedExchange(&slot->Lock, 0);
         if (!found)
             break;
         BSResource_EntryDBBase_ReleaseEntry_BShkbHkxDB(aFunctor->target, node, index);
@@ -3171,7 +3171,7 @@ void* BSTSmallArray_BSFixedString_4_ctor(void* apArg1)
 namespace ns_SubBehaviorLoadedQueryFunctor_ctor {
 // src: reasoned name. A named value: the name part, then an optional 32-bit value (+0x20, flag +0x24).
 struct SubBehaviorLoadedQueryFunctor {
-    char name[0x20];   // 00
+    char HandleContainer[0x20];   // 00
     uint32_t ePriorityC;    // 20
     bool bLoaded;      // 24
 };
@@ -3181,7 +3181,7 @@ void BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_ctor_AnimationSystemU
 // src: reasoned name (a constructor, written out). Builds the name and takes the value; returns the object.
 SubBehaviorLoadedQueryFunctor* SubBehaviorLoadedQueryFunctor_ctor(SubBehaviorLoadedQueryFunctor* object, const void* arHandleContainer, const uint32_t* arePriorityC)
 {
-    BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_ctor_AnimationSystemUtils(object->name, arHandleContainer);
+    BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_ctor_AnimationSystemUtils(object->HandleContainer, arHandleContainer);
     uint32_t taken = *arePriorityC;
     object->bLoaded = true;
     object->ePriorityC = taken;
@@ -3198,10 +3198,10 @@ void BSTArrayBase_dtor(void* member);
 }
 
 struct Elem {
-    uint8_t bytes[8];
+    uint8_t pData[8];
 };
 
-struct SmallArr {
+struct BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32 {
     uint32_t cap : 31;
     uint32_t local : 1;
     uint32_t pad04;
@@ -3209,7 +3209,7 @@ struct SmallArr {
         void* buf;
         uint8_t inlineBuf[32];
     };
-    uint32_t size;
+    uint32_t iSize;
 
     void* Data() { return local ? inlineBuf : buf; }
     void Clear();
@@ -3217,17 +3217,17 @@ struct SmallArr {
 
 // Destroys inline or heap elements in a small-buffer array, frees backing storage, and tears down the trailing member.
 // src: reasoned name
-void SmallArr::Clear() {
+void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32::Clear() {
     if (Data()) {
-        uint32_t n = size;
+        uint32_t n = iSize;
         Elem* p = (Elem*)Data();
         for (uint32_t i = 0; i < n; ++i) {
             BSFixedString_dtor(&p[i]);
         }
         BSTSmallArrayHeapAllocatorCore_Deallocate(this);
-        size = 0;
+        iSize = 0;
     }
-    BSTArrayBase_dtor(&size);
+    BSTArrayBase_dtor(&iSize);
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_dtor
 
@@ -3239,28 +3239,28 @@ struct Node {
         void* children[7];
         Node* next;
     };
-    uint32_t count;
+    uint32_t uiUsedEntries;
 };
 
-struct Tree;
-extern "C" void BSTBTreePolicy_ClearNode_SubgraphIdentifier(Tree* self, void** child, void* scratch, bool flag);
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(Tree* self, void* node);
-extern "C" void BSTObjectArenaScrapAllocBase_dtor(Tree* self);
+struct BSTBTreePolicy;
+extern "C" void BSTBTreePolicy_ClearNode_SubgraphIdentifier(BSTBTreePolicy* self, void** child, void* scratch, bool flag);
+extern "C" void BSTObjectArenaScrapAlloc_Deallocate(BSTBTreePolicy* self, void* node);
+extern "C" void BSTObjectArenaScrapAllocBase_dtor(BSTBTreePolicy* self);
 
-struct Tree {
-    uint64_t unk00;
-    uint32_t size;
-    int32_t cap;
-    Node* root;
-    Node* freeList;
+struct BSTBTreePolicy {
+    uint64_t pScrapHeap;
+    uint32_t uiActiveEntry;
+    int32_t uiAllocatedSize;
+    Node* pRoot;
+    Node* pAvailNodes;
 
     void BSTBTreePolicy_dtor_SubgraphIdentifier();
 };
 
-void Tree::BSTBTreePolicy_dtor_SubgraphIdentifier() {
-    Node* r = root;
+void BSTBTreePolicy::BSTBTreePolicy_dtor_SubgraphIdentifier() {
+    Node* r = pRoot;
     if (r != nullptr) {
-        uint32_t n = r->count;
+        uint32_t n = r->uiUsedEntries;
         if (n != 0) {
             void** p = r->children;
             uint32_t scratch;
@@ -3271,16 +3271,16 @@ void Tree::BSTBTreePolicy_dtor_SubgraphIdentifier() {
             BSTBTreePolicy_ClearNode_SubgraphIdentifier(this, p, &scratch, true);
         }
         BSTObjectArenaScrapAlloc_Deallocate(this, r);
-        cap -= 6;
+        uiAllocatedSize -= 6;
     }
-    root = nullptr;
+    pRoot = nullptr;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    for (Node* cur = freeList; cur != nullptr; ) {
+    for (Node* cur = pAvailNodes; cur != nullptr; ) {
         Node* p = cur;
         cur = cur->next;
         BSTObjectArenaScrapAlloc_Deallocate(this, p);
     }
-    size = 0;
+    uiActiveEntry = 0;
     BSTObjectArenaScrapAllocBase_dtor(this);
 }
 }   // namespace ns_BSTBTreePolicy_dtor_SubgraphIdentifier
@@ -3292,7 +3292,7 @@ extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
 
 struct FixedStr {
-    void* data;
+    void* pData;
     ~FixedStr() {
         BSFixedString_dtor(this);
     }
@@ -3306,59 +3306,59 @@ struct Item {
 };
 
 struct Page {
-    Item items[32];
-    Page* next;
+    Item cBuffer[32];
+    Page* pNext;
 };
 
-struct ChunkQueue {
-    uint64_t unk00;
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    Item* headPtr;
-    Item* curItem;
-    uint32_t count;
+struct BSTObjectArena {
+    uint64_t pScrapHeap;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    Item* pCurrAddPos;
+    Item* pCurrHeadPos;
+    uint32_t Size;
 
     void PopFrontPage(Page* cur, Page* next) {
-        if (cur == tail) {
-            headPtr = NULL;
-            curItem = NULL;
-            tailNext = &head;
-            tail = NULL;
+        if (cur == pCurr) {
+            pCurrAddPos = NULL;
+            pCurrHeadPos = NULL;
+            ppTail = &pHead;
+            pCurr = NULL;
         } else {
-            curItem = next->items;
+            pCurrHeadPos = next->cBuffer;
         }
         BSTObjectArenaScrapAlloc_Deallocate(this, cur);
-        head = next;
+        pHead = next;
     }
 
-    ~ChunkQueue();
+    ~BSTObjectArena();
 };
 
 // Destroys remaining dual-string items and frees active and free-list pages.
 // src: reasoned name
-ChunkQueue::~ChunkQueue() {
-    while (count != 0) {
-        curItem->~Item();
-        Page* cur = head;
-        ++curItem;
-        if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next);
+BSTObjectArena::~BSTObjectArena() {
+    while (Size != 0) {
+        pCurrHeadPos->~Item();
+        Page* cur = pHead;
+        ++pCurrHeadPos;
+        if (pCurrHeadPos >= &cur->cBuffer[32]) {
+            PopFrontPage(cur, cur->pNext);
         }
-        --count;
+        --Size;
     }
-    while (head != NULL) {
-        PopFrontPage(head, head->next);
+    while (pHead != NULL) {
+        PopFrontPage(pHead, pHead->pNext);
     }
-    tail = NULL;
-    headPtr = NULL;
-    curItem = NULL;
-    tailNext = &head;
-    while (freeList != NULL) {
-        Page* next = freeList->next;
-        BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
-        freeList = next;
+    pCurr = NULL;
+    pCurrAddPos = NULL;
+    pCurrHeadPos = NULL;
+    ppTail = &pHead;
+    while (pAvail != NULL) {
+        Page* next = pAvail->pNext;
+        BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
+        pAvail = next;
     }
     BSTObjectArenaScrapAllocBase_dtor(this);
 }
@@ -3500,14 +3500,14 @@ int BSTScrapSet_SetForEachConstShimFunctor_lambda_d21a29df_operator_call(Object*
 namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_GetSyncInfoFunctor {
 extern unsigned __int64 BShkbAnimationGraph_GraphTypeName;
 
-struct LocalSyncInfo
+struct AnimationSystemUtils_ActiveSyncInfo
 {
     char pad00[0x40];
     float fCurrentTime;
     float fTimeMultiplier;
     float fDuration;
 };
-struct GetSyncInfoFunctor { LocalSyncInfo* SyncInfo; };
+struct GetSyncInfoFunctor { AnimationSystemUtils_ActiveSyncInfo* SyncInfo; };
 struct ProjectDBData
 {
     char pad00[0xd8];
@@ -3567,20 +3567,20 @@ namespace BShkbUtils
     bool IsGraphInTransition(const hkbCharacter& arCharacter);
 }
 
-struct HkClassInfo
+struct BSFixedString
 {
-    void* type;
+    void* pData;
 };
 
 class BShkbAnimationGraph
 {
 public:
     char pad000[0x1c8];
-    hkbCharacter characterInstance;     // 0x1c8
+    hkbCharacter CharacterInstance;     // 0x1c8
 };
 
 extern void* BShkbAnimationGraph_GraphTypeName;
-HkClassInfo* BShkbAnimationGraph_GetGraphTypeImpl(BShkbAnimationGraph* apGraph);
+BSFixedString* BShkbAnimationGraph_GetGraphTypeImpl(BShkbAnimationGraph* apGraph);
 
 struct BSTSmartPointer_BShkbAnimationGraph
 {
@@ -3592,7 +3592,7 @@ struct LocalGraphInTransitionFunctor
     bool bInTransition;
     void operator()(const BShkbAnimationGraph& arGraph)
     {
-        bInTransition = bInTransition || BShkbUtils::IsGraphInTransition(arGraph.characterInstance);
+        bInTransition = bInTransition || BShkbUtils::IsGraphInTransition(arGraph.CharacterInstance);
     }
 };
 
@@ -3606,7 +3606,7 @@ struct LocalVisithkbGraphFunctor
 // src: PC_PDB_2019 0x140805a50 (AnimationSystemUtils::VisithkbGraphFunctor<`anonymous namespace'::GraphInTransitionFunctor>::operator())
 ForEachResult LocalVisithkbGraphFunctor::AnimationSystemUtils_VisithkbGraphFunctor_operator_call_GraphInTransitionFunctor(const BSTSmartPointer_BShkbAnimationGraph& aspGraph) const
 {
-    if (aspGraph.pPtr && BShkbAnimationGraph_GetGraphTypeImpl(aspGraph.pPtr)->type == BShkbAnimationGraph_GraphTypeName)
+    if (aspGraph.pPtr && BShkbAnimationGraph_GetGraphTypeImpl(aspGraph.pPtr)->pData == BShkbAnimationGraph_GraphTypeName)
         rFunctor(*aspGraph.pPtr);
     return FOREACH_CONTINUE;
 }
@@ -3614,29 +3614,29 @@ ForEachResult LocalVisithkbGraphFunctor::AnimationSystemUtils_VisithkbGraphFunct
 
 // @f4 0x140805ac0  shared/animation/animationsystemutils_visitor.h:28
 namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_SubBehaviorLoadedQueryFunctor {
-struct UnkTyped
+struct BSFixedString
 {
-    void* type;  // 00
+    void* pData;  // 00
 };
 
 struct UnkOwner
 {
-    void* handler;  // 00
+    void* rFunctor;  // 00
 };
 
 extern void* BShkbAnimationGraph_GraphTypeName;
 
-UnkTyped* BShkbAnimationGraph_GetGraphTypeImpl(void* object);
-int SubBehaviorLoadedQueryFunctor_operator_call(void* handler, void* object, UnkTyped* typed);
+BSFixedString* BShkbAnimationGraph_GetGraphTypeImpl(void* object);
+int SubBehaviorLoadedQueryFunctor_operator_call(void* handler, void* object, BSFixedString* typed);
 int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_SubBehaviorLoadedQueryFunctor(UnkOwner* owner, layout::BSTSmartPointer_BShkbAnimationGraph* aspGraph)
 {
     int result = 1;
     if (aspGraph->pPtr)
     {
-        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(aspGraph->pPtr);
-        if (typed->type == BShkbAnimationGraph_GraphTypeName)
+        BSFixedString* typed = BShkbAnimationGraph_GetGraphTypeImpl(aspGraph->pPtr);
+        if (typed->pData == BShkbAnimationGraph_GraphTypeName)
         {
-            result = SubBehaviorLoadedQueryFunctor_operator_call(owner->handler, aspGraph->pPtr, typed);
+            result = SubBehaviorLoadedQueryFunctor_operator_call(owner->rFunctor, aspGraph->pPtr, typed);
         }
     }
     return result;
@@ -3645,29 +3645,29 @@ int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_SubBehaviorLoadedQue
 
 // @f4 0x140805b20  shared/animation/animationsystemutils_visitor.h:28
 namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_SubBehaviorReleaseFunctor {
-struct UnkTyped
+struct BSFixedString
 {
-    void* type;  // 00
+    void* pData;  // 00
 };
 
 struct UnkOwner
 {
-    void* handler;  // 00
+    void* rFunctor;  // 00
 };
 
 extern void* BShkbAnimationGraph_GraphTypeName;
 
-UnkTyped* BShkbAnimationGraph_GetGraphTypeImpl(void* object);
-int SubBehaviorReleaseFunctor_operator_call_AnimationSystemUtils(void* handler, void* object, UnkTyped* typed);
+BSFixedString* BShkbAnimationGraph_GetGraphTypeImpl(void* object);
+int SubBehaviorReleaseFunctor_operator_call_AnimationSystemUtils(void* handler, void* object, BSFixedString* typed);
 int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_SubBehaviorReleaseFunctor(UnkOwner* owner, layout::BSTSmartPointer_BShkbAnimationGraph* aspGraph)
 {
     int result = 1;
     if (aspGraph->pPtr)
     {
-        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(aspGraph->pPtr);
-        if (typed->type == BShkbAnimationGraph_GraphTypeName)
+        BSFixedString* typed = BShkbAnimationGraph_GetGraphTypeImpl(aspGraph->pPtr);
+        if (typed->pData == BShkbAnimationGraph_GraphTypeName)
         {
-            result = SubBehaviorReleaseFunctor_operator_call_AnimationSystemUtils(owner->handler, aspGraph->pPtr, typed);
+            result = SubBehaviorReleaseFunctor_operator_call_AnimationSystemUtils(owner->rFunctor, aspGraph->pPtr, typed);
         }
     }
     return result;
@@ -3685,18 +3685,18 @@ struct Target
     uint8_t m_auGap000[0x1c8];
     uint8_t m_kMap1c8[1];     // 0x1c8
     uint8_t m_auGap1c9[0x1a7];
-    void* m_pField370;        // 0x370
+    void* pProjectDBData;        // 0x370
 };
 
 struct Owner
 {
-    void* m_pKey;       // 0x00
-    uint8_t* m_pFlag;   // 0x08
+    void* rEventToCheck;       // 0x00
+    uint8_t* rbWillChangeState;   // 0x08
 };
 
 struct Self
 {
-    Owner* m_pOwner;  // 0x00
+    Owner* rFunctor;  // 0x00
 };
 
 int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_WillEventChangeStateFunctor(Self* self, Target** aspGraph)
@@ -3708,15 +3708,15 @@ int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_WillEventChangeState
         if (*BShkbAnimationGraph_GetGraphTypeImpl(target) == BShkbAnimationGraph_GraphTypeName)
         {
             Target* target2 = *aspGraph;
-            Owner* owner = self->m_pOwner;
-            void* field = target2->m_pField370;
+            Owner* owner = self->rFunctor;
+            void* field = target2->pProjectDBData;
             if (field)
             {
                 void* sub = (uint8_t*)field + 0xa8;
                 if (sub)
                 {
-                    int result = BShkbUtils_WillEventChangeState(target2->m_kMap1c8, sub, owner->m_pKey);
-                    *owner->m_pFlag = result;
+                    int result = BShkbUtils_WillEventChangeState(target2->m_kMap1c8, sub, owner->rEventToCheck);
+                    *owner->rbWillChangeState = result;
                 }
             }
             result = 0;
@@ -3731,13 +3731,13 @@ namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_lambda_a3494641_operator_
 // src: reasoned name unknown; kept as the placeholder.
 
 struct Captures {
-    uint8_t* result;
-    void* arg1;
-    void* arg2;
+    uint8_t* bvalidContour;
+    void* arIdentifier;
+    void* arContourName;
 };
 
 struct Visitor {
-    Captures* captures;
+    Captures* rFunctor;
     uint32_t AnimationSystemUtils_VisithkbGraphFunctor_lambda_a3494641_operator_call(layout::BSTSmartPointer_BShkbAnimationGraph* item);
 };
 
@@ -3753,9 +3753,9 @@ uint32_t Visitor::AnimationSystemUtils_VisithkbGraphFunctor_lambda_a3494641_oper
     if (aspGraph->pPtr) {
         void** kind = BShkbAnimationGraph_GetGraphTypeImpl(aspGraph->pPtr);
         if (*kind == BShkbAnimationGraph_GraphTypeName) {
-            Captures* c = captures;
-            uint32_t found = BShkbAnimationGraph_GetCurrentSpeedContourData(aspGraph->pPtr, c->arg1, c->arg2);
-            *c->result = (uint8_t)found;
+            Captures* c = rFunctor;
+            uint32_t found = BShkbAnimationGraph_GetCurrentSpeedContourData(aspGraph->pPtr, c->arIdentifier, c->arContourName);
+            *c->bvalidContour = (uint8_t)found;
             keepGoing = 0;
         }
     }
@@ -3793,14 +3793,14 @@ bool BShkbUtils_IsGraphInTransition(void* part);  // the test
 
 // src: reasoned name. A visitor remembering whether any element passed.
 struct AnyPartVisitor {
-    bool any;  // 00
+    bool bInTransition;  // 00
 };
 
 // src: reasoned name (one instance of a visitor template). Remembers whether any element's part passes the test;
 // always asks for the next one.
 uint32_t GraphInTransitionFunctor_operator_call(AnyPartVisitor* visitor, TestedPartOwner* arAnimationGraph)
 {
-    visitor->any = visitor->any || BShkbUtils_IsGraphInTransition(arAnimationGraph->part);
+    visitor->bInTransition = visitor->bInTransition || BShkbUtils_IsGraphInTransition(arAnimationGraph->part);
     return BSContainer::Continue;
 }
 
@@ -3815,8 +3815,8 @@ struct SmallArr {
     };
     BSTArrayBase base;
     uint32_t unk1C;
-    uint32_t unk20;
-    uint8_t flag24;
+    uint32_t ePriorityC;
+    uint8_t bLoaded;
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton;
@@ -3826,7 +3826,7 @@ uint32_t SubBehaviorLoadedQueryFunctor_operator_call(SmallArr* arr, void* arAnim
     bool done = false;
     for (uint32_t i = 0; i < arr->base.size && !done; ++i) {
         uint64_t* d = (arr->capacity & 0x80000000) ? arr->local : arr->heap;
-        int32_t res = BSBehaviorGraphSwapSingleton_IsSubGraphLoaded(BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton, arAnimGraph, &d[i], &arr->unk20);
+        int32_t res = BSBehaviorGraphSwapSingleton_IsSubGraphLoaded(BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton, arAnimGraph, &d[i], &arr->ePriorityC);
         done = (res != 0);
         if (res == 2) {
             uint32_t size = arr->base.size;
@@ -3840,10 +3840,10 @@ uint32_t SubBehaviorLoadedQueryFunctor_operator_call(SmallArr* arr, void* arAnim
             arr->base.MoveItems(d2, i, src, count, sizeof(uint64_t));
             arr->base.size--;
         } else if (res == 1) {
-            arr->flag24 = 0;
+            arr->bLoaded = 0;
         }
     }
-    return arr->flag24 != 0;
+    return arr->bLoaded != 0;
 }
 }   // namespace ns_SubBehaviorLoadedQueryFunctor_operator_call
 
@@ -3943,29 +3943,29 @@ struct Inner
     Sub sub;          // 0xa8
 };
 
-struct Object
+struct BShkbAnimationGraph
 {
     char pad000[0x1c8];
     char field1c8[0x370 - 0x1c8];
-    Inner* inner;     // 0x370
+    Inner* pProjectDBData;     // 0x370
 };
 
 struct Context
 {
-    void* context;              // 0x00
-    char* result;               // 0x08
+    void* rEventToCheck;              // 0x00
+    char* rbWillChangeState;               // 0x08
 };
 
 uint8_t BShkbUtils_WillEventChangeState(void* field, Sub* sub, void* context);
 
-int WillEventChangeStateFunctor_operator_call(Context* self, Object* arGraph)
+int WillEventChangeStateFunctor_operator_call(Context* self, BShkbAnimationGraph* arGraph)
 {
-    Inner* inner = arGraph->inner;
+    Inner* inner = arGraph->pProjectDBData;
     if (inner)
     {
         Sub* sub = &inner->sub;
         if (sub)
-            *self->result = BShkbUtils_WillEventChangeState(arGraph->field1c8, sub, self->context);
+            *self->rbWillChangeState = BShkbUtils_WillEventChangeState(arGraph->field1c8, sub, self->rEventToCheck);
     }
     return BSContainer::Stop;
 }
@@ -4033,8 +4033,8 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 // src: reasoned name. An object seen only as the parts its destructor destroys.
 struct WeightedClipData {
     char unk000[0x8];
-    char part008[8];  // 8
-    char part010[8];  // 10
+    char ClipGeneratorName[8];  // 8
+    char AnimationFilename[8];  // 10
 };
 
 void BSFixedString_dtor(void* part);  // destroys a member
@@ -4043,8 +4043,8 @@ void BSFixedString_dtor(void* part);  // destroys a member
 // then returns the memory to the engine heap when bit 0 of flags is set.
 void* AnimationGraphData_WeightedClipData_scalar_deleting_dtor(WeightedClipData* object, unsigned int flags)
 {
-    BSFixedString_dtor(object->part010);
-    BSFixedString_dtor(object->part008);
+    BSFixedString_dtor(object->AnimationFilename);
+    BSFixedString_dtor(object->ClipGeneratorName);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4104,8 +4104,8 @@ uint32_t BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_AddUninitialized(S
 // @f4 0x140806280  bscore/BSTObjectArena.h:554
 // src: reasoned name. A block of a chunked queue: 0x200 bytes of items, then the link to the next block.
 struct QueueBlock200 {
-    char items[0x200];    // 000
-    QueueBlock200* next;  // 200
+    char cBuffer[0x200];    // 000
+    QueueBlock200* pNext;  // 200
 };
 
 // src: reasoned name. A position in a chunked queue: the item pointer and the block it lies in (null for "at the
@@ -4137,9 +4137,9 @@ public:
     {
         char* item = readPosition;
         if (last) {
-            char* end = last->items + sizeof(last->items);
-            if (item >= end && last->next) {
-                item = reinterpret_cast<char*>(last->next);
+            char* end = last->cBuffer + sizeof(last->cBuffer);
+            if (item >= end && last->pNext) {
+                item = reinterpret_cast<char*>(last->pNext);
             }
         }
         return item;
@@ -4159,35 +4159,35 @@ QueuePosition ChunkedQueue200Reader::BSTObjectArena_Begin_BSFixedString_float()
 namespace ns_BSTObjectArena_Begin_AnimationGraphData {
 struct Page
 {
-    unsigned char data[0x600];
-    Page* next;
+    unsigned char cBuffer[0x600];
+    Page* pNext;
 };
 
-class PagedBuffer
+class BSTObjectArena
 {
 public:
     unsigned char* StartPosition() const
     {
-        unsigned char* where = start;
-        if (page && where >= page->data + 0x600 && page->next)
-            where = page->next->data;
+        unsigned char* where = pCurrAddPos;
+        if (pCurr && where >= pCurr->cBuffer + 0x600 && pCurr->pNext)
+            where = pCurr->pNext->cBuffer;
         return where;
     }
 
     Position BSTObjectArena_Begin_AnimationGraphData() const;
 
     unsigned char unknown000[0x8];
-    void* owner;
+    void* pHead;
     unsigned char unknown010[0x8];
-    Page* page;
+    Page* pCurr;
     unsigned char unknown020[0x8];
-    unsigned char* start;
-    unsigned char* current;
+    unsigned char* pCurrAddPos;
+    unsigned char* pCurrHeadPos;
 };
 
-Position PagedBuffer::BSTObjectArena_Begin_AnimationGraphData() const
+Position BSTObjectArena::BSTObjectArena_Begin_AnimationGraphData() const
 {
-    return current == start ? Position(StartPosition(), 0) : Position(owner ? current : 0, owner);
+    return pCurrHeadPos == pCurrAddPos ? Position(StartPosition(), 0) : Position(pHead ? pCurrHeadPos : 0, pHead);
 }
 }   // namespace ns_BSTObjectArena_Begin_AnimationGraphData
 
@@ -4199,11 +4199,11 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate(void* arr);
 }
 
 struct Elem {
-    uint8_t raw[0x8];
+    uint8_t pData[0x8];
     ~Elem() { BSFixedString_dtor(this); }
 };
 
-struct SmallArr {
+struct BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32 {
     uint32_t cap : 31;
     uint32_t local : 1;
     uint32_t pad04;
@@ -4211,7 +4211,7 @@ struct SmallArr {
         void* heapPtr;
         uint8_t inlineBuf[0x20];
     };
-    uint32_t size;
+    uint32_t iSize;
 
     Elem* Data() {
         return local ? (Elem*)inlineBuf : (Elem*)heapPtr;
@@ -4229,9 +4229,9 @@ struct SmallArr {
 
 // Destroys elements in inline-or-heap small array storage and optionally frees buffer.
 // src: reasoned name
-void SmallArr::ClearElements(bool abFreeMemory) {
+void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32::ClearElements(bool abFreeMemory) {
     if (Data()) {
-        uint32_t n = size;
+        uint32_t n = iSize;
         Elem* p = Data();
         if (n) {
             DestroyItems(p, n);
@@ -4239,7 +4239,7 @@ void SmallArr::ClearElements(bool abFreeMemory) {
         if (abFreeMemory) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(this);
         }
-        size = 0;
+        iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_Clear
@@ -4250,7 +4250,7 @@ extern "C" void BSFixedString_dtor(void* str);
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 
 struct Str {
-    void* ptr;
+    void* pData;
 
     ~Str() {
         BSFixedString_dtor(this);
@@ -4265,36 +4265,36 @@ struct Item {
 };
 
 struct Page {
-    Item items[32];
-    Page* next;
+    Item cBuffer[32];
+    Page* pNext;
 };
 
-struct ChunkQueue {
-    uint64_t unk00;
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    Item* headPtr;
-    Item* curItem;
-    uint32_t count;
+struct BSTObjectArena {
+    uint64_t pScrapHeap;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    Item* pCurrAddPos;
+    Item* pCurrHeadPos;
+    uint32_t Size;
 
     void PopFrontPage(Page* cur, Page* next, bool freePages) {
-        if (cur == tail) {
-            headPtr = NULL;
-            curItem = NULL;
-            tailNext = &head;
-            tail = NULL;
+        if (cur == pCurr) {
+            pCurrAddPos = NULL;
+            pCurrHeadPos = NULL;
+            ppTail = &pHead;
+            pCurr = NULL;
         } else {
-            curItem = next->items;
+            pCurrHeadPos = next->cBuffer;
         }
         if (freePages) {
             BSTObjectArenaScrapAlloc_Deallocate(this, cur);
         } else {
-            cur->next = freeList;
-            freeList = head;
+            cur->pNext = pAvail;
+            pAvail = pHead;
         }
-        head = next;
+        pHead = next;
     }
 
     void Clear(bool freePages);
@@ -4302,28 +4302,28 @@ struct ChunkQueue {
 
 // Destroys remaining string-pair items and clears or frees backing queue pages.
 // src: reasoned name
-void ChunkQueue::Clear(bool abFreeMemory) {
-    while (count != 0) {
-        curItem->~Item();
-        Page* cur = head;
-        ++curItem;
-        if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next, abFreeMemory);
+void BSTObjectArena::Clear(bool abFreeMemory) {
+    while (Size != 0) {
+        pCurrHeadPos->~Item();
+        Page* cur = pHead;
+        ++pCurrHeadPos;
+        if (pCurrHeadPos >= &cur->cBuffer[32]) {
+            PopFrontPage(cur, cur->pNext, abFreeMemory);
         }
-        --count;
+        --Size;
     }
-    while (head != NULL) {
-        PopFrontPage(head, head->next, abFreeMemory);
+    while (pHead != NULL) {
+        PopFrontPage(pHead, pHead->pNext, abFreeMemory);
     }
-    tail = NULL;
-    headPtr = NULL;
-    curItem = NULL;
-    tailNext = &head;
+    pCurr = NULL;
+    pCurrAddPos = NULL;
+    pCurrHeadPos = NULL;
+    ppTail = &pHead;
     if (abFreeMemory) {
-        while (freeList != NULL) {
-            Page* next = freeList->next;
-            BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
-            freeList = next;
+        while (pAvail != NULL) {
+            Page* next = pAvail->pNext;
+            BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
+            pAvail = next;
         }
     }
 }
@@ -4333,7 +4333,7 @@ void ChunkQueue::Clear(bool abFreeMemory) {
 namespace ns_BSTObjectArena_ClearFront_AnimationGraphData {
 // src: modding community (BSFixedString: one pooled string handle).
 struct PooledStringHandle {
-    void* handle;  // 00
+    void* pData;  // 00
 };
 
 void BSFixedString_dtor(PooledStringHandle* string);  // BSFixedString's destructor
@@ -4348,28 +4348,28 @@ struct NamedStackEntry30 {
 
 // src: reasoned name. A stack of entries kept in 0x600-byte blocks: the block at +0x8, the top at +0x30 and
 // the count at +0x38.
-struct NamedEntryStack30 {
+struct BSTObjectArena {
     char unk00[0x8];
-    char* block;  // 08
+    char* pHead;  // 08
     char unk10[0x20];
-    NamedStackEntry30* top;  // 30
-    uint32_t count;  // 38
+    NamedStackEntry30* pCurrHeadPos;  // 30
+    uint32_t Size;  // 38
 };
 
-void BSTObjectArena_RemoveHeadPage_AnimationGraphData(NamedEntryStack30* stack, bool flag);  // moves to the next block
+void BSTObjectArena_RemoveHeadPage_AnimationGraphData(BSTObjectArena* stack, bool flag);  // moves to the next block
 
 // src: reasoned name (one instance of a pop template). Destroys the top entry's names, steps past it (moving to the
 // next block at the end of this one) and counts one entry less.
-void BSTObjectArena_ClearFront_AnimationGraphData(NamedEntryStack30* stack, bool abFreeMemory)
+void BSTObjectArena_ClearFront_AnimationGraphData(BSTObjectArena* stack, bool abFreeMemory)
 {
-    NamedStackEntry30* entry = stack->top;
+    NamedStackEntry30* entry = stack->pCurrHeadPos;
     BSFixedString_dtor(&entry->name10);
     BSFixedString_dtor(&entry->name08);
-    stack->top = reinterpret_cast<NamedStackEntry30*>(reinterpret_cast<char*>(stack->top) + 0x30);
-    if (reinterpret_cast<char*>(stack->top) >= stack->block + 0x600) {
+    stack->pCurrHeadPos = reinterpret_cast<NamedStackEntry30*>(reinterpret_cast<char*>(stack->pCurrHeadPos) + 0x30);
+    if (reinterpret_cast<char*>(stack->pCurrHeadPos) >= stack->pHead + 0x600) {
         BSTObjectArena_RemoveHeadPage_AnimationGraphData(stack, abFreeMemory);
     }
-    --stack->count;
+    --stack->Size;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_AnimationGraphData
 
@@ -5198,48 +5198,48 @@ namespace ns_BSTObjectArena_RemoveHeadPage_AnimationGraphData {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* queue, void* page);
 
 struct Page {
-    uint8_t items[0x600];
-    Page* next;
+    uint8_t cBuffer[0x600];
+    Page* pNext;
 };
 
-struct ChunkQueue {
-    uint64_t unk00;
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    uint8_t* headPtr;
-    uint8_t* curItem;
-    uint32_t count;
+struct BSTObjectArena {
+    uint64_t pScrapHeap;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    uint8_t* pCurrAddPos;
+    uint8_t* pCurrHeadPos;
+    uint32_t Size;
 };
 
 // src: reasoned name
-void PopFrontPage(ChunkQueue* queue, bool abFreeMemory) {
-    Page* cur = queue->head;
-    Page* next = cur->next;
-    if (cur == queue->tail) {
-        queue->tailNext = &queue->head;
-        queue->headPtr = 0;
-        queue->curItem = 0;
-        queue->tail = 0;
+void PopFrontPage(BSTObjectArena* queue, bool abFreeMemory) {
+    Page* cur = queue->pHead;
+    Page* next = cur->pNext;
+    if (cur == queue->pCurr) {
+        queue->ppTail = &queue->pHead;
+        queue->pCurrAddPos = 0;
+        queue->pCurrHeadPos = 0;
+        queue->pCurr = 0;
     } else {
-        queue->curItem = next->items;
+        queue->pCurrHeadPos = next->cBuffer;
     }
     if (abFreeMemory) {
         BSTObjectArenaScrapAlloc_Deallocate(queue, cur);
     } else {
-        cur->next = queue->freeList;
-        queue->freeList = queue->head;
+        cur->pNext = queue->pAvail;
+        queue->pAvail = queue->pHead;
     }
-    queue->head = next;
+    queue->pHead = next;
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_AnimationGraphData
 
 // @f4 0x140807490  bscore/BSTObjectArena.h:555
 // src: reasoned name. A block of a chunked queue: 0x600 bytes of items, then the link to the next block.
 struct QueueBlock600 {
-    char items[0x600];    // 000
-    QueueBlock600* next;  // 600
+    char cBuffer[0x600];    // 000
+    QueueBlock600* pNext;  // 600
 };
 
 // src: reasoned name. A position in a chunked queue: the item pointer and the block it lies in (null for "at the
@@ -5271,9 +5271,9 @@ public:
     {
         char* item = readPosition;
         if (last) {
-            char* end = last->items + sizeof(last->items);
-            if (item >= end && last->next) {
-                item = reinterpret_cast<char*>(last->next);
+            char* end = last->cBuffer + sizeof(last->cBuffer);
+            if (item >= end && last->pNext) {
+                item = reinterpret_cast<char*>(last->pNext);
             }
         }
         return item;

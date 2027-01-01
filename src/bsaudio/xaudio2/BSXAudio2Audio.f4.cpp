@@ -229,10 +229,10 @@ public:
     virtual bool Init();
 
 private:
-    BSXAudio2AudioListener* listener;
-    unsigned int channelCount;
-    bool initialized;
-    __declspec(align(4)) X3DAUDIO_HANDLE audio3D;
+    BSXAudio2AudioListener* pListener;
+    unsigned int uiOutputChannels;
+    bool bInitialized;
+    __declspec(align(4)) X3DAUDIO_HANDLE X3DInstance;
 };
 
 extern "C" HMODULE hXAudio2Dll;
@@ -251,11 +251,11 @@ bool BSXAudio2Audio::Init()
 
     const bool success = CreateGraphs();
     if (success) {
-        channelCount = spMainGraph->channelCount;
-        X3DAudioInitialize(spMainGraph->channelMask, 24041.564453125f, audio3D);
-        initialized = true;
+        uiOutputChannels = spMainGraph->channelCount;
+        X3DAudioInitialize(spMainGraph->channelMask, 24041.564453125f, X3DInstance);
+        bInitialized = true;
         BSXAudio2AudioListener* newListener = new BSXAudio2AudioListener;
-        listener = newListener;
+        pListener = newListener;
         BSXAudio2GameSound_pAudioImplementation = this;
         BSXAudio2GameSound_pXAudioListener = &newListener->listener;
         BSXAudio2GameSound::SetupDefaultOutputMatrices();
@@ -437,8 +437,8 @@ void BSXAudio2Audio::Shutdown() {
 namespace {
 class XAudio2Monitor {
 public:
-    void* pSourceVoice;
-    void* pCallback;
+    void* pDSP;
+    void* pSubmixVoice;
 };
 }
 
@@ -471,10 +471,10 @@ void BSXAudio2Audio::ReleaseMonitor(uint32_t auiMonitorID)
 {
     BSAutoLock<BSSpinLock> kLock(MonitorLock);
     if (auiMonitorID < ActiveMonitorsA.uiSize) {
-        if (ActiveMonitorsA.GetData()[auiMonitorID].pSourceVoice && ActiveMonitorsA.GetData()[auiMonitorID].pCallback) {
+        if (ActiveMonitorsA.GetData()[auiMonitorID].pDSP && ActiveMonitorsA.GetData()[auiMonitorID].pSubmixVoice) {
             BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Add(InactiveMonitorsA, &ActiveMonitorsA.GetData()[auiMonitorID]);
-            ActiveMonitorsA.GetData()[auiMonitorID].pSourceVoice = nullptr;
-            ActiveMonitorsA.GetData()[auiMonitorID].pCallback = nullptr;
+            ActiveMonitorsA.GetData()[auiMonitorID].pDSP = nullptr;
+            ActiveMonitorsA.GetData()[auiMonitorID].pSubmixVoice = nullptr;
         }
     }
 }
@@ -894,9 +894,9 @@ extern BSSpinLock MonitorLock;
 class BSXAudio2Graph {
 public:
     void* graphInterface;
-    IXAudio2* audio;
+    IXAudio2* pXAudio2;
     char graphState[0x122];
-    bool monitorsEnabled;
+    bool CanMonitor;
     void BuildSendList(BSScrapArray<XAUDIO2_SEND_DESCRIPTOR>&, const BSTSmallArray<BSAudioMonitor::Request,3>&, unsigned char);
     void SetReverbSendOnVoice(IXAudio2SourceVoice*, unsigned, float, unsigned char);
     void SetMonitorSendOnVoice(IXAudio2SourceVoice*, unsigned, unsigned, float);
@@ -914,9 +914,9 @@ IXAudio2SourceVoice* BSXAudio2Graph::GetCompatableSourceVoice(const tWAVEFORMATE
         MonitorLock.Lock();
         BuildSendList(sendsA, arMonitorsA, aucDesiredReverb);
         XAUDIO2_VOICE_SENDS sendList = { sendsA.size, static_cast<XAUDIO2_SEND_DESCRIPTOR*>(sendsA.data) };
-        if (audio->CreateSourceVoice(&presultVoice, apFormat, 0, 2.0f, apCallbackInterface, &sendList, 0) >= 0) {
+        if (pXAudio2->CreateSourceVoice(&presultVoice, apFormat, 0, 2.0f, apCallbackInterface, &sendList, 0) >= 0) {
             SetReverbSendOnVoice(presultVoice, apFormat->nChannels, 0.0f, aucDesiredReverb);
-            if (monitorsEnabled) {
+            if (CanMonitor) {
                 auto it = arMonitorsA.begin();
                 const auto* end = arMonitorsA.end();
                 for (; it != end; ++it) {

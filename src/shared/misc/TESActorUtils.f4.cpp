@@ -16,18 +16,18 @@ public:
 	BSFixedString& BSFixedString_operator_assign(const BSFixedString& a_rhs);  // assign
 	uint32_t QLength() const;  // length
 
-	const char* data;  // 00
+	const char* pData;  // 00
 };
 
-struct NameEntry
+struct BGSBodyPart
 {
-	BSFixedString name;       // 00
-	BSFixedString shortName;  // 08
+	BSFixedString NodeName;       // 00
+	BSFixedString TargetName;  // 08
 };
 
 struct BGSBodyPartData
 {
-	NameEntry* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(int32_t a_index);
+	BGSBodyPart* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(int32_t a_index);
 };
 
 struct NiAVObject
@@ -42,9 +42,9 @@ void* ActorUtils_GetBodyPart3D_BGSBodyPartData(BGSBodyPartData* apPartData, NiAV
 		BSFixedString nameToFind;
 		nameToFind.BSFixedString_ctor();
 		if (apPartData) {
-			NameEntry* ppart = apPartData->BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(*a_index);
+			BGSBodyPart* ppart = apPartData->BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(*a_index);
 			if (ppart)
-				nameToFind.BSFixedString_operator_assign(abTarget ? ppart->shortName : ppart->name);
+				nameToFind.BSFixedString_operator_assign(abTarget ? ppart->TargetName : ppart->NodeName);
 		}
 		if (nameToFind.QLength())
 			result = arRoot.BSUtilities_GetObjectByName(nameToFind, true, true);
@@ -74,10 +74,10 @@ struct EquipSlotData
 class BGSEquipIndex
 {
 public:
-    unsigned int GetIndex() const { return index; }
+    unsigned int GetIndex() const { return uiIndex; }
 
 private:
-    unsigned int index;
+    unsigned int uiIndex;
 };
 
 struct EquipSlotArray : BSTArrayHeapAllocator, BSTArrayBase

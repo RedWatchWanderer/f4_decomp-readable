@@ -61,8 +61,8 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 template <class T1, class T2>
 struct BSTTuple
 {
-    T1 first;
-    T2 second;
+    T1 First;
+    T2 Second;
 };
 
 namespace BSScript
@@ -120,11 +120,11 @@ template <class T, class RefManager>
 class BSTSmartPointer
 {
 public:
-    T* operator->() const { return pObject; }
-    T* get() const { return pObject; }
-    operator bool() const { return pObject != 0; }
+    T* operator->() const { return pPtr; }
+    T* get() const { return pPtr; }
+    operator bool() const { return pPtr != 0; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 // The shared empty variable description VDescTable::operator[] returns past its end.
@@ -188,25 +188,25 @@ namespace BSScript
 #pragma pack(push, 4)
             struct Argument
             {
-                unsigned int eType;
-                BSFixedString sValue;
+                unsigned int kType;
+                BSFixedString cValBuffer;
             };
 #pragma pack(pop)
 
             struct Block
             {
-                void* pUnk00;
+                void* pPrev;
                 Block* pNext;
-                unsigned int uiCount;
-                Argument* pArguments;
+                unsigned int uiNumUsed;
+                Argument* pArgumentsA;
             };
 
             InstructionStream(ScrapHeap* apHeap, unsigned int auiCount)
-                : pHeap(apHeap), uiInstructionCount(auiCount), uiUnk0c(0), uiUnk10(0), uiUnk14(0),
-                  kBuffer(static_cast<unsigned __int64>(auiCount) * 12, 8)
+                : pScrapHeap(apHeap), uiNumInstructions(auiCount), uiNumArguments(0), uiLocalVarBitCount(0), uiMemberVarBitCount(0),
+                  ScrapBuffer(static_cast<unsigned __int64>(auiCount) * 12, 8)
             {
-                pBegin = static_cast<char*>(kBuffer.pPtr);
-                pCurrent = static_cast<char*>(kBuffer.pPtr);
+                pBaseIntruction = static_cast<char*>(ScrapBuffer.pPtr);
+                pCurrent = static_cast<char*>(ScrapBuffer.pPtr);
                 pHead = 0;
                 pTail = 0;
                 ppTail = &pHead;
@@ -219,13 +219,13 @@ namespace BSScript
                 while (pBlock)
                 {
                     Block* pNext = pBlock->pNext;
-                    for (unsigned int i = 0; i < pBlock->uiCount; ++i)
+                    for (unsigned int i = 0; i < pBlock->uiNumUsed; ++i)
                     {
-                        Argument& rArg = pBlock->pArguments[i];
-                        if (rArg.eType == 1 || rArg.eType == 2 || rArg.eType == 8)
-                            rArg.sValue.~BSFixedString();
+                        Argument& rArg = pBlock->pArgumentsA[i];
+                        if (rArg.kType == 1 || rArg.kType == 2 || rArg.kType == 8)
+                            rArg.cValBuffer.~BSFixedString();
                     }
-                    pHeap->Deallocate(pBlock);
+                    pScrapHeap->Deallocate(pBlock);
                     pBlock = pNext;
                 }
             }
@@ -240,11 +240,11 @@ namespace BSScript
 
             void Swap(InstructionStream& arOther)
             {
-                SwapValue(pHeap, arOther.pHeap);
-                SwapValue(uiInstructionCount, arOther.uiInstructionCount);
-                SwapValue(uiUnk0c, arOther.uiUnk0c);
-                SwapValue(kBuffer.pPtr, arOther.kBuffer.pPtr);
-                SwapValue(pBegin, arOther.pBegin);
+                SwapValue(pScrapHeap, arOther.pScrapHeap);
+                SwapValue(uiNumInstructions, arOther.uiNumInstructions);
+                SwapValue(uiNumArguments, arOther.uiNumArguments);
+                SwapValue(ScrapBuffer.pPtr, arOther.ScrapBuffer.pPtr);
+                SwapValue(pBaseIntruction, arOther.pBaseIntruction);
                 SwapValue(pCurrent, arOther.pCurrent);
                 SwapValue(pHead, arOther.pHead);
                 SwapValue(pTail, arOther.pTail);
@@ -255,13 +255,13 @@ namespace BSScript
             void UnpackVariableIndices(const Internal::VDescTable& arVars, const BSScrapArray<BSFixedString>* apReverseMemberVariableLookupA,
                                        ErrorLogger& aErrorLogger, const BSFixedString& asObjectName, const BSFixedString& asFunctionName);
 
-            ScrapHeap* pHeap;                          // 00
-            unsigned int uiInstructionCount;           // 08
-            unsigned int uiUnk0c;                      // 0c
-            unsigned int uiUnk10;                      // 10
-            unsigned int uiUnk14;                      // 14
-            MemoryManager::AutoScrapBuffer kBuffer;    // 18
-            char* pBegin;                              // 20
+            ScrapHeap* pScrapHeap;                          // 00
+            unsigned int uiNumInstructions;           // 08
+            unsigned int uiNumArguments;                      // 0c
+            unsigned int uiLocalVarBitCount;                      // 10
+            unsigned int uiMemberVarBitCount;                      // 14
+            MemoryManager::AutoScrapBuffer ScrapBuffer;    // 18
+            char* pBaseIntruction;                              // 20
             char* pCurrent;                            // 28
             Block* pHead;                              // 30
             Block* pTail;                              // 38
@@ -278,8 +278,8 @@ namespace BSScript
 
             BSFixedString sReturnType;                     // 00
             BSFixedString sDocString;                      // 08
-            bool bIsNative;                                // 10
-            bool bIsStatic;                                // 11
+            bool bNative;                                // 10
+            bool bStatic;                                // 11
             unsigned int eFunctionType;                    // 14
             unsigned int uiUserFlags;                      // 18
             BSScrapArray<BSFixedString> ArgumentNamesA;    // 20
@@ -304,8 +304,8 @@ void BSScript::UnlinkedTypes::Function::SetFromFunction(const BSTSmartPointer<IF
     TypeAsString(apFunction->GetReturnType(), stypeString);
     sReturnType = stypeString;
     sDocString = apFunction->GetDocString();
-    bIsNative = apFunction->GetIsNative();
-    bIsStatic = apFunction->GetIsStatic();
+    bNative = apFunction->GetIsNative();
+    bStatic = apFunction->GetIsStatic();
     eFunctionType = apFunction->GetFunctionType();
     uiUserFlags = apFunction->GetUserFlags();
     SetArgumentCount(apFunction->GetParamCount());
@@ -324,7 +324,7 @@ void BSScript::UnlinkedTypes::Function::SetFromFunction(const BSTSmartPointer<IF
         }
     }
 
-    if (!bIsNative)
+    if (!bNative)
     {
         Internal::ScriptFunction* pScriptFunction = static_cast<Internal::ScriptFunction*>(apFunction.get());
         const Internal::VDescTable& rDescTable = pScriptFunction->kDescriptionTable;
@@ -340,8 +340,8 @@ void BSScript::UnlinkedTypes::Function::SetFromFunction(const BSTSmartPointer<IF
             TypeInfo kLocalType;
             BSFixedString sLocalName;
             const BSTTuple<BSFixedString, TypeInfo>& rEntry = rDescTable[rDescTable.usParamCount + i];
-            sLocalName = rEntry.first;
-            kLocalType = rEntry.second;
+            sLocalName = rEntry.First;
+            kLocalType = rEntry.Second;
             BSFixedString sLocalTypeName;
             TypeAsString(kLocalType, sLocalTypeName);
             {

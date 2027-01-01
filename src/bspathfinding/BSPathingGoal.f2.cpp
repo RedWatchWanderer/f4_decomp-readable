@@ -13,24 +13,24 @@ struct Target
 {
     float BSPathingGoal_GetZAngle(const NiPoint3& point, float fallback) const;
 
-    NiPoint3 position; // 0x00, holds the fixed angle in x for mode 4
+    NiPoint3 TargetPoint; // 0x00, holds the fixed angle in x for mode 4
     uint8_t  unk0C[0x2F];
-    uint8_t  flags;    // 0x3B, bits 2-3 select the mode
+    uint8_t  Location_uiClientData;    // 0x3B, bits 2-3 select the mode
 };
 
 // The angle from the point towards the target, or the fallback when it has none.
 float Target::BSPathingGoal_GetZAngle(const NiPoint3& point, float fallback) const
 {
     float result = fallback;
-    uint32_t mode = flags & 0xC;
+    uint32_t mode = Location_uiClientData & 0xC;
     if (mode != 4)
     {
         if (mode == 8 || mode == 0xC)
         {
             NiPoint3 offset;
-            offset.x = position.x - point.x;
-            offset.y = position.y - point.y;
-            offset.z = position.z - point.z;
+            offset.x = TargetPoint.x - point.x;
+            offset.y = TargetPoint.y - point.y;
+            offset.z = TargetPoint.z - point.z;
             if (offset.x != 0.0f || offset.y != 0.0f)
             {
                 result = offset.GetZAngleFromVector();
@@ -47,7 +47,7 @@ float Target::BSPathingGoal_GetZAngle(const NiPoint3& point, float fallback) con
     }
     else
     {
-        result = position.x;
+        result = TargetPoint.x;
     }
     return result;
 }

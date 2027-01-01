@@ -176,13 +176,13 @@ struct NiRefObject
 {
     virtual void Destroy();
     virtual void DeleteThis();
-    volatile long count;
+    volatile long m_uiRefCount;
 
-    void AddReference() { _InterlockedIncrement(&count); }
+    void AddReference() { _InterlockedIncrement(&m_uiRefCount); }
 
     void Release()
     {
-        if ((_InterlockedDecrement(&count) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -198,9 +198,9 @@ struct IMovementState
     virtual uint32_t DoGetNumericID() = 0;
 };
 
-struct ActorHandle
+struct BSPointerHandle_Actor
 {
-    uint32_t value;
+    uint32_t iBits;
 };
 
 struct MovementTweenerAgentNodeFollower
@@ -214,7 +214,7 @@ struct MovementTweenerAgentNodeFollower
 };
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formId);
-ActorHandle* Actor_GetActorHandle(Actor* actor, ActorHandle* handle);
+BSPointerHandle_Actor* Actor_GetActorHandle(Actor* actor, BSPointerHandle_Actor* handle);
 
 void MovementTweenerAgentNodeFollower_Activate(MovementTweenerAgentNodeFollower* binding)
 {
@@ -224,8 +224,8 @@ void MovementTweenerAgentNodeFollower_Activate(MovementTweenerAgentNodeFollower*
     {
         Actor* actor = static_cast<Actor*>(form);
         actor->references.AddReference();
-        ActorHandle handle;
-        binding->hActor = Actor_GetActorHandle(actor, &handle)->value;
+        BSPointerHandle_Actor handle;
+        binding->hActor = Actor_GetActorHandle(actor, &handle)->iBits;
         actor->references.Release();
     }
 }

@@ -12,9 +12,9 @@ namespace bnet {
 
 struct DynamicBuffer
 {
-    char* m_pData;
-    char* m_pEnd;
-    char* m_pCapacityEnd;
+    char* _Myfirst;
+    char* _Mylast;
+    char* _Myend;
 };
 
 struct UrlString
@@ -25,11 +25,11 @@ struct UrlString
 
     ~UrlString()
     {
-        if (m_dynamicBuffer.m_pData != nullptr) {
-            bnet_impl_detail_ToValue_ctor_helper(m_dynamicBuffer.m_pData);
-            m_dynamicBuffer.m_pData = nullptr;
-            m_dynamicBuffer.m_pEnd = nullptr;
-            m_dynamicBuffer.m_pCapacityEnd = nullptr;
+        if (m_dynamicBuffer._Myfirst != nullptr) {
+            bnet_impl_detail_ToValue_ctor_helper(m_dynamicBuffer._Myfirst);
+            m_dynamicBuffer._Myfirst = nullptr;
+            m_dynamicBuffer._Mylast = nullptr;
+            m_dynamicBuffer._Myend = nullptr;
         }
     }
 };
@@ -42,8 +42,8 @@ struct Url
 
     const char* c_str() const
     {
-        return m_url.m_dynamicBuffer.m_pCapacityEnd == m_url.m_dynamicBuffer.m_pData ? m_url.m_buffer
-                                                                                     : m_url.m_dynamicBuffer.m_pData;
+        return m_url.m_dynamicBuffer._Myend == m_url.m_dynamicBuffer._Myfirst ? m_url.m_buffer
+                                                                                     : m_url.m_dynamicBuffer._Myfirst;
     }
 };
 

@@ -149,22 +149,22 @@ bool NiFile_CreateDirectoryRecursive(const char* pcFullPath)
 
 // @f4 0x141b407b0  gamebryo/corelibs/nisystem/NiFile.cpp:73
 namespace ns_NiFile_operator_cast_bool {
-struct UnkObject {
+struct NiFile {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t m_uiBufferAllocSize;
+    uint64_t m_uiBufferReadSize;
+    uint64_t m_uiPos;
+    uint64_t m_uiCurrentFilePos;
+    uint64_t m_pBuffer;
     uint64_t unk38;
-    uint64_t unk40;
-    uint32_t unk48;
-    uint8_t unk4C;
+    uint64_t m_kSystemFile_hFile;
+    uint32_t m_eMode;
+    uint8_t m_bGood;
 };
 
-unsigned int NiFile_operator_cast_bool(UnkObject* self) {
-    return self->unk4C;
+unsigned int NiFile_operator_cast_bool(NiFile* self) {
+    return self->m_bGood;
 }
 }   // namespace ns_NiFile_operator_cast_bool
 
@@ -271,7 +271,7 @@ void NiFile_dtor(void* file);
 // src: reasoned (NiFile: the open flag at +0x4c)
 struct File {
     char data[0x4c];
-    bool open;          // 4c
+    bool m_bGood;          // 4c
     char rest[3];
 };
 
@@ -280,7 +280,7 @@ bool NiFile_DefaultFileAccessFunc(const char* pcName, unsigned int eMode)
 {
     File kFile;
     NiFile_ctor_char(&kFile, pcName, eMode, 0);
-    bool open = kFile.open;
+    bool open = kFile.m_bGood;
     NiFile_dtor(&kFile);
     return open;
 }

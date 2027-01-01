@@ -245,7 +245,7 @@ struct ChannelInfo
     float v[3];
 };
 
-struct Array
+struct hkArray_hkImage_ChannelInfo
 {
     ChannelInfo* m_data;
     int m_size;
@@ -256,7 +256,7 @@ extern uint8_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(uint8_t& alloc, void* array, int sizeElem);
 
-ChannelInfo* hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_expandOne(Array* array)
+ChannelInfo* hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_expandOne(hkArray_hkImage_ChannelInfo* array)
 {
     if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(ChannelInfo));

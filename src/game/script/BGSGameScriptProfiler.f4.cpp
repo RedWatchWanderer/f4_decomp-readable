@@ -354,18 +354,18 @@ private:
 };
 
 // src: PC_PDB_2019 callee specialization
-struct FixedLengthString {
-    char buffer[37];
-    char* text;
-    unsigned short length;
-    unsigned short capacity;
+struct BSStaticStringT_37 {
+    char pMemberString[37];
+    char* pString;
+    unsigned short sLen;
+    unsigned short sMaxLen;
 
-    FixedLengthString() : text(nullptr), length(0), capacity(0) {}
-    ~FixedLengthString() {}
-    const char* c_str() const { return text ? text : ""; }
+    BSStaticStringT_37() : pString(nullptr), sLen(0), sMaxLen(0) {}
+    ~BSStaticStringT_37() {}
+    const char* c_str() const { return pString ? pString : ""; }
 };
 
-void BSStringT_char_37_FixedLengthMemoryManagementPol_SPrintF(FixedLengthString* buffer, const char* format, ...);
+void BSStringT_char_37_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_37* buffer, const char* format, ...);
 
 namespace GameScript {
 class Profiler : public BSScript::IProfilePolicy {
@@ -415,7 +415,7 @@ void GameScript::Profiler::RegisterStackForProfile(unsigned int auiStackID)
         BSLog* const newLog = plog;
         kWatchedStacks.SetAt(auiStackID, plog, stackID);
 
-        FixedLengthString sbuffer;
+        BSStaticStringT_37 sbuffer;
         BSStringT_char_37_FixedLengthMemoryManagementPol_SPrintF(&sbuffer, "%I64u^START^%u", ktimer.ElapsedMicroseconds(), stackID);
         newLog->WriteEntry(sbuffer.c_str(), false);
     }
@@ -440,9 +440,9 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
-    const char* data;
+    const char* pData;
 };
 
 // A pair of values.  src: PC_PDB_2019 BSTTuple<BSFixedString,unsigned __int64>
@@ -1362,8 +1362,8 @@ class Profiler : public BSScript::IProfilePolicy
 public:
     BSSpinLock kDataLock;
     BSLog* pGlobalProfilingLog;
-    uint64_t watchedStacks[6];
-    uint64_t watchedScripts[6];
+    uint64_t kWatchedStacks[6];
+    uint64_t kWatchedScripts[6];
     WatchedObjectMap kWatchedObjects;
 
     void HandleObjectMove(unsigned __int64 holdHandle, unsigned __int64 hnewHandle);
@@ -1463,19 +1463,19 @@ void GameScript::Profiler::HandleObjectMove(unsigned __int64 holdHandle, unsigne
 namespace ns_GameScript_Profiler_StackFramePushQueued {
 struct IFuncCallQuery {
     virtual ~IFuncCallQuery();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct RefPtr1343c50 {
-    IFuncCallQuery* p;
-    RefPtr1343c50(IFuncCallQuery* ptr) : p(ptr) {
-        if (p) {
-            _InterlockedIncrement(&p->refCount);
+struct BSTSmartPointer_BSScript_Internal_IFuncCallQuery {
+    IFuncCallQuery* pPtr;
+    BSTSmartPointer_BSScript_Internal_IFuncCallQuery(IFuncCallQuery* ptr) : pPtr(ptr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
-    ~RefPtr1343c50() {
-        IFuncCallQuery* cur = p;
-        if (cur && _InterlockedDecrement(&cur->refCount) == 0) {
+    ~BSTSmartPointer_BSScript_Internal_IFuncCallQuery() {
+        IFuncCallQuery* cur = pPtr;
+        if (cur && _InterlockedDecrement(&cur->uiRefCount) == 0) {
             delete cur;
         }
     }
@@ -1487,39 +1487,39 @@ extern void BSFixedString_dtor(void* s);
 extern void BSScript_Variable_Cleanup(void* arr);
 
 struct BSFixedStr {
-    void* p;
+    void* pData;
     BSFixedStr() { BSFixedString_ctor_2(this, &sUninitializedC); }
     ~BSFixedStr() { BSFixedString_dtor(this); }
 };
 
-struct Arr1343c50 {
+struct BSScript_Variable {
     union {
         void* p;
         uint32_t flags;
     };
-    uint64_t q8;
-    Arr1343c50() : p(0) { flags = 0; q8 = 0; }
-    ~Arr1343c50() { BSScript_Variable_Cleanup(this); }
+    uint64_t uiValue;
+    BSScript_Variable() : p(0) { flags = 0; uiValue = 0; }
+    ~BSScript_Variable() { BSScript_Variable_Cleanup(this); }
 };
 
 extern void* GameScript_ProfileCallQueryTranslator_vftable;
 
 struct QueueItem1343c50 {
     void* vftable;
-    RefPtr1343c50 ref;
-    uint8_t b10;
+    BSTSmartPointer_BSScript_Internal_IFuncCallQuery kQuery;
+    uint8_t bQueryCalled;
     uint8_t unk11[7];
-    Arr1343c50 arr18;
-    BSFixedStr s28;
-    BSFixedStr s30;
-    BSFixedStr s38;
+    BSScript_Variable kSelfVar;
+    BSFixedStr sScriptName;
+    BSFixedStr sStateName;
+    BSFixedStr sFunctionName;
     QueueItem1343c50(IFuncCallQuery* ptr)
-        : vftable(&GameScript_ProfileCallQueryTranslator_vftable), ref(ptr), b10(0) {}
+        : vftable(&GameScript_ProfileCallQueryTranslator_vftable), kQuery(ptr), bQueryCalled(0) {}
 };
 
 struct Profiler {
     uint8_t unk00[8];
-    BSSpinLock lock8;
+    BSSpinLock kDataLock;
 };
 
 extern bool GameScript_Profiler_MatchesStackRoots(Profiler* self, QueueItem1343c50* item);
@@ -1530,7 +1530,7 @@ extern void GameScript_Profiler_EvaluateStackMessage(Profiler* self, const char*
 void LocalFn(Profiler* self, uint32_t aStackID, uint32_t aFrameNumber, IFuncCallQuery** aFuncCallQuery) {
     QueueItem1343c50 translator(*aFuncCallQuery);
     {
-        BSAutoLock<BSSpinLock> guard(self->lock8);
+        BSAutoLock<BSSpinLock> guard(self->kDataLock);
         if (!aFrameNumber && GameScript_Profiler_MatchesStackRoots(self, &translator)) {
             GameScript_Profiler_RegisterStackForProfile(self, aStackID);
         }
@@ -1743,13 +1743,13 @@ public:
         const BSFixedString& asScriptName,
         const BSFixedString& asStateName,
         const BSFixedString& asFunctionName)
-        : kSelf(akSelf)
+        : kSelfVar(akSelf)
         , sScriptName(asScriptName)
         , sStateName(asStateName)
         , sFunctionName(asFunctionName) {}
 
     virtual void GetSelf(BSScript::Variable& arSelf) const {
-        arSelf = kSelf;
+        arSelf = kSelfVar;
     }
 
     virtual const BSFixedString& GetScriptName() const {
@@ -1764,7 +1764,7 @@ public:
         return sFunctionName;
     }
 
-    BSScript::Variable kSelf;
+    BSScript::Variable kSelfVar;
     BSFixedString sScriptName;
     BSFixedString sStateName;
     BSFixedString sFunctionName;
@@ -1931,22 +1931,22 @@ namespace BSScript
     class VMPointer
     {
     public:
-        VMPointer(IVirtualMachine* apVM) : pObject(0)
+        VMPointer(IVirtualMachine* apVM) : pPtr(0)
         {
             if (apVM)
             {
-                pObject = apVM;
+                pPtr = apVM;
                 _InterlockedIncrement(&apVM->uiRefCount);
             }
         }
         ~VMPointer()
         {
-            if (pObject && _InterlockedDecrement(&pObject->uiRefCount) == 0)
-                pObject->DeleteThis(1);
+            if (pPtr && _InterlockedDecrement(&pPtr->uiRefCount) == 0)
+                pPtr->DeleteThis(1);
         }
-        IVirtualMachine* operator->() const { return pObject; }
+        IVirtualMachine* operator->() const { return pPtr; }
 
-        IVirtualMachine* pObject;
+        IVirtualMachine* pPtr;
     };
 }
 
@@ -1960,11 +1960,11 @@ class BSTSmartPointer
 public:
     BSTSmartPointer(const BSTSmartPointer& arPointer)
         {
-            T* p = arPointer.pObject; pObject = p; if (arPointer.pObject) p->IncRef();
+            T* p = arPointer.VarType; VarType = p; if (arPointer.VarType) p->IncRef();
         }
         ~BSTSmartPointer()
         {
-            T* p = pObject;
+            T* p = VarType;
             if (p && p->DecRef() == 0)
             {
                 p->~T();
@@ -1972,7 +1972,7 @@ public:
             }
         }
 
-        T* pObject;
+        T* VarType;
 };
 
 namespace BSScript
@@ -1992,7 +1992,7 @@ namespace BSScript
     class Variable
     {
     public:
-        Variable() { kType.uiRawType = 0; uiValue = 0; }
+        Variable() { VarType.uiRawType = 0; uiValue = 0; }
         ~Variable() { Cleanup(); }
         const BSTSmartPointer<Object>& AsObjectReference() const;
 
@@ -2000,7 +2000,7 @@ namespace BSScript
         void Cleanup();
 
     public:
-        TypeInfo kType;
+        TypeInfo VarType;
         unsigned __int64 uiValue;
     };
 
@@ -2100,7 +2100,7 @@ namespace GameScript
             BSScript::Variable kSelfVar;
             aQuery.GetSelfVariable(kSelfVar);
             BSTSmartPointer<BSScript::Object> self(kSelfVar.AsObjectReference());
-            unsigned __int64 uiSelfHandle = self.pObject ? self.pObject->GetHandle() : uiEmptyHandle;
+            unsigned __int64 uiSelfHandle = self.VarType ? self.VarType->GetHandle() : uiEmptyHandle;
             MatchRootFunctor kFunctor = { scriptName, uiEmptyHandle, uiSelfHandle, retVal };
             WatchedStackRoots.ForEach(kFunctor);
         }

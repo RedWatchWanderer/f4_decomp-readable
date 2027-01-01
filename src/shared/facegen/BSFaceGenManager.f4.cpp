@@ -191,8 +191,8 @@ public:
         ~Accessor();
 
     private:
-        CompactingStore* store;
-        void* block;
+        CompactingStore* pStoreBlock;
+        void* pAddress;
     };
 };
 
@@ -226,7 +226,7 @@ private:
     unsigned char geometryState[0x15c];
 
 public:
-    unsigned short vertexCount;
+    unsigned short VertexCount;
 };
 
 
@@ -255,10 +255,10 @@ void BSFaceGenManager::RefreshMeshFromBaseMorphExtraData(BSTriShape* apGeom)
         NiPoint3* psrc = morph->AccessBaseVerts(bvaccess);
         const uint64_t eyeDataFlags = 0x4010000000000000ULL;
         if (pdynamicGeom->GetVertexDesc() & eyeDataFlags) {
-            const unsigned int vertexCount = apGeom->vertexCount;
+            const unsigned int vertexCount = apGeom->VertexCount;
             float* eyeData = static_cast<float*>(
                 MemoryManager::GetSingleton().GetThreadScrapHeap()->Allocate(vertexCount * sizeof(float), 8));
-            memset(eyeData, 0, apGeom->vertexCount * sizeof(float));
+            memset(eyeData, 0, apGeom->VertexCount * sizeof(float));
             pdynamicGeom->UpdateDynamicPositionsEyeData(psrc, eyeData, false);
             MemoryManager::GetSingleton().GetThreadScrapHeap()->Deallocate(eyeData);
         } else {
@@ -357,7 +357,7 @@ public:
 class TESTexture : public BaseFormComponent
 {
 public:
-    BSFixedString kUnknown08; // meaning unknown
+    BSFixedString TextureName; // meaning unknown
 };
 
 class BGSTextureSet
@@ -402,7 +402,7 @@ void BSFaceGenManager::OverrideHeadPartTextures(BGSTextureSet* apTexSet, BSLight
         TESTexture* ptex = apTexSet->GetTESTexture(static_cast<BGSTextureSet::TexType>(i));
         if (ptex)
         {
-            const BSFixedString& rName = ptex->kUnknown08;
+            const BSFixedString& rName = ptex->TextureName;
             if (rName.QLength())
             {
                 BSFixedString texname(rName.QString());
@@ -488,10 +488,10 @@ public:
   char taskState[7];
   unsigned char priority;
   char queueLinks[0x20];
-  long refCount;
-  void IncRefCount() { _InterlockedIncrement(&refCount); }
+  long iRefCount;
+  void IncRefCount() { _InterlockedIncrement(&iRefCount); }
   void DecRefCount() {
-    unsigned remaining = _InterlockedDecrement(&refCount);
+    unsigned remaining = _InterlockedDecrement(&iRefCount);
     if (!remaining)
       delete this;
   }
@@ -575,7 +575,7 @@ class QueuedHandles : public QueuedFile {};
 
 struct TESModel {
   void *vtable;
-  BSFixedString model;
+  BSFixedString cModel;
   char modelData[0x20];
 };
 struct BSTextureSet {
@@ -600,7 +600,7 @@ struct BGSHeadPart : TESForm {
     return (static_cast<unsigned>(cFlags) >> bit) & 1;
   }
   int eType;
-  char extraParts[24];
+  char ExtraParts[24];
   BGSTextureSet *pTextureSet;
   TESModel ChargenModel;
   TESModelTri MorphsA[3];
@@ -611,22 +611,22 @@ struct FaceRelatedData {
 };
 struct TESRace {
   char raceData[0x698];
-  FaceRelatedData *faceRelatedData[2];
+  FaceRelatedData *pFaceRelatedData[2];
 };
 struct HeadRelatedData {
-  void *hairColor, *facialHairColor;
-  BGSTextureSet *faceDetails;
+  void *pHairColor, *pFacialHairColor;
+  BGSTextureSet *pFaceDetails;
 };
 class TESActorBase : public TESForm {
   char actorBase[0x198];
 };
 class TESNPC : public TESActorBase {
 public:
-  TESRace *race;
+  TESRace *pFormRace;
   char appearance[0x88];
-  HeadRelatedData *headRelatedData;
+  HeadRelatedData *pHeadRelatedData;
   char combatStyleAndData[0x20];
-  TESNPC *faceNPC;
+  TESNPC *pFaceNPC;
 };
 template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -697,14 +697,14 @@ void BSFaceGenManager::QueueHeadParts(TESNPC *apNPC,
       aePriority, apParent);
   unsigned loadLevel = ModelLoader_uiTextureLoadLevel;
   bool queueMeshes = !BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str || !BSFaceGenManager_CheckNPCUsesPreCalcFace(apNPC);
-  if (apNPC->headRelatedData && apNPC->headRelatedData->faceDetails)
-    BGSTextureSet_QueueTextureSet(apNPC->headRelatedData->faceDetails, aePriority, apParent,
+  if (apNPC->pHeadRelatedData && apNPC->pHeadRelatedData->pFaceDetails)
+    BGSTextureSet_QueueTextureSet(apNPC->pHeadRelatedData->pFaceDetails, aePriority, apParent,
                   true);
   BSScrapArray<BGSHeadPart *> headparts;
   TESNPC_GenerateFlattenedHeadPartArray(apNPC, headparts);
   for (unsigned i = 0; i < headparts.size; ++i) {
     BGSHeadPart *part = headparts[i];
-    if (!part || !part->model.model.QLength())
+    if (!part || !part->model.cModel.QLength())
       continue;
     TESModel_QueueTextures(&part->model, queuedTextures, loadLevel);
     if (queueMeshes)
@@ -737,9 +737,9 @@ void BSFaceGenManager::QueueHeadParts(TESNPC *apNPC,
     md.bHasWrinkleData = false;
     if (dispatch->GetTextureFilename(set, 5).QLength() && part->eType == ::BGSHeadPart::HeadPartFace) {
       md.bHasWrinkleData = true;
-      TESRace *race = apNPC->race;
+      TESRace *race = apNPC->pFormRace;
       if (race) {
-        FaceRelatedData *face = race->faceRelatedData[TESActorBase_GetSex(apNPC)];
+        FaceRelatedData *face = race->pFaceRelatedData[TESActorBase_GetSex(apNPC)];
         md.WrinkleMapPath = face ? face->WrinkleMapPath.QString() : 0;
       }
     }
@@ -747,7 +747,7 @@ void BSFaceGenManager::QueueHeadParts(TESNPC *apNPC,
   }
   if (!queueMeshes) {
     TESNPC *faceNPC = apNPC;
-    for (TESNPC *next = faceNPC->faceNPC; next; next = next->faceNPC)
+    for (TESNPC *next = faceNPC->pFaceNPC; next; next = next->pFaceNPC)
       faceNPC = next;
     for (unsigned i = 0; i < 3; ++i) {
       char path[260];
@@ -1500,33 +1500,33 @@ void BSFaceGenPendingHeadData::PostProcess()
 
 // @f4 0x14067b2d0  shared/facegen/BSFaceGenManager.cpp:1333
 namespace ns_BSFaceGenPendingHeadData_UpdateLoadState {
-struct Inner {
+struct BSHandleRefObject {
     void** vtbl;
-    long refCount;
+    long m_uiRefCount;
 
     void DecRef()
     {
-        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3ff) == 0)
+        if (((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1) & 0x3ff) == 0)
         {
-            ((void(*)(Inner*))vtbl[1])(this);
+            ((void(*)(BSHandleRefObject*))vtbl[1])(this);
         }
     }
 };
 
 struct TESObjectREFR {
     uint8_t pad00[0x20];
-    Inner inner;
+    BSHandleRefObject inner;
 };
 
-struct SmartPtr {
-    TESObjectREFR* ptr;
+struct BSPointerHandleSmartPointer {
+    TESObjectREFR* m_pObject;
 
-    SmartPtr() : ptr(nullptr) {}
-    ~SmartPtr()
+    BSPointerHandleSmartPointer() : m_pObject(nullptr) {}
+    ~BSPointerHandleSmartPointer()
     {
-        if (ptr != nullptr)
+        if (m_pObject != nullptr)
         {
-            ptr->inner.DecRef();
+            m_pObject->inner.DecRef();
         }
     }
 };
@@ -1540,10 +1540,10 @@ struct TESRace {
 
 struct TESNPC {
     uint8_t pad0[0x1b8];
-    TESRace* sub;
+    TESRace* pFormRace;
 };
 
-void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* a, SmartPtr* b);
+void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* a, BSPointerHandleSmartPointer* b);
 void CreateHeadHelper(TESNPC* a, void* b, void* c, uint8_t d, uint8_t e, void* f);
 
 struct BSFaceGenPendingHeadData {
@@ -1564,9 +1564,9 @@ bool BSFaceGenPendingHeadData::BSFaceGenPendingHeadData_UpdateLoadState()
 {
     if (bCreated == 0)
     {
-        if (pNPC->sub->GetFlag1())
+        if (pNPC->pFormRace->GetFlag1())
         {
-            SmartPtr spref;
+            BSPointerHandleSmartPointer spref;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&unk68, &spref);
             CreateHeadHelper(pNPC, &spFaceNode, &hFaceGenGeom, bChargen, bPrepareForShaders, this);
         }
@@ -1638,7 +1638,7 @@ template <class T, class HANDLE = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
 {
 public:
-	HANDLE Handle;
+	HANDLE iBits;
 };
 
 
@@ -1660,9 +1660,9 @@ struct RefLookup
 	NiPointer<TESObjectREFR> spRef;
 };
 
-struct RefPointer
+struct BSPointerHandleSmartPointer
 {
-	RefPointer(RefLookup&& arLookup) : spRef(static_cast<NiPointer<TESObjectREFR>&&>(arLookup.spRef)) {}
+	BSPointerHandleSmartPointer(RefLookup&& arLookup) : spRef(static_cast<NiPointer<TESObjectREFR>&&>(arLookup.spRef)) {}
 
 	TESObjectREFR* operator->() const { return spRef.m_pObject; }
 
@@ -1717,10 +1717,10 @@ namespace BSModelDB
 	{
 		struct ArgsType
 		{
-			ArgsType() : uiUnk00(0), uiUnk04(3), bUnk08(false), bUnk09(true), bUnk0A(false), bUnk0B(true), bUnk0C(false), bUnk0D(true) {}
+			ArgsType() : eLODFadeMult(0), uiLoadLevel(3), bUnk08(false), bUnk09(true), bUnk0A(false), bUnk0B(true), bUnk0C(false), bUnk0D(true) {}
 
-			unsigned int uiUnk00;
-			unsigned int uiUnk04;
+			unsigned int eLODFadeMult;
+			unsigned int uiLoadLevel;
 			bool bUnk08 : 1;
 			bool bUnk09 : 1;
 			bool bUnk0A : 1;
@@ -1767,7 +1767,7 @@ public:
 // src: PC_PDB_2019 0x14067b3a0
 void BSFaceGenPendingHeadData::DoOnQueueMe()
 {
-	RefPointer spref((RefLookup(hActor)));
+	BSPointerHandleSmartPointer spref((RefLookup(hActor)));
 	if (!pNPC)
 	{
 		pNPC = static_cast<TESNPC*>(spref->pObjectReference);
@@ -2048,7 +2048,7 @@ public:
 template <class T, class AllocT>
 class BSTArray : public AllocT {
 public:
-    uint32_t uiSize;
+    uint32_t iSize;
     void Clear(bool abDeallocate);
 };
 typedef BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>, 2>::HandleEntry TargetHE;
@@ -2057,7 +2057,7 @@ typedef BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTrait
 template <>
 void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<48> >::Clear(bool abFreeMemory) {
     if (GetData()) {
-        uint32_t uiCount = uiSize;
+        uint32_t uiCount = iSize;
         TargetHE* pData = static_cast<TargetHE*>(GetData());
         for (uint32_t i = 0; i < uiCount; ++i) {
             pData[i].~TargetHE();
@@ -2065,7 +2065,7 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<48> >::Clear(bool abFreeMemor
         if (abFreeMemory) {
             Deallocate();
         }
-        uiSize = 0;
+        iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_Clear_BSFaceGenDB
@@ -2080,8 +2080,8 @@ namespace BSResource {
 }
 struct FaceGenTRIReleaseQueue {
     unsigned __int64 lock;
-    BSResource::EntryBase* head;
-    BSResource::EntryBase** tail;
+    BSResource::EntryBase* pHead;
+    BSResource::EntryBase** ppTail;
 };
 void BSResource_EntryQueue_Push_TRI(FaceGenTRIReleaseQueue* queue, BSResource::EntryBase* entry);
 struct FaceGenTRIReleaseState {

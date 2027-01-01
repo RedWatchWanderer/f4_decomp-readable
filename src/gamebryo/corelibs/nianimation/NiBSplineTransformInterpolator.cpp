@@ -16,8 +16,8 @@
 
 // @f4 0x141c393a0  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:240
 // src: FNV derived clone member-copy reference; target eleven dword fields with unresolved semantic types.
-struct Clone;struct Object{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;unsigned field30;unsigned field34;unsigned field38;unsigned field3c;unsigned field40;unsigned field44;unsigned field48;unsigned field4c;unsigned field50;unsigned field54;unsigned field58;void NiBSplineInterpolator_CopyMembers(Object*,Clone&);void NiBSplineTransformInterpolator_CopyMembers(Object*,Clone&);};
-void Object::NiBSplineTransformInterpolator_CopyMembers(Object* pkDest,Clone& kCloning){NiBSplineInterpolator_CopyMembers(pkDest,kCloning);pkDest->field30=field30;pkDest->field34=field34;pkDest->field38=field38;pkDest->field3c=field3c;pkDest->field40=field40;pkDest->field44=field44;pkDest->field48=field48;pkDest->field4c=field4c;pkDest->field50=field50;pkDest->field54=field54;pkDest->field58=field58;}
+struct Clone;struct Object{void* field0;void* field8;void* field10;void* field18;void* m_spData;void* m_spBasisData;unsigned m_kTransformValue_m_kTranslate_x;unsigned m_kTransformValue_m_kTranslate_y;unsigned m_kTransformValue_m_kTranslate_z;unsigned m_kTransformValue_m_kRotate_m_fW;unsigned m_kTransformValue_m_kRotate_m_fX;unsigned m_kTransformValue_m_kRotate_m_fY;unsigned m_kTransformValue_m_kRotate_m_fZ;unsigned m_kTransformValue_m_fScale;unsigned m_kTransCPHandle;unsigned m_kRotCPHandle;unsigned m_kScaleCPHandle;void NiBSplineInterpolator_CopyMembers(Object*,Clone&);void NiBSplineTransformInterpolator_CopyMembers(Object*,Clone&);};
+void Object::NiBSplineTransformInterpolator_CopyMembers(Object* pkDest,Clone& kCloning){NiBSplineInterpolator_CopyMembers(pkDest,kCloning);pkDest->m_kTransformValue_m_kTranslate_x=m_kTransformValue_m_kTranslate_x;pkDest->m_kTransformValue_m_kTranslate_y=m_kTransformValue_m_kTranslate_y;pkDest->m_kTransformValue_m_kTranslate_z=m_kTransformValue_m_kTranslate_z;pkDest->m_kTransformValue_m_kRotate_m_fW=m_kTransformValue_m_kRotate_m_fW;pkDest->m_kTransformValue_m_kRotate_m_fX=m_kTransformValue_m_kRotate_m_fX;pkDest->m_kTransformValue_m_kRotate_m_fY=m_kTransformValue_m_kRotate_m_fY;pkDest->m_kTransformValue_m_kRotate_m_fZ=m_kTransformValue_m_kRotate_m_fZ;pkDest->m_kTransformValue_m_fScale=m_kTransformValue_m_fScale;pkDest->m_kTransCPHandle=m_kTransCPHandle;pkDest->m_kRotCPHandle=m_kRotCPHandle;pkDest->m_kScaleCPHandle=m_kScaleCPHandle;}
 
 // @f4 0x141c39410  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:257
 extern "C" void NiBSplineInterpolator_LoadBinary(void* self);
@@ -34,20 +34,20 @@ struct VTable {
 
 struct Stream {
     void* vtable;
-    uint64_t unk08;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 struct Reader {
     uint8_t unk000[0x398];
-    Stream* stream;
+    Stream* m_pkIstr;
 };
 
 struct Target {
     uint8_t unk00[0x30];
     uint8_t unk30[0x20];
-    uint32_t unk50;
-    uint32_t unk54;
-    uint32_t unk58;
+    uint32_t m_kTransCPHandle;
+    uint32_t m_kRotCPHandle;
+    uint32_t m_kScaleCPHandle;
 };
 
 extern "C" void NiBSplineTransformInterpolator_LoadBinary(Target* self, Reader* reader)
@@ -55,20 +55,20 @@ extern "C" void NiBSplineTransformInterpolator_LoadBinary(Target* self, Reader* 
     NiBSplineInterpolator_LoadBinary(self);
     NiQuatTransform_LoadBinary(reinterpret_cast<uint8_t*>(self) + 0x30, reader);
 
-    Stream* stream = reader->stream;
+    Stream* stream = reader->m_pkIstr;
     VTable* vtbl = reinterpret_cast<VTable*>(stream->vtable);
     void* result = vtbl->func28(stream, reinterpret_cast<uint8_t*>(self) + 0x50, 4);
-    stream->unk08 += reinterpret_cast<uint64_t>(result);
+    stream->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(result);
 
-    stream = reader->stream;
+    stream = reader->m_pkIstr;
     vtbl = reinterpret_cast<VTable*>(stream->vtable);
     result = vtbl->func28(stream, reinterpret_cast<uint8_t*>(self) + 0x54, 4);
-    stream->unk08 += reinterpret_cast<uint64_t>(result);
+    stream->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(result);
 
-    stream = reader->stream;
+    stream = reader->m_pkIstr;
     vtbl = reinterpret_cast<VTable*>(stream->vtable);
     result = vtbl->func28(stream, reinterpret_cast<uint8_t*>(self) + 0x58, 4);
-    stream->unk08 += reinterpret_cast<uint64_t>(result);
+    stream->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(result);
 }
 
 // @f4 0x141c394b0  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:268
@@ -101,7 +101,7 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: Gamebryo (NiStream: slot 11 saves an object's link ID; its input stream at +0x398, output stream at +0x3A0)
@@ -113,25 +113,25 @@ public:
     virtual void SaveLinkID(const void* object);   // slot 11
 
     uint8_t unk008[0x390];
-    SplineBinaryStream* input;    // 398
-    SplineBinaryStream* output;   // 3A0
+    SplineBinaryStream* m_pkIstr;    // 398
+    SplineBinaryStream* m_pkOstr;   // 3A0
 };
 
 // src: modding community (NiStreamSaveBinary, inlined)
 template <class T>
 inline void SplineSaveBinary(SplineStream& stream, const T& value)
 {
-    SplineBinaryStream* output = stream.output;
-    output->bytesDone += output->DoWrite(&value, sizeof(T));
+    SplineBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVNiBSplineTransformInterpolator@@); the fields this function streams
 struct NiBSplineTransformInterpolatorStreamView {
     uint8_t unk00[0x30];
-    uint8_t transform[0x20];   // 30 (an NiQuatTransform)
-    uint32_t translationHandle;  // 50
-    uint32_t rotationHandle;     // 54
-    uint32_t scaleHandle;        // 58
+    uint8_t m_kTransformValue[0x20];   // 30 (an NiQuatTransform)
+    uint32_t m_kTransCPHandle;  // 50
+    uint32_t m_kRotCPHandle;     // 54
+    uint32_t m_kScaleCPHandle;        // 58
 };
 
 void NiBSplineInterpolator_SaveBinary(NiBSplineTransformInterpolatorStreamView* interpolator, SplineStream& stream);  // NiBSplineInterpolator::SaveBinary
@@ -143,10 +143,10 @@ void NiQuatTransform_SaveBinary(void* transform, SplineStream& stream);         
 void SaveBinary(NiBSplineTransformInterpolatorStreamView* interpolator, SplineStream& kStream)
 {
     NiBSplineInterpolator_SaveBinary(interpolator, kStream);
-    NiQuatTransform_SaveBinary(interpolator->transform, kStream);
-    SplineSaveBinary(kStream, interpolator->translationHandle);
-    SplineSaveBinary(kStream, interpolator->rotationHandle);
-    SplineSaveBinary(kStream, interpolator->scaleHandle);
+    NiQuatTransform_SaveBinary(interpolator->m_kTransformValue, kStream);
+    SplineSaveBinary(kStream, interpolator->m_kTransCPHandle);
+    SplineSaveBinary(kStream, interpolator->m_kRotCPHandle);
+    SplineSaveBinary(kStream, interpolator->m_kScaleCPHandle);
 }
 
 // @f4 0x141c39580  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:293
@@ -156,16 +156,16 @@ struct NiQuatTransform {
     bool NiQuatTransform_operator_ne(NiQuatTransform* other);
 };
 struct NiBSplineTransformInterpolator {
-    unsigned __int64 unk00, unk08, unk10, unk18, unk20, unk28;
-    NiQuatTransform part30;
-    unsigned int unk50, unk54, unk58;
+    unsigned __int64 unk00, unk08, unk10, unk18, m_spData, m_spBasisData;
+    NiQuatTransform m_kTransformValue;
+    unsigned int m_kTransCPHandle, m_kRotCPHandle, m_kScaleCPHandle;
     bool NiBSplineInterpolator_IsEqual(NiBSplineTransformInterpolator* other);
     bool IsEqual(NiBSplineTransformInterpolator* other);
 };
 bool NiBSplineTransformInterpolator::IsEqual(NiBSplineTransformInterpolator* pkObject)
 {
-    if (NiBSplineInterpolator_IsEqual(pkObject) && !part30.NiQuatTransform_operator_ne(&pkObject->part30) &&
-        pkObject->unk50 == unk50 && pkObject->unk54 == unk54 && pkObject->unk58 == unk58)
+    if (NiBSplineInterpolator_IsEqual(pkObject) && !m_kTransformValue.NiQuatTransform_operator_ne(&pkObject->m_kTransformValue) &&
+        pkObject->m_kTransCPHandle == m_kTransCPHandle && pkObject->m_kRotCPHandle == m_kRotCPHandle && pkObject->m_kScaleCPHandle == m_kScaleCPHandle)
         return true;
     return false;
 }
@@ -296,7 +296,7 @@ struct NiBSplineTransformInterpolator
     NiBSplineTransformInterpolator* NiBSplineTransformInterpolator_ctor_NiQuatTransform(const NiQuatTransform& transform);
 
     uint8_t                 unk08[0x28];
-    NiQuatTransform transform;       // 0x30
+    NiQuatTransform m_kTransformValue;       // 0x30
     uint32_t                handles[3];      // 0x50, translate, rotate, scale
 };
 
@@ -305,7 +305,7 @@ NiBSplineTransformInterpolator* NiBSplineTransformInterpolator::NiBSplineTransfo
 {
     NiBSplineInterpolator_ctor(this, NULL, NULL);
     this->NiBSplineTransformInterpolator::NiBSplineTransformInterpolator();
-    this->transform = kPoseValue;
+    this->m_kTransformValue = kPoseValue;
     handles[0] = 0xFFFF;
     handles[1] = 0xFFFF;
     handles[2] = 0xFFFF;
@@ -324,15 +324,15 @@ bool NiBSplineTransformInterpolator_IsTransformValueSupported(const NiBSplineCom
 // @f4 0x141c39a10  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:169
 namespace ns_NiBSplineTransformInterpolator_SetPoseTranslate {
 struct NiQuatTransform {
-    float m_kTranslate_x;
-    float m_kTranslate_y;
-    float m_kTranslate_z;
+    float x;
+    float y;
+    float z;
 
     NiQuatTransform& operator=(const NiQuatTransform& other)
     {
-        m_kTranslate_x = other.m_kTranslate_x;
-        m_kTranslate_y = other.m_kTranslate_y;
-        m_kTranslate_z = other.m_kTranslate_z;
+        x = other.x;
+        y = other.y;
+        z = other.z;
         return *this;
     }
 };
@@ -398,20 +398,20 @@ void NiBSplineTransformInterpolator::SetPoseRotate(const NiQuaternion* kRotate)
 // @f4 0x141c39a70  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:183
 struct StandInStruct {
     uint8_t pad0[0x20];
-    uint64_t field20;
+    uint64_t m_spData;
     uint8_t pad28[0x24];
-    float field4c;
+    float m_kTransformValue_m_fScale;
     uint8_t pad50[0x8];
-    uint32_t field58;
+    uint32_t m_kScaleCPHandle;
 };
 
 void NiBSplineTransformInterpolator_SetPoseScale(StandInStruct* obj, float value)
 {
-    float* slot = &obj->field4c;
+    float* slot = &obj->m_kTransformValue_m_fScale;
     *slot = value;
-    if (obj->field20 != 0)
+    if (obj->m_spData != 0)
     {
-        obj->field58 = 0xffff;
+        obj->m_kScaleCPHandle = 0xffff;
     }
 }
 
@@ -550,9 +550,9 @@ public:
     uint32_t GetControlHandle(uint16_t channel) const;
 
     unsigned char unknown008[0x48];
-    uint32_t translationHandle;   // 050
-    uint32_t rotationHandle;      // 054
-    uint32_t scaleHandle;         // 058
+    uint32_t m_kTransCPHandle;   // 050
+    uint32_t m_kRotCPHandle;      // 054
+    uint32_t m_kScaleCPHandle;         // 058
 };
 
 uint32_t NiBSplineTransformInterpolator::GetControlHandle(uint16_t usChannel) const
@@ -560,11 +560,11 @@ uint32_t NiBSplineTransformInterpolator::GetControlHandle(uint16_t usChannel) co
     switch (usChannel)
     {
     case 0:
-        return translationHandle;
+        return m_kTransCPHandle;
     case 1:
-        return rotationHandle;
+        return m_kRotCPHandle;
     case 2:
-        return scaleHandle;
+        return m_kScaleCPHandle;
     default:
         return 0xFFFF;
     }
@@ -586,9 +586,9 @@ public:
     void SetControlHandle(uint32_t handle, uint16_t channel);
 
     unsigned char unknown010[0x40];
-    uint32_t translationHandle;
-    uint32_t rotationHandle;
-    uint32_t scaleHandle;
+    uint32_t m_kTransCPHandle;
+    uint32_t m_kRotCPHandle;
+    uint32_t m_kScaleCPHandle;
 };
 
 void NiBSplineTransformInterpolator::SetControlHandle(uint32_t kControlHandle, uint16_t usChannel)
@@ -596,13 +596,13 @@ void NiBSplineTransformInterpolator::SetControlHandle(uint32_t kControlHandle, u
     switch (usChannel)
     {
     case 0:
-        translationHandle = kControlHandle;
+        m_kTransCPHandle = kControlHandle;
         break;
     case 1:
-        rotationHandle = kControlHandle;
+        m_kRotCPHandle = kControlHandle;
         break;
     case 2:
-        scaleHandle = kControlHandle;
+        m_kScaleCPHandle = kControlHandle;
         break;
     }
 }

@@ -13,15 +13,15 @@
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 
 struct ContentString {
-  char *text;
-  unsigned short length, capacity;
-  const char *c_str() const { return text ? text : ""; }
+  char *pString;
+  unsigned short sLen, capacity;
+  const char *c_str() const { return pString ? pString : ""; }
 };
 
 struct CategoryIterator {
-  ContentString *current;
+  ContentString *pCurrent;
   ~CategoryIterator() {}
-  CategoryIterator(const CategoryIterator &other) : current(other.current) {}
+  CategoryIterator(const CategoryIterator &other) : pCurrent(other.pCurrent) {}
 };
 class Categories : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
@@ -36,10 +36,10 @@ public:
       if (count) {
         size_t left = count;
         do {
-          char *text = s->text;
+          char *text = s->pString;
           if (text) {
             MemoryManager::Instance().Deallocate(text, false);
-            s->text = 0;
+            s->pString = 0;
           }
         } while (++s, --left);
       }
@@ -84,18 +84,18 @@ struct PlatformBlock {
 };
 
 struct Platforms : PlatformBlock {
-  size_t count;
-  int items[10];
+  size_t m_size;
+  int m_buffer[10];
   size_t size() const { return last - first; }
   size_t capacity() const { return end - first; }
   bool empty() const { return first == last; }
-  __forceinline Platforms() : count(0) {}
+  __forceinline Platforms() : m_size(0) {}
   __forceinline ~Platforms() {
     if (first != last) {
       imp_Orphan_all_Container_base0_std_QEAAXXZ(this);
       last = first;
     }
-    count = 0;
+    m_size = 0;
   }
 };
 
@@ -112,9 +112,9 @@ public:
   bool m_notesSet;
   EditString<256> m_notes;
   struct CategoryList {
-    EditString<64> *first, *last, *end;
-    size_t count;
-    EditString<64> items[40];
+    EditString<64> *_Myfirst, *_Mylast, *_Myend;
+    size_t m_size;
+    EditString<64> m_buffer[40];
   } m_categories;
   bool m_langSet;
   EditString<50> m_lang;
@@ -193,10 +193,10 @@ namespace BSPlatform {
 enum BNetResult {};
 enum BNetPlatform {};
 struct PlatformIterator {
-  BNetPlatform* current;
-  PlatformIterator(BNetPlatform *p) : current(p) {}
+  BNetPlatform* pCurrent;
+  PlatformIterator(BNetPlatform *p) : pCurrent(p) {}
   ~PlatformIterator() {}
-  PlatformIterator(const PlatformIterator& other) : current(other.current) {}
+  PlatformIterator(const PlatformIterator& other) : pCurrent(other.pCurrent) {}
 };
 class ContentPlatforms : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
@@ -414,20 +414,20 @@ static __forceinline void pushPlatform(bnet::Platforms &p, const int &platform) 
     new (p.last) int(platform);
     ++p.last;
   }
-  p.count = p.size();
+  p.m_size = p.size();
 }
 
 static __forceinline void addPlatform(bnet::Platforms &p, const int &platform) {
   if (!p.empty()) {
     pushPlatform(p, platform);
   } else {
-    size_t newSize = p.count + 1;
+    size_t newSize = p.m_size + 1;
     if (newSize > 10) {
       bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10(&p, newSize);
       pushPlatform(p, platform);
     } else {
-      new (&p.items[newSize - 1]) int(platform);
-      ++p.count;
+      new (&p.m_buffer[newSize - 1]) int(platform);
+      ++p.m_size;
     }
   }
 }
@@ -443,12 +443,12 @@ uint64_t BSModsManager::CreateUGCAsync(const BSUserContent &arContent,
     bnet::Platforms bnetPlatforms;
     {
       PlatformIterator first = platforms.BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_begin_BSUserContent();
-      if (first.current != platforms.BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent().current) {
+      if (first.pCurrent != platforms.BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent().pCurrent) {
         PlatformIterator it = first;
         do {
-          addPlatform(bnetPlatforms, BSPlatform_GetBDKPlatform(*it.current));
-          ++it.current;
-        } while (it.current != platforms.BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent().current);
+          addPlatform(bnetPlatforms, BSPlatform_GetBDKPlatform(*it.pCurrent));
+          ++it.pCurrent;
+        } while (it.pCurrent != platforms.BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent().pCurrent);
       }
     }
 
@@ -462,12 +462,12 @@ uint64_t BSModsManager::CreateUGCAsync(const BSUserContent &arContent,
     BSPlatform_BSUserContent_GetCategories(&arContent, &categories);
     {
       CategoryIterator first = categories.BSTArray_begin_MainMenu_ModManager();
-      if (first.current != categories.BSTArray_end_MainMenu_ModManager().current) {
+      if (first.pCurrent != categories.BSTArray_end_MainMenu_ModManager().pCurrent) {
         CategoryIterator it = first;
         do {
-          addCategory(ugcCreationInfo, it.current->c_str());
-          ++it.current;
-        } while (it.current != categories.BSTArray_end_MainMenu_ModManager().current);
+          addCategory(ugcCreationInfo, it.pCurrent->c_str());
+          ++it.pCurrent;
+        } while (it.pCurrent != categories.BSTArray_end_MainMenu_ModManager().pCurrent);
       }
     }
 

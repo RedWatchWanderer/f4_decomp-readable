@@ -37,16 +37,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int TESShout_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -70,8 +70,8 @@ public:
 };
 
 struct Callback {
-    bool*              result;   // 00
-    Checker* checker;  // 08
+    bool*              bres;   // 00
+    Checker* __this;  // 08
 
     uint32_t TESShout_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
@@ -79,7 +79,7 @@ struct Callback {
 uint32_t Callback::TESShout_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
-        *result &= checker->Unk04(a_item);
+        *bres &= __this->Unk04(a_item);
     }
     return 1;
 }
@@ -163,9 +163,9 @@ public:
     bool TESFile_GetChunkData_uint(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -334,9 +334,9 @@ public:
 // One word of a shout.  src: modding community (TESShout::Variation)
 struct ShoutVariation
 {
-    void* m_word;                           // 00
-    SpellItem* m_spell;                     // 08
-    float m_recoveryTime;                   // 10
+    void* pWord;                           // 00
+    SpellItem* pSpell;                     // 08
+    float fRecoveryTime;                   // 10
 };
 
 void TESFile_GetChunkDataStructStream_TESShout_Variation(TESFile* file, ShoutVariation* variation);  // loads one SNAM
@@ -346,7 +346,7 @@ class TESShout : public TESForm, public TESFullName, public BGSMenuDisplayObject
 public:
     bool Load(TESFile* file);
 
-    ShoutVariation m_variations[3];         // 68
+    ShoutVariation pVariationsA[3];         // 68
 };
 
 // src: RTTI (TESShout vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
@@ -365,9 +365,9 @@ bool TESShout::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->TESFile_GetChunkData_uint(editorID, apFile->m_chunkSize);
+            apFile->TESFile_GetChunkData_uint(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -403,7 +403,7 @@ bool TESShout::Load(TESFile* apFile)
             static_cast<TESDescription*>(this)->LoadDescriptionData(apFile);
             break;
         case CHUNK_SNAM:
-            TESFile_GetChunkDataStructStream_TESShout_Variation(apFile, &m_variations[iVarCursor]);
+            TESFile_GetChunkDataStructStream_TESShout_Variation(apFile, &pVariationsA[iVarCursor]);
             ++iVarCursor;
             break;
         case CHUNK_STCP:
@@ -576,15 +576,15 @@ unsigned int TESShout::GetHighestKnownVariation()
 namespace ns_TESShout_GetHighestVariation {
 struct Variation
 {
-    void* unknown000;
-    void* unknown008;
+    void* pWord;
+    void* pSpell;
     uint8_t unknown010[8];
 };
 
 struct TESShout
 {
     uint8_t unknown000[0x68];
-    Variation entries[3];
+    Variation pVariationsA[3];
     int GetHighestVariation();
 };
 
@@ -592,8 +592,8 @@ int TESShout::GetHighestVariation()
 {
     for (int i = 2; i >= 0; --i)
     {
-        Variation* entry = &entries[i];
-        if (entry->unknown000 && entry->unknown008)
+        Variation* entry = &pVariationsA[i];
+        if (entry->pWord && entry->pSpell)
         {
             return i;
         }
@@ -606,15 +606,15 @@ int TESShout::GetHighestVariation()
 namespace ns_TESShout_GetLowestVariation {
 struct Variation
 {
-    void*   m_pField0;
-    void*   m_pField8;
+    void*   pWord;
+    void*   pSpell;
     uint8_t m_auGap10[8];
 };
 
 struct TESShout
 {
     uint8_t m_auGap00[0x68];
-    Variation   m_kEntries[3];
+    Variation   pVariationsA[3];
     int GetLowestVariation();
 };
 
@@ -623,8 +623,8 @@ int TESShout::GetLowestVariation()
     int count = 0;
     for (int i = 0; i < 3; ++i)
     {
-        Variation* p = &m_kEntries[i];
-        if (p->m_pField0 && p->m_pField8)
+        Variation* p = &pVariationsA[i];
+        if (p->pWord && p->pSpell)
             break;
         ++count;
     }
@@ -685,7 +685,7 @@ class TESWordOfPower : public TESForm
 public:
     uint64_t unk20;
     uint64_t strFullName_StringData_pData;
-    BGSLocalizedString fullName;
+    BGSLocalizedString Translation;
 };
 
 class TESShout
@@ -693,8 +693,8 @@ class TESShout
 public:
     struct Variation
     {
-        TESWordOfPower* word;
-        uint64_t SourceFiles_pArray;
+        TESWordOfPower* pWord;
+        uint64_t pSpell;
         uint64_t unk10;
     };
 
@@ -713,7 +713,7 @@ public:
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    Variation variations[3];
+    Variation pVariationsA[3];
 };
 
 // src: PC_PDB_2019 0x140558a80
@@ -726,7 +726,7 @@ bool TESShout::BuildWordDisplayString(char* apDisplayString, uint32_t uiLength)
     int wordCount = 0;
     for (int64_t i = 0; i < 3; ++i)
     {
-        TESWordOfPower* word = variations[i].word;
+        TESWordOfPower* word = pVariationsA[i].pWord;
         if (word && !word->GetKnown())
             break;
         ++wordCount;
@@ -736,10 +736,10 @@ bool TESShout::BuildWordDisplayString(char* apDisplayString, uint32_t uiLength)
     {
         if (baddSpace)
             strcat_s(apDisplayString, uiLength, " ");
-        TESWordOfPower* word = variations[i].word;
+        TESWordOfPower* word = pVariationsA[i].pWord;
         if (word)
         {
-            const char* name = word->fullName.QString();
+            const char* name = word->Translation.QString();
             if (name)
             {
                 strcat_s(apDisplayString, uiLength, name);
@@ -757,7 +757,7 @@ bool TESShout::BuildWordDisplayString(char* apDisplayString, uint32_t uiLength)
 // src: reasoned (name unknown)
 struct Inner {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
@@ -1032,10 +1032,10 @@ namespace ns_TESShout_lambda_dd80361e_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1045,10 +1045,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool TESShout_lambda_dd80361e_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -1316,7 +1316,7 @@ struct TESShout {
     void** vtable;        // +0x00
     char pad08[0x18];
     void** fullNameVtbl;  // +0x20
-    void* component28;    // +0x28
+    void* strFullName;    // +0x28
     void** menuVtbl;      // +0x30
     char pad38[8];
     void** component40;   // +0x40
@@ -1335,7 +1335,7 @@ void* TESShout_scalar_deleting_dtor(TESShout* self, unsigned int flags)
     self->component40 = reinterpret_cast<void**>(BaseFormComponent_vftable);
 
     BGSMenuDisplayObject_dtor(&self->menuVtbl);
-    BSFixedStringCS_dtor(&self->component28);
+    BSFixedStringCS_dtor(&self->strFullName);
     self->fullNameVtbl = reinterpret_cast<void**>(BaseFormComponent_vftable);
 
     TESForm_dtor(self);
@@ -1417,13 +1417,13 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<TESShout, kSHOU>*)
 
 // @f4 0x140559750  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESShout_123_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_TESShout_123 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_TESShout_123_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_TESShout_123_GetFormName(ConcreteFormFactory_TESShout_123* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_TESShout_123_GetFormName
 
@@ -1450,13 +1450,13 @@ OBJECT_CATEGORY_TYPE GetObjectCategory(const TESShoutObjectFactory*)
 
 // @f4 0x140559770  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESShout_123_79_9_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_TESShout_123_79_9 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_TESShout_123_79_9_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_TESShout_123_79_9_GetObjectName(ConcreteObjectFormFactory_TESShout_123_79_9* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESShout_123_79_9_GetObjectName
 
@@ -1488,7 +1488,7 @@ struct TESWordOfPower;
 struct TESWordOfPower
 {
     uint8_t pad0[0x30];
-    unsigned char m30; // +0x30
+    void* Translation; // +0x30
     void GetTranslation();
 };
 
@@ -1496,7 +1496,7 @@ void BGSLocalizedString_QString(void*);
 
 void TESWordOfPower::GetTranslation()
 {
-    BGSLocalizedString_QString(&m30);
+    BGSLocalizedString_QString(&Translation);
 }
 }   // namespace ns_TESWordOfPower_GetTranslation
 
@@ -1507,7 +1507,7 @@ struct TESWordOfPower;
 struct TESWordOfPower
 {
     uint8_t pad0[0x30];
-    unsigned char m30; // +0x30
+    void* Translation; // +0x30
     void GetTranslationLength();
 };
 
@@ -1515,7 +1515,7 @@ extern "C" uint32_t BGSLocalizedString_QLength(void*);
 
 void TESWordOfPower::GetTranslationLength()
 {
-    BGSLocalizedString_QLength(&m30);
+    BGSLocalizedString_QLength(&Translation);
 }
 }   // namespace ns_TESWordOfPower_GetTranslationLength
 

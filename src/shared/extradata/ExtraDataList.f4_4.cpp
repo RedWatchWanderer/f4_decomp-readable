@@ -50,7 +50,7 @@ class OcclusionPlaneLinkedRefData;
 // src: PC_PDB_2019 (class name)
 class BSExtraData {
 public:
-    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), ucType(aeType) {}
+    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
     static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
@@ -58,7 +58,7 @@ public:
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 // src: PC_PDB_2019 (class and member names).  Reasoned field.
@@ -156,7 +156,7 @@ public:
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 // ExtraDataList::GetByType (bound in the shared symbol map)
@@ -182,19 +182,19 @@ enum EXTRA_DATA_TYPE {
 };
 
 // A handle to a reference (BSPointerHandle<TESObjectREFR>).  src: PC_PDB_2019 (class name)
-class ObjectRefHandle {
+class BSPointerHandle_TESObjectREFR {
 public:
-    ObjectRefHandle() {}
-    ObjectRefHandle(const ObjectRefHandle& arHandle) : uiHandle(arHandle.uiHandle) {}
+    BSPointerHandle_TESObjectREFR() {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& arHandle) : uiHandle(arHandle.uiHandle) {}
 
     uint32_t uiHandle;
 };
 
-typedef BSSimpleList<ObjectRefHandle> RefHandleList;
+typedef BSSimpleList<BSPointerHandle_TESObjectREFR> RefHandleList;
 typedef void (*RefHandleListFunc)(RefHandleList* apNode, void* apArg);
 
 // BSSimpleList<BSPointerHandle<TESObjectREFR>>::Remove (bound in the shared symbol map)
-void BSSimpleList_Remove(RefHandleList* apList, const ObjectRefHandle& arItem, RefHandleListFunc apFunc, void* apArg);
+void BSSimpleList_Remove(RefHandleList* apList, const BSPointerHandle_TESObjectREFR& arItem, RefHandleListFunc apFunc, void* apArg);
 
 // src: PC_PDB_2019 (class and field names)
 struct RoomRefData {
@@ -215,13 +215,13 @@ public:
 
     BSExtraData* pHead;
     BSExtraData** ppTail;
-    uint8_t* pPresenceBits;
+    uint8_t* pFlags;
 };
 
 // src: PC_PDB_2019 (class and member names)
 class ExtraDataList {
 public:
-    void RemoveRoomLinkedRoomRef(ObjectRefHandle ahRef);
+    void RemoveRoomLinkedRoomRef(BSPointerHandle_TESObjectREFR ahRef);
 
     uint64_t uiRefCount;
     BaseExtraList ExtraData;
@@ -229,7 +229,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x140091840
-void ExtraDataList::RemoveRoomLinkedRoomRef(ObjectRefHandle ahRef)
+void ExtraDataList::RemoveRoomLinkedRoomRef(BSPointerHandle_TESObjectREFR ahRef)
 {
     ScopedMemoryContext context(94);
     ExtraRoomRefData* pExtra = static_cast<ExtraRoomRefData*>(ExtraDataList_GetExtraData(this, kExtraData_RoomRefData));
@@ -240,7 +240,7 @@ void ExtraDataList::RemoveRoomLinkedRoomRef(ObjectRefHandle ahRef)
             BSSimpleList_Remove(&kRooms, ahRef, nullptr, nullptr);
             if (!kRooms.m_pkNext && !kRooms.m_item.uiHandle) {
                 BSAutoLock<BSReadWriteLock, BSAutoWriteLockPolicy> kLock(ExtraRWLock);
-                BSExtraData* pRemoved = ExtraData.UnlinkExtra(pExtra->ucType);
+                BSExtraData* pRemoved = ExtraData.UnlinkExtra(pExtra->cEtype);
                 if (pRemoved) {
                     delete pRemoved;
                 }
@@ -319,7 +319,7 @@ public:
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 // src: PC_PDB_2019 (class name and constructor).  Reasoned field.
@@ -405,7 +405,7 @@ public:
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 // src: PC_PDB_2019 (class and member names).  Reasoned field.

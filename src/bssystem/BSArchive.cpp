@@ -2880,7 +2880,7 @@ BSHash::BSHash(const char* apString, HASHPROCESS aeProcess)
 
 // @f4 0x141b696a0  bssystem/BSArchive.cpp:161
 namespace ns_BSHash_Create {
-struct BSHash { unsigned char unk00,unk01,unk02,unk03; unsigned int unk04; };
+struct BSHash { unsigned char cLast,cLast2,cLength,cFirst; unsigned int iCRC; };
 extern "C" __declspec(dllimport) int __cdecl tolower(int);
 extern char HashFileExtensionStrings[6][10];
 void __cdecl BSHash_Create(const unsigned char* apString, const unsigned char* apExtension, BSHash& arHash)
@@ -2888,14 +2888,14 @@ void __cdecl BSHash_Create(const unsigned char* apString, const unsigned char* a
     const unsigned char* p;
     unsigned int icrc;
     int c;
-    arHash.unk03 = (unsigned char)tolower(apString[0]);
-    arHash.unk04 = 0;
+    arHash.cFirst = (unsigned char)tolower(apString[0]);
+    arHash.iCRC = 0;
     icrc = 0;
-    if (!arHash.unk03)
+    if (!arHash.cFirst)
     {
-        arHash.unk02 = 0;
-        arHash.unk01 = 0;
-        arHash.unk00 = 0;
+        arHash.cLength = 0;
+        arHash.cLast2 = 0;
+        arHash.cLast = 0;
         return;
     }
     p = apString + 1;
@@ -2911,24 +2911,24 @@ void __cdecl BSHash_Create(const unsigned char* apString, const unsigned char* a
             ++p;
             ++cp2;
         }
-        arHash.unk02 = (unsigned char)ilen;
-        arHash.unk04 = icrc;
-        arHash.unk01 = (unsigned char)tolower(p[0]);
-        arHash.unk00 = (unsigned char)tolower(p[1]);
+        arHash.cLength = (unsigned char)ilen;
+        arHash.iCRC = icrc;
+        arHash.cLast2 = (unsigned char)tolower(p[0]);
+        arHash.cLast = (unsigned char)tolower(p[1]);
     }
     else
     {
         if (p[0])
         {
-            arHash.unk00 = (unsigned char)tolower(p[0]);
-            arHash.unk02 = 2;
+            arHash.cLast = (unsigned char)tolower(p[0]);
+            arHash.cLength = 2;
         }
         else
         {
-            arHash.unk02 = 1;
-            arHash.unk00 = arHash.unk03;
+            arHash.cLength = 1;
+            arHash.cLast = arHash.cFirst;
         }
-        arHash.unk01 = 0;
+        arHash.cLast2 = 0;
     }
     if (apExtension)
     {
@@ -2945,16 +2945,16 @@ void __cdecl BSHash_Create(const unsigned char* apString, const unsigned char* a
             ++p;
         }
         *dest6 = 0;
-        arHash.unk04 += icrc;
+        arHash.iCRC += icrc;
         unsigned int code7 = *(unsigned int*)extA;
         for (unsigned int i = 0; i < 6; ++i)
         {
             unsigned int test3 = *(unsigned int*)HashFileExtensionStrings[i];
             if (test3 == code7)
             {
-                arHash.unk03 = arHash.unk03 + (unsigned char)((i << 5) & 0x80);
-                arHash.unk00 = arHash.unk00 + (unsigned char)((i << 6) & 0x80);
-                arHash.unk01 = arHash.unk01 + (unsigned char)((i << 7) & 0x80);
+                arHash.cFirst = arHash.cFirst + (unsigned char)((i << 5) & 0x80);
+                arHash.cLast = arHash.cLast + (unsigned char)((i << 6) & 0x80);
+                arHash.cLast2 = arHash.cLast2 + (unsigned char)((i << 7) & 0x80);
                 break;
             }
         }
@@ -3070,23 +3070,23 @@ void BSHash_MakeHashString(BSHash* self, uint64_t apString)
 // @f4 0x141b69a30  bssystem/BSArchive.cpp:313
 struct Object
 {
-	unsigned int u0;
-	unsigned int u4;
+	unsigned int uiTag;
+	unsigned int uiVersion;
 	unsigned __int64 u8;
 	unsigned __int64 u10;
 	unsigned __int64 u18;
-	unsigned short u20;
+	unsigned short usArchiveType;
 };
 
 
 Object* BSArchiveHeader_ctor(Object* apThis)
 {
 	apThis->u8 = 0x24;
-	apThis->u0 = 0x415342;
+	apThis->uiTag = 0x415342;
 	apThis->u10 = 0;
 	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u4 = 0x68;
+	apThis->usArchiveType = 0;
+	apThis->uiVersion = 0x68;
 	return apThis;
 }
 
@@ -3098,33 +3098,33 @@ struct Entry {
 
 struct Table {
     void* unk00;                // 00
-    unsigned int count;         // 08
+    unsigned int uiFiles;         // 08
     unsigned int unk0c;         // 0c
-    Entry* entries;   // 10
+    Entry* pFiles;   // 10
 };
 
 // src: reasoned; true when the entry pointer lies inside the table. Name unknown.
 bool BSDirectoryEntry_IsFileEntryInDirectory(const Table* table, const Entry* apFileEntry)
 {
-    return apFileEntry >= table->entries && apFileEntry < table->entries + table->count;
+    return apFileEntry >= table->pFiles && apFileEntry < table->pFiles + table->uiFiles;
 }
 
 // @f4 0x141b69a90  bssystem/BSArchive.cpp:390
-struct BSDirectoryEntry { uint64_t hash; unsigned fileCount; BSFileEntry* files; };
+struct BSDirectoryEntry { uint64_t hash; unsigned uiFiles; BSFileEntry* pFiles; };
 class BSArchive {
 public:
     uint64_t archiveHeader[2];
-    unsigned directoryCount;
+    unsigned uiDirectories;
     unsigned archiveCounts[5];
     BSDirectoryEntry* pDirectories;
     bool IsFileEntryInArchive(BSFileEntry*) const;
 };
 // src: PC_PDB_2019 0x141b69a90
 bool BSArchive::IsFileEntryInArchive(BSFileEntry* apFileEntry) const {
-    for (unsigned i = 0; i < directoryCount; ++i) {
+    for (unsigned i = 0; i < uiDirectories; ++i) {
         const BSDirectoryEntry& dir = pDirectories[i];
-        unsigned count = dir.fileCount;
-        BSFileEntry* first = dir.files;
+        unsigned count = dir.uiFiles;
+        BSFileEntry* first = dir.pFiles;
         if (apFileEntry >= first && apFileEntry < first + count)
             return true;
     }
@@ -3133,11 +3133,11 @@ bool BSArchive::IsFileEntryInArchive(BSFileEntry* apFileEntry) const {
 
 // @f4 0x141b69ad0  bssystem/BSArchive.h:269
 struct Integer {
-    int value;
+    int uiFlag;
 };
 
 Integer* BSArchiveHeader_ArchiveFlag_ctor(Integer* integer)
 {
-    integer->value = 0;
+    integer->uiFlag = 0;
     return integer;
 }

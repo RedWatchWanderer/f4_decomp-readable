@@ -341,15 +341,15 @@ template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer()
     {
-        T* pobj = pObject;
+        T* pobj = pPtr;
         if (pobj && _InterlockedDecrement(&pobj->refCount) == 0)
             delete pobj;
     }
 
-    T* pObject;
+    T* pPtr;
 };
 
 struct FindTriangleForLocationFilter
@@ -397,12 +397,12 @@ class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    BSScrapArrayAllocator() : pAllocator(0), pBuffer(0), uiCapacity(0) {}
+    BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {}
     void Deallocate();
 
-    ScrapHeap* pAllocator;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
-    uint32_t uiCapacity;
+    uint32_t uiAllocSize;
 };
 
 void BSTArrayBase_ctor(BSTArrayBase* apArray);
@@ -437,7 +437,7 @@ struct BSFastNavmeshEdgeHandle
 
 struct BSFastNavmeshTriLocation
 {
-    BSNavmesh* pNavmesh;
+    BSNavmesh* pNavMesh;
     uint16_t usTriangle;
     uint16_t unk0a;
     uint32_t unk0c;
@@ -544,11 +544,11 @@ bool PathingRequestClosestGoal::PathBuilder::BuildPathToGoal(PathingRequest& arR
             BSScrapArray<BSFastNavmeshTriLocation> trianglePath(32);
             BSScrapArray<BSFastNavmeshEdgeHandle> edgePath(32);
             BSFastNavmeshTriLocation startNode;
-            startNode.pNavmesh = spstartMesh.pObject;
+            startNode.pNavMesh = spstartMesh.pPtr;
             startNode.usTriangle = usstartTri;
             startNode.Location = arRequest.Start.Location;
             BSFastNavmeshTriLocation goalNode;
-            goalNode.pNavmesh = spgoalMesh.pObject;
+            goalNode.pNavMesh = spgoalMesh.pPtr;
             goalNode.usTriangle = usgoalTri;
             goalNode.Location = arRequest.Goal.Location;
             BSNavmeshSearch triangleSearch;
@@ -630,7 +630,7 @@ class BSPathingAvoidNodeArray;
 
 struct __declspec(novtable) BSPathingRequest {
     virtual ~BSPathingRequest();
-    unsigned refCount;
+    unsigned uiRefCount;
     unsigned __int64 Start[7];
     BSPathingGoal Goal;
     struct {

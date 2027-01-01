@@ -383,7 +383,7 @@ namespace BSScript
     class Variable
     {
     public:
-        Variable() : uValue(0) {}
+        Variable() : uiValue(0) {}
 
     private:
         void Assign(const Variable& arOther);
@@ -394,8 +394,8 @@ namespace BSScript
             return *this;
         }
 
-        TypeInfo varType;
-        unsigned __int64 uValue;
+        TypeInfo VarType;
+        unsigned __int64 uiValue;
     };
 
     class PropertyTypeInfo

@@ -65,14 +65,14 @@ extern const void* const FindPreferredConnectedNavmeshInfosWithinRadiusVisitor_v
 // Collects the navmesh infos connected to a starting one that lie within a radius of the origin.
 struct FindWithinRadiusVisitor {
     FindWithinRadiusVisitor(NavMeshInfoList* results, const SearchOrigin* origin, float radiusSquared)
-        : vtable(FindPreferredConnectedNavmeshInfosWithinRadiusVisitor_vftable), results(results), origin(origin), radiusSquared(radiusSquared)
+        : vtable(FindPreferredConnectedNavmeshInfosWithinRadiusVisitor_vftable), rReturnInfoArray(results), rCenter(origin), fRadiusSqr(radiusSquared)
     {
     }
 
     const void* const* vtable;
-    NavMeshInfoList* results;
-    const SearchOrigin* origin;
-    float radiusSquared;
+    NavMeshInfoList* rReturnInfoArray;
+    const SearchOrigin* rCenter;
+    float fRadiusSqr;
 };
 
 void AddUnique_BSNavmeshInfo_BSScrapArrayAllocator(NavMeshInfoList* list, NavMeshInfo** info);
@@ -147,7 +147,7 @@ uint32_t AddUnique_BSNavmeshInfo_BSScrapArrayAllocator(FunctorArray* arArray, Sc
 // @f4 0x142514970
 namespace ns_BSScrapList_BSNavmeshInfo_dtor {
 class BSTListNode_BSNavmeshInfo;
-struct BSScrapList_BSNavmeshInfo { BSTListNode_BSNavmeshInfo* pList; };   // the members used here
+struct BSScrapList_BSNavmeshInfo_ptr { BSTListNode_BSNavmeshInfo* pList; };   // the members used here
 
 extern "C" void BSTList_BSNavmeshInfo_BSTListScrapAllocator_Clear(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* lock, void* owner);
@@ -156,7 +156,7 @@ extern "C" void ScrapHeap_Deallocate(void* heap, void* ptr);
 extern "C" int32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-extern "C" void BSScrapList_BSNavmeshInfo_dtor(BSScrapList_BSNavmeshInfo* self)
+extern "C" void BSScrapList_BSNavmeshInfo_dtor(BSScrapList_BSNavmeshInfo_ptr* self)
 {
     BSTList_BSNavmeshInfo_BSTListScrapAllocator_Clear(self);
     void* ptr = self->pList;
@@ -174,7 +174,7 @@ extern "C" void BSScrapList_BSNavmeshInfo_dtor(BSScrapList_BSNavmeshInfo* self)
 // @f4 0x1425149d0  bscore/bstlist.inl:138
 namespace ns_BSTList_BSNavmeshInfo_BSTListScrapAllocator_dtor {
 class BSTListNode_BSNavmeshInfo;
-struct BSTList_BSNavmeshInfo { BSTListNode_BSNavmeshInfo* pList; };   // the members used here
+struct BSTList_BSNavmeshInfo_ptr_BSTListScrapAllocator { BSTListNode_BSNavmeshInfo* pList; };   // the members used here
 
 extern "C" void BSTList_BSNavmeshInfo_BSTListScrapAllocator_Clear(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* lock, void* owner);
@@ -183,7 +183,7 @@ extern "C" void ScrapHeap_Deallocate(void* heap, void* ptr);
 extern "C" int32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-extern "C" void BSTList_BSNavmeshInfo_BSTListScrapAllocator_dtor(BSTList_BSNavmeshInfo* self)
+extern "C" void BSTList_BSNavmeshInfo_BSTListScrapAllocator_dtor(BSTList_BSNavmeshInfo_ptr_BSTListScrapAllocator* self)
 {
     BSTList_BSNavmeshInfo_BSTListScrapAllocator_Clear(self);
     void* ptr = self->pList;
@@ -366,37 +366,37 @@ extern "C" void ScrapHeap_Deallocate(void* heap, void* node);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct List {
-    void* head;
+struct BSTList_BSNavmeshInfo_ptr_BSTListScrapAllocator {
+    void* pList;
 };
 
-struct Node {
-    Node* next;
-    Node* prev;
+struct BSTListNode_BSNavmeshInfo_ptr {
+    BSTListNode_BSNavmeshInfo_ptr* pNext;
+    BSTListNode_BSNavmeshInfo_ptr* pPrev;
 };
 
-extern "C" void BSTList_BSNavmeshInfo_BSTListScrapAllocator_Clear(List* self)
+extern "C" void BSTList_BSNavmeshInfo_BSTListScrapAllocator_Clear(BSTList_BSNavmeshInfo_ptr_BSTListScrapAllocator* self)
 {
-    Node* node = static_cast<Node*>(self->head);
+    BSTListNode_BSNavmeshInfo_ptr* node = static_cast<BSTListNode_BSNavmeshInfo_ptr*>(self->pList);
     if (node == nullptr) {
         return;
     }
-    Node* pcurrent = node->next;
+    BSTListNode_BSNavmeshInfo_ptr* pcurrent = node->pNext;
     if (pcurrent != node) {
         do {
-            Node* pnext = pcurrent->next;
+            BSTListNode_BSNavmeshInfo_ptr* pnext = pcurrent->pNext;
             if (MemoryManager_Instance_uiinitFence != 2U) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
             ScrapHeap_Deallocate(heap, pcurrent);
             pcurrent = pnext;
-        } while (pcurrent != self->head);
+        } while (pcurrent != self->pList);
     }
-    Node* head = static_cast<Node*>(self->head);
-    head->prev = head;
-    Node* head2 = static_cast<Node*>(self->head);
-    head2->next = head2;
+    BSTListNode_BSNavmeshInfo_ptr* head = static_cast<BSTListNode_BSNavmeshInfo_ptr*>(self->pList);
+    head->pPrev = head;
+    BSTListNode_BSNavmeshInfo_ptr* head2 = static_cast<BSTListNode_BSNavmeshInfo_ptr*>(self->pList);
+    head2->pNext = head2;
 }
 }   // namespace ns_BSTList_BSNavmeshInfo_BSTListScrapAllocator_Clear
 
@@ -409,24 +409,24 @@ extern "C" void* ScrapHeap_Allocate(void* heap, uint32_t size, uint32_t align);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct List {
-    void* head;
+struct BSTList_BSNavmeshInfo_ptr_BSTListScrapAllocator {
+    void* pList;
 };
 
-extern "C" bool BSTList_BSNavmeshInfo_BSTListScrapAllocator_CreateList(List* self)
+extern "C" bool BSTList_BSNavmeshInfo_BSTListScrapAllocator_CreateList(BSTList_BSNavmeshInfo_ptr_BSTListScrapAllocator* self)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     void* node = ScrapHeap_Allocate(heap, 0x18, 8);
-    self->head = node;
+    self->pList = node;
     if (node != nullptr) {
         *(void**)node = node;
-        void* head = self->head;
+        void* head = self->pList;
         *(void**)((uint8_t*)head + 8) = head;
     }
-    return self->head != nullptr;
+    return self->pList != nullptr;
 }
 }   // namespace ns_BSTList_BSNavmeshInfo_BSTListScrapAllocator_CreateList
 
@@ -510,22 +510,22 @@ extern "C" void ScrapHeap_Deallocate(void* heap, void* ptr);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-struct Node {
-    Node* next;
-    Node* prev;
+struct BSTListNode_BSNavmeshInfo_ptr {
+    BSTListNode_BSNavmeshInfo_ptr* pNext;
+    BSTListNode_BSNavmeshInfo_ptr* pPrev;
 };
 
-struct List {
-    Node* head;
+struct BSTList_BSNavmeshInfo_ptr_BSTListScrapAllocator {
+    BSTListNode_BSNavmeshInfo_ptr* pList;
 };
 
-extern "C" void BSTList_BSNavmeshInfo_BSTListScrapAllocator_RemoveFirst(List* self)
+extern "C" void BSTList_BSNavmeshInfo_BSTListScrapAllocator_RemoveFirst(BSTList_BSNavmeshInfo_ptr_BSTListScrapAllocator* self)
 {
-    Node* pnode = self->head->next;
-    pnode->prev->next = pnode->next;
-    pnode->next->prev = pnode->prev;
-    pnode->prev = nullptr;
-    pnode->next = nullptr;
+    BSTListNode_BSNavmeshInfo_ptr* pnode = self->pList->pNext;
+    pnode->pPrev->pNext = pnode->pNext;
+    pnode->pNext->pPrev = pnode->pPrev;
+    pnode->pPrev = nullptr;
+    pnode->pNext = nullptr;
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }

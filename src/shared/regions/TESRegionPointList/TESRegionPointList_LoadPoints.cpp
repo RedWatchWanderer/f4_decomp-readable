@@ -10,7 +10,7 @@ public:
 class TESFile {
 public:
   char pad0[0x2b8];
-  unsigned int uiActualChunkSize;
+  unsigned int m_actualChunkSize;
   int GetTESChunk();
   bool GetChunkData(void *apData, unsigned int auiMaxSize);
 };
@@ -43,7 +43,7 @@ public:
 bool TESRegionPointList::LoadPoints(TESFile *apFile) {
   if (!apFile || apFile->GetTESChunk() != 'DLPR')
     return false;
-  unsigned int uiSize = apFile->uiActualChunkSize;
+  unsigned int uiSize = apFile->m_actualChunkSize;
   unsigned int uiPoints = uiSize >> 3;
   if ((uiSize & 7) || !uiSize || !uiPoints)
     return false;

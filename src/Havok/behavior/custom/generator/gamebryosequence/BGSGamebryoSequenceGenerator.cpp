@@ -11,16 +11,16 @@
 
 // @f4 0x14171d6d0  Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator.cpp:39
 struct LumHandle {
-    uint32_t field0;
+    uint32_t m_fTime;
     uint32_t field4;
-    uint32_t field8;
+    uint32_t m_Event_m_id;
     uint32_t fieldC;
-    uint64_t field10;
+    uint64_t m_Event_m_payload;
 };
 LumHandle* BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceGenerator(LumHandle* handle) {
-    memset(&handle->field0, 0, 4);
-    handle->field10 = 0;
-    handle->field8 = 0xffffffff;
+    memset(&handle->m_fTime, 0, 4);
+    handle->m_Event_m_payload = 0;
+    handle->m_Event_m_id = 0xffffffff;
     return handle;
 }
 
@@ -40,27 +40,27 @@ BGSGamebryoSequenceTrigger::BGSGamebryoSequenceTrigger(float afTime, int aiEvent
 
 
 struct RefSlot {
-    uint32_t key;
+    uint32_t m_fTime;
     uint32_t pad04;
-    uint32_t extra;
+    uint32_t m_Event_m_id;
     uint32_t pad0c;
-    hkReferencedObject* object;
+    hkReferencedObject* m_Event_m_payload;
 };
 
 RefSlot* BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceGenerator_2(RefSlot* self, const RefSlot* src)
 {
-    self->key = src->key;
-    self->extra = src->extra;
-    self->object = 0;
-    hkReferencedObject* obj = src->object;
+    self->m_fTime = src->m_fTime;
+    self->m_Event_m_id = src->m_Event_m_id;
+    self->m_Event_m_payload = 0;
+    hkReferencedObject* obj = src->m_Event_m_payload;
     if (obj) {
         obj->addReference();
     }
-    hkReferencedObject* old = self->object;
+    hkReferencedObject* old = self->m_Event_m_payload;
     if (old) {
         old->removeReference();
     }
-    self->object = obj;
+    self->m_Event_m_payload = obj;
     return self;
 }
 
@@ -82,7 +82,7 @@ public:
     virtual ~hkbNode();
 
     char unk08[0x30 - 0x08];
-    uint64_t flags;   // 30
+    uint64_t m_userData;   // 30
     char unk38[0x50 - 0x38];
 };
 
@@ -99,10 +99,10 @@ class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode
 {
 public:
-    hkbGenerator(int nodeType) : hkbNode(nodeType), m_syncInfo(0) { flags |= 1; }
+    hkbGenerator(int nodeType) : hkbNode(nodeType), m_syncInfo(0) { m_userData |= 1; }
     virtual ~hkbGenerator();
 
-    hkbGeneratorPartitionInfo unk50;          // 50
+    hkbGeneratorPartitionInfo m_partitionInfo;          // 50
     hkbGeneratorSyncInfo* m_syncInfo;                    // 78
 };
 
@@ -152,14 +152,14 @@ public:
     virtual ~BGSGamebryoSequenceGenerator();
 
     Playback playback;          // 90
-    LocalHkArray<void*> events;      // a0
+    LocalHkArray<void*> m_events;      // a0
     Timing timing;              // b0
 };
 
 BGSGamebryoSequenceGenerator::BGSGamebryoSequenceGenerator()
     : hkbGenerator(0xf)
 {
-    flags = 0;
+    m_userData = 0;
 }
 }   // namespace ns_BGSGamebryoSequenceGenerator_ctor
 
@@ -200,7 +200,7 @@ public:
   };
   struct Tracks {
     int m_numBytes, m_numTracks;
-    char masterAlignment[8];
+    char m_masterHeader_m_unused[8];
     TrackHeader m_trackHeaders[1];
   } *m_tracks;
   bool m_deleteTracks;
@@ -293,7 +293,7 @@ struct BGSGamebryoSequenceTrigger
 {
 	uint64_t                     unk00;     // 00
 	uint64_t                     unk08;     // 08
-	hkRefPtr<hkReferencedObject> sequence;  // 10
+	hkRefPtr<hkReferencedObject> m_Event_m_payload;  // 10
 };
 
 template <class T>
@@ -325,12 +325,12 @@ public:
 	{
 		void Reset()
 		{
-			elapsed = -3.402823466e+38f;
-			active = false;
+			m_fTime = -3.402823466e+38f;
+			m_bDelayedActivate = false;
 		}
 
-		float elapsed;  // 00
-		bool  active;   // 04
+		float m_fTime;  // 00
+		bool  m_bDelayedActivate;   // 04
 	};
 	State          state;             // B0
 };
@@ -353,13 +353,13 @@ void* hkStringPtr_operator_assign_char(void* text, const char* message);
 
 struct Object {
     char unk00[0x88];
-    void* sequence;  // 88
+    void* m_pSequence;  // 88
 };
 
 // src: a string in the executable ("m_pSequence is NULL (unset)."); validates the sequence, writing the error. Name unknown.
 bool BGSGamebryoSequenceGenerator_isValid(const Object* object, void* unused, void* error)
 {
-    if (!object->sequence) {
+    if (!object->m_pSequence) {
         hkStringPtr_operator_assign_char(error, "m_pSequence is NULL (unset).");
         return false;
     }
@@ -389,9 +389,9 @@ void* AllocAndConstruct(void* arg) {
 // @f4 0x14171e100  Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator.cpp:235
 struct FadeState {
     char pad[0x90];
-    int8_t direction;
+    int8_t m_eBlendModeFunction;
     char pad91[3];
-    float progress;
+    float m_fPercent;
 };
 
 inline float ClampFloat(float value, float lo, float hi)
@@ -403,12 +403,12 @@ inline float ClampFloat(float value, float lo, float hi)
 float GetFadeAlpha(const FadeState* state)
 {
     float alpha = 1.0f;
-    switch (state->direction) {
+    switch (state->m_eBlendModeFunction) {
     case 1:
-        alpha = state->progress;
+        alpha = state->m_fPercent;
         break;
     case 2:
-        alpha = 1.0f - state->progress;
+        alpha = 1.0f - state->m_fPercent;
         break;
     }
     return ClampFloat(alpha, 0.0f, 1.0f);
@@ -509,7 +509,7 @@ namespace ns_hkArrayUtil_destruct_BGSGamebryoSequenceTrigger {
 class BGSGamebryoSequenceTrigger {
 public:
     uint8_t pad00[0x10];  // src: reasoned (the pointer's offset)
-    hkRefPtr<hkReferencedObject> m_object;  // src: reasoned (the one member with a destructor)
+    hkRefPtr<hkReferencedObject> m_Event_m_payload;  // src: reasoned (the one member with a destructor)
 };
 
 // Type traits Havok's array code selects on.  src: modding community (Buffout 4 PDB)
@@ -1007,7 +1007,7 @@ public:
   };
   struct Tracks {
     int m_numBytes, m_numTracks;
-    char masterAlignment[8];
+    char m_masterHeader_m_unused[8];
     TrackHeader m_trackHeaders[1];
   } *m_tracks;
   bool m_deleteTracks;
@@ -1048,14 +1048,14 @@ struct Record
 {
     unsigned int unk00;
     unsigned int unk04;
-    unsigned int unk08;
+    unsigned int m_memSizeAndRefCount;
     unsigned int unk0c;
     unsigned int unk10;
     unsigned int unk14;
     unsigned int unk18;
     unsigned int unk1c;
-    unsigned int unk20;
-    unsigned int unk24;
+    unsigned int m_cachedBindables_m_size;
+    unsigned int m_cachedBindables_m_capacityAndFlags;
     unsigned int unk28;
     unsigned int unk2c;
     unsigned int unk30;
@@ -1074,25 +1074,25 @@ struct Record
     unsigned int unk64;
     unsigned int unk68;
     unsigned int unk6c;
-    unsigned int unk70;
+    unsigned int m_partitionInfo_m_partitionMask;
     unsigned int unk74;
     unsigned int unk78;
     unsigned int unk7c;
-    unsigned int unk80;
+    unsigned int m_pad;
     unsigned int unk84;
     unsigned int unk88;
     unsigned int unk8c;
     unsigned int unk90;
-    unsigned int unk94;
+    unsigned int m_fPercent;
     unsigned int unk98;
-    unsigned int unk9c;
+    unsigned int m_fTimePercent;
     unsigned int unka0;
     unsigned int unka4;
-    unsigned int unka8;
-    unsigned int unkac;
-    float value;
+    unsigned int m_events_m_size;
+    unsigned int m_events_m_capacityAndFlags;
+    float m_fTime;
 };
 void BGSGamebryoSequenceGenerator_setLocalTime(Record* record, unsigned int context, float value)
 {
-    record->value = value;
+    record->m_fTime = value;
 }

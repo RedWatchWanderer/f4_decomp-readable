@@ -89,9 +89,9 @@ public:
     virtual void SetEndianSwap(bool swap);
     virtual size_t Read(void* destination, size_t size);
 
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
     void ReadBytes(void* destination, size_t size) {
-        position += Read(destination, size);
+        m_uiAbsoluteCurrentPos += Read(destination, size);
     }
 };
 
@@ -239,8 +239,8 @@ public:
     virtual void GetBufferInfo() throw();
     virtual void DoRead() throw();
     virtual unsigned __int64 Write(void const* buf, size_t numBytes) throw();
-    unsigned __int64 m_uiStreamPos;
-    void Save(const void* buf, unsigned int n) { m_uiStreamPos += Write(buf, n); }
+    unsigned __int64 m_uiAbsoluteCurrentPos;
+    void Save(const void* buf, unsigned int n) { m_uiAbsoluteCurrentPos += Write(buf, n); }
 };
 
 class NiStream
@@ -603,12 +603,12 @@ void NiBinaryStreamSave<hkVector4f>(NiBinaryStream& os, hkVector4f* pValue, uint
 struct Object
 {
     uint8_t unknown000[0x3a0];
-    VirtualObject* unknown3a0;
+    VirtualObject* m_pkOstr;
 };
 
 void NiStreamSaveBinary_hkVector4f(Object* kStream, void* context)
 {
-    VirtualObject* vo = kStream->unknown3a0;
+    VirtualObject* vo = kStream->m_pkOstr;
     uint64_t value = vo->unknown030(context, 16);
     vo->total += value;
 }

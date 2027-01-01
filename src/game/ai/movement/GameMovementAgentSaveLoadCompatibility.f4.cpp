@@ -13,7 +13,7 @@ class BSFixedString {
 public:
     BSFixedString(const char* text);
 
-    const char* data;  // src: Interned string pointer used by the hash.
+    const char* pData;  // src: Interned string pointer used by the hash.
 };
 
 
@@ -31,9 +31,9 @@ struct MovementAgentCreator {
 };
 
 struct MovementAgentFactoryEntry {
-    BSFixedString key;
-    const MovementAgentCreator* creator;
-    MovementAgentFactoryEntry* next;
+    BSFixedString Key;
+    const MovementAgentCreator* Value;
+    MovementAgentFactoryEntry* pNext;
 };
 
 struct MovementAgentFactoryTable {
@@ -106,7 +106,7 @@ void InitSDM()
         const MovementAgentCreator* creator = &autoRegisterMovementPlannerAgentHorseControlsLoadScrapper;
         MovementAgentFactoryTable& table = BSTSingletonImplicit_QInstance_MovementAgent().creators;
         unsigned int crc;
-        BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_typeString.data), 0);
+        BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_typeString.pData), 0);
         const unsigned int hash = crc;
         NoOpPreviousValueFunctor previous;
         while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive(table, table.entries, hash, anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_typeString, creator, previous)) {
@@ -130,7 +130,7 @@ void InitSDM()
         const MovementAgentCreator* creator = &autoRegisterMovementPlannerAgentKeepOffsetLoadScrapper;
         MovementAgentFactoryTable& table = BSTSingletonImplicit_QInstance_MovementAgent().creators;
         unsigned int crc;
-        BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(anonymous_namespace_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType_typeString.data), 0);
+        BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(anonymous_namespace_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType_typeString.pData), 0);
         const unsigned int hash = crc;
         NoOpPreviousValueFunctor previous;
         while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive(table, table.entries, hash, anonymous_namespace_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType_typeString, creator, previous)) {

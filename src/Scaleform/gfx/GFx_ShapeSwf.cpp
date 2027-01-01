@@ -105,49 +105,49 @@ struct HashEntry
     bool IsEmpty() const { return nextInChain == -2; }
 };
 
-struct HashTable
+struct Scaleform_HashSetBase_TableType
 {
-    uint64_t entryCount;
-    uint64_t sizeMask;
+    uint64_t EntryCount;
+    uint64_t SizeMask;
     // entries follow
 
     HashEntry& E(uint64_t index) { return reinterpret_cast<HashEntry*>(this + 1)[index]; }
 };
 
-struct HashSetUInt32
+struct Scaleform_HashSetBase
 {
-    HashTable* table;
+    Scaleform_HashSetBase_TableType* pTable;
 
     void SetRawCapacity(void* heapAddr, uint64_t newSize);
     void Add(void* heapAddr, const uint32_t& key, uint64_t hashValue);
 };
 
-void Scaleform_HashSetBase_setRawCapacity_uint_FixedSizeHash(HashSetUInt32* set, void* heapAddr, uint64_t newSize);
+void Scaleform_HashSetBase_setRawCapacity_uint_FixedSizeHash(Scaleform_HashSetBase* set, void* heapAddr, uint64_t newSize);
 
 // src: reasoned name (Scaleform HashSetBase::add with CheckExpand inlined)
-void HashSetUInt32::Add(void* pmemAddr, const uint32_t& key, uint64_t hashValue)
+void Scaleform_HashSetBase::Add(void* pmemAddr, const uint32_t& key, uint64_t hashValue)
 {
-    if (table == nullptr) {
+    if (pTable == nullptr) {
         Scaleform_HashSetBase_setRawCapacity_uint_FixedSizeHash(this, pmemAddr, 8);
-    } else if (table->entryCount * 5 > (table->sizeMask + 1) * 4) {
-        Scaleform_HashSetBase_setRawCapacity_uint_FixedSizeHash(this, pmemAddr, (table->sizeMask + 1) * 2);
+    } else if (pTable->EntryCount * 5 > (pTable->SizeMask + 1) * 4) {
+        Scaleform_HashSetBase_setRawCapacity_uint_FixedSizeHash(this, pmemAddr, (pTable->SizeMask + 1) * 2);
     }
 
-    hashValue &= table->sizeMask;
-    table->entryCount++;
+    hashValue &= pTable->SizeMask;
+    pTable->EntryCount++;
 
     int64_t index = hashValue;
-    HashEntry* naturalEntry = &table->E(index);
+    HashEntry* naturalEntry = &pTable->E(index);
 
     if (naturalEntry->IsEmpty()) {
         new (naturalEntry) HashEntry(key, -1);
     } else {
         int64_t blankIndex = index;
         do {
-            blankIndex = (blankIndex + 1) & table->sizeMask;
-        } while (!table->E(blankIndex).IsEmpty());
+            blankIndex = (blankIndex + 1) & pTable->SizeMask;
+        } while (!pTable->E(blankIndex).IsEmpty());
 
-        HashEntry* blankEntry = &table->E(blankIndex);
+        HashEntry* blankEntry = &pTable->E(blankIndex);
 
         if (naturalEntry->hashValue == (uint64_t)index) {
             new (blankEntry) HashEntry(*naturalEntry);
@@ -155,9 +155,9 @@ void HashSetUInt32::Add(void* pmemAddr, const uint32_t& key, uint64_t hashValue)
             naturalEntry->nextInChain = blankIndex;
         } else {
             int64_t collidedIndex = naturalEntry->hashValue;
-            HashEntry* prev = &table->E(collidedIndex);
+            HashEntry* prev = &pTable->E(collidedIndex);
             while (prev->nextInChain != index) {
-                prev = &table->E(prev->nextInChain);
+                prev = &pTable->E(prev->nextInChain);
             }
             new (blankEntry) HashEntry(*naturalEntry);
             prev->nextInChain = blankIndex;
@@ -212,7 +212,7 @@ struct ComplexFill {
     int padC;                   // +0x0c
     void* pImage;               // +0x10
     void* pGradient;            // +0x18
-    int data[8];                // +0x20 .. +0x3f
+    int ImageMatrix[8];                // +0x20 .. +0x3f
     unsigned char FillMode;     // +0x40
     unsigned char pad41[3];
     int BindIndex;              // +0x44
@@ -238,7 +238,7 @@ ComplexFill::ComplexFill(ComplexFill const& o)
     if (grad) Scaleform_RefCountImpl_AddRef(grad);
     this->pGradient = o.pGradient;
 
-    for (int i = 0; i < 8; ++i) this->data[i] = o.data[i];
+    for (int i = 0; i < 8; ++i) this->ImageMatrix[i] = o.ImageMatrix[i];
     this->FillMode = o.FillMode;
     this->BindIndex = o.BindIndex;
 }
@@ -317,26 +317,26 @@ struct ShapeSwfReader;
 
 struct ShapeSwfReader
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned __int64 u30;
-	unsigned __int64 u38;
+	unsigned __int64 Shape;
+	unsigned __int64 pAllocator;
+	unsigned __int64 FillStyles_Data_Data;
+	unsigned __int64 FillStyles_Data_Size;
+	unsigned __int64 FillStyles_Data_Policy;
+	unsigned __int64 StrokeStyles_Data_Data;
+	unsigned __int64 StrokeStyles_Data_Size;
+	unsigned __int64 StrokeStyles_Data_Policy;
 };
 
 ShapeSwfReader* Scaleform_GFx_ShapeSwfReader_ctor(ShapeSwfReader* apThis, unsigned __int64 shape, unsigned __int64 pallocator)
 {
-	apThis->u0 = shape;
-	apThis->u8 = pallocator;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->u30 = 0;
-	apThis->u38 = 0;
+	apThis->Shape = shape;
+	apThis->pAllocator = pallocator;
+	apThis->FillStyles_Data_Data = 0;
+	apThis->FillStyles_Data_Size = 0;
+	apThis->FillStyles_Data_Policy = 0;
+	apThis->StrokeStyles_Data_Data = 0;
+	apThis->StrokeStyles_Data_Size = 0;
+	apThis->StrokeStyles_Data_Policy = 0;
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_ShapeSwfReader_ctor
@@ -725,30 +725,30 @@ void Scaleform_RefCountImpl_Release(SharedObject* object);
 struct FillStyleType
 {
     uint64_t key;
-    SharedObject* object;  // 0x08
+    SharedObject* pFill;  // 0x08
 };
 
 // Plain array of keyed references on the global heap.
-struct KeyedReferenceArray
+struct Scaleform_ArrayDataBase
 {
-    FillStyleType* data;  // 0x00
-    uint64_t size;         // 0x08
+    FillStyleType* Data;  // 0x00
+    uint64_t Size;         // 0x08
 
     void Scaleform_ArrayDataBase_dtor_FillStyleType_259();
 };
 
 // Drops the references, last first, then frees the storage.
-void KeyedReferenceArray::Scaleform_ArrayDataBase_dtor_FillStyleType_259()
+void Scaleform_ArrayDataBase::Scaleform_ArrayDataBase_dtor_FillStyleType_259()
 {
-    FillStyleType* entry = data + size - 1;
-    for (uint64_t count = size; count; --count)
+    FillStyleType* entry = Data + Size - 1;
+    for (uint64_t count = Size; count; --count)
     {
-        if (entry->object)
-            Scaleform_RefCountImpl_Release(entry->object);
+        if (entry->pFill)
+            Scaleform_RefCountImpl_Release(entry->pFill);
         --entry;
     }
-    if (data)
-        Scaleform_Memory_pGlobalHeap->Free(data);
+    if (Data)
+        Scaleform_Memory_pGlobalHeap->Free(Data);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_FillStyleType_259
 
@@ -759,14 +759,14 @@ struct Allocator;
 struct StrokeStyleType
 {
     uint8_t unk00[0x18];
-    void* unk18;
-    void* unk20;
+    void* pFill;
+    void* pDashes;
 };
 
-struct Owner
+struct Scaleform_ArrayDataBase
 {
-    StrokeStyleType* data;
-    uint64_t count;
+    StrokeStyleType* Data;
+    uint64_t Size;
 };
 
 void Scaleform_RefCountImpl_Release(void* ptr);
@@ -790,21 +790,21 @@ struct MemoryHeap
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayDataBase_dtor_StrokeStyleType_259(Owner* owner)
+void Scaleform_ArrayDataBase_dtor_StrokeStyleType_259(Scaleform_ArrayDataBase* owner)
 {
-    uint64_t count = owner->count;
-    StrokeStyleType* entry = owner->data + count - 1;
+    uint64_t count = owner->Size;
+    StrokeStyleType* entry = owner->Data + count - 1;
     while (count != 0)
     {
-        if (entry->unk20)
-            Scaleform_RefCountImpl_Release(entry->unk20);
-        if (entry->unk18)
-            Scaleform_RefCountImpl_Release(entry->unk18);
+        if (entry->pDashes)
+            Scaleform_RefCountImpl_Release(entry->pDashes);
+        if (entry->pFill)
+            Scaleform_RefCountImpl_Release(entry->pFill);
         --entry;
         --count;
     }
-    if (owner->data)
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(owner->data);
+    if (owner->Data)
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(owner->Data);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_StrokeStyleType_259
 
@@ -829,30 +829,30 @@ struct Allocator {
 struct ConstShapeWithStyles {
     void* vptr;
     char reserved08[0x18];
-    char* data;
-    uint32_t firstCount;
-    uint32_t secondCount;
+    char* Styles;
+    uint32_t FillStylesNum;
+    uint32_t StrokeStylesNum;
 };
 
 // Scaleform_GFx_ConstShapeWithStyles_dtor: releases the two pointer tables held by the target.
 void Scaleform_GFx_ConstShapeWithStyles_dtor(ConstShapeWithStyles* self)
 {
-    char* p = self->data;
+    char* p = self->Styles;
     uint32_t j = 0;
     uint32_t i = 0;
 
     self->vptr = &Scaleform_GFx_ConstShapeWithStyles_vftable;
 
-    if (self->firstCount > j) {
+    if (self->FillStylesNum > j) {
         do {
             void* q = *(void**)(p + 8);
             if (q != NULL) Scaleform_RefCountImpl_Release(q);
             ++i;
             p += 0x10;
-        } while (i < self->firstCount);
+        } while (i < self->FillStylesNum);
     }
 
-    if (self->secondCount > j) {
+    if (self->StrokeStylesNum > j) {
         p += 0x18;
         do {
             void* second = *(void**)(p + 8);
@@ -861,11 +861,11 @@ void Scaleform_GFx_ConstShapeWithStyles_dtor(ConstShapeWithStyles* self)
             if (first != NULL) Scaleform_RefCountImpl_Release(first);
             ++j;
             p += 0x28;
-        } while (j < self->secondCount);
+        } while (j < self->StrokeStylesNum);
     }
 
     Allocator* allocator = (Allocator*)Scaleform_Memory_pGlobalHeap;
-    allocator->vtable->release(allocator, self->data);
+    allocator->vtable->release(allocator, self->Styles);
     Scaleform_RefCountImplCore_dtor(self);
 }
 }   // namespace ns_Scaleform_GFx_ConstShapeWithStyles_dtor
@@ -945,7 +945,7 @@ struct ShapeSwfReader;
 
 struct Member10_Object
 {
-	char data[0x18];
+	char Data[0x18];
 };
 
 struct ShapeSwfReader
@@ -980,40 +980,40 @@ struct HandleTarget {
 };
 
 struct HandleHolder {
-    HandleTarget* target;
+    HandleTarget* pObject;
 };
 
 HandleHolder* Scaleform_Ptr_Scaleform_Render_ShapeMeshProvider_operator_assign_GFx_ShapeSwf(HandleHolder* holder, void* value)
 {
-    HandleTarget* current = holder->target;
+    HandleTarget* current = holder->pObject;
     if (current) {
         current->inner.unk10(value);
     }
-    holder->target = (HandleTarget*)value;
+    holder->pObject = (HandleTarget*)value;
     return holder;
 }
 
 // @f4 0x142319b00  Scaleform/kernel/sf_array.h:487
 namespace ns_Scaleform_ArrayBase_operator_index_Render_StrokeStyleType_AllocatorGH_GFx_ShapeSwf {
 struct BSTArrayBase {
-    void* data;
+    void* Data_Data;
 };
 
 void* Scaleform_ArrayBase_operator_index_Render_StrokeStyleType_AllocatorGH_GFx_ShapeSwf(const BSTArrayBase* array, uint64_t index)
 {
-    return (char*)array->data + index * 5 * 8;
+    return (char*)array->Data_Data + index * 5 * 8;
 }
 }   // namespace ns_Scaleform_ArrayBase_operator_index_Render_StrokeStyleType_AllocatorGH_GFx_ShapeSwf
 
 // @f4 0x142319b10  Scaleform/kernel/sf_array.h:492
 namespace ns_Scaleform_ArrayBase_operator_index_Render_StrokeStyleType_AllocatorGH_GFx_ShapeSwf_2 {
 struct BSTArrayBase {
-    void* data;
+    void* Data_Data;
 };
 
 void* Scaleform_ArrayBase_operator_index_Render_StrokeStyleType_AllocatorGH_GFx_ShapeSwf_2(const BSTArrayBase* array, uint64_t index)
 {
-    return (char*)array->data + index * 5 * 8;
+    return (char*)array->Data_Data + index * 5 * 8;
 }
 }   // namespace ns_Scaleform_ArrayBase_operator_index_Render_StrokeStyleType_AllocatorGH_GFx_ShapeSwf_2
 
@@ -1141,7 +1141,7 @@ struct ShapeMeshProvider {
 struct ShapeBaseCharacterDef {
     void* vtable;        // +0x00
     char unk08[0x18];    // +0x08
-    ShapeMeshProvider* target; // +0x20
+    ShapeMeshProvider* pShapeMeshProvider; // +0x20
 };
 
 
@@ -1150,8 +1150,8 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void* Scaleform_GFx_ShapeBaseCharacterDef_scalar_deleting_dtor(ShapeBaseCharacterDef* self, unsigned int flags)
 {
     self->vtable = &Scaleform_GFx_ShapeBaseCharacterDef_vftable;
-    if (self->target)
-        self->target->iface.Release();
+    if (self->pShapeMeshProvider)
+        self->pShapeMeshProvider->iface.Release();
     self->vtable = &Scaleform_GFx_Resource_vftable;
     if (flags & 1)
         Scaleform_Memory_pGlobalHeap->Free(self);
@@ -1278,25 +1278,25 @@ struct TableData
     TableEntry entries[1];
 };
 
-struct TableOwner
+struct Scaleform_HashSetBase
 {
-    TableData* data;
+    TableData* pTable;
 };
 
-void Scaleform_HashSetBase_Clear_uint_FixedSizeHash(TableOwner* owner)
+void Scaleform_HashSetBase_Clear_uint_FixedSizeHash(Scaleform_HashSetBase* owner)
 {
-    if (owner->data != 0)
+    if (owner->pTable != 0)
     {
-        unsigned long long lastIndex = owner->data->lastIndex;
+        unsigned long long lastIndex = owner->pTable->lastIndex;
         for (unsigned long long i = 0; i <= lastIndex; ++i)
         {
-            if (owner->data->entries[i].key != 0xfffffffffffffffeULL)
+            if (owner->pTable->entries[i].key != 0xfffffffffffffffeULL)
             {
-                owner->data->entries[i].key = 0xfffffffffffffffeULL;
+                owner->pTable->entries[i].key = 0xfffffffffffffffeULL;
             }
         }
-        Scaleform_Memory_pGlobalHeap->Free(owner->data);
-        owner->data = 0;
+        Scaleform_Memory_pGlobalHeap->Free(owner->pTable);
+        owner->pTable = 0;
     }
 }
 }   // namespace ns_Scaleform_HashSetBase_Clear_uint_FixedSizeHash
@@ -1329,11 +1329,11 @@ struct MemoryHeap
 struct ShapeDataBase
 {
     void* m0;
-    volatile unsigned int m8;
+    volatile unsigned int RefCount;
     uint8_t padc[0x4];
-    void* m10;
-    unsigned char m18;
-    __forceinline ShapeDataBase(const ShapeDataBase& rhs_) : m0(rhs_.m0), m8(rhs_.m8), m10(rhs_.m10), m18(rhs_.m18) { memcpy(padc, rhs_.padc, sizeof(padc)); }
+    void* Paths;
+    unsigned char Flags;
+    __forceinline ShapeDataBase(const ShapeDataBase& rhs_) : m0(rhs_.m0), RefCount(rhs_.RefCount), Paths(rhs_.Paths), Flags(rhs_.Flags) { memcpy(padc, rhs_.padc, sizeof(padc)); }
     ShapeDataBase() {}
 };
 
@@ -1359,10 +1359,10 @@ ShapeDataBase* ConstShapeNoStyles::Scaleform_GFx_ConstShapeNoStyles_Clone()
     if (0 != result)
     {
         (&result->m0)[0] = Scaleform_RefCountImplCore_vftable;
-        result->m8 = 1;
+        result->RefCount = 1;
         result->m0 = Scaleform_GFx_ShapeDataBase_vftable;
-        result->m10 = this->Paths;
-        result->m18 = this->Flags;
+        result->Paths = this->Paths;
+        result->Flags = this->Flags;
         result->m0 = Scaleform_GFx_ConstShapeNoStyles_vftable;
         return result;
     }
@@ -1585,15 +1585,15 @@ namespace ns_Scaleform_GFx_ImageShapeCharacterDef_GetShape {
 struct ImageShapeCharacterDef {
     long long unk00;
     long long unk08;
-    long long unk10;
+    long long pLib;
     long long unk18;
-    long long unk20;
-    long long value;
+    long long pShapeMeshProvider;
+    long long pShape;
 };
 
 long long Scaleform_GFx_ImageShapeCharacterDef_GetShape(ImageShapeCharacterDef* self)
 {
-    return self->value;
+    return self->pShape;
 }
 }   // namespace ns_Scaleform_GFx_ImageShapeCharacterDef_GetShape
 
@@ -1603,36 +1603,36 @@ namespace ns_Scaleform_GFx_SwfShapeCharacterDef_GetShape {
 struct SwfShapeCharacterDef {
     long long unk00;
     long long unk08;
-    long long unk10;
+    long long pLib;
     long long unk18;
-    long long unk20;
-    long long value;
+    long long pShapeMeshProvider;
+    long long pShape;
 };
 
 long long Scaleform_GFx_SwfShapeCharacterDef_GetShape(SwfShapeCharacterDef* self)
 {
-    return self->value;
+    return self->pShape;
 }
 }   // namespace ns_Scaleform_GFx_SwfShapeCharacterDef_GetShape
 
 // @f4 0x14231a980  Scaleform/kernel/sf_array.h:451
 // Scaleform_ArrayBase_GetSize_FillStyleType: getter at offset 0x8 (src: reasoned from mov rax,[rcx+0x8]; ret).
 struct Self {
-    long long unk00;
-    long long value;
+    long long Data_Data;
+    long long Data_Size;
 };
 
 long long Scaleform_ArrayBase_GetSize_FillStyleType(Self* self)
 {
-    return self->value;
+    return self->Data_Size;
 }
 
 // @f4 0x14231a990  Scaleform/kernel/sf_array.h:451
 // Stand-in for the class this getter belongs to; only the field it reads is known.
 class Unk {
 public:
-    void* unk00;
-    void* unk08;
+    void* Data_Data;
+    void* Data_Size;
 
     void* Scaleform_ArrayBase_GetSize_StrokeStyleType();
 };
@@ -1640,7 +1640,7 @@ public:
 // Returns the pointer stored at offset 8.
 void* Unk::Scaleform_ArrayBase_GetSize_StrokeStyleType()
 {
-    return unk08;
+    return Data_Size;
 }
 
 // @f4 0x14231a9a0  Scaleform/gfx/GFx_ShapeSwf.cpp:1397
@@ -1677,24 +1677,24 @@ struct StrokeStyleType {
     uint64_t field0;
     uint64_t field1;
     uint64_t field2;
-    uint64_t field3;
-    uint64_t field4;
+    uint64_t pFill;
+    uint64_t pDashes;
 };
 
 // Owner whose table pointer lives at offset 0x28.
 struct ShapeSwfReader {
-    uint64_t header0;   // 0x00
-    uint64_t header1;   // 0x08
-    uint64_t header2;   // 0x10
-    uint64_t header3;   // 0x18
-    uint64_t header4;   // 0x20
-    StrokeStyleType* table;  // 0x28
+    uint64_t Shape;   // 0x00
+    uint64_t pAllocator;   // 0x08
+    uint64_t FillStyles_Data_Data;   // 0x10
+    uint64_t FillStyles_Data_Size;   // 0x18
+    uint64_t FillStyles_Data_Policy;   // 0x20
+    StrokeStyleType* StrokeStyles_Data_Data;  // 0x28
     StrokeStyleType* GetStrokeStyle(size_t index);
 };
 
 // Scaleform_GFx_ShapeSwfReader_GetStrokeStyle: returns the entry at the given index in the owner's table.
 StrokeStyleType* ShapeSwfReader::GetStrokeStyle(size_t i) {
-    return &table[i];
+    return &StrokeStyles_Data_Data[i];
 }
 }   // namespace ns_Scaleform_GFx_ShapeSwfReader_GetStrokeStyle
 
@@ -1723,10 +1723,10 @@ int Scaleform_GFx_ShapeSwfReader_GetStrokeStyleCount(const Record* record)
 // @f4 0x14231a9e0  Scaleform/gfx/GFx_LoadProcess.h:505
 struct Obj {
     char m_pad_0x0[0x370];
-    void* m_value;
+    void* pTempBindData;
 };
 
-void* Scaleform_GFx_LoadProcess_GetTempBindData(Obj* self) { return self->m_value; }
+void* Scaleform_GFx_LoadProcess_GetTempBindData(Obj* self) { return self->pTempBindData; }
 
 // @f4 0x14231a9f0  Scaleform/gfx/GFx_Shape.h:118
 int Scaleform_GFx_ShapeBaseCharacterDef_GetType(void* self) { return Scaleform::GFx::CharacterDef::Shape; }
@@ -1739,14 +1739,14 @@ struct ComplexFill;
 
 struct FillStyleSwfReader
 {
-	FillStyleType* p0;
+	FillStyleType* FillStyle;
     unsigned char HasTextureFill();
 };
 
 struct FillStyleType
 {
 	char pad00[0x8];
-	ComplexFill* p8;
+	ComplexFill* pFill;
 };
 
 struct ComplexFill
@@ -1759,8 +1759,8 @@ struct ComplexFill
 
 unsigned char FillStyleSwfReader::HasTextureFill()
 {
-	ComplexFill* v0 = p0->p8;
-	FillStyleType* v1 = p0;
+	ComplexFill* v0 = FillStyle->pFill;
+	FillStyleType* v1 = FillStyle;
 	if (v0)
 	{
 	if (v0->pImage || v0->BindIndex != 0xffffffff)
@@ -1787,24 +1787,24 @@ struct StrokeStyleSwfReader
 struct StrokeStyleType
 {
 	char pad00[0x18];
-	ComplexFill* p18;
+	ComplexFill* pFill;
 };
 
 struct ComplexFill
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
+	unsigned __int64 pImage;
 	char pad18[0x2c];
 	unsigned int BindIndex;
 };
 
 unsigned char StrokeStyleSwfReader::HasTextureFill()
 {
-	ComplexFill* p182 = StrokeStyle->p18;
+	ComplexFill* p182 = StrokeStyle->pFill;
 	StrokeStyleType* v1 = StrokeStyle;
 	if (p182)
 	{
-	if (p182->u10 || p182->BindIndex != 0xffffffff)
+	if (p182->pImage || p182->BindIndex != 0xffffffff)
 	{
 	return 1;
 	}
@@ -1819,16 +1819,16 @@ struct BitReader
 {
     bool Scaleform_GFx_SwfShapeDecoder_IsEdgeNext() const;
 
-    const uint8_t* data;      // 0x00
-    uint64_t       unk08;
-    uint64_t       byteIndex; // 0x10
-    int32_t        bitIndex;  // 0x18
+    const uint8_t* Stream_pData;      // 0x00
+    uint64_t       Stream_DataSize;
+    uint64_t       Stream_CurByteIndex; // 0x10
+    int32_t        Stream_CurBitIndex;  // 0x18
 };
 
 // Whether the current bit is set.
 bool BitReader::Scaleform_GFx_SwfShapeDecoder_IsEdgeNext() const
 {
-    return (data[byteIndex] & (1 << (7 - bitIndex))) != 0;
+    return (Stream_pData[Stream_CurByteIndex] & (1 << (7 - Stream_CurBitIndex))) != 0;
 }
 
 // @f4 0x14231aa70  Scaleform/gfx/GFx_ShapeSwf.h:287
@@ -1881,29 +1881,29 @@ struct ComplexFill;
 
 struct StrokeStyleSwfReader
 {
-	StrokeStyleType* p0;
+	StrokeStyleType* StrokeStyle;
     unsigned char NeedsResolving();
 };
 
 struct StrokeStyleType
 {
 	char pad00[0x18];
-	ComplexFill* p18;
+	ComplexFill* pFill;
 };
 
 struct ComplexFill
 {
 	char pad00[0x44];
-	unsigned int u44;
+	unsigned int BindIndex;
 };
 
 unsigned char StrokeStyleSwfReader::NeedsResolving()
 {
-	ComplexFill* p182 = p0->p18;
-	StrokeStyleType* v1 = p0;
+	ComplexFill* p182 = StrokeStyle->pFill;
+	StrokeStyleType* v1 = StrokeStyle;
 	if (p182)
 	{
-	if (p182->u44 != 0xffffffff)
+	if (p182->BindIndex != 0xffffffff)
 	{
 	return 1;
 	}
@@ -1926,13 +1926,13 @@ struct SwfShapeCharacterDef
 struct ShapeDataBase
 {
 	char pad00[0x18];
-	unsigned char u18;
+	unsigned char Flags;
 };
 
 unsigned int Scaleform_GFx_SwfShapeCharacterDef_NeedsResolving(SwfShapeCharacterDef* apThis)
 {
 
-	return (apThis->pShape->u18 >> 2) & 1;
+	return (apThis->pShape->Flags >> 2) & 1;
 }
 }   // namespace ns_Scaleform_GFx_SwfShapeCharacterDef_NeedsResolving
 
@@ -1947,12 +1947,12 @@ bool Scaleform_GFx_LogBase_Scaleform_GFx_Stream_P_IsVerboseParseShape()
 namespace ns_Scaleform_GFx_ConstShapeNoStyles_Read {
 struct LoadProcess;
 struct LoadTaskData;
-struct Localm48;
+struct Scaleform_GFx_ShapeSwfReader;
 
 struct LoadProcess
 {
 	char pad00[0x38];
-	LoadTaskData* p38;
+	LoadTaskData* pLoadData;
 };
 
 struct LoadTaskData
@@ -1961,16 +1961,16 @@ struct LoadTaskData
 	unsigned __int64 u30;
 };
 
-struct Localm48
+struct Scaleform_GFx_ShapeSwfReader
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned __int64 u30;
-	unsigned __int64 u38;
+	unsigned __int64 Shape;
+	unsigned __int64 pAllocator;
+	unsigned __int64 FillStyles_Data_Data;
+	unsigned __int64 FillStyles_Data_Size;
+	unsigned __int64 FillStyles_Data_Policy;
+	unsigned __int64 StrokeStyles_Data_Data;
+	unsigned __int64 StrokeStyles_Data_Size;
+	unsigned __int64 StrokeStyles_Data_Policy;
 };
 
 unsigned char Scaleform_GFx_ShapeSwfReader_Read(void*, LoadProcess*, unsigned __int64, unsigned __int64, unsigned char);
@@ -1979,21 +1979,21 @@ void Scaleform_ArrayDataBase_dtor_FillStyleType_259(void*);
 
 unsigned char Scaleform_GFx_ConstShapeNoStyles_Read(unsigned __int64 auiArg0, LoadProcess* p, unsigned __int64 tagType, unsigned __int64 lenInBytes, bool withStyle)
 {
-	Localm48 reader;
-	LoadTaskData* p382 = p->p38;
-	reader.u0 = auiArg0;
+	Scaleform_GFx_ShapeSwfReader reader;
+	LoadTaskData* p382 = p->pLoadData;
+	reader.Shape = auiArg0;
 	unsigned __int64 u302 = p382->u30;
-	reader.u10 = 0;
-	reader.u18 = 0;
-	reader.u20 = 0;
-	reader.u28 = 0;
-	reader.u30 = 0;
-	reader.u38 = 0;
-	reader.u8 = (unsigned __int64)u302;
+	reader.FillStyles_Data_Data = 0;
+	reader.FillStyles_Data_Size = 0;
+	reader.FillStyles_Data_Policy = 0;
+	reader.StrokeStyles_Data_Data = 0;
+	reader.StrokeStyles_Data_Size = 0;
+	reader.StrokeStyles_Data_Policy = 0;
+	reader.pAllocator = (unsigned __int64)u302;
 	unsigned char read = Scaleform_GFx_ShapeSwfReader_Read(&reader, p, tagType, lenInBytes, (unsigned char)((unsigned char)withStyle));
 	unsigned int v2 = (unsigned char)read;
-	Scaleform_ArrayDataBase_dtor_StrokeStyleType_259(&reader.u28);
-	Scaleform_ArrayDataBase_dtor_FillStyleType_259(&reader.u10);
+	Scaleform_ArrayDataBase_dtor_StrokeStyleType_259(&reader.StrokeStyles_Data_Data);
+	Scaleform_ArrayDataBase_dtor_FillStyleType_259(&reader.FillStyles_Data_Data);
 	return (unsigned char)v2;
 }
 }   // namespace ns_Scaleform_GFx_ConstShapeNoStyles_Read
@@ -2046,17 +2046,17 @@ struct Edge {
     int Cy;          // 0x04
     int Ax;          // 0x08
     int Ay;          // 0x0c
-    bool IsCurve;    // 0x10
+    bool Curve;    // 0x10
 };
 
 // Reads bit-packed SWF shape records; keeps the stream and bit position between edges.
 class SwfShapeDecoder {
 public:
     const unsigned char* pData;         // 0x00  the path bytes
-    long long LastPos;                  // 0x08
-    unsigned long long BytePos;         // 0x10  byte offset of the bit stream cursor
-    unsigned int BitPos;                // 0x18  bit inside that byte, 0 to 7
-    Scaleform::Render::ShapePosInfo* pPos; // 0x20
+    long long Stream_DataSize;                  // 0x08
+    unsigned long long Stream_CurByteIndex;         // 0x10  byte offset of the bit stream cursor
+    unsigned int Stream_CurBitIndex;                // 0x18  bit inside that byte, 0 to 7
+    Scaleform::Render::ShapePosInfo* Pos; // 0x20
 };
 
 class ShapeDataBase : public Scaleform::Render::ShapeDataInterface {
@@ -2087,7 +2087,7 @@ Scaleform::Render::PathEdgeType Scaleform::GFx::ShapeDataBase::ReadEdge(Scalefor
     Scaleform::GFx::Edge edge;
     Scaleform::Render::PathEdgeType edgeType = Scaleform::Render::PathEdge_None;
 
-    if (decoder.pData[decoder.BytePos] & (1 << (7 - decoder.BitPos))) {
+    if (decoder.pData[decoder.Stream_CurByteIndex] & (1 << (7 - decoder.Stream_CurBitIndex))) {
         edgeType = Scaleform_GFx_SwfShapeDecoder_ReadEdge(&decoder, &edge);
         if (edgeType == Scaleform::Render::PathEdge_Quadratic) {
             coord[0] = (float)edge.Cx * pos->Sfactor;
@@ -2100,9 +2100,9 @@ Scaleform::Render::PathEdgeType Scaleform::GFx::ShapeDataBase::ReadEdge(Scalefor
         }
     }
 
-    Scaleform::Render::ShapePosInfo* pPos = decoder.pPos;
-    pPos->Pos = ((((unsigned int)decoder.BytePos << 4) | (pPos->NumFillBits & 0xF)) << 4
-                 | (pPos->NumStrokeBits & 0xF)) << 3 | (decoder.BitPos & 7);
+    Scaleform::Render::ShapePosInfo* pPos = decoder.Pos;
+    pPos->Pos = ((((unsigned int)decoder.Stream_CurByteIndex << 4) | (pPos->NumFillBits & 0xF)) << 4
+                 | (pPos->NumStrokeBits & 0xF)) << 3 | (decoder.Stream_CurBitIndex & 7);
     return edgeType;
 }
 }   // namespace ns_Scaleform_GFx_ShapeDataBase_ReadEdge
@@ -2115,8 +2115,8 @@ namespace ns_Scaleform_GFx_SwfShapeDecoder_ReadEdge {
 struct ShapePosInfo
 {
     uint8_t unk00[0xc];
-    int32_t x;   // +0x0c
-    int32_t y;   // +0x10
+    int32_t LastX;   // +0x0c
+    int32_t LastY;   // +0x10
 };
 
 struct Edge
@@ -2153,16 +2153,16 @@ inline uint32_t ReadStreamBit(const uint8_t* data, uint64_t& bytePos, uint32_t& 
 
 struct SwfShapeDecoder
 {
-    const uint8_t* data;
-    uint64_t size;
-    uint64_t bytePos;      // +0x10
-    uint32_t bitPos;       // +0x18
-    ShapePosInfo* pen;      // +0x20
+    const uint8_t* Stream_pData;
+    uint64_t Stream_DataSize;
+    uint64_t Stream_CurByteIndex;      // +0x10
+    uint32_t Stream_CurBitIndex;       // +0x18
+    ShapePosInfo* Pos;      // +0x20
 
     uint32_t Scaleform_GFx_StreamContext_ReadUInt(uint32_t bitCount);
 
-    void SkipBit() { SkipStreamBit(bytePos, bitPos); }
-    uint32_t ReadBit() { return ReadStreamBit(data, bytePos, bitPos); }
+    void SkipBit() { SkipStreamBit(Stream_CurByteIndex, Stream_CurBitIndex); }
+    uint32_t ReadBit() { return ReadStreamBit(Stream_pData, Stream_CurByteIndex, Stream_CurBitIndex); }
 
     int32_t ReadSInt(uint32_t bitCount)
     {
@@ -2182,43 +2182,43 @@ int SwfShapeDecoder::Scaleform_GFx_SwfShapeDecoder_ReadEdge(Edge* edge)
     {
         // Four-bit field: the bit count of each delta, minus two.
         uint32_t countField;
-        switch (bitPos)
+        switch (Stream_CurBitIndex)
         {
         case 0:
-            countField = data[bytePos] >> 4;
-            bitPos = 4;
+            countField = Stream_pData[Stream_CurByteIndex] >> 4;
+            Stream_CurBitIndex = 4;
             break;
         case 1:
-            countField = (data[bytePos] >> 3) & 0xf;
-            bitPos = 5;
+            countField = (Stream_pData[Stream_CurByteIndex] >> 3) & 0xf;
+            Stream_CurBitIndex = 5;
             break;
         case 2:
-            countField = (data[bytePos] >> 2) & 0xf;
-            bitPos = 6;
+            countField = (Stream_pData[Stream_CurByteIndex] >> 2) & 0xf;
+            Stream_CurBitIndex = 6;
             break;
         case 3:
-            countField = (data[bytePos] >> 1) & 0xf;
-            bitPos = 7;
+            countField = (Stream_pData[Stream_CurByteIndex] >> 1) & 0xf;
+            Stream_CurBitIndex = 7;
             break;
         case 4:
-            countField = data[bytePos] & 0xf;
-            bitPos = 0;
-            ++bytePos;
+            countField = Stream_pData[Stream_CurByteIndex] & 0xf;
+            Stream_CurBitIndex = 0;
+            ++Stream_CurByteIndex;
             break;
         case 5:
-            countField = ((data[bytePos] & 7) << 1) | (data[bytePos + 1] >> 7);
-            bitPos = 1;
-            ++bytePos;
+            countField = ((Stream_pData[Stream_CurByteIndex] & 7) << 1) | (Stream_pData[Stream_CurByteIndex + 1] >> 7);
+            Stream_CurBitIndex = 1;
+            ++Stream_CurByteIndex;
             break;
         case 6:
-            countField = ((data[bytePos] & 3) << 2) | (data[bytePos + 1] >> 6);
-            bitPos = 2;
-            ++bytePos;
+            countField = ((Stream_pData[Stream_CurByteIndex] & 3) << 2) | (Stream_pData[Stream_CurByteIndex + 1] >> 6);
+            Stream_CurBitIndex = 2;
+            ++Stream_CurByteIndex;
             break;
         case 7:
-            countField = ((data[bytePos] & 1) << 3) | (data[bytePos + 1] >> 5);
-            bitPos = 3;
-            ++bytePos;
+            countField = ((Stream_pData[Stream_CurByteIndex] & 1) << 3) | (Stream_pData[Stream_CurByteIndex + 1] >> 5);
+            Stream_CurBitIndex = 3;
+            ++Stream_CurByteIndex;
             break;
         default:
             countField = 0;
@@ -2230,54 +2230,54 @@ int SwfShapeDecoder::Scaleform_GFx_SwfShapeDecoder_ReadEdge(Edge* edge)
         int32_t anchorX = ReadSInt(bitCount);
         int32_t anchorY = ReadSInt(bitCount);
 
-        edge->Cx = pen->x + controlX;
-        edge->Cy = pen->y + controlY;
-        pen->x += controlX + anchorX;
-        pen->y += controlY + anchorY;
-        edge->Ax = pen->x;
-        edge->Ay = pen->y;
+        edge->Cx = Pos->LastX + controlX;
+        edge->Cy = Pos->LastY + controlY;
+        Pos->LastX += controlX + anchorX;
+        Pos->LastY += controlY + anchorY;
+        edge->Ax = Pos->LastX;
+        edge->Ay = Pos->LastY;
         edge->Curve = true;
         return Scaleform::Render::Edge_QuadTo;
     }
 
     uint32_t countField;
-    switch (bitPos)
+    switch (Stream_CurBitIndex)
     {
     case 0:
-        countField = data[bytePos] >> 4;
-        bitPos = 4;
+        countField = Stream_pData[Stream_CurByteIndex] >> 4;
+        Stream_CurBitIndex = 4;
         break;
     case 1:
-        countField = (data[bytePos] >> 3) & 0xf;
-        bitPos = 5;
+        countField = (Stream_pData[Stream_CurByteIndex] >> 3) & 0xf;
+        Stream_CurBitIndex = 5;
         break;
     case 2:
-        countField = (data[bytePos] >> 2) & 0xf;
-        bitPos = 6;
+        countField = (Stream_pData[Stream_CurByteIndex] >> 2) & 0xf;
+        Stream_CurBitIndex = 6;
         break;
     case 3:
-        countField = (data[bytePos] >> 1) & 0xf;
-        bitPos = 7;
+        countField = (Stream_pData[Stream_CurByteIndex] >> 1) & 0xf;
+        Stream_CurBitIndex = 7;
         break;
     case 4:
-        countField = data[bytePos] & 0xf;
-        bitPos = 0;
-        ++bytePos;
+        countField = Stream_pData[Stream_CurByteIndex] & 0xf;
+        Stream_CurBitIndex = 0;
+        ++Stream_CurByteIndex;
         break;
     case 5:
-        countField = ((data[bytePos] & 7) << 1) | (data[bytePos + 1] >> 7);
-        bitPos = 1;
-        ++bytePos;
+        countField = ((Stream_pData[Stream_CurByteIndex] & 7) << 1) | (Stream_pData[Stream_CurByteIndex + 1] >> 7);
+        Stream_CurBitIndex = 1;
+        ++Stream_CurByteIndex;
         break;
     case 6:
-        countField = ((data[bytePos] & 3) << 2) | (data[bytePos + 1] >> 6);
-        bitPos = 2;
-        ++bytePos;
+        countField = ((Stream_pData[Stream_CurByteIndex] & 3) << 2) | (Stream_pData[Stream_CurByteIndex + 1] >> 6);
+        Stream_CurBitIndex = 2;
+        ++Stream_CurByteIndex;
         break;
     case 7:
-        countField = ((data[bytePos] & 1) << 3) | (data[bytePos + 1] >> 5);
-        bitPos = 3;
-        ++bytePos;
+        countField = ((Stream_pData[Stream_CurByteIndex] & 1) << 3) | (Stream_pData[Stream_CurByteIndex + 1] >> 5);
+        Stream_CurBitIndex = 3;
+        ++Stream_CurByteIndex;
         break;
     default:
         countField = 0;
@@ -2297,13 +2297,13 @@ int SwfShapeDecoder::Scaleform_GFx_SwfShapeDecoder_ReadEdge(Edge* edge)
     }
     else
     {
-        uint32_t pos = bitPos;
-        uint32_t vertical = (1 << (7 - pos)) & data[bytePos];
-        bitPos = pos + 1;
-        if (bitPos >= 8)
+        uint32_t pos = Stream_CurBitIndex;
+        uint32_t vertical = (1 << (7 - pos)) & Stream_pData[Stream_CurByteIndex];
+        Stream_CurBitIndex = pos + 1;
+        if (Stream_CurBitIndex >= 8)
         {
-            bitPos = 0;
-            ++bytePos;
+            Stream_CurBitIndex = 0;
+            ++Stream_CurByteIndex;
         }
         if (vertical == 0)
             deltaX = ReadSInt(bitCount);
@@ -2311,10 +2311,10 @@ int SwfShapeDecoder::Scaleform_GFx_SwfShapeDecoder_ReadEdge(Edge* edge)
             deltaY = ReadSInt(bitCount);
     }
 
-    edge->Ax = pen->x + deltaX;
-    edge->Ay = pen->y + deltaY;
-    pen->x += deltaX;
-    pen->y += deltaY;
+    edge->Ax = Pos->LastX + deltaX;
+    edge->Ay = Pos->LastY + deltaY;
+    Pos->LastX += deltaX;
+    Pos->LastY += deltaY;
     return Scaleform::Render::Edge_LineTo;
 }
 }   // namespace ns_Scaleform_GFx_SwfShapeDecoder_ReadEdge
@@ -3980,21 +3980,21 @@ struct FillStyleType
     uint64_t unknown008;
 };
 
-struct Object
+struct Scaleform_ArrayBase
 {
-    FillStyleType* elements;
-    uint64_t count;
+    FillStyleType* Data_Data;
+    uint64_t Data_Size;
 };
 
-extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_259(Object* object, Object* other, uint64_t count);
+extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_259(Scaleform_ArrayBase* object, Scaleform_ArrayBase* other, uint64_t count);
 
-void Scaleform_ArrayBase_Resize_FillStyleType(Object* object, uint64_t newSize)
+void Scaleform_ArrayBase_Resize_FillStyleType(Scaleform_ArrayBase* object, uint64_t newSize)
 {
-    uint64_t oldCount = object->count;
+    uint64_t oldCount = object->Data_Size;
     Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_259(object, object, newSize);
     if (newSize > oldCount)
     {
-        FillStyleType* element = object->elements + oldCount;
+        FillStyleType* element = object->Data_Data + oldCount;
         uint64_t remaining = newSize - oldCount;
         while (remaining != 0)
         {
@@ -4016,21 +4016,21 @@ struct StrokeStyleType
     uint64_t pDashes;
 };
 
-struct ElementArray
+struct Scaleform_ArrayBase
 {
-    StrokeStyleType* elements;
-    uint64_t count;
+    StrokeStyleType* Data_Data;
+    uint64_t Data_Size;
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_259(ElementArray* array, ElementArray* other, uint64_t count);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_259(Scaleform_ArrayBase* array, Scaleform_ArrayBase* other, uint64_t count);
 
-void Scaleform_ArrayBase_Resize_StrokeStyleType_259(ElementArray* array, uint64_t newSize)
+void Scaleform_ArrayBase_Resize_StrokeStyleType_259(Scaleform_ArrayBase* array, uint64_t newSize)
 {
-    uint64_t oldCount = array->count;
+    uint64_t oldCount = array->Data_Size;
     Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_259(array, array, newSize);
     if (newSize <= oldCount)
         return;
-    StrokeStyleType* element = array->elements + oldCount;
+    StrokeStyleType* element = array->Data_Data + oldCount;
     uint64_t remaining = newSize - oldCount;
     while (remaining != 0)
     {
@@ -4051,14 +4051,14 @@ namespace ns_Scaleform_ArrayData_Resize_FillStyleType_259 {
 struct FillStyleType
 {
     uint64_t key;
-    void* value;  // 0x08
+    void* pFill;  // 0x08
 
-    FillStyleType() : value(0) {}
+    FillStyleType() : pFill(0) {}
 };
 
-struct PairArrayData;
+struct Scaleform_ArrayData;
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_259(PairArrayData* array, const void* heapAddress, size_t newSize);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_259(Scaleform_ArrayData* array, const void* heapAddress, size_t newSize);
 
 // Constructs count default entries at items.
 inline void ConstructEntries(FillStyleType* items, size_t count)
@@ -4068,21 +4068,21 @@ inline void ConstructEntries(FillStyleType* items, size_t count)
 }
 
 // Scaleform-style array storage: data, size, policy.
-struct PairArrayData
+struct Scaleform_ArrayData
 {
-    FillStyleType* data;  // 0x00
-    size_t size;      // 0x08
+    FillStyleType* Data;  // 0x00
+    size_t Size;      // 0x08
 
     void Scaleform_ArrayData_Resize_FillStyleType_259(size_t newSize);
 };
 
 // Resizes the storage and default-constructs any entries added at the end.
-void PairArrayData::Scaleform_ArrayData_Resize_FillStyleType_259(size_t newSize)
+void Scaleform_ArrayData::Scaleform_ArrayData_Resize_FillStyleType_259(size_t newSize)
 {
-    size_t oldSize = size;
+    size_t oldSize = Size;
     Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_259(this, this, newSize);
     if (newSize > oldSize)
-        ConstructEntries(data + oldSize, newSize - oldSize);
+        ConstructEntries(Data + oldSize, newSize - oldSize);
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_FillStyleType_259
 
@@ -4095,28 +4095,28 @@ struct StrokeStyleType
     uint64_t key;
     uint64_t value;
     uint64_t flags;
-    EntryResource* name;
-    EntryResource* payload;
+    EntryResource* pFill;
+    EntryResource* pDashes;
 
-    StrokeStyleType() : name(0), payload(0) {}
+    StrokeStyleType() : pFill(0), pDashes(0) {}
 };
 
-struct EntryArray
+struct Scaleform_ArrayData
 {
-    StrokeStyleType* entries;
-    size_t count;
-    size_t capacity;
+    StrokeStyleType* Data;
+    size_t Size;
+    size_t Policy;
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_259(EntryArray* array, EntryArray* allocator, size_t count);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_259(Scaleform_ArrayData* array, Scaleform_ArrayData* allocator, size_t count);
 
-void Scaleform_ArrayData_Resize_StrokeStyleType_259(EntryArray* array, size_t newSize)
+void Scaleform_ArrayData_Resize_StrokeStyleType_259(Scaleform_ArrayData* array, size_t newSize)
 {
-    const size_t oldCount = array->count;
+    const size_t oldCount = array->Size;
     Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_259(array, array, newSize);
     if (newSize > oldCount)
     {
-        StrokeStyleType* entry = &array->entries[oldCount];
+        StrokeStyleType* entry = &array->Data[oldCount];
         for (size_t remaining = newSize - oldCount; remaining; --remaining, ++entry)
             new (entry) StrokeStyleType;
     }

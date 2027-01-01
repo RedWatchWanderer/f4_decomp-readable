@@ -104,9 +104,9 @@ public:
     class InfoTree;
     // The topic's flags and type.  src: PC_PDB_2019 (struct name); layout src: reasoned
     struct DIALOGUE_DATA {
-        uint8_t ucFlags;
-        uint8_t ucType;
-        uint16_t usSubtype;
+        uint8_t cFlags;
+        uint8_t type;
+        uint16_t iSubtype;
     } m_Data;
     unsigned int m_uiPriorityAndJournalIndex;
     BGSDialogueBranch* pOwnerBranch;
@@ -125,7 +125,7 @@ TESTopic::TESTopic(DIALOGUE_TYPE type)
       uiTopicInfoAllocSize(0), uiFirstFileOffset(0)
 {
     memset(&m_Data, 0, sizeof(m_Data));
-    m_Data.ucType = (uint8_t)type;
+    m_Data.type = (uint8_t)type;
     m_uiPriorityAndJournalIndex = 0x32000000;
     formType = 0x4e;
 }
@@ -338,11 +338,11 @@ struct BGSVoiceType;
 
 
 struct DialogueResponse {
-    BSFixedStringCS text;
+    BSFixedStringCS cText;
     char responseData[0x18 - sizeof(BSFixedStringCS)];
-    BSFixedString voiceFile;
+    BSFixedString strVoice;
     char tailData[0x39 - 0x20];
-    bool isPlayerAddress;
+    bool bSoundLip;
     char endPad[0x40 - 0x3a];
 };
 
@@ -352,10 +352,10 @@ public:
     ~DialogueItem();
     const DialogueItem& operator=(DialogueItem&& arOther);
 
-    DialogueResponse** responsesData;
-    uint32_t responsesCapacity;
+    DialogueResponse** lResponses_pBuffer;
+    uint32_t lResponses_iAllocSize;
     uint32_t responsesSize;
-    uint32_t responsesPad;
+    uint32_t lResponses_iSize;
     TESTopicInfo* pInfo;
     TESTopic* pTopic;
     TESQuest* pQuest;
@@ -468,7 +468,7 @@ static inline void* AllocateDialogueMemory(size_t size) {
 
 static inline void SetResponseText(DialogueResponse* apResponse, const BSFixedStringCS& arText) {
     BSFixedStringCS tempText;
-    BSFixedStringCS_operator_assign(&apResponse->text, *BSFixedStringCS_ctor_2(&tempText, arText));
+    BSFixedStringCS_operator_assign(&apResponse->cText, *BSFixedStringCS_ctor_2(&tempText, arText));
     BSFixedStringCS_dtor(&tempText);
 }
 
@@ -550,8 +550,8 @@ bool TESTopic::InitDialogueItem(
         void* mem = AllocateDialogueMemory(sizeof(DialogueResponse));
         DialogueResponse* response = mem ? DialogueResponse_ctor(mem) : 0;
         SetResponseText(response, outdisplayname);
-        BSFixedString_operator_assign(&response->voiceFile, outvoicefilename);
-        response->isPlayerAddress = true;
+        BSFixedString_operator_assign(&response->strVoice, outvoicefilename);
+        response->bSoundLip = true;
         DialogueItem_InsertResponse(&arOutItem, response);
 
         if (bAddPrefix && bUseSeparatePlayerAddressTitle_uValue_str) {
@@ -578,8 +578,8 @@ bool TESTopic::InitDialogueItem(
             void* mem2 = operator_new(sizeof(DialogueResponse));
             DialogueResponse* response2 = mem2 ? DialogueResponse_ctor(mem2) : 0;
             SetResponseText(response2, outdisplayname);
-            BSFixedString_operator_assign(&response2->voiceFile, outvoicefilename);
-            response2->isPlayerAddress = true;
+            BSFixedString_operator_assign(&response2->strVoice, outvoicefilename);
+            response2->bSoundLip = true;
             DialogueItem_InsertResponse(&arOutItem, response2);
         }
 
@@ -753,7 +753,7 @@ class BSFixedString
 public:
     BSFixedString(const char* text);
     ~BSFixedString();
-    void* data;
+    void* pData;
 };
 
 void BSFixedString_operator_assign(BSFixedString* target, const BSFixedString& value); // assign
@@ -763,15 +763,15 @@ struct TESTopic
     bool TESTopic_SetFormEditorID(const char* name);
 
     uint8_t       unk00[0x70];
-    BSFixedString name; // 0x70
+    BSFixedString cFormEditorID; // 0x70
 };
 
 // Sets the name; true when it was already that name.
 bool TESTopic::TESTopic_SetFormEditorID(const char* apEditorID)
 {
     BSFixedString newstring(apEditorID);
-    bool same = name.data == newstring.data;
-    BSFixedString_operator_assign(&name, newstring);
+    bool same = cFormEditorID.pData == newstring.pData;
+    BSFixedString_operator_assign(&cFormEditorID, newstring);
     return same;
 }
 }   // namespace ns_TESTopic_SetFormEditorID
@@ -1034,8 +1034,8 @@ typedef BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32> TopicInfoAr
 class TESTopic : public TESForm, public TESFullName {
   public:
     struct InfoTreeNode {
-        unsigned short usNext;
-        unsigned short usFirstChild;
+        unsigned short Roots_usLeft;
+        unsigned short Roots_usRight;
     };
     class InfoTree {
       public:
@@ -1071,9 +1071,9 @@ TESTopicInfo *TESTopic::GetMatchingInfoHelper(TESQuest *apQuest, bool &abDisposi
     TESTopicInfo *pResult = 0;
     unsigned short usIndex;
     if (apAllowedInfoGroup)
-        usIndex = pInfoTree->Nodes[apAllowedInfoGroup->iInfoIndex].usFirstChild;
+        usIndex = pInfoTree->Nodes[apAllowedInfoGroup->iInfoIndex].Roots_usRight;
     else
-        usIndex = pInfoTree->Root.usFirstChild;
+        usIndex = pInfoTree->Root.Roots_usRight;
     if (usIndex != 0xffff) {
 
         TopicInfoArena matchingInfoA;
@@ -1137,7 +1137,7 @@ TESTopicInfo *TESTopic::GetMatchingInfoHelper(TESQuest *apQuest, bool &abDisposi
                 }
             }
             if (!bDone)
-                usIndex = pInfoTree->Nodes[usIndex].usNext;
+                usIndex = pInfoTree->Nodes[usIndex].Roots_usLeft;
         } while (!bDone && usIndex != 0xffff);
 
         if ((m_Data.cFlags & 1) || (apAllowedInfoGroup && apAllowedInfoGroup->GetInfoFlagClear(11))) {
@@ -1210,42 +1210,42 @@ public:
     }
   };
   Allocator allocator;
-  Chunk *head, **tailLink, *tail, *freeBlocks;
-  T *write, *read;
-  unsigned count;
+  Chunk *pHead, **ppTail, *tail, *pAvail;
+  T *pCurrAddPos, *pCurrHeadPos;
+  unsigned Size;
   BSTObjectArena()
-      : head(0), tailLink(&head), tail(0), freeBlocks(0), write(0), read(0), count(0) {}
+      : pHead(0), ppTail(&pHead), tail(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
   ~BSTObjectArena();
   __forceinline void Push(T value) {
-    if (!tail || write == tail->entries + N) {
-      Chunk *page = freeBlocks;
+    if (!tail || pCurrAddPos == tail->entries + N) {
+      Chunk *page = pAvail;
       if (page)
-        freeBlocks = page->next;
+        pAvail = page->next;
       else
         page = static_cast<Chunk *>(allocator.Allocate(sizeof(Chunk)));
       if (page) {
         page->next = 0;
-        *tailLink = page;
-        tailLink = &page->next;
+        *ppTail = page;
+        ppTail = &page->next;
         tail = page;
       } else
         tail = 0;
-      write = reinterpret_cast<T *>(tail);
-      if (!read)
-        read = write;
+      pCurrAddPos = reinterpret_cast<T *>(tail);
+      if (!pCurrHeadPos)
+        pCurrHeadPos = pCurrAddPos;
     }
-    T *slot = write++;
-    ++count;
+    T *slot = pCurrAddPos++;
+    ++Size;
     if (slot)
       new (slot) T(value);
   }
   Iterator end() const {
-    T *limit = write;
+    T *limit = pCurrAddPos;
     if (tail && limit >= tail->entries + N && tail->next)
       limit = tail->next->entries;
     return Iterator(limit, 0);
   }
-  Iterator begin() const { return read == write ? end() : Iterator(head ? read : 0, head); }
+  Iterator begin() const { return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? pCurrHeadPos : 0, pHead); }
 };
 
 extern const void *BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -1269,7 +1269,7 @@ typedef BSTArray<TESTopicInfo *, BSTArrayHeapAllocator> InfoArray;
 class TESTopicInfo {
 public:
   char formBase[16];
-  unsigned formFlags;
+  unsigned iFormFlags;
   char topicData[20];
   class TESGlobal *pResetGlobal;
   char infoData[16];
@@ -1284,7 +1284,7 @@ public:
   void ClearChildInfoSaidData();
   bool CheckCondition(bool &, TESObjectREFR *, TESObjectREFR *);
   bool CanRepeatChildren() const { return ((~(m_Data.flags >> 11)) & 1) != 0; }
-  bool IsGroup() const { return (formFlags >> 6) & 1; }
+  bool IsGroup() const { return (iFormFlags >> 6) & 1; }
   bool Flag(unsigned bit) const { return static_cast<unsigned char>(m_Data.flags >> bit) & 1; }
 };
 class PlayerCharacter {
@@ -1301,12 +1301,12 @@ struct TopicSubtype {
 };
 extern TopicSubtype pTopicSubtypeData_0_eType[];
 struct DIALOGUE_DATA {
-  unsigned char flags, category;
-  unsigned short subtype;
+  unsigned char cFlags, type;
+  unsigned short iSubtype;
 };
 class TESTopic {
   struct InfoTree {
-    unsigned short first, children;
+    unsigned short Roots_usLeft, Roots_usRight;
   };
   char form[0x30];
   DIALOGUE_DATA m_Data;
@@ -1326,8 +1326,8 @@ bool TESTopic::GetAllMatchingInfosHelper(InfoArray *apAddToArray, bool &abDispos
                                          TESObjectREFR *apSpeaker, TESObjectREFR *apTarget,
                                          bool abIsConversation, TESTopic *apPreviousTopic,
                                          TESTopicInfo *apAllowedInfoGroup) const {
-  unsigned short index = apAllowedInfoGroup ? pInfoTree[1 + apAllowedInfoGroup->iInfoIndex].children
-                                            : pInfoTree[0].children;
+  unsigned short index = apAllowedInfoGroup ? pInfoTree[1 + apAllowedInfoGroup->iInfoIndex].Roots_usRight
+                                            : pInfoTree[0].Roots_usRight;
   bool done = false;
   if (index != 0xffff) {
     BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32> sayallA;
@@ -1336,7 +1336,7 @@ bool TESTopic::GetAllMatchingInfosHelper(InfoArray *apAddToArray, bool &abDispos
       bool eligible = true;
       bool bDispositionInfoFailure = false;
       if (!info->m_Data.timeUntilReset && !info->pResetGlobal) {
-        if (m_Data.subtype == 2 && pPlayer_2->HasRumorInfo(info))
+        if (m_Data.iSubtype == 2 && pPlayer_2->HasRumorInfo(info))
           eligible = false;
       } else if (pPlayer_2->HasSaidTopicInfo(info))
         eligible = false;
@@ -1364,10 +1364,10 @@ bool TESTopic::GetAllMatchingInfosHelper(InfoArray *apAddToArray, bool &abDispos
         }
         if (eligible) {
           if (abIsConversation ||
-              (apPreviousTopic && !pTopicSubtypeData_0_eType[apPreviousTopic->m_Data.subtype].category))
+              (apPreviousTopic && !pTopicSubtypeData_0_eType[apPreviousTopic->m_Data.iSubtype].category))
             if (info->Flag(5))
               done = true;
-          if ((m_Data.flags & 1) && info->Flag(15))
+          if ((m_Data.cFlags & 1) && info->Flag(15))
             sayallA.Push(info);
           else {
             if (!apAddToArray->size || info->Flag(1) || info->Flag(5))
@@ -1381,9 +1381,9 @@ bool TESTopic::GetAllMatchingInfosHelper(InfoArray *apAddToArray, bool &abDispos
         abDispositionFailure = true;
       if (done)
         break;
-      index = pInfoTree[1 + index].first;
+      index = pInfoTree[1 + index].Roots_usLeft;
     } while (index != 0xffff);
-    if ((m_Data.flags & 1) && !apAddToArray->size) {
+    if ((m_Data.cFlags & 1) && !apAddToArray->size) {
       for (auto info : sayallA) {
         info->m_Data.flags &= 0x7fff;
         apAddToArray->Add(info);

@@ -64,8 +64,8 @@ class NiAVObject : public NiRefObject {
 public:
     void* m_kName;              // 0x10
     NiTimeController* m_spControllers;      // 0x18
-    NiExtraDataContainer* m_spExtraData;        // 0x20
-    NiAVObject* m_pParent;      // 0x28
+    NiExtraDataContainer* pExtra;        // 0x20
+    NiAVObject* m_pkParent;      // 0x28
     NiTransform m_kLocal;       // 0x30
     NiTransform m_kWorld;       // 0x70
 };
@@ -225,7 +225,7 @@ public:
     };
 
     unsigned char unknown0000[0xc0];
-    unsigned int uiFlags;   // 0xc0: src: reasoned (the projectile type bits 0x7f0000)
+    unsigned int Data_iFlags;   // 0xc0: src: reasoned (the projectile type bits 0x7f0000)
 };
 
 class EffectSetting {
@@ -304,15 +304,15 @@ class ProjectileLaunchData {
 public:
     ProjectileLaunchData();
 
-    NiPoint3 kOrigin;                                       // 0x00
-    NiPoint3 kContactNormal;                                // 0x0c
+    NiPoint3 Origin;                                       // 0x00
+    NiPoint3 ContactNormal;                                // 0x0c
     BGSProjectile* pProjectileBase;                         // 0x18
     TESObjectREFR* pShooter;                                // 0x20
     CombatController* pShooterCombatController;                         // 0x28
-    TESForm* pFromWeapon;                                      // 0x30
-    BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spFromWeaponInstance;   // 0x38
+    TESForm* FromWeapon_pObject;                                      // 0x30
+    BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> FromWeapon_spInstanceData;   // 0x38
     TESAmmo* pFromAmmo;                                        // 0x40
-    unsigned int uiEquipIndex;                              // 0x48
+    unsigned int EquipIndex;                              // 0x48
     float fZAngle;                                          // 0x4c
     float fXAngle;                                          // 0x50
     float fYAngle;                                          // 0x54
@@ -338,7 +338,7 @@ void CreateSpellPredictionProjectile(MagicItem& arSpell, MagicSystem::CastingSou
     if (peffect) {
         BGSProjectile* pProjectile = peffect->GetProjectile(bisDualCasting);
         if (pProjectile) {
-            BGSProjectile::BGSProjectileFlags eType = static_cast<BGSProjectile::BGSProjectileFlags>(pProjectile->uiFlags & 0x7f0000);
+            BGSProjectile::BGSProjectileFlags eType = static_cast<BGSProjectile::BGSProjectileFlags>(pProjectile->Data_iFlags & 0x7f0000);
             if (eType == BGSProjectile::kMissile || eType == BGSProjectile::kBeam) {
                 ProjectileLaunchData data;
                 data.pProjectileBase = pProjectile;
@@ -357,10 +357,10 @@ void CreateSpellPredictionProjectile(MagicItem& arSpell, MagicSystem::CastingSou
                     pMagicNode = pCaster->GetMagicNode();
                 }
                 if (pMagicNode) {
-                    data.kOrigin = pMagicNode->m_kWorld.m_Translate;
+                    data.Origin = pMagicNode->m_kWorld.m_Translate;
                 } else {
-                    data.kOrigin = pPlayer->data.Location;
-                    data.kOrigin.z += (pPlayer->GetBoundMax().z - pPlayer->GetBoundMin().z) * 0.7f;
+                    data.Origin = pPlayer->data.Location;
+                    data.Origin.z += (pPlayer->GetBoundMax().z - pPlayer->GetBoundMin().z) * 0.7f;
                 }
 
                 TESRace* pRace = pPlayer->pRace;

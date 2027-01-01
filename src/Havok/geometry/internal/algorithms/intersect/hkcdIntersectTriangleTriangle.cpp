@@ -65,23 +65,23 @@ unsigned int hkcdIntersectTriangleTriangle(const hkVector4f (&triangleA)[3],cons
 
 // @f4 0x1419ecff0  Havok/geometry/internal/algorithms/intersect/hkcdIntersectTriangleTriangle.cpp:63
 namespace ns_updateIntersection {
-struct TriangleSpan {
-  hkVector4f min, max;
-  __forceinline TriangleSpan(const hkVector4f &d0, const hkVector4f &d1,
+struct hkcdInterval4 {
+  hkVector4f m_min, m_max;
+  __forceinline hkcdInterval4(const hkVector4f &d0, const hkVector4f &d1,
                              const hkVector4f &d2, const hkVector4f &d3,
                              const hkVector4f *tri) {
     hkVector4f a, b, c;
     hkVector4fUtil::dot3_1vs4(tri[0], d0, d1, d2, d3, a);
     hkVector4fUtil::dot3_1vs4(tri[1], d0, d1, d2, d3, b);
     hkVector4fUtil::dot3_1vs4(tri[2], d0, d1, d2, d3, c);
-    min.setMin(a, b);
-    max.setMax(a, b);
-    min.setMin(min, c);
-    max.setMax(max, c);
+    m_min.setMin(a, b);
+    m_max.setMax(a, b);
+    m_min.setMin(m_min, c);
+    m_max.setMax(m_max, c);
   }
-  hkVector4fComparison intersect(const TriangleSpan &b) const {
+  hkVector4fComparison intersect(const hkcdInterval4 &b) const {
     hkVector4fComparison cmp;
-    cmp.setAnd(min.lessEqual(b.max), b.min.lessEqual(max));
+    cmp.setAnd(m_min.lessEqual(b.m_max), b.m_min.lessEqual(m_max));
     return cmp;
   }
 };
@@ -90,7 +90,7 @@ void updateIntersection(const hkVector4f &d0, const hkVector4f &d1,
                         const hkVector4f &d2, const hkVector4f &d3,
                         const hkVector4f *triA, const hkVector4f *triB,
                         hkVector4fComparison &cmpInOut) {
-  TriangleSpan spanA(d0, d1, d2, d3, triA), spanB(d0, d1, d2, d3, triB);
+  hkcdInterval4 spanA(d0, d1, d2, d3, triA), spanB(d0, d1, d2, d3, triB);
   cmpInOut.setAnd(cmpInOut, spanA.intersect(spanB));
 }
 }   // namespace ns_updateIntersection

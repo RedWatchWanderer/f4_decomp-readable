@@ -132,25 +132,25 @@ class TESRace {
 public:
     float GetChatterMinValue() const;
     float GetChatterMaxValue() const;
-    bool TestDataFlag(unsigned int auiBit) const { return ((uiDataFlags >> auiBit) & 1) != 0; }
-    bool TestDataFlag2(unsigned int auiBit) const { return ((uiDataFlags2 >> auiBit) & 1) != 0; }
+    bool TestDataFlag(unsigned int auiBit) const { return ((Data_iFlags >> auiBit) & 1) != 0; }
+    bool TestDataFlag2(unsigned int auiBit) const { return ((Data_uiFlags2 >> auiBit) & 1) != 0; }
     char pad000[0x1a0];
-    unsigned int uiDataFlags;    // 0x1a0
+    unsigned int Data_iFlags;    // 0x1a0
     char pad1a4[0x1d8 - 0x1a4];
-    unsigned int uiDataFlags2;   // 0x1d8
+    unsigned int Data_uiFlags2;   // 0x1d8
 };
 
 class TESNPC {
 public:
-    bool TestActorBaseFlag(unsigned int auiBit) const { return ((uiActorBaseFlags >> auiBit) & 1) != 0; }
+    bool TestActorBaseFlag(unsigned int auiBit) const { return ((actorData_iActorBaseFlags >> auiBit) & 1) != 0; }
     char pad000[0x70];
-    unsigned int uiActorBaseFlags;   // 0x70
+    unsigned int actorData_iActorBaseFlags;   // 0x70
 };
 
 class TESPackage {
 public:
     char pad000[0x24];
-    unsigned char ePackageType;   // 0x24
+    unsigned char PackData_cPackType;   // 0x24
 };
 
 
@@ -363,7 +363,7 @@ void AIProcess::CheckForGreetingIdleChatter(Actor* apActor)
             pHigh->fIdleChatterTimer = CalcRandomIdleChatterTime(apActor);
         }
     }
-    if (pPackage && (pPackage->ePackageType == 0x22 || pPackage->ePackageType == 0x23)) {
+    if (pPackage && (pPackage->PackData_cPackType == 0x22 || pPackage->PackData_cPackType == 0x23)) {
         return;
     }
     bInCombat = !apActor->pRace->TestDataFlag2(8) && (pPlayer->IsInCombat() || apActor->IsInCombat() || apActor->IsFleeing());
@@ -421,7 +421,7 @@ void AIProcess::CheckForGreetingIdleChatter(Actor* apActor)
     } else {
         if (!bnoIdleChatter && !bwaitingtoidlechatter && !(pPlayer->ucFlagsE02 & 1) && bInChatterRange && !Main_iSceneIsComplex
             && !apActor->ShouldSkipFallOutBehavior(FALLOUT_BEHAVIOR_IDLE_CHATTER) && pHigh->fIdleChatterTimer <= 0.0f
-            && !AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this) && !apActor->IsAlarmed() && (!pPackage || pPackage->ePackageType == 0x12)) {
+            && !AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this) && !apActor->IsAlarmed() && (!pPackage || pPackage->PackData_cPackType == 0x12)) {
             ProcessLists::GetSingleton()->InsertIdleChatterActorList(apActor->GetActorHandle());
             pHigh->fIdleChatterTimer = 3.402823466e+38f;
         }
@@ -442,13 +442,13 @@ public:
   TESAIForm ai;
 };
 struct DetectionEvent {
-  unsigned soundLevel;
-  NiPoint3 location;
-  float timeStamp;
+  unsigned iActionValue;
+  NiPoint3 Location;
+  float fTimeStamp;
 };
 struct HighProcessData {
   char processState[0x4b8];
-  DetectionEvent *detectionEvent;
+  DetectionEvent *pActorsGeneratedDetectionEvent;
 };
 class AIProcess {
 public:
@@ -477,7 +477,7 @@ public:
 };
 extern int Actor_GetActorAggression(Actor *);
 struct ProjectileHandle {
-  void *ptr;
+  void *m_pObject;
 };
 
 
@@ -530,12 +530,12 @@ void AIProcess::ComputeIsAggroRadiusViolated(Actor *apActor) {
   if (faggroRadius > 0.0f) {
     bool bviolated = false;
     HighProcessData *high = pPlayer_2->pCurrentProcess->pHigh;
-    DetectionEvent *event = high ? high->detectionEvent : 0;
-    if (event && AITimer_fTimer - event->timeStamp < 0.1f) {
-      NiPoint3 offset = event->location - apActor->position;
+    DetectionEvent *event = high ? high->pActorsGeneratedDetectionEvent : 0;
+    if (event && AITimer_fTimer - event->fTimeStamp < 0.1f) {
+      NiPoint3 offset = event->Location - apActor->position;
       if (offset.x * offset.x + offset.y * offset.y + offset.z * offset.z <
           faggroRadius * faggroRadius) {
-        apActor->ForceDetectEvent(*pPlayer_2, kAggroEvent, event->location);
+        apActor->ForceDetectEvent(*pPlayer_2, kAggroEvent, event->Location);
         bviolated = true;
       }
     }
@@ -938,7 +938,7 @@ public:
 
     Actor* IsActor();
 
-    uint8_t DoGetNumericID[0x8];
+    uint8_t SourceFiles[0x8];
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -1765,8 +1765,8 @@ public:
     void *packageMethods[76];
     bool (*InLocation)(TESPackage *, Actor *, bool);
   };
-  unsigned packageFlags;
-  unsigned char type;
+  unsigned PackData_iPackFlags;
+  unsigned char PackData_cPackType;
   bool InLocation(Actor *actor) {
     return (*reinterpret_cast<Methods **>(this))
         ->InLocation(this, actor, false);
@@ -1774,7 +1774,7 @@ public:
 };
 class Crime {
 public:
-  unsigned id, ecrime;
+  unsigned iRefCount, ecrime;
   char details[0x74 - 8];
   bool bProcessed;
   ~Crime();
@@ -1790,9 +1790,9 @@ struct HighProcessData {
   char movement[0x344 - 0x2d0];
   float fDistanceSqFromPlayer;
   char proximity[0x3dc - 0x348];
-  float idleTimer;
+  float fGreetingTimer;
   char idleData[0x578 - 0x3e0];
-  bool dialogueIdle;
+  bool bActivateAnim;
 };
 class AIProcess {
   MiddleLowProcessData* pMiddleLow;
@@ -1809,21 +1809,21 @@ private:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
+  T *m_pObject;
   void Set(T *value) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         value->IncRefCount();
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->ReleaseHandleRef();
     }
   }
-  NiPointer() : ptr(0) {}
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    if (ptr)
-      ptr->ReleaseHandleRef();
+    if (m_pObject)
+      m_pObject->ReleaseHandleRef();
   }
 };
 extern Actor *pPlayer_2;
@@ -1862,13 +1862,13 @@ public:
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) ||
           ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) !=
+          (static_cast<unsigned>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) !=
               index) {
         aHandle.value = 0;
         spSmartPointerOut.Set(0);
       }
     }
-    return spSmartPointerOut.ptr != 0;
+    return spSmartPointerOut.m_pObject != 0;
   }
 };
 extern bool AIProcess_StopCurrentIdle(AIProcess *, Actor &, bool, bool);
@@ -1898,9 +1898,9 @@ void AIProcess::ProcessTakeBackItem_High(Actor *apActor) {
                                   HandleManager>::GetSmartPointer(hTarget,
                                                                   sptarget);
   Actor *target = 0;
-  if (sptarget.ptr) {
-    target = sptarget.ptr->cFormType == 0x41
-                 ? static_cast<Actor *>(sptarget.ptr)
+  if (sptarget.m_pObject) {
+    target = sptarget.m_pObject->cFormType == 0x41
+                 ? static_cast<Actor *>(sptarget.m_pObject)
                  : 0;
   } else {
     SetTarget(apActor, ObjectHandle(hPlayer_2));
@@ -1937,7 +1937,7 @@ void AIProcess::ProcessTakeBackItem_High(Actor *apActor) {
     Actor *player = pPlayer_2;
     ActorHandle handle = GetDialogueHandle(player);
     apActor->hDialogueItemTarget = handle.value;
-    pHigh->dialogueIdle = true;
+    pHigh->bActivateAnim = true;
     AIProcess_StopCurrentIdle(this, *apActor, false, true);
     if (!IMovementState_RequestedMoving(&apActor->movement)) {
       AIProcess_SetCurrentActionComplete(this, true);
@@ -1955,7 +1955,7 @@ void AIProcess::ProcessTakeBackItem_High(Actor *apActor) {
             container = apActor;
           TESObjectREFR_RemoveStolenItems(target, container);
           if (pHigh)
-            pHigh->idleTimer = fAIForceGreetingTimer_uValue_str;
+            pHigh->fGreetingTimer = fAIForceGreetingTimer_uValue_str;
           if (list->m_pkNext || list->m_item) {
             CrimeList *current = list;
             CrimeList *previous = current;
@@ -1996,7 +1996,7 @@ void AIProcess::ProcessTakeBackItem_High(Actor *apActor) {
     }
   } else {
     TESPackage *ppack = ExtraDataList_GetPackageExtra(apActor->spExtraList);
-    if (ppack && ppack->type == 4) {
+    if (ppack && ppack->PackData_cPackType == 4) {
       SetTarget(apActor, target->GetHandle());
       AIProcess_ProcessFollow(this, apActor, false, -1, false);
     } else

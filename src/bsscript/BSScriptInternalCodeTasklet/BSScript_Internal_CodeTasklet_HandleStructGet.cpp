@@ -33,22 +33,22 @@ inline MemoryManager& GetMemoryManager()
 template <class T, class R>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : m_ptr(0) {}
-    BSTSmartPointer(const BSTSmartPointer& kOther) : m_ptr(kOther.m_ptr)
+    BSTSmartPointer() : pPtr(0) {}
+    BSTSmartPointer(const BSTSmartPointer& kOther) : pPtr(kOther.pPtr)
     {
-        if (m_ptr)
-            _InterlockedIncrement(&m_ptr->uiRefCount);
+        if (pPtr)
+            _InterlockedIncrement(&pPtr->uiRefCount);
     }
     ~BSTSmartPointer()
     {
-        T* ptr = m_ptr;
+        T* ptr = pPtr;
         if (ptr && _InterlockedDecrement(&ptr->uiRefCount) == 0) {
             ptr->~T();
             GetMemoryManager().Deallocate(ptr, false);
         }
     }
 
-    T* m_ptr;
+    T* pPtr;
 };
 
 namespace BSScript {
@@ -60,7 +60,7 @@ public:
     ~Struct();
 
     volatile long uiRefCount;
-    BSSpinLock kLock;
+    BSSpinLock StructLock;
 };
 
 class TypeInfo {
@@ -140,21 +140,21 @@ public:
     void Init()
     {
         kType = None;
-        val.lo = 0;
-        memset(&val, 0, sizeof(val));
+        cValBuffer.lo = 0;
+        memset(&cValBuffer, 0, sizeof(cValBuffer));
     }
 
     void Destroy()
     {
         if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == TypeName)
-            reinterpret_cast<BSFixedString*>(&val)->~BSFixedString();
+            reinterpret_cast<BSFixedString*>(&cValBuffer)->~BSFixedString();
     }
 
     void GetStringLiteral(BSFixedString& arOut) const;
     static unsigned char ReadBitStream(Argument& arArg, BSBitReader& arStream, unsigned int auiLocalVarBits, unsigned int auiMemberVarBits);
 
     Type kType;
-    ValUnion val;
+    ValUnion cValBuffer;
 };
 #pragma pack(pop)
 
@@ -207,7 +207,7 @@ public:
 class CodeTasklet : public IFuncCallQuery {
 public:
     unsigned char pad10[0x10];
-    ErrorLogger* pkErrorLogger;
+    ErrorLogger* rkErrorLogger;
     unsigned char pad28[0x15];
     unsigned char ubLocalVarBitCount;
     unsigned char ubMemberVarBitCount;
@@ -250,15 +250,15 @@ void BSScript::Internal::CodeTasklet::HandleStructGet(BSBitReader& arArgStream)
                 if (GetStructVariable(*pStruct, *reinterpret_cast<BSFixedString*>(&svarName.svarNameBuf), pmemberVar)) {
                     if (pmemberVar != 0) {
                         ::BSTSmartPointer<Struct> pstruct(pStruct->AsStructReference());
-                        pstruct.m_ptr->kLock.Lock();
+                        pstruct.pPtr->StructLock.Lock();
                         CastAndSetVariable(svarName.args.destVarArg, *pmemberVar);
-                        if (pstruct.m_ptr != 0)
-                            pstruct.m_ptr->kLock.Unlock();
+                        if (pstruct.pPtr != 0)
+                            pstruct.pPtr->StructLock.Unlock();
                     }
                 }
                 reinterpret_cast<BSFixedString*>(&svarName.svarNameBuf)->~BSFixedString();
             } else {
-                ErrorLogger* pLogger = pkErrorLogger;
+                ErrorLogger* pLogger = rkErrorLogger;
                 svarName.pCap = this;
                 ::new (&svarName.kMsg) ICachedErrorMessage();
                 svarName.kMsg.vtable = BSScript_Internal_CachedErrorMessageImpl_lambda_3ec8a23c_vftable;

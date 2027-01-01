@@ -23,11 +23,11 @@ public:
 class NiColorKey
 {
 public:
-    NiColorKey() : m_fTime(-1.0f), m_kColor(0.0f, 0.0f, 0.0f, 0.0f) {}
+    NiColorKey() : m_fTime(-1.0f), m_Color(0.0f, 0.0f, 0.0f, 0.0f) {}
     ~NiColorKey() {}
 
     float m_fTime;      // 0x00
-    NiColorA m_kColor;  // 0x04
+    NiColorA m_Color;  // 0x04
 };
 
 class NiAnimationKey
@@ -58,16 +58,16 @@ public:
     {
         m_uiNumKeys = 0;
         m_pkKeys = 0;
-        m_uiNumKeysAllocated = 0;
-        m_bAnimatable = false;
+        m_eType = 0;
+        m_ucKeySize = false;
     }
 
     void ReplaceAnim(NiColorKey* apKeys, unsigned int auiNumKeys, NiAnimationKey::KeyType aeType);
 
     unsigned int m_uiNumKeys;           // 0x10
     NiColorKey* m_pkKeys;               // 0x18
-    unsigned int m_uiNumKeysAllocated;  // 0x20
-    bool m_bAnimatable;                 // 0x24
+    unsigned int m_eType;  // 0x20
+    bool m_ucKeySize;                 // 0x24
 };
 
 class NiKeyBasedInterpolator
@@ -85,7 +85,7 @@ public:
     NiColorInterpolator(NiColorData* apData);
 
     NiColorA m_kColorValue;         // 0x18
-    NiColorData* m_pColorData;      // 0x28
+    NiColorData* m_spColorData;      // 0x28
     unsigned int m_uiLastIdx;       // 0x30
 };
 
@@ -103,7 +103,7 @@ public:
     AutoScrapBuffer(unsigned long long auiSize, unsigned long long auiAlign);
     ~AutoScrapBuffer();
 
-    void* pBuffer;      // 0x00
+    void* pPtr;      // 0x00
 };
 } // namespace MemoryManager
 
@@ -132,14 +132,14 @@ inline void* operator new[](size_t size)
 NiColorInterpolator* LoadChunkColor(TESFile* apFile, unsigned int& auiSize, bool banimatable, const NiColorA& aDefault)
 {
     MemoryManager::AutoScrapBuffer scrap(auiSize * sizeof(NiColorKey), 8);
-    apFile->GetChunkData(scrap.pBuffer, auiSize * sizeof(NiColorKey));
+    apFile->GetChunkData(scrap.pPtr, auiSize * sizeof(NiColorKey));
 
     if (banimatable)
     {
         if (auiSize == 2)
         {
-            NiColorKey* pkLoaded = (NiColorKey*)scrap.pBuffer;
-            if (aDefault == pkLoaded[0].m_kColor && aDefault == pkLoaded[1].m_kColor)
+            NiColorKey* pkLoaded = (NiColorKey*)scrap.pPtr;
+            if (aDefault == pkLoaded[0].m_Color && aDefault == pkLoaded[1].m_Color)
                 auiSize = 0;
         }
     }
@@ -152,7 +152,7 @@ NiColorInterpolator* LoadChunkColor(TESFile* apFile, unsigned int& auiSize, bool
     if (auiSize)
     {
         NiColorKey* pkKeys = new NiColorKey[auiSize];
-        memcpy_s(pkKeys, auiSize * sizeof(NiColorKey), scrap.pBuffer, auiSize * sizeof(NiColorKey));
+        memcpy_s(pkKeys, auiSize * sizeof(NiColorKey), scrap.pPtr, auiSize * sizeof(NiColorKey));
 
         NiColorData* pkData = new NiColorData();
         pkData->ReplaceAnim(pkKeys, auiSize, NiAnimationKey::COLOR_KEY);

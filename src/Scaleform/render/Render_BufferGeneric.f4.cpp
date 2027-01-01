@@ -200,9 +200,9 @@ class DepthStencilSurface : public RefCountVImpl {};
 // The nonvirtual release call binds to this copy of the implementation.
 extern void Scaleform_RefCountImpl_Release(void* self);
 struct SurfaceRef {
-    DepthStencilSurface* ptr;
-    SurfaceRef(DepthStencilSurface* p) : ptr(p) {}
-    ~SurfaceRef() { if (ptr) Scaleform_RefCountImpl_Release(ptr); }
+    DepthStencilSurface* pObject;
+    SurfaceRef(DepthStencilSurface* p) : pObject(p) {}
+    ~SurfaceRef() { if (pObject) Scaleform_RefCountImpl_Release(pObject); }
 };
 struct TextureManager {
     struct Methods {
@@ -320,12 +320,12 @@ Render::DepthStencilBuffer* RenderBufferManager::CreateDepthStencilBuffer(const 
     case Allocate:
         SurfaceRef surface(pTextureManager->methods->CreateDepthStencilSurface(
             pTextureManager, roundedSize, 0));
-        if (surface.ptr) {
+        if (surface.pObject) {
             unsigned stat = 72;
             void* memory = Scaleform_Memory_pGlobalHeap->methods->AllocAutoHeap(Scaleform_Memory_pGlobalHeap, this, sizeof(DepthStencilBuffer), &stat);
             buffer = new (memory) DepthStencilBuffer(this, temporary ? TemporaryDepth : PermanentDepth, roundedSize);
             if (buffer) {
-                Scaleform_Render_RBGenericImpl_DepthStencilBuffer_initSurface(buffer, surface.ptr);
+                Scaleform_Render_RBGenericImpl_DepthStencilBuffer_initSurface(buffer, surface.pObject);
                 if (temporary) {
                     CacheData* item = buffer;
                     item->ListType = InUse;
@@ -849,12 +849,12 @@ namespace Scaleform
             class CacheData : public ListNode<CacheData>
             {
             public:
-                CacheData(Render::RenderBuffer* buffer) : ListNode<CacheData>(), pBuffer(buffer), unk58(0), Format(Image_None), unk60(0) {}
+                CacheData(Render::RenderBuffer* buffer) : ListNode<CacheData>(), pBuffer(buffer), ListType(0), Format(Image_None), DataSize(0) {}
 
                 Render::RenderBuffer* pBuffer;
-                unsigned unk58;
+                unsigned ListType;
                 ImageFormat Format;
-                void* unk60;
+                void* DataSize;
             };
 
             // The game's RenderTarget vftables (three levels) have no symbol-map names,

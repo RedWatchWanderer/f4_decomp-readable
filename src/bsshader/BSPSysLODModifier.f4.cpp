@@ -8,8 +8,8 @@ namespace ns_BSPSysLODModifier_CreateClone {
 // src: checked FO4 clone template; target RTTI identifies BSPSysLODModifier. Field defaults, base constructor/copy bindings and TLS category recovered independently.
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 struct Clone;struct Ctor_NiPSysModifier_ctor{virtual ~Ctor_NiPSysModifier_ctor();void* field8;void* field10;void* field18;void* field20;void* field28;Ctor_NiPSysModifier_ctor();void NiPSysModifier_CopyMembers(Ctor_NiPSysModifier_ctor*,Clone*);};
-struct BSPSysLODModifier:Ctor_NiPSysModifier_ctor{float field30,field34,field38,field3c;BSPSysLODModifier():field30(1.f),field34(1.f),field38(1.f),field3c(1.f){}virtual ~BSPSysLODModifier();BSPSysLODModifier* CreateClone(Clone&);};
-BSPSysLODModifier* BSPSysLODModifier::CreateClone(Clone& kCloning){Tag tag(0x3b);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(BSPSysLODModifier),0,false);BSPSysLODModifier* result=memory?new(memory)BSPSysLODModifier:0;NiPSysModifier_CopyMembers(result,&kCloning);result->field30=field30;result->field34=field34;result->field38=field38;result->field3c=field3c;return result;}
+struct BSPSysLODModifier:Ctor_NiPSysModifier_ctor{float fBeginLODDist,fEndLODDist,fEndEmitScale,fEndSizeScale;BSPSysLODModifier():fBeginLODDist(1.f),fEndLODDist(1.f),fEndEmitScale(1.f),fEndSizeScale(1.f){}virtual ~BSPSysLODModifier();BSPSysLODModifier* CreateClone(Clone&);};
+BSPSysLODModifier* BSPSysLODModifier::CreateClone(Clone& kCloning){Tag tag(0x3b);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(BSPSysLODModifier),0,false);BSPSysLODModifier* result=memory?new(memory)BSPSysLODModifier:0;NiPSysModifier_CopyMembers(result,&kCloning);result->fBeginLODDist=fBeginLODDist;result->fEndLODDist=fEndLODDist;result->fEndEmitScale=fEndEmitScale;result->fEndSizeScale=fEndSizeScale;return result;}
 }   // namespace ns_BSPSysLODModifier_CreateClone
 
 // @f4 0x1428c7e40  bsshader/BSPSysLODModifier.cpp:111
@@ -95,10 +95,10 @@ struct Object
 {
 	void** pVtable;
 	char pad08[0x28];
-	float f30;
-	float f34;
-	float f38;
-	float f3c;
+	float fBeginLODDist;
+	float fEndLODDist;
+	float fEndEmitScale;
+	float fEndSizeScale;
 };
 
 extern void* BSPSysLODModifier_vftable[];
@@ -107,10 +107,10 @@ void NiPSysModifier_ctor_BSFixedString(Object*, const BSFixedString&, unsigned i
 Object* BSPSysLODModifier_ctor_char(Object* apThis, const char* apArg1, float afArg2, float afArg3, float afArg4, float afArg5)
 {
 	NiPSysModifier_ctor_BSFixedString(apThis, BSFixedString(apArg1), 1);
-	apThis->f30 = afArg2;
+	apThis->fBeginLODDist = afArg2;
 	apThis->pVtable = BSPSysLODModifier_vftable;
-	apThis->f34 = afArg3;
-	apThis->f38 = afArg4;
-	apThis->f3c = afArg5;
+	apThis->fEndLODDist = afArg3;
+	apThis->fEndEmitScale = afArg4;
+	apThis->fEndSizeScale = afArg5;
 	return apThis;
 }

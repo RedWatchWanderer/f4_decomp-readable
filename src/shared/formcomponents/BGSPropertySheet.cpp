@@ -68,14 +68,14 @@ struct BGSPropertySheet;
 struct BGSPropertySheet
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    void* pProperties; // +0x8
 };
 
 void BGSTypedFormValuePair_Clear(void*);
 
 void BGSPropertySheet_ClearDataComponent(BGSPropertySheet* apArg1)
 {
-    BGSTypedFormValuePair_Clear(&apArg1->m8);
+    BGSTypedFormValuePair_Clear(&apArg1->pProperties);
 }
 }   // namespace ns_BGSPropertySheet_ClearDataComponent
 
@@ -96,7 +96,7 @@ void BGSPropertySheet_CopyComponent_TESForm(Obj* a, Obj* apCopyFC)
 }
 
 // @f4 0x140054e20  shared/formcomponents/BGSPropertySheet.cpp:87
-struct Arg { char pad[0x2b0]; uint16_t f2b0; };
+struct Arg { char pad[0x2b0]; uint16_t m_currentform_sFormVersion; };
 extern "C" void BGSTypedFormValuePair_Load(void*);
 extern "C" void BGSTypedFormValuePair_ChangeIntToFloat(void*);
 
@@ -106,7 +106,7 @@ void BGSPropertySheet_Load(void* self, Arg* arg)
         return;
     char* p = (char*)self + 8;
     BGSTypedFormValuePair_Load(p);
-    if (arg->f2b0 < 0x5e)
+    if (arg->m_currentform_sFormVersion < 0x5e)
         BGSTypedFormValuePair_ChangeIntToFloat(p);
 }
 

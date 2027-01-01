@@ -361,8 +361,8 @@ public:
     void LoadSoundTagComponent(TESFile* apFile);
 
     uint64_t SourceFiles_pArray;
-    uint32_t formFlags;
-    uint32_t formID;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     uint16_t sInGameFormFlags;
     uint8_t cFormType;
 };
@@ -490,15 +490,15 @@ public:
     static TESForm* GetFormByNumericID(uint32_t formID);
 
 protected:
-    bool IsInitialized() const { return (formFlags >> 3) & 1; }
-    TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
+    bool IsInitialized() const { return (iFormFlags >> 3) & 1; }
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 
 public:
-    FormType GetFormType() const { return static_cast<FormType>(formType); }
+    FormType GetFormType() const { return static_cast<FormType>(cFormType); }
 };
 
 void SetDwordBitAt10Mask8(uint32_t* form, bool initialized);

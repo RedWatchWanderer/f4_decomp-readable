@@ -182,8 +182,8 @@ namespace ByteCode {
     public:
         enum Kind { None = 0, VariableName = 1, StringLiteral = 2, TypeName = 8 };
 
-        Argument() : kind(None) {}
-        void Clear() { memset(&data, 0, sizeof(data)); }
+        Argument() : kType(None) {}
+        void Clear() { memset(&cValBuffer, 0, sizeof(cValBuffer)); }
         Argument& operator=(const Argument&);
         void GetStringLiteral(BSFixedString& arValue) const;
         void GetIntLiteral(int& aiValue) const;
@@ -192,25 +192,25 @@ namespace ByteCode {
 
         ~Argument()
         {
-            if (kind == VariableName || kind == StringLiteral || kind == TypeName)
-                reinterpret_cast<BSFixedString*>(&data)->~BSFixedString();
+            if (kType == VariableName || kType == StringLiteral || kType == TypeName)
+                reinterpret_cast<BSFixedString*>(&cValBuffer)->~BSFixedString();
         }
 
-        Kind kind;
+        Kind kType;
         union Payload {
             Payload() { number = 0; }
             int number;
             float real;
             uint32_t words[2];
-        } data;
+        } cValBuffer;
     };
 }
 
 namespace UnlinkedTypes {
     struct ObjVariable {
-        BSFixedString type;
-        unsigned int userFlags;
-        bool isConst;
+        BSFixedString sType;
+        unsigned int uiUserFlags;
+        bool bIsConst;
     };
 
     struct Object {
@@ -227,9 +227,9 @@ class Variable {
     void Cleanup();
     void Assign(const Variable&);
 public:
-    Variable() : data(0) {}
-    Variable(const Variable& value) : data(0) { Assign(value); }
-    explicit Variable(const VariableType& aType) : type(aType), data(0) {}
+    Variable() : uiValue(0) {}
+    Variable(const Variable& value) : uiValue(0) { Assign(value); }
+    explicit Variable(const VariableType& aType) : VarType(aType), uiValue(0) {}
     ~Variable() { Cleanup(); }
 
     Variable& operator=(const Variable& value)
@@ -240,57 +240,57 @@ public:
 
     Variable& operator=(Variable&& value)
     {
-        VariableType oldType = type;
-        uint64_t oldData = data;
-        type = value.type;
-        data = value.data;
-        value.type = oldType;
-        value.data = oldData;
+        VariableType oldType = VarType;
+        uint64_t oldData = uiValue;
+        VarType = value.VarType;
+        uiValue = value.uiValue;
+        value.VarType = oldType;
+        value.uiValue = oldData;
         return *this;
     }
 
     void SetBool(bool abValue)
     {
-        if (type.GetRawType() == static_cast<TypeInfo::RawType>(5))
-            data = abValue;
+        if (VarType.GetRawType() == static_cast<TypeInfo::RawType>(5))
+            uiValue = abValue;
     }
 
     void SetInt(int aiValue)
     {
-        if (type.GetRawType() == static_cast<TypeInfo::RawType>(3))
-            data = static_cast<unsigned int>(aiValue);
+        if (VarType.GetRawType() == static_cast<TypeInfo::RawType>(3))
+            uiValue = static_cast<unsigned int>(aiValue);
     }
 
     void SetFloat(float afValue)
     {
-        if (type.GetRawType() == static_cast<TypeInfo::RawType>(4)) {
+        if (VarType.GetRawType() == static_cast<TypeInfo::RawType>(4)) {
             uint64_t bits = 0;
             memcpy(&bits, &afValue, sizeof(afValue));
-            data = bits;
+            uiValue = bits;
         }
     }
 
     void FromString(const BSFixedString& asValue);
-    const VariableType& GetType() const { return type; }
-    bool IsNoneObject() const { return data == 0; }
+    const VariableType& GetType() const { return VarType; }
+    bool IsNoneObject() const { return uiValue == 0; }
 
     bool IsNone() const
     {
-        int raw = BSScript_TypeInfo_GetRawType_(&type);
+        int raw = BSScript_TypeInfo_GetRawType_(&VarType);
         if (!raw)
             return true;
-        unsigned int kind = static_cast<unsigned int>(type.uData);
+        unsigned int kind = static_cast<unsigned int>(VarType.uData);
         // Arrays and reference types with no payload also represent None.
         if ((kind >= 11 && kind <= 17) || (kind >= 18 && (kind & 1)) || raw == 1 || raw == 6 || raw == 7) {
-            if (!data)
+            if (!uiValue)
                 return true;
         }
         return false;
     }
 
 private:
-    VariableType type;
-    uint64_t data;
+    VariableType VarType;
+    uint64_t uiValue;
 };
 
 class LinkerProcessor {
@@ -301,7 +301,7 @@ protected:
     bool ConvertVarTypeAndValue(const BSFixedString&, const ByteCode::Argument&, TypeInfo&, Variable&,
                                 const BSTThreadScrapFunction<BSFixedString()>&);
     unsigned char pad_0000[0x10];
-    ErrorLogger* logger;
+    ErrorLogger* rErrorHandler;
     void* pLoader;
     void* pTypeLinkedCallback;
     bool bForceReload;
@@ -495,11 +495,11 @@ typedef BSTArray<BSFixedString, BSScrapArrayAllocator> NameList;
 extern "C" unsigned int NameList_Add_BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BGSAnimationSubGraphDataSingleton(NameList* names, const BSFixedString& key);
 
 struct lambda_ee10085e1adc088269972a2277eaa01d {
-    const UnlinkedTypes::Object& source;
-    bool& succeeded;
-    LinkerProcessor* linker;
-    Internal::LinkedType& destination;
-    NameList& names;
+    const UnlinkedTypes::Object& aUnlinkedClass;
+    bool& bvarsValid;
+    LinkerProcessor* __this;
+    Internal::LinkedType& arLinkerOutput;
+    NameList& variableOrderA;
 
     BSContainer::ForEachResult operator()(const BSFixedString& asName, const UnlinkedTypes::ObjVariable& aVar) const;
 };
@@ -591,12 +591,12 @@ bool LinkerProcessor::ConvertVarTypeAndValue(const BSFixedString& aType, const B
     bool bResult = true;
     if (!ConvertVariableType(aType, arConvertedType)) {
         const VariableNameText typeError = { aNameFunctor };
-        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger_(logger, Internal::CachedErrorMessageImpl<VariableNameText>(typeError),
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger_(rErrorHandler, Internal::CachedErrorMessageImpl<VariableNameText>(typeError),
                                       ErrorLogger::ERR_ERROR);
         bResult = false;
     }
 
-    switch (aValue.kind) {
+    switch (aValue.kType) {
     case ByteCode::Argument::None:
         break;
     case ByteCode::Argument::StringLiteral: {
@@ -633,7 +633,7 @@ bool LinkerProcessor::ConvertVarTypeAndValue(const BSFixedString& aType, const B
     }
     default: {
         const VariableNameText valueError = { aNameFunctor };
-        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger_(logger, Internal::CachedErrorMessageImpl<VariableNameText>(valueError),
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger_(rErrorHandler, Internal::CachedErrorMessageImpl<VariableNameText>(valueError),
                                       ErrorLogger::ERR_ERROR);
         bResult = false;
         break;
@@ -649,7 +649,7 @@ bool LinkerProcessor::ConvertVarTypeAndValue(const BSFixedString& aType, const B
         if ((!bObjectLike || !arConvertedValue.IsNoneObject()) &&
             arConvertedType.uData != arConvertedValue.GetType().uData) {
             const VariableNameText mismatchError = { aNameFunctor };
-            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger_(logger, Internal::CachedErrorMessageImpl<VariableNameText>(mismatchError),
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger_(rErrorHandler, Internal::CachedErrorMessageImpl<VariableNameText>(mismatchError),
                                           ErrorLogger::ERR_ERROR);
             static Variable noneValue;
             arConvertedValue = noneValue;
@@ -669,28 +669,28 @@ BSContainer::ForEachResult lambda_ee10085e1adc088269972a2277eaa01d::operator()(
     VariableType varType;
     // Q14: Clear the entire payload after initializing the destination type.
     initialValue.Clear();
-    source.defaults.Get(asName, initialValue);
+    aUnlinkedClass.defaults.Get(asName, initialValue);
 
-    ObjectVariableDescription description = { &asName, &source };
-    succeeded = linker->ConvertVarTypeAndValue(aVar.type, initialValue, varType, convertedValue, description) && succeeded;
+    ObjectVariableDescription description = { &asName, &aUnlinkedClass };
+    bvarsValid = __this->ConvertVarTypeAndValue(aVar.sType, initialValue, varType, convertedValue, description) && bvarsValid;
 
     // Constant objects cannot declare mutable variables.
-    if (source.isConst && !aVar.isConst) {
-        ObjectVariableDescription error = { &asName, &source };
-        ErrorLogger* logger = linker->logger;
+    if (aUnlinkedClass.isConst && !aVar.bIsConst) {
+        ObjectVariableDescription error = { &asName, &aUnlinkedClass };
+        ErrorLogger* logger = __this->rErrorHandler;
         BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger_(
             logger, Internal::CachedVariableError(error), ErrorLogger::ERR_ERROR);
-        succeeded = false;
+        bvarsValid = false;
     }
 
     // Keep collecting the declarations so later linkage errors can still be diagnosed.
-    destination.types.Set(asName, varType);
-    if (aVar.userFlags)
-        destination.flags.Put(asName, aVar.userFlags);
+    arLinkerOutput.types.Set(asName, varType);
+    if (aVar.uiUserFlags)
+        arLinkerOutput.flags.Put(asName, aVar.uiUserFlags);
     if (!convertedValue.IsNone())
-        destination.defaults.Set(asName, convertedValue);
-    destination.constants.Put(asName, aVar.isConst);
-    NameList_Add_BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BGSAnimationSubGraphDataSingleton(&names, asName);
+        arLinkerOutput.defaults.Set(asName, convertedValue);
+    arLinkerOutput.constants.Put(asName, aVar.bIsConst);
+    NameList_Add_BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BGSAnimationSubGraphDataSingleton(&variableOrderA, asName);
     return BSContainer::kContinue;
 }
 }

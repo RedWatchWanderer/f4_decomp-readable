@@ -257,22 +257,22 @@ struct Castable
 
 struct TaggedValue
 {
-    uint64_t value;
+    uint64_t uData;
 };
 
 Castable* BSScript_TypeInfo_GetArrayObjectTypeInfo(TaggedValue* obj)
 {
-    uint32_t type = (uint32_t)obj->value;
+    uint32_t type = (uint32_t)obj->uData;
 
     if ((type >= 0xb && type <= 0x11) || (type >= 0x12 && (type & 1) != 0))
     {
         if (type >= 0x12)
         {
             uint64_t ptr;
-            if ((type >= 0xb && type <= 0x11) || (obj->value & 1) != 0)
-                ptr = obj->value & ~(uint64_t)1;
+            if ((type >= 0xb && type <= 0x11) || (obj->uData & 1) != 0)
+                ptr = obj->uData & ~(uint64_t)1;
             else
-                ptr = obj->value;
+                ptr = obj->uData;
 
             if (ptr != 0)
             {

@@ -21,13 +21,13 @@ struct SectionLock {
 
 struct BSSmallBlockAllocator {
     char unk0000[0x1208];
-    char section[0x28];  // 1208
+    char Lock[0x28];  // 1208
     void RequestDecommit();
 };
 
 // src: Windows import (Enter/LeaveCriticalSection); runs BSSmallBlockAllocator_PopUnusedBlockPages under the heap lock. Name unknown.
 void BSSmallBlockAllocator::RequestDecommit()
 {
-    SectionLock lock(section);
+    SectionLock lock(Lock);
     BSSmallBlockAllocator_PopUnusedBlockPages(this);
 }

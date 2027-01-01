@@ -22,9 +22,9 @@ struct Spill;
 
 struct ID
 {
-    int m0;
-    int m4;
-    int m8;
+    int uiFile;
+    int uiExt;
+    int uiDir;
 };
 
 struct Spill
@@ -34,38 +34,38 @@ struct Spill
 
 struct EntryBase
 {
-    int m0;
-    int m4;
-    int m8;
-    volatile int mc;
-    void* m10;
+    int NameID_uiFile;
+    int NameID_uiExt;
+    int NameID_uiDir;
+    volatile int Ctrl;
+    void* pStream;
 };
 
 EntryBase* BSResource_EntryBase_ctor_BSResourceEntryDB(EntryBase* apThis, ID* arID)
 {
     Spill auiInitialCtrl;
-    int value = arID->m0;
+    int value = arID->uiFile;
     auiInitialCtrl.m_value = 1;
-    apThis->m0 = value;
-    apThis->m4 = arID->m4;
-    apThis->m8 = arID->m8;
-    apThis->mc = auiInitialCtrl.m_value;
-    (void)apThis->mc;
-    apThis->m10 = 0;
+    apThis->NameID_uiFile = value;
+    apThis->NameID_uiExt = arID->uiExt;
+    apThis->NameID_uiDir = arID->uiDir;
+    apThis->Ctrl = auiInitialCtrl.m_value;
+    (void)apThis->Ctrl;
+    apThis->pStream = 0;
     return apThis;
 }
 }   // namespace ns_BSResource_EntryBase_ctor_BSResourceEntryDB
 
 // @f4 0x141b6cff0  bsresource/BSResourceEntryDB.cpp:47
 struct AtomicValue {
-    volatile uint32_t value;
+    volatile uint32_t Value;
 
-    AtomicValue(uint32_t v) : value(v) {}
+    AtomicValue(uint32_t v) : Value(v) {}
 
     uint32_t operator=(const AtomicValue& other)
     {
-        value = other.value;
-        return value;
+        Value = other.Value;
+        return Value;
     }
 };
 
@@ -95,28 +95,28 @@ struct Stream
 {
     virtual ~Stream();
     uint8_t unknown008[4];
-    long refCount;
+    long uiFlags;
 };
 
 struct EntryBase
 {
     uint8_t unknown000[0x10];
-    Stream* refCounted;
+    Stream* pStream;
 };
 
 void BSResource_EntryBase_dtor(EntryBase* object)
 {
-    Stream* refCounted = object->refCounted;
+    Stream* refCounted = object->pStream;
     if (refCounted != NULL)
     {
-        long value = refCounted->refCount;
+        long value = refCounted->uiFlags;
         long newRef;
         long previous;
         do
         {
             previous = value;
             newRef = previous - 0x1000;
-            value = _InterlockedCompareExchange(&refCounted->refCount, newRef, previous);
+            value = _InterlockedCompareExchange(&refCounted->uiFlags, newRef, previous);
         } while (value != previous);
         if ((newRef & 0xfffff000) == 0)
             delete refCounted;
@@ -129,17 +129,17 @@ namespace ns_BSResource_IEntryDB_PostFlushNotify_ctor {
 struct PostFlushNotify
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int State;
 	char pad0c[0x4];
-	unsigned __int64 u10;
+	unsigned __int64 pNext;
 };
 extern void* BSResource_IEntryDB_PostFlushNotify_vftable[];
 
 PostFlushNotify* BSResource_IEntryDB_PostFlushNotify_ctor(PostFlushNotify* apThis)
 {
 	apThis->pVtable = BSResource_IEntryDB_PostFlushNotify_vftable;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
+	apThis->State = 0;
+	apThis->pNext = 0;
 	return apThis;
 }
 }   // namespace ns_BSResource_IEntryDB_PostFlushNotify_ctor
@@ -168,14 +168,14 @@ namespace ns_BSResource_IEntryDB_PostFlushNotify_TryAbort {
 // src: reasoned layout: a state word at +8
 struct PostFlushNotify {
     void* vtable;           // 00
-    volatile long state;    // 08
+    volatile long State;    // 08
     bool TryAbort();
 };
 
 // src: reasoned; claims the state (0 to 1) atomically; true when this call claimed it. Name unknown.
 bool PostFlushNotify::TryAbort()
 {
-    return _InterlockedCompareExchange(&state, 1, 0) == 0;
+    return _InterlockedCompareExchange(&State, 1, 0) == 0;
 }
 }   // namespace ns_BSResource_IEntryDB_PostFlushNotify_TryAbort
 
@@ -184,7 +184,7 @@ namespace ns_BSResource_IEntryDB_PostFlushNotify_Aborted {
 // src: reasoned layout: a state word at +8
 struct PostFlushNotify {
     void* vtable;           // 00
-    volatile long state;    // 08
+    volatile long State;    // 08
     void Aborted();
 };
 
@@ -192,7 +192,7 @@ struct PostFlushNotify {
 void PostFlushNotify::Aborted()
 {
     _mm_mfence();
-    state = 2;
+    State = 2;
 }
 }   // namespace ns_BSResource_IEntryDB_PostFlushNotify_Aborted
 
@@ -257,13 +257,13 @@ struct Slot
 struct IEntryDB
 {
     uint8_t pad00[8];
-    Slot slots[8];        // 0x08
+    Slot PostFlushNotifyQueue_Buckets[8];        // 0x08
 };
 
 struct PostFlushNotify
 {
     uint8_t pad00[8];
-    uint32_t field08;               // 0x08
+    uint32_t State;               // 0x08
 };
 
 void BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Push(Slot* slot) throw();
@@ -271,8 +271,8 @@ extern void (*BSResource_IEntryDB_QRequestQueuedCB_instance)();
 
 void BSResource_IEntryDB_RegisterPostFlushNotify(IEntryDB* table, PostFlushNotify* apNotify, uint32_t aPriority)
 {
-    apNotify->field08 = 0;
-    BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Push(&table->slots[aPriority & 7]);
+    apNotify->State = 0;
+    BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Push(&table->PostFlushNotifyQueue_Buckets[aPriority & 7]);
     BSResource_IEntryDB_QRequestQueuedCB_instance();
 }
 }   // namespace ns_BSResource_IEntryDB_RegisterPostFlushNotify
@@ -283,12 +283,12 @@ struct TableOwner;
 void ClearTables(TableOwner* owner);
 
 // Holds a table owner for the duration of a lookup.
-struct Tables
+struct BSTSmartPointer
 {
-    TableOwner* owner;
+    TableOwner* pPtr;
 };
 
-Tables* BSResource_SDirectory2_GetReader(Tables* tables);
+BSTSmartPointer* BSResource_SDirectory2_GetReader(BSTSmartPointer* tables);
 bool BSResource_SDirectory2_Exists(TableOwner* owner, void* key);
 
 struct IEntryDB
@@ -298,9 +298,9 @@ struct IEntryDB
 
 bool IEntryDB::BSResource_IEntryDB_ExistsIn(void* arID)
 {
-    Tables tables;
-    bool result = BSResource_SDirectory2_Exists(BSResource_SDirectory2_GetReader(&tables)->owner, arID);
-    ClearTables(tables.owner);
+    BSTSmartPointer tables;
+    bool result = BSResource_SDirectory2_Exists(BSResource_SDirectory2_GetReader(&tables)->pPtr, arID);
+    ClearTables(tables.pPtr);
     return result;
 }
 }   // namespace ns_BSResource_IEntryDB_ExistsIn
@@ -465,9 +465,9 @@ public:
 }
 
 struct CollectNotify {
-    BSResource::IEntryDB::PostFlushNotify** ppHead;
-    BSResource::IEntryDB::PostFlushNotify*** pppTail;
-    unsigned* puiCount;
+    BSResource::IEntryDB::PostFlushNotify** phead;
+    BSResource::IEntryDB::PostFlushNotify*** pptail;
+    unsigned* uicount;
 };
 extern void BSResource_EntryBucketQueue_LooseProcessAbsolute(BSResource::IEntryDB::EntryBucketQueue* apQueue, unsigned auiBucket, const CollectNotify& aFunctor);
 
@@ -522,9 +522,9 @@ namespace BSResource
     template <class T>
     struct CollectEntries
     {
-        T*& rpHead;
-        T**& rppTail;
-        uint32_t& ruiCount;
+        T*& phead;
+        T**& pptail;
+        uint32_t& uicount;
     };
 
     // src: PC_PDB_2019 (BSResource::EntryBucketQueue<T, N>)
@@ -665,12 +665,12 @@ public:
 };
 
 struct BSSafeSleep {
-    unsigned retries;
+    unsigned uiCounter;
 
-    BSSafeSleep() : retries(0) {}
+    BSSafeSleep() : uiCounter(0) {}
     void Wait() {
-        if (retries < 10000) {
-            ++retries;
+        if (uiCounter < 10000) {
+            ++uiCounter;
             Sleep(0);
         } else {
             Sleep(1);
@@ -828,10 +828,10 @@ namespace BSResource
 {
 struct EntryBase
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    BSTAtomicValue<volatile long> uiCtrl;
+    unsigned int NameID_uiFile;
+    unsigned int NameID_uiExt;
+    unsigned int NameID_uiDir;
+    BSTAtomicValue<volatile long> Ctrl;
 };
 
 struct EntryDBBaseUtil
@@ -842,10 +842,10 @@ struct EntryDBBaseUtil
 // src: PC_PDB_2019 0x141b6dca0
 void EntryDBBaseUtil::PostDemandEntryAction(EntryBase* apEntry)
 {
-    unsigned int uiOld = apEntry->uiCtrl.value;
+    unsigned int uiOld = apEntry->Ctrl.value;
     for (;;)
     {
-        unsigned int uiPrev = apEntry->uiCtrl.CompareExchange(uiOld, (uiOld & 0x7FFFFFFu) | 0x30000000u);
+        unsigned int uiPrev = apEntry->Ctrl.CompareExchange(uiOld, (uiOld & 0x7FFFFFFu) | 0x30000000u);
         if (uiPrev == uiOld)
             break;
         uiOld = uiPrev;
@@ -860,12 +860,12 @@ struct EntryBase
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pStream;
 };
 
-struct LookupResult
+struct BSTSmartPointer
 {
-    void* unk00;
+    void* pPtr;
 };
 
 struct Location
@@ -881,15 +881,15 @@ extern uint8_t BSResource_AllowRuntimeStreamCreation;
 void BSTSmartPointer_operator_assign_BSResource_TESDataHandler(void* context, void* state);
 bool BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* callContext);
 bool BSResource_SDirectory2_Retrieve_ID_Stream(void* target, EntryBase* context, void* state);
-LookupResult* BSResource_SDirectory2_GetReader(void** callContext);
+BSTSmartPointer* BSResource_SDirectory2_GetReader(void** callContext);
 
 int BSResource_EntryDBBaseUtil_GetOrCreateEntryStream(EntryBase* context, void* apNameText, Location* apSearchLocation, void* arspResult)
 {
     int result = 1;
     void* callContext;
 
-    LookupResult* lookup = BSResource_SDirectory2_GetReader(&callContext);
-    bool found = BSResource_SDirectory2_Retrieve_ID_Stream(lookup->unk00, context, arspResult);
+    BSTSmartPointer* lookup = BSResource_SDirectory2_GetReader(&callContext);
+    bool found = BSResource_SDirectory2_Retrieve_ID_Stream(lookup->pPtr, context, arspResult);
     BSResource_SDirectory2_HandlePolicy_ReleaseReader(callContext);
 
     if (found)
@@ -905,7 +905,7 @@ int BSResource_EntryDBBaseUtil_GetOrCreateEntryStream(EntryBase* context, void* 
             result = 2;
     }
 
-    BSTSmartPointer_operator_assign_BSResource_TESDataHandler(&context->unk10, arspResult);
+    BSTSmartPointer_operator_assign_BSResource_TESDataHandler(&context->pStream, arspResult);
     return result;
 }
 }   // namespace ns_BSResource_EntryDBBaseUtil_GetOrCreateEntryStream
@@ -925,12 +925,12 @@ public:
 };
 
 struct BSSafeSleep {
-    unsigned retries;
+    unsigned uiCounter;
 
-    BSSafeSleep() : retries(0) {}
+    BSSafeSleep() : uiCounter(0) {}
     void Wait() {
-        if (retries < 10000) {
-            ++retries;
+        if (uiCounter < 10000) {
+            ++uiCounter;
             Sleep(0);
         } else {
             Sleep(1);
@@ -1120,10 +1120,10 @@ namespace BSResource
 {
 struct EntryBase
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    BSTAtomicValue<volatile long> uiCtrl;
+    unsigned int NameID_uiFile;
+    unsigned int NameID_uiExt;
+    unsigned int NameID_uiDir;
+    BSTAtomicValue<volatile long> Ctrl;
 };
 
 struct EntryDBBaseUtil
@@ -1134,7 +1134,7 @@ struct EntryDBBaseUtil
 // src: PC_PDB_2019 0x141b6e100
 bool EntryDBBaseUtil::ReleaseEntryAction(EntryBase* apEntry)
 {
-    unsigned int oldCtrl = apEntry->uiCtrl.value;
+    unsigned int oldCtrl = apEntry->Ctrl.value;
     bool bDone = false;
     bool bResult = false;
     do
@@ -1142,7 +1142,7 @@ bool EntryDBBaseUtil::ReleaseEntryAction(EntryBase* apEntry)
         unsigned int uiPrev;
         if (oldCtrl == 0x30000001u)
         {
-            uiPrev = apEntry->uiCtrl.CompareExchange(oldCtrl, 0x40000000u);
+            uiPrev = apEntry->Ctrl.CompareExchange(oldCtrl, 0x40000000u);
             if (uiPrev == oldCtrl)
             {
                 bDone = true;
@@ -1151,7 +1151,7 @@ bool EntryDBBaseUtil::ReleaseEntryAction(EntryBase* apEntry)
         }
         else
         {
-            uiPrev = apEntry->uiCtrl.CompareExchange(oldCtrl, oldCtrl - 1);
+            uiPrev = apEntry->Ctrl.CompareExchange(oldCtrl, oldCtrl - 1);
             bDone = (uiPrev == oldCtrl);
         }
         oldCtrl = uiPrev;
@@ -1180,10 +1180,10 @@ namespace BSResource
 {
 struct EntryBase
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    BSTAtomicValue<volatile long> uiCtrl;
+    unsigned int NameID_uiFile;
+    unsigned int NameID_uiExt;
+    unsigned int NameID_uiDir;
+    BSTAtomicValue<volatile long> Ctrl;
 };
 
 enum ErrorCode
@@ -1204,7 +1204,7 @@ ErrorCode EntryDBBaseUtil::RequestUserCreateAction(EntryBase* apEntry)
     ErrorCode eResult = ERROR_SIX;
     unsigned int uiSpins = 0;
     bool bDone = false;
-    unsigned int uiOld = apEntry->uiCtrl.value;
+    unsigned int uiOld = apEntry->Ctrl.value;
     unsigned int uiPrev = uiOld;
     unsigned int uiState = uiOld & 0x70000000u;
     while (!bDone)
@@ -1212,7 +1212,7 @@ ErrorCode EntryDBBaseUtil::RequestUserCreateAction(EntryBase* apEntry)
     {
         if (uiState == 0 || uiState == 0x50000000u)
         {
-            uiPrev = apEntry->uiCtrl.CompareExchange(uiOld, (uiOld & 0x7FFFFFFu) | 0x20000000u);
+            uiPrev = apEntry->Ctrl.CompareExchange(uiOld, (uiOld & 0x7FFFFFFu) | 0x20000000u);
             if (uiPrev == uiOld)
             {
                 eResult = ERROR_ONE;
@@ -1239,7 +1239,7 @@ ErrorCode EntryDBBaseUtil::RequestUserCreateAction(EntryBase* apEntry)
                 {
                     Sleep(1);
                 }
-                uiPrev = apEntry->uiCtrl.value;
+                uiPrev = apEntry->Ctrl.value;
                 break;
             }
         }
@@ -1283,10 +1283,10 @@ namespace BSResource
 {
 struct EntryBase
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    BSTAtomicValue<volatile long> uiCtrl;
+    unsigned int NameID_uiFile;
+    unsigned int NameID_uiExt;
+    unsigned int NameID_uiDir;
+    BSTAtomicValue<volatile long> Ctrl;
 };
 
 enum RequestAction
@@ -1306,7 +1306,7 @@ RequestAction EntryDBBaseUtil::DemandUserCreateAction(EntryBase* apEntry)
     RequestAction eresult = REQUEST_NONE;
     unsigned int sleeper = 0;
     bool bdone = false;
-    unsigned int uiOld = apEntry->uiCtrl.value;
+    unsigned int uiOld = apEntry->Ctrl.value;
     unsigned int witness = uiOld;
     unsigned int state = uiOld & 0x70000000u;
     while (!bdone)
@@ -1314,7 +1314,7 @@ RequestAction EntryDBBaseUtil::DemandUserCreateAction(EntryBase* apEntry)
         if (state == 0 || state == 0x50000000u || state == 0x20000000u || state == 0x10000000u)
         {
             unsigned int uiExpected = uiOld & 0x7FFFFFFFu;
-            witness = apEntry->uiCtrl.CompareExchange(uiExpected, (uiExpected & 0x7FFFFFFu) | 0xA0000000u);
+            witness = apEntry->Ctrl.CompareExchange(uiExpected, (uiExpected & 0x7FFFFFFu) | 0xA0000000u);
             if (witness == uiExpected)
             {
                 eresult = RA_LOAD;
@@ -1340,7 +1340,7 @@ RequestAction EntryDBBaseUtil::DemandUserCreateAction(EntryBase* apEntry)
                 {
                     Sleep(1);
                 }
-                witness = apEntry->uiCtrl.value;
+                witness = apEntry->Ctrl.value;
                 break;
             }
         }
@@ -1389,10 +1389,10 @@ namespace BSResource
 {
 struct EntryBase
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    BSTAtomicValue<volatile long> uiCtrl;
+    unsigned int NameID_uiFile;
+    unsigned int NameID_uiExt;
+    unsigned int NameID_uiDir;
+    BSTAtomicValue<volatile long> Ctrl;
 };
 enum TryFailAction
 {
@@ -1411,14 +1411,14 @@ TryFailAction EntryDBBaseUtil::TryFailEntryAction(EntryBase* apEntry)
     BSSafeSleep sleeper;
     bool bDone = false;
     TryFailAction eresult = TFA_NONE;
-    unsigned int oldCtrl = apEntry->uiCtrl.value & 0x7FFFFFFFu;
+    unsigned int oldCtrl = apEntry->Ctrl.value & 0x7FFFFFFFu;
     unsigned int witness = oldCtrl;
     unsigned int state = oldCtrl & 0x70000000u;
     while (!bDone)
     {
         if (oldCtrl == 0x30000000u)
         {
-            witness = apEntry->uiCtrl.CompareExchange(oldCtrl, 0x40000000u);
+            witness = apEntry->Ctrl.CompareExchange(oldCtrl, 0x40000000u);
             if (witness == oldCtrl)
             {
                 eresult = TFA_RELEASE;
@@ -1427,7 +1427,7 @@ TryFailAction EntryDBBaseUtil::TryFailEntryAction(EntryBase* apEntry)
         }
         else if (state == 0 || state == 0x10000000u || state == 0x20000000u)
         {
-            witness = apEntry->uiCtrl.CompareExchange(oldCtrl, (oldCtrl & 0x7FFFFFFu) | 0x50000000u);
+            witness = apEntry->Ctrl.CompareExchange(oldCtrl, (oldCtrl & 0x7FFFFFFu) | 0x50000000u);
             bDone = (witness == oldCtrl);
             if (!bDone)
             {
@@ -1681,9 +1681,9 @@ struct PostFlushNotify
     virtual void Unknown00();
     virtual bool DoOnNotify();              // 0x08
     virtual void DoOnFinalize();             // 0x10
-    volatile long state;                // 0x08
+    volatile long State;                // 0x08
     char pad0c[4];
-    void* next;                         // 0x10
+    void* pNext;                         // 0x10
 };
 
 struct List
@@ -1694,29 +1694,29 @@ struct List
 struct Collector
 {
     void* pad00;
-    List* list;               // 0x08
-    uint32_t* count;                    // 0x10
+    List* pptail;               // 0x08
+    uint32_t* uicount;                    // 0x10
 
     void BSResourceEntryDB_lambda_11bd7638_operator_call(PostFlushNotify* item);
 };
 
 void Collector::BSResourceEntryDB_lambda_11bd7638_operator_call(PostFlushNotify* apNotify)
 {
-    long previous = _InterlockedCompareExchange(&apNotify->state, 1, 0);
+    long previous = _InterlockedCompareExchange(&apNotify->State, 1, 0);
     if (previous == 0)
     {
         _mm_mfence();
         if (apNotify->DoOnNotify())
         {
-            *list->tail = apNotify;
-            list->tail = &apNotify->next;
-            ++*count;
+            *pptail->tail = apNotify;
+            pptail->tail = &apNotify->pNext;
+            ++*uicount;
             _mm_mfence();
-            apNotify->state = 0;
+            apNotify->State = 0;
         }
         else
         {
-            apNotify->state = 0;
+            apNotify->State = 0;
             apNotify->DoOnFinalize();
         }
     }
@@ -1731,18 +1731,18 @@ void Collector::BSResourceEntryDB_lambda_11bd7638_operator_call(PostFlushNotify*
 namespace ns_BSResource_EntryBucketQueue_LooseProcessAbsolute {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-struct QueuedTask
+struct BSResource_IEntryDB_PostFlushNotify
 {
     void* vtable;
-    long state;
-    QueuedTask* next;
+    long State;
+    BSResource_IEntryDB_PostFlushNotify* pNext;
 };
 
 struct TaskQueue
 {
     long lock;
-    QueuedTask* head;
-    QueuedTask** tailLink;
+    BSResource_IEntryDB_PostFlushNotify* head;
+    BSResource_IEntryDB_PostFlushNotify** tailLink;
 
     void Acquire()
     {
@@ -1768,16 +1768,16 @@ struct TaskQueue
         _InterlockedExchange(&lock, 0);
     }
 
-    bool TryPop(QueuedTask*& task)
+    bool TryPop(BSResource_IEntryDB_PostFlushNotify*& task)
     {
         Acquire();
-        QueuedTask* first = head;
+        BSResource_IEntryDB_PostFlushNotify* first = head;
         bool found;
         if (first)
         {
             task = first;
-            head = first->next;
-            first->next = 0;
+            head = first->pNext;
+            first->pNext = 0;
             found = true;
             if (!head)
             {
@@ -1794,14 +1794,14 @@ struct TaskQueue
 };
 
 struct TaskDispatcher;
-void BSResourceEntryDB_lambda_11bd7638_operator_call(TaskDispatcher* dispatcher, QueuedTask* task);
+void BSResourceEntryDB_lambda_11bd7638_operator_call(TaskDispatcher* dispatcher, BSResource_IEntryDB_PostFlushNotify* task);
 
 void BSResource_EntryBucketQueue_LooseProcessAbsolute(TaskQueue* queues, uint32_t auiBucket, TaskDispatcher* aFunctor)
 {
     TaskQueue& bucket = queues[auiBucket];
     if (bucket.head)
     {
-        QueuedTask* task = 0;
+        BSResource_IEntryDB_PostFlushNotify* task = 0;
         while (bucket.TryPop(task))
         {
             BSResourceEntryDB_lambda_11bd7638_operator_call(aFunctor, task);
@@ -1902,7 +1902,7 @@ struct BSNonReentrantSpinLock {
     void Lock()
     {
         uint32_t attempts = 0;
-        while (_InterlockedCompareExchange(&state, 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&uiLock, 1, 0) != 0) {
             if (attempts < 10000) {
                 ++attempts;
                 Sleep(0);
@@ -1916,29 +1916,29 @@ struct BSNonReentrantSpinLock {
     void Unlock()
     {
         _mm_mfence();
-        _InterlockedExchange(&state, 0);
+        _InterlockedExchange(&uiLock, 0);
     }
 
-    long state;
+    long uiLock;
 };
 
 
 // A locked list that nodes are appended to.
-struct LockedList {
+struct BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify {
     void BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Join(ListNode* first, ListNode** lastLink);
 
     BSNonReentrantSpinLock lock;
-    uint64_t unk08;
-    ListNode** tailLink;
+    uint64_t pHead;
+    ListNode** ppTail;
 };
 
 // Appends a chain of nodes: first is its first node and lastLink the link field of its last one.
-void LockedList::BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Join(ListNode* apHead, ListNode** appTail)
+void BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify::BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Join(ListNode* apHead, ListNode** appTail)
 {
     if (apHead) {
         lock.Lock();
-        *tailLink = apHead;
-        tailLink = appTail;
+        *ppTail = apHead;
+        ppTail = appTail;
         lock.Unlock();
     }
 }
@@ -1959,7 +1959,7 @@ public:
     void Lock()
     {
         unsigned int uiSpinCount = 0;
-        while (_InterlockedCompareExchange(&iLock, 1, 0) != 0)
+        while (_InterlockedCompareExchange(&uiLock, 1, 0) != 0)
         {
             if (uiSpinCount < 10000)
             {
@@ -1977,10 +1977,10 @@ public:
     void Unlock()
     {
         _mm_mfence();
-        _InterlockedExchange(&iLock, 0);
+        _InterlockedExchange(&uiLock, 0);
     }
 
-    volatile long iLock;   // 00
+    volatile long uiLock;   // 00
 };
 
 namespace BSResource
@@ -1999,7 +1999,7 @@ namespace BSResource
     public:
         void Join(T* apHead, T** appTail);
 
-        BSNonReentrantSpinLock QueueLock;   // 00
+        BSNonReentrantSpinLock Lock;   // 00
         T* pHead;                           // 08
         T** ppTail;                         // 10
     };
@@ -2031,7 +2031,7 @@ namespace BSResource
                 T** ppTail = 0;
                 bool bTaken = false;
                 {
-                    BSNonReentrantSpinLock* pLock = &Buckets[uiIndex].QueueLock;
+                    BSNonReentrantSpinLock* pLock = &Buckets[uiIndex].Lock;
                     pLock->Lock();
                     if (Buckets[uiIndex].pHead)
                     {
@@ -2064,20 +2064,20 @@ struct PostFlushNotify
     PostFlushNotify* pNext;       // 0x10
 };
 
-struct Queue
+struct BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify
 {
     bool BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Pop(PostFlushNotify** out);
 
-    volatile long lock;         // 0x00
+    volatile long Lock;         // 0x00
     char pad04[4];
-    PostFlushNotify* head;       // 0x08
-    PostFlushNotify** tail;      // 0x10
+    PostFlushNotify* pHead;       // 0x08
+    PostFlushNotify** ppTail;      // 0x10
 };
 
-bool Queue::BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Pop(PostFlushNotify** arpEntry)
+bool BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify::BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Pop(PostFlushNotify** arpEntry)
 {
     uint32_t spins = 0;
-    while (_InterlockedCompareExchange(&lock, 1, 0) != 0)
+    while (_InterlockedCompareExchange(&Lock, 1, 0) != 0)
     {
         if (spins < 10000)
         {
@@ -2091,22 +2091,22 @@ bool Queue::BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Pop(PostFl
     }
     _mm_mfence();
     bool result;
-    PostFlushNotify* pentry = head;
+    PostFlushNotify* pentry = pHead;
     if (pentry)
     {
         *arpEntry = pentry;
-        head = pentry->pNext;
+        pHead = pentry->pNext;
         pentry->pNext = 0;
         result = true;
-        if (!head)
-            tail = &head;
+        if (!pHead)
+            ppTail = &pHead;
     }
     else
     {
         result = false;
     }
     _mm_mfence();
-    _InterlockedExchange(&lock, 0);
+    _InterlockedExchange(&Lock, 0);
     return result;
 }
 }   // namespace ns_BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Pop
@@ -2119,7 +2119,7 @@ struct PostFlushNotify;  // src: PDB 1.10.155
 
 // One lock-protected queue.  src: PDB 1.10.155
 struct EntryQueue {
-    volatile long lock;
+    volatile long Lock;
     uint32_t reserved;
     PostFlushNotify* pHead;
     PostFlushNotify** ppTail;
@@ -2131,7 +2131,7 @@ __int64 __fastcall BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Pop
     unsigned int spin = 0;
     unsigned char bresult = 0;
 
-    while (_InterlockedCompareExchange(&queue->lock, 1L, 0L) != 0L)
+    while (_InterlockedCompareExchange(&queue->Lock, 1L, 0L) != 0L)
     {
         if (spin < 10000)
         {
@@ -2156,7 +2156,7 @@ __int64 __fastcall BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Pop
         queue->ppTail = headSlot;
     }
     _mm_mfence();
-    _InterlockedExchange(&queue->lock, 0L);
+    _InterlockedExchange(&queue->Lock, 0L);
     return bresult;
 }
 }   // namespace ns_BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_PopAll
@@ -2167,14 +2167,14 @@ struct FreeNode {
     FreeNode* next;
 };
 
-struct FreeList {
+struct BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify {
     BSSpinLock lock;
     uint32_t m_numElem;
     uint32_t unk0c;
-    void** tail;
+    void** ppTail;
 };
 
-void BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Push(FreeList* list, void* apEntry)
+void BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Push(BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify* list, void* apEntry)
 {
     if (apEntry == 0)
         return;
@@ -2190,8 +2190,8 @@ void BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Push(FreeList* li
     }
     _mm_mfence();
 
-    *list->tail = apEntry;
-    list->tail = (void**)((char*)apEntry + 0x10);
+    *list->ppTail = apEntry;
+    list->ppTail = (void**)((char*)apEntry + 0x10);
 
     _mm_mfence();
     _InterlockedExchange((long*)&list->lock.owningThread, 0);

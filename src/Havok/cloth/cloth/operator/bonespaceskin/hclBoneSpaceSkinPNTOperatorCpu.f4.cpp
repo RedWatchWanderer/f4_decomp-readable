@@ -190,5 +190,5 @@ unsigned __int64 field2e8;
 unsigned __int64 field2f0;
 unsigned __int64 field2f8;
 };
-struct hclBoneSpaceSkinPNTOperator:hclBoneSpaceSkinOperator_dtor_ {Array<Entry512> first;Array<Entry768> second;virtual ~hclBoneSpaceSkinPNTOperator();};
-hclBoneSpaceSkinPNTOperator::~hclBoneSpaceSkinPNTOperator(){second.Clear(hkContainerHeapAllocator_s_alloc);first.Clear(hkContainerHeapAllocator_s_alloc);}
+struct hclBoneSpaceSkinPNTOperator:hclBoneSpaceSkinOperator_dtor_ {Array<Entry512> m_localPNTs;Array<Entry768> m_localUnpackedPNTs;virtual ~hclBoneSpaceSkinPNTOperator();};
+hclBoneSpaceSkinPNTOperator::~hclBoneSpaceSkinPNTOperator(){m_localUnpackedPNTs.Clear(hkContainerHeapAllocator_s_alloc);m_localPNTs.Clear(hkContainerHeapAllocator_s_alloc);}

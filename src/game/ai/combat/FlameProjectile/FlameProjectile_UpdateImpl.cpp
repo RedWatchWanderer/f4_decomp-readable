@@ -237,14 +237,14 @@ public:
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    BGSProjectile* projectileBase;
-    TESObjectREFR* shooter;
+    BGSProjectile* pProjectileBase;
+    TESObjectREFR* pShooter;
     uint64_t pShooterCombatController;
-    BGSObjectInstance fromWeapon;
+    BGSObjectInstance FromWeapon;
     uint64_t pFromAmmo;
-    unsigned int equipIndex;
-    float zAngle;
-    float xAngle;
+    unsigned int EquipIndex;
+    float fZAngle;
+    float fXAngle;
     uint32_t fYAngle;
     uint64_t pHomingTarget;
     uint64_t pParentCell;
@@ -392,13 +392,13 @@ void FlameProjectile::UpdateImpl(float afDelta)
                 SetProjectileOrientation(rotate);
             } else {
                 ProjectileLaunchData launchData;
-                launchData.fromWeapon = weaponSource;
-                launchData.equipIndex = equipIndex;
-                launchData.shooter = spshooter;
-                launchData.projectileBase = GetProjectileBase();
+                launchData.FromWeapon = weaponSource;
+                launchData.EquipIndex = equipIndex;
+                launchData.pShooter = spshooter;
+                launchData.pProjectileBase = GetProjectileBase();
                 SetOriginAndDirection(launchData);
-                SetHeading(launchData.zAngle);
-                SetLooking(launchData.xAngle);
+                SetHeading(launchData.fZAngle);
+                SetLooking(launchData.fXAngle);
             }
             rotate.FromEulerAnglesZYX(data.Angle.z, 0.0f, data.Angle.x);
         } else {

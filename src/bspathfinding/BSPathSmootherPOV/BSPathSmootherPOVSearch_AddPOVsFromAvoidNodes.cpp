@@ -38,7 +38,7 @@ static __forceinline void Add(BSScrapArray<T>& array, const T& item) {
 
 class BSPathingAvoidNode {
 public:
-    NiPoint3 Center;
+    NiPoint3 Point1;
     char pad0c[0xc];
     float fRadius;
     char pad1c[4];
@@ -48,7 +48,7 @@ public:
 template<class T, class Alloc>
 class BSTArrayRefCounted : public BSTArray<T, Alloc> {
 public:
-    volatile long refCount;
+    volatile long m_uiRefCount;
     void DecRefCount();
 };
 
@@ -62,7 +62,7 @@ struct BSPathingRequest {
 };
 
 struct NavmeshTriangle {
-    uint16_t vertices[3];
+    uint16_t Vertices[3];
     char pad06[18];
 };
 
@@ -76,7 +76,7 @@ struct BSNavmesh {
 };
 
 struct BSFastNavmeshTriLocation {
-    BSNavmesh* pNavmesh;
+    BSNavmesh* pNavMesh;
     uint16_t usTriangle;
     char pad0a[6];
     NiPoint3 Location;
@@ -84,7 +84,7 @@ struct BSFastNavmeshTriLocation {
 };
 
 struct BSFastNavmeshEdgeHandle {
-    BSNavmesh* pNavmesh;
+    BSNavmesh* pNavMesh;
     uint16_t usTriangle;
 };
 
@@ -140,17 +140,17 @@ private:
 
     __forceinline bool StartNearBadNode() const {
         bool bStartNearBadNode = false;
-        if (rBadNodes.size > 0 && static_cast<BSFastNavmeshEdgeHandle*>(rBadNodes.data)[0].pNavmesh) {
+        if (rBadNodes.size > 0 && static_cast<BSFastNavmeshEdgeHandle*>(rBadNodes.data)[0].pNavMesh) {
             const BSFastNavmeshEdgeHandle& bad = static_cast<BSFastNavmeshEdgeHandle*>(rBadNodes.data)[0];
             uint16_t tri = bad.usTriangle;
-            BSNavmesh* mesh = bad.pNavmesh;
+            BSNavmesh* mesh = bad.pNavMesh;
             bStartNearBadNode = StartTriLocation.usTriangle == tri;
             if (tri < mesh->Triangles_iSize && !bStartNearBadNode) {
                 const NavmeshTriangle& t = mesh->Triangles_pBuffer[tri];
                 const NiPoint3* verts = mesh->Vertices_pBuffer;
-                NiPoint3 center = verts[t.vertices[0]];
-                center += verts[t.vertices[1]];
-                center += verts[t.vertices[2]];
+                NiPoint3 center = verts[t.Vertices[0]];
+                center += verts[t.Vertices[1]];
+                center += verts[t.Vertices[2]];
                 center *= 0.333333f;
                 float range = rRequest.fRadius * 2.0f;
                 bStartNearBadNode = fabsf(StartTriLocation.Location.x - center.x) < range &&
@@ -194,7 +194,7 @@ private:
 void BSPathSmootherPOVSearch::AddPOVsFromAvoidNodes() {
     AvoidNodeArray* pNodes = rRequest.spAvoidNodes;
     if (!pNodes) return;
-    _InterlockedIncrement(&pNodes->refCount);
+    _InterlockedIncrement(&pNodes->m_uiRefCount);
 
     bool bStartNearBadNode = StartNearBadNode();
     uint32_t count = pNodes->size;
@@ -207,7 +207,7 @@ void BSPathSmootherPOVSearch::AddPOVsFromAvoidNodes() {
             BSPathSmootherPOV* other = *it;
             bool isMarked = other->eType == 5;
             if ((node.eType == 2) == isMarked &&
-                BSNavmeshMath::IsSphereContained(other->Bound.Center, other->Bound.fRadius, node.Center, node.fRadius)) {
+                BSNavmeshMath::IsSphereContained(other->Bound.Center, other->Bound.fRadius, node.Point1, node.fRadius)) {
                 contained = true;
                 break;
             }
@@ -216,12 +216,12 @@ void BSPathSmootherPOVSearch::AddPOVsFromAvoidNodes() {
 
         BSPathSmootherPOV* pov = NewPOV();
         pov->eType = node.eType == 2 ? 5 : 4;
-        pov->Bound.Center = node.Center;
+        pov->Bound.Center = node.Point1;
         pov->Bound.fRadius = rRequest.fRadius + node.fRadius;
         if (bStartNearBadNode &&
-            fabsf(StartTriLocation.Location.x - node.Center.x) < pov->Bound.fRadius &&
-            fabsf(StartTriLocation.Location.y - node.Center.y) < pov->Bound.fRadius &&
-            fabsf(StartTriLocation.Location.z - node.Center.z) < pov->Bound.fRadius) {
+            fabsf(StartTriLocation.Location.x - node.Point1.x) < pov->Bound.fRadius &&
+            fabsf(StartTriLocation.Location.y - node.Point1.y) < pov->Bound.fRadius &&
+            fabsf(StartTriLocation.Location.z - node.Point1.z) < pov->Bound.fRadius) {
             pov->Bound.fRadius *= 0.5f;
         }
         Add(AvoidNodePOVs, pov);

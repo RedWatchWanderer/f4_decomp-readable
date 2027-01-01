@@ -92,10 +92,10 @@ class Stack : public BSIntrusiveRefCounted {
 
 // Smart pointer released at scope exit (intrusive count at +0).
 struct StackRef {
-    Stack* ptr;
-    StackRef() : ptr(0) {}
+    Stack* pPtr;
+    StackRef() : pPtr(0) {}
     ~StackRef() {
-        Stack* stack = ptr;
+        Stack* stack = pPtr;
         if (stack && !stack->DecRef())
             delete stack;
     }
@@ -231,9 +231,9 @@ bool Object::LoadObject(Object* apObjectToLoad, const BSStorage& arkStorage,
             StackRef ptempStack;
             bstackValid =
                 akSaveLoadInterface.methods->GetStackByID(&akSaveLoadInterface, aruiLockedToStackID, ptempStack);
-            if (ptempStack.ptr) {
-                apObjectToLoad->pLockStructure = ptempStack.ptr;
-                ptempStack.ptr->IncRef();
+            if (ptempStack.pPtr) {
+                apObjectToLoad->pLockStructure = ptempStack.pPtr;
+                ptempStack.pPtr->IncRef();
             }
         }
     }

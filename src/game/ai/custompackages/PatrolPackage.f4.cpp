@@ -339,11 +339,11 @@ public:
     const void* const* keywordFormBaseVtable;
     const void* const* actorValueOwnerVtable;
     // BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
-    BSSpinLock actorValueSourceLock;
-    Unknown_Array<void*> actorValueSinks;
-    Unknown_Array<void*> actorValuePendingRegisters;
-    Unknown_Array<void*> actorValuePendingUnregisters;
-    int8_t actorValueNotifying;
+    BSSpinLock mLock;
+    Unknown_Array<void*> pSinksA;
+    Unknown_Array<void*> pPendingRegistersA;
+    Unknown_Array<void*> pPendingUnregistersA;
+    int8_t cNotifying;
     TESObjectCELL* pParentCell;
     OBJ_REFR data;
     LOADED_REF_DATA* pLoadedData;

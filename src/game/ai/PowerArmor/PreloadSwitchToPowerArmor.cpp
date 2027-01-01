@@ -361,7 +361,7 @@ namespace
     // Closure that queues the addons of each unwearable item found.
     struct QueueUnwearableClosure   // src: reasoned
     {
-        QueueAddonsFunctor* pQueueFunctor;
+        QueueAddonsFunctor* arQueueFunctor;
     };
 
     // Actor value that tracks the condition of the wearer's head.

@@ -40,16 +40,16 @@ class TESQuestTarget;
 class QuestTargetArray;
 
 // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >
-class ObjectRefHandle
+class BSPointerHandle_TESObjectREFR
 {
 public:
-    ObjectRefHandle& operator=(const ObjectRefHandle& arRHS)
+    BSPointerHandle_TESObjectREFR& operator=(const BSPointerHandle_TESObjectREFR& arRHS)
     {
-        uiHandle = arRHS.uiHandle;
+        iBits = arRHS.iBits;
         return *this;
     }
 
-    unsigned int uiHandle;
+    unsigned int iBits;
 };
 
 // src: PC_PDB_2019 (ClosestQuestTarget)
@@ -57,7 +57,7 @@ struct ClosestQuestTarget
 {
     TESQuest* pQuest;                 // 00
     TESQuestTarget* pTarget;          // 08
-    ObjectRefHandle hTrackingRef;     // 10
+    BSPointerHandle_TESObjectREFR hTrackingRef;     // 10
 };
 
 namespace BSContainer
@@ -97,7 +97,7 @@ public:
 };
 
 extern PlayerCharacter* pPlayer_2;     // PlayerCharacter singleton
-extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;        // invalid reference handle
+extern BSPointerHandle_TESObjectREFR BSUntypedPointerHandle_21_5_hNull;        // invalid reference handle
 
 struct FindNearestObjectiveFunctor;
 BSContainer::ForEachResult FindNearestObjectiveFunctor_operator_call(FindNearestObjectiveFunctor* apFunctor, TESQuest* const& apQuest, QuestTargetArray* apTargets);
@@ -105,10 +105,10 @@ BSContainer::ForEachResult FindNearestObjectiveFunctor_operator_call(FindNearest
 // `anonymous namespace'::FindNearestObjectiveFunctor
 struct FindNearestObjectiveFunctor
 {
-    TESQuest* pQuest;                 // 00
-    TESQuestTarget* pTarget;          // 08
-    ObjectRefHandle hTrackingRef;     // 10
-    float fBestDistance;              // 14
+    TESQuest* pClosestQuest;                 // 00
+    TESQuestTarget* pClosestQuestTarget;          // 08
+    BSPointerHandle_TESObjectREFR hClosestTrackingRef;     // 10
+    float fClosestDistance;              // 14
 
     BSContainer::ForEachResult operator()(TESQuest* const& apQuest, QuestTargetArray* apTargets)
     {
@@ -124,10 +124,10 @@ bool FindNearestObjective(ClosestQuestTarget& arResult)
     arResult.pTarget = 0;
     arResult.hTrackingRef = BSUntypedPointerHandle_21_5_hNull;
     FindNearestObjectiveFunctor functor;
-    functor.pQuest = 0;
-    functor.pTarget = 0;
-    functor.hTrackingRef.uiHandle = 0;
-    functor.fBestDistance = FLT_MAX;
+    functor.pClosestQuest = 0;
+    functor.pClosestQuestTarget = 0;
+    functor.hClosestTrackingRef.iBits = 0;
+    functor.fClosestDistance = FLT_MAX;
     {
         PlayerCharacter* pPlayer = pPlayer_2;
         BSAutoLock<BSSpinLock> kLock(pPlayer->QuestTargetLock);
@@ -157,9 +157,9 @@ bool FindNearestObjective(ClosestQuestTarget& arResult)
             while (pEntry < pTableEnd && !pEntry->pNext);
         }
     }
-    arResult.pQuest = functor.pQuest;
-    arResult.pTarget = functor.pTarget;
-    arResult.hTrackingRef = functor.hTrackingRef;
+    arResult.pQuest = functor.pClosestQuest;
+    arResult.pTarget = functor.pClosestQuestTarget;
+    arResult.hTrackingRef = functor.hClosestTrackingRef;
     return arResult.pTarget != 0;
 }
 }
@@ -715,7 +715,7 @@ struct ClosestQuestTarget
 {
     TESQuest* pQuest;                          // 0x00
     TESQuestTarget* pTarget;               // 0x08
-    BSPointerHandle<TESObjectREFR> hRef;   // 0x10
+    BSPointerHandle<TESObjectREFR> hTrackingRef;   // 0x10
 };
 
 namespace
@@ -770,7 +770,7 @@ void GuideEffect::Start()
     else
     {
         NiPointer<TESObjectREFR> sptarget;
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(closestTarget.hRef, sptarget);
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(closestTarget.hTrackingRef, sptarget);
         if (sptarget)
         {
             if (!spplayerMarker || GetSquaredDistance(pPlayer_2->data.Location, spplayerMarker->data.Location) > GetSquaredDistance(pPlayer_2->data.Location, sptarget->data.Location))

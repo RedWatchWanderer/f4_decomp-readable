@@ -62,7 +62,7 @@ enum SIT_SLEEP_STATE { SS_SITTING = 3, SS_SLEEPING = 7 };
 class TESObjectCELL {
 public:
     char cellData[0x44];
-    unsigned char cellState;
+    unsigned char cCellState;
 };
 
 struct ReferenceMethods {
@@ -137,7 +137,7 @@ extern ObjectRefHandle *AIProcess_GetCurrentFurniture(const AIProcess *, ObjectR
 
 class TESPackage;
 struct AITargetContext {
-    Actor *pActor;
+    Actor *rUser;
     TESPackage *pPackage;
 };
 
@@ -156,7 +156,7 @@ static inline bool IsDisabled(TESObjectREFR *ref) { return ((ref->iFormFlags >> 
 
 struct SleepExecState {
     virtual ~SleepExecState();
-    IAITarget *pTarget;
+    IAITarget *pFurniture;
     char targetState[16];
     bool bSleep;
 };
@@ -170,8 +170,8 @@ struct BGSProcessParams {
 
 class BGSProcessContext {
 public:
-    BGSProcessParams *pPackageContext;
-    SleepExecState *pExecState;
+    BGSProcessParams *rParams;
+    SleepExecState *rExecState;
     void SetNodeFailed();
 };
 
@@ -194,31 +194,31 @@ public:
 
 // src: PC_PDB_2019 0x1406ff710
 void BGSProcedureSleep::InitActorAnimPose(BGSProcessContext &arContext) const {
-    SleepExecState *rexecState = arContext.pExecState;
-    if (!arContext.pPackageContext->bLoadIntoFurniture)
+    SleepExecState *rexecState = arContext.rExecState;
+    if (!arContext.rParams->bLoadIntoFurniture)
         return;
-    if (!rexecState->pTarget)
+    if (!rexecState->pFurniture)
         InitExecState(arContext);
-    IAITarget *pTarget = rexecState->pTarget;
-    Actor *pActor = arContext.pPackageContext->pActor;
+    IAITarget *pTarget = rexecState->pFurniture;
+    Actor *pActor = arContext.rParams->pActor;
     AIProcess *pProcess = pActor->pCurrentProcess;
     if (!pTarget || Actor_IsPathing(pActor) || !pProcess)
         return;
-    TESPackage *pPackage = arContext.pPackageContext->pPackage;
+    TESPackage *pPackage = arContext.rParams->pPackage;
     AITargetContext targContext = { pActor, pPackage };
     ObjectRefHandle hfurniture;
-    rexecState->pTarget->GetTargetHandle(&hfurniture, targContext);
+    rexecState->pFurniture->GetTargetHandle(&hfurniture, targContext);
     NiPointer<TESObjectREFR> spfurniture;
     for (;;) {
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hfurniture, spfurniture);
-        bool bMore = rexecState->pTarget->HasMoreTargets();
+        bool bMore = rexecState->pFurniture->HasMoreTargets();
         TESObjectREFR *pFurniture = spfurniture.m_pObject;
         if (pFurniture && TESObjectREFR_IsFurniture(pFurniture) && !IsDisabled(pFurniture) &&
             TESObjectREFR_Util_ExistInSameSpace(pFurniture, pActor, false) && TESObjectREFR_IsAnOwner(pFurniture, pActor, true, false)) {
             TESObjectCELL *pfurnCell = pFurniture->pParentCell;
             unsigned iMarker = (unsigned)-1;
             bool bOccupied = false;
-            if ((*reinterpret_cast<ReferenceMethods **>(pFurniture))->Get3D(pFurniture) || (pfurnCell && pfurnCell->cellState >= 2)) {
+            if ((*reinterpret_cast<ReferenceMethods **>(pFurniture))->Get3D(pFurniture) || (pfurnCell && pfurnCell->cCellState >= 2)) {
                 bOccupied = true;
                 ObjectRefHandle hCurrent;
                 ActorHandle actorHandle, user;
@@ -230,7 +230,7 @@ void BGSProcedureSleep::InitActorAnimPose(BGSProcessContext &arContext) const {
                 }
             }
             if (TESObjectREFR_IsPerch(pFurniture) == true) {
-                Actor &actor = *arContext.pPackageContext->pActor;
+                Actor &actor = *arContext.rParams->pActor;
                 iMarker = TESObjectREFR_SetFirstFreeMarkerUsed(pFurniture, actor, true);
             } else {
                 BSScrapArray<InteractionUtils::MarkerData> markerDataA;
@@ -265,8 +265,8 @@ void BGSProcedureSleep::InitActorAnimPose(BGSProcessContext &arContext) const {
             arContext.SetNodeFailed();
             return;
         }
-        rexecState->pTarget->NextTarget();
+        rexecState->pFurniture->NextTarget();
         ObjectRefHandle next;
-        hfurniture = *rexecState->pTarget->GetTargetHandle(&next, targContext);
+        hfurniture = *rexecState->pFurniture->GetTargetHandle(&next, targContext);
     }
 }

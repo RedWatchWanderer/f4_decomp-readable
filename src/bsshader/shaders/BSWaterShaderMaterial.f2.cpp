@@ -6,30 +6,30 @@
 // @f4 0x14288a650  bsshader/shaders/BSWaterShaderMaterial.cpp:149
 
 struct WaterParameterVector {
-    float x, y, z, w;
+    float r, g, b, a;
 };
 
 class BSWaterShaderMaterial : public BSShaderMaterial {
 public:
     class NiTexture* textures[4];
-    WaterParameterVector shallowColor;
-    WaterParameterVector deepColor;
-    WaterParameterVector reflectionColor;
-    WaterParameterVector underwaterFogColor;
-    WaterParameterVector lightSiltColor;
-    WaterParameterVector darkSiltColor;
-    WaterParameterVector specularReflectionAndAlpha;
-    WaterParameterVector noiseDepthAndSparkle;
-    WaterParameterVector surfaceAndNormals;
-    WaterParameterVector fogAlpha;
-    WaterParameterVector fogAndFresnel;
+    WaterParameterVector kShallowColor;
+    WaterParameterVector kDeepColor;
+    WaterParameterVector kReflectionColor;
+    WaterParameterVector kUnderwaterFogColor;
+    WaterParameterVector kLightSiltColor;
+    WaterParameterVector kDarkSiltColor;
+    WaterParameterVector kVarAmounts;
+    WaterParameterVector kWaterParams;
+    WaterParameterVector kWaterParams2;
+    WaterParameterVector kWaterParams3;
+    WaterParameterVector kWaterParams4;
     WaterParameterVector motion[2];
-    WaterParameterVector uvScales;
-    WaterParameterVector waveAmplitudes;
-    WaterParameterVector waterPlane;
+    WaterParameterVector kNormalsScale;
+    WaterParameterVector kNormalsAmplitude;
+    WaterParameterVector kReflectPlane;
     unsigned int options[2];
     unsigned char materialFlags[2];
-    bool screenSpaceReflections;
+    bool bUseSSR;
     bool DoIsCopy(const BSShaderMaterial* other);
 };
 
@@ -38,43 +38,43 @@ bool BSWaterShaderMaterial::DoIsCopy(const BSShaderMaterial* apMaterial)
 {
     const BSWaterShaderMaterial* water = static_cast<const BSWaterShaderMaterial*>(apMaterial);
     const float tolerance = 0.001f;
-    return fabsf(shallowColor.x - water->shallowColor.x) < tolerance &&
-           fabsf(shallowColor.y - water->shallowColor.y) < tolerance &&
-           fabsf(shallowColor.z - water->shallowColor.z) < tolerance &&
-           fabsf(shallowColor.w - water->shallowColor.w) < tolerance &&
-           fabsf(deepColor.x - water->deepColor.x) < tolerance &&
-           fabsf(deepColor.y - water->deepColor.y) < tolerance &&
-           fabsf(deepColor.z - water->deepColor.z) < tolerance &&
-           fabsf(deepColor.w - water->deepColor.w) < tolerance &&
-           fabsf(specularReflectionAndAlpha.x - water->specularReflectionAndAlpha.x) < tolerance &&
-           fabsf(specularReflectionAndAlpha.y - water->specularReflectionAndAlpha.y) < tolerance &&
-           fabsf(specularReflectionAndAlpha.z - water->specularReflectionAndAlpha.z) < tolerance &&
-           fabsf(specularReflectionAndAlpha.w - water->specularReflectionAndAlpha.w) < tolerance &&
-           fabsf(noiseDepthAndSparkle.x - water->noiseDepthAndSparkle.x) < tolerance &&
-           fabsf(noiseDepthAndSparkle.y - water->noiseDepthAndSparkle.y) < tolerance &&
-           fabsf(noiseDepthAndSparkle.z - water->noiseDepthAndSparkle.z) < tolerance &&
-           fabsf(noiseDepthAndSparkle.w - water->noiseDepthAndSparkle.w) < tolerance &&
-           fabsf(surfaceAndNormals.x - water->surfaceAndNormals.x) < tolerance &&
-           fabsf(surfaceAndNormals.y - water->surfaceAndNormals.y) < tolerance &&
-           fabsf(surfaceAndNormals.z - water->surfaceAndNormals.z) < tolerance &&
-           fabsf(surfaceAndNormals.w - water->surfaceAndNormals.w) < tolerance &&
-           fabsf(fogAlpha.x - water->fogAlpha.x) < tolerance &&
-           fabsf(fogAlpha.y - water->fogAlpha.y) < tolerance &&
-           fabsf(fogAlpha.z - water->fogAlpha.z) < tolerance &&
-           fabsf(fogAlpha.w - water->fogAlpha.w) < tolerance &&
-           fabsf(fogAndFresnel.x - water->fogAndFresnel.x) < tolerance &&
-           fabsf(fogAndFresnel.y - water->fogAndFresnel.y) < tolerance &&
-           fabsf(fogAndFresnel.z - water->fogAndFresnel.z) < tolerance &&
-           fabsf(fogAndFresnel.w - water->fogAndFresnel.w) < tolerance &&
-           fabsf(uvScales.x - water->uvScales.x) < tolerance &&
-           fabsf(uvScales.y - water->uvScales.y) < tolerance &&
-           fabsf(uvScales.z - water->uvScales.z) < tolerance &&
-           fabsf(uvScales.w - water->uvScales.w) < tolerance &&
-           fabsf(waveAmplitudes.x - water->waveAmplitudes.x) < tolerance &&
-           fabsf(waveAmplitudes.y - water->waveAmplitudes.y) < tolerance &&
-           fabsf(waveAmplitudes.z - water->waveAmplitudes.z) < tolerance &&
-           fabsf(waveAmplitudes.w - water->waveAmplitudes.w) < tolerance &&
+    return fabsf(kShallowColor.r - water->kShallowColor.r) < tolerance &&
+           fabsf(kShallowColor.g - water->kShallowColor.g) < tolerance &&
+           fabsf(kShallowColor.b - water->kShallowColor.b) < tolerance &&
+           fabsf(kShallowColor.a - water->kShallowColor.a) < tolerance &&
+           fabsf(kDeepColor.r - water->kDeepColor.r) < tolerance &&
+           fabsf(kDeepColor.g - water->kDeepColor.g) < tolerance &&
+           fabsf(kDeepColor.b - water->kDeepColor.b) < tolerance &&
+           fabsf(kDeepColor.a - water->kDeepColor.a) < tolerance &&
+           fabsf(kVarAmounts.r - water->kVarAmounts.r) < tolerance &&
+           fabsf(kVarAmounts.g - water->kVarAmounts.g) < tolerance &&
+           fabsf(kVarAmounts.b - water->kVarAmounts.b) < tolerance &&
+           fabsf(kVarAmounts.a - water->kVarAmounts.a) < tolerance &&
+           fabsf(kWaterParams.r - water->kWaterParams.r) < tolerance &&
+           fabsf(kWaterParams.g - water->kWaterParams.g) < tolerance &&
+           fabsf(kWaterParams.b - water->kWaterParams.b) < tolerance &&
+           fabsf(kWaterParams.a - water->kWaterParams.a) < tolerance &&
+           fabsf(kWaterParams2.r - water->kWaterParams2.r) < tolerance &&
+           fabsf(kWaterParams2.g - water->kWaterParams2.g) < tolerance &&
+           fabsf(kWaterParams2.b - water->kWaterParams2.b) < tolerance &&
+           fabsf(kWaterParams2.a - water->kWaterParams2.a) < tolerance &&
+           fabsf(kWaterParams3.r - water->kWaterParams3.r) < tolerance &&
+           fabsf(kWaterParams3.g - water->kWaterParams3.g) < tolerance &&
+           fabsf(kWaterParams3.b - water->kWaterParams3.b) < tolerance &&
+           fabsf(kWaterParams3.a - water->kWaterParams3.a) < tolerance &&
+           fabsf(kWaterParams4.r - water->kWaterParams4.r) < tolerance &&
+           fabsf(kWaterParams4.g - water->kWaterParams4.g) < tolerance &&
+           fabsf(kWaterParams4.b - water->kWaterParams4.b) < tolerance &&
+           fabsf(kWaterParams4.a - water->kWaterParams4.a) < tolerance &&
+           fabsf(kNormalsScale.r - water->kNormalsScale.r) < tolerance &&
+           fabsf(kNormalsScale.g - water->kNormalsScale.g) < tolerance &&
+           fabsf(kNormalsScale.b - water->kNormalsScale.b) < tolerance &&
+           fabsf(kNormalsScale.a - water->kNormalsScale.a) < tolerance &&
+           fabsf(kNormalsAmplitude.r - water->kNormalsAmplitude.r) < tolerance &&
+           fabsf(kNormalsAmplitude.g - water->kNormalsAmplitude.g) < tolerance &&
+           fabsf(kNormalsAmplitude.b - water->kNormalsAmplitude.b) < tolerance &&
+           fabsf(kNormalsAmplitude.a - water->kNormalsAmplitude.a) < tolerance &&
            options[0] == water->options[0] &&
            options[1] == water->options[1] &&
-           screenSpaceReflections == water->screenSpaceReflections;
+           bUseSSR == water->bUseSSR;
 }

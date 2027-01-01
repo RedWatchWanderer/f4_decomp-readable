@@ -89,52 +89,52 @@ class NiStream {
 public:
     virtual ~NiStream();
     NiStream();
-    BSStreamHeader header;
-    ObjectGroups groups;
-    uint32_t maxVersion, maxUserVersion;
-    char inputFilePath[260];
-    bool littleEndian, swapAllowed;
-    NiSearchPath* loadData;
-    NiTLargeObjectArray<NiPointer<NiObject> > objects;
-    NiTLargePrimitiveArray<uint32_t> objectSizes;
-    NiTLargeObjectArray<NiPointer<NiObject> > topObjects;
-    NiTLargeObjectArray<BSFixedString> fixedStrings;
-    NiBinaryStream *input, *output;
-    uint32_t linkIndex, linkBlockIndex;
-    NiTPointerMap<const NiObject*, uint32_t> registerMap;
-    uint16_t avObjectFlags, timeControllerFlags, propertyFlags, streamFlags;
-    uint32_t loadIndex, linkObjectIndex, postLinkIndex;
-    char lastLoadedRTTI[260];
-    uint32_t lastError;
-    char lastErrorMessage[260], filePath[260];
+    BSStreamHeader m_BSStreamHeader;
+    ObjectGroups m_kGroups;
+    uint32_t m_uiNifFileVersion, m_uiNifFileUserDefinedVersion;
+    char m_acFileName[260];
+    bool m_bSaveLittleEndian, m_bSourceIsLittleEndian;
+    NiSearchPath* m_pkSearchPath;
+    NiTLargeObjectArray<NiPointer<NiObject> > m_kObjects;
+    NiTLargePrimitiveArray<uint32_t> m_kObjectSizes;
+    NiTLargeObjectArray<NiPointer<NiObject> > m_kTopObjects;
+    NiTLargeObjectArray<BSFixedString> m_kFixedStrings;
+    NiBinaryStream *m_pkIstr, *m_pkOstr;
+    uint32_t m_uiLinkIndex, m_uiLinkBlockIndex;
+    NiTPointerMap<const NiObject*, uint32_t> m_kRegisterMap;
+    uint16_t m_usNiAVObjectFlags, m_usNiTimeControllerFlags, m_usNiPropertyFlags, StreamFlags;
+    uint32_t m_uiLoad, m_uiLink, m_uiPostLink;
+    char m_acLastLoadedRTTI[260];
+    uint32_t m_uiLastError;
+    char m_acLastErrorMessage[260], m_acFilePath[260];
 };
 
 // src: NiStream RTTI and member order, earlier SaveHeader reconstruction,
 // CommonLibSSE-NG NiStream public member names.
-NiStream::NiStream() : objects(1024), objectSizes(1), topObjects(1), fixedStrings(128),
-    streamFlags(1), lastError(0)
+NiStream::NiStream() : m_kObjects(1024), m_kObjectSizes(1), m_kTopObjects(1), m_kFixedStrings(128),
+    StreamFlags(1), m_uiLastError(0)
 {
-    lastErrorMessage[0] = 0;
-    input = 0;
-    output = 0;
-    maxVersion = NiStream_ms_uiNifMaxVersion;
-    maxUserVersion = NiStream_ms_uiNifMaxUserDefinedVersion;
-    littleEndian = true;
-    swapAllowed = true;
-    inputFilePath[0] = 0;
-    linkIndex = linkBlockIndex = 0;
+    m_acLastErrorMessage[0] = 0;
+    m_pkIstr = 0;
+    m_pkOstr = 0;
+    m_uiNifFileVersion = NiStream_ms_uiNifMaxVersion;
+    m_uiNifFileUserDefinedVersion = NiStream_ms_uiNifMaxUserDefinedVersion;
+    m_bSaveLittleEndian = true;
+    m_bSourceIsLittleEndian = true;
+    m_acFileName[0] = 0;
+    m_uiLinkIndex = m_uiLinkBlockIndex = 0;
     NiStream_bUseDefaultPath = true;
-    lastError = 0;
-    lastErrorMessage[0] = 0;
-    loadData = 0;
-    avObjectFlags = 0;
-    timeControllerFlags = 0;
-    propertyFlags = 0;
-    loadIndex = 0;
-    linkObjectIndex = 0;
-    postLinkIndex = 0;
-    memset(lastLoadedRTTI, 0, sizeof(lastLoadedRTTI));
-    memset(filePath, 0, sizeof(filePath));
+    m_uiLastError = 0;
+    m_acLastErrorMessage[0] = 0;
+    m_pkSearchPath = 0;
+    m_usNiAVObjectFlags = 0;
+    m_usNiTimeControllerFlags = 0;
+    m_usNiPropertyFlags = 0;
+    m_uiLoad = 0;
+    m_uiLink = 0;
+    m_uiPostLink = 0;
+    memset(m_acLastLoadedRTTI, 0, sizeof(m_acLastLoadedRTTI));
+    memset(m_acFilePath, 0, sizeof(m_acFilePath));
 }
 
 }   // namespace ns_NiStream_ctor
@@ -264,14 +264,14 @@ public:
     virtual ~NiStream();
     void RemoveAllObjects();
 
-    uint32_t m_uiSaveFlags;
-    char m_acHeaderAuthor[64];
-    char m_acHeaderProcessScript[64];
-    char m_acHeaderExportScript[64];
-    char m_acHeaderExtra[260];
-    BSTArray<void*, BSTSmallArrayHeapAllocator<32> > m_kSmallArray;
-    uint32_t m_uiLoadVersion;
-    uint32_t m_uiLoadUserVersion;
+    uint32_t m_BSStreamHeader_uiVersion;
+    char m_BSStreamHeader_pAuthor[64];
+    char m_BSStreamHeader_pProcessScript[64];
+    char m_BSStreamHeader_pExportScript[64];
+    char m_BSStreamHeader_pMaxFilePath[260];
+    BSTArray<void*, BSTSmallArrayHeapAllocator<32> > m_kGroups;
+    uint32_t m_uiNifFileVersion;
+    uint32_t m_uiNifFileUserDefinedVersion;
     char m_acFileName[260];
     uint16_t unk30C;
     uint16_t unk30E;
@@ -279,7 +279,7 @@ public:
     NiTLargeObjectArray<NiPointer<NiObject> > m_kObjects;
     NiTLargePrimitiveArray<uint32_t> m_kTopObjects;
     NiTLargeObjectArray<NiPointer<NiObject> > m_kLinkIDs;
-    NiTLargeObjectArray<BSFixedString> m_kStrings;
+    NiTLargeObjectArray<BSFixedString> m_kFixedStrings;
     NiBinaryStream* m_pkIstr;
     NiBinaryStream* m_pkOstr;
     void* unk3A8;

@@ -33,7 +33,7 @@ private:
 };
 
 namespace InventoryInterface {
-    struct Handle { unsigned int id; };
+    struct Handle { unsigned int uiID; };
 }
 
 // src: PC_PDB_2019 BSTSmallArray<unsigned short,4>
@@ -96,8 +96,8 @@ namespace TESObjectREFR_Events {
 class BGSPickPocket {
 public:
     BGSPickPocket(TESObjectREFR* apActor, unsigned int auiSuccess);
-    unsigned int uiHandleID;   // 0x0
-    unsigned int uiSuccess;    // 0x4
+    unsigned int hTarget;   // 0x0
+    unsigned int iSuccess;    // 0x4
 };
 
 // src: reasoned: the typed AddEvent forwards to the protected untyped one with the event's type id
@@ -133,7 +133,7 @@ bool PlayerCharacter::AttemptPickpocket(TESObjectREFR* apContainerRef, const Inv
         ? static_cast<Actor*>(apContainerRef) : 0;
 
     const unsigned int uiSteal = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->GetStealValue(
-        arEntry.hInvHandle.id, arEntry.usStackIndexA[0], apContainerRef, aiNumber, abFromContainer);
+        arEntry.hInvHandle.uiID, arEntry.usStackIndexA[0], apContainerRef, aiNumber, abFromContainer);
     const unsigned int uiValue = uiSteal > 1 ? uiSteal : 1;
 
     // Unconscious targets do not detect either taking or placing an item.

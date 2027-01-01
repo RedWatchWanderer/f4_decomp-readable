@@ -36,16 +36,16 @@ void NiFilename_GetFullPath(void* a, void* pcFullPath, uint32_t uiStrLen)
 namespace ns_NiFilename_Splitpath {
 struct NiFilename
 {
-    char directory[0x100];
-    char drive[3];
-    char extension[0x100];
-    char filename[0x100];
+    char m_acDir[0x100];
+    char m_acDrive[3];
+    char m_acExt[0x100];
+    char m_acFname[0x100];
     void Splitpath(const char* path);
 };
 
 void NiFilename::Splitpath(const char* pcStr)
 {
-    _splitpath_s(pcStr, drive, 3, directory, 0x100, filename, 0x100, extension, 0x100);
+    _splitpath_s(pcStr, m_acDrive, 3, m_acDir, 0x100, m_acFname, 0x100, m_acExt, 0x100);
 }
 }   // namespace ns_NiFilename_Splitpath
 

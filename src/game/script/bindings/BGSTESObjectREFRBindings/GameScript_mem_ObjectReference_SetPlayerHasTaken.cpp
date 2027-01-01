@@ -174,7 +174,7 @@ public:
 	void FindAndWriteStackDataForInventoryItem(BGSInventoryItem::StackDataCompareFunctor& arCompare, BGSInventoryItem::StackDataWriteFunctor& arWrite, bool abValue);
 
 	char pad08[0xf8];
-	ExtraDataList* pExtra;
+	ExtraDataList* spExtraList;
 };
 
 namespace Workshop
@@ -221,7 +221,7 @@ void GameScript_mem_ObjectReference_SetPlayerHasTaken(void*, unsigned int, ItemR
 	ArgsClosure kArgs = { arg1, &apSelf };
 	if (apSelf.pRef)
 	{
-		apSelf.pRef->pExtra->SetExtraFlag(static_cast<EXTRA_FLAGS_ENUM>(0x20), arg1);
+		apSelf.pRef->spExtraList->SetExtraFlag(static_cast<EXTRA_FLAGS_ENUM>(0x20), arg1);
 		if (apSelf.pRef)
 			apSelf.pRef->AddChange(0x80000000);
 	}

@@ -44,17 +44,17 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagi
 // vtable binds CombatInventoryItemScroll to CombatMagicCasterLight).  Only the
 // offsets this constructor writes are modelled.  src: RTTI
 #pragma pack(push, 4)
-struct CombatInventoryItemMagic_ScrollLight
+struct CombatInventoryItemMagicT
 {
     void* volatile vtable;  // 0x00
-    uint32_t refCount;      // 0x08
+    uint32_t m_uiRefCount;      // 0x08
     unsigned char pad0c[4];
     void* field10;          // 0x10
-    void* field18;          // 0x18
-    uint32_t field20;       // 0x20
-    uint32_t field24;       // 0x24
-    void* field28;          // 0x28
-    uint32_t field30;       // 0x30
+    void* Item_spInstanceData;          // 0x18
+    uint32_t fScore;       // 0x20
+    uint32_t Flags;       // 0x24
+    void* Slot_pEquipSlot;          // 0x28
+    uint32_t Slot_Slot;       // 0x30
     unsigned char pad34[0x18];
     void* volatile field4c; // 0x4c
 };
@@ -66,16 +66,16 @@ extern "C" void* CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_Com
 extern long NiRefObject_ms_uiObjects;         // live reference-counted object counter
 extern "C" void BGSObjectInstance_ctor_TESForm(void* object, void* first, void* second);
 
-extern "C" void* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterLight(CombatInventoryItemMagic_ScrollLight* self)
+extern "C" void* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterLight(CombatInventoryItemMagicT* self)
 {
     self->vtable = NiRefObject_vftable;
-    self->refCount = 0;
+    self->m_uiRefCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     self->vtable = CombatInventoryItem_vftable;
     BGSObjectInstance_ctor_TESForm(&self->field10, 0, 0);
-    self->field24 = 0;
-    self->field28 = 0;
-    self->field30 = 0;
+    self->Flags = 0;
+    self->Slot_pEquipSlot = 0;
+    self->Slot_Slot = 0;
     self->field4c = 0;
     self->vtable = CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterLight;
     return self;
@@ -98,13 +98,13 @@ public:
     CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
-    unsigned int refCount;  // 08
-    TESForm* object;        // 10 (BGSObjectInstance)
-    TBO_InstanceData* instanceData;     // 18
-    float itemScore;        // 20
-    unsigned int slot;      // 24
-    BGSEquipSlot* owner;            // 28
-    unsigned int flags;     // 30
+    unsigned int m_uiRefCount;  // 08
+    TESForm* Item_pObject;        // 10 (BGSObjectInstance)
+    TBO_InstanceData* Item_spInstanceData;     // 18
+    float fScore;        // 20
+    unsigned int Flags;      // 24
+    BGSEquipSlot* Slot_pEquipSlot;            // 28
+    unsigned int Slot_Slot;     // 30
     float range;            // 34
 };
 
@@ -188,13 +188,13 @@ public:
     CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
-    unsigned int refCount;  // 08
-    TESForm* object;        // 10 (BGSObjectInstance)
-    TBO_InstanceData* instanceData;     // 18
-    float itemScore;        // 20
-    unsigned int slot;      // 24
-    BGSEquipSlot* owner;            // 28
-    unsigned int flags;     // 30
+    unsigned int m_uiRefCount;  // 08
+    TESForm* Item_pObject;        // 10 (BGSObjectInstance)
+    TBO_InstanceData* Item_spInstanceData;     // 18
+    float fScore;        // 20
+    unsigned int Flags;      // 24
+    BGSEquipSlot* Slot_pEquipSlot;            // 28
+    unsigned int Slot_Slot;     // 30
     float range;            // 34
 };
 
@@ -278,13 +278,13 @@ public:
     CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
-    unsigned int refCount;  // 08
-    TESForm* object;        // 10 (BGSObjectInstance)
-    TBO_InstanceData* instanceData;     // 18
-    float itemScore;        // 20
-    unsigned int slot;      // 24
-    BGSEquipSlot* owner;            // 28
-    unsigned int flags;     // 30
+    unsigned int m_uiRefCount;  // 08
+    TESForm* Item_pObject;        // 10 (BGSObjectInstance)
+    TBO_InstanceData* Item_spInstanceData;     // 18
+    float fScore;        // 20
+    unsigned int Flags;      // 24
+    BGSEquipSlot* Slot_pEquipSlot;            // 28
+    unsigned int Slot_Slot;     // 30
     float range;            // 34
 };
 
@@ -368,13 +368,13 @@ public:
     CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
-    unsigned int refCount;  // 08
-    TESForm* object;        // 10 (BGSObjectInstance)
-    TBO_InstanceData* instanceData;     // 18
-    float itemScore;        // 20
-    unsigned int slot;      // 24
-    BGSEquipSlot* owner;            // 28
-    unsigned int flags;     // 30
+    unsigned int m_uiRefCount;  // 08
+    TESForm* Item_pObject;        // 10 (BGSObjectInstance)
+    TBO_InstanceData* Item_spInstanceData;     // 18
+    float fScore;        // 20
+    unsigned int Flags;      // 24
+    BGSEquipSlot* Slot_pEquipSlot;            // 28
+    unsigned int Slot_Slot;     // 30
     float range;            // 34
 };
 
@@ -458,13 +458,13 @@ public:
     CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
-    unsigned int refCount;  // 08
-    TESForm* object;        // 10 (BGSObjectInstance)
-    TBO_InstanceData* instanceData;     // 18
-    float itemScore;        // 20
-    unsigned int slot;      // 24
-    BGSEquipSlot* owner;            // 28
-    unsigned int flags;     // 30
+    unsigned int m_uiRefCount;  // 08
+    TESForm* Item_pObject;        // 10 (BGSObjectInstance)
+    TBO_InstanceData* Item_spInstanceData;     // 18
+    float fScore;        // 20
+    unsigned int Flags;      // 24
+    BGSEquipSlot* Slot_pEquipSlot;            // 28
+    unsigned int Slot_Slot;     // 30
     float range;            // 34
 };
 
@@ -548,13 +548,13 @@ public:
     CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
-    unsigned int refCount;  // 08
-    TESForm* object;        // 10 (BGSObjectInstance)
-    TBO_InstanceData* instanceData;     // 18
-    float itemScore;        // 20
-    unsigned int slot;      // 24
-    BGSEquipSlot* owner;            // 28
-    unsigned int flags;     // 30
+    unsigned int m_uiRefCount;  // 08
+    TESForm* Item_pObject;        // 10 (BGSObjectInstance)
+    TBO_InstanceData* Item_spInstanceData;     // 18
+    float fScore;        // 20
+    unsigned int Flags;      // 24
+    BGSEquipSlot* Slot_pEquipSlot;            // 28
+    unsigned int Slot_Slot;     // 30
     float range;            // 34
 };
 
@@ -638,13 +638,13 @@ public:
     CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
-    unsigned int refCount;  // 08
-    TESForm* object;        // 10 (BGSObjectInstance)
-    TBO_InstanceData* instanceData;     // 18
-    float itemScore;        // 20
-    unsigned int slot;      // 24
-    BGSEquipSlot* owner;            // 28
-    unsigned int flags;     // 30
+    unsigned int m_uiRefCount;  // 08
+    TESForm* Item_pObject;        // 10 (BGSObjectInstance)
+    TBO_InstanceData* Item_spInstanceData;     // 18
+    float fScore;        // 20
+    unsigned int Flags;      // 24
+    BGSEquipSlot* Slot_pEquipSlot;            // 28
+    unsigned int Slot_Slot;     // 30
     float range;            // 34
 };
 
@@ -728,13 +728,13 @@ public:
     CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
-    unsigned int refCount;  // 08
-    TESForm* object;        // 10 (BGSObjectInstance)
-    TBO_InstanceData* instanceData;     // 18
-    float itemScore;        // 20
-    unsigned int slot;      // 24
-    BGSEquipSlot* owner;            // 28
-    unsigned int flags;     // 30
+    unsigned int m_uiRefCount;  // 08
+    TESForm* Item_pObject;        // 10 (BGSObjectInstance)
+    TBO_InstanceData* Item_spInstanceData;     // 18
+    float fScore;        // 20
+    unsigned int Flags;      // 24
+    BGSEquipSlot* Slot_pEquipSlot;            // 28
+    unsigned int Slot_Slot;     // 30
     float range;            // 34
 };
 
@@ -804,39 +804,39 @@ CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatI
 
 // @f4 0x141068260
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterWard_CombatMagicCaster {
-struct MagicItem;
+struct CombatInventoryItemMagicT;
 
 extern const void* CombatInventoryItemMagic_vftable;
 extern const void* CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterWard;
 
 struct MagicItemParameters
 {
-    uint32_t targetFlags;
-    uint32_t castFlags;
+    uint32_t fMinRange;
+    uint32_t fMaxRange;
 };
 
-struct MagicItem
+struct CombatInventoryItemMagicT
 {
     const void* dispatch;
     unsigned char inventoryState[0x30];
-    void* spell;
-    uint32_t castingType;
-    uint32_t deliveryType;
-    uint32_t cost;
-    MagicItemParameters parameters;
+    void* pEffect;
+    uint32_t fDuration;
+    uint32_t fMagnitude;
+    uint32_t fCost;
+    MagicItemParameters Range;
 };
 
-void CombatInventoryItem_ctor(MagicItem* item, const MagicItem* source);
+void CombatInventoryItem_ctor(CombatInventoryItemMagicT* item, const CombatInventoryItemMagicT* source);
 
-MagicItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterWard_CombatMagicCaster(MagicItem* item, const MagicItem* source)
+CombatInventoryItemMagicT* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterWard_CombatMagicCaster(CombatInventoryItemMagicT* item, const CombatInventoryItemMagicT* source)
 {
     CombatInventoryItem_ctor(item, source);
     item->dispatch = &CombatInventoryItemMagic_vftable;
-    item->spell = source->spell;
-    item->castingType = source->castingType;
-    item->deliveryType = source->deliveryType;
-    item->cost = source->cost;
-    item->parameters = source->parameters;
+    item->pEffect = source->pEffect;
+    item->fDuration = source->fDuration;
+    item->fMagnitude = source->fMagnitude;
+    item->fCost = source->fCost;
+    item->Range = source->Range;
     item->dispatch = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterWard;
     return item;
 }
@@ -880,13 +880,13 @@ public:
     CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
-    unsigned int refCount;  // 08
-    TESForm* object;        // 10 (BGSObjectInstance)
-    TBO_InstanceData* instanceData;     // 18
-    float itemScore;        // 20
-    unsigned int slot;      // 24
-    BGSEquipSlot* owner;            // 28
-    unsigned int flags;     // 30
+    unsigned int m_uiRefCount;  // 08
+    TESForm* Item_pObject;        // 10 (BGSObjectInstance)
+    TBO_InstanceData* Item_spInstanceData;     // 18
+    float fScore;        // 20
+    unsigned int Flags;      // 24
+    BGSEquipSlot* Slot_pEquipSlot;            // 28
+    unsigned int Slot_Slot;     // 30
     float range;            // 34
 };
 
@@ -970,13 +970,13 @@ public:
     CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
-    unsigned int refCount;  // 08
-    TESForm* object;        // 10 (BGSObjectInstance)
-    TBO_InstanceData* instanceData;     // 18
-    float itemScore;        // 20
-    unsigned int slot;      // 24
-    BGSEquipSlot* owner;            // 28
-    unsigned int flags;     // 30
+    unsigned int m_uiRefCount;  // 08
+    TESForm* Item_pObject;        // 10 (BGSObjectInstance)
+    TBO_InstanceData* Item_spInstanceData;     // 18
+    float fScore;        // 20
+    unsigned int Flags;      // 24
+    BGSEquipSlot* Slot_pEquipSlot;            // 28
+    unsigned int Slot_Slot;     // 30
     float range;            // 34
 };
 
@@ -1060,13 +1060,13 @@ public:
     CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
-    unsigned int refCount;  // 08
-    TESForm* object;        // 10 (BGSObjectInstance)
-    TBO_InstanceData* instanceData;     // 18
-    float itemScore;        // 20
-    unsigned int slot;      // 24
-    BGSEquipSlot* owner;            // 28
-    unsigned int flags;     // 30
+    unsigned int m_uiRefCount;  // 08
+    TESForm* Item_pObject;        // 10 (BGSObjectInstance)
+    TBO_InstanceData* Item_spInstanceData;     // 18
+    float fScore;        // 20
+    unsigned int Flags;      // 24
+    BGSEquipSlot* Slot_pEquipSlot;            // 28
+    unsigned int Slot_Slot;     // 30
     float range;            // 34
 };
 
@@ -1150,13 +1150,13 @@ public:
     CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
-    unsigned int refCount;  // 08
-    TESForm* object;        // 10 (BGSObjectInstance)
-    TBO_InstanceData* instanceData;     // 18
-    float itemScore;        // 20
-    unsigned int slot;      // 24
-    BGSEquipSlot* owner;            // 28
-    unsigned int flags;     // 30
+    unsigned int m_uiRefCount;  // 08
+    TESForm* Item_pObject;        // 10 (BGSObjectInstance)
+    TBO_InstanceData* Item_spInstanceData;     // 18
+    float fScore;        // 20
+    unsigned int Flags;      // 24
+    BGSEquipSlot* Slot_pEquipSlot;            // 28
+    unsigned int Slot_Slot;     // 30
     float range;            // 34
 };
 
@@ -1240,13 +1240,13 @@ public:
     CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
-    unsigned int refCount;  // 08
-    TESForm* object;        // 10 (BGSObjectInstance)
-    TBO_InstanceData* instanceData;     // 18
-    float itemScore;        // 20
-    unsigned int slot;      // 24
-    BGSEquipSlot* owner;            // 28
-    unsigned int flags;     // 30
+    unsigned int m_uiRefCount;  // 08
+    TESForm* Item_pObject;        // 10 (BGSObjectInstance)
+    TBO_InstanceData* Item_spInstanceData;     // 18
+    float fScore;        // 20
+    unsigned int Flags;      // 24
+    BGSEquipSlot* Slot_pEquipSlot;            // 28
+    unsigned int Slot_Slot;     // 30
     float range;            // 34
 };
 
@@ -1330,13 +1330,13 @@ public:
     CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
-    unsigned int refCount;  // 08
-    TESForm* object;        // 10 (BGSObjectInstance)
-    TBO_InstanceData* instanceData;     // 18
-    float itemScore;        // 20
-    unsigned int slot;      // 24
-    BGSEquipSlot* owner;            // 28
-    unsigned int flags;     // 30
+    unsigned int m_uiRefCount;  // 08
+    TESForm* Item_pObject;        // 10 (BGSObjectInstance)
+    TBO_InstanceData* Item_spInstanceData;     // 18
+    float fScore;        // 20
+    unsigned int Flags;      // 24
+    BGSEquipSlot* Slot_pEquipSlot;            // 28
+    unsigned int Slot_Slot;     // 30
     float range;            // 34
 };
 
@@ -1419,13 +1419,13 @@ public:
     CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
-    unsigned int refCount;  // 08
-    TESForm* object;        // 10 (BGSObjectInstance)
-    TBO_InstanceData* instanceData;     // 18
-    float itemScore;        // 20
-    unsigned int slot;      // 24
-    BGSEquipSlot* owner;            // 28
-    unsigned int flags;     // 30
+    unsigned int m_uiRefCount;  // 08
+    TESForm* Item_pObject;        // 10 (BGSObjectInstance)
+    TBO_InstanceData* Item_spInstanceData;     // 18
+    float fScore;        // 20
+    unsigned int Flags;      // 24
+    BGSEquipSlot* Slot_pEquipSlot;            // 28
+    unsigned int Slot_Slot;     // 30
     float range;            // 34
 };
 
@@ -1509,13 +1509,13 @@ public:
     CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
-    unsigned int refCount;  // 08
-    TESForm* object;        // 10 (BGSObjectInstance)
-    TBO_InstanceData* instanceData;     // 18
-    float itemScore;        // 20
-    unsigned int slot;      // 24
-    BGSEquipSlot* owner;            // 28
-    unsigned int flags;     // 30
+    unsigned int m_uiRefCount;  // 08
+    TESForm* Item_pObject;        // 10 (BGSObjectInstance)
+    TBO_InstanceData* Item_spInstanceData;     // 18
+    float fScore;        // 20
+    unsigned int Flags;      // 24
+    BGSEquipSlot* Slot_pEquipSlot;            // 28
+    unsigned int Slot_Slot;     // 30
     float range;            // 34
 };
 
@@ -1624,11 +1624,11 @@ struct InventorySelection
     InventorySelection() : score(0.0f), selectedTarget(nullptr), state(0) {}
 };
 
-struct OffensiveStaffItem
+struct CombatInventoryItemMagicT
 {
     const void* dispatch;
-    uint32_t references;
-    BGSObjectInstance instance;
+    uint32_t m_uiRefCount;
+    BGSObjectInstance Item;
     InventorySelection selection;
 
     CastTiming& GetCastTiming()
@@ -1637,7 +1637,7 @@ struct OffensiveStaffItem
         return *reinterpret_cast<CastTiming*>(reinterpret_cast<char*>(this) + castTimingOffset);
     }
 
-    OffensiveStaffItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterOffensive();
+    CombatInventoryItemMagicT* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterOffensive();
 };
 
 extern const void* NiRefObject_vftable[];
@@ -1646,13 +1646,13 @@ extern const void* CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_Co
 extern long NiRefObject_ms_uiObjects;
 BGSObjectInstance* BGSObjectInstance_ctor_TESForm(BGSObjectInstance* instance, ItemForm* form, ItemInstanceData* data);
 
-OffensiveStaffItem* OffensiveStaffItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterOffensive()
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterOffensive()
 {
     dispatch = NiRefObject_vftable;
-    references = 0;
+    m_uiRefCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     dispatch = CombatInventoryItem_vftable;
-    BGSObjectInstance_ctor_TESForm(&instance, 0, 0);
+    BGSObjectInstance_ctor_TESForm(&Item, 0, 0);
     selection.InventorySelection::InventorySelection();
     GetCastTiming().CastTiming::CastTiming();
     dispatch = CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterOffensive;
@@ -1676,13 +1676,13 @@ public:
     CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
-    unsigned int refCount;  // 08
-    TESForm* object;        // 10 (BGSObjectInstance)
-    TBO_InstanceData* instanceData;     // 18
-    float itemScore;        // 20
-    unsigned int slot;      // 24
-    BGSEquipSlot* owner;            // 28
-    unsigned int flags;     // 30
+    unsigned int m_uiRefCount;  // 08
+    TESForm* Item_pObject;        // 10 (BGSObjectInstance)
+    TBO_InstanceData* Item_spInstanceData;     // 18
+    float fScore;        // 20
+    unsigned int Flags;      // 24
+    BGSEquipSlot* Slot_pEquipSlot;            // 28
+    unsigned int Slot_Slot;     // 30
     float range;            // 34
 };
 
@@ -1766,13 +1766,13 @@ public:
     CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
-    unsigned int refCount;  // 08
-    TESForm* object;        // 10 (BGSObjectInstance)
-    TBO_InstanceData* instanceData;     // 18
-    float itemScore;        // 20
-    unsigned int slot;      // 24
-    BGSEquipSlot* owner;            // 28
-    unsigned int flags;     // 30
+    unsigned int m_uiRefCount;  // 08
+    TESForm* Item_pObject;        // 10 (BGSObjectInstance)
+    TBO_InstanceData* Item_spInstanceData;     // 18
+    float fScore;        // 20
+    unsigned int Flags;      // 24
+    BGSEquipSlot* Slot_pEquipSlot;            // 28
+    unsigned int Slot_Slot;     // 30
     float range;            // 34
 };
 
@@ -1849,31 +1849,31 @@ struct CombatRange
     float fMaxRange;
 };
 
-struct MagicInventoryItem
+struct CombatInventoryItemMagicT
 {
     const void* dispatchTable;
     uint8_t inventoryState[0x30];
-    MagicEffect* effect;
-    uint32_t castingFlags;
-    float castingCost;
-    float charge;
-    CombatRange chargeRange;
+    MagicEffect* pEffect;
+    uint32_t fDuration;
+    float fMagnitude;
+    float fCost;
+    CombatRange Range;
 };
 
 extern const void* const CombatInventoryItemMagic_vftable[];
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterRestore[];
 
-void CombatInventoryItem_ctor(MagicInventoryItem* destination, const MagicInventoryItem* source);
+void CombatInventoryItem_ctor(CombatInventoryItemMagicT* destination, const CombatInventoryItemMagicT* source);
 
-MagicInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore_CombatMagicCaster(MagicInventoryItem* destination, const MagicInventoryItem* source)
+CombatInventoryItemMagicT* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore_CombatMagicCaster(CombatInventoryItemMagicT* destination, const CombatInventoryItemMagicT* source)
 {
     CombatInventoryItem_ctor(destination, source);
     destination->dispatchTable = CombatInventoryItemMagic_vftable;
-    destination->effect = source->effect;
-    destination->castingFlags = source->castingFlags;
-    destination->castingCost = source->castingCost;
-    destination->charge = source->charge;
-    destination->chargeRange = source->chargeRange;
+    destination->pEffect = source->pEffect;
+    destination->fDuration = source->fDuration;
+    destination->fMagnitude = source->fMagnitude;
+    destination->fCost = source->fCost;
+    destination->Range = source->Range;
     destination->dispatchTable = CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterRestore;
     return destination;
 }
@@ -1917,13 +1917,13 @@ public:
     CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
-    unsigned int refCount;  // 08
-    TESForm* object;        // 10 (BGSObjectInstance)
-    TBO_InstanceData* instanceData;     // 18
-    float itemScore;        // 20
-    unsigned int slot;      // 24
-    BGSEquipSlot* owner;            // 28
-    unsigned int flags;     // 30
+    unsigned int m_uiRefCount;  // 08
+    TESForm* Item_pObject;        // 10 (BGSObjectInstance)
+    TBO_InstanceData* Item_spInstanceData;     // 18
+    float fScore;        // 20
+    unsigned int Flags;      // 24
+    BGSEquipSlot* Slot_pEquipSlot;            // 28
+    unsigned int Slot_Slot;     // 30
     float range;            // 34
 };
 
@@ -2011,28 +2011,28 @@ extern "C" uint8_t CombatInventoryItem_vftable[];
 extern "C" uint8_t CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterScript[];
 extern "C" volatile long NiRefObject_ms_uiObjects;
 
-struct Cls {
+struct CombatInventoryItemMagicT {
     void* vtable;
-    uint32_t unk08;
+    uint32_t m_uiRefCount;
     uint8_t unk0c[4];
     uint8_t unk10[0x14];
-    uint32_t unk24;
+    uint32_t Flags;
     uint8_t unk28[8];
-    uint32_t unk30;
+    uint32_t Slot_Slot;
     uint8_t unk34[0x18];
     uint8_t unk4c[8];
 };
 
-extern "C" Cls* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterScript(Cls* self)
+extern "C" CombatInventoryItemMagicT* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterScript(CombatInventoryItemMagicT* self)
 {
     self->vtable = NiRefObject_vftable;
-    self->unk08 = 0;
+    self->m_uiRefCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     self->vtable = CombatInventoryItem_vftable;
     BGSObjectInstance_ctor_TESForm(&self->unk10, 0, 0);
-    self->unk24 = 0;
+    self->Flags = 0;
     *reinterpret_cast<void**>(&self->unk28[0]) = nullptr;
-    self->unk30 = 0;
+    self->Slot_Slot = 0;
     std::atomic_signal_fence(std::memory_order_seq_cst);
     *reinterpret_cast<void**>(&self->unk4c[0]) = nullptr;
     self->vtable = CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterScript;
@@ -2056,13 +2056,13 @@ public:
     CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
-    unsigned int refCount;  // 08
-    TESForm* object;        // 10 (BGSObjectInstance)
-    TBO_InstanceData* instanceData;     // 18
-    float itemScore;        // 20
-    unsigned int slot;      // 24
-    BGSEquipSlot* owner;            // 28
-    unsigned int flags;     // 30
+    unsigned int m_uiRefCount;  // 08
+    TESForm* Item_pObject;        // 10 (BGSObjectInstance)
+    TBO_InstanceData* Item_spInstanceData;     // 18
+    float fScore;        // 20
+    unsigned int Flags;      // 24
+    BGSEquipSlot* Slot_pEquipSlot;            // 28
+    unsigned int Slot_Slot;     // 30
     float range;            // 34
 };
 
@@ -2146,13 +2146,13 @@ public:
     CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
-    unsigned int refCount;  // 08
-    TESForm* object;        // 10 (BGSObjectInstance)
-    TBO_InstanceData* instanceData;     // 18
-    float itemScore;        // 20
-    unsigned int slot;      // 24
-    BGSEquipSlot* owner;            // 28
-    unsigned int flags;     // 30
+    unsigned int m_uiRefCount;  // 08
+    TESForm* Item_pObject;        // 10 (BGSObjectInstance)
+    TBO_InstanceData* Item_spInstanceData;     // 18
+    float fScore;        // 20
+    unsigned int Flags;      // 24
+    BGSEquipSlot* Slot_pEquipSlot;            // 28
+    unsigned int Slot_Slot;     // 30
     float range;            // 34
 };
 
@@ -2236,13 +2236,13 @@ public:
     CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
-    unsigned int refCount;  // 08
-    TESForm* object;        // 10 (BGSObjectInstance)
-    TBO_InstanceData* instanceData;     // 18
-    float itemScore;        // 20
-    unsigned int slot;      // 24
-    BGSEquipSlot* owner;            // 28
-    unsigned int flags;     // 30
+    unsigned int m_uiRefCount;  // 08
+    TESForm* Item_pObject;        // 10 (BGSObjectInstance)
+    TBO_InstanceData* Item_spInstanceData;     // 18
+    float fScore;        // 20
+    unsigned int Flags;      // 24
+    BGSEquipSlot* Slot_pEquipSlot;            // 28
+    unsigned int Slot_Slot;     // 30
     float range;            // 34
 };
 
@@ -2326,13 +2326,13 @@ public:
     CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
-    unsigned int refCount;  // 08
-    TESForm* object;        // 10 (BGSObjectInstance)
-    TBO_InstanceData* instanceData;     // 18
-    float itemScore;        // 20
-    unsigned int slot;      // 24
-    BGSEquipSlot* owner;            // 28
-    unsigned int flags;     // 30
+    unsigned int m_uiRefCount;  // 08
+    TESForm* Item_pObject;        // 10 (BGSObjectInstance)
+    TBO_InstanceData* Item_spInstanceData;     // 18
+    float fScore;        // 20
+    unsigned int Flags;      // 24
+    BGSEquipSlot* Slot_pEquipSlot;            // 28
+    unsigned int Slot_Slot;     // 30
     float range;            // 34
 };
 
@@ -2422,11 +2422,11 @@ struct CombatInventoryItemMagic
 struct Arg1
 {
 	char pad00[0x38];
-	unsigned __int64 u38;
-	unsigned int u40;
-	unsigned int u44;
-	unsigned int u48;
-	unsigned __int64 u4c;
+	unsigned __int64 pEffect;
+	unsigned int fDuration;
+	unsigned int fMagnitude;
+	unsigned int fCost;
+	unsigned __int64 Range;
 };
 #pragma pack(pop)
 
@@ -2437,11 +2437,11 @@ CombatInventoryItemMagic* CombatInventoryItemMagic_ctor_CombatMagicCaster(Combat
 {
 	CombatInventoryItem_ctor();
 	apThis->pVtable = CombatInventoryItemMagic_vftable;
-	apThis->pEffect = apArg1->u38;
-	apThis->fDuration = apArg1->u40;
-	apThis->fMagnitude = apArg1->u44;
-	apThis->fCost = apArg1->u48;
-	apThis->Range = apArg1->u4c;
+	apThis->pEffect = apArg1->pEffect;
+	apThis->fDuration = apArg1->fDuration;
+	apThis->fMagnitude = apArg1->fMagnitude;
+	apThis->fCost = apArg1->fCost;
+	apThis->Range = apArg1->Range;
 	return apThis;
 }
 }   // namespace ns_CombatInventoryItemMagic_ctor_CombatMagicCaster
@@ -2463,13 +2463,13 @@ public:
     CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
-    unsigned int refCount;  // 08
-    TESForm* object;        // 10 (BGSObjectInstance)
-    TBO_InstanceData* instanceData;     // 18
-    float itemScore;        // 20
-    unsigned int slot;      // 24
-    BGSEquipSlot* owner;            // 28
-    unsigned int flags;     // 30
+    unsigned int m_uiRefCount;  // 08
+    TESForm* Item_pObject;        // 10 (BGSObjectInstance)
+    TBO_InstanceData* Item_spInstanceData;     // 18
+    float fScore;        // 20
+    unsigned int Flags;      // 24
+    BGSEquipSlot* Slot_pEquipSlot;            // 28
+    unsigned int Slot_Slot;     // 30
     float range;            // 34
 };
 
@@ -2557,8 +2557,8 @@ struct InventorySelection
 struct CombatInventoryItemPotion
 {
     const void* dispatch;
-    uint32_t references;
-    BGSObjectInstance instance;
+    uint32_t m_uiRefCount;
+    BGSObjectInstance Item;
     InventorySelection selection;
 
     PotionTiming& GetPotionTiming()
@@ -2579,10 +2579,10 @@ BGSObjectInstance* BGSObjectInstance_ctor_TESForm(BGSObjectInstance* instance, I
 CombatInventoryItemPotion* CombatInventoryItemPotion::CombatInventoryItemPotion_ctor_CombatMagicCaster()
 {
     dispatch = NiRefObject_vftable;
-    references = 0;
+    m_uiRefCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     dispatch = CombatInventoryItem_vftable;
-    BGSObjectInstance_ctor_TESForm(&instance, 0, 0);
+    BGSObjectInstance_ctor_TESForm(&Item, 0, 0);
     selection.InventorySelection::InventorySelection();
     GetPotionTiming().PotionTiming::PotionTiming();
     dispatch = CombatInventoryItemPotion_vftable;
@@ -2607,13 +2607,13 @@ public:
     CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
-    unsigned int refCount;  // 08
-    TESForm* object;        // 10 (BGSObjectInstance)
-    TBO_InstanceData* instanceData;     // 18
-    float itemScore;        // 20
-    unsigned int slot;      // 24
-    BGSEquipSlot* owner;            // 28
-    unsigned int flags;     // 30
+    unsigned int m_uiRefCount;  // 08
+    TESForm* Item_pObject;        // 10 (BGSObjectInstance)
+    TBO_InstanceData* Item_spInstanceData;     // 18
+    float fScore;        // 20
+    unsigned int Flags;      // 24
+    BGSEquipSlot* Slot_pEquipSlot;            // 28
+    unsigned int Slot_Slot;     // 30
     float range;            // 34
 };
 
@@ -2748,17 +2748,17 @@ struct CombatInventoryItemDispatch
 struct CombatInventoryItem
 {
     const CombatInventoryItemDispatch* dispatch;
-    volatile long references;
+    volatile long m_uiRefCount;
 };
 
 struct InventoryItemReference
 {
-    CombatInventoryItem* item;
+    CombatInventoryItem* m_pObject;
 
-    explicit InventoryItemReference(CombatInventoryItem* value) : item(value)
+    explicit InventoryItemReference(CombatInventoryItem* value) : m_pObject(value)
     {
         if (value)
-            _InterlockedIncrement(&value->references);
+            _InterlockedIncrement(&value->m_uiRefCount);
     }
 };
 
@@ -2766,9 +2766,9 @@ class MagicItem;
 struct CombatMagicCasterDisarm
 {
     const void* dispatch;
-    long references;
-    InventoryItemReference inventoryItem;
-    const void* magicItem;
+    long m_uiRefCount;
+    InventoryItemReference spMagicItem;
+    const void* pMagic;
 };
 
 extern long NiRefObject_ms_uiObjects;
@@ -2779,12 +2779,12 @@ extern const void* CombatMagicCasterDisarm_vftable[];
 CombatMagicCasterDisarm* CombatMagicCasterDisarm_ctor(CombatMagicCasterDisarm* caster, CombatInventoryItem* apMagicItem)
 {
     caster->dispatch = NiRefObject_vftable;
-    caster->references = 0;
+    caster->m_uiRefCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     caster->dispatch = CombatMagicCaster_vftable;
-    caster->inventoryItem.InventoryItemReference::InventoryItemReference(apMagicItem);
-    CombatInventoryItem* inventoryItem = caster->inventoryItem.item;
-    caster->magicItem = inventoryItem->dispatch->getMagicItem(inventoryItem);
+    caster->spMagicItem.InventoryItemReference::InventoryItemReference(apMagicItem);
+    CombatInventoryItem* inventoryItem = caster->spMagicItem.m_pObject;
+    caster->pMagic = inventoryItem->dispatch->getMagicItem(inventoryItem);
     caster->dispatch = CombatMagicCasterDisarm_vftable;
     return caster;
 }
@@ -2810,31 +2810,31 @@ struct CombatMagicCasterOffensive
     long references;
 
     struct CasterInput {
-        CombatInventoryItemMagic* item;
-        MagicEffect* effect;
+        CombatInventoryItemMagic* spMagicItem;
+        MagicEffect* pMagic;
 
         void Initialize(CombatInventoryItemMagic* source)
         {
-            item = source;
+            spMagicItem = source;
             if (source) {
                 _InterlockedIncrement(&source->m_uiRefCount);
             }
-            effect = item->GetEffect();
+            pMagic = spMagicItem->GetEffect();
         }
     } input;
 
     struct CastTimes {
-        float lastEvaluationTime;
-        float lastCastTime;
-        float lastTargetTime;
-        float lastUpdateTime;
+        float CastTimer_fStartTime;
+        float CastTimer_fTargetTime;
+        float WaitTimer_fStartTime;
+        float WaitTimer_fTargetTime;
 
         void Reset()
         {
-            lastEvaluationTime = -FLT_MAX;
-            lastCastTime = -FLT_MAX;
-            lastTargetTime = -FLT_MAX;
-            lastUpdateTime = -FLT_MAX;
+            CastTimer_fStartTime = -FLT_MAX;
+            CastTimer_fTargetTime = -FLT_MAX;
+            WaitTimer_fStartTime = -FLT_MAX;
+            WaitTimer_fTargetTime = -FLT_MAX;
         }
     } times;
 };
@@ -2992,19 +2992,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterArmor();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterArmor()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterArmor()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3018,19 +3018,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterBoundItem();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterBoundItem()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterBoundItem()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3044,19 +3044,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterChameleon();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterChameleon()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterChameleon()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3070,19 +3070,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterCloak();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterCloak()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterCloak()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3096,19 +3096,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterDisarm();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterDisarm()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterDisarm()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3122,19 +3122,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterInvisibility();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterInvisibility()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterInvisibility()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3148,19 +3148,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterLight();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterLight()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterLight()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3174,19 +3174,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterOffensive();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterOffensive()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterOffensive()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3200,19 +3200,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterParalyze();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterParalyze()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterParalyze()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3226,19 +3226,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterReanimate();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterReanimate()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterReanimate()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3252,19 +3252,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterRestore();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterRestore()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterRestore()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3278,19 +3278,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterScript();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterScript()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterScript()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3304,19 +3304,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterStagger();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterStagger()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterStagger()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3330,19 +3330,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterSummon();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterSummon()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterSummon()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3356,19 +3356,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3382,19 +3382,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterWard();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterWard()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterWard()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3408,19 +3408,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterArmor();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterArmor()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterArmor()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3434,19 +3434,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterBoundItem();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterBoundItem()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterBoundItem()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3460,19 +3460,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterChameleon();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterChameleon()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterChameleon()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3486,19 +3486,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterCloak();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterCloak()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterCloak()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3512,19 +3512,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterDisarm();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterDisarm()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterDisarm()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3538,19 +3538,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterInvisibility();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterInvisibility()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterInvisibility()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3564,19 +3564,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterLight();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterLight()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterLight()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3590,19 +3590,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterOffensive();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterOffensive()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterOffensive()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3616,19 +3616,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterParalyze();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterParalyze()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterParalyze()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3642,19 +3642,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterReanimate();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterReanimate()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterReanimate()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3668,19 +3668,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterRestore();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterRestore()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterRestore()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3694,19 +3694,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterScript();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterScript()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterScript()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3720,19 +3720,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterStagger();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterStagger()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterStagger()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3746,19 +3746,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterSummon();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterSummon()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterSummon()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3772,19 +3772,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3798,19 +3798,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterWard();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterWard()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterWard()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3824,19 +3824,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterArmor();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterArmor()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterArmor()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3850,19 +3850,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterBoundItem();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterBoundItem()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterBoundItem()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3876,19 +3876,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterChameleon();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterChameleon()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterChameleon()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3902,19 +3902,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterCloak();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterCloak()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterCloak()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3928,19 +3928,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterDisarm();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterDisarm()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterDisarm()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3954,19 +3954,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterInvisibility();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterInvisibility()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterInvisibility()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -3980,19 +3980,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterLight();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterLight()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterLight()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -4006,19 +4006,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterOffensive();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterOffensive()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterOffensive()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -4032,19 +4032,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterParalyze();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterParalyze()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterParalyze()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -4058,19 +4058,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterReanimate();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterReanimate()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterReanimate()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -4084,19 +4084,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterRestore();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterRestore()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterRestore()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -4110,21 +4110,21 @@ class TBO_InstanceData
 {
 public:
     virtual ~TBO_InstanceData();
-    volatile long refCount;         // 0x08
+    volatile long uiRefCount;         // 0x08
 };
 
-struct Object
+struct CombatInventoryItemMagicT
 {
     char pad00[0x18];
-    TBO_InstanceData* held;      // 0x18
+    TBO_InstanceData* Item_spInstanceData;      // 0x18
 };
 
-void CombatObjectBase_dtor(Object* object) throw();
+void CombatObjectBase_dtor(CombatInventoryItemMagicT* object) throw();
 
-void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterScript(Object* object)
+void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterScript(CombatInventoryItemMagicT* object)
 {
-    TBO_InstanceData* held = object->held;
-    if (held && _InterlockedDecrement(&held->refCount) == 0)
+    TBO_InstanceData* held = object->Item_spInstanceData;
+    if (held && _InterlockedDecrement(&held->uiRefCount) == 0)
         delete held;
     CombatObjectBase_dtor(object);
 }
@@ -4136,19 +4136,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterStagger();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterStagger()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterStagger()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -4162,19 +4162,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterSummon();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterSummon()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterSummon()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -4188,19 +4188,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -4214,19 +4214,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterWard();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterWard()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterWard()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -4240,19 +4240,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterArmor();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterArmor()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterArmor()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -4266,19 +4266,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterBoundItem();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterBoundItem()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterBoundItem()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -4292,19 +4292,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterChameleon();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterChameleon()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterChameleon()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -4318,19 +4318,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterCloak();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterCloak()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterCloak()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -4344,19 +4344,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterDisarm();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterDisarm()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterDisarm()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -4370,19 +4370,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterInvisibility();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterInvisibility()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterInvisibility()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -4396,19 +4396,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterLight();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterLight()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterLight()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -4422,19 +4422,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterOffensive();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterOffensive()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterOffensive()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -4448,19 +4448,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterParalyze();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterParalyze()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterParalyze()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -4474,22 +4474,22 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // thread-safe count lives just after the vtable pointer.
 struct TBO_InstanceData {
     virtual ~TBO_InstanceData();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 // Its owner keeps a pointer to that object at offset 0x18.
-struct RefCountOwner {
+struct CombatInventoryItemMagicT {
     unsigned char reserved[0x18];
-    TBO_InstanceData* object;
+    TBO_InstanceData* Item_spInstanceData;
 };
 
-void CombatObjectBase_dtor(RefCountOwner* owner);
+void CombatObjectBase_dtor(CombatInventoryItemMagicT* owner);
 
-void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterReanimate(RefCountOwner* owner)
+void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterReanimate(CombatInventoryItemMagicT* owner)
 {
-    TBO_InstanceData* object = owner->object;
+    TBO_InstanceData* object = owner->Item_spInstanceData;
     if (object != nullptr) {
-        if (_InterlockedDecrement(&object->refCount) == 0)
+        if (_InterlockedDecrement(&object->uiRefCount) == 0)
             delete object;
     }
     CombatObjectBase_dtor(owner);
@@ -4502,19 +4502,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterRestore();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterRestore()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterRestore()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -4528,19 +4528,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterScript();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterScript()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterScript()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -4554,19 +4554,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterStagger();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterStagger()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterStagger()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -4613,19 +4613,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -4639,19 +4639,19 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemMagicT {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterWard();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterWard()
+void CombatInventoryItemMagicT::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterWard()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -4740,14 +4740,14 @@ class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 // CombatMagicCaster: only the vtable and the held reference are touched here.  src: RTTI
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatInventoryItemMagic* refObject;
+    CombatInventoryItemMagic* spMagicItem;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -4759,8 +4759,8 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatInventoryItemMagic* object = caster->refObject;
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
+    CombatInventoryItemMagic* object = caster->spMagicItem;
+    if (object && _InterlockedDecrement(&object->m_uiRefCount) == 0) {
         object->DeleteThis();
     }
     CombatObjectBase_dtor(caster);
@@ -4774,14 +4774,14 @@ class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 // CombatMagicCaster: only the vtable and the held reference are touched here.  src: RTTI
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatInventoryItemMagic* refObject;
+    CombatInventoryItemMagic* spMagicItem;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -4793,8 +4793,8 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatInventoryItemMagic* object = caster->refObject;
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
+    CombatInventoryItemMagic* object = caster->spMagicItem;
+    if (object && _InterlockedDecrement(&object->m_uiRefCount) == 0) {
         object->DeleteThis();
     }
     CombatObjectBase_dtor(caster);
@@ -4808,14 +4808,14 @@ class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 // CombatMagicCaster: only the vtable and the held reference are touched here.  src: RTTI
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatInventoryItemMagic* refObject;
+    CombatInventoryItemMagic* spMagicItem;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -4827,8 +4827,8 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatInventoryItemMagic* object = caster->refObject;
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
+    CombatInventoryItemMagic* object = caster->spMagicItem;
+    if (object && _InterlockedDecrement(&object->m_uiRefCount) == 0) {
         object->DeleteThis();
     }
     CombatObjectBase_dtor(caster);
@@ -4842,14 +4842,14 @@ class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 // CombatMagicCaster: only the vtable and the held reference are touched here.  src: RTTI
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatInventoryItemMagic* refObject;
+    CombatInventoryItemMagic* spMagicItem;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -4861,8 +4861,8 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatInventoryItemMagic* object = caster->refObject;
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
+    CombatInventoryItemMagic* object = caster->spMagicItem;
+    if (object && _InterlockedDecrement(&object->m_uiRefCount) == 0) {
         object->DeleteThis();
     }
     CombatObjectBase_dtor(caster);
@@ -4876,14 +4876,14 @@ class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 // CombatMagicCaster: only the vtable and the held reference are touched here.  src: RTTI
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatInventoryItemMagic* refObject;
+    CombatInventoryItemMagic* spMagicItem;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -4895,8 +4895,8 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatInventoryItemMagic* object = caster->refObject;
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
+    CombatInventoryItemMagic* object = caster->spMagicItem;
+    if (object && _InterlockedDecrement(&object->m_uiRefCount) == 0) {
         object->DeleteThis();
     }
     CombatObjectBase_dtor(caster);
@@ -4910,14 +4910,14 @@ class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 // CombatMagicCaster: only the vtable and the held reference are touched here.  src: RTTI
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatInventoryItemMagic* refObject;
+    CombatInventoryItemMagic* spMagicItem;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -4929,8 +4929,8 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatInventoryItemMagic* object = caster->refObject;
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
+    CombatInventoryItemMagic* object = caster->spMagicItem;
+    if (object && _InterlockedDecrement(&object->m_uiRefCount) == 0) {
         object->DeleteThis();
     }
     CombatObjectBase_dtor(caster);
@@ -4944,14 +4944,14 @@ class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 // CombatMagicCaster: only the vtable and the held reference are touched here.  src: RTTI
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatInventoryItemMagic* refObject;
+    CombatInventoryItemMagic* spMagicItem;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -4963,8 +4963,8 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatInventoryItemMagic* object = caster->refObject;
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
+    CombatInventoryItemMagic* object = caster->spMagicItem;
+    if (object && _InterlockedDecrement(&object->m_uiRefCount) == 0) {
         object->DeleteThis();
     }
     CombatObjectBase_dtor(caster);
@@ -4978,14 +4978,14 @@ class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 // CombatMagicCaster: only the vtable and the held reference are touched here.  src: RTTI
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatInventoryItemMagic* refObject;
+    CombatInventoryItemMagic* spMagicItem;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -4997,8 +4997,8 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatInventoryItemMagic* object = caster->refObject;
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
+    CombatInventoryItemMagic* object = caster->spMagicItem;
+    if (object && _InterlockedDecrement(&object->m_uiRefCount) == 0) {
         object->DeleteThis();
     }
     CombatObjectBase_dtor(caster);
@@ -5012,14 +5012,14 @@ class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 // CombatMagicCaster: only the vtable and the held reference are touched here.  src: RTTI
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatInventoryItemMagic* refObject;
+    CombatInventoryItemMagic* spMagicItem;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -5031,8 +5031,8 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatInventoryItemMagic* object = caster->refObject;
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
+    CombatInventoryItemMagic* object = caster->spMagicItem;
+    if (object && _InterlockedDecrement(&object->m_uiRefCount) == 0) {
         object->DeleteThis();
     }
     CombatObjectBase_dtor(caster);
@@ -5046,14 +5046,14 @@ class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 // CombatMagicCaster: only the vtable and the held reference are touched here.  src: RTTI
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatInventoryItemMagic* refObject;
+    CombatInventoryItemMagic* spMagicItem;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -5065,8 +5065,8 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatInventoryItemMagic* object = caster->refObject;
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
+    CombatInventoryItemMagic* object = caster->spMagicItem;
+    if (object && _InterlockedDecrement(&object->m_uiRefCount) == 0) {
         object->DeleteThis();
     }
     CombatObjectBase_dtor(caster);
@@ -5081,16 +5081,16 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long refCount;  // 08
+    long m_uiRefCount;  // 08
 };
 
 class CombatMagicCaster
 {
 public:
     const void* const* vtable;  // 00
-    uint32_t refCount;          // 08
+    uint32_t m_uiRefCount;          // 08
     uint32_t unk0C;             // 0C
-    NiRefObject* held;          // 10
+    NiRefObject* spMagicItem;          // 10
 
     void CombatMagicCasterScript_dtor();
 };
@@ -5103,8 +5103,8 @@ void CombatObjectBase_dtor(CombatMagicCaster* object);
 void CombatMagicCaster::CombatMagicCasterScript_dtor()
 {
     vtable = CombatMagicCaster_vftable;
-    NiRefObject* object = held;
-    if (object && _InterlockedDecrement(&object->refCount) == 0)
+    NiRefObject* object = spMagicItem;
+    if (object && _InterlockedDecrement(&object->m_uiRefCount) == 0)
         object->DeleteThis();
     CombatObjectBase_dtor(this);
 }
@@ -5117,14 +5117,14 @@ class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 // CombatMagicCaster: only the vtable and the held reference are touched here.  src: RTTI
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatInventoryItemMagic* refObject;
+    CombatInventoryItemMagic* spMagicItem;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -5136,8 +5136,8 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatInventoryItemMagic* object = caster->refObject;
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
+    CombatInventoryItemMagic* object = caster->spMagicItem;
+    if (object && _InterlockedDecrement(&object->m_uiRefCount) == 0) {
         object->DeleteThis();
     }
     CombatObjectBase_dtor(caster);
@@ -5151,14 +5151,14 @@ class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 // CombatMagicCaster: only the vtable and the held reference are touched here.  src: RTTI
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatInventoryItemMagic* refObject;
+    CombatInventoryItemMagic* spMagicItem;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -5170,8 +5170,8 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatInventoryItemMagic* object = caster->refObject;
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
+    CombatInventoryItemMagic* object = caster->spMagicItem;
+    if (object && _InterlockedDecrement(&object->m_uiRefCount) == 0) {
         object->DeleteThis();
     }
     CombatObjectBase_dtor(caster);
@@ -5185,14 +5185,14 @@ class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 // CombatMagicCaster: only the vtable and the held reference are touched here.  src: RTTI
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatInventoryItemMagic* refObject;
+    CombatInventoryItemMagic* spMagicItem;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -5204,8 +5204,8 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatInventoryItemMagic* object = caster->refObject;
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
+    CombatInventoryItemMagic* object = caster->spMagicItem;
+    if (object && _InterlockedDecrement(&object->m_uiRefCount) == 0) {
         object->DeleteThis();
     }
     CombatObjectBase_dtor(caster);
@@ -5219,14 +5219,14 @@ class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 // CombatMagicCaster: only the vtable and the held reference are touched here.  src: RTTI
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatInventoryItemMagic* refObject;
+    CombatInventoryItemMagic* spMagicItem;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -5238,8 +5238,8 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatInventoryItemMagic* object = caster->refObject;
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
+    CombatInventoryItemMagic* object = caster->spMagicItem;
+    if (object && _InterlockedDecrement(&object->m_uiRefCount) == 0) {
         object->DeleteThis();
     }
     CombatObjectBase_dtor(caster);
@@ -5251,7 +5251,7 @@ class Sub {
 public:
     virtual void FUN_slot0();
     virtual void DeleteThis();
-    volatile long ref;
+    volatile long m_uiRefCount;
 };
 
 struct Target {
@@ -5260,23 +5260,23 @@ struct Target {
 };
 
 struct Holder {
-    Target* p;
-    void* q;
+    Target* spObject;
+    void* pObject;
 };
 
 Holder* CombatHandlePtr_Actor_operator_assign_CombatMagicCaster(Holder* self, Holder* other)
 {
-    Target* n = other->p;
-    Target* old = self->p;
+    Target* n = other->spObject;
+    Target* old = self->spObject;
     if (old != n) {
-        if (n) _InterlockedIncrement(&n->sub.ref);
-        self->p = n;
+        if (n) _InterlockedIncrement(&n->sub.m_uiRefCount);
+        self->spObject = n;
         if (old) {
             Sub* s = &old->sub;
-            if (((_InterlockedExchangeAdd(&s->ref, -1) - 1) & 0x3ff) == 0) s->DeleteThis();
+            if (((_InterlockedExchangeAdd(&s->m_uiRefCount, -1) - 1) & 0x3ff) == 0) s->DeleteThis();
         }
     }
-    self->q = other->q;
+    self->pObject = other->pObject;
     return self;
 }
 
@@ -5287,26 +5287,26 @@ Holder* CombatHandlePtr_Actor_operator_assign_CombatMagicCaster(Holder* self, Ho
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_CombatInventoryItemMagic_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }

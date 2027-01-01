@@ -133,13 +133,13 @@ public:
         fDistance = arOther.fDistance;
         usUserData = arOther.usUserData;
         ucGoalIndex = arOther.ucGoalIndex;
-        ucFlags = arOther.ucFlags;
+        Flags = arOther.Flags;
     }
 
     float fDistance;              // 0x20
     unsigned short usUserData;    // 0x24
     unsigned char ucGoalIndex;    // 0x26
-    unsigned char ucFlags;        // 0x27
+    unsigned char Flags;        // 0x27
 };
 
 template <class NODE, class LINK>
@@ -355,7 +355,7 @@ typedef BSTTuple<unsigned char, bool> NodeMapValue;
 
 struct NodeMapEntry
 {
-    unsigned int uiKey;
+    unsigned int Key;
     NodeMapValue Value;
     NodeMapEntry* pNext;
 };
@@ -385,18 +385,18 @@ public:
         const NodeMapEntry* pFound = 0;
         if (pTable)
         {
-            const NodeMapEntry* pEntry = &pTable[auiHash & (uiCapacity - 1)];
+            const NodeMapEntry* pEntry = &pTable[auiHash & (uiSize - 1)];
             if (pEntry && pEntry->pNext)
             {
                 do
                 {
-                    if (pEntry->uiKey == auiKey)
+                    if (pEntry->Key == auiKey)
                     {
                         pFound = pEntry;
                         break;
                     }
                     pEntry = pEntry->pNext;
-                } while (pEntry && pEntry != pSentinel);
+                } while (pEntry && pEntry != pTerminator);
             }
         }
         return pFound;
@@ -411,10 +411,10 @@ public:
     static unsigned int GetHash(const unsigned int& key) { return Hash(key).value; }
 
     uint32_t unk00;
-    uint32_t uiCapacity;        // 0x04
+    uint32_t uiSize;        // 0x04
     uint32_t uiFree;            // 0x08
     uint32_t uiLastFree;        // 0x0c
-    NodeMapEntry* pSentinel;    // 0x10
+    NodeMapEntry* pTerminator;    // 0x10
     uint64_t unk18;
     NodeMapEntry* pTable;       // 0x20
 };

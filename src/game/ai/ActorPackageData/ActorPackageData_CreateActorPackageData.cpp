@@ -26,7 +26,7 @@ class TESPackage
 {
 public:
     char pad00[0x24];
-    char type;
+    char PackData_cPackType;
 };
 
 class ActorPackageData
@@ -50,8 +50,8 @@ inline void* operator new(size_t, void* p, int) throw() { return p; }
 ActorPackageData* ActorPackageData::CreateActorPackageData(TESPackage* apPack)
 {
     ScopedMemoryContext scope(0x65);
-    if (apPack->type != 0x12)
-        return CreateActorPackageDataFromType((PTYPE)apPack->type);
+    if (apPack->PackData_cPackType != 0x12)
+        return CreateActorPackageDataFromType((PTYPE)apPack->PackData_cPackType);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x28, 0, false);

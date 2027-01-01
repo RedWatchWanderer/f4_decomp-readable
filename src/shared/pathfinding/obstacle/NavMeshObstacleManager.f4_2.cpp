@@ -79,9 +79,9 @@ public:
 
     PathManagerImpl* pImpl;
     __int64 iStartTime;
-    __int64 iTimeLimit;
-    bool bUnk18;
-    bool bUnk19;
+    __int64 UpdateTimer_iTargetTime;
+    bool PerformanceTimer;
+    bool bForceImmediate;
 };
 
 struct Unk40 {

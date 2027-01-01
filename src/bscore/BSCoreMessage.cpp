@@ -213,7 +213,7 @@ int32_t Find_BSCoreMessage_Event_ArrayEqualFunctor(BSTPointerArray* array, void*
 
 // @f4 0x141b160b0  bscore/bstarrayalg.h:220
 struct PointerArray {
-    void** elements;
+    void** pBuffer;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
@@ -222,7 +222,7 @@ int32_t Find_BSTEventSink_BSCoreMessage_Event(PointerArray* array, void* const& 
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+        if (array->pBuffer[i] == item) {
             index = i;
         }
     }
@@ -675,28 +675,28 @@ struct ListenerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-struct ListenerHub {
-    CRITICAL_SECTION cs;
-    ListenerArray primary;
-    ListenerArray pending;
-    ListenerArray registered;
-    uint8_t usePending;
+struct BSTEventSource_BSCoreMessage_Event {
+    CRITICAL_SECTION mLock;
+    ListenerArray pSinksA;
+    ListenerArray pPendingRegistersA;
+    ListenerArray pPendingUnregistersA;
+    uint8_t cNotifying;
     char pad[7];
 
     void BSTEventSource_BSCoreMessage_Event_RegisterSink(Listener* listener);
 };
 
-void ListenerHub::BSTEventSource_BSCoreMessage_Event_RegisterSink(Listener* pSink)
+void BSTEventSource_BSCoreMessage_Event::BSTEventSource_BSCoreMessage_Event_RegisterSink(Listener* pSink)
 {
     if (!pSink)
         return;
-    EnterCriticalSection(&cs);
-    if (usePending > 0)
-        pending.AddUnique(pSink);
+    EnterCriticalSection(&mLock);
+    if (cNotifying > 0)
+        pPendingRegistersA.AddUnique(pSink);
     else
-        primary.AddUnique(pSink);
-    registered.Remove(pSink);
-    LeaveCriticalSection(&cs);
+        pSinksA.AddUnique(pSink);
+    pPendingUnregistersA.Remove(pSink);
+    LeaveCriticalSection(&mLock);
 }
 }   // namespace ns_BSTEventSource_BSCoreMessage_Event_RegisterSink
 
@@ -724,27 +724,27 @@ struct TrackedPointerArray {  // src: reasoned name from the stored pointer entr
     BSTArrayBase array;
 };
 
-struct TrackedPointerLists {  // src: reasoned name from the synchronized pointer arrays
-    CRITICAL_SECTION lock;
-    TrackedPointerArray active;
-    TrackedPointerArray pending;
-    TrackedPointerArray deferred;
-    uint8_t deferRemoval;
+struct BSTEventSource_BSCoreMessage_Event {  // src: reasoned name from the synchronized pointer arrays
+    CRITICAL_SECTION mLock;
+    TrackedPointerArray pSinksA;
+    TrackedPointerArray pPendingRegistersA;
+    TrackedPointerArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSTArray_RemoveFast_BSCoreMessage(TrackedPointerArray* entries, uint32_t index, uint32_t count);
 
 // src: reasoned name from the pointer removal and deferral operations
-void RemoveTrackedPointer(TrackedPointerLists* lists, void* pSink)
+void RemoveTrackedPointer(BSTEventSource_BSCoreMessage_Event* lists, void* pSink)
 {
     if (!pSink)
         return;
 
-    EnterCriticalSection(&lists->lock);
+    EnterCriticalSection(&lists->mLock);
 
     uint32_t index = UINT32_MAX;
-    if (lists->deferRemoval > 0) {
-        TrackedPointerArray& entries = lists->deferred;
+    if (lists->cNotifying > 0) {
+        TrackedPointerArray& entries = lists->pPendingUnregistersA;
         for (uint32_t i = 0; i < entries.array.size && index == UINT32_MAX; ++i) {
             if (static_cast<void**>(entries.allocator.data)[i] == pSink)
                 index = i;
@@ -758,7 +758,7 @@ void RemoveTrackedPointer(TrackedPointerLists* lists, void* pSink)
                 new (&static_cast<void**>(entries.allocator.data)[slot]) void*(pSink);
         }
     } else {
-        TrackedPointerArray& entries = lists->active;
+        TrackedPointerArray& entries = lists->pSinksA;
         for (uint32_t i = 0; i < entries.array.size && index == UINT32_MAX; ++i) {
             if (static_cast<void**>(entries.allocator.data)[i] == pSink)
                 index = i;
@@ -768,7 +768,7 @@ void RemoveTrackedPointer(TrackedPointerLists* lists, void* pSink)
             BSTArray_RemoveFast_BSCoreMessage(&entries, index, 1);
     }
 
-    TrackedPointerArray& entries = lists->pending;
+    TrackedPointerArray& entries = lists->pPendingRegistersA;
     index = UINT32_MAX;
     size_t position = 0;
     for (uint32_t i = 0; i < entries.array.size && index == UINT32_MAX; ++i, ++position) {
@@ -784,7 +784,7 @@ void RemoveTrackedPointer(TrackedPointerLists* lists, void* pSink)
         --entries.array.size;
     }
 
-    LeaveCriticalSection(&lists->lock);
+    LeaveCriticalSection(&lists->mLock);
 }
 }   // namespace ns_BSTEventSource_BSCoreMessage_Event_UnregisterSink
 

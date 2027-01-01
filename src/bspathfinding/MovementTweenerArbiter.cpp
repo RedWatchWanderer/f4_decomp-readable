@@ -496,7 +496,7 @@ extern const __m128 DirectX_g_XMNegateX;
 struct NiPoint3Local { float x, y, z; };
 
 struct __declspec(align(16)) NiMatrix3 {
-    __m128 row[3];
+    __m128 m_pEntry[3];
 };
 
 struct NiTransform {
@@ -526,9 +526,9 @@ bool MovementTweenerArbiter::GetCCTransform(NiTransform& arRetTransform) const
     __m128 sc = _mm_unpacklo_ps(_mm_set_ss(cosA), _mm_set_ss(sinA));
     __m128 row1 = _mm_mul_ps(_mm_shuffle_ps(sc, sc, 0xe1), DirectX_g_XMNegateX);
     __m128 row2 = DirectX_g_XMIdentityR2;
-    _mm_store_ps((float*)&arRetTransform.m_Rotate.row[0], sc);
-    _mm_store_ps((float*)&arRetTransform.m_Rotate.row[1], row1);
-    _mm_store_ps((float*)&arRetTransform.m_Rotate.row[2], row2);
+    _mm_store_ps((float*)&arRetTransform.m_Rotate.m_pEntry[0], sc);
+    _mm_store_ps((float*)&arRetTransform.m_Rotate.m_pEntry[1], row1);
+    _mm_store_ps((float*)&arRetTransform.m_Rotate.m_pEntry[2], row2);
     arRetTransform.m_fScale = 1.0f;
     return true;
 }
@@ -883,23 +883,23 @@ public:
     virtual void SaveGame(BSPathingStreamWrite& stream);   // slot 13
 
     uint8_t pad08[0x20];
-    float v0, v1, v2, v3, v4, v5, v6, v7, v8, v9;
+    float State_AccumTranslation_x, State_AccumTranslation_y, State_AccumTranslation_z, State_AccumRotation_x, State_AccumRotation_y, State_AccumRotation_z, State_LastFrameSpeedVector_x, State_LastFrameSpeedVector_y, State_LastFrameSpeedVector_z, State_fLastFrameRotationSpeed;
     uint8_t pad50[0x10];
 };
 
 void MovementTweenerArbiter::SaveGame(BSPathingStreamWrite& arStream)
 {
     MovementCorrection_Write(pad50, &arStream);
-    arStream.DoWrite(v0);
-    arStream.DoWrite(v1);
-    arStream.DoWrite(v2);
-    arStream.DoWrite(v3);
-    arStream.DoWrite(v4);
-    arStream.DoWrite(v5);
-    arStream.DoWrite(v6);
-    arStream.DoWrite(v7);
-    arStream.DoWrite(v8);
-    arStream.DoWrite(v9);
+    arStream.DoWrite(State_AccumTranslation_x);
+    arStream.DoWrite(State_AccumTranslation_y);
+    arStream.DoWrite(State_AccumTranslation_z);
+    arStream.DoWrite(State_AccumRotation_x);
+    arStream.DoWrite(State_AccumRotation_y);
+    arStream.DoWrite(State_AccumRotation_z);
+    arStream.DoWrite(State_LastFrameSpeedVector_x);
+    arStream.DoWrite(State_LastFrameSpeedVector_y);
+    arStream.DoWrite(State_LastFrameSpeedVector_z);
+    arStream.DoWrite(State_fLastFrameRotationSpeed);
 }
 }   // namespace ns_MovementTweenerArbiter_SaveGame
 

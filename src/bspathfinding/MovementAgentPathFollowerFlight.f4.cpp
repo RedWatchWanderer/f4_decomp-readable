@@ -63,8 +63,8 @@ public:
     BSReadWriteLock();
 
 private:
-    unsigned int owningThread;
-    volatile unsigned int lockCount;
+    unsigned int uiWriterThread;
+    volatile unsigned int uiLock;
 };
 
 class NiPoint3 {
@@ -244,8 +244,8 @@ struct BSReadWriteLock
     void BSReadWriteLock_LockForRead() throw();     // LockForWrite
     void BSReadWriteLock_UnlockRead() throw();     // UnlockWrite
 
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
+    uint32_t uiWriterThread;
+    volatile uint32_t uiLock;
 };
 
 class IMovementState
@@ -273,13 +273,13 @@ struct BSAutoWriteLock
     BSReadWriteLock* lock;
 };
 
-struct Path
+struct BSPathingSolution
 {
     char pad00[0xa0];
-    uint32_t count;             // 0xa0
+    uint32_t CurrentPathingNodes_iSize;             // 0xa0
 };
 
-bool BSPathingSolution_ComputeApproxLocationForDistance(Path* path, float a, float b, float* out, void* extra) throw();
+bool BSPathingSolution_ComputeApproxLocationForDistance(BSPathingSolution* path, float a, float b, float* out, void* extra) throw();
 
 struct Segment
 {
@@ -294,7 +294,7 @@ struct MovementAgentPathFollowerFlight
     uint32_t state;                     // 0x10
     float base;                         // 0x14
     char pad18[0x20 - 0x18];
-    Path* path;               // 0x20
+    BSPathingSolution* path;               // 0x20
     char pad28[0x30 - 0x28];
     uint32_t numPoints;                 // 0x30
     char pad34[0x38 - 0x34];
@@ -309,7 +309,7 @@ bool MovementAgentPathFollowerFlight::MovementAgentPathFollowerFlight_CalculateA
 {
     BSAutoWriteLock guard(&Curve);
     bool result = false;
-    if (state == 1 && path && path->count > 0)
+    if (state == 1 && path && path->CurrentPathingNodes_iSize > 0)
     {
         IMovementState* owner = *(IMovementState**)((char*)this - 0x30);
         float desired = owner->DoGetCurrentSpeed() * afTime + base;

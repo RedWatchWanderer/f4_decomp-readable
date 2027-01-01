@@ -44,7 +44,7 @@ struct Arg1;
 
 struct Member50_Object
 {
-	char data[0x8];
+	char pData[0x8];
 };
 
 struct NiExtraDataController
@@ -58,7 +58,7 @@ struct NiExtraDataController
 struct Arg1
 {
 	char pad00[0x50];
-	BSFixedString k50;
+	BSFixedString m_kExtraDataName;
 };
 
 void NiSingleInterpController_CopyMembers();
@@ -67,7 +67,7 @@ void BSFixedString_operator_assign(void*, void*);
 void NiExtraDataController::CopyMembers(Arg1* pkDest)
 {
 	NiSingleInterpController_CopyMembers();
-	BSFixedString_operator_assign(&pkDest->k50, &k50);
+	BSFixedString_operator_assign(&pkDest->m_kExtraDataName, &k50);
 }
 }   // namespace ns_NiExtraDataController_CopyMembers
 
@@ -92,13 +92,13 @@ class NiExtraDataController : public NiSingleInterpController
 public:
     void LoadBinary(NiStream& stream);
 
-    BSFixedString extraDataName;
+    BSFixedString m_kExtraDataName;
 };
 
 void NiExtraDataController::LoadBinary(NiStream& stream)
 {
     NiSingleInterpController::LoadBinary(stream);
-    stream.LoadFixedString(extraDataName);
+    stream.LoadFixedString(m_kExtraDataName);
 }
 
 // @f4 0x141c54f80  gamebryo/corelibs/nianimation/NiExtraDataController.cpp:127
@@ -139,14 +139,14 @@ public:
     bool RegisterStreamables(NiStream& stream);
 
     unsigned char unknown010[0x40];
-    BSFixedString extraDataName;
+    BSFixedString m_kExtraDataName;
 };
 
 bool NiExtraDataController::RegisterStreamables(NiStream& kStream)
 {
     if (!NiSingleInterpController::RegisterStreamables(kStream))
         return false;
-    kStream.RegisterFixedString(extraDataName);
+    kStream.RegisterFixedString(m_kExtraDataName);
     return true;
 }
 }   // namespace ns_NiExtraDataController_RegisterStreamables
@@ -190,8 +190,8 @@ public:
     NiObjectNET* m_pkTarget;
     NiTimeController* m_spNext_m_pObject;
     NiInterpolator* m_spInterpolator_m_pObject;
-    const char* extraDataName;  // 50 (BSFixedString)
-    NiExtraData* extraData;     // 58
+    const char* m_kExtraDataName;  // 50 (BSFixedString)
+    NiExtraData* m_spExtraData;     // 58
 };
 
 bool NiSingleInterpController_IsEqual(NiExtraDataController* controller, NiExtraDataController* other);  // the base IsEqual
@@ -203,13 +203,13 @@ bool IsEqual(NiExtraDataController* controller, NiExtraDataController* pkObject)
     if (!NiSingleInterpController_IsEqual(controller, pkObject)) {
         return false;
     }
-    if ((controller->extraData && !pkObject->extraData) || (!controller->extraData && pkObject->extraData)) {
+    if ((controller->m_spExtraData && !pkObject->m_spExtraData) || (!controller->m_spExtraData && pkObject->m_spExtraData)) {
         return false;
     }
-    if (controller->extraData && pkObject->extraData && !controller->extraData->IsEqual(pkObject->extraData)) {
+    if (controller->m_spExtraData && pkObject->m_spExtraData && !controller->m_spExtraData->IsEqual(pkObject->m_spExtraData)) {
         return false;
     }
-    if (pkObject->extraDataName != controller->extraDataName) {
+    if (pkObject->m_kExtraDataName != controller->m_kExtraDataName) {
         return false;
     }
     return true;
@@ -379,8 +379,8 @@ public:
     virtual void ProcessClone(NiCloningProcess& cloning);
 
 private:
-    BSStringPoolEntry* m_extraDataName;
-    NiPointer<NiExtraData> m_extraData;
+    BSStringPoolEntry* m_kExtraDataName;
+    NiPointer<NiExtraData> m_spExtraData;
 };
 
 // src: PC_PDB_2019 0x141c551a0
@@ -394,8 +394,8 @@ void NiExtraDataController::ProcessClone(NiCloningProcess& kCloning)
 
     if (m_target && clone->m_target) {
         NiObject* clonedExtraData;
-        kCloning.m_kCloneMap.GetAt(m_extraData, clonedExtraData);
-        clone->m_extraData = static_cast<NiExtraData*>(clonedExtraData);
+        kCloning.m_kCloneMap.GetAt(m_spExtraData, clonedExtraData);
+        clone->m_spExtraData = static_cast<NiExtraData*>(clonedExtraData);
     }
 }
 }   // namespace ns_NiExtraDataController_ProcessClone
@@ -407,7 +407,7 @@ struct NiExtraData
     virtual ~NiExtraData();
     virtual void DeleteThis();
 
-    long references;
+    long m_uiRefCount;
 };
 
 
@@ -431,9 +431,9 @@ struct NiTimeController
 
 struct NiFloatExtraDataController : NiTimeController
 {
-    NiInterpolator* interpolator;
-    BSFixedString extraDataName;
-    NiExtraData* extraData;
+    NiInterpolator* m_spInterpolator;
+    BSFixedString m_kExtraDataName;
+    NiExtraData* m_spExtraData;
 
     void NiExtraDataController_PostLinkObject(NiObjectNET* object);
 };
@@ -446,16 +446,16 @@ void NiFloatExtraDataController::NiExtraDataController_PostLinkObject(NiObjectNE
     NiObject_PostLinkObject(this, kStream);
     if (target)
     {
-        NiExtraData* replacement = NiObjectNET_GetExtraData(target, &extraDataName);
-        NiExtraData* previous = extraData;
+        NiExtraData* replacement = NiObjectNET_GetExtraData(target, &m_kExtraDataName);
+        NiExtraData* previous = m_spExtraData;
         if (previous != replacement)
         {
             if (replacement)
             {
-                _InterlockedIncrement(&replacement->references);
+                _InterlockedIncrement(&replacement->m_uiRefCount);
             }
-            extraData = replacement;
-            if (previous && _InterlockedDecrement(&previous->references) == 0)
+            m_spExtraData = replacement;
+            if (previous && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
             {
                 previous->DeleteThis();
             }
@@ -471,14 +471,14 @@ struct NiExtraDataController;
 struct NiExtraDataController
 {
     uint8_t pad0[0x50];
-    unsigned char m50; // +0x50
+    void* m_kExtraDataName; // +0x50
 };
 
 void* BSFixedString_QString(void*);
 
 void NiExtraDataController_GetCtlrID(NiExtraDataController* apArg1)
 {
-    BSFixedString_QString(&apArg1->m50);
+    BSFixedString_QString(&apArg1->m_kExtraDataName);
 }
 }   // namespace ns_NiExtraDataController_GetCtlrID
 
@@ -579,11 +579,11 @@ public:
 // The extra data of an object: an array and its size, guarded by a read-write lock.
 class NiExtraDataContainer {
 public:
-    NiExtraData** ppData;
+    NiExtraData** ExtraA_pBuffer;
     uint8_t unk08[8];
-    unsigned int uiSize;           // 10
+    unsigned int ExtraA_iSize;           // 10
     uint8_t pad14[4];
-    BSReadWriteLock kLock;         // 18
+    BSReadWriteLock Lock;         // 18
 };
 
 // src: PC_PDB_2019 (layout, 0x28 bytes)
@@ -598,15 +598,15 @@ public:
         NiExtraDataContainer* container = pExtra;
         if (!container)
             return 0;
-        BSAutoReadLock lock(&container->kLock);
-        return container->uiSize;
+        BSAutoReadLock lock(&container->Lock);
+        return container->ExtraA_iSize;
     }
     NiExtraData* GetExtraDataAt(unsigned short index) const
     {
         NiExtraDataContainer* container = pExtra;
         if (container) {
-            BSAutoReadLock lock(&container->kLock);
-            return container->ppData[index];
+            BSAutoReadLock lock(&container->Lock);
+            return container->ExtraA_pBuffer[index];
         }
         return 0;
     }
@@ -659,26 +659,26 @@ bool NiExtraDataController::InterpTargetIsCorrectType(NiObjectNET* pkTarget) con
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiExtraData_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }

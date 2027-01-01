@@ -101,8 +101,8 @@ struct CellLookupImpl {
 };
 // Stand-in for the standard function object: small buffer, then the implementation pointer.
 struct CellLookupFunction {
-    void* space[3];
-    CellLookupImplBase* impl;
+    void* _Space[3];
+    CellLookupImplBase* _Impl;
 
     CellLookupFunction(CellHelpLambda aCallee)
     {
@@ -112,20 +112,20 @@ struct CellLookupFunction {
         ptr->vtable = std_Func_impl_vftable_lambda_bddc1f6b;
         CellHelpLambda* fn = &ptr->callee;
         *fn = aCallee;
-        impl = reinterpret_cast<CellLookupImplBase*>(ptr);
+        _Impl = reinterpret_cast<CellLookupImplBase*>(ptr);
     }
-    bool IsLocal() const { return impl == static_cast<const void*>(space); }
+    bool IsLocal() const { return _Impl == static_cast<const void*>(_Space); }
     ~CellLookupFunction()
     {
-        if (impl)
-            impl->DeleteThis(!IsLocal());
+        if (_Impl)
+            _Impl->DeleteThis(!IsLocal());
     }
 };
 // The lookup takes the closure by reference and calls its implementation through the stored table.
 extern void TESDataHandler_RunCellEditorIDLookUp(TESDataHandler* self, CellLookupFunction& arFunc, bool abComplete);
 struct ShowGlobalHelp {
-    const char* pSearch;
-    ShowGlobalHelp(const char* apSearch) : pSearch(apSearch) {}
+    const char* pHelpSearchString;
+    ShowGlobalHelp(const char* apSearch) : pHelpSearchString(apSearch) {}
 };
 extern void TESDataHandler_ForEachFormOfType_ShowGlobalHelp(TESDataHandler* self, ENUM_FORM_ID aeType, ShowGlobalHelp& arFunc);
 

@@ -286,23 +286,23 @@ public:
 
 // src: reasoned layout from this function: the update data (the time first, flags at +0x10)
 struct NiVisUpdateData {
-    float time;          // 00
+    float fTime;          // 00
     uint8_t unk04[0xc];
-    uint32_t flags;      // 10 (bit 18: something became visible)
+    uint32_t Flags;      // 10 (bit 18: something became visible)
 };
 
 // src: RTTI (.?AVNiVisController@@, an NiTimeController); the fields this function uses
 struct NiVisControllerView {
     uint8_t unk00[0x10];
-    uint16_t flags;                   // 10 (bit 5: use the fixed time)
+    uint16_t m_uFlags;                   // 10 (bit 5: use the fixed time)
     uint8_t unk12[0x1e];
-    float lastTime;                   // 30
+    float m_fScaledTime;                   // 30
     uint8_t unk34[4];
-    NiVisTarget* target;              // 38
+    NiVisTarget* m_pkTarget;              // 38
     uint8_t unk40[8];
-    NiVisInterpolator* interpolator;  // 48
+    NiVisInterpolator* m_spInterpolator;  // 48
 
-    bool TestFlag(uint32_t bit) const throw() { return (flags >> bit) & 1; }
+    bool TestFlag(uint32_t bit) const throw() { return (m_uFlags >> bit) & 1; }
 };
 
 extern float NiInterpController_INVALID_TIME;   // the fixed time
@@ -313,20 +313,20 @@ bool NiTimeController_DontDoUpdate(NiVisControllerView* controller, float time);
 void Update(NiVisControllerView* controller, NiVisUpdateData& data)
 {
     if (controller->TestFlag(5)) {
-        controller->lastTime = NiInterpController_INVALID_TIME;
-    } else if (NiTimeController_DontDoUpdate(controller, data.time)) {
-        if (!controller->interpolator || !controller->interpolator->AlwaysUpdate()) {
+        controller->m_fScaledTime = NiInterpController_INVALID_TIME;
+    } else if (NiTimeController_DontDoUpdate(controller, data.fTime)) {
+        if (!controller->m_spInterpolator || !controller->m_spInterpolator->AlwaysUpdate()) {
             return;
         }
     }
-    if (controller->interpolator) {
+    if (controller->m_spInterpolator) {
         bool bValue;
-        if (controller->interpolator->v45(controller->lastTime, controller->target, &bValue)) {
-            NiVisTarget* target = controller->target;
+        if (controller->m_spInterpolator->v45(controller->m_fScaledTime, controller->m_pkTarget, &bValue)) {
+            NiVisTarget* target = controller->m_pkTarget;
             bool bwasculled = target->flags & 1;
             target->v45(!bValue);
             if (bwasculled && bValue) {
-                data.flags |= 0x40000;
+                data.Flags |= 0x40000;
             }
         }
     }
@@ -371,9 +371,9 @@ bool NiVisController_InterpTargetIsCorrectType(void* unused, QueryObj* pkTarget)
 struct Target {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName;
+    uint64_t m_spControllers;
+    uint64_t pExtra;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
@@ -413,12 +413,12 @@ struct Node {
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    Target* target;
+    Target* m_pkTarget;
 };
 
 void NiVisController_GetTargetBoolValue(const Node* node, uint8_t* bValue)
 {
-    *bValue = ~node->target->flag & 1;
+    *bValue = ~node->m_pkTarget->flag & 1;
 }
 
 // @f4 0x141c26080  gamebryo/corelibs/nianimation/NiVisController.cpp:82
@@ -491,11 +491,11 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    volatile long refCount;  // 08
+    volatile long m_uiRefCount;  // 08
 };
 
 // src: RTTI (.?AVNiVisController@@); the reference it holds at +0x48
-struct NiVisControllerDtorView {
+struct NiVisController {
     void* vtable;
     void* unk08;
     void* unk10;
@@ -503,17 +503,17 @@ struct NiVisControllerDtorView {
     void* unk20;
     void* unk28;
     void* unk30;
-    void* unk38;
-    void* unk40;
-    NiRefObject* member;  // 48
+    void* m_pkTarget;
+    void* m_spNext;
+    NiRefObject* m_spInterpolator;  // 48
 };
 
 // src: RTTI (slot 0 of NiVisController's vtable: its scalar deleting destructor, written out). Releases the reference at
 // +0x48 (an NiPointer), runs NiInterpController's destructor, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(NiVisControllerDtorView* object, unsigned int flags)
+void* ScalarDeletingDestructor(NiVisController* object, unsigned int flags)
 {
-    NiRefObject* member = object->member;
-    if (member && _InterlockedDecrement(&member->refCount) == 0) {
+    NiRefObject* member = object->m_spInterpolator;
+    if (member && _InterlockedDecrement(&member->m_uiRefCount) == 0) {
         member->DeleteThis();
     }
     NiTimeController_dtor(reinterpret_cast<NiInterpController*>(object));

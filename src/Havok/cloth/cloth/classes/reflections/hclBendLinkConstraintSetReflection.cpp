@@ -103,10 +103,10 @@ namespace ns_hkArray_hclBendLinkConstraintSet_Link_hkContainerHeapAllocator_dtor
 // The engine's dynamic array storage, the layout Havok's containers use: a block
 // pointer, an element count, and a word holding the capacity in its low 30 bits
 // and two flags on top.  src: reasoned name (project symbol hkArrayStorage)
-struct hkArrayStorage {
-    void* data;                // +0x00
-    int32_t size;              // +0x08
-    int32_t capacityAndFlags;  // +0x0C
+struct hkArray_hclBendLinkConstraintSet_Link {
+    void* m_data;                // +0x00
+    int32_t m_size;              // +0x08
+    int32_t m_capacityAndFlags;  // +0x0C
 
     void RemoveAll();
 };
@@ -132,14 +132,14 @@ extern hkContainerHeapAllocatorAllocator hkContainerHeapAllocator_s_alloc;
 // Drops every element and releases the block the array owns.  The top flag bit
 // marks storage the array did not allocate, which it only forgets.
 // src: reasoned name (Havok hkArray removeAll)
-void hkArrayStorage::RemoveAll()
+void hkArray_hclBendLinkConstraintSet_Link::RemoveAll()
 {
-    size = 0;
+    m_size = 0;
     hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
-    if (capacityAndFlags >= 0)
-        allocator.bufFree(data, (capacityAndFlags & 0x3FFFFFFF) * 20);
-    data = 0;
-    capacityAndFlags = (int32_t)0x80000000;
+    if (m_capacityAndFlags >= 0)
+        allocator.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * 20);
+    m_data = 0;
+    m_capacityAndFlags = (int32_t)0x80000000;
 }
 }   // namespace ns_hkArray_hclBendLinkConstraintSet_Link_hkContainerHeapAllocator_dtor
 
@@ -210,8 +210,8 @@ void hclBendLinkConstraintSet_operator_delete(void* p, hk_size_t nbytes)
 namespace ns_hclBendLinkConstraintSet_scalar_deleting_dtor {
 // Reference: saved FNV hkawaveletcompressedanimationclass.cpp ClearAndNotify; own task0851 allocator/TLS helper. Target stride20, prefix20, base and fallbacksize30.
 struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void bufFree(void*,unsigned);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct Link {unsigned a,b,c,d,e;};
-struct Array {Link* data;int count;unsigned capacity;void Clear(hkMemoryAllocator* allocator){unsigned cap=capacity;count=0;if((cap&0x80000000)==0)allocator->bufFree(data,(cap&0x3fffffff)*sizeof(Link));data=0;capacity=0x80000000;}};
+struct Link {unsigned a,m_bendMinLength,m_stretchMaxLength,m_bendStiffness,m_stretchStiffness;};
+struct hkArray_hclBendLinkConstraintSet_Link {Link* m_data;int m_size;unsigned m_capacityAndFlags;void Clear(hkMemoryAllocator* allocator){unsigned cap=m_capacityAndFlags;m_size=0;if((cap&0x80000000)==0)allocator->bufFree(m_data,(cap&0x3fffffff)*sizeof(Link));m_data=0;m_capacityAndFlags=0x80000000;}};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
 struct Callback{virtual void slot0();virtual void blockAlloc();virtual void blockFree(void*,unsigned);};
 struct ThreadData{
@@ -230,8 +230,8 @@ Callback* callback;};
 struct hclBendLinkConstraintSet {void* vtable;unsigned short field8,size;unsigned fieldc;
 void* m_name;
 void* field18;
-Array array;void hclConstraintSet_dtor();hclBendLinkConstraintSet* hclBendLinkConstraintSet_scalar_deleting_dtor(unsigned);};
-hclBendLinkConstraintSet* hclBendLinkConstraintSet::hclBendLinkConstraintSet_scalar_deleting_dtor(unsigned flags){array.Clear(&hkContainerHeapAllocator_s_alloc);hclConstraintSet_dtor();if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->blockFree(this,bytes);}return this;}
+hkArray_hclBendLinkConstraintSet_Link m_links;void hclConstraintSet_dtor();hclBendLinkConstraintSet* hclBendLinkConstraintSet_scalar_deleting_dtor(unsigned);};
+hclBendLinkConstraintSet* hclBendLinkConstraintSet::hclBendLinkConstraintSet_scalar_deleting_dtor(unsigned flags){m_links.Clear(&hkContainerHeapAllocator_s_alloc);hclConstraintSet_dtor();if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->blockFree(this,bytes);}return this;}
 }   // namespace ns_hclBendLinkConstraintSet_scalar_deleting_dtor
 
 // @f4 0x141df4690  Havok/common/base/container/array/hkarray.inl:169
@@ -241,26 +241,26 @@ struct MemoryInterface {
  virtual void bufFree(void*, int);
 };
 struct Buffer {
- void* storage; int used; int capacityFlags;
+ void* m_data; int m_size; int m_capacityAndFlags;
  void hkArrayBase_hclBendLinkConstraintSet_Link_clearAndDeallocate(MemoryInterface& memory);
 };
 void Buffer::hkArrayBase_hclBendLinkConstraintSet_Link_clearAndDeallocate(MemoryInterface& memory) {
- used=0;
- if((capacityFlags&0x80000000)==0) memory.bufFree(storage,(capacityFlags&0x3fffffff)*20);
- storage=0; capacityFlags=0x80000000;
+ m_size=0;
+ if((m_capacityAndFlags&0x80000000)==0) memory.bufFree(m_data,(m_capacityAndFlags&0x3fffffff)*20);
+ m_data=0; m_capacityAndFlags=0x80000000;
 }
 
 // @f4 0x141df46f0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSet {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclBendLinkConstraintSet_Link {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclBendLinkConstraintSet(hkArray48* self) {
+void hkArray_clearAndDeallocate_hclBendLinkConstraintSet(hkArray_hclBendLinkConstraintSet_Link* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;

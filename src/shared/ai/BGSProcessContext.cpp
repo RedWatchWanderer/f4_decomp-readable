@@ -111,9 +111,9 @@ struct ActorPackage
 struct BGSProcessParams
 {
     char pad00[0x18];
-    ActorPackage* info;       // 0x18
+    ActorPackage* rActorPackage;       // 0x18
     char pad20[0x33 - 0x20];
-    uint8_t stop;               // 0x33
+    uint8_t bProcedureControlsSpeedAtPathEnd;               // 0x33
 };
 
 struct BGSProcessContext
@@ -145,16 +145,16 @@ public:
     virtual void v00();
     virtual void BGSVisitProceduresProcess_Visit(IProcedure* visitor, BGSProcessContext& item);   // slot 1
 
-    bool active;                // 0x08
+    bool bMaintainSpeedThroughGoal;                // 0x08
 };
 
 void BGSVisitProceduresProcess::BGSVisitProceduresProcess_Visit(IProcedure* apProcedure, BGSProcessContext& arContext)
 {
-    if (arContext.rParams->info->IsActive())
-        active = true;
+    if (arContext.rParams->rActorPackage->IsActive())
+        bMaintainSpeedThroughGoal = true;
     apProcedure->Process(&arContext);
-    if (arContext.rParams->stop)
-        active = false;
+    if (arContext.rParams->bProcedureControlsSpeedAtPathEnd)
+        bMaintainSpeedThroughGoal = false;
 }
 }   // namespace ns_BGSVisitProceduresProcess_Visit
 
@@ -194,7 +194,7 @@ void BGSVisitProceduresInitActorLocation_dtor(uint64_t *self)
 namespace ns_BGSVisitProceduresInitActorLocation_Visit {
 struct Ctx {
     char pad[0x32];
-    uint8_t flag;
+    uint8_t bContinueProcessing;
 };
 
 struct BGSVisitProceduresInitActorLocation;
@@ -224,7 +224,7 @@ void BGSVisitProceduresInitActorLocation::BGSVisitProceduresInitActorLocation_Vi
     if (!bLocationFound) {
         apProcedure->InitActorLocation(arContext, this);
         if (bLocationFound)
-            (*arContext)->flag = 0;
+            (*arContext)->bContinueProcessing = 0;
     }
 }
 }   // namespace ns_BGSVisitProceduresInitActorLocation_Visit
@@ -271,11 +271,11 @@ void BGSVisitProceduresInitActorLocation::SetInitialLocation(IAIWorldLocation co
 // @f4 0x140716f70  shared/ai/BGSProcessContext.cpp:99
 struct Record
 {
-    unsigned __int64 field00, field08;
-    void* object;
+    unsigned __int64 field00, pInitialLocation;
+    void* pInitialTarget;
     unsigned __int64 field18;
-    unsigned char field20;
-    unsigned char assigned;
+    unsigned char bAllowMovingToSafePos;
+    unsigned char bLocationFound;
 };
 
 // src: reasoned - stores a nonnull object pointer and marks the record as assigned.
@@ -283,8 +283,8 @@ void AssignNonnullObject(Record* record, void* apTarg)
 {
     if (apTarg)
     {
-        record->object = apTarg;
-        record->assigned = 1;
+        record->pInitialTarget = apTarg;
+        record->bLocationFound = 1;
     }
 }
 
@@ -484,36 +484,36 @@ BGSProcessParams::BGSProcessParams(
 struct OwnerState
 {
     char reserved[0x30];
-    bool dirty;
+    bool bPackageDone;
 };
 
 struct StateFlags
 {
-    OwnerState* owner;
+    OwnerState* rParams;
     char reserved08[8];
-    bool flagA;
-    bool flagB;
-    bool notifyOwner;
+    bool bNodeDone;
+    bool bNodeSucceeded;
+    bool bSuccessCompletesPackage;
 };
 
 // src: reasoned name (sets both flags; marks the owner dirty when notification is on)
 void StateFlags_SetBoth(StateFlags* state)
 {
-    state->flagA = true;
-    state->flagB = true;
-    if (state->notifyOwner)
-        state->owner->dirty = true;
+    state->bNodeDone = true;
+    state->bNodeSucceeded = true;
+    if (state->bSuccessCompletesPackage)
+        state->rParams->bPackageDone = true;
 }
 
 // @f4 0x140717100  shared/ai/BGSProcessContext.cpp:191
 struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
+    uint64_t rParams;
+    uint64_t rExecState;
+    uint8_t bNodeDone;
 };
 
 void BGSProcessContext_SetNodeFailed(UnkObject* self) {
-    self->unk10 = 1;
+    self->bNodeDone = 1;
 }
 
 // @f4 0x140717110  shared/ai/BGSProcessContext.cpp:149
@@ -615,7 +615,7 @@ namespace ns_BGSProcessContext_lambda_476cef33_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -627,11 +627,11 @@ bool BGSProcessContext_lambda_476cef33_operator_call(void* context, Entry** aHan
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

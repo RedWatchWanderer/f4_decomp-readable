@@ -43,11 +43,11 @@ public:
 
     ~BGSObjectInstance()
     {
-        ReleaseInstance(pInstanceData);
+        ReleaseInstance(spInstanceData);
     }
 
     TESForm* pObject;
-    TBO_InstanceData* pInstanceData;
+    TBO_InstanceData* spInstanceData;
 };
 
 class TESObjectARMO
@@ -61,7 +61,7 @@ public:
         unsigned short usArmorRating;
     };
 
-    unsigned short usBaseArmorRating;
+    unsigned short data_usRating;
 };
 
 template<>
@@ -155,33 +155,33 @@ class CombatAcquireObject
 {
 public:
     CombatAcquireObject()
-        : hObject(EmptyObjectRefHandle()), Object(nullptr, nullptr), fRadius(-1.0f),
-          Position(NiPoint3_ZERO), fHeading(-FLT_MAX)
+        : hRef(EmptyObjectRefHandle()), Object(nullptr, nullptr), fRadius(-1.0f),
+          Location(NiPoint3_ZERO), fAngle(-FLT_MAX)
     {
     }
     CombatAcquireObject(const ObjectRefHandle& arHandle, const BGSObjectInstance& arObject,
                         float afRadius, const NiPoint3& arPosition, float afHeading = -FLT_MAX)
-        : hObject(arHandle), Object(arObject), fRadius(afRadius), Position(arPosition), fHeading(afHeading)
+        : hRef(arHandle), Object(arObject), fRadius(afRadius), Location(arPosition), fAngle(afHeading)
     {
     }
 
-    ObjectRefHandle hObject;
+    ObjectRefHandle hRef;
     BGSObjectInstance Object;
     float fRadius;
-    NiPoint3 Position;
-    float fHeading;
+    NiPoint3 Location;
+    float fAngle;
 };
 
 struct CombatRange
 {
     float FractionOf(float value) const
     {
-        return (value - fMin) / (fMax - fMin);
+        return (value - fMinRange) / (fMaxRange - fMinRange);
     }
 
     float Interpolate(float fraction) const
     {
-        return (fMax - fMin) * fraction + fMin;
+        return (fMaxRange - fMinRange) * fraction + fMinRange;
     }
 
     float MapTo(float value, const CombatRange& output) const
@@ -189,8 +189,8 @@ struct CombatRange
         return output.Interpolate(FractionOf(value));
     }
 
-    float fMin;
-    float fMax;
+    float fMinRange;
+    float fMaxRange;
 };
 
 enum ACQUIRE_RESULT
@@ -270,26 +270,26 @@ struct ReferencePtr
 class ReferenceLookupResult
 {
 public:
-    ReferenceLookupResult() : pRef(nullptr) {}
-    ~ReferenceLookupResult() { pRef = nullptr; }
-    TESObjectREFR* Get() const { return pRef; }
-    void Clear() { pRef = nullptr; }
+    ReferenceLookupResult() : m_pObject(nullptr) {}
+    ~ReferenceLookupResult() { m_pObject = nullptr; }
+    TESObjectREFR* Get() const { return m_pObject; }
+    void Clear() { m_pObject = nullptr; }
 
     void Assign(TESObjectREFR* pointer)
     {
-        TESObjectREFR* previous = pRef;
+        TESObjectREFR* previous = m_pObject;
         if (previous != pointer)
         {
             if (pointer)
                 pointer->IncRefCount();
-            pRef = pointer;
+            m_pObject = pointer;
             if (previous)
                 previous->DecRefCount();
         }
     }
 
 private:
-    TESObjectREFR* pRef;
+    TESObjectREFR* m_pObject;
 };
 static_assert(sizeof(ReferenceLookupResult) == sizeof(TESObjectREFR*), "lookup output layout");
 
@@ -313,7 +313,7 @@ class FindObjectIterator
 public:
     struct ObjectData
     {
-        ObjectRefHandle hReference;
+        ObjectRefHandle hRef;
         BGSObjectInstance Object;
         float fDistanceSquared;
     };
@@ -329,18 +329,18 @@ public:
                        const NiPoint3& arOrigin, float afSearchRadius);
 
     ENUM_FORM_ID eFormType;
-    const TESBoundObject* pBaseFilter;
-    ObjectRefHandle hSearchReference;
-    unsigned char SearchState[4];
-    float fSearchScore;
-    Results Objects;
-    NiPoint3 Origin;
+    const TESBoundObject* pObject;
+    ObjectRefHandle hActivatingRef;
+    unsigned char hCurrentRef[4];
+    float fCurrentDistanceSquared;
+    Results ObjectArray;
+    NiPoint3 SearchCenter;
     float fSearchRadius;
 };
 
 static_assert(sizeof(FindObjectIterator) == 0x50, "find-object iterator layout");
-static_assert(offsetof(FindObjectIterator, Objects) == 0x20, "find-object array offset");
-static_assert(offsetof(FindObjectIterator, Origin) == 0x40, "find-object origin offset");
+static_assert(offsetof(FindObjectIterator, ObjectArray) == 0x20, "find-object array offset");
+static_assert(offsetof(FindObjectIterator, SearchCenter) == 0x40, "find-object origin offset");
 
 class BGSLoadedReferenceCollection
 {
@@ -388,10 +388,10 @@ class BGSInventoryList
 {
 public:
     unsigned char UnusedInventoryFields[0x58];
-    InventoryItems Items;
+    InventoryItems DataA;
     float fCachedWeight;
     ObjectRefHandle hOwner;
-    BSReadWriteLock InventoryLock;
+    BSReadWriteLock RWLock;
 };
 
 namespace BSContainer
@@ -424,21 +424,21 @@ public:
     ArmorRatingVisitor(const Actor& arActor, bool abApplyPerks)
         : ArmorRatingVisitorBase(arActor, abApplyPerks)
     {
-        const BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(&Ratings);
-        Ratings.size = 0;
-        Ratings.InitialReserve(allocator, 44, sizeof(ArmorRatingEntry));
+        const BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(&FoundArmorA);
+        FoundArmorA.size = 0;
+        FoundArmorA.InitialReserve(allocator, 44, sizeof(ArmorRatingEntry));
     }
 
     void VisitArmor() override;
 
-    BSScrapArray<ArmorRatingEntry> Ratings;
+    BSScrapArray<ArmorRatingEntry> FoundArmorA;
 };
 }
 
 struct ContainerArmorVisitor
 {
-    BGSInventoryItem& ScratchItem;
-    ActorUtils::ArmorRatingVisitor& Visitor;
+    BGSInventoryItem& ritem;
+    ActorUtils::ArmorRatingVisitor& arFunctor;
 };
 
 extern TESContainer* TESObjectREFR_HasContainer(const TESObjectREFR*);
@@ -522,22 +522,22 @@ void CombatBehaviorFindObject::EvaluateArmor(TESObjectREFR* apArmorRef, float af
             uint32_t uiGatherFlags = 3 | (static_cast<uint32_t>(!UsesRestrictedOwnership(*arSearchData.pAttacker)) << 3);
             pLoadedReferenceCollection->GatherObjects(batteryIterator, uiGatherFlags);
             ReferenceLookupResult spbatteryRef;
-            for (uint32_t uiIndex = 0; uiIndex < batteryIterator.Objects.size && !batteryItem.hObject.iBits; ++uiIndex)
+            for (uint32_t uiIndex = 0; uiIndex < batteryIterator.ObjectArray.size && !batteryItem.hRef.iBits; ++uiIndex)
             {
                 const TESBoundObject* pCandidate = reinterpret_cast<const TESBoundObject*>(
-                    batteryIterator.Objects.QBuffer()[uiIndex].Object.pObject);
+                    batteryIterator.ObjectArray.QBuffer()[uiIndex].Object.pObject);
                 if (PowerArmor::IsPowerArmorBattery(pCandidate))
                 {
                     spbatteryRef.Clear();
-                    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(batteryIterator.Objects.QBuffer()[uiIndex].hReference, spbatteryRef);
+                    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(batteryIterator.ObjectArray.QBuffer()[uiIndex].hRef, spbatteryRef);
                     if (TESObjectREFR* pBatteryRef = spbatteryRef.Get())
                     {
                         const ReferencePtr retained(pBatteryRef);
                         BGSWorldLocation batteryLocation;
                         if (arSearchData.CheckLocation(TESObjectREFR_GetWorldLocation(pBatteryRef, batteryLocation),
-                                batteryIterator.Objects.QBuffer()[uiIndex].fDistanceSquared) != ACQUIRE_RESULT_DESTROYED)
+                                batteryIterator.ObjectArray.QBuffer()[uiIndex].fDistanceSquared) != ACQUIRE_RESULT_DESTROYED)
                         {
-                            const FindObjectIterator::ObjectData* pBatteryList = batteryIterator.Objects.QBuffer();
+                            const FindObjectIterator::ObjectData* pBatteryList = batteryIterator.ObjectArray.QBuffer();
                             float fRadius = TESObjectREFR_GetModelBoundXYSize(pBatteryRef);
                             ObjectRefHandle batteryHandle;
                             const ObjectRefHandle handle = TESObjectREFR_GetHandle(pBatteryRef, batteryHandle);
@@ -546,7 +546,7 @@ void CombatBehaviorFindObject::EvaluateArmor(TESObjectREFR* apArmorRef, float af
                     }
                 }
             }
-            eResult = batteryItem.hObject.iBits ? ACQUIRE_RESULT_VALID : kNeedsBattery;
+            eResult = batteryItem.hRef.iBits ? ACQUIRE_RESULT_VALID : kNeedsBattery;
         }
         if (eResult != ACQUIRE_RESULT_VALID)
             return;
@@ -558,14 +558,14 @@ void CombatBehaviorFindObject::EvaluateArmor(TESObjectREFR* apArmorRef, float af
     if (pInstanceExtra)
         DispatchIfValid(pInstanceExtra, parmor, &spinstanceData);
     const auto* pArmorInstance = static_cast<const TESObjectARMO::InstanceData*>(spinstanceData.pPtr);
-    float fScore = pArmorInstance ? pArmorInstance->usArmorRating : parmor->usBaseArmorRating;
+    float fScore = pArmorInstance ? pArmorInstance->usArmorRating : parmor->data_usRating;
 
     ActorUtils::ArmorRatingVisitor visitor(*arSearchData.pAttacker, false);
     if (BGSInventoryList* pInventory = apArmorRef->pInventoryList)
     {
-        BSAutoLock<BSReadWriteLock, InventoryReadLockPolicy> lock(pInventory->InventoryLock);
-        auto item = pInventory->Items.begin();
-        const auto last = pInventory->Items.end();
+        BSAutoLock<BSReadWriteLock, InventoryReadLockPolicy> lock(pInventory->RWLock);
+        auto item = pInventory->DataA.begin();
+        const auto last = pInventory->DataA.end();
         for (; item != last; ++item)
         {
             if (visitor(*item, 0xFFFFFFFFu) != BSContainer::kContinue)
@@ -580,13 +580,13 @@ void CombatBehaviorFindObject::EvaluateArmor(TESObjectREFR* apArmorRef, float af
 
     fScore += visitor.fArmorRating;
     const float fOne = 1.0f;
-    fScore *= batteryItem.hObject.iBits
+    fScore *= batteryItem.hRef.iBits
         ? fCombatAcquireObjectPickupSecondaryItemScoreMult.uValue.f
         : fOne;
     float fCurrent = arSearchData.fCurrentDefensiveScore;
     if (fScore > fCurrent * fCombatAcquireObjectMinimumDefensiveScoreMult.uValue.f)
     {
-        float fRange = arSearchData.AcquireRange.fMax;
+        float fRange = arSearchData.AcquireRange.fMaxRange;
         float fRatio = fCurrent > 0.0f ? fScore / fCurrent : FLT_MAX;
         const float fFullRangeScoreRatio = fCombatAcquireObjectScoreRatioMax.uValue.f;
         if (fRatio < fFullRangeScoreRatio)

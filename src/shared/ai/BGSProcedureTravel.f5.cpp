@@ -93,8 +93,8 @@ inline Actor *AsActor(TESObjectREFR *apRef) { return apRef->cFormType == ACHR_ID
 class TESPackage {
 public:
   char pad00[0x20];
-  unsigned int uiPackFlags;
-  bool GetPackFlag1() const { return (uiPackFlags >> 1) & 1; }
+  unsigned int PackData_iPackFlags;
+  bool GetPackFlag1() const { return (PackData_iPackFlags >> 1) & 1; }
 };
 
 template <class T> struct BSTSmartPointerIntrusiveRefCount {};
@@ -203,8 +203,8 @@ struct BGSProcessParams {
 };
 class BGSProcessContext {
 public:
-  BGSProcessParams *package;
-  BGSProcedureTravelExecState *state;
+  BGSProcessParams *rParams;
+  BGSProcedureTravelExecState *rExecState;
 };
 
 extern TESPackage *AIProcess_GetPackageThatIsRunning_2(AIProcess *self);
@@ -358,7 +358,7 @@ public:
 
 // src: PC_PDB_2019 0x140702c70
 void BGSProcedureTravelExecState::ProcessHigh(BGSProcessContext &arContext, bool abRideHorse) {
-  Actor *pactor = arContext.package->rProcessingActor;
+  Actor *pactor = arContext.rParams->rProcessingActor;
   bNewPackage = false;
   AIProcess *pprocess = pactor->pCurrentProcess;
   if (!pprocess)
@@ -440,7 +440,7 @@ void BGSProcedureTravelExecState::ProcessHigh(BGSProcessContext &arContext, bool
         }
         if (!BGSProcedureBase_MountOrDismountHorse(arContext, abRideHorse) && !bpassenger && !bself) {
           if (BGSAIOperationsMeter_CheckAndLogPermissionForPathing(BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter)) {
-            BGSProcedureTravelExecState *pstate = arContext.state;
+            BGSProcedureTravelExecState *pstate = arContext.rExecState;
             {
               MemoryTagScope tag(0x4a);
               UpdateActorSpeed(arContext, fradius);

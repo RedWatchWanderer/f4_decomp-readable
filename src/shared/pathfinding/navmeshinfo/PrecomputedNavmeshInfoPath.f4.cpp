@@ -290,13 +290,13 @@ struct Unknown_FormArray {
 };
 
 // A primitive array.  src: PC_PDB_2019 (NiTPrimitiveArray, 24 bytes)
-struct Unknown_PrimitiveArray {
+struct NiTPrimitiveArray_TESObjectCELL_ptr {
     void* vtable;
-    void* pBase;
-    uint16_t usMaxSize;
-    uint16_t usSize;
-    uint16_t usESize;
-    uint16_t usGrowBy;
+    void* m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
+    uint16_t m_usESize;
+    uint16_t m_usGrowBy;
 };
 
 // The event source the data handler starts with.  src: PC_PDB_2019 (BSTEventSource<BGSHotloadCompletedEvent>)
@@ -321,7 +321,7 @@ public:
     void* pObjectList;
     Unknown_FormArray pFormArrayA[159];
     TESRegionList* pRegionList;
-    Unknown_PrimitiveArray arrayInteriorCells;
+    NiTPrimitiveArray_TESObjectCELL_ptr arrayInteriorCells;
 };
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -353,10 +353,10 @@ void PrecomputedNavmeshInfoPathMap::PrecomputePathsFromRoadMarkers()
     {
         TESDataHandler* pDataHandler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
         BSContainer::ForEachResult eResult = BSContainer::Continue;
-        uint32_t uiCount = pDataHandler->arrayInteriorCells.usSize;
+        uint32_t uiCount = pDataHandler->arrayInteriorCells.m_usSize;
         ForEachReferenceFunc<FindRoadMarkersFunctor> func(findRoadMarkers);
         for (uint32_t i = 0; i < uiCount && eResult == BSContainer::Continue; ++i) {
-            TESObjectCELL* pCell = static_cast<TESObjectCELL**>(pDataHandler->arrayInteriorCells.pBase)[i];
+            TESObjectCELL* pCell = static_cast<TESObjectCELL**>(pDataHandler->arrayInteriorCells.m_pBase)[i];
             if (pCell) {
                 eResult = pCell->ForEachReference(findRoadMarkers);
             }
@@ -402,9 +402,9 @@ struct ItemArray {
 
 struct LockedContainer {
     char field_00[0x70];
-    ItemArray items;
+    ItemArray ReferencesA;
     char field_88[0x38];
-    BSSpinLock lock;
+    BSSpinLock kSpinLock;
 };
 
 struct SpinLockGuard {
@@ -425,10 +425,10 @@ struct SpinLockGuard {
 // Calls a function on each element, last to first, while it keeps returning one.
 int TESObjectCELL_ForEachReference_FindRoadMarkersFunctor(LockedContainer* container, void* context)
 {
-    SpinLockGuard guard(&container->lock);
+    SpinLockGuard guard(&container->kSpinLock);
     int result = 1;
-    for (int64_t index = static_cast<int>(container->items.base.size) - 1; index >= 0 && result == 1; --index) {
-        void* item = static_cast<void**>(container->items.allocator.data)[index];
+    for (int64_t index = static_cast<int>(container->ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
+        void* item = static_cast<void**>(container->ReferencesA.allocator.data)[index];
         result = FindRoadMarkersFunctor_operator_call(context, item);
     }
     return result;

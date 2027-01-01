@@ -9,7 +9,7 @@
 namespace ns_HUDMessagesModel_UpdateHUDModel {
 class BSFixedString {
 public:
-  const char *data;
+  const char *pData;
   BSFixedString(const BSFixedString &);
   ~BSFixedString();
 };
@@ -21,33 +21,33 @@ struct Guard {
       lock->Unlock();
   }
 };
-struct StringOptional {
-  __declspec(align(8)) char storage[sizeof(BSFixedString)];
-  bool present;
-  StringOptional(const StringOptional &rhs) : present(false) {
-    if (rhs.present) {
-      new (storage)
-          BSFixedString(*reinterpret_cast<const BSFixedString *>(rhs.storage));
-      present = true;
+struct BSTOptional_BSFixedString {
+  __declspec(align(8)) char AlignedBuffer[sizeof(BSFixedString)];
+  bool hasValue;
+  BSTOptional_BSFixedString(const BSTOptional_BSFixedString &rhs) : hasValue(false) {
+    if (rhs.hasValue) {
+      new (AlignedBuffer)
+          BSFixedString(*reinterpret_cast<const BSFixedString *>(rhs.AlignedBuffer));
+      hasValue = true;
     }
   }
-  ~StringOptional() {
-    if (present)
-      reinterpret_cast<BSFixedString *>(storage)->~BSFixedString();
+  ~BSTOptional_BSFixedString() {
+    if (hasValue)
+      reinterpret_cast<BSFixedString *>(AlignedBuffer)->~BSFixedString();
   }
 };
-struct StringEvent {
-  StringOptional value;
-  bool received;
+struct BSTValueEventSink_HUDQuestVaultBoySwfName_BSTEventValueData {
+  BSTOptional_BSFixedString OptionalValue;
+  bool EventReceived;
 };
-struct StringSink {
+struct BSTValueEventSink_HUDQuestVaultBoySwfName {
   void *events;
-  StringEvent data;
-  BSSpinLock lock;
-  StringEvent Read() {
-    Guard guard(lock);
-    StringEvent result = data;
-    data.received = false;
+  BSTValueEventSink_HUDQuestVaultBoySwfName_BSTEventValueData EventDataStruct;
+  BSSpinLock DataLock;
+  BSTValueEventSink_HUDQuestVaultBoySwfName_BSTEventValueData Read() {
+    Guard guard(DataLock);
+    BSTValueEventSink_HUDQuestVaultBoySwfName_BSTEventValueData result = EventDataStruct;
+    EventDataStruct.EventReceived = false;
     return result;
   }
 };
@@ -71,7 +71,7 @@ struct ThrottleMessageData {
   bool displayed;
 };
 struct ShowHUDMessageEvent {
-  BSFixedString text, sound;
+  BSFixedString MessageText, SoundName;
   unsigned __int64 details;
 };
 template <class T> struct Arena {
@@ -103,7 +103,7 @@ public:
   void *eventSinks[4];
   DisplaySource NextMessageData;
   BoolSink<struct CanDisplayNextHUDMessage> CanShowNextMessage;
-  StringSink QuestVaultBoySwfName;
+  BSTValueEventSink_HUDQuestVaultBoySwfName QuestVaultBoySwfName;
   BoolSink<struct HasHUDMessagesEvent> HasHUDMessages;
   BoolSink<struct ShowingFeaturedItemVaultBoyEvent> ShowingFeaturedItemVaultBoy;
   Arena<ThrottleMessageData> ThrottleA;
@@ -122,7 +122,7 @@ extern void BSTValueEventSource_HUDMessageDisplayDataEvent_ClearValueIfHasValue(
 
 // src: PC_PDB_2019 0x140a48bf0
 void HUDMessagesModel::UpdateHUDModel() {
-  bool hasQuest = QuestVaultBoySwfName.Read().value.present;
+  bool hasQuest = QuestVaultBoySwfName.Read().OptionalValue.hasValue;
   bool featured;
   {
     Guard guard(ShowingFeaturedItemVaultBoy.lock);

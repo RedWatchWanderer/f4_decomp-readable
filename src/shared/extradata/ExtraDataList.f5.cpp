@@ -29,12 +29,12 @@ public:
 
 struct BSExtraData
 {
-    explicit BSExtraData(uint8_t aucType) throw() : pNext(0), usFlags(0), ucType(aucType) {}
+    explicit BSExtraData(uint8_t aucType) throw() : pNext(0), usFlags(0), cEtype(aucType) {}
     virtual ~BSExtraData() throw();
     void DeleteThis() throw() { delete this; }
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 extern float ExtraLightDataStruct_fDefaultFOV, ExtraLightDataStruct_fDefaultFade, ExtraLightDataStruct_fDefaultEndDistanceCap, ExtraLightDataStruct_fDefaultShadowDepthBias, ExtraLightDataStruct_fDefaultSpotNearClip, ExtraLightDataStruct_fDefaultVolumetricLightIntensity;
@@ -48,8 +48,8 @@ public:
         Data_fFade = ExtraLightDataStruct_fDefaultFade;
         fEndDistanceCap = ExtraLightDataStruct_fDefaultEndDistanceCap;
         fShadowDepthBias = ExtraLightDataStruct_fDefaultShadowDepthBias;
-        fNearClip = ExtraLightDataStruct_fDefaultSpotNearClip;
-        fVolumetricIntensity = ExtraLightDataStruct_fDefaultVolumetricLightIntensity;
+        Data_fSpotNearClip = ExtraLightDataStruct_fDefaultSpotNearClip;
+        Data_fVolumetricLightIntensity = ExtraLightDataStruct_fDefaultVolumetricLightIntensity;
     }
     virtual ~ExtraLightData() throw();
     static void* operator new(size_t size) throw() { return MemoryManager::Instance().Allocate(size, 0, false); }
@@ -57,23 +57,23 @@ public:
     __forceinline bool IsDefault() const throw()
     {
         return ExtraLightDataStruct_fDefaultFOV == fFOV && ExtraLightDataStruct_fDefaultFade == Data_fFade && ExtraLightDataStruct_fDefaultEndDistanceCap == fEndDistanceCap &&
-               ExtraLightDataStruct_fDefaultShadowDepthBias == fShadowDepthBias && ExtraLightDataStruct_fDefaultSpotNearClip == fNearClip &&
-               ExtraLightDataStruct_fDefaultVolumetricLightIntensity == fVolumetricIntensity;
+               ExtraLightDataStruct_fDefaultShadowDepthBias == fShadowDepthBias && ExtraLightDataStruct_fDefaultSpotNearClip == Data_fSpotNearClip &&
+               ExtraLightDataStruct_fDefaultVolumetricLightIntensity == Data_fVolumetricLightIntensity;
     }
 
     float fFOV;
     float Data_fFade;
     float fEndDistanceCap;
     float fShadowDepthBias;
-    float fNearClip;
-    float fVolumetricIntensity;
+    float Data_fSpotNearClip;
+    float Data_fVolumetricLightIntensity;
 };
 
 class BaseExtraList
 {
 public:
     BSExtraData* pHead;
-    void* pTail;
+    void* ppTail;
     uint8_t* pFlags;
 };
 
@@ -84,8 +84,8 @@ public:
     void SetLightEndDistanceCap(float afEndDistanceCap);
 
     void* vfptr;
-    BaseExtraList kExtraData;
-    BSReadWriteLock kExtraRWLock;
+    BaseExtraList ExtraData;
+    BSReadWriteLock ExtraRWLock;
 };
 
 extern BSExtraData* BaseExtraList_UnlinkExtra(BaseExtraList* self, uint8_t acType) throw();  // BaseExtraList::UnlinkExtra
@@ -101,8 +101,8 @@ void ExtraDataList::SetLightEndDistanceCap(float afEndDistanceCap)
         pextra->fEndDistanceCap = afEndDistanceCap;
         if (pextra->IsDefault())
         {
-            BSAutoWriteLock lock(&kExtraRWLock);
-            BSExtraData* pOld = BaseExtraList_UnlinkExtra(&kExtraData, pextra->ucType);
+            BSAutoWriteLock lock(&ExtraRWLock);
+            BSExtraData* pOld = BaseExtraList_UnlinkExtra(&ExtraData, pextra->cEtype);
             if (pOld)
                 pOld->DeleteThis();
         }
@@ -145,12 +145,12 @@ public:
 
 struct BSExtraData
 {
-    explicit BSExtraData(uint8_t aucType) throw() : pNext(0), usFlags(0), ucType(aucType) {}
+    explicit BSExtraData(uint8_t aucType) throw() : pNext(0), usFlags(0), cEtype(aucType) {}
     virtual ~BSExtraData() throw();
     void DeleteThis() throw() { delete this; }
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 extern float ExtraLightDataStruct_fDefaultFOV, ExtraLightDataStruct_fDefaultFade, ExtraLightDataStruct_fDefaultEndDistanceCap, ExtraLightDataStruct_fDefaultShadowDepthBias, ExtraLightDataStruct_fDefaultSpotNearClip, ExtraLightDataStruct_fDefaultVolumetricLightIntensity;
@@ -164,8 +164,8 @@ public:
         Data_fFade = ExtraLightDataStruct_fDefaultFade;
         fEndDistanceCap = ExtraLightDataStruct_fDefaultEndDistanceCap;
         fShadowDepthBias = ExtraLightDataStruct_fDefaultShadowDepthBias;
-        fNearClip = ExtraLightDataStruct_fDefaultSpotNearClip;
-        fVolumetricIntensity = ExtraLightDataStruct_fDefaultVolumetricLightIntensity;
+        Data_fSpotNearClip = ExtraLightDataStruct_fDefaultSpotNearClip;
+        Data_fVolumetricLightIntensity = ExtraLightDataStruct_fDefaultVolumetricLightIntensity;
     }
     virtual ~ExtraLightData() throw();
     static void* operator new(size_t size) throw() { return MemoryManagerAllocate(size); }
@@ -173,23 +173,23 @@ public:
     __forceinline bool IsDefault() const throw()
     {
         return ExtraLightDataStruct_fDefaultFOV == fFOV && ExtraLightDataStruct_fDefaultFade == Data_fFade && ExtraLightDataStruct_fDefaultEndDistanceCap == fEndDistanceCap &&
-               ExtraLightDataStruct_fDefaultShadowDepthBias == fShadowDepthBias && ExtraLightDataStruct_fDefaultSpotNearClip == fNearClip &&
-               ExtraLightDataStruct_fDefaultVolumetricLightIntensity == fVolumetricIntensity;
+               ExtraLightDataStruct_fDefaultShadowDepthBias == fShadowDepthBias && ExtraLightDataStruct_fDefaultSpotNearClip == Data_fSpotNearClip &&
+               ExtraLightDataStruct_fDefaultVolumetricLightIntensity == Data_fVolumetricLightIntensity;
     }
 
     float fFOV;
     float Data_fFade;
     float fEndDistanceCap;
     float fShadowDepthBias;
-    float fNearClip;
-    float fVolumetricIntensity;
+    float Data_fSpotNearClip;
+    float Data_fVolumetricLightIntensity;
 };
 
 class BaseExtraList
 {
 public:
     BSExtraData* pHead;
-    void* pTail;
+    void* ppTail;
     uint8_t* pFlags;
 };
 
@@ -200,8 +200,8 @@ public:
     void SetLightVolumetricIntensity(float afVolumetricIntensity);
 
     void* vfptr;
-    BaseExtraList kExtraData;
-    BSReadWriteLock kExtraRWLock;
+    BaseExtraList ExtraData;
+    BSReadWriteLock ExtraRWLock;
 };
 
 extern BSExtraData* BaseExtraList_UnlinkExtra(BaseExtraList* self, uint8_t acType) throw();  // BaseExtraList::UnlinkExtra
@@ -214,11 +214,11 @@ void ExtraDataList::SetLightVolumetricIntensity(float afVolumetricIntensity)
     ExtraLightData* pextra = (ExtraLightData*)GetByType(EXTRA_LIGHT_DATA);
     if (pextra)
     {
-        pextra->fVolumetricIntensity = afVolumetricIntensity;
+        pextra->Data_fVolumetricLightIntensity = afVolumetricIntensity;
         if (pextra->IsDefault())
         {
-            BSAutoWriteLock lock(&kExtraRWLock);
-            BSExtraData* pOld = BaseExtraList_UnlinkExtra(&kExtraData, pextra->ucType);
+            BSAutoWriteLock lock(&ExtraRWLock);
+            BSExtraData* pOld = BaseExtraList_UnlinkExtra(&ExtraData, pextra->cEtype);
             if (pOld)
                 pOld->DeleteThis();
         }
@@ -226,7 +226,7 @@ void ExtraDataList::SetLightVolumetricIntensity(float afVolumetricIntensity)
     else if (afVolumetricIntensity != 0.0f)
     {
         pextra = new ExtraLightData;
-        pextra->fVolumetricIntensity = afVolumetricIntensity;
+        pextra->Data_fVolumetricLightIntensity = afVolumetricIntensity;
         ExtraDataList_AddExtra(this, pextra);
     }
 }
@@ -272,12 +272,12 @@ public:
     }
     static void operator delete(void*) {}
 
-    BSExtraData() : pNext(0), usFlags(0), ucType(0) {}
+    BSExtraData() : pNext(0), usFlags(0), cEtype(0) {}
     virtual ~BSExtraData();
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 // The north rotation of an interior cell.
@@ -327,7 +327,7 @@ public:
     BSExtraData(uint8_t aucType)
         : pNext(nullptr)
         , usFlags(0)
-        , ucType(aucType)
+        , cEtype(aucType)
     {
     }
 
@@ -335,7 +335,7 @@ public:
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 class ExtraHeadTrackingWeight : public BSExtraData

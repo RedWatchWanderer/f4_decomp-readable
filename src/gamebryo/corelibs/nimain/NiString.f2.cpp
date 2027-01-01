@@ -60,15 +60,15 @@ extern char *NiString_AllocateAndCopyHandle(const char *);
 extern void NiFree_NiMemoryDefines(void *) throw();
 
 class NiString {
-  char *handle;
+  char *m_kHandle;
   StringHeader *header() const {
-    return reinterpret_cast<StringHeader *>(handle) - 1;
+    return reinterpret_cast<StringHeader *>(m_kHandle) - 1;
   }
 
 public:
-  NiString(const char *text) : handle(NiString_AllocateAndCopy(text)) {
-    if (handle)
-      header()->length = strlen(handle);
+  NiString(const char *text) : m_kHandle(NiString_AllocateAndCopy(text)) {
+    if (m_kHandle)
+      header()->length = strlen(m_kHandle);
   }
   static void freeBuffer(char *&data) {
     if (data) {
@@ -85,22 +85,22 @@ public:
       data = 0;
     }
   }
-  ~NiString() { release(handle); }
+  ~NiString() { release(m_kHandle); }
   unsigned findOneOf(const char *chars) const {
-    if (!chars || !*chars || !handle)
+    if (!chars || !*chars || !m_kHandle)
       return ~0u;
-    const char *found = strpbrk(handle, chars);
+    const char *found = strpbrk(m_kHandle, chars);
     if (found) {
-      int index = static_cast<int>(found - handle);
+      int index = static_cast<int>(found - m_kHandle);
       if (index >= 0)
         return index;
     }
     return ~0u;
   }
   bool ToFloat(float &result) const {
-    if (!handle)
+    if (!m_kHandle)
       return false;
-    result = static_cast<float>(atof(handle));
+    result = static_cast<float>(atof(m_kHandle));
     if (result == 0.0f && findOneOf("-0") == ~0u)
       return false;
     return true;
@@ -112,7 +112,7 @@ public:
 bool NiString::ToPoint3(NiPoint3 &point) {
   char acSeps[sizeof(" \t(,)")];
   memcpy(acSeps, " \t(,)", sizeof(acSeps));
-  char *buffer = NiString_AllocateAndCopyHandle(handle);
+  char *buffer = NiString_AllocateAndCopyHandle(m_kHandle);
   char *pcContext;
   NiString kString(strtok_s(buffer, acSeps, &pcContext));
   if (!kString.ToFloat(point.x)) {
@@ -148,15 +148,15 @@ extern void NiFree_NiMemoryDefines(void *) throw();
 
 
 class NiString {
-  char *handle;
+  char *m_kHandle;
   StringHeader *header() const {
-    return reinterpret_cast<StringHeader *>(handle) - 1;
+    return reinterpret_cast<StringHeader *>(m_kHandle) - 1;
   }
 
 public:
-  NiString(const char *text) : handle(NiString_AllocateAndCopy(text)) {
-    if (handle)
-      header()->length = strlen(handle);
+  NiString(const char *text) : m_kHandle(NiString_AllocateAndCopy(text)) {
+    if (m_kHandle)
+      header()->length = strlen(m_kHandle);
   }
   static void freeBuffer(char *&data) {
     if (data) {
@@ -173,38 +173,38 @@ public:
       data = 0;
     }
   }
-  ~NiString() { release(handle); }
-  size_t length() const { if (!handle) return 0; return header()->length;
+  ~NiString() { release(m_kHandle); }
+  size_t length() const { if (!m_kHandle) return 0; return header()->length;
   }
   int compare(const char *text) const {
     if (!text)
-      return handle ? *handle : 0;
-    if (!handle)
+      return m_kHandle ? *m_kHandle : 0;
+    if (!m_kHandle)
       return -(*text);
-    return strcmp(handle, text);
+    return strcmp(m_kHandle, text);
   }
   bool equals(const char *text) const {
     if (!text)
-      return handle == 0;
+      return m_kHandle == 0;
     if (static_cast<unsigned>(length()) != strlen(text))
       return false;
     return compare(text) == 0;
   }
   unsigned findOneOf(const char *chars) const {
-    if (!chars || !*chars || !handle)
+    if (!chars || !*chars || !m_kHandle)
       return ~0u;
-    const char *found = strpbrk(handle, chars);
+    const char *found = strpbrk(m_kHandle, chars);
     if (found) {
-      int index = static_cast<int>(found - handle);
+      int index = static_cast<int>(found - m_kHandle);
       if (index >= 0)
         return index;
     }
     return ~0u;
   }
   bool ToFloat(float &result) const {
-    if (!handle)
+    if (!m_kHandle)
       return false;
-    result = static_cast<float>(atof(handle));
+    result = static_cast<float>(atof(m_kHandle));
     if (result == 0.0f && findOneOf("-0") == ~0u)
       return false;
     return true;
@@ -216,7 +216,7 @@ public:
 bool NiString::ToRGB(NiColor &kColor) {
   char acSeps[sizeof(" \t(,)")];
   memcpy(acSeps, " \t(,)", sizeof(acSeps));
-  char *buffer = NiString_AllocateAndCopyHandle(handle);
+  char *buffer = NiString_AllocateAndCopyHandle(m_kHandle);
   char *pcContext;
   NiString kColorString(strtok_s(buffer, acSeps, &pcContext));
   if (!kColorString.equals("#RGB")) {
@@ -261,15 +261,15 @@ extern void NiFree_NiMemoryDefines(void *) throw();
 
 
 class NiString {
-  char *handle;
+  char *m_kHandle;
   StringHeader *header() const {
-    return reinterpret_cast<StringHeader *>(handle) - 1;
+    return reinterpret_cast<StringHeader *>(m_kHandle) - 1;
   }
 
 public:
-  NiString(const char *text) : handle(NiString_AllocateAndCopy(text)) {
-    if (handle)
-      header()->length = strlen(handle);
+  NiString(const char *text) : m_kHandle(NiString_AllocateAndCopy(text)) {
+    if (m_kHandle)
+      header()->length = strlen(m_kHandle);
   }
   static void freeBuffer(char *&data) {
     if (data) {
@@ -286,38 +286,38 @@ public:
       data = 0;
     }
   }
-  ~NiString() { release(handle); }
-  size_t length() const { if (!handle) return 0; return header()->length;
+  ~NiString() { release(m_kHandle); }
+  size_t length() const { if (!m_kHandle) return 0; return header()->length;
   }
   int compare(const char *text) const {
     if (!text)
-      return handle ? *handle : 0;
-    if (!handle)
+      return m_kHandle ? *m_kHandle : 0;
+    if (!m_kHandle)
       return -(*text);
-    return strcmp(handle, text);
+    return strcmp(m_kHandle, text);
   }
   bool equals(const char *text) const {
     if (!text)
-      return handle == 0;
+      return m_kHandle == 0;
     if (static_cast<unsigned>(length()) != strlen(text))
       return false;
     return compare(text) == 0;
   }
   unsigned findOneOf(const char *chars) const {
-    if (!chars || !*chars || !handle)
+    if (!chars || !*chars || !m_kHandle)
       return ~0u;
-    const char *found = strpbrk(handle, chars);
+    const char *found = strpbrk(m_kHandle, chars);
     if (found) {
-      int index = static_cast<int>(found - handle);
+      int index = static_cast<int>(found - m_kHandle);
       if (index >= 0)
         return index;
     }
     return ~0u;
   }
   bool ToFloat(float &result) const {
-    if (!handle)
+    if (!m_kHandle)
       return false;
-    result = static_cast<float>(atof(handle));
+    result = static_cast<float>(atof(m_kHandle));
     if (result == 0.0f && findOneOf("-0") == ~0u)
       return false;
     return true;
@@ -329,7 +329,7 @@ public:
 bool NiString::ToRGBA(NiColorA &kColor) {
   char acSeps[sizeof(" \t(,)")];
   memcpy(acSeps, " \t(,)", sizeof(acSeps));
-  char *buffer = NiString_AllocateAndCopyHandle(handle);
+  char *buffer = NiString_AllocateAndCopyHandle(m_kHandle);
   char *pcContext;
   NiString kColorString(strtok_s(buffer, acSeps, &pcContext));
   if (!kColorString.equals("#RGBA")) {

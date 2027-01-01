@@ -24,9 +24,9 @@ public:
         hkBool m_allowLowerDimensions;
 
     private:
-        hkBool m_sourceIndexOption;
-        hkReal m_planeAngleTolerance;
-        hkBool m_planeOption;
+        hkBool m_alwaysComputeProjectionPlane;
+        hkReal m_minCosAngle;
+        hkBool m_setSourceIndices;
         hkBool m_buildIndices;
 
     public:
@@ -42,8 +42,8 @@ public:
 
     private:
         int m_method;
-        hkReal m_tolerance;
-        hkReal m_minimumScale;
+        hkReal m_minComDistance;
+        hkReal m_featurePreservationFactor;
     };
 
     hkgpConvexHull();
@@ -56,7 +56,7 @@ public:
     hkSimdFloat32 getVolume() const;
 
 private:
-    hkgpConvexHullImpl* m_impl;
+    hkgpConvexHullImpl* m_data;
     void* m_userData;
     hkBaseObject* m_userObject;
 };
@@ -184,7 +184,7 @@ public:
 
         hkBool m_allowLowerDimensions;
         hkUint8 m_inputOptions[3];
-        hkReal m_planeMergeCosine;
+        hkReal m_minCosAngle;
         hkUint8 m_outputOptions[7];
     };
 
@@ -201,8 +201,8 @@ public:
     void generateGeometry(Inputs inputs, hkGeometry& geometry, int material, bool append) const;
 
 private:
-    hkgpConvexHullImpl* m_impl;
-    void* m_auxiliaryData;
+    hkgpConvexHullImpl* m_data;
+    void* m_userData;
     void* m_userObject;
 };
 
@@ -395,14 +395,14 @@ public:
     struct BuildSurfaceGeometryConfig
     {
         BuildSurfaceGeometryConfig()
-            : m_radiusMode(CONVEX_RADIUS_DISPLAY_NONE), m_storeShapeKeyInTriangleMaterial(false), m_unk08(0), m_unk10(0)
+            : m_radiusMode(CONVEX_RADIUS_DISPLAY_NONE), m_storeShapeKeyInTriangleMaterial(false), m_shapeKeyMask(0), m_levelOfDetail(0)
         {
         }
 
         ConvexRadiusDisplayMode m_radiusMode;     // 0x00
         hkBool m_storeShapeKeyInTriangleMaterial; // 0x04
-        void* m_unk08;                            // 0x08
-        int m_unk10;                              // 0x10
+        void* m_shapeKeyMask;                            // 0x08
+        int m_levelOfDetail;                              // 0x10
     };
 
     virtual int getType() const;
@@ -474,7 +474,7 @@ class hknpScaledConvexShapeBase : public hknpShape
 public:
     hknpScaledConvexShapeBase(const hknpConvexShape* childShape, const hkVector4& scale, hknpShape::ScaleMode mode);
 
-    const hknpConvexShape* m_childShape;     // 0x30
+    const hknpConvexShape* m_coreShape;     // 0x30
     hkUint64 unk38;                          // 0x38
     hkVector4 m_scale;                       // 0x40
     hkVector4 m_translation;                 // 0x50
@@ -630,7 +630,7 @@ void _buildShapeDisplayGeometriesRecursive(const hknpShape* shape, const hkTrans
         if (type == 0xb)
         {
             const hknpScaledConvexShapeBase* scaledShape = static_cast<const hknpScaledConvexShapeBase*>(shape);
-            const hknpConvexShape* childShape = scaledShape->m_childShape;
+            const hknpConvexShape* childShape = scaledShape->m_coreShape;
             if (childShape)
             {
                 int childType = childShape->getType();
@@ -643,7 +643,7 @@ void _buildShapeDisplayGeometriesRecursive(const hknpShape* shape, const hkTrans
                     newTransform.setMul(transform, offset);
                     hkVector4 newScale;
                     newScale.setMul(scaledShape->m_scale, scale);
-                    _buildShapeDisplayGeometriesRecursive(scaledShape->m_childShape, newTransform, newScale, radiusMode, flipOrientation, displayGeometriesOut);
+                    _buildShapeDisplayGeometriesRecursive(scaledShape->m_coreShape, newTransform, newScale, radiusMode, flipOrientation, displayGeometriesOut);
                     return;
                 }
             }

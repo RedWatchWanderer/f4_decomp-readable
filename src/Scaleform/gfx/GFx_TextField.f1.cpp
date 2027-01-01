@@ -210,14 +210,14 @@ public:
         void SetVisible(bool visible)
         {
             Visible = visible;
-            Flags |= V_visible;
+            VarsSet |= V_visible;
         }
 
         void SetPosition(double x, double y, double rotation, double xScale,
                          double yScale, double alpha, double z, double xRotation,
                          double yRotation, double zScale)
         {
-            Flags |= V_transform;
+            VarsSet |= V_transform;
             Z = z;
             XRotation = xRotation;
             YRotation = yRotation;
@@ -235,7 +235,7 @@ public:
         double X, Y, Rotation, XScale, YScale, Alpha;
         double Z, XRotation, YRotation, ZScale;
         unsigned char cameraProperties[0x84];
-        unsigned short Flags;
+        unsigned short VarsSet;
         bool Visible;
     };
 };

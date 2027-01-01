@@ -17,7 +17,7 @@ public:
 class hkCriticalSection {
 public:
     hkCriticalSection(int32_t spinCount = 0);
-    uint64_t data[5];
+    uint64_t m_section[5];
 };
 
 struct Element {
@@ -105,18 +105,18 @@ class hkInplaceArray
 public:
 	void* operator new(size_t, void* p) { return p; }
 	void operator delete(void*, void*) {}
-	hkInplaceArray() : m_data(m_storage), m_size(0), m_capacityAndFlags(N | hkArrayBase::DONT_DEALLOCATE_FLAG) {}
+	hkInplaceArray() : m_data(m_elemsBuf), m_size(0), m_capacityAndFlags(N | hkArrayBase::DONT_DEALLOCATE_FLAG) {}
 	void reset()
 	{
 		m_size = 0;
 		m_capacityAndFlags = N | hkArrayBase::DONT_DEALLOCATE_FLAG;
-		m_data = m_storage;
+		m_data = m_elemsBuf;
 	}
 
 	T* m_data;
 	int m_size;
 	int m_capacityAndFlags;
-	T m_storage[N];
+	T m_elemsBuf[N];
 };
 
 class hkSolverAllocator
@@ -329,16 +329,16 @@ void hkSolverAllocator_getMemoryStatistics(hkSolverAllocator* self,MemoryStatist
 struct BufferState
 {
     uint64_t unk00;
-    uint64_t begin;
-    uint64_t unk10;
-    uint64_t end;
+    uint64_t m_bufferStart;
+    uint64_t m_bufferEnd;
+    uint64_t m_currentEnd;
     uint64_t unk20;
-    uint64_t length;
+    uint64_t m_peakUse;
 };
 
 void hkSolverAllocator_resetPeakMemoryStatistics(BufferState* state)
 {
-    state->length = state->end - state->begin;
+    state->m_peakUse = state->m_currentEnd - state->m_bufferStart;
 }
 
 // @f4 0x141e20c40  Havok/common/base/memory/allocator/solver/hkSolverAllocator.cpp:78
@@ -509,13 +509,13 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0xc];
-    int mc; // +0xc
+    int m_capacityAndFlags; // +0xc
 };
 
 
 int hkArrayBase_hkSolverAllocator_Element_getCapacity(Object* apArg1)
 {
-    return apArg1->mc & 0x3fffffff;
+    return apArg1->m_capacityAndFlags & 0x3fffffff;
 }
 
 // @f4 0x141e20ec0  Havok/common/base/memory/allocator/solver/hkSolverAllocator.h:58

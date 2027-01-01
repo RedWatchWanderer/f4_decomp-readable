@@ -55,23 +55,23 @@ extern "C" void BSTArrayBase_ctor(void* self);
 extern "C" bool BSTArrayBase_InitialReserve(void* self, void* functor, uint32_t count, uint32_t itemSize);
 extern "C" uint8_t BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
-struct Cls {
+struct BSTArray_BSFastNavmeshEdgeHandle {
     uint8_t unk00[0x10];
-    uint32_t size;
+    uint32_t iSize;
 };
 
-extern "C" Cls* BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_PathBuilderLOS(Cls* self, uint32_t aiReserveSize, uint32_t aiInitialSize)
+extern "C" BSTArray_BSFastNavmeshEdgeHandle* BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_PathBuilderLOS(BSTArray_BSFastNavmeshEdgeHandle* self, uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->size);
-    self->size = 0;
+    BSTArrayBase_ctor(&self->iSize);
+    self->iSize = 0;
     void* functor[2];
     functor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor[1] = self;
     uint32_t required = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    bool ok = BSTArrayBase_InitialReserve(&self->size, functor, required, 0x18);
+    bool ok = BSTArrayBase_InitialReserve(&self->iSize, functor, required, 0x18);
     if (ok && aiInitialSize != 0) {
-        self->size = aiInitialSize;
+        self->iSize = aiInitialSize;
     }
     return self;
 }
@@ -157,21 +157,21 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestLOS(Poly
 
 // @f4 0x1407a5900  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestLOS {
-struct ProcedureFragment {
-    long count;
+struct BSPathingSolution {
+    long uiRefCount;
 };
-void BSPathingSolution_dtor(ProcedureFragment*) throw();
+void BSPathingSolution_dtor(BSPathingSolution*) throw();
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
 
-struct StoredHeapFragment {
-    ProcedureFragment* value;
-    ~StoredHeapFragment() throw()
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
+    ~BSTSmartPointer_BSPathingSolution() throw()
     {
-        ProcedureFragment* v = value;
-        if (v && _InterlockedDecrement(&v->count) == 0) {
+        BSPathingSolution* v = pPtr;
+        if (v && _InterlockedDecrement(&v->uiRefCount) == 0) {
             BSPathingSolution_dtor(v);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -203,9 +203,9 @@ struct PathTargetRef {
 };
 
 int PathingRequestLOS_GetClassType() throw();
-bool PathBuilderLOS_BuildLOSPath(PathTargetRef*, StoredHeapFragment*) throw();
+bool PathBuilderLOS_BuildLOSPath(PathTargetRef*, BSTSmartPointer_BSPathingSolution*) throw();
 
-bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestLOS(void* self, PathTargetRef* target, StoredHeapFragment* aspRetSolution) throw()
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestLOS(void* self, PathTargetRef* target, BSTSmartPointer_BSPathingSolution* aspRetSolution) throw()
 {
     bool result;
     if (target->value && target->value->GetType() == PathingRequestLOS_GetClassType()) {
@@ -214,7 +214,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestLOS(void* self, Path
     } else {
         result = false;
     }
-    aspRetSolution->~StoredHeapFragment();
+    aspRetSolution->~BSTSmartPointer_BSPathingSolution();
     return result;
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestLOS
@@ -256,12 +256,12 @@ struct C {
     long long unk68;
     long long unk70;
     long long unk78;
-    unsigned int unk80;
+    unsigned int VirtualPathingNodes_iSize;
 };
 
 unsigned int BSPathingSolution_GetVirtualNodeCount(C* self)
 {
-    return self->unk80;
+    return self->VirtualPathingNodes_iSize;
 }
 
 // @f4 0x1407a5ab0  bscore/BSTArray.inl:1486

@@ -26,8 +26,8 @@ struct NiPoint3 {
   }
 };
 struct Frustum {
-  float left, right, top, bottom, nearPlane, farPlane;
-  bool orthographic;
+  float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
+  bool m_bOrtho;
 };
 struct Camera {
   char cameraState[0x80];
@@ -76,9 +76,9 @@ void nsPipboy_LocalMap_GetLocalMapCameraExtents(NiPoint3 &arTopLeft, NiPoint3 &a
       NiPoint3 right = camera->right;
       NiPoint3 pos = camera->position;
       NiPoint3 up = camera->up;
-      arTopLeft = pos + right * currFrustum.left + up * currFrustum.top;
-      arTopRight = pos + right * currFrustum.right + up * currFrustum.top;
-      arBottomLeft = pos + right * currFrustum.left + up * currFrustum.bottom;
+      arTopLeft = pos + right * currFrustum.m_fLeft + up * currFrustum.m_fTop;
+      arTopRight = pos + right * currFrustum.m_fRight + up * currFrustum.m_fTop;
+      arBottomLeft = pos + right * currFrustum.m_fLeft + up * currFrustum.m_fBottom;
     }
     if (spcameraRoot)
       spcameraRoot->release();
@@ -107,23 +107,23 @@ struct NiPoint3 {
     NiPoint3 operator*(float k) const { return NiPoint3(x * k, y * k, z * k); }
     bool operator==(const NiPoint3& p) const { return x == p.x && y == p.y && z == p.z; }
 };
-struct LocalMapBounds { NiPoint3 topLeft, topRight, bottomLeft; };
+struct LocalMapBounds { NiPoint3 TopLeft, TopRight, BottomLeft; };
 struct NiFrustum {
-    float left, right, top, bottom, nearPlane, farPlane;
-    bool ortho;
+    float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
+    bool m_bOrtho;
 };
 class NiNode {
 public:
     virtual ~NiNode();
     virtual void DeleteThis() throw();
-    long refCount;
+    long m_uiRefCount;
     char nodeData[0x60-0xc];
-    NiPoint3 translation;
+    NiPoint3 m_kLocal_m_Translate;
 };
-struct NodePtr {
-    NiNode* ptr;
-    NodePtr() : ptr(0) {}
-    ~NodePtr() throw() { NiNode* p = ptr; if (p && !_InterlockedDecrement(&p->refCount)) p->DeleteThis(); }
+struct NiPointer_NiNode {
+    NiNode* m_pObject;
+    NiPointer_NiNode() : m_pObject(0) {}
+    ~NiPointer_NiNode() throw() { NiNode* p = m_pObject; if (p && !_InterlockedDecrement(&p->m_uiRefCount)) p->DeleteThis(); }
 };
 struct NiCamera {
     char cameraData[0x80];
@@ -146,7 +146,7 @@ public:
 };
 class LocalMapRenderer {
 public:
-    char rendererData[0x1a0];
+    char Culler[0x1a0];
     TESCamera camera;
     ~LocalMapRenderer() throw();
     static void operator delete(void*) throw();
@@ -164,7 +164,7 @@ inline void LocalMapRenderer::operator delete(void* p) throw() {
 extern void* LocalMapPostRendered_QEventSource() throw();
 extern void BSTEventSource_LocalMapPostRendered_Event_Notify(void*, const LocalMapBounds&) throw();
 extern NiTexture* LocalMapRenderer_Render(LocalMapRenderer*, bool) throw();
-extern bool TESCamera_GetCameraRoot(TESCamera*, NodePtr&) throw();
+extern bool TESCamera_GetCameraRoot(TESCamera*, NiPointer_NiNode&) throw();
 extern void* LocalMapRendered_QEventSource() throw();
 struct RenderedEvent {};
 extern void BSTEventSource_LocalMapRendered_Event_Notify(void*, const RenderedEvent&) throw();
@@ -184,18 +184,18 @@ void RenderCompanionLocalMap() throw()
     }
     if (nsPipboy_LocalMap_pCompanionMapRenderer && nsPipboy_LocalMap_companionRenderDoneCounter == -1) {
         LocalMapRenderer_Render(nsPipboy_LocalMap_pCompanionMapRenderer, false);
-        NodePtr spcameraRoot;
+        NiPointer_NiNode spcameraRoot;
         if (TESCamera_GetCameraRoot(&nsPipboy_LocalMap_pCompanionMapRenderer->camera, spcameraRoot)) {
-            if (spcameraRoot.ptr->translation == NiPoint3_ZERO)
+            if (spcameraRoot.m_pObject->m_kLocal_m_Translate == NiPoint3_ZERO)
                 nsPipboy_LocalMap_pCompanionMapRenderer->camera.Update();
             NiCamera* camera = nsPipboy_LocalMap_pCompanionMapRenderer->camera.camera;
             NiFrustum currFrustum = camera->frustum;
             NiPoint3 right = camera->right;
             NiPoint3 center = camera->translate;
             NiPoint3 up = camera->up;
-            nsPipboy_LocalMap_cachedCompanionTopLeftExtends = center + right * currFrustum.left + up * currFrustum.top;
-            nsPipboy_LocalMap_cachedCompanionTopRightExtends = center + right * currFrustum.right + up * currFrustum.top;
-            nsPipboy_LocalMap_cachedCompanionBottomLeftExtends = center + right * currFrustum.left + up * currFrustum.bottom;
+            nsPipboy_LocalMap_cachedCompanionTopLeftExtends = center + right * currFrustum.m_fLeft + up * currFrustum.m_fTop;
+            nsPipboy_LocalMap_cachedCompanionTopRightExtends = center + right * currFrustum.m_fRight + up * currFrustum.m_fTop;
+            nsPipboy_LocalMap_cachedCompanionBottomLeftExtends = center + right * currFrustum.m_fLeft + up * currFrustum.m_fBottom;
         }
         BSTEventSource_LocalMapRendered_Event_Notify(LocalMapRendered_QEventSource(), RenderedEvent());
         delete nsPipboy_LocalMap_pCompanionMapRenderer;

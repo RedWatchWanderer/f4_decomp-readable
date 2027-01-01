@@ -30,7 +30,7 @@ public:
     virtual ~hkbNode();
 
     char unk08[0x30 - 0x08];
-    uint64_t flags;   // 30
+    uint64_t m_userData;   // 30
     char unk38[0x43 - 0x38];
     uint8_t m_type;   // 43
     char unk44[0x50 - 0x44];
@@ -88,16 +88,16 @@ public:
     BoneData bones;      // 060
     LookAtFlags state;   // 2fd
     LookAtWeight blend;  // 300
-    int32_t eventCount;           // 308
-    bool eventSent;               // 30c
-    hkVector4f target; // 310
-    bool hasTargetPosition;       // 320
+    int32_t m_timeStep;           // 308
+    bool m_curLookAtTarget;               // 30c
+    hkVector4f m_curTargetLocation; // 310
+    bool m_ballBonesValid;       // 320
 };
 
 BSLookAtModifier::BSLookAtModifier(hkFinishLoadedObjectFlag flag)
-    : hkbModifier(flag), bones(flag), eventCount(0), eventSent(false), hasTargetPosition(false)
+    : hkbModifier(flag), bones(flag), m_timeStep(0), m_curLookAtTarget(false), m_ballBonesValid(false)
 {
-    flags = 0;
+    m_userData = 0;
     if (flag.m_finishing)
         m_type = 0x74;
 }
@@ -258,18 +258,18 @@ void BSLookAtModifier_getActiveEvents(const BSLookAtModifier* apThis, unsigned _
 // @f4 0x141f6d340  Havok/behavior/custom/modifier/bslookat/BSLookAtModifier.cpp:232
 struct BSLookAtModifier_handleEvent_Modifier {
     uint8_t base[0x2b4];
-    uint32_t firstId;
+    uint32_t m_restoreDefaultRefPosEventId;
     uint8_t reserved1[0x2e8 - 0x2b8];
-    uint32_t secondId;
+    uint32_t m_snapToTargetEventId;
     uint8_t reserved2[0x2ff - 0x2ec];
-    uint8_t firstFlag;
-    uint32_t firstValue;
-    uint8_t secondFlag;
+    uint8_t m_buseCustomRefPose;
+    uint32_t m_refPoseGain;
+    uint8_t m_snapToTarget;
 };
 
 struct BSLookAtModifier_handleEvent_Output {
     uint8_t base[0x40];
-    uint8_t flags;
+    uint8_t m_eventTriggeredTransition;
 };
 
 extern const uint8_t hkbContextConstants_cEventChangedNodeStateFlagC;
@@ -277,14 +277,14 @@ extern const uint8_t hkbContextConstants_cEventChangedNodeStateFlagC;
 // Reacts to a matching event id: resets the first state and sets the output flag, or marks the second state.
 void BSLookAtModifier_handleEvent(BSLookAtModifier_handleEvent_Modifier* modifier, BSLookAtModifier_handleEvent_Output* output, const uint32_t* eventId)
 {
-    if (modifier->firstId != 0xffffffff && modifier->firstId == *eventId) {
-        modifier->firstFlag = 0;
-        modifier->firstValue = 0;
-        output->flags |= hkbContextConstants_cEventChangedNodeStateFlagC;
+    if (modifier->m_restoreDefaultRefPosEventId != 0xffffffff && modifier->m_restoreDefaultRefPosEventId == *eventId) {
+        modifier->m_buseCustomRefPose = 0;
+        modifier->m_refPoseGain = 0;
+        output->m_eventTriggeredTransition |= hkbContextConstants_cEventChangedNodeStateFlagC;
         return;
     }
-    if (modifier->secondId != 0xffffffff && modifier->secondId == *eventId) {
-        modifier->secondFlag = 1;
+    if (modifier->m_snapToTargetEventId != 0xffffffff && modifier->m_snapToTargetEventId == *eventId) {
+        modifier->m_snapToTarget = 1;
     }
 }
 
@@ -363,26 +363,26 @@ void BSLookAtModifier::update(const hkbContext& context, float timestep) {
 // @f4 0x141f6dae0  Havok/behavior/custom/modifier/bslookat/BSLookAtModifier.cpp:442
 struct Entry {
     uint8_t unk00[0xb0];
-    uint32_t value;
+    uint32_t m_currentGain;
     uint8_t unkB4[0x210 - 0xb4];
 };
 
 struct Container {
     uint8_t unk000[0x270];
-    Entry* firstList;
-    int firstCount;
+    Entry* m_bones_m_data;
+    int m_bones_m_size;
     uint8_t unk27c[0x4];
-    Entry* secondList;
-    int secondCount;
+    Entry* m_eyeBones_m_data;
+    int m_eyeBones_m_size;
 };
 
 void BSLookAtModifier_ResetGains(Container* container)
 {
-    for (int i = 0; i < container->firstCount; ++i)
-        container->firstList[i].value = 0;
+    for (int i = 0; i < container->m_bones_m_size; ++i)
+        container->m_bones_m_data[i].m_currentGain = 0;
 
-    for (int i = 0; i < container->secondCount; ++i)
-        container->secondList[i].value = 0;
+    for (int i = 0; i < container->m_eyeBones_m_size; ++i)
+        container->m_eyeBones_m_data[i].m_currentGain = 0;
 }
 
 // @f4 0x141f6db60  Havok/behavior/custom/modifier/bslookat/BSLookAtModifier.cpp:452
@@ -619,26 +619,26 @@ BSLookAtModifierBoneData* BSLookAtModifierBoneData_ctor(BSLookAtModifierBoneData
 namespace ns_hkArray_BSLookAtModifierBoneData_hkContainerHeapAllocator_dtor {
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
-struct Array {
-    void* data;
-    int32_t size;
-    int32_t capAndFlags;
+struct hkArray_BSLookAtModifierBoneData {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 
     // Resets element count to zero and deallocates owned array storage.
     // src: reasoned name
     void ClearAndDeallocate();
 };
 
-void Array::ClearAndDeallocate() {
-    int32_t cap = capAndFlags;
-    size = 0;
+void hkArray_BSLookAtModifierBoneData::ClearAndDeallocate() {
+    int32_t cap = m_capacityAndFlags;
+    m_size = 0;
     if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(data, (cap & 0x3fffffff) * 0x210);
-        data = 0;
-        capAndFlags = (int32_t)0x80000000u;
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (cap & 0x3fffffff) * 0x210);
+        m_data = 0;
+        m_capacityAndFlags = (int32_t)0x80000000u;
     } else {
-        data = 0;
-        capAndFlags = (int32_t)0x80000000u;
+        m_data = 0;
+        m_capacityAndFlags = (int32_t)0x80000000u;
     }
 }
 }   // namespace ns_hkArray_BSLookAtModifierBoneData_hkContainerHeapAllocator_dtor
@@ -649,10 +649,10 @@ namespace ns_BSLookAtModifier_dtor {
 struct hkMemoryAllocator{virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void bufFree(void*,unsigned);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 struct hkReferencedObject{virtual void slot0();virtual void slot1();virtual void getClassType();virtual void DeleteThis();union Count{long bits;struct{unsigned short references,size;}words;struct{unsigned references:16;unsigned size:16;}fields;}count;void RemoveReference(){if(count.words.size){long before,after;do{before=count.bits;Count next;next.bits=before;--next.fields.references;after=next.bits;}while(_InterlockedCompareExchange(&count.bits,after,before)!=before);if((unsigned short)after==0)DeleteThis();}}};
 struct RefPtr{hkReferencedObject* value;void Reset(){if(value)value->RemoveReference();value=0;}~RefPtr(){Reset();}};
-template<class T>struct Array{T* data;int count;unsigned capacity;void Clear(hkMemoryAllocator& allocator){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)allocator.bufFree(data,(cap&0x3fffffffu)*sizeof(T));data=0;capacity=0x80000000u;}};
+template<class T>struct Array{T* m_data;int m_size;unsigned m_capacityAndFlags;void Clear(hkMemoryAllocator& allocator){unsigned cap=m_capacityAndFlags;m_size=0;if((cap&0x80000000u)==0)allocator.bufFree(m_data,(cap&0x3fffffffu)*sizeof(T));m_data=0;m_capacityAndFlags=0x80000000u;}};
 struct Record{void* unk000;void* unk008;void* unk010;void* unk018;void* unk020;void* unk028;void* unk030;void* unk038;void* unk040;void* unk048;void* unk050;void* unk058;void* unk060;void* unk068;void* unk070;void* unk078;void* unk080;void* unk088;void* unk090;void* unk098;void* unk0a0;void* unk0a8;void* unk0b0;void* unk0b8;void* unk0c0;void* unk0c8;void* unk0d0;void* unk0d8;void* unk0e0;void* unk0e8;void* unk0f0;void* unk0f8;void* unk100;void* unk108;void* unk110;void* unk118;void* unk120;void* unk128;void* unk130;void* unk138;void* unk140;void* unk148;void* unk150;void* unk158;void* unk160;void* unk168;void* unk170;void* unk178;void* unk180;void* unk188;void* unk190;void* unk198;void* unk1a0;void* unk1a8;void* unk1b0;void* unk1b8;void* unk1c0;void* unk1c8;void* unk1d0;void* unk1d8;void* unk1e0;void* unk1e8;void* unk1f0;void* unk1f8;void* unk200;void* unk208;};
-struct BSLookAtModifier{void* unk000;void* unk008;void* unk010;void* unk018;void* unk020;void* unk028;void* unk030;void* unk038;void* unk040;void* unk048;void* unk050;void* unk058;void* unk060;void* unk068;void* unk070;void* unk078;void* unk080;void* unk088;void* unk090;void* unk098;void* unk0a0;void* unk0a8;void* unk0b0;void* unk0b8;void* unk0c0;void* unk0c8;void* unk0d0;void* unk0d8;void* unk0e0;void* unk0e8;void* unk0f0;void* unk0f8;void* unk100;void* unk108;void* unk110;void* unk118;void* unk120;void* unk128;void* unk130;void* unk138;void* unk140;void* unk148;void* unk150;void* unk158;void* unk160;void* unk168;void* unk170;void* unk178;void* unk180;void* unk188;void* unk190;void* unk198;void* unk1a0;void* unk1a8;void* unk1b0;void* unk1b8;void* unk1c0;void* unk1c8;void* unk1d0;void* unk1d8;void* unk1e0;void* unk1e8;void* unk1f0;void* unk1f8;void* unk200;void* unk208;void* unk210;void* unk218;void* unk220;void* unk228;void* unk230;void* unk238;void* unk240;void* unk248;void* unk250;void* unk258;void* unk260;void* unk268;Array<Record> array270,array280;void* unk290;void* unk298;void* unk2a0;void* unk2a8;void* unk2b0;void* unk2b8;void* unk2c0;void* unk2c8;void* unk2d0;void* unk2d8;RefPtr reference;void hkbNode_dtor();void BSLookAtModifier_dtor();};
-void BSLookAtModifier::BSLookAtModifier_dtor(){reference.Reset();array280.Clear(hkContainerHeapAllocator_s_alloc);array270.Clear(hkContainerHeapAllocator_s_alloc);hkbNode_dtor();}
+struct BSLookAtModifier{void* unk000;void* unk008;void* m_variableBindingSet;void* m_cachedBindables_m_data;void* unk020;void* unk028;void* m_userData;void* m_name;void* unk040;void* m_nodeInfo;void* unk050;void* unk058;void* unk060;void* unk068;void* unk070;void* unk078;void* unk080;void* unk088;void* unk090;void* unk098;void* unk0a0;void* unk0a8;void* unk0b0;void* unk0b8;void* unk0c0;void* unk0c8;void* unk0d0;void* unk0d8;void* unk0e0;void* unk0e8;void* unk0f0;void* unk0f8;void* unk100;void* unk108;void* unk110;void* unk118;void* unk120;void* unk128;void* unk130;void* unk138;void* unk140;void* unk148;void* unk150;void* unk158;void* unk160;void* unk168;void* unk170;void* unk178;void* unk180;void* unk188;void* unk190;void* unk198;void* unk1a0;void* unk1a8;void* unk1b0;void* unk1b8;void* unk1c0;void* unk1c8;void* unk1d0;void* unk1d8;void* unk1e0;void* unk1e8;void* unk1f0;void* unk1f8;void* unk200;void* unk208;void* unk210;void* unk218;void* unk220;void* unk228;void* unk230;void* unk238;void* unk240;void* unk248;void* unk250;void* unk258;void* unk260;void* unk268;Array<Record> m_bones,m_eyeBones;void* unk290;void* unk298;void* unk2a0;void* unk2a8;void* unk2b0;void* unk2b8;void* unk2c0;void* unk2c8;void* unk2d0;void* unk2d8;RefPtr m_targetOutOfLimitEvent_m_payload;void hkbNode_dtor();void BSLookAtModifier_dtor();};
+void BSLookAtModifier::BSLookAtModifier_dtor(){m_targetOutOfLimitEvent_m_payload.Reset();m_eyeBones.Clear(hkContainerHeapAllocator_s_alloc);m_bones.Clear(hkContainerHeapAllocator_s_alloc);hkbNode_dtor();}
 }   // namespace ns_BSLookAtModifier_dtor
 
 // @f4 0x141f6e970  Havok/behavior/custom/modifier/bslookat/BSLookAtModifier.h:35
@@ -741,30 +741,30 @@ struct LimitedTransform
 
 struct ConstraintSettings
 {
-    uint16_t unk00;
-    hkVector4 unk10;
-    hkVector4 unk20;
-    uint8_t unk30;
-    uint8_t unk31;
-    uint8_t unk32;
-    uint32_t unk34;
-    uint32_t unk38;
-    uint32_t unk3C;
-    uint32_t unk40;
-    uint32_t unk44;
-    uint32_t unk48;
-    uint32_t unk4C;
-    uint32_t unk50;
-    uint32_t unk54;
-    uint8_t unk58;
-    uint8_t unk59;
-    uint8_t unk5A;
-    hkVector4 unk60;
-    hkVector4 unk70;
-    hkVector4 unk80;
-    hkVector4 unk90;
-    hkVector4 unkA0;
-    uint32_t unkB0;
+    uint16_t m_index;
+    hkVector4 m_fwdAxisLS;
+    hkVector4 m_upAxisLS;
+    uint8_t m_specifyAxesByColor;
+    uint8_t m_forwardAxisColor;
+    uint8_t m_upAxisColor;
+    uint32_t m_limitAngleDegrees;
+    uint32_t m_limitAngleDegreesLeft;
+    uint32_t m_limitAngleDegreesRight;
+    uint32_t m_limitAngleDegreesUp;
+    uint32_t m_limitAngleDegreesDown;
+    uint32_t m_onGain;
+    uint32_t m_offGain;
+    uint32_t m_onLeadIn;
+    uint32_t m_offLeadIn;
+    uint8_t m_rotateAboutAxes;
+    uint8_t m_enabled;
+    uint8_t m_drawDebugInfo;
+    hkVector4 m_axisFwdLS;
+    hkVector4 m_axisUpLS;
+    hkVector4 m_axisSideLS;
+    hkVector4 m_currentFwdAxisLS;
+    hkVector4 m_currentRotMS;
+    uint32_t m_currentGain;
     LimitedTransform transforms[3];
 
 };
@@ -774,30 +774,30 @@ struct ConstraintSettings
 // src: reasoned name from the field-wise copy and destination return.
 constraint_detail::ConstraintSettings* CopyConstraintSettings(constraint_detail::ConstraintSettings* target, const constraint_detail::ConstraintSettings* source)
 {
-    target->unk00 = source->unk00;
-    target->unk10 = source->unk10;
-    target->unk20 = source->unk20;
-    target->unk30 = source->unk30;
-    target->unk31 = source->unk31;
-    target->unk32 = source->unk32;
-    target->unk34 = source->unk34;
-    target->unk38 = source->unk38;
-    target->unk3C = source->unk3C;
-    target->unk40 = source->unk40;
-    target->unk44 = source->unk44;
-    target->unk48 = source->unk48;
-    target->unk4C = source->unk4C;
-    target->unk50 = source->unk50;
-    target->unk54 = source->unk54;
-    target->unk58 = source->unk58;
-    target->unk59 = source->unk59;
-    target->unk5A = source->unk5A;
-    target->unk60 = source->unk60;
-    target->unk70 = source->unk70;
-    target->unk80 = source->unk80;
-    target->unk90 = source->unk90;
-    target->unkA0 = source->unkA0;
-    target->unkB0 = source->unkB0;
+    target->m_index = source->m_index;
+    target->m_fwdAxisLS = source->m_fwdAxisLS;
+    target->m_upAxisLS = source->m_upAxisLS;
+    target->m_specifyAxesByColor = source->m_specifyAxesByColor;
+    target->m_forwardAxisColor = source->m_forwardAxisColor;
+    target->m_upAxisColor = source->m_upAxisColor;
+    target->m_limitAngleDegrees = source->m_limitAngleDegrees;
+    target->m_limitAngleDegreesLeft = source->m_limitAngleDegreesLeft;
+    target->m_limitAngleDegreesRight = source->m_limitAngleDegreesRight;
+    target->m_limitAngleDegreesUp = source->m_limitAngleDegreesUp;
+    target->m_limitAngleDegreesDown = source->m_limitAngleDegreesDown;
+    target->m_onGain = source->m_onGain;
+    target->m_offGain = source->m_offGain;
+    target->m_onLeadIn = source->m_onLeadIn;
+    target->m_offLeadIn = source->m_offLeadIn;
+    target->m_rotateAboutAxes = source->m_rotateAboutAxes;
+    target->m_enabled = source->m_enabled;
+    target->m_drawDebugInfo = source->m_drawDebugInfo;
+    target->m_axisFwdLS = source->m_axisFwdLS;
+    target->m_axisUpLS = source->m_axisUpLS;
+    target->m_axisSideLS = source->m_axisSideLS;
+    target->m_currentFwdAxisLS = source->m_currentFwdAxisLS;
+    target->m_currentRotMS = source->m_currentRotMS;
+    target->m_currentGain = source->m_currentGain;
     target->transforms[0] = source->transforms[0];
     target->transforms[1] = source->transforms[1];
     target->transforms[2] = source->transforms[2];
@@ -929,26 +929,26 @@ hkResult hkArrayBase<BSLookAtModifierBoneData>::_reserve(hkMemoryAllocator& allo
 namespace ns_hkArray_clearAndDeallocate_BSLookAtModifierBoneData {
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
-struct Array {
-    void* data;
-    int32_t size;
-    int32_t capAndFlags;
+struct hkArray_BSLookAtModifierBoneData {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 
     // Resets element count to zero and deallocates owned array storage.
     // src: reasoned name
     void ClearAndDeallocate();
 };
 
-void Array::ClearAndDeallocate() {
-    int32_t cap = capAndFlags;
-    size = 0;
+void hkArray_BSLookAtModifierBoneData::ClearAndDeallocate() {
+    int32_t cap = m_capacityAndFlags;
+    m_size = 0;
     if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(data, (cap & 0x3fffffff) * 0x210);
-        data = 0;
-        capAndFlags = (int32_t)0x80000000u;
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (cap & 0x3fffffff) * 0x210);
+        m_data = 0;
+        m_capacityAndFlags = (int32_t)0x80000000u;
     } else {
-        data = 0;
-        capAndFlags = (int32_t)0x80000000u;
+        m_data = 0;
+        m_capacityAndFlags = (int32_t)0x80000000u;
     }
 }
 }   // namespace ns_hkArray_clearAndDeallocate_BSLookAtModifierBoneData

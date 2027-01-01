@@ -803,27 +803,27 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_Accessibility_dtor {
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* o);
 
-struct RefObj {
+struct Scaleform_GFx_AS3_RefCountBaseGC_328 {
     uint64_t unk00[4];
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct Accessibility {
     uint64_t unk00[25];
-    uintptr_t unkC8;
+    uintptr_t ITraits;
 };
 
 void Scaleform_GFx_AS3_ClassTraits_fl_accessibility_Accessibility_dtor(Accessibility* self) {
-    uintptr_t ptr = self->unkC8;
+    uintptr_t ptr = self->ITraits;
     if (ptr) {
         if (ptr & 1) {
-            self->unkC8 = ptr - 1;
+            self->ITraits = ptr - 1;
             Scaleform_GFx_AS3_Traits_dtor(self);
             return;
         }
-        RefObj* o = (RefObj*)ptr;
-        if ((o->refCount & 0x3fffff) != 0) {
-            o->refCount--;
+        Scaleform_GFx_AS3_RefCountBaseGC_328* o = (Scaleform_GFx_AS3_RefCountBaseGC_328*)ptr;
+        if ((o->RefCount & 0x3fffff) != 0) {
+            o->RefCount--;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(o);
         }
     }
@@ -836,27 +836,27 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityImpleme
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* o);
 
-struct RefObj {
+struct Scaleform_GFx_AS3_RefCountBaseGC_328 {
     uint64_t unk00[4];
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct AccessibilityImplementation {
     uint64_t unk00[25];
-    uintptr_t unkC8;
+    uintptr_t ITraits;
 };
 
 void Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityImplementation_dtor(AccessibilityImplementation* self) {
-    uintptr_t ptr = self->unkC8;
+    uintptr_t ptr = self->ITraits;
     if (ptr) {
         if (ptr & 1) {
-            self->unkC8 = ptr - 1;
+            self->ITraits = ptr - 1;
             Scaleform_GFx_AS3_Traits_dtor(self);
             return;
         }
-        RefObj* o = (RefObj*)ptr;
-        if ((o->refCount & 0x3fffff) != 0) {
-            o->refCount--;
+        Scaleform_GFx_AS3_RefCountBaseGC_328* o = (Scaleform_GFx_AS3_RefCountBaseGC_328*)ptr;
+        if ((o->RefCount & 0x3fffff) != 0) {
+            o->RefCount--;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(o);
         }
     }
@@ -869,27 +869,27 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityPropert
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* o);
 
-struct RefObj {
+struct Scaleform_GFx_AS3_RefCountBaseGC_328 {
     uint64_t unk00[4];
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct AccessibilityProperties {
     uint64_t unk00[25];
-    uintptr_t unkC8;
+    uintptr_t ITraits;
 };
 
 void Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityProperties_dtor(AccessibilityProperties* self) {
-    uintptr_t ptr = self->unkC8;
+    uintptr_t ptr = self->ITraits;
     if (ptr) {
         if (ptr & 1) {
-            self->unkC8 = ptr - 1;
+            self->ITraits = ptr - 1;
             Scaleform_GFx_AS3_Traits_dtor(self);
             return;
         }
-        RefObj* o = (RefObj*)ptr;
-        if ((o->refCount & 0x3fffff) != 0) {
-            o->refCount--;
+        Scaleform_GFx_AS3_RefCountBaseGC_328* o = (Scaleform_GFx_AS3_RefCountBaseGC_328*)ptr;
+        if ((o->RefCount & 0x3fffff) != 0) {
+            o->RefCount--;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(o);
         }
     }
@@ -934,27 +934,27 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISearchableText_dtor
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* o);
 
-struct RefObj {
+struct Scaleform_GFx_AS3_RefCountBaseGC_328 {
     uint64_t unk00[4];
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct ISearchableText {
     uint64_t unk00[25];
-    uintptr_t unkC8;
+    uintptr_t ITraits;
 };
 
 void Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISearchableText_dtor(ISearchableText* self) {
-    uintptr_t ptr = self->unkC8;
+    uintptr_t ptr = self->ITraits;
     if (ptr) {
         if (ptr & 1) {
-            self->unkC8 = ptr - 1;
+            self->ITraits = ptr - 1;
             Scaleform_GFx_AS3_Traits_dtor(self);
             return;
         }
-        RefObj* o = (RefObj*)ptr;
-        if ((o->refCount & 0x3fffff) != 0) {
-            o->refCount--;
+        Scaleform_GFx_AS3_RefCountBaseGC_328* o = (Scaleform_GFx_AS3_RefCountBaseGC_328*)ptr;
+        if ((o->RefCount & 0x3fffff) != 0) {
+            o->RefCount--;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(o);
         }
     }
@@ -964,23 +964,23 @@ void Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISearchableText_dtor(ISearch
 
 // @f4 0x1423bcdb0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISimpleTextSelection_dtor {
-struct GcObject
+struct Scaleform_GFx_AS3_RefCountBaseGC_328
 {
     void* dispatch;
     uintptr_t collectorAndFlags;
-    GcObject* next;
-    GcObject* previous;
-    uint32_t referenceState;
+    Scaleform_GFx_AS3_RefCountBaseGC_328* next;
+    Scaleform_GFx_AS3_RefCountBaseGC_328* previous;
+    uint32_t RefCount;
 };
 
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(GcObject* object);
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_RefCountBaseGC_328* object);
 
 struct ISimpleTextSelection
 {
     void* dispatch;
     uintptr_t collectorAndFlags;
-    GcObject* pNext;
-    GcObject* pPrev;
+    Scaleform_GFx_AS3_RefCountBaseGC_328* pNext;
+    Scaleform_GFx_AS3_RefCountBaseGC_328* pPrev;
     uint32_t RefCount;
     uint32_t objectFlags;
     uint64_t FirstOwnSlotNum;
@@ -1021,12 +1021,12 @@ void ISimpleTextSelection::Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISimpl
             return Scaleform_GFx_AS3_Traits_dtor(this);
         }
 
-        GcObject* object = reinterpret_cast<GcObject*>(taggedObject);
-        const uint32_t state = object->referenceState;
+        Scaleform_GFx_AS3_RefCountBaseGC_328* object = reinterpret_cast<Scaleform_GFx_AS3_RefCountBaseGC_328*>(taggedObject);
+        const uint32_t state = object->RefCount;
         const uint32_t referenceCountMask = 0x3fffff;
         if (state & referenceCountMask)
         {
-            object->referenceState = state - 1;
+            object->RefCount = state - 1;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(object);
         }
     }
@@ -1328,7 +1328,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityPropertie
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
 struct AccessibilityProperties;
-struct Object2;
+struct Scaleform_GFx_ASStringNode;
 struct Object3;
 struct Object4;
 struct MemoryHeap;
@@ -1336,29 +1336,29 @@ struct MemoryHeap;
 struct AccessibilityProperties
 {
     uint8_t pad0[0x40];
-    Object4* m40; // +0x40
+    Object4* description; // +0x40
     uint8_t pad48[0x8];
-    Object3* m50; // +0x50
+    Object3* name; // +0x50
     uint8_t pad58[0x8];
-    Object2* m60; // +0x60
+    Scaleform_GFx_ASStringNode* shortcut; // +0x60
 };
 
-struct Object2
+struct Scaleform_GFx_ASStringNode
 {
     uint8_t pad0[0x18];
-    int m18; // +0x18
+    int RefCount; // +0x18
 };
 
 struct Object3
 {
     uint8_t pad0[0x18];
-    int m18; // +0x18
+    int RefCount; // +0x18
 };
 
 struct Object4
 {
     uint8_t pad0[0x18];
-    int m18; // +0x18
+    int RefCount; // +0x18
 };
 
 struct MemoryHeap
@@ -1385,18 +1385,18 @@ void* Scaleform_GFx_ASStringNode_ReleaseNode(void*);
 // src: PC_PDB_2019 0x1423bd060 (Scaleform::GFx::AS3::Instances::fl_accessibility::AccessibilityProperties scalar deleting destructor)
 void* AccessibilityProperties_ScalarDeletingDestructor(AccessibilityProperties* self, int flags)
 {
-    void* value = self->m60;
-    if (--self->m60->m18 == 0)
+    void* value = self->shortcut;
+    if (--self->shortcut->RefCount == 0)
     {
         Scaleform_GFx_ASStringNode_ReleaseNode(value);
     }
-    void* value3 = self->m50;
-    if (--self->m50->m18 == 0)
+    void* value3 = self->name;
+    if (--self->name->RefCount == 0)
     {
         Scaleform_GFx_ASStringNode_ReleaseNode(value3);
     }
-    void* value5 = self->m40;
-    if (--self->m40->m18 == 0)
+    void* value5 = self->description;
+    if (--self->description->RefCount == 0)
     {
         Scaleform_GFx_ASStringNode_ReleaseNode(value5);
     }

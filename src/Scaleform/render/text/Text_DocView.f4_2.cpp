@@ -134,8 +134,8 @@ public:
       UpdateDesc();
     }
   };
-  Line **lines;
-  size_t size;
+  Line **Lines_Data_Data;
+  size_t Lines_Data_Size;
   class Iterator {
   public:
     LineBuffer *pLineBuffer;
@@ -168,9 +168,9 @@ bool DocView::GetCharBoundaries(Rect<float> *pCharRect, size_t indexOfChar) {
   }
   LineBuffer::Iterator it = mLineBuffer.FindLineByTextPos(indexOfChar);
   bool found = false;
-  if (it.pLineBuffer && it.CurrentPos < it.pLineBuffer->size &&
+  if (it.pLineBuffer && it.CurrentPos < it.pLineBuffer->Lines_Data_Size &&
       int(it.CurrentPos) >= 0) {
-    LineBuffer::Line *line = it.pLineBuffer->lines[it.CurrentPos];
+    LineBuffer::Line *line = it.pLineBuffer->Lines_Data_Data[it.CurrentPos];
     indexOfChar -= line->textPos();
     unsigned count =
         line->small() ? line->Data8.GlyphsCount : line->Data32.GlyphsCount;
@@ -336,8 +336,8 @@ public:
       UpdateDesc();
     }
   };
-  Line **lines;
-  size_t size;
+  Line **Lines_Data_Data;
+  size_t Lines_Data_Size;
   class Iterator {
   public:
     LineBuffer *pLineBuffer;
@@ -376,9 +376,9 @@ size_t DocView::GetCharIndexAtPoint(float x, float y) {
   y -= mLineBuffer.VisibleRect.y1 - ViewRect.y1;
   LineBuffer::Iterator it =
       mLineBuffer.FindLineAtYOffset(y + mLineBuffer.GetVScrollOffsetInFixp());
-  if (it.pLineBuffer && it.CurrentPos < it.pLineBuffer->size &&
+  if (it.pLineBuffer && it.CurrentPos < it.pLineBuffer->Lines_Data_Size &&
       int(it.CurrentPos) >= 0) {
-    LineBuffer::Line *line = it.pLineBuffer->lines[it.CurrentPos];
+    LineBuffer::Line *line = it.pLineBuffer->Lines_Data_Data[it.CurrentPos];
     float left =
         float(line->small() ? line->Data8.OffsetX : line->Data32.OffsetX);
     if (x >= left && x <= left + float(line->small() ? int(line->Data8.Width)

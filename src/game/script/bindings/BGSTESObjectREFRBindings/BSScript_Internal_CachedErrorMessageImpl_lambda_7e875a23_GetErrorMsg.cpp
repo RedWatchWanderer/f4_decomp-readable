@@ -7,7 +7,7 @@ inline void operator delete(void*, void*) {}
 // A BSFixedString is a single pointer to the interned, reference-counted text.
 class BSFixedString {
 public:
-    const char* text;
+    const char* pData;
     __declspec(nothrow) BSFixedString(const char* s);
     __declspec(nothrow) BSFixedString& operator=(const char* s);
 };
@@ -53,7 +53,7 @@ BSFixedString& CachedErrorMessageImpl_lambda7e875a23::GetErrorMessage(BSFixedStr
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
 
-    if (cachedMessage.text == BSFixedString_QEmptyString_empty.text) {
+    if (cachedMessage.pData == BSFixedString_QEmptyString_empty.pData) {
         char formatted[1024];
         FormatTextBuffer(formatted, sizeof(formatted),
                          "Limiting max chain length to %u - %u is too large",

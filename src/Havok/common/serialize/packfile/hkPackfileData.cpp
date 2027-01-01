@@ -145,7 +145,7 @@ public:
     {
         void* pointer;
         int numBytes;
-        int allocType;
+        int memClass;
     };
 
     virtual void getImportsExports(hkArray<Import>& impOut, hkArray<Export>& expOut) const;
@@ -216,21 +216,21 @@ struct EntryArray;
 
 struct Export
 {
-    void* first;
-    void* second;
+    void* name;
+    void* data;
 };
 
-struct PairArray
+struct hkArray_hkResource_Export
 {
-    Export* data;
-    int32_t size;
-    uint32_t flags;
+    Export* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 struct hkPackfileData
 {
     uint8_t unk00[0x78];
-    PairArray m_exports;
+    hkArray_hkResource_Export m_exports;
     void addExport(void* first, void* second);
 };
 
@@ -239,15 +239,15 @@ void hkArrayUtil_reserveMore(void*,EntryArray*,uint32_t);
 
 void hkPackfileData::addExport(void* symbolName, void* object)
 {
-    PairArray* array = &m_exports;
+    hkArray_hkResource_Export* array = &m_exports;
 
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (EntryArray*)array, 0x10);
 
-    Export* entry = array->data + array->size;
-    array->size++;
-    entry->first = symbolName;
-    entry->second = object;
+    Export* entry = array->m_data + array->m_size;
+    array->m_size++;
+    entry->name = symbolName;
+    entry->data = object;
 }
 }   // namespace ns_hkPackfileData_addExport
 
@@ -303,21 +303,21 @@ struct EntryArray;
 
 struct Import
 {
-    void* first;
-    void* second;
+    void* name;
+    void* location;
 };
 
-struct PairArray
+struct hkArray_hkResource_Import
 {
-    Import* data;
-    int32_t size;
-    uint32_t flags;
+    Import* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 struct hkPackfileData
 {
     uint8_t unk00[0x88];
-    PairArray m_imports;
+    hkArray_hkResource_Import m_imports;
     void addImport(void* first, void* second);
 };
 
@@ -326,14 +326,14 @@ void hkArrayUtil_reserveMore(void*,EntryArray*,uint32_t);
 
 void hkPackfileData::addImport(void* symbolName, void* location)
 {
-    PairArray* array = &m_imports;
+    hkArray_hkResource_Import* array = &m_imports;
 
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (EntryArray*)array, 0x10);
 
-    Import* entry = array->data + array->size++;
-    entry->first = symbolName;
-    entry->second = location;
+    Import* entry = array->m_data + array->m_size++;
+    entry->name = symbolName;
+    entry->location = location;
 }
 }   // namespace ns_hkPackfileData_addImport
 
@@ -1201,40 +1201,40 @@ class Unk {
 public:
     void* unk00;
     void* unk08;
-    void* unk10;
-    void* unk18;
+    void* m_topLevelObject;
+    void* m_name;
     void* hkPackfileData_getName();
 };
 
 void* Unk::hkPackfileData_getName() {
-    return unk18;
+    return m_name;
 }
 
 // @f4 0x141940950  Havok/common/base/container/pointermap/hkpointermap.h:269
 struct Entry
 {
-    uint64_t value;
+    uint64_t key;
     uint8_t unknown008[0x8];
 };
 
 struct Container
 {
-    Entry* entries;
+    Entry* m_map_m_elem;
     uint8_t unknown008[0x4];
-    int32_t count;
+    int32_t m_map_m_hashMod;
 };
 
 int64_t hkPointerMap_void_char_hkContainerHeapAllocator_getNext(Container* object, int32_t startIndex)
 {
-    int64_t count = object->count;
+    int64_t count = object->m_map_m_hashMod;
     int32_t nextIndex = startIndex + 1;
     int64_t index = nextIndex;
     if (index <= count)
     {
-        Entry* entry = object->entries + index;
+        Entry* entry = object->m_map_m_elem + index;
         do
         {
-            if (entry->value != -1)
+            if (entry->key != -1)
                 break;
             ++index;
             ++nextIndex;
@@ -1249,14 +1249,14 @@ namespace ns_hkArrayBase_hkPackfileData_Chunk_getSize {
 // src: PC_PDB_2019 0x141940990  int hkArrayBase<hkResource::Import>::getSize() const
 struct hkArrayBase
 {
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
+    void** m_data;              // 0x00
+    int m_size;                 // 0x08
     int getSize() const;
 };
 
 int hkArrayBase::getSize() const
 {
-    return size;
+    return m_size;
 }
 }   // namespace ns_hkArrayBase_hkPackfileData_Chunk_getSize
 
@@ -1265,14 +1265,14 @@ namespace ns_hkArrayBase_hkResource_Export_getSize {
 // src: PC_PDB_2019 0x1419409a0  int hkArrayBase<hkResource::Export>::getSize() const
 struct hkArrayBase
 {
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
+    void** m_data;              // 0x00
+    int m_size;                 // 0x08
     int getSize() const;
 };
 
 int hkArrayBase::getSize() const
 {
-    return size;
+    return m_size;
 }
 }   // namespace ns_hkArrayBase_hkResource_Export_getSize
 
@@ -1281,42 +1281,42 @@ namespace ns_hkArrayBase_hkResource_Import_getSize {
 // src: PC_PDB_2019 0x1419409b0  int hkStringMap<hkTypeInfo const*,hkContainerHeapAllocator>::getSize() const
 struct hkArrayBase
 {
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
+    void** m_data;              // 0x00
+    int m_size;                 // 0x08
     int getSize() const;
 };
 
 int hkArrayBase::getSize() const
 {
-    return size;
+    return m_size;
 }
 }   // namespace ns_hkArrayBase_hkResource_Import_getSize
 
 // @f4 0x1419409c0  Havok/common/base/container/stringmap/hkstringmap.h:118
 namespace ns_hkStringMap_hkTypeInfo_hkContainerHeapAllocator_getSize {
 // src: PC_PDB_2019 0x1419409c0  int hkStringMap<hkTypeInfo const*,hkContainerHeapAllocator>::hkStringMap_hkTypeInfo_hkContainerHeapAllocator_getSize() const
-struct hkArrayBase
+struct hkStringMap_hkTypeInfo_ptr
 {
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
+    void** m_map_m_elem;              // 0x00
+    int m_map_m_numElems;                 // 0x08
     int hkStringMap_hkTypeInfo_hkContainerHeapAllocator_getSize() const;
 };
 
-int hkArrayBase::hkStringMap_hkTypeInfo_hkContainerHeapAllocator_getSize() const
+int hkStringMap_hkTypeInfo_ptr::hkStringMap_hkTypeInfo_hkContainerHeapAllocator_getSize() const
 {
-    return size;
+    return m_map_m_numElems;
 }
 }   // namespace ns_hkStringMap_hkTypeInfo_hkContainerHeapAllocator_getSize
 
 // @f4 0x1419409d0  Havok/common/base/container/pointermap/hkpointermap.h:257
 struct Table
 {
-    void** entries;
+    void** m_map_m_elem;
 };
 
 void* hkPointerMap_void_char_hkContainerHeapAllocator_getValue(Table* table, int index)
 {
-    return table->entries[index * 2 + 1];
+    return table->m_map_m_elem[index * 2 + 1];
 }
 
 // @f4 0x1419409e0  Havok/common/base/container/pointermap/hkpointermap.h:185
@@ -1337,17 +1337,17 @@ struct Object2;
 struct Object
 {
     uint8_t pad0[0xc];
-    int mc; // +0xc
+    int m_map_m_hashMod; // +0xc
 };
 
 struct Object2
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 
 Object2* hkPointerMap_void_char_hkContainerHeapAllocator_isValid(Object* apArg1, Object2* apArg2, int apArg3)
 {
-    apArg2->m0 = (apArg3 <= apArg1->mc);
+    apArg2->m_bool = (apArg3 <= apArg1->m_map_m_hashMod);
     return apArg2;
 }

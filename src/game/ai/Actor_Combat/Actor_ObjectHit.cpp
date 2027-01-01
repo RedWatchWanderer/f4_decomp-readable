@@ -178,13 +178,13 @@ public:
     class InstanceData : public TBO_InstanceData
     {
     public:
-        uint64_t unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050;
+        uint64_t pAttackSound, pAttackSound2D, pAttackLoop, pAttackFailSound, pIdleSound, pEquipSound, pUnEquipSound, pFastEquipSound, unk050;
         BGSImpactDataSet* pImpactDataSet;   // 0x58
-        uint64_t unk060, unk068, unk070, unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8,
-            unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118, unk120,
-            unk128;
+        uint64_t pNPCAddAmmoList, pAmmo, pEquipSlot, pEffect, pKeywords, pAimModel, pZoomData, pRangedData, pEnchantments, pMaterialSwapA, pDamageTypesA, pActorValuesA,
+            unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118, pSkill,
+            pResistance;
         uint32_t unk130;
-        uint8_t unk134, unk135, unk136;
+        uint8_t unk134, unk135, cAccuracyBonus;
         signed char cType;   // 0x137
 
         // Q14: the type byte as the weapon type
@@ -210,7 +210,7 @@ extern TESObjectWEAP* pDefaultUnarmedWeapon;   // the default unarmed weapon
 class TESRace : public TESForm
 {
 public:
-    uint64_t unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8, unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178, unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8, unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238, unk240, unk248, unk250, unk258, unk260, unk268, unk270, unk278, unk280, unk288, unk290, unk298, unk2a0, unk2a8, unk2b0, unk2b8, unk2c0, unk2c8, unk2d0, unk2d8, unk2e0, unk2e8, unk2f0, unk2f8, unk300, unk308, unk310, unk318, unk320, unk328, unk330, unk338, unk340, unk348, unk350, unk358, unk360, unk368, unk370, unk378, unk380, unk388, unk390, unk398, unk3a0, unk3a8, unk3b0, unk3b8, unk3c0, unk3c8, unk3d0, unk3d8, unk3e0, unk3e8, unk3f0, unk3f8, unk400, unk408, unk410, unk418, unk420, unk428, unk430, unk438, unk440, unk448, unk450, unk458, unk460, unk468, unk470, unk478, unk480, unk488, unk490, unk498, unk4a0, unk4a8, unk4b0, unk4b8, unk4c0, unk4c8, unk4d0, unk4d8, unk4e0, unk4e8, unk4f0, unk4f8, unk500, unk508, unk510, unk518, unk520, unk528, unk530, unk538, unk540, unk548, unk550, unk558, unk560, unk568, unk570, unk578, unk580, unk588, unk590, unk598, unk5a0, unk5a8, unk5b0, unk5b8, unk5c0, unk5c8, unk5d0, unk5d8, unk5e0, unk5e8, unk5f0;
+    uint64_t unk020, strFullName, unk030, unk038, unk040, unk048, pSpellData, unk058, pFormSkin, unk068, unk070, unk078, unk080, pKeywordsA, unk090, unk098, spAttackDataMap, unk0a8, pProperties, unk0b8, unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178, Data_fHeight, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8, unk1e0, unk1e8, unk1f0, unk1f8, unk200, Data_pOnCrippleExplosion, Data_pOnCrippleGenericDebris, Data_pOnCrippleImpactDataSet, unk220, Data_pDismemberExplosion, Data_pDismemberGenericDebris, Data_pDismemberImpactDataSet, unk240, Data_pExplosion, Data_pExplosionGenericDebris, Data_pExplosionImpactDataSet, unk260, Data_pSubsegmentExplosion, unk270, unk278, unk280, unk288, unk290, unk298, unk2a0, unk2a8, unk2b0, unk2b8, unk2c0, unk2c8, unk2d0, unk2d8, unk2e0, unk2e8, unk2f0, unk2f8, unk300, unk308, unk310, unk318, unk320, unk328, unk330, unk338, unk340, unk348, unk350, unk358, unk360, unk368, unk370, pBodyPartData, SoundTagComponent, unk388, AttachParents_pArray, unk398, cFormEditorID, pBloodImpactMaterial, pDismemberBlood, pMeatCapTextureSet, pMeatCollarTextureSet, pCorpseOpenSound, pCorpseCloseSound, unk3d8, unk3e0, unk3e8, unk3f0, unk3f8, unk400, unk408, unk410, unk418, unk420, unk428, unk430, unk438, unk440, unk448, unk450, unk458, unk460, unk468, unk470, unk478, unk480, unk488, unk490, unk498, unk4a0, unk4a8, unk4b0, unk4b8, unk4c0, unk4c8, unk4d0, unk4d8, unk4e0, unk4e8, unk4f0, unk4f8, unk500, unk508, unk510, unk518, unk520, unk528, unk530, unk538, unk540, unk548, unk550, unk558, unk560, unk568, unk570, unk578, unk580, unk588, unk590, unk598, unk5a0, unk5a8, unk5b0, unk5b8, unk5c0, unk5c8, unk5d0, EquipSlotArray_pBuffer, unk5e0, unk5e8, unk5f0;
     TESObjectWEAP* pUnarmedWeapon;   // 0x5f8
 
     // Q14: the race's unarmed weapon, or the default one
@@ -353,8 +353,8 @@ public:
     // Q14: the player's reference
     static TESObjectREFR* GetPlayerRefr() { return pPlayerRefr; }
 
-    uint64_t unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078, unk080, unk088, unk090,
-        unk098, unk0a0, unk0a8, unk0b0;
+    uint64_t unk030, unk038, unk040, unk048, unk050, unk058, mLock, pSinksA_pBuffer, unk070, unk078, pPendingRegistersA_pBuffer, unk088, unk090,
+        pPendingUnregistersA_pBuffer, unk0a0, unk0a8, unk0b0;
     TESObjectCELL* pParentCell;    // 0xb8
 
 private:
@@ -411,8 +411,8 @@ public:
     hknpBodyId m_id;                    // 0x60
     hkUint32 m_nextAttachedBodyId;      // 0x64
     hknpMotionId m_motionId;            // 0x68
-    hkUint32 unknown06c;
-    hkUint64 unknown070, unknown078, unknown080, unknown088;
+    hkUint32 m_broadPhaseId;
+    hkUint64 unknown070, unknown078, m_motionToBodyRotation, m_userData;
 };
 
 // src: Havok 2014.1.0 SDK, hknpMotion (the inverse inertia at its offset)
@@ -491,32 +491,32 @@ public:
 
     void applyBodyImpulseAt(hknpBodyId aBodyId, const hkVector4f& arImpulse, const hkVector4f& arPosition);
 
-    hkUint64 unknown010, unknown018;
+    hkUint64 m_bodyManager_m_world, m_bodyManager_m_motionManager;
     hknpBodyManager m_bodyManager;    // 0x20
-    hkUint64 unknown030, unknown038, unknown040, unknown048, unknown050, unknown058, unknown060, unknown068,
-        unknown070, unknown078, unknown080, unknown088, unknown090, unknown098, unknown0a0, unknown0a8, unknown0b0,
-        unknown0b8, unknown0c0, unknown0c8, unknown0d0, unknown0d8;
+    hkUint64 unknown030, m_bodyManager_m_previousAabbs_m_data, unknown040, m_bodyManager_m_bodyNames_m_data, unknown050, m_bodyManager_m_propertyMap_m_elem, unknown060, unknown068,
+        unknown070, m_bodyManager_m_activeBodyIds_m_data, unknown080, m_bodyManager_m_bodyIdToCellIndexMap_m_data, unknown090, m_bodyManager_m_scheduledBodyChanges_m_data, unknown0a0, m_bodyManager_m_scheduledBodyChangeIndices_m_data, unknown0b0,
+        m_bodyManager_m_bodiesToAddAsActive_m_data, unknown0c0, m_bodyManager_m_bodiesToAddAsInactive_m_data, unknown0d0, m_motionManager_m_bodyManager;
     hknpMotionManager m_motionManager;    // 0xe0
-    hkUint64 unknown0f0, unknown0f8, unknown100, unknown108, unknown110, unknown118, unknown120, unknown128,
-        unknown130, unknown138, unknown140, unknown148, unknown150, unknown158, unknown160, unknown168, unknown170,
-        unknown178, unknown180, unknown188, unknown190, unknown198, unknown1a0, unknown1a8, unknown1b0, unknown1b8,
-        unknown1c0, unknown1c8, unknown1d0, unknown1d8, unknown1e0, unknown1e8, unknown1f0, unknown1f8, unknown200,
-        unknown208, unknown210, unknown218, unknown220, unknown228, unknown230, unknown238, unknown240, unknown248,
+    hkUint64 unknown0f0, unknown0f8, unknown100, m_motionManager_m_activeMotionGrid_m_data, unknown110, unknown118, m_constraintManager_m_world, m_constraintManager_m_constraintBuffer,
+        unknown130, unknown138, unknown140, unknown148, m_modifierManager, m_persistentStreamAllocator, m_stepLocalStreamAllocator, m_simulation, m_spaceSplitter,
+        m_broadPhase, unknown180, unknown188, unknown190, unknown198, unknown1a0, unknown1a8, unknown1b0, unknown1b8,
+        unknown1c0, unknown1c8, unknown1d0, unknown1d8, unknown1e0, unknown1e8, m_collisionCacheManager, m_collisionDispatcher, m_collisionQueryDispatcher,
+        unknown208, m_lastFrameContactData_m_allocator, unknown218, m_lastFrameContactData_m_blockStreamPpu, unknown228, m_lastFrameContactData_m_blocks_m_data, unknown238, unknown240, unknown248,
         unknown250, unknown258, unknown260, unknown268, unknown270, unknown278, unknown280, unknown288, unknown290,
         unknown298, unknown2a0, unknown2a8, unknown2b0, unknown2b8, unknown2c0, unknown2c8, unknown2d0, unknown2d8,
-        unknown2e0, unknown2e8, unknown2f0, unknown2f8, unknown300, unknown308, unknown310, unknown318, unknown320,
+        unknown2e0, unknown2e8, unknown2f0, unknown2f8, unknown300, unknown308, unknown310, m_contactSolver, m_constraintAtomSolver,
         unknown328, unknown330, unknown338, unknown340, unknown348, unknown350, unknown358, unknown360, unknown368,
         unknown370, unknown378, unknown380, unknown388, unknown390, unknown398, unknown3a0, unknown3a8, unknown3b0,
         unknown3b8, unknown3c0, unknown3c8, unknown3d0, unknown3d8, unknown3e0, unknown3e8, unknown3f0, unknown3f8,
         unknown400, unknown408, unknown410, unknown418, unknown420, unknown428, unknown430, unknown438, unknown440,
-        unknown448, unknown450, unknown458, unknown460, unknown468, unknown470, unknown478, unknown480, unknown488,
-        unknown490, unknown498, unknown4a0, unknown4a8, unknown4b0, unknown4b8, unknown4c0, unknown4c8, unknown4d0,
-        unknown4d8, unknown4e0, unknown4e8, unknown4f0, unknown4f8, unknown500, unknown508, unknown510, unknown518,
-        unknown520, unknown528, unknown530, unknown538, unknown540, unknown548, unknown550, unknown558, unknown560,
-        unknown568, unknown570, unknown578, unknown580, unknown588, unknown590, unknown598, unknown5a0, unknown5a8,
-        unknown5b0, unknown5b8, unknown5c0, unknown5c8, unknown5d0, unknown5d8, unknown5e0, unknown5e8, unknown5f0,
-        unknown5f8, unknown600, unknown608, unknown610, unknown618, unknown620, unknown628, unknown630, unknown638,
-        unknown640, unknown648, unknown650, unknown658, unknown660, unknown668, unknown670, unknown678, unknown680,
+        unknown448, unknown450, unknown458, unknown460, unknown468, unknown470, m_solverVelocities_m_data, unknown480, m_solverSumVelocities_m_data,
+        unknown490, unknown498, m_deactivationManager, unknown4a8, m_signals_m_worldDestroyed, m_signals_m_worldShifted, m_signals_m_bodyBufferFull, m_signals_m_bodyBufferChanged, m_signals_m_bodyCreated,
+        m_signals_m_bodyAdded, m_signals_m_bodyRemoved, m_signals_m_bodyDestroyed, m_signals_m_motionBufferFull, m_signals_m_motionBufferChanged, m_signals_m_motionCreated, m_signals_m_motionDestroyed, m_signals_m_staticBodyMoved, m_signals_m_bodySwitchStaticDynamic,
+        m_signals_m_bodyAttached, m_signals_m_bodyDetached, m_signals_m_bodyShapeChanged, m_signals_m_bodyChanged, m_signals_m_constraintBufferFull, m_signals_m_constraintBufferChanged, m_signals_m_constraintCreated, m_signals_m_constraintDestroyed, m_signals_m_constraintEnabled,
+        m_signals_m_constraintDisabled, m_signals_m_immediateConstraintAdded, m_signals_m_preCollide, m_signals_m_postCollide, m_signals_m_preSolve, m_signals_m_postSolve, m_commandDispatcher, m_traceDispatcher, m_userData,
+        unknown5b0, unknown5b8, m_defaultModifierSet, m_materialLibrary, m_motionPropertiesLibrary, m_qualityLibrary, m_dirtyMaterials_m_storage_m_words_m_data, unknown5e8, unknown5f0,
+        m_dirtyQualities_m_storage_m_words_m_data, unknown600, unknown608, m_shapeManager_m_mutableShapeInfos_m_data, unknown618, m_shapeManager_m_freeMutableShapeInfos_m_data, unknown628, unknown630, m_shapeTagCodec,
+        m_nullShapeTagCodec, m_eventDispatcher, m_internalPhysicsCommandDispatcher, unknown658, m_postCollideTask, m_postSolveTask, unknown670, m_simulationContext, m_actionManager,
         unknown688;
     hknpThreadSafetyCheck m_threadSafetyCheck;   // 0x690
 };
@@ -530,9 +530,9 @@ void hknpBSWorld_markForRead(hknpBSWorld* apWorld);   // marks the world for rea
 class bhkWorld
 {
 public:
-    hkUint64 unknown000, unknown008, unknown010, unknown018, unknown020, unknown028, unknown030, unknown038,
-        unknown040, unknown048, unknown050, unknown058;
-    hknpBSWorld* pWorld;   // 0x60
+    hkUint64 unknown000, unknown008, spTaskQueue, StepListenerA_pBuffer, unknown020, unknown028, spBehaviorInterface, CharProxyManagerLock,
+        CharRigidBodyManagerLock, StepListenerALock, unknown050, unknown058;
+    hknpBSWorld* spWorldNP;   // 0x60
 };
 
 // The thread's flag that the world is already locked for it.
@@ -553,7 +553,7 @@ public:
     {
         if (!bhkAutoWorldMark_UseEmptyMarks)
         {
-            pWorld = apWorld->pWorld;
+            pWorld = apWorld->spWorldNP;
             if (pWorld)
             {
                 if (eType == kRead)
@@ -594,7 +594,7 @@ public:
     bool IsBodyStatic() const;
 
     uint64_t unk000, unk008;
-    NiAVObject* pSceneObject;   // 0x10
+    NiAVObject* m_pkSceneObject;   // 0x10
 };
 
 // src: Havok 2014.1.0 SDK, hknpCollisionResult
@@ -707,7 +707,7 @@ public:
     const hkArray<hknpCollisionResult>& getHitsArray() const { return m_hits; }
 
     hkInplaceArray<hknpCollisionResult, 10> m_hits;   // 0x20
-    hkUint64 m_bodyFilter;   // 0x3f0
+    hkUint64 spLatentWorld;   // 0x3f0
 };
 
 namespace HitCaster
@@ -813,7 +813,7 @@ public:
     float fSpecular;                        // 0xb0
     float fDecalEpsilon;                    // 0xb4
     float fPlacementRadius;                 // 0xb8
-    NiColor kVertexColor;                   // 0xbc
+    NiColor fVertexColor;                   // 0xbc
     int iBodyParts;                         // 0xc8
     unsigned char cSubTex;                  // 0xcc
     bool bPermanent;                        // 0xcd
@@ -863,7 +863,7 @@ class TESModel : public BaseFormComponent
 public:
     virtual const char* GetModel();   // slot 7 (+0x38)
 
-    uint64_t unk008, unk010, unk018, unk020, unk028;
+    uint64_t cModel, pTexturesA, pMaterialsA, pAddonsA, unk028;
 };
 
 // src: PC_PDB_2019 (BGSImpactData: the model, the duration, the texture sets and DData at their offsets)
@@ -878,7 +878,7 @@ public:
     hkUint64 unknown060;
     BGSTextureSet* pDecalTextureSet;      // 0x68
     BGSTextureSet* pDecalTextureSet2;     // 0x70
-    hkUint64 unknown078, unknown080, unknown088, unknown090;
+    hkUint64 pSound1, pSound2, pExplosion, pHazard;
     DecalData DData;                      // 0x98
 };
 
@@ -894,8 +894,8 @@ class BGSMaterialType : public TESForm
 public:
     static BGSMaterialType* GetMaterialFromID(unsigned int auiID);
 
-    uint64_t unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058;
-    BSFixedString kMaterialName;   // 0x60
+    uint64_t unk020, BreakableFXModel_cModel, BreakableFXModel_pTexturesA, BreakableFXModel_pMaterialsA, BreakableFXModel_pAddonsA, unk048, pParentType, pHavokImpactDataSet;
+    BSFixedString MaterialName;   // 0x60
 };
 
 // src: PC_PDB_2019 (BGSBlockBashData: the impact data set at its offset)
@@ -905,7 +905,7 @@ public:
     static const BGSBlockBashData* GetBlockBashDataForForm(TESForm* apForm, const TBO_InstanceData* apInstanceData);
 
     uint64_t unk000;
-    BGSImpactDataSet* pImpactDataSet;   // 0x8
+    BGSImpactDataSet* pBlockBashImpactDataSet;   // 0x8
 };
 
 class BSTempEffectParticle
@@ -925,15 +925,15 @@ public:
     // src: PC_PDB_2019 (ImpactSoundData: members at their offsets)
     struct ImpactSoundData
     {
-        BGSImpactData* pImpactData;     // 0x00
-        const NiPoint3A* pLocation;     // 0x08
-        NiAVObject* pObject;            // 0x10
-        void* pSound1;                  // 0x18
-        void* pSound2;                  // 0x20
+        BGSImpactData* rImpactData;     // 0x00
+        const NiPoint3A* rLocation;     // 0x08
+        NiAVObject* pObjectToFollow;            // 0x10
+        void* pSoundHandle1;                  // 0x18
+        void* pSoundHandle2;                  // 0x20
         bool bPlaySound1;               // 0x28
         bool bPlaySound2;               // 0x29
-        bool bSwapSounds;               // 0x2a
-        void* pUnk30;                   // 0x30
+        bool bLowPriority;               // 0x2a
+        void* pPool;                   // 0x30
     };
     struct ImpactSoundDebugData
     {
@@ -1047,7 +1047,7 @@ public:
     unsigned int CalcRestrictions(float afValue);
     const NiPoint3 GetWeaponPosition(BGSEquipIndex aEquipIndex);
 
-    uint64_t unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118,
+    uint64_t unk0c0, unk0c8, unk0d0, unk0d8, data_pObjectReference, unk0e8, pLoadedData, pInventoryList, spExtraList, unk108, unk110, pPostUpdateDispelList,
         unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178,
         unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8,
         unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238,
@@ -1221,12 +1221,12 @@ Actor* Actor::ObjectHit(BGSEquipIndex aEquipIndex)
           if (!uiFilter)
               uiFilter = GetCollisionFilter().GetSystemGroup();
 
-          hknpBSIgnorePoseBoundForActorsInFurnitureCollector hitCollector(pWorld->pWorld);
+          hknpBSIgnorePoseBoundForActorsInFurnitureCollector hitCollector(pWorld->spWorldNP);
           if (HitCaster::CastShape(pWorld, eyeOrigin, eyeDir, fReach, uiFilter, HitCaster::SIZE_SMALL, hitCollector))
           {
-              const hknpBody& body = pWorld->pWorld->getBody(hitCollector.m_hit.m_hitBodyInfo.m_bodyId);
+              const hknpBody& body = pWorld->spWorldNP->getBody(hitCollector.m_hit.m_hitBodyInfo.m_bodyId);
               bhkNPCollisionObject* pCollisionObject = bhkNPCollisionObject::Getbhk(body);
-              NiAVObject* pHit3D = pCollisionObject ? pCollisionObject->pSceneObject : 0;
+              NiAVObject* pHit3D = pCollisionObject ? pCollisionObject->m_pkSceneObject : 0;
               NiPointer<TESObjectREFR> spTarget;
               if (pHit3D)
                   spTarget = TESObjectREFR::FindReferenceFor3D(pHit3D);
@@ -1264,7 +1264,7 @@ Actor* Actor::ObjectHit(BGSEquipIndex aEquipIndex)
                           fMass = fWeaponClutterKnockMaxWeaponMass.uValue.f;
                       AlignedPoint3A forceNI = Scale(Scale(direction, fWeaponClutterKnockMult.uValue.f), fMass);
 
-                      float fBodyMass = pWorld->pWorld->getMotion(body.m_motionId).getMass().getReal();
+                      float fBodyMass = pWorld->spWorldNP->getMotion(body.m_motionId).getMass().getReal();
                       if (fBodyMass < fWeaponClutterKnockMinClutterMass.uValue.f)
                           forceNI = Scale(forceNI, fBodyMass / fWeaponClutterKnockMinClutterMass.uValue.f);
                       unsigned int uiLayer = body.m_collisionFilterInfo & 0x7f;
@@ -1275,7 +1275,7 @@ Actor* Actor::ObjectHit(BGSEquipIndex aEquipIndex)
                       ToHavok(forceNI, forceHK);
                       {
                           bhkWorldLock lock(pWorld, bhkWorldLock::kWrite);
-                          pWorld->pWorld->applyBodyImpulseAt(hitCollector.m_hit.m_hitBodyInfo.m_bodyId, forceHK, hitCollector.m_hit.m_position);
+                          pWorld->spWorldNP->applyBodyImpulseAt(hitCollector.m_hit.m_hitBodyInfo.m_bodyId, forceHK, hitCollector.m_hit.m_position);
                       }
 
                       if (spTarget)
@@ -1295,7 +1295,7 @@ Actor* Actor::ObjectHit(BGSEquipIndex aEquipIndex)
                           const BGSBlockBashData* pBlockBashData = BGSBlockBashData::GetBlockBashDataForForm(item.pObject, item.spInstanceData);
                           // Q14: the PDB does not list unarmed; the name is ours. An unnamed temporary does not match.
                           BGSObjectInstanceT<TESObjectWEAP> unarmed(GetVisualsRace()->GetUnarmedWeapon(), 0);
-                          pImpactDataSet = pBlockBashData ? pBlockBashData->pImpactDataSet : TESObjectWEAP::GetImpactDataSet(unarmed);
+                          pImpactDataSet = pBlockBashData ? pBlockBashData->pBlockBashImpactDataSet : TESObjectWEAP::GetImpactDataSet(unarmed);
                       }
                       else if (weapon.pObject)
                           pImpactDataSet = TESObjectWEAP::GetImpactDataSet(weapon);
@@ -1329,13 +1329,13 @@ Actor* Actor::ObjectHit(BGSEquipIndex aEquipIndex)
                           unsigned int uiSubTex = static_cast<unsigned int>(floorf(BSRandom::Float(0.0f, 4.0f)));
                           for (int i = 0; i < iNumHits; ++i)
                           {
-                              hknpBSWorld* pDecalWorld = pWorld->pWorld;
+                              hknpBSWorld* pDecalWorld = pWorld->spWorldNP;
                               const hknpCollisionResult& rHit = collector.getHitsArray()[i];
                               const hknpBody& rDecalBody = pDecalWorld->getBody(rHit.m_hitBodyInfo.m_bodyId);
                               if (bhkUtilFunctions::GetMaterialForShape(rDecalBody.m_shape, rHit.m_hitBodyInfo.m_shapeKey) != uiMaterial)
                                   continue;
                               bhkNPCollisionObject* pDecalObject = bhkNPCollisionObject::Getbhk(rDecalBody);
-                              NiAVObject* pDecal3D = pDecalObject ? pDecalObject->pSceneObject : 0;
+                              NiAVObject* pDecal3D = pDecalObject ? pDecalObject->m_pkSceneObject : 0;
                               // Q14: the filter word is held by reference and its high half (the system group) read as a halfword
                               const unsigned int& rFilterInfo = rDecalBody.m_collisionFilterInfo;
                               bool bDynamic = pDecalObject && !pDecalObject->IsBodyStatic();
@@ -1367,7 +1367,7 @@ Actor* Actor::ObjectHit(BGSEquipIndex aEquipIndex)
                                   data.bMultiplicativeBlending = (pImpactData->DData.cFlags >> 4) & 1;
                                   data.bParallaxOcclusionShadows = pImpactData->DData.cFlags & 1;
                                   data.ucParallaxOcclusionMaxPasses = pImpactData->DData.cParallaxPasses;
-                                  data.kVertexColor = NiColor(pImpactData->DData.ucColorR * (1.0f / 255.0f), pImpactData->DData.ucColorG * (1.0f / 255.0f),
+                                  data.fVertexColor = NiColor(pImpactData->DData.ucColorR * (1.0f / 255.0f), pImpactData->DData.ucColorG * (1.0f / 255.0f),
                                       pImpactData->DData.ucColorB * (1.0f / 255.0f));
                                   pCell->AddDecal(data, false);
                               }
@@ -1386,7 +1386,7 @@ Actor* Actor::ObjectHit(BGSEquipIndex aEquipIndex)
                               TESObjectCELL* pCell = pParentCell;
                               float fDur = pImpactData->fEffectDuration;
                               BSTempEffectParticle::Spawn(pCell, fDur, pImpactData->Model.GetModel(), orientation, contactPoint, 1.0f, 7, 0);
-                              const BSFixedString& rMaterialName = pMaterial ? pMaterial->kMaterialName : BSFixedString::QEmptyString();
+                              const BSFixedString& rMaterialName = pMaterial ? pMaterial->MaterialName : BSFixedString::QEmptyString();
                               float fScale = fDecalSize != 0.0f ? 6.0f : 2.0f;
                               NiPoint3 spawnNorm = contactNormal;
                               TESForm* pObj = item.pObject;
@@ -1398,15 +1398,15 @@ Actor* Actor::ObjectHit(BGSEquipIndex aEquipIndex)
                       if (pImpactData && !(uiRestrictions & 9))
                       {
                           BGSImpactManager::ImpactSoundData soundData;
-                          soundData.pImpactData = pImpactData;
-                          soundData.pLocation = &contactPoint;
-                          soundData.pObject = 0;
-                          soundData.pSound1 = 0;
-                          soundData.pSound2 = 0;
+                          soundData.rImpactData = pImpactData;
+                          soundData.rLocation = &contactPoint;
+                          soundData.pObjectToFollow = 0;
+                          soundData.pSoundHandle1 = 0;
+                          soundData.pSoundHandle2 = 0;
                           soundData.bPlaySound1 = true;
                           soundData.bPlaySound2 = true;
-                          soundData.bSwapSounds = false;
-                          soundData.pUnk30 = 0;
+                          soundData.bLowPriority = false;
+                          soundData.pPool = 0;
                           BGSImpactManager::ImpactSoundDebugData debugData;
                           BSTSingletonSDMBase_pinstanceS_BGSImpactManager->PlayImpactDataSounds(soundData, debugData);
                       }

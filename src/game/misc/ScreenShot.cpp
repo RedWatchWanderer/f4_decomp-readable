@@ -93,19 +93,19 @@ void TakeScreenShot(const char* apFilename, unsigned int aeFormat, unsigned int 
 
 // @f4 0x140d56870  game/misc/ScreenShot.cpp:92
 namespace ns_ScreenShot_BufferScreenShot {
-struct Object;
+struct NiPointer_NiTexture;
 struct Object2;
 struct NiTexture;
 
-struct Object
+struct NiPointer_NiTexture
 {
-    NiTexture* m0; // +0x0
+    NiTexture* m_pObject; // +0x0
 };
 
 struct Object2
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct NiTexture
@@ -130,7 +130,7 @@ void* BSGraphics_RenderTargetManager_AcquireRenderTarget(void*, int, int, int);
 void BSGraphics_RenderTargetManager_ReleaseRenderTarget(void*, int);
 void* ImageSpaceManager_Gamma(int, int, unsigned char);
 
-void ScreenShot_BufferScreenShot(Object* apArg1, unsigned int auiSourceRenderTarget, unsigned int auiDestinationRenderTarget, int aeUsage)
+void ScreenShot_BufferScreenShot(NiPointer_NiTexture* apArg1, unsigned int auiSourceRenderTarget, unsigned int auiDestinationRenderTarget, int aeUsage)
 {
     BSGraphics_RenderTargetManager_AcquireRenderTarget(BSGraphics_gRenderTargetManager, auiDestinationRenderTarget, auiDestinationRenderTarget, aeUsage);
     BSGraphics_Renderer_Lock(BSGraphics_gRenderer);
@@ -139,16 +139,16 @@ void ScreenShot_BufferScreenShot(Object* apArg1, unsigned int auiSourceRenderTar
         unsigned char tmp[16];
         void* result4 = BSFixedString_ctor_char(tmp, "BufferedScreenshot");
         Object2* result5 = (Object2*)(NiTexture_CreateEmpty(result4, 0, 0));
-        if (apArg1->m0 != (void*)result5)
+        if (apArg1->m_pObject != (void*)result5)
         {
-            NiTexture* value7 = apArg1->m0;
+            NiTexture* value7 = apArg1->m_pObject;
             if (result5 != 0)
             {
-                void* value6 = apArg1->m0;
-                _InterlockedIncrement((long*)&result5->m8);
+                void* value6 = apArg1->m_pObject;
+                _InterlockedIncrement((long*)&result5->m_uiRefCount);
                 value7 = (NiTexture*)value6;
             }
-            apArg1->m0 = (NiTexture*)result5;
+            apArg1->m_pObject = (NiTexture*)result5;
             if (value7 != 0)
             {
                 long count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
@@ -160,7 +160,7 @@ void ScreenShot_BufferScreenShot(Object* apArg1, unsigned int auiSourceRenderTar
         }
         BSFixedString_dtor(tmp);
     }
-    NiTexture* value10 = apArg1->m0;
+    NiTexture* value10 = apArg1->m_pObject;
     void* result8 = BSGraphics_RenderTargetManager_SaveRenderTargetToTexture(BSGraphics_gRenderTargetManager, auiDestinationRenderTarget, 0, 0, aeUsage);
     value10->pRendererTexture = result8;
     BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);

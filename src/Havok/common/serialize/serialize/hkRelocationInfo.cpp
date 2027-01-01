@@ -172,7 +172,7 @@ public:
     {
     public:
         void* unk00;
-        void* unk08;
+        void* m_identifier;
     };
 };
 
@@ -375,7 +375,7 @@ public:
     {
     public:
         void* unk00;
-        void* unk08;
+        void* m_identifier;
     };
 };
 

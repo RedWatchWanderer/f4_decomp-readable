@@ -274,7 +274,7 @@ public:
     uint8_t pad1D4[0x44];
     float fPower;                                 // +218
     uint8_t pad21C[0x1c];
-    BGSObjectInstanceT<TESObjectWEAP> kWeaponSource;  // +238
+    BGSObjectInstanceT<TESObjectWEAP> WeaponSource;  // +238
 };
 
 class TESObjectCELL;
@@ -401,7 +401,7 @@ ChainExplosion::ChainExplosion(SpawnExplosionData& arData) : Explosion(arData), 
     NextProjectileOrigin = arData.Origin;
     Projectile* pProjectile;
     if (arData.pSpawnRef && (pProjectile = arData.pSpawnRef->IsProjectile()) != 0) {
-        SourceWeapon = pProjectile->kWeaponSource;
+        SourceWeapon = pProjectile->WeaponSource;
         eCastingSource = pProjectile->eCastingSource;
         fProjectilePower = pProjectile->fPower;
         pOriginalProjectileBase = pProjectile->GetProjectileBase();

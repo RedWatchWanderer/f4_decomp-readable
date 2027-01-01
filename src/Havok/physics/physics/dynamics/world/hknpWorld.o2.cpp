@@ -18,7 +18,7 @@ struct hkArrayUtil
 };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct Element { uint32_t value; };
+struct Element { uint32_t m_value; };
 struct ArrayStorage
 {
     Element* data;
@@ -41,14 +41,14 @@ struct HavokAllocator;
 
 struct BodyId
 {
-    uint32_t value;
+    uint32_t m_value;
 };
 
 struct BodyIdArray
 {
-    BodyId* entries;
-    int32_t size;
-    uint32_t capacityAndFlags;
+    BodyId* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern HavokAllocator hkContainerTempAllocator_s_alloc;
@@ -57,14 +57,14 @@ void hkArrayUtil_reserveMore(HavokAllocator* allocator, BodyIdArray* array, uint
 
 void hkArray_hknpBodyId_hkContainerTempAllocator_pushBack(BodyIdArray* array, const BodyId& id)
 {
-    const int32_t capacity = static_cast<int32_t>(array->capacityAndFlags & 0x3fffffffu);
-    if (array->size == capacity)
+    const int32_t capacity = static_cast<int32_t>(array->m_capacityAndFlags & 0x3fffffffu);
+    if (array->m_size == capacity)
         hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, array, sizeof(BodyId));
 
-    BodyId* entry = array->entries + array->size;
+    BodyId* entry = array->m_data + array->m_size;
     if (entry)
         *entry = id;
-    ++array->size;
+    ++array->m_size;
 }
 
 // @f4 0x1414d4740  Havok/physics/physics/dynamics/body/hknpBodyManager.inl:152
@@ -129,8 +129,8 @@ hkBool32 hknpBodyManager::removeSingleBodyFromPendingAddLists(hknpBodyId bodyId)
 namespace ns_hkArray_hknpSolverSumVelocity_hkContainerHeapAllocator_reserve {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
-struct hkArray32 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArray_hknpSolverSumVelocity_hkContainerHeapAllocator_reserve(hkArray32* self, int32_t* res, int size) {
+struct hkArray_hknpSolverSumVelocity { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
+int32_t* hkArray_hknpSolverSumVelocity_hkContainerHeapAllocator_reserve(hkArray_hknpSolverSumVelocity* self, int32_t* res, int size) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
     if (cap < size) {
         int cap2 = cap + cap;
@@ -146,8 +146,8 @@ int32_t* hkArray_hknpSolverSumVelocity_hkContainerHeapAllocator_reserve(hkArray3
 namespace ns_hkArray_hknpSolverVelocity_hkContainerHeapAllocator_reserve {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
-struct hkArray32 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArray_hknpSolverVelocity_hkContainerHeapAllocator_reserve(hkArray32* self, int32_t* res, int size) {
+struct hkArray_hknpSolverVelocity { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
+int32_t* hkArray_hknpSolverVelocity_hkContainerHeapAllocator_reserve(hkArray_hknpSolverVelocity* self, int32_t* res, int size) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
     if (cap < size) {
         int cap2 = cap + cap;
@@ -161,32 +161,32 @@ int32_t* hkArray_hknpSolverVelocity_hkContainerHeapAllocator_reserve(hkArray32* 
 
 // @f4 0x1414d48e0  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.inl:52
 namespace ns_hknpDeactivationManager_reserveNumMotions {
-struct ArrayStorage {
-    void* data;
-    unsigned size;
-    unsigned capacity;
+struct hkArray_hknpDeactivationState {
+    void* m_data;
+    unsigned m_size;
+    unsigned m_capacityAndFlags;
 };
 
 struct hknpDeactivationManager {
     char pad0[8];
-    ArrayStorage m_deactivationStates;
+    hkArray_hknpDeactivationState m_deactivationStates;
     void reserveNumMotions(int count);
 };
 
 extern char hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserve(int* result, void* table, ArrayStorage* array, int newCapacity, int elemSize);
+void hkArrayUtil_reserve(int* result, void* table, hkArray_hknpDeactivationState* array, int newCapacity, int elemSize);
 
 void hknpDeactivationManager::reserveNumMotions(int count) {
-    if (count > (int)m_deactivationStates.size) {
-        int capacity = m_deactivationStates.capacity & 0x3fffffff;
-        ArrayStorage* array = &m_deactivationStates;
+    if (count > (int)m_deactivationStates.m_size) {
+        int capacity = m_deactivationStates.m_capacityAndFlags & 0x3fffffff;
+        hkArray_hknpDeactivationState* array = &m_deactivationStates;
         if (capacity < count) {
             int doubled = capacity * 2;
             int newCapacity = count < doubled ? doubled : count;
             int result;
             hkArrayUtil_reserve(&result, &hkContainerHeapAllocator_s_alloc, array, newCapacity, 0x10);
         }
-        array->size = count;
+        array->m_size = count;
     }
 }
 }   // namespace ns_hknpDeactivationManager_reserveNumMotions
@@ -214,16 +214,16 @@ public:
 };
 
 // src: reasoned name. A single-owner handle that releases the object it used to point at.
-class RefCountedHandle {
+class hkRefPtr_hknpBodyQualityLibrary {
 public:
     void hkRefPtr_hknpBodyQualityLibrary_setAndDontIncrementRefCount(hknpBodyQualityLibrary* object);
 
-    hknpBodyQualityLibrary* m_ptr;
+    hknpBodyQualityLibrary* m_pntr;
 };
 
-void RefCountedHandle::hkRefPtr_hknpBodyQualityLibrary_setAndDontIncrementRefCount(hknpBodyQualityLibrary* e)
+void hkRefPtr_hknpBodyQualityLibrary::hkRefPtr_hknpBodyQualityLibrary_setAndDontIncrementRefCount(hknpBodyQualityLibrary* e)
 {
-    hknpBodyQualityLibrary* old = m_ptr;
+    hknpBodyQualityLibrary* old = m_pntr;
     if (old && old != e && old->m_parts.m_flags != 0) {
         long oldValue;
         long newValue;
@@ -234,7 +234,7 @@ void RefCountedHandle::hkRefPtr_hknpBodyQualityLibrary_setAndDontIncrementRefCou
         if ((uint16_t)newValue == 0)
             old->deleteThisReferencedObject();
     }
-    m_ptr = e;
+    m_pntr = e;
 }
 }   // namespace ns_hkRefPtr_hknpBodyQualityLibrary_setAndDontIncrementRefCount
 
@@ -322,8 +322,8 @@ void hkRefPtr_hknpMotionPropertiesLibrary_setAndDontIncrementRefCount(hknpMotion
 namespace ns_hkArray_hknpDeactivationState_hkContainerHeapAllocator_setSize {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
-struct hkArray16 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-void hkArray_hknpDeactivationState_hkContainerHeapAllocator_setSize(hkArray16* self, int numElem) {
+struct hkArray_hknpDeactivationState { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
+void hkArray_hknpDeactivationState_hkContainerHeapAllocator_setSize(hkArray_hknpDeactivationState* self, int numElem) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
     if (cap < numElem) {
         int32_t res;
@@ -338,7 +338,7 @@ void hkArray_hknpDeactivationState_hkContainerHeapAllocator_setSize(hkArray16* s
 namespace ns_hkArray_hkBlockStreamBase_LinkedRange_hkContainerHeapAllocator_setSize {
 namespace hkBlockStreamBase {
 class LinkedRange { public:
- unsigned __int64 field00; unsigned field08; unsigned m_numElements; void* m_next; unsigned __int64 field18;
+ unsigned __int64 m_startBlock; unsigned field08; unsigned m_numElements; void* m_next; unsigned __int64 field18;
  LinkedRange():m_numElements(0),m_next(0){}
 };
 }

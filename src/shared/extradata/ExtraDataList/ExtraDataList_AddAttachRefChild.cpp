@@ -32,11 +32,11 @@ struct AttachmentState {
         // Q14: Store the initial distance and empty handle together.
         const uint64_t unitDistanceAndEmptyHandle = 0x3f800000;
         memcpy(this, &unitDistanceAndEmptyHandle, sizeof(unitDistanceAndEmptyHandle));
-        children.m_pkNext = 0;
+        ChildList.m_pkNext = 0;
     }
 
-    float distance;
-    AttachChildList children;
+    float InitTransform_m_fScale;
+    AttachChildList ChildList;
 };
 #pragma pack(pop)
 
@@ -63,13 +63,13 @@ inline AttachChildList* ConstructChildListNode(void* memory, const ObjectRefHand
 // src: RTTI
 class BSExtraData {
 public:
-    explicit BSExtraData(uint8_t type) : next(0), flags(0), type(type) {}
+    explicit BSExtraData(uint8_t type) : pNext(0), usFlags(0), cEtype(type) {}
     virtual ~BSExtraData();
 
     // src: reasoned from the extra data initialization
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
+    BSExtraData* pNext;
+    uint16_t usFlags;
+    uint8_t cEtype;
 };
 
 // src: reasoned from the extra data type and allocation layout
@@ -89,7 +89,7 @@ public:
 
     ExtraAttachRefChildren() : BSExtraData(kType)
     {
-        attachment.distance = -1.0f;
+        attachment.InitTransform_m_fScale = -1.0f;
     }
     virtual ~ExtraAttachRefChildren();
 
@@ -139,7 +139,7 @@ void ExtraDataList::AddAttachRefChild(ObjectRefHandle ahChild)
             AddExtra(pextra);
         }
 
-        AttachChildList* head = &pextra->attachment.children;
+        AttachChildList* head = &pextra->attachment.ChildList;
         AttachChildList* child = head;
         if (child) {
             do {

@@ -94,9 +94,9 @@ public:
     void* pICamera;
     SpinLock kSkinnedLock;
     SpinLock kTreeLock;
-    LocalBSTArray skinned;
-    LocalBSTArray sorted;
-    LocalBSTArray tree;
+    LocalBSTArray kSkinnedTreeList;
+    LocalBSTArray kSortedVisibleTreeA;
+    LocalBSTArray kTreeList;
     char pad68[8];
     NiPoint2 kWindDir;
     float fWindStrength;
@@ -162,7 +162,7 @@ extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apui
 
 class BaseTreeData {
 public:
-  long refCount;
+  long uiRefCount;
   ~BaseTreeData() throw();
   static void operator delete(void *apMem) throw() {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -221,7 +221,7 @@ void BSTreeManager::RemoveAllTrees() {
       if (tree) {
         BaseTreeData *data = tree->pBaseData;
         if (data) {
-          unsigned uiCount = _InterlockedDecrement(&data->refCount);
+          unsigned uiCount = _InterlockedDecrement(&data->uiRefCount);
           if (uiCount == 0) {
             tree->pBaseData = 0;
             delete data;
@@ -257,17 +257,17 @@ namespace ns_BSTreeManager_SortBranches {
 class NiAVObject
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
+    uint64_t unk00, unk08, m_kName, m_spControllers, pExtra, m_pkParent, unk30, unk38;
     uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
     uint64_t unk80, unk88, unk90, unk98;
-    NiPoint3 worldPosition;   // 0xa0
+    NiPoint3 m_kWorld_m_Translate;   // 0xa0
 };
 
 // src: reasoned name (sorts the array of NiAVObject pointers in BSTreeManager::AddSkinnedTree)
 // Orders the objects by rising height in the world.
 int CompareHeight(const NiAVObject* apOp1, const NiAVObject* apOp2)
 {
-    const float fdif = apOp1->worldPosition.z - apOp2->worldPosition.z;
+    const float fdif = apOp1->m_kWorld_m_Translate.z - apOp2->m_kWorld_m_Translate.z;
     if (!(fdif >= 0.0f))
         return -1;
     return fdif > 0.0f;
@@ -413,10 +413,10 @@ namespace ns_BSTreeManager_lambda_b986e69e_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -426,10 +426,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BSTreeManager_lambda_b986e69e_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -681,52 +681,52 @@ struct ItemData
 	void*   unkE0;  // E0
 };
 
-struct Item
+struct BSLeafAnimNode
 {
-	bool IsActive() const { return ((flags >> 42) & 1) != 0; }
+	bool IsActive() const { return ((m_uFlags >> 42) & 1) != 0; }
 
 	uint8_t   unk000[0xA0];
 	float     position[4];  // A0
 	uint8_t   unk0B0[0x58];
-	uint64_t  flags;        // 108
-	ItemData* data;         // 110
+	uint64_t  m_uFlags;        // 108
+	ItemData* uiUserData;         // 110
 	uint8_t   unk118[0xA8];
-	float     distanceSq;   // 1C0
+	float     fSqrDistanceToCamera;   // 1C0
 	uint32_t  pad1C4;       // 1C4
 	uint32_t  pad1C8;       // 1C8
-	float     elapsed;      // 1CC
+	float     fRunningTime;      // 1CC
 };
 
-struct ItemArray
+struct BSTArray_NiPointer_BSLeafAnimNode
 {
-	Item**   data;      // 00
-	uint32_t capacity;  // 08
+	BSLeafAnimNode**   pBuffer;      // 00
+	uint32_t iAllocSize;  // 08
 	uint32_t pad0C;     // 0C
-	uint32_t size;      // 10
+	uint32_t iSize;      // 10
 };
 
 struct UpdateTreeAnimationsFunctor
 {
-	__m128    origin;   // 00
+	__m128    CamV;   // 00
 	float     fUpdateTime;    // 10
 	uint32_t  pad14;    // 14
 	uint32_t* uiNumTreesUpdated;  // 18
 };
 
-void BSTreeNodeUtils_Iterate(ItemArray& arContainer, UpdateTreeAnimationsFunctor& arFunc)
+void BSTreeNodeUtils_Iterate(BSTArray_NiPointer_BSLeafAnimNode& arContainer, UpdateTreeAnimationsFunctor& arFunc)
 {
-	for (uint32_t I = 0; I < arContainer.size; ++I) {
+	for (uint32_t I = 0; I < arContainer.iSize; ++I) {
 		if ((I & 3) == 0 && BSPrecisionTimer_GetTimer() - BSTreeNodeUtils_kTreeAnimationTimer > BSTreeNodeUtils_kTreeAnimationTimer_iTargetTime)
 			return;
-		Item* item = arContainer.data[I];
-		if (item && item->data && item->data->unkE0 && item->IsActive()) {
-			item->elapsed += arFunc.fUpdateTime;
-			__m128 diff = _mm_sub_ps(_mm_loadu_ps(item->position), arFunc.origin);
+		BSLeafAnimNode* item = arContainer.pBuffer[I];
+		if (item && item->uiUserData && item->uiUserData->unkE0 && item->IsActive()) {
+			item->fRunningTime += arFunc.fUpdateTime;
+			__m128 diff = _mm_sub_ps(_mm_loadu_ps(item->position), arFunc.CamV);
 			__m128 sq = _mm_mul_ps(diff, diff);
 			__m128 yz = _mm_shuffle_ps(sq, sq, _MM_SHUFFLE(2, 1, 2, 1));
 			sq = _mm_add_ss(sq, yz);
 			yz = _mm_shuffle_ps(yz, yz, _MM_SHUFFLE(1, 1, 1, 1));
-			_mm_store_ss(&item->distanceSq, _mm_add_ss(sq, yz));
+			_mm_store_ss(&item->fSqrDistanceToCamera, _mm_add_ss(sq, yz));
 			++*arFunc.uiNumTreesUpdated;
 		}
 	}
@@ -793,12 +793,12 @@ Obj* BSTArray_BSTreeNode_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x140697b40  bscore/BSTArray.inl:72
 namespace ns_BSTArray_BoneData_BSTArrayHeapAllocator_ctor {
-struct Object;
+struct BSTArray_BoneData;
 
-struct Object
+struct BSTArray_BoneData
 {
     uint8_t pad0[0x10];
-    int m10; // +0x10
+    int iSize; // +0x10
 };
 
 struct StackObj20
@@ -812,17 +812,17 @@ void BSTArrayBase_ctor(void*);
 unsigned char BSTArrayBase_InitialReserve(void*, void*, int, int);
 void BSTArrayHeapAllocator_ctor(void*, int, int);
 
-void* BSTArray_BoneData_BSTArrayHeapAllocator_ctor(Object* apArg1, int aiReserveSize, int aiInitialSize)
+void* BSTArray_BoneData_BSTArrayHeapAllocator_ctor(BSTArray_BoneData* apArg1, int aiReserveSize, int aiInitialSize)
 {
     StackObj20 tmp;
     BSTArrayHeapAllocator_ctor(apArg1, aiReserveSize, aiInitialSize);
-    BSTArrayBase_ctor(&apArg1->m10);
+    BSTArrayBase_ctor(&apArg1->iSize);
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    apArg1->m10 = 0;
+    apArg1->iSize = 0;
     tmp.m8 = apArg1;
-    if ((BSTArrayBase_InitialReserve(&apArg1->m10, &tmp, ((unsigned int)aiReserveSize > (unsigned int)aiInitialSize ? aiReserveSize : aiInitialSize), 0x40)) != 0 && aiInitialSize != 0)
+    if ((BSTArrayBase_InitialReserve(&apArg1->iSize, &tmp, ((unsigned int)aiReserveSize > (unsigned int)aiInitialSize ? aiReserveSize : aiInitialSize), 0x40)) != 0 && aiInitialSize != 0)
     {
-        apArg1->m10 = aiInitialSize;
+        apArg1->iSize = aiInitialSize;
     }
     return apArg1;
 }
@@ -916,13 +916,13 @@ class BaseTreeData {
 public:
     BaseTreeData(uint32_t boneCount);
 
-    uint32_t flags;
-    BoneDataArray bones;
-    BSTArray branches;
+    uint32_t uiRefCount;
+    BoneDataArray kBranchBoneData;
+    BSTArray kParentWorldBoneRotations;
 };
 
 // src: modding community (Buffout 4 PDB)
-BaseTreeData::BaseTreeData(uint32_t auiBranches) : flags(0), bones(auiBranches)
+BaseTreeData::BaseTreeData(uint32_t auiBranches) : uiRefCount(0), kBranchBoneData(auiBranches)
 {
 }
 }   // namespace ns_BaseTreeData_ctor
@@ -954,12 +954,12 @@ void BSTreeNodePtrArray::BSTArray_BSTreeNode_BSTArrayHeapAllocator_dtor()
 
 // @f4 0x140697da0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_dtor {
-struct Elem { RefBase* obj; };
+struct NiPointer_BSLeafAnimNode { RefBase* m_pObject; };
 
-struct ScrapArr {
-    Elem* data;
+struct BSTArray_NiPointer_BSLeafAnimNode {
+    NiPointer_BSLeafAnimNode* pBuffer;
     uint64_t cap;
-    uint32_t size;
+    uint32_t iSize;
 
     void BSTArrayHeapAllocator_Deallocate();
     void BSTArrayHeapAllocator_dtor();
@@ -969,35 +969,35 @@ struct ScrapArr {
 void BSTArrayBase_dtor(uint32_t* pSize);
 
 // src: reasoned name (clear refcounted scrap array and release allocator)
-void ScrapArr::BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_dtor() {
-    Elem* p = data;
+void BSTArray_NiPointer_BSLeafAnimNode::BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_dtor() {
+    NiPointer_BSLeafAnimNode* p = pBuffer;
     if (p) {
-        if (size) {
-            size_t i = size;
+        if (iSize) {
+            size_t i = iSize;
             do {
-                if (p->obj) {
-                    p->obj->DecRefCount();
+                if (p->m_pObject) {
+                    p->m_pObject->DecRefCount();
                 }
                 ++p;
                 --i;
             } while (i);
         }
         BSTArrayHeapAllocator_Deallocate();
-        size = 0;
+        iSize = 0;
     }
-    BSTArrayBase_dtor(&size);
+    BSTArrayBase_dtor(&iSize);
     BSTArrayHeapAllocator_dtor();
 }
 }   // namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140697e10  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_dtor {
-struct Elem { RefBase* obj; };
+struct NiPointer_BSTreeNode { RefBase* m_pObject; };
 
-struct ScrapArr {
-    Elem* data;
+struct BSTArray_NiPointer_BSTreeNode {
+    NiPointer_BSTreeNode* pBuffer;
     uint64_t cap;
-    uint32_t size;
+    uint32_t iSize;
 
     void BSTArrayHeapAllocator_Deallocate();
     void BSTArrayHeapAllocator_dtor();
@@ -1007,23 +1007,23 @@ struct ScrapArr {
 void BSTArrayBase_dtor(uint32_t* pSize);
 
 // src: reasoned name (clear refcounted scrap array and release allocator)
-void ScrapArr::BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_dtor() {
-    Elem* p = data;
+void BSTArray_NiPointer_BSTreeNode::BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_dtor() {
+    NiPointer_BSTreeNode* p = pBuffer;
     if (p) {
-        if (size) {
-            size_t i = size;
+        if (iSize) {
+            size_t i = iSize;
             do {
-                if (p->obj) {
-                    p->obj->DecRefCount();
+                if (p->m_pObject) {
+                    p->m_pObject->DecRefCount();
                 }
                 ++p;
                 --i;
             } while (i);
         }
         BSTArrayHeapAllocator_Deallocate();
-        size = 0;
+        iSize = 0;
     }
-    BSTArrayBase_dtor(&size);
+    BSTArrayBase_dtor(&iSize);
     BSTArrayHeapAllocator_dtor();
 }
 }   // namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_dtor
@@ -1286,32 +1286,32 @@ void BSTreeNodePtrArray::Clear(bool abFreeMemory)
 
 // @f4 0x140698460  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_Clear {
-struct Elem8 {
-    RefBase* obj;
+struct NiPointer_BSLeafAnimNode {
+    RefBase* m_pObject;
 };
 struct Elem16 {
     RefBase* obj;
     uint64_t unk08;
 };
 
-struct ScrapArr {
-    Elem8* data;
+struct BSTArray_NiPointer_BSLeafAnimNode {
+    NiPointer_BSLeafAnimNode* pBuffer;
     uint64_t cap;
-    uint32_t size;
+    uint32_t iSize;
 
     void BSTArrayHeapAllocator_Deallocate();
     void BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_Clear(bool freeMem);
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
-    Elem8* p = data;
+void BSTArray_NiPointer_BSLeafAnimNode::BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
+    NiPointer_BSLeafAnimNode* p = pBuffer;
     if (p) {
-        if (size) {
-            size_t i = size;
+        if (iSize) {
+            size_t i = iSize;
             do {
-                if (p->obj) {
-                    p->obj->DecRefCount();
+                if (p->m_pObject) {
+                    p->m_pObject->DecRefCount();
                 }
                 ++p;
                 --i;
@@ -1320,39 +1320,39 @@ void ScrapArr::BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_Clear(boo
         if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
-        size = 0;
+        iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1406984e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Clear {
-struct Elem8 {
-    RefBase* obj;
+struct NiPointer_BSTreeNode {
+    RefBase* m_pObject;
 };
 struct Elem16 {
     RefBase* obj;
     uint64_t unk08;
 };
 
-struct ScrapArr {
-    Elem8* data;
+struct BSTArray_NiPointer_BSTreeNode {
+    NiPointer_BSTreeNode* pBuffer;
     uint64_t cap;
-    uint32_t size;
+    uint32_t iSize;
 
     void BSTArrayHeapAllocator_Deallocate();
     void BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Clear(bool freeMem);
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
-    Elem8* p = data;
+void BSTArray_NiPointer_BSTreeNode::BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
+    NiPointer_BSTreeNode* p = pBuffer;
     if (p) {
-        if (size) {
-            size_t i = size;
+        if (iSize) {
+            size_t i = iSize;
             do {
-                if (p->obj) {
-                    p->obj->DecRefCount();
+                if (p->m_pObject) {
+                    p->m_pObject->DecRefCount();
                 }
                 ++p;
                 --i;
@@ -1361,7 +1361,7 @@ void ScrapArr::BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Clear(bool ab
         if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
-        size = 0;
+        iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Clear

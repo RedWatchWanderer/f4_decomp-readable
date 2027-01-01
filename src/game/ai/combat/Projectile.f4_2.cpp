@@ -143,10 +143,10 @@ struct NiPoint3 {
 };
 extern const NiPoint3 NiPoint3_ZERO;
 class __declspec(align(16)) NiTransform {
-  float rotation[12], translation[3], scale;
+  float m_Rotate[12], m_Translate[3], m_fScale;
 
 public:
-  NiTransform() : scale(1.0f) {}
+  NiTransform() : m_fScale(1.0f) {}
 };
 template <class T> struct NiPointer {
   T *ptr;
@@ -292,14 +292,14 @@ class MagicItem;
 class ProjectileLaunchData {
 public:
   char trajectory[0x68];
-  MagicItem *spell;
-  int castingSource;
+  MagicItem *pSpell;
+  int eCastingSource;
 };
 struct WeaponInstance;
 extern void BGSObjectInstance_ctor_TESForm(WeaponInstance *, void *, void *);
 struct WeaponInstance {
-  void *object;
-  void *data;
+  void *pObject;
+  void *spInstanceData;
   WeaponInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 class Projectile;
@@ -348,8 +348,8 @@ public:
 Projectile::Projectile(const ProjectileLaunchData &arData)
     : spCollisionObject(), spDroppedRefr(), MovementDirection(NiPoint3_ZERO),
       Velocity(NiPoint3_ZERO), spLight(), spActorCause(), hShooter(0),
-      hDesiredTarget(0), pExplosion(0), pSpell(arData.spell),
-      eCastingSource(arData.castingSource), pAVEffect(0),
+      hDesiredTarget(0), pExplosion(0), pSpell(arData.pSpell),
+      eCastingSource(arData.eCastingSource), pAVEffect(0),
       spProjectileDBFiles(), hMuzzleFlashDBHandle(0), spMuzzleFlashArt(),
       pParticles(0), eTargetLimb(-1), spTargetLimbObj(0), pClonePoolKey(0),
       fPower(1.0f), fSpeedMult(1.0f), fRange(0), fAge(0), fDamage(0),

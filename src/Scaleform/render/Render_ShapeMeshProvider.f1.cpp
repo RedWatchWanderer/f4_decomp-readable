@@ -1879,12 +1879,12 @@ struct ShapePosInfo // src: reasoned path decoder state
     int StartX, StartY, LastX, LastY;
     unsigned FillBase, StrokeBase, NumFillBits, NumStrokeBits;
     unsigned Fill0, Fill1, Stroke;
-    float Scale;
+    float Sfactor;
     bool Initialized;
 
     explicit ShapePosInfo(unsigned pos)
         : Pos(pos), StartX(0), StartY(0), LastX(0), LastY(0), FillBase(0), StrokeBase(0),
-          NumFillBits(0), NumStrokeBits(0), Fill0(0), Fill1(0), Stroke(0), Scale(1.0f),
+          NumFillBits(0), NumStrokeBits(0), Fill0(0), Fill1(0), Stroke(0), Sfactor(1.0f),
           Initialized(false)
     {
     }
@@ -2169,7 +2169,7 @@ public:
 struct ComplexFill : RefCountImplCore {
     Image* pImage;
     GradientData* pGradient;
-    Matrix2F Matrix;
+    Matrix2F ImageMatrix;
 };
 
 class MeshProvider {
@@ -2180,14 +2180,14 @@ public:
 
 class MeshBase {
     unsigned char EarlierFields[0x50];
-    Renderer2DImpl* pRenderer;
+    Renderer2DImpl* pRenderer2D;
     MeshProvider* pProvider;
     Scale9GridData* pScale9Grid;
     Matrix2F ViewMatrix;
     float MorphRatio;
 
 public:
-    Renderer2DImpl* GetRenderer() const { return pRenderer; }
+    Renderer2DImpl* GetRenderer() const { return pRenderer2D; }
     const Scale9GridData* GetScale9Grid() const { return pScale9Grid; }
     float GetMorphRatio() const { return MorphRatio; }
 };
@@ -2214,12 +2214,12 @@ void ShapeMeshProvider::GetFillMatrix(MeshBase* mesh, Matrix2F* matrix, unsigned
     unsigned imgFillStyle = 0;
     const ComplexFill* complexFill = getComplexFill(drawLayer, fillIndex, &imgFillStyle);
     if (complexFill) {
-        *matrix = complexFill->Matrix;
+        *matrix = complexFill->ImageMatrix;
         if (pMorphData) {
             const float morphRatio = mesh->GetMorphRatio();
             if (morphRatio != 0.0f) {
                 const Matrix2F morphInverse = getMorphMatrix(drawLayer, fillIndex).GetInverse();
-                matrix->SetLerp(complexFill->Matrix.GetInverse(), morphInverse, morphRatio);
+                matrix->SetLerp(complexFill->ImageMatrix.GetInverse(), morphInverse, morphRatio);
                 matrix->Invert();
             }
         }
@@ -2468,7 +2468,7 @@ namespace Scaleform { namespace Render {
 enum FillType { FillType_None = 0, FillType_Three = 3 };
 struct FillData { char unk00[0x18]; unsigned __int64 qValue;
     FillData(FillType aeType); };
-struct VertexFill { unsigned int uiA; unsigned int uiB; unsigned __int64 qValue; unsigned __int64 unk10; unsigned __int64 unk18; };
+struct VertexFill { unsigned int VertexCount; unsigned int IndexCount; unsigned __int64 pFormat; unsigned __int64 unk10; unsigned __int64 unk18; };
 extern unsigned char Scaleform_Render_Matrix2x4_float_Identity[];
 class VertexOutput
 {
@@ -2492,9 +2492,9 @@ bool ShapeMeshProvider::createNullMesh(VertexOutput* pout, unsigned int drawLaye
     tri[1] = 0; tri[2] = 0; tri[0] = 0;
     FillData fd(FillType_Three);
     VertexFill vfill;
-    vfill.uiA = 1;
-    vfill.uiB = 3;
-    vfill.qValue = fd.qValue;
+    vfill.VertexCount = 1;
+    vfill.IndexCount = 3;
+    vfill.pFormat = fd.qValue;
     vfill.unk10 = 0;
     vfill.unk18 = 0;
     if (!pout->BeginOutput(&vfill, 1, Scaleform_Render_Matrix2x4_float_Identity))

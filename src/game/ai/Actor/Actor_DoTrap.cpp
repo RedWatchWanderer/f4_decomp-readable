@@ -21,7 +21,7 @@ struct hknpBody
     unsigned int m_flags;          // 0x44
     unsigned char m_unknown048[0x20];
     int m_motionId;                // 0x68
-    unsigned int m_unknown06c;
+    unsigned int m_broadPhaseId;
     unsigned short m_materialId;   // 0x70
     unsigned char m_unknown072[0x1e];
 };

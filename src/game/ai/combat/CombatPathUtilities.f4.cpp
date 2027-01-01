@@ -122,7 +122,7 @@ class CombatPath;
 class BGSWorldLocation
 {
 public:
-    NiPoint3 kLocation;      // 0x00
+    NiPoint3 Point;      // 0x00
     TESForm* pSpace;         // 0x10
 };
 
@@ -182,7 +182,7 @@ public:
     explicit CombatPathRequestOrbit(float afRadius);
 
     BSTSmartPointer<BSPathingRequest> spRequest;   // 0x00
-    float fRadius;                                 // 0x08
+    float fOrbitRadius;                                 // 0x08
 };
 
 // Where a path should end: a point in a space and how close counts as arrived.
@@ -190,11 +190,11 @@ class CombatPathDestinationLocation
 {
 public:
     explicit CombatPathDestinationLocation(const BGSWorldLocation& arLocation)
-        : kLocation(arLocation.kLocation), pSpace(arLocation.pSpace), fRadius(CombatPath_DEFAULT_RADIUS)
+        : Destination_Point(arLocation.Point), pSpace(arLocation.pSpace), fRadius(CombatPath_DEFAULT_RADIUS)
     {
     }
 
-    NiPoint3 kLocation;      // 0x00
+    NiPoint3 Destination_Point;      // 0x00
     TESForm* pSpace;         // 0x10
     float fRadius;           // 0x18
 };
@@ -266,12 +266,12 @@ public:
 
     ~CombatPathRequestLanding()
     {
-        CombatPathingRequest* p = pRequest;
+        CombatPathingRequest* p = spRequest;
         if (p && _InterlockedDecrement(reinterpret_cast<long*>(&p->uiRefCount)) == 0)
             delete p;
     }
 
-    CombatPathingRequest* pRequest;                                               // 00
+    CombatPathingRequest* spRequest;                                               // 00
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hLandingRef;   // 08
     float fHeading;                                                               // 0c
     LANDING_TYPE eLandingType;                                                    // 10
@@ -439,7 +439,7 @@ public:
     AITimer RetryTimer;                    // 0x20
     AITimer WaitTimer;                     // 0x28
     NiPointer<CombatPathController> spPathController; // 0x30
-    int iFlags;                            // 0x38
+    int Flags;                            // 0x38
 };
 
 // src: PDB 1.10.155
@@ -517,22 +517,22 @@ class Actor;
 template <class T>
 class NiPointer {
 public:
-    T* pObject;
+    T* m_pObject;
 
     NiPointer() {}
     ~NiPointer() {
-        if (pObject) {
-            pObject->DecRefCount();
+        if (m_pObject) {
+            m_pObject->DecRefCount();
         }
     }
 
     NiPointer& operator=(T* apObject) {
-        if (pObject != apObject) {
+        if (m_pObject != apObject) {
             if (apObject) {
                 apObject->IncRefCount();
             }
-            T* pOld = pObject;
-            pObject = apObject;
+            T* pOld = m_pObject;
+            m_pObject = apObject;
             if (pOld) {
                 pOld->DecRefCount();
             }
@@ -540,8 +540,8 @@ public:
         return *this;
     }
 
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
 };
 
 template <int INDEX_BITS, int AGE_BITS>
@@ -586,7 +586,7 @@ public:
             arSmartPointer = pRefObject ? reinterpret_cast<T*>(reinterpret_cast<char*>(pRefObject) - 0x20) : 0;
             const uint32_t iEntryBits = rEntry.iBits;
             if ((iEntryBits & 0x4000000) && (iEntryBits & 0x3E00000) == uiAge
-                && (static_cast<uint32_t>(arSmartPointer.pObject->uiRefCount) >> 11) == uiIndex) {
+                && (static_cast<uint32_t>(arSmartPointer.m_pObject->uiRefCount) >> 11) == uiIndex) {
                 return true;
             }
         }
@@ -603,7 +603,7 @@ public:
 class CombatController {
 public:
     ActorHandle GetTargetHandle() const { return hTarget; }
-    Actor* GetCachedTarget() const { return pCachedTarget; }
+    Actor* GetCachedTarget() const { return spCachedTarget; }
     CombatGroup* GetCombatGroup() const { return pCombatGroup; }
 
     uint64_t unk00[8];
@@ -612,7 +612,7 @@ public:
     uint32_t hAttacker_iBits;
     ActorHandle hTarget;
     uint64_t unk70[34];
-    Actor* pCachedTarget;
+    Actor* spCachedTarget;
 };
 
 class TESObjectREFR : public TESFormBase, public BSHandleRefObject {
@@ -638,10 +638,10 @@ public:
         : pCached(apCached)
         , hHandle(apCached ? *reinterpret_cast<const ActorHandle*>(&BSUntypedPointerHandle_21_5_hNull) : arHandle)
     {
-        spActor.pObject = 0;
+        spActor.m_pObject = 0;
         if (hHandle.kHandle.iBits != 0) {
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hHandle, spActor);
-            pActor = spActor.pObject;
+            pActor = spActor.m_pObject;
         } else {
             pActor = pCached;
         }
@@ -1183,17 +1183,17 @@ class CombatHandlePtrProxy {
 public:
     explicit CombatHandlePtrProxy(BSPointerHandle<T> handle)
     {
-        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(handle, pointer);
-        resolved = pointer.get();
+        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(handle, spObject);
+        pObject = spObject.get();
     }
 
-    T* get() const { return resolved; }
-    T* operator->() const { return resolved; }
+    T* get() const { return pObject; }
+    T* operator->() const { return pObject; }
 
 private:
     // The owning pointer keeps the resolved object alive for the proxy's lifetime.
-    NiPointer<T> pointer;
-    T* resolved;
+    NiPointer<T> spObject;
+    T* pObject;
 };
 
 // src: PC_PDB_2019 0x1411fa3d0
@@ -1543,7 +1543,7 @@ class Actor : public TESObjectREFR {};
 template <class T>
 class NiPointer {
 public:
-    T* object;
+    T* m_pObject;
 };
 
 template <class T, class Manager>
@@ -1555,7 +1555,7 @@ public:
 class BGSSaveLoadBuffer {
     friend class CombatPathingGoalPolicyFollow;
 
-    uint8_t* data;
+    uint8_t* pBuffer;
 };
 
 class BGSSaveGameBuffer {
@@ -1579,13 +1579,13 @@ struct BSTSmartPointerIntrusiveRefCount;
 
 template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
-    T* pointer;
+    T* pPtr;
 };
 
 class CombatPathingSolution {
 public:
     BSTSmartPointer<BSPathingSolution> spPath;
-    float fPathParameter;
+    float fPosition;
 };
 
 class BSPathingStreamWrite {
@@ -1639,7 +1639,7 @@ private:
     CombatPathingSolution TargetPath;
 };
 
-static_assert(offsetof(CombatPathingSolution, fPathParameter) == 0x8, "Path parameter offset");
+static_assert(offsetof(CombatPathingSolution, fPosition) == 0x8, "Path parameter offset");
 static_assert(sizeof(CombatPathingGoalPolicyFollow) == 0x68, "Follow policy layout");
 static_assert(sizeof(BGSSaveGameBuffer) == 0x18, "Save buffer layout");
 static_assert(sizeof(PathingStreamSaveGame) == 0x10, "Save stream layout");
@@ -1651,7 +1651,7 @@ void CombatPathingGoalPolicyFollow::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer
         __declspec(align(16)) NiPointer<Actor> target = { nullptr };
         BSPointerHandle<Actor> handle = hTarget;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, target);
-        Actor* actor = target.object;
+        Actor* actor = target.m_pObject;
         apSaveGameBuffer->SaveFormID(actor, 0);
         if (actor) {
             BSHandleRefObject* referencedObject = actor;
@@ -1667,7 +1667,7 @@ void CombatPathingGoalPolicyFollow::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer
             apSaveGameBuffer->ExpandBuffer(endPosition);
 
         *reinterpret_cast<__unaligned float*>(
-            apSaveGameBuffer->Buffer.data + apSaveGameBuffer->iBufferPosition) = value;
+            apSaveGameBuffer->Buffer.pBuffer + apSaveGameBuffer->iBufferPosition) = value;
         apSaveGameBuffer->iBufferPosition = endPosition;
     }
 
@@ -1678,7 +1678,7 @@ void CombatPathingGoalPolicyFollow::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer
             apSaveGameBuffer->ExpandBuffer(endPosition);
 
         *reinterpret_cast<__unaligned float*>(
-            apSaveGameBuffer->Buffer.data + apSaveGameBuffer->iBufferPosition) = value;
+            apSaveGameBuffer->Buffer.pBuffer + apSaveGameBuffer->iBufferPosition) = value;
         apSaveGameBuffer->iBufferPosition = endPosition;
     }
 
@@ -1689,14 +1689,14 @@ void CombatPathingGoalPolicyFollow::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer
             apSaveGameBuffer->ExpandBuffer(endPosition);
 
         *reinterpret_cast<__unaligned float*>(
-            apSaveGameBuffer->Buffer.data + apSaveGameBuffer->iBufferPosition) = value;
+            apSaveGameBuffer->Buffer.pBuffer + apSaveGameBuffer->iBufferPosition) = value;
         apSaveGameBuffer->iBufferPosition = endPosition;
     }
 
     PathingStreamSaveGame saveStream(apSaveGameBuffer);
     BSPathingStreamWrite& stream = saveStream;
     stream.DoWritePathingSolution(TargetPath.spPath);
-    stream.DoWrite(TargetPath.fPathParameter);
+    stream.DoWrite(TargetPath.fPosition);
 }
 }   // namespace ns_CombatPathingGoalPolicyFollow_SaveGame
 
@@ -1755,7 +1755,7 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager>
 class BSTSmartPointer {
 public:
-    T* pObject;
+    T* pPtr;
 };
 
 // Reads and writes values on pathing streams.  src: f4decomp_symbols.json (BSPathingStream::Trait)
@@ -2065,31 +2065,31 @@ public:
 
 class CombatPathingGoalPolicyFollow {
 public:
-    CombatPathingGoalPolicyFollow() : pSearch(0), unk28(0), unk30(0), unk50(0xffffffffffffffffULL), unk58(0), unk60(0) {}
+    CombatPathingGoalPolicyFollow() : pSearch(0), unk28(0), unk30(0), unk50(0xffffffffffffffffULL), TargetPath_spPath(0), TargetPath_fPosition(0) {}
     void Setup(CombatNavmeshSearch* apSearch);
 
     CombatNavmeshSearch* pSearch;   // 00
-    uint64_t unk08;
+    uint64_t Goal_pNavMesh;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    BSTArray<uint64_t> unk38;
+    BSTArray<uint64_t> GoalLocationArray;
     uint64_t unk50;
-    uint64_t unk58;
-    uint32_t unk60;
+    uint64_t TargetPath_spPath;
+    uint32_t TargetPath_fPosition;
 };
 
 class CombatPathingSearchPolicyStandard {
 public:
-    CombatPathingSearchPolicyStandard() : pSearch(0), unk08(0), unk10(0x10000), unk14(false) {}
+    CombatPathingSearchPolicyStandard() : pSearch(0), pRequest(0), unk10(0x10000), bCanFloat(false) {}
     void Setup(CombatNavmeshSearch* apSearch);
 
     CombatNavmeshSearch* pSearch;   // 00
-    uint64_t unk08;
+    uint64_t pRequest;
     uint32_t unk10;
-    bool unk14;
+    bool bCanFloat;
 };
 
 template <class Base>
@@ -3199,14 +3199,14 @@ public:
 
 template <class T>
 struct NiPointer {
-    __forceinline NiPointer() : object(0) {}
+    __forceinline NiPointer() : pPtr(0) {}
     __forceinline NiPointer& operator=(T* other) {
         if (other) {
             _InterlockedIncrement(&other->refCount);
         }
-        T* old = object;
+        T* old = pPtr;
         if (old != other) {
-            object = other;
+            pPtr = other;
             other = old;
         }
         if (other) {
@@ -3216,7 +3216,7 @@ struct NiPointer {
         }
         return *this;
     }
-    T* object;
+    T* pPtr;
 };
 
 void BSPathingRequest_CopyTo(NiRefObject* request, void* adapter);
@@ -3242,7 +3242,7 @@ public:
 
 CombatPathingRequestAdapter::CombatPathingRequestAdapter(NiRefObject* apRequest) {
     this->request = apRequest;
-    BSPathingRequest_CopyTo(this->request.object, this);
+    BSPathingRequest_CopyTo(this->request.pPtr, this);
 }
 }   // namespace ns_CombatPathingRequestAdapter_ctor_BSPathingRequest
 
@@ -3269,7 +3269,7 @@ public:
     virtual ~CombatPathT();
 
     char pad18[0xd0 - 0x18];
-    RefObject* shared;    // 0xd0
+    RefObject* spRequest;    // 0xd0
 };
 
 template <class Path, class Request, class Destination>
@@ -3277,7 +3277,7 @@ CombatPathT<Path, Request, Destination>::~CombatPathT()
 {
     if (state - 1 <= 3)
         CombatPath_Fail(this);
-    RefObject* object = shared;
+    RefObject* object = spRequest;
     if (object && _InterlockedDecrement(&object->refCount) == 0)
         delete object;
 }
@@ -3301,7 +3301,7 @@ class CombatPathingRequest
 {
 public:
     virtual ~CombatPathingRequest();
-    volatile long refCount;     // 0x08
+    volatile long uiRefCount;     // 0x08
 };
 
 class CombatPath;
@@ -3316,7 +3316,7 @@ public:
     virtual ~CombatPathT();
 
     char pad18[0x28];
-    CombatPathingRequest* shared;   // 0x40
+    CombatPathingRequest* spRequest;   // 0x40
 };
 
 template <class Path, class Request, class Destination>
@@ -3324,8 +3324,8 @@ CombatPathT<Path, Request, Destination>::~CombatPathT()
 {
     if (state - 1 <= 3)
         CombatPath_Fail(this);
-    CombatPathingRequest* object = shared;
-    if (object && _InterlockedDecrement(&object->refCount) == 0)
+    CombatPathingRequest* object = spRequest;
+    if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
         delete object;
 }
 
@@ -3494,24 +3494,24 @@ struct SharedRef {
 };
 
 // The 0xB0-byte request object, reference counted at 0x00.
-struct Request {
-    uint32_t unk00;                 // 0x00  reference count
+struct BSPathingSolution {
+    uint32_t uiRefCount;                 // 0x00  reference count
 };
 
-Request* BSPathingSolution_ctor(void* memory);         // constructs the request in memory
-void BSPathingSolution_dtor(Request* request);         // destroys the request
+BSPathingSolution* BSPathingSolution_ctor(void* memory);         // constructs the request in memory
+void BSPathingSolution_dtor(BSPathingSolution* request);         // destroys the request
 
 // Owning reference to a request; the last one destroys and frees it.
-struct RequestRef {
-    RequestRef(Request* target) : request(target)
+struct BSTSmartPointer_BSPathingSolution {
+    BSTSmartPointer_BSPathingSolution(BSPathingSolution* target) : pPtr(target)
     {
-        if (request)
-            _InterlockedIncrement(reinterpret_cast<long*>(&request->unk00));
+        if (pPtr)
+            _InterlockedIncrement(reinterpret_cast<long*>(&pPtr->uiRefCount));
     }
-    ~RequestRef()
+    ~BSTSmartPointer_BSPathingSolution()
     {
-        Request* held = request;
-        if (held && _InterlockedDecrement(reinterpret_cast<long*>(&held->unk00)) == 0) {
+        BSPathingSolution* held = pPtr;
+        if (held && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             BSPathingSolution_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3519,12 +3519,12 @@ struct RequestRef {
         }
     }
 
-    Request* request;
+    BSPathingSolution* pPtr;
 };
 
 // The object whose first field the request is made for.
-struct Source {
-    CombatPathingRequest* target;       // 0x00
+struct CombatPathRequest {
+    CombatPathingRequest* spRequest;       // 0x00
 };
 
 struct Queue;
@@ -3532,20 +3532,20 @@ struct Queue;
 extern Queue* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 extern Handler* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
-bool BSPathing_BuildPath(Queue* queue, const SharedRef& target, const RequestRef& request);
+bool BSPathing_BuildPath(Queue* queue, const SharedRef& target, const BSTSmartPointer_BSPathingSolution& request);
 bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef& target,
-                   const RequestRef& request);
+                   const BSTSmartPointer_BSPathingSolution& request);
 
 // Builds a new request and passes it, with the source's target, to the queue and then to the handler; true when
 // both accept it.
-bool CombatPathRequest_Build_CombatPathingGoalPolicyFollow(Source* source, void* apPath)
+bool CombatPathRequest_Build_CombatPathingGoalPolicyFollow(CombatPathRequest* source, void* apPath)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    RequestRef request(memory ? BSPathingSolution_ctor(memory) : 0);
-    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
-    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
+    BSTSmartPointer_BSPathingSolution request(memory ? BSPathingSolution_ctor(memory) : 0);
+    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->spRequest, request);
+    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->spRequest, request) : false;
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFollow
 
@@ -3563,18 +3563,18 @@ extern void* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 }
 
-struct Node {
-    long refCount;
+struct BSPathingSolution {
+    long uiRefCount;
 };
 
-struct NodePtr {
-    Node* ptr;
-    NodePtr(Node* p) : ptr(p) {
-        if (ptr) _InterlockedIncrement(&ptr->refCount);
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
+    BSTSmartPointer_BSPathingSolution(BSPathingSolution* p) : pPtr(p) {
+        if (pPtr) _InterlockedIncrement(&pPtr->uiRefCount);
     }
-    ~NodePtr() {
-        Node* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3586,25 +3586,25 @@ struct NodePtr {
 
 struct Ref {
     virtual ~Ref();
-    long refCount;
+    long uiRefCount;
 };
 
 struct RefPtr {
     Ref* ptr;
     RefPtr(Ref* p) : ptr(p) {
-        if (ptr) _InterlockedIncrement(&ptr->refCount);
+        if (ptr) _InterlockedIncrement(&ptr->uiRefCount);
     }
     ~RefPtr() {
         Ref* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
 extern "C" {
-bool BSPathing_BuildPath(void* map, const RefPtr& a, NodePtr* n);
-bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, NodePtr* n);
+bool BSPathing_BuildPath(void* map, const RefPtr& a, BSTSmartPointer_BSPathingSolution* n);
+bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, BSTSmartPointer_BSPathingSolution* n);
 }
 
 // Allocates a tracking node and registers it in both global tables.
@@ -3614,7 +3614,7 @@ bool RegisterTrackingNode(Ref** self, void* apPath) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    NodePtr node(mem ? (Node*)BSPathingSolution_ctor(mem) : 0);
+    BSTSmartPointer_BSPathingSolution node(mem ? (BSPathingSolution*)BSPathingSolution_ctor(mem) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *self, &node);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, *self, &node) : false;
 }
@@ -3634,18 +3634,18 @@ extern void* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 }
 
-struct Node {
-    long refCount;
+struct BSPathingSolution {
+    long uiRefCount;
 };
 
-struct NodePtr {
-    Node* ptr;
-    NodePtr(Node* p) : ptr(p) {
-        if (ptr) _InterlockedIncrement(&ptr->refCount);
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
+    BSTSmartPointer_BSPathingSolution(BSPathingSolution* p) : pPtr(p) {
+        if (pPtr) _InterlockedIncrement(&pPtr->uiRefCount);
     }
-    ~NodePtr() {
-        Node* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3657,25 +3657,25 @@ struct NodePtr {
 
 struct Ref {
     virtual ~Ref();
-    long refCount;
+    long uiRefCount;
 };
 
 struct RefPtr {
     Ref* ptr;
     RefPtr(Ref* p) : ptr(p) {
-        if (ptr) _InterlockedIncrement(&ptr->refCount);
+        if (ptr) _InterlockedIncrement(&ptr->uiRefCount);
     }
     ~RefPtr() {
         Ref* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
 extern "C" {
-bool BSPathing_BuildPath(void* map, const RefPtr& a, NodePtr* n);
-bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, NodePtr* n);
+bool BSPathing_BuildPath(void* map, const RefPtr& a, BSTSmartPointer_BSPathingSolution* n);
+bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, BSTSmartPointer_BSPathingSolution* n);
 }
 
 // Allocates a tracking node and registers it in both global tables.
@@ -3685,7 +3685,7 @@ bool RegisterTrackingNode(Ref** self, void* apPath) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    NodePtr node(mem ? (Node*)BSPathingSolution_ctor(mem) : 0);
+    BSTSmartPointer_BSPathingSolution node(mem ? (BSPathingSolution*)BSPathingSolution_ctor(mem) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *self, &node);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, *self, &node) : false;
 }
@@ -3706,18 +3706,18 @@ extern void* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 }
 
-struct Node {
-    long refCount;
+struct BSPathingSolution {
+    long uiRefCount;
 };
 
-struct NodePtr {
-    Node* ptr;
-    NodePtr(Node* p) : ptr(p) {
-        if (ptr) _InterlockedIncrement(&ptr->refCount);
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
+    BSTSmartPointer_BSPathingSolution(BSPathingSolution* p) : pPtr(p) {
+        if (pPtr) _InterlockedIncrement(&pPtr->uiRefCount);
     }
-    ~NodePtr() {
-        Node* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3737,8 +3737,8 @@ struct Owner {
     PathingRequestFly* sub;
 };
 
-struct OwnerPtr {
-    Owner* ptr;
+struct CombatPathRequestAdapter_PathingRequestFly {
+    Owner* spRequest;
 };
 
 struct RefPtr {
@@ -3755,21 +3755,21 @@ struct RefPtr {
 };
 
 extern "C" {
-bool BSPathing_BuildPath(void* map, const RefPtr& a, NodePtr* n);
-bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, NodePtr* n);
+bool BSPathing_BuildPath(void* map, const RefPtr& a, BSTSmartPointer_BSPathingSolution* n);
+bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, BSTSmartPointer_BSPathingSolution* n);
 }
 
 // Attaches owner sub-reference and registers tracking node in both global tables.
 // src: reasoned name
-bool RegisterOwnerTrackingNode(OwnerPtr* owner, void* apPath) {
-    PathingRequestFly* r = owner->ptr->sub;
+bool RegisterOwnerTrackingNode(CombatPathRequestAdapter_PathingRequestFly* owner, void* apPath) {
+    PathingRequestFly* r = owner->spRequest->sub;
     RefPtr sub(r);
-    BSPathingRequest_CopyTo(owner->ptr, r);
+    BSPathingRequest_CopyTo(owner->spRequest, r);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    NodePtr node(mem ? (Node*)BSPathingSolution_ctor(mem) : 0);
+    BSTSmartPointer_BSPathingSolution node(mem ? (BSPathingSolution*)BSPathingSolution_ctor(mem) : 0);
     bool ok = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, r, &node);
     return ok ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, r, &node) : false;
 }
@@ -3786,35 +3786,35 @@ public:
 };
 
 // Holds a reference to an Unknown_Object.
-class Unknown_Ref {
+class BSTSmartPointer_BSPathingRequest {
 public:
-    Unknown_Ref(PathingRequestFlyAction* object) : object(object)
+    BSTSmartPointer_BSPathingRequest(PathingRequestFlyAction* object) : pPtr(object)
     {
         if (object) {
             _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         }
     }
-    Unknown_Ref(const Unknown_Ref& other) : object(other.object)
+    BSTSmartPointer_BSPathingRequest(const BSTSmartPointer_BSPathingRequest& other) : pPtr(other.pPtr)
     {
-        if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
+        if (pPtr) {
+            _InterlockedIncrement(reinterpret_cast<long*>(&pPtr->uiRefCount));
         }
     }
-    ~Unknown_Ref()
+    ~BSTSmartPointer_BSPathingRequest()
     {
-        PathingRequestFlyAction* held = object;
+        PathingRequestFlyAction* held = pPtr;
         if (held && !_InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount))) {
             delete held;
         }
     }
 
-    PathingRequestFlyAction* object;
+    PathingRequestFlyAction* pPtr;
 };
 
 // A block whose reference count sits at 0x00.
-class Unknown_Data {
+class BSPathingSolution {
 public:
-    int unk00;
+    int uiRefCount;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3829,28 +3829,28 @@ inline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-Unknown_Data* BSPathingSolution_ctor(void* memory);
-void BSPathingSolution_dtor(Unknown_Data* data);
+BSPathingSolution* BSPathingSolution_ctor(void* memory);
+void BSPathingSolution_dtor(BSPathingSolution* data);
 
 // Holds a reference to an Unknown_Data.
-class Unknown_DataRef {
+class BSTSmartPointer_BSPathingSolution {
 public:
-    explicit Unknown_DataRef(Unknown_Data* data) : data(data)
+    explicit BSTSmartPointer_BSPathingSolution(BSPathingSolution* data) : pPtr(data)
     {
         if (data) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&data->unk00));
+            _InterlockedIncrement(reinterpret_cast<long*>(&data->uiRefCount));
         }
     }
-    ~Unknown_DataRef()
+    ~BSTSmartPointer_BSPathingSolution()
     {
-        Unknown_Data* held = data;
-        if (held && !_InterlockedDecrement(reinterpret_cast<long*>(&held->unk00))) {
+        BSPathingSolution* held = pPtr;
+        if (held && !_InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount))) {
             BSPathingSolution_dtor(held);
             GetMemoryManager().Deallocate(held, false);
         }
     }
 
-    Unknown_Data* data;
+    BSPathingSolution* pPtr;
 };
 
 class Unknown_Arg;
@@ -3861,47 +3861,47 @@ public:
     void* unk08;
     void* unk10;
     void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
+    void* Start_Location_pNavMesh;
+    void* Start_Location_pNavMeshes;
+    void* Start_Location_spCell;
     void* unk38;
     void* unk40;
     void* unk48;
     void* unk50;
     void* unk58;
     void* unk60;
-    void* unk68;
-    void* unk70;
-    void* unk78;
+    void* Goal_Location_pNavMesh;
+    void* Goal_Location_pNavMeshes;
+    void* Goal_Location_spCell;
     void* unk80;
     void* unk88;
     void* unk90;
-    void* unk98;
+    void* Restrictions_spAvoidNodeArray;
     void* unka0;
     void* unka8;
     void* unkb0;
     void* unkb8;
     void* unkc0;
     void* unkc8;
-    void* unkd0;
+    void* ActorAttributes_spLockData;
     void* unkd8;
     void* unke0;
     void* unke8;
     void* unkf0;
     void* unkf8;
-    void* unk100;
+    void* spDefaultParameters;
     void* unk108;
     void* unk110;
     void* unk118;
-    void* unk120;
+    void* OptionalStartArray_pBuffer;
     void* unk128;
     void* unk130;
     void* unk138;
     void* unk140;
     void* unk148;
     void* unk150;
-    void* unk158;
-    void* unk160;
+    void* spSearchArea;
+    void* spUpdatingPath;
     PathingRequestFlyAction* unk168;
 };
 
@@ -3911,24 +3911,24 @@ class UnknownCopy;
 extern UnknownCopy* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
 void BSPathingRequest_CopyTo(Unknown_Source* source, PathingRequestFlyAction* object);
-bool BSPathing_BuildPath(LocalUnknown* manager, const Unknown_Ref& ref, Unknown_DataRef* data);
-bool CombatPathManager_SetPath(UnknownCopy* owner, Unknown_Arg* arg, const Unknown_Ref& ref, Unknown_DataRef* data);
+bool BSPathing_BuildPath(LocalUnknown* manager, const BSTSmartPointer_BSPathingRequest& ref, BSTSmartPointer_BSPathingSolution* data);
+bool CombatPathManager_SetPath(UnknownCopy* owner, Unknown_Arg* arg, const BSTSmartPointer_BSPathingRequest& ref, BSTSmartPointer_BSPathingSolution* data);
 
-class Unknown {
+class CombatPathRequestAdapter_PathingRequestFlyAction {
 public:
-    Unknown_Source* unk00;
+    Unknown_Source* spRequest;
 
     bool CombatPathRequestAdapter_PathingRequestFlyAction_Build(Unknown_Arg* arg);
 };
 
-bool Unknown::CombatPathRequestAdapter_PathingRequestFlyAction_Build(Unknown_Arg* apPath)
+bool CombatPathRequestAdapter_PathingRequestFlyAction::CombatPathRequestAdapter_PathingRequestFlyAction_Build(Unknown_Arg* apPath)
 {
-    Unknown_Ref object(unk00->unk168);
-    BSPathingRequest_CopyTo(unk00, object.object);
+    BSTSmartPointer_BSPathingRequest object(spRequest->unk168);
+    BSPathingRequest_CopyTo(spRequest, object.pPtr);
     void* memory = GetMemoryManager().Allocate(0xb0, 0, false);
-    Unknown_DataRef sppath(memory ? BSPathingSolution_ctor(memory) : nullptr);
-    bool added = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, Unknown_Ref(object), &sppath);
-    return added ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, object.object, &sppath) : false;
+    BSTSmartPointer_BSPathingSolution sppath(memory ? BSPathingSolution_ctor(memory) : nullptr);
+    bool added = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, BSTSmartPointer_BSPathingRequest(object), &sppath);
+    return added ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, object.pPtr, &sppath) : false;
 }
 }   // namespace ns_CombatPathRequestAdapter_PathingRequestFlyAction_Build
 
@@ -3947,18 +3947,18 @@ extern void* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 }
 
-struct Node {
-    long refCount;
+struct BSPathingSolution {
+    long uiRefCount;
 };
 
-struct NodePtr {
-    Node* ptr;
-    NodePtr(Node* p) : ptr(p) {
-        if (ptr) _InterlockedIncrement(&ptr->refCount);
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
+    BSTSmartPointer_BSPathingSolution(BSPathingSolution* p) : pPtr(p) {
+        if (pPtr) _InterlockedIncrement(&pPtr->uiRefCount);
     }
-    ~NodePtr() {
-        Node* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3978,8 +3978,8 @@ struct Owner {
     PathingRequestFlyHover* sub;
 };
 
-struct OwnerPtr {
-    Owner* ptr;
+struct CombatPathRequestAdapter_PathingRequestFlyHover {
+    Owner* spRequest;
 };
 
 struct RefPtr {
@@ -3996,21 +3996,21 @@ struct RefPtr {
 };
 
 extern "C" {
-bool BSPathing_BuildPath(void* map, const RefPtr& a, NodePtr* n);
-bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, NodePtr* n);
+bool BSPathing_BuildPath(void* map, const RefPtr& a, BSTSmartPointer_BSPathingSolution* n);
+bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, BSTSmartPointer_BSPathingSolution* n);
 }
 
 // Attaches owner sub-reference and registers tracking node in both global tables.
 // src: reasoned name
-bool RegisterOwnerTrackingNode(OwnerPtr* owner, void* apPath) {
-    PathingRequestFlyHover* r = owner->ptr->sub;
+bool RegisterOwnerTrackingNode(CombatPathRequestAdapter_PathingRequestFlyHover* owner, void* apPath) {
+    PathingRequestFlyHover* r = owner->spRequest->sub;
     RefPtr sub(r);
-    BSPathingRequest_CopyTo(owner->ptr, r);
+    BSPathingRequest_CopyTo(owner->spRequest, r);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    NodePtr node(mem ? (Node*)BSPathingSolution_ctor(mem) : 0);
+    BSTSmartPointer_BSPathingSolution node(mem ? (BSPathingSolution*)BSPathingSolution_ctor(mem) : 0);
     bool ok = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, r, &node);
     return ok ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, r, &node) : false;
 }
@@ -4031,18 +4031,18 @@ extern void* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 }
 
-struct Node {
-    long refCount;
+struct BSPathingSolution {
+    long uiRefCount;
 };
 
-struct NodePtr {
-    Node* ptr;
-    NodePtr(Node* p) : ptr(p) {
-        if (ptr) _InterlockedIncrement(&ptr->refCount);
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
+    BSTSmartPointer_BSPathingSolution(BSPathingSolution* p) : pPtr(p) {
+        if (pPtr) _InterlockedIncrement(&pPtr->uiRefCount);
     }
-    ~NodePtr() {
-        Node* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4062,8 +4062,8 @@ struct Owner {
     PathingRequestFlyLand* sub;
 };
 
-struct OwnerPtr {
-    Owner* ptr;
+struct CombatPathRequestAdapter_PathingRequestFlyLand {
+    Owner* spRequest;
 };
 
 struct RefPtr {
@@ -4080,21 +4080,21 @@ struct RefPtr {
 };
 
 extern "C" {
-bool BSPathing_BuildPath(void* map, const RefPtr& a, NodePtr* n);
-bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, NodePtr* n);
+bool BSPathing_BuildPath(void* map, const RefPtr& a, BSTSmartPointer_BSPathingSolution* n);
+bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, BSTSmartPointer_BSPathingSolution* n);
 }
 
 // Attaches owner sub-reference and registers tracking node in both global tables.
 // src: reasoned name
-bool RegisterOwnerTrackingNode(OwnerPtr* owner, void* apPath) {
-    PathingRequestFlyLand* r = owner->ptr->sub;
+bool RegisterOwnerTrackingNode(CombatPathRequestAdapter_PathingRequestFlyLand* owner, void* apPath) {
+    PathingRequestFlyLand* r = owner->spRequest->sub;
     RefPtr sub(r);
-    BSPathingRequest_CopyTo(owner->ptr, r);
+    BSPathingRequest_CopyTo(owner->spRequest, r);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    NodePtr node(mem ? (Node*)BSPathingSolution_ctor(mem) : 0);
+    BSTSmartPointer_BSPathingSolution node(mem ? (BSPathingSolution*)BSPathingSolution_ctor(mem) : 0);
     bool ok = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, r, &node);
     return ok ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, r, &node) : false;
 }
@@ -4115,18 +4115,18 @@ extern void* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 }
 
-struct Node {
-    long refCount;
+struct BSPathingSolution {
+    long uiRefCount;
 };
 
-struct NodePtr {
-    Node* ptr;
-    NodePtr(Node* p) : ptr(p) {
-        if (ptr) _InterlockedIncrement(&ptr->refCount);
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
+    BSTSmartPointer_BSPathingSolution(BSPathingSolution* p) : pPtr(p) {
+        if (pPtr) _InterlockedIncrement(&pPtr->uiRefCount);
     }
-    ~NodePtr() {
-        Node* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4146,8 +4146,8 @@ struct Owner {
     PathingRequestFlyOrbit* sub;
 };
 
-struct OwnerPtr {
-    Owner* ptr;
+struct CombatPathRequestAdapter_PathingRequestFlyOrbit {
+    Owner* spRequest;
 };
 
 struct RefPtr {
@@ -4164,21 +4164,21 @@ struct RefPtr {
 };
 
 extern "C" {
-bool BSPathing_BuildPath(void* map, const RefPtr& a, NodePtr* n);
-bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, NodePtr* n);
+bool BSPathing_BuildPath(void* map, const RefPtr& a, BSTSmartPointer_BSPathingSolution* n);
+bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, BSTSmartPointer_BSPathingSolution* n);
 }
 
 // Attaches owner sub-reference and registers tracking node in both global tables.
 // src: reasoned name
-bool RegisterOwnerTrackingNode(OwnerPtr* owner, void* apPath) {
-    PathingRequestFlyOrbit* r = owner->ptr->sub;
+bool RegisterOwnerTrackingNode(CombatPathRequestAdapter_PathingRequestFlyOrbit* owner, void* apPath) {
+    PathingRequestFlyOrbit* r = owner->spRequest->sub;
     RefPtr sub(r);
-    BSPathingRequest_CopyTo(owner->ptr, r);
+    BSPathingRequest_CopyTo(owner->spRequest, r);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    NodePtr node(mem ? (Node*)BSPathingSolution_ctor(mem) : 0);
+    BSTSmartPointer_BSPathingSolution node(mem ? (BSPathingSolution*)BSPathingSolution_ctor(mem) : 0);
     bool ok = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, r, &node);
     return ok ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, r, &node) : false;
 }
@@ -4192,19 +4192,19 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, size_t flags);
 
-struct SharedObject {
-    int refCount;
+struct BSPathingSolution {
+    int uiRefCount;
     void Release() {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&refCount)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0) {
             Destroy();
         }
     }
     void Destroy();
 };
 
-void BSPathingSolution_dtor(SharedObject* object);
+void BSPathingSolution_dtor(BSPathingSolution* object);
 
-inline void SharedObject::Destroy()
+inline void BSPathingSolution::Destroy()
 {
     BSPathingSolution_dtor(this);
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4213,11 +4213,11 @@ inline void SharedObject::Destroy()
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
 }
 
-struct SharedPointer {
-    SharedObject* object;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
     void Release() {
-        if (object) {
-            object->Release();
+        if (pPtr) {
+            pPtr->Release();
         }
     }
 };
@@ -4255,9 +4255,9 @@ struct Owner {
 };
 
 int CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow();
-bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& pointer, SharedPointer& shared);
+bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& pointer, BSTSmartPointer_BSPathingSolution& shared);
 
-bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFollow(Owner* owner, const CountedPointer& aspRequest, SharedPointer& aspRetSolution)
+bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFollow(Owner* owner, const CountedPointer& aspRequest, BSTSmartPointer_BSPathingSolution& aspRetSolution)
 {
     bool result;
     if (aspRequest.object && aspRequest.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow()) {
@@ -4279,19 +4279,19 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, size_t flags);
 
-struct SharedObject {
-    int refCount;
+struct BSPathingSolution {
+    int uiRefCount;
     void Release() {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&refCount)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0) {
             Destroy();
         }
     }
     void Destroy();
 };
 
-void BSPathingSolution_dtor(SharedObject* object);
+void BSPathingSolution_dtor(BSPathingSolution* object);
 
-inline void SharedObject::Destroy()
+inline void BSPathingSolution::Destroy()
 {
     BSPathingSolution_dtor(this);
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4300,11 +4300,11 @@ inline void SharedObject::Destroy()
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
 }
 
-struct SharedPointer {
-    SharedObject* object;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
     void Release() {
-        if (object) {
-            object->Release();
+        if (pPtr) {
+            pPtr->Release();
         }
     }
 };
@@ -4342,9 +4342,9 @@ struct Owner {
 };
 
 int CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyRetreat();
-bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& pointer, SharedPointer& shared);
+bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& pointer, BSTSmartPointer_BSPathingSolution& shared);
 
-bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyRetreat(Owner* owner, const CountedPointer& aspRequest, SharedPointer& aspRetSolution)
+bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyRetreat(Owner* owner, const CountedPointer& aspRequest, BSTSmartPointer_BSPathingSolution& aspRetSolution)
 {
     bool result;
     if (aspRequest.object && aspRequest.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyRetreat()) {
@@ -4447,9 +4447,9 @@ struct Context { int previous;Context(int value):previous(etMemContextS){etMemCo
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 struct Allocated{static void* operator new(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}};
 struct Inner_PathingRequestFlyLand_ctor:Allocated{char fields[0x180];Inner_PathingRequestFlyLand_ctor();};
-struct CombatPathingRequestAdapter:Allocated{virtual ~CombatPathingRequestAdapter();long count;char fields[0x164];CombatPathingRequestAdapter(Inner_PathingRequestFlyLand_ctor*);};
-struct Owner{CombatPathingRequestAdapter* value;CombatPathingRequestAdapter* CombatPathRequestAdapter_PathingRequestFlyLand_CreateRequest();};
-CombatPathingRequestAdapter* Owner::CombatPathRequestAdapter_PathingRequestFlyLand_CreateRequest(){CombatPathingRequestAdapter* created=new CombatPathingRequestAdapter(new Inner_PathingRequestFlyLand_ctor);CombatPathingRequestAdapter* old=value;if(created!=old){if(created)_InterlockedIncrement(&created->count);value=created;if(old&&!_InterlockedDecrement(&old->count))delete old;}return value;}
+struct CombatPathingRequestAdapter:Allocated{virtual ~CombatPathingRequestAdapter();long uiRefCount;char fields[0x164];CombatPathingRequestAdapter(Inner_PathingRequestFlyLand_ctor*);};
+struct CombatPathRequestAdapter_PathingRequestFlyLand{CombatPathingRequestAdapter* spRequest;CombatPathingRequestAdapter* CombatPathRequestAdapter_PathingRequestFlyLand_CreateRequest();};
+CombatPathingRequestAdapter* CombatPathRequestAdapter_PathingRequestFlyLand::CombatPathRequestAdapter_PathingRequestFlyLand_CreateRequest(){CombatPathingRequestAdapter* created=new CombatPathingRequestAdapter(new Inner_PathingRequestFlyLand_ctor);CombatPathingRequestAdapter* old=spRequest;if(created!=old){if(created)_InterlockedIncrement(&created->uiRefCount);spRequest=created;if(old&&!_InterlockedDecrement(&old->uiRefCount))delete old;}return spRequest;}
 }   // namespace ns_CombatPathRequestAdapter_PathingRequestFlyLand_CreateRequest
 
 // @f4 0x14122c7e0  game/ai/combat/CombatPath.inl:185
@@ -4517,17 +4517,17 @@ struct Source
 extern void PathingStreamLoadGame_ctor(Source* source);
 extern void PathingStreamLoadGame_dtor(Source* source);
 
-struct SourceScope
+struct PathingStreamLoadGame
 {
     Source source;
-    SourceScope() { PathingStreamLoadGame_ctor(&source); }
-    ~SourceScope() { PathingStreamLoadGame_dtor(&source); }
+    PathingStreamLoadGame() { PathingStreamLoadGame_ctor(&source); }
+    ~PathingStreamLoadGame() { PathingStreamLoadGame_dtor(&source); }
 };
 
 // Fetches a reference-counted object from a temporary source and stores it in a smart pointer.
 void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFollow(RefPtr* destination)
 {
-    SourceScope stream;
+    PathingStreamLoadGame stream;
     RefPtr fetched;
     stream.source.vtable->fetch(&stream.source, &fetched);
     *destination = fetched;
@@ -4600,17 +4600,17 @@ struct Source
 extern void PathingStreamLoadGame_ctor(Source* source);
 extern void PathingStreamLoadGame_dtor(Source* source);
 
-struct SourceScope
+struct PathingStreamLoadGame
 {
     Source source;
-    SourceScope() { PathingStreamLoadGame_ctor(&source); }
-    ~SourceScope() { PathingStreamLoadGame_dtor(&source); }
+    PathingStreamLoadGame() { PathingStreamLoadGame_ctor(&source); }
+    ~PathingStreamLoadGame() { PathingStreamLoadGame_dtor(&source); }
 };
 
 // Fetches a reference-counted object from a temporary source and stores it in a smart pointer.
 void CombatPathRequest_CombatPathingRequestStandard_LoadGame(RefPtr* destination)
 {
-    SourceScope stream;
+    PathingStreamLoadGame stream;
     RefPtr fetched;
     stream.source.vtable->fetch(&stream.source, &fetched);
     *destination = fetched;
@@ -4644,46 +4644,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -4691,17 +4691,17 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0xb8];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t padbc[0x14];
     uint64_t subObj;
     uint8_t padd8[0x38];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
 
     void SaveGame(void* stream);
 };
@@ -4713,12 +4713,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatSharedPathT_CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationActor_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -4751,46 +4751,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -4798,15 +4798,15 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0xb8];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t padbc[0x14];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
     uint64_t subObj;
 
     void SaveGame(void* stream);
@@ -4819,12 +4819,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatSharedPathT_CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -4857,46 +4857,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -4904,17 +4904,17 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0xb8];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t padbc[0x14];
     uint64_t subObj;
     uint8_t padd8[0x30];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
 
     void SaveGame(void* stream);
 };
@@ -4926,12 +4926,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatSharedPathT_CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationRef_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -4964,46 +4964,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -5011,15 +5011,15 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0xb8];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t padbc[0x14];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
     uint64_t subObj;
 
     void SaveGame(void* stream);
@@ -5032,12 +5032,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatSharedPathT_CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationLocations_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -5070,46 +5070,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -5117,17 +5117,17 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0xb8];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t padbc[0x14];
     uint64_t subObj;
     uint8_t padd8[0x48];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
 
     void SaveGame(void* stream);
 };
@@ -5139,12 +5139,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatSharedPathT_CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationRefs_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -5177,46 +5177,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -5224,15 +5224,15 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0xb8];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t padbc[0x14];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
     uint64_t subObj;
 
     void SaveGame(void* stream);
@@ -5245,12 +5245,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatSharedPathT_CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -5283,46 +5283,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -5330,17 +5330,17 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0xb8];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t padbc[0x14];
     uint64_t subObj;
     uint8_t padd8[0x38];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
 
     void SaveGame(void* stream);
 };
@@ -5352,12 +5352,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatSharedPathT_CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationActor_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -5390,46 +5390,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -5437,15 +5437,15 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0xb8];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t padbc[0x14];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
     uint64_t subObj;
 
     void SaveGame(void* stream);
@@ -5458,12 +5458,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatSharedPathT_CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -5496,46 +5496,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -5543,17 +5543,17 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0xb8];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t padbc[0x14];
     uint64_t subObj;
     uint8_t padd8[0x30];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
 
     void SaveGame(void* stream);
 };
@@ -5565,12 +5565,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatSharedPathT_CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationRef_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -5603,46 +5603,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -5650,15 +5650,15 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0xb8];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t padbc[0x14];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
     uint64_t subObj;
 
     void SaveGame(void* stream);
@@ -5671,12 +5671,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatSharedPathT_CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -5709,46 +5709,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -5756,17 +5756,17 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x80];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t pad84[0x14];
     uint64_t subObj;
     uint8_t pada0[0x38];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
 
     void SaveGame(void* stream);
 };
@@ -5778,12 +5778,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatSharedPathT_CombatPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationActor_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -5816,46 +5816,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -5863,15 +5863,15 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x80];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t pad84[0x14];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
     uint64_t subObj;
 
     void SaveGame(void* stream);
@@ -5884,12 +5884,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatSharedPathT_CombatPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -5922,46 +5922,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -5969,17 +5969,17 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x80];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t pad84[0x14];
     uint64_t subObj;
     uint8_t pada0[0x30];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
 
     void SaveGame(void* stream);
 };
@@ -5991,12 +5991,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatSharedPathT_CombatPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationRef_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -6029,46 +6029,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -6076,15 +6076,15 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x80];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t pad84[0x14];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
     uint64_t subObj;
 
     void SaveGame(void* stream);
@@ -6097,12 +6097,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatSharedPathT_CombatPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationLocations_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -6135,46 +6135,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -6182,17 +6182,17 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x80];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t pad84[0x14];
     uint64_t subObj;
     uint8_t pada0[0x48];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
 
     void SaveGame(void* stream);
 };
@@ -6204,12 +6204,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatSharedPathT_CombatPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationRefs_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -6242,46 +6242,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -6289,15 +6289,15 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x80];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t pad84[0x14];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
     uint64_t subObj;
 
     void SaveGame(void* stream);
@@ -6310,12 +6310,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatSharedPathT_CombatPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -6348,46 +6348,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -6395,17 +6395,17 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x80];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t pad84[0x14];
     uint64_t subObj;
     uint8_t pada0[0x38];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
 
     void SaveGame(void* stream);
 };
@@ -6417,12 +6417,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatSharedPathT_CombatPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationActor_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -6455,46 +6455,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -6502,15 +6502,15 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x80];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t pad84[0x14];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
     uint64_t subObj;
 
     void SaveGame(void* stream);
@@ -6523,12 +6523,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatSharedPathT_CombatPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -6561,46 +6561,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -6608,17 +6608,17 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x80];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t pad84[0x14];
     uint64_t subObj;
     uint8_t pada0[0x30];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
 
     void SaveGame(void* stream);
 };
@@ -6630,12 +6630,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatSharedPathT_CombatPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationRef_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -6668,46 +6668,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -6715,15 +6715,15 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x80];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t pad84[0x14];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
     uint64_t subObj;
 
     void SaveGame(void* stream);
@@ -6736,12 +6736,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatSharedPathT_CombatPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -6774,46 +6774,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -6821,17 +6821,17 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x40];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t pad44[0x34];
     uint64_t subObj;
     uint8_t pad80[0x38];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
 
     void SaveGame(void* stream);
 };
@@ -6843,12 +6843,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationActor_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -6881,46 +6881,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -6928,15 +6928,15 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x40];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t pad44[0x34];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
     uint64_t subObj;
 
     void SaveGame(void* stream);
@@ -6949,12 +6949,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -6987,46 +6987,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -7034,17 +7034,17 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x40];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t pad44[0x34];
     uint64_t subObj;
     uint8_t pad80[0x30];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
 
     void SaveGame(void* stream);
 };
@@ -7056,12 +7056,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationRef_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -7094,46 +7094,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -7141,15 +7141,15 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x40];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t pad44[0x34];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
     uint64_t subObj;
 
     void SaveGame(void* stream);
@@ -7162,12 +7162,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationLocations_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -7200,46 +7200,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -7247,17 +7247,17 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x40];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t pad44[0x34];
     uint64_t subObj;
     uint8_t pad80[0x48];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
 
     void SaveGame(void* stream);
 };
@@ -7269,12 +7269,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationRefs_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -7307,46 +7307,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -7354,15 +7354,15 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x40];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t pad44[0x34];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
     uint64_t subObj;
 
     void SaveGame(void* stream);
@@ -7375,12 +7375,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -7413,46 +7413,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -7460,17 +7460,17 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x40];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t pad44[0x34];
     uint64_t subObj;
     uint8_t pad80[0x38];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
 
     void SaveGame(void* stream);
 };
@@ -7482,12 +7482,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationActor_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -7520,46 +7520,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -7567,15 +7567,15 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x40];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t pad44[0x34];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
     uint64_t subObj;
 
     void SaveGame(void* stream);
@@ -7588,12 +7588,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -7626,46 +7626,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -7673,17 +7673,17 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x40];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t pad44[0x34];
     uint64_t subObj;
     uint8_t pad80[0x30];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
 
     void SaveGame(void* stream);
 };
@@ -7695,12 +7695,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationRef_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -7733,46 +7733,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -7780,15 +7780,15 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x40];
-    uint32_t state;
+    uint32_t eInternalState;
     uint8_t pad44[0x34];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
     uint64_t subObj;
 
     void SaveGame(void* stream);
@@ -7801,12 +7801,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eInternalState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -7839,46 +7839,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -7886,15 +7886,15 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x14];
-    uint32_t state;
+    uint32_t eState;
     uint8_t pad18[0x28];
-    SmartPtr1 ptr40;
+    BSTSmartPointer_CombatPathingRequest spRequest;
     uint8_t sub48[8];
 
     void SaveGame(void* stream);
@@ -7907,12 +7907,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptr40);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationLocation_SaveGame(sub48, apSaveGameBuffer);
-    if (state == 8) {
+    if (eState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -7945,46 +7945,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -7992,17 +7992,17 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x14];
-    uint32_t state;
+    uint32_t eState;
     uint8_t pad18[0x28];
     uint64_t subObj;
     uint8_t pad48[0x30];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
 
     void SaveGame(void* stream);
 };
@@ -8014,12 +8014,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationRef_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -8052,46 +8052,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -8099,15 +8099,15 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x14];
-    uint32_t state;
+    uint32_t eState;
     uint8_t pad18[0x28];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
     uint64_t subObj;
 
     void SaveGame(void* stream);
@@ -8120,12 +8120,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationLocations_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -8158,46 +8158,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -8205,17 +8205,17 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x14];
-    uint32_t state;
+    uint32_t eState;
     uint8_t pad18[0x28];
     uint64_t subObj;
     uint8_t pad48[0x48];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
 
     void SaveGame(void* stream);
 };
@@ -8227,12 +8227,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationRefs_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -8265,46 +8265,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -8312,15 +8312,15 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x14];
-    uint32_t state;
+    uint32_t eState;
     uint8_t pad18[0x28];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
     uint64_t subObj;
 
     void SaveGame(void* stream);
@@ -8333,12 +8333,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -8371,46 +8371,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -8418,17 +8418,17 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x14];
-    uint32_t state;
+    uint32_t eState;
     uint8_t pad18[0x28];
     uint64_t subObj;
     uint8_t pad48[0x38];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
 
     void SaveGame(void* stream);
 };
@@ -8440,12 +8440,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationActor_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -8478,46 +8478,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -8525,15 +8525,15 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x14];
-    uint32_t state;
+    uint32_t eState;
     uint8_t pad18[0x28];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
     uint64_t subObj;
 
     void SaveGame(void* stream);
@@ -8546,12 +8546,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -8584,46 +8584,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -8631,17 +8631,17 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x14];
-    uint32_t state;
+    uint32_t eState;
     uint8_t pad18[0x28];
     uint64_t subObj;
     uint8_t pad48[0x30];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
 
     void SaveGame(void* stream);
 };
@@ -8653,12 +8653,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationRef_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -8691,46 +8691,46 @@ static inline void* GetMemMgr()
 
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr1 {
-    CombatPathingRequest* ptr;
+struct BSTSmartPointer_CombatPathingRequest {
+    CombatPathingRequest* pPtr;
 
-    SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+    BSTSmartPointer_CombatPathingRequest(const BSTSmartPointer_CombatPathingRequest& other) : pPtr(other.pPtr) {
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
 
-    ~SmartPtr1() {
-        CombatPathingRequest* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_CombatPathingRequest() {
+        CombatPathingRequest* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
 };
 
-struct RefObj2 {
-    volatile long refCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SmartPtr2 {
-    RefObj2* ptr;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SmartPtr2() : ptr(NULL) {}
+    BSTSmartPointer_BSPathingSolution() : pPtr(NULL) {}
 
-    ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+    ~BSTSmartPointer_BSPathingSolution() {
+        BSPathingSolution* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             BSPathingSolution_dtor(p);
             MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };
 
-typedef void (*WritePtr1Fn)(void* self, const SmartPtr1& ptr);
-typedef void (*WritePtr2Fn)(void* self, SmartPtr2* ptr);
+typedef void (*WritePtr1Fn)(void* self, const BSTSmartPointer_CombatPathingRequest& ptr);
+typedef void (*WritePtr2Fn)(void* self, BSTSmartPointer_BSPathingSolution* ptr);
 
 struct SaveStream {
     void** vftable;
@@ -8738,15 +8738,15 @@ struct SaveStream {
 
     SaveStream(void* stream) { PathingStreamSaveGame_ctor(this, stream); }
     ~SaveStream() { PathingStreamSaveGame_dtor(this); }
-    void WritePtr1(const SmartPtr1& p) { ((WritePtr1Fn)vftable[12])(this, SmartPtr1(p)); }
-    void WritePtr2(SmartPtr2* p) { ((WritePtr2Fn)vftable[13])(this, p); }
+    void WritePtr1(const BSTSmartPointer_CombatPathingRequest& p) { ((WritePtr1Fn)vftable[12])(this, BSTSmartPointer_CombatPathingRequest(p)); }
+    void WritePtr2(BSTSmartPointer_BSPathingSolution* p) { ((WritePtr2Fn)vftable[13])(this, p); }
 };
 
 struct CombatPathT {
     uint8_t pad00[0x14];
-    uint32_t state;
+    uint32_t eState;
     uint8_t pad18[0x28];
-    SmartPtr1 ptrObj;
+    BSTSmartPointer_CombatPathingRequest spRequest;
     uint64_t subObj;
 
     void SaveGame(void* stream);
@@ -8759,12 +8759,12 @@ void CombatPathT::SaveGame(void* apSaveGameBuffer)
     CombatPath_SaveGame(this, apSaveGameBuffer);
     {
         SaveStream s1(apSaveGameBuffer);
-        s1.WritePtr1(ptrObj);
+        s1.WritePtr1(spRequest);
     }
     CombatPathDestinationLocation_SaveGame(&subObj, apSaveGameBuffer);
-    if (state == 8) {
+    if (eState == 8) {
         SaveStream stream(apSaveGameBuffer);
-        SmartPtr2 sppath;
+        BSTSmartPointer_BSPathingSolution sppath;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.WritePtr2(&sppath);
     }
@@ -10227,9 +10227,9 @@ template <class T>
 class NiPointer
 {
 public:
-    NiPointer() : pObject(0) {}
+    NiPointer() : m_pObject(0) {}
 
-    T* pObject;
+    T* m_pObject;
 };
 
 // src: PC_PDB_2019 0x140023740 (BSUntypedPointerHandle)
@@ -10268,11 +10268,11 @@ public:
     }
     ~CombatHandlePtrProxy()
     {
-        if (spObject.pObject)
-            spObject.pObject->kHandleRef.DecRefCount();
+        if (spObject.m_pObject)
+            spObject.m_pObject->kHandleRef.DecRefCount();
     }
     // src: reasoned name (the looked-up object, or null when the handle no longer resolves)
-    T* GetObjectPtr() const { return spObject.pObject; }
+    T* GetObjectPtr() const { return spObject.m_pObject; }
 
     NiPointer<T> spObject;
     T* pObject;

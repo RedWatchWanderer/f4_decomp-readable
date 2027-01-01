@@ -14,28 +14,28 @@ public:
     template <class T>
     T* Allocate()
     {
-        uint32_t newSize = size + ((sizeof(T) + 3) & ~3u);
+        uint32_t newSize = uiSize + ((sizeof(T) + 3) & ~3u);
         CheckBuffer(newSize);
-        uint32_t offset = size;
-        size = newSize;
-        return new (buffer + offset) T;
+        uint32_t offset = uiSize;
+        uiSize = newSize;
+        return new (pBuffer + offset) T;
     }
 
-    uint8_t* buffer;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* pBuffer;
+    uint32_t uiBufferSize;
+    uint32_t uiSize;
 };
 
 // One running behavior tree.  src: RTTI
 class CombatBehaviorThread {
 public:
-    CombatBehaviorStack stack;
+    CombatBehaviorStack Stack;
     uint8_t pad010[0x110];
     // Stack offset of the current node's object.  src: reasoned
-    uint32_t objectOffset;
+    uint32_t uiStackPosition;
 
     template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
+    T* GetObject() { return reinterpret_cast<T*>(Stack.pBuffer + uiStackPosition); }
 };
 
 // src: RTTI (class key)
@@ -68,6 +68,6 @@ public:
 template <>
 void CombatBehaviorTreeNodeObjectBase<CombatBehaviorReturnToCombatArea>::LoadGame(CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    apThread->stack.Allocate<CombatBehaviorReturnToCombatArea>();
+    apThread->Stack.Allocate<CombatBehaviorReturnToCombatArea>();
     apThread->GetObject<CombatBehaviorReturnToCombatArea>()->LoadGame(apLoadGameBuffer);
 }

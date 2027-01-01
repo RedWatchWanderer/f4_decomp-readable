@@ -336,13 +336,13 @@ public:
 
     uint64_t unk00;
     uint64_t pICamera;
-    BSSpinLock treeLock;    // src: reasoned name
-    BSSpinLock leafLock;    // src: reasoned name
-    BSTArray<NiPointer<BSTreeNode>, BSTArrayHeapAllocator> trees;      // src: reasoned name
+    BSSpinLock kSkinnedLock;    // src: reasoned name
+    BSSpinLock kTreeLock;    // src: reasoned name
+    BSTArray<NiPointer<BSTreeNode>, BSTArrayHeapAllocator> kSkinnedTreeList;      // src: reasoned name
     uint64_t kSortedVisibleTreeA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
-    BSTArray<NiPointer<BSLeafAnimNode>, BSTArrayHeapAllocator> leaves;  // src: reasoned name
+    BSTArray<NiPointer<BSLeafAnimNode>, BSTArrayHeapAllocator> kTreeList;  // src: reasoned name
 };
 
 // src: PC_PDB_2019 0x1406957c0
@@ -350,12 +350,12 @@ void BSTreeManager::RemoveTree(NiAVObject* apObj)
 {
     if (apObj && apObj->GetRTTI() == &BSTreeNode_ms_RTTI)
     {
-        BSAutoLock<BSSpinLock> locker(treeLock);
-        for (uint32_t i = 0; i < trees.size; ++i)
+        BSAutoLock<BSSpinLock> locker(kSkinnedLock);
+        for (uint32_t i = 0; i < kSkinnedTreeList.size; ++i)
         {
-            if (static_cast<NiPointer<BSTreeNode>*>(trees.data)[i].m_pObject == apObj)
+            if (static_cast<NiPointer<BSTreeNode>*>(kSkinnedTreeList.data)[i].m_pObject == apObj)
             {
-                trees.Remove(i, 1);
+                kSkinnedTreeList.Remove(i, 1);
                 BSTreeNode* node = static_cast<BSTreeNode*>(apObj);
                 Unknown_Model* model = node->instance ? static_cast<Unknown_Model*>(node->instance->model) : 0;
                 if (model)
@@ -373,14 +373,14 @@ void BSTreeManager::RemoveTree(NiAVObject* apObj)
     }
     else
     {
-        BSAutoLock<BSSpinLock> locker(leafLock);
+        BSAutoLock<BSSpinLock> locker(kTreeLock);
         if (apObj)
         {
-            for (uint32_t i = 0; i < leaves.size; ++i)
+            for (uint32_t i = 0; i < kTreeList.size; ++i)
             {
-                if (static_cast<NiPointer<BSLeafAnimNode>*>(leaves.data)[i].m_pObject == apObj)
+                if (static_cast<NiPointer<BSLeafAnimNode>*>(kTreeList.data)[i].m_pObject == apObj)
                 {
-                    leaves.Remove(i, 1);
+                    kTreeList.Remove(i, 1);
                     break;
                 }
             }
@@ -688,8 +688,8 @@ public:
     Unknown_TreePtrArray kTreeList;
     uint32_t uiNumSkinnedTreesUpdated;
     uint32_t uiNumTreesUpdated;
-    float kWindDirX;
-    float kWindDirY;
+    float kWindDir_x;
+    float kWindDir_y;
     float fWindStrength;
     float fLastUpdateTime;
     float fLodDistSqr;
@@ -763,8 +763,8 @@ public:
     uint64_t unk88;
     uint64_t unk90;
     uint64_t unk98;
-    NiPoint3 m_kWorldTranslate;
-    float m_fWorldScale;
+    NiPoint3 m_kWorld_m_Translate;
+    float m_kWorld_m_fScale;
 };
 
 class NiCullingProcess {
@@ -821,16 +821,16 @@ public:
 };
 
 struct UpdateTreeAnimationsFunctor {
-    __m128 kCameraPos;
-    float afTime;
-    uint32_t* pCount;
-    BSTreeManager* pInstance;
+    __m128 CamV;
+    float fUpdateTime;
+    uint32_t* uiNumTreesUpdated;
+    BSTreeManager* rManager;
 };
 
 struct UpdateSkinnedTreeAnimationsFunctor {
-    float afTime;
-    uint32_t* pCount;
-    BSTreeManager* pInstance;
+    float fUpdateTime;
+    uint32_t* uiNumTreesUpdated;
+    BSTreeManager* rManager;
 };
 
 namespace BSTreeNodeUtils {
@@ -902,11 +902,11 @@ void BSTreeManager::UpdateTreeAnimations(float afTime)
     {
         BSAutoLock<BSSpinLock> lock(kTreeLock);
         UpdateTreeAnimationsFunctor treefunctor;
-        treefunctor.afTime = afTime;
-        treefunctor.pInstance = BSTSingletonSDMBase_pinstanceS_BSTreeManager;
+        treefunctor.fUpdateTime = afTime;
+        treefunctor.rManager = BSTSingletonSDMBase_pinstanceS_BSTreeManager;
         const NiCamera* __restrict pkCamera = kCuller.m_pkCamera;
-        treefunctor.kCameraPos = _mm_loadu_ps(&pkCamera->m_kWorldTranslate.x);
-        treefunctor.pCount = &uiNumTreesUpdated;
+        treefunctor.CamV = _mm_loadu_ps(&pkCamera->m_kWorld_m_Translate.x);
+        treefunctor.uiNumTreesUpdated = &uiNumTreesUpdated;
         BSTreeNodeUtils::Iterate(kTreeList, treefunctor);
     }
 
@@ -916,9 +916,9 @@ void BSTreeManager::UpdateTreeAnimations(float afTime)
     {
         BSAutoLock<BSSpinLock> lock(kSkinnedLock);
         UpdateSkinnedTreeAnimationsFunctor skinnedtreefunctor;
-        skinnedtreefunctor.afTime = afTime;
-        skinnedtreefunctor.pCount = &uiNumSkinnedTreesUpdated;
-        skinnedtreefunctor.pInstance = BSTSingletonSDMBase_pinstanceS_BSTreeManager;
+        skinnedtreefunctor.fUpdateTime = afTime;
+        skinnedtreefunctor.uiNumTreesUpdated = &uiNumSkinnedTreesUpdated;
+        skinnedtreefunctor.rManager = BSTSingletonSDMBase_pinstanceS_BSTreeManager;
         BSTreeNodeUtils::Iterate(kSortedVisibleTreeA, skinnedtreefunctor);
     }
 }

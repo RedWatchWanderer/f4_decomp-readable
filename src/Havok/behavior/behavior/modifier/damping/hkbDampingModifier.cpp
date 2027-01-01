@@ -44,7 +44,7 @@ public:
     hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
     uint8_t m_cachedBindables[0x10];                       // +18
     bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanges;                               // +29
+    bool m_hasEnableChanged;                               // +29
 };
 // A node of a behavior graph.  src: modding community (Buffout 4 PDB)
 // The kinds of behavior nodes.  src: modding community (Havok headers)
@@ -139,24 +139,24 @@ struct hkbDampingModifier
     uint8_t pad0[0x50];
     unsigned char m_enable_m_bool; // +0x50
     uint8_t pad51[0x7];
-    unsigned char m58; // +0x58
+    float m_kP; // +0x58
 };
 
 struct Object2
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
-    __int64 m30; // +0x30
+    __int64 m_userData; // +0x30
     uint8_t pad38[0x18];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0x7];
     unsigned char m58; // +0x58
     uint8_t pad59[0x13];
-    int m6c; // +0x6c
+    int m_dampedValue; // +0x6c
     uint8_t pad70[0x10];
-    __m128 m80; // +0x80
-    __m128 m90; // +0x90
-    __m128 ma0; // +0xa0
+    __m128 m_dampedVector; // +0x80
+    __m128 m_vecErrorSum; // +0x90
+    __m128 m_vecPreviousError; // +0xa0
     void* mb0; // +0xb0
 };
 
@@ -171,15 +171,15 @@ void* hkbDampingModifier_ctor(Object2* apArg1, hkbDampingModifier* that)
 {
     hkbNode_ctor(apArg1, that);
     apArg1->m0 = hkbModifier_vftable;
-    apArg1->m50 = that->m_enable_m_bool;
+    apArg1->m_enable = that->m_enable_m_bool;
     apArg1->m0 = hkbDampingModifier_vftable;
-    apArg1->m90 = g_vectorfConstants_2_m128_f32_0;
-    (&apArg1->ma0)[0] = g_vectorfConstants_2_m128_f32_0;
-    apArg1->m30 |= 1;
+    apArg1->m_vecErrorSum = g_vectorfConstants_2_m128_f32_0;
+    (&apArg1->m_vecPreviousError)[0] = g_vectorfConstants_2_m128_f32_0;
+    apArg1->m_userData |= 1;
     apArg1->mb0 = 0;
-    hkString_memCpy(&apArg1->m58, &that->m58, 0x28);
-    apArg1->m80 = _mm_setzero_ps();
-    apArg1->m6c = 0;
+    hkString_memCpy(&apArg1->m58, &that->m_kP, 0x28);
+    apArg1->m_dampedVector = _mm_setzero_ps();
+    apArg1->m_dampedValue = 0;
     return apArg1;
 }
 }   // namespace ns_hkbDampingModifier_ctor_2
@@ -243,7 +243,7 @@ namespace ns_hkbDampingModifier_ctor_hkFinishLoadedObjectFlag {
 
 struct hkFinishLoadedObjectFlag
 {
-    int flag;
+    int m_finishing;
 };
 
 extern "C" {
@@ -263,7 +263,7 @@ hkbDampingModifier* hkbDampingModifier_ctor_hkFinishLoadedObjectFlag(hkbDampingM
 {
     hkbNode_ctor_hkFinishLoadedObjectFlag(self, flag);
     self->vtable = hkbDampingModifier_vftable;
-    if (flag.flag != 0)
+    if (flag.m_finishing != 0)
         self->m_type = HKB_NODE_TYPE_DAMPING_MODIFIER;
     *(uint64_t *)&((fields::hkbDampingModifier *)self)->m_userData |= 1;
     return self;

@@ -70,9 +70,9 @@ struct hkbAttachmentSetup : hkReferencedObject {
 };
 
 struct hkRefPtr {
-    hkReferencedObject* ptr;
-    hkRefPtr() : ptr(0) {}
-    void clear() { hkReferencedObject* old = ptr; if (old) removeReference(old); ptr = 0; }
+    hkReferencedObject* m_pntr;
+    hkRefPtr() : m_pntr(0) {}
+    void clear() { hkReferencedObject* old = m_pntr; if (old) removeReference(old); m_pntr = 0; }
 };
 
 struct hkbAttachmentInstance {
@@ -212,9 +212,9 @@ class hkbCharacter;
 struct hkbAttachmentInstance
 {
     char pad00[0x28];
-    hkbCharacter* m_key28;                      // 0x28
+    hkbCharacter* m_targets_m_attacherHandle_m_character;                      // 0x28
     char pad30[0x28];
-    hkbCharacter* m_key58;                      // 0x58
+    hkbCharacter* m_targets_m_attacheeHandle_m_character;                      // 0x58
     char pad60[0x18];
 };
 
@@ -241,13 +241,13 @@ public:
 void hkbAttachmentManager::insert(hkbAttachmentInstance* attachment)
 {
     hkCriticalSectionLock lock(m_criticalSection);
-    if (attachment->m_key58)
+    if (attachment->m_targets_m_attacheeHandle_m_character)
     {
         const int count = m_size;
         for (int i = 0; i < count; ++i)
         {
             hkbAttachmentInstance* existing = m_data[i];
-            if (attachment->m_key58 == existing->m_key28)
+            if (attachment->m_targets_m_attacheeHandle_m_character == existing->m_targets_m_attacherHandle_m_character)
             {
                 m_data[i] = attachment;
                 attachment = existing;
@@ -356,7 +356,7 @@ public:
     hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
     uint8_t m_cachedBindables[0x10];                       // +18
     bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanges;                               // +29
+    bool m_hasEnableChanged;                               // +29
 };
 // A node of a behavior graph.  src: modding community (Buffout 4 PDB)
 // The kinds of behavior nodes.  src: modding community (Havok headers)

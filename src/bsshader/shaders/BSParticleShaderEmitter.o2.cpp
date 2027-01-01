@@ -18,21 +18,21 @@ inline NiPoint3 operator*(const NiPoint3& a, float f) { return NiPoint3(a.x * f,
 class BSParticleShaderProperty {
 public:
     char pad000[0xa0];
-    float fInitialSpeed;
-    float fSpeedVariance;
+    float fBirthOffset;
+    float fBirthOffsetRange;
     char pad0a8[0xbc - 0xa8];
-    unsigned int uiAnimStartFrame;
-    unsigned int uiAnimStartFrameVariance;
+    unsigned int uiStartFrame;
+    unsigned int uiStartFrameVar;
     char pad0c4[0xd0 - 0xc4];
-    unsigned int uiTextureFrame;
-    unsigned int uiTextureFrameVariance;
+    unsigned int uiFrameCount;
+    unsigned int uiFrameCountVar;
 };
 
 class BSParticleShaderEmitter : public NiRefObject {
 public:
     struct TextureAnimInfo {
         float fCurrentFrame;
-        unsigned int uiTotalFrames;
+        unsigned int usTotalFrames;
     };
 
     struct ParticleData {
@@ -61,7 +61,7 @@ void BSParticleShaderEmitter::InitParticle(unsigned int auiIndex, NiPoint3& arPo
 {
     ParticleData& rparticle = InstanceDataA[auiIndex];
     float fRandom = BSRandom_Float(-1.0f, 1.0f);
-    float fSpeed = fRandom * pProperty->fSpeedVariance * 0.5f + pProperty->fInitialSpeed;
+    float fSpeed = fRandom * pProperty->fBirthOffsetRange * 0.5f + pProperty->fBirthOffset;
     NiPoint3 birthOffset = arVel * fSpeed;
     rparticle.kPosition.x = birthOffset.x + arPos.x;
     rparticle.kPosition.y = birthOffset.y + arPos.y;
@@ -72,12 +72,12 @@ void BSParticleShaderEmitter::InitParticle(unsigned int auiIndex, NiPoint3& arPo
     rparticle.kVelocity.z = arVel.z;
 
     if (pTextureAnims) {
-        unsigned __int64 uiFrame = pProperty->uiTextureFrame;
-        unsigned int uiRandom = BSRandom_UnsignedInt_uint_2(0, pProperty->uiTextureFrameVariance);
+        unsigned __int64 uiFrame = pProperty->uiFrameCount;
+        unsigned int uiRandom = BSRandom_UnsignedInt_uint_2(0, pProperty->uiFrameCountVar);
         TextureAnimInfo* pAnims = pTextureAnims;
-        pAnims[auiIndex].uiTotalFrames = (unsigned int)(uiFrame + uiRandom);
-        unsigned int uiStart = pProperty->uiAnimStartFrame;
-        float fRandomFrame = BSRandom_Float(0.0f, static_cast<float>(pProperty->uiAnimStartFrameVariance));
+        pAnims[auiIndex].usTotalFrames = (unsigned int)(uiFrame + uiRandom);
+        unsigned int uiStart = pProperty->uiStartFrame;
+        float fRandomFrame = BSRandom_Float(0.0f, static_cast<float>(pProperty->uiStartFrameVar));
         pTextureAnims[auiIndex].fCurrentFrame = static_cast<float>(uiStart) + fRandomFrame;
     }
 }

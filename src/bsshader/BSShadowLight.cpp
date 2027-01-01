@@ -54,10 +54,10 @@ public:
     BSShadowLight() throw();
     virtual void Slot0();
 
-    LocalBSTArray<void*> arrayA;   // 0x198
+    LocalBSTArray<void*> lShadowMapData;   // 0x198
     uint32_t uiMaskIndex;                  // 0x1b0
     uint32_t uiAccumulationIndex;                  // 0x1b4
-    LocalBSTArray<void*> arrayB;   // 0x1b8
+    LocalBSTArray<void*> kSceneAccumA;   // 0x1b8
     float fShadowBias;                     // 0x1d0
     uint8_t bVolumetricLight;                   // 0x1d4
     char pad1d5[3];
@@ -194,7 +194,7 @@ public:
     uint64_t lFadeNodeList_m_pkTail;
     uint64_t unkD0;
     uint64_t lFadeNodeList_pFence;
-    uint64_t unkE0;
+    uint64_t FadeNodeListLock;
     uint64_t kGeomListFence;
     uint64_t kMultiboundRooms_pBuffer;
     uint64_t unkF8;
@@ -615,23 +615,23 @@ RecordArray* BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_ctor(Rec
 
 // @f4 0x1428c9c20  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_dtor {
-struct Object;
+struct BSTArray_BSShadowLight_ShadowMapData;
 struct Object2;
 struct Object3;
 struct NiRefObject;
 struct Object5;
 
-struct Object
+struct BSTArray_BSShadowLight_ShadowMapData
 {
-    Object2* m0; // +0x0
+    Object2* pBuffer; // +0x0
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int iSize; // +0x10
 };
 
 struct Object2
 {
     uint8_t pad0[0x40];
-    unsigned char m40; // +0x40
+    void* spCamera; // +0x40
 };
 
 struct Object3
@@ -656,19 +656,19 @@ struct Object5
 
 
 void BSTArrayBase_dtor(void*);
-void BSTArrayHeapAllocator_Deallocate(Object*);
-void BSTArrayHeapAllocator_dtor(Object*);
+void BSTArrayHeapAllocator_Deallocate(BSTArray_BSShadowLight_ShadowMapData*);
+void BSTArrayHeapAllocator_dtor(BSTArray_BSShadowLight_ShadowMapData*);
 
-void BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_dtor(Object* apArg1)
+void BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_dtor(BSTArray_BSShadowLight_ShadowMapData* apArg1)
 {
-    Object3* value11 = (Object3*)apArg1->m0;
-    if (apArg1->m0 != 0)
+    Object3* value11 = (Object3*)apArg1->pBuffer;
+    if (apArg1->pBuffer != 0)
     {
-        Object3* value9 = (Object3*)apArg1->m0;
-        if (apArg1->m10 != 0)
+        Object3* value9 = (Object3*)apArg1->pBuffer;
+        if (apArg1->iSize != 0)
         {
-            void* value = &apArg1->m0->m40;
-            int value2 = apArg1->m10;
+            void* value = &apArg1->pBuffer->spCamera;
+            int value2 = apArg1->iSize;
             Object3* cur = (Object3*)value;
             unsigned __int64 cur2 = (unsigned int)value2;
             do
@@ -696,10 +696,10 @@ void BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_dtor(Object* apA
             value9 = cur;
         }
         BSTArrayHeapAllocator_Deallocate(apArg1);
-        apArg1->m10 = 0;
+        apArg1->iSize = 0;
         value11 = value9;
     }
-    BSTArrayBase_dtor(&apArg1->m10);
+    BSTArrayBase_dtor(&apArg1->iSize);
     BSTArrayHeapAllocator_dtor(apArg1);
 }
 }   // namespace ns_BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_dtor
@@ -713,12 +713,12 @@ class NiPointer
 public:
 	void Release()
 	{
-		if (m_object) {
-			m_object->DecRefCount();
+		if (m_pObject) {
+			m_pObject->DecRefCount();
 		}
 	}
 
-	T* m_object;
+	T* m_pObject;
 };
 
 // Owner of two reference-counted pointers at +0x40 and +0x48; what lies before them is not read here.
@@ -732,8 +732,8 @@ struct ShadowMapData
 	void* m_unk28;  // 28
 	void* m_unk30;  // 30
 	void* m_unk38;  // 38
-	NiPointer<NiRefObject> m_object40;  // 40
-	NiPointer<NiRefObject> m_object48;  // 48
+	NiPointer<NiRefObject> spCamera;  // 40
+	NiPointer<NiRefObject> spAccumulator;  // 48
 
 	void BSShadowLight_ShadowMapData_dtor();
 };
@@ -741,8 +741,8 @@ struct ShadowMapData
 // Releases the pointers at +0x48 and +0x40, last to first: a teardown of the two members.
 void ShadowMapData::BSShadowLight_ShadowMapData_dtor()
 {
-	m_object48.Release();
-	m_object40.Release();
+	spAccumulator.Release();
+	spCamera.Release();
 }
 }   // namespace ns_BSShadowLight_ShadowMapData_dtor
 
@@ -776,8 +776,8 @@ struct NiCamera;
 struct ShadowMapData
 {
     uint8_t pad0[0x40];
-    NiCamera* m40; // +0x40
-    BSShaderAccumulator* m48; // +0x48
+    NiCamera* spCamera; // +0x40
+    BSShaderAccumulator* spAccumulator; // +0x48
 };
 
 struct BSShaderAccumulator
@@ -802,19 +802,19 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSShadowLight_ShadowMapData_scalar_deleting_dtor(ShadowMapData* apArg1, int apArg2)
 {
-    if (apArg1->m48 != 0)
+    if (apArg1->spAccumulator != 0)
     {
-        BSShaderAccumulator* value = apArg1->m48;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m48->m_uiRefCount);
+        BSShaderAccumulator* value = apArg1->spAccumulator;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spAccumulator->m_uiRefCount);
         if (count0 == 0)
         {
             value->DeleteThis(apArg2);
         }
     }
-    if (apArg1->m40 != 0)
+    if (apArg1->spCamera != 0)
     {
-        NiCamera* value2 = apArg1->m40;
-        if (_InterlockedDecrement((long*)&apArg1->m40->m_uiRefCount) == 0)
+        NiCamera* value2 = apArg1->spCamera;
+        if (_InterlockedDecrement((long*)&apArg1->spCamera->m_uiRefCount) == 0)
         {
             value2->DeleteThis();
         }
@@ -941,12 +941,12 @@ int BSShadowLight_GetPassExtraParam(const BSShadowLight*)
 // @f4 0x1428ca050  bsshader/BSShadowLight.h:166
 struct BSShadowLight_GetProjection_Struct {
     uint8_t unk000[0x198];
-    uint8_t* array;
+    uint8_t* lShadowMapData_pBuffer;
 };
 
 extern "C" void BSShadowLight_GetProjection(BSShadowLight_GetProjection_Struct* self, uint32_t index, uint8_t* out)
 {
-    uint8_t* elem = self->array + static_cast<uint64_t>(index) * 0xF0;
+    uint8_t* elem = self->lShadowMapData_pBuffer + static_cast<uint64_t>(index) * 0xF0;
     __m128 v0 = _mm_load_ps(reinterpret_cast<const float*>(elem));
     __m128 v1 = _mm_load_ps(reinterpret_cast<const float*>(elem + 0x10));
     __m128 v2 = _mm_load_ps(reinterpret_cast<const float*>(elem + 0x20));

@@ -133,13 +133,13 @@ class ExtraDataList
 public:
     bool HasType(unsigned char aucType) const
     {
-        BSAutoReadLock locker(Lock);
+        BSAutoReadLock locker(ExtraRWLock);
         return BaseExtraList_HasExtra(&ExtraData, aucType);
     }
 
     void* pRefCountBase;
     BaseExtraList ExtraData;
-    mutable BSReadWriteLock Lock;
+    mutable BSReadWriteLock ExtraRWLock;
 };
 
 // src: PC_PDB_2019 0x14054d9b0, 0x140daa580 and 0x140e77d60

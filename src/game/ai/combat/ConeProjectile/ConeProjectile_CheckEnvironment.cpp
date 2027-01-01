@@ -212,7 +212,7 @@ public:
 class BGSMaterialType {
 public:
     unsigned char pad00[0x68];
-    unsigned int eMaterial;
+    unsigned int uiMaterialID;
 };
 
 class ConeProjectile : public Projectile {
@@ -271,7 +271,7 @@ void ConeProjectile::CheckEnvironment(float afDelta) {
                 hitNormal.y = pd.npResult.m_normal.getComponent(1).getReal();
                 hitNormal.z = pd.npResult.m_normal.getComponent(2).getReal();
                 BGSMaterialType* pmat = GetMaterialAtImpact(0, hitLocation, pd.npResult, 0, BGSBodyPartDefs::LIMB_NONE);
-                SpawnCollisionEffects(0, hitLocation, hitNormal, pmat ? pmat->eMaterial : 0, true, 0);
+                SpawnCollisionEffects(0, hitLocation, hitNormal, pmat ? pmat->uiMaterialID : 0, true, 0);
                 bHit = true;
             }
         }

@@ -164,16 +164,16 @@ public:
         BSTThreadScrapSTLAllocator<WaitStopArgumentsFuncImpl> al;
         void* pWhere = al.allocate(1);
         WaitStopArgumentsFuncImpl* ptr = ::new (pWhere) WaitStopArgumentsFuncImpl(func);
-        pImpl = reinterpret_cast<Impl*>(ptr);
+        Functor__Impl = reinterpret_cast<Impl*>(ptr);
     }
     ~BSTThreadScrapFunction()
     {
-        if (pImpl)
-            pImpl->Delete_this(pImpl != reinterpret_cast<Impl*>(this));
+        if (Functor__Impl)
+            Functor__Impl->Delete_this(Functor__Impl != reinterpret_cast<Impl*>(this));
     }
 
-    void* space[3];   // small-object storage
-    Impl* pImpl;      // 18
+    void* Functor__Space[3];   // small-object storage
+    Impl* Functor__Impl;      // 18
 };
 
 namespace GameScript
@@ -377,16 +377,16 @@ public:
         BSTThreadScrapSTLAllocator<WaitStopArgumentsFuncImpl> al;
         void* pWhere = al.allocate(1);
         WaitStopArgumentsFuncImpl* ptr = ::new (pWhere) WaitStopArgumentsFuncImpl(func);
-        pImpl = reinterpret_cast<Impl*>(ptr);
+        Functor__Impl = reinterpret_cast<Impl*>(ptr);
     }
     ~BSTThreadScrapFunction()
     {
-        if (pImpl)
-            pImpl->Delete_this(pImpl != reinterpret_cast<Impl*>(this));
+        if (Functor__Impl)
+            Functor__Impl->Delete_this(Functor__Impl != reinterpret_cast<Impl*>(this));
     }
 
-    void* space[3];   // small-object storage
-    Impl* pImpl;      // 18
+    void* Functor__Space[3];   // small-object storage
+    Impl* Functor__Impl;      // 18
 };
 
 namespace GameScript
@@ -498,7 +498,7 @@ public:
 
     T& operator[](uint32_t auiIndex) { return ((T*)this->data)[auiIndex]; }
 
-    uint32_t size;
+    uint32_t iSize;
 };
 
 struct WaitPosition
@@ -512,7 +512,7 @@ struct WaitEventArgsFunctor
 {
     bool BGSGameScriptWaitEventHandler_lambda_4d6e63e2_operator_call(BSTArray<BSScript::Variable, BSScrapArrayAllocator>& arArgs) const;
 
-    const WaitPosition& rPosition;
+    const WaitPosition& arEvt;
 };
 
 bool WaitEventArgsFunctor::BGSGameScriptWaitEventHandler_lambda_4d6e63e2_operator_call(BSTArray<BSScript::Variable, BSScrapArrayAllocator>& arArgs) const
@@ -520,12 +520,12 @@ bool WaitEventArgsFunctor::BGSGameScriptWaitEventHandler_lambda_4d6e63e2_operato
     arArgs.SetSize(2);
     {
         BSScript::Variable var;
-        var.SetFloat(rPosition.x);
+        var.SetFloat(arEvt.x);
         var.Swap(arArgs[0]);
     }
     {
         BSScript::Variable var;
-        var.SetFloat(rPosition.y);
+        var.SetFloat(arEvt.y);
         var.Swap(arArgs[1]);
     }
     return true;
@@ -538,7 +538,7 @@ class BSScrapArrayAllocator {
 public:
     ScrapHeap* pScrapHeap;
     void* pBuffer;
-    uint32_t uiBufferSize;
+    uint32_t uiAllocSize;
 };
 
 template <class T, class Allocator>
@@ -598,7 +598,7 @@ public:
 // Closure of the lambda in BGSGameScriptWaitEventHandler.cpp that packs a bool into the event's arguments.
 // src: PC_PDB_2019 0x14147fea0
 struct WaitEventPackLambda {
-    const bool& rbValue;
+    const bool& arEvt;
 
     bool BGSGameScriptWaitEventHandler_lambda_4c3a9600_operator_call(BSTArray<BSScript::Variable, BSScrapArrayAllocator>& arArgs) const;
 };
@@ -606,7 +606,7 @@ struct WaitEventPackLambda {
 bool WaitEventPackLambda::BGSGameScriptWaitEventHandler_lambda_4c3a9600_operator_call(BSTArray<BSScript::Variable, BSScrapArrayAllocator>& arArgs) const
 {
     arArgs.SetSize(1);
-    bool bValue = rbValue;
+    bool bValue = arEvt;
     BSScript::Variable var = BSScript::Variable(BSScript::TypeInfo(BSScript::TypeInfo::kBool));
     var.SetBool(bValue);
     arArgs[0].Swap(var);

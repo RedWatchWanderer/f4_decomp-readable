@@ -540,7 +540,7 @@ const NiRTTI* NiFloatExtraDataController::GetRTTI() const
 // @f4 0x141c25d10  gamebryo/corelibs/nimain/NiFloatExtraData.inl:32
 namespace ns_NiFloatExtraData_GetValue {
 struct NiFloatExtraData {
-    void* f000; void* f008; void* f010;
+    void* f000; void* f008; void* m_kName;
     float m_fValue;
     float GetValue();
 };
@@ -564,13 +564,13 @@ void NiFloatExtraData::SetValue(float fValue)
 namespace ns_NiPointer_NiExtraData_getPtr {
 struct Object
 {
-    uint64_t value; // 0x00
+    uint64_t m_pObject; // 0x00
 };
 
 // Returns the 64-bit field at offset 0x0.
 uint64_t NiPointer_NiExtraData_getPtr(const Object* object)
 {
-    return object->value;
+    return object->m_pObject;
 }
 }   // namespace ns_NiPointer_NiExtraData_getPtr
 

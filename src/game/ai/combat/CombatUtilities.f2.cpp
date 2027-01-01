@@ -330,13 +330,13 @@ extern float CombatUtilities_fWorldGravity;
 float CombatUtilities_FindAngleOfProjectile(float length, float height, float angle, float scale, bool flag);
 }
 
-struct FloatVector3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 };
 
-void CombatUtilities_FindAngleOfProjectile_NiPoint3(FloatVector3* akToTarget, float afSpeed, float afProjectileGravity, bool abHighArc)
+void CombatUtilities_FindAngleOfProjectile_NiPoint3(NiPoint3* akToTarget, float afSpeed, float afProjectileGravity, bool abHighArc)
 {
     float y = akToTarget->y;
     float x = akToTarget->x;
@@ -446,11 +446,11 @@ namespace ns_CombatUtilities_GetProjectileMaximumRange {
 // bit 0 = hitscan; the projectile type sits in bits 16-22 (lobber = 0x20000, flamethrower = 0x80000).
 struct BGSProjectileData
 {
-    bool IsHitscan() const { return (uiFlags & 1) != 0; }
-    unsigned int GetType() const { return uiFlags & 0x7f0000; }
-    bool IsLobber() const { return (uiFlags >> 17) & 1; }
+    bool IsHitscan() const { return (iFlags & 1) != 0; }
+    unsigned int GetType() const { return iFlags & 0x7f0000; }
+    bool IsLobber() const { return (iFlags >> 17) & 1; }
 
-    unsigned int uiFlags;   // 00
+    unsigned int iFlags;   // 00
     float fGravity;         // 04
     float fSpeed;           // 08
     float fRange;           // 0c
@@ -535,10 +535,10 @@ public:
 namespace CombatMathUtilities {
 class LineSegment {
 public:
-    NiPoint3 start, direction;
-    float lengthSquared;
+    NiPoint3 Start, Vector;
+    float fSquaredLength;
     LineSegment(const NiPoint3& from, const NiPoint3& to)
-        : start(from), direction(to - from), lengthSquared(direction.SqrLength()) {}
+        : Start(from), Vector(to - from), fSquaredLength(Vector.SqrLength()) {}
 };
 void CalculateClosestPoint(const LineSegment& arSegment, const NiPoint3& arPoint, NiPoint3& arClosestPoint);
 }
@@ -551,7 +551,7 @@ public:
 class BGSProjectile {
 public:
     char pad[0xc0];
-    unsigned flags;
+    unsigned Data_iFlags;
 };
 
 class Projectile {
@@ -561,16 +561,16 @@ public:
     char pad08[0xc0 - 8];
     NiPoint3 angle;
     char padcc[4];
-    NiPoint3A location;
+    NiPoint3A data_Location;
     char pade0[0x18c - 0xe0];
-    NiPoint3 velocity;
+    NiPoint3 Velocity;
     char pad198[0x220 - 0x198];
     float fRange;
-    float fLifetime;
+    float fAge;
 };
 static_assert(offsetof(Projectile, angle) == 0xc0, "projectile angle");
-static_assert(offsetof(Projectile, location) == 0xd0, "projectile location");
-static_assert(offsetof(Projectile, velocity) == 0x18c, "projectile velocity");
+static_assert(offsetof(Projectile, data_Location) == 0xd0, "projectile location");
+static_assert(offsetof(Projectile, Velocity) == 0x18c, "projectile velocity");
 static_assert(offsetof(Projectile, fRange) == 0x220, "projectile range");
 
 class CombatUtilities {
@@ -587,15 +587,15 @@ static inline void RotateByAngles(NiPoint3& arVector, NiPoint3 aAngle) {
 // src: PC_PDB_2019 0x1410b02e0
 void CombatUtilities::CalculateClosestProjectileLocation(const Projectile& arProjectile, const NiPoint3& arLocation, float afTime, NiPoint3& arProjectileLocation) {
     NiPoint3 projectileVector = NiPoint3_ZERO;
-    unsigned type = arProjectile.GetProjectileBase()->flags & 0x7f0000;
+    unsigned type = arProjectile.GetProjectileBase()->Data_iFlags & 0x7f0000;
     if (type != 0x40000 && type != 0x80000) {
-        float fTime = arProjectile.fLifetime < afTime ? arProjectile.fLifetime : afTime;
-        projectileVector = arProjectile.velocity * -fTime;
+        float fTime = arProjectile.fAge < afTime ? arProjectile.fAge : afTime;
+        projectileVector = arProjectile.Velocity * -fTime;
     } else {
         RotateByAngles(projectileVector, arProjectile.angle);
         projectileVector *= arProjectile.fRange;
     }
-    CombatMathUtilities::CalculateClosestPoint(CombatMathUtilities::LineSegment(arProjectile.location, arProjectile.location + projectileVector), arLocation, arProjectileLocation);
+    CombatMathUtilities::CalculateClosestPoint(CombatMathUtilities::LineSegment(arProjectile.data_Location, arProjectile.data_Location + projectileVector), arLocation, arProjectileLocation);
 }
 }   // namespace ns_CombatUtilities_CalculateClosestProjectileLocation
 
@@ -1132,7 +1132,7 @@ struct ReferenceMethods {
 struct TESObjectREFR {
   const ReferenceMethods *methods;
   char formData[0x1a - 8];
-  unsigned char formType;
+  unsigned char cFormType;
   char refData[0xd0 - 0x1b];
   NiPoint3 position;
 };
@@ -1149,7 +1149,7 @@ void CombatUtilities_CalculateAnticipatedLocationSimple(TESObjectREFR* apRef, fl
     NiPoint3A velocity;
     apRef->methods->GetLinearVelocity(apRef, velocity);
     const Actor *pactor =
-        apRef->formType == 0x41 ? static_cast<const Actor *>(apRef) : 0;
+        apRef->cFormType == 0x41 ? static_cast<const Actor *>(apRef) : 0;
     float frotationSpeed =
         pactor && pactor->process ? -pactor->process->AIProcess_GetHeadingRotationSpeed() : 0.0f;
     float speedSquared = velocity.squaredLength();
@@ -1535,7 +1535,7 @@ struct ActorState {
   void **methods;
   float EyeHeight() { typedef float (*GetHeight)(ActorState *); return reinterpret_cast<GetHeight>(methods[16])(this); }
 };
-struct TESRace {char raceForm[0x1a0]; unsigned flags;bool HasFlag(unsigned bit) {return ((flags>>bit)&1)!=0;} };
+struct TESRace {char raceForm[0x1a0]; unsigned Data_iFlags;bool HasFlag(unsigned bit) {return ((Data_iFlags>>bit)&1)!=0;} };
 class TESObjectREFR {
 public:
   void **methods; char refState[0xd0-8]; NiPoint3 location;
@@ -1639,23 +1639,23 @@ namespace ns_CombatUtilities_CheckNavmeshLocation {
 
 class BSNavmesh;
 struct BSFastNavmeshTriHandle {
-  BSNavmesh *pNavmesh;
+  BSNavmesh *pNavMesh;
   unsigned short usTriangle;
   BSFastNavmeshTriHandle() {}
   BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle &rhs)
-      : pNavmesh(rhs.pNavmesh), usTriangle(rhs.usTriangle) {}
+      : pNavMesh(rhs.pNavMesh), usTriangle(rhs.usTriangle) {}
   bool operator==(const BSFastNavmeshTriHandle &rhs) const {
-    return pNavmesh == rhs.pNavmesh && usTriangle == rhs.usTriangle;
+    return pNavMesh == rhs.pNavMesh && usTriangle == rhs.usTriangle;
   }
 };
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
   NiPoint3 Location;
 };
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-  int iEdge;
+  int iEdgeIndex;
   BSFastNavmeshEdgeHandle() {}
   BSFastNavmeshEdgeHandle(const BSFastNavmeshTriHandle &tri, int edge)
-      : BSFastNavmeshTriHandle(tri), iEdge(edge) {}
+      : BSFastNavmeshTriHandle(tri), iEdgeIndex(edge) {}
 };
 struct BSNavmeshEdgeVertices {
   const NiPoint3 *pVertex1, *pVertex2;
@@ -1672,7 +1672,7 @@ public:
 };
 struct FindTriangleForLocationTraversableFilter
     : FindTriangleForLocationFilter {
-  float fMaxDeltaZUp, fMaxDeltaZDown;
+  float fMaxDistAbove, fMaxDistBelow;
   unsigned char ucTraversalFlags;
   FindTriangleForLocationTraversableFilter(unsigned char, float, float);
 };
@@ -1684,20 +1684,20 @@ public:
 namespace CombatMathUtilities {
 class LineSegment {
 public:
-  NiPoint3 Origin, Direction;
-  float fLengthSquared;
+  NiPoint3 Start, Vector;
+  float fSquaredLength;
   LineSegment(const NiPoint3 &first, const NiPoint3 &last) {
-    Origin.x = first.x;
-    Origin.y = first.y;
-    Origin.z = first.z;
+    Start.x = first.x;
+    Start.y = first.y;
+    Start.z = first.z;
     const float z = last.z - first.z;
     const float y = last.y - first.y;
     const float x = last.x - first.x;
-    Direction.x = x;
-    Direction.y = y;
-    Direction.z = z;
-    fLengthSquared = Direction.x * Direction.x + Direction.y * Direction.y +
-                     Direction.z * Direction.z;
+    Vector.x = x;
+    Vector.y = y;
+    Vector.z = z;
+    fSquaredLength = Vector.x * Vector.x + Vector.y * Vector.y +
+                     Vector.z * Vector.z;
   }
 };
 float CalculateXYDistanceSquared(const LineSegment &, const NiPoint3 &);
@@ -1777,10 +1777,10 @@ bool CombatUtilities::CheckNavmeshLocation(
         static_cast<BSFastNavmeshEdgeHandle *>(edgeArray.data);
     const BSFastNavmeshEdgeHandle &current = entries[i];
     for (int edge = 0; edge < 3 && valid; ++edge) {
-      if (edge == current.iEdge)
+      if (edge == current.iEdgeIndex)
         continue;
       BSNavmeshEdgeVertices edgeVertices =
-          current.pNavmesh->GetEdgeVertices(current.usTriangle, edge);
+          current.pNavMesh->GetEdgeVertices(current.usTriangle, edge);
       float distanceSquared;
       {
         CombatMathUtilities::LineSegment segment(*edgeVertices.pVertex1,
@@ -1796,9 +1796,9 @@ bool CombatUtilities::CheckNavmeshLocation(
           BSFastNavmeshTriHandle tri = neighbor;
           if (TraversalFlagsAreCompatible(
                   aucTraversalFlags,
-                  tri.pNavmesh->Triangles[tri.usTriangle].ucTraversalFlags)) {
+                  tri.pNavMesh->Triangles[tri.usTriangle].ucTraversalFlags)) {
             if (edgeArray.Find(tri) == ~0u)
-              edgeArray.EmplaceBack(tri, neighbor.iEdge);
+              edgeArray.EmplaceBack(tri, neighbor.iEdgeIndex);
           } else
             valid = false;
         } else
@@ -2189,7 +2189,7 @@ enum FormType {
 class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData() throw();
-  long refCount;
+  long uiRefCount;
 };
 class BGSObjectInstance {
 public:
@@ -2198,7 +2198,7 @@ public:
   BGSObjectInstance(TESForm *, TBO_InstanceData *) throw();
   ~BGSObjectInstance() throw() {
     TBO_InstanceData *old = spInstanceData;
-    if (old && !_InterlockedDecrement(&old->refCount))
+    if (old && !_InterlockedDecrement(&old->uiRefCount))
       delete old;
   }
 };
@@ -2235,15 +2235,15 @@ typedef BGSObjectInstanceT<TESObjectWEAP> BGSObjectInstanceWeapon;
 class BGSExplosion {
 public:
   char data[0x128];
-  float radius;
+  float Data_fOuterRadius;
 };
 class BGSProjectile {
 public:
   char formData[0xc0];
-  unsigned flags;
-  float gravity, speed;
+  unsigned Data_iFlags;
+  float Data_fGravity, Data_fSpeed;
   char collision[0xe8 - 0xcc];
-  BGSExplosion *explosion;
+  BGSExplosion *Data_pExplosionType;
 };
 class MagicItem {
 public:
@@ -2256,7 +2256,7 @@ public:
 class EffectSetting {
 public:
   char formData[0xe0];
-  BGSProjectile *projectile;
+  BGSProjectile *data_pProjectileBase;
 };
 class SpellItem : public TESForm {};
 class TESShout {
@@ -2266,13 +2266,13 @@ public:
   SpellItem *GetHighestVariationSpell() const {
     VariationID index = GetHighestVariation();
     const Variation &variation = pVariationsA[index];
-    return variation.spell;
+    return variation.pSpell;
   }
   char formData[0x68];
   struct Variation {
-    void *word;
-    SpellItem *spell;
-    float recovery;
+    void *pWord;
+    SpellItem *pSpell;
+    float fRecoveryTime;
   } pVariationsA[3];
 };
 extern float CombatUtilities_GetWeaponReach(Actor *, const BGSObjectInstanceWeapon &) throw();
@@ -2327,7 +2327,7 @@ void CombatUtilities::CalculateItemRanges(Actor *apAttacker,
                        ? CombatFormulas_GetArrowWeaponSpeedMult(weapon.data()->fSpeed)
                        : CombatFormulas_GetArrowWeaponSpeedMult(weapon.object()->WeaponData.fSpeed))
                 : 1.f;
-        speed = projectile ? mult * projectile->speed : 0.f;
+        speed = projectile ? mult * projectile->Data_fSpeed : 0.f;
         if ((weapon.data()
                  ? weapon.data()->fOutOfRangeDamageMult
                  : weapon.object()->WeaponData.fOutOfRangeDamageMult) <= 0.f)
@@ -2351,7 +2351,7 @@ void CombatUtilities::CalculateItemRanges(Actor *apAttacker,
       MagicItem *magic = reinterpret_cast<MagicItem *>(item);
       switch (magic->methods->GetDelivery(magic)) {
       case 2:
-        projectile = MagicItem_GetAVEffect(magic)->projectile;
+        projectile = MagicItem_GetAVEffect(magic)->data_pProjectileBase;
         break;
       case 3:
       case 4:
@@ -2375,15 +2375,15 @@ void CombatUtilities::CalculateItemRanges(Actor *apAttacker,
                             ? arRange.fMaxRange
                             : range;
     float adjusted =
-        ((projectile->flags & 0x7f0000) == 0x20000 ? fCombatProjectileGrenadeMaxRangeMult_uValue_str
+        ((projectile->Data_iFlags & 0x7f0000) == 0x20000 ? fCombatProjectileGrenadeMaxRangeMult_uValue_str
                                                    : fCombatProjectileMaxRangeMult_uValue_str) *
         arRange.fMaxRange;
     arRange.fMaxRange = adjusted < fCombatMaximumProjectileRange_uValue_str ? adjusted : fCombatMaximumProjectileRange_uValue_str;
     float minRange = arRange.fMaxRange > fCombatRangedDistance_uValue_str ? fCombatRangedMinimumRange_uValue_str : 0.f;
     arRange.fMinRange =
         arRange.fMinRange > minRange ? arRange.fMinRange : minRange;
-    if (projectile->explosion) {
-      float radius = projectile->explosion->radius;
+    if (projectile->Data_pExplosionType) {
+      float radius = projectile->Data_pExplosionType->Data_fOuterRadius;
       minRange = arRange.fMinRange > radius ? arRange.fMinRange : radius;
       arRange.fMinRange =
           minRange < arRange.fMaxRange ? minRange : arRange.fMaxRange;
@@ -2626,7 +2626,7 @@ namespace ns_CalculateActorRange_lambda_cfb6b9c1_lambda_5917634f {
 class TBO_InstanceData {
 public:
     virtual ~TBO_InstanceData() throw();
-    long refCount;
+    long uiRefCount;
 };
 class BGSObjectInstance {
 public:
@@ -2634,7 +2634,7 @@ public:
     TBO_InstanceData* spInstanceData;
     ~BGSObjectInstance() throw() {
         TBO_InstanceData* old = spInstanceData;
-        if (old && !_InterlockedDecrement(&old->refCount)) delete old;
+        if (old && !_InterlockedDecrement(&old->uiRefCount)) delete old;
     }
 };
 template<class T> class BGSObjectInstanceT : public BGSObjectInstance {};
@@ -2643,7 +2643,7 @@ public:
     BGSObjectInstanceT<TESObjectWEAP> Actor_GetUnarmedWeapon() const throw();
 };
 struct EquippedItem {
-    BGSObjectInstance item;
+    BGSObjectInstance Item;
     const class BGSEquipSlot* pEquipSlot;
     unsigned EquipIndex;
     class EquippedItemData* spData;
@@ -2693,8 +2693,8 @@ template<class ItemFunctor, class RangeFunctor> struct EquippedRangeVisitor {
     const RangeFunctor& arRangeFunctor;
     float& frange;
     __forceinline void operator()(const EquippedItem& equipped) const {
-        if (arItemFunctor(equipped.item)) {
-            float itemRange = arRangeFunctor(equipped.item);
+        if (arItemFunctor(equipped.Item)) {
+            float itemRange = arRangeFunctor(equipped.Item);
             frange = frange > itemRange ? frange : itemRange;
         }
     }
@@ -2734,7 +2734,7 @@ namespace ns_CalculateActorRange_lambda_855d791c_lambda_e8bcdb62 {
 class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData() throw();
-  long refCount;
+  long uiRefCount;
 };
 class BGSObjectInstance {
 public:
@@ -2742,7 +2742,7 @@ public:
   TBO_InstanceData *spInstanceData;
   ~BGSObjectInstance() throw() {
     TBO_InstanceData *old = spInstanceData;
-    if (old && !_InterlockedDecrement(&old->refCount))
+    if (old && !_InterlockedDecrement(&old->uiRefCount))
       delete old;
   }
 };
@@ -2750,8 +2750,8 @@ class TESObjectWEAP : public TESForm {
 public:
   struct InstanceData : TBO_InstanceData {
     char firingAndDamageData[0x110 - sizeof(TBO_InstanceData)];
-    unsigned iFlags;
-    bool TestFlag(unsigned bit) const { return ((iFlags >> bit) & 1) != 0; }
+    unsigned uiFlags;
+    bool TestFlag(unsigned bit) const { return ((uiFlags >> bit) & 1) != 0; }
     char weaponStats[0x137 - 0x114];
     unsigned char eType;
   };
@@ -2764,7 +2764,7 @@ public:
   BGSObjectInstanceT<TESObjectWEAP> Actor_GetUnarmedWeapon() const throw();
 };
 struct EquippedItem {
-  BGSObjectInstance item;
+  BGSObjectInstance Item;
   const class BGSEquipSlot *pEquipSlot;
   unsigned EquipIndex;
   class EquippedItemData *spData;
@@ -2825,14 +2825,14 @@ struct ItemFilter {
   }
 };
 struct GetMaximumRange {
-  Actor *const &actor;
+  Actor *const &apAttacker;
   static float maximum(Actor *actor, const BGSObjectInstance &item) {
     CombatRange range = {0.0f, 0.0f};
     CombatUtilities::CalculateItemRanges(actor, item, range, 0);
     return range.fMaxRange;
   }
   float operator()(const BGSObjectInstance &item) const {
-    return maximum(actor, item);
+    return maximum(apAttacker, item);
   }
 };
 template <class ItemFunctor, class RangeFunctor> struct EquippedRangeVisitor {
@@ -2840,8 +2840,8 @@ template <class ItemFunctor, class RangeFunctor> struct EquippedRangeVisitor {
   const RangeFunctor &arRangeFunctor;
   float &frange;
   __forceinline void operator()(const EquippedItem &equipped) const {
-    if (arItemFunctor.Accept(equipped.item)) {
-      float itemRange = arRangeFunctor(equipped.item);
+    if (arItemFunctor.Accept(equipped.Item)) {
+      float itemRange = arRangeFunctor(equipped.Item);
       frange = frange > itemRange ? frange : itemRange;
     }
   }
@@ -2883,7 +2883,7 @@ namespace ns_CalculateActorRange_lambda_275958fa_lambda_d3c7e972 {
 class TBO_InstanceData {
 public:
     virtual ~TBO_InstanceData() throw();
-    long refCount;
+    long uiRefCount;
 };
 class BGSObjectInstance {
 public:
@@ -2891,7 +2891,7 @@ public:
     TBO_InstanceData* spInstanceData;
     ~BGSObjectInstance() throw() {
         TBO_InstanceData* old = spInstanceData;
-        if (old && !_InterlockedDecrement(&old->refCount)) delete old;
+        if (old && !_InterlockedDecrement(&old->uiRefCount)) delete old;
     }
 };
 template<class T> class BGSObjectInstanceT : public BGSObjectInstance {};
@@ -2900,7 +2900,7 @@ public:
     BGSObjectInstanceT<TESObjectWEAP> Actor_GetUnarmedWeapon() const throw();
 };
 struct EquippedItem {
-    BGSObjectInstance item;
+    BGSObjectInstance Item;
     const class BGSEquipSlot* pEquipSlot;
     unsigned EquipIndex;
     class EquippedItemData* spData;
@@ -2951,8 +2951,8 @@ template<class ItemFunctor, class RangeFunctor> struct EquippedRangeVisitor {
     const RangeFunctor& arRangeFunctor;
     float& frange;
     __forceinline void operator()(const EquippedItem& equipped) const {
-        if (arItemFunctor(equipped.item)) {
-            float itemRange = arRangeFunctor(equipped.item);
+        if (arItemFunctor(equipped.Item)) {
+            float itemRange = arRangeFunctor(equipped.Item);
             frange = frange > itemRange ? frange : itemRange;
         }
     }
@@ -3030,9 +3030,9 @@ typedef uint64_t code_t(...);
 
 struct LambdaClosure
 {
-    uint64_t field0; // +0x0
-    uint64_t field8; // +0x8
-    uint64_t field10; // +0x10
+    uint64_t arItemFunctor; // +0x0
+    uint64_t arRangeFunctor; // +0x8
+    uint64_t frange; // +0x10
 
     uint64_t CombatUtilities_lambda_a33a0595_operator_call(uint64_t apArg2);
 };
@@ -3042,17 +3042,17 @@ uint64_t CombatUtilities_lambda_275958fa_operator_call(uint64_t);
 
 uint64_t LambdaClosure::CombatUtilities_lambda_a33a0595_operator_call(uint64_t arEquippedItem)
 {
-    char enabled = (char)CombatUtilities_lambda_275958fa_operator_call(this->field0);
+    char enabled = (char)CombatUtilities_lambda_275958fa_operator_call(this->arItemFunctor);
     if (enabled != 0) {
-        uint64_t* __restrict actorPtr = ((uint64_t**)this->field8)[0];
+        uint64_t* __restrict actorPtr = ((uint64_t**)this->arRangeFunctor)[0];
         uint64_t rangeBits = 0;
         CombatUtilities_CalculateItemRanges(actorPtr[0], arEquippedItem, (CombatRange*)&rangeBits, 0);
-        float value = *(float*)this->field10;
+        float value = *(float*)this->frange;
         float limit = *(float*)((uint8_t*)&rangeBits + 4);
         if (value <= limit) {
             value = limit;
         }
-        *(float*)this->field10 = value;
+        *(float*)this->frange = value;
     }
     return BSContainer::Continue;
 }

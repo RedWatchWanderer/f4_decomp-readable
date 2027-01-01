@@ -13,16 +13,16 @@ namespace ns_TESFollowPackageData_ctor_PackageDataFollow {
 struct TESFollowPackageData
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned int u10;
+	unsigned __int64 pStartLocation;
+	unsigned int fTriggerRadius;
 };
 extern void* TESFollowPackageData_vftable[];
 
 TESFollowPackageData* TESFollowPackageData_ctor_PackageDataFollow(TESFollowPackageData* apThis)
 {
 	apThis->pVtable = TESFollowPackageData_vftable;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
+	apThis->pStartLocation = 0;
+	apThis->fTriggerRadius = 0;
 	return apThis;
 }
 }   // namespace ns_TESFollowPackageData_ctor_PackageDataFollow
@@ -33,12 +33,12 @@ class TESFollowPackageData {
 public:
     TESFollowPackageData(float v)
     {
-        value = v;
+        fTriggerRadius = v;
         pStartLocation = 0;
     }
     virtual void Reset() {}
     uint64_t pStartLocation;
-    float value;
+    float fTriggerRadius;
 };
 
 TESFollowPackageData* TESFollowPackageData_ctor_PACK_FOLLOW_DATA(TESFollowPackageData* rcx, int32_t eFolData)

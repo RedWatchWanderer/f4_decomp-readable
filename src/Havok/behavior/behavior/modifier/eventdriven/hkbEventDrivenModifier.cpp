@@ -258,15 +258,15 @@ public:
     virtual void modify(const hkbContext& context, hkbGeneratorOutput& output);
 
     unsigned char m_reserved00[0x50];
-    hkbModifier*  m_pModifier;                        // +0x58
+    hkbModifier*  m_modifier;                        // +0x58
     unsigned char m_reserved60[0x69 - 0x60];
-    bool          m_bEnabled;                         // +0x69
+    bool          m_isActive;                         // +0x69
 };
 
 void hkbEventDrivenModifier::modify(const hkbContext& context, hkbGeneratorOutput& output)
 {
-    if (m_bEnabled)
-        hkbModifierUtils::modify(context, *m_pModifier, output, 0.0f);
+    if (m_isActive)
+        hkbModifierUtils::modify(context, *m_modifier, output, 0.0f);
 }
 
 // @f4 0x141ed39d0  Havok/behavior/behavior/modifier/eventdriven/hkbEventDrivenModifier.cpp:71
@@ -288,7 +288,7 @@ namespace ns_hkbEventDrivenModifier_ctor_hkFinishLoadedObjectFlag {
 
 struct hkFinishLoadedObjectFlag
 {
-    int flag;
+    int m_finishing;
 };
 
 extern "C" {
@@ -309,7 +309,7 @@ hkbEventDrivenModifier* hkbEventDrivenModifier_ctor_hkFinishLoadedObjectFlag(hkb
 {
     hkbNode_ctor_hkFinishLoadedObjectFlag(self, flag);
     self->vtable = hkbEventDrivenModifier_vftable;
-    if (flag.flag != 0)
+    if (flag.m_finishing != 0)
         self->m_type = HKB_NODE_TYPE_EVENT_DRIVEN_MODIFIER;
     self->m_userData |= 1;
     return self;

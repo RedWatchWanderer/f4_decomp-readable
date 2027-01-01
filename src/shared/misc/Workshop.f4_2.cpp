@@ -215,10 +215,10 @@ struct GroundTriangleTest
 {
     bool Workshop_lambda_e30d1162_operator_call(const NiPoint3& arPoint0, const NiPoint3& arPoint1, const NiPoint3& arPoint2) const;
 
-    hknpBSWorld*& pPhysicsWorld;
-    const TESObjectREFR*& pIgnore;
-    bhkWorld*& pWorld;
-    const hkTransformf& kTransform;
+    hknpBSWorld*& pphysicsWorld;
+    const TESObjectREFR*& apRefr;
+    bhkWorld*& pw;
+    const hkTransformf& intersectQueryTransfHK;
 };
 
 // src: PC_PDB_2019 0x140216f00 (lambda in Workshop.cpp)
@@ -243,14 +243,14 @@ bool GroundTriangleTest::Workshop_lambda_e30d1162_operator_call(const NiPoint3& 
     hkRefPtr<hknpTriangleShape> spTriangle = hkRefNew<hknpTriangleShape>(hknpTriangleShape::createEmptyTriangleShape(0.01f));
     spTriangle->setVertices(triPoint1HK, triPoint2HK, triPoint3HK);
 
-    Workshop::GroundIntersectCollector intersectCollector(*pPhysicsWorld, pIgnore);
+    Workshop::GroundIntersectCollector intersectCollector(*pphysicsWorld, apRefr);
     hknpClosestPointsQuery intersectQuery(reinterpret_cast<const hknpShape*>(spTriangle.val()), 0.0f);
     hknpBSCustomCollisionFilter customFilter(0x20022116, 0x60000);
     intersectQuery.m_filterData.m_collisionFilterInfo = hknpBSCustomCollisionFilter_QueryFilterValueSC;
     intersectQuery.m_filter = &customFilter;
     {
-        bhkWorldReadLock kLock(pWorld);
-        reinterpret_cast<const hknpWorld*>(pPhysicsWorld)->getClosestPoints(intersectQuery, kTransform, &intersectCollector);
+        bhkWorldReadLock kLock(pw);
+        reinterpret_cast<const hknpWorld*>(pphysicsWorld)->getClosestPoints(intersectQuery, intersectQueryTransfHK, &intersectCollector);
     }
     return intersectCollector.hasHit();
 }
@@ -483,7 +483,7 @@ class hknpCollisionQueryCollector
 public:
     hknpCollisionQueryCollector() : m_hints(0)
     {
-        m_earlyOutHitFraction = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
+        m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
     }
 
     virtual ~hknpCollisionQueryCollector() {}
@@ -494,7 +494,7 @@ public:
     virtual const hknpCollisionResult* getHits() const = 0;
 
     unsigned int m_hints;
-    hkSimdFloat32 m_earlyOutHitFraction;
+    hkSimdFloat32 m_earlyOutThreshold;
 };
 
 class hknpFlippedShapeCastQueryCollector : public hknpCollisionQueryCollector
@@ -504,7 +504,7 @@ public:
         : m_castDirectionWS(castDirectionWS), m_childCollector(childCollector)
     {
         m_hints = m_childCollector->m_hints;
-        m_earlyOutHitFraction = m_childCollector->m_earlyOutHitFraction;
+        m_earlyOutThreshold = m_childCollector->m_earlyOutThreshold;
     }
 
     virtual void reset();
@@ -524,7 +524,7 @@ public:
         : m_childCollector(childCollector)
     {
         m_hints = m_childCollector->m_hints;
-        m_earlyOutHitFraction = m_childCollector->m_earlyOutHitFraction;
+        m_earlyOutThreshold = m_childCollector->m_earlyOutThreshold;
     }
 
     virtual void reset();
@@ -674,7 +674,7 @@ class hknpCollisionQueryCollector
 public:
     hknpCollisionQueryCollector() : m_hints(0)
     {
-        m_earlyOutHitFraction = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
+        m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
     }
 
     virtual ~hknpCollisionQueryCollector() {}
@@ -685,7 +685,7 @@ public:
     virtual const hknpCollisionResult* getHits() const = 0;
 
     unsigned int m_hints;
-    hkSimdFloat32 m_earlyOutHitFraction;
+    hkSimdFloat32 m_earlyOutThreshold;
 };
 
 class hknpFlippedShapeCastQueryCollector : public hknpCollisionQueryCollector
@@ -695,7 +695,7 @@ public:
         : m_castDirectionWS(castDirectionWS), m_childCollector(childCollector)
     {
         m_hints = m_childCollector->m_hints;
-        m_earlyOutHitFraction = m_childCollector->m_earlyOutHitFraction;
+        m_earlyOutThreshold = m_childCollector->m_earlyOutThreshold;
     }
 
     virtual void reset();
@@ -715,7 +715,7 @@ public:
         : m_childCollector(childCollector)
     {
         m_hints = m_childCollector->m_hints;
-        m_earlyOutHitFraction = m_childCollector->m_earlyOutHitFraction;
+        m_earlyOutThreshold = m_childCollector->m_earlyOutThreshold;
     }
 
     virtual void reset();
@@ -865,7 +865,7 @@ class hknpCollisionQueryCollector
 public:
     hknpCollisionQueryCollector() : m_hints(0)
     {
-        m_earlyOutHitFraction = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
+        m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
     }
 
     virtual ~hknpCollisionQueryCollector() {}
@@ -876,7 +876,7 @@ public:
     virtual const hknpCollisionResult* getHits() const = 0;
 
     unsigned int m_hints;
-    hkSimdFloat32 m_earlyOutHitFraction;
+    hkSimdFloat32 m_earlyOutThreshold;
 };
 
 class hknpFlippedShapeCastQueryCollector : public hknpCollisionQueryCollector
@@ -886,7 +886,7 @@ public:
         : m_castDirectionWS(castDirectionWS), m_childCollector(childCollector)
     {
         m_hints = m_childCollector->m_hints;
-        m_earlyOutHitFraction = m_childCollector->m_earlyOutHitFraction;
+        m_earlyOutThreshold = m_childCollector->m_earlyOutThreshold;
     }
 
     virtual void reset();
@@ -906,7 +906,7 @@ public:
         : m_childCollector(childCollector)
     {
         m_hints = m_childCollector->m_hints;
-        m_earlyOutHitFraction = m_childCollector->m_earlyOutHitFraction;
+        m_earlyOutThreshold = m_childCollector->m_earlyOutThreshold;
     }
 
     virtual void reset();
@@ -1056,7 +1056,7 @@ class hknpCollisionQueryCollector
 public:
     hknpCollisionQueryCollector() : m_hints(0)
     {
-        m_earlyOutHitFraction = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
+        m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
     }
 
     virtual ~hknpCollisionQueryCollector() {}
@@ -1067,7 +1067,7 @@ public:
     virtual const hknpCollisionResult* getHits() const = 0;
 
     unsigned int m_hints;
-    hkSimdFloat32 m_earlyOutHitFraction;
+    hkSimdFloat32 m_earlyOutThreshold;
 };
 
 class hknpFlippedShapeCastQueryCollector : public hknpCollisionQueryCollector
@@ -1077,7 +1077,7 @@ public:
         : m_castDirectionWS(castDirectionWS), m_childCollector(childCollector)
     {
         m_hints = m_childCollector->m_hints;
-        m_earlyOutHitFraction = m_childCollector->m_earlyOutHitFraction;
+        m_earlyOutThreshold = m_childCollector->m_earlyOutThreshold;
     }
 
     virtual void reset();
@@ -1097,7 +1097,7 @@ public:
         : m_childCollector(childCollector)
     {
         m_hints = m_childCollector->m_hints;
-        m_earlyOutHitFraction = m_childCollector->m_earlyOutHitFraction;
+        m_earlyOutThreshold = m_childCollector->m_earlyOutThreshold;
     }
 
     virtual void reset();

@@ -117,8 +117,8 @@ struct NiUpdateData {
     float fTime;
     NiCamera* pCamera;
     void* pReserved;
-    int uiFlags;
-    NiUpdateData() throw() : fTime(0.0f), pCamera(0), pReserved(0), uiFlags(0) {}
+    int FadeNodeDepth;
+    NiUpdateData() throw() : fTime(0.0f), pCamera(0), pReserved(0), FadeNodeDepth(0) {}
 };
 
 struct ArgsType {
@@ -129,12 +129,12 @@ struct ArgsType {
     ArgsType() throw() : pExtra(0) { uiLow = 0; bFlag = 1; }
 };
 
-struct NiNodePtr {
-    NiNode* p;
-    NiNodePtr() : p(0) {}
-    ~NiNodePtr() throw() {
-        if (p) {
-            NiRefObject* o = (NiRefObject*)p;
+struct NiPointer_NiNode {
+    NiNode* m_pObject;
+    NiPointer_NiNode() : m_pObject(0) {}
+    ~NiPointer_NiNode() throw() {
+        if (m_pObject) {
+            NiRefObject* o = (NiRefObject*)m_pObject;
             unsigned int newRefCount = _InterlockedDecrement(&o->m_uiRefCount);
             if (newRefCount == 0) o->DeleteThis();
         }
@@ -152,13 +152,13 @@ bool BSDismember_GetReferencePoseForBone_Actor(Actor* apActor, const BSFixedStri
 {
     bool result = false;
     if (apActor) {
-        NiNodePtr spskeleton;
+        NiPointer_NiNode spskeleton;
         const char* model = TESObjectREFR_GetModel(apActor);
         ArgsType argstype;
-        BSModelDB_Demand(model, spskeleton.p, argstype);
+        BSModelDB_Demand(model, spskeleton.m_pObject, argstype);
         NiUpdateData update;
-        NiAVObject_Update(spskeleton.p, update);
-        NiAVObject* bone = BSUtilities_GetObjectByName(spskeleton.p, arBoneName, true, true);
+        NiAVObject_Update(spskeleton.m_pObject, update);
+        NiAVObject* bone = BSUtilities_GetObjectByName(spskeleton.m_pObject, arBoneName, true, true);
         if (bone) {
             arReferencePose = bone->m_kLocal;
             result = true;
@@ -334,19 +334,19 @@ public:
     virtual void UnidentifiedVirtual07();
     virtual BSGeometry* IsGeometry();
 
-    uint32_t refCount;
-    const char* name;
-    NiTimeController* controller;
-    NiExtraDataContainer* extraData;
-    NiNode* parent;
-    NiTransform local;
-    NiTransform world;
+    uint32_t m_uiRefCount;
+    const char* m_kName;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
+    NiNode* m_pkParent;
+    NiTransform m_kLocal;
+    NiTransform m_kWorld;
     NiTransform previousWorld;
     NiBound worldBound;
-    NiCollisionObject* collisionObject;
-    uint64_t flags;
-    void* userData;
-    float fadeAmount;
+    NiCollisionObject* m_spCollisionObject;
+    uint64_t m_uFlags;
+    void* uiUserData;
+    float fFadeAmount;
     float lastUpdated;
 };
 
@@ -372,7 +372,7 @@ enum VisitResult {
 };
 
 struct ReferenceGeometryVisitor {
-    TESObjectREFR*& reference;
+    TESObjectREFR*& apActor;
 };
 
 void BSDismember_CalculateBoneOriginOffset_BSGeometry(TESObjectREFR* reference, BSGeometry* geometry);
@@ -389,7 +389,7 @@ void VisitReferenceGeometry(TESObjectREFR* apActor)
         return;
 
     if (BSGeometry* geometry = proot->IsGeometry()) {
-        BSDismember_CalculateBoneOriginOffset_BSGeometry(visitor.reference, geometry);
+        BSDismember_CalculateBoneOriginOffset_BSGeometry(visitor.apActor, geometry);
         return;
     }
 
@@ -452,7 +452,7 @@ class Instance {
 public:
   void *vtable;
   unsigned int m_uiRefCount;
-  BSTArray<NiAVObject *> kBones;
+  BSTArray<NiAVObject *> BoneA;
   char pad28[0x60 - 0x28];
   NiTransform kPivotOriginOffset;
 };
@@ -485,7 +485,7 @@ void BSDismember::CalculateBoneOriginOffset(Actor *apActor, BSGeometry *apGeomet
       if (pivotoffset.IsIdentity()) {
         unsigned int currboneindex = 0;
         BoneOriginVisitor visitor = {apActor, pskin, currboneindex};
-        pskin->kBones.ForEach(visitor);
+        pskin->BoneA.ForEach(visitor);
       }
     }
   }
@@ -648,13 +648,13 @@ class ChunkQueue
 public:
     ~ChunkQueue() throw();
 
-    char head[8];
-    void* first;
-    void** cursor;
-    void* second;
+    char pScrapHeap[8];
+    void* pHead;
+    void** ppTail;
+    void* pCurr;
     __m128i zero;
-    void* tail;
-    uint32_t count;
+    void* pCurrHeadPos;
+    uint32_t Size;
 };
 
 struct Capture
@@ -671,13 +671,13 @@ void BSDismember_CalculateValidDismembermentLocations_bool(Actor* apActor, bool 
 {
     uint64_t shapeA[8];
     ChunkQueue* queue = (ChunkQueue*)shapeA;
-    BSTObjectArenaScrapAllocBase_ctor(queue->head);
-    queue->first = 0;
-    queue->cursor = &queue->first;
-    queue->second = 0;
+    BSTObjectArenaScrapAllocBase_ctor(queue->pScrapHeap);
+    queue->pHead = 0;
+    queue->ppTail = &queue->pHead;
+    queue->pCurr = 0;
     queue->zero = _mm_setzero_si128();
-    queue->tail = 0;
-    queue->count = 0;
+    queue->pCurrHeadPos = 0;
+    queue->Size = 0;
     ChunkQueue* pointer = queue;
     BSVisit_TraverseScenegraphGeometries_lambda_7f50d6b8(apActor->GetFullyLoaded3D(), &pointer);
     BSTObjectArena_ForEach_lambda_c15769e4(queue, Capture(&abRecalculate, &apActor));
@@ -689,48 +689,48 @@ void BSDismember_CalculateValidDismembermentLocations_bool(Actor* apActor, bool 
 namespace ns_BSDismember_CalculateValidDismembermentLocations_NiAVObject {
 class Actor;
 class NiAVObject;
-struct ItemBlock
+struct BSTObjectArena_Page
 {
-    void* items[0x20];
-    ItemBlock* next;
+    void* cBuffer[0x20];
+    BSTObjectArena_Page* pNext;
 };
 
-struct Collection
+struct BSTObjectArena
 {
-    void* unk00;
-    ItemBlock* head;
-    ItemBlock** headRef;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void** current;
-    uint32_t count;
+    void* pScrapHeap;
+    BSTObjectArena_Page* pHead;
+    BSTObjectArena_Page** ppTail;
+    void* pCurr;
+    void* pAvail;
+    void* pCurrAddPos;
+    void** pCurrHeadPos;
+    uint32_t Size;
 };
 
-extern "C" void BSTObjectArenaScrapAllocBase_ctor(Collection* collection);
-extern "C" void BSVisit_TraverseScenegraphGeometries_lambda_40041bb6(void* source, Collection** result);
+extern "C" void BSTObjectArenaScrapAllocBase_ctor(BSTObjectArena* collection);
+extern "C" void BSVisit_TraverseScenegraphGeometries_lambda_40041bb6(void* source, BSTObjectArena** result);
 extern "C" void BSDismember_CalculateValidDismembermentLocations_BSGeometry(void* context, void* item);
-extern "C" void BSTObjectArena_dtor_BSSubIndexTriShape(Collection* collection);
+extern "C" void BSTObjectArena_dtor_BSSubIndexTriShape(BSTObjectArena* collection);
 
 // src: PC_PDB_2019 0x1402996e0
 void BSDismember_CalculateValidDismembermentLocations_NiAVObject(Actor* apActor, NiAVObject* apScene)
 {
-    Collection shapeA;
+    BSTObjectArena shapeA;
     BSTObjectArenaScrapAllocBase_ctor(&shapeA);
-    shapeA.head = nullptr;
-    shapeA.headRef = &shapeA.head;
-    shapeA.unk18 = nullptr;
-    shapeA.unk20 = nullptr;
-    shapeA.unk28 = nullptr;
-    shapeA.current = nullptr;
-    shapeA.count = 0;
+    shapeA.pHead = nullptr;
+    shapeA.ppTail = &shapeA.pHead;
+    shapeA.pCurr = nullptr;
+    shapeA.pAvail = nullptr;
+    shapeA.pCurrAddPos = nullptr;
+    shapeA.pCurrHeadPos = nullptr;
+    shapeA.Size = 0;
 
-    Collection* result = &shapeA;
+    BSTObjectArena* result = &shapeA;
     BSVisit_TraverseScenegraphGeometries_lambda_40041bb6(apScene, &result);
 
-    ItemBlock* block = shapeA.head;
-    uint32_t remaining = shapeA.count;
-    void** it = shapeA.current;
+    BSTObjectArena_Page* block = shapeA.pHead;
+    uint32_t remaining = shapeA.Size;
+    void** it = shapeA.pCurrHeadPos;
     void** end = (void**)((char*)block + 0x100);
 
     while (remaining != 0)
@@ -741,7 +741,7 @@ void BSDismember_CalculateValidDismembermentLocations_NiAVObject(Actor* apActor,
         ++it;
         if (it >= end)
         {
-            block = block->next;
+            block = block->pNext;
             if (block)
             {
                 it = (void**)block;
@@ -956,7 +956,7 @@ class Instance {
 public:
   void *vtable;
   unsigned int m_uiRefCount;
-  BSTArray<NiAVObject *> kBones;
+  BSTArray<NiAVObject *> BoneA;
   char pad28[0x60 - 0x28];
   NiTransform kPivotOriginOffset;
 };
@@ -990,7 +990,7 @@ void BSDismember::CalculateBoneOriginOffset(TESRace *apRace, BSGeometry *apGeome
       if (pivotoffset.IsIdentity()) {
         unsigned int currboneindex = 0;
         BoneOriginVisitor visitor = {apRace, aeGender, pskin, currboneindex};
-        pskin->kBones.ForEach(visitor);
+        pskin->BoneA.ForEach(visitor);
       }
     }
   }
@@ -1013,22 +1013,22 @@ struct Instance {
 };
 
 struct Context {
-    void** result;
-    Instance** object;
+    void** pbonetree;
+    Instance** apSkinInstance;
 };
 
 struct NameInfo {
-    const char* name;
+    const char* pString;
     uint32_t unk08;
 };
 
-struct Scratch {
-    char buffer[0x1000];
+struct BSStaticStringT_4096 {
+    char pMemberString[0x1000];
     NameInfo info;
 };
 
 struct String {
-    const char* text;
+    const char* pData;
 };
 
 extern "C" void* BSFlattenedBoneTree_Find(void* allocator, int count);
@@ -1043,18 +1043,18 @@ int BSDismember_FindSkinnedBoneIndex(Instance* apSkinInstance, const char* arDis
     String value;
     void* pbonetree = BSFlattenedBoneTree_Find(apSkinInstance->pRootParent, 1);
     Context findboneid;
-    findboneid.result = &pbonetree;
-    findboneid.object = &apSkinInstance;
+    findboneid.pbonetree = &pbonetree;
+    findboneid.apSkinInstance = &apSkinInstance;
     int status = BSDismemberUtils_lambda_8f881acc_operator_call(&findboneid, arDismemberBoneName);
     if (status != -1)
         return status;
 
-    Scratch strSkinBone;
-    strSkinBone.info.name = 0;
+    BSStaticStringT_4096 strSkinBone;
+    strSkinBone.info.pString = 0;
     strSkinBone.info.unk08 = 0;
     const char* source = BSFixedString_QString(arDismemberBoneName);
-    BSStringT_char_4096_FixedLengthMemoryManagementPol_SPrintF(strSkinBone.buffer, "%s_skin", source);
-    const char* chosen = strSkinBone.info.name != 0 ? strSkinBone.info.name : "";
+    BSStringT_char_4096_FixedLengthMemoryManagementPol_SPrintF(strSkinBone.pMemberString, "%s_skin", source);
+    const char* chosen = strSkinBone.info.pString != 0 ? strSkinBone.info.pString : "";
     void* built = BSFixedString_ctor_char(&value, chosen);
     int outcome = BSDismemberUtils_lambda_8f881acc_operator_call(&findboneid, built);
     BSFixedString_dtor(&value);
@@ -1064,9 +1064,9 @@ int BSDismember_FindSkinnedBoneIndex(Instance* apSkinInstance, const char* arDis
 
 // @f4 0x14029a720  shared/tempeffects/BSDismemberUtils.cpp:65
 namespace ns_BSDismember_ExtractVertexData {
-struct Object;
+struct BSDismember_VertexData;
 
-struct Object
+struct BSDismember_VertexData
 {
     uint8_t unknown000[0x10];
     uint8_t unknown010[0x10];
@@ -1080,19 +1080,19 @@ struct Object
     uint8_t unknown081[0x1];
     uint8_t unknown082[0x1];
     uint8_t unknown083[0xd];
-    uint16_t unknown090;
+    uint16_t uiOriginalIndex;
 };
 
-void BSGraphics_Utility_UnpackVertexData(void*, uint16_t, uint64_t, uint8_t*, uint8_t*, uint8_t*, uint8_t*, uint8_t*, uint8_t*, Object*, uint8_t*, uint8_t*, uint8_t*, uint8_t*, uint8_t*);  // BSGraphics::Utility::UnpackVertexData (src: PDB 1.10.155)
+void BSGraphics_Utility_UnpackVertexData(void*, uint16_t, uint64_t, uint8_t*, uint8_t*, uint8_t*, uint8_t*, uint8_t*, uint8_t*, BSDismember_VertexData*, uint8_t*, uint8_t*, uint8_t*, uint8_t*, uint8_t*);  // BSGraphics::Utility::UnpackVertexData (src: PDB 1.10.155)
 
 namespace BSDismember {
-    void ExtractVertexData(void*, uint16_t, uint64_t, Object*);
+    void ExtractVertexData(void*, uint16_t, uint64_t, BSDismember_VertexData*);
 }
 
 // src: PDB 1.10.155 (function name, parameter names)
-void BSDismember::ExtractVertexData(void* apVertices, uint16_t auiIndex, uint64_t auiVertexDesc, Object* arVD)
+void BSDismember::ExtractVertexData(void* apVertices, uint16_t auiIndex, uint64_t auiVertexDesc, BSDismember_VertexData* arVD)
 {
-    arVD->unknown090 = auiIndex;
+    arVD->uiOriginalIndex = auiIndex;
     BSGraphics_Utility_UnpackVertexData(apVertices, auiIndex, auiVertexDesc, arVD->unknown020, arVD->unknown060, arVD->unknown070, arVD->unknown030, arVD->unknown040, arVD->unknown050, arVD, arVD->unknown010, arVD->unknown080, arVD->unknown081, arVD->unknown082, arVD->unknown083);
 }
 }   // namespace ns_BSDismember_ExtractVertexData
@@ -1118,8 +1118,8 @@ struct Vec3
 // One input vertex of a triangle.
 struct VertexData
 {
-    NiColorA vectorA;             // 0x00
-    NiColorA vectorB;             // 0x10
+    NiColorA Color;             // 0x00
+    NiColorA BoneWeights;             // 0x10
     Vec3 point0;              // 0x20
     char pad2C[0x30 - 0x2C];
     Vec3 point1;              // 0x30
@@ -1128,32 +1128,32 @@ struct VertexData
     char pad4C[0x50 - 0x4C];
     Vec3 point3;              // 0x50
     char pad5C[0x60 - 0x5C];
-    unsigned __int64 value60;           // 0x60
+    unsigned __int64 TexCoord0;           // 0x60
     char pad68[0x80 - 0x68];
-    unsigned char color[4];             // 0x80
+    unsigned char uiBoneIndex[4];             // 0x80
     char pad84[0x90 - 0x84];
-    unsigned short key;                 // 0x90
+    unsigned short uiOriginalIndex;                 // 0x90
     char pad92[0xA0 - 0x92];
-    unsigned short slot;                // 0xA0
+    unsigned short uiMyIndex;                // 0xA0
     char padA2[0xB0 - 0xA2];
-    unsigned int valueB0;               // 0xB0
+    unsigned int fEyeData;               // 0xB0
 };
 
 // Vertex and index storage for up to 0x800 vertices, one array per attribute.
 struct MeatCapData
 {
     Vec3 points[4][0x800];    // 0x000000
-    unsigned __int64 values[0x800];     // 0x018000
+    unsigned __int64 TexCoord0A[0x800];     // 0x018000
     char pad1C000[0x20000 - 0x1C000];
     NiColorA vectors[2][0x800];   // 0x020000
-    unsigned char colors[0x800][4];     // 0x030000
-    unsigned int extras[0x800];         // 0x032000
-    unsigned short indices[0x1800];     // 0x034000
+    unsigned char SkinBoneIndicesA[0x800][4];     // 0x030000
+    unsigned int EyeData[0x800];         // 0x032000
+    unsigned short IndexA[0x1800];     // 0x034000
     unsigned short keys[0x800];         // 0x037000
     char pad38000[0x346000 - 0x38000];
-    unsigned short triangleTags[0x800]; // 0x346000
-    unsigned short indexCount;          // 0x347000
-    unsigned short vertexCount;         // 0x347002
+    unsigned short ucFlags[0x800]; // 0x346000
+    unsigned short uiIndexCount;          // 0x347000
+    unsigned short uiVertCount;         // 0x347002
 };
 
 void BSDismember_StoreTriData(VertexData* arV0, VertexData* arV1, VertexData* arV2,
@@ -1162,100 +1162,100 @@ void BSDismember_StoreTriData(VertexData* arV0, VertexData* arV1, VertexData* ar
     unsigned short foundThird = 0xFFFF;
     unsigned short foundSecond = 0xFFFF;
     unsigned short foundFirst = 0xFFFF;
-    for (unsigned short i = 0; i < apMeatCap->vertexCount; ++i)
+    for (unsigned short i = 0; i < apMeatCap->uiVertCount; ++i)
     {
-        if (arV0->key != 0xFFFF && apMeatCap->keys[i] == arV0->key)
+        if (arV0->uiOriginalIndex != 0xFFFF && apMeatCap->keys[i] == arV0->uiOriginalIndex)
             foundFirst = i;
-        else if (arV0->slot != 0xFFFF)
-            foundFirst = arV0->slot;
+        else if (arV0->uiMyIndex != 0xFFFF)
+            foundFirst = arV0->uiMyIndex;
 
-        if (arV1->key != 0xFFFF && apMeatCap->keys[i] == arV1->key)
+        if (arV1->uiOriginalIndex != 0xFFFF && apMeatCap->keys[i] == arV1->uiOriginalIndex)
             foundSecond = i;
-        else if (arV1->slot != 0xFFFF)
-            foundSecond = arV1->slot;
+        else if (arV1->uiMyIndex != 0xFFFF)
+            foundSecond = arV1->uiMyIndex;
 
-        if (arV2->key != 0xFFFF && apMeatCap->keys[i] == arV2->key)
+        if (arV2->uiOriginalIndex != 0xFFFF && apMeatCap->keys[i] == arV2->uiOriginalIndex)
             foundThird = i;
-        else if (arV2->slot != 0xFFFF)
-            foundThird = arV2->slot;
+        else if (arV2->uiMyIndex != 0xFFFF)
+            foundThird = arV2->uiMyIndex;
     }
 
     if (foundFirst != 0xFFFF)
     {
-        apMeatCap->indices[apMeatCap->indexCount] = foundFirst;
+        apMeatCap->IndexA[apMeatCap->uiIndexCount] = foundFirst;
     }
-    else if (apMeatCap->vertexCount < 0x800)
+    else if (apMeatCap->uiVertCount < 0x800)
     {
-        apMeatCap->points[0][apMeatCap->vertexCount] = arV0->point0;
-        apMeatCap->points[1][apMeatCap->vertexCount] = arV0->point1;
-        apMeatCap->points[2][apMeatCap->vertexCount] = arV0->point2;
-        apMeatCap->points[3][apMeatCap->vertexCount] = arV0->point3;
-        apMeatCap->vectors[0][apMeatCap->vertexCount] = arV0->vectorA;
-        apMeatCap->values[apMeatCap->vertexCount] = arV0->value60;
-        apMeatCap->vectors[1][apMeatCap->vertexCount] = arV0->vectorB;
-        apMeatCap->colors[apMeatCap->vertexCount][0] = arV0->color[0];
-        apMeatCap->colors[apMeatCap->vertexCount][1] = arV0->color[1];
-        apMeatCap->colors[apMeatCap->vertexCount][2] = arV0->color[2];
-        apMeatCap->colors[apMeatCap->vertexCount][3] = arV0->color[3];
-        apMeatCap->extras[apMeatCap->vertexCount] = arV0->valueB0;
-        apMeatCap->keys[apMeatCap->vertexCount] = arV0->key;
-        arV0->slot = apMeatCap->vertexCount;
-        apMeatCap->indices[apMeatCap->indexCount] = arV0->slot;
-        ++apMeatCap->vertexCount;
+        apMeatCap->points[0][apMeatCap->uiVertCount] = arV0->point0;
+        apMeatCap->points[1][apMeatCap->uiVertCount] = arV0->point1;
+        apMeatCap->points[2][apMeatCap->uiVertCount] = arV0->point2;
+        apMeatCap->points[3][apMeatCap->uiVertCount] = arV0->point3;
+        apMeatCap->vectors[0][apMeatCap->uiVertCount] = arV0->Color;
+        apMeatCap->TexCoord0A[apMeatCap->uiVertCount] = arV0->TexCoord0;
+        apMeatCap->vectors[1][apMeatCap->uiVertCount] = arV0->BoneWeights;
+        apMeatCap->SkinBoneIndicesA[apMeatCap->uiVertCount][0] = arV0->uiBoneIndex[0];
+        apMeatCap->SkinBoneIndicesA[apMeatCap->uiVertCount][1] = arV0->uiBoneIndex[1];
+        apMeatCap->SkinBoneIndicesA[apMeatCap->uiVertCount][2] = arV0->uiBoneIndex[2];
+        apMeatCap->SkinBoneIndicesA[apMeatCap->uiVertCount][3] = arV0->uiBoneIndex[3];
+        apMeatCap->EyeData[apMeatCap->uiVertCount] = arV0->fEyeData;
+        apMeatCap->keys[apMeatCap->uiVertCount] = arV0->uiOriginalIndex;
+        arV0->uiMyIndex = apMeatCap->uiVertCount;
+        apMeatCap->IndexA[apMeatCap->uiIndexCount] = arV0->uiMyIndex;
+        ++apMeatCap->uiVertCount;
     }
-    ++apMeatCap->indexCount;
+    ++apMeatCap->uiIndexCount;
 
     if (foundSecond != 0xFFFF)
     {
-        apMeatCap->indices[apMeatCap->indexCount] = foundSecond;
+        apMeatCap->IndexA[apMeatCap->uiIndexCount] = foundSecond;
     }
-    else if (apMeatCap->vertexCount < 0x800)
+    else if (apMeatCap->uiVertCount < 0x800)
     {
-        apMeatCap->points[0][apMeatCap->vertexCount] = arV1->point0;
-        apMeatCap->points[1][apMeatCap->vertexCount] = arV1->point1;
-        apMeatCap->points[2][apMeatCap->vertexCount] = arV1->point2;
-        apMeatCap->points[3][apMeatCap->vertexCount] = arV1->point3;
-        apMeatCap->vectors[0][apMeatCap->vertexCount] = arV1->vectorA;
-        apMeatCap->values[apMeatCap->vertexCount] = arV1->value60;
-        apMeatCap->vectors[1][apMeatCap->vertexCount] = arV1->vectorB;
-        apMeatCap->colors[apMeatCap->vertexCount][0] = arV1->color[0];
-        apMeatCap->colors[apMeatCap->vertexCount][1] = arV1->color[1];
-        apMeatCap->colors[apMeatCap->vertexCount][2] = arV1->color[2];
-        apMeatCap->colors[apMeatCap->vertexCount][3] = arV1->color[3];
-        apMeatCap->extras[apMeatCap->vertexCount] = arV1->valueB0;
-        apMeatCap->keys[apMeatCap->vertexCount] = arV1->key;
-        arV1->slot = apMeatCap->vertexCount;
-        apMeatCap->indices[apMeatCap->indexCount] = arV1->slot;
-        ++apMeatCap->vertexCount;
+        apMeatCap->points[0][apMeatCap->uiVertCount] = arV1->point0;
+        apMeatCap->points[1][apMeatCap->uiVertCount] = arV1->point1;
+        apMeatCap->points[2][apMeatCap->uiVertCount] = arV1->point2;
+        apMeatCap->points[3][apMeatCap->uiVertCount] = arV1->point3;
+        apMeatCap->vectors[0][apMeatCap->uiVertCount] = arV1->Color;
+        apMeatCap->TexCoord0A[apMeatCap->uiVertCount] = arV1->TexCoord0;
+        apMeatCap->vectors[1][apMeatCap->uiVertCount] = arV1->BoneWeights;
+        apMeatCap->SkinBoneIndicesA[apMeatCap->uiVertCount][0] = arV1->uiBoneIndex[0];
+        apMeatCap->SkinBoneIndicesA[apMeatCap->uiVertCount][1] = arV1->uiBoneIndex[1];
+        apMeatCap->SkinBoneIndicesA[apMeatCap->uiVertCount][2] = arV1->uiBoneIndex[2];
+        apMeatCap->SkinBoneIndicesA[apMeatCap->uiVertCount][3] = arV1->uiBoneIndex[3];
+        apMeatCap->EyeData[apMeatCap->uiVertCount] = arV1->fEyeData;
+        apMeatCap->keys[apMeatCap->uiVertCount] = arV1->uiOriginalIndex;
+        arV1->uiMyIndex = apMeatCap->uiVertCount;
+        apMeatCap->IndexA[apMeatCap->uiIndexCount] = arV1->uiMyIndex;
+        ++apMeatCap->uiVertCount;
     }
-    ++apMeatCap->indexCount;
+    ++apMeatCap->uiIndexCount;
 
     if (foundThird != 0xFFFF)
     {
-        apMeatCap->indices[apMeatCap->indexCount] = foundThird;
+        apMeatCap->IndexA[apMeatCap->uiIndexCount] = foundThird;
     }
-    else if (apMeatCap->vertexCount < 0x800)
+    else if (apMeatCap->uiVertCount < 0x800)
     {
-        apMeatCap->points[0][apMeatCap->vertexCount] = arV2->point0;
-        apMeatCap->points[1][apMeatCap->vertexCount] = arV2->point1;
-        apMeatCap->points[2][apMeatCap->vertexCount] = arV2->point2;
-        apMeatCap->points[3][apMeatCap->vertexCount] = arV2->point3;
-        apMeatCap->vectors[0][apMeatCap->vertexCount] = arV2->vectorA;
-        apMeatCap->values[apMeatCap->vertexCount] = arV2->value60;
-        apMeatCap->vectors[1][apMeatCap->vertexCount] = arV2->vectorB;
-        apMeatCap->colors[apMeatCap->vertexCount][0] = arV2->color[0];
-        apMeatCap->colors[apMeatCap->vertexCount][1] = arV2->color[1];
-        apMeatCap->colors[apMeatCap->vertexCount][2] = arV2->color[2];
-        apMeatCap->colors[apMeatCap->vertexCount][3] = arV2->color[3];
-        apMeatCap->extras[apMeatCap->vertexCount] = arV2->valueB0;
-        apMeatCap->keys[apMeatCap->vertexCount] = arV2->key;
-        arV2->slot = apMeatCap->vertexCount;
-        apMeatCap->indices[apMeatCap->indexCount] = arV2->slot;
-        ++apMeatCap->vertexCount;
+        apMeatCap->points[0][apMeatCap->uiVertCount] = arV2->point0;
+        apMeatCap->points[1][apMeatCap->uiVertCount] = arV2->point1;
+        apMeatCap->points[2][apMeatCap->uiVertCount] = arV2->point2;
+        apMeatCap->points[3][apMeatCap->uiVertCount] = arV2->point3;
+        apMeatCap->vectors[0][apMeatCap->uiVertCount] = arV2->Color;
+        apMeatCap->TexCoord0A[apMeatCap->uiVertCount] = arV2->TexCoord0;
+        apMeatCap->vectors[1][apMeatCap->uiVertCount] = arV2->BoneWeights;
+        apMeatCap->SkinBoneIndicesA[apMeatCap->uiVertCount][0] = arV2->uiBoneIndex[0];
+        apMeatCap->SkinBoneIndicesA[apMeatCap->uiVertCount][1] = arV2->uiBoneIndex[1];
+        apMeatCap->SkinBoneIndicesA[apMeatCap->uiVertCount][2] = arV2->uiBoneIndex[2];
+        apMeatCap->SkinBoneIndicesA[apMeatCap->uiVertCount][3] = arV2->uiBoneIndex[3];
+        apMeatCap->EyeData[apMeatCap->uiVertCount] = arV2->fEyeData;
+        apMeatCap->keys[apMeatCap->uiVertCount] = arV2->uiOriginalIndex;
+        arV2->uiMyIndex = apMeatCap->uiVertCount;
+        apMeatCap->IndexA[apMeatCap->uiIndexCount] = arV2->uiMyIndex;
+        ++apMeatCap->uiVertCount;
     }
-    ++apMeatCap->indexCount;
+    ++apMeatCap->uiIndexCount;
 
-    apMeatCap->triangleTags[apMeatCap->indexCount / 3 - 1] = acFlags;
+    apMeatCap->ucFlags[apMeatCap->uiIndexCount / 3 - 1] = acFlags;
 }
 }   // namespace ns_BSDismember_StoreTriData
 
@@ -1368,14 +1368,14 @@ namespace BSModelDB
     BSResource::ErrorCode Demand(const char* apPath, NiPointer<NiNode>& arspNode, const DBTraits::ArgsType& arArgs) throw();
 }
 
-struct UpdateRequest
+struct NiUpdateData
 {
-    UpdateRequest() throw() : fTime(0.0f), pData0(0), pData1(0), uiFlags(0) {}
+    NiUpdateData() throw() : fTime(0.0f), pCamera(0), pData1(0), FadeNodeDepth(0) {}
 
     float fTime;
-    void* pData0;
+    void* pCamera;
     void* pData1;
-    unsigned int uiFlags;
+    unsigned int FadeNodeDepth;
 };
 
 void ProcessForwardableRequest(void* apObject, void* apRequest) throw();
@@ -1402,7 +1402,7 @@ namespace BSDismember
             BSModelDB::DBTraits::ArgsType argstype;
             BSModelDB::Demand(pModel->cModel.QString(), spNode, argstype);
 
-            UpdateRequest request;
+            NiUpdateData request;
             ProcessForwardableRequest(spNode, &request);
 
             bool update = true;
@@ -1468,11 +1468,11 @@ struct NiMatrix3 {
       return *this;
     }
   };
-  __declspec(align(16)) Row row[3];
+  __declspec(align(16)) Row m_pEntry[3];
 };
 // The translation and uniform scale occupy one aligned four-float row.
 struct NiTransform {
-  NiMatrix3 rotation;
+  NiMatrix3 m_Rotate;
   union {
     float packed[4];
     struct {
@@ -1495,25 +1495,25 @@ struct NiTransform {
   AffineMatrix load() const {
     AffineMatrix value;
     value.setVector(vector());
-    value.rotation.row[2] = static_cast<__m128>(rotation.row[2]);
-    value.rotation.row[0] = static_cast<__m128>(rotation.row[0]);
-    value.rotation.row[1] = static_cast<__m128>(rotation.row[1]);
+    value.rotation.row[2] = static_cast<__m128>(m_Rotate.m_pEntry[2]);
+    value.rotation.row[0] = static_cast<__m128>(m_Rotate.m_pEntry[0]);
+    value.rotation.row[1] = static_cast<__m128>(m_Rotate.m_pEntry[1]);
     return value;
   }
   void store(const AffineMatrix &value) {
-    rotation.row[0] = value.rotation.row[0];
-    rotation.row[1] = value.rotation.row[1];
-    rotation.row[2] = value.rotation.row[2];
+    m_Rotate.m_pEntry[0] = value.rotation.row[0];
+    m_Rotate.m_pEntry[1] = value.rotation.row[1];
+    m_Rotate.m_pEntry[2] = value.rotation.row[2];
     setVector(value.vector());
   }
 };
 
 struct TransformKey {
-  const char *text;
+  const char *pData;
 };
-struct SourceRecord {
+struct NiAVObject {
   void *recordHeader[2];
-  TransformKey name;
+  TransformKey m_kName;
 };
 struct TransformEntry {
   void *entryData[2];
@@ -1538,9 +1538,9 @@ struct TransformSearch {
   TransformTarget *const &target;
   unsigned int &index;
 };
-int BSDismemberUtils_lambda_aae1f05c_operator_call(const TransformSearch &search, SourceRecord *const &apBone) {
+int BSDismemberUtils_lambda_aae1f05c_operator_call(const TransformSearch &search, NiAVObject *const &apBone) {
   NiTransform referencePoseTransform;
-  if (apBone && BSDismember_GetReferencePoseForBone_TESRace(search.lookup, apBone->name, referencePoseTransform, search.key)) {
+  if (apBone && BSDismember_GetReferencePoseForBone_TESRace(search.lookup, apBone->m_kName, referencePoseTransform, search.key)) {
     TransformTarget *target = search.target;
     const NiTransform &rhs = target->list->entries[search.index].transform;
     AffineMatrix product;
@@ -1563,7 +1563,7 @@ int BSDismemberUtils_lambda_aae1f05c_operator_call(const TransformSearch &search
     product.setVector(_mm_add_ps(_mm_mul_ps(composed, factor), translation));
     NiTransform kbonedataxform;
     kbonedataxform = NiTransform(product);
-    target->transform.rotation = kbonedataxform.rotation;
+    target->transform.m_Rotate = kbonedataxform.m_Rotate;
     target->transform.translation = kbonedataxform.translation;
     target->transform.scale = kbonedataxform.scale;
     return BSContainer::Stop;
@@ -1623,11 +1623,11 @@ struct NiMatrix3 {
       return *this;
     }
   };
-  __declspec(align(16)) Row row[3];
+  __declspec(align(16)) Row m_pEntry[3];
 };
 // The translation and uniform scale occupy one aligned four-float row.
 struct NiTransform {
-  NiMatrix3 rotation;
+  NiMatrix3 m_Rotate;
   union {
     float packed[4];
     struct {
@@ -1650,25 +1650,25 @@ struct NiTransform {
   AffineMatrix load() const {
     AffineMatrix value;
     value.setVector(vector());
-    value.rotation.row[2] = static_cast<__m128>(rotation.row[2]);
-    value.rotation.row[0] = static_cast<__m128>(rotation.row[0]);
-    value.rotation.row[1] = static_cast<__m128>(rotation.row[1]);
+    value.rotation.row[2] = static_cast<__m128>(m_Rotate.m_pEntry[2]);
+    value.rotation.row[0] = static_cast<__m128>(m_Rotate.m_pEntry[0]);
+    value.rotation.row[1] = static_cast<__m128>(m_Rotate.m_pEntry[1]);
     return value;
   }
   void store(const AffineMatrix &value) {
-    rotation.row[0] = value.rotation.row[0];
-    rotation.row[1] = value.rotation.row[1];
-    rotation.row[2] = value.rotation.row[2];
+    m_Rotate.m_pEntry[0] = value.rotation.row[0];
+    m_Rotate.m_pEntry[1] = value.rotation.row[1];
+    m_Rotate.m_pEntry[2] = value.rotation.row[2];
     setVector(value.vector());
   }
 };
 
 struct TransformKey {
-  const char *text;
+  const char *pData;
 };
-struct SourceRecord {
+struct NiAVObject {
   void *recordHeader[2];
-  TransformKey name;
+  TransformKey m_kName;
 };
 struct TransformEntry {
   void *entryData[2];
@@ -1692,9 +1692,9 @@ struct TransformSearch {
   TransformTarget *const &target;
   unsigned int &index;
 };
-int BSDismemberUtils_lambda_db6fec29_operator_call(const TransformSearch &search, SourceRecord *const &apBone) {
+int BSDismemberUtils_lambda_db6fec29_operator_call(const TransformSearch &search, NiAVObject *const &apBone) {
   NiTransform referencePoseTransform;
-  if (apBone && BSDismember_GetReferencePoseForBone_Actor(search.lookup, apBone->name, referencePoseTransform)) {
+  if (apBone && BSDismember_GetReferencePoseForBone_Actor(search.lookup, apBone->m_kName, referencePoseTransform)) {
     TransformTarget *target = search.target;
     const NiTransform &rhs = target->list->entries[search.index].transform;
     AffineMatrix product;
@@ -1717,7 +1717,7 @@ int BSDismemberUtils_lambda_db6fec29_operator_call(const TransformSearch &search
     product.setVector(_mm_add_ps(_mm_mul_ps(composed, factor), translation));
     NiTransform kbonedataxform;
     kbonedataxform = NiTransform(product);
-    target->transform.rotation = kbonedataxform.rotation;
+    target->transform.m_Rotate = kbonedataxform.m_Rotate;
     target->transform.translation = kbonedataxform.translation;
     target->transform.scale = kbonedataxform.scale;
     return BSContainer::Stop;
@@ -1763,7 +1763,7 @@ namespace std
 class ProcessBone;
 struct BonePartVisitor;
 struct BoneSegmentVisitor;
-struct BoneVisitorFunction;
+struct std_function_BSContainer_ForEachResult_BSFlattenedBoneTree_int;
 struct FuncTarget;
 
 void MemoryManager_UpdateInitState(void* cbuffer, unsigned int* initFence);                               // MemoryManager::UpdateInitState   // src: PDB 1.10.155
@@ -1771,7 +1771,7 @@ void* MemoryManager_Allocate(void* cbuffer, size_t size, unsigned int alignment,
 NiNode* Actor_GetNodeFromBodyPart(Actor* apActor, unsigned char cLimb);                               // Actor::GetNodeFromBodyPart      // src: PDB 1.10.155
 BSFlattenedBoneTree* BSFlattenedBoneTree_Find(NiNode* apRoot, int iFirstPerson);                   // BSFlattenedBoneTree::Find       // src: PDB 1.10.155
 int BSFlattenedBoneTree_GetBoneIndex(BSFlattenedBoneTree* apTree, const BSFixedString* apBoneName);          // BSFlattenedBoneTree::GetBoneIndex  // src: PDB 1.10.155
-void BSFlattenedBoneTree_ForEachChild(BSFlattenedBoneTree* apTree, int iBoneIndex, BoneVisitorFunction* pfn); // BSFlattenedBoneTree::ForEachChild<std::function<...> >  // src: PDB 1.10.155
+void BSFlattenedBoneTree_ForEachChild(BSFlattenedBoneTree* apTree, int iBoneIndex, std_function_BSContainer_ForEachResult_BSFlattenedBoneTree_int* pfn); // BSFlattenedBoneTree::ForEachChild<std::function<...> >  // src: PDB 1.10.155
 void BSDismemberUtils_lambda_2a0e6c0b_operator_call(ProcessBone* apProcessBone, NiNode* apNode, unsigned int uiSegmentId); // <lambda_2a0e6c0b...>::operator()  // src: PDB 1.10.155
 void BSVisit_TraverseScenegraphNodes_lambda_b23c6cc7(NiNode* apRoot, const BoneSegmentVisitor* pVisitor);                   // BSVisit::TraverseScenegraphNodes<...>  // src: PDB 1.10.155
 
@@ -1794,7 +1794,7 @@ struct BonePartVisitor
 {
     Actor** apActor;                 // 0x00
     BSGeometrySegmentData** psegdata; // 0x08
-    ProcessBone* pProcessBone;       // 0x10
+    ProcessBone* processBone;       // 0x10
 };
 
 // What the scene graph walk captures.  // src: PC_PDB_2019
@@ -1813,10 +1813,10 @@ struct ActorVtbl
 
 // The 0x20-byte function wrapper the bone walk fills: small-object storage and
 // the heap target it points at.  // src: PDB 1.10.155
-struct BoneVisitorFunction
+struct std_function_BSContainer_ForEachResult_BSFlattenedBoneTree_int
 {
-    void* apStorage[3];  // 0x00
-    FuncTarget* pTarget; // 0x18
+    void* _Space[3];  // 0x00
+    FuncTarget* _Impl; // 0x18
 };
 
 // What the bone visitor the walk stores captures: the bone stand-in, the segment
@@ -1825,7 +1825,7 @@ struct BoneVisitorLambda
 {
     ProcessBone* pProcessBone;    // 0x00
     unsigned int* pSegmentId;     // 0x08
-    BoneVisitorFunction* pfn;     // 0x10
+    std_function_BSContainer_ForEachResult_BSFlattenedBoneTree_int* pfn;     // 0x10
 };
 
 // The wrapper's target vtable: copy, move, call, type and the self-deleter.
@@ -1901,11 +1901,11 @@ char BSDismemberUtils_lambda_fd9da5dd_operator_call(BonePartVisitor* this_, cons
             {
                 NiNode* pGeometry = (*(ActorVtbl**)*this_->apActor)->pGet3D(*this_->apActor, false);
                 BSFlattenedBoneTree* pBoneTree = BSFlattenedBoneTree_Find(pGeometry, 1);
-                BoneVisitorFunction fn;
+                std_function_BSContainer_ForEachResult_BSFlattenedBoneTree_int fn;
                 if (pBoneTree != nullptr)
                 {
                     BoneVisitorLambda kLambda;
-                    kLambda.pProcessBone = this_->pProcessBone;
+                    kLambda.pProcessBone = this_->processBone;
                     kLambda.pSegmentId = &segmentid;
                     kLambda.pfn = &fn;
                     if (MemoryManager_Instance_uiinitFence != 2)
@@ -1918,17 +1918,17 @@ char BSDismemberUtils_lambda_fd9da5dd_operator_call(BonePartVisitor* this_, cons
                         __debugbreak();
                     }
                     FuncTarget* pTarget = ::new (pMemory) BoneVisitorTarget(kLambda, kAllocator);
-                    fn.pTarget = pTarget;
-                    BSDismemberUtils_lambda_2a0e6c0b_operator_call(this_->pProcessBone, pNode, segmentid);
+                    fn._Impl = pTarget;
+                    BSDismemberUtils_lambda_2a0e6c0b_operator_call(this_->processBone, pNode, segmentid);
                     int iBoneIndex = BSFlattenedBoneTree_GetBoneIndex(pBoneTree, &pNode->m_kName);
                     BSFlattenedBoneTree_ForEachChild(pBoneTree, iBoneIndex, &fn);
-                    if (fn.pTarget != nullptr)
-                        fn.pTarget->apVtbl->pDeleteThis(fn.pTarget, fn.pTarget != (FuncTarget*)&fn);
+                    if (fn._Impl != nullptr)
+                        fn._Impl->apVtbl->pDeleteThis(fn._Impl, fn._Impl != (FuncTarget*)&fn);
                 }
                 else
                 {
                     BoneSegmentVisitor* pVisitor = (BoneSegmentVisitor*)&fn;   // the walk reuses the wrapper's storage
-                    pVisitor->pProcessBone = this_->pProcessBone;
+                    pVisitor->pProcessBone = this_->processBone;
                     pVisitor->pSegmentId = &segmentid;
                     BSVisit_TraverseScenegraphNodes_lambda_b23c6cc7(pNode, pVisitor);
                 }
@@ -1957,12 +1957,12 @@ bool BSDismember_ValidateMeatCapData(Context* ctx);
 
 struct Lambda
 {
-    Context** ctx;        // 0x00
-    Table** table;        // 0x08
-    uint32_t* id;                  // 0x10
-    Table** table2;       // 0x18
-    float* amount;                 // 0x20
-    bool* found;                   // 0x28
+    Context** pddata;        // 0x00
+    Table** psegData;        // 0x08
+    uint32_t* auiSegmentID;                  // 0x10
+    Table** psegdata;       // 0x18
+    float* curroffset;                 // 0x20
+    bool* bfull;                   // 0x28
 
     int BSDismemberUtils_lambda_58e31d7c_operator_call(uint32_t value);
 };
@@ -1970,19 +1970,19 @@ struct Lambda
 int Lambda::BSDismemberUtils_lambda_58e31d7c_operator_call(uint32_t value)
 {
     int result = 1;
-    (*ctx)->current = value;
-    if (BSGeometrySegmentData_IsSubSegmentCuttable(*table, *id, (*ctx)->current))
+    (*pddata)->current = value;
+    if (BSGeometrySegmentData_IsSubSegmentCuttable(*psegData, *auiSegmentID, (*pddata)->current))
     {
         uint32_t unused;
-        BSDismember_ProcessSegmentFaceCut(*ctx, 0, 0, 0, &unused);
-        Context* c = *ctx;
+        BSDismember_ProcessSegmentFaceCut(*pddata, 0, 0, 0, &unused);
+        Context* c = *pddata;
         if (BSDismember_ValidateMeatCapData(c))
         {
-            int index = BSGeometrySegmentData_FindFirstEmptyCutOffsetEntry(*table, *id, value);
+            int index = BSGeometrySegmentData_FindFirstEmptyCutOffsetEntry(*psegData, *auiSegmentID, value);
             if (index != -1)
-                BSGeometrySegmentData_SetValidCutOffset(*table2, *id, (*ctx)->current, index, *amount);
+                BSGeometrySegmentData_SetValidCutOffset(*psegdata, *auiSegmentID, (*pddata)->current, index, *curroffset);
             else
-                *found = true;
+                *bfull = true;
             result = 0;
         }
     }
@@ -1997,18 +1997,18 @@ extern "C" void BSDismemberUtils_lambda_2a0e6c0b_operator_call(void* a, void* b,
 extern "C" void BSFlattenedBoneTree_ForEachChild(void* self, uint32_t id, void* arg);
 
 struct Cls {
-    void* unk00;
-    uint32_t* unk08;
-    void* unk10;
+    void* processBone;
+    uint32_t* segmentid;
+    void* fn;
 };
 
 extern "C" void BSDismemberUtils_lambda_df3f751e_operator_call(Cls* self, void* arTree, uint32_t aBone)
 {
     layout::NiNode* p = BSFlattenedBoneTree_GetBoneNode_int(arTree, aBone);
     if (p != nullptr && p->m_spCollisionObject.m_pObject != nullptr) {
-        BSDismemberUtils_lambda_2a0e6c0b_operator_call(self->unk00, p, *self->unk08);
+        BSDismemberUtils_lambda_2a0e6c0b_operator_call(self->processBone, p, *self->segmentid);
     }
-    BSFlattenedBoneTree_ForEachChild(arTree, aBone, self->unk10);
+    BSFlattenedBoneTree_ForEachChild(arTree, aBone, self->fn);
 }
 }   // namespace ns_BSDismemberUtils_lambda_df3f751e_operator_call
 
@@ -2286,9 +2286,9 @@ bool BSDismemberUtils_lambda_388f7aff_helper_func_cdecl(ManagedObject* const& aH
 namespace ns_BSTObjectArena_Add_BSSubIndexTriShape {
 extern "C" void* BSTObjectArena_Reserve_BSSubIndexTriShape(void* self);
 
-struct BSTObjectArena_Add_BSSubIndexTriShape_Struct {
+struct BSTObjectArena {
     uint8_t unk00[0x38];
-    uint32_t unk38;
+    uint32_t Size;
 };
 
 struct BSTObjectArena_Add_BSSubIndexTriShape_Ref {
@@ -2296,7 +2296,7 @@ struct BSTObjectArena_Add_BSSubIndexTriShape_Ref {
     volatile long refCount;
 };
 
-extern "C" uint32_t BSTObjectArena_Add_BSSubIndexTriShape(BSTObjectArena_Add_BSSubIndexTriShape_Struct* self, void* aP0)
+extern "C" uint32_t BSTObjectArena_Add_BSSubIndexTriShape(BSTObjectArena* self, void* aP0)
 {
     void** slot = reinterpret_cast<void**>(BSTObjectArena_Reserve_BSSubIndexTriShape(self));
     if (slot != nullptr) {
@@ -2305,7 +2305,7 @@ extern "C" uint32_t BSTObjectArena_Add_BSSubIndexTriShape(BSTObjectArena_Add_BSS
             _InterlockedIncrement(&reinterpret_cast<BSTObjectArena_Add_BSSubIndexTriShape_Ref*>(aP0)->refCount);
         }
     }
-    return self->unk38 - 1;
+    return self->Size - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_BSSubIndexTriShape
 
@@ -2411,12 +2411,12 @@ struct ConnectedTRI {
     uint8_t bVisited;
 };
 
-struct ConnectedTRIArray {
+struct BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator {
     void* pad0;
     ConnectedTRI* pBuffer;
 };
 
-void __fastcall BSTArray_ConstructItems_ConnectedTRI(ConnectedTRIArray* pArray, uint32_t aiStartIndex, uint32_t aiCount, const ConnectedTRI* aP0)
+void __fastcall BSTArray_ConstructItems_ConnectedTRI(BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator* pArray, uint32_t aiStartIndex, uint32_t aiCount, const ConnectedTRI* aP0)
 {
     ConnectedTRI* pCurrent = &pArray->pBuffer[aiStartIndex];
     if (aiCount != 0) {
@@ -2583,42 +2583,42 @@ BSContainer::ForEachResult BSTObjectArena<unsigned int, BSTObjectArenaScrapAlign
 
 // @f4 0x14029e970  bscore/BSTObjectArena.h:401
 namespace ns_BSTObjectArena_ForEach_lambda_97616fed {
-struct ChunkPage {
-    uint64_t items[32];
-    ChunkPage* next;
+struct BSTObjectArena_Page {
+    uint64_t cBuffer[32];
+    BSTObjectArena_Page* pNext;
 };
 
 extern "C" void BSDismember_CalculateValidDismembermentLocations_BSGeometry(void* obj, uint64_t item);
 
-struct ChunkQueue {
-    uint64_t u00;
-    ChunkPage* headPage;
-    uint64_t u10;
-    uint64_t u18;
-    uint64_t u20;
-    uint64_t u28;
-    uint64_t* headPtr;
-    uint32_t count;
+struct BSTObjectArena {
+    uint64_t pScrapHeap;
+    BSTObjectArena_Page* pHead;
+    uint64_t ppTail;
+    uint64_t pCurr;
+    uint64_t pAvail;
+    uint64_t pCurrAddPos;
+    uint64_t* pCurrHeadPos;
+    uint32_t Size;
 
     uint32_t BSTObjectArena_ForEach_lambda_97616fed(void*** visitor);
 };
 
 // Iterates over queued items across 256-byte pages and invokes BSDismember_CalculateValidDismembermentLocations_BSGeometry for each.
 // src: reasoned name
-uint32_t ChunkQueue::BSTObjectArena_ForEach_lambda_97616fed(void*** aFunctor) {
-    ChunkPage* pcurr = headPage;
-    uint32_t uinumObj = count;
-    uint64_t* cur = headPtr;
-    uint64_t* pageEnd = pcurr->items + 32;
+uint32_t BSTObjectArena::BSTObjectArena_ForEach_lambda_97616fed(void*** aFunctor) {
+    BSTObjectArena_Page* pcurr = pHead;
+    uint32_t uinumObj = Size;
+    uint64_t* cur = pCurrHeadPos;
+    uint64_t* pageEnd = pcurr->cBuffer + 32;
     while (uinumObj) {
         --uinumObj;
         BSDismember_CalculateValidDismembermentLocations_BSGeometry(**aFunctor, *cur);
         ++cur;
         if (cur >= pageEnd) {
-            pcurr = pcurr->next;
+            pcurr = pcurr->pNext;
             if (pcurr) {
-                cur = pcurr->items;
-                pageEnd = pcurr->items + 32;
+                cur = pcurr->cBuffer;
+                pageEnd = pcurr->cBuffer + 32;
             }
         }
     }
@@ -2734,10 +2734,10 @@ struct BSSubIndexTriShape
     virtual SegData* GetSegments();
 };
 
-struct Block
+struct BSTObjectArena_Page
 {
-    BSSubIndexTriShape* items[32];
-    Block* pNext;
+    BSSubIndexTriShape* cBuffer[32];
+    BSTObjectArena_Page* pNext;
 };
 
 struct Ref;
@@ -2746,14 +2746,14 @@ void BSDismember_CalculateValidDismembermentLocations_BSGeometry(Actor* a, BSSub
 
 struct Lambda
 {
-    bool* pFlag;
-    Ref** ppActor;
+    bool* abRecalculate;
+    Ref** apActor;
 };
 
 struct Arena
 {
     uint64_t pad00;
-    Block* pHead;
+    BSTObjectArena_Page* pHead;
     uint8_t pad10[0x20];
     BSSubIndexTriShape** pCurr;
     uint32_t uiSize;
@@ -2761,14 +2761,14 @@ struct Arena
 
 int BSTObjectArena_ForEach_lambda_c15769e4(Arena* self, const Lambda* aFunctor) throw()
 {
-    Block* pcurr = self->pHead;
+    BSTObjectArena_Page* pcurr = self->pHead;
     uint32_t uinumObj = self->uiSize;
     BSSubIndexTriShape** p = self->pCurr;
-    BSSubIndexTriShape** pEnd = pcurr->items + 32;
+    BSSubIndexTriShape** pEnd = pcurr->cBuffer + 32;
     while (uinumObj != 0)
     {
         uinumObj--;
-        if (*aFunctor->pFlag)
+        if (*aFunctor->abRecalculate)
         {
             if ((*p)->GetSegments())
             {
@@ -2780,16 +2780,16 @@ int BSTObjectArena_ForEach_lambda_c15769e4(Arena* self, const Lambda* aFunctor) 
                     s->pShared->bFlag = 0;
             }
         }
-        BSDismember_CalculateBoneOriginOffset_BSDismemberUtils(*aFunctor->ppActor);
-        BSDismember_CalculateValidDismembermentLocations_BSGeometry((Actor*)*aFunctor->ppActor, *p);
+        BSDismember_CalculateBoneOriginOffset_BSDismemberUtils(*aFunctor->apActor);
+        BSDismember_CalculateValidDismembermentLocations_BSGeometry((Actor*)*aFunctor->apActor, *p);
         p++;
         if (p >= pEnd)
         {
             pcurr = pcurr->pNext;
             if (pcurr)
             {
-                p = pcurr->items;
-                pEnd = pcurr->items + 32;
+                p = pcurr->cBuffer;
+                pEnd = pcurr->cBuffer + 32;
             }
         }
     }
@@ -2802,17 +2802,17 @@ namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_db6fec29 {
 struct Entry;
 struct Visitor;
 
-struct EntryArray {
-    Entry** entries;
-    uint32_t capacity;
+struct BSTArray_NiAVObject_ptr {
+    Entry** pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk0C;
-    uint32_t size;
+    uint32_t iSize;
 
     Entry** At(uint32_t index) const
     {
         Entry** entry = 0;
-        if (size)
-            entry = entries + index;
+        if (iSize)
+            entry = pBuffer + index;
         return entry;
     }
 };
@@ -2820,11 +2820,11 @@ struct EntryArray {
 int32_t BSDismemberUtils_lambda_db6fec29_operator_call(Visitor* visitor, Entry** entry);
 
 // Visits every entry; stops and returns the result as soon as one is not 1 (continue).
-int32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_db6fec29(EntryArray* array, Visitor* functor)
+int32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_db6fec29(BSTArray_NiAVObject_ptr* array, Visitor* functor)
 {
     int32_t result = 1;
     Entry** it = array->At(0);
-    Entry** end = array->At(array->size);
+    Entry** end = array->At(array->iSize);
     for (; it != end; ++it) {
         result = BSDismemberUtils_lambda_db6fec29_operator_call(functor, it);
         if (result != 1)
@@ -2847,9 +2847,9 @@ public:
     struct FlattenedBone
     {
         char pad00[0x82];
-        uint16_t firstChild;     // 0x82
-        uint16_t childCount;    // 0x84
-        uint16_t nextSibling;    // 0x86
+        uint16_t iFirstChild;     // 0x82
+        uint16_t uiChildCount;    // 0x84
+        uint16_t iNextSibling;    // 0x86
         char pad88[0xa0 - 0x88];
     };
 
@@ -2866,17 +2866,17 @@ BSContainer::ForEachResult BSFlattenedBoneTree::ForEachChild(int aBoneIndex, con
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
     const FlattenedBone& bone = pBoneA[aBoneIndex];
-    int childCount = bone.childCount;
+    int childCount = bone.uiChildCount;
     if (childCount)
     {
-        uint16_t child = bone.firstChild;
+        uint16_t child = bone.iFirstChild;
         for (int i = 0; i < childCount; ++i)
         {
             const FlattenedBone& current = pBoneA[(int16_t)child];
             result = arFunctor(*this, (int16_t)child);
             if (result == BSContainer::kAbort)
                 break;
-            child = current.nextSibling;
+            child = current.iNextSibling;
         }
     }
     return result;
@@ -2948,7 +2948,7 @@ struct BGSBodyPartData
 struct BoneTree;
 
 struct BoneFunctionImpl;
-struct BoneTreeFunction;
+struct std_function_BSContainer_ForEachResult_BSFlattenedBoneTree_int;
 
 struct BoneFunctionVtable
 {
@@ -2964,15 +2964,15 @@ struct BoneFunctionBase
     BoneFunctionBase() : vtable(nullptr) {}
 };
 
-struct BoneTreeFunction;
+struct std_function_BSContainer_ForEachResult_BSFlattenedBoneTree_int;
 
 struct BoneCallable
 {
     ProcessBoneCallable* processBone;
     const unsigned int* segmentIndex;
-    BoneTreeFunction* function;
+    std_function_BSContainer_ForEachResult_BSFlattenedBoneTree_int* function;
 
-    BoneCallable(ProcessBoneCallable* processBone_, const unsigned int* segmentIndex_, BoneTreeFunction* function_)
+    BoneCallable(ProcessBoneCallable* processBone_, const unsigned int* segmentIndex_, std_function_BSContainer_ForEachResult_BSFlattenedBoneTree_int* function_)
         : processBone(processBone_), segmentIndex(segmentIndex_), function(function_)
     {
     }
@@ -2982,7 +2982,7 @@ struct BoneFunctionImpl : BoneFunctionBase
 {
     ProcessBoneCallable* processBone;
     const unsigned int* segmentIndex;
-    BoneTreeFunction* function;
+    std_function_BSContainer_ForEachResult_BSFlattenedBoneTree_int* function;
 
     BoneFunctionImpl() {}
     BoneFunctionImpl(BoneCallable callable)
@@ -2991,16 +2991,16 @@ struct BoneFunctionImpl : BoneFunctionBase
     }
 };
 
-struct BoneTreeFunction
+struct std_function_BSContainer_ForEachResult_BSFlattenedBoneTree_int
 {
-    uint8_t space[0x18];
-    BoneFunctionImpl* impl;
+    uint8_t _Space[0x18];
+    BoneFunctionImpl* _Impl;
 };
 
 struct FallbackVisitor
 {
     ProcessBoneCallable* processBone;
-    const unsigned int* segmentIndex;
+    const unsigned int* segmentid;
 };
 
 NiNode* Actor_GetNodeFromBodyPart(Actor* actor, unsigned int limb) throw(); // Q14:
@@ -3009,7 +3009,7 @@ void MemoryManager_UpdateInitState(void* cbuffer, unsigned int* initFence) throw
 void* MemoryManager_Allocate(void* cbuffer, size_t size, unsigned int alignment, bool aligned) throw(); // Q14:
 void BSDismemberUtils_lambda_2a0e6c0b_operator_call(ProcessBoneCallable* processBone, NiNode* node, unsigned int segmentIndex) throw(); // Q14:
 int BSFlattenedBoneTree_GetBoneIndex(BoneTree* boneTree, const uint8_t* name) throw(); // Q14:
-int BSFlattenedBoneTree_ForEachChild(BoneTree* boneTree, int boneIndex, BoneTreeFunction* function) throw(); // Q14:
+int BSFlattenedBoneTree_ForEachChild(BoneTree* boneTree, int boneIndex, std_function_BSContainer_ForEachResult_BSFlattenedBoneTree_int* function) throw(); // Q14:
 void BSVisit_TraverseScenegraphNodes_lambda_b23c6cc7(NiNode* node, FallbackVisitor* visitor) throw(); // Q14:
 
 inline void DismembermentFunctor::operator()(BGSBodyPart* part) const
@@ -3033,13 +3033,13 @@ inline void DismembermentFunctor::operator()(BGSBodyPart* part) const
                 if (boneTree != nullptr)
                 {
                     ProcessBoneCallable* processBone = this->processBone;
-                    BoneTreeFunction function;
+                    std_function_BSContainer_ForEachResult_BSFlattenedBoneTree_int function;
                     BoneFunctionImpl stackImpl;
                     stackImpl.vtable = (const BoneFunctionVtable*)std_Func_impl_vftable_BSFlattenedBoneTree;
                     stackImpl.processBone = processBone;
                     stackImpl.segmentIndex = &cGeometrySegmentIndex;
                     stackImpl.function = &function;
-                    BoneTreeFunction* functionPtr = &function;
+                    std_function_BSContainer_ForEachResult_BSFlattenedBoneTree_int* functionPtr = &function;
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     BoneFunctionImpl* impl = (BoneFunctionImpl*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x28, 0, false);
@@ -3049,18 +3049,18 @@ inline void DismembermentFunctor::operator()(BGSBodyPart* part) const
                         __debugbreak();
                     }
                     impl = new (impl) BoneFunctionImpl(stackImpl);
-                    function.impl = impl;
+                    function._Impl = impl;
                     BSDismemberUtils_lambda_2a0e6c0b_operator_call(this->processBone, nodeFromBodyPart, cGeometrySegmentIndex);
                     int boneIndex = BSFlattenedBoneTree_GetBoneIndex(boneTree, nodeFromBodyPart->kName);
                     BSFlattenedBoneTree_ForEachChild(boneTree, boneIndex, functionPtr);
-                    if (function.impl != nullptr)
-                        function.impl->vtable->_Delete_this(function.impl, function.impl != (BoneFunctionImpl*)function.space);
+                    if (function._Impl != nullptr)
+                        function._Impl->vtable->_Delete_this(function._Impl, function._Impl != (BoneFunctionImpl*)function._Space);
                 }
                 else
                 {
                     FallbackVisitor visitor;
                     visitor.processBone = this->processBone;
-                    visitor.segmentIndex = &cGeometrySegmentIndex;
+                    visitor.segmentid = &cGeometrySegmentIndex;
                     BSVisit_TraverseScenegraphNodes_lambda_b23c6cc7(nodeFromBodyPart, &visitor);
                 }
             }
@@ -3285,11 +3285,11 @@ struct NiNode : public NiAVObject {
     uint16_t childrenCount;
 };
 struct Functor {
-    void* arr;
+    void* shapeA;
     uint32_t operator()(NiObject* g) const {
         Sub* s = g->IsSubIndexTriShape();
         if (s && s->inner->key != FixedStrings_strSkinnedDecalNode) {
-            void** slot = BSTObjectArena_Reserve_BSSubIndexTriShape(arr);
+            void** slot = BSTObjectArena_Reserve_BSSubIndexTriShape(shapeA);
             if (slot) {
                 *slot = s;
                 _InterlockedIncrement(&s->refCount);
@@ -3348,9 +3348,9 @@ struct NiNode : public NiAVObject {
     uint16_t childrenCount;
 };
 struct Functor {
-    void** pTarget;
+    void** apActor;
     uint32_t operator()(BSGeom* g) const {
-        BSDismember_CalculateBoneOriginOffset_BSGeometry(*pTarget, g);
+        BSDismember_CalculateBoneOriginOffset_BSGeometry(*apActor, g);
         return 0;
     }
 };
@@ -3468,9 +3468,9 @@ struct Result0
 
 struct Object
 {
-	unsigned __int64 u0;
-	Type3_8* p8;
-	unsigned __int64 u10;
+	unsigned __int64 _Object_processBone;
+	Type3_8* _Object_segmentid;
+	unsigned __int64 _Object_fn;
 };
 
 struct Type3_8
@@ -3491,10 +3491,10 @@ void std_Callable_obj_ApplyX_BSFlattenedBoneTree(Object* apThis, unsigned __int6
 	{
 	if (v1->u100)
 	{
-	BSDismemberUtils_lambda_2a0e6c0b_operator_call(apThis->u0, v1, apThis->p8->u0);
+	BSDismemberUtils_lambda_2a0e6c0b_operator_call(apThis->_Object_processBone, v1, apThis->_Object_segmentid->u0);
 	}
 	}
-	BSFlattenedBoneTree_ForEachChild(_V0, v0, apThis->u10);
+	BSFlattenedBoneTree_ForEachChild(_V0, v0, apThis->_Object_fn);
 }
 }   // namespace ns_std_Callable_obj_ApplyX_BSFlattenedBoneTree
 
@@ -3512,24 +3512,24 @@ void* BSScrapArray_unsigned_int_ctor_BSDismemberUtils(void* apThis)
 // @f4 0x14029f610  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BSDismember_ConnectedTRI_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSScrapArray_BSDismember_ConnectedTRI {
 public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
+    void* pScrapHeap;          // +0x00
+    void* pBuffer;          // +0x08
+    uint32_t uiAllocSize;       // +0x10
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSScrapArray_BSDismember_ConnectedTRI_ctor();
+    BSScrapArray_BSDismember_ConnectedTRI* BSScrapArray_BSDismember_ConnectedTRI_ctor();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSScrapArray_BSDismember_ConnectedTRI_ctor()
+BSScrapArray_BSDismember_ConnectedTRI* BSScrapArray_BSDismember_ConnectedTRI::BSScrapArray_BSDismember_ConnectedTRI_ctor()
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&f18);
     return this;
 }
@@ -3538,24 +3538,24 @@ Cls* Cls::BSScrapArray_BSDismember_ConnectedTRI_ctor()
 // @f4 0x14029f640  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BSDismember_SortedBoneData_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSScrapArray_BSDismember_SortedBoneData {
 public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
+    void* pScrapHeap;          // +0x00
+    void* pBuffer;          // +0x08
+    uint32_t uiAllocSize;       // +0x10
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSScrapArray_BSDismember_SortedBoneData_ctor();
+    BSScrapArray_BSDismember_SortedBoneData* BSScrapArray_BSDismember_SortedBoneData_ctor();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSScrapArray_BSDismember_SortedBoneData_ctor()
+BSScrapArray_BSDismember_SortedBoneData* BSScrapArray_BSDismember_SortedBoneData::BSScrapArray_BSDismember_SortedBoneData_ctor()
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&f18);
     return this;
 }
@@ -3564,13 +3564,13 @@ Cls* Cls::BSScrapArray_BSDismember_SortedBoneData_ctor()
 // @f4 0x14029f670  bscore/bsstring.h:953
 struct S {
     char pad00[0x1000];
-    uint64_t a1000;
+    uint64_t pString;
     uint32_t a1008;
 };
 
 S* BSStaticStringT_4096_ctor(S* self)
 {
-    self->a1000 = 0;
+    self->pString = 0;
     self->a1008 = 0;
     return self;
 }
@@ -3579,13 +3579,13 @@ S* BSStaticStringT_4096_ctor(S* self)
 namespace ns_BSStringT_char_4096_FixedLengthMemoryManagementPol_ctor {
 struct S {
     char pad00[0x1000];
-    uint64_t a1000;
+    uint64_t pString;
     uint32_t a1008;
 };
 
 S* BSStringT_char_4096_FixedLengthMemoryManagementPol_ctor(S* self)
 {
-    self->a1000 = 0;
+    self->pString = 0;
     self->a1008 = 0;
     return self;
 }
@@ -3677,24 +3677,24 @@ Unknown* Unknown::BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BSDismemberUt
 // @f4 0x14029f7a0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator {
 public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
+    void* pScrapHeap;          // +0x00
+    void* pBuffer;          // +0x08
+    uint32_t uiAllocSize;       // +0x10
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_ctor();
+    BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator* BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_ctor();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_ctor()
+BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator* BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator::BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_ctor()
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&f18);
     return this;
 }
@@ -3703,24 +3703,24 @@ Cls* Cls::BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_ctor()
 // @f4 0x14029f7d0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator {
 public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
+    void* pScrapHeap;          // +0x00
+    void* pBuffer;          // +0x08
+    uint32_t uiAllocSize;       // +0x10
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_ctor();
+    BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator* BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_ctor();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_ctor()
+BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator* BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator::BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_ctor()
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&f18);
     return this;
 }
@@ -3832,14 +3832,14 @@ void* BSTObjectArenaScrapAlignAlloc_16_ctor(void* apThis)
 namespace ns_NiPointer_BSSubIndexTriShape_ctor {
 
 // A counted reference to a RefCounted.
-struct RefPointer {
-    RefPointer(RefCounted* object);
+struct NiPointer_BSSubIndexTriShape {
+    NiPointer_BSSubIndexTriShape(RefCounted* object);
 
-    RefCounted* object;
+    RefCounted* m_pObject;
 };
 
 // Takes a new reference to the object.
-RefPointer::RefPointer(RefCounted* object) : object(object)
+NiPointer_BSSubIndexTriShape::NiPointer_BSSubIndexTriShape(RefCounted* object) : m_pObject(object)
 {
     if (object)
         _InterlockedIncrement(&object->refCount);
@@ -3848,24 +3848,24 @@ RefPointer::RefPointer(RefCounted* object) : object(object)
 
 // @f4 0x14029f940  VC/xrefwrap:409
 namespace ns_std_Callable_obj_lambda_df3f751e_0_ctor_BSDismemberUtils {
-struct Copy3 { uint64_t a; uint64_t b; uint64_t c; };
+struct Copy3 { uint64_t _Object_processBone; uint64_t _Object_segmentid; uint64_t _Object_fn; };
 Copy3* std_Callable_obj_lambda_df3f751e_0_ctor_BSDismemberUtils(Copy3* self, Copy3* _Right)
 {
-    self->a = _Right->a;
-    self->b = _Right->b;
-    self->c = _Right->c;
+    self->_Object_processBone = _Right->_Object_processBone;
+    self->_Object_segmentid = _Right->_Object_segmentid;
+    self->_Object_fn = _Right->_Object_fn;
     return self;
 }
 }   // namespace ns_std_Callable_obj_lambda_df3f751e_0_ctor_BSDismemberUtils
 
 // @f4 0x14029f960  VC/xrefwrap:404
 namespace ns_std_Callable_obj_lambda_df3f751e_0_ctor_BSDismemberUtils_2 {
-struct Copy3 { uint64_t a; uint64_t b; uint64_t c; };
+struct Copy3 { uint64_t _Object_processBone; uint64_t _Object_segmentid; uint64_t _Object_fn; };
 Copy3* std_Callable_obj_lambda_df3f751e_0_ctor_BSDismemberUtils_2(Copy3* self, Copy3* _Right)
 {
-    self->a = _Right->a;
-    self->b = _Right->b;
-    self->c = _Right->c;
+    self->_Object_processBone = _Right->_Object_processBone;
+    self->_Object_segmentid = _Right->_Object_segmentid;
+    self->_Object_fn = _Right->_Object_fn;
     return self;
 }
 }   // namespace ns_std_Callable_obj_lambda_df3f751e_0_ctor_BSDismemberUtils_2
@@ -3952,17 +3952,17 @@ struct ConnectedTRI {
     // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
     static void BSTArrayBase_ctor(void* array);
 
-    uint64_t id;
+    uint64_t uiMyTriID;
     BSScrapArrayAllocator allocator;
     uint8_t items[8];
-    bool loaded;
+    bool bVisited;
 };
 
 // src: modding community (Buffout 4 PDB)
-ConnectedTRI::ConnectedTRI(uint64_t id) : id(id)
+ConnectedTRI::ConnectedTRI(uint64_t id) : uiMyTriID(id)
 {
     BSTArrayBase_ctor(items);
-    loaded = false;
+    bVisited = false;
 }
 }
 }   // namespace ns_BSDismember_ConnectedTRI_ctor_uint64
@@ -3974,13 +3974,13 @@ namespace ns_BSDismember_DismembermentData_ctor {
 // plane, resolves the triangle shape's vertex/index streams and allocates one flag byte per triangle.
 
 struct NiMatrix3 {
-    __m128 entry[3];
+    __m128 m_pEntry[3];
 
     NiMatrix3() {}
     NiMatrix3(const NiMatrix3& other) {
-        _mm_store_ps(reinterpret_cast<float*>(&entry[0]), _mm_load_ps(reinterpret_cast<const float*>(&other.entry[0])));
-        _mm_store_ps(reinterpret_cast<float*>(&entry[1]), _mm_load_ps(reinterpret_cast<const float*>(&other.entry[1])));
-        _mm_store_ps(reinterpret_cast<float*>(&entry[2]), _mm_load_ps(reinterpret_cast<const float*>(&other.entry[2])));
+        _mm_store_ps(reinterpret_cast<float*>(&m_pEntry[0]), _mm_load_ps(reinterpret_cast<const float*>(&other.m_pEntry[0])));
+        _mm_store_ps(reinterpret_cast<float*>(&m_pEntry[1]), _mm_load_ps(reinterpret_cast<const float*>(&other.m_pEntry[1])));
+        _mm_store_ps(reinterpret_cast<float*>(&m_pEntry[2]), _mm_load_ps(reinterpret_cast<const float*>(&other.m_pEntry[2])));
     }
 };
 
@@ -4003,12 +4003,12 @@ struct NiTransform {
 
 namespace BSGraphics {
 struct TriShapeDataAccess {
-    void* pDirect;              // 00
+    void* pQuery;              // 00
     uint8_t unknown08[0x18];    // 08
-    uint32_t uiDataOffset;      // 20
+    uint32_t uiVBSize;      // 20
     uint32_t unknown24;         // 24
     uint8_t* pData;             // 28
-    uint8_t* pFallback;         // 30
+    uint8_t* pIndices;         // 30
 };
 }
 
@@ -4024,7 +4024,7 @@ struct TriShape {
     uint8_t unknown008[0x148];      // 008
     uint64_t uiVertexDesc;          // 150
     uint8_t unknown158[0x8];        // 158
-    uint32_t uiNumTris;             // 160
+    uint32_t TriangleCount;             // 160
     uint8_t unknown164[0x1c];       // 164
     uint32_t uiNumCustomIndices;    // 180
 };
@@ -4105,10 +4105,10 @@ DismembermentData::DismembermentData(const InitParams& arInitParams)
         if (customIndices) {
             uiNumTris = pOriginalTri->uiNumCustomIndices / 3;
             pCustomData = BSGraphics_Renderer_GetTriShapeDataAccess_IndexBuffer(&BSGraphics_gRenderer, customIndices, true);
-            pIndices = pCustomData->pDirect ? pCustomData->pData + pCustomData->uiDataOffset : pCustomData->pFallback;
+            pIndices = pCustomData->pQuery ? pCustomData->pData + pCustomData->uiVBSize : pCustomData->pIndices;
         } else {
-            uiNumTris = pOriginalTri->uiNumTris;
-            pIndices = pTriData->pDirect ? pTriData->pData + pTriData->uiDataOffset : pTriData->pFallback;
+            uiNumTris = pOriginalTri->TriangleCount;
+            pIndices = pTriData->pQuery ? pTriData->pData + pTriData->uiVBSize : pTriData->pIndices;
         }
         uiVertDesc = BSGeometry_GetVertexDesc(pOriginalTri);
         uiStride = static_cast<uint32_t>((uiVertDesc << 2) & 0x3c);
@@ -4146,8 +4146,8 @@ struct Cell
 struct MeatCapData
 {
     uint8_t unk00[0x20000];
-    NiColorA array1[2048];
-    NiColorA array2[2048];
+    NiColorA ColorA[2048];
+    NiColorA SkinBoneWeightsA[2048];
     uint8_t unk30000[0xa200];
     Cell array3[6144];
     uint8_t unk346200[0xe00];
@@ -4161,7 +4161,7 @@ void BSDismember_MeatCapData_Init(MeatCapData* object);
 
 MeatCapData* BSDismember_MeatCapData_ctor(MeatCapData* object)
 {
-    uint64_t* first = &object->array1[0].second;
+    uint64_t* first = &object->ColorA[0].second;
     for (int i = 0x7ff; i >= 0; --i)
     {
         first[-1] = 0;
@@ -4169,7 +4169,7 @@ MeatCapData* BSDismember_MeatCapData_ctor(MeatCapData* object)
         first += 2;
     }
 
-    uint64_t* second = &object->array2[0].second;
+    uint64_t* second = &object->SkinBoneWeightsA[0].second;
     for (int i = 0x7ff; i >= 0; --i)
     {
         second[-1] = 0;
@@ -4356,32 +4356,32 @@ void BSDismember_SortedBoneDataArrayScrap::BSScrapArray_BSDismember_SortedBoneDa
 
 // @f4 0x14029ff50
 namespace ns_BSStaticStringT_4096_dtor {
-struct LocalS { char pad0[0x1000]; void* p; };
-void BSStaticStringT_4096_dtor(LocalS* self)
+struct BSStaticStringT_4096 { char pad0[0x1000]; void* pString; };
+void BSStaticStringT_4096_dtor(BSStaticStringT_4096* self)
 {
-    if (self->p)
-        self->p = 0;
+    if (self->pString)
+        self->pString = 0;
 }
 }   // namespace ns_BSStaticStringT_4096_dtor
 
 // @f4 0x14029ff70  bscore/bsstring.h:670
 namespace ns_BSStringT_char_4096_FixedLengthMemoryManagementPol_dtor {
-struct LocalS { char pad0[0x1000]; void* p; };
-void BSStringT_char_4096_FixedLengthMemoryManagementPol_dtor(LocalS* self)
+struct BSStringT_char_4096_FixedLengthMemoryManagementPol { char pad0[0x1000]; void* pString; };
+void BSStringT_char_4096_FixedLengthMemoryManagementPol_dtor(BSStringT_char_4096_FixedLengthMemoryManagementPol* self)
 {
-    if (self->p)
-        self->p = 0;
+    if (self->pString)
+        self->pString = 0;
 }
 }   // namespace ns_BSStringT_char_4096_FixedLengthMemoryManagementPol_dtor
 
 // @f4 0x14029ff90  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_dtor {
-struct BSTArray_ConnectedTRI { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
+struct BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
 
 extern void BSTArrayBase_dtor(uint64_t);
 extern void BSScrapArrayAllocator_Deallocate(uint64_t);
 
-void BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_dtor(BSTArray_ConnectedTRI* self)
+void BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_dtor(BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator* self)
 {
   uint32_t *value1;
   uint64_t value2;
@@ -4410,23 +4410,23 @@ void BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_dtor(BSTArray_Conne
 
 // @f4 0x1402a0010  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_dtor()
+void BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator::BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -4440,58 +4440,58 @@ extern "C" void ScrapHeap_Deallocate(void* alloc, void* page);
 extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
 
 struct Page {
-    uint32_t items[32];
-    Page* next;
+    uint32_t cBuffer[32];
+    Page* pNext;
 };
 
-struct ChunkQueue {
-    void* alloc;
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    uint32_t* headPtr;
-    uint32_t* curItem;
-    uint32_t count;
+struct BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32 {
+    void* pScrapHeap;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    uint32_t* pCurrAddPos;
+    uint32_t* pCurrHeadPos;
+    uint32_t Size;
 
     void PopFrontPage(Page* cur, Page* next) {
-        if (cur == tail) {
-            headPtr = NULL;
-            curItem = NULL;
-            tailNext = &head;
-            tail = NULL;
+        if (cur == pCurr) {
+            pCurrAddPos = NULL;
+            pCurrHeadPos = NULL;
+            ppTail = &pHead;
+            pCurr = NULL;
         } else {
-            curItem = next->items;
+            pCurrHeadPos = next->cBuffer;
         }
-        ScrapHeap_Deallocate(alloc, cur);
-        head = next;
+        ScrapHeap_Deallocate(pScrapHeap, cur);
+        pHead = next;
     }
 
-    ~ChunkQueue();
+    ~BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32();
 };
 
 // Drains remaining uint32 items and returns pages via the queue allocator.
 // src: reasoned name
-ChunkQueue::~ChunkQueue() {
-    while (count != 0) {
-        Page* cur = head;
-        ++curItem;
-        if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next);
+BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32::~BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32() {
+    while (Size != 0) {
+        Page* cur = pHead;
+        ++pCurrHeadPos;
+        if (pCurrHeadPos >= &cur->cBuffer[32]) {
+            PopFrontPage(cur, cur->pNext);
         }
-        --count;
+        --Size;
     }
-    while (head != NULL) {
-        PopFrontPage(head, head->next);
+    while (pHead != NULL) {
+        PopFrontPage(pHead, pHead->pNext);
     }
-    tail = NULL;
-    headPtr = NULL;
-    curItem = NULL;
-    tailNext = &head;
-    while (freeList != NULL) {
-        Page* next = freeList->next;
-        ScrapHeap_Deallocate(alloc, freeList);
-        freeList = next;
+    pCurr = NULL;
+    pCurrAddPos = NULL;
+    pCurrHeadPos = NULL;
+    ppTail = &pHead;
+    while (pAvail != NULL) {
+        Page* next = pAvail->pNext;
+        ScrapHeap_Deallocate(pScrapHeap, pAvail);
+        pAvail = next;
     }
     BSTObjectArenaScrapAllocBase_dtor(this);
 }
@@ -4527,59 +4527,59 @@ struct Item {
 };
 
 struct Page {
-    Item items[32];
-    Page* next;
+    Item cBuffer[32];
+    Page* pNext;
 };
 
-struct ChunkQueue {
-    void* alloc;
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    Item* headPtr;
-    Item* curItem;
-    uint32_t count;
+struct BSTObjectArena {
+    void* pScrapHeap;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    Item* pCurrAddPos;
+    Item* pCurrHeadPos;
+    uint32_t Size;
 
     void PopFrontPage(Page* cur, Page* next) {
-        if (cur == tail) {
-            headPtr = NULL;
-            curItem = NULL;
-            tailNext = &head;
-            tail = NULL;
+        if (cur == pCurr) {
+            pCurrAddPos = NULL;
+            pCurrHeadPos = NULL;
+            ppTail = &pHead;
+            pCurr = NULL;
         } else {
-            curItem = next->items;
+            pCurrHeadPos = next->cBuffer;
         }
-        ScrapHeap_Deallocate(alloc, cur);
-        head = next;
+        ScrapHeap_Deallocate(pScrapHeap, cur);
+        pHead = next;
     }
 
-    ~ChunkQueue();
+    ~BSTObjectArena();
 };
 
 // Releases remaining smart-pointer items and returns pages via the queue allocator.
 // src: reasoned name
-ChunkQueue::~ChunkQueue() {
-    while (count != 0) {
-        curItem->~Item();
-        Page* cur = head;
-        ++curItem;
-        if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next);
+BSTObjectArena::~BSTObjectArena() {
+    while (Size != 0) {
+        pCurrHeadPos->~Item();
+        Page* cur = pHead;
+        ++pCurrHeadPos;
+        if (pCurrHeadPos >= &cur->cBuffer[32]) {
+            PopFrontPage(cur, cur->pNext);
         }
-        --count;
+        --Size;
     }
-    while (head != NULL) {
-        PopFrontPage(head, head->next);
+    while (pHead != NULL) {
+        PopFrontPage(pHead, pHead->pNext);
     }
-    tail = NULL;
-    headPtr = NULL;
-    curItem = NULL;
-    tailNext = &head;
-    while (freeList != NULL) {
-        Page* next = freeList->next;
-        ScrapHeap_Deallocate(alloc, freeList);
-        freeList = next;
+    pCurr = NULL;
+    pCurrAddPos = NULL;
+    pCurrHeadPos = NULL;
+    ppTail = &pHead;
+    while (pAvail != NULL) {
+        Page* next = pAvail->pNext;
+        ScrapHeap_Deallocate(pScrapHeap, pAvail);
+        pAvail = next;
     }
     BSTObjectArenaScrapAllocBase_dtor(this);
 }
@@ -4599,12 +4599,12 @@ void BSTObjectArena_dtor_BSDismember(void* apArg1)
 
 // @f4 0x1402a0300  gamebryo/corelibs/nimain/nismartpointer.h:119
 namespace ns_NiPointer_BSSubIndexTriShape_dtor {
-struct BSSubIndexTriShape { void (**vt)(BSSubIndexTriShape*); long ref; };
-struct RHold { BSSubIndexTriShape* p; };
-void NiPointer_BSSubIndexTriShape_dtor(RHold* self)
+struct BSSubIndexTriShape { void (**vt)(BSSubIndexTriShape*); long m_uiRefCount; };
+struct NiPointer_BSSubIndexTriShape { BSSubIndexTriShape* m_pObject; };
+void NiPointer_BSSubIndexTriShape_dtor(NiPointer_BSSubIndexTriShape* self)
 {
-    BSSubIndexTriShape* o = self->p;
-    if (o && _InterlockedDecrement(&o->ref) == 0)
+    BSSubIndexTriShape* o = self->m_pObject;
+    if (o && _InterlockedDecrement(&o->m_uiRefCount) == 0)
         o->vt[1](o);
 }
 }   // namespace ns_NiPointer_BSSubIndexTriShape_dtor
@@ -4634,20 +4634,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSFlattenedBoneTree(OwnerBlock239D* self)
+void std_Func_class_dtor_BSFlattenedBoneTree(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(static_cast<const void*>(block) != self);
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_dtor_BSFlattenedBoneTree
@@ -4658,7 +4658,7 @@ struct ObjectStub
     void *unk00;
     void *unk08;
     void *unk10;
-    RefStub *ref;
+    RefStub *_Impl;
 
     // src: reasoned name - releases the stored reference twice, clearing it after each release.
     void std_function_dtor_BSFlattenedBoneTree();
@@ -4666,16 +4666,16 @@ struct ObjectStub
 
 void ObjectStub::std_function_dtor_BSFlattenedBoneTree()
 {
-    RefStub *held = this->ref;
+    RefStub *held = this->_Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Impl = 0;
     }
 
-    held = this->ref;
+    held = this->_Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Impl = 0;
     }
 }
 
@@ -4752,21 +4752,21 @@ void DismembermentData::BSDismember_DismembermentData_dtor()
 
 // @f4 0x1402a0520  bscore/bsstring.h:587
 namespace ns_BSStringT_char_4096_FixedLengthMemoryManagementPol_operator_cast_char {
-struct LocalS { char pad0[0x1000]; void* p; };
-void* BSStringT_char_4096_FixedLengthMemoryManagementPol_operator_cast_char(LocalS* self)
+struct BSStringT_char_4096_FixedLengthMemoryManagementPol { char pad0[0x1000]; void* pString; };
+void* BSStringT_char_4096_FixedLengthMemoryManagementPol_operator_cast_char(BSStringT_char_4096_FixedLengthMemoryManagementPol* self)
 {
-    return self->p ? self->p : (void*)"";
+    return self->pString ? self->pString : (void*)"";
 }
 }   // namespace ns_BSStringT_char_4096_FixedLengthMemoryManagementPol_operator_cast_char
 
 // @f4 0x1402a0540  bssystem/BSTSmartPointer.h:264
 namespace ns_BSTSmartPointer_operator_cast_void_cdecl_void_BSGeometrySegmentSharedData {
 extern void BSTSmartPointerPrivate_IfHelperDummy();
-struct LocalS { void* p; };
-void (*BSTSmartPointer_operator_cast_void_cdecl_void_BSGeometrySegmentSharedData(LocalS* self))()
+struct BSTSmartPointer_BSGeometrySegmentSharedData { void* pPtr; };
+void (*BSTSmartPointer_operator_cast_void_cdecl_void_BSGeometrySegmentSharedData(BSTSmartPointer_BSGeometrySegmentSharedData* self))()
 {
     void (*r)() = &BSTSmartPointerPrivate_IfHelperDummy;
-    if (!self->p) r = 0;
+    if (!self->pPtr) r = 0;
     return r;
 }
 }   // namespace ns_BSTSmartPointer_operator_cast_void_cdecl_void_BSGeometrySegmentSharedData
@@ -4775,11 +4775,11 @@ void (*BSTSmartPointer_operator_cast_void_cdecl_void_BSGeometrySegmentSharedData
 namespace ns_NiPointer_BSSubIndexTriShape_operator_cast_BSSubIndexTriShape {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
-    uint64_t value;
+    uint64_t m_pObject;
 };
 
 // Reads the value through argument 1.
-uint64_t NiPointer_BSSubIndexTriShape_operator_cast_BSSubIndexTriShape(Owner* p) { return p->value; }
+uint64_t NiPointer_BSSubIndexTriShape_operator_cast_BSSubIndexTriShape(Owner* p) { return p->m_pObject; }
 }   // namespace ns_NiPointer_BSSubIndexTriShape_operator_cast_BSSubIndexTriShape
 
 // @f4 0x1402a0570  WindowsKits/8.0/include/um/directxmath.h:301
@@ -4803,11 +4803,11 @@ Quad Quad::DirectX_XMVECTORU32_operator_cast_m128() const
 namespace ns_BSTSmartPointer_operator_arrow_BSGeometrySegmentSharedData {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
-    uint64_t value;
+    uint64_t pPtr;
 };
 
 // Reads the value through argument 1.
-uint64_t BSTSmartPointer_operator_arrow_BSGeometrySegmentSharedData(Owner* p) { return p->value; }
+uint64_t BSTSmartPointer_operator_arrow_BSGeometrySegmentSharedData(Owner* p) { return p->pPtr; }
 }   // namespace ns_BSTSmartPointer_operator_arrow_BSGeometrySegmentSharedData
 
 // @f4 0x1402a0590  gamebryo/corelibs/nimain/nismartpointer.h:137
@@ -4822,45 +4822,45 @@ BSSubIndexTriShape* NiPointer_BSSubIndexTriShape_operator_arrow(const layout::Ni
 namespace ns_BSTArrayConstIterator_NiTransform_operator_mul {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
-    uint64_t value;
+    uint64_t pCurrent;
 };
 
 // Reads the value through argument 1.
-uint64_t BSTArrayConstIterator_NiTransform_operator_mul(Owner* p) { return p->value; }
+uint64_t BSTArrayConstIterator_NiTransform_operator_mul(Owner* p) { return p->pCurrent; }
 }   // namespace ns_BSTArrayConstIterator_NiTransform_operator_mul
 
 // @f4 0x1402a05b0  bscore/BSTArray.inl:1707
 namespace ns_BSTArrayIterator_BSDismember_ConnectedTRI_operator_mul {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
-    uint64_t value;
+    uint64_t pCurrent;
 };
 
 // Reads the value through argument 1.
-uint64_t BSTArrayIterator_BSDismember_ConnectedTRI_operator_mul(Owner* p) { return p->value; }
+uint64_t BSTArrayIterator_BSDismember_ConnectedTRI_operator_mul(Owner* p) { return p->pCurrent; }
 }   // namespace ns_BSTArrayIterator_BSDismember_ConnectedTRI_operator_mul
 
 // @f4 0x1402a05c0  gamebryo/corelibs/nimain/nismartpointer.h:131
 namespace ns_NiPointer_BSSkin_BoneData_operator_mul {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
-    uint64_t value;
+    uint64_t m_pObject;
 };
 
 // Reads the value through argument 1.
-uint64_t NiPointer_BSSkin_BoneData_operator_mul(Owner* p) { return p->value; }
+uint64_t NiPointer_BSSkin_BoneData_operator_mul(Owner* p) { return p->m_pObject; }
 }   // namespace ns_NiPointer_BSSkin_BoneData_operator_mul
 
 // @f4 0x1402a05d0  gamebryo/corelibs/nimain/NiColor.inl:248
 namespace ns_operator_mul_NiColorA {
-struct LocalV4 { float x, y, z, w; };
-LocalV4* operator_mul_NiColorA(LocalV4* self, float fScalar, LocalV4* c)
+struct NiColorA { float r, g, b, a; };
+NiColorA* operator_mul_NiColorA(NiColorA* self, float fScalar, NiColorA* c)
 {
     *self = *c;
-    self->x *= fScalar;
-    self->y *= fScalar;
-    self->z *= fScalar;
-    self->w *= fScalar;
+    self->r *= fScalar;
+    self->g *= fScalar;
+    self->b *= fScalar;
+    self->a *= fScalar;
     return self;
 }
 }   // namespace ns_operator_mul_NiColorA
@@ -4890,14 +4890,14 @@ V4a* operator_mul_NiPoint3A(V4a* self, float fScalar, V4a* pt)
 
 // @f4 0x1402a0660  gamebryo/corelibs/nimain/NiColor.inl:203
 namespace ns_NiColorA_operator_mul {
-struct LocalV4 { float x, y, z, w; };
-LocalV4* NiColorA_operator_mul(LocalV4* src, LocalV4* out, float fScalar)
+struct NiColorA { float r, g, b, a; };
+NiColorA* NiColorA_operator_mul(NiColorA* src, NiColorA* out, float fScalar)
 {
     *out = *src;
-    out->x *= fScalar;
-    out->y *= fScalar;
-    out->z *= fScalar;
-    out->w *= fScalar;
+    out->r *= fScalar;
+    out->g *= fScalar;
+    out->b *= fScalar;
+    out->a *= fScalar;
     return out;
 }
 }   // namespace ns_NiColorA_operator_mul
@@ -4949,12 +4949,12 @@ V4a* NiTransform_operator_mul_NiPoint3A(LocalM4* m, V4a* out, V4a* arPoint)
 // @f4 0x1402a0720  bscore/BSTArray.inl:1627
 namespace ns_BSTArrayConstIterator_NiTransform_operator_inc {
 struct Object {
-    uintptr_t value;
+    uintptr_t pCurrent;
 };
 
 uintptr_t BSTArrayConstIterator_NiTransform_operator_inc(Object* obj)
 {
-    obj->value += 8;
+    obj->pCurrent += 8;
     return reinterpret_cast<uintptr_t>(obj);
 }
 }   // namespace ns_BSTArrayConstIterator_NiTransform_operator_inc
@@ -4962,37 +4962,37 @@ uintptr_t BSTArrayConstIterator_NiTransform_operator_inc(Object* obj)
 // @f4 0x1402a0730  bscore/BSTArray.inl:1729
 namespace ns_BSTArrayIterator_BSDismember_ConnectedTRI_operator_inc {
 struct Obj {
-    unsigned __int64 m_value;
+    unsigned __int64 pCurrent;
 };
-Obj* BSTArrayIterator_BSDismember_ConnectedTRI_operator_inc(Obj* self) { self->m_value += 0x30; return self; }
+Obj* BSTArrayIterator_BSDismember_ConnectedTRI_operator_inc(Obj* self) { self->pCurrent += 0x30; return self; }
 }   // namespace ns_BSTArrayIterator_BSDismember_ConnectedTRI_operator_inc
 
 // @f4 0x1402a0740  gamebryo/corelibs/nimain/NiColor.inl:193
 namespace ns_NiColorA_operator_sub {
 // NiColorA_operator_sub: four-component float subtraction, returning this minus a_rhs by value.
 
-struct Float4
+struct NiColorA
 {
-    Float4& operator-=(const Float4& a_rhs)
+    NiColorA& operator-=(const NiColorA& a_rhs)
     {
-        x -= a_rhs.x;
-        y -= a_rhs.y;
-        z -= a_rhs.z;
-        w -= a_rhs.w;
+        r -= a_rhs.r;
+        g -= a_rhs.g;
+        b -= a_rhs.b;
+        a -= a_rhs.a;
         return *this;
     }
 
-    Float4 NiColorA_operator_sub(const Float4& a_rhs) const;
+    NiColorA NiColorA_operator_sub(const NiColorA& a_rhs) const;
 
-    float x;
-    float y;
-    float z;
-    float w;
+    float r;
+    float g;
+    float b;
+    float a;
 };
 
-Float4 Float4::NiColorA_operator_sub(const Float4& c) const
+NiColorA NiColorA::NiColorA_operator_sub(const NiColorA& c) const
 {
-    Float4 result(*this);
+    NiColorA result(*this);
     result -= c;
     return result;
 }
@@ -5021,12 +5021,12 @@ Point2 Point2::NiPoint2_operator_sub(const Point2& pt) const
 // @f4 0x1402a07d0  gamebryo/corelibs/nimain/NiColor.inl:183
 namespace ns_NiColorA_operator_add {
 // Four-float addition from the reviewed New Vegas reference.
-struct Float4 {
+struct NiColorA {
  float r,g,b,a;
- Float4 NiColorA_operator_add(const Float4& d) const;
+ NiColorA NiColorA_operator_add(const NiColorA& d) const;
 };
-Float4 Float4::NiColorA_operator_add(const Float4& d) const {
- Float4 c=*this;
+NiColorA NiColorA::NiColorA_operator_add(const NiColorA& d) const {
+ NiColorA c=*this;
  c.r+=d.r; c.g+=d.g; c.b+=d.b; c.a+=d.a;
  return c;
 }
@@ -5048,10 +5048,10 @@ struct Callable
 };
 
 // The functor that owns the callable.  src: reasoned name
-struct Functor
+struct std__Func_class
 {
     uint8_t   m_pad00[0x18];
-    Callable* m_pCallable;     // +0x18
+    Callable* _Impl;     // +0x18
 };
 
 // Reports a call on an empty functor.  src: symbol (std::_Xbad_function_call)
@@ -5060,9 +5060,9 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_function_call();
 }
 
 // Invokes the stored callable.  src: reasoned name
-void std_Func_class_operator_call_BSFlattenedBoneTree(Functor* self, int _Vx0, int _Vx1)
+void std_Func_class_operator_call_BSFlattenedBoneTree(std__Func_class* self, int _Vx0, int _Vx1)
 {
-    Callable* pCallable = self->m_pCallable;
+    Callable* pCallable = self->_Impl;
     if (pCallable == NULL)
         std::_Xbad_function_call();
 
@@ -5084,14 +5084,14 @@ class NiRefObject {
 public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 };
 #endif
 
 NiRefObject** NiPointer_BSSubIndexTriShape_scalar_deleting_dtor(NiRefObject** object, unsigned int flags)
 {
     NiRefObject* referenced = *object;
-    if (referenced && _InterlockedDecrement(&referenced->refCount) == 0) {
+    if (referenced && _InterlockedDecrement(&referenced->m_uiRefCount) == 0) {
         referenced->DeleteThis();
     }
     if (flags & 1) {
@@ -5193,7 +5193,7 @@ public:
 
     ScrapHeap* pScrapHeap;         // 00
     void* pBuffer;            // 08
-    unsigned int uiCapacity;  // 10
+    unsigned int uiAllocSize;  // 10
 };
 
 // BSTArrayBase::~BSTArrayBase (protected; called by placeholder until BSTArray.h declares it)
@@ -5416,36 +5416,36 @@ namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Cle
 extern "C" void ScrapHeap_Deallocate(void* alloc, void* page);
 
 struct Page {
-    uint32_t items[32];
-    Page* next;
+    uint32_t cBuffer[32];
+    Page* pNext;
 };
 
-struct ChunkQueue {
-    void* alloc;
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    uint32_t* headPtr;
-    uint32_t* curItem;
-    uint32_t count;
+struct BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32 {
+    void* pScrapHeap;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    uint32_t* pCurrAddPos;
+    uint32_t* pCurrHeadPos;
+    uint32_t Size;
 
     void PopFrontPage(Page* cur, Page* next, bool freePages) {
-        if (cur == tail) {
-            headPtr = NULL;
-            curItem = NULL;
-            tailNext = &head;
-            tail = NULL;
+        if (cur == pCurr) {
+            pCurrAddPos = NULL;
+            pCurrHeadPos = NULL;
+            ppTail = &pHead;
+            pCurr = NULL;
         } else {
-            curItem = next->items;
+            pCurrHeadPos = next->cBuffer;
         }
         if (freePages) {
-            ScrapHeap_Deallocate(alloc, cur);
+            ScrapHeap_Deallocate(pScrapHeap, cur);
         } else {
-            cur->next = freeList;
-            freeList = head;
+            cur->pNext = pAvail;
+            pAvail = pHead;
         }
-        head = next;
+        pHead = next;
     }
 
     void Clear(bool freePages);
@@ -5453,27 +5453,27 @@ struct ChunkQueue {
 
 // Clears queued 32-bit items and optionally frees active and free-list pages.
 // src: reasoned name
-void ChunkQueue::Clear(bool abFreeMemory) {
-    while (count != 0) {
-        Page* cur = head;
-        ++curItem;
-        if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next, abFreeMemory);
+void BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32::Clear(bool abFreeMemory) {
+    while (Size != 0) {
+        Page* cur = pHead;
+        ++pCurrHeadPos;
+        if (pCurrHeadPos >= &cur->cBuffer[32]) {
+            PopFrontPage(cur, cur->pNext, abFreeMemory);
         }
-        --count;
+        --Size;
     }
-    while (head != NULL) {
-        PopFrontPage(head, head->next, abFreeMemory);
+    while (pHead != NULL) {
+        PopFrontPage(pHead, pHead->pNext, abFreeMemory);
     }
-    tail = NULL;
-    headPtr = NULL;
-    curItem = NULL;
-    tailNext = &head;
+    pCurr = NULL;
+    pCurrAddPos = NULL;
+    pCurrHeadPos = NULL;
+    ppTail = &pHead;
     if (abFreeMemory) {
-        while (freeList != NULL) {
-            Page* next = freeList->next;
-            ScrapHeap_Deallocate(alloc, freeList);
-            freeList = next;
+        while (pAvail != NULL) {
+            Page* next = pAvail->pNext;
+            ScrapHeap_Deallocate(pScrapHeap, pAvail);
+            pAvail = next;
         }
     }
 }
@@ -5497,37 +5497,37 @@ struct Item {
 struct Page {
     enum { ITEMS_PER_PAGE = 32 };
 
-    Item items[ITEMS_PER_PAGE];
-    Page* next;
+    Item cBuffer[ITEMS_PER_PAGE];
+    Page* pNext;
 };
 
-struct ChunkQueue {
-    void* alloc;
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    Item* headPtr;
-    Item* curItem;
-    uint32_t count;
+struct BSTObjectArena {
+    void* pScrapHeap;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    Item* pCurrAddPos;
+    Item* pCurrHeadPos;
+    uint32_t Size;
 
     // Drops the front page: the queue either recycles it into the free list or hands it back.
     void PopFrontPage(Page* cur, Page* next, bool freePages) {
-        if (cur == tail) {
-            headPtr = NULL;
-            curItem = NULL;
-            tailNext = &head;
-            tail = NULL;
+        if (cur == pCurr) {
+            pCurrAddPos = NULL;
+            pCurrHeadPos = NULL;
+            ppTail = &pHead;
+            pCurr = NULL;
         } else {
-            curItem = next->items;
+            pCurrHeadPos = next->cBuffer;
         }
         if (freePages) {
-            ScrapHeap_Deallocate(alloc, cur);
+            ScrapHeap_Deallocate(pScrapHeap, cur);
         } else {
-            cur->next = freeList;
-            freeList = head;
+            cur->pNext = pAvail;
+            pAvail = pHead;
         }
-        head = next;
+        pHead = next;
     }
 
     void Clear(bool freePages);
@@ -5535,34 +5535,34 @@ struct ChunkQueue {
 
 // Empties the queue: releases every held object, then drains the remaining pages and the free list.
 // src: reasoned name
-void ChunkQueue::Clear(bool freePages) {
-    while (count != 0) {
-        NiRefObject* obj = curItem->obj;
+void BSTObjectArena::Clear(bool freePages) {
+    while (Size != 0) {
+        NiRefObject* obj = pCurrHeadPos->obj;
         if (obj != NULL) {
             long left = _InterlockedDecrement(&obj->m_uiRefCount);
             if (left == 0) {
                 obj->ReleaseThis();
             }
         }
-        Page* cur = head;
-        ++curItem;
-        if (curItem >= cur->items + Page::ITEMS_PER_PAGE) {
-            PopFrontPage(cur, cur->next, freePages);
+        Page* cur = pHead;
+        ++pCurrHeadPos;
+        if (pCurrHeadPos >= cur->cBuffer + Page::ITEMS_PER_PAGE) {
+            PopFrontPage(cur, cur->pNext, freePages);
         }
-        --count;
+        --Size;
     }
-    while (head != NULL) {
-        PopFrontPage(head, head->next, freePages);
+    while (pHead != NULL) {
+        PopFrontPage(pHead, pHead->pNext, freePages);
     }
-    tail = NULL;
-    headPtr = NULL;
-    curItem = NULL;
-    tailNext = &head;
+    pCurr = NULL;
+    pCurrAddPos = NULL;
+    pCurrHeadPos = NULL;
+    ppTail = &pHead;
     if (freePages) {
-        while (freeList != NULL) {
-            Page* next = freeList->next;
-            ScrapHeap_Deallocate(alloc, freeList);
-            freeList = next;
+        while (pAvail != NULL) {
+            Page* next = pAvail->pNext;
+            ScrapHeap_Deallocate(pScrapHeap, pAvail);
+            pAvail = next;
         }
     }
 }
@@ -5606,36 +5606,36 @@ struct Item {
 };
 
 struct Page {
-    Item items[1];
-    Page* next;
+    Item cBuffer[1];
+    Page* pNext;
 };
 
-struct Arena {
-    void* pHeap;
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    Item* headPtr;
-    Item* curItem;
-    uint32_t count;
+struct BSTObjectArena {
+    void* pScrapHeap;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    Item* pCurrAddPos;
+    Item* pCurrHeadPos;
+    uint32_t Size;
 
     void PopFrontPage(Page* cur, Page* next, bool freePages) {
-        if (cur == tail) {
-            headPtr = 0;
-            curItem = 0;
-            tailNext = &head;
-            tail = 0;
+        if (cur == pCurr) {
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
         } else {
-            curItem = next->items;
+            pCurrHeadPos = next->cBuffer;
         }
         if (freePages) {
-            ScrapHeap_Deallocate(pHeap, cur);
+            ScrapHeap_Deallocate(pScrapHeap, cur);
         } else {
-            cur->next = freeList;
-            freeList = head;
+            cur->pNext = pAvail;
+            pAvail = pHead;
         }
-        head = next;
+        pHead = next;
     }
 
     void Clear(bool freePages);
@@ -5643,28 +5643,28 @@ struct Arena {
 
 // Destroys all arena objects and optionally frees active and free-list pages.
 // src: PC_PDB_2019 0x1402a0fa0
-void Arena::Clear(bool abFreeMemory) {
-    while (count != 0) {
-        curItem->~Item();
-        Page* cur = head;
-        ++curItem;
-        if (curItem >= &cur->items[1]) {
-            PopFrontPage(cur, cur->next, abFreeMemory);
+void BSTObjectArena::Clear(bool abFreeMemory) {
+    while (Size != 0) {
+        pCurrHeadPos->~Item();
+        Page* cur = pHead;
+        ++pCurrHeadPos;
+        if (pCurrHeadPos >= &cur->cBuffer[1]) {
+            PopFrontPage(cur, cur->pNext, abFreeMemory);
         }
-        --count;
+        --Size;
     }
-    while (head != 0) {
-        PopFrontPage(head, head->next, abFreeMemory);
+    while (pHead != 0) {
+        PopFrontPage(pHead, pHead->pNext, abFreeMemory);
     }
-    tail = 0;
-    headPtr = 0;
-    curItem = 0;
-    tailNext = &head;
+    pCurr = 0;
+    pCurrAddPos = 0;
+    pCurrHeadPos = 0;
+    ppTail = &pHead;
     if (abFreeMemory) {
-        while (freeList != 0) {
-            Page* next = freeList->next;
-            ScrapHeap_Deallocate(pHeap, freeList);
-            freeList = next;
+        while (pAvail != 0) {
+            Page* next = pAvail->pNext;
+            ScrapHeap_Deallocate(pScrapHeap, pAvail);
+            pAvail = next;
         }
     }
 }
@@ -5685,10 +5685,10 @@ struct LocalBSTObjectArenaScrapAlignAlloc {
 };
 
 // src: PC_PDB_2019 0x1402a1170 (BSTObjectArena<unsigned int,BSTObjectArenaScrapAlignAlloc<16>,32>)
-struct LocalBSTObjectArena : LocalBSTObjectArenaScrapAlignAlloc {
+struct BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32 : LocalBSTObjectArenaScrapAlignAlloc {
     // src: PC_PDB_2019 0x1402a1170 (BSTObjectArena::Page)
     struct Page {
-        unsigned int Data[32];  // src: reasoned
+        unsigned int cBuffer[32];  // src: reasoned
         Page* pNext;            // src: reasoned
     };
 
@@ -5704,7 +5704,7 @@ struct LocalBSTObjectArena : LocalBSTObjectArenaScrapAlignAlloc {
 };
 
 // src: PC_PDB_2019 0x1402a1170 (BSTObjectArena<...>::ClearFront(abFreeMemory))
-void LocalBSTObjectArena::BSTObjectArena_ClearFront_uint_BSTObjectArenaScrapAlignAlloc(bool abFreeMemory) {
+void BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32::BSTObjectArena_ClearFront_uint_BSTObjectArenaScrapAlignAlloc(bool abFreeMemory) {
     pCurrHeadPos += sizeof(unsigned int);
     Page* page = pHead;
     if (pCurrHeadPos >= (char*)&page->pNext) {
@@ -5737,12 +5737,12 @@ void BSTObjectArena_RemoveHeadPage_BSSubIndexTriShape(SmartPointerQueue* a_queue
 // A queue of smart pointers kept in blocks of 32 entries; the read cursor at +0x30, the count at +0x38.
 struct SmartPointerQueue
 {
-	void* m_unk00;
+	void* pScrapHeap;
 	NiRefObject** m_block;
-	void* m_unk10;
-	void* m_unk18;
-	void* m_unk20;
-	void* m_unk28;
+	void* ppTail;
+	void* pCurr;
+	void* pAvail;
+	void* pCurrAddPos;
 	NiRefObject** m_cursor;
 	int m_count;
 
@@ -5773,31 +5773,31 @@ struct WorkRecord
     std::aligned_storage<0x347170, 8>::type recordState;
 };
 
-struct WorkRecordPool
+struct BSTObjectArena
 {
-    ScrapHeap* heap;
-    WorkBlock* firstBlock;
-    WorkBlock** tailLink;
-    WorkBlock* currentBlock;
-    WorkBlock* freeBlocks;
-    WorkRecord* nextRecord;
-    WorkRecord* firstRecord;
-    uint32_t recordCount;
+    ScrapHeap* pScrapHeap;
+    WorkBlock* pHead;
+    WorkBlock** ppTail;
+    WorkBlock* pCurr;
+    WorkBlock* pAvail;
+    WorkRecord* pCurrAddPos;
+    WorkRecord* pCurrHeadPos;
+    uint32_t Size;
 
     void BSTObjectArena_ClearFront_BSDismember(bool releaseBlock);
 };
 
 void BSDismember_DismembermentData_dtor(WorkRecord* record);
-void BSTObjectArena_RemoveHeadPage_BSDismember(WorkRecordPool* pool, bool releaseBlock);
+void BSTObjectArena_RemoveHeadPage_BSDismember(BSTObjectArena* pool, bool releaseBlock);
 
-void WorkRecordPool::BSTObjectArena_ClearFront_BSDismember(bool abFreeMemory)
+void BSTObjectArena::BSTObjectArena_ClearFront_BSDismember(bool abFreeMemory)
 {
-    BSDismember_DismembermentData_dtor(firstRecord);
-    WorkRecord* firstBlockRecord = reinterpret_cast<WorkRecord*>(firstBlock);
-    ++firstRecord;
-    if (firstRecord >= firstBlockRecord + 1)
+    BSDismember_DismembermentData_dtor(pCurrHeadPos);
+    WorkRecord* firstBlockRecord = reinterpret_cast<WorkRecord*>(pHead);
+    ++pCurrHeadPos;
+    if (pCurrHeadPos >= firstBlockRecord + 1)
         BSTObjectArena_RemoveHeadPage_BSDismember(this, abFreeMemory);
-    --recordCount;
+    --Size;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_BSDismember
 
@@ -5854,13 +5854,13 @@ bool NiPoint3A::CloseEnough(const NiPoint3A& aptOther, float afDelta)
 
 // @f4 0x1402a1370  bscore/bsstring.h:607
 namespace ns_BSStringT_char_4096_FixedLengthMemoryManagementPol_CopyFrom {
-struct LocalS { char pad0[0x1000]; char* buf; char pad1008[2]; uint16_t size; };
-void BSStringT_char_4096_FixedLengthMemoryManagementPol_CopyFrom(LocalS* self, size_t auiDestOffset, char* apSrcStart, size_t auiElemCount)
+struct BSStringT_char_4096_FixedLengthMemoryManagementPol { char pad0[0x1000]; char* pString; char pad1008[2]; uint16_t sMaxLen; };
+void BSStringT_char_4096_FixedLengthMemoryManagementPol_CopyFrom(BSStringT_char_4096_FixedLengthMemoryManagementPol* self, size_t auiDestOffset, char* apSrcStart, size_t auiElemCount)
 {
-    uint64_t avail = (uint64_t)self->size - auiDestOffset;
+    uint64_t avail = (uint64_t)self->sMaxLen - auiDestOffset;
     uint64_t uidestElem = avail < auiElemCount ? avail : auiElemCount;
-    char* pdestStart = self->buf + auiDestOffset;
-    if (apSrcStart + auiElemCount > pdestStart && self->buf + uidestElem > apSrcStart)
+    char* pdestStart = self->pString + auiDestOffset;
+    if (apSrcStart + auiElemCount > pdestStart && self->pString + uidestElem > apSrcStart)
         memmove_s(pdestStart, uidestElem, apSrcStart, auiElemCount);
     else
         memcpy_s(pdestStart, uidestElem, apSrcStart, auiElemCount);
@@ -5988,9 +5988,9 @@ namespace ns_BSDismember_MeatCapData_Init {
 struct RecS { uint16_t first; char rest[0x206]; };
 struct MeatCapData {
     char pad0[0x32000];
-    uint64_t q[0x400];
+    uint64_t EyeData[0x400];
     char pad34000[0x3000];
-    uint16_t a[0x1800];
+    uint16_t OldToNewIndexArray[0x1800];
     char pad3a000[0x206];
     RecS b[0x1800];
     void Init();
@@ -5998,10 +5998,10 @@ struct MeatCapData {
 void MeatCapData::Init()
 {
     for (int i = 0; i < 0x1800; ++i) {
-        a[i] = 0xffff;
+        OldToNewIndexArray[i] = 0xffff;
         b[i].first = 0;
     }
-    uint64_t* p = q;
+    uint64_t* p = EyeData;
     for (int i = 0; i < 0x80; ++i) {
         p[0] = 0; p[1] = 0; p[2] = 0;
         p += 8;
@@ -6164,14 +6164,14 @@ class NiAVObject {
 public:
     bool BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_QEmpty();
 
-    void* vtable;
+    void* pScrapHeap;
     uint8_t pad8[0x30];
-    uint32_t flags;
+    uint32_t Size;
 };
 
 bool NiAVObject::BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_QEmpty()
 {
-    return flags == 0;
+    return Size == 0;
 }
 }   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_QEmpty
 
@@ -6181,14 +6181,14 @@ class NiAVObject {
 public:
     bool BSTObjectArena_QEmpty_BSSubIndexTriShape();
 
-    void* vtable;
+    void* pScrapHeap;
     uint8_t pad8[0x30];
-    uint32_t flags;
+    uint32_t Size;
 };
 
 bool NiAVObject::BSTObjectArena_QEmpty_BSSubIndexTriShape()
 {
-    return flags == 0;
+    return Size == 0;
 }
 }   // namespace ns_BSTObjectArena_QEmpty_BSSubIndexTriShape
 
@@ -6198,14 +6198,14 @@ class NiAVObject {
 public:
     bool BSTObjectArena_QEmpty_BSDismember();
 
-    void* vtable;
+    void* pScrapHeap;
     uint8_t pad8[0x30];
-    uint32_t flags;
+    uint32_t Size;
 };
 
 bool NiAVObject::BSTObjectArena_QEmpty_BSDismember()
 {
-    return flags == 0;
+    return Size == 0;
 }
 }   // namespace ns_BSTObjectArena_QEmpty_BSDismember
 
@@ -6242,12 +6242,12 @@ void* BSDismember_DismembermentData_QMeatCapData(void* self) { return self; }
 namespace ns_TESModel_QModelAsFixedString {
 struct TESModel {
     uint64_t unk00;
-    uint8_t unk08;
+    void* cModel;
     void* QModelAsFixedString();
 };
 
 void* TESModel::QModelAsFixedString() {
-    return &unk08;
+    return &cModel;
 }
 }   // namespace ns_TESModel_QModelAsFixedString
 
@@ -6304,13 +6304,13 @@ void* DismembermentData::QOriginalTri() { return pOriginalTri; }
 
 // @f4 0x1402a19c0  gamebryo/corelibs/nimain/BSGeometrySegmentData.h:278
 namespace ns_BSGeometrySegmentData_QProcessedCutOffsets {
-struct LocalO { char pad0[0x60]; uint8_t flag; };
-    struct BSGeometrySegmentData { char pad0[0x10]; LocalO* o;
+struct BSGeometrySegmentSharedData { char pad0[0x60]; uint8_t bProcessedCutOffsets; };
+    struct BSGeometrySegmentData { char pad0[0x10]; BSGeometrySegmentSharedData* spSharedData;
     uint32_t QProcessedCutOffsets();
 };
 uint32_t BSGeometrySegmentData::QProcessedCutOffsets()
 {
-    return o ? o->flag : 0;
+    return spSharedData ? spSharedData->bProcessedCutOffsets : 0;
 }
 }   // namespace ns_BSGeometrySegmentData_QProcessedCutOffsets
 
@@ -6339,25 +6339,25 @@ void* Instance::QRootParent() {
 // @f4 0x1402a19e0  bscore/BSTObjectArena.h:154
 namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_QSize {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32 {
     uint8_t unknown0[56];
-    int value;
+    int Size;
 };
 
 // Reads the value through argument 1.
-int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_QSize(Owner* p) { return p->value; }
+int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_QSize(BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32* p) { return p->Size; }
 }   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_QSize
 
 // @f4 0x1402a19f0  bscore/BSTObjectArena.h:154
 namespace ns_BSTObjectArena_QSize_BSSubIndexTriShape {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct BSTObjectArena {
     uint8_t unknown0[56];
-    int value;
+    int Size;
 };
 
 // Reads the value through argument 1.
-int BSTObjectArena_QSize_BSSubIndexTriShape(Owner* p) { return p->value; }
+int BSTObjectArena_QSize_BSSubIndexTriShape(BSTObjectArena* p) { return p->Size; }
 }   // namespace ns_BSTObjectArena_QSize_BSSubIndexTriShape
 
 // @f4 0x1402a1a00  shared/tempeffects/BSDismember.h:393
@@ -6368,10 +6368,10 @@ unsigned int BSDismember_DismembermentData_QStride(void* self)
 
 // @f4 0x1402a1a10  bscore/bsstring.h:698
 namespace ns_BSStringT_char_4096_FixedLengthMemoryManagementPol_QString {
-struct LocalS { char pad0[0x1000]; void* p; };
-void* BSStringT_char_4096_FixedLengthMemoryManagementPol_QString(LocalS* self)
+struct BSStringT_char_4096_FixedLengthMemoryManagementPol { char pad0[0x1000]; void* pString; };
+void* BSStringT_char_4096_FixedLengthMemoryManagementPol_QString(BSStringT_char_4096_FixedLengthMemoryManagementPol* self)
 {
-    return self->p ? self->p : (void*)"";
+    return self->pString ? self->pString : (void*)"";
 }
 }   // namespace ns_BSStringT_char_4096_FixedLengthMemoryManagementPol_QString
 
@@ -6408,10 +6408,10 @@ void* DismembermentData::QVertices() { return pVerts; }
 
 // @f4 0x1402a1a60  gamebryo/corelibs/nimain/nismartpointer.h:82
 namespace ns_NiPointer_BSSubIndexTriShape_Release {
-struct BSSubIndexTriShape { void (**vt)(BSSubIndexTriShape*); long ref; };
+struct BSSubIndexTriShape { void (**vt)(BSSubIndexTriShape*); long m_uiRefCount; };
 void NiPointer_BSSubIndexTriShape_Release(void* self, BSSubIndexTriShape* apObject)
 {
-    if (apObject && _InterlockedDecrement(&apObject->ref) == 0)
+    if (apObject && _InterlockedDecrement(&apObject->m_uiRefCount) == 0)
         apObject->vt[1](apObject);
 }
 }   // namespace ns_NiPointer_BSSubIndexTriShape_Release
@@ -6428,44 +6428,44 @@ struct Block
     }
 };
 
-struct BlockQueue
+struct BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32
 {
-    Pool* pool;
-    Block* head;
-    Block** insertionLink;
-    Block* last;
-    Block* recycled;
-    Block* readBlock;
-    Block* nextReadBlock;
+    Pool* pScrapHeap;
+    Block* pHead;
+    Block** ppTail;
+    Block* pCurr;
+    Block* pAvail;
+    Block* pCurrAddPos;
+    Block* pCurrHeadPos;
 };
 
 void ScrapHeap_Deallocate(Pool* pool, Block* block);
 
-void BSTObjectArena_RemoveHeadPage_uint_BSTObjectArenaScrapAlignAlloc(BlockQueue* queue, bool abFreeMemory)
+void BSTObjectArena_RemoveHeadPage_uint_BSTObjectArenaScrapAlignAlloc(BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32* queue, bool abFreeMemory)
 {
-    Block*& head = queue->head;
+    Block*& head = queue->pHead;
     Block* removed = head;
     Block* next = removed->Next();
-    if (removed == queue->last)
+    if (removed == queue->pCurr)
     {
-        queue->insertionLink = &head;
-        queue->readBlock = 0;
-        queue->nextReadBlock = 0;
-        queue->last = 0;
+        queue->ppTail = &head;
+        queue->pCurrAddPos = 0;
+        queue->pCurrHeadPos = 0;
+        queue->pCurr = 0;
     }
     else
-        queue->nextReadBlock = next;
+        queue->pCurrHeadPos = next;
 
     if (abFreeMemory)
     {
-        ScrapHeap_Deallocate(queue->pool, removed);
+        ScrapHeap_Deallocate(queue->pScrapHeap, removed);
         head = next;
     }
     else
     {
-        removed->Next() = queue->recycled;
+        removed->Next() = queue->pAvail;
         std::swap(head, next);
-        queue->recycled = next;
+        queue->pAvail = next;
     }
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_uint_BSTObjectArenaScrapAlignAlloc
@@ -6500,43 +6500,43 @@ class BSTObjectArena : public Allocator {
 public:
     // One page: N items, then the link to the next page.  src: reasoned (the link follows the items)
     struct Page {
-        T items[N];
-        Page* next;
+        T cBuffer[N];
+        Page* pNext;
     };
 
     void RemoveHeadPage(bool freePage);
 
     // src: reasoned (the field offsets are read from the code)
-    Page* head;
-    Page** tail;
-    Page* last;
-    Page* freePages;
-    T* back;
-    T* front;
-    uint32_t size;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 };
 
 // Removes the first page; frees it, or keeps it for reuse.  src: modding community (Buffout 4 PDB)
 template <>
 void BSTObjectArena<NiPointerBSSubIndexTriShapeItem, BSTObjectArenaScrapAlignAlloc<16>, 32>::RemoveHeadPage(bool abFreeMemory)
 {
-    Page* page = head;
-    Page* next = page->next;
-    if (page == last) {
-        tail = &head;
-        back = 0;
-        front = 0;
-        last = 0;
+    Page* page = pHead;
+    Page* next = page->pNext;
+    if (page == pCurr) {
+        ppTail = &pHead;
+        pCurrAddPos = 0;
+        pCurrHeadPos = 0;
+        pCurr = 0;
     } else {
-        front = next->items;
+        pCurrHeadPos = next->cBuffer;
     }
     if (abFreeMemory) {
         Deallocate(page);
-        head = next;
+        pHead = next;
     } else {
-        page->next = freePages;
-        freePages = head;
-        head = next;
+        page->pNext = pAvail;
+        pAvail = pHead;
+        pHead = next;
     }
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BSSubIndexTriShape
@@ -6571,43 +6571,43 @@ class BSTObjectArena : public Allocator {
 public:
     // One page: N items, then the link to the next page.  src: reasoned (the link follows the items)
     struct Page {
-        T items[N];
-        Page* next;
+        T cBuffer[N];
+        Page* pNext;
     };
 
     void RemoveHeadPage(bool freePage);
 
     // src: reasoned (the field offsets are read from the code)
-    Page* head;
-    Page** tail;
-    Page* last;
-    Page* freePages;
-    T* back;
-    T* front;
-    uint32_t size;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 };
 
 // Removes the first page; frees it, or keeps it for reuse.  src: modding community (Buffout 4 PDB)
 template <>
 void BSTObjectArena<BSDismember_DismembermentDataItem, BSTObjectArenaScrapAlignAlloc<16>, 1>::RemoveHeadPage(bool abFreeMemory)
 {
-    Page* page = head;
-    Page* next = page->next;
-    if (page == last) {
-        tail = &head;
-        back = 0;
-        front = 0;
-        last = 0;
+    Page* page = pHead;
+    Page* next = page->pNext;
+    if (page == pCurr) {
+        ppTail = &pHead;
+        pCurrAddPos = 0;
+        pCurrHeadPos = 0;
+        pCurr = 0;
     } else {
-        front = next->items;
+        pCurrHeadPos = next->cBuffer;
     }
     if (abFreeMemory) {
         Deallocate(page);
-        head = next;
+        pHead = next;
     } else {
-        page->next = freePages;
-        freePages = head;
-        head = next;
+        page->pNext = pAvail;
+        pAvail = pHead;
+        pHead = next;
     }
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BSDismember
@@ -6616,50 +6616,50 @@ void BSTObjectArena<BSDismember_DismembermentDataItem, BSTObjectArenaScrapAlignA
 namespace ns_BSTObjectArena_Reserve_BSSubIndexTriShape {
 extern "C" void* ScrapHeap_Allocate(void* allocator, uint32_t size, uint32_t alignment);
 
-struct BSTObjectArena_Reserve_BSSubIndexTriShape_Struct
+struct BSTObjectArena
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint32_t unk38;
+    uint64_t pScrapHeap;
+    uint64_t pHead;
+    uint64_t ppTail;
+    uint64_t pCurr;
+    uint64_t pAvail;
+    uint64_t pCurrAddPos;
+    uint64_t pCurrHeadPos;
+    uint32_t Size;
     uint32_t unk3c;
 };
 
-extern "C" void* BSTObjectArena_Reserve_BSSubIndexTriShape(BSTObjectArena_Reserve_BSSubIndexTriShape_Struct* self)
+extern "C" void* BSTObjectArena_Reserve_BSSubIndexTriShape(BSTObjectArena* self)
 {
-    uint64_t* node = reinterpret_cast<uint64_t*>(self->unk18);
-    if (node == nullptr || self->unk28 == reinterpret_cast<uint64_t>(node) + 0x100)
+    uint64_t* node = reinterpret_cast<uint64_t*>(self->pCurr);
+    if (node == nullptr || self->pCurrAddPos == reinterpret_cast<uint64_t>(node) + 0x100)
     {
-        uint64_t* next = reinterpret_cast<uint64_t*>(self->unk20);
+        uint64_t* next = reinterpret_cast<uint64_t*>(self->pAvail);
         if (next != nullptr)
         {
-            self->unk20 = next[0x100 / 8];
+            self->pAvail = next[0x100 / 8];
         }
         else
         {
-            next = reinterpret_cast<uint64_t*>(ScrapHeap_Allocate(reinterpret_cast<void*>(self->unk00), 0x108, 0x10));
+            next = reinterpret_cast<uint64_t*>(ScrapHeap_Allocate(reinterpret_cast<void*>(self->pScrapHeap), 0x108, 0x10));
         }
         if (next != nullptr)
         {
             uint64_t* link = next + 0x100 / 8;
             *link = 0;
-            *reinterpret_cast<uint64_t**>(self->unk10) = next;
-            self->unk10 = reinterpret_cast<uint64_t>(link);
+            *reinterpret_cast<uint64_t**>(self->ppTail) = next;
+            self->ppTail = reinterpret_cast<uint64_t>(link);
         }
-        self->unk18 = reinterpret_cast<uint64_t>(next);
-        self->unk28 = reinterpret_cast<uint64_t>(next);
-        if (self->unk30 == 0)
+        self->pCurr = reinterpret_cast<uint64_t>(next);
+        self->pCurrAddPos = reinterpret_cast<uint64_t>(next);
+        if (self->pCurrHeadPos == 0)
         {
-            self->unk30 = reinterpret_cast<uint64_t>(next);
+            self->pCurrHeadPos = reinterpret_cast<uint64_t>(next);
         }
     }
-    uint64_t* result = reinterpret_cast<uint64_t*>(self->unk28);
-    ++self->unk38;
-    self->unk28 = reinterpret_cast<uint64_t>(result + 1);
+    uint64_t* result = reinterpret_cast<uint64_t*>(self->pCurrAddPos);
+    ++self->Size;
+    self->pCurrAddPos = reinterpret_cast<uint64_t>(result + 1);
     return result;
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSSubIndexTriShape
@@ -6674,52 +6674,52 @@ struct WorkRecord
     uint8_t storage[0x347170];
 };
 
-struct WorkBlock
+struct BSTObjectArena_Page
 {
-    WorkRecord record;
-    WorkBlock* next;
+    WorkRecord cBuffer;
+    BSTObjectArena_Page* pNext;
 };
 
-struct WorkRecordPool
+struct BSTObjectArena
 {
-    ScrapHeap* heap;
-    WorkBlock* firstBlock;
-    WorkBlock** tailLink;
-    WorkBlock* currentBlock;
-    WorkBlock* freeBlocks;
-    WorkRecord* nextRecord;
-    WorkRecord* firstRecord;
-    uint32_t recordCount;
+    ScrapHeap* pScrapHeap;
+    BSTObjectArena_Page* pHead;
+    BSTObjectArena_Page** ppTail;
+    BSTObjectArena_Page* pCurr;
+    BSTObjectArena_Page* pAvail;
+    WorkRecord* pCurrAddPos;
+    WorkRecord* pCurrHeadPos;
+    uint32_t Size;
 
     WorkRecord* BSTObjectArena_Reserve_BSDismember();
 };
 
-WorkRecord* WorkRecordPool::BSTObjectArena_Reserve_BSDismember()
+WorkRecord* BSTObjectArena::BSTObjectArena_Reserve_BSDismember()
 {
-    if (!currentBlock || nextRecord == &currentBlock->record + 1)
+    if (!pCurr || pCurrAddPos == &pCurr->cBuffer + 1)
     {
-        WorkBlock* block = freeBlocks;
+        BSTObjectArena_Page* block = pAvail;
         if (block)
-            freeBlocks = block->next;
+            pAvail = block->pNext;
         else
-            block = static_cast<WorkBlock*>(ScrapHeap_Allocate(heap, sizeof(WorkBlock), 16));
+            block = static_cast<BSTObjectArena_Page*>(ScrapHeap_Allocate(pScrapHeap, sizeof(BSTObjectArena_Page), 16));
 
         if (block)
         {
-            block->next = 0;
-            *tailLink = block;
-            tailLink = &block->next;
+            block->pNext = 0;
+            *ppTail = block;
+            ppTail = &block->pNext;
         }
 
-        currentBlock = block;
-        nextRecord = reinterpret_cast<WorkRecord*>(block);
-        if (!firstRecord)
-            firstRecord = nextRecord;
+        pCurr = block;
+        pCurrAddPos = reinterpret_cast<WorkRecord*>(block);
+        if (!pCurrHeadPos)
+            pCurrHeadPos = pCurrAddPos;
     }
 
-    WorkRecord* result = nextRecord;
-    ++recordCount;
-    nextRecord = reinterpret_cast<WorkRecord*>(reinterpret_cast<uintptr_t>(result) + sizeof(WorkRecord));
+    WorkRecord* result = pCurrAddPos;
+    ++Size;
+    pCurrAddPos = reinterpret_cast<WorkRecord*>(reinterpret_cast<uintptr_t>(result) + sizeof(WorkRecord));
     return result;
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSDismember
@@ -6742,11 +6742,11 @@ int BSStringT_char_4096_FixedLengthMemoryManagementPol_SPrintF(BSString* apThis,
 
 // @f4 0x1402a1d60  bscore/bsstring.h:717
 namespace ns_BSStringT_char_4096_FixedLengthMemoryManagementPol_Set {
-struct StaticString {
-    char buf[0x1000];
-    char* data;
-    uint16_t len;
-    uint16_t cap;
+struct BSStringT_char_4096_FixedLengthMemoryManagementPol {
+    char pMemberString[0x1000];
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 
     // Copies up to maxLen characters into fixed inline buffer storage.
     // src: reasoned name
@@ -6754,16 +6754,16 @@ struct StaticString {
 };
 
 
-bool StaticString::Set(const char* apString, size_t auiMaxLen) {
+bool BSStringT_char_4096_FixedLengthMemoryManagementPol::Set(const char* apString, size_t auiMaxLen) {
     size_t slen = apString ? strlen(apString) : 0;
     if (!auiMaxLen) {
         auiMaxLen = slen + 1;
     } else {
         ++auiMaxLen;
     }
-    if (auiMaxLen > cap) {
-        data = buf;
-        cap = 0x1000;
+    if (auiMaxLen > sMaxLen) {
+        pString = pMemberString;
+        sMaxLen = 0x1000;
         if (auiMaxLen > 0x1000) {
             auiMaxLen = 0x1000;
         }
@@ -6771,27 +6771,27 @@ bool StaticString::Set(const char* apString, size_t auiMaxLen) {
     if (auiMaxLen <= slen) {
         slen = auiMaxLen - 1;
     }
-    if (data) {
+    if (pString) {
         if (apString) {
-            if (cap >= 1) {
-                size_t copyCap = (cap < slen) ? cap : slen;
-                if (apString + slen > data && data + copyCap > apString) {
-                    memmove_s(data, copyCap, apString, slen);
+            if (sMaxLen >= 1) {
+                size_t copyCap = (sMaxLen < slen) ? sMaxLen : slen;
+                if (apString + slen > pString && pString + copyCap > apString) {
+                    memmove_s(pString, copyCap, apString, slen);
                 } else {
-                    memcpy_s(data, copyCap, apString, slen);
+                    memcpy_s(pString, copyCap, apString, slen);
                 }
-                data[slen] = '\0';
-                len = (uint16_t)(slen <= 0xffff ? slen : 0xffff);
+                pString[slen] = '\0';
+                sLen = (uint16_t)(slen <= 0xffff ? slen : 0xffff);
             } else {
-                len = 0;
+                sLen = 0;
             }
         } else if (auiMaxLen) {
-            *data = '\0';
-            len = 0;
+            *pString = '\0';
+            sLen = 0;
         } else {
-            data = 0;
-            len = 0;
-            cap = 0;
+            pString = 0;
+            sLen = 0;
+            sMaxLen = 0;
         }
     }
     return slen != 0;
@@ -6971,9 +6971,9 @@ struct Result0
 struct Object
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
-	Type3_10* p10;
-	unsigned __int64 u18;
+	unsigned __int64 _Callee__Object_processBone;
+	Type3_10* _Callee__Object_segmentid;
+	unsigned __int64 _Callee__Object_fn;
 };
 
 struct Type3_10
@@ -6994,10 +6994,10 @@ void std_Func_impl_Do_call_BSFlattenedBoneTree(Object* apThis, unsigned __int64 
 	{
 	if (v1->u100)
 	{
-	BSDismemberUtils_lambda_2a0e6c0b_operator_call(apThis->u8, v1, apThis->p10->u0);
+	BSDismemberUtils_lambda_2a0e6c0b_operator_call(apThis->_Callee__Object_processBone, v1, apThis->_Callee__Object_segmentid->u0);
 	}
 	}
-	BSFlattenedBoneTree_ForEachChild(_V0, v0, apThis->u18);
+	BSFlattenedBoneTree_ForEachChild(_V0, v0, apThis->_Callee__Object_fn);
 }
 }   // namespace ns_std_Func_impl_Do_call_BSFlattenedBoneTree
 
@@ -7015,18 +7015,18 @@ void* std_Func_impl_Get_BSFlattenedBoneTree(UnkObject* self) {
 
 // @f4 0x1402a2390  VC/functional:516
 namespace ns_std_Func_class_Local_BSFlattenedBoneTree {
-class NiPointer {
+class std__Func_class {
 public:
     bool std_Func_class_Local_BSFlattenedBoneTree();
 
     void* vtable;
     uint8_t pad8[0x10];
-    void* pointer;
+    void* _Impl;
 };
 
-bool NiPointer::std_Func_class_Local_BSFlattenedBoneTree()
+bool std__Func_class::std_Func_class_Local_BSFlattenedBoneTree()
 {
-    return pointer == this;
+    return _Impl == this;
 }
 }   // namespace ns_std_Func_class_Local_BSFlattenedBoneTree
 
@@ -7094,20 +7094,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSFlattenedBoneTree(OwnerBlock239D* self)
+void std_Func_class_Tidy_BSFlattenedBoneTree(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(static_cast<const void*>(block) != self);
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_Tidy_BSFlattenedBoneTree
@@ -7124,9 +7124,9 @@ void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  //
 
 struct Item {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
+    uint64_t _Callee__Object_processBone;  // 08
+    uint64_t _Callee__Object_segmentid;  // 10
+    uint64_t _Callee__Object_fn;  // 18
     uint64_t unk20;  // 20
 };
 
@@ -7159,30 +7159,30 @@ Item* Allocator::std_allocator_allocate_BSFlattenedBoneTree(size_t _Count)
 // @f4 0x1402a24e0  bscore/BSTArray.inl:276
 namespace ns_BSTArray_NiTransform_BSTArrayHeapAllocator_begin {
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct Owner {
-    void* unk00;       // +0x00
+struct BSTArray_NiTransform_ptr {
+    void* pBuffer;       // +0x00
     void* unk08;       // +0x08
-    uint32_t f10;      // +0x10
+    uint32_t iSize;      // +0x10
 };
 
-void* BSTArray_NiTransform_BSTArrayHeapAllocator_begin(Owner* self, void** dst)
+void* BSTArray_NiTransform_BSTArrayHeapAllocator_begin(BSTArray_NiTransform_ptr* self, void** dst)
 {
-    if (self->f10 == 0) {
+    if (self->iSize == 0) {
         *dst = 0;
         return dst;
     }
-    *dst = self->unk00;
+    *dst = self->pBuffer;
     return dst;
 }
 }   // namespace ns_BSTArray_NiTransform_BSTArrayHeapAllocator_begin
 
 // @f4 0x1402a2500  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_begin {
-struct LocalS { char pad0[8]; void* p; char pad10[8]; uint32_t flag; };
-void** BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_begin(LocalS* self, void** out)
+struct BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator { char pad0[8]; void* pBuffer; char pad10[8]; uint32_t iSize; };
+void** BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_begin(BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator* self, void** out)
 {
-    if (!self->flag) { *out = 0; return out; }
-    *out = self->p;
+    if (!self->iSize) { *out = 0; return out; }
+    *out = self->pBuffer;
     return out;
 }
 }   // namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_begin
@@ -7212,33 +7212,33 @@ struct Iterator {
     void** item;
 };
 
-struct PointerArray {
-    void** items;
-    uint32_t capacity;
+struct BSTArray_NiTransform_ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk0C;
-    uint32_t size;
+    uint32_t iSize;
 
     Iterator BSTArray_NiTransform_BSTArrayHeapAllocator_end();
 };
 
 // The position past the last item, or an empty iterator for an empty array.
-Iterator PointerArray::BSTArray_NiTransform_BSTArrayHeapAllocator_end()
+Iterator BSTArray_NiTransform_ptr::BSTArray_NiTransform_BSTArrayHeapAllocator_end()
 {
-    if (size == 0)
+    if (iSize == 0)
         return Iterator(nullptr);
-    return Iterator(items + size);
+    return Iterator(pBuffer + iSize);
 }
 }   // namespace ns_BSTArray_NiTransform_BSTArrayHeapAllocator_end
 
 // @f4 0x1402a2590  bscore/BSTArray.inl:308
 namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_end {
-struct LocalS { char pad0[8]; char* base; char pad10[8]; uint32_t count; };
-char** BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_end(LocalS* self, char** out)
+struct BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator { char pad0[8]; char* pBuffer; char pad10[8]; uint32_t iSize; };
+char** BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_end(BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator* self, char** out)
 {
-    uint32_t n = self->count;
+    uint32_t n = self->iSize;
     if (!n) { *out = 0; return out; }
     uint64_t k = (uint64_t)n * 48;
-    *out = self->base + k;
+    *out = self->pBuffer + k;
     return out;
 }
 }   // namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_end

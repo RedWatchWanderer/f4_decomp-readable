@@ -109,13 +109,13 @@ struct Object
 {
     bool BSPathingFaceTarget_HasFaceTarget() const;
 
-    uint32_t value; // 0x00
+    uint32_t eType; // 0x00
 };
 
 // Compares the field with zero.
 bool Object::BSPathingFaceTarget_HasFaceTarget() const
 {
-    return value != 0;
+    return eType != 0;
 }
 
 // @f4 0x1425346d0  bspathfinding/BSPathingFaceTarget.cpp:62
@@ -152,7 +152,7 @@ struct IMovementState {
 
 struct FloatData {
     uint64_t unk00;
-    float value;
+    float z;
 };
 
 struct OpaqueData {
@@ -171,7 +171,7 @@ void BSPathingFaceTarget_ComputeTargetAngle_IMovementState(void* result, IMoveme
 
     arState->DoGetEulerAngles(&actorEuler, arRetAngle);
     arState->DoGetLocation(&actorLoc);
-    actorLoc.value += arState->DoGetLookingHeight();
+    actorLoc.z += arState->DoGetLookingHeight();
     arState->DoGetFaceTargetSource(&sourceLoc, &sourceOrientation);
     bool valid = arState->DoGetFaceTargetAllowRoll();
 

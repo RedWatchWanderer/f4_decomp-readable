@@ -59,8 +59,8 @@ class BGSScene {
 class TESPackage {
   public:
     char packageState[0x20];
-    unsigned int uiFlags;
-    bool TestFlag(unsigned int bit) const { return ((uiFlags >> bit) & 1) != 0; }
+    unsigned int PackData_iPackFlags;
+    bool TestFlag(unsigned int bit) const { return ((PackData_iPackFlags >> bit) & 1) != 0; }
 };
 
 // These actor operations dispatch through the primary table. Knock state uses the movement base.
@@ -190,9 +190,9 @@ extern BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParam
 
 class BGSProcedureDialogueExecState : public IProcedureTreeExecState {
   public:
-    unsigned int uiPad;
-    ActorHandle hSpeaker;
-    ActorHandle hTarget;
+    unsigned int fEventWaitTimer;
+    ActorHandle hInitiatingActor;
+    ActorHandle hTargetActor;
     BGSTopicSubtypeUnion TopicSelection;
 };
 
@@ -350,8 +350,8 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(BGSProcessContext &arCon
                     pDialogueExecState = static_cast<BGSProcedureDialogueExecState *>(pState);
                     if (pDialogueExecState) {
                         ActorHandle hSpeaker;
-                        pDialogueExecState->hSpeaker = *Actor_GetActorHandle(pActor, &hSpeaker);
-                        pDialogueExecState->hTarget = hActorToSpeakTo;
+                        pDialogueExecState->hInitiatingActor = *Actor_GetActorHandle(pActor, &hSpeaker);
+                        pDialogueExecState->hTargetActor = hActorToSpeakTo;
                         pDialogueExecState->TopicSelection = TopicSelection;
                     }
                 }

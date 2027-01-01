@@ -128,7 +128,7 @@ class NiLight : public NiAVObject {
     uintptr_t unk148;
     uintptr_t unk150;
     uintptr_t unk158;
-    uintptr_t unk160;
+    uintptr_t m_pvRendererData;
     uintptr_t unk168;
     uintptr_t unk170;
 };
@@ -321,16 +321,16 @@ public:
     BSVisit::BSVisitControl operator()(NiAVObject* apObj) const;
 
 private:
-    ShadowSceneNode*& shadowScene;
-    TESObjectREFR*& reference;
-    bool& firstPerson;
+    ShadowSceneNode*& pssn;
+    TESObjectREFR*& pactor;
+    bool& bfirstPerson;
 };
 
 // src: PC_PDB_2019 0x1401c4b90
 BSVisit::BSVisitControl lambda_b548809170cc7245b61d6187626d0412::operator()(NiAVObject* apObj) const {
     if (apObj) {
         NiLight* plight = apObj->AsLight();
-        if (!plight || shadowScene->GetLight(plight))
+        if (!plight || pssn->GetLight(plight))
             return BSVisit::kContinue;
 
         if (plight->IsKindOf(&NiPointLight_ms_RTTI)) {
@@ -339,12 +339,12 @@ BSVisit::BSVisitControl lambda_b548809170cc7245b61d6187626d0412::operator()(NiAV
                 pointLight->m_fAtten2 = 2.0f;
         }
 
-        shadowScene->AddLight(plight, true);
-        if (reference == TESObjectREFR_pPlayerRefr) {
-            PlayerCharacter_AddPlayerLight(pPlayer_2, plight, firstPerson);
+        pssn->AddLight(plight, true);
+        if (pactor == TESObjectREFR_pPlayerRefr) {
+            PlayerCharacter_AddPlayerLight(pPlayer_2, plight, bfirstPerson);
 
             const bool appCulled = pPlayer_2->Get3D(false)->GetAppCulled();
-            plight->SetAppCulled(appCulled != firstPerson || BipedAnim::FadeNodeOrParentCulled(plight));
+            plight->SetAppCulled(appCulled != bfirstPerson || BipedAnim::FadeNodeOrParentCulled(plight));
         }
         return BSVisit::kContinue;
     }

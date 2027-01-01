@@ -180,12 +180,12 @@ struct NavTable {
 
 class BSNavmeshGrid {
 public:
-    unsigned GridSize;
+    unsigned iGridSize;
     float fColumnSectionLen;
     float fRowSectionLen;
     NiPoint3 GridBoundsMin;
     NiPoint3 GridBoundsMax;
-    BSTArray<unsigned short>* pGridData;
+    BSTArray<unsigned short>* GridData;
 };
 
 class BSNavmesh : public BSIntrusiveRefCounted {
@@ -290,7 +290,7 @@ static_assert(sizeof(NavMesh) == 0x230, "NavMesh layout");
 class BSNavmeshInfo {
 public:
     bool GetNavMesh(BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>& mesh) const;
-    unsigned meshID;
+    unsigned NavMeshID;
 };
 
 class BSNavmeshInfoMap {
@@ -303,7 +303,7 @@ public:
 class DoorTeleportData {
 public:
     uint64_t pTransitionCell;
-    unsigned destination;
+    unsigned hLinkedDoor;
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -311,27 +311,27 @@ public:
     DoorTeleportData* GetTeleport() const;
 };
 
-struct SmartPtr;
-bool ResolveHandle(const unsigned* handle, SmartPtr& result);
+struct NiPointer_TESObjectREFR;
+bool ResolveHandle(const unsigned* handle, NiPointer_TESObjectREFR& result);
 
 // The slot the handle resolver fills with a counted reference.
-struct SmartPtr {
-    explicit SmartPtr(const DoorHandle& handle) : object(nullptr) {
+struct NiPointer_TESObjectREFR {
+    explicit NiPointer_TESObjectREFR(const DoorHandle& handle) : m_pObject(nullptr) {
         ResolveHandle(&handle.iBits, *this);
     }
-    TESObjectREFR* object;
+    TESObjectREFR* m_pObject;
 };
 
 // Q14: ReferencePointer is our name. Transfer ownership from the temporary resolver slot to a register.
-class ReferencePointer {
+class BSPointerHandleSmartPointer {
 public:
-    explicit ReferencePointer(const DoorHandle& handle) : object(SmartPtr(handle).object) {}
-    ~ReferencePointer() {
-        if (object)
-            object->DecRefCount();
+    explicit BSPointerHandleSmartPointer(const DoorHandle& handle) : m_pObject(NiPointer_TESObjectREFR(handle).m_pObject) {}
+    ~BSPointerHandleSmartPointer() {
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
 
-    TESObjectREFR* object;
+    TESObjectREFR* m_pObject;
 };
 void* ResolveOptionalFormReferenceAt0(const void* pathing, void* const* reference);
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned id);  // TESForm::GetFormByNumericID
@@ -431,7 +431,7 @@ __forceinline void NavMesh::CheckPortals(bool& hasErrors, BSTArray<NavMeshWarnin
                 RemoveBadPortal(neighbors, edge, i, hasErrors, apWarningsA);
                 continue;
             }
-            NavMesh* otherNavMesh = static_cast<NavMesh*>(TESForm_GetFormByNumericID(info->meshID));
+            NavMesh* otherNavMesh = static_cast<NavMesh*>(TESForm_GetFormByNumericID(info->NavMeshID));
             if (otherNavMesh && ResolveCell(&otherNavMesh->spParentCell) &&
                 ResolveCell(&spParentCell)->GetWorldSpace() != ResolveCell(&otherNavMesh->spParentCell)->GetWorldSpace()) {
                 RemoveBadPortal(neighbors, edge, i, hasErrors, apWarningsA);
@@ -661,14 +661,14 @@ bool NavMesh::CheckNavMesh(bool abFix, BSTArray<NavMeshWarningData, BSTArrayHeap
         if (door)
             _InterlockedIncrement(&door->uiRefCount);
         {
-            ReferencePointer spdoor(door->QDoor());
-            if (!spdoor.object) {
+            BSPointerHandleSmartPointer spdoor(door->QDoor());
+            if (!spdoor.m_pObject) {
                 BSTArray_BSNavmeshTriangleDoorPortal_BSTArrayHeapAllocator_RemoveFast(&DoorPortals, i, 1);
                 hasErrors = true;
                 --i;
             } else {
-                const DoorTeleportData* teleport = spdoor.object->GetTeleport();
-                if (!teleport || !teleport->destination) {
+                const DoorTeleportData* teleport = spdoor.m_pObject->GetTeleport();
+                if (!teleport || !teleport->hLinkedDoor) {
                     BSTArray_BSNavmeshTriangleDoorPortal_BSTArrayHeapAllocator_RemoveFast(&DoorPortals, i, 1);
                     hasErrors = true;
                     --i;

@@ -197,19 +197,19 @@ class BSStringT {
 public:
     ~BSStringT()
     {
-        C* string = data;
+        C* string = pString;
         if (string) {
             MemoryManager::GetSingleton().Deallocate(string, false);
-            data = 0;
+            pString = 0;
         }
     }
 
     // src: PC_PDB_2019 (bound name)
     bool Set(const C* string, size_t length);
 
-    C* data;
+    C* pString;
     uint16_t size;
-    uint16_t capacity;
+    uint16_t sMaxLen;
 };
 
 namespace BSPlatform {
@@ -224,11 +224,11 @@ namespace BSPlatform {
         BSBNetAccountInfo();
         void AcceptLegalDocument(int document);
 
-        BSStringT<char, -1, DynamicMemoryManagementPol> email;      // +00
-        BSStringT<char, -1, DynamicMemoryManagementPol> password;   // +10
-        bool newsChecked;                                            // +20
-        bool coppaChecked;                                           // +21
-        BSTArray<int> acceptedDocuments;                             // +28
+        BSStringT<char, -1, DynamicMemoryManagementPol> sEmailAddress;      // +00
+        BSStringT<char, -1, DynamicMemoryManagementPol> sUsername;   // +10
+        bool bNewsOptIn;                                            // +20
+        bool bCoppaCompliant;                                           // +21
+        BSTArray<int> AcceptedLegalDocuments;                             // +28
     };
 
     // The Bethesda.net platform.  src: PC_PDB_2019 (class name)
@@ -297,9 +297,9 @@ void CreationClub::CreateQuickAccount(Scaleform::GFx::Value& astrEmailAddress, b
     BSTSingletonSDMBase_pinstanceS_BSPlatform->Logout();
     ShowSpinnerText("$Creating quick account...");
     BSPlatform::BSBNetAccountInfo quickAcctInfo;
-    quickAcctInfo.email.Set(astrEmailAddress.GetString(), 0);
-    quickAcctInfo.coppaChecked = aCoppaChecked;
-    quickAcctInfo.newsChecked = aNewsChecked;
+    quickAcctInfo.sEmailAddress.Set(astrEmailAddress.GetString(), 0);
+    quickAcctInfo.bCoppaCompliant = aCoppaChecked;
+    quickAcctInfo.bNewsOptIn = aNewsChecked;
     for (uint32_t i = 0; i < CreationClub_LegalDocsA.size; ++i) {
         quickAcctInfo.AcceptLegalDocument(CreationClub_LegalDocsA[i].id);
     }
@@ -498,7 +498,7 @@ public:
     const char* QString() const;
     // BSFixedString::operator const char*, inline in the game.  src: modding community (Buffout 4 PDB)
     operator const char*() const { return QString(); }
-    void* data;
+    void* pData;
 };
 
 // A file opened from the system.  src: PC_PDB_2019 (class name); layout src: reasoned (the size of the local, which
@@ -587,18 +587,18 @@ public:
 // A string kept in a fixed buffer of 260 characters: BSStringT<char,260,FixedLengthMemoryManagementPol> in the
 // game's source (src: PC_PDB_2019), named here as the shared symbol map binds it.  src: modding community (Buffout 4
 // PDB); layout src: reasoned (the string pointer and its lengths after the buffer)
-class FixedStringBuffer260 {
+class BSStaticStringT_260 {
 public:
-    FixedStringBuffer260() : pString(0), sLen(0), sMaxLen(0) {}
+    BSStaticStringT_260() : pString(0), sLen(0), sMaxLen(0) {}
     const char* GetString() const { return pString ? pString : ""; }
-    char buffer[260];
+    char pMemberString[260];
     char* pString;
     uint16_t sLen;
     uint16_t sMaxLen;
 };
 // BSStringT<char,260,FixedLengthMemoryManagementPol>::SPrintF (src: PC_PDB_2019 0x140046b70), under the name the shared
 // symbol map binds.  src: modding community (Buffout 4 PDB)
-int FormatFixedString260(FixedStringBuffer260* buffer, const char* format, ...);
+int FormatFixedString260(BSStaticStringT_260* buffer, const char* format, ...);
 
 // The game's data folders.  src: PC_PDB_2019 (class name); layout src: reasoned (the root folder's text)
 class BSGameDataSystemUtility {
@@ -630,7 +630,7 @@ public:
     void AddToDataHandler();
 
     uint8_t pad000[0x50];
-    BSFile* file;   // +50
+    BSFile* m_pFile;   // +50
     uint8_t pad058[0x368];
 };
 // The game's loaded data.  src: PC_PDB_2019 (class name)
@@ -668,10 +668,10 @@ bool CreationClub::InstallCreation_NoUpdate(Scaleform::GFx::Value& arModEntry)
         CreationClubPluginUtility::GetPluginFilesFromManifest(manifestFile, pluginFiles);
         for (BSScrapArray<BSFixedString>::iterator it = pluginFiles.begin(); canInstallMod && it != pluginFiles.end(); ++it) {
             if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(it->QString())) {
-                FixedStringBuffer260 strPath;
+                BSStaticStringT_260 strPath;
                 FormatFixedString260(&strPath, "%sdata/", BSGameDataSystemUtility::QInstance().rootPath);
                 TESFile* file = new TESFile(strPath.GetString(), *it, 0x4000, NiFile::READ_ONLY, 0);
-                if (file->file) {
+                if (file->m_pFile) {
                     file->AddToDataHandler();
                 }
             }

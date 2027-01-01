@@ -26,7 +26,7 @@ uint16_t InvMarkerData::ClampRotation(float afRot)
 // A game object that caches an angle as a 16-bit milliradian count.
 struct AngleStorage {
     uint32_t reserved;
-    int16_t angle;  // offset 4
+    int16_t usXRot;  // offset 4
     void InvMarkerData_SetXRot(float afRot);
 };
 
@@ -37,7 +37,7 @@ void AngleStorage::InvMarkerData_SetXRot(float afRot) {
         afRot += kFullTurn;
     while (afRot >= kFullTurn)
         afRot -= kFullTurn;
-    angle = static_cast<int16_t>(static_cast<int64_t>(afRot * kUnitsPerRadian));
+    usXRot = static_cast<int16_t>(static_cast<int64_t>(afRot * kUnitsPerRadian));
 }
 
 // @f4 0x141cfc6b0  bsmain/BSInvMarker.cpp:213
@@ -58,10 +58,10 @@ void InvMarkerData::SetYRot(float afRot)
 // @f4 0x141cfc700  bsmain/BSInvMarker.cpp:223
 namespace ns_InvMarkerData_SetZRot {
 class InvMarkerData {
-    float zoom;
-    uint16_t rotationX;
-    uint16_t rotationY;
-    uint16_t rotationZ;
+    float fScale;
+    uint16_t usXRot;
+    uint16_t usYRot;
+    uint16_t usZRot;
 
     uint16_t ClampRotation(float afRot)
     {
@@ -80,7 +80,7 @@ public:
 // src: PC_PDB_2019 0x141cfc700
 void InvMarkerData::SetZRot(float afRot)
 {
-    rotationZ = ClampRotation(afRot);
+    usZRot = ClampRotation(afRot);
 }
 }   // namespace ns_InvMarkerData_SetZRot
 
@@ -197,22 +197,22 @@ BSInvMarker* BSInvMarker_CreateClone(BSInvMarker* self)
 namespace ns_BSInvMarker_CopyMembers {
 struct InvMarkerData
 {
-    float yaw; // +0x0
-    uint16_t pitch; // +0x4
-    uint16_t roll; // +0x6
-    uint16_t zoom; // +0x8
+    float fScale; // +0x0
+    uint16_t usXRot; // +0x4
+    uint16_t usYRot; // +0x6
+    uint16_t usZRot; // +0x8
 
     InvMarkerData(const InvMarkerData& other)
-        : yaw(other.yaw), pitch(other.pitch), roll(other.roll), zoom(other.zoom)
+        : fScale(other.fScale), usXRot(other.usXRot), usYRot(other.usYRot), usZRot(other.usZRot)
     {
     }
 
     InvMarkerData& operator=(const InvMarkerData& other)
     {
-        yaw = other.yaw;
-        pitch = other.pitch;
-        roll = other.roll;
-        zoom = other.zoom;
+        fScale = other.fScale;
+        usXRot = other.usXRot;
+        usYRot = other.usYRot;
+        usZRot = other.usZRot;
         return *this;
     }
 };
@@ -263,13 +263,13 @@ struct BSInvMarker {
 };
 
 
-struct Payload {
-    float value;
-    uint16_t first;
-    uint16_t second;
-    uint16_t third;
+struct InvMarkerData {
+    float fScale;
+    uint16_t usXRot;
+    uint16_t usYRot;
+    uint16_t usZRot;
 
-    Payload() : value(1.0f), first(0), second(0), third(0) {}
+    InvMarkerData() : fScale(1.0f), usXRot(0), usYRot(0), usZRot(0) {}
 };
 
 void NiExtraData_LoadBinary(BSInvMarker* self, NiStream* stream);
@@ -277,15 +277,15 @@ void NiExtraData_LoadBinary(BSInvMarker* self, NiStream* stream);
 void BSInvMarker_LoadBinary(BSInvMarker* self, NiStream& arStream)
 {
     NiExtraData_LoadBinary(self, &arStream);
-    Payload loadMark;
-    ReadBytes(&arStream, &loadMark.first, 2);
-    ReadBytes(&arStream, &loadMark.second, 2);
-    ReadBytes(&arStream, &loadMark.third, 2);
-    ReadBytes(&arStream, &loadMark.value, 4);
-    self->Mark_fScale = loadMark.value;
-    self->Mark_usXRot = loadMark.first;
-    self->Mark_usYRot = loadMark.second;
-    self->Mark_usZRot = loadMark.third;
+    InvMarkerData loadMark;
+    ReadBytes(&arStream, &loadMark.usXRot, 2);
+    ReadBytes(&arStream, &loadMark.usYRot, 2);
+    ReadBytes(&arStream, &loadMark.usZRot, 2);
+    ReadBytes(&arStream, &loadMark.fScale, 4);
+    self->Mark_fScale = loadMark.fScale;
+    self->Mark_usXRot = loadMark.usXRot;
+    self->Mark_usYRot = loadMark.usYRot;
+    self->Mark_usZRot = loadMark.usZRot;
 }
 }   // namespace ns_BSInvMarker_LoadBinary
 
@@ -355,9 +355,9 @@ struct Marker
 {
     const void* const* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_kName;
     uint64_t unk18;
-    uint16_t unk20;
+    uint16_t Mark_usZRot;
 };
 
 void NiExtraData_ctor(Marker* marker);
@@ -366,7 +366,7 @@ void NiExtraData_SetName(Marker* marker, const void* arg);
 
 struct Object
 {
-    const char* value;
+    const char* pData;
 };
 
 extern Object BSFixedString_QEmptyString_empty;
@@ -383,7 +383,7 @@ Marker* BSInvMarker_CreateObject()
     {
         NiExtraData_ctor(pf);
         pf->vtable = BSInvMarker_vftable;
-        pf->unk20 = 0;
+        pf->Mark_usZRot = 0;
         pf->unk18 = 0x3f800000;
         NiExtraData_SetName(pf, &BSInvMarker_TagS);
     }

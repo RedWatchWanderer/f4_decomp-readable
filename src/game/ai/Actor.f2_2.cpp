@@ -64,7 +64,7 @@ public:
 class Actor : public TESObjectREFR {
 public:
     char actorState[0x300 - sizeof(TESObjectREFR)];
-    AIProcess *currentProcess;
+    AIProcess *pCurrentProcess;
     void ForceUpdateCCPitchAndRollUsingNavmesh();
 };
 extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -78,8 +78,8 @@ inline float ClampAngle(float value, float low, float high) {
 
 // src: PC_PDB_2019 0x140d77fd0
 void Actor::ForceUpdateCCPitchAndRollUsingNavmesh() {
-    if (!currentProcess) return;
-    bhkCharacterController *pcon = currentProcess->GetCharController();
+    if (!pCurrentProcess) return;
+    bhkCharacterController *pcon = pCurrentProcess->GetCharController();
     if (!pcon || !(pcon->iFlags & 0x6000000)) return;
     BSPathingLocation loc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(this);
     NiPoint3 navmeshNorm;

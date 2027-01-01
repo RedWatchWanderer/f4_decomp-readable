@@ -147,9 +147,9 @@ namespace BSGraphics
     class TriShape
     {
     public:
-        uint64_t unk00;
-        Buffer* stream08;
-        Buffer* stream10;
+        uint64_t uiVertexDesc;
+        Buffer* pVB;
+        Buffer* pIB;
     };
 
     class Renderer
@@ -189,7 +189,7 @@ class BSGeometry : public NiObjectNET
 {
 public:
     uint64_t GetVertexDesc() const;
-    uint32_t GetVertexAttributeOffset(uint32_t attribute) const { return (uint32_t)((vertexDesc >> (4 * attribute + 2)) & 0x3C); }
+    uint32_t GetVertexAttributeOffset(uint32_t attribute) const { return (uint32_t)((uiVertexDesc >> (4 * attribute + 2)) & 0x3C); }
     void SetRendererData(BSGraphics::TriShape* data);
 
     uint64_t unk00;
@@ -204,7 +204,7 @@ public:
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    NiPoint3 translate;
+    NiPoint3 m_kLocal_m_Translate;
     uint32_t m_kLocal_m_fScale;
     uint64_t unk70;
     uint64_t unk78;
@@ -225,7 +225,7 @@ public:
     uint64_t unkF0;
     uint64_t unkF8;
     uint64_t m_spCollisionObject_m_pObject;
-    uint64_t flags;
+    uint64_t m_uFlags;
     uint64_t uiUserData;
     uint64_t unk118;
     uint64_t unk120;
@@ -235,7 +235,7 @@ public:
     BSShaderProperty* shaderProperty;
     uint64_t spSkinInstance_m_pObject;
     uint64_t pRendererData;
-    uint64_t vertexDesc;
+    uint64_t uiVertexDesc;
     uint64_t unk158;
 };
 
@@ -247,7 +247,7 @@ public:
 };
 
 
-static inline uint32_t VertexSize(const BSGeometry* geom) { return (uint32_t)(geom->vertexDesc << 2) & 0x3C; }
+static inline uint32_t VertexSize(const BSGeometry* geom) { return (uint32_t)(geom->uiVertexDesc << 2) & 0x3C; }
 static inline uint32_t AttributeOffset(uint64_t desc, uint32_t shift) { return (uint32_t)(desc >> shift) & 0x3C; }
 
 static inline int PrecisionState(uint64_t desc)
@@ -286,32 +286,32 @@ public:
     struct NoOpFunctor {};
     struct Node
     {
-        E entries[4];
-        Node* children[5];
-        uint32_t count;
+        E Entries[4];
+        Node* pNodes[5];
+        uint32_t uiUsedEntries;
         uint32_t pad6C;
     };
 
     BSTBTreePolicy()
     {
-        entryCount = 0;
-        usedSize = 4;
-        root = 0;
-        freeList = 0;
+        uiActiveEntry = 0;
+        uiAllocatedSize = 4;
+        pRoot = 0;
+        pAvailNodes = 0;
         Node* first = (Node*)this->Allocate(N);
-        first->count = 0;
-        first->children[0] = 0;
-        root = first;
+        first->uiUsedEntries = 0;
+        first->pNodes[0] = 0;
+        pRoot = first;
     }
 
     ~BSTBTreePolicy()
     {
         NoOpFunctor noop;
-        Node* block = root;
+        Node* block = pRoot;
         if (block) {
-            uint32_t n = block->count;
+            uint32_t n = block->uiUsedEntries;
             if (n) {
-                Node** slot = &block->children[0];
+                Node** slot = &block->pNodes[0];
                 do {
                     ClearNode(slot, noop, true);
                     ++slot;
@@ -319,16 +319,16 @@ public:
                 ClearNode(slot, noop, true);
             }
             this->Deallocate(block);
-            usedSize -= 4;
+            uiAllocatedSize -= 4;
         }
-        Node* rest = freeList;
-        root = 0;
+        Node* rest = pAvailNodes;
+        pRoot = 0;
         while (rest) {
             Node* dead = rest;
-            rest = rest->children[0];
+            rest = rest->pNodes[0];
             this->Deallocate(dead);
         }
-        entryCount = 0;
+        uiActiveEntry = 0;
     }
 
 private:
@@ -336,10 +336,10 @@ private:
     void ClearNode(Node** slot, F& functor, bool recursive);
 
 public:
-    uint32_t entryCount;
-    uint32_t usedSize;
-    Node* root;
-    Node* freeList;
+    uint32_t uiActiveEntry;
+    uint32_t uiAllocatedSize;
+    Node* pRoot;
+    Node* pAvailNodes;
 };
 
 typedef BSTBTreePolicy<const void*, uint16_t, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, false> MeshOffsetsTree;
@@ -358,27 +358,27 @@ public:
     }
 };
 
-struct VertexEntry
+struct BSTScatterTableEntry
 {
-    uint64_t key;
-    uint32_t value;
-    VertexEntry* next;
+    uint64_t Key;
+    uint32_t Value;
+    BSTScatterTableEntry* pNext;
 };
 
 struct VertexRecord
 {
-    uint64_t unk00;
+    uint64_t pGeomDataA;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
 };
 
-static inline bool IsEmptySlot(const VertexEntry* cur, const VertexEntry* end) { return cur < end && !cur->next; }
+static inline bool IsEmptySlot(const BSTScatterTableEntry* cur, const BSTScatterTableEntry* end) { return cur < end && !cur->pNext; }
 
 struct VertexIter
 {
-    VertexIter(VertexEntry* entries, uint32_t capacity) : cur(0), end(0)
+    VertexIter(BSTScatterTableEntry* entries, uint32_t capacity) : cur(0), end(0)
     {
         if (entries) {
             cur = entries;
@@ -391,11 +391,11 @@ struct VertexIter
     {
         do
             ++cur;
-        while (cur < end && !cur->next);
+        while (cur < end && !cur->pNext);
     }
 
-    VertexEntry* cur;
-    VertexEntry* end;
+    BSTScatterTableEntry* cur;
+    BSTScatterTableEntry* end;
 };
 
 class BSPackedCombinedGeomDataExtra;
@@ -447,44 +447,44 @@ public:
     uint64_t m_kName_pData;
     uint64_t unk18;
     uint32_t unk20;
-    uint32_t capacity;
+    uint32_t DataMap_uiSize;
     uint64_t unk28;
     uint64_t DataMap_pTerminator;
     uint64_t unk38;
-    VertexEntry* entries;
+    BSTScatterTableEntry* DataMap_pTable;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t SrcDataMap_pTerminator;
     uint64_t unk68;
     uint64_t SrcDataMap_pTable;
-    VertexRecord* records;
+    VertexRecord* ShapeDataA_pBuffer;
     uint64_t unk80;
-    uint32_t vertexSlots;
+    uint32_t ShapeDataA_iSize;
     uint32_t unk8C;
     uint64_t uiVertexDesc;
     uint32_t uiTotalVerts;
     uint32_t uiTotalPrims;
     template <class F>
     void ForEach1(const F& f) const {
-        VertexIter it(entries, capacity);
-        VertexEntry* last = entries ? entries + capacity : 0;
+        VertexIter it(DataMap_pTable, DataMap_uiSize);
+        BSTScatterTableEntry* last = DataMap_pTable ? DataMap_pTable + DataMap_uiSize : 0;
         int result = 1;
         while (it.cur != last && result == 1) {
-            uint32_t idx = it.cur->value;
-            VertexRecord* pRec = records;
-            uint64_t k = it.cur->key;
+            uint32_t idx = it.cur->Value;
+            VertexRecord* pRec = ShapeDataA_pBuffer;
+            uint64_t k = it.cur->Key;
             result = f.BSPackedCombinedGeomDataExtra_lambda_5b59a855_operator_call(k, pRec + idx);
             it.Next();
         }
     }
     template <class F>
     void ForEach2(const F& f) const {
-        VertexIter it(entries, capacity);
-        VertexEntry* last = entries ? entries + capacity : 0;
+        VertexIter it(DataMap_pTable, DataMap_uiSize);
+        BSTScatterTableEntry* last = DataMap_pTable ? DataMap_pTable + DataMap_uiSize : 0;
         int result = 1;
         while (it.cur != last && result == 1) {
-            result = f.BSPackedCombinedGeomDataExtra_lambda_53e3c4f4_operator_call(it.cur->key, it.cur->value);
+            result = f.BSPackedCombinedGeomDataExtra_lambda_53e3c4f4_operator_call(it.cur->Key, it.cur->Value);
             it.Next();
         }
     }
@@ -556,7 +556,7 @@ void BSPackedCombinedGeomDataExtra::BuildTriShapeData(BSTriShape& arShape, BSFad
 
     NiBound b;
     {
-        uint32_t slots = vertexSlots;
+        uint32_t slots = ShapeDataA_iSize;
         BSScrapArray<bool> added;
         if (added.InitialReserve(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&added), slots, 1)) {
             if (added.SetAllocSize(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&added), added.capacity, added.size + slots, 1)) {
@@ -644,11 +644,11 @@ void BSPackedCombinedGeomDataExtra::BuildTriShapeData(BSTriShape& arShape, BSFad
         psp->material->emitScale = 1.0f;
     }
     arShape.radius = b.radius;
-    arShape.translate = b.center;
-    BSGraphics::WaitBufferUntilReady(data->stream10, false);
-    BSGraphics::WaitBufferUntilReady(data->stream08, false);
+    arShape.m_kLocal_m_Translate = b.center;
+    BSGraphics::WaitBufferUntilReady(data->pIB, false);
+    BSGraphics::WaitBufferUntilReady(data->pVB, false);
     arShape.SetRendererData(data);
-    arShape.flags &= ~0x200ULL;
+    arShape.m_uFlags &= ~0x200ULL;
     arShape.RemoveExtraData(BSPackedCombinedGeomDataExtra_TagS);
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_BuildTriShapeData
@@ -678,7 +678,7 @@ struct MemoryContext {
 
 // Bounding sphere for the merged geometry.
 struct NiBound {
-    NiPoint3 kCenter;
+    NiPoint3 m_kCenter;
     union {
         float fRadius;
         int iRadiusAsInt;
@@ -689,7 +689,7 @@ struct NiBound {
 class BSShaderMaterial {
   public:
     char pad00[0x30];
-    int iRefCount;
+    int uiUniqueCode;
     char pad34[0x84];
     float fLookupScale;
 };
@@ -706,11 +706,11 @@ class BSShaderProperty {
     const NiRTTI *GetRTTI() const { return vtable->GetRTTI(this); }
     int GetMaterialType() const { return vtable->GetMaterialType(this); }
     char pad08[0x28];
-    unsigned __int64 uiFlags; // 0x30
+    unsigned __int64 ulFlags; // 0x30
     char pad38[0x20];
     BSShaderMaterial *pMaterial; // 0x58
 
-    bool GetFlag(unsigned __int64 auiMask) const { return (uiFlags & auiMask) > 0; }
+    bool GetFlag(unsigned __int64 auiMask) const { return (ulFlags & auiMask) > 0; }
 };
 
 struct TriShape {
@@ -810,10 +810,10 @@ struct MeshOffsetsTree {
     struct NoOpFunctor {};
 
     BSTObjectArenaScrapAlloc kAlloc; // 0x0
-    unsigned uiSize;                 // 0x8
-    unsigned uiCapacity;             // 0xc
+    unsigned uiActiveEntry;                 // 0x8
+    unsigned uiAllocatedSize;             // 0xc
     Node *pRoot;                     // 0x10
-    Node *pFree;                     // 0x18
+    Node *pAvailNodes;                     // 0x18
 
     Node *NewNode() {
         Node *pnode = static_cast<Node *>(kAlloc.Allocate(sizeof(Node)));
@@ -822,7 +822,7 @@ struct MeshOffsetsTree {
         return pnode;
     }
 
-    MeshOffsetsTree() : uiSize(0), uiCapacity(4), pRoot(0), pFree(0) { pRoot = NewNode(); }
+    MeshOffsetsTree() : uiActiveEntry(0), uiAllocatedSize(4), pRoot(0), pAvailNodes(0) { pRoot = NewNode(); }
 
     ~MeshOffsetsTree() {
         Node *proot = pRoot;
@@ -838,30 +838,30 @@ struct MeshOffsetsTree {
                 BSTBTreePolicy_ClearNode_MeshOffsetsEntry(this, ppchild, &functor, true);
             }
             kAlloc.Deallocate(proot);
-            uiCapacity -= 4;
+            uiAllocatedSize -= 4;
         }
-        Node *pfree = pFree;
+        Node *pfree = pAvailNodes;
         pRoot = 0;
         while (pfree) {
             Node *pblock = pfree;
             pfree = pfree->pChildren[0];
             kAlloc.Deallocate(pblock);
         }
-        uiSize = 0;
+        uiActiveEntry = 0;
     }
 };
 
 class BSMergeInstancedTriShape {
   public:
     struct ShapeData {
-        NiTransform transform;
-        float color;
+        NiTransform Transform;
+        float LookUpScale;
     };
 
     char pad000[0x60];
-    NiPoint3 kLocalTranslate; // 0x60
+    NiPoint3 m_kLocal_m_Translate; // 0x60
     char pad06c[0x9c];
-    unsigned __int64 uiFlags; // 0x108
+    unsigned __int64 m_uFlags; // 0x108
     char pad110[0x1c];
     float fWorldBoundRadius; // 0x12c
     char pad130[0x8];
@@ -869,10 +869,10 @@ class BSMergeInstancedTriShape {
     char pad140[0x10];
     unsigned __int64 uiVertexDesc; // 0x150
     char pad158[0x8];
-    unsigned int uiTotalAlignedTris; // 0x160
-    unsigned short usNumVerts;       // 0x164
+    unsigned int TriangleCount; // 0x160
+    unsigned short VertexCount;       // 0x164
     char pad166[0x3a];
-    unsigned int uiLODTris[3]; // 0x1a0
+    unsigned int NumberOfPrimitivesInLodLevelA[3]; // 0x1a0
 
     unsigned int GetVertexSize() const { return static_cast<unsigned int>(uiVertexDesc << 2) & 0x3c; }
 };
@@ -1064,7 +1064,7 @@ void BSPackedCombinedGeomDataExtra::BuildMergeInstancedTriShapeData(BSMergeInsta
             }
         }
         uitotalTris += uilodTris;
-        arShape.uiLODTris[uilod] = uilodTris;
+        arShape.NumberOfPrimitivesInLodLevelA[uilod] = uilodTris;
     }
 
     unsigned char *pvertexBuffer = static_cast<unsigned char *>(BSMeshCombinerUtility_TryScrapAlloc(uitotalVerts * initialVertexSize));
@@ -1084,7 +1084,7 @@ void BSPackedCombinedGeomDataExtra::BuildMergeInstancedTriShapeData(BSMergeInsta
         apFadeNode->MergedGeomBounds.SetAllocSize(uishapeCount);
 
     NiBound mergedObjectBounds;
-    mergedObjectBounds.kCenter = NiPoint3_ZERO;
+    mergedObjectBounds.m_kCenter = NiPoint3_ZERO;
     mergedObjectBounds.iRadiusAsInt = 0;
     bool firstBoundToMerge = true;
     BSShaderProperty *pproperty = arShape.pShaderProperty;
@@ -1115,7 +1115,7 @@ void BSPackedCombinedGeomDataExtra::BuildMergeInstancedTriShapeData(BSMergeInsta
     }
 
     for (unsigned int uishape = 0; uishape < uishapeCount; ++uishape)
-        pshapeDatas[uishape].transform.m_Translate -= mergedObjectBounds.kCenter;
+        pshapeDatas[uishape].Transform.m_Translate -= mergedObjectBounds.m_kCenter;
 
     if (doColor && !HasAttribute(uidesc, 6)) {
         vertexSize += 4;
@@ -1129,8 +1129,8 @@ void BSPackedCombinedGeomDataExtra::BuildMergeInstancedTriShapeData(BSMergeInsta
     unsigned int uitotalSize = uitotalVerts * vertexSize;
     TriShape *pdata =
         BSGraphics_Renderer_CreateTriShape_uint_ushort(BSGraphics_gRenderer, uitotalSize, pvertexBuffer, uidesc, pindexBuffer, uitotalIndices);
-    arShape.usNumVerts = static_cast<unsigned short>(uitotalVerts);
-    arShape.uiTotalAlignedTris = uitotalTris;
+    arShape.VertexCount = static_cast<unsigned short>(uitotalVerts);
+    arShape.TriangleCount = uitotalTris;
     BSMergeInstancedTriShape_SetupShapeDataBuffer(&arShape, pshapeDatas, uishapeCount);
     BSMergeInstancedTriShape_SetupShapeIdLookupTable(&arShape, pshapeIds, uishapeIdSize);
     BSMeshCombinerUtility_TryScrapFree(pvertexBuffer);
@@ -1139,20 +1139,20 @@ void BSPackedCombinedGeomDataExtra::BuildMergeInstancedTriShapeData(BSMergeInsta
     BSMeshCombinerUtility_TryScrapFree(pshapeDatas);
 
     if (doColor && pproperty->GetMaterialType() == 8) {
-        if (pproperty->pMaterial->iRefCount == 0)
+        if (pproperty->pMaterial->uiUniqueCode == 0)
             BSShaderProperty_SetMaterial(pproperty, pproperty->pMaterial, true);
         pproperty->pMaterial->fLookupScale = 1.0f;
     }
 
     arShape.fWorldBoundRadius = mergedObjectBounds.fRadius;
-    arShape.kLocalTranslate = mergedObjectBounds.kCenter;
+    arShape.m_kLocal_m_Translate = mergedObjectBounds.m_kCenter;
     BSGraphics_Renderer_CreateBufferSR_VertexBuffer(BSGraphics_gRenderer, pdata->pVB);
     BSGraphics_Renderer_CreateBufferSR_IndexBuffer(BSGraphics_gRenderer, pdata->pIB);
     BSMergeInstancedTriShape_SetupVertexShaderConstants(&arShape, pdata->uiVertexDesc, bestIndexAlignment);
     BSGraphics_WaitBufferUntilReady_bool(pdata->pIB, false);
     BSGraphics_WaitBufferUntilReady_bool(pdata->pVB, false);
     BSGeometry_SetRendererData(&arShape, pdata);
-    arShape.uiFlags &= ~0x200ui64;
+    arShape.m_uFlags &= ~0x200ui64;
     NiObjectNET_RemoveExtraData(&arShape, BSPackedCombinedGeomDataExtra_TagS);
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_BuildMergeInstancedTriShapeData
@@ -1193,9 +1193,9 @@ public:
   NiBound m_kWorldBound;
   char geometryState[0x138 - 0xc0];
   BSShaderProperty *shaderProperty;
-  void *skin;
+  void *spSkinInstance;
   BSGraphics::TriShape *pRendererData;
-  uint64_t vertexDesc;
+  uint64_t uiVertexDesc;
   unsigned char ucType;
   char registration[7];
   unsigned TriangleCount;

@@ -82,7 +82,7 @@ struct PendingResult {
 
 struct ResultText {
     uint64_t field_00;
-    uint64_t length;
+    uint64_t m_length;
     uint8_t terminator;
 };
 
@@ -112,7 +112,7 @@ void bnet_SDKInternalErrorCB_Call(ResultOwner* owner, PendingResult* result)
         target->ready = 1;
         target->handle = result->handle;
         ResultText* text = &target->text;
-        text->length = 0;
+        text->m_length = 0;
         text->terminator = 0;
         bnet_impl_detail_FixedString_Append_char_256_0_uint64(text, &result->buffer, result->length);
         result->length = 0;

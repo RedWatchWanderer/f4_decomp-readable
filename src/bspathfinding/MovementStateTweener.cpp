@@ -173,7 +173,7 @@ int MovementStateTweener_GetPipelineStageInterface(const MovementStateTweener*)
 namespace ns_MovementStateTweener_RegisterWithController {
 struct Object
 {
-    void* unk00;
+    void* pData;
 };
 
 struct IMovementControllerRegisterInterface
@@ -457,7 +457,7 @@ struct IMovementState {
 class MovementAgent {
 protected:
     virtual ~MovementAgent();
-    unsigned int uiUnknown08; // meaning unknown
+    unsigned int uiRefCount; // meaning unknown
     IMovementState* pMovementState;
 };
 

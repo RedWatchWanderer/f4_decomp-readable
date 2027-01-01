@@ -122,20 +122,20 @@ bool SimpleAnimationGraphManagerHolder::SimpleAnimationGraphManagerHolder_HasAni
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0x310];
-    uint32_t state;  // 310
+    uint32_t uiState;  // 310
 };
 
 // src: reasoned name. An object holding the record at +0x10.
 struct StateHolder {
     char unk00[0x10];
-    Record* record;  // 10
+    Record* spLoadingTask;  // 10
 };
 
 // src: reasoned name. True when there is no record or its state is 3.
 bool SimpleAnimationGraphManagerHolder_IsAnimationLoadingComplete(const StateHolder* holder)
 {
-    Record* record = holder->record;
-    if (!record || record->state == 3) {
+    Record* record = holder->spLoadingTask;
+    if (!record || record->uiState == 3) {
         return true;
     }
     return false;
@@ -198,19 +198,19 @@ class NiPointer
 public:
     NiPointer& operator=(T* object)
     {
-        T* old = m_pObject;
+        T* old = pPtr;
         if (object != old)
         {
             if (object)
                 _InterlockedIncrement(&object->refCount);
-            m_pObject = object;
+            pPtr = object;
             if (old && _InterlockedDecrement(&old->refCount) == 0)
                 delete old;
         }
         return *this;
     }
 
-    T* m_pObject;  // 0x00
+    T* pPtr;  // 0x00
 };
 
 // Preloads the animation graph of a loaded object.
@@ -227,8 +227,8 @@ void SimpleAnimationGraphManagerHolder_ClearLoadingTask(ExtraAnimGraphPreload* s
 
 bool ExtraAnimGraphPreload::SimpleAnimationGraphManagerHolder_SetAnimationGraphManagerImpl(NiPointer<NiRefObject>* arspAnimGraphMgr)
 {
-    m_spGraph = arspAnimGraphMgr->m_pObject;
-    if (!m_spGraph.m_pObject)
+    m_spGraph = arspAnimGraphMgr->pPtr;
+    if (!m_spGraph.pPtr)
         SimpleAnimationGraphManagerHolder_ClearLoadingTask(this);
     return true;
 }
@@ -421,15 +421,15 @@ bool SimpleAnimationGraphManagerHolder_lambda_16bc7d47_helper_func_cdecl(Managed
 
 // @f4 0x140821e10  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_16bc7d47 {
-struct RefTarget {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    volatile uint32_t flags;
+struct BSResource_Entry {
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 struct Slot {
-    RefTarget* target;
+    BSResource_Entry* target;
     uint32_t field_08;
     uint32_t field_0c;
     uint32_t next;
@@ -457,7 +457,7 @@ struct SlotTable {
 };
 
 extern char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* owner, RefTarget* target);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* owner, BSResource_Entry* target);
 
 // Releases every used slot of the table in chain order and returns the remaining count.
 int BSQueuedResourceCollection_ProcessBusyHandles_lambda_16bc7d47(SlotTable* table)
@@ -466,16 +466,16 @@ int BSQueuedResourceCollection_ProcessBusyHandles_lambda_16bc7d47(SlotTable* tab
     uint32_t index = head;
     if (index != 0xffffffff) {
         do {
-            RefTarget* first = table->slots.at(index)->target;
+            BSResource_Entry* first = table->slots.at(index)->target;
             if (first) {
-                uint32_t firstKind = first->flags & 0x70000000;
+                uint32_t firstKind = first->Ctrl & 0x70000000;
                 if (firstKind == 0x10000000 || firstKind == 0x20000000) {
-                    RefTarget* target = table->slots.at(index)->target;
+                    BSResource_Entry* target = table->slots.at(index)->target;
                     char* owner = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-                    uint32_t kind = target->flags & 0x70000000;
+                    uint32_t kind = target->Ctrl & 0x70000000;
                     if (kind == 0x10000000 || kind == 0x20000000) {
                         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(owner + 0x100, target);
-                        target->flags;
+                        target->Ctrl;
                     }
                 }
             }
@@ -686,13 +686,13 @@ SimpleAnimationGraphManagerLoadingTask* SimpleAnimationGraphManagerLoadingTask_s
 // src: reasoned name. An object with a void* field at +0x318.
 struct FieldHolder_ptr_318 {
     char unk00[0x318];
-    void* field;  // 318
+    void* rSimpleAnimGraphHolder;  // 318
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
 void* SimpleAnimationGraphManagerLoadingTask_GetGraphManagerToLoad(const FieldHolder_ptr_318* holder)
 {
-    return holder->field;
+    return holder->rSimpleAnimGraphHolder;
 }
 
 // @f4 0x140822300  bsmain/IOManager.h:458
@@ -700,12 +700,12 @@ void* SimpleAnimationGraphManagerLoadingTask_GetGraphManagerToLoad(const FieldHo
 struct StateRecord
 {
     uint8_t header[0x34];
-    int32_t state;      // +0x34
+    int32_t eState;      // +0x34
 };
 
 bool IOTask_GetTaskFinished(const StateRecord* record)
 {
-    return record->state >= 4;
+    return record->eState >= 4;
 }
 
 // @f4 0x140822310  shared/animation/IAnimationGraphManagerHolder.h:283
@@ -727,14 +727,14 @@ public:
     virtual ~CountedAt30();
 
     char unk08[0x28];  // 08
-    long refCount;     // 30
+    long iRefCount;     // 30
 };
 
 // src: reasoned name (one instance of a release template; the first parameter is the unused owner). Drops one
 // reference and deletes the object at zero.
 void NiPointer_SimpleAnimationGraphManagerLoadingTask_Release(void* owner, CountedAt30* object)
 {
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
+    if (object && _InterlockedDecrement(&object->iRefCount) == 0) {
         delete object;
     }
 }
@@ -744,17 +744,17 @@ extern "C" bool IAnimationGraphManagerHolder_HasAnimationGraphManager(void* self
 
 struct Cls {
     uint8_t unk00[0x318];
-    void* ptr318;
+    void* rSimpleAnimGraphHolder;
 };
 
 extern "C" void SimpleAnimationGraphManagerLoadingTask_ReportTaskFinished(Cls* self)
 {
-    if (IAnimationGraphManagerHolder_HasAnimationGraphManager(self->ptr318)) {
-        void* p = self->ptr318;
+    if (IAnimationGraphManagerHolder_HasAnimationGraphManager(self->rSimpleAnimGraphHolder)) {
+        void* p = self->rSimpleAnimGraphHolder;
         void** vt = *reinterpret_cast<void***>(p);
         reinterpret_cast<void(*)(void*, int)>(vt[3])(p, 0);
     }
-    void* p = self->ptr318;
+    void* p = self->rSimpleAnimGraphHolder;
     void** vt = *reinterpret_cast<void***>(p);
     reinterpret_cast<void(*)(void*)>(vt[0x1a])(p);
 }

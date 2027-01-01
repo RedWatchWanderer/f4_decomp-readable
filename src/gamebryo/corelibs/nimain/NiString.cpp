@@ -69,16 +69,16 @@ struct CharacterStorage
 
 struct NiString
 {
-    char* text;
+    char* m_kHandle;
 
     NiString* NiString_ctor_char(char character);
 
     void RefreshLength()
     {
-        if (text)
+        if (m_kHandle)
         {
-            size_t length = strlen(text);
-            CharacterStorage* storage = reinterpret_cast<CharacterStorage*>(text - offsetof(CharacterStorage, text));
+            size_t length = strlen(m_kHandle);
+            CharacterStorage* storage = reinterpret_cast<CharacterStorage*>(m_kHandle - offsetof(CharacterStorage, text));
             storage->length = length;
         }
     }
@@ -93,7 +93,7 @@ NiString* NiString::NiString_ctor_char(char ch)
     storage->referenceCount = 1;
     storage->length = 0;
     char* buffer = storage->text;
-    text = buffer;
+    m_kHandle = buffer;
     buffer[0] = ch;
     buffer[1] = '\0';
     RefreshLength();
@@ -354,19 +354,19 @@ void NiString::SetAt(unsigned int ui, char c)
 namespace ns_NiString_EqualsNoCase {
 class NiString {
 public:
-    char* handle;
+    char* m_kHandle;
     unsigned int Length() const
     {
         size_t length = 0;
-        if (handle)
-            length = reinterpret_cast<const size_t*>(handle)[-1];
+        if (m_kHandle)
+            length = reinterpret_cast<const size_t*>(m_kHandle)[-1];
         return static_cast<unsigned int>(length);
     }
     int CompareNoCase(const char* text) const
     {
-        if (!handle)
+        if (!m_kHandle)
             return -*text;
-        return _stricmp(handle, text);
+        return _stricmp(m_kHandle, text);
     }
     bool EqualsNoCase(const char* text) const;
 };
@@ -375,7 +375,7 @@ public:
 bool NiString::EqualsNoCase(const char* pcStr) const
 {
     if (!pcStr)
-        return !handle;
+        return !m_kHandle;
     if (strlen(pcStr) != Length())
         return false;
     return CompareNoCase(pcStr) == 0;
@@ -826,18 +826,18 @@ inline void Inc(volatile long long* v) { _InterlockedIncrement64(v); }
 
 struct NiString
 {
-    char* data;
+    char* m_kHandle;
 
     void Format(const char* fmt, ...);
 };
 
 void NiString::Format(const char* pcFormatString, ...)
 {
-    char* kHandle = data;
+    char* kHandle = m_kHandle;
     if (kHandle)
         Inc(&((Header*)(kHandle - 0x18))->refCount);
-    char* current = data;
-    data = NiString_AllocateAndCopyHandle(current);
+    char* current = m_kHandle;
+    m_kHandle = NiString_AllocateAndCopyHandle(current);
     if (current)
     {
         Header* header = (Header*)(current - 0x18);
@@ -847,7 +847,7 @@ void NiString::Format(const char* pcFormatString, ...)
     }
     va_list argList;
     va_start(argList, pcFormatString);
-    data = NiString_vformat(this, pcFormatString, argList);
+    m_kHandle = NiString_vformat(this, pcFormatString, argList);
     va_end(argList);
     if (kHandle)
     {
@@ -1322,7 +1322,7 @@ public:
         return length;
     }
     __forceinline uint32_t Length() const {
-        return static_cast<uint32_t>(GetLength(handle));
+        return static_cast<uint32_t>(GetLength(m_kHandle));
     }
     __forceinline static void DecRefCount(char* handle) {
         if (handle) {
@@ -1334,22 +1334,22 @@ public:
         }
     }
     __forceinline void CopyOnWrite(bool force = false) {
-        if ((handle && static_cast<uint64_t>(Header(handle)->refCount) > 1) || force) {
-            char* old = handle;
-            handle = NiString_AllocateAndCopyHandle(handle);
+        if ((m_kHandle && static_cast<uint64_t>(Header(m_kHandle)->refCount) > 1) || force) {
+            char* old = m_kHandle;
+            m_kHandle = NiString_AllocateAndCopyHandle(m_kHandle);
             DecRefCount(old);
         }
     }
     __forceinline void CalcLength() {
-        if (handle) {
-            Header(handle)->length = strlen(handle);
+        if (m_kHandle) {
+            Header(m_kHandle)->length = strlen(m_kHandle);
         }
     }
 
     static char* NiString_AllocateAndCopyHandle(char* handle);
     void TrimRight(char c);
 
-    char* handle;
+    char* m_kHandle;
 };
 
 // Removes trailing c characters.
@@ -1357,21 +1357,21 @@ void NiString::TrimRight(char c) {
     if (c == 0) {
         return;
     }
-    if (!handle) {
+    if (!m_kHandle) {
         return;
     }
     CopyOnWrite();
     uint32_t uiTrimCount = 0;
     bool keepGoing = true;
     for (int32_t i = Length() - 1; i >= 0 && keepGoing; --i) {
-        if (handle[i] == c) {
+        if (m_kHandle[i] == c) {
             ++uiTrimCount;
         } else {
             keepGoing = false;
         }
     }
     if (uiTrimCount > 0) {
-        *(handle + Length() - uiTrimCount) = 0;
+        *(m_kHandle + Length() - uiTrimCount) = 0;
         CalcLength();
     }
 }
@@ -1668,15 +1668,15 @@ bool NiString::ToBool(bool& b) const {
 namespace ns_NiString_ToInt {
 class NiString {
 public:
-    char* handle;
+    char* m_kHandle;
 
     unsigned int FindOneOf(const char* characters, unsigned int start = 0) const
     {
-        if (!characters || !*characters || !handle)
+        if (!characters || !*characters || !m_kHandle)
             return static_cast<unsigned int>(-1);
-        const char* found = strpbrk(handle + start, characters);
+        const char* found = strpbrk(m_kHandle + start, characters);
         if (found) {
-            int offset = static_cast<int>(found - handle);
+            int offset = static_cast<int>(found - m_kHandle);
             if (offset >= 0)
                 return offset;
         }
@@ -1689,9 +1689,9 @@ public:
 // src: PC_PDB_2019 0x142973910
 bool NiString::ToInt(int& i)
 {
-    if (!handle)
+    if (!m_kHandle)
         return false;
-    i = atoi(handle);
+    i = atoi(m_kHandle);
     if (i == 0 && FindOneOf("-0") == static_cast<unsigned int>(-1))
         return false;
     return true;
@@ -1704,14 +1704,14 @@ extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSiz
 
 char* NiString_Allocate(uint64_t size);
 
-struct BoolString
+struct NiString
 {
-    BoolString* NiString_FromBool(bool value);
+    NiString* NiString_FromBool(bool value);
 
-    char* data;
+    char* m_kHandle;
 };
 
-BoolString* BoolString::NiString_FromBool(bool b)
+NiString* NiString::NiString_FromBool(bool b)
 {
     if (b)
     {
@@ -1721,7 +1721,7 @@ BoolString* BoolString::NiString_FromBool(bool b)
             memcpy_s(p, 5, "TRUE", 5);
             *(uint64_t*)(p - 8) = 4;
         }
-        data = p;
+        m_kHandle = p;
         if (p)
             *(uint64_t*)(p - 8) = strlen(p);
         return this;
@@ -1732,7 +1732,7 @@ BoolString* BoolString::NiString_FromBool(bool b)
         memcpy_s(p, 6, "FALSE", 6);
         *(uint64_t*)(p - 8) = 5;
     }
-    data = p;
+    m_kHandle = p;
     if (p)
         *(uint64_t*)(p - 8) = strlen(p);
     return this;
@@ -2269,13 +2269,13 @@ struct StringBlock
 // (BSFixedString: the characters sit just past a StringBlock header)
 struct BSFixedString
 {
-    const char* data;   // 0x00
+    const char* m_kHandle;   // 0x00
 
-    BSFixedString(const BSFixedString& other) : data(other.data)
+    BSFixedString(const BSFixedString& other) : m_kHandle(other.m_kHandle)
     {
-        if (this->data != NULL) {
+        if (this->m_kHandle != NULL) {
             StringBlock* block = reinterpret_cast<StringBlock*>(
-                const_cast<char*>(this->data)) - 1;
+                const_cast<char*>(this->m_kHandle)) - 1;
             _InterlockedIncrement64(&block->refCount);
         }
     }
@@ -2284,41 +2284,41 @@ struct BSFixedString
 // The source of a line's lookup name.  src: reasoned name
 struct NameSource
 {
-    const char* text;   // 0x00
+    const char* m_kHandle;   // 0x00
 };
 
 // A chat line: its text and the string table it belongs to.
 // src: reasoned name
-struct ChatLine
+struct NiString
 {
     BSFixedString text;   // 0x00
 
-    ChatLine(const BSFixedString& text, const NameSource* source);
+    NiString(const BSFixedString& text, const NameSource* source);
 };
 
 // src: reasoned name
-ChatLine::ChatLine(const BSFixedString& text, const NameSource* source)
+NiString::NiString(const BSFixedString& text, const NameSource* source)
     : text(text)
 {
-    NiString_Concatenate(&this->text, source->text);
+    NiString_Concatenate(&this->text, source->m_kHandle);
 }
 }   // namespace ns_operator_add_NiString
 
 // @f4 0x142974d10  gamebryo/corelibs/nimain/NiString.cpp:1164
 namespace ns_operator_add_char_NiString {
-struct SharedName;
-void NiString_Concatenate_2(SharedName* name, bool flag);
+struct NiString;
+void NiString_Concatenate_2(NiString* name, bool flag);
 
 // A pointer to a shared string whose 64-bit count sits 0x10 bytes before the text.
-struct SharedName {
-    SharedName(const SharedName& other, bool flag);
+struct NiString {
+    NiString(const NiString& other, bool flag);
 
-    char* text;
+    char* m_kHandle;
 };
 
-SharedName::SharedName(const SharedName& string, bool ch) : text(string.text) {
-    if (text) {
-        _InterlockedIncrement64(reinterpret_cast<__int64*>(text - 0x10));
+NiString::NiString(const NiString& string, bool ch) : m_kHandle(string.m_kHandle) {
+    if (m_kHandle) {
+        _InterlockedIncrement64(reinterpret_cast<__int64*>(m_kHandle - 0x10));
     }
     NiString_Concatenate_2(this, ch);
 }
@@ -2335,13 +2335,13 @@ struct StringBufferHeader
 
 void* NiMalloc_uint64(size_t bytes);
 
-struct SharedString
+struct NiString
 {
-    char* characters;
+    char* m_kHandle;
 
     void UpdateLength()
     {
-        char* text = characters;
+        char* text = m_kHandle;
         if (text)
         {
             const size_t length = strlen(text);
@@ -2349,12 +2349,12 @@ struct SharedString
         }
     }
 
-    SharedString* operator_add_char_NiString(char first, const SharedString& suffix);
+    NiString* operator_add_char_NiString(char first, const NiString& suffix);
 };
 
-void NiString_Concatenate(SharedString* destination, const char* suffix);
+void NiString_Concatenate(NiString* destination, const char* suffix);
 
-SharedString* SharedString::operator_add_char_NiString(char ch, const SharedString& string)
+NiString* NiString::operator_add_char_NiString(char ch, const NiString& string)
 {
     const size_t initialAllocationSize = 32;
     StringBufferHeader* buffer = static_cast<StringBufferHeader*>(NiMalloc_uint64(initialAllocationSize));
@@ -2362,11 +2362,11 @@ SharedString* SharedString::operator_add_char_NiString(char ch, const SharedStri
     buffer->references = 1;
     buffer->length = 0;
     char* text = reinterpret_cast<char*>(buffer + 1);
-    characters = text;
+    m_kHandle = text;
     text[0] = ch;
     text[1] = '\0';
     UpdateLength();
-    NiString_Concatenate(this, string.characters);
+    NiString_Concatenate(this, string.m_kHandle);
     return this;
 }
 }   // namespace ns_operator_add_char_NiString_2
@@ -2390,17 +2390,17 @@ int64_t * operator_add_char_NiString_2(int64_t *argument1,NiString* argument2,ui
 
 // @f4 0x142974e10  gamebryo/corelibs/nimain/NiString.cpp:1342
 namespace ns_operator_add_BSFixedString_NiString {
-struct Holder {
-    char* data;
+struct NiString {
+    char* m_kHandle;
 };
 const char* BSFixedString_QString(void* name);
 void NiString_Concatenate(void* result, void* value);
 
 // Shares the other's buffer (reference count 16 bytes before it), then runs NiString_Concatenate with the name's text.
-Holder* operator_add_BSFixedString_NiString(Holder* holder, const Holder* string1, void* kStr)
+NiString* operator_add_BSFixedString_NiString(NiString* holder, const NiString* string1, void* kStr)
 {
-    char* data = string1->data;
-    holder->data = data;
+    char* data = string1->m_kHandle;
+    holder->m_kHandle = data;
     if (data) {
         _InterlockedIncrement64(reinterpret_cast<long long*>(data - 0x10));
     }
@@ -2764,7 +2764,7 @@ protected:
     bool Resize(unsigned int uiSize);
     static char* AllocateAndCopyHandle(char* pcData);
 
-    char* m_pcData;
+    char* m_kHandle;
 };
 
 void NiString::CopyOnWriteAndResize(unsigned int uiSizeDelta, bool bForceCopy)
@@ -2772,10 +2772,10 @@ void NiString::CopyOnWriteAndResize(unsigned int uiSizeDelta, bool bForceCopy)
     if (Resize(uiSizeDelta))
         return;
 
-    char* kHandle = m_pcData;
+    char* kHandle = m_kHandle;
     if ((kHandle && reinterpret_cast<NiStringHandle*>(kHandle - 0x18)->m_uiRefCount > 1) || bForceCopy)
     {
-        m_pcData = AllocateAndCopyHandle(kHandle);
+        m_kHandle = AllocateAndCopyHandle(kHandle);
         if (kHandle)
         {
             NiStringHandle* pkOld = reinterpret_cast<NiStringHandle*>(kHandle - 0x18);
@@ -2871,12 +2871,12 @@ char* NiString::vformat(const char* fmt, char* argPtr)  // src: PC_PDB_2019 0x14
 // @f4 0x1429757c0  gamebryo/corelibs/nimain/NiString.cpp:1188
 namespace ns_operator_eq_NiString_BSFixedString {
 struct LocalBSFixedString {
-    const char* data;
+    const char* pData;
 };
 
 extern "C" const char* __fastcall BSFixedString_QString(const LocalBSFixedString* s);
 
-struct LocalNiString {
+struct NiString {
     const char* m_kHandle;
 
     __forceinline int Compare(const char* s2) const {
@@ -2893,7 +2893,7 @@ struct LocalNiString {
 
 // Compares an NiString and a BSFixedString using nullable C-string ordering.
 // src: PC_PDB_2019 0x1429757c0
-bool CompareNiFixed(const LocalNiString& s1, const LocalBSFixedString& s2) {
+bool CompareNiFixed(const NiString& s1, const LocalBSFixedString& s2) {
     return s1.Compare(BSFixedString_QString(&s2)) == 0;
 }
 }   // namespace ns_operator_eq_NiString_BSFixedString
@@ -2901,12 +2901,12 @@ bool CompareNiFixed(const LocalNiString& s1, const LocalBSFixedString& s2) {
 // @f4 0x142975970  gamebryo/corelibs/nimain/NiString.cpp:1213
 namespace ns_operator_ne_NiString_BSFixedString {
 struct LocalBSFixedString {
-    const char* data;
+    const char* pData;
 };
 
 extern "C" const char* __fastcall BSFixedString_QString(const LocalBSFixedString* s);
 
-struct LocalNiString {
+struct NiString {
     const char* m_kHandle;
 
     __forceinline int Compare(const char* s2) const {
@@ -2923,7 +2923,7 @@ struct LocalNiString {
 
 // Compares an NiString and a BSFixedString using nullable C-string ordering.
 // src: PC_PDB_2019 0x142975970
-bool CompareNiFixed(const LocalNiString& s1, const LocalBSFixedString& s2) {
+bool CompareNiFixed(const NiString& s1, const LocalBSFixedString& s2) {
     return s1.Compare(BSFixedString_QString(&s2)) != 0;
 }
 }   // namespace ns_operator_ne_NiString_BSFixedString
@@ -2931,12 +2931,12 @@ bool CompareNiFixed(const LocalNiString& s1, const LocalBSFixedString& s2) {
 // @f4 0x142975a60  gamebryo/corelibs/nimain/NiString.cpp:1223
 namespace ns_operator_ne_BSFixedString_NiString {
 struct LocalBSFixedString {
-    const char* data;
+    const char* pData;
 };
 
 extern "C" const char* __fastcall BSFixedString_QString(const LocalBSFixedString* s);
 
-struct LocalNiString {
+struct NiString {
     const char* m_kHandle;
 
     __forceinline int Compare(const char* s2) const {
@@ -2953,7 +2953,7 @@ struct LocalNiString {
 
 // Compares an NiString and a BSFixedString using nullable C-string ordering.
 // src: PC_PDB_2019 0x142975a60
-bool CompareFixedNi(const LocalBSFixedString& s1, const LocalNiString& s2) {
+bool CompareFixedNi(const LocalBSFixedString& s1, const NiString& s2) {
     return s2.Compare(BSFixedString_QString(&s1)) != 0;
 }
 }   // namespace ns_operator_ne_BSFixedString_NiString
@@ -2961,12 +2961,12 @@ bool CompareFixedNi(const LocalBSFixedString& s1, const LocalNiString& s2) {
 // @f4 0x142975bb0  gamebryo/corelibs/nimain/NiString.cpp:1238
 namespace ns_operator_lt_NiString {
 struct LocalBSFixedString {
-    const char* data;
+    const char* pData;
 };
 
 extern "C" const char* __fastcall BSFixedString_QString(const LocalBSFixedString* s);
 
-struct LocalNiString {
+struct NiString {
     const char* m_kHandle;
 
     __forceinline int Compare(const char* s2) const {
@@ -2983,7 +2983,7 @@ struct LocalNiString {
 
 // Compares an NiString and a BSFixedString using nullable C-string ordering.
 // src: PC_PDB_2019 0x142975bb0
-bool CompareNiFixed(const LocalNiString& s1, const LocalBSFixedString& s2) {
+bool CompareNiFixed(const NiString& s1, const LocalBSFixedString& s2) {
     return s1.Compare(BSFixedString_QString(&s2)) < 0;
 }
 }   // namespace ns_operator_lt_NiString
@@ -2991,12 +2991,12 @@ bool CompareNiFixed(const LocalNiString& s1, const LocalBSFixedString& s2) {
 // @f4 0x142975ca0  gamebryo/corelibs/nimain/NiString.cpp:1248
 namespace ns_operator_lt_NiString_2 {
 struct LocalBSFixedString {
-    const char* data;
+    const char* pData;
 };
 
 extern "C" const char* __fastcall BSFixedString_QString(const LocalBSFixedString* s);
 
-struct LocalNiString {
+struct NiString {
     const char* m_kHandle;
 
     __forceinline int Compare(const char* s2) const {
@@ -3013,14 +3013,14 @@ struct LocalNiString {
 
 // Compares an NiString and a BSFixedString using nullable C-string ordering.
 // src: PC_PDB_2019 0x142975ca0
-bool CompareFixedNi(const LocalBSFixedString& s1, const LocalNiString& s2) {
+bool CompareFixedNi(const LocalBSFixedString& s1, const NiString& s2) {
     return s2.Compare(BSFixedString_QString(&s1)) > 0;
 }
 }   // namespace ns_operator_lt_NiString_2
 
 // @f4 0x142975df0  gamebryo/corelibs/nimain/NiString.cpp:1263
 namespace ns_operator_gt_NiString {
-struct NiString { const char* m_pcString; };
+struct NiString { const char* m_kHandle; };
 
 bool operator_gt(const NiString& s1, const BSFixedString& s2)
 {
@@ -3028,12 +3028,12 @@ bool operator_gt(const NiString& s1, const BSFixedString& s2)
     const char* p2 = s2.QString();
     if (!p2)
     {
-        const char* p1 = s1.m_pcString;
+        const char* p1 = s1.m_kHandle;
         r = p1 ? *p1 : 0;
     }
     else
     {
-        const char* p1 = s1.m_pcString;
+        const char* p1 = s1.m_kHandle;
         if (!p1) r = -*p2;
         else r = strcmp(p1, p2);
     }
@@ -3044,12 +3044,12 @@ bool operator_gt(const NiString& s1, const BSFixedString& s2)
 // @f4 0x142975ee0  gamebryo/corelibs/nimain/NiString.cpp:1273
 namespace ns_operator_gt_NiString_2 {
 struct LocalBSFixedString {
-    const char* data;
+    const char* pData;
 };
 
 extern "C" const char* __fastcall BSFixedString_QString(const LocalBSFixedString* s);
 
-struct LocalNiString {
+struct NiString {
     const char* m_kHandle;
 
     __forceinline int Compare(const char* s2) const {
@@ -3066,7 +3066,7 @@ struct LocalNiString {
 
 // Compares an NiString and a BSFixedString using nullable C-string ordering.
 // src: PC_PDB_2019 0x142975ee0
-bool CompareFixedNi(const LocalBSFixedString& s1, const LocalNiString& s2) {
+bool CompareFixedNi(const LocalBSFixedString& s1, const NiString& s2) {
     return s2.Compare(BSFixedString_QString(&s1)) < 0;
 }
 }   // namespace ns_operator_gt_NiString_2
@@ -3074,12 +3074,12 @@ bool CompareFixedNi(const LocalBSFixedString& s1, const LocalNiString& s2) {
 // @f4 0x142976030  gamebryo/corelibs/nimain/NiString.cpp:1288
 namespace ns_operator_le_NiString {
 struct BSFixedString_142976030 {
-    const char* data;
+    const char* pData;
 };
 
 extern "C" const char* __fastcall BSFixedString_QString(const BSFixedString_142976030* s);
 
-struct NiString_142976030 {
+struct NiString {
     const char* m_kHandle;
 
     __forceinline int Compare(const char* s2) const {
@@ -3096,7 +3096,7 @@ struct NiString_142976030 {
 
 // Compares an NiString and a BSFixedString using nullable C-string ordering.
 // src: PC_PDB_2019 0x142976030
-bool CompareNiFixed_142976030(const NiString_142976030& s1, const BSFixedString_142976030& s2) {
+bool CompareNiFixed_142976030(const NiString& s1, const BSFixedString_142976030& s2) {
     return s1.Compare(BSFixedString_QString(&s2)) <= 0;
 }
 }   // namespace ns_operator_le_NiString
@@ -3104,12 +3104,12 @@ bool CompareNiFixed_142976030(const NiString_142976030& s1, const BSFixedString_
 // @f4 0x142976120  gamebryo/corelibs/nimain/NiString.cpp:1298
 namespace ns_operator_le_NiString_2 {
 struct BSFixedString_142976120 {
-    const char* data;
+    const char* pData;
 };
 
 extern "C" const char* __fastcall BSFixedString_QString(const BSFixedString_142976120* s);
 
-struct NiString_142976120 {
+struct NiString {
     const char* m_kHandle;
 
     __forceinline int Compare(const char* s2) const {
@@ -3126,7 +3126,7 @@ struct NiString_142976120 {
 
 // Compares an NiString and a BSFixedString using nullable C-string ordering.
 // src: PC_PDB_2019 0x142976120
-bool CompareFixedNi_142976120(const BSFixedString_142976120& s1, const NiString_142976120& s2) {
+bool CompareFixedNi_142976120(const BSFixedString_142976120& s1, const NiString& s2) {
     return s2.Compare(BSFixedString_QString(&s1)) >= 0;
 }
 }   // namespace ns_operator_le_NiString_2
@@ -3138,38 +3138,38 @@ namespace ns_operator_ge_NiString {
 // The fixed string is not in the shared headers; only the accessor this comparison calls is declared.
 struct BSFixedString_142976270
 {
-    const char* data;  // 0x00
+    const char* pData;  // 0x00
 };
 
 const char* BSFixedString_QString(const BSFixedString_142976270* fixedString);
 
-struct Name_142976270
+struct NiString
 {
     bool operator_ge(const BSFixedString_142976270& other) const;
 
-    const char* text;  // 0x00
+    const char* m_kHandle;  // 0x00
 };
 
 // Whether this name sorts at or after the other; either string may be null and sorts as empty.
-bool Name_142976270::operator_ge(const BSFixedString_142976270& s2) const
+bool NiString::operator_ge(const BSFixedString_142976270& s2) const
 {
     const char* b = BSFixedString_QString(&s2);
 
     int result;
     if (b == 0)
     {
-        if (text == 0)
+        if (m_kHandle == 0)
             result = 0;
         else
-            result = (int)(signed char)*text;
+            result = (int)(signed char)*m_kHandle;
     }
-    else if (text == 0)
+    else if (m_kHandle == 0)
     {
         result = -(int)(signed char)*b;
     }
     else
     {
-        result = strcmp(text, b);
+        result = strcmp(m_kHandle, b);
     }
 
     return result >= 0;
@@ -3179,12 +3179,12 @@ bool Name_142976270::operator_ge(const BSFixedString_142976270& s2) const
 // @f4 0x142976360  gamebryo/corelibs/nimain/NiString.cpp:1323
 namespace ns_operator_ge_NiString_2 {
 struct BSFixedString_142976360 {
-    const char* data;
+    const char* pData;
 };
 
 extern "C" const char* __fastcall BSFixedString_QString(const BSFixedString_142976360* s);
 
-struct NiString_142976360 {
+struct NiString {
     const char* m_kHandle;
 
     __forceinline int Compare(const char* s2) const {
@@ -3201,7 +3201,7 @@ struct NiString_142976360 {
 
 // Compares an NiString and a BSFixedString using nullable C-string ordering.
 // src: PC_PDB_2019 0x142976360
-bool CompareFixedNi_142976360(const BSFixedString_142976360& s1, const NiString_142976360& s2) {
+bool CompareFixedNi_142976360(const BSFixedString_142976360& s1, const NiString& s2) {
     return s2.Compare(BSFixedString_QString(&s1)) <= 0;
 }
 }   // namespace ns_operator_ge_NiString_2
@@ -3209,12 +3209,12 @@ bool CompareFixedNi_142976360(const BSFixedString_142976360& s1, const NiString_
 // @f4 0x142976490  gamebryo/corelibs/nimain/NiString.cpp:1198
 namespace ns_operator_eq_BSFixedString_NiString {
 struct BSFixedString_142976490 {
-    const char* data;
+    const char* pData;
 };
 
 extern "C" const char* __fastcall BSFixedString_QString(const BSFixedString_142976490* s);
 
-struct NiString_142976490 {
+struct NiString {
     const char* m_kHandle;
 
     __forceinline int Compare(const char* s2) const {
@@ -3231,7 +3231,7 @@ struct NiString_142976490 {
 
 // Compares an NiString and a BSFixedString using nullable C-string ordering.
 // src: PC_PDB_2019 0x142976490
-bool CompareFixedNi_142976490(const BSFixedString_142976490& s1, const NiString_142976490& s2) {
+bool CompareFixedNi_142976490(const BSFixedString_142976490& s1, const NiString& s2) {
     return s2.Compare(BSFixedString_QString(&s1)) == 0;
 }
 }   // namespace ns_operator_eq_BSFixedString_NiString

@@ -55,8 +55,8 @@ hkbProjectData* hkbProjectData_ctor(hkbProjectData* apArg1)
 
 // @f4 0x1418e2800  Havok/common/base/types/hkBaseTypes.h:753
 namespace ns_hkEnum_hkbTransitionEffect_EventMode_signed_char_ctor {
-struct Obj { unsigned char f; Obj(int e); };
-Obj::Obj(int e) { f = (unsigned char)e; }
+struct hkEnum_hkbTransitionEffect_EventMode_signed_char { unsigned char m_storage; hkEnum_hkbTransitionEffect_EventMode_signed_char(int e); };
+hkEnum_hkbTransitionEffect_EventMode_signed_char::hkEnum_hkbTransitionEffect_EventMode_signed_char(int e) { m_storage = (unsigned char)e; }
 }   // namespace ns_hkEnum_hkbTransitionEffect_EventMode_signed_char_ctor
 
 // @f4 0x1418e2810  Havok/common/base/types/hkrefptr.inl:15
@@ -75,13 +75,13 @@ struct Object;
 
 struct Object
 {
-    void* m0; // +0x0
+    void* m_pntr; // +0x0
 };
 
 
 Object* hkRefPtr_hkbProjectStringData_ctor_hkbProjectData(Object* apArg1)
 {
-    apArg1->m0 = 0;
+    apArg1->m_pntr = 0;
     return apArg1;
 }
 
@@ -251,20 +251,20 @@ struct hkRefObj {
     }
 };
 
-struct Wrapper {
+struct hkbProjectData {
     void* vftable;
     uint16_t m_refCount;
     uint16_t m_memSizeAndFlags;
     uint32_t f_0c;
     uint64_t f_pre0;
     uint64_t f_pre1;
-    const hkRefObj* m_nameReg;
+    const hkRefObj* m_stringData;
 
     void* hkbProjectData_scalar_deleting_dtor(uint32_t flags) {
-        if (m_nameReg) {
-            m_nameReg->removeReference();
+        if (m_stringData) {
+            m_stringData->removeReference();
         }
-        m_nameReg = nullptr;
+        m_stringData = nullptr;
         vftable = &hkBaseObject_vftable;
         if (flags & 1) {
             int sz = (m_memSizeAndFlags == 0xFFFF) ? 48 : m_memSizeAndFlags;
@@ -275,7 +275,7 @@ struct Wrapper {
     }
 };
 
-void* call(Wrapper* w, uint32_t flags) {
+void* call(hkbProjectData* w, uint32_t flags) {
     return w->hkbProjectData_scalar_deleting_dtor(flags);
 }
 }   // namespace ns_hkbProjectData_scalar_deleting_dtor

@@ -116,27 +116,27 @@ bool BSNavmeshSearch::GetSearchedTriangles(BSScrapArray<BSFastNavmeshTriHandle>&
 // @f4 0x14251ae80  bspathfinding/BSNavmeshSearch.cpp:247
 namespace ns_BSNavmeshSearch_lambda_e835a7fe_operator_call {
 struct Object;
-struct Object2;
-struct Object3;
+struct AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle;
+struct BSScrapArray_BSFastNavmeshTriHandle;
 struct Object4;
 
 struct Object
 {
-    Object3* m0;
+    BSScrapArray_BSFastNavmeshTriHandle* arRetTriangles;
 };
 
-struct Object2
+struct AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 {
     uint8_t pad0[0x8];
-    void* m8;
-    unsigned short m10;
+    void* NodeData_pNavMesh;
+    unsigned short NodeData_usTriangle;
 };
 
-struct Object3
+struct BSScrapArray_BSFastNavmeshTriHandle
 {
     uint8_t pad0[0x8];
-    void* m8;
-    int m10;
+    void* pBuffer;
+    int uiAllocSize;
     uint8_t pad14[0x4];
     unsigned char m18;
 };
@@ -156,20 +156,20 @@ struct StackObj20
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 uint32_t BSTArrayBase_AddUninitialized(void*, void*, uint32_t, uint32_t);
 
-uint32_t BSNavmeshSearch_lambda_e835a7fe_operator_call(Object* apArg1, void* apArg2, Object2* apNode)
+uint32_t BSNavmeshSearch_lambda_e835a7fe_operator_call(Object* apArg1, void* apArg2, AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle* apNode)
 {
     StackObj20 tmp;
-    Object3* value = apArg1->m0;
-    void* value2 = apNode->m8;
-    unsigned short value3 = apNode->m10;
-    uint32_t value4 = value->m10;
+    BSScrapArray_BSFastNavmeshTriHandle* value = apArg1->arRetTriangles;
+    void* value2 = apNode->NodeData_pNavMesh;
+    unsigned short value3 = apNode->NodeData_usTriangle;
+    uint32_t value4 = value->uiAllocSize;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     tmp.m8 = value;
     uint32_t result = BSTArrayBase_AddUninitialized((uint8_t*)value + 0x18, &tmp, value4, 0x10);
     if (result != 0xFFFFFFFF)
     {
         uint64_t offset = ((uint64_t)result) << 4;
-        void* dst = (uint8_t*)value->m8 + offset;
+        void* dst = (uint8_t*)value->pBuffer + offset;
         if (dst != 0)
         {
             Object4* sub = (Object4*)dst;
@@ -183,23 +183,23 @@ uint32_t BSNavmeshSearch_lambda_e835a7fe_operator_call(Object* apArg1, void* apA
 
 // @f4 0x14251af00  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_BSFastNavmeshTriHandle {
-struct Object;
-struct Object2;
+struct BSTArray_BSFastNavmeshTriHandle_BSScrapArrayAllocator;
+struct BSFastNavmeshTriLocation;
 struct Object3;
 
-struct Object
+struct BSTArray_BSFastNavmeshTriHandle_BSScrapArrayAllocator
 {
     uint8_t pad0[0x8];
-    void* m8;
-    int m10;
+    void* pBuffer;
+    int uiAllocSize;
     uint8_t pad14[0x4];
     unsigned char m18;
 };
 
-struct Object2
+struct BSFastNavmeshTriLocation
 {
-    void* m0;
-    unsigned short m8;
+    void* pNavMesh;
+    unsigned short usTriangle;
 };
 
 struct Object3
@@ -217,17 +217,17 @@ struct StackObj20
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 int BSTArrayBase_AddUninitialized(void*, void*, int, int);
 
-int BSTArray_Add_BSFastNavmeshTriHandle(Object* apArg1, Object2* aP0)
+int BSTArray_Add_BSFastNavmeshTriHandle(BSTArray_BSFastNavmeshTriHandle_BSScrapArrayAllocator* apArg1, BSFastNavmeshTriLocation* aP0)
 {
     StackObj20 tmp;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     tmp.m8 = apArg1;
-    unsigned int iindex = BSTArrayBase_AddUninitialized(&apArg1->m18, &tmp, apArg1->m10, 0x10);
+    unsigned int iindex = BSTArrayBase_AddUninitialized(&apArg1->m18, &tmp, apArg1->uiAllocSize, 0x10);
     if (iindex != -1)
     {
-        void* __restrict value = aP0->m0;
-        unsigned short value2 = aP0->m8;
-        Object3* dst = (Object3*)((uint8_t*)apArg1->m8 + (((uint64_t)iindex) << 4));
+        void* __restrict value = aP0->pNavMesh;
+        unsigned short value2 = aP0->usTriangle;
+        Object3* dst = (Object3*)((uint8_t*)apArg1->pBuffer + (((uint64_t)iindex) << 4));
         if (dst != 0)
         {
             dst->m0 = value;
@@ -296,7 +296,7 @@ class BSScrapArrayAllocator {
 public:
     ScrapHeap* pScrapHeap;
     void* pBuffer;
-    uint32_t uiBufferSize;
+    uint32_t uiAllocSize;
 };
 
 class Unknown_Array;
@@ -315,7 +315,7 @@ public:
         Unknown_Functor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), uiBufferSize, sizeof(BSFastNavmeshTriHandle));
+        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), uiAllocSize, sizeof(BSFastNavmeshTriHandle));
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xffffffff) {
             new (static_cast<BSFastNavmeshTriHandle*>(pBuffer) + index) BSFastNavmeshTriHandle(item);
@@ -334,34 +334,34 @@ struct Unknown_Lambda {
     Unknown_Result operator()(const Unknown_MapEntry& entry) const
     {
         BSFastNavmeshTriHandle handle = entry.second->NodeData.TriHandle;
-        triangles->Add(handle);
+        arRetTriangles->Add(handle);
         return kUnknown_Continue;
     }
 
-    Unknown_Array* triangles;
+    Unknown_Array* arRetTriangles;
 };
 
 // A B-tree node of order 2048 bytes: 84 entries, 85 children and the entry count.
 // src: PC_PDB_2019 (BSTBTreePolicy<...>::Node)
-struct Unknown_Node {
-    Unknown_MapEntry entries[84];
-    Unknown_Node* children[85];
-    uint32_t count;
+struct BSTBTreePolicy_Node {
+    Unknown_MapEntry Entries[84];
+    BSTBTreePolicy_Node* pNodes[85];
+    uint32_t uiUsedEntries;
 };
 
 // BSTBTreePolicy<unsigned __int64, AStarNode<...>*, AStarSearch<...>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>.
 // src: PC_PDB_2019 0x14251b010
 struct Unknown_Policy {
     // Visits the entries of apNode and its children in order; stops when the functor does not continue.
-    static Unknown_Result BSTBTreePolicy_IterateNode_AStarNode(const Unknown_Node* apNode, const Unknown_Lambda& arFunctor);
+    static Unknown_Result BSTBTreePolicy_IterateNode_AStarNode(const BSTBTreePolicy_Node* apNode, const Unknown_Lambda& arFunctor);
 };
 
-Unknown_Result Unknown_Policy::BSTBTreePolicy_IterateNode_AStarNode(const Unknown_Node* apNode, const Unknown_Lambda& arFunctor)
+Unknown_Result Unknown_Policy::BSTBTreePolicy_IterateNode_AStarNode(const BSTBTreePolicy_Node* apNode, const Unknown_Lambda& arFunctor)
 {
-    uint32_t uientry = apNode->count;
+    uint32_t uientry = apNode->uiUsedEntries;
     if (uientry != 0) {
-        const Unknown_MapEntry* pEntry = apNode->entries;
-        Unknown_Node* const* ppChild = apNode->children;
+        const Unknown_MapEntry* pEntry = apNode->Entries;
+        BSTBTreePolicy_Node* const* ppChild = apNode->pNodes;
         do {
             if (*ppChild) {
                 Unknown_Result result = BSTBTreePolicy_IterateNode_AStarNode(*ppChild, arFunctor);

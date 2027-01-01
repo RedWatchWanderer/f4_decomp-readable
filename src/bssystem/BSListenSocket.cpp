@@ -19,7 +19,7 @@ struct BSListenSocket
 {
 	void** pVtable;
 	char pad08[0x8];
-	Member10_Object k10;
+	Member10_Object Name;
 	unsigned short Port;
 	char pad1a[0x2];
 	unsigned int AcceptTimeoutMs;
@@ -36,7 +36,7 @@ BSListenSocket* BSListenSocket_ctor(BSListenSocket* apThis, unsigned short aPort
 {
 	BSSocket_ctor();
 	apThis->pVtable = BSListenSocket_vftable;
-	BSFixedString_ctor(&apThis->k10);
+	BSFixedString_ctor(&apThis->Name);
 	apThis->Port = (unsigned short)((unsigned short)aPort);
 	apThis->AcceptTimeoutMs = (unsigned int)aAcceptTimeout;
 	apThis->SendTimeoutMs = (unsigned int)aSendTimeout;
@@ -96,13 +96,13 @@ public:
 extern BSSocketError BSSocketError_NONE;
 
 
-struct SocketFdSet
+struct fd_set
 {
     unsigned int fd_count;
     unsigned __int64 fd_array[64];
 };
 
-struct SocketTimeVal
+struct timeval
 {
     long tv_sec;
     long tv_usec;
@@ -121,8 +121,8 @@ public:
 BSSocketError BSListenSocket::Accept(unsigned __int64& arSocket) const
 {
     BSSocketError err = BSSocketError_NONE;
-    SocketFdSet fds;
-    SocketTimeVal tv;
+    fd_set fds;
+    timeval tv;
     tv.tv_sec = 0;
     tv.tv_usec = AcceptTimeoutMs * 1000;
     fds.fd_count = 1;
@@ -150,7 +150,7 @@ struct BSListenSocket;
 struct BSListenSocket
 {
     uint8_t pad0[0x8];
-    void* __restrict m8;
+    void* __restrict Socket;
     uint8_t pad10[0x10];
     int SendTimeoutMs;
     int ReceiveTimeoutMs;
@@ -166,17 +166,17 @@ void BSListenSocket::Initialize()
     void* result = socket(1 + 1, 1, 5 + 1);
     {
       int value = 1;
-      m8 = result;
+      Socket = result;
       setsockopt(result, 0xffff, 4, &value, 4);
       {
         value = (&ReceiveTimeoutMs)[0];
-        setsockopt((m8), 0xffff, 0x1006, &value, 4);
+        setsockopt((Socket), 0xffff, 0x1006, &value, 4);
       }
       value = SendTimeoutMs;
-      setsockopt(m8, 0xffff, 0x1005, &value, 4);
+      setsockopt(Socket, 0xffff, 0x1005, &value, 4);
     }
     BSListenSocket_Bind(this);
-    listen((&m8)[0], 1);
+    listen((&Socket)[0], 1);
 }
 }   // namespace ns_BSListenSocket_Initialize
 
@@ -205,7 +205,7 @@ extern "C" __declspec(dllimport) int __stdcall setsockopt(uintptr_t s, int level
 
 struct BSListenSocket {
     uint8_t unk00[8];
-    uintptr_t sock;
+    uintptr_t Socket;
     uint8_t unk10[0x10];
     int SendTimeoutMs;
     int ReceiveTimeoutMs;
@@ -215,13 +215,13 @@ extern "C" void BSListenSocket_SetOptions(const BSListenSocket* self)
 {
     int optval = 1;
     int optlen = 4;
-    setsockopt(self->sock, 0xffff, 4, reinterpret_cast<const char*>(&optval), optlen);
+    setsockopt(self->Socket, 0xffff, 4, reinterpret_cast<const char*>(&optval), optlen);
     optval = self->ReceiveTimeoutMs;
     optlen = 4;
-    setsockopt(self->sock, 0xffff, 0x1006, reinterpret_cast<const char*>(&optval), optlen);
+    setsockopt(self->Socket, 0xffff, 0x1006, reinterpret_cast<const char*>(&optval), optlen);
     optval = self->SendTimeoutMs;
     optlen = 4;
-    setsockopt(self->sock, 0xffff, 0x1005, reinterpret_cast<const char*>(&optval), optlen);
+    setsockopt(self->Socket, 0xffff, 0x1005, reinterpret_cast<const char*>(&optval), optlen);
 }
 }   // namespace ns_BSListenSocket_SetOptions
 
@@ -230,7 +230,7 @@ namespace ns_BSListenSocket_Bind {
 // src: reasoned name unknown; kept as the placeholder.
 // Binds a listening socket to its port on any local address (TCP over IPv4).
 
-struct AddrInfoW
+struct addrinfoW
 {
     int ai_flags;
     int ai_family;
@@ -239,19 +239,19 @@ struct AddrInfoW
     size_t ai_addrlen;
     wchar_t* ai_canonname;
     void* ai_addr;
-    AddrInfoW* ai_next;
+    addrinfoW* ai_next;
 };
 
 extern "C" __declspec(dllimport) int __stdcall GetAddrInfoW(const wchar_t* nodeName, const wchar_t* serviceName,
-                                                            const AddrInfoW* hints,
-                                                            AddrInfoW** result);
-extern "C" __declspec(dllimport) void __stdcall FreeAddrInfoW(AddrInfoW* addrInfo);
+                                                            const addrinfoW* hints,
+                                                            addrinfoW** result);
+extern "C" __declspec(dllimport) void __stdcall FreeAddrInfoW(addrinfoW* addrInfo);
 extern "C" __declspec(dllimport) int __stdcall bind(uint64_t s, const void* name, int nameLength);
 
 struct BSListenSocket
 {
     void* vtbl;
-    uint64_t socket;
+    uint64_t Socket;
     void* Name;
     uint16_t Port;
 
@@ -261,16 +261,16 @@ struct BSListenSocket
 void BSListenSocket::BSListenSocket_Bind()
 {
     wchar_t portA[10];
-    AddrInfoW hints;
+    addrinfoW hints;
     memset(&hints, 0, sizeof(hints));
     hints.ai_family = 2;     // AF_INET
     hints.ai_socktype = 1;   // SOCK_STREAM
     hints.ai_protocol = 6;   // IPPROTO_TCP
     hints.ai_flags = 1;      // AI_PASSIVE
     _itow_s(Port, portA, 10, 10);
-    AddrInfoW* paddr;
+    addrinfoW* paddr;
     GetAddrInfoW(0, portA, &hints, &paddr);
-    bind(socket, paddr->ai_addr, (int)paddr->ai_addrlen);
+    bind(Socket, paddr->ai_addr, (int)paddr->ai_addrlen);
     FreeAddrInfoW(paddr);
 }
 }   // namespace ns_BSListenSocket_Bind

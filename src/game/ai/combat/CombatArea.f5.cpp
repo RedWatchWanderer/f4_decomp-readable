@@ -56,7 +56,7 @@ public:
     void* keywordFormBase;                  // 50  IKeywordFormBase
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
+    uint64_t mLock;                         // 60
     uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
@@ -68,7 +68,7 @@ public:
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
     // src: modding-community layout (the parent cell, then a 16-byte rotation and a 16-byte position)
-    TESObjectCELL* parentCell;              // b8
+    TESObjectCELL* pParentCell;              // b8
     NiPoint3 angle;                         // c0
     float unkcc;                            // cc
     NiPoint3 location;                      // d0
@@ -122,7 +122,7 @@ public:
     uint64_t Map_pTerminator;                     // 18
     uint64_t unk20;                     // 20
     uint64_t Map_pTable;                     // 28
-    uint64_t unk30;                     // 30
+    uint64_t Lock;                     // 30
     uint64_t unk38;                     // 38
     uint64_t pCombatGroup;                     // 40
     uint64_t pCombatState;                     // 48
@@ -141,17 +141,17 @@ class AITimer
 {
 public:
     // src: reasoned name (whether the time has run out)
-    bool IsExpired() const { return AITimer_fTimer - fStart >= fTarget; }
+    bool IsExpired() const { return AITimer_fTimer - fStartTime >= fTargetTime; }
 
     // src: reasoned name (starts the timer now for the given time)
     void Start(float afTime)
     {
-        fStart = AITimer_fTimer;
-        fTarget = afTime;
+        fStartTime = AITimer_fTimer;
+        fTargetTime = afTime;
     }
 
-    float fStart;                       // 00
-    float fTarget;                      // 04
+    float fStartTime;                       // 00
+    float fTargetTime;                      // 04
 };
 
 // src: PC_PDB_2019 (CombatMathUtilities::GenericShape)

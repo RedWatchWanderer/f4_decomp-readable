@@ -402,9 +402,9 @@ void BSFixedString_ctor_2(void*, void*);
 void BSFixedString_dtor(void*);
 void BSResourceNiBinaryStream_dtor(void*);
 
-struct Arena
+struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32
 {
-    uint64_t field0;
+    uint64_t pScrapHeap;
     void* pHead;
     void* ppTail;
     void* pCurr;
@@ -414,7 +414,7 @@ struct Arena
     uint32_t Size;
 };
 
-void LoadDataFromFile(const void* aspDynamicIdleDataStream, Arena& arFileA)
+void LoadDataFromFile(const void* aspDynamicIdleDataStream, BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32& arFileA)
 {
     struct { __int64 q[40]; } dataFileToRead;
     char* streamObj = (char*)&dataFileToRead;
@@ -468,19 +468,19 @@ void LoadDataFromFile(const void* aspDynamicIdleDataStream, Arena& arFileA)
 
 // @f4 0x140037c30  shared/animation/DynamicIdleDataSingleton.cpp:91
 namespace ns_DynamicIdleDataSingleton_lambda_b2734f83_operator_call {
-struct DynamicIdleFileID { uint32_t low; uint32_t high; };
+struct BSResource_ID { uint32_t uiFile; uint32_t uiExt; };
 
-struct BSTObjectArenaScrapAllocBase { uint64_t data[1]; };
+struct BSTObjectArenaScrapAllocBase { uint64_t pScrapHeap[1]; };
 struct LocalBSFixedString { uint64_t data[2]; };
 
 struct BSTObjectArena {
     BSTObjectArenaScrapAllocBase allocator;
-    LocalBSFixedString* begin;
-    LocalBSFixedString* end;
-    LocalBSFixedString* capacity;
+    LocalBSFixedString* pHead;
+    LocalBSFixedString* ppTail;
+    LocalBSFixedString* pCurr;
     __m128i pad38;
-    uint64_t f50;
-    uint32_t count;
+    uint64_t pCurrHeadPos;
+    uint32_t Size;
 };
 
 extern "C" void BSTObjectArenaScrapAllocBase_ctor(BSTObjectArenaScrapAllocBase* allocator);
@@ -489,30 +489,30 @@ extern "C" void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(BS
 extern "C" void DynamicIdleDataSingletonHelper_AddFilesToLookup(void* lookup, const BSTObjectArena* fileA);
 
 struct DynamicIdleDataSingletonLambda_b2734f835c468cebb533b29b4437f3ef {
-    const DynamicIdleFileID* currentFileID;
-    void* lookup;
+    const BSResource_ID* rignoreFile;
+    void* __this;
 
     // src: PC_PDB_2019 0x140037c30
-    int operator()(const DynamicIdleFileID& arFileID, void* arspStream);
+    int operator()(const BSResource_ID& arFileID, void* arspStream);
 };
 
 // src: PC_PDB_2019 0x140037c30
-int DynamicIdleDataSingletonLambda_b2734f835c468cebb533b29b4437f3ef::operator()(const DynamicIdleFileID& arFileID, void* arspStream)
+int DynamicIdleDataSingletonLambda_b2734f835c468cebb533b29b4437f3ef::operator()(const BSResource_ID& arFileID, void* arspStream)
 {
-    uint64_t requestedID = static_cast<uint64_t>(arFileID.high) << 32 | arFileID.low;
-    const DynamicIdleFileID* current = currentFileID;
-    uint64_t currentID = static_cast<uint64_t>(current->high) << 32 | current->low;
+    uint64_t requestedID = static_cast<uint64_t>(arFileID.uiExt) << 32 | arFileID.uiFile;
+    const BSResource_ID* current = rignoreFile;
+    uint64_t currentID = static_cast<uint64_t>(current->uiExt) << 32 | current->uiFile;
     if (requestedID != currentID) {
         BSTObjectArena fileA;
         BSTObjectArenaScrapAllocBase_ctor(&fileA.allocator);
-        fileA.begin = nullptr;
-        fileA.end = reinterpret_cast<LocalBSFixedString*>(&fileA.begin);
-        fileA.capacity = nullptr;
+        fileA.pHead = nullptr;
+        fileA.ppTail = reinterpret_cast<LocalBSFixedString*>(&fileA.pHead);
+        fileA.pCurr = nullptr;
         fileA.pad38 = _mm_castps_si128(_mm_setzero_ps());
-        fileA.f50 = 0;
-        fileA.count = 0;
+        fileA.pCurrHeadPos = 0;
+        fileA.Size = 0;
         LoadDataFromFile(arspStream, &fileA);
-        DynamicIdleDataSingletonHelper_AddFilesToLookup(lookup, &fileA);
+        DynamicIdleDataSingletonHelper_AddFilesToLookup(__this, &fileA);
         BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(&fileA);
     }
     return 1;
@@ -530,13 +530,13 @@ int DynamicIdleDataSingleton_lambda_d19a0fdd_operator_call(void** appObject)
 
 // @f4 0x140037d30  shared/animation/DynamicIdleDataSingleton.cpp:319
 namespace ns_DynamicIdleDataSingleton_lambda_28326011_operator_call {
-struct IndexedValueSource {
+struct BSScrapArray_BSFixedString {
     uint8_t reserved[0x18];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 struct IndexedValueComparison {
-    const IndexedValueSource* source;
+    const BSScrapArray_BSFixedString* source;
     const uint32_t* inputCount;
     const uint32_t* values;
     const uint32_t* index;
@@ -551,7 +551,7 @@ void BSResource_FileID_ctor_char(uint32_t* value, void* input);
 int CompareIndexedValue(const IndexedValueComparison* self, void* arEntry, bool* abRemove)
 {
     const uint32_t minimum = static_cast<uint32_t>(*self->inputCount > 2u) + 1u;
-    if (self->source->count <= minimum)
+    if (self->source->iSize <= minimum)
         return BSContainer::Stop;
 
     uint32_t value;
@@ -661,25 +661,25 @@ bool DynamicIdleDataSingleton_lambda_1ce9707e_helper_func_cdecl(void** aHandle)
 // @f4 0x140037ff0  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_DynamicIdleDataSingletonHelper_FileInfo_BSTArrayHeapAllocator {
 // Keyed slot: the key and its value.
-struct KeyedSlot
+struct DynamicIdleDataSingletonHelper_FileInfo
 {
-    void* key;
-    void* value;  // 0x08
+    void* FilePath;
+    void* Filename;  // 0x08
 };
 
 // Array of keyed slots.
-struct KeyedSlotArray
+struct BSTArray_DynamicIdleDataSingletonHelper_FileInfo
 {
-    KeyedSlot* data;
+    DynamicIdleDataSingletonHelper_FileInfo* pBuffer;
     uint64_t capacity;  // 0x08
-    uint32_t size;      // 0x10
+    uint32_t iSize;      // 0x10
 
     int Find(void* const& key) const
     {
         int index = -1;
-        for (uint32_t i = 0; i < size && index == -1; ++i)
+        for (uint32_t i = 0; i < iSize && index == -1; ++i)
         {
-            if (data[i].key == key)
+            if (pBuffer[i].FilePath == key)
                 index = i;
         }
         return index;
@@ -688,10 +688,10 @@ struct KeyedSlotArray
     int AddUnique_DynamicIdleDataSingletonHelper_FileInfo_BSTArrayHeapAllocator(void* const& key);
 };
 
-int BSTArray_Add_DynamicIdleDataSingletonHelper(KeyedSlotArray* slots, void* const& key);
+int BSTArray_Add_DynamicIdleDataSingletonHelper(BSTArray_DynamicIdleDataSingletonHelper_FileInfo* slots, void* const& key);
 
 // Index of the slot with the key, adding one when there is none.
-int KeyedSlotArray::AddUnique_DynamicIdleDataSingletonHelper_FileInfo_BSTArrayHeapAllocator(void* const& arValue)
+int BSTArray_DynamicIdleDataSingletonHelper_FileInfo::AddUnique_DynamicIdleDataSingletonHelper_FileInfo_BSTArrayHeapAllocator(void* const& arValue)
 {
     int index = Find(arValue);
     if (index == -1)
@@ -703,15 +703,15 @@ int KeyedSlotArray::AddUnique_DynamicIdleDataSingletonHelper_FileInfo_BSTArrayHe
 // @f4 0x140038090  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_28326011 {
 struct FixedString {
-  const void *entry;
+  const void *pData;
   const char *BSFixedString_QString() const;
   void BSFixedString_dtor();
 };
 struct FileID {
-  unsigned file;
-  unsigned extension;
+  unsigned uiFile;
+  unsigned uiExt;
   void BSResource_FileID_ctor_char(const char *);
-  bool operator==(unsigned other) const { return file == other; }
+  bool operator==(unsigned other) const { return uiFile == other; }
 };
 struct StringList;
 struct StringIterator {
@@ -726,7 +726,7 @@ struct StringIterator {
   }
 };
 struct StringList {
-  void *header;
+  void *pScrapHeap;
   BSTArrayHeapAllocator storage;
   BSTArrayBase count;
   FixedString *data() const { return static_cast<FixedString *>(storage.data); }
@@ -763,7 +763,7 @@ void BSTArray_ConditionalRemove_lambda_28326011(StringList *list, const NameFilt
       FileID hash;
       hash.BSResource_FileID_ctor_char(it.slot->BSFixedString_QString());
 
-      remove = hash.file == aFunctor.hashes[*aFunctor.index];
+      remove = hash.uiFile == aFunctor.hashes[*aFunctor.index];
       status = 1;
     }
     if (remove) {
@@ -798,28 +798,28 @@ void BSTArray_ConditionalRemove_lambda_28326011(StringList *list, const NameFilt
 
 // @f4 0x140038470  bscore/bstarrayalg.h:197
 namespace ns_Find_DynamicIdleDataSingletonHelper_FileInfo_ArrayEqualFunctor {
-struct SearchEntry
+struct DynamicIdleDataSingletonHelper_FileInfo
 {
-    void* value;
+    void* FilePath;
     uint8_t unknown008[0x8];
 };
 
-struct SearchArray
+struct BSTArray_DynamicIdleDataSingletonHelper_FileInfo
 {
-    SearchEntry* entries;
+    DynamicIdleDataSingletonHelper_FileInfo* pBuffer;
     uint8_t unknown008[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
-int Find_DynamicIdleDataSingletonHelper_FileInfo_ArrayEqualFunctor(SearchArray* arArray, SearchValue* arValue, uint32_t aiStartIndex)
+int Find_DynamicIdleDataSingletonHelper_FileInfo_ArrayEqualFunctor(BSTArray_DynamicIdleDataSingletonHelper_FileInfo* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     int result = -1;
     for (; aiStartIndex < count; ++aiStartIndex)
     {
         if (result != -1)
             break;
-        if (arArray->entries[aiStartIndex].value == arValue->value)
+        if (arArray->pBuffer[aiStartIndex].FilePath == arValue->value)
             result = (int)aiStartIndex;
     }
     return result;
@@ -829,8 +829,8 @@ int Find_DynamicIdleDataSingletonHelper_FileInfo_ArrayEqualFunctor(SearchArray* 
 // @f4 0x1400384c0  bscore/bstarrayalg.h:220
 struct PointerEntry
 {
-    void* key;
-    void* value;
+    void* FilePath;
+    void* Filename;
 };
 
 struct PointerArray
@@ -849,7 +849,7 @@ int32_t PointerArray::Find_DynamicIdleDataSingletonHelper_FileInfo_BSTArray(void
     uint32_t index = 0;
     while (index < count && result == -1)
     {
-        if (entries[index].key == key)
+        if (entries[index].FilePath == key)
             result = static_cast<int32_t>(index);
         ++index;
     }
@@ -860,8 +860,8 @@ int32_t PointerArray::Find_DynamicIdleDataSingletonHelper_FileInfo_BSTArray(void
 namespace ns_BSTArray_ForEach_DynamicIdleDataSingletonHelper {
 struct Record
 {
-    uint64_t key;
-    uint64_t value;
+    uint64_t FilePath;
+    uint64_t Filename;
 };
 
 struct RecordArray
@@ -896,11 +896,11 @@ void BSFixedString_ctor_2(Record** destination, const Record* record);
 
 struct AppendVisitor
 {
-    ArrayStorage* destination;
+    ArrayStorage* randomAnimA;
 
     void Append(Record* source) const
     {
-        ArrayStorage* storage = destination;
+        ArrayStorage* storage = randomAnimA;
         uint32_t capacity = storage->capacity;
         uint32_t* count = &storage->count;
         AllocationFunctor allocator = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, storage };
@@ -931,17 +931,17 @@ uint32_t BSTArray_ForEach_DynamicIdleDataSingletonHelper(const RecordArray* sour
 // @f4 0x1400385d0  bscore/BSTScatterTable.h:342
 struct TableEntry
 {
-	uint32_t key;
-	void* value;
-	TableEntry* next;
+	uint32_t Key;
+	void* Value;
+	TableEntry* pNext;
 };
 
 struct TableHeader
 {
 	uint32_t unk00;
-	uint32_t capacity;
+	uint32_t uiSize;
 	uint64_t unk08;
-	TableEntry* sentinel;
+	TableEntry* pTerminator;
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
@@ -950,23 +950,23 @@ bool BSTScatterTableKernel_GetAt_DynamicIdleDataSingleton(TableHeader* table, Ta
 	TableEntry* found = NULL;
 	if (entries)
 	{
-		TableEntry* entry = &entries[hash & (table->capacity - 1)];
-		if (entry && entry->next)
+		TableEntry* entry = &entries[hash & (table->uiSize - 1)];
+		if (entry && entry->pNext)
 		{
 			do
 			{
-				if (entry->key == *key)
+				if (entry->Key == *key)
 				{
 					found = entry;
 					break;
 				}
-				entry = entry->next;
-			} while (entry && entry != table->sentinel);
+				entry = entry->pNext;
+			} while (entry && entry != table->pTerminator);
 		}
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*value = found->value;
+		*value = found->Value;
 	return ok;
 }
 
@@ -1015,20 +1015,20 @@ void BSTScatterTableBase_KillTable_uint_BSTArray_DynamicIdleDataSingletonHelper_
 
 // @f4 0x140038700  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSTArray_DynamicIdleDataSingletonHelper_FileInfo_BSContainer {
-struct Entry {
+struct BSTScatterTableEntry {
     void* field_00;
-    void* data;
-    void* flag;
+    void* Value;
+    void* pNext;
 };
 
-struct Container {
+struct BSTScatterTableBase {
     uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
-    void* field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
     void* field_18;
-    Entry* entries;
+    BSTScatterTableEntry* pTable;
 };
 
 extern void BSTArray_dtor_DynamicIdleDataSingletonHelper(void* object);
@@ -1038,115 +1038,115 @@ extern void MemoryManager_UpdateInitState(void* heap, void* state);
 extern void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
 // Releases the data of every entry in a container and optionally the entry storage.
-void BSTScatterTableBase_KillTable_BSTArray_DynamicIdleDataSingletonHelper_FileInfo_BSContainer(Container* container, int aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_BSTArray_DynamicIdleDataSingletonHelper_FileInfo_BSContainer(BSTScatterTableBase* container, int aFunctor, bool abFreeMemory)
 {
-    Entry* entries = container->entries;
+    BSTScatterTableEntry* entries = container->pTable;
     if (entries) {
-        uint32_t uisize = container->count;
+        uint32_t uisize = container->uiSize;
         if (uisize != 0) {
-            Entry* entry = entries;
+            BSTScatterTableEntry* entry = entries;
             do {
                 --uisize;
-                if (entry->flag) {
-                    void* data = entry->data;
+                if (entry->pNext) {
+                    void* data = entry->Value;
                     if (data) {
                         BSTArray_dtor_DynamicIdleDataSingletonHelper(data);
                         if (MemoryManager_Instance_uiinitFence != 2)
                             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, data, false);
                     }
-                    entry->flag = 0;
+                    entry->pNext = 0;
                 }
                 ++entry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
-            void* storage = container->entries;
+            void* storage = container->pTable;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, false);
-            container->count = 0;
-            container->entries = 0;
+            container->uiSize = 0;
+            container->pTable = 0;
         }
     } else {
-        container->count = 0;
+        container->uiSize = 0;
     }
-    container->field_08 = container->count;
-    container->field_0c = container->count;
+    container->uiFree = container->uiSize;
+    container->uiLastFree = container->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSTArray_DynamicIdleDataSingletonHelper_FileInfo_BSContainer
 
 // @f4 0x140038800  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_DynamicIdleDataSingleton {
-struct HashEntry
+struct BSTScatterTableEntry
 {
-    uint32_t key;
-    uintptr_t value;
-    HashEntry* next;
+    uint32_t Key;
+    uintptr_t Value;
+    BSTScatterTableEntry* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry* pTerminator;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingletonHelper(HashTable* table, HashEntry* entries);
+extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingletonHelper(BSTScatterTableKernel* table, BSTScatterTableEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
-inline void Fill(HashEntry* entry, HashEntry* next, const uint32_t* key, const uintptr_t* value)
+inline void Fill(BSTScatterTableEntry* entry, BSTScatterTableEntry* next, const uint32_t* key, const uintptr_t* value)
 {
-    entry->key = *key;
-    entry->value = *value;
-    entry->next = next;
+    entry->Key = *key;
+    entry->Value = *value;
+    entry->pNext = next;
 }
 
-inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
+inline BSTScatterTableEntry* Find(BSTScatterTableKernel* table, BSTScatterTableEntry* start, const uint32_t* key)
 {
-    HashEntry* entry = start;
+    BSTScatterTableEntry* entry = start;
     do {
-        if (entry->key == *key) {
+        if (entry->Key == *key) {
             return entry;
         }
-        entry = entry->next;
-    } while (entry != table->chainEnd);
+        entry = entry->pNext;
+    } while (entry != table->pTerminator);
     return 0;
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_DynamicIdleDataSingleton(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_DynamicIdleDataSingleton(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            Fill(phead, table->chainEnd, aKey, aValue);
-            --table->freeCount;
+        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+        if (!phead->pNext) {
+            Fill(phead, table->pTerminator, aKey, aValue);
+            --table->uiFree;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, phead, aKey);
+            BSTScatterTableEntry* found = Find(table, phead, aKey);
             if (found) {
-                found->value = *aValue;
+                found->Value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingletonHelper(table, entries);
+                BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingletonHelper(table, entries);
                 if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-                    HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
+                    BSTScatterTableEntry* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == home) {
-                        Fill(pentry, phead->next, aKey, aValue);
-                        phead->next = pentry;
+                        Fill(pentry, phead->pNext, aKey, aValue);
+                        phead->pNext = pentry;
                     } else {
-                        while (home->next != phead) {
-                            home = home->next;
+                        while (home->pNext != phead) {
+                            home = home->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->next = pentry;
-                        Fill(phead, table->chainEnd, aKey, aValue);
+                        home->pNext = pentry;
+                        Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -1163,22 +1163,22 @@ struct Key {
     uint32_t value;
 };
 
-struct Object {
+struct BSTScatterTableBase {
     char field_00[0x20];
-    void* field_20;
+    void* pTable;
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_DynamicIdleDataSingleton(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_DynamicIdleDataSingletonHelper(Object* object);
+bool BSTScatterTableKernel_SetAt_DynamicIdleDataSingleton(BSTScatterTableBase* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_DynamicIdleDataSingletonHelper(BSTScatterTableBase* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTArray_DynamicIdleDataSingleton(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTArray_DynamicIdleDataSingleton(BSTScatterTableBase* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
     BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_DynamicIdleDataSingleton(object, object->field_20, value, aKey, aValue, arPreviousValue))
+    while (!BSTScatterTableKernel_SetAt_DynamicIdleDataSingleton(object, object->pTable, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_DynamicIdleDataSingletonHelper(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTArray_DynamicIdleDataSingleton
@@ -1240,11 +1240,11 @@ void* BSStaticStringT_260_ctor_char(BSStaticStringT* self, void* apString)
 
 // @f4 0x140038ac0  bscore/bsstring.h:649
 namespace ns_BSStringT_char_260_FixedLengthMemoryManagementPol_ctor_DynamicIdleDataSingleton {
-struct BSStringT_char { char pad00[0x108]; char* pString; };   // the members used here
+struct BSStringT_char_260_FixedLengthMemoryManagementPol { char pad00[0x108]; char* pString; };   // the members used here
 
 extern "C" void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void* self, void* arg2, int zero);
 
-void* BSStringT_char_260_FixedLengthMemoryManagementPol_ctor_DynamicIdleDataSingleton(BSStringT_char* self, void* apString)
+void* BSStringT_char_260_FixedLengthMemoryManagementPol_ctor_DynamicIdleDataSingleton(BSStringT_char_260_FixedLengthMemoryManagementPol* self, void* apString)
 {
     void* a2 = apString;
     self->pString = nullptr;
@@ -1343,7 +1343,7 @@ namespace ns_DynamicIdleDataSingletonHelper_FileInfo_ctor {
 struct FileInfo
 {
     uint8_t unknown000[0x8];
-    uint64_t unknown008;
+    uint64_t Filename;
 };
 
 void BSFixedString_ctor_2(void* object, void* source);
@@ -1351,7 +1351,7 @@ void BSFixedString_ctor_2(void* object, void* source);
 FileInfo* DynamicIdleDataSingletonHelper_FileInfo_ctor(FileInfo* object, FileInfo* source)
 {
     BSFixedString_ctor_2(object, source);
-    BSFixedString_ctor_2(&object->unknown008, &source->unknown008);
+    BSFixedString_ctor_2(&object->Filename, &source->Filename);
     return object;
 }
 }   // namespace ns_DynamicIdleDataSingletonHelper_FileInfo_ctor
@@ -1370,33 +1370,33 @@ void* DynamicIdleDataSingletonHelper_FileInfo_ctor_BSFixedString(void* a, void* 
 
 // @f4 0x140038ef0
 namespace ns_BSScrapArray_BSFixedString_dtor {
-struct Object
+struct BSScrapArray_BSFixedString
 {
     uint8_t unknown000[8];
-    void** elements;
+    void** pBuffer;
     uint8_t unknown010[8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 void BSFixedString_dtor(void** element);
-void BSScrapArrayAllocator_Deallocate(Object* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArray_BSFixedString* object);
 void BSTArrayBase_dtor(uint32_t* field);
 
-void BSScrapArray_BSFixedString_dtor(Object* object)
+void BSScrapArray_BSFixedString_dtor(BSScrapArray_BSFixedString* object)
 {
-    void** element = object->elements;
+    void** element = object->pBuffer;
     if (element != NULL)
     {
-        uint32_t count = object->count;
+        uint32_t count = object->iSize;
         for (uint32_t i = 0; i < count; ++i)
         {
             BSFixedString_dtor(element);
             ++element;
         }
         BSScrapArrayAllocator_Deallocate(object);
-        object->count = 0;
+        object->iSize = 0;
     }
-    BSTArrayBase_dtor(&object->count);
+    BSTArrayBase_dtor(&object->iSize);
 }
 }   // namespace ns_BSScrapArray_BSFixedString_dtor
 
@@ -1405,13 +1405,13 @@ namespace ns_BSStaticStringT_260_dtor {
 struct ObjectState
 {
     char pad00[0x108];
-    uint64_t unk108;
+    uint64_t pString;
 };
 
 void BSStaticStringT_260_dtor(ObjectState* state)
 {
-    if (state->unk108 != 0)
-        state->unk108 = 0;
+    if (state->pString != 0)
+        state->pString = 0;
 }
 }   // namespace ns_BSStaticStringT_260_dtor
 
@@ -1420,13 +1420,13 @@ namespace ns_BSStringT_char_260_FixedLengthMemoryManagementPol_dtor {
 struct ObjectState
 {
     char pad00[0x108];
-    uint64_t unk108;
+    uint64_t pString;
 };
 
 void BSStringT_char_260_FixedLengthMemoryManagementPol_dtor(ObjectState* state)
 {
-    if (state->unk108 != 0)
-        state->unk108 = 0;
+    if (state->pString != 0)
+        state->pString = 0;
 }
 }   // namespace ns_BSStringT_char_260_FixedLengthMemoryManagementPol_dtor
 
@@ -1467,7 +1467,7 @@ void DestroyArrayStorage(ArrayStorage* self)
 // @f4 0x140039000  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_dtor {
 struct ArrayOwner {
-    void* prefix;
+    void* pScrapHeap;
     BSTArrayHeapAllocator allocator;
     BSTArrayBase array;
 };
@@ -1500,85 +1500,85 @@ void BSTArray_BSFixedString_BSScrapArrayAllocator_dtor(ArrayOwner* owner)
 // @f4 0x1400390c0  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor {
 
-struct StringPage
+struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page
 {
-    FixedString entries[32];
-    StringPage* next;
+    FixedString cBuffer[32];
+    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page* pNext;
 };
 
-struct StringQueue;
+struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32;
 
 void BSFixedString_dtor(FixedString* string);
-void BSTObjectArenaScrapAlloc_Deallocate(StringQueue* queue, StringPage* page);
-void BSTObjectArenaScrapAllocBase_dtor(StringQueue* queue);
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32* queue, BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page* page);
+void BSTObjectArenaScrapAllocBase_dtor(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32* queue);
 
-struct StringQueue
+struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32
 {
-    void* allocator;
-    StringPage* firstPage;
-    StringPage** tailLink;
-    StringPage* lastPage;
-    StringPage* freePages;
-    FixedString* end;
-    FixedString* begin;
-    uint32_t size;
+    void* pScrapHeap;
+    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page* pHead;
+    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page** ppTail;
+    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page* pCurr;
+    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page* pAvail;
+    FixedString* pCurrAddPos;
+    FixedString* pCurrHeadPos;
+    uint32_t Size;
 
-    void ResetPointers(StringPage** head)
+    void ResetPointers(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page** head)
     {
-        end = 0;
-        begin = 0;
-        tailLink = head;
-        lastPage = 0;
+        pCurrAddPos = 0;
+        pCurrHeadPos = 0;
+        ppTail = head;
+        pCurr = 0;
     }
 
-    void ReleasePage(StringPage* page, StringPage* next, StringPage** head)
+    void ReleasePage(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page* page, BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page* next, BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page** head)
     {
-        if (page == lastPage)
+        if (page == pCurr)
             ResetPointers(head);
         else
-            begin = next->entries;
+            pCurrHeadPos = next->cBuffer;
         BSTObjectArenaScrapAlloc_Deallocate(this, page);
         *head = next;
     }
 };
 
-void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(StringQueue* queue)
+void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32* queue)
 {
-    if (queue->size)
+    if (queue->Size)
     {
-        StringPage** head = &queue->firstPage;
+        BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page** head = &queue->pHead;
         do
         {
-            BSFixedString_dtor(queue->begin);
-            StringPage* page = *head;
-            if (++queue->begin >= page->entries + 32)
-                queue->ReleasePage(page, page->next, head);
-        } while (--queue->size);
+            BSFixedString_dtor(queue->pCurrHeadPos);
+            BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page* page = *head;
+            if (++queue->pCurrHeadPos >= page->cBuffer + 32)
+                queue->ReleasePage(page, page->pNext, head);
+        } while (--queue->Size);
     }
 
-    StringPage** head = &queue->firstPage;
+    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page** head = &queue->pHead;
     while (*head)
     {
-        StringPage& page = *queue->firstPage;
-        StringPage* releasedPage = *head;
-        StringPage* next = page.next;
-        if (&page == queue->lastPage)
+        BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page& page = *queue->pHead;
+        BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page* releasedPage = *head;
+        BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page* next = page.pNext;
+        if (&page == queue->pCurr)
             queue->ResetPointers(head);
         else
-            queue->begin = next->entries;
+            queue->pCurrHeadPos = next->cBuffer;
         BSTObjectArenaScrapAlloc_Deallocate(queue, releasedPage);
         *head = next;
     }
 
-    queue->lastPage = 0;
-    queue->end = 0;
-    queue->begin = 0;
-    queue->tailLink = head;
-    while (queue->freePages)
+    queue->pCurr = 0;
+    queue->pCurrAddPos = 0;
+    queue->pCurrHeadPos = 0;
+    queue->ppTail = head;
+    while (queue->pAvail)
     {
-        StringPage* next = queue->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(queue, queue->freePages);
-        queue->freePages = next;
+        BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page* next = queue->pAvail->pNext;
+        BSTObjectArenaScrapAlloc_Deallocate(queue, queue->pAvail);
+        queue->pAvail = next;
     }
     BSTObjectArenaScrapAllocBase_dtor(queue);
 }
@@ -1703,48 +1703,48 @@ extern "C" {
 bool __fastcall BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void* self, const char* str, size_t minSize);
 }
 
-struct LocalBSStringT {
+struct BSStringT_char_260_FixedLengthMemoryManagementPol {
     uint8_t kBuf[0x108];
-    char* pData;
-    uint16_t usLen;
-    uint16_t usMax;
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 
     uint32_t Length() const {
-        if (usLen == 0xffff) {
-            return static_cast<uint32_t>(strlen(pData));
+        if (sLen == 0xffff) {
+            return static_cast<uint32_t>(strlen(pString));
         }
-        return usLen;
+        return sLen;
     }
 
-    LocalBSStringT& Append(const char* apStr);
+    BSStringT_char_260_FixedLengthMemoryManagementPol& Append(const char* apStr);
 };
 
 // Appends a null-terminated string to a BSStringT buffer, resizing if necessary.
 // src: PC_PDB_2019 0x1400395c0
-LocalBSStringT& LocalBSStringT::Append(const char* apString) {
+BSStringT_char_260_FixedLengthMemoryManagementPol& BSStringT_char_260_FixedLengthMemoryManagementPol::Append(const char* apString) {
     if (apString) {
         size_t addLen = strlen(apString);
         size_t newLen = static_cast<size_t>(Length()) + addLen;
-        size_t maxLen = usMax;
+        size_t maxLen = sMaxLen;
         if (newLen >= maxLen) {
-            BSStringT_char_260_FixedLengthMemoryManagementPol_Set(this, pData, newLen);
-            maxLen = usMax;
+            BSStringT_char_260_FixedLengthMemoryManagementPol_Set(this, pString, newLen);
+            maxLen = sMaxLen;
             size_t cap = maxLen - 1;
             newLen = (newLen < cap) ? newLen : cap;
             addLen = newLen - Length();
         }
-        if (pData) {
+        if (pString) {
             uint32_t curLen = Length();
             size_t remain = maxLen - curLen;
-            char* dst = pData + curLen;
+            char* dst = pString + curLen;
             size_t dstSize = (remain < addLen) ? remain : addLen;
-            if (apString + addLen > dst && pData + dstSize > apString) {
+            if (apString + addLen > dst && pString + dstSize > apString) {
                 memmove_s(dst, dstSize, apString, addLen);
             } else {
                 memcpy_s(dst, dstSize, apString, addLen);
             }
-            pData[newLen] = 0;
-            usLen = static_cast<uint16_t>(newLen <= 0xffff ? newLen : 0xffff);
+            pString[newLen] = 0;
+            sLen = static_cast<uint16_t>(newLen <= 0xffff ? newLen : 0xffff);
         } else {
             BSStringT_char_260_FixedLengthMemoryManagementPol_Set(this, apString, 0);
         }
@@ -1797,19 +1797,19 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // BSTScatterTableEntry<uint, BSTArray<DynamicIdleDataSingletonHelper::FileInfo,BSTArrayHeapAllocator>*>: one slot of the hash table.
-struct UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry {
-    uint32_t key;
-    void* value;
-    UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* next;
+struct BSTScatterTableEntry {
+    uint32_t Key;
+    void* Value;
+    BSTScatterTableEntry* pNext;
 
     // BSTScatterTableEntry::`scalar deleting destructor'  // src: modding community (Buffout 4 PDB)
-    UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* BSTScatterTableEntry_scalar_deleting_dtor_DynamicIdleDataSingletonHelper(uint32_t flags);
+    BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_DynamicIdleDataSingletonHelper(uint32_t flags);
 };
 
 // Destroys the entry (it only clears its link) and frees it when bit 0 of flags is set.
-UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry::BSTScatterTableEntry_scalar_deleting_dtor_DynamicIdleDataSingletonHelper(uint32_t flags)
+BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting_dtor_DynamicIdleDataSingletonHelper(uint32_t flags)
 {
-    next = nullptr;
+    pNext = nullptr;
     if (flags & 1) {
         GetMemoryManager().MemoryManager_Deallocate(this, false);
     }
@@ -1886,8 +1886,8 @@ struct Unknown_Functor {
 
 // A pair of strings.
 struct Unknown_Item {
-    BSFixedString unk00;
-    BSFixedString unk08;
+    BSFixedString FilePath;
+    BSFixedString Filename;
 };
 
 static const uint32_t kUnknown_ItemSize = 16;
@@ -1960,19 +1960,19 @@ struct Entry
 };
 
 // A chunk holds 32 entries followed by the link to the next chunk.
-struct Chunk
+struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page
 {
-    Entry entries[32];
-    Chunk* next;
+    Entry cBuffer[32];
+    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page* pNext;
 };
 
 // Position inside the chunked array: an entry plus the chunk holding it.
 struct Iterator
 {
     Entry* entry;
-    Chunk* chunk;
+    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page* chunk;
 
-    Iterator(Entry* position, Chunk* holder) : entry(position), chunk(holder) {}
+    Iterator(Entry* position, BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page* holder) : entry(position), chunk(holder) {}
 
 
 };
@@ -1981,7 +1981,7 @@ struct Iterator
 struct Cursor
 {
     Entry* entry;
-    Chunk* chunk;
+    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page* chunk;
 
     Cursor(const Iterator& other) : entry(other.entry), chunk(other.chunk) {}
 
@@ -1990,42 +1990,42 @@ struct Cursor
     Cursor& operator++()
     {
         ++entry;
-        if (entry >= chunk->entries + 32)
+        if (entry >= chunk->cBuffer + 32)
         {
-            chunk = chunk->next;
+            chunk = chunk->pNext;
             if (chunk != 0)
-                entry = chunk->entries;
+                entry = chunk->cBuffer;
         }
         return *this;
     }
 };
 
 // A chunked array (deque-like) of entries.
-struct ChunkedArray
+struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32
 {
-    void* unk00;
-    Chunk* firstChunk;
-    void* unk10;
-    Chunk* lastChunk;
-    void* unk20;
-    Entry* lastEntry;
-    Entry* firstEntry;
+    void* pScrapHeap;
+    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page* pHead;
+    void* ppTail;
+    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page* pCurr;
+    void* pAvail;
+    Entry* pCurrAddPos;
+    Entry* pCurrHeadPos;
 
     Iterator Begin()
     {
-        return firstEntry == lastEntry ? Iterator(End().entry, 0) : Iterator(firstChunk != 0 ? firstEntry : 0, firstChunk);
+        return pCurrHeadPos == pCurrAddPos ? Iterator(End().entry, 0) : Iterator(pHead != 0 ? pCurrHeadPos : 0, pHead);
     }
 
     Iterator End()
     {
-        Entry* position = lastEntry;
-        if (lastChunk != 0 && position >= lastChunk->entries + 32)
+        Entry* position = pCurrAddPos;
+        if (pCurr != 0 && position >= pCurr->cBuffer + 32)
         {
-            Chunk* following = lastChunk->next;
+            BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page* following = pCurr->pNext;
             if (following != 0)
-                position = following->entries;
+                position = following->cBuffer;
         }
-        return Iterator(position, lastChunk);
+        return Iterator(position, pCurr);
     }
 };
 
@@ -2041,7 +2041,7 @@ struct DynamicIdleDataSingletonHelper
     void* unk38;
     void* DirectoryToFileLookup_pTable;
     void* DataLock;
-    void AddFilesToLookup(ChunkedArray* array);
+    void AddFilesToLookup(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32* array);
 };
 
 
@@ -2063,7 +2063,7 @@ struct LockScope
 };
 
 // Passes every entry of the array to the owner while the owner's lock is held.
-void DynamicIdleDataSingletonHelper::AddFilesToLookup(ChunkedArray* arFileA)
+void DynamicIdleDataSingletonHelper::AddFilesToLookup(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32* arFileA)
 {
     LockScope scope;
     scope.Enter(&DataLock);
@@ -2077,16 +2077,16 @@ void DynamicIdleDataSingletonHelper::AddFilesToLookup(ChunkedArray* arFileA)
 
 // @f4 0x140039dd0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_DynamicIdleDataSingletonHelper {
-struct Outer {
-    uint64_t f0;
-    uint32_t count;
+struct BSTArray_DynamicIdleDataSingletonHelper_FileInfo {
+    uint64_t pBuffer;
+    uint32_t iAllocSize;
     uint32_t f12;
     BSTArrayBase array;
 };
 
-uint32_t BSTArray_AddUninitialized_DynamicIdleDataSingletonHelper(Outer* self)
+uint32_t BSTArray_AddUninitialized_DynamicIdleDataSingletonHelper(BSTArray_DynamicIdleDataSingletonHelper_FileInfo* self)
 {
-    uint32_t count = self->count;
+    uint32_t count = self->iAllocSize;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> f((BSTArrayHeapAllocator*)self);
     return self->array.AddUninitialized(f, count, 0x10);
 }
@@ -2164,7 +2164,7 @@ void BSTArray_Clear_DynamicIdleDataSingletonHelper(BSTArrayHeapAllocator* array,
 // @f4 0x140039f30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_Clear {
 struct PointerArrayOwner {
-    uint64_t prefix;
+    uint64_t pScrapHeap;
     BSTArrayHeapAllocator allocator;
     BSTArrayBase array;
 };
@@ -2215,79 +2215,79 @@ class BSTObjectArena : public Allocator {
 public:
     // One page: N items, then the link to the next page.  src: reasoned (the link follows the items)
     struct Page {
-        T items[N];
-        Page* next;
+        T cBuffer[N];
+        Page* pNext;
     };
 
     void Clear(bool freePages);
 
     // src: reasoned (the field offsets are read from the code)
-    Page* head;
-    Page** tail;
-    Page* last;
-    Page* freePages;
-    T* back;
-    T* front;
-    uint32_t size;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 };
 
 // Removes every item and page; with freePages, also frees the pages kept for reuse.  src: PC_PDB_2019 0x140039fa0
 template <>
 void BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::Clear(bool abFreeMemory)
 {
-    while (size) {
-        front->~BSFixedString();
-        ++front;
-        Page* page = head;
-        Page** link = &page->next;
-        if (front >= reinterpret_cast<BSFixedString*>(link)) {
+    while (Size) {
+        pCurrHeadPos->~BSFixedString();
+        ++pCurrHeadPos;
+        Page* page = pHead;
+        Page** link = &page->pNext;
+        if (pCurrHeadPos >= reinterpret_cast<BSFixedString*>(link)) {
             Page* next = *link;
-            if (page == last) {
-                back = 0;
-                front = 0;
-                tail = &head;
-                last = 0;
+            if (page == pCurr) {
+                pCurrAddPos = 0;
+                pCurrHeadPos = 0;
+                ppTail = &pHead;
+                pCurr = 0;
             } else {
-                front = next->items;
+                pCurrHeadPos = next->cBuffer;
             }
             if (abFreeMemory) {
                 this->Deallocate(page);
-                head = next;
+                pHead = next;
             } else {
-                *link = this->freePages;
-                this->freePages = head;
-                head = next;
+                *link = this->pAvail;
+                this->pAvail = pHead;
+                pHead = next;
             }
         }
-        --size;
+        --Size;
     }
-    while (head) {
-        Page* next = head->next;
-        if (head == last) {
-            back = 0;
-            front = 0;
-            tail = &head;
-            last = 0;
+    while (pHead) {
+        Page* next = pHead->pNext;
+        if (pHead == pCurr) {
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
         } else {
-            front = next->items;
+            pCurrHeadPos = next->cBuffer;
         }
         if (abFreeMemory) {
-            this->Deallocate(head);
+            this->Deallocate(pHead);
         } else {
-            head->next = this->freePages;
-            this->freePages = head;
+            pHead->pNext = this->pAvail;
+            this->pAvail = pHead;
         }
-        head = next;
+        pHead = next;
     }
-    last = 0;
-    back = 0;
-    front = 0;
-    tail = &head;
+    pCurr = 0;
+    pCurrAddPos = 0;
+    pCurrHeadPos = 0;
+    ppTail = &pHead;
     if (abFreeMemory) {
-        while (this->freePages) {
-            Page* next = this->freePages->next;
-            this->Deallocate(this->freePages);
-            this->freePages = next;
+        while (this->pAvail) {
+            Page* next = this->pAvail->pNext;
+            this->Deallocate(this->pAvail);
+            this->pAvail = next;
         }
     }
 }
@@ -2300,21 +2300,21 @@ extern "C" {
     void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(void* self, uint32_t b);
 }
 
-struct S {
-    uint64_t f0;
-    uint64_t base;
+struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32 {
+    uint64_t pScrapHeap;
+    uint64_t pHead;
     char pad[0x20];
-    uint64_t cur;
-    uint32_t count;
+    uint64_t pCurrHeadPos;
+    uint32_t Size;
 };
 
-void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_ClearFront(S* self, uint8_t abFreeMemory)
+void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_ClearFront(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32* self, uint8_t abFreeMemory)
 {
-    BSFixedString_dtor((void*)self->cur);
-    uint64_t limit = self->base + 0x100;
-    self->cur += 8;
-    if (self->cur >= limit) BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(self, abFreeMemory);
-    self->count--;
+    BSFixedString_dtor((void*)self->pCurrHeadPos);
+    uint64_t limit = self->pHead + 0x100;
+    self->pCurrHeadPos += 8;
+    if (self->pCurrHeadPos >= limit) BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(self, abFreeMemory);
+    self->Size--;
 }
 }   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_ClearFront
 
@@ -2343,7 +2343,7 @@ struct BSFixedString {
     // BSFixedString::~BSFixedString  // src: modding community (Buffout 4 PDB)
     void BSFixedString_dtor();
 
-    uint8_t bytes[8];
+    uint8_t pData[8];
 };
 class ScrapHeap;
 
@@ -2366,40 +2366,40 @@ void BSFixedStringArrayScrap::DestructItems(uint32_t aiStartIndex, uint32_t aiCo
 // @f4 0x14003a2d0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_DynamicIdleDataSingleton_2 {
 // One entry of the hash map: key, value, chain link.
-struct Entry {
-    uint32_t key;            // 00
-    void* value;             // 08
-    Entry* next;    // 10 (null when the slot is empty)
+struct BSTScatterTableEntry {
+    uint32_t Key;            // 00
+    void* Value;             // 08
+    BSTScatterTableEntry* pNext;    // 10 (null when the slot is empty)
 };
 
 // A BSTScatterTable keyed by uint32_t.
-struct ScatterTable {
+struct BSTScatterTableKernel {
     char pad00[4];
-    uint32_t capacity;          // 04
+    uint32_t uiSize;          // 04
     char pad08[8];
-    Entry* sentinel;   // 10 (end of chain)
+    BSTScatterTableEntry* pTerminator;   // 10 (end of chain)
 
-    Entry* BSTScatterTableKernel_GetAt_DynamicIdleDataSingleton_2(Entry* entries, uint32_t hash, const uint32_t& key);
+    BSTScatterTableEntry* BSTScatterTableKernel_GetAt_DynamicIdleDataSingleton_2(BSTScatterTableEntry* entries, uint32_t hash, const uint32_t& key);
 };
 
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
-Entry* ScatterTable::BSTScatterTableKernel_GetAt_DynamicIdleDataSingleton_2(Entry* apTable, uint32_t aHashValue, const uint32_t& aKey)
+BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_DynamicIdleDataSingleton_2(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey)
 {
-    Entry* result = NULL;
+    BSTScatterTableEntry* result = NULL;
     if (apTable != NULL)
     {
-        Entry* entry = &apTable[aHashValue & (capacity - 1)];
-        if (entry != NULL && entry->next != NULL)
+        BSTScatterTableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
+        if (entry != NULL && entry->pNext != NULL)
         {
             do
             {
-                if (entry->key == aKey)
+                if (entry->Key == aKey)
                 {
                     result = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry != NULL && entry != sentinel);
+                entry = entry->pNext;
+            } while (entry != NULL && entry != pTerminator);
         }
     }
     return result;
@@ -2410,54 +2410,54 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_DynamicIdleDataSingleton_2(Entr
 namespace ns_BSTScatterTableBase_GetAtImpl_DynamicIdleDataSingletonHelper {
 // One 24-byte slot of the table's bucket array, also used as the node of a
 // collision chain.
-struct TableBucket
+struct BSTScatterTableEntry
 {
-    uint32_t key;       // 0x00
+    uint32_t Key;       // 0x00
     uint32_t unk04;     // 0x04
-    uint64_t value;     // 0x08
-    TableBucket* next;  // 0x10
+    uint64_t Value;     // 0x08
+    BSTScatterTableEntry* pNext;  // 0x10
 };
 
-struct HashTable
+struct BSTScatterTableBase
 {
     uint32_t unk00;        // 0x00
-    uint32_t mask;         // 0x04
+    uint32_t uiSize;         // 0x04
     uint64_t m_next;        // 0x08
-    TableBucket* end;      // 0x10
+    BSTScatterTableEntry* pTerminator;      // 0x10
     uint64_t unk18;        // 0x18
-    TableBucket* buckets;  // 0x20
+    BSTScatterTableEntry* pTable;  // 0x20
 };
 
 // Hashes a key into the table's bucket index space.
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 // Looks a key up in the hash table and reports its stored value.
-bool BSTScatterTableBase_GetAtImpl_DynamicIdleDataSingletonHelper(HashTable* table, const uint32_t* aKey, uint64_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_DynamicIdleDataSingletonHelper(BSTScatterTableBase* table, const uint32_t* aKey, uint64_t* aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
 
-    TableBucket* found = nullptr;
-    if (table->buckets != nullptr)
+    BSTScatterTableEntry* found = nullptr;
+    if (table->pTable != nullptr)
     {
-        TableBucket* bucket = &table->buckets[hash & (table->mask - 1)];
-        if (bucket != nullptr && bucket->next != nullptr)
+        BSTScatterTableEntry* bucket = &table->pTable[hash & (table->uiSize - 1)];
+        if (bucket != nullptr && bucket->pNext != nullptr)
         {
             do
             {
-                if (bucket->key == *aKey)
+                if (bucket->Key == *aKey)
                 {
                     found = bucket;
                     break;
                 }
-                bucket = bucket->next;
-            } while (bucket != nullptr && bucket != table->end);
+                bucket = bucket->pNext;
+            } while (bucket != nullptr && bucket != table->pTerminator);
         }
     }
 
     bool any = found != nullptr;
     if (any)
-        *aValue = found->value;
+        *aValue = found->Value;
     return any;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_DynamicIdleDataSingletonHelper
@@ -2465,36 +2465,36 @@ bool BSTScatterTableBase_GetAtImpl_DynamicIdleDataSingletonHelper(HashTable* tab
 // @f4 0x14003a580  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingletonHelper {
 // BSTScatterTableEntry<uint, BSTArray<DynamicIdleDataSingletonHelper::FileInfo,BSTArrayHeapAllocator>*>: one slot of the hash table.
-struct UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry {
-    uint32_t key;
-    void* value;
-    UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* next;
+struct BSTScatterTableEntry {
+    uint32_t Key;
+    void* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 // BSTScatterTableKernel for keys uint and values BSTArray<DynamicIdleDataSingletonHelper::FileInfo,BSTArrayHeapAllocator>*: the counts of a hash table.
-struct UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingletonHelper(UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* entries);
+    BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingletonHelper(BSTScatterTableEntry* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntryKernel::BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingletonHelper(UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* apTable)
+BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingletonHelper(BSTScatterTableEntry* apTable)
 {
-    UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    BSTScatterTableEntry* presult = nullptr;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -2737,16 +2737,16 @@ void DynamicIdleDataSingletonHelperSingleton::KillSDM()
 
 // @f4 0x14003aa30  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_MoveItems {
-struct Arr {
+struct BSTArray_BSFixedString_BSScrapArrayAllocator {
     char pad8[8];
-    void* data;
+    void* pBuffer;
     char pad10[8];
     BSTArrayBase base;
 };
 
-void BSTArray_BSFixedString_BSScrapArrayAllocator_MoveItems(Arr* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
+void BSTArray_BSFixedString_BSScrapArrayAllocator_MoveItems(BSTArray_BSFixedString_BSScrapArrayAllocator* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    self->base.MoveItems(self->data, aiDestIndex, aiSrcIndex, aiCount, 8);
+    self->base.MoveItems(self->pBuffer, aiDestIndex, aiSrcIndex, aiCount, 8);
 }
 }   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_MoveItems
 
@@ -2839,7 +2839,7 @@ struct Result1
 
 struct Member100_Type
 {
-	char data[0x8];
+	char pRootLocation[0x8];
 };
 
 struct Type
@@ -2932,7 +2932,7 @@ namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_Remove {
 extern "C" void BSFixedString_dtor(void* item);
 
 struct ArrayOwner {
-    void* vtable;
+    void* pScrapHeap;
     BSTArrayHeapAllocator allocator;
     BSTArrayBase array;
 };
@@ -3003,21 +3003,21 @@ public:
 
 template<class T> class BSTArrayIterator {
 public:
-    T* current;
+    T* pCurrent;
     template<class A> BSTArrayIterator(A& a, unsigned i) {
         if (a.size == 0)
-            current = 0;
+            pCurrent = 0;
         else
-            current = a.GetData() + i;
+            pCurrent = a.GetData() + i;
     }
-    BSTArrayIterator(const BSTArrayIterator& other) : current(other.current) {}
+    BSTArrayIterator(const BSTArrayIterator& other) : pCurrent(other.pCurrent) {}
 };
 
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
     T* GetData() { return static_cast<T*>(this->data); }
     unsigned IndexOf(BSTArrayIterator<T> it) {
-        return static_cast<unsigned>(it.current - GetData());
+        return static_cast<unsigned>(it.pCurrent - GetData());
     }
     BSTArrayIterator<T> RemoveFast(BSTArrayIterator<T> aWhere);
 };

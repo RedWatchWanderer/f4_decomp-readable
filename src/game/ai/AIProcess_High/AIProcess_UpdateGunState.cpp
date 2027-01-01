@@ -581,8 +581,8 @@ struct LOADED_REF_DATA
     uint64_t m_spData3D_m_pObject;
     uint64_t pCurrentWaterType;
     uint64_t unk18;
-    unsigned short usFlags;
-    bool GetFlag(int aiFlag) const { return (usFlags & aiFlag) != 0; }   // proven body, kept copy 0x140058c00
+    unsigned short iFlags;
+    bool GetFlag(int aiFlag) const { return (iFlags & aiFlag) != 0; }   // proven body, kept copy 0x140058c00
 };
 
 // src: PDB 1.10.155 (the instance data of a weapon, reference counted)
@@ -608,9 +608,9 @@ public:
     uint64_t m_kName_pData;
     uint64_t m_spControllers_m_pObject;
     uint64_t pExtra;
-    NiNode* pParent;
-    NiTransform local;
-    NiTransform world;
+    NiNode* m_pkParent;
+    NiTransform m_kLocal;
+    NiTransform m_kWorld;
     uint64_t unkb0;
     uint64_t unkb8;
     uint64_t unkc0;
@@ -622,7 +622,7 @@ public:
     uint64_t unkf0;
     uint64_t unkf8;
     uint64_t m_spCollisionObject_m_pObject;
-    uint64_t uiFlags;
+    uint64_t m_uFlags;
 };
 
 class NiNode : public NiAVObject
@@ -972,12 +972,12 @@ struct bhkCollisionQueryResultHandle
 class hknpCollisionResult;
 struct bhkCollisionQueryResult
 {
-    bhkCollisionQueryResult() : pHits(0), uiNumHits(0), eType(7) {}
+    bhkCollisionQueryResult() : pCollisionResultA(0), uiResultSize(0), eQueryType(7) {}
     bool HasHit() const;
 
-    hknpCollisionResult* pHits;
-    unsigned int uiNumHits;
-    unsigned int eType;
+    hknpCollisionResult* pCollisionResultA;
+    unsigned int uiResultSize;
+    unsigned int eQueryType;
 };
 
 // src: PDB 1.10.155 (members, the constructor from two points)
@@ -1019,9 +1019,9 @@ public:
 struct HighProcessData
 {
     uint64_t NonMorphChannelsInstance_pInstanceData;
-    bhkCollisionQueryResultHandle hGunDownQuery;
-    AITimer GunDownTimer;
-    AITimeStamp GunRelaxedTimeStamp;
+    bhkCollisionQueryResultHandle GunState_CollisionRequest;
+    AITimer GunState_UpdateTimer;
+    AITimeStamp GunState_fGunStateChangedTimeStamp;
 };
 
 // src: PDB 1.10.155 (the members at their offsets, the size, 0xe8); a private copy because the shared header declares no methods
@@ -1131,17 +1131,17 @@ void AIProcess::UpdateGunState(Actor& arActor)
     if (!pHigh || arActor.IsDead(false))
         return;
 
-    if (AITimer_fTimer - pHigh->GunDownTimer.fStartTime >= pHigh->GunDownTimer.fTargetTime &&
+    if (AITimer_fTimer - pHigh->GunState_UpdateTimer.fStartTime >= pHigh->GunState_UpdateTimer.fTargetTime &&
         !(arActor.nStance >= STANCE_COVER_VERY_LOW && arActor.nStance <= STANCE_COVER_HIGH) &&
         !arActor.IsPlayerRef() &&
         arActor.GetInteractionHandle() == BSUntypedPointerHandle_21_5_hNull)
     {
         bool bGunDown = arActor.QGunState() == GUN_STATE_ALERT;
         bool bInCombat = arActor.IsInCombat();
-        if (pHigh->hGunDownQuery.ullData != 0xffffffffffffffffui64)
+        if (pHigh->GunState_CollisionRequest.ullData != 0xffffffffffffffffui64)
         {
             bhkCollisionQueryResult collisionResult;
-            bhkCollisionQuery::ResultsState eresult = bhkCollisionQuery::GetResults(pHigh->hGunDownQuery, collisionResult, 0);
+            bhkCollisionQuery::ResultsState eresult = bhkCollisionQuery::GetResults(pHigh->GunState_CollisionRequest, collisionResult, 0);
             if (eresult != bhkCollisionQuery::RESULTS_PENDING)
             {
                 if (eresult == bhkCollisionQuery::RESULTS_READY && collisionResult.HasHit() != bGunDown)
@@ -1149,13 +1149,13 @@ void AIProcess::UpdateGunState(Actor& arActor)
                     if (arActor.ChangeGunState(bGunDown ? GUN_STATE_ALERT : GUN_STATE_DRAWN))
                         bGunDown = !bGunDown;
                 }
-                pHigh->hGunDownQuery.ullData = 0xffffffffffffffffui64;
-                StartTimer(pHigh->GunDownTimer, pupdateTimeArraySC[bInCombat][bGunDown]->Float());
+                pHigh->GunState_CollisionRequest.ullData = 0xffffffffffffffffui64;
+                StartTimer(pHigh->GunState_UpdateTimer, pupdateTimeArraySC[bInCombat][bGunDown]->Float());
             }
         }
         else
         {
-            if (arActor.Get3D() && !TestBit(arActor.Get3D()->uiFlags, 39))
+            if (arActor.Get3D() && !TestBit(arActor.Get3D()->m_uFlags, 39))
             {
                 BGSEquipIndex weaponEquipIndex = arActor.GetRangedWeaponEquipIndex();
                 TESObjectWEAP* pWeapon = arActor.GetCurrentWeapon(weaponEquipIndex).pObject;
@@ -1171,8 +1171,8 @@ void AIProcess::UpdateGunState(Actor& arActor)
                     bool bQuery = true;
                     if (!bGunDown && pFireNode && pWeaponBone)
                     {
-                        kStart = NiPoint3(pFireNode->world.m_Translate.x, pFireNode->world.m_Translate.y, pFireNode->world.m_Translate.z + verticalOffset.z);
-                        kEnd = pWeaponBone->world.m_Translate; kEnd.z = kStart.z;
+                        kStart = NiPoint3(pFireNode->m_kWorld.m_Translate.x, pFireNode->m_kWorld.m_Translate.y, pFireNode->m_kWorld.m_Translate.z + verticalOffset.z);
+                        kEnd = pWeaponBone->m_kWorld.m_Translate; kEnd.z = kStart.z;
                     }
                     else
                     {
@@ -1212,13 +1212,13 @@ void AIProcess::UpdateGunState(Actor& arActor)
                         NiPoint3ToHkVector(kStart, hkvertex1);
                         bhkCollisionQueryRequest request(hkvertex1, hkvertex2, fRadius * fBS2HkScaleSC_AIProcess_High, filter.uiFilter, 1);
                         request.CustomCollideLayers = bInCombat ? uicustomCombatLayerSC : uicustomLayerSC;
-                        pHigh->hGunDownQuery = bhkCollisionQuery::RequestQuery(request);
+                        pHigh->GunState_CollisionRequest = bhkCollisionQuery::RequestQuery(request);
                     }
                 }
             }
-            if (pHigh->hGunDownQuery.ullData == 0xffffffffffffffffui64)
+            if (pHigh->GunState_CollisionRequest.ullData == 0xffffffffffffffffui64)
             {
-                StartTimer(pHigh->GunDownTimer, fGunDownRetryTime.Float());
+                StartTimer(pHigh->GunState_UpdateTimer, fGunDownRetryTime.Float());
             }
         }
     }
@@ -1233,9 +1233,9 @@ void AIProcess::UpdateGunState(Actor& arActor)
 
     if ((arActor.IsPlayerRef() || !arActor.IsInActiveCombat()) &&
         (arActor.QGunState() == GUN_STATE_FIRE_SIGHTED || arActor.QGunState() == GUN_STATE_FIRE) &&
-        ElapsedTime(pHigh->GunRelaxedTimeStamp) > fRelaxDelay &&
+        ElapsedTime(pHigh->GunState_fGunStateChangedTimeStamp) > fRelaxDelay &&
         !arActor.ChangeGunState(GUN_STATE_RELAXED))
     {
-        pHigh->GunRelaxedTimeStamp = GetCurrentTimeStamp();
+        pHigh->GunState_fGunStateChangedTimeStamp = GetCurrentTimeStamp();
     }
 }

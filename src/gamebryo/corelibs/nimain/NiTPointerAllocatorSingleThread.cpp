@@ -75,26 +75,26 @@ extern "C" void* NiMalloc_uint64(uint64_t size);
 
 struct Cls {
     uint8_t unk00[0x1c];
-    uint32_t f1c;
-    void* f20;
-    void* f28;
-    void* f30;
-    void* f38;
+    uint32_t ElementSize;
+    void* pInitialChunkStart;
+    void* pInitialChunkEnd;
+    void* pInitialChunkCurr;
+    void* pInitialChunkFreeBlock;
 };
 
 extern "C" Cls* BSSmallBlockAllocatorUtil_ExternalPoolAllocatorBase_ctor(Cls* self, uint64_t aiInitialChunkSize)
 {
     BSSmallBlockAllocatorUtil_Pool_ctor(self);
-    self->f1c = 0x18;
-    self->f20 = nullptr;
-    self->f28 = nullptr;
-    self->f30 = nullptr;
-    self->f38 = nullptr;
+    self->ElementSize = 0x18;
+    self->pInitialChunkStart = nullptr;
+    self->pInitialChunkEnd = nullptr;
+    self->pInitialChunkCurr = nullptr;
+    self->pInitialChunkFreeBlock = nullptr;
     if (aiInitialChunkSize > 0x18) {
         void* p = NiMalloc_uint64(aiInitialChunkSize);
-        self->f20 = p;
-        self->f30 = p;
-        self->f28 = static_cast<uint8_t*>(p) + aiInitialChunkSize;
+        self->pInitialChunkStart = p;
+        self->pInitialChunkCurr = p;
+        self->pInitialChunkEnd = static_cast<uint8_t*>(p) + aiInitialChunkSize;
     }
     return self;
 }
@@ -107,26 +107,26 @@ extern "C" void* NiMalloc_uint64(uint64_t size);
 
 struct Cls {
     uint8_t unk00[0x1c];
-    uint32_t f1c;
-    void* f20;
-    void* f28;
-    void* f30;
-    void* f38;
+    uint32_t ElementSize;
+    void* pInitialChunkStart;
+    void* pInitialChunkEnd;
+    void* pInitialChunkCurr;
+    void* pInitialChunkFreeBlock;
 };
 
 extern "C" Cls* BSSmallBlockAllocatorUtil_ExternalPoolAllocatorSingleThread_ctor(Cls* self, uint64_t aiInitialChunkSize)
 {
     BSSmallBlockAllocatorUtil_Pool_ctor(self);
-    self->f1c = 0x18;
-    self->f20 = nullptr;
-    self->f28 = nullptr;
-    self->f30 = nullptr;
-    self->f38 = nullptr;
+    self->ElementSize = 0x18;
+    self->pInitialChunkStart = nullptr;
+    self->pInitialChunkEnd = nullptr;
+    self->pInitialChunkCurr = nullptr;
+    self->pInitialChunkFreeBlock = nullptr;
     if (aiInitialChunkSize > 0x18) {
         void* p = NiMalloc_uint64(aiInitialChunkSize);
-        self->f20 = p;
-        self->f30 = p;
-        self->f28 = static_cast<uint8_t*>(p) + aiInitialChunkSize;
+        self->pInitialChunkStart = p;
+        self->pInitialChunkCurr = p;
+        self->pInitialChunkEnd = static_cast<uint8_t*>(p) + aiInitialChunkSize;
     }
     return self;
 }
@@ -139,24 +139,24 @@ extern "C" void NiFree_NiMemoryDefines(void* ptr);
 extern "C" void BSSmallBlockAllocatorUtil_Pool_dtor(void* self);
 
 struct List {
-    void* head;
-    uint64_t unk08;
+    void* pPageList;
+    uint64_t pCurrAlloc;
     uint64_t unk10;
     uint64_t unk18;
-    void* unk20;
+    void* pInitialChunkStart;
 };
 
 extern "C" void BSSmallBlockAllocatorUtil_ExternalPoolAllocatorBase_dtor(List* self)
 {
-    void* node = self->head;
+    void* node = self->pPageList;
     if (node != nullptr) {
         do {
             BSSmallBlockAllocatorUtil_Pool_RemovePage(self, node);
-            node = self->head;
+            node = self->pPageList;
         } while (node != nullptr);
     }
-    if (self->unk20 != nullptr) {
-        NiFree_NiMemoryDefines(self->unk20);
+    if (self->pInitialChunkStart != nullptr) {
+        NiFree_NiMemoryDefines(self->pInitialChunkStart);
     }
     BSSmallBlockAllocatorUtil_Pool_dtor(self);
 }
@@ -169,24 +169,24 @@ extern "C" void NiFree_NiMemoryDefines(void* ptr);
 extern "C" void BSSmallBlockAllocatorUtil_Pool_dtor(void* self);
 
 struct List {
-    void* head;
-    uint64_t unk08;
+    void* pPageList;
+    uint64_t pCurrAlloc;
     uint64_t unk10;
     uint64_t unk18;
-    void* unk20;
+    void* pInitialChunkStart;
 };
 
 extern "C" void BSSmallBlockAllocatorUtil_ExternalPoolAllocatorSingleThread_dtor(List* self)
 {
-    void* node = self->head;
+    void* node = self->pPageList;
     if (node != nullptr) {
         do {
             BSSmallBlockAllocatorUtil_Pool_RemovePage(self, node);
-            node = self->head;
+            node = self->pPageList;
         } while (node != nullptr);
     }
-    if (self->unk20 != nullptr) {
-        NiFree_NiMemoryDefines(self->unk20);
+    if (self->pInitialChunkStart != nullptr) {
+        NiFree_NiMemoryDefines(self->pInitialChunkStart);
     }
     BSSmallBlockAllocatorUtil_Pool_dtor(self);
 }
@@ -198,23 +198,23 @@ extern "C" void BSSmallBlockAllocatorUtil_Pool_RemovePage(void* self, void* node
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
 
 struct List {
-    void* head;
-    uint64_t unk08;
+    void* pPageList;
+    uint64_t pCurrAlloc;
     uint64_t unk10;
     uint64_t unk18;
-    void* unk20;
+    void* pInitialChunkStart;
 };
 
 extern "C" void BSSmallBlockAllocatorUtil_ExternalPoolAllocatorBase_ClearPages(List* self)
 {
-    void* node = self->head;
+    void* node = self->pPageList;
     if (node != nullptr) {
         do {
             BSSmallBlockAllocatorUtil_Pool_RemovePage(self, node);
-            node = self->head;
+            node = self->pPageList;
         } while (node != nullptr);
     }
-    void* p = self->unk20;
+    void* p = self->pInitialChunkStart;
     if (p != nullptr) {
         NiFree_NiMemoryDefines(p);
     }
@@ -223,23 +223,23 @@ extern "C" void BSSmallBlockAllocatorUtil_ExternalPoolAllocatorBase_ClearPages(L
 
 // @f4 0x141bd86b0  bscore/BSSmallBlockAllocator.h:128
 namespace ns_BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSPointerAllocatorPageAllocatorSingleThread {
-struct Entry
+struct BSSmallBlockAllocatorUtil_BlockPage
 {
     uint8_t unknown000[0x1a];
-    uint16_t unknown01a;
+    uint16_t FreeElem;
 };
 
 struct Object
 {
-    Entry* unknown000;
-    Entry* unknown008;
-    uint32_t unknown010;
+    BSSmallBlockAllocatorUtil_BlockPage* pPageList;
+    BSSmallBlockAllocatorUtil_BlockPage* pCurrAlloc;
+    uint32_t TotalFreeBlocks;
 };
 
 struct Buffer
 {
     uint8_t unknown000[0x1fe0];
-    Entry unknown1fe0;
+    BSSmallBlockAllocatorUtil_BlockPage unknown1fe0;
 };
 
 Buffer* NiMalloc_uint64(uint32_t size);
@@ -248,12 +248,12 @@ int BSSmallBlockAllocatorUtil_Pool_AllocateFromPage(void* object, void* target);
 
 int BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSPointerAllocatorPageAllocatorSingleThread(Object* object, Object* arPool)
 {
-    Entry* pallocPage;
-    if (arPool->unknown010 != 0)
+    BSSmallBlockAllocatorUtil_BlockPage* pallocPage;
+    if (arPool->TotalFreeBlocks != 0)
     {
-        pallocPage = arPool->unknown008;
-        if (pallocPage == nullptr || pallocPage->unknown01a == 0)
-            pallocPage = arPool->unknown000;
+        pallocPage = arPool->pCurrAlloc;
+        if (pallocPage == nullptr || pallocPage->FreeElem == 0)
+            pallocPage = arPool->pPageList;
     }
     else
     {
@@ -288,8 +288,8 @@ namespace BSSmallBlockAllocatorUtil
 {
 struct BlockPage
 {
-    BlockPage* pNext;
-    BlockPage* pPrev;
+    BlockPage* pLeft;
+    BlockPage* pRight; // here a list link: prev
 };
 }
 
@@ -334,7 +334,7 @@ bool ExternalAllocHelper<BSPointerAllocatorPageAllocatorSingleThread>::ExternalD
                 result = true;
                 break;
             }
-            pcurrPage = pcurrPage->pPrev;
+            pcurrPage = pcurrPage->pRight;
         } while (pcurrPage != pstartPage);
     }
     return result;

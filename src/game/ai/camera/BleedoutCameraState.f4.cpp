@@ -24,23 +24,23 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 template <class T>
 class NiPointer {
 public:
-    NiPointer() : object(0) {}
+    NiPointer() : m_pObject(0) {}
     ~NiPointer() {
-        if (object) {
-            object->DecRefCount();
+        if (m_pObject) {
+            m_pObject->DecRefCount();
         }
     }
 
-    T* object;
+    T* m_pObject;
 };
 
 struct PositionedObject {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_kName;
+    uint64_t m_spControllers;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -55,7 +55,7 @@ struct PositionedObject {
     uint64_t unk88;
     uint64_t unk90;
     uint64_t unk98;
-    NiPoint3 position;
+    NiPoint3 m_kWorld_m_Translate;
 };
 
 class LocatedRef : public TESObjectREFR {
@@ -209,7 +209,7 @@ struct TargetWatcher {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    TargetLink* link;
+    TargetLink* rCamera;
 };
 
 inline PositionedObject* Override(TargetWatcher* watcher) {
@@ -219,13 +219,13 @@ inline PositionedObject* Override(TargetWatcher* watcher) {
 // The watched target's position: the override object's, else the reference's location raised by its height.
 void BleedoutCameraState_GetTargetPos(TargetWatcher* watcher, NiPoint3* position) {
     NiPointer<LocatedRef> reference;
-    if (PlayerCamera_GetCameraTarget(watcher->link, reference)) {
+    if (PlayerCamera_GetCameraTarget(watcher->rCamera, reference)) {
         PositionedObject* override = Override(watcher);
         if (override) {
-            *position = override->position;
+            *position = override->m_kWorld_m_Translate;
         } else {
-            *position = reference.object->Get3D(0)->position;
-            position->z += Actor_GetEyeLevel(reference.object);
+            *position = reference.m_pObject->Get3D(0)->m_kWorld_m_Translate;
+            position->z += Actor_GetEyeLevel(reference.m_pObject);
         }
     }
 }

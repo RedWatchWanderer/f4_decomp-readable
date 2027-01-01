@@ -92,10 +92,10 @@ template<class T, class Manager> struct BSPointerHandleManagerInterface {
 };
 template<class Interface> struct BSPointerHandleSmartPointer {
     BSPointerHandleSmartPointer(const BSPointerHandleSmartPointer&);
-    typename Interface::Object* ptr;
+    typename Interface::Object* m_pObject;
     ~BSPointerHandleSmartPointer() {
-        if (ptr)
-            ptr->DecRef();
+        if (m_pObject)
+            m_pObject->DecRef();
     }
 };
 typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > WorkshopPtr;
@@ -106,8 +106,8 @@ static inline float GetWorkshopOwnership(TESObjectREFR* workshop) {
 }
 
 class lambda_ab131299b07137ee5991641e2f4c3c34 {
-    const bool& requireOwned;
-    const BGSKeyword* const& keyword;
+    const bool& bcheckIsRaider;
+    const BGSKeyword* const& raider;
 public:
     bool operator()(WorkshopPtr, WorkshopPtr) const;
 };
@@ -116,12 +116,12 @@ public:
 bool lambda_ab131299b07137ee5991641e2f4c3c34::operator()(WorkshopPtr OwnedWorkshop, WorkshopPtr CompareWorkshop) const
 {
     bool sameWorld = false;
-    TESWorldSpace* ptestWorld2 = OwnedWorkshop.ptr->GetWorldspace();
+    TESWorldSpace* ptestWorld2 = OwnedWorkshop.m_pObject->GetWorldspace();
     if (!ptestWorld2)
         ptestWorld2 = pPlayer_2->pCachedWorldspace;
-    while (CompareWorkshop.ptr && !sameWorld && ptestWorld2)
+    while (CompareWorkshop.m_pObject && !sameWorld && ptestWorld2)
     {
-        TESWorldSpace* other = CompareWorkshop.ptr->GetWorldspace();
+        TESWorldSpace* other = CompareWorkshop.m_pObject->GetWorldspace();
         while (!sameWorld && other)
         {
             sameWorld = other == ptestWorld2;
@@ -129,10 +129,10 @@ bool lambda_ab131299b07137ee5991641e2f4c3c34::operator()(WorkshopPtr OwnedWorksh
         }
         ptestWorld2 = ptestWorld2->GetParentWorldSimple();
     }
-    return sameWorld && CompareWorkshop.ptr && CompareWorkshop.ptr != OwnedWorkshop.ptr &&
-        (!requireOwned || (CompareWorkshop.ptr->HasKeyword(keyword, nullptr) &&
-         GetWorkshopOwnership(CompareWorkshop.ptr) != 0.0f)) &&
-        (CompareWorkshop.ptr->data.Location - OwnedWorkshop.ptr->data.Location).Length() < fPotentialVassalDistance_uValue_str;
+    return sameWorld && CompareWorkshop.m_pObject && CompareWorkshop.m_pObject != OwnedWorkshop.m_pObject &&
+        (!bcheckIsRaider || (CompareWorkshop.m_pObject->HasKeyword(raider, nullptr) &&
+         GetWorkshopOwnership(CompareWorkshop.m_pObject) != 0.0f)) &&
+        (CompareWorkshop.m_pObject->data.Location - OwnedWorkshop.m_pObject->data.Location).Length() < fPotentialVassalDistance_uValue_str;
 }
 
 }   // namespace ns_Workshop_CaravanMenu_lambda_ab131299_operator_call
@@ -214,10 +214,10 @@ template<class T, class Manager> struct BSPointerHandleManagerInterface {
 };
 template<class Interface> struct BSPointerHandleSmartPointer {
     BSPointerHandleSmartPointer(const BSPointerHandleSmartPointer&);
-    typename Interface::Object* ptr;
+    typename Interface::Object* m_pObject;
     ~BSPointerHandleSmartPointer() {
-        if (ptr)
-            ptr->DecRef();
+        if (m_pObject)
+            m_pObject->DecRef();
     }
 };
 typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > WorkshopPtr;
@@ -228,8 +228,8 @@ static inline float GetWorkshopOwnership(TESObjectREFR* workshop) {
 }
 
 class lambda_cee154a69a2c89ef8887db0d52f61c00 {
-    const bool& requireOwned;
-    const BGSKeyword* const& keyword;
+    const bool& bcheckIsRaider;
+    const BGSKeyword* const& raider;
 public:
     bool operator()(WorkshopPtr, WorkshopPtr) const;
 };
@@ -238,12 +238,12 @@ public:
 bool lambda_cee154a69a2c89ef8887db0d52f61c00::operator()(WorkshopPtr OwnedWorkshop, WorkshopPtr CompareWorkshop) const
 {
     bool sameWorld = false;
-    TESWorldSpace* ptestWorld2 = OwnedWorkshop.ptr->GetWorldspace();
+    TESWorldSpace* ptestWorld2 = OwnedWorkshop.m_pObject->GetWorldspace();
     if (!ptestWorld2)
         ptestWorld2 = pPlayer_2->pCachedWorldspace;
-    while (CompareWorkshop.ptr && !sameWorld && ptestWorld2)
+    while (CompareWorkshop.m_pObject && !sameWorld && ptestWorld2)
     {
-        TESWorldSpace* other = CompareWorkshop.ptr->GetWorldspace();
+        TESWorldSpace* other = CompareWorkshop.m_pObject->GetWorldspace();
         while (!sameWorld && other)
         {
             sameWorld = other == ptestWorld2;
@@ -251,9 +251,9 @@ bool lambda_cee154a69a2c89ef8887db0d52f61c00::operator()(WorkshopPtr OwnedWorksh
         }
         ptestWorld2 = ptestWorld2->GetParentWorldSimple();
     }
-    return sameWorld && CompareWorkshop.ptr && CompareWorkshop.ptr != OwnedWorkshop.ptr &&
-        (!requireOwned || (CompareWorkshop.ptr->HasKeyword(keyword, nullptr) &&
-         GetWorkshopOwnership(CompareWorkshop.ptr) != 0.0f)) &&
-        (CompareWorkshop.ptr->data.Location - OwnedWorkshop.ptr->data.Location).Length() < fPotentialVassalDistance_uValue_str;
+    return sameWorld && CompareWorkshop.m_pObject && CompareWorkshop.m_pObject != OwnedWorkshop.m_pObject &&
+        (!bcheckIsRaider || (CompareWorkshop.m_pObject->HasKeyword(raider, nullptr) &&
+         GetWorkshopOwnership(CompareWorkshop.m_pObject) != 0.0f)) &&
+        (CompareWorkshop.m_pObject->data.Location - OwnedWorkshop.m_pObject->data.Location).Length() < fPotentialVassalDistance_uValue_str;
 }
 }   // namespace ns_Workshop_CaravanMenu_lambda_cee154a6_operator_call

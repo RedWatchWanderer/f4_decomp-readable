@@ -211,8 +211,8 @@ private:
     // One script variable entry (24 bytes in the data block).
     struct VariableInfo
     {
-        BSFixedString sName;
-        uint64_t uiUnknown08;   // meaning unknown
+        BSFixedString name;
+        uint64_t type;   // meaning unknown
         uint64_t uiUnknown10;   // meaning unknown
     };
 
@@ -559,15 +559,15 @@ private:
     BSFixedString sGroupName;
     BSFixedString sDocString;
     uint32_t uiUserFlags;
-    BSTArray<BSFixedString> kProperties;
+    BSTArray<BSFixedString> kPropertyNames;
 };
 
 typedef BSTSmartPointer<PropertyGroupInfo> PropertyGroupInfoPtr;
 typedef BSTArray<PropertyGroupInfoPtr> PropertyGroupInfoArray;
 
 struct FindPropertyGroup {
-    const BSFixedString& groupName;
-    PropertyGroupInfoPtr& output;
+    const BSFixedString& asGroupName;
+    PropertyGroupInfoPtr& arkOutput;
 };
 
 class ObjectTypeInfo {
@@ -729,9 +729,9 @@ public:
     // The PDB names this a lambda in BSScriptObjectTypeInfo.cpp; written here as a named functor with its captures.
     struct MergePropertyGroupLambda
     {
-        BSTArray<PropertyGroupInfoPtr, BSTArrayHeapAllocator>* pGroups;
-        PropertyGroupInfoPtr* pExistingGroup;
-        int iMode;
+        BSTArray<PropertyGroupInfoPtr, BSTArrayHeapAllocator>* arkMergedGroupInfos;
+        PropertyGroupInfoPtr* kungroupedGroup;
+        int aeTraverseParents;
 
         int operator()(PropertyGroupData* const& akNewData) const;
     };
@@ -743,10 +743,10 @@ int ObjectTypeInfo::MergePropertyGroupLambda::operator()(PropertyGroupData* cons
     if (akNewData)
     {
         PropertyGroupInfoPtr spFound;
-        FindOrCreatePropertyGroupForMerge(*pGroups, akNewData->sObjectName, akNewData->sGroupName, spFound);
+        FindOrCreatePropertyGroupForMerge(*arkMergedGroupInfos, akNewData->sObjectName, akNewData->sGroupName, spFound);
         akNewData->kPropertyNames.AppendTo(spFound.pPtr->kPropertyNames);
 
-        if (iMode == 0)
+        if (aeTraverseParents == 0)
         {
             if (akNewData->sGroupName.QLength())
                 spFound.pPtr->sGroupName = akNewData->sGroupName;
@@ -754,7 +754,7 @@ int ObjectTypeInfo::MergePropertyGroupLambda::operator()(PropertyGroupData* cons
         }
 
         if (akNewData->sObjectName.pData == sUngroupedPropertyGroupNameC_BSScriptObjectTypeInfo.pData)
-            *pExistingGroup = spFound;
+            *kungroupedGroup = spFound;
     }
     return true;
 }
@@ -913,7 +913,7 @@ template void BSSwap<BSScript::ObjectTypeInfo::PropertyInfo>(
 // @f4 0x1426f9290  bsscript/BSScriptObjectTypeInfo.cpp:1498
 namespace ns_BSScript_ObjectTypeInfo_QuickSortRecursive_NamedStateInfo {
 class BSFixedString {
-    const char* data;
+    const char* pData;
 public:
     BSFixedString(const BSFixedString&);
     ~BSFixedString();
@@ -975,7 +975,7 @@ void ObjectTypeInfo::QuickSortRecursive< ObjectTypeInfo::NamedStateInfo >(NamedS
 // @f4 0x1426f95e0  bsscript/BSScriptObjectTypeInfo.cpp:1498
 namespace ns_BSScript_ObjectTypeInfo_QuickSortRecursive_VariableInfo {
 class BSFixedString {
-    const char* data;
+    const char* pData;
 public:
     BSFixedString(const BSFixedString&);
     ~BSFixedString();

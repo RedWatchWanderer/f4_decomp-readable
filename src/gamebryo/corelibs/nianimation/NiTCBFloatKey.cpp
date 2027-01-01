@@ -98,21 +98,21 @@ struct NiBinaryStream
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t absolutePos;
+	size_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiStream
 {
 	char pad000[0x200];
-	uint32_t fileVersion;  // +0x200
+	uint32_t m_uiNifFileVersion;  // +0x200
 	char pad204[0x398 - 0x204];
-	NiBinaryStream* istr;  // +0x398
+	NiBinaryStream* m_pkIstr;  // +0x398
 };
 
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
-	NiBinaryStream* s = stream->istr;
-	s->absolutePos += s->DoRead(value, bytes);
+	NiBinaryStream* s = stream->m_pkIstr;
+	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -120,9 +120,9 @@ void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct Emitter
 {
 	char pad00[0x8];
-	float width;   // +0x8
-	float height;  // +0xC
-	float depth;   // +0x10
+	float m_fTension;   // +0x8
+	float m_fContinuity;  // +0xC
+	float m_fBias;   // +0x10
 };
 
 void NiFloatKey_LoadBinary(Emitter* self, NiStream* stream);
@@ -130,9 +130,9 @@ void NiFloatKey_LoadBinary(Emitter* self, NiStream* stream);
 void NiTCBFloatKey_LoadBinary(Emitter* self, NiStream* stream)
 {
 	NiFloatKey_LoadBinary(self, stream);
-	StreamRead(stream, &self->width, 4);
-	StreamRead(stream, &self->height, 4);
-	StreamRead(stream, &self->depth, 4);
+	StreamRead(stream, &self->m_fTension, 4);
+	StreamRead(stream, &self->m_fContinuity, 4);
+	StreamRead(stream, &self->m_fBias, 4);
 }
 
 // @f4 0x141c52520  gamebryo/corelibs/nianimation/NiTCBFloatKey.cpp:226

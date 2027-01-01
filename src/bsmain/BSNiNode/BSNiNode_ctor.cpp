@@ -144,12 +144,12 @@ struct NiMatrix3 {
       return *this;
     }
   };
-  NiPoint4 row[3];
+  NiPoint4 m_pEntry[3];
 };
 struct NiTransform {
-  NiMatrix3 rotate;
-  NiPoint3 translate;
-  float scale;
+  NiMatrix3 m_Rotate;
+  NiPoint3 m_Translate;
+  float m_fScale;
 };
 class NiAVObject : public NiObjectNET {
 public:
@@ -177,7 +177,7 @@ public:
   virtual void OnVisible(NiCullingProcess &);
   NiNode *m_pkParent;
   NiTransform m_kLocal, m_kWorld;
-  char worldBound[16];
+  char m_kWorldBound[16];
   NiTransform m_kPreviousWorld;
   NiPointer<NiCollisionObject> m_spCollisionObject;
   char flagsAndLOD[24];
@@ -198,8 +198,8 @@ public:
                            NiPointer<NiAVObject> &aspAVObject);
   struct Children {
     void *vptr;
-    NiAVObject **data;
-    unsigned short capacity, size;
+    NiAVObject **m_pBase;
+    unsigned short m_usMaxSize, m_usSize;
   } m_kChildren;
 };
 class BSNiNode : public NiNode {
@@ -233,14 +233,14 @@ BSNiNode::BSNiNode(NiNode *apNode, bool abKeepChildren) throw() : NiNode(0) {
     }
     SetCollisionObject(apNode->m_spCollisionObject.ptr);
     apNode->SetCollisionObject(0);
-    for (unsigned i = 0; i < apNode->m_kChildren.size; ++i) {
-      NiAVObject *child = apNode->m_kChildren.data[i];
+    for (unsigned i = 0; i < apNode->m_kChildren.m_usSize; ++i) {
+      NiAVObject *child = apNode->m_kChildren.m_pBase[i];
       if (child)
         NiNode::AttachChild(child, true);
     }
-    m_kLocal.translate = apNode->m_kLocal.translate;
-    m_kLocal.rotate = apNode->m_kLocal.rotate;
-    m_kLocal.scale = fabsf(apNode->m_kLocal.scale);
+    m_kLocal.m_Translate = apNode->m_kLocal.m_Translate;
+    m_kLocal.m_Rotate = apNode->m_kLocal.m_Rotate;
+    m_kLocal.m_fScale = fabsf(apNode->m_kLocal.m_fScale);
     MoveExtraDataFrom(*apNode);
     if (pparent) {
       NiPointer<NiAVObject> spDetachedChild;

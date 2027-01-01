@@ -29,7 +29,7 @@ layout::BSVirtualPathingNode* BSVirtualPathingNode_ctor(layout::BSVirtualPathing
 // An object holding a counted pointer at +0x30.  src: reasoned name
 struct Holder {
     char unknown000[0x30];
-    RefObject* object;
+    RefObject* spActionAtNode;
 
     void BSVirtualPathingNode_dtor();
 };
@@ -39,7 +39,7 @@ void BSPathingLocation_dtor(Holder* holder);
 // Drops the held reference, then finishes the teardown.
 void Holder::BSVirtualPathingNode_dtor()
 {
-    if (RefObject* held = object) {
+    if (RefObject* held = spActionAtNode) {
         if (_InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -256,7 +256,7 @@ class MovementMessage;
 struct BSVirtualPathingNode {
     NiPoint3 Location;          // +0x00
     char pad0c[0x2b - 0x0c];
-    volatile uint8_t state; // +0x2b
+    volatile uint8_t Location_uiClientData; // +0x2b
     char pad2c[0x30 - 0x2c];
     MovementMessage* spActionAtNode;             // +0x30
 };
@@ -280,7 +280,7 @@ BSVirtualPathingNode* BSVirtualPathingNode_ctor_NiPoint3_BSNavmeshInfo(BSVirtual
     self->Location.x = arLocation.x;
     self->Location.y = arLocation.y;
     self->Location.z = arLocation.z;
-    self->state = state;
+    self->Location_uiClientData = state;
 
     return self;
 }
@@ -340,7 +340,7 @@ struct Helper {
 // The owner of the optional helper.  src: reasoned name
 struct Owner {
     uint8_t pad00[0x30];
-    Helper* helper;  // 0x30
+    Helper* spActionAtNode;  // 0x30
 };
 
 // Configures the object from the helper when one is present.
@@ -349,10 +349,10 @@ void Owner_Configure(Owner* self, ConfigObject* object)
 {
     BSPathingLocation_Write(self, object);
 
-    if (self->helper != NULL) {
-        int32_t value = self->helper->vtable->GetValue(self->helper);
+    if (self->spActionAtNode != NULL) {
+        int32_t value = self->spActionAtNode->vtable->GetValue(self->spActionAtNode);
         object->vtable->SetValue(object, value);
-        self->helper->vtable->Apply(self->helper, object);
+        self->spActionAtNode->vtable->Apply(self->spActionAtNode, object);
     } else {
         object->vtable->SetValue(object, 0);
     }
@@ -472,7 +472,7 @@ bool BSVirtualPathingNode_IsVirtualTeleportDoorNode(layout::BSVirtualPathingNode
 namespace ns_BSVirtualPathingNode_GetActionAtNode_BSTSmartPointer {
 struct MovementMessage {
     virtual ~MovementMessage();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 // Hands out the reference-counted object held at +0x30: assigns it to *out (a reference taken, the old one released)
@@ -483,9 +483,9 @@ bool BSVirtualPathingNode_GetActionAtNode_BSTSmartPointer(char* object, Movement
     if (held) {
         MovementMessage* old = *aspRetAction;
         if (held != old) {
-            _InterlockedIncrement(&held->refCount);
+            _InterlockedIncrement(&held->uiRefCount);
             *aspRetAction = held;
-            if (old && _InterlockedExchangeAdd(&old->refCount, -1) - 1 == 0) {
+            if (old && _InterlockedExchangeAdd(&old->uiRefCount, -1) - 1 == 0) {
                 delete old;
             }
         }

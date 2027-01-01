@@ -346,7 +346,7 @@ public:
         virtual ~Stack();
 
         BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> spNextStack;   // 0x10
-        ExtraDataListPointer spExtraData;   // 0x18
+        ExtraDataListPointer spExtra;   // 0x18
         unsigned int uiCount;   // 0x20
         unsigned short usFlags;   // 0x24
 
@@ -693,11 +693,11 @@ public:
 class FlagRestartMagicShaderForActorFunctor
 {
 public:
-    FlagRestartMagicShaderForActorFunctor(Actor* apActor) : pActor(apActor)
+    FlagRestartMagicShaderForActorFunctor(Actor* apActor) : pEffectTarget(apActor)
     {
     }
 
-    Actor* pActor;   // 0x0
+    Actor* pEffectTarget;   // 0x0
 };
 
 // src: PC_PDB_2019 (ProcessLists member used here)
@@ -827,7 +827,7 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
         InventoryInterface::Handle hitem(GetHandle(), pinventoryObject);
         const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(hitem.uiID);   // Q14: the item kept for the stack walk (the PDB lists no such local)
         pstack = pitem ? pitem->GetStackAt(arParams.uiStackID) : 0;
-        if (!pstack || !IsSameInstance(arObject.spInstanceData.pPtr, pstack->spExtraData.pPtr))
+        if (!pstack || !IsSameInstance(arObject.spInstanceData.pPtr, pstack->spExtra.pPtr))
         {
             pstack = 0;
             arParams.uiStackID = 0;
@@ -835,7 +835,7 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
             {
                 pitem->ForEachStack([&](const BGSInventoryItem::Stack& arStack) -> BSContainer::ForEachResult
                 {
-                    if (IsSameInstance(arObject.spInstanceData.pPtr, arStack.spExtraData.pPtr))
+                    if (IsSameInstance(arObject.spInstanceData.pPtr, arStack.spExtra.pPtr))
                     {
                         pstack = &arStack;
                         return BSContainer::kStop;
@@ -851,8 +851,8 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
         if (pstack)
         {
             unsigned int uitemp = 0;
-            pstack->spExtraData->GetUniqueID(usuniqueInventoryID, uitemp);
-            BSPointerHandleSmartPointer<ObjectRefManager> poriginalRefr(pstack->spExtraData->GetOriginalReferenceHandle());
+            pstack->spExtra->GetUniqueID(usuniqueInventoryID, uitemp);
+            BSPointerHandleSmartPointer<ObjectRefManager> poriginalRefr(pstack->spExtra->GetOriginalReferenceHandle());
             if (poriginalRefr)
                 uioriginalRefrID = poriginalRefr->GetFormID();
         }
@@ -860,7 +860,7 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
 
         BGSEquipIndex equipIndex = GetEquipIndex(arParams.pEquipSlot);
 
-        if (arObject.pObject->cFormType == AMMO_ID && pstack && pstack->spExtraData->HasQuestObjectAlias())
+        if (arObject.pObject->cFormType == AMMO_ID && pstack && pstack->spExtra->HasQuestObjectAlias())
         {
             TESObjectREFR_Events::SendEquip(BSPointerHandleSmartPointer<ObjectRefManager>(GetHandle()), arObject.pObject->GetFormID(), usuniqueInventoryID, uioriginalRefrID, true);
             return;
@@ -884,7 +884,7 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
                 bool buse = false;   // Q14: whether the item is used rather than worn, passed to the pick-up sound (the PDB lists no such local)
                 ExtraDataListPointer spextra;   // Q14: the stack's extra data held for the equip (the PDB lists no such local)
                 if (pstack)
-                    spextra = pstack->spExtraData.pPtr;
+                    spextra = pstack->spExtra.pPtr;
                 TESBoundObject* object = static_cast<TESBoundObject*>(arObject.pObject);
                 switch (arObject.pObject->cFormType)
                 {
@@ -944,7 +944,7 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
                     if (pstack)
                     {
                         TESForm* pform = arObject.pObject;
-                        BGSObjectInstance weap(pform, pstack->spExtraData->GetInstanceData());
+                        BGSObjectInstance weap(pform, pstack->spExtra->GetInstanceData());
                         bool bflag = true;   // Q14: the flag the lambda writes (the PDB lists no such local)
                         if (weap.spInstanceData.pPtr)
                         {
@@ -1005,7 +1005,7 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
                     }
                     ActorUtils::CalculateDamageTypeResistances(*this);
                     TESForm* pform = arObject.pObject;
-                    BGSObjectInstance armorInstance(pform, pstack->spExtraData->GetInstanceData());
+                    BGSObjectInstance armorInstance(pform, pstack->spExtra->GetInstanceData());
                     bool bflag = true;   // Q14: the flag the lambda writes (the PDB lists no such local)
                     if (armorInstance.spInstanceData.pPtr)
                     {

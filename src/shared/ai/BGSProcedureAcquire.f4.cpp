@@ -62,7 +62,7 @@ public:
     void SetNodeFailed();
 
     BGSProcessParams& rParams;
-    void* pExecState;
+    void* rExecState;
     bool bNodeDone;
     bool bNodeSucceeded;
     bool bSuccessCompletesPackage;
@@ -72,9 +72,9 @@ class AITargetContext
 {
 public:
     AITargetContext() {}
-    AITargetContext(Actor& arActor, void* apTarget) : pActor(&arActor), pTarget(apTarget) {}
-    Actor* pActor;
-    void* pTarget;
+    AITargetContext(Actor& arActor, void* apTarget) : rUser(&arActor), pQuest(apTarget) {}
+    Actor* rUser;
+    void* pQuest;
 };
 
 class IAITarget
@@ -148,7 +148,7 @@ public:
 // src: PC_PDB_2019 0x1406c1b60.
 void BGSProcedureAcquire::InitExecState(BGSProcessContext& arContext) const
 {
-    BGSProcedureAcquireExecState& rexecState = (BGSProcedureAcquireExecState&)*(BGSProcedureAcquireExecState*)arContext.pExecState;
+    BGSProcedureAcquireExecState& rexecState = (BGSProcedureAcquireExecState&)*(BGSProcedureAcquireExecState*)arContext.rExecState;
     Actor& rActor = arContext.rParams.rActor;
     if (rexecState.uiCount == 0x7fffffff) {
         uint32_t uiCount = 1;
@@ -165,8 +165,8 @@ void BGSProcedureAcquire::InitExecState(BGSProcessContext& arContext) const
             bool bValid = false;
             if (pTarget) {
                 AITargetContext targContext;
-                targContext.pTarget = arContext.rParams.pTarget;
-                targContext.pActor = &rActor;
+                targContext.pQuest = arContext.rParams.pTarget;
+                targContext.rUser = &rActor;
                 const BGSPackageDataBool* pA = static_cast<const BGSPackageDataBool*>(kParams.GetParam(2, arContext.rParams.pPackageParams));
                 const BGSPackageDataBool* pB = static_cast<const BGSPackageDataBool*>(kParams.GetParam(3, arContext.rParams.pPackageParams));
                 const BGSPackageDataBool* pC = static_cast<const BGSPackageDataBool*>(kParams.GetParam(4, arContext.rParams.pPackageParams));
@@ -254,11 +254,11 @@ public:
     }
 };
 
-class ScopedTargetRef
+class BSPointerHandleSmartPointer
 {
 public:
-    ScopedTargetRef(TESObjectREFR* apTarget) : m_pObject(apTarget) {}
-    ~ScopedTargetRef()
+    BSPointerHandleSmartPointer(TESObjectREFR* apTarget) : m_pObject(apTarget) {}
+    ~BSPointerHandleSmartPointer()
     {
         if (m_pObject)
         {
@@ -378,7 +378,7 @@ void BGSProcedureAcquire::ProcessHigh(BGSProcessContext& arContext) const
 
     NiPointer<TESObjectREFR> spTemp;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rexecState.hTarget, spTemp);
-    ScopedTargetRef sptarget(spTemp.m_pObject);
+    BSPointerHandleSmartPointer sptarget(spTemp.m_pObject);
     if (!sptarget.m_pObject)
     {
         return;
@@ -537,25 +537,25 @@ public:
 class AITargetContext
 {
 public:
-    AITargetContext(void* ap0, void* ap1) : unk00(ap0), unk08(ap1) {}
-    void* unk00;
-    void* unk08;
+    AITargetContext(void* ap0, void* ap1) : rUser(ap0), pQuest(ap1) {}
+    void* rUser;
+    void* pQuest;
 };
 
-class AILocationContext
+class AIWorldLocationContext
 {
 public:
-    AILocationContext(void* ap0, void* ap1, void* ap2) : unk00(ap0), unk08(ap1), unk10(ap2) {}
-    void* unk00;
-    void* unk08;
-    void* unk10;
+    AIWorldLocationContext(void* ap0, void* ap1, void* ap2) : rUser(ap0), rPackageData(ap1), pQuest(ap2) {}
+    void* rUser;
+    void* rPackageData;
+    void* pQuest;
 };
 
 class IAITarget
 {
 public:
     virtual ~IAITarget();
-    virtual const IAIWorldLocation* ResolveLocation(const AILocationContext& arContext) throw();
+    virtual const IAIWorldLocation* ResolveLocation(const AIWorldLocationContext& arContext) throw();
 };
 
 class BGSProcedureAcquireExecState : public IProcedureTreeExecState
@@ -689,7 +689,7 @@ void BGSProcedureAcquire::SubProcessActivate(BGSProcessContext& arContext) const
         if (!sptargetRef.m_pObject)
             return;
 
-        AILocationContext locContext(pActor, arContext.rParams.unk10, arContext.rParams.unk08);
+        AIWorldLocationContext locContext(pActor, arContext.rParams.unk10, arContext.rParams.unk08);
         const IAIWorldLocation* pLocation = activateContext->target.ResolveLocation(locContext);
 
         BGSProcedureActivateExecState* pNewState = 0;
@@ -755,7 +755,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray unk08;
+    ParameterArray Parameters;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

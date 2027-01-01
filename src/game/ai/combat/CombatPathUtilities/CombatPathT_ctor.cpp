@@ -15,18 +15,18 @@ public:
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t destinationsVftable;  // +0x78
+    uint64_t spCoveredPath;
+    uint64_t spCoverLocation;
+    uint64_t spCoverSearchResult;
+    uint64_t spAimController;
+    uint64_t spSuppressiveFireBehavior;
+    uint64_t CoverTimer;
+    uint64_t spRequest;  // +0x78
     uint64_t destinations;         // +0x80
 };
 
@@ -41,7 +41,7 @@ typedef CombatPathT<CombatCoveredPath, CombatPathRequestMultiGoal, CombatPathDes
 MultiGoalCoveredPath* CombatPathT_ctor_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations(MultiGoalCoveredPath* self, void* apActor, void* arDestination, void* aParameters)
 {
     CombatCoveredPath_ctor_Actor(self, apActor, aParameters);
-    self->destinationsVftable = 0;
+    self->spRequest = 0;
     BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(&self->destinations, arDestination);
     new (self) MultiGoalCoveredPath();
     return self;

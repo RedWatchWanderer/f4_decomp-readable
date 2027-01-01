@@ -101,7 +101,7 @@ class MovementAgent {
 public:
 	virtual void V0();
 	unsigned int uiRefCount;
-	IMovementState* driver;
+	IMovementState* pMovementState;
 };
 
 class IMovementHandlerAgent {
@@ -117,7 +117,7 @@ class MovementHandlerAgent : public MovementAgent, public IMovementHandlerAgent 
 class MovementHandlerAgentGraphDrivenAnimationDriven : public MovementHandlerAgent {
 public:
 	struct StateData {
-		int state;
+		int eTransitionState;
 	};
 
 	virtual void UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta& arUpdateData);
@@ -129,7 +129,7 @@ public:
 
 void MovementHandlerAgentGraphDrivenAnimationDriven::UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta& arUpdateData) {
 	IMovementMotionDrivenControl* pmotionControl = pRegisterInterface ? pRegisterInterface->GetInterface(IMovementMotionDrivenControl_TypeString) : 0;
-	if (State.state == 1) {
+	if (State.eTransitionState == 1) {
 		NiPointer<TESObjectREFR> sprefr;
 		BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRefr, sprefr);
 		TESObjectREFR* refr = sprefr.m_pObject;
@@ -142,24 +142,24 @@ void MovementHandlerAgentGraphDrivenAnimationDriven::UpdateSmallDelta(MovementHa
 			if (!AnimationSystemUtils::IsActiveGraphInTransition(*refr)) {
 				if (pmotionControl) {
 					pmotionControl->SetDriven(true);
-					State.state = 2;
+					State.eTransitionState = 2;
 				} else {
-					State.state = 0;
+					State.eTransitionState = 0;
 				}
 			}
 		}
 	}
-	driver->DoGetMovementRotation(arUpdateData.rOutputDataSoFar);
-	arUpdateData.rOutputDataSoFar.speed = driver->DoGetMovementSpeed();
+	pMovementState->DoGetMovementRotation(arUpdateData.rOutputDataSoFar);
+	arUpdateData.rOutputDataSoFar.speed = pMovementState->DoGetMovementSpeed();
 	if (!pmotionControl || !pmotionControl->IsControlled())
-		driver->DoGetRotationSpeed(arUpdateData.rOutputDataSoFar.translation);
+		pMovementState->DoGetRotationSpeed(arUpdateData.rOutputDataSoFar.translation);
 }
 }   // namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_UpdateSmallDelta
 
 // @f4 0x1429bea20  shared/pathfinding/movement/MovementHandlerAgentGraphDrivenAnimationDriven.cpp:26
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     BSFixedString(const char* str);
 };
 
@@ -185,7 +185,7 @@ void BSTScatterTableBase_Rehash_MovementAgent(BSTScatterTable* table);
 
 static inline uint32_t HashFixedString(const BSFixedString& str) {
     uint32_t crc;
-    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.data), 0);
+    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.pData), 0);
     return crc;
 }
 

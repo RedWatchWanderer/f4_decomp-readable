@@ -29,12 +29,12 @@ public:
 
 class NiUpdateData {
 public:
-    NiUpdateData() : time(0.0f), camera(0), cullingProcess(0), flags(0) {}
+    NiUpdateData() : fTime(0.0f), pCamera(0), cullingProcess(0), FadeNodeDepth(0) {}
 
-    float time;
-    NiCamera* camera;
+    float fTime;
+    NiCamera* pCamera;
     NiCullingProcess* cullingProcess;
-    unsigned int flags;
+    unsigned int FadeNodeDepth;
 };
 
 struct NiAVObjectVTable {
@@ -60,31 +60,31 @@ public:
 template <class T>
 class hkLocalArray : public hkArray<T> {
 public:
-    explicit __forceinline hkLocalArray(int capacity) : localCapacity(capacity)
+    explicit __forceinline hkLocalArray(int capacity) : m_initialCapacity(capacity)
     {
         if (capacity) {
             this->m_data = static_cast<T*>(hkMemoryRouter::getInstance().stack().fastBlockAlloc(bufferSize(capacity)));
         } else {
             this->m_data = 0;
         }
-        localData = this->m_data;
+        m_localMemory = this->m_data;
         this->m_capacityAndFlags = capacity | this->DONT_DEALLOCATE_FLAG;
     }
 
     __forceinline ~hkLocalArray()
     {
-        if (localData == this->m_data) {
+        if (m_localMemory == this->m_data) {
             this->m_size = 0;
         }
-        void* buffer = localData;
-        const int bytes = bufferSize(localCapacity);
+        void* buffer = m_localMemory;
+        const int bytes = bufferSize(m_initialCapacity);
         hkMemoryRouter::getInstance().stack().fastBlockFree(buffer, bytes);
     }
 
 private:
     static __forceinline int bufferSize(int capacity) { return (capacity * static_cast<int>(sizeof(T)) + 127) & -128; }
-    T* localData;
-    int localCapacity;
+    T* m_localMemory;
+    int m_initialCapacity;
 };
 
 namespace bhkUtilFunctions {

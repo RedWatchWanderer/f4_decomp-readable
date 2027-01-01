@@ -12,7 +12,7 @@ public:
         UPInt Scaleform_GFx_AS3_Value_HashFunctor_operator_call(const Value& v) const;   // Value::HashFunctor::operator()
     };
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t Bonus;
     uint64_t unk10;
     uint64_t unk18;
 };

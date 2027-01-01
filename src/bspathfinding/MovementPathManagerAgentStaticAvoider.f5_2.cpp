@@ -131,8 +131,8 @@ extern char IMovementMessageInterface_TypeString[], IMovementQueryDeltas_TypeStr
 extern SettingT<INISettingCollection> bStaticAvoidanceTriggerMovementBlockedSC, fAcceptableErrorRatioC, fDefaultAvoidNodeCostC, fDefaultStaticAvoidNodeRadiusSC;
 
 struct MovementPathManagerUpdateData {
-    float fFrameDelta;
-    int eState;
+    float fTimeDelta;
+    int eUpdateType;
 };
 
 
@@ -166,7 +166,7 @@ void MovementPathManagerAgentStaticAvoider::PathManagerUpdate(
     const MovementPathManagerUpdateData &arUpdateData,
     MovementPathManagerAgentReturnData &arReturnData) {
     arReturnData.eResult = MovementPathManagerAgentReturnData::CONTINUE_PATHING;
-    if (arUpdateData.eState != 0)
+    if (arUpdateData.eUpdateType != 0)
         return;
     NiPoint3 currentLocation;
     const MovementLocationQueries *queries =
@@ -179,7 +179,7 @@ void MovementPathManagerAgentStaticAvoider::PathManagerUpdate(
         if (prediction && prediction->GetMovementSpeed() > 5.0f)
             prediction->GetPredictedLocation(lastPredictedLocation);
     }
-    ErrorTracker.AddFrame(lastPredictedLocation, currentLocation, arUpdateData.fFrameDelta);
+    ErrorTracker.AddFrame(lastPredictedLocation, currentLocation, arUpdateData.fTimeDelta);
     if (eState == 0 && ErrorTracker.fTotalTime > fErrorTimeThreshold &&
         ErrorTracker.fTotalError > ErrorTracker.fTotalPredictedDisplacement * fAcceptableErrorRatioC.uValue.f) {
         if (ErrorTracker.fTotalPredictedDisplacement > fErrorDistanceThreshold ||

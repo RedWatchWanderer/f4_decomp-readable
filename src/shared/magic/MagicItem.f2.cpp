@@ -9,8 +9,8 @@ struct EntryFlags {
 
 struct WeightedEntry {
     uint8_t unk00[0x10];
-    EntryFlags *owner;
-    float value;
+    EntryFlags *pEffectSetting;
+    float fRawCost;
 };
 
 struct MagicItem {
@@ -28,8 +28,8 @@ float MagicItem::GetRawCost()
     float total = 0.0f;
     for (uint32_t i = 0; i < listOfEffects_iSize; ++i) {
         WeightedEntry *entry = listOfEffects_pBuffer[i];
-        if ((entry->owner->flags & 1) == 0)
-            total += entry->value;
+        if ((entry->pEffectSetting->flags & 1) == 0)
+            total += entry->fRawCost;
     }
     if (total < 0.0f)
         return 0.0f;

@@ -41,12 +41,12 @@ public:
   }
 };
 struct NavEntry {
-  unsigned key;
-  NavMeshInfo *value;
-  NavEntry *next;
+  unsigned Key;
+  NavMeshInfo *Value;
+  NavEntry *pNext;
 };
 inline bool IsEmpty(const NavEntry *current, const NavEntry *end) {
-  return current < end && !current->next;
+  return current < end && !current->pNext;
 }
 namespace BSCRC32 {
 void GenerateCRC(unsigned &, unsigned, unsigned);
@@ -127,10 +127,10 @@ void NavMeshInfoMap::InitItemImpl() {
     NavMeshInfo *pinfo;
     while (it != InfoMap.end()) {
       if (it)
-        pinfo = it->value;
+        pinfo = it->Value;
       do {
         ++it;
-      } while (it < end && !it->next);
+      } while (it < end && !it->pNext);
       bool missingSpace = false;
       if (!pinfo->spCell->GetParentSpace())
         missingSpace = true;
@@ -153,25 +153,25 @@ void NavMeshInfoMap::InitItemImpl() {
       if (InfoMap.entries) {
         unsigned slot = hash & (InfoMap.capacity - 1);
         NavEntry *head = &InfoMap.entries[slot];
-        if (head->next) {
+        if (head->pNext) {
           NavEntry *entry = head, *previous = 0;
           do {
-            if (entry->key == id) {
-              NavEntry *next = entry->next;
+            if (entry->Key == id) {
+              NavEntry *next = entry->pNext;
               if (next == InfoMap.sentinel) {
                 if (previous)
-                  previous->next = InfoMap.sentinel;
-                entry->next = 0;
+                  previous->pNext = InfoMap.sentinel;
+                entry->pNext = 0;
               } else {
-                entry->next = 0;
+                entry->pNext = 0;
                 memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                next->next = 0;
+                next->pNext = 0;
               }
               ++InfoMap.freeCount;
               break;
             }
             previous = entry;
-            entry = entry->next;
+            entry = entry->pNext;
           } while (entry != InfoMap.sentinel);
         }
       }

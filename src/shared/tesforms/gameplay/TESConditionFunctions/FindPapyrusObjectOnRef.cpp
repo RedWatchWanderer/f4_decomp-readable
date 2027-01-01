@@ -122,17 +122,17 @@ struct FindAliasWithScript
 {
     FindAliasWithScript(const TESQuest* apQuest, const ObjectTypeInfoPtr& aspType, const BSFixedString& asVarName,
                         BSScript::IVirtualMachine& arVM)
-        : pVtable(&FindAliasWithScript_vftable), pQuest(apQuest), spType(aspType), sVarName(asVarName), spVM(&arVM), fValue(0.0f), bFound(false)
+        : pVtable(&FindAliasWithScript_vftable), pScopeQuest(apQuest), pScriptType(aspType), sVarName(asVarName), pVM(&arVM), fFoundValue(0.0f), bFoundAlias(false)
     {
     }
 
     void* pVtable;   // 0x0
-    const TESQuest* pQuest;   // 0x8
-    ObjectTypeInfoPtr spType;   // 0x10
+    const TESQuest* pScopeQuest;   // 0x8
+    ObjectTypeInfoPtr pScriptType;   // 0x10
     BSFixedString sVarName;   // 0x18
-    VMPtr spVM;   // 0x20
-    float fValue;   // 0x28
-    bool bFound;   // 0x2c
+    VMPtr pVM;   // 0x20
+    float fFoundValue;   // 0x28
+    bool bFoundAlias;   // 0x2c
 };
 
 static __forceinline bool IsA(const ObjectTypeInfoPtr& aspType, const BSFixedString& asName)
@@ -188,8 +188,8 @@ bool FindPapyrusObjectOnRef(TESObjectREFR* apRef, const TESQuest* apScopeQuest, 
         {
             FindAliasWithScript kfunctor(apScopeQuest, pobjType, asVarName, *spVM);
             TESObjectREFR_ForEachAlias(apRef, (IAliasFunctor*)&kfunctor);
-            arfFoundValue = kfunctor.fValue;
-            bResult = kfunctor.bFound;
+            arfFoundValue = kfunctor.fFoundValue;
+            bResult = kfunctor.bFoundAlias;
         }
     }
     return bResult;

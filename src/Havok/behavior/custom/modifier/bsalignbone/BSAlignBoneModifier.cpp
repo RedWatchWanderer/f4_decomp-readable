@@ -23,7 +23,7 @@ public:
 
 // Alignment mode, passed by value as a one-field struct.
 struct AlignMode {
-    int value;
+    int m_finishing;
 };
 
 struct AlignTarget {
@@ -33,7 +33,7 @@ struct AlignTarget {
     }
     void hkStringPtr_ctor_hkFinishLoadedObjectFlag(AlignMode mode);
 
-    void* data;
+    void* m_stringAndFlag;
 };
 
 // src: RTTI (BSAlignBoneModifier vtable); the Havok base hkbAlignBoneModifier is reasoned from the RTTI names
@@ -42,13 +42,13 @@ public:
     BSAlignBoneModifier(AlignMode mode);
     virtual void Update();
 
-    AlignTarget target;    // 60
+    AlignTarget m_targetName;    // 60
 };
 
 // Builds the modifier; a non-zero mode also sets the 0x7e flag bits.
-BSAlignBoneModifier::BSAlignBoneModifier(AlignMode mode) : target(mode)
+BSAlignBoneModifier::BSAlignBoneModifier(AlignMode mode) : m_targetName(mode)
 {
-    if (mode.value)
+    if (mode.m_finishing)
         flags = 0x7e;
 }
 
@@ -103,7 +103,7 @@ struct BSAlignBoneModifier {
     uint64_t m_nodeInfo;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
-    hkStringPtr part;  // 60
+    hkStringPtr m_targetName;  // 60
 
     void hkbNode_dtor();
     void BSAlignBoneModifier_dtor();
@@ -111,7 +111,7 @@ struct BSAlignBoneModifier {
 
 void BSAlignBoneModifier::BSAlignBoneModifier_dtor()
 {
-    part.hkStringPtr_dtor();
+    m_targetName.hkStringPtr_dtor();
     hkbNode_dtor();
 }
 }   // namespace ns_BSAlignBoneModifier_dtor
@@ -180,7 +180,7 @@ class hkMemoryAllocator;
 
 struct hkStringPtr
 {
-	char data[0x8];
+	char m_stringAndFlag[0x8];
 };
 
 struct BSAlignBoneModifier

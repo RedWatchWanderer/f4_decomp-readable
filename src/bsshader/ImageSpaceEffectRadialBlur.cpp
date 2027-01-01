@@ -53,7 +53,7 @@ public:
     void SetEffectInputs(int aiIndex, int aiInputs, BSGraphics::TextureFilterMode aeFilter);
 
     uint8_t unk08[0x28 - 0x08];
-    NiTPrimitiveArray<ImageSpaceShaderParam*> kEffectParams;
+    NiTPrimitiveArray<ImageSpaceShaderParam*> pEffectParamList;
 };
 
 // src: PC_PDB_2019 (class name). Its ImageSpaceEffect base sits at +0x118, after the shader base.
@@ -62,9 +62,9 @@ public:
     ImageSpaceEffect* AsEffect() { return reinterpret_cast<ImageSpaceEffect*>(reinterpret_cast<char*>(this) + 0x118); }
 
     uint8_t unk000[0x1f0];
-    int iConstantGroups;
+    int VertexConstantNamesA_iSize;
     uint8_t unk1F4[0x208 - 0x1f4];
-    int iConstantCount;
+    int PixelConstantNamesA_iSize;
 
     static ImageSpaceShader* FromEffect(ImageSpaceEffect* apEffect)
     {
@@ -95,9 +95,9 @@ void ImageSpaceEffectRadialBlur::Setup(ImageSpaceManager* apManager, ImageSpaceE
     SetEffectCount(1);
     ImageSpaceShaderParam* pparam = new ImageSpaceShaderParam();
     ImageSpaceShader* pshader = ImageSpaceShader::FromEffect(apManager->GetEffect(iRadialBlurLevel_uValue_str + 96));
-    pparam->ResizeConstantGroup(pshader->iConstantGroups - 1, pshader->iConstantCount);
+    pparam->ResizeConstantGroup(pshader->VertexConstantNamesA_iSize - 1, pshader->PixelConstantNamesA_iSize);
     SetEffect(0, pshader->AsEffect(), reinterpret_cast<ImageSpaceEffectParam*>(pparam), 0);
-    kEffectParams.SetAt(0, pparam);
+    pEffectParamList.SetAt(0, pparam);
     SetEffectInputs(0, 1, static_cast<BSGraphics::TextureFilterMode>(0));
 }
 

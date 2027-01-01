@@ -370,19 +370,19 @@ class IntReader
 {
 public:
     IntReader(hkIArchive* pArchive, int iSize)
-        : m_iSize(iSize), m_pArchive(pArchive)
+        : m_remaining(iSize), m_archive(pArchive)
     {
-        m_aBuffer.reserveExactly(iSize);
-        m_aBuffer.clear();
-        m_pCur = m_aBuffer.begin();
-        m_pEnd = m_aBuffer.begin();
+        m_buffer.reserveExactly(iSize);
+        m_buffer.clear();
+        m_cur = m_buffer.begin();
+        m_end = m_buffer.begin();
     }
 
-    int m_iSize;
-    hkIArchive* m_pArchive;
-    hkUint8* m_pCur;
-    hkUint8* m_pEnd;
-    hkArray<hkUint8, hkContainerTempAllocator> m_aBuffer;
+    int m_remaining;
+    hkIArchive* m_archive;
+    hkUint8* m_cur;
+    hkUint8* m_end;
+    hkArray<hkUint8, hkContainerTempAllocator> m_buffer;
 };
 
 }
@@ -1689,8 +1689,8 @@ class Reader {
 public:
     class ForwardReferences {
     public:
-        hkArray<hkDataArray_Value> m_arrayValues;
-        hkArray<hkDataObject_Value> m_objectValues;
+        hkArray<hkDataArray_Value> m_arrayRefs;
+        hkArray<hkDataObject_Value> m_objectRefs;
         ~ForwardReferences();
         static __forceinline void operator delete(void* memory) {
             hkMemoryRouter::getInstance().heap().blockFree(memory, sizeof(ForwardReferences));
@@ -1732,12 +1732,12 @@ public:
 // The pending list and the object arrive as separate pointers, with the list first.
 // @f4-second-body 0x1417e5560
 void Reader_ForwardReferences_assign(Reader::ForwardReferences* pending, hkDataObject& object) {
-    for (int i = 0; i < pending->m_arrayValues.getSize(); ++i) {
-        hkDataArray_Value& entry = pending->m_arrayValues[i];
+    for (int i = 0; i < pending->m_arrayRefs.getSize(); ++i) {
+        hkDataArray_Value& entry = pending->m_arrayRefs[i];
         entry.m_impl->setObject(entry.m_index, object.m_impl);
     }
-    for (int i = 0; i < pending->m_objectValues.getSize(); ++i) {
-        hkDataObject_Value& entry = pending->m_objectValues[i];
+    for (int i = 0; i < pending->m_objectRefs.getSize(); ++i) {
+        hkDataObject_Value& entry = pending->m_objectRefs[i];
         entry.m_impl->assign(entry.m_handle, object.m_impl);
     }
 }

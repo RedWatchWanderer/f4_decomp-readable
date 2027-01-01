@@ -189,30 +189,30 @@ public:
         void ObjectRelease(Value* apValue, void* apData);
     };
 
-    Value(const char* apString) : pObjectInterface(0), uiType(6) { mValue.pString = apString; }
-    Value(unsigned int auiValue) : pObjectInterface(0), uiType(4) { mValue.uiNumber = auiValue; }
+    Value(const char* apString) : pObjectInterface(0), Type(6) { mValue.pString = apString; }
+    Value(unsigned int auiValue) : pObjectInterface(0), Type(4) { mValue.uiNumber = auiValue; }
     ~Value()
     {
         if (IsManaged())
             pObjectInterface->ObjectRelease(this, mValue.pData);
     }
 
-    bool IsManaged() const { return (static_cast<unsigned char>(uiType >> 6) & 1) != 0; }
-    bool IsDisplayObject() const { return (uiType & 0x8F) == 10; }
+    bool IsManaged() const { return (static_cast<unsigned char>(Type >> 6) & 1) != 0; }
+    bool IsDisplayObject() const { return (Type & 0x8F) == 10; }
     bool SetMember(const char* apName, const Value& arValue)
     {
         return pObjectInterface->SetMember(mValue.pData, apName, arValue, IsDisplayObject());
     }
 
     ObjectInterface* pObjectInterface;    // 0x00
-    unsigned int uiType;                  // 0x08
+    unsigned int Type;                  // 0x08
     union
     {
         void* pData;
         const char* pString;
         unsigned int uiNumber;
     } mValue;                             // 0x10
-    void* pDataAux;                       // 0x18
+    void* DataAux;                       // 0x18
 };
 }
 }
@@ -245,14 +245,14 @@ protected:
 
 public:
     Scaleform::GFx::Value MenuObj;                       // 0x20
-    Scaleform::Ptr<Scaleform::GFx::Movie> spMovie;       // 0x40
+    Scaleform::Ptr<Scaleform::GFx::Movie> pUIMovie;       // 0x40
     BSFixedString CustomRendererName;                    // 0x48
     BSFixedString MenuName;                              // 0x50
     unsigned int uiMenuFlags;                            // 0x58
-    unsigned int uiAdvanceWithoutRenderCount;            // 0x5C
+    unsigned int AdvanceWithoutRenderCount;            // 0x5C
     bool bPassesTopMenuTest;                             // 0x60
     bool bMenuCanBeVisible;                              // 0x61
-    bool bHasQuadsForCustomRenderer;                     // 0x62
+    bool bHasQuadsForCumstomRenderer;                     // 0x62
     bool bHasDoneFirstAdvanceMovie;                      // 0x63
     unsigned int uiDepthPriority;                        // 0x64
     int eInputContext;                                   // 0x68
@@ -268,11 +268,11 @@ protected:
 
     BSTArray<BSGFxShaderFXTarget*, BSTArrayHeapAllocator> ShaderFXObjectsA;    // 0x70
     BSGFxShaderFXTarget* pFilterHolder;                                                       // 0x88
-    ButtonHintBar* pButtonHintBar;                                                      // 0x90
-    uint64_t uiCachedColorFXInfosA[3];                                         // 0x98
-    uint64_t uiCachedBackgroundFXInfosA[3];                                    // 0xB0
-    uint64_t uiCachedQuadsLock;                                                // 0xC8
-    uint64_t uiMenuHUDMode[2];                                                 // 0xD0
+    ButtonHintBar* pButtonHintBar_mc;                                                      // 0x90
+    uint64_t CachedColorFXInfosA[3];                                         // 0x98
+    uint64_t CachedBackgroundFXInfosA[3];                                    // 0xB0
+    uint64_t CachedQuadsLock;                                                // 0xC8
+    uint64_t MenuHUDMode[2];                                                 // 0xD0
 };
 
 class BSScaleformManager
@@ -596,7 +596,7 @@ WorkshopMenu::WorkshopMenu(const UIMessage& arMessage)
 {
     SetFlags(0x8100);
     SetMenuCanBeVisible(bInitialized);
-    BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, spMovie, "Workshop", "root1.WorkshopBase_mc", Scaleform::GFx::Movie::SM_ExactFit, 0.0f);
+    BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, pUIMovie, "Workshop", "root1.WorkshopBase_mc", Scaleform::GFx::Movie::SM_ExactFit, 0.0f);
     _3DModelManager.Begin3D();
     eInputContext = UserEvents::ICI_WORKSHOP;
 
@@ -1253,8 +1253,8 @@ public:
     // src: PC_PDB_2019 (bound names)
     const char* QString() const;
     unsigned int QLength() const;
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-    const char* data;
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
+    const char* pData;
 };
 
 // What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
@@ -1283,8 +1283,8 @@ public:
     // The message's data, if any.  src: PC_PDB_2019 (bound name)
     virtual IUIMessageData* QData();
 
-    BSFixedString menu;           // +08
-    UI_MESSAGE_TYPE type;         // +10
+    BSFixedString Menu;           // +08
+    UI_MESSAGE_TYPE eType;         // +10
 };
 
 // The data of a UI message.  src: PC_PDB_2019 (class name)
@@ -1489,10 +1489,10 @@ namespace Workshop {
     public:
         BGSKeyword* pFilterKeyword;                      // +00
         WorkshopMenuNode* pParent;                       // +08
-        WorkshopMenuNode** childData;                    // +10
-        uint32_t childCapacity;                          // +18
+        WorkshopMenuNode** ChildA_pBuffer;                    // +10
+        uint32_t ChildA_iAllocSize;                          // +18
         uint32_t unknown1c;                              // +1C
-        uint32_t childSize;                              // +20
+        uint32_t ChildA_iSize;                              // +20
         uint32_t unknown24;                              // +24
         BGSConstructibleObject* pRecipe;                 // +28
         BGSConstructibleObject* pSourceFormListRecipe;   // +30
@@ -1594,11 +1594,11 @@ protected:
 public:
 
     uint32_t unknown00;
-    T startValue;       // +04
-    T endValue;         // +08
-    T currentValue;     // +0C
-    float startTime;    // +10
-    bool finished;      // +14
+    T Start;       // +04
+    T Finish;         // +08
+    T fDuration;     // +0C
+    float fStartTime;    // +10
+    bool bFinished;      // +14
 };
 typedef BSTInterpolator<float, EaseOutInterpolator, GetCurrentPositionFunctor> FloatInterpolator;
 
@@ -1611,11 +1611,11 @@ struct __declspec(align(16)) BaseLoadedInventoryModel {
     BaseLoadedInventoryModel(const BaseLoadedInventoryModel& other);
     // src: PC_PDB_2019 (bound name)
     ~BaseLoadedInventoryModel();
-    TESForm* spForm;              // +00
-    TESBoundObject* pBoundObject; // +08
+    TESForm* spItemBase;              // +00
+    TESBoundObject* pModelObj; // +08
     NiAVObject* spModel;          // +10
-    uint64_t unknown018;          // +18
-    uint64_t unknown020;          // +20
+    uint64_t PanMinima;          // +18
+    uint64_t PanMaxima;          // +20
     float fInitialDistance;             // +28
     float fBoundRadius;             // +2C
     float HorizontalBound;             // +30
@@ -1635,8 +1635,8 @@ struct DisplayItemModel : BaseLoadedInventoryModel {
 // A pair.  src: PC_PDB_2019 (class name)
 template <class T1, class T2>
 struct BSTTuple {
-    T1 first;
-    T2 second;
+    T1 First;
+    T2 Second;
 };
 
 // What an update of a scene graph needs.  src: PC_PDB_2019 (class name and layout)
@@ -1644,12 +1644,12 @@ class NiCamera;
 class NiUpdateData {
 public:
     NiUpdateData(float afTime, unsigned int auiFlags)
-        : fTime(afTime), pCamera(0), uiFlags(auiFlags), uiRenderObjects(0), uiFadeNodeDepth(0) {}
+        : fTime(afTime), pCamera(0), Flags(auiFlags), RenderObjects(0), FadeNodeDepth(0) {}
     float fTime;                  // +00
     NiCamera* pCamera;                // +08
-    unsigned int uiFlags;         // +10
-    unsigned int uiRenderObjects; // +14
-    unsigned int uiFadeNodeDepth; // +18
+    unsigned int Flags;         // +10
+    unsigned int RenderObjects; // +14
+    unsigned int FadeNodeDepth; // +18
 };
 
 // A node of a scene graph.  src: PC_PDB_2019 (class name)
@@ -1664,8 +1664,8 @@ typedef BSTTuple<DisplayItemModel, TESObjectREFR*> DisplayItem;
 template <class T>
 class BSTSmartPointer {
 public:
-    T* operator->() const { return pObject; }
-    T* pObject;
+    T* operator->() const { return pPtr; }
+    T* pPtr;
 };
 
 // A model loading for the menu.  src: reasoned
@@ -1695,8 +1695,8 @@ struct lambda_09f6a210ec1ef9c343be8cd7f7cee69a {
     bool WorkshopMenu_lambda_09f6a210_operator_call(DisplayItem item, unsigned short depth) const;
 };
 struct lambda_1292e8dece64b31a4fd9c75fac82193e {
-    WorkshopMenu* menu;
-    int* selected;
+    WorkshopMenu* __this;
+    int* uiindex;
     // src: PC_PDB_2019 (bound name)
     int WorkshopMenu_lambda_1292e8de_operator_call(DisplayItem& item) const;
 };
@@ -1714,7 +1714,7 @@ protected:
     void UpdateHappinessBar();
 
     // GameMenuBase's fields, the event sinks and Item3DPositions (src: PC_PDB_2019 layout; not used here)
-    uint64_t unknown0x40;   // +0x40
+    uint64_t pUIMovie;   // +0x40
     uint64_t CustomRendererName_pData;   // +48
     uint64_t MenuName_pData;   // +50
     uint64_t unknown058;   // +58
@@ -1731,7 +1731,7 @@ protected:
     uint64_t CachedBackgroundFXInfosA_pBuffer;   // +B0
     uint64_t unknown0b8;   // +B8
     uint64_t unknown0c0;   // +C0
-    uint64_t unknown0c8;   // +C8
+    uint64_t CachedQuadsLock;   // +C8
     uint64_t MenuHUDMode_AlignedBuffer;   // +D0
     uint64_t unknown0d8;   // +D8
     uint64_t unknown0e0;   // +E0
@@ -1752,13 +1752,13 @@ protected:
     uint64_t unknown158;   // +158
     BSTArray<DisplayItem, BSTArrayHeapAllocator> DisplayItemModelsA;                 // +160
     // the icon caches, their lock and the 3D model manager (src: PC_PDB_2019 layout; not used here)
-    uint64_t unknown0x178;   // +0x178
+    uint64_t IconBG_CachedColorFXInfosA_pBuffer;   // +0x178
     uint64_t unknown180;   // +180
     uint64_t unknown188;   // +188
     uint64_t IconBG_CachedBackgroundFXInfosA_pBuffer;   // +190
     uint64_t unknown198;   // +198
     uint64_t unknown1a0;   // +1A0
-    uint64_t unknown1a8;   // +1A8
+    uint64_t IconBG_CachedQuadsLock;   // +1A8
     uint64_t unknown1b0;   // +1B0
     uint64_t unknown1b8;   // +1B8
     uint64_t unknown1c0;   // +1C0
@@ -1779,7 +1779,7 @@ protected:
     uint64_t unknown238;   // +238
     uint64_t unknown240;   // +240
     uint64_t unknown248;   // +248
-    uint64_t unknown250;   // +250
+    uint64_t _3DModelManager_PreviousInput;   // +250
     uint64_t _3DModelManager_spLoadTask_m_pObject;   // +258
     uint64_t _3DModelManager_pTempRef;   // +260
     uint64_t _3DModelManager_spOriginalExtra_pPtr;   // +268
@@ -1856,7 +1856,7 @@ static __forceinline float TickFloat(uint64_t ticks, float wrap)
 UI_MESSAGE_RESULTS WorkshopMenu::ProcessMessage(UIMessage& message)
 {
     MemoryContextScope context(0x42);
-    switch (message.type) {
+    switch (message.eType) {
     case kMessage_UserEvent:
         if (message.QData()) {
             const BSFixedString& event = static_cast<BSUIMessageData*>(message.QData())->fixedString;
@@ -1877,9 +1877,9 @@ UI_MESSAGE_RESULTS WorkshopMenu::ProcessMessage(UIMessage& message)
                             }
                         }
                     }
-                    float menuOffset = UpDownGlassAnimationInterpolator.endValue - 1.0f;
+                    float menuOffset = UpDownGlassAnimationInterpolator.Finish - 1.0f;
                     uint64_t item = (menuOffset < 0.0f ? -menuOffset : menuOffset) > 0.01f ? 1 : 2;
-                    float itemOffset = LeftRightGlassAnimationInterpolator[item].endValue - 1.0f;
+                    float itemOffset = LeftRightGlassAnimationInterpolator[item].Finish - 1.0f;
                     LoadDisplay3D((itemOffset < 0.0f ? -itemOffset : itemOffset) > 0.01f, true);
                     UpdateRequirements(false);
                 }
@@ -1912,23 +1912,23 @@ UI_MESSAGE_RESULTS WorkshopMenu::ProcessMessage(UIMessage& message)
         if (loadingComplete && !bInitialized) {
             bInitialized = true;
             SetMenuCanBeVisible(true);
-            UpDownGlassAnimationInterpolator.startValue = 0.0f;
-            UpDownGlassAnimationInterpolator.endValue = 1.0f;
-            UpDownGlassAnimationInterpolator.startTime = TickFloat(appTimer_uiLastTime, wrap);
-            UpDownGlassAnimationInterpolator.currentValue = 0.0f;
-            UpDownGlassAnimationInterpolator.finished = false;
+            UpDownGlassAnimationInterpolator.Start = 0.0f;
+            UpDownGlassAnimationInterpolator.Finish = 1.0f;
+            UpDownGlassAnimationInterpolator.fStartTime = TickFloat(appTimer_uiLastTime, wrap);
+            UpDownGlassAnimationInterpolator.fDuration = 0.0f;
+            UpDownGlassAnimationInterpolator.bFinished = false;
             if (IsMenuDisplayEnabled()) {
                 if (Interface3D::Renderer* p3DRenderer = Interface3D::Renderer::GetByName(strWorkshopMenu3D)) {
                     p3DRenderer->Enable(false);
                 }
             }
         }
-        if (!UpDownGlassAnimationInterpolator.finished) {
+        if (!UpDownGlassAnimationInterpolator.bFinished) {
             UpDownGlassAnimationInterpolator.GetInterpolationValue();
             animating = true;
         }
         for (unsigned int i = 0; i < 4; ++i) {
-            if (!LeftRightGlassAnimationInterpolator[i].finished) {
+            if (!LeftRightGlassAnimationInterpolator[i].bFinished) {
                 LeftRightGlassAnimationInterpolator[i].GetInterpolationValue();
                 animating = true;
             }
@@ -1978,7 +1978,7 @@ UI_MESSAGE_RESULTS WorkshopMenu::ProcessMessage(UIMessage& message)
                 break;
             }
         }
-        WorkshopMenuGeometry* holder = spDisplayGeometry.pObject;
+        WorkshopMenuGeometry* holder = spDisplayGeometry.pPtr;
         holder->UpdateAnimationGraphManager(appTimer_fDelta);
         holder->UpdateRoot(TickFloat(appTimer_uiLastTime, wrap) * 0.001f);
         UpdateHappinessBar();
@@ -2123,7 +2123,7 @@ struct AutoWriteLock {
 };
 
 struct Arr {
-    void* data;
+    void* pBuffer;
     uint64_t cap;
     uint32_t size;
     uint32_t unk14;
@@ -2136,16 +2136,16 @@ struct Sub1E0 {
 
 struct Sub438 {
     uint8_t unk00[0x1e0];
-    Sub1E0* ptr1e0;
+    Sub1E0* IconBackground;
 };
 
 struct Obj {
     uint8_t unk00[0x178];
-    Arr arr178;
-    Arr arr190;
-    BSReadWriteLock lock1a8;
+    Arr IconBG_CachedColorFXInfosA;
+    Arr IconBG_CachedBackgroundFXInfosA;
+    BSReadWriteLock IconBG_CachedQuadsLock;
     uint8_t unk1b0[0x288];
-    Sub438* ptr438;
+    Sub438* pWorkshopMenuBase;
 };
 
 extern "C" {
@@ -2154,17 +2154,17 @@ void GameMenuBase_CacheShaderFXQuadsForRenderer_Impl(Obj* self);
 }
 
 void WorkshopMenu_CacheShaderFXQuadsForRenderer_Impl(Obj* self) {
-    if (self->ptr438) {
-        AutoWriteLock guard(&self->lock1a8);
-        if (self->arr178.data) {
-            BSTAlignedHeapArrayAllocatorBase_Deallocate(&self->arr178);
-            self->arr178.size = 0;
+    if (self->pWorkshopMenuBase) {
+        AutoWriteLock guard(&self->IconBG_CachedQuadsLock);
+        if (self->IconBG_CachedColorFXInfosA.pBuffer) {
+            BSTAlignedHeapArrayAllocatorBase_Deallocate(&self->IconBG_CachedColorFXInfosA);
+            self->IconBG_CachedColorFXInfosA.size = 0;
         }
-        if (self->arr190.data) {
-            BSTAlignedHeapArrayAllocatorBase_Deallocate(&self->arr190);
-            self->arr190.size = 0;
+        if (self->IconBG_CachedBackgroundFXInfosA.pBuffer) {
+            BSTAlignedHeapArrayAllocatorBase_Deallocate(&self->IconBG_CachedBackgroundFXInfosA);
+            self->IconBG_CachedBackgroundFXInfosA.size = 0;
         }
-        self->ptr438->ptr1e0->AppendShaderFXInfos(&self->arr178, &self->arr190);
+        self->pWorkshopMenuBase->IconBackground->AppendShaderFXInfos(&self->IconBG_CachedColorFXInfosA, &self->IconBG_CachedBackgroundFXInfosA);
     }
     GameMenuBase_CacheShaderFXQuadsForRenderer_Impl(self);
 }
@@ -2263,8 +2263,8 @@ class WorkshopMenuGeometry : public IAnimationGraphManagerHolder {
 template <class T>
 class BSTSmartPointer {
 public:
-    T* ptr;
-    T* operator->() const { return ptr; }
+    T* pPtr;
+    T* operator->() const { return pPtr; }
 };
 
 namespace Workshop {
@@ -2292,10 +2292,10 @@ template <class T, class Interp, class Functor>
 struct BSTInterpolator {
     uint32_t interpolationState;
     T start;
-    T end;
-    float duration;
-    float startTime;
-    bool finished;
+    T Finish;
+    float fDuration;
+    float fStartTime;
+    bool bFinished;
 
     void Start(T a_start, T a_end, float a_duration, float a_offset);
     void StartImmediate(T a_start, T a_end);
@@ -2313,22 +2313,22 @@ extern SettingT<INISettingCollection> fWorkshopAnimTime;
 template <class T, class Interp, class Functor>
 inline void BSTInterpolator<T, Interp, Functor>::Start(T a_start, T a_end, float a_duration, float a_offset) {
     start = a_start;
-    end = a_end;
+    Finish = a_end;
     const float currentTime = static_cast<float>(appTimer_uiLastTime);
-    duration = a_duration;
-    finished = false;
+    fDuration = a_duration;
+    bFinished = false;
     // STEERING (not queueable): the natural "currentTime - a_duration * a_offset" keeps 0.0f in xmm7 for the whole
     // function (55 rows); this intrinsic form only stops that constant sharing.
-    startTime = currentTime - _mm_cvtss_f32(_mm_mul_ss(_mm_set_ss(a_duration), _mm_set_ss(a_offset)));
+    fStartTime = currentTime - _mm_cvtss_f32(_mm_mul_ss(_mm_set_ss(a_duration), _mm_set_ss(a_offset)));
 }
 
 template <class T, class Interp, class Functor>
 inline void BSTInterpolator<T, Interp, Functor>::StartImmediate(T a_start, T a_end) {
     start = a_start;
-    end = a_end;
-    startTime = static_cast<float>(appTimer_uiLastTime);
-    duration = 0.0f;
-    finished = false;
+    Finish = a_end;
+    fStartTime = static_cast<float>(appTimer_uiLastTime);
+    fDuration = 0.0f;
+    bFinished = false;
 }
 
 class WorkshopMenu {
@@ -2536,12 +2536,12 @@ public:
 namespace Workshop {
 class WorkshopMenuNode {
 public:
-    TESForm *filterKeyword;
-    WorkshopMenuNode *parent;
-    BSTArray<WorkshopMenuNode *> children;
-    BGSConstructibleObject *recipe;
-    BGSConstructibleObject *sourceFormListRecipe;
-    TESForm *form;
+    TESForm *pFilterKeyword;
+    WorkshopMenuNode *pParent;
+    BSTArray<WorkshopMenuNode *> ChildA;
+    BGSConstructibleObject *pRecipe;
+    BGSConstructibleObject *pSourceFormListRecipe;
+    TESForm *pForm;
 };
 WorkshopMenuNode *GetSelectedWorkshopMenuNode(unsigned int auiRow, unsigned int &auiColumn);
 bool ItemNeedsRepair(const TESObjectREFR *apItem);
@@ -2578,7 +2578,7 @@ public:
 void WorkshopMenu::UpdateDisplayName() {
     unsigned int uicolumn = 0;
     Workshop::WorkshopMenuNode *pnode = Workshop::GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, uicolumn);
-    TESForm *pkeyword = pnode ? pnode->filterKeyword : 0;
+    TESForm *pkeyword = pnode ? pnode->pFilterKeyword : 0;
     Value name;
     Value displayPath;
     NiPointer<TESObjectREFR> spref;
@@ -2590,7 +2590,7 @@ void WorkshopMenu::UpdateDisplayName() {
         displayPath = path;
         MenuObj.SetMember("displayPath", displayPath);
     }
-    if (pnode && pnode->children.QSize() > 0) {
+    if (pnode && pnode->ChildA.QSize() > 0) {
         if (spref && spref->IsSpline()) {
             ObjectRefHandle hendpoint1;
             unsigned int linkType1 = 0;
@@ -2621,30 +2621,30 @@ void WorkshopMenu::UpdateDisplayName() {
             name = spref ? spref->GetDisplayFullName() : "";
         }
         MenuObj.SetMember("displayName", name);
-    } else if ((pnode && !pnode->recipe && !bneedsRepair) || bInEditMode) {
+    } else if ((pnode && !pnode->pRecipe && !bneedsRepair) || bInEditMode) {
         name = bInEditMode ? "" : (pkeyword ? TESFullName::GetFullName(pkeyword) : sMisc.uValue.str);
         MenuObj.SetMember("displayName", name);
     } else if (MenuObj.IsDisplayObject()) {
         char tmpName[260] = "/0";
         unsigned int storedCount = 0;
-        unsigned int count = (pnode && pnode->recipe) ? Workshop::GetBuildCount(*pnode, storedCount) : 0;
-        bool hasValidName = pnode && ((pnode->recipe && Workshop::GetRecipeDisplayName(*pnode->recipe)) ||
-                                  (pnode->form && TESFullName::GetFullName(pnode->form)));
+        unsigned int count = (pnode && pnode->pRecipe) ? Workshop::GetBuildCount(*pnode, storedCount) : 0;
+        bool hasValidName = pnode && ((pnode->pRecipe && Workshop::GetRecipeDisplayName(*pnode->pRecipe)) ||
+                                  (pnode->pForm && TESFullName::GetFullName(pnode->pForm)));
         if (count && hasValidName) {
             BSsprintf(tmpName, 260, "%s (%u)",
-                      (pnode->form && TESFullName::GetFullName(pnode->form) &&
-                       strlen(TESFullName::GetFullName(pnode->form)))
-                          ? TESFullName::GetFullName(pnode->form)
-                          : Workshop::GetRecipeDisplayName(*pnode->recipe),
+                      (pnode->pForm && TESFullName::GetFullName(pnode->pForm) &&
+                       strlen(TESFullName::GetFullName(pnode->pForm)))
+                          ? TESFullName::GetFullName(pnode->pForm)
+                          : Workshop::GetRecipeDisplayName(*pnode->pRecipe),
                       count);
         } else if (spref) {
             strncpy_s(tmpName, 261, spref->GetDisplayFullName() ? spref->GetDisplayFullName() : "", 260);
         } else if (hasValidName) {
             strncpy_s(tmpName, 261,
-                      (pnode->form && TESFullName::GetFullName(pnode->form) &&
-                       strlen(TESFullName::GetFullName(pnode->form)))
-                          ? TESFullName::GetFullName(pnode->form)
-                          : (pnode->recipe ? Workshop::GetRecipeDisplayName(*pnode->recipe) : ""),
+                      (pnode->pForm && TESFullName::GetFullName(pnode->pForm) &&
+                       strlen(TESFullName::GetFullName(pnode->pForm)))
+                          ? TESFullName::GetFullName(pnode->pForm)
+                          : (pnode->pRecipe ? Workshop::GetRecipeDisplayName(*pnode->pRecipe) : ""),
                       260);
         }
         Value arg(tmpName);
@@ -2741,7 +2741,7 @@ struct MemoryManagerAutoContext
 
 struct LoadDisplay3DFunctor
 {
-    class WorkshopMenu* pMenu;
+    class WorkshopMenu* __this;
 };
 
 void Workshop_WorkshopMenuNode_VisitSelectedChildren_lambda_f900566a(void* apNode, LoadDisplay3DFunctor& arLambda, uint16_t ausArg3, bool abArg4, bool abArg5);
@@ -2769,26 +2769,26 @@ class Unknown_Interface;
 // A script value with a type tag; managed values hold a reference through the interface.
 class Unknown_Value {
 public:
-    Unknown_Value() : objectInterface(nullptr), type(0) {}
+    Unknown_Value() : pObjectInterface(nullptr), Type(0) {}
     ~Unknown_Value();
-    bool IsManaged() const { return ((type >> 6) & 1) != 0; }
+    bool IsManaged() const { return ((Type >> 6) & 1) != 0; }
     void ReleaseManaged();
     void SetBoolean(bool value)
     {
         if (IsManaged()) {
             ReleaseManaged();
         }
-        type = 2;
-        data.boolean = value;
+        Type = 2;
+        mValue.boolean = value;
     }
 
-    Unknown_Interface* objectInterface;
-    uint32_t type;
+    Unknown_Interface* pObjectInterface;
+    uint32_t Type;
     union {
         void* pointer;
         bool boolean;
-    } data;
-    uint64_t unk18;
+    } mValue;
+    uint64_t DataAux;
 };
 
 class Unknown_Interface {
@@ -2798,8 +2798,8 @@ public:
 
 inline void Unknown_Value::ReleaseManaged()
 {
-    objectInterface->Scaleform_GFx_Value_ObjectInterface_ObjectRelease(this, data.pointer);
-    objectInterface = nullptr;
+    pObjectInterface->Scaleform_GFx_Value_ObjectInterface_ObjectRelease(this, mValue.pointer);
+    pObjectInterface = nullptr;
 }
 
 inline Unknown_Value::~Unknown_Value()
@@ -2807,7 +2807,7 @@ inline Unknown_Value::~Unknown_Value()
     if (IsManaged()) {
         ReleaseManaged();
     }
-    type = 0;
+    Type = 0;
 }
 
 class Unknown_Movie;
@@ -2822,16 +2822,16 @@ bool Workshop_CanGoDown();
 
 class Unknown {
 public:
-    bool IsDisplayObject() const { return (flags & 0x8f) == 10; }
+    bool IsDisplayObject() const { return (MenuObj_Type & 0x8f) == 10; }
     void WorkshopMenu_UpdateValidDirectionArrows();
 
     void* unk00;
     void* unk08;
     void* unk10;
     void* unk18;
-    Unknown_Movie* movie;
-    uint32_t flags;
-    Unknown_Target* target;
+    Unknown_Movie* MenuObj_pObjectInterface;
+    uint32_t MenuObj_Type;
+    Unknown_Target* MenuObj_mValue;
 };
 
 // Tells the menu script which directions are currently allowed.  src: STRING "SetValidDirections"
@@ -2842,7 +2842,7 @@ void Unknown::WorkshopMenu_UpdateValidDirectionArrows()
     args[1].SetBoolean(Workshop_CanGoRight());
     args[2].SetBoolean(Workshop_CanGoUp());
     args[3].SetBoolean(Workshop_CanGoDown());
-    Scaleform_GFx_Value_ObjectInterface_Invoke(movie, target, nullptr, "SetValidDirections", args, 4, IsDisplayObject());
+    Scaleform_GFx_Value_ObjectInterface_Invoke(MenuObj_pObjectInterface, MenuObj_mValue, nullptr, "SetValidDirections", args, 4, IsDisplayObject());
 }
 
 // @f4 0x140bf3d80  game/interface/menus/WorkshopMenu.cpp:1714
@@ -2884,10 +2884,10 @@ public:
     void SetTemporary();
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
 
-    TESFileArray* pSourceFiles;         // 0x08
-    uint32_t uiFormFlags;       // 0x10
-    uint32_t uiFormID;          // 0x14
-    uint16_t uiInGameFlags;     // 0x18
+    TESFileArray* SourceFiles;         // 0x08
+    uint32_t iFormFlags;       // 0x10
+    uint32_t iFormID;          // 0x14
+    uint16_t sInGameFormFlags;     // 0x18
     uint8_t cFormType;          // 0x1A
 };
 
@@ -3258,11 +3258,11 @@ public:
         void ObjectRelease(Value* apValue, void* apData);
     };
 
-    Value() : pObjectInterface(0), eType(VT_Undefined) { }
-    Value(bool abValue) : pObjectInterface(0), eType(VT_Boolean) { mValue.bValue = abValue; }
-    Value(unsigned int auiValue) : pObjectInterface(0), eType(VT_UInt) { mValue.uiValue = auiValue; }
-    Value(double adValue) : pObjectInterface(0), eType(VT_Number) { mValue.dValue = adValue; }
-    Value(const char* apValue) : pObjectInterface(0), eType(VT_String) { mValue.pString = apValue; }
+    Value() : pObjectInterface(0), Type(VT_Undefined) { }
+    Value(bool abValue) : pObjectInterface(0), Type(VT_Boolean) { mValue.bValue = abValue; }
+    Value(unsigned int auiValue) : pObjectInterface(0), Type(VT_UInt) { mValue.uiValue = auiValue; }
+    Value(double adValue) : pObjectInterface(0), Type(VT_Number) { mValue.dValue = adValue; }
+    Value(const char* apValue) : pObjectInterface(0), Type(VT_String) { mValue.pString = apValue; }
     ~Value()
     {
         if (IsManaged())
@@ -3270,12 +3270,12 @@ public:
             pObjectInterface->ObjectRelease(this, mValue.pData);
             pObjectInterface = 0;
         }
-        eType = VT_Undefined;
+        Type = VT_Undefined;
     }
 
-    bool IsManaged() const { return (static_cast<unsigned char>(eType >> 6) & 1) != 0; }
-    bool IsArray() const { return (eType & VTC_TypeMask) == VT_Array; }
-    bool IsDisplayObject() const { return (eType & VTC_TypeMask) == VT_DisplayObject; }
+    bool IsManaged() const { return (static_cast<unsigned char>(Type >> 6) & 1) != 0; }
+    bool IsArray() const { return (Type & VTC_TypeMask) == VT_Array; }
+    bool IsDisplayObject() const { return (Type & VTC_TypeMask) == VT_DisplayObject; }
     void ChangeType(ValueType aeType)
     {
         if (IsManaged())
@@ -3283,7 +3283,7 @@ public:
             pObjectInterface->ObjectRelease(this, mValue.pData);
             pObjectInterface = 0;
         }
-        eType = aeType;
+        Type = aeType;
     }
     void SetString(const char* apValue)
     {
@@ -3297,7 +3297,7 @@ public:
     bool ClearElements() { return pObjectInterface->RemoveElements(mValue.pData, 0, -1); }
 
     ObjectInterface* pObjectInterface;    // 0x00
-    unsigned int eType;                   // 0x08
+    unsigned int Type;                   // 0x08
     union
     {
         void* pData;
@@ -3306,7 +3306,7 @@ public:
         double dValue;
         const char* pString;
     } mValue;                             // 0x10
-    void* pDataAux;                       // 0x18
+    void* DataAux;                       // 0x18
 };
 
 class Movie
@@ -3322,11 +3322,11 @@ using Scaleform::GFx::Value;
 class TESDescription;
 class Component;
 
-class BSString
+class BSStringT_char_1
 {
 public:
-    BSString() : pString(0), sLen(0), sMaxLen(0) { }
-    ~BSString()
+    BSStringT_char_1() : pString(0), sLen(0), sMaxLen(0) { }
+    ~BSStringT_char_1()
     {
         char* pOld = pString;
         if (pOld)
@@ -3345,7 +3345,7 @@ public:
 class TESDescription
 {
 public:
-    void Get(BSString* apString, TESForm* apParent);
+    void Get(BSStringT_char_1* apString, TESForm* apParent);
 
     uint64_t uiState[3];
 };
@@ -3389,7 +3389,7 @@ class BGSConstructibleObject
 public:
     uint64_t uiForm[7];                                             // 0x00
     TESDescription kDescription;                                    // 0x38
-    BSTArray<RequiredItem, BSTArrayHeapAllocator>* pRequiredItems;  // 0x50
+    BSTArray<RequiredItem, BSTArrayHeapAllocator>* pRequiredItemA;  // 0x50
 };
 
 namespace Workshop
@@ -3401,9 +3401,9 @@ class WorkshopMenuNode
 public:
     Keyword* pFilterKeyword;                                        // 0x00
     WorkshopMenuNode* pParent;                                      // 0x08
-    BSTArray<WorkshopMenuNode*, BSTArrayHeapAllocator> ChildrenA;   // 0x10
+    BSTArray<WorkshopMenuNode*, BSTArrayHeapAllocator> ChildA;   // 0x10
     BGSConstructibleObject* pRecipe;                                // 0x28
-    void* pEntryData;                                               // 0x30
+    void* pSourceFormListRecipe;                                               // 0x30
     TESForm* pForm;                                                 // 0x38
 };
 
@@ -3461,10 +3461,10 @@ public:
     struct FXWorkshopMenu
     {
         uint64_t uiState[51];
-        BSGFxShaderFXTarget* pSafetyIcon;      // 0x198
-        BSGFxShaderFXTarget* pFirstIcon;       // 0x1A0
-        BSGFxShaderFXTarget* pSecondIcon;      // 0x1A8
-        BSGFxShaderFXTarget* pAssignedIcon;    // 0x1B0
+        BSGFxShaderFXTarget* ProducesIcons;      // 0x198
+        BSGFxShaderFXTarget* RequiresIcon1;       // 0x1A0
+        BSGFxShaderFXTarget* RequiresIcon2;      // 0x1A8
+        BSGFxShaderFXTarget* AssignmentIcon;    // 0x1B0
     };
 
     void UpdateDisplayName();
@@ -3475,7 +3475,7 @@ protected:
 public:
     uint64_t uiState[4];                 // 0x000
     Value MenuObj;                       // 0x020
-    Scaleform::GFx::Movie* pMovie;       // 0x040
+    Scaleform::GFx::Movie* pUIMovie;       // 0x040
     uint64_t uiState48[126];             // 0x048
     FXWorkshopMenu* pWorkshopMenuBase;   // 0x438
 };
@@ -3514,7 +3514,7 @@ struct LogicGateItems
     int operator()(ObjectRefHandle& arWire, unsigned int auiConnectionType) const;
 
     NiPointer<TESObjectREFR>* pspRef;
-    WorkshopMenu* pMenu;
+    WorkshopMenu* __this;
     Value* pEntryList;
 };
 
@@ -3524,7 +3524,7 @@ struct LogicGateCosts
     int operator()(ObjectRefHandle& arWire, unsigned int auiConnectionType) const;
 
     NiPointer<TESObjectREFR>* pspRef;
-    WorkshopMenu* pMenu;
+    WorkshopMenu* __this;
     bool* pbEnough;
     float* pfOutput;
     Value* pEntryList;
@@ -3544,13 +3544,13 @@ inline int LogicGateItems::operator()(ObjectRefHandle& arWire, unsigned int auiC
                 char acText[260] = "  ";
                 Value kText;
                 Value kEntry;
-                Scaleform_GFx_Movie_CreateObject(pMenu->pMovie, &kEntry, 0, 0, 0);
+                Scaleform_GFx_Movie_CreateObject(__this->pUIMovie, &kEntry, 0, 0, 0);
                 strcpy_s(acText, sizeof(acText), spOther->GetDisplayFullName());
-                UIUtils::CreateManagedString(*pMenu->pMovie, &kText, acText);
+                UIUtils::CreateManagedString(*__this->pUIMovie, &kText, acText);
                 kEntry.SetMember("text", kText);
                 const bool bOn = Workshop::IsPowered(*spOther) && !PowerUtils::ItemInterruptsPower(*spOther);
                 FormatTextBuffer(acText, sizeof(acText), "%s: %s", sIn_uValue_str, bOn ? "1" : "0");
-                UIUtils::CreateManagedString(*pMenu->pMovie, &kText, acText);
+                UIUtils::CreateManagedString(*__this->pUIMovie, &kText, acText);
                 kEntry.SetMember("counts", kText);
                 pEntryList->PushBack(kEntry);
             }
@@ -3573,15 +3573,15 @@ inline int LogicGateCosts::operator()(ObjectRefHandle& arWire, unsigned int auiC
                 char acText[260] = "  ";
                 Value kText;
                 Value kEntry;
-                Scaleform_GFx_Movie_CreateObject(pMenu->pMovie, &kEntry, 0, 0, 0);
+                Scaleform_GFx_Movie_CreateObject(__this->pUIMovie, &kEntry, 0, 0, 0);
                 strcpy_s(acText, sizeof(acText), spOther->GetDisplayFullName());
-                UIUtils::CreateManagedString(*pMenu->pMovie, &kText, acText);
+                UIUtils::CreateManagedString(*__this->pUIMovie, &kText, acText);
                 kEntry.SetMember("text", kText);
                 if (*pbEnough)
                 {
                     *pbEnough = false;
                     FormatTextBuffer(acText, sizeof(acText), "%s: %s", sOut_uValue_str, *pfOutput > 0.0f ? "1" : "0");
-                    UIUtils::CreateManagedString(*pMenu->pMovie, &kText, acText);
+                    UIUtils::CreateManagedString(*__this->pUIMovie, &kText, acText);
                     kEntry.SetMember("counts", kText);
                 }
                 pEntryList->PushBack(kEntry);
@@ -3593,15 +3593,15 @@ inline int LogicGateCosts::operator()(ObjectRefHandle& arWire, unsigned int auiC
 
 struct RequirementVisitor
 {
-    bool* pbScrappable;
-    WorkshopMenu* pMenu;
-    NiPointer<TESObjectREFR>* pspContainer;
-    bool* pbDestroyed;
-    NiPointer<TESObjectREFR>* pspRef;
-    ItemCardType* peCardType;
-    Value* pEntryList;
+    bool* scrappable;
+    WorkshopMenu* __this;
+    NiPointer<TESObjectREFR>* spworkshopsharedcont;
+    bool* bdestroyed;
+    NiPointer<TESObjectREFR>* spref;
+    ItemCardType* cardType;
+    Value* entryList;
 };
-struct PerkVisitor { WorkshopMenu* pMenu; Value* pPerks; };
+struct PerkVisitor { WorkshopMenu* __this; Value* tmpArray; };
 
 
 // A wire attached to a reference, and which of its connections it uses.
@@ -3631,9 +3631,9 @@ public:
     template <class TVisitor>
     __forceinline void ForEachPowerLink(const TVisitor& arVisitor) const
     {
-        kLock.LockForRead();
-        const ExtraPowerLinks* pLinks = static_cast<const ExtraPowerLinks*>(kList.GetExtraData(ExtraPowerLinks::EXTRA_TYPE));
-        kLock.UnlockRead();
+        ExtraRWLock.LockForRead();
+        const ExtraPowerLinks* pLinks = static_cast<const ExtraPowerLinks*>(ExtraData.GetExtraData(ExtraPowerLinks::EXTRA_TYPE));
+        ExtraRWLock.UnlockRead();
         if (pLinks)
         {
             for (const PowerConnection *pLink = pLinks->LinksA.begin(), *pEnd = pLinks->LinksA.end(); pLink != pEnd; ++pLink)
@@ -3649,8 +3649,8 @@ public:
     void ExtraDataList_ForEachPowerLink_lambda_94233652(const LogicGateCosts& arVisitor) const { ForEachPowerLink(arVisitor); }
 
     uint64_t uiRefCount;               // 0x00
-    BaseExtraList kList;               // 0x08
-    mutable BSReadWriteLock kLock;     // 0x20
+    BaseExtraList ExtraData;               // 0x08
+    mutable BSReadWriteLock ExtraRWLock;     // 0x20
 };
 int WorkshopMenu_lambda_2aeb1de8_operator_call(const PerkVisitor* apVisitor, BGSPerk* apPerk);
 // A crafting component, or an item a recipe asks for.
@@ -3706,7 +3706,7 @@ public:
     virtual bool IsInventoryObject() const;
 
     uint64_t uiForm[2];         // 0x08
-    uint16_t uiInGameFlags;     // 0x18
+    uint16_t sInGameFormFlags;     // 0x18
     uint8_t cFormType;          // 0x1A
     uint64_t uiState[15];       // 0x20
     void* pScrapItem;           // 0x98
@@ -3733,37 +3733,37 @@ inline unsigned int WorkshopMenu_lambda_5eb2d4b7_operator_call(const Requirement
 {
     enum { COLOR_ENOUGH = 0xFFFFFF, COLOR_MISSING = 0x888888, FORM_COMPONENT = 8, MAX_NEEDED = 99999, MAX_OWNED = 999999 };
 
-    if (apComponent && auiCount && !(*apVisitor->pbScrappable && apComponent->cFormType == FORM_COMPONENT && !apComponent->pScrapItem))
+    if (apComponent && auiCount && !(*apVisitor->scrappable && apComponent->cFormType == FORM_COMPONENT && !apComponent->pScrapItem))
     {
         Value kEntry;
-        Scaleform_GFx_Movie_CreateObject(apVisitor->pMenu->pMovie, &kEntry, 0, 0, 0);
+        Scaleform_GFx_Movie_CreateObject(apVisitor->__this->pUIMovie, &kEntry, 0, 0, 0);
 
         unsigned int uiOwned = 0;
         if (PlayerCharacter_IsGodMode() || Workshop::FreeBuild())
         {
             uiOwned = 999;
         }
-        else if (*apVisitor->pspContainer)
+        else if (*apVisitor->spworkshopsharedcont)
         {
             if (apComponent->IsInventoryObject())
-                uiOwned = (*apVisitor->pspContainer)->GetInventoryObjectCount(apComponent);
+                uiOwned = (*apVisitor->spworkshopsharedcont)->GetInventoryObjectCount(apComponent);
             if (apComponent->cFormType == FORM_COMPONENT)
-                uiOwned += (*apVisitor->pspContainer)->GetComponentItemCount(apComponent, true);
+                uiOwned += (*apVisitor->spworkshopsharedcont)->GetComponentItemCount(apComponent, true);
         }
 
         unsigned int uiNeeded = auiCount;
-        if (*apVisitor->pbDestroyed)
+        if (*apVisitor->bdestroyed)
             uiNeeded = GetWorkshopComponentCount(true, auiCount);
-        else if (*apVisitor->pbScrappable)
-            uiNeeded = Workshop::AdjustScrapComponentCount(**apVisitor->pspRef, *apComponent, auiCount);
+        else if (*apVisitor->scrappable)
+            uiNeeded = Workshop::AdjustScrapComponentCount(**apVisitor->spref, *apComponent, auiCount);
 
-        if (*apVisitor->peCardType != ICT_SCRAP)
+        if (*apVisitor->cardType != ICT_SCRAP)
         {
             char acText[260] = "  ";
             Value kText;
-            const unsigned int uiNameColor = *apVisitor->pbScrappable || uiOwned >= uiNeeded ? COLOR_ENOUGH : COLOR_MISSING;
+            const unsigned int uiNameColor = *apVisitor->scrappable || uiOwned >= uiNeeded ? COLOR_ENOUGH : COLOR_MISSING;
             FormatTextBuffer(acText, sizeof(acText), "<font color='#%.6X'>%s</font>", uiNameColor, TESFullName_GetFullName_TESForm(apComponent));
-            UIUtils::CreateManagedString(*apVisitor->pMenu->pMovie, &kText, acText);
+            UIUtils::CreateManagedString(*apVisitor->__this->pUIMovie, &kText, acText);
             kEntry.SetMember("text", kText);
             kEntry.SetMember("taggedForSearch", BSTSingletonSDMBase_pinstanceS_FavoritesManager->IsComponentFavorite(apComponent));
 
@@ -3772,15 +3772,15 @@ inline unsigned int WorkshopMenu_lambda_5eb2d4b7_operator_call(const Requirement
             if (uiOwned > MAX_OWNED)
                 uiOwned = MAX_OWNED;
             const unsigned int uiCountColor = uiOwned < uiNeeded ? COLOR_MISSING : COLOR_ENOUGH;
-            if (*apVisitor->pbScrappable)
+            if (*apVisitor->scrappable)
                 FormatTextBuffer(acText, sizeof(acText), "<font color='#%.6X'>%u</font>", COLOR_ENOUGH, uiNeeded);
             else if (uiOwned < 10000)
                 FormatTextBuffer(acText, sizeof(acText), "<font color='#%.6X'>%u/%u</font>", uiCountColor, uiOwned, uiNeeded);
             else
                 FormatTextBuffer(acText, sizeof(acText), "<font color='#%.6X'>%u%s/%u</font>", uiCountColor, uiOwned / 1000, sWorkshopThousandsAbbreviation_uValue_str, uiNeeded);
-            UIUtils::CreateManagedString(*apVisitor->pMenu->pMovie, &kText, acText);
+            UIUtils::CreateManagedString(*apVisitor->__this->pUIMovie, &kText, acText);
             kEntry.SetMember("counts", kText);
-            apVisitor->pEntryList->PushBack(kEntry);
+            apVisitor->entryList->PushBack(kEntry);
         }
     }
     return 1;
@@ -3886,9 +3886,9 @@ void WorkshopMenu::UpdateRequirements(bool abStringingWire)
         {
             NiPointer<TESObjectREFR> spworkshopsharedcont = Workshop::QSharedWorkshopContainer().get();
             RequirementVisitor kVisitor = { &scrappable, this, &spworkshopsharedcont, &bdestroyed, &spref, &cardType, &entryList };
-            if (pRecipe->pRequiredItems)
+            if (pRecipe->pRequiredItemA)
             {
-                const BSTArray<RequiredItem, BSTArrayHeapAllocator>& rItems = *pRecipe->pRequiredItems;
+                const BSTArray<RequiredItem, BSTArrayHeapAllocator>& rItems = *pRecipe->pRequiredItemA;
                 for (const RequiredItem *pItem = rItems.begin(), *pEnd = rItems.end(); pItem != pEnd; ++pItem)
                 {
                     if (!WorkshopMenu_lambda_5eb2d4b7_operator_call(&kVisitor, pItem->pComponent, pItem->uiCount))
@@ -3910,7 +3910,7 @@ void WorkshopMenu::UpdateRequirements(bool abStringingWire)
         MenuObj.Invoke("HideRequirements");
     }
 
-    const bool btempItem = !spref && pNode->ChildrenA.size == 0 && pNode->pForm;
+    const bool btempItem = !spref && pNode->ChildA.size == 0 && pNode->pForm;
     NiPointer<TESObjectREFR> spPreview;
     if (btempItem)
     {
@@ -3923,14 +3923,14 @@ void WorkshopMenu::UpdateRequirements(bool abStringingWire)
     if (spref)
     {
         Value obj;
-        Scaleform_GFx_Movie_CreateObject(pMovie, &obj, 0, 0, 0);
+        Scaleform_GFx_Movie_CreateObject(pUIMovie, &obj, 0, 0, 0);
 
         bool bAssigned = false;
         if (AsActor(spref) && !Workshop::IsTurret(spref) && !Workshop::IsMannequin(spref) && !spref->IsDead(true))
         {
             const Workshop::AssignmentCategory eCategory = Workshop::GetAssignmentCategoryForActor(*spref);
             obj.SetMember("assignedTo", Workshop_ppAssignmentIconFrameNames[static_cast<unsigned int>(eCategory)]);
-            pWorkshopMenuBase->pAssignedIcon->SetToHUDColor(eCategory == Workshop::AC_NONE);
+            pWorkshopMenuBase->AssignmentIcon->SetToHUDColor(eCategory == Workshop::AC_NONE);
             bAssigned = true;
         }
 
@@ -3966,20 +3966,20 @@ void WorkshopMenu::UpdateRequirements(bool abStringingWire)
             const bool bWorkerWarning = !btempItem && !Workshop::QNewItemMode() && !HasAssignedWorker(*spref);
             if (bPowerRequired)
             {
-                pWorkshopMenuBase->pFirstIcon->SetToHUDColor(bPowerWarning);
+                pWorkshopMenuBase->RequiresIcon1->SetToHUDColor(bPowerWarning);
                 if (bRequiresWorker)
-                    pWorkshopMenuBase->pSecondIcon->SetToHUDColor(bWorkerWarning);
+                    pWorkshopMenuBase->RequiresIcon2->SetToHUDColor(bWorkerWarning);
             }
             else if (bRequiresWorker)
             {
-                pWorkshopMenuBase->pFirstIcon->SetToHUDColor(bWorkerWarning);
+                pWorkshopMenuBase->RequiresIcon1->SetToHUDColor(bWorkerWarning);
             }
         }
         else
         {
             MenuObj.Invoke("HideIconCard");
         }
-        pWorkshopMenuBase->pSafetyIcon->SetToHUDColor(fSafety < 0.0f);
+        pWorkshopMenuBase->ProducesIcons->SetToHUDColor(fSafety < 0.0f);
     }
     else
     {
@@ -3993,7 +3993,7 @@ void WorkshopMenu::UpdateRequirements(bool abStringingWire)
         BSScrapArray<BGSPerk*> perksA;
         nsWorkshopMenu::CollectPerksFromRecipe(*pRecipe, perksA);
         Value tmpArray;
-        pMovie->CreateArray(&tmpArray);
+        pUIMovie->CreateArray(&tmpArray);
         PerkVisitor kVisitor = { this, &tmpArray };
         for (BSScrapArray<BGSPerk*>::iterator first = perksA.begin(), last = perksA.end(); first != last; ++first)
         {
@@ -4002,7 +4002,7 @@ void WorkshopMenu::UpdateRequirements(bool abStringingWire)
         }
         MenuObj.SetMember("perkData", tmpArray);
 
-        BSString tmpString;
+        BSStringT_char_1 tmpString;
         pRecipe->kDescription.Get(&tmpString, 0);
         descriptionText.SetString(tmpString.QString());
         MenuObj.SetMember("descriptionText", descriptionText);
@@ -4129,14 +4129,14 @@ public:
     void SetItemCount(uint32_t count);
 
     uint8_t pad000[0x20];  // src: reasoned (the menu object starts at +0x20)
-    Scaleform::GFx::Value menuObj;
+    Scaleform::GFx::Value MenuObj;
 };
 
 // Tells the menu movie how many items to show.  src: modding community (Buffout 4 PDB)
 void WorkshopMenu::SetItemCount(uint32_t auiCount)
 {
     Scaleform::GFx::Value args(auiCount);
-    menuObj.Invoke("SetItemCount", 0, &args, 1);
+    MenuObj.Invoke("SetItemCount", 0, &args, 1);
 }
 }   // namespace ns_WorkshopMenu_SetItemCount
 
@@ -4245,25 +4245,25 @@ public:
         void ObjectRelease(Value* value, void* object);
     };
 
-    Value(bool value) : objectInterface(nullptr), type(kBoolean) { data.boolean = value; }
-    Value(int value) : objectInterface(nullptr), type(kInt) { data.integer = value; }
-    Value(unsigned int value) : objectInterface(nullptr), type(kUInt) { data.unsignedInteger = value; }
-    Value(double value) : objectInterface(nullptr), type(kNumber) { data.number = value; }
+    Value(bool value) : pObjectInterface(nullptr), Type(kBoolean) { mValue.boolean = value; }
+    Value(int value) : pObjectInterface(nullptr), Type(kInt) { mValue.integer = value; }
+    Value(unsigned int value) : pObjectInterface(nullptr), Type(kUInt) { mValue.unsignedInteger = value; }
+    Value(double value) : pObjectInterface(nullptr), Type(kNumber) { mValue.number = value; }
 
     ~Value()
     {
         if (IsManagedValue()) {
-            objectInterface->ObjectRelease(this, data.object);
+            pObjectInterface->ObjectRelease(this, mValue.object);
         }
     }
 
     bool SetMember(const char* name, const Value& value) const
     {
-        return objectInterface->SetMember(data.object, name, value, (type & kTypeMask) == kDisplayObject);
+        return pObjectInterface->SetMember(mValue.object, name, value, (Type & kTypeMask) == kDisplayObject);
     }
 
 private:
-    bool IsManagedValue() const { return (type & kManagedFlag) != 0; }
+    bool IsManagedValue() const { return (Type & kManagedFlag) != 0; }
 
     enum ValueType
     {
@@ -4276,8 +4276,8 @@ private:
         kManagedFlag = 0x40
     };
 
-    ObjectInterface* objectInterface;
-    ValueType type;
+    ObjectInterface* pObjectInterface;
+    ValueType Type;
     union
     {
         bool boolean;
@@ -4285,8 +4285,8 @@ private:
         unsigned int unsignedInteger;
         double number;
         void* object;
-    } data;
-    void* dataAux;
+    } mValue;
+    void* DataAux;
 };
 }
 }
@@ -4583,7 +4583,7 @@ class NiNode : public NiAVObject
 {
 public:
     uint64_t unk08[36];
-    NiAVObject** pChildren;
+    NiAVObject** m_kChildren_m_pBase;
 };
 
 class BSGeometry : public NiAVObject
@@ -4618,7 +4618,7 @@ void WorkshopMenuGeometry::SetGeometryAlpha(const char* apName, float afAlpha)
     NiAVObject* pobj = pGlass->GetObjectByName(BSFixedString(apName));
     if (pobj)
     {
-        BSGeometry* pGeom = pobj->IsNode() ? pobj->IsNode()->pChildren[0]->IsGeometry() : pobj->IsGeometry();
+        BSGeometry* pGeom = pobj->IsNode() ? pobj->IsNode()->m_kChildren_m_pBase[0]->IsGeometry() : pobj->IsGeometry();
         if (pGeom)
         {
             BSEffectShaderProperty* psp = dynamic_cast<BSEffectShaderProperty*>(pGeom->pShaderProperty);
@@ -4928,24 +4928,24 @@ public:
         bool bHidden;
     };
     Data data;
-    TESConditionItem* pConditions;          // TESCondition, layout not needed
-    Private::BSTArray<void*> perkEntries;  // BGSPerkEntry*
+    TESConditionItem* PerkConditions;          // TESCondition, layout not needed
+    Private::BSTArray<void*> PerkEntries;  // BGSPerkEntry*
     BGSPerk* pNextPerk;
     BGSSoundDescriptorForm* pSound;               // BGSSoundDescriptorForm*
-    BSFixedStringCS strSWFFile;
+    BSFixedStringCS SWFFile;
 };
 
 class WorkshopMenu
 {
 public:
     char pad00[0x40];
-    Scaleform::Ptr<Scaleform::GFx::Movie> uiMovie;
+    Scaleform::Ptr<Scaleform::GFx::Movie> pUIMovie;
 };
 
 struct lambda_2aeb1de86f17743bd64d1ff2035c6686
 {
     WorkshopMenu* __this;
-    Scaleform::GFx::Value* perkArray;
+    Scaleform::GFx::Value* tmpArray;
     BSContainer::ForEachResult operator()(BGSPerk* apPerk) const;
 };
 
@@ -4953,7 +4953,7 @@ struct lambda_2aeb1de86f17743bd64d1ff2035c6686
 BSContainer::ForEachResult lambda_2aeb1de86f17743bd64d1ff2035c6686::operator()(BGSPerk* apPerk) const
 {
     Scaleform::GFx::Value tmpVal;
-    Scaleform_GFx_Movie_CreateObject(__this->uiMovie.GetPtr(), &tmpVal, 0, 0, 0);
+    Scaleform_GFx_Movie_CreateObject(__this->pUIMovie.GetPtr(), &tmpVal, 0, 0, 0);
     Scaleform::GFx::Value perkInfo;
 
     BGSPerk* pFirstRank = 0;
@@ -4972,13 +4972,13 @@ BSContainer::ForEachResult lambda_2aeb1de86f17743bd64d1ff2035c6686::operator()(B
         tmpVal.SetMember("perkName", perkInfo);
         tmpVal.SetMember("perkLocked", Scaleform::GFx::Value(pPlayer_2->GetPerkRank(apPerk) == 0));
         tmpVal.SetMember("perkID", Scaleform::GFx::Value(static_cast<int>(pFirstRank->iFormID)));
-        tmpVal.SetMember("swfName", Scaleform::GFx::Value(apPerk->strSWFFile.QString()));
+        tmpVal.SetMember("swfName", Scaleform::GFx::Value(apPerk->SWFFile.QString()));
 
         int iRank = 1;
         for (BGSPerk* pPerk = pFirstRank; pPerk && pPerk->pNextPerk && pPerk != apPerk; pPerk = pPerk->pNextPerk)
             ++iRank;
         tmpVal.SetMember("perkRank", Scaleform::GFx::Value(iRank));
-        perkArray->PushBack(tmpVal);
+        tmpArray->PushBack(tmpVal);
     }
     return BSContainer::Continue;
 }
@@ -5009,13 +5009,13 @@ private:
     BSReadWriteLock* lock;
 };
 
-class Handle
+class BSPointerHandle_TESObjectREFR
 {
 public:
-    Handle() {}
-    Handle(const Handle& other) : handle(other.handle) {}
+    BSPointerHandle_TESObjectREFR() {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& other) : iBits(other.iBits) {}
 
-    uint32_t handle;
+    uint32_t iBits;
 };
 
 
@@ -5045,20 +5045,20 @@ struct ExtraDataList
 {
     uint8_t unknown000[0x8];
     BaseExtraList ExtraData;
-    BSReadWriteLock lock;
+    BSReadWriteLock ExtraRWLock;
 };
 
-extern Handle BSUntypedPointerHandle_21_5_hNull;   // the null handle
+extern BSPointerHandle_TESObjectREFR BSUntypedPointerHandle_21_5_hNull;   // the null handle
 Item* BaseExtraList_GetExtraData(BaseExtraList* items, uint8_t kind);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);               // the form with an id
-Handle* TESObjectREFR_GetHandle(TESForm* form, Handle* handle);  // the form's handle
-uint32_t WorkshopMenu_lambda_94233652_operator_call(Visitor* visitor, Handle* handle, uint32_t value);
+BSPointerHandle_TESObjectREFR* TESObjectREFR_GetHandle(TESForm* form, BSPointerHandle_TESObjectREFR* handle);  // the form's handle
+uint32_t WorkshopMenu_lambda_94233652_operator_call(Visitor* visitor, BSPointerHandle_TESObjectREFR* handle, uint32_t value);
 
 void ExtraDataList_ForEachPowerLink_lambda_94233652(ExtraDataList* owner, Visitor* arFunc)
 {
     Item* item;
     {
-        ReadLock guard(&owner->lock);
+        ReadLock guard(&owner->ExtraRWLock);
         item = BaseExtraList_GetExtraData(&owner->ExtraData, EXTRA_POWER_LINKS);
     }
     if (item)
@@ -5066,8 +5066,8 @@ void ExtraDataList_ForEachPowerLink_lambda_94233652(ExtraDataList* owner, Visito
         for (FormEntry& entry : item->entries)
         {
             TESForm* form = TESForm_GetFormByNumericID(entry.formID);
-            Handle temporary;
-            Handle handle = form ? Handle(*TESObjectREFR_GetHandle(form, &temporary)) : Handle(BSUntypedPointerHandle_21_5_hNull);
+            BSPointerHandle_TESObjectREFR temporary;
+            BSPointerHandle_TESObjectREFR handle = form ? BSPointerHandle_TESObjectREFR(*TESObjectREFR_GetHandle(form, &temporary)) : BSPointerHandle_TESObjectREFR(BSUntypedPointerHandle_21_5_hNull);
             if (WorkshopMenu_lambda_94233652_operator_call(arFunc, &handle, entry.value) != 1)
                 break;
         }
@@ -5100,13 +5100,13 @@ private:
     BSReadWriteLock* lock;
 };
 
-class Handle
+class BSPointerHandle_TESObjectREFR
 {
 public:
-    Handle() {}
-    Handle(const Handle& other) : handle(other.handle) {}
+    BSPointerHandle_TESObjectREFR() {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& other) : iBits(other.iBits) {}
 
-    uint32_t handle;
+    uint32_t iBits;
 };
 
 
@@ -5136,20 +5136,20 @@ struct ExtraDataList
 {
     uint8_t unknown000[0x8];
     BaseExtraList ExtraData;
-    BSReadWriteLock lock;
+    BSReadWriteLock ExtraRWLock;
 };
 
-extern Handle BSUntypedPointerHandle_21_5_hNull;   // the null handle
+extern BSPointerHandle_TESObjectREFR BSUntypedPointerHandle_21_5_hNull;   // the null handle
 Item* BaseExtraList_GetExtraData(BaseExtraList* items, uint8_t kind);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);               // the form with an id
-Handle* TESObjectREFR_GetHandle(TESForm* form, Handle* handle);  // the form's handle
-uint32_t WorkshopMenu_lambda_9946887a_operator_call(Visitor* visitor, Handle* handle, uint32_t value);
+BSPointerHandle_TESObjectREFR* TESObjectREFR_GetHandle(TESForm* form, BSPointerHandle_TESObjectREFR* handle);  // the form's handle
+uint32_t WorkshopMenu_lambda_9946887a_operator_call(Visitor* visitor, BSPointerHandle_TESObjectREFR* handle, uint32_t value);
 
 void ExtraDataList_ForEachPowerLink_lambda_9946887a(ExtraDataList* owner, Visitor* arFunc)
 {
     Item* item;
     {
-        ReadLock guard(&owner->lock);
+        ReadLock guard(&owner->ExtraRWLock);
         item = BaseExtraList_GetExtraData(&owner->ExtraData, EXTRA_POWER_LINKS);
     }
     if (item)
@@ -5157,8 +5157,8 @@ void ExtraDataList_ForEachPowerLink_lambda_9946887a(ExtraDataList* owner, Visito
         for (FormEntry& entry : item->entries)
         {
             TESForm* form = TESForm_GetFormByNumericID(entry.formID);
-            Handle temporary;
-            Handle handle = form ? Handle(*TESObjectREFR_GetHandle(form, &temporary)) : Handle(BSUntypedPointerHandle_21_5_hNull);
+            BSPointerHandle_TESObjectREFR temporary;
+            BSPointerHandle_TESObjectREFR handle = form ? BSPointerHandle_TESObjectREFR(*TESObjectREFR_GetHandle(form, &temporary)) : BSPointerHandle_TESObjectREFR(BSUntypedPointerHandle_21_5_hNull);
             if (WorkshopMenu_lambda_9946887a_operator_call(arFunc, &handle, entry.value) != 1)
                 break;
         }

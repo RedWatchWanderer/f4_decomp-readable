@@ -74,12 +74,12 @@ struct hkFourTransposedPointsf
 struct hkTransformf
 {
     uint8_t unk000[0x30];
-    __declspec(align(16)) float position[4];
+    __declspec(align(16)) float m_translation[4];
 };
 
 void hkFourTransposedPointsf_setTransformedInversePos(hkFourTransposedPointsf* object, hkTransformf* m, const hkFourTransposedPointsf& v)
 {
-    __m128 origin = *(__m128*)m->position;
+    __m128 origin = *(__m128*)m->m_translation;
     __m128 a = _mm_shuffle_ps(origin, origin, 0);
     __m128 b = _mm_shuffle_ps(origin, origin, 0x55);
     __m128 c = _mm_shuffle_ps(origin, origin, 0xaa);
@@ -285,12 +285,12 @@ struct hkFourTransposedPointsf
 struct Actor
 {
     uint8_t unk000[0x30];
-    __declspec(align(16)) float position[4];
+    __declspec(align(16)) float m_translation[4];
 };
 
 void hkFourTransposedPointsf_setTransformedInversePos_2(hkFourTransposedPointsf* object, Actor* m, const hkFourTransposedPointsf& v)
 {
-    __m128 origin = *(__m128*)m->position;
+    __m128 origin = *(__m128*)m->m_translation;
     __m128 a = _mm_shuffle_ps(origin, origin, 0);
     __m128 b = _mm_shuffle_ps(origin, origin, 0x55);
     __m128 c = _mm_shuffle_ps(origin, origin, 0xaa);

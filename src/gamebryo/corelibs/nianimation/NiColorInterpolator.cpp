@@ -130,15 +130,15 @@ public:
     void NiColorInterpolator_LoadBinary(NiStream& stream);
 
     unsigned char unknown010[0x8];
-    NiColorA value;
-    NiPointer<NiColorData> data;
+    NiColorA m_kColorValue;
+    NiPointer<NiColorData> m_spColorData;
 };
 
 void NiColorInterpolator::NiColorInterpolator_LoadBinary(NiStream& kStream)
 {
     NiKeyBasedInterpolator::NiKeyBasedInterpolator_LoadBinary(kStream);
-    value.NiColorA_LoadBinary(kStream);
-    data = static_cast<NiColorData*>(kStream.NiStream_ResolveLinkID());
+    m_kColorValue.NiColorA_LoadBinary(kStream);
+    m_spColorData = static_cast<NiColorData*>(kStream.NiStream_ResolveLinkID());
 }
 }   // namespace ns_NiColorInterpolator_LoadBinary
 
@@ -180,15 +180,15 @@ public:
     bool NiColorInterpolator_RegisterStreamables(NiStream& stream);
 
     unsigned char unknown010[0x18];
-    NiColorData* data;
+    NiColorData* m_spColorData;
 };
 
 bool NiColorInterpolator::NiColorInterpolator_RegisterStreamables(NiStream& kStream)
 {
     if (!NiKeyBasedInterpolator::NiKeyBasedInterpolator_RegisterStreamables(kStream))
         return false;
-    if (data)
-        data->RegisterStreamables(kStream);
+    if (m_spColorData)
+        m_spColorData->RegisterStreamables(kStream);
     return true;
 }
 }   // namespace ns_NiColorInterpolator_RegisterStreamables
@@ -238,15 +238,15 @@ public:
     void NiColorInterpolator_SaveBinary(NiStream& stream);
 
     unsigned char unknown010[0x8];
-    NiColorA value;
-    NiColorData* data;
+    NiColorA m_kColorValue;
+    NiColorData* m_spColorData;
 };
 
 void NiColorInterpolator::NiColorInterpolator_SaveBinary(NiStream& kStream)
 {
     NiKeyBasedInterpolator::NiKeyBasedInterpolator_SaveBinary(kStream);
-    value.NiColorA_SaveBinary(kStream);
-    kStream.SaveLinkID(data);
+    m_kColorValue.NiColorA_SaveBinary(kStream);
+    kStream.SaveLinkID(m_spColorData);
 }
 }   // namespace ns_NiColorInterpolator_SaveBinary
 
@@ -393,9 +393,9 @@ struct NiColorSource {
 struct NiColorInterpolator {
     void* vtable;           // 0x00
     uint8_t base[0x10];     // 0x08
-    uint32_t keys[4];       // 0x18
-    uint64_t z28;           // 0x28
-    uint32_t z30;           // 0x30
+    uint32_t m_kColorValue[4];       // 0x18
+    uint64_t m_spColorData;           // 0x28
+    uint32_t m_uiLastIdx;           // 0x30
 };
 
 // Constructs a color interpolator from a source descriptor.  src: RTTI
@@ -404,12 +404,12 @@ void* NiColorInterpolatorCtor(NiColorInterpolator* self, NiColorSource* kPoseVal
     NiColorInterpolator* obj = self;
     NiKeyBasedInterpolator_ctor(self, kPoseValue);
     obj->vtable = &NiColorInterpolator_vftable;
-    obj->keys[0] = kPoseValue->keys[0];
-    obj->keys[1] = kPoseValue->keys[1];
-    obj->keys[2] = kPoseValue->keys[2];
-    obj->keys[3] = kPoseValue->keys[3];
-    obj->z28 = 0;
-    obj->z30 = 0;
+    obj->m_kColorValue[0] = kPoseValue->keys[0];
+    obj->m_kColorValue[1] = kPoseValue->keys[1];
+    obj->m_kColorValue[2] = kPoseValue->keys[2];
+    obj->m_kColorValue[3] = kPoseValue->keys[3];
+    obj->m_spColorData = 0;
+    obj->m_uiLastIdx = 0;
     return self;
 }
 }   // namespace ns_NiColorInterpolator_ctor_NiColorA
@@ -482,10 +482,10 @@ namespace ns_NiColorInterpolator_GetKeyCount {
 class NiColorData : public NiObject
 {
 public:
-    uint32_t numKeys;
+    uint32_t m_uiNumKeys;
     unsigned char unknown014[0x4];
-    NiColorKey* keys;
-    uint32_t interpolation;
+    NiColorKey* m_pkKeys;
+    uint32_t m_eType;
 };
 
 // src: RTTI (NiColorInterpolator); the data field as the NIF format names it (src: nif.xml (NifTools)).
@@ -495,14 +495,14 @@ public:
     uint32_t NiColorInterpolator_GetKeyCount(uint16_t channel) const;
 
     unsigned char unknown010[0x18];
-    NiColorData* data;
+    NiColorData* m_spColorData;
 };
 
 uint32_t NiColorInterpolator::NiColorInterpolator_GetKeyCount(uint16_t usChannel) const
 {
-    if (data == NULL)
+    if (m_spColorData == NULL)
         return 0;
-    return data->numKeys;
+    return m_spColorData->m_uiNumKeys;
 }
 }   // namespace ns_NiColorInterpolator_GetKeyCount
 
@@ -518,11 +518,11 @@ namespace ns_NiColorInterpolator_GetKeyType {
 class NiColorData : public NiObject
 {
 public:
-    uint32_t numKeys;
+    uint32_t m_uiNumKeys;
     unsigned char unknown014[0x4];
-    NiColorKey* keys;
-    uint32_t interpolation;
-    uint8_t keySize;
+    NiColorKey* m_pkKeys;
+    uint32_t m_eType;
+    uint8_t m_ucKeySize;
 };
 
 // src: RTTI (NiColorInterpolator); the data field as the NIF format names it (NifTools nif.xml).
@@ -532,14 +532,14 @@ public:
     uint32_t NiColorInterpolator_GetKeyType(uint16_t channel) const;
 
     unsigned char unknown010[0x18];
-    NiColorData* data;
+    NiColorData* m_spColorData;
 };
 
 uint32_t NiColorInterpolator::NiColorInterpolator_GetKeyType(uint16_t usChannel) const
 {
-    if (data == NULL)
+    if (m_spColorData == NULL)
         return NiAnimationKey::NOINTERP;
-    return data->interpolation;
+    return m_spColorData->m_eType;
 }
 }   // namespace ns_NiColorInterpolator_GetKeyType
 
@@ -562,10 +562,10 @@ namespace ns_NiColorInterpolator_GetKeyArray {
 class NiColorData : public NiObject
 {
 public:
-    uint32_t numKeys;
+    uint32_t m_uiNumKeys;
     unsigned char unknown014[0x4];
-    NiColorKey* keys;
-    uint32_t interpolation;
+    NiColorKey* m_pkKeys;
+    uint32_t m_eType;
 };
 
 // src: RTTI (NiColorInterpolator); the data field as the NIF format names it (src: nif.xml (NifTools)).
@@ -575,14 +575,14 @@ public:
     void* NiColorInterpolator_GetKeyArray(uint16_t channel) const;
 
     unsigned char unknown010[0x18];
-    NiColorData* data;
+    NiColorData* m_spColorData;
 };
 
 void* NiColorInterpolator::NiColorInterpolator_GetKeyArray(uint16_t usChannel) const
 {
-    if (data == NULL)
+    if (m_spColorData == NULL)
         return NULL;
-    return data->keys;
+    return m_spColorData->m_pkKeys;
 }
 }   // namespace ns_NiColorInterpolator_GetKeyArray
 
@@ -598,11 +598,11 @@ namespace ns_NiColorInterpolator_GetKeyStride {
 class NiColorData : public NiObject
 {
 public:
-    uint32_t numKeys;
+    uint32_t m_uiNumKeys;
     unsigned char unknown014[0x4];
-    NiColorKey* keys;
-    uint32_t interpolation;
-    uint8_t keySize;
+    NiColorKey* m_pkKeys;
+    uint32_t m_eType;
+    uint8_t m_ucKeySize;
 };
 
 // src: RTTI (NiColorInterpolator); the data field as the NIF format names it (NifTools nif.xml).
@@ -612,14 +612,14 @@ public:
     uint8_t NiColorInterpolator_GetKeyStride(uint16_t channel) const;
 
     unsigned char unknown010[0x18];
-    NiColorData* data;
+    NiColorData* m_spColorData;
 };
 
 uint8_t NiColorInterpolator::NiColorInterpolator_GetKeyStride(uint16_t usChannel) const
 {
-    if (data == NULL)
+    if (m_spColorData == NULL)
         return 0;
-    return data->keySize;
+    return m_spColorData->m_ucKeySize;
 }
 }   // namespace ns_NiColorInterpolator_GetKeyStride
 
@@ -643,13 +643,13 @@ public:
     void NiColorInterpolator_GuaranteeTimeRange(float start, float end);
 
     unsigned char unknown010[0x18];
-    NiColorData* data;
+    NiColorData* m_spColorData;
 };
 
 void NiColorInterpolator::NiColorInterpolator_GuaranteeTimeRange(float fStartTime, float fEndTime)
 {
-    if (data)
-        NiColorData_GuaranteeKeysAtStartAndEnd(data, fStartTime, fEndTime);
+    if (m_spColorData)
+        NiColorData_GuaranteeKeysAtStartAndEnd(m_spColorData, fStartTime, fEndTime);
 }
 }   // namespace ns_NiColorInterpolator_GuaranteeTimeRange
 
@@ -669,7 +669,7 @@ namespace ns_NiColorInterpolator_dtor {
 struct NiColorData {
     virtual void reserveSlot() {}
     virtual void DeleteThis() {}
-    volatile long refCount;  // offset 8: vptr(8) then refCount(8)
+    volatile long m_uiRefCount;  // offset 8: vptr(8) then refCount(8)
 };
 
 // The owning object stores the ref-counted pointer at offset 0x28.
@@ -683,7 +683,7 @@ extern "C" void NiKeyBasedInterpolator_dtor(void* owner);
 void NiColorInterpolator_dtor(NiColorInterpolator* self)
 {
     NiColorData* ref = self->m_spColorData;
-    if (ref != nullptr && _InterlockedDecrement(&ref->refCount) == 0) {
+    if (ref != nullptr && _InterlockedDecrement(&ref->m_uiRefCount) == 0) {
         ref->DeleteThis();
     }
     NiKeyBasedInterpolator_dtor(self);
@@ -697,26 +697,26 @@ void NiColorInterpolator_dtor(NiColorInterpolator* self)
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiColorData_operator_assign_NiColorInterpolator(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -742,25 +742,25 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    volatile long refCount;  // 08
+    volatile long m_uiRefCount;  // 08
 };
 
 // src: RTTI (.?AVNiColorInterpolator@@); the reference it holds at +0x28
-struct NiColorInterpolatorDtorView {
+struct NiColorInterpolator {
     void* vtable;
     void* unk08;
     void* unk10;
     void* unk18;
     void* unk20;
-    NiRefObject* member;  // 28
+    NiRefObject* m_spColorData;  // 28
 };
 
 // src: RTTI (slot 0 of NiColorInterpolator's vtable: its scalar deleting destructor, written out). Releases the reference at
 // +0x28 (an NiPointer), runs NiKeyBasedInterpolator's destructor, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(NiColorInterpolatorDtorView* object, unsigned int flags)
+void* ScalarDeletingDestructor(NiColorInterpolator* object, unsigned int flags)
 {
-    NiRefObject* member = object->member;
-    if (member && _InterlockedDecrement(&member->refCount) == 0) {
+    NiRefObject* member = object->m_spColorData;
+    if (member && _InterlockedDecrement(&member->m_uiRefCount) == 0) {
         member->DeleteThis();
     }
     NiKeyBasedInterpolator_dtor(reinterpret_cast<NiKeyBasedInterpolator*>(object));
@@ -793,22 +793,22 @@ const NiRTTI* NiColorInterpolator::GetRTTI() const
 // @f4 0x141c1f760  gamebryo/corelibs/nianimation/NiColorInterpolator.inl:22
 struct RefObject_141c1f760 {
     void* vtable;
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct RefHolder_141c1f760 {
     uint8_t unk00[0x28];
-    RefObject_141c1f760* object;
+    RefObject_141c1f760* m_spColorData;
 };
 
 void NiColorInterpolator_SetColorData(RefHolder_141c1f760* holder, RefObject_141c1f760* pkColorData)
 {
-    RefObject_141c1f760* previous = holder->object;
+    RefObject_141c1f760* previous = holder->m_spColorData;
     if (previous != pkColorData) {
         if (pkColorData != 0)
-            _InterlockedIncrement(&pkColorData->refCount);
+            _InterlockedIncrement(&pkColorData->m_uiRefCount);
 
-        holder->object = pkColorData;
+        holder->m_spColorData = pkColorData;
 
         if (previous != 0) {
             ((NiRefObject *)previous)->DecRefCount();

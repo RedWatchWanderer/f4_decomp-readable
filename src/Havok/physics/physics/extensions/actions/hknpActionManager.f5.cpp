@@ -87,8 +87,8 @@ class hknpActionManager {
 public:
     hkUint8 m_pad0[0x18];
     hkArray<hkRefPtr<hknpAction> > m_actions;
-    hkBitFieldBase<hkBitFieldStorage<hkArray<hkUint32> > > m_bodyFlags;
-    hkSignal1<hknpAction*> m_actionAddedSignal;
+    hkBitFieldBase<hkBitFieldStorage<hkArray<hkUint32> > > m_bodies;
+    hkSignal1<hknpAction*> m_signals_m_actionAdded;
 
     hkResult addAction(hknpAction* action);
 };
@@ -105,17 +105,17 @@ hkResult hknpActionManager::addAction(hknpAction* action) {
             bodyIds.append(bodyIdsBegin, numBodies);
             hkAlgorithm::quickSort(bodyIds.begin(), numBodies);
             hkUint32 maxId = bodyIds[numBodies - 1].m_serialAndIndex;
-            if (maxId >= (hkUint32)m_bodyFlags.m_storage.m_numBits) {
-                m_bodyFlags.setSizeAndFill(0, (int)maxId + 1, 0);
+            if (maxId >= (hkUint32)m_bodies.m_storage.m_numBits) {
+                m_bodies.setSizeAndFill(0, (int)maxId + 1, 0);
             }
             for (int i = 0; i < numBodies; ++i) {
-                m_bodyFlags.set((int)bodyIds[i].m_serialAndIndex);
+                m_bodies.set((int)bodyIds[i].m_serialAndIndex);
             }
         }
 
         m_actions.pushBack(action);
         action->onAdded(this);
-        m_actionAddedSignal.fire(action);
+        m_signals_m_actionAdded.fire(action);
         return HK_SUCCESS;
     }
     return HK_FAILURE;

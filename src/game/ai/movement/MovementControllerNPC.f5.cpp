@@ -37,12 +37,12 @@ public:
   ~ChunkQueue();
 };
 struct ActiveSyncInfo {
-  ChunkQueue otherSyncInfo;
-  float currentAnimTime, animSpeedMult, totalAnimTime;
+  ChunkQueue SyncPointA;
+  float fCurrentTime, fTimeMultiplier, fDuration;
   ActiveSyncInfo() {
-    currentAnimTime = 0.0f;
-    animSpeedMult = 1.0f;
-    totalAnimTime = -1.0f;
+    fCurrentTime = 0.0f;
+    fTimeMultiplier = 1.0f;
+    fDuration = -1.0f;
   }
 };
 extern bool AnimationSystemUtils_GetActiveSyncInfo(const IAnimationGraphManagerHolder &arHolder,

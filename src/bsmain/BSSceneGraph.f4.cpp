@@ -123,8 +123,8 @@ public:
     NiTransform m_kPreviousWorld;    // 0xC0
     NiCollisionObject* m_spCollisionObject;       // 0x100
     NiTFlags<uint64_t, NiAVObject> m_uFlags;   // 0x108
-    uint64_t m_uiUserData;           // 0x110
-    float m_fFadeAmount;             // 0x118
+    uint64_t uiUserData;           // 0x110
+    float fFadeAmount;             // 0x118
 };
 
 class NiNode : public NiAVObject

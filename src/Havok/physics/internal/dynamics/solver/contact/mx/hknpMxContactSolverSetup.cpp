@@ -538,7 +538,7 @@ struct hknpContactFrictionJacobian
 };
 
 // src: PDB 1.10.155 (class, members and size)
-struct hknpMxContactJacobian
+struct hknpMxContactJacobianBase_1
 {
     hknpContactJacobianTypes::HeaderData m_manifoldData[1];
     unsigned char m_disableNegImpulseClip;
@@ -556,11 +556,11 @@ struct hknpMxContactJacobian
 };
 
 template <int N>
-void hknpContactSolverSetup_buildFrictionJacobian(const hknpSolverInfo& solverInfo, const hknpManifoldCollisionCache* cdCacheForFrictionAndRestitutionOnly, const hknpManifold* manifold, char* manifoldCacheBuffer, const hknpMxContactSolverSetup::BuildConfig& buildConfig, hknpMxContactJacobian* __restrict mxJacobian, hknpMxContactJacobian* mxJacobianOnPpu, int indexOfManifoldInJacobian, const hknpMotion& motionA, const hknpMotion& motionB, const hkVector4f& avgPosition, const hkVector4f& avgNormalInWorld, const hkSimdFloat32& contactRadius, const hkSimdFloat32& previousNormalImpulse);
+void hknpContactSolverSetup_buildFrictionJacobian(const hknpSolverInfo& solverInfo, const hknpManifoldCollisionCache* cdCacheForFrictionAndRestitutionOnly, const hknpManifold* manifold, char* manifoldCacheBuffer, const hknpMxContactSolverSetup::BuildConfig& buildConfig, hknpMxContactJacobianBase_1* __restrict mxJacobian, hknpMxContactJacobianBase_1* mxJacobianOnPpu, int indexOfManifoldInJacobian, const hknpMotion& motionA, const hknpMotion& motionB, const hkVector4f& avgPosition, const hkVector4f& avgNormalInWorld, const hkSimdFloat32& contactRadius, const hkSimdFloat32& previousNormalImpulse);
 
 // src: PC_PDB_2019 0x14191f9e0
 template <>
-void hknpContactSolverSetup_buildFrictionJacobian<1>(const hknpSolverInfo& solverInfo, const hknpManifoldCollisionCache* cdCacheForFrictionAndRestitutionOnly, const hknpManifold* manifold, char* manifoldCacheBuffer, const hknpMxContactSolverSetup::BuildConfig& buildConfig, hknpMxContactJacobian* __restrict mxJacobian, hknpMxContactJacobian* mxJacobianOnPpu, int indexOfManifoldInJacobian, const hknpMotion& motionA, const hknpMotion& motionB, const hkVector4f& avgPosition, const hkVector4f& avgNormalInWorld, const hkSimdFloat32& contactRadius, const hkSimdFloat32& previousNormalImpulse)
+void hknpContactSolverSetup_buildFrictionJacobian<1>(const hknpSolverInfo& solverInfo, const hknpManifoldCollisionCache* cdCacheForFrictionAndRestitutionOnly, const hknpManifold* manifold, char* manifoldCacheBuffer, const hknpMxContactSolverSetup::BuildConfig& buildConfig, hknpMxContactJacobianBase_1* __restrict mxJacobian, hknpMxContactJacobianBase_1* mxJacobianOnPpu, int indexOfManifoldInJacobian, const hknpMotion& motionA, const hknpMotion& motionB, const hkVector4f& avgPosition, const hkVector4f& avgNormalInWorld, const hkSimdFloat32& contactRadius, const hkSimdFloat32& previousNormalImpulse)
 {
     hknpContactFrictionJacobian* frictionJac = &mxJacobian->m_friction[0];
 
@@ -868,7 +868,7 @@ struct hknpContactFrictionJacobian
 };
 
 // src: PDB 1.10.155 (class, members and size)
-struct hknpMxContactJacobian
+struct hknpMxContactJacobianBase_1
 {
     hknpContactJacobianTypes::HeaderData m_manifoldData[1];
     unsigned char m_disableNegImpulseClip;
@@ -886,11 +886,11 @@ struct hknpMxContactJacobian
 };
 
 template <int N>
-void hknpContactSolverSetup_buildFrictionJacobian(const hknpSolverInfo& solverInfo, const hknpManifoldCollisionCache* cdCacheForFrictionAndRestitutionOnly, const hknpManifold* manifold, char* manifoldCacheBuffer, const hknpMxContactSolverSetup::BuildConfig& buildConfig, hknpMxContactJacobian* __restrict mxJacobian, hknpMxContactJacobian* mxJacobianOnPpu, int indexOfManifoldInJacobian, const hknpMotion& motionA, const hknpMotion& motionB, const hkVector4f& avgPosition, const hkVector4f& avgNormalInWorld, const hkSimdFloat32& contactRadius, const hkSimdFloat32& previousNormalImpulse);
+void hknpContactSolverSetup_buildFrictionJacobian(const hknpSolverInfo& solverInfo, const hknpManifoldCollisionCache* cdCacheForFrictionAndRestitutionOnly, const hknpManifold* manifold, char* manifoldCacheBuffer, const hknpMxContactSolverSetup::BuildConfig& buildConfig, hknpMxContactJacobianBase_1* __restrict mxJacobian, hknpMxContactJacobianBase_1* mxJacobianOnPpu, int indexOfManifoldInJacobian, const hknpMotion& motionA, const hknpMotion& motionB, const hkVector4f& avgPosition, const hkVector4f& avgNormalInWorld, const hkSimdFloat32& contactRadius, const hkSimdFloat32& previousNormalImpulse);
 
 // src: PC_PDB_2019 0x141920850
 template <>
-void hknpContactSolverSetup_buildFrictionJacobian<2>(const hknpSolverInfo& solverInfo, const hknpManifoldCollisionCache* cdCacheForFrictionAndRestitutionOnly, const hknpManifold* manifold, char* manifoldCacheBuffer, const hknpMxContactSolverSetup::BuildConfig& buildConfig, hknpMxContactJacobian* __restrict mxJacobian, hknpMxContactJacobian* mxJacobianOnPpu, int indexOfManifoldInJacobian, const hknpMotion& motionA, const hknpMotion& motionB, const hkVector4f& avgPosition, const hkVector4f& avgNormalInWorld, const hkSimdFloat32& contactRadius, const hkSimdFloat32& previousNormalImpulse)
+void hknpContactSolverSetup_buildFrictionJacobian<2>(const hknpSolverInfo& solverInfo, const hknpManifoldCollisionCache* cdCacheForFrictionAndRestitutionOnly, const hknpManifold* manifold, char* manifoldCacheBuffer, const hknpMxContactSolverSetup::BuildConfig& buildConfig, hknpMxContactJacobianBase_1* __restrict mxJacobian, hknpMxContactJacobianBase_1* mxJacobianOnPpu, int indexOfManifoldInJacobian, const hknpMotion& motionA, const hknpMotion& motionB, const hkVector4f& avgPosition, const hkVector4f& avgNormalInWorld, const hkSimdFloat32& contactRadius, const hkSimdFloat32& previousNormalImpulse)
 {
     hknpContactFrictionJacobian* frictionJac = &mxJacobian->m_friction[0];
 
@@ -1198,7 +1198,7 @@ struct hknpContactFrictionJacobian
 };
 
 // src: PDB 1.10.155 (class, members and size)
-struct hknpMxContactJacobian
+struct hknpMxContactJacobianBase_1
 {
     hknpContactJacobianTypes::HeaderData m_manifoldData[1];
     unsigned char m_disableNegImpulseClip;
@@ -1216,11 +1216,11 @@ struct hknpMxContactJacobian
 };
 
 template <int N>
-void hknpContactSolverSetup_buildFrictionJacobian(const hknpSolverInfo& solverInfo, const hknpManifoldCollisionCache* cdCacheForFrictionAndRestitutionOnly, const hknpManifold* manifold, char* manifoldCacheBuffer, const hknpMxContactSolverSetup::BuildConfig& buildConfig, hknpMxContactJacobian* __restrict mxJacobian, hknpMxContactJacobian* mxJacobianOnPpu, int indexOfManifoldInJacobian, const hknpMotion& motionA, const hknpMotion& motionB, const hkVector4f& avgPosition, const hkVector4f& avgNormalInWorld, const hkSimdFloat32& contactRadius, const hkSimdFloat32& previousNormalImpulse);
+void hknpContactSolverSetup_buildFrictionJacobian(const hknpSolverInfo& solverInfo, const hknpManifoldCollisionCache* cdCacheForFrictionAndRestitutionOnly, const hknpManifold* manifold, char* manifoldCacheBuffer, const hknpMxContactSolverSetup::BuildConfig& buildConfig, hknpMxContactJacobianBase_1* __restrict mxJacobian, hknpMxContactJacobianBase_1* mxJacobianOnPpu, int indexOfManifoldInJacobian, const hknpMotion& motionA, const hknpMotion& motionB, const hkVector4f& avgPosition, const hkVector4f& avgNormalInWorld, const hkSimdFloat32& contactRadius, const hkSimdFloat32& previousNormalImpulse);
 
 // src: PC_PDB_2019 0x141920eb0
 template <>
-void hknpContactSolverSetup_buildFrictionJacobian<3>(const hknpSolverInfo& solverInfo, const hknpManifoldCollisionCache* cdCacheForFrictionAndRestitutionOnly, const hknpManifold* manifold, char* manifoldCacheBuffer, const hknpMxContactSolverSetup::BuildConfig& buildConfig, hknpMxContactJacobian* __restrict mxJacobian, hknpMxContactJacobian* mxJacobianOnPpu, int indexOfManifoldInJacobian, const hknpMotion& motionA, const hknpMotion& motionB, const hkVector4f& avgPosition, const hkVector4f& avgNormalInWorld, const hkSimdFloat32& contactRadius, const hkSimdFloat32& previousNormalImpulse)
+void hknpContactSolverSetup_buildFrictionJacobian<3>(const hknpSolverInfo& solverInfo, const hknpManifoldCollisionCache* cdCacheForFrictionAndRestitutionOnly, const hknpManifold* manifold, char* manifoldCacheBuffer, const hknpMxContactSolverSetup::BuildConfig& buildConfig, hknpMxContactJacobianBase_1* __restrict mxJacobian, hknpMxContactJacobianBase_1* mxJacobianOnPpu, int indexOfManifoldInJacobian, const hknpMotion& motionA, const hknpMotion& motionB, const hkVector4f& avgPosition, const hkVector4f& avgNormalInWorld, const hkSimdFloat32& contactRadius, const hkSimdFloat32& previousNormalImpulse)
 {
     hknpContactFrictionJacobian* frictionJac = &mxJacobian->m_friction[0];
 

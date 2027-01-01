@@ -527,7 +527,7 @@ extern void TESForm_AddCompileIndex(unsigned*,void*);extern Form* TESForm_GetFor
 class TESRegionObject;struct TESRegionObjectList{void* vtable;BSSimpleList<TESRegionObject*> list;unsigned long long state;TESRegionObjectList(bool);static void* operator new(size_t n){return Allocate(n);}};
 extern void* TESRegionObject_vftable;
 class TESRegionObject{public:
-struct REGION_OBJECT_DATA_OLD{unsigned unk00,unk04,unk08,unk0c;};
+struct REGION_OBJECT_DATA_OLD{unsigned unk00,unk04,unk08,eUnderwater;};
 struct REGION_OBJECT_FILE_DATA_OLD{unsigned iFormID;short sParentIndex;REGION_OBJECT_DATA_OLD Data;};
 struct REGION_OBJECT_DATA{unsigned unk00;unsigned char unk04,min,max,unk07;unsigned long long unk08,unk10,unk18,unk20,unk28;};
 void* vtable;Form* pForm;REGION_OBJECT_DATA Data;TESRegionObjectList* pChildren;TESRegionObject* pParent;

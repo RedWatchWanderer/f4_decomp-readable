@@ -147,42 +147,42 @@ public:
         void ObjectRelease(Value* pval, void* pobj) throw();
     };
 
-    Value() : pOI(0), Type(0) {}
-    Value(const char* s) : pOI(0), Type(6) { String = s; }
-    Value(uint32_t u) : pOI(0), Type(4) { UInt = u; }
+    Value() : pObjectInterface(0), Type(0) {}
+    Value(const char* s) : pObjectInterface(0), Type(6) { String = s; }
+    Value(uint32_t u) : pObjectInterface(0), Type(4) { UInt = u; }
     ~Value() {
         if (IsRefCounted()) {
-            pOI->ObjectRelease(this, pObj);
-            pOI = 0;
+            pObjectInterface->ObjectRelease(this, pObj);
+            pObjectInterface = 0;
         }
         Type = 0;
     }
 
     Value& operator=(const Value& o) {
         if (IsRefCounted()) {
-            pOI->ObjectRelease(this, pObj);
-            pOI = 0;
+            pObjectInterface->ObjectRelease(this, pObj);
+            pObjectInterface = 0;
         }
         Type = o.Type;
         pObj = o.pObj;
-        extra = o.extra;
+        DataAux = o.DataAux;
         if (o.IsRefCounted()) {
-            pOI = o.pOI;
-            pOI->ObjectAddRef(this, pObj);
+            pObjectInterface = o.pObjectInterface;
+            pObjectInterface->ObjectAddRef(this, pObj);
         }
         return *this;
     }
 
     bool IsRefCounted() const { return ((Type >> 6) & 1) != 0; }
 
-    ObjectInterface* pOI;
+    ObjectInterface* pObjectInterface;
     uint32_t Type;
     union {
         const char* String;
         uint32_t UInt;
         void* pObj;
     };
-    void* extra;
+    void* DataAux;
 };
 
 }  // namespace GFx
@@ -191,14 +191,14 @@ public:
 typedef Scaleform::GFx::Value GFxValue;
 
 struct ExamineComponent {
-    TESForm* form;
-    uint32_t count;
+    TESForm* First;
+    uint32_t Second;
 };
 
 // Lambda closure: outer is the captured pointer chain, owner holds the movie value at +0xe0.
 struct ExamineConfirmClosure {
-    char** outer;
-    char* owner;
+    char** pdata;
+    char* __this;
 
     int operator()(const ExamineComponent& aComponent) const;
 };
@@ -206,14 +206,14 @@ struct ExamineConfirmClosure {
 // src: reasoned name; PC_PDB_2019 0x140b15730 names this the operator() of a lambda that adds a component source
 int ExamineConfirmClosure::operator()(const ExamineComponent& aComponent) const {
     GFxValue args[4];
-    args[0] = GFxValue(reinterpret_cast<const BSFixedStringCS*>(*outer + 0x20)->QString());
+    args[0] = GFxValue(reinterpret_cast<const BSFixedStringCS*>(*pdata + 0x20)->QString());
     args[1] = 1u;
-    args[2] = GFxValue(TESFullName::GetFullName(aComponent.form));
-    args[3] = aComponent.count;
+    args[2] = GFxValue(TESFullName::GetFullName(aComponent.First));
+    args[3] = aComponent.Second;
 
-    GFxValue& host = *reinterpret_cast<GFxValue*>(owner + 0xe0);
+    GFxValue& host = *reinterpret_cast<GFxValue*>(__this + 0xe0);
     const bool isObject = (host.Type & 0x8f) == 0x0a;
-    host.pOI->Invoke(host.pObj, 0, "AddComponentSource", args, 4, isObject);
+    host.pObjectInterface->Invoke(host.pObj, 0, "AddComponentSource", args, 4, isObject);
     return 1;
 }
 
@@ -378,14 +378,14 @@ public:
     Entry* pTable;
 };
 
-struct ComponentSourceData   // src: reasoned
+struct ExamineConfirmMenu_InitDataRepairFailure   // src: reasoned
 {
     unsigned __int64 uiUnknown00;
-    unsigned __int64 uiUnknown08;
-    unsigned __int64 uiUnknown10;
+    unsigned __int64 ConfirmQuestion;
+    unsigned __int64 ButtonLabel;
     unsigned __int64 uiUnknown18;
-    unsigned __int64 uiUnknown20;
-    BSTHashMap<const TESForm*, unsigned int, BSTDefaultScatterTable> Counts;   // +0x28
+    unsigned __int64 rRequiredItemsA;
+    BSTHashMap<const TESForm*, unsigned int, BSTDefaultScatterTable> AvailableComponents;   // +0x28
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -435,7 +435,7 @@ public:
 class ExamineConfirmMenu : public GameMenuBase
 {
 public:
-    Scaleform::GFx::Value ComponentList;   // +0xE0 // src: reasoned
+    Scaleform::GFx::Value ConfirmObj;   // +0xE0 // src: reasoned
 };
 
 namespace BSContainer
@@ -449,8 +449,8 @@ namespace BSContainer
 
 struct lambda_fb438109b76026087756d29d044119a2   // src: PC_PDB_2019 0x140b15a70
 {
-    ComponentSourceData** ppData;
-    ExamineConfirmMenu* pMenu;
+    ExamineConfirmMenu_InitDataRepairFailure** pdata;
+    ExamineConfirmMenu* __this;
 
     BSContainer::ForEachResult operator()(const TESForm* apForm, unsigned int aNeeded) const;
 };
@@ -466,9 +466,9 @@ BSContainer::ForEachResult lambda_fb438109b76026087756d29d044119a2::operator()(c
         args[2] = TESFullName::GetFullName(apForm);
         args[3] = aNeeded;
         unsigned int uiCount = 0;
-        (*ppData)->Counts.GetAtImpl(apForm, uiCount);
+        (*pdata)->AvailableComponents.GetAtImpl(apForm, uiCount);
         args[4] = uiCount;
-        pMenu->ComponentList.Invoke("AddComponentSource", 0, args, 5);
+        __this->ConfirmObj.Invoke("AddComponentSource", 0, args, 5);
     }
     return BSContainer::FER_Continue;
 }

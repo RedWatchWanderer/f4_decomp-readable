@@ -103,7 +103,7 @@ class PipboyDataGroup {
 public:
     PipboyDataGroup(PipboyThrottleManager& arThrottleManager, PipboyValue& arRootValue);
     virtual ~PipboyDataGroup();
-    uint64_t unk08;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk18;
     uint64_t unk20;
@@ -549,7 +549,7 @@ public:
     void* unk048;
     void* unk050;
     void* unk058;
-    CRITICAL_SECTION lock;   // 0x60
+    CRITICAL_SECTION PipboyDataMutex;   // 0x60
     void* rThrottleManager;
     void* rRootValue;
 };
@@ -903,7 +903,7 @@ public:
     void* LogData_StatMap_pTerminator;   // 0x7D8
     void* unk7E0;   // 0x7E0
     void* LogData_StatMap_pTable;   // 0x7E8
-    PipboyMapData unk7F0;   // 0x7F0
+    PipboyMapData MapData;   // 0x7F0
 };
 
 // The keyword form the searches compare with (the raider keyword)
@@ -920,7 +920,7 @@ extern const float fPotentialVassalDistance_uValue_str;
 BSEventNotifyControl PipboyMapData::ProcessEvent(const TravelMarkerStateChange::Event& evt,
                                                  BSTEventSource<TravelMarkerStateChange::Event>*)
 {
-    BSAutoLock<CRITICAL_SECTION, CriticalSectionPolicy> locker(lock);
+    BSAutoLock<CRITICAL_SECTION, CriticalSectionPolicy> locker(PipboyDataMutex);
     PipboyObject* pMarker = 0;
     TravelLocationsMarkers.GetValue(evt.pData, pMarker);
     if (pMarker)
@@ -949,7 +949,7 @@ BSEventNotifyControl PipboyMapData::ProcessEvent(const TravelMarkerStateChange::
                 if (evt.SelectedMarkerIndex)
                 {
                     bool bcurrentMarkerIsWorkshop = false;
-                    NiPointer<TESObjectREFR> spcurrentSelectedMapMarker(BSTSingletonSDMBase_pinstanceS_PipboyDataManager->unk7F0.GetTravelLocationRefr(evt.SelectedMarkerIndex));
+                    NiPointer<TESObjectREFR> spcurrentSelectedMapMarker(BSTSingletonSDMBase_pinstanceS_PipboyDataManager->MapData.GetTravelLocationRefr(evt.SelectedMarkerIndex));
                     if (spcurrentSelectedMapMarker.m_pObject)
                     {
                         if (BGSLocation* pCurrentLocation = spcurrentSelectedMapMarker.m_pObject->GetEditorLocation())
@@ -1107,7 +1107,7 @@ public:
     static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     unsigned int uiId;                  // 0x08
-    PipboyValue* pParent;               // 0x10
+    PipboyValue* pParentValue;               // 0x10
 };
 
 template<class T> class PipboyPrimitiveValue : public PipboyValue
@@ -1443,7 +1443,7 @@ public:
     uint64_t unk48;             // 48
     uint64_t unk50;             // 50
     uint64_t unk58;             // 58
-    uint64_t unk60;             // 60
+    uint64_t mLock;             // 60
     uint64_t pSinksA_pBuffer;             // 68
     uint64_t unk70;             // 70
     uint64_t unk78;             // 78
@@ -1549,12 +1549,12 @@ public:
     void Lock() { EnterCriticalSection(reinterpret_cast<_RTL_CRITICAL_SECTION*>(this)); }
     void Unlock() { LeaveCriticalSection(reinterpret_cast<_RTL_CRITICAL_SECTION*>(this)); }
 
-    _RTL_CRITICAL_SECTION_DEBUG* pDebugInfo;           // 00
-    long lLockCount;            // 08
-    long lRecursionCount;       // 0c
-    void* hOwningThread;        // 10
-    void* hLockSemaphore;       // 18
-    uint64_t uiSpinCount;       // 20
+    _RTL_CRITICAL_SECTION_DEBUG* CriticalSection_DebugInfo;           // 00
+    long CriticalSection_LockCount;            // 08
+    long CriticalSection_RecursionCount;       // 0c
+    void* CriticalSection_OwningThread;        // 10
+    void* CriticalSection_LockSemaphore;       // 18
+    uint64_t CriticalSection_SpinCount;       // 20
 };
 
 // src: PC_PDB_2019 (PipboyDataGroup)
@@ -1800,7 +1800,7 @@ public:
     };
 
     char pad00[0x60];
-    BSCriticalSection kLock;                   // +0x60
+    BSCriticalSection PipboyDataMutex;                   // +0x60
     char pad88[0xf0 - 0x88];
     TravelMarkerMap TravelLocationsMarkers;    // +0xf0
     RefrHandleMap TravelLocationRefrHandles;   // +0x120
@@ -1808,7 +1808,7 @@ public:
 
 void PipboyMapData::PopulateTravelLocations(PipboyArray& arTravelLocationMarkers)
 {
-    BSAutoLock<BSCriticalSection> kAutoLock(kLock);
+    BSAutoLock<BSCriticalSection> kAutoLock(PipboyDataMutex);
     arTravelLocationMarkers.Clear();
     TravelLocationsMarkers.Clear();
     {
@@ -1916,34 +1916,34 @@ typedef BSScrapList<NiPointer<TESObjectREFR>> DoorList;
 class TESObjectCELL {
 public:
     void BuildLocalMapDoorList(DoorList& doors);
-    bool IsAttached() const { return state == kAttached; }
+    bool IsAttached() const { return cCellState == kAttached; }
 
 private:
     enum { kAttached = 8 };
     char cellData[0x44];
-    uint8_t state;
+    uint8_t cCellState;
 };
 
 struct GridCell {
-    TESObjectCELL* cell;
+    TESObjectCELL* pCell;
 };
 
 class GridCellArray {
 public:
     GridCell* Get(unsigned int x, unsigned int y) const;
-    unsigned int GetLength() const { return length; }
+    unsigned int GetLength() const { return iDimension; }
 
 private:
     char gridData[0x10];
-    unsigned int length;
+    unsigned int iDimension;
 };
 
 class TES {
 public:
     char worldData[0x18];
-    GridCellArray* gridCells;
+    GridCellArray* pGridCellA;
     char cellData[0x38];
-    TESObjectCELL* interiorCell;
+    TESObjectCELL* pInteriorCell;
 };
 
 extern TES* tes_2;
@@ -1981,29 +1981,29 @@ class PipboyMapData {
     void AddDoorMarker(BSPointerHandle<TESObjectREFR> door, PipboyArray& markers);
 
     char dataGroup[0x60];
-    CRITICAL_SECTION lock;
+    CRITICAL_SECTION PipboyDataMutex;
     char markersState[0xc8];
-    MapIndexArray<unsigned int> doorMarkerIDs;
-    MapIndexArray<unsigned int> doorRefIDs;
+    MapIndexArray<unsigned int> DoorMarkers;
+    MapIndexArray<unsigned int> DoorRefrHandles;
 };
 
 // src: PC_PDB_2019 0x140c25cf0
 void PipboyMapData::PopulateDoors(PipboyArray& arDoorMarkers) {
     {
-        BSAutoCriticalSection guard(&lock);
+        BSAutoCriticalSection guard(&PipboyDataMutex);
         arDoorMarkers.Clear();
-        doorMarkerIDs.Clear();
-        doorRefIDs.Clear();
+        DoorMarkers.Clear();
+        DoorRefrHandles.Clear();
     }
 
     DoorList doorList;
     TES* tes = tes_2;
-    if (TESObjectCELL* interior = tes->interiorCell) {
+    if (TESObjectCELL* interior = tes->pInteriorCell) {
         interior->BuildLocalMapDoorList(doorList);
-    } else if (GridCellArray* grid = tes->gridCells) {
+    } else if (GridCellArray* grid = tes->pGridCellA) {
         for (unsigned int x = 0; x < grid->GetLength(); ++x) {
             for (unsigned int y = 0; y < grid->GetLength(); ++y) {
-                TESObjectCELL* cell = grid->Get(x, y)->cell;
+                TESObjectCELL* cell = grid->Get(x, y)->pCell;
                 if (cell && cell->IsAttached())
                     cell->BuildLocalMapDoorList(doorList);
             }
@@ -2060,13 +2060,13 @@ template <class T, class H> class BSPointerHandle : public H {
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 template <class T> class NiPointer {
   public:
-    T *pObject;
-    explicit NiPointer(T *p) : pObject(p) {}
+    T *m_pObject;
+    explicit NiPointer(T *p) : m_pObject(p) {}
     ~NiPointer() {
-        if (pObject)
-            pObject->release();
+        if (m_pObject)
+            m_pObject->release();
     }
-    T *operator->() const { return pObject; }
+    T *operator->() const { return m_pObject; }
 };
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(RefHandle &, TESObjectREFR *&) throw();
 inline TESObjectREFR *ResolveDoor(RefHandle &handle) {
@@ -2107,11 +2107,11 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITIC
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION *);
 class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION {
-    _RTL_CRITICAL_SECTION_DEBUG* debugInfo;
-    long lockCount, recursionCount;
-    void *owningThread;
-    void *lockSemaphore;
-    size_t spinCount;
+    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
+    long LockCount, RecursionCount;
+    void *OwningThread;
+    void *LockSemaphore;
+    size_t SpinCount;
 };
 class MarkerLock {
     _RTL_CRITICAL_SECTION *lock;
@@ -2137,7 +2137,7 @@ enum MARKER_SCOPE { World, Local };
 extern BSFixedString PipboyMapData_MarkerNameKeySC, PipboyMapData_MarkerPositionXKeySC, PipboyMapData_MarkerPositionYKeySC, PipboyMapData_MarkerVisibleKeySC;
 class PipboyMapData {
     char dataGroup[0x60];
-    _RTL_CRITICAL_SECTION criticalSection;
+    _RTL_CRITICAL_SECTION PipboyDataMutex;
     char eventsAndTravelMarkers[0xc8];
     MarkerArray<PipboyObject *> DoorMarkers;
     MarkerArray<RefHandle> DoorRefrHandles;
@@ -2153,7 +2153,7 @@ void PipboyMapData::AddDoorMarker(RefHandle aDoor, PipboyArray &arDoorMarkers) {
     BGSLocalizedString doorName = ExtraDataList_GetTeleportName(spdoorRef->extraList);
     if (doorName.QEmpty())
         doorName = pdoorData->GetTeleportCellMapName();
-    MarkerLock lock(&criticalSection);
+    MarkerLock lock(&PipboyDataMutex);
     PipboyObject &marker = arDoorMarkers.CreateElement<PipboyObject>();
     marker.SetMember(PipboyMapData_MarkerNameKeySC, doorName);
     marker.SetMember(PipboyMapData_MarkerPositionXKeySC, 0.0f);
@@ -2431,7 +2431,7 @@ public:
     void VisitTargets(Functor& arFunctor);
 
     void* strDisplayText_StringData_pData;
-    TESQuest* pOwningQuest;   // 0x8
+    TESQuest* pOwnerQuest;   // 0x8
 };
 
 // A marker on the map
@@ -2775,7 +2775,7 @@ public:
     void* unk7C0;
     TESQuestStageItem* listQuestLog_m_item;
     void* listQuestLog_m_pkNext;
-    BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator> runningObjectives;   // 0x7d8
+    BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator> listObjectives;   // 0x7d8
 };
 
 template <class T>
@@ -2812,14 +2812,14 @@ private:
         MapMarker::MARKER_SCOPE eScope;                                                  // 0x20
         float fHeightReference;                                                          // 0x24
         PipboyThrottleManager& rThrottleManager;                                         // 0x28
-        float pPendingRegistersA_iAllocSize;                                                                     // 0x30
-        StdFunction unk38;                                                               // 0x38
-        float unk58;                                                                     // 0x58
-        StdFunction unk60;                                                               // 0x60
-        float unk80;                                                                     // 0x80
-        StdFunction unk88;                                                               // 0x88
-        float unkA8;                                                                     // 0xA8
-        StdFunction unkB0;                                                               // 0xB0
+        float LocalPositionThrottleSettings_DelayMs;                                                                     // 0x30
+        StdFunction LocalPositionThrottleSettings_Predicate;                                                               // 0x38
+        float WorldPositionThrottleSettings_DelayMs;                                                                     // 0x58
+        StdFunction WorldPositionThrottleSettings_Predicate;                                                               // 0x60
+        float HeightThrottleSettings_DelayMs;                                                                     // 0x80
+        StdFunction HeightThrottleSettings_Predicate;                                                               // 0x88
+        float SharedFlagThrottleSettings_DelayMs;                                                                     // 0xA8
+        StdFunction SharedFlagThrottleSettings_Predicate;                                                               // 0xB0
     };
 
     void UpdateQuestMarkers(PipboyArray& arQuestMarkers, BSTHashMap<RefrHandle, PipboyObject*, BSTDefaultScatterTable>& arQuestMarkerMap,
@@ -2837,8 +2837,8 @@ private:
     void* unk48;
     void* unk50;
     void* unk58;
-    CRITICAL_SECTION lock;                          // 0x60
-    PipboyThrottleManager* pThrottleManager;        // 0x88
+    CRITICAL_SECTION PipboyDataMutex;                          // 0x60
+    PipboyThrottleManager* rThrottleManager;        // 0x88
 };
 
 void PipboyMapData::UpdateQuestMarkers(PipboyArray& arQuestMarkers, BSTHashMap<RefrHandle, PipboyObject*, BSTDefaultScatterTable>& arQuestMarkerMap,
@@ -2846,12 +2846,12 @@ void PipboyMapData::UpdateQuestMarkers(PipboyArray& arQuestMarkers, BSTHashMap<R
 {
     BSTSet<RefrHandle> activeMarkerHandles;
     PlayerCharacter* pPlayer = pPlayer_2;
-    for (unsigned int i = 0; i < pPlayer->runningObjectives.size; ++i)
+    for (unsigned int i = 0; i < pPlayer->listObjectives.size; ++i)
     {
         // Q14: the element is addressed through a pointer to the array's data
-        const BGSInstancedQuestObjective* pObjectives = (const BGSInstancedQuestObjective*)pPlayer->runningObjectives.data;
+        const BGSInstancedQuestObjective* pObjectives = (const BGSInstancedQuestObjective*)pPlayer->listObjectives.data;
         const BGSInstancedQuestObjective objective = pObjectives[i];
-        TESQuest* pobjectiveOwner = objective.pObjective->pOwningQuest;
+        TESQuest* pobjectiveOwner = objective.pObjective->pOwnerQuest;
         if (pobjectiveOwner && pobjectiveOwner->GetActive() && objective.eInstanceState == QOS_DISPLAYED && objective.uiInstanceID == pobjectiveOwner->uiCurrentInstanceID)
         {
             QuestTargetArray* pactiveTargets = 0;
@@ -2859,14 +2859,14 @@ void PipboyMapData::UpdateQuestMarkers(PipboyArray& arQuestMarkers, BSTHashMap<R
             pPlayer_2->GetQuestTargetArray(pobjectiveOwner, pactiveTargets);
             if (pactiveTargets)
             {
-                BSAutoLock<CRITICAL_SECTION, CriticalSectionPolicy> locker(lock);
-                UpdateQuestTargetFunctor ftor(arQuestMarkerMap, arQuestMarkers, objective, activeMarkerHandles, aeScope, afHeightReference, *pThrottleManager);
+                BSAutoLock<CRITICAL_SECTION, CriticalSectionPolicy> locker(PipboyDataMutex);
+                UpdateQuestTargetFunctor ftor(arQuestMarkerMap, arQuestMarkers, objective, activeMarkerHandles, aeScope, afHeightReference, *rThrottleManager);
                 objective.pObjective->VisitTargets(ftor);
             }
         }
     }
 
-    BSAutoLock<CRITICAL_SECTION, CriticalSectionPolicy> locker(lock);
+    BSAutoLock<CRITICAL_SECTION, CriticalSectionPolicy> locker(PipboyDataMutex);
     for (BSTHashMap<RefrHandle, PipboyObject*, BSTDefaultScatterTable>::const_iterator it = arQuestMarkerMap.begin(); it != arQuestMarkerMap.end(); )
     {
         RefrHandle handle;
@@ -2926,8 +2926,8 @@ template <class T, int N, class Pol>
 class BSStringT
 {
 public:
-    BSStringT() throw() : pString(0), sLength(0), sMaxLength(0) {}
-    BSStringT(const BSStringT& arString) throw() : pString(0), sLength(0), sMaxLength(0) { Set(arString.c_str(), 0); }
+    BSStringT() throw() : pString(0), sLen(0), sMaxLen(0) {}
+    BSStringT(const BSStringT& arString) throw() : pString(0), sLen(0), sMaxLen(0) { Set(arString.c_str(), 0); }
     ~BSStringT() throw()
     {
         T* pText = pString;
@@ -2939,8 +2939,8 @@ public:
     const T* c_str() const { return pString ? pString : ""; }
 
     T* pString;                 // 0x00
-    unsigned short sLength;     // 0x08
-    unsigned short sMaxLength;  // 0x0a
+    unsigned short sLen;     // 0x08
+    unsigned short sMaxLen;  // 0x0a
 };
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
@@ -4438,9 +4438,9 @@ public:
     {
         unsigned int uiHash;
         BSCRC32::GenerateCRC(uiHash, aKey, 0);
-        if (pEntries == 0)
+        if (pTable == 0)
             return end();
-        Entry* pEntry = &pEntries[uiHash & (uiCapacity - 1)];
+        Entry* pEntry = &pTable[uiHash & (uiSize - 1)];
         if (pEntry == 0 || pEntry->pNext == 0)
             return end();
         do
@@ -4448,18 +4448,18 @@ public:
             if (pEntry->key == aKey)
                 return const_iterator(pEntry);
             pEntry = pEntry->pNext;
-        } while (pEntry != 0 && pEntry != pSentinel);
+        } while (pEntry != 0 && pEntry != pTerminator);
         return end();
     }
 
     uint64_t unk00;             // 00
     uint32_t unk08;             // 08
-    uint32_t uiCapacity;        // 0c
+    uint32_t uiSize;        // 0c
     uint32_t uiFree;            // 10
     uint32_t uiLastFree;        // 14
-    Entry* pSentinel;           // 18
+    Entry* pTerminator;           // 18
     uint64_t unk20;             // 20
-    Entry* pEntries;            // 28
+    Entry* pTable;            // 28
 };
 
 // src: PC_PDB_2019 (PipboyValue)
@@ -4476,8 +4476,8 @@ public:
     unsigned int GetId() const;
 
     uint32_t uiId;              // 08
-    bool bDirty;                // 0c
-    PipboyValue* pParent;       // 10
+    bool IsDirtyToGame;                // 0c
+    PipboyValue* pParentValue;       // 10
 };
 
 // src: PC_PDB_2019 (PipboyPrimitiveValue<bool>)
@@ -4503,7 +4503,7 @@ class PipboyMapData
 {
 public:
     uint64_t unk00;             // 00
-    uint64_t unk08;             // 08
+    uint64_t mLock;             // 08
     uint64_t pSinksA_pBuffer;             // 10
     uint64_t unk18;             // 18
     uint64_t unk20;             // 20
@@ -4538,7 +4538,7 @@ public:
     uint64_t TravelLocationsMarkers_pTerminator;            // 108
     uint64_t unk110;            // 110
     uint64_t TravelLocationsMarkers_pTable;            // 118
-    BSTHashMap<unsigned int, BSPointerHandle<TESObjectREFR> > travelMarkerHandles;    // 120
+    BSTHashMap<unsigned int, BSPointerHandle<TESObjectREFR> > TravelLocationRefrHandles;    // 120
 };
 
 // src: PC_PDB_2019 (BSContainer::ForEachResult, the answer of a for-each callback)
@@ -4558,7 +4558,7 @@ extern BSFixedString PipboyMapData_DungeonClearedStatusSC;
 // src: reasoned name (the closure: it captures the map data and, by reference, the location to show as cleared)
 struct lambda_9253dbdd273c40cc75df53d1acd9241a
 {
-    PipboyMapData* pMapData;
+    PipboyMapData* __this;
     BGSLocation*& rpLocation;
 
     BSContainer::ForEachResult operator()(unsigned int, PipboyObject* apTravelLocationMarker) const;
@@ -4572,7 +4572,7 @@ BSContainer::ForEachResult lambda_9253dbdd273c40cc75df53d1acd9241a::operator()(u
 {
     // The handle of the marker's map reference, or the null handle when the map does not know the marker.
     unsigned int uiId = apTravelLocationMarker->GetId();
-    BSTHashMap<unsigned int, BSPointerHandle<TESObjectREFR> >& rMap = pMapData->travelMarkerHandles;
+    BSTHashMap<unsigned int, BSPointerHandle<TESObjectREFR> >& rMap = __this->TravelLocationRefrHandles;
     BSPointerHandle<TESObjectREFR> hMarker = BSUntypedPointerHandle_21_5_hNull;
     // Q14: the entry is taken out of the iterator at once; keeping the iterator and testing it.pEntry gives the
     // same search, but the compiler drops the second null test of the found entry and the code is 5 bytes shorter.
@@ -4791,14 +4791,14 @@ template <class T>
 struct PipboyThrottleSettings {
     PipboyThrottleSettings();
 
-    float updateInterval;
-    std::function<bool(T, T)> shouldUpdate;
+    float DelayMs;
+    std::function<bool(T, T)> Predicate;
 };
 
 // src: PC_PDB_2019 0x140c2c480
 template <>
 PipboyThrottleSettings<bool>::PipboyThrottleSettings() {
-    updateInterval = -1.0f;
-    shouldUpdate = nullptr;
+    DelayMs = -1.0f;
+    Predicate = nullptr;
 }
 }   // namespace ns_PipboyThrottleSettings_bool_ctor

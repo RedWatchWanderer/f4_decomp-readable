@@ -62,13 +62,13 @@ hclBoneSpaceMeshMeshDeformPOperator::hclBoneSpaceMeshMeshDeformPOperator()
 namespace ns_hkArray_hclBoneSpaceDeformer_LocalBlockP_hkContainerHeapAllocator_dtor {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclBoneSpaceDeformer_LocalBlockP {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_hclBoneSpaceDeformer_LocalBlockP_hkContainerHeapAllocator_dtor(hkArray48* self) {
+void hkArray_hclBoneSpaceDeformer_LocalBlockP_hkContainerHeapAllocator_dtor(hkArray_hclBoneSpaceDeformer_LocalBlockP* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -83,13 +83,13 @@ void hkArray_hclBoneSpaceDeformer_LocalBlockP_hkContainerHeapAllocator_dtor(hkAr
 namespace ns_hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedP {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclBoneSpaceDeformer_LocalBlockUnpackedP {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedP(hkArray48* self) {
+void hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedP(hkArray_hclBoneSpaceDeformer_LocalBlockUnpackedP* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -185,29 +185,29 @@ public:
 
     void hkArrayBase_hclBoneSpaceDeformer_LocalBlockP_clearAndDeallocate(MemoryAllocator& allocator);
 
-    Element256* _data;
-    int32_t _size;
-    int32_t _capacityAndFlags;
+    Element256* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 void hkArray::hkArrayBase_hclBoneSpaceDeformer_LocalBlockP_clearAndDeallocate(MemoryAllocator& allocator)
 {
-    _size = 0;
-    if ((_capacityAndFlags & kDontDeallocate) == 0)
-        allocator.bufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(Element256));
-    _data = 0;
-    _capacityAndFlags = kDontDeallocate;
+    m_size = 0;
+    if ((m_capacityAndFlags & kDontDeallocate) == 0)
+        allocator.bufFree(m_data, (m_capacityAndFlags & kCapacityMask) * sizeof(Element256));
+    m_data = 0;
+    m_capacityAndFlags = kDontDeallocate;
 }
 
 // @f4 0x141df76f0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclBoneSpaceDeformer_LocalBlockUnpackedP_clearAndDeallocate {
-struct hkArray48 {
+struct hkArrayBase_hclBoneSpaceDeformer_LocalBlockUnpackedP {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArrayBase_hclBoneSpaceDeformer_LocalBlockUnpackedP_clearAndDeallocate(hkArray48* self, hkMemoryAllocator* alloc) {
+void hkArrayBase_hclBoneSpaceDeformer_LocalBlockUnpackedP_clearAndDeallocate(hkArrayBase_hclBoneSpaceDeformer_LocalBlockUnpackedP* self, hkMemoryAllocator* alloc) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 256);
@@ -221,13 +221,13 @@ void hkArrayBase_hclBoneSpaceDeformer_LocalBlockUnpackedP_clearAndDeallocate(hkA
 namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockP {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclBoneSpaceDeformer_LocalBlockP {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockP(hkArray48* self) {
+void hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockP(hkArray_hclBoneSpaceDeformer_LocalBlockP* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -264,26 +264,26 @@ struct HavokHeap
 
 extern HavokHeap hkContainerHeapAllocator_s_alloc;
 
-struct PhysicsArray
+struct hkArray_hclBoneSpaceDeformer_LocalBlockUnpackedP
 {
-    PhysicsArrayEntry* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+    PhysicsArrayEntry* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 
     void hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedP();
 };
 
-void PhysicsArray::hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedP()
+void hkArray_hclBoneSpaceDeformer_LocalBlockUnpackedP::hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedP()
 {
-    const int32_t capacity = capacityAndFlags;
-    size = 0;
+    const int32_t capacity = m_capacityAndFlags;
+    m_size = 0;
     if (capacity >= 0)
     {
         const int32_t elementBytes = 256;
-        hkContainerHeapAllocator_s_alloc.ReleaseArray(data, (capacity & 0x3fffffff) * elementBytes);
+        hkContainerHeapAllocator_s_alloc.ReleaseArray(m_data, (capacity & 0x3fffffff) * elementBytes);
     }
-    data = 0;
-    capacityAndFlags = INT32_MIN;
+    m_data = 0;
+    m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedP
 

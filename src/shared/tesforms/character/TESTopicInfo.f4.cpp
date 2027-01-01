@@ -36,10 +36,10 @@ class TESFile
 {
 public:
     uint64_t unk000[86];
-    uint16_t version;            // +0x2b0
+    uint16_t m_currentform_sFormVersion;            // +0x2b0
     uint16_t m_currentform_sVCVersion;
     uint32_t m_currentchunkID;
-    uint32_t chunkSize;          // +0x2b8
+    uint32_t m_actualChunkSize;          // +0x2b8
 };
 
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -89,14 +89,14 @@ struct TESResponse
 struct InfoData
 {
     uint16_t unk00;
-    uint16_t flags;
-    float resetHours;
+    uint16_t usFlags;
+    float fTimeUntilReset;
 };
 
-struct IndexPair
+struct TOPIC_INFO_QUESTSTAGEDATA
 {
-    uint16_t first;
-    uint16_t second;
+    uint16_t usBeginStageID;
+    uint16_t usEndStageID;
 };
 
 class TESTopicInfo;
@@ -175,7 +175,7 @@ public:
     uint64_t pParentTopic;
     uint64_t pResetGlobal;              // +0x28
     uint64_t pDataInfo;              // +0x30
-    uint8_t  conditions[8];      // +0x38
+    uint8_t  objConditions[8];      // +0x38
     uint16_t iInfoIndex;
     uint8_t  ucSubtitlePriority;         // +0x42
     uint8_t  bSaidOnce;
@@ -246,7 +246,7 @@ bool TESTopicInfo::TESTopicInfo_Load(TESFile* apFile)
             }
             break;
         case 0x41445443:
-            TESCondition_Load(conditions, apFile);
+            TESCondition_Load(objConditions, apFile);
             break;
         case 0x314d414e:
             if (current)
@@ -256,8 +256,8 @@ bool TESTopicInfo::TESTopicInfo_Load(TESFile* apFile)
             {
                 InfoData oldData;
                 if (TESFile_GetChunkData_uint(apFile, &oldData, 8)) {
-                    m_Data_usFlags = oldData.flags;
-                    m_Data_usTimeUntilReset = (uint16_t)(uint32_t)(oldData.resetHours * 65535.0f);
+                    m_Data_usFlags = oldData.usFlags;
+                    m_Data_usTimeUntilReset = (uint16_t)(uint32_t)(oldData.fTimeUntilReset * 65535.0f);
                 }
             }
             break;
@@ -265,9 +265,9 @@ bool TESTopicInfo::TESTopicInfo_Load(TESFile* apFile)
             {
                 ContextSave context(0x62);
                 AutoScrapBuffer buffer;
-                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->chunkSize, 8);
+                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->m_actualChunkSize, 8);
                 char* text = buffer.pPtr;
-                TESFile_GetChunkData_uint(apFile, text, apFile->chunkSize);
+                TESFile_GetChunkData_uint(apFile, text, apFile->m_actualChunkSize);
                 SetFormEditorID(text);
                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
                 context.Restore();
@@ -422,11 +422,11 @@ bool TESTopicInfo::TESTopicInfo_Load(TESFile* apFile)
             break;
         case 0x53514954:
             {
-                IndexPair kdata;
-                kdata.first = TESQuestStage_usInvalidStageIndexC;
-                kdata.second = TESQuestStage_usInvalidStageIndexC;
+                TOPIC_INFO_QUESTSTAGEDATA kdata;
+                kdata.usBeginStageID = TESQuestStage_usInvalidStageIndexC;
+                kdata.usEndStageID = TESQuestStage_usInvalidStageIndexC;
                 TESFile_GetChunkData_uint(apFile, &kdata, 4);
-                TESTopicInfo_SetQuestStages(this, kdata.first, kdata.second);
+                TESTopicInfo_SetQuestStages(this, kdata.usBeginStageID, kdata.usEndStageID);
             }
             break;
         case 0x56544e49:
@@ -1398,13 +1398,13 @@ template <class T, class RefCountT = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer()
     {
-        RefCountT::Release(pObject);
+        RefCountT::Release(pPtr);
     }
 
-    T* pObject;
+    T* pPtr;
 };
 
 namespace REFREventCallbacks
@@ -1982,10 +1982,10 @@ public:
     bool IsActive() const { return bActive; }
     void SetActive() { bActive = true; }
     char pad2c[4];
-    BGSScenePhase** pPhases;
-    uint32_t uiPhaseCapacity;
+    BGSScenePhase** PhasesA_pBuffer;
+    uint32_t PhasesA_iAllocSize;
     char pad3c[4];
-    uint32_t uiPhaseCount;
+    uint32_t PhasesA_iSize;
     char pad44[0xa8 - 0x44];
     TESQuest* pParentQuest;
     BGSScene* pTemplateScene;
@@ -1994,8 +1994,8 @@ public:
     uint32_t bFlag6 : 1;
     uint32_t bFlag7 : 25;
     char padbc[0xcc - 0xbc];
-    uint32_t uiCurrentPhase;
-    uint32_t uiStartPhase;
+    uint32_t iCurrentActivePhase;
+    uint32_t iStartPhase;
 };
 
 class TESQuest
@@ -2008,7 +2008,7 @@ class TESTopic
 {
 public:
     char pad00[0x32];
-    uint16_t usSubtype;
+    uint16_t m_Data_iSubtype;
 };
 
 struct TopicSubtypeInfo
@@ -2047,7 +2047,7 @@ void TESTopicInfo::StartScene(TESObjectREFR* apRef)
     BGSScene* pcurrentscene = apRef->GetCurrentScene();
     if (pcurrentscene && pcurrentscene != pscene)
     {
-        if (pTopicSubtypeData_0_eType[pParentTopic->usSubtype].iCategory == 2 || (!pcurrentscene->QFlag6() && pcurrentscene->QFlag5()) || !pcurrentscene->ComputeSceneActorFlagValue(apRef, SAF_OPTIONAL))
+        if (pTopicSubtypeData_0_eType[pParentTopic->m_Data_iSubtype].iCategory == 2 || (!pcurrentscene->QFlag6() && pcurrentscene->QFlag5()) || !pcurrentscene->ComputeSceneActorFlagValue(apRef, SAF_OPTIONAL))
         {
             if (pcurrentscene->QFlag5() && pscene->QFlag5())
                 BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bSceneStarting = true;
@@ -2063,10 +2063,10 @@ void TESTopicInfo::StartScene(TESObjectREFR* apRef)
             }
             if (pcurrentscene->IsActive())
             {
-                uint32_t uiPhase = pcurrentscene->uiCurrentPhase;
-                if (uiPhase < pcurrentscene->uiPhaseCount)
+                uint32_t uiPhase = pcurrentscene->iCurrentActivePhase;
+                if (uiPhase < pcurrentscene->PhasesA_iSize)
                 {
-                    BGSScenePhase* pphase = pcurrentscene->pPhases[uiPhase];
+                    BGSScenePhase* pphase = pcurrentscene->PhasesA_pBuffer[uiPhase];
                     if (pphase && !pphase->EndRun())
                         pphase->RunEndScript(pcurrentscene, uiPhase);
                 }
@@ -2079,7 +2079,7 @@ void TESTopicInfo::StartScene(TESObjectREFR* apRef)
     pscene->SetDelete(false);
     pscene->CompleteAllActions(GetSceneStartPhaseIndex());
     pscene->SetSceneActive(true);
-    pscene->uiStartPhase = GetSceneStartPhaseIndex();
+    pscene->iStartPhase = GetSceneStartPhaseIndex();
     pscene->SetLastSpeakerID(pscene->GetReferencesSceneID(apRef));
     Actor* pact = apRef->formType == 0x41 ? (Actor*)apRef : 0;
     if (pact)

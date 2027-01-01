@@ -231,7 +231,7 @@ class Actor {
 
 class BGSInventoryItem {
   public:
-    TESBoundObject *object;
+    TESBoundObject *pObject;
 };
 class ActorValue {
   public:
@@ -295,13 +295,13 @@ void BatteryModifiedCallback(Actor *apActor, const ActorValueInfo &, float afOri
                     apActor->avOwner.ModActorValue(2, modInfo, full * healthPerc - full);
                 }
                 if (apActor == TESObjectREFR_pPlayerRefr) {
-                    PlayerCharacter_AddPlayerRemoveItemEvent(pPlayer_2, reinterpret_cast<TESObject *>(item->object), 0, 0, REMOVE_TYPE_CONSUMED);
+                    PlayerCharacter_AddPlayerRemoveItemEvent(pPlayer_2, reinterpret_cast<TESObject *>(item->pObject), 0, 0, REMOVE_TYPE_CONSUMED);
                     if (PowerArmor_GetBatteryAutoLoadSound())
                         PowerArmor_PlaySoundAtPlayer(*PowerArmor_GetBatteryAutoLoadSound());
                     if (PowerArmor_GetBatteryMaximumSound())
                         PowerArmor_PlaySoundAtPlayer(*PowerArmor_GetBatteryMaximumSound());
                 }
-                RemoveItemData data(item->object, 1, 0, 0);
+                RemoveItemData data(item->pObject, 1, 0, 0);
                 data.stackData.push(0);
                 apActor->RemoveItem(data);
             }

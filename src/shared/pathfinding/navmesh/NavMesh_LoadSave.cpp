@@ -332,8 +332,8 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct Alloc {
-    void* data;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad0c;
     BSTArrayBase base;
     uint32_t unk14;
@@ -342,7 +342,7 @@ struct Alloc {
 extern "C" int NavMesh_LoadSave_lambda_fef6a1d2_operator_call(Alloc* self, void* unused, Alloc* apTrisA)
 {
     if (apTrisA != nullptr) {
-        if (apTrisA->data != nullptr) {
+        if (apTrisA->pBuffer != nullptr) {
             BSTArrayHeapAllocator_Deallocate(reinterpret_cast<BSTArrayHeapAllocator*>(apTrisA));
             *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(apTrisA) + 0x10) = 0;
         }
@@ -827,35 +827,35 @@ void QuickSort_ushort(SortList* arArray, void* arFunctor)
 namespace ns_QuickSort_unsigned_short_BSScrapArrayAllocator {
 
 // An array sorted in place; the element count sits at +0x18.  src: reasoned name
-struct SortedArray {
+struct BSTArray_unsigned_short_BSScrapArrayAllocator {
     char unknown000[0x18];
-    uint32_t size;
+    uint32_t iSize;
 
     void QuickSort_unsigned_short_BSScrapArrayAllocator();
 };
 
-uint32_t ArrayPartitionRecursive_ushort(SortedArray* array, Less* less, uint32_t low, uint32_t high);
-void ArrayQuickSortRecursive_ushort(SortedArray* array, Less* less, uint32_t low, uint32_t high);
+uint32_t ArrayPartitionRecursive_ushort(BSTArray_unsigned_short_BSScrapArrayAllocator* array, Less* less, uint32_t low, uint32_t high);
+void ArrayQuickSortRecursive_ushort(BSTArray_unsigned_short_BSScrapArrayAllocator* array, Less* less, uint32_t low, uint32_t high);
 
 // Quick-sorts the whole array with the given ordering: partition, then sort each side.  src: reasoned name
 template <class Compare>
-inline void SortAll(SortedArray* array, Compare* compare)
+inline void SortAll(BSTArray_unsigned_short_BSScrapArrayAllocator* array, Compare* compare)
 {
-    uint32_t count = array->size;
+    uint32_t count = array->iSize;
     if (count > 1) {
         uint32_t high = count - 1;
         if (0 < high) {
             uint32_t pivot = ArrayPartitionRecursive_ushort(array, compare, 0, high);
             if (0 < pivot)
                 ArrayQuickSortRecursive_ushort(array, compare, 0, pivot - 1);
-            if (pivot < array->size - 1)
+            if (pivot < array->iSize - 1)
                 ArrayQuickSortRecursive_ushort(array, compare, pivot + 1, high);
         }
     }
 }
 
 // Sorts the whole array.
-void SortedArray::QuickSort_unsigned_short_BSScrapArrayAllocator()
+void BSTArray_unsigned_short_BSScrapArrayAllocator::QuickSort_unsigned_short_BSScrapArrayAllocator()
 {
     SortAll(this, &Less());
 }
@@ -864,24 +864,24 @@ void SortedArray::QuickSort_unsigned_short_BSScrapArrayAllocator()
 // @f4 0x14074b0d0  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_unsigned_short_ctor_NavMesh_LoadSave {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSScrapArray_unsigned_short {
 public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
+    void* pScrapHeap;          // +0x00
+    void* pBuffer;          // +0x08
+    uint32_t uiAllocSize;       // +0x10
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSScrapArray_unsigned_short_ctor();
+    BSScrapArray_unsigned_short* BSScrapArray_unsigned_short_ctor();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSScrapArray_unsigned_short_ctor()
+BSScrapArray_unsigned_short* BSScrapArray_unsigned_short::BSScrapArray_unsigned_short_ctor()
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&f18);
     return this;
 }
@@ -890,24 +890,24 @@ Cls* Cls::BSScrapArray_unsigned_short_ctor()
 // @f4 0x14074b100  bscore/BSTArray.inl:43
 namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_ctor_NavMesh_LoadSave {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSTArray_unsigned_short_BSScrapArrayAllocator {
 public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
+    void* pScrapHeap;          // +0x00
+    void* pBuffer;          // +0x08
+    uint32_t uiAllocSize;       // +0x10
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSTArray_unsigned_short_BSScrapArrayAllocator_ctor();
+    BSTArray_unsigned_short_BSScrapArrayAllocator* BSTArray_unsigned_short_BSScrapArrayAllocator_ctor();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSTArray_unsigned_short_BSScrapArrayAllocator_ctor()
+BSTArray_unsigned_short_BSScrapArrayAllocator* BSTArray_unsigned_short_BSScrapArrayAllocator::BSTArray_unsigned_short_BSScrapArrayAllocator_ctor()
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&f18);
     return this;
 }
@@ -929,23 +929,23 @@ Obj* BSTArray_NavMeshWarningData_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x14074b150
 namespace ns_BSScrapArray_unsigned_short_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSScrapArray_unsigned_short {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSScrapArray_unsigned_short_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSScrapArray_unsigned_short* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSScrapArray_unsigned_short_dtor()
+void BSScrapArray_unsigned_short::BSScrapArray_unsigned_short_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -955,23 +955,23 @@ void AllocatorArray::BSScrapArray_unsigned_short_dtor()
 
 // @f4 0x14074b180  bscore/BSTArray.inl:155
 namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_unsigned_short_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_unsigned_short_BSScrapArrayAllocator_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_unsigned_short_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_unsigned_short_BSScrapArrayAllocator_dtor()
+void BSTArray_unsigned_short_BSScrapArrayAllocator::BSTArray_unsigned_short_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -1015,20 +1015,20 @@ void MemoryManager_UpdateInitState(void* context, void* kind);
 void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
-struct ArrayObject {
+struct BSTArray_unsigned_short {
     BSTArrayHeapAllocator allocator;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 // Releases the array contents, then frees the object itself when the
 // destructor flags ask for deallocation.
-void* BSTArray_unsigned_short_BSTArrayHeapAllocator_scalar_deleting_dtor(ArrayObject* object, uint32_t flags)
+void* BSTArray_unsigned_short_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_unsigned_short* object, uint32_t flags)
 {
     if (object->allocator.data != 0) {
         object->allocator.Deallocate();
-        object->size = 0;
+        object->iSize = 0;
     }
-    BSTArrayBase_dtor(&object->size);
+    BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1147,14 +1147,14 @@ uint32_t BSNavmeshCoverEdge_QContinuous_uint(const BSNavmeshCoverEdge* self, uin
 
 // @f4 0x14074b460  bspathfinding/BSNavmeshCoverEdge.h:105
 struct Self {
-    int f00;
-    unsigned int value;
+    int usVertexArray;
+    unsigned int uiData;
 };
 
 // src: reasoned — field ANDed with the value behind the second pointer
 unsigned int BSNavmeshCoverEdge_QData(Self* self, const unsigned int* arBitMask)
 {
-    return self->value & *arBitMask;
+    return self->uiData & *arBitMask;
 }
 
 // @f4 0x14074b470  bspathfinding/BSNavmeshCoverEdge.h:73
@@ -1194,8 +1194,8 @@ uint16_t BSNavmeshCoverEdge::BSNavmeshCoverEdge_QVertexIndex(uint32_t auiDirecti
 // @f4 0x14074b4a0  bscore/BSTArray.inl:1300
 // An object holding a block of 16-bit indices at +0x08.  src: reasoned name
 struct IndexList {
-    void* owner;
-    uint16_t* indices;
+    void* pScrapHeap;
+    uint16_t* pBuffer;
 
     void BSTArray_unsigned_short_BSScrapArrayAllocator_Swap(uint32_t aiIndex1, uint32_t aiIndex2);
 };
@@ -1203,8 +1203,8 @@ struct IndexList {
 // Swaps two entries of the index block.
 void IndexList::BSTArray_unsigned_short_BSScrapArrayAllocator_Swap(uint32_t aiIndex1, uint32_t aiIndex2)
 {
-    uint16_t& a = indices[aiIndex1];
-    uint16_t& b = indices[aiIndex2];
+    uint16_t& a = pBuffer[aiIndex1];
+    uint16_t& b = pBuffer[aiIndex2];
     uint16_t saved = a;
     a = b;
     b = saved;

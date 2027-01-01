@@ -35,8 +35,8 @@ class NiAVObject;
 class BGSEquipSlot;
 class BGSEquipIndex {
 public:
-  unsigned index;
-  BGSEquipIndex() : index(~0u) {}
+  unsigned uiIndex;
+  BGSEquipIndex() : uiIndex(~0u) {}
 };
 class BSHandleRefObject : public NiRefObject {
 public:
@@ -127,16 +127,16 @@ struct ActorSource {
   ActorHandle handle;
   ActorSource(Actor *ptr, ActorHandle h) throw() : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  ~ActorRef() throw() {}
-  explicit ActorRef(const ActorSource &source) throw() {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  ~CombatHandlePtr_Actor() throw() {}
+  explicit CombatHandlePtr_Actor(const ActorSource &source) throw() {
     if (source.handle.value) {
-      ActorManager::GetSmartPointer(source.handle, held);
-      actor = held.ptr;
+      ActorManager::GetSmartPointer(source.handle, spObject);
+      pObject = spObject.ptr;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -185,7 +185,7 @@ public:
   char targetingState[0x20];
   unsigned uiOwnerID, Flags;
   void SetOwnerID(const BGSObjectInstance &item, BGSEquipIndex equip) {
-    uiOwnerID = (item.pObject ? item.pObject->iFormID << 8 : 0) | equip.index;
+    uiOwnerID = (item.pObject ? item.pObject->iFormID << 8 : 0) | equip.uiIndex;
   }
   struct Timer {
     float fStartTime, fTargetTime;
@@ -259,7 +259,7 @@ public:
 class BGSProjectile {
 public:
   char projectileState[0xe8];
-  BGSExplosion* pExplosion;
+  BGSExplosion* Data_pExplosionType;
 };
 class CombatFormulas {
 public:
@@ -280,12 +280,12 @@ public:
 CombatBehaviorContextGrenade::CombatBehaviorContextGrenade(const CombatInventoryItem* apEquippedItem)
     : fExplosionRadius(0), fLastThrowTimeStamp(-FLT_MAX) {
   CombatController* combat = CombatBehaviorController_pCurrentThread->pController->pCombatController;
-  ActorRef spattacker(ActorSource(combat->spCachedAttacker, ActorHandle(combat->hAttacker)));
+  CombatHandlePtr_Actor spattacker(ActorSource(combat->spCachedAttacker, ActorHandle(combat->hAttacker)));
   {
     BGSObjectInstance item(apEquippedItem->Item);
     Weapon = BGSObjectInstanceT<TESObjectWEAP>(item);
   }
-  EquipIndex = spattacker.actor->GetEquipIndex(apEquippedItem->Slot);
+  EquipIndex = spattacker.pObject->GetEquipIndex(apEquippedItem->Slot);
   TESAmmo* pammo = static_cast<const CombatInventoryItemRanged*>(apEquippedItem)->QAmmo();
   BGSProjectile* pprojectile = Weapon.GetObject()->GetProjectile(
       pammo, Weapon.GetInstanceData());
@@ -312,7 +312,7 @@ CombatBehaviorContextGrenade::CombatBehaviorContextGrenade(const CombatInventory
     spAimController.ptr->fProjectileDelay = fCombatRangedGrenadeProjectileDelay_uValue_str;
     if (spAimController.ptr->UpdateTimer.Expired() && spAimController.ptr->CanUpdate())
       spAimController.ptr->Update();
-    BGSExplosion* pexplosion = pprojectile->pExplosion;
+    BGSExplosion* pexplosion = pprojectile->Data_pExplosionType;
     fExplosionRadius = pexplosion ? CombatFormulas::CalcExplosionPowerDistance(pexplosion->fInnerRadius,
         pexplosion->fOuterRadius, fCombatRangedGrenadeExplosionRadiusPower_uValue_str) : 0;
   }
@@ -476,20 +476,20 @@ public:
     {
         if (arProxy.hHandle.uiHandle)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
-    operator T*() const { return pPointer; }
-    T* operator->() const { return pPointer; }
+    operator T*() const { return pObject; }
+    T* operator->() const { return pObject; }
 
-    NiPointer<T> spPointer;  // +00
-    T* pPointer;             // +08
+    NiPointer<T> spObject;  // +00
+    T* pObject;             // +08
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -628,7 +628,7 @@ class CombatGroup
 {
 public:
     uint8_t unk00[0x78];
-    CombatBlackboard* pBlackboard;  // +0x78
+    CombatBlackboard* pCombatBlackboard;  // +0x78
 };
 
 class CombatController : public CombatEventSource
@@ -684,8 +684,8 @@ class CombatBehaviorStack
 {
 public:
     char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
+    unsigned uiBufferSize;  // name inferred from buffer growth
+    unsigned uiSize;  // name inferred from stack allocation
 };
 
 template <class T, class U>
@@ -708,7 +708,7 @@ public:
     struct ObjectPtr
     {
         CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackPosition;   // name inferred
+        unsigned int uiStackIndex;   // name inferred
     };
     enum STATUS : int;
     enum STATE : int;
@@ -798,7 +798,7 @@ bool CombatBehaviorContextGrenade::StartThrow()
         spAimController->StartFiring();
         fLastThrowTimeStamp = AITimeStamp(AITimer_fTimer);
         BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(CombatBehaviorController_pCurrentThread->pController->pCombatController, 3, 35, false, -1.0f);
-        CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatGroup->pBlackboard->Set<AITimeStamp>(LastGrenadeThrowTimeStampKey,
+        CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatGroup->pCombatBlackboard->Set<AITimeStamp>(LastGrenadeThrowTimeStampKey,
             AITimeStamp(AITimer_fTimer));
     }
     return bresult;
@@ -894,24 +894,24 @@ struct ActorSource {
   ActorSource(Actor *apActor, const ActorHandle &ahActor)
       : pDirect(apActor), hActor(apActor ? BSUntypedPointerHandle_21_5_hNull : ahActor) {}
 };
-struct ActorRef {
-  NiPointer<Actor> spHeld;
-  Actor *pActor;
-  ActorRef(const ActorSource &arSource) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  CombatHandlePtr_Actor(const ActorSource &arSource) {
     if (arSource.hActor.iBits) {
-      ActorManager::GetSmartPointer(arSource.hActor, spHeld);
-      pActor = spHeld;
+      ActorManager::GetSmartPointer(arSource.hActor, spObject);
+      pObject = spObject;
     } else
-      pActor = arSource.pDirect;
+      pObject = arSource.pDirect;
   }
-  operator Actor *() const { return pActor; }
-  Actor *operator->() const { return pActor; }
+  operator Actor *() const { return pObject; }
+  Actor *operator->() const { return pObject; }
 };
 
 class CombatState {
 public:
   char targetState[0x22];
-  bool bCanAttack;
+  bool bTargetKnown;
   const NiPoint3 &GetTargetLocation() const;
 };
 class CombatController {
@@ -1012,7 +1012,7 @@ float Float0To1();
 void CombatBehaviorContextGrenade::ProcessEvent(
     CombatSuppressiveFireRequest &arRequest) {
   if (arRequest.GetFlag(29)) {
-    ActorRef spattacker(GetCombatController()->Attacker());
+    CombatHandlePtr_Actor spattacker(GetCombatController()->Attacker());
     if (spattacker->CanThrow(EquipIndex) &&
         (!spAimController || spAimController->CheckRange()) &&
         (!spAimController ||
@@ -1021,25 +1021,25 @@ void CombatBehaviorContextGrenade::ProcessEvent(
         StartThrow()) {
       Actor *suppressor;
       {
-        ActorRef current(GetCombatController()->Attacker());
-        suppressor = current.pActor;
+        CombatHandlePtr_Actor current(GetCombatController()->Attacker());
+        suppressor = current.pObject;
       }
       arRequest.CreateSuppressiveFireBehavior(suppressor)->StartedSuppression();
     }
   } else {
-    ActorRef spattacker(GetCombatController()->Attacker());
-    float chance = arRequest.pActor == spattacker.pActor
+    CombatHandlePtr_Actor spattacker(GetCombatController()->Attacker());
+    float chance = arRequest.pActor == spattacker.pObject
                        ? fCombatRangedGrenadeSuppressChanceSelf.uValue.f
                        : fCombatRangedGrenadeSuppressChance.uValue.f;
     if (!(BSRandom::Float0To1() > chance) && !(arRequest.Flags & 0x80000000u) &&
         spattacker->CanThrow(EquipIndex) && CheckShouldThrow()) {
       CombatState *state = GetCombatController()->pCombatState;
-      if (state->bCanAttack) {
+      if (state->bTargetKnown) {
         const NiPoint3 &target = spAimController
                                      ? spAimController->TargetLocation
                                      : state->GetTargetLocation();
         float fscore =
-            arRequest.CalculateSuppressorScore(spattacker.pActor, target);
+            arRequest.CalculateSuppressorScore(spattacker.pObject, target);
         fscore *= fCombatRangedGrenadeSuppressScoreMult.uValue.f;
         arRequest.AddSuppressor(fscore, GetCombatController());
       }
@@ -1068,21 +1068,21 @@ public:
 
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() throw() : ptr(0) {}
-  T *operator->() const throw() { return ptr; }
-  operator T *() const throw() { return ptr; }
+  T *m_pObject;
+  NiPointer() throw() : m_pObject(0) {}
+  T *operator->() const throw() { return m_pObject; }
+  operator T *() const throw() { return m_pObject; }
 
   ~NiPointer() throw() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) throw() {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -1132,12 +1132,12 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
@@ -1149,16 +1149,16 @@ struct ActorSource {
   ActorSource(Actor *ptr, ActorHandle h) throw()
       : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  ~ActorRef() throw() {}
-  explicit ActorRef(const ActorSource &source) throw() {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  ~CombatHandlePtr_Actor() throw() {}
+  explicit CombatHandlePtr_Actor(const ActorSource &source) throw() {
     if (source.handle.value) {
-      ActorManager::GetSmartPointer(source.handle, held);
-      actor = held.ptr;
+      ActorManager::GetSmartPointer(source.handle, spObject);
+      pObject = spObject.m_pObject;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -1166,7 +1166,7 @@ struct ActorRef {
 class CombatState {
 public:
   char state[0x22];
-  bool bCanAttack;
+  bool bTargetKnown;
 };
 struct CombatController {
   char state[0x48];
@@ -1209,7 +1209,7 @@ struct ObjectPtr {
 class CombatBehaviorThread {
 public:
   char stack[0x128];
-  ObjectPtr current;
+  ObjectPtr ContextPtr;
   char pad[0x158 - 0x128 - sizeof(ObjectPtr)];
   CombatBehaviorController *pController;
   void SetFailed(bool abFailed) throw();
@@ -1222,7 +1222,7 @@ static inline CombatController *CurrentController() throw() {
 template <class T> class CombatBehaviorContext {
 public:
   static T *GetContext() throw() {
-    ObjectPtr current = CombatBehaviorController_pCurrentThread->current;
+    ObjectPtr current = CombatBehaviorController_pCurrentThread->ContextPtr;
     BehaviorFrames *frames = current.pThread;
     BehaviorFrame *entries =
         (frames->capacity & 0x80000000u) ? frames->local : frames->heap;
@@ -1250,7 +1250,7 @@ public:
 class CombatBehaviorContextGrenade : public CombatBehaviorContext<CombatBehaviorContextGrenade> {
 public:
   void *pad00;
-  CombatProjectileAimController *pAimController;
+  CombatProjectileAimController *spAimController;
   char pad10[0x10];
   BGSEquipIndex EquipIndex;
   bool CheckShouldThrow() const throw();
@@ -1269,14 +1269,14 @@ public:
 
 // src: PC_PDB_2019 0x140887ca0
 void CombatBehaviorGrenadeThrow::Enter() {
-  ActorRef spattacker(CurrentController()->Attacker());
+  CombatHandlePtr_Actor spattacker(CurrentController()->Attacker());
   CombatBehaviorContextGrenade *pcontext = CombatBehaviorContextGrenade::GetContext();
-  if (spattacker.actor->IsStartingAttack(BGSEquipIndex_INVALID) ||
-      !spattacker.actor->CanThrow(pcontext->EquipIndex) || !pcontext->CheckShouldThrow() ||
-      !CurrentController()->pCombatState->bCanAttack ||
-      (pcontext->pAimController && !pcontext->pAimController->CheckRange()) ||
-      (pcontext->pAimController &&
-       !pcontext->pAimController->CheckAim(fCombatRangedGrenadeProjectileFiringArc.uValue.f)) ||
+  if (spattacker.pObject->IsStartingAttack(BGSEquipIndex_INVALID) ||
+      !spattacker.pObject->CanThrow(pcontext->EquipIndex) || !pcontext->CheckShouldThrow() ||
+      !CurrentController()->pCombatState->bTargetKnown ||
+      (pcontext->spAimController && !pcontext->spAimController->CheckRange()) ||
+      (pcontext->spAimController &&
+       !pcontext->spAimController->CheckAim(fCombatRangedGrenadeProjectileFiringArc.uValue.f)) ||
       !pcontext->StartThrow()) {
     CombatBehaviorThread *thread = CombatBehaviorController_pCurrentThread;
     thread->SetFailed(true);
@@ -1393,15 +1393,15 @@ struct ActorSource {
   ActorHandle handle;
   ActorSource(Actor *ptr, ActorHandle h) : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.value) {
-      ActorManager::GetSmartPointer(source.handle, held);
-      actor = held.ptr;
+      ActorManager::GetSmartPointer(source.handle, spObject);
+      pObject = spObject.ptr;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -1409,12 +1409,12 @@ struct ActorRef {
 class CombatState {
 public:
   char state[0x22];
-  bool bCanAttack;
+  bool bTargetKnown;
 };
 class CombatGroup {
 public:
   char state[0x18];
-  unsigned uiTargetCount;
+  unsigned TargetArray_iSize;
 };
 struct CombatController {
   char state[0x40];
@@ -1457,7 +1457,7 @@ struct ObjectPtr {
 class CombatBehaviorThread {
 public:
   char stack[0x128];
-  ObjectPtr current;
+  ObjectPtr ContextPtr;
   char pad[0x158 - 0x128 - sizeof(ObjectPtr)];
   CombatBehaviorController *pController;
   void SetFailed(bool abFailed);
@@ -1468,7 +1468,7 @@ static inline CombatController *CurrentController() { return CombatBehaviorContr
 template <class T> class CombatBehaviorContext {
 public:
   static T *GetContext() {
-    ObjectPtr current = CombatBehaviorController_pCurrentThread->current;
+    ObjectPtr current = CombatBehaviorController_pCurrentThread->ContextPtr;
     BehaviorFrames *frames = current.pThread;
     BehaviorFrame *entries = (frames->capacity & 0x80000000u) ? frames->local : frames->heap;
     return reinterpret_cast<T *>(frames->stack.pBuffer + entries[current.uiStackIndex].stackOffset);
@@ -1490,22 +1490,22 @@ public:
   virtual bool CheckAim(float afArc);
   bool CheckRange();
   char state[0x78];
-  NiPoint3 kTargetPoint;
+  NiPoint3 TargetLocation;
   char aimState[0x18];
-  float fAttackTime;
+  float fImpactTime;
 };
 
 class CombatBehaviorContextGrenade : public CombatBehaviorContext<CombatBehaviorContextGrenade> {
 public:
   void *pad00;
-  CombatProjectileAimController *pAimController;
+  CombatProjectileAimController *spAimController;
   char pad10[0x10];
   BGSEquipIndex EquipIndex;
-  float fThrowChance;
+  float fExplosionRadius;
   bool CheckShouldThrow() const;
   bool StartThrow();
   bool CheckThrowAim(float afArc) {
-    CombatProjectileAimController *paim = pAimController;
+    CombatProjectileAimController *paim = spAimController;
     return !paim || paim->CheckAim(afArc);
   }
 };
@@ -1608,20 +1608,20 @@ void CombatBehaviorGrenadeThrowAtGroup::Enter() {
   bool bstarted = false;
   CombatGroup *pgroup = CurrentController()->pCombatGroup;
   CombatBehaviorContextGrenade *pcontext = CombatBehaviorContextGrenade::GetContext();
-  if (pgroup->uiTargetCount >= iCombatRangedGrenadeThrowAtGroupTargetCountMin_uValue_str && !(fCombatRangedGrenadeThrowAtGroupMinExplosionRadius_uValue_str >= pcontext->fThrowChance)) {
-    ActorRef spattacker(CurrentController()->Attacker());
-    ActorRef sptarget(CurrentController()->Target());
+  if (pgroup->TargetArray_iSize >= iCombatRangedGrenadeThrowAtGroupTargetCountMin_uValue_str && !(fCombatRangedGrenadeThrowAtGroupMinExplosionRadius_uValue_str >= pcontext->fExplosionRadius)) {
+    CombatHandlePtr_Actor spattacker(CurrentController()->Attacker());
+    CombatHandlePtr_Actor sptarget(CurrentController()->Target());
     unsigned uirequiredTargetCount =
-        sptarget.actor == TESObjectREFR_pPlayerRefr || IsBeyondRange(sptarget.actor, spattacker.actor, fCombatRangedGrenadeThrowMinimumRange_uValue_str) ? iCombatRangedGrenadeThrowAtGroupTargetCountMax_uValue_str : iCombatRangedGrenadeThrowAtGroupTargetCountMin_uValue_str;
-    if (pgroup->uiTargetCount >= uirequiredTargetCount && !spattacker.actor->IsStartingAttack(BGSEquipIndex_INVALID) &&
-        spattacker.actor->CanThrow(pcontext->EquipIndex) && pcontext->pAimController && pcontext->CheckShouldThrow() &&
-        CurrentController()->pCombatState->bCanAttack &&
-        (!pcontext->pAimController || pcontext->pAimController->CheckRange())) {
-      const NiPoint3 &ktargetPoint = pcontext->pAimController->kTargetPoint;
-      float fattackTime = pcontext->pAimController->fAttackTime;
-      BSTArray<TargetLocation, BSScrapArrayAllocator> targetLocationArray(pgroup->uiTargetCount);
+        sptarget.pObject == TESObjectREFR_pPlayerRefr || IsBeyondRange(sptarget.pObject, spattacker.pObject, fCombatRangedGrenadeThrowMinimumRange_uValue_str) ? iCombatRangedGrenadeThrowAtGroupTargetCountMax_uValue_str : iCombatRangedGrenadeThrowAtGroupTargetCountMin_uValue_str;
+    if (pgroup->TargetArray_iSize >= uirequiredTargetCount && !spattacker.pObject->IsStartingAttack(BGSEquipIndex_INVALID) &&
+        spattacker.pObject->CanThrow(pcontext->EquipIndex) && pcontext->spAimController && pcontext->CheckShouldThrow() &&
+        CurrentController()->pCombatState->bTargetKnown &&
+        (!pcontext->spAimController || pcontext->spAimController->CheckRange())) {
+      const NiPoint3 &ktargetPoint = pcontext->spAimController->TargetLocation;
+      float fattackTime = pcontext->spAimController->fImpactTime;
+      BSTArray<TargetLocation, BSScrapArrayAllocator> targetLocationArray(pgroup->TargetArray_iSize);
       CollectTargets collect = {fattackTime, ktargetPoint, pcontext, targetLocationArray};
-      CombatGroup_ForEachTargetT_lambda_e926cdb3(pgroup, collect, sptarget.actor);
+      CombatGroup_ForEachTargetT_lambda_e926cdb3(pgroup, collect, sptarget.pObject);
       const unsigned uiothersRequired = uirequiredTargetCount - 1;
       if (targetLocationArray.size >= uiothersRequired) {
         unsigned uivalidTargetCount = 0;
@@ -1653,7 +1653,7 @@ struct BSFixedString {
 
 struct Node {
     char header[8];
-    char name[8];
+    char Name[8];
 };
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
@@ -1668,7 +1668,7 @@ void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorFunc1(void* re
     Node* node = CombatBehaviorTree_CreateConditionalNode_Actor_CombatBehaviorAttacker(arCondition, true);
     char pname[260];
     FormatTextBuffer(pname, 260, "ConditionalNode - %s", apName);
-    BSFixedString_operator_assign_2(node->name, BSFixedString(pname));
+    BSFixedString_operator_assign_2(node->Name, BSFixedString(pname));
     CombatBehaviorTreeNode_AddChild(node, apNode);
     CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
@@ -1735,7 +1735,7 @@ bool RandomBoolChance(float a_chance);
 struct CombatBehaviorTreeNode
 {
 	const void* const* m_vtable;  // 00
-	BSFixedString m_name;         // 08
+	BSFixedString Name;         // 08
 	CombatBehaviorTreeNode* pParent;                  // 10
 	void* pChildArray;                  // 18
 	void* unk20;                  // 20
@@ -1754,7 +1754,7 @@ struct TreeBuilder;
 // The value returned: what CombatBehaviorTree_AddNode makes of the node's name and the builder.
 struct TreeNodeResult
 {
-	void* m_first;   // 00
+	void* NodeArray_pBuffer;   // 00
 	void* m_second;  // 08
 
 	TreeNodeResult(const TreeNodeResult& a_other);
@@ -1790,7 +1790,7 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorContextGrenade(con
 
 	char pname[260];
 	FormatTextBuffer(pname, 260, "RandomNode - %s", apName);
-	node->m_name.BSFixedString_operator_assign_2(BSFixedString(pname));
+	node->Name.BSFixedString_operator_assign_2(BSFixedString(pname));
 	CombatBehaviorTreeNode_AddChild(node, apNode);
 	return CombatBehaviorTree_AddNode(apName, apNode);
 }

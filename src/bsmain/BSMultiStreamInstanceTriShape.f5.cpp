@@ -85,11 +85,11 @@ class BSMultiStreamInstanceTriShape {
 public:
   virtual unsigned AddGroup(unsigned, unsigned short *, unsigned, float);
   char sceneData[0x60 - 8];
-  NiPoint3 translate;
+  NiPoint3 m_kLocal_m_Translate;
   char transformState[0xbc - 0x6c];
   float worldScale;
   char geometryState[0x108 - 0xc0];
-  unsigned __int64 flags;
+  unsigned __int64 m_uFlags;
   char instanceState[0x170 - 0x110];
   Groups GroupsA;
   unsigned uiNumTrianglesPerInstance, uiMaxInstancesPerGroup;
@@ -106,18 +106,18 @@ unsigned BSMultiStreamInstanceTriShape::AddGroup(
   NiPoint3 high = {-FLT_MAX, -FLT_MAX, -FLT_MAX};
   unsigned short *pos = apfInstanceData;
   for (unsigned i = 0; i < auiInstanceCount; ++i) {
-    float value = BSUtilities_ConvertHalfToFloat(*pos) + translate.x;
+    float value = BSUtilities_ConvertHalfToFloat(*pos) + m_kLocal_m_Translate.x;
     if (low.x >= value)
       low.x = value;
-    value = BSUtilities_ConvertHalfToFloat(*pos) + translate.x;
+    value = BSUtilities_ConvertHalfToFloat(*pos) + m_kLocal_m_Translate.x;
     if (high.x <= value)
       high.x = value;
 
     const unsigned short *yCoord = &pos[1];
-    value = BSUtilities_ConvertHalfToFloat(*yCoord) + translate.y;
+    value = BSUtilities_ConvertHalfToFloat(*yCoord) + m_kLocal_m_Translate.y;
     if (low.y >= value)
       low.y = value;
-    value = BSUtilities_ConvertHalfToFloat(*yCoord) + translate.y;
+    value = BSUtilities_ConvertHalfToFloat(*yCoord) + m_kLocal_m_Translate.y;
     if (high.y <= value)
       high.y = value;
     ++pos;
@@ -176,7 +176,7 @@ unsigned BSMultiStreamInstanceTriShape::AddGroup(
   } else {
     GroupsA.entries()[index] = group;
   }
-  flags |= 0x800;
+  m_uFlags |= 0x800;
   worldScale = 1.0f;
 
   // Publish the new bounds and flags before releasing the lock.

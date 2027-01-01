@@ -560,27 +560,27 @@ namespace Scaleform
 
 // @f4 0x1422f0a30  Scaleform/kernel/heapmh/HeapMH_AllocBitSet2.cpp:194
 namespace ns_Scaleform_HeapMH_AllocBitSet2MH_GetUsableSize {
-struct Local {
+struct Scaleform_HeapMH_MagicHeadersInfo {
     uint8_t unk00[0x10];
-    void* base;
-    uint8_t* end;
+    void* BitSet;
+    uint8_t* AlignedStart;
     uint8_t unk20[0x20];
 };
 
 struct PageMH {
     uint8_t unk00[0x18];
-    void* container;
+    void* Start;
 };
 
-void Scaleform_HeapMH_GetMagicHeaders(void* container, Local* out);
+void Scaleform_HeapMH_GetMagicHeaders(void* container, Scaleform_HeapMH_MagicHeadersInfo* out);
 int64_t Scaleform_Heap_BitSet2_GetBlockSize(void* base, int64_t count);
 
 int64_t Scaleform_HeapMH_AllocBitSet2MH_GetUsableSize(void* unused, PageMH* page, uint8_t* ptr)
 {
-    Local headers;
-    Scaleform_HeapMH_GetMagicHeaders(page->container, &headers);
-    int64_t count = (ptr - headers.end) >> 4;
-    return Scaleform_Heap_BitSet2_GetBlockSize(headers.base, count) << 4;
+    Scaleform_HeapMH_MagicHeadersInfo headers;
+    Scaleform_HeapMH_GetMagicHeaders(page->Start, &headers);
+    int64_t count = (ptr - headers.AlignedStart) >> 4;
+    return Scaleform_Heap_BitSet2_GetBlockSize(headers.BitSet, count) << 4;
 }
 }   // namespace ns_Scaleform_HeapMH_AllocBitSet2MH_GetUsableSize
 

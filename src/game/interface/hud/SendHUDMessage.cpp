@@ -94,10 +94,10 @@ namespace ns_SendHUDMessage_OnPlayerReloaded {
 class PlayerWeaponReloadEvent
 {
 public:
-    PlayerWeaponReloadEvent(bool abStarted, bool abSuccess) throw() : bStarted(abStarted), bSuccess(abSuccess) {}
+    PlayerWeaponReloadEvent(bool abStarted, bool abSuccess) throw() : OptionalValue_AlignedBuffer(abStarted), OptionalValue_hasValue(abSuccess) {}
 
-    bool bStarted;
-    bool bSuccess;
+    bool OptionalValue_AlignedBuffer;
+    bool OptionalValue_hasValue;
 };
 
 template <class Event>
@@ -242,10 +242,10 @@ extern BSTGlobalEventEventSourceHUDNotificationEvent* BSTSingletonSDMBase_pinsta
 class HUDNotificationEvent
 {
 public:
-    BSFixedString name;
-    BSFixedStringCS text;
+    BSFixedString MessageType;
+    BSFixedStringCS MessageTitle;
     uint8_t pad18[0x2C];
-    bool valid;
+    bool SuppressNotification;
 };
 
 class TESQuest
@@ -259,7 +259,7 @@ void TESQuest::DisplayQuestStarted(TESQuest& arQuest)
 {
     HUDNotificationEvent event;
     HUDNotificationEvent* result = HUDNotificationEvent_ctor_BSFixedString_TESQuest(&event, HUDCRC32_HDT_QUEST_ADDED, arQuest);
-    if (!result->valid) {
+    if (!result->SuppressNotification) {
         BSTGlobalEventEventSourceHUDNotificationEvent* source = BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
         if (!source) {
             source = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent, static_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer) + 0x10);
@@ -269,7 +269,7 @@ void TESQuest::DisplayQuestStarted(TESQuest& arQuest)
     }
     *(reinterpret_cast<uint8_t*>(&event) + 0x38) = 0;
     BSFixedStringCS_dtor(reinterpret_cast<BSFixedStringCS*>(reinterpret_cast<uint8_t*>(&event) + 8));
-    BSFixedString_dtor(&event.name);
+    BSFixedString_dtor(&event.MessageType);
 }
 }   // namespace ns_SendHUDMessage_DisplayQuestStarted
 
@@ -682,11 +682,11 @@ extern uint32_t HUDMenuUtils_CameraPort_m_top;
 extern uint32_t HUDMenuUtils_CameraPort_m_bottom;
 
 struct NiCamera {
-    uint64_t m_o00, m_o08, m_o10, m_o18, m_o20, m_o28, m_o30, m_o38;
+    uint64_t m_o00, m_o08, m_kName, m_spControllers, pExtra, m_pkParent, m_o30, m_o38;
     uint64_t m_o40, m_o48, m_o50, m_o58, m_o60, m_o68, m_o70, m_o78;
     uint64_t m_o80, m_o88, m_o90, m_o98, m_oa0, m_oa8, m_ob0, m_ob8;
     uint64_t m_oc0, m_oc8, m_od0, m_od8, m_oe0, m_oe8, m_of0, m_of8;
-    uint64_t m_o100, m_o108, m_o110, m_o118;
+    uint64_t m_spCollisionObject, m_uFlags, uiUserData, m_o118;
     char m_o120[0x40];
     uint64_t m_o160, m_o168, m_o170, m_o178;
     uint32_t m_fMaxFarNearRatio;
@@ -750,7 +750,7 @@ bool SendHUDMessage_lambda_3917b636_operator_call(lambda_3917b636* key, layout::
 // @f4 0x140ae2950  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SendHUDMessage_lambda_4b841932_operator_call {
 // Control word of a model database entry. // src: PDB 1.10.155
-struct ModelDBEntry
+struct BSResource_Entry
 {
     char Reserved[0xC];
     volatile uint32_t Ctrl;
@@ -758,14 +758,14 @@ struct ModelDBEntry
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* aDatabase, ModelDBEntry* aEntry);
+extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* aDatabase, BSResource_Entry* aEntry);
 
 // Force-loads the model entry when its control word is in the pending state.
 // src: PDB 1.10.155 (<lambda_4b8419320259b2f2cc53891aa22d910e>::operator())
-char SendHUDMessage_lambda_4b841932_operator_call(void* aHandle, ModelDBEntry** aEntryPtr)
+char SendHUDMessage_lambda_4b841932_operator_call(void* aHandle, BSResource_Entry** aEntryPtr)
 {
     (void)aHandle;
-    ModelDBEntry* entry = *aEntryPtr;
+    BSResource_Entry* entry = *aEntryPtr;
     unsigned __int64 databasePtr = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t state = entry->Ctrl & 0x70000000u;
     state += 0xF0000000u;
@@ -926,8 +926,8 @@ struct BGSSoundDescriptorForm {
 
 class BGSSoundDescriptorForm;
 struct HUDPerkVaultBoyData {
-    BGSSoundDescriptorForm swfName;
-    void* soundForm;
+    BGSSoundDescriptorForm SwfName;
+    void* pSoundForm;
     uint8_t pad28;
     uint8_t pad28_hi;
     uint8_t pad2A;
@@ -951,19 +951,19 @@ struct BSFixedString {
 void BSFixedString::ShowPerkVaultBoyOnHUD(const BGSSoundDescriptorForm& arPerkVaultBoySwfName, const BGSSoundDescriptorForm* apSoundForm)
 {
     HUDPerkVaultBoyData perkVBData;
-    BSFixedString_ctor(&perkVBData.swfName);
-    perkVBData.soundForm = nullptr;
+    BSFixedString_ctor(&perkVBData.SwfName);
+    perkVBData.pSoundForm = nullptr;
     perkVBData.pad28 = 0x0; perkVBData.pad28_hi = 0x0;
     perkVBData.pad2A = 0;
-    BSFixedString_operator_assign(&perkVBData.swfName, &arPerkVaultBoySwfName);
+    BSFixedString_operator_assign(&perkVBData.SwfName, &arPerkVaultBoySwfName);
     void* source = BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;
-    perkVBData.soundForm = (void*)apSoundForm;
+    perkVBData.pSoundForm = (void*)apSoundForm;
     if (source == nullptr) {
         source = BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_HUDPerkVaultBoyData, (uint8_t*)BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
         BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData = source;
     }
     BSTEventSource_HUDPerkVaultBoyData_Notify((uint8_t*)source + 0x10, &perkVBData);
-    BSFixedString_dtor(&perkVBData.swfName);
+    BSFixedString_dtor(&perkVBData.SwfName);
 }
 }   // namespace ns_SendHUDMessage_ShowPerkVaultBoyOnHUD
 
@@ -986,18 +986,18 @@ extern "C" void BSTEventSource_DisplayFatigueWarningEvent_Notify(void* a1, void*
 
 // Applies the value to the singleton.
 // src: reasoned name
-struct Flags
+struct DisplayFatigueWarningEvent
 {
-    unsigned char a;
-    unsigned char b;
+    unsigned char OptionalValue_AlignedBuffer;
+    unsigned char OptionalValue_hasValue;
 };
 
 void SendHUDMessage_ShowFatigueWarningOnHUD()
 {
     void* p = BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent;
-    Flags f;
-    f.a = 1;
-    f.b = 1;
+    DisplayFatigueWarningEvent f;
+    f.OptionalValue_AlignedBuffer = 1;
+    f.OptionalValue_hasValue = 1;
     if (p == NULL)
     {
         p = BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DisplayFatigueWarningEvent, (char*)BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
@@ -1050,9 +1050,9 @@ uint32_t SendHUDMessage_lambda_1ebe2d6e_helper_func_cdecl(BGSBaseAlias* apAlias)
 
 // @f4 0x140ae3240  game/interface/hud/SendHUDMessage.cpp:321
 namespace ns_SendNotificationEvent {
-struct Request {
+struct HUDNotificationEvent {
     char prefix[0x3c];
-    bool disabled;
+    bool SuppressNotification;
 };
 
 struct Context {
@@ -1065,11 +1065,11 @@ extern Context* BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
 extern Context BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent;
 
 Context* BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(Context* object, void* context);
-void BSTEventSource_HUDNotificationEvent_Notify(void* state, Request* request);
+void BSTEventSource_HUDNotificationEvent_Notify(void* state, HUDNotificationEvent* request);
 
-void SendNotificationEvent(Request* arEvent)
+void SendNotificationEvent(HUDNotificationEvent* arEvent)
 {
-    if (!arEvent->disabled) {
+    if (!arEvent->SuppressNotification) {
         Context* context = BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
         if (!context) {
             context = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
@@ -1175,7 +1175,7 @@ struct Object;
 
 struct Object
 {
-	unsigned __int64 u0;
+	unsigned __int64 _Myptr;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -1193,10 +1193,10 @@ Object* UIMessageDataFactory_CreateT_HUDData(Object* apThis)
 	if (r1)
 	{
 	unsigned __int64 r2 = HUDData_ctor(r1);
-	apThis->u0 = r2;
+	apThis->_Myptr = r2;
 	return apThis;
 	}
-	apThis->u0 = 0;
+	apThis->_Myptr = 0;
 	return apThis;
 }
 }   // namespace ns_UIMessageDataFactory_CreateT_HUDData
@@ -1463,16 +1463,16 @@ class HUDDataBase : public UIMessage {
 public:
     HUDDataBase(int32_t type);
 private:
-    char m_name[0x08];  // +0x18  BSFixedString
-    int32_t m_type;     // +0x20
+    char MessageType[0x08];  // +0x18  BSFixedString
+    int32_t eClassType;     // +0x20
 };
 
 HUDDataBase::HUDDataBase(int32_t type)
 {
     UIMessage_ctor(this);
     *(void**)this = HUDDataBase_vftable;
-    BSFixedString_ctor_char(m_name, 0);
-    m_type = type;
+    BSFixedString_ctor_char(MessageType, 0);
+    eClassType = type;
 }
 
 // @f4 0x140ae3ae0  game/interface/hud/HUDEvents.h:180
@@ -1540,7 +1540,7 @@ struct HUDData
     uint8_t pad19[0xf];
     unsigned char m28; // +0x28
     uint8_t pad29[0x7];
-    unsigned char m30; // +0x30
+    void* FixedStringData; // +0x30
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1556,7 +1556,7 @@ void* UIMessage_dtor(void*);
 void* HUDData_scalar_deleting_dtor(HUDData* apArg1, int apArg2)
 {
     apArg1->m0 = HUDData_vftable;
-    BSFixedString_dtor(&apArg1->m30);
+    BSFixedString_dtor(&apArg1->FixedStringData);
     BSFixedStringCS_dtor(&apArg1->m28);
     BSFixedString_dtor(&apArg1->m18);
     apArg1->m0 = IUIMessageData_vftable;
@@ -1683,59 +1683,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_ClearHUDMessagesEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ClearHUDMessagesEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_ClearHUDMessagesEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_ClearHUDMessagesEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_ClearHUDMessagesEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ClearHUDMessagesEvent::BSTEventSource_ClearHUDMessagesEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_ClearHUDMessagesEvent_Notify
 
@@ -1825,59 +1825,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_HUDNotificationEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HUDNotificationEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_HUDNotificationEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_HUDNotificationEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_HUDNotificationEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HUDNotificationEvent::BSTEventSource_HUDNotificationEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_HUDNotificationEvent_Notify
 
@@ -1967,59 +1967,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_HUDPerkVaultBoyData;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HUDPerkVaultBoyData* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_HUDPerkVaultBoyData {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_HUDPerkVaultBoyData_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_HUDPerkVaultBoyData_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HUDPerkVaultBoyData::BSTEventSource_HUDPerkVaultBoyData_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_HUDPerkVaultBoyData_Notify
 
@@ -2109,59 +2109,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_ShowHUDMessageEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ShowHUDMessageEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_ShowHUDMessageEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_ShowHUDMessageEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_ShowHUDMessageEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ShowHUDMessageEvent::BSTEventSource_ShowHUDMessageEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_ShowHUDMessageEvent_Notify
 
@@ -2251,59 +2251,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_DisplayFatigueWarningEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_DisplayFatigueWarningEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_DisplayFatigueWarningEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_DisplayFatigueWarningEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_DisplayFatigueWarningEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_DisplayFatigueWarningEvent::BSTEventSource_DisplayFatigueWarningEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_DisplayFatigueWarningEvent_Notify
 
@@ -2393,59 +2393,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_PlayerSetWeaponStateEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_PlayerSetWeaponStateEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_PlayerSetWeaponStateEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_PlayerSetWeaponStateEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_PlayerSetWeaponStateEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_PlayerSetWeaponStateEvent::BSTEventSource_PlayerSetWeaponStateEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_PlayerSetWeaponStateEvent_Notify
 
@@ -2535,59 +2535,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_PlayerWeaponReloadEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_PlayerWeaponReloadEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_PlayerWeaponReloadEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_PlayerWeaponReloadEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_PlayerWeaponReloadEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_PlayerWeaponReloadEvent::BSTEventSource_PlayerWeaponReloadEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_PlayerWeaponReloadEvent_Notify
 

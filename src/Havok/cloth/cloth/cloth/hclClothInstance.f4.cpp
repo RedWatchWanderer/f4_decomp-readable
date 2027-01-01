@@ -255,14 +255,14 @@ struct ConstraintFields {
 };
 
 struct ConstraintEntry {
-    int m_target;
+    int m_bufferIndex;
     ConstraintFields m_fields;
 };
 
 struct BufferBlock {
     char m_pad0[0x28];
-    ConstraintEntry* m_entries;  // 0x28
-    int m_count;                 // 0x30
+    ConstraintEntry* m_usedBuffers_m_data;  // 0x28
+    int m_usedBuffers_m_size;                 // 0x30
 };
 
 class ClothConstraint {
@@ -276,9 +276,9 @@ public:
 
 struct ClothData {
     char m_pad0[0x28];
-    ClothConstraint** m_constraints; // 0x28
+    ClothConstraint** m_bufferDefinitions_m_data; // 0x28
     char m_pad1[0x28];               // 0x30
-    BufferBlock** m_blocks;          // 0x58
+    BufferBlock** m_clothStateDatas_m_data;          // 0x58
 };
 
 struct ClothInstance {
@@ -294,13 +294,13 @@ struct ClothInstance {
 // match expected layout." and "Cloth\\hclClothInstance.cpp" in the executable.
 bool* hclClothInstance_checkInstanceValidity(ClothInstance* self, bool& valid)
 {
-    BufferBlock* block = self->m_data->m_blocks[self->m_blockIndex];
-    for (int i = 0; i < block->m_count; ++i) {
-        int target = block->m_entries[i].m_target;
+    BufferBlock* block = self->m_data->m_clothStateDatas_m_data[self->m_blockIndex];
+    for (int i = 0; i < block->m_usedBuffers_m_size; ++i) {
+        int target = block->m_usedBuffers_m_data[i].m_bufferIndex;
         void* context = self->m_table[target];
-        ClothConstraint* constraint = self->m_data->m_constraints[target];
+        ClothConstraint* constraint = self->m_data->m_bufferDefinitions_m_data[target];
         bool scratch;
-        ConstraintFields* fields = &block->m_entries[i].m_fields;
+        ConstraintFields* fields = &block->m_usedBuffers_m_data[i].m_fields;
         bool* result = constraint->check(&scratch, context, fields);
         if (*result == false) {
             {

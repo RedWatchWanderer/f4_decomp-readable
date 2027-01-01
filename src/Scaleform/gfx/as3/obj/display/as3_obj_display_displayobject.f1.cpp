@@ -109,7 +109,7 @@ public:
     InvalidArgument = 1508
   };
   class Error {
-    int id;
+    int ID;
     ASString Message;
 
   public:
@@ -146,7 +146,7 @@ public:
 namespace fl_filters {
 class BitmapFilter : public fl::Object {
 public:
-  Render::Filter *pFilter;
+  Render::Filter *FilterData;
 };
 } // namespace fl_filters
 namespace fl_display {
@@ -197,7 +197,7 @@ void BitmapData::applyFilter(const Value &, BitmapData *sourceBitmapData,
                              (long)(sourceRect->x + sourceRect->width),
                              (long)(sourceRect->y + sourceRect->height)};
   Render::Point<long> pt((long)destPoint->x, (long)destPoint->y);
-  Render::Filter *f = filter->pFilter;
+  Render::Filter *f = filter->FilterData;
   if (!f) {
     GetVM().pUI->Output(2, "The method BitmapData::applyFilter (unsupported filter type) is not implemented\n");
     return;
@@ -366,7 +366,7 @@ public:
         Error(ErrorID id, VM& vm);
 
     private:
-        ErrorID Id;
+        ErrorID ID;
         ASString Message;
     };
 };
@@ -567,7 +567,7 @@ public:
         Error(ErrorID errorId, VM& vm);
 
     private:
-        ErrorID Id;
+        ErrorID ID;
         ASString Message;
     };
 
@@ -590,8 +590,8 @@ private:
     class UserDataHolder;
 
     Traits* pTraits;
-    void* pDynamicSlots;
-    UserDataHolder* pUserData;
+    void* DynAttrs;
+    UserDataHolder* pUserDataHolder;
 };
 
 namespace Instances {
@@ -862,13 +862,13 @@ namespace Scaleform
                         void* unk10;    // 0x10
                         void* unk18;    // 0x18
                         void* unk20;    // 0x20
-                        void* unk28;    // 0x28
-                        void* unk30;    // 0x30
-                        void* unk38;    // 0x38
-                        void* unk40;    // 0x40
-                        void* unk48;    // 0x48
+                        void* pTraits;    // 0x28
+                        void* DynAttrs;    // 0x30
+                        void* pUserDataHolder;    // 0x38
+                        void* VMRef;    // 0x40
+                        void* pImpl_pObject;    // 0x48
                         void* unk50;    // 0x50
-                        void* unk58;    // 0x58
+                        void* pLoaderInfo;    // 0x58
                         DisplayObjectBase* pDispObj;   // 0x60
                     };
 
@@ -2330,7 +2330,7 @@ public:
     InvalidArgument = 1508
   };
   class Error {
-    int id;
+    int ID;
     ASString Message;
 
   public:
@@ -2657,8 +2657,8 @@ void DisplayObject::scrollRectSet(const Value&, fl_geom::Rectangle* value) {
 
 // @f4 0x142263840  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:462
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_stageHeightGet {
-struct SPtr_Traits { layout::AS3_Traits* pObject; };   // the members used here
-struct Stage { char pad00[0x28]; SPtr_Traits pTraits; };   // the members used here
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Traits { layout::AS3_Traits* pObject; };   // the members used here
+struct Stage { char pad00[0x28]; Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Traits pTraits; };   // the members used here
 
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t security_cookie;
@@ -2682,8 +2682,8 @@ void Scaleform_GFx_AS3_Instances_fl_display_Stage_stageHeightGet(Stage* self,int
 
 // @f4 0x1422638d0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:476
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_stageWidthGet {
-struct SPtr_Traits { layout::AS3_Traits* pObject; };   // the members used here
-struct Stage { char pad00[0x28]; SPtr_Traits pTraits; };   // the members used here
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Traits { layout::AS3_Traits* pObject; };   // the members used here
+struct Stage { char pad00[0x28]; Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Traits pTraits; };   // the members used here
 
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t security_cookie;

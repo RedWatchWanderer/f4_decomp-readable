@@ -155,8 +155,8 @@ public:
 }
 
 struct StringFileEntry {
-    BSFixedString kKey;
-    StringFileInfo* pValue;
+    BSFixedString Key;
+    StringFileInfo* Value;
     StringFileEntry* pNext;
 };
 
@@ -177,13 +177,13 @@ struct StringFileTable {
             StringFileEntry* pEntry = &pEntries[uiHash & (uiCapacity - 1)];
             if (pEntry && pEntry->pNext) {
                 do {
-                    if (pEntry->kKey.pData == arKey.pData) { pResult = pEntry; break; }
+                    if (pEntry->Key.pData == arKey.pData) { pResult = pEntry; break; }
                     pEntry = pEntry->pNext;
                 } while (pEntry && pEntry != pSentinel);
             }
         }
         const bool bFound = pResult != 0;
-        if (bFound) { arValue = pResult->pValue; return true; }
+        if (bFound) { arValue = pResult->Value; return true; }
         return bFound;
     }
 
@@ -276,7 +276,7 @@ public:
         AutoScrapBuffer(size_t aSize, size_t aAlignment);
         ~AutoScrapBuffer();
 
-        void* pBuffer;
+        void* pPtr;
     };
 };
 
@@ -292,10 +292,10 @@ public:
     unsigned long long uiUnknown10;   // ThreadSafeFileMap, meaning unknown
     unsigned long long uiUnknown18;   // ThreadSafeFileMap, meaning unknown
     unsigned long long uiUnknown20;   // ThreadSafeFileMap, meaning unknown
-    unsigned long long uiUnknown28;   // ThreadSafeFileMap, meaning unknown
+    unsigned long long ThreadSafeFileMap_pTerminator;   // ThreadSafeFileMap, meaning unknown
     unsigned long long uiUnknown30;   // ThreadSafeFileMap, meaning unknown
-    unsigned long long uiUnknown38;   // ThreadSafeFileMap, meaning unknown
-    unsigned long long uiUnknown40;   // spPageCache, meaning unknown
+    unsigned long long ThreadSafeFileMap_pTable;   // ThreadSafeFileMap, meaning unknown
+    unsigned long long spPageCache;   // spPageCache, meaning unknown
     BSFile* m_pLockedFile;
     BSFile* m_pFile;
     TESBitArrayFile* pFormUserDataBitArray;
@@ -309,11 +309,11 @@ public:
     unsigned int m_currCellOffset;
     TESObjectCELL* m_pCurrCell;
     unsigned int m_currRefOffset;
-    unsigned int uiCurrentFormType;   // m_currentform
-    unsigned int uiUnknown2A0;   // m_currentform, meaning unknown
-    unsigned int uiCurrentFormFlags;   // m_currentform
-    unsigned int uiUnknown2A8;   // m_currentform, meaning unknown
-    unsigned int uiUnknown2AC;   // m_currentform, meaning unknown
+    unsigned int m_currentform_form;   // m_currentform
+    unsigned int m_currentform_length;   // m_currentform, meaning unknown
+    unsigned int m_currentform_flags;   // m_currentform
+    unsigned int m_currentform_iFormID;   // m_currentform, meaning unknown
+    unsigned int m_currentform_iVersionControl;   // m_currentform, meaning unknown
     unsigned int uiUnknown2B0;   // m_currentform, meaning unknown
     unsigned int m_currentchunkID;
     unsigned int m_actualChunkSize;
@@ -346,7 +346,7 @@ void BGSLocalizedStringIL::LoadChunk(TESFile& arFile)
     else if (arFile.m_actualChunkSize)
     {
         MemoryManager::AutoScrapBuffer buf(arFile.m_actualChunkSize, 8);
-        char* pString = static_cast<char*>(buf.pBuffer);
+        char* pString = static_cast<char*>(buf.pPtr);
         arFile.GetChunkData(pString);
         StringData << pString;
     }
@@ -389,7 +389,7 @@ class TESFile
 {
 public:
     unsigned char pad00[0x70];
-    char cFilename[0x104];   // 70
+    char m_Filename[0x104];   // 70
 };
 
 class BGSLocalizedStringFileMgr;
@@ -412,8 +412,8 @@ public:
 
 struct FileMgrEntry
 {
-    BSStringPool::Entry* pKey;          // 00
-    BGSLocalizedStringFileMgr* pValue;  // 08
+    BSStringPool::Entry* Key;          // 00
+    BGSLocalizedStringFileMgr* Value;  // 08
     FileMgrEntry* pNext;                // 10
 };
 
@@ -444,7 +444,7 @@ public:
             {
                 do
                 {
-                    if (pentry->pKey == arKey.pData)
+                    if (pentry->Key == arKey.pData)
                     {
                         pfound = pentry;
                         break;
@@ -455,7 +455,7 @@ public:
         }
         bool bfound = pfound != 0;
         if (bfound)
-            arValue = pfound->pValue;
+            arValue = pfound->Value;
         return bfound;
     }
 
@@ -504,7 +504,7 @@ void BGSLocalizedStringIL::ResolveID(const TESFile& arFile, unsigned int auiID)
     }
     else
     {
-        BSFixedString filename(arFile.cFilename);
+        BSFixedString filename(arFile.m_Filename);
         BGSLocalizedStringFileMgr* pmgr;
         unsigned int uiCRC;
         if (!ILInfoMap_at_8.GetAt(filename, pmgr, uiCRC) || !pmgr)
@@ -608,7 +608,7 @@ public:
     unsigned int QLength() const;
     const char* QString() const;
 
-    void* pString;
+    void* pData;
 };
 
 namespace MemoryManager {
@@ -617,7 +617,7 @@ namespace MemoryManager {
         AutoScrapBuffer(size_t size, size_t alignment);
         ~AutoScrapBuffer();
 
-        void* pData;
+        void* pPtr;
     };
 }
 
@@ -632,7 +632,7 @@ bool TagifyString(BSFixedStringCS* arString, uint32_t auiID)
     bool result = true;
     unsigned int size = arString->QLength() + 14;
     MemoryManager::AutoScrapBuffer buf(size, 8);
-    char* text = (char*)buf.pData;
+    char* text = (char*)buf.pPtr;
 
     const char* current = arString->QString();
     bool hasID = false;
@@ -646,11 +646,11 @@ bool TagifyString(BSFixedStringCS* arString, uint32_t auiID)
             result = false;
         } else {
             FormatTextBuffer(text, size, "%s%08X%c%s", "<ID=", auiID, '>', arString->QString() + 13);
-            AssignStringHandle(&arString->pString, text);
+            AssignStringHandle(&arString->pData, text);
         }
     } else {
         FormatTextBuffer(text, size, "%s%08X%c%s", "<ID=", auiID, '>', arString->QString());
-        AssignStringHandle(&arString->pString, text);
+        AssignStringHandle(&arString->pData, text);
     }
     return result;
 }

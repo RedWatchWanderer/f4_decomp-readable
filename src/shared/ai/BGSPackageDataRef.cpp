@@ -52,10 +52,10 @@ namespace ns_BGSPackageDataRef_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -65,10 +65,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BGSPackageDataRef_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -128,7 +128,7 @@ public:
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     uint64_t fields_30[26];
-    ExtraDataList* extraDataList;
+    ExtraDataList* spExtraList;
 };
 
 class TESQuest;
@@ -144,36 +144,36 @@ struct AITargetContext {
     const TESQuest* pQuest;
 };
 
-struct ObjectHandle {
-    uint32_t value;
-    ObjectHandle() throw() : value(0) {}
+struct BSPointerHandle_TESObjectREFR {
+    uint32_t iBits;
+    BSPointerHandle_TESObjectREFR() throw() : iBits(0) {}
 };
 
 struct SmartRef {
-    TESObjectREFR* ptr;
-    SmartRef() throw() : ptr(0) {}
-    explicit SmartRef(TESObjectREFR* p) throw() : ptr(p)
+    TESObjectREFR* m_pObject;
+    SmartRef() throw() : m_pObject(0) {}
+    explicit SmartRef(TESObjectREFR* p) throw() : m_pObject(p)
     {
-        if (ptr) _InterlockedIncrement(&ptr->refCount);
+        if (m_pObject) _InterlockedIncrement(&m_pObject->refCount);
     }
     ~SmartRef() throw()
     {
-        if (ptr) {
-            BSHandleRefObject* object = ptr;
+        if (m_pObject) {
+            BSHandleRefObject* object = m_pObject;
             if ((_InterlockedDecrement(&object->refCount) & 0x3ff) == 0) object->DeleteThis();
         }
     }
-    explicit SmartRef(const ObjectHandle& handle) throw();
-    operator bool() const { return ptr != 0; }
+    explicit SmartRef(const BSPointerHandle_TESObjectREFR& handle) throw();
+    operator bool() const { return m_pObject != 0; }
 };
 
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ObjectHandle& handle, SmartRef& out) throw();
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle_TESObjectREFR& handle, SmartRef& out) throw();
 
-inline SmartRef::SmartRef(const ObjectHandle& handle) throw() : ptr(0) { BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, *this); }
+inline SmartRef::SmartRef(const BSPointerHandle_TESObjectREFR& handle) throw() : m_pObject(0) { BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, *this); }
 
 class PackageTarget {
 public:
-    ObjectHandle PackageTarget_GetRef(AITargetContext& context) const throw();
+    BSPointerHandle_TESObjectREFR PackageTarget_GetRef(AITargetContext& context) const throw();
 };
 
 BGSPrimitive* ExtraDataList_GetPrimitive(const ExtraDataList* list) throw();
@@ -183,7 +183,7 @@ IAIWorldLocation* BGSAIWorldLocationRefRadius_Allocate(const SmartRef& ref, floa
 class BGSPackageDataRef {
 public:
     uint64_t fields_08[2];
-    PackageTarget* target;
+    PackageTarget* Pointer;
     virtual const IAIWorldLocation* AllocateLocation(AIWorldLocationContext& arContext) const;
 };
 
@@ -203,14 +203,14 @@ const IAIWorldLocation* BGSPackageDataRef::AllocateLocation(AIWorldLocationConte
     MemoryContextScope memoryContext(0x70);
     SmartRef spUser(arContext.rUser);
     AITargetContext targContext = { arContext.rUser, arContext.pQuest };
-    SmartRef spRef(target->PackageTarget_GetRef(targContext));
+    SmartRef spRef(Pointer->PackageTarget_GetRef(targContext));
     float fradius = fAIDistanceRadiusMinLocation_uValue_str;
     IAIWorldLocation* presult;
     if (spRef) {
-        TESObjectREFR* ref = spRef.ptr->formType == 0x41 ? spRef.ptr : 0;
-        if (ref) fradius += TESObjectREFR_GetRadius(spRef.ptr);
+        TESObjectREFR* ref = spRef.m_pObject->formType == 0x41 ? spRef.m_pObject : 0;
+        if (ref) fradius += TESObjectREFR_GetRadius(spRef.m_pObject);
     }
-    if (spRef && ExtraDataList_GetPrimitive(spRef.ptr->extraDataList)) {
+    if (spRef && ExtraDataList_GetPrimitive(spRef.m_pObject->spExtraList)) {
         presult = BGSAIWorldLocationPrimitive_Allocate(spRef);
     } else {
         const SmartRef& location = spRef ? spRef : spUser;
@@ -261,18 +261,18 @@ uint32_t BGSPackageDataRef::GetAcquireType()
 // @f4 0x1406b1440  shared/ai/BGSPackageDataRef.cpp:196
 namespace ns_BGSPackageDataRef_IsValidTarget {
 struct Handle {
-    uint32_t value;
+    uint32_t iBits;
 };
 
 struct NiRefObject {
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    volatile long count;
+    volatile long m_uiRefCount;
 
     void Release()
     {
-        if (!(_InterlockedDecrement(&count) & 0x3ff))
+        if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
             DeleteThis();
     }
 };
@@ -282,13 +282,13 @@ struct TESObjectREFR {
     NiRefObject handleRefCount;
 };
 
-struct ReferencePointer {
-    TESObjectREFR* object;
+struct BSPointerHandleSmartPointer {
+    TESObjectREFR* m_pObject;
 
     void Release()
     {
-        if (object)
-            object->handleRefCount.Release();
+        if (m_pObject)
+            m_pObject->handleRefCount.Release();
     }
 };
 
@@ -303,16 +303,16 @@ struct BGSPackageDataRef {
 };
 
 const Handle* PackageTarget_GetRef(const Alias*, Handle*, const AliasContext*);
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const Handle*, ReferencePointer*);
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const Handle*, BSPointerHandleSmartPointer*);
 
 bool BGSPackageDataRef_IsValidTarget(const BGSPackageDataRef* condition, const AliasContext* arContext, const TESObjectREFR* apRef)
 {
     Handle handleStorage;
     const Handle* handle = PackageTarget_GetRef(condition->Pointer, &handleStorage, arContext);
-    ReferencePointer spref = {0};
+    BSPointerHandleSmartPointer spref = {0};
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, &spref);
-    ReferencePointer reference = spref;
-    const bool matches = reference.object && reference.object == apRef;
+    BSPointerHandleSmartPointer reference = spref;
+    const bool matches = reference.m_pObject && reference.m_pObject == apRef;
     reference.Release();
     return matches;
 }
@@ -478,7 +478,7 @@ struct Object
 
 struct Arg3
 {
-	unsigned int u0;
+	unsigned int iBits;
 };
 
 struct Local8
@@ -503,7 +503,7 @@ void BGSPackageDataRef_RemapInterruptData(Object* apThis, unsigned int aeTargetD
 	{
 	PackageTarget_SetTargType(apThis->u10, PTT_REFERENCE);
 	unsigned __int64 u104 = apThis->u10;
-	kLocal8.u0 = ahRef->u0;
+	kLocal8.u0 = ahRef->iBits;
 	PackageTarget_SetTargReference_BSPointerHandle(u104, &kLocal8);
 	}
 	}
@@ -686,10 +686,10 @@ namespace ns_BGSPackageDataRef_lambda_7c816417_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -699,10 +699,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BGSPackageDataRef_lambda_7c816417_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -1077,7 +1077,7 @@ class BGSPackageDataPointerTemplate : public BGSNamedPackageData<Base>
 public:
 	virtual bool Compare(const IPackageData* apCompare) const;
 
-	Target* m_pPointer;   // 0x18
+	Target* Pointer;   // 0x18
 };
 
 // How this selector's own storage is laid out: its name, then the target pointer.
@@ -1099,7 +1099,7 @@ bool BGSPackageDataPointerTemplate<Base, Target, TypeName>::Compare(const IPacka
 		return bdifferent;
 
 	const BGSPackageDataPointerTemplate* pvalidComparison = dynamic_cast<const BGSPackageDataPointerTemplate*>(apCompare);
-	if (pvalidComparison == 0 || pSelf->m_pPointer->Compare(pvalidComparison->m_pPointer))
+	if (pvalidComparison == 0 || pSelf->m_pPointer->Compare(pvalidComparison->Pointer))
 		return true;
 	return false;
 }
@@ -1358,7 +1358,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackageDataRef()
 // @f4 0x142a56c80  shared/ai/BGSPackageDataRef.cpp:305
 struct BSTScatterTable {
     uint8_t pad[0x1818];
-    void* entries;
+    void* pTable;
 };
 
 struct LocalBSTFactoryManager {
@@ -1383,10 +1383,10 @@ static inline void InsertEntry(BSTScatterTable* table, const uint64_t& key, void
     BSCRC32_GenerateCRC_uint64(hash, key, 0);
     uint32_t hh = hash;
     NoOpPreviousValueFunctor functor;
-    if (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(table, table->entries, hh, key, value, functor)) {
+    if (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(table, table->pTable, hh, key, value, functor)) {
         do {
             BSTScatterTableBase_Rehash_IPackageData(table);
-        } while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(table, table->entries, hh, key, value, functor));
+        } while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(table, table->pTable, hh, key, value, functor));
     }
 }
 

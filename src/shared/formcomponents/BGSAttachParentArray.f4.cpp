@@ -219,9 +219,9 @@ public:
         // src: PC_PDB_2019 0x141b0ed40
         ~AutoScrapBuffer();
 
-        void* GetPtr() const { return data; }
+        void* GetPtr() const { return pPtr; }
 
-        void* data;
+        void* pPtr;
     };
 };
 
@@ -330,7 +330,7 @@ public:
     uint64_t unk2A0;
     uint64_t unk2A8;
     uint64_t unk2B0;
-    uint32_t actualChunkSize;
+    uint32_t m_actualChunkSize;
 };
 
 // The form types.  src: PC_PDB_2019 (ENUM_FORM_ID; the enumerator name is reasoned)
@@ -352,9 +352,9 @@ public:
 
     uint64_t SourceFiles_pArray;
     uint32_t iFormFlags;
-    uint32_t formID;
+    uint32_t iFormID;
     uint16_t sInGameFormFlags;
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 // A keyword form.  src: PC_PDB_2019
@@ -392,7 +392,7 @@ void BGSAttachParentArray::Load(TESFile* apFile, TESForm* apOwner)
         break;
     case GNAM_ID:
     case APGD_ID: {
-        uint32_t size = apFile->actualChunkSize;
+        uint32_t size = apFile->m_actualChunkSize;
         MemoryManager::AutoScrapBuffer buff(size, 8);
         uint32_t* data = static_cast<uint32_t*>(buff.GetPtr());
         uint32_t count = size / 4;
@@ -403,7 +403,7 @@ void BGSAttachParentArray::Load(TESFile* apFile, TESForm* apOwner)
             if (group) {
                 TESForm::AddCompileIndex(uiid, apOwner->GetFile(-1));
                 TESForm* keyword = TESForm::GetFormByNumericID(uiid);
-                if (keyword && keyword->formType == kKeywordForm) {
+                if (keyword && keyword->cFormType == kKeywordForm) {
                     SetParentGroupNumber(static_cast<BGSKeyword*>(keyword), group);
                 }
             }
@@ -419,7 +419,7 @@ namespace ns_BGSTypedKeywordValueArray_2_LoadData_TESFile {
 class TESFile {
 public:
     uint8_t unk00[0x2b8];
-    uint32_t uiChunkSize;
+    uint32_t m_actualChunkSize;
     bool GetChunkData(void* apBuffer, uint32_t auiMaxSize);
 };
 
@@ -440,13 +440,13 @@ public:
 class MemoryManager {
 public:
     struct AutoScrapBuffer {
-        void* pBuffer;
+        void* pPtr;
         AutoScrapBuffer(size_t auiSize, size_t auiAlign);
         ~AutoScrapBuffer();
     };
 protected:
     static void UpdateInitState(char* apMem, uint32_t* apState);
-    friend struct TypedKeywordValue;
+    friend struct BGSTypedKeywordValue_2;
 public:
     void* Allocate(size_t auiSize, uint32_t auiAlign, bool abAlign);
 };
@@ -454,9 +454,9 @@ public:
 extern "C" char MemoryManager_Instance_cbuffer[1];
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
-struct TypedKeywordValue {
-    uint16_t usKeywordIndex;
-    __forceinline TypedKeywordValue() : usKeywordIndex(0xFFFF) {}
+struct BGSTypedKeywordValue_2 {
+    uint16_t KeywordIndex;
+    __forceinline BGSTypedKeywordValue_2() : KeywordIndex(0xFFFF) {}
     void* operator new[](size_t auiSize) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -476,7 +476,7 @@ static __forceinline BGSKeyword* ResolveKeyword(uint32_t auiFormID, TESForm* apF
 template <int N>
 class BGSTypedKeywordValueArray {
 public:
-    TypedKeywordValue* pArray;
+    BGSTypedKeywordValue_2* pArray;
     uint32_t uiSize;
 
     void LoadData(TESFile* apFile, TESForm* apForm);
@@ -485,17 +485,17 @@ public:
 // src: PC_PDB_2019 0x1400491d0
 template <>
 void BGSTypedKeywordValueArray<2>::LoadData(TESFile* apFile, TESForm* apOwner) {
-    uiSize = apFile->uiChunkSize >> 2;
+    uiSize = apFile->m_actualChunkSize >> 2;
     if (uiSize) {
-        pArray = new TypedKeywordValue[uiSize];
+        pArray = new BGSTypedKeywordValue_2[uiSize];
         MemoryManager::AutoScrapBuffer buff(static_cast<size_t>(uiSize) * 4, 8);
-        uint32_t* pIDs = static_cast<uint32_t*>(buff.pBuffer);
+        uint32_t* pIDs = static_cast<uint32_t*>(buff.pPtr);
         apFile->GetChunkData(pIDs, uiSize * 4);
         for (uint32_t i = 0; i < uiSize; ++i) {
-            TypedKeywordValue* pDst = &pArray[i];
+            BGSTypedKeywordValue_2* pDst = &pArray[i];
             BGSKeyword* pKw = ResolveKeyword(pIDs[i], apOwner);
             if (pKw) {
-                pDst->usKeywordIndex = BGSKeyword::GetIndexForTypedKeyword(pKw, static_cast<BGSKeyword::KeywordType>(::BGSKeyword::AttachPoint));
+                pDst->KeywordIndex = BGSKeyword::GetIndexForTypedKeyword(pKw, static_cast<BGSKeyword::KeywordType>(::BGSKeyword::AttachPoint));
             }
         }
     }

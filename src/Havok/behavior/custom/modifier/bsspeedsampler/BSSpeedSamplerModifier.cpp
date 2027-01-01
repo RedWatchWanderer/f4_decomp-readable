@@ -68,7 +68,7 @@ struct BSSpeedSamplerModifier
 {
     void* m_pVtbl;           // 0x00
     char pad008[0x28];
-    unsigned long long m_u30; // 0x30
+    unsigned long long m_userData; // 0x30
     char pad038[0x0b];
     unsigned char m_type;      // 0x43
 };
@@ -78,7 +78,7 @@ struct BSSpeedSamplerModifier
 BSSpeedSamplerModifier* BSSpeedSamplerModifier_ctor_hkFinishLoadedObjectFlag(BSSpeedSamplerModifier* self, hkFinishLoadedObjectFlag flag)
 {
     hkbNode_ctor_hkFinishLoadedObjectFlag(self, flag.m_finishing);
-    self->m_u30 |= 2;
+    self->m_userData |= 2;
     self->m_pVtbl = BSSpeedSamplerModifier_vftable;
     if (flag.m_finishing != 0)
         self->m_type = 0x7a;
@@ -220,12 +220,12 @@ struct BSSpeedSamplerModifier
 struct Arg1
 {
 	char pad00[0x50];
-	unsigned char u50;
+	unsigned char m_enable;
 	char pad51[0x7];
-	unsigned int u58;
-	unsigned int u5c;
-	unsigned int u60;
-	unsigned int u64;
+	unsigned int m_state;
+	unsigned int m_direction;
+	unsigned int m_goalSpeed;
+	unsigned int m_speedOut;
 };
 
 extern void* hkbModifier_vftable[];
@@ -236,12 +236,12 @@ BSSpeedSamplerModifier* BSSpeedSamplerModifier_ctor(BSSpeedSamplerModifier* apTh
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->m_enable = (unsigned char)mod->u50;
+	apThis->m_enable = (unsigned char)mod->m_enable;
 	apThis->pVtable = BSSpeedSamplerModifier_vftable;
-	apThis->m_state = mod->u58;
-	apThis->m_direction = mod->u5c;
-	apThis->m_goalSpeed = mod->u60;
-	unsigned int u642 = mod->u64;
+	apThis->m_state = mod->m_state;
+	apThis->m_direction = mod->m_direction;
+	apThis->m_goalSpeed = mod->m_goalSpeed;
+	unsigned int u642 = mod->m_speedOut;
 	apThis->m_userData = apThis->m_userData | 2;
 	apThis->m_speedOut = u642;
 	return apThis;

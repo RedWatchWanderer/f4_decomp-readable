@@ -23,7 +23,7 @@ class lambda_0804e018db01211287b2a60eebab23ea
 public:
     int operator()(const hkRefPtr<hknpBSMouseSpringAction>& arSpringAction) const;
 
-    NiPoint3* pkPosition;   // 0x00: the captured NiPoint3, by reference
+    NiPoint3* location;   // 0x00: the captured NiPoint3, by reference
 };
 
 // Copies the spring action's local position into the captured point, scaled from Havok units to game units
@@ -32,7 +32,7 @@ public:
 int lambda_0804e018db01211287b2a60eebab23ea::operator()(const hkRefPtr<hknpBSMouseSpringAction>& arSpringAction) const
 {
     const hkVector4f* worldPosition = hknpBSMouseSpringAction_getWorldPosition(arSpringAction.val());
-    NiPoint3* out = pkPosition;
+    NiPoint3* out = location;
 
     // Q14: each component goes through a named float; multiplied straight out of the extraction the registers differ
     hkFloat32 vx = (hkFloat32)worldPosition->getComponent(0);

@@ -17,7 +17,7 @@ extern "C" __declspec(dllimport) int __stdcall strcpy_s(char*, size_t, const cha
 struct MovieInterface
 {
     void* context;
-    void* movie;
+    void* pMovieRoot;
 };
 
 struct SomeObj
@@ -131,11 +131,11 @@ namespace BSPlatform
     struct BSUserContent
     {
         uint64_t reserved00;
-        const char* title;
+        const char* sTitle_pString;
         uint64_t reserved10;
         uint64_t reserved18;
         uint64_t reserved20;
-        const char* author;
+        const char* sAuthorName_pString;
         uint64_t reserved30;
         uint64_t reserved38;
         uint64_t reserved40;
@@ -149,17 +149,17 @@ namespace BSPlatform
         uint64_t reserved68;
         uint64_t reserved70;
         int32_t projectId;
-        int32_t branchId;
-        int32_t version;
+        int32_t iBranchId;
+        int32_t iVersion;
         uint8_t pad84[0x4];
-        uint64_t fileSize;
-        float rating;
-        int32_t ratingCount;
+        uint64_t uiFileSize;
+        float fRating;
+        int32_t iRatingCount;
         uint64_t reserved98;
-        int32_t favorites;
-        int32_t downloads;
+        int32_t iFollowerCount;
+        int32_t iTotalDownloadCount;
         uint64_t reservedA8;
-        const char* thumbnailURL;
+        const char* PreviewImage_sImageURL_pString;
         uint64_t reservedB8;
         uint32_t thumbnailSize;
     };
@@ -228,8 +228,8 @@ struct BSUserContent
 
 static __forceinline void SetRatings(Value& newObject, const BSPlatform::BSUserContent& arModInfo)
 {
-    newObject.SetMember("rating", Value(static_cast<double>(arModInfo.rating)));
-    newObject.SetMember("ratingCount", Value(arModInfo.ratingCount));
+    newObject.SetMember("rating", Value(static_cast<double>(arModInfo.fRating)));
+    newObject.SetMember("ratingCount", Value(arModInfo.iRatingCount));
 }
 
 static __forceinline void SetTrue(Value& newObject, const char* name)
@@ -250,7 +250,7 @@ void BSUserContent::AddModInfoToMap(const BSPlatform::BSUserContent& arModInfo)
                                   reinterpret_cast<void*>(ModManager_BlacklistedMods_mValue_IValue),
                                   StringOrEmpty(arModInfo.contentId), &newObject,
                                   ((&ModManager_BlacklistedMods_Type)[0] & 0x8f) == 10))) {
-        Scaleform_GFx_Movie_CreateObject(reinterpret_cast<__int64>(ModManager_ModsDataMap->movie),
+        Scaleform_GFx_Movie_CreateObject(reinterpret_cast<__int64>(ModManager_ModsDataMap->pMovieRoot),
                      reinterpret_cast<__int64>(&newObject), 0, 0, 0);
 
         const char* contentId = arModInfo.contentId;
@@ -267,32 +267,32 @@ void BSUserContent::AddModInfoToMap(const BSPlatform::BSUserContent& arModInfo)
 
         char strTitle[260];
         memset(strTitle, 0, sizeof(strTitle));
-        strcpy_s(strTitle, sizeof(strTitle), StringOrEmpty(arModInfo.title));
+        strcpy_s(strTitle, sizeof(strTitle), StringOrEmpty(arModInfo.sTitle_pString));
         char* suffix = BSstristr_TESDataHandler(strTitle, " [PS4]");
         if (!suffix)
             suffix = BSstristr_TESDataHandler(strTitle, " [XB1]");
         if (suffix)
             *suffix = '\0';
 
-        UIUtils_CreateManagedString(ModManager_ModsDataMap->movie, &newValue, strTitle);
+        UIUtils_CreateManagedString(ModManager_ModsDataMap->pMovieRoot, &newValue, strTitle);
         newObject.SetMember("text", newValue);
-        UIUtils_CreateManagedString(ModManager_ModsDataMap->movie, &newValue, StringOrEmpty(arModInfo.author));
+        UIUtils_CreateManagedString(ModManager_ModsDataMap->pMovieRoot, &newValue, StringOrEmpty(arModInfo.sAuthorName_pString));
         newObject.SetMember("author", newValue);
-        newObject.SetMember("downloads", Value(arModInfo.downloads));
-        newObject.SetMember("favorites", Value(arModInfo.favorites));
-        UIUtils_CreateManagedString(ModManager_ModsDataMap->movie, &newValue, StringOrEmpty(arModInfo.contentId));
+        newObject.SetMember("downloads", Value(arModInfo.iTotalDownloadCount));
+        newObject.SetMember("favorites", Value(arModInfo.iFollowerCount));
+        UIUtils_CreateManagedString(ModManager_ModsDataMap->pMovieRoot, &newValue, StringOrEmpty(arModInfo.contentId));
         newObject.SetMember("contentId", newValue);
         newObject.SetMember("imageTextureName", newValue);
         newObject.SetMember("projectId", Value(arModInfo.projectId));
-        newObject.SetMember("branchId", Value(arModInfo.branchId));
-        newObject.SetMember("version", Value(arModInfo.version));
-        newObject.SetMember("fileSizeDisplay", Value(static_cast<double>(arModInfo.fileSize)));
-        newObject.SetMember("fileSizeUpper", Value(static_cast<uint32_t>(arModInfo.fileSize >> 32)));
-        newObject.SetMember("fileSizeLower", Value(static_cast<uint32_t>(arModInfo.fileSize)));
+        newObject.SetMember("branchId", Value(arModInfo.iBranchId));
+        newObject.SetMember("version", Value(arModInfo.iVersion));
+        newObject.SetMember("fileSizeDisplay", Value(static_cast<double>(arModInfo.uiFileSize)));
+        newObject.SetMember("fileSizeUpper", Value(static_cast<uint32_t>(arModInfo.uiFileSize >> 32)));
+        newObject.SetMember("fileSizeLower", Value(static_cast<uint32_t>(arModInfo.uiFileSize)));
         SetRatings(newObject, arModInfo);
         newObject.SetMember("WIP", Value(arModInfo.workInProgress));
         newObject.SetMember("imageLoadState", Value(0u));
-        newObject.SetMember("thumbnailURL", Value(StringOrEmpty(arModInfo.thumbnailURL)));
+        newObject.SetMember("thumbnailURL", Value(StringOrEmpty(arModInfo.PreviewImage_sImageURL_pString)));
         newObject.SetMember("thumbnailSize", Value(arModInfo.thumbnailSize));
 
         FixedString strmanifestName;

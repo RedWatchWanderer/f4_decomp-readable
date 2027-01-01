@@ -338,7 +338,7 @@ private:
 
 public:
     char cPad00[0x38];
-    unsigned int uiSize;    // 38
+    unsigned int Size;    // 38
 };
 
 namespace BSScript
@@ -369,7 +369,7 @@ void BSScript::Internal::WritableStringTable::AddToStringTable(const BSFixedStri
     if (!kMap.QContainsKey(*rpString))
     {
         BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>& kTable = GetStringTable();
-        unsigned int stringIndex = kTable.uiSize;
+        unsigned int stringIndex = kTable.Size;
         new (kTable.Reserve()) ArenaString(*rpString);
         kMap.SetAt(*rpString, stringIndex);
     }
@@ -520,13 +520,13 @@ class BSTSmartPointer
 public:
     ~BSTSmartPointer();
 
-    T* pObject;
+    T* pPtr;
 };
 
 template <class T, class Policy>
 BSTSmartPointer<T, Policy>::~BSTSmartPointer()
 {
-    T* pTemp = pObject;
+    T* pTemp = pPtr;
     if (pTemp)
     {
         if (pTemp->DecRef() == 0)
@@ -552,8 +552,8 @@ public:
         }
 
         volatile long uiRefCount;
-        BSFixedString ParentType;
-        BSScrapArray<void*> Variables;
+        BSFixedString asParentType;
+        BSScrapArray<void*> VariableIndicies;
     };
 };
 
@@ -577,12 +577,12 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 class BSScrapArrayAllocator
 {
 public:
-    void* GetBuffer() const { return pData; }
+    void* GetBuffer() const { return pBuffer; }
     void Deallocate();
 
     ScrapHeap* pScrapHeap;       // 00
-    void* pData;            // 08
-    unsigned int uiCapacity;// 10
+    void* pBuffer;            // 08
+    unsigned int uiAllocSize;// 10
 };
 
 
@@ -740,7 +740,7 @@ struct BSFixedString
 struct BSScrapArrayAllocator
 {
     ScrapHeap* pScrapHeap;
-    void* data;
+    void* pBuffer;
 };
 
 struct ScrapHeader
@@ -760,7 +760,7 @@ struct BSScrapArray
 
     ~BSScrapArray()
     {
-        if (allocator.data != 0)
+        if (allocator.pBuffer != 0)
         {
             BSScrapArrayAllocator_Deallocate(&allocator);
             base.size = 0;
@@ -772,8 +772,8 @@ struct BSScrapArray
 struct SaveTypeInfo
 {
     uint64_t unk00;
-    BSFixedString parentType;
-    BSScrapArray variables;
+    BSFixedString asParentType;
+    BSScrapArray VariableIndicies;
 
     void operator delete(void* p)
     {
@@ -809,12 +809,12 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 class BSScrapArrayAllocator
 {
 public:
-    void* GetBuffer() const { return pData; }
+    void* GetBuffer() const { return pBuffer; }
     void Deallocate();
 
     ScrapHeap* pScrapHeap;       // 00
-    void* pData;            // 08
-    unsigned int uiCapacity;// 10
+    void* pBuffer;            // 08
+    unsigned int uiAllocSize;// 10
 };
 
 

@@ -38,11 +38,11 @@ namespace BSResource
         // From a 64-bit key: the low half (without its low seven bits) is the
         // file id, the high half the directory id.
         explicit ID(unsigned __int64 auiKey)
-            : FileID(static_cast<unsigned int>(auiKey) & 0xffffff80, 0), dir(static_cast<unsigned int>(auiKey >> 32))
+            : FileID(static_cast<unsigned int>(auiKey) & 0xffffff80, 0), uiDir(static_cast<unsigned int>(auiKey >> 32))
         {
         }
 
-        unsigned int dir;    // 0x8
+        unsigned int uiDir;    // 0x8
     };
 
     struct EntryBase
@@ -119,8 +119,8 @@ namespace BGSCombinedCellGeometryDB
     {
         CDXInfoKey(const TESObjectCELL& arCell);
 
-        unsigned __int64 uiKey;         // 0x0
-        unsigned __int64 uiUnknown08;   // 0x8
+        unsigned __int64 HighBits;         // 0x0
+        unsigned __int64 LowBits;   // 0x8
     };
 
     BSResource::ErrorCode CheckHandleForCell(Handle& arHandle, const TESObjectCELL* apCell);
@@ -139,7 +139,7 @@ BSResource::ErrorCode BGSCombinedCellGeometryDB::CheckHandleForCell(Handle& arHa
     if (eResult == BSResource::ERROR_NOT_EXIST)
     {
         CDXInfoKey cellKey(*apCell);
-        BSResource::ID id(cellKey.uiKey);
+        BSResource::ID id(cellKey.HighBits);
         DataEntry* pEntry = BSResource_REntryCache_AcquireIfAvailOrBusy_BGSCombinedCellGeometryDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB->kCache, &id);
         bool bFound = pEntry != 0;
         if (arHandle.pEntry == pEntry)

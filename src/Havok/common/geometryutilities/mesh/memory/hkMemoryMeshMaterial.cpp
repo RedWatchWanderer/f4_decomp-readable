@@ -124,7 +124,7 @@ struct Object;
 
 struct Object
 {
-    int m0; // +0x0
+    int m_enum; // +0x0
 };
 
 void hkVertexFormat_operator_assign(void*, void*, void*, void*);
@@ -132,7 +132,7 @@ void hkVertexFormat_operator_assign(void*, void*, void*, void*);
 void* hkMemoryMeshMaterial_createCompatibleVertexFormat(void* apArg1, Object* apArg2, void* apArg3, void* apArg4)
 {
     hkVertexFormat_operator_assign(apArg4, apArg3, apArg3, apArg4);
-    apArg2->m0 = 0;
+    apArg2->m_enum = 0;
     return apArg2;
 }
 
@@ -202,12 +202,12 @@ void hkMemoryMeshMaterial_setName(hkMemoryMeshMaterial* apArg1)
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_materialName;
 };
 
 uint64_t hkMemoryMeshMaterial_getName(UnkObject* obj)
 {
-    return obj->unk10 & ~(uint64_t)1;
+    return obj->m_materialName & ~(uint64_t)1;
 }
 
 // @f4 0x141f59e70  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshMaterial.cpp:68
@@ -229,13 +229,13 @@ struct TableHolder
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    void** items;
+    uint64_t m_materialName;
+    void** m_textures_m_data;
 };
 
 void* hkMemoryMeshMaterial_getTexture(TableHolder* holder, int index)
 {
-    return holder->items[index];
+    return holder->m_textures_m_data[index];
 }
 
 // @f4 0x141f59ea0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshMaterial.cpp:112
@@ -260,7 +260,7 @@ struct Object2;
 struct hkMemoryMeshMaterial
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* m_textures_m_data; // +0x18
 };
 
 struct Object2
@@ -304,10 +304,10 @@ static inline void HkRemoveReference(void* p)
 
 void hkMemoryMeshMaterial_setTexture(hkMemoryMeshMaterial* apArg1, int i, hkMeshTexture* texture)
 {
-    Object2* value3 = (Object2*)((uint8_t*)apArg1->m18 + (__int64)i * 8);
+    Object2* value3 = (Object2*)((uint8_t*)apArg1->m_textures_m_data + (__int64)i * 8);
     if (texture != 0)
     {
-        void* value2 = (uint8_t*)apArg1->m18 + (__int64)i * 8;
+        void* value2 = (uint8_t*)apArg1->m_textures_m_data + (__int64)i * 8;
         HkAddReference(texture);
         value3 = (Object2*)value2;
     }
@@ -323,36 +323,36 @@ void hkMemoryMeshMaterial_setTexture(hkMemoryMeshMaterial* apArg1, int i, hkMesh
 struct Matrix
 {
     uint8_t unk00[0x30];
-    __m128 row0;
-    __m128 row1;
-    __m128 row2;
-    __m128 row3;
+    __m128 m_diffuseColor;
+    __m128 m_ambientColor;
+    __m128 m_specularColor;
+    __m128 m_emissiveColor;
 };
 
 void hkMemoryMeshMaterial_getColors(const Matrix* src, __m128* out0, __m128* out1, __m128* out2, __m128* out3)
 {
-    *out0 = src->row0;
-    *out1 = src->row1;
-    *out2 = src->row2;
-    *out3 = src->row3;
+    *out0 = src->m_diffuseColor;
+    *out1 = src->m_ambientColor;
+    *out2 = src->m_specularColor;
+    *out3 = src->m_emissiveColor;
 }
 
 // @f4 0x141f59fb0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshMaterial.cpp:134
 struct Target {
     uint8_t unk00[0x30];
-    __m128 a;
-    __m128 b;
-    __m128 c;
-    __m128 d;
+    __m128 m_diffuseColor;
+    __m128 m_ambientColor;
+    __m128 m_specularColor;
+    __m128 m_emissiveColor;
 };
 
 void hkMemoryMeshMaterial_setColors(Target* target, const __m128* a, const __m128* b,
                    const __m128* c, const __m128* d)
 {
-    target->a = *a;
-    target->b = *b;
-    target->c = *c;
-    target->d = *d;
+    target->m_diffuseColor = *a;
+    target->m_ambientColor = *b;
+    target->m_specularColor = *c;
+    target->m_emissiveColor = *d;
 }
 
 // @f4 0x141f5a1f0  Havok/common/base/container/array/hkArrayUtil.inl:52
@@ -799,21 +799,21 @@ struct HashTable;
 
 struct LocalHashSlot
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
 struct LocalHashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
 LocalHashSlot* hkArrayBase_hkRefPtr_hkMeshTexture_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         const int doubled = count * 2;
@@ -823,7 +823,7 @@ LocalHashSlot* hkArrayBase_hkRefPtr_hkMeshTexture_reserve(LocalHashTable* table,
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -1230,7 +1230,7 @@ struct hkMemoryMeshMaterial {
     float f00, f04, f08, f0c, f10, f14, f18, f1c;
     float f20, f24, f28, f2c, f30, f34, f38, f3c;
     float f40, f44, f48, f4c, f50, f54, f58, f5c;
-    float f60, f64, f68, f6c, f70, f74, f78;
+    float f60, f64, f68, f6c, f70, f74, m_tesselationFactor;
     float m_displacementAmount;
 };
 
@@ -1248,15 +1248,15 @@ float hkMeshMaterial::getDisplacementAmount() const
 
 // @f4 0x141f5b050  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkRefPtr_hkMeshTexture_getSize {
-struct Obj
+struct hkArrayBase_hkRefPtr_hkMeshTexture
 {
     char pad[8];
-    int f;
+    int m_size;
 };
 
-int hkArrayBase_hkRefPtr_hkMeshTexture_getSize(Obj* p)
+int hkArrayBase_hkRefPtr_hkMeshTexture_getSize(hkArrayBase_hkRefPtr_hkMeshTexture* p)
 {
-    return p->f;
+    return p->m_size;
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkMeshTexture_getSize
 
@@ -1265,8 +1265,8 @@ struct Record
 {
     unsigned __int64 unk00;
     unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
+    unsigned __int64 m_materialName;
+    unsigned __int64 m_textures_m_data;
     unsigned __int64 unk20;
     unsigned __int64 unk28;
     unsigned __int64 unk30;
@@ -1277,12 +1277,12 @@ struct Record
     unsigned __int64 unk58;
     unsigned __int64 unk60;
     unsigned __int64 unk68;
-    unsigned __int64 unk70;
-    float value;
+    unsigned __int64 m_userData;
+    float m_tesselationFactor;
 };
 float hkMemoryMeshMaterial_getTesselationFactor(const Record* record)
 {
-    return record->value;
+    return record->m_tesselationFactor;
 }
 
 // @f4 0x141f5b070  Havok/common/geometryutilities/mesh/hkMeshShape.h:87
@@ -1326,9 +1326,9 @@ void hkArray_hkRefPtr_hkMeshTexture_hkContainerHeapAllocator_insertAt(void* apAr
 }
 
 // @f4 0x141f5b0c0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshMaterial.h:84
-class hkMemoryMeshMaterial { public: unsigned int prefix[29]; float displacementAmount; virtual void setDisplacementAmount(float f); };
+class hkMemoryMeshMaterial { public: unsigned int prefix[29]; float m_displacementAmount; virtual void setDisplacementAmount(float f); };
 // src: PC_PDB_2019 0x141f5b0c0
-void hkMemoryMeshMaterial::setDisplacementAmount(float f) { displacementAmount = f; }
+void hkMemoryMeshMaterial::setDisplacementAmount(float f) { m_displacementAmount = f; }
 
 // @f4 0x141f5b0d0  Havok/common/geometryutilities/mesh/hkMeshShape.h:92
 // Empty stub: returns immediately without touching any state.

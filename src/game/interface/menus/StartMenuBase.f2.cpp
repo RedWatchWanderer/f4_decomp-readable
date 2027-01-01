@@ -13,19 +13,19 @@
 
 // A Scaleform value as the menu code uses it (facts only: field offsets and the managed flag).
 struct Value {
-    Value() : objectInterface(0), type(0) {}
-    Value(double v) : objectInterface(0), type(5) { data.number = v; }
+    Value() : pObjectInterface(0), Type(0) {}
+    Value(double v) : pObjectInterface(0), Type(5) { mValue.number = v; }
 
-    bool IsDisplayObject() const { return (type & 0x8f) == 0xa; }
-    bool IsManaged() const { return (bool)((type >> 6) & 1); }
+    bool IsDisplayObject() const { return (Type & 0x8f) == 0xa; }
+    bool IsManaged() const { return (bool)((Type >> 6) & 1); }
 
-    void* objectInterface;
-    uint32_t type;
+    void* pObjectInterface;
+    uint32_t Type;
     union {
         double number;
         uint32_t uintValue;
         void* object;
-    } data;
+    } mValue;
     void* DataAux;
 };
 
@@ -37,18 +37,18 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* iface, Value* value
 
 static inline bool GetMember(Value* obj, const char* name, Value* out)
 {
-    return Scaleform_GFx_Value_ObjectInterface_GetMember(obj->objectInterface, obj->data.object, name, out, obj->IsDisplayObject());
+    return Scaleform_GFx_Value_ObjectInterface_GetMember(obj->pObjectInterface, obj->mValue.object, name, out, obj->IsDisplayObject());
 }
 
 static inline bool SetMember(Value* obj, const char* name, const Value& value)
 {
-    return Scaleform_GFx_Value_ObjectInterface_SetMember(obj->objectInterface, obj->data.object, name, &value, obj->IsDisplayObject());
+    return Scaleform_GFx_Value_ObjectInterface_SetMember(obj->pObjectInterface, obj->mValue.object, name, &value, obj->IsDisplayObject());
 }
 
 static inline void ReleaseValue(Value* v)
 {
     if (v->IsManaged())
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(v->objectInterface, v, v->data.object);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(v->pObjectInterface, v, v->mValue.object);
 }
 
 static inline void SetNumber(Value* obj, const char* name, double number)
@@ -143,150 +143,150 @@ public:
     void StartMenuBase_InitializeMovie();
 
     uint8_t unk08[0x18];
-    Value menuObj;        // 0x20
-    void* uiMovie;                 // 0x40
+    Value MenuObj;        // 0x20
+    void* pUIMovie;                 // 0x40
     uint8_t unk48[0x28];
-    MenuClipArray clips;           // 0x70
+    MenuClipArray ShaderFXObjectsA;           // 0x70
     ButtonHintBarHolder buttonHintBar; // 0x88
-    void* mainPanel;               // 0xe0
-    void* versionText;             // 0xe8
-    void* mainPanelBackground;     // 0xf0
-    void* loadPanelBackground;     // 0xf8
-    void* loadPanelBrackets;       // 0x100
-    void* saveLoadList;            // 0x108
-    void* playerInfoText;          // 0x110
-    void* confirmText;             // 0x118
-    void* levelText;               // 0x120
-    void* saveTimeText;            // 0x128
-    void* locationText;            // 0x130
-    void* levelMeter;              // 0x138
-    void* modsLoadedText;          // 0x140
-    void* settingsPanel;           // 0x148
-    void* optionsList;             // 0x150
-    void* dlcPanel;                // 0x158
-    void* spinner;                 // 0x160
-    void* colorReference;          // 0x168
-    void* splashScreenText;        // 0x170
-    void* controlsPanel;           // 0x178
-    void* helpPanel;               // 0x180
-    void* helpPanelBackground;     // 0x188
-    void* gamerTag;                // 0x190
-    void* gamerTagText;            // 0x198
-    void* gamerIcon;               // 0x1a0
-    void* bethesdaLogo;            // 0x1a8
-    void* characterSelectList;     // 0x1b0
-    void* remapPrompt;             // 0x1b8
-    void* guideText;               // 0x1c0
-    void* blackLoading;            // 0x1c8
-    void* modManager;              // 0x1d0
-    void* dlcImageSizer;           // 0x1d8
-    void* dlcPanelBrackets;        // 0x1e0
-    void* loginHolder;             // 0x1e8
-    void* messageOfTheDay;         // 0x1f0
+    void* pMainPanel;               // 0xe0
+    void* pVersionText;             // 0xe8
+    void* pMainPanelBackground;     // 0xf0
+    void* pLoadPanelBackground;     // 0xf8
+    void* pLoadPanelBrackets;       // 0x100
+    void* pLoadPanelList;            // 0x108
+    void* pLoadPanelPlayerInfo;          // 0x110
+    void* pConfirmText;             // 0x118
+    void* pLevelText;               // 0x120
+    void* pPlaytimeText;            // 0x128
+    void* pLocationText;            // 0x130
+    void* pLevelMeter;              // 0x138
+    void* pModsLoadedText;          // 0x140
+    void* pSettingsCategoryList;           // 0x148
+    void* pSettingsList;             // 0x150
+    void* pDLCList;                // 0x158
+    void* pLoadingIcon;                 // 0x160
+    void* pColorReference;          // 0x168
+    void* pSplashScreenText;        // 0x170
+    void* pControlsPanel;           // 0x178
+    void* pHelpPanelBackground;               // 0x180
+    void* pHelpListBackground;     // 0x188
+    void* pGamerTagPanel;                // 0x190
+    void* pGamerTagText;            // 0x198
+    void* pGamerTagIcon;               // 0x1a0
+    void* pBethesdaLogo;            // 0x1a8
+    void* pCharacterSelectList;     // 0x1b0
+    void* pRemapPrompt;             // 0x1b8
+    void* pSettingGuideText;               // 0x1c0
+    void* pBlackBackground;            // 0x1c8
+    void* pModManager;              // 0x1d0
+    void* pDLCImageSizer;           // 0x1d8
+    void* pDLCPanelBrackets;        // 0x1e0
+    void* pLoginObj;             // 0x1e8
+    void* pMotD;         // 0x1f0
 };
 
 void MainMenu::StartMenuBase_InitializeMovie()
 {
-    if (!BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, this, &uiMovie, "MainMenu", "root1.Menu_mc", Scaleform::GFx::Movie_ScaleModeType::SM_ShowAll, 0.0f))
+    if (!BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, this, &pUIMovie, "MainMenu", "root1.Menu_mc", Scaleform::GFx::Movie_ScaleModeType::SM_ShowAll, 0.0f))
         return;
 
     Value dataVersionVal;
-    bool gotVersion = GetMember(&menuObj, "dataVersion", &dataVersionVal);
-    StartMenuBase_DLC_DataVersion = gotVersion ? dataVersionVal.data.uintValue : StartMenuBase_DLC_DataVersion;
+    bool gotVersion = GetMember(&MenuObj, "dataVersion", &dataVersionVal);
+    StartMenuBase_DLC_DataVersion = gotVersion ? dataVersionVal.mValue.uintValue : StartMenuBase_DLC_DataVersion;
 
     float aspect = (float)BSGraphics_gState_uiBackBufferWidth / (float)BSGraphics_gState_uiBackBufferHeight;
     if (fabsf(1.6f - aspect) <= 0.0001f) {
         Value blackBackground;
-        if (GetMember(&menuObj, "BlackLoading_mc", &blackBackground)) {
+        if (GetMember(&MenuObj, "BlackLoading_mc", &blackBackground)) {
             SetNumber(&blackBackground, "height", 802.0);
             SetNumber(&blackBackground, "y", -40.0);
         }
         ReleaseValue(&blackBackground);
     }
 
-    BSGFxObject_make_unique_ptr_Movie_14(&buttonHintBar, uiMovie, "root1.Menu_mc");
+    BSGFxObject_make_unique_ptr_Movie_14(&buttonHintBar, pUIMovie, "root1.Menu_mc");
 
-    BSGFxObject_make_unique_ptr_Value_13(&mainPanel, &menuObj, "MainPanel_mc");
-    clips.PushBack(mainPanel);
-    BSGFxObject_make_unique_ptr_Value_36(&mainPanelBackground, &menuObj, "MainPanel_mc.MainPanelBackground_mc");
-    StartMenuBase_SetUpPanelBackground(this, mainPanelBackground);
-    BSGFxObject_make_unique_ptr_Value_15(&versionText, &menuObj, "VersionText_tf");
-    clips.PushBack(versionText);
-    BSGFxObject_make_unique_ptr_Value_48(&loadPanelBackground, &menuObj, "BackgroundAndBrackets_mc.LoadPanelBackground_mc");
-    StartMenuBase_SetUpPanelBackground(this, loadPanelBackground);
-    BSGFxObject_make_unique_ptr_Value_46(&loadPanelBrackets, &menuObj, "BackgroundAndBrackets_mc.LoadPanelBrackets_mc");
-    clips.PushBack(loadPanelBrackets);
-    BSGFxObject_make_unique_ptr_Value_35(&saveLoadList, &menuObj, "SaveLoadHolder_mc.Panel_mc.List_mc");
-    clips.PushBack(saveLoadList);
-    BSGFxObject_make_unique_ptr_Value_41(&playerInfoText, &menuObj, "SaveLoadHolder_mc.Panel_mc.PlayerInfo_tf");
-    clips.PushBack(playerInfoText);
-    BSGFxObject_make_unique_ptr_Value_47(&confirmText, &menuObj, "ConfirmPanel_mc.Text_mc.TextPulse_mc.textField");
-    clips.PushBack(confirmText);
-    BSGFxObject_make_unique_ptr_Value_40(&levelText, &menuObj, "SaveLoadHolder_mc.Panel_mc.LevelText_tf");
-    clips.PushBack(levelText);
-    BSGFxObject_make_unique_ptr_Value_39(&saveTimeText, &menuObj, "SaveLoadHolder_mc.Panel_mc.SaveTime_tf");
-    clips.PushBack(saveTimeText);
-    BSGFxObject_make_unique_ptr_Value_43(&locationText, &menuObj, "SaveLoadHolder_mc.Panel_mc.LocationText_tf");
-    clips.PushBack(locationText);
-    BSGFxObject_make_unique_ptr_Value_41(&levelMeter, &menuObj, "SaveLoadHolder_mc.Panel_mc.LevelMeter_mc");
-    clips.PushBack(levelMeter);
+    BSGFxObject_make_unique_ptr_Value_13(&pMainPanel, &MenuObj, "MainPanel_mc");
+    ShaderFXObjectsA.PushBack(pMainPanel);
+    BSGFxObject_make_unique_ptr_Value_36(&pMainPanelBackground, &MenuObj, "MainPanel_mc.MainPanelBackground_mc");
+    StartMenuBase_SetUpPanelBackground(this, pMainPanelBackground);
+    BSGFxObject_make_unique_ptr_Value_15(&pVersionText, &MenuObj, "VersionText_tf");
+    ShaderFXObjectsA.PushBack(pVersionText);
+    BSGFxObject_make_unique_ptr_Value_48(&pLoadPanelBackground, &MenuObj, "BackgroundAndBrackets_mc.LoadPanelBackground_mc");
+    StartMenuBase_SetUpPanelBackground(this, pLoadPanelBackground);
+    BSGFxObject_make_unique_ptr_Value_46(&pLoadPanelBrackets, &MenuObj, "BackgroundAndBrackets_mc.LoadPanelBrackets_mc");
+    ShaderFXObjectsA.PushBack(pLoadPanelBrackets);
+    BSGFxObject_make_unique_ptr_Value_35(&pLoadPanelList, &MenuObj, "SaveLoadHolder_mc.Panel_mc.List_mc");
+    ShaderFXObjectsA.PushBack(pLoadPanelList);
+    BSGFxObject_make_unique_ptr_Value_41(&pLoadPanelPlayerInfo, &MenuObj, "SaveLoadHolder_mc.Panel_mc.PlayerInfo_tf");
+    ShaderFXObjectsA.PushBack(pLoadPanelPlayerInfo);
+    BSGFxObject_make_unique_ptr_Value_47(&pConfirmText, &MenuObj, "ConfirmPanel_mc.Text_mc.TextPulse_mc.textField");
+    ShaderFXObjectsA.PushBack(pConfirmText);
+    BSGFxObject_make_unique_ptr_Value_40(&pLevelText, &MenuObj, "SaveLoadHolder_mc.Panel_mc.LevelText_tf");
+    ShaderFXObjectsA.PushBack(pLevelText);
+    BSGFxObject_make_unique_ptr_Value_39(&pPlaytimeText, &MenuObj, "SaveLoadHolder_mc.Panel_mc.SaveTime_tf");
+    ShaderFXObjectsA.PushBack(pPlaytimeText);
+    BSGFxObject_make_unique_ptr_Value_43(&pLocationText, &MenuObj, "SaveLoadHolder_mc.Panel_mc.LocationText_tf");
+    ShaderFXObjectsA.PushBack(pLocationText);
+    BSGFxObject_make_unique_ptr_Value_41(&pLevelMeter, &MenuObj, "SaveLoadHolder_mc.Panel_mc.LevelMeter_mc");
+    ShaderFXObjectsA.PushBack(pLevelMeter);
     if (StartMenuBase_DLC_DataVersion >= 7) {
-        BSGFxObject_make_unique_ptr_Value_41(&modsLoadedText, &menuObj, "SaveLoadHolder_mc.Panel_mc.ModsLoaded_tf");
-        clips.PushBack(modsLoadedText);
+        BSGFxObject_make_unique_ptr_Value_41(&pModsLoadedText, &MenuObj, "SaveLoadHolder_mc.Panel_mc.ModsLoaded_tf");
+        ShaderFXObjectsA.PushBack(pModsLoadedText);
     }
-    BSGFxObject_make_unique_ptr_Value_17(&settingsPanel, &menuObj, "SettingsPanel_mc");
-    clips.PushBack(settingsPanel);
+    BSGFxObject_make_unique_ptr_Value_17(&pSettingsCategoryList, &MenuObj, "SettingsPanel_mc");
+    ShaderFXObjectsA.PushBack(pSettingsCategoryList);
     if (StartMenuBase_DLC_DataVersion >= 2) {
-        BSGFxObject_make_unique_ptr_Value_12(&dlcPanel, &menuObj, "DLCPanel_mc");
-        clips.PushBack(dlcPanel);
+        BSGFxObject_make_unique_ptr_Value_12(&pDLCList, &MenuObj, "DLCPanel_mc");
+        ShaderFXObjectsA.PushBack(pDLCList);
     }
-    BSGFxObject_make_unique_ptr_Value_33(&optionsList, &menuObj, "OptionsPanel_mc.Fader_mc.List_mc");
-    clips.PushBack(optionsList);
-    BSGFxObject_make_unique_ptr_Value_11(&spinner, &menuObj, "Spinner_mc");
-    clips.PushBack(spinner);
-    BSGFxObject_make_unique_ptr_Value_18(&colorReference, &menuObj, "ColorReference_mc");
-    clips.PushBack(colorReference);
-    BSGFxObject_make_unique_ptr_Value_20(&splashScreenText, &menuObj, "SplashScreenText_tf");
-    clips.PushBack(splashScreenText);
-    BSGFxObject_make_unique_ptr_Value_17(&controlsPanel, &menuObj, "ControlsPanel_mc");
-    clips.PushBack(controlsPanel);
-    BSGFxObject_make_unique_ptr_Value_57(&helpPanel, &menuObj, "BackgroundAndBracketsHelpTopic_mc.HelpPanelBackground_mc");
-    StartMenuBase_SetUpPanelBackground(this, helpPanel);
-    BSGFxObject_make_unique_ptr_Value_27(&helpPanelBackground, &menuObj, "HelpPanel_mc.background_mc");
-    StartMenuBase_SetUpPanelBackground(this, helpPanelBackground);
-    BSGFxObject_make_unique_ptr_Value_12(&gamerTag, &menuObj, "GamerTag_mc");
-    clips.PushBack(gamerTag);
-    BSGFxObject_make_unique_ptr_Value_28(&gamerTagText, &menuObj, "GamerTag_mc.GamerTagText_tf");
-    clips.PushBack(gamerTagText);
-    BSGFxObject_make_unique_ptr_Value_13(&gamerIcon, &menuObj, "GamerIcon_mc");
-    clips.PushBack(gamerIcon);
-    BSGFxObject_make_unique_ptr_Value_16(&bethesdaLogo, &menuObj, "BethesdaLogo_mc");
-    clips.PushBack(bethesdaLogo);
-    BSGFxObject_make_unique_ptr_Value_23(&characterSelectList, &menuObj, "CharacterSelectList_mc");
-    clips.PushBack(characterSelectList);
-    BSGFxObject_make_unique_ptr_Value_15(&remapPrompt, &menuObj, "RemapPrompt_mc");
-    clips.PushBack(remapPrompt);
-    BSGFxObject_make_unique_ptr_Value_29(&guideText, &menuObj, "OptionsPanel_mc.GuideText_tf");
-    clips.PushBack(guideText);
-    BSGFxObject_make_unique_ptr_Value_16(&blackLoading, &menuObj, "BlackLoading_mc");
-    clips.PushBack(blackLoading);
+    BSGFxObject_make_unique_ptr_Value_33(&pSettingsList, &MenuObj, "OptionsPanel_mc.Fader_mc.List_mc");
+    ShaderFXObjectsA.PushBack(pSettingsList);
+    BSGFxObject_make_unique_ptr_Value_11(&pLoadingIcon, &MenuObj, "Spinner_mc");
+    ShaderFXObjectsA.PushBack(pLoadingIcon);
+    BSGFxObject_make_unique_ptr_Value_18(&pColorReference, &MenuObj, "ColorReference_mc");
+    ShaderFXObjectsA.PushBack(pColorReference);
+    BSGFxObject_make_unique_ptr_Value_20(&pSplashScreenText, &MenuObj, "SplashScreenText_tf");
+    ShaderFXObjectsA.PushBack(pSplashScreenText);
+    BSGFxObject_make_unique_ptr_Value_17(&pControlsPanel, &MenuObj, "ControlsPanel_mc");
+    ShaderFXObjectsA.PushBack(pControlsPanel);
+    BSGFxObject_make_unique_ptr_Value_57(&pHelpPanelBackground, &MenuObj, "BackgroundAndBracketsHelpTopic_mc.HelpPanelBackground_mc");
+    StartMenuBase_SetUpPanelBackground(this, pHelpPanelBackground);
+    BSGFxObject_make_unique_ptr_Value_27(&pHelpListBackground, &MenuObj, "HelpPanel_mc.background_mc");
+    StartMenuBase_SetUpPanelBackground(this, pHelpListBackground);
+    BSGFxObject_make_unique_ptr_Value_12(&pGamerTagPanel, &MenuObj, "GamerTag_mc");
+    ShaderFXObjectsA.PushBack(pGamerTagPanel);
+    BSGFxObject_make_unique_ptr_Value_28(&pGamerTagText, &MenuObj, "GamerTag_mc.GamerTagText_tf");
+    ShaderFXObjectsA.PushBack(pGamerTagText);
+    BSGFxObject_make_unique_ptr_Value_13(&pGamerTagIcon, &MenuObj, "GamerIcon_mc");
+    ShaderFXObjectsA.PushBack(pGamerTagIcon);
+    BSGFxObject_make_unique_ptr_Value_16(&pBethesdaLogo, &MenuObj, "BethesdaLogo_mc");
+    ShaderFXObjectsA.PushBack(pBethesdaLogo);
+    BSGFxObject_make_unique_ptr_Value_23(&pCharacterSelectList, &MenuObj, "CharacterSelectList_mc");
+    ShaderFXObjectsA.PushBack(pCharacterSelectList);
+    BSGFxObject_make_unique_ptr_Value_15(&pRemapPrompt, &MenuObj, "RemapPrompt_mc");
+    ShaderFXObjectsA.PushBack(pRemapPrompt);
+    BSGFxObject_make_unique_ptr_Value_29(&pSettingGuideText, &MenuObj, "OptionsPanel_mc.GuideText_tf");
+    ShaderFXObjectsA.PushBack(pSettingGuideText);
+    BSGFxObject_make_unique_ptr_Value_16(&pBlackBackground, &MenuObj, "BlackLoading_mc");
+    ShaderFXObjectsA.PushBack(pBlackBackground);
     if (StartMenuBase_DLC_DataVersion >= 4) {
-        BSGFxObject_make_unique_ptr_Value_17(&dlcImageSizer, &menuObj, "DLCImageSizer_mc");
-        clips.PushBack(dlcImageSizer);
-        BSGFxObject_make_unique_ptr_Value_45(&dlcPanelBrackets, &menuObj, "BackgroundAndBrackets_mc.DLCPanelBrackets_mc");
-        clips.PushBack(dlcPanelBrackets);
+        BSGFxObject_make_unique_ptr_Value_17(&pDLCImageSizer, &MenuObj, "DLCImageSizer_mc");
+        ShaderFXObjectsA.PushBack(pDLCImageSizer);
+        BSGFxObject_make_unique_ptr_Value_45(&pDLCPanelBrackets, &MenuObj, "BackgroundAndBrackets_mc.DLCPanelBrackets_mc");
+        ShaderFXObjectsA.PushBack(pDLCPanelBrackets);
     }
     if (StartMenuBase_DLC_DataVersion >= 3) {
-        BSGFxObject_make_unique_ptr_Value_14(&modManager, &menuObj, "ModManager_mc");
-        clips.PushBack(modManager);
+        BSGFxObject_make_unique_ptr_Value_14(&pModManager, &MenuObj, "ModManager_mc");
+        ShaderFXObjectsA.PushBack(pModManager);
     }
-    BSGFxObject_make_unique_ptr_Value_15(&loginHolder, &menuObj, "LoginHolder_mc");
-    clips.PushBack(loginHolder);
-    BSGFxObject_make_unique_ptr_Value_19(&messageOfTheDay, &menuObj, "MessageOfTheDay_mc");
-    clips.PushBack(messageOfTheDay);
+    BSGFxObject_make_unique_ptr_Value_15(&pLoginObj, &MenuObj, "LoginHolder_mc");
+    ShaderFXObjectsA.PushBack(pLoginObj);
+    BSGFxObject_make_unique_ptr_Value_19(&pMotD, &MenuObj, "MessageOfTheDay_mc");
+    ShaderFXObjectsA.PushBack(pMotD);
 
     GameMenuBase_SetUpButtonBar(this, buttonHintBar.bar, "ButtonHintBar_mc", PLAYER_SET_COLOR);
     OnMenuReady();
-    Scaleform_GFx_Value_ObjectInterface_Invoke(menuObj.objectInterface, menuObj.data.object, 0, "InitMenu", 0, 0, menuObj.IsDisplayObject());
+    Scaleform_GFx_Value_ObjectInterface_Invoke(MenuObj.pObjectInterface, MenuObj.mValue.object, 0, "InitMenu", 0, 0, MenuObj.IsDisplayObject());
     ReleaseValue(&dataVersionVal);
 }

@@ -109,10 +109,10 @@ bool BGSProcedureHoldPosition_lambda_3917b636_operator_call(lambda_3917b636* key
 namespace ns_BGSProcedureHoldPosition_lambda_4b841932_operator_call {
 // A record whose top flag bits give its kind.
 struct Record {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 
@@ -126,10 +126,10 @@ bool BGSProcedureHoldPosition_lambda_4b841932_operator_call(void* unused, Record
 {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -233,7 +233,7 @@ inline void BSFixedString::Assign( const char* text )
 struct ProcedureFactoryTable // src: reasoned
 {
     uint8_t headerBytes[0x1818];
-    void*   entries;
+    void*   pTable;
 };
 
 template <class Key, class Base, unsigned int Capacity>
@@ -284,7 +284,7 @@ void RegisterProcedureHoldPositionFactory() // src: RTTI
         BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes.data, 0 );
         uint32_t hash = crc;
         bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes, &self, &existing ) )
+        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes, &self, &existing ) )
         {
             BSTScatterTableBase_Rehash_IProcedure( table );
         }
@@ -804,20 +804,20 @@ struct Ref {
 // The state whose three references receive the value.  src: reasoned name
 struct State {
     char pad00[8];
-    Ref* field8;    // +0x08
-    Ref* field10;   // +0x10
-    Ref* field18;   // +0x18
+    Ref* pHoldLocation;    // +0x08
+    Ref* pHoldPreferredLocation;   // +0x10
+    Ref* pHoldUntilEngagedLocation;   // +0x18
 };
 
 // Forwards the value to each reference that is present.  src: reasoned name
 void BGSProcedureHoldPositionExecState_InitLoadGame(State* self, void* apLoadGameBuffer)
 {
-    if (self->field8 != NULL)
-        self->field8->InitLoadGame(apLoadGameBuffer);
-    if (self->field10 != NULL)
-        self->field10->InitLoadGame(apLoadGameBuffer);
-    if (self->field18 != NULL)
-        self->field18->InitLoadGame(apLoadGameBuffer);
+    if (self->pHoldLocation != NULL)
+        self->pHoldLocation->InitLoadGame(apLoadGameBuffer);
+    if (self->pHoldPreferredLocation != NULL)
+        self->pHoldPreferredLocation->InitLoadGame(apLoadGameBuffer);
+    if (self->pHoldUntilEngagedLocation != NULL)
+        self->pHoldUntilEngagedLocation->InitLoadGame(apLoadGameBuffer);
 }
 
 // @f4 0x1406e4750  game/ai/AIProcess.h:1380
@@ -868,10 +868,10 @@ struct Val {
     }
 };
 
-struct Entry {
-    const char* key;
-    Val* val;
-    Entry* next;
+struct BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr {
+    const char* Key;
+    Val* Value;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* pNext;
 };
 
 extern "C" {
@@ -879,45 +879,45 @@ extern "C" {
     void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, const char* key, uint32_t seed);
 }
 
-struct Table {
+struct BSTFactoryManager {
     uint8_t unk00[0x0c];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t sentinelIdx;
-    Entry* sentinel;
+    uint32_t Factories_uiSize;
+    uint32_t Factories_uiFree;
+    uint32_t Factories_uiLastFree;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTerminator;
     uint8_t unk20[0x1820 - 0x20];
-    Entry* entries;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTable;
 
-    Entry* Find(uint32_t h, const BSFixedString& key) {
-        Entry* res = 0;
-        if (entries) {
-            Entry* cur = &entries[h & (capacity - 1)];
-            if (cur && cur->next) {
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Find(uint32_t h, const BSFixedString& key) {
+        BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* res = 0;
+        if (Factories_pTable) {
+            BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* cur = &Factories_pTable[h & (Factories_uiSize - 1)];
+            if (cur && cur->pNext) {
                 do {
-                    if (cur->key == key.data) {
+                    if (cur->Key == key.data) {
                         res = cur;
                         break;
                     }
-                    cur = cur->next;
-                } while (cur && cur != sentinel);
+                    cur = cur->pNext;
+                } while (cur && cur != Factories_pTerminator);
             }
         }
         return res;
     }
 };
 
-extern "C" Table* BSTSingletonImplicit_QInstance_IProcedure();
+extern "C" BSTFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 
 // Looks up a named entry in the scatter table and destroys its bound object.
 // src: reasoned name
 void DestroyNamedEntry() {
-    Table* tbl = BSTSingletonImplicit_QInstance_IProcedure();
+    BSTFactoryManager* tbl = BSTSingletonImplicit_QInstance_IProcedure();
     const BSFixedString& k = BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes;
     uint32_t h;
     BSCRC32_GenerateCRC_uint64(&h, k.data, 0);
-    Entry* found = tbl->Find(h, k);
-    if (found && found->val) {
-        Obj* obj = found->val->GetObj();
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* found = tbl->Find(h, k);
+    if (found && found->Value) {
+        Obj* obj = found->Value->GetObj();
         if (obj) {
             obj->Destroy();
         }
@@ -1202,7 +1202,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray  params;  // 08
+    ParameterArray  Parameters;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -1227,8 +1227,8 @@ template BGSProcedureTyped<BGSProcedureBase, kProcedureHoldPositionParamTypes>::
 namespace ns_BGSProcedureHoldPosition_ctor {
 struct ConditionList
 {
-    void* entries;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t iAllocSize;
 };
 
 struct SpinLock
@@ -1495,12 +1495,12 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureHoldPositionParamTypes(cons
 
 // @f4 0x1406e4fd0  shared/ai/BGSProcessContext.h:373
 struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+    uint64_t rActor;
+    void* rActorPackage;
 };
 
 void* BGSProcedureCleanUpContext_QActorPackage(UnkObject* self) {
-    return self->unk08;
+    return self->rActorPackage;
 }
 
 // @f4 0x1406e4fe0  shared/ai/BGSProcedure.h:342
@@ -1785,7 +1785,7 @@ namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedur
 // Global object built at startup; only its address is used here.
 struct GlobalObject
 {
-    uint64_t objectData;
+    uint64_t pData;
 };
 
 extern GlobalObject BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous;

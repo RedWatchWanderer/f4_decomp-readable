@@ -146,22 +146,22 @@ class CombatGroup
 {
 public:
     unsigned char pad00[0x88];
-    float fTargetStrength;
+    float fMemberCombatStrength;
     unsigned char pad8c[0x8];
-    float fGroupStrength;
+    float fTargetCombatStrength;
 
     void UpdateCombatStrength();
 
     float GetTargetStrength()
     {
         UpdateCombatStrength();
-        return fTargetStrength;
+        return fMemberCombatStrength;
     }
 
     float GetGroupStrength()
     {
         UpdateCombatStrength();
-        return fGroupStrength;
+        return fTargetCombatStrength;
     }
 };
 
@@ -242,16 +242,16 @@ public:
     class CheckDistanceProxy
     {
     public:
-        CheckDistanceProxy(float afDistanceSquared, float afExtents) : fDistanceSquared(afDistanceSquared), fExtents(afExtents) {}
+        CheckDistanceProxy(float afDistanceSquared, float afExtents) : fDistanceSquared(afDistanceSquared), fOffsetDistance(afExtents) {}
 
         bool operator<(float afRange) const
         {
-            float fMaxDistance = afRange + fExtents;
+            float fMaxDistance = afRange + fOffsetDistance;
             return fDistanceSquared < fMaxDistance * fMaxDistance;
         }
 
         float fDistanceSquared;
-        float fExtents;
+        float fOffsetDistance;
     };
 };
 

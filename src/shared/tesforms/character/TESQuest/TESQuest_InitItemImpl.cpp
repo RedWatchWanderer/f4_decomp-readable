@@ -336,7 +336,7 @@ public:
 
     TESCondition objConditions;                    // 0
     TESQuest* m_pNextQuest;                        // 8
-    uint8_t InitializeDataComponent[0x4];                       // 10
+    uint8_t LogEntry[0x4];                       // 10
     unsigned char m_Data;                          // 14
     unsigned char ucIndex;                         // 15
     bool m_bHasLogEntry;                           // 16

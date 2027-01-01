@@ -24,7 +24,7 @@ public:
 
 struct NiMatrix3
 {
-    NiPoint3A entry[3];
+    NiPoint3A m_pEntry[3];
 };
 
 struct NiTransform
@@ -66,7 +66,7 @@ public:
     TESWorldSpace* GetWorldSpace() const;
 
     unsigned char pad_0000[0x58];
-    TESObjectCELL* interiorCell;       // 0x58
+    TESObjectCELL* pInteriorCell;       // 0x58
 };
 
 
@@ -121,13 +121,13 @@ bool DoesNearFrustumCenterIntersectWaterPlane(NiCamera const& arCamera, TESWater
     float bottomHeight = 0.0f;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > hwater = BSUntypedPointerHandle_21_5_hNull;
 
-    NiPoint3 kDir = arCamera.m_kWorld.m_Rotate.entry[0];
-    NiPoint3 kUp = arCamera.m_kWorld.m_Rotate.entry[1];
+    NiPoint3 kDir = arCamera.m_kWorld.m_Rotate.m_pEntry[0];
+    NiPoint3 kUp = arCamera.m_kWorld.m_Rotate.m_pEntry[1];
     NiPoint3 kNearCenter = kDir * frustum.m_fNear + arCamera.m_kWorld.m_Translate;
     NiPoint3 kUpOffset = kUp * frustum.m_fTop * frustum.m_fNear;
     NiPoint3 bottomCenterFrustum = kNearCenter - kUpOffset;
 
-    TESObjectCELL* pcell = tes_2->interiorCell;
+    TESObjectCELL* pcell = tes_2->pInteriorCell;
     if (!pcell && tes_2->GetWorldSpace())
         pcell = tes_2->GetWorldSpace()->GetCellFromWorldCoord(bottomCenterFrustum);
     if (pcell)

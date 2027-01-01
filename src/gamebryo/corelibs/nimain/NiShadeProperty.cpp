@@ -117,10 +117,10 @@ namespace ns_NiShadeProperty_CreateObject {
 struct ShadeProperty
 {
     const void* dispatch;
-    uint32_t refCount;
-    const void* name;
-    void* controllers;
-    void* extraData;
+    uint32_t m_uiRefCount;
+    const void* m_kName;
+    void* m_spControllers;
+    void* pExtra;
 };
 
 extern const char NiShadeProperty_vftable;
@@ -187,9 +187,9 @@ extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void* NiShadeProperty_ms_spDefault;
 extern "C" void* NiShadeProperty_vftable;
 
-struct RefCounted {
+struct NiObjectNET {
     void** vtbl;
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 extern "C" void NiShadeProperty_SDMInit()
@@ -197,17 +197,17 @@ extern "C" void NiShadeProperty_SDMInit()
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    RefCounted* obj = static_cast<RefCounted*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, false, false));
+    NiObjectNET* obj = static_cast<NiObjectNET*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, false, false));
     if (obj != nullptr) {
         NiObjectNET_ctor(obj);
         obj->vtbl = &NiShadeProperty_vftable;
     } else {
         obj = nullptr;
     }
-    RefCounted* old = static_cast<RefCounted*>(NiShadeProperty_ms_spDefault);
+    NiObjectNET* old = static_cast<NiObjectNET*>(NiShadeProperty_ms_spDefault);
     if (old != obj) {
         if (obj != nullptr) {
-            _InterlockedIncrement(&obj->refCount);
+            _InterlockedIncrement(&obj->m_uiRefCount);
         }
         NiShadeProperty_ms_spDefault = obj;
         if (old != nullptr) {
@@ -274,26 +274,26 @@ DispatchObject* NiShadeProperty_ctor(DispatchObject* self)
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiShadeProperty_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -353,7 +353,7 @@ public:
     virtual void Unk00();
     virtual void DeleteThis();  // 08
 
-        volatile long refCount;  // 08
+        volatile long m_uiRefCount;  // 08
 };
 
 struct Object {
@@ -364,7 +364,7 @@ struct Object {
 
 void Object::NiPointer_NiShadeProperty_Release(NiShadeProperty* apObject)
 {
-    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+    if (apObject && _InterlockedDecrement(&apObject->m_uiRefCount) == 0) {
         apObject->DeleteThis();
     }
 }

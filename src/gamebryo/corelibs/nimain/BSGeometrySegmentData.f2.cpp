@@ -13,12 +13,12 @@
 // @f4 0x141b9dd10  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:519
 // src: PC_PDB_2019 0x141b9dd10
 struct BSGeometrySegmentSharedData {
-    unsigned int uiRefCount; unsigned int unk04; unsigned int unk08; unsigned int unk0c; unsigned int unk10; unsigned int unk14;
-    unsigned int* piSegmentStarts; // +0x18
-    float* pfCutOffsets;           // +0x20
+    unsigned int uiRefCount; unsigned int unk04; unsigned int unk08; unsigned int unk0c; unsigned int uiNumSegments; unsigned int uiTotalNumSegments;
+    unsigned int* pSegmentStarts; // +0x18
+    float* pPerSegmentSharedData;           // +0x20
     volatile long refCount;
 };
-struct Segment { unsigned int a0; unsigned int a1; unsigned int a2; unsigned int uiNumSubSegments; unsigned int a4; };
+struct Segment { unsigned int uiStartIndex; unsigned int uiNumPrimitives; unsigned int uiParentArrayIndex; unsigned int uiChildCount; unsigned int a4; };
 class BSGeometrySegmentData {
 public:
     virtual ~BSGeometrySegmentData();
@@ -40,13 +40,13 @@ unsigned int BSGeometrySegmentData::FindFirstEmptyCutOffsetEntry(unsigned int au
     unsigned int entry = 0xFFFFFFFF;
     if (seg < uiNumSegments) {
         if (spSharedData) {
-            unsigned int start = spSharedData->piSegmentStarts[seg];
+            unsigned int start = spSharedData->pSegmentStarts[seg];
             if (auiSubsegmentIndex == 0xFF) entry = start;
-            else if (pSegments[start].uiNumSubSegments > auiSubsegmentIndex) entry = start + auiSubsegmentIndex + 1;
+            else if (pSegments[start].uiChildCount > auiSubsegmentIndex) entry = start + auiSubsegmentIndex + 1;
         } else if (auiSubsegmentIndex == 0xFF) entry = seg;
     }
     size_t idx = entry;
-    float* p = (float*)((char*)spSharedData->pfCutOffsets + (idx * 5 + 1) * 8);
+    float* p = (float*)((char*)spSharedData->pPerSegmentSharedData + (idx * 5 + 1) * 8);
     for (unsigned int i = 0; i < 8; i++) {
         if (FLT_MAX == p[i]) return i;
     }

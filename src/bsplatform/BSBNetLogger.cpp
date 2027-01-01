@@ -52,18 +52,18 @@ namespace BSPlatform
     struct BSErrorLogInfo
     {
         BSErrorLogInfo(uint64_t errorCode, uint32_t resultCode, void* sourceObject) throw()
-            : kind(1), a08(0), a10(0), a18(0), a20(0), error(errorCode), result(resultCode), source(sourceObject),
+            : eErrorType(1), iErrorTypeParam(0), uCallNameCrc32(0), iOperationTimestamp(0), a20(0), eBdkErrorCode(errorCode), eBdkResult(resultCode), uBdkOperationId(sourceObject),
               a40(0), a48(0), a50(0), a58(0), a60(0)
         {
         }
-        uint32_t kind;          // 0x00
-        uint64_t a08;           // 0x08
-        uint32_t a10;           // 0x10
-        uint64_t a18;           // 0x18
+        uint32_t eErrorType;          // 0x00
+        uint64_t iErrorTypeParam;           // 0x08
+        uint32_t uCallNameCrc32;           // 0x10
+        uint64_t iOperationTimestamp;           // 0x18
         uint64_t a20;           // 0x20
-        uint64_t error;         // 0x28
-        uint32_t result;        // 0x30
-        void* source;           // 0x38
+        uint64_t eBdkErrorCode;         // 0x28
+        uint32_t eBdkResult;        // 0x30
+        void* uBdkOperationId;           // 0x38
         uint64_t a40;           // 0x40
         uint64_t a48;           // 0x48
         uint64_t a50;           // 0x50
@@ -116,35 +116,35 @@ namespace BSPlatform {
 enum BNetResult {};
 
 struct BSErrorLogInfo {
-  unsigned int eType;
-  unsigned __int64 uiId;
-  unsigned int uiCode;
-  __int64 iTimestamp;
-  int iHttpStatus;
-  int iDetail;
-  __int64 iBNetError;
-  BNetResult eResult;
-  unsigned __int64 uiOperationId;
-  unsigned __int64 Parameters[5];
+  unsigned int eErrorType;
+  unsigned __int64 iErrorTypeParam;
+  unsigned int uCallNameCrc32;
+  __int64 iOperationTimestamp;
+  int iBdkHttpStatus;
+  int iBdkHttpCode;
+  __int64 eBdkErrorCode;
+  BNetResult eBdkResult;
+  unsigned __int64 uBdkOperationId;
+  unsigned __int64 clientParamArray[5];
 };
 
 struct AsyncRequest {
   char pad00[0x28];
-  __int64 iTimestamp;
+  __int64 iCreateTime;
   char pad30[0x8];
-  unsigned int uiCode;
+  unsigned int uNameCrc32;
 };
 
 struct ResponseStatus {
-  int eState;
-  __int64 iBNetError;
-  int iHttpStatus;
-  int iDetail;
+  int m_systemStatus;
+  __int64 m_error;
+  int m_httpStatus;
+  int m_httpCode;
   char pad18[0x258 - 0x18];
 };
 
 struct AccountAuthenticationStatus {
-  ResponseStatus Responses[5];
+  ResponseStatus m_systems[5];
 };
 
 struct BSBNetEnvironment {
@@ -185,31 +185,31 @@ void BSBNetLogger::SubmitResponseForLogging(
   char szLocalMessage[768] = "";
   AsyncRequest *pRequest = BSPlatform_BSBethesdaPlatform_GetRequest(BSTSingletonSDMBase_pinstanceS_BSPlatform, aOperationId);
   if (pRequest) {
-    uiCode = pRequest->uiCode;
-    iTimestamp = pRequest->iTimestamp;
+    uiCode = pRequest->uNameCrc32;
+    iTimestamp = pRequest->iCreateTime;
   }
   for (unsigned __int64 i = 0; i < 5; ++i) {
     const ResponseStatus &rResponse =
-        arAuthenticationStatus.Responses[(int)i];
-    int eState = rResponse.eState;
+        arAuthenticationStatus.m_systems[(int)i];
+    int eState = rResponse.m_systemStatus;
     if (eState != 1) {
       if (eState != 0)
         continue;
-      int iHttpStatus = rResponse.iHttpStatus;
+      int iHttpStatus = rResponse.m_httpStatus;
       if (iHttpStatus < BSPlatform_BSBNetEnvironment_QMinHttpResonseStatusToLog(&BSTSingletonSDMBase_pinstanceS_BSPlatform->Environment))
         continue;
     }
     {
-      BNetResult eResult = BSPlatform_GetBNetResult(rResponse.iBNetError);
+      BNetResult eResult = BSPlatform_GetBNetResult(rResponse.m_error);
       if (BSPlatform_BSBNetEnvironment_QMinHttpResonseStatusToLog(&BSTSingletonSDMBase_pinstanceS_BSPlatform->Environment) < 0 ||
           (eResult != 0x6b && eResult != 0xf && eResult != 0x78)) {
         BSErrorLogInfo logErrorInfo = {2,
                                        i,
                                        uiCode,
                                        iTimestamp,
-                                       rResponse.iHttpStatus,
-                                       rResponse.iDetail,
-                                       rResponse.iBNetError,
+                                       rResponse.m_httpStatus,
+                                       rResponse.m_httpCode,
+                                       rResponse.m_error,
                                        eResult,
                                        aOperationId};
         BSPlatform_LogErrorToBNet(logErrorInfo, szLocalMessage);
@@ -227,8 +227,8 @@ enum BNetError : __int64 { BNET_OK = 0 };
 
 class HttpResponseInfo {
 public:
-  int iHttpStatus;
-  int iDetail;
+  int m_status;
+  int m_code;
 };
 } // namespace bnet
 
@@ -236,23 +236,23 @@ namespace BSPlatform {
 enum BNetResult {};
 
 struct BSErrorLogInfo {
-  unsigned int eType;
-  unsigned __int64 uiId;
-  unsigned int uiCode;
-  __int64 iTimestamp;
-  int iHttpStatus;
-  int iDetail;
-  __int64 iBNetError;
-  BNetResult eResult;
-  unsigned __int64 uiOperationId;
-  unsigned __int64 Parameters[5];
+  unsigned int eErrorType;
+  unsigned __int64 iErrorTypeParam;
+  unsigned int uCallNameCrc32;
+  __int64 iOperationTimestamp;
+  int iBdkHttpStatus;
+  int iBdkHttpCode;
+  __int64 eBdkErrorCode;
+  BNetResult eBdkResult;
+  unsigned __int64 uBdkOperationId;
+  unsigned __int64 clientParamArray[5];
 };
 
 struct AsyncRequest {
   char pad00[0x28];
-  __int64 iTimestamp;
+  __int64 iCreateTime;
   char pad30[0x8];
-  unsigned int uiCode;
+  unsigned int uNameCrc32;
 };
 
 struct BSBNetEnvironment {
@@ -289,7 +289,7 @@ void BSBNetLogger::SubmitResponseForLogging(unsigned __int64 aOperationId,
   if (!BSTSingletonSDMBase_pinstanceS_BSPlatform->bInitialized)
     return;
   if (aeErrorCode == 0) {
-    int iHttpStatus = arHttpResponseInfo.iHttpStatus;
+    int iHttpStatus = arHttpResponseInfo.m_status;
     if (iHttpStatus < BSPlatform_BSBNetEnvironment_QMinHttpResonseStatusToLog(&BSTSingletonSDMBase_pinstanceS_BSPlatform->Environment))
       return;
   }
@@ -302,15 +302,15 @@ void BSBNetLogger::SubmitResponseForLogging(unsigned __int64 aOperationId,
   char szLocalMessage[768] = "";
   AsyncRequest *pRequest = BSPlatform_BSBethesdaPlatform_GetRequest(BSTSingletonSDMBase_pinstanceS_BSPlatform, aOperationId);
   if (pRequest) {
-    uiCode = pRequest->uiCode;
-    iTimestamp = pRequest->iTimestamp;
+    uiCode = pRequest->uNameCrc32;
+    iTimestamp = pRequest->iCreateTime;
   }
   BSErrorLogInfo logErrorInfo = {3,
                                  0,
                                  uiCode,
                                  iTimestamp,
-                                 arHttpResponseInfo.iHttpStatus,
-                                 arHttpResponseInfo.iDetail,
+                                 arHttpResponseInfo.m_status,
+                                 arHttpResponseInfo.m_code,
                                  aeErrorCode,
                                  eResult,
                                  aOperationId};
@@ -331,21 +331,21 @@ enum BNetResult { BNET_RESULT_NONE = 0 };
 class BSAsyncRequestBase {
 public:
 	char pad[0x28];
-	const char* url;
+	const char* iCreateTime;
 	char pad2[0x8];
-	int requestType;
+	int uNameCrc32;
 };
 
 struct BSErrorLogInfo {
-	int severity;
-	void* context;
-	int requestType;
-	const char* url;
+	int eErrorType;
+	void* iErrorTypeParam;
+	int uCallNameCrc32;
+	const char* iOperationTimestamp;
 	const char* reserved;
-	unsigned __int64 flags;
-	int result;
-	unsigned __int64 operationId;
-	unsigned __int64 extra[5];
+	unsigned __int64 eBdkErrorCode;
+	int eBdkResult;
+	unsigned __int64 uBdkOperationId;
+	unsigned __int64 clientParamArray[5];
 };
 
 struct BSBNetEnvironment {
@@ -355,7 +355,7 @@ struct BSBNetEnvironment {
 struct BSBethesdaPlatform {
 	char pad[0x10];
 	char envStorage[0x44];
-	bool loggingEnabled;
+	bool Environment_bEnableLogging;
 	friend struct BSBNetLogger;
 private:
 	BSAsyncRequestBase* GetRequest(unsigned __int64 id) const;
@@ -371,7 +371,7 @@ struct BSBNetLogger {
 // src: PC_PDB_2019 0x1425c3610
 void BSBNetLogger::SubmitResponseForLogging(unsigned __int64 aOperationId, BNetResult aeResult, const char* apResponseMessage)
 {
-	if (!BSTSingletonSDMBase_pinstanceS_BSPlatform->loggingEnabled)
+	if (!BSTSingletonSDMBase_pinstanceS_BSPlatform->Environment_bEnableLogging)
 		return;
 	if (reinterpret_cast<const BSBNetEnvironment*>(BSTSingletonSDMBase_pinstanceS_BSPlatform->envStorage)->QMinHttpResonseStatusToLog() >= 0 && (aeResult == ::BSPlatform::BNET_ACCOUNT_NOT_LINKED || aeResult == ::BSPlatform::BNET_CANCELLED || aeResult == ::BSPlatform::BNET_BEAM_EMAIL_ADDRESS_ALREADY_TAKEN))
 		return;
@@ -382,19 +382,19 @@ void BSBNetLogger::SubmitResponseForLogging(unsigned __int64 aOperationId, BNetR
 	memset(szLocalMessage + 1, 0, 0x2ff);
 	BSAsyncRequestBase* request = BSTSingletonSDMBase_pinstanceS_BSPlatform->GetRequest(aOperationId);
 	if (request) {
-		requestType = request->requestType;
-		url = request->url;
+		requestType = request->uNameCrc32;
+		url = request->iCreateTime;
 	}
 	BSErrorLogInfo logErrorInfo;
-	logErrorInfo.flags = 0x1000000000000ull;
-	logErrorInfo.severity = 3;
-	logErrorInfo.context = 0;
-	logErrorInfo.requestType = requestType;
-	logErrorInfo.url = url;
+	logErrorInfo.eBdkErrorCode = 0x1000000000000ull;
+	logErrorInfo.eErrorType = 3;
+	logErrorInfo.iErrorTypeParam = 0;
+	logErrorInfo.uCallNameCrc32 = requestType;
+	logErrorInfo.iOperationTimestamp = url;
 	logErrorInfo.reserved = 0;
-	memset(logErrorInfo.extra, 0, sizeof(logErrorInfo.extra));
-	logErrorInfo.result = aeResult;
-	logErrorInfo.operationId = aOperationId;
+	memset(logErrorInfo.clientParamArray, 0, sizeof(logErrorInfo.clientParamArray));
+	logErrorInfo.eBdkResult = aeResult;
+	logErrorInfo.uBdkOperationId = aOperationId;
 	LogErrorToBNet(logErrorInfo, szLocalMessage);
 }
 }
@@ -433,15 +433,15 @@ struct BSErrorLogInfo {
   __int64 iErrorTypeParam;
   unsigned uCallNameCrc32;
   __int64 iOperationTimestamp;
-  int result, detail;
+  int iBdkHttpStatus, iBdkHttpCode;
   unsigned service;
   unsigned requestInfo;
   unsigned eBdkResult;
   unsigned __int64 uBdkOperationId;
-  unsigned __int64 parameters[5];
+  unsigned __int64 clientParamArray[5];
 };
 struct LogRequest {
-  void *entry, *context, *owner;
+  void *m_observable, *m_terminationState, *m_mutex;
 };
 extern void BSPlatform_LogLocalOnlyMessage(const char *);
 extern void BSsprintf_char_uint64(char *, size_t, const char *, ...);
@@ -464,15 +464,15 @@ void BSPlatform_LogErrorToBNet(const BSErrorLogInfo &aErrorInfo, const char *apL
   case BSPlatform::BdkStandardHttp:
     BSsprintf_char_uint64(szBuffer, sizeof(szBuffer),
                   "%u.%u.%I64i.%u.%d.%d.%u.%u.%I64u.%I64i", 1u, aErrorInfo.eErrorType,
-                  aErrorInfo.iErrorTypeParam, aErrorInfo.uCallNameCrc32, aErrorInfo.result, aErrorInfo.detail,
+                  aErrorInfo.iErrorTypeParam, aErrorInfo.uCallNameCrc32, aErrorInfo.iBdkHttpStatus, aErrorInfo.iBdkHttpCode,
                   aErrorInfo.service, aErrorInfo.eBdkResult, aErrorInfo.uBdkOperationId, iTimestamp);
     break;
   case BSPlatform::ClientSpecific:
     BSsprintf_char_uint64(szBuffer, sizeof(szBuffer),
                   "%u.%u.%I64i.%u.%I64u.%I64u.%I64u.%I64u.%I64u.%I64i", 1u,
-                  aErrorInfo.eErrorType, aErrorInfo.iErrorTypeParam, aErrorInfo.uCallNameCrc32, aErrorInfo.parameters[0],
-                  aErrorInfo.parameters[1], aErrorInfo.parameters[2], aErrorInfo.parameters[3],
-                  aErrorInfo.parameters[4], iTimestamp);
+                  aErrorInfo.eErrorType, aErrorInfo.iErrorTypeParam, aErrorInfo.uCallNameCrc32, aErrorInfo.clientParamArray[0],
+                  aErrorInfo.clientParamArray[1], aErrorInfo.clientParamArray[2], aErrorInfo.clientParamArray[3],
+                  aErrorInfo.clientParamArray[4], iTimestamp);
     break;
   }
   if (szBuffer[0]) {
@@ -497,13 +497,13 @@ void BSPlatform_LogErrorToBNet(const BSErrorLogInfo &aErrorInfo, const char *apL
 namespace ns_BSPlatform_LogEventToBNet {
 namespace BSPlatform {
 struct BSEventLogInfo {
-  int type;
-  __int64 timestamp;
-  const char *sessionId;
+  int eEventType;
+  __int64 iTimestamp;
+  const char *sSessionId_pString;
   const char *category;
-  const char *eventType;
+  const char *sBizIntEventType_pString;
   const char *source;
-  const char *payload;
+  const char *sPayload_pString;
 };
 struct LogState {
   char platformState[10];
@@ -516,9 +516,9 @@ struct LogState {
   bool production;
 };
 struct LogRequest {
-  void *request;
-  void *owner;
-  void *state;
+  void *m_observable;
+  void *m_terminationState;
+  void *m_mutex;
 };
 } // namespace BSPlatform
 extern BSPlatform::LogState * __restrict BSTSingletonSDMBase_pinstanceS_BSPlatform;
@@ -538,21 +538,21 @@ void LogEventToBNet(const BSEventLogInfo &aEventInfo,
   if (!BSTSingletonSDMBase_pinstanceS_BSPlatform->initialized)
     BSPlatform_LogLocalOnlyMessage("LogEventToBNet: BNet not initialized");
   if (BSTSingletonSDMBase_pinstanceS_BSPlatform->loggingEnabled && !BSTSingletonSDMBase_pinstanceS_BSPlatform->disabled) {
-    __int64 iTimestamp = aEventInfo.timestamp;
+    __int64 iTimestamp = aEventInfo.iTimestamp;
     if (!iTimestamp)
       iTimestamp = std::chrono::duration_cast<std::chrono::milliseconds>(
                       std::chrono::system_clock::now().time_since_epoch())
                       .count();
-    if (aEventInfo.type == 99) {
+    if (aEventInfo.eEventType == 99) {
       char szHeader[2048] = "";
       char szSessionId[260] = "null";
-      if (aEventInfo.sessionId && *aEventInfo.sessionId)
+      if (aEventInfo.sSessionId_pString && *aEventInfo.sSessionId_pString)
         FormatTextBuffer(szSessionId, sizeof(szSessionId), "\"%s\"",
-                         aEventInfo.sessionId);
+                         aEventInfo.sSessionId_pString);
       bool production = BSTSingletonSDMBase_pinstanceS_BSPlatform->production;
       int productId = BSTSingletonSDMBase_pinstanceS_BSPlatform->productId;
       __int64 milliseconds;
-      const char *eventType = aEventInfo.eventType ? aEventInfo.eventType : "";
+      const char *eventType = aEventInfo.sBizIntEventType_pString ? aEventInfo.sBizIntEventType_pString : "";
       milliseconds = iTimestamp % 1000;
       FormatTextBuffer(
           szHeader, sizeof(szHeader),
@@ -564,10 +564,10 @@ void LogEventToBNet(const BSEventLogInfo &aEventInfo,
           eventType, productId, bnet_EventLogType_EnvironmentEnumToString(production ? bnet::EventLogType::LIVE : bnet::EventLogType::DEV),
           BSPlatform_QBizIntPlatformId(), "1.10.163.0", (iTimestamp / 1000), milliseconds, szSessionId);
       const char * data;
-      auto t1 = aEventInfo.payload;
-      data = aEventInfo.payload ? t1 : "";
+      auto t1 = aEventInfo.sPayload_pString;
+      data = aEventInfo.sPayload_pString ? t1 : "";
       bool live = BSTSingletonSDMBase_pinstanceS_BSPlatform->production;
-      const char *name = aEventInfo.eventType ? aEventInfo.eventType : "";
+      const char *name = aEventInfo.sBizIntEventType_pString ? aEventInfo.sBizIntEventType_pString : "";
       LogRequest request;
       bnet_EventLog_CollectLogData(&request, name, live ? 1 : 0, szHeader, data);
       bnet_impl_Observer_Release(&request);
@@ -726,15 +726,15 @@ public:
 
 private:
     uint8_t reserved08[0x28];
-    BSFixedString strName;      // 0x30
-    uint32_t uiNameCRC;         // 0x38
+    BSFixedString sName;      // 0x30
+    uint32_t uNameCrc32;         // 0x38
 };
 
 // Stores the request name and caches its CRC for fast lookups.
 void BSAsyncRequestBase::SetName(const char* apName) {
-    strName = BSFixedString(apName);
-    const char* pName = strName.QString();
-    BSCRC32::GenerateCRC(uiNameCRC, pName, BSCRC32::FORCE_NONE, 0);
+    sName = BSFixedString(apName);
+    const char* pName = sName.QString();
+    BSCRC32::GenerateCRC(uNameCrc32, pName, BSCRC32::FORCE_NONE, 0);
 }
 
 }

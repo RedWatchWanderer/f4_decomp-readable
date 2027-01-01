@@ -34,15 +34,15 @@ struct bhkWorld {
 };
 struct AIProcess_Access {
     uint8_t pad00[0xdf];
-    uint8_t processLevel;
+    uint8_t ucProcessLevel;
 };
 struct TESPackage_Access {
     uint8_t pad00[0x20];
-    uint32_t flags1;
+    uint32_t PackData_iPackFlags;
     uint8_t pad24[6];
     struct { uint16_t f2_0:11; uint16_t f2_11:3; uint16_t f2_14:1; uint16_t f2_15:1; };
     uint8_t pad2C[0x94];
-    uint32_t unkC0;
+    uint32_t ePROCEDURE_TYPE;
 };
 struct TESPackage {
     uint8_t pad00[0x2a];
@@ -54,14 +54,14 @@ public:
     virtual ~MovementParameters() {}
     long refCount; // 0x08
     uint32_t pad0C;
-    NiPoint3 rotSpeed; // 0x10..0x18
+    NiPoint3 MaxRotationSpeedMult; // 0x10..0x18
     float fMaxSpeed; // 0x1C = 2.0f
     float fAcceleration; // 0x20
     float fDeceleration; // 0x24
     float fAngleAcceleration; // 0x28
 
     __forceinline MovementParameters(const NiPoint3& rot, float f1C, float f20, float f24, float f28)
-        : refCount(0), rotSpeed(rot), fMaxSpeed(f1C), fAcceleration(f20), fDeceleration(f24), fAngleAcceleration(f28) {}
+        : refCount(0), MaxRotationSpeedMult(rot), fMaxSpeed(f1C), fAcceleration(f20), fDeceleration(f24), fAngleAcceleration(f28) {}
     __forceinline void IncRef() { _InterlockedIncrement(&refCount); }
     __forceinline void DecRef() {
         if (_InterlockedDecrement(&refCount) == 0)
@@ -98,15 +98,15 @@ public:
     uint32_t pad0C;
     BSPathingLocation locStart; // 0x10..0x40
     uint8_t unk40[0x18];
-    BSPathingLocation locDest; // 0x58..0x88
+    BSPathingLocation Goal_Location; // 0x58..0x88
     uint8_t unk88[4];
-    float fSpeed; // 0x8C
-    float fUnk90; // 0x90
+    float Goal_fGoalRadius; // 0x8C
+    float Goal_fNormalizedSpeedAtGoal; // 0x90
     uint8_t unk94[0x2c];
-    float fFlightRadius; // 0xC0
+    float ActorAttributes_fRadius; // 0xC0
     float fHeight; // 0xC4
     uint8_t unkC8[0x38];
-    SmartPtrRef<MovementParameters> spMovementParams; // 0x100
+    SmartPtrRef<MovementParameters> spDefaultParameters; // 0x100
 
     __forceinline void IncRef() { _InterlockedIncrement(&refCount); }
     __forceinline void DecRef() {
@@ -114,13 +114,13 @@ public:
             Release(1);
     }
     __forceinline void SetMovementParameters(SmartPtrRef<MovementParameters> sp) {
-        spMovementParams = sp;
+        spDefaultParameters = sp;
     }
 };
 
 class BSPathingSolution : public BSIntrusiveRefCounted {
 public:
-    BSTArray<class BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112> > virtualNodes; // 0x08..0x88
+    BSTArray<class BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112> > VirtualPathingNodes; // 0x08..0x88
     uint8_t padNodes[8]; // aligns nodes to 0x90
     BSTArray<class BSPathingNode, BSTArrayHeapAllocator> nodes; // 0x90..0xA8
     uint8_t padA8[8];
@@ -237,7 +237,7 @@ bool Actor::InitiateProceduralFlightCrashLanding()
     AIProcess_Access* pprocess = reinterpret_cast<AIProcess_Access*>(pCurrentProcess);
     if (pprocess) {
         TESPackage* context = AIProcess_GetPackageThatIsRunning_2(pprocess);
-        if (pprocess->processLevel <= 1 && context && !TestFlagBit(context->PackData_iPackageSpecificFlags, 13)) {
+        if (pprocess->ucProcessLevel <= 1 && context && !TestFlagBit(context->PackData_iPackageSpecificFlags, 13)) {
             result = true;
 
     NiPoint3 dest = pPlayer_2->pos;
@@ -258,12 +258,12 @@ bool Actor::InitiateProceduralFlightCrashLanding()
     if (cell && TestFlagBit32(cell->iFormFlags, 13)) {
         AIProcess_Access* p = reinterpret_cast<AIProcess_Access*>(pCurrentProcess);
         if (p) {
-            if (p->processLevel <= 1) {
+            if (p->ucProcessLevel <= 1) {
                 TESPackage_Access* package = TESPackage_CreatePackage(PTYPE_LAND);
                 package->f2_11 = 4; package->f2_15 = 0;
-                package->flags1 |= 0x102004; package->flags1 &= 0xfffffffd;
+                package->PackData_iPackFlags |= 0x102004; package->PackData_iPackFlags &= 0xfffffffd;
                 TESPackage_SetMaxSpeed(package, iFlyLandingPreferredSpeed_uValue_str);
-                package->unkC0 = 0x2f;
+                package->ePROCEDURE_TYPE = 0x2f;
                 AIProcess_ComputeLastTimeProcessed(reinterpret_cast<AIProcess_Access*>(pCurrentProcess));
                 reinterpret_cast<Actor*>(this)->PutCreatedPackage(reinterpret_cast< ::TESPackage*>(package), true, true, false);
                 SmartPtrRef<BSPathingRequest> currReq;
@@ -303,7 +303,7 @@ bool Actor::InitiateProceduralFlightCrashLanding()
         pLoc->uiClientData = savedClient;
     }
     {
-        BSPathingLocation* pLoc = &sprequest.pPtr->locDest;
+        BSPathingLocation* pLoc = &sprequest.pPtr->Goal_Location;
         uint8_t savedClient = pLoc->uiClientData;
         BSPathingLocation_operator_assign(pLoc, locDest);
         pLoc->uiClientData = savedClient;
@@ -311,7 +311,7 @@ bool Actor::InitiateProceduralFlightCrashLanding()
 
     {
         BSPathingRequest* pReq = sprequest.pPtr;
-        pReq->fFlightRadius = Actor_GetFlightRadius(this);
+        pReq->ActorAttributes_fRadius = Actor_GetFlightRadius(this);
     }
     {
         BSPathingRequest* pReq = sprequest.pPtr;
@@ -322,9 +322,9 @@ bool Actor::InitiateProceduralFlightCrashLanding()
         float radius = Actor_GetRadius(this);
         if (radius <= 0.0f)
             radius = FLT_MAX;
-        pReq->fSpeed = radius;
+        pReq->Goal_fGoalRadius = radius;
     }
-    sprequest.pPtr->fUnk90 = 1.0f;
+    sprequest.pPtr->Goal_fNormalizedSpeedAtGoal = 1.0f;
 
     sprequest.pPtr->SetMovementParameters(spMoveParams);
 
@@ -334,8 +334,8 @@ bool Actor::InitiateProceduralFlightCrashLanding()
 
     BSPathingLocation tmpLoc1, tmpLoc2, tmpLoc3, tmpLoc4;
     BSPathingSolution* pSol;
-    pSol = sppath.pPtr; BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(&pSol->virtualNodes, BSPathingLocation_ctor_2(&tmpLoc1, locStart));
-    pSol = sppath.pPtr; BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(&pSol->virtualNodes, BSPathingLocation_ctor_2(&tmpLoc2, locDest));
+    pSol = sppath.pPtr; BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(&pSol->VirtualPathingNodes, BSPathingLocation_ctor_2(&tmpLoc1, locStart));
+    pSol = sppath.pPtr; BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(&pSol->VirtualPathingNodes, BSPathingLocation_ctor_2(&tmpLoc2, locDest));
     BSPathingSolution_SetLoadedVirtualNodeIndices(sppath.pPtr, 0, 1);
     pSol = sppath.pPtr; BSTArray_Add_BSPathingNode(&pSol->nodes, BSPathingLocation_ctor_2(&tmpLoc3, locStart), NiPoint3::ZERO);
     pSol = sppath.pPtr; BSTArray_Add_BSPathingNode(&pSol->nodes, BSPathingLocation_ctor_2(&tmpLoc4, locDest), NiPoint3::ZERO);

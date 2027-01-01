@@ -10,7 +10,7 @@ class NiAVObject {
 public:
     virtual ~NiAVObject() throw() {}
     uint8_t pad08[0x20];
-    NiNode* m_parent; // 0x28
+    NiNode* m_pkParent; // 0x28
 };
 
 class NiNode : public NiAVObject {
@@ -171,7 +171,7 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
 };
 
 struct CollectNodesVisitor {
-    BSScrapArray<NiAVObject*>* nodes;
+    BSScrapArray<NiAVObject*>* old;
 };
 
 struct AddBoundsVisitor {
@@ -217,7 +217,7 @@ bool Script::ShowLightBounds(
 
     for (BSScrapArray<NiAVObject*>::iterator it = old.begin(), itEnd = old.end(); it != itEnd; ++it) {
         NiAVObject* obj = *it;
-        NiNode* parent = obj->m_parent;
+        NiNode* parent = obj->m_pkParent;
         if (parent) {
             parent->DetachChild(obj);
             BSFadeNode* pfn = BSFadeNode::FindParentFadeNode(parent);

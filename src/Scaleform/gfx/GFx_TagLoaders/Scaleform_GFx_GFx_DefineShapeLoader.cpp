@@ -321,7 +321,7 @@ namespace Scaleform
             int RefCount;
             ResourceLib* pLib;
             ResourceId Id;
-            void* unk20;
+            void* pShapeMeshProvider;
             Ptr<ShapeDataBase> pShape;
         };
 

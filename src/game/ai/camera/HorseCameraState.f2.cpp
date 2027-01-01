@@ -144,9 +144,9 @@ protected:
 
 public:
     char cData08[0x18 - 0x08];
-    PlayerCamera* pCamera;        // 0x18
+    PlayerCamera* rCamera;        // 0x18
     char cData20[0xc0 - 0x20];
-    NiPoint2 kFreeRotation;       // 0xc0
+    NiPoint2 FreeRotation;       // 0xc0
     char cDataC8[0x100 - 0xc8];
     float fPitchZoomOffset;       // 0x100
 };
@@ -157,19 +157,19 @@ public:
 void HorseCameraState::HandleLookInput(const NiPoint2& arInput)
 {
     NiPointer<Actor> spTarget;
-    if (pCamera->GetCameraTarget(spTarget))
+    if (rCamera->GetCameraTarget(spTarget))
     {
         NiPoint2 kScaled = arInput;
         NiPoint2 kInput = kScaled *= fFreeRotationSpeed_G_uValue_str;
-        kFreeRotation += kInput * appTimer_fRealTimeDelta;
-        kFreeRotation.y = -spTarget->GetLooking();
+        FreeRotation += kInput * appTimer_fRealTimeDelta;
+        FreeRotation.y = -spTarget->GetLooking();
         const float fMaxPitch = DEG_TO_RAD_HorseCameraState * fHorseMaxUpwardPitch_uValue_str;
-        if (kFreeRotation.y > fMaxPitch)
-            kFreeRotation.y = fMaxPitch;
-        else if (kFreeRotation.y < -1.5707964f)
-            kFreeRotation.y = -1.5707964f;
-        if (kFreeRotation.y < 0.0f)
-            fPitchZoomOffset = kFreeRotation.y * -0.63661975f * 100.0f;
+        if (FreeRotation.y > fMaxPitch)
+            FreeRotation.y = fMaxPitch;
+        else if (FreeRotation.y < -1.5707964f)
+            FreeRotation.y = -1.5707964f;
+        if (FreeRotation.y < 0.0f)
+            fPitchZoomOffset = FreeRotation.y * -0.63661975f * 100.0f;
     }
 }
 }   // namespace ns_HorseCameraState_HandleLookInput

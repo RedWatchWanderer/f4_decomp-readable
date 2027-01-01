@@ -77,8 +77,8 @@ namespace BSScript
     class Variable
     {
     public:
-        Variable() : raw(0), value(0) { type = 0; }
-        Variable(const Variable& other) : raw(0), value(0) { type = 0; Assign(other); }
+        Variable() : raw(0), uiValue(0) { type = 0; }
+        Variable(const Variable& other) : raw(0), uiValue(0) { type = 0; Assign(other); }
         ~Variable() { Cleanup(); }
 
     private:
@@ -88,7 +88,7 @@ namespace BSScript
         bool ReadVariable(const BSStorage& storage, const IVMSaveLoadInterface& saveLoad, IVirtualMachine& vm, bool& valid);
 
         union { uint64_t raw; uint32_t type; };
-        uint64_t value;
+        uint64_t uiValue;
     };
 
     class IVMSaveLoadInterface
@@ -186,7 +186,7 @@ public:
     void* data;
     uint32_t capacity;
     uint32_t pad0C;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 namespace BSScript
@@ -214,16 +214,16 @@ namespace BSScript
         {
         public:
             RawFuncCallQuery(uint32_t akind, const BSTSmartPointer<IFuncCallQuery, BSTSmartPointerIntrusiveRefCount>& apObjType, const BSFixedString& afuncName, const Variable& acurArg, const BSScrapArray<Variable>& aargs)
-                : kind(akind), pObjType(apObjType), funcName(afuncName), curArg(acurArg), args(aargs)
+                : eCallType(akind), pObjType(apObjType), sName(afuncName), kSelf(acurArg), kArgs(aargs)
             {
             }
             virtual void Release(uint32_t flags);
 
-            uint32_t kind;
+            uint32_t eCallType;
             BSTSmartPointer<IFuncCallQuery, BSTSmartPointerIntrusiveRefCount> pObjType;
-            BSFixedString funcName;
-            Variable curArg;
-            VariableHeapArray args;
+            BSFixedString sName;
+            Variable kSelf;
+            VariableHeapArray kArgs;
         };
     }
 }

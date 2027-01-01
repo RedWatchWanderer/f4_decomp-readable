@@ -18,19 +18,19 @@ static inline void* HeapAllocate(size_t size)
 }
 
 struct CachedString {
-    void* text;
+    void* pData;
 };
 void BSFixedString_ctor(CachedString* s);
 
 struct Entry {
-    CachedString name;
+    CachedString First;
     union {
         uint64_t value;
         uint32_t low;
     };
     Entry()
     {
-        BSFixedString_ctor(&name);
+        BSFixedString_ctor(&First);
         value = 0;
         low = 0;
     }
@@ -39,19 +39,19 @@ struct Entry {
 };
 
 struct EntryTable {
-    Entry* entries;
-    uint16_t head;
-    uint16_t total;
+    Entry* pEntries;
+    uint16_t usParamCount;
+    uint16_t usTotalEntries;
     EntryTable(uint16_t a, uint16_t b);
 };
 
 // src: reasoned name (sizes and call pattern)
 EntryTable::EntryTable(uint16_t auiParamCount, uint16_t auiLocalsCount)
 {
-    entries = 0;
+    pEntries = 0;
     auiLocalsCount += auiParamCount;
-    total = auiLocalsCount;
-    head = auiParamCount;
+    usTotalEntries = auiLocalsCount;
+    usParamCount = auiParamCount;
     if (auiLocalsCount)
-        entries = new Entry[auiLocalsCount];
+        pEntries = new Entry[auiLocalsCount];
 }

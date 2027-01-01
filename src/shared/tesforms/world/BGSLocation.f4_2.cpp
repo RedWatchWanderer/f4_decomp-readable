@@ -243,8 +243,8 @@ public:
     QueuedPromoteReferencesTask() : IOTask(IO_TASK_PRIORITY_MID, true) {}
     virtual ~QueuedPromoteReferencesTask();
 
-    BSTArray<TESObjectREFR*> PromotedRefsA;
-    BSTArray<TESObjectREFR*> PendingRefsA;
+    BSTArray<TESObjectREFR*> RefDataArray;
+    BSTArray<TESObjectREFR*> PromotedRefsArray;
     void* pOwner;
 };
 

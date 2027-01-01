@@ -56,7 +56,7 @@ public:
     virtual const hkClass* getClassByName(const char* className) const; // src: PC_PDB_2019 0x1417fb440
 
 private:
-    unsigned int m_refCount;
+    unsigned int m_memSizeAndRefCount;
     unsigned char pad[4];
     const char* m_name;
     const hkClass* const* m_classes;
@@ -218,18 +218,18 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1417fb680  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_hkClass_expandBy {
-struct Buffer {
-    uint64_t* data;
-    int32_t count;
-    int32_t capacity;
+struct hkArrayBase_hkClass_ptr {
+    uint64_t* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
-extern "C" void hkArrayUtil_reserve(uint32_t* amount, void* source, Buffer* buffer, int32_t requiredCapacity, int32_t elementSize);
+extern "C" void hkArrayUtil_reserve(uint32_t* amount, void* source, hkArrayBase_hkClass_ptr* buffer, int32_t requiredCapacity, int32_t elementSize);
 
-uint64_t* hkArrayBase_hkClass_expandBy(Buffer* object, void* alloc, uint32_t count)
+uint64_t* hkArrayBase_hkClass_expandBy(hkArrayBase_hkClass_ptr* object, void* alloc, uint32_t count)
 {
-    int64_t index = object->count;
-    int32_t capacity = object->capacity & 0x3fffffff;
+    int64_t index = object->m_size;
+    int32_t capacity = object->m_capacityAndFlags & 0x3fffffff;
     int32_t required = (int32_t)(index + count);
     if (capacity < required) {
         capacity += capacity;
@@ -237,8 +237,8 @@ uint64_t* hkArrayBase_hkClass_expandBy(Buffer* object, void* alloc, uint32_t cou
         uint32_t newCount;
         hkArrayUtil_reserve(&newCount, alloc, object, required, 8);
     }
-    uint64_t* data = object->data;
-    object->count += (int32_t)count;
+    uint64_t* data = object->m_data;
+    object->m_size += (int32_t)count;
     return data + index;
 }
 }   // namespace ns_hkArrayBase_hkClass_expandBy
@@ -248,23 +248,23 @@ namespace ns_hkArrayBase_hkClass_reserve_hkStaticClassNameRegistry {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkClass_ptr
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkClass_reserve_hkStaticClassNameRegistry(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkClass_reserve_hkStaticClassNameRegistry(hkArrayBase_hkClass_ptr* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -274,7 +274,7 @@ LocalHashSlot* hkArrayBase_hkClass_reserve_hkStaticClassNameRegistry(LocalHashTa
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -287,21 +287,21 @@ class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
 struct hkElemStub { char bytes[8]; };
-struct hkArrayStub {
-    hkElemStub *data; int size; int capacityAndFlags;
+struct hkArray_hkClass_ptr {
+    hkElemStub *m_data; int m_size; int m_capacityAndFlags;
     hkElemStub *hkArray_hkClass_hkContainerHeapAllocator_expandBy(int n);
 };
-hkElemStub *hkArrayStub::hkArray_hkClass_hkContainerHeapAllocator_expandBy(int n)
+hkElemStub *hkArray_hkClass_ptr::hkArray_hkClass_hkContainerHeapAllocator_expandBy(int n)
 {
-    int oldSize = size;
+    int oldSize = m_size;
     int newSize = oldSize + n;
-    int cap = capacityAndFlags & 0x3fffffff;
+    int cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < newSize) {
         int want = cap * 2;
         hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, newSize < want ? want : newSize, 8);
     }
-    hkElemStub *p = data + oldSize;
-    size += n;
+    hkElemStub *p = m_data + oldSize;
+    m_size += n;
     return p;
 }
 }   // namespace ns_hkArray_hkClass_hkContainerHeapAllocator_expandBy

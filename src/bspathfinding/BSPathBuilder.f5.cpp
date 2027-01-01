@@ -230,7 +230,7 @@ class BSPathingRequest : public BSIntrusiveRefCounted
     virtual ~BSPathingRequest();
 
     uint32_t unk0c;
-    NiPoint3 StartPoint;
+    NiPoint3 Start_Location_Location;
     uint32_t unk1c;
     uint64_t Start_Location_pNavMesh;
     uint64_t Start_Location_pNavMeshes;
@@ -239,7 +239,7 @@ class BSPathingRequest : public BSIntrusiveRefCounted
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    NiPoint3 GoalPoint;
+    NiPoint3 Goal_Location_Location;
     uint32_t unk64;
     uint64_t Goal_Location_pNavMesh;
     uint64_t Goal_Location_pNavMeshes;
@@ -320,8 +320,8 @@ void BSPathBuilder::ApplyMeanderSettings()
         float fStartDistance;
     };
 
-    NiPoint3 startPoint = pRequest->StartPoint;
-    NiPoint3 goalPoint = pRequest->GoalPoint;
+    NiPoint3 startPoint = pRequest->Start_Location_Location;
+    NiPoint3 goalPoint = pRequest->Goal_Location_Location;
     float fWaveRange = pRequest->MeanderSettings.WavelengthRange_y - pRequest->MeanderSettings.WavelengthRange_x;
     bool bAddGoal = (goalPoint - spSolution->CurrentPathingNodes[iNumPathNodes - 1].Location.Location).SqrXYLength() > 0.0001f;
     float fInsertRange = pRequest->MeanderSettings.AmplitudeRange_y - pRequest->MeanderSettings.AmplitudeRange_x;

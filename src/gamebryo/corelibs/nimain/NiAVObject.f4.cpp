@@ -90,7 +90,7 @@ protected:
 
     void* m_kName;
     NiTimeController* m_spControllers;
-    NiExtraDataContainer* m_pExtra;
+    NiExtraDataContainer* pExtra;
 };
 
 class NiNode;

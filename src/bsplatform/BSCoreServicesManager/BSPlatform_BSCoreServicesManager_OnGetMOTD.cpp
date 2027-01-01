@@ -50,7 +50,7 @@ public:
 };
 template <class T> class BSAsyncRequest : public BSAsyncRequestBase {
 public:
-    T m_callback;
+    T callback;
 };
 class BSBNetLogger {
 public:
@@ -115,8 +115,8 @@ void BSCoreServicesManager::OnGetMOTD(unsigned __int64 aOperationId,
             char* text = vec->Data()->m_serverMessage.Get();
             BSStringT_char_1_DynamicMemoryManagementPol_Set((char*)&sCachedMotdMessage, text, 0);
         }
-        if (prequest->m_callback) {
-            prequest->m_callback(eresult, aOperationId, sCachedMotdMessage.m_data ? sCachedMotdMessage.m_data : "");
+        if (prequest->callback) {
+            prequest->callback(eresult, aOperationId, sCachedMotdMessage.m_data ? sCachedMotdMessage.m_data : "");
         }
     }
     BSPlatform_BSBethesdaPlatform_DeleteRequest(pParent, aOperationId);

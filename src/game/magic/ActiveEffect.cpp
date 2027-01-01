@@ -78,7 +78,7 @@ namespace ns_ActiveEffect_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -90,11 +90,11 @@ bool ActiveEffect_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -110,7 +110,7 @@ struct SoundHandle {
     void BSSoundHandle_Stop() throw();
     void BSSoundHandle_Release(bool flag) throw();
 
-    uint64_t unk00;
+    uint64_t PersistentSound;
     uint64_t unk08;
 };
 
@@ -269,10 +269,10 @@ public:
     void ActiveEffect_StopHitEffects() throw();
 
     uint64_t unk08;
-    ActiveEffectReferenceEffectController unk10;
+    ActiveEffectReferenceEffectController HitEffectController;
     SoundHandle sound;
-    NiPointer<NiRefObject> unk40;
-    MagicItem* source;
+    NiPointer<NiRefObject> spSourceNode;
+    MagicItem* pSpell;
     uint64_t pEffect;
     MagicTarget* pTarget;
 };
@@ -287,9 +287,9 @@ ActiveEffect::~ActiveEffect() throw()
         sound.BSSoundHandle_Stop();
         sound.BSSoundHandle_Release(true);
     }
-    if (source && source->cFormType == 0x30 && source->TESForm_IsCreated()) {
+    if (pSpell && pSpell->cFormType == 0x30 && pSpell->TESForm_IsCreated()) {
         if (!(pSaveLoadGame && pSaveLoadGame->HasFlag1())) {
-            BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager->BGSCreatedObjectManager_DecrementRef(source);
+            BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager->BGSCreatedObjectManager_DecrementRef(pSpell);
         }
     }
 }
@@ -304,12 +304,12 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 class Unknown_Item;
 
 // One node of a singly linked list; the head node is allocated too.
-struct Unknown_Node {
-    Unknown_Item* item;
-    Unknown_Node* next;
+struct BSSimpleList_ReferenceEffect_ptr {
+    Unknown_Item* m_item;
+    BSSimpleList_ReferenceEffect_ptr* m_pkNext;
 };
 
-void BSSimpleList_ReferenceEffect_dtor(Unknown_Node* node);
+void BSSimpleList_ReferenceEffect_dtor(BSSimpleList_ReferenceEffect_ptr* node);
 
 inline void Unknown_Free(void* block)
 {
@@ -319,7 +319,7 @@ inline void Unknown_Free(void* block)
     MemoryManager_Instance_cbuffer.Deallocate(block, false);
 }
 
-inline void Unknown_Delete(Unknown_Node* node)
+inline void Unknown_Delete(BSSimpleList_ReferenceEffect_ptr* node)
 {
     BSSimpleList_ReferenceEffect_dtor(node);
     Unknown_Free(node);
@@ -336,12 +336,12 @@ struct StopHitEffectsVisitor {
 // StopHitEffectsVisitor vtable.
 extern const void* StopHitEffectsVisitor_vftable[];
 
-inline void Unknown_Visit(Unknown_Node* node, StopHitEffectsVisitor& visitor)
+inline void Unknown_Visit(BSSimpleList_ReferenceEffect_ptr* node, StopHitEffectsVisitor& visitor)
 {
     int result = 1;
-    while (node && (node->next || node->item) && result == 1) {
-        result = reinterpret_cast<StopHitEffectsVisitor::VisitFunction>(visitor.vtable[1])(&visitor, node->item);
-        node = node->next;
+    while (node && (node->m_pkNext || node->m_item) && result == 1) {
+        result = reinterpret_cast<StopHitEffectsVisitor::VisitFunction>(visitor.vtable[1])(&visitor, node->m_item);
+        node = node->m_pkNext;
     }
 }
 
@@ -360,7 +360,7 @@ public:
     uint64_t pEffect;
     uint64_t pTarget;
     uint64_t pSource;
-    Unknown_Node* pHitEffects;
+    BSSimpleList_ReferenceEffect_ptr* pHitEffects;
 
     void ActiveEffect_StopHitEffects();
 };
@@ -371,21 +371,21 @@ void ActiveEffect::ActiveEffect_StopHitEffects()
     StopHitEffectsVisitor visitor;
     visitor.vtable = StopHitEffectsVisitor_vftable;
     Unknown_Visit(pHitEffects, visitor);
-    Unknown_Node* list = pHitEffects;
+    BSSimpleList_ReferenceEffect_ptr* list = pHitEffects;
     if (list) {
-        if (list->next) {
-            Unknown_Node* next;
+        if (list->m_pkNext) {
+            BSSimpleList_ReferenceEffect_ptr* next;
             do {
-                Unknown_Node* node = list->next;
-                next = node->next;
-                node->next = nullptr;
-                if (list->next) {
-                    Unknown_Delete(list->next);
+                BSSimpleList_ReferenceEffect_ptr* node = list->m_pkNext;
+                next = node->m_pkNext;
+                node->m_pkNext = nullptr;
+                if (list->m_pkNext) {
+                    Unknown_Delete(list->m_pkNext);
                 }
-                list->next = next;
+                list->m_pkNext = next;
             } while (next);
         }
-        list->item = nullptr;
+        list->m_item = nullptr;
         if (pHitEffects) {
             Unknown_Delete(pHitEffects);
         }
@@ -461,8 +461,8 @@ public:
 class EffectSetting {
 public:
   char pad[0x70];
-  unsigned int uiFlags; // 0x70
-  bool GetFlag(unsigned bit) const throw() { return ((uiFlags >> bit) & 1) != 0; }
+  unsigned int data_iFlags; // 0x70
+  bool GetFlag(unsigned bit) const throw() { return ((data_iFlags >> bit) & 1) != 0; }
 };
 class EffectItem {
 public:
@@ -530,7 +530,7 @@ struct MagicTarget {
 // An object with an optional part at +0x58.  src: reasoned name
 struct ActiveEffect {
     char unknown000[0x58];
-    MagicTarget* part;
+    MagicTarget* pTarget;
 
     void* ActiveEffect_GetVisualsTarget();
 };
@@ -538,7 +538,7 @@ struct ActiveEffect {
 // The part's value, or null when there is no part.
 void* ActiveEffect::ActiveEffect_GetVisualsTarget()
 {
-    return part ? part->GetTargetStatsObject() : 0;
+    return pTarget ? pTarget->GetTargetStatsObject() : 0;
 }
 }   // namespace ns_ActiveEffect_GetVisualsTarget
 
@@ -549,7 +549,7 @@ namespace ns_ActiveEffect_QEffectSetting {
 struct EffectItem {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    EffectSetting*    value;  // 10
+    EffectSetting*    pEffectSetting;  // 10
 };
 
 struct ActiveEffect {
@@ -570,7 +570,7 @@ struct ActiveEffect {
 
 EffectSetting* ActiveEffect::ActiveEffect_QEffectSetting()
 {
-    return pEffect->value;
+    return pEffect->pEffectSetting;
 }
 }   // namespace ns_ActiveEffect_QEffectSetting
 
@@ -582,15 +582,15 @@ public:
 };class EffectSetting {
 public:
     uint8_t pad00[0x70];
-    uint32_t flags;
+    uint32_t data_iFlags;
     uint8_t pad74[0x2c];
-    float taperWeight;
+    float data_fTaperWeight;
     uint8_t pada4[0x20];
-    float taperDuration;
-    float taperCurve;
-    float GetTaperWeight() const { if (!(flags & 0x600)) return taperWeight; return 0.0f; }
-    float GetTaperDuration() const { if (!(flags & 0x600)) return taperDuration; return 0.0f; }
-    float GetTaperCurve() const { if (!(flags & 0x600)) return taperCurve; return 0.0f; }
+    float data_fTaperCurve;
+    float data_fTaperDuration;
+    float GetTaperWeight() const { if (!(data_iFlags & 0x600)) return data_fTaperWeight; return 0.0f; }
+    float GetTaperDuration() const { if (!(data_iFlags & 0x600)) return data_fTaperCurve; return 0.0f; }
+    float GetTaperCurve() const { if (!(data_iFlags & 0x600)) return data_fTaperDuration; return 0.0f; }
 };
 class EffectItem { public: uint8_t pad00[0x10]; EffectSetting* pEffectSetting; };
 class ActiveEffect {
@@ -660,9 +660,9 @@ struct ActiveEffect {
 };
 
 struct Local {
-    void* unk00;
-    void* unk08;
-    bool unk10;
+    void* pDisplacementSpell;
+    void* pSpell;
+    bool bFound;
 };
 
 void BSTArray_ForEach_FindAppropriateDisplaceEffect(Result* result, Local* local);
@@ -673,10 +673,10 @@ bool ActiveEffect::CheckDisplacementSpellOnTarget()
     if (node)
     {
         Local visitor;
-        visitor.unk00 = pDisplacementSpell;
-        visitor.unk08 = pSpell;
+        visitor.pDisplacementSpell = pDisplacementSpell;
+        visitor.pSpell = pSpell;
         bool flag = false;
-        visitor.unk10 = flag;
+        visitor.bFound = flag;
 
         Result* result = node->GetActiveEffectList();
         if (result)
@@ -684,7 +684,7 @@ bool ActiveEffect::CheckDisplacementSpellOnTarget()
             ++result->counter;
             BSTArray_ForEach_FindAppropriateDisplaceEffect(result, &visitor);
             --result->counter;
-            flag = visitor.unk10;
+            flag = visitor.bFound;
         }
         return flag;
     }
@@ -737,15 +737,15 @@ public:
     virtual void Update();                          // 0x30
     virtual void ActiveEffect_EvaluateActiveStatus();                   // 0x38
 
-    bool IsActive() const { return (~(flags >> 15)) & 1; }
-    bool IsBit17() const { return (flags >> 17) & 1; }
-    bool IsBit18() const { return (flags >> 18) & 1; }
+    bool IsActive() const { return (~(uiFlags >> 15)) & 1; }
+    bool IsBit17() const { return (uiFlags >> 17) & 1; }
+    bool IsBit18() const { return (uiFlags >> 18) & 1; }
 
     char pad08[0x50];
-    MagicTarget* listener;   // 0x58
+    MagicTarget* pTarget;   // 0x58
     char pad60[0x84 - 0x60];
-    uint32_t flags;                 // 0x84
-    uint32_t count;                 // 0x88
+    uint32_t uiFlags;                 // 0x84
+    uint32_t eConditionStatus;                 // 0x88
 };
 
 void ActiveEffect_StopHitEffects(AbsorbEffect* effect);
@@ -754,23 +754,23 @@ void AbsorbEffect::ActiveEffect_EvaluateActiveStatus()
 {
     bool wasActive = IsActive();
     Update();
-    if (count)
+    if (eConditionStatus)
     {
         if (!IsActive() && IsBit17() && !IsBit18())
-            flags &= 0xfffcffff;
+            uiFlags &= 0xfffcffff;
     }
-    if (count == 0)
-        flags |= 0x8000;
+    if (eConditionStatus == 0)
+        uiFlags |= 0x8000;
     else
-        flags &= 0xffff7fff;
+        uiFlags &= 0xffff7fff;
     if (!IsActive() && wasActive)
         ActiveEffect_StopHitEffects(this);
     else if (IsActive() && !wasActive)
-        flags &= 0xfffffff1;
-    if (listener)
+        uiFlags &= 0xfffffff1;
+    if (pTarget)
     {
         if (IsActive() != wasActive)
-            listener->EffectActiveStatusChanged(this);
+            pTarget->EffectActiveStatusChanged(this);
     }
 }
 }   // namespace ns_ActiveEffect_EvaluateActiveStatus
@@ -890,17 +890,17 @@ public:
 
 class EffectSetting {
 public:
-    bool GetFlag(unsigned int uiBit) const { return ((uiFlags >> uiBit) & 1) != 0; }
+    bool GetFlag(unsigned int uiBit) const { return ((data_iFlags >> uiBit) & 1) != 0; }
 
     void* pUnknown000[14];  // 0x00 .. 0x6F
-    unsigned int uiFlags;   // 0x70
+    unsigned int data_iFlags;   // 0x70
 };
 
 class EffectItem {
 public:
     float fMagnitude;               // 0x00
-    unsigned int uiArea;            // 0x04
-    unsigned int uiDuration;        // 0x08
+    unsigned int data_iArea;            // 0x04
+    unsigned int data_iDuration;        // 0x08
     EffectSetting* pEffectSetting;  // 0x10
 };
 
@@ -973,19 +973,19 @@ struct Flags {
 
 struct ActiveEffect {
     uint8_t unk00[0x84];
-    Flags flags;
+    Flags uiFlags;
 };
 
 extern "C" void ActiveEffect_SetLoadCasting(ActiveEffect* self, bool abLoadCast)
 {
     if (abLoadCast) {
-        self->flags.Set(4);
+        self->uiFlags.Set(4);
         std::atomic_signal_fence(std::memory_order_seq_cst);
-        self->flags.Set(0x10);
+        self->uiFlags.Set(0x10);
     } else {
-        self->flags.Clear(0xfffffffb);
+        self->uiFlags.Clear(0xfffffffb);
         std::atomic_signal_fence(std::memory_order_seq_cst);
-        self->flags.Clear(0xffffffef);
+        self->uiFlags.Clear(0xffffffef);
     }
 }
 }   // namespace ns_ActiveEffect_SetLoadCasting
@@ -1015,19 +1015,19 @@ extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer *, unsigned);
 class BGSSaveGameBuffer {
 public:
   virtual ~BGSSaveGameBuffer();
-  char *data;
-  unsigned capacity, position;
+  char *Buffer;
+  unsigned iBufferSize, iBufferPosition;
   void SaveDataEndian(const void *source, unsigned bytes, unsigned elementSize,
                      unsigned flags);
   template <class T>
   void SaveData(const T *source, unsigned bytes, unsigned flags = 0) {
     if (bytes == sizeof(T)) {
       T value = *source;
-      unsigned end = position + sizeof(T);
-      if (end > capacity)
+      unsigned end = iBufferPosition + sizeof(T);
+      if (end > iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(this, end);
-      *reinterpret_cast<T *>(data + position) = value;
-      position = end;
+      *reinterpret_cast<T *>(Buffer + iBufferPosition) = value;
+      iBufferPosition = end;
     } else {
       SaveDataEndian(source, bytes, sizeof(T), flags);
     }
@@ -1141,10 +1141,10 @@ struct EffectItem
     EffectSetting* pEffectSetting;
 };
 
-struct ListEntry
+struct BSSimpleList_ReferenceEffect_ptr
 {
-    BSTempEffect* node;
-    ListEntry* next;
+    BSTempEffect* m_item;
+    BSSimpleList_ReferenceEffect_ptr* m_pkNext;
 };
 
 class BSTempEffect
@@ -1208,7 +1208,7 @@ struct ActiveEffect
     uint8_t unk00[0x50];
     EffectItem* pEffect;
     uint8_t IsDynamicTriShape[0x10];
-    ListEntry* pHitEffects;
+    BSSimpleList_ReferenceEffect_ptr* pHitEffects;
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
@@ -1223,9 +1223,9 @@ void ActiveEffect_FinishLoadGame(ActiveEffect* root, BGSLoadFormBuffer* apLoadGa
     if ((uint8_t)(flags >> 0xc) & 1)
         ActiveEffect_StartSound(root, apLoadGameBuffer);
 
-    for (ListEntry* plist = root->pHitEffects; plist != 0; plist = plist->next)
+    for (BSSimpleList_ReferenceEffect_ptr* plist = root->pHitEffects; plist != 0; plist = plist->m_pkNext)
     {
-        BSTempEffect* node = plist->node;
+        BSTempEffect* node = plist->m_item;
         if (node != 0)
         {
             node->FinishLoadGame(apLoadGameBuffer);
@@ -1395,7 +1395,7 @@ public:
 };
 struct EffectSetting {
     char effectState[0xd0];
-    int archetype;
+    int data_eArchetype;
 };
 class EffectItem {
 public:
@@ -1404,10 +1404,10 @@ public:
 };
 class MagicItem : public TESForm {
     char formState[0x90];
-    struct Effects : BSTArrayHeapAllocator, BSTArrayBase {} effects;
+    struct Effects : BSTArrayHeapAllocator, BSTArrayBase {} listOfEffects;
 public:
     EffectItem* GetEffectItemByIndex(unsigned index) const {
-        return index < effects.size ? static_cast<EffectItem**>(effects.data)[index] : 0;
+        return index < listOfEffects.size ? static_cast<EffectItem**>(listOfEffects.data)[index] : 0;
     }
 };
 class BGSLoadGameBuffer {
@@ -1440,7 +1440,7 @@ ActiveEffect* ActiveEffect::LoadActiveEffect(BGSLoadFormBuffer* apLoadGameBuffer
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &ceffectIndex, 1, 1);
     unsigned effectArchetypeID = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     EffectItem* effect = spell ? spell->GetEffectItemByIndex(ceffectIndex) : 0;
-    int archetype = effect ? effect->pEffectSetting->archetype : -1;
+    int archetype = effect ? effect->pEffectSetting->data_eArchetype : -1;
     unsigned size = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     unsigned start = apLoadGameBuffer->currentOffset;
     ActiveEffect* result = 0;
@@ -1499,24 +1499,24 @@ class TESBoundObject;
 class EffectSetting
 {
 public:
-	bool	IsNoDuration() const { return (uiFlags & 0x200) != 0; }
-	bool	IsNoMagnitude() const { return (uiFlags & 0x400) != 0; }
+	bool	IsNoDuration() const { return (data_iFlags & 0x200) != 0; }
+	bool	IsNoMagnitude() const { return (data_iFlags & 0x400) != 0; }
 
 	void*		pUnk00;			// 00
-	TESFileArray*		pUnk08;			// 08
+	TESFileArray*		SourceFiles;			// 08
 	void*		pUnk10;			// 10
 	void*		pUnk18;			// 18
 	void*		pUnk20;			// 20
-	void*		pUnk28;			// 28
+	void*		strFullName;			// 28
 	void*		pUnk30;			// 30
-	TESBoundObject*		pUnk38;			// 38
+	TESBoundObject*		pMenuDispObject;			// 38
 	void*		pUnk40;			// 40
 	void*		pUnk48;			// 48
-	void*		pUnk50;			// 50
+	void*		pKeywordsA;			// 50
 	void*		pUnk58;			// 58
-	void*		pUnk60;			// 60
-	void*		pUnk68;			// 68
-	unsigned int	uiFlags;		// 70
+	void*		pFilterValidationFunction;			// 60
+	void*		pFilterValidationItem;			// 68
+	unsigned int	data_iFlags;		// 70
 };
 
 class EffectItem
@@ -1536,7 +1536,7 @@ public:
 	virtual int	Compare(ActiveEffect* apCompare);	// 00
 	void*		pUnk08;			// 08
 	void*		pUnk10;			// 10
-	ActiveEffect*		pUnk18;			// 18
+	ActiveEffect*		HitEffectController_pEffect;			// 18
 	void*		pUnk20;			// 20
 	void*		pUnk28;			// 28
 	void*		unkPersistentSound;	// 30
@@ -1749,17 +1749,17 @@ namespace ns_ActiveEffect_ShouldDispelOnDeath {
 // src: reasoned (effect setting data; flag bit 28 at 0x70)
 struct EffectSetting
 {
-    bool IsDetrimental() const { return (flags >> 28) & 1; }
+    bool IsDetrimental() const { return (data_iFlags >> 28) & 1; }
 
     uint8_t  unk00[0x70];
-    uint32_t flags; // 0x70
+    uint32_t data_iFlags; // 0x70
 };
 
 // src: reasoned
 struct EffectItem
 {
     uint8_t                  unk00[0x10];
-    EffectSetting* setting; // 0x10
+    EffectSetting* pEffectSetting; // 0x10
 };
 
 // src: RTTI
@@ -1769,13 +1769,13 @@ public:
     bool ActiveEffect_ShouldDispelOnDeath() const;
 
     uint8_t               unk00[0x50];
-    EffectItem* effect; // 0x50
+    EffectItem* pEffect; // 0x50
 };
 
 // Virtual slot 19: whether the effect is beneficial (setting flag bit 28 clear).
 bool AbsorbEffect::ActiveEffect_ShouldDispelOnDeath() const
 {
-    return !effect->setting->IsDetrimental();
+    return !pEffect->pEffectSetting->IsDetrimental();
 }
 }   // namespace ns_ActiveEffect_ShouldDispelOnDeath
 
@@ -1867,10 +1867,10 @@ bool ActiveEffect::CanFinish() const
 namespace ns_ActiveEffect_StartSound {
 class BSSoundHandle {
 public:
-    unsigned instance;
-    bool assumeSuccess;
-    unsigned char state;
-    BSSoundHandle() : instance(~0u), assumeSuccess(false), state(0) {}
+    unsigned iSoundID;
+    bool bAssumeSuccess;
+    unsigned char eState;
+    BSSoundHandle() : iSoundID(~0u), bAssumeSuccess(false), eState(0) {}
 };
 class BGSSoundDescriptorForm { public: char base[0x20]; BSISoundDescriptor descriptor; };
 class Actor { public: BSSoundHandle PlayASound(const BGSSoundDescriptorForm &, bool); };
@@ -1882,7 +1882,7 @@ class MagicItem {
 public:
     struct Table { void *base[0x67]; int (*GetSpellType)(MagicItem *); } *table;
 };
-class EffectSetting { public: char base[0x70]; unsigned flags; };
+class EffectSetting { public: char base[0x70]; unsigned data_iFlags; };
 class EffectItem { public: char data[0x10]; EffectSetting *pEffectSetting; };
 extern BGSSoundDescriptorForm *EffectSetting_GetSound(const EffectSetting *, int);
 extern Actor *MagicTarget_GetTargetAsActor(MagicTarget *);
@@ -1914,7 +1914,7 @@ void ActiveEffect::StartSound() {
     if (sound && pTarget && pSpell->table->GetSpellType(pSpell) != 4) {
         BSSoundHandle soundHandle;
         Actor *ptargetActor = MagicTarget_GetTargetAsActor(pTarget);
-        bool persistent = (GetBaseObject()->flags & 0x1000) != 0;
+        bool persistent = (GetBaseObject()->data_iFlags & 0x1000) != 0;
         if (ptargetActor) {
             soundHandle = ptargetActor->PlayASound(*sound, true);
         } else if (TESObjectREFR *ptargetObject = pTarget->table->GetTargetStatsObject(pTarget)) {
@@ -2182,7 +2182,7 @@ namespace ns_ActiveEffect_lambda_45f838bf_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -2194,11 +2194,11 @@ bool ActiveEffect_lambda_45f838bf_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -2289,10 +2289,10 @@ public:
         return static_cast<uint8_t>(~(uiFlags >> 15)) & 1;
     }
 
-    uint64_t unknown08, unknown10, unknown18, unknown20, unknown28;
-    uint64_t unknown30, unknown38, unknown40;
+    uint64_t unknown08, unknown10, HitEffectController_pEffect, unknown20, unknown28;
+    uint64_t PersistentSound, unknown38, spSourceNode;
     MagicItem* pSpell;
-    uint64_t unknown50, unknown58, unknown60, unknown68, unknown70;
+    uint64_t pEffect, pTarget, pSource, pHitEffects, pDisplacementSpell;
     uint64_t unknown78;
     uint32_t fMagnitude;
     uint32_t uiFlags;
@@ -2520,18 +2520,18 @@ namespace ns_MagicTarget_ForEachActiveEffect_FindAppropriateDisplaceEffect {
 extern "C" void BSTArray_ForEach_FindAppropriateDisplaceEffect(void* object, void* argument);
 
 // A reference-counted object with a byte liveness count.  src: reasoned name
-struct RefCounted18
+struct ActiveEffectList
 {
-    void* m_pVtable;       // 0x00
+    void* DataA_pBuffer;       // 0x00
     uint8_t m_auGap08[0x10];
-    uint8_t m_uRefCount;   // 0x18
+    uint8_t ucIterating;   // 0x18
 };
 
 // The host's virtual getter.  src: reasoned name
 struct GetterVtbl
 {
     void* m_apSlots[7];
-    RefCounted18* (*m_pfnGet)(void* self);
+    ActiveEffectList* (*m_pfnGet)(void* self);
 };
 
 // The object the getter is called on.  src: reasoned name
@@ -2544,12 +2544,12 @@ struct MagicTarget
 // src: reasoned name — calls the getter and applies the argument to a live result.
 void MagicTarget::ForEachActiveEffect(void* arFunc)
 {
-    RefCounted18* plist = m_pVtable->m_pfnGet(this);
+    ActiveEffectList* plist = m_pVtable->m_pfnGet(this);
     if (plist)
     {
-        ++plist->m_uRefCount;
+        ++plist->ucIterating;
         BSTArray_ForEach_FindAppropriateDisplaceEffect(plist, arFunc);
-        --plist->m_uRefCount;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_FindAppropriateDisplaceEffect
@@ -2871,9 +2871,9 @@ class ActorValueInfo
 {
 public:
     uint8_t  pad000[0x16c];
-    uint32_t flags;
+    uint32_t uFlags;
 
-    bool IsPercentage() const { return ((flags >> 23) & 1) != 0; }
+    bool IsPercentage() const { return ((uFlags >> 23) & 1) != 0; }
 };
 
 class EffectSetting
@@ -2882,14 +2882,14 @@ public:
     bool ShouldNegateMagnitude(const ActorValueInfo& actorValue);
 
     uint8_t         pad000[0x70];
-    uint32_t        flags;
+    uint32_t        data_iFlags;
     uint8_t         pad074[0x64];
-    ActorValueInfo* primaryActorValue;
+    ActorValueInfo* data_pPrimaryAV;
 
-    bool IsDetrimental() const { return ((flags >> 1) & 1) != 0; }
-    bool HidesDuration() const { return ((flags >> 9) & 1) != 0; }
-    bool HidesMagnitude() const { return ((flags >> 10) & 1) != 0; }
-    bool HidesArea() const { return ((flags >> 11) & 1) != 0; }
+    bool IsDetrimental() const { return ((data_iFlags >> 1) & 1) != 0; }
+    bool HidesDuration() const { return ((data_iFlags >> 9) & 1) != 0; }
+    bool HidesMagnitude() const { return ((data_iFlags >> 10) & 1) != 0; }
+    bool HidesArea() const { return ((data_iFlags >> 11) & 1) != 0; }
 };
 
 class Effect
@@ -2905,7 +2905,7 @@ public:
     int GetArea() const;
 
     uint8_t        pad000[0x10];
-    EffectSetting* setting;
+    EffectSetting* pEffectSetting;
 };
 
 class ActiveEffect
@@ -2914,9 +2914,9 @@ public:
     float GetMagnitude() const;
 
     uint8_t     pad000[0x50];
-    EffectItem* effect;
+    EffectItem* pEffect;
     uint8_t     pad058[0x24];
-    float       duration;
+    float       fDuration;
 };
 
 
@@ -2931,7 +2931,7 @@ public:
 struct TESForm
 {
     uint8_t pad00[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 struct TESGlobal : TESForm
@@ -2952,60 +2952,60 @@ inline float RoundToNearest(float value)
 
 struct ActiveEffectReplaceTagsFunc
 {
-    BSString      text;
-    ActiveEffect* activeEffect;
-    const char*   prefix;
-    const char*   suffix;
+    BSString      cBuffer;
+    ActiveEffect* pEffect;
+    const char*   pBeginTagFormat;
+    const char*   pEndTagFormat;
 
     const char* ActiveEffectReplaceTagsFunc_operator_call(const char* tag, const char* unused, const char* label);
 };
 
 const char* ActiveEffectReplaceTagsFunc::ActiveEffectReplaceTagsFunc_operator_call(const char* apTag, const char* unused, const char* apLabel)
 {
-    text.Set("", 0);
-    if (activeEffect)
+    cBuffer.Set("", 0);
+    if (pEffect)
     {
         if (!_stricmp(apTag, "MAG"))
         {
-            if (!activeEffect->effect->setting->HidesMagnitude())
+            if (!pEffect->pEffect->pEffectSetting->HidesMagnitude())
             {
-                float fmagnitude = activeEffect->GetMagnitude();
-                ActorValueInfo* pinfo = activeEffect->effect->setting->primaryActorValue;
+                float fmagnitude = pEffect->GetMagnitude();
+                ActorValueInfo* pinfo = pEffect->pEffect->pEffectSetting->data_pPrimaryAV;
                 if (pinfo)
                 {
-                    if (activeEffect->effect->setting->ShouldNegateMagnitude(*pinfo))
+                    if (pEffect->pEffect->pEffectSetting->ShouldNegateMagnitude(*pinfo))
                         fmagnitude = -fmagnitude;
                     if (pinfo->IsPercentage())
                         fmagnitude *= 100.0f;
                 }
-                if (ActorValue::QInstance().health == pinfo && activeEffect->effect->IsHostile() &&
-                    !activeEffect->effect->setting->IsDetrimental())
+                if (ActorValue::QInstance().health == pinfo && pEffect->pEffect->IsHostile() &&
+                    !pEffect->pEffect->pEffectSetting->IsDetrimental())
                     fmagnitude = pPlayer_2->DifficultyLevelAdjustHealthModifier(fmagnitude);
-                FormatBSString(&text, "%s%u%s", prefix, static_cast<uint32_t>(fmagnitude), suffix);
+                FormatBSString(&cBuffer, "%s%u%s", pBeginTagFormat, static_cast<uint32_t>(fmagnitude), pEndTagFormat);
             }
         }
         else if (!_stricmp(apTag, "DUR"))
         {
-            if (!activeEffect->effect->setting->HidesDuration())
-                FormatBSString(&text, "%s%u%s", prefix, static_cast<uint32_t>(RoundToNearest(activeEffect->duration)), suffix);
+            if (!pEffect->pEffect->pEffectSetting->HidesDuration())
+                FormatBSString(&cBuffer, "%s%u%s", pBeginTagFormat, static_cast<uint32_t>(RoundToNearest(pEffect->fDuration)), pEndTagFormat);
         }
         else if (!_stricmp(apTag, "AREA"))
         {
-            if (!activeEffect->effect->setting->HidesArea())
-                FormatBSString(&text, "%s%d%s", prefix, activeEffect->effect->GetArea(), suffix);
+            if (!pEffect->pEffect->pEffectSetting->HidesArea())
+                FormatBSString(&cBuffer, "%s%d%s", pBeginTagFormat, pEffect->pEffect->GetArea(), pEndTagFormat);
         }
         else if (!_stricmp(apTag, "GLOBAL"))
         {
             TESForm* pform = TESForm_GetFormByEditorID_char(apLabel);
-            if (pform && pform->formType == 0xb)
-                FormatBSString(&text, "%s%u%s", prefix, static_cast<uint32_t>(static_cast<TESGlobal*>(pform)->value), suffix);
+            if (pform && pform->cFormType == 0xb)
+                FormatBSString(&cBuffer, "%s%u%s", pBeginTagFormat, static_cast<uint32_t>(static_cast<TESGlobal*>(pform)->value), pEndTagFormat);
         }
         else
         {
-            FormatBSString(&text, "%s%s%s", prefix, apTag, suffix);
+            FormatBSString(&cBuffer, "%s%s%s", pBeginTagFormat, apTag, pEndTagFormat);
         }
     }
-    return text.c_str();
+    return cBuffer.c_str();
 }
 }   // namespace ns_ActiveEffectReplaceTagsFunc_operator_call
 
@@ -3016,13 +3016,13 @@ struct ScrapArray16 : BSScrapArrayAllocator {
 };
 struct Source {
     char pad[0x8c];
-    uint16_t value;
+    uint16_t usUniqueID;
 };
 
 int CollectUsedUniqueIDsFunctor_operator_call(ScrapArray16* array, Source** arspEffect) {
     Source* s = *arspEffect;
     if (s) {
-        uint16_t value = s->value;
+        uint16_t value = s->usUniqueID;
         if (value) {
             uint32_t capacity = array->capacity;
             BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
@@ -3150,26 +3150,26 @@ public:
 
 struct Effect {
     unsigned char pad00[0x48];
-    Ref* pRef;
+    Ref* pSpell;
     unsigned char pad50[0x34];
     uint32_t uiFlags;
     bool IsActive() const { return (~(uiFlags >> 15) & 1) != 0; }
 };
 
 struct Matcher {
-    Ref* pTarget;
-    void* pOwner;
-    bool bMatched;
+    Ref* pDisplacementSpell;
+    void* pSpell;
+    bool bFound;
 };
 
 // src: PC_PDB_2019 0x140c51d70
 int FindAppropriateDisplaceEffect_operator_call(Matcher* apMatcher, Effect** arspEffect)
 {
     Effect* pEffect = *arspEffect;
-    apMatcher->bMatched = pEffect && pEffect->IsActive() &&
-        (pEffect->pRef == apMatcher->pTarget ||
-         (pEffect->pRef->GetSpellType() == 7 && (*arspEffect)->pRef->pOwner == apMatcher->pOwner));
-    return apMatcher->bMatched ? BSContainer::Stop : BSContainer::Continue;
+    apMatcher->bFound = pEffect && pEffect->IsActive() &&
+        (pEffect->pSpell == apMatcher->pDisplacementSpell ||
+         (pEffect->pSpell->GetSpellType() == 7 && (*arspEffect)->pSpell->pOwner == apMatcher->pSpell));
+    return apMatcher->bFound ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_FindAppropriateDisplaceEffect_operator_call
 
@@ -3472,12 +3472,12 @@ void* MagicItem::MagicItem_GetEffect_uint(uint32_t ai)
 
 // @f4 0x140c520d0  bscore/BSSimpleList.inl:86
 struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+    uint64_t m_item;
+    void* m_pkNext;
 };
 
 void* BSSimpleList_ReferenceEffect_GetNext(UnkObject* self) {
-    return self->unk08;
+    return self->m_pkNext;
 }
 
 // @f4 0x140c520e0  game/magic/ActiveEffect.cpp:67
@@ -3487,7 +3487,7 @@ extern "C" void QuickSort_unsigned_short_BSScrapArrayAllocator(void* object);
 // A sorted table of 16-bit ids with one spare slot.  src: reasoned name
 struct CollectUsedUniqueIDsFunctor
 {
-    uint8_t m_auGap00[8];
+    uint8_t kUsedIDs_pScrapHeap[8];
     uint16_t* kUsedIDs_pBuffer;       // 0x08
     uint8_t m_auGap10[8];
     uint32_t kUsedIDs_iSize;     // 0x18

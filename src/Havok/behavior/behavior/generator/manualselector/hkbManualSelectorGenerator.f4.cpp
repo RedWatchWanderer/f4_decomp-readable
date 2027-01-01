@@ -154,7 +154,7 @@ public:
     hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
     uint8_t m_cachedBindables[0x10];                       // +18
     bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanges;                               // +29
+    bool m_hasEnableChanged;                               // +29
 };
 // A node of a behavior graph.  src: modding community (Buffout 4 PDB)
 // The kinds of behavior nodes.  src: modding community (Havok headers)
@@ -447,7 +447,7 @@ public:
     hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
     uint8_t m_cachedBindables[0x10];                       // +18
     bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanges;                               // +29
+    bool m_hasEnableChanged;                               // +29
 };
 // A node of a behavior graph.  src: modding community (Buffout 4 PDB)
 class hkbNode : public hkbBindable {
@@ -623,11 +623,11 @@ public:
     virtual ~hkbManualSelectorGenerator();
     hkPodArray<hkbGenerator*> m_generators;      // +0x88
     uint64_t unk98;                              // +0x98
-    hkRefPtr<hkReferencedObject> m_unkA0;        // +0xa0
+    hkRefPtr<hkReferencedObject> m_indexSelector;        // +0xa0
     uint64_t unkA8;                              // +0xa8
-    hkReferencedObject* m_unkB0;                 // +0xb0
+    hkReferencedObject* m_generatorChangedTransitionEffect;                 // +0xb0
     uint64_t unkB8;                              // +0xb8
-    hkObjArray<SelectorElem40> m_unkC0;          // +0xc0
+    hkObjArray<SelectorElem40> m_activeTransitions;          // +0xc0
 };
 
 hkbManualSelectorGenerator::~hkbManualSelectorGenerator() {
@@ -637,8 +637,8 @@ hkbManualSelectorGenerator::~hkbManualSelectorGenerator() {
             g->removeReference();
         }
     }
-    if (m_unkB0) {
-        m_unkB0->removeReference();
+    if (m_generatorChangedTransitionEffect) {
+        m_generatorChangedTransitionEffect->removeReference();
     }
 }
 }   // namespace ns_hkbManualSelectorGenerator_dtor

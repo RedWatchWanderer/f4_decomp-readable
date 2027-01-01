@@ -111,12 +111,12 @@ private:
 struct BSPathingFaceTarget {
     enum Mode { kNone, kAngle, kPoint, kDirection };
     explicit BSPathingFaceTarget(float heading)
-        : mode(kAngle), point(NiPoint3_INFINITY_POINT3), angle(heading), tolerance(0.0f), maxTolerance(0.0f) {}
-    Mode mode;
-    NiPoint3 point;
-    float angle;
-    float tolerance;
-    float maxTolerance;
+        : eType(kAngle), Point(NiPoint3_INFINITY_POINT3), fAngle(heading), fAngleToleranceCCW(0.0f), fAngleToleranceCW(0.0f) {}
+    Mode eType;
+    NiPoint3 Point;
+    float fAngle;
+    float fAngleToleranceCCW;
+    float fAngleToleranceCW;
 };
 
 class BSPathingGoal {
@@ -219,7 +219,7 @@ public:
     char referenceTail[8];
     ActorState actorState;
     char actorData[0x1c8];
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 class IAIWorldLocation {
@@ -263,9 +263,9 @@ void* PackageDataArray_GetAt(void* data, unsigned index, void* customData);
 class BGSProcessContext {
 public:
     void SetNodeSucceeded();
-    BGSPackageDataList* GetCustomData() const { return processData->PackageData; }
-    BGSProcessParams* processData;
-    BGSProcedureHoverExecState* execState;
+    BGSPackageDataList* GetCustomData() const { return rParams->PackageData; }
+    BGSProcessParams* rParams;
+    BGSProcedureHoverExecState* rExecState;
 };
 
 struct BGSProcedureHoverVTable {
@@ -293,7 +293,7 @@ class BGSProcedureHover {
 protected:
     void ProcessHigh(BGSProcessContext& context) const;
     const BGSProcedureHoverVTable* vtable;
-    ParameterArray params;
+    ParameterArray Parameters;
 };
 
 extern BGSAIOperationsMeter* BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
@@ -313,9 +313,9 @@ extern "C" void UpdateActorSpeed(Actor* actor);
 
 // src: PC_PDB_2019 0x1406e5650
 void BGSProcedureHover::ProcessHigh(BGSProcessContext& arContext) const {
-    Actor* actor = arContext.processData->rProcessingActor;
-    BGSProcedureHoverExecState* state = arContext.execState;
-    if (!actor->currentProcess) {
+    Actor* actor = arContext.rParams->rProcessingActor;
+    BGSProcedureHoverExecState* state = arContext.rExecState;
+    if (!actor->pCurrentProcess) {
         return;
     }
     vtable->UpdateExecState(this, arContext);
@@ -332,7 +332,7 @@ void BGSProcedureHover::ProcessHigh(BGSProcessContext& arContext) const {
     const IAIWorldLocation* location = state->location;
     NiPoint3 centerPos = location->GetPosition();
     bool bspherical = location->HasPosition();
-    const BGSPackageDataFloat* height = params.GetFloat(1, arContext.GetCustomData());
+    const BGSPackageDataFloat* height = Parameters.GetFloat(1, arContext.GetCustomData());
     const float altitude = bspherical && height ? height->value : 0.0f;
     const ActorStateVTable* stateMethods = actorState.vtable;
     centerPos.z += altitude;
@@ -496,13 +496,13 @@ struct BSPathingFaceTarget {
     enum Mode { kNone, kAngle };
 
     explicit BSPathingFaceTarget(float heading)
-        : mode(kAngle), point(NiPoint3_INFINITY_POINT3), angle(heading), tolerance(0.0f), maxTolerance(0.0f) {}
+        : eType(kAngle), Point(NiPoint3_INFINITY_POINT3), fAngle(heading), fAngleToleranceCCW(0.0f), fAngleToleranceCW(0.0f) {}
 
-    Mode mode;
-    NiPoint3 point;
-    float angle;
-    float tolerance;
-    float maxTolerance;
+    Mode eType;
+    NiPoint3 Point;
+    float fAngle;
+    float fAngleToleranceCCW;
+    float fAngleToleranceCW;
 };
 
 class BSPathingGoal {
@@ -602,7 +602,7 @@ public:
     char referenceTail[8];
     ActorState actorState;
     char actorData[0x1c8];
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 class IAIWorldLocation {
@@ -645,8 +645,8 @@ class BGSProcessContext {
 public:
     void SetNodeSucceeded();
 
-    BGSProcessParams* processData;
-    BGSProcedureHoverExecState* execState;
+    BGSProcessParams* rParams;
+    BGSProcedureHoverExecState* rExecState;
 };
 
 struct BGSPackageDataFloat {
@@ -705,9 +705,9 @@ extern "C" void UpdateActorSpeed(Actor* actor);
 
 // src: shared symbol map, BGSProcedureHover::ProcessLow
 void BGSProcedureHover::ProcessLow(BGSProcessContext& arContext) const {
-    Actor* ractor = arContext.processData->rProcessingActor;
-    BGSProcedureHoverExecState* state = arContext.execState;
-    if (!ractor->currentProcess) {
+    Actor* ractor = arContext.rParams->rProcessingActor;
+    BGSProcedureHoverExecState* state = arContext.rExecState;
+    if (!ractor->pCurrentProcess) {
         return;
     }
     UpdateExecState(arContext);
@@ -718,7 +718,7 @@ void BGSProcedureHover::ProcessLow(BGSProcessContext& arContext) const {
     const IAIWorldLocation* location = state->location;
     NiPoint3 centerPos = location->GetPosition();
     const bool bspherical = location->HasPosition();
-    const BGSPackageDataFloat* height = params.GetFloat(1, arContext.processData->PackageData);
+    const BGSPackageDataFloat* height = params.GetFloat(1, arContext.rParams->PackageData);
     const float altitude = bspherical && height ? height->value : 0.0f;
     const float baseZ = centerPos.z;
     const uint32_t stateBits = ractor->actorState.stateBits;
@@ -858,20 +858,20 @@ class BGSProcedureHoverExecState : public IProcedureTreeExecState
 public:
     virtual void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
     IProcedureTreeExecState* pSubState;               // +0x08
-    BSTSmartPointer<BSPathingSolution> spPathing;      // +0x10
-    bool bStarted;                                     // +0x18
+    BSTSmartPointer<BSPathingSolution> spPathRequest;      // +0x10
+    bool bHasPathingRequest;                                     // +0x18
 };
 
 void BGSProcedureHoverExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    if (!apLoadGameBuffer->GetFlag5() && bStarted)
+    if (!apLoadGameBuffer->GetFlag5() && bHasPathingRequest)
     {
         Actor* pactor = apLoadGameBuffer->kFormData.GetActor();
         if (pactor)
         {
             BSTSmartPointer<BSPathingSolution> sprequest;
             pactor->GetCurrentPathingRequest(sprequest);
-            spPathing = sprequest;
+            spPathRequest = sprequest;
         }
     }
     if (pSubState)
@@ -922,7 +922,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray unk08;
+    ParameterArray Parameters;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

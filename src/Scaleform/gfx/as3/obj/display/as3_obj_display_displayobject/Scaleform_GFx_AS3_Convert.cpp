@@ -3,7 +3,7 @@
 class AS3Value
 {
 public:
-    AS3Value() throw() : flags(0), bonus(0) {}
+    AS3Value() throw() : Flags(0), Bonus(0) {}
     ~AS3Value() throw()
     {
         if (IsRefCounted())
@@ -15,9 +15,9 @@ public:
         kNamespace = 9
     };
 
-    KindType GetKind() const { return KindType(flags & 0x1F); }
+    KindType GetKind() const { return KindType(Flags & 0x1F); }
     bool IsRefCounted() const { return GetKind() > kNamespace; }
-    bool IsWeakRef() const { return (flags >> 9) & 1; }
+    bool IsWeakRef() const { return (Flags >> 9) & 1; }
 
     void Release()
     {
@@ -30,8 +30,8 @@ public:
     void Scaleform_GFx_AS3_Value_ReleaseInternal() throw();   // ReleaseInternal
     void Scaleform_GFx_AS3_Value_ReleaseWeakRef() throw();   // ReleaseWeakRef
 
-    uint32_t flags;     // 0x00
-    void* bonus;        // 0x08
+    uint32_t Flags;     // 0x00
+    void* Bonus;        // 0x08
     void* object;       // 0x10
     void* extra;        // 0x18
 };

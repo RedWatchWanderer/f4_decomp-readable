@@ -330,8 +330,8 @@ class BShkbAutoScrapTracks
 {
   public:
     BShkbAutoScrapTracks(const hkbCharacter &aCharacter, const hkbBehaviorGraph &aBehaviorGraph, void *apData);
-    hkbGeneratorOutput::Tracks *pTracks;
-    uint8_t bBorrowed;
+    hkbGeneratorOutput::Tracks *pScrapTracks;
+    uint8_t bBorrowedMemory;
 };
 
 }
@@ -488,8 +488,8 @@ void BShkbAnimationGraph::InterpPose(unsigned short auiNumBones, DeferredMove *a
             if (!bIsPhysicsDriven)
             {
                 BShkbAutoScrapTracks tracks(CharacterInstance, *sphkbBehaviorGraph, 0);
-                hkbGeneratorOutput::Tracks *const buffer = tracks.pTracks;
-                ScopedTracks owned = {buffer, tracks.bBorrowed};
+                hkbGeneratorOutput::Tracks *const buffer = tracks.pScrapTracks;
+                ScopedTracks owned = {buffer, tracks.bBorrowedMemory};
                 hkbGeneratorOutput temp(buffer);
                 usNumBones = BlendPoses(fCurrentOutputWeight, temp, auiNumBones);
                 bInterpTransfUpdated = true;
@@ -530,8 +530,8 @@ void BShkbAnimationGraph::InterpPose(unsigned short auiNumBones, DeferredMove *a
                 CharacterInstance.accessSetup()->m_animationSkeleton)
             {
                 BShkbAutoScrapTracks tracks(CharacterInstance, *sphkbBehaviorGraph, 0);
-                hkbGeneratorOutput::Tracks *const buffer = tracks.pTracks;
-                ScopedTracks owned = {buffer, tracks.bBorrowed};
+                hkbGeneratorOutput::Tracks *const buffer = tracks.pScrapTracks;
+                ScopedTracks owned = {buffer, tracks.bBorrowedMemory};
                 hkbGeneratorOutput temp(buffer);
                 SetNumData(temp, pOutput->NumBones(), *CharacterInstance.accessSetup()->m_animationSkeleton.val());
                 hkbGeneratorOutputUtils::copyTrackData(*pOutput, temp, pOutput->NumBones() != 0);

@@ -68,7 +68,7 @@ class BGSProcedureRangeExecState
 public:
     struct WaypointRecord
     {
-        float fRange;
+        float fHeuristicScore;
         float fTime;
         NiPoint3 Position;
         unsigned short usTriangleIndex;
@@ -77,7 +77,7 @@ public:
         WaypointRecord() {}
 
         WaypointRecord(float range, float time, float ax, float ay, float az, unsigned short tri, unsigned int fl)
-            : fTime(time), fRange(range), Position(ax, ay, az), usTriangleIndex(tri), uiFlags(fl) {}
+            : fTime(time), fHeuristicScore(range), Position(ax, ay, az), usTriangleIndex(tri), uiFlags(fl) {}
     };
 
     void AddInvalidWaypoint(const BSNavmeshWaypoint& arWaypoint, float afCurrentTime);
@@ -97,7 +97,7 @@ void BGSProcedureRangeExecState::AddInvalidWaypoint(const BSNavmeshWaypoint& arW
     uint32_t index;
     {
         WaypointRecord wpr;
-        wpr.fRange = -FLT_MAX;
+        wpr.fHeuristicScore = -FLT_MAX;
         wpr.fTime = afCurrentTime;
         wpr.Position.x = x;
         wpr.Position.y = y;
@@ -249,7 +249,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParamList  params;  // 08
+    ParamList  Parameters;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -386,34 +386,34 @@ uint32_t BSTArray_Add_MovementMessageUpdateRequestImmediate(PointerArray* array,
 
 // @f4 0x140021ca0  bscore/BSTArray.inl:584
 struct Outer {
-    uint64_t* data;
-    uint32_t count;
+    uint64_t* pBuffer;
+    uint32_t iAllocSize;
     uint32_t f12;
     BSTArrayBase array;
 };
 
 struct Item {
-    uint32_t a, b, c, d, e;
-    uint16_t f;
+    uint32_t fHeuristicScore, fTime, Waypoint_Position_x, Waypoint_Position_y, Waypoint_Position_z;
+    uint16_t Waypoint_usTriangleIndex;
     uint16_t pad;
-    uint32_t g;
+    uint32_t Waypoint_uiFlags;
 };
 
 uint32_t BSTArray_Add_BGSProcedureRangeExecState(Outer* self, Item* src)
 {
-    uint32_t count = self->count;
+    uint32_t count = self->iAllocSize;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> f((BSTArrayHeapAllocator*)self);
     uint32_t iindex = self->array.AddUninitialized(f, count, 0x1c);
     if (iindex != 0xFFFFFFFFu) {
-        Item* slot = &((Item*)self->data)[iindex];
+        Item* slot = &((Item*)self->pBuffer)[iindex];
         if (slot) {
-            slot->a = src->a;
-            slot->b = src->b;
-            slot->c = src->c;
-            slot->d = src->d;
-            slot->e = src->e;
-            slot->f = src->f;
-            slot->g = src->g;
+            slot->fHeuristicScore = src->fHeuristicScore;
+            slot->fTime = src->fTime;
+            slot->Waypoint_Position_x = src->Waypoint_Position_x;
+            slot->Waypoint_Position_y = src->Waypoint_Position_y;
+            slot->Waypoint_Position_z = src->Waypoint_Position_z;
+            slot->Waypoint_usTriangleIndex = src->Waypoint_usTriangleIndex;
+            slot->Waypoint_uiFlags = src->Waypoint_uiFlags;
         }
     }
     return iindex;
@@ -452,7 +452,7 @@ void BSTArray_InitialReserve_BGSProcedureRangeExecState(void* self, uint32_t cou
 
 // @f4 0x140024230  bscore/BSTArray.inl:745
 struct Arr {
-    void* data;
+    void* pBuffer;
     uint32_t capacity;
     uint32_t pad;
     BSTArrayBase base;
@@ -464,9 +464,9 @@ void BSPathingNode_ctor_2(void*, void*);
 bool BSTArray_BSPathingNode_BSTArrayHeapAllocator_Insert(Arr* self, uint32_t index, void* value)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)self);
-    bool bres = BSTArrayBase_InsertUninitialized(&self->base, &functor, self->data, self->capacity, index, 0x48);
+    bool bres = BSTArrayBase_InsertUninitialized(&self->base, &functor, self->pBuffer, self->capacity, index, 0x48);
     if (bres) {
-        void* p = (char*)self->data + (uint64_t)index * 72;
+        void* p = (char*)self->pBuffer + (uint64_t)index * 72;
         if (p)
             BSPathingNode_ctor_2(p, value);
     }
@@ -501,22 +501,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_MovementMessageUpdateRequestImmediate
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_MovementMessageUpdateRequestImmediate_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_MovementMessageUpdateRequestImmediate_RegisterSink(BSTEventSource_MovementMessageUpdateRequestImmediate* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -546,10 +546,10 @@ void BSTEventSource_MovementMessageUpdateRequestImmediate_RegisterSink(EventSink
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingUnregistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_MovementMessageUpdateRequestImmediate_RegisterSink
 

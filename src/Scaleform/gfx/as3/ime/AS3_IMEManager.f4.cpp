@@ -20,20 +20,20 @@ namespace Scaleform { namespace GFx {
 class ASIMEManager : public Scaleform::RefCountImplCore
 {
 public:
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    uint32_t unk30;
+    void* CandidateSwfPath;
+    void* CandidateSwfErrorMsg;
+    void* pMovie;
+    void* pLangContext_pObjectInterface;
+    uint32_t pLangContext_Type;
     uint32_t unk34;
     uint32_t unk38;
     uint32_t unk3c;
     uint32_t unk40;
     uint32_t unk44;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
+    void* pLangContext2;
+    void* pStatusContext2;
+    void* pStatusContext_pObjectInterface;
+    uint32_t pStatusContext_Type;
     uint32_t unk64;
     uint32_t unk68;
     uint32_t unk6c;
@@ -41,9 +41,9 @@ public:
     uint32_t unk74;
     uint32_t unk78;
     uint32_t unk7c;
-    void* unk80;
-    void* unk88;
-    void* unk90;
+    void* pTextField;
+    void* CustomFuncCandList;
+    void* CustomFuncLanguageBar;
     ASIMEManager();
 };
 
@@ -51,18 +51,18 @@ public:
 ASIMEManager::ASIMEManager()
 {
     *(void***)this = Scaleform_GFx_ASIMEManager_vftable;
-    Scaleform_String_ctor_SF_String_2(&unk10);
-    Scaleform_String_ctor_SF_String_2(&unk18);
-    unk28 = 0;
-    unk30 = 0;
-    unk58 = 0;
-    unk60 = 0;
-    unk88 = 0;
-    unk90 = 0;
-    unk20 = 0;
-    unk80 = 0;
-    unk48 = 0;
-    unk50 = 0;
+    Scaleform_String_ctor_SF_String_2(&CandidateSwfPath);
+    Scaleform_String_ctor_SF_String_2(&CandidateSwfErrorMsg);
+    pLangContext_pObjectInterface = 0;
+    pLangContext_Type = 0;
+    pStatusContext_pObjectInterface = 0;
+    pStatusContext_Type = 0;
+    CustomFuncCandList = 0;
+    CustomFuncLanguageBar = 0;
+    pMovie = 0;
+    pTextField = 0;
+    pLangContext2 = 0;
+    pStatusContext2 = 0;
 }
 } }
 }   // namespace ns_Scaleform_GFx_ASIMEManager_ctor
@@ -1251,7 +1251,7 @@ class Loader : public Object {
     SPtr<LoaderInfo> pLoaderInfo;
     Ptr<GFx::DisplayObject> pDispObj;
     void *pReleaseProxy;
-    void *m_unmodeledContainerState;
+    void *pContextMenu;
     void *pContentLoaderInfo;
 };
 } // namespace fl_display
@@ -1525,15 +1525,15 @@ public:
     bool IsCandidateListLoaded();
 
     uint8_t pad000[0x20];  // src: reasoned (the movie is at +0x20)
-    Movie* movie;
+    Movie* pMovie;
 };
 
 // Reads the movie's candidate list state (0 when the movie has none); false without a movie.
 bool IMEManager::IsCandidateListLoaded()
 {
-    if (movie) {
+    if (pMovie) {
         Value v;
-        if (!movie->GetVariable(&v, "_global.gfx_ime_candidate_list_state")) {
+        if (!pMovie->GetVariable(&v, "_global.gfx_ime_candidate_list_state")) {
             v.SetNumber(0.0);
         }
         return true;

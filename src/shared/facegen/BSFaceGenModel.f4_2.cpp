@@ -81,12 +81,12 @@ namespace BSFaceGenDB {
         struct DBTraits {
             struct ArgsType {
                 ArgsType() {}
-                ArgsType(uint32_t auiNumVertices) { BSFixedString_ctor_char(&strName, 0); uiNumVertices = auiNumVertices; ucFlag0 = 0; ucFlag1 = 0; bFlag = false; }
-                BSFixedString strName;
-                uint32_t uiNumVertices;
-                uint8_t ucFlag0;
-                uint8_t ucFlag1;
-                bool bFlag;
+                ArgsType(uint32_t auiNumVertices) { BSFixedString_ctor_char(&WrinkleMapPath, 0); uiBaseVertexCount = auiNumVertices; bHair = 0; bOverrideBaseVertexCount = 0; bHasWrinkleData = false; }
+                BSFixedString WrinkleMapPath;
+                uint32_t uiBaseVertexCount;
+                uint8_t bHair;
+                uint8_t bOverrideBaseVertexCount;
+                bool bHasWrinkleData;
             };
         };
         BSResource::ErrorCode Demand(const char* apName, BSTSmartPointer<TriData>& arspData, const DBTraits::ArgsType& arArgs);
@@ -131,7 +131,7 @@ bool BSFaceGenModel::ApplyMorphToExistingMesh(const BSFixedString& arMorphName, 
         spMeshData->spMorphData = sptri->spMorphData.m_pObject;
          bappliedMorph = sptri->spMorphData->ApplyDynamicMorph(arMorphName, aspReturnMesh.m_pObject, afAmount, abApplyToBase);
     }
-    BSFixedString_dtor(&args.strName);
+    BSFixedString_dtor(&args.WrinkleMapPath);
     return bappliedMorph;
 }
 }   // namespace ns_BSFaceGenModel_ApplyMorphToExistingMesh

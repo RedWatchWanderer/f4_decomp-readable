@@ -176,13 +176,13 @@ void PathBuilderFlight::SmoothPositions(const BSTSmartPointer<PathingRequestFly,
 
 // @f4 0x1407a1a70  shared/pathfinding/builders/PathBuilderFlight.cpp:198
 namespace ns_PathBuilderFlight_GetMaxSpeeds {
-struct QueryData {
-    uint32_t queryState[28];
+struct Movement_MaxSpeeds {
+    uint32_t Speeds[28];
 };
 
 
 struct ShapeQuery;
-typedef bool (*ReadShape)(ShapeQuery*, QueryData&);
+typedef bool (*ReadShape)(ShapeQuery*, Movement_MaxSpeeds&);
 
 struct ShapeQuery {
     struct Dispatch {
@@ -196,11 +196,11 @@ struct NiRefObject {
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    volatile long handleState;
+    volatile long m_uiRefCount;
 
     void Release()
     {
-        const long remaining = _InterlockedExchangeAdd(&handleState, -1) - 1;
+        const long remaining = _InterlockedExchangeAdd(&m_uiRefCount, -1) - 1;
         if ((remaining & 0x3ff) == 0)
             DeleteThis();
     }
@@ -212,10 +212,10 @@ struct TESObjectREFR {
     NiRefObject reference;
 };
 
-struct ObjectPtr {
-    TESObjectREFR* object;
+struct NiPointer_TESObjectREFR {
+    TESObjectREFR* m_pObject;
 
-    void Release() const { object->reference.Release(); }
+    void Release() const { m_pObject->reference.Release(); }
 };
 
 struct Actor : TESObjectREFR {
@@ -235,34 +235,34 @@ struct PathingRequestFly {
     uint32_t hRef;
 };
 
-struct ActorQuery {
-    PathingRequestFly* state;
+struct BSTSmartPointer_PathingRequestFly {
+    PathingRequestFly* pPtr;
     void PathBuilderFlight_GetMaxSpeeds(float& height, float& offset);
 };
 
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, ObjectPtr* reference);
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, NiPointer_TESObjectREFR* reference);
 float IMovementState_GetMaxSpeed(ShapeQuery*);
 float IMovementState_DenormalizeSpeed(ShapeQuery*, float scale);
-void IMovementState_GetMaxRotationSpeed(ShapeQuery*, const QueryData& data, Point3& result);
+void IMovementState_GetMaxRotationSpeed(ShapeQuery*, const Movement_MaxSpeeds& data, Point3& result);
 
-void ActorQuery::PathBuilderFlight_GetMaxSpeeds(float& arfMaxSpeed, float& arfMaxTurnSpeed)
+void BSTSmartPointer_PathingRequestFly::PathBuilderFlight_GetMaxSpeeds(float& arfMaxSpeed, float& arfMaxTurnSpeed)
 {
     arfMaxSpeed = 0.0f;
     arfMaxTurnSpeed = 0.0f;
-    ObjectPtr reference = { 0 };
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&state->hRef, &reference);
+    NiPointer_TESObjectREFR reference = { 0 };
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&pPtr->hRef, &reference);
     Actor* actor = 0;
-    if (reference.object) {
-        ObjectPtr retained = reference;
-        IMovementParameters* settings = state->spDefaultParameters;
-        if (retained.object->cFormType == ACHR_ID)
-            actor = static_cast<Actor*>(retained.object);
+    if (reference.m_pObject) {
+        NiPointer_TESObjectREFR retained = reference;
+        IMovementParameters* settings = pPtr->spDefaultParameters;
+        if (retained.m_pObject->cFormType == ACHR_ID)
+            actor = static_cast<Actor*>(retained.m_pObject);
         ShapeQuery* shape = &actor->shape;
         const float actorHeight = settings ? IMovementState_DenormalizeSpeed(shape, settings->GetMaxSpeed())
                                            : IMovementState_GetMaxSpeed(shape);
 
-        QueryData maxSpeeds;
-        std::fill_n(maxSpeeds.queryState, 28, 0u);
+        Movement_MaxSpeeds maxSpeeds;
+        std::fill_n(maxSpeeds.Speeds, 28, 0u);
         const ShapeQuery::Dispatch* dispatch = shape->dispatch;
         arfMaxSpeed = actorHeight;
         dispatch->readShape(shape, maxSpeeds);
@@ -390,7 +390,7 @@ namespace ns_PathBuilderFlight_lambda_9a35fde6_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -402,11 +402,11 @@ bool PathBuilderFlight_lambda_9a35fde6_operator_call(void* context, Entry** aHan
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -664,16 +664,16 @@ class ValueArray
 public:
     uint32_t BSTArray_ForEach_lambda_1db7676f(Visitor* visitor);
 
-    uint32_t* data;
+    uint32_t* pBuffer;
     uint8_t unknown008[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 uint32_t ValueArray::BSTArray_ForEach_lambda_1db7676f(Visitor* visitor)
 {
     uint32_t result = 1;
-    uint32_t* begin = count == 0 ? 0 : data;
-    uint32_t* end = count == 0 ? 0 : data + count;
+    uint32_t* begin = iSize == 0 ? 0 : pBuffer;
+    uint32_t* end = iSize == 0 ? 0 : pBuffer + iSize;
     for (uint32_t* element = begin; element != end; ++element)
     {
         uint32_t value = *element;
@@ -738,37 +738,37 @@ void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(void* table);
 
 // One node of the pathing factory's class map.
 struct PathBuilderFactoryNode {
-    unsigned int key;
-    void* value;
-    PathBuilderFactoryNode* next;
+    unsigned int Key;
+    void* Value;
+    PathBuilderFactoryNode* pNext;
 };
 
 // Open bucket table whose 64 nodes are stored inline in the object.
-class PathBuilderFactoryTable {
+class BSTScatterTableBase {
 public:
     unsigned int unk00;
-    unsigned int bucketCount;
-    unsigned int freeCount;
-    unsigned int unk0C;
-    PathBuilderFactoryNode* sentinel;
-    PathBuilderFactoryNode nodes[64];
-    PathBuilderFactoryNode* nodesPtr;
+    unsigned int uiSize;
+    unsigned int uiFree;
+    unsigned int uiLastFree;
+    PathBuilderFactoryNode* pTerminator;
+    PathBuilderFactoryNode Buffer[64];
+    PathBuilderFactoryNode* pTable;
 };
 
 class PathingFactoryManager {
 public:
     BSSpinLock lock;
-    PathBuilderFactoryTable table;
+    BSTScatterTableBase table;
 };
 
 // Vtable of AutoRegisterPathBuilderFactory<PathingRequestFlyAction,
 // PathBuilderFlight::PathBuilderFlyActionPath>.  src: RTTI
 extern char AutoRegisterPathBuilderFactory_vftable_PathingRequestFlyAction;
 
-__forceinline bool InsertWithGrow(PathBuilderFactoryTable* table, unsigned int hash, unsigned int* key, void** value)
+__forceinline bool InsertWithGrow(BSTScatterTableBase* table, unsigned int hash, unsigned int* key, void** value)
 {
     bool slot;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(table, table->nodesPtr, hash, key, value, &slot))
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(table, table->pTable, hash, key, value, &slot))
     {
         BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(table);
     }
@@ -784,7 +784,7 @@ void* RegisterFlyActionPathBuilderFactory(void* object, unsigned int aIdentifier
     *(void**)object = &AutoRegisterPathBuilderFactory_vftable_PathingRequestFlyAction;
     void* self = object;
     PathingFactoryManager* manager = (PathingFactoryManager*)BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase();
-    PathBuilderFactoryTable* table = &manager->table;
+    BSTScatterTableBase* table = &manager->table;
     unsigned int hash;
     BSCRC32_GenerateCRC_2(&hash, hashKey, 0);
     InsertWithGrow(table, hash, &aIdentifier, &self);
@@ -1117,30 +1117,30 @@ struct Functor {
     void* target;
 };
 
-struct Arr {
-    void* data;
-    uint64_t f08;
-    uint32_t f10;
+struct BSTArray_NiPoint3_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    uint64_t pBuffer;
+    uint32_t uiAllocSize;
     uint8_t pad14[4];
-    uint32_t size;
+    uint32_t iSize;
 
     // src: reasoned name
-    Arr* __fastcall InitCap(uint32_t a, uint32_t b);
+    BSTArray_NiPoint3_BSScrapArrayAllocator* __fastcall InitCap(uint32_t a, uint32_t b);
 };
 
 // Initializes scrap array fields and reserves capacity up to max(a, b).
-Arr* __fastcall Arr::InitCap(uint32_t aiReserveSize, uint32_t aiInitialSize) {
-    data = 0;
-    f08 = 0;
-    f10 = 0;
-    BSTArrayBase_ctor(&size);
+BSTArray_NiPoint3_BSScrapArrayAllocator* __fastcall BSTArray_NiPoint3_BSScrapArrayAllocator::InitCap(uint32_t aiReserveSize, uint32_t aiInitialSize) {
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
+    BSTArrayBase_ctor(&iSize);
     Functor fn;
     fn.vtbl = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    size = 0;
+    iSize = 0;
     fn.target = this;
-    if (BSTArrayBase_InitialReserve(&size, &fn, (aiReserveSize > aiInitialSize) ? aiReserveSize : aiInitialSize, 12)) {
+    if (BSTArrayBase_InitialReserve(&iSize, &fn, (aiReserveSize > aiInitialSize) ? aiReserveSize : aiInitialSize, 12)) {
         if (aiInitialSize != 0) {
-            size = aiInitialSize;
+            iSize = aiInitialSize;
         }
     }
     return this;
@@ -1174,7 +1174,7 @@ void PathBuilderFlight_ActionInfoArrayScrap::BSScrapArray_PathBuilderFlight_Acti
 // @f4 0x1407a31f0
 namespace ns_BSScrapList_PathBuilderFlight_ActionPathData_dtor {
 class BSTListNode_ActionPathData;
-struct BSScrapList_ActionPathData { BSTListNode_ActionPathData* pList; };   // the members used here
+struct BSScrapList_PathBuilderFlight_ActionPathData { BSTListNode_ActionPathData* pList; };   // the members used here
 
 extern "C" void BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Clear(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* lock, void* owner);
@@ -1183,7 +1183,7 @@ extern "C" void ScrapHeap_Deallocate(void* heap, void* ptr);
 extern "C" int32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-extern "C" void BSScrapList_PathBuilderFlight_ActionPathData_dtor(BSScrapList_ActionPathData* self)
+extern "C" void BSScrapList_PathBuilderFlight_ActionPathData_dtor(BSScrapList_PathBuilderFlight_ActionPathData* self)
 {
     BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Clear(self);
     void* ptr = self->pList;
@@ -1200,23 +1200,23 @@ extern "C" void BSScrapList_PathBuilderFlight_ActionPathData_dtor(BSScrapList_Ac
 
 // @f4 0x1407a3250  bscore/BSTArray.inl:155
 namespace ns_BSTArray_PathBuilderFlight_ActionInfo_BSScrapArrayAllocator_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_PathBuilderFlight_ActionInfo_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_PathBuilderFlight_ActionInfo_BSScrapArrayAllocator_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_PathBuilderFlight_ActionInfo_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_PathBuilderFlight_ActionInfo_BSScrapArrayAllocator_dtor()
+void BSTArray_PathBuilderFlight_ActionInfo_BSScrapArrayAllocator::BSTArray_PathBuilderFlight_ActionInfo_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -1506,7 +1506,7 @@ extern "C" void BSTArray_ConstructItems_PathBuilderFlight(void* self, uint32_t i
 
 struct BSScrapArrayAllocator {
     uint8_t unk00[0x10];
-    uint32_t size;
+    uint32_t uiAllocSize;
     uint32_t pad14;
     BSTArrayBase array;
 };
@@ -1515,7 +1515,7 @@ extern "C" uint32_t BSTArray_PathBuilderFlight_ActionInfo_BSScrapArrayAllocator_
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(self);
     *(void**)&functor = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t index = self->array.AddUninitialized(functor, self->size, 0x30);
+    uint32_t index = self->array.AddUninitialized(functor, self->uiAllocSize, 0x30);
     if (index != 0xFFFFFFFFU) {
         BSTArray_ConstructItems_PathBuilderFlight(self, index, 1, aValue);
     }
@@ -1529,36 +1529,36 @@ extern "C" bool BSTList_CreateList_PathBuilderFlight(void* self);
 extern "C" void* BSTList_CreateNode_PathBuilderFlight(void* self, void* value);
 
 // One node of the circular doubly linked list.  src: reasoned name
-struct LinkNode
+struct BSTListNode_PathBuilderFlight_ActionPathData
 {
-    LinkNode* m_pNext;       // 0x00
-    LinkNode* m_pPrev;       // 0x08
+    BSTListNode_PathBuilderFlight_ActionPathData* pNext;       // 0x00
+    BSTListNode_PathBuilderFlight_ActionPathData* pPrev;       // 0x08
 };
 
 // An entry of the list.  src: reasoned name
 struct ActionPathData
 {
-    LinkNode m_kNode;        // 0x00
+    BSTListNode_PathBuilderFlight_ActionPathData m_kNode;        // 0x00
 };
 
 // The list head holder.  src: reasoned name
-struct LinkList
+struct BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator
 {
-    LinkNode* m_pHead;       // 0x00
+    BSTListNode_PathBuilderFlight_ActionPathData* pList;       // 0x00
 };
 
 // src: reasoned name — appends the new entry before the head.
-bool BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_AddBack(LinkList* self, ActionPathData* aValue)
+bool BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_AddBack(BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator* self, ActionPathData* aValue)
 {
-    if (self->m_pHead || BSTList_CreateList_PathBuilderFlight(self))
+    if (self->pList || BSTList_CreateList_PathBuilderFlight(self))
     {
-        LinkNode* pnewNode = (LinkNode*)BSTList_CreateNode_PathBuilderFlight(self, aValue);
+        BSTListNode_PathBuilderFlight_ActionPathData* pnewNode = (BSTListNode_PathBuilderFlight_ActionPathData*)BSTList_CreateNode_PathBuilderFlight(self, aValue);
         if (pnewNode)
         {
-            pnewNode->m_pNext = self->m_pHead;
-            pnewNode->m_pPrev = self->m_pHead->m_pPrev;
-            self->m_pHead->m_pPrev->m_pNext = pnewNode;
-            self->m_pHead->m_pPrev = pnewNode;
+            pnewNode->pNext = self->pList;
+            pnewNode->pPrev = self->pList->pPrev;
+            self->pList->pPrev->pNext = pnewNode;
+            self->pList->pPrev = pnewNode;
             return true;
         }
     }
@@ -1660,24 +1660,24 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void*);
 struct Elem {
     uint64_t v0;
     uint64_t v1;
-    uint64_t v2;
-    uint64_t v3;
-    uint64_t v4;
+    uint64_t Location_pNavMesh;
+    uint64_t Location_pNavMeshes;
+    uint64_t Location_spCell;
     uint64_t v5;
-    uint64_t v6;
+    uint64_t spActionAtNode;
     uint64_t v7;
     uint64_t v8;
 };
-struct Arr {
-    Elem* data;
-    uint32_t cap;
+struct BSTArray_BSPathingNode {
+    Elem* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk14;
-    uint32_t size;
+    uint32_t iSize;
 };
-void BSTArray_BSPathingNode_BSTArrayHeapAllocator_Clear(Arr* arr, bool abFreeMemory) {
-    Elem* p = arr->data;
+void BSTArray_BSPathingNode_BSTArrayHeapAllocator_Clear(BSTArray_BSPathingNode* arr, bool abFreeMemory) {
+    Elem* p = arr->pBuffer;
     if (p) {
-        uint32_t n = arr->size;
+        uint32_t n = arr->iSize;
         if (n) {
             uint64_t cnt = n;
             do {
@@ -1689,19 +1689,19 @@ void BSTArray_BSPathingNode_BSTArrayHeapAllocator_Clear(Arr* arr, bool abFreeMem
         if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate(arr);
         }
-        arr->size = 0;
+        arr->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1407a3ec0  bscore/bstlist.inl:970
 namespace ns_BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Clear {
-struct BSTListNode_ActionPathData   // the members used here
+struct BSTListNode_PathBuilderFlight_ActionPathData   // the members used here
 {
-    BSTListNode_ActionPathData* pNext;   // 0x00
-    BSTListNode_ActionPathData* pPrev;   // 0x08
+    BSTListNode_PathBuilderFlight_ActionPathData* pNext;   // 0x00
+    BSTListNode_PathBuilderFlight_ActionPathData* pPrev;   // 0x08
 };
-struct BSTList_ActionPathData { BSTListNode_ActionPathData* pList; };   // the members used here
+struct BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator { BSTListNode_PathBuilderFlight_ActionPathData* pList; };   // the members used here
 
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1709,12 +1709,12 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 uint64_t MemoryManager_GetThreadScrapHeap(uint64_t);
 void ScrapHeap_Deallocate(uint64_t, uint64_t);
 
-void BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Clear(BSTList_ActionPathData* self)
+void BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Clear(BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator* self)
 
 {
-  BSTListNode_ActionPathData* value1;
+  BSTListNode_PathBuilderFlight_ActionPathData* value1;
   uint64_t threadScrapHeap;
-  BSTListNode_ActionPathData* value3;
+  BSTListNode_PathBuilderFlight_ActionPathData* value3;
 
   value1 = self->pList;
   if (value1 != 0) {
@@ -1776,8 +1776,8 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct Node {
-    Node* next;
-    Node* prev;
+    Node* pNext;
+    Node* pPrev;
 };
 
 extern "C" bool BSTList_CreateList_PathBuilderFlight(Node** self)
@@ -1789,9 +1789,9 @@ extern "C" bool BSTList_CreateList_PathBuilderFlight(Node** self)
     Node* node = static_cast<Node*>(ScrapHeap_Allocate(heap, 0x48, 8));
     *self = node;
     if (node != nullptr) {
-        node->next = node;
+        node->pNext = node;
         node = *self;
-        node->prev = node;
+        node->pPrev = node;
     }
     return *self != nullptr;
 }
@@ -2002,37 +2002,37 @@ namespace ns_BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Inse
 class ScrapHeap;
 
 struct Data {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    uint32_t unk2c;
-    uint32_t unk30;
+    uint32_t EntryDir_x;
+    uint32_t EntryDir_y;
+    uint32_t EntryDir_z;
+    uint32_t EntryPos_x;
+    uint32_t EntryPos_y;
+    uint32_t EntryPos_z;
+    uint32_t ActionDir_x;
+    uint32_t ActionDir_y;
+    uint32_t ActionDir_z;
+    uint32_t ActionEndPos_x;
+    uint32_t ActionEndPos_y;
+    uint32_t ActionEndPos_z;
+    uint32_t fEntryDist;
 };
 
 struct Node {
-    Node* previous;
-    Node* next;
+    Node* pNext;
+    Node* pPrev;
     uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    uint32_t unk2c;
-    uint32_t unk30;
-    uint32_t unk34;
-    uint32_t unk38;
-    uint32_t unk3c;
-    uint32_t unk40;
+    uint32_t Data_EntryDir_y;
+    uint32_t Data_EntryDir_z;
+    uint32_t Data_EntryPos_x;
+    uint32_t Data_EntryPos_y;
+    uint32_t Data_EntryPos_z;
+    uint32_t Data_ActionDir_x;
+    uint32_t Data_ActionDir_y;
+    uint32_t Data_ActionDir_z;
+    uint32_t Data_ActionEndPos_x;
+    uint32_t Data_ActionEndPos_y;
+    uint32_t Data_ActionEndPos_z;
+    uint32_t Data_fEntryDist;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -2068,27 +2068,27 @@ Node** BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Insert(Nod
     uint32_t* fields = &node->unk10;
     if (fields != 0)
     {
-        fields[0] = aValue->unk00;
-        fields[1] = aValue->unk04;
-        fields[2] = aValue->unk08;
-        fields[3] = aValue->unk0c;
-        fields[4] = aValue->unk10;
-        fields[5] = aValue->unk14;
-        fields[6] = aValue->unk18;
-        fields[7] = aValue->unk1c;
-        fields[8] = aValue->unk20;
-        fields[9] = aValue->unk24;
-        fields[10] = aValue->unk28;
-        fields[11] = aValue->unk2c;
-        fields[12] = aValue->unk30;
+        fields[0] = aValue->EntryDir_x;
+        fields[1] = aValue->EntryDir_y;
+        fields[2] = aValue->EntryDir_z;
+        fields[3] = aValue->EntryPos_x;
+        fields[4] = aValue->EntryPos_y;
+        fields[5] = aValue->EntryPos_z;
+        fields[6] = aValue->ActionDir_x;
+        fields[7] = aValue->ActionDir_y;
+        fields[8] = aValue->ActionDir_z;
+        fields[9] = aValue->ActionEndPos_x;
+        fields[10] = aValue->ActionEndPos_y;
+        fields[11] = aValue->ActionEndPos_z;
+        fields[12] = aValue->fEntryDist;
     }
 
     Node* head = *aBefore;
     *out = node;
-    node->previous = head;
-    node->next = head->next;
-    head->next->previous = node;
-    head->next = node;
+    node->pNext = head;
+    node->pPrev = head->pPrev;
+    head->pPrev->pNext = node;
+    head->pPrev = node;
     return out;
 }
 }   // namespace ns_BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Insert

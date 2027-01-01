@@ -38,10 +38,10 @@ namespace ns_ActionPoints_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -51,10 +51,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool ActionPoints_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -69,16 +69,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int ActionPoints_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -99,15 +99,15 @@ struct Checker {
 
 // A callback's captured state: where the combined answer goes, and the checker.  src: reasoned name
 struct CheckAll {
-    bool* result;
-    Checker* checker;
+    bool* bres;
+    Checker* __this;
 };
 
 // Folds the checker's answer for the item into the result; always continues.
 int ActionPoints_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* item)
 {
     if (item)
-        *state->result &= state->checker->Check(item);
+        *state->bres &= state->__this->Check(item);
     return 1;
 }
 
@@ -181,7 +181,7 @@ namespace ns_ActionPoints_GetWeaponAttackActionPoints {
 struct InstanceData
 {
     virtual void dtr_TBO_InstanceData(__int64 flags) = 0; // +0x00
-    uint32_t     refCount; // +0x08
+    uint32_t     uiRefCount; // +0x08
     uint8_t      pad00c[0xe8];
     float        actionPoints; // +0xf4
 };
@@ -196,10 +196,10 @@ struct WeaponInstance
 };
 
 // The weapon with its two nodes.  src: reasoned name
-struct Weapon
+struct BGSObjectInstanceT_TESObjectWEAP
 {
-    WeaponInstance* object;       // +0x00
-    InstanceData*   instanceData; // +0x08
+    WeaponInstance* pObject;       // +0x00
+    InstanceData*   spInstanceData; // +0x08
 };
 
 extern "C" float fActionPointsAttackUnarmed_uValue_str;
@@ -207,14 +207,14 @@ extern "C" float fActionPointsAttackUnarmed_uValue_str;
 extern "C" float ActionPoints_AdjustActionPoints(int mode, float value, int vats, int special);
 
 // Returns the action points for the selected weapon action and releases the instance data.  src: PDB 1.10.155
-float GetWeaponAttackActionPoints(Weapon* aWeapon, bool abVATS, bool abSpecialAttack)
+float GetWeaponAttackActionPoints(BGSObjectInstanceT_TESObjectWEAP* aWeapon, bool abVATS, bool abSpecialAttack)
 {
-    WeaponInstance* object = aWeapon->object;
+    WeaponInstance* object = aWeapon->pObject;
 
     float value;
     if (object != nullptr)
     {
-        InstanceData* data = aWeapon->instanceData;
+        InstanceData* data = aWeapon->spInstanceData;
         if (data != nullptr)
             value = data->actionPoints;
         else
@@ -223,7 +223,7 @@ float GetWeaponAttackActionPoints(Weapon* aWeapon, bool abVATS, bool abSpecialAt
     else
         value = fActionPointsAttackUnarmed_uValue_str;
 
-    int32_t kind = aWeapon->object != nullptr ? aWeapon->object->action : 0;
+    int32_t kind = aWeapon->pObject != nullptr ? aWeapon->pObject->action : 0;
     int32_t mode = 12;
 
     if ((uint32_t)kind <= 11)
@@ -243,10 +243,10 @@ float GetWeaponAttackActionPoints(Weapon* aWeapon, bool abVATS, bool abSpecialAt
 
     float result = ActionPoints_AdjustActionPoints(mode, value, abVATS, abSpecialAttack);
 
-    InstanceData* data = aWeapon->instanceData;
+    InstanceData* data = aWeapon->spInstanceData;
     if (data != nullptr)
     {
-        if (_InterlockedDecrement((long*)&data->refCount) == 0)
+        if (_InterlockedDecrement((long*)&data->uiRefCount) == 0)
             data->dtr_TBO_InstanceData(1);
     }
 
@@ -332,10 +332,10 @@ namespace ns_ActionPoints_lambda_f4dc0614_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -345,10 +345,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool ActionPoints_lambda_f4dc0614_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }

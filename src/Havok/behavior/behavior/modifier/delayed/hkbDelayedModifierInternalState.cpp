@@ -64,8 +64,8 @@ namespace ns_hkbDelayedModifier_getInternalState {
 struct hkbDelayedModifier
 {
     uint8_t unk00[0x68];
-    uint32_t value;
-    uint8_t flag;
+    uint32_t m_secondsElapsed;
+    uint8_t m_isActive;
 };
 
 struct Dest
@@ -77,8 +77,8 @@ struct Dest
 
 void hkbDelayedModifier_getInternalState(const hkbDelayedModifier* source, Dest* internalStateOut)
 {
-    internalStateOut->value = source->value;
-    internalStateOut->flag = source->flag;
+    internalStateOut->value = source->m_secondsElapsed;
+    internalStateOut->flag = source->m_isActive;
 }
 }   // namespace ns_hkbDelayedModifier_getInternalState
 
@@ -111,14 +111,14 @@ struct Object;
 struct Object
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
 };
 
 extern unsigned char hkbDelayedModifierInternalState_vftable[];
 
 Object* hkbDelayedModifierInternalState_ctor(Object* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkbDelayedModifierInternalState_vftable;
     return apArg1;
 }

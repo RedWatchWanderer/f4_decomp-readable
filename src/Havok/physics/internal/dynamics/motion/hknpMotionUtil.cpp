@@ -312,7 +312,7 @@ struct hknpMotionProperties
 struct hknpMotionPropertiesLibrary
 {
     char m_libraryState[40];
-    hknpMotionProperties* m_buffer;
+    hknpMotionProperties* m_entries_m_elements_m_data;
 };
 
 class hknpBodyManager;
@@ -350,7 +350,7 @@ class hknpModifier
 
 struct ModifierEntry
 {
-    unsigned m_flags;
+    unsigned m_enablingFlags;
     hknpModifier* m_modifier;
 };
 
@@ -415,7 +415,7 @@ void hknpMotionUtil::gatherSolverVelocities(hknpSimulationThreadContext* tl, hkn
                                             hknpSolverSumVelocity* __restrict solverSumVelsOut)
 {
     hknpMotion* motions = world->m_motionManager.m_motions.begin();
-    const hknpMotionProperties* motionPropertiesBuffer = world->m_motionPropertiesLibrary->m_buffer;
+    const hknpMotionProperties* motionPropertiesBuffer = world->m_motionPropertiesLibrary->m_entries_m_elements_m_data;
     hknpSolverVelocity* velIt = solverVelsOut;
     hknpSolverSumVelocity* sumIt = solverSumVelsOut;
     for (int i = 0; i < numIds; ++i, ++velIt, ++sumIt)
@@ -440,7 +440,7 @@ void hknpMotionUtil::gatherSolverVelocities(hknpSimulationThreadContext* tl, hkn
             do
             {
                 const ModifierEntry& entry = manager->m_entries[uniqueIterator];
-                if (flags.anyIsSet(entry.m_flags))
+                if (flags.anyIsSet(entry.m_enablingFlags))
                     entry.m_modifier->vtable->modifyMotionGravity(entry.m_modifier, *tl,
                                                                   hknpMotionId(motionIndex), gravity);
             } while (++uniqueIterator < manager->m_numModifiers);
@@ -1854,7 +1854,7 @@ class hknpBody
 {
 public:
 	hkUint8 m_pad00[0x7c];
-	hkHalf m_radiusOfComPositionChange;
+	hkHalf m_radiusOfComCenteredBoundingSphere;
 };
 
 namespace hknpInternalMotionUtilFunctions
@@ -1867,7 +1867,7 @@ namespace hknpInternalMotionUtilFunctions
 	template <>
 	void calcMxAngDeltaU8<1>(const hknpSolverInfo& solverInfo, const hkMxVector<1>& deltaAngle, const hknpBody** bodies, hkIntVector* angDeltaU8Out, hkVector4f* deltaDistOut)
 	{
-		hkVector4f radius; radius.load<1>(&bodies[0]->m_radiusOfComPositionChange);
+		hkVector4f radius; radius.load<1>(&bodies[0]->m_radiusOfComCenteredBoundingSphere);
 		hkMxReal<1> angVelSqrd; angVelSqrd.setDot<3>(deltaAngle, deltaAngle);
 		hkVector4f angVelSqrdMx; angVelSqrdMx.setZero(); angVelSqrd.storePacked(angVelSqrdMx);
 		angVelSqrdMx.add(hkVector4f::getConstant<HK_QUADREAL_EPS_SQRD>());
@@ -2543,7 +2543,7 @@ public:
     uint64_t unk60;
     uint64_t m_activeBodyIds_m_data;
     uint64_t unk70;
-    hkArray<hkUint8> m_bodyCellIndices;  // src: reasoned name
+    hkArray<hkUint8> m_bodyIdToCellIndexMap;  // src: reasoned name
 };
 
 
@@ -2561,7 +2561,7 @@ public:
     uint32_t unk38;
     uint16_t m_maxRotationToPreventTunneling_m_value;
     hkUint8 m_cellIndex;  // src: reasoned name
-    hkUint8 unk3F;
+    hkUint8 m_spaceSplitterWeight;
 };
 
 // src: PC_PDB_2019 (class name)
@@ -2595,7 +2595,7 @@ void hknpMotionManager::updateCellIdx(hknpMotion& motion, hknpMotionId motionId,
         do {
             hknpBody& body = bodyManager->m_bodies[bodyId.value()];
             if (body.isActive()) {
-                bodyManager->m_bodyCellIndices[bodyId.value()] = newCellIndex;
+                bodyManager->m_bodyIdToCellIndexMap[bodyId.value()] = newCellIndex;
             }
             body.m_flags |= 0x1000;
             bodyId = body.m_nextAttachedBodyId;

@@ -88,17 +88,17 @@ public:
     virtual ~PathingRequestFlyAction() throw();
 
     uint64_t actionType;            // 0x160
-    NiPoint3 direction;       // 0x168
+    NiPoint3 TargetLocation;       // 0x168
     uint32_t pad174;
     TESIdleForm* pFormEntry;
     TESIdleForm* pFormAction;
     TESIdleForm* pFormActionFailed;
-    uint8_t flag190;
+    uint8_t bDisableCollisionChecks;
     uint32_t uiTargetCollisionGroup;
 };
 
 PathingRequestFlyAction::PathingRequestFlyAction() throw()
-    : actionType(0x18a), pFormEntry(0), pFormAction(0), pFormActionFailed(0), flag190(0), uiTargetCollisionGroup(0)
+    : actionType(0x18a), pFormEntry(0), pFormAction(0), pFormActionFailed(0), bDisableCollisionChecks(0), uiTargetCollisionGroup(0)
 {
 }
 }   // namespace ns_PathingRequestFlyAction_ctor
@@ -111,35 +111,35 @@ struct Object
 {
 	void** pVtable;
 	char pad08[0x158];
-	unsigned int u160;
-	unsigned int u164;
-	unsigned int u168;
-	unsigned int u16c;
-	unsigned int u170;
+	unsigned int eActionType;
+	unsigned int hTarget;
+	unsigned int TargetLocation_x;
+	unsigned int TargetLocation_y;
+	unsigned int TargetLocation_z;
 	char pad174[0x4];
-	unsigned __int64 u178;
-	unsigned __int64 u180;
-	unsigned __int64 u188;
-	unsigned char u190;
+	unsigned __int64 pFormEntry;
+	unsigned __int64 pFormAction;
+	unsigned __int64 pFormActionFailed;
+	unsigned char bDisableCollisionChecks;
 	char pad191[0x3];
-	unsigned int u194;
+	unsigned int uiTargetCollisionGroup;
 };
 
 struct Arg1
 {
 	char pad00[0x160];
-	unsigned int u160;
-	unsigned int u164;
-	unsigned int u168;
-	unsigned int u16c;
-	unsigned int u170;
+	unsigned int eActionType;
+	unsigned int hTarget;
+	unsigned int TargetLocation_x;
+	unsigned int TargetLocation_y;
+	unsigned int TargetLocation_z;
 	char pad174[0x4];
-	unsigned __int64 u178;
-	unsigned __int64 u180;
-	unsigned __int64 u188;
-	unsigned char u190;
+	unsigned __int64 pFormEntry;
+	unsigned __int64 pFormAction;
+	unsigned __int64 pFormActionFailed;
+	unsigned char bDisableCollisionChecks;
 	char pad191[0x3];
-	unsigned int u194;
+	unsigned int uiTargetCollisionGroup;
 };
 
 extern void* PathingRequestFlyAction_vftable[];
@@ -149,16 +149,16 @@ Object* PathingRequestFlyAction_ctor_2(Object* apThis, Arg1* apArg1)
 {
 	PathingRequestFly_ctor_2();
 	apThis->pVtable = PathingRequestFlyAction_vftable;
-	apThis->u160 = apArg1->u160;
-	apThis->u164 = apArg1->u164;
-	apThis->u168 = apArg1->u168;
-	apThis->u16c = apArg1->u16c;
-	apThis->u170 = apArg1->u170;
-	apThis->u178 = apArg1->u178;
-	apThis->u180 = apArg1->u180;
-	apThis->u188 = apArg1->u188;
-	apThis->u190 = (unsigned char)apArg1->u190;
-	apThis->u194 = apArg1->u194;
+	apThis->eActionType = apArg1->eActionType;
+	apThis->hTarget = apArg1->hTarget;
+	apThis->TargetLocation_x = apArg1->TargetLocation_x;
+	apThis->TargetLocation_y = apArg1->TargetLocation_y;
+	apThis->TargetLocation_z = apArg1->TargetLocation_z;
+	apThis->pFormEntry = apArg1->pFormEntry;
+	apThis->pFormAction = apArg1->pFormAction;
+	apThis->pFormActionFailed = apArg1->pFormActionFailed;
+	apThis->bDisableCollisionChecks = (unsigned char)apArg1->bDisableCollisionChecks;
+	apThis->uiTargetCollisionGroup = apArg1->uiTargetCollisionGroup;
 	return apThis;
 }
 
@@ -314,11 +314,11 @@ public:
   virtual void FormMethod49();
   virtual void FormMethod50();
   virtual TESObjectREFR *AsReference();
-  TESFileArray* sourceFiles;
-  unsigned int formFlags;
-  unsigned int formID;
-  unsigned short inGameFormFlags;
-  unsigned char formType;
+  TESFileArray* SourceFiles;
+  unsigned int iFormFlags;
+  unsigned int iFormID;
+  unsigned short sInGameFormFlags;
+  unsigned char cFormType;
   static TESForm *GetFormByNumericID(unsigned int aiSearchID);
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
@@ -378,7 +378,7 @@ public:
 
 static inline const TESIdleForm *AsIdle(TESForm *apForm) {
   const TESIdleForm *pIdle = 0;
-  if (apForm && apForm->formType == 0x51)
+  if (apForm && apForm->cFormType == 0x51)
     pIdle = reinterpret_cast<const TESIdleForm *>(apForm);
   return pIdle;
 }
@@ -453,7 +453,7 @@ namespace ns_PathingRequestFlyAction_lambda_64845043_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -465,11 +465,11 @@ bool PathingRequestFlyAction_lambda_64845043_operator_call(void* context, Entry*
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -648,7 +648,7 @@ extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingReque
 
 struct FactoryManager {
     uint8_t field_0[0x618];
-    void* registry;
+    void* pTable;
 };
 
 struct FactoryInstance {
@@ -675,7 +675,7 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyAction(Fac
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->pTable, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestFlyAction;

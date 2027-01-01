@@ -56,7 +56,7 @@ struct NiObject
 struct Item
 {
     char pad[0x28];
-    void* link;
+    void* m_pkParent;
     char pad2[0x134 - 0x30];
     uint16_t count;
     bool Has() const { return count > 0; }
@@ -139,8 +139,8 @@ class NiAVObject;
 struct RefAttachTechniqueInput
 {
     char pad[8];
-    NiNode* owner;
-    NiAVObject* source;
+    NiNode* spRoot;
+    NiAVObject* spAttaching;
 
     bool BGSAttachTechniques_AttachItem();
 };
@@ -151,19 +151,19 @@ void* NiControllerManager_GetNiControllerManager(Item* item);
 
 bool RefAttachTechniqueInput::BGSAttachTechniques_AttachItem()
 {
-    if (source)
+    if (spAttaching)
     {
         ScopedMemoryContext guard(0x5c);
         BGSAttachTechniquesUtil::AttachTechniquesFunctor functor;
         BGSAttachTechniquesUtil_ProcessAttachTechniques(this, &functor);
-        Item* item = (Item*)((NiObject*)source)->IsNode();
-        if (item && !item->link)
+        Item* item = (Item*)((NiObject*)spAttaching)->IsNode();
+        if (item && !item->m_pkParent)
         {
             bool found = item->Has();
             if (!found)
                 found = NiControllerManager_GetNiControllerManager(item) != 0;
             if (found)
-                owner->AttachChild(item, true);
+                spRoot->AttachChild(item, true);
         }
         BGSAttachTechniques_AddLightsAndAddonNodes(item);
     }
@@ -408,13 +408,13 @@ public:
 
         ~CollectEmitterPolicy() throw()
         {
-            for (unsigned int i = 0; i < emitters.count.size; ++i) {
-                static_cast<void**>(emitters.alloc.data)[i] = 0;
+            for (unsigned int i = 0; i < EmittersA.count.size; ++i) {
+                static_cast<void**>(EmittersA.alloc.data)[i] = 0;
             }
-            emitters.clear();
+            EmittersA.clear();
         }
 
-        EmitterArray emitters;
+        EmitterArray EmittersA;
     };
 
     virtual void Unk_00();
@@ -423,7 +423,7 @@ public:
 
 struct PolicyRef
 {
-    BGSParticleArrayAttach::CollectEmitterPolicy* policy;
+    BGSParticleArrayAttach::CollectEmitterPolicy* pPolicy;
 };
 
 struct AttachSource
@@ -450,7 +450,7 @@ bool BGSParticleArrayAttach::Attach(void* a_args)
     BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(args->node, &nodeRef);
     PolicyRef attachVisitor = { &collectPolicy };
     BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor(args->source->emitterRoot, &attachVisitor);
-    nodeRef.policy->Reset();
+    nodeRef.pPolicy->Reset();
     return true;
 }
 }   // namespace ns_BGSParticleArrayAttach_Attach
@@ -563,7 +563,7 @@ class NiObjectNET : public NiObject {
 public:
     BSFixedString m_name;
     NiTimeController* m_spControllers;
-    NiExtraDataContainer* m_spExtra;
+    NiExtraDataContainer* pExtra;
 };
 
 
@@ -672,23 +672,23 @@ public:
 
 class BSFlattenedBoneRef {
 public:
-    BSFlattenedBoneRef() : spTree(NULL), iBoneIndex(-1) {}
+    BSFlattenedBoneRef() : spBaseObj(NULL), iBone(-1) {}
 
     const NiTransform& GetWorldTransform() const {
         const NiTransform* pTransform = &NiTransform_IDENTITY;
-        if (spTree) {
-            if (iBoneIndex >= 0) {
-                const BSFlattenedBoneTree::BoneEntry& rEntry = spTree->m_pBones[iBoneIndex];
+        if (spBaseObj) {
+            if (iBone >= 0) {
+                const BSFlattenedBoneTree::BoneEntry& rEntry = spBaseObj->m_pBones[iBone];
                 pTransform = rEntry.m_spNode ? &rEntry.m_spNode->m_world : &rEntry.m_world;
             } else {
-                pTransform = &spTree->m_world;
+                pTransform = &spBaseObj->m_world;
             }
         }
         return *pTransform;
     }
 
-    NiPointer<BSFlattenedBoneTree> spTree;
-    int iBoneIndex;
+    NiPointer<BSFlattenedBoneTree> spBaseObj;
+    int iBone;
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -719,8 +719,8 @@ inline void SetBoneEntry(BoneAttachData* pData, uint32_t uiIndex, NiAVObject* pO
 BSContainer::ForEachResult BGSAttachTechniques_lambda_7639f01d_operator_call(AttachBoneClosure* pThis, const NiPointer<NiAVObject>& apBone) {
     BSFlattenedBoneRef foundBone;
     if (BSFlattenedBoneTree::GetBoneByName(*pThis->m_ppRoot, apBone->m_name, foundBone)) {
-        if (foundBone.iBoneIndex < 0) {
-            SetBoneEntry(*pThis->m_ppData, *pThis->m_pIndex, foundBone.spTree);
+        if (foundBone.iBone < 0) {
+            SetBoneEntry(*pThis->m_ppData, *pThis->m_pIndex, foundBone.spBaseObj);
         } else {
             SetBoneEntry(*pThis->m_ppData, *pThis->m_pIndex, NULL);
             (*pThis->m_ppData)->m_kTransforms[*pThis->m_pIndex] = &foundBone.GetWorldTransform();
@@ -993,7 +993,7 @@ public:
 };
 struct RefAttachTechniqueInput {
   void *attachState[2];
-  NiPointer<NiAVObject> pAttachNode;
+  NiPointer<NiAVObject> spAttaching;
 };
 extern const void *BGSAttachTechniquesUtil_AttachTechniquesFunctor_vftable[], *BGSAttachTechniquesUtil_ProcessTechniquesFunctor_vftable[];
 namespace BGSAttachTechniquesUtil {
@@ -1015,11 +1015,11 @@ class BGSMultiTechniqueAttach {
 void BGSMultiTechniqueAttach::PerformMultiAttach(
     BSTArray<NiPointer<NiAVObject>> &arAttachObjsA,
     RefAttachTechniqueInput &arData) {
-  NiPointer<NiNode> root = arData.pAttachNode.m_pObject->AsNode();
+  NiPointer<NiNode> root = arData.spAttaching.m_pObject->AsNode();
   for (unsigned i = 0; i < root.m_pObject->m_emptyRunStart; ++i) {
     NiPointer<NiAVObject> child = root.m_pObject->m_children[i].m_pObject;
     if (child.m_pObject) {
-      arData.pAttachNode = child.m_pObject;
+      arData.spAttaching = child.m_pObject;
       BGSAttachTechniquesUtil::AttachTechniquesFunctor attachFunctor;
       if (BGSAttachTechniquesUtil::ProcessAttachTechniques(arData,
                                                            attachFunctor)) {
@@ -1031,6 +1031,6 @@ void BGSMultiTechniqueAttach::PerformMultiAttach(
       }
     }
   }
-  arData.pAttachNode = root.m_pObject;
+  arData.spAttaching = root.m_pObject;
 }
 }   // namespace ns_BGSMultiTechniqueAttach_PerformMultiAttach

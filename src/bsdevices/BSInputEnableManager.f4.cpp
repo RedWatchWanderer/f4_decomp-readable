@@ -176,9 +176,9 @@ namespace BSStorageDefs
     class StreamBuffer
     {
     public:
-        uint64_t uiBufferSize;
-        uint8_t* pBufferStart;
-        uint8_t* pCurrent;
+        uint64_t Capacity;
+        uint8_t* Buffer;
+        uint8_t* pHead;
     };
 }
 
@@ -208,8 +208,8 @@ public:
             if (eError == BSStorageDefs::kError_None)
             {
                 BSStorageDefs::StreamBuffer* pBuf = upStreamBuffer;
-                std::memcpy(pBuf->pCurrent, &aVal, sizeof(T));
-                pBuf->pCurrent += sizeof(T);
+                std::memcpy(pBuf->pHead, &aVal, sizeof(T));
+                pBuf->pHead += sizeof(T);
             }
         }
         else
@@ -590,61 +590,61 @@ template <class T, class Allocator, uint32_t N>
 class BSTObjectArena : public Allocator {
 public:
     struct Page {
-        T aItems[N];
+        T cBuffer[N];
         Page* pNext;
     };
 
     void ReleaseFrontPage() {
         Page* pNext = pHead->pNext;
-        if (pHead == pTail) {
-            pReserved = nullptr;
-            pFront = nullptr;
-            ppTailLink = &pHead;
-            pTail = nullptr;
+        if (pHead == pCurr) {
+            pCurrAddPos = nullptr;
+            pCurrHeadPos = nullptr;
+            ppTail = &pHead;
+            pCurr = nullptr;
         } else {
-            pFront = pNext->aItems;
+            pCurrHeadPos = pNext->cBuffer;
         }
         this->Deallocate(pHead);
         pHead = pNext;
     }
 
     void PopFront() {
-        pFront->~T();
+        pCurrHeadPos->~T();
         Page* pPage = pHead;
-        ++pFront;
-        T* pEnd = pPage->aItems + N;
-        if (pFront >= pEnd) {
+        ++pCurrHeadPos;
+        T* pEnd = pPage->cBuffer + N;
+        if (pCurrHeadPos >= pEnd) {
             Page* pNext = pPage->pNext;
-            if (pPage == pTail) {
-                pReserved = nullptr;
-                pFront = nullptr;
-                ppTailLink = &pHead;
-                pTail = nullptr;
+            if (pPage == pCurr) {
+                pCurrAddPos = nullptr;
+                pCurrHeadPos = nullptr;
+                ppTail = &pHead;
+                pCurr = nullptr;
             } else {
-                pFront = pNext->aItems;
+                pCurrHeadPos = pNext->cBuffer;
             }
             this->Deallocate(pPage);
             pHead = pNext;
         }
-        --uiSize;
+        --Size;
     }
 
     void Clear() {
-        while (uiSize) {
+        while (Size) {
             PopFront();
         }
         while (pHead) {
             ReleaseFrontPage();
         }
-        ppTailLink = &pHead;
-        pTail = nullptr;
-        pReserved = nullptr;
-        pFront = nullptr;
-        while (pFreePages) {
-            Page* pPage = pFreePages;
+        ppTail = &pHead;
+        pCurr = nullptr;
+        pCurrAddPos = nullptr;
+        pCurrHeadPos = nullptr;
+        while (pAvail) {
+            Page* pPage = pAvail;
             Page* pNext = pPage->pNext;
             this->Deallocate(pPage);
-            pFreePages = pNext;
+            pAvail = pNext;
         }
     }
 
@@ -656,12 +656,12 @@ public:
     }
 
     Page* pHead;
-    Page** ppTailLink;
-    Page* pTail;
-    Page* pFreePages;
-    T* pReserved;
-    T* pFront;
-    uint32_t uiSize;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 
 private:
     void* Reserve();
@@ -699,14 +699,14 @@ public:
                               uint32_t& auiUserEventFlags, uint32_t& auiOtherEventFlags) const;
 
     uint8_t aUnknown[0x110];
-    mutable BSSpinLock kEventLock;
+    mutable BSSpinLock kCacheLock;
     uint64_t uiUnknown118;
-    uint32_t uiCurrentUserEventFlags;
-    uint32_t uiCurrentOtherEventFlags;
+    uint32_t uiForceEnableInputUserEventsFlags;
+    uint32_t uiForceOtherInputEventsFlags;
     mutable BSSpinLock kLayerLock;
     BSTArray<EnableLayer> kLayers;
-    BSTArray<BSInputEnableLayerOwner*> kLayerOwners;
-    BSTArray<BSFixedString> kLayerNames;
+    BSTArray<BSInputEnableLayerOwner*> kLayerWrappers;
+    BSTArray<BSFixedString> kDebugNames;
 };
 
 // Lists every layer that still has an owner, with the event flags it disables, and returns the combined flags.
@@ -714,35 +714,35 @@ public:
 void BSInputEnableManager::GetAllActiveDisables(
     BSTObjectArena<ActiveDisableLayerInfo, BSTObjectArenaScrapAlloc, 32>& arkActiveDisables, uint32_t& aruiForceEnabledUserFlags,
     uint32_t& aruiForceEnabledOtherFlags) const {
-    while (arkActiveDisables.uiSize) {
+    while (arkActiveDisables.Size) {
         arkActiveDisables.PopFront();
     }
     while (arkActiveDisables.pHead) {
         arkActiveDisables.ReleaseFrontPage();
     }
-    arkActiveDisables.ppTailLink = &arkActiveDisables.pHead;
-    arkActiveDisables.pTail = nullptr;
-    arkActiveDisables.pReserved = nullptr;
-    arkActiveDisables.pFront = nullptr;
-    if (arkActiveDisables.pFreePages) {
+    arkActiveDisables.ppTail = &arkActiveDisables.pHead;
+    arkActiveDisables.pCurr = nullptr;
+    arkActiveDisables.pCurrAddPos = nullptr;
+    arkActiveDisables.pCurrHeadPos = nullptr;
+    if (arkActiveDisables.pAvail) {
         do {
             BSTObjectArena<ActiveDisableLayerInfo, BSTObjectArenaScrapAlloc, 32>::Page* pNext =
-                arkActiveDisables.pFreePages->pNext;
-            arkActiveDisables.Deallocate(arkActiveDisables.pFreePages);
-            arkActiveDisables.pFreePages = pNext;
-        } while (arkActiveDisables.pFreePages);
+                arkActiveDisables.pAvail->pNext;
+            arkActiveDisables.Deallocate(arkActiveDisables.pAvail);
+            arkActiveDisables.pAvail = pNext;
+        } while (arkActiveDisables.pAvail);
     }
     {
-        BSAutoLock<BSSpinLock> kLock(kEventLock);
-        aruiForceEnabledUserFlags = uiCurrentUserEventFlags;
-        aruiForceEnabledOtherFlags = uiCurrentOtherEventFlags;
+        BSAutoLock<BSSpinLock> kLock(kCacheLock);
+        aruiForceEnabledUserFlags = uiForceEnableInputUserEventsFlags;
+        aruiForceEnabledOtherFlags = uiForceOtherInputEventsFlags;
     }
     BSAutoLock<BSSpinLock> kLock(kLayerLock);
     for (uint32_t i = 0; i < kLayers.GetSize(); ++i) {
-        if (kLayerOwners[i]->uiRefCount > 1) {
+        if (kLayerWrappers[i]->uiRefCount > 1) {
             BSFixedString sdebugName;
-            if (kLayerNames.GetSize() > i) {
-                sdebugName = kLayerNames[i];
+            if (kDebugNames.GetSize() > i) {
+                sdebugName = kDebugNames[i];
             }
             const EnableLayer& kLayer = kLayers[i];
             ActiveDisableLayerInfo kInfo(i, sdebugName, kLayer.uiUserEventFlags, kLayer.uiOtherEventFlags);
@@ -766,7 +766,7 @@ private:
 
 class InputEnableLayerDestroyedEvent {
 public:
-    uint32_t uiLayer;
+    uint32_t uiLayerID;
 };
 
 template <class Event>
@@ -794,9 +794,9 @@ class BSInputEnableManager;
 // <lambda_6bafdd8240735051c835d825c7a7dc06>: the callback LayerFreed passes to NotifyLayerChanged; it captures the
 // blayerFreed flag, the layer index and the manager by reference.
 struct LayerFreedFunctor {
-    bool& rbLayerFreed;
-    unsigned int& ruiLayer;
-    BSInputEnableManager* pManager;
+    bool& blayerFreed;
+    unsigned int& auiLayer;
+    BSInputEnableManager* __this;
 };
 
 class BSInputEnableManager {
@@ -821,7 +821,7 @@ void BSInputEnableManager::LayerFreed(unsigned int auiLayer) {
     NotifyLayerChanged(functor, false);
     if (blayerFreed) {
         InputEnableLayerDestroyedEvent event;
-        event.uiLayer = auiLayer;
+        event.uiLayerID = auiLayer;
         LayerDestroyedSource.Notify(event);
     }
 }
@@ -1172,11 +1172,11 @@ public:
     BSTEventSource<UserEventEnabledEvent> source008;
     BSTEventSource<OtherEventEnabledEvent> source060;
     uint64_t mB8[11];
-    BSSpinLock lock110;
-    uint32_t val118;
-    uint32_t val11C;
+    BSSpinLock kCacheLock;
+    uint32_t uiCachedInputUserEventsFlags;
+    uint32_t uiCachedOtherInputEventsFlags;
     uint64_t m120;
-    BSSpinLock lock128;
+    BSSpinLock kLayerLock;
 };
 
 extern "C" bool BSInputEnableManager_lambda_6bafdd82_operator_call(void* arg1);
@@ -1184,14 +1184,14 @@ extern "C" bool BSInputEnableManager_lambda_6bafdd82_operator_call(void* arg1);
 void BSInputEnableManager_NotifyLayerChanged_lambda_6bafdd82(BSInputEnableManager* self, void* akFunctor, uint32_t aeSender) {
     uint32_t oldA = 0, newA = 0, oldB = 0, newB = 0;
     {
-        BSAutoLock<BSSpinLock> g1(self->lock128);
+        BSAutoLock<BSSpinLock> g1(self->kLayerLock);
         if (BSInputEnableManager_lambda_6bafdd82_operator_call(akFunctor)) {
-            BSAutoLock<BSSpinLock> g2(self->lock110);
-            oldA = self->val118;
-            oldB = self->val11C;
+            BSAutoLock<BSSpinLock> g2(self->kCacheLock);
+            oldA = self->uiCachedInputUserEventsFlags;
+            oldB = self->uiCachedOtherInputEventsFlags;
             self->UpdateCachedResults();
-            newA = self->val118;
-            newB = self->val11C;
+            newA = self->uiCachedInputUserEventsFlags;
+            newB = self->uiCachedOtherInputEventsFlags;
         }
     }
     if (oldA != newA) {

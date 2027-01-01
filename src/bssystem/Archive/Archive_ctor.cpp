@@ -86,15 +86,15 @@ struct NameOffset {
 };
 struct ArchiveHeader_BSArchiveHeader_ctor {
     ArchiveHeader_BSArchiveHeader_ctor();
-    uint32_t magic;
-    uint32_t version;
-    uint32_t headerSize;
-    uint32_t archiveFlags;
-    uint32_t folderCount;
-    uint32_t fileCount;
-    uint32_t folderNameLength;
-    uint32_t fileNameLength;
-    uint16_t fileFlags;
+    uint32_t uiTag;
+    uint32_t uiVersion;
+    uint32_t uiHeaderSize;
+    uint32_t oFlags;
+    uint32_t uiDirectories;
+    uint32_t uiFiles;
+    uint32_t uiDirectoryNamesLength;
+    uint32_t uiFileNamesLength;
+    uint16_t usArchiveType;
     uint16_t pad;
 };
 struct ArchiveData {
@@ -114,66 +114,66 @@ public:
     void ReadFiles(ArchiveFile* files, uint32_t count) { Read(files, (size_t)count * sizeof(ArchiveFile)); }
     bool QLoadStrings();
     void FindNewerAndInvalidate();
-    int64_t fileTime;
-    int64_t namesOffset;
-    int64_t cacheIndex;
-    int64_t cacheOffset;
-    BSCriticalSection lock;
-    uint8_t status;
-    char* folderNames;
-    uint64_t* folderNameOffsets;
-    char* fileNames;
-    NameOffset** fileNameOffsets;
+    int64_t ArchiveFileTime;
+    int64_t uiFileNameArrayOffset;
+    int64_t uiLastDirectoryIndex;
+    int64_t uiLastFileIndex;
+    BSCriticalSection ArchiveCriticalSection;
+    uint8_t cArchiveFlags;
+    char* pDirectoryStringArray;
+    uint64_t* pDirectoryStringOffsets;
+    char* pFileNameStringArray;
+    NameOffset** pFileNameStringOffsets;
 };
 
 // src: PC_PDB_2019 0x141b5cbe0
 Archive::Archive(char* apArchiveName, size_t auiBufferSize, bool abSecondaryArchive, bool abInvalidateOtherArchives)
     : BSFile(apArchiveName, BSFILE_READ, auiBufferSize, false)
 {
-    InitializeCriticalSection(&lock);
-    cacheIndex = -1;
-    cacheOffset = -1;
+    InitializeCriticalSection(&ArchiveCriticalSection);
+    uiLastDirectoryIndex = -1;
+    uiLastFileIndex = -1;
     folders = 0;
-    folderNames = 0;
-    folderNameOffsets = 0;
-    fileNames = 0;
-    fileNameOffsets = 0;
-    status = 0;
-    namesOffset = 0;
+    pDirectoryStringArray = 0;
+    pDirectoryStringOffsets = 0;
+    pFileNameStringArray = 0;
+    pFileNameStringOffsets = 0;
+    cArchiveFlags = 0;
+    uiFileNameArrayOffset = 0;
     Open(false, false);
     if (!good) return;
-    if (abSecondaryArchive) status |= 8;
+    if (abSecondaryArchive) cArchiveFlags |= 8;
     Read(&header, 0x24);
-    if (header.magic != 0x415342 || header.version > 0x68) {
-        status |= 1;
+    if (header.uiTag != 0x415342 || header.uiVersion > 0x68) {
+        cArchiveFlags |= 1;
         return;
     }
-    if (header.version < 0x68) header.archiveFlags &= ~0x100;
-    if (!(status & 8)) {
+    if (header.uiVersion < 0x68) header.oFlags &= ~0x100;
+    if (!(cArchiveFlags & 8)) {
         GetTickCount64();
-        uint64_t* diskFolders = new uint64_t[header.folderCount];
-        folders = new ArchiveFolder[header.folderCount];
-        Read(diskFolders, (size_t)header.folderCount * 8);
+        uint64_t* diskFolders = new uint64_t[header.uiDirectories];
+        folders = new ArchiveFolder[header.uiDirectories];
+        Read(diskFolders, (size_t)header.uiDirectories * 8);
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(diskFolders, false);
-        if ((header.archiveFlags & 1) && QLoadStrings()) {
-            status |= 0x10;
-            folderNames = new char[header.folderNameLength];
-            folderNameOffsets = new uint64_t[header.folderCount];
+        if ((header.oFlags & 1) && QLoadStrings()) {
+            cArchiveFlags |= 0x10;
+            pDirectoryStringArray = new char[header.uiDirectoryNamesLength];
+            pDirectoryStringOffsets = new uint64_t[header.uiDirectories];
         }
-        if ((bool)((header.archiveFlags >> 1) & 1) && QLoadStrings()) {
-            status |= 0x20;
-            fileNames = new char[header.fileNameLength];
-            fileNameOffsets = new NameOffset*[header.folderCount];
+        if ((bool)((header.oFlags >> 1) & 1) && QLoadStrings()) {
+            cArchiveFlags |= 0x20;
+            pFileNameStringArray = new char[header.uiFileNamesLength];
+            pFileNameStringOffsets = new NameOffset*[header.uiDirectories];
         }
         uint32_t folderNameOffset = 0;
-        for (uint32_t i = 0; i < header.folderCount; ++i) {
-            if (header.archiveFlags & 1) {
+        for (uint32_t i = 0; i < header.uiDirectories; ++i) {
+            if (header.oFlags & 1) {
                 uint8_t clength;
                 Read(&clength, 1);
                 if (QLoadStrings()) {
-                    Read(folderNames + folderNameOffset, clength);
-                    folderNameOffsets[i] = folderNameOffset;
+                    Read(pDirectoryStringArray + folderNameOffset, clength);
+                    pDirectoryStringOffsets[i] = folderNameOffset;
                     folderNameOffset += clength;
                 } else {
                     char ptempBuffer[256];
@@ -185,15 +185,15 @@ Archive::Archive(char* apArchiveName, size_t auiBufferSize, bool abSecondaryArch
             folders[i].files = files;
         }
         uint64_t fileNameOffset = 0;
-        if ((bool)((header.archiveFlags >> 1) & 1)) {
-            namesOffset = bufferPosition != -1 ? bufferPosition : truePosition;
+        if ((bool)((header.oFlags >> 1) & 1)) {
+            uiFileNameArrayOffset = bufferPosition != -1 ? bufferPosition : truePosition;
             if (QLoadStrings()) {
-                Read(fileNames, header.fileNameLength);
-                for (uint64_t i = 0; i < header.folderCount; ++i) {
-                    fileNameOffsets[i] = new NameOffset[folders[i].fileCount];
+                Read(pFileNameStringArray, header.uiFileNamesLength);
+                for (uint64_t i = 0; i < header.uiDirectories; ++i) {
+                    pFileNameStringOffsets[i] = new NameOffset[folders[i].fileCount];
                     for (uint64_t j = 0; j < folders[i].fileCount; ++j) {
-                        fileNameOffsets[i][j].value = fileNameOffset;
-                        fileNameOffset += (uint32_t)strlen(fileNames + fileNameOffset) + 1;
+                        pFileNameStringOffsets[i][j].value = fileNameOffset;
+                        fileNameOffset += (uint32_t)strlen(pFileNameStringArray + fileNameOffset) + 1;
                     }
                 }
             }
@@ -202,18 +202,18 @@ Archive::Archive(char* apArchiveName, size_t auiBufferSize, bool abSecondaryArch
     }
     struct _stat64i32 stats;
     _stat64i32(fileName, &stats);
-    fileTime = stats.st_mtime;
-    if (!(status & 8)) {
+    ArchiveFileTime = stats.st_mtime;
+    if (!(cArchiveFlags & 8)) {
         if (ArchiveManager_bInvalidateOlderFiles) {
             GetTickCount64();
             FindNewerAndInvalidate();
             GetTickCount64();
         }
         if (abInvalidateOtherArchives) {
-            for (uint32_t i = 0; i < header.folderCount; ++i) {
+            for (uint32_t i = 0; i < header.uiDirectories; ++i) {
                 uint32_t folder = i;
                 for (uint32_t j = 0; j < folders[folder].fileCount; ++j)
-                    ArchiveManager_InvalidateFileInArchives(&folders[folder], &folders[folder].files[j], header.fileFlags);
+                    ArchiveManager_InvalidateFileInArchives(&folders[folder], &folders[folder].files[j], header.usArchiveType);
             }
         }
     }

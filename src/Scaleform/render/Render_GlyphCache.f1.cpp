@@ -832,7 +832,7 @@ struct VectorGlyphShape {
   char cacheEntry[56];
   FontCacheHandle *pFont;
   unsigned short GlyphIndex;
-  unsigned char HintedVectorSize;
+  unsigned char Key_HintedVector;
   char rasterKeyAndShape[29];
   Rect Bounds;
   void fontBounds() {
@@ -850,7 +850,7 @@ class GlyphCache {
 // src: PC_PDB_2019 0x1424395e0
 void GlyphCache::getGlyphBounds(VectorGlyphShape *glyphShape,
                                 const ShapeDataInterface *shapeData) const {
-  if (!glyphShape->HintedVectorSize) {
+  if (!glyphShape->Key_HintedVector) {
     glyphShape->fontBounds();
     if (glyphShape->Bounds.IsEmpty() &&
         !shapeData->methods->IsEmpty(shapeData)) {

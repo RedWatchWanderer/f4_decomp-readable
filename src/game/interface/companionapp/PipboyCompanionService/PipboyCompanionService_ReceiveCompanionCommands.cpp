@@ -39,7 +39,7 @@ public:
     virtual ~PipboyCommandResult();
     virtual void Serialize(Json::Value&) const;
     unsigned uiCommandId;
-    bool bSuccess, bRefresh;
+    bool bSucceeded, bShouldReply;
 };
 class BSCompanionConnection {
 public:
@@ -74,8 +74,8 @@ void PipboyCompanionService::ReceiveCompanionCommands() {
                 PipboyCommand* command = CreateCommand(commandData);
                 if (command) {
                     const PipboyCommandResult* pcommandResult = command->Validate();
-                    if (pcommandResult->bSuccess) pcommandResult = command->Execute();
-                    if (pcommandResult->bRefresh) {
+                    if (pcommandResult->bSucceeded) pcommandResult = command->Execute();
+                    if (pcommandResult->bShouldReply) {
                         Json::Value resultMessage;
                         pcommandResult->Serialize(resultMessage);
                         std::string json = Json::FastWriter().write(resultMessage);

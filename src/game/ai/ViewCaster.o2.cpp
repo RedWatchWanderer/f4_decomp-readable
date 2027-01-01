@@ -19,7 +19,7 @@ public:
 class NiAVObject {
 public:
     uint8_t pad00[0xA0];
-    NiPoint3 worldTranslate;
+    NiPoint3 m_kWorld_m_Translate;
 };
 
 extern "C" NiAVObject* AIProcess_GetHeadNode(AIProcess*);
@@ -66,7 +66,7 @@ bool ViewCaster::IsCameraLookingAtTeammate(const Actor* apTeammate) const {
 
         NiAVObject* pheadNode = AIProcess_GetHeadNode(apTeammate->pCurrentProcess);
         if (pheadNode) {
-            bResult = TargetPositionIsWithinCommandCone(cameraPos, pheadNode->worldTranslate);
+            bResult = TargetPositionIsWithinCommandCone(cameraPos, pheadNode->m_kWorld_m_Translate);
         }
 
         NiAVObject* p2 = AIProcess_GetTorsoNode(apTeammate->pCurrentProcess);
@@ -75,7 +75,7 @@ bool ViewCaster::IsCameraLookingAtTeammate(const Actor* apTeammate) const {
             (!pheadNode || pPlayer->CloseEnoughForPlayerToActivate(apTeammate));
 
         if (!bResult && tryTorsoNode) {
-            bResult = TargetPositionIsWithinCommandCone(cameraPos, p2->worldTranslate);
+            bResult = TargetPositionIsWithinCommandCone(cameraPos, p2->m_kWorld_m_Translate);
         }
 
         if (!pheadNode && !tryTorsoNode) {

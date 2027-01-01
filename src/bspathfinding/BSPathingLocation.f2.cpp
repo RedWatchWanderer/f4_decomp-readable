@@ -27,13 +27,13 @@ template<class T> struct NavArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 struct BSNavmesh {
     virtual ~BSNavmesh();
-    unsigned refCount;
-    NavArray<NiPoint3> vertices;
-    NavArray<BSNavmeshTriangle> triangles;
+    unsigned uiRefCount;
+    NavArray<NiPoint3> Vertices;
+    NavArray<BSNavmeshTriangle> Triangles;
 };
 struct NavMeshInfo {
     unsigned char infoData[64];
-    const BSNavmesh* mesh;
+    const BSNavmesh* pNavMesh;
 };
 struct BSPathingLocation {
     NiPoint3 Location;
@@ -45,19 +45,19 @@ struct BSPathingLocation {
 bool BSPathingLocation_GetNavMeshZRange(const BSPathingLocation& location, NiPoint2* arOutTriangleRange) {
     arOutTriangleRange->x = location.Location.z;
     arOutTriangleRange->y = location.Location.z;
-    if (!location.pNavMesh || !location.pNavMesh->mesh)
+    if (!location.pNavMesh || !location.pNavMesh->pNavMesh)
         return false;
-    const BSNavmesh* mesh = location.pNavMesh->mesh;
+    const BSNavmesh* mesh = location.pNavMesh->pNavMesh;
     const unsigned short index = location.usTriangle;
-    const BSNavmeshTriangle* triangle = index < mesh->triangles.size ? &mesh->triangles[index] : 0;
+    const BSNavmeshTriangle* triangle = index < mesh->Triangles.size ? &mesh->Triangles[index] : 0;
     if (!triangle)
         return false;
 
     const float height = triangle->height > BSNavmeshTriangle_fMinHeightS ? triangle->height : BSNavmeshTriangle_fMinHeightS;
     arOutTriangleRange->y = height < FLT_MAX ? location.Location.z + height : FLT_MAX;
-    const NiPoint3 a = mesh->vertices[triangle->vertices[0]];
-    const NiPoint3 b = mesh->vertices[triangle->vertices[1]];
-    const NiPoint3 c = mesh->vertices[triangle->vertices[2]];
+    const NiPoint3 a = mesh->Vertices[triangle->vertices[0]];
+    const NiPoint3 b = mesh->Vertices[triangle->vertices[1]];
+    const NiPoint3 c = mesh->Vertices[triangle->vertices[2]];
     const float area = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
     if (fabsf(area) > 1.0e-4f) {
         const float bx = b.x - location.Location.x;
@@ -117,14 +117,14 @@ struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-  T *ptr;
-  BSTSmartPointer() : ptr(0) {}
+  T *pPtr;
+  BSTSmartPointer() : pPtr(0) {}
   ~BSTSmartPointer() throw() {
-    T *p = ptr;
+    T *p = pPtr;
     if (p && !_InterlockedDecrement(&p->refCount))
       delete p;
   }
-  T *operator->() const { return ptr; }
+  T *operator->() const { return pPtr; }
 };
 class BSNavmeshBounds {
 public:

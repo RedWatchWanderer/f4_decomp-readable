@@ -397,18 +397,18 @@ void Destroy(BSTDerivedCreator<BGShkMatFadeController, BShkNonTransformControlle
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
-    void* unk10;
+    void* spTarget;
 };
 
 void* BGShkMatFadeController_QAVObjectTarget(UnkObject* self) {
-    return self->unk10;
+    return self->spTarget;
 }
 
 // @f4 0x140f9a9c0  game/ai/animation/BGShkMatFadeController.cpp:89
 // BGShkMatFadeController_Reset: stores a constant dword at offset 0x18.
 // src: reasoned â€” immediate dword store shape.
-struct Self { void* f00; void* f08; void* f10; int value; };
-void BGShkMatFadeController_Reset(Self* self) { self->value = 0x7f7fffee; }
+struct Self { void* f00; void* f08; void* spTarget; int fLastFade; };
+void BGShkMatFadeController_Reset(Self* self) { self->fLastFade = 0x7f7fffee; }
 
 // @f4 0x142be7f60
 // Same code as 0x141b0f540 (matched). Original name unknown.

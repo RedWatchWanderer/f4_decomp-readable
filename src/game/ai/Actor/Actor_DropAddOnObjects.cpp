@@ -43,7 +43,7 @@ public:
     char sceneData[0x60];
     NiTransform world;
     char boundsData[0x48];
-    uint64_t flags;
+    uint64_t m_uFlags;
 };
 
 template <class T>
@@ -101,17 +101,17 @@ class TBO_InstanceData
 {
 public:
     virtual ~TBO_InstanceData();
-    unsigned int refCount;
+    unsigned int uiRefCount;
 };
 
 struct InstanceDataPtr
 {
-    TBO_InstanceData* object;
+    TBO_InstanceData* pPtr;
 
     ~InstanceDataPtr()
     {
-        TBO_InstanceData* instance = object;
-        if (instance && _InterlockedDecrement(reinterpret_cast<long*>(&instance->refCount)) == 0)
+        TBO_InstanceData* instance = pPtr;
+        if (instance && _InterlockedDecrement(reinterpret_cast<long*>(&instance->uiRefCount)) == 0)
             delete instance;
     }
 };
@@ -119,7 +119,7 @@ struct InstanceDataPtr
 class BGSObjectInstance
 {
 public:
-    TESForm* object;
+    TESForm* pObject;
     InstanceDataPtr instanceData;
 
     BGSObjectInstance(TESForm* object, TBO_InstanceData* instanceData);
@@ -229,7 +229,7 @@ struct EquippedWeapon : EquippedItem {};
 
 struct BSPointerHandle
 {
-    unsigned int index;
+    unsigned int iBits;
 };
 
 enum BIPED_OBJECT { BO_NONE = -1 };
@@ -248,7 +248,7 @@ public:
     float anglePad;
     NiPoint3 location;
     float locationPad;
-    TESForm* baseObject;
+    TESForm* data_pObjectReference;
 };
 
 struct ObjectRefPtr
@@ -270,7 +270,7 @@ struct CollectEquipped
 
 struct CollectEquippedWeapon
 {
-    const CollectEquipped<EquippedWeapon>* collect;
+    const CollectEquipped<EquippedWeapon>* arFunctor;
 };
 
 struct DropEquipped
@@ -302,7 +302,7 @@ public:
     unsigned lifeState : 4;
     unsigned stateFlags : 11;
     char actorData[0x1cc];
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
 
     void DropAddOnObjects();
 };
@@ -330,7 +330,7 @@ void BSFadeNode_UpdateGeomArray(BSFadeNode*, unsigned int);
 // src: PC_PDB_2019 0x140d78810
 void Actor::DropAddOnObjects()
 {
-    if (currentProcess)
+    if (pCurrentProcess)
     {
         bool bdying = lifeState == 1 || vtable->IsDead(this, true);
         NiPointer<NiAVObject> sp3d;
@@ -339,12 +339,12 @@ void Actor::DropAddOnObjects()
         if (eshield != BO_NONE)
         {
             addonObj = GetEquippedObject(eshield, NO_FORM);
-            if (addonObj.object && TESObjectREFR_CanUnequipObject(this, &addonObj, BGSEquipType_GetEquipSlot_BGSObjectInstance(&addonObj))
-                && addonObj.object && (addonObj.object->cFormType != 0x1d
-                    || addonObj.object->GetPlayable(addonObj.instanceData.object)))
+            if (addonObj.pObject && TESObjectREFR_CanUnequipObject(this, &addonObj, BGSEquipType_GetEquipSlot_BGSObjectInstance(&addonObj))
+                && addonObj.pObject && (addonObj.pObject->cFormType != 0x1d
+                    || addonObj.pObject->GetPlayable(addonObj.instanceData.pPtr)))
             {
                 const BipedAnim* biped = vtable->GetBiped(this, false);
-                NiNode* pnode = AIProcess_GetShieldBone(currentProcess, biped);
+                NiNode* pnode = AIProcess_GetShieldBone(pCurrentProcess, biped);
                 const NiPoint3& origin = pnode ? pnode->world.translation : location;
                 NiPoint3 point;
                 point.x = origin.x;
@@ -364,7 +364,7 @@ void Actor::DropAddOnObjects()
                 }
 
                 if (bdying)
-                    TESObjectREFR_SetItemOwnership(this, addonObj.object, nullptr, pPlayer_2->baseObject);
+                    TESObjectREFR_SetItemOwnership(this, addonObj.pObject, nullptr, pPlayer_2->data_pObjectReference);
 
                 BSPointerHandle droppedHandle;
                 const BSPointerHandle* handle =
@@ -381,7 +381,7 @@ void Actor::DropAddOnObjects()
         BSScrapArray<EquippedItem> torchArray;
         {
             const CollectEquipped<EquippedItem> collect = { &torchArray };
-            AIProcess_ForEachEquippedItem_lambda_5a7c05b1(currentProcess, 0x22, &collect);
+            AIProcess_ForEachEquippedItem_lambda_5a7c05b1(pCurrentProcess, 0x22, &collect);
         }
         const DropEquipped dropTorch = { this, &sp3d, &bdying };
         torchArray.ForEach<DropEquipped, Actor_lambda_1d36bcd4_operator_call>(dropTorch);
@@ -390,7 +390,7 @@ void Actor::DropAddOnObjects()
         {
             const CollectEquipped<EquippedWeapon> collect = { &weaponArray };
             const CollectEquippedWeapon collectWeapon = { &collect };
-            AIProcess_ForEachEquippedItem_lambda_8c842921(currentProcess, 0x2b, &collectWeapon);
+            AIProcess_ForEachEquippedItem_lambda_8c842921(pCurrentProcess, 0x2b, &collectWeapon);
         }
         const DropEquipped dropWeapon = { this, &sp3d, &bdying };
         weaponArray.ForEach<DropEquipped, Actor_lambda_419dc0a2_operator_call>(dropWeapon);
@@ -398,8 +398,8 @@ void Actor::DropAddOnObjects()
         NiPointer<NiAVObject> scene(vtable->Get3D(this));
         if (scene.object)
         {
-            scene.object->flags &= ~(1ull << 30);
-            const uint64_t lowFlags = static_cast<int32_t>(scene.object->flags);
+            scene.object->m_uFlags &= ~(1ull << 30);
+            const uint64_t lowFlags = static_cast<int32_t>(scene.object->m_uFlags);
             if (static_cast<unsigned char>(lowFlags >> 14) & 1)
             {
                 BSFadeNode* fade = scene.object->AsBSFadeNode();

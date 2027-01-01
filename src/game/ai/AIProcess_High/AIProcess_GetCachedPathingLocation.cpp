@@ -27,8 +27,8 @@ struct BSNavmeshTriangle
     unsigned __int16 Vertices[3];
     unsigned __int16 Triangles[3];
     float fHeight;
-    unsigned int uiFlags;
-    bool IsFlagSet(unsigned int auiBit) const { return ((uiFlags >> auiBit) & 1) != 0; }
+    unsigned int TriangleFlags;
+    bool IsFlagSet(unsigned int auiBit) const { return ((TriangleFlags >> auiBit) & 1) != 0; }
     unsigned __int8 ucTraversalFlags;
 };
 class BSNavmesh : public BSIntrusiveRefCounted

@@ -9,21 +9,21 @@
 
 // @f4 0x140667e50  shared/facegen/BSFaceGenAnimationData.cpp:611
 struct LipResourceEntry {
-  unsigned fileID[3];
+  unsigned NameID[3];
   volatile unsigned Ctrl;
   void *pStream;
   LipResourceEntry *pNext;
   LipSynchAnim *Data;
 };
 struct LipResourceHandle {
-  LipResourceEntry *entry;
+  LipResourceEntry *pEntry;
   bool IsReady() const {
-    if (!entry)
+    if (!pEntry)
       return false;
-    unsigned state = entry->Ctrl & 0x70000000;
+    unsigned state = pEntry->Ctrl & 0x70000000;
     return state == 0x30000000 || state == 0x40000000;
   }
-  LipSynchAnim *operator->() const { return entry->Data; }
+  LipSynchAnim *operator->() const { return pEntry->Data; }
 };
 namespace FaceEmotionalIdles {
 struct InstanceData {

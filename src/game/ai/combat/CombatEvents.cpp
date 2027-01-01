@@ -92,7 +92,7 @@ namespace ns_CombatEvents_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -104,11 +104,11 @@ bool CombatEvents_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -122,16 +122,16 @@ struct CountedAtZero {
 
 // src: reasoned name. A pair: an owner and a counted object it keeps a reference to.
 struct OwnerAndCounted {
-    void* owner;              // 00
-    CountedAtZero* counted;   // 08
+    void* pActor;              // 00
+    CountedAtZero* spPath;   // 08
 };
 
 // src: reasoned name (a constructor, written out). Stores the owner and the counted object, taking a reference;
 // returns the pair.
 OwnerAndCounted* CombatPathStartedEvent_ctor(OwnerAndCounted* pair, void* apActor, CountedAtZero* const* arspPath)
 {
-    pair->owner = apActor;
-    pair->counted = *arspPath;
+    pair->pActor = apActor;
+    pair->spPath = *arspPath;
     if (*arspPath) {
         _InterlockedIncrement(&(*arspPath)->refCount);
     }

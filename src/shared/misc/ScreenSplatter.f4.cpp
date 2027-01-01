@@ -34,7 +34,7 @@ public:
 	BSFixedString(const char*);
 	~BSFixedString();
 
-	void* data;
+	void* pData;
 };
 
 extern char BSSplatterExtraData_sTag[];
@@ -85,11 +85,11 @@ public:
 };
 class NiUpdateData {
 public:
-  float time;
-  NiCamera* camera;
-  unsigned flags, renderObjects, fadeNodeDepth;
+  float fTime;
+  NiCamera* pCamera;
+  unsigned Flags, RenderObjects, FadeNodeDepth;
   NiUpdateData(float t, unsigned f)
-      : time(t), camera(0), flags(f), renderObjects(0), fadeNodeDepth(0) {}
+      : fTime(t), pCamera(0), Flags(f), RenderObjects(0), FadeNodeDepth(0) {}
 };
 class NiNode : public NiAVObject {
 public:
@@ -187,7 +187,7 @@ public:
     NiExtraData(const BSFixedString&);
 };
 struct BSSplatterData {
-    float elapsed, duration, alpha;
+    float fAge, fDuration, fAlpha;
     unsigned uiCount;
 };
 class BSSplatterExtraData : public NiExtraData {
@@ -213,10 +213,10 @@ public:
 };
 class NiUpdateData {
 public:
-    float time;
-    NiCamera* camera;
-    unsigned flags, renderObjects, fadeNodeDepth;
-    NiUpdateData() : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
+    float fTime;
+    NiCamera* pCamera;
+    unsigned Flags, RenderObjects, FadeNodeDepth;
+    NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 };
 extern NiNode* ScreenSplatter_CreateGeometry(unsigned short);
 extern bool NiObjectNET_AddExtraData(NiObjectNET*, NiExtraData*);
@@ -242,15 +242,15 @@ void ScreenSplatter::Activate(unsigned auiCount, float afDuration, ScreenSplatte
             NiNode* pnode = ScreenSplatter_CreateGeometry(count);
             ScreenSplatter_uiCount += count;
             BSSplatterData splatterData;
-            splatterData.alpha = 1.0f;
-            splatterData.elapsed = 0.0f;
-            splatterData.duration = afDuration > 0.0f ? afDuration : fBloodSplatterDuration_uValue_str;
+            splatterData.fAlpha = 1.0f;
+            splatterData.fAge = 0.0f;
+            splatterData.fDuration = afDuration > 0.0f ? afDuration : fBloodSplatterDuration_uValue_str;
             splatterData.uiCount = count;
             BSSplatterExtraData* extra = new BSSplatterExtraData(splatterData);
             NiObjectNET_AddExtraData(pnode, extra);
             NiObjectNET_SetName_2(pnode, BSFixedString("ScreenSplatterRoot"));
             ScreenSplatter_spRoot->methods->Attach(ScreenSplatter_spRoot, pnode, true);
-            BSBloodSplatterShaderProperty_SetFadeSourceRecurse(pnode, &extra->data.alpha);
+            BSBloodSplatterShaderProperty_SetFadeSourceRecurse(pnode, &extra->data.fAlpha);
             NiUpdateData UpdateData;
             NiAVObject_Update(ScreenSplatter_spRoot, UpdateData);
         }
@@ -308,14 +308,14 @@ template<class T> struct NiPointer {
     }
 };
 struct NiUpdateData {
-    float time;
-    NiCamera* camera;
-    unsigned flags, renderObjects, fadeNodeDepth;
-    NiUpdateData() : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
+    float fTime;
+    NiCamera* pCamera;
+    unsigned Flags, RenderObjects, FadeNodeDepth;
+    NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 };
 struct NiFrustum {
-    float left, right, top, bottom, nearPlane, farPlane;
-    bool ortho;
+    float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
+    bool m_bOrtho;
 };
 class ScreenSplatterTextureManager;
 extern void NiAVObject_Update(NiAVObject*, NiUpdateData&);
@@ -348,18 +348,18 @@ void ScreenSplatter::Init() {
         NiCamera_LookAtWorldPoint(ScreenSplatter_spCamera.ptr, NiPoint3_ZERO, NiPoint3_UNIT_Y);
         NiFrustum frustum;
         NiFrustum_ctor(&frustum, false);
-        frustum.ortho = false;
-        frustum.top = 0.5f;
-        frustum.bottom = -0.5f;
-        frustum.left = aspect * -0.5f;
-        frustum.right = aspect * 0.5f;
-        frustum.farPlane = 10000.0f;
-        frustum.nearPlane = 1.0f;
+        frustum.m_bOrtho = false;
+        frustum.m_fTop = 0.5f;
+        frustum.m_fBottom = -0.5f;
+        frustum.m_fLeft = aspect * -0.5f;
+        frustum.m_fRight = aspect * 0.5f;
+        frustum.m_fFar = 10000.0f;
+        frustum.m_fNear = 1.0f;
         NiCamera_SetViewFrustum(ScreenSplatter_spCamera.ptr, frustum);
         NiUpdateData UpdateData2;
         NiAVObject_Update(ScreenSplatter_spCamera.ptr, UpdateData2);
-        ScreenSplatter_fWRadius = frustum.right;
-        ScreenSplatter_fHRadius = frustum.top;
+        ScreenSplatter_fWRadius = frustum.m_fRight;
+        ScreenSplatter_fHRadius = frustum.m_fTop;
         ScreenSplatter_spRoot = new NiNode(0);
         ScreenSplatter_uiCount = 0;
         ScreenSplatterTextureManager_Begin(&BSTSingletonImplicit_ScreenSplatterTextureManager_QInstance());
@@ -441,7 +441,7 @@ public:
 
     virtual void AttachChild(NiAVObject* apChild, bool abFirstAvail);   // slot 0x1d0
 
-    uint64_t unk120, unk128, unk130;
+    uint64_t unk120, m_kChildren_m_pBase, unk130;
     uint32_t DirtyState;          // 0x138
     float fMeshLODFadeAmount;     // 0x13c
 };

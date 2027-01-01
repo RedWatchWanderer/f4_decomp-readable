@@ -174,10 +174,10 @@ union TypeInfo
 
 struct Variable
 {
-    TypeInfo type;
-    uint64_t payload;
+    TypeInfo VarType;
+    uint64_t uiValue;
 
-    Variable() : type(), payload(0) {}
+    Variable() : VarType(), uiValue(0) {}
 };
 
 struct ScriptObject;
@@ -209,17 +209,17 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSReferenceEffect(const Vari
     const uint32_t flags = BSScript_Variable_QNoneValue_local_static_guard;
     if (!(static_cast<uint8_t>(flags) & 1))
     {
-        BSScript_Variable_QNoneValue_noneVar.type.encoding = 0;
-        BSScript_Variable_QNoneValue_noneVar.type.tag = 0;
-        BSScript_Variable_QNoneValue_noneVar.payload = 0;
+        BSScript_Variable_QNoneValue_noneVar.VarType.encoding = 0;
+        BSScript_Variable_QNoneValue_noneVar.VarType.tag = 0;
+        BSScript_Variable_QNoneValue_noneVar.uiValue = 0;
         BSScript_Variable_QNoneValue_local_static_guard = flags | 1;
         atexit_atonexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
 
     Variable temporary;
     BSScript_Variable_Assign(&temporary, &BSScript_Variable_QNoneValue_noneVar);
-    std::swap(arRetValue->type.encoding, temporary.type.encoding);
-    std::swap(temporary.payload, arRetValue->payload);
+    std::swap(arRetValue->VarType.encoding, temporary.VarType.encoding);
+    std::swap(temporary.uiValue, arRetValue->uiValue);
     BSScript_Variable_Cleanup(&temporary);
     return invoked;
 }
@@ -305,30 +305,30 @@ void* BSScript_TypeTraits_BGSReferenceEffect_ExtractFromVariable(const void* akV
 // @f4 0x1413b5620  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction1 {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_HasStub(Attached12ed* self)
+bool BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_HasStub(BSScript_NativeFunction1* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_HasStub
 
 // @f4 0x1413b5630  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction3_HasStub_BGSReferenceEffect {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction3 {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction3_HasStub_BGSReferenceEffect(Attached12ed* self)
+bool BSScript_NativeFunction3_HasStub_BGSReferenceEffect(BSScript_NativeFunction3* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction3_HasStub_BGSReferenceEffect
 
@@ -358,14 +358,14 @@ class Stack;
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
+    Stack* rkParent;
+    StackFrame* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
+    uint32_t uiIP;
+    uint64_t kSelf_VarType;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 // A native Papyrus function with one argument.  src: RTTI (BSScript::NativeFunction1<Base, R, A1>)
@@ -379,15 +379,15 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    Callback callback;
+    uint64_t sDocString;
+    Callback pStub;
 };
 
 }  // namespace BSScript
@@ -405,9 +405,9 @@ template <class Base, class R, class A1>
 bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    A1 p1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint), arVM) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSReferenceEffect(arSelf, callback, p1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    A1 p1 = 0 < arStackFrame.uiSize ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint), arVM) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSReferenceEffect(arSelf, pStub, p1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<BGSReferenceEffect, void, TESObjectREFR*>::MarshallAndDispatch(
@@ -468,21 +468,21 @@ public:
 
     RawType GetRawType() const;
 
-    unsigned __int64 uiData;
+    unsigned __int64 uData;
 };
 
 // src: PC_PDB_2019 (BSScript::Variable)
 class Variable
 {
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     union
     {
         int i;
         float f;
         bool b;
         unsigned __int64 u;
-    } value;
+    } uiValue;
 };
 
 // src: PC_PDB_2019 (BSScript::Stack)
@@ -497,7 +497,7 @@ public:
 class StackFrame
 {
 public:
-    Stack* pParent;
+    Stack* rkParent;
     StackFrame* pPreviousFrame;
     void* pOwningFunction;
     void* pOwningObjectType;
@@ -515,7 +515,7 @@ template <> struct TypeTraits<TESObjectREFR*>
     static TESObjectREFR* GetFromStackFrame(const StackFrame& akFrame, unsigned int auiIndex, unsigned int auiPageHint, IVirtualMachine& arVM)
     {
         if (auiIndex < akFrame.uiSize) {
-            Variable& v = akFrame.pParent->GetStackFrameVariable(&akFrame, auiIndex, auiPageHint);
+            Variable& v = akFrame.rkParent->GetStackFrameVariable(&akFrame, auiIndex, auiPageHint);
             return ExtractFromVariable(v, arVM);
         }
         return 0;
@@ -526,14 +526,14 @@ template <> struct TypeTraits<float>
 {
     static float ExtractFromVariable(const Variable& arVar)
     {
-        if (arVar.varType.GetRawType() == TypeInfo::kFloat)
-            return arVar.value.f;
+        if (arVar.VarType.GetRawType() == TypeInfo::kFloat)
+            return arVar.uiValue.f;
         return 0.0f;
     }
     static float GetFromStackFrame(const StackFrame& akFrame, unsigned int auiIndex, unsigned int auiPageHint, IVirtualMachine&)
     {
         if (auiIndex < akFrame.uiSize)
-            return ExtractFromVariable(akFrame.pParent->GetStackFrameVariable(&akFrame, auiIndex, auiPageHint));
+            return ExtractFromVariable(akFrame.rkParent->GetStackFrameVariable(&akFrame, auiIndex, auiPageHint));
         return 0.0f;
     }
 };
@@ -550,14 +550,14 @@ protected:
     virtual bool MarshallAndDispatch(Variable& arSelf, Internal::VirtualMachine& arVM, unsigned int auiStackID, Variable& arRetVal, const StackFrame& arStackFrame) const;
 
     void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-    void* pUnknown20;
-    void* pUnknown28;
-    void* pUnknown30;
+    void* sName;
+    void* sObjName;
+    void* sStateName;
+    void* kRetType;
+    void* kDescTable_pEntries;
     void* pUnknown38;
     void* pUnknown40;
-    void* pUnknown48;
+    void* sDocString;
     R (*pStub)(IVirtualMachine*, unsigned int, Self*, A1, A2, A3);
 };
 
@@ -566,7 +566,7 @@ template <>
 bool NativeFunction3<BGSReferenceEffect, void, TESObjectREFR*, float, TESObjectREFR*>::MarshallAndDispatch(Variable& arSelf, Internal::VirtualMachine& arVM, unsigned int auiStackID, Variable& arRetVal,
     const StackFrame& arStackFrame) const
 {
-    unsigned int uipageHint = arStackFrame.pParent->GetPageForFrame(&arStackFrame);
+    unsigned int uipageHint = arStackFrame.rkParent->GetPageForFrame(&arStackFrame);
     TESObjectREFR* p1 = TypeTraits<TESObjectREFR*>::GetFromStackFrame(arStackFrame, 0, uipageHint, arVM);
     float p2 = TypeTraits<float>::GetFromStackFrame(arStackFrame, 1, uipageHint, arVM);
     TESObjectREFR* p3 = TypeTraits<TESObjectREFR*>::GetFromStackFrame(arStackFrame, 2, uipageHint, arVM);

@@ -105,13 +105,13 @@ namespace ns_NiTriStripsData_SaveBinary {
 
 class NiStream {
     unsigned char objectStreamState[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
+    NiBinaryStream* m_pkIstr;
+    NiBinaryStream* m_pkOstr;
 
 public:
     template <class T> void Save(const T* elements, unsigned count = 1)
     {
-        output->Write(elements, count * static_cast<unsigned>(sizeof(T)));
+        m_pkOstr->Write(elements, count * static_cast<unsigned>(sizeof(T)));
     }
 };
 
@@ -139,23 +139,23 @@ public:
     void SaveBinary(NiStream& stream) override;
 
 private:
-    unsigned short stripCount;
-    unsigned short* stripLengths;
-    unsigned short* stripIndices;
+    unsigned short m_usStrips;
+    unsigned short* m_pusStripLengths;
+    unsigned short* m_pusStripLists;
 };
 
 // src: PC_PDB_2019 0x141bd6740
 void NiTriStripsData::SaveBinary(NiStream& kStream)
 {
     NiTriBasedGeomData::SaveBinary(kStream);
-    kStream.Save(&stripCount);
-    if (stripCount) {
-        kStream.Save(stripLengths, stripCount);
-        bool bHasList = stripIndices != nullptr;
+    kStream.Save(&m_usStrips);
+    if (m_usStrips) {
+        kStream.Save(m_pusStripLengths, m_usStrips);
+        bool bHasList = m_pusStripLists != nullptr;
         kStream.Save(&bHasList);
         if (bHasList) {
-            unsigned short indexCount = static_cast<unsigned short>(triangleCount + 2 * stripCount);
-            kStream.Save(stripIndices, indexCount);
+            unsigned short indexCount = static_cast<unsigned short>(triangleCount + 2 * m_usStrips);
+            kStream.Save(m_pusStripLists, indexCount);
         }
     }
 }
@@ -173,11 +173,11 @@ public:
     uint8_t unk00[0x70];
     uint16_t m_usTriangles;
     uint8_t unk72[0xe];
-    uint16_t stripCount;    // 0x80
+    uint16_t m_usStrips;    // 0x80
     uint16_t unk82;
     uint32_t unk84;
-    uint16_t* stripLengths; // 0x88
-    uint16_t* points;       // 0x90
+    uint16_t* m_pusStripLengths; // 0x88
+    uint16_t* m_pusStripLists;       // 0x90
 
     bool IsEqual(NiTriStripsData* other);
 };
@@ -186,16 +186,16 @@ bool NiTriStripsData::IsEqual(NiTriStripsData* pkObject)
 {
     if (!NiTriBasedGeomData_IsEqual(this, pkObject))
         return false;
-    if (stripCount != pkObject->stripCount)
+    if (m_usStrips != pkObject->m_usStrips)
         return false;
-    for (uint32_t i = 0; i < stripCount; ++i) {
-        if (stripLengths[i] != pkObject->stripLengths[i])
+    for (uint32_t i = 0; i < m_usStrips; ++i) {
+        if (m_pusStripLengths[i] != pkObject->m_pusStripLengths[i])
             return false;
     }
-    uint16_t total = stripCount + stripCount + m_usTriangles;
+    uint16_t total = m_usStrips + m_usStrips + m_usTriangles;
     uint32_t uiStripLengthSum = total;
     for (uint32_t i = 0; i < uiStripLengthSum; ++i) {
-        if (points[i] != pkObject->points[i])
+        if (m_pusStripLists[i] != pkObject->m_pusStripLists[i])
             return false;
     }
     return true;
@@ -769,8 +769,8 @@ public:
     void* unk70;
     void* unk78;
     void* unk80;
-    uint16_t* stripLengths;  // 88
-    uint16_t* stripLists;    // 90
+    uint16_t* m_pusStripLengths;  // 88
+    uint16_t* m_pusStripLists;    // 90
 };
 
 // src: modding community (NiTriBasedGeomData::GetTriangleIndices, overridden by NiTriStripsData) and RTTI. Finds the
@@ -778,12 +778,12 @@ public:
 // every triangle keeps the same winding.
 void GetTriangleIndices(const NiTriStripsData* data, uint16_t i, uint16_t& i0, uint16_t& i1, uint16_t& i2)
 {
-    uint16_t* pusStripLists = data->stripLists;
+    uint16_t* pusStripLists = data->m_pusStripLists;
     uint16_t triangles;
     uint16_t usStrip = 0;
-    while (i >= (triangles = data->stripLengths[usStrip] - 2)) {
+    while (i >= (triangles = data->m_pusStripLengths[usStrip] - 2)) {
         i -= triangles;
-        pusStripLists += data->stripLengths[usStrip++];
+        pusStripLists += data->m_pusStripLengths[usStrip++];
     }
     if (i & 1) {
         i0 = pusStripLists[i + 1];
@@ -986,17 +986,17 @@ extern "C" int NiObject_GetBlockAllocationSize(void* self);
 // The strip data object.  src: RTTI (NiTriStripsData)
 struct NiTriStripsData {
     uint8_t m_pad00[0x70];
-    uint16_t m_uField70;   // +0x70
+    uint16_t m_usTriangles;   // +0x70
     uint8_t m_pad72[0x0e];
-    uint16_t m_uField80;   // +0x80
+    uint16_t m_usStrips;   // +0x80
 };
 
 // Returns the total index count.
 // src: RTTI (NiTriStripsData, virtual function slot 36)
 int NiTriStripsData_GetBlockAllocationSize(NiTriStripsData* self)
 {
-    uint16_t& uField80 = self->m_uField80;
-    uint16_t uSum = (uint16_t)(uField80 + uField80 + self->m_uField70);
+    uint16_t& uField80 = self->m_usStrips;
+    uint16_t uSum = (uint16_t)(uField80 + uField80 + self->m_usTriangles);
     uint32_t uCount = (uint32_t)(uSum + uField80) * 2;
 
     return NiObject_GetBlockAllocationSize(self) + uCount;

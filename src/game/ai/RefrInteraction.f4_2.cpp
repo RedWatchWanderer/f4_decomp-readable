@@ -31,7 +31,7 @@ class ExtraDataList
 {
 public:
     void* pVtable;             // 0x00
-    BaseExtraList BaseList;    // 0x08
+    BaseExtraList ExtraData;    // 0x08
     BSReadWriteLock ExtraRWLock;  // 0x20
 };
 
@@ -79,15 +79,15 @@ template <class T, class RefManager>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer()
     {
-        if (pObject)
-            RefManager::Release(pObject);
+        if (pPtr)
+            RefManager::Release(pPtr);
     }
-    T* operator->() const { return pObject; }
+    T* operator->() const { return pPtr; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 class TESObjectREFR
@@ -96,16 +96,16 @@ public:
     bool GetInteraction(BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>& arInteraction) const;
 
     char Padding[0x100];
-    ExtraDataList* pExtraList;  // 0x100
+    ExtraDataList* spExtraList;  // 0x100
 };
 
 void RefrInteraction::BeginInteractionFinalize(TESObjectREFR& arRef)
 {
-    ExtraDataList* pExtra = arRef.pExtraList;
+    ExtraDataList* pExtra = arRef.spExtraList;
     bool bHasInteraction;
     {
         BSAutoReadLock lock(&pExtra->ExtraRWLock);
-        bHasInteraction = pExtra->BaseList.HasExtra(EXTRA_ACTOR_INTERACTION);
+        bHasInteraction = pExtra->ExtraData.HasExtra(EXTRA_ACTOR_INTERACTION);
     }
     if (bHasInteraction)
     {

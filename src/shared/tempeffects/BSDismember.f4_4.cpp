@@ -286,8 +286,8 @@ struct DISMEMBERMENT_CREATION_DATA
     __m128 Rotate2;
     __m128 Translate;
     uint64_t unk40;
-    NiNode* pRoot;
-    NiNode* pLimbNode;
+    NiNode* spModelRoot;
+    NiNode* spDismemberBone;
     uint64_t spDismemberTexSet_m_pObject;
     uint64_t spMeatCollarTexSet_m_pObject;
     uint64_t DismemberObject_pObject;
@@ -297,12 +297,12 @@ struct DISMEMBERMENT_CREATION_DATA
     uint32_t fCutRadius;
     uint64_t unk88;
     uint32_t eDismemberCause;
-    uint32_t uiSegment;
+    uint32_t uiSeg;
     uint32_t unk98;
     uint8_t bBloodyMess;
     uint8_t bModelSwapDismemberment;
     uint8_t bNoBodyStump;
-    bool bUseNodes;
+    bool bFindFirstValidChildBone;
 };
 
 namespace BSDismember
@@ -338,7 +338,7 @@ public:
         uint64_t unk78;
     };
 
-    BSTBTreePolicy() : uiSize(0), uiOrder(6), pRoot(0), unk18(0)
+    BSTBTreePolicy() : uiActiveEntry(0), uiAllocatedSize(6), pRoot(0), pAvailNodes(0)
     {
         Node* pNode = static_cast<Node*>(Allocator::Allocate(NODE_SIZE));
         pNode->uiCount = 0;
@@ -347,10 +347,10 @@ public:
     }
     ~BSTBTreePolicy();
 
-    uint32_t uiSize;
-    uint32_t uiOrder;
+    uint32_t uiActiveEntry;
+    uint32_t uiAllocatedSize;
     Node* pRoot;
-    uint64_t unk18;
+    uint64_t pAvailNodes;
 };
 
 typedef BSTBTreePolicy<BSFixedString, unsigned int, BSDismember::BoneMapEntry, BSTObjectArenaScrapAlloc, 128, 0> BoneMap;
@@ -432,7 +432,7 @@ namespace BSDismember
     class FindRootFunctor
     {
     public:
-        FindRootFunctor(BoneMap& arMap) : pBoneMap(&arMap), pRoot(0), uiCount(0) {}
+        FindRootFunctor(BoneMap& arMap) : rMap(&arMap), pRoot(0), RootCount(0) {}
         void operator()(NiNode* apNode)
         {
             if (apNode)
@@ -441,9 +441,9 @@ namespace BSDismember
     private:
         bool DoFind(NiNode* apNode);
     public:
-        BoneMap* pBoneMap;
+        BoneMap* rMap;
         NiNode* pRoot;
-        uint32_t uiCount;
+        uint32_t RootCount;
     };
 
     class CloneBoneFunctor
@@ -571,7 +571,7 @@ public:
 // Q14: the root read through the functor's own state pointer
 inline NiNode* BSDismember::CloneBoneFunctor::CloneRoot()
 {
-    return DoClone(static_cast<BGSDismembermentManager::DismemberState*>(pInput)->CreationData.pRoot, false, false);
+    return DoClone(static_cast<BGSDismembermentManager::DismemberState*>(pInput)->CreationData.spModelRoot, false, false);
 }
 
 enum ForEachResult
@@ -582,8 +582,8 @@ enum ForEachResult
 
 struct HitBoneFunctor
 {
-    int* pIntersectedSubSegment;
-    BGSDismembermentManager::DismemberState* pInput;
+    int* intersectedSubSegment;
+    BGSDismembermentManager::DismemberState* arInput;
 };
 
 struct CollectBonesFunctor
@@ -599,19 +599,19 @@ struct CollectBonesFunctor
 
 struct LimbFunctor
 {
-    NiPoint3A* pStumpCenter;
-    BGSDismembermentManager* pManager;
-    NiPoint3A* pLimbCenter;
-    BGSDismembermentManager::DismemberState* pInput;
-    NiNode** ppHitBone;
-    NiPointer<NiNode>* pspRoot;
+    NiPoint3A* stumpCenter;
+    BGSDismembermentManager* __this;
+    NiPoint3A* dimensions;
+    BGSDismembermentManager::DismemberState* arInput;
+    NiNode** phitbone;
+    NiPointer<NiNode>* sprootBoneParent;
 };
 
 struct DecalFunctor
 {
-    NiPointer<BSSubIndexTriShape>* pDecal;
-    BGSDismembermentManager::DismemberState* pInput;
-    int* pIntersectedSubSegment;
+    NiPointer<BSSubIndexTriShape>* arDecal;
+    BGSDismembermentManager::DismemberState* arInput;
+    int* intersectedSubSegment;
 };
 
 ForEachResult BSDismember_lambda_18a1f8d4_operator_call(HitBoneFunctor* apFunctor, BSDismember::DismemberCSData* apData);
@@ -693,7 +693,7 @@ void BGSDismembermentManager::PostprocessCut(NiPointer<NiNode>& aOutput, Dismemb
 
     BSDismember::CloneDimensions dimensions;
     BSDismember::FindRootFunctor fr(boneMap);
-    fr(arInput.CreationData.pRoot);
+    fr(arInput.CreationData.spModelRoot);
     BSDismember::CloneBoneFunctor cproc(boneMap, &arInput, dimensions, fr.pRoot);
     NiPointer<NiNode> sprootBoneParent(cproc.CloneRoot());
     NiNode* pHitBone = cproc.pHitBone;
@@ -704,7 +704,7 @@ void BGSDismembermentManager::PostprocessCut(NiPointer<NiNode>& aOutput, Dismemb
         {
             arInput.pLimbRoot = new NiNode(0);
             NiObjectNET_SetName(arInput.pLimbRoot, FixedStrings_strLimbNodeName);
-            arInput.CreationData.pRoot->AttachChild(arInput.pLimbRoot, true);
+            arInput.CreationData.spModelRoot->AttachChild(arInput.pLimbRoot, true);
         }
         LimbFunctor limbFunctor = { &stumpCenter, this, &limbCenter, &arInput, &pHitBone, &sprootBoneParent };
         BSTArrayIterator<LimbEntry> it = begin(limbA);
